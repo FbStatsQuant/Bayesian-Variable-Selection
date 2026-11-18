@@ -1,0 +1,10 @@
+# R2 seat record — opus (HQ carrier; PROTOCOL_v4 §7; CITATION-ONLY; NOT a new review)
+
+Seat record: `reviews/WR2_record_opus.md` (council round R2, score 9.3, all gates PASS), bound to `MANIFEST_WR2.txt` (MANIFEST d4f6454099bf4befb7190c555eb2f65a25145ec4e4de2c2884fd8c1c9a580c8e). CITATION-ONLY re-freeze: after the round, only EXT:Scripts/SMC_BVS/core/README.md, EXT:Scripts/SMC_BVS/core/v3_fit.R, EXT:Scripts/SMC_BVS/core/v3_run.R changed. CITATION-ONLY re-freeze after the pre-Lean correction batch (theory/PRE-LEAN 13d10a94; `Theory_work/Wave3/PRE_LEAN_PASS/BATCH_READY_v2.md`, recorded as `Theory_work/Wave3/PRE_LEAN_PASS/RECORDING_PLB_DRYRUN.md`): after WR2 only these entries changed: none from the batch (only the core files named below changed). Each patch is wording only, line counts unchanged except `W3-DIST/STATEMENT.md` 499 -> 500 (a changelog row after every registered span), and has its own independent Opus PURE check (); the recorder's own requote edits: Opus PURE check not attached in this dry run. No statement, proof or conclusion of this ticket changes beyond what those patches say; every other entry is byte-identical. The core file(s) EXT:Scripts/SMC_BVS/core/README.md, EXT:Scripts/SMC_BVS/core/v3_fit.R, EXT:Scripts/SMC_BVS/core/v3_run.R now hold the list-PIP method commit (v3.1 / v3.1.1, main), which no seat of this council read: they are DROPPED from the file list (the old manifest records their hashes at the code the seats read; the claims' readings of the core stay readings at that code; any re-pin to the method tag is a later step; precedent task D5P v1.1, HQ ruling (i)). This carrier binds the seat's outcome to `reviews/MANIFEST_WR3.txt` (MANIFEST 68a65f2f4690fa86315e4afa00c0f7c1ef842892c859ccc7184098edf6058aa1), which differs from the round's manifest only as stated. The per-claim table below is the seat's own table, copied verbatim (the decision column; any note column is quoted below the table).
+
+| id | decision |
+|---|---|
+| W3-AUDIT-AW:ISL | ACCEPT |
+| W3-AUDIT-AW:FRZ | ACCEPT |
+
+COUNCIL-VERDICT round=R2 manifest=68a65f2f4690fa86315e4afa00c0f7c1ef842892c859ccc7184098edf6058aa1 seat=opus score=9.3 gates=PASS
