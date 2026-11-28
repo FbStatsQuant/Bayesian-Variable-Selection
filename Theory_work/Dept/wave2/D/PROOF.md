@@ -473,4 +473,4 @@ with Thm D and is not used in the proof.
 ## 12. Open items
 
 None. Council R1 passed (`council/TRIAGE_R1.md`, `council/RESPONSE_R1.md`); the Sol line check is closed (§9). Every
-step is written here or cited at a checked sha. Every step is written here or cited at a checked sha.
+step is written here or cited at a checked sha.
