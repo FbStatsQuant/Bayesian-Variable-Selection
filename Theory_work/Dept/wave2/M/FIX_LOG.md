@@ -34,3 +34,15 @@ Rule: Fable/Astra own fix text; each of the three cross-checks the other two; Fa
 | R0 | FABLE-P0 FB-12 NIT: letter $k$ in L-SCORE(1) row | §0a | Fable | Lead-M | v0.3 |
 | R0 | FABLE-P0 note: "No other result is used" — list elementary facts | §0a closing paragraph | Fable (list) | Lead-M | v0.3 |
 | R0 | Cross-check of Astra + Sol R0 fixes | all v0.2 rows above | — | Fable: agrees with every v0.2 fix (ADV_FABLE_P0 §0a) | v0.3 |
+| R1 | SOL-1 (T-24; S-4 ruling) | §9 T-24 "N/A on this route (A-2 not needed)"; §11 item 1 proviso dropped | Manager wording; Lead-M (D1, D8b) | Astra, Fable AGREE | v1.0 |
+| R1 | SOL-2 = NEON-2 (IG moments vs G1) | §6 Lean note; §10 §6 row | Astra | Fable AGREE; Lead-M | v1.0 |
+| R1 | SOL-2 = NEON-1 (P6 O-form) | §4 Lean note; §10 Lemma L row; §0a LIL cell | Fable (owner) | Astra AGREE (settle); Lead-M | v1.0 |
+| R1 | SOL-3 (registry rows 11/483) | §0a L-SCORE(1) status cell | Lead-M | Astra, Fable AGREE | v1.0 |
+| R1 | OPUS-1 (L-POST draft dependency) | §0a L-POST row; §7 Step 3; §11 item 3 | Lead-M | Astra, Fable AGREE | v1.0 |
+| R1 | OPUS-3 (P* vs candidate law) | §8.1 R-M1(d) | Fable (owner); Astra "sampling event" | Astra (settle), Lead-M | v1.0 |
+| R1 | NEON-3 (`lem:spec`(a)) | §0a L-SCORE(1) row | Lead-M | Astra, Fable AGREE | v1.0 |
+| R1 | OPUS-2 | DECLINED (Manager) | — | — | — |
+| R1 housekeeping | Lead-D (I-1)–(I-3) confirmation | §8.3, (I-3) onset, §11 item 1, §0a Thm D/S cells | Lead-M; edits 2–3 Fable; Lead-S cell Astra | Astra (owner, settle); Fable | v1.0 |
+| R1 housekeeping | L-HELL@0.1 citation | §0a L-HELL row | Lead-M | Astra (re-hashed), Fable AGREE | v1.0 |
+| R1 housekeeping | FB-3 wording (Astra objection) | §5 after (5.2) | Fable (owner; Astra first sentence) | Astra AGREE (settle); Lead-M | v1.0 |
+| R1 housekeeping | T-18 status words; §11 item 4 | header; §9 T-18; §11 | Lead-M | per Manager ruling | v1.0 |

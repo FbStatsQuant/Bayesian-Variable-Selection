@@ -1,9 +1,9 @@
 # Wave 2 Lead-M — PROOF of Thm M (misspecification under A8) and Cor M1 (many candidates)
 
-**Version:** v0.3 (2026-11-28; pre-council fixes from Astra P0, Sol line check, Fable P0 — see `FIX_LOG.md`). **Base:** LOCK v1.0.1 = `f47c99eb` on `dept/theory` (`Theory_work/Dept/wave1_plan/LOCKED_STATEMENTS.md`, = [LS]).
+**Version:** v1.0 (2026-11-28; council R1 PASSED — Opus 9.2/8.9, Sol 9.5/9.6, Neon 9.4/9.3, 0 blocking; R1 corrections per Manager ruling, `council/RESPONSE_R1.md`; pre-council fixes from Astra P0, Sol line check, Fable P0 — see `FIX_LOG.md`). **Base:** LOCK v1.0.1 = `f47c99eb` on `dept/theory` (`Theory_work/Dept/wave1_plan/LOCKED_STATEMENTS.md`, = [LS]).
 **Route:** `MASTER_PROOF_PLAN.md` §3 (= [MPP]), steps M-1 … M-5.
 **Aliases** (as in [MPP] l.5–8): [P1] = T01/T02 `PROOF_v3.tex`, cited here at its copy `Theory_work/Wave3/W3-T03ACC/sources/P1/PROOF_v3.tex` (LF sha16 `585fe943e7766bf0`, identical to the [MPP] pin `…/main@c4ef0dc/Docs/Theory/proofs/T01_T02_contrast_dimension/PROOF_v3.tex`); [W3P] = `Theory_work/Wave3/W3-POST/STATEMENT.md`; [LS], [MPP] as above.
-**Status:** DRAFT (lead-written; Sol line check VERIFIED-WITH-AMENDMENTS, amendments applied, `reviews/LC_sol.md`; proof council pending). Thm M is self-contained modulo the cited
+**Status (T-18 words):** Thm M: **DEFINITIVE** (check record: proof council R1 PASS, Manager ruling 2026-11-28, `council/R1_*.md`, `council/RESPONSE_R1.md`; Sol line check VERIFIED-WITH-AMENDMENTS, amendments applied, `reviews/LC_sol.md`). Cor M1: **PROMISING** — proof complete and council-passed as a reduction, conditional on Thm S and Thm D, which are still in council. Thm M is self-contained modulo the cited
 checked deterministic lemmas and two classical probability theorems (SLLN; Hartman–Wintner LIL). Cor M1 is a reduction to
 Thm D (Lead-D) and Thm S (Lead-S); its status can never exceed theirs.
 **Author of the text:** Lead-M (Opus 5.5). Fix authorship per finding is recorded in `FIX_LOG.md`.
@@ -49,17 +49,17 @@ in the notation used here, without change of content.)
 
 | ID@version | Used where | Exact statement used | Check status (registry / record) |
 |---|---|---|---|
-| L-SCORE(1)@[MPP] v1.0 = [P1] Prop. `prop:closed` (l.155–171), Thm `thm:T01i` (l.173–179), Lemma `lem:spec` (l.90–111) | §1 (1.2), §3 (F1), §5, §7 | $\pi(S)\propto\varpi(S)D_S^{-1/2}(2b_0+Q_S)^{-\nu}$ on $\Omega$; (b) $Q\ge\|(I-P_A)Y\|^2$; (c) for a nonempty model, if $\lambda_{\min}(G)\ge g>0$, $I-\mathsf M\preceq(I-P_A)+\gamma P_A$, $\gamma=(1+1/g)/(n+1)$; (e) $D=\prod_i f(\lambda_i(G))$, $f(\lambda)=((n+1)\lambda+1)/(\lambda+1)$, $1\le D\le(n+1)^{|S|}$ for the model $S$ | [P1] whole-file LF sha16 `585fe943e7766bf0`; `claims.tsv:11,483` PROVED-LOCKED, SAME-FAMILY-ONLY + blind cross-family Sol line check LC-A VERIFIED (`W3-T03ACC/reviews/LC_A_line_check_sol.md:3`; RECONCILIATION row T2, CONSISTENT) |
+| L-SCORE(1)@[MPP] v1.0 = [P1] Prop. `prop:closed` (l.155–171), Thm `thm:T01i` (l.173–179), Lemma `lem:spec` (l.90–111) | §1 (1.2), §3 (F1), §5, §7 | $\pi(S)\propto\varpi(S)D_S^{-1/2}(2b_0+Q_S)^{-\nu}$ on $\Omega$; (a) $Q=Y^\top(I-\mathsf M)Y$; (b) $Q\ge\|(I-P_A)Y\|^2$; (c) for a nonempty model, if $\lambda_{\min}(G)\ge g>0$, $I-\mathsf M\preceq(I-P_A)+\gamma P_A$, $\gamma=(1+1/g)/(n+1)$; (e) $D=\prod_i f(\lambda_i(G))$, $f(\lambda)=((n+1)\lambda+1)/(\lambda+1)$, $1\le D\le(n+1)^{|S|}$ for the model $S$ | [P1] whole-file LF sha16 `585fe943e7766bf0`; `claims.tsv:483` (SOP:TH09-T01T03: the T01–T03 package) PROVED-LOCKED, SAME-FAMILY-ONLY; `claims.tsv:11` (SOP:TH09) is PROVED-CHECKED for T03♯ only. The P1 steps consumed here are checked by the blind cross-family Sol line check LC-A VERIFIED (`W3-T03ACC/reviews/LC_A_line_check_sol.md:3`; RECONCILIATION row T2, CONSISTENT) |
 | L-SCORE(2)@[MPP] v1.0 = [P1] `thm:T01i` (l.173–179, conditionals l.178; l.42–50 and proof l.181 give $z^c_S=X_{c,S}^\top y_c=X_S^\top Cy^r=X_S^\top Y_c$) | §6 (M-3) | given $S$: $v\mid S,y\sim\mathrm{IG}(\nu,\,b_0s_y^2+Q^c_S/2)$ and $\theta_S\mid v,S,y\sim N(nH_S^{-1}z^c_S,\ nvH_S^{-1})$, $z^c_S=X_S^\top Y_c$ | as above (Lean tier 2, axiom G1) |
 | [P1] l.50 (both definitions) and `lem:prior`(a) (l.113–115, l.123–124 for the beta identity) | §1 (1.2)–(1.3), §5, §7 | $w(k)=\tfrac12\binom{2p-1}{k}^{-1}$, $\varpi(S)=w(|S|)/W_K$ | as above |
-| L-HELL@[MPP] v1.0 = `W3-DIST/work/B_transfer/H.md` (H-pop), l.35–37, proof l.44–80 (H.2–H.5) | §6 (M-3) | for Gaussian conditionals sharing the $x$-marginal: $d_H^2(f_{S,\theta,v},f^\dagger)\le(v/\sigma_\dagger^2-1)^2+E_x\min\{1,\Delta(x)^2/(4\sigma_\dagger^2)\}$, with $f^\dagger=f_0$, $\sigma_\dagger^2=\sigma^2_{\mathcal C}$ (H.2–H.5 use only that $f^\dagger$ is a Gaussian linear conditional law with variance $\sigma^2_\dagger>0$ and the same $x$-marginal; [MPP] §1 row L-HELL: "$f^\dagger$ may be $f^*$ or $f_0$") | whole-file LF sha16 `1ca0d39c24eebd49`; `claims.tsv:491` PROVED-CHECKED (Sol `L3_sol_B.md` VERIFIED; council R2); RECONCILIATION D4 |
-| L-POST@1.0 = `Dept/wave2/shared/L-POST.md` item 2 (`dept/theory-w2-S` @ `5da5aea7`, LF sha16 `ae4e89f0b5377bb3`, DRAFT, owner Lead-S; confirmed by Lead-S 2026-11-28), which restates C-PACK SL0 (iii) at $q=\tfrac12$ and (iv) (`Wave1C/C-PACK/lemmas/I4_SL_corollaries.md:24–25`) | §7 (M-4) | $\delta<\tfrac12\Rightarrow\mathrm{MPM}=S_0$ and $S_0$ is the unique maximiser of $\pi$ (HPM $=S_0$ for every tie rule), $\delta=1-\pi(S_0)$, any probability $\pi$ on $\Omega$ | whole-file LF sha16 `8c7f8dadd2025258` (the registry SHA field of line 71 starts `2463cdea` and refers to an earlier text; the two are distinct); `claims.tsv:71` C-PACK:SL0 v1.0.1 PROVED-CHECKED (council C1 Sol 9.0 / Opus 8.7). Final L-POST pin before delivery (§11 item 3) |
+| L-HELL@[MPP] v1.0 = `W3-DIST/work/B_transfer/H.md` (H-pop), l.35–37, proof l.44–80 (H.2–H.5); general-target form in L-HELL@0.1 §3, proof §4 (`Dept/wave2/shared/L-HELL.md`, `dept/theory-w2-D` @ `9077fbea`, LF sha16 `d95b488724553c31`, DRAFT, owner Lead-D; final pin before delivery); (H-id) is not used with $f_0$ | §6 (M-3) | for Gaussian conditionals sharing the $x$-marginal: $d_H^2(f_{S,\theta,v},f^\dagger)\le(v/\sigma_\dagger^2-1)^2+E_x\min\{1,\Delta(x)^2/(4\sigma_\dagger^2)\}$, with $f^\dagger=f_0$, $\sigma_\dagger^2=\sigma^2_{\mathcal C}$ (H.2–H.5 use only that $f^\dagger$ is a Gaussian linear conditional law with variance $\sigma^2_\dagger>0$ and the same $x$-marginal; [MPP] §1 row L-HELL: "$f^\dagger$ may be $f^*$ or $f_0$") | whole-file LF sha16 `1ca0d39c24eebd49`; `claims.tsv:491` PROVED-CHECKED (Sol `L3_sol_B.md` VERIFIED; council R2); RECONCILIATION D4 |
+| L-POST@[MPP] v1.0 = C-PACK SL0 (iii) at $q=\tfrac12$ and (iv) (`Wave1C/C-PACK/lemmas/I4_SL_corollaries.md:24–25`; primary, checked), restated as L-POST@1.0 item 2 (`Dept/wave2/shared/L-POST.md`, `dept/theory-w2-S` @ `5da5aea7`, LF sha16 `ae4e89f0b5377bb3`, DRAFT, owner Lead-S; final pin before delivery) | §7 (M-4) | $\delta<\tfrac12\Rightarrow\mathrm{MPM}=S_0$ and $S_0$ is the unique maximiser of $\pi$ (HPM $=S_0$ for every tie rule), $\delta=1-\pi(S_0)$, any probability $\pi$ on $\Omega$ | whole-file LF sha16 `8c7f8dadd2025258` (the registry SHA field of line 71 starts `2463cdea` and refers to an earlier text; the two are distinct); `claims.tsv:71` C-PACK:SL0 v1.0.1 PROVED-CHECKED (council C1 Sol 9.0 / Opus 8.7). Final L-POST pin before delivery (§11 item 3) |
 | **L-FIX@1.0** (this file, §3; owner Lead-M) | §5–§7 | Lemma F1 (deterministic) + Lemma F2 (a.s.) | NEW; written here; Sol line check VERIFIED (`reviews/LC_sol.md` §3) |
 | **L-LIL@1.0** (this file, §4; owner Lead-M) | §7 | Lemma L | NEW; consumes Hartman–Wintner (named axiom P6) |
 | SLLN (Kolmogorov) | §3 | i.i.d. integrable $W_i$: $n^{-1}\sum_{i\le n}W_i\to EW_1$ a.s. | classical (Mathlib `ProbabilityTheory.strong_law_ae`) |
-| Hartman–Wintner LIL | §4 | i.i.d. $W_i$, $EW_1=0$, $EW_1^2=\varsigma^2<\infty$: $\limsup_n\sum_{i\le n}W_i/\sqrt{2n\log\log n}=\varsigma$ a.s. (one-sided form; applied to $W$ and to $-W$) | classical (Hartman & Wintner 1941); Lean named axiom P6 ([MPP] L-LIL row) |
-| Thm D@Lead-D (`wave2/D/PROOF.md`) | §8 (Cor M1(i)) | [LS] Thm D verbatim, for any sequence of laws satisfying A1–A6 | pending Lead-D (interface: §8.3) |
-| Thm S(a), (b)@Lead-S (`wave2/S/PROOF.md`) | §8 (Cor M1(ii)) | [LS] Thm S verbatim (incl. note 5 thresholds), for any sequence of laws satisfying its hypotheses | pending Lead-S (interface: §8.3) |
+| Hartman–Wintner LIL | §4 | i.i.d. $W_i$, $EW_1=0$, $EW_1^2=\varsigma^2<\infty$: $\limsup_n\sum_{i\le n}W_i/\sqrt{2n\log\log n}=\varsigma$ a.s. (one-sided form; applied to $W$ and to $-W$) | classical (Hartman & Wintner 1941); Lean named axiom P6 ([MPP] L-LIL row), registered in O-form (LEAN_PLAN §2; see the §4 Lean note) |
+| Thm D@Lead-D (`wave2/D/PROOF.md`) | §8 (Cor M1(i)) | [LS] Thm D verbatim, for any sequence of laws satisfying A1–A6 | Lead-D DRAFT, council pending; interfaces confirmed (§8.3) |
+| Thm S(a), (b)@Lead-S (`wave2/S/PROOF.md`) | §8 (Cor M1(ii)) | [LS] Thm S verbatim (incl. note 5 thresholds), for any sequence of laws satisfying its hypotheses | Lead-S interfaces confirmed (§8.3); R1 PASS per Manager ruling (`dept/theory-w2-S` at `437296c2`, council/RESPONSE_R1.md:4); final delivery pending |
 
 No other result is used beyond elementary facts (Cauchy interlacing; continuity of eigenvalues and of the matrix inverse; the mean and variance of an inverse-gamma law; Markov's and Chebyshev's inequalities; the law of total variance). In particular (T-15) no Gaussian-likelihood identity of the truth ($E^*[m_b/f_0]=1$, exact
 $\chi^2$ laws, truncated moments) is used anywhere in §2–§7: the response law under A8 is arbitrary.
@@ -232,7 +232,11 @@ $\mathbb Z_S^\top u$ is a subvector of $\sum_iZ_iu_i$. $\square$
 *Why raw uncentred $Z$ (T-32).* $\sum_iZ_iu_i$ is a sum of i.i.d. mean-zero vectors, so the i.i.d. LIL applies directly;
 no LIL is applied to empirically centred products. The moment bookkeeping is exactly [LS] Thm M(iii): the intercept
 coordinate needs only $Eu^2<\infty$ (automatic), the others $E(x_j^2u^2)<\infty$ (T-16). *Lean:* tier 3 (named axiom P6,
-Hartman–Wintner; only the upper half is used).
+Hartman–Wintner; only the upper half is used). The paper proof uses the classical theorem with its exact constant. LEAN_PLAN §2
+registers P6 in the weaker O-form, $\sum_{i\le n}\xi_i=O(\sqrt{n\log\log n})$ a.s., where the constant may depend on the path.
+Applied to $W_j$ and to $-W_j$ for $j=0,\dots,k$, it gives (4.1) with a pathwise constant $C(\omega)<\infty$ in place of $2(V+1)$.
+Then $4(V+1)/\lambda_{\min}(\Gamma)$ in (7.1) and $C_1$ in (7.2) become pathwise constants; $C_2$ is unchanged. §7 needs no other
+change: it uses only that the gain is $O(\log\log n)$ on the path, against the Occam factor $\tfrac d2\log(n+1)$.
 
 ---
 
@@ -254,8 +258,8 @@ $n\ge N_S(\omega)$, and since $\nu\ge n/2$,
 $$\log\pi(S)\le\log\frac{\pi(S)}{\pi(\mathcal C)}\le\log c_k+\frac k2\log(n+1)-\frac n2\log\Big(1+\frac{\eta_S}2\Big)\xrightarrow[n\to\infty]{}-\infty .\tag{5.2}$$
 So $\pi(S)\to0$ for each of the finitely many $S\not\supseteq T$, and
 $$\Pi(S\not\supseteq S_0^{\mathcal C}\mid D_n^{\mathcal C})=\sum_{S\not\supseteq T}\pi(S)\to0\qquad\text{on }\Omega_0 .$$
-This is (ii), almost surely (T-16: stronger than SL Cor 2's in-probability inclusion). (On each path the bound
-(5.2) decays exponentially in $n$ from the index $N_S(\omega)$ on. That index is random and is not controlled, so no rate is claimed.) $\square$
+This is (ii), almost surely (T-16: stronger than SL Cor 2's in-probability inclusion). (For each such $S$, exponentiating (5.2) gives $\pi(S)\le c_k(n+1)^{k/2}(1+\eta_S/2)^{-n/2}$ for $n\ge N_S(\omega)$. This upper bound
+decays exponentially in $n$, but its onset $N_S(\omega)$ depends on the path and is not controlled, so Thm M claims no rate.) $\square$
 
 *Lean:* tier 1 given Lemma F2 (the limit argument is a deterministic $\epsilon$–$N$ statement on a fixed path).
 
@@ -318,7 +322,7 @@ $\Pi\{\|b_S-\beta^{\mathcal C}_S\|^2>t\mid S\}\to0$ for every $t>0$.
 eventual indices for the bounds (e.g. $N'(\omega,\epsilon)$) may depend on $\epsilon$, but the event $\Omega_0$ is fixed. So the single null set $\Omega_0^c$ serves all $\epsilon>0$ at once (no countable
 union over $\epsilon$ is needed; equivalently, rational $\epsilon$ plus monotonicity of $\epsilon\mapsto\Pi\{d_H>\epsilon\}$ gives the same). This is (i). $\square$
 
-*Lean:* Step 1 tier 2 (L-HELL, Gaussian affinity, axiom G1); Steps 2–3 tier 2 (IG and Gaussian moments, axiom G1) plus
+*Lean:* Step 1 tier 2 (L-HELL, Gaussian affinity, axiom G1); Steps 2–3 tier 2 (for $r=1,2$ and $\nu>2$, the IG density and [P1] `lem:IGint` give $E[v^r\mid S]=B_n^r\Gamma(\nu-r)/\Gamma(\nu)$; the Gamma recurrence gives the displayed mean and variance. LEAN_PLAN P4 concerns real-shape Gamma/IG bounds. Step 3 uses the mean and covariance of the Gaussian law in L-SCORE(2), whose derivation uses G1(c)) plus
 tier 1 linear algebra; Step 4 tier 1.
 
 ---
@@ -354,7 +358,7 @@ since $d\ge1$. So $\pi(S)\to0$ for each of the finitely many $S\supsetneq T$.
 
 **Step 3 (assembly).** $1-\pi(T)=\sum_{S\not\supseteq T}\pi(S)+\sum_{S\supsetneq T}\pi(S)\to0$ on $\Omega_0\cap\Omega_1$ by §5 and (7.2). This is
 $\Pi(S_0^{\mathcal C}\mid D_n^{\mathcal C})\to1$ a.s. Hence for every $\omega\in\Omega_0\cap\Omega_1$ there is $N_2(\omega)$ with $1-\pi(T)<\tfrac12$ for
-$n\ge N_2(\omega)$, and L-POST item 2 (= SL0 (iii) at $q=\tfrac12$ and (iv), applied to the probability $\pi$ on $\Omega=2^{\mathcal C}\ni T$) gives
+$n\ge N_2(\omega)$, and SL0 (iii) at $q=\tfrac12$ and (iv) (restated as L-POST@1.0 item 2), applied to the probability $\pi$ on $\Omega=2^{\mathcal C}\ni T$, give
 $\mathrm{MPM}=T$ and $\mathrm{HPM}=T$ (for every tie rule) for all $n\ge N_2(\omega)$. "For all large $n$" depends on $\omega$ (T-28). $\square$
 
 *Remarks.* (1) Without A8(b), $\|\mathbb Z_S^\top u\|=o(n)$ a.s. by the SLLN only, which does not beat the $\tfrac d2\log n$
@@ -378,7 +382,9 @@ $(\alpha',\beta',\sigma'^2):=(\alpha_{\mathcal C},\beta^{\mathcal C},\sigma^2_{\
 - (c) A10 is A2 for this problem with $s:=s_{\mathcal C}$; $2\le p'\le n^A$ is A3;
 - (d) the posterior $\Pi(\cdot\mid D_n^{\mathcal C})$ is, data set by data set, the method's posterior on the data $(y,X')$ of this
   problem (the engine sees only $(y,X_{\mathcal C})$, with $p$ replaced by $p'$), and the proof domain and the failure
-  convention of [LS] §0 are the same;
+  convention of [LS] §0 are the same. Every posterior quantity in the conclusions of Thm D and Thm S for this problem is a
+  function of $D_n^{\mathcal C}$ alone. So each sampling event in those conclusions has the form $\{D_n^{\mathcal C}\in B\}$, and its $P^*$-probability is its
+  probability under the law of the candidate data $(x'_i,y_i)_{i\le n}$, which is the law to which the two theorems are applied;
 - (e) A4 and A5 for the candidate problem follow from the full-design A4, A5 whenever those hold (with the same $L$,
   $c_\psi$ and thresholds $n_c$). A6 and A7′ for the candidate problem are hypotheses, not consequences.
 
@@ -408,12 +414,12 @@ $\beta^*_j+\gamma_j=0$) describe the target $S_0^{\mathcal C}$ only (under A1, $
 stand-in" carries candidate A7′(a) and a strong projected effect ((ii)(a)); "drops a cancelled predictor" carries candidate
 A7′(a)+(b) ((ii)(b)). Part (i) makes no coefficient or support claim.
 
-### 8.3 Interfaces with Lead-S and Lead-D (Lead-S confirmed (I-1)–(I-3) on 2026-11-28 at `dept/theory-w2-S` `5da5aea7`; Lead-D pending; §11 item 1)
+### 8.3 Interfaces with Lead-S and Lead-D (confirmed on 2026-11-28 by Lead-S at `dept/theory-w2-S` `5da5aea7` and by Lead-D at `dept/theory-w2-D` `9077fbea`; §11 item 1)
 
 Cor M1 consumes Thm D and Thm S **as stated in [LS]**, and needs from their proofs only the following, which are properties of the
 locked statements: (I-1) the theorems hold for **every** sequence of laws of $(x,y)$ satisfying their hypotheses (the law
 and $p$ may depend on $n$); (I-2) the posterior is the method's posterior on the design actually fed to the engine, with
-$p$ = its raw number of columns, with retention and exceptional-data conventions as in [LS] §0, and no property of predictors outside the design is used; (I-3) use [LS] Thm D notes 1–2 and Thm S note 5 with candidate parameters throughout. In D, $c_H,M_0$ depend only on $(s_{\mathcal C},A,L,c_\psi,\bar b)$. For each fixed $M\ge M_0$, $n_0(M)$ also accounts for $M$ and the candidate onset at $c=C_qM+1$ and enforces $n\ge3$ and $\sqrt n/\log n\ge M$. Here $C_q=2(s_{\mathcal C}(A+2)+4)/\log2$. In S, $C_{\rm sel}$ depends only on $(s_{\mathcal C},A)$, while $K_\varepsilon,n'_\varepsilon$ depend only on $(\varepsilon,s_{\mathcal C},A,L,c_\psi,\bar b,\varphi,C_\beta)$. The onset for (a) is $\max\{n_{C_q+1},n'_\varepsilon\}$; (b) additionally takes the maximum with the candidate $n_\beta$. Lemma R-M1 verifies the hypotheses of these two applications. Cor M1 introduces no new lemma and duplicates none of Lead-S's or Lead-D's machinery.
+$p$ = its raw number of columns, with retention and exceptional-data conventions as in [LS] §0, and no property of predictors outside the design is used; (I-3) use [LS] Thm D notes 1–2 and Thm S note 5 with candidate parameters throughout. In D, $c_H,M_0$ depend only on $(s_{\mathcal C},A,L,c_\psi,\bar b)$. For each fixed $M\ge M_0$, $n_0(M)$ also accounts for $M$ and the candidate onset at $c=C_qM+1$ and enforces $n\ge3$ and $\sqrt n/\log n\ge M$ (Lead-D, `wave2/D/PROOF.md` l.163–165 at `9077fbea`: $n_0(M)=\max\{n_0^{\rm A},\ n_{C_qM+1},\ n_M\}$, where $n_0^{\rm A}$ depends only on the constants $(s_{\mathcal C},A,L,c_\psi,\bar b)$, $n_{C_qM+1}$ is the candidate A4–A5 onset at $c=C_qM+1$ (the larger one if the A4 and A5 onsets differ), and $n_M=\min\{N\ge8:\sqrt N/\log N\ge M\}$). Here $C_q=2(s_{\mathcal C}(A+2)+4)/\log2$. In S, $C_{\rm sel}$ depends only on $(s_{\mathcal C},A)$, while $K_\varepsilon,n'_\varepsilon$ depend only on $(\varepsilon,s_{\mathcal C},A,L,c_\psi,\bar b,\varphi,C_\beta)$. The onset for (a) is $\max\{n_{C_q+1},n'_\varepsilon\}$; (b) additionally takes the maximum with the candidate $n_\beta$. Lemma R-M1 verifies the hypotheses of these two applications. Cor M1 introduces no new lemma and duplicates none of Lead-S's or Lead-D's machinery.
 
 ---
 
@@ -438,13 +444,13 @@ $p$ = its raw number of columns, with retention and exceptional-data conventions
 | T-15 | Yes | §0a last paragraph; §5–§7 use sample moment limits, LIL, deterministic inequalities and moments under the coded conditional posterior; L-HELL compares two working Gaussian laws |
 | T-16 | Yes | §5 ((ii) is a.s.); §4 and §7 (moment bookkeeping: intercept needs $Eu^2<\infty$ only) |
 | T-17 | Yes | "high-dimensional" only (§8) |
-| T-18 | Yes | header status DRAFT; cited files by registry claim + checked sha (§0a) |
+| T-18 | Yes | header status: Thm M DEFINITIVE with check record (council R1), Cor M1 PROMISING (conditional on Thm D / Thm S); cited files by registry claim + checked sha (§0a); stale source headers (`H.md` l.3, [P1] l.31) reconciled by RECONCILIATION D4, T2 |
 | T-19 | N/A | (Cor S1 only) |
 | T-20 | N/A | (Thm S constants) |
 | T-21 | Yes | Lemma M0(e) and its remark |
 | T-22 | Yes | §1 first paragraph: one fixed law, one i.i.d. sequence |
 | T-23 | Cor M1 | §8.2 (candidate $n_c$ at $c=C_qM+1$, resp. $C_q+1$) |
-| T-24 | Cor M1(ii) | inherited from Thm S primary route (A-2 replacement design), nothing added |
+| T-24 | Cor M1(ii) | N/A on this route (A-2 not needed): Thm S is proved via the uniform route L-RAND(U) (`wave2/shared/L-RAND.md`), approved by the Manager; Thm M does not use it. |
 | T-25 | Cor M1 | inherited (label crosswalk inside Lead-D/Lead-S) |
 | T-26 | Cor M1 | §8.2, §8.3 (I-3): Thm D onset at $c=C_qM+1$ and $n\ge3$, $\sqrt n/\log n\ge M$; Thm S(a) at $c=C_q+1$; (ii)(b) adds candidate $n_\beta$ |
 | T-27 | N/A | (Prop. LB) |
@@ -463,14 +469,15 @@ $p$ = its raw number of columns, with retention and exceptional-data conventions
 | Lemma M0 | 1 | none (quadratic minimisation in $\mathbb R^{k+1}$) |
 | Lemma F1 | 1 | [P1] `lem:spec` (Lean module of L-SCORE, tier 1) |
 | Lemma F2 | 2 | Mathlib SLLN; continuity of inverse/eigenvalues |
-| Lemma L | 3 | P6 (Hartman–Wintner LIL, upper half) |
+| Lemma L | 3 | P6 (Hartman–Wintner LIL, one-sided; registered in O-form, so in Lean the constants of (4.1) and (7.1) and $C_1$ of (7.2) are pathwise; §4 Lean note) |
 | §5 (ii) | 1 on top of F1, F2 | — |
-| §6 (i) | 2 | G1 (Gaussian/IG conditional posterior and affinity; L-SCORE(2), L-HELL) |
+| §6 (i) | 2 | Gaussian affinity via G1(a), L-HELL; conditional Gaussian law via L-SCORE(2), G1(c); IG moments via [P1] `lem:IGint` and the Gamma recurrence (see P4 for real-shape IG bounds) |
 | §7 (iii) | 1 on top of F1, F2, L | L-POST (tier 1) |
 | §8 Cor M1 | as Thm D / Thm S | inherits |
 
 ## 11. Open items (none believed fatal)
 
-1. **Interfaces (I-1)–(I-3) with Lead-S and Lead-D** (§8.3): Lead-S CONFIRMED all three (2026-11-28, `5da5aea7`; Thm S's per-row proof quantifies over every sequence of laws, $s_0=s_0(n)$ handled by a max over $s_0$; the note-5 thresholds $n^{(a)}_\varepsilon=\max\{n_{C_q+1},n'_\varepsilon\}$, $n^{(b)}_\varepsilon=\max\{n_{C_q+1},n_\beta,n'_\varepsilon\}$ match (I-3)). Lead-S's proviso: its S-4 route change (uniform fixed-design L-RAND(U), no statement change) awaits a Manager ruling; Lead-S will report any interface change. Lead-D: pending. Cor M1's status is capped by the status of Thm D and Thm S.
+1. **Interfaces (I-1)–(I-3) with Lead-S and Lead-D** (§8.3): Lead-S CONFIRMED all three (2026-11-28, `5da5aea7`; Thm S's per-row proof quantifies over every sequence of laws, $s_0=s_0(n)$ handled by a max over $s_0$; the note-5 thresholds $n^{(a)}_\varepsilon=\max\{n_{C_q+1},n'_\varepsilon\}$, $n^{(b)}_\varepsilon=\max\{n_{C_q+1},n_\beta,n'_\varepsilon\}$ match (I-3)). Lead-S's S-4 route (uniform fixed-design L-RAND(U) plus a max over $s_0$; no statement change) is approved by the Manager, and L-RAND (U), (Q) are registered in `wave2/shared/L-RAND.md`. Lead-D CONFIRMED all three (2026-11-28, `9077fbea`; the bound is uniform over the laws meeting A1–A6 at each $n$; in Lead-D's proof $c_H,M_0$ depend only on $(s,A,c_\psi,\bar b)$, a fortiori on the [LS] list $(s,A,L,c_\psi,\bar b)$, here with $s=s_{\mathcal C}$; caveats $2\le|\mathcal C|\le n^A$ and A1 for $(x_{\mathcal C},y)$, both built into Cor M1 and R-M1(a)). Cor M1's status is capped by the status of Thm D and Thm S.
 2. **Sol line check of the KEY steps M-1 … M-4** ([MPP] §0 item 3): done, VERIFIED-WITH-AMENDMENTS (`reviews/LC_sol.md`); all amendments applied in v0.2 (`FIX_LOG.md` R0).
-3. **L-POST version pin:** re-pointed to L-POST@1.0 item 2 (Lead-S, `5da5aea7`, DRAFT); only the level $q=\tfrac12$ is used, so no general-$q$ item is needed. The checked source SL0 (iii), (iv) stays cited (registry PROVED-CHECKED). Lead-S will send the final commit to pin before delivery.
+3. **L-POST version pin:** SL0 (iii), (iv) is the primary (checked) source, restated as L-POST@1.0 item 2 (Lead-S, `5da5aea7`, DRAFT); only the level $q=\tfrac12$ is used, so no general-$q$ item is needed. The checked source SL0 (iii), (iv) stays cited (registry PROVED-CHECKED). Lead-S will send the final commit to pin before delivery.
+4. **Pin update after Lead-S and Lead-D deliver** (Manager ruling R1): pin the final L-POST / L-HELL versions and clear the conditional on Cor M1 in one commit; no council round unless a pinned interface changes in substance (T-24 is already resolved by the S-4 ruling).
