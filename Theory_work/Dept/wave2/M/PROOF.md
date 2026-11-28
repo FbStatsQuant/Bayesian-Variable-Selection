@@ -1,7 +1,8 @@
 # Wave 2 Lead-M — PROOF of Thm M (misspecification under A8) and Cor M1 (many candidates)
 
-**Version:** v0.2 (2026-11-28; pre-council fixes from Astra P0, Sol line check, Fable P0 — see `FIX_LOG.md`). **Base:** LOCK v1.0.1 = `f47c99eb` on `dept/theory` (`Theory_work/Dept/wave1_plan/LOCKED_STATEMENTS.md`, = [LS]).
+**Version:** v0.3 (2026-11-28; pre-council fixes from Astra P0, Sol line check, Fable P0 — see `FIX_LOG.md`). **Base:** LOCK v1.0.1 = `f47c99eb` on `dept/theory` (`Theory_work/Dept/wave1_plan/LOCKED_STATEMENTS.md`, = [LS]).
 **Route:** `MASTER_PROOF_PLAN.md` §3 (= [MPP]), steps M-1 … M-5.
+**Aliases** (as in [MPP] l.5–8): [P1] = T01/T02 `PROOF_v3.tex`, cited here at its copy `Theory_work/Wave3/W3-T03ACC/sources/P1/PROOF_v3.tex` (LF sha16 `585fe943e7766bf0`, identical to the [MPP] pin `…/main@c4ef0dc/Docs/Theory/proofs/T01_T02_contrast_dimension/PROOF_v3.tex`); [W3P] = `Theory_work/Wave3/W3-POST/STATEMENT.md`; [LS], [MPP] as above.
 **Status:** DRAFT (lead-written; Sol line check VERIFIED-WITH-AMENDMENTS, amendments applied, `reviews/LC_sol.md`; proof council pending). Thm M is self-contained modulo the cited
 checked deterministic lemmas and two classical probability theorems (SLLN; Hartman–Wintner LIL). Cor M1 is a reduction to
 Thm D (Lead-D) and Thm S (Lead-S); its status can never exceed theirs.
@@ -48,7 +49,7 @@ in the notation used here, without change of content.)
 
 | ID@version | Used where | Exact statement used | Check status (registry / record) |
 |---|---|---|---|
-| L-SCORE(1)@[MPP] v1.0 = [P1] Prop. `prop:closed` (l.155–171), Thm `thm:T01i` (l.173–179), Lemma `lem:spec` (l.90–111) | §1 (1.2), §3 (F1), §5, §7 | $\pi(S)\propto\varpi(S)D_S^{-1/2}(2b_0+Q_S)^{-\nu}$ on $\Omega$; (b) $Q\ge\|(I-P_A)Y\|^2$; (c) for a nonempty model, if $\lambda_{\min}(G)\ge g>0$, $I-\mathsf M\preceq(I-P_A)+\gamma P_A$, $\gamma=(1+1/g)/(n+1)$; (e) $D=\prod_i f(\lambda_i(G))$, $f(\lambda)=((n+1)\lambda+1)/(\lambda+1)$, $1\le D\le(n+1)^k$ | [P1] whole-file LF sha16 `585fe943e7766bf0`; `claims.tsv:11,483` PROVED-LOCKED, SAME-FAMILY-ONLY + blind cross-family Sol line check LC-A VERIFIED (`W3-T03ACC/reviews/LC_A_line_check_sol.md:3`; RECONCILIATION row T2, CONSISTENT) |
+| L-SCORE(1)@[MPP] v1.0 = [P1] Prop. `prop:closed` (l.155–171), Thm `thm:T01i` (l.173–179), Lemma `lem:spec` (l.90–111) | §1 (1.2), §3 (F1), §5, §7 | $\pi(S)\propto\varpi(S)D_S^{-1/2}(2b_0+Q_S)^{-\nu}$ on $\Omega$; (b) $Q\ge\|(I-P_A)Y\|^2$; (c) for a nonempty model, if $\lambda_{\min}(G)\ge g>0$, $I-\mathsf M\preceq(I-P_A)+\gamma P_A$, $\gamma=(1+1/g)/(n+1)$; (e) $D=\prod_i f(\lambda_i(G))$, $f(\lambda)=((n+1)\lambda+1)/(\lambda+1)$, $1\le D\le(n+1)^{|S|}$ for the model $S$ | [P1] whole-file LF sha16 `585fe943e7766bf0`; `claims.tsv:11,483` PROVED-LOCKED, SAME-FAMILY-ONLY + blind cross-family Sol line check LC-A VERIFIED (`W3-T03ACC/reviews/LC_A_line_check_sol.md:3`; RECONCILIATION row T2, CONSISTENT) |
 | L-SCORE(2)@[MPP] v1.0 = [P1] `thm:T01i` (l.173–179, conditionals l.178; l.42–50 and proof l.181 give $z^c_S=X_{c,S}^\top y_c=X_S^\top Cy^r=X_S^\top Y_c$) | §6 (M-3) | given $S$: $v\mid S,y\sim\mathrm{IG}(\nu,\,b_0s_y^2+Q^c_S/2)$ and $\theta_S\mid v,S,y\sim N(nH_S^{-1}z^c_S,\ nvH_S^{-1})$, $z^c_S=X_S^\top Y_c$ | as above (Lean tier 2, axiom G1) |
 | [P1] l.50 (both definitions) and `lem:prior`(a) (l.113–115, l.123–124 for the beta identity) | §1 (1.2)–(1.3), §5, §7 | $w(k)=\tfrac12\binom{2p-1}{k}^{-1}$, $\varpi(S)=w(|S|)/W_K$ | as above |
 | L-HELL@[MPP] v1.0 = `W3-DIST/work/B_transfer/H.md` (H-pop), l.35–37, proof l.44–80 (H.2–H.5) | §6 (M-3) | for Gaussian conditionals sharing the $x$-marginal: $d_H^2(f_{S,\theta,v},f^\dagger)\le(v/\sigma_\dagger^2-1)^2+E_x\min\{1,\Delta(x)^2/(4\sigma_\dagger^2)\}$, with $f^\dagger=f_0$, $\sigma_\dagger^2=\sigma^2_{\mathcal C}$ (H.2–H.5 use only that $f^\dagger$ is a Gaussian linear conditional law with variance $\sigma^2_\dagger>0$ and the same $x$-marginal; [MPP] §1 row L-HELL: "$f^\dagger$ may be $f^*$ or $f_0$") | whole-file LF sha16 `1ca0d39c24eebd49`; `claims.tsv:491` PROVED-CHECKED (Sol `L3_sol_B.md` VERIFIED; council R2); RECONCILIATION D4 |
@@ -56,11 +57,11 @@ in the notation used here, without change of content.)
 | **L-FIX@1.0** (this file, §3; owner Lead-M) | §5–§7 | Lemma F1 (deterministic) + Lemma F2 (a.s.) | NEW; written here; Sol line check VERIFIED (`reviews/LC_sol.md` §3) |
 | **L-LIL@1.0** (this file, §4; owner Lead-M) | §7 | Lemma L | NEW; consumes Hartman–Wintner (named axiom P6) |
 | SLLN (Kolmogorov) | §3 | i.i.d. integrable $W_i$: $n^{-1}\sum_{i\le n}W_i\to EW_1$ a.s. | classical (Mathlib `ProbabilityTheory.strong_law_ae`) |
-| Hartman–Wintner LIL | §4 | i.i.d. $W_i$, $EW_1=0$, $EW_1^2=\varsigma^2<\infty$: $\limsup_n|\sum_{i\le n}W_i|/\sqrt{2n\log\log n}=\varsigma$ a.s. | classical (Hartman & Wintner 1941); Lean named axiom P6 ([MPP] L-LIL row) |
+| Hartman–Wintner LIL | §4 | i.i.d. $W_i$, $EW_1=0$, $EW_1^2=\varsigma^2<\infty$: $\limsup_n\sum_{i\le n}W_i/\sqrt{2n\log\log n}=\varsigma$ a.s. (one-sided form; applied to $W$ and to $-W$) | classical (Hartman & Wintner 1941); Lean named axiom P6 ([MPP] L-LIL row) |
 | Thm D@Lead-D (`wave2/D/PROOF.md`) | §8 (Cor M1(i)) | [LS] Thm D verbatim, for any sequence of laws satisfying A1–A6 | pending Lead-D (interface: §8.3) |
 | Thm S(a), (b)@Lead-S (`wave2/S/PROOF.md`) | §8 (Cor M1(ii)) | [LS] Thm S verbatim (incl. note 5 thresholds), for any sequence of laws satisfying its hypotheses | pending Lead-S (interface: §8.3) |
 
-No other result is used. In particular (T-15) no Gaussian-likelihood identity of the truth ($E^*[m_b/f_0]=1$, exact
+No other result is used beyond elementary facts (Cauchy interlacing; continuity of eigenvalues and of the matrix inverse; the mean and variance of an inverse-gamma law; Markov's and Chebyshev's inequalities; the law of total variance). In particular (T-15) no Gaussian-likelihood identity of the truth ($E^*[m_b/f_0]=1$, exact
 $\chi^2$ laws, truncated moments) is used anywhere in §2–§7: the response law under A8 is arbitrary.
 
 ---
@@ -69,7 +70,7 @@ $\chi^2$ laws, truncated moments) is used anywhere in §2–§7: the response la
 
 Throughout §1–§7, A8(a) holds. Write $k:=|\mathcal C|$, $2\le k<\infty$, relabel $\mathcal C=\{1,\dots,k\}$ and write
 $x:=x_{\mathcal C}\in\mathbb R^k$, $x_i:=x_{\mathcal C,i}$. The pairs $(x_i,y_i)$, $i=1,2,\dots$, are **one** i.i.d. sequence
-from a fixed law $P$ (T-22); all a.s. statements refer to this sequence, and $D_n^{\mathcal C}=\{(x_i,y_i)\}_{i\le n}$.
+from a fixed law $P$ (T-22; $P$ is the $P^*$ of [LS] Thm M); all a.s. statements refer to this sequence, and $D_n^{\mathcal C}=\{(x_i,y_i)\}_{i\le n}$.
 
 *Population objects.* $m:=Ex$, $\Sigma:=\operatorname{Var}(x)\succ0$, $c_{xy}:=\operatorname{Cov}(x,y)$, $\tau^2:=\operatorname{Var}(y)$,
 $D_\infty:=\operatorname{diag}(\Sigma_{jj})^{1/2}$, $R:=D_\infty^{-1}\Sigma D_\infty^{-1}=\operatorname{Corr}(x)$.
@@ -105,8 +106,10 @@ since $1\le\binom{2k-1}{j}\le\binom{2k-1}{k}$ for $0\le j\le k$. Given $S$, a dr
 response-scale coefficient on the standardised columns, $v$ the response-scale variance) is mapped to original units by
 $b_j:=\theta_j/\hat s_j$ ($j\in S$), $b_j:=0$ ($j\notin S$), plug-in intercept $\hat a:=\bar y-\bar x^\top b$, and defines
 $$f(x,y)=P_x(dx)\,\phi(y;\hat a+x^\top b,v)=P_x(dx)\,\phi(y;\bar y+(x-\bar x)^\top b,v)\qquad([LS]\ \S0).$$
-Data sets outside the proof domain are failures in every statement ([LS] §0); Lemma F2(a) shows that a.s. only finitely many
-$n$ are such, so they do not affect any limit (T-10).
+Data sets outside the proof domain are failures in every statement ([LS] §0). Data sets in the proof domain with $p_{\rm ret}<k$
+or $n<2k$ are not described by (1.2): the engine then uses $p_{\rm ret}$ columns, or a cap $K<k$. By Lemma F2(a), almost surely
+only finitely many $n$ are of either kind. Every statement of Thm M is a limit as $n\to\infty$ along one path, so these $n$ do
+not affect it (T-10).
 
 ---
 
@@ -122,7 +125,8 @@ $n$ are such, so they do not affect any limit (T-10).
 - (d) (*Risk gap.*) If $S\not\supseteq T$ then $\sigma^2_S>\sigma^2_{\mathcal C}$, i.e. $\rho^2_S<\rho^2_{\mathcal C}$.
 - (e) (*Log score; the definition of $f_0$.*) For $(a,b,s^2)\in\mathbb R\times\mathbb R^k\times(0,\infty)$,
   $L(a,b,s^2):=E\log\phi(y;a+x^\top b,s^2)=-\tfrac12\log(2\pi s^2)-E(y-a-x^\top b)^2/(2s^2)$ is finite and is uniquely
-  maximised at $(\alpha_{\mathcal C},\beta^{\mathcal C},\sigma^2_{\mathcal C})$.
+  maximised at $(\alpha_{\mathcal C},\beta^{\mathcal C},\sigma^2_{\mathcal C})$. Distinct parameters give distinct laws $P_x(dx)\phi(y;a+x^\top b,s^2)$: if
+  $a+x^\top b=a'+x^\top b'$ $P_x$-a.s., then $\operatorname{Var}((b-b')^\top x)=0$, so $b=b'$ by $\Sigma\succ0$, and then $a=a'$. So the maximising law $f_0$ is unique.
 
 *Proof.* (a) $r_S(a,b):=E(y-a-x_S^\top b)^2$ is a finite quadratic in $(a,b)$ with Hessian $2\Gamma_S$. $\Gamma_S\succ0$:
 for $(a,b)\ne0$, $(a,b^\top)\Gamma_S(a,b^\top)^\top=E(a+x_S^\top b)^2=(a+m_S^\top b)^2+b^\top\Sigma_Sb>0$, because $\Sigma_S$ is a principal
@@ -214,13 +218,13 @@ other quantity in the theorem (T-28). (2) All "eventually" statements are pathwi
 
 **Lemma L.** Assume A8(a) and A8(b). Put $W:=Zu\in\mathbb R^{k+1}$ (raw, **uncentred** $Z=(1,x^\top)^\top$, $u=\varepsilon_{\mathcal C}$) and
 $V:=E\|W\|^2=E u^2+\sum_{j\in\mathcal C}E(x_j^2u^2)<\infty$. There is an event $\Omega_1$ with $P(\Omega_1)=1$ such that for every
-$\omega\in\Omega_1$ there is $N_1(\omega)<\infty$ with
+$\omega\in\Omega_1$ there is $3\le N_1(\omega)<\infty$ with
 $$\Big\|\sum_{i\le n}Z_iu_i\Big\|^2\le2(V+1)\,n\log\log n\qquad\text{for all }n\ge N_1(\omega).\tag{4.1}$$
 In particular $\|\mathbb Z_S^\top u\|^2\le2(V+1)n\log\log n$ for every $S\subseteq\mathcal C$ and $n\ge N_1(\omega)$, where $u=(u_1,\dots,u_n)^\top$.
 
 *Proof.* The coordinates $W_j$, $j=0,\dots,k$ ($Z_0\equiv1$), satisfy $EW_j=0$ (Lemma M0(b)) and $EW_j^2=E(Z_j^2u^2)<\infty$
-($j=0$: $Eu^2=\sigma^2_{\mathcal C}$; $j\ge1$: A8(b)), and $(W_{i,j})_{i\ge1}$ is i.i.d. By the Hartman–Wintner LIL (applied to
-$W_j$; the $\limsup$ of $|\cdot|$ is the larger of the $\limsup$s for $W_j$ and $-W_j$, which are equal), there is a
+($j=0$: $Eu^2=\sigma^2_{\mathcal C}$; $j\ge1$: A8(b)), and $(W_{i,j})_{i\ge1}$ is i.i.d. By the Hartman–Wintner LIL (one-sided form, applied to
+$W_j$ and to $-W_j$; the $\limsup$ of $|\cdot|$ is the larger of the two one-sided $\limsup$s, which are equal), there is a
 probability-one event on which $\limsup_n(\sum_{i\le n}W_{i,j})^2/(2n\log\log n)=EW_j^2$ when $EW_j^2>0$. If $EW_j^2=0$, then $W_{i,j}=0$ almost surely for all $i$ (countable intersection), giving the same squared $\limsup$, $0$. Let $\Omega_1$ be the intersection over
 $j=0,\dots,k$. On $\Omega_1$, for all large $n$, $(\sum_{i\le n}W_{i,j})^2\le(EW_j^2+\tfrac1{k+1})\,2n\log\log n$ for each $j$; sum over $j$.
 $\mathbb Z_S^\top u$ is a subvector of $\sum_iZ_iu_i$. $\square$
@@ -250,8 +254,8 @@ $n\ge N_S(\omega)$, and since $\nu\ge n/2$,
 $$\log\pi(S)\le\log\frac{\pi(S)}{\pi(\mathcal C)}\le\log c_k+\frac k2\log(n+1)-\frac n2\log\Big(1+\frac{\eta_S}2\Big)\xrightarrow[n\to\infty]{}-\infty .\tag{5.2}$$
 So $\pi(S)\to0$ for each of the finitely many $S\not\supseteq T$, and
 $$\Pi(S\not\supseteq S_0^{\mathcal C}\mid D_n^{\mathcal C})=\sum_{S\not\supseteq T}\pi(S)\to0\qquad\text{on }\Omega_0 .$$
-This is (ii), almost surely (T-16: stronger than SL Cor 2's in-probability inclusion). The decay in (5.2) is
-exponential in $n$. $\square$
+This is (ii), almost surely (T-16: stronger than SL Cor 2's in-probability inclusion). (On each path the bound
+(5.2) decays exponentially in $n$ from the index $N_S(\omega)$ on. That index is random and is not controlled, so no rate is claimed.) $\square$
 
 *Lean:* tier 1 given Lemma F2 (the limit argument is a deterministic $\epsilon$–$N$ statement on a fixed path).
 
@@ -269,7 +273,13 @@ so all events below are measurable.)
 
 **Step 1 (Hellinger reduction; L-HELL with $f^\dagger=f_0$; the plug-in intercept and the cross term, T-2).** By L-HELL,
 $$d_H^2(f,f_0)\le\Big(\frac v{\sigma^2_{\mathcal C}}-1\Big)^2+\frac{E_x\Delta(x)^2}{4\sigma^2_{\mathcal C}},\qquad \Delta(x):=(\hat a+x^\top b)-(\alpha_{\mathcal C}+x^\top\beta^{\mathcal C}),$$
-where $E_x$ integrates a fresh $x\sim P_x$ with the data and the draw fixed. Since $\alpha_{\mathcal C}=Ey-m^\top\beta^{\mathcal C}$ and
+where $E_x$ integrates a fresh $x\sim P_x$ with the data and the draw fixed. (L-HELL is registered for the target $f^*$. The
+instance $f^\dagger=f_0$ is the same computation, repeated here. For fixed data and draw, $f$ and $f_0$ have the densities
+$\phi(y;\hat a+x^\top b,v)$ and $\phi(y;\alpha_{\mathcal C}+x^\top\beta^{\mathcal C},\sigma^2_{\mathcal C})$ with respect to $P_x\otimes\mathrm{Leb}$. By Tonelli and the
+Gaussian affinity (H.2, H.3), $1-d_H^2(f,f_0)=E_x[A\,B(x)]$ with $A=\{2\sqrt{v\sigma^2_{\mathcal C}}/(v+\sigma^2_{\mathcal C})\}^{1/2}\in(0,1]$ and
+$B(x)=\exp\{-\Delta(x)^2/(4(v+\sigma^2_{\mathcal C}))\}\in(0,1]$. Then $1-AB\le(1-A)+(1-B)$,
+$1-A\le1-A^2=(\sqrt v-\sigma_{\mathcal C})^2/(v+\sigma^2_{\mathcal C})\le(v/\sigma^2_{\mathcal C}-1)^2$ and $1-B(x)\le\Delta(x)^2/(4\sigma^2_{\mathcal C})$ (H.4). No step uses the law
+of $y$ or of the data.) Since $\alpha_{\mathcal C}=Ey-m^\top\beta^{\mathcal C}$ and
 $\hat a=\bar y-\bar x^\top b$,
 $$\Delta(x)=a_\Delta+(x-m)^\top\delta,\qquad a_\Delta:=(\bar y-Ey)-(\bar x-m)^\top b ,$$
 [check: $\hat a-\alpha_{\mathcal C}+x^\top\delta=\bar y-\bar x^\top b-Ey+m^\top\beta^{\mathcal C}+(x-m)^\top\delta+m^\top b-m^\top\beta^{\mathcal C}$]. The second term of $a_\Delta$
@@ -321,7 +331,7 @@ Let $S\supsetneq T$, $d:=|S\setminus T|\ge1$.
 **Step 1 (exact gain via the raw projection).** In the sample, $y=\alpha_{\mathcal C}\mathbf 1+\mathbb X\beta^{\mathcal C}+u=\alpha_{\mathcal C}\mathbf 1+\mathbb X_T\beta^{\mathcal C}_T+u$
 exactly, with $u_i=\varepsilon_{\mathcal C,i}$ (definition of $u$; $\operatorname{supp}\beta^{\mathcal C}=T$). The vector $\alpha_{\mathcal C}\mathbf 1+\mathbb X_T\beta^{\mathcal C}_T$
 lies in $\operatorname{span}\mathbb Z_T\subseteq\operatorname{span}\mathbb Z_S$, hence $(I-P_{\mathbb Z_T})y=(I-P_{\mathbb Z_T})u$, $(I-P_{\mathbb Z_S})y=(I-P_{\mathbb Z_S})u$, and, as
-$P_{\mathbb Z_T}P_{\mathbb Z_S}=P_{\mathbb Z_T}$ ($\mathbb Z_S^\top\mathbb Z_S\succ0$ by Lemma F2(a)),
+$P_{\mathbb Z_T}P_{\mathbb Z_S}=P_{\mathbb Z_T}$ (nested spans, so $P_{\mathbb Z_S}-P_{\mathbb Z_T}$ is an orthogonal projection) and $P_{\mathbb Z_S}=\mathbb Z_S(\mathbb Z_S^\top\mathbb Z_S)^{-1}\mathbb Z_S^\top$ ($\mathbb Z_S^\top\mathbb Z_S\succ0$ by Lemma F2(a)),
 $$0\le\mathrm{RSS}_T-\mathrm{RSS}_S=u^\top(P_{\mathbb Z_S}-P_{\mathbb Z_T})u\le u^\top P_{\mathbb Z_S}u=(\mathbb Z_S^\top u)^\top(\mathbb Z_S^\top\mathbb Z_S)^{-1}(\mathbb Z_S^\top u)\le\frac{\|\mathbb Z_S^\top u\|^2}{\lambda_{\min}(\mathbb Z_S^\top\mathbb Z_S)} .$$
 By Lemma L and Lemma F2(a),
 $$\mathrm{RSS}_T-\mathrm{RSS}_S\le\frac{2(V+1)n\log\log n}{n\lambda_{\min}(\Gamma)/2}=\frac{4(V+1)}{\lambda_{\min}(\Gamma)}\log\log n .\tag{7.1}$$
@@ -336,9 +346,9 @@ By Lemma F1(iii), (1.1) and (7.1), $Q_T-Q_S\le\mathrm{RSS}^{\rm std}_T+2-\mathrm
 using $s_y^2\ge\tau^2/2$ (Lemma F2(a)). (So the ridge correction contributes at most the "+2", and the response-scale
 rate $b_0s_y^2$ does not enter: on the standardised scale the rate is the constant $b_0$.) For the denominator,
 $2b_0+Q_S\ge\mathrm{RSS}^{\rm std}_S$ and $\mathrm{RSS}^{\rm std}_S/(n-1)\to1-\rho^2_S=1-\rho^2_{\mathcal C}>0$ (Lemma F2(b), M0(c)), so for
-$n\ge N''(\omega)$, $2b_0+Q_S\ge(n-1)(1-\rho^2_{\mathcal C})/2$. With $\nu\le n$ and $n/(n-1)\le2$,
+$n\ge N''_S(\omega)$, where $N''_S(\omega)\ge\max\{N_0(\omega),N_1(\omega),16\}$ is finite, $2b_0+Q_S\ge(n-1)(1-\rho^2_{\mathcal C})/2$. From here on $n\ge N''_S(\omega)$. With $\nu\le n$ and $n/(n-1)\le2$,
 $$\nu\frac{Q_T-Q_S}{2b_0+Q_S}\le\frac4{1-\rho^2_{\mathcal C}}\Big(\frac{8(V+1)}{\tau^2\lambda_{\min}(\Gamma)}\log\log n+2\Big)=:C_1\log\log n+C_2 ,$$
-with $C_1,C_2$ constants of the fixed law. Hence
+with $C_1,C_2$ constants of the fixed law. (The bound on $Q_T-Q_S$ is positive, so dividing it by a lower bound of the positive denominator is valid whatever the sign of $Q_T-Q_S$.) Hence, for $n\ge N''_S(\omega)$,
 $$\log\pi(S)\le\log\frac{\pi(S)}{\pi(T)}\le\log c_k+\frac{|S|}2\log2+C_2+C_1\log\log n-\frac d2\log(n+1)\xrightarrow[n\to\infty]{}-\infty ,\tag{7.2}$$
 since $d\ge1$. So $\pi(S)\to0$ for each of the finitely many $S\supsetneq T$.
 
@@ -373,11 +383,11 @@ $(\alpha',\beta',\sigma'^2):=(\alpha_{\mathcal C},\beta^{\mathcal C},\sigma^2_{\
   $c_\psi$ and thresholds $n_c$). A6 and A7′ for the candidate problem are hypotheses, not consequences.
 
 *Proof.* (a) A9′ verbatim. (b) $f^{*\prime}$ is the joint law of $(x',y)$ under (a), which by definition of $f_0$ in [LS] §1 is $f_0$;
-the other identities are definitions. (c) Definitions. (d) [LS] Cor M1 defines $\Pi(\cdot\mid D_n^{\mathcal C})$ as the posterior computed
+the other identities are definitions. (c) Definitions. (d) [LS] Thm M (closing paragraph; the same symbol is used in Cor M1) defines $\Pi(\cdot\mid D_n^{\mathcal C})$ as the posterior computed
 from $(y,X_{\mathcal C})$; [LS] §0 defines $\Pi(\cdot\mid D_n)$ as the method's posterior on $(y,X)$ for any design. (e) $\zeta_j$ is the same
 for $j\in\mathcal C$ in both problems; a $w$ supported on at most $c\log n$ candidates is supported on at most $c\log n$
 predictors of the full design; a set $T\subseteq\mathcal C$ has the same $\operatorname{Corr}(x_T)$. $b^{\mathcal C}_j$ and A7′(a) on
-$S_0^{\mathcal C}\cup J$ involve $\beta^{\mathcal C}=\beta^*_{\mathcal C}+\gamma$ and $\sigma_{\mathcal C}$, which the full-design assumptions do not control
+$S_0^{\mathcal C}\cup J$ involve $\beta^{\mathcal C}$ (equal to $\beta^*_{\mathcal C}+\gamma$ when A1 also holds) and $\sigma_{\mathcal C}$, which the full-design assumptions do not control
 ([LS] remark after A9′). $\square$
 
 ### 8.2 Assembly
@@ -387,7 +397,7 @@ Thm D applied to this problem, verbatim, gives the conclusion of Thm D for $\Pi(
 $c_H,M_0$ depending on $(s_{\mathcal C},A,L,c_\psi,\bar b)$ of the candidate problem, and $n_0(M)$ from the candidate-problem
 threshold $n_c$ at $c=C_qM+1$ and the requirements $n\ge3$, $\sqrt n/\log n\ge M$ (T-3, T-23, T-26). (T-34: this is a statement about the fitted joint law only.)
 (ii) Assume also $1\le|S_0^{\mathcal C}|\le s_{\mathcal C}$ (T-4). Thm S is stated with $s_0$ varying in $\{1,\dots,s\}$ (T-7; Lead-S S-0).
-(a) With candidate A7′(a) and $C_\beta>C_{\rm sel}(s_{\mathcal C},A)$, Thm S(a) applied verbatim gives
+(a) With candidate A7′(a) (that is, with $j_0=\lceil(2A+1)|S_0^{\mathcal C}|\rceil+1$ and $J$ ranging over the subsets of $\mathcal C\setminus S_0^{\mathcal C}$ of size at most $j_0$) and $C_\beta>C_{\rm sel}(s_{\mathcal C},A)$, Thm S(a) applied verbatim gives
 $\Pi(S\supseteq J_n^{\mathcal C}\mid D_n^{\mathcal C})=1-O_P(r_n)$ with $J_n^{\mathcal C}=\{j\in S_0^{\mathcal C}:\varphi\,b^{\mathcal C}_j\ge C_\beta\sqrt{\log(p'\sqrt n)/n}\}$, where
 $\varphi^2$ is the candidate A7′(a) eigenvalue floor. Consequently $\max_{j\in J_n^{\mathcal C}}(1-\mathrm{PIP}_j)=O_P(r_n)$, vacuously if $J_n^{\mathcal C}=\emptyset$. (b) With candidate A7′(b) as well, Thm S(b) gives
 $1-\Pi(S_0^{\mathcal C}\mid D_n^{\mathcal C})=O_P(r_n)$, the PIP bound and $P^*(\mathrm{HPM}=\mathrm{MPM}=S_0^{\mathcal C})\to1$ (along $n\ge n_\beta$ of the
