@@ -1,0 +1,247 @@
+% sections/05d_design.tex -- Appendix B.4: random-design lemmas (design events, two-floor bridge, uniform transfer).
+
+\subsection{Random design}\label{sec:B-design}
+
+This section turns the assumptions of Section~\ref{sec:theory} into the fixed-design conditions of
+Definition~\ref{def:B-fd}, on events that depend on the design alone. The design events $\mathcal E_1$,
+$\mathcal E_2(q)$, $\mathcal E_{\rm des}(q)$ and the constants $c_1$, $c_2$, $g_0$ are those of
+Section~\ref{sec:B-cited}. Put
+\[
+  M_E:=2s^2\bar b^2,\qquad M_C:=2s\bar b^2,\qquad c_D:=g_0/(1+g_0),\qquad \vartheta^*:=\DX\bstar ,
+\]
+the last on $\{p_{\mathrm{ret}}=p\}$; thus $\vartheta^*_j=d_j\beta^*_j$, in response units on the standardised columns.
+
+\begin{lemma}[Design events]\label{lem:B-des}
+Let the rows $x_1,\dots,x_n$ be i.i.d.\ copies of $x\in\R^p$, with $2\le p\le n^A$, $\Var(x_j)\in(0,\infty)$ for every
+$j$, and $n\ge3$. Let $q\ge1$ be an integer and $q':=\min(q,p)$.
+\begin{itemize}
+  \item[(P)] If Assumption~\ref{a:th-subg} holds at this $n$ for every $w$ supported on at most $q'$ predictors, and
+    $q'\log(ep/q')\le c_2n/L^4$, then $\P\{\mathcal E_{\rm des}(q)^c\}\le4p\,e^{-c_1n/L^4}+e^{-c_2n/L^4}\le5p\,e^{-c_2n/L^4}$.
+    If $q=q_n(M)$ with $1\le M\le\sqrt n/\log n$, the condition $q'\log(ep/q')\le c_2n/L^4$ holds for every $n\ge n_B(s,A,L)$.
+\end{itemize}
+On $\mathcal E_{\rm des}(q)$:
+\begin{enumerate}[label=(\roman*)]
+  \item $\tfrac12\le d_j^2/\Var(x_j)\le2$ for every $j$. No column is constant in the sample, so $p_{\mathrm{ret}}=p\ge2$.
+    Also $\vartheta^*_j\ne0$ if and only if $\beta^*_j\ne0$, so $\Sz=\supp\bstar$ is also the true model on the
+    retained columns.
+  \item For every $a\in\R$ and every $w$ with $\abs{\supp w}\le q'$,
+    $n^{-1}\sum_i(a+w^\top\zeta_i)^2\ge\tfrac12\{a^2+\Var(w^\top\zeta)\}$. In particular
+    $w^\top\hat\Sigma^\zeta w\ge\tfrac12w^\top\Corr(x)w$.
+  \item If Assumption~\ref{a:th-nec} holds at this $n$ for every $T$ with $1\le\abs T\le q'$, then
+    $\lmin(G_T)\ge c_\psi/4\ge g_0$ for every such $T$.
+  \item Under Assumptions~\ref{a:th-sparse} and~\ref{a:th-bs}:
+    $\norm{\mu}^2\le2s^2\bar b^2\sigs^2(n-1)\le nM_E\sigs^2$ and $\norm{\vartheta^*}^2\le2s\bar b^2\sigs^2\le nM_C\sigs^2$, where
+    $\mu=P^\perp_{\one}\Xr\bstar$. This is (E; $M_E$) and (C; $M_C$) in units of $\sigs^2$; after
+    Lemma~\ref{lem:B-scale} with $(a_\circ,\sigma_\circ)=(\alpha^*,\sigs)$ it is (E; $M_E$) and (C; $M_C$) for the
+    unit-noise problem.
+  \item Under the hypothesis of~(iii):
+    \begin{itemize}
+      \item[(DG)] $\mathsf D_{S\cup J}/\mathsf D_S\ge\{c_D(n+1)\}^{\abs J}$ for all disjoint $S,J\subseteq\set p$ with
+        $\abs{S\cup J}\le q'$;
+      \item[(ND)] (ND; $c_D,m$) holds for $\Sz$ for every integer $m\ge0$ with $\min\{p,\sz+m\}\le q'$;
+      \item[(W)] if $q=q_n(M)$, Assumption~\ref{a:th-sparse} holds and $t\le M\log n$, then
+        $\min\{p,\sz+m_n(t)\}\le q_n(M)$, so (ND; $c_D,m_n(t)$) holds.
+    \end{itemize}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(P) Proposition~\ref{prop:B-conc}(a) gives $\P(\mathcal E_1^c)\le4p\,e^{-c_1n/L^4}$, and
+Proposition~\ref{prop:B-conc}(c) gives $\P\{\mathcal E_2(q)^c\}\le e^{-c_2n/L^4}$. Take a union bound. Since $c_2<c_1$ and
+$p\ge1$, $4p\,e^{-c_1n/L^4}+e^{-c_2n/L^4}\le5p\,e^{-c_2n/L^4}$. The second sentence is
+Proposition~\ref{prop:B-conc}(d); its proof uses $q_n(M)\le C_qM\log n+1\le C_q\sqrt n+1$, because $M\log n\le\sqrt n$,
+and $\log(ep/q_n)\le1+A\log n$.
+\par(i) On $\mathcal E_1$, $d_j^2\ge\Var(x_j)/2>0$ for every $j$, and $\vartheta^*_j=d_j\beta^*_j$.
+\par(ii) This is the definition of $\mathcal E_2(q)$. Every $w\in\R^p$ with at most $q$ nonzero entries has
+$\abs{\supp w}\le q'$, so ``at most $q$'' and ``at most $q'$'' are the same condition.
+\par(iii) Proposition~\ref{prop:B-conc}(e).
+\par(iv) Proposition~\ref{prop:B-conc}(b). For $\mu$ the argument is the triangle inequality
+$\norm{\mu}\le\sum_{j\in\Sz}\abs{\beta^*_j}d_j\sqrt{n-1}$, with $d_j^2\le2\Var(x_j)$ and $\abs\Sz\le s$.
+\par(v) (DG) and (ND) are Proposition~\ref{prop:B-conc}(f): for $1\le j\le\min(m,p-\sz)$,
+$\abs{\Sz\cup J}\le\min\{\sz+m,p\}\le q'$. (W) follows from Proposition~\ref{prop:B-conc}(g): $\sz\le s$,
+$m_n(M\log n)+s\le\lceil C_qM\log n\rceil$, and $m_n$ is nondecreasing in $t$.
+\end{proof}
+
+Three remarks on the use of Lemma~\ref{lem:B-des}. First, (v) needs only unions $\Sz\cup J\subseteq\set p$, so the
+condition is $\min\{p,\sz+m\}\le q'$, never $\sz+m\le q'$, which fails when $q_n=p$. Unions with $\abs{\Sz\cup J}>K$,
+which lie outside $\Om$, enter only through $\mathsf D_{\Sz\cup J}$ and the score; they receive no posterior
+probability. Second, $\mathcal E_{\rm des}(q)$ is a function of $x_1,\dots,x_n$; the proofs condition on it before the
+noise enters. The non-constant response is not part of the event; under Assumption~\ref{a:th-gl} it holds
+$\P^*$-almost surely. Third, $\sqrt n/\log n\ge e/2>1$ for every $n\ge2$, so $M=1$ is always admissible; then
+$q=q_n(1)$, and Assumptions~\ref{a:th-subg}--\ref{a:th-nec} are used at the window $c=C_q+1$.
+
+\paragraph{Setting of the next lemma.} Work in the unit-noise problem: $\alpha^*=0$, $\sigs=1$,
+$\yr=x^\top\bstar+\varepsilon$ with $\varepsilon\sim\Normal(0,1)$ independent of $x$, so $b_j=\abs{\beta^*_j}\sd(x_j)$. The raw
+design $\Xr$ has i.i.d.\ rows. On $\{p_{\mathrm{ret}}=p\}$, $X=P^\perp_{\one}\Xr\DX^{-1}$, $\vartheta^*=\DX\bstar$ and
+$\mu=P^\perp_{\one}\Xr\bstar=X\vartheta^*$. Let $q_n:=q_n(1)=\min\{p,\lceil C_q\log n\rceil\}$, $\varphi_0:=\varphi/2$,
+$c_\beta:=C_\beta^2/16$, $j_0=\lceil(2A+1)\sz\rceil+1$, let $m^\sharp_n$ be the cutoff of Definition~\ref{def:B-msharp}
+formed from $(n,p,\sz)$, and let
+\[
+  J_n:=\big\{j\in\Sz:\varphi\,b_j\ge C_\beta\sqrt{\log(p\sqrt n)/n}\big\},\qquad
+  J^{\rm samp}_n(c_\beta)=\big\{j\in\Sz:\vartheta^{*2}_j\ge c_\beta\log n/(n\varphi_0^2)\big\},
+\]
+the first defined by the population, the second by the design. Write $\mathcal E_{\rm des}:=\mathcal E_{\rm des}(q_n)$.
+
+\begin{lemma}[Two floors]\label{lem:B-floor}
+Assume Assumption~\ref{a:th-gl} with unit noise, Assumption~\ref{a:th-sparse} with $1\le\sz\le s$,
+Assumptions~\ref{a:th-dim} and~\ref{a:th-bs}, and Assumption~\ref{a:th-id}(a). Fix $n$ with
+\[
+  n\ge\max\{3,\ 2s,\ n_B(s,A,L)\},\quad\text{and Assumptions~\ref{a:th-subg} and~\ref{a:th-nec} hold at this } n
+  \text{ on every set of at most } q_n \text{ predictors.}\tag{H$_n$}
+\]
+By Lemma~\ref{lem:B-window}(a), (H$_n$) holds for every $n\ge\max\{3,2s,n_B,n_{C_q+1}\}$. Then:
+\begin{itemize}
+  \item[(o)] $\P(\mathcal E_{\rm des}^c)\le4p\,e^{-c_1n/L^4}+e^{-c_2n/L^4}\le5n^Ae^{-c_2n/L^4}$.
+\end{itemize}
+Items (i)--(vii) below hold on $\mathcal E_{\rm des}$ already for $n\ge\max\{3,2s\}$, under the unit-noise setting,
+Assumption~\ref{a:th-sparse} with $1\le\sz\le s$, Assumptions~\ref{a:th-dim}, \ref{a:th-bs} and~\ref{a:th-id}(a),
+positive finite variances, and Assumption~\ref{a:th-nec} on every set of at most $q_n$ predictors at this $n$.
+Assumption~\ref{a:th-subg} and $n_B$ enter only the probability bound~(o). In general response units, (v) reads
+$(d_j\beta^*_j)^2\ge\sigs^2b_j^2/2$ for every $j$. On $\mathcal E_{\rm des}$:
+\begin{enumerate}[label=(\roman*)]
+  \item $p_{\mathrm{ret}}=p\ge2$; $\supp\vartheta^*=\Sz$, $\abs{\supp\vartheta^*}=\sz$, and $\sz\le K$.
+  \item (E; $M_E$): $\norm\mu^2\le nM_E$.
+  \item (F$_\lambda$; $\varphi_0$): $\lmin\{G_{\Sz\cup J}/(n-1)\}\ge\varphi_0^2$ for every $J\subseteq\set p\setminus\Sz$ with
+    $\abs J\le j_0$, $J=\emptyset$ included; and $0<\varphi_0\le\tfrac12$.
+  \item (F$_w$; $g_0$): $\lmin(G_{\Sz\cup J})\ge g_0$ for every $J\subseteq\set p\setminus\Sz$ with $\abs J\le m^\sharp_n$; the
+    sets used satisfy $\abs{\Sz\cup J}\le\min\{p,\sz+m^\sharp_n\}\le q_n$.
+  \item $\vartheta^{*2}_j\ge b_j^2/2$ for every $j\le p$.
+  \item \emph{(Fixed beta-min constant.)} If $C_\beta>C_{\rm sel}(s,A)$, then $c_\beta>c_0(s,A)\ge c_0(\sz,A)$ and
+    $J_n\subseteq J^{\rm samp}_n(c_\beta)$. If moreover Assumption~\ref{a:th-id}(b) holds at this $n$ with this $C_\beta$, then
+    $J_n=\Sz$ and (BM; $c_\beta$) holds: $\min_{j\in\Sz}\vartheta^{*2}_j\ge c_\beta\log n/(n\varphi_0^2)$.
+  \item \emph{(Measurability.)} $\mathcal E_{\rm des}$ is a measurable function of $\Xr$; on $\{p_{\mathrm{ret}}=p\}$,
+    $(X,\vartheta^*)$ is a Borel function of $\Xr$, and so is $J^{\rm samp}_n(c_\beta)$; $J_n$ is deterministic.
+\end{enumerate}
+The constants $(M_E,\varphi_0,g_0,c_\beta)$ depend only on $(s,\bar b,\varphi,c_\psi,C_\beta)$; they are common to all
+$n$, all $p\in[2,n^A]$ and all $\sz\in\{1,\dots,s\}$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 0 (window and onset).} By Lemma~\ref{lem:B-window}(a) with $M=1$, every set of at most $q_n$ predictors
+is a sparse set at the window $c=C_q+1$, so (H$_n$) holds for $n\ge\max\{3,n_{C_q+1}\}$, and hence for
+$n\ge\max\{3,2s,n_B,n_{C_q+1}\}$. Assumption~\ref{a:th-subg} gives $\Var(x_j)\in(0,\infty)$; on sets of at most $q_n$
+predictors, including single predictors, it gives the hypotheses of Proposition~\ref{prop:B-conc}(a) and~(c), with
+$\Var(w^\top\zeta)=w^\top\Corr(x)w$. Assumption~\ref{a:th-nec} on these sets is $\lmin\{\Corr(x_T)\}\ge c_\psi/n$ for
+$1\le\abs T\le q_n$.
+\par\emph{Step 1 ((o)).} $q_n\le p$, so $q'=\min(q_n,p)=q_n$. Since $n\ge n_B$ and $M=1$ is allowed
+($\sqrt n\ge\log n$ for every $n\ge1$), Proposition~\ref{prop:B-conc}(d) gives $q_n\log(ep/q_n)\le c_2n/L^4$.
+Proposition~\ref{prop:B-conc}(a) and~(c) give
+$\P(\mathcal E_{\rm des}^c)\le\P(\mathcal E_1^c)+\P\{\mathcal E_2(q_n)^c\}\le4p\,e^{-c_1n/L^4}+e^{-c_2n/L^4}$, and since $c_2\le c_1$
+and $p\le n^A$ (Assumption~\ref{a:th-dim}), this is at most $(4p+1)e^{-c_2n/L^4}\le5n^Ae^{-c_2n/L^4}$.
+\par\emph{Step 2 ((i), (ii), (v)).} On $\mathcal E_1$, $d_j>0$ for every $j$, so $p_{\mathrm{ret}}=p$, which is at least $2$ by
+Assumption~\ref{a:th-dim}, and $\supp\vartheta^*=\supp\bstar=\Sz$. Also $\sz\le p$ because $\Sz\subseteq\set p$, and
+$\sz\le s\le\lfloor n/2\rfloor$ because $n\ge2s$; so $\sz\le K$. For (ii), on $\mathcal E_1$,
+$\mu=\sum_{j\in\Sz}\vartheta^*_jX_j$ with $\norm{X_j}=\sqrt{n-1}$ and
+$\abs{\vartheta^*_j}=d_j\abs{\beta^*_j}\le\sqrt2\,\sd(x_j)\abs{\beta^*_j}=\sqrt2\,b_j$. By the triangle inequality,
+$\norm\mu\le\sqrt{2(n-1)}\sum_{j\in\Sz}b_j\le\sqrt{2(n-1)}\,s\bar b$, by Assumption~\ref{a:th-sparse} ($\abs\Sz\le s$) and
+Assumption~\ref{a:th-bs} ($b_j\le\bar b$); hence $\norm\mu^2\le2s^2\bar b^2(n-1)\le nM_E$. Only the event $\mathcal E_1$ is
+used here; no sub-Gaussian hypothesis enters. For (v), on $\mathcal E_1$,
+$\vartheta^{*2}_j=d_j^2\beta^{*2}_j\ge\tfrac12\Var(x_j)\beta^{*2}_j=\tfrac12b_j^2$. Note that $b_j$ uses the population
+standard deviation and $\vartheta^*_j$ the sample one.
+\par\emph{Step 3 ((iii)).} Let $J\subseteq\set p\setminus\Sz$ with $\abs J\le j_0$, and $T=\Sz\cup J$; $T\ne\emptyset$ since
+$\sz\ge1$. \emph{Size.} $\abs T\le p$, and, using $\lceil u\rceil\le u+1$,
+$\abs T\le\sz+j_0\le\sz+(2A+1)\sz+2=(2A+2)\sz+2\le(2A+2)s+2$. For $n\ge3$,
+\[
+  C_q\log n\ge C_q\log3=2(sA+2s+4)\frac{\log3}{\log2}\ge3.16(sA+2s+4)\ge2sA+2s+2,
+\]
+coefficient by coefficient ($3.16\ge2$, $6.32\ge2$, $12.6\ge2$). Hence $\abs T\le\min\{p,\lceil C_q\log n\rceil\}=q_n$.
+\emph{Floor.} On $\{p_{\mathrm{ret}}=p\}$, $G_T=n\Theta_T\hat\Sigma^\zeta_T\Theta_T$ with
+$\Theta_T=\operatorname{diag}\{\sd(x_j)/d_j\}_{j\in T}$ (Section~\ref{sec:B-cited}). For $w\in\R^T$ put $\tilde w=\Theta_Tw$,
+padded by zeros; it has at most $\abs T\le q_n$ nonzero entries. On $\mathcal E_2(q_n)$, and by
+Assumption~\ref{a:th-id}(a) on $T=\Sz\cup J$ with $\abs J\le j_0$,
+\[
+  w^\top G_Tw=n\,\tilde w^\top\hat\Sigma^\zeta_T\tilde w\ \ge\ \tfrac n2\,\tilde w^\top\Corr(x_T)\tilde w\ \ge\
+  \tfrac n2\,\varphi^2\norm{\tilde w}^2\ \ge\ \tfrac n4\,\varphi^2\norm w^2,
+\]
+the last step because $\norm{\tilde w}^2=\sum_{j\in T}\{\Var(x_j)/d_j^2\}w_j^2\ge\tfrac12\norm w^2$ on $\mathcal E_1$. So
+$\lmin\{G_T/(n-1)\}\ge\tfrac n{4(n-1)}\varphi^2\ge\varphi^2/4=\varphi_0^2$. Finally $\varphi\in(0,1]$ by
+Assumption~\ref{a:th-id}(a), so $0<\varphi_0\le\tfrac12$. The two floors are kept apart:
+Assumption~\ref{a:th-id}(a) is used only here, on the bounded window $\min\{p,\sz+j_0\}$, and
+Assumption~\ref{a:th-nec} only in Step~4.
+\par\emph{Step 4 ((iv)).} Let $J\subseteq\set p\setminus\Sz$ with $\abs J\le m^\sharp_n$, and $T=\Sz\cup J$. The cutoff
+$m^\sharp_n$ is formed from $(n,p,\sz)$ with $\sz\le K$ (Step~2), so Proposition~\ref{prop:B-cutoff} applies with
+$\varrho=\tfrac12\log n\ge0$ and $\sz\ge1$. With $\lceil u\rceil\le u+1$, $\log\binom p{\sz}\le\sz\log p\le\sz A\log n$
+(Assumption~\ref{a:th-dim}) and $\sz\le s$,
+\[
+  \sz+m^\sharp_n\le2\sz+1+\frac{\sz A+\frac{\sz+2}2}{\log2}\log n\le2s+1+\frac{sA+\frac s2+1}{\log2}\log n .
+\]
+Since $C_q\log n=\frac{2sA+4s+8}{\log2}\log n$ and $\frac{\log n}{\log2}\ge1$,
+\[
+  C_q\log n-\Big(2s+1+\frac{sA+s/2+1}{\log2}\log n\Big)=\frac{sA+\frac72s+7}{\log2}\log n-(2s+1)\ge sA+\tfrac32s+6>0 .
+\]
+So $\sz+m^\sharp_n\le\lceil C_q\log n\rceil$, and $\abs T\le\min\{p,\sz+m^\sharp_n\}\le\min\{p,\lceil C_q\log n\rceil\}=q_n$.
+The inequality without the minimum with $p$, $\sz+m^\sharp_n\le q_n$, can fail when $q_n=p$: for $p=2$, $\sz=1$ and
+$n=100$, $m^\sharp_n=2$ and $q_n=2$. Only the clipped form is used. Since $T\ne\emptyset$ and $1\le\abs T\le q_n$,
+Proposition~\ref{prop:B-conc}(e) on $\mathcal E_1\cap\mathcal E_2(q_n)$ gives $\lmin(G_T)\ge c_\psi/4\ge g_0$; it uses only the
+event and the floor of Assumption~\ref{a:th-nec} at this $n$.
+\par\emph{Step 5 ((vi)).} Let $j\in J_n$, so $\varphi^2b_j^2\ge C_\beta^2\log(p\sqrt n)/n$. By (v) and
+$\varphi_0^2=\varphi^2/4$,
+\[
+  \vartheta^{*2}_j\,\frac{n\varphi_0^2}{\log n}\ \ge\ \frac{b_j^2}2\cdot\frac{\varphi^2}4\cdot\frac n{\log n}\ \ge\
+  \frac{C_\beta^2}8\cdot\frac{\log(p\sqrt n)}{\log n}\ \ge\ \frac{C_\beta^2}{16}=c_\beta,
+\]
+because $\log(p\sqrt n)=\log p+\frac12\log n\ge\frac12\log n$ for $p\ge2$. So $j\in J^{\rm samp}_n(c_\beta)$; $J_n\subseteq\Sz$
+by definition. The inequality $C_\beta>C_{\rm sel}=4\sqrt{c_0(s,A)}$ is equivalent to $c_\beta=C_\beta^2/16>c_0(s,A)$,
+strictly, and $c_0(s,A)=\max_{1\le s'_0\le s}c_0(s'_0,A)\ge c_0(\sz,A)$ by~\eqref{eq:B-csel}. The constant $c_\beta$ does
+not depend on $n$, $p$ or $\sz$. If Assumption~\ref{a:th-id}(b) holds at $n$ with this $C_\beta$, every $j\in\Sz$ has
+$\varphi b_j\ge\varphi\bbmin\ge C_\beta\sqrt{\log(p\sqrt n)/n}$, so $J_n=\Sz\subseteq J^{\rm samp}_n(c_\beta)\subseteq\Sz$,
+which is (BM; $c_\beta$) with $\sigs=1$.
+\par\emph{Step 6 ((vii)).} $\mathcal E_1$ is defined by finitely many continuous functions of $\Xr$, and $\mathcal E_2(q_n)$
+is measurable (Proposition~\ref{prop:B-conc}(c)). On $\{p_{\mathrm{ret}}=p\}$, $X=P^\perp_{\one}\Xr\DX^{-1}$ and
+$\vartheta^*=\DX\bstar$ are continuous in $\Xr$, since $d_j>0$ there, and $\bstar$ is deterministic; for each $j\in\Sz$ the
+condition $\vartheta^{*2}_j\ge c_\beta\log n/(n\varphi_0^2)$ is Borel, so $J^{\rm samp}_n(c_\beta)$ is Borel as a map into the
+subsets of $\set p$. $J_n$ depends only on $(\bstar,\sd(x_j),\varphi,C_\beta,n,p)$. No quantity computed from the
+response enters.
+\end{proof}
+
+\paragraph{Classes of fixed designs.}\label{sec:B-aux-fixed} Fix an integer $\sz\ge1$, $A\ge1$ and constants
+$\mathbf c=(B,\varphi_0,g_0,c)$ with $B>0$, $0<\varphi_0\le1$, $g_0>0$ and $c>c_0(\sz,A)$. For $n\ge3$ and $2\le p\le n^A$
+let $\mathcal X_n(p)$ be the set of fixed designs $(X,\vartheta^*)$ with $X\in\R^{n\times p}$ and
+$\abs{\supp\vartheta^*}=\sz\le K=\min(p,\lfloor n/2\rfloor)$ that satisfy (E; $B$), (F$_\lambda$; $\varphi_0$) and (F$_w$;
+$g_0$); let $\mathcal X^{\rm BM}_n(p)\subseteq\mathcal X_n(p)$ add (BM; $c$). Put
+$\mathcal X_n=\bigcup_{2\le p\le n^A}\mathcal X_n(p)$ and $\mathcal X^{\rm BM}_n=\bigcup_p\mathcal X^{\rm BM}_n(p)$. For a fixed
+design and $e\in\R^n$, let $\Pi_{X,\vartheta^*,e}$ be the posterior for the data $(X,\ \yr=X\vartheta^*+e)$, as in
+Section~\ref{sec:B-cited}, and put
+\[
+  \delta^{\rm inc}(X,\vartheta^*,e):=\Pi_{X,\vartheta^*,e}\{S\not\supseteq J^{\rm samp}_n(c)\},\qquad
+  \delta^{\rm ex}(X,\vartheta^*,e):=1-\Pi_{X,\vartheta^*,e}(\Sz).
+\]
+Both are Borel functions of $(X,\vartheta^*,e)$: on $\{P^\perp_{\one}\yr\ne0\}$ they are finite sums and ratios of
+continuous functions, and $J^{\rm samp}_n(c)$ and $\Sz$ are given by finitely many Borel conditions on $\vartheta^*$.
+
+\begin{lemma}[Uniform fixed-design bound]\label{lem:B-unif}
+For every $\eta>0$ there are $K_\eta<\infty$ and $N_\eta$, depending only on $(\eta,\sz,A,\mathbf c)$, such that for
+every $n\ge N_\eta$
+\[
+  \sup_{(X,\vartheta^*)\in\mathcal X_n}\P_e\{\delta^{\rm inc}>K_\eta r_n\}\le\eta,\qquad
+  \sup_{(X,\vartheta^*)\in\mathcal X^{\rm BM}_n}\P_e\{\delta^{\rm ex}>K_\eta r_n\}\le\eta .
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1 (the classes are eventually nonempty).} Let $N_0=N_0(\sz,A,\mathbf c)$ be the least integer
+$N_0\ge\max\{3,2\sz,\sz+2,g_0+1\}$ such that $c\log n/(n\varphi_0^2)\le B/\sz$ for every $n\ge N_0$; it exists because
+$\log n/n$ decreases on $n\ge3$ and tends to $0$. For $n\ge N_0$ take $p=\sz+1$, so $2\le p\le n-1\le n^A$; an orthonormal
+family $u_1,\dots,u_p$ in $\{v\in\R^n:\one^\top v=0\}$, which has dimension $n-1\ge p$; $X_j=\sqrt{n-1}\,u_j$; and
+$\vartheta^*_j=\tau$ for $j\le\sz$, $\vartheta^*_j=0$ otherwise, with $\tau^2=B/\sz$. Then $P^\perp_{\one}X=X$,
+$\norm{X_j}^2=n-1$ and $G_T=(n-1)I$ for every $T$, so (F$_\lambda$) holds ($1\ge\varphi_0^2$) and (F$_w$) holds
+($n-1\ge g_0$); $\norm{X\vartheta^*}^2=(n-1)\sz\tau^2\le nB$; $\sz\le\min(\sz+1,\lfloor n/2\rfloor)=K$; and
+$\min_{j\in\Sz}\vartheta^{*2}_j=B/\sz\ge c\log n/(n\varphi_0^2)$. So this design $\chi^\circ_n$ lies in
+$\mathcal X^{\rm BM}_n\subseteq\mathcal X_n$.
+\par\emph{Step 2 (the bound, by contradiction).} We prove the first bound; the second is identical, with
+$\mathcal X^{\rm BM}_n$, $\delta^{\rm ex}$ and Proposition~\ref{prop:B-fd}(b). Suppose it fails for some $\eta>0$: for every
+$k\in\N$ and every $N$ there are $n\ge N$ and $\chi\in\mathcal X_n$ with $\P_e\{\delta^{\rm inc}(\chi,e)>k\,r_n\}>\eta$. Choose
+inductively $n_1<n_2<\cdots$ with $n_1\ge N_0$ and $\chi_{n_k}\in\mathcal X_{n_k}$ such that
+$\P_e\{\delta^{\rm inc}(\chi_{n_k},e)>k\,r_{n_k}\}>\eta$. Define a sequence $(\chi_n)_{n\ge N_0}$ by $\chi_n:=\chi_{n_k}$ if
+$n=n_k$, and $\chi_n:=\chi^\circ_n$ of Step~1 otherwise. Every $\chi_n$ lies in $\mathcal X_n$: at every $n\ge N_0$ it has
+dimension $2\le p_n\le n^A$, support size exactly $\sz\le K$, and satisfies (E; $B$), (F$_\lambda$; $\varphi_0$) and (F$_w$;
+$g_0$), with common constants. This is a sequence of fixed designs as in Proposition~\ref{prop:B-fd}, with fixed $\sz$
+and unit Gaussian noise, so Proposition~\ref{prop:B-fd}(a) applies along $(\chi_n)$ with this fixed $c>c_0(\sz,A)$: there
+are $K'$ and $N'$ with $\P_e\{\delta^{\rm inc}(\chi_n,e)>K'r_n\}\le\eta$ for all $n\ge N'$. Take $k\ge K'$ with $n_k\ge N'$:
+then $\eta<\P_e\{\delta^{\rm inc}(\chi_{n_k},e)>k\,r_{n_k}\}\le\P_e\{\delta^{\rm inc}(\chi_{n_k},e)>K'r_{n_k}\}\le\eta$, a
+contradiction. Hence some pair $(K,N)$ works. Fix it by a rule that uses only the class: the least positive integer $K$
+for which the tail bound holds at every $n$ from some integer $N\ge N_0$ on, then the least such $N$. Do the same for
+the second bound and take the larger $K$ and $N$. The classes are determined by $(n,\sz,A,\mathbf c)$, so $K_\eta$ and
+$N_\eta$ are functions of $(\eta,\sz,A,\mathbf c)$ only, and not of any particular sequence. They are existence
+constants; no formula is given.
+\end{proof}

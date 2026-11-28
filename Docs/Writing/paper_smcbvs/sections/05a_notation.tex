@@ -1,0 +1,122 @@
+% sections/05a_notation.tex -- Appendix B.1: notation table and shared conventions (Section 3 and Appendix B).
+
+\subsection{Notation and conventions}\label{sec:B-notation}
+
+\paragraph{Notation.} Tables~\ref{tab:B-not-1}--\ref{tab:B-not-3} list the symbols that Section~\ref{sec:theory} and
+this appendix use, with the place where each is defined. Symbols that are used in one proof only, such as the
+constants of a single step, are defined where they appear and are not listed. Throughout, $\abs{\cdot}$ is the size of
+a set or an absolute value, $\norm{\cdot}$ the Euclidean norm, $\lmin$ and $\lambda_{\max}$ the extreme eigenvalues,
+$\set{p}=\{1,\dots,p\}$, $e_j$ the $j$-th unit vector, and $\log$ the natural logarithm. A displayed set of models
+such as $\{S\supseteq J\}$ is the set of models $S$ with that property. In Section~\ref{sec:B-proof-M} the design is
+the candidate design and $p$ is replaced by $p_{\mathcal C}=\abs{\mathcal C}$ (Section~\ref{sec:B-proof-M}).
+
+\begin{table}[tbp]
+\centering\small
+\caption{Notation, part 1: data, truth, method and posterior.}\label{tab:B-not-1}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.56\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}@{}}
+\toprule
+Symbol & Meaning & Defined in \\
+\midrule
+$n$, $p$ & sample size; number of predictors before any column is removed & Sec.~\ref{sec:theory-setting} \\
+$(x,\yr)$, $x_j$ & generic row (a column vector) and response; coordinate $j$ of the row & Sec.~\ref{sec:theory-setting} \\
+$\Xr$, $\Xr_j$, $\yr$ & raw design ($n\times p$, rows $x_i^\top$), its column $j$, raw response vector & Sec.~\ref{sec:model-data} \\
+$\alpha^*,\bstar,\varepsilon,\sigs$ & true intercept, coefficients, noise and noise s.d.\ under~\eqref{eq:th-truth} & \eqref{eq:th-truth} \\
+$\Sz$, $\sz$ & true model $\supp\bstar$ and its size & \eqref{eq:th-truth} \\
+$\Px$, $\zeta$, $\zeta_j$ & law of $x$; standardised row, $\zeta_j=(x_j-\E x_j)/\sd(x_j)$ & Sec.~\ref{sec:theory-setting} \\
+$\P^*$, $\E^*$ & law of the data and its expectation & Sec.~\ref{sec:theory-setting} \\
+$\phi(\cdot\,;\mu,\sigma^2)$ & $\Normal(\mu,\sigma^2)$ density & Sec.~\ref{sec:theory-setting} \\
+$b_j$, $\bbmin$ & standardised effect $\abs{\beta^*_j}\sd(x_j)/\sigs$; its minimum over $\Sz$ & \eqref{eq:th-beff} \\
+$P^\perp_{\one}$ & centring matrix $I_n-n^{-1}\one_n\one_n^\top$ & \eqref{eq:standardise} \\
+$d_j$, $\DX$, $s_y$ & sample s.d.\ of $\Xr_j$, $\DX=\operatorname{diag}(d_j)$, sample s.d.\ of $\yr$ (divisor $n-1$) & \eqref{eq:standardise} \\
+$X$, $X_j$, $y$ & standardised design, its column $j$ ($\norm{X_j}^2=n-1$), standardised response & \eqref{eq:standardise} \\
+$p_{\mathrm{ret}}$ & number of columns of $\Xr$ that are not constant in the sample & Sec.~\ref{sec:B-notation} \\
+$\Om$, $K$ & model space $\{S:\abs S\le K\}$, cap $K=\min(p_{\mathrm{ret}},\lfloor n/2\rfloor)$ & \eqref{eq:space} \\
+$G_S$, $z_S$, $H_S$ & $X_S^\top X_S$, $X_S^\top y$, $(n+1)G_S+I$ & \eqref{eq:HS} \\
+$\SSq_S$ & $y^\top y-n\,z_S^\top H_S^{-1}z_S$ ($\SSq_\emptyset=y^\top y=n-1$) & \eqref{eq:HS} \\
+$\mathsf D_S$ & $\det H_S/\det(G_S+I)$, the inverse square of the Occam factor ($\mathsf D_\emptyset=1$) & Lemma~\ref{lem:B-score} \\
+$a_0$, $b_0$ & inverse-gamma prior constants, $a_0=b_0=0.01$ & Sec.~\ref{sec:model-prior} \\
+$w(k)$, $\varpi(k)$ & weight $1/\{2\binom{2p-1}k\}$; normalised prior mass of one model of size $k$ & \eqref{eq:modelprior} \\
+$\pi(S)$, $\pis{S}$ & prior $\varpi(\abs S)$ and posterior probability of model $S$ & \eqref{eq:modelprior}, \eqref{eq:posterior} \\
+$(S,\theta_S,v)$ & posterior draw on the standardised scale & Sec.~\ref{sec:model-prior} \\
+$\vartheta_S$, $\sigma^2$ & response-scale coefficient $s_y\theta_S$ and variance $s_y^2v$ & Sec.~\ref{sec:B-notation} \\
+$(S,\beta,\sigma^2)$ & draw in original units, $\beta_j=\vartheta_j/d_j$ on $S$, $0$ off $S$ & Sec.~\ref{sec:model-data} \\
+$\Dn$, $\Pin{\cdot}$ & data set; exact posterior of $(S,\beta,\sigma^2)$ & Sec.~\ref{sec:theory-setting} \\
+$\PIP_j$, $\HPM$, $\MPM$ & inclusion probability, highest posterior model, median probability model & \eqref{eq:th-summaries} \\
+$f$, $f^*$ & fitted and true densities of $(x,\yr)$ & \eqref{eq:th-dens} \\
+$\bar x^{\mathrm r}$, $\bar y^{\mathrm r}$, $\hat\alpha$ & sample means; plug-in intercept $\bar y^{\mathrm r}-\bar x^{\mathrm r\top}\beta$ & \eqref{eq:th-dens} \\
+$d_H$ & Hellinger distance with respect to $\Px(dx)\,dy$ & \eqref{eq:th-hell} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[tbp]
+\centering\small
+\caption{Notation, part 2: rates, assumptions and constants.}\label{tab:B-not-2}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.56\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}@{}}
+\toprule
+Symbol & Meaning & Defined in \\
+\midrule
+$r_n$, $\epsilon_n$, $M$ & $\rn$; $\sqrt{M\log n/n}$; the level $M\ge1$ & \eqref{eq:th-rates} \\
+$c$, $n_c$ & window of a sparse set (at most $c\log n$ predictors); onset of Assumptions~\ref{a:th-subg}--\ref{a:th-nec} at that window & Sec.~\ref{sec:theory-setting} \\
+$s$, $A$, $L$, $c_\psi$, $\bar b$ & constants of Assumptions~\ref{a:th-sparse}, \ref{a:th-dim}, \ref{a:th-subg}, \ref{a:th-nec}, \ref{a:th-bs} & Sec.~\ref{sec:theory-assumptions} \\
+$\varphi$, $C_\beta$, $n_\beta$, $j_0$ & floor, beta-min constant and its onset, window size $\lceil(2A+1)\sz\rceil+1$ & Assumption~\ref{a:th-id} \\
+$C_q$ & $2\{s(A+2)+4\}/\log2$ & Remark~\ref{rem:th-thresholds} \\
+$q_n(M)$, $q_n$ & window $\min\{p,\lceil C_qM\log n\rceil\}$; $q_n=q_n(1)$ & Sec.~\ref{sec:B-proof-D}, \ref{sec:B-proof-S} \\
+$c_H$, $M_0$, $n_0(M)$ & constants and threshold of Theorem~\ref{thm:th-dist} & \eqref{eq:B-D-constants} \\
+$C_{\mathrm{fd}}$, $c_0(s,A)$, $C_{\rm sel}(s,A)$ & selection constants, $C_{\rm sel}=4\sqrt{c_0}$ & \eqref{eq:B-csel} \\
+$J_n$ & true predictors whose effect clears the threshold & Theorem~\ref{thm:th-select}(a) \\
+$K_\varepsilon$, $n'_\varepsilon$ & constants of the statement $\OP(r_n)$ & Remark~\ref{rem:th-thresholds} \\
+$\underline b$ & fixed lower bound on $\bbmin$ & Corollary~\ref{cor:th-fixed} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[tbp]
+\centering\small
+\caption{Notation, part 3: misspecification and the objects of the proofs.}\label{tab:B-not-3}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.56\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}@{}}
+\toprule
+Symbol & Meaning & Defined in \\
+\midrule
+$\mathcal C$, $p_{\mathcal C}$, $\Dn^{\mathcal C}$ & candidate set, its size, candidate data & Sec.~\ref{sec:theory-mis} \\
+$\alpha_{\mathcal C},\beta^{\mathcal C},\varepsilon_{\mathcal C},\sigma^2_{\mathcal C}$ & pseudo-true intercept, coefficients, residual and variance & \eqref{eq:th-pseudo} \\
+$\Sz^{\mathcal C}$, $f_0$, $P_{x_{\mathcal C}}$ & pseudo-true model, pseudo-true density, law of $x_{\mathcal C}$ & \eqref{eq:th-pseudo} \\
+$s_{\mathcal C}$, $b^{\mathcal C}_j$ & bound on $\abs{\Sz^{\mathcal C}}$; effect in units of $\sigma_{\mathcal C}$ & Assumption~\ref{a:th-sparse-c}, Corollary~\ref{cor:th-many} \\
+$O$, $\gamma$, $\tau^2$ & omitted true predictors; coefficients and variance of their projection & Sec.~\ref{sec:theory-mis} \\
+$\mathcal P_n$ & proof domain $\{p_{\mathrm{ret}}\ge2,\ P^\perp_{\one}\yr\ne0\}$ & Sec.~\ref{sec:B-notation} \\
+$\theta^*$, $\mu$ & coded true coefficients $\DX\bstar$ and signal $X\theta^*$ (unit noise) & Sec.~\ref{sec:B-notation} \\
+$\mathcal E_1$, $\mathcal E_2(q)$, $\mathcal E_{\rm des}(q)$ & design events & Lemma~\ref{lem:B-des} \\
+$c_1$, $c_2$, $n_B$, $g_0$, $c_D$ & constants of the design events & Lemma~\ref{lem:B-des} \\
+$M_E$, $M_C$ & $2s^2\bar b^2$, $2s\bar b^2$ & Lemma~\ref{lem:B-des} \\
+$m^\sharp_n$ & data-free size cutoff & Definition~\ref{def:B-msharp} \\
+$\varphi_0$, $c_\beta$ & $\varphi/2$; $C_\beta^2/16$ & Lemma~\ref{lem:B-floor} \\
+$J^{\rm samp}_n(c_\beta)$ & true predictors with $\theta^{*2}_j\ge c_\beta\log n/(n\varphi_0^2)$ & Lemma~\ref{lem:B-floor} \\
+$\mathcal X_n$, $\mathcal X^{\rm BM}_n$ & classes of fixed designs & Sec.~\ref{sec:B-aux-fixed} \\
+$e$, $P_e$ & unit Gaussian noise vector and its law $\Normal_n(0,I_n)$ & Sec.~\ref{sec:B-aux-fixed} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Coded quantities.} In the proofs, $p_{\mathrm{ret}}$ is the number of columns of $\Xr$ that are not constant
+in the sample; the method removes the others (Section~\ref{sec:model-data}), and $X$, $\Om$ and $K$ are formed from
+the retained columns. The response-scale coefficient and variance of a draw are $\vartheta_S:=s_y\theta_S$ and
+$\sigma^2=s_y^2v$, so that $\beta_j=\vartheta_j/d_j$ for $j\in S$. When $p_{\mathrm{ret}}=p$, the \emph{coded} true
+coefficients and the signal are
+\[
+  \theta^*:=\DX\bstar\quad(\theta^*_j=d_j\beta^*_j),\qquad \mu:=P^\perp_{\one}\Xr\bstar=X\theta^* ;
+\]
+they are used after the reduction to unit noise, $\sigs=1$, so they carry no factor $1/\sigs$.
+
+\paragraph{The proof domain.} As stated in Section~\ref{sec:theory-setting}, the proofs work on data sets with at
+least two non-constant columns and a non-constant response,
+\[
+  \mathcal P_n:=\{p_{\mathrm{ret}}\ge2\}\cap\{P^\perp_{\one}\yr\ne0\},
+\]
+and every probability statement counts a data set outside $\mathcal P_n$ as a failure. Concretely, a posterior
+probability of a bad set is read as $1$, and a posterior probability of a good set as $0$, outside $\mathcal P_n$.
+
+\paragraph{Thresholds.} Assumptions~\ref{a:th-subg} and~\ref{a:th-nec} are used on sparse sets in the form of
+Section~\ref{sec:theory-setting}: at a window $c$ they hold from the index $n_c$ on, a property of the sequence of
+laws. If the two assumptions have different onsets, $n_c$ is the larger one. An onset is never a constant of a bound.
+Each proof uses one window only: $c=C_qM+1$ for Theorem~\ref{thm:th-dist} and $c=C_q+1$ for
+Theorem~\ref{thm:th-select}.

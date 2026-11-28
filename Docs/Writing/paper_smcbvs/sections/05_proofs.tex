@@ -1,0 +1,22 @@
+% sections/05_proofs.tex -- Appendix B: proofs of the results of Section 3.
+% Owner: Writing Department (proofs appendix task).  Included by main.tex after Appendix A.
+% Equations are numbered (B.1), (B.2), ...; lemmas, propositions and remarks B.1, B.2, ... (theorem counter).
+% The parts are kept in separate files: notation and conventions (05a), auxiliary results (05b),
+% proof of Theorem D (05c), of Theorem S and Corollary S1 (05d), of Theorem M and Corollary M1 (05e).
+
+\clearpage
+\section{Proofs}\label{sec:proofs}
+\setcounter{equation}{0}
+\renewcommand{\theequation}{B.\arabic{equation}}\renewcommand{\theHequation}{appx.B.\arabic{equation}}
+
+This appendix proves the results of Section~\ref{sec:theory}. Section~\ref{sec:B-notation} collects the notation and
+the conventions that all proofs share. Section~\ref{sec:B-aux} states the auxiliary results, in the order in which
+the proofs use them. Sections~\ref{sec:B-proof-D}--\ref{sec:B-proof-M} prove Theorem~\ref{thm:th-dist},
+Theorem~\ref{thm:th-select} with Corollary~\ref{cor:th-fixed}, and Theorem~\ref{thm:th-mis} with
+Corollary~\ref{cor:th-many}. The three proofs can be read independently once Section~\ref{sec:B-notation} is read.
+
+\IfFileExists{sections/05a_notation.tex}{\input{sections/05a_notation}}{}
+\IfFileExists{sections/05b_auxiliary.tex}{\input{sections/05b_auxiliary}}{}
+\IfFileExists{sections/05c_proof_D.tex}{\input{sections/05c_proof_D}}{}
+\IfFileExists{sections/05d_proof_S.tex}{\input{sections/05d_proof_S}}{}
+\IfFileExists{sections/05e_proof_M.tex}{\input{sections/05e_proof_M}}{}
