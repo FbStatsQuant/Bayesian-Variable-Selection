@@ -19,3 +19,4 @@ Rule: Fable/Astra own fix text; each of the three cross-checks the other two; Fa
 | R0 | Sol LC §4: zero-variance coordinate of $W$ | §4 proof of Lemma L | Sol LC | Lead-M; Astra P0 (same remark, "coverage" para) | v0.2 |
 | R0 | Sol LC §5: "would reverse the inequality" wording imprecise | §5 parenthetical | Sol LC | Lead-M | v0.2 |
 | R0 | Sol LC §6 Step 4: indices, not only $N'$, may depend on $\epsilon$ | §6 Step 4 | Sol LC | Lead-M | v0.2 |
+| R0 | Lead-S interface reply: (I-1)–(I-3) confirmed; L-POST@1.0 published | §0a L-POST row, §7 Step 3 cite, §8.3 header, §11 items 1, 3 | Lead-M (citation update only) | Lead-S (source of the confirmation, `5da5aea7`) | v0.2 |

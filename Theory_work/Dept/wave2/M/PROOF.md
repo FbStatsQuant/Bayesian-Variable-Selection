@@ -52,7 +52,7 @@ in the notation used here, without change of content.)
 | L-SCORE(2)@[MPP] v1.0 = [P1] `thm:T01i` (l.173–179, conditionals l.178; l.42–50 and proof l.181 give $z^c_S=X_{c,S}^\top y_c=X_S^\top Cy^r=X_S^\top Y_c$) | §6 (M-3) | given $S$: $v\mid S,y\sim\mathrm{IG}(\nu,\,b_0s_y^2+Q^c_S/2)$ and $\theta_S\mid v,S,y\sim N(nH_S^{-1}z^c_S,\ nvH_S^{-1})$, $z^c_S=X_S^\top Y_c$ | as above (Lean tier 2, axiom G1) |
 | [P1] l.50 (both definitions) and `lem:prior`(a) (l.113–115, l.123–124 for the beta identity) | §1 (1.2)–(1.3), §5, §7 | $w(k)=\tfrac12\binom{2p-1}{k}^{-1}$, $\varpi(S)=w(|S|)/W_K$ | as above |
 | L-HELL@[MPP] v1.0 = `W3-DIST/work/B_transfer/H.md` (H-pop), l.35–37, proof l.44–80 (H.2–H.5) | §6 (M-3) | for Gaussian conditionals sharing the $x$-marginal: $d_H^2(f_{S,\theta,v},f^\dagger)\le(v/\sigma_\dagger^2-1)^2+E_x\min\{1,\Delta(x)^2/(4\sigma_\dagger^2)\}$, with $f^\dagger=f_0$, $\sigma_\dagger^2=\sigma^2_{\mathcal C}$ (H.2–H.5 use only that $f^\dagger$ is a Gaussian linear conditional law with variance $\sigma^2_\dagger>0$ and the same $x$-marginal; [MPP] §1 row L-HELL: "$f^\dagger$ may be $f^*$ or $f_0$") | whole-file LF sha16 `1ca0d39c24eebd49`; `claims.tsv:491` PROVED-CHECKED (Sol `L3_sol_B.md` VERIFIED; council R2); RECONCILIATION D4 |
-| L-POST@[MPP] v1.0 = C-PACK SL0 (iii), (iv) (`Wave1C/C-PACK/lemmas/I4_SL_corollaries.md:24–25`) | §7 (M-4) | $\delta<\tfrac12\Rightarrow\mathrm{MPM}=S_0$ and $S_0$ is the unique maximiser of $\pi$ (HPM $=S_0$ for every tie rule), $\delta=1-\pi(S_0)$, any probability $\pi$ on $\Omega$ | whole-file LF sha16 `8c7f8dadd2025258` (the registry SHA field of line 71 starts `2463cdea` and refers to an earlier text; the two are distinct); `claims.tsv:71` C-PACK:SL0 v1.0.1 PROVED-CHECKED (council C1 Sol 9.0 / Opus 8.7). Owner Lead-S; cite will be re-pointed to `wave2/shared/L-POST.md@v` when Lead-S publishes it |
+| L-POST@1.0 = `Dept/wave2/shared/L-POST.md` item 2 (`dept/theory-w2-S` @ `5da5aea7`, LF sha16 `ae4e89f0b5377bb3`, DRAFT, owner Lead-S; confirmed by Lead-S 2026-11-28), which restates C-PACK SL0 (iii) at $q=\tfrac12$ and (iv) (`Wave1C/C-PACK/lemmas/I4_SL_corollaries.md:24–25`) | §7 (M-4) | $\delta<\tfrac12\Rightarrow\mathrm{MPM}=S_0$ and $S_0$ is the unique maximiser of $\pi$ (HPM $=S_0$ for every tie rule), $\delta=1-\pi(S_0)$, any probability $\pi$ on $\Omega$ | whole-file LF sha16 `8c7f8dadd2025258` (the registry SHA field of line 71 starts `2463cdea` and refers to an earlier text; the two are distinct); `claims.tsv:71` C-PACK:SL0 v1.0.1 PROVED-CHECKED (council C1 Sol 9.0 / Opus 8.7). Final L-POST pin before delivery (§11 item 3) |
 | **L-FIX@1.0** (this file, §3; owner Lead-M) | §5–§7 | Lemma F1 (deterministic) + Lemma F2 (a.s.) | NEW; written here; Sol line check VERIFIED (`reviews/LC_sol.md` §3) |
 | **L-LIL@1.0** (this file, §4; owner Lead-M) | §7 | Lemma L | NEW; consumes Hartman–Wintner (named axiom P6) |
 | SLLN (Kolmogorov) | §3 | i.i.d. integrable $W_i$: $n^{-1}\sum_{i\le n}W_i\to EW_1$ a.s. | classical (Mathlib `ProbabilityTheory.strong_law_ae`) |
@@ -344,7 +344,7 @@ since $d\ge1$. So $\pi(S)\to0$ for each of the finitely many $S\supsetneq T$.
 
 **Step 3 (assembly).** $1-\pi(T)=\sum_{S\not\supseteq T}\pi(S)+\sum_{S\supsetneq T}\pi(S)\to0$ on $\Omega_0\cap\Omega_1$ by §5 and (7.2). This is
 $\Pi(S_0^{\mathcal C}\mid D_n^{\mathcal C})\to1$ a.s. Hence for every $\omega\in\Omega_0\cap\Omega_1$ there is $N_2(\omega)$ with $1-\pi(T)<\tfrac12$ for
-$n\ge N_2(\omega)$, and L-POST (SL0 (iii), (iv), applied to the probability $\pi$ on $\Omega=2^{\mathcal C}\ni T$) gives
+$n\ge N_2(\omega)$, and L-POST item 2 (= SL0 (iii) at $q=\tfrac12$ and (iv), applied to the probability $\pi$ on $\Omega=2^{\mathcal C}\ni T$) gives
 $\mathrm{MPM}=T$ and $\mathrm{HPM}=T$ (for every tie rule) for all $n\ge N_2(\omega)$. "For all large $n$" depends on $\omega$ (T-28). $\square$
 
 *Remarks.* (1) Without A8(b), $\|\mathbb Z_S^\top u\|=o(n)$ a.s. by the SLLN only, which does not beat the $\tfrac d2\log n$
@@ -398,7 +398,7 @@ $\beta^*_j+\gamma_j=0$) describe the target $S_0^{\mathcal C}$ only (under A1, $
 stand-in" carries candidate A7′(a) and a strong projected effect ((ii)(a)); "drops a cancelled predictor" carries candidate
 A7′(a)+(b) ((ii)(b)). Part (i) makes no coefficient or support claim.
 
-### 8.3 Interfaces with Lead-S and Lead-D (to be confirmed; §11 item 1)
+### 8.3 Interfaces with Lead-S and Lead-D (Lead-S confirmed (I-1)–(I-3) on 2026-11-28 at `dept/theory-w2-S` `5da5aea7`; Lead-D pending; §11 item 1)
 
 Cor M1 consumes Thm D and Thm S **as stated in [LS]**, and needs from their proofs only the following, which are properties of the
 locked statements: (I-1) the theorems hold for **every** sequence of laws of $(x,y)$ satisfying their hypotheses (the law
@@ -461,6 +461,6 @@ $p$ = its raw number of columns, with retention and exceptional-data conventions
 
 ## 11. Open items (none believed fatal)
 
-1. **Interfaces (I-1)–(I-3) with Lead-S and Lead-D** (§8.3): sent for confirmation; Cor M1's status is capped by the status of Thm D and Thm S.
+1. **Interfaces (I-1)–(I-3) with Lead-S and Lead-D** (§8.3): Lead-S CONFIRMED all three (2026-11-28, `5da5aea7`; Thm S's per-row proof quantifies over every sequence of laws, $s_0=s_0(n)$ handled by a max over $s_0$; the note-5 thresholds $n^{(a)}_\varepsilon=\max\{n_{C_q+1},n'_\varepsilon\}$, $n^{(b)}_\varepsilon=\max\{n_{C_q+1},n_\beta,n'_\varepsilon\}$ match (I-3)). Lead-S's proviso: its S-4 route change (uniform fixed-design L-RAND(U), no statement change) awaits a Manager ruling; Lead-S will report any interface change. Lead-D: pending. Cor M1's status is capped by the status of Thm D and Thm S.
 2. **Sol line check of the KEY steps M-1 … M-4** ([MPP] §0 item 3): done, VERIFIED-WITH-AMENDMENTS (`reviews/LC_sol.md`); all amendments applied in v0.2 (`FIX_LOG.md` R0).
-3. **L-POST version pin:** cite will be re-pointed to Lead-S's `wave2/shared/L-POST.md@v` when it exists; the content used (SL0 (iii), (iv)) is registry PROVED-CHECKED now.
+3. **L-POST version pin:** re-pointed to L-POST@1.0 item 2 (Lead-S, `5da5aea7`, DRAFT); only the level $q=\tfrac12$ is used, so no general-$q$ item is needed. The checked source SL0 (iii), (iv) stays cited (registry PROVED-CHECKED). Lead-S will send the final commit to pin before delivery.
