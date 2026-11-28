@@ -56,9 +56,9 @@ by Thm D (PROOF.md §2.3).
 All four are ADOPTED (Manager ruling 2026-11-28). The old→new text is applied in the interface rows of
 `wave2/shared/L-SIZE.md`, which is now the authoritative L-SIZE interface. `wave1_plan/` is not edited.
 
-- **O-E2 (check gap).** L-SIZE-E's upper bound E2(ii) (and E1(c)) has no cross-family line check
-  (`W3-T03ACC/reviews/LC_A_line_check_sol.md:22,108`). The plan row calls the source "checked". Consumer: Thm S (Lead-S),
-  not Thm D. Lead-D adds E2(ii) to the Sol line-check scope (`L-SIZE.md` O-E2).
+- **O-E2 (closed).** The original LC-A excluded E2(ii) and E1(c) (`W3-T03ACC/reviews/LC_A_line_check_sol.md:22,108`).
+  The later Lead-D Sol line check verified E2(ii) for Thm S (`council/LINECHECK_sol.md` §9).
+  E1(c) remains unchecked and is outside the L-SIZE-E interface.
 - **O-E1 (text).** The L-SIZE-E interface omits $p\ge2$. Harmless: for $p=1$ the claim is trivial. Exact old→new text
   is in `L-SIZE.md` §1.4.
 - **O-1a (text).** The L-SIZE-1a $O_P$ conclusion does not state that $(\sigma_*^2,M,M',\varphi_0^2)$ are fixed along

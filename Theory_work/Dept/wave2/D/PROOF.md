@@ -473,4 +473,6 @@ with Thm D and is not used in the proof.
 ## 12. Open items
 
 None. Council R1 passed (`council/TRIAGE_R1.md`, `council/RESPONSE_R1.md`); the Sol line check is closed (§9). Every
-step is written here or cited at a checked sha. Every step is written here or cited at a checked sha.
+step is written here or cited at a checked sha.
+
+Check record (owner rule, 2026-11-28): the R1 fixes were re-scored FIX-ONLY by the same council seats. D-R2: Opus 9.4/9.2, Sol 9.7/9.5, Neon 9.7/9.6; R1 items 4/4 RESOLVED; one blocker, SOL-R2-1 (a check-record text in `shared/L-SIZE.md` and `STATUS.md`), fixed (`council/TRIAGE_R2.md`, `council/RESPONSE_R2.md`). D-R3: Opus 9.4/9.3, Sol 9.7/9.5, Neon 9.7/9.7; 2/2 RESOLVED; 0 blocking (`council/TRIAGE_R3.md`). Manager ruling PASS. This replaces "no R2" in the status line; no statement, bound, constant or proof step changed after v0.2.
