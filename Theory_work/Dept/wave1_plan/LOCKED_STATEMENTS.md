@@ -37,8 +37,8 @@ Numbering. A1–A10 keep the draft's numbers. A7 is replaced by **A7′**, A9 by
   non-constant $y$. (The engine does run with a single retained column; that case is outside the proof domain.) Every
   probability statement counts the other data sets as failures (the draft's convention, §3.1).
 - **Threshold convention.** Every "for $n\ge n_0$" below is a threshold that may depend on the fixed constants **and**
-  on the sequence thresholds $n_c$ of A4–A5 at the one window $c$ the theorem uses (and on the $n$ from which A7′(b)
-  holds, if it holds only eventually). No threshold depends on the constants alone, since a law sequence may violate
+  on the sequence thresholds $n_c$ of A4–A5 at the one window $c$ the theorem uses (and on the index $n_\beta$ from which A7′(b) holds, if it holds only eventually; $n_\beta$ enters Thm S(b), Cor S1
+  and Cor M1(ii)(b) only, and is displayed in Thm S note 5). No threshold depends on the constants alone, since a law sequence may violate
   A4–A5 for all $n<N$ with $N$ arbitrary (Plan Council R1: OPUS-1, NEON-1, SOL-4).
 
 ## 1. Final assumptions
@@ -96,7 +96,7 @@ but no faster than $1-c_\psi/n$.
 size of the true model), are not nearly collinear: none of them is strongly explained by the rest. (b) Every true effect exceeds
 $\sqrt{\log(p\sqrt n)/n}$ by a large enough fixed factor. This is a **sufficient** threshold for this posterior, not a
 limit for all methods. Its $\sqrt{\log p/n}$ part is the order below which no method can recover the support uniformly over
-unknown support locations when $p$ grows polynomially; the extra $\tfrac12\log n$ inside the root is the price of the unit-information ($g=n$) prior.
+the unknown support locations, when $p$ grows polynomially; the extra $\tfrac12\log n$ inside the root is the price of the unit-information ($g=n$) prior.
 (For fixed $p$ other methods can do better; Plan Council R1: SOL-1, OPUS-3.)
 *Why (a) is needed, and why A5 alone is not enough (packet §1, Astra's example; it goes in the paper).* Take two
 predictors with correlation $1-c/n$. They satisfy A5. At the threshold scale, the Kullback–Leibler divergence over $n$
@@ -132,8 +132,8 @@ where the cap is $K=|\mathcal C|$.
 *Plain English:* a fixed set of candidate predictors is used, with any joint law of the candidates and the response
 that has finite second moments, non-degenerate candidates and a response not exactly linear in them. The response may be discrete, heteroscedastic or nonlinear.
 *Why one fixed law:* with an $n$-dependent law, e.g. $y=n^{-1}x_1+\varepsilon$, the projected support is $\{1\}$ for
-every $n$, yet the KL divergence from the null over $n$ observations is $1/(2n)$, so no rule can include $x_1$
-(adviser memo, item 2). With $|\mathcal C|=1$ every data set is outside the proof domain (§0: $p_{\rm ret}\ge2$).
+every $n$, yet the KL divergence from the null over $n$ observations is $1/(2n)$, so no rule that consistently excludes $x_1$ under the null
+can consistently include it here (adviser memo, item 2). The case $|\mathcal C|=1$ is outside the proof domain of §0 (the engine runs with a single retained column, but the proofs assume at least two).
 *Change:* wording made explicit (one sequence, finite $|\mathcal C|$); content as in the draft, l.312–316. The pseudo-true
 objects are defined above (as in the draft, l.263–281).
 
@@ -222,13 +222,20 @@ dimension regimes ($111.4$ for all $2\le p\le n^A$; $49.8$ only when $p=n^2$). I
 larger than a constant $C_{\rm sel}(s,A)$ given in the supplement". (2) The inequality $C_\beta>C_{\rm sel}$ is strict;
 the strictness is what gives a fixed $c>c_0$ uniformly in $p\ge2$ (`MASTER_PROOF_PLAN.md` S-2). (3) $J_n$ is defined
 by **population** effects. The proof shows $J_n\subseteq J^{\rm sample}_n(c)$ on the design event. (4) $s_0=0$ is not
-claimed (packet §5). (5) Meaning of $O_P$: for every $\varepsilon>0$ there are $K_\varepsilon$, depending only on $\varepsilon$ and
-$(s,A,L,c_\psi,\bar b,\varphi,C_\beta)$, and $n_\varepsilon=\max\{n_{C_q+1},\,n'_\varepsilon\}$ for (a) and $n_\varepsilon=\max\{n_{C_q+1},\,n_\beta,\,n'_\varepsilon\}$ for (b), where
-$n_{C_q+1}$ is the A4–A5 threshold at $c=C_q+1$, $n_\beta$ is the index from which A7′(b) holds (if it holds only
-eventually; $n_\beta=1$ if it holds for all $n$), and $n'_\varepsilon$ depends only on $\varepsilon$ and the same constants (through $C_\beta$ also via
-$n\ge c/(c-c_0)$, [T03R] (C10)), such that the bound holds with probability $\ge1-\varepsilon$ for $n\ge n_\varepsilon$. A per-$n$
-form (uniform over all laws satisfying the window condition at that $n$) is stated in the supplement only if Lead-S
-proves the optional route S-4alt (`MASTER_PROOF_PLAN.md`). (6) One sentence in the paper: when $1\le s_0<p$ and $s_0+1\le K$, the rate cannot be improved by more than a
+claimed (packet §5). (5) Meaning of $O_P$, with every starting index displayed. Let $n_{C_q+1}$ be the A4–A5 threshold at $c=C_q+1$. Let
+$n_\beta$ be the least integer such that A7′(b) holds with this $C_\beta$ at every $n\ge n_\beta$ ($n_\beta=1$ if it
+holds for all $n$); like $n_c$, it is a property of the sequence of laws. For every $\varepsilon>0$ there are
+$K_\varepsilon$ and $n'_\varepsilon$, depending only on $\varepsilon$ and $(s,A,L,c_\psi,\bar b,\varphi,C_\beta)$
+($n'_\varepsilon$ through $C_\beta$ also via $n\ge c/(c-c_0)$, [T03R] (C10)), such that:
+part (a): $P^*\{1-\Pi(S\supseteq J_n\mid D_n)\le K_\varepsilon r_n\}\ge1-\varepsilon$ for every
+$n\ge n^{(a)}_\varepsilon:=\max\{n_{C_q+1},\,n'_\varepsilon\}$ ($n_\beta$ does not enter: $J_n$ is defined row by row
+and may be empty);
+part (b): $P^*\{1-\Pi(S_0\mid D_n)\le K_\varepsilon r_n\}\ge1-\varepsilon$ for every
+$n\ge n^{(b)}_\varepsilon:=\max\{n_{C_q+1},\,n_\beta,\,n'_\varepsilon\}$.
+At a row $n<n_\beta$ with a true effect below the threshold, (b) claims nothing, and (a) still applies to
+$J_n\subsetneq S_0$. The limit $P^*(\mathrm{HPM}=\mathrm{MPM}=S_0)\to1$ is along $n\ge n_\beta$.
+A per-$n$ form (uniform over all laws satisfying the window condition at that $n$) is stated in the supplement only if
+Lead-S proves the optional route S-4alt (`MASTER_PROOF_PLAN.md`). (6) One sentence in the paper: when $1\le s_0<p$ and $s_0+1\le K$, the rate cannot be improved by more than a
 factor $\sqrt{\log n}$, since then $1-\Pi(S_0)\ge1/(1+\sqrt{n+1})$ for every data set in the proof domain (Prop. LB,
 registry `claims.tsv:346`, PROVED-CHECKED; source `W3-POST/STATEMENT.md:101-104`). For $s_0=p$ or $s_0=K$ there is no
 superset of $S_0$ in the model space and the bound does not apply. (7) Target for DEFINITIVE, not for Criterion 2: the
@@ -239,18 +246,22 @@ per-$n$ bound $E\delta_n\le Cr_n+P(\mathcal A_n^c)$. It needs its own line check
 
 **(math)** Assume A1–A6 with $1\le s_0\le s$, and A7′(a). If $b_{\min}\ge\underline b$ for a fixed $\underline b>0$ (a
 **standardised** lower bound; a fixed raw effect with $\operatorname{sd}(x_j)\to0$ can be undetectable), the conclusions of
-Thm S(b) hold.
+Thm S(b) hold. (Apply Thm S(b) with $C_\beta:=C_{\rm sel}+1$. Since $\log(p\sqrt n)\le(A+\tfrac12)\log n$, A7′(b) then holds at
+every $n\ge3$ with $C_\beta\sqrt{(A+\tfrac12)\log n/n}\le\varphi\,\underline b$, so here $n_\beta$ depends only on
+$(\underline b,\varphi,A,s)$.)
 **(plain English)** If every true standardised effect is at least a fixed size, the true model is recovered exactly.
 **Note (nesting).** Cor S1 replaces the draft's Thm 3.2, but its hypotheses do not contain the old ones. The old
 theorem assumed a fixed floor on one prescribed window of $5(A+1)(s_0+1)\log n$ predictors. Cor S1 assumes A4–A5 in
 the "every fixed $c$" form, i.e. on **every** logarithmic window, while the old fixed floor gives A5 only for
 $c\le5(A+1)(s_0+1)$. (The proof window $C_q\log n$ is not in general wider than the old one: at $s=s_0=5$, $A=2$ it is
 $69.2\log n$ against $90\log n$.) This is a deliberate simplification (packet §2 drops the old form); no claim is made
-that Cor S1 generalises the old theorem. *Supplement remark:* in the per-$n$ form with the single window $c_S=C_q+1$,
-the old design-window hypothesis implies the new one (A4–A5 on that single window) whenever
-$C_q+1/\log n\le5(A+1)(s_0+1)$, with $C_q$ computed at $s$ (since $\lceil C_q\log n\rceil\le C_q\log n+1$). For example, with
-$s=s_0\ge2$ this holds for all $A\ge1$ and $n\ge3$; with $s=s_0=1$ it needs $A\ge1.03$ (and $n$ large). The implication
-concerns the design-window condition only; the old effect assumptions must separately give A6 and A7′(b).
+that Cor S1 generalises the old theorem. *Supplement remark:* in the per-$n$ form with the single window $q_n(1)$, the old **design-window** conditions
+(sub-Gaussian directions and the fixed floor on sets of at most $5(A+1)(s_0+1)\log n$ predictors) imply the new ones
+(A4 and A5 on sets of at most $q_n(1)$, and A7′(a)) at every $n\ge3$ with
+$\min\{p,\lceil C_q\log n\rceil\}\le5(A+1)(s_0+1)\log n$, where $C_q$ is computed at $s$. A sufficient condition is
+$C_q+1/\log n\le5(A+1)(s_0+1)$. It holds for $s=s_0\ge2$ and every $A\ge1$, and for $s=s_0=1$ when $A\ge1.1$ and $n\ge8$
+(at $A=1.03$ only for $\log n\ge64$); it fails at every $n$ for $s=s_0=1$ with $A\le1.027$ (when $p>\lceil C_q\log n\rceil$), and when $s>s_0$. No implication is claimed for the effect
+conditions (the old ones are raw bounds, the new ones standardised).
 
 ### Thm M — Misspecification: fixed candidates, any response law (SL Thm 4, Cor 2)
 
@@ -292,13 +303,25 @@ $(x_{\mathcal C},\beta^{\mathcal C},\sigma^2_{\mathcal C})$ in place of $(x,\bet
   the candidate problem with this $C_\beta$, the conclusion of Thm S(b) holds with $S_0^{\mathcal C}$ in place of $S_0$.
   (The explicit threshold is needed: with $|\mathcal C|=2$ and one signal of size $C_\beta\sqrt{\log(2\sqrt n)/n}$,
   $C_\beta<\sqrt2$, the true model's posterior tends to 0; Plan Council R1, SOL-3.)
+  Thresholds are as in Thm S note 5, with the candidate-problem $n_c$ and, for (b), the candidate-problem $n_\beta$.
 
-**(plain English)** If the measured candidates leave Gaussian noise behind, the method behaves exactly as in the
-correctly specified case, with the target support $S_0^{\mathcal C}$ in place of the true one. That target may contain
-candidates that stand in for missing predictors, and may leave out true predictors whose effect is cancelled. The
-fitted density converges to the best Gaussian linear law from the candidates (part (i)). Under the selection hypotheses
-of part (ii), candidates with strong target effects are included (ii)(a), and when every target effect clears the
-threshold the posterior selects exactly the target support (ii)(b).
+**(plain English)** If the measured candidates leave Gaussian noise behind, the candidate problem is itself a Gaussian
+linear model, with coefficients $\beta^{\mathcal C}$ and noise variance $\sigma^2_{\mathcal C}$. So Thm D and Thm S
+apply to it, each under its own hypotheses, and nothing more is claimed.
+(i) Under the candidate A4–A6, the posterior concentrates on joint laws of $(x_{\mathcal C},y)$ within
+$\sqrt{M\log n/n}$ of $f_0$, the law built from the best linear predictor from the candidates. This concerns the fitted
+law only: it says nothing about which candidates are selected, or about individual coefficients.
+(ii)(a) Under the candidate small-set floor A7′(a), every candidate whose projected effect $b^{\mathcal C}_j$ clears the
+threshold is included with posterior probability close to one. Nothing is claimed about excluding the other candidates.
+(ii)(b) If, in addition, every nonzero projected effect clears the threshold (candidate A7′(b)), the posterior
+concentrates on the target support $S_0^{\mathcal C}$ exactly.
+*What the target is (a property of $S_0^{\mathcal C}$, not of the method).* When the full model A1 also holds,
+$\beta^{\mathcal C}=\beta^*_{\mathcal C}+\gamma$ (remark after A9′). So $S_0^{\mathcal C}$ can contain a candidate with
+no effect of its own that stands in for a left-out predictor ($\beta^*_j=0$, $\gamma_j\ne0$), and it can omit a true
+predictor whose effect is cancelled ($\beta^*_j\ne0$, $\beta^*_j+\gamma_j=0$). The method is shown to keep a stand-in
+only when its projected effect is strong, under (ii)(a), and to drop a cancelled predictor only when exact selection
+holds, under (ii)(b). Without the selection hypotheses of (ii), we make no claim that the posterior recovers these
+features of the target support.
 **Notes.** (1) Under A9′ the candidate data satisfy A1 with $(\alpha_{\mathcal C},\beta^{\mathcal C},\sigma_{\mathcal C})$,
 and $f_0$ is their true joint density. So Cor M1 is Thm D and Thm S applied to the candidate problem (one paragraph).
 (2) Optional sentence (supplement): the expectation form $E^*\{1-\Pi(S_0^{\mathcal C}\mid D_n^{\mathcal C})\}=O(r_n)$
