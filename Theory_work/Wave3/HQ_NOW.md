@@ -23,7 +23,7 @@ All departments run on the Owls environment `b18966a3-98dd-4510-a488-d5dfb1650da
 | thread | id | worktree | branch | manager model |
 |---|---|---|---|---|
 | SMC - Engineering | `mcp:launch:81cb86a5dee3bab7b1224fda192e57da97f15ffbd65a7b15c351bf4bb92291c0` | `/home/fb31/BVS-wt/P1M` | `exp/P1M` | Opus 5.5 (Claude Work) |
-| SMC - Theory | `mcp:launch:9b7e3aec8c798b6db80b42cfd9a4c8a8235538d4ae909a408a45a6c955c7b3b9` | `/home/fb31/Bayesian-Variable-Selection/_wt/THEORY-DEPT` (old path symlinked) | `dept/theory` | Orchestrator (Neon) |
+| SMC - Theory | `mcp:launch:9b7e3aec8c798b6db80b42cfd9a4c8a8235538d4ae909a408a45a6c955c7b3b9` | `/home/fb31/Bayesian-Variable-Selection/_wt/THEORY-DEPT` (old path symlinked) | `dept/theory` | Opus 5.5 (Claude Work), from 11-28 |
 | SMC - Writing | `mcp:launch:3533e1d6e710c91c7fe41094cfbeec715ffc82883e32a6386d64d9b4845b06e5` | `/home/fb31/Bayesian-Variable-Selection/_wt/WRITING` (old path symlinked) | `writing/main` | Orchestrator (Neon) |
 
 - **HQ:** `mcp:4f1a2e12-7ac4-4619-9128-1469ea92eb2e`, desktop environment `1fde6176-4453-43b0-82cc-70fda5110037`,
