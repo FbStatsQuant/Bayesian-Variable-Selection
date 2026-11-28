@@ -32,3 +32,5 @@ Housekeeping folded in (not council findings):
 ## Open after R1 (no council needed, per Manager ruling)
 - Pin update after Lead-S and Lead-D deliver: final L-POST and L-HELL versions; clear the Cor M1 conditional (§11 item 4).
 - Cor M1 status stays capped by Thm D and Thm S.
+
+**Addendum, 2026-11-28 (owner's rule):** every proof-text change is scored by a council. Council CM1-R1 covers the R1 corrections (v1.0) in part (A), a fix-only re-score, and the later pin and status updates (v1.1, v1.2) in part (B); see `council/CM1_R1_*.md` and PROOF.md §11 item 5.
