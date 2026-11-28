@@ -1,7 +1,7 @@
-# LEAN 4 PLAN: Wave 3 (Lead-L) — Lead-A v0.4, 2026-11-28
+# LEAN 4 PLAN: Wave 3 (Lead-L) — Lead-A v0.5, 2026-11-28
 
-**Status: DRAFT v0.4 (v0.1 + Plan Council R1 findings NEON-8, SOL-13, OPUS-15/16/17, NEON-11(3), all ADOPTED; see
-`council/RESPONSE_R1.md`) for Plan Council R2.** Owner rule (`REVIEW_S3_HQ_OWNER_2026-11-28.md` point 2): every
+**Status: DRAFT v0.5 (v0.1 + Plan Council R1 findings NEON-8, SOL-13, OPUS-15/16/17, NEON-11(3), and R2 NEON note 2, all
+ADOPTED; see `council/RESPONSE_R1.md`, `council/RESPONSE_R2.md`) for Plan Council R3.** Owner rule (`REVIEW_S3_HQ_OWNER_2026-11-28.md` point 2): every
 theorem we prove gets Lean. The deterministic and combinatorial core is fully checked. Standard probability facts not
 in Mathlib enter as **named, cited axioms**, listed and reviewed. No hidden `sorry`.
 Gate: the Lean department is GATED until HQ sends GO (`Lean/BRIEF.md`). Lean starts only after a paper proof is
@@ -47,7 +47,7 @@ statement in words, and the consumers. It must be stated in the weakest form the
 |---|---|---|---|
 | G1 | Gaussian integral identities: (a) the Hellinger affinity of two univariate normals; (b) **(F4)** for $z\sim N(0,I_N)$ and symmetric $A\prec I_N$, $E\exp(z^\top Az/2)=\det(I-A)^{-1/2}$; (c) the Gaussian density normalisation used to derive the NIG posterior (if not derivable from Mathlib's Gaussian API; Phase 0 decides) | (a) standard, e.g. Pardo (2006), *Statistical Inference Based on Divergence Measures*, §1.2; (b) e.g. Mathai & Provost (1992), *Quadratic Forms in Random Variables*, Thm 3.2a.1; (c) Gelman et al. (2013), §3.3 | L-HELL, L-SCORE(2), Lemma X (F4), Lemma V(b) |
 | P1 | Cochran's theorem: for $z\sim N(0,I_N)$ and orthogonal projections $P_1,\dots,P_k$ with **pairwise orthogonal ranges**, the $z^\top P_iz$ are independent $\chi^2_{\operatorname{rank}P_i}$ | Cochran (1934); e.g. Seber & Lee (2003), Thm 2.7 | L-T03♯ (event $\mathcal G_n$), Lemma X |
-| P2 | (a) Laurent–Massart $\chi^2$ tail bounds; (b) the truncated $\chi^2$ moment identity of [P3] `lem:chi`(b), **derived in Lean** from (a) and the $\chi^2$ density if Mathlib's Gamma API allows (otherwise a separate axiom P2(b), with its own citation, after council review) | (a) Laurent & Massart (2000), Lemma 1; (b) [P3] `lem:chi`(b) | L-T03♯, Lemma X |
+| P2 | (a) Laurent–Massart $\chi^2$ tail bounds; (b) the truncated $\chi^2$ moment identity of [P3] `lem:chi`(b), **derived in Lean** directly from the $\chi^2$ density (and a Gamma lower bound) if Mathlib's Gamma API allows (otherwise a separate axiom P2(b), with its own citation, after council review) | (a) Laurent & Massart (2000), Lemma 1; (b) [P3] `lem:chi`(b) | L-T03♯, Lemma X |
 | P3 | Bernstein's inequality for sub-exponential sums (with the net argument proved in Lean) | Vershynin (2018), Thm 2.8.1 | L-DES (B1, B2-core) |
 | P4 | Gamma / inverse-gamma tail and density bounds **for real shape** $\nu=a_0+n/2$ (not integer only) | e.g. Boucheron, Lugosi & Massart (2013), §2.4 (Gamma tails) | Lemma X (variance clause), L-T03♯, Thm M (NIG concentration, M-3) |
 | P6 | Hartman–Wintner LIL, **one-sided form**: for i.i.d. centred $\xi_i$ with $E\xi^2<\infty$, $\sum_{i\le n}\xi_i=O(\sqrt{n\log\log n})$ a.s. | Hartman & Wintner (1941) | L-LIL (Thm M(iii)) |

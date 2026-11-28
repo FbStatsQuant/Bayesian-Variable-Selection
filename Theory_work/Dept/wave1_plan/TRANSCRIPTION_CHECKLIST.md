@@ -1,4 +1,4 @@
-# TRANSCRIPTION CHECKLIST (Wave 2 proofs → paper and supplement) — Lead-A v0.4, 2026-11-28 (R1 findings adopted)
+# TRANSCRIPTION CHECKLIST (Wave 2 proofs → paper and supplement) — Lead-A v0.5, 2026-11-28 (R1 and R2 findings adopted)
 
 Every Wave 2 proof file and every Writing transcription is ticked against this list before council review. T-1 to T-5
 are the packet's §4 (they must survive transcription); T-6 onwards are added by Lead-A from the proof plan.
@@ -18,7 +18,7 @@ are the packet's §4 (they must survive transcription); T-6 onwards are added by
 | T-11 | Units: $b_j=|\beta^*_j|\operatorname{sd}(x_j)/\sigma_*$ uses **population** sd and $\sigma_*$; coded $\theta^*_j=\hat s_j\beta^*_j/\sigma_*$; $\hat s^2_j\ge\operatorname{Var}(x_j)/2$ on L-DES | S, M1 | S-2 |
 | T-12 | Hellinger normalisation: $d_H$ = SL's distance divided by $\sqrt2$; the conversion of SL's $\exp(-c_1n\epsilon^2)$ to $n^{-c_1M}$ | D | statement |
 | T-13 | A7′(a) is anchored ($S_0\cup J$, $|J|\le j_0$), window $\le\min\{p,s_0+j_0\}$, $j_0=\lceil(2A+1)s_0\rceil+1$; A5 on the logarithmic window $q_n(1)$; the two floors are not conflated | S | S-3 |
-| T-14 | Constants: $c_H,M_0$ depend only on $(s,A,L,c_\psi,\bar b,a_0,b_0)$; $C_{\rm sel}$ only on $(s,A)$ ($\varphi$ is inside A7′(b)); the $O_P$ constants $K_\varepsilon$ depend on $(\varepsilon,s,A,L,c_\psi,\bar b,\varphi,C_\beta)$; the paper states which constants are explicit | D, S | statements |
+| T-14 | Constants: $c_H,M_0$ depend only on $(s,A,L,c_\psi,\bar b)$ ($a_0=b_0=0.01$ fixed); $C_{\rm sel}$ only on $(s,A)$ ($\varphi$ is inside A7′(b)); the $O_P$ constants $K_\varepsilon$ depend on $(\varepsilon,s,A,L,c_\psi,\bar b,\varphi,C_\beta)$; the paper states which constants are explicit | D, S | statements |
 | T-15 | Under A8 nothing uses a Gaussian-likelihood identity of the truth (e.g. $E^*[m_b/f_0]=1$, exact $\chi^2$ laws) | M | M-3, M-4 |
 | T-16 | Thm M(ii) is a.s. (stronger than SL's in-probability Cor 2); (iii)'s moment hypothesis is $E(x_j^2\varepsilon^2_{\mathcal C})<\infty$ for $j\in\mathcal C$ (the intercept needs only $E\varepsilon^2_{\mathcal C}<\infty$) | M | M-2, M-4 |
 | T-17 | Terminology: "high-dimensional", $p\le n^A$; never "ultrahigh" | all text | Writing |
@@ -30,7 +30,7 @@ are the packet's §4 (they must survive transcription); T-6 onwards are added by
 | T-23 | Theorem thresholds inherit $n_c$ from A4–A5 at $c=C_qM+1$ (Thm D) and $c=C_q+1$ (Thm S) (the ceiling: $\lceil C_qM\log n\rceil\le(C_qM+1)\log n$, $n\ge3$) | D, S | [LS] §0, Thm D note 2 |
 | T-24 | (Only on the primary route S-4.) Outside $\{p_{\rm ret}=p\}$, the design-only replacement of [B3] Amendment A-2 is kept, and the bound is stated for $\Pi_{\rm repl}$ | S | S-4 |
 | T-25 | Label crosswalk: paper A4/A5/A6 = [DIST] (A3)/(A4)/(A5); paper A2+A3 = [DIST] (A2); [B3]'s "(A4)", "(A6)(a)" are DIST labels; L-DES uses paper numbering | D, S | D-1 |
-| T-26 | $n_\varepsilon$ (Thm S) and $n_0(M)$ (Thm D) depend on $n_c$ of A4–A5 (and on the $n$ from which A7′(b) holds); never "only on the constants"; Thm D also needs $\sqrt n/\log n\ge M$ | D, S | [LS] §0 threshold convention; S-1; D-1 |
+| T-26 | $n_\varepsilon$ (Thm S) and $n_0(M)$ (Thm D) depend on $n_c$ of A4–A5 (and, for Thm S(b), on the index $n_\beta$ from which A7′(b) holds, which appears in the displayed maximum); never "only on the constants"; Thm D also needs $\sqrt n/\log n\ge M$ | D, S | [LS] §0 threshold convention; S-1; D-1 |
 | T-27 | Prop. LB and the sharpness sentence carry $1\le s_0<p$ and $s_0+1\le K$ | S | [LS] Thm S note 6 |
 | T-28 | Thm M: one $P^*$-null set for all $\epsilon$ (rational $\epsilon$ plus monotonicity); "for all large $n$" depends on $\omega$ | M | M-3, M-4 |
 | T-29 | Cor M1 units: $b^{\mathcal C}_j$ uses $\sigma_{\mathcal C}$, not $\sigma_*$; $C_\beta>C_{\rm sel}(s_{\mathcal C},A)$; candidate A6/A7′ are not inherited from the full problem | M1 | M-5; [LS] Cor M1 |
