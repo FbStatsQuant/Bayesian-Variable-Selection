@@ -1,7 +1,7 @@
 # Thm S and Cor S1 — selection consistency (Wave 2, Lead-S)
 
 **Status: PROMISING** (council R1 PASS on `b1527ade`: Opus 9.0, Sol 9.3, Neon 9.3, zero blockers. Manager approved the route on 2026-11-28. The adopted R1 fixes are applied in PROOF@0.3; their Sol delta check (OPUS-1, `LINECHECK_SOL_DELTA.md`) is VERIFIED-WITH-AMENDMENTS with 0 ERROR, amendments applied. Check records in `STATUS.md`.)
-**Version:** PROOF@0.4-draft, 2026-11-28 (Step 6 awaits its dedicated line check; 0.1 = 5da5aea7, 0.2 = b1527ade). **Base:** LOCK v1.0.1 = `dept/theory` f47c99eb
+**Version:** PROOF@0.4-draft, 2026-11-28 (Step 6 = [LS] note (7): Sol line check at `1a104165` VERIFIED-WITH-AMENDMENTS, 0 ERROR, `LINECHECK_SOL_NOTE7.md`, amendments applied; council N7-R1 pending, so Steps 0–5 are PROMISING and Step 6 is not yet council-reviewed; 0.1 = 5da5aea7, 0.2 = b1527ade). **Base:** LOCK v1.0.1 = `dept/theory` f47c99eb
 (`Theory_work/Dept/wave1_plan/LOCKED_STATEMENTS.md` = [LS]; plan `MASTER_PROOF_PLAN.md` = [MPP] §2; checklist
 `TRANSCRIPTION_CHECKLIST.md` = [TC]). Paths relative to `Theory_work/`. Shas: first 16 hex of the LF-normalised sha-256.
 
@@ -51,9 +51,9 @@ the **note (7) expectation form** (Step 6). Notes (1)–(4), (6) are checked in 
 | W3-POST:Prop-LB@1.0.1 | `Wave3/W3-POST/STATEMENT.md:101-104` @ 48d0db53bdb1adaa; proof `…/LB_rate_lower_bound.md` @ 0bd7b77fc252403d | `claims.tsv:346` PROVED-CHECKED | on the proof domain, if $1\le s_0<p$ and $s_0+1\le K$, then $1-\Pi(S_0)\ge1/(1+\sqrt{n+1})$ (note (6) only; not used in the proof) |
 
 Not consumed: L-SCALE (Lead-D) — the scale reduction needed here is only the model-marginal invariance L-SCORE(1)(e),
-because every conclusion of Thm S is a statement about $\Pi(S\mid D_n)$; L-DES (Lead-D) — its content for $q=q_n(1)$ is
-derived directly from the checked bridges B1/B2-core/B2 inside L-FLOOR (o)–(iv); L-DES@1.0 (Lead-D, DEFINITIVE, sha 30c2ababb7e4b1a6,
-`dept/theory` 94b7ee11) is not consumed; L-FLOOR (o)–(iv) keep the direct derivation from the checked bridges. Not cited as premise:
+because every conclusion of Thm S is a statement about $\Pi(S\mid D_n)$; L-DES@1.0 (Lead-D, DEFINITIVE, LF SHA 30c2ababb7e4b1a6 at
+`dept/theory` 94b7ee11). For $q=q_n(1)$, L-FLOOR (o)–(iv) derive the design-event probability and the design bounds used here from
+B1/B2-core/B2 and the locked assumptions, using the checked [T03R] E2(ii) cutoff bound in (iv). Not cited as premise:
 `P6_DISTC.md`, W3-POST:Cor-1R, `B3.md` (version drift; superseded by B3′ = L-FLOOR).
 
 ## Route (and the one deviation from [MPP] §2, flagged)
@@ -173,12 +173,12 @@ condition $C_\beta^2(A+\frac12)\log n/n\le\varphi^2\underline b^2$ holds for eve
 integer $\ge3$ at which it holds (it exists as $\log n/n\to0$; $C_\beta$ depends on $(s,A)$ only). So $n_\beta\le n^*$, and Thm S(b)
 applies with $n^{(b)}_\varepsilon\le\max\{n_{C_q+1},n^*,n'_\varepsilon\}$. ∎ (Cor S1)
 
-### Step 6 (note (7): expectation form of (b) only; via W3-POST2:C case (i)). *[Lean: tier 3 (cited Prop. ER) + tier 2 (Fubini).]*
+### Step 6 (note (7): expectation form of (b) only; via W3-POST2:C case (i)). *[Lean: tier 3 (Prop. ER case (i); axioms P1, P2, P4) + tier 2 (Fubini).]*
 **Claim.** Under the hypotheses of Thm S(b) there are $C^\circ$ and $n''$, depending only on $(s,A,L,c_\psi,\bar b,\varphi,C_\beta)$,
 such that for every $n\ge\max\{n_{C_q+1},\,n_\beta,\,n''\}$
 $$E^*\{1-\Pi(S_0\mid D_n)\}\le E^*Z^{(b)}_n\le C^\circ r_n+P(\mathcal A_n^c)\le C^\circ r_n+5n^Ae^{-c_2n/L^4},$$
 hence $E^*\{1-\Pi(S_0\mid D_n)\}=O(r_n)$ along $n\ge n_\beta$. (Here $Z^{(b)}_n$ is the Step 0 loss, equal to $1$ off the proof domain, so the
-first inequality holds for any $[0,1]$-valued convention off the domain.) Nothing is claimed for (a), and nothing uniform over laws
+first inequality holds for any measurable $[0,1]$-valued convention off the domain.) Nothing is claimed for (a), and nothing uniform over laws
 is claimed: the display is the row-by-row bound named in [LS] note (7), and its onset involves $n_{C_q+1}$ and $n_\beta$, which are
 properties of the law sequence, as in note (5).
 
@@ -197,9 +197,9 @@ $Z^{(b)}_n=Z^{\rm(i)}(X,\theta^*,e)$ almost surely on $\mathcal A_n$.
 (3) *Integration.* As in Step 3, set $g_n(\xi,e):=Z^{\rm(i)}(X(\xi),\theta^*(\xi),e)$ for $\xi\in\mathcal A_n$ and $g_n(\xi,e):=0$ otherwise; it is jointly
 Borel and $[0,1]$-valued (L-FLOOR (vii); L-RAND Setting). Since $0\le Z^{(b)}_n\le1$, by Step 2, independence and Fubini,
 $$E^*Z^{(b)}_n\le E[g_n(X^r,e)]+P(\mathcal A_n^c)=E[\Psi_n(X^r)]+P(\mathcal A_n^c),\qquad\Psi_n(\xi)=\int g_n(\xi,e)\,dP_e(e)\le C^\circ r_n\mathbf1_{\mathcal A_n}(\xi),$$
-by (1) at $s_0$. L-FLOOR (o) bounds $P(\mathcal A_n^c)$. Finally $5n^Ae^{-c_2n/L^4}/r_n\to0$, so the right side is $O(r_n)$; explicitly
-it is at most $(C^\circ+1)r_n$ for every $n\ge n_{A,L}$, where $n_{A,L}$, depending on $(A,L)$ only, is such that
-$5n^Ae^{-c_2n/L^4}\le r_n$ for all $n\ge n_{A,L}$ (it exists because the ratio tends to $0$). ∎ (note (7))
+by (1) at $s_0$. L-FLOOR (o) bounds $P(\mathcal A_n^c)$. Since $5n^Ae^{-c_2n/L^4}/r_n\to0$, there is an $n_{A,L}$ depending
+only on $(A,L)$ such that $5n^Ae^{-c_2n/L^4}\le r_n$ for every $n\ge n_{A,L}$. Thus $E^*Z^{(b)}_n\le(C^\circ+1)r_n$ for every
+$n\ge\max\{n_{C_q+1},n_\beta,n'',n_{A,L}\}$, which gives the claimed $O(r_n)$ bound. ∎ (note (7))
 This is the route fixed by [LS] note (7). It uses the checked source that [MPP] S-4alt names for (b) (`MASTER_PROOF_PLAN.md`
 l.104–106), but S-4alt is not taken: Steps 0–5 are unchanged and do not depend on Step 6, and the per-$n$ remark of [LS] note (5) is
 not added.
@@ -241,7 +241,7 @@ on the domain, so the rate is optimal up to $\sqrt{\log n}$ (T-27). (7): Step 6,
 
 ## 7. Lean tiers
 Step 0: tier 1. Step 1: tier 3 (axiom P3 for B1/B2-core; arithmetic tier 1). Step 2: tier 1 (algebra) + measure-theoretic
-independence (tier 2). Step 3: tier 2 (L-RAND: logic on the cited $O_P$ statement + Fubini). Step 4: tier 1. Step 5: tier 1. Step 6: tier 3 (cited W3-POST2:C) + tier 2 (Fubini).
+independence (tier 2). Step 3: tier 2 (L-RAND: logic on the cited $O_P$ statement + Fubini). Step 4: tier 1. Step 5: tier 1. Step 6: tier 3 (W3-POST2:C case (i); axioms P1, P2 for the χ² facts and P4 for the Gamma/IG bounds) + tier 2 (Fubini). Prop. ER uses the fixed-$b$ marginal identity with data-free $b_-$ in Lemma C2 (`C_expectation.md:35-36`). The Lean plan assigns this identity to module 3b, by density normalisation and integration of a proper prior (`LEAN_PLAN.md:30`). G1(c) is the plan's conditional fallback for Gaussian density normalisation if Mathlib does not supply it (`LEAN_PLAN.md:48`). The design-event probability bound comes from Step 1 (axiom P3).
 L-T03♯ itself: tier 3 (P1 and P2 for χ² facts; P4 for the Gamma/IG bounds in the cited selection core).
 
 ## 8. Check record and open items
@@ -257,3 +257,8 @@ L-T03♯ itself: tier 3 (P1 and P2 for χ² facts; P4 for the Gamma/IG bounds in
 Council R1 PASS on `b1527ade`, with zero blockers. Manager R1 ruling (2026-11-28): the uniform-transfer route is APPROVED;
 T-24 is N/A on this route; Remark 1 is dropped (per-$n$ form deferred, owner scope rule); L-RAND (U), (Q) are registered as
 interface errata. See `STATUS.md` for the OPUS-1 delta-check record and the remaining DEFINITIVE target.
+- **Step 6 (note (7))**: drafted by Lead-S at `c4cba264`; Fable (math: sound, N1–N3 wording) and Astra (interfaces: consumes row,
+  T-31/T-33 scope, checklist evidence) applied at `1a104165`. Dedicated Sol line check (gpt-6.2-sol high) of `6ebf8b7b`→`1a104165`:
+  VERIFIED-WITH-AMENDMENTS, 18 VERIFIED / 4 VWA (all NITPICK) / 0 ERROR (`LINECHECK_SOL_NOTE7.md`). Applied: N06, N11 verbatim
+  (Fable agreed; N11 supersedes Fable N3); N05 in Astra's wording (adds the E2(ii) pointer); N22 with Fable's "axioms" wording and
+  Astra's sourced module-3b sentence. Council round N7-R1 (owner order, full protocol) is pending.
