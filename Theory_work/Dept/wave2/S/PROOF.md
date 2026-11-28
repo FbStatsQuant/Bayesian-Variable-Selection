@@ -1,7 +1,7 @@
 # Thm S and Cor S1 — selection consistency (Wave 2, Lead-S)
 
 **Status: PROMISING** (council R1 PASS on `b1527ade`: Opus 9.0, Sol 9.3, Neon 9.3, zero blockers. Manager approved the route on 2026-11-28. The adopted R1 fixes are applied in PROOF@0.3; their Sol delta check (OPUS-1, `LINECHECK_SOL_DELTA.md`) is VERIFIED-WITH-AMENDMENTS with 0 ERROR, amendments applied. Check records in `STATUS.md`.)
-**Version:** PROOF@0.3, 2026-11-28 (0.1 = 5da5aea7, 0.2 = b1527ade). **Base:** LOCK v1.0.1 = `dept/theory` f47c99eb
+**Version:** PROOF@0.4-draft, 2026-11-28 (Step 6 awaits its dedicated line check; 0.1 = 5da5aea7, 0.2 = b1527ade). **Base:** LOCK v1.0.1 = `dept/theory` f47c99eb
 (`Theory_work/Dept/wave1_plan/LOCKED_STATEMENTS.md` = [LS]; plan `MASTER_PROOF_PLAN.md` = [MPP] §2; checklist
 `TRANSCRIPTION_CHECKLIST.md` = [TC]). Paths relative to `Theory_work/`. Shas: first 16 hex of the LF-normalised sha-256.
 
@@ -47,13 +47,13 @@ the **note (7) expectation form** (Step 6). Notes (1)–(4), (6) are checked in 
 | L-RAND@1.0 | `Dept/wave2/shared/L-RAND.md` | DRAFT; KEY for this proof; Sol line check VERIFIED (Steps 1–3) | (U): for every $\eta>0$, common $K_\eta,N_\eta$ depending only on $(\eta,s_0,A,\kappa)$ give $P_e(Z^{\rm(iv)}>K_\eta r_n)\le\eta$ throughout $\mathcal X_n$ and $P_e(Z^{\rm(i)}>K_\eta r_n)\le\eta$ throughout $\mathcal X_n^{\rm BM}$ for every $n\ge N_\eta$ |
 | L-POST@1.0 | `Dept/wave2/shared/L-POST.md` | DRAFT; restates C-PACK:SL0@1.0.1 (`claims.tsv:71` PROVED-CHECKED); Sol line check VERIFIED | 1 (PIP bound), 2 ($\pi(S_0)>\frac12\Rightarrow$ HPM = MPM = $S_0$), 4 ($1-\mathrm{PIP}_j\le\pi(S\not\supseteq J)$) |
 | W2-APP:POST@1.0.7 | `Wave2/W2-APP/lemmas/L1_POST.md:58-66` @ 38d0d65010d1c3cc | PROVED-CHECKED, `claims.tsv:153`, council R3 | step (5): completes exceptional rows to a deterministic sequence, deduces a uniform conditional tail bound by contradiction, and integrates over the design. Used as the proof argument of L-RAND(U). |
-| W3-POST2:C (Prop. ER) | `Wave3/W3-POST2/STATEMENT.md:83-94` @ cb6c71d2b4fd81d6; `Wave3/W3-POST2/lemmas/C_expectation.md` @ 24ee17138fbafae7 (statement l.8–15, proof l.44–55) | `claims.tsv:362` "PROVED-CHECKED, conditional on W2-APP:POST" (W2-APP:POST is `claims.tsv:153` PROVED-CHECKED); line checks K-BC (VWA), K2 (VERIFIED), councils C1, C2 PASS | case (i), fixed design: there are $n_0,C$ depending only on $(s_0,A,\sigma_*^2,M,arphi_0,c,g_0)$ such that for every $n\ge n_0$ and every fixed $(X,	heta^*)$ satisfying, at that $n$, $s_0\le K$, $2\le p\le n^A$, G, (E), (F$_0$), (F$_\lambda$), (F$_w$;$g_0$), BM($c$) with $c>c_0$: $E\delta_n\le Cr_n$ (Step 6 only) |
+| W3-POST2:C@1.0.7 (Prop. ER) | `Wave3/W3-POST2/STATEMENT.md:83-94` @ cb6c71d2b4fd81d6; `Wave3/W3-POST2/lemmas/C_expectation.md` @ 24ee17138fbafae7 (statement l.8–15, proof l.44–55) | `claims.tsv:362` "PROVED-CHECKED, conditional on W2-APP:POST" (W2-APP:POST is `claims.tsv:153` PROVED-CHECKED); K-BC VERIFIED-WITH-AMENDMENTS on v1, K2 VERIFIED on v2, councils C1 and C2 PASS | case (i), fixed design: there are $n_0,C$ depending only on $(s_0,A,\sigma_*^2,M,\varphi_0,c,g_0)$ such that for every $n\ge n_0$ and every fixed $(X,\theta^*)$ satisfying, at that $n$, $s_0\le K$, $2\le p\le n^A$, G, (E), (F$_0$), (F$_\lambda$), (F$_w$;$g_0$), BM($c$) with $c>c_0$: $E\delta_n\le Cr_n$ (Step 6 only) |
 | W3-POST:Prop-LB@1.0.1 | `Wave3/W3-POST/STATEMENT.md:101-104` @ 48d0db53bdb1adaa; proof `…/LB_rate_lower_bound.md` @ 0bd7b77fc252403d | `claims.tsv:346` PROVED-CHECKED | on the proof domain, if $1\le s_0<p$ and $s_0+1\le K$, then $1-\Pi(S_0)\ge1/(1+\sqrt{n+1})$ (note (6) only; not used in the proof) |
 
 Not consumed: L-SCALE (Lead-D) — the scale reduction needed here is only the model-marginal invariance L-SCORE(1)(e),
 because every conclusion of Thm S is a statement about $\Pi(S\mid D_n)$; L-DES (Lead-D) — its content for $q=q_n(1)$ is
-derived directly from the checked bridges B1/B2-core/B2 inside L-FLOOR (o)–(iv); when L-DES@1.0 is published, L-FLOOR
-(o)–(iv) will cite it instead (interface identical: the L-DES event at $M=1$ is $\mathcal A_n$). Not cited as premise:
+derived directly from the checked bridges B1/B2-core/B2 inside L-FLOOR (o)–(iv); L-DES@1.0 (Lead-D, DEFINITIVE, sha 30c2ababb7e4b1a6,
+`dept/theory` 94b7ee11) is not consumed; L-FLOOR (o)–(iv) keep the direct derivation from the checked bridges. Not cited as premise:
 `P6_DISTC.md`, W3-POST:Cor-1R, `B3.md` (version drift; superseded by B3′ = L-FLOOR).
 
 ## Route (and the one deviation from [MPP] §2, flagged)
@@ -178,15 +178,16 @@ applies with $n^{(b)}_\varepsilon\le\max\{n_{C_q+1},n^*,n'_\varepsilon\}$. ∎ (
 such that for every $n\ge\max\{n_{C_q+1},\,n_\beta,\,n''\}$
 $$E^*\{1-\Pi(S_0\mid D_n)\}\le E^*Z^{(b)}_n\le C^\circ r_n+P(\mathcal A_n^c)\le C^\circ r_n+5n^Ae^{-c_2n/L^4},$$
 hence $E^*\{1-\Pi(S_0\mid D_n)\}=O(r_n)$ along $n\ge n_\beta$. (Here $Z^{(b)}_n$ is the Step 0 loss, equal to $1$ off the proof domain, so the
-first inequality holds for any $[0,1]$-valued convention off the domain.) Nothing is claimed for (a), and no per-$n$
-(uniform over laws) form is claimed: $n_{C_q+1}$ and $n_\beta$ are properties of the law sequence, as in note (5).
+first inequality holds for any $[0,1]$-valued convention off the domain.) Nothing is claimed for (a), and nothing uniform over laws
+is claimed: the display is the row-by-row bound named in [LS] note (7), and its onset involves $n_{C_q+1}$ and $n_\beta$, which are
+properties of the law sequence, as in note (5).
 
 *Proof.* (1) *Cited fixed-design bound.* Fix $s_0'\in\{1,\dots,s\}$ and let $n_0(s_0'),C(s_0')$ be the constants of W3-POST2:C case (i)
 for $(s_0',A,\sigma_*^2=1,M_E,\varphi_0,c,g_0)$, the constants $\kappa$ of Step 1 (valid since $c>c_0(s,A)\ge c_0(s_0',A)$). Every
 $(X,\theta^*)\in\mathcal X^{\rm BM}_n$ with support size $s_0'$ satisfies its hypotheses at $n$: the size conditions $s_0'\le K$,
 $2\le p\le n^A$, and (E), (F$_\lambda$), (F$_w$;$g_0$), BM($c$) are the defining conditions of $\mathcal X^{\rm BM}_n$ (L-RAND Setting, which
 uses the hypotheses of L-T03♯ = [W3P] Theorem 1, the ones named in case (i)); (F$_0$) is the case $J=\emptyset$ of (F$_\lambda$)
-(`W3-POST2/STATEMENT.md:25, 47`); G holds for $e\sim N_n(0,I_n)$ with $\sigma_*^2=1$; and $\pi_{X,\theta^*,e}$ is the coded target of
+(`Wave3/W3-POST2/STATEMENT.md:24-25, 47`: line 24 imports the [W3P] hypotheses, line 25 defines (F$_0$), and line 47 records the implication); G holds for $e\sim N_n(0,I_n)$ with $\sigma_*^2=1$; and $\pi_{X,\theta^*,e}$ is the coded target of
 [W3P] §0 used by Prop. ER (L-SCORE(1); $\alpha^*=0$). So for $n\ge n_0(s_0')$,
 $\int Z^{\rm(i)}(X,\theta^*,e)\,dP_e(e)\le C(s_0')r_n$ for every such pair. Put $C^\circ:=\max_{s_0'\le s}C(s_0')$,
 $n^\circ_E:=\max_{s_0'\le s}n_0(s_0')$; they depend only on $(s,A,\kappa)$, i.e. on $(s,A,\bar b,\varphi,c_\psi,C_\beta)$.
@@ -197,9 +198,11 @@ $Z^{(b)}_n=Z^{\rm(i)}(X,\theta^*,e)$ almost surely on $\mathcal A_n$.
 Borel and $[0,1]$-valued (L-FLOOR (vii); L-RAND Setting). Since $0\le Z^{(b)}_n\le1$, by Step 2, independence and Fubini,
 $$E^*Z^{(b)}_n\le E[g_n(X^r,e)]+P(\mathcal A_n^c)=E[\Psi_n(X^r)]+P(\mathcal A_n^c),\qquad\Psi_n(\xi)=\int g_n(\xi,e)\,dP_e(e)\le C^\circ r_n\mathbf1_{\mathcal A_n}(\xi),$$
 by (1) at $s_0$. L-FLOOR (o) bounds $P(\mathcal A_n^c)$. Finally $5n^Ae^{-c_2n/L^4}/r_n\to0$, so the right side is $O(r_n)$; explicitly
-it is at most $(C^\circ+1)r_n$ once also $5n^Ae^{-c_2n/L^4}\le r_n$, a threshold depending on $(A,L)$ only. ∎ (note (7))
-This is the route of [LS] note (7) and of [MPP] S-4alt for (b) (`MASTER_PROOF_PLAN.md` l.104–106); it is used for note (7)
-only. Steps 0–5 do not depend on it.
+it is at most $(C^\circ+1)r_n$ for every $n\ge n_{A,L}$, where $n_{A,L}$, depending on $(A,L)$ only, is such that
+$5n^Ae^{-c_2n/L^4}\le r_n$ for all $n\ge n_{A,L}$ (it exists because the ratio tends to $0$). ∎ (note (7))
+This is the route fixed by [LS] note (7). It uses the checked source that [MPP] S-4alt names for (b) (`MASTER_PROOF_PLAN.md`
+l.104–106), but S-4alt is not taken: Steps 0–5 are unchanged and do not depend on Step 6, and the per-$n$ remark of [LS] note (5) is
+not added.
 
 ## 5. Remarks
 1. **Prop. LB** is not used; it gives note (6) (§6 below).
@@ -211,25 +214,25 @@ only. Steps 0–5 do not depend on it.
 |---|---|---|
 | T-1 clip at $p$ | ✓ | L-FLOOR (iv), Step 4; Step 1 here |
 | T-4 $s_0\ge1$ | ✓ | Step 0; A2 with $1\le s_0\le s$ |
-| T-5 no response-dependent scaling | ✓ | Step 0 ($\alpha^*,\sigma_*$ deterministic); Step 2; L-FLOOR (vii) |
+| T-5 no response-dependent scaling | ✓ | Step 0 ($\alpha^*,\sigma_*$ deterministic); Step 2; L-FLOOR (vii); Step 6(3) integrates over independent unit Gaussian noise |
 | T-6 strict $C_\beta>C_{\rm sel}$, $c_0$ maxed over $s_0$ | ✓ | L-FLOOR (vi), Step 5; Step 3 here |
-| T-7 $s_0$ varying | ✓ (by max over $s_0$, not subsequences; route deviation) | Step 3 |
+| T-7 $s_0$ varying | ✓ (by max over $s_0$, not subsequences; route deviation) | Steps 3 and 6(1), taking maxima of both the constant and the onset over $1\le s_0'\le s$ |
 | T-8 $J_n\subseteq J^{\rm samp}_n(c)$ on the design event | ✓ | L-FLOOR (vi); Step 2 |
-| T-10 $p$ raw, proof domain, failures | ✓ | Step 0, Step 2; Step 4 (failure event includes $\mathcal D_n^c$ at every threshold) |
+| T-10 $p$ raw, proof domain, failures | ✓ | Step 0, Step 2; Step 4 (failure event includes $\mathcal D_n^c$ at every threshold); Step 6 bounds the loss extended by $1$ off the proof domain |
 | T-11 population sd vs sample sd | ✓ | L-FLOOR (v), Step 2 |
 | T-13 anchored A7′(a) vs A5 window; floors not conflated | ✓ | L-FLOOR Step 3 vs Step 4 |
-| T-14 constants' dependence | ✓ | Step 4 ($K_\varepsilon,n'_\varepsilon$ on $(\varepsilon,s,A,L,c_\psi,\bar b,\varphi,C_\beta)$); $C_{\rm sel}$ on $(s,A)$; $K_\varepsilon$, $n'_\varepsilon$ are existence constants (not explicit) on this route |
+| T-14 constants' dependence | ✓ | Step 4 ($K_\varepsilon,n'_\varepsilon$ on $(\varepsilon,s,A,L,c_\psi,\bar b,\varphi,C_\beta)$); $C_{\rm sel}$ on $(s,A)$; $K_\varepsilon$, $n'_\varepsilon$ are existence constants (not explicit) on this route. In Step 6, $C^\circ$ depends only on $(s,A,\bar b,\varphi,c_\psi,C_\beta)$, and $n''$ may also depend on $L$ |
 | T-17 terminology | ✓ | "high-dimensional", $p\le n^A$ only |
 | T-18 status words | ✓ | PROOF header PROMISING; shared lemma headers DRAFT; prior results cited by registry row and sha where applicable |
 | T-19 no nesting of old Thm 3.2 | ✓ | not claimed (Cor S1 proved from Thm S(b) only) |
 | T-20 $C_{\rm sel}$ not sharp | ✓ | $C_{\rm sel}$ is a sufficient proof constant, not sharp. [LS] note (1), supplement only: at $s=5,A=2$, about 111.4 applies uniformly over $2\le p\le n^A$; about 49.8 is the separate asymptotic sufficient multiplier for $p=n^2$. Both multiply $\sqrt{\log(p\sqrt n)/n}$ in the condition on $\varphi b_{\min}$ |
-| T-23, T-26 onsets | ✓ | (a): $n_{C_q+1}$; (b), Cor S1: plus $n_\beta$ (Step 4, Step 5) |
-| T-24 A-2 replacement design | N/A on this route: T-24 is scoped "only on the primary route S-4"; the route change was approved by the Manager (R1, 11-28). Nothing is claimed off $\mathcal A_n$ and $P(\mathcal A_n^c)$ is charged; the zero-extended integrand of Step 3 replaces A-2's completed pair for measurability | Route; Steps 3–4 |
+| T-23, T-26 onsets | ✓ | (a): $n_{C_q+1}$; (b), Cor S1: plus $n_\beta$ (Steps 4–5); Step 6 uses $\max\{n_{C_q+1},n_\beta,n''\}$ |
+| T-24 A-2 replacement design | N/A on this route: T-24 is scoped "only on the primary route S-4"; the route change was approved by the Manager (R1, 11-28). Nothing is claimed off $\mathcal A_n$ and $P(\mathcal A_n^c)$ is charged; the zero-extended integrand of Step 3 replaces A-2's completed pair for measurability | Route; Steps 3–4 and 6(3) (zero-extended integrand) |
 | T-25 label crosswalk | ✓ | L-FLOOR conventions (paper A2+A3 = [DIST] (A2); A4/A5/A6 = [DIST] (A3)/(A4)/(A5); B3's "(A4)", "(A6)(a)") |
 | T-27 Prop. LB conditions | ✓ | note (6) below |
 | T-30 response and variance scales | ✓ | L-SCORE setting and (2)(b),(c): $Q_S$ uses standardised $y$, $Q^c_S=s_y^2Q_S$, and $b_0$ becomes $b_0s_y^2$ on the response scale; the coded $a_0=b_0=0.01$ are fixed throughout; Step 0 uses deterministic $\sigma_*$ |
-| T-31 $E[m_b/f_0]=1$ only with data-free $b$ | ✓ (inside T03♯ only) | L-T03♯ remark (2) |
-| T-33 unions outside $\Omega$ only through scores | ✓ (inside T03♯ only) | L-T03♯ remark (3) |
+| T-31 $E[m_b/f_0]=1$ only with data-free $b$ | ✓ | L-T03♯ remark (2). Step 6 also consumes Prop. ER, whose Lemma C2 uses the data-free $b_-$ in the numerator identity (`Wave3/W3-POST2/lemmas/C_expectation.md:35-36`). |
+| T-33 unions outside $\Omega$ only through scores | ✓ | L-T03♯ remark (3). Prop. ER case (i) uses [T03R] (C8) for the underfitting sum over $S\in\Omega$ (`Wave3/W3-POST2/lemmas/C_expectation.md:45-53`). A comparison union outside $\Omega$ enters through its score. |
 | T-2, T-3, T-9, T-12, T-15, T-16, T-21, T-22, T-28, T-29, T-32, T-34 | N/A (Thm D / M / M1 / Writing) | — |
 
 **Notes of [LS] Thm S.** (1), (2): $C_{\rm sel}$ enters only through $c=C_\beta^2/16>c_0$ (strict, L-FLOOR Step 5). (3): Step 2.
