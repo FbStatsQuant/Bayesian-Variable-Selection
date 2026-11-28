@@ -1,6 +1,6 @@
 # L-RAND@1.0 — uniform fixed-design form and random-design transfer (owner: Lead-S)
 
-**Status: DRAFT** (Sol line check at `5da5aea7`: Steps 1–3 VERIFIED, interface description VERIFIED-WITH-AMENDMENTS. See `Dept/wave2/S/LINECHECK_SOL.md`. Text added after that check ((T)/(Q) split, interface errata) is covered by the OPUS-1 Sol delta check, pending. Selection proof council R1 PASS, Manager 2026-11-28.) Base: LOCK v1.0.1
+**Status: DRAFT** (Sol line check at `5da5aea7`: Steps 1–3 VERIFIED, interface description VERIFIED-WITH-AMENDMENTS. See `Dept/wave2/S/LINECHECK_SOL.md`. Text added after that check ((T)/(Q) split, interface errata) is checked in the OPUS-1 Sol delta check (`Dept/wave2/S/LINECHECK_SOL_DELTA.md`, head `437296c2`: VERIFIED-WITH-AMENDMENTS, 0 ERROR, amendments applied). Selection proof council R1 PASS, Manager 2026-11-28.) Base: LOCK v1.0.1
 (f47c99eb). Interface: `Theory_work/Dept/wave1_plan/MASTER_PROOF_PLAN.md` §1 row L-RAND (frozen) = part (T) below (cited
 from the checked [W3P] item 6); part (Q) is the quantitative transfer of the two losses Thm S uses; part
 (U) is the uniform form the diagonal argument yields, and it is what Thm S note 5 needs (constants that depend only on the fixed
@@ -40,10 +40,12 @@ $$\sup_{(X,\theta^*)\in\mathcal X_n}P_e\{Z^{\rm(iv)}>K_\eta r_n\}\le\eta,\qquad 
 
 **(T) Transfer (frozen interface; [W3P] Theorem 1 item 6, l.95–100).** In R1 let $\varepsilon\sim N(0,\sigma_*^2I_n)$, with fixed
 $\sigma_*>0$, be independent of $(X,\theta^*)$. Suppose there are $(X,\theta^*)$-measurable events of probability tending to one on
-which $|\operatorname{supp}\theta^*|=s_0$ and (E), (F$_\lambda$), (F$_w$) hold with common constants. Under BM with common $c>c_0$,
-L-T03♯(i)–(iv) hold under the joint law, including the PIP, MPM and global-HPM conclusions. Without BM, [W3P] 5(a),(b)
-hold under the joint law: $\pi(S\supsetneq S_0)=O_P(r_n)$ and $\pi(S\not\supseteq J^{\rm samp}_n(c))=O_P(r_n)$ for each fixed $c>c_0$, with
-the corresponding maximum PIP deficit on the strong set. These conclusions are the checked item 6, cited.
+which $|\operatorname{supp}\theta^*|=s_0$ and (E), (F$_\lambda$), (F$_w$) hold with common constants. If BM holds on those events
+with a common fixed constant $c_{\rm BM}>c_0$, L-T03♯(i)–(iii) hold under the joint law, including the PIP, MPM and global-HPM
+conclusions. Without requiring BM, [W3P] 5(a),(b) hold under the joint law: $\pi(S\supsetneq S_0)=O_P(r_n)$, and for every fixed
+$c>c_0$, with $J^{\rm samp}_{n,\sigma_*}(c):=\{j\in S_0:\theta_j^{*2}\ge c\sigma_*^2\log n/(n\varphi_0^2)\}$,
+$\pi(S\not\supseteq J^{\rm samp}_{n,\sigma_*}(c))=O_P(r_n)$ and $\max_{j\in J^{\rm samp}_{n,\sigma_*}(c)}(1-\mathrm{PIP}_j)=O_P(r_n)$, vacuously for
+the empty set. This is L-T03♯(iv) with the noise variance carried in the threshold. These conclusions are the checked item 6, cited.
 
 **(Q) Quantitative transfer of the two losses in (U) (unit noise).** Let $\Xi_n$ be a random element (e.g. a raw design) and $e_n\sim N_n(0,I_n)$ independent of
 $\Xi_n$; let $\mathcal A_n\in\sigma(\Xi_n)$ and let $(X_n,\theta^*_n)$ be a Borel function of $\Xi_n$ with $(X_n,\theta^*_n)\in\mathcal X_n$ on
@@ -69,7 +71,7 @@ otherwise. Every $x_n$ lies in $\mathcal X_n$, i.e. satisfies at every $n\ge N_0
 $s_0\le K$, (E;$M$), (F$_\lambda$;$\varphi_0$), (F$_w$;$g_0$), with the common constants. This is regime R1 with fixed $s_0$, fixed
 $\sigma_*^2=1$ and noise G, so L-T03♯(iv) applies along $(x_n)$ with this fixed $c>c_0(s_0,A)$: there are $K'$, $N'$ with
 $P_e\{Z^{\rm(iv)}(x_n,e)>K'r_n\}\le\eta$ for all $n\ge N'$. Take $k\ge K'$ with $n_k\ge N'$: then
-$\eta<P_e\{Z^{\rm(iv)}(x_{n_k},e)>k\,r_{n_k}\}\le P_e\{Z^{\rm(iv)}(x_{n_k},e)>K'r_{n_k}\}\le\eta$, a contradiction. Hence some pair $(K,N)$ works. Fix it by a rule that uses only the class (the least integer $K$ for which some $N$ works,
+$\eta<P_e\{Z^{\rm(iv)}(x_{n_k},e)>k\,r_{n_k}\}\le P_e\{Z^{\rm(iv)}(x_{n_k},e)>K'r_{n_k}\}\le\eta$, a contradiction. Hence some pair $(K,N)$ works. Fix it by a rule that uses only the class (the least positive integer $K$ for which the tail bound holds for all rows from some integer $N\ge N_0$ onward,
 then the least such $N$); do the same for the second bound and take the larger $K$ and $N$. The classes are determined by
 $(n,s_0,A,\kappa)$, so $K_\eta,N_\eta$ are functions of $(\eta,s_0,A,\kappa)$ only, and not of any particular sequence. They are
 existence constants (no formula is given).

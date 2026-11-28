@@ -1,6 +1,6 @@
 # L-FLOOR@1.0 — two-floor bridge B3′ (owner: Lead-S)
 
-**Status: DRAFT** (S-3′ Sol line check at `5da5aea7`: VERIFIED-WITH-AMENDMENTS, amendments applied. See Check record below. Text added after that check (deterministic interface, SOL-2 wording of (ii)) is covered by the OPUS-1 Sol delta check, pending. Selection proof council R1 PASS, Manager 2026-11-28.)
+**Status: DRAFT** (S-3′ Sol line check at `5da5aea7`: VERIFIED-WITH-AMENDMENTS, amendments applied. See Check record below. Text added after that check (deterministic interface, SOL-2 wording of (ii)) is checked in the OPUS-1 Sol delta check (`Dept/wave2/S/LINECHECK_SOL_DELTA.md`, head `437296c2`: VERIFIED-WITH-AMENDMENTS, 0 ERROR, amendments applied). Selection proof council R1 PASS, Manager 2026-11-28.)
 Base: LOCK v1.0.1 (`dept/theory` f47c99eb). Interface: `Theory_work/Dept/wave1_plan/MASTER_PROOF_PLAN.md` §1 row L-FLOOR
 (frozen). This file is the fresh statement **B3′** that replaces `Theory_work/Wave3/W3-DIST/work/E_bridges/B3.md`
 (sha 2caeb0ea293b1e43, VERSION DRIFT, `RECONCILIATION.md` D16) for the selection proof. It is written forward and does
@@ -46,7 +46,7 @@ $$n\ge\max\{3,\ 2s,\ n_B(s,A,L)\},\qquad\text{A4 and A5 hold at this } n \text{ 
 - **(o) Probability.** $P(\mathcal A_n^c)\le4p\,e^{-c_1n/L^4}+e^{-c_2n/L^4}\le5n^Ae^{-c_2n/L^4}$.
 
 **Deterministic interface.** Items (i)–(vii) below hold on $\mathcal A_n$ already for $n\ge\max\{3,2s\}$ under the unit-noise
-setting, A2, A3, A6, A7′(a), positive finite population variances, and A5 through $q_n$ at this row. The current-row A4
+setting, A2 with $1\le s_0\le s$, A3, A6, A7′(a), positive finite population variances, and A5 through $q_n$ at this row. The current-row A4
 window and $n_B$ enter the probability bound (o) only. In general response units, (v) reads
 $(\hat s_j\beta_j^*)^2\ge\sigma_*^2b_j^2/2$ for every $j$.
 
@@ -93,7 +93,7 @@ $p\le n^A$ (A3), this is $\le(4p+1)e^{-c_2n/L^4}\le5n^Ae^{-c_2n/L^4}$. *[Lean: t
 
 **Step 2 ((i), (ii), (v)).** On $\mathcal E_1$, B1(b): $p_{\rm ret}=p$ ($\ge2$ by A3) and $\operatorname{supp}\theta^*=\operatorname{supp}\beta^*=S_0$,
 since $\hat s_j>0$. $s_0\le p$ because $S_0\subseteq[p]$, and $s_0\le s\le\lfloor n/2\rfloor$ because $n\ge2s$; so $s_0\le K$.
-(ii): by the deterministic calculation in the proof of B1(c) (`B1.md:66-69`), on $\mathcal E_1$: $\mu=\sum_{j\in S_0}\theta^*_jx_j$ with
+(ii): by the deterministic calculation in the proof of B1(c) (`B1.md:67-70`), on $\mathcal E_1$: $\mu=\sum_{j\in S_0}\theta^*_jx_j$ with
 $\|x_j\|=\sqrt{n-1}$ and $|\theta^*_j|=\hat s_j|\beta^*_j|\le\sqrt2\,\operatorname{sd}(x_j)|\beta^*_j|=\sqrt2\,b_j$, so by the triangle inequality
 $\|\mu\|\le\sqrt{2(n-1)}\sum_{j\in S_0}b_j\le\sqrt{2(n-1)}\,s\bar b$ by A2 ($|S_0|\le s$) and A6 ($b_j\le\bar b$); hence
 $\|\mu\|^2\le2s^2\bar b^2(n-1)\le nM_E$. Only the event $\mathcal E_1$ is used; no sub-Gaussian hypothesis enters (A4 enters (o)

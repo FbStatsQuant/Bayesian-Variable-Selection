@@ -1,6 +1,6 @@
 # Thm S and Cor S1 — selection consistency (Wave 2, Lead-S)
 
-**Status: PROMISING** (council R1 PASS on `b1527ade`: Opus 9.0, Sol 9.3, Neon 9.3, zero blockers. Manager approved the route on 2026-11-28. The adopted R1 fixes are applied in PROOF@0.3; their Sol delta check (OPUS-1) is pending. Check records in `STATUS.md`.)
+**Status: PROMISING** (council R1 PASS on `b1527ade`: Opus 9.0, Sol 9.3, Neon 9.3, zero blockers. Manager approved the route on 2026-11-28. The adopted R1 fixes are applied in PROOF@0.3; their Sol delta check (OPUS-1, `LINECHECK_SOL_DELTA.md`) is VERIFIED-WITH-AMENDMENTS with 0 ERROR, amendments applied. Check records in `STATUS.md`.)
 **Version:** PROOF@0.3, 2026-11-28 (0.1 = 5da5aea7, 0.2 = b1527ade). **Base:** LOCK v1.0.1 = `dept/theory` f47c99eb
 (`Theory_work/Dept/wave1_plan/LOCKED_STATEMENTS.md` = [LS]; plan `MASTER_PROOF_PLAN.md` = [MPP] §2; checklist
 `TRANSCRIPTION_CHECKLIST.md` = [TC]). Paths relative to `Theory_work/`. Shas: first 16 hex of the LF-normalised sha-256.
@@ -187,7 +187,7 @@ applies with $n^{(b)}_\varepsilon\le\max\{n_{C_q+1},n^*,n'_\varepsilon\}$. ∎ (
 | T-13 anchored A7′(a) vs A5 window; floors not conflated | ✓ | L-FLOOR Step 3 vs Step 4 |
 | T-14 constants' dependence | ✓ | Step 4 ($K_\varepsilon,n'_\varepsilon$ on $(\varepsilon,s,A,L,c_\psi,\bar b,\varphi,C_\beta)$); $C_{\rm sel}$ on $(s,A)$; $K_\varepsilon$, $n'_\varepsilon$ are existence constants (not explicit) on this route |
 | T-17 terminology | ✓ | "high-dimensional", $p\le n^A$ only |
-| T-18 status words | ✓ | headers DRAFT; old files cited by registry row + sha |
+| T-18 status words | ✓ | PROOF header PROMISING; shared lemma headers DRAFT; prior results cited by registry row and sha where applicable |
 | T-19 no nesting of old Thm 3.2 | ✓ | not claimed (Cor S1 proved from Thm S(b) only) |
 | T-20 $C_{\rm sel}$ not sharp | ✓ | $C_{\rm sel}$ is a sufficient proof constant, not sharp. [LS] note (1), supplement only: at $s=5,A=2$, about 111.4 applies uniformly over $2\le p\le n^A$; about 49.8 is the separate asymptotic sufficient multiplier for $p=n^2$. Both multiply $\sqrt{\log(p\sqrt n)/n}$ in the condition on $\varphi b_{\min}$ |
 | T-23, T-26 onsets | ✓ | (a): $n_{C_q+1}$; (b), Cor S1: plus $n_\beta$ (Step 4, Step 5) |

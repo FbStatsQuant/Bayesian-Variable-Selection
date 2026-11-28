@@ -9,7 +9,7 @@ interfaces); adviser text used on every difference.
 | finding | fix | written by | agreed by |
 |---|---|---|---|
 | SOL-1 (SUBSTANTIVE) | PROOF Step 4: $\lceil c/(c-c_0(s,A))\rceil$ added to $n'_\varepsilon$; parenthetical explains monotonicity in $c_0$ and that the term is displayed, not used | display: Lead-S; parenthetical: Fable | Astra (math, sources), Lead-S |
-| SOL-2 (SUBSTANTIVE) | L-FLOOR Step 2 (ii): energy bound by B1(c)'s deterministic calculation on $\mathcal E_1$ (`B1.md:66-69`), no sub-Gaussian hypothesis | Lead-S draft, Fable final (line ref + closing clause) | Astra, Lead-S (line range verified) |
+| SOL-2 (SUBSTANTIVE) | L-FLOOR Step 2 (ii): energy bound by B1(c)'s deterministic calculation on $\mathcal E_1$ (`B1.md:67-70`; corrected from 66-69 by the OPUS-1 delta check), no sub-Gaussian hypothesis | Lead-S draft, Fable final (line ref + closing clause) | Astra, Lead-S (line range verified) |
 | NEON-4 | status lines of L-FLOOR, L-RAND updated (verdicts pinned to `5da5aea7`) | Astra | Lead-S; Fable (cross-check below) |
 | SOL-4 / OPUS-3 | T-24 → N/A on this route (PROOF §6 row and Route section) | Lead-S | Astra, Fable |
 | Remark 1 drop (Manager) | PROOF §5 item 1 deleted, renumbered, header "Remarks"; check-record line annotated; §8 open items closed | Lead-S; header + check-record line: Fable; §8 text: Astra | Fable, Astra |

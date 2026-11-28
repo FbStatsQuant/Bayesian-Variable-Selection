@@ -43,5 +43,6 @@ outside $\Omega$ enter only through their scores ([T03R] (C6)(a), (C8)), never a
 *Lean: tier 3 (deterministic assembly; P1 and P2 for χ² facts, P4 for the Gamma/IG bounds in the cited selection core).*
 
 ## Check record
-Quotes, line references, shas and registry rows verified by Astra (Lead-S adviser, 2026-11-28) and by the Sol line check
-(`Dept/wave2/S/LINECHECK_SOL.md`, "L-RAND — source scope"). No new mathematics to check.
+Astra (Lead-S adviser, 2026-11-28) checked the quotes, line references, shas and registry rows. The original Sol check
+covered the two rate inputs (`Dept/wave2/S/LINECHECK_SOL.md`, "L-RAND — source scope"). The additions are checked in
+`Dept/wave2/S/LINECHECK_SOL_DELTA.md`. No new mathematics to check.
