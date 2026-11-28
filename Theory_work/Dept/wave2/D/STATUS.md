@@ -1,0 +1,71 @@
+# Lead-D ticket status (Thm D; shared lemmas L-SCALE, L-HELL, L-DES, L-SIZE)
+
+Base: LOCK v1.0.1 = `f47c99eb` (`dept/theory`). Branch `dept/theory-w2-D`. Status words: DRAFT / PROMISING / DEFINITIVE only.
+
+## 1. Deliverables
+
+| File | Version | Status |
+|---|---|---|
+| `Theory_work/Dept/wave2/D/PROOF.md` | 0.1 | DRAFT (pre-council) |
+| `Theory_work/Dept/wave2/shared/L-SCALE.md` | 0.1 | DRAFT |
+| `Theory_work/Dept/wave2/shared/L-HELL.md` | 0.1 | DRAFT |
+| `Theory_work/Dept/wave2/shared/L-DES.md` | 0.1 | DRAFT |
+| `Theory_work/Dept/wave2/shared/L-SIZE.md` | 0.1 | DRAFT (written by a Sonnet worker, reviewed for structure by Lead-D) |
+
+Shared files sit under `wave2/shared/` as `MASTER_PROOF_PLAN.md` §1 requires. This is outside `wave2/D/`. The Manager is
+informed (milestone (a)).
+
+## 2. Header reconciliation (MASTER_PROOF_PLAN §5 item 6; checklist T-18)
+
+These are notes only. The frozen files are not edited. Each file below has a stale header ("DRAFT", "DRAFT (by this
+seat, unchecked)" or "PROVED (by this seat, unchecked)"). Each was recomputed on this branch: its current sha equals
+its checked sha (LF-normalised, 16 hex), and its check state is its registry row.
+
+| File | Stale header | Current sha = checked sha | Registry (claims.tsv) | Check record |
+|---|---|---|---|---|
+| `W3-DIST/lemmas/DIST12.md` | `:3` DRAFT (by this seat) | `111c31af7990b881` | :484, :485 PROVED-CHECKED | DEPS TC/DIST-1, TC/DIST-2 |
+| `W3-DIST/lemmas/X.md` | `:3` DRAFT | `15d23ee7a05e96a1` | :495, :496 | DEPS X, X′ |
+| `W3-DIST/work/B_transfer/H.md` | `:3` | `1ca0d39c24eebd49` | :491 | DEPS H; also [DIST]:325 "(not line-checked.)" is stale (RECONCILIATION D4) |
+| `W3-DIST/work/B_transfer/T.md` | `:3` | `193cdc8145e724e8` | :492 | DEPS T |
+| `W3-DIST/work/C_size/S.md` | `:3` | `956fdbb925c113a5` | :493 | DEPS S |
+| `W3-DIST/work/C_size/V.md` | `:3` | `dffd4ca5f2889158` | :494 | DEPS V |
+| `W3-DIST/work/E_bridges/ASSEMBLY.md` | `:3` | `e2bb6ed765be030f` | :488 | DEPS R/Theorem-A |
+| `W3-DIST/work/E_bridges/B0.md` | `:3` | `e60274f7fb68242a` | :499 | DEPS B0 |
+| `W3-DIST/work/E_bridges/B1.md` | `:3` | `9c06b7ffabb109ce` | :500 | DEPS B1 |
+| `W3-DIST/work/E_bridges/B2core.md` | `:3` | `77eaa30c4d7ba5ef` | :501 | DEPS B2-core |
+| `W3-DIST/work/E_bridges/B2.md` | `:3` | `5c1328b5bad99922` | :502 | DEPS B2 |
+| `W3-MISR/lemmas/R_reduction.md` | `:3` PROVED (by this seat, unchecked) | `99ee5fcefde1fe44` | :412 | K1 Sol line check; council R2 |
+
+## 3. Statement carrier (`W3-DIST/STATEMENT.md`, sha `dd90dc79c3187892`)
+
+Sol's last diff check read `1662ba905918bb90` (`reviews/D3_sol_diff.md:1`). The difference is three pre-Lean wording
+patches, T5-R1 (DIST-2 commentary), T5-R2 ("Equivalently" → "In particular (dropping the size clause)") and T5-R4
+(inadmissible-data convention). Their patch files are under `Theory_work/Wave3/PRE_LEAN_PASS/T5/`. None edits display
+(1.1) or Thm A(i). Reverse-applying them mechanically fails at the changelog (later rows were appended), so Lead-D
+could not confirm by hash that they are the whole difference. This is passed to the Sol line check (PROOF.md §9).
+
+## 4. Not cited
+
+- `W3-DIST/work/D_output/P6_DISTC.md` has VERSION DRIFT. It is cited only by DIST12 consequence (e), which Thm D does not
+  use.
+- `W3-DIST/work/E_bridges/B3.md` has VERSION DRIFT. It is for Thm B only and is not used.
+- W3-POST:Cor-1R is unchecked and is not used.
+
+## 5. Interface notes raised by the L-SIZE worker (for the Manager; frozen interfaces are not edited)
+
+- **O-E2 (check gap).** L-SIZE-E's upper bound E2(ii) (and E1(c)) has no cross-family line check
+  (`W3-T03ACC/reviews/LC_A_line_check_sol.md:22,108`). The plan row calls the source "checked". Consumer: Thm S (Lead-S),
+  not Thm D. Lead-D adds E2(ii) to the Sol line-check scope (`L-SIZE.md` O-E2).
+- **O-E1 (text).** The L-SIZE-E interface omits $p\ge2$. Harmless: for $p=1$ the claim is trivial. Exact old→new text
+  is in `L-SIZE.md` §1.4.
+- **O-1a (text).** The L-SIZE-1a $O_P$ conclusion does not state that $(\sigma_*^2,M,M',\varphi_0^2)$ are fixed along
+  $n$. Old→new text is in `L-SIZE.md` §2.4.
+- Stale Source-column line ranges in the plan row (1a at `W3-POST/STATEMENT.md:43–50, 52–59`; S at [DIST]:342–348).
+
+## 6. Council and adviser threads
+
+Recorded in `council/README.md` once spawned.
+
+## 7. Log
+
+- 2026-11-28: worktree fast-forwarded to `f47c99eb` (LOCK v1.0.1). Shared lemma drafts and PROOF.md v0.1 written.
