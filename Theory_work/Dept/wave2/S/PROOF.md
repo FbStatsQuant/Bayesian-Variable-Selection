@@ -274,6 +274,4 @@ interface errata. See `STATUS.md` for the OPUS-1 delta-check record.
 - **Council N7-R2** (fix-only, same seats). Scope: (A) the status edits made after `94331e65`; (B) the R1 fixes that had no council
   re-score, `b1527ade`→`6ebf8b7b` in `Dept/wave2/S/` and the shared files (L-FLOOR, L-RAND and L-T03♯ changed in that range; L-POST and L-SCORE did not), to be checked against the R1 findings (SOL-1, SOL-2,
   NEON-4, SOL-4/OPUS-3, Remark 1 removed, the L-FLOOR E2(ii) pointer) and the delta-check amendments.
-- **Final status line (result of N7-R2): PENDING — status PROMISING.** When this line records the N7-R2 PASS (with its reviewed head and scores) and the Manager's
-  ruling, Thm S(a), Thm S(b) including note (7), Cor S1, and the five shared lemmas as consumed here are DEFINITIVE. This is the
-  only line edited after N7-R2.
+- **Final status line (result of N7-R2): DEFINITIVE.** Council N7-R2 (fix-only) reviewed head `3def1282`: Opus 9.4, Sol 9.8, Neon 9.6; all twelve items RESOLVED; zero blockers, regressions or fatal errors (`council/N7_R2_TRIAGE.md`). Manager's approval: PASS, 2026-11-28. Thm S(a), Thm S(b) including note (7), Cor S1, and the five shared lemmas as consumed here are DEFINITIVE. This is the only line edited after N7-R2.
