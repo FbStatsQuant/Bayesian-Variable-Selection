@@ -1,7 +1,12 @@
 # Thm S and Cor S1 — selection consistency (Wave 2, Lead-S)
 
-**Status: PROMISING** (council R1 PASS on `b1527ade`: Opus 9.0, Sol 9.3, Neon 9.3, zero blockers. Manager approved the route on 2026-11-28. The adopted R1 fixes are applied in PROOF@0.3; their Sol delta check (OPUS-1, `LINECHECK_SOL_DELTA.md`) is VERIFIED-WITH-AMENDMENTS with 0 ERROR, amendments applied. Check records in `STATUS.md`.)
-**Version:** PROOF@0.3, 2026-11-28 (0.1 = 5da5aea7, 0.2 = b1527ade). **Base:** LOCK v1.0.1 = `dept/theory` f47c99eb
+**Status: PROMISING until the council N7-R2 PASS and the Manager's approval are recorded in the final status line of §8, DEFINITIVE thereafter.** Check coverage, by commit:
+(1) council R1 (Opus 9.0, Sol 9.3, Neon 9.3, zero blockers) reviewed `b1527ade` = PROOF@0.2, and the Manager approved the route on 2026-11-28;
+(2) the adopted R1 fixes (`b1527ade`→`437296c2`) were checked by the OPUS-1 Sol delta check of `5da5aea7`→`437296c2` (`LINECHECK_SOL_DELTA.md`: 25 VERIFIED, 6 VERIFIED-WITH-AMENDMENTS, 0 ERROR), and its amendments were applied at `6ebf8b7b`. No council scored this text before N7-R2: the range `b1527ade`→`6ebf8b7b` is the scope of council N7-R2 part (B);
+(3) Step 6 = [LS] note (7) (`6ebf8b7b`→`94331e65`): its own Sol line check reviewed `6ebf8b7b`→`1a104165` (`LINECHECK_SOL_NOTE7.md`: 18 VERIFIED, 4 VERIFIED-WITH-AMENDMENTS, 0 ERROR), its amendments were applied at `94331e65`, and council N7-R1 reviewed `94331e65` (Opus 9.2, Sol 9.7, Neon 9.5, zero blockers);
+(4) the status edits made after `94331e65` are the scope of council N7-R2 part (A). Its reviewed head, its scores and the Manager's ruling are recorded in the final status line of §8 when the round closes.
+Records in §8 and `STATUS.md`.
+**Version:** PROOF@0.4, 2026-11-28 (0.1 = 5da5aea7; 0.2 = b1527ade; 0.3 = 437296c2, with the delta-check amendments at 6ebf8b7b; 0.4 = Step 6 as reviewed by N7-R1 at 94331e65, plus the status edits ruled after N7-R1). **Base:** LOCK v1.0.1 = `dept/theory` f47c99eb
 (`Theory_work/Dept/wave1_plan/LOCKED_STATEMENTS.md` = [LS]; plan `MASTER_PROOF_PLAN.md` = [MPP] §2; checklist
 `TRANSCRIPTION_CHECKLIST.md` = [TC]). Paths relative to `Theory_work/`. Shas: first 16 hex of the LF-normalised sha-256.
 
@@ -30,25 +35,30 @@
 > Thm S(b) hold. (Apply Thm S(b) with $C_\beta:=C_{\rm sel}+1$. Since $\log(p\sqrt n)\le(A+\tfrac12)\log n$, A7′(b) then holds at
 > every $n\ge3$ with $C_\beta\sqrt{(A+\tfrac12)\log n/n}\le\varphi\,\underline b$, so here $n_\beta\le n^*(\underline b,\varphi,A,s)$.)
 
-What is proved below: Thm S(a), (b) **in the note (5) form** (which implies the $O_P$ statements), and Cor S1. Notes (1)–(4),
-(6) are checked in §6. Note (7) (expectation form) is a DEFINITIVE target and is **not** claimed here.
+What is proved below: Thm S(a), (b) **in the note (5) form** (which implies the $O_P$ statements), Cor S1, and, for (b) only,
+the **note (7) expectation form** (Step 6). Notes (1)–(4), (6) are checked in §6.
+
+> Note (7) [LS] l.243–245: "Target for DEFINITIVE, not for Criterion 2: the expectation form $E^*\{1-\Pi(S_0\mid D_n)\}=O(r_n)$ in
+> (b), via `W3-POST2/lemmas/C_expectation.md` case (i) and the per-$n$ bound $E\delta_n\le Cr_n+P(\mathcal A_n^c)$. It needs its own
+> line check (Fable memo 4.3). It is not claimed for (a)."
 
 ## Consumes
 
 | ID@version | file | check status | exact statement used |
 |---|---|---|---|
-| L-SCORE@1.0 | `Dept/wave2/shared/L-SCORE.md` | DRAFT (owner Lead-S); algebra on the checked P1/P3 spans and W3-DIST:B2@1.0.3; Sol line check VERIFIED | (1)(e): $\pi(\cdot\mid D_n)$ depends on the data only through $(X,y)$; unchanged by $y^r\mapsto(y^r-a\mathbf1)/\sigma$ (deterministic $a$, $\sigma>0$) and by replacing $X^r$ with $X$ |
-| L-FLOOR@1.0 (B3′) | `Dept/wave2/shared/L-FLOOR.md` | DRAFT; S-3′ Sol line check VERIFIED-WITH-AMENDMENTS (applied) | items (o)–(vii) under (H$_n$), quoted in Step 1 |
-| L-T03♯@1.0 | `Dept/wave2/shared/L-T03sharp.md` | DRAFT citation file; sources PROVED-CHECKED (`claims.tsv:344`, `:477-481`) | conclusions (iv) (no beta-min) and (i) (under BM) along R1 sequences |
-| L-RAND@1.0 | `Dept/wave2/shared/L-RAND.md` | DRAFT; KEY for this proof; Sol line check VERIFIED (Steps 1–3) | (U): for every $\eta>0$, common $K_\eta,N_\eta$ depending only on $(\eta,s_0,A,\kappa)$ give $P_e(Z^{\rm(iv)}>K_\eta r_n)\le\eta$ throughout $\mathcal X_n$ and $P_e(Z^{\rm(i)}>K_\eta r_n)\le\eta$ throughout $\mathcal X_n^{\rm BM}$ for every $n\ge N_\eta$ |
-| L-POST@1.0 | `Dept/wave2/shared/L-POST.md` | DRAFT; restates C-PACK:SL0@1.0.1 (`claims.tsv:71` PROVED-CHECKED); Sol line check VERIFIED | 1 (PIP bound), 2 ($\pi(S_0)>\frac12\Rightarrow$ HPM = MPM = $S_0$), 4 ($1-\mathrm{PIP}_j\le\pi(S\not\supseteq J)$) |
+| L-SCORE@1.0 | `Dept/wave2/shared/L-SCORE.md` | owner Lead-S; status per the final status line of §8; algebra on the checked P1/P3 spans and W3-DIST:B2@1.0.3; Sol line check VERIFIED | (1)(e): $\pi(\cdot\mid D_n)$ depends on the data only through $(X,y)$; unchanged by $y^r\mapsto(y^r-a\mathbf1)/\sigma$ (deterministic $a$, $\sigma>0$) and by replacing $X^r$ with $X$ |
+| L-FLOOR@1.0 (B3′) | `Dept/wave2/shared/L-FLOOR.md` | status per the final status line of §8; S-3′ Sol line check VERIFIED-WITH-AMENDMENTS (applied) | items (o)–(vii) under (H$_n$), quoted in Step 1 |
+| L-T03♯@1.0 | `Dept/wave2/shared/L-T03sharp.md` | citation file, status per the final status line of §8; sources PROVED-CHECKED (`claims.tsv:344`, `:477-481`) | conclusions (iv) (no beta-min) and (i) (under BM) along R1 sequences |
+| L-RAND@1.0 | `Dept/wave2/shared/L-RAND.md` | status per the final status line of §8; KEY for this proof; Sol line check VERIFIED (Steps 1–3) | (U): for every $\eta>0$, common $K_\eta,N_\eta$ depending only on $(\eta,s_0,A,\kappa)$ give $P_e(Z^{\rm(iv)}>K_\eta r_n)\le\eta$ throughout $\mathcal X_n$ and $P_e(Z^{\rm(i)}>K_\eta r_n)\le\eta$ throughout $\mathcal X_n^{\rm BM}$ for every $n\ge N_\eta$ |
+| L-POST@1.0 | `Dept/wave2/shared/L-POST.md` | status per the final status line of §8; restates C-PACK:SL0@1.0.1 (`claims.tsv:71` PROVED-CHECKED); Sol line check VERIFIED | 1 (PIP bound), 2 ($\pi(S_0)>\frac12\Rightarrow$ HPM = MPM = $S_0$), 4 ($1-\mathrm{PIP}_j\le\pi(S\not\supseteq J)$) |
 | W2-APP:POST@1.0.7 | `Wave2/W2-APP/lemmas/L1_POST.md:58-66` @ 38d0d65010d1c3cc | PROVED-CHECKED, `claims.tsv:153`, council R3 | step (5): completes exceptional rows to a deterministic sequence, deduces a uniform conditional tail bound by contradiction, and integrates over the design. Used as the proof argument of L-RAND(U). |
+| W3-POST2:C@1.0.7 (Prop. ER) | `Wave3/W3-POST2/STATEMENT.md:83-94` @ cb6c71d2b4fd81d6; `Wave3/W3-POST2/lemmas/C_expectation.md` @ 24ee17138fbafae7 (statement l.8–15, proof l.44–55) | `claims.tsv:362` "PROVED-CHECKED, conditional on W2-APP:POST" (W2-APP:POST is `claims.tsv:153` PROVED-CHECKED); K-BC VERIFIED-WITH-AMENDMENTS on v1, K2 VERIFIED on v2, councils C1 and C2 PASS | case (i), fixed design: there are $n_0,C$ depending only on $(s_0,A,\sigma_*^2,M,\varphi_0,c,g_0)$ such that for every $n\ge n_0$ and every fixed $(X,\theta^*)$ satisfying, at that $n$, $s_0\le K$, $2\le p\le n^A$, G, (E), (F$_0$), (F$_\lambda$), (F$_w$;$g_0$), BM($c$) with $c>c_0$: $E\delta_n\le Cr_n$ (Step 6 only) |
 | W3-POST:Prop-LB@1.0.1 | `Wave3/W3-POST/STATEMENT.md:101-104` @ 48d0db53bdb1adaa; proof `…/LB_rate_lower_bound.md` @ 0bd7b77fc252403d | `claims.tsv:346` PROVED-CHECKED | on the proof domain, if $1\le s_0<p$ and $s_0+1\le K$, then $1-\Pi(S_0)\ge1/(1+\sqrt{n+1})$ (note (6) only; not used in the proof) |
 
 Not consumed: L-SCALE (Lead-D) — the scale reduction needed here is only the model-marginal invariance L-SCORE(1)(e),
-because every conclusion of Thm S is a statement about $\Pi(S\mid D_n)$; L-DES (Lead-D) — its content for $q=q_n(1)$ is
-derived directly from the checked bridges B1/B2-core/B2 inside L-FLOOR (o)–(iv); when L-DES@1.0 is published, L-FLOOR
-(o)–(iv) will cite it instead (interface identical: the L-DES event at $M=1$ is $\mathcal A_n$). Not cited as premise:
+because every conclusion of Thm S is a statement about $\Pi(S\mid D_n)$; L-DES@1.0 (Lead-D, DEFINITIVE, LF SHA 30c2ababb7e4b1a6 at
+`dept/theory` 94b7ee11). For $q=q_n(1)$, L-FLOOR (o)–(iv) derive the design-event probability and the design bounds used here from
+B1/B2-core/B2 and the locked assumptions, using the checked [T03R] E2(ii) cutoff bound in (iv). Not cited as premise:
 `P6_DISTC.md`, W3-POST:Cor-1R, `B3.md` (version drift; superseded by B3′ = L-FLOOR).
 
 ## Route (and the one deviation from [MPP] §2, flagged)
@@ -168,6 +178,37 @@ condition $C_\beta^2(A+\frac12)\log n/n\le\varphi^2\underline b^2$ holds for eve
 integer $\ge3$ at which it holds (it exists as $\log n/n\to0$; $C_\beta$ depends on $(s,A)$ only). So $n_\beta\le n^*$, and Thm S(b)
 applies with $n^{(b)}_\varepsilon\le\max\{n_{C_q+1},n^*,n'_\varepsilon\}$. ∎ (Cor S1)
 
+### Step 6 (note (7): expectation form of (b) only; via W3-POST2:C case (i)). *[Lean: tier 3 (Prop. ER case (i); axioms P1, P2, P4) + tier 2 (Fubini).]*
+**Claim.** Under the hypotheses of Thm S(b) there are $C^\circ$ and $n''$, depending only on $(s,A,L,c_\psi,\bar b,\varphi,C_\beta)$,
+such that for every $n\ge\max\{n_{C_q+1},\,n_\beta,\,n''\}$
+$$E^*\{1-\Pi(S_0\mid D_n)\}\le E^*Z^{(b)}_n\le C^\circ r_n+P(\mathcal A_n^c)\le C^\circ r_n+5n^Ae^{-c_2n/L^4},$$
+hence $E^*\{1-\Pi(S_0\mid D_n)\}=O(r_n)$ along $n\ge n_\beta$. (Here $Z^{(b)}_n$ is the Step 0 loss, equal to $1$ off the proof domain, so the
+first inequality holds for any measurable $[0,1]$-valued convention off the domain.) Nothing is claimed for (a), and nothing uniform over laws
+is claimed: the display is the row-by-row bound named in [LS] note (7), and its onset involves $n_{C_q+1}$ and $n_\beta$, which are
+properties of the law sequence, as in note (5).
+
+*Proof.* (1) *Cited fixed-design bound.* Fix $s_0'\in\{1,\dots,s\}$ and let $n_0(s_0'),C(s_0')$ be the constants of W3-POST2:C case (i)
+for $(s_0',A,\sigma_*^2=1,M_E,\varphi_0,c,g_0)$, the constants $\kappa$ of Step 1 (valid since $c>c_0(s,A)\ge c_0(s_0',A)$). Every
+$(X,\theta^*)\in\mathcal X^{\rm BM}_n$ with support size $s_0'$ satisfies its hypotheses at $n$: the size conditions $s_0'\le K$,
+$2\le p\le n^A$, and (E), (F$_\lambda$), (F$_w$;$g_0$), BM($c$) are the defining conditions of $\mathcal X^{\rm BM}_n$ (L-RAND Setting, which
+uses the hypotheses of L-T03♯ = [W3P] Theorem 1, the ones named in case (i)); (F$_0$) is the case $J=\emptyset$ of (F$_\lambda$)
+(`Wave3/W3-POST2/STATEMENT.md:24-25, 47`: line 24 imports the [W3P] hypotheses, line 25 defines (F$_0$), and line 47 records the implication); G holds for $e\sim N_n(0,I_n)$ with $\sigma_*^2=1$; and $\pi_{X,\theta^*,e}$ is the coded target of
+[W3P] §0 used by Prop. ER (L-SCORE(1); $\alpha^*=0$). So for $n\ge n_0(s_0')$,
+$\int Z^{\rm(i)}(X,\theta^*,e)\,dP_e(e)\le C(s_0')r_n$ for every such pair. Put $C^\circ:=\max_{s_0'\le s}C(s_0')$,
+$n^\circ_E:=\max_{s_0'\le s}n_0(s_0')$; they depend only on $(s,A,\kappa)$, i.e. on $(s,A,\bar b,\varphi,c_\psi,C_\beta)$.
+(2) *Design event.* Let $n''=\max\{3,2s,n_B(s,A,L),n^\circ_E\}$ and $n\ge\max\{n_{C_q+1},n_\beta,n''\}$. By Step 1 and L-FLOOR (vi),
+on $\mathcal A_n$, $(X,\theta^*)\in\mathcal X^{\rm BM}_n$ at the actual support size $s_0=s_0(n)$, and by Step 2,
+$Z^{(b)}_n=Z^{\rm(i)}(X,\theta^*,e)$ almost surely on $\mathcal A_n$.
+(3) *Integration.* As in Step 3, set $g_n(\xi,e):=Z^{\rm(i)}(X(\xi),\theta^*(\xi),e)$ for $\xi\in\mathcal A_n$ and $g_n(\xi,e):=0$ otherwise; it is jointly
+Borel and $[0,1]$-valued (L-FLOOR (vii); L-RAND Setting). Since $0\le Z^{(b)}_n\le1$, by Step 2, independence and Fubini,
+$$E^*Z^{(b)}_n\le E[g_n(X^r,e)]+P(\mathcal A_n^c)=E[\Psi_n(X^r)]+P(\mathcal A_n^c),\qquad\Psi_n(\xi)=\int g_n(\xi,e)\,dP_e(e)\le C^\circ r_n\mathbf1_{\mathcal A_n}(\xi),$$
+by (1) at $s_0$. L-FLOOR (o) bounds $P(\mathcal A_n^c)$. Since $5n^Ae^{-c_2n/L^4}/r_n\to0$, there is an $n_{A,L}$ depending
+only on $(A,L)$ such that $5n^Ae^{-c_2n/L^4}\le r_n$ for every $n\ge n_{A,L}$. Thus $E^*Z^{(b)}_n\le(C^\circ+1)r_n$ for every
+$n\ge\max\{n_{C_q+1},n_\beta,n'',n_{A,L}\}$, which gives the claimed $O(r_n)$ bound. ∎ (note (7))
+This is the route fixed by [LS] note (7). It uses the checked source that [MPP] S-4alt names for (b) (`MASTER_PROOF_PLAN.md`
+l.104–106), but S-4alt is not taken: Steps 0–5 are unchanged and do not depend on Step 6, and the per-$n$ remark of [LS] note (5) is
+not added.
+
 ## 5. Remarks
 1. **Prop. LB** is not used; it gives note (6) (§6 below).
 2. The posterior's original-units map is irrelevant for Thm S (model marginal only, Step 0). It matters for Thm D only.
@@ -178,34 +219,34 @@ applies with $n^{(b)}_\varepsilon\le\max\{n_{C_q+1},n^*,n'_\varepsilon\}$. ∎ (
 |---|---|---|
 | T-1 clip at $p$ | ✓ | L-FLOOR (iv), Step 4; Step 1 here |
 | T-4 $s_0\ge1$ | ✓ | Step 0; A2 with $1\le s_0\le s$ |
-| T-5 no response-dependent scaling | ✓ | Step 0 ($\alpha^*,\sigma_*$ deterministic); Step 2; L-FLOOR (vii) |
+| T-5 no response-dependent scaling | ✓ | Step 0 ($\alpha^*,\sigma_*$ deterministic); Step 2; L-FLOOR (vii); Step 6(3) integrates over independent unit Gaussian noise |
 | T-6 strict $C_\beta>C_{\rm sel}$, $c_0$ maxed over $s_0$ | ✓ | L-FLOOR (vi), Step 5; Step 3 here |
-| T-7 $s_0$ varying | ✓ (by max over $s_0$, not subsequences; route deviation) | Step 3 |
+| T-7 $s_0$ varying | ✓ (by max over $s_0$, not subsequences; route deviation) | Steps 3 and 6(1), taking maxima of both the constant and the onset over $1\le s_0'\le s$ |
 | T-8 $J_n\subseteq J^{\rm samp}_n(c)$ on the design event | ✓ | L-FLOOR (vi); Step 2 |
-| T-10 $p$ raw, proof domain, failures | ✓ | Step 0, Step 2; Step 4 (failure event includes $\mathcal D_n^c$ at every threshold) |
+| T-10 $p$ raw, proof domain, failures | ✓ | Step 0, Step 2; Step 4 (failure event includes $\mathcal D_n^c$ at every threshold); Step 6 bounds the loss extended by $1$ off the proof domain |
 | T-11 population sd vs sample sd | ✓ | L-FLOOR (v), Step 2 |
 | T-13 anchored A7′(a) vs A5 window; floors not conflated | ✓ | L-FLOOR Step 3 vs Step 4 |
-| T-14 constants' dependence | ✓ | Step 4 ($K_\varepsilon,n'_\varepsilon$ on $(\varepsilon,s,A,L,c_\psi,\bar b,\varphi,C_\beta)$); $C_{\rm sel}$ on $(s,A)$; $K_\varepsilon$, $n'_\varepsilon$ are existence constants (not explicit) on this route |
+| T-14 constants' dependence | ✓ | Step 4 ($K_\varepsilon,n'_\varepsilon$ on $(\varepsilon,s,A,L,c_\psi,\bar b,\varphi,C_\beta)$); $C_{\rm sel}$ on $(s,A)$; $K_\varepsilon$, $n'_\varepsilon$ are existence constants (not explicit) on this route. In Step 6, $C^\circ$ depends only on $(s,A,\bar b,\varphi,c_\psi,C_\beta)$, and $n''$ may also depend on $L$ |
 | T-17 terminology | ✓ | "high-dimensional", $p\le n^A$ only |
-| T-18 status words | ✓ | PROOF header PROMISING; shared lemma headers DRAFT; prior results cited by registry row and sha where applicable |
+| T-18 status words | ✓ | The PROOF header and the five shared-lemma headers take their status word from the final status line of §8 (PROMISING while that line is PENDING; DEFINITIVE once it records the N7-R2 PASS and the Manager's ruling); prior results cited by registry row and sha where applicable |
 | T-19 no nesting of old Thm 3.2 | ✓ | not claimed (Cor S1 proved from Thm S(b) only) |
 | T-20 $C_{\rm sel}$ not sharp | ✓ | $C_{\rm sel}$ is a sufficient proof constant, not sharp. [LS] note (1), supplement only: at $s=5,A=2$, about 111.4 applies uniformly over $2\le p\le n^A$; about 49.8 is the separate asymptotic sufficient multiplier for $p=n^2$. Both multiply $\sqrt{\log(p\sqrt n)/n}$ in the condition on $\varphi b_{\min}$ |
-| T-23, T-26 onsets | ✓ | (a): $n_{C_q+1}$; (b), Cor S1: plus $n_\beta$ (Step 4, Step 5) |
-| T-24 A-2 replacement design | N/A on this route: T-24 is scoped "only on the primary route S-4"; the route change was approved by the Manager (R1, 11-28). Nothing is claimed off $\mathcal A_n$ and $P(\mathcal A_n^c)$ is charged; the zero-extended integrand of Step 3 replaces A-2's completed pair for measurability | Route; Steps 3–4 |
+| T-23, T-26 onsets | ✓ | (a): $n_{C_q+1}$; (b), Cor S1: plus $n_\beta$ (Steps 4–5); Step 6 uses $\max\{n_{C_q+1},n_\beta,n''\}$ |
+| T-24 A-2 replacement design | N/A on this route: T-24 is scoped "only on the primary route S-4"; the route change was approved by the Manager (R1, 11-28). Nothing is claimed off $\mathcal A_n$ and $P(\mathcal A_n^c)$ is charged; the zero-extended integrand of Step 3 replaces A-2's completed pair for measurability | Route; Steps 3–4 and 6(3) (zero-extended integrand) |
 | T-25 label crosswalk | ✓ | L-FLOOR conventions (paper A2+A3 = [DIST] (A2); A4/A5/A6 = [DIST] (A3)/(A4)/(A5); B3's "(A4)", "(A6)(a)") |
 | T-27 Prop. LB conditions | ✓ | note (6) below |
 | T-30 response and variance scales | ✓ | L-SCORE setting and (2)(b),(c): $Q_S$ uses standardised $y$, $Q^c_S=s_y^2Q_S$, and $b_0$ becomes $b_0s_y^2$ on the response scale; the coded $a_0=b_0=0.01$ are fixed throughout; Step 0 uses deterministic $\sigma_*$ |
-| T-31 $E[m_b/f_0]=1$ only with data-free $b$ | ✓ (inside T03♯ only) | L-T03♯ remark (2) |
-| T-33 unions outside $\Omega$ only through scores | ✓ (inside T03♯ only) | L-T03♯ remark (3) |
+| T-31 $E[m_b/f_0]=1$ only with data-free $b$ | ✓ | L-T03♯ remark (2). Step 6 also consumes Prop. ER, whose Lemma C2 uses the data-free $b_-$ in the numerator identity (`Wave3/W3-POST2/lemmas/C_expectation.md:35-36`). |
+| T-33 unions outside $\Omega$ only through scores | ✓ | L-T03♯ remark (3). Prop. ER case (i) uses [T03R] (C8) for the underfitting sum over $S\in\Omega$ (`Wave3/W3-POST2/lemmas/C_expectation.md:45-53`). A comparison union outside $\Omega$ enters through its score. |
 | T-2, T-3, T-9, T-12, T-15, T-16, T-21, T-22, T-28, T-29, T-32, T-34 | N/A (Thm D / M / M1 / Writing) | — |
 
 **Notes of [LS] Thm S.** (1), (2): $C_{\rm sel}$ enters only through $c=C_\beta^2/16>c_0$ (strict, L-FLOOR Step 5). (3): Step 2.
 (4): Step 0. (5): Step 4. (6): when $1\le s_0<p$ and $s_0+1\le K$, Prop. LB (`claims.tsv:346`) gives $1-\Pi(S_0)\ge1/(1+\sqrt{n+1})$
-on the domain, so the rate is optimal up to $\sqrt{\log n}$ (T-27). (7): not claimed.
+on the domain, so the rate is optimal up to $\sqrt{\log n}$ (T-27). (7): Step 6, for (b) only.
 
 ## 7. Lean tiers
 Step 0: tier 1. Step 1: tier 3 (axiom P3 for B1/B2-core; arithmetic tier 1). Step 2: tier 1 (algebra) + measure-theoretic
-independence (tier 2). Step 3: tier 2 (L-RAND: logic on the cited $O_P$ statement + Fubini). Step 4: tier 1. Step 5: tier 1.
+independence (tier 2). Step 3: tier 2 (L-RAND: logic on the cited $O_P$ statement + Fubini). Step 4: tier 1. Step 5: tier 1. Step 6: tier 3 (W3-POST2:C case (i); axioms P1, P2 for the χ² facts and P4 for the Gamma/IG bounds) + tier 2 (Fubini). Prop. ER uses the fixed-$b$ marginal identity with data-free $b_-$ in Lemma C2 (`C_expectation.md:35-36`). The Lean plan assigns this identity to module 3b, by density normalisation and integration of a proper prior (`LEAN_PLAN.md:30`). G1(c) is the plan's conditional fallback for Gaussian density normalisation if Mathlib does not supply it (`LEAN_PLAN.md:48`). The design-event probability bound comes from Step 1 (axiom P3).
 L-T03♯ itself: tier 3 (P1 and P2 for χ² facts; P4 for the Gamma/IG bounds in the cited selection core).
 
 ## 8. Check record and open items
@@ -220,4 +261,17 @@ L-T03♯ itself: tier 3 (P1 and P2 for χ² facts; P4 for the Gamma/IG bounds in
 
 Council R1 PASS on `b1527ade`, with zero blockers. Manager R1 ruling (2026-11-28): the uniform-transfer route is APPROVED;
 T-24 is N/A on this route; Remark 1 is dropped (per-$n$ form deferred, owner scope rule); L-RAND (U), (Q) are registered as
-interface errata. See `STATUS.md` for the OPUS-1 delta-check record and the remaining DEFINITIVE target.
+interface errata. See `STATUS.md` for the OPUS-1 delta-check record.
+- **Step 6 (note (7))**: drafted by Lead-S at `c4cba264`; Fable (math: sound, N1–N3 wording) and Astra (interfaces: consumes row,
+  T-31/T-33 scope, checklist evidence) applied at `1a104165`. Dedicated Sol line check (gpt-6.2-sol high) of `6ebf8b7b`→`1a104165`:
+  VERIFIED-WITH-AMENDMENTS, 18 VERIFIED / 4 VWA (all NITPICK) / 0 ERROR (`LINECHECK_SOL_NOTE7.md`). Applied: N06, N11 verbatim
+  (Fable agreed; N11 supersedes Fable N3); N05 in Astra's wording (adds the E2(ii) pointer); N22 with Fable's "axioms" wording and
+  Astra's sourced module-3b sentence.
+- **Council N7-R1** (owner order: full protocol; full review of Step 6 and the status claims, `6ebf8b7b`→`94331e65`): Opus 9.2,
+  Sol 9.7, Neon 9.5, zero blockers, no new machinery (`council/N7_R1_TRIAGE.md`). Manager ruling 2026-11-28: Step 6 PASSES on the
+  mathematics; ADOPT the four status items (check coverage by commit, shared-lemma headers, `STATUS.md` header, version history);
+  DECLINE SOL-N7-1, OPUS-N7-3, NEON-N7-2; run N7-R2.
+- **Council N7-R2** (fix-only, same seats). Scope: (A) the status edits made after `94331e65`; (B) the R1 fixes that had no council
+  re-score, `b1527ade`→`6ebf8b7b` in `Dept/wave2/S/` and the shared files (L-FLOOR, L-RAND and L-T03♯ changed in that range; L-POST and L-SCORE did not), to be checked against the R1 findings (SOL-1, SOL-2,
+  NEON-4, SOL-4/OPUS-3, Remark 1 removed, the L-FLOOR E2(ii) pointer) and the delta-check amendments.
+- **Final status line (result of N7-R2): DEFINITIVE.** Council N7-R2 (fix-only) reviewed head `3def1282`: Opus 9.4, Sol 9.8, Neon 9.6; all twelve items RESOLVED; zero blockers, regressions or fatal errors (`council/N7_R2_TRIAGE.md`). Manager's approval: PASS, 2026-11-28. Thm S(a), Thm S(b) including note (7), Cor S1, and the five shared lemmas as consumed here are DEFINITIVE. This is the only line edited after N7-R2.

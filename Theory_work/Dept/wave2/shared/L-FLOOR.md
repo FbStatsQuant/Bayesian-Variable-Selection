@@ -1,6 +1,6 @@
 # L-FLOOR@1.0 — two-floor bridge B3′ (owner: Lead-S)
 
-**Status: DRAFT** (S-3′ Sol line check at `5da5aea7`: VERIFIED-WITH-AMENDMENTS, amendments applied. See Check record below. Text added after that check (deterministic interface, SOL-2 wording of (ii)) is checked in the OPUS-1 Sol delta check (`Dept/wave2/S/LINECHECK_SOL_DELTA.md`, head `437296c2`: VERIFIED-WITH-AMENDMENTS, 0 ERROR, amendments applied). Selection proof council R1 PASS, Manager 2026-11-28.)
+**Status, as consumed by Thm S: PROMISING until the council N7-R2 PASS and the Manager's approval are recorded in the final status line of `Dept/wave2/S/PROOF.md` §8, DEFINITIVE thereafter.** Check record: (S-3′ Sol line check at `5da5aea7`: VERIFIED-WITH-AMENDMENTS, amendments applied. See Check record below. Text added after that check (deterministic interface, SOL-2 wording of (ii)) is checked in the OPUS-1 Sol delta check (`Dept/wave2/S/LINECHECK_SOL_DELTA.md`, head `437296c2`: VERIFIED-WITH-AMENDMENTS, 0 ERROR, amendments applied). Selection proof council R1 PASS on `b1527ade`, Manager 2026-11-28; the later changes (`b1527ade`→`6ebf8b7b`) are the scope of council N7-R2 part (B).)
 Base: LOCK v1.0.1 (`dept/theory` f47c99eb). Interface: `Theory_work/Dept/wave1_plan/MASTER_PROOF_PLAN.md` §1 row L-FLOOR
 (frozen). This file is the fresh statement **B3′** that replaces `Theory_work/Wave3/W3-DIST/work/E_bridges/B3.md`
 (sha 2caeb0ea293b1e43, VERSION DRIFT, `RECONCILIATION.md` D16) for the selection proof. It is written forward and does

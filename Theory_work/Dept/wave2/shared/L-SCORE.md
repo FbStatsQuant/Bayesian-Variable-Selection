@@ -1,6 +1,6 @@
 # L-SCORE@1.0 — the coded score and the conditional posterior (owner: Lead-S)
 
-**Status: DRAFT** (algebra written in full; sources checked as listed). Base: LOCK v1.0.1 (f47c99eb). Interface:
+**Status, as consumed by Thm S: PROMISING until the council N7-R2 PASS and the Manager's approval are recorded in the final status line of `Dept/wave2/S/PROOF.md` §8, DEFINITIVE thereafter.** Check record: Sol line check at `5da5aea7` VERIFIED (`Dept/wave2/S/LINECHECK_SOL.md`); the edits made at `b1527ade` are VERIFIED in the OPUS-1 Sol delta check, item C03 (`Dept/wave2/S/LINECHECK_SOL_DELTA.md`); selection proof council R1 PASS on `b1527ade`; statement and proof unchanged since `b1527ade`. (Algebra written in full; sources checked as listed.) Base: LOCK v1.0.1 (f47c99eb). Interface:
 `Theory_work/Dept/wave1_plan/MASTER_PROOF_PLAN.md` §1 row L-SCORE (frozen). Consumers: Thm S, Thm D, Thm M.
 Paths relative to `Theory_work/`. Aliases: [W3P] = `Wave3/W3-POST/STATEMENT.md` @ 48d0db53bdb1adaa (§0, l.16–30;
 `INFRA/registry/claims.tsv:344`); [P1], [P3] = the locked T01/T02 and T03 proofs
