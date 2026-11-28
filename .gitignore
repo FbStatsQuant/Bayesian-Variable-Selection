@@ -63,3 +63,6 @@ Papers/Core_bibliography/03_Krishna_2009_web_text/
 /_local/
 /_wt/
 /scratch
+
+# Built paper PDFs are never committed (POLICIES rule 11; HQ 2026-11-28)
+Docs/Writing/paper_smcbvs/main.pdf
