@@ -11,10 +11,12 @@ The proof of the locked Thm D (consistency of the fitted density). The frozen st
 (l.17–43). Statements and assumptions are FROZEN. A finding that needs them changed is out of scope: report it
 as OUT-OF-SCOPE, and it does not lower your score.
 
-Files under review (shas in the header of `PROOF.md`):
+Files under review: commit `7bf0a57e` on `dept/theory-w2-D` (LF-normalised sha256 prefixes: PROOF.md v0.2
+`63ca702a37856b38`; the shared-lemma shas are given in your review header):
 - `Theory_work/Dept/wave2/D/PROOF.md` (the proof; a transcription of [DIST] DIST-1 (1.1) through L-SCALE and L-DES)
 - `Theory_work/Dept/wave2/shared/L-SCALE.md`, `L-HELL.md`, `L-DES.md` (shared lemmas it cites)
-- `Theory_work/Dept/wave2/D/council/LINECHECK_sol.md` (the lead's cross-family line check, for context)
+- Context, not under review: `Theory_work/Dept/wave2/D/council/LINECHECK_sol.md` (the lead's pre-council
+  cross-family line check of v0.1) and `council/RESPONSE_v02.md` (how v0.2 fixed it)
 
 The route is set in `Theory_work/Dept/wave1_plan/MASTER_PROOF_PLAN.md` §4 (D-1…D-5), and the checks in
 `Theory_work/Dept/wave1_plan/TRANSCRIPTION_CHECKLIST.md`. The cited sources under `Theory_work/Wave3/W3-DIST/` are
@@ -33,7 +35,8 @@ PROOF.md uses them correctly and whether the argument is complete.
 4. **Lean modularity.** Is the proof modular, so that it can be formalised step by step (§8)?
 
 ## Output: one file `Theory_work/Dept/wave2/D/council/R1_<seat>.md` (seat = opus | sol | neon)
-- Header: the seat model and the date.
+- Header: the seat model, the date, and the LF-normalised sha256 prefix (`tr -d '\r' | sha256sum | cut -c1-16`) of each
+  file you reviewed.
 - Findings with stable IDs `<SEAT>-1, <SEAT>-2, …` (e.g. `OPUS-1`). For each finding give:
   - BLOCKING or NON-BLOCKING;
   - SUBSTANTIVE (a real error or gap in the math) or NITPICK;
