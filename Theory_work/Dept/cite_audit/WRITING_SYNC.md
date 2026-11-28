@@ -16,8 +16,10 @@ For: Theory Manager → Writing Manager (Lead 1 / Lead 3). Source: `CITE_AUDIT.m
 | W5 | `\citep{Wainwright2009,FletcherRanganGoyal2009}` | → `WainwrightIT2009` (Information-theoretic limits, IEEE TIT 55(12)); the old key = Lasso paper, now unused in Sec. 3 |
 | W6 | "their discussion states the converse" | converse is for true predictors among the candidates |
 | W7 | "stated there for Gaussian data with omitted predictors" | Gaussian linear model (Gaussian errors, predictors with finite second moments) |
-| W8 | "studied by \citet{RossellRubio2018} and \citet{Rossell2022}" | RR18 = misspecified error law, Bayes factors consistent at slower rates; KL-optimal concentration = Rossell 2022 |
+| W8 | "studied by \citet{RossellRubio2018} and \citet{Rossell2022}" | RR18 = misspecified error law, Bayes factors consistent for the true model, sparsity induced at the same asymptotic rates as under the correct model; KL-optimal concentration = Rossell 2022 |
 | W9 | "By Cram\'er's decomposition theorem" | add `\citep{Cramer1936}` + new refs.bib entry (HQ request) |
+
+W8 wording corrected 2026-11-28 to the verified C434 reading (same asymptotic rates, not slower); Writing already uses it.
 
 New refs.bib entries: `WainwrightIT2009` (DOI 10.1109/TIT.2009.2032816) and `Cramer1936` (DOI 10.1007/BF01180430).
 Volume, issue and pages were checked against Crossref and the PDF first pages.
