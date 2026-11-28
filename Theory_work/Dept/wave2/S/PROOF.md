@@ -30,8 +30,12 @@
 > Thm S(b) hold. (Apply Thm S(b) with $C_\beta:=C_{\rm sel}+1$. Since $\log(p\sqrt n)\le(A+\tfrac12)\log n$, A7′(b) then holds at
 > every $n\ge3$ with $C_\beta\sqrt{(A+\tfrac12)\log n/n}\le\varphi\,\underline b$, so here $n_\beta\le n^*(\underline b,\varphi,A,s)$.)
 
-What is proved below: Thm S(a), (b) **in the note (5) form** (which implies the $O_P$ statements), and Cor S1. Notes (1)–(4),
-(6) are checked in §6. Note (7) (expectation form) is a DEFINITIVE target and is **not** claimed here.
+What is proved below: Thm S(a), (b) **in the note (5) form** (which implies the $O_P$ statements), Cor S1, and, for (b) only,
+the **note (7) expectation form** (Step 6). Notes (1)–(4), (6) are checked in §6.
+
+> Note (7) [LS] l.243–245: "Target for DEFINITIVE, not for Criterion 2: the expectation form $E^*\{1-\Pi(S_0\mid D_n)\}=O(r_n)$ in
+> (b), via `W3-POST2/lemmas/C_expectation.md` case (i) and the per-$n$ bound $E\delta_n\le Cr_n+P(\mathcal A_n^c)$. It needs its own
+> line check (Fable memo 4.3). It is not claimed for (a)."
 
 ## Consumes
 
@@ -43,6 +47,7 @@ What is proved below: Thm S(a), (b) **in the note (5) form** (which implies the 
 | L-RAND@1.0 | `Dept/wave2/shared/L-RAND.md` | DRAFT; KEY for this proof; Sol line check VERIFIED (Steps 1–3) | (U): for every $\eta>0$, common $K_\eta,N_\eta$ depending only on $(\eta,s_0,A,\kappa)$ give $P_e(Z^{\rm(iv)}>K_\eta r_n)\le\eta$ throughout $\mathcal X_n$ and $P_e(Z^{\rm(i)}>K_\eta r_n)\le\eta$ throughout $\mathcal X_n^{\rm BM}$ for every $n\ge N_\eta$ |
 | L-POST@1.0 | `Dept/wave2/shared/L-POST.md` | DRAFT; restates C-PACK:SL0@1.0.1 (`claims.tsv:71` PROVED-CHECKED); Sol line check VERIFIED | 1 (PIP bound), 2 ($\pi(S_0)>\frac12\Rightarrow$ HPM = MPM = $S_0$), 4 ($1-\mathrm{PIP}_j\le\pi(S\not\supseteq J)$) |
 | W2-APP:POST@1.0.7 | `Wave2/W2-APP/lemmas/L1_POST.md:58-66` @ 38d0d65010d1c3cc | PROVED-CHECKED, `claims.tsv:153`, council R3 | step (5): completes exceptional rows to a deterministic sequence, deduces a uniform conditional tail bound by contradiction, and integrates over the design. Used as the proof argument of L-RAND(U). |
+| W3-POST2:C (Prop. ER) | `Wave3/W3-POST2/STATEMENT.md:83-94` @ cb6c71d2b4fd81d6; `Wave3/W3-POST2/lemmas/C_expectation.md` @ 24ee17138fbafae7 (statement l.8–15, proof l.44–55) | `claims.tsv:362` "PROVED-CHECKED, conditional on W2-APP:POST" (W2-APP:POST is `claims.tsv:153` PROVED-CHECKED); line checks K-BC (VWA), K2 (VERIFIED), councils C1, C2 PASS | case (i), fixed design: there are $n_0,C$ depending only on $(s_0,A,\sigma_*^2,M,arphi_0,c,g_0)$ such that for every $n\ge n_0$ and every fixed $(X,	heta^*)$ satisfying, at that $n$, $s_0\le K$, $2\le p\le n^A$, G, (E), (F$_0$), (F$_\lambda$), (F$_w$;$g_0$), BM($c$) with $c>c_0$: $E\delta_n\le Cr_n$ (Step 6 only) |
 | W3-POST:Prop-LB@1.0.1 | `Wave3/W3-POST/STATEMENT.md:101-104` @ 48d0db53bdb1adaa; proof `…/LB_rate_lower_bound.md` @ 0bd7b77fc252403d | `claims.tsv:346` PROVED-CHECKED | on the proof domain, if $1\le s_0<p$ and $s_0+1\le K$, then $1-\Pi(S_0)\ge1/(1+\sqrt{n+1})$ (note (6) only; not used in the proof) |
 
 Not consumed: L-SCALE (Lead-D) — the scale reduction needed here is only the model-marginal invariance L-SCORE(1)(e),
@@ -168,6 +173,34 @@ condition $C_\beta^2(A+\frac12)\log n/n\le\varphi^2\underline b^2$ holds for eve
 integer $\ge3$ at which it holds (it exists as $\log n/n\to0$; $C_\beta$ depends on $(s,A)$ only). So $n_\beta\le n^*$, and Thm S(b)
 applies with $n^{(b)}_\varepsilon\le\max\{n_{C_q+1},n^*,n'_\varepsilon\}$. ∎ (Cor S1)
 
+### Step 6 (note (7): expectation form of (b) only; via W3-POST2:C case (i)). *[Lean: tier 3 (cited Prop. ER) + tier 2 (Fubini).]*
+**Claim.** Under the hypotheses of Thm S(b) there are $C^\circ$ and $n''$, depending only on $(s,A,L,c_\psi,\bar b,\varphi,C_\beta)$,
+such that for every $n\ge\max\{n_{C_q+1},\,n_\beta,\,n''\}$
+$$E^*\{1-\Pi(S_0\mid D_n)\}\le E^*Z^{(b)}_n\le C^\circ r_n+P(\mathcal A_n^c)\le C^\circ r_n+5n^Ae^{-c_2n/L^4},$$
+hence $E^*\{1-\Pi(S_0\mid D_n)\}=O(r_n)$ along $n\ge n_\beta$. (Here $Z^{(b)}_n$ is the Step 0 loss, equal to $1$ off the proof domain, so the
+first inequality holds for any $[0,1]$-valued convention off the domain.) Nothing is claimed for (a), and no per-$n$
+(uniform over laws) form is claimed: $n_{C_q+1}$ and $n_\beta$ are properties of the law sequence, as in note (5).
+
+*Proof.* (1) *Cited fixed-design bound.* Fix $s_0'\in\{1,\dots,s\}$ and let $n_0(s_0'),C(s_0')$ be the constants of W3-POST2:C case (i)
+for $(s_0',A,\sigma_*^2=1,M_E,\varphi_0,c,g_0)$, the constants $\kappa$ of Step 1 (valid since $c>c_0(s,A)\ge c_0(s_0',A)$). Every
+$(X,\theta^*)\in\mathcal X^{\rm BM}_n$ with support size $s_0'$ satisfies its hypotheses at $n$: the size conditions $s_0'\le K$,
+$2\le p\le n^A$, and (E), (F$_\lambda$), (F$_w$;$g_0$), BM($c$) are the defining conditions of $\mathcal X^{\rm BM}_n$ (L-RAND Setting, which
+uses the hypotheses of L-T03♯ = [W3P] Theorem 1, the ones named in case (i)); (F$_0$) is the case $J=\emptyset$ of (F$_\lambda$)
+(`W3-POST2/STATEMENT.md:25, 47`); G holds for $e\sim N_n(0,I_n)$ with $\sigma_*^2=1$; and $\pi_{X,\theta^*,e}$ is the coded target of
+[W3P] §0 used by Prop. ER (L-SCORE(1); $\alpha^*=0$). So for $n\ge n_0(s_0')$,
+$\int Z^{\rm(i)}(X,\theta^*,e)\,dP_e(e)\le C(s_0')r_n$ for every such pair. Put $C^\circ:=\max_{s_0'\le s}C(s_0')$,
+$n^\circ_E:=\max_{s_0'\le s}n_0(s_0')$; they depend only on $(s,A,\kappa)$, i.e. on $(s,A,\bar b,\varphi,c_\psi,C_\beta)$.
+(2) *Design event.* Let $n''=\max\{3,2s,n_B(s,A,L),n^\circ_E\}$ and $n\ge\max\{n_{C_q+1},n_\beta,n''\}$. By Step 1 and L-FLOOR (vi),
+on $\mathcal A_n$, $(X,\theta^*)\in\mathcal X^{\rm BM}_n$ at the actual support size $s_0=s_0(n)$, and by Step 2,
+$Z^{(b)}_n=Z^{\rm(i)}(X,\theta^*,e)$ almost surely on $\mathcal A_n$.
+(3) *Integration.* As in Step 3, set $g_n(\xi,e):=Z^{\rm(i)}(X(\xi),\theta^*(\xi),e)$ for $\xi\in\mathcal A_n$ and $g_n(\xi,e):=0$ otherwise; it is jointly
+Borel and $[0,1]$-valued (L-FLOOR (vii); L-RAND Setting). Since $0\le Z^{(b)}_n\le1$, by Step 2, independence and Fubini,
+$$E^*Z^{(b)}_n\le E[g_n(X^r,e)]+P(\mathcal A_n^c)=E[\Psi_n(X^r)]+P(\mathcal A_n^c),\qquad\Psi_n(\xi)=\int g_n(\xi,e)\,dP_e(e)\le C^\circ r_n\mathbf1_{\mathcal A_n}(\xi),$$
+by (1) at $s_0$. L-FLOOR (o) bounds $P(\mathcal A_n^c)$. Finally $5n^Ae^{-c_2n/L^4}/r_n\to0$, so the right side is $O(r_n)$; explicitly
+it is at most $(C^\circ+1)r_n$ once also $5n^Ae^{-c_2n/L^4}\le r_n$, a threshold depending on $(A,L)$ only. ∎ (note (7))
+This is the route of [LS] note (7) and of [MPP] S-4alt for (b) (`MASTER_PROOF_PLAN.md` l.104–106); it is used for note (7)
+only. Steps 0–5 do not depend on it.
+
 ## 5. Remarks
 1. **Prop. LB** is not used; it gives note (6) (§6 below).
 2. The posterior's original-units map is irrelevant for Thm S (model marginal only, Step 0). It matters for Thm D only.
@@ -201,11 +234,11 @@ applies with $n^{(b)}_\varepsilon\le\max\{n_{C_q+1},n^*,n'_\varepsilon\}$. ∎ (
 
 **Notes of [LS] Thm S.** (1), (2): $C_{\rm sel}$ enters only through $c=C_\beta^2/16>c_0$ (strict, L-FLOOR Step 5). (3): Step 2.
 (4): Step 0. (5): Step 4. (6): when $1\le s_0<p$ and $s_0+1\le K$, Prop. LB (`claims.tsv:346`) gives $1-\Pi(S_0)\ge1/(1+\sqrt{n+1})$
-on the domain, so the rate is optimal up to $\sqrt{\log n}$ (T-27). (7): not claimed.
+on the domain, so the rate is optimal up to $\sqrt{\log n}$ (T-27). (7): Step 6, for (b) only.
 
 ## 7. Lean tiers
 Step 0: tier 1. Step 1: tier 3 (axiom P3 for B1/B2-core; arithmetic tier 1). Step 2: tier 1 (algebra) + measure-theoretic
-independence (tier 2). Step 3: tier 2 (L-RAND: logic on the cited $O_P$ statement + Fubini). Step 4: tier 1. Step 5: tier 1.
+independence (tier 2). Step 3: tier 2 (L-RAND: logic on the cited $O_P$ statement + Fubini). Step 4: tier 1. Step 5: tier 1. Step 6: tier 3 (cited W3-POST2:C) + tier 2 (Fubini).
 L-T03♯ itself: tier 3 (P1 and P2 for χ² facts; P4 for the Gamma/IG bounds in the cited selection core).
 
 ## 8. Check record and open items
