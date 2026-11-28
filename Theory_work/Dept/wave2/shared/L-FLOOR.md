@@ -1,6 +1,6 @@
 # L-FLOOR@1.0 — two-floor bridge B3′ (owner: Lead-S)
 
-**Status: DRAFT** (to be line-checked cross-family, S-3′; check record appended below when done).
+**Status: DRAFT** (S-3′ Sol line check at `5da5aea7`: VERIFIED-WITH-AMENDMENTS, amendments applied. See Check record below. Text added after that check (deterministic interface, SOL-2 wording of (ii)) is covered by the OPUS-1 Sol delta check, pending. Selection proof council R1 PASS, Manager 2026-11-28.)
 Base: LOCK v1.0.1 (`dept/theory` f47c99eb). Interface: `Theory_work/Dept/wave1_plan/MASTER_PROOF_PLAN.md` §1 row L-FLOOR
 (frozen). This file is the fresh statement **B3′** that replaces `Theory_work/Wave3/W3-DIST/work/E_bridges/B3.md`
 (sha 2caeb0ea293b1e43, VERSION DRIFT, `RECONCILIATION.md` D16) for the selection proof. It is written forward and does
@@ -74,7 +74,7 @@ $p\in[2,n^A]$ and all $s_0\in\{1,\dots,s\}$.
 | W3-DIST:B1@1.0.3 | `Wave3/W3-DIST/work/E_bridges/B1.md` @ 9c06b7ffabb109ce | `INFRA/registry/claims.tsv:500` PROVED-CHECKED; Sol `L4_sol_E.md` VERIFIED; council R2 | "(a) K ≥ 1, and for n ≥ 3: P(𝓔₁ᶜ) ≤ 4p·exp(−c₁n/K⁴) with c₁ = 1/576. (b) On 𝓔₁ no column is constant in the sample: p_ret = p, and θ*_j = ŝ_jβ*_j ≠ 0 iff β*_j ≠ 0, so S₀ = supp β* … (c) Suppose in addition \|supp β*\| ≤ s and \|β*_j\|·sd(x_j) ≤ b̄σ* for every j … On 𝓔₁: ‖μ‖² ≤ 2s²b̄²σ*²(n − 1) ≤ n·(2s²b̄²)σ*²" (`B1.md:10-17`), under (SG₁) "E exp(λz_j) ≤ exp(K²λ²/2)" |
 | W3-DIST:B2core@1.0.3 | `…/B2core.md` @ 77eaa30c4d7ba5ef | `claims.tsv:501` PROVED-CHECKED; Sol `L4_sol_E.md` VERIFIED | "If q′·log(ep/q′) ≤ c₂n/K⁴ with c₂ = 10⁻⁵, then P(𝓔₂(q)) ≥ 1 − exp(−c₂n/K⁴). On 𝓔₂(q), for every u with at most q nonzero entries, uᵀΣ̂^z u ≥ ½uᵀΓu" (`B2core.md:12-16`), under (SG_q) "E exp(λuᵀz) ≤ exp(K²λ²Var(uᵀz)/2)"; Remark (3): 𝓔₂(q) is measurable |
 | W3-DIST:B2@1.0.3 | `…/B2.md` @ 5c1328b5bad99922 | `claims.tsv:502` PROVED-CHECKED; Sol `L4_sol_E.md` VERIFIED-WITH-AMENDMENTS (statement wording) | (a) "λ_min(G_T) ≥ c_ψ/4 ≥ g₀ for every T with 1 ≤ \|T\| ≤ q" under (A4_q) "λ_min(Corr(x_T)) ≥ c_ψ/n for every T ⊆ [p] with 1 ≤ \|T\| ≤ q", on 𝓔₁ ∩ 𝓔₂(q); the consequence $G_T=n\Lambda_T\hat\Sigma^z_T\Lambda_T$ of its proof, Λ_T = diag(sd(x_j)/ŝ_j) (`B2.md:19-24`, `:45-48`); (e) the probability bound and $n_B$ (`B2.md:32-35`) |
-| W3-POST:Thm-1@1.0.2 (§0) | `Wave3/W3-POST/STATEMENT.md` @ 48d0db53bdb1adaa | `claims.tsv:344` (Thm 1, council C3) | "for s₀ ≤ K, s₀ ≥ 1 and ω ≥ 0: m♯_n(ω) ≤ min{K, s₀ + ⌈(log C(p, s₀) + ((s₀+1)/2) log n + ω)/log 2⌉}" and "m♯_n := m♯_n(½ log n)" (`:36-39`, source [T03R] E2(ii), `claims.tsv:477-481` PROVED-CHECKED) |
+| W3-POST:Thm-1@1.0.2 (§0) | `Wave3/W3-POST/STATEMENT.md` @ 48d0db53bdb1adaa | `claims.tsv:344` (Thm 1, council C3). Fresh Sol line check of [T03R] E2(ii): VERIFIED, Lead-D, `Dept/wave2/D/council/LINECHECK_sol.md` §9, branch `dept/theory-w2-D` at `d5d91ff8`, 2026-11-28. | "for s₀ ≤ K, s₀ ≥ 1 and ω ≥ 0: m♯_n(ω) ≤ min{K, s₀ + ⌈(log C(p, s₀) + ((s₀+1)/2) log n + ω)/log 2⌉}" and "m♯_n := m♯_n(½ log n)" (`:36-39`, source [T03R] E2(ii), `claims.tsv:477-481` PROVED-CHECKED) |
 
 ## Proof
 
@@ -93,7 +93,11 @@ $p\le n^A$ (A3), this is $\le(4p+1)e^{-c_2n/L^4}\le5n^Ae^{-c_2n/L^4}$. *[Lean: t
 
 **Step 2 ((i), (ii), (v)).** On $\mathcal E_1$, B1(b): $p_{\rm ret}=p$ ($\ge2$ by A3) and $\operatorname{supp}\theta^*=\operatorname{supp}\beta^*=S_0$,
 since $\hat s_j>0$. $s_0\le p$ because $S_0\subseteq[p]$, and $s_0\le s\le\lfloor n/2\rfloor$ because $n\ge2s$; so $s_0\le K$.
-(ii) is B1(c) with $\sigma_*=1$, using A2 ($|S_0|\le s$) and A6 ($|\beta^*_j|\operatorname{sd}(x_j)\le\bar b$). (v): on
+(ii): by the deterministic calculation in the proof of B1(c) (`B1.md:66-69`), on $\mathcal E_1$: $\mu=\sum_{j\in S_0}\theta^*_jx_j$ with
+$\|x_j\|=\sqrt{n-1}$ and $|\theta^*_j|=\hat s_j|\beta^*_j|\le\sqrt2\,\operatorname{sd}(x_j)|\beta^*_j|=\sqrt2\,b_j$, so by the triangle inequality
+$\|\mu\|\le\sqrt{2(n-1)}\sum_{j\in S_0}b_j\le\sqrt{2(n-1)}\,s\bar b$ by A2 ($|S_0|\le s$) and A6 ($b_j\le\bar b$); hence
+$\|\mu\|^2\le2s^2\bar b^2(n-1)\le nM_E$. Only the event $\mathcal E_1$ is used; no sub-Gaussian hypothesis enters (A4 enters (o)
+only). (v): on
 $\mathcal E_1$, $\theta^{*2}_j=\hat s_j^2\beta^{*2}_j\ge\tfrac12\operatorname{Var}(x_j)\beta^{*2}_j=\tfrac12b_j^2$ (T-11: $b_j$ uses the
 **population** sd, $\theta^*_j$ the sample sd). *[Lean: tier 1 given the event.]*
 

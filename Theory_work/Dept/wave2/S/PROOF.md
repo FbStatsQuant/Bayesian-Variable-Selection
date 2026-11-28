@@ -1,8 +1,7 @@
 # Thm S and Cor S1 — selection consistency (Wave 2, Lead-S)
 
-**Status: DRAFT** (forward proof complete; KEY steps written in full; Sol line check done — VERIFIED-WITH-AMENDMENTS,
-all amendments applied, `LINECHECK_SOL.md`; council pending).
-**Version:** PROOF@0.2, 2026-11-28 (0.1 = 5da5aea7). **Base:** LOCK v1.0.1 = `dept/theory` f47c99eb
+**Status: PROMISING** (council R1 PASS on `b1527ade`: Opus 9.0, Sol 9.3, Neon 9.3, zero blockers. Manager approved the route on 2026-11-28. The adopted R1 fixes are applied in PROOF@0.3; their Sol delta check (OPUS-1) is pending. Check records in `STATUS.md`.)
+**Version:** PROOF@0.3, 2026-11-28 (0.1 = 5da5aea7, 0.2 = b1527ade). **Base:** LOCK v1.0.1 = `dept/theory` f47c99eb
 (`Theory_work/Dept/wave1_plan/LOCKED_STATEMENTS.md` = [LS]; plan `MASTER_PROOF_PLAN.md` = [MPP] §2; checklist
 `TRANSCRIPTION_CHECKLIST.md` = [TC]). Paths relative to `Theory_work/`. Shas: first 16 hex of the LF-normalised sha-256.
 
@@ -62,7 +61,7 @@ $(\varepsilon,s,A,L,c_\psi,\bar b,\varphi,C_\beta)$. L-RAND part (U) proves the 
 (by the diagonal argument of [POST] step (5), with an explicit witness keeping the class nonempty), which gives the note
 (5) constants directly. Consequences: (i) S-0's subsequence split is replaced by a maximum over the finitely many
 $s_0\in\{1,\dots,s\}$ (T-7); (ii) A-2 (replacement design) is not needed — off $\mathcal A_n$ nothing is claimed and
-$\mathcal A_n^c$ is charged to the failure probability (T-24: pending the Manager's disposition); (iii) no new probabilistic estimate is introduced
+$\mathcal A_n^c$ is charged to the failure probability (T-24 N/A; route approved, Manager R1 11-28); (iii) no new probabilistic estimate is introduced
 (this is not S-4alt; no S-4a tail bound).
 
 ## Proof
@@ -132,9 +131,11 @@ $\mathcal X^{\rm BM}_n$ at every such $n$ at which A7′(b) holds.
 ### Step 4 (assembly of (a) and (b); note (5)). *[Lean: tier 1 given Steps 1–3.]*
 Fix $\varepsilon\in(0,1)$. Let $n_P(\varepsilon,A,L)$ be the least integer $\ge3$ with $5n^Ae^{-c_2n/L^4}\le\varepsilon/2$ for every $n\ge n_P$
 (it exists: the left side tends to $0$ and is decreasing once $n\ge AL^4/c_2$). Put
-$$K_\varepsilon:=K^\circ_{\varepsilon/2},\qquad n'_\varepsilon:=\max\{3,\ 2s,\ n_B(s,A,L),\ n_P(\varepsilon,A,L),\ N^\circ_{\varepsilon/2}\},$$
-which depend only on $\varepsilon$ and $(s,A,L,c_\psi,\bar b,\varphi,C_\beta)$ (T-14; $N^\circ$ depends on $C_\beta$ only through $c=C_\beta^2/16$, which is where the T03♯ threshold $n\ge c/(c-c_0)$ of
-[T03R] (C10) enters; $K_\varepsilon$ and $N^\circ$ are existence constants, not explicit). Let
+$$K_\varepsilon:=K^\circ_{\varepsilon/2},\qquad n'_\varepsilon:=\max\{3,\ 2s,\ n_B(s,A,L),\ n_P(\varepsilon,A,L),\ N^\circ_{\varepsilon/2},\ \lceil c/(c-c_0(s,A))\rceil\},$$
+which depend only on $\varepsilon$ and $(s,A,L,c_\psi,\bar b,\varphi,C_\beta)$ (T-14; the last term displays the T03♯ onset $n\ge c/(c-c_0)$ of [T03R] (C10), as in [LS] note (5). Since $c/(c-c_0)$ is
+increasing in $c_0<c$ and $c_0(s,A)\ge c_0(s_0,A)$, it covers $c/(c-c_0(s_0,A))$ for every $s_0\le s$; it depends on $(s,A,C_\beta)$
+only, through $c=C_\beta^2/16$. The proof does not use this term separately: the bound of Step 3 already holds for
+$n\ge N^\circ_{\varepsilon/2}$, and a larger threshold keeps it. $K_\varepsilon$ and $N^\circ$ are existence constants, not explicit). Let
 $\mathcal D_n=\{p_{\rm ret}\ge2,\ Cy^r\ne0\}$ be the proof domain.
 
 **(a).** Let $n\ge n^{(a)}_\varepsilon=\max\{n_{C_q+1},n'_\varepsilon\}$. By Steps 2–3 the failure event
@@ -167,18 +168,9 @@ condition $C_\beta^2(A+\frac12)\log n/n\le\varphi^2\underline b^2$ holds for eve
 integer $\ge3$ at which it holds (it exists as $\log n/n\to0$; $C_\beta$ depends on $(s,A)$ only). So $n_\beta\le n^*$, and Thm S(b)
 applies with $n^{(b)}_\varepsilon\le\max\{n_{C_q+1},n^*,n'_\varepsilon\}$. ∎ (Cor S1)
 
-## 5. Remarks (not claimed in [LS]; for the Manager)
-1. **Per-$n$ form (by-product).** L-RAND(U) and Steps 1–4 use the hypotheses only at the row $n$ itself. Fix the constants
-   $(s,A,L,c_\psi,\bar b,\varphi,C_\beta)$ with $C_\beta>C_{\rm sel}(s,A)$. Then the bound $P^*\{Z_n>K_\varepsilon r_n\}\le\varepsilon$ holds at every
-   $n\ge n'_\varepsilon$ for **every** law satisfying, at that $n$ and with these constants: A1, A2 with $1\le s_0\le s$, A3, A6, A7′(a) (and
-   A7′(b) for (b)), and A4–A5 on all sets of at most $q_n(1)$ predictors. This has the content of the per-$n$ form that [LS]
-   note (5) reserves for the optional route S-4alt ([LS] l.239–240). It is obtained here without S-4alt and without a new
-   tail bound. Two limits: $K_\varepsilon$ and $n'_\varepsilon$ are existence constants (L-RAND(U) is proved by contradiction, so no
-   formula is given); and the bound is in probability only, with no rate in $\varepsilon$ and no expectation bound (note (7) is
-   not reached this way). Whether to add the supplement remark is the Manager's ruling. It is **not** claimed in this
-   file's statement.
-2. **Prop. LB** is not used; it gives note (6) (§6 below).
-3. The posterior's original-units map is irrelevant for Thm S (model marginal only, Step 0). It matters for Thm D only.
+## 5. Remarks
+1. **Prop. LB** is not used; it gives note (6) (§6 below).
+2. The posterior's original-units map is irrelevant for Thm S (model marginal only, Step 0). It matters for Thm D only.
 
 ## 6. Checklist ([TC]) and notes
 
@@ -199,7 +191,7 @@ applies with $n^{(b)}_\varepsilon\le\max\{n_{C_q+1},n^*,n'_\varepsilon\}$. ∎ (
 | T-19 no nesting of old Thm 3.2 | ✓ | not claimed (Cor S1 proved from Thm S(b) only) |
 | T-20 $C_{\rm sel}$ not sharp | ✓ | $C_{\rm sel}$ is a sufficient proof constant, not sharp. [LS] note (1), supplement only: at $s=5,A=2$, about 111.4 applies uniformly over $2\le p\le n^A$; about 49.8 is the separate asymptotic sufficient multiplier for $p=n^2$. Both multiply $\sqrt{\log(p\sqrt n)/n}$ in the condition on $\varphi b_{\min}$ |
 | T-23, T-26 onsets | ✓ | (a): $n_{C_q+1}$; (b), Cor S1: plus $n_\beta$ (Step 4, Step 5) |
-| T-24 A-2 replacement design | Pending Manager disposition of the route deviation. On the proposed uniform route the integral is restricted to $\mathcal A_n$ and $P(\mathcal A_n^c)$ is charged; on the primary S-4 route A-2 is required | Route; Steps 3–4 |
+| T-24 A-2 replacement design | N/A on this route: T-24 is scoped "only on the primary route S-4"; the route change was approved by the Manager (R1, 11-28). Nothing is claimed off $\mathcal A_n$ and $P(\mathcal A_n^c)$ is charged; the zero-extended integrand of Step 3 replaces A-2's completed pair for measurability | Route; Steps 3–4 |
 | T-25 label crosswalk | ✓ | L-FLOOR conventions (paper A2+A3 = [DIST] (A2); A4/A5/A6 = [DIST] (A3)/(A4)/(A5); B3's "(A4)", "(A6)(a)") |
 | T-27 Prop. LB conditions | ✓ | note (6) below |
 | T-30 response and variance scales | ✓ | L-SCORE setting and (2)(b),(c): $Q_S$ uses standardised $y$, $Q^c_S=s_y^2Q_S$, and $b_0$ becomes $b_0s_y^2$ on the response scale; the coded $a_0=b_0=0.01$ are fixed throughout; Step 0 uses deterministic $\sigma_*$ |
@@ -220,12 +212,12 @@ L-T03♯ itself: tier 3 (P1 and P2 for χ² facts; P4 for the Gamma/IG bounds in
 - **Sol line check** (gpt-6.2-sol high, commit 5da5aea7): VERIFIED-WITH-AMENDMENTS, 14 VERIFIED / 7 VERIFIED-WITH-AMENDMENTS,
   no fatal gap (`Dept/wave2/S/LINECHECK_SOL.md`). Its three SUBSTANTIVE amendments (L-FLOOR Step 0 onset; Step 3 zero
   extension before Fubini; Step 4 failure event including $\mathcal D_n^c$) and its nitpicks are applied in PROOF@0.2.
-- **Pre-council adviser reviews** (2026-11-28): Fable (math; no fatal gap; Remark 1 fix SUBSTANTIVE, applied; N1–N8 applied),
+- **Pre-council adviser reviews** (2026-11-28): Fable (math; no fatal gap; Remark 1 fix SUBSTANTIVE, applied, and Remark 1 then dropped by the Manager R1 ruling; N1–N8 applied),
   Astra (interfaces/checks; L-FLOOR deterministic interface, L-T03♯ exports (ii)/(iii), L-RAND (T) restated as the frozen
   item-6 citation with (Q) separate, zero-extension, T-10/T-20/T-24/T-25/T-30, source attribution; applied). Where Sol and
   Astra proposed different texts for the same T-10 gap, Sol's explicit $\mathcal D_n$ failure event was used (it needs no extra
   threshold $N_r$); Astra's $N_r$ device is unnecessary with it.
 
-Open:
-1. Council R1.
-2. Manager ruling on the route deviation (L-RAND(U) instead of the sequence transfer + A-2; T-24) and on Remark 1.
+Council R1 PASS on `b1527ade`, with zero blockers. Manager R1 ruling (2026-11-28): the uniform-transfer route is APPROVED;
+T-24 is N/A on this route; Remark 1 is dropped (per-$n$ form deferred, owner scope rule); L-RAND (U), (Q) are registered as
+interface errata. See `STATUS.md` for the OPUS-1 delta-check record and the remaining DEFINITIVE target.
