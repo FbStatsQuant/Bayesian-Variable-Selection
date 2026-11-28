@@ -1008,3 +1008,4 @@ outward-facing; every decision tagged "(overnight)"; morning brief for the owner
 - Owner, same evening: the full protocol (lead + Fable/Astra advisers, then council, then manager decides) applies to every remaining proof step, including the Thm S note-(7) step (no Sol-only shortcut) and the Cor M1 (ii) update.
 - Owner: once all proofs are final, Writing adds them to the paper as a proofs appendix (Thm D, Thm S + Cor S1, Thm M, Cor M1 + cited shared lemmas, from dept/theory at the reported commits). Writing got a heads-up; HQ sends the go with Theory's final report.
 - Owner: start the proofs appendix now. Writing GO sent with sources Thm S @ 6d130fde, Thm D @ a5349603 (both DEFINITIVE); Thm M + Cor M1 from dept/theory after Lead-M's final merge (CM1-R1 PASS).
+- Theory FINAL REPORT: Thm D (a5349603), Thm S + Cor S1 (6d130fde), Thm M + Cor M1 (8c9420bc) all DEFINITIVE on LOCK v1.0.1; dept/theory 97ad369c merged into main at 88d604c1. Theory stopped; no Lean.
