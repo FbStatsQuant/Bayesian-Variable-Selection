@@ -1,3 +1,8 @@
+## STATUS 2026-11-20 — OWNER BREAK: Theory on hold entirely (incl. the Monday plan) until the owner restarts it; schedules disabled by HQ
+- HOLD: all Claude-seat Theory work until the Claude Personal reset, Mon 2026-11-23 15:00 CT (HQ). No Claude Third exception.
+- Landed 11-18: D5P v1.1 df1f5872; manifest-verify tooling f6411c3e; pre-Lean correction batch 97f9c8c3. Main e849f63f; CI green.
+- RESUME ORDER: (1) item 7 Opus PURE (PRE-LEAN ab9719a6) → (1b) NA_DROP v1.6: Sol-7 b‴-1 + b‴-2 (statistical outputs; name peak_memory_kb, timings, elapsed) → Opus PURE → ONE tiny wording-only Sol confirm on the v1.6 digest (last Codex for NA_DROP) → (2) MEAS-D/NA_DROP/T12 landing DRY run (landing set c854f912 + item 7 + v1.6 + W-1 citation fix) → table to HQ → (3) A re-pin (widened: D5Pa v4, DLV-0 blind-triage fixes, T6-3, CLAIMS_CARD:2, INV-SCORE-BITS, stop() rows; Opus seat verifies the K(K+1) term and both counts; no Codex unless substantive) → (4) SUMMARY (manager: counts + §3 declined).
+
 # Theory Department — queue (manager keeps this current)
 
 Updated 2026-11-15 19:40 CT. Cap: ≤ 5 leads until Wed 11-18 18:00 CT (HQ temporary OK), then 3 (Claude Third, Opus 5.5 high).
@@ -116,4 +121,41 @@ W3-PATH, T7, P6/D1 (HQ). Real recorder runs, CP3 acceptance, merges: HQ approves
 
 ## Next campaign (proposal to HQ by Thu 11-19)
 Consistency results first (owner, 11-15 evening) + Lean readiness of their deterministic cores; parallel-SMC theory parked (T-MERGE, EVAR/POOL). Draft v1: `NEXT_CAMPAIGN.md`.
+
+- (11-18, HQ: post-freeze, LOW priority; no bumps unless another change touches these rows) **READER-ED residuals:** PoolZ/R2/R3 REPORT blocks + headers still say "PROVED (by this seat, unchecked)"/PENDING (would bump PoolZ/R2/R3 + PoolZ pins); DEPS `uses` pins lagging a patch (thm1/2 Thm-1, POST2 C/E/A0/A1, thm6/7 RM2-R, thm9 DIST, thm10); R1@1.0.2 in W3-D3/lemmas/B3w.md:56 and W3-D2/PROOF.md:37 (hashed spans); REPORT.md R4 block :43 line range 1-51 vs registry 1-48 / :25-29; R1/R4 registry notes "Author status … unchecked". RM2-R F-UNI pin @1.1.0 vs 2.1.0 (major; needs RM2-R lead).
+- (11-18) **At W3-D5P recording:** replace "pending recording" in CLAIMS_CARD row 3.1L and READER_VERSIONS §11.2/§11.3 with the verbatim LIST-R/LIST-K/LIST-CODE statuses (same landing).
+- (11-18) **NA_DROP (W3-D5P v1.2):** after v1.1 is recorded, and only if the IMPL-LIST codeprint shows log_Z_list provably non-NA on Theorem 6's event (otherwise drop it and note why). Sol 6.2 seat piggybacks on the pre-Lean Sol final-text call that covers D5P; plus 1 Opus diff round.
+- (11-18, pre-Lean T2) W3-SAMP statement: stale sentence "Production core on main = 4676af6" (editorial; does not affect LT-d). Post-freeze, low priority.
+- (11-18, HQ: YES; re-pin DLV-0 + LIST-CODE + T14 → method-v3.1.1-listpip, after the guard tag + D5P; consultant rider: put the three v3_fit list-PIP stop() rows into the exit inventory, each with why it cannot fire; row 3.1 "neither limit can be reached" and delivery describe the same commit) DLV-0 re-pin note: three post-pin `stop()` rows in v3_fit (list PIP) cannot fire on output runs; only argued in W3-D5P L3 (0.5). After D5P records, add a re-pin note/check for DLV-0 (with Sol-1 card re-pin notes: S.3 unreachability, X5 byte envelope).
+- (11-18, pre-Lean T6 F3) W3-D5P L3 (0.5): name all three stop rows, not only the duplicate-model one; fold into the NA_DROP round.
+- (11-18, DONE: owner adopted T12; relabel in the pre-Lean batch) T9 H1: SOP:TH110 (T12) adoption. Yes → v4 HQ carrier relabel to PC ("owner adoption 11-18 + carrier relabel, precedent Prop-LB", wave-1 record quoted verbatim). No → "conditional on SOP:TH110" on W3-SAMP:MR/ST/TR, cascading to row 3.6.
+- (11-18, RESOLVED by Engineering: **INV-SCORE-BITS**, holds by construction in core v3.1. See Docs/Experiments/P1M/results/listpip_ab/IMPL_LIST_CODE_READ.md: one deterministic scorer on sorted S (v3_score.h:227), inherited models re-scored (v3_core.cpp:426-427), the cache returns the first bits, -ffp-contract=off; identical() test in #80. The re-pin cites INV-SCORE-BITS; scope line: the v4 1M engine is not bit-invariant in V mode but dedups by (hash, model) keeping the max, a declared variant outside the theory pin.) Re-pin to method-v3.1.1-listpip must cite by name the invariant "same model ⇒ same score bits from every score source (islands, block tables, inherited models, local searches)". Under EX-A it is immediate; in binary64 a violation would turn the list-PIP duplicate-model stop() into an R error on a completed fit. Engineering to confirm the table/inherited score paths.
+- (11-18) **After the pre-Lean correction batch lands:** signal the blind-batch builder to rebuild theory/prelean-blind from main (no notes, max_tokens 128000), then send HQ the head commit to submit.
+- (11-18, HQ-approved) **MEAS-D** (a new W3-SAMP lemma: calibration record, island records and Z measurable in (data, seeds); proved, not assumed). The Fable closes 2 checks (potential vs completed vs W3-AUDIT-A:GW; final local search coverage), then drafts. Seats: a fresh Opus seat on its manifest + a Sol 6.2 seat as a separate section of the Sol-5 (D5P) call. Records WITH D5P (same landing as Sol-5). Serves PoolZ, W3-SAMP D/LT/C/TR, Thm 10, DIST-C.
+- (11-18) Re-pin to method-v3.1.1-listpip also adds: "the list fields are deterministic functions of the top store" (for MEAS-D); the seats re-check cpp/v3_core.cpp:456/:476 vs :642/:689 (same local_search routine).
+- (11-18 08:30) **Current state:**
+  - **Recorder:** dry runs of (a) the D5P v1.1 recording and (b) the pre-Lean batch (theory/PRE-LEAN f787a2c2).
+  - **Next:**
+    - DLV-0/LIST-CODE/T14 re-pin to method-v3.1.1-listpip (cite INV-SCORE-BITS; stop rows in the exit inventory; list fields deterministic in the top store).
+    - Re-quote the CLAIMS_CARD.md:2 header ("pending recording") to the plain software-statement status (HQ 11-18).
+    - (MEAS-D/NA_DROP landing) T12 scoped relabel (HQ 11-18): PC for (i.a)-(i.c), (ii), (R3) via W3-AUDIT-AX:FR council + part→FR map; (iii)/(iv) keep wave-1 PROVED-LOCKED + "owner adopted 2026-11-18; not consumed by any presented result". Dry-run check.py --acceptance first.
+    - (MEAS-D/NA_DROP landing) W3-START2-R:MIS status text re-point 12bb52cd → R2r2 (S4-3-style carrier).
+    - D5P Sol-5 fixes (HQ 11-18): LIST-CODE (v) NARROW to status `exact` (carrier: NARROW, no consumer affected, LIST-R output runs only); p≥2 at card :71/RV :1441; π(S₀|y) ≥ n^{−cM/2} premise (ERRATA:7). Sol-5b-bound staged digest. 1-line consultant FYI with the A batch.
+    - D5Pa v3 a9353d82 (adds T6-3 at card :71 / RV :1435; Opus PURE 9.6). Landing record note N-1: ticket CARD.md:10 / READER_DELTA.md:14 keep the superseded "met by the run" wording (frozen copies).
+    - Blind-batch DLV-0 fixes (BLIND_TRIAGE card): (E2) amended count + inputs clause; (E6) sentence + inputs clause; erratum E4 "discharged, not added as a premise"; DLV-0 conclusion phrased as "pinned computation reaches finish with estimates available" (not "v3_fit returns", option C). Opus seat MUST verify the A1 K(K+1) archive term and both new counts (HQ). No Codex for the A re-pin unless the Opus seat finds something substantive → HQ.
+    - T6 + Sol-5 (D5P final text; NA_DROP and MEAS-D Sol sections).
+    - MEAS-D + NA_DROP landing.
+    - Blind API batch rebuild (theory/prelean-blind) → HQ submits.
+    - T9/T10 cards.
+    - SUMMARY.
+
+- (11-18, HQ a810898a, consultant; post-freeze editorial, Sonnet) **Precedent quantifier notes:** for each non-Song–Liang assumption (PRECEDENTS_2026-11-17.md and the assumption-class tables), record in one line whether the cited precedent supplies the **decisive quantifier**, not just the same type of condition. Example: Cor-FAMC (BLK-g)/(AR-g) need the uniform margin inf_n dist(ϑ_n, B) > 0 for all large n. If no precedent gives it, say so, and point to the explicit sufficient cases (BLK-1/BLK-s/AR-s/AR-sep) or a typical-data argument.
+- (11-18) **Next batch, with the re-pins:** T10-1 "of size at most q_n+s₀" (RV:956, CLAIMS_CARD:78); T10-2 uniform-bounds scope (RV:950, card row 3.7); T9 𝒜-identification wording in SAMP + R4 (MR erratum: the uninterrupted pair). All CORRECTION-ONLY + PURE.
+- (11-18) **Core drift vs frozen manifests:** method merges changed core files that are EXT inputs of 7 accepted manifests; CI does not run `manifest.py verify`, so this went unseen. Proposed: add a verify step to theory-ci (all accepted manifests) so drift is caught at merge time. Ask HQ/Engineering.
+- (11-18, HQ-approved, right AFTER the pre-Lean batch lands; WIDENED to every code-facing claim of the 7 manifests; at landing, swap card :71 + RV :1433 to the plain software-statement wording for Cor 6L) **RE-PIN BATCH (option A):** re-read and re-freeze against core `method-v3.1.1-listpip` (tree 61b0a582):
+  - **Claims:** DLV-0, LIST-CODE, T14.
+  - **The 7 manifests that option B re-froze without core:** AUDIT track_A/A_X/A_W, RM2-R, MISR, DIST, READER.
+  - **Cite:** INV-SCORE-BITS; the 3 list-PIP stop() rows in the exit inventory, each with its unreachability reason; "list fields deterministic in the top store"; Sol-1's re-pin notes (S.3 unreachability, X5 byte envelope).
+  - **Also lands:** the NEXT_BATCH items that are not MEAS-D-dependent.
+- (11-18, HQ) **TOOLING (Sonnet, small):** add `manifest.py verify` over all accepted manifests as a theory-ci run_ci step and in the recorder's prepush. Land it with or right after the re-pin batch. Reason: 7 manifests failed verify while CI was green.
 

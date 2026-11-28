@@ -1,0 +1,28 @@
+# Plan Council R2 — NEON
+Commit reviewed: d9db9d925e48e3c4f4f1e0192564e3a80428b4e0
+SCORE_STATEMENTS: 9.2 / 10   (bar 8.5)
+SCORE_PLAN:       9.0 / 10   (bar 8.0)
+OPEN BLOCKING: 0
+
+## Fix verification
+| R1 ID | Verdict | Evidence (file:line) | Remaining gap (if any) |
+|---|---|---|---|
+| NEON-1 | FIXED | `LOCKED_STATEMENTS.md:39-42` (threshold convention), `:192-195` (Thm D note 2: $n_0(M)$ depends on $M$, constants, $n_{C_q M+1}$, and enforces $\sqrt n/\log n\ge M$, $n\ge 3$), `:225-230` (Thm S note 5: $K_\varepsilon$ on $(\varepsilon,s,A,L,c_\psi,\bar b,\varphi,C_\beta)$ and $n_\varepsilon=\max\{n_{C_q+1},n'_\varepsilon\}$ with $C_\beta$ via $n\ge c/(c-c_0)$; false "T03♯ gives this per $n$" removed) | None |
+| NEON-2 | FIXED | `LOCKED_STATEMENTS.md:147-149` (explains why nonsingularity stays in A9′), `:155-161` (adds "$\operatorname{Var}(x_{\mathcal C})$ is nonsingular" to both the structural-form equivalence and the jointly Gaussian claim, plus $\tau^2\ge 0$), `:285-291` (Cor M1(ii) cleanly split into (a) under candidate A7′(a) and (b) adding A7′(b) with $C_\beta>C_{\rm sel}(s_{\mathcal C},A)$ in $\sigma_{\mathcal C}$ units); `MASTER_PROOF_PLAN.md:166-170` (M-5 matches) | None |
+| NEON-3 | FIXED | `LOCKED_STATEMENTS.md:9` ($a_0=b_0=0.01$ fixed in engine spec) and `:184` (Thm D: "with $a_0=b_0=0.01$ fixed") | None |
+| NEON-4 | FIXED | `LOCKED_STATEMENTS.md:204` ("with no lower bound on the other effects"), `:212` ("however small the other effects are (A6 still applies)"), `:320` (§4 table updated) | None |
+| NEON-5 | FIXED | `LOCKED_STATEMENTS.md:262` ($\sigma^2$ in $\phi$), `:121-124` (self-contained pseudo-true definitions), `:65,74,88-89` ("positive finite variance", "nonempty set $T$", "$s_0\ge 1$, so $S_0\cup J\ne\emptyset$"), `:92-93` ($C_0\to C_{\rm sel}(s,A)$), `:1,3` (`v0.4`, `bar ≥ 8.5`) | None |
+| NEON-6 | FIXED | `MASTER_PROOF_PLAN.md:39-44` (explicit scale convention), `:50` (`L-SCORE` split into Tier 1 algebra + Tier 2 explicit NIG parameters and $Q_S^c=s_y^2Q_S$), `:51` (`L-SCALE` domain, $\sigma>0$, truth map), `:52` (`L-HELL` adds $\sigma_\dagger^2>0$ and (H-id)), `:53` (`L-DES` clips $q'=\min(q,p)$, adds A2, $n\ge 3$, $1\le|T|\le q'$, (ND)), `:54` (`L-FLOOR` unit-noise + general-$\sigma_*$ note and regime hypotheses), `:56` (`L-RAND` adds $\varepsilon\perp\!\!\!\perp(X,\theta^*)$, $|\operatorname{supp}\theta^*|=s_0$, drops unsupported "uniform"), `:57` (`L-SIZE` split with `L-SIZE-E` stating E2(ii)) | None |
+| NEON-7 | FIXED | `MASTER_PROOF_PLAN.md:134-137` (M-2 keeps $2b_0$ in $-\nu\log\frac{2b_0+Q_S}{2b_0+Q_{\mathcal C}}$ and notes the $O(1)$ absorption; downgraded to non-blocking by Manager ruling B10 and fixed anyway); `TRANSCRIPTION_CHECKLIST.md:39` (T-32) | None |
+| NEON-8 | FIXED | `LEAN_PLAN.md:25-39` (shared modules 3a `ScoreAlgebra`, 3b `NIG`, 3c `Hellinger`, 3d `Design` moved before Modules 4 and 5; `L-SCORE` tiers aligned), `:48-53` (G1 adds `(F4)` with exact citations; P1 adds pairwise orthogonal ranges; P2 separates `lem:chi`(b); P4 specifies real shape $\nu=a_0+n/2$ with citation and full consumer list), `:55-59` (P5 removed in favor of deriving `T.md` Prop. R in-house, with exact fallback) | None |
+| NEON-9 | FIXED | `MASTER_PROOF_PLAN.md:52` (`L-HELL` cites `H.md` @ `1ca0d39c24eebd49`, `claims.tsv:491` PROVED-CHECKED, dropping redundant re-check), `:208-209` (Lead-D risks: reconciliation via per-ticket `STATUS.md`, frozen proof files never edited) | None |
+| NEON-10 | FIXED | `TRANSCRIPTION_CHECKLIST.md:21` (T-14: $C_{\rm sel}$ depends only on $(s,A)$), `:30` (T-23: $c=C_q M+1$ and $C_q+1$), `:33,36,37,39` (new T-26, T-29, T-30, T-32 cover all five missing hazards); `MASTER_PROOF_PLAN.md:192,198` (adds $\sqrt n/\log n\ge M$ to D-1/D-2(3)) | None |
+| NEON-11 | DECLINED BY RULING (part 1) / FIXED (parts 2–3) | Part (1): per-$n$ spine optional (`MASTER_PROOF_PLAN.md:92-106`, Manager partial decline: **DECLINED BY RULING**, not scored against; $\Pi_{\rm repl}$ off $\mathcal A_n$ and S-4a obligation clarified at `:97-105`). Part (2): `MASTER_PROOF_PLAN.md:203-205` (D-4 cites `X.md` as self-contained modulo `[P1]`, drops V as a premise of X). Part (3): `LEAN_PLAN.md:14-17` (Phase 0 Mathlib checks incl. `strong_law_ae`), `:65-77` (MATCH rule, axiom fidelity + non-vacuity smoke test, top-level discharge) | None |
+
+## Regressions introduced by the fixes (if any)
+None. The scale convention, NIG conditional formulas in `L-SCORE(2)`, the updated threshold quantifiers in Thm D and Thm S, the revised A9′ remark and split Cor M1(ii), the M-2 display, and the revised Lean DAG build order (`1 → 2 → 3a → 3b → 3c → 3d → 4 → 5 → 6 → 7`) were checked line by line and introduce no mathematical or structural regressions.
+
+## NON-BLOCKING NOTES (new points; outside the verdict)
+1. `LOCKED_STATEMENTS.md:248-250` (Cor S1 supplement remark): the condition "for every $(s_0, A)$ except $s_0 = A = 1$" assumes $s = s_0$ (as in the old draft Thm 3.2); if $s_0 < s$ (since $C_q$ uses $s$), $C_q$ can exceed $5(A+1)(s_0+1)$ for additional $(s_0, s, A)$ triples. Worth adding "(with $s = s_0$, as in the old theorem)" when transcribing to the supplement.
+2. `LEAN_PLAN.md:50` (P2): the truncated $\chi^2$ moment identity `[P3] lem:chi`(b) is derived directly from the $\chi^2$ density (and Gamma lower bound), not from Laurent–Massart P2(a); minor wording tweak ("derived in Lean from the $\chi^2$ density if Mathlib's Gamma API allows").
+3. `TRANSCRIPTION_CHECKLIST.md:21` (T-14): still lists $a_0, b_0$ inside $(s, A, L, c_\psi, \bar b, a_0, b_0)$ while `[LS]:184` and T-30 now fix $a_0 = b_0 = 0.01$; harmless redundancy.
