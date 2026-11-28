@@ -1,0 +1,65 @@
+# L-RAND@1.0 — uniform fixed-design form and random-design transfer (owner: Lead-S)
+
+**Status: DRAFT** (written in full here; to be line-checked with the KEY steps of `wave2/S/PROOF.md`). Base: LOCK v1.0.1
+(f47c99eb). Interface: `Theory_work/Dept/wave1_plan/MASTER_PROOF_PLAN.md` §1 row L-RAND (frozen) = part (T) below; part
+(U) is the uniform form its proof yields, and it is what Thm S note 5 needs (constants that depend only on the fixed
+constants, not on the law sequence). Source of the argument: the diagonal tightness transfer of
+`Theory_work/Wave2/W2-APP/lemmas/L1_POST.md` step (5) (l.58–66; sha 38d0d65010d1c3cc, `INFRA/registry/claims.tsv:153`
+W2-APP:POST PROVED-CHECKED, council R3) and [W3P] Thm 1 item 6 (`Wave3/W3-POST/STATEMENT.md:95-100`). Consumer: Thm S
+(and Cor M1 through Thm S). Consumes: L-T03♯@1.0, L-SCORE@1.0 (1)(e).
+
+## Setting
+Fix an integer $s_0\ge1$, $A\ge1$ and constants $\kappa=(M,\varphi_0,g_0,c)$ with $M>0$, $0<\varphi_0\le1$, $g_0>0$ and
+$c>c_0(s_0,A)$. For $n\ge3$ and $2\le p\le n^A$ let $\mathcal X_n(p)$ be the set of pairs $(X,\theta^*)$ with $X\in\mathbb R^{n\times p}$,
+$CX=X$, $\|x_j\|^2=n-1$ for every $j$, $\theta^*\in\mathbb R^p$, $|\operatorname{supp}\theta^*|=s_0\le K=\min(p,\lfloor n/2\rfloor)$, satisfying
+(E;$M$), (F$_\lambda$;$\varphi_0$), (F$_w$;$g_0$) of L-T03♯; $\mathcal X^{\rm BM}_n(p)\subseteq\mathcal X_n(p)$ adds BM($c$). Put
+$\mathcal X_n=\bigcup_{2\le p\le n^A}\mathcal X_n(p)$, $\mathcal X^{\rm BM}_n=\bigcup_p\mathcal X^{\rm BM}_n(p)$. For $(X,\theta^*)$ and $e\in\mathbb R^n$ let
+$\pi_{X,\theta^*,e}$ be the coded posterior for the data $(X,\ y^r=X\theta^*+e)$ (L-SCORE(1)), with the convention that it is
+the point mass at $\emptyset$ when $C y^r=0$ (a null event), and put
+$$Z^{\rm(iv)}(X,\theta^*,e):=\pi_{X,\theta^*,e}\big(S\not\supseteq J^{\rm samp}_n(c)\big),\qquad Z^{\rm(i)}(X,\theta^*,e):=1-\pi_{X,\theta^*,e}(S_0).$$
+Both are Borel functions of $(X,\theta^*,e)$ (finite sums and ratios of continuous functions on $\{Cy^r\ne0\}$; $J^{\rm samp}_n(c)$ and
+$S_0$ are given by finitely many Borel conditions on $\theta^*$). $P_e$ denotes the law $e\sim N_n(0,I_n)$.
+
+## Statement
+**(U) Uniform fixed-design bound.** For every $\eta>0$ there are $K_\eta<\infty$ and $N_\eta$, depending only on
+$(\eta,s_0,A,\kappa)$, such that for every $n\ge N_\eta$:
+$$\sup_{(X,\theta^*)\in\mathcal X_n}P_e\{Z^{\rm(iv)}>K_\eta r_n\}\le\eta,\qquad \sup_{(X,\theta^*)\in\mathcal X^{\rm BM}_n}P_e\{Z^{\rm(i)}>K_\eta r_n\}\le\eta .$$
+
+**(T) Transfer (frozen interface).** Let $\Xi_n$ be a random element (e.g. a raw design) and $e_n\sim N_n(0,I_n)$ independent of
+$\Xi_n$; let $\mathcal A_n\in\sigma(\Xi_n)$ and let $(X_n,\theta^*_n)$ be a Borel function of $\Xi_n$ with $(X_n,\theta^*_n)\in\mathcal X_n$ on
+$\mathcal A_n$. Let $Z_n$ be any random variable in $[0,1]$ with $Z_n=Z^{\rm(iv)}(X_n,\theta^*_n,e_n)$ on $\mathcal A_n$. Then for every $\eta>0$
+and $n\ge N_\eta$: $P\{Z_n>K_\eta r_n\}\le\eta+P(\mathcal A_n^c)$. The same holds with $\mathcal X^{\rm BM}_n$ and $Z^{\rm(i)}$. In particular, if
+$P(\mathcal A_n)\to1$ then $Z_n=O_P(r_n)$ under the joint law (this is the L-RAND row of the plan, with regime R1, a common
+$c>c_0$ and $|\operatorname{supp}\theta^*|=s_0$ on $\mathcal A_n$).
+
+## Proof
+**Step 1 (the classes are eventually nonempty).** Let $N_0=N_0(s_0,A,\kappa)$ be the least integer
+$N_0\ge\max\{3,2s_0,s_0+2,g_0+1\}$ such that $c\log n/(n\varphi_0^2)\le M/s_0$ for every $n\ge N_0$ (it exists because
+$\log n/n$ decreases on $n\ge3$ and tends to $0$). For $n\ge N_0$ take $p=s_0+1$ ($2\le p\le n-1\le n^A$), an orthonormal family
+$u_1,\dots,u_p$ in $\{v\in\mathbb R^n:\mathbf 1^\top v=0\}$ (dimension $n-1\ge p$), $x_j=\sqrt{n-1}\,u_j$, and $\theta^*=t\sum_{j\le s_0}e_j$
+with $t^2=M/s_0$. Then $CX=X$, $\|x_j\|^2=n-1$, $G_T=(n-1)I$ for every $T$, so (F$_\lambda$) holds ($1\ge\varphi_0^2$) and (F$_w$) holds
+($n-1\ge g_0$); $\|X\theta^*\|^2=(n-1)s_0t^2\le nM$; $s_0\le\min(s_0+1,\lfloor n/2\rfloor)=K$; and $\min_{j\in S_0}\theta^{*2}_j=M/s_0\ge c\log n/(n\varphi_0^2)$.
+So this pair $w_n\in\mathcal X^{\rm BM}_n\subseteq\mathcal X_n$.
+
+**Step 2 ((U) by contradiction).** We prove the first bound; the second is identical with $\mathcal X^{\rm BM}_n$, $Z^{\rm(i)}$ and
+L-T03♯(i). Suppose it fails for some $\eta>0$: for every $k\in\mathbb N$ and every $N$ there are $n\ge N$ and $x\in\mathcal X_n$ with
+$P_e\{Z^{\rm(iv)}(x,e)>k\,r_n\}>\eta$. Choose inductively $n_1<n_2<\cdots$ with $n_1\ge N_0$ and $x_{n_k}\in\mathcal X_{n_k}$ such that
+$P_e\{Z^{\rm(iv)}(x_{n_k},e)>k\,r_{n_k}\}>\eta$. Define a sequence $(x_n)_{n\ge N_0}$ by $x_n:=x_{n_k}$ if $n=n_k$ and $x_n:=w_n$ (Step 1)
+otherwise. Every $x_n$ lies in $\mathcal X_n$, i.e. satisfies at every $n\ge N_0$: dimension $2\le p_n\le n^A$, support size exactly
+$s_0\le K$, (E;$M$), (F$_\lambda$;$\varphi_0$), (F$_w$;$g_0$), with the common constants. This is regime R1 with fixed $s_0$, fixed
+$\sigma_*^2=1$ and noise G, so L-T03♯(iv) applies along $(x_n)$ with this fixed $c>c_0(s_0,A)$: there are $K'$, $N'$ with
+$P_e\{Z^{\rm(iv)}(x_n,e)>K'r_n\}\le\eta$ for all $n\ge N'$. Take $k\ge K'$ with $n_k\ge N'$: then
+$\eta<P_e\{Z^{\rm(iv)}(x_{n_k},e)>k\,r_{n_k}\}\le P_e\{Z^{\rm(iv)}(x_{n_k},e)>K'r_{n_k}\}\le\eta$, a contradiction. Hence $K_\eta,N_\eta$
+exist; they depend only on the class, i.e. on $(\eta,s_0,A,\kappa)$, and not on any particular sequence.
+
+**Step 3 ((T)).** $\{Z_n>K_\eta r_n\}\subseteq\mathcal A_n^c\cup(\mathcal A_n\cap\{Z^{\rm(iv)}(X_n,\theta^*_n,e_n)>K_\eta r_n\})$. The function
+$h(\xi,e):=\mathbf 1\{Z^{\rm(iv)}(X_n(\xi),\theta^*_n(\xi),e)>K_\eta r_n\}$ is jointly Borel, and $e_n$ is independent of $\Xi_n$, so by
+Fubini $E[\mathbf 1_{\mathcal A_n}h(\Xi_n,e_n)]=E[\mathbf 1_{\mathcal A_n}\Phi(\Xi_n)]$ with $\Phi(\xi)=P_e\{Z^{\rm(iv)}(X_n(\xi),\theta^*_n(\xi),e)>K_\eta r_n\}$. On
+$\mathcal A_n$, $(X_n,\theta^*_n)\in\mathcal X_n$, so $\Phi\le\eta$ by (U) for $n\ge N_\eta$. Hence $P\{Z_n>K_\eta r_n\}\le P(\mathcal A_n^c)+\eta$. If
+$P(\mathcal A_n)\to1$, for every $\eta$ the bound is $\le2\eta$ for all large $n$, which is $O_P(r_n)$. ∎
+
+*Remarks.* (1) The noise law conditional on $\Xi_n$ is exactly $N_n(0,I_n)$, the fixed-design law of L-T03♯; nothing
+response-dependent enters $(X_n,\theta^*_n)$ or $\mathcal A_n$ (T-5). (2) Off $\mathcal A_n$ nothing is claimed and no replacement
+design is needed: $\mathcal A_n^c$ is charged to the failure probability. (3) The varying support size $s_0\in\{1,\dots,s\}$ of Thm S is
+handled by taking the maximum of $K_\eta,N_\eta$ over the finitely many $s_0$ (`wave2/S/PROOF.md` Step 4); no subsequence
+argument is needed. *Lean: tier 2 (Step 1–2 are pure logic on the cited O_P statement; Step 3 is Fubini).*
