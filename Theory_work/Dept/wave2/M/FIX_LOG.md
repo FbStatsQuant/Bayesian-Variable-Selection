@@ -46,3 +46,4 @@ Rule: Fable/Astra own fix text; each of the three cross-checks the other two; Fa
 | R1 housekeeping | L-HELL@0.1 citation | §0a L-HELL row | Lead-M | Astra (re-hashed), Fable AGREE | v1.0 |
 | R1 housekeeping | FB-3 wording (Astra objection) | §5 after (5.2) | Fable (owner; Astra first sentence) | Astra AGREE (settle); Lead-M | v1.0 |
 | R1 housekeeping | T-18 status words; §11 item 4 | header; §9 T-18; §11 | Lead-M | per Manager ruling | v1.0 |
+| Pin update | Lead-S and Lead-D delivered (Manager R1 ruling: one pin commit) | header (v1.1, status split Cor M1(i) DEFINITIVE / (ii) PROMISING); §0a Thm D, Thm S, L-HELL@1.0, L-POST rows; §9 T-18; §11 items 1, 3, 4 | Lead-M (pins and hashes re-computed from `dept/theory` 94b7ee11) | Lead-S, Lead-D (final interface messages); no proof text changed | v1.1 |
