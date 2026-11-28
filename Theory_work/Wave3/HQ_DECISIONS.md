@@ -1001,3 +1001,6 @@ outward-facing; every decision tagged "(overnight)"; morning brief for the owner
 - Each Wave 2 proof lead (Lead-S, Lead-M, Lead-D) spawns its own Fable and Astra advisers, and its own review council (Opus + Sol + Neon) inside the lead. Overrides the default (POLICIES §1b/Fable-Astra approval) for Theory Wave 2.
 - LOCK v1.0.1 = dept/theory f47c99eb (wording-only erratum of v1.0 13ff8109). Wave 1 Lead-A closed.
 - The owner runs Theory directly; HQ stays out (no messages to Theory) until he hands it back.
+
+## 2026-11-28 (late): No Lean yet (owner)
+- All three Song–Liang equivalents proved and council-passed (Thm D 94b7ee11 DEFINITIVE, Thm M dc7bbfec DEFINITIVE, Thm S 21ef5022 PROMISING, note-7 step in progress). Owner: "We dont do Lean yet." Lead-L stays unlaunched until the owner says otherwise.
