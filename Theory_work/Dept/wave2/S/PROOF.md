@@ -1,12 +1,12 @@
 # Thm S and Cor S1 — selection consistency (Wave 2, Lead-S)
 
-**Status: given by the final status line of §8** (PROMISING until that line records the council N7-R2 PASS and the Manager's ruling; DEFINITIVE after). Check coverage, by commit:
+**Status: PROMISING until the council N7-R2 PASS and the Manager's approval are recorded in the final status line of §8, DEFINITIVE thereafter.** Check coverage, by commit:
 (1) council R1 (Opus 9.0, Sol 9.3, Neon 9.3, zero blockers) reviewed `b1527ade` = PROOF@0.2, and the Manager approved the route on 2026-11-28;
-(2) the adopted R1 fixes and the delta-check amendments (`b1527ade`→`6ebf8b7b`) are covered by the OPUS-1 Sol delta check (`LINECHECK_SOL_DELTA.md`, VERIFIED-WITH-AMENDMENTS, 0 ERROR) and by council N7-R2 part (B);
-(3) Step 6 = [LS] note (7) (`6ebf8b7b`→`94331e65`) is covered by its own Sol line check (`LINECHECK_SOL_NOTE7.md`, VERIFIED-WITH-AMENDMENTS, 0 ERROR) and by council N7-R1 (Opus 9.2, Sol 9.7, Neon 9.5, zero blockers);
-(4) the status edits made after `94331e65` are covered by council N7-R2 part (A).
+(2) the adopted R1 fixes (`b1527ade`→`437296c2`) were checked by the OPUS-1 Sol delta check of `5da5aea7`→`437296c2` (`LINECHECK_SOL_DELTA.md`: 25 VERIFIED, 6 VERIFIED-WITH-AMENDMENTS, 0 ERROR), and its amendments were applied at `6ebf8b7b`. No council scored this text before N7-R2: the range `b1527ade`→`6ebf8b7b` is the scope of council N7-R2 part (B);
+(3) Step 6 = [LS] note (7) (`6ebf8b7b`→`94331e65`): its own Sol line check reviewed `6ebf8b7b`→`1a104165` (`LINECHECK_SOL_NOTE7.md`: 18 VERIFIED, 4 VERIFIED-WITH-AMENDMENTS, 0 ERROR), its amendments were applied at `94331e65`, and council N7-R1 reviewed `94331e65` (Opus 9.2, Sol 9.7, Neon 9.5, zero blockers);
+(4) the status edits made after `94331e65` are the scope of council N7-R2 part (A). Its reviewed head, its scores and the Manager's ruling are recorded in the final status line of §8 when the round closes.
 Records in §8 and `STATUS.md`.
-**Version:** PROOF@0.4, 2026-11-28 (0.1 = 5da5aea7; 0.2 = b1527ade; 0.3 = 437296c2, with the delta-check amendments at 6ebf8b7b; 0.4 = Step 6 at 94331e65, plus the status edits ruled after N7-R1). **Base:** LOCK v1.0.1 = `dept/theory` f47c99eb
+**Version:** PROOF@0.4, 2026-11-28 (0.1 = 5da5aea7; 0.2 = b1527ade; 0.3 = 437296c2, with the delta-check amendments at 6ebf8b7b; 0.4 = Step 6 as reviewed by N7-R1 at 94331e65, plus the status edits ruled after N7-R1). **Base:** LOCK v1.0.1 = `dept/theory` f47c99eb
 (`Theory_work/Dept/wave1_plan/LOCKED_STATEMENTS.md` = [LS]; plan `MASTER_PROOF_PLAN.md` = [MPP] §2; checklist
 `TRANSCRIPTION_CHECKLIST.md` = [TC]). Paths relative to `Theory_work/`. Shas: first 16 hex of the LF-normalised sha-256.
 
@@ -228,7 +228,7 @@ not added.
 | T-13 anchored A7′(a) vs A5 window; floors not conflated | ✓ | L-FLOOR Step 3 vs Step 4 |
 | T-14 constants' dependence | ✓ | Step 4 ($K_\varepsilon,n'_\varepsilon$ on $(\varepsilon,s,A,L,c_\psi,\bar b,\varphi,C_\beta)$); $C_{\rm sel}$ on $(s,A)$; $K_\varepsilon$, $n'_\varepsilon$ are existence constants (not explicit) on this route. In Step 6, $C^\circ$ depends only on $(s,A,\bar b,\varphi,c_\psi,C_\beta)$, and $n''$ may also depend on $L$ |
 | T-17 terminology | ✓ | "high-dimensional", $p\le n^A$ only |
-| T-18 status words | ✓ | The PROOF header and the five shared-lemma headers take their status word from the final status line of §8 (PROMISING, then DEFINITIVE); prior results cited by registry row and sha where applicable |
+| T-18 status words | ✓ | The PROOF header and the five shared-lemma headers take their status word from the final status line of §8 (PROMISING while that line is PENDING; DEFINITIVE once it records the N7-R2 PASS and the Manager's ruling); prior results cited by registry row and sha where applicable |
 | T-19 no nesting of old Thm 3.2 | ✓ | not claimed (Cor S1 proved from Thm S(b) only) |
 | T-20 $C_{\rm sel}$ not sharp | ✓ | $C_{\rm sel}$ is a sufficient proof constant, not sharp. [LS] note (1), supplement only: at $s=5,A=2$, about 111.4 applies uniformly over $2\le p\le n^A$; about 49.8 is the separate asymptotic sufficient multiplier for $p=n^2$. Both multiply $\sqrt{\log(p\sqrt n)/n}$ in the condition on $\varphi b_{\min}$ |
 | T-23, T-26 onsets | ✓ | (a): $n_{C_q+1}$; (b), Cor S1: plus $n_\beta$ (Steps 4–5); Step 6 uses $\max\{n_{C_q+1},n_\beta,n''\}$ |
@@ -272,8 +272,8 @@ interface errata. See `STATUS.md` for the OPUS-1 delta-check record.
   mathematics; ADOPT the four status items (check coverage by commit, shared-lemma headers, `STATUS.md` header, version history);
   DECLINE SOL-N7-1, OPUS-N7-3, NEON-N7-2; run N7-R2.
 - **Council N7-R2** (fix-only, same seats). Scope: (A) the status edits made after `94331e65`; (B) the R1 fixes that had no council
-  re-score, `b1527ade`→`6ebf8b7b` in `Dept/wave2/S/` and the five shared files, verified against the R1 findings (SOL-1, SOL-2,
+  re-score, `b1527ade`→`6ebf8b7b` in `Dept/wave2/S/` and the shared files (L-FLOOR, L-RAND and L-T03♯ changed in that range; L-POST and L-SCORE did not), to be checked against the R1 findings (SOL-1, SOL-2,
   NEON-4, SOL-4/OPUS-3, Remark 1 removed, the L-FLOOR E2(ii) pointer) and the delta-check amendments.
-- **Final status line (result of N7-R2): PENDING — status PROMISING.** When this line records the N7-R2 PASS and the Manager's
+- **Final status line (result of N7-R2): PENDING — status PROMISING.** When this line records the N7-R2 PASS (with its reviewed head and scores) and the Manager's
   ruling, Thm S(a), Thm S(b) including note (7), Cor S1, and the five shared lemmas as consumed here are DEFINITIVE. This is the
   only line edited after N7-R2.

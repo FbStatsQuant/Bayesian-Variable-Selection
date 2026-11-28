@@ -1,6 +1,6 @@
 # L-T03♯@1.0 — fixed-design selection core (owner: Lead-S; **cite, do not re-prove**)
 
-**Status: as consumed by Thm S, given by the final status line of `Dept/wave2/S/PROOF.md` §8** (PROMISING until that line records the council N7-R2 PASS and the Manager's ruling; DEFINITIVE after). Check record: see the Check record section; selection proof council R1 PASS on `b1527ade`; the later change (check-record provenance, `6ebf8b7b`) is in council N7-R2 part (B). (Citation file, no new mathematics.) The cited result is PROVED-CHECKED. Base: LOCK v1.0.1 (f47c99eb).
+**Status, as consumed by Thm S: PROMISING until the council N7-R2 PASS and the Manager's approval are recorded in the final status line of `Dept/wave2/S/PROOF.md` §8, DEFINITIVE thereafter.** Check record: see the Check record section; selection proof council R1 PASS on `b1527ade`; the only change between `b1527ade` and `94331e65` (check-record provenance at `6ebf8b7b`) is in the scope of council N7-R2 part (B). (Citation file, no new mathematics.) The cited result is PROVED-CHECKED. Base: LOCK v1.0.1 (f47c99eb).
 Interface: `Theory_work/Dept/wave1_plan/MASTER_PROOF_PLAN.md` §1 row L-T03♯ (frozen). Consumers: Thm S (via L-RAND), Cor M1.
 Paths relative to `Theory_work/Wave3/`.
 

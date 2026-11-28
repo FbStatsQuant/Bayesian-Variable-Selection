@@ -1,6 +1,6 @@
 # L-POST@1.0 — posterior summaries (owner: Lead-S)
 
-**Status: as consumed by Thm S, given by the final status line of `Dept/wave2/S/PROOF.md` §8** (PROMISING until that line records the council N7-R2 PASS and the Manager's ruling; DEFINITIVE after). Check record: Sol line check at `5da5aea7` VERIFIED (`Dept/wave2/S/LINECHECK_SOL.md`); selection proof council R1 PASS on `b1527ade`; text unchanged since `5da5aea7`. (Deterministic; written in full here; restates the checked SL0, `Wave1C/C-PACK/lemmas/I4_SL_corollaries.md`
+**Status, as consumed by Thm S: PROMISING until the council N7-R2 PASS and the Manager's approval are recorded in the final status line of `Dept/wave2/S/PROOF.md` §8, DEFINITIVE thereafter.** Check record: Sol line check at `5da5aea7` VERIFIED (`Dept/wave2/S/LINECHECK_SOL.md`); selection proof council R1 PASS on `b1527ade`; statement and proof unchanged since `5da5aea7`. (Deterministic; written in full here; restates the checked SL0, `Wave1C/C-PACK/lemmas/I4_SL_corollaries.md`
 @ 8c7f8dadd2025258, `INFRA/registry/claims.tsv:71` C-PACK:SL0 PROVED-CHECKED). Base: LOCK v1.0.1 (f47c99eb).
 Interface: `Theory_work/Dept/wave1_plan/MASTER_PROOF_PLAN.md` §1 row L-POST (frozen). Consumers: Thm S, Thm M, Cor M1.
 Lean tier 1 (full proof; L-LEAN `T21HPM.lean` covers the HPM part).

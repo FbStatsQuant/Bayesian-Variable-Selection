@@ -1,11 +1,11 @@
 # Thm S and Cor S1 — status
 
-**Status: given by the final status line of `PROOF.md` §8** (PROMISING until that line records the council N7-R2 PASS and the
-Manager's ruling; DEFINITIVE after).
+**Status: PROMISING until the council N7-R2 PASS and the Manager's approval are recorded in the final status line of `PROOF.md` §8,
+DEFINITIVE thereafter.**
 **Version:** PROOF@0.4. **Statement base:** LOCK v1.0.1 (`f47c99eb`).
 
 Thm S(a), Thm S(b) in the note-(5) form, and Cor S1 passed R1. The Manager approved the L-RAND(U) route with a maximum
-over the finitely many support sizes. T-24 is N/A on this route. R1 is closed (PASS, no R2). Step 6, the [LS] note (7)
+over the finitely many support sizes. T-24 is N/A on this route. R1 is closed (PASS, no R2; its fixes are re-scored in N7-R2 part (B)). Step 6, the [LS] note (7)
 expectation form for (b) only, passed council N7-R1.
 
 | Record | Commit | Result |
@@ -23,6 +23,7 @@ expectation form for (b) only, passed council N7-R1.
 per-$n$ form: not claimed (Remark 1 dropped, owner scope rule). If taken up later, it would rest on L-RAND(U), with existence
 constants only and in probability only, and it needs the NEON-5 failure-event wording.
 
-**Open for DEFINITIVE:** only council N7-R2 and the Manager's ruling. No mathematical item is open: [LS] note (7) is proved in
-PROOF.md Step 6 via `W3-POST2/lemmas/C_expectation.md` case (i) and $E\delta_n\le Cr_n+P(\mathcal A_n^c)$, with its own Sol line check
-and council N7-R1. $K_\varepsilon$, $n'_\varepsilon$ are existence constants (not explicit) on this route.
+**Final decision record:** the final status line of `PROOF.md` §8 records the result of council N7-R2 and the Manager's ruling;
+DEFINITIVE requires both. No new mathematical text is planned. [LS] note (7) is proved in PROOF.md Step 6 via
+`W3-POST2/lemmas/C_expectation.md` case (i) and $E\delta_n\le Cr_n+P(\mathcal A_n^c)$, with its own Sol line check and council N7-R1.
+The R1 fixes have the Sol delta check, and their council re-score is N7-R2 part (B). $K_\varepsilon$, $n'_\varepsilon$ are existence constants (not explicit) on this route.

@@ -24,3 +24,18 @@ over $s_0'\le s$, the zero-extended Fubini step, the onsets and the constants' d
 | NEON-N7-2 | no | NITPICK | checklist row T-23/T-26 | mention $n_{A,L}$ in the row | DECLINE (the row matches the Claim's display; $n_{A,L}$ is stated in Step 6(3)) |
 
 No finding touches the mathematics of Step 6.
+
+## Manager ruling (2026-11-28) and response
+
+Step 6 PASSES on the mathematics. ADOPT the four status items (check coverage by commit; the five shared-lemma headers;
+the `STATUS.md` header; the version history with 0.3 = `437296c2` and amendments at `6ebf8b7b`). DECLINE SOL-N7-1,
+OPUS-N7-3, NEON-N7-2. Because every change to a proof file goes through council (owner rule, confirmed by HQ), run
+N7-R2, fix-only, same seats: (A) the four status items; (B) the R1 fixes `b1527ade`→`6ebf8b7b`.
+
+| item | text by | cross-checked by |
+|---|---|---|
+| Check coverage by commit (PROOF.md Status line, items (1)–(4)) | Lead-S draft `fba886f4`; items (2)–(4) rewritten in Fable's wording with Astra's counts and Astra's closing sentence of (4) | Fable, Astra |
+| Status wording in every header ("PROMISING until … recorded in §8, DEFINITIVE thereafter") and the single final status line of PROOF.md §8 | Lead-S design; header wording by Astra | Fable (no overclaim), Astra |
+| Five shared-lemma headers and their check records | Lead-S draft; L-SCORE record by Fable (delta check item C03); "statement and proof unchanged", L-T03♯ wording by Astra | Fable, Astra |
+| `STATUS.md` header, records rows, final paragraph | Lead-S draft; final paragraph: Astra's heading, Fable's body; "no R2" clause by Fable | Fable, Astra |
+| Version history; consumes-table status cells; T-18 row; §8 N7-R1 / N7-R2 entries | Lead-S draft; 0.4 wording by Astra; T-18 and N7-R2 scope wording by Fable | Fable (no mathematical text altered), Astra (pins verified) |
