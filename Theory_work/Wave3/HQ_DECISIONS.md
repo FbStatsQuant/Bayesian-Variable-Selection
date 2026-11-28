@@ -1005,3 +1005,4 @@ outward-facing; every decision tagged "(overnight)"; morning brief for the owner
 ## 2026-11-28 (late): No Lean yet (owner)
 - All three Song–Liang equivalents proved and council-passed (Thm D 94b7ee11 DEFINITIVE, Thm M dc7bbfec DEFINITIVE, Thm S 21ef5022 PROMISING, note-7 step in progress). Owner: "We dont do Lean yet." Lead-L stays unlaunched until the owner says otherwise.
 - Later the same evening, the owner handed Theory back to HQ ("run theory yourself now"). HQ talks to the Theory manager only, one message per decision. Open items: Thm S note-(7) step (DEFINITIVE), Cor M1 (ii) capped by Thm S, citation-audit rows W8/C434 (Rossell & Rubio) to reconcile. Lean stays on hold.
+- Owner, same evening: the full protocol (lead + Fable/Astra advisers, then council, then manager decides) applies to every remaining proof step, including the Thm S note-(7) step (no Sol-only shortcut) and the Cor M1 (ii) update.
