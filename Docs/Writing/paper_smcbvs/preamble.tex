@@ -55,15 +55,14 @@
 \AtBeginDocument{\urlstyle{same}}        % apacite resets the style to APACtt; set it again
 
 % ---------------------------------------------------------------- statements
-% Numbered within sections.  Assumptions are numbered A1, A2, ... across the paper.
-% A conjecture is a statement that is not proved in the paper; it shares the theorem counter
-% (Theorem 3.1, Conjecture 3.2, ...), so proved and unproved statements are never confused.
+% Numbered within sections.  Assumptions are numbered A1, A2, ... across the paper; Section 3 prints two of them
+% with a prime (A7', A9'), the numbering of the locked Theory statements, by redefining \theassumption locally.
+% Theorems, corollaries and remarks share one counter (Theorem 3.1, Theorem 3.2, Remark 3.3, ...).
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
-\newtheorem{conjecture}[theorem]{Conjecture}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{example}[theorem]{Example}

@@ -17,7 +17,8 @@
 %   So sigma^2 always means an original-unit variance, and posterior draws are (S, beta, sigma^2).
 %   Dimensions: \praw = p^r columns before constant ones are removed, p retained.  \SSq_S is Theory's Q_S;
 %   H_S = (n+1)G_S + I as in Theory.  Theory's shape a_0+n/2 is written out (nu is Section 2's signal-to-noise ratio).
-%   Signal sizes: \tmin = min_{j in S_0} |theta*_j| (standardised); \bbmin = min_{j in S_0} |beta*_j| sd(x_j)/sigma_*.
+%   Signal sizes: \tmin = min_{j in S_0} |theta*_j| (standardised); \bbmin = b_min = min_{j in S_0} b_j, with the
+%   standardised effect b_j = |beta*_j| sd(x_j)/sigma_* (Section 3, LOCKED_STATEMENTS v1.0 notation).
 
 % ---------------------------------------------------------------- sets, numbers, norms
 \newcommand{\R}{\mathbb{R}}                    % real numbers
@@ -54,7 +55,7 @@
 \newcommand{\bstar}{\beta^*}                   % true coefficients, original units
 \newcommand{\tstar}{\theta^*}                  % true coefficients, standardised (coded) units
 \newcommand{\tmin}{\theta_{\min}}              % min over S_0 of |theta*_j|
-\newcommand{\bbmin}{\bar\beta_{\min}}          % min over S_0 of |beta*_j| sd(x_j)/sigma_*  (scale-free signal size)
+\newcommand{\bbmin}{b_{\min}}                  % min over S_0 of b_j = |beta*_j| sd(x_j)/sigma_*  (standardised effect)
 \newcommand{\DX}{D_X}                          % diagonal matrix of the column standard deviations of \Xr
 \newcommand{\Sz}{S_0}                          % true model
 \newcommand{\sz}{s_0}                          % true model size
@@ -65,8 +66,6 @@
 
 % ---------------------------------------------------------------- Section 3 objects [S3] (distinct from Section 1's letters)
 \newcommand{\Px}{P_x}                          % [S3] law of a design row x (was nu; nu is the signal-to-noise ratio of Section 2)
-\newcommand{\Rres}{R_n}                        % [S3] residual signal R_n(S) (was Delta_n(S); Delta(S) is Section 1's discrepancy)
-\newcommand{\leak}{\lambda_n}                  % [S3] leakage lambda_n(B, U) (was rho_n; rho is Section 2's design correlation)
 \newcommand{\Pin}[1]{\Pi(#1\mid\Dn)}          % [S3] posterior of (S, beta, sigma^2) given the data: one notation for Section 3
 
 % ---------------------------------------------------------------- prior and posterior

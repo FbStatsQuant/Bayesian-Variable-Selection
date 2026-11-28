@@ -267,9 +267,10 @@ its cost under the beta-binomial model prior, the prior that keeps false positiv
 below is consistent with this but does not separate the two penalties. Within a fit the inclusion probabilities of the block are spread out: of the
 $392$ misses at $\nu=6$, $286$ have at least one block member with $\PIPhat_j$ between $0.2$ and $0.8$, and $137$ have
 one within $0.1$ of $1/2$. In $389$ of the $392$ the run scores the selected model at least as high as $\Sz$, so
-$\Sz$ is not the better of the two under the posterior. This is the case in which the selection margin of
-Assumption~\ref{a:th-margin} is hardest to meet: deleting block members leaves little residual signal relative to the
-noise. The lasso, which at $\rho=0.7$ still selects about nine variables per fit, recovers the block in $22.5\%$ of
+$\Sz$ is not the better of the two under the posterior. This is the case in which Assumption~\ref{a:th-id} is
+hardest to meet: inside a block of correlated predictors the small-set floor $\varphi^2$ is small, so the signal
+condition, which scales with $1/\varphi$, asks for larger effects, and deleting block members leaves little residual
+signal relative to the noise. The lasso, which at $\rho=0.7$ still selects about nine variables per fit, recovers the block in $22.5\%$ of
 the data sets at $\rho=0.7$ and $\nu=6$; $60$ of its $64$ exact recoveries at $\nu=6$ come from block support with
 $\rho>0$. Over all of S2, $\Sz$ scored higher than the selected model in $141$ of the $11{,}394$ misses of SMC-BVS.
 

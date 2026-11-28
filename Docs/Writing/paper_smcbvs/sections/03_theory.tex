@@ -1,410 +1,589 @@
 \section{Theoretical properties}\label{sec:theory}
 
-We study the posterior of Section~\ref{sec:model} as $n$ grows. We prove three results. The posterior recovers the true density of the data at a
-nearly parametric rate (Theorem~\ref{thm:th-dist}). It selects the true model when the true effects are of fixed
-size and no small set of predictors is nearly collinear (Theorem~\ref{thm:th-select-fixed}). When some true predictors
-are not measured and the predictors are Gaussian, it selects the support of the best linear predictor built from those
-that are (Theorem~\ref{thm:th-omitted}). We conjecture that selection holds under a weaker signal condition
-(Conjecture~\ref{conj:th-select}) and that the misspecification result extends to any response law in fixed dimension and to the weaker signal condition
-in high dimension (Conjecture~\ref{conj:th-mis}). Proofs of the three theorems will be given in a companion proof
-supplement; they are not included in this draft. Table~\ref{tab:sl-map} lists the counterparts in \citet{SongLiang2015}. All statements
-concern the exact posterior, which the sampler of Section~\ref{sec:model-sampler} approximates, and $p$ may grow like
-any fixed power of $n$.
+We study the exact posterior of Section~\ref{sec:model} as $n$ grows, with $p$ allowed to grow like any fixed power of
+$n$. The sampler of Section~\ref{sec:model-sampler} approximates this posterior; the results below concern the
+posterior itself. We state five results. The fitted joint law of the data converges to the truth at a nearly
+parametric rate, with no beta-min condition (Theorem~\ref{thm:th-dist}). Every true predictor
+whose effect clears a detection threshold is included, and, when all of them clear it, the posterior concentrates on
+the true model and both point estimates recover it (Theorem~\ref{thm:th-select} and
+Corollary~\ref{cor:th-fixed}). When the working model is wrong, the posterior settles on the best Gaussian linear
+approximation built from the predictors it is given: for any response law when these are fixed in number
+(Theorem~\ref{thm:th-mis}), and in high dimension when the omitted part leaves Gaussian noise behind
+(Corollary~\ref{cor:th-many}). Proofs will be given in a companion proof supplement; they are not included in this
+draft.
+Table~\ref{tab:sl-map} lists the counterparts in \citet{SongLiang2015}.
+
+Each assumption below is followed by three short paragraphs: what it says, why it is a fair requirement, and what the
+proofs use it for.
 
 \subsection{Setting and notation}\label{sec:theory-setting}
 
-Throughout this section $(x,\yr)$ is a generic observation in the original units: $x\in\R^p$ is a row of $\Xr$,
-written as a column vector, with coordinates $x_j$, and $\yr$ is the matching response. The observations
-$(x_i,\yr_i)$, $i=1,\dots,n$, are independent copies of $(x,\yr)$. Here $p$ is the number of predictors before any
-column is removed, the $\praw$ of Section~\ref{sec:model-data}; under Assumptions~\ref{a:th-subg} and~\ref{a:th-nec} below, no column is
-constant in the sample with probability tending to one, and then $p$ is also the number of retained predictors. It
-may grow with $n$, and so may the law of $(x,\yr)$. A constant is \emph{fixed} if it does not depend on $n$. The true model is
+Throughout this section $(x,\yr)$ is a generic observation in the original units: $x\in\R^p$ is a row of the design,
+written as a column vector, with coordinates $x_j$, and $\yr$ is the matching response. In this section $p$ is the
+number of predictors before any column is removed, the $\praw$ of Section~\ref{sec:model-data}; under
+Assumptions~\ref{a:th-subg} and~\ref{a:th-nec} below, no column is constant in the sample with probability tending to
+one, and then $p$ is also the number of retained predictors. Both $p$ and the law of $(x,\yr)$ may depend on $n$. A
+constant is \emph{fixed} if it does not depend on $n$. When the linear model holds, the truth is
 \begin{equation}\label{eq:th-truth}
-  \yr=\alpha^*+x^\top\bstar+\varepsilon,\qquad \varepsilon\sim\Normal(0,\sigs^2),
+  \yr=\alpha^*+x^\top\bstar+\varepsilon,\qquad \varepsilon\sim\Normal(0,\sigs^2),\qquad
+  \Sz=\supp\bstar,\quad \sz=\abs{\Sz}.
 \end{equation}
-with $\Sz=\supp\bstar$ and $\sz=\abs{\Sz}$. We write $\Px$ for the law of $x$, $\Sig$ for its covariance matrix,
-$\zeta_j=(x_j-\E x_j)/\sd(x_j)$ for the standardised predictors, $\P^*$ for the law of the data and $\E^*$ for its
-expectation. The true joint density of $(x,\yr)$, with respect to $\Px(dx)\,dy$, is
-$f^*(x,y)=\phi(y;\alpha^*+x^\top\bstar,\sigs)$, where $\phi(\cdot\,;\mu,\sigma)$ is the $\Normal(\mu,\sigma^2)$ density.
+We write $\Px$ for the law of $x$, $\zeta_j=(x_j-\E x_j)/\sd(x_j)$ for the standardised predictors, $\P^*$ for the law
+of the data, $\E^*$ for its expectation, and $\phi(\cdot\,;\mu,\sigma^2)$ for the $\Normal(\mu,\sigma^2)$ density.
+The size of an effect is measured on the scale of its predictor and of the noise. The \emph{standardised effect} of
+predictor~$j$ and the smallest true one are
+\begin{equation}\label{eq:th-beff}
+  b_j:=\frac{\abs{\beta^*_j}\,\sd(x_j)}{\sigs},\qquad \bbmin:=\min_{j\in\Sz}b_j .
+\end{equation}
 
-A posterior draw $(S,\theta_S,v)$ on the standardised scale of Section~\ref{sec:model-data} maps to coefficients
-$\beta$ and a variance $\sigma^2=s_y^2v$ in the original units. Let $\Pin{\cdot}$ be the posterior of
-$(S,\beta,\sigma^2)$; for a model, $\Pin{S}$ is the probability $\pis{S}$ of
-Section~\ref{sec:model-prior}. A draw defines the conditional law $\Normal\{\bar y^{\mathrm r}+(x-\bar x^{\mathrm r})^\top\beta,\sigma^2\}$ of the
-response given $x$, where $\bar y^{\mathrm r}$ and $\bar x^{\mathrm r}$ are the sample means used to centre the data. The method has no
-intercept parameter, so this law depends on the data through these plug-ins as well as through the draw. Let $f$ be the
-joint density of $(x,\yr)$ when $x\sim \Px$ and the response given $x$ has this law. We measure distance by the
-Hellinger distance
-\[
-  d_H(f,f^*)=\Big(1-\int\!\!\int\sqrt{f(x,y)\,f^*(x,y)}\;\Px(dx)\,dy\Big)^{1/2},
-\]
-which is the distance of \citet{SongLiang2015} divided by $\sqrt2$.
+\paragraph{The posterior.} A posterior draw $(S,\theta_S,v)$ on the standardised scale of
+Section~\ref{sec:model-data} maps to coefficients $\beta$ and a variance $\sigma^2=s_y^2v$ in the original units. Let
+$\Pin{\cdot}$ be the resulting exact posterior of $(S,\beta,\sigma^2)$ of the method as coded. Its model marginal
+$\Pin{S}$ is the posterior probability $\pis{S}$ of Section~\ref{sec:model-prior}, and, with any rule for ties in
+the highest posterior model,
+\begin{equation}\label{eq:th-summaries}
+  \PIP_j=\Pi(j\in S\mid\Dn),\qquad \HPM=\argmax_{S}\Pin{S},\qquad \MPM=\{j:\PIP_j>1/2\}.
+\end{equation}
+A draw defines a joint law of $(x,\yr)$: $x\sim\Px$, and, given $x$, the response is
+$\Normal\{\bar y^{\mathrm r}+(x-\bar x^{\mathrm r})^\top\beta,\sigma^2\}$, where $\bar y^{\mathrm r}$ and
+$\bar x^{\mathrm r}$ are the sample means used to centre the data. With respect to $\Px(dx)\,dy$, its density and the
+true one are
+\begin{equation}\label{eq:th-dens}
+  f(x,y)=\phi\big(y;\bar y^{\mathrm r}+(x-\bar x^{\mathrm r})^\top\beta,\sigma^2\big),\qquad
+  f^*(x,y)=\phi\big(y;\alpha^*+x^\top\bstar,\sigs^2\big).
+\end{equation}
+The method has no intercept parameter, so $f$ depends on the data through these plug-ins as well as through the draw.
+We measure distance by the Hellinger distance
+\begin{equation}\label{eq:th-hell}
+  d_H(f,g)=\Big(1-\int\!\!\int\sqrt{f(x,y)\,g(x,y)}\;\Px(dx)\,dy\Big)^{1/2},
+\end{equation}
+which is the distance of \citet{SongLiang2015} divided by $\sqrt2$. The rates are
+\begin{equation}\label{eq:th-rates}
+  r_n:=\rn\qquad\text{and}\qquad \epsilon_n:=\sqrt{M\log n/n}\quad\text{for a level }M\ge1 .
+\end{equation}
 
-\subsection{Consistency of the fitted density}\label{sec:theory-density}
+\paragraph{Sparse sets and thresholds.} A \emph{sparse set} is a set of at most $c\log n$ predictors. Two
+assumptions, \ref{a:th-subg} and~\ref{a:th-nec}, are required on sparse sets in the following form: for every fixed
+$c>0$ there is $n_c$ such that, for $n\ge n_c$, they hold for all sets of at most $c\log n$ predictors, with constants
+that do not depend on $c$. The index $n_c$ is a property of the sequence of laws, not of the constants. Each theorem
+uses this form at one window $c$ only. Accordingly, every ``for $n\ge n_0$'' below is a threshold that may depend on
+the fixed constants \emph{and} on $n_c$ at the one window $c$ that the result uses; when Assumption~\ref{a:th-id}(b)
+holds only from some index on, it may also depend on that index $n_\beta$ (Remark~\ref{rem:th-thresholds}). No
+threshold depends on the constants alone, since a sequence of laws may violate the sparse-set conditions for all
+$n<N$, with $N$ arbitrary.
+
+\paragraph{Exceptional data sets.} The proofs work on data sets with at least two non-constant columns and a
+non-constant response. (The method also runs with a single retained column, Section~\ref{sec:model-data}; that case is
+outside the results below.) Every probability statement counts the other data sets as failures.
+
+\subsection{Assumptions on the model and the design}\label{sec:theory-assumptions}
 
 \begin{assumption}[Gaussian linear model]\label{a:th-gl}
-The pairs $(x_i,\yr_i)$ are independent copies of $(x,\yr)$, and $\yr$ follows~\eqref{eq:th-truth} with
-$\varepsilon$ independent of $x$ and $\sigs^2>0$. The quantities $\alpha^*$, $\bstar$, $\sigs$ and $\Px$ may depend
-on $n$.
+The pairs $(x_i,\yr_i)$, $i=1,\dots,n$, are independent copies of $(x,\yr)$, and $\yr$ follows~\eqref{eq:th-truth}
+with $\varepsilon$ independent of $x$ and $\sigs^2>0$. The quantities $\alpha^*$, $\bstar$, $\sigs$ and $\Px$ may
+depend on $n$.
 \end{assumption}
 
-Assumption~\ref{a:th-gl} is the Gaussian linear model with an intercept and a random design. Under it the working
-model of Section~\ref{sec:model-data} is correctly specified, apart from the centring and scaling by sample moments.
-It is the standard model for a continuous response; it fails for counts and for errors whose variance changes
-with~$x$. Section~\ref{sec:theory-mis} relaxes it.
+\emph{In words.} The response is a linear function of the predictors plus independent normal noise, and the design is
+random: the rows are drawn from a law that is otherwise unrestricted here.
+
+\emph{Why it is fair.} It is the model of \citet{SongLiang2015}, with an intercept added: Gaussian errors and a
+random design. It is also the model the method is built on, so under it the
+working model of Section~\ref{sec:model-data} is correctly specified, apart from the centring and scaling by sample
+moments. A random design is the natural frame when the predictors are observed rather than set.
+Section~\ref{sec:theory-mis} weakens this assumption: Theorem~\ref{thm:th-mis} does not use it, and
+Corollary~\ref{cor:th-many} keeps a version of it for the candidates only.
+
+\emph{What it is used for.} It makes the working likelihood of Section~\ref{sec:model-data} correct, up to the
+centring and scaling, so that residual sums of squares have exact $\chi^2$ laws given the design. Independence of the noise from the
+design lets the proofs condition on the design and treat it as fixed.
 
 \begin{assumption}[Sparsity]\label{a:th-sparse}
 $\sz\le s$ for a fixed integer $s\ge0$.
 \end{assumption}
 
-Assumption~\ref{a:th-sparse} says that a few predictors matter however large $p$ becomes, as in
-\citet{NarisettyHe2014}. It makes the number of competing models of the relevant size polynomial in $p$.
+\emph{In words.} Only a few predictors matter, however many there are. The true size $\sz$ may vary with $n$ inside
+$\{0,\dots,s\}$; constants are then maxima over this range. The selection results add $\sz\ge1$ in their own
+statements.
+
+\emph{Why it is fair.} Strict sparsity of this kind is condition~(4) of \citet{SongLiang2015}, used by their
+Theorems~2 and~3, and \citet{NarisettyHe2014} likewise fix the size of the true model however large $p$ becomes. The
+method itself never uses $s$; growing true models are not covered.
+
+\emph{What it is used for.} It makes the number of models of the true size polynomial in $p$, so that the prior mass
+of the true model is at least a fixed power of $1/n$, which the rates can absorb.
 
 \begin{assumption}[Dimension]\label{a:th-dim}
 $2\le p\le n^A$ for a fixed $A\ge1$.
 \end{assumption}
 
-Assumption~\ref{a:th-dim} lets $p$ grow like any fixed power of $n$. The polynomial regime is a deliberate choice:
-growth such as $p\le n^5$ already covers any realistic study, since $n=500$ then allows $p$ up to about $3\times10^{13}$.
-\citet{JohnsonRossell2012} prove selection
-consistency for $p\le n$; \citet{SongLiang2015} and \citet{ShinBhattacharyaJohnson2018} allow $\log p$ of order
-$n^\alpha$ with $\alpha<1$; in \citet{SongLiang2015} this comes with slower rates. Under Assumption~\ref{a:th-dim}, $\log p=O(\log n)$, so a
-single rate of order $\rn$ covers both the multiplicity cost of the prior and the Occam factor.
+\emph{In words.} The number of predictors may grow like any fixed power of $n$: the high-dimensional regime.
 
-In the next two assumptions, a \emph{sparse set} is a set of at most $c\log n$ predictors. Both are required, for
-every fixed $c>0$, for all sufficiently large $n$, with constants $L$ and $c_\psi$ that do not depend on $c$.
+\emph{Why it is fair.} The polynomial regime is a deliberate choice: growth such as $p\le n^5$ already covers any
+realistic study, since $n=500$ then allows $p$ up to about $3\times10^{13}$. \citet{JohnsonRossell2012} prove
+selection consistency for $p\le n$; \citet{SongLiang2015} and \citet{ShinBhattacharyaJohnson2018} allow $\log p$ of
+order $n^\alpha$ with $\alpha<1$; in \citet{SongLiang2015} this comes with slower rates, and their result on the highest posterior model
+(Corollary~S1 of their supplement) is stated for $p<n^{\kappa\log n}$, $\kappa<1/4$. The lower bound $p\ge2$ only
+excludes the one-predictor problem, which the method solves by enumeration (Section~\ref{sec:model-data}).
+
+\emph{What it is used for.} Under it $\log p=O(\log n)$, so a single rate of order $r_n$ covers both the multiplicity
+cost of the prior and the Occam factor of the marginal likelihood, and every window the proofs need has logarithmic
+size.
 
 \begin{assumption}[Sub-Gaussian predictors]\label{a:th-subg}
-Every predictor has positive variance, and for a fixed $L\ge1$,
-$\E\exp(t\,w^\top\zeta)\le\exp\{L^2t^2\Var(w^\top\zeta)/2\}$ for every $t\in\R$ and every $w\in\R^p$ supported on a
-sparse set.
+Every predictor has positive finite variance. There is a fixed $L\ge1$ such that, for every fixed $c>0$, there is
+$n_c$ with
+\[
+  \E\exp(t\,w^\top\zeta)\le\exp\{L^2t^2\Var(w^\top\zeta)/2\}
+\]
+for all $n\ge n_c$, every $t\in\R$ and every $w\in\R^p$ supported on a set of at most $c\log n$ predictors.
 \end{assumption}
 
-Assumption~\ref{a:th-subg} asks that every combination of a few predictors have tails no heavier than a Gaussian with
-the same variance, up to the factor $L$. It is scaled by the variance of each combination, as in
-\citet{RudelsonZhou2013}, and plays the role of Condition~1 of \citet{SongLiang2015}. It holds for Gaussian rows
-($L=1$), and for rows $x=m+\Lambda\xi$ in which $\xi$ has independent standardised coordinates uniformly bounded by a
-fixed constant. It makes the sample correlations of all sparse sets close to the population ones at once, so that
-population conditions carry over to the data.
+\emph{In words.} Every combination of a few standardised predictors has tails no heavier than a Gaussian with the
+same variance, up to the factor $L$. It holds for Gaussian rows ($L=1$), and for rows $x=m+\Lambda\xi$ in which $\xi$
+has independent standardised coordinates bounded by a fixed constant.
+
+\emph{Why it is fair.} It plays the role of Condition~1 of \citet{SongLiang2015}, which asks for exponential moments
+of combinations of a few predictors on an absolute scale. We scale the bound by the variance of each combination
+instead, as in \citet{RudelsonZhou2013}, which makes it free of the units: Gaussian rows satisfy it with $L=1$
+whatever their correlations. Heavy-tailed predictors are excluded.
+
+\emph{What it is used for.} It makes the sample correlations of all sparse sets close to the population ones at once,
+so that the population conditions~\ref{a:th-nec} and~\ref{a:th-id}(a) carry over to the data. With
+Assumption~\ref{a:th-nec}, it also ensures that no column is constant in the sample, with probability tending to
+one.
 
 \begin{assumption}[No near-exact collinearity]\label{a:th-nec}
-$n\,\lmin\{\Corr(x_T)\}\ge c_\psi$ for every sparse set $T$, for a fixed $c_\psi>0$.
+There is a fixed $c_\psi>0$ such that, for every fixed $c>0$, there is $n_c$ with
+\[
+  n\,\lmin\{\Corr(x_T)\}\ge c_\psi
+\]
+for all $n\ge n_c$ and every nonempty set $T$ of at most $c\log n$ predictors.
 \end{assumption}
 
-Assumption~\ref{a:th-nec} lets the smallest sparse eigenvalue tend to zero, but no faster than $1/n$; it excludes only
-predictors that are nearly exact linear combinations of a few others, such as duplicated columns. The scale $1/n$ is
-that of the unit ridge in the slab~\eqref{eq:slab}. The Gram matrix of a model $S$ is of order $n\Corr(x_S)$, and while
-its eigenvalues stay above a fixed level the Occam factor $\{\det(G_S+I)/\det H_S\}^{1/2}$ of~\eqref{eq:marglik} is
-$(n+1)^{-\abs S/2}$ up to a fixed factor per predictor, so that every predictor pays a penalty of order $\tfrac12\log
-n$. Fixed floors on sparse eigenvalues are a special case; \citet{BickelRitovTsybakov2009} and \citet{NarisettyHe2014}
-use sample floors that may vanish slowly, of order $1/\log n$ and $p^{-\kappa}$. No upper
-bound on the eigenvalues is needed, so strong common factors are allowed.
+\emph{In words.} No predictor is an almost exact linear combination of a few others: on every small group, each
+predictor keeps a residual variance, given the others, of at least order $1/n$ of its own. Correlations may approach
+$1$, but no faster than $1-c_\psi/n$. Duplicated columns are excluded.
+
+\emph{Why it is fair.} It lets the smallest sparse eigenvalue tend to zero, as other conditions of this type do:
+\citet{BickelRitovTsybakov2009} and \citet{NarisettyHe2014} use sample floors that may vanish slowly, of order
+$1/\log n$ and $p^{-\kappa}$, and fixed floors are a special case. The scale $1/n$ is the natural one for this prior:
+it is the scale of the unit ridge in the slab~\eqref{eq:slab}. No upper bound on the eigenvalues is needed, so strong common factors are allowed.
+
+\emph{What it is used for.} By Assumption~\ref{a:th-subg}, the Gram matrix $G_S$ of a small model is close to
+$n\Corr(x_S)$, and this assumption keeps its eigenvalues above a fixed level. Then the Occam factor
+$\{\det(G_S+I)/\det H_S\}^{1/2}$ of~\eqref{eq:marglik} is $(n+1)^{-\abs S/2}$ up to a fixed factor per predictor:
+every predictor a model adds pays a penalty of order $\tfrac12\log n$. This is what keeps the posterior off models
+larger than needed.
 
 \begin{assumption}[Bounded effects]\label{a:th-bs}
-$\abs{\beta^*_j}\,\sd(x_j)\le\bar b\,\sigs$ for every $j$, for a fixed $\bar b>0$.
+There is a fixed $\bar b>0$ with $b_j\le\bar b$ for every $j$, where $b_j$ is the standardised effect~\eqref{eq:th-beff}.
 \end{assumption}
 
-Assumption~\ref{a:th-bs} bounds each standardised effect by a fixed multiple of the noise standard deviation. With
-Assumption~\ref{a:th-sparse} it bounds the signal-to-noise ratio $\Var(x^\top\bstar)/\sigs^2$ by $s^2\bar b^2$, so
-the true noise variance on the standardised scale, $\sigs^2/\Var(\yr)$, stays above $1/(1+s^2\bar b^2)$. It thus excludes
-the noiseless limit, in which that variance tends to zero. \citet{YangWainwrightJordan2016} need a bound of a related
-type for the $g$-prior. It places no lower bound on any effect.
+\emph{In words.} No standardised effect is more than a fixed multiple of the noise level. This bounds the signal
+\emph{relative} to the noise, so $\sigs$ itself may tend to zero; it excludes the noiseless limit. It places no lower
+bound on any effect.
 
-Let $\epsilon_n=\sqrt{M\log n/n}$ for a level $M\ge1$.
+\emph{Why it is fair.} With Assumption~\ref{a:th-sparse} it bounds the signal-to-noise ratio
+$\Var(x^\top\bstar)/\sigs^2$ by $s^2\bar b^2$, a mild requirement in any problem with genuine noise.
+\citet{YangWainwrightJordan2016} note that some upper bound on the signal, in terms of $g$, is needed for selection
+consistency under the $g$-prior; their bound may grow with $n$, ours is fixed.
+
+\emph{What it is used for.} It keeps the true noise variance on the standardised scale, $\sigs^2/\Var(\yr)$, above
+$1/(1+s^2\bar b^2)$, and so bounds the true coefficients on that scale. Both bounds enter through the prior: the prior
+of $v$ is fixed on this scale (Section~\ref{sec:model-prior}), and the prior mass near the truth depends on the size of
+the true coefficients.
+
+\subsection{Consistency of the fitted density}\label{sec:theory-density}
 
 \begin{theorem}[Consistency of the fitted density]\label{thm:th-dist}
 Assume \ref{a:th-gl}--\ref{a:th-bs}. There are fixed constants $c_H>0$ and $M_0$, depending only on
-$s,A,L,c_\psi,\bar b$ and the hyperparameters $a_0,b_0$, such that for every $M\ge M_0$ and all $n$ larger than a
-threshold that may depend on $M$,
+$s,A,L,c_\psi,\bar b$ (with $a_0=b_0=0.01$ fixed), such that, for every fixed $M\ge M_0$ and all $n\ge n_0(M)$,
 \[
-  \P^*\big[\,\Pi\{d_H(f,f^*)>\epsilon_n\mid\Dn\}>n^{-c_HM}\,\big]\le n^{-c_HM}.
+  \P^*\big[\,\Pi\{d_H(f,f^*)>\epsilon_n\mid\Dn\}>n^{-c_HM}\,\big]\le n^{-c_HM},\qquad
+  \epsilon_n=\sqrt{M\log n/n}.
 \]
 \end{theorem}
 
+\emph{In words.} Except on data sets of probability at most $n^{-c_HM}$, the posterior gives at most that much
+probability to joint laws of $(x,\yr)$ farther than $\sqrt{M\log n/n}$ from the truth. No beta-min condition and
+no fixed eigenvalue floor is needed. Heuristically, effects too small to be selected change the fitted law by an
+amount that the rate $\epsilon_n$ absorbs. The quantifiers are in this order: the level $M$ is fixed first, and the threshold $n_0(M)$ may depend
+on it.
+
 Theorem~\ref{thm:th-dist} has the form of Theorems~1 and~2 of \citet{SongLiang2015}: their bound
-$\exp(-c_1n\epsilon_n^2)$ equals $n^{-c_1M}$ at our rate. As there, no lower bound on the effects is needed, because
-effects too small to be selected move the fitted density by less than $\epsilon_n$. The difference lies in the prior.
-They require conditions (9)--(14) on the prior inclusion probability, the size cap and the prior
-covariance, which must be met by a choice of tuning sequences; Theorem~\ref{thm:th-dist} holds for the fixed prior of
-Section~\ref{sec:model-prior}. Our cap $K=\min(p,\lfloor n/2\rfloor)$ is far larger than their condition (10) allows,
-but, as they remark (p.~951), a cap can be removed when the prior mass of large models decays fast enough; under the
-beta-binomial prior the mass of size $k$ decays like $2^{-k}$. Contraction under such complexity priors is established
-by \citet{CastilloVanDerVaart2012} for the sequence model and by \citet{CastilloSchmidtHieberVanDerVaart2015} for
-regression with a fixed design; Theorem~\ref{thm:th-dist} concerns a random design and the joint law of $(x,\yr)$.
+$\exp(-c_1n\epsilon_n^2)$ equals $n^{-c_1M}$ at our rate, and, as there, no lower bound on the effects is needed. The
+difference lies in the prior. They require conditions (9)--(14) on the prior inclusion probability, the size cap and
+the prior covariance, which must be met by a choice of tuning sequences; Theorem~\ref{thm:th-dist} holds for the fixed
+prior of Section~\ref{sec:model-prior}. Our cap $K=\min(p,\lfloor n/2\rfloor)$ is far larger than their
+condition~(10) allows, but, as they remark (p.~951), a cap can be removed when the prior mass of large models decays
+fast enough; under the beta-binomial prior the mass of size $k$ decays like $2^{-k}$. Contraction under such complexity
+priors is established by \citet{CastilloVanDerVaart2012} for the sequence model and by
+\citet{CastilloSchmidtHieberVanDerVaart2015} for regression with a fixed design; Theorem~\ref{thm:th-dist} concerns a
+random design and the joint law of $(x,\yr)$.
 
 \subsection{Selection of the true model}\label{sec:theory-selection}
 
 Density consistency does not imply selection: a true predictor can be replaced by a combination of other predictors
-with almost the same fit. Selection needs a signal condition. When the effects are of fixed size, a fixed floor on
-sparse eigenvalues is enough.
-
-\begin{theorem}[Selection with fixed effects]\label{thm:th-select-fixed}
-Assume \ref{a:th-gl}--\ref{a:th-subg} and~\ref{a:th-bs}, with $\sz\ge1$ not depending on $n$. Suppose that, for
-fixed $\underline b>0$ and $\varphi\in(0,1]$, the smallest standardised effect
-$\bbmin=\min_{j\in\Sz}\abs{\beta^*_j}\sd(x_j)/\sigs$ satisfies $\bbmin\ge\underline b$, and $\lmin\{\Corr(x_T)\}\ge\varphi^2$ for every set $T$ of at most
-$5(A+1)(\sz+1)\log n$ predictors. Then
+with almost the same fit. Selection needs a condition that keeps the true predictors apart from the others and a
+condition on the size of the true effects, and Assumption~\ref{a:th-nec} is not enough for the first. Take two
+predictors with correlation $1-c/n$; they satisfy Assumption~\ref{a:th-nec}. When the true effect is on one of them
+and is of the order $\sqrt{\log(p\sqrt n)/n}$ of the signal condition below, the Kullback--Leibler divergence over $n$
+observations between ``the effect is on $x_1$'' and ``the effect is on $x_2$'' is $c\,\bbmin^2\to0$. No posterior can
+tell the two apart, so a signal condition with Assumption~\ref{a:th-nec} alone cannot give selection. The next
+assumption therefore adds a fixed floor, but only on a small window around the true model. Let
 \[
-  1-\Pin{\Sz}=\OP\big(\rn\big),\qquad
-  \max_{1\le j\le p}\big\lvert\PIP_j-\ind{j\in\Sz}\big\rvert=\OP\big(\rn\big),
-\]
-and $\P^*(\HPM=\MPM=\Sz)\to1$.
-\end{theorem}
-
-Theorem~\ref{thm:th-select-fixed} is the counterpart of Theorem~3 of \citet{SongLiang2015}, on the inclusion of
-identifiable true predictors, and of Theorem~S of their supplement, on the highest posterior model. It controls the
-posterior mass of $\Sz$ itself, and through it every inclusion probability and both point estimates, the highest
-posterior model and the median probability model of \citet{BarbieriBerger2004}. The fixed floor on sparse sets takes
-the place of their eigenvalue condition~(22), which they describe as restrictive, and of its random-design
-form~(26).
-
-Fixed effects leave a margin that grows like $n$. To let effects approach the detection threshold we compare two
-quantities. The \emph{residual signal} of a model $S$,
-\begin{equation}\label{eq:th-resid}
-  \Rres(S)=n\,\E\big\{x^\top\bstar-\mathcal L(x^\top\bstar\mid x_S)\big\}^2 ,
-\end{equation}
-where $\mathcal L(\cdot\mid x_S)$ is the best linear predictor from an intercept and $x_S$, is $n$ times the error of
-the best linear prediction of the true mean from the predictors in $S$; it is zero when
-$S\supseteq\Sz$. The \emph{price} that the prior and the marginal likelihood charge the true model for a set
-$J\subseteq\Sz$ of $d$ predictors that a smaller model leaves out is
-\begin{equation}\label{eq:th-price}
-  \mathrm{pen}_n(d)=\log\frac{\pi(\Sz\setminus J)}{\pi(\Sz)}+\frac d2\log(n+1)
-  =\log\frac{\binom{2p-1}{\sz}}{\binom{2p-1}{\sz-d}}+\frac d2\log(n+1).
-\end{equation}
-It is defined once $n\ge2s$, since then $\sz\le K$ and $\pi(\Sz)>0$. The first term is the prior odds; for $d=1$ it is
-$\log\{(2p-\sz)/\sz\}$, the prior penalty of Section~\ref{sec:model-prior} at model size $\sz-1$. The second term is
-the Occam factor of the $g$-prior with $g=n$; it differs by less than $d/(2n)$ from the exact value $\tfrac d2\log n$
-for columns orthogonal to the others. Since $\mathrm{pen}_n(d)\le d\log(2p\sqrt{n+1})$, the price grows like
-$d\log(p\sqrt n)$.
-
-Let $\sz\ge1$. A model $S\not\supseteq\Sz$ is a rival of $\Sz$. To describe how rivals can substitute null
-predictors for true ones, fix a deterministic \emph{accounting set} $Q_n\supseteq\Sz$ with $\log\abs{Q_n}=o(\log n)$.
-A rival splits into its \emph{base} $B=S\cap Q_n$, which misses $d=\abs{\Sz\setminus B}\ge1$ true predictors, and a set
-$U=S\setminus Q_n$ of $u=\abs U$ null predictors outside $Q_n$. The outside nulls can absorb part of the residual signal
-of the base; we measure how much by the \emph{leakage}
-\begin{equation}\label{eq:th-leak}
-  \leak(B,U)=1-\frac{\Rres(B\cup U)}{\Rres(B)}\in[0,1],
-\end{equation}
-the share of the signal left unexplained by $B$ that $U$ explains. It is a population quantity, determined by $\Sig$
-and $\bstar$, not by $\Sig$ alone, and it is zero when $U$ is uncorrelated with the predictors in $\Sz\cup B$. Let
-\[
-  h(\lambda)=\min\Big[1,\big\{2\big(1-\sqrt{1-\lambda}\big)\big\}^{1/2}\Big],\qquad \bar u_d=\lceil(2A+1)d\rceil+1 .
+  j_0:=\lceil(2A+1)\sz\rceil+1 .
 \]
 
-\begin{assumption}[Selection margin]\label{a:th-margin}
-There are a fixed $\eta>0$ and an accounting set $Q_n$ such that, for all $n$ larger than some $n_0$ and every
-$B\subseteq Q_n$ with $B\not\supseteq\Sz$, $\abs B\le K$ and $\abs{B\setminus\Sz}\le\bar u_d$, where $d=\abs{\Sz\setminus B}$,
-\begin{align}
-  \Rres(B)\ &\ge\ 2(1+\eta)\,\sigs^2\,\mathrm{pen}_n(d), \label{eq:th-margin-del}\\
-  \Big\{\frac{\Rres(B\cup U)}{\sigs^2}\Big\}^{1/2}
-  \ &\ge\ \big\{2(1+\eta)\,\mathrm{pen}_n(d)\big\}^{1/2}
-      +h\{\leak(B,U)\}\Big\{2\log\binom{p-\sz}{u}\Big\}^{1/2} \label{eq:th-margin-sub}
-\end{align}
-for every set $U$ of $u\ge1$ null predictors outside $Q_n$ with $\abs{B\setminus\Sz}+u\le\bar u_d$ and
-$\abs{B\cup U}\le K$.
-\end{assumption}
+{\renewcommand{\theassumption}{A\arabic{assumption}$'$}
+\begin{assumption}[Identifiability and signal]\label{a:th-id}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Small-set floor, anchored at the true model.} For a fixed $\varphi\in(0,1]$,
+    $\lmin\{\Corr(x_{\Sz\cup J})\}\ge\varphi^2$ for every set $J$ of at most $j_0$ predictors outside $\Sz$.
+  \item \emph{Beta-min.} For a fixed constant $C_\beta$,
+    \[
+      \varphi\,\bbmin\ \ge\ C_\beta\sqrt{\log(p\sqrt n)/n}.
+    \]
+    The condition may hold only from some index on; $n_\beta$ is the least integer such that~(b) holds at every
+    $n\ge n_\beta$ ($n_\beta=1$ if it holds at every $n$).
+\end{enumerate}
+\end{assumption}}
 
-Assumption~\ref{a:th-margin} is a condition on the sequence of laws of $(x,\yr)$; $n_0$ is a property of that
-sequence and enters no constant. By~\eqref{eq:th-margin-del}, $\Rres(B)>0$, so the leakage is well defined. Taking
-$B=\Sz\setminus J$ in~\eqref{eq:th-margin-del} gives the deletion margin: the signal lost by leaving out a set $J$ of
-true predictors must exceed $2\sigs^2$ times its price. Heuristically, the log posterior odds of $\Sz$ against $\Sz\setminus J$ are about
-$\hat R/(2\sigs^2)-\mathrm{pen}_n(\abs J)$, where $\hat R$ is the sample counterpart of $\Rres(\Sz\setminus J)$, so the
-break-even point is $\Rres=2\sigs^2\mathrm{pen}_n$; the constant~$2$ is the $\tfrac12$ of the Gaussian log-likelihood,
-and $\mathrm{pen}_n$ has the form of the extended BIC penalty \citep{ChenChen2008}. Predictors inside $Q_n$ may enter
-a base as proxies, and~\eqref{eq:th-margin-del} charges such a base the full deletion price. Nulls outside $Q_n$ are
-charged through~\eqref{eq:th-margin-sub}, the substitution margin. The heuristic behind
-Conjecture~\ref{conj:th-select} is that they pay their own prior and Occam price, which offsets the noise they fit by
-chance, but that this price does not offset the cross term between this noise and the signal the
-rival leaves unexplained, which the last term bounds by the most the best of $\binom{p-\sz}{u}$ null sets can gain. The
-factor $h$ is the distance between the unit directions of the residual of the true mean with and without $U$, whose
-cosine is $(1-\lambda)^{1/2}$, capped at the bound $1$ that assumes nothing about the nulls; $\lambda^{1/2}\le
-h(\lambda)\le(2\lambda)^{1/2}$ for $\lambda\le3/4$. Any accounting set may be used. The simplest is $Q_n=\Sz$, where
-every null is priced by its own leakage; enlarging $Q_n$ moves close proxies of true predictors into the bases. The
-assumption stops at $\bar u_d$ nulls because we expect larger rivals to need no condition: their prior price should
-offset the noise they fit by chance, and their Occam factor should outweigh the price of the deletion.
+\emph{In words.} (a) The true predictors, together with any small group of about $(2A+1)$ times as many other
+predictors, are not nearly collinear: none of them is strongly explained by the rest. (The condition is used with
+$\sz\ge1$, so $\Sz\cup J$ is nonempty; sets are subsets of $\{1,\dots,p\}$, so their size is at most
+$\min\{p,\sz+j_0\}$.) (b) Every true standardised effect exceeds $\sqrt{\log(p\sqrt n)/n}$ by a large enough fixed
+factor. The assumption only names $C_\beta$; how large it must be is stated in the theorem.
 
-\begin{remark}[Other signal conditions]\label{rem:th-margin}
-Condition~3 of \citet{SongLiang2015} asks that no combination of other predictors reproduce a true one;
-Assumption~\ref{a:th-margin} bounds how well it may. \citet{NarisettyHe2014} (Condition~4.4) ask the residual signal of
-every model with fewer than a fixed multiple of $\sz$ predictors that misses a true predictor to exceed a multiple of $\sigs^2\sz\log(\sqrt n\vee p)$, and
-\citet{LuoChen2013} ask its ratio to $\sz\log p$ to diverge; Assumption~\ref{a:th-margin} charges each left-out predictor
-its own price, with constant~$2$. The $\log p$ part of the price cannot be avoided, since below a threshold of that
-order no method recovers the support \citep{WainwrightIT2009,FletcherRanganGoyal2009}; the $\tfrac12\log n$ part is the
-cost of the unit-information prior, and no such bound forces it. A beta-min condition is sufficient: if
-$\lmin\{\Corr(x_T)\}\ge\varphi^2$ for every set $T$ of at most $\sz+\bar u_{\sz}$ predictors, which covers every
-rival constrained by Assumption~\ref{a:th-margin}, then, with $\bbmin$ as in Theorem~\ref{thm:th-select-fixed}, the
-assumption holds with $Q_n=\Sz$ whenever
-\[
-  \bbmin\ \ge\ \frac{(1+\eta)(1+\sqrt{\bar u_{\sz}})}{\varphi}
-  \Big\{\frac{2\log\big(2p\sqrt{n+1}\big)}{n}\Big\}^{1/2}.
-\]
-For uncorrelated predictors the leakage is zero and $\varphi=1$, and it suffices that
-$\beta_j^{*2}\Var(x_j)\ge2(1+\eta)\sigs^2\log(2p\sqrt{n+1})/n$ for every $j\in\Sz$.
+\emph{Why it is fair.} Part~(a) is a condition of the same kind as the identifiability Condition~3 of
+\citet{SongLiang2015}, which asks that no combination of other predictors reproduce a true one; for standard normal
+predictors they note that all predictors are identifiable when the smallest eigenvalue of $\Var(x)$ dominates
+$\epsilon_n^2$, a floor that may vanish. \citet{JohnsonRossell2012} assume a fixed floor on all eigenvalues of the Gram
+matrix divided by $n$. Ours is fixed, but only on sets of size of order $\sz$ that contain the true model
+(Remark~\ref{rem:th-floor}). Part~(b) is a sufficient threshold
+for this posterior, not a limit for all methods. Its $\sqrt{\log p/n}$ part is the order below which no method can
+recover the support uniformly over the unknown support locations, for Gaussian designs, when $p$ grows polynomially
+\citep{WainwrightIT2009}; the extra $\tfrac12\log n$ inside the root is the price of the
+unit-information ($g=n$) prior. Together, $\log(p\sqrt n)=\log p+\tfrac12\log n$ per predictor is the form of the
+penalty of the extended BIC \citep{ChenChen2008}, and a threshold of the same order, $\log(\sqrt n\vee p)$, appears
+in the signal condition~4.4 of \citet{NarisettyHe2014}. For fixed $p$ other methods can do better.
+
+\emph{What it is used for.} Part~(b) makes the signal lost by deleting a true predictor exceed the prior and Occam
+price that the deletion saves. Part~(a) makes that lost signal visible: it bounds the signal from below, controls the
+ridge correction and fixes the rank of deletions, on the \emph{strong window} $\Sz\cup J$ with $\abs J\le j_0$. Larger
+rivals are handled on a wider \emph{weak window} by Assumption~\ref{a:th-nec}, which, with
+Assumption~\ref{a:th-subg}, gives exact $\chi^2$ laws and the Occam factor for supersets of the true model and absorbs
+rivals with more than $j_0$ null predictors. The two windows play different roles and are not merged.
+
+\begin{remark}[A checkable form of the floor]\label{rem:th-floor}
+Assumption~\ref{a:th-id}(a) holds if $\lmin\{\Corr(x_T)\}\ge\varphi^2$ for every set $T$ of at most $(2A+2)s+2$
+predictors, since $\sz+j_0\le(2A+2)s+2$. The anchored form is strictly weaker: it says nothing about how the null
+predictors relate to one another beyond the window around $\Sz$. It still gives the floor on every set of at most
+$j_0$ predictors, so it excludes duplicated columns.
 \end{remark}
 
-\begin{conjecture}[Selection consistency]\label{conj:th-select}
-Assume \ref{a:th-gl}--\ref{a:th-margin}, with $\sz\ge1$. Then $\Pin{\Sz}\to1$ in probability,
-\[
-  \max_{1\le j\le p}\big\lvert\PIP_j-\ind{j\in\Sz}\big\rvert\ \le\ 1-\Pin{\Sz}\ \to\ 0\quad\text{in probability},
-\]
-and $\P^*(\HPM=\MPM=\Sz)\to1$.
-\end{conjecture}
+\begin{theorem}[Selection consistency]\label{thm:th-select}
+Assume \ref{a:th-gl}--\ref{a:th-bs} with $1\le\sz\le s$, and Assumption~\ref{a:th-id}(a). There is a constant
+$C_{\rm sel}(s,A)$, given in the proof supplement and not sharp, such that the following holds for every fixed
+$C_\beta>C_{\rm sel}(s,A)$.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Inclusion of strong predictors, with no lower bound on the other effects.} Let
+    \[
+      J_n:=\Big\{j\in\Sz:\ \varphi\,b_j\ge C_\beta\sqrt{\log(p\sqrt n)/n}\Big\},
+    \]
+    a deterministic set. Then $\Pi(S\supseteq J_n\mid\Dn)=1-\OP(r_n)$. Hence $\max_{j\in J_n}(1-\PIP_j)=\OP(r_n)$
+    (vacuous if $J_n=\emptyset$).
+  \item \emph{Exact selection.} If also Assumption~\ref{a:th-id}(b) holds with this $C_\beta$ (from its index
+    $n_\beta$ on), so that $J_n=\Sz$ for $n\ge n_\beta$, then
+    \[
+      1-\Pin{\Sz}=\OP(r_n),\qquad
+      \max_{1\le j\le p}\big\lvert\PIP_j-\ind{j\in\Sz}\big\rvert\le1-\Pin{\Sz},
+    \]
+    and $\P^*(\HPM=\MPM=\Sz)\to1$.
+\end{enumerate}
+\end{theorem}
 
-When $\sz=0$ the true model is empty; neither Theorem~\ref{thm:th-select-fixed} nor
-Conjecture~\ref{conj:th-select} makes a claim for it. Conjecture~\ref{conj:th-select} asks for the conclusions of Theorem~\ref{thm:th-select-fixed}, without a rate, with
-Assumption~\ref{a:th-margin} in place of fixed effects and Assumption~\ref{a:th-nec} in place of a fixed eigenvalue
-floor. Selection consistency under other priors or designs is studied by \citet{ShangClayton2011},
-\citet{NarisettyHe2014}, \citet{CastilloSchmidtHieberVanDerVaart2015} and \citet{Rossell2022}.
+\emph{In words.} (a) Every true predictor whose standardised effect clears the threshold by the factor
+$C_\beta/\varphi$ is included with posterior probability close to one, however small the other effects are
+(Assumption~\ref{a:th-bs} still applies). (b) If every true effect clears it, the posterior concentrates on the exact
+true model at the rate $\rn$. Every inclusion probability is then near $1$ for the true predictors and near $0$ for
+the others, and, with probability tending to one, the highest posterior model and the median probability model both
+equal the true model. The set $J_n$ is defined by the \emph{population} effects, so part~(a) is a statement about
+fixed, if unknown, predictors.
+
+\begin{remark}[Thresholds and the meaning of $\OP$]\label{rem:th-thresholds}
+The inequality $C_\beta>C_{\rm sel}$ is strict. Let $C_q:=2\{s(A+2)+4\}/\log2$, let $n_{C_q+1}$ be the threshold of
+Assumptions~\ref{a:th-subg}--\ref{a:th-nec} at the window $c=C_q+1$, and let $n_\beta$ be the index from which
+Assumption~\ref{a:th-id}(b) holds with the given $C_\beta$; like $n_c$, it is a property of the sequence of laws. The statement $\OP(r_n)$ in Theorem~\ref{thm:th-select}
+means: for every $\varepsilon>0$ there are $K_\varepsilon$ and $n'_\varepsilon$, depending only on $\varepsilon$ and
+$(s,A,L,c_\psi,\bar b,\varphi,C_\beta)$, such that
+\begin{align*}
+  &\text{(a)}\quad \P^*\{1-\Pi(S\supseteq J_n\mid\Dn)\le K_\varepsilon r_n\}\ge1-\varepsilon
+   \quad\text{for every } n\ge\max\{n_{C_q+1},\,n'_\varepsilon\},\\
+  &\text{(b)}\quad \P^*\{1-\Pin{\Sz}\le K_\varepsilon r_n\}\ge1-\varepsilon
+   \quad\text{for every } n\ge\max\{n_{C_q+1},\,n_\beta,\,n'_\varepsilon\}.
+\end{align*}
+In~(a), $n_\beta$ does not enter: $J_n$ is defined at each $n$ and may be empty. At an $n<n_\beta$ with a true effect
+below the threshold, (b) claims nothing, and (a) still applies to $J_n\subsetneq\Sz$. The limit
+$\P^*(\HPM=\MPM=\Sz)\to1$ is along $n\ge n_\beta$. In Theorem~\ref{thm:th-dist}, the threshold $n_0(M)$ depends on $M$,
+the fixed constants and the threshold of Assumptions~\ref{a:th-subg}--\ref{a:th-nec} at the window $c=C_qM+1$; it also
+ensures $n\ge3$ and $\sqrt n/\log n\ge M$. The
+empty true model, $\sz=0$, is not covered by Theorem~\ref{thm:th-select}.
+\end{remark}
+
+The rate in~(b) is close to the best possible for this posterior. When $1\le\sz<p$ and $\sz+1\le K$, every data set in
+the proof domain has $1-\Pin{\Sz}\ge1/(1+\sqrt{n+1})$ (shown in the proof supplement), so the rate $r_n$ cannot be improved by more than a factor
+$\sqrt{\log n}$. (For $\sz=p$ or $\sz=K$ there is no superset of $\Sz$ in the model space and this bound does not
+apply.)
+
+Theorem~\ref{thm:th-select} is the counterpart of Theorem~3 of \citet{SongLiang2015}, on the inclusion of identifiable
+true predictors, and of Theorem~S of their supplement, on the highest posterior model. Part~(a) keeps the form of their
+Theorem~3, one predictor at a time with no condition on the others; part~(b) controls the posterior mass of $\Sz$
+itself, and through it every inclusion probability and both point estimates, the highest posterior model and the
+median probability model of \citet{BarbieriBerger2004}. The floor of Assumption~\ref{a:th-id}(a) on sets of size of
+order $\sz$, with Assumption~\ref{a:th-nec} on larger ones, takes the place of their eigenvalue condition~(22), which
+they describe as restrictive, and of its random-design form~(26). Selection consistency under other priors or
+designs is studied by \citet{ShangClayton2011}, \citet{NarisettyHe2014}, \citet{CastilloSchmidtHieberVanDerVaart2015}
+and \citet{Rossell2022}.
+
+\begin{corollary}[Fixed effects]\label{cor:th-fixed}
+Assume \ref{a:th-gl}--\ref{a:th-bs} with $1\le\sz\le s$, and Assumption~\ref{a:th-id}(a). If $\bbmin\ge\underline b$
+for a fixed $\underline b>0$, the conclusions of Theorem~\ref{thm:th-select}(b) hold.
+\end{corollary}
+
+\emph{In words.} If every true standardised effect is at least a fixed size, the true model is recovered exactly. The
+lower bound is on the \emph{standardised} effect: a fixed raw effect on a predictor whose standard deviation tends to
+zero can be undetectable. The corollary follows from Theorem~\ref{thm:th-select}(b) with $C_\beta:=C_{\rm sel}+1$:
+since $\log(p\sqrt n)\le(A+\tfrac12)\log n$, Assumption~\ref{a:th-id}(b) then holds at every $n\ge3$ with
+$C_\beta\sqrt{(A+\tfrac12)\log n/n}\le\varphi\,\underline b$, so here $n_\beta$ is bounded by a threshold that depends
+only on $(\underline b,\varphi,A,s)$.
 
 \subsection{Misspecified models}\label{sec:theory-mis}
 
-Suppose the method is run on the response and a set $\mathcal C\subset\{1,\dots,p\}$ of candidate predictors that may
-miss some true ones. The set $\mathcal C$ is fixed before the data are seen, or chosen on independent data. Let $\Pi(\cdot\mid\Dn^{\mathcal C})$ be the posterior computed from
-$(\yr,\Xr_{\mathcal C})$ as in Section~\ref{sec:model}, with $p$ replaced by $\abs{\mathcal C}$. The best the method can
-do is to find the best linear predictor of $\yr$ from $x_{\mathcal C}$. Let
-\[
+Suppose the method is run on the response and a set $\mathcal C\subseteq\{1,\dots,p\}$ of candidate predictors, and
+that the working model may be wrong: $\mathcal C$ may miss some true predictors, or the response may not be Gaussian
+and linear at all. Let $\Pi(\cdot\mid\Dn^{\mathcal C})$
+be the posterior computed from $(\yr,\Xr_{\mathcal C})$ as in Section~\ref{sec:model}, with $p$ replaced by
+$\abs{\mathcal C}$. The best the method can do is to find the best linear predictor of $\yr$ from $x_{\mathcal C}$. For
+any candidate set $\mathcal C$, the \emph{pseudo-true objects} are
+\begin{equation}\label{eq:th-pseudo}
+\begin{gathered}
   (\alpha_{\mathcal C},\beta^{\mathcal C})=\arg\min_{\alpha,\beta}\E(\yr-\alpha-x_{\mathcal C}^\top\beta)^2,\qquad
-  \sigma_{\mathcal C}^2=\E(\yr-\alpha_{\mathcal C}-x_{\mathcal C}^\top\beta^{\mathcal C})^2,\qquad
-  \Sz^{\mathcal C}=\supp\beta^{\mathcal C},
-\]
-with $\varepsilon_{\mathcal C}=\yr-\alpha_{\mathcal C}-x_{\mathcal C}^\top\beta^{\mathcal C}$ the residual. The
-minimiser is unique when $\Var(x_{\mathcal C})$ is nonsingular, as all the results below assume. For each $n$ the
-pairs $(x_{\mathcal C,i},\yr_i)$ are independent copies of $(x_{\mathcal C},\yr)$. Let
-$f_0(x_{\mathcal C},y)=\phi(y;\alpha_{\mathcal C}+x_{\mathcal C}^\top\beta^{\mathcal C},\sigma_{\mathcal C})$, a density
-with respect to $P_{x_{\mathcal C}}(dx_{\mathcal C})\,dy$, where $P_{x_{\mathcal C}}$ is the law of $x_{\mathcal C}$. The
-fitted density $f$ is defined as in Section~\ref{sec:theory-setting} with $x_{\mathcal C}$ in place of $x$, and both are
-Gaussian linear laws, averaged over the same $P_{x_{\mathcal C}}$, even when the response is discrete. Among such
-laws, $(\alpha_{\mathcal C},\beta^{\mathcal C},\sigma_{\mathcal C})$ is the unique minimiser of the expected Gaussian
-negative log-likelihood $\E\{-\log\phi(\yr;\alpha+x_{\mathcal C}^\top\beta,\sigma)\}$. When the conditional law of the
-response has a density whose Kullback--Leibler divergence from some Gaussian candidate is finite, this makes $f_0$ the
-Kullback--Leibler projection of display~(17) of \citet{SongLiang2015}, and $\beta^{\mathcal C}$ is their~(19). The set
-$\Sz^{\mathcal C}$ may contain null predictors that stand in for missing ones, and may lose true predictors whose effect
-is cancelled. Let $O=\Sz\setminus\mathcal C$ be the true predictors that are left out.
-
-\begin{theorem}[Omitted Gaussian predictors]\label{thm:th-omitted}
-Suppose that $2\le\abs{\mathcal C}\le n^A$ for a fixed $A\ge1$, that the rows $x_{\mathcal C,i}$ are independent and
-identically distributed Gaussian vectors, and that, given them, the responses are independent with
-$\yr_i\sim\Normal(\alpha_{\mathcal C}+x_{\mathcal C,i}^\top\beta^{\mathcal C},\sigma^2_{\mathcal C})$,
-$\sigma^2_{\mathcal C}>0$. Suppose also that $\Var(x_{\mathcal C})$ is nonsingular, that $\Sz^{\mathcal C}$ is nonempty and of fixed size,
-and that for fixed $\varphi>0$ and $\bar\kappa$,
-\begin{enumerate}[label=(\roman*)]
-  \item $\lmin\{\Corr(x_T)\}\ge\varphi^2$ for every $T\subseteq\mathcal C$ with $\abs T\le3(A+1)(\abs{\Sz^{\mathcal C}}+1)\log n$;
-  \item $\Var(x_{\mathcal C}^\top\beta^{\mathcal C})\le\bar\kappa\,\sigma^2_{\mathcal C}$, and
-    $n\min_{j\in\Sz^{\mathcal C}}(\beta^{\mathcal C}_j)^2\Var(x_j)/(\sigma^2_{\mathcal C}\log n)\to\infty$.
-\end{enumerate}
-Then $\E^*\{1-\Pi(\Sz^{\mathcal C}\mid\Dn^{\mathcal C})\}=O(\rn)$, and $\P^*(\HPM\ne\Sz^{\mathcal C})$ and
-$\P^*(\MPM\ne\Sz^{\mathcal C})$ are $O(\rn)$.
-\end{theorem}
-
-The conditional model of Theorem~\ref{thm:th-omitted} holds whenever Assumption~\ref{a:th-gl} holds and
-$(x_{\mathcal C},x_O)$ is jointly Gaussian. Then $\beta^{\mathcal C}=\bstar_{\mathcal C}+\gamma$ with
-$\gamma=\Var(x_{\mathcal C})^{-1}\Cov(x_{\mathcal C},x_O)\bstar_O$: each candidate absorbs the part of the left-out
-signal it can predict, and the rest is added to the noise variance. The statement for $\MPM$ follows from the first
-bound by Markov's inequality, since $\Pi(\Sz^{\mathcal C}\mid\Dn^{\mathcal C})>1/2$ forces $\MPM=\Sz^{\mathcal C}$.
-Theorem~\ref{thm:th-omitted} is the counterpart, for Gaussian predictors, of Corollary~2 of \citet{SongLiang2015}. That
-corollary gives the inclusion of $\Sz^{\mathcal C}$, and their discussion states the converse for true predictors among the candidates; here the posterior
-selects $\Sz^{\mathcal C}$ exactly, so a candidate is kept when it stands in for a left-out predictor and dropped when
-its effect is cancelled. Condition~(ii) asks the projected effects to exceed the detection threshold by a diverging
-factor.
-
-Three assumptions describe what we expect beyond the Gaussian case. The first allows any law of $(x_{\mathcal C},\yr)$
-in fixed dimension.
+  \varepsilon_{\mathcal C}=\yr-\alpha_{\mathcal C}-x_{\mathcal C}^\top\beta^{\mathcal C},\qquad
+  \sigma^2_{\mathcal C}=\E\varepsilon_{\mathcal C}^2,\\
+  \Sz^{\mathcal C}=\supp\beta^{\mathcal C},\qquad
+  f_0(x_{\mathcal C},y)=\phi\big(y;\alpha_{\mathcal C}+x_{\mathcal C}^\top\beta^{\mathcal C},\sigma^2_{\mathcal C}\big),
+\end{gathered}
+\end{equation}
+where $f_0$ is a density with respect to $P_{x_{\mathcal C}}(dx_{\mathcal C})\,dy$ and $P_{x_{\mathcal C}}$ is the law
+of $x_{\mathcal C}$. The minimiser is unique when $\Var(x_{\mathcal C})$ is nonsingular. The fitted density $f$ is
+defined as in~\eqref{eq:th-dens} with $x_{\mathcal C}$ in place of $x$, and $d_H(f,f_0)$ compares two Gaussian
+conditional laws of the response averaged over the same $P_{x_{\mathcal C}}$, whatever the true law of the response.
+The set $\Sz^{\mathcal C}$ may contain null predictors that stand in for missing ones, and may lose true predictors
+whose effect is cancelled.
 
 \begin{assumption}[Fixed candidate dimension]\label{a:th-mom}
-The pairs $(x_{\mathcal C,i},\yr_i)$ are independent copies of $(x_{\mathcal C},\yr)$, whose law does not depend on
-$n$; $\abs{\mathcal C}\ge2$ is fixed; $\E(\yr)^2<\infty$, $\E\norm{x_{\mathcal C}}^2<\infty$, $\Var(x_{\mathcal C})$ is
-nonsingular and $\sigma_{\mathcal C}^2>0$.
+The pairs $(x_{\mathcal C,i},\yr_i)$, $i=1,2,\dots$, form one sequence of independent copies of $(x_{\mathcal C},\yr)$,
+whose joint law is fixed (it does not depend on $n$), and $\mathcal C$ is a fixed set with
+$2\le\abs{\mathcal C}<\infty$.
+\begin{enumerate}[label=(\alph*)]
+  \item $\E\{(\yr)^2\}<\infty$, $\E\norm{x_{\mathcal C}}^2<\infty$, $\Var(x_{\mathcal C})$ is nonsingular and
+    $\sigma^2_{\mathcal C}>0$.
+  \item (Used only for exact support.) $\E(x_j^2\varepsilon^2_{\mathcal C})<\infty$ for every $j\in\mathcal C$.
+\end{enumerate}
+The results concern $n\ge2\abs{\mathcal C}$, where the cap is $K=\abs{\mathcal C}$.
 \end{assumption}
 
-Assumption~\ref{a:th-mom} extends the setting of Theorem~4 of \citet{SongLiang2015}. It keeps their fixed subset
-of predictors and the moment condition of that theorem (their Condition~4), but drops their Gaussian linear model for
-the full set of predictors. It asks nothing of the form of $\E(\yr\mid x_{\mathcal C})$ or of the error law: the response
-may be discrete, heteroscedastic or nonlinear in $x_{\mathcal C}$. Second moments are what the best linear predictor
-needs to exist. The lower bound $\abs{\mathcal C}\ge2$ matches Assumption~\ref{a:th-dim}: the results of this section cover
-dimensions of at least two, and the one-predictor case is enumerated exactly (Section~\ref{sec:model-data}).
+\emph{In words.} A fixed set of candidate predictors is used, with any joint law of the candidates and the response
+that has finite second moments, non-degenerate candidates and a response that is not exactly linear in them. The
+response may be discrete, heteroscedastic or nonlinear in $x_{\mathcal C}$; part~(b) asks the least-squares score
+$x_{\mathcal C}\varepsilon_{\mathcal C}$ to have finite variance.
 
-In high dimension, misspecification of the error law can make Bayesian linear regression overfit
-\citep{GrunwaldVanOmmen2017}, so the other two allow only the misspecification that comes from leaving out predictors, and ask the
-pseudo-true model to be sparse.
+\emph{Why it is fair.} It extends the setting of Theorem~4 of \citet{SongLiang2015}: it keeps their fixed subset of
+predictors and the moment condition of that theorem (their Condition~4), but drops their Gaussian linear model for the
+full set of predictors. Second moments are what the best linear predictor needs to exist. One fixed law is needed, not
+a law that changes with $n$: if $\yr=n^{-1}x_1+\varepsilon$, the projected support is $\{1\}$ for every $n$, yet the
+Kullback--Leibler divergence from the null over $n$ observations is $1/(2n)$, with unit noise variance and $\E x_1^2=1$, so no rule that consistently excludes
+$x_1$ under the null can consistently include it here. Part~(b) is our own condition; it holds, for example, when $\yr$ and
+$x_{\mathcal C}$ have finite fourth moments. The lower bound $\abs{\mathcal C}\ge2$ matches
+Assumption~\ref{a:th-dim}.
 
-\begin{assumption}[Omitted predictors]\label{a:th-mis}
-$\Var(x_{\mathcal C})$ is nonsingular, and the left-out signal satisfies
-$x_O^\top\bstar_O=\alpha_O+x_{\mathcal C}^\top\gamma+\varepsilon_O$, where $\varepsilon_O\sim\Normal(0,\tau^2)$,
-$\tau^2\ge0$, is independent of $x_{\mathcal C}$. Assumptions~\ref{a:th-dim}--\ref{a:th-bs} hold for the candidate
-problem, with $(x_{\mathcal C},\beta^{\mathcal C},\sigma_{\mathcal C}^2)$ in place of $(x,\bstar,\sigs^2)$.
-\end{assumption}
+\emph{What it is used for.} With one fixed law, the strong law of large numbers gives the almost-sure limits of every
+model's score, of which there are finitely many. Part~(b) is used only to exclude the candidates outside
+$\Sz^{\mathcal C}$, through the law of the iterated logarithm: a superfluous candidate then improves the fit by
+$O(\log\log n)$, which its Occam penalty of order $\tfrac12\log n$ outweighs. Once $n\ge2\abs{\mathcal C}$ the cap no longer binds,
+so every candidate model has positive prior probability; \citet[remark~(c), p.~958]{SongLiang2015} likewise
+do not claim their inclusion result under a binding cap.
+
+\begin{theorem}[Misspecification: fixed candidates, any response law]\label{thm:th-mis}
+Assume \ref{a:th-mom}(a). Then, $\P^*$-almost surely, with one null set for all $\epsilon$:
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{Density.} $\Pi\{d_H(f,f_0)>\epsilon\mid\Dn^{\mathcal C}\}\to0$ for every fixed $\epsilon>0$.
+  \item \emph{Inclusion.} $\Pi(S\supseteq\Sz^{\mathcal C}\mid\Dn^{\mathcal C})\to1$.
+  \item \emph{Exact support.} If in addition \ref{a:th-mom}(b) holds, then
+    $\Pi(\Sz^{\mathcal C}\mid\Dn^{\mathcal C})\to1$, and $\HPM=\MPM=\Sz^{\mathcal C}$ for all large $n$.
+\end{enumerate}
+\end{theorem}
+
+Here $f_0$ is \emph{defined} as the Gaussian linear law that maximises the expected Gaussian log score
+$\E\log\phi(\yr;\alpha+x_{\mathcal C}^\top\beta,\sigma^2)$, uniquely by \ref{a:th-mom}(a). All statements hold along
+one sequence of independent observations from the fixed law, and $\Sz^{\mathcal C}=\emptyset$ is covered.
+
+\emph{In words.} Whatever the true law of the response, with a fixed set of candidates the posterior settles on the
+best Gaussian linear approximation built from them. Almost surely, the posterior probability of keeping every candidate
+that this approximation uses tends to one. If the products of the candidates and the residual have finite variance, it
+selects exactly those candidates.
+
+Theorem~\ref{thm:th-mis} corresponds to Theorem~4 and Corollary~2 of \citet{SongLiang2015}, stated there for the
+Gaussian linear model (Gaussian errors, predictors with finite second moments) with omitted predictors.
+Assumption~\ref{a:th-mom} drops that model. Their Corollary~2 gives the inclusion of the pseudo-true support in
+probability, and their discussion states the converse for true predictors among the candidates; part~(ii) holds almost
+surely, and part~(iii) adds the exclusion of every other candidate. Only when some Gaussian working law has finite
+Kullback--Leibler divergence from the truth is $f_0$ the Kullback--Leibler projection of display~(17) of
+\citet{SongLiang2015}; the coefficient $\beta^{\mathcal C}$ corresponds to their~(19). That can fail: if $x_{\mathcal C}$ consists of two
+independent $\Normal(0,1)$ predictors and $\yr$ is Bernoulli$(1/2)$ independently of them, every Gaussian law has
+infinite divergence from the truth, yet the log-score maximiser, $\Normal(1/2,1/4)$, is unique.
+
+In high dimension we do not leave the response law free: misspecification of the error law can make Bayesian linear
+regression overfit, as \citet{GrunwaldVanOmmen2017} show empirically. The many-candidate result therefore asks the
+candidate problem itself to be Gaussian and linear. The leading case is a correct full model with some predictors left
+out whose signal is Gaussian and linear given the candidates, as when all the predictors are jointly Gaussian.
+
+{\renewcommand{\theassumption}{A\arabic{assumption}$'$}
+\begin{assumption}[Gaussian residual given the candidates]\label{a:th-mis}
+For a candidate set $\mathcal C=\mathcal C_n$ that is fixed before the data are seen, the pairs
+$(x_{\mathcal C,i},\yr_i)$ are independent copies of $(x_{\mathcal C},\yr)$, $\Var(x_{\mathcal C})$ is nonsingular,
+and the residual $\varepsilon_{\mathcal C}=\yr-\alpha_{\mathcal C}-x_{\mathcal C}^\top\beta^{\mathcal C}$ is
+$\Normal(0,\sigma^2_{\mathcal C})$ and independent of the whole vector $x_{\mathcal C}$, with
+$\sigma^2_{\mathcal C}>0$.
+\end{assumption}}
+
+\emph{In words.} Given the measured candidates, the response is still Gaussian and linear. Only the coefficients and
+the noise variance change.
+
+\emph{Why it is fair.} It is exactly Assumption~\ref{a:th-gl} for the candidate data, and it covers omitted
+predictors whose signal is Gaussian and linear given the candidates. Assume~\ref{a:th-gl} and let
+$O=\Sz\setminus\mathcal C$ be the true predictors that are left out. Then, when $\Var(x_{\mathcal C})$ is
+nonsingular, Cram\'er's decomposition theorem \citep{Cramer1936} shows that Assumption~\ref{a:th-mis} is equivalent to
+the structural form
+\[
+  x_O^\top\bstar_O=\alpha_O+x_{\mathcal C}^\top\gamma+\varepsilon_O,\qquad \varepsilon_O\sim\Normal(0,\tau^2),\quad
+  \tau^2\ge0,\quad\varepsilon_O\text{ independent of }x_{\mathcal C},
+\]
+with $\varepsilon_O\equiv0$ when $\tau^2=0$. Then $\beta^{\mathcal C}=\bstar_{\mathcal C}+\gamma$ and
+$\sigma^2_{\mathcal C}=\sigs^2+\tau^2$: each candidate absorbs
+the part of the left-out signal it can predict, and the rest is added to the noise. This holds whenever
+$(x_{\mathcal C},x_O)$ is jointly Gaussian with $\Var(x_{\mathcal C})$ nonsingular. Without nonsingularity
+$\beta^{\mathcal C}$ is not unique and the equivalence fails. Assumption~\ref{a:th-mis} itself does not need
+Assumption~\ref{a:th-gl}. The misspecification it allows is real: whenever a true predictor that the candidates partly predict is
+left out, the candidate coefficients and the noise variance differ from the true ones.
+
+\emph{What it is used for.} The proofs use the Gaussian likelihood exactly: an identity for the expected ratio of
+the marginal likelihood to the true density, exact $\chi^2$ laws, and a truncated moment. The assumption
+is sufficient for these; we do not claim it is necessary. Full rank of $\Var(x_{\mathcal C})$ makes
+$\beta^{\mathcal C}$ the unique projection coefficient; it is part of the definition of the target. The candidate
+versions of Assumptions~\ref{a:th-dim}--\ref{a:th-id} are not part of the assumption; they are listed in
+Corollary~\ref{cor:th-many}.
 
 \begin{assumption}[Sparse pseudo-true model]\label{a:th-sparse-c}
 $\abs{\Sz^{\mathcal C}}\le s_{\mathcal C}$ for a fixed integer $s_{\mathcal C}\ge0$.
 \end{assumption}
 
-Under Assumptions~\ref{a:th-gl} and~\ref{a:th-mis}, the response given $x_{\mathcal C}$ is again Gaussian and linear,
-with $\beta^{\mathcal C}=\bstar_{\mathcal C}+\gamma$ and $\sigma_{\mathcal C}^2=\sigs^2+\tau^2$: the left-out signal acts
-as extra effects on the candidates that predict it and as extra noise. By Cram\'er's decomposition theorem \citep{Cramer1936}, under Assumption~\ref{a:th-gl} the condition on the left-out signal in
-Assumption~\ref{a:th-mis} is the same as asking the residual $\varepsilon_{\mathcal C}$ to be Gaussian and independent
-of $x_{\mathcal C}$; the nonsingularity and the conditions for the candidate problem are separate. Its linear-Gaussian part holds whenever $(x_{\mathcal C},x_O)$ is jointly Gaussian; that does not
-make $\beta^{\mathcal C}$ sparse, which is the separate Assumption~\ref{a:th-sparse-c}, the counterpart of
-Assumption~\ref{a:th-sparse} for the candidate problem. For a fixed candidate set, as in \citet{SongLiang2015}, it is
-automatic. With Assumption~\ref{a:th-sparse} and $(x_{\mathcal C},x_O)$ jointly Gaussian, it holds when a few candidates $V$
-separate the left-out predictors from the other candidates, in the sense that $x_O$ is conditionally independent of
+\emph{In words.} The best linear predictor from the candidates uses only a few of them.
+
+\emph{Why it is fair.} It is the counterpart of Assumption~\ref{a:th-sparse} for the candidate problem. For a fixed
+candidate set, as in \citet{SongLiang2015}, it is automatic. Assumption~\ref{a:th-mis} does not make
+$\beta^{\mathcal C}$ sparse, even when $(x_{\mathcal C},x_O)$ is jointly Gaussian, so it is a separate condition. With
+Assumption~\ref{a:th-sparse} and $(x_{\mathcal C},x_O)$ jointly Gaussian, it holds when a few candidates $V$ separate
+the left-out predictors from the other candidates, in the sense that $x_O$ is conditionally independent of
 $x_{\mathcal C\setminus V}$ given $x_V$, since then $\gamma$ is supported on $V$. Without joint Gaussianity,
-conditional independence does not suffice: the linear projection of $x_O$ can still load on $x_{\mathcal C\setminus
-V}$ unless $\E(x_O\mid x_V)$ is linear in $x_V$. It can fail under pervasive factors, where the projection of a left-out
-predictor is typically dense, although common factors alone do not force a dense projection.
+conditional independence does not suffice: the linear projection of $x_O$ can still load on
+$x_{\mathcal C\setminus V}$ unless $\E(x_O\mid x_V)$ is linear in $x_V$. It can fail under pervasive factors, where the
+projection of a left-out predictor is typically dense, although common factors alone do not force a dense
+projection.
 
-\begin{conjecture}[Consistency under misspecification]\label{conj:th-mis}
-\leavevmode
-\begin{enumerate}[label=(\alph*)]
-  \item \emph{Any response law, fixed dimension.} Under Assumption~\ref{a:th-mom},
-    $\Pi\{d_H(f,f_0)>\epsilon\mid\Dn^{\mathcal C}\}\to0$ almost surely for every $\epsilon>0$, and
-    $\Pi(S\supseteq\Sz^{\mathcal C}\mid\Dn^{\mathcal C})\to1$ in probability. If in addition
-    $\E(x_j^2\varepsilon_{\mathcal C}^2)<\infty$ for every $j\in\mathcal C$, then
-    $\Pi(\Sz^{\mathcal C}\mid\Dn^{\mathcal C})\to1$ almost surely.
-  \item \emph{Omitted predictors, high dimension.} Under Assumptions~\ref{a:th-gl}, \ref{a:th-mis}
-    and~\ref{a:th-sparse-c}, there are fixed $c>0$ and $M_0$ such that, for every $M\ge M_0$ and all $n$ larger than a threshold that may depend on $M$,
-    \[
-      \P^*\big[\,\Pi\{d_H(f,f_0)>\epsilon_n\mid\Dn^{\mathcal C}\}>n^{-cM}\,\big]\le n^{-cM}.
-    \]
-    If moreover $\Sz^{\mathcal C}\ne\emptyset$ and Assumption~\ref{a:th-margin} holds for the candidate problem, with
-    $(\beta^{\mathcal C},\sigma_{\mathcal C},\Sz^{\mathcal C})$ in place of $(\bstar,\sigs,\Sz)$, then
-    $\Pi(\Sz^{\mathcal C}\mid\Dn^{\mathcal C})\to1$ in probability and $\P^*(\HPM=\MPM=\Sz^{\mathcal C})\to1$.
+\emph{What it is used for.} It supplies the sparsity Assumption~\ref{a:th-sparse} for the candidate problem, so that
+Theorems~\ref{thm:th-dist} and~\ref{thm:th-select} can be applied to it, with $s_{\mathcal C}$ in place of $s$.
+
+\begin{corollary}[Many candidates]\label{cor:th-many}
+Let $\mathcal C=\mathcal C_n$ be fixed before the data are seen, with $2\le\abs{\mathcal C}\le n^A$ for a fixed
+$A\ge1$. Assume \ref{a:th-mis} and~\ref{a:th-sparse-c}, and assume \ref{a:th-subg}--\ref{a:th-bs} for the candidate
+problem, that is, with $(x_{\mathcal C},\beta^{\mathcal C},\sigma^2_{\mathcal C})$ in place of
+$(x,\bstar,\sigs^2)$.
+\begin{enumerate}[label=(\roman*)]
+  \item The conclusion of Theorem~\ref{thm:th-dist} holds for $\Pi(\cdot\mid\Dn^{\mathcal C})$ with $f_0$ in place of
+    $f^*$, and with $s_{\mathcal C}$ in place of $s$ in the constants.
+  \item Suppose also $\abs{\Sz^{\mathcal C}}\ge1$ (so $s_{\mathcal C}\ge1$), and write
+    $b^{\mathcal C}_j=\abs{\beta^{\mathcal C}_j}\sd(x_j)/\sigma_{\mathcal C}$, in units of $\sigma_{\mathcal C}$, not
+    $\sigs$. Fix $C_\beta>C_{\rm sel}(s_{\mathcal C},A)$.
+    \begin{enumerate}[label=(\alph*)]
+      \item If Assumption~\ref{a:th-id}(a) holds for the candidate problem, the conclusion of
+        Theorem~\ref{thm:th-select}(a) holds with $\Sz^{\mathcal C}$, $b^{\mathcal C}_j$ in place of $\Sz$, $b_j$.
+      \item If, in addition, Assumption~\ref{a:th-id}(b) holds for the candidate problem with this $C_\beta$, the
+        conclusion of Theorem~\ref{thm:th-select}(b) holds with $\Sz^{\mathcal C}$ in place of $\Sz$.
+    \end{enumerate}
 \end{enumerate}
-\end{conjecture}
+Thresholds are as in Remark~\ref{rem:th-thresholds}, with the thresholds $n_c$ of the candidate problem and, for
+(ii)(b), its index $n_\beta$.
+\end{corollary}
 
-Part~(a) corresponds to Theorem~4 and Corollary~2 of \citet{SongLiang2015}, stated there for the Gaussian linear model (Gaussian errors, predictors with finite second moments) with
-omitted predictors: the density statement, and the inclusion of the pseudo-true support, which their corollary
-derives from the conditions of their Theorem~4 when no exact collinearity holds among the candidates (here,
-$\Var(x_{\mathcal C})$ is nonsingular). As there, the inclusion statement needs a size cap that eventually stops
-binding (their remark~(c), p.~958): here $K=\abs{\mathcal C}$ once $n\ge2\abs{\mathcal C}$, so every candidate model
-has positive prior probability. We expect the inclusion to hold almost surely as well, which would strengthen their
-form. The last statement of part~(a) adds exclusion. Part~(b) asks for the
-conclusions of Theorems~\ref{thm:th-dist} and~\ref{thm:th-omitted} for the candidate problem, with the margin of
-Assumption~\ref{a:th-margin} in place of condition~(ii) of Theorem~\ref{thm:th-omitted}; its constants depend on
-$s_{\mathcal C}$ in place of $s$. If the conjecture holds, then in both parts a null predictor that stands in for a
-missing true one is selected, and the noise variance absorbs what the candidates cannot explain. For other priors and likelihoods, posterior model probabilities
-under misspecification are studied by \citet{RossellRubio2018}, who show that under a misspecified error distribution
-Bayes factors remain consistent at slower rates, and by \citet{Rossell2022}, who finds that they concentrate on the
-Kullback--Leibler optimal model under suitable conditions.
+Assumptions~\ref{a:th-subg} and~\ref{a:th-nec} for the candidate problem are inherited from the full-design ones when
+those hold, since they concern sets of candidates only. Assumptions~\ref{a:th-bs} and~\ref{a:th-id} are not
+inherited, since $\beta^{\mathcal C}=\bstar_{\mathcal C}+\gamma$ is measured in units of $\sigma_{\mathcal C}$. The
+explicit threshold in~(ii) is needed: with $\abs{\mathcal C}=2$ and one signal of size
+$C_\beta\sqrt{\log(2\sqrt n)/n}$, $C_\beta<\sqrt2$, the posterior probability of the true model tends to zero.
 
-The modes of convergence differ across the statements. Theorem~\ref{thm:th-dist} and
-Conjecture~\ref{conj:th-mis}(b) give explicit probability bounds, Theorems~\ref{thm:th-select-fixed}
-and~\ref{thm:th-omitted} give rates in probability or in expectation, and Conjecture~\ref{conj:th-select} gives
-convergence in probability. In Conjecture~\ref{conj:th-mis}(a) the law is fixed; the density and exact-selection statements are almost sure
-along one sequence of observations, and the inclusion statement holds in probability.
+\emph{In words.} If the measured candidates leave Gaussian noise behind, the candidate problem is itself a Gaussian
+linear model, with coefficients $\beta^{\mathcal C}$ and noise variance $\sigma^2_{\mathcal C}$, and $f_0$ is its true
+joint density. So Theorems~\ref{thm:th-dist} and~\ref{thm:th-select} apply to it, each under its own hypotheses, and
+nothing more is claimed. (i)~Under Assumption~\ref{a:th-sparse-c} and the candidate versions of
+Assumptions~\ref{a:th-dim}--\ref{a:th-bs}, the posterior concentrates on joint laws of $(x_{\mathcal C},\yr)$ within
+$\sqrt{M\log n/n}$ of $f_0$, the law built from the best linear predictor from the candidates. This concerns the
+fitted law only: it says nothing about which candidates are selected, or about individual coefficients. (ii)(a)~Under
+the candidate small-set floor, every candidate whose projected effect $b^{\mathcal C}_j$ clears the threshold is
+included with posterior probability close to one; nothing is claimed about excluding the other candidates.
+(ii)(b)~If, in addition, every nonzero projected effect clears the threshold, the posterior concentrates on the target
+support $\Sz^{\mathcal C}$ exactly.
+
+The target is a property of $\Sz^{\mathcal C}$, not of the method. When Assumption~\ref{a:th-gl} also holds,
+$\beta^{\mathcal C}=\bstar_{\mathcal C}+\gamma$. So $\Sz^{\mathcal C}$ can contain a candidate with no effect of its
+own that stands in for a left-out predictor ($\beta^*_j=0$, $\gamma_j\ne0$), and it can omit a true predictor whose
+effect is cancelled ($\beta^*_j\ne0$, $\beta^*_j+\gamma_j=0$). The method is shown to keep a stand-in only when its
+projected effect is strong, under~(ii)(a), and to drop a cancelled predictor only when exact selection holds,
+under~(ii)(b). Without the selection hypotheses of~(ii), we make no claim that the posterior recovers these features
+of the target support.
+
+If $\mathcal C$ is chosen on data independent of the analysis sample, Corollary~\ref{cor:th-many} applies
+conditionally on $\mathcal C$, provided its hypotheses and constants, including the thresholds $n_c$, hold uniformly
+over the admissible realisations of $\mathcal C$; this remark is not part of the corollary. For other priors and
+likelihoods, posterior model probabilities under misspecification are studied by \citet{RossellRubio2018}, who show
+that under a misspecified error distribution Bayes factors remain consistent at slower rates, and by
+\citet{Rossell2022}, who finds that they concentrate on the Kullback--Leibler optimal model under suitable conditions.
+
+The modes of convergence differ across the results. Theorem~\ref{thm:th-dist} and Corollary~\ref{cor:th-many}(i) give
+explicit probability bounds; Theorem~\ref{thm:th-select}, Corollary~\ref{cor:th-fixed} and
+Corollary~\ref{cor:th-many}(ii) give rates in probability; in Theorem~\ref{thm:th-mis} the law is fixed and every
+statement is almost sure along one sequence of observations. Three cases are outside these results: selection when
+the true model is empty, a general response law when the number of candidates grows, and sharp values of the
+constants.
 
 \begin{table}[ht]
 \centering\small
-\caption{Results of Section~2 of \citet{SongLiang2015} and their counterparts here. Theorems are proved;
-conjectures are not.}\label{tab:sl-map}
+\caption{Results of Section~2 of \citet{SongLiang2015} and their supplement, and their counterparts here.}\label{tab:sl-map}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}@{}}
 \toprule
 Their result & Here & Statement here \\
 \midrule
 Theorems 1--2, Corollary 1 (density) & Theorem~\ref{thm:th-dist} & fixed prior, no tuning sequences; $p\le n^A$ \\
-Theorem 3, Theorem S (inclusion, highest posterior model) & Theorem~\ref{thm:th-select-fixed};
-  Conjecture~\ref{conj:th-select} & fixed effects, with a rate; effects near the threshold \\
-Theorem 4 (misspecified subset) & Conjecture~\ref{conj:th-mis}(a) & any response law with finite second moments \\
-Corollary 2 (pseudo-true support) & Theorem~\ref{thm:th-omitted}; Conjecture~\ref{conj:th-mis} & exact support,
-  Gaussian predictors; inclusion, any response law; margin form \\
+Theorem 3 (inclusion of identifiable predictors) & Theorem~\ref{thm:th-select}(a) & each strong predictor, no lower
+  bound on the others \\
+Theorem S, Corollary S1 (highest posterior model) & Theorem~\ref{thm:th-select}(b), Corollary~\ref{cor:th-fixed} &
+  exact model, rate $r_n$, $\HPM=\MPM=\Sz$ \\
+Theorem 4 (misspecified subset) & Theorem~\ref{thm:th-mis}(i) & any response law, second moments \\
+Corollary 2 (pseudo-true support) & Theorem~\ref{thm:th-mis}(ii)--(iii); Corollary~\ref{cor:th-many} & inclusion
+  almost surely; exact support under a moment condition; high-dimensional under Assumption~\ref{a:th-mis} \\
 \bottomrule
 \end{tabular}
 \end{table}
