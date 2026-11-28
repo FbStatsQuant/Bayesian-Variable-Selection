@@ -1,6 +1,6 @@
 # L-DES — design events (shared lemma; owner Lead-D)
 
-**Status: DRAFT v0.1 (Wave 2 Lead-D, 2026-11-28).** Base: LOCK v1.0.1 = `f47c99eb` on `dept/theory`.
+**Status: DRAFT v0.1 (Wave 2 Lead-D, 2026-11-28; citation pins corrected per Sol line check LC-10, no content change).** Base: LOCK v1.0.1 = `f47c99eb` on `dept/theory`.
 Consumers: Thm D (Lead-D, $q=q_n(M)$), Thm S (Lead-S, $q=q_n(1)$), Cor M1 (Lead-M). Lean tier 3 (Bernstein and the net
 argument: axiom P3). Cite as **L-DES@0.1**. Paths are relative to `Theory_work/Wave3/` unless they start with
 `Theory_work/`. The labels are the paper's (A1–A6 of [LS]). The [DIST] labels are converted in §2 (checklist T-25).
@@ -82,7 +82,7 @@ On $\mathcal E_{\rm des}(q)$:
     $c_D=g_0/(1+g_0)$. This holds for every anchor $S$.
   - (ND) For every integer $m\ge0$ with $\min\{p,s_0+m\}\le q'$, (ND; $c_D,m$) holds for $S_0$.
   - (W) With $q=q_n(M)$, A2 and $t\le M\log n$, $\min\{p,s_0+m_n(t)\}\le q_n(M)$, so (ND; $c_D,m_n(t)$) holds. Here
-    $m_n$ is the cutoff of `W3-DIST/STATEMENT.md:62`.
+    $m_n$ is the cutoff of `W3-DIST/STATEMENT.md:67–68`.
 
 ## 4. Proof (by citation; every step is a checked source item)
 
@@ -111,7 +111,7 @@ On $\mathcal E_{\rm des}(q)$:
   with $|S_0\cup J|>K$ (outside $\Omega$) enter only through $D_{S_0\cup J}$ and the score. L-DES assigns them no
   posterior probability.
 - **The (ND) power.** (ND) of [DIST] is the averaged form
-  $\binom{p-s_0}{j}^{-1}\sum_J(D_{S_0}/D_{S_0\cup J})^{1/2}\le[c_D(n+1)]^{-j/2}$ (`W3-DIST/STATEMENT.md:54–55`). (DG) gives
+  $\binom{p-s_0}{j}^{-1}\sum_J(D_{S_0}/D_{S_0\cup J})^{1/2}\le[c_D(n+1)]^{-j/2}$ (`W3-DIST/STATEMENT.md:60–61`). (DG) gives
   every summand.
 - **Sharper floor.** The chain gives $c_\psi/4$. The interface keeps $g_0=c_\psi/8$, so $c_D$ matches [DIST]
   (`B2.md:13–14`).

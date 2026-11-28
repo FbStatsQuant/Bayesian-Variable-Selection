@@ -6,7 +6,7 @@ Base: LOCK v1.0.1 = `f47c99eb` (`dept/theory`). Branch `dept/theory-w2-D`. Statu
 
 | File | Version | Status |
 |---|---|---|
-| `Theory_work/Dept/wave2/D/PROOF.md` | 0.1 | DRAFT (pre-council) |
+| `Theory_work/Dept/wave2/D/PROOF.md` | 0.2 | DRAFT (Sol line check folded in; pre-council R1) |
 | `Theory_work/Dept/wave2/shared/L-SCALE.md` | 0.1 | DRAFT |
 | `Theory_work/Dept/wave2/shared/L-HELL.md` | 0.1 | DRAFT |
 | `Theory_work/Dept/wave2/shared/L-DES.md` | 0.1 | DRAFT |
@@ -38,11 +38,11 @@ its checked sha (LF-normalised, 16 hex), and its check state is its registry row
 
 ## 3. Statement carrier (`W3-DIST/STATEMENT.md`, sha `dd90dc79c3187892`)
 
-Sol's last diff check read `1662ba905918bb90` (`reviews/D3_sol_diff.md:1`). The difference is three pre-Lean wording
-patches, T5-R1 (DIST-2 commentary), T5-R2 ("Equivalently" → "In particular (dropping the size clause)") and T5-R4
-(inadmissible-data convention). Their patch files are under `Theory_work/Wave3/PRE_LEAN_PASS/T5/`. None edits display
-(1.1) or Thm A(i). Reverse-applying them mechanically fails at the changelog (later rows were appended), so Lead-D
-could not confirm by hash that they are the whole difference. This is passed to the Sol line check (PROOF.md §9).
+Sol's last diff check read `1662ba905918bb90` (`reviews/D3_sol_diff.md:1`). **Closed by the Lead-D Sol line check**
+(`council/LINECHECK_sol.md` §8). Sol recovered that file from Git (`e252caa5`). Display (1.1) and Thm A(i) are
+byte-identical in the two carriers. The difference is the T5-R1/R2/R4 patches, relative to the pre-T5 carrier
+`70b367001c7509ab`, plus the intervening v1.4.9–v1.4.10 and review-trail edits. Of these, only l.152 (T5-R4) is cited
+by Thm D (PROOF.md §2.3).
 
 ## 4. Not cited
 
@@ -76,3 +76,4 @@ Recorded in `council/README.md` (spawned 2026-11-28).
 - 2026-11-28: Manager ADOPT of the four L-SIZE interface errata; applied in `shared/L-SIZE.md`.
 - 2026-11-28: Lead-M interface request (Cor M1(i): I-1 to I-3, L-HELL with f†=f_0) answered: confirmed, caveats $|C|\ge2$ and A1 via A9′.
 - 2026-11-28: Fable pre-council note (D-3.1(c) / Step 5 joint union bound) adopted; folded into v0.2 with the line check.
+- 2026-11-28: Sol line check returned (VERIFIED-WITH-AMENDMENTS, 12 MINOR; E2(ii) VERIFIED, sent to Lead-S, cc Manager). v0.2 = Fable R1–R5 + Lead E1–E12, cross-checked by Fable and Astra (`council/RESPONSE_v02.md`).

@@ -1,6 +1,6 @@
 # L-SCALE — scale reduction (shared lemma; owner Lead-D)
 
-**Status: DRAFT v0.1 (Wave 2 Lead-D, 2026-11-28).** Base: LOCK v1.0.1 = `f47c99eb` on `dept/theory`
+**Status: DRAFT v0.1 (Wave 2 Lead-D, 2026-11-28; citation pins corrected per Sol line check LC-9, no content change).** Base: LOCK v1.0.1 = `f47c99eb` on `dept/theory`
 (`Theory_work/Dept/wave1_plan/LOCKED_STATEMENTS.md`, `MASTER_PROOF_PLAN.md` §1). Consumers: Thm D (Lead-D), Thm S
 (Lead-S), Cor M1 (Lead-M). Lean tier 1 (elementary: change of variables for an image measure and for a Gaussian density).
 Cite as **L-SCALE@0.1**. Paths are relative to `Theory_work/Wave3/` unless they start with `Theory_work/`.
@@ -27,8 +27,8 @@ Quoted source facts used below:
 
 - **R′(a′)** (`W3-MISR/STATEMENT.md:75–77`): "For $c>0$, $a\in\mathbb R$: $\Pi(\cdot\mid x,a\mathbf1+c\cdot y^{\rm r})$ is
   the image of $\Pi(\cdot\mid x,y^{\rm r})$ under $(S,\theta,v)\mapsto(S,c\theta,c^2v)$." Here $\Pi$ is the joint posterior of
-  $(S,\theta_S,v)$ on the response scale ($\theta=s_y\beta$, $v=s_y^2\sigma^2$), for every raw design $x$ (constant
-  columns dropped) and every non-constant $y^{\rm r}$ (`W3-MISR/STATEMENT.md:20–22`).
+  $(S,\theta_S,v)$ on the response scale ($\theta=s_y\beta$, $v=s_y^2\sigma^2$), for $n\ge3$, every raw design $x$ with at least one retained column,
+  and every non-constant $y^{\rm r}$ (domain `W3-MISR/STATEMENT.md:19–24`, response-scale map l.75–77).
 - **R′(a)** (`W3-MISR/STATEMENT.md:70–72`): $\pi(\cdot\mid x,a\mathbf1+cy^{\rm r})=\pi(\cdot\mid x,y^{\rm r})$ for $c\ne0$.
 - **B0 (a)–(f)** (`B0.md:19–37`): the case $(a,\sigma)=(\alpha^*,\sigma_*)$ of the interface, including (c) "$d_H$ is
   preserved draw by draw", (d) the event identity, (e) the law of the reduced data, (f) the translation of (E), (C) and
