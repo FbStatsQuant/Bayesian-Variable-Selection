@@ -35,6 +35,6 @@ All departments run on the Owls environment `b18966a3-98dd-4510-a488-d5dfb1650da
 - **Manager threads:** as in the roster above (owner sets per department).
 - **Task leads:** Claude Personal by default (the owner adjusts by usage). Engineering currently runs its leads (and
   its Claude workers and reviewers) on Claude Third.
-- **HQ:** Claude Work.
+- **HQ:** Claude Third (Opus 5.5 high, from 11-28; was Claude Work).
 
 ## CODEX PACING LEVEL (owner sets): **1 (light pacing)** since 2026-11-16 late (owner: "let's have a surplus to burn when we actually need it"; Codex at 95% with the weekly reset in 6d20h). Previously 0.
