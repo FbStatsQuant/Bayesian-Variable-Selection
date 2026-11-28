@@ -996,3 +996,8 @@ outward-facing; every decision tagged "(overnight)"; morning brief for the owner
 ## 2026-11-28 — Owner: definition of done for the top-priority theory push
 - DONE when (1) every assumption is accepted company-wide as reasonable and adequate, AND (2) every targeted theorem (density, selection, misspecification) has at least a partial, promising, council-reviewed proof.
 - Until then this is the company's top priority: Theory gets accounts and agents first. Definitive proofs and Lean continue after.
+
+## 2026-11-28 (evening): Theory Wave 2 staffing (owner order, given directly to Theory)
+- Each Wave 2 proof lead (Lead-S, Lead-M, Lead-D) spawns its own Fable and Astra advisers, and its own review council (Opus + Sol + Neon) inside the lead. Overrides the default (POLICIES §1b/Fable-Astra approval) for Theory Wave 2.
+- LOCK v1.0.1 = dept/theory f47c99eb (wording-only erratum of v1.0 13ff8109). Wave 1 Lead-A closed.
+- The owner runs Theory directly; HQ stays out (no messages to Theory) until he hands it back.
