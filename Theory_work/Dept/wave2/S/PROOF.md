@@ -1,7 +1,12 @@
 # Thm S and Cor S1 — selection consistency (Wave 2, Lead-S)
 
-**Status: PROMISING** (council R1 PASS on `b1527ade`: Opus 9.0, Sol 9.3, Neon 9.3, zero blockers. Manager approved the route on 2026-11-28. The adopted R1 fixes are applied in PROOF@0.3; their Sol delta check (OPUS-1, `LINECHECK_SOL_DELTA.md`) is VERIFIED-WITH-AMENDMENTS with 0 ERROR, amendments applied. Check records in `STATUS.md`.)
-**Version:** PROOF@0.4-draft, 2026-11-28 (Step 6 = [LS] note (7): Sol line check at `1a104165` VERIFIED-WITH-AMENDMENTS, 0 ERROR, `LINECHECK_SOL_NOTE7.md`, amendments applied; council N7-R1 pending, so Steps 0–5 are PROMISING and Step 6 is not yet council-reviewed; 0.1 = 5da5aea7, 0.2 = b1527ade). **Base:** LOCK v1.0.1 = `dept/theory` f47c99eb
+**Status: given by the final status line of §8** (PROMISING until that line records the council N7-R2 PASS and the Manager's ruling; DEFINITIVE after). Check coverage, by commit:
+(1) council R1 (Opus 9.0, Sol 9.3, Neon 9.3, zero blockers) reviewed `b1527ade` = PROOF@0.2, and the Manager approved the route on 2026-11-28;
+(2) the adopted R1 fixes and the delta-check amendments (`b1527ade`→`6ebf8b7b`) are covered by the OPUS-1 Sol delta check (`LINECHECK_SOL_DELTA.md`, VERIFIED-WITH-AMENDMENTS, 0 ERROR) and by council N7-R2 part (B);
+(3) Step 6 = [LS] note (7) (`6ebf8b7b`→`94331e65`) is covered by its own Sol line check (`LINECHECK_SOL_NOTE7.md`, VERIFIED-WITH-AMENDMENTS, 0 ERROR) and by council N7-R1 (Opus 9.2, Sol 9.7, Neon 9.5, zero blockers);
+(4) the status edits made after `94331e65` are covered by council N7-R2 part (A).
+Records in §8 and `STATUS.md`.
+**Version:** PROOF@0.4, 2026-11-28 (0.1 = 5da5aea7; 0.2 = b1527ade; 0.3 = 437296c2, with the delta-check amendments at 6ebf8b7b; 0.4 = Step 6 at 94331e65, plus the status edits ruled after N7-R1). **Base:** LOCK v1.0.1 = `dept/theory` f47c99eb
 (`Theory_work/Dept/wave1_plan/LOCKED_STATEMENTS.md` = [LS]; plan `MASTER_PROOF_PLAN.md` = [MPP] §2; checklist
 `TRANSCRIPTION_CHECKLIST.md` = [TC]). Paths relative to `Theory_work/`. Shas: first 16 hex of the LF-normalised sha-256.
 
@@ -41,11 +46,11 @@ the **note (7) expectation form** (Step 6). Notes (1)–(4), (6) are checked in 
 
 | ID@version | file | check status | exact statement used |
 |---|---|---|---|
-| L-SCORE@1.0 | `Dept/wave2/shared/L-SCORE.md` | DRAFT (owner Lead-S); algebra on the checked P1/P3 spans and W3-DIST:B2@1.0.3; Sol line check VERIFIED | (1)(e): $\pi(\cdot\mid D_n)$ depends on the data only through $(X,y)$; unchanged by $y^r\mapsto(y^r-a\mathbf1)/\sigma$ (deterministic $a$, $\sigma>0$) and by replacing $X^r$ with $X$ |
-| L-FLOOR@1.0 (B3′) | `Dept/wave2/shared/L-FLOOR.md` | DRAFT; S-3′ Sol line check VERIFIED-WITH-AMENDMENTS (applied) | items (o)–(vii) under (H$_n$), quoted in Step 1 |
-| L-T03♯@1.0 | `Dept/wave2/shared/L-T03sharp.md` | DRAFT citation file; sources PROVED-CHECKED (`claims.tsv:344`, `:477-481`) | conclusions (iv) (no beta-min) and (i) (under BM) along R1 sequences |
-| L-RAND@1.0 | `Dept/wave2/shared/L-RAND.md` | DRAFT; KEY for this proof; Sol line check VERIFIED (Steps 1–3) | (U): for every $\eta>0$, common $K_\eta,N_\eta$ depending only on $(\eta,s_0,A,\kappa)$ give $P_e(Z^{\rm(iv)}>K_\eta r_n)\le\eta$ throughout $\mathcal X_n$ and $P_e(Z^{\rm(i)}>K_\eta r_n)\le\eta$ throughout $\mathcal X_n^{\rm BM}$ for every $n\ge N_\eta$ |
-| L-POST@1.0 | `Dept/wave2/shared/L-POST.md` | DRAFT; restates C-PACK:SL0@1.0.1 (`claims.tsv:71` PROVED-CHECKED); Sol line check VERIFIED | 1 (PIP bound), 2 ($\pi(S_0)>\frac12\Rightarrow$ HPM = MPM = $S_0$), 4 ($1-\mathrm{PIP}_j\le\pi(S\not\supseteq J)$) |
+| L-SCORE@1.0 | `Dept/wave2/shared/L-SCORE.md` | owner Lead-S; status per the final status line of §8; algebra on the checked P1/P3 spans and W3-DIST:B2@1.0.3; Sol line check VERIFIED | (1)(e): $\pi(\cdot\mid D_n)$ depends on the data only through $(X,y)$; unchanged by $y^r\mapsto(y^r-a\mathbf1)/\sigma$ (deterministic $a$, $\sigma>0$) and by replacing $X^r$ with $X$ |
+| L-FLOOR@1.0 (B3′) | `Dept/wave2/shared/L-FLOOR.md` | status per the final status line of §8; S-3′ Sol line check VERIFIED-WITH-AMENDMENTS (applied) | items (o)–(vii) under (H$_n$), quoted in Step 1 |
+| L-T03♯@1.0 | `Dept/wave2/shared/L-T03sharp.md` | citation file, status per the final status line of §8; sources PROVED-CHECKED (`claims.tsv:344`, `:477-481`) | conclusions (iv) (no beta-min) and (i) (under BM) along R1 sequences |
+| L-RAND@1.0 | `Dept/wave2/shared/L-RAND.md` | status per the final status line of §8; KEY for this proof; Sol line check VERIFIED (Steps 1–3) | (U): for every $\eta>0$, common $K_\eta,N_\eta$ depending only on $(\eta,s_0,A,\kappa)$ give $P_e(Z^{\rm(iv)}>K_\eta r_n)\le\eta$ throughout $\mathcal X_n$ and $P_e(Z^{\rm(i)}>K_\eta r_n)\le\eta$ throughout $\mathcal X_n^{\rm BM}$ for every $n\ge N_\eta$ |
+| L-POST@1.0 | `Dept/wave2/shared/L-POST.md` | status per the final status line of §8; restates C-PACK:SL0@1.0.1 (`claims.tsv:71` PROVED-CHECKED); Sol line check VERIFIED | 1 (PIP bound), 2 ($\pi(S_0)>\frac12\Rightarrow$ HPM = MPM = $S_0$), 4 ($1-\mathrm{PIP}_j\le\pi(S\not\supseteq J)$) |
 | W2-APP:POST@1.0.7 | `Wave2/W2-APP/lemmas/L1_POST.md:58-66` @ 38d0d65010d1c3cc | PROVED-CHECKED, `claims.tsv:153`, council R3 | step (5): completes exceptional rows to a deterministic sequence, deduces a uniform conditional tail bound by contradiction, and integrates over the design. Used as the proof argument of L-RAND(U). |
 | W3-POST2:C@1.0.7 (Prop. ER) | `Wave3/W3-POST2/STATEMENT.md:83-94` @ cb6c71d2b4fd81d6; `Wave3/W3-POST2/lemmas/C_expectation.md` @ 24ee17138fbafae7 (statement l.8–15, proof l.44–55) | `claims.tsv:362` "PROVED-CHECKED, conditional on W2-APP:POST" (W2-APP:POST is `claims.tsv:153` PROVED-CHECKED); K-BC VERIFIED-WITH-AMENDMENTS on v1, K2 VERIFIED on v2, councils C1 and C2 PASS | case (i), fixed design: there are $n_0,C$ depending only on $(s_0,A,\sigma_*^2,M,\varphi_0,c,g_0)$ such that for every $n\ge n_0$ and every fixed $(X,\theta^*)$ satisfying, at that $n$, $s_0\le K$, $2\le p\le n^A$, G, (E), (F$_0$), (F$_\lambda$), (F$_w$;$g_0$), BM($c$) with $c>c_0$: $E\delta_n\le Cr_n$ (Step 6 only) |
 | W3-POST:Prop-LB@1.0.1 | `Wave3/W3-POST/STATEMENT.md:101-104` @ 48d0db53bdb1adaa; proof `…/LB_rate_lower_bound.md` @ 0bd7b77fc252403d | `claims.tsv:346` PROVED-CHECKED | on the proof domain, if $1\le s_0<p$ and $s_0+1\le K$, then $1-\Pi(S_0)\ge1/(1+\sqrt{n+1})$ (note (6) only; not used in the proof) |
@@ -223,7 +228,7 @@ not added.
 | T-13 anchored A7′(a) vs A5 window; floors not conflated | ✓ | L-FLOOR Step 3 vs Step 4 |
 | T-14 constants' dependence | ✓ | Step 4 ($K_\varepsilon,n'_\varepsilon$ on $(\varepsilon,s,A,L,c_\psi,\bar b,\varphi,C_\beta)$); $C_{\rm sel}$ on $(s,A)$; $K_\varepsilon$, $n'_\varepsilon$ are existence constants (not explicit) on this route. In Step 6, $C^\circ$ depends only on $(s,A,\bar b,\varphi,c_\psi,C_\beta)$, and $n''$ may also depend on $L$ |
 | T-17 terminology | ✓ | "high-dimensional", $p\le n^A$ only |
-| T-18 status words | ✓ | PROOF header PROMISING; shared lemma headers DRAFT; prior results cited by registry row and sha where applicable |
+| T-18 status words | ✓ | The PROOF header and the five shared-lemma headers take their status word from the final status line of §8 (PROMISING, then DEFINITIVE); prior results cited by registry row and sha where applicable |
 | T-19 no nesting of old Thm 3.2 | ✓ | not claimed (Cor S1 proved from Thm S(b) only) |
 | T-20 $C_{\rm sel}$ not sharp | ✓ | $C_{\rm sel}$ is a sufficient proof constant, not sharp. [LS] note (1), supplement only: at $s=5,A=2$, about 111.4 applies uniformly over $2\le p\le n^A$; about 49.8 is the separate asymptotic sufficient multiplier for $p=n^2$. Both multiply $\sqrt{\log(p\sqrt n)/n}$ in the condition on $\varphi b_{\min}$ |
 | T-23, T-26 onsets | ✓ | (a): $n_{C_q+1}$; (b), Cor S1: plus $n_\beta$ (Steps 4–5); Step 6 uses $\max\{n_{C_q+1},n_\beta,n''\}$ |
@@ -256,9 +261,19 @@ L-T03♯ itself: tier 3 (P1 and P2 for χ² facts; P4 for the Gamma/IG bounds in
 
 Council R1 PASS on `b1527ade`, with zero blockers. Manager R1 ruling (2026-11-28): the uniform-transfer route is APPROVED;
 T-24 is N/A on this route; Remark 1 is dropped (per-$n$ form deferred, owner scope rule); L-RAND (U), (Q) are registered as
-interface errata. See `STATUS.md` for the OPUS-1 delta-check record and the remaining DEFINITIVE target.
+interface errata. See `STATUS.md` for the OPUS-1 delta-check record.
 - **Step 6 (note (7))**: drafted by Lead-S at `c4cba264`; Fable (math: sound, N1–N3 wording) and Astra (interfaces: consumes row,
   T-31/T-33 scope, checklist evidence) applied at `1a104165`. Dedicated Sol line check (gpt-6.2-sol high) of `6ebf8b7b`→`1a104165`:
   VERIFIED-WITH-AMENDMENTS, 18 VERIFIED / 4 VWA (all NITPICK) / 0 ERROR (`LINECHECK_SOL_NOTE7.md`). Applied: N06, N11 verbatim
   (Fable agreed; N11 supersedes Fable N3); N05 in Astra's wording (adds the E2(ii) pointer); N22 with Fable's "axioms" wording and
-  Astra's sourced module-3b sentence. Council round N7-R1 (owner order, full protocol) is pending.
+  Astra's sourced module-3b sentence.
+- **Council N7-R1** (owner order: full protocol; full review of Step 6 and the status claims, `6ebf8b7b`→`94331e65`): Opus 9.2,
+  Sol 9.7, Neon 9.5, zero blockers, no new machinery (`council/N7_R1_TRIAGE.md`). Manager ruling 2026-11-28: Step 6 PASSES on the
+  mathematics; ADOPT the four status items (check coverage by commit, shared-lemma headers, `STATUS.md` header, version history);
+  DECLINE SOL-N7-1, OPUS-N7-3, NEON-N7-2; run N7-R2.
+- **Council N7-R2** (fix-only, same seats). Scope: (A) the status edits made after `94331e65`; (B) the R1 fixes that had no council
+  re-score, `b1527ade`→`6ebf8b7b` in `Dept/wave2/S/` and the five shared files, verified against the R1 findings (SOL-1, SOL-2,
+  NEON-4, SOL-4/OPUS-3, Remark 1 removed, the L-FLOOR E2(ii) pointer) and the delta-check amendments.
+- **Final status line (result of N7-R2): PENDING — status PROMISING.** When this line records the N7-R2 PASS and the Manager's
+  ruling, Thm S(a), Thm S(b) including note (7), Cor S1, and the five shared lemmas as consumed here are DEFINITIVE. This is the
+  only line edited after N7-R2.
