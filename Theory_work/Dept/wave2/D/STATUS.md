@@ -51,7 +51,10 @@ could not confirm by hash that they are the whole difference. This is passed to 
 - `W3-DIST/work/E_bridges/B3.md` has VERSION DRIFT. It is for Thm B only and is not used.
 - W3-POST:Cor-1R is unchecked and is not used.
 
-## 5. Interface notes raised by the L-SIZE worker (for the Manager; frozen interfaces are not edited)
+## 5. Interface errata, Manager ADOPT 11-28 (L-SIZE; raised by the L-SIZE worker)
+
+All four are ADOPTED (Manager ruling 2026-11-28). The old→new text is applied in the interface rows of
+`wave2/shared/L-SIZE.md`, which is now the authoritative L-SIZE interface. `wave1_plan/` is not edited.
 
 - **O-E2 (check gap).** L-SIZE-E's upper bound E2(ii) (and E1(c)) has no cross-family line check
   (`W3-T03ACC/reviews/LC_A_line_check_sol.md:22,108`). The plan row calls the source "checked". Consumer: Thm S (Lead-S),
@@ -60,12 +63,16 @@ could not confirm by hash that they are the whole difference. This is passed to 
   is in `L-SIZE.md` §1.4.
 - **O-1a (text).** The L-SIZE-1a $O_P$ conclusion does not state that $(\sigma_*^2,M,M',\varphi_0^2)$ are fixed along
   $n$. Old→new text is in `L-SIZE.md` §2.4.
-- Stale Source-column line ranges in the plan row (1a at `W3-POST/STATEMENT.md:43–50, 52–59`; S at [DIST]:342–348).
+- **Stale line ranges.** Source-column line ranges in the plan row (1a at `W3-POST/STATEMENT.md:43–50, 52–59`; S at [DIST]:342–348).
 
 ## 6. Council and adviser threads
 
-Recorded in `council/README.md` once spawned.
+Recorded in `council/README.md` (spawned 2026-11-28).
 
 ## 7. Log
 
 - 2026-11-28: worktree fast-forwarded to `f47c99eb` (LOCK v1.0.1). Shared lemma drafts and PROOF.md v0.1 written.
+- 2026-11-28: advisers (Fable, Astra) and seats (Opus, Sol, Neon) spawned; Sol line check launched; milestone (a) sent.
+- 2026-11-28: Manager ADOPT of the four L-SIZE interface errata; applied in `shared/L-SIZE.md`.
+- 2026-11-28: Lead-M interface request (Cor M1(i): I-1 to I-3, L-HELL with f†=f_0) answered: confirmed, caveats $|C|\ge2$ and A1 via A9′.
+- 2026-11-28: Fable pre-council note (D-3.1(c) / Step 5 joint union bound) adopted; folded into v0.2 with the line check.

@@ -4,6 +4,8 @@ Status: **DRAFT v0.1 (interface frozen by MASTER_PROOF_PLAN §1 @ LOCK v1.0.1 f4
 
 Written by a Lead-D worker (Claude Sonnet 5.5) in worktree branch `dept/theory-w2-D`; not yet reviewed. Cite as `L-SIZE-E@0.1`, `L-SIZE-1a@0.1`, `L-SIZE-S@0.1`.
 
+**Authority.** Per Manager ruling 2026-11-28, this file is the authoritative L-SIZE interface; the frozen `wave1_plan/` package is not edited. Interface errata (Manager ADOPT 11-28): O-E1 (§1.1), O-1a (§2.1), stale Source line ranges (the two citation notes in §2.4 and §3.4), O-E2 check gap (§1.4, pending the Sol line check).
+
 **Consumers.**
 - Thm S: L-SIZE-E and L-SIZE-1a.
 - Thm D: L-SIZE-S. Thm D's proof route uses `Theory_work/Wave3/W3-DIST/lemmas/X.md`, which re-derives its own size tail (`X.md:138`, §4 "X4(a) — sizes above $m_n(t)$ (the instance of Lemma S needed)"). So L-SIZE-S is a **companion statement** there, not a premise. `W3-DIST/work/E_bridges/ASSEMBLY.md:125,205` names Lemma S only as an alternative input for (ii′) and as the fallback if (H-X′) is not proved (its cite `STATEMENT.md:310-316` is stale; the lemma is now at `:342-348`).
@@ -17,9 +19,11 @@ Written by a Lead-D worker (Claude Sonnet 5.5) in worktree branch `dept/theory-w
 ---
 ## 1. L-SIZE-E (E1, E2) — Lean tier 1
 
-### 1.1 Interface (verbatim from MASTER_PROOF_PLAN §1, row L-SIZE, l.57)
+### 1.1 Interface (authoritative: MASTER_PROOF_PLAN §1 row L-SIZE, l.57, with erratum O-E1 applied; Manager ADOPT 2026-11-28)
 
-**L-SIZE-E** (E1, E2): the exact BB(1,p) tail and $s_0\le m^\sharp_n(\omega)\le\min\{K,s_0+\lceil(\log\binom p{s_0}+\tfrac{s_0+1}2\log n+\omega)/\log2\rceil\}$ for $s_0\le K$, $s_0\ge1$, $\omega\ge0$. Deterministic.
+**L-SIZE-E** (E1, E2): the exact BB(1,p) tail E1(a),(b) ($R_m=\sum_{k=m+1}^{K}q_k/w(s_0)$, $K=\min\{p,\lfloor n/2\rfloor\}$) and $s_0\le m^\sharp_n(\omega)\le\min\{K,s_0+\lceil(\log\binom p{s_0}+\tfrac{s_0+1}2\log n+\omega)/\log2\rceil\}$ for $p\ge2$, $s_0\le K$, $s_0\ge1$, $\omega\ge0$ (for $p=1$: $s_0=K=m^\sharp_n(\omega)=1$, trivial). Deterministic.
+
+(Frozen plan text, for the record: "the exact BB(1,p) tail and … for $s_0\le K$, $s_0\ge1$, $\omega\ge0$. Deterministic.")
 
 ### 1.2 Source statements (verbatim)
 
@@ -96,15 +100,15 @@ $$m^\sharp-s_0\ \ge\ \frac{\log\binom p{s_0}+\frac{s_0+1}2\log n+\omega}{\log2}-
 
 $R_m$ summation limits: `PROOF.md:16` sums $k=m+1..K$ with no $\max(\cdot,0)$. For $m\ge s_0\ge0$ (the only range used in E1(b), E2) this equals $\sum_{k=\max(m+1,0)}^K$, the form in 1a/S. No effect on L-SIZE-E.
 
-### OPEN — interface mismatch (L-SIZE-E)
+### Interface errata (L-SIZE-E)
 
-**O-E1 (text).** Interface omits $p\ge2$ and does not pin which part of E1 is meant.
+**O-E1 (text). RESOLVED: Manager ADOPT 2026-11-28; applied in §1.1.** Interface omits $p\ge2$ and does not pin which part of E1 is meant.
 - Old: `for $s_0\le K$, $s_0\ge1$, $\omega\ge0$. Deterministic.`
 - New: `for $p\ge2$, $s_0\le K$, $s_0\ge1$, $\omega\ge0$ (for $p=1$: $s_0=K=m^\sharp_n(\omega)=1$, trivial). Deterministic.`
 - Old: `the exact BB(1,p) tail and`
 - New: `the exact BB(1,p) tail E1(a),(b) ($R_m=\sum_{k=m+1}^{K}q_k/w(s_0)$, $K=\min\{p,\lfloor n/2\rfloor\}$) and`
 
-**O-E2 (check gap; the plan row says "Source (checked)").** E2(ii), the upper bound the interface states, has no cross-family line check, and neither has E1(c). Both are still labelled "PROVED" only by the author. Worker re-derivation (a read by this worker, **not** a check): put $x=(\log\binom p{s_0}+\tfrac{s_0+1}2\log n+\omega)/\log2\ge0$ and $m=s_0+\lceil x\rceil$. If $m\ge K$ the claim is $m^\sharp_n\le K$ (`:47`). Otherwise E1(b) gives $R_m\le\binom p{s_0}2^{-\lceil x\rceil}e^{-\gamma_m}\le\binom p{s_0}2^{-x}=n^{-(s_0+1)/2}e^{-\omega}$, using $\gamma_m\ge0$ (from $m(m-1)\ge s_0(s_0-1)\ge(s_0-1)(s_0-2)$, as in the proof of E1(d)); so $m$ is admissible and $m^\sharp_n(\omega)\le m$. It uses only E1(b) and the $\gamma_m\ge0$ step of E1(d), both VERIFIED by LC-A. Needed before Thm S cites E2(ii): one line-check of `PROOF.md:54,60` by a cross-family seat (Sol or Astra), or Thm S cites only E2(i) ($m^\sharp_n\le m_n(\omega)$, VERIFIED).
+**O-E2 (check gap; the plan row says "Source (checked)"). Manager ADOPT 2026-11-28: E2(ii) and E1(c) are in the Lead-D Sol line check (`wave2/D/council/LINECHECK_sol.md` item 9); verdict goes to Lead-S. PENDING.** E2(ii), the upper bound the interface states, has no cross-family line check, and neither has E1(c). Both are still labelled "PROVED" only by the author. Worker re-derivation (a read by this worker, **not** a check): put $x=(\log\binom p{s_0}+\tfrac{s_0+1}2\log n+\omega)/\log2\ge0$ and $m=s_0+\lceil x\rceil$. If $m\ge K$ the claim is $m^\sharp_n\le K$ (`:47`). Otherwise E1(b) gives $R_m\le\binom p{s_0}2^{-\lceil x\rceil}e^{-\gamma_m}\le\binom p{s_0}2^{-x}=n^{-(s_0+1)/2}e^{-\omega}$, using $\gamma_m\ge0$ (from $m(m-1)\ge s_0(s_0-1)\ge(s_0-1)(s_0-2)$, as in the proof of E1(d)); so $m$ is admissible and $m^\sharp_n(\omega)\le m$. It uses only E1(b) and the $\gamma_m\ge0$ step of E1(d), both VERIFIED by LC-A. Needed before Thm S cites E2(ii): one line-check of `PROOF.md:54,60` by a cross-family seat (Sol or Astra), or Thm S cites only E2(i) ($m^\sharp_n\le m_n(\omega)$, VERIFIED).
 
 ### 1.5 Lean tier
 Tier 1 (full proof; elementary real analysis, no axiom), as in the plan.
@@ -112,9 +116,9 @@ Tier 1 (full proof; elementary real analysis, no axiom), as in the plan.
 ---
 ## 2. L-SIZE-1a (Lemma 1a / 1a′) — Lean tier 3
 
-### 2.1 Interface (verbatim from MASTER_PROOF_PLAN §1, row L-SIZE, l.57)
+### 2.1 Interface (authoritative: MASTER_PROOF_PLAN §1 row L-SIZE, l.57, with erratum O-1a applied; Manager ADOPT 2026-11-28)
 
-**L-SIZE-1a** (Lemma 1a / 1a′). Fix $n\ge3$ and a design with centred columns of squared norm $n-1$, $p\ge2$. Assume G and $\|\mu\|^2\le nM$. In 1a take $T=S_0\in\Omega$ and assume the source floor $\lambda_{\min}(X_{S_0}^\top X_{S_0}/(n-1))\ge\varphi_0^2$ for nonempty $S_0$. In 1a′ take any design-fixed $T\in\Omega$ admitting $\vartheta$ with $X_T\vartheta=\mu$ and $\|\vartheta\|^2\le nM'$. In each branch put $h=|T|$, $q_k=\binom pk w(k)$, $R_m^T=\sum_{k=\max(m+1,0)}^K q_k/w(h)$ and $m_n^T(\omega)=\min\{m\in\mathbb Z:m\ge h,\ R_m^T\le n^{-(h+1)/2}e^{-\omega}\}$. The normalisation is $\pi(|S|>m)=R_m^T(n+1)^{h/2}\sqrt n\,\Theta^T_{n,m}$, with $\Theta^T_{n,m}=0$ when $R_m^T=0$. Apply the explicit $\sup_m P_\varepsilon(\Theta^T_{n,m}>L)$ bound of [W3P] Lemma 1a with $C_\Lambda$ in 1a, or of `L1a_size_tail.md:10–19` with $C'_\Lambda=1/\sqrt2+1/2+(M+M')/(2\sigma_*^2)$ in 1a′. In both bounds take $L>c_\sharp^2$ as in [W3P] l.46–47. Thus for deterministic $\omega_n$, $\pi(|S|>m_n^T(\omega_n))=O_P(e^{-\omega_n})$; here $(1+1/n)^{h/2}$ is bounded since $h\le K\le n/2$. For $T=S_0$, $m_n^T=m_n^\sharp$. Consumer: Thm S.
+**L-SIZE-1a** (Lemma 1a / 1a′). Fix $n\ge3$ and a design with centred columns of squared norm $n-1$, $p\ge2$. Assume G and $\|\mu\|^2\le nM$. In 1a take $T=S_0\in\Omega$ and assume the source floor $\lambda_{\min}(X_{S_0}^\top X_{S_0}/(n-1))\ge\varphi_0^2$ for nonempty $S_0$. In 1a′ take any design-fixed $T\in\Omega$ admitting $\vartheta$ with $X_T\vartheta=\mu$ and $\|\vartheta\|^2\le nM'$. In each branch put $h=|T|$, $q_k=\binom pk w(k)$, $R_m^T=\sum_{k=\max(m+1,0)}^K q_k/w(h)$ and $m_n^T(\omega)=\min\{m\in\mathbb Z:m\ge h,\ R_m^T\le n^{-(h+1)/2}e^{-\omega}\}$. The normalisation is $\pi(|S|>m)=R_m^T(n+1)^{h/2}\sqrt n\,\Theta^T_{n,m}$, with $\Theta^T_{n,m}=0$ when $R_m^T=0$. Apply the explicit $\sup_m P_\varepsilon(\Theta^T_{n,m}>L)$ bound of [W3P] Lemma 1a with $C_\Lambda$ in 1a, or of `L1a_size_tail.md:10–19` with $C'_\Lambda=1/\sqrt2+1/2+(M+M')/(2\sigma_*^2)$ in 1a′. In both bounds take $L>c_\sharp^2$ as in [W3P] l.46–47. Thus, if $(\sigma_*^2,M,\varphi_0^2)$ (1a) resp. $(\sigma_*^2,M,M')$ (1a′) do not depend on $n$, then for deterministic $\omega_n$, $\pi(|S|>m_n^T(\omega_n))=O_P(e^{-\omega_n})$ (uniformly over designs and $T$ with these constants); here $(1+1/n)^{h/2}$ is bounded since $h\le K\le n/2$. For $T=S_0$, $m_n^T=m_n^\sharp$. Consumer: Thm S.
 
 ### 2.2 Source statements (verbatim)
 
@@ -212,13 +216,13 @@ $$\Pi(|S|>m^\sharp_n(\omega_n)\mid y)\le(1+\tfrac1n)^{s_0/2}e^{-\omega_n}\,\Thet
 
 Normalisations checked: cap $K=\min\{p,\lfloor n/2\rfloor\}$ in $R_m^T$ (`L1a_size_tail.md:11`, "$\sum^K$") = interface; $\log0$ convention does not occur in 1a/1a′ ($\Theta^T:=0$ when $R_m^T=0$ instead); $c_B$ does not occur here; $C_S$ does not occur here.
 
-### OPEN — interface mismatch (L-SIZE-1a)
+### Interface errata (L-SIZE-1a)
 
-**O-1a (missing hypothesis, editorial).** The interface concludes $O_P(e^{-\omega_n})$ but does not say that $(\sigma_*^2,M,M',\varphi_0^2)$ are fixed constants along the sequence $n\to\infty$; the bound's constants $c_\sharp$, $C_\Lambda$, $C'_\Lambda$ depend on them (in the source this is implicit in "regime R1" / "uniform ... for fixed $(\sigma_*^2,M,M')$", `W3-POST/STATEMENT.md:57–58`).
+**O-1a (missing hypothesis, editorial). RESOLVED: Manager ADOPT 2026-11-28; applied in §2.1.** The interface concludes $O_P(e^{-\omega_n})$ but does not say that $(\sigma_*^2,M,M',\varphi_0^2)$ are fixed constants along the sequence $n\to\infty$; the bound's constants $c_\sharp$, $C_\Lambda$, $C'_\Lambda$ depend on them (in the source this is implicit in "regime R1" / "uniform ... for fixed $(\sigma_*^2,M,M')$", `W3-POST/STATEMENT.md:57–58`).
 - Old: `Thus for deterministic $\omega_n$, $\pi(|S|>m_n^T(\omega_n))=O_P(e^{-\omega_n})$;`
 - New: `Thus, if $(\sigma_*^2,M,\varphi_0^2)$ (1a) resp. $(\sigma_*^2,M,M')$ (1a′) do not depend on $n$, then for deterministic $\omega_n$, $\pi(|S|>m_n^T(\omega_n))=O_P(e^{-\omega_n})$ (uniformly over designs and $T$ with these constants);`
 
-Citation note (plan Source column, not the interface): "[W3P] Lemma 1a (l.40–55)" should read Lemma 1a `STATEMENT.md:43–50`, 1a′ paragraph `:52–59` (registry span for 1a is 43–50).
+Citation note (plan Source column, not the interface; stale-range erratum, Manager ADOPT 2026-11-28): "[W3P] Lemma 1a (l.40–55)" should read Lemma 1a `STATEMENT.md:43–50`, 1a′ paragraph `:52–59` (registry span for 1a is 43–50).
 
 ### 2.5 Lean tier
 Tier 3 (plan): the deterministic assembly is formalisable; the $\chi^2$ / Markov facts used in the proof of T02(i♯) (via [P1] `lem:chi`, `lem:num`) enter as probability axioms.
@@ -306,7 +310,7 @@ The constants depend only on (σ*², M, B). This implies the STATEMENT form (C :
 
 No mismatch in hypotheses or constants.
 
-Citation note (plan Source column, not the interface): "[DIST] Lemma S (l.342–354)" should read `STATEMENT.md:342–348` (`:350–353` is Lemma V).
+Citation note (plan Source column, not the interface; stale-range erratum, Manager ADOPT 2026-11-28): "[DIST] Lemma S (l.342–354)" should read `STATEMENT.md:342–348` (`:350–353` is Lemma V).
 
 ### 3.5 Lean tier
 Tier 3 (plan): Laurent–Massart ($\chi^2$ tails) and Gaussian tail facts enter as probability axioms (`S.md:46–`); the deterministic algebra is formalisable.
