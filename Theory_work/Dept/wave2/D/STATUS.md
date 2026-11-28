@@ -6,11 +6,11 @@ Base: LOCK v1.0.1 = `f47c99eb` (`dept/theory`). Branch `dept/theory-w2-D`. Statu
 
 | File | Version | Status |
 |---|---|---|
-| `Theory_work/Dept/wave2/D/PROOF.md` | 0.2 | DRAFT (Sol line check folded in; pre-council R1) |
-| `Theory_work/Dept/wave2/shared/L-SCALE.md` | 0.1 | DRAFT |
-| `Theory_work/Dept/wave2/shared/L-HELL.md` | 0.1 | DRAFT |
-| `Theory_work/Dept/wave2/shared/L-DES.md` | 0.1 | DRAFT |
-| `Theory_work/Dept/wave2/shared/L-SIZE.md` | 0.1 | DRAFT (written by a Sonnet worker, reviewed for structure by Lead-D) |
+| `Theory_work/Dept/wave2/D/PROOF.md` | 1.0 | DEFINITIVE (council R1 PASSED; Manager PASS 2026-11-28) |
+| `Theory_work/Dept/wave2/shared/L-SCALE.md` | 1.0 | DEFINITIVE (reviewed with Thm D) |
+| `Theory_work/Dept/wave2/shared/L-HELL.md` | 1.0 | DEFINITIVE (reviewed with Thm D) |
+| `Theory_work/Dept/wave2/shared/L-DES.md` | 1.0 | DEFINITIVE (reviewed with Thm D) |
+| `Theory_work/Dept/wave2/shared/L-SIZE.md` | 1.0 | DEFINITIVE as an interface record (sources checked; E2(ii) line-checked; not council-reviewed, since Thm D does not consume it) |
 
 Shared files sit under `wave2/shared/` as `MASTER_PROOF_PLAN.md` §1 requires. This is outside `wave2/D/`. The Manager is
 informed (milestone (a)).
@@ -51,7 +51,7 @@ by Thm D (PROOF.md §2.3).
 - `W3-DIST/work/E_bridges/B3.md` has VERSION DRIFT. It is for Thm B only and is not used.
 - W3-POST:Cor-1R is unchecked and is not used.
 
-## 5. Interface errata, Manager ADOPT 11-28 (L-SIZE; raised by the L-SIZE worker)
+## 5. Interface errata, Manager ADOPT 11-28 (L-SIZE; raised by the L-SIZE worker). O-E2 CLOSED (E2(ii) VERIFIED)
 
 All four are ADOPTED (Manager ruling 2026-11-28). The old→new text is applied in the interface rows of
 `wave2/shared/L-SIZE.md`, which is now the authoritative L-SIZE interface. `wave1_plan/` is not edited.
@@ -77,3 +77,4 @@ Recorded in `council/README.md` (spawned 2026-11-28).
 - 2026-11-28: Lead-M interface request (Cor M1(i): I-1 to I-3, L-HELL with f†=f_0) answered: confirmed, caveats $|C|\ge2$ and A1 via A9′.
 - 2026-11-28: Fable pre-council note (D-3.1(c) / Step 5 joint union bound) adopted; folded into v0.2 with the line check.
 - 2026-11-28: Sol line check returned (VERIFIED-WITH-AMENDMENTS, 12 MINOR; E2(ii) VERIFIED, sent to Lead-S, cc Manager). v0.2 = Fable R1–R5 + Lead E1–E12, cross-checked by Fable and Astra (`council/RESPONSE_v02.md`).
+- 2026-11-28: council R1 (Opus 9.3/9.0, Sol 9.5/9.2, Neon 9.3/9.2; 0 blocking). Manager PASS. Adopted fixes F1–F4 (`council/RESPONSE_R1.md`). PROOF.md and the shared lemmas go to v1.0. Merged into `dept/theory`.

@@ -1,10 +1,10 @@
-# L-SIZE — size tail (shared lemma; owner Lead-D) — DRAFT v0.1, 2026-11-28
+# L-SIZE — size tail (shared lemma; owner Lead-D) — v1.0, 2026-11-28
 
-Status: **DRAFT v0.1 (interface frozen by MASTER_PROOF_PLAN §1 @ LOCK v1.0.1 f47c99eb)**
+Status: **DEFINITIVE v1.0 as an interface record (2026-11-28).** No new mathematics: each item cites a checked source (check records §1.3, §2.3, §3.3). E2(ii) was first line-checked by the Lead-D Sol line check (`wave2/D/council/LINECHECK_sol.md` §9: VERIFIED). Interface errata O-E1, O-1a, the stale ranges and O-E2 were adopted by the Manager on 11-28. This file was not reviewed by the Lead-D council: Thm D does not consume it (L-SIZE-S is a companion; `X.md` §4 proves its own size tail).
 
-Written by a Lead-D worker (Claude Sonnet 5.5) in worktree branch `dept/theory-w2-D`; not yet reviewed. Cite as `L-SIZE-E@0.1`, `L-SIZE-1a@0.1`, `L-SIZE-S@0.1`.
+Written by a Lead-D worker (Claude Sonnet 5.5) in worktree branch `dept/theory-w2-D`; structure reviewed by Lead-D. Cite as `L-SIZE-E@1.0`, `L-SIZE-1a@1.0`, `L-SIZE-S@1.0`.
 
-**Authority.** Per Manager ruling 2026-11-28, this file is the authoritative L-SIZE interface; the frozen `wave1_plan/` package is not edited. Interface errata (Manager ADOPT 11-28): O-E1 (§1.1), O-1a (§2.1), stale Source line ranges (the two citation notes in §2.4 and §3.4), O-E2 check gap (§1.4, pending the Sol line check).
+**Authority.** Per Manager ruling 2026-11-28, this file is the authoritative L-SIZE interface; the frozen `wave1_plan/` package is not edited. Interface errata (Manager ADOPT 11-28): O-E1 (§1.1), O-1a (§2.1), stale Source line ranges (the two citation notes in §2.4 and §3.4), O-E2 check gap (§1.4, closed: E2(ii) VERIFIED).
 
 **Consumers.**
 - Thm S: L-SIZE-E and L-SIZE-1a.
@@ -84,6 +84,7 @@ $$m^\sharp-s_0\ \ge\ \frac{\log\binom p{s_0}+\frac{s_0+1}2\log n+\omega}{\log2}-
 | file sha | `PROOF.md` = **1497376391655759** = `W3-T03ACC/reviews/MANIFEST_R1.txt:26` = `sources/PINS.md:12` = RECONCILIATION T1: **equal** to the checked sha. |
 | DEPS rows | `E1` sha 0e4d5a8af187e494 = checked_sha; `MSHARP` ba356bbb141db4d3 = checked_sha; `E2i` 639563b5541966dd = checked_sha (recomputed with `W3-T03ACC/deps_hash.py`: all OK; checked_by `reviews/LC_A_line_check_sol.md`). |
 | line check (Sol, blind) | **VERIFIED**: E1(a),(b),(d), the $m^\sharp_n$ definition, E2(i) (`REPORT.md` §2 LC-A row; `LC_A_line_check_sol.md:21`). **Not checked**: E1(c), E2(ii), E2(iii), E3 (`LC_A_line_check_sol.md:22`, `:108`: "their mathematical proofs and conclusions were not checked"; DEPS row `E2i` ends at l.59, the proof of (ii) is l.60). E2(ii) was transcribed (restrictions $\omega\ge0$, $s_0\ge1$) in W3-POST by `W3-POST/reviews/R01_recheck_astra.md:29` and `R02_recheck_opus.md:81–83`; neither re-proved it. |
+| line check (Sol, Lead-D, 2026-11-28) | **VERIFIED**: E2(ii) (`wave2/D/council/LINECHECK_sol.md` §9, source sha `1497376391655759`). E1(c) is not checked; it is outside the L-SIZE-E interface (O-E1). |
 | header | `PROOF.md:3` "candidate pending cross-family review"; `:19` "PROVED": stale for items LC-A verified (RECONCILIATION T1). |
 
 ### 1.4 Fidelity
@@ -108,7 +109,7 @@ $R_m$ summation limits: `PROOF.md:16` sums $k=m+1..K$ with no $\max(\cdot,0)$. F
 - Old: `the exact BB(1,p) tail and`
 - New: `the exact BB(1,p) tail E1(a),(b) ($R_m=\sum_{k=m+1}^{K}q_k/w(s_0)$, $K=\min\{p,\lfloor n/2\rfloor\}$) and`
 
-**O-E2 (check gap; the plan row says "Source (checked)"). Manager ADOPT 2026-11-28: E2(ii) and E1(c) are in the Lead-D Sol line check (`wave2/D/council/LINECHECK_sol.md` item 9); verdict goes to Lead-S. PENDING.** E2(ii), the upper bound the interface states, has no cross-family line check, and neither has E1(c). Both are still labelled "PROVED" only by the author. Worker re-derivation (a read by this worker, **not** a check): put $x=(\log\binom p{s_0}+\tfrac{s_0+1}2\log n+\omega)/\log2\ge0$ and $m=s_0+\lceil x\rceil$. If $m\ge K$ the claim is $m^\sharp_n\le K$ (`:47`). Otherwise E1(b) gives $R_m\le\binom p{s_0}2^{-\lceil x\rceil}e^{-\gamma_m}\le\binom p{s_0}2^{-x}=n^{-(s_0+1)/2}e^{-\omega}$, using $\gamma_m\ge0$ (from $m(m-1)\ge s_0(s_0-1)\ge(s_0-1)(s_0-2)$, as in the proof of E1(d)); so $m$ is admissible and $m^\sharp_n(\omega)\le m$. It uses only E1(b) and the $\gamma_m\ge0$ step of E1(d), both VERIFIED by LC-A. Needed before Thm S cites E2(ii): one line-check of `PROOF.md:54,60` by a cross-family seat (Sol or Astra), or Thm S cites only E2(i) ($m^\sharp_n\le m_n(\omega)$, VERIFIED).
+**O-E2 (check gap; the plan row says "Source (checked)"). Manager ADOPT 2026-11-28: E2(ii) and E1(c) are in the Lead-D Sol line check (`wave2/D/council/LINECHECK_sol.md` item 9); verdict sent to Lead-S. CLOSED: E2(ii) VERIFIED (§9 of the line check); E1(c) unchecked and outside the interface.** E2(ii), the upper bound the interface states, has no cross-family line check, and neither has E1(c). Both are still labelled "PROVED" only by the author. Worker re-derivation (a read by this worker, **not** a check): put $x=(\log\binom p{s_0}+\tfrac{s_0+1}2\log n+\omega)/\log2\ge0$ and $m=s_0+\lceil x\rceil$. If $m\ge K$ the claim is $m^\sharp_n\le K$ (`:47`). Otherwise E1(b) gives $R_m\le\binom p{s_0}2^{-\lceil x\rceil}e^{-\gamma_m}\le\binom p{s_0}2^{-x}=n^{-(s_0+1)/2}e^{-\omega}$, using $\gamma_m\ge0$ (from $m(m-1)\ge s_0(s_0-1)\ge(s_0-1)(s_0-2)$, as in the proof of E1(d)); so $m$ is admissible and $m^\sharp_n(\omega)\le m$. It uses only E1(b) and the $\gamma_m\ge0$ step of E1(d), both VERIFIED by LC-A. Needed before Thm S cites E2(ii): one line-check of `PROOF.md:54,60` by a cross-family seat (Sol or Astra), or Thm S cites only E2(i) ($m^\sharp_n\le m_n(\omega)$, VERIFIED).
 
 ### 1.5 Lean tier
 Tier 1 (full proof; elementary real analysis, no axiom), as in the plan.
@@ -323,7 +324,7 @@ Tier 3 (plan): Laurent–Massart ($\chi^2$ tails) and Gaussian tail facts enter 
 | L-SIZE-E@1.0 (exact tail) | `Theory_work/Wave3/W3-T03ACC/sources/W1-T03R/PROOF.md:15–17,19–30` | 1497376391655759 (= MANIFEST_R1:26) | `claims.tsv:477` (T03S.1), `:11` (TH09): PROVED-CHECKED; DEPS `E1` OK; LC-A VERIFIED for E1(a),(b),(d) only; **E1(c) unchecked** | E1(a) l.22, E1(b) l.24–25 |
 | L-SIZE-E@1.0 (cutoff) | same, `:44–47` | same | DEPS `MSHARP` OK, LC-A VERIFIED | $m^\sharp_n(\omega)=\min\{m\ge s_0:R_m\le n^{-(s_0+1)/2}e^{-\omega}\}$ |
 | L-SIZE-E@1.0 (location, lower/(i)) | same, `:49–52` | same | DEPS `E2i` OK; LC-A VERIFIED | $s_0\le m^\sharp_n(\omega)\le\min\{K,m_n(\omega)\}$ |
-| L-SIZE-E@1.0 (location, (ii)) | same, `:54` (proof `:60`) | same | **not line-checked** (OPEN O-E2); transcription only in W3-POST R01/R02 | $m^\sharp_n(\omega)\le\min\{K,s_0+\lceil(\log\binom p{s_0}+\tfrac{s_0+1}2\log n+\omega)/\log2\rceil\}$, $s_0,\omega$ as in E2 |
+| L-SIZE-E@1.0 (location, (ii)) | same, `:54` (proof `:60`) | same | VERIFIED by the Lead-D Sol line check (`wave2/D/council/LINECHECK_sol.md` §9; O-E2 closed) | $m^\sharp_n(\omega)\le\min\{K,s_0+\lceil(\log\binom p{s_0}+\tfrac{s_0+1}2\log n+\omega)/\log2\rceil\}$, $s_0,\omega$ as in E2 |
 | L-SIZE-1a@1.0 (Lemma 1a) | `Theory_work/Wave3/W3-POST/STATEMENT.md:43–50` | 48d0db53bdb1adaa (= MANIFEST_C3r3:5) | `claims.tsv:342` W3-POST:Lemma-1a@1.0.1: PROVED-CHECKED, C3; claim hash EQUAL | `:44–49` as quoted in 2.2 |
 | L-SIZE-1a@1.0 (Lemma 1a′) | `Theory_work/Wave3/W3-POST/lemmas/L1a_size_tail.md:9–19` | 1b5ec5750e0e1db5 (= MANIFEST_C3r3:7) | `claims.tsv:343` W3-POST:Lemma-1a'@1.0.1: PROVED-CHECKED, C3; claim hash EQUAL | `:10–18` as quoted in 2.2 |
 | L-SIZE-1a@1.0 (proof route of 1a) | `Theory_work/Wave3/W3-T03ACC/sources/W1-T03R/PROOF.md:74–101` | 1497376391655759 | DEPS `T02is`, `DENp` OK; LC-A VERIFIED | T02(i♯) bound and constants `:76–85` |

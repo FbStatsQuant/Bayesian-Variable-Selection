@@ -1,8 +1,8 @@
 # L-HELL — Hellinger reduction (shared lemma; owner Lead-D)
 
-**Status: DRAFT v0.1 (Wave 2 Lead-D, 2026-11-28).** Base: LOCK v1.0.1 = `f47c99eb` on `dept/theory`.
+**Status: DEFINITIVE v1.0 (Wave 2 Lead-D, 2026-11-28).** Reviewed with Thm D: council R1 of Thm D PASSED (Opus 9.3/9.0, Sol 9.5/9.2, Neon 9.3/9.2; 0 blocking), with the Lead-D Sol line check (`wave2/D/council/LINECHECK_sol.md`). v1.0 = v0.1 (no content change). Base: LOCK v1.0.1 = `f47c99eb` on `dept/theory`.
 Consumers: Thm D (Lead-D; (H-pop) and (H-id)), Thm M(i) (Lead-M; (H-pop) with $f^\dagger=f_0$). Lean tier 2 (Gaussian
-affinity, axiom G1). Cite as **L-HELL@0.1**. Paths are relative to `Theory_work/Wave3/` unless they start with `Theory_work/`.
+affinity, axiom G1). Cite as **L-HELL@1.0**. Paths are relative to `Theory_work/Wave3/` unless they start with `Theory_work/`.
 
 ## 1. Interface (verbatim from `MASTER_PROOF_PLAN.md` §1, frozen)
 

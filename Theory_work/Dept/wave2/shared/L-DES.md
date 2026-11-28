@@ -1,8 +1,8 @@
 # L-DES — design events (shared lemma; owner Lead-D)
 
-**Status: DRAFT v0.1 (Wave 2 Lead-D, 2026-11-28; citation pins corrected per Sol line check LC-10, no content change).** Base: LOCK v1.0.1 = `f47c99eb` on `dept/theory`.
-Consumers: Thm D (Lead-D, $q=q_n(M)$), Thm S (Lead-S, $q=q_n(1)$), Cor M1 (Lead-M). Lean tier 3 (Bernstein and the net
-argument: axiom P3). Cite as **L-DES@0.1**. Paths are relative to `Theory_work/Wave3/` unless they start with
+**Status: DEFINITIVE v1.0 (Wave 2 Lead-D, 2026-11-28).** Reviewed with Thm D: council R1 of Thm D PASSED (Opus 9.3/9.0, Sol 9.5/9.2, Neon 9.3/9.2; 0 blocking), with the Lead-D Sol line check (`wave2/D/council/LINECHECK_sol.md`). v1.0 = v0.1 + pins (LC-10) + Lean note (R1 NEON-2). Base: LOCK v1.0.1 = `f47c99eb` on `dept/theory`.
+Consumers: Thm D (Lead-D, $q=q_n(M)$), Thm S (Lead-S, $q=q_n(1)$), Cor M1 (Lead-M). Lean tier 3 (Bernstein: axiom P3; the net
+argument is proved in Lean, §6). Cite as **L-DES@1.0**. Paths are relative to `Theory_work/Wave3/` unless they start with
 `Theory_work/`. The labels are the paper's (A1–A6 of [LS]). The [DIST] labels are converted in §2 (checklist T-25).
 
 ## 1. Interface (verbatim from `MASTER_PROOF_PLAN.md` §1, frozen)
@@ -125,6 +125,8 @@ On $\mathcal E_{\rm des}(q)$:
 ## 6. Lean note
 
 Tier 3. B1 uses scalar sub-Gaussian moment bounds and a Chernoff argument for $\zeta_j^2-1$, which Lean can prove from
-Mathlib's `mgf` API. B2-core needs a $\tfrac14$-net on the sphere of $\mathbb R^{1+q'}$ together with a one-sided
-Bernstein bound for nonnegative variables. Take these as axiom P3. B2(a)–(d) are finite-dimensional linear algebra
+Mathlib's `mgf` API. B2-core needs a $\tfrac1{10}$-net on the unit sphere of $R\subseteq\mathbb R^{1+q'}$ (at most $21^{1+q'}$
+points; `B2core.md:67–70`) together with two-sided sub-exponential Chernoff tails for $n^{-1}\sum_iX_i^2$ (`B2core.md:57–66`;
+the upper tail bounds $\|B_T|_R\|$ in the net step, l.72–75). Use P3 for the sub-exponential tail input and prove the
+net argument in Lean, as `LEAN_PLAN.md` §2 requires. B2(a)–(d) are finite-dimensional linear algebra
 (Courant–Fischer is in Mathlib as `Matrix.IsHermitian` eigenvalue lemmas) plus real arithmetic, which is tier 1.

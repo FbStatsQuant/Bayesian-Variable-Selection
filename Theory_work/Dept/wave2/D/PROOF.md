@@ -1,7 +1,8 @@
 # Thm D — Consistency of the fitted density: proof (Wave 2, Lead-D)
 
-**Status: DRAFT v0.2 (2026-11-28).** Not yet council-reviewed. v0.2 = v0.1 + the Sol line check fixes and the
-joint union bound of §5/§6 Step 5 (`council/RESPONSE_v02.md`). Base: LOCK v1.0.1 = `f47c99eb` on `dept/theory`
+**Status: DEFINITIVE v1.0 (2026-11-28).** Council R1 PASSED (Opus 9.3/9.0, Sol 9.5/9.2, Neon 9.3/9.2; 0 blocking;
+Manager ruling PASS, no R2). v1.0 = v0.2 (Sol line check fixes and the joint union bound, `council/RESPONSE_v02.md`)
++ the R1 adopted annotation fixes (`council/RESPONSE_R1.md`). Base: LOCK v1.0.1 = `f47c99eb` on `dept/theory`
 (`Theory_work/Dept/wave1_plan/LOCKED_STATEMENTS.md` = [LS], `MASTER_PROOF_PLAN.md` = [MPP] §4 D-1…D-5,
 `TRANSCRIPTION_CHECKLIST.md` = [TC]). Author: Lead-D (Claude Opus 5.5). Reconciliation notes: `STATUS.md` (this directory).
 Paths are relative to `Theory_work/Wave3/` unless they start with `Theory_work/`. [DIST] = `W3-DIST/STATEMENT.md`.
@@ -40,14 +41,14 @@ All shas are LF-normalised sha256, first 16 hex (`tr -d '\r' | sha256sum`). Each
 | **W3-DIST:DIST-1@1.0.3**, display (1.1) | display (1.1) and the good event of its proof | [DIST]:74–80 (quoted in §2.1) and `DIST12.md:50–63` (§D.4, used in §5(c) and §6 Step 5) | `lemmas/DIST12.md` §D.0–D.5 @ `111c31af7990b881` | `claims.tsv:484` PROVED-CHECKED, council R2 (Astra 9.3, Opus 9.2); DEPS row TC/DIST-1 OK (Sol `L6_sol_DIST12.md`, `D1_sol_diff.md`, `D5_sol_diff.md`, `D6_sol_diff.md`: VERIFIED at this sha) |
 | W3-DIST:X@1.0.2 (Lemma X) | premise of DIST-1 (cited through DIST-1) | [DIST] §3, `claims.tsv:495` span | `lemmas/X.md` §0–§8 @ `15d23ee7a05e96a1` | PROVED-CHECKED; DEPS row X OK (Astra `L1_astra_X.md` VERIFIED v0.3; `BR1_astra_break.md` NOT BROKEN; Sol `D1_sol_diff.md` v0.4) |
 | W3-DIST:T@1.0.2 (Lemma T) | premise of DIST-1 | [DIST]:328–340 | `work/B_transfer/T.md` @ `193cdc8145e724e8` | PROVED-CHECKED; DEPS row T OK (Sol `L3_sol_B.md` VERIFIED) |
-| W3-DIST:H@1.0.2 = **L-HELL@0.1** | premise of DIST-1; D-2(2) | [DIST]:322–326; `H.md:35–40` | `work/B_transfer/H.md` @ `1ca0d39c24eebd49` | PROVED-CHECKED; DEPS row H OK (Sol `L3_sol_B.md` VERIFIED) |
-| W3-DIST:B0@1.0.3 = **L-SCALE@0.1** | Step 1 (scale) | [DIST]:385–390; `B0.md:19–37` | `work/E_bridges/B0.md` @ `e60274f7fb68242a` | PROVED-CHECKED; DEPS row B0 OK (Sol `L4_sol_E.md` VERIFIED) |
+| W3-DIST:H@1.0.2 = **L-HELL@1.0** | premise of DIST-1; D-2(2) | [DIST]:322–326; `H.md:35–40` | `work/B_transfer/H.md` @ `1ca0d39c24eebd49` | PROVED-CHECKED; DEPS row H OK (Sol `L3_sol_B.md` VERIFIED) |
+| W3-DIST:B0@1.0.3 = **L-SCALE@1.0** | Step 1 (scale) | [DIST]:385–390; `B0.md:19–37` | `work/E_bridges/B0.md` @ `e60274f7fb68242a` | PROVED-CHECKED; DEPS row B0 OK (Sol `L4_sol_E.md` VERIFIED) |
 | W3-MISR:R′@1.0.2 (a), (a′) | premise of B0 | `W3-MISR/STATEMENT.md:70–77` | `W3-MISR/lemmas/R_reduction.md` @ `99ee5fcefde1fe44` (statement file `84eb0f27000da51c`) | `claims.tsv:412` PROVED-CHECKED, council R2 (Sol 9.2, Opus 8.9) |
-| W3-DIST:B1@1.0.3, B2core@1.0.3, B2@1.0.3 = **L-DES@0.1** | Step 4 (design events) | [DIST]:391–408; `B1.md:6–24`, `B2core.md:7–25`, `B2.md:16–34` | `B1.md` @ `9c06b7ffabb109ce`, `B2core.md` @ `77eaa30c4d7ba5ef`, `B2.md` @ `5c1328b5bad99922` | PROVED-CHECKED; DEPS rows B1, B2-core, B2 OK (Sol `L4_sol_E.md`) |
+| W3-DIST:B1@1.0.3, B2core@1.0.3, B2@1.0.3 = **L-DES@1.0** | Step 4 (design events) | [DIST]:391–408; `B1.md:6–24`, `B2core.md:7–25`, `B2.md:16–34` | `B1.md` @ `9c06b7ffabb109ce`, `B2core.md` @ `77eaa30c4d7ba5ef`, `B2.md` @ `5c1328b5bad99922` | PROVED-CHECKED; DEPS rows B1, B2-core, B2 OK (Sol `L4_sol_E.md`) |
 | W3-DIST:Thm-A@1.0.3 (i) | cross-check only (§6.4) | [DIST]:185–191 | `work/E_bridges/ASSEMBLY.md` §1 @ `e2bb6ed765be030f` | `claims.tsv:488` PROVED-CHECKED; DEPS row R/Theorem-A OK (Sol `L4_sol_E.md`, `D1_sol_diff.md`) |
 | [DIST] statement carrier | definitions §0 | [DIST]:17–70 @ `dd90dc79c3187892` | — | display (1.1) and Thm A(i) are byte-identical to the Sol-checked carrier `1662ba905918bb90` (Sol line check §8; §2.3) |
 | Locked T01 [P1] | premises of Lemma X (through DIST-1) | as listed at `X.md:31` | [P1] `PROOF_v3.tex` (pinned, [MPP] aliases) | locked |
-| **L-SIZE-S@0.1** (Lemma S) | **companion, not a premise** | [DIST]:342–348; `work/C_size/S.md:16–44` | `S.md` @ `956fdbb925c113a5` | PROVED-CHECKED (`claims.tsv:493`); see §2.4 for why it is not on the chain |
+| **L-SIZE-S@1.0** (Lemma S) | **companion, not a premise** | [DIST]:342–348; `work/C_size/S.md:16–44` | `S.md` @ `956fdbb925c113a5` | PROVED-CHECKED (`claims.tsv:493`); see §2.4 for why it is not on the chain |
 
 ## 2. Fidelity of the cited core
 
@@ -103,7 +104,7 @@ tail with an approximate reference, which Thm D does not use. DIST-1's own size 
 event inclusion of §6, Step 3, where it is dropped.
 
 DIST12 consequence (e) (the posterior predictive) cites `work/D_output/P6_DISTC.md`, which has VERSION DRIFT
-([MPP] §5 item 6). Thm D uses display (1.1) only and never consequence (e).
+([MPP] §5 item 6). Thm D uses display (1.1) and the good event of its proof (`DIST12.md` §D.4, l.50–64; Lemma D-3.1(c)). It never uses consequence (e).
 
 ## 3. D-1 (KEY): assumption translation and constants
 
@@ -366,8 +367,10 @@ stays bounded. So this form is not claimed in the paper.
 
 ### 6.2 Remark (2): the range $M\le\sqrt n/\log n$
 
-This is DIST-1's range $t\le n^{1-\kappa_0}$ at $\kappa_0=\tfrac12$: $t=M\log n/C_\star^2\le M\log n\le\sqrt n$ (Step 2). It is
-also what makes ($\beta$) of Step 5 work. A smaller $\kappa_0$ would widen the range of $t$ (ceiling $n^{1-\kappa_0}$) and may enlarge $n_{0\star}$ (`X.md` §0
+In terms of $M$, DIST-1's range $t\le n^{1-\kappa_0}$ at $\kappa_0=\tfrac12$ is $M\le C_\star^2\sqrt n/\log n$, because
+$t=M\log n/C_\star^2$. The restriction $M\le\sqrt n/\log n$ is stricter, since $C_\star>1$ (§2.1), and it implies that
+range: $t\le M\log n\le\sqrt n$ (Step 2). It is also what gives $q_n\log(ep/q_n)\le c_2n/L^4$ through L-DES (P) in
+Step 4, and what makes ($\beta$) of Step 5 work. A smaller $\kappa_0$ would widen the range of $t$ (ceiling $n^{1-\kappa_0}$) and may enlarge $n_{0\star}$ (`X.md` §0
 conditions (b), (c), (e), (f) are stated at $t=n^{1-\kappa_0}$).
 
 ### 6.3 Remarks (3) and (4): the design event and the constants
@@ -412,9 +415,9 @@ assumed in Thm D itself.
 | §3.3 | constant bookkeeping | 1 | none |
 | §4 D-2(1) | window arithmetic (= L-DES(v)(W), B2(d)) | 1 | none |
 | §4 D-2(2) | (H-id) | 1 | none (linear algebra) |
-| §5 D-3.1 | (a) by L-DES; (b) null affine line, Fubini | 2 | Gaussian density on ℝⁿ; `MeasureTheory.Measure.addHaar` of a proper subspace is 0 |
-| §6 Steps 1–5 | assembly | 1 | given L-SCALE (tier 1), L-DES (tier 3, axiom P3) and DIST-1 |
-| DIST-1 (cited) | Lemmas H, T, X | 3 | H: G1 (Gaussian affinity); T: VC/symmetrisation (axiom); X: χ²/Gamma tails P1, P2 and [P1] T01 |
+| §5 D-3.1 | (a) by L-DES; (b) null affine line, Fubini; (c) event algebra and a union bound on the DIST-1 good event | 2 for (b); 1 for (a), (c) given L-DES and the DIST-1 good-event interface | Gaussian density on ℝⁿ; `MeasureTheory.Measure.addHaar` of a proper subspace is 0 |
+| §6 Steps 1–5 | assembly | 1 | Given L-SCALE (tier 1), L-DES (tier 3, P3) and the tier-3 DIST-1 good-event lemma (`DIST12.md` §D.4, Lemma D-3.1(c)). At each $(n,t)$ in the range of that lemma, the failure probabilities for $\mathcal T_{1,t}^c$, $\mathcal I_t^c$ and $G_t\cap\mathcal H_t^c$ are at most $e^{-t}$, $2e^{-t}$ and $2e^{-t/2}$, respectively. On $G_t\cap\mathcal T_{1,t}\cap\mathcal I_t\cap\mathcal H_t$, the ordinary posterior gives $\mathrm{Bad}_t$ mass at most $e^{-t/2}$. |
+| DIST-1 (cited) | Lemmas H, T, X | 3 | H: G1(a) (Gaussian affinity). T: class count and Prop. R derived in Lean from Cantelli, Hoeffding (Mathlib) and Sauer–Shelah (P5 is removed, `LEAN_PLAN.md` §2; any fallback axiom needs council review). X: G1(b) (F4), P1 (Cochran), P2 (χ² tails), P4 (real-shape Gamma/inverse-gamma tails) and the locked [P1] T01 identities |
 | §7 | Borel–Cantelli | 1 | `MeasureTheory.measure_limsup_eq_zero` |
 
 ## 9. Lead's Sol line check of the KEY steps
@@ -446,7 +449,7 @@ Record: `council/LINECHECK_sol.md` (gpt-6.2-sol high, 2026-11-28): VERIFIED-WITH
 | T-14 | ✓ $c_H,M_0$ depend on $(s,A,c_\psi,\bar b)$ only, with $a_0=b_0=0.01$ inside Lemma X | §3.3 |
 | T-15 – T-16 | N/A (Thm M) | — |
 | T-17 | ✓ "high-dimensional" only ($p\le n^A$) | whole file |
-| T-18 | ✓ status DRAFT; stale headers reconciled in `STATUS.md`, not in frozen files | header; `STATUS.md` |
+| T-18 | ✓ status DEFINITIVE v1.0 after council R1; stale headers reconciled in `STATUS.md`, not in frozen files | header; `STATUS.md` |
 | T-19 – T-22 | N/A | — |
 | T-23 | ✓ onset $n_{C_qM+1}$ via $\lceil C_qM\log n\rceil\le(C_qM+1)\log n$, $n\ge3$ | Lemma D-1.1 |
 | T-24 | N/A (S-4) | — |
@@ -469,5 +472,5 @@ with Thm D and is not used in the proof.
 
 ## 12. Open items
 
-1. Council R1 (Opus 5.5, Sol 6.2, Gemini 4 Neon).
-2. Nothing else is open. The Sol line check is closed (§9). Every step is written here or cited at a checked sha.
+None. Council R1 passed (`council/TRIAGE_R1.md`, `council/RESPONSE_R1.md`); the Sol line check is closed (§9). Every
+step is written here or cited at a checked sha. Every step is written here or cited at a checked sha.

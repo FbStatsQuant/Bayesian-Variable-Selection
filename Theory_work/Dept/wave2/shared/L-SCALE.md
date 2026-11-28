@@ -1,9 +1,9 @@
 # L-SCALE — scale reduction (shared lemma; owner Lead-D)
 
-**Status: DRAFT v0.1 (Wave 2 Lead-D, 2026-11-28; citation pins corrected per Sol line check LC-9, no content change).** Base: LOCK v1.0.1 = `f47c99eb` on `dept/theory`
+**Status: DEFINITIVE v1.0 (Wave 2 Lead-D, 2026-11-28).** Reviewed with Thm D: council R1 of Thm D PASSED (Opus 9.3/9.0, Sol 9.5/9.2, Neon 9.3/9.2; 0 blocking), with the Lead-D Sol line check (`wave2/D/council/LINECHECK_sol.md`). v1.0 = v0.1 + pins (LC-9). Base: LOCK v1.0.1 = `f47c99eb` on `dept/theory`
 (`Theory_work/Dept/wave1_plan/LOCKED_STATEMENTS.md`, `MASTER_PROOF_PLAN.md` §1). Consumers: Thm D (Lead-D), Thm S
 (Lead-S), Cor M1 (Lead-M). Lean tier 1 (elementary: change of variables for an image measure and for a Gaussian density).
-Cite as **L-SCALE@0.1**. Paths are relative to `Theory_work/Wave3/` unless they start with `Theory_work/`.
+Cite as **L-SCALE@1.0**. Paths are relative to `Theory_work/Wave3/` unless they start with `Theory_work/`.
 
 ## 1. Interface (verbatim from `MASTER_PROOF_PLAN.md` §1, frozen)
 
