@@ -1,7 +1,7 @@
-# LEAN 4 PLAN: Wave 3 (Lead-L) — Lead-A v0.5, 2026-11-28
+# LEAN 4 PLAN: Wave 3 (Lead-L) — Lead-A v1.0 LOCKED, 2026-11-28
 
-**Status: DRAFT v0.5 (v0.1 + Plan Council R1 findings NEON-8, SOL-13, OPUS-15/16/17, NEON-11(3), and R2 NEON note 2, all
-ADOPTED; see `council/RESPONSE_R1.md`, `council/RESPONSE_R2.md`) for Plan Council R3.** Owner rule (`REVIEW_S3_HQ_OWNER_2026-11-28.md` point 2): every
+**Status: LOCKED v1.0 (2026-11-28). Plan Council PASSED at R3; all R1–R3 findings ruled (`council/RESPONSE_R1.md`,
+`council/RESPONSE_R2.md`, `council/R3_TRIAGE.md`).** Owner rule (`REVIEW_S3_HQ_OWNER_2026-11-28.md` point 2): every
 theorem we prove gets Lean. The deterministic and combinatorial core is fully checked. Standard probability facts not
 in Mathlib enter as **named, cited axioms**, listed and reviewed. No hidden `sorry`.
 Gate: the Lean department is GATED until HQ sends GO (`Lean/BRIEF.md`). Lean starts only after a paper proof is

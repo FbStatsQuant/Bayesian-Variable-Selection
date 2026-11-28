@@ -39,3 +39,14 @@ No route, theorem or assumption is affected.
 ## Recommendation
 Plan Council gate PASSED at R3: all seats ≥ 8.5 / ≥ 8.0, 0 blocking. No arbiter needed. Awaiting the Manager's
 ADOPT/DECLINE on F-1–F-4 before milestone (d).
+
+## Manager rulings and execution (RESPONSE_R3)
+Manager rulings: Plan Council PASSED at R3; no arbiter. F-1, F-2, F-3, F-4 ADOPT. The PARTIAL Cor S1 example clause
+is closed by F-1/F-2. Wording only, so no further council round.
+| ID | Final text | Authored by | Confirmed |
+|---|---|---|---|
+| F-1 | LS Cor S1 supplement: "…, and it can fail when $s>s_0$." | Sol/Neon/Opus finding; text Lead-A (R3 triage) | HQ Fable CONFIRM (checked $s=6,s_0=5,A=2$: $C_q\approx80.8\le90$) |
+| F-2 | LS Cor S1 supplement: "(at $A=1.03$, for example, when $\log n\ge64$)" | Sol finding; text Lead-A | HQ Fable CONFIRM (cutoff 63.7; the condition is only sufficient) |
+| F-3 | LS Cor S1: "so here $n_\beta\le n^*(\underline b,\varphi,A,s)$." | Sol/Opus finding; text Lead-A | HQ Fable CONFIRM |
+| F-4 | MPP L-DES: "and $q=q_n(M)$ for some $1\le M\le\sqrt n/\log n$ (Thm S: $M=1$). Put $q'=\min(q,p)$." | Opus finding; text Lead-A | HQ Astra CONFIRM ("matches B2(e)'s window and covers both theorem applications") |
+Package LOCKED v1.0 in the lock commit.

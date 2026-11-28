@@ -1,7 +1,8 @@
-# LOCKED STATEMENTS: final assumptions A1–A10 and final theorem list (Wave 1 Lead-A, v0.5, 2026-11-28)
+# LOCKED STATEMENTS: final assumptions A1–A10 and final theorem list (Wave 1 Lead-A, v1.0 LOCKED, 2026-11-28)
 
-**Status: DRAFT v0.5 (v0.4 + Plan Council R2 findings, all ADOPTED; see `council/RESPONSE_R1.md`, `council/RESPONSE_R2.md`) for Plan Council R3 (bar ≥ 8.5 for statements, Handbook rule 9).** Nothing is locked until the council clears it and the Theory
-Manager has ruled on every finding.
+**Status: LOCKED v1.0 (2026-11-28).** Plan Council PASSED at R3 (Opus 8.9/8.8, Sol 8.8/8.7, Neon 9.4/9.2; 0 open blocking;
+bars 8.5 statements / 8.0 plan, Handbook rule 9). The Theory Manager ruled on every finding of R1–R3 (`council/RESPONSE_R1.md`,
+`council/RESPONSE_R2.md`, `council/R3_TRIAGE.md`). Any change to A1–A10 or to a theorem statement now needs a new council review.
 Sources: HQ curated packet `Theory_work/Wave3/HQ_ADVISORS_2026-11-28/CURATED_PACKET.md` (= "the packet"; §n = its
 sections) and its five supporting files. Current draft: Writing `sections/03_theory.tex` at writing/main `df9da1e6`
 (the "draft"; copy at `.rc_tmp/leadA/03_theory_df9da1e6.tex`, untracked). Proof sources: listed per theorem in
@@ -247,8 +248,7 @@ per-$n$ bound $E\delta_n\le Cr_n+P(\mathcal A_n^c)$. It needs its own line check
 **(math)** Assume A1–A6 with $1\le s_0\le s$, and A7′(a). If $b_{\min}\ge\underline b$ for a fixed $\underline b>0$ (a
 **standardised** lower bound; a fixed raw effect with $\operatorname{sd}(x_j)\to0$ can be undetectable), the conclusions of
 Thm S(b) hold. (Apply Thm S(b) with $C_\beta:=C_{\rm sel}+1$. Since $\log(p\sqrt n)\le(A+\tfrac12)\log n$, A7′(b) then holds at
-every $n\ge3$ with $C_\beta\sqrt{(A+\tfrac12)\log n/n}\le\varphi\,\underline b$, so here $n_\beta$ depends only on
-$(\underline b,\varphi,A,s)$.)
+every $n\ge3$ with $C_\beta\sqrt{(A+\tfrac12)\log n/n}\le\varphi\,\underline b$, so here $n_\beta\le n^*(\underline b,\varphi,A,s)$.)
 **(plain English)** If every true standardised effect is at least a fixed size, the true model is recovered exactly.
 **Note (nesting).** Cor S1 replaces the draft's Thm 3.2, but its hypotheses do not contain the old ones. The old
 theorem assumed a fixed floor on one prescribed window of $5(A+1)(s_0+1)\log n$ predictors. Cor S1 assumes A4–A5 in
@@ -260,7 +260,7 @@ that Cor S1 generalises the old theorem. *Supplement remark:* in the per-$n$ for
 (A4 and A5 on sets of at most $q_n(1)$, and A7′(a)) at every $n\ge3$ with
 $\min\{p,\lceil C_q\log n\rceil\}\le5(A+1)(s_0+1)\log n$, where $C_q$ is computed at $s$. A sufficient condition is
 $C_q+1/\log n\le5(A+1)(s_0+1)$. It holds for $s=s_0\ge2$ and every $A\ge1$, and for $s=s_0=1$ when $A\ge1.1$ and $n\ge8$
-(at $A=1.03$ only for $\log n\ge64$); it fails at every $n$ for $s=s_0=1$ with $A\le1.027$ (when $p>\lceil C_q\log n\rceil$), and when $s>s_0$. No implication is claimed for the effect
+(at $A=1.03$, for example, when $\log n\ge64$); it fails at every $n$ for $s=s_0=1$ with $A\le1.027$ (when $p>\lceil C_q\log n\rceil$), and it can fail when $s>s_0$. No implication is claimed for the effect
 conditions (the old ones are raw bounds, the new ones standardised).
 
 ### Thm M — Misspecification: fixed candidates, any response law (SL Thm 4, Cor 2)

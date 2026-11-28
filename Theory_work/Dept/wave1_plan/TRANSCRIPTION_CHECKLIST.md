@@ -1,4 +1,4 @@
-# TRANSCRIPTION CHECKLIST (Wave 2 proofs → paper and supplement) — Lead-A v0.5, 2026-11-28 (R1 and R2 findings adopted)
+# TRANSCRIPTION CHECKLIST (Wave 2 proofs → paper and supplement) — Lead-A v1.0 LOCKED, 2026-11-28 (R1–R3 findings ruled; Plan Council PASSED at R3)
 
 Every Wave 2 proof file and every Writing transcription is ticked against this list before council review. T-1 to T-5
 are the packet's §4 (they must survive transcription); T-6 onwards are added by Lead-A from the proof plan.

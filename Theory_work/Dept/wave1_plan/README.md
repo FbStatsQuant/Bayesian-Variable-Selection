@@ -3,6 +3,18 @@
 Owner's definition of done: (1) every assumption is accepted company-wide (Plan Council ≥ 8.0 + Manager rulings),
 then (2) every targeted theorem has a PROMISING, council-reviewed proof (Wave 2).
 
+**Status: LOCKED v1.0 (2026-11-28). Step (1) done:** Plan Council PASSED at R3 (Opus 8.9/8.8, Sol 8.8/8.7,
+Neon 9.4/9.2; 0 open blocking), every R1–R3 finding ruled by the Theory Manager.
+
+**Wave 2 reading list (each lead reads all of the first three):**
+- `LOCKED_STATEMENTS.md`: the A1–A10 and theorem statements you prove, verbatim; §0 (conventions, threshold convention).
+- `MASTER_PROOF_PLAN.md` §0 (PROMISING), §1 (shared-lemma interface contract), §5 (common requirements) and your section: **Lead-S** §2 (Thm S, Cor S1; S-1…S-4,
+  S-4alt optional); **Lead-M** §3 (Thm M, Cor M1; M-1…M-5); **Lead-D** §4 (Thm D; D-1…D-4, L-DES, L-SIZE-S).
+- `TRANSCRIPTION_CHECKLIST.md` (T-1 … T-34) before every council submission.
+- `RECONCILIATION.md` for the status of each cited proof file.
+- **Lead-L (Wave 3, gated until HQ GO):** `LEAN_PLAN.md`.
+- Council history: `council/RESPONSE_R1.md`, `council/RESPONSE_R2.md`, `council/R3_TRIAGE.md`.
+
 | File | Content |
 |---|---|
 | `LOCKED_STATEMENTS.md` | final A1–A10 (A7′, A9′), with math, plain English and changes; final theorems Thm D, Thm S (a)/(b), Cor S1, Thm M, Cor M1 |
