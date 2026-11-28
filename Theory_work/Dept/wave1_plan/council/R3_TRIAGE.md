@@ -50,3 +50,16 @@ is closed by F-1/F-2. Wording only, so no further council round.
 | F-3 | LS Cor S1: "so here $n_\beta\le n^*(\underline b,\varphi,A,s)$." | Sol/Opus finding; text Lead-A | HQ Fable CONFIRM |
 | F-4 | MPP L-DES: "and $q=q_n(M)$ for some $1\le M\le\sqrt n/\log n$ (Thm S: $M=1$). Put $q'=\min(q,p)$." | Opus finding; text Lead-A | HQ Astra CONFIRM ("matches B2(e)'s window and covers both theorem applications") |
 Package LOCKED v1.0 in the lock commit.
+
+## Post-lock erratum (LOCK v1.0.1), Manager rulings, no council round
+Source: Dept Fable 5.2 adviser, `.rc_tmp/leadA/ADV_R2_FABLE.md` rev 3 (arrived after the v1.0 lock 13ff8109). Credit:
+**Dept Fable**. Verified by Lead-A against the draft `03_theory.tex` l.142–144.
+| ID | Ruling | Change (LOCKED_STATEMENTS.md) |
+|---|---|---|
+| E5(2) erratum | ADOPT | Cor S1 supplement remark: the false "(the old ones are raw bounds, the new ones standardised)" → "The effect conditions need no comparison: both statements assume the same standardised conditions, A6 and $b_{\min}\ge\underline b$ (draft l.103–105, 142–144). So this remark concerns the design conditions only." |
+| E1 | ADOPT (condition met: the Cor M1 math already assumes A10 and $2\le|\mathcal C|\le n^A$, so this aligns the plain English only) | Cor M1 plain English (i): "Under A10 and the candidate A3–A6" |
+| E2 | ADOPT | A7′(b): onset index $n_\beta$ declared where the assumption is stated |
+| E3 | ADOPT | Thm S(b): "(from its index $n_\beta$ on), so that $J_n=S_0$ for $n\ge n_\beta$" |
+| E6 | ADOPT | Cor S1 supplement remark: A5 "with $c_\psi=\varphi^2$" |
+| E4, E5(1), E5(3) | no action | duplicates of F-3, F-1, F-2 (already in v1.0) |
+No theorem, assumption content or proof route changed.

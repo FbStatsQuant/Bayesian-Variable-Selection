@@ -1,6 +1,6 @@
-# LOCKED STATEMENTS: final assumptions A1–A10 and final theorem list (Wave 1 Lead-A, v1.0 LOCKED, 2026-11-28)
+# LOCKED STATEMENTS: final assumptions A1–A10 and final theorem list (Wave 1 Lead-A, v1.0.1 LOCKED, 2026-11-28)
 
-**Status: LOCKED v1.0 (2026-11-28).** Plan Council PASSED at R3 (Opus 8.9/8.8, Sol 8.8/8.7, Neon 9.4/9.2; 0 open blocking;
+**Status: LOCKED v1.0.1 (2026-11-28; v1.0 = 13ff8109 plus the post-lock erratum in `council/R3_TRIAGE.md`).** Plan Council PASSED at R3 (Opus 8.9/8.8, Sol 8.8/8.7, Neon 9.4/9.2; 0 open blocking;
 bars 8.5 statements / 8.0 plan, Handbook rule 9). The Theory Manager ruled on every finding of R1–R3 (`council/RESPONSE_R1.md`,
 `council/RESPONSE_R2.md`, `council/R3_TRIAGE.md`). Any change to A1–A10 or to a theorem statement now needs a new council review.
 Sources: HQ curated packet `Theory_work/Wave3/HQ_ADVISORS_2026-11-28/CURATED_PACKET.md` (= "the packet"; §n = its
@@ -91,7 +91,8 @@ but no faster than $1-c_\psi/n$.
   $\{1,\dots,p\}$, so their size is automatically at most $\min\{p,s_0+j_0\}$.
 - **(b) Beta-min.** $\varphi\,b_{\min}\ge C_\beta\sqrt{\log(p\sqrt n)/n}$ for a fixed constant $C_\beta$. The
   assumption only names $C_\beta$; the quantifier "$C_\beta>C_{\rm sel}(s,A)$" sits in the theorem (Fable memo 1.5). With
-  $\varphi$ inside, $C_{\rm sel}$ depends only on $(s,A)$.
+  $\varphi$ inside, $C_{\rm sel}$ depends only on $(s,A)$. The condition may hold only from some index on; $n_\beta$ is the
+  least integer such that (b) holds at every $n\ge n_\beta$ ($n_\beta=1$ if it holds at every $n$; §0, Thm S note 5).
 
 *Plain English:* (a) the true predictors, together with any small group of other predictors (about $(2A+1)$ times the
 size of the true model), are not nearly collinear: none of them is strongly explained by the rest. (b) Every true effect exceeds
@@ -205,7 +206,7 @@ $C_{\rm sel}(s,A):=4\sqrt{c_0(s,A)}$.
 - **(a) Inclusion of strong predictors, with no lower bound on the other effects.** Let
   $J_n:=\{j\in S_0:\ \varphi\,b_j\ge C_\beta\sqrt{\log(p\sqrt n)/n}\}$, a deterministic set. Then
   $\Pi(S\supseteq J_n\mid D_n)=1-O_P(r_n)$. Hence $\max_{j\in J_n}(1-\mathrm{PIP}_j)=O_P(r_n)$ (vacuous if $J_n=\emptyset$).
-- **(b) Exact selection.** If also A7′(b) holds with this $C_\beta$, so that $J_n=S_0$, then
+- **(b) Exact selection.** If also A7′(b) holds with this $C_\beta$ (from its index $n_\beta$ on), so that $J_n=S_0$ for $n\ge n_\beta$, then
   $$1-\Pi(S_0\mid D_n)=O_P(r_n),\qquad \max_{1\le j\le p}|\mathrm{PIP}_j-\mathbf 1\{j\in S_0\}|\le1-\Pi(S_0\mid D_n),$$
   and $P^*(\mathrm{HPM}=\mathrm{MPM}=S_0)\to1$.
 
@@ -257,11 +258,12 @@ $c\le5(A+1)(s_0+1)$. (The proof window $C_q\log n$ is not in general wider than 
 $69.2\log n$ against $90\log n$.) This is a deliberate simplification (packet §2 drops the old form); no claim is made
 that Cor S1 generalises the old theorem. *Supplement remark:* in the per-$n$ form with the single window $q_n(1)$, the old **design-window** conditions
 (sub-Gaussian directions and the fixed floor on sets of at most $5(A+1)(s_0+1)\log n$ predictors) imply the new ones
-(A4 and A5 on sets of at most $q_n(1)$, and A7′(a)) at every $n\ge3$ with
+(A4 and A5 on sets of at most $q_n(1)$, the latter with $c_\psi=\varphi^2$, and A7′(a)) at every $n\ge3$ with
 $\min\{p,\lceil C_q\log n\rceil\}\le5(A+1)(s_0+1)\log n$, where $C_q$ is computed at $s$. A sufficient condition is
 $C_q+1/\log n\le5(A+1)(s_0+1)$. It holds for $s=s_0\ge2$ and every $A\ge1$, and for $s=s_0=1$ when $A\ge1.1$ and $n\ge8$
-(at $A=1.03$, for example, when $\log n\ge64$); it fails at every $n$ for $s=s_0=1$ with $A\le1.027$ (when $p>\lceil C_q\log n\rceil$), and it can fail when $s>s_0$. No implication is claimed for the effect
-conditions (the old ones are raw bounds, the new ones standardised).
+(at $A=1.03$, for example, when $\log n\ge64$); it fails at every $n$ for $s=s_0=1$ with $A\le1.027$ (when $p>\lceil C_q\log n\rceil$), and it can fail when $s>s_0$. The effect conditions need no
+comparison: both statements assume the same standardised conditions, A6 and $b_{\min}\ge\underline b$ (draft `03_theory.tex`
+l.103–105, 142–144). So this remark concerns the design conditions only.
 
 ### Thm M — Misspecification: fixed candidates, any response law (SL Thm 4, Cor 2)
 
@@ -308,7 +310,7 @@ $(x_{\mathcal C},\beta^{\mathcal C},\sigma^2_{\mathcal C})$ in place of $(x,\bet
 **(plain English)** If the measured candidates leave Gaussian noise behind, the candidate problem is itself a Gaussian
 linear model, with coefficients $\beta^{\mathcal C}$ and noise variance $\sigma^2_{\mathcal C}$. So Thm D and Thm S
 apply to it, each under its own hypotheses, and nothing more is claimed.
-(i) Under the candidate A4–A6, the posterior concentrates on joint laws of $(x_{\mathcal C},y)$ within
+(i) Under A10 and the candidate A3–A6, the posterior concentrates on joint laws of $(x_{\mathcal C},y)$ within
 $\sqrt{M\log n/n}$ of $f_0$, the law built from the best linear predictor from the candidates. This concerns the fitted
 law only: it says nothing about which candidates are selected, or about individual coefficients.
 (ii)(a) Under the candidate small-set floor A7′(a), every candidate whose projected effect $b^{\mathcal C}_j$ clears the
