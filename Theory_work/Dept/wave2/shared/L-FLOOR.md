@@ -4,18 +4,20 @@
 Base: LOCK v1.0.1 (`dept/theory` f47c99eb). Interface: `Theory_work/Dept/wave1_plan/MASTER_PROOF_PLAN.md` §1 row L-FLOOR
 (frozen). This file is the fresh statement **B3′** that replaces `Theory_work/Wave3/W3-DIST/work/E_bridges/B3.md`
 (sha 2caeb0ea293b1e43, VERSION DRIFT, `RECONCILIATION.md` D16) for the selection proof. It is written forward and does
-not cite B3; it re-uses B3's arithmetic (Steps 0, 3, 4) with the changes S-2, S-3 and amendments A-1, A-2 of the plan
+not cite B3; it re-uses B3's arithmetic (Steps 0, 3, 4) with the changes S-2, S-3 and amendment A-1 of the plan
 built in. Consumers: Lead-S (`wave2/S/PROOF.md`), Lead-M (Cor M1(ii), applied to the candidate problem).
 
 Conventions. Paper assumptions A1–A7′ as in `LOCKED_STATEMENTS.md` (= [LS]) §1. Paths relative to `Theory_work/`.
 Shas: first 16 hex of the LF-normalised sha-256. Labels of the W3-DIST bridges are the W3-DIST reader labels; the
 crosswalk (T-25) is: B1's (SG₁) and B2-core's (SG_q) = paper **A4** restricted to sets of size 1 and of size $\le q$
 (B1/B2-core's $K$ = paper $L$); B2's (A4_q) = paper **A5** on sets of size $\le q$; B1(c)'s "reader (A5)"
-$|\beta^*_j|\operatorname{sd}(x_j)\le\bar b\sigma_*$ = paper **A6**; paper A2 gives $|\operatorname{supp}\beta^*|\le s$.
+$|\beta^*_j|\operatorname{sd}(x_j)\le\bar b\sigma_*$ = paper **A6**; paper A2 gives $|\operatorname{supp}\beta^*|\le s$, and paper A2 and A3 together give [DIST] (A2). In full, paper A4/A5/A6
+correspond to [DIST] (A3)/(A4)/(A5). B3's "(A4)" denotes the DIST logarithmic-window floor and "(A6)(a)" its old
+bounded-window floor; here the bounded-window step uses paper A7′(a).
 
 ## Setting and notation
 
-Unit-noise problem (after L-SCALE, see `wave2/S/PROOF.md` Step 0): $\alpha^*=0$, $\sigma_*=1$, $y=x^\top\beta^*+\varepsilon$,
+Unit-noise problem (after the reduction of `Dept/wave2/S/PROOF.md` Step 0, which uses L-SCORE(1)(e)): $\alpha^*=0$, $\sigma_*=1$, $y=x^\top\beta^*+\varepsilon$,
 $\varepsilon\sim N(0,1)$ independent of $x$; so $b_j=|\beta^*_j|\operatorname{sd}(x_j)$. Raw design $X^r$ ($n\times p$,
 rows i.i.d. copies of $x$); $C=I-\mathbf 1\mathbf 1^\top/n$; $\hat s_j^2=\|Cx^r_j\|^2/(n-1)$; on $\{p_{\rm ret}=p\}$:
 $D_x=\operatorname{diag}(\hat s_j)$, $X=CX^rD_x^{-1}$ (centred, $\|x_j\|^2=n-1$), $\theta^*=D_x\beta^*$, $\mu=CX^r\beta^*=X\theta^*$,
@@ -43,6 +45,11 @@ $$n\ge\max\{3,\ 2s,\ n_B(s,A,L)\},\qquad\text{A4 and A5 hold at this } n \text{ 
 
 - **(o) Probability.** $P(\mathcal A_n^c)\le4p\,e^{-c_1n/L^4}+e^{-c_2n/L^4}\le5n^Ae^{-c_2n/L^4}$.
 
+**Deterministic interface.** Items (i)–(vii) below hold on $\mathcal A_n$ already for $n\ge\max\{3,2s\}$ under the unit-noise
+setting, A2, A3, A6, A7′(a), positive finite population variances, and A5 through $q_n$ at this row. The current-row A4
+window and $n_B$ enter the probability bound (o) only. In general response units, (v) reads
+$(\hat s_j\beta_j^*)^2\ge\sigma_*^2b_j^2/2$ for every $j$.
+
 On $\mathcal A_n$:
 - **(i)** $p_{\rm ret}=p\ge2$; $\operatorname{supp}\theta^*=S_0$, $|\operatorname{supp}\theta^*|=s_0$, and $s_0\le K$.
 - **(ii) (E; $M_E$):** $\|\mu\|^2\le nM_E$.
@@ -60,20 +67,20 @@ On $\mathcal A_n$:
 The constants $(M_E,\varphi_0,g_0,c)$ depend only on $(s,\bar b,\varphi,c_\psi,C_\beta)$; they are common to all $n$, all
 $p\in[2,n^A]$ and all $s_0\in\{1,\dots,s\}$.
 
-## Results used (checked; statements quoted)
+## Results used (checked excerpts; notation normalised, omissions marked)
 
 | ID | file @ sha | registry / check | statement used |
 |---|---|---|---|
-| B1 | `Wave3/W3-DIST/work/E_bridges/B1.md` @ 9c06b7ffabb109ce | `INFRA/registry/claims.tsv:500` PROVED-CHECKED; Sol `L4_sol_E.md` VERIFIED; council R2 | "(a) K ≥ 1, and for n ≥ 3: P(𝓔₁ᶜ) ≤ 4p·exp(−c₁n/K⁴) with c₁ = 1/576. (b) On 𝓔₁ no column is constant in the sample: p_ret = p, and θ*_j = ŝ_jβ*_j ≠ 0 iff β*_j ≠ 0, so S₀ = supp β* … (c) Suppose in addition \|supp β*\| ≤ s and \|β*_j\|·sd(x_j) ≤ b̄σ* for every j … On 𝓔₁: ‖μ‖² ≤ 2s²b̄²σ*²(n − 1) ≤ n·(2s²b̄²)σ*²" (`B1.md:10-17`), under (SG₁) "E exp(λz_j) ≤ exp(K²λ²/2)" |
-| B2-core | `…/B2core.md` @ 77eaa30c4d7ba5ef | `claims.tsv:501` PROVED-CHECKED; Sol `L4_sol_E.md` VERIFIED | "If q′·log(ep/q′) ≤ c₂n/K⁴ with c₂ = 10⁻⁵, then P(𝓔₂(q)) ≥ 1 − exp(−c₂n/K⁴). On 𝓔₂(q), for every u with at most q nonzero entries, uᵀΣ̂^z u ≥ ½uᵀΓu" (`B2core.md:12-16`), under (SG_q) "E exp(λuᵀz) ≤ exp(K²λ²Var(uᵀz)/2)"; Remark (3): 𝓔₂(q) is measurable |
-| B2 | `…/B2.md` @ 5c1328b5bad99922 | `claims.tsv:502` PROVED-CHECKED; Sol `L4_sol_E.md` VERIFIED-WITH-AMENDMENTS (statement wording) | (a) "λ_min(G_T) ≥ c_ψ/4 ≥ g₀ for every T with 1 ≤ \|T\| ≤ q" under (A4_q) "λ_min(Corr(x_T)) ≥ c_ψ/n for every T ⊆ [p] with 1 ≤ \|T\| ≤ q", on 𝓔₁ ∩ 𝓔₂(q); proof identity "G_T = n·Λ_TΣ̂^z_TΛ_T", Λ_T = diag(sd(x_j)/ŝ_j) (`B2.md:24`, `:48`); (e) the probability bound and $n_B$ (`B2.md:32-35`) |
-| W3P §0 | `Wave3/W3-POST/STATEMENT.md` @ 48d0db53bdb1adaa | `claims.tsv:344` (Thm 1, council C3) | "for s₀ ≥ 1, ω ≥ 0: m♯_n(ω) ≤ min{K, s₀ + ⌈(log C(p, s₀) + ((s₀+1)/2) log n + ω)/log 2⌉}" and "m♯_n := m♯_n(½ log n)" (`:36-39`, source [T03R] E2(ii), `claims.tsv:477-481` PROVED-CHECKED) |
+| W3-DIST:B1@1.0.3 | `Wave3/W3-DIST/work/E_bridges/B1.md` @ 9c06b7ffabb109ce | `INFRA/registry/claims.tsv:500` PROVED-CHECKED; Sol `L4_sol_E.md` VERIFIED; council R2 | "(a) K ≥ 1, and for n ≥ 3: P(𝓔₁ᶜ) ≤ 4p·exp(−c₁n/K⁴) with c₁ = 1/576. (b) On 𝓔₁ no column is constant in the sample: p_ret = p, and θ*_j = ŝ_jβ*_j ≠ 0 iff β*_j ≠ 0, so S₀ = supp β* … (c) Suppose in addition \|supp β*\| ≤ s and \|β*_j\|·sd(x_j) ≤ b̄σ* for every j … On 𝓔₁: ‖μ‖² ≤ 2s²b̄²σ*²(n − 1) ≤ n·(2s²b̄²)σ*²" (`B1.md:10-17`), under (SG₁) "E exp(λz_j) ≤ exp(K²λ²/2)" |
+| W3-DIST:B2core@1.0.3 | `…/B2core.md` @ 77eaa30c4d7ba5ef | `claims.tsv:501` PROVED-CHECKED; Sol `L4_sol_E.md` VERIFIED | "If q′·log(ep/q′) ≤ c₂n/K⁴ with c₂ = 10⁻⁵, then P(𝓔₂(q)) ≥ 1 − exp(−c₂n/K⁴). On 𝓔₂(q), for every u with at most q nonzero entries, uᵀΣ̂^z u ≥ ½uᵀΓu" (`B2core.md:12-16`), under (SG_q) "E exp(λuᵀz) ≤ exp(K²λ²Var(uᵀz)/2)"; Remark (3): 𝓔₂(q) is measurable |
+| W3-DIST:B2@1.0.3 | `…/B2.md` @ 5c1328b5bad99922 | `claims.tsv:502` PROVED-CHECKED; Sol `L4_sol_E.md` VERIFIED-WITH-AMENDMENTS (statement wording) | (a) "λ_min(G_T) ≥ c_ψ/4 ≥ g₀ for every T with 1 ≤ \|T\| ≤ q" under (A4_q) "λ_min(Corr(x_T)) ≥ c_ψ/n for every T ⊆ [p] with 1 ≤ \|T\| ≤ q", on 𝓔₁ ∩ 𝓔₂(q); the consequence $G_T=n\Lambda_T\hat\Sigma^z_T\Lambda_T$ of its proof, Λ_T = diag(sd(x_j)/ŝ_j) (`B2.md:19-24`, `:45-48`); (e) the probability bound and $n_B$ (`B2.md:32-35`) |
+| W3-POST:Thm-1@1.0.2 (§0) | `Wave3/W3-POST/STATEMENT.md` @ 48d0db53bdb1adaa | `claims.tsv:344` (Thm 1, council C3) | "for s₀ ≤ K, s₀ ≥ 1 and ω ≥ 0: m♯_n(ω) ≤ min{K, s₀ + ⌈(log C(p, s₀) + ((s₀+1)/2) log n + ω)/log 2⌉}" and "m♯_n := m♯_n(½ log n)" (`:36-39`, source [T03R] E2(ii), `claims.tsv:477-481` PROVED-CHECKED) |
 
 ## Proof
 
 **Step 0 (window and onset).** For $n\ge3$, $\log n\ge1$, so $\lceil C_q\log n\rceil\le C_q\log n+1\le(C_q+1)\log n$: every
-set of at most $q_n$ predictors is a sparse set with $c=C_q+1$, and by A4–A5 ([LS] §1, "for every fixed $c$ there is
-$n_c$") (H$_n$) holds for $n\ge n_{C_q+1}$. In B1/B2-core terms: A4 with $w=e_j$ (a set of one predictor; $1\le(C_q+1)\log n$)
+set of at most $q_n$ predictors is a sparse set with $c=C_q+1$. By A4–A5 ([LS] §§0–1, for every fixed $c>0$ there is
+$n_c$), the window clause of (H$_n$) holds for $n\ge\max\{3,n_{C_q+1}\}$. Thus (H$_n$) holds for $n\ge\max\{3,2s,n_B,n_{C_q+1}\}$. In B1/B2-core terms: A4 with $w=e_j$ (a set of one predictor; $1\le(C_q+1)\log n$)
 and $\operatorname{Var}(\zeta_j)=1$ is (SG₁) with $K=L$; A4 on sets of size $\le q_n$ is (SG$_{q_n}$) with $K=L$ (here
 $\operatorname{Var}(u^\top\zeta)=u^\top\Gamma u$, $\Gamma=\operatorname{Corr}(x)$); A5 on sets of size $\le q_n$ is
 $\lambda_{\min}\{\operatorname{Corr}(x_T)\}\ge c_\psi/n$, i.e. (A4$_{q_n}$) of B2. A4's first clause gives
@@ -112,9 +119,10 @@ $$s_0+m^\sharp_n\le2s_0+1+\frac{s_0A+\frac{s_0+2}2}{\log2}\log n\le2s+1+\frac{sA
 Since $C_q\log n=\frac{2sA+4s+8}{\log2}\log n$ and $\frac{\log n}{\log2}\ge1$,
 $C_q\log n-(2s+1+\frac{sA+s/2+1}{\log2}\log n)=\frac{sA+\frac72s+7}{\log2}\log n-(2s+1)\ge sA+\frac32s+6>0$.
 So $s_0+m^\sharp_n\le\lceil C_q\log n\rceil$, and $|T|\le\min\{p,s_0+m^\sharp_n\}\le\min\{p,\lceil C_q\log n\rceil\}=q_n$. (The
-unclipped inequality $s_0+m^\sharp_n\le q_n$ is false when $q_n=p$; e.g. $p=2$, $s_0=1$, $n=100$: $m^\sharp_n=2$, $q_n=2$ — B3
+unclipped inequality $s_0+m^\sharp_n\le q_n$ can fail when $q_n=p$; e.g. $p=2$, $s_0=1$, $n=100$: $m^\sharp_n=2$, $q_n=2$ — B3
 Amendment A-1. Only the clipped form is used.) $T\neq\emptyset$ and $1\le|T|\le q_n$, so B2(a) on $\mathcal E_1\cap\mathcal E_2(q_n)$
-gives $\lambda_{\min}(G_T)\ge c_\psi/4\ge g_0$. *[Lean: tier 1 arithmetic + B2(a) (tier 3 via P3).]*
+gives $\lambda_{\min}(G_T)\ge c_\psi/4\ge g_0$ by its deterministic Rayleigh-quotient calculation (`B2.md:45-52`), using only the
+event and the current-row A5 floor. *[Lean: tier 1 arithmetic + B2(a) (tier 3 via P3).]*
 
 **Step 5 ((vi); KEY S-2).** Let $j\in J_n$, so $\varphi^2b_j^2\ge C_\beta^2\log(p\sqrt n)/n$. By (v) and $\varphi_0^2=\varphi^2/4$,
 $$\theta^{*2}_j\,\frac{n\varphi_0^2}{\log n}\ \ge\ \frac{b_j^2}{2}\cdot\frac{\varphi^2}{4}\cdot\frac n{\log n}\ \ge\ \frac{C_\beta^2}{8}\cdot\frac{\log(p\sqrt n)}{\log n}\ \ge\ \frac{C_\beta^2}{16}=c,$$
@@ -126,7 +134,8 @@ so $J_n=S_0\subseteq J^{\rm samp}_n(c)\subseteq S_0$, which is BM($c$) with $\si
 
 **Step 6 ((vii); KEY S-5 part).** $\mathcal E_1$ is defined by finitely many continuous functions of $X^r$; $\mathcal E_2(q_n)$ is
 measurable (B2-core Remark 3). On $\{p_{\rm ret}=p\}$, $X=CX^rD_x^{-1}$ and $\theta^*=D_x\beta^*$ are continuous in $X^r$
-($\hat s_j>0$ there) and $\beta^*$ is deterministic; $J^{\rm samp}_n(c)$ is a finite union of such Borel conditions. $J_n$
+($\hat s_j>0$ there) and $\beta^*$ is deterministic; for each $j\in S_0$ the condition $\theta^{*2}_j\ge c\log n/(n\varphi_0^2)$ is Borel, so $J^{\rm samp}_n(c)$ is Borel as a map into
+$2^{[p]}$ with its discrete σ-algebra. $J_n$
 depends on $(\beta^*,\operatorname{sd}(x_j),\varphi,C_\beta,n,p)$ only. No response quantity enters (T-5). ∎
 
 ## What changed relative to B3 (for the line check S-3′)
@@ -134,8 +143,12 @@ depends on $(\beta^*,\operatorname{sd}(x_j),\varphi,C_\beta,n,p)$ only. No respo
 2. (F$_\lambda$) from the **anchored** A7′(a) on $\min\{p,s_0+j_0\}$, not from an all-subsets floor on $(2A+3)s+2$.
 3. (F$_w$) with the clip at $p$ (A-1), and a direct size bound for general $s_0\le s$ (B3 Step 0(2) did $s_0=s$ only).
 4. BM-∞ (Step 5 of B3) replaced by the fixed constant $c=C_\beta^2/16$ and the population/sample strong-set inclusion.
-5. No item-6 event $\mathcal A'_n$ and no replacement design: the consumer (`wave2/S/PROOF.md` Step 4) conditions on $X^r$
+5. No item-6 event $\mathcal A'_n$ and no replacement design: the consumer (`Dept/wave2/S/PROOF.md` Step 3) conditions on $X^r$
    and charges $\mathcal A_n^c$; nothing is claimed off $\mathcal A_n$ (A-2 is not needed on this route).
 
 ## Check record
-(pending: Sol line check S-3′)
+- **S-3′ Sol line check** (gpt-6.2-sol high, commit 5da5aea7, 2026-11-28; `Dept/wave2/S/LINECHECK_SOL.md`): Steps 1, 2, 3, 5
+VERIFIED; Steps 0, 4, 6 VERIFIED-WITH-AMENDMENTS (Step 0 onset sentence, SUBSTANTIVE; Step 4 "can fail", Step 6
+membership indicators, NITPICK). All amendments applied in this version.
+- Interface/quote audit: Astra (Lead-S adviser), 2026-11-28; fixes applied (deterministic interface paragraph, versioned
+IDs, crosswalk, line ranges).
