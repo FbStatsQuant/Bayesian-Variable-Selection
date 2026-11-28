@@ -73,7 +73,8 @@ for the unchanged fixed-design steps.
 - **S-1 (KEY: design event).** Define $\mathcal A_n=\mathcal E_1\cap\mathcal E_2(q_n)$ with $q_n=\min\{p,\lceil C_q\log n\rceil\}$
   (L-DES at level $M=1$). Show $P(\mathcal A_n^c)\le5n^Ae^{-c_2n/L^4}\to0$ ([B3] Step 6 (vii)). On $\mathcal A_n$:
   $p_{\rm ret}=p$; $|\operatorname{supp}\theta^*|=s_0$; $(E;2s^2\bar b^2)$; $(F_w;c_\psi/8)$ on $S_0\cup J$ with
-  $|S_0\cup J|\le\min\{p,s_0+m^\sharp_n\}\le q_n$ ([B3] Step 0 and Amendment A-1: **clip at $p$**).
+  $|S_0\cup J|\le\min\{p,s_0+m^\sharp_n\}\le q_n$ ([B3] Step 0 and Amendment A-1: **clip at $p$**). The threshold for $n$ is $\max\{n_{C_q+1},n_B,c/(c-c_0),2s,3\}$, with
+  $n_{C_q+1}$ the A4–A5 sequence threshold ([LS] §0 threshold convention).
 - **S-2 (KEY: new B3 step 5 with a fixed $c$).** On $\mathcal A_n$, $\theta^{*2}_j\ge b_j^2/2$. For $j\in J_n$ (the
   population strong set), $\varphi^2b_j^2\ge C_\beta^2\log(p\sqrt n)/n$, and $\log(p\sqrt n)\ge\tfrac12\log n$, so with
   $\varphi_0^2=\varphi^2/4$:
@@ -88,22 +89,29 @@ for the unchanged fixed-design steps.
 - **S-3′ (KEY: fresh line check of the modified bridge B3′).** [B3] is headed "DRAFT (by this seat, unchecked)" and is
   written for BM-∞ and exactly $s$ nonzero coefficients (Fable memo R1). B3′ = [B3] with S-2, S-3 and amendments A-1, A-2
   is a new statement and gets its own cross-family (Sol) line check before the PROMISING review.
-- **S-4 (assembly via L-RAND).** *Alternative spine (Fable R1), to be chosen by Lead-S:* drop the diagonal transfer.
-  Write one per-$n$ bound conditional on $(X,\theta^*)$ over the design event and integrate, e.g.
-  $E\delta_n\le Cr_n+P(\mathcal A_n^c)$ (`W3-POST2/lemmas/C_expectation.md:8-15`, case (i)). Nothing response-dependent
-  then enters before conditioning. Part (a) still uses T03♯(iv) per $n$. On $\mathcal A_n$ the hypotheses of L-T03♯ hold with common constants
-  $(M,\varphi_0,g_0,c)=(2s^2\bar b^2,\varphi/2,c_\psi/8,C_\beta^2/16)$. By L-RAND, T03♯(iv) gives
+- **S-4 (assembly via L-RAND; the primary route, Manager ruling R1).** On $\mathcal A_n$ the hypotheses of L-T03♯ hold
+  with common constants $(M,\varphi_0,g_0,c)=(2s^2\bar b^2,\varphi/2,c_\psi/8,C_\beta^2/16)$, and $|\operatorname{supp}\theta^*|=s_0$;
+  $\varepsilon$ is independent of $(X,\theta^*)$ by A1 (S-5). By L-RAND, T03♯(iv) gives
   $\Pi(S\not\supseteq J^{\rm samp}_n(c))=O_P(r_n)$, hence $\Pi(S\not\supseteq J_n)\le\Pi(S\not\supseteq J^{\rm samp}_n(c))+\mathbf 1_{\mathcal A_n^c}$,
-  which is (a). Under A7′(b), T03♯(i)–(iii) give (b), with L-POST for the PIPs, the HPM and the MPM. Replace the
-  replacement-design device of [B3] Amendment A-2 by the same device verbatim (it handles $p_{\rm ret}\ne p$ off
-  $\mathcal A_n$).
+  which is (a). Under A7′(b), T03♯(i)–(iii) give (b), with L-POST for the PIPs, the HPM and the MPM. Keep the
+  replacement-design device of [B3] Amendment A-2 verbatim: off $\mathcal A_n$ (where $p_{\rm ret}\ne p$ is possible) the
+  bound is stated for the replacement posterior $\Pi_{\rm repl}$, and the event $\mathcal A_n^c$ is charged to the failure
+  probability; form $m^\sharp_n$ only with $n\ge2s$ on the measurable completed-pair event.
+- **S-4alt (optional per-$n$ spine; Fable R1; not mandatory).** Write one per-$n$ bound conditional on $(X,\theta^*)$ over
+  the design event and integrate; nothing response-dependent enters before conditioning, and A-2 becomes unnecessary.
+  For (b): $E\delta_n\le Cr_n+P(\mathcal A_n^c)$ (`W3-POST2/lemmas/C_expectation.md:8-15`, case (i)). For (a) there is **no
+  checked per-$n$ source**: S-4alt needs a new KEY step **S-4a** (a per-$n$ tail bound for $\Pi(S\not\supseteq J^{\rm samp}_n(c))$
+  from the T03♯ items (C2), (C5), (C8), (C10) with item-specific tail bounds and Markov, maxed over the finitely many
+  $s_0$; Sol R1 sketch), with its own cross-family line check. If Lead-S takes S-4alt, [LS] Thm S note 5 may add the
+  per-$n$ remark; otherwise it stays in sequence form.
 - **S-5 (KEY: independence and measurability).** Verify that no step uses a response-dependent scaling before
   conditioning on the design (checklist T-5): $\theta^*=D_x\beta^*/\sigma_*$ is design-measurable, $J^{\rm samp}_n(c)$ is
   design-measurable, and $J_n$ is deterministic. Verify that the noise is independent of $(X,\theta^*)$ under A1.
 - **S-6 (Cor S1).** $b_{\min}\ge\underline b$ fixed ⇒ $\varphi b_{\min}\ge C_\beta\sqrt{\log(p\sqrt n)/n}$ for all large $n$
   (because $\log(p\sqrt n)/n\le(A+\tfrac12)\log n/n\to0$), for any $C_\beta$. Apply (b).
-- **Risks.** Low. Known traps: the window clip at $p$ (T-1); population vs sample strong sets (S-2); $s_0$ varying (S-0).
-  The fixed-design core is accepted; nothing new is probabilistic.
+- **Risks.** Low–medium until B3′ (S-3′) and the transfer are checked. Known traps: the window clip at $p$ (T-1);
+  population vs sample strong sets (S-2); $s_0$ varying (S-0); the $n_c$ dependence of the threshold (T-26).
+  The fixed-design core is accepted; nothing new is probabilistic on the primary route.
 - **Not in scope for Criterion 2:** the sharpened constant (packet §5; needs Astra's extra design estimate); $s_0=0$.
 
 ## 3. Lead-M: misspecification under A8 (Thm M), then Cor M1
@@ -113,28 +121,34 @@ Route (packet §3.2; Fable Phase 1 §B.3; Astra Phase 1; draft Conj. 3.6(a) proo
 models, and $K=|\mathcal C|$ once $n\ge2|\mathcal C|$, so every model has a fixed positive prior. Write everything on the
 a.s. event $\Omega_0$ of L-FIX (and of L-LIL in (iii)), and argue pathwise.
 
-- **M-1 (KEY: L-FIX, a.s. score asymptotics).** By the SLLN, the sample means and covariances of $(x_{\mathcal C},y)$
+- **M-1 (KEY: L-FIX, a.s. score asymptotics; under A8(a)).** By the SLLN, the sample means and covariances of $(x_{\mathcal C},y)$
   converge a.s. On the standardised scale, $Q_S/(n-1)\to(1-\rho_S^2)$. Also $G_S/n\to\operatorname{Corr}(x_S)\succ0$
-  (A8 nonsingular), so the ridge terms of $Q_S$ and $D_S$ are $O(1)$, and $\log D_S=|S|\log(n+1)+O(1)$. The
+  (A8 nonsingular), so $\log D_S=|S|\log(n+1)+O(1)$ a.s. (determinant scale, L-FIX), and
+  $Q^c_S-\mathrm{RSS}_S=O(1)$ a.s. on the response scale. The
   exceptional event (a constant column or response) eventually fails a.s., since $\operatorname{Var}(x_j)>0$ and
   $\operatorname{Var}(y)\ge\sigma^2_{\mathcal C}>0$. Write the explicit error terms, because M-2 and M-4 need their
   orders.
 - **M-2 (KEY: inclusion via a fixed risk gap).** If $S\not\supseteq S_0^{\mathcal C}$, then
   $\sigma_S^2>\sigma^2_{\mathcal C}$ (uniqueness of $\beta^{\mathcal C}$, since $\operatorname{Var}(x_{\mathcal C})\succ0$),
   i.e. $\rho_S^2<\rho^2_{\mathcal C}$. Compare $S$ with $\mathcal C$:
-  $\log\frac{\pi(S\mid y)}{\pi(\mathcal C\mid y)}\le O(1)+\tfrac{|\mathcal C|}2\log(n+1)-\nu\log\frac{Q_S}{Q_{\mathcal C}}$,
-  where $\nu\log(Q_S/Q_{\mathcal C})=\tfrac n2\log\frac{1-\rho_S^2}{1-\rho^2_{\mathcal C}}(1+o(1))\to\infty$ linearly in $n$. So
+  $\log\frac{\pi(S\mid y)}{\pi(\mathcal C\mid y)}\le O(1)+\tfrac{|\mathcal C|}2\log(n+1)-\nu\log\frac{2b_0+Q_S}{2b_0+Q_{\mathcal C}}$
+  (keep $2b_0$: dropping it would reverse the inequality, since $Q_S\ge Q_{\mathcal C}$; the difference is
+  $\nu\cdot O(1/n)=O(1)$ a.s. because $Q_{\mathcal C}/n\to1-\rho^2_{\mathcal C}>0$, so it is absorbed in the $O(1)$; R1 NEON-7), where
+  $\nu\log\frac{2b_0+Q_S}{2b_0+Q_{\mathcal C}}=\tfrac n2\log\frac{1-\rho_S^2}{1-\rho^2_{\mathcal C}}(1+o(1))\to\infty$ linearly in $n$. So
   every such $S$ has posterior mass $\to0$ a.s., which proves (ii). This is almost sure, a strengthening of SL Cor 2.
 - **M-3 (KEY: density; tied supersets are the crucial case).** Every superset of $S_0^{\mathcal C}$ has the same limiting
   score per observation, so M-2 cannot rank them. Density must therefore be proved separately within each containing
   model, then summed over the finite family (adviser memo, item 6). For $S\supseteq S_0^{\mathcal C}$ the population best linear predictor from $(1,x_S)$ is
   $(\alpha_{\mathcal C},\beta^{\mathcal C}|_S)$, with residual variance $\sigma^2_{\mathcal C}$ (the normal equations for
-  $S$ are a subset of those for $\mathcal C$). The conditional NIG posterior given $S$ has mean $\to$ the pseudo-true
-  value and spread $O(1/n)$ a.s.; map back to raw units with the a.s. convergent sample moments (continuity). Apply
+  $S$ are a subset of those for $\mathcal C$). The conditional NIG posterior given $S$ (L-SCORE(2)) has mean $\to$ the pseudo-true
+  value and conditional **variances** $O(1/n)$ a.s.; map back to raw units with the a.s. convergent sample moments (continuity). Apply
   L-HELL with $f^\dagger=f_0$ and $E\|x_{\mathcal C}\|^2<\infty$: $\Pi(d_H(f,f_0)>\epsilon\mid S,D_n)\to0$ for each such
   $S$. Combined with M-2 over finitely many models, this proves (i). Care points: the plug-in intercept
   $\bar y-\bar x^\top\beta$; the IG$(a_0,b_0)$ prior on the standardised scale (rate $b_0s_y^2$ in raw units); the
-  truncation $\min\{1,\cdot\}$ in L-HELL, which turns the mean error into a bounded dominated quantity.
+  truncation $\min\{1,\cdot\}$ in L-HELL, which turns the mean error into a bounded dominated quantity; at a fresh $x$
+  the raw prediction error contains the cross term between the coefficient error and the sample predictor centring
+  ($\bar x-Ex$), which → 0 a.s.; check convergence of the plug-in intercept and bound the population mean-error second
+  moment directly. One null set for all $\epsilon$: rational $\epsilon$ plus monotonicity (T-28).
 - **M-4 (KEY: exclusion).** For $S\supsetneq S_0^{\mathcal C}$, with $T=S_0^{\mathcal C}$: in the sample
   $y-\alpha_{\mathcal C}\mathbf 1-X_{\mathcal C}\beta^{\mathcal C}=u$ exactly ($u_i=\varepsilon_{\mathcal C,i}$). Since
   $\alpha_{\mathcal C}\mathbf 1+X_T\beta^{\mathcal C}_T$ lies in both column spans, the exact (ridge-free) gain is
@@ -142,17 +156,21 @@ a.s. event $\Omega_0$ of L-FIX (and of L-LIL in (iii)), and argue pathwise.
   where $Z_S=[\mathbf 1,X_S]$ is **raw and uncentred**. Then $Z_S^\top u=\sum_iZ_{i,S}u_i$ is an i.i.d. sum with mean 0
   (normal equations), and L-LIL gives $\|Z_S^\top u\|=O(\sqrt{n\log\log n})$. Also $(Z_S^\top Z_S/n)^{-1}\to(EZ_SZ_S^\top)^{-1}$
   (SLLN; nonsingular by A8). So the gain is $O(\log\log n)$ a.s. This form (adviser memo, item 6) avoids applying an
-  i.i.d. LIL to empirically centred products. Still to verify: $Q^c_S-\mathrm{RSS}_S=O_{\rm a.s.}(1)$ for the coded
-  ridge score. The ridge correction is $O(1)$, the prior
+  i.i.d. LIL to empirically centred products. The coded score is on the standardised scale: write the odds with
+  $Q_S=Q^c_S/s_y^2$; the IG rate on the response scale is $b_0s_y^2=O(1)$ a.s. (T-30). $Q^c_S-\mathrm{RSS}_S=O_{\rm a.s.}(1)$
+  (L-FIX). So the ridge correction is $O(1)$, the prior
   ratio is $O(1)$, and the Occam factor is $-\tfrac12|S\setminus T|\log n+O(1)$. Hence $\pi(S\mid y)/\pi(T\mid y)\to0$
   a.s.; with (ii), $\Pi(S_0^{\mathcal C}\mid D_n)\to1$ a.s., and L-POST gives HPM = MPM eventually.
   Moment bookkeeping: the intercept coordinate needs $Eu^2<\infty$ (automatic); the others need
   $E(x_j^2u^2)<\infty$, which is exactly the hypothesis of (iii).
 - **M-5 (Cor M1).** Under A9′, the rows $(x_{\mathcal C,i},y_i)$ satisfy A1 with $(\alpha_{\mathcal C},\beta^{\mathcal C},\sigma_{\mathcal C})$;
-  A10 is A2 for that problem; $|\mathcal C|\le n^A$ is A3. With the candidate A4–A6 (and A7′), apply Thm D and Thm S
-  verbatim. Here $f_0$ is the true joint density of $(x_{\mathcal C},y)$. Record that $\mathcal C$ is deterministic
+  A10 is A2 for that problem; $|\mathcal C|\le n^A$ is A3. With the candidate A4–A6, apply Thm D; with candidate A7′(a)
+  apply Thm S(a), and with candidate A7′(b) and $C_\beta>C_{\rm sel}(s_{\mathcal C},A)$ apply Thm S(b), all verbatim, in the
+  units of $\sigma_{\mathcal C}$ (T-29). Here $f_0$ is the true joint density of $(x_{\mathcal C},y)$. Record that $\mathcal C$ is deterministic
   (checklist T-9).
-- **Risks.** Low; everything is elementary (Fable R2 checked the leading terms: the ridge difference between nested
+- **Risks.** Low–medium: a new proof with no checked source for L-FIX or L-LIL, and four care points in M-3 (the
+  data-dependent rate $b_0s_y^2$, the plug-in intercept, the map to raw units, one null set for all $\epsilon$). Everything
+  is elementary (Fable R2 checked the leading terms: the ridge difference between nested
   supersets is $O(\log\log n/n)$ before the factor $\nu/(2b+Q)=O(1)$). Watch: (1) M-1's uniformity over the finitely many $S$ (fine pathwise); (2)
   the ridge in $Q_S$ vs the exact projection in M-4; (3) no use of a Gaussian likelihood identity (e.g. $E^*[m_b/f_0]=1$)
   anywhere, because the law is arbitrary.
@@ -169,18 +187,26 @@ the decisive steps and found no gap (`lemmas/X.md:63–180`, `work/B_transfer/T.
 - **D-1 (KEY: assumption translation).** Map the paper's A1–A6 onto [DIST] (A1)–(A5) (reader version, l.173–180): the
   paper's $L$ is [DIST]'s $K$ (sub-Gaussian constant); the paper's "sparse set for every fixed $c$" covers [DIST]'s
   window $q_n=\min\{p,\lceil C_qM\log n\rceil\}$ at each fixed $M$; the paper's A2+A3 is [DIST] (A2); the paper's A6 is
-  [DIST] (A5). State and prove the constant bookkeeping ($c_H$, $M_0$, and $n_0(M)$).
+  [DIST] (A5). Full label crosswalk: paper A4/A5/A6 = [DIST] (A3)/(A4)/(A5); paper A2+A3 = [DIST] (A2); [B3]'s "(A4)"
+  and "(A6)(a)" are DIST labels (B3 Remark 1) (T-25). State and prove the constant bookkeeping ($c_H$, $M_0$, and
+  $n_0(M)$, which depends on $n_c$ of A4–A5 at $c=C_qM+1$ and enforces $\sqrt n/\log n\ge M$ and $n\ge3$). Compare the
+  [DIST] statement carrier with the checked proof files (statement-carrier fidelity; RECONCILIATION §2).
 - **D-2 (KEY: the three survival items).** Show explicitly, with line references: (1) the capped comparison window covers
   $\min(p,m+s_0)$, with unions clipped at $p$ (T-1); (2) the sample-mean term $\bar\varepsilon^2$ appears in the
   population distance, via Lemma H's in-sample identity $n^{-1}\sum\Delta_i^2=\bar\varepsilon^2+\|\hat\mu-\mu\|^2/n$
-  ([DIST] l.326–327) (T-2); (3) $n_0$ may depend on $M$, so the statement is for each fixed $M\ge M_0$ (T-3).
+  ([DIST] l.326–327; L-HELL (H-id)) (T-2); (3) $n_0$ may depend on $M$, so the statement is for each fixed $M\ge M_0$,
+  with $\sqrt n/\log n\ge M$ (T-3). (4) (ND; $c_D$, $m_n(t)$) at $t=M\log n/C^2$ is L-DES(v) with $q=q_n(M)$ (B2:
+  $\lceil C_qM\log n\rceil\ge m_n(M\log n)+s$). Keep the posterior-size cutoff $d_1$ of `DIST12.md:23–64` separate from
+  $q_n$, and keep the weakening from $n^{-2c_HM}$ to $n^{-c_HM}$ explicit when absorbing the prefactor and the design failure.
 - **D-3 (KEY: exceptional events and $p_{\rm ret}$).** The domain event $\{p_{\rm ret}\ge2\}$, columns dropped, and a
   constant response: all inside the failure probability, uniformly ([DIST] l.28–33, reader Remark (3), l.264).
-- **D-4.** Assemble forward: L-SCALE → L-DES → DIST-1 at $t=M\log n/C^2$ → Theorem A(i). Cite Lemmas X, T, S, V by
-  ID@version from DEPS.tsv; write the assembly (Remarks (1)–(4), l.261–267) in full.
+- **D-4.** Assemble forward: L-SCALE → L-DES → DIST-1 at $t=M\log n/C^2$ → Theorem A(i). Cite Lemma X (self-contained
+  modulo [P1]: it proves the instances of Lemma V(a), the size tail and the good-model bound that it uses, `lemmas/X.md:10-13`),
+  Lemma T, and L-SIZE-S by ID@version and checked sha from DEPS.tsv / the registry; write the assembly (Remarks (1)–(4), l.261–267) in full.
 - **D-5 (optional).** The a.s. corollary for $c_HM>1$ (Borel–Cantelli), as a remark.
-- **Risks.** Low–medium. Fable led W3-DIST, so the D line check must be non-Fable (Sol). The transcription is long (Lemma X is the core), and the proof files' headers must agree with
-  DEPS.tsv first (RECONCILIATION.md).
+- **Risks.** Low–medium. Fable led W3-DIST, so the D line check must be non-Fable (Sol). The transcription is long
+  (Lemma X is the core). Header/registry reconciliation goes into per-ticket `STATUS.md` notes; the frozen proof files
+  are never edited (§5 item 6).
 
 ## 5. Common requirements for every Wave 2 proof file
 
