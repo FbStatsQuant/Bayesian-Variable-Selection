@@ -1,0 +1,62 @@
+% TARGET: sections/05b_tools.tex l.213–227 at c4255bef; ACTION: replace
+%         (the whole proof environment of Lemma~\ref{lem:B-hell}; the statement, l.192–211, is unchanged)
+% SOURCE: W3-DIST/work/B_transfer/H.md (H.4(a)–(c): pointwise bound; H.6: identity (H-id));
+%         Dept/wave2/shared/L-HELL.md (statement and use)
+% NEW BIB: none
+% ALSO:   after this replacement, delete in sections/05c_cited.tex l.8–9 the words
+%         "the pointwise bound in the proof of Lemma~\ref{lem:B-hell}(a), and Lemma~\ref{lem:B-hell}(b)".
+\begin{proof}
+(a) Both densities have the $x$-marginal $\Px$ and Gaussian conditional laws with Borel means; $\Delta$ is Borel because
+$\mu^\dagger$ is Borel and $x\mapsto\hat\alpha+x^\top\beta(\vartheta)$ is affine for fixed data.
+
+\emph{Affinity of two normal laws.} For $m_1,m_2\in\R$ and $w_1,w_2>0$,
+\[
+  \frac{(y-m_1)^2}{4w_1}+\frac{(y-m_2)^2}{4w_2}=\frac{(y-\bar m)^2}{2\bar w}+\frac{(m_1-m_2)^2}{4(w_1+w_2)},\qquad
+  \bar w:=\frac{2w_1w_2}{w_1+w_2},\quad \bar m:=\frac{w_2m_1+w_1m_2}{w_1+w_2},
+\]
+because both sides are quadratic in $y$ with the same leading coefficient $(w_1+w_2)/(4w_1w_2)$, the same minimiser
+$\bar m$, and the same minimum. Hence
+\begin{align*}
+  \int\sqrt{\phi(y;m_1,w_1)\phi(y;m_2,w_2)}\,dy
+  &=\frac{(2\pi\bar w)^{1/2}}{(2\pi)^{1/2}(w_1w_2)^{1/4}}\exp\Big\{-\frac{(m_1-m_2)^2}{4(w_1+w_2)}\Big\}\\
+  &=\Big(\frac{2\sqrt{w_1w_2}}{w_1+w_2}\Big)^{1/2}\exp\Big\{-\frac{(m_1-m_2)^2}{4(w_1+w_2)}\Big\}.
+\end{align*}
+Apply this for each $x$ with $(m_1,w_1)=(\hat\alpha+x^\top\beta(\vartheta),\sigma^2)$ and
+$(m_2,w_2)=(\mu^\dagger(x),\sigma_\dagger^2)$, and integrate over $\Px$ (Tonelli's theorem):
+\[
+  d_H^2(f_{S,\vartheta,\sigma^2},f^\dagger)=\E_x\{1-\mathsf a_\sigma\,\mathsf a_\mu(x)\},\qquad
+  \mathsf a_\sigma=\Big(\frac{2\sqrt{\sigma^2\sigma_\dagger^2}}{\sigma^2+\sigma_\dagger^2}\Big)^{1/2},\quad
+  \mathsf a_\mu(x)=\exp\Big\{-\frac{\Delta(x)^2}{4(\sigma^2+\sigma_\dagger^2)}\Big\}.
+\]
+
+\emph{Pointwise bound.} Both factors lie in $(0,1]$, so
+$1-\mathsf a_\sigma\mathsf a_\mu(x)=(1-\mathsf a_\sigma)+\mathsf a_\sigma\{1-\mathsf a_\mu(x)\}\le(1-\mathsf a_\sigma)+\{1-\mathsf a_\mu(x)\}$.
+Put $\mathsf q:=\sigma^2/\sigma_\dagger^2$. Since $0<\mathsf a_\sigma\le1$, we have $\mathsf a_\sigma\ge\mathsf a_\sigma^4=4\mathsf q/(1+\mathsf q)^2$, so
+\[
+  1-\mathsf a_\sigma\le1-\frac{4\mathsf q}{(1+\mathsf q)^2}=\frac{(\mathsf q-1)^2}{(\mathsf q+1)^2}\le(\mathsf q-1)^2 .
+\]
+Since $1-e^{-u}\le\min\{1,u\}$ for $u\ge0$ and $\sigma^2+\sigma_\dagger^2\ge\sigma_\dagger^2$,
+\[
+  1-\mathsf a_\mu(x)\le\min\Big\{1,\frac{\Delta(x)^2}{4(\sigma^2+\sigma_\dagger^2)}\Big\}\le\min\Big\{1,\frac{\Delta(x)^2}{4\sigma_\dagger^2}\Big\}.
+\]
+Adding the two bounds and integrating over $\Px$ gives the claim. The argument uses neither the linearity of
+$\mu^\dagger$ nor the model equation.
+
+\par(b) The set $S$ consists of retained columns, and $X_j=P^\perp_{\one}\Xr_j/d_j$ for every retained column $j$,
+by~\eqref{eq:standardise}. The $i$-th coordinate of $P^\perp_{\one}\Xr b$ is $(x_i-\bar x^{\mathrm r})^\top b$ for every
+$b\in\R^p$. Since $\beta(\vartheta)$ has coordinates $\vartheta_j/d_j$ on $S$ and $0$ elsewhere,
+\[
+  P^\perp_{\one}\Xr\beta(\vartheta)=\sum_{j\in S}(\vartheta_j/d_j)\,P^\perp_{\one}\Xr_j=X_S\vartheta=\hat\mu .
+\]
+The model equation gives $\bar y^{\mathrm r}=\alpha^*+\bar x^{\mathrm r\top}\bstar+\bar\varepsilon$; this is the one place where it
+enters. With $\hat\alpha=\bar y^{\mathrm r}-\bar x^{\mathrm r\top}\beta(\vartheta)$, for every $i$,
+\[
+  \Delta_i=\hat\alpha+x_i^\top\beta(\vartheta)-\alpha^*-x_i^\top\bstar
+  =\bar\varepsilon+(x_i-\bar x^{\mathrm r})^\top\{\beta(\vartheta)-\bstar\},
+\]
+that is, $\Delta=\bar\varepsilon\one+P^\perp_{\one}\Xr\beta(\vartheta)-P^\perp_{\one}\Xr\bstar=\bar\varepsilon\one+(\hat\mu-\mu)$. Both $\hat\mu$
+and $\mu$ lie in the range of $P^\perp_{\one}$, so $\one^\top(\hat\mu-\mu)=0$, and
+$\norm{\Delta}^2=n\bar\varepsilon^2+\norm{\hat\mu-\mu}^2$ by Pythagoras' theorem. Here $\mu=P^\perp_{\one}\Xr\bstar$ is formed from
+the raw design with all $p$ columns, and no step uses that the columns of $\supp\bstar$ are retained; so the identities hold whether or
+not columns of $\supp\bstar$ have been removed.
+\end{proof}

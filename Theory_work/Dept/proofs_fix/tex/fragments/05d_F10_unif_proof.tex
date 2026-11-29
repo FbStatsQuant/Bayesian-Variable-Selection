@@ -1,0 +1,15 @@
+% TARGET: sections/05d_design.tex l.225–255 at c4255bef (the proof environment of Lemma lem:B-unif; the statement,
+%         l.216–223, is unchanged); ACTION: replace
+% SOURCE: drafts/astra/F10_unif.tex and drafts/fable2/NOTES.md (F10: class-uniform reading; Lead integration cites
+%         Lemma lem:B-aux-fd of 05h directly); Dept/wave2/shared/L-RAND.md:6–37
+% NOTE:   n_w and the design chi°_n of the old Step 1 are used only inside the old proof, so they go with it.
+% NEW BIB: none
+\begin{proof}
+Let $C_{\rm E}$ and $n_{\rm fd}$ be those of Lemma~\ref{lem:B-aux-fd} for $(\sz,A,\mathsf B,\varphi_0,g_0,c_{\rm bm})$,
+and put $K_\eta:=C_{\rm E}/\eta$ and $N_\eta:=n_{\rm fd}$. Both depend only on $(\eta,\sz,A,\mathbf c)$. Let $n\ge N_\eta$.
+Every member of $\mathcal X_n$ satisfies the hypotheses of Lemma~\ref{lem:B-aux-fd}(i) at this $n$, and every member of
+$\mathcal X^{\rm BM}_n$ those of Lemma~\ref{lem:B-aux-fd}(ii). Since $\delta^{\rm inc}$ and $\delta^{\rm ex}$ are Borel and
+nonnegative, Markov's inequality gives
+$\P_e\{\delta^{\rm inc}>K_\eta r_n\}\le C_{\rm E}r_n/(K_\eta r_n)=\eta$ for every member of $\mathcal X_n$, and the same
+bound for $\delta^{\rm ex}$ on $\mathcal X^{\rm BM}_n$. Take the supremum over each class.
+\end{proof}

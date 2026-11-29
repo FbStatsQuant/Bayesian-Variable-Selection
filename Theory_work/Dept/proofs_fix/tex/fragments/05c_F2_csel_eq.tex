@@ -1,0 +1,21 @@
+% TARGET: sections/05c_cited.tex l.151-159 at c4255bef ("Let $r_n=\rn$ and" ... "when $\sz\le s$."); ACTION: replace
+% SOURCE: W3-T03ACC/sources/P3/STATEMENT.md:21 and P3/PROOF_v2.tex:194 (the constant C_* of the noise bound);
+%         Dept/wave1_plan/LOCKED_STATEMENTS.md:215-225,355-365 (the promise to give the constant in the supplement)
+% NEW BIB: none
+% WHY: C_fd was called "a numerical constant of the proof" and never defined.  It is explicit and depends on (k,A).
+%      The display below defines it; nothing else in the statement of Proposition B.11 changes.
+Let $r_n=\rn$ and, for $k=1,2,\dots$, let $j_0(k):=\lceil(2A+1)k\rceil+1$, so that $j_0(\sz)$ is the $j_0$ of
+Definition~\ref{def:B-fd}. Put
+\begin{equation}\label{eq:B-csel}
+\begin{gathered}
+  C_{\rm fd}(k,A):=2k+3\big[A\,j_0(k)+k+\log\{j_0(k)+1\}+1\big],\\
+  c_0(k,A):=\max\{4C_{\rm fd}(k,A),\ 32[k(A+1)+2]\},\\
+  C_{\rm sel}(s,A):=4\sqrt{c_0(s,A)},\qquad c_0(s,A)=\max_{1\le s'_0\le s}c_0(s'_0,A).
+\end{gathered}
+\end{equation}
+Both terms of the maximum are nondecreasing in $k$, since $j_0(k)$ is; so $c_0(k,A)$ is nondecreasing in $k$. This gives
+the last equality, and in particular $c_0(\sz,A)\le c_0(s,A)$ when $\sz\le s$. In the proof of
+Proposition~\ref{prop:B-fd} (Section~\ref{sec:B-cited-proofs}), $C_{\rm fd}(\sz,A)\log n$ bounds the noise in the
+directions lost by a model that omits a true predictor, and the second term makes the gain from a true predictor
+exceed its prior and Occam costs. Remark~\ref{rem:B-csel} gives numerical values and shows how $C_{\rm sel}$ enters
+Theorem~\ref{thm:th-select}.
