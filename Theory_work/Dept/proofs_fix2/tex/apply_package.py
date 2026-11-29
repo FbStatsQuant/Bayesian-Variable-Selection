@@ -37,6 +37,8 @@ EDITS = [
  # G3, G4 (Astra)
  ('05c_cited.tex', 177, 177, 'g_0,c_{\\rm bm})$', 'G4_05c_B11_constants.tex'),
  ('05c_cited.tex', 183, 183, 'c_{\\rm bm},g_0)$', 'G4_05c_B12_constants.tex'),
+ ('05d_design.tex', 257, 257, 'depending only on $(\\eta,\\sz,A,\\mathbf c)$', 'G4_05d_B18_statement.tex'),
+ ('05d_design.tex', 266, 266, 'depend only on $(\\eta,\\sz,A,\\mathbf c)$', 'G4_05d_B18_proof.tex'),
  ('05h_cited_proofs.tex', 833, 833, 'g_0,c_{\\rm bm})', 'G4_05h_nfd.tex'),
  ('05h_cited_proofs.tex', 837, 837, '$(\\sz,A,\\mathsf B,\\varphi_0,g_0)$', 'G4_05h_B42_multiplier.tex'),
  ('05h_cited_proofs.tex', 1048, 1049, None, 'G4_05h_B11_proof.tex'),

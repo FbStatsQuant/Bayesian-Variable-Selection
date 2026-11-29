@@ -6,12 +6,12 @@ Lead-P's F1–F18 package (`../proofs_fix/`). Drafters (all at high effort): Fab
 Fable-2 (Fable 5.2) drafted G5; Astra (Astra 6.2) drafted G3, G4, G6 and G7. The Lead integrated and checked every item.
 Raw drafts with full rationale and line evidence are in `drafts/{fable1,fable2,astra}/NOTES.md`.
 
-**Status:** DRAFT for council R1.
+**Status:** DRAFT for council R2 (fix-only). R1 Fable 9.3 / Astra 9.4 / Neon 9.5; fixes T1–T6 in RESPONSE_R1.md.
 
 ## How to use this package
 
 - **Primary route (Appendix B edits).** From the root of a fresh Writing checkout at 05290403, run
-  `patch -p1 < tex/paper_core.diff`. It edits `05c_cited.tex`, `05g_proof_M.tex` and `05h_cited_proofs.tex`.
+  `patch -p1 < tex/paper_core.diff`. It edits `05c_cited.tex`, `05d_design.tex`, `05g_proof_M.tex` and `05h_cited_proofs.tex`.
 - **LOCK edits (only if HQ approves).** Then run `patch -p1 < tex/lock_03.diff`, which edits `03_theory.tex` (G1, G2).
 - **Checked alternative.** On a fresh copy of the 05290403 sections run
   `python3 tex/apply_package.py SECTIONS_COPY [--with-lock]`. The script checks the SHA-256 of every target against
@@ -33,7 +33,7 @@ Raw drafts with full rationale and line evidence are in `drafts/{fable1,fable2,a
 | G1 | **LOCK CHANGE** (both cap sentences now agree with F17) | 03_theory l.249; l.453–454 | Fable-1 |
 | G2 | **LOCK CHANGE** (wording: "Some lower bound on $C_\beta$ … is needed"; lemma not strengthened) | 03_theory l.568–570 | Fable-1 |
 | G3 | CORRECTED (closing sentence names $K_\eta=C_{\rm E}/\eta$, $N_\eta=n_{\rm fd}$) | 05h after l.1050 | Astra |
-| G4 | CORRECTED (C_E: no $\varphi_0$, adds $a_0,b_0$; $n_{\rm fd}$, B.11, B.12: add $a_0,b_0$) | 05c l.177, l.183; 05h l.833, l.837, l.1048–1049 | Astra |
+| G4 | CORRECTED (C_E: no $\varphi_0$, adds $a_0,b_0$; $n_{\rm fd}$, B.11, B.12, B.18: add $a_0,b_0$) | 05c l.177, l.183; 05d l.257, l.266; 05h l.833, l.837, l.1048–1049 | Astra |
 | G5 | 9 of 19 rows taken: APPROVED c, d, n, p; AMENDED a, e, i, j, o; REJECTED b, f, g, h, k, l, m, q, r, s | 05g l.556–561; 05h (see table) | Fable-2 (q ruled by Lead) |
 | G6 | KEEP separate (one clarifying phrase) | 05h l.136 | Astra |
 | G7 | CORRECTED (reading aid "which does not use (2c)") | 05h l.892 | Astra, amended by Lead |
@@ -97,7 +97,7 @@ This keeps the common onset $N_\eta$ separate from the first index $n_{\rm s}$ o
 
 From the formula of $C_{\rm E}$ (05h l.1029–1032), its inputs are $C_1$, $\bar\rho$, $\mathsf k_0$, $\mathsf k_{j_0}$,
 $j_0$ and $C_t$ (l.814–819, l.897–899). These involve $\sz, A, \mathsf B, g_0$ and the prior constants: $a_0$ through
-the exponent $a_0+\frac12$, and $b_0$ through $b_+=8b_0(\mathsf B+1)$ in $c_{\rm IG}$. They do not involve
+the exponent $a_0+\frac12$, and $b_0$ through $b'_+=8b_0(\mathsf B+1)$ in $c_{\rm IG}$ (written $b_+$ at 05290403; renamed $b'_+$ by G5(j)). They do not involve
 $\varphi_0$ or $c_{\rm bm}$. The onset $n_{\rm fd}$ (B.26) also uses $\varphi_0$ and $c_{\rm bm}$, $a_0$ (through
 $\mathsf u_n$) and $b_0$ (last condition). 05h l.812 already says the constants may depend on $a_0,b_0$. The lists now
 state this at every occurrence:
@@ -106,29 +106,34 @@ state this at every occurrence:
 |---|---|---|---|
 | 05h l.833 ($n_{\rm fd}$) | `$(\sz,A,\mathsf B,\varphi_0,g_0,c_{\rm bm})$` | `$(\sz,A,\mathsf B,\varphi_0,g_0,c_{\rm bm},a_0,b_0)$` | `G4_05h_nfd.tex` |
 | 05h l.837 (Lemma B.42, $C_{\rm E}$) | `$(\sz,A,\mathsf B,\varphi_0,g_0)$` | `$(\sz,A,\mathsf B,g_0,a_0,b_0)$` | `G4_05h_B42_multiplier.tex` |
-| 05h l.1048–1049 (proof of B.11) | "Both $C_{\rm E}$ and $n_{\rm fd}$ depend only on $(\sz,A,\varphi_0,\mathsf B,g_0)$ and $c_{\rm bm}$, and $n_{\rm fd}\ge\dots$ by (B.26)." | "Here $C_{\rm E}$ depends only on $(\sz,A,\mathsf B,g_0,a_0,b_0)$, and $n_{\rm fd}$ depends only on these constants, $\varphi_0$ and $c_{\rm bm}$. By (B.26), $n_{\rm fd}\ge\dots$." | `G4_05h_B11_proof.tex` |
+| 05h l.1048–1049 (proof of B.11) | "Both $C_{\rm E}$ and $n_{\rm fd}$ depend only on $(\sz,A,\varphi_0,\mathsf B,g_0)$ and $c_{\rm bm}$, and $n_{\rm fd}\ge\dots$ by (B.26). Neither depends on the sequence:" | "Here $C_{\rm E}$ depends only on $(\sz,A,\mathsf B,g_0,a_0,b_0)$, and $n_{\rm fd}$ depends only on these constants, $\varphi_0$ and $c_{\rm bm}$. By (B.26), $n_{\rm fd}\ge\dots$. Neither $C_{\rm E}$ nor $n_{\rm fd}$ depends on the sequence:" | `G4_05h_B11_proof.tex` |
 | 05c l.177 (statement of B.11) | "…$g_0,c_{\rm bm})$," | "…$g_0,c_{\rm bm})$ and on the fixed prior constants $a_0,b_0$," | `G4_05c_B11_constants.tex` |
+| 05d l.257, l.266 (Lemma B.18 and its proof, which quote B.11) | "depend(ing) only on $(\eta,\sz,A,\mathbf c)$" | "… $(\eta,\sz,A,\mathbf c)$ and on the fixed prior constants $a_0,b_0$" | `G4_05d_B18_statement.tex`, `G4_05d_B18_proof.tex` |
 | 05c l.183 (statement of B.12) | "…$c_{\rm bm},g_0)$," | "…$c_{\rm bm},g_0)$ and on the fixed prior constants $a_0,b_0$," | `G4_05c_B12_constants.tex` |
 
 The statements of B.11 and B.12 change, but only in their dependence clauses. They are Appendix B text, not LOCK.
-Downstream uses (B.18, 05f) work under the standing fixed prior and need no edit.
+Lemma B.18 quotes the constants of B.11, so its list follows B.11 (R1 fix T1). The lists in 05f (l.78–79, l.101–103,
+l.173–174) concern the model constants of Section 3 and need no edit: 01_model l.114 fixes $a_0=b_0=0.01$ throughout,
+which covers the maxima over support sizes and the combined onsets there.
 
 ## G5. Rename bundle: ruling per row
 
 The test (Fable-2, adopted by the Lead): a clash is **real** when (1) one symbol has two meanings in one statement or
 proof; (2) an exact glyph of Tables B1–B4 is redefined as another object; or (3) Lemmas B.40 and B.42, whose proofs
 share their notation, give one name two different values. Identical repeated definitions, proof-local tags, glyphs
-that differ in form, and bound variables are not clashes, so those rows are rejected as churn. No row touches
+that differ in form, and bound variables are not clashes, so those rows are rejected as churn. Test (2) has one recorded exception, the thresholds $x_k$, $x_{\abs S}$, $x_j$
+kept in row e. Row d is not excepted: the proof of B.10 is a random-design proof in which the column s.d.s exist,
+$d_1$ has its table meaning in B.32 (05g l.597–609), and the free $d_{\rm tr}$ is at hand. No row touches
 Section 1, Section 3 or a LOCK symbol, so G5 contains **no LOCK CHANGE**. Every new symbol was checked by grep and is
 free in all section files, `macros.tex` and `preamble.tex`.
 
 | Row | Ruling | Reason (short; full evidence in drafts/fable2/NOTES.md) | Edits |
 |---|---|---|---|
 | a | AMEND: class $\mathcal C,\mathcal C_0\to\mathcal W,\mathcal W_0$; members $C_{a,u,r},C_k,C$ kept | $\mathcal C$ is the candidate set (Table B3), so the clash is real. The members are not table symbols, and the proof has no constant $C_\ast$. | 9 |
-| b | REJECT | $\theta$ (scalar), $\mathcal A_n$ and $\tau_n$ are local to the proof of B.32, and none is a table glyph. The proposed $\mathsf p$ and $\mathsf g_n$ are already used (05b l.177–184, 05f l.179–185). | 0 |
+| b | REJECT | $\theta$ is the Section 1 / Table B1 letter (the draw $(S,\theta_S,v)$), but the statement and proof of B.32 never use $\theta_S$, so the scalar $\theta$ (05g l.604–630) has one meaning there. $\mathcal A_n$ and $\tau_n$ are local to that proof. The proposed $\mathsf p$ and $\mathsf g_n$ are already used (05b l.177–184, 05f l.179–185). | 0 |
 | c | APPROVE (reworded, no new symbol) | $x_1$ is both the first row and the first coordinate in one sentence (05g l.556–558). The new wording states the generic law first, then the copies. | 2 |
 | d | APPROVE: $d_1\to d_{\rm tr}$ in the proof of B.10 | $d_j$ is the sample s.d. (Table B1), used as such in B.32. | 9 |
-| e | AMEND: write $X_j$ at 05h l.73–77; keep the tail arguments $x_k,x_{\abs S},x_j$ | "$x:=X_j$" redefines the generic row (Table B1). The tail arguments are the bound $x$ of Lemma B.35(a), and the proposed $\mathsf l$ / $t_j$ read worse or clash. | 3 |
+| e | AMEND: write $X_j$ at 05h l.73–77; keep the tail arguments $x_k,x_{\abs S},x_j$ | "$x:=X_j$" (l.73) redefines the generic row (Table B1). The kept $x_k$, $x_{\abs S}$ (l.465–497) and $x_j$ (l.867–869) are the Table B1 glyph, so test (2) catches them. They stay as a recorded exception: each is the threshold of a union bound in a fixed-design lemma (B.40, B.42), defined in the step that uses it, and neither proof has a row $x$ or a coordinate of one. The proposed $\mathsf l$ / $t_j$ read worse or clash. | 3 |
 | f | REJECT | $\phi$ is a bound variable (05h l.147–159, l.447–457), and the density $\phi$ never occurs in 05h. The proposed $\mathsf h$ is taken ($\mathsf h_k$). | 0 |
 | g | REJECT | $\bar a_n:=a_0+n/2$ is the same definition, repeated at the head of each scope. | 0 |
 | h | REJECT | The duplicated objects mean the same in both places, and merging would rewrite both proof openings. | 0 |
@@ -138,7 +143,7 @@ free in all section files, `macros.tex` and `preamble.tex`.
 | l | REJECT | $j_t$ is the same formula in the statement and in the proof that uses it. | 0 |
 | m | REJECT | $\mathcal U_t$ and $\mathcal U$ differ in form and live in different proofs. The proposed $\mathcal M_{\rm u}$ would sit beside $\mathcal M_1,\dots,\mathcal M_4$. | 0 |
 | n | APPROVE: chain $T_l$, $T_0=S$ | At $l=1$ the chain prints $S_0$, which is the true model three lines later (05h l.348–354). | 2 |
-| o | AMEND: one sentence at 05h l.443 (the flag's second option, completed) | It covers the cross terms $e^\top\mu$, $e^\top(I-\mathsf M_S)\mu$. "$\mathsf e$ throughout" would be wrong, since (G2) uses the law of $e$. | 1 |
+| o | AMEND: one sentence at 05h l.443 (the flag's second option, completed) | The converse of test (1): two spellings, $e$ and $\mathsf e=P^\perp_{\one}e$, in one display (l.587). The sentence states that they agree in the cross terms $e^\top\mu$, $e^\top(I-\mathsf M_S)\mu$. "$\mathsf e$ throughout" is also correct, since $P_T\mathsf e=P_Te$ pathwise, but it rewrites 13 lines (l.462–621); one sentence is cheaper. | 1 |
 | p | APPROVE: $\E\to\E_e$ (8 places in the proof of B.42) | This makes B.40, B.42 and Table B3 agree. | 8 |
 | q | REJECT (Lead; drafter marked it the weakest row) | $C_t$ and $C_T$ differ by case and sit in different proofs. Renaming is churn. | 0 |
 | r | REJECT | $\mathsf w_j$ and $\mathsf w_S$ differ in index type, sit 750 lines apart, and neither is a table symbol. | 0 |

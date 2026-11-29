@@ -1,6 +1,6 @@
 diff -ru a/Docs/Writing/paper_smcbvs/sections/05c_cited.tex b/Docs/Writing/paper_smcbvs/sections/05c_cited.tex
---- a/Docs/Writing/paper_smcbvs/sections/05c_cited.tex	2026-11-28 21:18:40.972127545 -0600
-+++ b/Docs/Writing/paper_smcbvs/sections/05c_cited.tex	2026-11-28 21:18:41.240130441 -0600
+--- a/Docs/Writing/paper_smcbvs/sections/05c_cited.tex	2026-11-28 21:38:16.091822060 -0600
++++ b/Docs/Writing/paper_smcbvs/sections/05c_cited.tex	2026-11-28 21:38:16.302824339 -0600
 @@ -174,13 +174,13 @@
  For each $\eta>0$, both tail bounds hold with a common multiplier $K_\eta$ and onset $N_\eta$:
  the probability that the respective loss exceeds $K_\eta r_n$ is at most $\eta$ for each
@@ -17,9 +17,30 @@ diff -ru a/Docs/Writing/paper_smcbvs/sections/05c_cited.tex b/Docs/Writing/paper
  $\sz\le K$, $2\le p\le n^A$, (E; $\mathsf B$), (F$_\lambda$; $\varphi_0$), (F$_w$; $g_0$) and (BM; $c_{\rm bm}$), with unit Gaussian
  noise,
  \[
+diff -ru a/Docs/Writing/paper_smcbvs/sections/05d_design.tex b/Docs/Writing/paper_smcbvs/sections/05d_design.tex
+--- a/Docs/Writing/paper_smcbvs/sections/05d_design.tex	2026-11-28 21:38:16.094822092 -0600
++++ b/Docs/Writing/paper_smcbvs/sections/05d_design.tex	2026-11-28 21:38:16.304824361 -0600
+@@ -254,7 +254,7 @@
+ continuous functions, and $J^{\rm samp}_n(c_{\rm bm})$ and $\Sz$ are given by finitely many Borel conditions on $\vartheta^*$.
+ 
+ \begin{lemma}[Uniform fixed-design bound]\label{lem:B-unif}
+-For every $\eta>0$ there are $K_\eta<\infty$ and $N_\eta$, depending only on $(\eta,\sz,A,\mathbf c)$, such that for
++For every $\eta>0$ there are $K_\eta<\infty$ and $N_\eta$, depending only on $(\eta,\sz,A,\mathbf c)$ and on the fixed prior constants $a_0,b_0$, such that for
+ every $n\ge N_\eta$
+ \[
+   \sup_{(X,\vartheta^*)\in\mathcal X_n}\P_e\{\delta^{\rm inc}>K_\eta r_n\}\le\eta,\qquad
+@@ -263,7 +263,7 @@
+ \end{lemma}
+ 
+ \begin{proof}
+-Apply Proposition~\ref{prop:B-fd}(a) and~(b) at level $\eta$ with its common $K_\eta$ and $N_\eta$, which depend only on $(\eta,\sz,A,\mathbf c)$.
++Apply Proposition~\ref{prop:B-fd}(a) and~(b) at level $\eta$ with its common $K_\eta$ and $N_\eta$, which depend only on $(\eta,\sz,A,\mathbf c)$ and on the fixed prior constants $a_0,b_0$.
+ For $n\ge N_\eta$, each member of $\mathcal X_n$ satisfies the hypotheses of~(a), and each member of $\mathcal X_n^{\rm BM}$ those of~(b).
+ Taking the supremum of the respective tail probabilities over each class proves the bounds.
+ \end{proof}
 diff -ru a/Docs/Writing/paper_smcbvs/sections/05g_proof_M.tex b/Docs/Writing/paper_smcbvs/sections/05g_proof_M.tex
---- a/Docs/Writing/paper_smcbvs/sections/05g_proof_M.tex	2026-11-28 21:18:40.985127686 -0600
-+++ b/Docs/Writing/paper_smcbvs/sections/05g_proof_M.tex	2026-11-28 21:18:41.253130581 -0600
+--- a/Docs/Writing/paper_smcbvs/sections/05g_proof_M.tex	2026-11-28 21:38:16.102822179 -0600
++++ b/Docs/Writing/paper_smcbvs/sections/05g_proof_M.tex	2026-11-28 21:38:16.308824404 -0600
 @@ -553,12 +553,12 @@
  $\Sz^{\mathcal C}=\Sz$, $\sigma_{\mathcal C}=\sigs$ and $b^{\mathcal C}_j=b_j$.
  
@@ -36,8 +57,8 @@ diff -ru a/Docs/Writing/paper_smcbvs/sections/05g_proof_M.tex b/Docs/Writing/pap
  Assumption~\ref{a:th-id}(b) holds, with equality, with this $C_\beta$ and $p=2$. Moreover
  \[
 diff -ru a/Docs/Writing/paper_smcbvs/sections/05h_cited_proofs.tex b/Docs/Writing/paper_smcbvs/sections/05h_cited_proofs.tex
---- a/Docs/Writing/paper_smcbvs/sections/05h_cited_proofs.tex	2026-11-28 21:18:40.987127707 -0600
-+++ b/Docs/Writing/paper_smcbvs/sections/05h_cited_proofs.tex	2026-11-28 21:18:41.246130505 -0600
+--- a/Docs/Writing/paper_smcbvs/sections/05h_cited_proofs.tex	2026-11-28 21:38:16.104822200 -0600
++++ b/Docs/Writing/paper_smcbvs/sections/05h_cited_proofs.tex	2026-11-28 21:38:16.306824383 -0600
 @@ -70,11 +70,11 @@
  By the identity $\det(I-UV)=\det(I-VU)$,
  $\det(I-\mathsf M_S)=\det(I-nH_S^{-1}G_S)=\det(H_S-nG_S)/\det H_S=\det(G_S+I)/\det H_S$.
@@ -288,7 +309,7 @@ diff -ru a/Docs/Writing/paper_smcbvs/sections/05h_cited_proofs.tex b/Docs/Writin
 -$\max\{n_{\rm s},n_{\rm fd}\}$. Both $C_{\rm E}$ and $n_{\rm fd}$ depend only on $(\sz,A,\varphi_0,\mathsf B,g_0)$ and
 -$c_{\rm bm}$, and $n_{\rm fd}\ge c_{\rm bm}/\{c_{\rm bm}-c_0(\sz,A)\}$ by~\eqref{eq:B-fd-nfd}. Neither depends on the sequence:
 +$\max\{n_{\rm s},n_{\rm fd}\}$. Here $C_{\rm E}$ depends only on $(\sz,A,\mathsf B,g_0,a_0,b_0)$, and $n_{\rm fd}$ depends only on these constants, $\varphi_0$ and $c_{\rm bm}$.
-+By~\eqref{eq:B-fd-nfd}, $n_{\rm fd}\ge c_{\rm bm}/\{c_{\rm bm}-c_0(\sz,A)\}$. Neither depends on the sequence:
++By~\eqref{eq:B-fd-nfd}, $n_{\rm fd}\ge c_{\rm bm}/\{c_{\rm bm}-c_0(\sz,A)\}$. Neither $C_{\rm E}$ nor $n_{\rm fd}$ depends on the sequence:
  at each $n\ge n_{\rm fd}$ the two bounds hold for every fixed design that satisfies the hypotheses at that $n$.
 +Thus for each $\eta>0$ take $K_\eta=C_{\rm E}/\eta$ and $N_\eta=n_{\rm fd}$, so the bounds apply along the stated sequence from $\max\{n_{\rm s},N_\eta\}$.
  \end{proof}

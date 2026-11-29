@@ -1,5 +1,5 @@
---- a/Docs/Writing/paper_smcbvs/sections/03_theory.tex	2026-11-28 21:18:40.956127372 -0600
-+++ b/Docs/Writing/paper_smcbvs/sections/03_theory.tex	2026-11-28 21:18:41.488133120 -0600
+--- a/Docs/Writing/paper_smcbvs/sections/03_theory.tex	2026-11-28 21:38:16.078821919 -0600
++++ b/Docs/Writing/paper_smcbvs/sections/03_theory.tex	2026-11-28 21:38:16.430825722 -0600
 @@ -246,7 +246,7 @@
  $\exp(-c_1n\epsilon_n^2)$ equals $n^{-c_1M}$ at our rate, and, as there, no lower bound on the effects is needed. The
  difference lies in the prior. They require conditions (9)--(14) on the prior inclusion probability, the size cap and
