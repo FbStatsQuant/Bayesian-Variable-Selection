@@ -95,11 +95,11 @@ $\mathcal E_1$, $\mathcal E_2(q)$, $\mathcal E_{\rm des}(q)$, $q'$ & design even
 $\mathcal E_{\rm des}$, $\mathcal E^M_{\rm des}$ & $\mathcal E_{\rm des}(q_n)$ in Sections~\ref{sec:B-design} and~\ref{sec:B-proof-S}; $\mathcal E_{\rm des}(q_n(M))$ in Section~\ref{sec:B-proof-D} & Lemma~\ref{lem:B-floor}; Sec.~\ref{sec:B-proof-D} \\
 $\bar\zeta$, $\hat\Sigma^\zeta$, $\Theta_T$ & mean and covariance (divisor $n$) of the standardised rows; $\operatorname{diag}\{\sd(x_j)/d_j\}_{j\in T}$ & Sec.~\ref{sec:B-cited} \\
 $c_1$, $c_2$, $n_B$, $g_0$ & constants of the design events & Sec.~\ref{sec:B-cited} \\
-$c_D$ & $g_0/(1+g_0)$ & Proposition~\ref{prop:B-conc} \\
+$c_D$ & positive parameter of (ND); $c_D=g_0/(1+g_0)$ in Proposition~\ref{prop:B-conc}(f) & Definition~\ref{def:B-fd}; Proposition~\ref{prop:B-conc} \\
 $M_E$, $M_C$ & $2s^2\bar b^2$, $2s\bar b^2$ & Sec.~\ref{sec:B-design} \\
 $\varphi_0$, $c_\beta$ & from Lemma~\ref{lem:B-floor} on: $\varphi/2$; $C_\beta^2/16$ & Lemma~\ref{lem:B-floor} \\
 $J^{\rm samp}_n(c_{\rm bm})$, $m_n(t)$ & true predictors with $\vartheta^{*2}_j\ge c_{\rm bm}\log n/(n\varphi_0^2)$; size bound of the contraction result & Sec.~\ref{sec:B-cited} \\
-$e$, $\P_e$ & unit Gaussian noise vector and its law $\Normal_n(0,I_n)$ & Sec.~\ref{sec:B-cited} \\
+$e$, $\P_e$, $\E_e$ & unit Gaussian noise vector, its law $\Normal_n(0,I_n)$ and the expectation under it & Sec.~\ref{sec:B-cited} \\
 $\Pi_{X,\vartheta^*,e}$ & posterior computed from a fixed design $X$, coded truth $\vartheta^*$ and noise $e$ & Sec.~\ref{sec:B-cited} \\
 \bottomrule
 \end{tabular}
@@ -131,7 +131,9 @@ $n_{\rm E}$, $C_{\rm E}$ & constants of Proposition~\ref{prop:B-fd-exp}: $n_{\rm
 $n_{\rm s}$; $n_{\rm fd}$ & first index of a sequence of fixed designs; onset of Lemma~\ref{lem:B-aux-fd} & Proposition~\ref{prop:B-fd}; \eqref{eq:B-fd-nfd} \\
 $\bar s$; $C_X$, $M_X$, $n_X$; $C_T$ & bound on $\sz$ in Lemma~\ref{lem:B-aux-core}; its constants; $C_T=4[34(A+7)+8]$ & \eqref{eq:B-aux-CX}, \eqref{eq:B-aux-nX}; Proposition~\ref{prop:B-contract} \\
 $\bar a_n$; $\mathsf e$, $\mathsf y$, $\hat b$, $\mathsf Q_S$, $\mathsf q(S)$ & $a_0+n/2$; for a fixed design, $P^\perp_{\one}e$, $P^\perp_{\one}\yr=\mu+\mathsf e$, $b_0s_y^2$, $\mathsf y^\top(I-\mathsf M_S)\mathsf y$, $w(\abs S)\mathsf D_S^{-1/2}(2\hat b+\mathsf Q_S)^{-\bar a_n}$ & Lemma~\ref{lem:B-aux-mix}; Sec.~\ref{sec:B-cited-proofs} \\
-$\mathsf M^{(c)}_T$; $\mathsf m_c(S;u)$ & ridge matrix $X_T\{G_T+(c/n)(G_T+I)\}^{-1}X_T^\top$, $\mathsf M^{(1)}_T=\mathsf M_T$; a probability density on $\one^\perp$ & Lemmas~\ref{lem:B-aux-ridge} and~\ref{lem:B-aux-mix} \\
+$\mathsf M^{(c)}_T$ & ridge matrix $X_T\{G_T+(c/n)(G_T+I)\}^{-1}X_T^\top$; $\mathsf M^{(1)}_T=\mathsf M_T$ & Lemma~\ref{lem:B-aux-ridge} \\
+$\mathsf m_c(S;u)$, $\mathsf C_n(c)$; $\mathsf n_{S,v}$, $\mathrm{ig}_c$ & a probability density on $\one^\perp$ and its normalising constant; its Gaussian component and the $\IG(a_0+\frac12,c)$ density & Lemma~\ref{lem:B-aux-mix} \\
+$\mathsf f$ & for a fixed design, the density $(2\pi)^{-(n-1)/2}\exp\{-\norm{u-\mu}^2/2\}$ of $\mathsf y$ on $\one^\perp$ & Sec.~\ref{sec:B-cited-proofs} \\
 $\mu_x$, $\Sigma$, $c_{xy}$, $\sigma_y^2$, $\Upsilon$, $\sigma^2_S$, $\rho^2_S$ & population moments and least-squares risks of the candidate problem & Sec.~\ref{sec:B-proof-M} \\
 $\hat\Sigma$, $\hat c_{xy}$, $Y_c$, $\mathrm{RSS}_S$, $\check X_S$ & sample moments (divisor $n-1$), centred response, residual sum of squares, $[\one,\Xr_S]$ & Sec.~\ref{sec:B-proof-M} \\
 $u$, $u_i$, $U$; $\mathcal B_0$, $\mathcal B_1$; $\mathsf V$ & pseudo-true residual, its copies and their vector; probability-one events; $\E\norm{\check xu}^2$ & Sec.~\ref{sec:B-proof-M} \\

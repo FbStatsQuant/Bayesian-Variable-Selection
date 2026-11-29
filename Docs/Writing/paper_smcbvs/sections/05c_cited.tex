@@ -1,9 +1,9 @@
 % sections/05c_cited.tex -- Appendix B.3: definitions and results used by the assemblies (proved in 05h_cited_proofs).
 
-\subsection{Results used by the assemblies}\label{sec:B-cited}
+\subsection{Results used in the proofs of Theorems~\ref{thm:th-dist} and~\ref{thm:th-select}}\label{sec:B-cited}
 
-The proofs of Theorems~\ref{thm:th-dist} and~\ref{thm:th-select} are assemblies. They rest on the results stated in
-this section. The statements come first so that Sections~\ref{sec:B-design}--\ref{sec:B-proof-S} can be read without
+The proofs of Theorems~\ref{thm:th-dist} and~\ref{thm:th-select} combine the results stated in this section with the
+design lemmas of Section~\ref{sec:B-design}. The statements come first so that Sections~\ref{sec:B-design}--\ref{sec:B-proof-S} can be read without
 interruption; the proofs, which use none of those sections, are in Section~\ref{sec:B-cited-proofs}. The proof of Theorem~\ref{thm:th-mis} uses, besides
 Section~\ref{sec:B-tools}, only the strong law of large numbers \citep{Kolmogorov1933} and the law of the iterated
 logarithm of \citet{HartmanWintner1941}.
@@ -128,8 +128,8 @@ $n\ge n_{\rm ct}$, every law of this form at that $n$, and every real $t$ with $
 \end{equation}
 Moreover, for $\sigs^2=1$ and $\kappa_0=\frac12$, the bound holds with $c_{\rm ct}=\frac12$, $C'_{\rm ct}=33$ and
 $C_{\rm ct}=(C_X^2+C_X/2+1+C_T)^{1/2}$, where $C_T=4[34(A+7)+8]$ and $C_X$ is the constant of~\eqref{eq:B-aux-CX} at $\bar s=\sz$
-(Lemma~\ref{lem:B-aux-core}), through the following
-good event. There are four events:
+(Lemma~\ref{lem:B-aux-core} in Section~\ref{sec:B-cited-proofs}). This form of the bound comes through a good event
+made of four events:
 \begin{itemize}
   \item $\mathcal E^{\rm if}_t:=\{p_{\mathrm{ret}}\ge2\}\cap(\mathrm E;\mathsf B)\cap(\mathrm C;\mathsf B')\cap(\mathrm{ND};c_D,m_n(t))$;
   \item an event $\mathcal E^{\rm tr}_t$ that depends on the design only, with $\P^*\{(\mathcal E^{\rm tr}_t)^c\}\le e^{-t}$;

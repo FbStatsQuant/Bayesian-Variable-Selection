@@ -6,8 +6,8 @@ This section proves Propositions~\ref{prop:B-cutoff}, \ref{prop:B-conc}, \ref{pr
 \ref{prop:B-fd-exp} and~\ref{prop:B-lb}, in this order. The proofs use Sections~\ref{sec:B-notation}--\ref{sec:B-cited}
 and the auxiliary lemmas below, and no result of Sections~\ref{sec:B-design}--\ref{sec:B-proof-M}. Besides elementary
 facts, they take from the literature only the chi-square bounds of \citet{LaurentMassart2000}
-(Lemma~\ref{lem:B-aux-chi}) and, in Lemma~\ref{lem:B-aux-transfer}, Sauer's lemma and the relative deviation
-inequality of Vapnik and Chervonenkis.
+(Lemma~\ref{lem:B-aux-chi}) and, in Lemma~\ref{lem:B-aux-transfer}, Sauer's lemma \citep{Sauer1972} and a relative
+deviation inequality of Vapnik--Chervonenkis type \citep{AnthonyShaweTaylor1993}.
 
 \paragraph{Auxiliary lemmas.} Lemmas~\ref{lem:B-aux-subg}--\ref{lem:B-aux-mix} collect facts on sub-Gaussian
 variables, determinants, chi-square laws, the prior weights, ridge quadratic forms and a probability density that the
@@ -119,7 +119,7 @@ and each factor of the last product is at most $\tfrac12$, because $\sz+i\ge1$. 
 $\binom{\sz+j}{j}=\prod_{i=1}^{\sz}(j+i)/i\le(j+1)^{\sz}$.
 \end{proof}
 
-\begin{lemma}[Prior weights, continued]\label{lem:B-aux-tail}
+\begin{lemma}[Sums and tails of the prior weights]\label{lem:B-aux-tail}
 Let $p\ge2$ and let $w$ be the weight of~\eqref{eq:modelprior}.
 \begin{enumerate}[label=(\alph*)]
   \item $\binom pkw(k)\le\frac23\,2^{-k}$ for $1\le k\le p$. Hence $\sum_{k>m}\binom pkw(k)\le2^{-m}$ for every integer
@@ -372,9 +372,10 @@ Since $M\ge1$, the bracket is at least $sA+3s+3\ge3s+3$, and $\log n\ge\log2$; s
 $m_n(M\log n)+s\le C_qM\log n\le\lceil C_qM\log n\rceil$.
 \end{proof}
 
-\paragraph{Proof of Proposition~\ref{prop:B-contract}.}
+\paragraph{Proposition~\ref{prop:B-contract}: a fixed-design bound and a transfer inequality.}
 The proof has three parts: a bound for a fixed design with unit noise (Lemma~\ref{lem:B-aux-core}), an inequality that
-passes from the sample to the population (Lemma~\ref{lem:B-aux-transfer}), and the assembly. It uses
+passes from the sample to the population (Lemma~\ref{lem:B-aux-transfer}), and the proof proper, which combines them.
+The two lemmas use
 Lemmas~\ref{lem:B-aux-det}--\ref{lem:B-aux-mix}.
 
 \paragraph{Constants.} Fix an integer $\bar s\ge0$, $A\ge1$, $\mathsf B,\mathsf B'\ge0$, $0<c_D\le1$ and
@@ -701,7 +702,8 @@ $\E_xg=\int_0^1\Px\{g>\rho\}\,d\rho$, with the same formula for the sample mean.
 $\rho\in[0,1)$.
 \end{proof}
 
-\paragraph{Assembly: unit noise.} Let $\sigs^2=1$, and let the constants $C_X$, $M_X$, $n_X$ be those of
+\begin{proof}[Proof of Proposition~\ref{prop:B-contract}]
+\emph{The case of unit noise.} Let $\sigs^2=1$, and let the constants $C_X$, $M_X$, $n_X$ be those of
 Lemma~\ref{lem:B-aux-core} at $\bar s:=\sz=\abs{\supp\bstar}$ and $(A,\mathsf B,\mathsf B',\kappa_0,\min\{c_D,1\})$.
 Replacing $c_D$ by $\min\{c_D,1\}$ only weakens (ND; $c_D,m$). Let $n\ge n_X$ and $M_X\log n\le t\le n^{1-\kappa_0}$; then
 $t\ge16$. Put $j_t:=\lceil32t/\log n\rceil$, $d_1:=\min\{p,2\sz+j_t\}$ and
@@ -773,14 +775,15 @@ because $3e^{-t}\le e^{-t/2}$ for $t\ge16$. This proves~\eqref{eq:B-contract} fo
 $\kappa_0\in(0,1)$, with $c_{\rm ct}=\frac12$, $M_{\rm ct}=M_X$ and $n_{\rm ct}=n_X$, and it proves the statements on the
 four events.
 
-\paragraph{Assembly: general noise variance.} Apply Lemma~\ref{lem:B-scale} with $(a_\circ,\sigma_\circ)=(\alpha^*,\sigs)$.
+\par\emph{General noise variance.} Apply Lemma~\ref{lem:B-scale} with $(a_\circ,\sigma_\circ)=(\alpha^*,\sigs)$.
 The transformed problem has the same design, unit noise and coefficient $\bstar/\sigs$ (Lemma~\ref{lem:B-scale}(e)). So
 $p_{\mathrm{ret}}$, $X$, $\supp\vartheta^*$, $m_n(t)$ and the condition (ND; $c_D,m_n(t)$) are unchanged, while $\mu$ and
 $\vartheta^*$ are divided by $\sigs$: (E; $\mathsf B$) and (C; $\mathsf B'$) for the original problem are
 (E; $\mathsf B/\sigs^2$) and (C; $\mathsf B'/\sigs^2$) for the transformed one. By Lemma~\ref{lem:B-scale}(d), (f), the
 posterior probability of the set in~\eqref{eq:B-contract} is the same for the two problems. Hence~\eqref{eq:B-contract}
 holds with the constants of the unit-noise case at $(\mathsf B/\sigs^2,\mathsf B'/\sigs^2)$ in place of
-$(\mathsf B,\mathsf B')$. They depend on $\sigs^2$ only through these two ratios. \qed
+$(\mathsf B,\mathsf B')$. They depend on $\sigs^2$ only through these two ratios.
+\end{proof}
 
 \paragraph{Propositions~\ref{prop:B-fd} and~\ref{prop:B-fd-exp}: the bound at each $n$.}
 Both conclusions of Proposition~\ref{prop:B-fd} follow from one bound on an expectation that holds at each $n$
@@ -1017,10 +1020,10 @@ where the term $1$ is for $J=\emptyset$. By Step~4, $p\le n^A$, $n+1\le2n$ and $
 \end{align*}
 because $(\log n)^{(j_0+1)/2}n^{-1}=r_n(\log n)^{j_0/2}n^{-1/2}$ and $\sup_{x>1}(\log x)^{j_0/2}x^{-1/2}=(j_0/e)^{j_0/2}$.
 By~\eqref{eq:B-fd-ratio},
-\[
+\begin{equation}\label{eq:B-fd-split}
   \Pi\{S\not\supseteq J^{\rm samp}_n(c_{\rm bm})\}
   \le\mathbf 1_{\mathcal G^c}+\mathbf 1_{\mathcal G}\,\Pi\{\abs S>m^\sharp_n\}+\mathbf 1_{\mathcal G}\sum_{S\in\mathcal U}\frac{\mathsf q(S)}{\mathsf q(\Sz)} .
-\]
+\end{equation}
 Take expectations and use Steps~1, 3 and~4, $\mathsf t_n\le\frac12$ and $n^{-2}\le n^{-1}\le n^{-1/2}\le r_n$. This
 gives~(i) with
 \[
@@ -1029,7 +1032,7 @@ gives~(i) with
 \]
 For~(ii), (BM; $c_{\rm bm}$) says that $J^{\rm samp}_n(c_{\rm bm})=\Sz$. A model $S\in\Om$ with $S\ne\Sz$ then has
 $\abs S>m^\sharp_n$, or lies in $\mathcal U$, or is $\Sz\cup J$ with $1\le\abs J\le m^\sharp_n$. So $1-\Pi(\Sz)$ is at most
-the right side of the last display plus $\mathbf 1_{\mathcal G}\mathsf L_0$, and
+the right side of~\eqref{eq:B-fd-split} plus $\mathbf 1_{\mathcal G}\mathsf L_0$, and
 $\E[\mathbf 1_{\mathcal G}\mathsf L_0]\le e^{\bar\rho}\mathsf k_0C_t\,r_n$ by Step~4. This is~(ii) with the same $C_{\rm E}$.
 \end{proof}
 
