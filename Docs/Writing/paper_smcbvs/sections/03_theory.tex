@@ -246,7 +246,7 @@ Theorem~\ref{thm:th-dist} has the form of Theorems~1 and~2 of \citet{SongLiang20
 $\exp(-c_1n\epsilon_n^2)$ equals $n^{-c_1M}$ at our rate, and, as there, no lower bound on the effects is needed. The
 difference lies in the prior. They require conditions (9)--(14) on the prior inclusion probability, the size cap and
 the prior covariance, which must be met by a choice of tuning sequences; Theorem~\ref{thm:th-dist} holds for the fixed
-prior of Section~\ref{sec:model-prior}. When $p\ge n/2$ our cap $K=\lfloor n/2\rfloor$ is of order $n$, far larger
+prior of Section~\ref{sec:model-prior}. When $p\ge n/2$ and all columns are retained, our cap $K=\lfloor n/2\rfloor$ is of order $n$, far larger
 than their condition~(10) allows. They remark (p.~951) that a cap can be removed when the prior mass of large models
 decays fast enough; in the same spirit, our proof handles the large cap directly, using that under the beta-binomial
 prior the mass of size $k$ decays like $2^{-k}$. Contraction under such complexity
@@ -450,8 +450,9 @@ Assumption~\ref{a:th-dim}.
 model's score, of which there are finitely many. Part~(b) is used only to exclude the candidates outside
 $\Sz^{\mathcal C}$, through the law of the iterated logarithm: a superfluous candidate then raises the log marginal
 likelihood through the fit by $O(\log\log n)$, which its Occam penalty of order $\tfrac12\log n$ outweighs. Once $n\ge2\abs{\mathcal C}$ the cap no longer binds,
-so every candidate model has positive prior probability; \citet[remark~(c), p.~958]{SongLiang2015} likewise
-do not claim their inclusion result under a binding cap.
+so every model of retained candidates has positive prior probability; \citet[remark~(c), p.~958]{SongLiang2015} likewise
+do not claim their inclusion result under a binding cap. Under part~(a), almost surely, all candidates are retained
+for all large $n$.
 
 \begin{theorem}[Misspecification: fixed candidates, any response law]\label{thm:th-mis}
 Assume \ref{a:th-mom}(a). Then, $\P^*$-almost surely, with one null set for all $\epsilon$:
@@ -565,9 +566,10 @@ Thresholds are as in Remark~\ref{rem:th-thresholds}, with the thresholds $n_c$ o
 Assumptions~\ref{a:th-subg} and~\ref{a:th-nec} for the candidate problem are inherited from the full-design ones when
 those hold, since they concern sets of candidates only. Assumptions~\ref{a:th-bs} and~\ref{a:th-id}(b) are not
 inherited, since the effects $b^{\mathcal C}_j$ are measured in units of $\sigma_{\mathcal C}$, and
-Assumption~\ref{a:th-id}(a) is not inherited, since it is anchored at $\Sz^{\mathcal C}$ rather than $\Sz$. The
-explicit threshold in~(ii) is needed: with $\abs{\mathcal C}=2$ and one signal of size
-$C_\beta\sqrt{\log(2\sqrt n)/n}$, $C_\beta<\sqrt2$, the posterior probability of the true model tends to zero.
+Assumption~\ref{a:th-id}(a) is not inherited, since it is anchored at $\Sz^{\mathcal C}$ rather than $\Sz$. Some
+lower bound on $C_\beta$ in~(ii) is needed: with $\abs{\mathcal C}=2$ independent standard normal candidates and one
+signal of size $C_\beta\sqrt{\log(2\sqrt n)/n}$, $C_\beta<\sqrt2$, the posterior probability of the true model tends
+to zero in probability (Lemma~\ref{lem:B-aux-below}).
 
 \emph{In words.} If the measured candidates leave Gaussian noise behind, the candidate problem is itself a Gaussian
 linear model, with coefficients $\beta^{\mathcal C}$ and noise variance $\sigma^2_{\mathcal C}$, and $f_0$ is its true

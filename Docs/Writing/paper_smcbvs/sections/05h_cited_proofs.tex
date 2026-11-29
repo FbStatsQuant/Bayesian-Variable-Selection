@@ -70,11 +70,11 @@ So $I-\mathsf M_S$ is the inverse of a symmetric matrix that is $\succeq I$. Sin
 By the identity $\det(I-UV)=\det(I-VU)$,
 $\det(I-\mathsf M_S)=\det(I-nH_S^{-1}G_S)=\det(H_S-nG_S)/\det H_S=\det(G_S+I)/\det H_S$.
 
-(b) Put $x:=X_j$ and $B:=X_SX_S^\top$ ($B=0$ if $S=\emptyset$). The determinant of a block matrix is the determinant
+(b) Put $B:=X_SX_S^\top$ ($B=0$ if $S=\emptyset$). The determinant of a block matrix is the determinant
 of the block of $S$ times the Schur complement, so, by the identity above with $c=n+1$ and with $c=1$,
 \[
-  \frac{\det H_{S\cup\{j\}}}{\det H_S}=1+(n+1)\,x^\top\{I+(n+1)B\}^{-1}x,\qquad
-  \frac{\det(G_{S\cup\{j\}}+I)}{\det(G_S+I)}=1+x^\top(I+B)^{-1}x .
+  \frac{\det H_{S\cup\{j\}}}{\det H_S}=1+(n+1)\,X_j^\top\{I+(n+1)B\}^{-1}X_j,\qquad
+  \frac{\det(G_{S\cup\{j\}}+I)}{\det(G_S+I)}=1+X_j^\top(I+B)^{-1}X_j .
 \]
 The matrices $\{I+(n+1)B\}^{-1}$ and $(I+B)^{-1}$ commute, and
 $(I+B)^{-1}\preceq(n+1)\{I+(n+1)B\}^{-1}\preceq(n+1)(I+B)^{-1}$. So the first ratio lies between the second and $n+1$
@@ -133,7 +133,7 @@ Let $p\ge2$ and let $w$ be the weight of~\eqref{eq:modelprior}.
 By~\eqref{eq:modelprior}, $w(0)=\frac12$ and $w(k+1)/w(k)=(k+1)/(2p-1-k)$. (a) The ratio of $\binom p{k+1}w(k+1)$ to
 $\binom pkw(k)$ is $(p-k)/(2p-1-k)$. It equals $p/(2p-1)\le\frac23$ at $k=0$ and is at most $\frac12$ for $k\ge1$. So
 $\binom pkw(k)\le\frac12\cdot\frac23\cdot2^{-(k-1)}$ for $k\ge1$; sum the geometric series, and add $w(0)=\frac12$ for the
-last claim. (b) is Lemma~\ref{lem:B-aux-prior}(a) with $k=0$. (c) For $s_0\ge1$ this is
+last claim. (b) is Lemma~\ref{lem:B-aux-prior}(a) with $k=0$. (c) For $s_0\ge1$ the stronger bound without the factor $2$ follows from
 Lemma~\ref{lem:B-aux-prior}(b). For $s_0=0$ the left side is $2\binom pjw(j)$, which is $1$ at $j=0$ and at most
 $\frac43\,2^{-j}$ for $j\ge1$, by~(a).
 \end{proof}
@@ -345,10 +345,10 @@ Therefore, using $d_j^2\le2\Var(x_j)$ on $\mathcal E_1$,
 \]
 
 \emph{(f)} Let $S,J$ be disjoint with $\abs{S\cup J}\le q'$, $J=\{j_1,\dots,j_r\}$, $r\ge1$, and
-$S_l:=S\cup\{j_1,\dots,j_l\}$. Each $S_l$ with $l\ge1$ has $1\le\abs{S_l}\le q'$, so $\lmin(G_{S_l})\ge c_\psi/4\ge g_0$
+$T_l:=S\cup\{j_1,\dots,j_l\}$ for $0\le l\le r$, so that $T_0=S$. Each $T_l$ with $l\ge1$ has $1\le\abs{T_l}\le q'$, so $\lmin(G_{T_l})\ge c_\psi/4\ge g_0$
 by~(e). By Lemma~\ref{lem:B-score}(d) and~(b), which concern the design alone,
 \[
-  \frac{\mathsf D_{S_l}}{\mathsf D_{S_{l-1}}}\ge\upsilon_n(g_0)=\frac{(n+1)g_0+1}{g_0+1}\ge\frac{g_0}{1+g_0}(n+1)=c_D(n+1).
+  \frac{\mathsf D_{T_l}}{\mathsf D_{T_{l-1}}}\ge\upsilon_n(g_0)=\frac{(n+1)g_0+1}{g_0+1}\ge\frac{g_0}{1+g_0}(n+1)=c_D(n+1).
 \]
 Multiplying over $l=1,\dots,r$ gives $\mathsf D_{S\cup J}/\mathsf D_S\ge\{c_D(n+1)\}^{\abs J}$; for $J=\emptyset$ it is an
 equality. For (ND; $c_D,m$): if $1\le j\le\min(m,p-\sz)$ and $J\subseteq\set p\setminus\Sz$ has $\abs J=j$, then
@@ -440,7 +440,7 @@ $\Sz\in\Om$. Since $\varpi$ is proportional to $w$ and $2b_0+\SSq_S=(2\hat b+\ma
 Lemma~\ref{lem:B-score}(a) gives $\Pi(S)\le\mathsf q(S)/\mathsf q(\Sz)$ for $S\in\Om$. The event
 $\{\mathsf y=0\}$ is null and is left out; off it, the posterior probabilities below are continuous functions of $e$,
 hence measurable. Note that $t\ge M_X\log n\ge\max\{16,\log n\}$, that $\log n\ge8$, and that all column spaces lie in
-$\one^\perp$, so $P_S\mathsf e=P_Se$ and $\mathsf M^{(c)}_S\mathsf e=\mathsf M^{(c)}_Se$ for every $c>0$.
+$\one^\perp$, so $P_S\mathsf e=P_Se$ and $\mathsf M^{(c)}_S\mathsf e=\mathsf M^{(c)}_Se$ for every $c>0$. Likewise $u^\top\mathsf e=u^\top e$ for every $u\in\one^\perp$, in particular for $u=\mu$ and $u=(I-\mathsf M_S)\mu$. So $\norm{P_Se}^2$, $e^\top\mathsf M^{(c)}_Se$ and $e^\top(I-\mathsf M_S)\mu$ do not change when $e$ is replaced by $\mathsf e$.
 
 \emph{Step 1 (signal and noise).} Let $\Sz\subseteq S\subseteq\set p$. Then $X_S\vartheta^*_S=\mu$, and by (E) and~(C),
 $\norm{X_S\vartheta^*_S}^2+\norm{\vartheta^*_S}^2=\norm\mu^2+\norm{\vartheta^*}^2\le n\bar{\mathsf B}$. In
@@ -669,8 +669,8 @@ where $\E_x$ integrates $x\sim\Px$ with the sample fixed.
 \end{lemma}
 
 \begin{proof}
-Let $\mathcal C$ be the class of the sets $C_{a,u,r}:=\{x\in\R^p:\abs{a+u^\top x}>r\}$ with $a\in\R$, $\abs{\supp u}\le d$
-and $r\ge0$, and let $\mathcal C_0$ be the countable subclass with rational $a$, $u$ and $r$. Write $\Px(C)$ for the probability of $C$ and
+Let $\mathcal W$ be the class of the sets $C_{a,u,r}:=\{x\in\R^p:\abs{a+u^\top x}>r\}$ with $a\in\R$, $\abs{\supp u}\le d$
+and $r\ge0$, and let $\mathcal W_0$ be the countable subclass with rational $a$, $u$ and $r$. Write $\Px(C)$ for the probability of $C$ and
 $\hat\Px(C):=n^{-1}\sum_i\ind{x_i\in C}$ for its sample frequency.
 
 \emph{Number of traces.} Fix $T\subseteq\set p$ with $\abs T=d$. The functions $x\mapsto a+u^\top x$ with $\supp u\subseteq T$
@@ -678,24 +678,24 @@ form a vector space of dimension at most $d+1$, so the class of the sets $\{a+u^
 dimension at most $d+1$, and by Sauer's lemma \citep{Sauer1972} it has at most $(N+1)^{d+1}$ distinct traces on any $N$
 points \citep[Section~3]{BoucheronBousquetLugosi2005}. The same holds for the class of the complements, the sets
 $\{a+u^\top x>0\}$. Since $C_{a,u,r}=\{a-r+u^\top x>0\}\cup\{-a-r-u^\top x>0\}$ and every $u$ with $\abs{\supp u}\le d$ is
-supported in one of the $\binom pd\le p^d$ sets $T$, the class $\mathcal C$ has at most $p^d(N+1)^{2(d+1)}$ traces on any
+supported in one of the $\binom pd\le p^d$ sets $T$, the class $\mathcal W$ has at most $p^d(N+1)^{2(d+1)}$ traces on any
 $N$ points.
 
 \emph{Relative deviations.} By the relative deviation inequality of Vapnik and Chervonenkis in the form of
-\citet{AnthonyShaweTaylor1993} \citep[see][Theorem~5.1]{BoucheronBousquetLugosi2005}, applied to $\mathcal C_0$ with
+\citet{AnthonyShaweTaylor1993} \citep[see][Theorem~5.1]{BoucheronBousquetLugosi2005}, applied to $\mathcal W_0$ with
 $N=2n$, there is an event of probability at least $1-\delta$ on which
-$\Px(C)-\hat\Px(C)\le\eta_n(d,\delta)\sqrt{\Px(C)}$ for every $C\in\mathcal C_0$. Let $\mathcal E^{\rm tr}(d,\delta)$ be this
+$\Px(C)-\hat\Px(C)\le\eta_n(d,\delta)\sqrt{\Px(C)}$ for every $C\in\mathcal W_0$. Let $\mathcal E^{\rm tr}(d,\delta)$ be this
 event. On it, $\eta\sqrt{\Px(C)}\le\frac12\Px(C)+\frac12\eta^2$ gives
 \begin{equation*}
-  \Px(C)\le2\hat\Px(C)+\eta_n^2(d,\delta)\qquad(C\in\mathcal C_0).
+  \Px(C)\le2\hat\Px(C)+\eta_n^2(d,\delta)\qquad(C\in\mathcal W_0).
 \end{equation*}
 
-\emph{All real parameters.} Fix the sample in $\mathcal E^{\rm tr}(d,\delta)$ and $C=C_{a,u,r}\in\mathcal C$. Choose
+\emph{All real parameters.} Fix the sample in $\mathcal E^{\rm tr}(d,\delta)$ and $C=C_{a,u,r}\in\mathcal W$. Choose
 rational $(a_k,u_k)\to(a,u)$ with $\supp u_k\subseteq\supp u$, put
 $\epsilon_k:=\abs{a_k-a}+\norm{u_k-u}\max_i\norm{x_i}$, and choose rational $r_k\in[r+\epsilon_k,r+\epsilon_k+1/k]$. Put
-$C_k:=C_{a_k,u_k,r_k}\in\mathcal C_0$. If $x_i\in C_k$, then $\abs{a+u^\top x_i}>r_k-\epsilon_k\ge r$, so $\hat\Px(C_k)\le\hat\Px(C)$.
+$C_k:=C_{a_k,u_k,r_k}\in\mathcal W_0$. If $x_i\in C_k$, then $\abs{a+u^\top x_i}>r_k-\epsilon_k\ge r$, so $\hat\Px(C_k)\le\hat\Px(C)$.
 If $x\in C$, then $\abs{a_k+u_k^\top x}\to\abs{a+u^\top x}>r$ and $r_k\to r$, so $x\in C_k$ for all large $k$; by Fatou's
-lemma $\Px(C)\le\liminf_k\Px(C_k)$. Hence $\Px(C)\le2\hat\Px(C)+\eta_n^2(d,\delta)$ for every $C\in\mathcal C$.
+lemma $\Px(C)\le\liminf_k\Px(C_k)$. Hence $\Px(C)\le2\hat\Px(C)+\eta_n^2(d,\delta)$ for every $C\in\mathcal W$.
 
 \emph{Integration.} Let $g(x):=\min\{1,(a+u^\top x)^2/c\}$. For $0\le\rho<1$, $\{g>\rho\}=C_{a,u,\sqrt{c\rho}}$, and
 $\E_xg=\int_0^1\Px\{g>\rho\}\,d\rho$, with the same formula for the sample mean. Integrate the last inequality over
@@ -706,9 +706,9 @@ $\rho\in[0,1)$.
 \emph{The case of unit noise.} Let $\sigs^2=1$, and let the constants $C_X$, $M_X$, $n_X$ be those of
 Lemma~\ref{lem:B-aux-core} at $\bar s:=\sz=\abs{\supp\bstar}$ and $(A,\mathsf B,\mathsf B',\kappa_0,\min\{c_D,1\})$.
 Replacing $c_D$ by $\min\{c_D,1\}$ only weakens (ND; $c_D,m$). Let $n\ge n_X$ and $M_X\log n\le t\le n^{1-\kappa_0}$; then
-$t\ge16$. Put $j_t:=\lceil32t/\log n\rceil$, $d_1:=\min\{p,2\sz+j_t\}$ and
+$t\ge16$. Put $j_t:=\lceil32t/\log n\rceil$, $d_{\rm tr}:=\min\{p,2\sz+j_t\}$ and
 \[
-  \mathcal E^{\rm tr}_t:=\mathcal E^{\rm tr}(d_1,e^{-t}),\qquad \mathcal E^{\rm int}_t:=\{\bar\varepsilon^2\le2t/n\}.
+  \mathcal E^{\rm tr}_t:=\mathcal E^{\rm tr}(d_{\rm tr},e^{-t}),\qquad \mathcal E^{\rm int}_t:=\{\bar\varepsilon^2\le2t/n\}.
 \]
 By Lemma~\ref{lem:B-aux-transfer}, $\mathcal E^{\rm tr}_t$ depends on the design only and
 $\P^*\{(\mathcal E^{\rm tr}_t)^c\}\le e^{-t}$. Since $\sqrt n\,\bar\varepsilon\sim\Normal(0,1)$,
@@ -748,20 +748,20 @@ $\mathcal E^{\rm if}_t\cap\mathcal E^{\rm tr}_t\cap\mathcal E^{\rm int}_t\cap\ma
 $(S,\vartheta_S,\sigma^2)\notin\mathcal U_t$. First, $\abs S\le\sz+j_t\le\sz+33t/\log n$, because $t/\log n\ge1$. Next,
 apply Lemma~\ref{lem:B-hell}(a) with $f^\dagger=f^*$, that is, $\mu^\dagger(x)=\alpha^*+x^\top\bstar$ and
 $\sigma_\dagger^2=1$. Here $\Delta(x)=a+u^\top x$ with $a:=\hat\alpha-\alpha^*$ and $u:=\beta(\vartheta)-\bstar$, and
-$\abs{\supp u}\le\min\{p,\abs S+\sz\}\le d_1$. By Lemma~\ref{lem:B-aux-transfer} with $c=4$, and then
+$\abs{\supp u}\le\min\{p,\abs S+\sz\}\le d_{\rm tr}$. By Lemma~\ref{lem:B-aux-transfer} with $c=4$, and then
 Lemma~\ref{lem:B-hell}(b),
 \[
-  \E_x\min\Big\{1,\frac{\Delta(x)^2}4\Big\}\le\frac1{2n}\sum_{i=1}^n\Delta(x_i)^2+\eta_n^2(d_1,e^{-t})
-  =\frac{\bar\varepsilon^2}2+\frac{\norm{X_S\vartheta_S-\mu}^2}{2n}+\eta_n^2(d_1,e^{-t}).
+  \E_x\min\Big\{1,\frac{\Delta(x)^2}4\Big\}\le\frac1{2n}\sum_{i=1}^n\Delta(x_i)^2+\eta_n^2(d_{\rm tr},e^{-t})
+  =\frac{\bar\varepsilon^2}2+\frac{\norm{X_S\vartheta_S-\mu}^2}{2n}+\eta_n^2(d_{\rm tr},e^{-t}).
 \]
-Since $d_1\log n\le(2\sz+1)\log n+32t\le34t$, $\log p\le A\log n$, $\log(2n+1)\le2\log n$, $4\log n\le t$ and
+Since $d_{\rm tr}\log n\le(2\sz+1)\log n+32t\le34t$, $\log p\le A\log n$, $\log(2n+1)\le2\log n$, $4\log n\le t$ and
 $\log4\le t$,
 \[
-  \eta_n^2(d_1,e^{-t})\le\frac4n\big\{(A+4)\,d_1\log n+4\log n+2t\big\}\le\frac{C_T\,t}n,\qquad C_T=4[34(A+7)+8].
+  \eta_n^2(d_{\rm tr},e^{-t})\le\frac4n\big\{(A+4)\,d_{\rm tr}\log n+4\log n+2t\big\}\le\frac{C_T\,t}n,\qquad C_T=4[34(A+7)+8].
 \]
 Therefore
 \[
-  d_H^2(f,f^*)\le(\sigma^2-1)^2+\frac{\bar\varepsilon^2}2+\frac{\norm{X_S\vartheta_S-\mu}^2}{2n}+\eta_n^2(d_1,e^{-t})
+  d_H^2(f,f^*)\le(\sigma^2-1)^2+\frac{\bar\varepsilon^2}2+\frac{\norm{X_S\vartheta_S-\mu}^2}{2n}+\eta_n^2(d_{\rm tr},e^{-t})
   \le\Big(C_X^2+1+\frac{C_X}2+C_T\Big)\frac tn .
 \]
 So, with $C_{\rm ct}:=(C_X^2+C_X/2+1+C_T)^{1/2}$ and $C'_{\rm ct}:=33$, the set in~\eqref{eq:B-contract} is contained in
@@ -830,11 +830,11 @@ Let $n_{\rm fd}$ be the least integer $\ge16$ such that every $n\ge n_{\rm fd}$ 
 \end{gathered}
 \end{equation}
 Each condition holds for all large $n$ (for the sixth, $\bar\delta_n\log n\to0$), so $n_{\rm fd}$ is finite. It depends
-only on $(\sz,A,\mathsf B,\varphi_0,g_0,c_{\rm bm})$.
+only on $(\sz,A,\mathsf B,\varphi_0,g_0,c_{\rm bm},a_0,b_0)$.
 
 \begin{lemma}[Fixed-design bound at each $n$]\label{lem:B-aux-fd}
 Fix $\sz\ge1$, $A\ge1$, $\mathsf B\ge0$, $0<\varphi_0\le1$, $g_0>0$ and $c_{\rm bm}>c_0(\sz,A)$. There is a constant
-$C_{\rm E}$, depending only on $(\sz,A,\mathsf B,\varphi_0,g_0)$, such that, for every $n\ge n_{\rm fd}$ and every fixed
+$C_{\rm E}$, depending only on $(\sz,A,\mathsf B,g_0,a_0,b_0)$, such that, for every $n\ge n_{\rm fd}$ and every fixed
 design with $\abs{\supp\vartheta^*}=\sz$ that satisfies $2\le p\le n^A$, (E; $\mathsf B$), (F$_\lambda$; $\varphi_0$) and
 (F$_w$; $g_0$) at that $n$, with unit Gaussian noise:
 \begin{enumerate}[label=(\roman*)]
@@ -889,25 +889,25 @@ $\sz+m^\sharp_n\le C_m\log n$. So, by (G1)--(G3),
 The upper bound is $\mathsf a_J\le2\hat b+\norm{\mathsf e}^2\le2n$, by (2c), (G1) and the last condition
 of~\eqref{eq:B-fd-nfd}. Since $\bar\delta_n\le\frac12$ and $a_0\le1$, $\mathsf u_n\le2(2a_0+n)/(n-1)\le4$. (2c): the upper
 bound is (2a) with $n/(n-1)\le2$; the lower bound is
-$\norm{\mathsf y}^2\ge\norm{(I-P_{\Sz})\mathsf e}^2\ge(n-1)/2$, the case $J=\emptyset$ of the display.
+$\norm{\mathsf y}^2\ge\norm{(I-P_{\Sz})\mathsf e}^2\ge(n-1)/2$, the case $J=\emptyset$ of the display in~(2b), which does not use~(2c).
 
 \emph{Step 3 (models larger than the cutoff).} We show that
 \begin{equation*}
-  \E\big[\mathbf 1_{\mathcal G}\,\Pi\{\abs S>m^\sharp_n\}\big]\le C_1n^{-1/2},\qquad
+  \E_e\big[\mathbf 1_{\mathcal G}\,\Pi\{\abs S>m^\sharp_n\}\big]\le C_1n^{-1/2},\qquad
   C_1:=2^{\sz/2}\{16(\mathsf B+1)\}^{a_0+1/2}\,e^{3+\bar\rho/3}/c_{\rm IG},
 \end{equation*}
-where $b_-:=b_0/2$, $b_+:=8b_0(\mathsf B+1)$ and $c_{\rm IG}:=\min_{3/4\le v\le5/4}\mathrm{ig}_{b_+}(v)>0$. The function
+where $b_-:=b_0/2$, $b'_+:=8b_0(\mathsf B+1)$ and $c_{\rm IG}:=\min_{3/4\le v\le5/4}\mathrm{ig}_{b'_+}(v)>0$. The function
 $c\mapsto(2c+Q)^{-\bar a_n}$ is decreasing. So, by (2c) and Lemma~\ref{lem:B-aux-mix}, on $\mathcal G$, for every
 $S\subseteq\set p$,
 \[
   \frac{\mathsf q(S)}{\mathsf q(\Sz)}\le\frac{w(\abs S)}{w(\sz)}\cdot
-  \frac{\mathsf D_S^{-1/2}(2b_-+\mathsf Q_S)^{-\bar a_n}}{\mathsf D_{\Sz}^{-1/2}(2b_++\mathsf Q_{\Sz})^{-\bar a_n}}
-  =\Big(\frac{b_+}{b_-}\Big)^{a_0+1/2}\frac{w(\abs S)}{w(\sz)}\cdot\frac{\mathsf m_{b_-}(S;\mathsf y)}{\mathsf m_{b_+}(\Sz;\mathsf y)} .
+  \frac{\mathsf D_S^{-1/2}(2b_-+\mathsf Q_S)^{-\bar a_n}}{\mathsf D_{\Sz}^{-1/2}(2b'_++\mathsf Q_{\Sz})^{-\bar a_n}}
+  =\Big(\frac{b'_+}{b_-}\Big)^{a_0+1/2}\frac{w(\abs S)}{w(\sz)}\cdot\frac{\mathsf m_{b_-}(S;\mathsf y)}{\mathsf m_{b'_+}(\Sz;\mathsf y)} .
 \]
 Let $\mathsf f(u):=(2\pi)^{-(n-1)/2}\exp\{-\norm{u-\mu}^2/2\}$, the density of $\mathsf y$ on $\one^\perp$. We claim that, on
 $\mathcal G$,
 \begin{equation*}
-  \mathsf m_{b_+}(\Sz;\mathsf y)\ge c_{\rm IG}\,e^{-3-\bar\rho/3}\,\mathsf D_{\Sz}^{-1/2}\,n^{-1/2}\,\mathsf f(\mathsf y).
+  \mathsf m_{b'_+}(\Sz;\mathsf y)\ge c_{\rm IG}\,e^{-3-\bar\rho/3}\,\mathsf D_{\Sz}^{-1/2}\,n^{-1/2}\,\mathsf f(\mathsf y).
 \end{equation*}
 By Lemma~\ref{lem:B-score}(f) with $g=(n-1)\varphi_0^2$, which (F$_\lambda$; $\varphi_0$) allows for $\Sz$, and by (2a),
 $\mathsf Q_{\Sz}\le\norm{(I-P_{\Sz})\mathsf e}^2+\mathsf r\norm{\mathsf y}^2\le\norm{\mathsf e}^2+\bar\rho/2$. Hence, for $v\ge\frac34$,
@@ -921,13 +921,13 @@ Here $F(1)=0$, $F'(1)=\{\norm{\mathsf e}^2-(n-1)\}/2$, and, for $\frac34\le v\le
 $\abs{F''(v)}\le\frac{n-1}{2v^2}+\frac{\norm{\mathsf e}^2}{v^3}\le6(n-1)$. Let $I$ be the interval $[1,1+n^{-1/2}]$ if
 $\norm{\mathsf e}^2\ge n-1$ and $[1-n^{-1/2},1]$ otherwise; $I\subseteq[\frac34,\frac54]$ since $n\ge16$. On $I$,
 $F'(1)(v-1)\ge0$, so $F(v)\ge-3(n-1)(v-1)^2\ge-3$. Therefore
-$\mathsf m_{b_+}(\Sz;\mathsf y)\ge c_{\rm IG}\int_I\mathsf n_{\Sz,v}(\mathsf y)\,dv
+$\mathsf m_{b'_+}(\Sz;\mathsf y)\ge c_{\rm IG}\int_I\mathsf n_{\Sz,v}(\mathsf y)\,dv
 \ge c_{\rm IG}\,n^{-1/2}\mathsf D_{\Sz}^{-1/2}e^{-\bar\rho/3-3}\mathsf f(\mathsf y)$, which is the claim.
 
 By~\eqref{eq:B-fd-ratio}, the two displays, $\mathsf D_{\Sz}\le(n+1)^{\sz}$ (Lemma~\ref{lem:B-score}(b)) and
-$\E\{\mathsf m_{b_-}(S;\mathsf y)/\mathsf f(\mathsf y)\}=\int_{\one^\perp}\mathsf m_{b_-}(S;u)\,du=1$, for every integer $m$,
+$\E_e\{\mathsf m_{b_-}(S;\mathsf y)/\mathsf f(\mathsf y)\}=\int_{\one^\perp}\mathsf m_{b_-}(S;u)\,du=1$, for every integer $m$,
 \[
-  \E\big[\mathbf 1_{\mathcal G}\,\Pi\{\abs S>m\}\big]
+  \E_e\big[\mathbf 1_{\mathcal G}\,\Pi\{\abs S>m\}\big]
   \le2^{-\sz/2}C_1\,(n+1)^{\sz/2}n^{1/2}\sum_{S\in\Om:\,\abs S>m}\frac{w(\abs S)}{w(\sz)}
   =2^{-\sz/2}C_1\,(n+1)^{\sz/2}n^{1/2}R_m .
 \]
@@ -937,7 +937,7 @@ At $m=m^\sharp_n$, $R_m\le n^{-(\sz+2)/2}$ by Definition~\ref{def:B-msharp}, and
 \[
   \mathsf L_{j_1}:=\sum_{J\subseteq\set p\setminus\Sz:\ j_1<\abs J\le m^\sharp_n}\frac{\mathsf q(\Sz\cup J)}{\mathsf q(\Sz)} .
 \]
-We show that $\E[\mathbf 1_{\mathcal G}\mathsf L_{j_1}]\le e^{\bar\rho}\,\mathsf k_{j_1}\,\mathsf t_n^{\,j_1+1}$. Let
+We show that $\E_e[\mathbf 1_{\mathcal G}\mathsf L_{j_1}]\le e^{\bar\rho}\,\mathsf k_{j_1}\,\mathsf t_n^{\,j_1+1}$. Let
 $J\subseteq\set p\setminus\Sz$ with $j:=\abs J\in[1,m^\sharp_n]$. Add the elements of $J$ to $\Sz$ one at a time. By
 Lemma~\ref{lem:B-score}(d) and (F$_w$; $g_0$), each step multiplies $\mathsf D$ by at least
 $\upsilon_n(g_0)\ge(n+1)/(1+1/g_0)$, so $(\mathsf D_{\Sz}/\mathsf D_{\Sz\cup J})^{1/2}\le\{(1+1/g_0)/(n+1)\}^{j/2}$. By
@@ -953,13 +953,13 @@ $\mathsf Q_{\Sz}\le\norm{(I-P_{\Sz})\mathsf y}^2+\mathsf r\norm{\mathsf y}^2
 Since $\mathsf c_J\sim\chi^2_j$, Lemma~\ref{lem:B-aux-chi}(b) with $\tau=C_Aj\log n$ and the sixth condition
 of~\eqref{eq:B-fd-nfd}, $n^{(\mathsf u_n-1)C_A/2}\le2$, give
 \[
-  \E\Big[\mathbf 1_{\mathcal G}\frac{\mathsf q(\Sz\cup J)}{\mathsf q(\Sz)}\Big]
+  \E_e\Big[\mathbf 1_{\mathcal G}\frac{\mathsf q(\Sz\cup J)}{\mathsf q(\Sz)}\Big]
   \le\frac{w(\sz+j)}{w(\sz)}\,e^{\bar\rho}\,2^j\Big\{\frac{e\,C_A(1+1/g_0)\log n}{n+1}\Big\}^{j/2}
   \le\frac{w(\sz+j)}{w(\sz)}\,e^{\bar\rho}\,(2\mathsf t_n)^j .
 \]
 There are $\binom{p-\sz}{j}$ sets $J$ of size $j$, so, by Lemma~\ref{lem:B-aux-prior}(b) and $\mathsf t_n\le\frac12$,
 \[
-  \E[\mathbf 1_{\mathcal G}\mathsf L_{j_1}]\le e^{\bar\rho}\sum_{j>j_1}(j+1)^{\sz}\mathsf t_n^{\,j}
+  \E_e[\mathbf 1_{\mathcal G}\mathsf L_{j_1}]\le e^{\bar\rho}\sum_{j>j_1}(j+1)^{\sz}\mathsf t_n^{\,j}
   \le e^{\bar\rho}\,\mathsf t_n^{\,j_1+1}\sum_{i\ge0}(i+j_1+2)^{\sz}2^{-i}=e^{\bar\rho}\,\mathsf k_{j_1}\,\mathsf t_n^{\,j_1+1}.
 \]
 
@@ -974,7 +974,7 @@ Lemma~\ref{lem:B-score}(c),
   \le(2p)^{\sz}(n+1)^{\sz/2}
 \end{equation*}
 for every data set. We sharpen this when $\abs J\le\min\{j_0,m^\sharp_n\}$ and the lost signal
-$\mathsf d_S:=\norm{(I-P_S)\mu}^2$ satisfies $\mathsf d_S\ge c_0\log n$: then, on $\mathcal G$,
+$\mathsf d_S:=\norm{(I-P_S)\mu}^2$ (formed here with $P_S$, not with $\mathsf M_S$ as in the proof of Lemma~\ref{lem:B-aux-core}) satisfies $\mathsf d_S\ge c_0\log n$: then, on $\mathcal G$,
 \begin{equation*}
   \frac{\mathsf q(S)}{\mathsf q(S^+)}\le2^{\sz}e^{\bar\rho}\,n^{-2}.
 \end{equation*}
@@ -1014,7 +1014,7 @@ bound of Step~5 when $\abs J\le j_0$ and the first bound otherwise. On $\mathcal
 \]
 where the term $1$ is for $J=\emptyset$. By Step~4, $p\le n^A$, $n+1\le2n$ and $j_0+1\ge(2A+1)\sz+2$,
 \begin{align*}
-  2^{\sz}(2p)^{\sz}(n+1)^{\sz/2}\,\E[\mathbf 1_{\mathcal G}\mathsf L_{j_0}]
+  2^{\sz}(2p)^{\sz}(n+1)^{\sz/2}\,\E_e[\mathbf 1_{\mathcal G}\mathsf L_{j_0}]
   &\le2^{5\sz/2}e^{\bar\rho}\,\mathsf k_{j_0}C_t^{\,j_0+1}\,n^{\sz(A+1/2)}\Big(\frac{\log n}n\Big)^{(j_0+1)/2}\\
   &\le2^{5\sz/2}e^{\bar\rho}\,\mathsf k_{j_0}C_t^{\,j_0+1}\Big(\frac{j_0}e\Big)^{j_0/2}r_n ,
 \end{align*}
@@ -1033,7 +1033,7 @@ gives~(i) with
 For~(ii), (BM; $c_{\rm bm}$) says that $J^{\rm samp}_n(c_{\rm bm})=\Sz$. A model $S\in\Om$ with $S\ne\Sz$ then has
 $\abs S>m^\sharp_n$, or lies in $\mathcal U$, or is $\Sz\cup J$ with $1\le\abs J\le m^\sharp_n$. So $1-\Pi(\Sz)$ is at most
 the right side of~\eqref{eq:B-fd-split} plus $\mathbf 1_{\mathcal G}\mathsf L_0$, and
-$\E[\mathbf 1_{\mathcal G}\mathsf L_0]\le e^{\bar\rho}\mathsf k_0C_t\,r_n$ by Step~4. This is~(ii) with the same $C_{\rm E}$.
+$\E_e[\mathbf 1_{\mathcal G}\mathsf L_0]\le e^{\bar\rho}\mathsf k_0C_t\,r_n$ by Step~4. This is~(ii) with the same $C_{\rm E}$.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:B-fd}]
@@ -1045,9 +1045,10 @@ Lemma~\ref{lem:B-aux-fd} applies to $(X_n,\vartheta^*_n)$. By Markov's inequalit
 \]
 and, under (BM; $c_{\rm bm}$), the same holds for $1-\Pi_{X,\vartheta^*,e}(\Sz)$. These are~(a) and~(b), in the sense of
 Remark~\ref{rem:th-thresholds}, with the multiplier $K_\varepsilon=C_{\rm E}/\varepsilon$ and the threshold
-$\max\{n_{\rm s},n_{\rm fd}\}$. Both $C_{\rm E}$ and $n_{\rm fd}$ depend only on $(\sz,A,\varphi_0,\mathsf B,g_0)$ and
-$c_{\rm bm}$, and $n_{\rm fd}\ge c_{\rm bm}/\{c_{\rm bm}-c_0(\sz,A)\}$ by~\eqref{eq:B-fd-nfd}. Neither depends on the sequence:
+$\max\{n_{\rm s},n_{\rm fd}\}$. Here $C_{\rm E}$ depends only on $(\sz,A,\mathsf B,g_0,a_0,b_0)$, and $n_{\rm fd}$ depends only on these constants, $\varphi_0$ and $c_{\rm bm}$.
+By~\eqref{eq:B-fd-nfd}, $n_{\rm fd}\ge c_{\rm bm}/\{c_{\rm bm}-c_0(\sz,A)\}$. Neither $C_{\rm E}$ nor $n_{\rm fd}$ depends on the sequence:
 at each $n\ge n_{\rm fd}$ the two bounds hold for every fixed design that satisfies the hypotheses at that $n$.
+Thus for each $\eta>0$ take $K_\eta=C_{\rm E}/\eta$ and $N_\eta=n_{\rm fd}$, so the bounds apply along the stated sequence from $\max\{n_{\rm s},N_\eta\}$.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:B-fd-exp}]

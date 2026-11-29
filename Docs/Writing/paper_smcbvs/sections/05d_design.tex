@@ -254,7 +254,7 @@ Both are Borel functions of $(X,\vartheta^*,e)$: on $\{P^\perp_{\one}\yr\ne0\}$ 
 continuous functions, and $J^{\rm samp}_n(c_{\rm bm})$ and $\Sz$ are given by finitely many Borel conditions on $\vartheta^*$.
 
 \begin{lemma}[Uniform fixed-design bound]\label{lem:B-unif}
-For every $\eta>0$ there are $K_\eta<\infty$ and $N_\eta$, depending only on $(\eta,\sz,A,\mathbf c)$, such that for
+For every $\eta>0$ there are $K_\eta<\infty$ and $N_\eta$, depending only on $(\eta,\sz,A,\mathbf c)$ and on the fixed prior constants $a_0,b_0$, such that for
 every $n\ge N_\eta$
 \[
   \sup_{(X,\vartheta^*)\in\mathcal X_n}\P_e\{\delta^{\rm inc}>K_\eta r_n\}\le\eta,\qquad
@@ -263,7 +263,7 @@ every $n\ge N_\eta$
 \end{lemma}
 
 \begin{proof}
-Apply Proposition~\ref{prop:B-fd}(a) and~(b) at level $\eta$ with its common $K_\eta$ and $N_\eta$, which depend only on $(\eta,\sz,A,\mathbf c)$.
+Apply Proposition~\ref{prop:B-fd}(a) and~(b) at level $\eta$ with its common $K_\eta$ and $N_\eta$, which depend only on $(\eta,\sz,A,\mathbf c)$ and on the fixed prior constants $a_0,b_0$.
 For $n\ge N_\eta$, each member of $\mathcal X_n$ satisfies the hypotheses of~(a), and each member of $\mathcal X_n^{\rm BM}$ those of~(b).
 Taking the supremum of the respective tail probabilities over each class proves the bounds.
 \end{proof}

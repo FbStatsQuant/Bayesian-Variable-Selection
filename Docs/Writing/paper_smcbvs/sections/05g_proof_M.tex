@@ -553,12 +553,12 @@ example the candidates are all the predictors, so the candidate problem is the l
 $\Sz^{\mathcal C}=\Sz$, $\sigma_{\mathcal C}=\sigs$ and $b^{\mathcal C}_j=b_j$.
 
 \begin{lemma}[Two candidates, one signal below the threshold]\label{lem:B-aux-below}
-Let $p=2$ and fix $C_\beta\in(0,\sqrt2)$. For each $n\ge4$ let the rows $(x_i,\yr_i)$, $i\le n$, be i.i.d.\ with
+Let $p=2$ and fix $C_\beta\in(0,\sqrt2)$. For each $n\ge4$ let the generic observation $(x,\yr)$ satisfy
 \[
   x=(x_1,x_2)^\top\sim\Normal_2(0,I_2),\qquad \yr=\beta_n\,x_1+\varepsilon,\qquad
   \beta_n:=C_\beta\sqrt{\frac{\log(2\sqrt n)}n},
 \]
-where $\varepsilon\sim\Normal(0,1)$ is independent of $x$.
+where $\varepsilon\sim\Normal(0,1)$ is independent of $x$, and let the data be $n$ independent copies of $(x,\yr)$.
 Then $\Sz=\{1\}$, $\sigs=1$, $b_1=\bbmin=\beta_n$, Assumption~\ref{a:th-id}(a) holds with $\varphi=1$, and
 Assumption~\ref{a:th-id}(b) holds, with equality, with this $C_\beta$ and $p=2$. Moreover
 \[
