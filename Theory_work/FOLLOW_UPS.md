@@ -24,6 +24,12 @@ merged to main 77823748. Verdict PARTLY, 80% confidence; the method and prior st
 | Thm S′(b), Cor S1′ (exact model) | yes, 80–85% | rate becomes $s_0\sqrt{\log n/n}$; beta-min constant grows like $\sqrt{s_0}$ |
 | Cor M1′ | yes | inherits the above |
 
+**Rates versus fixed $s$ (HQ note, 11-28).** Density under Option 2: $(1+s_0)\log n/n$ against $\log n/n$, the
+same rate scaled by the number of true predictors (the minimax order $s_0\log p/n$ when $p$ is polynomial). Under
+Option 1 an extra $s_0^2/n$ makes it worse. Exact selection: $s_0\sqrt{\log n/n}$ against $\sqrt{\log n/n}$. The
+extra factor $s_0$ cannot be removed with this prior (Prop. LB gives $\gtrsim s_0/\sqrt n$), and the growth
+condition is exactly what makes this rate tend to 0. The beta-min threshold also rises by $\sqrt{s_0}$.
+
 **Assumptions that would change in the backup version:**
 - A4/A5 apply on windows of size $O(s_0)$ instead of $O(\log n)$.
 - The eigenvalue floor A7′(a) covers about $(2A+3)s_0$ predictors.
