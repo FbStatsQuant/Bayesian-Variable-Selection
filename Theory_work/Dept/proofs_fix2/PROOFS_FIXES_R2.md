@@ -6,7 +6,7 @@ Lead-P's F1–F18 package (`../proofs_fix/`). Drafters (all at high effort): Fab
 Fable-2 (Fable 5.2) drafted G5; Astra (Astra 6.2) drafted G3, G4, G6 and G7. The Lead integrated and checked every item.
 Raw drafts with full rationale and line evidence are in `drafts/{fable1,fable2,astra}/NOTES.md`.
 
-**Status:** DRAFT for council R2 (fix-only). R1 Fable 9.3 / Astra 9.4 / Neon 9.5; fixes T1–T6 in RESPONSE_R1.md.
+**Status:** DEFINITIVE — council PASS: R1 Fable 9.3 / Astra 9.4 / Neon 9.5 (fixes T1–T6, RESPONSE_R1.md); R2 (fix-only) Fable 9.6 / Astra 9.7 / Neon 9.8, 0 fatal; T1–T6 RESOLVED except Astra PARTIAL on T5 (explanation only: in G5(o) the two noise spellings agree in (G2) and the projected forms, while the Gaussian identity at 05h l.555 keeps the full noise $e$, as the paper does; see COUNCIL_R2/ASTRA.md).
 
 ## How to use this package
 
