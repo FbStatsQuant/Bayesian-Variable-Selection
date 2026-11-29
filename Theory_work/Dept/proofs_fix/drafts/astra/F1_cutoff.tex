@@ -1,0 +1,16 @@
+% TARGET: sections/05h_cited_proofs.tex l.1 (new subsection, first paragraph) at c4255bef; ACTION: insert after subsection heading
+% SOURCE: Dept/wave2/shared/L-SIZE.md:37–78; W3-T03ACC/sources/W1-T03R/PROOF.md:19–40,49–60
+% NEW BIB: none
+\paragraph{Proof of Proposition~\ref{prop:B-cutoff}.}
+\begin{proof}
+Put $q_k=\binom pk w(k)$. By~\eqref{eq:modelprior},
+$q_{k+1}/q_k=(p-k)/(2p-1-k)\le1/2$ for $1\le k<p$.
+Since $\sz\ge1$, for every integer $m\ge\sz$,
+\[
+ R_m\le\frac{q_{\sz}}{w(\sz)}\sum_{k=m+1}^{\infty}2^{-(k-\sz)}
+     =\binom p{\sz}2^{-(m-\sz)}.
+\]
+Take $m=\sz+\lceil(\log\binom p{\sz}+\tfrac{\sz+1}2\log n+\varrho)/\log2\rceil$.
+Then $m\ge\sz$ and $R_m\le n^{-(\sz+1)/2}e^{-\varrho}$.
+Both $m$ and $K$ qualify in Definition~\ref{def:B-msharp}, since $R_K=0$.
+\end{proof}

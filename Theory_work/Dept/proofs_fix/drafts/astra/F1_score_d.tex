@@ -1,0 +1,13 @@
+% TARGET: sections/05b_tools.tex l.99 at c4255bef; ACTION: replace
+% SOURCE: W3-T03ACC/sources/P3/PROOF_v2.tex:122–130; P1/PROOF_v3.tex:110–113
+% NEW BIB: none
+\par(d) Write $k=\abs S$. In increasing order let $\lambda'_1,\ldots,\lambda'_{k+1}$ be the eigenvalues of
+$G_{S\cup\{j\}}$ and $\lambda_1,\ldots,\lambda_k$ those of its principal submatrix $G_S$.
+For $1\le i\le k$, the span of the first $i+1$ eigenvectors of the larger matrix meets
+the coordinate hyperplane $u_j=0$ in dimension at least $i$. This intersection contains a nonzero vector
+orthogonal on $S$ to the first $i-1$ eigenvectors of $G_S$. Its Rayleigh quotient is at once
+$\ge\lambda_i$ and $\le\lambda'_{i+1}$, since the two quadratic forms agree on the hyperplane.
+By~(b) and monotonicity of $\upsilon_n$,
+$\mathsf D_S\le\prod_{i=1}^{k}\upsilon_n(\lambda'_{i+1})$.
+Dividing $\mathsf D_{S\cup\{j\}}$ by this upper bound leaves $\upsilon_n(\lambda'_1)$,
+also when $k=0$ by the empty-product convention.

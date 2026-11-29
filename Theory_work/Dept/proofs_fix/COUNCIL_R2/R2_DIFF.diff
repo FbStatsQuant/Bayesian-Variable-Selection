@@ -1,0 +1,334 @@
+diff --git a/Theory_work/Dept/proofs_fix/PROOFS_FIXES.md b/Theory_work/Dept/proofs_fix/PROOFS_FIXES.md
+index 34688013..01c3ebcd 100644
+--- a/Theory_work/Dept/proofs_fix/PROOFS_FIXES.md
++++ b/Theory_work/Dept/proofs_fix/PROOFS_FIXES.md
+@@ -5,24 +5,14 @@ Lead-P, Theory Dept. Branch `dept/theory-proofsfix`. The inputs are read-only: w
+ Drafters (all at high effort): Fable-1 (Fable 5.2), Fable-2 (Fable 5.2) and Astra (Astra 6.2). The Lead integrated
+ and cross-checked every proof.
+ 
+-**Status:** DRAFT, awaiting council R1 (Fable 5.2 + Astra 6.2 + Neon, fresh seats).
++**Status:** council R1 Fable 9.2 / Astra 9.0 / Neon 8.8; R1 fixes T1–T9 integrated (RESPONSE_R1.md); awaiting fix-only R2.
+ 
+ ## How to use this package
+ 
+-- `tex/05h_cited_proofs.tex` is a **new file**. It is Section B.8, "Proofs of the results of Section B.3", and is
+-  input after 05g. It holds:
+-  - the auxiliary lemmas `lem:B-aux-*`;
+-  - the proofs of Propositions B.7, B.9, B.10, B.11, B.12 and B.13, in that order.
+-- `tex/fragments/*.tex` holds one fragment per edit. Each fragment has a header with
+-  `% TARGET: <file> l.<a>–<b> at c4255bef; ACTION: …`, `% SOURCE:` and `% NEW BIB:`.
+-- `tex/apply_package.py SECTIONS_COPY [--with-lock] [--with-f5]` applies every edit to a copy of `sections/`:
+-  - it checks each old text against c4255bef;
+-  - it copies `05h` into place;
+-  - it applies the LOCK CHANGE items (F16, F17) and the F5 Section-1 edit only with their flags.
+-- `tex/refs_additions.bib` holds four new entries to append to `refs.bib`. The DOIs were checked at doi.org on
+-  2026-11-28.
+-- `tex/paper_core.diff` is the unified diff of `sections/` for all non-LOCK, non-F5 edits plus the new 05h. A
+-  transcriber can read it instead of applying the fragments by hand.
++- **Primary route for the core edits.** From the root of a fresh Writing checkout at c4255bef (the directory containing `Docs/`), run `patch -p1 < paper_core.diff`, using the path to the supplied `tex/paper_core.diff` for the redirection. The patch applies the core section edits and creates `sections/05h_cited_proofs.tex` under `Docs/Writing/paper_smcbvs/`.
++- **Checked alternative, including optional edits.** On a fresh copy of the base sections run `python3 tex/apply_package.py SECTIONS_COPY [--with-lock] [--with-f5]` from the package directory. Choose `--with-lock` for approved Section 3 changes F16 and F17 and `--with-f5` for the Section 1 column rename. The script checks the SHA-256 of every selected existing target against c4255bef and requires 05h to be absent before writing. Substring edits additionally check for a single occurrence in their target line range. Choose one application route per copy.
++- **Bibliography for either route.** Append the four entries in `tex/refs_additions.bib` to the paper’s `refs.bib` once, then rebuild the bibliography and paper.
++- **Reading individual edits.** Headers in `tex/fragments/` identify the target, base lines, source and any new bibliography entries. The new B.8 follows 05g and contains the auxiliary lemmas and the proofs of Propositions B.7, B.9, B.10, B.11, B.12 and B.13, in that order.
+ - **Compile check.** The Lead built the paper in `.rc_tmp/lead/build/` with all edits, including LOCK and F5, and the
+   bib additions. The build ran pdflatex, bibtex and pdflatex ×3. Results:
+   - 0 errors, 0 undefined references or citations, 0 overfull boxes;
+@@ -45,7 +35,7 @@ and cross-checked every proof.
+ | Flag | Outcome | Where |
+ |---|---|---|
+ | F1 | PROVED (all cited items) | 05h (new); 05b (B.2(c)(d)(f), B.3(a), B.4); 05c intro; 05_proofs |
+-| F2 | PROVED (C_fd explicit; 775.55, 111.4, 49.8 derived) | 05c eq:B-csel; new Remark rem:B-csel in 05d; 05a row |
++| F2 | PROVED (C_fd explicit; c₀(5,2) ≈ 775.55; cutoffs 111.394… and, at p = n², 49.817… derived) | 05c eq:B-csel; new Remark rem:B-csel in 05d; 05a row |
+ | F3 | PROVED (as stated; Section 3 unchanged) | new Lemma lem:B-aux-below at the end of 05g |
+ | F4 | RECOMMEND: keep appendix-only; retitle the paragraph | 05f l.147 (optional) |
+ | F5 | RECOMMEND: x_j → X_j in Section 1 (not LOCK) | 01_model l.53, l.141 |
+@@ -67,8 +57,7 @@ and cross-checked every proof.
+ 
+ ## F1. Appendix B is not self-contained: PROVED
+ 
+-Every result that Appendix B used without proof is now proved in the appendix. No statement of Appendix B changes
+-(the one exception, F10, is listed under F10). Section 3 is untouched.
++Appendix B now supplies proofs for the items flagged in F1. The B.3 heading and introduction describe the results used by the assemblies and point to their proofs in B.8. In the existing statements and definitions, `eq:B-csel` gives the explicit $C_{\rm fd}(k,A)$ used in $c_0(k,A)$ (F2), Proposition B.11 specifies common tail multipliers and onsets for each tolerance (F10), the sum defining $R_m$ starts at $\max\{0,m+1\}$ (F12), and clause (W) requires $M\ge1$ and $0\le t\le M\log n$ (F13). Proposition B.10 identifies $C_X$ with the constant of `lem:B-aux-core` at $\bar s=\sz$. All these edits are in Appendix B. The Section 3 proposals F16 and F17 are separate opt-in changes. The B.2 introduction no longer mentions items "used as stated" (R1 fix T1).
+ 
+ | Item | Outcome | Fragment / location | Drafter | Internal source |
+ |---|---|---|---|---|
+@@ -130,18 +119,21 @@ LOCKED_STATEMENTS.md:215–225, 355–365.
+   is nondecreasing in k. The notation-table row is updated (`05a_F2_notation_row.tex`).
+ - **The new Remark rem:B-csel** (`05d_F2_csel_remark.tex`, inserted after the proof of Lemma B.15, 05d l.191) gives:
+   - **How C_sel enters.** c_β = C_β²/16, where 16 = 2·4·2 (ϑ² ≥ b²/2 on E₁; φ₀ = φ/2; log(p√n) ≥ ½ log n).
+-  - **The values.** At s = 5, A = 2: j₀ = 26, C_fd = 193.887…, c₀ = 4C_fd = 775.55 > 544, and C_sel = 111.4.
+-  - **The p ≥ n^a variant.** C_β > C_sel/√(2a+1), which gives 49.8 at p = n².
+-
+-  The remark states that 111.4 is sufficient uniformly in 2 ≤ p ≤ n² and 49.8 only at p = n². Theorem 3.3 uses
+-  C_sel only.
+-- **Lead check.** The Lead recomputed every number:
+-  - 10 + 3(58 + log 27) = 193.887;
+-  - 4√775.55 = 111.39;
+-  - √(8·775.55/2.5) = 49.82;
+-  - c₀(1,1) = 128 > 99.3.
+-
+-  Nothing is dropped, and LOCK note (1) is honoured as written.
++  - **The values.** At s = 5, A = 2: j₀ = 26, C_fd = 184 + 3 log 27 = 193.887…, c₀ = 4C_fd = 736 + 12 log 27 ≈ 775.55
++    (> 544), and C_sel = 4√c₀ = 111.394…. The hypothesis C_β > C_sel is strict, so C_β ≥ 111.4 suffices.
++  - **The p ≥ n^a variant.** C_β > C_sel/√(2a+1). At p = n² the cutoff is C_sel/√5 = √(8c₀/2.5) = 49.817…
++    (approximately 49.8), so C_β ≥ 49.82 suffices. C_β = 49.8 is below the cutoff.
++
++  The remark states that C_β ≥ 111.4 is sufficient uniformly in 2 ≤ p ≤ n² and that C_β ≥ 49.82 is shown sufficient
++  only at p = n². Theorem 3.3 uses C_sel only.
++- **Lead check.** Every number was recomputed with 40-digit decimals:
++  - C_fd(5,2) = 10 + 3(58 + log 27) = 184 + 3 log 27 = 193.88751…;
++  - c₀(5,2) = 4C_fd(5,2) = 736 + 12 log 27 = 775.55004… (irrational; the second term of the maximum is 544);
++  - C_sel(5,2) = 4√c₀(5,2) = 111.39479… < 111.4;
++  - cutoff at p = n²: √(8c₀(5,2)/2.5) = 49.81726… < 49.82 (and > 49.81);
++  - c₀(1,1) = 128 > 4C_fd(1,1) = 80 + 12 log 5 = 99.313….
++
++  Nothing is dropped, and LOCK note (1) is honoured as written: 111.4 and 49.8 both appear, 49.8 as the rounded cutoff.
+ 
+ ## F3. The abs(C) = 2 counterexample: PROVED
+ 
+@@ -200,9 +192,11 @@ the existing constant c_ψ of Section 3 and B.3). The Lead checked this by grep.
+   only on (s₀, A, B, φ₀, g₀, c_bm).
+ - **The threshold sentence** (`05c_F10_fd_thresholds.tex`, replacing 05c l.168–169) now says that K_η and N_η are
+   common to the class, with N_η ≥ c_bm/(c_bm − c₀).
+-- **The proof of Lemma B.17** (`05d_F10_unif_proof.tex`, replacing 05d l.225–255) is now direct: K_η = C_E/η,
+-  N_η = n_fd, then Markov and a supremum. The subsequence argument, and the auxiliary n_w and χ°_n used only inside
+-  it, are removed.
++- **The proof of Lemma B.17** (`05d_F10_unif_proof.tex`, replacing 05d l.225–255) is now direct: it applies the
++  class-uniform Proposition B.11 at level η and takes a supremum over each class (R1 fix T5, so B.11 still serves
++  Theorem 3.3). The subsequence argument, and the auxiliary n_w and χ°_n used only inside it, are removed.
++- 05f l.105 ("existence constants") now names the constants as the maxima of those of Lemma B.17 (R1 fix T6,
++  `05f_F10_constants.tex`).
+ - The statement of Lemma B.17 is unchanged.
+ 
+ ## F11. Coded truth under the scale reduction: CORRECTED
+@@ -280,4 +274,5 @@ No other Section-3 statement or assumption changes. The LOCK file was not edited
+ 
+ - Lead review of every fragment: done (see `drafts/*/NOTES.md` for the drafters' own checks).
+ - Compile check: clean (see above).
+-- Council R1: pending.
++- Council R1: Fable 9.2, Astra 9.0, Neon 8.8 (0 BLOCKING); fixes T1–T9 integrated.
++- Council R2: pending.
+diff --git a/Theory_work/Dept/proofs_fix/tex/05h_cited_proofs.tex b/Theory_work/Dept/proofs_fix/tex/05h_cited_proofs.tex
+index 5f525d69..47455659 100644
+--- a/Theory_work/Dept/proofs_fix/tex/05h_cited_proofs.tex
++++ b/Theory_work/Dept/proofs_fix/tex/05h_cited_proofs.tex
+@@ -50,7 +50,7 @@ In the setting of Lemma~\ref{lem:B-score}, let $S\subseteq\set p$.
+     $(I-\mathsf M_S)\one=\one$, and $\det(I-\mathsf M_S)=1/\mathsf D_S$.
+   \item For $j\notin S$: $1\le\mathsf D_{S\cup\{j\}}/\mathsf D_S\le n+1$. Hence
+     $1\le\mathsf D_{S'}/\mathsf D_S\le(n+1)^{\abs{S'\setminus S}}$ for $S\subseteq S'\subseteq\set p$.
+-  \item For $T\subseteq\set p$ disjoint from $S$ and $u\in\R^{\abs T}$:
++  \item For nonempty $T\subseteq\set p$ disjoint from $S$ and $u\in\R^{\abs T}$:
+     $\norm{(I-P_{X_S})X_Tu}^2\ge\lmin(G_{S\cup T})\norm u^2$.
+ \end{enumerate}
+ \end{lemma}
+@@ -723,8 +723,19 @@ design, and
+ \[
+   \mathcal E^{\rm post}_t:=\big\{p_{\mathrm{ret}}\ge2,\ \yr\text{ is not constant},\ \Pi(\mathcal U_t\mid\Dn)\le e^{-t/2}\big\}.
+ \]
+-On $\mathcal E^{\rm if}_t$ the hypotheses of Lemma~\ref{lem:B-aux-core} hold for this design. Applying the lemma
+-conditionally on the design and integrating over $\mathcal E^{\rm if}_t$,
++On $\mathcal E^{\rm if}_t$ the hypotheses of Lemma~\ref{lem:B-aux-core} hold for this design. To condition on the
++design we need joint measurability; we check it on each of the finitely many Borel sets of raw designs whose
++non-constant columns are exactly those of a given set $R$ of at least two column indices. On such a set, $X$,
++$\vartheta^*$ and $\mu$ are continuous functions of $\Xr$, while $\supp\vartheta^*=R\cap\supp\bstar$ and $m_n(t)$ do not
++vary; so (E; $\mathsf B$), (C; $\mathsf B'$) and (ND; $c_D,m_n(t)$) are finitely many closed conditions on $\Xr$, each
++$\mathsf D_S$ being continuous in $X$, and $\mathcal E^{\rm if}_t$ is a Borel event of the design. On the same set and off the
++closed set $\{\yr\text{ is constant}\}$, the model probabilities of Lemma~\ref{lem:B-score}(a) are continuous in
++$(\Xr,\varepsilon)$, and by Lemma~\ref{lem:B-score}(h) a draw given $S$ can be written as
++$X_S\vartheta_S=\mathsf M_SP^\perp_{\one}\yr+\sigma\mathsf M_S^{1/2}e'$ and
++$\sigma^2=(b_0s_y^2+s_y^2\SSq_S/2)/\mathsf G$, where $(e',\mathsf G)$ has a fixed law and the coefficients are continuous
++in $(\Xr,\varepsilon)$; hence, by Tonelli's theorem, $\Pi(\mathcal U_t\mid\Dn)$ is a Borel function of $(\Xr,\varepsilon)$
++there, and $\mathcal E^{\rm post}_t$ is an event. Since $\varepsilon$ is independent of $\Xr$, Fubini's theorem and
++Lemma~\ref{lem:B-aux-core}, applied for each fixed design in $\mathcal E^{\rm if}_t$, give
+ $\P^*\{\mathcal E^{\rm if}_t\cap(\mathcal E^{\rm post}_t)^c\}\le2e^{-t/2}$.
+ 
+ \emph{The bound on the good event.} Work on
+diff --git a/Theory_work/Dept/proofs_fix/tex/apply_package.py b/Theory_work/Dept/proofs_fix/tex/apply_package.py
+index 4b025a4c..d2bf306d 100644
+--- a/Theory_work/Dept/proofs_fix/tex/apply_package.py
++++ b/Theory_work/Dept/proofs_fix/tex/apply_package.py
+@@ -5,13 +5,31 @@ Usage: python3 apply_package.py SECTIONS_DIR [--with-lock] [--with-f5]
+   SECTIONS_DIR  a COPY of Docs/Writing/paper_smcbvs/sections at c4255bef (edited in place).
+   --with-lock   also apply the two LOCK CHANGE proposals (F16, F17) to 03_theory.tex.
+   --with-f5     also apply the F5 recommendation to 01_model.tex.
+-Each edit names the target line range at c4255bef and checks that the old text is found exactly once.
++Before writing, verify each selected target against its SHA-256 at c4255bef and require the new
++05h file to be absent. Prepare all edits in memory using those verified inputs. For substring
++edits, also assert that the old text occurs exactly once within the indicated line range.
+ Fragment bodies are the fragment files minus their leading '%' header (or up to a line '%%').
+ """
+-import pathlib, sys
++import hashlib
++import pathlib
++import sys
+ HERE = pathlib.Path(__file__).resolve().parent
+ FR = HERE / 'fragments'
+ 
++BASE_SHA256 = {
++    '01_model.tex': 'b73f43efd180e1bc6c37349f1d71a295da8d71246fae31459ba076c179d37c92',
++    '03_theory.tex': 'ac6860dd401b74d973156bd402bfc7217faecc46574cbc35a2992be2492e04ea',
++    '05_proofs.tex': 'ad4e0327cb9ca53c33466e4ac3d028e787ac25323433d32b3d8f303a990f6351',
++    '05a_notation.tex': '781498a7a47112c85a17f8b1576f207baf997658e61bd1611efe61f480231789',
++    '05b_tools.tex': 'c58e356da3bf69a9dab31b292dedb1dad0d44045c95729913c766d03829bfe2d',
++    '05c_cited.tex': '135d91192d903d8088034990739a39e6c97c42a6c70b7bbe3b7ab753a92ca237',
++    '05d_design.tex': 'd2ceed1b3cff08a3f5a63ef49f02af574bd93aa37a7d44df56e418a0e5f9665a',
++    '05e_proof_D.tex': 'd6b1a0c51795773b6202a9acc395ae27fed72a517cc215e95bcde6cc3c71bdd8',
++    '05f_proof_S.tex': '911b288346608f476ffb8e0340cfe8ff67c21f48ab11362c904f9accb1826f54',
++    '05g_proof_M.tex': 'd9b7b5ef0785e6543c6eba42cd48fc829f1138a6b81a4a186d44dfd02539bf40',
++}
++
++
+ def body(name):
+     lines = (FR / name).read_text().splitlines(True)
+     if any(l.rstrip('\n') == '%%' for l in lines):
+@@ -36,6 +54,7 @@ EDITS = [
+  ('05_proofs.tex', 26, 26, 'after',
+   "\\IfFileExists{sections/05h_cited_proofs.tex}{\\input{sections/05h_cited_proofs}}{}\n", None),
+  ('05a_notation.tex', 71, 71, 'replace', '05a_F2_notation_row.tex', None),
++ ('05b_tools.tex', 5, 7, 'replace', '05b_F1_intro.tex', None),
+  ('05b_tools.tex', 97, 98, 'replace', '05b_B2c_score.tex', None),
+  ('05b_tools.tex', 99, 99, 'replace', '05b_B2d_score.tex', None),
+  ('05b_tools.tex', 105, 105, 'replace', '05b_B2f_score.tex', None),
+@@ -54,6 +73,8 @@ EDITS = [
+  ('05d_design.tex', 191, 191, 'after', '05d_F2_csel_remark.tex', None),
+  ('05d_design.tex', 225, 255, 'replace', '05d_F10_unif_proof.tex', None),
+  ('05e_proof_D.tex', 13, 15, 'replace', '05e_F14_uniformity.tex', None),
++ ('05f_proof_S.tex', 105, 105, 'replace', '05f_F10_constants.tex',
++  "$K_\\varepsilon$ and $N^\\circ_{\\varepsilon/2}$ are existence constants.\n"),
+  ('05g_proof_M.tex', 547, 547, 'after', '05g_F3_below_threshold.tex', None),
+ ]
+ LOCK = [
+@@ -71,8 +92,22 @@ def main():
+     byfile = {}
+     for e in edits:
+         byfile.setdefault(e[0], []).append(e)
++    new_section = sec / '05h_cited_proofs.tex'
++    if new_section.exists() or new_section.is_symlink():
++        sys.exit(f'{new_section}: expected absent at c4255bef')
++    inputs = {}
++    for f in byfile:
++        path = sec / f
++        if not path.is_file() or path.is_symlink():
++            sys.exit(f'{path}: expected a regular file at c4255bef')
++        data = path.read_bytes()
++        if hashlib.sha256(data).hexdigest() != BASE_SHA256[f]:
++            sys.exit(f'{path}: SHA-256 differs from c4255bef')
++        inputs[f] = data.decode('utf-8').splitlines(True)
++
++    outputs = {}
+     for f, es in byfile.items():
+-        lines = (sec / f).read_text().splitlines(True)
++        lines = inputs[f]
+         for (_, a, b, mode, frag, old) in sorted(es, key=lambda e: (-e[2], -e[1])):
+             new = body(frag) if frag.endswith('.tex') else frag
+             if not new.endswith('\n') and old is None:
+@@ -85,10 +120,11 @@ def main():
+             else:
+                 assert block.count(old) == 1, (f, a, b, old, block)
+                 lines[a-1:b] = [block.replace(old, new)]
+-        (sec / f).write_text(''.join(lines))
+-        print('patched', f, len(es), 'edit(s)')
+-    print('copy 05h_cited_proofs.tex into', sec)
+-    (sec / '05h_cited_proofs.tex').write_text((HERE / '05h_cited_proofs.tex').read_text())
++        outputs[f] = ''.join(lines)
++    outputs[new_section.name] = (HERE / new_section.name).read_text(encoding='utf-8')
++    for filename, content in outputs.items():
++        (sec / filename).write_text(content, encoding='utf-8')
++        print('applied', filename)
+ 
+ if __name__ == '__main__':
+     main()
+diff --git a/Theory_work/Dept/proofs_fix/tex/fragments/05b_F1_intro.tex b/Theory_work/Dept/proofs_fix/tex/fragments/05b_F1_intro.tex
+new file mode 100644
+index 00000000..58d3679e
+--- /dev/null
++++ b/Theory_work/Dept/proofs_fix/tex/fragments/05b_F1_intro.tex
+@@ -0,0 +1,4 @@
++% TARGET: sections/05b_tools.tex l.5–7 at c4255bef; ACTION: replace
++% SOURCE: R1-FABLE-1 and R1-NEON-1; original first sentence retained.
++% NEW BIB: none
++The results of this section hold for every data set; no probability enters.
+diff --git a/Theory_work/Dept/proofs_fix/tex/fragments/05d_F10_unif_proof.tex b/Theory_work/Dept/proofs_fix/tex/fragments/05d_F10_unif_proof.tex
+index eb42f4dc..1a5337f7 100644
+--- a/Theory_work/Dept/proofs_fix/tex/fragments/05d_F10_unif_proof.tex
++++ b/Theory_work/Dept/proofs_fix/tex/fragments/05d_F10_unif_proof.tex
+@@ -1,15 +1,8 @@
+-% TARGET: sections/05d_design.tex l.225–255 at c4255bef (the proof environment of Lemma lem:B-unif; the statement,
+-%         l.216–223, is unchanged); ACTION: replace
+-% SOURCE: drafts/astra/F10_unif.tex and drafts/fable2/NOTES.md (F10: class-uniform reading; Lead integration cites
+-%         Lemma lem:B-aux-fd of 05h directly); Dept/wave2/shared/L-RAND.md:6–37
+-% NOTE:   n_w and the design chi°_n of the old Step 1 are used only inside the old proof, so they go with it.
++% TARGET: sections/05d_design.tex l.225–255 at c4255bef; ACTION: replace
++% SOURCE: 05c_F10_fd_thresholds.tex; 05d_design.tex:200–223; R1-NEON-2(a).
+ % NEW BIB: none
+ \begin{proof}
+-Let $C_{\rm E}$ and $n_{\rm fd}$ be those of Lemma~\ref{lem:B-aux-fd} for $(\sz,A,\mathsf B,\varphi_0,g_0,c_{\rm bm})$,
+-and put $K_\eta:=C_{\rm E}/\eta$ and $N_\eta:=n_{\rm fd}$. Both depend only on $(\eta,\sz,A,\mathbf c)$. Let $n\ge N_\eta$.
+-Every member of $\mathcal X_n$ satisfies the hypotheses of Lemma~\ref{lem:B-aux-fd}(i) at this $n$, and every member of
+-$\mathcal X^{\rm BM}_n$ those of Lemma~\ref{lem:B-aux-fd}(ii). Since $\delta^{\rm inc}$ and $\delta^{\rm ex}$ are Borel and
+-nonnegative, Markov's inequality gives
+-$\P_e\{\delta^{\rm inc}>K_\eta r_n\}\le C_{\rm E}r_n/(K_\eta r_n)=\eta$ for every member of $\mathcal X_n$, and the same
+-bound for $\delta^{\rm ex}$ on $\mathcal X^{\rm BM}_n$. Take the supremum over each class.
++Apply Proposition~\ref{prop:B-fd}(a),(b) at level $\eta$ with its common $K_\eta,N_\eta$, which depend only on $(\eta,\sz,A,\mathbf c)$.
++For $n\ge N_\eta$, each member of $\mathcal X_n$ satisfies the hypotheses of~(a), and each member of $\mathcal X_n^{\rm BM}$ those of~(b).
++Taking the supremum of the respective tail probabilities over each class proves the bounds.
+ \end{proof}
+diff --git a/Theory_work/Dept/proofs_fix/tex/fragments/05d_F2_csel_remark.tex b/Theory_work/Dept/proofs_fix/tex/fragments/05d_F2_csel_remark.tex
+index 618a1a0c..f777c242 100644
+--- a/Theory_work/Dept/proofs_fix/tex/fragments/05d_F2_csel_remark.tex
++++ b/Theory_work/Dept/proofs_fix/tex/fragments/05d_F2_csel_remark.tex
+@@ -19,9 +19,11 @@ $\sz\in\{1,\dots,s\}$. It is not necessary and $C_{\rm sel}$ is not sharp: each
+ In the other direction, Lemma~\ref{lem:B-aux-below} shows that a constant below $\sqrt2$ is not sufficient.
+ 
+ \emph{Values.} For $s=5$ and $A=2$: $j_0(5)=26$ and
+-$C_{\rm fd}(5,2)=10+3\,(52+5+\log27+1)=193.887\ldots$, so $4C_{\rm fd}(5,2)=775.55$ (to two decimals), which exceeds
+-$32\,(5\cdot3+2)=544$. Hence $c_0(5,2)=775.55$ and $C_{\rm sel}(5,2)=4\sqrt{775.55}\approx111.4$. The second term of the
+-maximum is the larger one for small $k$ and $A$: $c_0(1,1)=128>4C_{\rm fd}(1,1)\approx99.3$.
++$C_{\rm fd}(5,2)=10+3\,(52+5+\log27+1)=184+3\log27=193.887\ldots$, so $4C_{\rm fd}(5,2)=736+12\log27=775.5500\ldots$,
++which exceeds $32\,(5\cdot3+2)=544$. Hence $c_0(5,2)=736+12\log27\approx775.55$ and
++$C_{\rm sel}(5,2)=4\sqrt{c_0(5,2)}=111.394\ldots$. Theorem~\ref{thm:th-select} assumes the strict inequality
++$C_\beta>C_{\rm sel}(5,2)$, so $C_\beta\ge111.4$ suffices. The second term of the maximum is the larger one for small
++$k$ and $A$: $c_0(1,1)=128>4C_{\rm fd}(1,1)=80+12\log5\approx99.3$.
+ 
+ \emph{When $p$ is a power of $n$.} The third loss is needed only when $p$ is small. If $p\ge n^{a}$ at the $n$
+ considered, for a fixed $a\in[0,A]$, then $\log(p\sqrt n)\ge(a+\tfrac12)\log n$, and the display in Step~5 gives
+@@ -31,8 +33,10 @@ $c_\beta$ whenever
+ \[
+   C_\beta>\frac{C_{\rm sel}(s,A)}{\sqrt{2a+1}}=\sqrt{\frac{8\,c_0(s,A)}{a+1/2}} .
+ \]
+-For $p=n^2$ (so $a=A=2$) and $s=5$ this is $C_\beta>\sqrt{8\cdot775.55/2.5}\approx49.8$. Both numbers are in the units
++For $p=n^2$ (so $a=A=2$) and $s=5$ this is $C_\beta>C_{\rm sel}(5,2)/\sqrt5=\sqrt{8\,c_0(5,2)/2.5}=49.817\ldots$; the
++inequality is strict, so $C_\beta\ge49.82$ suffices (the cutoff is approximately $49.8$). Both cutoffs are in the units
+ of Assumption~\ref{a:th-id}(b), as multipliers of $\sqrt{\log(p\sqrt n)/n}$ in a lower bound on $\varphi\,\bbmin$, and
+-both come from the same conservative argument: $111.4$ is sufficient for every $2\le p\le n^2$, and $49.8$ only when
+-$p=n^2$. Theorem~\ref{thm:th-select} is stated and proved with $C_{\rm sel}(s,A)$; the smaller value is not used.
++both come from the same conservative argument: $C_\beta\ge111.4$ is sufficient for every $2\le p\le n^2$, and
++$C_\beta\ge49.82$ is shown to be sufficient only when $p=n^2$. Theorem~\ref{thm:th-select} is stated and proved with
++$C_{\rm sel}(s,A)$; the smaller value is not used.
+ \end{remark}
+diff --git a/Theory_work/Dept/proofs_fix/tex/fragments/05f_F10_constants.tex b/Theory_work/Dept/proofs_fix/tex/fragments/05f_F10_constants.tex
+new file mode 100644
+index 00000000..77d1bf1f
+--- /dev/null
++++ b/Theory_work/Dept/proofs_fix/tex/fragments/05f_F10_constants.tex
+@@ -0,0 +1,5 @@
++% TARGET: sections/05f_proof_S.tex l.105 (last sentence) at c4255bef; ACTION: replace
++% SOURCE: drafts/astra/R1fix (T6; Lead rewording); 05f_proof_S.tex:75–79,98–99; R1-NEON-2(b).
++% NEW BIB: none
++As defined in Step~3, $K^\circ_{\varepsilon/2}=K_\varepsilon$ and $N^\circ_{\varepsilon/2}$ are the maxima over $1\le s'_0\le s$ of the
++multipliers and onsets of Lemma~\ref{lem:B-unif} at level $\varepsilon/2$.
+diff --git a/Theory_work/Dept/proofs_fix/tex/fragments/05g_F3_below_threshold.tex b/Theory_work/Dept/proofs_fix/tex/fragments/05g_F3_below_threshold.tex
+index fb4c2974..f5e69f0f 100644
+--- a/Theory_work/Dept/proofs_fix/tex/fragments/05g_F3_below_threshold.tex
++++ b/Theory_work/Dept/proofs_fix/tex/fragments/05g_F3_below_threshold.tex
+@@ -42,7 +42,10 @@ in the proof domain, $K=2$, and Lemma~\ref{lem:B-score} applies with $p=2$.
+ $w(1)=\tfrac16$. Since $G_{\{1\}}=n-1$, Lemma~\ref{lem:B-score}(b) gives
+ $\mathsf D_{\{1\}}=\upsilon_n(n-1)=n$. Also $\SSq_\emptyset=n-1$, and, by Lemma~\ref{lem:B-score}(f),
+ $\SSq_{\{1\}}\ge\norm{(I-P_{X_1})y}^2=(n-1)(1-\hat r^2)$, where $\hat r:=X_1^\top y/(n-1)$ is the sample correlation of
+-$\Xr_1$ and $\yr$. For $c\ge0$ and $a\ge a'>0$, $(c+a)/(c+a')\le a/a'$. So Lemma~\ref{lem:B-score}(a) gives
++$\Xr_1$ and $\yr$. Almost surely $\hat r^2<1$: equality holds only if $P^\perp_{\one}\yr$ is a multiple of $X_1$, and,
++given the design, $P^\perp_{\one}\yr$ has a normal law on $\one^\perp$ with covariance $P^\perp_{\one}$, where
++$\dim\one^\perp=n-1\ge3$. For $c\ge0$ and $a\ge a'>0$, $(c+a)/(c+a')\le a/a'$. So, when $\hat r^2<1$,
++Lemma~\ref{lem:B-score}(a) gives
+ \begin{equation*}
+   \Pin{\Sz}\le\frac{\Pin{\{1\}}}{\Pin{\emptyset}}
+   =\frac{w(1)}{w(0)}\,\mathsf D_{\{1\}}^{-1/2}\Big(\frac{2b_0+\SSq_\emptyset}{2b_0+\SSq_{\{1\}}}\Big)^{a_0+n/2}

@@ -1,0 +1,12 @@
+% TARGET: sections/05_proofs.tex l.4–5 (file comment), l.13–14 (sentence on Section B.3) and after l.26 (new \input line, after 05g)
+%         at c4255bef; ACTION: replace / insert (three small edits; see tex/apply_package.py, entries 05_proofs*)
+% SOURCE: Lead (F1)
+% NEW BIB: none
+% (1) file comment l.4–5, new text:
+% The parts are kept in separate files: notation (05a), deterministic tools (05b), results used by the assemblies (05c),
+% random design (05d), proofs of Theorem 3.1 (05e), of Theorem 3.3 and Corollary 3.5 (05f), of Theorem 3.6 and Corollary 3.7 (05g),
+% proofs of the results of 05c (05h).
+% (2) l.13–14: "Section~\ref{sec:B-cited} the results that the proofs use without proof," becomes
+Section~\ref{sec:B-cited} the results on which the assemblies rest (proved in Section~\ref{sec:B-cited-proofs}),
+% (3) after l.26 (the 05g input line):
+\IfFileExists{sections/05h_cited_proofs.tex}{\input{sections/05h_cited_proofs}}{}

@@ -1,0 +1,12 @@
+% TARGET: sections/05b_tools.tex l.105 at c4255bef; ACTION: replace
+% SOURCE: drafts/astra/F1_score_f.tex (Lead integration: intermediate step of the upper bound added);
+%         W3-T03ACC/sources/P1/PROOF_v3.tex:90–108; P3/PROOF_v2.tex:94–110
+% NEW BIB: none
+\par(f) Substituting $z_S=X_S^\top y$ gives $\SSq_S=y^\top(I-\mathsf M_S)y$.
+For each positive eigenvalue $\lambda$ of $G_S$, a corresponding left singular vector of $X_S$
+has $\mathsf M_S$-eigenvalue $n\lambda/\{(n+1)\lambda+1\}$.
+These vectors span $\operatorname{col}(X_S)$, and $\mathsf M_S$ vanishes on its orthogonal complement.
+Thus $\mathsf M_S\preceq P_{X_S}$, including for the empty model, giving the lower bound.
+Under the floor $\lambda\ge g>0$, the eigenvalues of $I-\mathsf M_S$ on the column space are
+$(\lambda+1)/\{(n+1)\lambda+1\}\le(\lambda+1)/\{(n+1)\lambda\}=(1+1/\lambda)/(n+1)\le(1+1/g)/(n+1)$.
+On the orthogonal complement $I-\mathsf M_S$ acts as the identity, proving the upper bound.

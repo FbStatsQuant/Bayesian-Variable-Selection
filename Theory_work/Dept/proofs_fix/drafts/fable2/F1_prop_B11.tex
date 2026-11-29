@@ -1,0 +1,383 @@
+% TARGET: sections/05h_cited_proofs.tex (new file; fourth item of the new subsection, after the proof of Proposition B.10) at c4255bef; ACTION: new file
+% SOURCE: W3-T03ACC/sources/W1-T03R/PROOF.md:74-99 (size tail with a data-dependent rate), 160-205 (changes (C1)-(C10) to the selection proof);
+%         W3-T03ACC/sources/P3/PROOF_v2.tex:122-168 (determinants, prior ratios, signal, chi-square facts), 169-224 (good event),
+%         225-279 (supersets), 280-331 (underfitted models), 332-381 (assembly; (i) and (iv));
+%         W3-T03ACC/sources/P1/PROOF_v3.tex:153-210 (closed forms on the hyperplane), 313-384 (numerator, denominator, size tail);
+%         W3-POST2/lemmas/C_expectation.md:20-55 (expectation form, Lemmas C1 and C2)
+% NEW BIB:
+%   @article{LaurentMassart2000,
+%     author  = {Laurent, B{\'e}atrice and Massart, Pascal},
+%     title   = {Adaptive estimation of a quadratic functional by model selection},
+%     journal = {The Annals of Statistics},
+%     volume  = {28},
+%     number  = {5},
+%     pages   = {1302--1338},
+%     year    = {2000},
+%     doi     = {10.1214/aos/1015957395}
+%   }
+% USES (other fragments of the package): Proposition B.7 (prop:B-cutoff) and Lemma B.2(c),(d),(f).
+% No new package.  New labels: lem:B-aux-det, lem:B-aux-chi, lem:B-aux-prior, lem:B-aux-mix, lem:B-aux-fd, eq:B-fd-ratio, eq:B-fd-nfd.
+
+\paragraph{Proof of Proposition~\ref{prop:B-fd}.}
+Both conclusions follow from one bound on an expectation that holds at each $n$ (Lemma~\ref{lem:B-aux-fd}). The same
+lemma gives Proposition~\ref{prop:B-fd-exp}. We first collect four tools.
+
+\begin{lemma}[Determinants and projections]\label{lem:B-aux-det}
+In the setting of Lemma~\ref{lem:B-score}, let $S\subseteq\set p$.
+\begin{enumerate}[label=(\alph*)]
+  \item $I-\mathsf M_S=\{I+nX_S(G_S+I)^{-1}X_S^\top\}^{-1}$. This matrix is symmetric and positive definite,
+    $(I-\mathsf M_S)\one=\one$, and $\det(I-\mathsf M_S)=1/\mathsf D_S$.
+  \item For $j\notin S$: $1\le\mathsf D_{S\cup\{j\}}/\mathsf D_S\le n+1$. Hence
+    $1\le\mathsf D_{S'}/\mathsf D_S\le(n+1)^{\abs{S'\setminus S}}$ for $S\subseteq S'\subseteq\set p$.
+  \item For $T\subseteq\set p$ disjoint from $S$ and $u\in\R^{\abs T}$:
+    $\norm{(I-P_{X_S})X_Tu}^2\ge\lmin(G_{S\cup T})\norm u^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We use the identity $I-cX_S(cG_S+I)^{-1}X_S^\top=(I+cX_SX_S^\top)^{-1}$ for $c>0$, which is checked by multiplying the
+left side by $I+cX_SX_S^\top$.
+
+(a) Put $C:=G_S+I$, so that $H_S=C+nG_S$. Then
+\[
+  (I+nX_SC^{-1}X_S^\top)(I-nX_SH_S^{-1}X_S^\top)=I+nX_SC^{-1}(H_S-C-nG_S)H_S^{-1}X_S^\top=I .
+\]
+So $I-\mathsf M_S$ is the inverse of a symmetric matrix that is $\succeq I$. Since $X^\top\one=0$, $\mathsf M_S\one=0$.
+By the identity $\det(I-UV)=\det(I-VU)$,
+$\det(I-\mathsf M_S)=\det(I-nH_S^{-1}G_S)=\det(H_S-nG_S)/\det H_S=\det(G_S+I)/\det H_S$.
+
+(b) Put $x:=X_j$ and $B:=X_SX_S^\top$ ($B=0$ if $S=\emptyset$). The determinant of a block matrix is the determinant
+of the block of $S$ times the Schur complement, so, by the identity above with $c=n+1$ and with $c=1$,
+\[
+  \frac{\det H_{S\cup\{j\}}}{\det H_S}=1+(n+1)\,x^\top\{I+(n+1)B\}^{-1}x,\qquad
+  \frac{\det(G_{S\cup\{j\}}+I)}{\det(G_S+I)}=1+x^\top(I+B)^{-1}x .
+\]
+The matrices $\{I+(n+1)B\}^{-1}$ and $(I+B)^{-1}$ commute, and
+$(I+B)^{-1}\preceq(n+1)\{I+(n+1)B\}^{-1}\preceq(n+1)(I+B)^{-1}$. So the first ratio lies between the second and $n+1$
+times the second. The second statement follows by adding the elements of $S'\setminus S$ one at a time.
+
+(c) $\norm{(I-P_{X_S})X_Tu}^2=\min_v\norm{X_Tu-X_Sv}^2$, and $\norm{X_Tu-X_Sv}^2$ is the quadratic form of
+$G_{S\cup T}$ at the vector with blocks $u$ and $-v$, whose squared norm is at least $\norm u^2$.
+\end{proof}
+
+\begin{lemma}[Chi-square bounds]\label{lem:B-aux-chi}
+Let $\chi^2_d$ be a chi-square variable with $d\ge1$ degrees of freedom.
+\begin{enumerate}[label=(\alph*)]
+  \item For $x>0$: $\P(\chi^2_d\ge d+2\sqrt{dx}+2x)\le e^{-x}$ and $\P(\chi^2_d\le d-2\sqrt{dx})\le e^{-x}$. In particular
+    $\P(\chi^2_d>2d+3x)\le e^{-x}$.
+  \item For $\tau>0$: $\E\big[e^{\chi^2_d/2}\ind{\chi^2_d\le\tau}\big]=(\tau/2)^{d/2}/\Gamma(d/2+1)\le(e\tau/d)^{d/2}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) is Lemma~1 of \citet{LaurentMassart2000}; the last bound uses $2\sqrt{dx}\le d+x$. (b) The density of $\chi^2_d$ is
+$x^{d/2-1}e^{-x/2}/\{2^{d/2}\Gamma(d/2)\}$, so the expectation is
+$\int_0^\tau x^{d/2-1}dx/\{2^{d/2}\Gamma(d/2)\}=(\tau/2)^{d/2}/\Gamma(d/2+1)$. The inequality is $\Gamma(x+1)\ge(x/e)^x$
+for $x>0$, which holds because $\Gamma(x+1)\ge\int_x^\infty t^xe^{-t}\,dt\ge x^xe^{-x}$.
+\end{proof}
+
+\begin{lemma}[Prior weights]\label{lem:B-aux-prior}
+Let $p\ge2$ and let $w$ be the weight of~\eqref{eq:modelprior}.
+\begin{enumerate}[label=(\alph*)]
+  \item For $0\le k\le k'\le p$: $w(k)/w(k')\le(2p)^{k'-k}$.
+  \item If $\sz\ge1$ and $0\le j\le p-\sz$: $\binom{p-\sz}{j}w(\sz+j)/w(\sz)\le\binom{\sz+j}{j}2^{-j}\le(j+1)^{\sz}2^{-j}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:modelprior}, $w(k+1)/w(k)=(k+1)/(2p-1-k)$ for $0\le k<p$. (a) follows from $(2p-1-k)/(k+1)\le2p$.
+(b) The left side equals
+\[
+  \prod_{i=0}^{j-1}\frac{p-\sz-i}{i+1}\cdot\frac{\sz+i+1}{2p-1-\sz-i}
+  =\binom{\sz+j}{j}\prod_{i=0}^{j-1}\frac{p-\sz-i}{2p-1-\sz-i},
+\]
+and each factor of the last product is at most $\tfrac12$, because $\sz+i\ge1$. Finally
+$\binom{\sz+j}{j}=\prod_{i=1}^{\sz}(j+i)/i\le(j+1)^{\sz}$.
+\end{proof}
+
+\paragraph{Notation of the proof.} Fix $n\ge3$ and a fixed design $(X,\vartheta^*)$ with $2\le p\le n^A$ and
+$1\le\sz\le K$. Write $\Pi:=\Pi_{X,\vartheta^*,e}$, $P_S:=P_{X_S}$ ($P_\emptyset=0$), and
+\begin{gather*}
+  \bar a_n:=a_0+\frac n2,\qquad \mathsf e:=P^\perp_{\one}e,\qquad \mathsf y:=P^\perp_{\one}\yr=\mu+\mathsf e,\\
+  \hat b:=b_0s_y^2,\qquad \mathsf Q_S:=\mathsf y^\top(I-\mathsf M_S)\mathsf y ,
+\end{gather*}
+where $s_y^2=\norm{\mathsf y}^2/(n-1)$. The event $\{\mathsf y=0\}$ is null and is left out. Off this event $\Pi$ is a
+continuous function of $e$, so every set below is measurable. The design is already standardised, so the standardised
+response is $y=\mathsf y/s_y$, and $\mathsf Q_S=s_y^2\SSq_S$. For every $S\subseteq\set p$ (not only $S\in\Om$) put
+\[
+  \mathsf q(S):=w(\abs S)\,\mathsf D_S^{-1/2}\,(2\hat b+\mathsf Q_S)^{-\bar a_n}.
+\]
+Since $\varpi$ is proportional to $w$ and $2b_0+\SSq_S=(2\hat b+\mathsf Q_S)/s_y^2$, Lemma~\ref{lem:B-score}(a) gives
+\begin{equation}\label{eq:B-fd-ratio}
+  \Pi(S)=\frac{\mathsf q(S)}{\sum_{T\in\Om}\mathsf q(T)}\le\frac{\mathsf q(S)}{\mathsf q(\Sz)}\qquad(S\in\Om),
+\end{equation}
+because $\Sz\in\Om$. Lemma~\ref{lem:B-score}(b), (c), (d), (f) and Lemma~\ref{lem:B-aux-det} hold for every subset of
+$\set p$, and in~(c) and~(f) the response may be any vector; we use them for $\mathsf y$ and $\mathsf Q_S$. The prior
+constants are $a_0=b_0=0.01$; the proof uses only $0<a_0\le1$ and $b_0>0$, and its constants may depend on them.
+
+\begin{lemma}[A probability density]\label{lem:B-aux-mix}
+Identify the hyperplane $\one^\perp\subset\R^n$ with $\R^{n-1}$ through an orthonormal basis, and let $du$ be the
+Lebesgue measure on it. For $c>0$, $S\subseteq\set p$ and $u\in\one^\perp$ let
+\[
+  \mathsf m_c(S;u):=\mathsf C_n(c)\,\mathsf D_S^{-1/2}\,\{2c+u^\top(I-\mathsf M_S)u\}^{-\bar a_n},\qquad
+  \mathsf C_n(c):=\frac{2^{\bar a_n}\,\Gamma(\bar a_n)\,c^{a_0+1/2}}{(2\pi)^{(n-1)/2}\,\Gamma(a_0+\frac12)} .
+\]
+Then
+\[
+  \mathsf m_c(S;u)=\int_0^\infty\mathsf n_{S,v}(u)\,\mathrm{ig}_c(v)\,dv,\qquad
+  \mathsf n_{S,v}(u):=(2\pi v)^{-(n-1)/2}\,\mathsf D_S^{-1/2}\exp\Big\{-\frac{u^\top(I-\mathsf M_S)u}{2v}\Big\},
+\]
+where $\mathrm{ig}_c$ is the density of $\IG(a_0+\frac12,c)$, and $\int_{\one^\perp}\mathsf m_c(S;u)\,du=1$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:B-aux-det}(a), $I-\mathsf M_S$ maps $\one^\perp$ to itself, and its restriction to $\one^\perp$ is
+positive definite with determinant $1/\mathsf D_S$, since its eigenvalue on $\one$ is $1$. So $\mathsf n_{S,v}$ is the
+density on $\one^\perp$ of the centred Gaussian law with covariance $v(I-\mathsf M_S)^{-1}$, and the mixture
+$\int_0^\infty\mathsf n_{S,v}\,\mathrm{ig}_c(v)\,dv$ is a probability density. With
+$\mathrm{ig}_c(v)=c^{a_0+1/2}v^{-a_0-3/2}e^{-c/v}/\Gamma(a_0+\frac12)$ and $Q:=u^\top(I-\mathsf M_S)u$, the mixture equals
+\[
+  \frac{c^{a_0+1/2}\,\mathsf D_S^{-1/2}}{(2\pi)^{(n-1)/2}\Gamma(a_0+\frac12)}\int_0^\infty v^{-\bar a_n-1}e^{-(c+Q/2)/v}\,dv
+  =\frac{c^{a_0+1/2}\,\mathsf D_S^{-1/2}\,\Gamma(\bar a_n)}{(2\pi)^{(n-1)/2}\Gamma(a_0+\frac12)}\Big(c+\frac Q2\Big)^{-\bar a_n},
+\]
+which is $\mathsf m_c(S;u)$.
+\end{proof}
+
+\paragraph{Constants.} Let $j_0=\lceil(2A+1)\sz\rceil+1$ and let $C_{\rm fd}=C_{\rm fd}(\sz,A)$ and $c_0=c_0(\sz,A)$ be as
+in~\eqref{eq:B-csel}. For constants $\mathsf B\ge0$, $0<\varphi_0\le1$, $g_0>0$ and $c_{\rm bm}>c_0$ put
+\begin{gather*}
+  C_A:=8+3A,\qquad C_m:=2\sz+1+\frac{\sz A+\sz/2+1}{\log2},\qquad \bar\rho:=16(\mathsf B+1),\\
+  C_t:=\{e\,C_A(1+1/g_0)\}^{1/2},\qquad \mathsf t_n:=C_t\,r_n,\qquad
+  \mathsf k_j:=\sum_{i\ge0}(i+j+2)^{\sz}2^{-i}\quad(j=0,1,\dots),\\
+  \bar\delta_n:=3\sqrt{\frac{\log n}{n-1}}+\frac{C_AC_m\log^2n}{n-1},\qquad
+  \mathsf u_n:=\frac{2a_0+n}{(n-1)(1-\bar\delta_n)} .
+\end{gather*}
+Let $n_{\rm fd}$ be the least integer $\ge16$ such that every $n\ge n_{\rm fd}$ satisfies
+\begin{equation}\label{eq:B-fd-nfd}
+\begin{gathered}
+  n\ge2\sz,\qquad n\ge\frac{c_{\rm bm}}{c_{\rm bm}-c_0},\qquad n-1\ge9\log n,\qquad (n-1)\varphi_0^2\ge1,\qquad
+  \bar\delta_n\le\tfrac12,\\
+  (\mathsf u_n-1)\,C_A\log n\le2\log2,\qquad \mathsf t_n\le\tfrac12,\qquad n\ge5\{\sz(A+1)+2\}\log n,\\
+  16b_0(\mathsf B+1)+3\sqrt{(n-1)\log n}\le n+1 .
+\end{gathered}
+\end{equation}
+Each condition holds for all large $n$ (for the sixth, $\bar\delta_n\log n\to0$), so $n_{\rm fd}$ is finite. It depends
+only on $(\sz,A,\mathsf B,\varphi_0,g_0,c_{\rm bm})$.
+
+\begin{lemma}[Fixed-design bound at each $n$]\label{lem:B-aux-fd}
+Fix $\sz\ge1$, $A\ge1$, $\mathsf B\ge0$, $0<\varphi_0\le1$, $g_0>0$ and $c_{\rm bm}>c_0(\sz,A)$. There is a constant
+$C_{\rm E}$, depending only on $(\sz,A,\mathsf B,\varphi_0,g_0)$, such that, for every $n\ge n_{\rm fd}$ and every fixed
+design with $\abs{\supp\vartheta^*}=\sz$ that satisfies $2\le p\le n^A$, (E; $\mathsf B$), (F$_\lambda$; $\varphi_0$) and
+(F$_w$; $g_0$) at that $n$, with unit Gaussian noise:
+\begin{enumerate}[label=(\roman*)]
+  \item $\int\Pi_{X,\vartheta^*,e}\{S\not\supseteq J^{\rm samp}_n(c_{\rm bm})\}\,d\P_e(e)\le C_{\rm E}\,r_n$;
+  \item if (BM; $c_{\rm bm}$) also holds at that $n$, then $\int\{1-\Pi_{X,\vartheta^*,e}(\Sz)\}\,d\P_e(e)\le C_{\rm E}\,r_n$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $n\ge n_{\rm fd}$ and let the design be as stated. Then $\log n\ge1$, and $\sz\le K$ because $n\ge2\sz$ and
+$\sz\le p$. By (F$_\lambda$; $\varphi_0$) and (F$_w$; $g_0$), $X_{\Sz\cup J}$ has full column rank for every
+$J\subseteq\set p\setminus\Sz$ with $\abs J\le\max\{j_0,m^\sharp_n\}$. For such $J$ put
+$\mathsf c_J:=\norm{(P_{\Sz\cup J}-P_{\Sz})\mathsf e}^2$ ($\mathsf c_\emptyset=0$). A model $S$ is \emph{underfitted} if
+$\Sz\not\subseteq S$; for such $S$ put $S^+:=S\cup\Sz$. All column spaces lie in $\one^\perp$, so $P_S\mathsf e=P_Se$,
+and $\mu\in\operatorname{col}(X_{\Sz})$.
+
+\emph{Step 1 (the good event).} Let $\mathcal G$ be the event on which
+\begin{itemize}[leftmargin=3.2em,labelwidth=2.6em,labelsep=0.5em,align=left]
+  \item[(G1)] $\abs{\norm{\mathsf e}^2-(n-1)}\le3\sqrt{(n-1)\log n}$;
+  \item[(G2)] $\norm{P_{\Sz}\mathsf e}^2\le C_A\sz\log n$;
+  \item[(G3)] $\mathsf c_J\le C_A\abs J\log n$ for every $J\subseteq\set p\setminus\Sz$ with $1\le\abs J\le m^\sharp_n$;
+  \item[(G4)] $\norm{(P_{S^+}-P_S)\mathsf e}^2\le C_{\rm fd}\log n$ for every underfitted $S$ with
+    $\abs{S\setminus\Sz}\le j_0$.
+\end{itemize}
+Then $\P_e(\mathcal G^c)\le5/n$. Indeed, $\norm{\mathsf e}^2\sim\chi^2_{n-1}$, and for an orthogonal projection $P$ of
+rank $d$ with range in $\one^\perp$, $\norm{P\mathsf e}^2\sim\chi^2_d$. We use Lemma~\ref{lem:B-aux-chi}(a).
+(G1): take $x=\log n$; since $n-1\ge4\log n$, $2\sqrt{(n-1)x}+2x\le3\sqrt{(n-1)\log n}$; the failure probability is at
+most $2/n$.
+(G2): $d=\sz$ and $x=\log n$ give the bound $2\sz+3\log n\le C_A\sz\log n$, with failure probability at most $1/n$.
+(G3): $P_{\Sz\cup J}-P_{\Sz}$ is a projection of rank $j:=\abs J$. Take $x_j:=j\log(2p)+\log n$. There are at most $p^j$
+sets $J$ of size $j$, so the failure probability is at most $\sum_{j\ge1}p^je^{-x_j}\le1/n$, and
+$2j+3x_j\le j\{2+3\log2+3A+3\}\log n\le C_Aj\log n$.
+(G4): $P_{S^+}-P_S$ is a projection of rank at most $\sz$, and there are at most $(j_0+1)p^{j_0}2^{\sz}$ such $S$ (choose
+$S\setminus\Sz$ and $S\cap\Sz$). Take $x:=j_0\log p+\sz\log2+\log(j_0+1)+\log n$; then the failure probability is at
+most $1/n$, and $2\sz+3x\le\{2\sz+3[Aj_0+\sz+\log(j_0+1)+1]\}\log n=C_{\rm fd}\log n$.
+
+\emph{Step 2 (consequences on $\mathcal G$).} For $J\subseteq\set p\setminus\Sz$ with $\abs J\le m^\sharp_n$ put
+$\mathsf a_J:=2\hat b+\norm{(I-P_{\Sz\cup J})\mathsf y}^2$; note that $(I-P_{\Sz\cup J})\mathsf y=(I-P_{\Sz\cup J})\mathsf e$.
+Let $\mathsf r:=\mathsf r_g$ at $g=(n-1)\varphi_0^2$; since $g\ge1$, $\mathsf r\le2/(n+1)$. On $\mathcal G$:
+\begin{enumerate}[label=(2\alph*)]
+  \item $\norm{\mathsf e}^2\le2(n-1)$, $\norm{\mathsf y}^2\le4n(\mathsf B+1)$ and $\mathsf r\norm{\mathsf y}^2\le8(\mathsf B+1)$;
+  \item $(n-1)(1-\bar\delta_n)\le\mathsf a_J\le2n$, and hence $\bar a_n/\mathsf a_J\le\mathsf u_n/2\le2$;
+  \item $b_0/2\le\hat b\le8b_0(\mathsf B+1)$.
+\end{enumerate}
+(2a): by (G1) and $9\log n\le n-1$; then $\norm{\mathsf y}^2\le2\norm\mu^2+2\norm{\mathsf e}^2\le2n\mathsf B+4(n-1)$ by
+(E; $\mathsf B$). (2b): by Proposition~\ref{prop:B-cutoff} with $\varrho=\frac12\log n$ and $\binom p{\sz}\le n^{A\sz}$,
+$\sz+m^\sharp_n\le C_m\log n$. So, by (G1)--(G3),
+\[
+  \norm{(I-P_{\Sz\cup J})\mathsf e}^2=\norm{\mathsf e}^2-\norm{P_{\Sz}\mathsf e}^2-\mathsf c_J
+  \ge(n-1)-3\sqrt{(n-1)\log n}-C_A(\sz+\abs J)\log n\ge(n-1)(1-\bar\delta_n).
+\]
+The upper bound is $\mathsf a_J\le2\hat b+\norm{\mathsf e}^2\le2n$, by (2c), (G1) and the last condition
+of~\eqref{eq:B-fd-nfd}. Since $\bar\delta_n\le\frac12$ and $a_0\le1$, $\mathsf u_n\le2(2a_0+n)/(n-1)\le4$. (2c): the upper
+bound is (2a) with $n/(n-1)\le2$; the lower bound is
+$\norm{\mathsf y}^2\ge\norm{(I-P_{\Sz})\mathsf e}^2\ge(n-1)/2$, the case $J=\emptyset$ of the display.
+
+\emph{Step 3 (models larger than the cutoff).} We show that
+\begin{equation*}
+  \E\big[\mathbf 1_{\mathcal G}\,\Pi\{\abs S>m^\sharp_n\}\big]\le C_1n^{-1/2},\qquad
+  C_1:=2^{\sz/2}\{16(\mathsf B+1)\}^{a_0+1/2}\,e^{3+\bar\rho/3}/c_{\rm IG},
+\end{equation*}
+where $b_-:=b_0/2$, $b_+:=8b_0(\mathsf B+1)$ and $c_{\rm IG}:=\min_{3/4\le v\le5/4}\mathrm{ig}_{b_+}(v)>0$. The function
+$c\mapsto(2c+Q)^{-\bar a_n}$ is decreasing. So, by (2c) and Lemma~\ref{lem:B-aux-mix}, on $\mathcal G$, for every
+$S\subseteq\set p$,
+\[
+  \frac{\mathsf q(S)}{\mathsf q(\Sz)}\le\frac{w(\abs S)}{w(\sz)}\cdot
+  \frac{\mathsf D_S^{-1/2}(2b_-+\mathsf Q_S)^{-\bar a_n}}{\mathsf D_{\Sz}^{-1/2}(2b_++\mathsf Q_{\Sz})^{-\bar a_n}}
+  =\Big(\frac{b_+}{b_-}\Big)^{a_0+1/2}\frac{w(\abs S)}{w(\sz)}\cdot\frac{\mathsf m_{b_-}(S;\mathsf y)}{\mathsf m_{b_+}(\Sz;\mathsf y)} .
+\]
+Let $\mathsf f(u):=(2\pi)^{-(n-1)/2}\exp\{-\norm{u-\mu}^2/2\}$, the density of $\mathsf y$ on $\one^\perp$. We claim that, on
+$\mathcal G$,
+\begin{equation*}
+  \mathsf m_{b_+}(\Sz;\mathsf y)\ge c_{\rm IG}\,e^{-3-\bar\rho/3}\,\mathsf D_{\Sz}^{-1/2}\,n^{-1/2}\,\mathsf f(\mathsf y).
+\end{equation*}
+By Lemma~\ref{lem:B-score}(f) with $g=(n-1)\varphi_0^2$, which (F$_\lambda$; $\varphi_0$) allows for $\Sz$, and by (2a),
+$\mathsf Q_{\Sz}\le\norm{(I-P_{\Sz})\mathsf e}^2+\mathsf r\norm{\mathsf y}^2\le\norm{\mathsf e}^2+\bar\rho/2$. Hence, for $v\ge\frac34$,
+\begin{gather*}
+  \frac{\mathsf n_{\Sz,v}(\mathsf y)}{\mathsf f(\mathsf y)}
+  =\mathsf D_{\Sz}^{-1/2}v^{-(n-1)/2}\exp\Big\{\frac{\norm{\mathsf e}^2}2-\frac{\mathsf Q_{\Sz}}{2v}\Big\}
+  \ge\mathsf D_{\Sz}^{-1/2}e^{-\bar\rho/3}\,e^{F(v)},\\
+  F(v):=-\frac{n-1}2\log v+\frac{\norm{\mathsf e}^2}2\Big(1-\frac1v\Big).
+\end{gather*}
+Here $F(1)=0$, $F'(1)=\{\norm{\mathsf e}^2-(n-1)\}/2$, and, for $\frac34\le v\le\frac54$ and $\norm{\mathsf e}^2\le2(n-1)$,
+$\abs{F''(v)}\le\frac{n-1}{2v^2}+\frac{\norm{\mathsf e}^2}{v^3}\le6(n-1)$. Let $I$ be the interval $[1,1+n^{-1/2}]$ if
+$\norm{\mathsf e}^2\ge n-1$ and $[1-n^{-1/2},1]$ otherwise; $I\subseteq[\frac34,\frac54]$ since $n\ge16$. On $I$,
+$F'(1)(v-1)\ge0$, so $F(v)\ge-3(n-1)(v-1)^2\ge-3$. Therefore
+$\mathsf m_{b_+}(\Sz;\mathsf y)\ge c_{\rm IG}\int_I\mathsf n_{\Sz,v}(\mathsf y)\,dv
+\ge c_{\rm IG}\,n^{-1/2}\mathsf D_{\Sz}^{-1/2}e^{-\bar\rho/3-3}\mathsf f(\mathsf y)$, which is the claim.
+
+By~\eqref{eq:B-fd-ratio}, the two displays, $\mathsf D_{\Sz}\le(n+1)^{\sz}$ (Lemma~\ref{lem:B-score}(b)) and
+$\E\{\mathsf m_{b_-}(S;\mathsf y)/\mathsf f(\mathsf y)\}=\int_{\one^\perp}\mathsf m_{b_-}(S;u)\,du=1$, for every integer $m$,
+\[
+  \E\big[\mathbf 1_{\mathcal G}\,\Pi\{\abs S>m\}\big]
+  \le2^{-\sz/2}C_1\,(n+1)^{\sz/2}n^{1/2}\sum_{S\in\Om:\,\abs S>m}\frac{w(\abs S)}{w(\sz)}
+  =2^{-\sz/2}C_1\,(n+1)^{\sz/2}n^{1/2}R_m .
+\]
+At $m=m^\sharp_n$, $R_m\le n^{-(\sz+2)/2}$ by Definition~\ref{def:B-msharp}, and $(1+1/n)^{\sz/2}\le2^{\sz/2}$.
+
+\emph{Step 4 (supersets of the true model).} For an integer $j_1\ge0$ let
+\[
+  \mathsf L_{j_1}:=\sum_{J\subseteq\set p\setminus\Sz:\ j_1<\abs J\le m^\sharp_n}\frac{\mathsf q(\Sz\cup J)}{\mathsf q(\Sz)} .
+\]
+We show that $\E[\mathbf 1_{\mathcal G}\mathsf L_{j_1}]\le e^{\bar\rho}\,\mathsf k_{j_1}\,\mathsf t_n^{\,j_1+1}$. Let
+$J\subseteq\set p\setminus\Sz$ with $j:=\abs J\in[1,m^\sharp_n]$. Add the elements of $J$ to $\Sz$ one at a time. By
+Lemma~\ref{lem:B-score}(d) and (F$_w$; $g_0$), each step multiplies $\mathsf D$ by at least
+$\upsilon_n(g_0)\ge(n+1)/(1+1/g_0)$, so $(\mathsf D_{\Sz}/\mathsf D_{\Sz\cup J})^{1/2}\le\{(1+1/g_0)/(n+1)\}^{j/2}$. By
+Lemma~\ref{lem:B-score}(f), $\mathsf Q_{\Sz\cup J}\ge\norm{(I-P_{\Sz\cup J})\mathsf y}^2$ and
+$\mathsf Q_{\Sz}\le\norm{(I-P_{\Sz})\mathsf y}^2+\mathsf r\norm{\mathsf y}^2
+=\norm{(I-P_{\Sz\cup J})\mathsf y}^2+\mathsf c_J+\mathsf r\norm{\mathsf y}^2$. So, on $\mathcal G$, by (2a), (2b) and (G3),
+\[
+  \Big(\frac{2\hat b+\mathsf Q_{\Sz}}{2\hat b+\mathsf Q_{\Sz\cup J}}\Big)^{\bar a_n}
+  \le\Big(1+\frac{\mathsf c_J+\mathsf r\norm{\mathsf y}^2}{\mathsf a_J}\Big)^{\bar a_n}
+  \le\exp\Big\{\frac{\mathsf u_n}2\,\mathsf c_J+\bar\rho\Big\}
+  \le e^{\bar\rho}\,n^{(\mathsf u_n-1)C_Aj/2}\,e^{\mathsf c_J/2}\,\ind{\mathsf c_J\le C_Aj\log n} .
+\]
+Since $\mathsf c_J\sim\chi^2_j$, Lemma~\ref{lem:B-aux-chi}(b) with $\tau=C_Aj\log n$ and the sixth condition
+of~\eqref{eq:B-fd-nfd}, $n^{(\mathsf u_n-1)C_A/2}\le2$, give
+\[
+  \E\Big[\mathbf 1_{\mathcal G}\frac{\mathsf q(\Sz\cup J)}{\mathsf q(\Sz)}\Big]
+  \le\frac{w(\sz+j)}{w(\sz)}\,e^{\bar\rho}\,2^j\Big\{\frac{e\,C_A(1+1/g_0)\log n}{n+1}\Big\}^{j/2}
+  \le\frac{w(\sz+j)}{w(\sz)}\,e^{\bar\rho}\,(2\mathsf t_n)^j .
+\]
+There are $\binom{p-\sz}{j}$ sets $J$ of size $j$, so, by Lemma~\ref{lem:B-aux-prior}(b) and $\mathsf t_n\le\frac12$,
+\[
+  \E[\mathbf 1_{\mathcal G}\mathsf L_{j_1}]\le e^{\bar\rho}\sum_{j>j_1}(j+1)^{\sz}\mathsf t_n^{\,j}
+  \le e^{\bar\rho}\,\mathsf t_n^{\,j_1+1}\sum_{i\ge0}(i+j_1+2)^{\sz}2^{-i}=e^{\bar\rho}\,\mathsf k_{j_1}\,\mathsf t_n^{\,j_1+1}.
+\]
+
+\emph{Step 5 (underfitted models).} Let $S$ be underfitted, $J:=S\setminus\Sz$, so that $S^+=\Sz\cup J$, and
+$d:=\abs{\Sz\setminus S}\in[1,\sz]$. By Lemma~\ref{lem:B-aux-prior}(a), Lemma~\ref{lem:B-aux-det}(b) and
+Lemma~\ref{lem:B-score}(c),
+\begin{equation*}
+  \frac{\mathsf q(S)}{\mathsf q(S^+)}
+  =\frac{w(\abs S)}{w(\abs{S^+})}\Big(\frac{\mathsf D_{S^+}}{\mathsf D_S}\Big)^{1/2}
+   \Big(\frac{2\hat b+\mathsf Q_{S^+}}{2\hat b+\mathsf Q_S}\Big)^{\bar a_n}
+  \le(2p)^d(n+1)^{d/2}\Big(\frac{2\hat b+\mathsf Q_{S^+}}{2\hat b+\mathsf Q_S}\Big)^{\bar a_n}
+  \le(2p)^{\sz}(n+1)^{\sz/2}
+\end{equation*}
+for every data set. We sharpen this when $\abs J\le\min\{j_0,m^\sharp_n\}$ and the lost signal
+$\mathsf d_S:=\norm{(I-P_S)\mu}^2$ satisfies $\mathsf d_S\ge c_0\log n$: then, on $\mathcal G$,
+\begin{equation*}
+  \frac{\mathsf q(S)}{\mathsf q(S^+)}\le2^{\sz}e^{\bar\rho}\,n^{-2}.
+\end{equation*}
+Put $\mathsf w_S:=\norm{(P_{S^+}-P_S)\mathsf y}^2$. Since $(P_{S^+}-P_S)\mu=(I-P_S)\mu$, (G4) and $c_0\ge4C_{\rm fd}$ give
+$\mathsf w_S^{1/2}\ge\mathsf d_S^{1/2}-(C_{\rm fd}\log n)^{1/2}\ge\mathsf d_S^{1/2}/2$, so
+$\mathsf w_S\ge\mathsf d_S/4\ge(c_0/4)\log n$. By Lemma~\ref{lem:B-score}(f),
+$2\hat b+\mathsf Q_S\ge2\hat b+\norm{(I-P_S)\mathsf y}^2=\mathsf a_J+\mathsf w_S$; and, since
+$\lmin(G_{S^+})\ge(n-1)\varphi_0^2$ by (F$_\lambda$; $\varphi_0$), $2\hat b+\mathsf Q_{S^+}\le\mathsf a_J+\mathsf r\norm{\mathsf y}^2$.
+By (2a) and (2b), $\bar a_n\,\mathsf r\norm{\mathsf y}^2/\mathsf a_J\le\bar\rho$, so
+\[
+  \Big(\frac{2\hat b+\mathsf Q_{S^+}}{2\hat b+\mathsf Q_S}\Big)^{\bar a_n}
+  \le e^{\bar\rho}\Big(1+\frac{\mathsf w_S}{\mathsf a_J}\Big)^{-\bar a_n}
+  \le e^{\bar\rho}\exp\Big\{-\min\Big(\frac{\mathsf w_S}8,\frac n5\Big)\Big\}.
+\]
+The last step uses $\bar a_n\ge n/2$ and $\mathsf a_J\le2n$: if $\mathsf w_S\le\mathsf a_J$, then
+$\log(1+\mathsf w_S/\mathsf a_J)\ge(\log2)\,\mathsf w_S/\mathsf a_J$ by concavity, and $\frac n2\cdot\frac{\log2}{2n}\ge\frac18$;
+otherwise $\bar a_n\log2\ge n/5$. Now $\mathsf w_S/8\ge(c_0/32)\log n\ge\{\sz(A+1)+2\}\log n$, by the definition of $c_0$,
+and $n/5\ge\{\sz(A+1)+2\}\log n$ by~\eqref{eq:B-fd-nfd}. With $(2p)^{\sz}(n+1)^{\sz/2}\le2^{\sz}n^{\sz(A+1)}$ this gives the
+sharpened bound.
+
+Finally, if $\abs J\le j_0$ and $S\not\supseteq J^{\rm samp}_n(c_{\rm bm})$, then $\mathsf d_S\ge c_0\log n$. Indeed
+$(I-P_S)\mu=(I-P_S)X_{\Sz\setminus S}\vartheta^*_{\Sz\setminus S}$, so, by Lemma~\ref{lem:B-aux-det}(c),
+(F$_\lambda$; $\varphi_0$) and the definition of $J^{\rm samp}_n(c_{\rm bm})$, for some $j\in J^{\rm samp}_n(c_{\rm bm})\setminus S$,
+\[
+  \mathsf d_S\ge\lmin(G_{S^+})\,\vartheta^{*2}_j\ge(n-1)\varphi_0^2\cdot\frac{c_{\rm bm}\log n}{n\varphi_0^2}
+  =\Big(1-\frac1n\Big)c_{\rm bm}\log n\ge c_0\log n,
+\]
+the last step being the condition $n\ge c_{\rm bm}/(c_{\rm bm}-c_0)$.
+
+\emph{Step 6 (assembly).} Let $\mathcal U:=\{S\in\Om:\abs S\le m^\sharp_n,\ S\not\supseteq J^{\rm samp}_n(c_{\rm bm})\}$. Every
+$S\in\mathcal U$ is underfitted, $J=S\setminus\Sz$ has $\abs J\le m^\sharp_n$, and at most $2^{\sz}$ models $S$ share the
+same $J$. Write $\mathsf q(S)/\mathsf q(\Sz)=\{\mathsf q(S)/\mathsf q(S^+)\}\{\mathsf q(S^+)/\mathsf q(\Sz)\}$ and use the sharpened
+bound of Step~5 when $\abs J\le j_0$ and the first bound otherwise. On $\mathcal G$,
+\[
+  \sum_{S\in\mathcal U}\frac{\mathsf q(S)}{\mathsf q(\Sz)}
+  \le4^{\sz}e^{\bar\rho}\,n^{-2}\,(1+\mathsf L_0)+2^{\sz}(2p)^{\sz}(n+1)^{\sz/2}\,\mathsf L_{j_0},
+\]
+where the term $1$ is for $J=\emptyset$. By Step~4, $p\le n^A$, $n+1\le2n$ and $j_0+1\ge(2A+1)\sz+2$,
+\begin{align*}
+  2^{\sz}(2p)^{\sz}(n+1)^{\sz/2}\,\E[\mathbf 1_{\mathcal G}\mathsf L_{j_0}]
+  &\le2^{5\sz/2}e^{\bar\rho}\,\mathsf k_{j_0}C_t^{\,j_0+1}\,n^{\sz(A+1/2)}\Big(\frac{\log n}n\Big)^{(j_0+1)/2}\\
+  &\le2^{5\sz/2}e^{\bar\rho}\,\mathsf k_{j_0}C_t^{\,j_0+1}\Big(\frac{j_0}e\Big)^{j_0/2}r_n ,
+\end{align*}
+because $(\log n)^{(j_0+1)/2}n^{-1}=r_n(\log n)^{j_0/2}n^{-1/2}$ and $\sup_{x>1}(\log x)^{j_0/2}x^{-1/2}=(j_0/e)^{j_0/2}$.
+By~\eqref{eq:B-fd-ratio},
+\[
+  \Pi\{S\not\supseteq J^{\rm samp}_n(c_{\rm bm})\}
+  \le\mathbf 1_{\mathcal G^c}+\mathbf 1_{\mathcal G}\,\Pi\{\abs S>m^\sharp_n\}+\mathbf 1_{\mathcal G}\sum_{S\in\mathcal U}\frac{\mathsf q(S)}{\mathsf q(\Sz)} .
+\]
+Take expectations and use Steps~1, 3 and~4, $\mathsf t_n\le\frac12$ and $n^{-2}\le n^{-1}\le n^{-1/2}\le r_n$. This
+gives~(i) with
+\[
+  C_{\rm E}:=5+C_1+4^{\sz}e^{\bar\rho}(1+e^{\bar\rho}\mathsf k_0)
+  +2^{5\sz/2}e^{\bar\rho}\,\mathsf k_{j_0}C_t^{\,j_0+1}(j_0/e)^{j_0/2}+e^{\bar\rho}\,\mathsf k_0C_t .
+\]
+For~(ii), (BM; $c_{\rm bm}$) says that $J^{\rm samp}_n(c_{\rm bm})=\Sz$. A model $S\in\Om$ with $S\ne\Sz$ then has
+$\abs S>m^\sharp_n$, or lies in $\mathcal U$, or is $\Sz\cup J$ with $1\le\abs J\le m^\sharp_n$. So $1-\Pi(\Sz)$ is at most
+the right side of the last display plus $\mathbf 1_{\mathcal G}\mathsf L_0$, and
+$\E[\mathbf 1_{\mathcal G}\mathsf L_0]\le e^{\bar\rho}\mathsf k_0C_t\,r_n$ by Step~4. This is~(ii) with the same $C_{\rm E}$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:B-fd}]
+Let the sequence be as in the statement, let $n_{\rm fd}$ and $C_{\rm E}$ be those of Lemma~\ref{lem:B-aux-fd} for
+$(\sz,A,\mathsf B,\varphi_0,g_0,c_{\rm bm})$, and let $n\ge\max\{n_{\rm s},n_{\rm fd}\}$. Then $\sz\le K$, and
+Lemma~\ref{lem:B-aux-fd} applies to $(X_n,\vartheta^*_n)$. By Markov's inequality, for every $\varepsilon>0$,
+\[
+  \P_e\Big[\Pi_{X,\vartheta^*,e}\{S\not\supseteq J^{\rm samp}_n(c_{\rm bm})\}>\frac{C_{\rm E}}\varepsilon\,r_n\Big]\le\varepsilon ,
+\]
+and, under (BM; $c_{\rm bm}$), the same holds for $1-\Pi_{X,\vartheta^*,e}(\Sz)$. These are~(a) and~(b), in the sense of
+Remark~\ref{rem:th-thresholds}, with the multiplier $K_\varepsilon=C_{\rm E}/\varepsilon$ and the threshold
+$\max\{n_{\rm s},n_{\rm fd}\}$. Both $C_{\rm E}$ and $n_{\rm fd}$ depend only on $(\sz,A,\varphi_0,\mathsf B,g_0)$ and
+$c_{\rm bm}$, and $n_{\rm fd}\ge c_{\rm bm}/\{c_{\rm bm}-c_0(\sz,A)\}$ by~\eqref{eq:B-fd-nfd}. Neither depends on the sequence:
+at each $n\ge n_{\rm fd}$ the two bounds hold for every fixed design that satisfies the hypotheses at that $n$.
+\end{proof}
