@@ -30,6 +30,20 @@ Option 1 an extra $s_0^2/n$ makes it worse. Exact selection: $s_0\sqrt{\log n/n}
 extra factor $s_0$ cannot be removed with this prior (Prop. LB gives $\gtrsim s_0/\sqrt n$), and the growth
 condition is exactly what makes this rate tend to 0. The beta-min threshold also rises by $\sqrt{s_0}$.
 
+**How to present it (owner, 11-28).** One theorem under $s_0=o(\sqrt{n/\log n})$ with exact-selection rate
+$O_P(s_0\sqrt{\log n/n})$, followed by a remark on what this means:
+
+| $s_0$ | Rate $s_0\sqrt{\log n/n}$ |
+|---|---|
+| bounded | $\sqrt{\log n/n}$ (the current result) |
+| $\log n$ (any polylog) | $(\log n)^{3/2}/\sqrt n$: the same rate up to logs |
+| $n^{1/4}$ | $\sqrt{\log n}/n^{1/4}$: clearly slower |
+| $\sqrt{n/\log n}/\log\log n$ | $1/\log\log n$: consistent, but barely |
+| $\asymp\sqrt{n/\log n}$ | a constant; excluded, and exact selection fails there (Prop. LB), so the condition is sharp up to $\sqrt{\log n}$ |
+
+Note: the verbatim current S proof already breaks at about $s_0\approx\log n/\log\log n$, so even the $s_0\sim\log n$
+case needs the S′ route, not a small patch.
+
 **Assumptions that would change in the backup version:**
 - A4/A5 apply on windows of size $O(s_0)$ instead of $O(\log n)$.
 - The eigenvalue floor A7′(a) covers about $(2A+3)s_0$ predictors.
