@@ -47,3 +47,9 @@ Write ROOT/Theory_work/Dept/proofs_fix2/COUNCIL_R1/<SEAT>.md (SEAT = FABLE, ASTR
 - A short list of what you checked in detail, with your compile result.
 
 Be concrete and verifiable. Finish by replying with your SCORE line and the count of findings by severity.
+
+---
+Seats (launched 2026-11-28, fresh, with no drafting history; the same threads are reused for R2/R3):
+- FABLE  claude-fable-5-2 effort high — task …7a629a78-6c03-4d21-b78b-f167fe256b22
+- ASTRA  gpt-6.2-astra reasoningEffort high — task …aeef322d-c956-4422-8cf8-3b2f94f95125
+- NEON   gemini-4-neon thought_level high — task …db47e931-9123-45a1-bcd6-a200622a59f4
