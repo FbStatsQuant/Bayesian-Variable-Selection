@@ -1012,3 +1012,4 @@ outward-facing; every decision tagged "(overnight)"; morning brief for the owner
 - Owner: all Appendix B flags (PROOFS_FLAGS F1–F18, writing/main c4255bef) go to Theory. Fresh lead + 2 Fable 5.2 + 1 Astra 6.2, full protocol (council, manager rules). Output: fix package on dept/theory; Writing integrates after.
 - Owner: council for the Appendix B fixes task = fresh Fable 5.2 + fresh Astra 6.2 + Neon (replaces Opus + Sol + Neon for this task only).
 - Owner (standing): post-council corrections are made by the lead together with its advisers, not the lead alone.
+- Theory Lead-P Appendix B fix package DEFINITIVE (dept/theory 4802f97e; council R1 9.2/9.0/8.8, R2 9.5/9.8/9.6). HQ approved LOCK changes F16 (min empty := +inf) and F17 (cap sentence qualified), both clarifications only -> Section 3 = LOCK v1.0.2. Writing GO to integrate (apply_package.py --with-lock --with-f5; F4 appendix-only).
