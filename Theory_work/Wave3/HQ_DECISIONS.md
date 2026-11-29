@@ -1010,3 +1010,4 @@ outward-facing; every decision tagged "(overnight)"; morning brief for the owner
 - Owner: start the proofs appendix now. Writing GO sent with sources Thm S @ 6d130fde, Thm D @ a5349603 (both DEFINITIVE); Thm M + Cor M1 from dept/theory after Lead-M's final merge (CM1-R1 PASS).
 - Theory FINAL REPORT: Thm D (a5349603), Thm S + Cor S1 (6d130fde), Thm M + Cor M1 (8c9420bc) all DEFINITIVE on LOCK v1.0.1; dept/theory 97ad369c merged into main at 88d604c1. Theory stopped; no Lean.
 - Owner: all Appendix B flags (PROOFS_FLAGS F1–F18, writing/main c4255bef) go to Theory. Fresh lead + 2 Fable 5.2 + 1 Astra 6.2, full protocol (council, manager rules). Output: fix package on dept/theory; Writing integrates after.
+- Owner: council for the Appendix B fixes task = fresh Fable 5.2 + fresh Astra 6.2 + Neon (replaces Opus + Sol + Neon for this task only).
