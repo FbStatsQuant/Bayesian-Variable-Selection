@@ -12,7 +12,7 @@ $\Om$, extended by zero), and let $\Sz\subseteq\set p$. Put $\PIP_j:=\Pi(\{S:j\i
 $\MPM:=\{j:\PIP_j>\tfrac12\}$, and let $\HPM$ be any maximiser of $\Pi$, with any rule for ties. Then:
 \begin{enumerate}[label=(\alph*)]
   \item $\max_{1\le j\le p}\abs{\PIP_j-\ind{j\in\Sz}}\le1-\Pi(\Sz)$; more generally,
-    $\abs{\Pi(B)-\mathbf 1_B(\Sz)}\le1-\Pi(\Sz)$ for every set $B$ of models.
+    $\abs{\Pi(\mathcal S)-\mathbf 1_{\mathcal S}(\Sz)}\le1-\Pi(\Sz)$ for every set $\mathcal S$ of models.
   \item If $\Pi(\Sz)>\tfrac12$, then $\Sz$ is the unique maximiser of $\Pi$, so $\HPM=\Sz$ for every rule for ties,
     and $\MPM=\Sz$.
   \item $\sup_h\abs{\sum_S\Pi(S)h(S)-h(\Sz)}=1-\Pi(\Sz)$, the supremum being over all functions $h$ from the subsets
@@ -22,8 +22,8 @@ $\MPM:=\{j:\PIP_j>\tfrac12\}$, and let $\HPM$ be any maximiser of $\Pi$, with an
 \end{lemma}
 
 \begin{proof}
-(a) $\Pi(B)-\mathbf 1_B(\Sz)=\sum_{S\ne\Sz}\Pi(S)\{\mathbf 1_B(S)-\mathbf 1_B(\Sz)\}$, and each bracket lies in $[-1,1]$, so
-$\abs{\Pi(B)-\mathbf 1_B(\Sz)}\le\sum_{S\ne\Sz}\Pi(S)=1-\Pi(\Sz)$. Take $B=\{S:j\in S\}$.
+(a) $\Pi(\mathcal S)-\mathbf 1_{\mathcal S}(\Sz)=\sum_{S\ne\Sz}\Pi(S)\{\mathbf 1_{\mathcal S}(S)-\mathbf 1_{\mathcal S}(\Sz)\}$, and each bracket lies in $[-1,1]$, so
+$\abs{\Pi(\mathcal S)-\mathbf 1_{\mathcal S}(\Sz)}\le\sum_{S\ne\Sz}\Pi(S)=1-\Pi(\Sz)$. Take $\mathcal S=\{S:j\in S\}$.
 (b) For $S\ne\Sz$, $\Pi(S)\le1-\Pi(\Sz)<\tfrac12<\Pi(\Sz)$. By~(a), $j\in\Sz$ implies $\PIP_j\ge\Pi(\Sz)>\tfrac12$, and
 $j\notin\Sz$ implies $\PIP_j\le1-\Pi(\Sz)<\tfrac12$; so $\MPM=\Sz$.
 (c) ``$\le$'': as in~(a), with $h(S)-h(\Sz)\in[-1,1]$. ``$\ge$'': $h(S)=\ind{S\ne\Sz}$ gives
@@ -56,13 +56,13 @@ In the setting above:
     $\sup_\lambda\upsilon_n(\lambda)=n+1$; hence $1\le\mathsf D_S\le(n+1)^{\abs S}$.
   \item If $S\subseteq S'$, then $\SSq_{S'}\le\SSq_S$.
   \item For $j\notin S$, with $\lambda:=\lmin(G_{S\cup\{j\}})$: $\mathsf D_{S\cup\{j\}}/\mathsf D_S\ge\upsilon_n(\lambda)$.
-  \item \emph{(Invariance.)} $\Pin{\cdot}$, as a function of $S$, depends on the data only through $(X,y)$. In particular it is
+  \item \emph{(Invariance.)} The model marginal $S\mapsto\Pin{S}$ depends on the data only through $(X,y)$. In particular it is
     unchanged when $\yr$ is replaced by $(\yr-a_\circ\one)/\sigma_\circ$ for deterministic $a_\circ\in\R$ and
     $\sigma_\circ>0$, and when the raw design $\Xr$ is replaced by any raw design with the same standardised matrix $X$,
     for example by $X$ itself.
   \item \emph{(Ridge fit.)} $\SSq_S=y^\top(I-\mathsf M_S)y$ and $\SSq_S\ge\norm{(I-P_{X_S})y}^2$. If $S\ne\emptyset$
-    and $\lmin(G_S)\ge g>0$, then $I-\mathsf M_S\preceq(I-P_{X_S})+\gamma P_{X_S}$ with $\gamma=(1+1/g)/(n+1)$.
-  \item \emph{(Conditional posterior, standardised scale.)} $\Pin{\cdot}$ is the exact model marginal of the working
+    and $\lmin(G_S)\ge g>0$, then $I-\mathsf M_S\preceq(I-P_{X_S})+\mathsf r_gP_{X_S}$ with $\mathsf r_g:=(1+1/g)/(n+1)$.
+  \item \emph{(Conditional posterior, standardised scale.)} $S\mapsto\Pin{S}$ is the exact model marginal of the working
     model $y\mid S,\theta_S,v\sim\Normal_n(X_S\theta_S,vI_n)$, $\theta_S\mid S,v\sim\Normal(0,nv(G_S+I)^{-1})$,
     $v\sim\IG(a_0,b_0)$, $S\sim\varpi(\abs S)$. Given $S$,
     $\theta_S\mid v,S,y\sim\Normal(nH_S^{-1}z_S,\ nvH_S^{-1})$ and $v\mid S,y\sim\IG(a_0+n/2,\ b_0+\SSq_S/2)$.
@@ -77,7 +77,8 @@ $a_0+(n-1)/2$ of the $(n-1)$-dimensional likelihood of the centred response; the
 defined.
 
 \begin{proof}
-(g) This is normal--inverse-gamma conjugacy. Given $v$, the prior precision of $\theta_S/\sqrt v$ is $(G_S+I)/n$, so
+The items are proved in the order (g), (a), (h), (b)--(f), because (a) and~(h) follow from~(g).
+\par(g) This is normal--inverse-gamma conjugacy. Given $v$, the prior precision of $\theta_S/\sqrt v$ is $(G_S+I)/n$, so
 the posterior precision is $G_S+(G_S+I)/n=H_S/n$: the posterior mean is $(H_S/n)^{-1}X_S^\top y=nH_S^{-1}z_S$ and the
 posterior covariance is $nvH_S^{-1}$. Completing the square, the residual quadratic form is
 $y^\top y-z_S^\top(H_S/n)^{-1}z_S=\SSq_S$, so $v\mid S,y\sim\IG(a_0+n/2,b_0+\SSq_S/2)$. Integrating out $\theta_S$
@@ -90,7 +91,7 @@ $\det\{I_n+nX_S(G_S+I)^{-1}X_S^\top\}=\det\{I+n(G_S+I)^{-1}G_S\}=\det\{(G_S+I)^{
 \par(a) Multiply $p(y\mid S)$ by the prior $\varpi(\abs S)$; the factor $2^{a_0+n/2}$ cancels on normalising.
 \par(h) Apply the map $(\theta_S,v)\mapsto(s_y\theta_S,s_y^2v)$ to~(g). Here $X_S^\top P^\perp_{\one}\yr=s_yz_S$, and
 an $\IG(a,b)$ variable times $s_y^2$ is $\IG(a,s_y^2b)$.
-\par(b) Writing $G_S=Q\Lambda Q^\top$ with $Q$ orthogonal and $\Lambda=\operatorname{diag}(\lambda_l)$, $\lambda_l\ge0$,
+\par(b) Writing $G_S=Q\operatorname{diag}(\lambda_l)Q^\top$ with $Q$ orthogonal and $\lambda_l\ge0$
 gives $\mathsf D_S=\prod_l\upsilon_n(\lambda_l)$. The function $\upsilon_n$ is increasing from $\upsilon_n(0)=1$ to
 $\sup\upsilon_n=n+1$, so $1\le\mathsf D_S\le(n+1)^{\abs S}$.
 \par(c) $\SSq_S=y^\top(I-\mathsf M_S)y$ by~(f), and the fit $y^\top\mathsf M_Sy$ of the ridge smoother is
@@ -104,19 +105,21 @@ $P^\perp_{\one}X=X$ and every sample standard deviation is $1$, so the standardi
 \par(f) Used as stated.
 \end{proof}
 
-\begin{lemma}[Scale reduction]\label{lem:B-scale}
-Fix $n\ge3$ and a raw design $\Xr\in\R^{n\times p}$ with $p_{\mathrm{ret}}\ge2$. Let $a_\circ\in\R$ and $\sigma_\circ>0$ be
+\paragraph{Setting of the next lemma.} Fix $n\ge3$ and a raw design $\Xr\in\R^{n\times p}$ with $p_{\mathrm{ret}}\ge2$. Let $a_\circ\in\R$ and $\sigma_\circ>0$ be
 deterministic: they may depend on $n$, but not on the data. For a non-constant $\yr\in\R^n$ put
 $\tilde y^{\mathrm r}:=(\yr-a_\circ\one)/\sigma_\circ$ and
 $\mathsf T(S,\vartheta,\sigma^2):=(S,\sigma_\circ\vartheta,\sigma_\circ^2\sigma^2)$. For a response-scale draw
 $(S,\vartheta,\sigma^2)$ let $\beta(\vartheta)$ have coordinates $\vartheta_j/d_j$ on $S$ and $0$ elsewhere, let
 $\hat\alpha(\vartheta;\yr):=\bar y^{\mathrm r}-\bar x^{\mathrm r\top}\beta(\vartheta)$ be the plug-in intercept, and let
-$f^{\yr}_{S,\vartheta,\sigma^2}:=\Px(dx)\,\phi\{y;\hat\alpha(\vartheta;\yr)+x^\top\beta(\vartheta),\sigma^2\}$ be the fitted
-law. Let $f^*:=\Px(dx)\,\phi(y;\alpha^*+x^\top\bstar,\sigs^2)$ and
-$\tilde f^*:=\Px(dx)\,\phi(y;\tilde\alpha+x^\top\tilde\beta,\tilde\sigma^2)$, with
+$f^{\yr}_{S,\vartheta,\sigma^2}(x,y):=\phi\{y;\hat\alpha(\vartheta;\yr)+x^\top\beta(\vartheta),\sigma^2\}$ be the fitted
+density. Let $f^*(x,y)=\phi(y;\alpha^*+x^\top\bstar,\sigs^2)$, as in~\eqref{eq:th-dens}, and
+$\tilde f^*(x,y):=\phi(y;\tilde\alpha+x^\top\tilde\beta,\tilde\sigma^2)$, all three densities with respect to $\Px(dx)\,dy$, with
 $(\tilde\alpha,\tilde\beta,\tilde\sigma^2):=((\alpha^*-a_\circ)/\sigma_\circ,\ \bstar/\sigma_\circ,\ \sigs^2/\sigma_\circ^2)$.
 Write $\Pi(\cdot\mid\Xr,\yr)$ for the posterior of $(S,\vartheta_S,\sigma^2)$ and $\Pi(S\mid\Xr,\yr)$ for its model
-marginal. Then:
+marginal.
+
+\begin{lemma}[Scale reduction]\label{lem:B-scale}
+In this setting:
 \begin{enumerate}[label=(\alph*)]
   \item \emph{(Posterior.)} $\tilde y^{\mathrm r}$ is non-constant, $\Pi(\cdot\mid\Xr,\yr)$ is the image of
     $\Pi(\cdot\mid\Xr,\tilde y^{\mathrm r})$ under $\mathsf T$, and
@@ -141,24 +144,24 @@ $\tilde\sigma=1$ and $\tilde\beta=\bstar/\sigs$.
 
 \begin{proof}
 (a) $P^\perp_{\one}\tilde y^{\mathrm r}=P^\perp_{\one}\yr/\sigma_\circ\ne0$, so $\tilde y^{\mathrm r}$ is non-constant.
-The posterior is equivariant under affine maps of the response (used as stated): for $c>0$ and $a\in\R$,
-$\Pi(\cdot\mid\Xr,a\one+c\,\yr)$ is the image of $\Pi(\cdot\mid\Xr,\yr)$ under
-$(S,\vartheta,\sigma^2)\mapsto(S,c\vartheta,c^2\sigma^2)$, for every raw design with at least one retained column and
-every non-constant $\yr$. Since $\yr=a_\circ\one+\sigma_\circ\tilde y^{\mathrm r}$, this with $(a,c)=(a_\circ,\sigma_\circ)$,
+The posterior is equivariant under affine maps of the response (used as stated): for $\mathsf s>0$ and $a\in\R$,
+$\Pi(\cdot\mid\Xr,a\one+\mathsf s\,\yr)$ is the image of $\Pi(\cdot\mid\Xr,\yr)$ under
+$(S,\vartheta,\sigma^2)\mapsto(S,\mathsf s\vartheta,\mathsf s^2\sigma^2)$, for every raw design with at least one retained column and
+every non-constant $\yr$. Since $\yr=a_\circ\one+\sigma_\circ\tilde y^{\mathrm r}$, this with $(a,\mathsf s)=(a_\circ,\sigma_\circ)$,
 applied to $\tilde y^{\mathrm r}$, gives the first claim. $\mathsf T$ keeps $S$, so the model marginals coincide (this is
 also Lemma~\ref{lem:B-score}(e)).
 \par(b) The $d_j$ and the set of retained columns depend on $\Xr$ only, so
 $\beta(\sigma_\circ\vartheta)=\sigma_\circ\beta(\vartheta)$. Also $\bar y^{\mathrm r}=a_\circ+\sigma_\circ\bar{\tilde y}^{\mathrm r}$, so
 $\hat\alpha(\sigma_\circ\vartheta;\yr)=a_\circ+\sigma_\circ\{\bar{\tilde y}^{\mathrm r}-\bar x^{\mathrm r\top}\beta(\vartheta)\}
 =a_\circ+\sigma_\circ\hat\alpha(\vartheta;\tilde y^{\mathrm r})$.
-\par(c) Let $h(u)=a_\circ+\sigma_\circ u$. For Lebesgue densities $g_1,g_2$ on $\R$ the substitution $y=h(u)$
-preserves the affinity $\int\sqrt{g_1g_2}$, and $h$ maps $\Normal(m,w)$ to $\Normal(a_\circ+\sigma_\circ m,\sigma_\circ^2w)$.
+\par(c) For two Lebesgue densities $\mathsf p_1,\mathsf p_2$ on $\R$, the substitution $y=a_\circ+\sigma_\circ u$
+preserves the affinity $\int\sqrt{\mathsf p_1\mathsf p_2}$, and the map $u\mapsto a_\circ+\sigma_\circ u$ sends $\Normal(m,w)$ to $\Normal(a_\circ+\sigma_\circ m,\sigma_\circ^2w)$.
 Hence
 \begin{equation}\label{eq:B-hell-affine}
   d_H^2\big(\Normal(a_\circ+\sigma_\circ m_1,\sigma_\circ^2w_1),\Normal(a_\circ+\sigma_\circ m_2,\sigma_\circ^2w_2)\big)
   =d_H^2\big(\Normal(m_1,w_1),\Normal(m_2,w_2)\big),
 \end{equation}
-where $d_H^2(g_1,g_2)=1-\int\sqrt{g_1g_2}$. By~(b), the draw $\mathsf T(S,\vartheta,\sigma^2)$ built from
+where $d_H^2(\mathsf p_1,\mathsf p_2)=1-\int\sqrt{\mathsf p_1\mathsf p_2}$. By~(b), the draw $\mathsf T(S,\vartheta,\sigma^2)$ built from
 $(\Xr,\yr)$ has conditional law $\Normal\{a_\circ+\sigma_\circ(\tilde a+x^\top\tilde b),\sigma_\circ^2\sigma^2\}$ with
 $\tilde a=\hat\alpha(\vartheta;\tilde y^{\mathrm r})$ and $\tilde b=\beta(\vartheta)$. The truth has conditional law
 $\Normal(\alpha^*+x^\top\bstar,\sigs^2)=\Normal\{a_\circ+\sigma_\circ(\tilde\alpha+x^\top\tilde\beta),\sigma_\circ^2\tilde\sigma^2\}$.
@@ -190,10 +193,10 @@ of Section~\ref{sec:B-notation}, are unaffected, because $\Xr$ is unchanged.
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
   \item \emph{(General target.)} Let $\Px$ be any law on $\R^p$, let $\mu^\dagger:\R^p\to\R$ be Borel, let
-    $\sigma_\dagger^2>0$, and let $f^\dagger:=\Px(dx)\,\phi(y;\mu^\dagger(x),\sigma_\dagger^2)$. For every data set, every
+    $\sigma_\dagger^2>0$, and let $f^\dagger(x,y):=\phi(y;\mu^\dagger(x),\sigma_\dagger^2)$, a density with respect to $\Px(dx)\,dy$. For every data set, every
     set $S$ of retained columns, every $\vartheta\in\R^S$ and every $\sigma^2>0$, put
     $\Delta(x):=\{\hat\alpha+x^\top\beta(\vartheta)\}-\mu^\dagger(x)$, with the plug-in intercept $\hat\alpha$ of
-    Lemma~\ref{lem:B-scale}. Then
+    Lemma~\ref{lem:B-scale}, and write $f_{S,\vartheta,\sigma^2}$ for the fitted density $f^{\yr}_{S,\vartheta,\sigma^2}$. Then
     \[
       d_H^2(f_{S,\vartheta,\sigma^2},f^\dagger)\le(\sigma^2/\sigma_\dagger^2-1)^2+\E_x\min\{1,\Delta(x)^2/(4\sigma_\dagger^2)\},
     \]
@@ -211,11 +214,11 @@ of Section~\ref{sec:B-notation}, are unaffected, because $\Xr$ is unchanged.
 (a) Both densities have the $x$-marginal $\Px$ and Gaussian conditional laws with Borel means. The closed form of
 the affinity of two univariate normal laws and Tonelli's theorem give
 \[
-  d_H^2(f_{S,\vartheta,\sigma^2},f^\dagger)=\E_x\{1-A\,B(x)\},\qquad
-  A=\Big(\frac{2\sqrt{\sigma^2\sigma_\dagger^2}}{\sigma^2+\sigma_\dagger^2}\Big)^{1/2},\quad
-  B(x)=\exp\Big\{-\frac{\Delta(x)^2}{4(\sigma^2+\sigma_\dagger^2)}\Big\}.
+  d_H^2(f_{S,\vartheta,\sigma^2},f^\dagger)=\E_x\{1-\mathsf a_\sigma\,\mathsf a_\mu(x)\},\qquad
+  \mathsf a_\sigma=\Big(\frac{2\sqrt{\sigma^2\sigma_\dagger^2}}{\sigma^2+\sigma_\dagger^2}\Big)^{1/2},\quad
+  \mathsf a_\mu(x)=\exp\Big\{-\frac{\Delta(x)^2}{4(\sigma^2+\sigma_\dagger^2)}\Big\}.
 \]
-The elementary bound $1-A\,B(x)\le(\sigma^2/\sigma_\dagger^2-1)^2+\min\{1,\Delta(x)^2/(4\sigma_\dagger^2)\}$ holds for every
+The elementary bound $1-\mathsf a_\sigma\,\mathsf a_\mu(x)\le(\sigma^2/\sigma_\dagger^2-1)^2+\min\{1,\Delta(x)^2/(4\sigma_\dagger^2)\}$ holds for every
 $x$ (used as stated); it depends only on $\sigma^2/\sigma_\dagger^2$ and on $\Delta(x)$. Integrate it over $\Px$.
 $\Delta$ is Borel because $\mu^\dagger$ is Borel and $x\mapsto\hat\alpha+x^\top\beta(\vartheta)$ is affine for fixed data.
 The argument uses neither the linearity of $\mu^\dagger$ nor the model equation.
@@ -230,8 +233,8 @@ part~(a) with a target that is not the truth. $\E_x\Delta(x)^2$ may be infinite;
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
   \item Let $M\ge1$, $n\ge3$ and $q_n(M):=\min\{p,\lceil C_qM\log n\rceil\}$, with $C_q$ as in
-    Remark~\ref{rem:th-thresholds}. Then $q_n(M)\le(C_qM+1)\log n$. Hence, for $n\ge n_{C_qM+1}$, the threshold of
-    Assumptions~\ref{a:th-subg}--\ref{a:th-nec} at the window $c=C_qM+1$: Assumption~\ref{a:th-subg} holds for every $w$
+    Remark~\ref{rem:th-thresholds}. Then $q_n(M)\le(C_qM+1)\log n$. Hence, when Assumptions~\ref{a:th-subg} and~\ref{a:th-nec} are in force, for
+    $n\ge n_{C_qM+1}$ (their onset at the window $c=C_qM+1$), Assumption~\ref{a:th-subg} holds for every $w$
     supported on at most $q_n(M)$ predictors, and in particular for every $w$ with a single nonzero coordinate; and
     Assumption~\ref{a:th-nec} holds for every $T$ with $1\le\abs T\le q_n(M)$.
   \item For $M\ge1$ put $n_M:=\min\{N\ge8:\sqrt N/\log N\ge M\}$. Then $\sqrt n/\log n\ge M$ for every $n\ge n_M$.
@@ -243,8 +246,9 @@ part~(a) with a target that is not the truth. $\E_x\Delta(x)^2$ may be infinite;
 Every $w$ with at most $q_n(M)$ nonzero entries is therefore supported on a sparse set at the window $c=C_qM+1$, and
 every $T$ with $\abs T\le q_n(M)$ is such a set; apply Assumptions~\ref{a:th-subg} and~\ref{a:th-nec} at this window
 for $n\ge n_c$. For a single predictor, $1\le c\log n$ because $c\ge1$ and $n\ge3$.
-\par(b) $g(u)=\sqrt u/\log u$ has $g'(u)=(\log u-2)/(2\sqrt u\log^2u)>0$ for $u>e^2$, and $e^2<8$. So $g$ is increasing
-on $[8,\infty)$ and tends to infinity, which makes $n_M$ finite. For $n\ge n_M$, $g(n)\ge g(n_M)\ge M$.
+\par(b) The function $u\mapsto\sqrt u/\log u$ has derivative $(\log u-2)/(2\sqrt u\log^2u)>0$ for $u>e^2$, and $e^2<8$. So it is
+increasing on $[8,\infty)$ and tends to infinity, which makes $n_M$ finite. For $n\ge n_M$,
+$\sqrt n/\log n\ge\sqrt{n_M}/\log n_M\ge M$.
 \end{proof}
 
 With $M=1$, part~(a) gives the window $q_n:=q_n(1)$ used in the proof of Theorem~\ref{thm:th-select}: for $n\ge

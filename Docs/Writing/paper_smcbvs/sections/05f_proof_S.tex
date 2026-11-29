@@ -44,7 +44,7 @@ $J_n\subseteq J^{\rm samp}_n(c_\beta)$, with $J_n=\Sz$ and (BM; $c_\beta$) if As
 $J^{\rm samp}_n(c_\beta)$ are Borel functions of $\Xr$; $J_n$ is deterministic. Here $X=P^\perp_{\one}\Xr\DX^{-1}$ and
 $\vartheta^*=\DX\bstar$.
 \par Consequently, with the classes of Section~\ref{sec:B-design} at the support size $\sz=\sz(n)$ and with the
-constants $\mathbf c$, so that $B=M_E$ and $c=c_\beta>c_0(\sz,A)$ as those classes require: \emph{on
+constants $\mathbf c$, so that $\mathsf B=M_E$ and $c_{\rm bm}=c_\beta>c_0(\sz,A)$ as those classes require: \emph{on
 $\mathcal E_{\rm des}$, $(X,\vartheta^*)\in\mathcal X_n$; if Assumption~\ref{a:th-id}(b) holds at $n$,
 $(X,\vartheta^*)\in\mathcal X^{\rm BM}_n$.} Indeed $X$ is centred with $\norm{X_j}^2=n-1$ (definition of the
 standardisation, $p_{\mathrm{ret}}=p$), $2\le p\le n^A$ (Assumption~\ref{a:th-dim}), $\abs{\supp\vartheta^*}=\sz\le K$
@@ -78,14 +78,14 @@ and constants $\mathbf c$, valid since $c_\beta>c_0(s,A)\ge c_0(s'_0,A)$. Put
 $K^\circ_\eta:=\max_{s'_0\le s}K_\eta(s'_0)$ and $N^\circ_\eta:=\max_{s'_0\le s}N_\eta(s'_0)$; they depend only on
 $(\eta,s,A,\mathbf c)$, that is, on $(\eta,s,A,\bar b,\varphi,c_\psi,C_\beta)$. The support size $\sz=\sz(n)$ may vary with
 $n$. Let $n\ge\max\{3,2s,n_B,n_{C_q+1},N^\circ_\eta\}$ and $\sz=\sz(n)$. For a raw design $\mathsf X\in\mathcal E_{\rm des}$
-set $h_n(\mathsf X,e):=\ind{\delta^{\rm inc}(X(\mathsf X),\vartheta^*(\mathsf X),e)>K^\circ_\eta r_n}$, and set $h_n(\mathsf X,e):=0$ for
+set $\mathsf h_n(\mathsf X,e):=\ind{\delta^{\rm inc}(X(\mathsf X),\vartheta^*(\mathsf X),e)>K^\circ_\eta r_n}$, and set $\mathsf h_n(\mathsf X,e):=0$ for
 $\mathsf X\notin\mathcal E_{\rm des}$; so $(X,\vartheta^*)$, which is defined only on
 $\{p_{\mathrm{ret}}=p\}\supseteq\mathcal E_{\rm des}$, is never evaluated off $\mathcal E_{\rm des}$. This function is jointly
 Borel by Step~1 (Lemma~\ref{lem:B-floor}(vii)) and the measurability of $\delta^{\rm inc}$ (Section~\ref{sec:B-design}).
 By the independence of Step~2 and Fubini's theorem,
 \begin{gather*}
-  \P\big[\mathcal E_{\rm des}\cap\{\delta^{\rm inc}(X,\vartheta^*,e)>K^\circ_\eta r_n\}\big]=\E\{h_n(\Xr,e)\}=\E\{\Phi_n(\Xr)\},\\
-  \Phi_n(\mathsf X):=\int h_n(\mathsf X,e)\,d\P_e(e)\le\eta\,\mathbf 1_{\mathcal E_{\rm des}}(\mathsf X),
+  \P\big[\mathcal E_{\rm des}\cap\{\delta^{\rm inc}(X,\vartheta^*,e)>K^\circ_\eta r_n\}\big]=\E\{\mathsf h_n(\Xr,e)\}=\E\{\Phi_n(\Xr)\},\\
+  \Phi_n(\mathsf X):=\int \mathsf h_n(\mathsf X,e)\,d\P_e(e)\le\eta\,\mathbf 1_{\mathcal E_{\rm des}}(\mathsf X),
 \end{gather*}
 by Lemma~\ref{lem:B-unif} at the actual support size $\sz$, since $(X,\vartheta^*)\in\mathcal X_n$ on
 $\mathcal E_{\rm des}$ (Step~1). Thus the fixed-design upper-tail event, restricted to $\mathcal E_{\rm des}$, has
@@ -99,11 +99,10 @@ decreasing once $n\ge AL^4/c_2$. Put
   n'_\varepsilon:=\max\big\{3,\ 2s,\ n_B(s,A,L),\ n_P(\varepsilon,A,L),\ N^\circ_{\varepsilon/2},\ \lceil c_\beta/\{c_\beta-c_0(s,A)\}\rceil\big\},
 \]
 which depend only on $\varepsilon$ and $(s,A,L,c_\psi,\bar b,\varphi,C_\beta)$. The last term is the onset
-$n\ge c/(c-c_0)$ of Proposition~\ref{prop:B-fd} at $c=c_\beta$. Since $c/(c-c_0)$ is increasing in $c_0<c$ and
-$c_0(s,A)\ge c_0(\sz,A)$, it covers $c_\beta/\{c_\beta-c_0(\sz,A)\}$ for every $\sz\le s$; it depends on $(s,A,C_\beta)$
-only. The proof does not use this term separately: the bound of Step~3 already holds for $n\ge N^\circ_{\varepsilon/2}$,
-and a larger threshold keeps it. $K_\varepsilon$ and $N^\circ_{\varepsilon/2}$ are existence constants; no formula is
-given.
+$n\ge c_{\rm bm}/\{c_{\rm bm}-c_0(\sz,A)\}$ of Proposition~\ref{prop:B-fd} at $c_{\rm bm}=c_\beta$. Since $c_{\rm bm}/(c_{\rm bm}-c_0)$
+is increasing in $c_0<c_{\rm bm}$ and $c_0(s,A)\ge c_0(\sz,A)$, it covers $c_\beta/\{c_\beta-c_0(\sz,A)\}$ for every $\sz\le s$; it
+depends on $(s,A,C_\beta)$ only. The bound of Step~3 holds for $n\ge N^\circ_{\varepsilon/2}$, and a larger threshold keeps
+it. $K_\varepsilon$ and $N^\circ_{\varepsilon/2}$ are existence constants.
 \par(a) Let $n\ge\max\{n_{C_q+1},n'_\varepsilon\}$. By Steps~2 and~3, the failure event
 $\mathcal P_n^c\cup\big[\mathcal P_n\cap\{1-\Pi(S\supseteq J_n\mid\Dn)>K_\varepsilon r_n\}\big]$ is contained, up to a null event,
 in $\mathcal E_{\rm des}^c$ together with the fixed-design upper-tail event $\{\delta^{\rm inc}>K_\varepsilon r_n\}$
@@ -115,7 +114,7 @@ used: $J_n$ is defined at each $n$ and may be empty, and then $\delta^{(a)}_n=0$
 Remark~\ref{rem:th-thresholds}(a), and it implies $\Pi(S\supseteq J_n\mid\Dn)=1-\OP(r_n)$. By
 Lemma~\ref{lem:B-post}(d) with $J=J_n$, for every $j\in J_n$, $1-\PIP_j\le\Pi(S\not\supseteq J_n\mid\Dn)$, so
 $\max_{j\in J_n}(1-\PIP_j)=\OP(r_n)$, vacuous if $J_n=\emptyset$.
-\par(b) Assume Assumption~\ref{a:th-id}(b) with this $C_\beta$ for $n\ge n_\beta$, and let
+\par(b) Suppose that Assumption~\ref{a:th-id}(b) holds with this $C_\beta$ for $n\ge n_\beta$, and let
 $n\ge\max\{n_{C_q+1},n_\beta,n'_\varepsilon\}$. By Lemma~\ref{lem:B-floor}(vi) at this $n$, $J_n=\Sz$ and (BM; $c_\beta$)
 holds on $\mathcal E_{\rm des}$, so $(X,\vartheta^*)\in\mathcal X^{\rm BM}_n$ there (Step~1), and on $\mathcal E_{\rm des}$,
 $\delta^{(b)}_n=\delta^{\rm ex}(X,\vartheta^*,e)$ almost surely (Step~2). As in~(a), the failure event
@@ -165,7 +164,7 @@ Remark~\ref{rem:th-thresholds}.
 
 \begin{proof}
 (1) \emph{Fixed-design bound.} Fix $s'_0\in\{1,\dots,s\}$ and let $n_{\rm E}(s'_0)$ and $C_{\rm E}(s'_0)$ be the constants of
-Proposition~\ref{prop:B-fd-exp} for $\sz=s'_0$, $B=M_E$, $\varphi_0$, $c=c_\beta$ and $g_0$, the constants $\mathbf c$
+Proposition~\ref{prop:B-fd-exp} for $\sz=s'_0$, $\mathsf B=M_E$, $\varphi_0$, $c_{\rm bm}=c_\beta$ and $g_0$, the constants $\mathbf c$
 of Step~1, valid since $c_\beta>c_0(s,A)\ge c_0(s'_0,A)$. Every $(X,\vartheta^*)\in\mathcal X^{\rm BM}_n$ with support size
 $s'_0$ satisfies its hypotheses at $n$: the size conditions $s'_0\le K$ and $2\le p\le n^A$, and (E), (F$_\lambda$),
 (F$_w$; $g_0$) and (BM; $c_\beta$), are the defining conditions of $\mathcal X^{\rm BM}_n$; and the noise $e\sim\Normal_n(0,I_n)$
@@ -176,15 +175,15 @@ on $(s,A,\mathbf c)$, that is, on $(s,A,\bar b,\varphi,c_\psi,C_\beta)$.
 Step~1 and Lemma~\ref{lem:B-floor}(vi), on $\mathcal E_{\rm des}$, $(X,\vartheta^*)\in\mathcal X^{\rm BM}_n$ at the actual
 support size $\sz=\sz(n)$, and by Step~2, $\delta^{(b)}_n=\delta^{\rm ex}(X,\vartheta^*,e)$ almost surely on
 $\mathcal E_{\rm des}$.
-\par(3) \emph{Integration.} As in Step~3, set $g_n(\mathsf X,e):=\delta^{\rm ex}(X(\mathsf X),\vartheta^*(\mathsf X),e)$ for
-$\mathsf X\in\mathcal E_{\rm des}$ and $g_n(\mathsf X,e):=0$ otherwise; it is jointly Borel and $[0,1]$-valued
+\par(3) \emph{Integration.} As in Step~3, set $\mathsf g_n(\mathsf X,e):=\delta^{\rm ex}(X(\mathsf X),\vartheta^*(\mathsf X),e)$ for
+$\mathsf X\in\mathcal E_{\rm des}$ and $\mathsf g_n(\mathsf X,e):=0$ otherwise; it is jointly Borel and $[0,1]$-valued
 (Lemma~\ref{lem:B-floor}(vii); Section~\ref{sec:B-design}). Since $0\le\delta^{(b)}_n\le1$, by Step~2, independence and
 Fubini's theorem,
 \begin{gather*}
-  \E^*\delta^{(b)}_n\le\E\{g_n(\Xr,e)\}+\P(\mathcal E_{\rm des}^c)=\E\{\Psi_n(\Xr)\}+\P(\mathcal E_{\rm des}^c),\\
-  \Psi_n(\mathsf X):=\int g_n(\mathsf X,e)\,d\P_e(e)\le C^\circ r_n\mathbf 1_{\mathcal E_{\rm des}}(\mathsf X),
+  \E^*\delta^{(b)}_n\le\E\{\mathsf g_n(\Xr,e)\}+\P(\mathcal E_{\rm des}^c)=\E\{\Psi_n(\Xr)\}+\P(\mathcal E_{\rm des}^c),\\
+  \Psi_n(\mathsf X):=\int \mathsf g_n(\mathsf X,e)\,d\P_e(e)\le C^\circ r_n\mathbf 1_{\mathcal E_{\rm des}}(\mathsf X),
 \end{gather*}
 by~(1) at $\sz$. Lemma~\ref{lem:B-floor}(o) bounds $\P(\mathcal E_{\rm des}^c)$. Since $5n^Ae^{-c_2n/L^4}/r_n\to0$, there
-is an $n_{A,L}$, depending only on $(A,L)$, such that $5n^Ae^{-c_2n/L^4}\le r_n$ for every $n\ge n_{A,L}$. Thus
-$\E^*\delta^{(b)}_n\le(C^\circ+1)r_n$ for every $n\ge\max\{n_{C_q+1},n_\beta,n'',n_{A,L}\}$, which gives the $O(r_n)$ bound.
+is an $n_{\rm r}(A,L)$, depending only on $(A,L)$, such that $5n^Ae^{-c_2n/L^4}\le r_n$ for every $n\ge n_{\rm r}(A,L)$. Thus
+$\E^*\delta^{(b)}_n\le(C^\circ+1)r_n$ for every $n\ge\max\{n_{C_q+1},n_\beta,n'',n_{\rm r}(A,L)\}$, which gives the $O(r_n)$ bound.
 \end{proof}

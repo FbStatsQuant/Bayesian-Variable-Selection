@@ -10,6 +10,12 @@ Lemma~\ref{lem:B-hell}(a), and Lemma~\ref{lem:B-hell}(b). The proof of Theorem~\
 Section~\ref{sec:B-tools}, only the strong law of large numbers \citep{Kolmogorov1933} and the law of the iterated
 logarithm of \citet{HartmanWintner1941}.
 
+The results are used as follows. Propositions~\ref{prop:B-cutoff} and~\ref{prop:B-conc} serve the design lemmas of
+Section~\ref{sec:B-design}. Proposition~\ref{prop:B-contract} serves Theorem~\ref{thm:th-dist}
+(Section~\ref{sec:B-proof-D}). Proposition~\ref{prop:B-fd} serves Theorem~\ref{thm:th-select}, and
+Proposition~\ref{prop:B-fd-exp} its expectation form (Section~\ref{sec:B-proof-S}). Proposition~\ref{prop:B-lb} is the
+lower bound quoted in Section~\ref{sec:theory}; no proof uses it.
+
 \paragraph{Fixed designs.} A \emph{fixed design} is a pair $(X,\vartheta^*)$ with $X\in\R^{n\times p}$,
 $P^\perp_{\one}X=X$, $\norm{X_j}^2=n-1$ for every $j$, and $\vartheta^*\in\R^p$. Put $\Sz:=\supp\vartheta^*$,
 $\sz:=\abs\Sz$, $\mu:=X\vartheta^*$ and $G_T:=X_T^\top X_T$. The data are $(X,\yr)$ with
@@ -18,35 +24,10 @@ $\Pi_{X,\vartheta^*,e}$ denotes the posterior of Section~\ref{sec:model} compute
 convention that it is the point mass at $\emptyset$ when $P^\perp_{\one}\yr=0$, a null event. By
 Lemma~\ref{lem:B-score}(e), $\alpha^*$ does not affect the model marginal.
 
-\begin{definition}[Conditions on a fixed design]\label{def:B-fd}
-Let $(X,\vartheta^*)$ be a fixed design, let $K=\min(p,\lfloor n/2\rfloor)$, and let $j_0=\lceil(2A+1)\sz\rceil+1$.
-For constants $B,B'\ge0$, $c_D>0$, $0<\varphi_0\le1$, $g_0>0$ and $c>0$, and an integer $m\ge0$:
-\begin{itemize}
-  \item[(E; $B$)] \emph{energy}: $\norm{\mu}^2\le nB$;
-  \item[(C; $B'$)] \emph{coefficient size}: $\norm{\vartheta^*}^2\le nB'$;
-  \item[(ND; $c_D,m$)] \emph{no degeneracy on average}: for $1\le j\le\min(m,p-\sz)$,
-    \[
-      \binom{p-\sz}{j}^{-1}\sum_{J\subseteq\set p\setminus\Sz,\ \abs J=j}\Big(\frac{\mathsf D_{\Sz}}{\mathsf D_{\Sz\cup J}}\Big)^{1/2}
-      \le\{c_D(n+1)\}^{-j/2};
-    \]
-  \item[(F$_\lambda$; $\varphi_0$)] \emph{floor on the window}: $\lmin\{G_{\Sz\cup J}/(n-1)\}\ge\varphi_0^2$ for every
-    $J\subseteq\set p\setminus\Sz$ with $\abs J\le j_0$, $J=\emptyset$ included;
-  \item[(F$_w$; $g_0$)] \emph{rank on larger sets}: $\lmin(G_{\Sz\cup J})\ge g_0$ for every $J\subseteq\set p\setminus\Sz$
-    with $\abs J\le m^\sharp_n$, the cutoff of Definition~\ref{def:B-msharp};
-  \item[(BM; $c$)] \emph{beta-min}: $\min_{j\in\Sz}\vartheta^{*2}_j\ge c\log n/(n\varphi_0^2)$.
-\end{itemize}
-For $c>0$ put $J^{\rm samp}_n(c):=\{j\in\Sz:\vartheta^{*2}_j\ge c\log n/(n\varphi_0^2)\}$, a set determined by the
-design. The \emph{size cutoff} of the contraction bound is
-\[
-  m_n(t):=\min\Big\{K,\ \sz+\Big\lceil\frac{\sz\log(2p)+\frac{\sz+2}2\log(n+1)+3t}{\log2}\Big\rceil\Big\}\qquad(t\in\R).
-\]
-\end{definition}
-
 \begin{definition}[Data-free size cutoff]\label{def:B-msharp}
-Let $p\ge2$ and $\sz\le K=\min(p,\lfloor n/2\rfloor)$. Put $q_k:=\binom pkw(k)$ for $0\le k\le p$, with $w$
-of~\eqref{eq:modelprior}, and, for every integer $m$,
+Let $p\ge2$ and $\sz\le K=\min(p,\lfloor n/2\rfloor)$. With $w$ of~\eqref{eq:modelprior}, put, for every integer $m$,
 \[
-  R_m:=\sum_{k=m+1}^{K}\frac{q_k}{w(\sz)}\qquad(\text{an empty sum is }0),
+  R_m:=\sum_{k=m+1}^{K}\binom pk\frac{w(k)}{w(\sz)}\qquad(\text{an empty sum is }0),
 \]
 the prior mass of the models of size larger than $m$ relative to that of $\Sz$. For real $\varrho$ let
 \[
@@ -65,6 +46,33 @@ If $p\ge2$, $1\le\sz\le K$ and $\varrho\ge0$, then
 \]
 \end{proposition}
 
+\begin{definition}[Conditions on a fixed design]\label{def:B-fd}
+Let $(X,\vartheta^*)$ be a fixed design, let $K=\min(p,\lfloor n/2\rfloor)$, and let $j_0=\lceil(2A+1)\sz\rceil+1$.
+For constants $\mathsf B,\mathsf B'\ge0$, $c_D>0$, $0<\varphi_0\le1$, $g_0>0$ and $c_{\rm bm}>0$, and an integer $m\ge0$:
+\begin{itemize}[leftmargin=6.2em,labelwidth=5.7em,labelsep=0.5em,align=left]
+  \item[(E; $\mathsf B$)] \emph{energy}: $\norm{\mu}^2\le n\mathsf B$;
+  \item[(C; $\mathsf B'$)] \emph{coefficient size}: $\norm{\vartheta^*}^2\le n\mathsf B'$;
+  \item[(ND; $c_D,m$)] \emph{no degeneracy on average}: for $1\le j\le\min(m,p-\sz)$,
+    \[
+      \binom{p-\sz}{j}^{-1}\sum_{J\subseteq\set p\setminus\Sz,\ \abs J=j}\Big(\frac{\mathsf D_{\Sz}}{\mathsf D_{\Sz\cup J}}\Big)^{1/2}
+      \le\{c_D(n+1)\}^{-j/2};
+    \]
+  \item[(F$_\lambda$; $\varphi_0$)] \emph{floor on the window}: $\lmin\{G_{\Sz\cup J}/(n-1)\}\ge\varphi_0^2$ for every
+    $J\subseteq\set p\setminus\Sz$ with $\abs J\le j_0$, $J=\emptyset$ included;
+  \item[(F$_w$; $g_0$)] \emph{rank on larger sets}: $\lmin(G_{\Sz\cup J})\ge g_0$ for every $J\subseteq\set p\setminus\Sz$
+    with $\abs J\le m^\sharp_n$, the cutoff of Definition~\ref{def:B-msharp} formed from $(n,p,\sz)$;
+  \item[(BM; $c_{\rm bm}$)] \emph{beta-min}: $\min_{j\in\Sz}\vartheta^{*2}_j\ge c_{\rm bm}\log n/(n\varphi_0^2)$.
+\end{itemize}
+\end{definition}
+
+\noindent Two further objects of a fixed design are used with these conditions. For $c_{\rm bm}>0$ and $0<\varphi_0\le1$, the
+\emph{sample signal set} and the \emph{size cutoff} of the contraction bound are
+\[
+  J^{\rm samp}_n(c_{\rm bm}):=\Big\{j\in\Sz:\vartheta^{*2}_j\ge\frac{c_{\rm bm}\log n}{n\varphi_0^2}\Big\},\qquad
+  m_n(t):=\min\Big\{K,\ \sz+\Big\lceil\frac{\sz\log(2p)+\frac{\sz+2}2\log(n+1)+3t}{\log2}\Big\rceil\Big\}\quad(t\in\R).
+\]
+The set $J^{\rm samp}_n(c_{\rm bm})$ is determined by the design.
+
 \paragraph{Design events.} Let the rows $x_1,\dots,x_n$ be i.i.d.\ copies of $x\in\R^p$, with $2\le p\le n^A$,
 $\Var(x_j)\in(0,\infty)$ for every $j$, and $n\ge3$. For an integer $q\ge1$ put $q':=\min(q,p)$, and let
 \[
@@ -73,9 +81,10 @@ $\Var(x_j)\in(0,\infty)$ for every $j$, and $n\ge3$. For an integer $q\ge1$ put 
 \[
   \mathcal E_2(q):=\Big\{n^{-1}\textstyle\sum_i(a+w^\top\zeta_i)^2\ge\tfrac12\{a^2+\Var(w^\top\zeta)\}\ \ \forall a\in\R,\ \forall w:\abs{\supp w}\le q\Big\},
 \]
-and $\mathcal E_{\rm des}(q):=\mathcal E_1\cap\mathcal E_2(q)$, where $\zeta_i$ is the standardised $i$-th row. These
-events are functions of $x_1,\dots,x_n$ only. Let $\hat\Sigma^\zeta:=n^{-1}\sum_i(\zeta_i-\bar\zeta)(\zeta_i-\bar\zeta)^\top$
-and, for a set $T$ of columns, $\Theta_T:=\operatorname{diag}\{\sd(x_j)/d_j\}_{j\in T}$; then
+and $\mathcal E_{\rm des}(q):=\mathcal E_1\cap\mathcal E_2(q)$, where $\zeta_i\in\R^p$ is the standardised $i$-th row. These
+events are functions of $x_1,\dots,x_n$ only. Let $\bar\zeta:=n^{-1}\sum_i\zeta_i$ and
+$\hat\Sigma^\zeta:=n^{-1}\sum_i(\zeta_i-\bar\zeta)(\zeta_i-\bar\zeta)^\top$ (divisor $n$), with $\hat\Sigma^\zeta_T$ its block on a set
+$T$ of columns, and $\Theta_T:=\operatorname{diag}\{\sd(x_j)/d_j\}_{j\in T}$; then
 $G_T=n\Theta_T\hat\Sigma^\zeta_T\Theta_T$ on $\{p_{\mathrm{ret}}=p\}$. Let $c_1:=1/576$, $c_2:=10^{-5}$ and $g_0:=c_\psi/8$.
 
 \begin{proposition}[Design concentration]\label{prop:B-conc}
@@ -105,32 +114,35 @@ In this setting:
 $x_i\sim\Px$ an arbitrary law on $\R^p$, $\yr_i=\alpha^*+x_i^\top\bstar+\varepsilon_i$ and $\varepsilon_i\sim\Normal(0,\sigs^2)$
 independent of the design, $\abs{\supp\bstar}=\sz$ and $p\le n^A$. On $\{p_{\mathrm{ret}}\ge2\}$ put $\mu:=P^\perp_{\one}\Xr\bstar$
 and let $\vartheta^*:=\DX\bstar$ be restricted to the retained columns; in (C), (ND) and $m_n(t)$, the true model and its
-size are those of $\vartheta^*$, which coincide with $\Sz$ and $\sz$ when no column is removed. The events (E; $B$), (C;
-$B'$) and (ND; $c_D,m$) of Definition~\ref{def:B-fd} are then events of the design.
+size are those of $\vartheta^*$, which coincide with $\Sz$ and $\sz$ when no column is removed. The conditions (E; $\mathsf B$), (C;
+$\mathsf B'$) and (ND; $c_D,m$) of Definition~\ref{def:B-fd} are then events of the design.
 
 \begin{proposition}[Contraction bound]\label{prop:B-contract}
-Fix $\kappa_0\in(0,1)$ and constants $B,B'\ge0$, $c_D>0$. There are constants $c_{\rm ct}\in(0,1]$, $C_{\rm ct}$,
-$C'_{\rm ct}$, $M_{\rm ct}$ and $n_{\rm ct}$, depending only on $(\sz,A,\sigs^2,B,B',\kappa_0,c_D)$, such that, for every
+Fix $\kappa_0\in(0,1)$ and constants $\mathsf B,\mathsf B'\ge0$, $c_D>0$. There are constants $c_{\rm ct}\in(0,1]$, $C_{\rm ct}$,
+$C'_{\rm ct}$, $M_{\rm ct}$ and $n_{\rm ct}$, depending only on $(\sz,A,\sigs^2,\mathsf B,\mathsf B',\kappa_0,c_D)$, such that, for every
 $n\ge n_{\rm ct}$, every law of this form at that $n$, and every real $t$ with $M_{\rm ct}\log n\le t\le n^{1-\kappa_0}$,
 \begin{equation}\label{eq:B-contract}
 \begin{split}
   &\P^*\Big[\Pi\big\{d_H(f,f^*)>C_{\rm ct}\sqrt{t/n}\ \text{ or }\ \abs S>\sz+C'_{\rm ct}t/\log n\ \big|\ \Dn\big\}>e^{-c_{\rm ct}t}\Big]\\
-  &\qquad\le3e^{-c_{\rm ct}t}+\P^*\big(\{p_{\mathrm{ret}}\ge2\}^c\cup(\mathrm E;B)^c\cup(\mathrm C;B')^c\cup(\mathrm{ND};c_D,m_n(t))^c\big).
+  &\qquad\le3e^{-c_{\rm ct}t}+\P^*\big(\{p_{\mathrm{ret}}\ge2\}^c\cup(\mathrm E;\mathsf B)^c\cup(\mathrm C;\mathsf B')^c\cup(\mathrm{ND};c_D,m_n(t))^c\big).
 \end{split}
 \end{equation}
-Moreover, for $\sigs^2=1$ and $\kappa_0=\frac12$, the bound holds with $c_{\rm ct}=\frac12$, $C'_{\rm ct}=33$ and some
-$C_{\rm ct}$, through the
-following good event. Let $\mathcal E^{\rm if}_t:=\{p_{\mathrm{ret}}\ge2\}\cap(\mathrm E;B)\cap(\mathrm C;B')\cap(\mathrm{ND};c_D,m_n(t))$.
-There are an event $\mathcal E^{\rm tr}_t$ that depends on the design only, with $\P^*\{(\mathcal E^{\rm tr}_t)^c\}\le e^{-t}$; the
-event $\mathcal E^{\rm int}_t:=\{\bar\varepsilon^2\le2t/n\}$, with $\P^*\{(\mathcal E^{\rm int}_t)^c\}\le2e^{-t}$; and an event
-$\mathcal E^{\rm post}_t$ with $\P^*\{\mathcal E^{\rm if}_t\cap(\mathcal E^{\rm post}_t)^c\}\le2e^{-t/2}$; such that on
-$\mathcal E^{\rm if}_t\cap\mathcal E^{\rm tr}_t\cap\mathcal E^{\rm int}_t\cap\mathcal E^{\rm post}_t$, whenever the posterior is
+Moreover, for $\sigs^2=1$ and $\kappa_0=\frac12$, the bound holds with $c_{\rm ct}=\frac12$, $C'_{\rm ct}=33$ and
+$C_{\rm ct}=(C_X^2+C_X/2+1+C_T)^{1/2}$, where $C_T=4[34(A+7)+8]$ and $C_X$ is a constant of the proof, through the following
+good event. There are four events:
+\begin{itemize}
+  \item $\mathcal E^{\rm if}_t:=\{p_{\mathrm{ret}}\ge2\}\cap(\mathrm E;\mathsf B)\cap(\mathrm C;\mathsf B')\cap(\mathrm{ND};c_D,m_n(t))$;
+  \item an event $\mathcal E^{\rm tr}_t$ that depends on the design only, with $\P^*\{(\mathcal E^{\rm tr}_t)^c\}\le e^{-t}$;
+  \item $\mathcal E^{\rm int}_t:=\{\bar\varepsilon^2\le2t/n\}$, with $\P^*\{(\mathcal E^{\rm int}_t)^c\}\le2e^{-t}$, where
+    $\bar\varepsilon=n^{-1}\sum_i\varepsilon_i$;
+  \item an event $\mathcal E^{\rm post}_t$ with $\P^*\{\mathcal E^{\rm if}_t\cap(\mathcal E^{\rm post}_t)^c\}\le2e^{-t/2}$.
+\end{itemize}
+On $\mathcal E^{\rm if}_t\cap\mathcal E^{\rm tr}_t\cap\mathcal E^{\rm int}_t\cap\mathcal E^{\rm post}_t$, whenever the posterior is
 defined, it gives the set in the display, with these $C_{\rm ct}$ and $C'_{\rm ct}$, mass at most $e^{-t/2}$. On the range of $t$,
 $t\ge16$.
 \end{proposition}
 
-The constants do not depend on the law of the data: at each $n\ge n_{\rm ct}$ the bound holds for every law of this form at
-that $n$, so $\Px$, $p$, $\alpha^*$, $\bstar$ and $\sigs$ may change with $n$. The event $\mathcal E^{\rm int}_t$ controls
+The event $\mathcal E^{\rm int}_t$ controls
 the sample mean of the noise, which enters the fitted density through the plug-in intercept
 (Lemma~\ref{lem:B-hell}(b)).
 
@@ -139,34 +151,36 @@ unit noise, $\sz\ge1$ fixed, $2\le p=p_n\le n^A$ for a fixed $A\ge1$ ($p\gg n$ a
 Let $r_n=\rn$ and
 \begin{equation}\label{eq:B-csel}
 \begin{gathered}
-  c_0(\sz,A):=\max\{4C_{\rm fd},\ 32[\sz(A+1)+2]\},\\
-  c_0(s,A):=\max_{1\le s'_0\le s}c_0(s'_0,A),\qquad C_{\rm sel}(s,A):=4\sqrt{c_0(s,A)},
+  c_0(k,A):=\max\{4C_{\rm fd},\ 32[k(A+1)+2]\}\quad(k=1,2,\dots),\\
+  C_{\rm sel}(s,A):=4\sqrt{c_0(s,A)},\qquad c_0(s,A)=\max_{1\le s'_0\le s}c_0(s'_0,A),
 \end{gathered}
 \end{equation}
-where $C_{\rm fd}$ is a numerical constant of the proof of Proposition~\ref{prop:B-fd}.
+where $C_{\rm fd}$ is a numerical constant of the proof of Proposition~\ref{prop:B-fd}. The last equality holds because
+$c_0(k,A)$ is nondecreasing in $k$; in particular $c_0(\sz,A)\le c_0(s,A)$ when $\sz\le s$.
 
-\begin{proposition}[Fixed-design selection]\label{prop:B-fd}
-Fix constants $0<\varphi_0\le1$, $0<g_0<\infty$ and $0\le B<\infty$, and suppose that $(X_n,\vartheta^*_n)$ satisfies (E;
-$B$), (F$_\lambda$; $\varphi_0$) and (F$_w$; $g_0$) at every $n\ge n_{\rm s}$. The probability is over $e$ only.
+\begin{proposition}[Fixed-design selection: the two conclusions used below]\label{prop:B-fd}
+Fix constants $0<\varphi_0\le1$, $0<g_0<\infty$ and $0\le\mathsf B<\infty$, and suppose that $(X_n,\vartheta^*_n)$ satisfies (E;
+$\mathsf B$), (F$_\lambda$; $\varphi_0$) and (F$_w$; $g_0$) at every $n\ge n_{\rm s}$. The probability is over $e$ only.
 \begin{enumerate}[label=(\alph*)]
-  \item For every fixed $c>c_0(\sz,A)$: $\Pi_{X,\vartheta^*,e}\{S\not\supseteq J^{\rm samp}_n(c)\}=\OP(r_n)$.
-  \item If also (BM; $c$) holds at every $n\ge n_{\rm s}$ for a fixed $c>c_0(\sz,A)$: $1-\Pi_{X,\vartheta^*,e}(\Sz)=\OP(r_n)$.
+  \item For every fixed $c_{\rm bm}>c_0(\sz,A)$: $\Pi_{X,\vartheta^*,e}\{S\not\supseteq J^{\rm samp}_n(c_{\rm bm})\}=\OP(r_n)$.
+  \item If also (BM; $c_{\rm bm}$) holds at every $n\ge n_{\rm s}$ for a fixed $c_{\rm bm}>c_0(\sz,A)$: $1-\Pi_{X,\vartheta^*,e}(\Sz)=\OP(r_n)$.
 \end{enumerate}
-The thresholds of the $\OP$ statements depend on $(\sz,A,\varphi_0,B,g_0)$ and $c$, and include $n\ge c/(c-c_0)$.
+The thresholds of the $\OP$ statements depend on $(\sz,A,\varphi_0,\mathsf B,g_0)$ and $c_{\rm bm}$, and include
+$n\ge c_{\rm bm}/\{c_{\rm bm}-c_0(\sz,A)\}$.
 \end{proposition}
 
 \begin{proposition}[Fixed-design expectation bound]\label{prop:B-fd-exp}
-Let $c>c_0(\sz,A)$ and fix $(B,\varphi_0,g_0)$ as above. There are $n_{\rm E}$ and $C_{\rm E}$, depending only on
-$(\sz,A,B,\varphi_0,c,g_0)$, such that for every $n\ge n_{\rm E}$ and every fixed design that satisfies, at that $n$,
-$\sz\le K$, $2\le p\le n^A$, (E; $B$), (F$_\lambda$; $\varphi_0$), (F$_w$; $g_0$) and (BM; $c$), with unit Gaussian
+Let $c_{\rm bm}>c_0(\sz,A)$ and fix $(\mathsf B,\varphi_0,g_0)$ as above. There are $n_{\rm E}$ and $C_{\rm E}$, depending only on
+$(\sz,A,\mathsf B,\varphi_0,c_{\rm bm},g_0)$, such that for every $n\ge n_{\rm E}$ and every fixed design that satisfies, at that $n$,
+$\sz\le K$, $2\le p\le n^A$, (E; $\mathsf B$), (F$_\lambda$; $\varphi_0$), (F$_w$; $g_0$) and (BM; $c_{\rm bm}$), with unit Gaussian
 noise,
 \[
   \int\{1-\Pi_{X,\vartheta^*,e}(\Sz)\}\,d\P_e(e)\le C_{\rm E}\,r_n .
 \]
 \end{proposition}
 
-Proposition~\ref{prop:B-fd-exp} is stated in its source with the floor $\lmin\{G_{\Sz}/(n-1)\}\ge\varphi_0^2$ as a
-separate hypothesis; it is the case $J=\emptyset$ of (F$_\lambda$; $\varphi_0$).
+The condition (F$_\lambda$; $\varphi_0$) includes the case $J=\emptyset$, that is, the floor
+$\lmin\{G_{\Sz}/(n-1)\}\ge\varphi_0^2$ on the true model itself.
 
 \begin{proposition}[Rate lower bound]\label{prop:B-lb}
 For every data set in the proof domain, if $1\le\sz<p$ and $\sz+1\le K$, then $1-\Pin{\Sz}\ge1/(1+\sqrt{n+1})$.

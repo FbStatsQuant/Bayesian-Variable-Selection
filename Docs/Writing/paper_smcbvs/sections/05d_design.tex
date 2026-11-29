@@ -50,7 +50,7 @@ On $\mathcal E_{\rm des}(q)$:
 Proposition~\ref{prop:B-conc}(c) gives $\P\{\mathcal E_2(q)^c\}\le e^{-c_2n/L^4}$. Take a union bound. Since $c_2<c_1$ and
 $p\ge1$, $4p\,e^{-c_1n/L^4}+e^{-c_2n/L^4}\le5p\,e^{-c_2n/L^4}$. The second sentence is
 Proposition~\ref{prop:B-conc}(d); its proof uses $q_n(M)\le C_qM\log n+1\le C_q\sqrt n+1$, because $M\log n\le\sqrt n$,
-and $\log(ep/q_n)\le1+A\log n$.
+and $\log\{ep/q_n(M)\}\le1+A\log n$.
 \par(i) On $\mathcal E_1$, $d_j^2\ge\Var(x_j)/2>0$ for every $j$, and $\vartheta^*_j=d_j\beta^*_j$.
 \par(ii) This is the definition of $\mathcal E_2(q)$. Every $w\in\R^p$ with at most $q$ nonzero entries has
 $\abs{\supp w}\le q'$, so ``at most $q$'' and ``at most $q'$'' are the same condition.
@@ -83,7 +83,7 @@ formed from $(n,p,\sz)$, and let
 the first defined by the population, the second by the design. Write $\mathcal E_{\rm des}:=\mathcal E_{\rm des}(q_n)$.
 
 \begin{lemma}[Two floors]\label{lem:B-floor}
-Assume Assumption~\ref{a:th-gl} with unit noise, Assumption~\ref{a:th-sparse} with $1\le\sz\le s$,
+Suppose that Assumption~\ref{a:th-gl} holds with unit noise, Assumption~\ref{a:th-sparse} with $1\le\sz\le s$,
 Assumptions~\ref{a:th-dim} and~\ref{a:th-bs}, and Assumption~\ref{a:th-id}(a). Fix $n$ with
 \begin{itemize}
   \item[(H$_n$)] $n\ge\max\{3,\ 2s,\ n_B(s,A,L)\}$, and Assumptions~\ref{a:th-subg} and~\ref{a:th-nec} hold at this $n$ on
@@ -93,11 +93,7 @@ By Lemma~\ref{lem:B-window}(a), (H$_n$) holds for every $n\ge\max\{3,2s,n_B,n_{C
 \begin{itemize}
   \item[(o)] $\P(\mathcal E_{\rm des}^c)\le4p\,e^{-c_1n/L^4}+e^{-c_2n/L^4}\le5n^Ae^{-c_2n/L^4}$.
 \end{itemize}
-Items (i)--(vii) below hold on $\mathcal E_{\rm des}$ already for $n\ge\max\{3,2s\}$, under the unit-noise setting,
-Assumption~\ref{a:th-sparse} with $1\le\sz\le s$, Assumptions~\ref{a:th-dim}, \ref{a:th-bs} and~\ref{a:th-id}(a),
-positive finite variances, and Assumption~\ref{a:th-nec} on every set of at most $q_n$ predictors at this $n$.
-Assumption~\ref{a:th-subg} and $n_B$ enter only the probability bound~(o). In general response units, (v) reads
-$(d_j\beta^*_j)^2\ge\sigs^2b_j^2/2$ for every $j$. On $\mathcal E_{\rm des}$:
+On $\mathcal E_{\rm des}$:
 \begin{enumerate}[label=(\roman*)]
   \item $p_{\mathrm{ret}}=p\ge2$; $\supp\vartheta^*=\Sz$, $\abs{\supp\vartheta^*}=\sz$, and $\sz\le K$.
   \item (E; $M_E$): $\norm\mu^2\le nM_E$.
@@ -118,8 +114,8 @@ $n$, all $p\in[2,n^A]$ and all $\sz\in\{1,\dots,s\}$.
 
 \begin{proof}
 \emph{Step 0 (window and onset).} By Lemma~\ref{lem:B-window}(a) with $M=1$, every set of at most $q_n$ predictors
-is a sparse set at the window $c=C_q+1$, so (H$_n$) holds for $n\ge\max\{3,n_{C_q+1}\}$, and hence for
-$n\ge\max\{3,2s,n_B,n_{C_q+1}\}$. Assumption~\ref{a:th-subg} gives $\Var(x_j)\in(0,\infty)$; on sets of at most $q_n$
+is a sparse set at the window $c=C_q+1$, so the window clause of (H$_n$) holds for $n\ge\max\{3,n_{C_q+1}\}$. Thus
+(H$_n$) holds for $n\ge\max\{3,2s,n_B,n_{C_q+1}\}$. Assumption~\ref{a:th-subg} gives $\Var(x_j)\in(0,\infty)$; on sets of at most $q_n$
 predictors, including single predictors, it gives the hypotheses of Proposition~\ref{prop:B-conc}(a) and~(c), with
 $\Var(w^\top\zeta)=w^\top\Corr(x)w$. Assumption~\ref{a:th-nec} on these sets is $\lmin\{\Corr(x_T)\}\ge c_\psi/n$ for
 $1\le\abs T\le q_n$.
@@ -146,8 +142,8 @@ $\abs T\le\sz+j_0\le\sz+(2A+1)\sz+2=(2A+2)\sz+2\le(2A+2)s+2$. For $n\ge3$,
 \]
 coefficient by coefficient ($3.16\ge2$, $6.32\ge2$, $12.6\ge2$). Hence $\abs T\le\min\{p,\lceil C_q\log n\rceil\}=q_n$.
 \emph{Floor.} On $\{p_{\mathrm{ret}}=p\}$, $G_T=n\Theta_T\hat\Sigma^\zeta_T\Theta_T$ with
-$\Theta_T=\operatorname{diag}\{\sd(x_j)/d_j\}_{j\in T}$ (Section~\ref{sec:B-cited}). For $w\in\R^T$ put $\tilde w=\Theta_Tw$,
-padded by zeros; it has at most $\abs T\le q_n$ nonzero entries. On $\mathcal E_2(q_n)$, and by
+$\Theta_T=\operatorname{diag}\{\sd(x_j)/d_j\}_{j\in T}$ (Section~\ref{sec:B-cited}). For $w\in\R^T$ put $\tilde w:=\Theta_Tw\in\R^T$;
+padded by zeros to a vector of $\R^p$, it has at most $\abs T\le q_n$ nonzero entries. On $\mathcal E_2(q_n)$, and by
 Assumption~\ref{a:th-id}(a) on $T=\Sz\cup J$ with $\abs J\le j_0$,
 \[
   w^\top G_Tw=n\,\tilde w^\top\hat\Sigma^\zeta_T\tilde w\ \ge\ \tfrac n2\,\tilde w^\top\Corr(x_T)\tilde w\ \ge\
@@ -194,20 +190,28 @@ subsets of $\set p$. $J_n$ depends only on $(\bstar,\sd(x_j),\varphi,C_\beta,n,p
 response enters.
 \end{proof}
 
+\begin{remark}[Scope of Lemma~\ref{lem:B-floor}]\label{rem:B-floor-scope}
+Items (i)--(vii) hold on $\mathcal E_{\rm des}$ already for $n\ge\max\{3,2s\}$, under the unit-noise setting,
+Assumption~\ref{a:th-sparse} with $1\le\sz\le s$, Assumptions~\ref{a:th-dim}, \ref{a:th-bs} and~\ref{a:th-id}(a),
+positive finite variances, and Assumption~\ref{a:th-nec} on every set of at most $q_n$ predictors at this $n$.
+Assumption~\ref{a:th-subg} and $n_B$ enter only the probability bound~(o). In general response units, (v) reads
+$(d_j\beta^*_j)^2\ge\sigs^2b_j^2/2$ for every $j$.
+\end{remark}
+
 \paragraph{Classes of fixed designs.} Fix an integer $\sz\ge1$, $A\ge1$ and constants
-$\mathbf c=(B,\varphi_0,g_0,c)$ with $B>0$, $0<\varphi_0\le1$, $g_0>0$ and $c>c_0(\sz,A)$. For $n\ge3$ and $2\le p\le n^A$
+$\mathbf c=(\mathsf B,\varphi_0,g_0,c_{\rm bm})$ with $\mathsf B>0$, $0<\varphi_0\le1$, $g_0>0$ and $c_{\rm bm}>c_0(\sz,A)$. For $n\ge3$ and $2\le p\le n^A$
 let $\mathcal X_n(p)$ be the set of fixed designs $(X,\vartheta^*)$ with $X\in\R^{n\times p}$ and
-$\abs{\supp\vartheta^*}=\sz\le K=\min(p,\lfloor n/2\rfloor)$ that satisfy (E; $B$), (F$_\lambda$; $\varphi_0$) and (F$_w$;
-$g_0$); let $\mathcal X^{\rm BM}_n(p)\subseteq\mathcal X_n(p)$ add (BM; $c$). Put
+$\abs{\supp\vartheta^*}=\sz\le K=\min(p,\lfloor n/2\rfloor)$ that satisfy (E; $\mathsf B$), (F$_\lambda$; $\varphi_0$) and (F$_w$;
+$g_0$); let $\mathcal X^{\rm BM}_n(p)\subseteq\mathcal X_n(p)$ add (BM; $c_{\rm bm}$). Put
 $\mathcal X_n=\bigcup_{2\le p\le n^A}\mathcal X_n(p)$ and $\mathcal X^{\rm BM}_n=\bigcup_p\mathcal X^{\rm BM}_n(p)$. For a fixed
 design and $e\in\R^n$, let $\Pi_{X,\vartheta^*,e}$ be the posterior for the data $(X,\ \yr=X\vartheta^*+e)$, as in
 Section~\ref{sec:B-cited}, and put
 \[
-  \delta^{\rm inc}(X,\vartheta^*,e):=\Pi_{X,\vartheta^*,e}\{S\not\supseteq J^{\rm samp}_n(c)\},\qquad
+  \delta^{\rm inc}(X,\vartheta^*,e):=\Pi_{X,\vartheta^*,e}\{S\not\supseteq J^{\rm samp}_n(c_{\rm bm})\},\qquad
   \delta^{\rm ex}(X,\vartheta^*,e):=1-\Pi_{X,\vartheta^*,e}(\Sz).
 \]
 Both are Borel functions of $(X,\vartheta^*,e)$: on $\{P^\perp_{\one}\yr\ne0\}$ they are finite sums and ratios of
-continuous functions, and $J^{\rm samp}_n(c)$ and $\Sz$ are given by finitely many Borel conditions on $\vartheta^*$.
+continuous functions, and $J^{\rm samp}_n(c_{\rm bm})$ and $\Sz$ are given by finitely many Borel conditions on $\vartheta^*$.
 
 \begin{lemma}[Uniform fixed-design bound]\label{lem:B-unif}
 For every $\eta>0$ there are $K_\eta<\infty$ and $N_\eta$, depending only on $(\eta,\sz,A,\mathbf c)$, such that for
@@ -220,13 +224,13 @@ every $n\ge N_\eta$
 
 \begin{proof}
 \emph{Step 1 (the classes are eventually nonempty).} Let $n_{\rm w}=n_{\rm w}(\sz,A,\mathbf c)$ be the least integer
-$n_{\rm w}\ge\max\{3,2\sz,\sz+2,g_0+1\}$ such that $c\log n/(n\varphi_0^2)\le B/\sz$ for every $n\ge n_{\rm w}$; it exists because
+$n_{\rm w}\ge\max\{3,2\sz,\sz+2,g_0+1\}$ such that $c_{\rm bm}\log n/(n\varphi_0^2)\le\mathsf B/\sz$ for every $n\ge n_{\rm w}$; it exists because
 $\log n/n$ decreases on $n\ge3$ and tends to $0$. For $n\ge n_{\rm w}$ take $p=\sz+1$, so $2\le p\le n-1\le n^A$; an orthonormal
 family $u_1,\dots,u_p$ in $\{v\in\R^n:\one^\top v=0\}$, which has dimension $n-1\ge p$; $X_j=\sqrt{n-1}\,u_j$; and
-$\vartheta^*_j=\tau$ for $j\le\sz$, $\vartheta^*_j=0$ otherwise, with $\tau^2=B/\sz$. Then $P^\perp_{\one}X=X$,
+$\vartheta^*_j=\vartheta_\circ$ for $j\le\sz$, $\vartheta^*_j=0$ otherwise, with $\vartheta_\circ^2=\mathsf B/\sz$. Then $P^\perp_{\one}X=X$,
 $\norm{X_j}^2=n-1$ and $G_T=(n-1)I$ for every $T$, so (F$_\lambda$) holds ($1\ge\varphi_0^2$) and (F$_w$) holds
-($n-1\ge g_0$); $\norm{X\vartheta^*}^2=(n-1)\sz\tau^2\le nB$; $\sz\le\min(\sz+1,\lfloor n/2\rfloor)=K$; and
-$\min_{j\in\Sz}\vartheta^{*2}_j=B/\sz\ge c\log n/(n\varphi_0^2)$. So this design $\chi^\circ_n$ lies in
+($n-1\ge g_0$); $\norm{X\vartheta^*}^2=(n-1)\sz\vartheta_\circ^2\le n\mathsf B$; $\sz\le\min(\sz+1,\lfloor n/2\rfloor)=K$; and
+$\min_{j\in\Sz}\vartheta^{*2}_j=\mathsf B/\sz\ge c_{\rm bm}\log n/(n\varphi_0^2)$. So this design $\chi^\circ_n$ lies in
 $\mathcal X^{\rm BM}_n\subseteq\mathcal X_n$.
 \par\emph{Step 2 (the bound, by contradiction).} We prove the first bound; the second is identical, with
 $\mathcal X^{\rm BM}_n$, $\delta^{\rm ex}$ and Proposition~\ref{prop:B-fd}(b). Suppose it fails for some $\eta>0$: for every
@@ -234,14 +238,18 @@ $k\in\N$ and every $N$ there are $n\ge N$ and $\chi\in\mathcal X_n$ with $\P_e\{
 inductively $n_1<n_2<\cdots$ with $n_1\ge n_{\rm w}$ and $\chi_{n_k}\in\mathcal X_{n_k}$ such that
 $\P_e\{\delta^{\rm inc}(\chi_{n_k},e)>k\,r_{n_k}\}>\eta$. Define a sequence $(\chi_n)_{n\ge n_{\rm w}}$ by $\chi_n:=\chi_{n_k}$ if
 $n=n_k$, and $\chi_n:=\chi^\circ_n$ of Step~1 otherwise. Every $\chi_n$ lies in $\mathcal X_n$: at every $n\ge n_{\rm w}$ it has
-dimension $2\le p_n\le n^A$, support size exactly $\sz\le K$, and satisfies (E; $B$), (F$_\lambda$; $\varphi_0$) and (F$_w$;
+dimension $2\le p_n\le n^A$, support size exactly $\sz\le K$, and satisfies (E; $\mathsf B$), (F$_\lambda$; $\varphi_0$) and (F$_w$;
 $g_0$), with common constants. This is a sequence of fixed designs as in Proposition~\ref{prop:B-fd}, with fixed $\sz$
-and unit Gaussian noise, so Proposition~\ref{prop:B-fd}(a) applies along $(\chi_n)$ with this fixed $c>c_0(\sz,A)$: there
-are $K'$ and $N'$ with $\P_e\{\delta^{\rm inc}(\chi_n,e)>K'r_n\}\le\eta$ for all $n\ge N'$. Take $k\ge K'$ with $n_k\ge N'$:
-then $\eta<\P_e\{\delta^{\rm inc}(\chi_{n_k},e)>k\,r_{n_k}\}\le\P_e\{\delta^{\rm inc}(\chi_{n_k},e)>K'r_{n_k}\}\le\eta$, a
-contradiction. Hence some pair $(K,N)$ works. Fix it by a rule that uses only the class: the least positive integer $K$
-for which the tail bound holds at every $n$ from some integer $N\ge n_{\rm w}$ on, then the least such $N$. Do the same for
-the second bound and take the larger $K$ and $N$. The classes are determined by $(n,\sz,A,\mathbf c)$, so $K_\eta$ and
+and unit Gaussian noise, so Proposition~\ref{prop:B-fd}(a) applies along $(\chi_n)$ with this fixed $c_{\rm bm}>c_0(\sz,A)$: there
+are $\mathsf K'$ and $\mathsf N'$ with $\P_e\{\delta^{\rm inc}(\chi_n,e)>\mathsf K'r_n\}\le\eta$ for all $n\ge\mathsf N'$. Take
+$k\ge\mathsf K'$ with $n_k\ge\mathsf N'$: then
+\[
+  \eta<\P_e\{\delta^{\rm inc}(\chi_{n_k},e)>k\,r_{n_k}\}\le\P_e\{\delta^{\rm inc}(\chi_{n_k},e)>\mathsf K'r_{n_k}\}\le\eta,
+\]
+a contradiction. Hence some pair $(\mathsf K,\mathsf N)$ works. Fix it by a rule that uses only the class: the least positive
+integer $\mathsf K$ for which the tail bound holds at every $n$ from some integer $\mathsf N\ge n_{\rm w}$ on, then the least
+such $\mathsf N$. Do the same for the second bound and take the larger $\mathsf K$ and $\mathsf N$; these are $K_\eta$ and
+$N_\eta$. The classes are determined by $(n,\sz,A,\mathbf c)$, so $K_\eta$ and
 $N_\eta$ are functions of $(\eta,\sz,A,\mathbf c)$ only, and not of any particular sequence. They are existence
-constants; no formula is given.
+constants.
 \end{proof}
