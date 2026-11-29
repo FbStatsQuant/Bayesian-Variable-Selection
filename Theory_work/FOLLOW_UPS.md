@@ -72,6 +72,21 @@ Yang, Wainwright & Jordan 2016) avoid that barrier.
 
 ---
 
+## 1b. Second density version: bounded total effect (Song & Liang Thm 1 analogue)
+
+**Decided (owner, 11-28); do it AFTER the Lean minimization.** Mirror Song & Liang: density gets two versions.
+1. The current Thm D, with $s_0\le s$ (their Thm 2 setting, condition (4)).
+2. A new version under a bounded total standardised effect $\sum_j b_j<\infty$, where many small coefficients are
+   allowed (their Thm 1 setting, condition (3)).
+
+Model selection keeps the fixed bound $s_0\le s$, because we inherit their prior's mechanics.
+
+Version 2 is a new theorem, not a copy of SL Thm 1: their proof uses bounded predictors and a hard prior cap
+$\bar r_n$, and we have neither. Helpful ingredients from item 1: a bounded total effect makes the signal energy
+bounded (A6″ holds automatically), and the D′ truncated-numerator lemma controls model size without a cap.
+Theory has not scoped it yet. Until then, the Section 3 Song & Liang table should say that Thm D corresponds to the
+SL Thm 2 setting.
+
 ## 2. A6, the upper bound on standardised effects $b_j\le\bar b$
 
 A larger signal should make things easier, so A6 is likely a proof artefact. Find where the proofs use $\bar b$
