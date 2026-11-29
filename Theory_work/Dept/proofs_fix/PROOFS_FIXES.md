@@ -5,7 +5,7 @@ Lead-P, Theory Dept. Branch `dept/theory-proofsfix`. The inputs are read-only: w
 Drafters (all at high effort): Fable-1 (Fable 5.2), Fable-2 (Fable 5.2) and Astra (Astra 6.2). The Lead integrated
 and cross-checked every proof.
 
-**Status:** council R1 Fable 9.2 / Astra 9.0 / Neon 8.8; R1 fixes T1–T9 integrated (RESPONSE_R1.md); awaiting fix-only R2.
+**Status:** DEFINITIVE — council PASS: R1 Fable 9.2 / Astra 9.0 / Neon 8.8 (fixes T1–T9, RESPONSE_R1.md); R2 (fix-only) Fable 9.5 / Astra 9.8 / Neon 9.6, T1–T9 9/9 RESOLVED, 0 regressions (supersedes the check record below).
 
 ## How to use this package
 
