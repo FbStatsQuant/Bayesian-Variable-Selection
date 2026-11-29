@@ -50,7 +50,7 @@ In the setting of Lemma~\ref{lem:B-score}, let $S\subseteq\set p$.
     $(I-\mathsf M_S)\one=\one$, and $\det(I-\mathsf M_S)=1/\mathsf D_S$.
   \item For $j\notin S$: $1\le\mathsf D_{S\cup\{j\}}/\mathsf D_S\le n+1$. Hence
     $1\le\mathsf D_{S'}/\mathsf D_S\le(n+1)^{\abs{S'\setminus S}}$ for $S\subseteq S'\subseteq\set p$.
-  \item For $T\subseteq\set p$ disjoint from $S$ and $u\in\R^{\abs T}$:
+  \item For nonempty $T\subseteq\set p$ disjoint from $S$ and $u\in\R^{\abs T}$:
     $\norm{(I-P_{X_S})X_Tu}^2\ge\lmin(G_{S\cup T})\norm u^2$.
 \end{enumerate}
 \end{lemma}
@@ -723,8 +723,19 @@ design, and
 \[
   \mathcal E^{\rm post}_t:=\big\{p_{\mathrm{ret}}\ge2,\ \yr\text{ is not constant},\ \Pi(\mathcal U_t\mid\Dn)\le e^{-t/2}\big\}.
 \]
-On $\mathcal E^{\rm if}_t$ the hypotheses of Lemma~\ref{lem:B-aux-core} hold for this design. Applying the lemma
-conditionally on the design and integrating over $\mathcal E^{\rm if}_t$,
+On $\mathcal E^{\rm if}_t$ the hypotheses of Lemma~\ref{lem:B-aux-core} hold for this design. To condition on the
+design we need joint measurability; we check it on each of the finitely many Borel sets of raw designs whose
+non-constant columns are exactly those of a given set $R$ of at least two column indices. On such a set, $X$,
+$\vartheta^*$ and $\mu$ are continuous functions of $\Xr$, while $\supp\vartheta^*=R\cap\supp\bstar$ and $m_n(t)$ do not
+vary; so (E; $\mathsf B$), (C; $\mathsf B'$) and (ND; $c_D,m_n(t)$) are finitely many closed conditions on $\Xr$, each
+$\mathsf D_S$ being continuous in $X$, and $\mathcal E^{\rm if}_t$ is a Borel event of the design. On the same set and off the
+closed set $\{\yr\text{ is constant}\}$, the model probabilities of Lemma~\ref{lem:B-score}(a) are continuous in
+$(\Xr,\varepsilon)$, and by Lemma~\ref{lem:B-score}(h) a draw given $S$ can be written as
+$X_S\vartheta_S=\mathsf M_SP^\perp_{\one}\yr+\sigma\mathsf M_S^{1/2}e'$ and
+$\sigma^2=(b_0s_y^2+s_y^2\SSq_S/2)/\mathsf G$, where $(e',\mathsf G)$ has a fixed law and the coefficients are continuous
+in $(\Xr,\varepsilon)$; hence, by Tonelli's theorem, $\Pi(\mathcal U_t\mid\Dn)$ is a Borel function of $(\Xr,\varepsilon)$
+there, and $\mathcal E^{\rm post}_t$ is an event. Since $\varepsilon$ is independent of $\Xr$, Fubini's theorem and
+Lemma~\ref{lem:B-aux-core}, applied for each fixed design in $\mathcal E^{\rm if}_t$, give
 $\P^*\{\mathcal E^{\rm if}_t\cap(\mathcal E^{\rm post}_t)^c\}\le2e^{-t/2}$.
 
 \emph{The bound on the good event.} Work on

@@ -19,9 +19,11 @@ $\sz\in\{1,\dots,s\}$. It is not necessary and $C_{\rm sel}$ is not sharp: each 
 In the other direction, Lemma~\ref{lem:B-aux-below} shows that a constant below $\sqrt2$ is not sufficient.
 
 \emph{Values.} For $s=5$ and $A=2$: $j_0(5)=26$ and
-$C_{\rm fd}(5,2)=10+3\,(52+5+\log27+1)=193.887\ldots$, so $4C_{\rm fd}(5,2)=775.55$ (to two decimals), which exceeds
-$32\,(5\cdot3+2)=544$. Hence $c_0(5,2)=775.55$ and $C_{\rm sel}(5,2)=4\sqrt{775.55}\approx111.4$. The second term of the
-maximum is the larger one for small $k$ and $A$: $c_0(1,1)=128>4C_{\rm fd}(1,1)\approx99.3$.
+$C_{\rm fd}(5,2)=10+3\,(52+5+\log27+1)=184+3\log27=193.887\ldots$, so $4C_{\rm fd}(5,2)=736+12\log27=775.5500\ldots$,
+which exceeds $32\,(5\cdot3+2)=544$. Hence $c_0(5,2)=736+12\log27\approx775.55$ and
+$C_{\rm sel}(5,2)=4\sqrt{c_0(5,2)}=111.394\ldots$. Theorem~\ref{thm:th-select} assumes the strict inequality
+$C_\beta>C_{\rm sel}(5,2)$, so $C_\beta\ge111.4$ suffices. The second term of the maximum is the larger one for small
+$k$ and $A$: $c_0(1,1)=128>4C_{\rm fd}(1,1)=80+12\log5\approx99.3$.
 
 \emph{When $p$ is a power of $n$.} The third loss is needed only when $p$ is small. If $p\ge n^{a}$ at the $n$
 considered, for a fixed $a\in[0,A]$, then $\log(p\sqrt n)\ge(a+\tfrac12)\log n$, and the display in Step~5 gives
@@ -31,8 +33,10 @@ $c_\beta$ whenever
 \[
   C_\beta>\frac{C_{\rm sel}(s,A)}{\sqrt{2a+1}}=\sqrt{\frac{8\,c_0(s,A)}{a+1/2}} .
 \]
-For $p=n^2$ (so $a=A=2$) and $s=5$ this is $C_\beta>\sqrt{8\cdot775.55/2.5}\approx49.8$. Both numbers are in the units
+For $p=n^2$ (so $a=A=2$) and $s=5$ this is $C_\beta>C_{\rm sel}(5,2)/\sqrt5=\sqrt{8\,c_0(5,2)/2.5}=49.817\ldots$; the
+inequality is strict, so $C_\beta\ge49.82$ suffices (the cutoff is approximately $49.8$). Both cutoffs are in the units
 of Assumption~\ref{a:th-id}(b), as multipliers of $\sqrt{\log(p\sqrt n)/n}$ in a lower bound on $\varphi\,\bbmin$, and
-both come from the same conservative argument: $111.4$ is sufficient for every $2\le p\le n^2$, and $49.8$ only when
-$p=n^2$. Theorem~\ref{thm:th-select} is stated and proved with $C_{\rm sel}(s,A)$; the smaller value is not used.
+both come from the same conservative argument: $C_\beta\ge111.4$ is sufficient for every $2\le p\le n^2$, and
+$C_\beta\ge49.82$ is shown to be sufficient only when $p=n^2$. Theorem~\ref{thm:th-select} is stated and proved with
+$C_{\rm sel}(s,A)$; the smaller value is not used.
 \end{remark}

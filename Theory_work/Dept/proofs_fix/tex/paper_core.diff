@@ -1,6 +1,6 @@
 diff -ruN a/05a_notation.tex b/05a_notation.tex
---- a/Docs/Writing/paper_smcbvs/sections/05a_notation.tex	2026-11-28 19:44:55.558362093 -0600
-+++ b/Docs/Writing/paper_smcbvs/sections/05a_notation.tex	2026-11-28 19:44:55.715363788 -0600
+--- a/Docs/Writing/paper_smcbvs/sections/05a_notation.tex	2026-11-28 20:09:23.542216414 -0600
++++ b/Docs/Writing/paper_smcbvs/sections/05a_notation.tex	2026-11-28 20:09:24.148222959 -0600
 @@ -68,7 +68,7 @@
  $C_q$ & $2\{s(A+2)+4\}/\log2$ & Remark~\ref{rem:th-thresholds} \\
  $q_n(M)$, $q_n$ & window $\min\{p,\lceil C_qM\log n\rceil\}$; $q_n=q_n(1)$, used in Sections~\ref{sec:B-design} and~\ref{sec:B-proof-S} & Lemma~\ref{lem:B-window} \\
@@ -11,9 +11,20 @@ diff -ruN a/05a_notation.tex b/05a_notation.tex
  $K_\varepsilon$, $n'_\varepsilon$ & constants of the statement $\OP(r_n)$ & Remark~\ref{rem:th-thresholds} \\
  $\underline b$ & fixed lower bound on $\bbmin$ & Corollary~\ref{cor:th-fixed} \\
 diff -ruN a/05b_tools.tex b/05b_tools.tex
---- a/Docs/Writing/paper_smcbvs/sections/05b_tools.tex	2026-11-28 19:44:55.560362114 -0600
-+++ b/Docs/Writing/paper_smcbvs/sections/05b_tools.tex	2026-11-28 19:44:55.747364134 -0600
-@@ -94,15 +94,37 @@
+--- a/Docs/Writing/paper_smcbvs/sections/05b_tools.tex	2026-11-28 20:09:23.548216479 -0600
++++ b/Docs/Writing/paper_smcbvs/sections/05b_tools.tex	2026-11-28 20:09:24.151222992 -0600
+@@ -2,9 +2,7 @@
+ 
+ \subsection{Deterministic tools}\label{sec:B-tools}
+ 
+-The results of this section hold for every data set; no probability enters. Items marked ``used as stated'' are
+-standard facts whose proofs are not reproduced; Section~\ref{sec:B-cited} lists them with the other results that the
+-proofs use without proof.
++The results of this section hold for every data set; no probability enters.
+ 
+ \begin{lemma}[Posterior summaries]\label{lem:B-post}
+ Let $p\ge1$, let $\Pi$ be any probability on the subsets of $\set p$ (for example, a probability on
+@@ -94,15 +92,37 @@
  \par(b) Writing $G_S=Q\operatorname{diag}(\lambda_l)Q^\top$ with $Q$ orthogonal and $\lambda_l\ge0$
  gives $\mathsf D_S=\prod_l\upsilon_n(\lambda_l)$. The function $\upsilon_n$ is increasing from $\upsilon_n(0)=1$ to
  $\sup\upsilon_n=n+1$, so $1\le\mathsf D_S\le(n+1)^{\abs S}$.
@@ -55,7 +66,7 @@ diff -ruN a/05b_tools.tex b/05b_tools.tex
  \end{proof}
  
  \paragraph{Setting of the next lemma.} Fix $n\ge3$ and a raw design $\Xr\in\R^{n\times p}$ with $p_{\mathrm{ret}}\ge2$. Let $a_\circ\in\R$ and $\sigma_\circ>0$ be
-@@ -143,13 +165,13 @@
+@@ -143,13 +163,13 @@
  \end{lemma}
  
  \begin{proof}
@@ -76,7 +87,7 @@ diff -ruN a/05b_tools.tex b/05b_tools.tex
  \par(b) The $d_j$ and the set of retained columns depend on $\Xr$ only, so
  $\beta(\sigma_\circ\vartheta)=\sigma_\circ\beta(\vartheta)$. Also $\bar y^{\mathrm r}=a_\circ+\sigma_\circ\bar{\tilde y}^{\mathrm r}$, so
  $\hat\alpha(\sigma_\circ\vartheta;\yr)=a_\circ+\sigma_\circ\{\bar{\tilde y}^{\mathrm r}-\bar x^{\mathrm r\top}\beta(\vartheta)\}
-@@ -186,8 +208,9 @@
+@@ -186,8 +206,9 @@
  
  Only deterministic $(a_\circ,\sigma_\circ)$ are allowed. The standardisation by $s_y$ inside the method is part of
  the definition of the posterior, not a reduction step, and Lemma~\ref{lem:B-scale} is never applied with
@@ -88,7 +99,7 @@ diff -ruN a/05b_tools.tex b/05b_tools.tex
  
  \begin{lemma}[Hellinger bound]\label{lem:B-hell}
  \leavevmode
-@@ -209,21 +232,60 @@
+@@ -209,21 +230,60 @@
      have been removed.
  \end{enumerate}
  \end{lemma}
@@ -159,8 +170,8 @@ diff -ruN a/05b_tools.tex b/05b_tools.tex
  
  Part~(b) is used only with $f^\dagger=f^*$, in the proof of Theorem~\ref{thm:th-dist}; Section~\ref{sec:B-proof-M} uses
 diff -ruN a/05c_cited.tex b/05c_cited.tex
---- a/Docs/Writing/paper_smcbvs/sections/05c_cited.tex	2026-11-28 19:44:55.572362244 -0600
-+++ b/Docs/Writing/paper_smcbvs/sections/05c_cited.tex	2026-11-28 19:44:55.764364317 -0600
+--- a/Docs/Writing/paper_smcbvs/sections/05c_cited.tex	2026-11-28 20:09:23.555216555 -0600
++++ b/Docs/Writing/paper_smcbvs/sections/05c_cited.tex	2026-11-28 20:09:24.155223035 -0600
 @@ -1,12 +1,9 @@
 -% sections/05c_cited.tex -- Appendix B.3: definitions and results used without proof.
 +% sections/05c_cited.tex -- Appendix B.3: definitions and results used by the assemblies (proved in 05h_cited_proofs).
@@ -237,8 +248,8 @@ diff -ruN a/05c_cited.tex b/05c_cited.tex
  
  \begin{proposition}[Fixed-design expectation bound]\label{prop:B-fd-exp}
 diff -ruN a/05d_design.tex b/05d_design.tex
---- a/Docs/Writing/paper_smcbvs/sections/05d_design.tex	2026-11-28 19:44:55.575362276 -0600
-+++ b/Docs/Writing/paper_smcbvs/sections/05d_design.tex	2026-11-28 19:44:55.771364393 -0600
+--- a/Docs/Writing/paper_smcbvs/sections/05d_design.tex	2026-11-28 20:09:23.558216587 -0600
++++ b/Docs/Writing/paper_smcbvs/sections/05d_design.tex	2026-11-28 20:09:24.162223111 -0600
 @@ -39,7 +39,7 @@
        \item[(DG)] $\mathsf D_{S\cup J}/\mathsf D_S\ge\{c_D(n+1)\}^{\abs J}$ for all disjoint $S,J\subseteq\set p$ with
          $\abs{S\cup J}\le q'$;
@@ -260,7 +271,7 @@ diff -ruN a/05d_design.tex b/05d_design.tex
  \par(iii) Proposition~\ref{prop:B-conc}(e).
  \par(iv) Proposition~\ref{prop:B-conc}(b). For $\mu$ the argument is the triangle inequality
  $\norm{\mu}\le\sum_{j\in\Sz}\abs{\beta^*_j}d_j\sqrt{n-1}$, with $d_j^2\le2\Var(x_j)$ and $\abs\Sz\le s$.
-@@ -189,6 +191,39 @@
+@@ -189,6 +191,43 @@
  subsets of $\set p$. $J_n$ depends only on $(\bstar,\sd(x_j),\varphi,C_\beta,n,p)$. No quantity computed from the
  response enters.
  \end{proof}
@@ -280,9 +291,11 @@ diff -ruN a/05d_design.tex b/05d_design.tex
 +In the other direction, Lemma~\ref{lem:B-aux-below} shows that a constant below $\sqrt2$ is not sufficient.
 +
 +\emph{Values.} For $s=5$ and $A=2$: $j_0(5)=26$ and
-+$C_{\rm fd}(5,2)=10+3\,(52+5+\log27+1)=193.887\ldots$, so $4C_{\rm fd}(5,2)=775.55$ (to two decimals), which exceeds
-+$32\,(5\cdot3+2)=544$. Hence $c_0(5,2)=775.55$ and $C_{\rm sel}(5,2)=4\sqrt{775.55}\approx111.4$. The second term of the
-+maximum is the larger one for small $k$ and $A$: $c_0(1,1)=128>4C_{\rm fd}(1,1)\approx99.3$.
++$C_{\rm fd}(5,2)=10+3\,(52+5+\log27+1)=184+3\log27=193.887\ldots$, so $4C_{\rm fd}(5,2)=736+12\log27=775.5500\ldots$,
++which exceeds $32\,(5\cdot3+2)=544$. Hence $c_0(5,2)=736+12\log27\approx775.55$ and
++$C_{\rm sel}(5,2)=4\sqrt{c_0(5,2)}=111.394\ldots$. Theorem~\ref{thm:th-select} assumes the strict inequality
++$C_\beta>C_{\rm sel}(5,2)$, so $C_\beta\ge111.4$ suffices. The second term of the maximum is the larger one for small
++$k$ and $A$: $c_0(1,1)=128>4C_{\rm fd}(1,1)=80+12\log5\approx99.3$.
 +
 +\emph{When $p$ is a power of $n$.} The third loss is needed only when $p$ is small. If $p\ge n^{a}$ at the $n$
 +considered, for a fixed $a\in[0,A]$, then $\log(p\sqrt n)\ge(a+\tfrac12)\log n$, and the display in Step~5 gives
@@ -292,15 +305,17 @@ diff -ruN a/05d_design.tex b/05d_design.tex
 +\[
 +  C_\beta>\frac{C_{\rm sel}(s,A)}{\sqrt{2a+1}}=\sqrt{\frac{8\,c_0(s,A)}{a+1/2}} .
 +\]
-+For $p=n^2$ (so $a=A=2$) and $s=5$ this is $C_\beta>\sqrt{8\cdot775.55/2.5}\approx49.8$. Both numbers are in the units
++For $p=n^2$ (so $a=A=2$) and $s=5$ this is $C_\beta>C_{\rm sel}(5,2)/\sqrt5=\sqrt{8\,c_0(5,2)/2.5}=49.817\ldots$; the
++inequality is strict, so $C_\beta\ge49.82$ suffices (the cutoff is approximately $49.8$). Both cutoffs are in the units
 +of Assumption~\ref{a:th-id}(b), as multipliers of $\sqrt{\log(p\sqrt n)/n}$ in a lower bound on $\varphi\,\bbmin$, and
-+both come from the same conservative argument: $111.4$ is sufficient for every $2\le p\le n^2$, and $49.8$ only when
-+$p=n^2$. Theorem~\ref{thm:th-select} is stated and proved with $C_{\rm sel}(s,A)$; the smaller value is not used.
++both come from the same conservative argument: $C_\beta\ge111.4$ is sufficient for every $2\le p\le n^2$, and
++$C_\beta\ge49.82$ is shown to be sufficient only when $p=n^2$. Theorem~\ref{thm:th-select} is stated and proved with
++$C_{\rm sel}(s,A)$; the smaller value is not used.
 +\end{remark}
  
  \begin{remark}[Scope of Lemma~\ref{lem:B-floor}]\label{rem:B-floor-scope}
  Items (i)--(vii) hold on $\mathcal E_{\rm des}$ already for $n\ge\max\{3,2s\}$, under the unit-noise setting,
-@@ -223,33 +258,11 @@
+@@ -223,33 +262,7 @@
  \end{lemma}
  
  \begin{proof}
@@ -333,17 +348,13 @@ diff -ruN a/05d_design.tex b/05d_design.tex
 -$N_\eta$. The classes are determined by $(n,\sz,A,\mathbf c)$, so $K_\eta$ and
 -$N_\eta$ are functions of $(\eta,\sz,A,\mathbf c)$ only, and not of any particular sequence. They are existence
 -constants.
-+Let $C_{\rm E}$ and $n_{\rm fd}$ be those of Lemma~\ref{lem:B-aux-fd} for $(\sz,A,\mathsf B,\varphi_0,g_0,c_{\rm bm})$,
-+and put $K_\eta:=C_{\rm E}/\eta$ and $N_\eta:=n_{\rm fd}$. Both depend only on $(\eta,\sz,A,\mathbf c)$. Let $n\ge N_\eta$.
-+Every member of $\mathcal X_n$ satisfies the hypotheses of Lemma~\ref{lem:B-aux-fd}(i) at this $n$, and every member of
-+$\mathcal X^{\rm BM}_n$ those of Lemma~\ref{lem:B-aux-fd}(ii). Since $\delta^{\rm inc}$ and $\delta^{\rm ex}$ are Borel and
-+nonnegative, Markov's inequality gives
-+$\P_e\{\delta^{\rm inc}>K_\eta r_n\}\le C_{\rm E}r_n/(K_\eta r_n)=\eta$ for every member of $\mathcal X_n$, and the same
-+bound for $\delta^{\rm ex}$ on $\mathcal X^{\rm BM}_n$. Take the supremum over each class.
++Apply Proposition~\ref{prop:B-fd}(a),(b) at level $\eta$ with its common $K_\eta,N_\eta$, which depend only on $(\eta,\sz,A,\mathbf c)$.
++For $n\ge N_\eta$, each member of $\mathcal X_n$ satisfies the hypotheses of~(a), and each member of $\mathcal X_n^{\rm BM}$ those of~(b).
++Taking the supremum of the respective tail probabilities over each class proves the bounds.
  \end{proof}
 diff -ruN a/05e_proof_D.tex b/05e_proof_D.tex
---- a/Docs/Writing/paper_smcbvs/sections/05e_proof_D.tex	2026-11-28 19:44:55.578362309 -0600
-+++ b/Docs/Writing/paper_smcbvs/sections/05e_proof_D.tex	2026-11-28 19:44:55.776364447 -0600
+--- a/Docs/Writing/paper_smcbvs/sections/05e_proof_D.tex	2026-11-28 20:09:23.562216630 -0600
++++ b/Docs/Writing/paper_smcbvs/sections/05e_proof_D.tex	2026-11-28 20:09:24.167223165 -0600
 @@ -10,9 +10,11 @@
  
  \paragraph{Reading of Proposition~\ref{prop:B-contract}.} Four conventions are used.
@@ -359,10 +370,23 @@ diff -ruN a/05e_proof_D.tex b/05e_proof_D.tex
    \item[(R-b)] \emph{Sparsity.} At each $n$, \eqref{eq:B-contract} is applied with $\sz=\abs{\supp\bstar}\in\{0,\dots,s\}$,
      and the worst constant over these $s+1$ values is taken.
    \item[(R-c)] \emph{Monotonicity.} \eqref{eq:B-contract} stays true if $c_{\rm ct}$ is decreased, $C_{\rm ct}$ and
+diff -ruN a/05f_proof_S.tex b/05f_proof_S.tex
+--- a/Docs/Writing/paper_smcbvs/sections/05f_proof_S.tex	2026-11-28 20:09:23.573216749 -0600
++++ b/Docs/Writing/paper_smcbvs/sections/05f_proof_S.tex	2026-11-28 20:09:24.169223186 -0600
+@@ -102,7 +102,8 @@
+ $n\ge c_{\rm bm}/\{c_{\rm bm}-c_0(\sz,A)\}$ of Proposition~\ref{prop:B-fd} at $c_{\rm bm}=c_\beta$. Since $c_{\rm bm}/(c_{\rm bm}-c_0)$
+ is increasing in $c_0<c_{\rm bm}$ and $c_0(s,A)\ge c_0(\sz,A)$, it covers $c_\beta/\{c_\beta-c_0(\sz,A)\}$ for every $\sz\le s$; it
+ depends on $(s,A,C_\beta)$ only. The bound of Step~3 holds for $n\ge N^\circ_{\varepsilon/2}$, and a larger threshold keeps
+-it. $K_\varepsilon$ and $N^\circ_{\varepsilon/2}$ are existence constants.
++it. As defined in Step~3, $K^\circ_{\varepsilon/2}=K_\varepsilon$ and $N^\circ_{\varepsilon/2}$ are the maxima over $1\le s'_0\le s$ of the
++multipliers and onsets of Lemma~\ref{lem:B-unif} at level $\varepsilon/2$.
+ \par(a) Let $n\ge\max\{n_{C_q+1},n'_\varepsilon\}$. By Steps~2 and~3, the failure event
+ $\mathcal P_n^c\cup\big[\mathcal P_n\cap\{1-\Pi(S\supseteq J_n\mid\Dn)>K_\varepsilon r_n\}\big]$ is contained, up to a null event,
+ in $\mathcal E_{\rm des}^c$ together with the fixed-design upper-tail event $\{\delta^{\rm inc}>K_\varepsilon r_n\}$
 diff -ruN a/05g_proof_M.tex b/05g_proof_M.tex
---- a/Docs/Writing/paper_smcbvs/sections/05g_proof_M.tex	2026-11-28 19:44:55.588362417 -0600
-+++ b/Docs/Writing/paper_smcbvs/sections/05g_proof_M.tex	2026-11-28 19:44:55.790364598 -0600
-@@ -545,3 +545,82 @@
+--- a/Docs/Writing/paper_smcbvs/sections/05g_proof_M.tex	2026-11-28 20:09:23.583216857 -0600
++++ b/Docs/Writing/paper_smcbvs/sections/05g_proof_M.tex	2026-11-28 20:09:24.187223381 -0600
+@@ -545,3 +545,85 @@
  $n\ge n_\beta$ of the candidate problem). Thresholds: Remark~\ref{rem:th-thresholds} with the candidate-problem $n_{C_q+1}$ and
  $n_\beta$.
  \end{proof}
@@ -403,7 +427,10 @@ diff -ruN a/05g_proof_M.tex b/05g_proof_M.tex
 +$w(1)=\tfrac16$. Since $G_{\{1\}}=n-1$, Lemma~\ref{lem:B-score}(b) gives
 +$\mathsf D_{\{1\}}=\upsilon_n(n-1)=n$. Also $\SSq_\emptyset=n-1$, and, by Lemma~\ref{lem:B-score}(f),
 +$\SSq_{\{1\}}\ge\norm{(I-P_{X_1})y}^2=(n-1)(1-\hat r^2)$, where $\hat r:=X_1^\top y/(n-1)$ is the sample correlation of
-+$\Xr_1$ and $\yr$. For $c\ge0$ and $a\ge a'>0$, $(c+a)/(c+a')\le a/a'$. So Lemma~\ref{lem:B-score}(a) gives
++$\Xr_1$ and $\yr$. Almost surely $\hat r^2<1$: equality holds only if $P^\perp_{\one}\yr$ is a multiple of $X_1$, and,
++given the design, $P^\perp_{\one}\yr$ has a normal law on $\one^\perp$ with covariance $P^\perp_{\one}$, where
++$\dim\one^\perp=n-1\ge3$. For $c\ge0$ and $a\ge a'>0$, $(c+a)/(c+a')\le a/a'$. So, when $\hat r^2<1$,
++Lemma~\ref{lem:B-score}(a) gives
 +\begin{equation*}
 +  \Pin{\Sz}\le\frac{\Pin{\{1\}}}{\Pin{\emptyset}}
 +  =\frac{w(1)}{w(0)}\,\mathsf D_{\{1\}}^{-1/2}\Big(\frac{2b_0+\SSq_\emptyset}{2b_0+\SSq_{\{1\}}}\Big)^{a_0+n/2}
@@ -447,8 +474,8 @@ diff -ruN a/05g_proof_M.tex b/05g_proof_M.tex
 +\end{proof}
 diff -ruN a/05h_cited_proofs.tex b/05h_cited_proofs.tex
 --- a/Docs/Writing/paper_smcbvs/sections/05h_cited_proofs.tex	1969-12-31 18:00:00.000000000 -0600
-+++ b/Docs/Writing/paper_smcbvs/sections/05h_cited_proofs.tex	2026-11-28 19:44:55.792364620 -0600
-@@ -0,0 +1,1065 @@
++++ b/Docs/Writing/paper_smcbvs/sections/05h_cited_proofs.tex	2026-11-28 20:09:24.202223543 -0600
+@@ -0,0 +1,1076 @@
 +% sections/05h_cited_proofs.tex -- Appendix B: proofs of the results of Section B.3 (sec:B-cited).
 +% NEW FILE (proofs-appendix fix package, flag F1).  Input it from 05_proofs.tex after 05g_proof_M.
 +% SOURCE: drafts/astra/F1_cutoff.tex (B.7); drafts/fable1/F1_propB9_conc.tex (B.9); drafts/fable1/F1_propB10_contract.tex (B.10);
@@ -501,7 +528,7 @@ diff -ruN a/05h_cited_proofs.tex b/05h_cited_proofs.tex
 +    $(I-\mathsf M_S)\one=\one$, and $\det(I-\mathsf M_S)=1/\mathsf D_S$.
 +  \item For $j\notin S$: $1\le\mathsf D_{S\cup\{j\}}/\mathsf D_S\le n+1$. Hence
 +    $1\le\mathsf D_{S'}/\mathsf D_S\le(n+1)^{\abs{S'\setminus S}}$ for $S\subseteq S'\subseteq\set p$.
-+  \item For $T\subseteq\set p$ disjoint from $S$ and $u\in\R^{\abs T}$:
++  \item For nonempty $T\subseteq\set p$ disjoint from $S$ and $u\in\R^{\abs T}$:
 +    $\norm{(I-P_{X_S})X_Tu}^2\ge\lmin(G_{S\cup T})\norm u^2$.
 +\end{enumerate}
 +\end{lemma}
@@ -1174,8 +1201,19 @@ diff -ruN a/05h_cited_proofs.tex b/05h_cited_proofs.tex
 +\[
 +  \mathcal E^{\rm post}_t:=\big\{p_{\mathrm{ret}}\ge2,\ \yr\text{ is not constant},\ \Pi(\mathcal U_t\mid\Dn)\le e^{-t/2}\big\}.
 +\]
-+On $\mathcal E^{\rm if}_t$ the hypotheses of Lemma~\ref{lem:B-aux-core} hold for this design. Applying the lemma
-+conditionally on the design and integrating over $\mathcal E^{\rm if}_t$,
++On $\mathcal E^{\rm if}_t$ the hypotheses of Lemma~\ref{lem:B-aux-core} hold for this design. To condition on the
++design we need joint measurability; we check it on each of the finitely many Borel sets of raw designs whose
++non-constant columns are exactly those of a given set $R$ of at least two column indices. On such a set, $X$,
++$\vartheta^*$ and $\mu$ are continuous functions of $\Xr$, while $\supp\vartheta^*=R\cap\supp\bstar$ and $m_n(t)$ do not
++vary; so (E; $\mathsf B$), (C; $\mathsf B'$) and (ND; $c_D,m_n(t)$) are finitely many closed conditions on $\Xr$, each
++$\mathsf D_S$ being continuous in $X$, and $\mathcal E^{\rm if}_t$ is a Borel event of the design. On the same set and off the
++closed set $\{\yr\text{ is constant}\}$, the model probabilities of Lemma~\ref{lem:B-score}(a) are continuous in
++$(\Xr,\varepsilon)$, and by Lemma~\ref{lem:B-score}(h) a draw given $S$ can be written as
++$X_S\vartheta_S=\mathsf M_SP^\perp_{\one}\yr+\sigma\mathsf M_S^{1/2}e'$ and
++$\sigma^2=(b_0s_y^2+s_y^2\SSq_S/2)/\mathsf G$, where $(e',\mathsf G)$ has a fixed law and the coefficients are continuous
++in $(\Xr,\varepsilon)$; hence, by Tonelli's theorem, $\Pi(\mathcal U_t\mid\Dn)$ is a Borel function of $(\Xr,\varepsilon)$
++there, and $\mathcal E^{\rm post}_t$ is an event. Since $\varepsilon$ is independent of $\Xr$, Fubini's theorem and
++Lemma~\ref{lem:B-aux-core}, applied for each fixed design in $\mathcal E^{\rm if}_t$, give
 +$\P^*\{\mathcal E^{\rm if}_t\cap(\mathcal E^{\rm post}_t)^c\}\le2e^{-t/2}$.
 +
 +\emph{The bound on the good event.} Work on
@@ -1515,8 +1553,8 @@ diff -ruN a/05h_cited_proofs.tex b/05h_cited_proofs.tex
 +so $\Pin{\Sz}\le\sqrt{n+1}/(1+\sqrt{n+1})$, which is the claim.
 +\end{proof}
 diff -ruN a/05_proofs.tex b/05_proofs.tex
---- a/Docs/Writing/paper_smcbvs/sections/05_proofs.tex	2026-11-28 19:44:55.556362071 -0600
-+++ b/Docs/Writing/paper_smcbvs/sections/05_proofs.tex	2026-11-28 19:44:55.683363443 -0600
+--- a/Docs/Writing/paper_smcbvs/sections/05_proofs.tex	2026-11-28 20:09:23.537216360 -0600
++++ b/Docs/Writing/paper_smcbvs/sections/05_proofs.tex	2026-11-28 20:09:24.144222916 -0600
 @@ -1,8 +1,9 @@
  % sections/05_proofs.tex -- Appendix B: proofs of the results of Section 3.
  % Owner: Writing Department (proofs appendix task).  Included by main.tex after Appendix A.

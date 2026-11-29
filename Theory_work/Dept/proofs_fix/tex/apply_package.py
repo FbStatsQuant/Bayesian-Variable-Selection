@@ -5,12 +5,30 @@ Usage: python3 apply_package.py SECTIONS_DIR [--with-lock] [--with-f5]
   SECTIONS_DIR  a COPY of Docs/Writing/paper_smcbvs/sections at c4255bef (edited in place).
   --with-lock   also apply the two LOCK CHANGE proposals (F16, F17) to 03_theory.tex.
   --with-f5     also apply the F5 recommendation to 01_model.tex.
-Each edit names the target line range at c4255bef and checks that the old text is found exactly once.
+Before writing, verify each selected target against its SHA-256 at c4255bef and require the new
+05h file to be absent. Prepare all edits in memory using those verified inputs. For substring
+edits, also assert that the old text occurs exactly once within the indicated line range.
 Fragment bodies are the fragment files minus their leading '%' header (or up to a line '%%').
 """
-import pathlib, sys
+import hashlib
+import pathlib
+import sys
 HERE = pathlib.Path(__file__).resolve().parent
 FR = HERE / 'fragments'
+
+BASE_SHA256 = {
+    '01_model.tex': 'b73f43efd180e1bc6c37349f1d71a295da8d71246fae31459ba076c179d37c92',
+    '03_theory.tex': 'ac6860dd401b74d973156bd402bfc7217faecc46574cbc35a2992be2492e04ea',
+    '05_proofs.tex': 'ad4e0327cb9ca53c33466e4ac3d028e787ac25323433d32b3d8f303a990f6351',
+    '05a_notation.tex': '781498a7a47112c85a17f8b1576f207baf997658e61bd1611efe61f480231789',
+    '05b_tools.tex': 'c58e356da3bf69a9dab31b292dedb1dad0d44045c95729913c766d03829bfe2d',
+    '05c_cited.tex': '135d91192d903d8088034990739a39e6c97c42a6c70b7bbe3b7ab753a92ca237',
+    '05d_design.tex': 'd2ceed1b3cff08a3f5a63ef49f02af574bd93aa37a7d44df56e418a0e5f9665a',
+    '05e_proof_D.tex': 'd6b1a0c51795773b6202a9acc395ae27fed72a517cc215e95bcde6cc3c71bdd8',
+    '05f_proof_S.tex': '911b288346608f476ffb8e0340cfe8ff67c21f48ab11362c904f9accb1826f54',
+    '05g_proof_M.tex': 'd9b7b5ef0785e6543c6eba42cd48fc829f1138a6b81a4a186d44dfd02539bf40',
+}
+
 
 def body(name):
     lines = (FR / name).read_text().splitlines(True)
@@ -36,6 +54,7 @@ EDITS = [
  ('05_proofs.tex', 26, 26, 'after',
   "\\IfFileExists{sections/05h_cited_proofs.tex}{\\input{sections/05h_cited_proofs}}{}\n", None),
  ('05a_notation.tex', 71, 71, 'replace', '05a_F2_notation_row.tex', None),
+ ('05b_tools.tex', 5, 7, 'replace', '05b_F1_intro.tex', None),
  ('05b_tools.tex', 97, 98, 'replace', '05b_B2c_score.tex', None),
  ('05b_tools.tex', 99, 99, 'replace', '05b_B2d_score.tex', None),
  ('05b_tools.tex', 105, 105, 'replace', '05b_B2f_score.tex', None),
@@ -54,6 +73,8 @@ EDITS = [
  ('05d_design.tex', 191, 191, 'after', '05d_F2_csel_remark.tex', None),
  ('05d_design.tex', 225, 255, 'replace', '05d_F10_unif_proof.tex', None),
  ('05e_proof_D.tex', 13, 15, 'replace', '05e_F14_uniformity.tex', None),
+ ('05f_proof_S.tex', 105, 105, 'replace', '05f_F10_constants.tex',
+  "$K_\\varepsilon$ and $N^\\circ_{\\varepsilon/2}$ are existence constants.\n"),
  ('05g_proof_M.tex', 547, 547, 'after', '05g_F3_below_threshold.tex', None),
 ]
 LOCK = [
@@ -71,8 +92,22 @@ def main():
     byfile = {}
     for e in edits:
         byfile.setdefault(e[0], []).append(e)
+    new_section = sec / '05h_cited_proofs.tex'
+    if new_section.exists() or new_section.is_symlink():
+        sys.exit(f'{new_section}: expected absent at c4255bef')
+    inputs = {}
+    for f in byfile:
+        path = sec / f
+        if not path.is_file() or path.is_symlink():
+            sys.exit(f'{path}: expected a regular file at c4255bef')
+        data = path.read_bytes()
+        if hashlib.sha256(data).hexdigest() != BASE_SHA256[f]:
+            sys.exit(f'{path}: SHA-256 differs from c4255bef')
+        inputs[f] = data.decode('utf-8').splitlines(True)
+
+    outputs = {}
     for f, es in byfile.items():
-        lines = (sec / f).read_text().splitlines(True)
+        lines = inputs[f]
         for (_, a, b, mode, frag, old) in sorted(es, key=lambda e: (-e[2], -e[1])):
             new = body(frag) if frag.endswith('.tex') else frag
             if not new.endswith('\n') and old is None:
@@ -85,10 +120,11 @@ def main():
             else:
                 assert block.count(old) == 1, (f, a, b, old, block)
                 lines[a-1:b] = [block.replace(old, new)]
-        (sec / f).write_text(''.join(lines))
-        print('patched', f, len(es), 'edit(s)')
-    print('copy 05h_cited_proofs.tex into', sec)
-    (sec / '05h_cited_proofs.tex').write_text((HERE / '05h_cited_proofs.tex').read_text())
+        outputs[f] = ''.join(lines)
+    outputs[new_section.name] = (HERE / new_section.name).read_text(encoding='utf-8')
+    for filename, content in outputs.items():
+        (sec / filename).write_text(content, encoding='utf-8')
+        print('applied', filename)
 
 if __name__ == '__main__':
     main()

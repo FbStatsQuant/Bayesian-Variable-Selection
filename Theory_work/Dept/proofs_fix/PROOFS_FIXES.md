@@ -5,24 +5,14 @@ Lead-P, Theory Dept. Branch `dept/theory-proofsfix`. The inputs are read-only: w
 Drafters (all at high effort): Fable-1 (Fable 5.2), Fable-2 (Fable 5.2) and Astra (Astra 6.2). The Lead integrated
 and cross-checked every proof.
 
-**Status:** DRAFT, awaiting council R1 (Fable 5.2 + Astra 6.2 + Neon, fresh seats).
+**Status:** council R1 Fable 9.2 / Astra 9.0 / Neon 8.8; R1 fixes T1–T9 integrated (RESPONSE_R1.md); awaiting fix-only R2.
 
 ## How to use this package
 
-- `tex/05h_cited_proofs.tex` is a **new file**. It is Section B.8, "Proofs of the results of Section B.3", and is
-  input after 05g. It holds:
-  - the auxiliary lemmas `lem:B-aux-*`;
-  - the proofs of Propositions B.7, B.9, B.10, B.11, B.12 and B.13, in that order.
-- `tex/fragments/*.tex` holds one fragment per edit. Each fragment has a header with
-  `% TARGET: <file> l.<a>–<b> at c4255bef; ACTION: …`, `% SOURCE:` and `% NEW BIB:`.
-- `tex/apply_package.py SECTIONS_COPY [--with-lock] [--with-f5]` applies every edit to a copy of `sections/`:
-  - it checks each old text against c4255bef;
-  - it copies `05h` into place;
-  - it applies the LOCK CHANGE items (F16, F17) and the F5 Section-1 edit only with their flags.
-- `tex/refs_additions.bib` holds four new entries to append to `refs.bib`. The DOIs were checked at doi.org on
-  2026-11-28.
-- `tex/paper_core.diff` is the unified diff of `sections/` for all non-LOCK, non-F5 edits plus the new 05h. A
-  transcriber can read it instead of applying the fragments by hand.
+- **Primary route for the core edits.** From the root of a fresh Writing checkout at c4255bef (the directory containing `Docs/`), run `patch -p1 < paper_core.diff`, using the path to the supplied `tex/paper_core.diff` for the redirection. The patch applies the core section edits and creates `sections/05h_cited_proofs.tex` under `Docs/Writing/paper_smcbvs/`.
+- **Checked alternative, including optional edits.** On a fresh copy of the base sections run `python3 tex/apply_package.py SECTIONS_COPY [--with-lock] [--with-f5]` from the package directory. Choose `--with-lock` for approved Section 3 changes F16 and F17 and `--with-f5` for the Section 1 column rename. The script checks the SHA-256 of every selected existing target against c4255bef and requires 05h to be absent before writing. Substring edits additionally check for a single occurrence in their target line range. Choose one application route per copy.
+- **Bibliography for either route.** Append the four entries in `tex/refs_additions.bib` to the paper’s `refs.bib` once, then rebuild the bibliography and paper.
+- **Reading individual edits.** Headers in `tex/fragments/` identify the target, base lines, source and any new bibliography entries. The new B.8 follows 05g and contains the auxiliary lemmas and the proofs of Propositions B.7, B.9, B.10, B.11, B.12 and B.13, in that order.
 - **Compile check.** The Lead built the paper in `.rc_tmp/lead/build/` with all edits, including LOCK and F5, and the
   bib additions. The build ran pdflatex, bibtex and pdflatex ×3. Results:
   - 0 errors, 0 undefined references or citations, 0 overfull boxes;
@@ -45,7 +35,7 @@ and cross-checked every proof.
 | Flag | Outcome | Where |
 |---|---|---|
 | F1 | PROVED (all cited items) | 05h (new); 05b (B.2(c)(d)(f), B.3(a), B.4); 05c intro; 05_proofs |
-| F2 | PROVED (C_fd explicit; 775.55, 111.4, 49.8 derived) | 05c eq:B-csel; new Remark rem:B-csel in 05d; 05a row |
+| F2 | PROVED (C_fd explicit; c₀(5,2) ≈ 775.55; cutoffs 111.394… and, at p = n², 49.817… derived) | 05c eq:B-csel; new Remark rem:B-csel in 05d; 05a row |
 | F3 | PROVED (as stated; Section 3 unchanged) | new Lemma lem:B-aux-below at the end of 05g |
 | F4 | RECOMMEND: keep appendix-only; retitle the paragraph | 05f l.147 (optional) |
 | F5 | RECOMMEND: x_j → X_j in Section 1 (not LOCK) | 01_model l.53, l.141 |
@@ -67,8 +57,7 @@ and cross-checked every proof.
 
 ## F1. Appendix B is not self-contained: PROVED
 
-Every result that Appendix B used without proof is now proved in the appendix. No statement of Appendix B changes
-(the one exception, F10, is listed under F10). Section 3 is untouched.
+Appendix B now supplies proofs for the items flagged in F1. The B.3 heading and introduction describe the results used by the assemblies and point to their proofs in B.8. In the existing statements and definitions, `eq:B-csel` gives the explicit $C_{\rm fd}(k,A)$ used in $c_0(k,A)$ (F2), Proposition B.11 specifies common tail multipliers and onsets for each tolerance (F10), the sum defining $R_m$ starts at $\max\{0,m+1\}$ (F12), and clause (W) requires $M\ge1$ and $0\le t\le M\log n$ (F13). Proposition B.10 identifies $C_X$ with the constant of `lem:B-aux-core` at $\bar s=\sz$. All these edits are in Appendix B. The Section 3 proposals F16 and F17 are separate opt-in changes. The B.2 introduction no longer mentions items "used as stated" (R1 fix T1).
 
 | Item | Outcome | Fragment / location | Drafter | Internal source |
 |---|---|---|---|---|
@@ -130,18 +119,21 @@ LOCKED_STATEMENTS.md:215–225, 355–365.
   is nondecreasing in k. The notation-table row is updated (`05a_F2_notation_row.tex`).
 - **The new Remark rem:B-csel** (`05d_F2_csel_remark.tex`, inserted after the proof of Lemma B.15, 05d l.191) gives:
   - **How C_sel enters.** c_β = C_β²/16, where 16 = 2·4·2 (ϑ² ≥ b²/2 on E₁; φ₀ = φ/2; log(p√n) ≥ ½ log n).
-  - **The values.** At s = 5, A = 2: j₀ = 26, C_fd = 193.887…, c₀ = 4C_fd = 775.55 > 544, and C_sel = 111.4.
-  - **The p ≥ n^a variant.** C_β > C_sel/√(2a+1), which gives 49.8 at p = n².
+  - **The values.** At s = 5, A = 2: j₀ = 26, C_fd = 184 + 3 log 27 = 193.887…, c₀ = 4C_fd = 736 + 12 log 27 ≈ 775.55
+    (> 544), and C_sel = 4√c₀ = 111.394…. The hypothesis C_β > C_sel is strict, so C_β ≥ 111.4 suffices.
+  - **The p ≥ n^a variant.** C_β > C_sel/√(2a+1). At p = n² the cutoff is C_sel/√5 = √(8c₀/2.5) = 49.817…
+    (approximately 49.8), so C_β ≥ 49.82 suffices. C_β = 49.8 is below the cutoff.
 
-  The remark states that 111.4 is sufficient uniformly in 2 ≤ p ≤ n² and 49.8 only at p = n². Theorem 3.3 uses
-  C_sel only.
-- **Lead check.** The Lead recomputed every number:
-  - 10 + 3(58 + log 27) = 193.887;
-  - 4√775.55 = 111.39;
-  - √(8·775.55/2.5) = 49.82;
-  - c₀(1,1) = 128 > 99.3.
+  The remark states that C_β ≥ 111.4 is sufficient uniformly in 2 ≤ p ≤ n² and that C_β ≥ 49.82 is shown sufficient
+  only at p = n². Theorem 3.3 uses C_sel only.
+- **Lead check.** Every number was recomputed with 40-digit decimals:
+  - C_fd(5,2) = 10 + 3(58 + log 27) = 184 + 3 log 27 = 193.88751…;
+  - c₀(5,2) = 4C_fd(5,2) = 736 + 12 log 27 = 775.55004… (irrational; the second term of the maximum is 544);
+  - C_sel(5,2) = 4√c₀(5,2) = 111.39479… < 111.4;
+  - cutoff at p = n²: √(8c₀(5,2)/2.5) = 49.81726… < 49.82 (and > 49.81);
+  - c₀(1,1) = 128 > 4C_fd(1,1) = 80 + 12 log 5 = 99.313….
 
-  Nothing is dropped, and LOCK note (1) is honoured as written.
+  Nothing is dropped, and LOCK note (1) is honoured as written: 111.4 and 49.8 both appear, 49.8 as the rounded cutoff.
 
 ## F3. The abs(C) = 2 counterexample: PROVED
 
@@ -200,9 +192,11 @@ the existing constant c_ψ of Section 3 and B.3). The Lead checked this by grep.
   only on (s₀, A, B, φ₀, g₀, c_bm).
 - **The threshold sentence** (`05c_F10_fd_thresholds.tex`, replacing 05c l.168–169) now says that K_η and N_η are
   common to the class, with N_η ≥ c_bm/(c_bm − c₀).
-- **The proof of Lemma B.17** (`05d_F10_unif_proof.tex`, replacing 05d l.225–255) is now direct: K_η = C_E/η,
-  N_η = n_fd, then Markov and a supremum. The subsequence argument, and the auxiliary n_w and χ°_n used only inside
-  it, are removed.
+- **The proof of Lemma B.17** (`05d_F10_unif_proof.tex`, replacing 05d l.225–255) is now direct: it applies the
+  class-uniform Proposition B.11 at level η and takes a supremum over each class (R1 fix T5, so B.11 still serves
+  Theorem 3.3). The subsequence argument, and the auxiliary n_w and χ°_n used only inside it, are removed.
+- 05f l.105 ("existence constants") now names the constants as the maxima of those of Lemma B.17 (R1 fix T6,
+  `05f_F10_constants.tex`).
 - The statement of Lemma B.17 is unchanged.
 
 ## F11. Coded truth under the scale reduction: CORRECTED
@@ -280,4 +274,5 @@ No other Section-3 statement or assumption changes. The LOCK file was not edited
 
 - Lead review of every fragment: done (see `drafts/*/NOTES.md` for the drafters' own checks).
 - Compile check: clean (see above).
-- Council R1: pending.
+- Council R1: Fable 9.2, Astra 9.0, Neon 8.8 (0 BLOCKING); fixes T1–T9 integrated.
+- Council R2: pending.

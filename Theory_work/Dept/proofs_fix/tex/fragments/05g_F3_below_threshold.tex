@@ -42,7 +42,10 @@ in the proof domain, $K=2$, and Lemma~\ref{lem:B-score} applies with $p=2$.
 $w(1)=\tfrac16$. Since $G_{\{1\}}=n-1$, Lemma~\ref{lem:B-score}(b) gives
 $\mathsf D_{\{1\}}=\upsilon_n(n-1)=n$. Also $\SSq_\emptyset=n-1$, and, by Lemma~\ref{lem:B-score}(f),
 $\SSq_{\{1\}}\ge\norm{(I-P_{X_1})y}^2=(n-1)(1-\hat r^2)$, where $\hat r:=X_1^\top y/(n-1)$ is the sample correlation of
-$\Xr_1$ and $\yr$. For $c\ge0$ and $a\ge a'>0$, $(c+a)/(c+a')\le a/a'$. So Lemma~\ref{lem:B-score}(a) gives
+$\Xr_1$ and $\yr$. Almost surely $\hat r^2<1$: equality holds only if $P^\perp_{\one}\yr$ is a multiple of $X_1$, and,
+given the design, $P^\perp_{\one}\yr$ has a normal law on $\one^\perp$ with covariance $P^\perp_{\one}$, where
+$\dim\one^\perp=n-1\ge3$. For $c\ge0$ and $a\ge a'>0$, $(c+a)/(c+a')\le a/a'$. So, when $\hat r^2<1$,
+Lemma~\ref{lem:B-score}(a) gives
 \begin{equation*}
   \Pin{\Sz}\le\frac{\Pin{\{1\}}}{\Pin{\emptyset}}
   =\frac{w(1)}{w(0)}\,\mathsf D_{\{1\}}^{-1/2}\Big(\frac{2b_0+\SSq_\emptyset}{2b_0+\SSq_{\{1\}}}\Big)^{a_0+n/2}
