@@ -18,7 +18,7 @@ lower bound quoted in Section~\ref{sec:theory}; no proof uses it.
 \paragraph{Fixed designs.} A \emph{fixed design} is a pair $(X,\vartheta^*)$ with $X\in\R^{n\times p}$,
 $P^\perp_{\one}X=X$, $\norm{X_j}^2=n-1$ for every $j$, and $\vartheta^*\in\R^p$. Put $\Sz:=\supp\vartheta^*$,
 $\sz:=\abs\Sz$, $\mu:=X\vartheta^*$ and $G_T:=X_T^\top X_T$. The data are $(X,\yr)$ with
-$\yr=\alpha^*\one+X\vartheta^*+e$, where $e\sim\P_e:=\Normal_n(0,I_n)$ (unit Gaussian noise), and
+$\yr=\alpha^*\one+X\vartheta^*+e$, where $e\sim\P_e:=\Normal_n(0,I_n)$ (unit Gaussian noise), with expectation $\E_e$, and
 $\Pi_{X,\vartheta^*,e}$ denotes the posterior of Section~\ref{sec:model} computed from these data, with the
 convention that it is the point mass at $\emptyset$ when $P^\perp_{\one}\yr=0$, a null event. By
 Lemma~\ref{lem:B-score}(e), $\alpha^*$ does not affect the model marginal.
