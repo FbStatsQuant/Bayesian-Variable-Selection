@@ -835,3 +835,4 @@
 - Input writing/main c4255bef: Docs/Writing/reviews/PROOFS_FLAGS.md (F1–F18), PROOFS_R1.md, paper_smcbvs/ (Sec 3 + App B).
 - Launched fresh **Lead-P** (Opus 5.5 high, worktree, branch dept/theory-proofsfix, dir Theory_work/Dept/proofs_fix/). Staffing: 2× Fable 5.2 + 1× Astra 6.2 (flag split), own council Opus 5.5 / Sol 6.2 / Neon high, bar 8.5, ≤3 rounds, fix-only R2+; Manager rules each round.
 - Scope: F1 nine appendix proofs; F2 derive C_*/111.4/49.8 or drop; F3 prove |𝒞|=2 example or soften; F6, F10–F17 confirm/correct; F4/F5/F7/F8/F18 recommend; LOCK v1.0.1 changes flagged explicitly. No writing/main edits, no Lean. Report to HQ once at the end.
+- Amendment (HQ, owner order): for this task the council is **Fable 5.2 + Astra 6.2 + Neon** (fresh Fable/Astra seats, independent of the lead's drafters); bar 8.5, ≤3 rounds, fix-only R2+, Manager rules. Forwarded to Lead-P. No Sol seat → no SOL62 rows for this task.
