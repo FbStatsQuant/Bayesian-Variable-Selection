@@ -13,17 +13,19 @@ $K=\min\{p,\lfloor n/2\rfloor\}$, IG$(0.01,0.01)$ on the response scale, MPM. No
 |---|---|---|---|---|---|---|
 | **Thm D′** | DIST-1 core re-run row-wise, plus a new truncated-numerator lemma | $s_0\log(p\vee n)=o(n)$ | $\epsilon_n^2\asymp(1+s_0)\log n/n$ | energy $U=O(s_0\log n)$; A4′/A5′ on $O(s_0)$ windows | 80% | 8–10 |
 | Thm D′ (A6 alone) | same, $B=O(1+s_0^2)$ | $s_0=o(\sqrt n)$ (**sharp** in the worst case) | $[(1+s_0)\log n+s_0^2]/n$ | windows $O(s_0+s_0^2/\log n)$ | 75% | +1 |
-| **Thm S′(b)** | R-min: T03R/P3 core with R1–R7 | $s_0=o(\sqrt{n/\log n})$ (**sharp up to logs**, obstruction) | $s_0r_n$ | $C_{\beta,n}\asymp\sqrt{s_0}$; floors on $(2A+3)s_0+2$; A4′/A5′ on $c\,s_0\log n$ | 85% | 8 |
+| **Thm S′(b)** | R-min: T03R/P3 core with R1–R7 | $s_0=o(\sqrt{n/\log n})$ (**sharp up to logs**, obstruction) | $s_0r_n$ | $C_{\beta,n}\asymp\sqrt{s_0}$; floors on $(2A+3)s_0+2$; A4′/A5′ on $c\,s_0\log n$ (+$\bar s_n^2$ under A6 alone), or $O(s_0+s_0^2/\log n)$ with the D′ size bound | 80–85% | 8 |
 | Thm S′(b), fixed $C_\beta$ | R-strat: new Lemma S-strat | $s_0\le n^a$, $a<\frac12$ | $s_0r_n$ | floor on $(\tau+1)s_0$ | 65% | +3–4 |
-| **Cor S1′** | S′(b) + fixed $\underline b$ | $s_0=o(\sqrt{n/\log n})$ | $s_0r_n$ | nothing beyond S′(b) | 85% | +0.5 |
-| **Thm S′(a)** | R-min + self-normalised underfit bound R8 | $s_0\log(p\sqrt n)\log(ep)\le c\,n/L^4$ | $r_n$ (kept) | $C_{\beta,n}\asymp\sqrt{s_0}$ (necessary); energy $U=o(n)$; windows $c\,s_0\log n$ | 70% | +2 |
-| S′(a) to the target | + Astra's lemma to cut the window to $O(s_0)$ | $s_0\log p=o(n)$ | $r_n$ | as above, window $O(s_0)$ | 50% (G) | +2–3 |
+| **Cor S1′** | S′(b) + fixed $\underline b$ | $s_0=o(\sqrt{n/\log n})$ | $s_0r_n$ | nothing beyond S′(b) | 80–85% | +0.5 |
+| **Thm S′(a)**, upgrade (adopted after cross-check) | R-min + R8 + the D′ size bound in place of the Markov window | **$s_0\log p=o(n)$ (the target)** | $r_n$ (kept) | $C_{\beta,n}\asymp\sqrt{s_0}$ (score-level counterexample, D 70%); $U=O(s_0\log n)$; weak floor (unanchored) on $O(s_0)$ sets | 65% (Fable, joint) – 75% (Astra, stronger-floor variant); rests on the line check of D′ step 4 | +2–3 on top of D′ |
+| Thm S′(a), fallback | R-min + self-normalised underfit bound R8, Markov window | $[s_0\log(p\sqrt n)+C_MU]\log(ep)\le c\,n/L^4$ (one log short) | $r_n$ | as above, windows $c\,s_0\log n$ | 70% | +2 |
 | **Cor M1′** | Lemma R-M1 verbatim + D′/S′ at $s:=s_{\mathcal C}$, $p:=\lvert\mathcal C\rvert$ | as D′/S′ | as D′/S′ | none new | 80% | 1 |
 | HPM/MPM beyond $\sqrt{n/\log n}$ | new max-type argument | to $o(\sqrt{n\log p})$ (obstruction beyond) | — | incoherence on the posterior bulk | 40% | 6–10 |
 
 **Not reachable (written obstructions, FEASIBILITY §1):**
-- (O1) $\Pi(S_0\mid D_n)\to1$ needs $s_0=o(\sqrt n)$. This holds deterministically, for every design, signal and data set.
-  So no route gives exact posterior-mass selection at $s_0\log p=o(n)$ with the coded prior.
+- (O1) $\Pi(S_0\mid D_n)\to1$ needs $s_0=o(\sqrt n)$ whenever $p\ge2s_0-1$ (in general the barrier is on
+  $\min\{s_0,p-s_0\}$). This holds deterministically, for every such design, signal and data set, and it refutes the
+  locked rate $r_n$ on classes with $s_0/\sqrt{\log n}\to\infty$. So no route gives exact posterior-mass selection at
+  $s_0\log p=o(n)$ with the coded prior and plentiful nulls.
 - (O2) Under A6 alone, density consistency fails for $s_0\gtrsim\sqrt n$. The cause is the response-scaled IG rate
   $b_0s_y^2$ when the signal energy is of order $s_0^2$. An energy condition removes this.
 - (O3) $P(\mathrm{HPM}=S_0)\to0$ when $s_0/\sqrt{n\log p}\to\infty$, on designs with independent Gaussian nulls.
@@ -38,22 +40,33 @@ $K=\min\{p,\lfloor n/2\rfloor\}$, IG$(0.01,0.01)$ on the response scale, MPM. No
 - **A4′, A5′ (row windows).** A4 and A5 with the same $L$, $c_\psi$, required at row $n$ on all sets of at most $q_n$
   predictors, for the route's explicit $q_n$:
   - D′: $q_n=\min\{p,\ s_0+\lceil32t_n/\log n\rceil\}$ with $t_n=D[(1+s_0)\log n+U_n]$, i.e. $O(s_0)$ when $U_n=O(s_0\log n)$;
-  - S′: $q_n=\min\{p,\ s_0+m^\sharp_n\}$, with $m^\sharp_n-s_0\asymp s_0\log(p\sqrt n)/\log2$.
+  - S′ (Markov route): $q_n=\min\{p,\ s_0+m^\sharp_n(\omega_n)\}$, $\omega_n=\frac12\log n+C_MU_n$, so
+    $m^\sharp_n-s_0\asymp[s_0\log(p\sqrt n)+C_MU_n]/\log2$. In regime (E) under A6 alone this is $c(\bar s_n\log n+\bar s_n^2)$;
+  - S′ (upgrade, ROUTE §4): $q_n=\min\{p,s_0+d\}$ as for D′. The weak floor is then needed **unanchored** on all
+    $d$-subsets (D′ step 4).
 
   This replaces the "for every fixed $c$, eventually" quantifier, which gives no diagonal rate (Astra).
 - **A6″ (signal energy; replaces the A6 envelope $M_E=2s^2\bar b^2$).** $U_n:=\operatorname{Var}(x^\top\beta^*)/\sigma_*^2\le\bar U_n$
-  with $\bar U_n=O(s_0\log n)$ for the natural density rate, and $\bar U_n=o(n)$ for consistency and for S′(a) beyond $\sqrt n$.
+  with $\bar U_n=O(s_0\log n)$ for the natural density rate and for S′(a) (both the Markov and the upgrade routes). In
+  general S′(a) needs $[s_0\log(p\sqrt n)+C_M\bar U_n]\log(ep)\le cn/L^4$ (Markov) or $(s_0+\bar U_n/\log n)\log p=o(n)$ (upgrade).
+  $\bar U_n=o(n)$ suffices for density consistency. For the signal-gain damping alone, $\bar U_n\le N/8.2$ keeps the locked
+  constants (FEASIBILITY §3.4).
   Sufficient: A6 plus $\lambda_{\max}\{\operatorname{Corr}(x_{S_0})\}\le\bar\Lambda$, which gives $U\le\bar\Lambda s_0\bar b^2$.
   It is not needed for S′(b)/S1′ in regime (E), where A6 already gives $U\le s_0^2\bar b^2=o(n/\log n)$.
 - **A7″(a) (strong floor; selection only).** $\lambda_{\min}\{\operatorname{Corr}(x_{S_0\cup J})\}\ge\varphi^2$ for $|J|\le j_0'$,
   $j_0':=\lceil(2A+2)s_0\rceil+1$ (was $\lceil(2A+1)s_0\rceil+1$). The checkable sufficient form is all sets of at most $(2A+3)s_0+2$
   predictors. For R-strat: $|J|\le\tau s_0$, $\tau=\lceil(2A+2)/(1-2a)\rceil+1$.
 - **A7″(b) (beta-min; selection only).** $\varphi b_{\min}\ge C_{\beta,n}\sqrt{\log(p\sqrt n)/n}$ with
-  $C_{\beta,n}\ge(1+\varepsilon)C_{\rm sel}(s_0(n),A)$, where $C_{\rm sel}(k,A)=4\sqrt{c_0(k,A)}$ and $c_0$ is as in eq:B-csel,
-  so $C_{\beta,n}\approx8\sqrt{(6A^2+3A+5)s_0}$ (route R-min). Alternatively, a fixed $C_\beta>C'_{\rm sel}(A,a)$ when
+  $C_{\beta,n}\ge(1+\varepsilon)C_{\rm sel}(\bar s_n,A)$ (use $\bar s_n$ for uniformity over the class; $C_{\rm sel}$ increases in
+  $k$). Here $C_{\rm sel}(k,A)=4\sqrt{c_0(k,A)}$, with $c_0$ as in eq:B-csel but **recomputed at the enlarged window $j_0'$**:
+  $C_*=2k+3[Aj_0'+k+\log(j_0'+1)+1]$, leading coefficient $6A^2+6A+5$. So $C_{\beta,n}\approx8\sqrt{(6A^2+6A+5)\bar s_n}$, about
+  $51.2\sqrt{\bar s_n}$ at $A=2$ (route R-min). Alternatively, a fixed $C_\beta>C'_{\rm sel}(A,a)$ when
   $s_0\le n^a$ (route R-strat).
-- **Regimes.** (E) exact selection: $\bar s_n\sqrt{\log n/n}\to0$. (I) inclusion: $\bar s_n\log(p\sqrt n)\log(ep)\le c_wn/L^4$.
+- **Regimes.** (E) exact selection: $\bar s_n\sqrt{\log n/n}\to0$. (I) inclusion, Markov route:
+  $[\bar s_n\log(p\sqrt n)+C_M\bar U_n]\log(ep)\le c_wn/L^4$; with the upgrade, $\bar s_n\log p=o(n)$ and $\bar U_n=O(\bar s_n\log n)$.
   (D) density: $(1+\bar s_n)\log(p\vee n)+\bar U_n=o(n)$.
+- **Cap and transfer conditions (selection).** The completed models must be admissible: $(2A+3)s_0+2\le K$ (or the
+  clipped form) and $2(s_0+m_n)\le n$. The sample transfer of A7″(a) needs $s_0\log p\le cn$.
 - A1, A3 ($p\le n^A$) and A6 (per coordinate) are unchanged. A8, A9′ and A10 (with $s_{\mathcal C}$ growing as in A2′) are
   unchanged.
 
@@ -64,8 +77,9 @@ $K=\min\{p,\lfloor n/2\rfloor\}$, IG$(0.01,0.01)$ on the response scale, MPM. No
 **Statement target (per row).** Under A1, A2′, A3, A4′/A5′ at $q_n$, A6, A6″ and $s_0\le K$: for $t=D[(1+s_0)\log n+U]$ with
 $D$ a large fixed constant and $t=o(n)$,
 $$P^*\big[\Pi\{d_H(f,f^*)>C\sqrt{t/n}\ \text{or}\ |S|>s_0+C't/\log n\mid D_n\}>e^{-ct}\big]\le e^{-ct}.$$
-With $U=O(s_0\log n)$ this is $\epsilon_n^2\asymp s_0\log n/n$, the natural rate up to $\log n$ vs $\log(p/s_0)$, and posterior
-dimension $O(s_0)$. It holds throughout $s_0\log(p\vee n)=o(n)$. Under A6 alone (no A6″): $B=O(1+s_0^2)$ and
+With $U=O(s_0\log n)$ this is $\epsilon_n^2\asymp(1+s_0)\log n/n$, the natural rate up to $\log n$ vs $\log(p/s_0)$, and posterior
+mass beyond $d=O(1+s_0)$ is at most $e^{-ct}$ ($s_0=0$ included). $s_0+C't/\log n$ is a valid weaker size certificate. The weak floor
+alone suffices on these windows. In general $d=O(1+s_0+U/\log n)$. It holds throughout $s_0\log(p\vee n)=o(n)$. Under A6 alone (no A6″): $B=O(1+s_0^2)$ and
 $\epsilon_n^2\asymp[(1+s_0)\log n+s_0^2]/n$ for $s_0=o(\sqrt n)$. Obstruction O2 shows $\sqrt n$ is the worst-case
 frontier there.
 
@@ -129,7 +143,8 @@ lemma is new and both change-of-measure directions need care). **Effort:** 8–1
    uses B2core's per-row hypothesis at $q'=s_0+m^\sharp$, not $n_B$ (F-R6). The energy $M_E=2s_0^2\bar b^2$ is kept: in
    regime (E), $\rho_n$, $P(B_n^c)$ and $\Theta^\sharp$ stay controlled with $\omega_n=\frac12\log n+C_MM_n$ (F-R5).
 3. **Size tail.** *Reused verbatim:* T02(i♯), E1 and E2 ([T03R] l.49–99; valid for any $s_0\le K$).
-4. **Superset sum (R1, new inequality).** $E\Upsilon_n\le2[(1-q_n)^{-(s_0+1)}-1]\le4(s_0+1)q_n$ (negative-binomial series),
+4. **Superset sum (R1, new inequality).** $E\Upsilon_n\le2[(1-q_n)^{-(s_0+1)}-1]$ (negative-binomial series), which is
+   $\le4(s_0+1)q_n$ when $(s_0+1)q_n\le\frac12$ (regime (E)),
    and $E\Upsilon_n^{>j_1}\le2\binom{s_0+j_1+1}{j_1+1}q_n^{j_1+1}(1-q_n)^{-(s_0+j_1+2)}$. This replaces $K_{s_0,j_1}\approx e^{s_0\log s_0}$.
 5. **Deleted-set count (R2, new inequality).** $\sum_{I\subseteq S_0,|I|=k}w(m-k)/w(m)\le(2p)^k/k!$. This replaces $2^{s_0}$.
 6. **Tail beyond $j_0$ (R3).** Use $j_0'=\lceil(2A+2)s_0\rceil+1$. The bad term becomes
@@ -137,8 +152,11 @@ lemma is new and both change-of-measure directions need care). **Effort:** 8–1
 7. **Beta-min constant (R4).** Keep $C_*=C_{\rm fd}(s_0,A)$ and $c_0(s_0,A)$ explicit, and use $c_n=C_{\beta,n}^2/16\ge(1+\varepsilon)^2c_0$.
    (C10) then holds for $n\ge1+1/\varepsilon$. `lem:signalgain` needs $n/5\ge(s_0(A+1)+2)\log n$.
 8. **Uniformity (R7, new; replaces L-RAND(U), which fails outright).** A per-$n$ fixed-design expectation bound, built
-   on W3-POST2 Prop ER with R1–R5 inserted: $E[\delta_n;\mathcal A_n]\le C_1(s_0+1)q_n+C_2n^{-1/2}e^{C_MM}+C_3(1+M)/n$, with
-   $C_i=C_i(A,\varphi_0,g_0)$. Then Markov and Fubini as in S Step 6. This also gives the per-$n$ form of note (5) and the I-1
+   on W3-POST2 Prop ER with R1–R5 inserted: $E[\delta_n;\mathcal A_n]\le C_1(s_0+1)q_n+C_2n^{-1/2}+C_3(1+M)/n$, with
+   $C_i=C_i(A,\varphi_0,g_0)$ and $m^\sharp$ taken at $\omega_n=\frac12\log n+C_MM_n$. Keep the compensating $e^{-\omega_n}$ of
+   [ER] Lemma C2. The draft's $C_2n^{-1/2}e^{C_MM}$ was an error: it diverges in (E) under A6 alone. Record $\delta''_n$ and
+   $\rho_n$ separately ([P3] l.197–203). For the expectation form, control the bracket failure at the claimed rate (e.g. via
+   X:E2); for the in-probability statement, $o(1)$ suffices. Then Markov and Fubini as in S Step 6. This also gives the per-$n$ form of note (5) and the I-1
    interface Cor M1 needs.
 9. **Assembly.** HPM = MPM = $S_0$ via $\delta_n<\frac12$ (L-POST item 2). For S1′, check A7″(b) from $n^*$.
 
@@ -169,9 +187,11 @@ the full protocol.
 
 ## 4. Thm S′(a) (inclusion of strong predictors; Fable R8 + Lead-G energy rider)
 
-**Statement target.** Under A1, A2′ in regime (I), A3, A4′/A5′ at $q_n=s_0+m^\sharp_n$, A6, **A6″ with $U=o(n)$**
-(needed beyond $\sqrt n$; FEASIBILITY §3.4) and A7″(a): with $J_n=\{j\in S_0:\varphi b_j\ge C_{\beta,n}\sqrt{\log(p\sqrt n)/n}\}$,
-$\Pi(S\supseteq J_n\mid D_n)=1-O_P(r_n)$. **The rate $r_n$ is kept, and there is no $\sqrt n$ barrier.**
+**Statement target.** Under A1, A2′ in regime (I), A3, A4′/A5′ at the route's $q_n$, A6, **A6″ with $U=O(s_0\log n)$**
+(FEASIBILITY §3.4: the cutoff shift $C_MU$ is what binds), A7″(a) and the cap and transfer conditions: with
+$J_n=\{j\in S_0:\varphi b_j\ge C_{\beta,n}\sqrt{\log(p\sqrt n)/n}\}$, $\Pi(S\supseteq J_n\mid D_n)=1-O_P(r_n)$. **The rate $r_n$ is kept, and
+there is no $\sqrt n$ barrier.** The locked companion claim $\Pi(S\supsetneq S_0)=O_P(r_n)$ ([T♯] l.29) is **dropped**: it
+becomes $O_P(s_0r_n)$ in regime (E) and is false beyond $\sqrt n$ (O1).
 
 **Route.** Steps 1–8 of R-min, except:
 - **R8 (new, self-normalised underfit bound).** For $|S\setminus S_0|\le j_0'$:
@@ -182,17 +202,41 @@ $\Pi(S\supseteq J_n\mid D_n)=1-O_P(r_n)$. **The rate $r_n$ is kept, and there is
   $q'\log(ep/q')\le c_2n/L^4$ at $q'\asymp s_0\log(p\sqrt n)$, i.e. **$s_0\log(p\sqrt n)\log(ep)\le cn/L^4$**, one log short of the
   target.
 
-**Possible upgrade to the target $s_0\log p=o(n)$ (G, 50%).** Replace the Markov window $m^\sharp\asymp s_0\log(p\sqrt n)$ by
-Astra's $O(s_0)$ intermediate-size control (D′ step 4). That lemma bounds the posterior mass of $\{d\le|S|\le m\}$ by
-$e^{-2t}$, $t\asymp s_0\log n$, with design conditions on $d=O(s_0)$ columns. The selection proof would then need its weak
-floor only on $S_0\cup J$, $|J|\le Cs_0$, and the remaining sizes would be charged to the D′ bound. This has not been worked
-through, and the selection proof also uses (F$_w$) for exact $\chi^2$ laws on supersets up to $m^\sharp$. Asked in CROSSCHECK.
+**Upgrade to the target $s_0\log p=o(n)$ (adopted after the cross-check; D, 65–75%).** Both advisers agree it works,
+conditional on D′ step 4.
+- **What uses (F$_w$).** Every use of (F$_w$) on $S_0\cup J$ in [T03R] (Lemma B, (C1)–(C10)) is indexed by the cutoff
+  $m_n$ (Fable, C):
+  - the Occam determinant ratio $D_{S_0\cup J}/D_{S_0}\ge[(n+1)/(1+1/g_0)]^{|J|}$ in (B1), (C4), (C5) is the only
+    essential use;
+  - the exact $\chi^2_{|J|}$ law can be replaced by $\le_{\rm st}$ ([OC] l.46–51);
+  - (G1), (G2), `lem:ongood`(b) and T02(i♯) use no floor.
+- **The replacement.**
+  1. Set $m_n:=d-1$, $d=\lceil32t/\log n\rceil$, $t=D[(1+s_0)\log n+U]$. Replace (C9) by D′ steps 3–4:
+     $\Pi(|S|\ge d\mid D_n)\le2e^{-2t}$ off probability $O(e^{-ct})$. This covers supersets and underfit models alike.
+  2. The weak floor is then needed only on $S_0\cup J$, $|J|<d$, plus **unanchored on all $d$-subsets** (for D′ step 4).
+     The window is $O(s_0+U/\log n)=O(s_0)$.
+  3. R3 runs over $j_0'<|J'|<d$, using the crude fit bound and the Occam factor inside the window. A7″(a) need not grow
+     (Fable).
+  4. (G2) at $m_n+s_0=O(s_0)$ gives $\delta_n=O(s_0\log n/N)$, which removes row S15's conditions.
+  5. Relax "$e^{2\epsilon_n}\le4$" ((C5)(b)) to "$\epsilon_n\le c\log n$". Then $q_n=n^{-1/2+o(1)}$, and the far tail is
+     $n^{-(1/2-o(1))s_0-1+o(1)}$ (both advisers). R8 is self-normalised and needs $q_n$ nowhere else.
+  6. Design entropy at $q=s_0+d$: $s_0\log(ep/s_0)\le c_2n/((32D+1)L^4)$, i.e. $s_0\log p=o(n)$, with a tiny constant.
+- **Variant (Astra, 75%).** Require the strong anchored floor through $s_0+d$. Then every $|S|<d$ omitting a strong $j$ has
+  $L_S\ge N\varphi_0^2\theta_j^{*2}>\Lambda t$ once the beta-min constant is large enough. D′ step 5 discards it as far, and
+  step 4 discards the rest by size. No selection sums are needed. The cost is a larger strong-floor window (about $32Ds_0$)
+  and a larger explicit beta-min constant.
+- **Confidence.** Fable: 80% for the D′ lemma × 85% for the reduction = 65% jointly. Astra: 85% for the sieve substitution
+  conditional on D′, and 75% for the stronger-floor variant. **Lead-G records 65–75%.** Under only $U=o(n)$ the same $O(s_0)$
+  cut is at most 50% (Astra).
+- **Side benefit.** The same replacement cuts the S′(b)/S1′ windows to $O(s_0+s_0^2/\log n)$ under A6 alone. The growth
+  range of S′(b) does not change (O1).
 
-**The $\sqrt{s_0}$ in $C_{\beta,n}$ is necessary here.** Weak true effects can mask a strong one (FEASIBILITY §3.4;
-Fable §3): $C_\beta\gtrsim0.76\sqrt{1+s_w}$. This is the generic beta-min of CSvdV Thm 5 and YWJ Thm 1.
+**The $\sqrt{s_0}$ in $C_{\beta,n}$ is probably needed here.** At score level (noise ignored), weak true effects can mask a
+strong one: $C_\beta\gtrsim0.76\sqrt{1+s_w}$ (FEASIBILITY §3.4; Fable §3; D, 70%). A noise-level proof is not written. This
+matches the generic beta-min of CSvdV Thm 5 and YWJ Thm 1.
 
-**Confidence:** 70% (regime (I)); 50% for the upgrade. **Effort:** +2 adviser-days on top of R-min (R8, larger windows);
-+2–3 for the upgrade.
+**Confidence:** 65–75% for the upgrade (target reached); 70% for the Markov fallback. **Effort:** +2 adviser-days on top of
+R-min (R8, larger windows); +2–3 for the upgrade, after D′ step 4 has been line-checked.
 
 ---
 
@@ -202,8 +246,10 @@ Fable §3): $C_\beta\gtrsim0.76\sqrt{1+s_w}$. This is the generic beta-min of CS
 problem with $s:=s_{\mathcal C}(n)$ (A10′: $|S_0^{\mathcal C}|\le\bar s_{\mathcal C,n}$) and $p:=|\mathcal C|$.
 - Thm M (fixed $|\mathcal C|$, A8) feeds nothing and is not changed.
 - R-M1(e) (A4, A5 inherited from the full design) holds at the enlarged windows.
-- A6″ transfers, because the candidate energy is at most the full energy ($x_{\mathcal C}^\top\beta^{\mathcal C}$ is a projection
-  and $\sigma^2_{\mathcal C}\ge\sigma_*^2$).
+- An absolute energy budget transfers, because $U_{\mathcal C}\le U$ ($x_{\mathcal C}^\top\beta^{\mathcal C}$ is a projection and
+  $\sigma^2_{\mathcal C}\ge\sigma_*^2$). The natural rate, however, needs $U_{\mathcal C}=O((1+s_{\mathcal C})\log n)$ in **candidate**
+  noise units, which a full-design budget indexed by a larger $s$ need not give (Astra). So check the candidate energy,
+  windows and thresholds for each imported conclusion.
 - The lower bound uses $p'=|\mathcal C|$: $x\asymp\min\{s_0^{\mathcal C},p'-s_0^{\mathcal C}\}/\sqrt n$. After good screening, exact
   selection inside $\mathcal C$ is possible with $s_0^{\mathcal C}\gg\sqrt n$ if the number of nulls in $\mathcal C$ is $o(\sqrt{n/\log n})$
   (lower bound D; matching upper bound G).
@@ -214,17 +260,19 @@ problem with $s:=s_{\mathcal C}(n)$ (A10′: $|S_0^{\mathcal C}|\le\bar s_{\math
 
 ## 6. Order of work, if the owner opens it
 
-1. **D′ first.** It has the widest reach, it needs one new lemma, and S′(a)'s upgrade depends on that lemma.
+1. **D′ first, starting with an independent line check of step 4** (the truncated-numerator lemma). It has the widest
+   reach, and both D′ and the S′(a) upgrade rest on it (both advisers).
 2. **S′(b) + S1′ via R-min.** The changes are mechanical but many; the per-$n$ expectation bound R7 also fixes the
    uniformity gap.
-3. **S′(a) (R8).** Then try the window upgrade with the D′ lemma.
+3. **S′(a)** via R8 plus the window upgrade (fallback: the Markov window).
 4. **M1′** (reduction).
 5. Optional: R-strat (fixed $C_\beta$); the HPM/MPM window (research-grade, 40%).
 
 **Paper-level message (if adopted).**
 - The density result extends to growing sparsity $s_0\log(p\vee n)=o(n)$ at the natural rate, provided the total
   signal-to-noise ratio grows at most like $s_0\log n$.
-- Inclusion of strong predictors extends almost to the same range.
+- Inclusion of strong predictors extends to the same range (if the D′ lemma holds; otherwise up to one log factor), with
+  a beta-min growing like $\sqrt{s_0\log p/n}$.
 - Exact recovery of the true model in posterior probability is possible only for $s_0\ll\sqrt n$. This is a property of
   the fixed $g=n$ prior with no extra size penalty: the posterior always keeps mass of order $s_0/\sqrt n$ on one-variable
   supersets of $S_0$.
