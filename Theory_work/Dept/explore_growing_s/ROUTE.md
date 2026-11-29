@@ -26,8 +26,9 @@ $K=\min\{p,\lfloor n/2\rfloor\}$, IG$(0.01,0.01)$ on the response scale, MPM. No
   $\min\{s_0,p-s_0\}$). This holds deterministically, for every such design, signal and data set, and it refutes the
   locked rate $r_n$ on classes with $s_0/\sqrt{\log n}\to\infty$. So no route gives exact posterior-mass selection at
   $s_0\log p=o(n)$ with the coded prior and plentiful nulls.
-- (O2) Under A6 alone, density consistency fails for $s_0\gtrsim\sqrt n$. The cause is the response-scaled IG rate
-  $b_0s_y^2$ when the signal energy is of order $s_0^2$. An energy condition removes this.
+- (O2) Under A6 alone, density consistency fails for $s_0\gtrsim\sqrt n$. The cause is the response-scale terms of the
+  coded posterior: the IG rate $b_0s_y^2$ alone suffices, and the $g=n$ shrinkage residual adds to it, when the signal
+  energy is of order $s_0^2\gtrsim n$. An energy condition removes this.
 - (O3) $P(\mathrm{HPM}=S_0)\to0$ when $s_0/\sqrt{n\log p}\to\infty$, on designs with independent Gaussian nulls.
 
 ---
