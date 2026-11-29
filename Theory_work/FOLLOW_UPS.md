@@ -56,6 +56,16 @@ manager). First step if opened: an independent line check of D′ step 4, which 
 
 **HQ recommendation.** Option 2 (energy condition), since it keeps the density rate clean.
 
+**When (owner, 11-28): revisit the whole item AFTER the Lean minimization.** The extension is then a change to the
+minimized proofs, and Lean checks the changed steps. Scope of the change (ROUTE.md):
+- D′: one new lemma (truncated numerator) plus an energy bound, otherwise reused.
+- S′(b): three new inequalities (R1, R2, R7), the tail window $j_0'$ and $s_0$-tracked constants, otherwise reused.
+- S′(a): one new bound (R8).
+- M1′: a reduction.
+
+HQ estimate: a "growing $s_0$" appendix section of 10–15 pp written as step-by-step changes, against roughly
+doubling the appendix if the proofs are written out in parallel.
+
 **Beyond $\sqrt n$** (density and inclusion up to $s_0\log p=o(n)$): possible per ROUTE.md, but exact selection is
 then out of reach with this prior. Priors with a stronger size penalty (Castillo, Schmidt-Hieber & van der Vaart 2015;
 Yang, Wainwright & Jordan 2016) avoid that barrier.
