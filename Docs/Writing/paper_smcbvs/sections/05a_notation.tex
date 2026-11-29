@@ -2,13 +2,18 @@
 
 \subsection{Notation and conventions}\label{sec:B-notation}
 
-\paragraph{Notation.} Tables~\ref{tab:B-not-1}--\ref{tab:B-not-3} list the symbols that Section~\ref{sec:theory} and
-this appendix use, with the place where each is defined. Symbols that are used in one proof only, such as the
+\paragraph{Notation.} Tables~\ref{tab:B-not-1}--\ref{tab:B-not-4} list the symbols that Section~\ref{sec:theory} and
+this appendix use, with the place where each is defined. The tables are an index: a symbol is defined at the place
+named in the last column, at or before its first use. Symbols that are used in one proof only, such as the
 constants of a single step, are defined where they appear and are not listed. Throughout, $\abs{\cdot}$ is the size of
 a set or an absolute value, $\norm{\cdot}$ the Euclidean norm, $\lmin$ and $\lambda_{\max}$ the extreme eigenvalues,
 $\set{p}=\{1,\dots,p\}$, and $\log$ the natural logarithm. A displayed set of models
-such as $\{S\supseteq J\}$ is the set of models $S$ with that property. In Section~\ref{sec:B-proof-M} the design is
-the candidate design and $p$ is replaced by $p_{\mathcal C}=\abs{\mathcal C}$ (Section~\ref{sec:B-proof-M}).
+such as $\{S\supseteq J\}$ is the set of models $S$ with that property. The index $i$ runs over observations and $j$
+over coordinates of the row, that is, over columns of the design. $\P^*$ is the law of the data; $\P$ without a star is
+the law of the row $x$ or of the variables named with it, and $\P_e$ is the law of the unit Gaussian noise vector.
+Densities of $(x,\yr)$ are taken with respect to $\Px(dx)\,dy$. In Section~\ref{sec:B-proof-M} the design is the
+candidate design: $x$ stands for $x_{\mathcal C}$, $\Px$ for $P_{x_{\mathcal C}}$, $p$ is replaced by
+$p_{\mathcal C}=\abs{\mathcal C}$, and $\pis{S}$ is the model marginal of $\Pi(\cdot\mid\Dn^{\mathcal C})$.
 
 \begin{table}[tbp]
 \centering\small
@@ -31,11 +36,11 @@ $d_j$, $\DX$, $s_y$ & sample s.d.\ of $\Xr_j$, $\DX=\operatorname{diag}(d_j)$, s
 $X$, $X_j$, $y$ & standardised design, its column $j$ ($\norm{X_j}^2=n-1$), standardised response & \eqref{eq:standardise} \\
 $p_{\mathrm{ret}}$ & number of columns of $\Xr$ that are not constant in the sample & Sec.~\ref{sec:B-notation} \\
 $\Om$, $K$ & model space $\{S:\abs S\le K\}$, cap $K=\min(p_{\mathrm{ret}},\lfloor n/2\rfloor)$ & \eqref{eq:space} \\
-$G_S$, $z_S$, $H_S$ & $X_S^\top X_S$, $X_S^\top y$, $(n+1)G_S+I$ & \eqref{eq:HS} \\
+$G_S$, $z_S$, $H_S$ & $X_S^\top X_S$, $X_S^\top y$, $(n+1)G_S+I$ & Sec.~\ref{sec:model-prior}, \eqref{eq:HS} \\
 $\SSq_S$ & $y^\top y-n\,z_S^\top H_S^{-1}z_S$ ($\SSq_\emptyset=y^\top y=n-1$) & \eqref{eq:HS} \\
 $\mathsf D_S$ & $\det H_S/\det(G_S+I)$, the inverse square of the Occam factor ($\mathsf D_\emptyset=1$) & Lemma~\ref{lem:B-score} \\
 $a_0$, $b_0$ & inverse-gamma prior constants, $a_0=b_0=0.01$ & Sec.~\ref{sec:model-prior} \\
-$w(k)$, $\varpi(k)$ & weight $1/\{2\binom{2p-1}k\}$; normalised prior mass of one model of size $k$ & \eqref{eq:modelprior} \\
+$w(k)$, $\varpi(k)$ & weight $1/\{2\binom{2p-1}k\}$, with $p$ the number of columns in use; normalised prior mass of one model of size $k$ & \eqref{eq:modelprior} \\
 $\pi(S)$, $\pis{S}$ & prior $\varpi(\abs S)$ and posterior probability of model $S$; $\pis{S}=\Pin{S}$ & \eqref{eq:modelprior}, \eqref{eq:posterior} \\
 $(S,\theta_S,v)$ & posterior draw on the standardised scale & Sec.~\ref{sec:model-prior} \\
 $\vartheta_S$, $\sigma^2$ & response-scale coefficient $s_y\theta_S$ and variance $s_y^2v$ & Sec.~\ref{sec:B-notation} \\
@@ -43,7 +48,7 @@ $(S,\beta,\sigma^2)$ & draw in original units, $\beta_j=\vartheta_j/d_j$ on $S$,
 $\Dn$, $\Pin{\cdot}$ & data set; exact posterior of $(S,\beta,\sigma^2)$ & Sec.~\ref{sec:theory-setting} \\
 $\PIP_j$, $\HPM$, $\MPM$ & inclusion probability, highest posterior model, median probability model & \eqref{eq:th-summaries} \\
 $f$, $f^*$ & fitted and true densities of $(x,\yr)$ & \eqref{eq:th-dens} \\
-$\bar x^{\mathrm r}$, $\bar y^{\mathrm r}$, $\hat\alpha$ & sample means; plug-in intercept $\bar y^{\mathrm r}-\bar x^{\mathrm r\top}\beta$ & \eqref{eq:th-dens} \\
+$\bar x^{\mathrm r}$, $\bar y^{\mathrm r}$, $\hat\alpha$ & sample means; plug-in intercept $\bar y^{\mathrm r}-\bar x^{\mathrm r\top}\beta$ & \eqref{eq:th-dens}; Lemma~\ref{lem:B-scale} \\
 $d_H$ & Hellinger distance with respect to $\Px(dx)\,dy$ & \eqref{eq:th-hell} \\
 \bottomrule
 \end{tabular}
@@ -59,11 +64,11 @@ Symbol & Meaning & Defined in \\
 $r_n$, $\epsilon_n$, $M$ & $\rn$; $\sqrt{M\log n/n}$; the level $M\ge1$ & \eqref{eq:th-rates} \\
 $c$, $n_c$ & window of a sparse set (at most $c\log n$ predictors); onset of Assumptions~\ref{a:th-subg}--\ref{a:th-nec} at that window & Sec.~\ref{sec:theory-setting} \\
 $s$, $A$, $L$, $c_\psi$, $\bar b$ & constants of Assumptions~\ref{a:th-sparse}, \ref{a:th-dim}, \ref{a:th-subg}, \ref{a:th-nec}, \ref{a:th-bs} & Sec.~\ref{sec:theory-assumptions} \\
-$\varphi$, $C_\beta$, $n_\beta$, $j_0$ & floor, beta-min constant and its onset, window size $\lceil(2A+1)\sz\rceil+1$ & Assumption~\ref{a:th-id} \\
+$\varphi$, $C_\beta$, $n_\beta$, $j_0$ & square root of the eigenvalue floor $\varphi^2$, beta-min constant and its onset, window size $\lceil(2A+1)\sz\rceil+1$ & Sec.~\ref{sec:theory-selection}, Assumption~\ref{a:th-id} \\
 $C_q$ & $2\{s(A+2)+4\}/\log2$ & Remark~\ref{rem:th-thresholds} \\
-$q_n(M)$, $q_n$ & window $\min\{p,\lceil C_qM\log n\rceil\}$; $q_n=q_n(1)$ & Lemma~\ref{lem:B-window} \\
-$c_H$, $M_0$, $n_0(M)$ & constants and threshold of Theorem~\ref{thm:th-dist} & \eqref{eq:B-D-constants} \\
-$C_{\mathrm{fd}}$, $c_0(s,A)$, $C_{\rm sel}(s,A)$ & selection constants, $C_{\rm sel}=4\sqrt{c_0}$ & \eqref{eq:B-csel} \\
+$q_n(M)$, $q_n$ & window $\min\{p,\lceil C_qM\log n\rceil\}$; $q_n=q_n(1)$, used in Sections~\ref{sec:B-design} and~\ref{sec:B-proof-S} & Lemma~\ref{lem:B-window} \\
+$c_H$, $M_0$, $n_0(M)$ & constants and threshold of Theorem~\ref{thm:th-dist} & \eqref{eq:B-D-constants}, Sec.~\ref{sec:B-proof-D} \\
+$C_{\mathrm{fd}}$, $c_0(k,A)$, $C_{\rm sel}(s,A)$ & constant of Proposition~\ref{prop:B-fd}; $c_0(k,A)=\max\{4C_{\rm fd},32[k(A+1)+2]\}$; $C_{\rm sel}(s,A)=4\sqrt{c_0(s,A)}$ & \eqref{eq:B-csel} \\
 $J_n$ & true predictors whose effect clears the threshold & Theorem~\ref{thm:th-select}(a) \\
 $K_\varepsilon$, $n'_\varepsilon$ & constants of the statement $\OP(r_n)$ & Remark~\ref{rem:th-thresholds} \\
 $\underline b$ & fixed lower bound on $\bbmin$ & Corollary~\ref{cor:th-fixed} \\
@@ -73,27 +78,59 @@ $\underline b$ & fixed lower bound on $\bbmin$ & Corollary~\ref{cor:th-fixed} \\
 
 \begin{table}[tbp]
 \centering\small
-\caption{Notation, part 3: misspecification and the objects of the proofs.}\label{tab:B-not-3}
+\caption{Notation, part 3: misspecification, and the design objects of the proofs.}\label{tab:B-not-3}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.56\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}@{}}
 \toprule
 Symbol & Meaning & Defined in \\
 \midrule
-$\mathcal C$, $p_{\mathcal C}$, $\Dn^{\mathcal C}$ & candidate set, its size, candidate data & Sec.~\ref{sec:theory-mis} \\
+$\mathcal C$, $p_{\mathcal C}$, $\Dn^{\mathcal C}$ & candidate set; its size $\abs{\mathcal C}$, written $p_{\mathcal C}$ in this appendix; candidate data & Sec.~\ref{sec:theory-mis}, \ref{sec:B-notation} \\
+$\Pi(\cdot\mid\Dn^{\mathcal C})$ & posterior computed from $(\yr,\Xr_{\mathcal C})$ & Sec.~\ref{sec:theory-mis} \\
 $\alpha_{\mathcal C},\beta^{\mathcal C},\varepsilon_{\mathcal C},\sigma^2_{\mathcal C}$ & pseudo-true intercept, coefficients, residual and variance & \eqref{eq:th-pseudo} \\
 $\Sz^{\mathcal C}$, $f_0$, $P_{x_{\mathcal C}}$ & pseudo-true model, pseudo-true density, law of $x_{\mathcal C}$ & \eqref{eq:th-pseudo} \\
 $s_{\mathcal C}$, $b^{\mathcal C}_j$ & bound on $\abs{\Sz^{\mathcal C}}$; effect in units of $\sigma_{\mathcal C}$ & Assumption~\ref{a:th-sparse-c}, Corollary~\ref{cor:th-many} \\
-$O$, $\gamma$, $\tau^2$ & omitted true predictors; coefficients and variance of their projection & Sec.~\ref{sec:theory-mis} \\
+$O$, $\gamma$, $\alpha_O$, $\varepsilon_O$, $\tau^2$ & omitted true predictors $\Sz\setminus\mathcal C$; slopes, intercept and residual of the linear form of $x_O^\top\bstar_O$ in $x_{\mathcal C}$; residual variance & Sec.~\ref{sec:theory-mis} \\
 $\mathcal P_n$ & proof domain $\{p_{\mathrm{ret}}\ge2,\ P^\perp_{\one}\yr\ne0\}$ & Sec.~\ref{sec:B-notation} \\
 $\vartheta^*$, $\mu$ & coded true coefficients $\DX\bstar$ and signal $X\vartheta^*$ (unit noise) & Sec.~\ref{sec:B-notation} \\
-$\mathcal E_1$, $\mathcal E_2(q)$, $\mathcal E_{\rm des}(q)$ & design events & Sec.~\ref{sec:B-cited} \\
+$\mathcal E_1$, $\mathcal E_2(q)$, $\mathcal E_{\rm des}(q)$, $q'$ & design events at a window $q$; $q'=\min(q,p)$ & Sec.~\ref{sec:B-cited} \\
+$\mathcal E_{\rm des}$, $\mathcal E^M_{\rm des}$ & $\mathcal E_{\rm des}(q_n)$ in Sections~\ref{sec:B-design} and~\ref{sec:B-proof-S}; $\mathcal E_{\rm des}(q_n(M))$ in Section~\ref{sec:B-proof-D} & Lemma~\ref{lem:B-floor}; Sec.~\ref{sec:B-proof-D} \\
+$\bar\zeta$, $\hat\Sigma^\zeta$, $\Theta_T$ & mean and covariance (divisor $n$) of the standardised rows; $\operatorname{diag}\{\sd(x_j)/d_j\}_{j\in T}$ & Sec.~\ref{sec:B-cited} \\
 $c_1$, $c_2$, $n_B$, $g_0$ & constants of the design events & Sec.~\ref{sec:B-cited} \\
 $c_D$ & $g_0/(1+g_0)$ & Proposition~\ref{prop:B-conc} \\
 $M_E$, $M_C$ & $2s^2\bar b^2$, $2s\bar b^2$ & Sec.~\ref{sec:B-design} \\
-$m^\sharp_n$ & data-free size cutoff & Definition~\ref{def:B-msharp} \\
-$\varphi_0$, $c_\beta$ & $\varphi/2$; $C_\beta^2/16$ & Lemma~\ref{lem:B-floor} \\
-$J^{\rm samp}_n(c_\beta)$ & true predictors with $\vartheta^{*2}_j\ge c_\beta\log n/(n\varphi_0^2)$ & Lemma~\ref{lem:B-floor} \\
-$\mathcal X_n$, $\mathcal X^{\rm BM}_n$ & classes of fixed designs & Sec.~\ref{sec:B-design} \\
-$e$, $P_e$ & unit Gaussian noise vector and its law $\Normal_n(0,I_n)$ & Sec.~\ref{sec:B-cited} \\
+$\varphi_0$, $c_\beta$ & from Lemma~\ref{lem:B-floor} on: $\varphi/2$; $C_\beta^2/16$ & Lemma~\ref{lem:B-floor} \\
+$J^{\rm samp}_n(c_{\rm bm})$, $m_n(t)$ & true predictors with $\vartheta^{*2}_j\ge c_{\rm bm}\log n/(n\varphi_0^2)$; size bound of the contraction result & Sec.~\ref{sec:B-cited} \\
+$e$, $\P_e$ & unit Gaussian noise vector and its law $\Normal_n(0,I_n)$ & Sec.~\ref{sec:B-cited} \\
+$\Pi_{X,\vartheta^*,e}$ & posterior computed from a fixed design $X$, coded truth $\vartheta^*$ and noise $e$ & Sec.~\ref{sec:B-cited} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[tbp]
+\centering\small
+\caption{Notation, part 4: further objects of the proofs.}\label{tab:B-not-4}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.56\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}@{}}
+\toprule
+Symbol & Meaning & Defined in \\
+\midrule
+$\upsilon_n$, $\mathsf M_S$, $P_{X_S}$, $\mathsf r_g$ & $\upsilon_n(\lambda)=\{(n+1)\lambda+1\}/(\lambda+1)$; $nX_SH_S^{-1}X_S^\top$; projection onto the span of $X_S$; $(1+1/g)/(n+1)$ & Lemma~\ref{lem:B-score} \\
+$a_\circ$, $\sigma_\circ$, $\tilde y^{\mathrm r}$, $\mathsf T$ & shift and scale of the response; the transformed response; the map on draws & Lemma~\ref{lem:B-scale} \\
+$f^{\yr}_{S,\vartheta,\sigma^2}$, $\tilde f^*$, $(\tilde\alpha,\tilde\beta,\tilde\sigma^2)$ & fitted density as a function of the draw and the response; truth of the transformed problem and its parameters & Lemma~\ref{lem:B-scale} \\
+$\mu^\dagger$, $\sigma_\dagger^2$, $f^\dagger$, $\Delta(x)$, $\E_x$ & general target mean, variance and density; mean error at $x$; expectation over a fresh $x\sim\Px$ & Lemma~\ref{lem:B-hell} \\
+$\bar\varepsilon$, $n_M$ & mean of the sample noise, $n^{-1}\one^\top\varepsilon$; $\min\{N\ge8:\sqrt N/\log N\ge M\}$ & Lemmas~\ref{lem:B-hell}, \ref{lem:B-window} \\
+(E; $\mathsf B$), (C; $\mathsf B'$), (ND; $c_D,m$), (F$_\lambda$; $\varphi_0$), (F$_w$; $g_0$), (BM; $c_{\rm bm}$) & conditions on a fixed design: energy, coefficients, non-degeneracy, two floors, beta-min & Definition~\ref{def:B-fd} \\
+$R_m$, $m^\sharp_n(\varrho)$, $m^\sharp_n$ & prior tail ratio; data-free size cutoff at level $\varrho$; $m^\sharp_n=m^\sharp_n(\tfrac12\log n)$ & Definition~\ref{def:B-msharp} \\
+$\mathcal E^{\rm if}_t$, $\mathcal E^{\rm tr}_t$, $\mathcal E^{\rm int}_t$, $\mathcal E^{\rm post}_t$, $\mathcal E^{\rm good}_t$ & events of the contraction result and their intersection & Proposition~\ref{prop:B-contract}; Sec.~\ref{sec:B-proof-D} \\
+$\kappa_0$, $c_{\rm ct}$, $C_{\rm ct}$, $C'_{\rm ct}$, $M_{\rm ct}$, $n_{\rm ct}$ & constants of the contraction result & Proposition~\ref{prop:B-contract} \\
+(P), (DG), (W); (H$_n$) & conclusions of Lemma~\ref{lem:B-des}; hypothesis of Lemma~\ref{lem:B-floor} & Sec.~\ref{sec:B-design} \\
+$\mathcal X_n$, $\mathcal X^{\rm BM}_n$, $\mathbf c$ & classes of fixed designs and their constants $(\mathsf B,\varphi_0,g_0,c_{\rm bm})$ & Lemma~\ref{lem:B-unif} \\
+$\delta^{\rm inc}$, $\delta^{\rm ex}$; $K_\eta$, $N_\eta$ & fixed-design losses for inclusion and exact selection; their uniform constants & Lemma~\ref{lem:B-unif} \\
+$C_\star$, $C'_\star$, $c_\star$, $M_{0\star}$, $n_{0\star}$ & constants of the unit-noise problem & \eqref{eq:B-D-constants} \\
+$\mathrm{Bad}_t$, $\mathcal F_n$, $\mathcal E^{\rm const}$ & bad set of draws; failure event of Theorem~\ref{thm:th-dist}; $\{\yr\text{ constant}\}$ & Sec.~\ref{sec:B-proof-D} \\
+$\delta^{(a)}_n$, $\delta^{(b)}_n$ & $1-\Pi(S\supseteq J_n\mid\Dn)$; $1-\Pin{\Sz}$ & Sec.~\ref{sec:B-proof-S} \\
+$n_{\rm E}$, $C_{\rm E}$ & constants of Proposition~\ref{prop:B-fd-exp} & Proposition~\ref{prop:B-fd-exp} \\
+$\mu_x$, $\Sigma$, $c_{xy}$, $\sigma_y^2$, $\Upsilon$, $\sigma^2_S$, $\rho^2_S$ & population moments and least-squares risks of the candidate problem & Sec.~\ref{sec:B-proof-M} \\
+$\hat\Sigma$, $\hat c_{xy}$, $Y_c$, $\mathrm{RSS}_S$, $\check X_S$ & sample moments (divisor $n-1$), centred response, residual sum of squares, $[\one,\Xr_S]$ & Sec.~\ref{sec:B-proof-M} \\
+$u$, $u_i$, $U$; $\mathcal B_0$, $\mathcal B_1$; $\mathsf V$ & pseudo-true residual, its copies and their vector; probability-one events; $\E\norm{\check xu}^2$ & Sec.~\ref{sec:B-proof-M} \\
 \bottomrule
 \end{tabular}
 \end{table}

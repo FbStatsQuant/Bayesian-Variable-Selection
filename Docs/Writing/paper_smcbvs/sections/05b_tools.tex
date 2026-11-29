@@ -128,8 +128,8 @@ In this setting:
     $\hat\alpha(\sigma_\circ\vartheta;\yr)=a_\circ+\sigma_\circ\hat\alpha(\vartheta;\tilde y^{\mathrm r})$.
   \item \emph{(Distance.)} For every draw with $\sigma^2>0$:
     $d_H\big(f^{\yr}_{\mathsf T(S,\vartheta,\sigma^2)},f^*\big)=d_H\big(f^{\tilde y^{\mathrm r}}_{S,\vartheta,\sigma^2},\tilde f^*\big)$.
-  \item \emph{(Events.)} For every Borel $B\subseteq[0,1]$ and every set $\mathcal S$ of models,
-    $\Pi\{d_H(f,f^*)\in B,\ S\in\mathcal S\mid\Xr,\yr\}=\Pi\{d_H(f,\tilde f^*)\in B,\ S\in\mathcal S\mid\Xr,\tilde y^{\mathrm r}\}$.
+  \item \emph{(Events.)} For every Borel $\mathsf E\subseteq[0,1]$ and every set $\mathcal S$ of models,
+    $\Pi\{d_H(f,f^*)\in\mathsf E,\ S\in\mathcal S\mid\Xr,\yr\}=\Pi\{d_H(f,\tilde f^*)\in\mathsf E,\ S\in\mathcal S\mid\Xr,\tilde y^{\mathrm r}\}$.
   \item \emph{(Truth.)} Under Assumption~\ref{a:th-gl} with $(\alpha^*,\bstar,\sigs^2)$, the rows
     $(x_i,\tilde y^{\mathrm r}_i)$ are i.i.d.\ from Assumption~\ref{a:th-gl} with $(\tilde\alpha,\tilde\beta,\tilde\sigma^2)$, the
     same $\Px$ and $\supp\tilde\beta=\supp\bstar$. The standardised effects $b_j$ are unchanged, so
@@ -172,7 +172,7 @@ $x$,
   =\int\Px(dx)\,\big[1-d_H^2\{\Normal(\tilde a+x^\top\tilde b,\sigma^2),\Normal(\tilde\alpha+x^\top\tilde\beta,\tilde\sigma^2)\}\big]
   =1-d_H^2\big(f^{\tilde y^{\mathrm r}}_{S,\vartheta,\sigma^2},\tilde f^*\big).
 \]
-\par(d) Let $F:=\ind{d_H(f^{\yr}_{S,\vartheta,\sigma^2},f^*)\in B,\ S\in\mathcal S}$ and define $\tilde F$ in the same way
+\par(d) Let $F:=\ind{d_H(f^{\yr}_{S,\vartheta,\sigma^2},f^*)\in\mathsf E,\ S\in\mathcal S}$ and define $\tilde F$ in the same way
 from $(\tilde y^{\mathrm r},\tilde f^*)$. By~(c), $F\circ\mathsf T=\tilde F$. By~(a) and the change-of-variables formula
 for image measures, $\int F\,d\Pi(\cdot\mid\Xr,\yr)=\int\tilde F\,d\Pi(\cdot\mid\Xr,\tilde y^{\mathrm r})$.
 \par(e) $\tilde y^{\mathrm r}_i=(\yr_i-a_\circ)/\sigma_\circ=\tilde\alpha+x_i^\top\tilde\beta+\varepsilon_i/\sigma_\circ$, and
