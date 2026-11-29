@@ -10,9 +10,11 @@ column are charged to the design event, so they are counted once.
 
 \paragraph{Reading of Proposition~\ref{prop:B-contract}.} Four conventions are used.
 \begin{itemize}
-  \item[(R-a)] \emph{Per $n$, uniform over laws.} The constants of~\eqref{eq:B-contract} do not depend on the law of the
-    data: at each fixed $n\ge n_{\rm ct}$, \eqref{eq:B-contract} holds for every law of the form of
-    Proposition~\ref{prop:B-contract} at that $n$. So $\Px$, $p$, $\alpha^*$, $\bstar$ and $\sigs$ may change with $n$.
+  \item[(R-a)] \emph{Uniformity at fixed parameter values.} At a fixed tuple $(\sz,A,\sigs^2,\mathsf B,\mathsf B',\kappa_0,c_D)$
+    the constants and the threshold of~\eqref{eq:B-contract} are the same for every law of the form of
+    Proposition~\ref{prop:B-contract}: at each fixed $n\ge n_{\rm ct}$, \eqref{eq:B-contract} holds for every such law at
+    that $n$. So $\Px$, $p$, $\alpha^*$ and $\bstar$ may change with $n$. A noise level $\sigs$ that changes with $n$ is
+    covered by~(R-d), which applies~\eqref{eq:B-contract} at $\sigs^2=1$ for every $n$.
   \item[(R-b)] \emph{Sparsity.} At each $n$, \eqref{eq:B-contract} is applied with $\sz=\abs{\supp\bstar}\in\{0,\dots,s\}$,
     and the worst constant over these $s+1$ values is taken.
   \item[(R-c)] \emph{Monotonicity.} \eqref{eq:B-contract} stays true if $c_{\rm ct}$ is decreased, $C_{\rm ct}$ and

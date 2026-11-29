@@ -2,9 +2,7 @@
 
 \subsection{Deterministic tools}\label{sec:B-tools}
 
-The results of this section hold for every data set; no probability enters. Items marked ``used as stated'' are
-standard facts whose proofs are not reproduced; Section~\ref{sec:B-cited} lists them with the other results that the
-proofs use without proof.
+The results of this section hold for every data set; no probability enters.
 
 \begin{lemma}[Posterior summaries]\label{lem:B-post}
 Let $p\ge1$, let $\Pi$ be any probability on the subsets of $\set p$ (for example, a probability on
@@ -94,15 +92,37 @@ an $\IG(a,b)$ variable times $s_y^2$ is $\IG(a,s_y^2b)$.
 \par(b) Writing $G_S=Q\operatorname{diag}(\lambda_l)Q^\top$ with $Q$ orthogonal and $\lambda_l\ge0$
 gives $\mathsf D_S=\prod_l\upsilon_n(\lambda_l)$. The function $\upsilon_n$ is increasing from $\upsilon_n(0)=1$ to
 $\sup\upsilon_n=n+1$, so $1\le\mathsf D_S\le(n+1)^{\abs S}$.
-\par(c) $\SSq_S=y^\top(I-\mathsf M_S)y$ by~(f), and the fit $y^\top\mathsf M_Sy$ of the ridge smoother is
-nondecreasing in $S$ (used as stated); hence $\SSq_{S'}\le\SSq_S$.
-\par(d) By Cauchy interlacing, $\mathsf D_{S\cup\{j\}}/\mathsf D_S\ge\upsilon_n(\lmin(G_{S\cup\{j\}}))$ (used as stated).
+\par(c) Completing the square with $H_S=(n+1)G_S+I$ gives
+\[
+ \SSq_S=\min_{u\in\R^{\abs S}}
+ \left\{\norm{y-X_Su}^2+n^{-1}\big(\norm{X_Su}^2+\norm u^2\big)\right\},
+\]
+since the minimiser is $nH_S^{-1}z_S$ (the empty model gives $\norm y^2$).
+For $S\subseteq S'$, extending $u$ by zeros gives the same objective value on $S'$.
+Taking the minimum on $S'$ proves the claim.
+\par(d) Write $k=\abs S$. In increasing order let $\lambda'_1,\ldots,\lambda'_{k+1}$ be the eigenvalues of
+$G_{S\cup\{j\}}$ and $\lambda_1,\ldots,\lambda_k$ those of its principal submatrix $G_S$.
+For $1\le i\le k$, the span of the first $i+1$ eigenvectors of the larger matrix meets
+the coordinate hyperplane $u_j=0$ in dimension at least $i$. This intersection contains a nonzero vector
+orthogonal on $S$ to the first $i-1$ eigenvectors of $G_S$. Its Rayleigh quotient is at once
+$\ge\lambda_i$ and $\le\lambda'_{i+1}$, since the two quadratic forms agree on the hyperplane.
+By~(b) and monotonicity of $\upsilon_n$,
+$\mathsf D_S\le\prod_{i=1}^{k}\upsilon_n(\lambda'_{i+1})$.
+Dividing $\mathsf D_{S\cup\{j\}}$ by this upper bound leaves $\upsilon_n(\lambda'_1)$,
+also when $k=0$ by the empty-product convention.
 \par(e) $X$ and $y$ are the only data that enter~(a). Since
 $P^\perp_{\one}(\yr-a_\circ\one)/\sigma_\circ=P^\perp_{\one}\yr/\sigma_\circ$ and the sample standard deviation of
 $(\yr-a_\circ\one)/\sigma_\circ$ is $s_y/\sigma_\circ$, the vector $y$ is unchanged. The prior $\varpi$ and $K$
 depend only on $n$ and $p$. If $\Xr$ is replaced by $X$, which is centred with $\norm{X_j}^2=n-1$, then
 $P^\perp_{\one}X=X$ and every sample standard deviation is $1$, so the standardised matrix is again $X$.
-\par(f) Used as stated.
+\par(f) Substituting $z_S=X_S^\top y$ gives $\SSq_S=y^\top(I-\mathsf M_S)y$.
+For each positive eigenvalue $\lambda$ of $G_S$, a corresponding left singular vector of $X_S$
+has $\mathsf M_S$-eigenvalue $n\lambda/\{(n+1)\lambda+1\}$.
+These vectors span $\operatorname{col}(X_S)$, and $\mathsf M_S$ vanishes on its orthogonal complement.
+Thus $\mathsf M_S\preceq P_{X_S}$, including for the empty model, giving the lower bound.
+Under the floor $\lambda\ge g>0$, the eigenvalues of $I-\mathsf M_S$ on the column space are
+$(\lambda+1)/\{(n+1)\lambda+1\}\le(\lambda+1)/\{(n+1)\lambda\}=(1+1/\lambda)/(n+1)\le(1+1/g)/(n+1)$.
+On the orthogonal complement $I-\mathsf M_S$ acts as the identity, proving the upper bound.
 \end{proof}
 
 \paragraph{Setting of the next lemma.} Fix $n\ge3$ and a raw design $\Xr\in\R^{n\times p}$ with $p_{\mathrm{ret}}\ge2$. Let $a_\circ\in\R$ and $\sigma_\circ>0$ be
@@ -143,13 +163,13 @@ $\tilde\sigma=1$ and $\tilde\beta=\bstar/\sigs$.
 \end{lemma}
 
 \begin{proof}
-(a) $P^\perp_{\one}\tilde y^{\mathrm r}=P^\perp_{\one}\yr/\sigma_\circ\ne0$, so $\tilde y^{\mathrm r}$ is non-constant.
-The posterior is equivariant under affine maps of the response (used as stated): for $\mathsf s>0$ and $a\in\R$,
-$\Pi(\cdot\mid\Xr,a\one+\mathsf s\,\yr)$ is the image of $\Pi(\cdot\mid\Xr,\yr)$ under
-$(S,\vartheta,\sigma^2)\mapsto(S,\mathsf s\vartheta,\mathsf s^2\sigma^2)$, for every raw design with at least one retained column and
-every non-constant $\yr$. Since $\yr=a_\circ\one+\sigma_\circ\tilde y^{\mathrm r}$, this with $(a,\mathsf s)=(a_\circ,\sigma_\circ)$,
-applied to $\tilde y^{\mathrm r}$, gives the first claim. $\mathsf T$ keeps $S$, so the model marginals coincide (this is
-also Lemma~\ref{lem:B-score}(e)).
+(a) Since $P^\perp_{\one}\tilde y^{\mathrm r}=P^\perp_{\one}\yr/\sigma_\circ\ne0$,
+the transformed response has sample standard deviation $s_y/\sigma_\circ>0$ and the same
+standardised vector $y$. Hence the joint posterior of $(S,\theta_S,v)$ is identical for both data sets
+by Lemma~\ref{lem:B-score}(a) and~(g). For the same standardised draw, the response-scale draw is
+$(S,s_y\theta_S,s_y^2v)$ for $\yr$ and $(S,(s_y/\sigma_\circ)\theta_S,(s_y/\sigma_\circ)^2v)$
+for $\tilde y^{\mathrm r}$ by Lemma~\ref{lem:B-score}(h).
+The first draw is $\mathsf T$ applied to the second, which proves the image identity and equality of model marginals.
 \par(b) The $d_j$ and the set of retained columns depend on $\Xr$ only, so
 $\beta(\sigma_\circ\vartheta)=\sigma_\circ\beta(\vartheta)$. Also $\bar y^{\mathrm r}=a_\circ+\sigma_\circ\bar{\tilde y}^{\mathrm r}$, so
 $\hat\alpha(\sigma_\circ\vartheta;\yr)=a_\circ+\sigma_\circ\{\bar{\tilde y}^{\mathrm r}-\bar x^{\mathrm r\top}\beta(\vartheta)\}
@@ -186,8 +206,9 @@ $\bar y^{\mathrm r}+(x-\bar x^{\mathrm r})^\top\beta=\hat\alpha+x^\top\beta$.
 
 Only deterministic $(a_\circ,\sigma_\circ)$ are allowed. The standardisation by $s_y$ inside the method is part of
 the definition of the posterior, not a reduction step, and Lemma~\ref{lem:B-scale} is never applied with
-$(a_\circ,\sigma_\circ)=(\bar y^{\mathrm r},s_y)$. Quantities that depend on the design alone, such as $\vartheta^*$
-of Section~\ref{sec:B-notation}, are unaffected, because $\Xr$ is unchanged.
+$(a_\circ,\sigma_\circ)=(\bar y^{\mathrm r},s_y)$. The design $\Xr$, its standardisation $X$ and the column scales $d_j$ are unchanged.
+The transformed coefficients are $\bstar/\sigma_\circ$, so the coded truth and centred signal
+become $\vartheta^*/\sigma_\circ$ and $\mu/\sigma_\circ$, respectively.
 
 \begin{lemma}[Hellinger bound]\label{lem:B-hell}
 \leavevmode
@@ -209,21 +230,60 @@ of Section~\ref{sec:B-notation}, are unaffected, because $\Xr$ is unchanged.
     have been removed.
 \end{enumerate}
 \end{lemma}
-
 \begin{proof}
-(a) Both densities have the $x$-marginal $\Px$ and Gaussian conditional laws with Borel means. The closed form of
-the affinity of two univariate normal laws and Tonelli's theorem give
+(a) Both densities have the $x$-marginal $\Px$ and Gaussian conditional laws with Borel means; $\Delta$ is Borel because
+$\mu^\dagger$ is Borel and $x\mapsto\hat\alpha+x^\top\beta(\vartheta)$ is affine for fixed data.
+
+\emph{Affinity of two normal laws.} For $m_1,m_2\in\R$ and $w_1,w_2>0$,
+\[
+  \frac{(y-m_1)^2}{4w_1}+\frac{(y-m_2)^2}{4w_2}=\frac{(y-\bar m)^2}{2\bar w}+\frac{(m_1-m_2)^2}{4(w_1+w_2)},\qquad
+  \bar w:=\frac{2w_1w_2}{w_1+w_2},\quad \bar m:=\frac{w_2m_1+w_1m_2}{w_1+w_2},
+\]
+because both sides are quadratic in $y$ with the same leading coefficient $(w_1+w_2)/(4w_1w_2)$, the same minimiser
+$\bar m$, and the same minimum. Hence
+\begin{align*}
+  \int\sqrt{\phi(y;m_1,w_1)\phi(y;m_2,w_2)}\,dy
+  &=\frac{(2\pi\bar w)^{1/2}}{(2\pi)^{1/2}(w_1w_2)^{1/4}}\exp\Big\{-\frac{(m_1-m_2)^2}{4(w_1+w_2)}\Big\}\\
+  &=\Big(\frac{2\sqrt{w_1w_2}}{w_1+w_2}\Big)^{1/2}\exp\Big\{-\frac{(m_1-m_2)^2}{4(w_1+w_2)}\Big\}.
+\end{align*}
+Apply this for each $x$ with $(m_1,w_1)=(\hat\alpha+x^\top\beta(\vartheta),\sigma^2)$ and
+$(m_2,w_2)=(\mu^\dagger(x),\sigma_\dagger^2)$, and integrate over $\Px$ (Tonelli's theorem):
 \[
   d_H^2(f_{S,\vartheta,\sigma^2},f^\dagger)=\E_x\{1-\mathsf a_\sigma\,\mathsf a_\mu(x)\},\qquad
   \mathsf a_\sigma=\Big(\frac{2\sqrt{\sigma^2\sigma_\dagger^2}}{\sigma^2+\sigma_\dagger^2}\Big)^{1/2},\quad
   \mathsf a_\mu(x)=\exp\Big\{-\frac{\Delta(x)^2}{4(\sigma^2+\sigma_\dagger^2)}\Big\}.
 \]
-The elementary bound $1-\mathsf a_\sigma\,\mathsf a_\mu(x)\le(\sigma^2/\sigma_\dagger^2-1)^2+\min\{1,\Delta(x)^2/(4\sigma_\dagger^2)\}$ holds for every
-$x$ (used as stated); it depends only on $\sigma^2/\sigma_\dagger^2$ and on $\Delta(x)$. Integrate it over $\Px$.
-$\Delta$ is Borel because $\mu^\dagger$ is Borel and $x\mapsto\hat\alpha+x^\top\beta(\vartheta)$ is affine for fixed data.
-The argument uses neither the linearity of $\mu^\dagger$ nor the model equation.
-\par(b) Used as stated. It is the one place where the model equation
-$\bar y^{\mathrm r}=\alpha^*+\bar x^{\mathrm r\top}\bstar+\bar\varepsilon$ enters.
+
+\emph{Pointwise bound.} Both factors lie in $(0,1]$, so
+$1-\mathsf a_\sigma\mathsf a_\mu(x)=(1-\mathsf a_\sigma)+\mathsf a_\sigma\{1-\mathsf a_\mu(x)\}\le(1-\mathsf a_\sigma)+\{1-\mathsf a_\mu(x)\}$.
+Put $\mathsf q:=\sigma^2/\sigma_\dagger^2$. Since $0<\mathsf a_\sigma\le1$, we have $\mathsf a_\sigma\ge\mathsf a_\sigma^4=4\mathsf q/(1+\mathsf q)^2$, so
+\[
+  1-\mathsf a_\sigma\le1-\frac{4\mathsf q}{(1+\mathsf q)^2}=\frac{(\mathsf q-1)^2}{(\mathsf q+1)^2}\le(\mathsf q-1)^2 .
+\]
+Since $1-e^{-u}\le\min\{1,u\}$ for $u\ge0$ and $\sigma^2+\sigma_\dagger^2\ge\sigma_\dagger^2$,
+\[
+  1-\mathsf a_\mu(x)\le\min\Big\{1,\frac{\Delta(x)^2}{4(\sigma^2+\sigma_\dagger^2)}\Big\}\le\min\Big\{1,\frac{\Delta(x)^2}{4\sigma_\dagger^2}\Big\}.
+\]
+Adding the two bounds and integrating over $\Px$ gives the claim. The argument uses neither the linearity of
+$\mu^\dagger$ nor the model equation.
+
+\par(b) The set $S$ consists of retained columns, and $X_j=P^\perp_{\one}\Xr_j/d_j$ for every retained column $j$,
+by~\eqref{eq:standardise}. The $i$-th coordinate of $P^\perp_{\one}\Xr b$ is $(x_i-\bar x^{\mathrm r})^\top b$ for every
+$b\in\R^p$. Since $\beta(\vartheta)$ has coordinates $\vartheta_j/d_j$ on $S$ and $0$ elsewhere,
+\[
+  P^\perp_{\one}\Xr\beta(\vartheta)=\sum_{j\in S}(\vartheta_j/d_j)\,P^\perp_{\one}\Xr_j=X_S\vartheta=\hat\mu .
+\]
+The model equation gives $\bar y^{\mathrm r}=\alpha^*+\bar x^{\mathrm r\top}\bstar+\bar\varepsilon$; this is the one place where it
+enters. With $\hat\alpha=\bar y^{\mathrm r}-\bar x^{\mathrm r\top}\beta(\vartheta)$, for every $i$,
+\[
+  \Delta_i=\hat\alpha+x_i^\top\beta(\vartheta)-\alpha^*-x_i^\top\bstar
+  =\bar\varepsilon+(x_i-\bar x^{\mathrm r})^\top\{\beta(\vartheta)-\bstar\},
+\]
+that is, $\Delta=\bar\varepsilon\one+P^\perp_{\one}\Xr\beta(\vartheta)-P^\perp_{\one}\Xr\bstar=\bar\varepsilon\one+(\hat\mu-\mu)$. Both $\hat\mu$
+and $\mu$ lie in the range of $P^\perp_{\one}$, so $\one^\top(\hat\mu-\mu)=0$, and
+$\norm{\Delta}^2=n\bar\varepsilon^2+\norm{\hat\mu-\mu}^2$ by Pythagoras' theorem. Here $\mu=P^\perp_{\one}\Xr\bstar$ is formed from
+the raw design with all $p$ columns, and no step uses that the columns of $\supp\bstar$ are retained; so the identities hold whether or
+not columns of $\supp\bstar$ have been removed.
 \end{proof}
 
 Part~(b) is used only with $f^\dagger=f^*$, in the proof of Theorem~\ref{thm:th-dist}; Section~\ref{sec:B-proof-M} uses

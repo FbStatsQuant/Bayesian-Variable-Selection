@@ -30,7 +30,7 @@ $\Sz$, $\sz$ & true model $\supp\bstar$ and its size & \eqref{eq:th-truth} \\
 $\Px$, $\zeta$, $\zeta_j$ & law of $x$; standardised row, $\zeta_j=(x_j-\E x_j)/\sd(x_j)$ & Sec.~\ref{sec:theory-setting} \\
 $\P^*$, $\E^*$ & law of the data and its expectation & Sec.~\ref{sec:theory-setting} \\
 $\phi(\cdot\,;\mu,\sigma^2)$ & $\Normal(\mu,\sigma^2)$ density & Sec.~\ref{sec:theory-setting} \\
-$b_j$, $\bbmin$ & standardised effect $\abs{\beta^*_j}\sd(x_j)/\sigs$; its minimum over $\Sz$ & \eqref{eq:th-beff} \\
+$b_j$, $\bbmin$ & standardised effect $\abs{\beta^*_j}\sd(x_j)/\sigs$; its minimum over $\Sz$ ($+\infty$ if $\Sz=\emptyset$) & \eqref{eq:th-beff} \\
 $P^\perp_{\one}$ & centring matrix $I_n-n^{-1}\one_n\one_n^\top$ & \eqref{eq:standardise} \\
 $d_j$, $\DX$, $s_y$ & sample s.d.\ of $\Xr_j$, $\DX=\operatorname{diag}(d_j)$, sample s.d.\ of $\yr$ (divisor $n-1$) & \eqref{eq:standardise} \\
 $X$, $X_j$, $y$ & standardised design, its column $j$ ($\norm{X_j}^2=n-1$), standardised response & \eqref{eq:standardise} \\
@@ -68,7 +68,7 @@ $\varphi$, $C_\beta$, $n_\beta$, $j_0$ & square root of the eigenvalue floor $\v
 $C_q$ & $2\{s(A+2)+4\}/\log2$ & Remark~\ref{rem:th-thresholds} \\
 $q_n(M)$, $q_n$ & window $\min\{p,\lceil C_qM\log n\rceil\}$; $q_n=q_n(1)$, used in Sections~\ref{sec:B-design} and~\ref{sec:B-proof-S} & Lemma~\ref{lem:B-window} \\
 $c_H$, $M_0$, $n_0(M)$ & constants and threshold of Theorem~\ref{thm:th-dist} & \eqref{eq:B-D-constants}, Sec.~\ref{sec:B-proof-D} \\
-$C_{\mathrm{fd}}$, $c_0(k,A)$, $C_{\rm sel}(s,A)$ & constant of Proposition~\ref{prop:B-fd}; $c_0(k,A)=\max\{4C_{\rm fd},32[k(A+1)+2]\}$; $C_{\rm sel}(s,A)=4\sqrt{c_0(s,A)}$ & \eqref{eq:B-csel} \\
+$C_{\rm fd}(k,A)$, $c_0(k,A)$, $C_{\rm sel}(s,A)$ & $C_{\rm fd}(k,A)=2k+3[Aj_0(k)+k+\log\{j_0(k)+1\}+1]$ with $j_0(k)=\lceil(2A+1)k\rceil+1$; $c_0(k,A)=\max\{4C_{\rm fd}(k,A),32[k(A+1)+2]\}$; $C_{\rm sel}(s,A)=4\sqrt{c_0(s,A)}$ & \eqref{eq:B-csel} \\
 $J_n$ & true predictors whose effect clears the threshold & Theorem~\ref{thm:th-select}(a) \\
 $K_\varepsilon$, $n'_\varepsilon$ & constants of the statement $\OP(r_n)$ & Remark~\ref{rem:th-thresholds} \\
 $\underline b$ & fixed lower bound on $\bbmin$ & Corollary~\ref{cor:th-fixed} \\
@@ -123,11 +123,15 @@ $\mathcal E^{\rm if}_t$, $\mathcal E^{\rm tr}_t$, $\mathcal E^{\rm int}_t$, $\ma
 $\kappa_0$, $c_{\rm ct}$, $C_{\rm ct}$, $C'_{\rm ct}$, $M_{\rm ct}$, $n_{\rm ct}$ & constants of the contraction result & Proposition~\ref{prop:B-contract} \\
 (P), (DG), (W); (H$_n$) & conclusions of Lemma~\ref{lem:B-des}; hypothesis of Lemma~\ref{lem:B-floor} & Sec.~\ref{sec:B-design} \\
 $\mathcal X_n$, $\mathcal X^{\rm BM}_n$, $\mathbf c$ & classes of fixed designs and their constants $(\mathsf B,\varphi_0,g_0,c_{\rm bm})$ & Lemma~\ref{lem:B-unif} \\
-$\delta^{\rm inc}$, $\delta^{\rm ex}$; $K_\eta$, $N_\eta$ & fixed-design losses for inclusion and exact selection; their uniform constants & Lemma~\ref{lem:B-unif} \\
+$\delta^{\rm inc}$, $\delta^{\rm ex}$; $K_\eta$, $N_\eta$ & fixed-design losses for inclusion and exact selection; common multiplier and onset at level $\eta$ & Lemma~\ref{lem:B-unif}; Proposition~\ref{prop:B-fd} \\
 $C_\star$, $C'_\star$, $c_\star$, $M_{0\star}$, $n_{0\star}$ & constants of the unit-noise problem & \eqref{eq:B-D-constants} \\
 $\mathrm{Bad}_t$, $\mathcal F_n$, $\mathcal E^{\rm const}$ & bad set of draws; failure event of Theorem~\ref{thm:th-dist}; $\{\yr\text{ constant}\}$ & Sec.~\ref{sec:B-proof-D} \\
 $\delta^{(a)}_n$, $\delta^{(b)}_n$ & $1-\Pi(S\supseteq J_n\mid\Dn)$; $1-\Pin{\Sz}$ & Sec.~\ref{sec:B-proof-S} \\
-$n_{\rm E}$, $C_{\rm E}$ & constants of Proposition~\ref{prop:B-fd-exp} & Proposition~\ref{prop:B-fd-exp} \\
+$n_{\rm E}$, $C_{\rm E}$ & constants of Proposition~\ref{prop:B-fd-exp}: $n_{\rm E}=n_{\rm fd}$, and $C_{\rm E}$ of Lemma~\ref{lem:B-aux-fd} & Proposition~\ref{prop:B-fd-exp}; Lemma~\ref{lem:B-aux-fd} \\
+$n_{\rm s}$; $n_{\rm fd}$ & first index of a sequence of fixed designs; onset of Lemma~\ref{lem:B-aux-fd} & Proposition~\ref{prop:B-fd}; \eqref{eq:B-fd-nfd} \\
+$\bar s$; $C_X$, $M_X$, $n_X$; $C_T$ & bound on $\sz$ in Lemma~\ref{lem:B-aux-core}; its constants; $C_T=4[34(A+7)+8]$ & \eqref{eq:B-aux-CX}, \eqref{eq:B-aux-nX}; Proposition~\ref{prop:B-contract} \\
+$\bar a_n$; $\mathsf e$, $\mathsf y$, $\hat b$, $\mathsf Q_S$, $\mathsf q(S)$ & $a_0+n/2$; for a fixed design, $P^\perp_{\one}e$, $P^\perp_{\one}\yr=\mu+\mathsf e$, $b_0s_y^2$, $\mathsf y^\top(I-\mathsf M_S)\mathsf y$, $w(\abs S)\mathsf D_S^{-1/2}(2\hat b+\mathsf Q_S)^{-\bar a_n}$ & Lemma~\ref{lem:B-aux-mix}; Sec.~\ref{sec:B-cited-proofs} \\
+$\mathsf M^{(c)}_T$; $\mathsf m_c(S;u)$ & ridge matrix $X_T\{G_T+(c/n)(G_T+I)\}^{-1}X_T^\top$, $\mathsf M^{(1)}_T=\mathsf M_T$; a probability density on $\one^\perp$ & Lemmas~\ref{lem:B-aux-ridge} and~\ref{lem:B-aux-mix} \\
 $\mu_x$, $\Sigma$, $c_{xy}$, $\sigma_y^2$, $\Upsilon$, $\sigma^2_S$, $\rho^2_S$ & population moments and least-squares risks of the candidate problem & Sec.~\ref{sec:B-proof-M} \\
 $\hat\Sigma$, $\hat c_{xy}$, $Y_c$, $\mathrm{RSS}_S$, $\check X_S$ & sample moments (divisor $n-1$), centred response, residual sum of squares, $[\one,\Xr_S]$ & Sec.~\ref{sec:B-proof-M} \\
 $u$, $u_i$, $U$; $\mathcal B_0$, $\mathcal B_1$; $\mathsf V$ & pseudo-true residual, its copies and their vector; probability-one events; $\E\norm{\check xu}^2$ & Sec.~\ref{sec:B-proof-M} \\

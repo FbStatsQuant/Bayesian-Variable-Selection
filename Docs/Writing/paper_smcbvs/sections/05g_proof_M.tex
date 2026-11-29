@@ -15,7 +15,8 @@ facts, deterministic bounds on the scores, the almost-sure limits of the sample 
 logarithm for the score. Theorem~\ref{thm:th-mis} is then proved in the order (ii), (i), (iii), because the proof of
 part~(ii) is used in the proofs of parts~(i) and~(iii). Lemma~\ref{lem:B-red} shows that the candidate problem of
 Corollary~\ref{cor:th-many} is a problem of the kind treated in Theorems~\ref{thm:th-dist} and~\ref{thm:th-select}, and
-the corollary follows.
+the corollary follows. The section ends with Lemma~\ref{lem:B-aux-below}, the two-candidate example behind the sentence
+that follows Corollary~\ref{cor:th-many}.
 
 \paragraph{Setting and notation under Assumption~\ref{a:th-mom}.} Throughout the proof of
 Theorem~\ref{thm:th-mis}, Assumption~\ref{a:th-mom}(a) holds. Write $p_{\mathcal C}:=\abs{\mathcal C}$,
@@ -544,4 +545,87 @@ $\max_{j\in J_n^{\mathcal C}}(1-\PIP_j)=\OP(r_n)$, vacuously if $J_n^{\mathcal C
 $1-\Pi(\Sz^{\mathcal C}\mid\Dn^{\mathcal C})=\OP(r_n)$, the PIP bound and $\P^*(\HPM=\MPM=\Sz^{\mathcal C})\to1$ (along
 $n\ge n_\beta$ of the candidate problem). Thresholds: Remark~\ref{rem:th-thresholds} with the candidate-problem $n_{C_q+1}$ and
 $n_\beta$.
+\end{proof}
+
+\paragraph{A signal below the threshold.} The next lemma proves the statement that follows
+Corollary~\ref{cor:th-many}: some lower bound on the constant $C_\beta$ of Assumption~\ref{a:th-id}(b) is needed. In the
+example the candidates are all the predictors, so the candidate problem is the linear model itself, with
+$\Sz^{\mathcal C}=\Sz$, $\sigma_{\mathcal C}=\sigs$ and $b^{\mathcal C}_j=b_j$.
+
+\begin{lemma}[Two candidates, one signal below the threshold]\label{lem:B-aux-below}
+Let $p=2$ and fix $C_\beta\in(0,\sqrt2)$. For each $n\ge4$ let the rows $(x_i,\yr_i)$, $i\le n$, be i.i.d.\ with
+\[
+  x=(x_1,x_2)^\top\sim\Normal_2(0,I_2),\qquad \yr=\beta_n\,x_1+\varepsilon,\qquad
+  \beta_n:=C_\beta\sqrt{\frac{\log(2\sqrt n)}n},
+\]
+where $\varepsilon\sim\Normal(0,1)$ is independent of $x$.
+Then $\Sz=\{1\}$, $\sigs=1$, $b_1=\bbmin=\beta_n$, Assumption~\ref{a:th-id}(a) holds with $\varphi=1$, and
+Assumption~\ref{a:th-id}(b) holds, with equality, with this $C_\beta$ and $p=2$. Moreover
+\[
+  \Pin{\Sz}\to0\quad\text{in $\P^*$-probability, and}\quad \E^*\Pin{\Sz}\to0 .
+\]
+More precisely, for every $\kappa<\tfrac12-C_\beta^2/4$, $\P^*\{\Pin{\Sz}\le n^{-\kappa}\}\to1$.
+\end{lemma}
+
+So the example satisfies every hypothesis of Theorem~\ref{thm:th-select}(b), and of
+Corollary~\ref{cor:th-many}(ii)(b) with $\mathcal C=\{1,2\}$, except $C_\beta>C_{\rm sel}$ (Assumptions~\ref{a:th-gl}
+to~\ref{a:th-bs} hold with $s=1$, any $A\ge1$ and fixed constants, because $x$ is standard Gaussian and
+$\beta_n\to0$), and the conclusion fails. The value $\sqrt2$ is where the gain of the true predictor in the log score,
+about $\tfrac n2b_1^2=\tfrac12C_\beta^2\log(p\sqrt n)$, equals its cost, which is $\log(p\sqrt n)$ up to a constant: the
+prior odds of about $1/(2p)$ and the Occam factor $n^{-1/2}$ (Section~\ref{sec:model-prior}). This is the scaling of
+the extended information criterion of \citet{ChenChen2008}.
+
+\begin{proof}
+The statements about $\Sz$, $b_1$ and Assumption~\ref{a:th-id} are immediate: $\sd(x_1)=1$, $\Corr(x)=I_2$, and
+$\log(p\sqrt n)=\log(2\sqrt n)$. With probability one both columns and the response are not constant, so the data are
+in the proof domain, $K=2$, and Lemma~\ref{lem:B-score} applies with $p=2$.
+
+\emph{Step 1 (posterior odds against the empty model).} By~\eqref{eq:modelprior}, $w(0)=\tfrac12$ and
+$w(1)=\tfrac16$. Since $G_{\{1\}}=n-1$, Lemma~\ref{lem:B-score}(b) gives
+$\mathsf D_{\{1\}}=\upsilon_n(n-1)=n$. Also $\SSq_\emptyset=n-1$, and, by Lemma~\ref{lem:B-score}(f),
+$\SSq_{\{1\}}\ge\norm{(I-P_{X_1})y}^2=(n-1)(1-\hat r^2)$, where $\hat r:=X_1^\top y/(n-1)$ is the sample correlation of
+$\Xr_1$ and $\yr$. Almost surely $\hat r^2<1$: equality holds only if $P^\perp_{\one}\yr$ is a multiple of $X_1$, and,
+given the design, $P^\perp_{\one}\yr$ has a normal law on $\one^\perp$ with covariance $P^\perp_{\one}$, where
+$\dim\one^\perp=n-1\ge3$. For $c\ge0$ and $a\ge a'>0$, $(c+a)/(c+a')\le a/a'$. So, when $\hat r^2<1$,
+Lemma~\ref{lem:B-score}(a) gives
+\begin{equation*}
+  \Pin{\Sz}\le\frac{\Pin{\{1\}}}{\Pin{\emptyset}}
+  =\frac{w(1)}{w(0)}\,\mathsf D_{\{1\}}^{-1/2}\Big(\frac{2b_0+\SSq_\emptyset}{2b_0+\SSq_{\{1\}}}\Big)^{a_0+n/2}
+  \le\frac1{3\sqrt n}\,(1-\hat r^2)^{-(a_0+n/2)} .
+\end{equation*}
+
+\emph{Step 2 (the sample correlation).} Since $P^\perp_{\one}\Xr_1=d_1X_1$,
+$P^\perp_{\one}\yr=\beta_nd_1X_1+P^\perp_{\one}\varepsilon$, where $\varepsilon$ now denotes the noise vector. With
+$\mathsf z_n:=X_1^\top\varepsilon/\sqrt{n-1}$,
+\[
+  \sqrt{n-1}\,\hat r=\frac{X_1^\top P^\perp_{\one}\yr}{s_y\sqrt{n-1}}=\frac{\sqrt{n-1}\,\beta_nd_1+\mathsf z_n}{s_y} .
+\]
+Given the design, $\mathsf z_n\sim\Normal(0,1)$, because $\norm{X_1}^2=n-1$; so $\mathsf z_n\sim\Normal(0,1)$. Choose
+$\eta\in(0,1)$ with $\theta:=(1+\eta)^5C_\beta^2/2<1$, and let
+\[
+  \mathcal A_n:=\big\{d_1^2\le1+\eta\big\}\cap\big\{s_y^2\ge(1+\eta)^{-1}\big\}\cap\big\{\mathsf z_n^2\le\log\log n\big\}.
+\]
+Then $\P^*(\mathcal A_n)\to1$. Indeed, $d_1^2\to1$ in probability by the law of large numbers. By the triangle
+inequality, $s_y\ge s_\varepsilon-\beta_nd_1$, where $s_\varepsilon^2:=\norm{P^\perp_{\one}\varepsilon}^2/(n-1)\to1$ in
+probability and $\beta_n\to0$. And $\P(\mathsf z_n^2>\log\log n)\to0$. On $\mathcal A_n$, by
+$(u+z)^2\le(1+\eta)u^2+(1+\eta^{-1})z^2$ and $(n-1)\beta_n^2\le C_\beta^2\log(2\sqrt n)$,
+\[
+  (n-1)\hat r^2\le\tau_n:=(1+\eta)^3C_\beta^2\log(2\sqrt n)+(1+\eta)(1+\eta^{-1})\log\log n ,
+\]
+a deterministic sequence with $\tau_n/n\to0$.
+
+\emph{Step 3 (conclusion).} Let $n$ be so large that $\tau_n/(n-1)\le\eta/(1+\eta)$ and $(2a_0+n)/(n-1)\le1+\eta$. On
+$\mathcal A_n$ then $1/(1-\hat r^2)\le1+\eta$, and, by $-\log(1-x)\le x/(1-x)$,
+\[
+  \Big(a_0+\frac n2\Big)\{-\log(1-\hat r^2)\}\le\frac{2a_0+n}{2(n-1)}\,(1+\eta)\,(n-1)\hat r^2\le\frac{(1+\eta)^2}2\,\tau_n
+  =\theta\log(2\sqrt n)+c_\eta\log\log n ,
+\]
+with $c_\eta:=(1+\eta)^3(1+\eta^{-1})/2$. By Step~1, on $\mathcal A_n$,
+\[
+  \log\Pin{\Sz}\le-\log3-\tfrac12\log n+\theta\log2+\tfrac\theta2\log n+c_\eta\log\log n
+  \le-\tfrac12(1-\theta)\log n+c_\eta\log\log n .
+\]
+The right side is deterministic and tends to $-\infty$. So $\Pin{\Sz}\to0$ in probability, and in expectation because
+$0\le\Pin{\Sz}\le1$. For the last statement, given $\kappa<\tfrac12-C_\beta^2/4$ choose $\eta$ so small that
+$\tfrac12(1-\theta)>\kappa$; the right side is then below $-\kappa\log n$ for all large $n$.
 \end{proof}

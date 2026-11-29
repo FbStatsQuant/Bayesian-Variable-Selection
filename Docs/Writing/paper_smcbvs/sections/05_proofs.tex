@@ -1,8 +1,9 @@
 % sections/05_proofs.tex -- Appendix B: proofs of the results of Section 3.
 % Owner: Writing Department (proofs appendix task).  Included by main.tex after Appendix A.
 % Equations are numbered (B.1), (B.2), ...; lemmas, propositions and remarks B.1, B.2, ... (theorem counter).
-% The parts are kept in separate files: notation (05a), deterministic tools (05b), results used without proof (05c),
-% random design (05d), proofs of Theorem 3.1 (05e), of Theorem 3.3 and Corollary 3.5 (05f), of Theorem 3.6 and Corollary 3.7 (05g).
+% The parts are kept in separate files: notation (05a), deterministic tools (05b), results used by the assemblies (05c),
+% random design (05d), proofs of Theorem 3.1 (05e), of Theorem 3.3 and Corollary 3.5 (05f), of Theorem 3.6 and Corollary 3.7 (05g),
+% proofs of the results of 05c (05h).
 
 \clearpage
 \section{Proofs}\label{sec:proofs}
@@ -11,11 +12,14 @@
 
 This appendix proves the results of Section~\ref{sec:theory}. Section~\ref{sec:B-notation} collects the notation and
 the conventions that all proofs share. Section~\ref{sec:B-tools} gives deterministic tools,
-Section~\ref{sec:B-cited} the results that the proofs use without proof, and Section~\ref{sec:B-design} the lemmas on
-the random design. Sections~\ref{sec:B-proof-D}, \ref{sec:B-proof-S} and~\ref{sec:B-proof-M} prove
+Section~\ref{sec:B-cited} states the results on which the proofs of Theorems~\ref{thm:th-dist}
+and~\ref{thm:th-select} rest, and Section~\ref{sec:B-design} gives the lemmas on the random design. Sections~\ref{sec:B-proof-D}, \ref{sec:B-proof-S} and~\ref{sec:B-proof-M} prove
 Theorem~\ref{thm:th-dist}, Theorem~\ref{thm:th-select} with Corollary~\ref{cor:th-fixed}, and Theorem~\ref{thm:th-mis}
 with Corollary~\ref{cor:th-many}. The proof of Theorem~\ref{thm:th-mis} uses only Sections~\ref{sec:B-notation}
 and~\ref{sec:B-tools}; Corollary~\ref{cor:th-many} also uses Theorems~\ref{thm:th-dist} and~\ref{thm:th-select}.
+Section~\ref{sec:B-proof-M} ends with the example behind the sentence that follows Corollary~\ref{cor:th-many}
+(Lemma~\ref{lem:B-aux-below}). Section~\ref{sec:B-cited-proofs} proves the results of Section~\ref{sec:B-cited},
+using only Sections~\ref{sec:B-notation}--\ref{sec:B-cited} and auxiliary lemmas of its own.
 
 \IfFileExists{sections/05a_notation.tex}{\input{sections/05a_notation}}{}
 \IfFileExists{sections/05b_tools.tex}{\input{sections/05b_tools}}{}
@@ -24,3 +28,4 @@ and~\ref{sec:B-tools}; Corollary~\ref{cor:th-many} also uses Theorems~\ref{thm:t
 \IfFileExists{sections/05e_proof_D.tex}{\input{sections/05e_proof_D}}{}
 \IfFileExists{sections/05f_proof_S.tex}{\input{sections/05f_proof_S}}{}
 \IfFileExists{sections/05g_proof_M.tex}{\input{sections/05g_proof_M}}{}
+\IfFileExists{sections/05h_cited_proofs.tex}{\input{sections/05h_cited_proofs}}{}

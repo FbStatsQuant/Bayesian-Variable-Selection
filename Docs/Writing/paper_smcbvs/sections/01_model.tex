@@ -50,7 +50,7 @@ $n-1$. The method works with
 \begin{equation}\label{eq:standardise}
   X:=P^\perp_{\one}\Xr \DX^{-1},\qquad y:=P^\perp_{\one}\yr/s_y .
 \end{equation}
-Every column $x_j$ of $X$ then has mean zero and $\norm{x_j}^2=n-1$, and $y^\top y=n-1$. Everything below is
+Every column $X_j$ of $X$ then has mean zero and $\norm{X_j}^2=n-1$, and $y^\top y=n-1$. Everything below is
 therefore unchanged when $\yr$ or a column of $\Xr$ is replaced by a non-constant affine function of itself. Centring
 removes the intercept, which has no prior. We write $\theta$ for coefficients and $v$ for the residual variance on the standardised
 scale, and $\beta$ and $\sigma^2$ for their counterparts in the original units: $\beta_j:=s_y\theta_j/d_j$,
@@ -138,7 +138,7 @@ $\HPM$ maximises $\pis{S}$, and the median probability model is $\MPM:=\{j:\PIP_
 SMC-BVS samples models only; given a model $S$, draws of $(\theta_S,v)$ from~\eqref{eq:condpost}, mapped to the
 original units as above, give posterior draws of $(S,\beta,\sigma^2)$.
 
-The score shows the price a predictor pays to enter. If $x_j$ is orthogonal to the columns of $X_S$, adding $j$ to
+The score shows the price a predictor pays to enter. If $X_j$ is orthogonal to the columns of $X_S$, adding $j$ to
 a model of size $k$ changes $F$ by
 \[
   -\log\frac{2p-1-k}{k+1}\;-\;\frac12\log n\;-\;\Big(a_0+\frac n2\Big)\log\frac{2b_0+\SSq_{S\cup\{j\}}}{2b_0+\SSq_S}:

@@ -39,7 +39,7 @@ On $\mathcal E_{\rm des}(q)$:
       \item[(DG)] $\mathsf D_{S\cup J}/\mathsf D_S\ge\{c_D(n+1)\}^{\abs J}$ for all disjoint $S,J\subseteq\set p$ with
         $\abs{S\cup J}\le q'$;
       \item[(ND)] (ND; $c_D,m$) holds for $\Sz$ for every integer $m\ge0$ with $\min\{p,\sz+m\}\le q'$;
-      \item[(W)] if $q=q_n(M)$, Assumption~\ref{a:th-sparse} holds and $t\le M\log n$, then
+      \item[(W)] if $q=q_n(M)$ with $M\ge1$, Assumption~\ref{a:th-sparse} holds and $0\le t\le M\log n$, then
         $\min\{p,\sz+m_n(t)\}\le q_n(M)$, so (ND; $c_D,m_n(t)$) holds.
     \end{itemize}
 \end{enumerate}
@@ -52,8 +52,10 @@ $p\ge1$, $4p\,e^{-c_1n/L^4}+e^{-c_2n/L^4}\le5p\,e^{-c_2n/L^4}$. The second sente
 Proposition~\ref{prop:B-conc}(d); its proof uses $q_n(M)\le C_qM\log n+1\le C_q\sqrt n+1$, because $M\log n\le\sqrt n$,
 and $\log\{ep/q_n(M)\}\le1+A\log n$.
 \par(i) On $\mathcal E_1$, $d_j^2\ge\Var(x_j)/2>0$ for every $j$, and $\vartheta^*_j=d_j\beta^*_j$.
-\par(ii) This is the definition of $\mathcal E_2(q)$. Every $w\in\R^p$ with at most $q$ nonzero entries has
+\par(ii) The first inequality is the definition of $\mathcal E_2(q)$. Every $w\in\R^p$ with at most $q$ nonzero entries has
 $\abs{\supp w}\le q'$, so ``at most $q$'' and ``at most $q'$'' are the same condition.
+For the second inequality take $a=-w^\top\bar\zeta$ in that definition. Its left side is then
+$w^\top\hat\Sigma^\zeta w$ and its right side is at least $\tfrac12\Var(w^\top\zeta)=\tfrac12 w^\top\Corr(x)w$.
 \par(iii) Proposition~\ref{prop:B-conc}(e).
 \par(iv) Proposition~\ref{prop:B-conc}(b). For $\mu$ the argument is the triangle inequality
 $\norm{\mu}\le\sum_{j\in\Sz}\abs{\beta^*_j}d_j\sqrt{n-1}$, with $d_j^2\le2\Var(x_j)$ and $\abs\Sz\le s$.
@@ -198,6 +200,44 @@ Assumption~\ref{a:th-subg} and $n_B$ enter only the probability bound~(o). In ge
 $(d_j\beta^*_j)^2\ge\sigs^2b_j^2/2$ for every $j$.
 \end{remark}
 
+\begin{remark}[The constant $C_{\rm sel}$]\label{rem:B-csel}
+\emph{How it enters.} Theorem~\ref{thm:th-select} assumes $C_\beta>C_{\rm sel}(s,A)$, where $C_\beta$ multiplies
+$\sqrt{\log(p\sqrt n)/n}$ in the lower bound on $\varphi\,b_j$ (Assumption~\ref{a:th-id}(b) and the set $J_n$).
+Propositions~\ref{prop:B-fd} and~\ref{prop:B-fd-exp} need a constant $c_{\rm bm}>c_0(\sz,A)$ in the fixed-design
+condition $\vartheta^{*2}_j\ge c_{\rm bm}\log n/(n\varphi_0^2)$. Step~5 of the proof of Lemma~\ref{lem:B-floor} passes
+from the first condition to the second with $c_{\rm bm}=c_\beta=C_\beta^2/16$. The factor $16$ is a product of three
+losses: $2$, because $\vartheta^{*2}_j\ge b_j^2/2$ on $\mathcal E_1$; $4$, because $\varphi_0=\varphi/2$; and $2$, because
+$\log(p\sqrt n)\ge\tfrac12\log n$. Hence
+\[
+  C_\beta>C_{\rm sel}(s,A)=4\sqrt{c_0(s,A)}\iff c_\beta>c_0(s,A),\qquad\text{and}\quad c_0(s,A)\ge c_0(\sz,A)\ \text{ for }\sz\le s .
+\]
+So $C_\beta>C_{\rm sel}(s,A)$ is sufficient for Theorem~\ref{thm:th-select}, for every $2\le p\le n^A$ and every
+$\sz\in\{1,\dots,s\}$. It is not necessary and $C_{\rm sel}$ is not sharp: each step of the argument is conservative.
+In the other direction, Lemma~\ref{lem:B-aux-below} shows that a constant below $\sqrt2$ is not sufficient.
+
+\emph{Values.} For $s=5$ and $A=2$: $j_0(5)=26$ and
+$C_{\rm fd}(5,2)=10+3\,(52+5+\log27+1)=184+3\log27=193.887\ldots$, so $4C_{\rm fd}(5,2)=736+12\log27=775.5500\ldots$,
+which exceeds $32\,(5\cdot3+2)=544$. Hence $c_0(5,2)=736+12\log27\approx775.55$ and
+$C_{\rm sel}(5,2)=4\sqrt{c_0(5,2)}=111.394\ldots$. Theorem~\ref{thm:th-select} assumes the strict inequality
+$C_\beta>C_{\rm sel}(5,2)$, so $C_\beta\ge111.4$ suffices. The second term of the maximum is the larger one for small
+$k$ and $A$: $c_0(1,1)=128>4C_{\rm fd}(1,1)=80+12\log5\approx99.3$.
+
+\emph{When $p$ is a power of $n$.} The third loss is needed only when $p$ is small. If $p\ge n^{a}$ at the $n$
+considered, for a fixed $a\in[0,A]$, then $\log(p\sqrt n)\ge(a+\tfrac12)\log n$, and the display in Step~5 gives
+$J_n\subseteq J^{\rm samp}_n(c)$ with $c=(2a+1)C_\beta^2/16$. The proof of Theorem~\ref{thm:th-select} (Section~\ref{sec:B-proof-S}) uses $c_\beta$ only
+through $c_\beta>c_0(s,A)$, this inclusion and (BM; $c_\beta$). So, for such $p$, it goes through with $c$ in place of
+$c_\beta$ whenever
+\[
+  C_\beta>\frac{C_{\rm sel}(s,A)}{\sqrt{2a+1}}=\sqrt{\frac{8\,c_0(s,A)}{a+1/2}} .
+\]
+For $p=n^2$ (so $a=A=2$) and $s=5$ this is $C_\beta>C_{\rm sel}(5,2)/\sqrt5=\sqrt{8\,c_0(5,2)/2.5}=49.817\ldots$; the
+inequality is strict, so $C_\beta\ge49.82$ suffices (the cutoff is approximately $49.8$). Both cutoffs are in the units
+of Assumption~\ref{a:th-id}(b), as multipliers of $\sqrt{\log(p\sqrt n)/n}$ in a lower bound on $\varphi\,\bbmin$, and
+both come from the same conservative argument: $C_\beta\ge111.4$ is sufficient for every $2\le p\le n^2$, and
+$C_\beta\ge49.82$ is shown to be sufficient only when $p=n^2$. Theorem~\ref{thm:th-select} is stated and proved with
+$C_{\rm sel}(s,A)$; the smaller value is not used.
+\end{remark}
+
 \paragraph{Classes of fixed designs.} Fix an integer $\sz\ge1$, $A\ge1$ and constants
 $\mathbf c=(\mathsf B,\varphi_0,g_0,c_{\rm bm})$ with $\mathsf B>0$, $0<\varphi_0\le1$, $g_0>0$ and $c_{\rm bm}>c_0(\sz,A)$. For $n\ge3$ and $2\le p\le n^A$
 let $\mathcal X_n(p)$ be the set of fixed designs $(X,\vartheta^*)$ with $X\in\R^{n\times p}$ and
@@ -223,33 +263,7 @@ every $n\ge N_\eta$
 \end{lemma}
 
 \begin{proof}
-\emph{Step 1 (the classes are eventually nonempty).} Let $n_{\rm w}=n_{\rm w}(\sz,A,\mathbf c)$ be the least integer
-$n_{\rm w}\ge\max\{3,2\sz,\sz+2,g_0+1\}$ such that $c_{\rm bm}\log n/(n\varphi_0^2)\le\mathsf B/\sz$ for every $n\ge n_{\rm w}$; it exists because
-$\log n/n$ decreases on $n\ge3$ and tends to $0$. For $n\ge n_{\rm w}$ take $p=\sz+1$, so $2\le p\le n-1\le n^A$; an orthonormal
-family $u_1,\dots,u_p$ in $\{v\in\R^n:\one^\top v=0\}$, which has dimension $n-1\ge p$; $X_j=\sqrt{n-1}\,u_j$; and
-$\vartheta^*_j=\vartheta_\circ$ for $j\le\sz$, $\vartheta^*_j=0$ otherwise, with $\vartheta_\circ^2=\mathsf B/\sz$. Then $P^\perp_{\one}X=X$,
-$\norm{X_j}^2=n-1$ and $G_T=(n-1)I$ for every $T$, so (F$_\lambda$) holds ($1\ge\varphi_0^2$) and (F$_w$) holds
-($n-1\ge g_0$); $\norm{X\vartheta^*}^2=(n-1)\sz\vartheta_\circ^2\le n\mathsf B$; $\sz\le\min(\sz+1,\lfloor n/2\rfloor)=K$; and
-$\min_{j\in\Sz}\vartheta^{*2}_j=\mathsf B/\sz\ge c_{\rm bm}\log n/(n\varphi_0^2)$. So this design $\chi^\circ_n$ lies in
-$\mathcal X^{\rm BM}_n\subseteq\mathcal X_n$.
-\par\emph{Step 2 (the bound, by contradiction).} We prove the first bound; the second is identical, with
-$\mathcal X^{\rm BM}_n$, $\delta^{\rm ex}$ and Proposition~\ref{prop:B-fd}(b). Suppose it fails for some $\eta>0$: for every
-$k\in\N$ and every $N$ there are $n\ge N$ and $\chi\in\mathcal X_n$ with $\P_e\{\delta^{\rm inc}(\chi,e)>k\,r_n\}>\eta$. Choose
-inductively $n_1<n_2<\cdots$ with $n_1\ge n_{\rm w}$ and $\chi_{n_k}\in\mathcal X_{n_k}$ such that
-$\P_e\{\delta^{\rm inc}(\chi_{n_k},e)>k\,r_{n_k}\}>\eta$. Define a sequence $(\chi_n)_{n\ge n_{\rm w}}$ by $\chi_n:=\chi_{n_k}$ if
-$n=n_k$, and $\chi_n:=\chi^\circ_n$ of Step~1 otherwise. Every $\chi_n$ lies in $\mathcal X_n$: at every $n\ge n_{\rm w}$ it has
-dimension $2\le p_n\le n^A$, support size exactly $\sz\le K$, and satisfies (E; $\mathsf B$), (F$_\lambda$; $\varphi_0$) and (F$_w$;
-$g_0$), with common constants. This is a sequence of fixed designs as in Proposition~\ref{prop:B-fd}, with fixed $\sz$
-and unit Gaussian noise, so Proposition~\ref{prop:B-fd}(a) applies along $(\chi_n)$ with this fixed $c_{\rm bm}>c_0(\sz,A)$: there
-are $\mathsf K'$ and $\mathsf N'$ with $\P_e\{\delta^{\rm inc}(\chi_n,e)>\mathsf K'r_n\}\le\eta$ for all $n\ge\mathsf N'$. Take
-$k\ge\mathsf K'$ with $n_k\ge\mathsf N'$: then
-\[
-  \eta<\P_e\{\delta^{\rm inc}(\chi_{n_k},e)>k\,r_{n_k}\}\le\P_e\{\delta^{\rm inc}(\chi_{n_k},e)>\mathsf K'r_{n_k}\}\le\eta,
-\]
-a contradiction. Hence some pair $(\mathsf K,\mathsf N)$ works. Fix it by a rule that uses only the class: the least positive
-integer $\mathsf K$ for which the tail bound holds at every $n$ from some integer $\mathsf N\ge n_{\rm w}$ on, then the least
-such $\mathsf N$. Do the same for the second bound and take the larger $\mathsf K$ and $\mathsf N$; these are $K_\eta$ and
-$N_\eta$. The classes are determined by $(n,\sz,A,\mathbf c)$, so $K_\eta$ and
-$N_\eta$ are functions of $(\eta,\sz,A,\mathbf c)$ only, and not of any particular sequence. They are existence
-constants.
+Apply Proposition~\ref{prop:B-fd}(a) and~(b) at level $\eta$ with its common $K_\eta$ and $N_\eta$, which depend only on $(\eta,\sz,A,\mathbf c)$.
+For $n\ge N_\eta$, each member of $\mathcal X_n$ satisfies the hypotheses of~(a), and each member of $\mathcal X_n^{\rm BM}$ those of~(b).
+Taking the supremum of the respective tail probabilities over each class proves the bounds.
 \end{proof}

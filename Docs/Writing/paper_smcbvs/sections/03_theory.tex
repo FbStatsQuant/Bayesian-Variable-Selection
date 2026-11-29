@@ -51,7 +51,8 @@ of the data, $\E^*$ for its expectation, and $\phi(\cdot\,;\mu,\sigma^2)$ for th
 The size of an effect is measured on the scale of its predictor and of the noise. The \emph{standardised effect} of
 predictor~$j$ and the smallest true one are
 \begin{equation}\label{eq:th-beff}
-  b_j:=\frac{\abs{\beta^*_j}\,\sd(x_j)}{\sigs},\qquad \bbmin:=\min_{j\in\Sz}b_j .
+  b_j:=\frac{\abs{\beta^*_j}\,\sd(x_j)}{\sigs},\qquad \bbmin:=\min_{j\in\Sz}b_j
+  \quad(\min\emptyset:=+\infty).
 \end{equation}
 
 \paragraph{The posterior.} A posterior draw $(S,\theta_S,v)$ on the standardised scale of
@@ -426,7 +427,7 @@ $2\le\abs{\mathcal C}<\infty$.
     $\sigma^2_{\mathcal C}>0$.
   \item (Used only for exact support.) $\E(x_j^2\varepsilon^2_{\mathcal C})<\infty$ for every $j\in\mathcal C$.
 \end{enumerate}
-The results concern $n\ge2\abs{\mathcal C}$, where the cap is $K=\abs{\mathcal C}$.
+The results concern $n\ge2\abs{\mathcal C}$. In this range $K=\abs{\mathcal C}$ whenever all candidate columns are retained.
 \end{assumption}
 
 \emph{In words.} A fixed set of candidate predictors is used, with any joint law of the candidates and the response

@@ -1,19 +1,18 @@
-% sections/05c_cited.tex -- Appendix B.3: definitions and results used without proof.
+% sections/05c_cited.tex -- Appendix B.3: definitions and results used by the assemblies (proved in 05h_cited_proofs).
 
-\subsection{Results used without proof}\label{sec:B-cited}
+\subsection{Results used by the assemblies}\label{sec:B-cited}
 
 The proofs of Theorems~\ref{thm:th-dist} and~\ref{thm:th-select} are assemblies. They rest on the results stated in
-this section, which are used as stated; their proofs are not reproduced in this appendix. The same holds for the
-following items of Section~\ref{sec:B-tools}: Lemma~\ref{lem:B-score}(c), (d) and~(f), the equivariance of the posterior
-under affine maps of the response in the proof of Lemma~\ref{lem:B-scale}(a), the pointwise bound in the proof of
-Lemma~\ref{lem:B-hell}(a), and Lemma~\ref{lem:B-hell}(b). The proof of Theorem~\ref{thm:th-mis} uses, besides
+this section. The statements come first so that Sections~\ref{sec:B-design}--\ref{sec:B-proof-S} can be read without
+interruption; the proofs, which use none of those sections, are in Section~\ref{sec:B-cited-proofs}. The proof of Theorem~\ref{thm:th-mis} uses, besides
 Section~\ref{sec:B-tools}, only the strong law of large numbers \citep{Kolmogorov1933} and the law of the iterated
 logarithm of \citet{HartmanWintner1941}.
 
 The results are used as follows. Propositions~\ref{prop:B-cutoff} and~\ref{prop:B-conc} serve the design lemmas of
 Section~\ref{sec:B-design}. Proposition~\ref{prop:B-contract} serves Theorem~\ref{thm:th-dist}
 (Section~\ref{sec:B-proof-D}). Proposition~\ref{prop:B-fd} serves Theorem~\ref{thm:th-select}, and
-Proposition~\ref{prop:B-fd-exp} its expectation form (Section~\ref{sec:B-proof-S}). Proposition~\ref{prop:B-lb} is the
+Proposition~\ref{prop:B-fd-exp} the bound on the expected posterior loss, Proposition~\ref{prop:B-S-exp}
+(Section~\ref{sec:B-proof-S}). Proposition~\ref{prop:B-lb} is the
 lower bound quoted in Section~\ref{sec:theory}; no proof uses it.
 
 \paragraph{Fixed designs.} A \emph{fixed design} is a pair $(X,\vartheta^*)$ with $X\in\R^{n\times p}$,
@@ -27,7 +26,7 @@ Lemma~\ref{lem:B-score}(e), $\alpha^*$ does not affect the model marginal.
 \begin{definition}[Data-free size cutoff]\label{def:B-msharp}
 Let $p\ge2$ and $\sz\le K=\min(p,\lfloor n/2\rfloor)$. With $w$ of~\eqref{eq:modelprior}, put, for every integer $m$,
 \[
-  R_m:=\sum_{k=m+1}^{K}\binom pk\frac{w(k)}{w(\sz)}\qquad(\text{an empty sum is }0),
+  R_m:=\sum_{k=\max\{0,m+1\}}^{K}\binom pk\frac{w(k)}{w(\sz)}\qquad(\text{an empty sum is }0),
 \]
 the prior mass of the models of size larger than $m$ relative to that of $\Sz$. For real $\varrho$ let
 \[
@@ -128,7 +127,8 @@ $n\ge n_{\rm ct}$, every law of this form at that $n$, and every real $t$ with $
 \end{split}
 \end{equation}
 Moreover, for $\sigs^2=1$ and $\kappa_0=\frac12$, the bound holds with $c_{\rm ct}=\frac12$, $C'_{\rm ct}=33$ and
-$C_{\rm ct}=(C_X^2+C_X/2+1+C_T)^{1/2}$, where $C_T=4[34(A+7)+8]$ and $C_X$ is a constant of the proof, through the following
+$C_{\rm ct}=(C_X^2+C_X/2+1+C_T)^{1/2}$, where $C_T=4[34(A+7)+8]$ and $C_X$ is the constant of~\eqref{eq:B-aux-CX} at $\bar s=\sz$
+(Lemma~\ref{lem:B-aux-core}), through the following
 good event. There are four events:
 \begin{itemize}
   \item $\mathcal E^{\rm if}_t:=\{p_{\mathrm{ret}}\ge2\}\cap(\mathrm E;\mathsf B)\cap(\mathrm C;\mathsf B')\cap(\mathrm{ND};c_D,m_n(t))$;
@@ -148,15 +148,21 @@ the sample mean of the noise, which enters the fitted density through the plug-i
 
 \paragraph{Fixed-design selection.} Consider a sequence of fixed designs $(X_n,\vartheta^*_n)_{n\ge n_{\rm s}}$ with
 unit noise, $\sz\ge1$ fixed, $2\le p=p_n\le n^A$ for a fixed $A\ge1$ ($p\gg n$ allowed), and $\sz\le K$ eventually.
-Let $r_n=\rn$ and
+Let $r_n=\rn$ and, for $k=1,2,\dots$, let $j_0(k):=\lceil(2A+1)k\rceil+1$, so that $j_0(\sz)$ is the $j_0$ of
+Definition~\ref{def:B-fd}. Put
 \begin{equation}\label{eq:B-csel}
 \begin{gathered}
-  c_0(k,A):=\max\{4C_{\rm fd},\ 32[k(A+1)+2]\}\quad(k=1,2,\dots),\\
-  C_{\rm sel}(s,A):=4\sqrt{c_0(s,A)},\qquad c_0(s,A)=\max_{1\le s'_0\le s}c_0(s'_0,A),
+  C_{\rm fd}(k,A):=2k+3\big[A\,j_0(k)+k+\log\{j_0(k)+1\}+1\big],\\
+  c_0(k,A):=\max\{4C_{\rm fd}(k,A),\ 32[k(A+1)+2]\},\\
+  C_{\rm sel}(s,A):=4\sqrt{c_0(s,A)},\qquad c_0(s,A)=\max_{1\le s'_0\le s}c_0(s'_0,A).
 \end{gathered}
 \end{equation}
-where $C_{\rm fd}$ is a numerical constant of the proof of Proposition~\ref{prop:B-fd}. The last equality holds because
-$c_0(k,A)$ is nondecreasing in $k$; in particular $c_0(\sz,A)\le c_0(s,A)$ when $\sz\le s$.
+Both terms of the maximum are nondecreasing in $k$, since $j_0(k)$ is; so $c_0(k,A)$ is nondecreasing in $k$. This gives
+the last equality, and in particular $c_0(\sz,A)\le c_0(s,A)$ when $\sz\le s$. In the proof of
+Proposition~\ref{prop:B-fd} (Section~\ref{sec:B-cited-proofs}), $C_{\rm fd}(\sz,A)\log n$ bounds the noise in the
+directions lost by a model that omits a true predictor, and the second term makes the gain from a true predictor
+exceed its prior and Occam costs. Remark~\ref{rem:B-csel} gives numerical values and shows how $C_{\rm sel}$ enters
+Theorem~\ref{thm:th-select}.
 
 \begin{proposition}[Fixed-design selection: the two conclusions used below]\label{prop:B-fd}
 Fix constants $0<\varphi_0\le1$, $0<g_0<\infty$ and $0\le\mathsf B<\infty$, and suppose that $(X_n,\vartheta^*_n)$ satisfies (E;
@@ -165,8 +171,11 @@ $\mathsf B$), (F$_\lambda$; $\varphi_0$) and (F$_w$; $g_0$) at every $n\ge n_{\r
   \item For every fixed $c_{\rm bm}>c_0(\sz,A)$: $\Pi_{X,\vartheta^*,e}\{S\not\supseteq J^{\rm samp}_n(c_{\rm bm})\}=\OP(r_n)$.
   \item If also (BM; $c_{\rm bm}$) holds at every $n\ge n_{\rm s}$ for a fixed $c_{\rm bm}>c_0(\sz,A)$: $1-\Pi_{X,\vartheta^*,e}(\Sz)=\OP(r_n)$.
 \end{enumerate}
-The thresholds of the $\OP$ statements depend on $(\sz,A,\varphi_0,\mathsf B,g_0)$ and $c_{\rm bm}$, and include
-$n\ge c_{\rm bm}/\{c_{\rm bm}-c_0(\sz,A)\}$.
+For each $\eta>0$, both tail bounds hold with a common multiplier $K_\eta$ and onset $N_\eta$:
+the probability that the respective loss exceeds $K_\eta r_n$ is at most $\eta$ for each
+$n\ge N_\eta$ and each fixed design satisfying the respective hypotheses at that $n$.
+These constants depend only on $(\eta,\sz,A,\varphi_0,\mathsf B,g_0,c_{\rm bm})$,
+with $N_\eta\ge c_{\rm bm}/\{c_{\rm bm}-c_0(\sz,A)\}$.
 \end{proposition}
 
 \begin{proposition}[Fixed-design expectation bound]\label{prop:B-fd-exp}
