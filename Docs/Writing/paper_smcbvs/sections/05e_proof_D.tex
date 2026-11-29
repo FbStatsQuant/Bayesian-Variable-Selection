@@ -1,0 +1,206 @@
+% sections/05e_proof_D.tex -- Appendix B.5: proof of Theorem D.
+
+\subsection{Proof of Theorem~\ref{thm:th-dist}}\label{sec:B-proof-D}
+
+The proof is an assembly. After reduction to unit noise and zero intercept, we apply the contraction bound of
+Proposition~\ref{prop:B-contract} at the level $t=M\log n/C_\star^2$, whose radius is exactly $\epsilon_n$. One design
+event supplies every condition that bound needs, and one union bound gives $n^{-c_HM}$. Data sets with a constant
+column are charged to the design event, so they are counted once.
+
+\paragraph{Reading of Proposition~\ref{prop:B-contract}.} Four conventions are used.
+\begin{itemize}
+  \item[(R-a)] \emph{Per $n$, uniform over laws.} The constants of~\eqref{eq:B-contract} do not depend on the law of the
+    data: at each fixed $n\ge n_{\rm ct}$, \eqref{eq:B-contract} holds for every law of the form of
+    Proposition~\ref{prop:B-contract} at that $n$. So $\Px$, $p$, $\alpha^*$, $\bstar$ and $\sigs$ may change with $n$.
+  \item[(R-b)] \emph{Sparsity.} At each $n$, \eqref{eq:B-contract} is applied with $\sz=\abs{\supp\bstar}\in\{0,\dots,s\}$,
+    and the worst constant over these $s+1$ values is taken.
+  \item[(R-c)] \emph{Monotonicity.} \eqref{eq:B-contract} stays true if $c_{\rm ct}$ is decreased, $C_{\rm ct}$ and
+    $C'_{\rm ct}$ are increased, or $M_{\rm ct}$ and $n_{\rm ct}$ are increased. The constants $B$, $B'$ and $c_D$ are not
+    moved: \eqref{eq:B-contract} is applied at the fixed values below. So one may assume $C_{\rm ct},C'_{\rm ct}\ge1$.
+  \item[(R-d)] \emph{Scale.} By Lemma~\ref{lem:B-scale}, every event below is the same whether it is described with
+    $\yr$ or with $\tilde y^{\mathrm r}=(\yr-\alpha^*\one)/\sigs$. So~\eqref{eq:B-contract} is applied at $\sigs^2=1$ and
+    $\kappa_0=\tfrac12$.
+\end{itemize}
+
+\paragraph{Constants.} Evaluate~\eqref{eq:B-contract} at $\sigs^2=1$ and $\kappa_0=\tfrac12$; at $B=M_E=2s^2\bar b^2$
+and $B'=M_C=2s\bar b^2$; at $c_D=g_0/(1+g_0)$ with $g_0=c_\psi/8$; and take the worst case over
+$\sz\in\{0,\dots,s\}$ (R-b), enlarged as in (R-c). This gives constants $c_\star=\tfrac12$, $C_\star\ge1$, $C'_\star\ge1$,
+$M_{0\star}$ and $n_{0\star}$, all functions of $(s,A,\bar b,c_\psi)$ only; $L$ does not enter them, and $a_0=b_0=0.01$ are
+fixed. The constants of Theorem~\ref{thm:th-dist} are
+\begin{equation}\label{eq:B-D-constants}
+  c_H:=\frac{c_\star}{2C_\star^2}=\frac1{4C_\star^2},\qquad M_0:=\max\{1,\ C_\star^2M_{0\star}\}.
+\end{equation}
+They depend only on $(s,A,c_\psi,\bar b)$, a fortiori only on $(s,A,L,c_\psi,\bar b)$. For the threshold, let $n_B(s,A,L)$
+be as in Proposition~\ref{prop:B-conc}(d), and let $n_R(A,L,c)$ be the least integer $\ge3$ such that
+$10N^A\exp(-c_2N/L^4+c\sqrt N)\le1$ for all $N\ge n_R$; it is finite because the exponent is $-c_2N/L^4+O(\sqrt N)$ and
+$N^A=e^{A\log N}$. Put
+\[
+  n_0^{\rm A}:=\max\{n_{0\star},\,3,\,2s,\,n_B(s,A,L),\,\lceil6^{1/c_H}\rceil,\,n_R(A,L,c_H)\},\qquad
+  n_0(M):=\max\{n_0^{\rm A},\ n_{C_qM+1},\ n_M\},
+\]
+with $n_M$ of Lemma~\ref{lem:B-window}(b). $n_0^{\rm A}$ depends only on $(s,A,L,c_\psi,\bar b)$, and $n_0(M)$ depends on
+$M$ only through the onset $n_{C_qM+1}$ and through $n_M$.
+
+\paragraph{Exceptional data sets.} Outside the proof domain $\mathcal P_n$ the proof does not use the posterior, and the
+probability in Theorem~\ref{thm:th-dist} counts the data set as a failure: $\Pi\{\cdot\mid\Dn\}$ is read as $1$
+(Section~\ref{sec:B-notation}). The proof uses a larger exceptional set: every data set with $p_{\mathrm{ret}}<p$, that
+is, with some column constant in the sample, is also counted as a failure. Since $p\ge2$ (Assumption~\ref{a:th-dim}),
+$\{p_{\mathrm{ret}}<2\}\subseteq\{p_{\mathrm{ret}}<p\}$, so the exceptional set is
+$\{p_{\mathrm{ret}}<p\}\cup\mathcal E^{\rm const}$, where $\mathcal E^{\rm const}:=\{\yr\text{ constant}\}$. Let
+\[
+  \mathcal F_n:=\big\{\Pi\{d_H(f,f^*)>\epsilon_n\mid\Dn\}>n^{-c_HM}\big\},\qquad\text{with }\Pi\{\cdot\mid\Dn\}\text{ read as $1$ on }
+  \{p_{\mathrm{ret}}<p\}\cup\mathcal E^{\rm const}.
+\]
+Two facts fix what the larger set costs. First, the event of Theorem~\ref{thm:th-dist}, read with the convention of
+Section~\ref{sec:B-notation}, is a subset of $\mathcal F_n$, because reading a posterior probability as $1$ on more data
+sets only adds data sets; so $\P^*(\mathcal F_n)\le n^{-c_HM}$ proves Theorem~\ref{thm:th-dist}. Second, the data sets
+with $2\le p_{\mathrm{ret}}<p$ lie in $\{p_{\mathrm{ret}}\ge2\}$, so the remainder event of~\eqref{eq:B-contract} need not
+contain them, and~\eqref{eq:B-contract} does not pay for them. The design event does:
+$\{p_{\mathrm{ret}}<p\}\subseteq\mathcal E_1^c$ (Lemma~\ref{lem:B-D-exc}(a)), and Lemma~\ref{lem:B-D-exc}(c) and Step~5 below
+count the design failure once.
+
+\begin{lemma}[Exceptional sets and the good event]\label{lem:B-D-exc}
+Let $\mathcal E_{\rm des}:=\mathcal E_{\rm des}(q_n(M))=\mathcal E_1\cap\mathcal E_2(q_n(M))$. Then:
+\begin{enumerate}[label=(\alph*)]
+  \item On $\mathcal E_{\rm des}$, $p_{\mathrm{ret}}=p\ge2$ and $\Sz=\supp\bstar$. So
+    $\{p_{\mathrm{ret}}<2\}\cup\{p_{\mathrm{ret}}<p\}\subseteq\mathcal E_1^c\subseteq\mathcal E_{\rm des}^c$.
+  \item Under Assumption~\ref{a:th-gl}, $\P^*(\mathcal E^{\rm const})=0$.
+  \item Work in the unit-noise problem (Step~1 below). Let $n\ge n_0^{\rm A}$ and $M_{0\star}\log n\le t\le\sqrt n$, so
+    that~\eqref{eq:B-contract} applies with the constants above. Let
+    $\mathcal E^{\rm if}_t:=\{p_{\mathrm{ret}}\ge2\}\cap(\mathrm E;M_E)\cap(\mathrm C;M_C)\cap(\mathrm{ND};c_D,m_n(t))$; its complement
+    is the remainder event of~\eqref{eq:B-contract}. Let
+    $\mathcal E^{\rm good}_t:=\mathcal E^{\rm if}_t\cap\mathcal E^{\rm tr}_t\cap\mathcal E^{\rm int}_t\cap\mathcal E^{\rm post}_t$ be the
+    good event of Proposition~\ref{prop:B-contract}, and let
+    \[
+      \mathrm{Bad}_t:=\big\{d_H(f,f^*)>C_\star\sqrt{t/n}\ \text{ or }\ \abs S>\sz+C'_\star t/\log n\big\}.
+    \]
+    \begin{itemize}
+      \item[(c1)] The convention is invoked exactly on $\{p_{\mathrm{ret}}<p\}\cup\mathcal E^{\rm const}$, and
+        $\{p_{\mathrm{ret}}<p\}\cup\mathcal E^{\rm const}\subseteq\mathcal E_{\rm des}^c\cup\mathcal E^{\rm const}$.
+      \item[(c2)] On $(\mathcal E^{\rm good}_t\cap\mathcal E_{\rm des})\setminus\mathcal E^{\rm const}$ the posterior is defined,
+        the convention is not invoked, and $\Pi(\mathrm{Bad}_t\mid\Dn)\le e^{-c_\star t}$.
+      \item[(c3)] $\P^*\{(\mathcal E^{\rm good}_t)^c\cup\mathcal E_{\rm des}^c\}\le3e^{-c_\star t}+\P^*\{(\mathcal E^{\rm if}_t)^c\cup\mathcal E_{\rm des}^c\}$.
+    \end{itemize}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Lemma~\ref{lem:B-des}(i).
+\par(b) Condition on the design. Given the design, $\yr=\alpha^*\one+\Xr\bstar+\varepsilon$ is constant if and only if
+$\varepsilon\in\{a\one-\alpha^*\one-\Xr\bstar:a\in\R\}$, an affine line in $\R^n$, $n\ge2$. This line is Lebesgue-null, and
+$\varepsilon\sim\Normal_n(0,\sigs^2I)$ has a density, so the conditional probability is $0$. $\varepsilon$ is independent
+of the design, so Fubini's theorem gives $\P^*(\mathcal E^{\rm const})=0$.
+\par(c) The events are those of Proposition~\ref{prop:B-contract}, at this $n$, with $\sz=\abs{\supp\bstar}$ (R-b),
+$\sigs^2=1$ and the constants $B=M_E$, $B'=M_C$, $c_D$ above. $\mathcal E^{\rm if}_t$ is an event of the design;
+$\mathcal E^{\rm tr}_t$ depends on the design only, and $\P^*\{(\mathcal E^{\rm tr}_t)^c\}\le e^{-t}$;
+$\mathcal E^{\rm int}_t=\{\bar\varepsilon^2\le2t/n\}$, with $\P^*\{(\mathcal E^{\rm int}_t)^c\}\le2e^{-t}$; and
+$\P^*\{\mathcal E^{\rm if}_t\cap(\mathcal E^{\rm post}_t)^c\}\le2e^{-t/2}$. Take $\mathcal E^{\rm post}_t$ to fail on
+$(\mathcal E^{\rm if}_t)^c\cup\mathcal E^{\rm const}$. Its value on $(\mathcal E^{\rm if}_t)^c$ drops out of
+$\mathcal E^{\rm if}_t\cap(\mathcal E^{\rm post}_t)^c$, and $\P^*(\mathcal E^{\rm const})=0$ by~(b).
+\par(c1) The first claim is the definition of the convention. By~(a),
+$\{p_{\mathrm{ret}}<p\}\subseteq\mathcal E_1^c\subseteq\mathcal E_{\rm des}^c$.
+\par(c2) On $\mathcal E_{\rm des}$, $p_{\mathrm{ret}}=p\ge2$ by~(a). Off $\mathcal E^{\rm const}$, $\yr$ is non-constant. So the
+posterior is defined and the convention is not invoked. On $\mathcal E^{\rm good}_t$, Proposition~\ref{prop:B-contract}
+gives posterior mass at most $e^{-t/2}$ to the set of~\eqref{eq:B-contract} written with the constants $C_{\rm ct}$ and
+$C'_{\rm ct}=33$ of this instance. The constants above satisfy $C_\star\ge C_{\rm ct}$ and $C'_\star\ge C'_{\rm ct}$ (R-b,
+R-c), so $\mathrm{Bad}_t$ is a subset of that set. Also $c_\star=\tfrac12$. Hence
+$\Pi(\mathrm{Bad}_t\mid\Dn)\le e^{-t/2}=e^{-c_\star t}$.
+\par(c3) $(\mathcal E^{\rm good}_t)^c=(\mathcal E^{\rm if}_t)^c\cup(\mathcal E^{\rm tr}_t)^c\cup(\mathcal E^{\rm int}_t)^c\cup
+\{\mathcal E^{\rm if}_t\cap(\mathcal E^{\rm post}_t)^c\}$. Hence
+\[
+  (\mathcal E^{\rm good}_t)^c\cup\mathcal E_{\rm des}^c=\{(\mathcal E^{\rm if}_t)^c\cup\mathcal E_{\rm des}^c\}\cup(\mathcal E^{\rm tr}_t)^c
+  \cup(\mathcal E^{\rm int}_t)^c\cup\{\mathcal E^{\rm if}_t\cap(\mathcal E^{\rm post}_t)^c\},
+\]
+and the union bound gives
+$\P^*\{(\mathcal E^{\rm good}_t)^c\cup\mathcal E_{\rm des}^c\}\le\P^*\{(\mathcal E^{\rm if}_t)^c\cup\mathcal E_{\rm des}^c\}+e^{-t}+2e^{-t}+2e^{-t/2}$.
+Here $t\ge16>2\log3$ (Proposition~\ref{prop:B-contract}), so $3e^{-t}\le e^{-t/2}$. The last three terms are therefore at
+most $3e^{-t/2}=3e^{-c_\star t}$. No independence between the events is used.
+\end{proof}
+
+\paragraph{Explicit form.} We prove Theorem~\ref{thm:th-dist} in the following form.
+
+\begin{proposition}[Theorem~\ref{thm:th-dist} with explicit constants]\label{prop:B-D-explicit}
+Let $c_H$ and $M_0$ be as in~\eqref{eq:B-D-constants} and $n_0(M)$ as above. Assume
+Assumptions~\ref{a:th-gl}--\ref{a:th-bs} with constants $(s,A,L,c_\psi,\bar b)$. Fix $M\ge M_0$ and $n\ge n_0(M)$. Then
+$\P^*(\mathcal F_n)\le n^{-c_HM}$. In particular Theorem~\ref{thm:th-dist} holds.
+\end{proposition}
+
+\begin{proof}
+Fix $M\ge M_0\ (\ge1)$ and $n\ge n_0(M)$. Put $t:=M\log n/C_\star^2$ and $q_n:=q_n(M)$.
+\par\emph{Step 0 (hypotheses at this $n$).} $n\ge3$ and $n\ge2s$. By Lemma~\ref{lem:B-window}(a), since
+$n\ge n_{C_qM+1}$, Assumptions~\ref{a:th-subg} and~\ref{a:th-nec} hold on every set of at most $q_n$ predictors.
+Assumptions~\ref{a:th-gl}--\ref{a:th-dim} give the setting of Proposition~\ref{prop:B-contract}. By
+Lemma~\ref{lem:B-window}(b), since $n\ge n_M$, $M\le\sqrt n/\log n$.
+\par\emph{Step 1 (scale; Lemma~\ref{lem:B-scale} with $(a_\circ,\sigma_\circ)=(\alpha^*,\sigs)$).} By
+Lemma~\ref{lem:B-scale}(d) and~(f), $\mathcal F_n$ is the same set of data sets whether it is defined from
+$(\Xr,\yr)$ and $f^*$ or from $(\Xr,\tilde y^{\mathrm r})$ and the unit-noise truth $\tilde f^*$. By
+Lemma~\ref{lem:B-scale}(e), the reduced rows are i.i.d.\ from Assumption~\ref{a:th-gl} with $\tilde\alpha=0$,
+$\tilde\beta=\bstar/\sigs$ and $\tilde\sigma^2=1$, with the same $\Px$ and support, and
+Assumptions~\ref{a:th-sparse}--\ref{a:th-bs} hold with the same constants. The exceptional sets coincide too, since
+$p_{\mathrm{ret}}$ depends on the design only and $\tilde y^{\mathrm r}$ is constant if and only if $\yr$ is. From here on,
+$\sigs=1$ and $\alpha^*=0$.
+\par\emph{Step 2 (range of $t$).} $t\ge M_{0\star}\log n$, because $M\ge M_0\ge C_\star^2M_{0\star}$. Also
+$t\le M\log n\le\sqrt n=n^{1-\kappa_0}$, because $C_\star\ge1$, $M\le\sqrt n/\log n$ and $\kappa_0=\tfrac12$. And
+$n\ge n_{0\star}$. So~\eqref{eq:B-contract}, with the constants above, applies at $(n,t)$, uniformly over laws (R-a).
+\par\emph{Step 3 (event inclusion).} $C_\star\sqrt{t/n}=\sqrt{M\log n/n}=\epsilon_n$. Hence
+$\{d_H(f,f^*)>\epsilon_n\}\subseteq\mathrm{Bad}_t$, and $\Pi\{d_H(f,f^*)>\epsilon_n\mid\Dn\}\le\Pi(\mathrm{Bad}_t\mid\Dn)$ for
+every data set on which the posterior is defined; under the convention above, both sides are read as $1$ on
+$\{p_{\mathrm{ret}}<p\}\cup\mathcal E^{\rm const}$. Also
+$e^{-c_\star t}=\exp(-c_\star M\log n/C_\star^2)=n^{-2c_HM}\le n^{-c_HM}$. Therefore
+\[
+  \mathcal F_n\subseteq\{\Pi(\mathrm{Bad}_t\mid\Dn)>e^{-c_\star t}\},
+\]
+with the right side read under the same convention. On $\{2\le p_{\mathrm{ret}}<p\}\setminus\mathcal E^{\rm const}$ the
+convention reads the mass as $1$, while~\eqref{eq:B-contract} uses the actual posterior mass. Step~5 therefore uses the
+good event of Proposition~\ref{prop:B-contract}.
+\par\emph{Step 4 (remainder; Lemma~\ref{lem:B-des} with $q=q_n(M)$).} By Step~0, Lemma~\ref{lem:B-des} applies at this
+$n$: Assumption~\ref{a:th-subg} holds on supports of at most $q_n$ predictors; $n\ge\max\{3,n_B\}$; and
+$1\le M\le\sqrt n/\log n$, so $q_n\log(ep/q_n)\le c_2n/L^4$ (Lemma~\ref{lem:B-des}(P)). On $\mathcal E_{\rm des}(q_n)$ the
+following hold: $\{p_{\mathrm{ret}}\ge2\}$ (Lemma~\ref{lem:B-des}(i)); (E; $M_E$) and (C; $M_C$) (Lemma~\ref{lem:B-des}(iv),
+unit noise; Assumptions~\ref{a:th-sparse} and~\ref{a:th-bs}); and (ND; $c_D,m_n(t)$), because $t\le M\log n$
+(Lemma~\ref{lem:B-des}(v)(W); Assumption~\ref{a:th-nec} through $q_n$). So the remainder event
+of~\eqref{eq:B-contract} is contained in $\mathcal E_{\rm des}(q_n)^c$. By Lemma~\ref{lem:B-des}(P) and $p\le n^A$,
+\[
+  \P^*\big(\{p_{\mathrm{ret}}\ge2\}^c\cup(\mathrm E;M_E)^c\cup(\mathrm C;M_C)^c\cup(\mathrm{ND};c_D,m_n(t))^c\big)
+  \le4p\,e^{-c_1n/L^4}+e^{-c_2n/L^4}\le5n^Ae^{-c_2n/L^4}.
+\]
+\par\emph{Step 5 (collect; one joint union bound).} Let $\mathcal E^{\rm if}_t$ and $\mathcal E^{\rm good}_t$ be the events of
+Lemma~\ref{lem:B-D-exc}(c) at this $(n,t)$. The lemma applies, because $n\ge n_0^{\rm A}$ and Step~2 gives
+$M_{0\star}\log n\le t\le\sqrt n$.
+\par\emph{Inclusion.} Take a data set in $(\mathcal E^{\rm good}_t\cap\mathcal E_{\rm des}(q_n))\setminus\mathcal E^{\rm const}$. By
+Lemma~\ref{lem:B-D-exc}(c2) the posterior is defined, the convention is not invoked, and
+$\Pi(\mathrm{Bad}_t\mid\Dn)\le e^{-c_\star t}$. By Step~3,
+$\Pi\{d_H(f,f^*)>\epsilon_n\mid\Dn\}\le\Pi(\mathrm{Bad}_t\mid\Dn)\le e^{-c_\star t}=n^{-2c_HM}\le n^{-c_HM}$. So the data set is
+not in $\mathcal F_n$. Hence
+\[
+  \mathcal F_n\subseteq(\mathcal E^{\rm good}_t)^c\cup\mathcal E_{\rm des}(q_n)^c\cup\mathcal E^{\rm const}.
+\]
+\par\emph{The design failure is counted once.} By Step~4, $(\mathcal E^{\rm if}_t)^c\subseteq\mathcal E_{\rm des}(q_n)^c$, so
+$(\mathcal E^{\rm if}_t)^c\cup\mathcal E_{\rm des}(q_n)^c=\mathcal E_{\rm des}(q_n)^c$. By Lemma~\ref{lem:B-D-exc}(b) and~(c3), then
+Lemma~\ref{lem:B-des}(P) with $p\le n^A$, as in Step~4,
+\[
+  \P^*(\mathcal F_n)\le\P^*\big\{(\mathcal E^{\rm good}_t)^c\cup\mathcal E_{\rm des}(q_n)^c\big\}\le3e^{-c_\star t}+
+  \P^*\big\{\mathcal E_{\rm des}(q_n)^c\big\}\le3n^{-2c_HM}+5n^Ae^{-c_2n/L^4}.
+\]
+This is the right side of~\eqref{eq:B-contract} with its remainder replaced by $\P^*\{\mathcal E_{\rm des}(q_n)^c\}$. The
+bound~\eqref{eq:B-contract} itself is not added to $\P^*\{\mathcal E_{\rm des}(q_n)^c\}$: that would count the design
+failure twice.
+\begin{itemize}
+  \item[($\alpha$)] $3n^{-2c_HM}\le\tfrac12n^{-c_HM}$ if and only if $n^{c_HM}\ge6$. This holds because $M\ge1$ and
+    $n\ge\lceil6^{1/c_H}\rceil$.
+  \item[($\beta$)] $M\log n\le\sqrt n$ gives $n^{-c_HM}=e^{-c_HM\log n}\ge e^{-c_H\sqrt n}$. Also $n\ge n_R(A,L,c_H)$ gives
+    $10n^Ae^{-c_2n/L^4}\le e^{-c_H\sqrt n}$. Hence $5n^Ae^{-c_2n/L^4}\le\tfrac12n^{-c_HM}$.
+\end{itemize}
+Therefore $\P^*(\mathcal F_n)\le n^{-c_HM}$. The bound holds at each $n\ge n_0(M)$ for every law that satisfies
+Assumptions~\ref{a:th-gl}--\ref{a:th-bs} at that $n$, with the given constants and with
+Assumptions~\ref{a:th-subg} and~\ref{a:th-nec} holding on $q_n(M)$ (R-a).
+\end{proof}
+
+\begin{remark}[Almost-sure convergence]\label{rem:B-D-as}
+Assume that all $\Dn$, $n\ge1$, are defined on one probability space, for example as the first $n$ rows of one i.i.d.\
+sequence; a triangular array needs such a coupling. Fix $M\ge M_0$ with $c_HM>1$. Then
+$\sum_{n\ge n_0(M)}\P^*(\mathcal F_n)\le\sum_nn^{-c_HM}<\infty$. By the Borel--Cantelli lemma, $\P^*$-almost surely only
+finitely many $\mathcal F_n$ occur, so $\Pi\{d_H(f,f^*)>\epsilon_n\mid\Dn\}\le n^{-c_HM}\to0$ for all large $n$. Since
+$\epsilon_n\to0$, the posterior contracts almost surely at the rate $\epsilon_n$. No coupling is assumed in
+Theorem~\ref{thm:th-dist} itself.
+\end{remark}

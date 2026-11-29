@@ -10,8 +10,7 @@ recover it (Theorem~\ref{thm:th-select} and Corollary~\ref{cor:th-fixed}). When 
 predictors, or the response is not Gaussian and linear, the posterior settles on the best Gaussian linear
 approximation built from the predictors it is given: for any fixed response law with finite second moments when these
 predictors are fixed in number (Theorem~\ref{thm:th-mis}), and in high dimension when the omitted predictors leave
-Gaussian noise behind (Corollary~\ref{cor:th-many}). Proofs will be given in a companion proof supplement; they are not included in this
-draft.
+Gaussian noise behind (Corollary~\ref{cor:th-many}). The proofs are in Appendix~\ref{sec:proofs}.
 Table~\ref{tab:sl-map} lists the counterparts in \citet{SongLiang2015}.
 
 Each assumption is followed by what it says, why it is fair, and what the proofs use it for.
@@ -320,7 +319,7 @@ $j_0$ predictors, so it excludes duplicated columns.
 
 \begin{theorem}[Selection consistency]\label{thm:th-select}
 Assume \ref{a:th-gl}--\ref{a:th-bs} with $1\le\sz\le s$, and Assumption~\ref{a:th-id}(a). There is a constant
-$C_{\rm sel}(s,A)$, given in the proof supplement and not sharp, such that the following holds for every fixed
+$C_{\rm sel}(s,A)$, given in~\eqref{eq:B-csel} of Appendix~\ref{sec:proofs} and not sharp, such that the following holds for every fixed
 $C_\beta>C_{\rm sel}(s,A)$.
 \begin{enumerate}[label=(\alph*)]
   \item \emph{Inclusion of strong predictors, with no lower bound on the other effects.} Let
@@ -365,7 +364,7 @@ $\P^*(\HPM=\MPM=\Sz)\to1$ is along $n\ge n_\beta$. The empty true model, $\sz=0$
 \end{remark}
 
 The rate in~(b) is close to the best possible for this posterior. When $1\le\sz<p$ and $\sz+1\le K$, every data set in
-the proof domain has $1-\Pin{\Sz}\ge1/(1+\sqrt{n+1})$ (shown in the proof supplement), so the rate $r_n$ cannot be improved by more than a factor
+the proof domain has $1-\Pin{\Sz}\ge1/(1+\sqrt{n+1})$ (Proposition~\ref{prop:B-lb}), so the rate $r_n$ cannot be improved by more than a factor
 $\sqrt{\log n}$. (For $\sz=p$ or $\sz=K$ there is no superset of $\Sz$ in the model space and this bound does not
 apply.)
 

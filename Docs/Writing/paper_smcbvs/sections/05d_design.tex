@@ -7,9 +7,9 @@ Definition~\ref{def:B-fd}, on events that depend on the design alone. The design
 $\mathcal E_2(q)$, $\mathcal E_{\rm des}(q)$ and the constants $c_1$, $c_2$, $g_0$ are those of
 Section~\ref{sec:B-cited}. Put
 \[
-  M_E:=2s^2\bar b^2,\qquad M_C:=2s\bar b^2,\qquad c_D:=g_0/(1+g_0),\qquad \vartheta^*:=\DX\bstar ,
+  M_E:=2s^2\bar b^2,\qquad M_C:=2s\bar b^2,
 \]
-the last on $\{p_{\mathrm{ret}}=p\}$; thus $\vartheta^*_j=d_j\beta^*_j$, in response units on the standardised columns.
+and $c_D=g_0/(1+g_0)$ as in Proposition~\ref{prop:B-conc}(f); recall from Section~\ref{sec:B-notation} that $\vartheta^*=\DX\bstar$ on $\{p_{\mathrm{ret}}=p\}$.
 
 \begin{lemma}[Design events]\label{lem:B-des}
 Let the rows $x_1,\dots,x_n$ be i.i.d.\ copies of $x\in\R^p$, with $2\le p\le n^A$, $\Var(x_j)\in(0,\infty)$ for every
@@ -85,10 +85,10 @@ the first defined by the population, the second by the design. Write $\mathcal E
 \begin{lemma}[Two floors]\label{lem:B-floor}
 Assume Assumption~\ref{a:th-gl} with unit noise, Assumption~\ref{a:th-sparse} with $1\le\sz\le s$,
 Assumptions~\ref{a:th-dim} and~\ref{a:th-bs}, and Assumption~\ref{a:th-id}(a). Fix $n$ with
-\[
-  n\ge\max\{3,\ 2s,\ n_B(s,A,L)\},\quad\text{and Assumptions~\ref{a:th-subg} and~\ref{a:th-nec} hold at this } n
-  \text{ on every set of at most } q_n \text{ predictors.}\tag{H$_n$}
-\]
+\begin{itemize}
+  \item[(H$_n$)] $n\ge\max\{3,\ 2s,\ n_B(s,A,L)\}$, and Assumptions~\ref{a:th-subg} and~\ref{a:th-nec} hold at this $n$ on
+    every set of at most $q_n$ predictors.
+\end{itemize}
 By Lemma~\ref{lem:B-window}(a), (H$_n$) holds for every $n\ge\max\{3,2s,n_B,n_{C_q+1}\}$. Then:
 \begin{itemize}
   \item[(o)] $\P(\mathcal E_{\rm des}^c)\le4p\,e^{-c_1n/L^4}+e^{-c_2n/L^4}\le5n^Ae^{-c_2n/L^4}$.
@@ -194,7 +194,7 @@ subsets of $\set p$. $J_n$ depends only on $(\bstar,\sd(x_j),\varphi,C_\beta,n,p
 response enters.
 \end{proof}
 
-\paragraph{Classes of fixed designs.}\label{sec:B-aux-fixed} Fix an integer $\sz\ge1$, $A\ge1$ and constants
+\paragraph{Classes of fixed designs.} Fix an integer $\sz\ge1$, $A\ge1$ and constants
 $\mathbf c=(B,\varphi_0,g_0,c)$ with $B>0$, $0<\varphi_0\le1$, $g_0>0$ and $c>c_0(\sz,A)$. For $n\ge3$ and $2\le p\le n^A$
 let $\mathcal X_n(p)$ be the set of fixed designs $(X,\vartheta^*)$ with $X\in\R^{n\times p}$ and
 $\abs{\supp\vartheta^*}=\sz\le K=\min(p,\lfloor n/2\rfloor)$ that satisfy (E; $B$), (F$_\lambda$; $\varphi_0$) and (F$_w$;
@@ -219,9 +219,9 @@ every $n\ge N_\eta$
 \end{lemma}
 
 \begin{proof}
-\emph{Step 1 (the classes are eventually nonempty).} Let $N_0=N_0(\sz,A,\mathbf c)$ be the least integer
-$N_0\ge\max\{3,2\sz,\sz+2,g_0+1\}$ such that $c\log n/(n\varphi_0^2)\le B/\sz$ for every $n\ge N_0$; it exists because
-$\log n/n$ decreases on $n\ge3$ and tends to $0$. For $n\ge N_0$ take $p=\sz+1$, so $2\le p\le n-1\le n^A$; an orthonormal
+\emph{Step 1 (the classes are eventually nonempty).} Let $n_{\rm w}=n_{\rm w}(\sz,A,\mathbf c)$ be the least integer
+$n_{\rm w}\ge\max\{3,2\sz,\sz+2,g_0+1\}$ such that $c\log n/(n\varphi_0^2)\le B/\sz$ for every $n\ge n_{\rm w}$; it exists because
+$\log n/n$ decreases on $n\ge3$ and tends to $0$. For $n\ge n_{\rm w}$ take $p=\sz+1$, so $2\le p\le n-1\le n^A$; an orthonormal
 family $u_1,\dots,u_p$ in $\{v\in\R^n:\one^\top v=0\}$, which has dimension $n-1\ge p$; $X_j=\sqrt{n-1}\,u_j$; and
 $\vartheta^*_j=\tau$ for $j\le\sz$, $\vartheta^*_j=0$ otherwise, with $\tau^2=B/\sz$. Then $P^\perp_{\one}X=X$,
 $\norm{X_j}^2=n-1$ and $G_T=(n-1)I$ for every $T$, so (F$_\lambda$) holds ($1\ge\varphi_0^2$) and (F$_w$) holds
@@ -231,16 +231,16 @@ $\mathcal X^{\rm BM}_n\subseteq\mathcal X_n$.
 \par\emph{Step 2 (the bound, by contradiction).} We prove the first bound; the second is identical, with
 $\mathcal X^{\rm BM}_n$, $\delta^{\rm ex}$ and Proposition~\ref{prop:B-fd}(b). Suppose it fails for some $\eta>0$: for every
 $k\in\N$ and every $N$ there are $n\ge N$ and $\chi\in\mathcal X_n$ with $\P_e\{\delta^{\rm inc}(\chi,e)>k\,r_n\}>\eta$. Choose
-inductively $n_1<n_2<\cdots$ with $n_1\ge N_0$ and $\chi_{n_k}\in\mathcal X_{n_k}$ such that
-$\P_e\{\delta^{\rm inc}(\chi_{n_k},e)>k\,r_{n_k}\}>\eta$. Define a sequence $(\chi_n)_{n\ge N_0}$ by $\chi_n:=\chi_{n_k}$ if
-$n=n_k$, and $\chi_n:=\chi^\circ_n$ of Step~1 otherwise. Every $\chi_n$ lies in $\mathcal X_n$: at every $n\ge N_0$ it has
+inductively $n_1<n_2<\cdots$ with $n_1\ge n_{\rm w}$ and $\chi_{n_k}\in\mathcal X_{n_k}$ such that
+$\P_e\{\delta^{\rm inc}(\chi_{n_k},e)>k\,r_{n_k}\}>\eta$. Define a sequence $(\chi_n)_{n\ge n_{\rm w}}$ by $\chi_n:=\chi_{n_k}$ if
+$n=n_k$, and $\chi_n:=\chi^\circ_n$ of Step~1 otherwise. Every $\chi_n$ lies in $\mathcal X_n$: at every $n\ge n_{\rm w}$ it has
 dimension $2\le p_n\le n^A$, support size exactly $\sz\le K$, and satisfies (E; $B$), (F$_\lambda$; $\varphi_0$) and (F$_w$;
 $g_0$), with common constants. This is a sequence of fixed designs as in Proposition~\ref{prop:B-fd}, with fixed $\sz$
 and unit Gaussian noise, so Proposition~\ref{prop:B-fd}(a) applies along $(\chi_n)$ with this fixed $c>c_0(\sz,A)$: there
 are $K'$ and $N'$ with $\P_e\{\delta^{\rm inc}(\chi_n,e)>K'r_n\}\le\eta$ for all $n\ge N'$. Take $k\ge K'$ with $n_k\ge N'$:
 then $\eta<\P_e\{\delta^{\rm inc}(\chi_{n_k},e)>k\,r_{n_k}\}\le\P_e\{\delta^{\rm inc}(\chi_{n_k},e)>K'r_{n_k}\}\le\eta$, a
 contradiction. Hence some pair $(K,N)$ works. Fix it by a rule that uses only the class: the least positive integer $K$
-for which the tail bound holds at every $n$ from some integer $N\ge N_0$ on, then the least such $N$. Do the same for
+for which the tail bound holds at every $n$ from some integer $N\ge n_{\rm w}$ on, then the least such $N$. Do the same for
 the second bound and take the larger $K$ and $N$. The classes are determined by $(n,\sz,A,\mathbf c)$, so $K_\eta$ and
 $N_\eta$ are functions of $(\eta,\sz,A,\mathbf c)$ only, and not of any particular sequence. They are existence
 constants; no formula is given.

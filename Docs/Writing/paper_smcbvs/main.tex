@@ -40,5 +40,7 @@
 % figures A1, ...; equations (A.1), ....  The prefix is "A", not "S", because the designs are called S1 and S2.
 % The hyperref anchors (\theH...) get the same prefix, so they stay distinct from the main text's.
 \IfFileExists{sections/04_sim_supplement.tex}{\clearpage\startappendix\input{sections/04_sim_supplement}}{}
+% Appendix B (the proofs of Section 3): headed "Appendix B"; lemmas B.1, ...; equations (B.1), ....
+\IfFileExists{sections/05_proofs.tex}{\input{sections/05_proofs}}{}
 
 \end{document}
