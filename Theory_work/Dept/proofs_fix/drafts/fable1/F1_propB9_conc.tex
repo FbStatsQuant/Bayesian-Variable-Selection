@@ -1,0 +1,210 @@
+% TARGET: sections/05h_cited_proofs.tex (NEW file) at c4255bef; ACTION: new file -- second block of the subsection
+%         "Proofs of the results of Section~\ref{sec:B-cited}" (order B.7, B.9, B.10, B.11, B.12, B.13).
+%         The statement of Proposition~\ref{prop:B-conc} (05c_cited.tex l.90–111) is unchanged.
+% SOURCE: W3-DIST/work/E_bridges/B1.md:28–70 (Lemmas B1.0, B1.1; parts (a), (c))  -> Lemma lem:B-aux-subg, items (a), (b);
+%         W3-DIST/work/E_bridges/B2core.md:29–89 (Steps 0–4, "In particular")     -> items (c), (e);
+%         W3-DIST/work/E_bridges/B2.md:45–92 ((a)–(e))                            -> items (d), (e), (f), (g).
+% NEW BIB: none (the proof is self-contained; it uses only Markov's inequality and a volume count).
+% USES:   Lemma~\ref{lem:B-score}(b),(d) (item (d) is proved in this package).
+
+\begin{lemma}[Scalar sub-Gaussian facts]\label{lem:B-aux-subg}
+Let $Y$ be a real random variable and $\mathsf c>0$ with $\E\exp(\lambda Y)\le\exp(\mathsf c^2\lambda^2/2)$ for every
+$\lambda\in\R$. Then:
+\begin{enumerate}[label=(\roman*)]
+  \item $\P(\abs Y>t)\le2\exp\{-t^2/(2\mathsf c^2)\}$ for $t\ge0$;
+  \item $\E Y^{2k}\le2\,k!\,(2\mathsf c^2)^k$ for every integer $k\ge1$;
+  \item $\E Y^2\le\mathsf c^2$;
+  \item if $\E Y^2=1$, then $\mathsf c\ge1$,
+    $\E\exp\{\lambda(Y^2-1)\}\le\exp(16\lambda^2\mathsf c^4)$ for $0\le\lambda\le1/(4\mathsf c^2)$, and
+    $\E\exp\{-\lambda(Y^2-1)\}\le\exp(8\lambda^2\mathsf c^4)$ for every $\lambda\ge0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) By Markov's inequality, $\P(Y>t)\le e^{-\lambda t}\E e^{\lambda Y}\le\exp(-\lambda t+\mathsf c^2\lambda^2/2)$ for
+$\lambda>0$; take $\lambda=t/\mathsf c^2$. The same holds for $-Y$. Add the two bounds.
+\par(ii) By Tonelli's theorem and~(i),
+$\E Y^{2k}=\int_0^\infty2kt^{2k-1}\P(\abs Y>t)\,dt\le4k\int_0^\infty t^{2k-1}e^{-t^2/(2\mathsf c^2)}dt
+=4k\cdot\tfrac12(2\mathsf c^2)^k\Gamma(k)=2\,k!\,(2\mathsf c^2)^k$.
+\par(iii) Since $\cosh u\ge1+u^2/2$, we have
+$1+\lambda^2\E Y^2/2\le\tfrac12(\E e^{\lambda Y}+\E e^{-\lambda Y})\le e^{\mathsf c^2\lambda^2/2}$, so
+$\E Y^2\le2(e^{\mathsf c^2\lambda^2/2}-1)/\lambda^2$ for every $\lambda\ne0$. Let $\lambda\to0$.
+\par(iv) $1=\E Y^2\le\mathsf c^2$ by~(iii). By monotone convergence and~(ii), for $0\le\lambda\le1/(4\mathsf c^2)$,
+\[
+  \E e^{\lambda Y^2}=1+\lambda+\sum_{k\ge2}\frac{\lambda^k\E Y^{2k}}{k!}\le1+\lambda+2\sum_{k\ge2}(2\lambda\mathsf c^2)^k
+  =1+\lambda+\frac{2(2\lambda\mathsf c^2)^2}{1-2\lambda\mathsf c^2}\le1+\lambda+16\lambda^2\mathsf c^4\le e^{\lambda+16\lambda^2\mathsf c^4}.
+\]
+For the other bound, $e^{-u}\le1-u+u^2/2$ for $u\ge0$, and $\E Y^4\le16\mathsf c^4$ by~(ii); so, for $\lambda\ge0$,
+$\E e^{-\lambda Y^2}\le1-\lambda+\lambda^2\E Y^4/2\le1-\lambda+8\lambda^2\mathsf c^4\le e^{-\lambda+8\lambda^2\mathsf c^4}$.
+\end{proof}
+
+\paragraph{Proof of Proposition~\ref{prop:B-conc}.}
+Throughout, $\zeta_{ij}=(x_{ij}-\E x_j)/\sd(x_j)$ is coordinate $j$ of the standardised row $\zeta_i$, and $\mathsf Z$ is the
+$n\times p$ matrix with rows $\zeta_i^\top$. Since $\Xr_j=(\E x_j)\one+\sd(x_j)\mathsf Z_j$,
+\begin{equation}\label{eq:B-aux-zeta}
+  P^\perp_{\one}\Xr_j=\sd(x_j)\,P^\perp_{\one}\mathsf Z_j,\qquad
+  \frac{d_j^2}{\Var(x_j)}=\frac{\norm{P^\perp_{\one}\mathsf Z_j}^2}{n-1}=\frac{n}{n-1}\big(\mathsf w_j-\bar\zeta_j^2\big),\qquad
+  \mathsf w_j:=n^{-1}\textstyle\sum_i\zeta_{ij}^2 .
+\end{equation}
+
+\emph{(a)} Fix $j$. The variables $\zeta_{1j},\dots,\zeta_{nj}$ are i.i.d.\ with $\E\zeta_{ij}^2=1$, and
+$\E\exp(\lambda\zeta_{ij})\le\exp(L^2\lambda^2/2)$ by Assumption~\ref{a:th-subg} for the $j$-th unit vector. We bound three
+probabilities by Markov's inequality and Lemma~\ref{lem:B-aux-subg}(iv) with $\mathsf c=L\ge1$.
+With $\lambda=1/(64L^4)$,
+\[
+  \P(\mathsf w_j\le\tfrac34)=\P\big\{\textstyle\sum_i(1-\zeta_{ij}^2)\ge n/4\big\}\le\exp(-\lambda n/4+8n\lambda^2L^4)=\exp\{-n/(512L^4)\}.
+\]
+With $\lambda=1/(96L^4)\le1/(4L^2)$,
+\[
+  \P(\mathsf w_j\ge\tfrac43)=\P\big\{\textstyle\sum_i(\zeta_{ij}^2-1)\ge n/3\big\}\le\exp(-\lambda n/3+16n\lambda^2L^4)=\exp\{-n/(576L^4)\}.
+\]
+Finally $\E\exp(\lambda\bar\zeta_j)=\prod_i\E\exp(\lambda\zeta_{ij}/n)\le\exp\{L^2\lambda^2/(2n)\}$, so by
+Lemma~\ref{lem:B-aux-subg}(i) with $\mathsf c^2=L^2/n$,
+$\P(\abs{\bar\zeta_j}\ge\tfrac12)\le2\exp\{-n/(8L^2)\}\le2\exp\{-n/(8L^4)\}$.
+Outside these three events, $\mathsf w_j-\bar\zeta_j^2>\tfrac34-\tfrac14=\tfrac12$ and
+$\mathsf w_j-\bar\zeta_j^2\le\mathsf w_j<\tfrac43$; by~\eqref{eq:B-aux-zeta},
+$d_j^2/\Var(x_j)>\tfrac12\cdot n/(n-1)>\tfrac12$ and $d_j^2/\Var(x_j)<4n/\{3(n-1)\}\le2$, the last step because $n\ge3$.
+Each of the three exponents is at least $n/(576L^4)$, so
+$\P\{d_j^2/\Var(x_j)\notin[\tfrac12,2]\}\le4\exp\{-n/(576L^4)\}$. A union bound over $j\le p$ gives~(a) with
+$c_1=1/576$.
+
+\emph{(b)} By Assumptions~\ref{a:th-sparse} and~\ref{a:th-bs}, $\abs{\Sz}\le s$ and $\abs{\beta^*_j}\sd(x_j)\le\bar b\sigs$.
+On $\mathcal E_1$, $d_j\le\sqrt2\,\sd(x_j)$. Since $\norm{P^\perp_{\one}\Xr_j}^2=(n-1)d_j^2$, the triangle inequality gives
+\[
+  \norm{P^\perp_{\one}\Xr\bstar}\le\sum_{j\in\Sz}\abs{\beta^*_j}\,d_j\sqrt{n-1}
+  \le\sqrt{2(n-1)}\sum_{j\in\Sz}\abs{\beta^*_j}\sd(x_j)\le\sqrt{2(n-1)}\,s\,\bar b\,\sigs ,
+\]
+and $\norm{\DX\bstar}^2=\sum_{j\in\Sz}d_j^2\beta_j^{*2}\le2\sum_{j\in\Sz}\{\sd(x_j)\beta^*_j\}^2\le2s\bar b^2\sigs^2$.
+
+\emph{(c)} \emph{Step 0: reduction to finitely many sets.} A vector $w\in\R^p$ with $\abs{\supp w}\le q$ has
+$\supp w\subseteq T$ for some $T\subseteq\set p$ with $\abs T=q'$. Fix such a $T$ and put
+\begin{gather*}
+  \check\zeta_i:=(1,\zeta_{i,T}^\top)^\top\in\R^{1+q'},\qquad \mathsf v:=(a,w_T^\top)^\top,\\
+  \mathsf R_T:=\E\check\zeta_1\check\zeta_1^\top=\operatorname{diag}\{1,\Corr(x_T)\},\qquad
+  \hat{\mathsf R}_T:=n^{-1}\textstyle\sum_i\check\zeta_i\check\zeta_i^\top ,
+\end{gather*}
+where $\mathsf R_T$ is block diagonal because $\E\zeta=0$. Then $a+w^\top\zeta_i=\mathsf v^\top\check\zeta_i$,
+$n^{-1}\sum_i(a+w^\top\zeta_i)^2=\mathsf v^\top\hat{\mathsf R}_T\mathsf v$ and
+$a^2+\Var(w^\top\zeta)=\mathsf v^\top\mathsf R_T\mathsf v$. Hence
+\begin{equation}\label{eq:B-aux-E2}
+  \mathcal E_2(q)=\bigcap_{T\subseteq\set p,\ \abs T=q'}\big\{\hat{\mathsf R}_T-\tfrac12\mathsf R_T\succeq0\big\}.
+\end{equation}
+This is a finite intersection of closed conditions on $(x_1,\dots,x_n)$, so $\mathcal E_2(q)$ is measurable. Fix $T$,
+and write $\norm{\mathsf v}_{\mathsf R}:=(\mathsf v^\top\mathsf R_T\mathsf v)^{1/2}$ and
+$\norm{\mathsf v}_{\hat{\mathsf R}}:=(\mathsf v^\top\hat{\mathsf R}_T\mathsf v)^{1/2}$; these are seminorms on $\R^{1+q'}$.
+
+\emph{Step 1: degenerate directions.} Let $\mathcal K_T:=\ker\mathsf R_T=\{\mathsf v:\norm{\mathsf v}_{\mathsf R}=0\}$. For
+$\mathsf v$ in a basis of $\mathcal K_T$, $\E(\mathsf v^\top\check\zeta_i)^2=0$, so $\mathsf v^\top\check\zeta_i=0$ almost surely for
+every $i$. Let $\mathcal A_T$ be the event that this holds for all $i$ and all basis vectors; $\P(\mathcal A_T)=1$. On
+$\mathcal A_T$, $\norm{\mathsf v}_{\hat{\mathsf R}}=0$ for every $\mathsf v\in\mathcal K_T$, and so
+\begin{equation}\label{eq:B-aux-dom}
+  \norm{\mathsf v}_{\hat{\mathsf R}}\le\rho_T\norm{\mathsf v}_{\mathsf R}\ \ \text{for all }\mathsf v\in\R^{1+q'},\qquad
+  \rho_T:=\sup\{\norm{\mathsf v}_{\hat{\mathsf R}}:\norm{\mathsf v}_{\mathsf R}=1\}<\infty .
+\end{equation}
+Indeed, both seminorms are unchanged when a vector of $\mathcal K_T$ is added to $\mathsf v$; on $\mathcal K_T^\perp$,
+$\norm\cdot_{\mathsf R}$ is a norm, so its unit sphere there is compact and the continuous function
+$\norm\cdot_{\hat{\mathsf R}}$ is bounded on it; the inequality follows by homogeneity.
+
+\emph{Step 2: one direction.} Fix $\mathsf v_0=(a,w_T^\top)^\top$ with $\norm{\mathsf v_0}_{\mathsf R}=1$, that is, $a^2+\mathsf s^2=1$
+with $\mathsf s^2:=\Var(w^\top\zeta)$. Put $h_i:=\mathsf v_0^\top\check\zeta_i=a+Y_i$ with $Y_i:=w^\top\zeta_i$; the $h_i$ are i.i.d.,
+$\E Y_i=0$, $\E h_i^2=1$ and $\norm{\mathsf v_0}^2_{\hat{\mathsf R}}=n^{-1}\sum_ih_i^2$. If $\mathsf s>0$, then by
+Assumption~\ref{a:th-subg} $Y_1$ satisfies the hypothesis of Lemma~\ref{lem:B-aux-subg} with $\mathsf c^2=L^2\mathsf s^2$; if
+$\mathsf s=0$, then $Y_1=0$ almost surely. In both cases $\E Y_1^{2k}\le2\,k!\,(2L^2\mathsf s^2)^k$ for $k\ge1$. Using
+$(a+y)^{2k}\le2^{2k-1}(a^{2k}+y^{2k})$, $a^2\le1$, $\mathsf s^2\le1$ and $L\ge1$,
+\begin{gather*}
+  \E h_1^4\le8(a^4+16L^4\mathsf s^4)\le128L^4(a^2+\mathsf s^2)^2=128L^4,\\
+  \frac{\E h_1^{2k}}{k!}\le2^{2k-1}\Big\{\frac{a^{2k}}{k!}+2(2L^2\mathsf s^2)^k\Big\}\le\frac32(8L^2)^k\quad(k\ge2).
+\end{gather*}
+\emph{Lower tail.} As in Lemma~\ref{lem:B-aux-subg}(iv), $\E e^{-\lambda h_1^2}\le1-\lambda+\lambda^2\E h_1^4/2\le e^{-\lambda+64\lambda^2L^4}$
+for $\lambda\ge0$. By Markov's inequality with $\lambda=1/(640L^4)$,
+\[
+  \P\big(n^{-1}\textstyle\sum_ih_i^2\le\tfrac45\big)\le e^{4\lambda n/5}\big(\E e^{-\lambda h_1^2}\big)^n\le\exp(-\lambda n/5+64n\lambda^2L^4)=\exp\{-n/(6400L^4)\}.
+\]
+\emph{Upper tail.} For $0\le\lambda\le1/(16L^2)$, by monotone convergence,
+$\E e^{\lambda h_1^2}\le1+\lambda+\tfrac32(8\lambda L^2)^2/(1-8\lambda L^2)\le1+\lambda+192\lambda^2L^4\le e^{\lambda+192\lambda^2L^4}$.
+With $\lambda=1/(384L^4)$,
+\[
+  \P\big(n^{-1}\textstyle\sum_ih_i^2\ge2\big)\le e^{-2\lambda n}\big(\E e^{\lambda h_1^2}\big)^n\le\exp(-\lambda n+192n\lambda^2L^4)=\exp\{-n/(768L^4)\}.
+\]
+Hence
+\begin{equation}\label{eq:B-aux-onedir}
+  \P\big\{\norm{\mathsf v_0}^2_{\hat{\mathsf R}}\notin[\tfrac45,2]\big\}\le2\exp\{-n/(6400L^4)\}\qquad\text{for every fixed }\mathsf v_0\text{ with }\norm{\mathsf v_0}_{\mathsf R}=1 .
+\end{equation}
+
+\emph{Step 3: a net.} The range of $\mathsf R_T^{1/2}$ has dimension $r\le1+q'$, and $\norm{\mathsf v}_{\mathsf R}=\norm{\mathsf R_T^{1/2}\mathsf v}$, so
+$\mathsf v\mapsto\mathsf R_T^{1/2}\mathsf v$ maps $\{\norm{\mathsf v}_{\mathsf R}=1\}$ onto the unit sphere of this range. Take a maximal
+subset of that sphere whose points are pairwise more than $1/10$ apart. The balls of radius $1/20$ around its points
+are disjoint and lie in the ball of radius $21/20$, so it has at most $21^r$ points; and every point of the sphere is
+within $1/10$ of it. Choosing one preimage of each point gives a finite set $\mathcal V_T$, determined by $\mathsf R_T$,
+with at most $21^{1+q'}$ elements, all of $\norm\cdot_{\mathsf R}$-length one, such that every $\mathsf v$ with
+$\norm{\mathsf v}_{\mathsf R}=1$ has some $\mathsf v_0\in\mathcal V_T$ with $\norm{\mathsf v-\mathsf v_0}_{\mathsf R}\le1/10$.
+
+Suppose that $\mathcal A_T$ holds and that $\norm{\mathsf v_0}^2_{\hat{\mathsf R}}\in[\tfrac45,2]$ for every $\mathsf v_0\in\mathcal V_T$. For
+$\norm{\mathsf v}_{\mathsf R}=1$ and its $\mathsf v_0$, \eqref{eq:B-aux-dom} gives
+$\norm{\mathsf v-\mathsf v_0}_{\hat{\mathsf R}}\le\rho_T/10$. The triangle inequality gives first
+$\norm{\mathsf v}_{\hat{\mathsf R}}\le\sqrt2+\rho_T/10$, hence $\rho_T\le\sqrt2+\rho_T/10$ and $\rho_T\le10\sqrt2/9$; and then
+\[
+  \norm{\mathsf v}_{\hat{\mathsf R}}\ge\sqrt{4/5}-\sqrt2/9>0.894-0.158=0.736,\qquad\text{so}\qquad
+  \norm{\mathsf v}^2_{\hat{\mathsf R}}>0.54>\tfrac12 .
+\]
+By homogeneity and Step~1, $\mathsf v^\top\hat{\mathsf R}_T\mathsf v\ge\tfrac12\mathsf v^\top\mathsf R_T\mathsf v$ for every $\mathsf v\in\R^{1+q'}$.
+
+\emph{Step 4: union bound.} By~\eqref{eq:B-aux-E2} and Step~3, $\mathcal E_2(q)$ contains the intersection over $T$ of
+$\mathcal A_T$ and of the events $\{\norm{\mathsf v_0}^2_{\hat{\mathsf R}}\in[\tfrac45,2]\}$, $\mathsf v_0\in\mathcal V_T$. The number of pairs
+$(T,\mathsf v_0)$ is at most $\binom p{q'}21^{1+q'}\le(ep/q')^{q'}21^{1+q'}$. Put $\mathsf k:=q'\log(ep/q')$; since
+$q'\le p$, $\mathsf k\ge q'\ge1$, so the logarithm of twice this number is at most
+$\log2+\mathsf k+(1+q')\log21\le(\log2+1+2\log21)\mathsf k\le7.79\,\mathsf k$. By~\eqref{eq:B-aux-onedir} and the hypothesis
+$\mathsf k\le c_2n/L^4$,
+\[
+  \P\{\mathcal E_2(q)^c\}\le\exp\Big\{7.79\,\mathsf k-\frac{n}{6400L^4}\Big\}\le\exp\Big\{-\Big(\frac1{6400}-7.79\,c_2\Big)\frac{n}{L^4}\Big\}
+  \le\exp\Big(-\frac{c_2n}{L^4}\Big),
+\]
+because $8.79\,c_2=8.79\cdot10^{-5}\le1/6400$.
+
+\emph{(d)} Here $q'=q=q_n(M)\le p$. Since $M\log n\le\sqrt n$, $q'\le C_qM\log n+1\le C_q\sqrt n+1$; and
+$\log(ep/q')\le1+\log p\le1+A\log n$. So $q'\log(ep/q')\le(C_q\sqrt n+1)(1+A\log n)\le c_2n/L^4$ for $n\ge n_B$. The
+threshold $n_B$ is finite because the left side is of order $\sqrt n\log n$, and it depends on $(s,A,L)$ only.
+
+\emph{(e)} On $\mathcal E_1$ every $d_j>0$, so $p_{\mathrm{ret}}=p$. By~\eqref{eq:B-aux-zeta},
+$X_j=P^\perp_{\one}\Xr_j/d_j=\{\sd(x_j)/d_j\}P^\perp_{\one}\mathsf Z_j$, so $X_T=P^\perp_{\one}\mathsf Z_T\Theta_T$ and
+\[
+  G_T=\Theta_T\mathsf Z_T^\top P^\perp_{\one}\mathsf Z_T\Theta_T=n\,\Theta_T\hat\Sigma^\zeta_T\Theta_T ,
+\]
+because $\mathsf Z^\top P^\perp_{\one}\mathsf Z=\sum_i(\zeta_i-\bar\zeta)(\zeta_i-\bar\zeta)^\top=n\hat\Sigma^\zeta$. Let $1\le\abs T\le q'$ and
+$u\in\R^T$, and let $w\in\R^p$ equal $\Theta_Tu$ on $T$ and $0$ elsewhere, so $\abs{\supp w}\le q$. On $\mathcal E_2(q)$,
+with the choice $a=-w^\top\bar\zeta$,
+\begin{equation}\label{eq:B-aux-centred}
+  w^\top\hat\Sigma^\zeta w=n^{-1}\sum_i(w^\top\zeta_i-w^\top\bar\zeta)^2\ge\tfrac12\big\{(w^\top\bar\zeta)^2+\Var(w^\top\zeta)\big\}
+  \ge\tfrac12\,w_T^\top\Corr(x_T)w_T\ge\frac{c_\psi}{2n}\norm w^2 .
+\end{equation}
+Therefore, using $d_j^2\le2\Var(x_j)$ on $\mathcal E_1$,
+\[
+  u^\top G_Tu=n\,w^\top\hat\Sigma^\zeta w\ge\frac{c_\psi}2\sum_{j\in T}\frac{\Var(x_j)}{d_j^2}u_j^2\ge\frac{c_\psi}4\norm u^2 .
+\]
+
+\emph{(f)} Let $S,J$ be disjoint with $\abs{S\cup J}\le q'$, $J=\{j_1,\dots,j_r\}$, $r\ge1$, and
+$S_l:=S\cup\{j_1,\dots,j_l\}$. Each $S_l$ with $l\ge1$ has $1\le\abs{S_l}\le q'$, so $\lmin(G_{S_l})\ge c_\psi/4\ge g_0$
+by~(e). By Lemma~\ref{lem:B-score}(d) and~(b), which concern the design alone,
+\[
+  \frac{\mathsf D_{S_l}}{\mathsf D_{S_{l-1}}}\ge\upsilon_n(g_0)=\frac{(n+1)g_0+1}{g_0+1}\ge\frac{g_0}{1+g_0}(n+1)=c_D(n+1).
+\]
+Multiplying over $l=1,\dots,r$ gives $\mathsf D_{S\cup J}/\mathsf D_S\ge\{c_D(n+1)\}^{\abs J}$; for $J=\emptyset$ it is an
+equality. For (ND; $c_D,m$): if $1\le j\le\min(m,p-\sz)$ and $J\subseteq\set p\setminus\Sz$ has $\abs J=j$, then
+$\abs{\Sz\cup J}=\sz+j\le\min\{p,\sz+m\}\le q'$, so $(\mathsf D_{\Sz}/\mathsf D_{\Sz\cup J})^{1/2}\le\{c_D(n+1)\}^{-j/2}$; the average of
+these terms over $J$ satisfies the same bound.
+
+\emph{(g)} This part is deterministic and holds for every $p$ with $1\le p\le n^A$ and every $\sz\le s$ in the definition
+of $m_n$. Put $\mathsf N(t):=\sz\log(2p)+\tfrac{\sz+2}2\log(n+1)+3t$, so that
+$m_n(t)=\min\{K,\sz+\lceil\mathsf N(t)/\log2\rceil\}$ for every real $t$. The function $\mathsf N$ is increasing, and
+$\lceil\cdot\rceil$ and $\min\{K,\cdot\}$ are nondecreasing; so $m_n$ is nondecreasing on $\R$. Next,
+$m_n(t)\le\sz+1+\mathsf N(t)/\log2$. With $\log(2p)\le\log2+A\log n$ and $\log(n+1)\le2\log n$ ($n\ge2$),
+\begin{gather*}
+  \mathsf N(M\log n)\le s\log2+(sA+s+2+3M)\log n,\\
+  m_n(M\log n)+s\le3s+1+\frac{(sA+s+2+3M)\log n}{\log2}.
+\end{gather*}
+The right side is at most $C_qM\log n=2(sA+2s+4)M\log n/\log2$ if and only if
+\[
+  (3s+1)\log2\le\{(2sA+4s+5)M-(sA+s+2)\}\log n .
+\]
+Since $M\ge1$, the bracket is at least $sA+3s+3\ge3s+3$, and $\log n\ge\log2$; so the inequality holds, and
+$m_n(M\log n)+s\le C_qM\log n\le\lceil C_qM\log n\rceil$. \qed
