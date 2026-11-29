@@ -845,3 +845,7 @@
 - Input writing/main 05290403 (Lead-P package integrated; Section 3 = LOCK v1.0.2 with F16/F17); flags in Docs/Writing/reviews/PROOFS_FLAGS_R2.md.
 - Launched fresh **Lead-Q** (Opus 5.5 high, worktree, branch dept/theory-proofsfix2, dir Theory_work/Dept/proofs_fix2/). 2× Fable 5.2 + 1× Astra 6.2 drafters; council fresh Fable 5.2 + Astra 6.2 + Neon, 8.5, ≤3 rounds, fix-only R2+; drafters co-draft fixes; Manager rules. G1 (and G2/G5 if in Sec 3) = LOCK CHANGE call-outs. G9 recorded as acknowledged (not in HQ scope list).
 - Lead-Q START: branch dept/theory-proofsfix2 @ 07717fe6 (BRIEF_COMMON.md). Split: Fable-1 = G1 (LOCK, l.249 + l.452–453), G2 (LOCK wording, l.568–570), G8, G10; Fable-2 = G5 rows a–s; Astra = G3, G4, G6, G7. G9 acknowledged by lead.
+
+## 2026-11-28 — NEW TASK: Growing-sparsity exploration (HQ, owner order; parallel to Lead-Q)
+- Question: relax A2 (s0 ≤ s fixed) to growing s0 (target s0 log p = o(n)) for Thm D, Thm S + Cor S1, Cor M1, same coded method/prior (g = n, a0 = b0 = 0.01). EXPLORATION ONLY — no existing proof/lemma/LOCK/paper modified.
+- Launched **Lead-G** (Opus 5.5 high on claudeAgent_claude_third, worktree, branch dept/theory-explore-s, dir Theory_work/Dept/explore_growing_s/). Advisers: Fable 5.2 high (claudeAgent_personal) + Astra 6.2 high (codex). Deliverable FEASIBILITY.md (per-result verdict + rate, break-point table, replacements/costs, literature checked, verdict + confidence, alt-proof plan if YES/PARTLY) + CROSSCHECK.md. No council (memo); Manager rules; report to HQ once.
