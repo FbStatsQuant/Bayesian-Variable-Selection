@@ -1,11 +1,11 @@
 # Triage — council R1 (package @ 94068ff0)
 
 Seats (fresh, high): **Fable 5.2 9.2**, **Astra 6.2 9.0**, **Neon 8.8** (reported as gemini-4-neon-high). All three ≥ 8.5. No BLOCKING finding.
-Findings: Fable 0/0/2, Astra 0/1/2, Neon 0/1/4 (BLOCKING/MAJOR/MINOR); 10 items, 8 distinct after merging duplicates.
+Findings: Fable 0/0/2, Astra 0/1/2, Neon 0/1/4 (BLOCKING/MAJOR/MINOR); 10 findings, 9 triage items (T1–T9) after merging duplicates and splitting two-part findings.
 
 Lead recommendation: every item is local and real; none is a nitpick. Since a passed round allows only the status-line edit,
 the Lead recommends applying the fixes below (co-drafted by the drafters, per amendment 2) and a short fix-only R2 with the
-same seats. Alternative for the Manager: rule PASS now and hand items T1–T8 to the Writing team as transcription notes.
+same seats. Alternative for the Manager: rule PASS now and hand items T1–T9 to the Writing team as transcription notes.
 
 | # | Finding(s) | Sev. | Decision | Fix | Adviser (drafts) |
 |---|---|---|---|---|---|
