@@ -25,12 +25,12 @@
 | CP2 summary, remaining gaps, revised estimate | `CP2.md`; Neon CP2b read MATCH 9.5/10, 0 blocking (`plan/NEON_CP2b_STATEMENT_READ.md`) |
 | CP3 interfaces (lead-fixed, DECISIONS L-9): `lemmaT`, `lemmaX`, `dist1_good` | stated (sorry); Neon CP3a read MATCH 9.8/10, 0 blocking (`plan/NEON_CP3a_INTERFACE_READ.md`) |
 | `ThmD/Companion.lean` `thm_th_dist_window` (n₀(M) companion, Q1): `N(M)` before the law; window hypotheses at `c = C_q M + 1` at each `n` | stated (sorry); Neon CP3b read MATCH 9.9/10, 0 blocking (`plan/NEON_CP3b_COMPANION_READ.md`) |
-| `Dist/Transfer.lean` Lemma T (W1) | in progress |
+| `Dist/Transfer.lean` Lemma T (W1) + `Dist/Transfer/{Comb,Rad,Ghost,PropR,Extend}` | **proved** (0 sorry; axioms standard). Proved bound δ/2 ≤ δ; outer-measure fallback **not used** (bad set ⊆ measurable countable union, `measure_mono`) |
 | `Dist/LemmaX.lean` Lemma X (W2): sub-lemma skeleton + assembly first (X0) | in progress |
 | `Dist/Dist1.lean` DIST-1 good-event form; `ThmD/Proof.lean` assembly; n₀(M) companion | next |
 | `PAPER_DELTA.md` | running: D1, D2, D3, S1, G1, G2 |
 
-`sorry` count: 5 (main theorem, companion, and the three CP3 interfaces; being filled). Axioms of the main theorem: `propext, sorryAx, Classical.choice, Quot.sound`.
+`sorry` count: 4 (main theorem, companion, `lemmaX` sub-lemmas, `dist1_good`; being filled). Axioms of the main theorem: `propext, sorryAx, Classical.choice, Quot.sound`.
 
 **Open obligations for wiring:** none (𝓝_T a.s. and Corr PSD closed in `Design/LDes.lean`).
 

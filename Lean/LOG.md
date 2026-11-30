@@ -93,3 +93,5 @@
   (`ThmD/Companion.lean`): ∃ cH M0 N(·) before the law; bound at every n ≥ N(M) where a:th-subg/a:th-nec hold on the
   window c = C_q M + 1 (paper l.84–92, 241–244). W1: Lemma T; W2: Lemma X skeleton (X0).
 - 2026-11-30 — Neon CP3b companion read: MATCH 9.9/10, 0 blocking; thm_th_dist follows with n₀ = max(N M, onsets).
+- 2026-11-30 — Lemma T proved (W1; lead-verified: build, 0 sorry in 6 files, `#print axioms lemmaT` standard,
+  lead-fixed statement unchanged). T1–T5, T-G, Prop. R, Steps 2–4; bound δ/2; outer-measure fallback not used.
