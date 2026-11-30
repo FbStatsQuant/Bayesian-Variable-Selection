@@ -12,3 +12,7 @@
   9.5/10, 0 BLOCKING, 1 MINOR (n₀(M) uniformity remark, now scope item S1 / Q1), 3 NOTE; N2 adopted (`1 ≤ M0` in the
   statement). Report committed as `plan/NEON_CP1_READ.md`; CP1 §2 filled. Check (checkpoint mode) passes, 1 sorry.
   CP1 reported to the manager; waiting for HQ approval. Neon kept for reuse.
+- 2026-11-30 — Owner GO on CP1 (via HQ, manager): statement frozen as approved (D1–D3, S1); 2 concurrent workers allowed;
+  n₀(M) companion theorem is a CP3 deliverable. main had moved (5c12ce9f, HQ_DECISIONS); lean/thm1 rebased onto it
+  (manager: "rebase OK"), check re-run (PASS, 1 sorry), cite step PASS (40/40) at HEAD c156e5fa, pushed
+  `c156e5fa:main` fast-forward. **CP1 merged to main at c156e5fa.** `PAPER_DELTA.md` started (D1, D2, D3, S1).
