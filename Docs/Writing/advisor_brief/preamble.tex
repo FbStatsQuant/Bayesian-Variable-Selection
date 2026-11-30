@@ -1,0 +1,60 @@
+% preamble.tex -- packages, citation style and environments for the advisor brief (copied from the paper; xcolor with the table option).
+% Citations.  APA author-year through BibTeX: apacite (APA style .bst) in natbib mode
+% (option natbibapa), so the natbib commands are the interface:
+%   \citep{SongLiang2015}          -> (Song & Liang, 2015)
+%   \citet{SongLiang2015}          -> Song and Liang (2015)
+%   \citep[Sec.~2]{SongLiang2015}  -> (Song & Liang, 2015, Sec. 2)
+%   \citealp{SongLiang2015}        -> Song & Liang, 2015        (inside your own parentheses)
+%   \citeyearpar{SongLiang2015}    -> (2015)
+% Every citation is a hyperlink to its entry in the reference list (hyperref, loaded last).
+
+% ---------------------------------------------------------------- page and fonts
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\frenchspacing
+
+% ---------------------------------------------------------------- mathematics
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{bm}
+
+% ---------------------------------------------------------------- tables, figures, lists
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage[labelfont=bf,font=small]{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\setlist[enumerate]{leftmargin=2em,itemsep=1pt,topsep=3pt}
+\setlist[itemize]{leftmargin=1.5em,itemsep=1pt,topsep=3pt}
+\usepackage[table]{xcolor}
+\usepackage{placeins}                   % \FloatBarrier: keeps a section's floats before the next section
+
+% ---------------------------------------------------------------- citations (APA, author-year)
+\usepackage[natbibapa]{apacite}
+\bibliographystyle{apacite}
+\renewcommand{\doiprefix}{}              % DOIs are printed as https://doi.org/... links
+\makeatletter\NAT@longnamesfalse\makeatother % APA 7: "et al." for three or more authors from the first citation
+
+% ---------------------------------------------------------------- hyperlinks (load last)
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,
+            urlcolor=blue!50!black,breaklinks=true,pdfusetitle]{hyperref}
+\AtBeginDocument{\renewcommand{\doi}[1]{\urlstyle{same}\url{https://doi.org/#1}}}
+\urlstyle{same}                          % DOIs and URLs in the text font, not typewriter
+\AtBeginDocument{\urlstyle{same}}        % apacite resets the style to APACtt; set it again
+
+% ---------------------------------------------------------------- statements
+% Theorems and corollaries are numbered 1, 2, 3; assumptions A1, A2, ... (A7', A9' with a prime, as in the paper).
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{assumption}{Assumption}
+\renewcommand{\theassumption}{A\arabic{assumption}}
+
+

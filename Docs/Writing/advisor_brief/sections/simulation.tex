@@ -1,0 +1,86 @@
+% sections/simulation.tex -- the data simulation (the paper's first design only).
+% Wording from the paper's Section 2 (design, methods, measures, results), restricted to this design; every number in
+% the tables and the text comes from scripts/build_brief_tables.R, which uses the paper's data layer and checks each
+% cell against the paper's generated tables; the numbers quoted in the prose are the paper's (figures/numbers.tsv).
+
+\subsection{Design}\label{sec:sim-design}
+
+The design follows \citet[Sec.~4.1 and Table~1]{GriffinLatuszynskiSteel2021}, which is adapted from
+\citet[Sec.~3.4.1]{YangWainwrightJordan2016}; \citet[Sec.~5.1]{LiangLivingstoneGriffin2022} use the same design up to
+$p=50{,}000$. The rows of $\Xr$ are independent $\Normal_p(0,\Sigma)$ with $\Sigma_{jk}=0.6^{\abs{j-k}}$, the noise
+variance is $\sigs^2=1$, and the first ten coefficients are nonzero,
+\begin{equation}\label{eq:sim-beta}
+  \bstar=\mathrm{SNR}\sqrt{\log p/n}\;(2,-3,2,2,-3,3,-2,3,-2,3,0,\dots,0)^\top .
+\end{equation}
+Here SNR is a multiplier of the coefficients, with the noise variance fixed. We used the grid of
+\citet[Table~1]{GriffinLatuszynskiSteel2021}: $\mathrm{SNR}\in\{0.5,1,2,3\}$ and the four pairs
+$(n,p)=(500,500)$, $(500,5000)$, $(1000,500)$ and $(1000,5000)$, 16 settings in all. For each setting we simulated
+$100$ data sets and fitted every method to the same data sets (checked by an MD5 checksum of each data set). A fit
+\emph{succeeds} when the selected model $\Shat$ equals the true model exactly, $\Shat=\Sz$.
+
+\paragraph{Methods.} SMC-BVS (version 3.1.1) was run with its default settings and reports the median probability
+model $\MPMhat=\{j:\PIPhat_j>1/2\}$. The five other methods were run with the package defaults except where stated:
+the \emph{lasso} \citep{Tibshirani1996} with glmnet \citep{FriedmanHastieTibshirani2010}, penalty by tenfold
+cross-validation with the one-standard-error rule; \emph{SCAD} \citep{FanLi2001} with ncvreg \citep{BrehenyHuang2011},
+$a=3.7$, penalty minimising the tenfold cross-validation error; \emph{BAS} \citep{ClydeGhoshLittman2011}, the MC3
+sampler \citep{RafteryMadiganHoeting1997} with the Zellner--Siow prior \citep{ZellnerSiow1980}, a $\BB(1,1)$ model
+prior and $180{,}000$ steps; \emph{SuSiE} \citep{WangSarkarCarbonettoStephens2020} with $L=20$ single effects; and
+\emph{ASI}, the adaptive MCMC sampler of \citet{GriffinLatuszynskiSteel2021}, with their code and their settings for
+this design ($\Normal(0,9\sigma^2)$ priors on the active coefficients, prior expected model size $10$, $25$ chains of
+$6{,}000$ iterations, the first $2{,}000$ discarded). For BAS, SuSiE and ASI the selected model is the median
+probability model, as for SMC-BVS; for the lasso and SCAD it is the set of nonzero coefficients, and since
+cross-validation targets prediction error, these two rows show what the default tuning gives for support recovery,
+not the best that the penalties can do. The methods use different priors or penalties, so the comparison is of
+end-to-end variable selection. Each fit ran on a single core.
+
+\subsection{Results}\label{sec:sim-results}
+
+\begin{table}[tbp]\centering\small
+\caption{The data simulation: number of data sets, out of $100$, with $\Shat=\Sz$ (exact recovery). The SMC-BVS
+column is shaded. In each row the largest count is in bold, and every method that reaches it is in bold (ties);
+rows in which no method recovers $\Sz$ have no bold entry. $^\dagger$: the setting contains SMC-BVS fits that hit the
+$24$-hour limit and were rerun (see text); counting those fits as failures gives \briefdagger.}\label{tab:sim-exact}
+\input{tables/brief_exact}
+\end{table}
+
+\begin{table}[tbp]\centering\footnotesize\setlength{\tabcolsep}{3.2pt}
+\caption{The data simulation: mean number of false positives $\abs{\Shat\setminus\Sz}$ and of false negatives
+$\abs{\Sz\setminus\Shat}$ per fit, over the $100$ data sets of each setting with $\mathrm{SNR}\ge2$ (the
+settings with $\mathrm{SNR}\le1$ are summarised in the text). In each row the smallest value of each
+measure, at two decimals, is in bold, ties included. SMC is SMC-BVS (shaded).}\label{tab:sim-fpfn}
+\input{tables/brief_fpfn}
+\end{table}
+
+Table~\ref{tab:sim-exact} gives exact recovery and Table~\ref{tab:sim-fpfn} the errors behind it. There are two
+regimes.
+\begin{itemize}
+  \item \emph{Strong signal, $\mathrm{SNR}\ge2$.} SMC-BVS recovers $\Sz$ in $92$ to $98$ of the $100$ data sets of
+  every setting, $\briefsmcexact$ of $800$ in all, with no trend in $(n,p)$; ASI recovers $\briefasiexact$ of the
+  same $800$, and is ahead in each of these eight settings, by one to four data sets. Paired by data set, SMC-BVS succeeded and ASI missed in $1$, and
+  the reverse happened in $15$ (exact McNemar test, $p<0.001$). BAS recovers $305$ and $352$ of $400$ at
+  $\mathrm{SNR}=2$ and $3$. SuSiE equals ASI at $\mathrm{SNR}=3$ ($391$ of $400$) but recovers $164$ of $400$ at
+  $\mathrm{SNR}=2$. Nearly all misses of SMC-BVS add one variable ($0.05$ false positives and fewer than $0.01$ false
+  negatives per fit). The lasso never recovers $\Sz$, and SCAD does so only at $\mathrm{SNR}=3$.
+  \item \emph{Weak signal, $\mathrm{SNR}\le1$.} No method recovers $\Sz$, apart from one BAS fit among the $800$ data
+  sets; the methods differ in how much they miss. At $\mathrm{SNR}=1$ SMC-BVS makes $0.01$ false selections per fit and misses
+  $7.65$ of the ten true predictors; ASI misses $7.08$ and BAS $6.59$. When the signal is weak, SMC-BVS is more
+  conservative than ASI and BAS.
+\end{itemize}
+Over all 16 settings the lasso and SCAD select $22.2$ and $23.2$ false positives per fit, against $0.03$ for
+SMC-BVS and for ASI.
+\emph{Fits that hit the time limit.} Ten SMC-BVS fits at $p=5000$ and $\mathrm{SNR}\ge2$ reached the $24$-hour limit
+of their first attempt, were rerun with the same data and seeds, and all recovered $\Sz$; counting them as failures,
+the rule applied to the fits of other methods that did not finish, SMC-BVS recovers $\briefbasrule$ rather than
+$\briefsmcexact$ of the $800$ data sets at $\mathrm{SNR}\ge2$, and the paired counts against ASI are $1$ and $25$
+($p<10^{-6}$).
+
+\emph{Cost.} At $p=500$ the median fit of SMC-BVS, pooled over $n$, takes $1.2$ minutes and that of ASI $20.0$
+minutes. At $p=5000$ and $\mathrm{SNR}\ge2$ both take hours ($2.88$ against $2.58$ hours at $n=500$, $2.37$ against
+$2.77$ at $n=1000$). At $p=5000$ SMC-BVS has a long tail: the $90\%$ and $99\%$ quantiles of its run time per data
+set are $5.53$ and $32.05$ hours, against $2.80$ and $2.96$ for ASI. Most SMC-BVS fits ran on newer nodes than the other methods, so these times favour SMC-BVS
+by a per-core speed factor that was not measured. The median fits of BAS, SuSiE, SCAD and the lasso take at most $2.9$
+minutes.
+
+\emph{Link to the theory.} The design scales every coefficient by $\sqrt{\log p/n}$, which is the order of the signal
+threshold in Assumption~\ref{a:th-id}(b) below, and recovery switches on between $\mathrm{SNR}=1$ and $2$. The
+sampler approximates the posterior; the theory below is about the exact posterior.

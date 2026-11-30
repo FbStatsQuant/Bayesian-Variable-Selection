@@ -1,0 +1,56 @@
+% sections/theory_setting.tex -- setting and notation (paper Section 3.1 and the notation tables of its Appendix B,
+% restricted to the symbols this brief uses).
+
+\subsection{Setting and notation}\label{sec:theory-setting}
+
+Throughout, $(x,\yr)$ is a generic observation in the original units: $x\in\R^p$ is a row of the design, written as a
+column vector, and $\yr$ is the matching response. Both $p$ and the law of $(x,\yr)$ may depend on $n$; a constant is
+\emph{fixed} if it does not depend on $n$. When the linear model holds, the truth is
+\begin{equation}\label{eq:th-truth}
+  \yr=\alpha^*+x^\top\bstar+\varepsilon,\qquad \varepsilon\sim\Normal(0,\sigs^2),\qquad
+  \Sz=\supp\bstar,\quad \sz=\abs{\Sz}.
+\end{equation}
+The size of an effect is measured on the scale of its predictor and of the noise. The \emph{standardised effect} of
+predictor~$j$ and the smallest true one are
+\begin{equation}\label{eq:th-beff}
+  b_j:=\frac{\abs{\beta^*_j}\,\sd(x_j)}{\sigs},\qquad \bbmin:=\min_{j\in\Sz}b_j
+  \quad(\min\emptyset:=+\infty).
+\end{equation}
+A posterior draw $(S,\beta,\sigma^2)$ defines a joint law of $(x,\yr)$: $x\sim\Px$ and, given $x$, a Gaussian
+response with the drawn coefficients and variance (and the sample means as plug-in intercept). Its density $f$ and the
+true density $f^*$ are compared in the Hellinger distance $d_H$ with respect to $\Px(dx)\,dy$. Two assumptions,
+\ref{a:th-subg} and~\ref{a:th-nec}, are required on \emph{sparse sets}, sets of at most $c\log n$ predictors, in the
+following form: for every fixed $c>0$ there is $n_c$ such that, for $n\ge n_c$, they hold for all sets of at most
+$c\log n$ predictors, with constants that do not depend on $c$. Table~\ref{tab:notation} lists the symbols.
+
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{Notation used in this brief (the paper's Section~3 and its notation tables).}\label{tab:notation}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.70\linewidth}@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$n$, $p$, $A$ & sample size; number of predictors before any column is removed; $p\le n^A$ (Assumption~\ref{a:th-dim}) \\
+$(x,\yr)$, $x_j$, $\Px$ & generic row (a column vector) and response; coordinate $j$ of the row; law of $x$ \\
+$\alpha^*$, $\bstar$, $\varepsilon$, $\sigs$ & true intercept, coefficients, noise and noise s.d.\ under~\eqref{eq:th-truth} \\
+$\Sz$, $\sz$, $s$ & true model $\supp\bstar$, its size, and the fixed bound $\sz\le s$ (Assumption~\ref{a:th-sparse}) \\
+$b_j$, $\bbmin$ & standardised effect $\abs{\beta^*_j}\sd(x_j)/\sigs$; its minimum over $\Sz$ \\
+$\zeta_j$ & standardised predictor $(x_j-\E x_j)/\sd(x_j)$ \\
+$\Corr(x_T)$, $\lmin$ & correlation matrix of the predictors in a set $T$; smallest eigenvalue \\
+$\P^*$, $\E^*$, $\Dn$ & law of the data, its expectation, the data set \\
+$\Pin{\cdot}$ & exact posterior of $(S,\beta,\sigma^2)$, with $\beta$, $\sigma^2$ in the original units \\
+$\PIP_j$, $\HPM$, $\MPM$ & $\Pi(j\in S\mid\Dn)$; highest posterior model $\argmax_S\Pin{S}$; median probability model $\{j:\PIP_j>1/2\}$ \\
+$K$ & size cap of the model space, $\min(p_{\mathrm{ret}},\lfloor n/2\rfloor)$, with $p_{\mathrm{ret}}$ the number of non-constant columns \\
+$f$, $f^*$, $d_H$ & fitted and true densities of $(x,\yr)$; Hellinger distance with respect to $\Px(dx)\,dy$ \\
+$r_n$, $\epsilon_n$, $M$ & $\rn$; $\sqrt{M\log n/n}$; the level $M\ge1$ \\
+$c$, $n_c$ & window of a sparse set (at most $c\log n$ predictors); onset of Assumptions~\ref{a:th-subg}--\ref{a:th-nec} at that window \\
+$L$, $c_\psi$, $\bar b$ & constants of Assumptions~\ref{a:th-subg}, \ref{a:th-nec}, \ref{a:th-bs} \\
+$\varphi$, $C_\beta$, $n_\beta$, $j_0$ & square root of the eigenvalue floor $\varphi^2$; beta-min constant and its onset; window size $\lceil(2A+1)\sz\rceil+1$ (Assumption~\ref{a:th-id}) \\
+$C_{\rm sel}(s,A)$ & $4\sqrt{c_0(s,A)}$, where $c_0(s,A)=\max_{1\le k\le s}c_0(k,A)$, $c_0(k,A)=\max\{4C_{\rm fd}(k,A),\,32[k(A+1)+2]\}$, $C_{\rm fd}(k,A)=2k+3[Aj_0(k)+k+\log\{j_0(k)+1\}+1]$ and $j_0(k)=\lceil(2A+1)k\rceil+1$; not sharp \\
+$J_n$ & true predictors whose effect clears the threshold (Theorem~\ref{thm:th-select}(a)) \\
+$\mathcal C$, $\Dn^{\mathcal C}$, $\Pi(\cdot\mid\Dn^{\mathcal C})$ & candidate set; candidate data $(\yr,\Xr_{\mathcal C})$; posterior computed from them \\
+$\alpha_{\mathcal C}$, $\beta^{\mathcal C}$, $\varepsilon_{\mathcal C}$, $\sigma^2_{\mathcal C}$ & pseudo-true intercept, coefficients, residual and variance~\eqref{eq:th-pseudo} \\
+$\Sz^{\mathcal C}$, $f_0$, $s_{\mathcal C}$, $b^{\mathcal C}_j$ & pseudo-true model and density; bound on $\abs{\Sz^{\mathcal C}}$; effect in units of $\sigma_{\mathcal C}$ \\
+\bottomrule
+\end{tabular}
+\end{table}

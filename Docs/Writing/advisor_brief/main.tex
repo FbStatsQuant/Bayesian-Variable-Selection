@@ -1,0 +1,39 @@
+% main.tex -- advisor brief: the data simulation and the theory (assumptions, statements) of the SMC-BVS paper.
+% Build from this directory:  latexmk -pdf main   (tables: Rscript scripts/build_brief_tables.R;
+% assumption blocks: python3 scripts/split_backing.py).  The PDF is not tracked.
+% Formal statements are copied verbatim from the paper's Section 3; cross-references to parts of the paper that the
+% brief does not reproduce are written as plain text ("the paper's ...").
+\documentclass[11pt]{article}
+\input{preamble}
+\input{macros}
+\definecolor{smcshade}{gray}{0.88}
+\input{tables/brief_macros}
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}\setlength{\floatsep}{8pt plus 2pt minus 2pt}\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\title{SMC-BVS: the data simulation and the theory\\[2pt] \large A brief for discussion}
+\author{}
+\date{\today}
+
+% A short block printed after each assumption: Intuition / Backing / What would break it.
+\newcommand{\backing}[1]{\par\smallskip{\small\renewcommand{\paragraph}[1]{\par\noindent\textbf{##1}\enspace}\input{sections/backing/#1}\par}\medskip}
+
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+
+\input{sections/intro}
+
+% =====================================================================================================================
+\section{The data simulation}\label{sec:sim}
+\input{sections/simulation}
+
+% =====================================================================================================================
+\section{Theory}\label{sec:theory}
+\input{sections/theory_setting}
+\input{sections/theory_assumptions}
+\input{sections/theory_results}
+
+{\small\setlength{\bibsep}{1pt}\bibliography{refs}}
+
+\end{document}
