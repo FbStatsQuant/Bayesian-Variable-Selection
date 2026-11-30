@@ -72,3 +72,8 @@
   G-a ✔, G-b ✔, G-c ✔, G-d (W1).
 - 2026-11-30 — G-d proved (W1): `ThmD/NonVacuity.lean`, `nonvacuous_general` (all constant tuples; axioms standard;
   219 lines, 0 sorry). Guard lemmas G-a…G-d all proved. STATUS table rows re-ordered (stray rows moved into the table).
+- 2026-11-30 — L-DES assembled (W2): `Design/LDes.lean` (819 lines, 0 sorry), `ldes_truth`, `Edes_prob_data`,
+  `Gam_posSemidef`, `null_ae` — axioms standard. Extra hypotheses `1 ≤ L`, `0 < cψ`, `0 ≤ b̄`, `1 ≤ A` are all
+  hypotheses of `thm_th_dist`; no missing assumption, no false step. `colVec` in SpectralDet renamed `colVecM` (clash
+  with B1). Full `check.sh --allow-sorry` PASSED (1 sorry: main theorem). Shared lemmas L-SCALE, L-HELL, L-DES and
+  guard lemmas G-a…G-d all proved.

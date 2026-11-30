@@ -230,18 +230,18 @@ section FinsetLevel
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ] [DecidableEq ι]
 
 /-- Column `j` of `A` as a vector. -/
-def colVec (A : Matrix ι κ ℝ) (j : κ) : ι → ℝ := fun i => A i j
+def colVecM (A : Matrix ι κ ℝ) (j : κ) : ι → ℝ := fun i => A i j
 
 lemma gram_colSub (A : Matrix ι κ ℝ) (S : Finset κ) :
-    colSub A S * (colSub A S)ᵀ = ∑ j ∈ S, vecMulVec (colVec A j) (colVec A j) := by
+    colSub A S * (colSub A S)ᵀ = ∑ j ∈ S, vecMulVec (colVecM A j) (colVecM A j) := by
   ext i i'
   simp only [Matrix.mul_apply, colSub, Matrix.submatrix_apply, Matrix.transpose_apply,
-    Matrix.sum_apply, Matrix.vecMulVec_apply, colVec, id]
+    Matrix.sum_apply, Matrix.vecMulVec_apply, colVecM, id]
   exact Finset.sum_coe_sort S (fun j => A i j * A i' j)
 
 lemma gram_colSub_insert (A : Matrix ι κ ℝ) {S : Finset κ} {x : κ} (hx : x ∉ S) :
     colSub A (insert x S) * (colSub A (insert x S))ᵀ
-      = colSub A S * (colSub A S)ᵀ + vecMulVec (colVec A x) (colVec A x) := by
+      = colSub A S * (colSub A S)ᵀ + vecMulVec (colVecM A x) (colVecM A x) := by
   rw [gram_colSub, gram_colSub, Finset.sum_insert hx, add_comm]
 
 /-- Support condition: the Rayleigh bound `g ‖w‖² ≤ ‖A w‖²` for all `w` supported in `T`. -/
@@ -254,7 +254,7 @@ lemma gapSupp_zero (A : Matrix ι κ ℝ) (T : Finset κ) : GapSupp A T 0 := by
 
 lemma gap_step (A : Matrix ι κ ℝ) {S T : Finset κ} {x : κ} {g : ℝ} (hx : x ∉ S)
     (hT : insert x S ⊆ T) (hg : GapSupp A T g) (θ : S → ℝ) :
-    g * (1 + θ ⬝ᵥ θ) ≤ (colVec A x - colSub A S *ᵥ θ) ⬝ᵥ (colVec A x - colSub A S *ᵥ θ) := by
+    g * (1 + θ ⬝ᵥ θ) ≤ (colVecM A x - colSub A S *ᵥ θ) ⬝ᵥ (colVecM A x - colSub A S *ᵥ θ) := by
   have hinj : Function.Injective (Subtype.val : S → κ) := Subtype.val_injective
   set p : κ → ℝ := padVec (Subtype.val : S → κ) θ with hp
   have hpx : p x = 0 := padVec_apply_of_notMem θ (by
@@ -269,7 +269,7 @@ lemma gap_step (A : Matrix ι κ ℝ) {S T : Finset κ} {x : κ} {g : ℝ} (hx :
     rw [Pi.sub_apply, Pi.single_eq_of_ne hjx, hpj]
     simp
   have h := hg _ hsupp
-  have e1 : A *ᵥ (Pi.single x (1 : ℝ) - p) = colVec A x - colSub A S *ᵥ θ := by
+  have e1 : A *ᵥ (Pi.single x (1 : ℝ) - p) = colVecM A x - colSub A S *ᵥ θ := by
     rw [Matrix.mulVec_sub, Matrix.mulVec_single_one, hp, pad_mulVec hinj]
     rfl
   have e2 : (Pi.single x (1 : ℝ) - p) ⬝ᵥ (Pi.single x (1 : ℝ) - p) = 1 + θ ⬝ᵥ θ := by
