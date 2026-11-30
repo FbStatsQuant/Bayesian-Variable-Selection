@@ -56,3 +56,4 @@
 - 2026-11-30 — W1 Neon follow-ups: M2 `gaussianReal_abs_gt_le_sigma_of_nonneg` (strict form only; the non-strict form
   fails at s = 0: δ₀{|x| ≥ 0} = 1 > 2e⁻¹); N3 `stdGaussPi_map_mulVec_of_mul_transpose` (rectangular isometry, via
   characteristic functions); N2 `wPrior_ge`. Additions only.
+- 2026-11-30 — W2 Neon follow-up M1: `colProj_isHermitian`, `colProj_idem`, `colProj_trace_eq_rank`, `colProj_colSub_trace`; the lead checked that they discharge `chiSqMgf_proj`. All Neon CP2a follow-ups are closed.

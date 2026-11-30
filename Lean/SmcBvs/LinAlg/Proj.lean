@@ -174,4 +174,44 @@ lemma colProj_posSemidef (A : Matrix ι κ ℝ) : (colProj A).PosSemidef := by
     rw [dot_colProj]
     exact dot_self_nonneg' _
 
+/-- `P_A` is Hermitian, in the exact form `P.IsHermitian` used by `chiSqMgf_proj` etc.
+(`Probability/Gaussian.lean`). -/
+lemma colProj_isHermitian (A : Matrix ι κ ℝ) : (colProj A).IsHermitian :=
+  Matrix.isHermitian_iff_isSymm.mpr (colProj_symm A)
+
+/-- `P_A` is idempotent, in the exact form `P * P = P` (alias of `colProj_mul_self`). -/
+lemma colProj_idem (A : Matrix ι κ ℝ) : colProj A * colProj A = colProj A := colProj_mul_self A
+
+/-- Trace/rank bridge: `tr P_A = dim (column span of A)`, hence an integer `r ≤ #κ`.
+Proof: `P_A` is an idempotent endomorphism (`Matrix.toLin'`), so its trace is the `finrank` of its
+range (`LinearMap.IsProj.trace`); the range is contained in `range A`, a quotient of `ℝ^κ`.
+Source: Neon CP2a statement read, M1; Mathlib `LinearMap.IsProj.trace`. -/
+lemma colProj_trace_eq_rank (A : Matrix ι κ ℝ) :
+    ∃ r : ℕ, (colProj A).trace = (r : ℝ) ∧ r ≤ Fintype.card κ := by
+  classical
+  set f : (ι → ℝ) →ₗ[ℝ] (ι → ℝ) := Matrix.toLin' (colProj A) with hf
+  have hidem : IsIdempotentElem f := by
+    show f * f = f
+    rw [Module.End.mul_eq_comp, hf, ← Matrix.toLin'_mul, colProj_mul_self]
+  have hproj := (LinearMap.isProj_range_iff_isIdempotentElem f).mpr hidem
+  have htr : LinearMap.trace ℝ (ι → ℝ) f = (Module.finrank ℝ (LinearMap.range f) : ℝ) :=
+    hproj.trace
+  refine ⟨Module.finrank ℝ (LinearMap.range f), ?_, ?_⟩
+  · rw [← htr, hf, Matrix.trace_toLin'_eq]
+  · have hle : LinearMap.range f ≤ LinearMap.range (Matrix.toLin' A) := by
+      rintro _ ⟨y, rfl⟩
+      obtain ⟨θ, hθ⟩ := colProj_mulVec_mem A y
+      exact ⟨θ, by simpa [hf] using hθ.symm⟩
+    calc Module.finrank ℝ (LinearMap.range f)
+        ≤ Module.finrank ℝ (LinearMap.range (Matrix.toLin' A)) :=
+          Submodule.finrank_mono hle
+      _ ≤ Module.finrank ℝ (κ → ℝ) := LinearMap.finrank_range_le _
+      _ = Fintype.card κ := by simp
+
+/-- Column-subset form: `tr P_{A_S} = r ≤ |S|`. -/
+lemma colProj_colSub_trace (A : Matrix ι κ ℝ) (S : Finset κ) :
+    ∃ r : ℕ, (colProj (colSub A S)).trace = (r : ℝ) ∧ r ≤ S.card := by
+  obtain ⟨r, h1, h2⟩ := colProj_trace_eq_rank (colSub A S)
+  exact ⟨r, h1, by simpa using h2⟩
+
 end SmcBvs
