@@ -23,13 +23,14 @@
 | `Design/LDes.lean` L-DES assembly: (L1) null event 𝓝_T a.s. `null_ae`; (L2) `Gam_posSemidef`, `Gam_diag`; (L3) `Edes_prob_sample5` P(E_desᶜ) ≤ 5p e^{−c₂n/K⁴}, `Edes_prob_data` (outer measure under `iidLaw`); (L4) `ldes_truth`: n₀ = max(n_B, n_c), for n ≥ n₀ and M ≤ √n/log n the tail bound and `DesConclusions` (L-DES §3 (i)–(v)) | **proved** |
 | `ThmD/NonVacuity.lean` **G-d**: `nonvacuous_general` — the law N(0, I₂), p = 2, β* = 0, σ* = 1 satisfies all six assumptions for every constant tuple (s, A ≥ 1, L ≥ 1, cψ > 0, b̄ > 0) | **proved** |
 | CP2 summary, remaining gaps, revised estimate | `CP2.md`; Neon CP2b read MATCH 9.5/10, 0 blocking (`plan/NEON_CP2b_STATEMENT_READ.md`) |
-| CP3 interfaces (lead-fixed, DECISIONS L-9): `lemmaT`, `lemmaX`, `dist1_good` | stated (sorry); Neon CP3a interface read running |
+| CP3 interfaces (lead-fixed, DECISIONS L-9): `lemmaT`, `lemmaX`, `dist1_good` | stated (sorry); Neon CP3a read MATCH 9.8/10, 0 blocking (`plan/NEON_CP3a_INTERFACE_READ.md`) |
+| `ThmD/Companion.lean` `thm_th_dist_window` (n₀(M) companion, Q1): `N(M)` before the law; window hypotheses at `c = C_q M + 1` at each `n` | stated (sorry); Neon read pending |
 | `Dist/Transfer.lean` Lemma T (W1) | in progress |
 | `Dist/LemmaX.lean` Lemma X (W2): sub-lemma skeleton + assembly first (X0) | in progress |
 | `Dist/Dist1.lean` DIST-1 good-event form; `ThmD/Proof.lean` assembly; n₀(M) companion | next |
 | `PAPER_DELTA.md` | running: D1, D2, D3, S1, G1, G2 |
 
-`sorry` count: 4 (main theorem + the three CP3 interfaces; being filled). Axioms of the main theorem: `propext, sorryAx, Classical.choice, Quot.sound`.
+`sorry` count: 5 (main theorem, companion, and the three CP3 interfaces; being filled). Axioms of the main theorem: `propext, sorryAx, Classical.choice, Quot.sound`.
 
 **Open obligations for wiring:** none (𝓝_T a.s. and Corr PSD closed in `Design/LDes.lean`).
 

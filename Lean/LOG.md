@@ -88,3 +88,7 @@
   audit takes a list (`MAINS`, companion theorem to be added); lakefile comment (archive never imported/built).
   Owner correction (later relay): finish Thm 1 only; after CP3 + freeze, STOP (no later theorem, no estimate).
   CP3 report to add: `Lean/HANDOFF.md`.
+- 2026-11-30 — CP3 interfaces fixed (DECISIONS L-9): `lemmaT`, `lemmaX`, `dist1_good`; Neon CP3a read MATCH 9.8/10,
+  0 blocking (N1: Fubini on a measurable superset of G; N2: M0s ≥ 2s). Companion `thm_th_dist_window` stated
+  (`ThmD/Companion.lean`): ∃ cH M0 N(·) before the law; bound at every n ≥ N(M) where a:th-subg/a:th-nec hold on the
+  window c = C_q M + 1 (paper l.84–92, 241–244). W1: Lemma T; W2: Lemma X skeleton (X0).
