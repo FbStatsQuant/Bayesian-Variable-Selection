@@ -1045,3 +1045,4 @@ outward-facing; every decision tagged "(overnight)"; morning brief for the owner
   - Then 1M at SNR 3 -> 2 -> 1.5 -> 1, serial, one seed.
   - About 380 billed core-h per fit; ladder about 1.4-2.2k, cap 3,000; %8 throttle default.
   - HQ addition: if the permuted 1e5 rehearsal is materially worse, add one permuted 1M fit at SNR 3; the report says whether S0 fell in one enumerated block.
+- 2026-11-30. **OWNER: the 1M results go into the advisor brief** after HQ shows them to the owner. New section "Scaling to one million predictors": plain language with no jargon, for statisticians with no CS/C++ background. Content: how the design makes 1M feasible, the test, and per-SNR results (true predictors found, FP, end-to-end time split into queue and compute, core-h). Writing drafts it now (Fable CP on top) and inserts the numbers on arrival; page cap 14.
