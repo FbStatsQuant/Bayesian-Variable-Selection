@@ -2,6 +2,7 @@ import SmcBvs.Model.Data
 import SmcBvs.Model.Truth
 import SmcBvs.Prior.ModelPrior
 import SmcBvs.Prior.Slab
+import SmcBvs.Prior.Lemmas
 import SmcBvs.Posterior.Basic
 import SmcBvs.Hellinger.Basic
 import SmcBvs.LinAlg.LambdaMin
