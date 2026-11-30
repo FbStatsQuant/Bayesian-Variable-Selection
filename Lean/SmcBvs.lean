@@ -10,6 +10,7 @@ import SmcBvs.Assumptions.Basic
 import SmcBvs.ThmD.Statement
 import SmcBvs.ThmD.NonVacuity
 import SmcBvs.ThmD.Companion
+import SmcBvs.ThmD.Numeric
 -- CP1 skeleton modules (documentation only until CP2 work starts)
 import SmcBvs.Scale.Basic
 import SmcBvs.Design.Basic

@@ -8,7 +8,7 @@
 | Model, prior, posterior, Hellinger definitions | done, compiling |
 | Assumptions `a:th-gl` … `a:th-bs` | done, compiling (`Assumptions/Basic.lean`) |
 | Theorem 1 statement `SmcBvs.thm_th_dist` | done, proof `sorry` |
-| `scripts/check.sh` | done; `--allow-sorry` passes with 1 sorry; final mode fails (expected) |
+| `scripts/check.sh` | done; MAINS = `thm_th_dist`, `thm_th_dist_window`; final mode fails until the 14 Lemma X sorries close |
 | Fidelity table + Neon read + proof plan | `CP1.md` (Neon: MATCH-WITH-LISTED-DEVIATIONS, 9.5/10, 0 blocking) |
 | [P1] T01 read (top risk, Lemma X) | done 11-30: no false step; +3–5 agent-days (contrast basis U / density f₀, T01(ii) envelope) |
 | `Prior/Lemmas.lean` lem:prior (a)–(e) | **proved** (0 sorry; axioms standard) |
@@ -28,10 +28,10 @@
 | `Dist/Transfer.lean` Lemma T (W1) + `Dist/Transfer/{Comb,Rad,Ghost,PropR,Extend}` | **proved** (0 sorry; axioms standard). Proved bound δ/2 ≤ δ; outer-measure fallback **not used** (bad set ⊆ measurable countable union, `measure_mono`) |
 | `Dist/LemmaX.lean` Lemma X (W2): X0 skeleton `Dist/LemmaX/{Defs,Constants,Contrast,Noise,CondLaw,P1,Moment,SizeTail,Far,Good}` | `lemmaX` **assembled** (§7, 0 own sorry) from 21 sorry'd sub-lemmas; Neon CP3c X0 read MATCH 9.4/10, 21/21 sub-lemmas true, 0 blocking (`plan/NEON_CP3c_LEMMAX_X0_READ.md`). X1 done: Constants, Contrast, Noise proved (7 closed, M1/M2/N1/N2 applied); **14 left** (CondLaw 2, P1 4, Moment 2, SizeTail 2, Far 1, Good 3); X2 (P1, SizeTail, Far) W2 in progress |
 | `Dist/Dist1.lean` DIST-1 good-event form (W1) + `Dist/Dist1/{Prod,Meas,Noise,Numeric,Pointwise}` | **proved** modulo `lemmaX` (0 own sorry; helpers axioms standard; `dist1_good` carries `sorryAx` only via `lemmaX`). Cs = √(C_X²+C_X/2+1+C_T), C_T = 4(34(A+9)+2), M0s = max M0 2s |
-| `ThmD/Proof.lean` assembly + n₀(M) companion proof (W1) | in progress |
+| `ThmD/Proof.lean` Thm 1 + n₀(M) companion (W1) + `ThmD/Numeric.lean`, `ldes_window` (`Design/LDes.lean`) | **proved** modulo `lemmaX` (0 own sorry; statements identical to e91b0c75 / CP3b; `sorryAx` only via `lemmaX`). cH = 1/(4Cs²), M0 = max 1 (Cs² M0s), N(M) = max(n0s, nB, ⌈6^{1/cH}⌉, n_R, n_M), n_M = ⌈(4 max M 1)⁴⌉+3 |
 | `PAPER_DELTA.md` | running: D1, D2, D3, S1, G1, G2 |
 
-`sorry` count (committed): 16 (main theorem, companion, and 14 Lemma X sub-lemmas; being filled). Axioms of the main theorem: `propext, sorryAx, Classical.choice, Quot.sound`.
+`sorry` count (committed): 14 (Lemma X sub-lemmas only; Thm 1 and the companion are proved modulo them). Axioms of the main theorem: `propext, sorryAx, Classical.choice, Quot.sound`.
 
 **Open obligations for wiring:** none (𝓝_T a.s. and Corr PSD closed in `Design/LDes.lean`).
 

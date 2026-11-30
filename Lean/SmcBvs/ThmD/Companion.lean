@@ -10,12 +10,15 @@ Paper `03_theory.tex` (954a81f1) l.84–92 ("Sparse sets and thresholds") and l.
 > constants and the threshold of Assumptions `a:th-subg`–`a:th-nec` at the window `c = C_q M + 1`, with `C_q` as in
 > Remark `rem:th-thresholds`, and it also ensures `n ≥ 3` and `√n / log n ≥ M`.
 
-`SmcBvs.thm_th_dist` leaves `n₀` existential (it matches the displayed theorem). This companion states the remark:
+`thm_th_dist` leaves `n₀` existential (it matches the displayed theorem). This companion states the remark:
 there is `N(M)`, chosen from the fixed constants and `M` before the sequence of laws, such that the bound of
 Theorem 1 holds at every `n ≥ N(M)` at which `a:th-subg` and `a:th-nec` hold on the one window `c = C_q M + 1`
 (`C_q = 2(s(A+2)+4)/log 2`, `Cq` in `Design/B2.lean`). The other assumptions are those of Theorem 1; the
 first sentence of `a:th-subg` (positive finite variances) is kept as the hypotheses `hL2`, `hvar`.
 So `n₀(M) = max{N(M), n_{C_q M + 1}}`, which is the remark. `thm_th_dist` follows from it (`ThmD/Proof.lean`).
+
+This file keeps the window predicates `SubGaussianAt`, `NoNearCollinearityAt`; the companion theorem
+`SmcBvs.thm_th_dist_window` (statement unchanged) is stated and proved in `ThmD/Proof.lean`.
 -/
 
 noncomputable section
@@ -35,21 +38,5 @@ def SubGaussianAt (tr : TruthSeq) (L c : ℝ) (n : ℕ) : Prop :=
 def NoNearCollinearityAt (tr : TruthSeq) (cψ c : ℝ) (n : ℕ) : Prop :=
   ∀ T : Finset (Fin (tr.p n)), T.Nonempty → (T.card : ℝ) ≤ c * Real.log n →
     cψ ≤ n * lambdaMin (corrMat tr n T)
-
-/-- **Companion to Theorem 1**: `n₀(M)` depends on the sequence of laws only through the threshold of
-`a:th-subg`–`a:th-nec` at the window `c = C_q M + 1`. -/
-theorem thm_th_dist_window (s : ℕ) (A L cψ bbar : ℝ) (hA : 1 ≤ A) (hL : 1 ≤ L) (hcψ : 0 < cψ)
-    (hbbar : 0 < bbar) :
-    ∃ cH : ℝ, 0 < cH ∧ ∃ M0 : ℝ, 1 ≤ M0 ∧ ∃ N : ℝ → ℕ,
-      ∀ (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n))),
-        GaussianLinearModel tr P → Sparsity tr s → Dimension tr A →
-        (hL2 : ∀ n j, MemLp (fun x : Fin (tr.p n) → ℝ => x j) 2 (tr.Px n)) →
-        (hvar : ∀ n j, 0 < tr.var n j) → BoundedEffects tr bbar →
-        ∀ M : ℝ, M0 ≤ M → ∀ n : ℕ, N M ≤ n →
-          SubGaussianAt tr L (Cq s A * M + 1) n → NoNearCollinearityAt tr cψ (Cq s A * M + 1) n →
-          P n {D | Exceptional D ∨
-              (n : ℝ) ^ (-(cH * M)) < postProb D (fun S θ v => epsN M n < dH tr n D S θ v)}
-            ≤ ENNReal.ofReal ((n : ℝ) ^ (-(cH * M))) := by
-  sorry
 
 end SmcBvs

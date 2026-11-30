@@ -106,3 +106,8 @@
 - 2026-11-30 — Lemma X tranche X1 (W2; lead-verified: build, statements unchanged, axioms standard): exists_n0,
   suppF_mem_Omega, Qc_eq_Qscore, sy_sq_eq, exists_contrastBasis, noise_prob, noise_consequences; cIG_pos/cIG_le.
   N0Cond (d) uses min c_D 1 (Neon M1, restores X.md WLOG). noise_prob sums from k = 0 (total ≤ 5 as X.md).
+- 2026-11-30 — Theorem 1 and the n₀(M) companion proved in `ThmD/Proof.lean` modulo `lemmaX` (W1; lead-verified: full
+  build, statements text-identical to e91b0c75 / Companion, `#print axioms` = standard + sorryAx via lemmaX only;
+  `ldes_window`, Numeric onsets standard). Statements moved to Proof.lean (Lean states and proves in one file);
+  Statement/Companion keep docstrings + window predicates. Deviation: n_M = ⌈(4 max M 1)⁴⌉+3 via log x ≤ 4x^{1/4}
+  (D-1.2 not needed). check.sh MAINS now includes `thm_th_dist_window`.

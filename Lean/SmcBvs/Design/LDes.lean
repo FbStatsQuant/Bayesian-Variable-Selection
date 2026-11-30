@@ -670,7 +670,8 @@ lemma supSize_eq_card (n : ℕ) (w : Fin (tr.p n) → ℝ) :
 
 /-- `(SG_q)` from `SubGaussian.mgf_le`: the lintegral bound with `variance (wz n w)` is exactly
 `SubG (wᵀζ) (K² · wᵀΓw)` for `K = L` (`variance (wᵀζ) = wᵀΓw`, `L² t² V/2 = (L² V) t²/2`). -/
-lemma SGq_of_mgf (hSG : SubGaussian tr L) {c : ℝ} (n : ℕ)
+lemma SGq_of_mgf {c : ℝ} (n : ℕ)
+    (hL2 : ∀ j, MemLp (fun x : Fin (tr.p n) → ℝ => x j) 2 (tr.Px n))
     (hm : ∀ (t : ℝ) (w : Fin (tr.p n) → ℝ), (#{j | w j ≠ 0} : ℝ) ≤ c * Real.log n →
       ∫⁻ x, ENNReal.ofReal (Real.exp (t * tr.wz n w x)) ∂(tr.Px n)
         ≤ ENNReal.ofReal (Real.exp (L ^ 2 * t ^ 2 * variance (tr.wz n w) (tr.Px n) / 2)))
@@ -684,7 +685,7 @@ lemma SGq_of_mgf (hSG : SubGaussian tr L) {c : ℝ} (n : ℕ)
       rw [show (#{j | w j ≠ 0} : ℕ) = supSize w from by convert this]; exact hw
     exact_mod_cast h2
   have hv : variance (tr.wz n w) (tr.Px n) = w ⬝ᵥ Gam (tr.Px n) *ᵥ w :=
-    variance_wzs (fun j => hSG.memLp_two n j) w
+    variance_wzs hL2 w
   have := hm t w hcard
   rw [hv] at this
   refine (le_of_eq_of_le ?_ this).trans (le_of_eq ?_)
@@ -728,32 +729,30 @@ def DesConclusions (tr : TruthSeq) (s : ℕ) (A cψ bbar M : ℝ) (n : ℕ) (D :
   (∀ (K : ℕ) (S₀ : Finset (Fin (tr.p n))) (t : ℝ), S₀.card ≤ s → t ≤ M * Real.log n →
     NDAvg n (Xmat D) S₀ (cD (cψ / 8)) (mcut n (tr.p n) S₀.card K t))
 
-/-- **(L4) L-DES at `q = q_n(M)` for a `TruthSeq`** (`PROOF.md` Step 4).  Under `SubGaussian tr L`
-(`L ≥ 1`), `Dimension tr A`, `NoNearCollinearity tr cψ`, `Sparsity`, `BoundedEffects` and
-`GaussianLinearModel`, for a fixed `M ≥ 1` there is `n₀ ≥ 3` (the maximum of `n_B(s,A,L)` and the
-`n_c` of `a:th-subg`, `a:th-nec` at `c = C_q M + 1`) such that for every `n ≥ n₀` with
-`M ≤ √n/log n`:
-`P_n(E_des(q_n(M))ᶜ) ≤ 5 p e^{−c₂ n/L⁴}` (outer measure), and on `E_des(q_n(M))`, `DesConclusions`
-(L-DES §3 (i)–(v)) holds. -/
-theorem ldes_truth {P : ∀ n, Measure (Data n (tr.p n))} {L cψ A bbar M : ℝ} {s : ℕ}
+/-- **(L4) L-DES at `q = q_n(M)`, one sample size `n`** (`PROOF.md` Step 4; the per-`n` core of `ldes_truth`).
+Everything is at the single `n`: the sub-Gaussian mgf bound `h1` and the no-near-collinearity bound `h2` are the
+bodies of `SubGaussian.mgf_le`, `NoNearCollinearity.lmin_ge` at `(c, n)`, `c = C_q M + 1`; `hL2`, `hvar` are the
+first sentence of `a:th-subg`. For `n ≥ n_B(s,A,L)` with `M ≤ √n/log n`:
+`P_n(E_des(q_n(M))ᶜ) ≤ 5 p e^{−c₂ n/L⁴}`, and on `E_des(q_n(M))`, `DesConclusions` holds. -/
+theorem ldes_window {P : ∀ n, Measure (Data n (tr.p n))} {L cψ A bbar M : ℝ} {s : ℕ}
     (hL : 1 ≤ L) (hA : 1 ≤ A) (hcψ : 0 < cψ) (hbbar : 0 ≤ bbar) (hM : 1 ≤ M)
-    (hGL : GaussianLinearModel tr P) (hSG : SubGaussian tr L) (hDim : Dimension tr A)
-    (hNC : NoNearCollinearity tr cψ) (hSp : Sparsity tr s) (hBE : BoundedEffects tr bbar) :
-    ∃ n₀ : ℕ, 3 ≤ n₀ ∧ ∀ n : ℕ, n₀ ≤ n → M ≤ Real.sqrt n / Real.log n →
-      P n {D | ¬ Edes (tr.mean n) (tr.sd n) (Matrix.of (tr.corr n)) (qwin n (tr.p n) s A M) D} ≤
+    (hGL : GaussianLinearModel tr P) (hDim : Dimension tr A) (hSp : Sparsity tr s)
+    (hBE : BoundedEffects tr bbar) (n : ℕ)
+    (hL2 : ∀ j, MemLp (fun x : Fin (tr.p n) → ℝ => x j) 2 (tr.Px n))
+    (hvar : ∀ j, 0 < tr.var n j)
+    (h1 : ∀ (t : ℝ) (w : Fin (tr.p n) → ℝ), (#{j | w j ≠ 0} : ℝ) ≤ (Cq s A * M + 1) * Real.log n →
+      ∫⁻ x, ENNReal.ofReal (Real.exp (t * tr.wz n w x)) ∂(tr.Px n)
+        ≤ ENNReal.ofReal (Real.exp (L ^ 2 * t ^ 2 * variance (tr.wz n w) (tr.Px n) / 2)))
+    (h2 : ∀ T : Finset (Fin (tr.p n)), T.Nonempty → (T.card : ℝ) ≤ (Cq s A * M + 1) * Real.log n →
+      cψ ≤ n * lambdaMin (corrMat tr n T))
+    (hnB : nB s A L ≤ n) (hMn : M ≤ Real.sqrt n / Real.log n) :
+    P n {D | ¬ Edes (tr.mean n) (tr.sd n) (Matrix.of (tr.corr n)) (qwin n (tr.p n) s A M) D} ≤
           ENNReal.ofReal (5 * (tr.p n : ℝ) * Real.exp (-(c2 * n / L ^ 4))) ∧
       ∀ D : Data n (tr.p n),
         Edes (tr.mean n) (tr.sd n) (Matrix.of (tr.corr n)) (qwin n (tr.p n) s A M) D →
         DesConclusions tr s A cψ bbar M n D := by
   have hL0 : 0 < L := by linarith
-  have hC := Cq_pos s (by linarith : 0 ≤ A)
-  obtain ⟨nc1, h1⟩ := hSG.mgf_le (Cq s A * M + 1) (by positivity)
-  obtain ⟨nc2, h2⟩ := hNC.lmin_ge (Cq s A * M + 1) (by positivity)
   obtain ⟨hnB3, hnBc⟩ := nB_spec s hA hL0
-  refine ⟨max (nB s A L) (max nc1 nc2), hnB3.trans (le_max_left _ _), fun n hn hMn => ?_⟩
-  have hnB : nB s A L ≤ n := (le_max_left _ _).trans hn
-  have hn1 : nc1 ≤ n := ((le_max_left _ _).trans (le_max_right _ _)).trans hn
-  have hn2' : nc2 ≤ n := ((le_max_right _ _).trans (le_max_right _ _)).trans hn
   have hn3 : 3 ≤ n := hnB3.trans hnB
   obtain ⟨hp2, hpA⟩ := hDim.bounds n (by omega)
   set q := qwin n (tr.p n) s A M with hq
@@ -761,9 +760,8 @@ theorem ldes_truth {P : ∀ n, Measure (Data n (tr.p n))} {L cψ A bbar M : ℝ}
   have hqp : q ≤ tr.p n := min_le_left _ _
   have hminq : min q (tr.p n) = q := min_eq_left hqp
   have hqlog : (q : ℝ) ≤ (Cq s A * M + 1) * Real.log n := qwin_le_log n (tr.p n) s (by linarith) hM hn3
-  have hL2 := fun j => hSG.memLp_two n j
-  have hv : ∀ j, 0 < colVar (tr.Px n) j := fun j => hSG.var_pos n j
-  have hSGq : SGq (tr.Px n) L q := SGq_of_mgf hSG n (h1 n hn1) hqlog
+  have hv : ∀ j, 0 < colVar (tr.Px n) j := hvar
+  have hSGq : SGq (tr.Px n) L q := SGq_of_mgf n hL2 h1 hqlog
   have hent : ((min q (tr.p n) : ℕ) : ℝ) * Real.log (Real.exp 1 * (tr.p n : ℕ) / (min q (tr.p n) : ℕ)) ≤
       c2 * n / L ^ 4 := by
     rw [hminq]; exact window_entropy_le n (tr.p n) s hA hL0 hM hnB hp2 hpA hMn
@@ -772,7 +770,7 @@ theorem ldes_truth {P : ∀ n, Measure (Data n (tr.p n))} {L cψ A bbar M : ℝ}
   · rw [hGL.law n]
     exact Edes_prob_data tr n _ _ hPs
   · -- deterministic consequences
-    have hσ : ∀ j, 0 < tr.sd n j := fun j => Real.sqrt_pos.2 (hSG.var_pos n j)
+    have hσ : ∀ j, 0 < tr.sd n j := fun j => Real.sqrt_pos.2 (hvar j)
     have hΓ : (Matrix.of (tr.corr n)).IsHermitian := by
       have := (Gam_posSemidef (Px := tr.Px n) hL2).isHermitian
       rwa [Gam_eq] at this
@@ -781,7 +779,7 @@ theorem ldes_truth {P : ∀ n, Measure (Data n (tr.p n))} {L cψ A bbar M : ℝ}
       intro T hT hTq
       have hcard : (T.card : ℝ) ≤ (Cq s A * M + 1) * Real.log n :=
         (Nat.cast_le.mpr hTq).trans hqlog
-      have := h2 n hn2' T hT hcard
+      have := h2 T hT hcard
       have hn0 : (0 : ℝ) < n := by exact_mod_cast (by omega : 0 < n)
       rw [div_le_iff₀ hn0]
       have e : corrMat tr n T = (Matrix.of (tr.corr n)).submatrix (Subtype.val : T → Fin (tr.p n)) Subtype.val := rfl
@@ -813,6 +811,35 @@ theorem ldes_truth {P : ∀ n, Measure (Data n (tr.p n))} {L cψ A bbar M : ℝ}
     · intro K S₀ t hS₀ ht
       exact W_of_Edes (tr.mean n) (tr.sd n) _ D s K hn1' hn2'' hcψ hσ hΓ hA hM hp2 hpA hE hA5
         S₀ hS₀ ht
+
+
+
+/-- **(L4) L-DES at `q = q_n(M)` for a `TruthSeq`** (`PROOF.md` Step 4).  Under `SubGaussian tr L`
+(`L ≥ 1`), `Dimension tr A`, `NoNearCollinearity tr cψ`, `Sparsity`, `BoundedEffects` and
+`GaussianLinearModel`, for a fixed `M ≥ 1` there is `n₀ ≥ 3` (the maximum of `n_B(s,A,L)` and the
+`n_c` of `a:th-subg`, `a:th-nec` at `c = C_q M + 1`) such that for every `n ≥ n₀` with
+`M ≤ √n/log n`:
+`P_n(E_des(q_n(M))ᶜ) ≤ 5 p e^{−c₂ n/L⁴}` (outer measure), and on `E_des(q_n(M))`, `DesConclusions`
+(L-DES §3 (i)–(v)) holds. -/
+theorem ldes_truth {P : ∀ n, Measure (Data n (tr.p n))} {L cψ A bbar M : ℝ} {s : ℕ}
+    (hL : 1 ≤ L) (hA : 1 ≤ A) (hcψ : 0 < cψ) (hbbar : 0 ≤ bbar) (hM : 1 ≤ M)
+    (hGL : GaussianLinearModel tr P) (hSG : SubGaussian tr L) (hDim : Dimension tr A)
+    (hNC : NoNearCollinearity tr cψ) (hSp : Sparsity tr s) (hBE : BoundedEffects tr bbar) :
+    ∃ n₀ : ℕ, 3 ≤ n₀ ∧ ∀ n : ℕ, n₀ ≤ n → M ≤ Real.sqrt n / Real.log n →
+      P n {D | ¬ Edes (tr.mean n) (tr.sd n) (Matrix.of (tr.corr n)) (qwin n (tr.p n) s A M) D} ≤
+          ENNReal.ofReal (5 * (tr.p n : ℝ) * Real.exp (-(c2 * n / L ^ 4))) ∧
+      ∀ D : Data n (tr.p n),
+        Edes (tr.mean n) (tr.sd n) (Matrix.of (tr.corr n)) (qwin n (tr.p n) s A M) D →
+        DesConclusions tr s A cψ bbar M n D := by
+  have hL0 : 0 < L := by linarith
+  have hC := Cq_pos s (by linarith : 0 ≤ A)
+  obtain ⟨nc1, h1⟩ := hSG.mgf_le (Cq s A * M + 1) (by positivity)
+  obtain ⟨nc2, h2⟩ := hNC.lmin_ge (Cq s A * M + 1) (by positivity)
+  obtain ⟨hnB3, hnBc⟩ := nB_spec s hA hL0
+  refine ⟨max (nB s A L) (max nc1 nc2), hnB3.trans (le_max_left _ _), fun n hn hMn => ?_⟩
+  exact ldes_window hL hA hcψ hbbar hM hGL hDim hSp hBE n (fun j => hSG.memLp_two n j)
+    (fun j => hSG.var_pos n j) (h1 n ((le_max_left _ _).trans ((le_max_right _ _).trans hn)))
+    (h2 n ((le_max_right _ _).trans ((le_max_right _ _).trans hn))) (le_max_left _ _ |>.trans hn) hMn
 
 end Corollary
 
