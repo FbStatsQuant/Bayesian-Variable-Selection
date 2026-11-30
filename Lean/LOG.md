@@ -98,3 +98,5 @@
 - 2026-11-30 — Lemma X X0 skeleton (W2; lead-verified: full build, `lemmaX` statement and defs unchanged, defs moved
   verbatim to `LemmaX/Defs.lean`, 21 sub-lemma sorries, `lemmaX` itself sorry-free). W2 notes: WLOG c_D ≤ 1 not
   needed (dropped); S₀ ∈ Ω made explicit (`Setting.suppF_mem_Omega`); `cIG_pos` to be proved in P1 filling.
+- 2026-11-30 — Neon CP3c Lemma X X0 read: MATCH 9.4/10, 0 blocking, 21/21 sub-lemma statements true; M1/M2 (restore
+  WLOG c_D ≤ 1 as `min c_D 1` in N0Cond (d); fix suppF_mem_Omega docstring) assigned to W2 with tranche X1.
