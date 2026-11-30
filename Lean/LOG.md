@@ -92,3 +92,4 @@
   0 blocking (N1: Fubini on a measurable superset of G; N2: M0s ≥ 2s). Companion `thm_th_dist_window` stated
   (`ThmD/Companion.lean`): ∃ cH M0 N(·) before the law; bound at every n ≥ N(M) where a:th-subg/a:th-nec hold on the
   window c = C_q M + 1 (paper l.84–92, 241–244). W1: Lemma T; W2: Lemma X skeleton (X0).
+- 2026-11-30 — Neon CP3b companion read: MATCH 9.9/10, 0 blocking; thm_th_dist follows with n₀ = max(N M, onsets).

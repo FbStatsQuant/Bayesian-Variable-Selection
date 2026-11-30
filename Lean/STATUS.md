@@ -24,7 +24,7 @@
 | `ThmD/NonVacuity.lean` **G-d**: `nonvacuous_general` — the law N(0, I₂), p = 2, β* = 0, σ* = 1 satisfies all six assumptions for every constant tuple (s, A ≥ 1, L ≥ 1, cψ > 0, b̄ > 0) | **proved** |
 | CP2 summary, remaining gaps, revised estimate | `CP2.md`; Neon CP2b read MATCH 9.5/10, 0 blocking (`plan/NEON_CP2b_STATEMENT_READ.md`) |
 | CP3 interfaces (lead-fixed, DECISIONS L-9): `lemmaT`, `lemmaX`, `dist1_good` | stated (sorry); Neon CP3a read MATCH 9.8/10, 0 blocking (`plan/NEON_CP3a_INTERFACE_READ.md`) |
-| `ThmD/Companion.lean` `thm_th_dist_window` (n₀(M) companion, Q1): `N(M)` before the law; window hypotheses at `c = C_q M + 1` at each `n` | stated (sorry); Neon read pending |
+| `ThmD/Companion.lean` `thm_th_dist_window` (n₀(M) companion, Q1): `N(M)` before the law; window hypotheses at `c = C_q M + 1` at each `n` | stated (sorry); Neon CP3b read MATCH 9.9/10, 0 blocking (`plan/NEON_CP3b_COMPANION_READ.md`) |
 | `Dist/Transfer.lean` Lemma T (W1) | in progress |
 | `Dist/LemmaX.lean` Lemma X (W2): sub-lemma skeleton + assembly first (X0) | in progress |
 | `Dist/Dist1.lean` DIST-1 good-event form; `ThmD/Proof.lean` assembly; n₀(M) companion | next |
