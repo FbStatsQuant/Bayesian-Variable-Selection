@@ -37,7 +37,7 @@ Support & target support included, in probability & included almost surely; exac
 predictors, so the only misspecification is that some true predictors are missing; Theorem~\ref{thm:th-mis} drops
 that model. It also gives inclusion almost surely, not only in probability, and it excludes every other candidate
 under the moment condition~\ref{a:th-mom}(b); their discussion states the converse for true predictors among the
-candidates. Their theorem is for a fixed subset; Corollary~\ref{cor:th-many} is the version with many candidates.
+candidates.
 
 \paragraph{What is assumed about the truth.} With a fixed number of candidates, very little: independent draws from
 one law with finite variances, candidates that are not exactly collinear, and a response that is not an exact linear
@@ -54,12 +54,11 @@ Corollary~\ref{cor:th-many}: a correct Gaussian linear model with jointly Gaussi
 % ELEMENTARY: any subset of columns of N_p(0, Sigma), Sigma nonsingular, satisfies the Gaussian-residual assumption.
 as when columns are removed from the design of the data simulation.
 
-\paragraph{What is not covered.} Theorem~\ref{thm:th-mis}: infinite variances, or a law that changes with $n$, such as
-an effect that shrinks like $1/n$. Corollary~\ref{cor:th-many}: a left-out binary predictor that is independent of the
-candidates, since the residual is then a mixture of two normals; errors that are not normal or not of constant
-variance, since misspecification of the error law can make Bayesian linear regression overfit, as
-\citet{GrunwaldVanOmmen2017} show empirically; a dense target, as under common factors that load on many predictors;
-and a candidate set chosen with the same data.
+\paragraph{Where the two results stop.} Theorem~\ref{thm:th-mis}: infinite variances, or a law that changes with
+$n$, such as an effect that shrinks like $1/n$. Corollary~\ref{cor:th-many}: a left-out binary predictor that is
+independent of the candidates, since the residual is then a mixture of two normals; errors that are not normal or not
+of constant variance (the backing of Assumption~\ref{a:th-mis} says why); a dense target, as under common factors that
+load on many predictors; and a candidate set chosen with the same data.
 
 \paragraph{What the target means.} The target support is the support of the best linear predictor, not the set of
 predictors that matter. It can contain a candidate with no effect of its own that stands in for a left-out predictor,

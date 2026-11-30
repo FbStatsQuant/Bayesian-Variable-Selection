@@ -1,13 +1,13 @@
 % sections/theory_assumptions.tex -- the assumptions. Formal statements verbatim from the paper's Section 3;
-% each is followed by its block (Intuition / Backing / What would break it), chosen and worded by Fable 5.2
-% (sections/assumptions_backing.tex, split into sections/backing/ by scripts/split_backing.py).
+% each is followed by its block (Intuition / Backing / What would break it)
+% (written in sections/assumptions_backing.tex, split into sections/backing/ by scripts/split_backing.py).
 
 \subsection{Assumptions}\label{sec:theory-assumptions}
 
 Table~\ref{tab:amap} gives the ten assumptions in one line each and the results that use them. Each assumption is then
 stated exactly as in the paper and followed by its intuition, its backing and what would break it.
 
-\begin{table}[tbp]
+\begin{table}[!htb]
 \centering\footnotesize
 \caption{The assumptions in one line each, and the results that use them.}\label{tab:amap}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.44\linewidth}>{\raggedright\arraybackslash}p{0.23\linewidth}@{}}
@@ -20,7 +20,7 @@ Assumption & In one line & Used by \\
 \ref{a:th-subg} Sub-Gaussian predictors & combinations of a few standardised predictors have Gaussian-type tails & same; Cor.~\ref{cor:th-many} \\
 \ref{a:th-nec} No near-exact collinearity & on small sets, correlation eigenvalues at least $c_\psi/n$ & same; Cor.~\ref{cor:th-many} \\
 \ref{a:th-bs} Bounded effects & standardised effects at most $\bar b$: the signal-to-noise ratio does not grow & same; Cor.~\ref{cor:th-many} \\
-\ref{a:th-id} Identifiability and signal & (a) a fixed floor $\varphi^2$ on small sets containing $\Sz$; (b) beta-min & (a): Theorem~\ref{thm:th-select}(a); (a)+(b): Theorem~\ref{thm:th-select}(b); Cor.~\ref{cor:th-many}(ii) \\
+\ref{a:th-id} Identifiability and signal & (a) a fixed floor $\varphi^2$ on small sets containing $\Sz$; (b) beta-min & (a): Theorem~\ref{thm:th-select}(a), Cor.~\ref{cor:th-fixed}; (a)+(b): Theorem~\ref{thm:th-select}(b); Cor.~\ref{cor:th-many}(ii) \\
 \ref{a:th-mom} Fixed candidate dimension & fixed candidate set and law, finite second moments & Theorem~\ref{thm:th-mis} \\
 \ref{a:th-mis} Gaussian residual given the candidates & the candidate problem is Gaussian and linear & Cor.~\ref{cor:th-many} \\
 \ref{a:th-sparse-c} Sparse pseudo-true model & the best linear predictor uses a few candidates & Cor.~\ref{cor:th-many} \\

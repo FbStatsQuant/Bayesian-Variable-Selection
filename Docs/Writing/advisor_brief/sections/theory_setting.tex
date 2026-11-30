@@ -23,7 +23,7 @@ true density $f^*$ are compared in the Hellinger distance $d_H$ with respect to 
 following form: for every fixed $c>0$ there is $n_c$ such that, for $n\ge n_c$, they hold for all sets of at most
 $c\log n$ predictors, with constants that do not depend on $c$. Table~\ref{tab:notation} lists the symbols.
 
-\begin{table}[tbp]
+\begin{table}[!htb]
 \centering\footnotesize
 \caption{Notation used in this brief (the paper's Section~3 and its notation tables).}\label{tab:notation}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.70\linewidth}@{}}
@@ -46,7 +46,7 @@ $r_n$, $\epsilon_n$, $M$ & $\rn$; $\sqrt{M\log n/n}$; the level $M\ge1$ \\
 $c$, $n_c$ & window of a sparse set (at most $c\log n$ predictors); onset of Assumptions~\ref{a:th-subg}--\ref{a:th-nec} at that window \\
 $L$, $c_\psi$, $\bar b$ & constants of Assumptions~\ref{a:th-subg}, \ref{a:th-nec}, \ref{a:th-bs} \\
 $\varphi$, $C_\beta$, $n_\beta$, $j_0$ & square root of the eigenvalue floor $\varphi^2$; beta-min constant and its onset; window size $\lceil(2A+1)\sz\rceil+1$ (Assumption~\ref{a:th-id}) \\
-$C_{\rm sel}(s,A)$ & $4\sqrt{c_0(s,A)}$, where $c_0(s,A)=\max_{1\le k\le s}c_0(k,A)$, $c_0(k,A)=\max\{4C_{\rm fd}(k,A),\,32[k(A+1)+2]\}$, $C_{\rm fd}(k,A)=2k+3[Aj_0(k)+k+\log\{j_0(k)+1\}+1]$ and $j_0(k)=\lceil(2A+1)k\rceil+1$; not sharp \\
+$C_{\rm sel}(s,A)$ & explicit constant of Theorem~\ref{thm:th-select}, a function of $s$ and $A$ only (the paper's display (B.3)); not sharp \\
 $J_n$ & true predictors whose effect clears the threshold (Theorem~\ref{thm:th-select}(a)) \\
 $\mathcal C$, $\Dn^{\mathcal C}$, $\Pi(\cdot\mid\Dn^{\mathcal C})$ & candidate set; candidate data $(\yr,\Xr_{\mathcal C})$; posterior computed from them \\
 $\alpha_{\mathcal C}$, $\beta^{\mathcal C}$, $\varepsilon_{\mathcal C}$, $\sigma^2_{\mathcal C}$ & pseudo-true intercept, coefficients, residual and variance~\eqref{eq:th-pseudo} \\

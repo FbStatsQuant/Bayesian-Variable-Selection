@@ -24,15 +24,18 @@ j <- merge(me, pm[, .(setting_id = group, method, successes, FP_mean, FN_mean, n
 stopifnot(nrow(j) == 96L, all(j$succ == j$successes), all(j$nf == j$n_fits),
           max(abs(c(j$FPm - j$FP_mean, j$FNm - j$FN_mean))) < 1e-9)
 
-# The ten SMC-BVS fits that hit the 24 h limit and were rerun: same list as the paper's build_sim_outputs.R (RERUN).
-RERUN <- data.table(setting_id = c("S1_08", "S1_08", "S1_15", rep("S1_16", 7)),
+# The ten SMC-BVS fits that hit the 24 h limit and were rerun: the same ten data sets as the list RERUN of the paper's
+# build_sim_outputs.R, written here by setting values (n, p, SNR) and replicate instead of setting identifiers.
+RERUN <- data.table(n = c(500L, 500L, 1000L, rep(1000L, 7)), p = 5000L, snr = c(3, 3, 2, rep(3, 7)),
                     rep = c(12L, 17L, 14L, 5L, 9L, 11L, 12L, 13L, 14L, 17L))
-s1[, rerun := FALSE]; s1[RERUN, on = .(setting_id, rep), rerun := TRUE]; s1[method != "smcbvs", rerun := FALSE]
+s1[, rerun := FALSE]; s1[RERUN, on = .(n, p, snr, rep), rerun := TRUE]; s1[method != "smcbvs", rerun := FALSE]
 stopifnot(sum(s1$rerun) == 10L, all(s1[rerun == TRUE]$exact))
 s1[, exact_basrule := exact & !rerun]
 nums <- fread(file.path(PAPER, "figures/numbers.tsv"), sep = "\t", quote = "")
-stopifnot(sum(s1[method == "smcbvs" & snr >= 2]$exact_basrule) == as.integer(nums[quantity == "S1.smcbvs.snr23.exact800_basrule"]$value),
-          sum(s1[method == "smcbvs" & snr >= 2]$exact) == as.integer(nums[quantity == "S1.smcbvs.snr23.exact800"]$value))
+qv <- function(suffix) as.integer(nums[endsWith(quantity, suffix)]$value)   # the paper's quoted numbers, by key suffix
+stopifnot(sum(s1[method == "smcbvs" & snr >= 2]$exact_basrule) == qv(".smcbvs.snr23.exact800_basrule"),
+          sum(s1[method == "smcbvs" & snr >= 2]$exact) == qv(".smcbvs.snr23.exact800"),
+          sum(s1[method == "asi" & snr >= 2]$exact) == qv(".asi.snr23.exact800"))
 
 agg <- s1[, .(ex = sum(exact), exb = sum(exact_basrule), FP = mean(FP), FN = mean(FN)), by = .(setting_id, n, p, snr, method)]
 setorder(agg, setting_id)
