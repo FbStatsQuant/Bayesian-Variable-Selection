@@ -1,0 +1,212 @@
+{
+ "_doc": "P1M S1 ops fit table (OPS layer, code only). data_seed = 5e8 + 1e6 suite + 1e3 cell + rep (S1 harness generate.R::data_seed_of); engine seed = data seed. perm_seed: fixed column permutation (s1_raw_writer.py --permute). group: R1 = rehearsals, L = the 1M ladder. profile -> resources in `profiles` (per-stage sbatch overrides at submit time; the tree's #SBATCH lines are the p1e6 profile).",
+ "tree_id": "p1m_s1-tree-v1",
+ "batch": "p1m_s1",
+ "f2_commit": "e993ece226b355058e26400f05f9faad6daf16ca",
+ "f2_sha256": "da0cf85b5fe014973d15674f0da8e8c12dfdaf465a5e06aa0216b294601f231a",
+ "perm_seed_default": 20261130,
+ "profiles": {
+  "p1e6": {
+   "datagen": [
+    "4",
+    "24G",
+    "01:00:00"
+   ],
+   "setup": [
+    "48",
+    "64G",
+    "02:00:00"
+   ],
+   "calibrate": [
+    "96",
+    "128G",
+    "01:00:00"
+   ],
+   "islands": [
+    "96",
+    "80G",
+    "00:45:00"
+   ],
+   "merge": [
+    "32",
+    "128G",
+    "01:30:00"
+   ],
+   "eval": [
+    "8",
+    "32G",
+    "01:00:00"
+   ],
+   "evalonly": [
+    "8",
+    "32G",
+    "00:30:00"
+   ],
+   "r0score": [
+    "2",
+    "8G",
+    "00:30:00"
+   ]
+  },
+  "p1e5": {
+   "datagen": [
+    "2",
+    "8G",
+    "00:20:00"
+   ],
+   "setup": [
+    "32",
+    "32G",
+    "01:00:00"
+   ],
+   "calibrate": [
+    "64",
+    "48G",
+    "01:00:00"
+   ],
+   "islands": [
+    "64",
+    "24G",
+    "00:30:00"
+   ],
+   "merge": [
+    "16",
+    "32G",
+    "00:45:00"
+   ],
+   "eval": [
+    "8",
+    "16G",
+    "00:45:00"
+   ],
+   "evalonly": [
+    "8",
+    "16G",
+    "00:20:00"
+   ],
+   "r0score": [
+    "2",
+    "8G",
+    "00:30:00"
+   ]
+  },
+  "p5000": {
+   "datagen": [
+    "2",
+    "4G",
+    "00:15:00"
+   ],
+   "setup": [
+    "8",
+    "8G",
+    "00:20:00"
+   ],
+   "calibrate": [
+    "16",
+    "8G",
+    "00:30:00"
+   ],
+   "islands": [
+    "16",
+    "4G",
+    "00:20:00"
+   ],
+   "merge": [
+    "8",
+    "8G",
+    "00:20:00"
+   ],
+   "eval": [
+    "4",
+    "8G",
+    "00:20:00"
+   ],
+   "evalonly": [
+    "4",
+    "8G",
+    "00:15:00"
+   ],
+   "r0score": [
+    "2",
+    "8G",
+    "00:30:00"
+   ]
+  },
+  "tiny": {
+   "datagen": [
+    "4",
+    "16G",
+    "00:30:00"
+   ],
+   "setup": [
+    "4",
+    "16G",
+    "00:30:00"
+   ],
+   "calibrate": [
+    "4",
+    "16G",
+    "00:30:00"
+   ],
+   "islands": [
+    "4",
+    "16G",
+    "00:30:00"
+   ],
+   "merge": [
+    "4",
+    "16G",
+    "00:30:00"
+   ],
+   "eval": [
+    "4",
+    "16G",
+    "00:30:00"
+   ],
+   "evalonly": [
+    "4",
+    "16G",
+    "00:30:00"
+   ],
+   "r0score": [
+    "4",
+    "16G",
+    "00:30:00"
+   ]
+  }
+ },
+ "fits": [
+  {
+   "run_id": "T_tiny_n50_p200",
+   "group": "T",
+   "profile": "tiny",
+   "n": 50,
+   "p": 200,
+   "snr": 2,
+   "cell": 901,
+   "rep": 1,
+   "suite": 1,
+   "from_settings": null,
+   "permute": null,
+   "keep_flat": false,
+   "Rp": 4,
+   "label": "local functional test"
+  },
+  {
+   "run_id": "T_tiny_perm",
+   "group": "T",
+   "profile": "tiny",
+   "n": 50,
+   "p": 200,
+   "snr": 2,
+   "cell": 901,
+   "rep": 1,
+   "suite": 1,
+   "from_settings": null,
+   "permute": 7,
+   "keep_flat": false,
+   "Rp": 4,
+   "label": "local functional test, permuted"
+  }
+ ]
+}

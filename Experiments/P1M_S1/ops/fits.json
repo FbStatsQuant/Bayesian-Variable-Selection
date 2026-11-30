@@ -1,0 +1,288 @@
+{
+ "_doc": "P1M S1 ops fit table (OPS layer, code only). data_seed = 5e8 + 1e6 suite + 1e3 cell + rep (S1 harness generate.R::data_seed_of); engine seed = data seed. perm_seed: fixed column permutation (s1_raw_writer.py --permute). group: R1 = rehearsals, L = the 1M ladder. profile -> resources in `profiles` (per-stage sbatch overrides at submit time; the tree's #SBATCH lines are the p1e6 profile).",
+ "tree_id": "p1m_s1-tree-v1",
+ "batch": "p1m_s1",
+ "f2_commit": "e993ece226b355058e26400f05f9faad6daf16ca",
+ "f2_sha256": "da0cf85b5fe014973d15674f0da8e8c12dfdaf465a5e06aa0216b294601f231a",
+ "perm_seed_default": 20261130,
+ "profiles": {
+  "p1e6": {
+   "datagen": [
+    "4",
+    "24G",
+    "01:00:00"
+   ],
+   "setup": [
+    "48",
+    "64G",
+    "02:00:00"
+   ],
+   "calibrate": [
+    "96",
+    "128G",
+    "01:00:00"
+   ],
+   "islands": [
+    "96",
+    "80G",
+    "00:45:00"
+   ],
+   "merge": [
+    "32",
+    "128G",
+    "01:30:00"
+   ],
+   "eval": [
+    "8",
+    "32G",
+    "01:00:00"
+   ],
+   "evalonly": [
+    "8",
+    "32G",
+    "00:30:00"
+   ],
+   "r0score": [
+    "2",
+    "8G",
+    "00:30:00"
+   ]
+  },
+  "p1e5": {
+   "datagen": [
+    "2",
+    "8G",
+    "00:20:00"
+   ],
+   "setup": [
+    "32",
+    "32G",
+    "01:00:00"
+   ],
+   "calibrate": [
+    "64",
+    "48G",
+    "01:00:00"
+   ],
+   "islands": [
+    "64",
+    "24G",
+    "00:30:00"
+   ],
+   "merge": [
+    "16",
+    "32G",
+    "00:45:00"
+   ],
+   "eval": [
+    "8",
+    "16G",
+    "00:45:00"
+   ],
+   "evalonly": [
+    "8",
+    "16G",
+    "00:20:00"
+   ],
+   "r0score": [
+    "2",
+    "8G",
+    "00:30:00"
+   ]
+  },
+  "p5000": {
+   "datagen": [
+    "2",
+    "4G",
+    "00:15:00"
+   ],
+   "setup": [
+    "8",
+    "8G",
+    "00:20:00"
+   ],
+   "calibrate": [
+    "16",
+    "8G",
+    "00:30:00"
+   ],
+   "islands": [
+    "16",
+    "4G",
+    "00:20:00"
+   ],
+   "merge": [
+    "8",
+    "8G",
+    "00:20:00"
+   ],
+   "eval": [
+    "4",
+    "8G",
+    "00:20:00"
+   ],
+   "evalonly": [
+    "4",
+    "8G",
+    "00:15:00"
+   ],
+   "r0score": [
+    "2",
+    "8G",
+    "00:30:00"
+   ]
+  }
+ },
+ "fits": [
+  {
+   "run_id": "R1a_p5000_S1_07_r01",
+   "group": "R1",
+   "profile": "p5000",
+   "n": 500,
+   "p": 5000,
+   "snr": 2,
+   "cell": 7,
+   "rep": 1,
+   "suite": 1,
+   "from_settings": "S1_07",
+   "permute": null,
+   "keep_flat": false,
+   "label": "R0/R1a: S1_07 rep 1 (the real S1 dataset), p 5000, SNR 2"
+  },
+  {
+   "run_id": "R1b_p1e5_c907_snr2_r01",
+   "group": "R1",
+   "profile": "p1e5",
+   "n": 500,
+   "p": 100000,
+   "snr": 2,
+   "cell": 907,
+   "rep": 1,
+   "suite": 1,
+   "from_settings": null,
+   "permute": null,
+   "keep_flat": false,
+   "label": "R1b: p 1e5, SNR 2, cell 907 (index order)"
+  },
+  {
+   "run_id": "R1c_p1e5_c907_snr2_perm_r01",
+   "group": "R1",
+   "profile": "p1e5",
+   "n": 500,
+   "p": 100000,
+   "snr": 2,
+   "cell": 907,
+   "rep": 1,
+   "suite": 1,
+   "from_settings": null,
+   "permute": 20261130,
+   "keep_flat": false,
+   "label": "R1c: R1b with a fixed column permutation (the real search test)"
+  },
+  {
+   "run_id": "L_p1e6_c901_snr3_r01",
+   "group": "L",
+   "profile": "p1e6",
+   "n": 500,
+   "p": 1000000,
+   "snr": 3,
+   "cell": 901,
+   "rep": 1,
+   "suite": 1,
+   "from_settings": null,
+   "permute": null,
+   "keep_flat": false,
+   "label": "1M SNR 3 (cell 901)"
+  },
+  {
+   "run_id": "L_p1e6_c902_snr2_r01",
+   "group": "L",
+   "profile": "p1e6",
+   "n": 500,
+   "p": 1000000,
+   "snr": 2,
+   "cell": 902,
+   "rep": 1,
+   "suite": 1,
+   "from_settings": null,
+   "permute": null,
+   "keep_flat": false,
+   "label": "1M SNR 2 (cell 902)"
+  },
+  {
+   "run_id": "L_p1e6_c903_snr1p5_r01",
+   "group": "L",
+   "profile": "p1e6",
+   "n": 500,
+   "p": 1000000,
+   "snr": 1.5,
+   "cell": 903,
+   "rep": 1,
+   "suite": 1,
+   "from_settings": null,
+   "permute": null,
+   "keep_flat": false,
+   "label": "1M SNR 1.5 (cell 903)"
+  },
+  {
+   "run_id": "L_p1e6_c904_snr1_r01",
+   "group": "L",
+   "profile": "p1e6",
+   "n": 500,
+   "p": 1000000,
+   "snr": 1,
+   "cell": 904,
+   "rep": 1,
+   "suite": 1,
+   "from_settings": null,
+   "permute": null,
+   "keep_flat": false,
+   "label": "1M SNR 1 (cell 904)"
+  },
+  {
+   "run_id": "L_p1e6_c905_snr1p25_r01",
+   "group": "L",
+   "profile": "p1e6",
+   "n": 500,
+   "p": 1000000,
+   "snr": 1.25,
+   "cell": 905,
+   "rep": 1,
+   "suite": 1,
+   "from_settings": null,
+   "permute": null,
+   "keep_flat": false,
+   "label": "1M SNR 1.25 (cell 905; optional, needs HQ OK)"
+  },
+  {
+   "run_id": "L_p1e6_c906_snr0p5_r01",
+   "group": "L",
+   "profile": "p1e6",
+   "n": 500,
+   "p": 1000000,
+   "snr": 0.5,
+   "cell": 906,
+   "rep": 1,
+   "suite": 1,
+   "from_settings": null,
+   "permute": null,
+   "keep_flat": false,
+   "label": "1M SNR 0.5 (cell 906; optional, needs HQ OK)"
+  },
+  {
+   "run_id": "L_p1e6_c901_snr3_perm_r01",
+   "group": "L",
+   "profile": "p1e6",
+   "n": 500,
+   "p": 1000000,
+   "snr": 3,
+   "cell": 901,
+   "rep": 1,
+   "suite": 1,
+   "from_settings": null,
+   "permute": 20261130,
+   "keep_flat": false,
+   "label": "1M SNR 3 column-permuted (HQ addition; only if R1c differs from R1b)"
+  }
+ ]
+}
