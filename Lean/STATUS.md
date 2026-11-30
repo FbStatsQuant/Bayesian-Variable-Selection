@@ -14,7 +14,7 @@
 | `Prior/Lemmas.lean` lem:prior (a)–(e) | **proved** (0 sorry; axioms standard) |
 | `Posterior/Conjugacy.lean` lem:IGint (+ lintegral form, IG density integrates to 1) | **proved**; closed forms still planned |
 | `Probability/ChiSquare.lean` (F1) Gamma tails, (F2)=lem:chi(a), Laurent–Massart, Gamma mgf (mgf-characterised, L-8) | **proved** |
-| `LinAlg/Spectral.lean` lem:spec (a)–(e), G-c | in progress (W2) |
+| `LinAlg/` (Spectral umbrella; Ridge, Proj, LambdaMinEig, SpectralCore, SpectralDet): lem:slab min-form, lem:spec (a)–(e), X.md §1 monotonicity, colProj, G-c | **proved** (det ratios by rank-one updates, not interlacing) |
 | `Probability/Gaussian.lean` (F3), (F4), rotation invariance, linear functionals, `ChiSqMgf` for projections, `ChiSqMgfLe` under a projection | **proved** |
 | Other proof modules | skeleton docstrings only |
 | `PAPER_DELTA.md` | started: D1, D2, D3, S1 |

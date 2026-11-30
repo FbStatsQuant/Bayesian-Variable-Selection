@@ -34,3 +34,8 @@
 - 2026-11-30 — W1: `Probability/Gaussian.lean` proved: `stdGaussPi`, rotation invariance, `aᵀz ~ N(0,‖a‖²)`, scaling, (F3)
   (non-strict, all σ), (F4) `lintegral_exp_quad` (Hermitian A, (1−A) PosDef), `chiSqMgf_proj` (P idempotent, trace r),
   `chiSqMgfLe_of_le_proj`, `lintegral_exp_le_proj` (X.md §3 Step 2 bound). 0 sorry, axioms standard.
+- 2026-11-30 — W2: `LinAlg/` proved (1,700 lines, 0 sorry, axioms standard): ridge min-form of Q and Q^{(c)} (lem:slab
+  deterministic part), lem:spec (a)–(e), X.md §1(ii) monotonicity in columns and c, `colProj` with its characterisation,
+  G-c `lambdaMin_eq_min_eigenvalues`. Routes differ from [P1] (min-form instead of functional calculus; determinant
+  ratios by one-column matrix-determinant-lemma updates instead of Cauchy interlacing). The statements are as in [P1]; no
+  step was false. Full `check.sh --allow-sorry` PASS (1 sorry, main theorem).
