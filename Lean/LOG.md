@@ -80,3 +80,10 @@
 - 2026-11-30 — Neon CP2b statement read (at 490b6492): MATCH, 9.5/10, 0 BLOCKING, 2 MINOR, 4 NOTE; no false source
   step. M2 (PAPER_DELTA G1/G2/D3 wording) fixed by lead; M1 (export θ | S, v, y law) and N3 (six structures under
   `TruthSeq.affine`) carried to CP3 in `CP2.md` §2. CP2 reached.
+- 2026-11-30 — CP2 merged to main at 3f318abe (rebased on 99aa0f8f; check --allow-sorry PASSED, cite 40/40). GO for CP3.
+- 2026-11-30 — Owner plan (via HQ/manager): Lean proofs of every theorem in 03_theory.tex, serially (Thm 1 →
+  thm:th-select → cor:th-fixed → thm:th-mis → cor:th-many), each with CP1 sign-off, CP3 audit and a freeze
+  (`lean-<thm>-original` tag + `Lean/archive/<thm>-original/`); no paper edits or minimisation until all pass CP3.
+  Prep done: `check.sh` audits only `SmcBvs/` + `SmcBvs.lean` (archive/* excluded; tested with a probe), the axiom
+  audit takes a list (`MAINS`, companion theorem to be added); lakefile comment (archive never imported/built).
+  CP3 report to add: wall-clock estimate for the remaining four theorems; `Lean/HANDOFF.md`.
