@@ -26,3 +26,5 @@
   - W1: `lem:prior` (a)–(e) proofs and `lem:IGint` (`Posterior/Conjugacy.lean`);
   - W2: `lem:spec` (a)–(e), the `M^{(c)}` / `Q^{(c)}` monotonicity of X.md §1, the column projection, and guard lemma G-c
     (`LinAlg/Spectral.lean`).
+- 2026-11-30 — W1 done: `lem:prior` (a)–(e) proved (statements unchanged; (a) by a telescoping partial-sum identity, no Beta
+  integral) and `lem:IGint` (Bochner + lintegral) + `igDens_integral`. 0 sorry, `#print axioms` standard. Committed.
