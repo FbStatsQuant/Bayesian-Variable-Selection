@@ -1,0 +1,185 @@
+% sections/scaling.tex -- DRAFT, not yet \input in main.tex: "Scaling to one million predictors".
+% To insert when the p = 10^6 results arrive: fill every \TBD; \input this file after the data simulation section; add
+% one clause on this section to the "two parts" sentence of sections/intro.tex.  No new package is needed (the flow
+% figure is made of framed boxes).  Every engine statement is true of the frozen engine at tag p1m-freeze-F2
+% (Scripts/SMC_BVS/engine_v4 at e993ece2); the source of each claim is in the comment above its paragraph.
+% Doc keys: [P] = the engineering proposal for the 10^6 test (v3, 2026-11-30, local report, not in git); [A] = the
+% engine adviser's assessment of the same date (local report).  Engine paths are relative to Scripts/SMC_BVS/engine_v4;
+% "paper" = paper_smcbvs/sections/01_model.tex.
+% Words: "processor" = one CPU as the cluster counts and bills it (a hardware thread; a node has 2 x 48 cores x 2 =
+% 192, NOTS_FACTS.md:3-6).  "sequence of intermediate distributions" = the tempering grid.  "map" = the setup stage.
+% "level" = one SNR value.  Do not use "ladder" (it was used for both the grid and the SNR levels).
+\providecommand{\TBD}{\fbox{\scriptsize\textsf{TBD}}}
+
+\section{Scaling to one million predictors}\label{sec:scale}
+
+The fits of Section~\ref{sec:sim} stop at $p=5000$. This section reports a first test at $p=10^6$, with $n=500$.
+
+% SOURCES.  8np bytes: gen.cpp:184 and prep.cpp:193-200 (X stored as 8-byte numbers, n x p) = 4.0e9 bytes.
+% 2^(10^6) has 301,030 digits.  Model space capped at K = min(p, n/2) = 250 (src/common/data.cpp:12; paper l. 185):
+% sum_{k <= 250} C(10^6, k) = 10^1007.48; C(10^6, 10) = 2.76e53 (direct computation).  One round of one particle
+% visits all p labels: src/island/README.md:32 (m = p + B + 2 positions).  Earlier 10^6 fits, same frozen engine:
+% n 200 345.6-482.4 billed CPU-h (six fits), n 1,000 389.3 (one fit) (Engineering LEAD_READY.md:11-13); /24 = 14.4 to
+% 20.1 days.  This is billed time, not the time a one-processor run would take (billing is per hardware thread, and
+% 26-53% of the billed island time was input checking, LEAD_READY.md:15): hence "of one processor's time".  Island
+% memory 37.5 / 45.0 GiB at n 200 / 1,000 ([A]:31).  Two islands per node: 96 of 192 CPUs and 80 of 257 GB each
+% ([P]:67; NOTS_FACTS.md:3; p1m_driver.py:120-121).
+\paragraph{The problem.} With $n=500$ and $p=10^6$ the predictor matrix holds $5\times10^8$ numbers, $4.0$~GB at
+eight bytes each. The predictors have $2^{1{,}000{,}000}$ subsets, a number with $301{,}030$ digits; the prior allows
+models of at most $n/2=250$ predictors, and these still number about $3\times10^{1007}$. The sampler moves a
+population of candidate models, called \emph{particles}, from an easy starting distribution to the posterior, in
+steps. At each step every particle makes one \emph{sweep}: it visits every predictor in turn and decides whether to
+add or drop it, so one sweep of one particle compares $10^6$ pairs of models, and a fit uses tens of thousands of
+particles and a few dozen sweeps of each. Earlier test fits at $p=10^6$ (five true predictors, $n=200$ or $1{,}000$)
+each used $346$ to $482$ processor-hours, $14$ to $20$ days of one processor's time; a \emph{processor} is the
+cluster's unit of computing and of billing, and one machine has $192$. One machine has room for two groups of
+particles at a time, each needing about $40$~GB of memory, so the work is spread over several machines.
+
+% SOURCES.  Same score: constants and prior copied from core v3 (src/common/data.cpp:9-26 = core v3_score.h:39-72).
+% Identity check R0, done 2026-11-30: the data simulation's setting n 500, p 5,000, SNR 2, replicate 1; 8 models (S0, S0 minus one, S0
+% plus one, the fit's HPM and MPM, three random sets), max |difference| = 0.0
+% (Engineering's local record of the check, rescore/R0/identity.json; TIMING.md:15); the MPM row of that file
+% is {1,...,10}.  Paper's rule: N_0 = max(2500, n, p) particles per island, four islands, repeat with four times as
+% many when a check fails (paper l. 187, 317-318, 396).  Variant ("mode V"): N = 2,500 whatever p, 512 calibration
+% particles, no repeat (include/v4/calib_run.h:37-40; calib.h:176); R' = 16 (p1m_driver.py:400-401; [P]:55).  Map:
+% the paper clusters with all pairwise correlations and groups of at most 16 (paper l. 208-216); the variant clusters
+% on the pairs above the threshold only, groups of at most 14 (src/setup/partition.cpp:1-2, 220, 232; setup.h:78).
+\paragraph{What is the same as in Section~\ref{sec:sim}, and what is not.} The model, the prior and the score of
+each model are those of the paper: on one data set of Section~\ref{sec:sim} ($n=500$, $p=5000$, $\mathrm{SNR}=2$)
+the program used here and the version of that section give $8$ test models the same score, to the last digit, and
+the program used here selects the true model. The sampler is a lighter variant of the paper's. The paper's rule
+asks for at least $p$ particles in each of four groups, $4\times10^6$ at $p=10^6$; the variant uses $16$ groups of
+$2{,}500$, $40{,}000$ particles, whatever $p$. It also builds its map (below) from the larger correlations only, and
+it never repeats a fit with more particles after a failed internal check, as the paper's version does. This section
+tests the variant, not the algorithm of Section~\ref{sec:sim} on a larger machine.
+
+\paragraph{How the fit is organised.} A fit runs on a shared university cluster in four steps, one after another
+(Figure~\ref{fig:scale-flow}). The ideas are these.
+
+\begin{figure}[!htb]\centering\footnotesize
+\setlength{\fboxsep}{2.5pt}
+\newcommand{\flowbox}[2]{\fbox{\parbox[c][2.5em][c]{#1}{\centering #2}}}
+\flowbox{1.9cm}{data, 4 GB\\$500\times10^6$}\,$\rightarrow$\,%
+\flowbox{2.0cm}{1.\ map of the\\predictors}\,$\rightarrow$\,%
+\flowbox{2.1cm}{2.\ pilot run,\\512 particles}\,$\rightarrow$\,%
+\flowbox{2.3cm}{3.\ 16 islands,\\several at a time}\,$\rightarrow$\,%
+\flowbox{2.1cm}{4.\ combine:\\average the 16}\,$\rightarrow$\,%
+\flowbox{1.6cm}{selected\\predictors}
+\caption{The four steps of one fit at $p=10^6$; only the islands run side by side.}\label{fig:scale-flow}
+\end{figure}
+
+% SOURCES.  Setup: all column pairs in streamed tiles, no p x p matrix (src/setup/corr.cpp:1-4, 99-109).  Partners:
+% up to B = min(floor(sqrt n), floor(sqrt p), 16) = 16 per column, those with |r| > r_n = sqrt(2 log p / n) = 0.2351,
+% and at least the closest one (setup_run.cpp:24-28; corr.cpp:72-76, 129-142).  NOT "its 16 most correlated": in
+% this design a column typically has four partners above 0.235 (lags 1 and 2 on each side: 0.6, 0.36; lag 3 is
+% 0.216).  Clusters: complete linkage on the pairs above the threshold, so all members are mutually above it; clusters
+% are packed next-fit in order of lowest index into blocks of at most min(16, 14) = 14 (setup.h:78;
+% partition.cpp:1-2, 220, 232-233), so a block can hold several unrelated clusters.  All submodels of each block are
+% scored (tables.cpp:1-3; setup_run.cpp:63); start law and swap move from them (start.cpp:39-60; core
+% v3_engine.h:159-172).  48 processors: [P]:65.
+\begin{itemize}
+  \item \emph{A map of the predictors first.} The correlation of every pair of predictors is computed once,
+  $5\times10^{11}$ pairs, without ever storing the $10^6\times10^6$ table. Each predictor keeps as
+  partners the predictors whose correlation with it exceeds $0.235$ in absolute value, at most $16$ of them, and
+  always the closest one. Clusters of mutually correlated predictors are then packed into small groups of at most
+  $14$ (a group can hold several unrelated clusters), and inside each group all the models, up to $2^{14}=16{,}384$,
+  are scored exactly. From this map the sampler gets its starting distribution and a move that swaps a predictor for
+  one of its partners.
+% SOURCES.  Islands: N = 2,500 per island, R' = 16 (island.h:52; p1m_driver.py:400-401); an island is a function of
+% (data, setup, grid, N, seed, island id) only, with its own random stream via the island index
+% (src/island/README.md:23-24; rng.h:41, 63-64); one island = N draws from the start law, T bridge stages
+% (reweight, resample, one round), then L burn-in and Hm = 4 measured rounds at the posterior (island.h:3-6);
+% L = max(4, ceil(log2(n + 1))) = 9 at n = 500 (calib_run.h:22, 31).  Calibration with 512 particles fixes the grid
+% shared by all islands (calib_run.h:37-40).  T was 20-28 in the earlier 10^6 fits and may be longer here
+% ([A]:35): TO FILL per fit.  96 processors per island, throttle of 8 ([P]:57, 67; p1m_driver.py:250-255); but
+% jobs that start in the "long" partition are limited to 384 processors per user, i.e. four islands ([P]:107-108;
+% NOTS_FACTS.md:9): the number that ran at once is TO FILL from the job records.
+  \item \emph{Independent groups of particles (``islands'').} The $16$ groups are called islands. Each island runs the whole
+  sampler on its own: it draws its $2{,}500$ particles from the starting distribution
+  and moves them to the posterior through a sequence of intermediate distributions (\TBD{} in these
+  fits; $20$ to $28$ in the earlier ones), with one sweep at each and $13$ more at the posterior. An island has its
+  own random numbers and exchanges nothing with the others while it runs, so islands can run on different machines
+  at the same time. A pilot run with $512$ particles first fixes the intermediate distributions, which all islands
+  share. Each island uses $96$ processors, half a machine; the plan allows up to eight islands at once, and at most
+  \TBD{} ran together.
+% SOURCES.  PIP_eq = equal-weight mean of the 16 island PIP vectors; MPM = {j : PIP_eq > 0.5}
+% (include/v4/merge.h:395-398).  Equal weights as in the paper (paper l. 402-403).
+  \item \emph{Combining the islands.} Each island estimates, for every predictor, the probability that it is in the
+  model. The fit averages the $16$ estimates and selects the predictors whose average exceeds $1/2$: the median
+  probability model, as in Section~\ref{sec:sim}.
+% SOURCES.  Stored per predictor: x_j'y and x_j'x_j (include/v4/island/kernel.h:7-8).  No stored Gram matrix
+% (include/v4/data.h:1-2); p^2 x 8 bytes = 8e12 bytes.  Per sweep and per distinct model: products x_a'x_j for the
+% members a of S and every label j, n operations each (src/island/README.md:36; kernel.h:7-8, 60-70); addition
+% by a bordered Cholesky update, closed-form log m (kernel.h:13-14; src/common/score.cpp:104, 146); particles on the
+% same model share the work (README.md:34-35); |S| <= K = 250 (src/common/data.cpp:12); a round visits all
+% p + B + 2 labels (README.md:32).
+  \item \emph{Keeping each step cheap.} Least squares needs only the cross-products of the columns. The program
+  keeps the short ones, each predictor with the response and with itself. The table of cross-products between
+  predictors has $10^{12}$ entries, $8{,}000$~GB, and cannot be kept; the entries a sweep needs, between the
+  predictors of the current model and all the others, are recomputed from the data each time. Given these, scoring the addition or removal of one predictor is a short update of the current model's
+  score: its cost depends on $n$ and on the size of the current model (at most $250$), not on $p$, and particles
+  that sit on the same model share the work. What is not avoided: every sweep visits all $10^6$ predictors and reads
+  all the data, so its cost grows in proportion to $p$.
+% SOURCES.  Threads within a task: OMP_NUM_THREADS = SLURM_CPUS_PER_TASK (p1m_driver.py:526); setup tiles
+% (corr.cpp:101), island label tiles and particles (README.md:36, 39); stage order setup -> calibrate -> islands ->
+% merge; bridge stages are sequential inside an island (island.h:3-6).
+  \item \emph{What runs at the same time, and what does not.} At the same time: the islands; inside an island, the
+  predictors of one sweep, shared among its $96$ processors; and, for the map, the pairs of columns. One after
+  another: the four steps and, inside an island, the intermediate distributions.
+\end{itemize}
+
+% SOURCES.  Design and generator: [P]:7-12 (Griffin et al. Sec. 4.1; the generator of the data simulation,
+% unchanged; n 500, p 10^6, S0 = {1..10}); sqrt(log p / n) = 0.16623 and |beta| ranges ([P]:22-28); levels, order
+% and stop rules ([P]:48-50); one seed per level ([P]:20-21, 48); success = MPM = S0 ([P]:81); budget cap 3,000
+% ([P]:50, 71).  Section 1: recovery in 92 to 98 of 100 at SNR >= 2 and in none at SNR <= 1 (simulation.tex).
+\paragraph{The test.} The data follow the design of Section~\ref{sec:sim-design}, from the same generator, with
+$n=500$ and $p=10^6$: rows with correlation $0.6^{\abs{j-k}}$, noise variance $1$, and the first ten coefficients
+nonzero as in \eqref{eq:sim-beta}. At this $p$ the scale $\sqrt{\log p/n}$ is $0.166$, so the true coefficients lie
+between $1.00$ and $1.50$ in absolute value at $\mathrm{SNR}=3$ and between $0.33$ and $0.50$ at $\mathrm{SNR}=1$.
+The levels are run one after another from easy to hard, $\mathrm{SNR}=3$, $2$, $1.5$ and $1$, each only if the fit
+before it ran without a failure of the computation (and, after $\mathrm{SNR}=3$, only if that fit selected the
+true model); levels $1.25$ and $0.5$ are added only if the budget of
+$3{,}000$ processor-hours allows. A fit succeeds, as before, when the selected model is exactly $\{1,\dots,10\}$. So far
+there is \emph{one data set per level}: each row of Table~\ref{tab:scale} is a single fit, not a success rate.
+% Planned cost about 380 (330-520) billed processor-hours per fit, about 2-3 h of computing plus queue ([P]:70).
+The plan put one fit at about $380$ processor-hours and two to three hours of computing: \TBD{} (the outcome, one
+sentence).
+
+% SOURCES (to fill).  Per fit: true found of 10, false positives, MPM = S0 (eval.bin.json selection fields,
+% [P]:81-84); times in UTC from TIMING.md and the job records ([P]:88-89); billed processor-hours by stage ([P]:84).
+% DEFINITIONS for Engineering to confirm: end to end = from the submission of the level's first job (the data job)
+% to the time the selected predictors are written; computing = the part of it during which at least one job of the
+% fit was running; waiting = the rest (jobs queued, or held before release).  Processor-hours = all jobs of the
+% level as billed, including data generation, scoring and any repeated job.
+\begin{table}[!htb]\centering\small
+\caption{One data set per SNR level, $n=500$, $p=10^6$. Found: true predictors selected, out of $10$. Exact: the
+selected model is $\{1,\dots,10\}$. Times in hours, from the submission of the level's first job to the selected
+predictors: computing, when at least one job of the fit was running (this includes reading and checking input
+files), and waiting for machines on the shared cluster. Processor-hours as billed, all jobs of the
+level.}\label{tab:scale}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+& & & & \multicolumn{3}{c}{time (hours)} & \\
+\cmidrule(lr){5-7}
+SNR & found (of 10) & false positives & exact & waiting & computing & end to end & processor-hours \\
+\midrule
+3   & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD \\
+2   & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD \\
+1.5 & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD \\
+1   & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% SOURCES.  Layout caveat: clusters packed by lowest index (partition.cpp:232-233), so columns 1-10 very likely
+% share block 1 ([A]:22; [P]:43-46, 51-52); rehearsal at p = 10^5, SNR 2, and its column-permuted copy
+% ([P]:42-47); addition at approval: one permuted 10^6 fit at SNR 3 if the rehearsal differs ([P]:102-105).  Kind of failure:
+% "search" if F(S0) > F(MPM), else "statistical" ([P]:85).
+\paragraph{What a success does and does not show.} The ten true predictors are neighbouring columns, so they very
+likely fall into the first small group of the map, whose models are all scored exactly; the sampler may then be
+handed the true model at the start instead of having to find it, and a success with this column order is partly
+the map's work (the ten fell in one group at $p=10^6$: \TBD). The real test of the search is
+a rehearsal at $p=10^5$ and $\mathrm{SNR}=2$ on a copy of the data with the columns shuffled, so that the true
+predictors are scattered: \TBD. When a fit does not select the true model, the scores of the two models say which
+part failed: if the true model has the higher score the search missed it, and if not the posterior itself prefers
+another model at that signal: \TBD.
