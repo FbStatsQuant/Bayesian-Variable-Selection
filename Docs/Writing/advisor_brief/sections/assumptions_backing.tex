@@ -1,4 +1,4 @@
-% sections/assumptions_backing.tex -- advisor brief: intuition, backing and "what would break it" for each assumption.
+% sections/assumptions_backing.tex -- advisor brief: intuition and backing for each assumption.
 % One block per assumption, between "% BEGIN <label>" and "% END <label>"; place each block right after the verbatim
 % formal statement of that assumption.  Labels: A1 A2 A3 A4 A5 A6 A7p A8 A9p A10.
 %
@@ -24,9 +24,6 @@ left free here; Assumptions~\ref{a:th-subg} and~\ref{a:th-nec} restrict it.
 added, and the model the method is built on. The data simulation draws its data from it. It is weakened later:
 Theorem~\ref{thm:th-mis} does not use it, and Corollary~\ref{cor:th-many} keeps it for the measured predictors only.
 
-\paragraph{What would break it.} Errors that are not normal, errors whose variance changes with the predictors, a mean
-that is not linear, or rows that are not independent, such as a time series. A design set by the experimenter, not
-drawn at random, is also outside the statement.
 % END A1
 
 % ======================================================================================================== A2
@@ -38,8 +35,6 @@ however many predictors there are. The method never uses $s$.
 and~3, and \citet{NarisettyHe2014} likewise fix the size of the true model however large $p$ becomes. In the data
 simulation $\sz=10$ in every setting.
 
-\paragraph{What would break it.} A true model whose size grows with $n$, even slowly, or many small nonzero effects
-spread over the predictors. Neither is covered by Theorems~\ref{thm:th-dist} and~\ref{thm:th-select}.
 % END A2
 
 % ======================================================================================================== A3
@@ -54,9 +49,6 @@ In the data simulation the largest case is $p=5000$ with $n=500$, for which $A=1
 \citet{ShinBhattacharyaJohnson2018} allow $\log p$ of order $n^\alpha$ with $\alpha<1$, and in
 \citet{SongLiang2015} this comes with slower rates.
 
-\paragraph{What would break it.} A number of predictors that grows faster than every power of $n$, such as $\log p$ of
-order $n^\alpha$: the last two papers cover that case and we do not. Inside the range there is a price: $A$ enters
-the constants and the signal threshold of Assumption~\ref{a:th-id}.
 % END A3
 
 % ======================================================================================================== A4
@@ -70,9 +62,6 @@ fixed constant. It plays the role of Condition~1 of \citet{SongLiang2015}, which
 combinations of a few predictors on an absolute scale; we scale the bound by the variance of each combination, as in
 \citet{RudelsonZhou2013}. The two conditions differ, and neither is weaker.
 
-\paragraph{What would break it.} Heavy-tailed predictors. Also bounded predictors whose variance tends to zero, such
-as the indicator of an event that becomes rarer as $n$ grows; an absolute-scale condition allows these and ours does
-not.
 % END A4
 
 % ======================================================================================================== A5
@@ -91,9 +80,6 @@ of the unit ridge in the prior of the coefficients; a fixed floor is a special c
 In the data simulation the correlations are $0.6^{\abs{j-k}}$, and the correlation matrix of every group of
 predictors has smallest eigenvalue at least $(1-0.6)/(1+0.6)=0.25$.
 
-\paragraph{What would break it.} A duplicated column, or a small group of predictors tied by an exact linear relation,
-such as the indicators of all the levels of one factor, which add up to one. The Occam penalty for adding a predictor
-can then vanish: a duplicated column pays none.
 % END A5
 
 % ======================================================================================================== A6
@@ -112,9 +98,6 @@ consistency under the $g$-prior; their bound may grow with $n$, ours is fixed.
 In the data simulation the standardised effects are $2$ or $3$ times $\mathrm{SNR}\sqrt{\log p/n}$, and the largest
 is about $1.2$.
 
-\paragraph{What would break it.} A sequence of problems in which the signal-to-noise ratio grows without bound, for
-example fixed coefficients with a noise level that tends to zero. Such sequences are excluded; we do not show that the
-method fails on them.
 % END A6
 
 % ======================================================================================================== A7'
@@ -149,10 +132,6 @@ $\mathrm{SNR}=2$, where it recovers it in $92$ to $96$ of $100$.
 The constant that the proof needs, $C_{\rm sel}(s,A)$, is conservative, about $111$ for $s=5$ and $A=2$; in the other
 direction, a constant below $\sqrt2$ is not enough even for two independent predictors.
 
-\paragraph{What would break it.} (a) A true predictor with a near copy among the other predictors, with correlation
-tending to one, or a true predictor that is nearly a combination of a few others. (b) A true effect of order
-$1/\sqrt n$ or smaller. Exact selection is then not claimed, but Theorem~\ref{thm:th-select}(a) still includes every
-predictor whose effect clears the threshold, and Theorem~\ref{thm:th-dist} needs neither part.
 % END A7p
 
 % ======================================================================================================== A8
@@ -167,10 +146,6 @@ predictors and the moment condition of that theorem (their Condition~4), and dro
 full set of predictors. Second moments are what the best linear predictor needs to exist. Part~(b) is our own
 condition; it holds, for example, when $\yr$ and $x_{\mathcal C}$ have finite fourth moments.
 
-\paragraph{What would break it.} A response or a candidate with infinite variance; a number of candidates that grows
-with $n$; or a law that changes with $n$. For the last, take $\yr=n^{-1}x_1+\varepsilon$: the target support is
-$\{1\}$ for every $n$, but no rule that excludes $x_1$ consistently when its effect is zero can include it
-consistently here.
 % END A8
 
 % ======================================================================================================== A9'
@@ -191,9 +166,6 @@ because, in high dimension, misspecification of the error law can make Bayesian 
 \citet{GrunwaldVanOmmen2017} show empirically. The assumption is sufficient for the proofs; we do not claim it is
 necessary.
 
-\paragraph{What would break it.} A left-out true predictor that is binary and independent of the candidates: the
-residual is then a mixture of two normals. More generally, errors that are not normal, a noise variance that depends
-on the candidates, or a left-out signal that is not linear in the candidates.
 % END A9p
 
 % ======================================================================================================== A10
@@ -210,6 +182,4 @@ predictors from the other candidates, since only that set then takes up the left
 For instance, with the correlations $0.6^{\abs{j-k}}$ of the data simulation, a left-out predictor is separated from
 the rest by its nearest measured neighbour on each side, so it adds at most two candidates to the target.
 
-\paragraph{What would break it.} Common factors that load on many predictors: the projection of a left-out predictor
-on the candidates is then typically dense, and the target is not sparse.
 % END A10

@@ -43,6 +43,14 @@ $24$-hour limit and were rerun (see text); counting those fits as failures gives
 \input{tables/brief_exact}
 \end{table}
 
+\begin{figure}[tbp]\centering
+\includegraphics[width=\textwidth]{figures/fig_exact}
+\caption{The data simulation, by $(n,p)$: number of data sets, out of $100$, with $\Shat=\Sz$ (the values of
+Table~\ref{tab:sim-exact}), against SNR, with Wilson $95\%$ intervals \citep{Wilson1927}. Points are offset
+horizontally; at $\mathrm{SNR}\ge2$ the difference between SMC-BVS and ASI is smaller than the intervals, and the
+paired counts are in the text.}\label{fig:sim-exact}
+\end{figure}
+
 \begin{table}[tbp]\centering\footnotesize\setlength{\tabcolsep}{3.2pt}
 \caption{The data simulation: mean number of false positives $\abs{\Shat\setminus\Sz}$ and of false negatives
 $\abs{\Sz\setminus\Shat}$ per fit, over the $100$ data sets of each setting with $\mathrm{SNR}\ge2$ (the
@@ -51,7 +59,7 @@ measure, at two decimals, is in bold, ties included. SMC is SMC-BVS (shaded).}\l
 \input{tables/brief_fpfn}
 \end{table}
 
-Table~\ref{tab:sim-exact} gives exact recovery and Table~\ref{tab:sim-fpfn} the errors behind it. There are two
+Table~\ref{tab:sim-exact} and Figure~\ref{fig:sim-exact} give exact recovery, and Table~\ref{tab:sim-fpfn} the errors behind it. There are two
 regimes.
 \begin{itemize}
   \item \emph{Strong signal, $\mathrm{SNR}\ge2$.} SMC-BVS recovers $\Sz$ in $92$ to $98$ of the $100$ data sets of
@@ -73,13 +81,6 @@ of their first attempt, were rerun with the same data and seeds, and all recover
 the rule applied to the fits of other methods that did not finish, SMC-BVS recovers $\briefbasrule$ rather than
 $\briefsmcexact$ of the $800$ data sets at $\mathrm{SNR}\ge2$, and the paired counts against ASI are $1$ and $25$
 ($p<10^{-6}$).
-
-\emph{Cost.} At $p=500$ the median fit of SMC-BVS, pooled over $n$, takes $1.2$ minutes and that of ASI $20.0$
-minutes. At $p=5000$ and $\mathrm{SNR}\ge2$ both take hours ($2.88$ against $2.58$ hours at $n=500$, $2.37$ against
-$2.77$ at $n=1000$). At $p=5000$ SMC-BVS has a long tail: the $90\%$ and $99\%$ quantiles of its run time per data
-set are $5.53$ and $32.05$ hours, against $2.80$ and $2.96$ for ASI. Most SMC-BVS fits ran on newer nodes than the other methods, so these times favour SMC-BVS
-by a per-core speed factor that was not measured. The median fits of BAS, SuSiE, SCAD and the lasso take at most $2.9$
-minutes.
 
 \emph{Link to the theory.} The design scales every coefficient by $\sqrt{\log p/n}$, which is the order of the signal
 threshold in Assumption~\ref{a:th-id}(b) below, and recovery switches on between $\mathrm{SNR}=1$ and $2$. The

@@ -13,6 +13,3 @@ of the unit ridge in the prior of the coefficients; a fixed floor is a special c
 In the data simulation the correlations are $0.6^{\abs{j-k}}$, and the correlation matrix of every group of
 predictors has smallest eigenvalue at least $(1-0.6)/(1+0.6)=0.25$.
 
-\paragraph{What would break it.} A duplicated column, or a small group of predictors tied by an exact linear relation,
-such as the indicators of all the levels of one factor, which add up to one. The Occam penalty for adding a predictor
-can then vanish: a duplicated column pays none.

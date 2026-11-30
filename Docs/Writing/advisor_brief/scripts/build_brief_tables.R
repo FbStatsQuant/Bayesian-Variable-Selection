@@ -103,3 +103,43 @@ for (k in seq_len(nrow(W_fp))) {
 L <- c(L, "\\bottomrule", "\\end{tabular}")
 writeLines(L, file.path(TAB, "brief_fpfn.tex"))
 cat("wrote", file.path(TAB, c("brief_exact.tex", "brief_fpfn.tex", "brief_macros.tex")), "\n")
+
+# ---- Figure: exact recovery (successes out of 100) against SNR, one panel per (n, p), all six methods.
+# The top row of the paper's figures/fig_s1_exact.pdf, rebuilt with the same code (build_sim_outputs.R, "Figure 1"):
+# same colours, shapes, line widths, dodge and Wilson 95% intervals; the y axis is in data sets out of 100.
+suppressPackageStartupMessages(library(ggplot2))
+COLS   <- c(smcbvs = "#000000", asi = "#E69F00", bas_mc3 = "#0072B2", susie = "#009E73",
+            scad = "#D55E00", lasso_cv = "#CC79A7")
+SHAPES <- c(smcbvs = 16, asi = 2, bas_mc3 = 0, susie = 5, scad = 4, lasso_cv = 3)
+theme_set(theme_bw(base_size = 9) +
+          theme(panel.grid.minor = element_blank(), strip.background = element_rect(fill = "grey92"),
+                legend.position = "bottom", legend.key.width = unit(1.6, "lines"), legend.text = element_text(size = 9)))
+s1[, np := factor(sprintf("n = %d, p = %d", n, p),
+                  levels = c("n = 500, p = 500", "n = 500, p = 5000", "n = 1000, p = 500", "n = 1000, p = 5000"))]
+s1[, method := factor(method, levels = METHODS)]
+g1 <- s1[, .(x = sum(exact), N = .N), by = .(np, n, p, snr, method)]
+g1[, c("lo", "hi") := wilson(x, N)]
+g1[, `:=`(y = 100 * x / N, ymin = 100 * lo, ymax = 100 * hi)]
+# Check: the plotted values equal Table 1 (successes out of 100), cell by cell.
+chkfig <- merge(g1[, .(n, p, snr, method = as.character(method), y)],
+                melt(W_ex, id.vars = c("setting_id", "n", "p", "snr"), variable.name = "method", value.name = "tab")[,
+                  method := as.character(method)], by = c("n", "p", "snr", "method"))
+stopifnot(nrow(chkfig) == 96L, all(g1$N == 100L), all(chkfig$y == chkfig$tab))
+dodge <- position_dodge(width = 0.7)
+pf <- ggplot(g1, aes(factor(snr), y, colour = method, shape = method, group = method)) +
+  geom_line(aes(linewidth = method == "smcbvs"), position = dodge, show.legend = FALSE) +
+  geom_errorbar(aes(ymin = ymin, ymax = ymax), width = 0, position = dodge, linewidth = 0.35) +
+  geom_point(position = dodge, size = 1.6, stroke = 0.6) +
+  facet_grid(. ~ np) +
+  scale_y_continuous(limits = c(0, 100), breaks = c(0, 25, 50, 75, 100), expand = expansion(mult = c(0.03, 0.03))) +
+  scale_colour_manual(values = COLS, labels = LABELS, breaks = METHODS, name = NULL) +
+  scale_shape_manual(values = SHAPES, labels = LABELS, breaks = METHODS, name = NULL) +
+  scale_linewidth_manual(values = c(`TRUE` = 0.8, `FALSE` = 0.35)) +
+  labs(x = "SNR", y = "Successes out of 100") +
+  guides(colour = guide_legend(nrow = 1), shape = guide_legend(nrow = 1))
+# Check the plotted points themselves (after the build of the plot), against Table 1.
+bp <- ggplot_build(pf)$data[[3]]
+stopifnot(nrow(bp) == 96L, isTRUE(all.equal(sort(bp$y), sort(chkfig$tab))))
+dir.create("figures", showWarnings = FALSE)
+ggsave(file.path("figures", "fig_exact.pdf"), pf, width = 6.5, height = 2.6, device = cairo_pdf)
+cat("figure: 96 plotted values equal Table 1; wrote figures/fig_exact.pdf\n")

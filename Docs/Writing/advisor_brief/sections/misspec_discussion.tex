@@ -6,29 +6,25 @@
 \subsection{Misspecification: what is assumed about the truth}\label{sec:brief-misspec}
 
 The two results answer different questions. Theorem~\ref{thm:th-mis} fixes the number of candidates and assumes no
-model for the response. Corollary~\ref{cor:th-many} lets the number of candidates grow like a power of $n$ and, in
-exchange, asks the candidates to leave Gaussian noise behind (Table~\ref{tab:brief-mis}).
+model for the response; Table~\ref{tab:brief-mis} sets it against \citet{SongLiang2015}. Corollary~\ref{cor:th-many}
+lets the number of candidates grow like a power of $n$ and, in exchange, asks the candidates to leave Gaussian noise
+behind.
 
 \begin{table}[!htb]
 \centering\small
-\caption{Misspecified models: Theorem~4 and Corollary~2 of \citet{SongLiang2015} and the two results
-here.}\label{tab:brief-mis}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}@{}}
+\caption{Misspecified models: Theorem~4 and Corollary~2 of \citet{SongLiang2015} compared with
+Theorem~\ref{thm:th-mis}.}\label{tab:brief-mis}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.39\linewidth}>{\raggedright\arraybackslash}p{0.39\linewidth}@{}}
 \toprule
- & Song and Liang & Theorem~\ref{thm:th-mis} & Corollary~\ref{cor:th-many} \\
+ & Song and Liang & Theorem~\ref{thm:th-mis} \\
 \midrule
-Candidates & a fixed subset of the predictors & a fixed set, at least two & up to $n^A$, fixed before the data are
-  seen \\
+Candidates & a fixed subset of the predictors & a fixed set, at least two \\
 True law & Gaussian linear model in all the predictors (Gaussian errors, predictors with finite second moments); some
-  true predictors are left out & any law with finite second moments & the residual of the best linear predictor is
-  normal and independent of the candidates; the target is sparse \\
+  true predictors are left out & any law with finite second moments \\
 Target & Kullback--Leibler projection $f_0$ on the Gaussian linear laws of the subset & best Gaussian linear
-  approximation $f_0$; theirs when the divergence is finite & the same $f_0$, now the true law of the candidate
-  problem \\
-Fitted law & consistent at $f_0$, almost surely & consistent at $f_0$, almost surely & within $\sqrt{M\log n/n}$ of
-  $f_0$, with a probability bound \\
-Support & target support included, in probability & included almost surely; exact under a moment condition & strong
-  candidates included; exact when every target effect is strong \\
+  approximation $f_0$; theirs when the divergence is finite \\
+Fitted law & consistent at $f_0$, almost surely & consistent at $f_0$, almost surely \\
+Support & target support included, in probability & included almost surely; exact under a moment condition \\
 \bottomrule
 \end{tabular}
 \end{table}
