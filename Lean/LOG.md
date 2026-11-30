@@ -86,4 +86,5 @@
   (`lean-<thm>-original` tag + `Lean/archive/<thm>-original/`); no paper edits or minimisation until all pass CP3.
   Prep done: `check.sh` audits only `SmcBvs/` + `SmcBvs.lean` (archive/* excluded; tested with a probe), the axiom
   audit takes a list (`MAINS`, companion theorem to be added); lakefile comment (archive never imported/built).
-  CP3 report to add: wall-clock estimate for the remaining four theorems; `Lean/HANDOFF.md`.
+  Owner correction (later relay): finish Thm 1 only; after CP3 + freeze, STOP (no later theorem, no estimate).
+  CP3 report to add: `Lean/HANDOFF.md`.
