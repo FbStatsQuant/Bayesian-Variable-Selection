@@ -49,3 +49,7 @@
   deterministic implication from net events to E₂(q)). 0 sorry, axioms standard. The Moore–Penrose root of B2core is
   replaced by a CFC square-root factor (a different route, not a delta). Open obligations: the null event 𝓝_T (a.s.) and
   `Corr` PSD, to be discharged at the wiring step.
+- 2026-11-30 — W1: `Probability/SubExp.lean` + `Design/B1.lean` proved (1,290 lines, 0 sorry, axioms standard): B1.0–B1.1,
+  i.i.d. Chernoff tails, B1(a)–(c), and the B2core Step 2 tails (exp(−n/(6400L⁴)), exp(−n/(768L⁴))). PAPER_DELTA G1, G2
+  (implicit cases of B1.md). L-DES now has every piece; the composition P(E_des(q)ᶜ) ≤ 5p e^{−c₂n/L⁴} (union over net
+  points + E2_of_net) is the remaining wiring step.
