@@ -66,3 +66,7 @@
   standard). G-b proved. No step false. The old axiom G1 (normal affinity) is now a theorem. Clarifications, none of them
   deltas: H_id uses μ̂ = s_y·X_Sθ (θ is on the standardised scale); `ystd` invariance needs only n ≠ 0; `dH_affine` needs
   no v > 0.
+- 2026-11-30 — Scope check: L-SIZE is not on Thm D's chain (`shared/L-SIZE.md` l.8–10, PROOF.md l.51: L-SIZE-S is a
+  companion; X.md §4 re-derives the size-tail instance it uses). That instance (lem_prior_c_tail + R_m bound) will live
+  with Lemma X (post-CP2). The CP2 shared lemmas are L-SCALE ✔, L-HELL ✔, L-DES (assembly with W2), plus guard lemmas
+  G-a ✔, G-b ✔, G-c ✔, G-d (W1).
