@@ -34,7 +34,7 @@ structure NoiseEv (P : Par) (n p : ℕ) (X : Fin n → Fin p → ℝ) (β : Fin 
 
 /-- **`P(𝓔_tᶜ) ≤ 5e^{−t}`** (X.md l.108–112): (N1) by (F1) [`laurentMassart_upper/lower`], (N2) by (F2)
 [`lem_chi_a`, `chiSqMgf_proj`] with a union bound, (N3) by (F3) [`gaussianReal_abs_gt_le_sigma`]
-with a union bound. Outer measure. **Sorry.** -/
+with a union bound. Outer measure. -/
 theorem noise_prob {P : Par} {X : Fin n → Fin p → ℝ} {β : Fin p → ℝ} {t : ℝ}
     (h : Setting P n p X β t) :
     stdGaussPi n {ε | ¬ NoiseEv P n p X β t ε} ≤ ENNReal.ofReal (5 * Real.exp (-t)) := by
@@ -419,7 +419,7 @@ theorem noise_E4 (h : Setting P n p X β t) (hE : NoiseEv P n p X β t ε) :
 end Cons
 
 /-- (E1)–(E4) are deterministic consequences of `𝓔_t` for `n ≥ n₀` on the range (uses Lemma V(a) (X.md §1),
-`lem:spec`(b), the `n₀` conditions (a), (b), (c), `M₀ ≥ max{16, (A+1)s}`). **Sorry.** -/
+`lem:spec`(b), the `n₀` conditions (a), (b), (c), `M₀ ≥ max{16, (A+1)s}`). -/
 theorem noise_consequences {P : Par} {X : Fin n → Fin p → ℝ} {β : Fin p → ℝ} {t : ℝ}
     (h : Setting P n p X β t) {ε : Fin n → ℝ} (hE : NoiseEv P n p X β t ε) :
     NoiseCons P n p X β t ε :=

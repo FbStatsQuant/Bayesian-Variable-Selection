@@ -14,7 +14,7 @@ of (1.1) runs on the good event `G_t ∩ 𝒯_{1,t} ∩ 𝓘_t ∩ 𝓗_t`:
 * `𝒯_{1,t}`: Lemma T at the deterministic level `d₁ = min{p, 2s₀ʳ + ⌈32t/log n⌉}`, `δ = e^{−t}`, `c = 4σ²`;
 * `𝓘_t = {ε̄² ≤ 2σ²t/n}`, `P(𝓘_tᶜ) ≤ 2e^{−t}`;
 * `𝓗_t = {Π(Bad_X | D) ≤ e^{−t/2}}` from Lemma X given the design (Fubini over design then noise);
-* (D.3) via Lemma H (`dH_sq_le`) and (H-id) (`H_id`); the event inclusion of §D.4 Step 2 with `C′ = 33`.
+* (D.3) via Lemma H (`dH_sq_le`) and (H-id) (`H_id`); the event inclusion of §D.4 Step 2 (`C′ = 33` there; the Lean form drops the size clause, see below).
 
 Lean form (lead-fixed statement, CP3; DECISIONS L-9): the instance used by PROOF.md §6 — unit noise and zero
 intercept (after L-SCALE), `κ₀ = ½` (`t ≤ √n`), the size clause dropped (PROOF.md §6 Step 3 drops it), and the

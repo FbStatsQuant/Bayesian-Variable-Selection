@@ -17,11 +17,3 @@ set is its outer measure, so no measurability side condition is needed.
 The theorem `SmcBvs.thm_th_dist` itself (statement unchanged, names and namespace unchanged) lives in
 `ThmD/Proof.lean`, next to its proof: a Lean theorem is stated and proved in one file.
 -/
-
-noncomputable section
-open scoped ENNReal
-open MeasureTheory
-
-namespace SmcBvs
-
-end SmcBvs
