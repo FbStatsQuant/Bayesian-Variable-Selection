@@ -16,15 +16,15 @@
 | `Probability/ChiSquare.lean` (F1) Gamma tails, (F2)=lem:chi(a), Laurent–Massart, Gamma mgf (mgf-characterised, L-8) | **proved** |
 | `LinAlg/` (Spectral umbrella; Ridge, Proj, LambdaMinEig, SpectralCore, SpectralDet): lem:slab min-form, lem:spec (a)–(e), X.md §1 monotonicity, colProj, G-c | **proved** (det ratios by rank-one updates, not interlacing) |
 | `Probability/Gaussian.lean` (F3), (F4), rotation invariance, linear functionals, `ChiSqMgf` for projections, `ChiSqMgfLe` under a projection | **proved** |
-| Other proof modules | skeleton docstrings only |
-| `PAPER_DELTA.md` | started: D1, D2, D3, S1 |
-
-`sorry` count: 1 (the main theorem; proof modules being filled). Axioms of the main theorem: `propext, sorryAx, Classical.choice, Quot.sound`.
-
 | `Hellinger/Reduction.lean` L-HELL: normal affinity closed form, **G-b** affinity ∈ [0,1], (H-pop) general target `hellinger_sq_le` / `dH_sq_le`, (H-id) `H_id` | **proved** |
 | `Scale/Basic.lean` L-SCALE: `ystd` invariance, posterior unchanged, draw-wise `dH_affine`, reduced truth `TruthSeq.affine`, law of reduced data | **proved** |
 | `LinAlg/Net.lean` (volumetric 1/10-net, net-to-sphere) + `Design/B2.lean` (B2(a) Gram floor, (b) DG, (c) ND, (d) window, (e) n_B; `E2_of_net` deterministic B2-core) | **proved** |
 | `Probability/SubExp.lean` + `Design/B1.lean`: B1.0, B1.1, i.i.d. Chernoff tails, B1(a) P(E₁ᶜ) ≤ 4p e^{−n/(576L⁴)}, B1(b), B1(c); B2core Step 2 tails | **proved** |
+| `ThmD/NonVacuity.lean` **G-d**: `nonvacuous_general` — the law N(0, I₂), p = 2, β* = 0, σ* = 1 satisfies all six assumptions for every constant tuple (s, A ≥ 1, L ≥ 1, cψ > 0, b̄ > 0) | **proved** |
+| Other proof modules | skeleton docstrings only |
+| `PAPER_DELTA.md` | running: D1, D2, D3, S1, G1, G2 |
+
+`sorry` count: 1 (the main theorem; proof modules being filled). Axioms of the main theorem: `propext, sorryAx, Classical.choice, Quot.sound`.
 
 **Open obligations for wiring (W2 report):** the null event 𝓝_T of B2-core Step 1 (P = 1) is a hypothesis of `E2_of_net`; `Γ = Corr` PSD is a hypothesis (to prove for `corrMat tr n`).
 

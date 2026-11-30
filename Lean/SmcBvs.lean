@@ -8,6 +8,7 @@ import SmcBvs.Hellinger.Basic
 import SmcBvs.LinAlg.LambdaMin
 import SmcBvs.Assumptions.Basic
 import SmcBvs.ThmD.Statement
+import SmcBvs.ThmD.NonVacuity
 -- CP1 skeleton modules (documentation only until CP2 work starts)
 import SmcBvs.Scale.Basic
 import SmcBvs.Design.Basic

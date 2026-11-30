@@ -70,3 +70,5 @@
   companion; X.md §4 re-derives the size-tail instance it uses). That instance (lem_prior_c_tail + R_m bound) will live
   with Lemma X (post-CP2). The CP2 shared lemmas are L-SCALE ✔, L-HELL ✔, L-DES (assembly with W2), plus guard lemmas
   G-a ✔, G-b ✔, G-c ✔, G-d (W1).
+- 2026-11-30 — G-d proved (W1): `ThmD/NonVacuity.lean`, `nonvacuous_general` (all constant tuples; axioms standard;
+  219 lines, 0 sorry). Guard lemmas G-a…G-d all proved. STATUS table rows re-ordered (stray rows moved into the table).
