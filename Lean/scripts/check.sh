@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+# SMC-BVS Lean check: build + axiom audit + source audit.
+#
+# Usage (from anywhere):  Lean/scripts/check.sh [--allow-sorry]
+#   default        final mode: FAIL on any sorry/admit/native_decide/`axiom` keyword, any build error,
+#                  or any axiom of the main theorem outside {propext, Classical.choice, Quot.sound}.
+#   --allow-sorry  checkpoint mode: same audits, but `sorry` (and sorryAx) are REPORTED with their count
+#                  instead of failing. admit / native_decide / `axiom` still fail.
+# Builds use `nice -n 10` and at most 8 cores (taskset; lake has no -j flag).
+set -uo pipefail
+
+ALLOW_SORRY=0
+[[ "${1:-}" == "--allow-sorry" ]] && ALLOW_SORRY=1
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+MAIN="SmcBvs.thm_th_dist"
+ALLOWED="Classical.choice Quot.sound propext"
+NCPU="$(nproc)"; MAXCPU=$(( NCPU < 8 ? NCPU - 1 : 7 ))
+RUN=(nice -n 10 taskset -c "0-${MAXCPU}")
+FAIL=0
+fail() { echo "FAIL: $*"; FAIL=1; }
+
+echo "== 1. build"
+"${RUN[@]}" lake build > .lake/check_build.log 2>&1
+grep -E "^error|declaration uses .sorry.|Build completed" .lake/check_build.log | sed 's/^/   /'
+if grep -q "^error" .lake/check_build.log || ! grep -q "Build completed successfully" .lake/check_build.log; then
+  fail "lake build did not complete successfully (see Lean/.lake/check_build.log)"
+fi
+
+echo "== 2. source audit (comments stripped)"
+mapfile -t FILES < <(find SmcBvs SmcBvs.lean -name '*.lean' | sort)
+strip() { perl -0777 -pe 's{/-.*?-/}{}gs; s{--[^\n]*}{}g' "$1"; }
+count_kw() { # $1 = perl regex
+  local total=0
+  for f in "${FILES[@]}"; do
+    local c; c=$(strip "$f" | grep -cP "$1" || true)
+    if (( c > 0 )); then echo "   $f: $c"; total=$((total + c)); fi
+  done
+  echo "$total"
+}
+for kw in sorry admit native_decide; do
+  echo "-- $kw"
+  out=$(count_kw "\\b${kw}\\b"); n=$(echo "$out" | tail -1); echo "$out" | sed '$d'
+  echo "   total: $n"
+  if (( n > 0 )); then
+    if [[ "$kw" == "sorry" && $ALLOW_SORRY -eq 1 ]]; then echo "   (reported: checkpoint mode)"; else fail "$kw found"; fi
+  fi
+done
+echo "-- axiom keyword"
+out=$(count_kw '^\s*(@\[[^\]]*\]\s*)?((private|protected|noncomputable|unsafe)\s+)*axiom\s'); n=$(echo "$out" | tail -1)
+echo "$out" | sed '$d'; echo "   total: $n"
+(( n > 0 )) && fail "axiom keyword found"
+
+echo "== 3. axiom audit: #print axioms $MAIN"
+mkdir -p .lake/check
+cat > .lake/check/AxiomAudit.lean <<EOF
+import SmcBvs
+#print axioms $MAIN
+EOF
+AX=$("${RUN[@]}" lake env lean .lake/check/AxiomAudit.lean 2>&1)
+echo "$AX"
+LIST=$(echo "$AX" | tr -d '\n' | sed -n 's/.*depends on axioms: \[\(.*\)\].*/\1/p' | tr -d ' ' | tr ',' '\n' | sort)
+if [[ -z "$LIST" ]]; then
+  echo "$AX" | grep -q "does not depend on any axioms" || fail "could not read #print axioms output"
+fi
+for a in $LIST; do
+  if [[ " $ALLOWED " == *" $a "* ]]; then continue; fi
+  if [[ "$a" == "sorryAx" && $ALLOW_SORRY -eq 1 ]]; then echo "   sorryAx present (reported: checkpoint mode)"; continue; fi
+  fail "non-standard axiom: $a"
+done
+
+echo "== result"
+if (( FAIL )); then echo "CHECK FAILED"; exit 1; fi
+if (( ALLOW_SORRY )); then echo "CHECK PASSED (checkpoint mode: sorries reported above)"; else echo "CHECK PASSED (final mode)"; fi

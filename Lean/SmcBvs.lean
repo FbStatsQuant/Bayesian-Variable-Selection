@@ -7,3 +7,17 @@ import SmcBvs.Hellinger.Basic
 import SmcBvs.LinAlg.LambdaMin
 import SmcBvs.Assumptions.Basic
 import SmcBvs.ThmD.Statement
+-- CP1 skeleton modules (documentation only until CP2 work starts)
+import SmcBvs.Scale.Basic
+import SmcBvs.Design.Basic
+import SmcBvs.Hellinger.Reduction
+import SmcBvs.Dist.Transfer
+import SmcBvs.Dist.LemmaX
+import SmcBvs.Dist.Dist1
+import SmcBvs.Size.Tail
+import SmcBvs.Posterior.Conjugacy
+import SmcBvs.Probability.Gaussian
+import SmcBvs.Probability.ChiSquare
+import SmcBvs.Probability.SubExp
+import SmcBvs.LinAlg.Spectral
+import SmcBvs.ThmD.Proof
