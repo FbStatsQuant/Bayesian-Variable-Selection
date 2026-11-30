@@ -1038,3 +1038,10 @@ outward-facing; every decision tagged "(overnight)"; morning brief for the owner
   - Ladder cap 3,000 billed core-h; per-fit kill at about 700; re-quote after SNR 3. NOTS only.
   - Full council waived: Fable reviews once, HQ approves. Owner wants as soon as possible.
   - Mandatory report: end-to-end wall time (go -> selected predictors; Slurm start -> output) with its breakdown, and how many of the 10 true predictors were found, plus FP, pi_hat(S0), min ESS, core-h.
+- 2026-11-30. **HQ approved 1M PROPOSAL_1M_S1 v3** (Fable adviser 8/10, findings adopted).
+  - Data from S1's own generate.R at n=500, p=1e6, wrapped as raw.bin/truth.json.
+  - R0: identity check on S1_07 (|dF| <= 1e-8).
+  - R1: rehearsal at 5000, 1e5 and a permuted 1e5.
+  - Then 1M at SNR 3 -> 2 -> 1.5 -> 1, serial, one seed.
+  - About 380 billed core-h per fit; ladder about 1.4-2.2k, cap 3,000; %8 throttle default.
+  - HQ addition: if the permuted 1e5 rehearsal is materially worse, add one permuted 1M fit at SNR 3; the report says whether S0 fell in one enumerated block.
