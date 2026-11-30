@@ -31,3 +31,6 @@
 - 2026-11-30 — W1: `Probability/ChiSquare.lean` proved (ChiSqMgf / ChiSqMgfLe, lem_chi_a, Laurent–Massart both tails with
   1 ≤ N, Gamma mgf from `gammaPDFReal`, Gamma tails, generic sub-gamma tails). 0 sorry, axioms standard. Next W1:
   `Probability/Gaussian.lean`.
+- 2026-11-30 — W1: `Probability/Gaussian.lean` proved: `stdGaussPi`, rotation invariance, `aᵀz ~ N(0,‖a‖²)`, scaling, (F3)
+  (non-strict, all σ), (F4) `lintegral_exp_quad` (Hermitian A, (1−A) PosDef), `chiSqMgf_proj` (P idempotent, trace r),
+  `chiSqMgfLe_of_le_proj`, `lintegral_exp_le_proj` (X.md §3 Step 2 bound). 0 sorry, axioms standard.
