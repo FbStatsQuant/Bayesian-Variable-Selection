@@ -95,3 +95,6 @@
 - 2026-11-30 — Neon CP3b companion read: MATCH 9.9/10, 0 blocking; thm_th_dist follows with n₀ = max(N M, onsets).
 - 2026-11-30 — Lemma T proved (W1; lead-verified: build, 0 sorry in 6 files, `#print axioms lemmaT` standard,
   lead-fixed statement unchanged). T1–T5, T-G, Prop. R, Steps 2–4; bound δ/2; outer-measure fallback not used.
+- 2026-11-30 — Lemma X X0 skeleton (W2; lead-verified: full build, `lemmaX` statement and defs unchanged, defs moved
+  verbatim to `LemmaX/Defs.lean`, 21 sub-lemma sorries, `lemmaX` itself sorry-free). W2 notes: WLOG c_D ≤ 1 not
+  needed (dropped); S₀ ∈ Ω made explicit (`Setting.suppF_mem_Omega`); `cIG_pos` to be proved in P1 filling.
