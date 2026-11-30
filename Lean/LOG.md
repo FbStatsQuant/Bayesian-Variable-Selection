@@ -114,3 +114,6 @@
 - 2026-11-30 — Neon CP3d module reviews (`plan/NEON_CP3d_MODULE_REVIEW.md`): Lemma T 9.9, DIST-1 9.8, Thm 1 + companion
   9.9 (statements identical to e91b0c75 / 75dd7e8a), Lemma X X1 9.6; 0 blocking. Lead fixed M1 (stale "Sorry" tags in
   LemmaX/Noise), N4 (Dist1 docstring C′), N7 (empty namespace in Statement). N6 (PAPER_DELTA S1 wording) at CP3 close.
+- 2026-11-30 — Lemma X tranche X2 (W2; lead-verified: build, statements unchanged, axioms standard): post_model_eq,
+  lemNum, lemDenRho, thmTa, F1_prob, sizeTail_det, far_det, + helpers (P1Aux, GaussDens, ContrastMarg, NumAux,
+  DenAux, SizeAux, FarAux). Uses lem:prior(c) tail form Σ_{k>m} q_k ≤ 2^{-m} (X.md exact).
