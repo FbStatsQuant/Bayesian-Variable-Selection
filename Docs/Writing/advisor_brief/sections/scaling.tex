@@ -30,12 +30,14 @@ models of at most $n/2=250$ predictors, and these still number about $3\times10^
 population of candidate models, called \emph{particles}, from an easy starting distribution to the posterior, in
 steps. At each step every particle makes one \emph{sweep}: it visits every predictor in turn and decides whether to
 add or drop it, so one sweep of one particle compares $10^6$ pairs of models, and a fit uses tens of thousands of
-particles and a few dozen sweeps of each. Earlier test fits at $p=10^6$ (five true predictors, $n=200$ or $1{,}000$)
-each used $346$ to $482$ processor-hours, $14$ to $20$ days of one processor's time; a \emph{processor} is the
+particles and a few dozen sweeps of each. \TBD{} A \emph{processor} is the
 cluster's unit of computing and of billing, and one machine has $192$. One machine has room for two groups of
-particles at a time, each needing about $40$~GB of memory, so the work is spread over several machines.
+particles at a time, each needing \TBD{} of memory, so the work is spread over several machines.
+% HQ HOLD 2026-11-30 (owner's rule): no numbers from the earlier 10^6 fits (cost, days, memory, T range) until the
+% owner has seen them and rules; the TBDs above and in the islands item replace them.
 
 % SOURCES.  Same score: constants and prior copied from core v3 (src/common/data.cpp:9-26 = core v3_score.h:39-72).
+% HQ 2026-11-30: cite only after Engineering confirms the exact numbers and what they compare (fact answers).
 % Identity check R0, done 2026-11-30: the data simulation's setting n 500, p 5,000, SNR 2, replicate 1; 8 models (S0, S0 minus one, S0
 % plus one, the fit's HPM and MPM, three random sets), max |difference| = 0.0
 % (Engineering's local record of the check, rescore/R0/identity.json; TIMING.md:15); the MPM row of that file
@@ -97,7 +99,7 @@ tests the variant, not the algorithm of Section~\ref{sec:sim} on a larger machin
   \item \emph{Independent groups of particles (``islands'').} The $16$ groups are called islands. Each island runs the whole
   sampler on its own: it draws its $2{,}500$ particles from the starting distribution
   and moves them to the posterior through a sequence of intermediate distributions (\TBD{} in these
-  fits; $20$ to $28$ in the earlier ones), with one sweep at each and $13$ more at the posterior. An island has its
+  fits), with one sweep at each and $13$ more at the posterior. An island has its
   own random numbers and exchanges nothing with the others while it runs, so islands can run on different machines
   at the same time. A pilot run with $512$ particles first fixes the intermediate distributions, which all islands
   share. Each island uses $96$ processors, half a machine; the plan allows up to eight islands at once, and at most
