@@ -491,4 +491,62 @@ theorem lintegral_exp_le_proj {P B : Matrix (Fin N) (Fin N) ℝ} (hs : P.IsHermi
 
 end ChiSqInstances
 
+
+/-- `N(0,s²)` tail for `0 ≤ s` (strict form).  At `s = 0` the law is `δ₀`, the event `{0 < |x|}` is null; the
+non-strict form `{s√(2x₀) ≤ |x|}` is *false* at `s = 0` for `x₀ > log 2`, so only `<` is stated. -/
+theorem gaussianReal_abs_gt_le_sigma_of_nonneg {s : ℝ} (hs : 0 ≤ s) {x0 : ℝ} (hx0 : 0 ≤ x0) :
+    gaussianReal 0 (NNReal.mk (s ^ 2) (sq_nonneg s)) {x | s * Real.sqrt (2 * x0) < |x|}
+      ≤ ENNReal.ofReal (2 * Real.exp (-x0)) := by
+  rcases hs.eq_or_lt with h | h
+  · subst h
+    have hv : NNReal.mk ((0:ℝ) ^ 2) (sq_nonneg 0) = 0 := by ext; simp
+    rw [hv, gaussianReal_zero_var]
+    have : {x : ℝ | 0 * Real.sqrt (2 * x0) < |x|} = {0}ᶜ := by
+      ext x; simp
+    rw [this, Measure.dirac_apply' _ (measurableSet_singleton 0).compl]
+    simp
+  · exact gaussianReal_abs_gt_le_sigma h hx0
+
+section RectIsometry
+
+variable {N m : ℕ}
+
+/-- Rectangular isometry: if `V` has orthonormal rows (`V Vᵀ = 1`, `m ≤ N`) then `V z ~ N(0,I_m)` for `z ~ N(0,I_N)`. -/
+theorem stdGaussPi_map_mulVec_of_mul_transpose {V : Matrix (Fin m) (Fin N) ℝ} (hV : V * Vᵀ = 1) :
+    (stdGaussPi N).map (fun z => V *ᵥ z) = stdGaussPi m := by
+  have hmeas : Measurable (fun z : Fin N → ℝ => V *ᵥ z) := by fun_prop
+  apply (MeasurableEquiv.toLp 2 (Fin m → ℝ)).map_measurableEquiv_injective
+  rw [MeasurableEquiv.coe_toLp, Measure.map_map (by fun_prop) hmeas]
+  have e1 : ((WithLp.toLp 2 : (Fin m → ℝ) → EuclideanSpace ℝ (Fin m)) ∘ fun z => V *ᵥ z) =
+      (fun x : EuclideanSpace ℝ (Fin N) => (WithLp.toLp 2 (V *ᵥ WithLp.ofLp x) : EuclideanSpace ℝ (Fin m)))
+        ∘ (WithLp.toLp 2 : (Fin N → ℝ) → EuclideanSpace ℝ (Fin N)) := by
+    funext z; rfl
+  rw [e1, ← Measure.map_map (by fun_prop) (by fun_prop)]
+  have h1 : (stdGaussPi N).map (WithLp.toLp 2) = stdGaussian (EuclideanSpace ℝ (Fin N)) :=
+    map_pi_eq_stdGaussian
+  rw [h1, stdGaussPi, map_pi_eq_stdGaussian]
+  apply Measure.ext_of_charFun
+  ext t
+  rw [charFun_stdGaussian, charFun_apply, integral_map (by fun_prop) (by fun_prop)]
+  have hinner : ∀ x : EuclideanSpace ℝ (Fin N),
+      inner ℝ (WithLp.toLp 2 (V *ᵥ WithLp.ofLp x) : EuclideanSpace ℝ (Fin m)) t
+        = inner ℝ x (WithLp.toLp 2 (Vᵀ *ᵥ WithLp.ofLp t) : EuclideanSpace ℝ (Fin N)) := by
+    intro x
+    simp only [PiLp.inner_apply, RCLike.inner_apply, conj_trivial]
+    change t.ofLp ⬝ᵥ (V *ᵥ x.ofLp) = (Vᵀ *ᵥ t.ofLp) ⬝ᵥ x.ofLp
+    rw [dotProduct_mulVec, mulVec_transpose]
+  simp_rw [hinner]
+  rw [← charFun_apply, charFun_stdGaussian]
+  congr 2
+  have hn : ((Vᵀ *ᵥ t.ofLp) ⬝ᵥ (Vᵀ *ᵥ t.ofLp)) = t.ofLp ⬝ᵥ t.ofLp := by
+    have h2 : t.ofLp ⬝ᵥ (V *ᵥ (Vᵀ *ᵥ t.ofLp)) = (Vᵀ *ᵥ t.ofLp) ⬝ᵥ (Vᵀ *ᵥ t.ofLp) := by
+      rw [dotProduct_mulVec, mulVec_transpose]
+    rw [← h2, mulVec_mulVec, hV, one_mulVec]
+  have hs : ∀ {k : ℕ} (y : EuclideanSpace ℝ (Fin k)), ‖y‖ ^ 2 = y.ofLp ⬝ᵥ y.ofLp := by
+    intro k y; rw [EuclideanSpace.real_norm_sq_eq]; simp [dotProduct, sq]
+  rw [← Complex.ofReal_pow, ← Complex.ofReal_pow, hs, hs]
+  rw [hn]
+
+end RectIsometry
+
 end SmcBvs

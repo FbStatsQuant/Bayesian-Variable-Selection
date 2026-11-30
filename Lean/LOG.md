@@ -53,3 +53,6 @@
   i.i.d. Chernoff tails, B1(a)–(c), and the B2core Step 2 tails (exp(−n/(6400L⁴)), exp(−n/(768L⁴))). PAPER_DELTA G1, G2
   (implicit cases of B1.md). L-DES now has every piece; the composition P(E_des(q)ᶜ) ≤ 5p e^{−c₂n/L⁴} (union over net
   points + E2_of_net) is the remaining wiring step.
+- 2026-11-30 — W1 Neon follow-ups: M2 `gaussianReal_abs_gt_le_sigma_of_nonneg` (strict form only; the non-strict form
+  fails at s = 0: δ₀{|x| ≥ 0} = 1 > 2e⁻¹); N3 `stdGaussPi_map_mulVec_of_mul_transpose` (rectangular isometry, via
+  characteristic functions); N2 `wPrior_ge`. Additions only.

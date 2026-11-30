@@ -26,4 +26,4 @@
 
 **Open obligations for wiring (W2 report):** the null event 𝓝_T of B2-core Step 1 (P = 1) is a hypothesis of `E2_of_net`; `Γ = Corr` PSD is a hypothesis (to prove for `corrMat tr n`).
 
-**Open follow-ups (from Neon CP2a):** M1 `colProj` trace/rank bridge (W2, after Design/B2); M2 `s = 0` Gaussian tail (W1, after B1); N2 `wPrior_ge`; N3 rectangular isometry `Uᵀ` for the contrast map (with Lemma X wiring).
+**Open follow-ups (from Neon CP2a):** M1 `colProj` trace/rank bridge (W2, after Design/B2); M2, N2, N3 done (W1, 11-30).

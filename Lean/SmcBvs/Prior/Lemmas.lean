@@ -208,6 +208,19 @@ theorem lem_prior_c {p : ℕ} (n : ℕ) (hp : 1 ≤ p) (m : ℕ) :
   have h4 : 0 ≤ (2 : ℝ)⁻¹ ^ m := by positivity
   nlinarith
 
+/-- Lower bound on the size weight: `w(s₀) ≥ ½ (2p)^{-s₀}` for `s₀ ≤ 2p-1`. -/
+theorem wPrior_ge {p s0 : ℕ} (hp : 1 ≤ p) (hs : s0 ≤ 2 * p - 1) :
+    1 / (2 * (2 * (p : ℝ)) ^ s0) ≤ wPrior p s0 := by
+  have hc : (Nat.choose (2 * p - 1) s0 : ℝ) ≤ (2 * (p : ℝ)) ^ s0 := by
+    have h1 : Nat.choose (2 * p - 1) s0 ≤ (2 * p - 1) ^ s0 := Nat.choose_le_pow _ _
+    have h2 : (2 * p - 1) ^ s0 ≤ (2 * p) ^ s0 := Nat.pow_le_pow_left (by omega) _
+    have := h1.trans h2
+    exact_mod_cast this
+  have hcpos : (0 : ℝ) < (Nat.choose (2 * p - 1) s0 : ℝ) := by exact_mod_cast Nat.choose_pos hs
+  unfold wPrior
+  apply one_div_le_one_div_of_le (by positivity)
+  linarith
+
 /-- `lem:prior`(d): if `s₀ ≤ K` then `ϖ(s₀) ≥ ½ (2p)^{-s₀}`. -/
 theorem lem_prior_d {n p s0 : ℕ} (hp : 1 ≤ p) (hs : s0 ≤ capK n p) :
     1 / (2 * (2 * (p : ℝ)) ^ s0) ≤ varpi n p s0 := by
