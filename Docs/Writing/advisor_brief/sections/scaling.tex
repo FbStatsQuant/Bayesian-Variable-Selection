@@ -18,11 +18,9 @@ The fits of Section~\ref{sec:sim} stop at $p=5000$. This section reports a first
 % SOURCES.  8np bytes: gen.cpp:184 and prep.cpp:193-200 (X stored as 8-byte numbers, n x p) = 4.0e9 bytes.
 % 2^(10^6) has 301,030 digits.  Model space capped at K = min(p, n/2) = 250 (src/common/data.cpp:12; paper l. 185):
 % sum_{k <= 250} C(10^6, k) = 10^1007.48; C(10^6, 10) = 2.76e53 (direct computation).  One round of one particle
-% visits all p labels: src/island/README.md:32 (m = p + B + 2 positions).  Earlier 10^6 fits, same frozen engine:
-% n 200 345.6-482.4 billed CPU-h (six fits), n 1,000 389.3 (one fit) (Engineering LEAD_READY.md:11-13); /24 = 14.4 to
-% 20.1 days.  This is billed time, not the time a one-processor run would take (billing is per hardware thread, and
-% 26-53% of the billed island time was input checking, LEAD_READY.md:15): hence "of one processor's time".  Island
-% memory 37.5 / 45.0 GiB at n 200 / 1,000 ([A]:31).  Two islands per node: 96 of 192 CPUs and 80 of 257 GB each
+% visits all p labels: src/island/README.md:32 (m = p + B + 2 positions).  OWNER RULING 2026-11-30: the earlier
+% 10^6 fits are never mentioned to the advisor; the time, core-hours and memory figures come from the new run alone
+% (Engineering fact answers).  Two islands per node: 96 of 192 CPUs and 80 of 257 GB each
 % ([P]:67; NOTS_FACTS.md:3; p1m_driver.py:120-121).
 \paragraph{The problem.} With $n=500$ and $p=10^6$ the predictor matrix holds $5\times10^8$ numbers, $4.0$~GB at
 eight bytes each. The predictors have $2^{1{,}000{,}000}$ subsets, a number with $301{,}030$ digits; the prior allows
@@ -30,11 +28,12 @@ models of at most $n/2=250$ predictors, and these still number about $3\times10^
 population of candidate models, called \emph{particles}, from an easy starting distribution to the posterior, in
 steps. At each step every particle makes one \emph{sweep}: it visits every predictor in turn and decides whether to
 add or drop it, so one sweep of one particle compares $10^6$ pairs of models, and a fit uses tens of thousands of
-particles and a few dozen sweeps of each. \TBD{} A \emph{processor} is the
+particles and a few dozen sweeps of each. One fit of the test below took \TBD{} from start to the selected
+model (\TBD{} waiting in the queue, \TBD{} computing) and \TBD{} processor-hours. A \emph{processor} is the
 cluster's unit of computing and of billing, and one machine has $192$. One machine has room for two groups of
 particles at a time, each needing \TBD{} of memory, so the work is spread over several machines.
-% HQ HOLD 2026-11-30 (owner's rule): no numbers from the earlier 10^6 fits (cost, days, memory, T range) until the
-% owner has seen them and rules; the TBDs above and in the islands item replace them.
+% OWNER RULING 2026-11-30: only the new run is used; its end-to-end time (queue + compute) and processor-hours are
+% the stated length of a 10^6 fit (fill from the SNR 3 fit, or say which level).  Memory: from the new run.
 
 % SOURCES.  Same score: constants and prior copied from core v3 (src/common/data.cpp:9-26 = core v3_score.h:39-72).
 % HQ 2026-11-30: cite only after Engineering confirms the exact numbers and what they compare (fact answers).
@@ -92,8 +91,7 @@ tests the variant, not the algorithm of Section~\ref{sec:sim} on a larger machin
 % (src/island/README.md:23-24; rng.h:41, 63-64); one island = N draws from the start law, T bridge stages
 % (reweight, resample, one round), then L burn-in and Hm = 4 measured rounds at the posterior (island.h:3-6);
 % L = max(4, ceil(log2(n + 1))) = 9 at n = 500 (calib_run.h:22, 31).  Calibration with 512 particles fixes the grid
-% shared by all islands (calib_run.h:37-40).  T was 20-28 in the earlier 10^6 fits and may be longer here
-% ([A]:35): TO FILL per fit.  96 processors per island, throttle of 8 ([P]:57, 67; p1m_driver.py:250-255); but
+% shared by all islands (calib_run.h:37-40).  T: TO FILL per fit from the new run.  96 processors per island, throttle of 8 ([P]:57, 67; p1m_driver.py:250-255); but
 % jobs that start in the "long" partition are limited to 384 processors per user, i.e. four islands ([P]:107-108;
 % NOTS_FACTS.md:9): the number that ran at once is TO FILL from the job records.
   \item \emph{Independent groups of particles (``islands'').} The $16$ groups are called islands. Each island runs the whole
