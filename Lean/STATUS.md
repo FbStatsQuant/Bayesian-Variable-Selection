@@ -21,6 +21,8 @@
 
 `sorry` count: 1 (the main theorem; proof modules being filled). Axioms of the main theorem: `propext, sorryAx, Classical.choice, Quot.sound`.
 
+| `Hellinger/Reduction.lean` L-HELL: normal affinity closed form, **G-b** affinity ∈ [0,1], (H-pop) general target `hellinger_sq_le` / `dH_sq_le`, (H-id) `H_id` | **proved** |
+| `Scale/Basic.lean` L-SCALE: `ystd` invariance, posterior unchanged, draw-wise `dH_affine`, reduced truth `TruthSeq.affine`, law of reduced data | **proved** |
 | `LinAlg/Net.lean` (volumetric 1/10-net, net-to-sphere) + `Design/B2.lean` (B2(a) Gram floor, (b) DG, (c) ND, (d) window, (e) n_B; `E2_of_net` deterministic B2-core) | **proved** |
 | `Probability/SubExp.lean` + `Design/B1.lean`: B1.0, B1.1, i.i.d. Chernoff tails, B1(a) P(E₁ᶜ) ≤ 4p e^{−n/(576L⁴)}, B1(b), B1(c); B2core Step 2 tails | **proved** |
 

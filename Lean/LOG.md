@@ -62,3 +62,7 @@
   nv(G+I)⁻¹) exactly, so there is no constant mismatch. prop:closed eq. (m) (`mS` checked against [P1] l.159). Guard lemma
   G-a holds for n ≥ 1, with no non-exceptionality needed (∅ ∈ Ω, m(∅) > 0). The conditional law of v given S
   (IG(ν, b₀+Q_S/2)) holds for every measurable B.
+- 2026-11-30 — W1: L-HELL (`Hellinger/Reduction.lean`) and L-SCALE (`Scale/Basic.lean`) proved (745 lines, 0 sorry, axioms
+  standard). G-b proved. No step false. The old axiom G1 (normal affinity) is now a theorem. Clarifications, none of them
+  deltas: H_id uses μ̂ = s_y·X_Sθ (θ is on the standardised scale); `ystd` invariance needs only n ≠ 0; `dH_affine` needs
+  no v > 0.
