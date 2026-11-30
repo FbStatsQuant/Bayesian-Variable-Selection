@@ -47,6 +47,8 @@ has $192$.
 % answers Q13): the data simulation's setting n 500, p 5,000, SNR 2, replicate 1; 8 rows = 6 distinct models (the
 % true model, which is also the engine's HPM and MPM; the true model minus one predictor; plus one null; three random
 % sets of ten); max |difference| = 0.0, tolerance 1e-8 (the engine's score-identity record of that fit; TIMING.md:15).
+% Record (main clone): _local/engineering/records/p1m_s1/R1a_p5000_S1_07_r01/rescore/R0/identity.json: 8 rows, rows
+% 1-3 the same model {1,...,10} (HPM, MPM, S0), so 6 distinct models; all abs_diff 0.0, pass true.  The text says six.
 % It compares the engine's score of each model with the score of the version of Section 1 for the same model (scoring
 % only, not two fits).  On that data set the version of Section 1 selected {1,...,10} as well (its per-fit record),
 % and so did the engine (MPM = HPM = S0).  Paper's rule: N_0 = max(2500, n, p) particles per island, four islands
