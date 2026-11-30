@@ -23,7 +23,7 @@ remainder is the outer measure of the data whose design is outside a design set 
 the design failure is counted once). Exceptional data (`p_ret < 2` or constant `y`) count as failures: the
 first is excluded on `G`, the second is null (Lemma D-3.1(b)).
 
-Status: **proved**, modulo `lemmaX` (the only declaration carrying `sorryAx` in the dependency cone).
+Status: **proved** (0 sorry; `#print axioms dist1_good` standard).
 Helper modules `Dist/Dist1/{Prod,Meas,Noise,Numeric,Pointwise}.lean`:
 `Prod` (`tr.iidLaw n` = image of `Pₓ^{⊗n} ⊗ N(0, I_n)` under the measurable equivalence `(X, ε) ↦ noiseData X β ε`,
 valid on all sets), `Meas` (`D ↦ Π(badX | D)` is Borel, for Tonelli), `Noise` (`P(ε̄² > 2t/n) ≤ 2e^{-t}`, constant

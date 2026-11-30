@@ -27,8 +27,9 @@ moment `λ = (4A+1)/(4A+2)` of the Bayes factors under (ND), Markov; §4 X4(a) s
 thm:Ta, proof of lem:den; contrast basis `U`, density `f₀`); §5 X3 small far models; §6 X2 good models (conditional
 inverse-gamma law of `v`, conditional Gaussian law of `θ`); §7 assembly.
 
-Structure (CP3 X0 skeleton).  The definitions `noiseData`, `suppF`, `badX` live in `Dist/LemmaX/Defs.lean`
-(moved verbatim, to avoid an import cycle).  The sub-lemmas (all `sorry` except where stated) are in
+Structure (CP3; all proved, 0 sorry).  The definitions `noiseData`, `suppF`, `badX` live in `Dist/LemmaX/Defs.lean`
+(moved verbatim, to avoid an import cycle).  The sub-lemmas (all proved, with helpers `NoiseAux*`, `Asymp`, `P1Aux`, `GaussDens`, `ContrastMarg`, `NumAux`,
+`DenAux`, `SizeAux`, `FarAux`) are in
 `Dist/LemmaX/`: `Constants` (`Par`, §0 constants, `n₀` (a)–(g), `Setting`), `Contrast`, `Noise` (§2), `CondLaw`,
 `P1` ([P1] results), `Moment` (§3), `SizeTail` (§4), `Far` (§5), `Good` (§6).  Below, `lemmaX` is proved from them
 (§7 assembly: class partition of `Ω`, per-model slices `modelMass`, union bound for the outer measure).

@@ -8,10 +8,11 @@ Planned: `postNum_univ_pos`, `postNum_univ_lt_top` (the posterior is well define
 the marginal likelihood `m(S)` and the conditional laws `v | S, y ∼ IG(a₀ + n/2, b₀ + SSq_S/2)`,
 `θ_S | S, v, y ∼ N(n H_S⁻¹ z_S, n v H_S⁻¹)`; the contrast identity T01(i).
 
-Status: PARTIAL. Proved: `lem_IGint` ([P1] `lem:IGint`, Bochner form), `lem_IGint_lintegral` (the same in `lintegral`
-form), `igDens_integral` (`IG(a, b)` density integrates to `1`). Still planned: everything in the list above.
-See `Lean/CP1.md` §3 for the dependency graph. The slab integral, `m(S)`, the `v`-conditional law and the guard
-lemma `G-a` are in `Posterior/ClosedForm.lean` (Gaussian integral in `Posterior/GaussInt.lean`).
+Status: complete for Theorem 1. Proved here: `lem_IGint` ([P1] `lem:IGint`, Bochner form), `lem_IGint_lintegral` (the same in `lintegral`
+form), `igDens_integral` (`IG(a, b)` density integrates to `1`). The rest of the list above is proved elsewhere:
+`postNum_univ_pos_lt_top`, the slab integral, `m(S)`, the `v`-conditional law and the guard
+lemma `G-a` are in `Posterior/ClosedForm.lean` (Gaussian integral in `Posterior/GaussInt.lean`); the conditional laws as used
+by Lemma X and the contrast identity are in `Dist/LemmaX/{CondLaw,Contrast}.lean`.
 -/
 
 noncomputable section

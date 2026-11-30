@@ -117,3 +117,8 @@
 - 2026-11-30 — Lemma X tranche X2 (W2; lead-verified: build, statements unchanged, axioms standard): post_model_eq,
   lemNum, lemDenRho, thmTa, F1_prob, sizeTail_det, far_det, + helpers (P1Aux, GaussDens, ContrastMarg, NumAux,
   DenAux, SizeAux, FarAux). Uses lem:prior(c) tail form Σ_{k>m} q_k ≤ 2^{-m} (X.md exact).
+- 2026-11-30 — Lemma X tranche X3 (W1; lead-verified): igMeasure_tail, cond_theta (Neon CP2b M1 conditional θ law),
+  good_center, good_scale, good_cond, mid_det, mid_prob. Markov on a continuous majorant (noise event need not be
+  measurable); power-mean in place of concavity; ND passed to min c_D 1. **0 sorry. check.sh final mode PASSES**;
+  `#print axioms` thm_th_dist, thm_th_dist_window = propext, Classical.choice, Quot.sound. Stale CP1/CP2 "planned"
+  docstrings updated (LambdaMin, Conjugacy, ChiSquare, Gaussian, Size/Tail, LemmaX, Dist1).
