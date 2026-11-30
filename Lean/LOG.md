@@ -57,3 +57,8 @@
   fails at s = 0: δ₀{|x| ≥ 0} = 1 > 2e⁻¹); N3 `stdGaussPi_map_mulVec_of_mul_transpose` (rectangular isometry, via
   characteristic functions); N2 `wPrior_ge`. Additions only.
 - 2026-11-30 — W2 Neon follow-up M1: `colProj_isHermitian`, `colProj_idem`, `colProj_trace_eq_rank`, `colProj_colSub_trace`; the lead checked that they discharge `chiSqMgf_proj`. All Neon CP2a follow-ups are closed.
+- 2026-11-30 — W2: posterior closed forms proved (`Posterior/GaussInt.lean`, `ClosedForm.lean`; 625 lines, 0 sorry, axioms
+  standard). k-dim Lebesgue Gaussian integral (a Mathlib gap), lem:slab integral (k = 0 included), `slabDens` = N_k(0,
+  nv(G+I)⁻¹) exactly, so there is no constant mismatch. prop:closed eq. (m) (`mS` checked against [P1] l.159). Guard lemma
+  G-a holds for n ≥ 1, with no non-exceptionality needed (∅ ∈ Ω, m(∅) > 0). The conditional law of v given S
+  (IG(ν, b₀+Q_S/2)) holds for every measurable B.

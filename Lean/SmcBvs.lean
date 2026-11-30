@@ -19,6 +19,8 @@ import SmcBvs.Dist.LemmaX
 import SmcBvs.Dist.Dist1
 import SmcBvs.Size.Tail
 import SmcBvs.Posterior.Conjugacy
+import SmcBvs.Posterior.GaussInt
+import SmcBvs.Posterior.ClosedForm
 import SmcBvs.Probability.Gaussian
 import SmcBvs.Probability.ChiSquare
 import SmcBvs.Probability.SubExp

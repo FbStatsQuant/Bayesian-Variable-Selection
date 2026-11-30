@@ -10,7 +10,8 @@ the marginal likelihood `m(S)` and the conditional laws `v | S, y ∼ IG(a₀ + 
 
 Status: PARTIAL. Proved: `lem_IGint` ([P1] `lem:IGint`, Bochner form), `lem_IGint_lintegral` (the same in `lintegral`
 form), `igDens_integral` (`IG(a, b)` density integrates to `1`). Still planned: everything in the list above.
-See `Lean/CP1.md` §3 for the dependency graph.
+See `Lean/CP1.md` §3 for the dependency graph. The slab integral, `m(S)`, the `v`-conditional law and the guard
+lemma `G-a` are in `Posterior/ClosedForm.lean` (Gaussian integral in `Posterior/GaussInt.lean`).
 -/
 
 noncomputable section

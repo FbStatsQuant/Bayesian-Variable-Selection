@@ -12,7 +12,7 @@
 | Fidelity table + Neon read + proof plan | `CP1.md` (Neon: MATCH-WITH-LISTED-DEVIATIONS, 9.5/10, 0 blocking) |
 | [P1] T01 read (top risk, Lemma X) | done 11-30: no false step; +3–5 agent-days (contrast basis U / density f₀, T01(ii) envelope) |
 | `Prior/Lemmas.lean` lem:prior (a)–(e) | **proved** (0 sorry; axioms standard) |
-| `Posterior/Conjugacy.lean` lem:IGint (+ lintegral form, IG density integrates to 1) | **proved**; closed forms still planned |
+| `Posterior/` Conjugacy + GaussInt + ClosedForm: lem:IGint; k-dim Gaussian integral; lem:slab integral; prop:closed eq. (m) `marginal_lik_lintegral`; **G-a** `postNum_univ_pos_lt_top` (n ≥ 1), `postProb_mem_Icc`; conditional law of v `cond_law_integral` | **proved** |
 | `Probability/ChiSquare.lean` (F1) Gamma tails, (F2)=lem:chi(a), Laurent–Massart, Gamma mgf (mgf-characterised, L-8) | **proved** |
 | `LinAlg/` (Spectral umbrella; Ridge, Proj, LambdaMinEig, SpectralCore, SpectralDet): lem:slab min-form, lem:spec (a)–(e), X.md §1 monotonicity, colProj, G-c | **proved** (det ratios by rank-one updates, not interlacing) |
 | `Probability/Gaussian.lean` (F3), (F4), rotation invariance, linear functionals, `ChiSqMgf` for projections, `ChiSqMgfLe` under a projection | **proved** |
