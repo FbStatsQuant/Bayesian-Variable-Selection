@@ -10,7 +10,11 @@
 | Theorem 1 statement `SmcBvs.thm_th_dist` | done, proof `sorry` |
 | `scripts/check.sh` | done; `--allow-sorry` passes with 1 sorry; final mode fails (expected) |
 | Fidelity table + Neon read + proof plan | `CP1.md` (Neon: MATCH-WITH-LISTED-DEVIATIONS, 9.5/10, 0 blocking) |
-| Proof modules | skeleton docstrings only; CP2 work starting |
+| [P1] T01 read (top risk, Lemma X) | done 11-30: no false step; +3–5 agent-days (contrast basis U / density f₀, T01(ii) envelope) |
+| `Prior/Lemmas.lean` lem:prior (a)–(e) | statements fixed by lead; proofs in progress (worker W1) |
+| `Posterior/Conjugacy.lean` lem:IGint | in progress (W1) |
+| `LinAlg/Spectral.lean` lem:spec (a)–(e), G-c | in progress (W2) |
+| Other proof modules | skeleton docstrings only |
 | `PAPER_DELTA.md` | started: D1, D2, D3, S1 |
 
-`sorry` count: 1 (the main theorem). Axioms of the main theorem: `propext, sorryAx, Classical.choice, Quot.sound`.
+`sorry` count: 1 in the main theorem + 9 lead-fixed `lem:prior` statements (being proved). Axioms of the main theorem: `propext, sorryAx, Classical.choice, Quot.sound`.

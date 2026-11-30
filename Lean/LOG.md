@@ -16,3 +16,13 @@
   n₀(M) companion theorem is a CP3 deliverable. main had moved (5c12ce9f, HQ_DECISIONS); lean/thm1 rebased onto it
   (manager: "rebase OK"), check re-run (PASS, 1 sorry), cite step PASS (40/40) at HEAD c156e5fa, pushed
   `c156e5fa:main` fast-forward. **CP1 merged to main at c156e5fa.** `PAPER_DELTA.md` started (D1, D2, D3, S1).
+- 2026-11-30 — [P1] T01 read by the lead (PROOF_v3.tex §1–§2, T01(i), T01(ii), T01(iii), thm:Ta, lem:num, lem:den) against
+  X.md §0–§7. No step found false. Every [P1] item X.md uses is finite-dimensional or elementary. Two items were not in the
+  CP1 plan: (1) the orthonormal contrast basis `U` (`UᵀU = I`, `UUᵀ = C`) and the density `f₀` of `y_c = Uᵀyʳ` on ℝ^{n−1},
+  needed by lem:num / lem:den; (2) the T01(ii) envelope (short). Together about +3–5 agent-days on modules 2 and 12. This
+  is not "much larger than planned", so there is no early alert to the manager. Recorded for CP2.
+- 2026-11-30 — CP2 wave 1: lead fixed the `lem:prior` statements (`Prior/Lemmas.lean`, d718288c). Workers (Sonnet 5.5,
+  high, 2 concurrent, cores 0-3 / 4-7, no git writes):
+  - W1: `lem:prior` (a)–(e) proofs and `lem:IGint` (`Posterior/Conjugacy.lean`);
+  - W2: `lem:spec` (a)–(e), the `M^{(c)}` / `Q^{(c)}` monotonicity of X.md §1, the column projection, and guard lemma G-c
+    (`LinAlg/Spectral.lean`).
