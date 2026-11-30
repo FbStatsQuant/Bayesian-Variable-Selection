@@ -90,6 +90,17 @@ class T(unittest.TestCase):
         ok = PRE + [row(103, "COMPLETED", 700, 96, "1"), row(104, "COMPLETED", 1500, 32), row(105, "COMPLETED", 200, 8)]
         _, al, st = self.ev(probe(ok)); self.assertTrue(any(x["rule"] == "DONE" for x in al))
 
+    def test_requeue_attempts_billed_in_full(self):
+        a1 = dict(row(102, "PREEMPTED", 1200, 96), start="2026-12-01T00:10:00"); a2 = dict(row(102, "COMPLETED", 900, 96), start="2026-12-01T00:50:00")
+        rows = [row(100, "COMPLETED", 600, 4), row(101, "COMPLETED", 2400, 48), a1, a2, row(103, "PENDING", 0, 0, "[1-16%8]")]
+        a, al, st = self.ev(probe(rows, [HELD], T=27))
+        f = st["fits"][RID]; self.assertEqual(f["stage_state"]["calibrate"], "COMPLETED")           # latest attempt decides the state
+        self.assertAlmostEqual(f["stage_billed"]["calibrate"], (1200 + 900) * 96 / 3600.0, places=2)   # both attempts billed
+        self.assertFalse(any(x["rule"] == "FAIL:calibrate" for x in al)); self.assertTrue(any(x["rule"] == "PREEMPT" for x in al))
+        self.assertEqual([x["type"] for x in a], ["release"])                                        # the gate still evaluates (billed so far includes the lost attempt)
+        run = [row(100, "COMPLETED", 600, 4), a1, dict(row(102, "RUNNING", 300, 96), start="2026-12-01T00:50:00")]
+        self.assertEqual(self.ev(probe(run, [HELD]))[2]["fits"][RID]["stage_state"]["calibrate"], "RUNNING")
+
     def test_ladder_headroom(self):
         rows = [row(100, "COMPLETED", 3600, 4000)]
         _, al, st = self.ev(probe(rows)); self.assertTrue(any(x["rule"] == "LADDER" for x in al)); self.assertLess(st["headroom_next_rung"], 0)

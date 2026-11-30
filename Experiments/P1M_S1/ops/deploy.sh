@@ -32,7 +32,8 @@ if [[ $DRY == 1 ]]; then
   [[ $HM -le $HOME_LIMIT_MB ]] || echo "!! a real deploy would be REFUSED: home $HM MB > $HOME_LIMIT_MB (HQ / lead decision needed)"
   exit 0
 fi
-[[ $HM -le $HOME_LIMIT_MB || ${HOME_GUARD_OVERRIDE:-} == "$HM" ]] || { echo "REFUSING: NOTS home $HM MB > $HOME_LIMIT_MB (set HOME_GUARD_OVERRIDE=$HM only on the lead's word)" >&2; exit 65; }
+case $NOTS_SCR in /home/*) HOMEWRITE=1;; *) HOMEWRITE=0;; esac     # scripts on scratch (lead's ruling 11-30): NOTHING is written to NOTS home, so the home guard does not apply
+[[ $HOMEWRITE == 0 || $HM -le $HOME_LIMIT_MB || ${HOME_GUARD_OVERRIDE:-} == "$HM" ]] || { echo "REFUSING: NOTS home $HM MB > $HOME_LIMIT_MB (set HOME_GUARD_OVERRIDE=$HM only on the lead's word)" >&2; exit 65; }
 if grep -q "SUBMISSIONS [1-9]" "$OPSTMP/precheck.txt" && [[ ${ALLOW_REDEPLOY:-} != 1 ]]; then echo "REFUSING: $BATCH already has submissions (ALLOW_REDEPLOY=1 to refresh scripts)" >&2; exit 65; fi
 ssh $NOTS "mkdir -p $NOTS_SCR $RUNS $NOTS_SCRATCH/slurm_out $NOTS_SCRATCH/tmp"
 rs --exclude bin --exclude core --exclude gpu_nodes.txt --exclude SHA256SUMS.deploy "$T"/ $NOTS:$NOTS_SCR/

@@ -207,6 +207,22 @@
    "keep_flat": false,
    "Rp": 4,
    "label": "local functional test, permuted"
+  },
+  {
+   "run_id": "T_tiny_r1",
+   "group": "R1",
+   "profile": "tiny",
+   "n": 50,
+   "p": 200,
+   "snr": 2,
+   "cell": 901,
+   "rep": 1,
+   "suite": 1,
+   "from_settings": null,
+   "permute": null,
+   "keep_flat": false,
+   "Rp": 4,
+   "label": "local test, rehearsal group (scavenge candidate)"
   }
  ]
 }

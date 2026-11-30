@@ -4,6 +4,9 @@ STAGE = rp prints the fit's island count R' (default 16)."""
 import json, sys
 fj = json.load(open(sys.argv[1]))
 f = next(x for x in fj["fits"] if x["run_id"] == sys.argv[2])
+if sys.argv[3] == "group":
+    print(f["group"])
+    sys.exit(0)
 if sys.argv[3] == "rp":
     print(f.get("Rp", 16))
     sys.exit(0)

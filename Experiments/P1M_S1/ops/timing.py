@@ -8,9 +8,11 @@
 Run it again after the fit: the rows are idempotent (print only; append to TIMING.md by hand / the lead; past rows are never edited)."""
 import json, sys, datetime
 
+OFF = [-21600]                                   # sacct prints the CLUSTER'S LOCAL time (CST = UTC-6); the probe records its UTC offset (tz_offset_s)
+
 def P(s):
     try:
-        return datetime.datetime.strptime(s, "%Y-%m-%dT%H:%M:%S")
+        return datetime.datetime.strptime(s, "%Y-%m-%dT%H:%M:%S") - datetime.timedelta(seconds=OFF[0])
     except (ValueError, TypeError):
         return None
 
@@ -19,7 +21,7 @@ def secs(v):
         v = v.get("total")
     return v if isinstance(v, (int, float)) else None
 
-d = json.load(open(sys.argv[1])); rid = sys.argv[2] if len(sys.argv) > 2 else sorted(d["fits"])[0]
+d = json.load(open(sys.argv[1])); OFF[0] = d.get("tz_offset_s", -21600); rid = sys.argv[2] if len(sys.argv) > 2 else sorted(d["fits"])[0]
 fit = d["fits"][rid]; stage_of = {j["job"]: j["stage"] for j in fit["jobs"]}
 rows = [r for r in d["sacct"] if r["base"] in stage_of]
 by = {}
@@ -29,13 +31,24 @@ f = fit["files"]; fmt = lambda t: t.strftime("%Y-%m-%dT%H:%M:%SZ") if t else "n/
 starts = [P(r["start"]) for r in rows if P(r["start"])]
 out = []
 first = min(starts) if starts else None
+subs = [datetime.datetime.strptime(j["submitted_utc"], "%Y-%m-%dT%H:%M:%SZ") for j in fit["jobs"] if j.get("submitted_utc")]
+out.append(("first job submitted (sbatch of the first stage)", fmt(min(subs) if subs else None), "submissions.jsonl submitted_utc (min)"))
+if len(sys.argv) > 3:                                                   # watcher state.json: the T-gate release of the held island array
+    try:
+        rel = json.load(open(sys.argv[3]))["fits"][rid]
+        isub = [datetime.datetime.strptime(j["submitted_utc"], "%Y-%m-%dT%H:%M:%SZ") for j in fit["jobs"] if j["stage"] == "islands" and j.get("submitted_utc")]
+        if rel.get("released") and isub:
+            r = datetime.datetime.strptime(rel["released"], "%Y-%m-%dT%H:%M:%SZ")
+            out.append(("island array held: submitted -> released by the T gate", "%.0f s held (submitted %s, released %s; T %s, predicted %s core-h)" % ((r - min(isub)).total_seconds(), fmt(min(isub)), fmt(r), (rel.get("gate") or {}).get("T"), (rel.get("gate") or {}).get("predicted_total")), "submissions.jsonl, watcher state.json (the held interval is NOT Slurm queue wait)"))
+    except Exception as e:
+        out.append(("island array held interval", "n/a (%s)" % e, "watcher state.json"))
 out.append(("first Slurm start (%s)" % rid, fmt(first), "sacct Start, min over the fit's jobs (probe %s)" % d["utc"]))
 for st in ("datagen", "setup", "calibrate", "islands", "merge", "eval"):
     rs = by.get(st, [])
     ref = lambda r: P(r.get("eligible")) or P(r["submit"])      # Eligible = after the dependency is met and the hold released (Submit for a job whose Eligible is unknown)
     w = [(P(r["start"]) - ref(r)).total_seconds() for r in rs if P(r["start"]) and ref(r)]
     if w:
-        out.append(("queue wait %s" % st, "%.0f s (mean %.0f s over %d task%s)" % (max(w), sum(w) / len(w), len(w), "" if len(w) == 1 else "s"), "sacct Start - Eligible (dependency met, hold released)"))
+        out.append(("queue wait %s" % st, "%.0f s (mean %.0f s over %d task%s); partition(s) started in: %s" % (max(w), sum(w) / len(w), len(w), "" if len(w) == 1 else "s", ",".join(sorted({r.get("partition", "?") for r in rs}))), "sacct Start - Eligible (dependency met, hold released); Partition"))
 dg = [P(r["end"]) for r in by.get("datagen", []) if P(r["end"])]
 out.append(("data generated (datagen end)", fmt(max(dg) if dg else None), "sacct End of the datagen job"))
 su = [P(r["start"]) for r in by.get("setup", []) if P(r["start"])]

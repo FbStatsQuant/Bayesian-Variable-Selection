@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """probe.py RUNS_DIR [USER] -- runs ON NOTS (python3 stdlib, READ-ONLY), shipped over ssh stdin by the watcher: `ssh nots 'nice -n 19 ionice -c3 python3 - RUNS_DIR' < probe.py`.
-ONE squeue and ONE sacct (-X) plus a few small file reads; prints ONE json object on stdout:
+ONE squeue and ONE sacct (-X -D: every attempt of a requeued / preempted job is its own row, so scavenge restarts are billed in full) plus a few small file reads; prints ONE json object on stdout:
   {"utc", "host", "squeue": [{id, name, state, reason, elapsed, cpus}], "sacct": [{job_raw, job, base, task, name, state, elapsed_s, cpus, cputime_s, limit_min, submit, start, end, node, exit}],
    "fits": {run_id: {"jobs": [{stage, job, held, submitted_utc}], "files": {...small facts...}}}, "errors": [...]}
 It never writes, never cancels, never opens a data file beyond a section table (calib.bin: header + table, a few KB, to read T = len(grid) - 1) and the small sidecars.
@@ -80,8 +80,9 @@ for l in sh(["squeue", "-u", USER, "-h", "-o", "%i|%j|%T|%r|%M|%C"]).splitlines(
 
 sa = []
 if ids:
-    fmt = "JobIDRaw,JobID,JobName,State,ElapsedRaw,AllocCPUS,CPUTimeRAW,TimelimitRaw,Submit,Eligible,Start,End,NodeList,ExitCode"
-    for l in sh(["sacct", "-X", "-P", "-n", "-j", ",".join(ids), "--format=" + fmt]).splitlines():
+    fmt = "JobIDRaw,JobID,JobName,State,ElapsedRaw,AllocCPUS,CPUTimeRAW,TimelimitRaw,Submit,Eligible,Start,End,NodeList,ExitCode,Partition"
+    # -S bounds the search: job ids are re-used (a 2025 record has id 3011164)
+    for l in sh(["sacct", "-X", "-D", "-P", "-n", "-S", (datetime.datetime.utcnow() - datetime.timedelta(days=30)).strftime("%Y-%m-%d"), "-j", ",".join(ids), "--format=" + fmt]).splitlines():
         f = l.split("|")
         if len(f) != len(fmt.split(",")):
             continue
@@ -94,7 +95,7 @@ if ids:
             except ValueError:
                 return None
         sa.append({"job_raw": f[0], "job": jid, "base": base, "task": task, "name": f[2], "state": f[3].split(" ")[0], "elapsed_s": num(f[4]) or 0, "cpus": num(f[5]) or 0,
-                   "cputime_s": num(f[6]) or 0, "limit_min": num(f[7]), "submit": f[8], "eligible": f[9], "start": f[10], "end": f[11], "node": f[12], "exit": f[13]})
+                   "cputime_s": num(f[6]) or 0, "limit_min": num(f[7]), "submit": f[8], "eligible": f[9], "start": f[10], "end": f[11], "node": f[12], "exit": f[13], "partition": f[14]})
 
 out_fits = {}
 for rid, rows in fits.items():
@@ -130,4 +131,4 @@ for rid, rows in fits.items():
         files["eval_json_mtime"] = None
     out_fits[rid] = {"jobs": [{"stage": r.get("stage"), "job": str(r["job"]), "held": bool(r.get("held")), "submitted_utc": r.get("submitted_utc")} for r in rows], "files": files}
 
-print(json.dumps({"utc": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"), "host": os.uname()[1], "squeue": sq, "sacct": sa, "fits": out_fits, "errors": errors}, sort_keys=True))
+print(json.dumps({"tz_offset_s": time.localtime().tm_gmtoff, "utc": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"), "host": os.uname()[1], "squeue": sq, "sacct": sa, "fits": out_fits, "errors": errors}, sort_keys=True))

@@ -46,6 +46,16 @@ def evaluate(probe, state, now, L=LIMITS):
         by_stage = {}
         for r in rows:
             by_stage.setdefault(stage_of[r["base"]], []).append(r)
+        # a requeued (scavenge) job has one row per ATTEMPT (sacct -D): billing sums every attempt; the STATE of a task is its latest attempt
+        def latest(rs):
+            d = {}
+            for r in rs:
+                k = r["job"]; key = (r.get("start") or "") if r.get("start") not in (None, "Unknown", "None") else "9999"
+                if k not in d or key >= d[k][0]:
+                    d[k] = (key, r)
+            return [v[1] for v in d.values()]
+        by_stage_latest = {k: latest(v) for k, v in by_stage.items()}
+        npreempt = sum(1 for r in rows if r["state"] == "PREEMPTED")
         billed = sum(_core_h(r) for r in rows)
         cumulative += billed
         stage_billed = {k: round(sum(_core_h(r) for r in v), 3) for k, v in by_stage.items()}
@@ -58,13 +68,13 @@ def evaluate(probe, state, now, L=LIMITS):
             alerts.append({"utc": now, "fit": rid, "rule": key, "level": level, "msg": msg})
 
         def state_of(stage):
-            rs = by_stage.get(stage, [])
+            rs = by_stage_latest.get(stage, [])
             if not rs:
                 return None
             sts = {r["state"] for r in rs}
             return "RUNNING" if "RUNNING" in sts else ("PENDING" if sts & {"PENDING", "CONFIGURING", "REQUEUED"} else sorted(sts)[0] if len(sts) == 1 else "/".join(sorted(sts)))
 
-        unfinished_ids = sorted({r["base"] for r in rows if r["state"] not in TERMINAL} | {q["id"].split("_")[0] for q in sqr})
+        unfinished_ids = sorted({r["base"] for r in latest(rows) if r["state"] not in TERMINAL} | {q["id"].split("_")[0] for q in sqr})
         # ---- K3 (first: it cancels)
         if billed > L["k3_core_h"] and unfinished_ids and not s["cancelled"]:
             actions.append({"type": "scancel", "fit": rid, "jobs": unfinished_ids, "rule": "K3", "reason": "billed %.1f > %.0f core-h" % (billed, L["k3_core_h"])})
@@ -121,7 +131,7 @@ def evaluate(probe, state, now, L=LIMITS):
             s["gate_preview"] = {"T": T, "predicted_total": round(pred, 1)}
         # ---- stage failures / completion (information)
         for stg in ("datagen", "setup", "calibrate", "islands", "merge", "eval"):   # a CANCELLED dependant (Slurm, kill-on-invalid-dep) is the cascade, not a new fault
-            bad = [r for r in by_stage.get(stg, []) if r["state"] in BAD_END and r["state"] != "CANCELLED"]
+            bad = [r for r in by_stage_latest.get(stg, []) if r["state"] in BAD_END and r["state"] not in ("CANCELLED", "PREEMPTED")]
             if bad:
                 alert("FAIL:%s" % stg, "WARN", "stage %s: %s (job %s)" % (stg, ",".join(sorted({r["state"] for r in bad})), ",".join(sorted({r["job"] for r in bad}))))
         if files.get("DATA_FAIL"):
@@ -130,7 +140,9 @@ def evaluate(probe, state, now, L=LIMITS):
         if ev == "COMPLETED" and not s["done"]:
             s["done"] = now
             alert("DONE", "INFO", "eval COMPLETED: fit done, billed %.1f core-h" % billed)
-        if (s["cancelled"] or any(r["state"] in BAD_END for r in rows)) and not unfinished_ids:
+        if npreempt:
+            alert("PREEMPT", "INFO", "%d attempt(s) preempted so far (scavenge); every attempt is billed (sacct -D)" % npreempt)
+        if (s["cancelled"] or any(r["state"] in BAD_END and r["state"] != "PREEMPTED" for r in latest(rows))) and not unfinished_ids:
             s["done"] = s["done"] or now
         s["billed_core_h"] = round(billed, 2); s["stage_billed"] = stage_billed
         s["stage_state"] = {k: state_of(k) for k in ("datagen", "setup", "calibrate", "islands", "merge", "eval")}
