@@ -27,15 +27,16 @@ councils.
    - **golden bit tests** for every kernel claimed bit-identical (T1/T2);
    - **invariance tests** for threads, groups and tiles (T3);
    - CI green.
-2. **Independent code review** by a reviewer who did not write the code: an Opus 5.5 helper (a child of the task lead) with a written brief for
-   routine PRs; a Sol review via HQ for the engine core (scorer, kernels, streams, merge, calibration), subject to the
-   Codex pacing level (POLICIES §2). At level ≥ 1, engine-core PR reviews stay on Sol, but routine PR reviews are
-   Opus-only. The verdict and the disposition of each finding are filed in `reviews/`.
+2. **Independent code review** per handbook v2.0 rule 10 and §3: the lead's team works; a council spawned by the task
+   lead as its children (reviewers who did not write the code, with a written brief) scores and never edits; at most 3
+   rounds with the same council, then one fresh Fable 5.2 arbiter decides (binding). Routine PRs: an Opus 5.5 seat; the
+   engine core (scorer, kernels, streams, merge, calibration) also gets a Sol seat, kept at any Codex pacing level
+   (POLICIES §2). The verdict and the manager's ruling on each finding are filed in `reviews/`.
 3. HQ merges. No self-merge.
 
-**Plan and spec.** The Sol feasibility and budget review at each EXP-CP (commissioned by HQ). Independent expert reviews
-(Fable only with approval up the chain, or Opus) for design questions, each with a written disposition (adopt / reject with reason /
-defer).
+**Plan and spec.** The feasibility and budget review at each EXP-CP is a council review as above (handbook §3). Findings
+on any review are ruled by the manager: adopt, or decline with a one-line reason; a declined blocking finding is
+reported to HQ. Fable or Astra only with approval up the chain, except the pre-approved arbiter.
 
 **Experiments, through the gates G0 → G-A → G-B → G-C → G-C2 (ENGINEERING_SPEC §0-v2.6).**
 - **Pre-registration:** thresholds, tolerances, seeds, designs, configuration and evaluator are written down and
@@ -164,3 +165,4 @@ Proposed by the Engineering manager, approved by HQ, recorded in the changelog b
 - v1.1 (2026-11-16) — §7: cost-honesty rule (HQ, after the WP3 SPR sweep cost 77.4 core-h against the stated ≈ 40).
 - v1.2 (2026-11-16) — old POLICIES §14, now §7 (HQ): Codex/sandboxed agents never set TMPDIR or write outside their own worktree (scratch in a git-ignored `.rc_tmp/`); runs over 2 h get a pending-request check. Folded into briefs/BUILD_COMMON.md.
 - v1.3 (2026-11-28) — aligned with company handbook v2.0 (main 8a14bff2): POLICIES section references re-pointed; NOTS cap now 468 concurrent jobs in total; Owls rule now "nothing large or multi-day without HQ's go".
+- v1.4 (2026-11-30) — §2 review residual aligned with handbook v2.0 (HQ ruling): "Sol review via HQ" → council per rule 10/§3 (lead-spawned, scores only, ≤ 3 rounds, then Fable arbiter); dispositions adopt / decline, ruled by the manager.
