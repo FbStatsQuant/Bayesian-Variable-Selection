@@ -128,9 +128,6 @@ theorem postProb_bad_le {P : Par} {X : Fin n → Fin p → ℝ} {β : Fin p → 
   have hbad := postProb_le_of_slices hn1 D (badX D β (supSize β) P.C 32 t) EH EM EF
     (c := 3 * Real.exp (-t)) (by positivity) (by
       intro S hS
-      have hmono : ∀ E' : DrawEvent p, (∀ θ v, badX D β (supSize β) P.C 32 t S θ v → E' S θ v) →
-          modelMass D S (badX D β (supSize β) P.C 32 t) ≤ modelMass D S E' :=
-        fun E' hE' => modelMass_mono D S hE'
       have hT : modelMass D S (badX D β (supSize β) P.C 32 t) ≤ modelMass D S (fun _ _ _ => True) :=
         modelMass_mono D S fun _ _ _ => trivial
       by_cases hd : S.card ≤ dt n (supSize β) t

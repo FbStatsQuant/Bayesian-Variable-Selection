@@ -26,12 +26,12 @@
 | CP3 interfaces (lead-fixed, DECISIONS L-9): `lemmaT`, `lemmaX`, `dist1_good` | stated (sorry); Neon CP3a read MATCH 9.8/10, 0 blocking (`plan/NEON_CP3a_INTERFACE_READ.md`) |
 | `ThmD/Companion.lean` `thm_th_dist_window` (n₀(M) companion, Q1): `N(M)` before the law; window hypotheses at `c = C_q M + 1` at each `n` | stated (sorry); Neon CP3b read MATCH 9.9/10, 0 blocking (`plan/NEON_CP3b_COMPANION_READ.md`) |
 | `Dist/Transfer.lean` Lemma T (W1) + `Dist/Transfer/{Comb,Rad,Ghost,PropR,Extend}` | **proved** (0 sorry; axioms standard). Proved bound δ/2 ≤ δ; outer-measure fallback **not used** (bad set ⊆ measurable countable union, `measure_mono`) |
-| `Dist/LemmaX.lean` Lemma X (W2): X0 skeleton `Dist/LemmaX/{Defs,Constants,Contrast,Noise,CondLaw,P1,Moment,SizeTail,Far,Good}` | `lemmaX` **assembled** (§7, 0 own sorry) from 21 sorry'd sub-lemmas; filling in progress; Neon CP3c X0 read MATCH 9.4/10, 21/21 sub-lemmas true, 0 blocking (`plan/NEON_CP3c_LEMMAX_X0_READ.md`); M1 (restore `min c_D 1` in N0Cond (d)) sent to W2 |
+| `Dist/LemmaX.lean` Lemma X (W2): X0 skeleton `Dist/LemmaX/{Defs,Constants,Contrast,Noise,CondLaw,P1,Moment,SizeTail,Far,Good}` | `lemmaX` **assembled** (§7, 0 own sorry) from 21 sorry'd sub-lemmas; Neon CP3c X0 read MATCH 9.4/10, 21/21 sub-lemmas true, 0 blocking (`plan/NEON_CP3c_LEMMAX_X0_READ.md`). X1 done: Constants, Contrast, Noise proved (7 closed, M1/M2/N1/N2 applied); **14 left** (CondLaw 2, P1 4, Moment 2, SizeTail 2, Far 1, Good 3); X2 (P1, SizeTail, Far) W2 in progress |
 | `Dist/Dist1.lean` DIST-1 good-event form (W1) + `Dist/Dist1/{Prod,Meas,Noise,Numeric,Pointwise}` | **proved** modulo `lemmaX` (0 own sorry; helpers axioms standard; `dist1_good` carries `sorryAx` only via `lemmaX`). Cs = √(C_X²+C_X/2+1+C_T), C_T = 4(34(A+9)+2), M0s = max M0 2s |
 | `ThmD/Proof.lean` assembly + n₀(M) companion proof (W1) | in progress |
 | `PAPER_DELTA.md` | running: D1, D2, D3, S1, G1, G2 |
 
-`sorry` count (committed): 23 (main theorem, companion, and the 21 Lemma X sub-lemmas; being filled). Axioms of the main theorem: `propext, sorryAx, Classical.choice, Quot.sound`.
+`sorry` count (committed): 16 (main theorem, companion, and 14 Lemma X sub-lemmas; being filled). Axioms of the main theorem: `propext, sorryAx, Classical.choice, Quot.sound`.
 
 **Open obligations for wiring:** none (𝓝_T a.s. and Corr PSD closed in `Design/LDes.lean`).
 

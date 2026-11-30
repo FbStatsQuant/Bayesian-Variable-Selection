@@ -103,3 +103,6 @@
 - 2026-11-30 — DIST-1 `dist1_good` proved (W1; lead-verified: build, statement unchanged, 0 sorry in 6 files, helper
   axioms standard, `sorryAx` only via `lemmaX`). Deviation from Neon N1: Tonelli on a measurable subset
   G₁ = (toMeasurable Gᶜ)ᶜ ⊆ G (same remainder) instead of a superset; Π(badX | D) proved Borel. C_T = 4(34(A+9)+2).
+- 2026-11-30 — Lemma X tranche X1 (W2; lead-verified: build, statements unchanged, axioms standard): exists_n0,
+  suppF_mem_Omega, Qc_eq_Qscore, sy_sq_eq, exists_contrastBasis, noise_prob, noise_consequences; cIG_pos/cIG_le.
+  N0Cond (d) uses min c_D 1 (Neon M1, restores X.md WLOG). noise_prob sums from k = 0 (total ≤ 5 as X.md).
