@@ -28,3 +28,6 @@
     (`LinAlg/Spectral.lean`).
 - 2026-11-30 — W1 done: `lem:prior` (a)–(e) proved (statements unchanged; (a) by a telescoping partial-sum identity, no Beta
   integral) and `lem:IGint` (Bochner + lintegral) + `igDens_integral`. 0 sorry, `#print axioms` standard. Committed.
+- 2026-11-30 — W1: `Probability/ChiSquare.lean` proved (ChiSqMgf / ChiSqMgfLe, lem_chi_a, Laurent–Massart both tails with
+  1 ≤ N, Gamma mgf from `gammaPDFReal`, Gamma tails, generic sub-gamma tails). 0 sorry, axioms standard. Next W1:
+  `Probability/Gaussian.lean`.

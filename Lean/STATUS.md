@@ -13,7 +13,9 @@
 | [P1] T01 read (top risk, Lemma X) | done 11-30: no false step; +3–5 agent-days (contrast basis U / density f₀, T01(ii) envelope) |
 | `Prior/Lemmas.lean` lem:prior (a)–(e) | **proved** (0 sorry; axioms standard) |
 | `Posterior/Conjugacy.lean` lem:IGint (+ lintegral form, IG density integrates to 1) | **proved**; closed forms still planned |
+| `Probability/ChiSquare.lean` (F1) Gamma tails, (F2)=lem:chi(a), Laurent–Massart, Gamma mgf (mgf-characterised, L-8) | **proved** |
 | `LinAlg/Spectral.lean` lem:spec (a)–(e), G-c | in progress (W2) |
+| `Probability/Gaussian.lean` (F3), (F4), rotation invariance, `ChiSqMgf` for projections | in progress (W1) |
 | Other proof modules | skeleton docstrings only |
 | `PAPER_DELTA.md` | started: D1, D2, D3, S1 |
 
