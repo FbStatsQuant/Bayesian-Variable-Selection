@@ -77,3 +77,6 @@
   hypotheses of `thm_th_dist`; no missing assumption, no false step. `colVec` in SpectralDet renamed `colVecM` (clash
   with B1). Full `check.sh --allow-sorry` PASSED (1 sorry: main theorem). Shared lemmas L-SCALE, L-HELL, L-DES and
   guard lemmas G-a…G-d all proved.
+- 2026-11-30 — Neon CP2b statement read (at 490b6492): MATCH, 9.5/10, 0 BLOCKING, 2 MINOR, 4 NOTE; no false source
+  step. M2 (PAPER_DELTA G1/G2/D3 wording) fixed by lead; M1 (export θ | S, v, y law) and N3 (six structures under
+  `TruthSeq.affine`) carried to CP3 in `CP2.md` §2. CP2 reached.

@@ -17,6 +17,10 @@ Branch `lean/thm1`. Plan and module numbering: `CP1.md` §3. Item-level status: 
 | 9 | `Design/` | L-DES: B1(a)–(c), B2(a)–(e), B2-core, `ldes_truth` (P(E_desᶜ) ≤ 5p e^{−c₂n/L⁴}, (i)–(v) on E_des) |
 | 11 | `Prior/Lemmas`, `Design/B2` | [P1] lem:prior (a)–(e), size tail, window arithmetic, cutoff `mcut`, D-1.1 `qwin_le_log` |
 
+Neon CP2b statement read (`plan/NEON_CP2b_STATEMENT_READ.md`, at 490b6492): **MATCH, 9.5/10, 0 blocking**; M2 fixed in
+`PAPER_DELTA.md`; M1 and N3 (six structures preserved under `TruthSeq.affine`, for Step 1) are CP3 items; N4 (`colVec` in
+`B1.lean`) is cosmetic.
+
 Full `scripts/check.sh --allow-sorry` passes; the only `sorry` is the main theorem `thm_th_dist`. ≈ 8.5k lines.
 L-SIZE is not on Theorem 1's chain (companion only); its size-tail instance goes with Lemma X.
 No paper step found false. Deviations so far: D1–D3, S1 (CP1, approved), G1–G2 (implicit hypotheses made explicit).
@@ -25,7 +29,7 @@ No paper step found false. Deviations so far: D1–D3, S1 (CP1, approved), G1–
 
 | Plan # | Item | Planned agent-days |
 |---|---|---|
-| 2 (rest) | orthonormal contrast basis U, density f₀ of y_c, contrast identity T01(i) | 2–4 |
+| 2 (rest) | orthonormal contrast basis U, density f₀ of y_c, contrast identity T01(i); export the conditional law θ_S \| S, v, y (Neon CP2b M1, for X.md §6) | 2–4 |
 | 10 | `Dist/Transfer`, Lemma T (Dudley VC bound, Sauer–Shelah, Prop. R ghost sample + swaps, layer cake) | 12–20 |
 | 12 | `Dist/LemmaX`, X.md §0–§8: X1–X4, [P1] lem:num, lem:den, thm:Ta, T01(ii) envelope, size-tail instance R_m | 23–40 |
 | 13 | `Dist/Dist1` (DIST12 §D.0–D.5) | 4–6 |

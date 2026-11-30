@@ -22,7 +22,7 @@
 | `Probability/SubExp.lean` + `Design/B1.lean`: B1.0, B1.1, i.i.d. Chernoff tails, B1(a) P(E₁ᶜ) ≤ 4p e^{−n/(576L⁴)}, B1(b), B1(c); B2core Step 2 tails | **proved** |
 | `Design/LDes.lean` L-DES assembly: (L1) null event 𝓝_T a.s. `null_ae`; (L2) `Gam_posSemidef`, `Gam_diag`; (L3) `Edes_prob_sample5` P(E_desᶜ) ≤ 5p e^{−c₂n/K⁴}, `Edes_prob_data` (outer measure under `iidLaw`); (L4) `ldes_truth`: n₀ = max(n_B, n_c), for n ≥ n₀ and M ≤ √n/log n the tail bound and `DesConclusions` (L-DES §3 (i)–(v)) | **proved** |
 | `ThmD/NonVacuity.lean` **G-d**: `nonvacuous_general` — the law N(0, I₂), p = 2, β* = 0, σ* = 1 satisfies all six assumptions for every constant tuple (s, A ≥ 1, L ≥ 1, cψ > 0, b̄ > 0) | **proved** |
-| CP2 summary, remaining gaps, revised estimate | `CP2.md` (Neon CP2b read pending) |
+| CP2 summary, remaining gaps, revised estimate | `CP2.md`; Neon CP2b read MATCH 9.5/10, 0 blocking (`plan/NEON_CP2b_STATEMENT_READ.md`) |
 | Other proof modules (Dist/Transfer, Dist/LemmaX, Dist/Dist1, ThmD/Proof) | skeleton docstrings only |
 | `PAPER_DELTA.md` | running: D1, D2, D3, S1, G1, G2 |
 
