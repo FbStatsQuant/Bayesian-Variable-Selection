@@ -8,3 +8,7 @@
   `sorry`; axiom-keyword regex tested on a sample).
 - 2026-11-30 — Neon partner spawned (antigravity / gemini-4-neon, thought_level high) for the independent fidelity read.
   Sonnet 5.5 worker spawned for the Mathlib coverage survey (`.rc_tmp/workers/mathlib_survey.md`).
+- 2026-11-30 — Survey back (`plan/MATHLIB_SURVEY.md`); gaps folded into CP1 §3. Neon read back: MATCH-WITH-LISTED-DEVIATIONS,
+  9.5/10, 0 BLOCKING, 1 MINOR (n₀(M) uniformity remark, now scope item S1 / Q1), 3 NOTE; N2 adopted (`1 ≤ M0` in the
+  statement). Report committed as `plan/NEON_CP1_READ.md`; CP1 §2 filled. Check (checkpoint mode) passes, 1 sorry.
+  CP1 reported to the manager; waiting for HQ approval. Neon kept for reuse.

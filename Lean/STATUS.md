@@ -9,7 +9,7 @@
 | Assumptions `a:th-gl` … `a:th-bs` | done, compiling (`Assumptions/Basic.lean`) |
 | Theorem 1 statement `SmcBvs.thm_th_dist` | done, proof `sorry` |
 | `scripts/check.sh` | done; `--allow-sorry` passes with 1 sorry; final mode fails (expected) |
-| Fidelity table + Neon read + proof plan | `CP1.md` |
+| Fidelity table + Neon read + proof plan | `CP1.md` (Neon: MATCH-WITH-LISTED-DEVIATIONS, 9.5/10, 0 blocking) |
 | Proof modules | skeleton docstrings only |
 
 `sorry` count: 1 (the main theorem). Axioms of the main theorem: `propext, sorryAx, Classical.choice, Quot.sound`.

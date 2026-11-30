@@ -12,7 +12,7 @@ SmcBvs.thm_th_dist` = `[propext, sorryAx, Classical.choice, Quot.sound]`. Final 
 ```lean
 theorem thm_th_dist (s : ℕ) (A L cψ bbar : ℝ) (hA : 1 ≤ A) (hL : 1 ≤ L) (hcψ : 0 < cψ)
     (hbbar : 0 < bbar) :
-    ∃ cH : ℝ, 0 < cH ∧ ∃ M0 : ℝ,
+    ∃ cH : ℝ, 0 < cH ∧ ∃ M0 : ℝ, 1 ≤ M0 ∧
       ∀ (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n))),
         GaussianLinearModel tr P → Sparsity tr s → Dimension tr A → SubGaussian tr L →
         NoNearCollinearity tr cψ → BoundedEffects tr bbar →
@@ -22,7 +22,7 @@ theorem thm_th_dist (s : ℕ) (A L cψ bbar : ℝ) (hA : 1 ≤ A) (hL : 1 ≤ L)
             ≤ ENNReal.ofReal ((n : ℝ) ^ (-(cH * M)))
 ```
 
-Reading: for the fixed constants `s, A, L, c_ψ, b̄` there are `c_H > 0` and `M₀` (chosen before the sequence of laws,
+Reading: for the fixed constants `s, A, L, c_ψ, b̄` there are `c_H > 0` and `M₀ ≥ 1` (chosen before the sequence of laws,
 so they depend only on these constants; `a₀ = b₀ = 0.01` are fixed definitions) such that for every sequence of
 laws satisfying the six assumptions, for every `M ≥ M₀` there is `n₀` with, for all `n ≥ n₀`,
 `P*[ Dₙ exceptional, or Π{d_H(f, f*) > εₙ | Dₙ} > n^{-c_H M} ] ≤ n^{-c_H M}`.
@@ -76,7 +76,24 @@ structures (with `s = 0`, any `A ≥ 1`, `L = 1`, `cψ ≤ 1`, any `b̄ > 0`).
 
 ## 2. Neon's independent fidelity read
 
-(to be filled from `.rc_tmp/neon/CP1_fidelity_read.md`)
+Gemini 4 Neon (antigravity, thought_level high; the provider reported `gemini-4-neon-high`), given the paper text
+and the Lean files only, at commit 3bb3991f. Full report: `plan/NEON_CP1_READ.md`.
+
+**Verdict: MATCH-WITH-LISTED-DEVIATIONS, statement fidelity 9.5/10. 0 BLOCKING, 1 MINOR, 3 NOTE.** Every clause of
+its table is MATCH except `a:th-dim` (DEVIATION, acceptable: D1). Non-vacuity: Neon gives a law sequence satisfying
+all six structures (`p = 2`, `Pₓ = N(0,1)⊗N(0,1)`, `β* = 0`, `σ* = 1`; also a `p ≍ n^A` variant) and finds no
+definition that makes the event trivially empty (it checked lower integrals, `memLp_two` + `var_pos` against the
+`variance` default, real `n − 1`, `lambdaMin` on nonempty `T`, the empty model in `Ω`, a positive finite normaliser).
+
+| Neon point | Lead's resolution |
+|---|---|
+| **M1 (MINOR)** the remark that `n₀(M)` depends on the sequence only through `n_c` at one window (T l.88–90, 241–243) is not encoded | Agreed; it is not part of the theorem display. Recorded as scope item **S1** (below) and put to HQ as **Q1**, with the lead's recommendation to prove the stronger form as a companion theorem at CP3. |
+| **N1 (NOTE)** `Dimension` has the `2 ≤ n` guard, the other structures quantify over all `n` | No change; D1 stays on the list. The other fields are satisfiable at every `n`. |
+| **N2 (NOTE)** the paper says "for a level `M ≥ 1`"; the statement had `∃ M0` without `1 ≤ M0` | Adopted (cosmetic, logically equivalent): the statement now reads `∃ M0, 1 ≤ M0 ∧ …`. |
+| **N3 (NOTE)** soundness of `∫⁻`, `variance`, `lambdaMin`, outer measure | No change; matches L-3…L-5. Its claims that the normaliser is finite and positive and that `lambdaMin` equals the smallest eigenvalue become guard lemmas G-a and G-c (proved by CP2). |
+
+**Scope item S1 (not a deviation of the theorem display).** The paper's prose on thresholds (T l.88–90, 241–244) is
+not part of `thm_th_dist`; see Q1.
 
 ## 3. Proof plan
 

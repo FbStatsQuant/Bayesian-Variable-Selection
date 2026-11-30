@@ -24,7 +24,7 @@ namespace SmcBvs
 /-- **Theorem 1 (`thm:th-dist`), consistency of the fitted density.** -/
 theorem thm_th_dist (s : ℕ) (A L cψ bbar : ℝ) (hA : 1 ≤ A) (hL : 1 ≤ L) (hcψ : 0 < cψ)
     (hbbar : 0 < bbar) :
-    ∃ cH : ℝ, 0 < cH ∧ ∃ M0 : ℝ,
+    ∃ cH : ℝ, 0 < cH ∧ ∃ M0 : ℝ, 1 ≤ M0 ∧
       ∀ (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n))),
         GaussianLinearModel tr P → Sparsity tr s → Dimension tr A → SubGaussian tr L →
         NoNearCollinearity tr cψ → BoundedEffects tr bbar →
