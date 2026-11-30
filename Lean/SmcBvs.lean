@@ -11,6 +11,7 @@ import SmcBvs.ThmD.Statement
 -- CP1 skeleton modules (documentation only until CP2 work starts)
 import SmcBvs.Scale.Basic
 import SmcBvs.Design.Basic
+import SmcBvs.Design.B2
 import SmcBvs.Hellinger.Reduction
 import SmcBvs.Dist.Transfer
 import SmcBvs.Dist.LemmaX

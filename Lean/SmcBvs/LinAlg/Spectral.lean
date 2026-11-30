@@ -1,5 +1,6 @@
 import SmcBvs.LinAlg.SpectralCore
 import SmcBvs.LinAlg.SpectralDet
+import SmcBvs.LinAlg.Net
 
 /-!
 # Linear algebra of the score ([P1] lem:spec; L-SCORE(1)) — umbrella module
@@ -13,6 +14,8 @@ This module only re-exports the files that make up the linear algebra of the sco
 * `LinAlg/SpectralCore.lean`: `Qscore`, `Msmooth`, `QcScore`, `McSmooth`; lem:slab (deterministic part),
   lem:spec (a), (b), (c), (d) and X.md §1(ii).
 * `LinAlg/SpectralDet.lean`: lem:spec (e), the determinant factor `Dfac`.
+* `LinAlg/Net.lean`: the `1/10`-net of a sphere (`exists_net`, `≤ 21^d` points) and the net-to-sphere
+  lemma of B2-core (`net_lower`, `quad_lower_of_net`, `exists_net_linear`); used by `Design/B2.lean`.
 
 Name map (`n ≥ 1` throughout; `c`-versions have `c > 0`):
 

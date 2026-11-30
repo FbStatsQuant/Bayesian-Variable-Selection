@@ -44,3 +44,8 @@
   wrong statements: M1 `colProj` trace = rank ≤ #columns (→ W2), M2 `s = 0` case of the N(0,s²) tail (→ W1). N2
   (`wPrior_ge` export) and N3 (rectangular isometry `Uᵀ`, the contrast map) are queued for the Lemma X wiring. N1 and N4
   need no action.
+- 2026-11-30 — W2: `LinAlg/Net.lean` (volumetric net `(1+2/ε)^d` from `addHaar_ball_of_pos`; net-to-sphere with the source
+  constants; ≤ 21^{dim V} in V-coordinates) and `Design/B2.lean` (B2(a)–(e); window `mcut`/`qwin`/`Cq`; `E2_of_net`, a
+  deterministic implication from net events to E₂(q)). 0 sorry, axioms standard. The Moore–Penrose root of B2core is
+  replaced by a CFC square-root factor (a different route, not a delta). Open obligations: the null event 𝓝_T (a.s.) and
+  `Corr` PSD, to be discharged at the wiring step.
