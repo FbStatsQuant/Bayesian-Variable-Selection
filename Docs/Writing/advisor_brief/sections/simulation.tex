@@ -76,6 +76,35 @@ regimes.
 \end{itemize}
 Over all 16 settings the lasso and SCAD select $22.2$ and $23.2$ false positives per fit, against $0.03$ for
 SMC-BVS and for ASI.
+
+% WHY THE LASSO SCORES 0 -- numbers: the paper's figures/numbers.tsv (lasso_cv, snr2/snr3: FP 35.79/52.30,
+% FN 0.85/0.01, rec 0.91/1.00; other designs, strongest signal nu = 6: exact 64/1200, also the paper's Sec. 2 text),
+% and the per-fit records through sim_data.R (all ten true predictors kept: 207/400 at SNR 2, 396/400 at SNR 3; mean
+% |S-hat| = 44.94 and 62.29, i.e. 4.5 and 6.2 times |S0| = 10).  Citations, checked in the published articles:
+% Meinshausen and Buhlmann (2006), Sec. 2.2, after Proposition 1: "It follows from the proof of Proposition 1 that
+%   many noise variables are included in the neighborhood estimate with the prediction-oracle solution." and "If the
+%   penalty is chosen larger than the prediction-optimal value, consistent neighborhood selection is possible with
+%   the Lasso" (p. 6 of the IMS reprint, arXiv math/0608017; journal pp. 1436-1462).  Sec. 2.2 also: "An estimate of
+%   lambda_oracle is obtained by the cross-validated choice lambda_cv."
+% Leng, Lin and Wahba (2006), abstract, p. 1273: "We show that, when the prediction accuracy is used as the criterion
+%   to choose the tuning parameter, in general these procedures are not consistent in terms of variable selection."
+% Wording notes: (i) "At SNR >= 2": at SNR <= 1 the lasso misses instead (subsets of S0 in 399/400 and 349/400 fits,
+%   390 and 59 of them empty), as the weak-signal item says of every method.  (ii) Both cited results are about the
+%   penalty that is best for prediction, not about the one-standard-error rule, which picks a larger penalty; that the
+%   rule is not enough here is read from the counts above, not from the citations.  (iii) Leng et al. prove their
+%   result for orthogonal designs and a two-predictor correlated case: keep "in general".  (iv) The sentence on
+%   opposite signs is a conjecture; no run isolates it.  (v) "the same code": the per-fit records of both designs name
+%   the same harness and the same settings (cv.glmnet, 10 folds, lambda.1se, glmnet 5.2).
+\emph{Why the lasso scores $0$.} At $\mathrm{SNR}\ge2$ it selects too much, not too little. At $\mathrm{SNR}=3$ its
+selection contains $\Sz$ in $396$ of $400$ fits and adds $52.3$ null predictors, a model $6.2$ times the true size on
+average; at $\mathrm{SNR}=2$, in $207$ of $400$, adding $35.8$ and missing $0.85$ ($4.5$ times). Cross-validation
+aims at prediction, and the penalty that is best for prediction lets many null predictors in
+\citep[Sec.~2.2]{MeinshausenBuhlmann2006} and is in general not consistent for selection \citep{LengLinWahba2006};
+the one-standard-error rule raises the penalty, too little here. The opposite signs of adjacent, correlated effects
+may add to this (not tested). It is not a bug: in other designs we ran, the same glmnet code (see Methods) recovers
+the exact support in $64$ of $1{,}200$ data sets at the strongest signal. A larger penalty, tuned for selection,
+should do better; we report the default tuning.
+
 \emph{Fits that hit the time limit.} Ten SMC-BVS fits at $p=5000$ and $\mathrm{SNR}\ge2$ reached the $24$-hour limit
 of their first attempt, were rerun with the same data and seeds, and all recovered $\Sz$; counting them as failures,
 the rule applied to the fits of other methods that did not finish, SMC-BVS recovers $\briefbasrule$ rather than
