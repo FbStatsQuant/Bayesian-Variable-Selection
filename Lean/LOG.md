@@ -100,3 +100,6 @@
   needed (dropped); S₀ ∈ Ω made explicit (`Setting.suppF_mem_Omega`); `cIG_pos` to be proved in P1 filling.
 - 2026-11-30 — Neon CP3c Lemma X X0 read: MATCH 9.4/10, 0 blocking, 21/21 sub-lemma statements true; M1/M2 (restore
   WLOG c_D ≤ 1 as `min c_D 1` in N0Cond (d); fix suppF_mem_Omega docstring) assigned to W2 with tranche X1.
+- 2026-11-30 — DIST-1 `dist1_good` proved (W1; lead-verified: build, statement unchanged, 0 sorry in 6 files, helper
+  axioms standard, `sorryAx` only via `lemmaX`). Deviation from Neon N1: Tonelli on a measurable subset
+  G₁ = (toMeasurable Gᶜ)ᶜ ⊆ G (same remainder) instead of a superset; Π(badX | D) proved Borel. C_T = 4(34(A+9)+2).
