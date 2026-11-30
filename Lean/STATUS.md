@@ -1,6 +1,6 @@
 # STATUS — Theorem 1 Lean proof
 
-**Phase: CP1 approved (owner GO 11-30) and merged to main at c156e5fa. Now working toward CP2 (shared lemmas proved, no sorry in their modules).** Statement frozen.
+**Phase: CP2 accepted by HQ and merged to main at 3f318abe (11-30). Now working toward CP3 (check.sh final mode: no sorry; `#print axioms` standard for Thm 1 and the n₀(M) companion; Neon module reviews).** Statement frozen at e91b0c75. After CP3 + freeze (tag `lean-thm1-original`, `Lean/archive/thm1-original/`): stop (owner).
 
 | Item | State |
 |---|---|
@@ -23,10 +23,13 @@
 | `Design/LDes.lean` L-DES assembly: (L1) null event 𝓝_T a.s. `null_ae`; (L2) `Gam_posSemidef`, `Gam_diag`; (L3) `Edes_prob_sample5` P(E_desᶜ) ≤ 5p e^{−c₂n/K⁴}, `Edes_prob_data` (outer measure under `iidLaw`); (L4) `ldes_truth`: n₀ = max(n_B, n_c), for n ≥ n₀ and M ≤ √n/log n the tail bound and `DesConclusions` (L-DES §3 (i)–(v)) | **proved** |
 | `ThmD/NonVacuity.lean` **G-d**: `nonvacuous_general` — the law N(0, I₂), p = 2, β* = 0, σ* = 1 satisfies all six assumptions for every constant tuple (s, A ≥ 1, L ≥ 1, cψ > 0, b̄ > 0) | **proved** |
 | CP2 summary, remaining gaps, revised estimate | `CP2.md`; Neon CP2b read MATCH 9.5/10, 0 blocking (`plan/NEON_CP2b_STATEMENT_READ.md`) |
-| Other proof modules (Dist/Transfer, Dist/LemmaX, Dist/Dist1, ThmD/Proof) | skeleton docstrings only |
+| CP3 interfaces (lead-fixed, DECISIONS L-9): `lemmaT`, `lemmaX`, `dist1_good` | stated (sorry); Neon CP3a interface read running |
+| `Dist/Transfer.lean` Lemma T (W1) | in progress |
+| `Dist/LemmaX.lean` Lemma X (W2): sub-lemma skeleton + assembly first (X0) | in progress |
+| `Dist/Dist1.lean` DIST-1 good-event form; `ThmD/Proof.lean` assembly; n₀(M) companion | next |
 | `PAPER_DELTA.md` | running: D1, D2, D3, S1, G1, G2 |
 
-`sorry` count: 1 (the main theorem; proof modules being filled). Axioms of the main theorem: `propext, sorryAx, Classical.choice, Quot.sound`.
+`sorry` count: 4 (main theorem + the three CP3 interfaces; being filled). Axioms of the main theorem: `propext, sorryAx, Classical.choice, Quot.sound`.
 
 **Open obligations for wiring:** none (𝓝_T a.s. and Corr PSD closed in `Design/LDes.lean`).
 
