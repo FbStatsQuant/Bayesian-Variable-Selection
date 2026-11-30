@@ -39,3 +39,8 @@
   G-c `lambdaMin_eq_min_eigenvalues`. Routes differ from [P1] (min-form instead of functional calculus; determinant
   ratios by one-column matrix-determinant-lemma updates instead of Cauchy interlacing). The statements are as in [P1]; no
   step was false. Full `check.sh --allow-sorry` PASS (1 sorry, main theorem).
+- 2026-11-30 — Neon CP2a statement read (Prior, IGint, ChiSquare, Gaussian, LinAlg): MATCH-WITH-MINOR-GAPS, 9.3/10, 0
+  BLOCKING, 2 MINOR, 4 NOTE (`plan/NEON_CP2a_STATEMENT_READ.md`). Both MINORs are missing bridges for wiring X.md, not
+  wrong statements: M1 `colProj` trace = rank ≤ #columns (→ W2), M2 `s = 0` case of the N(0,s²) tail (→ W1). N2
+  (`wPrior_ge` export) and N3 (rectangular isometry `Uᵀ`, the contrast map) are queued for the Lemma X wiring. N1 and N4
+  need no action.

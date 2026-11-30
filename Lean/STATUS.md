@@ -20,3 +20,5 @@
 | `PAPER_DELTA.md` | started: D1, D2, D3, S1 |
 
 `sorry` count: 1 (the main theorem; proof modules being filled). Axioms of the main theorem: `propext, sorryAx, Classical.choice, Quot.sound`.
+
+**Open follow-ups (from Neon CP2a):** M1 `colProj` trace/rank bridge (W2, after Design/B2); M2 `s = 0` Gaussian tail (W1, after B1); N2 `wPrior_ge`; N3 rectangular isometry `Uᵀ` for the contrast map (with Lemma X wiring).
