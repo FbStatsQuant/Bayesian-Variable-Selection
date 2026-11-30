@@ -25,9 +25,10 @@ cross-validation with the one-standard-error rule; \emph{SCAD} \citep{FanLi2001}
 $a=3.7$, penalty minimising the tenfold cross-validation error; \emph{BAS} \citep{ClydeGhoshLittman2011}, the MC3
 sampler \citep{RafteryMadiganHoeting1997} with the Zellner--Siow prior \citep{ZellnerSiow1980}, a $\BB(1,1)$ model
 prior and $180{,}000$ steps; \emph{SuSiE} \citep{WangSarkarCarbonettoStephens2020} with $L=20$ single effects; and
-\emph{ASI}, the adaptive MCMC sampler of \citet{GriffinLatuszynskiSteel2021}, with their code and their settings for
-this design ($\Normal(0,9\sigma^2)$ priors on the active coefficients, prior expected model size $10$, $25$ chains of
-$6{,}000$ iterations, the first $2{,}000$ discarded). For BAS, SuSiE and ASI the selected model is the median
+\emph{ASI}, the adaptive MCMC sampler of \citet{GriffinLatuszynskiSteel2021}, with their code and their prior for
+this design ($\Normal(0,9\sigma^2)$ priors on the active coefficients, prior expected model size $10$), run as in the
+code of \citet{LiangLivingstoneGriffin2022} for this design: $25$ chains of $6{,}000$ iterations, the first $2{,}000$
+discarded. For BAS, SuSiE and ASI the selected model is the median
 probability model, as for SMC-BVS; for the lasso and SCAD it is the set of nonzero coefficients, and since
 cross-validation targets prediction error, these two rows show what the default tuning gives for support recovery,
 not the best that the penalties can do. The methods use different priors or penalties, so the comparison is of

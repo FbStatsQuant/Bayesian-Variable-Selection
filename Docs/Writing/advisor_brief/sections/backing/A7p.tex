@@ -12,11 +12,13 @@ units of Assumption~\ref{a:th-bs}, exceeds $\sqrt{\log(p\sqrt n)/n}$ by the fixe
 example above shows that Assumption~\ref{a:th-nec} alone is not enough; we do not claim that a fixed floor is needed.
 % DESIGN FACT: same eigenvalue bound as in the A5 block; it holds for every set, so phi^2 = 0.25, phi = 0.5.
 In the data simulation part~(a) holds with $\varphi^2=0.25$, for groups of any size.
-\emph{Part~(b)}: $\sqrt{\log p/n}$ is the order below which no method can recover the support uniformly over the
-unknown support locations, for Gaussian designs, when $p$ grows polynomially \citep{WainwrightIT2009}. The extra
+\emph{Part~(b)}: $\sqrt{\log p/n}$ is the order below which no method can recover the support for i.i.d.\ standard
+Gaussian designs and a support drawn at random \citep[Thm.~2]{WainwrightIT2009}; with $p$ polynomial in $n$,
+$\log(p/\sz)$ is of the order of $\log p$. The extra
 $\tfrac12\log n$ inside the root is the price of the unit-information prior. The sum $\log p+\tfrac12\log n$ per
 predictor is the form of the penalty of the extended BIC with $\gamma=1$ \citep{ChenChen2008}, and a threshold of the
-same order, $\log(\sqrt n\vee p)$, appears in the signal condition~4.4 of \citet{NarisettyHe2014}.
+same order, $\log(\sqrt n\vee p)$, appears in condition~4.4 of \citet{NarisettyHe2014}, which
+they call identifiability and which also bounds the signal from below.
 % NUMBERS: Docs/Writing/paper_smcbvs/figures/tables/supp_s1_exact.tex (SMC-BVS column).
 % DESIGN FACT: b_min = 2 SNR sqrt(log p / n), phi = 0.5, so phi b_min / sqrt(log(p sqrt n)/n)
 %   = SNR sqrt(log p / log(p sqrt n)) = SNR x {0.816, 0.856, 0.802, 0.844} at (n,p) = (500,500), (500,5000),

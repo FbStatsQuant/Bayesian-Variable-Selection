@@ -11,7 +11,7 @@ predictors are jointly Gaussian with $\Var(x_{\mathcal C})$ nonsingular,
 % DESIGN FACT: the simulated rows are N_p(0, Sigma) with Sigma nonsingular (eigenvalues >= 0.25), so every subset of
 % columns is a candidate set of this kind.  This is a statement about the law; no such fit was run.
 for instance for the design of the data simulation with any of its columns left out. We ask for a Gaussian residual
-because, in high dimension, misspecification of the error law can make Bayesian linear regression overfit, as
-\citet{GrunwaldVanOmmen2017} show empirically. The assumption is sufficient for the proofs; we do not claim it is
+because, in high dimension, misspecified noise, such as noise whose variance depends on the
+predictors, can make Bayesian linear regression overfit, as \citet{GrunwaldVanOmmen2017} show empirically. The assumption is sufficient for the proofs; we do not claim it is
 necessary.
 

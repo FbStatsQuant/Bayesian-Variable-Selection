@@ -1,6 +1,6 @@
 # Advisor brief: citation audit
 
-**Owner order via HQ: check that nothing the brief says about any paper is made up.** The audit is read-only, and no edit has been made to the brief.
+**Owner order via HQ: check that nothing the brief says about any paper is made up.** The audit itself was read-only. HQ then adopted the proposed fixes, and they are applied in brief v6 (not yet committed).
 
 - **Audited**
   - v5 as sent: `writing/main @ aa568f5d`, `Docs/Writing/advisor_brief/`. This covers the sections, the generated `sections/backing/A*.tex`, `refs.bib` and `refs_extra.bib`.
@@ -13,10 +13,10 @@
 
 | Verdict | Prose attributions (C01–C44) | Source comments (S01–S10) |
 |---|---|---|
-| SUPPORTED | 35 | 4 (S01–S04) |
+| SUPPORTED | 37 | 4 (S01–S04) |
 | PARTLY | 7 (C14, C26, C27, C31, C33, C36, C44) | 1 (S10) |
 | NOT SUPPORTED | 0 | 0 |
-| CANNOT CHECK | 2 (C11, C12: no PDF) | — |
+| CANNOT CHECK | 0 | — |
 | Comment-only findings | — | S05–S09: process or bib notes (see below) |
 
 - **Nothing in the brief is made up.** Every attribution was checked against the paper, and each one points to a real passage that says what the brief uses it for.
@@ -29,7 +29,7 @@
   5. C33: Narisetty & He's condition 4.4 is named "Identifiability", not a signal condition.
   6. C36: Grünwald & van Ommen's misspecification is heteroskedasticity.
   7. C44: Song & Liang's "converse" is an unproved remark, not their discussion.
-- **Missing PDFs.** Raftery, Madigan & Hoeting (1997) and Zellner & Siow (1980) could not be fetched from open sources. The owner is fetching them. Clyde et al. (2011) cite both papers for the same purposes as the brief, so C11 and C12 are low risk.
+- **C11 and C12 (added later).** The open sources had no copy of Raftery, Madigan & Hoeting (1997) or Zellner & Siow (1980), so the owner supplied both PDFs. A sixth verifier (V6) then checked C11 and C12 against them. Both are SUPPORTED, and neither needs a wording change.
 - **Reference entries:** see the last section.
 
 ## Proposed fixes (PARTLY verdicts only)
@@ -68,8 +68,8 @@ Brief locations give the file under `Docs/Writing/advisor_brief/sections/` at `a
 | C08 | simulation.tex:24-25, p. 1 | SCAD (Fan & Li 2001), a = 3.7 | JASA 96, printed pp. 1350–1351, 1356 | "We call this penalty function the smoothly clipped absolute deviation (SCAD) penalty."; "the choice of a = 3.7 is very reasonable" | SUPPORTED | — |
 | C09 | simulation.tex:24, p. 1 | ncvreg (Breheny & Huang 2011) | AoAS 5(1), arXiv copy, p. 2 | "We provide implementations of these algorithms through the publicly available R package, ncvreg" | SUPPORTED | — |
 | C10 | simulation.tex:25, p. 1 | BAS (Clyde et al. 2011) | preprint, p. 1 (abstract) and p. 22 | "we introduce a Bayesian adaptive sampling algorithm (BAS) … The algorithm is implemented in the R package BAS available at CRAN." | SUPPORTED | optional: "run with its MCMC option" |
-| C11 | simulation.tex:25-26, p. 1 | MC3 sampler (Raftery et al. 1997) | **No PDF.** Indirect: Clyde et al. preprint p. 14 | Clyde et al.: "the MCMC Model Composition or MC3 algorithm of Madigan and York (1995) and Raftery et al. (1997) uniformly selects a coordinate j at random" | CANNOT CHECK. The indirect evidence fits the brief's use. | Recheck when the owner's PDF arrives. Optional: also cite Madigan & York (1995). |
-| C12 | simulation.tex:26, p. 1 | Zellner–Siow prior (Zellner & Siow 1980) | **No PDF.** Indirect: Clyde et al. preprint pp. 4, 22 | Clyde et al.: "the BAS package also includes mixtures of g-priors such as the well-known Zellner and Siow (1980) Cauchy prior distribution" | CANNOT CHECK. The indirect evidence fits the brief's use. | Recheck when the owner's PDF arrives. |
+| C11 | simulation.tex:25-26, p. 1 | MC3 sampler (Raftery et al. 1997) | Raftery, Madigan & Hoeting 1997 (JASA journal version), Sec. 4.2, printed p. 182 / PDF p. 5; abstract, printed p. 179 / PDF p. 2 | "we adopt the MCMC model composition (MC3) methodology of Madigan and York (1995) … we define a neighborhood nbd(M) for each M ∈ M that consists of the model M itself and the set of models with either one variable more or one variable fewer than M. … accepted with probability min{1, Pr(M'\|D)/Pr(M\|D)}." The abstract says they apply MC3 "to linear regression models". | SUPPORTED. The paper describes MC3 for linear regression and credits Madigan & York (1995) with it. The brief does not say they invented it. | None. Optional: also cite Madigan & York (1995). |
+| C12 | simulation.tex:26, p. 1 | Zellner–Siow prior (Zellner & Siow 1980) | Zellner & Siow 1980 (scan of the journal pages), eq. (3.7b), printed p. 591 / PDF p. 7 | "the prior pdf for β given σ is in the form of a k-dimensional multivariate Cauchy probability density function with zero location vector and matrix X'X/n" | SUPPORTED. This is the Zellner–Siow Cauchy prior. The paper builds it for testing β = 0 against β ≠ 0. Using it as the prior on the coefficients of each model in variable selection is the later standard use, which BAS implements. | None. |
 | C13 | simulation.tex:27, p. 1 | SuSiE (Wang et al. 2020) with L single effects | JRSSB 82, early-view copy, pp. 7, 25 | "introduce multiple single-effect vectors b1, …, bL and construct the overall effect vector b as the sum of these single effects"; "SuSiE is implemented in the R package susieR" | SUPPORTED | — |
 | C14 | simulation.tex:28-30, p. 1 | ASI with Griffin's "code and their settings for this design": N(0,9σ²), prior size 10, 25 chains of 6,000 iterations, first 2,000 discarded | Griffin printed p. 11 (prior) and p. 12 (Table 1: 5 and 25 chains). The 6,000 and 2,000 are in the authors' PARNI repository (Liang et al.), in its simulation example for this design. | Griffin: "We use the prior in (1) with Vγ = 9I and h = 10/p, implying a prior mean model size of 10."; Table 1: "5 chains … 25 chains". PARNI `R/simulation/simulation_example.R`, ASI block: "N = 6000, Nb = 2000, … n_chain = 25" | PARTLY. The prior is Griffin's. 25 chains is one of Griffin's two settings. The iteration counts are not in Griffin's paper, supplement or code; they are in Liang et al.'s code. | See fix table. |
 | C15 | simulation.tex:48-49, p. 3 | Wilson 95% intervals (Wilson 1927) | JASA 22, printed pp. 209, 211 (scan) | "the criterion … (p0−p)² = λ²pq/n … is quadratic in p and may be solved to find p" | SUPPORTED. "95%" is the brief's choice of λ. | — |
@@ -134,7 +134,7 @@ All 24 entries were checked against Crossref (`api.crossref.org`) and against th
 | refs.bib:38 comment (S08) | "Article number 84 (no page range)" is right: Crossref gives article 84, issue 5, and no pages. | OK | — |
 | refs.bib:185 comment (S07) | A stale internal note; the entry itself is correct. | Stale | Delete. |
 | ShinBhattacharyaJohnson2018 | Crossref's own record has garbled authors and no volume, issue or pages. The bib matches the journal PDF. | OK | Do not "correct" it to Crossref. |
-| The other 20 entries | Authors, year, title, journal, volume, issue, pages and DOI all agree with Crossref and the PDF. ZellnerSiow1980 and RafteryMadiganHoeting1997 were checked against Crossref only. | OK | — |
+| The other 20 entries | Authors, year, title, journal, volume, issue, pages and DOI all agree with Crossref and the PDF. ZellnerSiow1980 and RafteryMadiganHoeting1997 were checked against Crossref first and then against the owner's PDFs (V6). Every Raftery et al. field matches the publisher's cover page. For Zellner & Siow the scan confirms the authors, the title and pp. 585–603. It has no journal header, so the journal, volume, issue, year and DOI rest on Crossref alone. | OK | — |
 
 ## Sources and versions used
 
@@ -162,7 +162,9 @@ All 24 entries were checked against Crossref (`api.crossref.org`) and against th
   - Wang et al. 2020 (early-view copy)
 
   Their section and condition numbers are checked in those versions only.
-- **No PDF:** Raftery, Madigan & Hoeting 1997, and Zellner & Siow 1980. The owner is fetching them.
+- **Supplied by the owner:**
+  - Raftery, Madigan & Hoeting 1997: the JASA journal version.
+  - Zellner & Siow 1980: a scan of the journal pages, printed pp. 585–603.
 
 ## Method and agents
 
@@ -170,10 +172,11 @@ All 24 entries were checked against Crossref (`api.crossref.org`) and against th
   - The lead spot-checked all eight PARTLY verdicts (C14, C26, C27, C31, C33, C36, C44 and S10) against the PDFs or code.
   - For C14, the lead found the source of the run lengths in the authors' PARNI repository.
 - **PDF fetching:** one Sonnet 5.5 worker.
-- **Verification:** five fresh Sonnet 5.5 verifiers, none of them the fetcher:
+- **Verification:** six fresh Sonnet 5.5 verifiers, none of them the fetcher:
   - V1: Song & Liang
   - V2: the design papers
   - V3: the theory papers
   - V4: the methods and lasso papers
   - V5: the reference entries against Crossref
+  - V6, added later: C11 and C12, checked against the PDFs the owner supplied
 - **Account:** every agent ran on the Claude Work account (provider instance `claudeAgent`).

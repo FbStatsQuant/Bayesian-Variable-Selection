@@ -4,8 +4,9 @@ predictor keeps, after linear regression on the others, a residual variance of a
 Correlations may approach $1$, but no faster than $1-c_\psi/n$, and there is no upper bound on the eigenvalues, so
 strong common factors are allowed.
 
-\paragraph{Backing.} Other conditions of this type also let the floor tend to zero: \citet{BickelRitovTsybakov2009}
-and \citet{NarisettyHe2014} use sample floors of order $1/\log n$ and $p^{-\kappa}$. Ours is of order $1/n$, the scale
+\paragraph{Backing.} Other conditions of this type also let the floor tend to zero: \citet[Sec.~4]{BickelRitovTsybakov2009}
+allow a sample floor of order $1/\log n$ on groups of size $s\log n$ (with bounded largest eigenvalues), and
+\citet{NarisettyHe2014} one of order $p^{-\kappa}$. Ours is of order $1/n$, the scale
 of the unit ridge in the prior of the coefficients; a fixed floor is a special case.
 % DESIGN FACT: Sigma_jk = rho^|j-k| is a correlation matrix with eigenvalues in [(1-rho)/(1+rho), (1+rho)/(1-rho)]
 % for every p (range of its spectral density), and a principal submatrix has no smaller eigenvalue (interlacing).

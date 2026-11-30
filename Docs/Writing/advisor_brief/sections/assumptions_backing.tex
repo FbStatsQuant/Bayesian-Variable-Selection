@@ -60,7 +60,9 @@ a normal variable with the same variance, up to the fixed factor $L$.
 data simulation, and for rows $x=m+\Lambda\xi$ in which $\xi$ has independent standardised coordinates bounded by a
 fixed constant. It plays the role of Condition~1 of \citet{SongLiang2015}, which bounds exponential moments of
 combinations of a few predictors on an absolute scale; we scale the bound by the variance of each combination, as in
-\citet{RudelsonZhou2013}. The two conditions differ, and neither is weaker.
+\citet{RudelsonZhou2013}. The two conditions differ and are not nested in general:
+Condition~1 is an absolute bound at one scale, for up to $\bar r_n$ predictors; ours is scaled by the variance, for
+every $t$, for up to $c\log n$ predictors.
 
 % END A4
 
@@ -71,8 +73,9 @@ predictor keeps, after linear regression on the others, a residual variance of a
 Correlations may approach $1$, but no faster than $1-c_\psi/n$, and there is no upper bound on the eigenvalues, so
 strong common factors are allowed.
 
-\paragraph{Backing.} Other conditions of this type also let the floor tend to zero: \citet{BickelRitovTsybakov2009}
-and \citet{NarisettyHe2014} use sample floors of order $1/\log n$ and $p^{-\kappa}$. Ours is of order $1/n$, the scale
+\paragraph{Backing.} Other conditions of this type also let the floor tend to zero: \citet[Sec.~4]{BickelRitovTsybakov2009}
+allow a sample floor of order $1/\log n$ on groups of size $s\log n$ (with bounded largest eigenvalues), and
+\citet{NarisettyHe2014} one of order $p^{-\kappa}$. Ours is of order $1/n$, the scale
 of the unit ridge in the prior of the coefficients; a fixed floor is a special case.
 % DESIGN FACT: Sigma_jk = rho^|j-k| is a correlation matrix with eigenvalues in [(1-rho)/(1+rho), (1+rho)/(1-rho)]
 % for every p (range of its spectral density), and a principal submatrix has no smaller eigenvalue (interlacing).
@@ -115,11 +118,13 @@ units of Assumption~\ref{a:th-bs}, exceeds $\sqrt{\log(p\sqrt n)/n}$ by the fixe
 example above shows that Assumption~\ref{a:th-nec} alone is not enough; we do not claim that a fixed floor is needed.
 % DESIGN FACT: same eigenvalue bound as in the A5 block; it holds for every set, so phi^2 = 0.25, phi = 0.5.
 In the data simulation part~(a) holds with $\varphi^2=0.25$, for groups of any size.
-\emph{Part~(b)}: $\sqrt{\log p/n}$ is the order below which no method can recover the support uniformly over the
-unknown support locations, for Gaussian designs, when $p$ grows polynomially \citep{WainwrightIT2009}. The extra
+\emph{Part~(b)}: $\sqrt{\log p/n}$ is the order below which no method can recover the support for i.i.d.\ standard
+Gaussian designs and a support drawn at random \citep[Thm.~2]{WainwrightIT2009}; with $p$ polynomial in $n$,
+$\log(p/\sz)$ is of the order of $\log p$. The extra
 $\tfrac12\log n$ inside the root is the price of the unit-information prior. The sum $\log p+\tfrac12\log n$ per
 predictor is the form of the penalty of the extended BIC with $\gamma=1$ \citep{ChenChen2008}, and a threshold of the
-same order, $\log(\sqrt n\vee p)$, appears in the signal condition~4.4 of \citet{NarisettyHe2014}.
+same order, $\log(\sqrt n\vee p)$, appears in condition~4.4 of \citet{NarisettyHe2014}, which
+they call identifiability and which also bounds the signal from below.
 % NUMBERS: Docs/Writing/paper_smcbvs/figures/tables/supp_s1_exact.tex (SMC-BVS column).
 % DESIGN FACT: b_min = 2 SNR sqrt(log p / n), phi = 0.5, so phi b_min / sqrt(log(p sqrt n)/n)
 %   = SNR sqrt(log p / log(p sqrt n)) = SNR x {0.816, 0.856, 0.802, 0.844} at (n,p) = (500,500), (500,5000),
@@ -162,8 +167,8 @@ predictors are jointly Gaussian with $\Var(x_{\mathcal C})$ nonsingular,
 % DESIGN FACT: the simulated rows are N_p(0, Sigma) with Sigma nonsingular (eigenvalues >= 0.25), so every subset of
 % columns is a candidate set of this kind.  This is a statement about the law; no such fit was run.
 for instance for the design of the data simulation with any of its columns left out. We ask for a Gaussian residual
-because, in high dimension, misspecification of the error law can make Bayesian linear regression overfit, as
-\citet{GrunwaldVanOmmen2017} show empirically. The assumption is sufficient for the proofs; we do not claim it is
+because, in high dimension, misspecified noise, such as noise whose variance depends on the
+predictors, can make Bayesian linear regression overfit, as \citet{GrunwaldVanOmmen2017} show empirically. The assumption is sufficient for the proofs; we do not claim it is
 necessary.
 
 % END A9p
