@@ -68,3 +68,16 @@ method and data; method and prior unchanged; start concentration π₀(S₀) →
 - 2026-12-01 Lead: hypothesis slot → (H-visit): share of particles never visiting S₀ between bridge end and end of
   burn-in → 0 (measured b at finite n). Refined recommendation sent to Manager. Astra resumed for astra/OBSTRUCTIONS.md
   (O1 barrier, O2 two-null trap, O3 R-mark failure; supplement-ready; assembly under (H-visit)). Fable told.
+- 2026-12-01 Astra → Lead: astra/OBSTRUCTIONS.md at 22d0d0b8 (O1 barrier, O2 two-null trap for every pre-data q;
+  fails for q = π(·|D); O3 R-mark failure; six-line assembly under (H-visit)).
+- 2026-12-01 Fable → Lead: F4 partial at e72d0816: fable/PROOF_PLAN.md (fixed parts; (H-visit) slot; IC-1..IC-5
+  implementation clause), ENGINE_MAP updates (label-major: code read + stored tests at p ≤ 300 only; class-A score =
+  coded score in exact arithmetic), CITATIONS (C5 retired, C10 BLM). Flags: (H-visit) is close to the conclusion; the
+  finite-n bounds are vacuous on every stored data set (Π(S₀|D) small) — the owner's stated concern.
+- 2026-12-01 Lead: response to the vacuity flag: finite-n route through the exact PIP margin with a posterior-only local
+  equilibration condition (Loc) on the shell G_r. Astra resumed for astra/SHELL.md. ENG_REQUEST Addendum A: E3 item 6
+  (per-particle visit flag; G_r shares) and E1 item 5 (pairwise null interactions in the shell).
+- 2026-12-01 Lead: citation checks launched (5 Sonnet 5.5 checkers, one per source; brief citecheck/BRIEF.md). Results
+  in citecheck/RESULTS.md: Hoeffding CONFIRMED (Thm 2 = (2.6), p. 16; Astra's (2.10) wrong); BLM Thm 5.6
+  CONFIRMED-WITH-CORRECTION (unofficial 2012 draft only; printed edition paywalled → owner); Griffin et al. CONFIRMED;
+  HTT CONFIRMED (grid not factorial); YWJ pending.

@@ -117,3 +117,27 @@ acceptable substitute for E3 items 1–2, with items 3 and 5 on R1c only.
 
 E1 and E2 first (no SMC; they let us check the candidate assumption). Then E3 on 903 (or R1c), then E4 on 903 and
 S2_090 rep 1, then the rest. Partial deliveries are welcome; each delivery should name the commit/paths it lands in.
+
+## 5. Addendum A (2026-12-01, same day): two additions, both for the theorem's two hypotheses
+
+The theory has converged on two hypotheses: (i) **discovery**: most particles reach the neighbourhood of S₀ by the end
+of burn-in; (ii) **local equilibration**: near S₀ the posterior's null predictors interact weakly, so a few rounds
+equilibrate the particles there. (i) can only be measured on runs; (ii) is a property of the posterior that a static
+scan can check.
+
+**E3, add item 6 (per-particle visit flags; tests (i)).** For every particle of the logged island, record a flag
+"was at S₀ at some elementary step (any label position) between the end of the bridge and the end of burn-in", and,
+at the bridge end and at each burn-in round end, whether the particle contains every true predictor and how many
+nulls it holds (so that the share in G_r = {S₀ ∪ V : |V| ≤ r}, r = 0, 1, 2, 3, can be computed). Round-end counts at S₀
+(item 1) are only a lower bound on the visiting share; the flag is the quantity the theorem uses.
+
+**E1, add item 5 (pairwise null interactions in the shell; tests (ii)).** At base S₀, for the top 200 nulls k by Δ₁
+(adding k to S₀), and for every pair (k, l) with k in that top 200 and l either in that top 200 or among k's
+neighbour-graph neighbours N(k) (the engine's B ≤ 16 neighbours): the interaction
+I(k,l) = F(S₀∪{k,l}) − F(S₀∪{k}) − F(S₀∪{l}) + F(S₀), together with F(S₀∪{k}) − F(S₀) and F(S₀∪{l}) − F(S₀).
+Also, for the 20 pairs with the largest |I(k,l)|, the same at bases S₀ ∪ {m} for the top 5 single nulls m.
+Format: one CSV per data set (k, l, I, Δ₁(k), Δ₁(l), whether l ∈ N(k)). Priority: right after E1 items 1–2, on
+the 1M successes (901 shuffled, 902, 903), then S2_090 rep 1 and S1_07 rep 2.
+Why: a large positive I(k,l) between two nulls is the signature of a "two-null trap" (two correlated nulls that jointly
+fit noise and hold each other in); the theorem's local condition excludes it, and this scan is how we check it holds
+in our data.
