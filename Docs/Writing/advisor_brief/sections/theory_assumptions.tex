@@ -1,32 +1,10 @@
 % sections/theory_assumptions.tex -- the assumptions. Formal statements verbatim from the paper's Section 3;
-% each is followed by its block (Intuition / Backing)
+% each is followed by its block (Backing)
 % (written in sections/assumptions_backing.tex, split into sections/backing/ by scripts/split_backing.py).
 
 \subsection{Assumptions}\label{sec:theory-assumptions}
 
-Table~\ref{tab:amap} gives the ten assumptions in one line each and the results that use them. Each assumption is then
-stated exactly as in the paper and followed by its intuition and its backing.
-
-\begin{table}[!htb]
-\centering\footnotesize
-\caption{The assumptions in one line each, and the results that use them.}\label{tab:amap}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.44\linewidth}>{\raggedright\arraybackslash}p{0.23\linewidth}@{}}
-\toprule
-Assumption & In one line & Used by \\
-\midrule
-\ref{a:th-gl} Gaussian linear model & linear mean, independent Gaussian noise, random design & Theorems~\ref{thm:th-dist}, \ref{thm:th-select}; Cor.~\ref{cor:th-fixed} \\
-\ref{a:th-sparse} Sparsity & at most a fixed number $s$ of true predictors & same \\
-\ref{a:th-dim} Dimension & $2\le p\le n^A$ & same \\
-\ref{a:th-subg} Sub-Gaussian predictors & combinations of a few standardised predictors have Gaussian-type tails & same; Cor.~\ref{cor:th-many} \\
-\ref{a:th-nec} No near-exact collinearity & on small sets, correlation eigenvalues at least $c_\psi/n$ & same; Cor.~\ref{cor:th-many} \\
-\ref{a:th-bs} Bounded effects & standardised effects at most $\bar b$: the signal-to-noise ratio does not grow & same; Cor.~\ref{cor:th-many} \\
-\ref{a:th-id} Identifiability and signal & (a) a fixed floor $\varphi^2$ on small sets containing $\Sz$; (b) beta-min & (a): Theorem~\ref{thm:th-select}(a), Cor.~\ref{cor:th-fixed}; (a)+(b): Theorem~\ref{thm:th-select}(b); Cor.~\ref{cor:th-many}(ii) \\
-\ref{a:th-mom} Fixed candidate dimension & fixed candidate set and law, finite second moments & Theorem~\ref{thm:th-mis} \\
-\ref{a:th-mis} Gaussian residual given the candidates & the candidate problem is Gaussian and linear & Cor.~\ref{cor:th-many} \\
-\ref{a:th-sparse-c} Sparse pseudo-true model & the best linear predictor uses a few candidates & Cor.~\ref{cor:th-many} \\
-\bottomrule
-\end{tabular}
-\end{table}
+Each assumption is stated as in the paper, with a short backing.
 
 \subsubsection*{Model and design}
 
@@ -73,13 +51,7 @@ There is a fixed $\bar b>0$ with $b_j\le\bar b$ for every $j$, where $b_j$ is th
 
 \subsubsection*{Selection}
 
-Density consistency does not imply selection: a true predictor can be replaced by a combination of other predictors
-with almost the same fit. Take two predictors with correlation $1-c/n$; they satisfy Assumption~\ref{a:th-nec}. When
-the true effect is on one of them and is of the order $\sqrt{\log(p\sqrt n)/n}$ of the signal condition below, the
-Kullback--Leibler divergence over $n$ observations between ``the effect is on $x_1$'' and ``the effect is on $x_2$''
-is $c\,\bbmin^2\to0$. No method can tell the two apart, so a signal condition with Assumption~\ref{a:th-nec} alone
-cannot give selection. The next assumption therefore adds a fixed floor, but only on a small window around the true
-model. Let
+Let
 \[
   j_0:=\lceil(2A+1)\sz\rceil+1 .
 \]
@@ -104,10 +76,9 @@ model. Let
 
 \subsubsection*{Misspecification}
 
-Suppose the method is run on the response and a set $\mathcal C\subseteq\{1,\dots,p\}$ of candidate predictors, and
-that the working model may be wrong: $\mathcal C$ may miss some true predictors, or the response may not be Gaussian
-and linear at all. Let $\Pi(\cdot\mid\Dn^{\mathcal C})$ be the posterior computed from $(\yr,\Xr_{\mathcal C})$, with
-$p$ replaced by $\abs{\mathcal C}$. For any candidate set $\mathcal C$, the \emph{pseudo-true objects} are
+The method may be run on the response and a set $\mathcal C\subseteq\{1,\dots,p\}$ of candidate predictors, with
+a working model that may be wrong. Let $\Pi(\cdot\mid\Dn^{\mathcal C})$ be the posterior computed from
+$(\yr,\Xr_{\mathcal C})$, with $p$ replaced by $\abs{\mathcal C}$. For any candidate set $\mathcal C$, the \emph{pseudo-true objects} are
 \begin{equation}\label{eq:th-pseudo}
 \begin{gathered}
   (\alpha_{\mathcal C},\beta^{\mathcal C})=\arg\min_{\alpha,\beta}\E(\yr-\alpha-x_{\mathcal C}^\top\beta)^2,\qquad

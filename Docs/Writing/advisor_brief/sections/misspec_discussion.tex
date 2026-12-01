@@ -1,16 +1,18 @@
 % sections/misspec_discussion.tex -- advisor brief: discussion placed right after the corollary on many candidates.
-% Target length: 0.9 page with the table.  No new macros; labels of the paper (thm:th-mis, cor:th-many, a:th-*).
-% Claims about Song and Liang are those of Section 3 of the paper (cite-audited wording).
-% Lines marked "% ELEMENTARY" are examples that are not in the paper; each comment gives the computation.
+% v9: prose cut to one paragraph (owner order via HQ); the table stays, since it carries the comparison with Song and
+% Liang that the statements do not.  Claims about Song and Liang are those of Section 3 of the paper (cite-audited
+% wording).
 
-\subsection{Misspecification: what is assumed about the truth}\label{sec:brief-misspec}
+\subsection{Misspecification}\label{sec:brief-misspec}
 
-The two results answer different questions. Theorem~\ref{thm:th-mis} fixes the number of candidates and assumes no
-model for the response; Table~\ref{tab:brief-mis} sets it against \citet{SongLiang2015}. Corollary~\ref{cor:th-many}
-lets the number of candidates grow like a power of $n$ and, in exchange, asks the candidates to leave Gaussian noise
-behind.
+Theorem~\ref{thm:th-mis} fixes the number of candidates and assumes no model for the response;
+Corollary~\ref{cor:th-many} lets the number of candidates grow like a power of $n$ and, in exchange, asks the
+candidates to leave Gaussian noise behind. Table~\ref{tab:brief-mis} sets Theorem~\ref{thm:th-mis} against
+\citet{SongLiang2015}, whose Theorem~4 keeps the Gaussian linear model for the full set of predictors, so that the
+only misspecification is that some true predictors are missing. Theorem~\ref{thm:th-mis} covers, for example, a binary
+or count response, errors that are skewed or whose variance depends on the candidates, and a mean that is not linear.
 
-\begin{table}[!htb]
+\begin{table}[!h]
 \centering\small
 \caption{Misspecified models: Theorem~4 and Corollary~2 of \citet{SongLiang2015} compared with
 Theorem~\ref{thm:th-mis}.}\label{tab:brief-mis}
@@ -27,25 +29,4 @@ Support & target support included, in probability & included almost surely; exac
 \bottomrule
 \end{tabular}
 \end{table}
-
-\paragraph{How it differs from Song and Liang.} Their Theorem~4 keeps the Gaussian linear model for the full set of
-predictors, so the only misspecification is that some true predictors are missing; Theorem~\ref{thm:th-mis} drops
-that model. It also gives inclusion almost surely, not only in probability, and it excludes every other candidate
-under the moment condition~\ref{a:th-mom}(b); a remark after their Corollary~2 asserts, without proof, the same
-for the true predictors among the candidates: such a predictor is selected if and only if its coefficient in the
-projection is nonzero.
-
-\paragraph{What is assumed about the truth.} With a fixed number of candidates, very little: independent draws from
-one law with finite variances, candidates that are not exactly collinear, and a response that is not an exact linear
-function of them. The truth is replaced by a target, the population least-squares regression of the response on the
-candidates. The posterior finds this regression and, with finite fourth moments, exactly the candidates with a nonzero
-coefficient in it. With many candidates we ask more: the residual of that regression is normal noise, independent of
-the candidates. When the full model is Gaussian and linear, this means that the left-out signal is linear in the
-candidates plus independent normal noise; the candidates then follow a Gaussian linear model with shifted
-coefficients and a noise variance that is no smaller.
-
-\paragraph{What is covered.} Theorem~\ref{thm:th-mis}: a binary or count response; errors that are skewed or whose
-variance depends on the candidates; a mean that is not linear; left-out predictors of any kind.
-Corollary~\ref{cor:th-many}: a correct Gaussian linear model with jointly Gaussian predictors, some of them left out,
-% ELEMENTARY: any subset of columns of N_p(0, Sigma), Sigma nonsingular, satisfies the Gaussian-residual assumption.
-as when columns are removed from the design of the data simulation.
+\FloatBarrier

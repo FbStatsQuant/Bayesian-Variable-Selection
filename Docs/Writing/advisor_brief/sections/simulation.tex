@@ -1,87 +1,68 @@
-% sections/simulation.tex -- the data simulation (the paper's first design only).
+% sections/simulation.tex -- the data simulation (the paper's first design only).  v9: cut to design, methods,
+% tables and main results (owner order via HQ, "a normal catch-up meeting").
 % Wording from the paper's Section 2 (design, methods, measures, results), restricted to this design; every number in
 % the tables and the text comes from scripts/build_brief_tables.R, which uses the paper's data layer and checks each
 % cell against the paper's generated tables; the numbers quoted in the prose are the paper's (figures/numbers.tsv).
 
 \subsection{Design}\label{sec:sim-design}
 
-The design follows \citet[Sec.~4.1 and Table~1]{GriffinLatuszynskiSteel2021}, which is adapted from
-\citet[Sec.~3.4.1]{YangWainwrightJordan2016}; \citet{LiangLivingstoneGriffin2022} use the same design up to
-$p=50{,}000$. The rows of $\Xr$ are independent $\Normal_p(0,\Sigma)$ with $\Sigma_{jk}=0.6^{\abs{j-k}}$, the noise
-variance is $\sigs^2=1$, and the first ten coefficients are nonzero,
+The design follows \citet[Sec.~4.1 and Table~1]{GriffinLatuszynskiSteel2021}, adapted from
+\citet[Sec.~3.4.1]{YangWainwrightJordan2016}. The rows of $\Xr$ are independent $\Normal_p(0,\Sigma)$ with
+$\Sigma_{jk}=0.6^{\abs{j-k}}$, the noise variance is $\sigs^2=1$, and the first ten coefficients are nonzero,
 \begin{equation}\label{eq:sim-beta}
   \bstar=\mathrm{SNR}\sqrt{\log p/n}\;(2,-3,2,2,-3,3,-2,3,-2,3,0,\dots,0)^\top .
 \end{equation}
-Here SNR is a multiplier of the coefficients, with the noise variance fixed. We used the grid of
-\citet[Table~1]{GriffinLatuszynskiSteel2021}: $\mathrm{SNR}\in\{0.5,1,2,3\}$ and the four pairs
-$(n,p)=(500,500)$, $(500,5000)$, $(1000,500)$ and $(1000,5000)$, 16 settings in all. For each setting we simulated
-$100$ data sets and fitted every method to the same data sets (checked by an MD5 checksum of each data set). A fit
-\emph{succeeds} when the selected model $\Shat$ equals the true model exactly, $\Shat=\Sz$.
+SNR multiplies the coefficients; the noise variance is fixed. The grid is $\mathrm{SNR}\in\{0.5,1,2,3\}$ and
+$(n,p)\in\{(500,500),(500,5000),(1000,500),(1000,5000)\}$, 16 settings, with $100$ data sets each; every method is
+fitted to the same data sets. A fit \emph{succeeds} when the selected model $\Shat$ equals the true model, $\Shat=\Sz$.
 
-\paragraph{Methods.} SMC-BVS (version 3.1.1) was run with its default settings and reports the median probability
-model $\MPMhat=\{j:\PIPhat_j>1/2\}$. The five other methods were run with the package defaults except where stated:
-the \emph{lasso} \citep{Tibshirani1996} with glmnet \citep{FriedmanHastieTibshirani2010}, penalty by tenfold
-cross-validation with the one-standard-error rule; \emph{SCAD} \citep{FanLi2001} with ncvreg \citep{BrehenyHuang2011},
-$a=3.7$, penalty minimising the tenfold cross-validation error; \emph{BAS} \citep{ClydeGhoshLittman2011}, the MC3
-sampler \citep{RafteryMadiganHoeting1997} with the Zellner--Siow prior \citep{ZellnerSiow1980}, a $\BB(1,1)$ model
-prior and $180{,}000$ steps; \emph{SuSiE} \citep{WangSarkarCarbonettoStephens2020} with $L=20$ single effects; and
-\emph{ASI}, the adaptive MCMC sampler of \citet{GriffinLatuszynskiSteel2021}, with their code and their prior for
-this design ($\Normal(0,9\sigma^2)$ priors on the active coefficients, prior expected model size $10$), run as in the
-code of \citet{LiangLivingstoneGriffin2022} for this design: $25$ chains of $6{,}000$ iterations, the first $2{,}000$
-discarded. For BAS, SuSiE and ASI the selected model is the median
-probability model, as for SMC-BVS; for the lasso and SCAD it is the set of nonzero coefficients, and since
-cross-validation targets prediction error, these two rows show what the default tuning gives for support recovery,
-not the best that the penalties can do. The methods use different priors or penalties, so the comparison is of
-end-to-end variable selection. Each fit ran on a single core.
+\paragraph{Methods.} SMC-BVS (version 3.1.1) ran with its default settings. The other methods used package defaults
+except where stated: the \emph{lasso} \citep{Tibshirani1996} with glmnet \citep{FriedmanHastieTibshirani2010},
+penalty by tenfold cross-validation with the one-standard-error rule; \emph{SCAD} \citep{FanLi2001} with ncvreg
+\citep{BrehenyHuang2011}, $a=3.7$, penalty minimising the tenfold cross-validation error; \emph{BAS}
+\citep{ClydeGhoshLittman2011}, the MC3 sampler \citep{RafteryMadiganHoeting1997} with the Zellner--Siow prior
+\citep{ZellnerSiow1980}, a $\BB(1,1)$ model prior and $180{,}000$ steps; \emph{SuSiE}
+\citep{WangSarkarCarbonettoStephens2020} with $L=20$ single effects; and \emph{ASI}, the adaptive MCMC sampler of
+\citet{GriffinLatuszynskiSteel2021}, with their code and prior, run as in the code of
+\citet{LiangLivingstoneGriffin2022}: $25$ chains of $6{,}000$ iterations, the first $2{,}000$ discarded. SMC-BVS,
+BAS, SuSiE and ASI select the median probability model $\{j:\PIPhat_j>1/2\}$; the lasso and SCAD select the nonzero
+coefficients. Each fit ran on a single core.
 
 \subsection{Results}\label{sec:sim-results}
 
 \begin{table}[tbp]\centering\small
-\caption{The data simulation: number of data sets, out of $100$, with $\Shat=\Sz$ (exact recovery). The SMC-BVS
-column is shaded. In each row the largest count is in bold, and every method that reaches it is in bold (ties);
-rows in which no method recovers $\Sz$ have no bold entry. $^\dagger$: the setting contains SMC-BVS fits that hit the
-$24$-hour limit and were rerun (see text); counting those fits as failures gives \briefdagger.}\label{tab:sim-exact}
+\caption{Number of data sets, out of $100$, with $\Shat=\Sz$. SMC-BVS is shaded; the largest count in each row is in
+bold, ties included, unless it is $0$. $^\dagger$: the setting contains SMC-BVS fits that hit the $24$-hour limit and were rerun with
+the same data and seeds; counting those fits as failures gives \briefdagger.}\label{tab:sim-exact}
 \input{tables/brief_exact}
 \end{table}
 
 \begin{figure}[tbp]\centering
 \includegraphics[width=\textwidth]{figures/fig_exact}
-\caption{The data simulation, by $(n,p)$: number of data sets, out of $100$, with $\Shat=\Sz$ (the values of
-Table~\ref{tab:sim-exact}), against SNR, with Wilson $95\%$ intervals \citep{Wilson1927}. Points are offset
-horizontally; at $\mathrm{SNR}\ge2$ the difference between SMC-BVS and ASI is smaller than the intervals, and the
-paired counts are in the text.}\label{fig:sim-exact}
+\caption{Exact recovery (Table~\ref{tab:sim-exact}) against SNR, by $(n,p)$, with Wilson $95\%$ intervals
+\citep{Wilson1927}.}\label{fig:sim-exact}
 \end{figure}
 
 \begin{table}[tbp]\centering\footnotesize\setlength{\tabcolsep}{3.2pt}
-\caption{The data simulation: mean number of false positives $\abs{\Shat\setminus\Sz}$ and of false negatives
-$\abs{\Sz\setminus\Shat}$ per fit, over the $100$ data sets of each setting with $\mathrm{SNR}\ge2$ (the
-settings with $\mathrm{SNR}\le1$ are summarised in the text). In each row the smallest value of each
-measure, at two decimals, is in bold, ties included. SMC is SMC-BVS (shaded).}\label{tab:sim-fpfn}
+\caption{Mean number of false positives $\abs{\Shat\setminus\Sz}$ and of false negatives $\abs{\Sz\setminus\Shat}$
+per fit, settings with $\mathrm{SNR}\ge2$. The smallest value of each measure in each row, at two decimals, is in
+bold, ties included. SMC is SMC-BVS (shaded).}\label{tab:sim-fpfn}
 \input{tables/brief_fpfn}
 \end{table}
 
-Table~\ref{tab:sim-exact} and Figure~\ref{fig:sim-exact} give exact recovery, and Table~\ref{tab:sim-fpfn} the errors behind it. There are two
-regimes.
-\begin{itemize}
-  \item \emph{Strong signal, $\mathrm{SNR}\ge2$.} SMC-BVS recovers $\Sz$ in $92$ to $98$ of the $100$ data sets of
-  every setting, $\briefsmcexact$ of $800$ in all, with no trend in $(n,p)$; ASI recovers $\briefasiexact$ of the
-  same $800$, and is ahead in each of these eight settings, by one to four data sets. Paired by data set, SMC-BVS succeeded and ASI missed in $1$, and
-  the reverse happened in $15$ (exact McNemar test, $p<0.001$). BAS recovers $305$ and $352$ of $400$ at
-  $\mathrm{SNR}=2$ and $3$. SuSiE equals ASI at $\mathrm{SNR}=3$ ($391$ of $400$) but recovers $164$ of $400$ at
-  $\mathrm{SNR}=2$. Nearly all misses of SMC-BVS add one variable ($0.05$ false positives and fewer than $0.01$ false
-  negatives per fit). The lasso never recovers $\Sz$, and SCAD does so only at $\mathrm{SNR}=3$.
-  \item \emph{Weak signal, $\mathrm{SNR}\le1$.} No method recovers $\Sz$, apart from one BAS fit among the $800$ data
-  sets; the methods differ in how much they miss. At $\mathrm{SNR}=1$ SMC-BVS makes $0.01$ false selections per fit and misses
-  $7.65$ of the ten true predictors; ASI misses $7.08$ and BAS $6.59$. When the signal is weak, SMC-BVS is more
-  conservative than ASI and BAS.
-\end{itemize}
-Over all 16 settings the lasso and SCAD select $22.2$ and $23.2$ false positives per fit, against $0.03$ for
-SMC-BVS and for ASI.
+At $\mathrm{SNR}\ge2$, SMC-BVS recovers $\Sz$ in $92$ to $98$ of the $100$ data sets of every setting,
+$\briefsmcexact$ of $800$ in all (Table~\ref{tab:sim-exact}, Figure~\ref{fig:sim-exact}). ASI recovers
+$\briefasiexact$ and is ahead in each of these eight settings, by one to four data sets; paired by data set, SMC-BVS
+alone succeeded in $1$ and ASI alone in $15$ (exact McNemar test, $p<0.001$). BAS recovers $305$ and $352$ of $400$
+at $\mathrm{SNR}=2$ and $3$; SuSiE recovers $391$ of $400$ at $\mathrm{SNR}=3$ and $164$ at $\mathrm{SNR}=2$. Nearly
+all misses of SMC-BVS add one variable (Table~\ref{tab:sim-fpfn}). The lasso never recovers $\Sz$, and SCAD does so
+only at $\mathrm{SNR}=3$. At $\mathrm{SNR}\le1$ no method recovers $\Sz$, apart from one BAS fit among the $800$ data
+sets; at $\mathrm{SNR}=1$ SMC-BVS makes $0.01$ false selections per fit and misses $7.65$ of the ten true predictors,
+against $7.08$ for ASI and $6.59$ for BAS, so it is more conservative than both.
 
-% WHY THE LASSO SCORES 0 -- numbers: the paper's figures/numbers.tsv (lasso_cv, snr2/snr3: FP 35.79/52.30,
-% FN 0.85/0.01, rec 0.91/1.00; other designs, strongest signal nu = 6: exact 64/1200, also the paper's Sec. 2 text),
-% and the per-fit records through sim_data.R (all ten true predictors kept: 207/400 at SNR 2, 396/400 at SNR 3; mean
-% |S-hat| = 44.94 and 62.29, i.e. 4.5 and 6.2 times |S0| = 10).  Citations, checked in the published articles:
+% WHY THE LASSO SCORES 0 -- numbers: the paper's figures/numbers.tsv (lasso_cv, snr2/snr3: FP 35.79/52.30), and the
+% per-fit records through sim_data.R (all ten true predictors kept: 396/400 at SNR 3).  Citations, checked in the
+% published articles:
 % Meinshausen and Buhlmann (2006), Sec. 2.2, after Proposition 1: "It follows from the proof of Proposition 1 that
 %   many noise variables are included in the neighborhood estimate with the prediction-oracle solution." and "If the
 %   penalty is chosen larger than the prediction-optimal value, consistent neighborhood selection is possible with
@@ -89,29 +70,16 @@ SMC-BVS and for ASI.
 %   lambda_oracle is obtained by the cross-validated choice lambda_cv."
 % Leng, Lin and Wahba (2006), abstract, p. 1273: "We show that, when the prediction accuracy is used as the criterion
 %   to choose the tuning parameter, in general these procedures are not consistent in terms of variable selection."
-% Wording notes: (i) "At SNR >= 2": at SNR <= 1 the lasso misses instead (subsets of S0 in 399/400 and 349/400 fits,
-%   390 and 59 of them empty), as the weak-signal item says of every method.  (ii) Both cited results are about the
-%   penalty that is best for prediction, not about the one-standard-error rule, which picks a larger penalty; that the
-%   rule is not enough here is read from the counts above, not from the citations.  (iii) Leng et al. prove their
-%   result for orthogonal designs and a two-predictor correlated case: keep "in general".  (iv) The sentence on
-%   opposite signs is a conjecture; no run isolates it.  (v) "the same code": the per-fit records of both designs name
-%   the same harness and the same settings (cv.glmnet, 10 folds, lambda.1se, glmnet 5.2).
-\emph{Why the lasso scores $0$.} At $\mathrm{SNR}\ge2$ it selects too much, not too little. At $\mathrm{SNR}=3$ its
-selection contains $\Sz$ in $396$ of $400$ fits and adds $52.3$ null predictors, a model $6.2$ times the true size on
-average; at $\mathrm{SNR}=2$, in $207$ of $400$, adding $35.8$ and missing $0.85$ ($4.5$ times). Cross-validation
-aims at prediction, and the penalty that is best for prediction lets many null predictors in
-\citep[Sec.~2.2]{MeinshausenBuhlmann2006} and is in general not consistent for selection \citep{LengLinWahba2006};
-the one-standard-error rule raises the penalty, too little here. The opposite signs of adjacent, correlated effects
-may add to this (not tested). It is not a bug: in other designs we ran, the same glmnet code (see Methods) recovers
-the exact support in $64$ of $1{,}200$ data sets at the strongest signal. A larger penalty, tuned for selection,
-should do better; we report the default tuning.
+% Wording notes: (i) "At SNR >= 2": at SNR <= 1 the lasso misses instead (subsets of S0 in 399/400 and 349/400 fits),
+%   as every method does there.  (ii) Both cited results are about the penalty that is best for prediction, not about
+%   the one-standard-error rule, which picks a larger penalty; that the rule is not enough here is read from the
+%   counts above, not from the citations.  (iii) Leng et al. prove their result for orthogonal designs and a
+%   two-predictor correlated case: keep "in general".
+\emph{Why the lasso scores $0$.} At $\mathrm{SNR}\ge2$ it selects too much: at $\mathrm{SNR}=3$ its selection
+contains $\Sz$ in $396$ of $400$ fits but adds $52.3$ null predictors on average, and at $\mathrm{SNR}=2$ it adds
+$35.8$. Cross-validation aims at prediction, and the penalty that is best for prediction lets many null predictors
+in \citep[Sec.~2.2]{MeinshausenBuhlmann2006} and is in general not consistent for selection
+\citep{LengLinWahba2006}; the one-standard-error rule raises the penalty, too little here.
 
-\emph{Fits that hit the time limit.} Ten SMC-BVS fits at $p=5000$ and $\mathrm{SNR}\ge2$ reached the $24$-hour limit
-of their first attempt, were rerun with the same data and seeds, and all recovered $\Sz$; counting them as failures,
-the rule applied to the fits of other methods that did not finish, SMC-BVS recovers $\briefbasrule$ rather than
-$\briefsmcexact$ of the $800$ data sets at $\mathrm{SNR}\ge2$, and the paired counts against ASI are $1$ and $25$
-($p<10^{-6}$).
-
-\emph{Link to the theory.} The design scales every coefficient by $\sqrt{\log p/n}$, which is the order of the signal
-threshold in Assumption~\ref{a:th-id}(b) below, and recovery switches on between $\mathrm{SNR}=1$ and $2$. The
-sampler approximates the posterior; the theory below is about the exact posterior.
+The design scales every coefficient by $\sqrt{\log p/n}$, the order of the signal threshold in
+Assumption~\ref{a:th-id}(b), and recovery switches on between $\mathrm{SNR}=1$ and $2$.

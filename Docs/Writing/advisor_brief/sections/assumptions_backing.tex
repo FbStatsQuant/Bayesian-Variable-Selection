@@ -1,4 +1,5 @@
-% sections/assumptions_backing.tex -- advisor brief: intuition and backing for each assumption.
+% sections/assumptions_backing.tex -- advisor brief: one short backing for each assumption (v9: cut from
+% "Intuition / Backing" to one or two sentences, owner order via HQ).
 % One block per assumption, between "% BEGIN <label>" and "% END <label>"; place each block right after the verbatim
 % formal statement of that assumption.  Labels: A1 A2 A3 A4 A5 A6 A7p A8 A9p A10.
 %
@@ -7,184 +8,93 @@
 %  * Cross-references use the paper's labels, which come along when the statements are copied from 03_theory.tex:
 %      a:th-gl a:th-sparse a:th-dim a:th-subg a:th-nec a:th-bs a:th-id a:th-mom a:th-mis a:th-sparse-c
 %      thm:th-dist thm:th-select cor:th-fixed thm:th-mis cor:th-many
-%    If a label is dropped in the brief, replace the \ref by the printed number.
-%  * Literature claims are those of Section 3 of the paper (cite-audited wording).  The sentence of Section 3 on the
-%    eigenvalue floor of Johnson and Rossell is NOT used here: no row of the cite audit covers it.
-%  * Lines marked "% DESIGN FACT" are elementary consequences of the definition of the simulated design (no citation,
-%    no fitted numbers); each comment gives the computation.  Lines marked "% NUMBERS" give the repo file of the
-%    numbers quoted.  Strike a DESIGN FACT sentence if the owner prefers to say only what the paper says.
+%  * Literature claims are those of Section 3 of the paper (cite-audited wording, v6), shortened without saying more.
+%    The sentence of Section 3 on the eigenvalue floor of Johnson and Rossell is NOT used here: no row of the cite
+%    audit covers it.
 
 % ======================================================================================================== A1
 % BEGIN A1
-\paragraph{Intuition.} The response is a linear function of the predictors plus normal noise of constant variance,
-independent of the predictors, and the rows are independent draws from one population. The law of the predictors is
-left free here; Assumptions~\ref{a:th-subg} and~\ref{a:th-nec} restrict it.
-
 \paragraph{Backing.} It is the model of \citet{SongLiang2015}, Gaussian errors and a random design, with an intercept
-added, and the model the method is built on. The data simulation draws its data from it. It is weakened later:
-Theorem~\ref{thm:th-mis} does not use it, and Corollary~\ref{cor:th-many} keeps it for the measured predictors only.
+added, and the model the data simulation draws from. Theorem~\ref{thm:th-mis} does not use it, and
+Corollary~\ref{cor:th-many} keeps it for the measured predictors only.
 
 % END A1
 
 % ======================================================================================================== A2
 % BEGIN A2
-\paragraph{Intuition.} Only a few predictors have a nonzero effect: at most $s$, a number that does not grow with $n$,
-however many predictors there are. The method never uses $s$.
-
-\paragraph{Backing.} Strict sparsity of this kind is condition~(4) of \citet{SongLiang2015}, used by their Theorems~2
-and~3, and \citet{NarisettyHe2014} likewise fix the size of the true model however large $p$ becomes. In the data
-simulation $\sz=10$ in every setting.
+\paragraph{Backing.} Strict sparsity of this kind is condition~(4) of \citet{SongLiang2015}, and
+\citet{NarisettyHe2014} likewise fix the size of the true model however large $p$ becomes. The method never uses $s$.
 
 % END A2
 
 % ======================================================================================================== A3
 % BEGIN A3
-\paragraph{Intuition.} There may be far more predictors than observations, but only polynomially many: $p\le n^A$ for
-a fixed $A$, the high-dimensional regime. Then $\log p\le A\log n$, and one rate serves every such $p$.
-
-\paragraph{Backing.} The range is wide: with $A=5$, $n=500$ allows $p$ up to about $3\times10^{13}$.
-% DESIGN FACT: largest ratio log p / log n on the simulated grid is log 5000 / log 500 = 1.371 (n=500, p=5000).
-In the data simulation the largest case is $p=5000$ with $n=500$, for which $A=1.4$ is enough.
+\paragraph{Backing.} Then $\log p\le A\log n$; with $A=5$, $n=500$ allows $p$ up to about $3\times10^{13}$.
 \citet{JohnsonRossell2012} prove selection consistency for $p\le n$; \citet{SongLiang2015} and
-\citet{ShinBhattacharyaJohnson2018} allow $\log p$ of order $n^\alpha$ with $\alpha<1$, and in
-\citet{SongLiang2015} this comes with slower rates.
+\citet{ShinBhattacharyaJohnson2018} allow $\log p$ of order $n^\alpha$ with $\alpha<1$, in \citet{SongLiang2015}
+with slower rates.
 
 % END A3
 
 % ======================================================================================================== A4
 % BEGIN A4
-\paragraph{Intuition.} The predictors have light tails. Any weighted sum of a few standardised predictors behaves like
-a normal variable with the same variance, up to the fixed factor $L$.
-
-\paragraph{Backing.} It holds for Gaussian rows with $L=1$, whatever their correlations, which is the case of the
-data simulation, and for rows $x=m+\Lambda\xi$ in which $\xi$ has independent standardised coordinates bounded by a
-fixed constant. It plays the role of Condition~1 of \citet{SongLiang2015}, which bounds exponential moments of
-combinations of a few predictors on an absolute scale; we scale the bound by the variance of each combination, as in
-\citet{RudelsonZhou2013}. The two conditions differ and are not nested in general:
-Condition~1 is an absolute bound at one scale, for up to $\bar r_n$ predictors; ours is scaled by the variance, for
-every $t$, for up to $c\log n$ predictors.
+\paragraph{Backing.} It holds for Gaussian rows with $L=1$, whatever their correlations, as in the data simulation.
+It plays the role of Condition~1 of \citet{SongLiang2015}, with the bound scaled by the variance of each combination
+as in \citet{RudelsonZhou2013}; the two conditions are not nested in general.
 
 % END A4
 
 % ======================================================================================================== A5
 % BEGIN A5
-\paragraph{Intuition.} No predictor is an almost exact linear combination of a few others. In every small group, each
-predictor keeps, after linear regression on the others, a residual variance of at least order $1/n$ of its own.
-Correlations may approach $1$, but no faster than $1-c_\psi/n$, and there is no upper bound on the eigenvalues, so
-strong common factors are allowed.
-
-\paragraph{Backing.} Other conditions of this type also let the floor tend to zero: \citet[Sec.~4]{BickelRitovTsybakov2009}
-allow a sample floor of order $1/\log n$ on groups of size $s\log n$ (with bounded largest eigenvalues), and
-\citet{NarisettyHe2014} one of order $p^{-\kappa}$. Ours is of order $1/n$, the scale
-of the unit ridge in the prior of the coefficients; a fixed floor is a special case.
-% DESIGN FACT: Sigma_jk = rho^|j-k| is a correlation matrix with eigenvalues in [(1-rho)/(1+rho), (1+rho)/(1-rho)]
-% for every p (range of its spectral density), and a principal submatrix has no smaller eigenvalue (interlacing).
-% With rho = 0.6 the floor is 0.4/1.6 = 0.25.  Checked numerically at p = 500 and p = 2000 (0.25000).
-In the data simulation the correlations are $0.6^{\abs{j-k}}$, and the correlation matrix of every group of
-predictors has smallest eigenvalue at least $(1-0.6)/(1+0.6)=0.25$.
+\paragraph{Backing.} Correlations may approach $1$, but no faster than $1-c_\psi/n$. Other conditions of this type
+also let the floor tend to zero: a sample floor of order $1/\log n$ in \citet[Sec.~4]{BickelRitovTsybakov2009} (with bounded largest
+eigenvalues), of
+order $p^{-\kappa}$ in \citet{NarisettyHe2014}; ours is of order $1/n$, the scale of the unit ridge in the prior.
 
 % END A5
 
 % ======================================================================================================== A6
 % BEGIN A6
-\paragraph{Intuition.} An effect is measured in standard deviations of the noise per standard deviation of its
-predictor, and no effect exceeds a fixed $\bar b$. With Assumption~\ref{a:th-sparse}, the signal-to-noise ratio
-$\Var(x^\top\bstar)/\sigs^2$ is at most $s^2\bar b^2$: the noise never becomes negligible next to the signal. The
-noise level itself may tend to zero, and no effect is bounded from below.
-
-\paragraph{Backing.} It is the price of a prior that is fixed on the standardised scale: the assumption keeps the true
-noise variance and the true coefficients, on that scale, in a region where the fixed prior has enough mass.
-\citet{YangWainwrightJordan2016} note that some upper bound on the signal, in terms of $g$, is needed for selection
-consistency under the $g$-prior; their bound may grow with $n$, ours is fixed.
-% DESIGN FACT: sd(x_j) = 1 and sigma_* = 1, so b_j = |beta*_j| = SNR sqrt(log p / n) times 2 or 3.  Largest value:
-% 9 sqrt(log 5000 / 500) = 1.175 (SNR = 3, n = 500, p = 5000).
-In the data simulation the standardised effects are $2$ or $3$ times $\mathrm{SNR}\sqrt{\log p/n}$, and the largest
-is about $1.2$.
+\paragraph{Backing.} It keeps the true coefficients and noise variance, on the standardised scale, where the fixed
+prior has enough mass. \citet{YangWainwrightJordan2016} note that some upper bound on the signal, in terms of $g$, is
+needed for selection consistency under the $g$-prior; their bound may grow with $n$, ours is fixed.
 
 % END A6
 
 % ======================================================================================================== A7'
 % BEGIN A7p
-\paragraph{Intuition.} (a) The true predictors cannot be imitated. In any group made of the true predictors and at
-most $j_0$ others, no predictor is close to a linear combination of the rest: the correlation matrix of the group has
-smallest eigenvalue at least $\varphi^2$. The floor is fixed, but it is asked only of groups of size of order $\sz$
-around the true model.
-% DESIGN FACT: s_0 = 10 and A = 1.4 give j_0 = ceil(3.8 x 10) + 1 = 39, groups of at most 10 + 39 = 49.
-In the data simulation ($\sz=10$, $A=1.4$) these are groups of at most $49$ predictors. (b) Every true effect, in the
-units of Assumption~\ref{a:th-bs}, exceeds $\sqrt{\log(p\sqrt n)/n}$ by the fixed factor $C_\beta/\varphi$.
-
-\paragraph{Backing.} \emph{Part~(a)} is of the same kind as the identifiability Condition~3 of
-\citet{SongLiang2015}, which asks that no combination of other predictors reproduce a true one. The two-predictor
-example above shows that Assumption~\ref{a:th-nec} alone is not enough; we do not claim that a fixed floor is needed.
-% DESIGN FACT: same eigenvalue bound as in the A5 block; it holds for every set, so phi^2 = 0.25, phi = 0.5.
-In the data simulation part~(a) holds with $\varphi^2=0.25$, for groups of any size.
-\emph{Part~(b)}: $\sqrt{\log p/n}$ is the order below which no method can recover the support for i.i.d.\ standard
-Gaussian designs and a support drawn at random \citep[Thm.~2]{WainwrightIT2009}; with $p$ polynomial in $n$,
-$\log(p/\sz)$ is of the order of $\log p$. The extra
-$\tfrac12\log n$ inside the root is the price of the unit-information prior. The sum $\log p+\tfrac12\log n$ per
-predictor is the form of the penalty of the extended BIC with $\gamma=1$ \citep{ChenChen2008}, and a threshold of the
-same order, $\log(\sqrt n\vee p)$, appears in condition~4.4 of \citet{NarisettyHe2014}, which
-they call identifiability and which also bounds the signal from below.
-% NUMBERS: Docs/Writing/paper_smcbvs/figures/tables/supp_s1_exact.tex (SMC-BVS column).
-% DESIGN FACT: b_min = 2 SNR sqrt(log p / n), phi = 0.5, so phi b_min / sqrt(log(p sqrt n)/n)
-%   = SNR sqrt(log p / log(p sqrt n)) = SNR x {0.816, 0.856, 0.802, 0.844} at (n,p) = (500,500), (500,5000),
-%   (1000,500), (1000,5000).  Hence 0.80--0.86 at SNR = 1 and 1.60--1.71 at SNR = 2.
-The data simulation sets every coefficient proportional to $\sqrt{\log p/n}$. In the units of part~(b),
-$\varphi\,\bbmin$ is about $0.8$ times $\sqrt{\log(p\sqrt n)/n}$ at $\mathrm{SNR}=1$, where the method recovers the
-true model in $0$ of $100$ data sets in each of the four pairs $(n,p)$, and about $1.6$ to $1.7$ times at
-$\mathrm{SNR}=2$, where it recovers it in $92$ to $96$ of $100$.
-% Constants: the paper's Appendix B, value of C_sel (C_sel(5,2) = 111.39...); the paper's Section 3, text after Corollary 3.7 (sqrt 2).
-The constant that the proof needs, $C_{\rm sel}(s,A)$, is conservative, about $111$ for $s=5$ and $A=2$; in the other
-direction, a constant below $\sqrt2$ is not enough even for two independent predictors.
+\paragraph{Backing.} Part~(a) is of the same kind as the identifiability Condition~3 of \citet{SongLiang2015};
+Assumption~\ref{a:th-nec} alone is not enough, since two predictors with correlation $1-c/n$ satisfy it but, with an effect of the order
+in part~(b), cannot be told apart, and we do not claim that a fixed floor is needed. For part~(b), $\sqrt{\log p/n}$ is the
+order below which no method can recover the support for i.i.d.\ standard Gaussian designs and a support drawn at
+random \citep[Thm.~2]{WainwrightIT2009}; the sum $\log p+\tfrac12\log n$ per predictor is the form of the penalty of
+the extended BIC with $\gamma=1$ \citep{ChenChen2008}, and a threshold of the same order, $\log(\sqrt n\vee p)$,
+appears in condition~4.4 of \citet{NarisettyHe2014}.
 
 % END A7p
 
 % ======================================================================================================== A8
 % BEGIN A8
-\paragraph{Intuition.} Fix a finite set of candidate predictors. The observations are independent draws from one law
-that does not change with $n$, with finite variances; the candidates are not exactly collinear, and the response is
-not an exact linear function of them. Nothing is assumed about how the response depends on the candidates. Part~(b)
-adds that the products of the candidates with the residual have finite variance.
-
 \paragraph{Backing.} It extends the setting of Theorem~4 of \citet{SongLiang2015}: it keeps their fixed subset of
-predictors and the moment condition of that theorem (their Condition~4), and drops their Gaussian linear model for the
-full set of predictors. Second moments are what the best linear predictor needs to exist. Part~(b) is our own
-condition; it holds, for example, when $\yr$ and $x_{\mathcal C}$ have finite fourth moments.
+predictors and their moment condition (Condition~4), and drops their Gaussian linear model for the full set of
+predictors. Part~(b) is our own condition; it holds, for example, when $\yr$ and $x_{\mathcal C}$ have finite fourth
+moments.
 
 % END A8
 
 % ======================================================================================================== A9'
 % BEGIN A9p
-\paragraph{Intuition.} Take the best linear predictor of the response from the measured candidates. What it leaves
-over is normal noise of constant variance, independent of the candidates. So the Gaussian linear model is correct for
-the candidates alone; only the coefficients and the noise variance differ from those of the full model.
-
-\paragraph{Backing.} It is exactly Assumption~\ref{a:th-gl} for the candidate data. When
-Assumption~\ref{a:th-gl} holds for the full set of predictors and some true predictors are left out, it is equivalent,
-by Cram\'er's decomposition theorem \citep{Cramer1936}, to a statement about the left-out signal: it is linear in the
-candidates plus independent normal noise, possibly zero. This holds whenever the candidates and the left-out
-predictors are jointly Gaussian with $\Var(x_{\mathcal C})$ nonsingular,
-% DESIGN FACT: the simulated rows are N_p(0, Sigma) with Sigma nonsingular (eigenvalues >= 0.25), so every subset of
-% columns is a candidate set of this kind.  This is a statement about the law; no such fit was run.
-for instance for the design of the data simulation with any of its columns left out. We ask for a Gaussian residual
-because, in high dimension, misspecified noise, such as noise whose variance depends on the
-predictors, can make Bayesian linear regression overfit, as \citet{GrunwaldVanOmmen2017} show empirically. The assumption is sufficient for the proofs; we do not claim it is
-necessary.
+\paragraph{Backing.} It is Assumption~\ref{a:th-gl} for the candidate data. When Assumption~\ref{a:th-gl} holds for
+all predictors and some true ones are left out, it says, by Cram\'er's decomposition theorem \citep{Cramer1936},
+that the left-out signal is linear in the candidates plus independent normal noise, as when the candidates and the
+left-out predictors are jointly Gaussian with $\Var(x_{\mathcal C})$ nonsingular; we ask for it because misspecified noise can make Bayesian linear regression overfit in high
+dimension, as \citet{GrunwaldVanOmmen2017} show empirically.
 
 % END A9p
 
 % ======================================================================================================== A10
 % BEGIN A10
-\paragraph{Intuition.} The best linear predictor of the response from the candidates uses only a few of them, at most
-$s_{\mathcal C}$, however many candidates there are.
-
-\paragraph{Backing.} It is the counterpart of Assumption~\ref{a:th-sparse} for the candidate problem. For a fixed
-candidate set, as in \citet{SongLiang2015}, it is automatic. Assumption~\ref{a:th-mis} does not imply it. With jointly
-Gaussian predictors and a sparse true model, it holds when a set of candidates of bounded size separates the left-out
-predictors from the other candidates, since only that set then takes up the left-out signal.
-% DESIGN FACT: Gaussian rows with Sigma_jk = rho^|j-k| form a Markov chain in j, so a left-out x_o is conditionally
-% independent of all other candidates given its nearest measured neighbour on each side.  No such fit was run.
-For instance, with the correlations $0.6^{\abs{j-k}}$ of the data simulation, a left-out predictor is separated from
-the rest by its nearest measured neighbour on each side, so it adds at most two candidates to the target.
+\paragraph{Backing.} It is the counterpart of Assumption~\ref{a:th-sparse} for the candidate problem; it is automatic
+for a fixed candidate set, as in \citet{SongLiang2015}, and Assumption~\ref{a:th-mis} does not imply it.
 
 % END A10

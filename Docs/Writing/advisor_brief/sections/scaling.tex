@@ -15,9 +15,10 @@
 % simulation; n 500, p 10^6, S0 = {1..10}).  Levels 3, 2, 1.5, 1 run; 1.25 and 0.5 not run (LADDER_RESULTS.md); one
 % seed per level ([P]:20-21, 48).  Columns shuffled: a fixed column permutation of the data (run plan ops/fits.json,
 % permute seed set); the fits at SNR 2, 1.5 and 1 shuffled only (Engineering answers v2, Q6).  The index-order fit at
-% SNR 3 (same data, columns as generated) is not reported.  Success = MPM = the true set ([P]:81).
+% SNR 3 (same data, columns as generated) is not reported.  "Lighter variant": v8 text ("The sampler is a lighter
+% variant of the paper's"; Fable accuracy check v9) and the intro.  Success = MPM = the true set ([P]:81).
 We simulated data from the design of Section~\ref{sec:sim-design}, with $n=500$ and $p=10^6$. There is one data set
-at each of $\mathrm{SNR}=3$, $2$, $1.5$ and $1$, fitted once with the columns shuffled, so that the ten true
+at each of $\mathrm{SNR}=3$, $2$, $1.5$ and $1$, fitted with a lighter variant of the sampler, with the columns shuffled, so that the ten true
 predictors are scattered among the $10^6$. A fit succeeds when it selects exactly the ten true predictors. Each row
 of Table~\ref{tab:scale} is a single fit, not a success rate.
 
@@ -59,5 +60,5 @@ SNR & found (of 10) & exact & end to end (hours) & processor-hours \\
 % Times: range 2.20-3.11 h, max 496.03 processor-hours over the four fits (rows above).
 The fits at $\mathrm{SNR}=3$, $2$ and $1.5$ selected exactly the ten true predictors. At $\mathrm{SNR}=1$ the true
 model scores $46.4$ lower, on the log scale, than the selected one-predictor model; both scores are exact, so the
-miss is a limit of these data at this signal, not of the search. A fit at $p=10^6$ took $2.2$ to $3.1$ hours end
-to end and at most $496$ processor-hours.
+miss is a limit of these data at this signal, not of the search. The four fits took $2.2$ to $3.1$ hours end
+to end and at most $496$ processor-hours each.

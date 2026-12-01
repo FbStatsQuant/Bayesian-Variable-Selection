@@ -2,15 +2,13 @@
 SMC-BVS is a sequential Monte Carlo sampler for Bayesian variable selection in the Gaussian linear model. It uses a
 fixed prior with no tuning sequences: a beta-binomial prior on the models, Zellner's $g$-prior with $g=n$ and a unit
 ridge on the coefficients, and an inverse-gamma prior on the variance. The theory concerns the exact posterior under
-this prior as $n$ grows, with $p$ allowed to grow like any fixed power of $n$: the high-dimensional regime $p\le n^A$.
-This brief has two parts. The first is numerical: the data simulation, with the full results of all six methods
-(Section~\ref{sec:sim}), and a first test of a lighter variant of the sampler at one million predictors
-(Section~\ref{sec:scale}). The second is the theory (Section~\ref{sec:theory}).
+this prior as $n$ grows, with $p\le n^A$ for a fixed $A$.
+This brief has two parts. The first is numerical: the data simulation (Section~\ref{sec:sim}), and a first test of a
+lighter variant of the sampler at one million predictors (Section~\ref{sec:scale}). The second is the theory
+(Section~\ref{sec:theory}).
 
-The question for the reader is whether the ten assumptions of Section~\ref{sec:theory-assumptions} are acceptable.
-If they are, the three theorems and two corollaries of Section~\ref{sec:theory-results} follow. Each assumption is
-given verbatim, followed by its intuition and its backing. Three of them deserve the most
-attention: \ref{a:th-bs}, bounded effects (the signal-to-noise ratio may not grow with $n$); \ref{a:th-id}(a), a
-fixed correlation floor on small sets of predictors around the true model; and \ref{a:th-mis}, a Gaussian residual
-given the candidate predictors, needed only for the high-dimensional misspecified case.
-Full proofs are in the paper's appendix; a machine check in Lean is under way.
+The question for the reader is whether the ten assumptions of Section~\ref{sec:theory-assumptions} are acceptable;
+if they are, the results of Section~\ref{sec:theory-results} follow. Three deserve the most attention:
+\ref{a:th-bs}, bounded effects; \ref{a:th-id}(a), a fixed correlation floor on small sets of predictors around the
+true model; and \ref{a:th-mis}, a Gaussian residual given the candidate predictors. Full proofs are in the paper's
+appendix; a machine check in Lean is under way.

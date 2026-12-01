@@ -7,9 +7,6 @@ Theorems~\ref{thm:th-dist}--\ref{thm:th-mis} and Corollaries~\ref{cor:th-fixed}-
 3.3 and~3.6 and Corollaries~3.5 and~3.7 of the paper. The meaning of $\OP(r_n)$ and the thresholds ($n_0$, $n_c$, $n_\beta$) are made explicit in
 the paper's Remark~3.4.
 
-% The table of Song and Liang counterparts is omitted for space; the misspecification table below
-% covers their Theorem 4 and Corollary 2.
-
 \begin{theorem}[Consistency of the fitted density]\label{thm:th-dist}
 Assume \ref{a:th-gl}--\ref{a:th-bs}. There are fixed constants $c_H>0$ and $M_0$, depending only on
 $s,A,L,c_\psi,\bar b$ (with $a_0=b_0=0.01$ fixed), such that, for every fixed $M\ge M_0$ and all $n\ge n_0(M)$,
@@ -18,9 +15,6 @@ $s,A,L,c_\psi,\bar b$ (with $a_0=b_0=0.01$ fixed), such that, for every fixed $M
   \epsilon_n=\sqrt{M\log n/n}.
 \]
 \end{theorem}
-\noindent\emph{Reading.} Except on data sets of probability at most $n^{-c_HM}$, the posterior gives at most that
-much probability to joint laws of $(x,\yr)$ farther than $\sqrt{M\log n/n}$ from the truth; no beta-min condition and
-no fixed eigenvalue floor are needed.
 
 \begin{theorem}[Selection consistency]\label{thm:th-select}
 Assume \ref{a:th-gl}--\ref{a:th-bs} with $1\le\sz\le s$, and Assumption~\ref{a:th-id}(a). There is a constant
@@ -42,21 +36,11 @@ following holds for every fixed $C_\beta>C_{\rm sel}(s,A)$.
     and $\P^*(\HPM=\MPM=\Sz)\to1$.
 \end{enumerate}
 \end{theorem}
-\noindent\emph{Reading.} (a) Every true predictor whose standardised effect clears the threshold by the factor
-$C_\beta/\varphi$ is included with posterior probability close to one, however small the other effects are. (b) If
-every true effect clears it, the posterior concentrates on the exact true model at the rate $\rn$, and the highest
-posterior model and the median probability model both equal the true model with probability tending to one. The rate
-in~(b) is close to the best possible for this posterior: when $1\le\sz<p$ and $\sz+1\le K$, every data set with at
-least two non-constant columns and a non-constant response has $1-\Pin{\Sz}\ge1/(1+\sqrt{n+1})$, so $r_n$ cannot be
-improved by more than a factor $\sqrt{\log n}$.
 
 \begin{corollary}[Fixed effects]\label{cor:th-fixed}
 Assume \ref{a:th-gl}--\ref{a:th-bs} with $1\le\sz\le s$, and Assumption~\ref{a:th-id}(a). If $\bbmin\ge\underline b$
 for a fixed $\underline b>0$, the conclusions of Theorem~\ref{thm:th-select}(b) hold.
 \end{corollary}
-\noindent\emph{Reading.} If every true standardised effect is at least a fixed size, the true model is recovered
-exactly; the bound is on the \emph{standardised} effect, so a fixed raw effect on a predictor whose standard deviation
-tends to zero can be undetectable.
 
 \begin{theorem}[Misspecification: fixed candidates, any response law]\label{thm:th-mis}
 Assume \ref{a:th-mom}(a). Then, $\P^*$-almost surely, with one null set for all $\epsilon$:
@@ -67,9 +51,6 @@ Assume \ref{a:th-mom}(a). Then, $\P^*$-almost surely, with one null set for all 
     $\Pi(\Sz^{\mathcal C}\mid\Dn^{\mathcal C})\to1$, and $\HPM=\MPM=\Sz^{\mathcal C}$ for all large $n$.
 \end{enumerate}
 \end{theorem}
-\noindent\emph{Reading.} Whatever the true law of the response, with a fixed set of candidates the posterior settles,
-almost surely, on the best Gaussian linear approximation built from them; it keeps every candidate that this approximation uses and,
-if the products of the candidates and the residual have finite variance, selects exactly those candidates.
 
 \begin{corollary}[Many candidates]\label{cor:th-many}
 Let $\mathcal C=\mathcal C_n$ be fixed before the data are seen, with $2\le\abs{\mathcal C}\le n^A$ for a fixed
@@ -92,8 +73,5 @@ $(x,\bstar,\sigs^2)$.
 Thresholds are as in the paper's Remark~3.4, with the thresholds $n_c$ of the candidate problem and, for
 (ii)(b), its index $n_\beta$.
 \end{corollary}
-\noindent\emph{Reading.} If the measured candidates leave Gaussian noise behind, the candidate problem is itself a
-Gaussian linear model, with coefficients $\beta^{\mathcal C}$ and noise variance $\sigma^2_{\mathcal C}$, and
-Theorems~\ref{thm:th-dist} and~\ref{thm:th-select} apply to it, each under its own hypotheses.
 
 \IfFileExists{sections/misspec_discussion.tex}{\input{sections/misspec_discussion}}{}
