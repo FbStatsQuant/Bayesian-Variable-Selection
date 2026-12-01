@@ -28,6 +28,19 @@ penalty by tenfold cross-validation with the one-standard-error rule; \emph{SCAD
 BAS, SuSiE and ASI select the median probability model $\{j:\PIPhat_j>1/2\}$; the lasso and SCAD select the nonzero
 coefficients. Each fit ran on a single core.
 
+% v10 (owner order via HQ): reasons only from the project records; one source comment per sentence.
+\paragraph{Why these methods.}
+% Docs/Literature/BENCHMARK_RECOMMENDATION_20261003.md:45,110,121 (108 papers read; lasso "the universal anchor",
+% 44 of 108; "Nonconvex penalties are the third most-used family (17)").
+In our review of 108 variable-selection papers, the lasso is the universal anchor (run in 44), and nonconvex
+penalties, here SCAD, are the third most-used family (17).
+% Docs/Literature/BENCHMARK_RECOMMENDATION_20261003.md:149 ("the standard model-space package") and :88 (model-space
+% MCMC "estimates the same kind of posterior as BAS and the SMC"; BAS's "MCMC is itself an MC3 sampler").
+BAS is the standard model-space package, and its MC3 sampler targets the same kind of posterior as SMC-BVS.
+% Docs/Literature/BENCHMARK_RECOMMENDATION_20261003.md:145 ("The fastest-rising Bayesian comparator", "built
+% specifically for correlated predictors", "It yields PIPs and credible sets, so it maps directly onto the SMC outputs").
+SuSiE is the fastest-rising Bayesian comparator, built for correlated predictors, and it gives PIPs, as SMC-BVS does.
+
 \subsection{Results}\label{sec:sim-results}
 
 \begin{table}[tbp]\centering\small
