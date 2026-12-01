@@ -1069,3 +1069,9 @@ outward-facing; every decision tagged "(overnight)"; morning brief for the owner
 - Theory folds the wording fixes into the same new lock version as A6 (A9-prime remark on nonsingular covariance; A9-prime described as normal leftover noise of constant variance; Grunwald-van Ommen as analogy; Theorem 3 = best Gaussian linear approximation). Line-check only of the unequal-variance counterexample; whether it becomes a proposition is the owner's later call.
 - Then Writing updates the brief (v13) and paper wording; Lean updates Theorem 1 for the new A6.
 - Also: sampler-theorem scoping started at HQ (new Fable 5.2 on Claude Third + Astra 6.2, joint memo). Growing sparsity (A2) parked by the owner.
+
+## 2026-12-01: OWNER - SMC-THM (Theorems 4 and 5) in Theory
+- Maker team: Fable 5.2 (Claude Work) + Astra 6.2. Council: Fable 5.2 (Claude Third) + Astra 6.2 + Neon. Same agents for the whole process. Judge: the Theory manager (Opus).
+- Judged: the Theorem 4 statement; how defensible Theorem 5's extra assumption is (pi_0(S_0) -> 1, chosen by the owner), measured by its role in the proof; the Theorem 5 statement; plus the makers' main proof idea for each.
+- Owner rule: nitpicking is forbidden; only relevant issues are addressed. Every cited source is read in full by an independent Sonnet. Done when a round produces no relevant issue.
+- Deliverable: a brief description of the theorems, the new assumptions and their justification, and the proof ideas. No lock change and no full proofs until the owner approves.
