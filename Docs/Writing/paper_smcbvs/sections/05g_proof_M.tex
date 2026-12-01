@@ -508,7 +508,10 @@ abbreviated to $x$. Then:
     theorems are applied;
   \item Assumptions~\ref{a:th-subg} and~\ref{a:th-nec} for the candidate problem follow from the full-design
     Assumptions~\ref{a:th-subg} and~\ref{a:th-nec} whenever those hold (with the same $L$, $c_\psi$ and thresholds $n_c$).
-    Assumptions~\ref{a:th-bs} and~\ref{a:th-id} for the candidate problem are hypotheses, not consequences.
+    Assumption~\ref{a:th-bs} for the candidate problem, that is,
+    $\Var(x_{\mathcal C}^\top\beta^{\mathcal C})\le\bar\kappa\,\sigma^2_{\mathcal C}$, follows with the same $\bar\kappa$ from
+    Assumptions~\ref{a:th-gl} and~\ref{a:th-bs} for the full model whenever those hold. Assumption~\ref{a:th-id} for the
+    candidate problem is a hypothesis, not a consequence.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
@@ -518,7 +521,16 @@ in~\eqref{eq:th-pseudo} is $f_0$; the other identities are definitions. (c) Defi
 computed from $(\yr,\Xr_{\mathcal C})$; Section~\ref{sec:theory-setting} defines $\Pi(\cdot\mid\Dn)$ as the method's posterior on
 $(\yr,\Xr)$ for any design. (e) $\zeta_j$ is the same for $j\in\mathcal C$ in both problems; a $w$ supported on at most $c\log n$
 candidates is supported on at most $c\log n$ predictors of the full design; a set $T\subseteq\mathcal C$ has the same
-$\Corr(x_T)$. $b^{\mathcal C}_j$ and Assumption~\ref{a:th-id}(a) on $\Sz^{\mathcal C}\cup J$ involve $\beta^{\mathcal C}$ (equal to
+$\Corr(x_T)$. For Assumption~\ref{a:th-bs}, let Assumptions~\ref{a:th-gl} and~\ref{a:th-bs} hold for the full model.
+By~(a), $\varepsilon_{\mathcal C}$ is centred and independent of $x_{\mathcal C}$, so
+$\Var(\yr)=\Var(x_{\mathcal C}^\top\beta^{\mathcal C})+\sigma^2_{\mathcal C}$ and
+$\alpha_{\mathcal C}+x_{\mathcal C}^\top\beta^{\mathcal C}=\E[\yr\mid x_{\mathcal C}]$; likewise
+$\Var(\yr)=\Var(x^\top\bstar)+\sigs^2$ and $\alpha^*+x^\top\bstar=\E[\yr\mid x]$. The conditional mean given $x$ minimises
+the mean squared error over all square-integrable functions of $x$, and $\E[\yr\mid x_{\mathcal C}]$ is one of them. So
+$\sigma^2_{\mathcal C}=\E(\yr-\E[\yr\mid x_{\mathcal C}])^2\ge\E(\yr-\E[\yr\mid x])^2=\sigs^2$. Subtracting the two variance
+identities,
+$\Var(x_{\mathcal C}^\top\beta^{\mathcal C})=\Var(x^\top\bstar)-(\sigma^2_{\mathcal C}-\sigs^2)\le\Var(x^\top\bstar)\le\bar\kappa\,\sigs^2\le\bar\kappa\,\sigma^2_{\mathcal C}$.
+$b^{\mathcal C}_j$ and Assumption~\ref{a:th-id}(a) on $\Sz^{\mathcal C}\cup J$ involve $\beta^{\mathcal C}$ (equal to
 $\bstar_{\mathcal C}+\gamma$ when Assumption~\ref{a:th-gl} also holds) and $\sigma_{\mathcal C}$, which the full-design
 assumptions do not control (see the discussion after Assumption~\ref{a:th-mis}).
 \end{proof}
@@ -528,7 +540,7 @@ assumptions do not control (see the discussion after Assumption~\ref{a:th-mis}).
 Assumptions~\ref{a:th-gl}--\ref{a:th-dim} (with $s=s_{\mathcal C}$, $p=p_{\mathcal C}$), and
 Assumptions~\ref{a:th-subg}--\ref{a:th-bs} are assumed for it. Theorem~\ref{thm:th-dist} applied to this problem, verbatim,
 gives the conclusion of Theorem~\ref{thm:th-dist} for $\Pi(\cdot\mid\Dn^{\mathcal C})$ with $f_0$ in the place of $f^*$, constants
-$c_H,M_0$ depending on $(s_{\mathcal C},A,L,c_\psi,\bar b)$ of the candidate problem, and $n_0(M)$ from the candidate-problem
+$c_H,M_0$ depending on $(s_{\mathcal C},A,L,c_\psi,\bar\kappa)$ of the candidate problem, and $n_0(M)$ from the candidate-problem
 threshold $n_c$ at $c=C_qM+1$ and the requirements $n\ge3$, $\sqrt n/\log n\ge M$. (This is a statement about the fitted joint
 law only.)
 

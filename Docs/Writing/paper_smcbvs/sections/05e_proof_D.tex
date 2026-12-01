@@ -25,15 +25,15 @@ column are charged to the design event, so they are counted once.
     $\kappa_0=\tfrac12$.
 \end{itemize}
 
-\paragraph{Constants.} Evaluate~\eqref{eq:B-contract} at $\sigs^2=1$ and $\kappa_0=\tfrac12$; at $\mathsf B=M_E=2s^2\bar b^2$
-and $\mathsf B'=M_C=2s\bar b^2$; at $c_D=g_0/(1+g_0)$ with $g_0=c_\psi/8$; and take the worst case over
+\paragraph{Constants.} Evaluate~\eqref{eq:B-contract} at $\sigs^2=1$ and $\kappa_0=\tfrac12$; at $\mathsf B=M_E=2\bar\kappa$
+and $\mathsf B'=M_C=16\bar\kappa/c_\psi$; at $c_D=g_0/(1+g_0)$ with $g_0=c_\psi/8$; and take the worst case over
 $\sz\in\{0,\dots,s\}$ (R-b), enlarged as in (R-c). This gives constants $c_\star=\tfrac12$, $C_\star\ge1$, $C'_\star\ge1$,
-$M_{0\star}$ and $n_{0\star}$, all functions of $(s,A,\bar b,c_\psi)$ only; $L$ does not enter them, and $a_0=b_0=0.01$ are
+$M_{0\star}$ and $n_{0\star}$, all functions of $(s,A,\bar\kappa,c_\psi)$ only; $L$ does not enter them, and $a_0=b_0=0.01$ are
 fixed. The constants of Theorem~\ref{thm:th-dist} are
 \begin{equation}\label{eq:B-D-constants}
   c_H:=\frac{c_\star}{2C_\star^2}=\frac1{4C_\star^2},\qquad M_0:=\max\{1,\ C_\star^2M_{0\star}\}.
 \end{equation}
-They depend only on $(s,A,c_\psi,\bar b)$, a fortiori only on $(s,A,L,c_\psi,\bar b)$. For the threshold, let $n_B(s,A,L)$
+They depend only on $(s,A,c_\psi,\bar\kappa)$, a fortiori only on $(s,A,L,c_\psi,\bar\kappa)$. For the threshold, let $n_B(s,A,L)$
 be as in Proposition~\ref{prop:B-conc}(d), and let $n_R(A,L,c_H)$ be the least integer $\ge3$ such that
 $10N^A\exp(-c_2N/L^4+c_H\sqrt N)\le1$ for all $N\ge n_R(A,L,c_H)$; it is finite because the exponent is $-c_2N/L^4+O(\sqrt N)$ and
 $N^A=e^{A\log N}$. Put
@@ -41,7 +41,7 @@ $N^A=e^{A\log N}$. Put
   \bar n_0:=\max\{n_{0\star},\,3,\,2s,\,n_B(s,A,L),\,\lceil6^{1/c_H}\rceil,\,n_R(A,L,c_H)\},\qquad
   n_0(M):=\max\{\bar n_0,\ n_{C_qM+1},\ n_M\},
 \]
-with $n_M$ of Lemma~\ref{lem:B-window}(b). $\bar n_0$ depends only on $(s,A,L,c_\psi,\bar b)$, and $n_0(M)$ depends on
+with $n_M$ of Lemma~\ref{lem:B-window}(b). $\bar n_0$ depends only on $(s,A,L,c_\psi,\bar\kappa)$, and $n_0(M)$ depends on
 $M$ only through the onset $n_{C_qM+1}$ and through $n_M$.
 
 \paragraph{Exceptional data sets.} Outside the proof domain $\mathcal P_n$ the proof does not use the posterior, and the
@@ -62,9 +62,9 @@ contain them, and~\eqref{eq:B-contract} does not pay for them. The design event 
 $\{p_{\mathrm{ret}}<p\}\subseteq\mathcal E_1^c$ (Lemma~\ref{lem:B-D-exc}(a)), and Lemma~\ref{lem:B-D-exc}(c) and Step~5 below
 count the design failure once.
 
-\paragraph{Setting of the next lemma.} The design event of this section is taken at the window $q_n(M)$:
+\paragraph{Setting of the next lemma.} The design event of this section is taken at the window $q_n(M)$ and includes the signal event $\mathcal E_0$ of Section~\ref{sec:B-cited}:
 \[
-  \mathcal E^M_{\rm des}:=\mathcal E_{\rm des}(q_n(M))=\mathcal E_1\cap\mathcal E_2(q_n(M)).
+  \mathcal E^M_{\rm des}:=\mathcal E^+_{\rm des}(q_n(M))=\mathcal E_1\cap\mathcal E_2(q_n(M))\cap\mathcal E_0.
 \]
 Part~(c) of the lemma is stated in the unit-noise problem, to which Lemma~\ref{lem:B-scale} with
 $(a_\circ,\sigma_\circ)=(\alpha^*,\sigs)$ reduces the general one (Step~1 of the proof of
@@ -132,7 +132,7 @@ most $3e^{-t/2}=3e^{-c_\star t}$. No independence between the events is used.
 
 \begin{proposition}[Theorem~\ref{thm:th-dist} with explicit constants]\label{prop:B-D-explicit}
 Let $c_H$ and $M_0$ be as in~\eqref{eq:B-D-constants} and $n_0(M)$ as above. Suppose that
-Assumptions~\ref{a:th-gl}--\ref{a:th-bs} hold with constants $(s,A,L,c_\psi,\bar b)$. Fix $M\ge M_0$ and $n\ge n_0(M)$. Then
+Assumptions~\ref{a:th-gl}--\ref{a:th-bs} hold with constants $(s,A,L,c_\psi,\bar\kappa)$. Fix $M\ge M_0$ and $n\ge n_0(M)$. Then
 $\P^*(\mathcal F_n)\le n^{-c_HM}$. In particular Theorem~\ref{thm:th-dist} holds.
 \end{proposition}
 
@@ -147,7 +147,7 @@ Lemma~\ref{lem:B-scale}(d) and~(f), $\mathcal F_n$ is the same set of data sets 
 $(\Xr,\yr)$ and $f^*$ or from $(\Xr,\tilde y^{\mathrm r})$ and the unit-noise truth $\tilde f^*$. By
 Lemma~\ref{lem:B-scale}(e), the reduced rows are i.i.d.\ from Assumption~\ref{a:th-gl} with $\tilde\alpha=0$,
 $\tilde\beta=\bstar/\sigs$ and $\tilde\sigma^2=1$, with the same $\Px$ and support, and
-Assumptions~\ref{a:th-sparse}--\ref{a:th-bs} hold with the same constants. The exceptional sets coincide too, since
+Assumptions~\ref{a:th-sparse}--\ref{a:th-bs} hold with the same constants; for Assumption~\ref{a:th-bs}, $\Var(x^\top\tilde\beta)=\Var(x^\top\bstar)/\sigs^2\le\bar\kappa$, and the event $\mathcal E_0$ is the same for both problems. The exceptional sets coincide too, since
 $p_{\mathrm{ret}}$ depends on the design only and $\tilde y^{\mathrm r}$ is constant if and only if $\yr$ is. From here on,
 $\sigs=1$ and $\alpha^*=0$.
 \par\emph{Step 2 (range of $t$).} $t\ge M_{0\star}\log n$, because $M\ge M_0\ge C_\star^2M_{0\star}$. Also
@@ -166,15 +166,15 @@ convention reads the mass as $1$, while~\eqref{eq:B-contract} uses the actual po
 good event of Proposition~\ref{prop:B-contract}.
 \par\emph{Step 4 (remainder; Lemma~\ref{lem:B-des} with $q=q_n(M)$).} By Step~0, Lemma~\ref{lem:B-des} applies at this
 $n$: Assumption~\ref{a:th-subg} holds on supports of at most $q_n(M)$ predictors; $n\ge\max\{3,n_B\}$; and
-$1\le M\le\sqrt n/\log n$, so $q_n(M)\log\{ep/q_n(M)\}\le c_2n/L^4$ (Lemma~\ref{lem:B-des}(P)). On $\mathcal E^M_{\rm des}$ the
+$1\le M\le\sqrt n/\log n$, so $q_n(M)\log\{ep/q_n(M)\}\le c_2n/L^4$ (Lemma~\ref{lem:B-des}(P)); and $\sz\le q_n(M)$ (Lemma~\ref{lem:B-des}(P$^+$)). On $\mathcal E^M_{\rm des}$ the
 following hold: $\{p_{\mathrm{ret}}\ge2\}$ (Lemma~\ref{lem:B-des}(i)); (E; $M_E$) and (C; $M_C$) (Lemma~\ref{lem:B-des}(iv),
-unit noise; Assumptions~\ref{a:th-sparse} and~\ref{a:th-bs}); and (ND; $c_D,m_n(t)$), because $t\le M\log n$
+unit noise; Assumption~\ref{a:th-bs}, and Assumption~\ref{a:th-nec} through $q_n(M)$ for (C)); and (ND; $c_D,m_n(t)$), because $t\le M\log n$
 (Lemma~\ref{lem:B-des}(v)(W); Assumption~\ref{a:th-nec} through $q_n(M)$). So the remainder event
-of~\eqref{eq:B-contract} is contained in $(\mathcal E^M_{\rm des})^c$. By Lemma~\ref{lem:B-des}(P) and $p\le n^A$,
-\[
-  \P^*\big(\{p_{\mathrm{ret}}\ge2\}^c\cup(\mathrm E;M_E)^c\cup(\mathrm C;M_C)^c\cup(\mathrm{ND};c_D,m_n(t))^c\big)
-  \le4p\,e^{-c_1n/L^4}+e^{-c_2n/L^4}\le5n^Ae^{-c_2n/L^4}.
-\]
+of~\eqref{eq:B-contract} is contained in $(\mathcal E^M_{\rm des})^c$. By Lemma~\ref{lem:B-des}(P$^+$) and $p\le n^A$,
+\begin{multline*}
+  \P^*\big(\{p_{\mathrm{ret}}\ge2\}^c\cup(\mathrm E;M_E)^c\cup(\mathrm C;M_C)^c\cup(\mathrm{ND};c_D,m_n(t))^c\big)\\
+  \le(4p+1)\,e^{-c_1n/L^4}+e^{-c_2n/L^4}\le5n^Ae^{-c_2n/L^4}.
+\end{multline*}
 \par\emph{Step 5 (collect; one joint union bound).} Let $\mathcal E^{\rm if}_t$ and $\mathcal E^{\rm good}_t$ be the events of
 Lemma~\ref{lem:B-D-exc}(c) at this $(n,t)$. The lemma applies, because $n\ge \bar n_0$ and Step~2 gives
 $M_{0\star}\log n\le t\le\sqrt n$.
@@ -188,7 +188,7 @@ not in $\mathcal F_n$. Hence
 \]
 \par\emph{The design failure is counted once.} By Step~4, $(\mathcal E^{\rm if}_t)^c\subseteq(\mathcal E^M_{\rm des})^c$, so
 $(\mathcal E^{\rm if}_t)^c\cup(\mathcal E^M_{\rm des})^c=(\mathcal E^M_{\rm des})^c$. By Lemma~\ref{lem:B-D-exc}(b) and~(c3), then
-Lemma~\ref{lem:B-des}(P) with $p\le n^A$, as in Step~4,
+Lemma~\ref{lem:B-des}(P$^+$) with $p\le n^A$, as in Step~4,
 \[
   \P^*(\mathcal F_n)\le\P^*\big\{(\mathcal E^{\rm good}_t)^c\cup(\mathcal E^M_{\rm des})^c\big\}\le3e^{-c_\star t}+
   \P^*\big\{(\mathcal E^M_{\rm des})^c\big\}\le3n^{-2c_HM}+5n^Ae^{-c_2n/L^4}.

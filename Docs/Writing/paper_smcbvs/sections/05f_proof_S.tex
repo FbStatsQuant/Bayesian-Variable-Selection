@@ -21,8 +21,9 @@ independent of $\Xr$; $\alpha^*$ and $\sigs$ are deterministic. On the proof dom
 the model marginal unchanged: $\Pi(S\mid\Xr,\yr)=\Pi(S\mid\Xr,\tilde y^{\mathrm r})$ for every $S$. The map to the original
 units acts on $(\beta,\sigma^2)$ only, so it does not change the model marginal, and $\PIP_j$, $\HPM$ and $\MPM$ are
 functions of the model marginal. The new problem has $\alpha^*=0$, $\sigs=1$, coefficients $\bstar/\sigs$, the same
-support $\Sz$, and the same standardised effects $b_j=\abs{\beta^*_j}\sd(x_j)/\sigs$; the assumptions are statements
-about $x$, the $b_j$, $\Sz$ and the noise law, so they hold for it with the same constants. From now on $\alpha^*=0$,
+support $\Sz$, the same standardised effects $b_j=\abs{\beta^*_j}\sd(x_j)/\sigs$ and the same ratio
+$\Var(x^\top\bstar)/\sigs^2$; the assumptions are statements about $x$, the $b_j$, this ratio, $\Sz$ and the noise law, so
+they hold for it with the same constants. From now on $\alpha^*=0$,
 $\sigs=1$, and $\bstar$ denotes the rescaled coefficient $\bstar/\sigs$; this is the setting of Lemma~\ref{lem:B-floor}.
 \par\emph{Proof domain.} Data sets outside $\mathcal P_n$ count as failures: put
 $\delta^{(a)}_n:=1-\Pi(S\supseteq J_n\mid\Dn)$ and $\delta^{(b)}_n:=1-\Pin{\Sz}$ on $\mathcal P_n$, and
@@ -31,12 +32,12 @@ $\Sz$; $\sz=0$ is not claimed.
 \par\emph{Step 1 (design event; Lemma~\ref{lem:B-floor}).} Let $q_n=\min\{p,\lceil C_q\log n\rceil\}$,
 $\mathcal E_{\rm des}=\mathcal E_1\cap\mathcal E_2(q_n)$, and
 \[
-  \mathbf c:=(M_E,\varphi_0,g_0,c_\beta)=(2s^2\bar b^2,\ \varphi/2,\ c_\psi/8,\ C_\beta^2/16),
+  \mathbf c:=(M^{\rm sel}_E,\varphi_0,g_0,c_\beta)=(2s^2\bar\kappa/\varphi^2,\ \varphi/2,\ c_\psi/8,\ C_\beta^2/16),
 \]
-which depends only on $(s,\bar b,\varphi,c_\psi,C_\beta)$. Let $n\ge\max\{3,2s,n_B(s,A,L),n_{C_q+1}\}$. By
+which depends only on $(s,\bar\kappa,\varphi,c_\psi,C_\beta)$. Let $n\ge\max\{3,2s,n_B(s,A,L),n_{C_q+1}\}$. By
 Lemma~\ref{lem:B-window}(a) with $M=1$ and Assumptions~\ref{a:th-subg}--\ref{a:th-nec} at the window $c=C_q+1$,
 (H$_n$) holds. Lemma~\ref{lem:B-floor} gives:~(o) $\P(\mathcal E_{\rm des}^c)\le5n^Ae^{-c_2n/L^4}$; and, on
-$\mathcal E_{\rm des}$: (i) $p_{\mathrm{ret}}=p\ge2$, $\supp\vartheta^*=\Sz$, $\sz\le K$; (ii) (E; $M_E$); (iii)
+$\mathcal E_{\rm des}$: (i) $p_{\mathrm{ret}}=p\ge2$, $\supp\vartheta^*=\Sz$, $\sz\le K$; (ii) (E; $M^{\rm sel}_E$); (iii)
 (F$_\lambda$; $\varphi_0$) on $\Sz\cup J$, $\abs J\le j_0$, with $0<\varphi_0\le\tfrac12$; (iv) (F$_w$; $g_0$) on $\Sz\cup J$,
 $\abs J\le m^\sharp_n$, sizes clipped at $p$; (v) $\vartheta^{*2}_j\ge b_j^2/2$; (vi) $c_\beta>c_0(s,A)\ge c_0(\sz,A)$ and
 $J_n\subseteq J^{\rm samp}_n(c_\beta)$, with $J_n=\Sz$ and (BM; $c_\beta$) if Assumption~\ref{a:th-id}(b) holds at $n$;
@@ -44,7 +45,7 @@ $J_n\subseteq J^{\rm samp}_n(c_\beta)$, with $J_n=\Sz$ and (BM; $c_\beta$) if As
 $J^{\rm samp}_n(c_\beta)$ are Borel functions of $\Xr$; $J_n$ is deterministic. Here $X=P^\perp_{\one}\Xr\DX^{-1}$ and
 $\vartheta^*=\DX\bstar$.
 \par Consequently, with the classes of Section~\ref{sec:B-design} at the support size $\sz=\sz(n)$ and with the
-constants $\mathbf c$, so that $\mathsf B=M_E$ and $c_{\rm bm}=c_\beta>c_0(\sz,A)$ as those classes require: \emph{on
+constants $\mathbf c$, so that $\mathsf B=M^{\rm sel}_E$ and $c_{\rm bm}=c_\beta>c_0(\sz,A)$ as those classes require: \emph{on
 $\mathcal E_{\rm des}$, $(X,\vartheta^*)\in\mathcal X_n$; if Assumption~\ref{a:th-id}(b) holds at $n$,
 $(X,\vartheta^*)\in\mathcal X^{\rm BM}_n$.} Indeed $X$ is centred with $\norm{X_j}^2=n-1$ (definition of the
 standardisation, $p_{\mathrm{ret}}=p$), $2\le p\le n^A$ (Assumption~\ref{a:th-dim}), $\abs{\supp\vartheta^*}=\sz\le K$
@@ -76,7 +77,7 @@ posterior, after conditioning.
 $K_\eta(s'_0)$ and $N_\eta(s'_0)$ be the constants of Lemma~\ref{lem:B-unif} for the classes with support size $s'_0$
 and constants $\mathbf c$, valid since $c_\beta>c_0(s,A)\ge c_0(s'_0,A)$. Put
 $K^\circ_\eta:=\max_{s'_0\le s}K_\eta(s'_0)$ and $N^\circ_\eta:=\max_{s'_0\le s}N_\eta(s'_0)$; they depend only on
-$(\eta,s,A,\mathbf c)$, that is, on $(\eta,s,A,\bar b,\varphi,c_\psi,C_\beta)$. The support size $\sz=\sz(n)$ may vary with
+$(\eta,s,A,\mathbf c)$, that is, on $(\eta,s,A,\bar\kappa,\varphi,c_\psi,C_\beta)$. The support size $\sz=\sz(n)$ may vary with
 $n$. Let $n\ge\max\{3,2s,n_B,n_{C_q+1},N^\circ_\eta\}$ and $\sz=\sz(n)$. For a raw design $\mathsf X\in\mathcal E_{\rm des}$
 set $\mathsf h_n(\mathsf X,e):=\ind{\delta^{\rm inc}(X(\mathsf X),\vartheta^*(\mathsf X),e)>K^\circ_\eta r_n}$, and set $\mathsf h_n(\mathsf X,e):=0$ for
 $\mathsf X\notin\mathcal E_{\rm des}$; so $(X,\vartheta^*)$, which is defined only on
@@ -98,7 +99,7 @@ decreasing once $n\ge AL^4/c_2$. Put
   K_\varepsilon:=K^\circ_{\varepsilon/2},\qquad
   n'_\varepsilon:=\max\big\{3,\ 2s,\ n_B(s,A,L),\ n_P(\varepsilon,A,L),\ N^\circ_{\varepsilon/2},\ \lceil c_\beta/\{c_\beta-c_0(s,A)\}\rceil\big\},
 \]
-which depend only on $\varepsilon$ and $(s,A,L,c_\psi,\bar b,\varphi,C_\beta)$. The last term is the onset
+which depend only on $\varepsilon$ and $(s,A,L,c_\psi,\bar\kappa,\varphi,C_\beta)$. The last term is the onset
 $n\ge c_{\rm bm}/\{c_{\rm bm}-c_0(\sz,A)\}$ of Proposition~\ref{prop:B-fd} at $c_{\rm bm}=c_\beta$. Since $c_{\rm bm}/(c_{\rm bm}-c_0)$
 is increasing in $c_0<c_{\rm bm}$ and $c_0(s,A)\ge c_0(\sz,A)$, it covers $c_\beta/\{c_\beta-c_0(\sz,A)\}$ for every $\sz\le s$; it
 depends on $(s,A,C_\beta)$ only. The bound of Step~3 holds for $n\ge N^\circ_{\varepsilon/2}$, and a larger threshold keeps
@@ -151,7 +152,7 @@ one. This form is not used elsewhere, and nothing of the kind is claimed for par
 
 \begin{proposition}[Expectation bound]\label{prop:B-S-exp}
 Under the hypotheses of Theorem~\ref{thm:th-select}(b) there are $C^\circ$ and $n''$, depending only on
-$(s,A,L,c_\psi,\bar b,\varphi,C_\beta)$, such that for every $n\ge\max\{n_{C_q+1},\,n_\beta,\,n''\}$
+$(s,A,L,c_\psi,\bar\kappa,\varphi,C_\beta)$, such that for every $n\ge\max\{n_{C_q+1},\,n_\beta,\,n''\}$
 \[
   \E^*\{1-\Pin{\Sz}\}\le\E^*\delta^{(b)}_n\le C^\circ r_n+\P(\mathcal E_{\rm des}^c)\le C^\circ r_n+5n^Ae^{-c_2n/L^4}.
 \]
@@ -165,13 +166,13 @@ Remark~\ref{rem:th-thresholds}.
 
 \begin{proof}
 (1) \emph{Fixed-design bound.} Fix $s'_0\in\{1,\dots,s\}$ and let $n_{\rm E}(s'_0)$ and $C_{\rm E}(s'_0)$ be the constants of
-Proposition~\ref{prop:B-fd-exp} for $\sz=s'_0$, $\mathsf B=M_E$, $\varphi_0$, $c_{\rm bm}=c_\beta$ and $g_0$, the constants $\mathbf c$
+Proposition~\ref{prop:B-fd-exp} for $\sz=s'_0$, $\mathsf B=M^{\rm sel}_E$, $\varphi_0$, $c_{\rm bm}=c_\beta$ and $g_0$, the constants $\mathbf c$
 of Step~1, valid since $c_\beta>c_0(s,A)\ge c_0(s'_0,A)$. Every $(X,\vartheta^*)\in\mathcal X^{\rm BM}_n$ with support size
 $s'_0$ satisfies its hypotheses at $n$: the size conditions $s'_0\le K$ and $2\le p\le n^A$, and (E), (F$_\lambda$),
 (F$_w$; $g_0$) and (BM; $c_\beta$), are the defining conditions of $\mathcal X^{\rm BM}_n$; and the noise $e\sim\Normal_n(0,I_n)$
 is unit Gaussian. So for $n\ge n_{\rm E}(s'_0)$, $\int\delta^{\rm ex}(X,\vartheta^*,e)\,d\P_e(e)\le C_{\rm E}(s'_0)r_n$ for every
 such pair. Put $C^\circ:=\max_{s'_0\le s}C_{\rm E}(s'_0)$ and $n^\circ_{\rm E}:=\max_{s'_0\le s}n_{\rm E}(s'_0)$; they depend only
-on $(s,A,\mathbf c)$, that is, on $(s,A,\bar b,\varphi,c_\psi,C_\beta)$.
+on $(s,A,\mathbf c)$, that is, on $(s,A,\bar\kappa,\varphi,c_\psi,C_\beta)$.
 \par(2) \emph{Design event.} Let $n'':=\max\{3,2s,n_B(s,A,L),n^\circ_{\rm E}\}$ and $n\ge\max\{n_{C_q+1},n_\beta,n''\}$. By
 Step~1 and Lemma~\ref{lem:B-floor}(vi), on $\mathcal E_{\rm des}$, $(X,\vartheta^*)\in\mathcal X^{\rm BM}_n$ at the actual
 support size $\sz=\sz(n)$, and by Step~2, $\delta^{(b)}_n=\delta^{\rm ex}(X,\vartheta^*,e)$ almost surely on

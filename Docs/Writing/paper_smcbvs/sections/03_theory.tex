@@ -9,8 +9,8 @@ included, and, when all of them clear it, the posterior concentrates on the true
 recover it (Theorem~\ref{thm:th-select} and Corollary~\ref{cor:th-fixed}). When the method sees only some of the
 predictors, or the response is not Gaussian and linear, the posterior settles on the best Gaussian linear
 approximation built from the predictors it is given: for any fixed response law with finite second moments when these
-predictors are fixed in number (Theorem~\ref{thm:th-mis}), and in high dimension when the omitted predictors leave
-Gaussian noise behind (Corollary~\ref{cor:th-many}). The proofs are in Appendix~\ref{sec:proofs}.
+predictors are fixed in number (Theorem~\ref{thm:th-mis}), and in high dimension when the measured candidates leave
+normal noise of constant variance behind (Corollary~\ref{cor:th-many}). The proofs are in Appendix~\ref{sec:proofs}.
 Table~\ref{tab:sl-map} lists the counterparts in \citet{SongLiang2015}.
 
 Each assumption is followed by what it says, why it is fair, and what the proofs use it for.
@@ -203,30 +203,35 @@ every predictor a model adds pays a penalty of order $\tfrac12\log n$. This is w
 larger than needed. Without it the penalty can vanish: a zero eigenvalue of $G_S$ contributes a factor one, so a
 duplicated column enters at no Occam cost.
 
-\begin{assumption}[Bounded effects]\label{a:th-bs}
-There is a fixed $\bar b>0$ with $b_j\le\bar b$ for every $j$, where $b_j$ is the standardised effect~\eqref{eq:th-beff}.
+\begin{assumption}[Bounded signal-to-noise ratio]\label{a:th-bs}
+There is a fixed $\bar\kappa>0$ with $\Var(x^\top\bstar)\le\bar\kappa\,\sigs^2$.
 \end{assumption}
 
-\emph{In words.} No standardised effect is more than a fixed multiple of the noise level. This bounds the signal
-\emph{relative} to the noise: $\sigs$ itself may tend to zero, but the signal-to-noise ratio may not grow. It places
-no lower bound on any effect.
+\emph{In words.} The variance of the signal $x^\top\bstar$ is at most a fixed multiple of the noise variance.
+Equivalently, the population $R^2=\Var(x^\top\bstar)/\Var(\yr)$ is at most $\bar\kappa/(1+\bar\kappa)<1$. This bounds the
+signal \emph{relative} to the noise: $\sigs$ itself may tend to zero, but $R^2$ stays uniformly below one. It places no lower
+bound on any effect.
 
-\emph{Why it is fair.} It is the price of a fixed prior on the standardised scale. With
-Assumption~\ref{a:th-sparse} it bounds the signal-to-noise ratio $\Var(x^\top\bstar)/\sigs^2$ by $s^2\bar b^2$;
-sequences in which this ratio diverges are excluded.
+\emph{Why it is fair.} It is the price of a fixed prior on the standardised scale: it excludes the sequences in which
+the signal-to-noise ratio $\Var(x^\top\bstar)/\sigs^2$ is unbounded, and no others. It is weaker than a bound on every
+effect: if $b_j\le\bar b$ for every $j$, with $b_j$ the standardised effect~\eqref{eq:th-beff}, then, by
+Assumption~\ref{a:th-sparse}, $\Var(x^\top\bstar)\le s^2\bar b^2\sigs^2$. In the other direction it bounds no single
+effect, unless the true predictors are well separated: under Assumption~\ref{a:th-id}(a) below, it gives
+$b_j\le\sqrt{\bar\kappa}/\varphi$ for every $j$.
 \citet{YangWainwrightJordan2016} note that some upper bound on the signal, in terms of $g$, is needed for selection
 consistency under the $g$-prior; their bound may grow with $n$, ours is fixed.
 
-\emph{What it is used for.} It keeps the true noise variance on the standardised scale, $\sigs^2/\Var(\yr)$, above
-$1/(1+s^2\bar b^2)$, and so bounds the true coefficients on that scale. Both bounds enter through the prior: the prior
-of $v$ is fixed on this scale (Section~\ref{sec:model-prior}), and the prior mass near the truth depends on the size of
-the true coefficients.
+\emph{What it is used for.} It keeps the true noise variance on the standardised scale, $\sigs^2/\Var(\yr)$, at or
+above $1/(1+\bar\kappa)$. With Assumption~\ref{a:th-nec} it also bounds the true coefficients on that scale: their squared
+length is at most a fixed multiple of $n$, which is the order of the prior variance of the slab~\eqref{eq:slab} in a
+direction of near-collinearity (about $nv$). Both bounds enter through the prior: the prior of $v$ is fixed on this scale
+(Section~\ref{sec:model-prior}), and the prior mass near the truth depends on the size of the true coefficients.
 
 \subsection{Consistency of the fitted density}\label{sec:theory-density}
 
 \begin{theorem}[Consistency of the fitted density]\label{thm:th-dist}
 Assume \ref{a:th-gl}--\ref{a:th-bs}. There are fixed constants $c_H>0$ and $M_0$, depending only on
-$s,A,L,c_\psi,\bar b$ (with $a_0=b_0=0.01$ fixed), such that, for every fixed $M\ge M_0$ and all $n\ge n_0(M)$,
+$s,A,L,c_\psi,\bar\kappa$ (with $a_0=b_0=0.01$ fixed), such that, for every fixed $M\ge M_0$ and all $n\ge n_0(M)$,
 \[
   \P^*\big[\,\Pi\{d_H(f,f^*)>\epsilon_n\mid\Dn\}>n^{-c_HM}\,\big]\le n^{-c_HM},\qquad
   \epsilon_n=\sqrt{M\log n/n}.
@@ -352,7 +357,7 @@ The inequality $C_\beta>C_{\rm sel}$ is strict. Let $C_q:=2\{s(A+2)+4\}/\log2$, 
 Assumptions~\ref{a:th-subg}--\ref{a:th-nec} at the window $c=C_q+1$, and let $n_\beta$ be the index from which
 Assumption~\ref{a:th-id}(b) holds with the given $C_\beta$; like $n_c$, it is a property of the sequence of laws. The statement $\OP(r_n)$ in Theorem~\ref{thm:th-select}
 means: for every $\varepsilon>0$ there are $K_\varepsilon$ and $n'_\varepsilon$, depending only on $\varepsilon$ and
-$(s,A,L,c_\psi,\bar b,\varphi,C_\beta)$, such that
+$(s,A,L,c_\psi,\bar\kappa,\varphi,C_\beta)$, such that
 \begin{align*}
   &\text{(a)}\quad \P^*\{1-\Pi(S\supseteq J_n\mid\Dn)\le K_\varepsilon r_n\}\ge1-\varepsilon
    \quad\text{for every } n\ge\max\{n_{C_q+1},\,n'_\varepsilon\},\\
@@ -471,7 +476,8 @@ one sequence of independent observations from the fixed law, and $\Sz^{\mathcal 
 \emph{In words.} Whatever the true law of the response, with a fixed set of candidates the posterior settles on the
 best Gaussian linear approximation built from them. Almost surely, the posterior probability of keeping every candidate
 that this approximation uses tends to one. If the products of the candidates and the residual have finite variance, it
-selects exactly those candidates.
+selects exactly those candidates. This limit may differ from the true conditional law of the response: the theorem
+claims neither recovery of that law nor calibrated uncertainty.
 
 Theorem~\ref{thm:th-mis} corresponds to Theorem~4 and Corollary~2 of \citet{SongLiang2015}, stated there for the
 Gaussian linear model (Gaussian errors, predictors with finite second moments) with omitted predictors.
@@ -483,11 +489,13 @@ Kullback--Leibler divergence from the truth is $f_0$ the Kullback--Leibler proje
 independent $\Normal(0,1)$ predictors and $\yr$ is Bernoulli$(1/2)$ independently of them, every Gaussian law has
 infinite divergence from the truth, yet the log-score maximiser, $\Normal(1/2,1/4)$, is unique.
 
-In high dimension we do not leave the response law free: misspecification of the error law can make Bayesian linear
-regression overfit, as \citet{GrunwaldVanOmmen2017} show empirically. The many-candidate result therefore asks the
-candidate problem itself to be Gaussian and linear: it is an omitted-predictor result. The leading case is a correct
-full model with some predictors left out whose signal is Gaussian and linear given the candidates, as when all the
-predictors are jointly Gaussian.
+In high dimension we do not leave the response law free. The many-candidate result asks the candidate problem itself
+to be Gaussian and linear: it is an omitted-predictor result. The leading case is a correct full model with some
+predictors left out whose signal is affine in the candidates plus a centred normal term independent of them, possibly
+identically zero. With $\Var(x_{\mathcal C})$ nonsingular, joint Gaussianity of all the predictors is one sufficient
+condition; it is not required. As related work, \citet{GrunwaldVanOmmen2017} show empirically, for their models and
+priors, that misspecification of the error law can make Bayesian linear regression overfit. This is an analogy, not a
+result about this posterior or about many candidates.
 
 {\renewcommand{\theassumption}{A\arabic{assumption}$'$}
 \begin{assumption}[Gaussian residual given the candidates]\label{a:th-mis}
@@ -498,11 +506,13 @@ $\Normal(0,\sigma^2_{\mathcal C})$ and independent of the whole vector $x_{\math
 $\sigma^2_{\mathcal C}>0$.
 \end{assumption}}
 
-\emph{In words.} Given the measured candidates, the response is still Gaussian and linear. Only the coefficients and
-the noise variance change.
+\emph{In words.} The candidates leave normal noise of constant variance. Given the measured candidates, the response
+is a linear function of them plus normal noise whose variance does not depend on them. Compared with
+Assumption~\ref{a:th-gl}, only the coefficients and the noise variance change. The Gaussian part restricts only what
+the candidates leave unexplained. It does not ask the predictors to be jointly Gaussian, exactly or approximately: the
+candidates may have any law that the design assumptions allow.
 
-\emph{Why it is fair.} It is exactly Assumption~\ref{a:th-gl} for the candidate data, and it covers omitted
-predictors whose signal is Gaussian and linear given the candidates. Assume~\ref{a:th-gl} and let
+\emph{Why it is fair.} It is exactly Assumption~\ref{a:th-gl} for the candidate data. Assume~\ref{a:th-gl} and let
 $O=\Sz\setminus\mathcal C$ be the true predictors that are left out. Then, when $\Var(x_{\mathcal C})$ is
 nonsingular, Cram\'er's decomposition theorem \citep{Cramer1936} shows that Assumption~\ref{a:th-mis} is equivalent to
 the structural form
@@ -513,9 +523,13 @@ the structural form
 with $\varepsilon_O\equiv0$ when $\tau^2=0$. Then $\beta^{\mathcal C}=\bstar_{\mathcal C}+\gamma$,
 $\alpha_{\mathcal C}=\alpha^*+\alpha_O$ and $\sigma^2_{\mathcal C}=\sigs^2+\tau^2$: the coefficient of candidate $j$
 changes exactly when $\gamma_j\ne0$, and the noise variance grows exactly when $\tau^2>0$. This holds whenever
-$(x_{\mathcal C},x_O)$ is jointly Gaussian with $\Var(x_{\mathcal C})$ nonsingular; it fails, for example, when a
-left-out true predictor is binary and independent of the candidates, since the residual is then a mixture of two
-normals. Without nonsingularity $\beta^{\mathcal C}$ is not unique and the equivalence fails.
+$(x_{\mathcal C},x_O)$ is jointly Gaussian with $\Var(x_{\mathcal C})$ nonsingular; joint Gaussianity is sufficient,
+not necessary. It fails when the only left-out true predictor is binary and its value stays random given the
+candidates (both values have positive conditional probability on a set of candidate values of positive probability),
+since what the candidates leave is then, on that set, a mixture of two normal laws with different means, not a normal
+law. Without nonsingularity the best linear predictor from the candidates and its residual are still
+unique as random variables. The coefficient vector $(\alpha_{\mathcal C},\beta^{\mathcal C})$ is not unique, so specifying the
+support $\Sz^{\mathcal C}$ requires a convention.
 Assumption~\ref{a:th-mis} itself does not need Assumption~\ref{a:th-gl}. It trades a wrong full model for a change of
 target: the candidate model is correct, with coefficients $\beta^{\mathcal C}$ rather than $\bstar_{\mathcal C}$.
 
@@ -564,14 +578,19 @@ Thresholds are as in Remark~\ref{rem:th-thresholds}, with the thresholds $n_c$ o
 \end{corollary}
 
 Assumptions~\ref{a:th-subg} and~\ref{a:th-nec} for the candidate problem are inherited from the full-design ones when
-those hold, since they concern sets of candidates only. Assumptions~\ref{a:th-bs} and~\ref{a:th-id}(b) are not
-inherited, since the effects $b^{\mathcal C}_j$ are measured in units of $\sigma_{\mathcal C}$, and
+those hold, since they concern sets of candidates only. Assumption~\ref{a:th-bs} is inherited too, with the same
+$\bar\kappa$, when Assumptions~\ref{a:th-gl} and~\ref{a:th-bs} hold for the full model: leaving predictors out can only
+lower the variance of the signal and raise that of the noise, so
+$\Var(x_{\mathcal C}^\top\beta^{\mathcal C})\le\Var(x^\top\bstar)$ and $\sigma^2_{\mathcal C}\ge\sigs^2$
+(Lemma~\ref{lem:B-red}(e)). Assumption~\ref{a:th-id}(b) is not
+inherited, since the effects $b^{\mathcal C}_j$ are those of $\beta^{\mathcal C}$, measured in units of $\sigma_{\mathcal C}$, and
 Assumption~\ref{a:th-id}(a) is not inherited, since it is anchored at $\Sz^{\mathcal C}$ rather than $\Sz$. Some
 lower bound on $C_\beta$ in~(ii) is needed: with $\abs{\mathcal C}=2$ independent standard normal candidates and one
 signal of size $C_\beta\sqrt{\log(2\sqrt n)/n}$, $C_\beta<\sqrt2$, the posterior probability of the true model tends
 to zero in probability (Lemma~\ref{lem:B-aux-below}).
 
-\emph{In words.} If the measured candidates leave Gaussian noise behind, the candidate problem is itself a Gaussian
+\emph{In words.} If the measured candidates leave normal noise of constant variance behind
+(Assumption~\ref{a:th-mis}), the candidate problem is itself a Gaussian
 linear model, with coefficients $\beta^{\mathcal C}$ and noise variance $\sigma^2_{\mathcal C}$, and $f_0$ is its true
 joint density. So Theorems~\ref{thm:th-dist} and~\ref{thm:th-select} apply to it, each under its own hypotheses.
 (i)~Under Assumption~\ref{a:th-sparse-c} and the candidate versions of

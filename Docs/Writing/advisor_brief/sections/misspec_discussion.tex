@@ -5,9 +5,16 @@
 
 \subsection{Misspecification}\label{sec:brief-misspec}
 
-Theorem~\ref{thm:th-mis} fixes the number of candidates and assumes no model for the response;
+% v13 stage 2 (lock v1.1): Thm M plain English (G-b) "The limit is the best Gaussian linear approximation. It may
+% differ from the true conditional law of the response: the theorem claims neither recovery of that law nor
+% calibrated uncertainty"; Cor M1 plain English "leave normal noise of constant variance behind (A9')"; Cor M1
+% parenthetical and paper fragment LOCK_03_A6_inherited.tex (A6 inherited, same kappa-bar).
+Theorem~\ref{thm:th-mis} fixes the number of candidates and assumes no model for the response; its limit is the
+best Gaussian linear approximation, which may differ from the true conditional law of the response.
 Corollary~\ref{cor:th-many} lets the number of candidates grow like a power of $n$ and, in exchange, asks the
-candidates to leave Gaussian noise behind.
+candidates to leave normal noise of constant variance behind. Its Assumption~\ref{a:th-bs} is inherited from the
+full model, with the same $\bar\kappa$, when Assumptions~\ref{a:th-gl} and~\ref{a:th-bs} hold there: leaving
+predictors out can only lower the variance of the signal and raise that of the noise.
 % v13 (owner order via HQ; Fable mild-points review 2026-12-01, point 1).  Theorem 3 assumes a fixed set (A8) and
 % Corollary 2 a set "fixed before the data are seen"; the paper's data-splitting remark (03_theory.tex, after
 % Corollary 3.7) is not in the brief, so the warning stands here, right after the two results are introduced.
@@ -20,7 +27,7 @@ or count response, errors that are skewed or whose variance depends on the candi
 % v13 (owner order via HQ; Fable mild-points review 2026-12-01, "other points" 2; HQ retry ruling).  Two fresh
 % verifiers (2026-12-01).  Nishii: open full text found only as the report version (Technical Report 87-01, Center for
 % Multivariate Analysis, Univ. of Pittsburgh, 1987; DTIC ADA186027), quotes read from the page images, printed pages:
-% p. 2 "We prove the strong consistency of BIC type criteria in a very general setting" (true density need not lie in
+% p. 2 "We prove the strong consistency of BIC type criteria in a very general setting" (true law need not lie in
 % the family, p. 2-3); p. 3 quasi-true theta_g "minimizes I(g;f,theta)" (Kullback-Leibler information); p. 7
 % "c_n = log n (BIC)", "We call J_* = {1,...,q} the quasi-true model"; p. 8 "THEOREM 4 ... If c_n satisfies both
 % lim n^-1 c_n = 0 and lim c_n/log log n = +infinity (3.2), then J_n is a strongly consistent estimator of the
@@ -29,11 +36,19 @@ or count response, errors that are skewed or whose variance depends on the candi
 % EconPapers; zbMATH review: "the BIC and AIC criteria being shown to be strongly consistent and inconsistent") matches.
 % Lv and Liu (2014), arXiv:1005.5483v2, PDF p. 2: "a procedure is consistent if it can asymptotically select the
 % model in the family that is theoretically closest to the true model, according to a certain discrepancy measure
-% such as the KL divergence"; p. 17: "the classical asymptotic setting of fixed dimensionality".  Sin and White
-% (1996) dropped: no open full text (OpenAlex/Semantic Scholar closed; no working-paper version found), no quote.
-In fixed dimension and under regularity conditions, BIC-type criteria select almost surely, even when the true law
-lies outside the candidate family, the smallest submodel closest to it in Kullback--Leibler divergence
-\citep{Nishii1988}; \citet{LvLiu2014} define consistency under misspecification as selecting the closest model.
+% such as the KL divergence"; p. 17: "the classical asymptotic setting of fixed dimensionality".
+% Sin and White (1996), full text (owner-supplied copy; fresh verifier, page images, journal pages): p. 207 "The models
+% may be strictly nested, overlapping or nonnested, linear or nonlinear, and correctly specified or misspecified";
+% "selection, with probability one ..., of the model attaining the lower average Kullback-Leibler Information
+% Criterion (KLIC) or, when both have the same KLIC, the more parsimonious model"; p. 208 "Our conditions on the DGP
+% permit treatment of dependent, heterogeneous processes" and "Nishii (1988) showed that for nested but possibly
+% misspecified models of i.i.d. processes, a Kullback-Leibler (1951) optimal model is selected with probability one";
+% Prop. 5.2 (p. 215, strong consistency) and p. 216 "we may pick c_n = (p - q) log(n)/2 (SIC). Condition (c.i) is
+% typically satisfied if Delta_n = 0 with ... two strictly nested specifications".  Not claimed: Hannan-Quinn (strong
+% consistency only under the information matrix equality, Cor. 5.4) or equal-KLIC non-nested models (SIC not covered).
+In fixed dimension and under regularity conditions, BIC-type criteria select almost surely, even under
+misspecification, the smallest submodel closest to the truth in Kullback--Leibler divergence, for i.i.d.\ data
+\citep{Nishii1988} and for dependent data \citep{SinWhite1996}; see also \citet{LvLiu2014}.
 
 \begin{table}[!h]
 \centering\small

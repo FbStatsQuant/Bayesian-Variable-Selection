@@ -4,12 +4,16 @@
 
 This section turns the assumptions of Section~\ref{sec:theory} into the fixed-design conditions of
 Definition~\ref{def:B-fd}, on events that depend on the design alone. The design events $\mathcal E_1$,
-$\mathcal E_2(q)$, $\mathcal E_{\rm des}(q)$ and the constants $c_1$, $c_2$, $g_0$ are those of
+$\mathcal E_2(q)$, $\mathcal E_{\rm des}(q)$, $\mathcal E_0$, $\mathcal E^+_{\rm des}(q)$ and the constants $c_1$, $c_2$, $g_0$ are those of
 Section~\ref{sec:B-cited}. Put
 \[
-  M_E:=2s^2\bar b^2,\qquad M_C:=2s\bar b^2,
+  M_E:=2\bar\kappa,\qquad M_C:=\frac{M_E}{g_0}=\frac{16\bar\kappa}{c_\psi},\qquad
+  M^{\rm sel}_E:=\frac{2s^2\bar\kappa}{\varphi^2},
 \]
 and $c_D=g_0/(1+g_0)$ as in Proposition~\ref{prop:B-conc}(f); recall from Section~\ref{sec:B-notation} that $\vartheta^*=\DX\bstar$ on $\{p_{\mathrm{ret}}=p\}$.
+The constants $M_E$ and $M_C$ serve Theorem~\ref{thm:th-dist}, through Lemma~\ref{lem:B-des}. The constant
+$M^{\rm sel}_E$ serves Theorem~\ref{thm:th-select}, through Lemma~\ref{lem:B-floor}; there $\varphi$ is the constant of
+Assumption~\ref{a:th-id}(a).
 
 \begin{lemma}[Design events]\label{lem:B-des}
 Let the rows $x_1,\dots,x_n$ be i.i.d.\ copies of $x\in\R^p$, with $2\le p\le n^A$, $\Var(x_j)\in(0,\infty)$ for every
@@ -18,6 +22,10 @@ $j$, and $n\ge3$. Let $q\ge1$ be an integer and $q':=\min(q,p)$.
   \item[(P)] If Assumption~\ref{a:th-subg} holds at this $n$ for every $w$ supported on at most $q'$ predictors, and
     $q'\log(ep/q')\le c_2n/L^4$, then $\P\{\mathcal E_{\rm des}(q)^c\}\le4p\,e^{-c_1n/L^4}+e^{-c_2n/L^4}\le5p\,e^{-c_2n/L^4}$.
     If $q=q_n(M)$ with $1\le M\le\sqrt n/\log n$, the condition $q'\log(ep/q')\le c_2n/L^4$ holds for every $n\ge n_B(s,A,L)$.
+  \item[(P$^+$)] Let $\bstar\in\R^p$ be deterministic with $\sz=\abs{\supp\bstar}\le q'$. Under the hypotheses of the first
+    sentence of~(P), $\P(\mathcal E_0^c)\le e^{-c_1n/L^4}$ and
+    $\P\{\mathcal E^+_{\rm des}(q)^c\}\le(4p+1)\,e^{-c_1n/L^4}+e^{-c_2n/L^4}\le5p\,e^{-c_2n/L^4}$. If $q=q_n(M)$ with $M\ge1$ and
+    Assumption~\ref{a:th-sparse} holds, then $\sz\le q'$.
 \end{itemize}
 On $\mathcal E_{\rm des}(q)$:
 \begin{enumerate}[label=(\roman*)]
@@ -29,11 +37,12 @@ On $\mathcal E_{\rm des}(q)$:
     $w^\top\hat\Sigma^\zeta w\ge\tfrac12w^\top\Corr(x)w$.
   \item If Assumption~\ref{a:th-nec} holds at this $n$ for every $T$ with $1\le\abs T\le q'$, then
     $\lmin(G_T)\ge c_\psi/4\ge g_0$ for every such $T$.
-  \item Under Assumptions~\ref{a:th-sparse} and~\ref{a:th-bs}:
-    $\norm{\mu}^2\le2s^2\bar b^2\sigs^2(n-1)\le nM_E\sigs^2$ and $\norm{\vartheta^*}^2\le2s\bar b^2\sigs^2\le nM_C\sigs^2$, where
-    $\mu=P^\perp_{\one}\Xr\bstar$. This is (E; $M_E$) and (C; $M_C$) in units of $\sigs^2$; after
+  \item Let $\sz\le q'$ and let Assumption~\ref{a:th-bs} hold. If the design is also in $\mathcal E_0$, that is, on
+    $\mathcal E^+_{\rm des}(q)$: $\norm{\mu}^2\le2\bar\kappa\,\sigs^2(n-1)\le nM_E\sigs^2$, where
+    $\mu=P^\perp_{\one}\Xr\bstar$ (this bound needs $\mathcal E_0$ only); and, under the hypothesis of~(iii),
+    $\norm{\vartheta^*}^2\le\norm\mu^2/g_0\le nM_C\sigs^2$. This is (E; $M_E$) and (C; $M_C$) in units of $\sigs^2$; after
     Lemma~\ref{lem:B-scale} with $(a_\circ,\sigma_\circ)=(\alpha^*,\sigs)$ it is (E; $M_E$) and (C; $M_C$) for the
-    unit-noise problem.
+    unit-noise problem, with the same event $\mathcal E_0$.
   \item Under the hypothesis of~(iii):
     \begin{itemize}
       \item[(DG)] $\mathsf D_{S\cup J}/\mathsf D_S\ge\{c_D(n+1)\}^{\abs J}$ for all disjoint $S,J\subseteq\set p$ with
@@ -51,14 +60,20 @@ Proposition~\ref{prop:B-conc}(c) gives $\P\{\mathcal E_2(q)^c\}\le e^{-c_2n/L^4}
 $p\ge1$, $4p\,e^{-c_1n/L^4}+e^{-c_2n/L^4}\le5p\,e^{-c_2n/L^4}$. The second sentence is
 Proposition~\ref{prop:B-conc}(d); its proof uses $q_n(M)\le C_qM\log n+1\le C_q\sqrt n+1$, because $M\log n\le\sqrt n$,
 and $\log\{ep/q_n(M)\}\le1+A\log n$.
+\par(P$^+$) Proposition~\ref{prop:B-conc}(b) gives $\P(\mathcal E_0^c)\le e^{-c_1n/L^4}$. With the two bounds of~(P) and a union
+bound, $\P\{\mathcal E^+_{\rm des}(q)^c\}\le(4p+1)e^{-c_1n/L^4}+e^{-c_2n/L^4}\le(4p+2)e^{-c_2n/L^4}\le5p\,e^{-c_2n/L^4}$, since
+$c_2<c_1$ and $p\ge2$. For $q=q_n(M)$: $\sz\le p$ because $\Sz\subseteq\set p$, and $\sz\le s<C_q\le C_qM\log n$ because
+$M\ge1$ and $n\ge3$; so $\sz\le\min\{p,\lceil C_qM\log n\rceil\}=q_n(M)=q'$.
 \par(i) On $\mathcal E_1$, $d_j^2\ge\Var(x_j)/2>0$ for every $j$, and $\vartheta^*_j=d_j\beta^*_j$.
 \par(ii) The first inequality is the definition of $\mathcal E_2(q)$. Every $w\in\R^p$ with at most $q$ nonzero entries has
 $\abs{\supp w}\le q'$, so ``at most $q$'' and ``at most $q'$'' are the same condition.
 For the second inequality take $a=-w^\top\bar\zeta$ in that definition. Its left side is then
 $w^\top\hat\Sigma^\zeta w$ and its right side is at least $\tfrac12\Var(w^\top\zeta)=\tfrac12 w^\top\Corr(x)w$.
 \par(iii) Proposition~\ref{prop:B-conc}(e).
-\par(iv) Proposition~\ref{prop:B-conc}(b). For $\mu$ the argument is the triangle inequality
-$\norm{\mu}\le\sum_{j\in\Sz}\abs{\beta^*_j}d_j\sqrt{n-1}$, with $d_j^2\le2\Var(x_j)$ and $\abs\Sz\le s$.
+\par(iv) Proposition~\ref{prop:B-conc}(b); its hypothesis on $\Corr(x_T)$ is that of~(iii). Also
+$2\bar\kappa(n-1)\le nM_E$ and $M_E/g_0=M_C$. The event $\mathcal E_0$ and the ratio $\Var(x^\top\bstar)/\sigs^2$ do not change
+when $\bstar$ and $\sigs$ are both divided by $\sigs$, and they do not involve $\alpha^*$; so the unit-noise problem
+satisfies Assumption~\ref{a:th-bs} with the same $\bar\kappa$ and has the same event $\mathcal E_0$.
 \par(v) (DG) and (ND) are Proposition~\ref{prop:B-conc}(f): for $1\le j\le\min(m,p-\sz)$,
 $\abs{\Sz\cup J}\le\min\{\sz+m,p\}\le q'$. (W) follows from Proposition~\ref{prop:B-conc}(g): $\sz\le s$,
 $m_n(M\log n)+s\le\lceil C_qM\log n\rceil$, and $m_n$ is nondecreasing in $t$.
@@ -67,7 +82,7 @@ $m_n(M\log n)+s\le\lceil C_qM\log n\rceil$, and $m_n$ is nondecreasing in $t$.
 Three remarks on the use of Lemma~\ref{lem:B-des}. First, (v) needs only unions $\Sz\cup J\subseteq\set p$, so the
 condition is $\min\{p,\sz+m\}\le q'$, never $\sz+m\le q'$, which fails when $q_n=p$. Unions with $\abs{\Sz\cup J}>K$,
 which lie outside $\Om$, enter only through $\mathsf D_{\Sz\cup J}$ and the score; they receive no posterior
-probability. Second, $\mathcal E_{\rm des}(q)$ is a function of $x_1,\dots,x_n$; the proofs condition on it before the
+probability. Second, $\mathcal E_{\rm des}(q)$ and $\mathcal E^+_{\rm des}(q)$ are functions of $x_1,\dots,x_n$; the proofs condition on them before the
 noise enters. The non-constant response is not part of the event; under Assumption~\ref{a:th-gl} it holds
 $\P^*$-almost surely. Third, $\sqrt n/\log n\ge e/2>1$ for every $n\ge2$, so $M=1$ is always admissible; then
 $q=q_n(1)$, and Assumptions~\ref{a:th-subg}--\ref{a:th-nec} are used at the window $c=C_q+1$.
@@ -98,7 +113,7 @@ By Lemma~\ref{lem:B-window}(a), (H$_n$) holds for every $n\ge\max\{3,2s,n_B,n_{C
 On $\mathcal E_{\rm des}$:
 \begin{enumerate}[label=(\roman*)]
   \item $p_{\mathrm{ret}}=p\ge2$; $\supp\vartheta^*=\Sz$, $\abs{\supp\vartheta^*}=\sz$, and $\sz\le K$.
-  \item (E; $M_E$): $\norm\mu^2\le nM_E$.
+  \item (E; $M^{\rm sel}_E$): $\norm\mu^2\le nM^{\rm sel}_E$.
   \item (F$_\lambda$; $\varphi_0$): $\lmin\{G_{\Sz\cup J}/(n-1)\}\ge\varphi_0^2$ for every $J\subseteq\set p\setminus\Sz$ with
     $\abs J\le j_0$, $J=\emptyset$ included; and $0<\varphi_0\le\tfrac12$.
   \item (F$_w$; $g_0$): $\lmin(G_{\Sz\cup J})\ge g_0$ for every $J\subseteq\set p\setminus\Sz$ with $\abs J\le m^\sharp_n$; the
@@ -110,7 +125,7 @@ On $\mathcal E_{\rm des}$:
   \item \emph{(Measurability.)} $\mathcal E_{\rm des}$ is a measurable function of $\Xr$; on $\{p_{\mathrm{ret}}=p\}$,
     $(X,\vartheta^*)$ is a Borel function of $\Xr$, and so is $J^{\rm samp}_n(c_\beta)$; $J_n$ is deterministic.
 \end{enumerate}
-The constants $(M_E,\varphi_0,g_0,c_\beta)$ depend only on $(s,\bar b,\varphi,c_\psi,C_\beta)$; they are common to all
+The constants $(M^{\rm sel}_E,\varphi_0,g_0,c_\beta)$ depend only on $(s,\bar\kappa,\varphi,c_\psi,C_\beta)$; they are common to all
 $n$, all $p\in[2,n^A]$ and all $\sz\in\{1,\dots,s\}$.
 \end{lemma}
 
@@ -128,12 +143,16 @@ $\P(\mathcal E_{\rm des}^c)\le\P(\mathcal E_1^c)+\P\{\mathcal E_2(q_n)^c\}\le4p\
 and $p\le n^A$ (Assumption~\ref{a:th-dim}), this is at most $(4p+1)e^{-c_2n/L^4}\le5n^Ae^{-c_2n/L^4}$.
 \par\emph{Step 2 ((i), (ii), (v)).} On $\mathcal E_1$, $d_j>0$ for every $j$, so $p_{\mathrm{ret}}=p$, which is at least $2$ by
 Assumption~\ref{a:th-dim}, and $\supp\vartheta^*=\supp\bstar=\Sz$. Also $\sz\le p$ because $\Sz\subseteq\set p$, and
-$\sz\le s\le\lfloor n/2\rfloor$ because $n\ge2s$; so $\sz\le K$. For (ii), on $\mathcal E_1$,
+$\sz\le s\le\lfloor n/2\rfloor$ because $n\ge2s$; so $\sz\le K$. For (ii), Assumptions~\ref{a:th-bs}
+and~\ref{a:th-id}(a) together bound every standardised effect. With unit noise and $w:=(\beta^*_j\sd(x_j))_{j\in\Sz}$,
+$\Var(x^\top\bstar)=w^\top\Corr(x_{\Sz})w\ge\varphi^2\norm w^2=\varphi^2\sum_{j\in\Sz}b_j^2$, by
+Assumption~\ref{a:th-id}(a) at $J=\emptyset$. So $\sum_{j\in\Sz}b_j^2\le\bar\kappa/\varphi^2$, and
+$b_j\le\bar b:=\sqrt{\bar\kappa}/\varphi$ for every $j$. On $\mathcal E_1$,
 $\mu=\sum_{j\in\Sz}\vartheta^*_jX_j$ with $\norm{X_j}=\sqrt{n-1}$ and
 $\abs{\vartheta^*_j}=d_j\abs{\beta^*_j}\le\sqrt2\,\sd(x_j)\abs{\beta^*_j}=\sqrt2\,b_j$. By the triangle inequality,
-$\norm\mu\le\sqrt{2(n-1)}\sum_{j\in\Sz}b_j\le\sqrt{2(n-1)}\,s\bar b$, by Assumption~\ref{a:th-sparse} ($\abs\Sz\le s$) and
-Assumption~\ref{a:th-bs} ($b_j\le\bar b$); hence $\norm\mu^2\le2s^2\bar b^2(n-1)\le nM_E$. Only the event $\mathcal E_1$ is
-used here; no sub-Gaussian hypothesis enters. For (v), on $\mathcal E_1$,
+$\norm\mu\le\sqrt{2(n-1)}\sum_{j\in\Sz}b_j\le\sqrt{2(n-1)}\,s\bar b$, by Assumption~\ref{a:th-sparse} ($\abs\Sz\le s$);
+hence $\norm\mu^2\le2s^2\bar\kappa(n-1)/\varphi^2\le nM^{\rm sel}_E$. Only the event $\mathcal E_1$ is
+used here; neither a sub-Gaussian hypothesis nor the event $\mathcal E_0$ enters. For (v), on $\mathcal E_1$,
 $\vartheta^{*2}_j=d_j^2\beta^{*2}_j\ge\tfrac12\Var(x_j)\beta^{*2}_j=\tfrac12b_j^2$. Note that $b_j$ uses the population
 standard deviation and $\vartheta^*_j$ the sample one.
 \par\emph{Step 3 ((iii)).} Let $J\subseteq\set p\setminus\Sz$ with $\abs J\le j_0$, and $T=\Sz\cup J$; $T\ne\emptyset$ since

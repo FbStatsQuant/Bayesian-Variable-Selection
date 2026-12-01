@@ -230,13 +230,40 @@ Each of the three exponents is at least $n/(576L^4)$, so
 $\P\{d_j^2/\Var(x_j)\notin[\tfrac12,2]\}\le4\exp\{-n/(576L^4)\}$. A union bound over $j\le p$ gives~(a) with
 $c_1=1/576$.
 
-\emph{(b)} By Assumptions~\ref{a:th-sparse} and~\ref{a:th-bs}, $\abs{\Sz}\le s$ and $\abs{\beta^*_j}\sd(x_j)\le\bar b\sigs$.
-On $\mathcal E_1$, $d_j\le\sqrt2\,\sd(x_j)$. Since $\norm{P^\perp_{\one}\Xr_j}^2=(n-1)d_j^2$, the triangle inequality gives
+\emph{(b)} Put $\mathsf u_i:=x_i^\top\bstar$, $\bar{\mathsf u}:=n^{-1}\sum_i\mathsf u_i$ and $\varsigma^2:=\Var(x^\top\bstar)$, which is
+finite. The vector $P^\perp_{\one}\Xr\bstar$ has coordinates $\mathsf u_i-\bar{\mathsf u}$, so
+\begin{equation}\label{eq:B-aux-signal}
+  \norm{P^\perp_{\one}\Xr\bstar}^2=\sum_{i=1}^n(\mathsf u_i-\bar{\mathsf u})^2
+\end{equation}
+on every data set.
+\emph{Probability.} If $\varsigma=0$, then $\mathsf u_i=\E\mathsf u_1$ almost surely for every $i$, the sum
+in~\eqref{eq:B-aux-signal} is $0$ almost surely, and $\P(\mathcal E_0^c)=0$. Let $\varsigma>0$. The vector
+$w:=(\beta^*_j\sd(x_j))_{j\le p}$ is supported on $\Sz$, a set of $\sz\le q'$ predictors, with
+$w^\top\zeta_i=\mathsf u_i-\E\mathsf u_1$ and $\Var(w^\top\zeta)=\varsigma^2$. Put $\xi_i:=(\mathsf u_i-\E\mathsf u_1)/\varsigma$. The
+$\xi_i$ are i.i.d.\ with $\E\xi_i^2=1$, and Assumption~\ref{a:th-subg} for this $w$, at $t=\lambda/\varsigma$, gives
+$\E\exp(\lambda\xi_i)\le\exp(L^2\lambda^2/2)$ for every $\lambda\in\R$. Let $\mathsf w_\xi:=n^{-1}\sum_i\xi_i^2$ and
+$\bar\xi:=n^{-1}\sum_i\xi_i$. As for the second probability in~(a), Markov's inequality and
+Lemma~\ref{lem:B-aux-subg}(iv) with $\mathsf c=L$ and $\lambda=1/(96L^4)\le1/(4L^2)$ give
 \[
-  \norm{P^\perp_{\one}\Xr\bstar}\le\sum_{j\in\Sz}\abs{\beta^*_j}\,d_j\sqrt{n-1}
-  \le\sqrt{2(n-1)}\sum_{j\in\Sz}\abs{\beta^*_j}\sd(x_j)\le\sqrt{2(n-1)}\,s\,\bar b\,\sigs ,
+  \P(\mathsf w_\xi\ge\tfrac43)=\P\big\{\textstyle\sum_i(\xi_i^2-1)\ge n/3\big\}\le\exp(-\lambda n/3+16n\lambda^2L^4)=\exp\{-n/(576L^4)\}.
 \]
-and $\norm{\DX\bstar}^2=\sum_{j\in\Sz}d_j^2\beta_j^{*2}\le2\sum_{j\in\Sz}\{\sd(x_j)\beta^*_j\}^2\le2s\bar b^2\sigs^2$.
+On $\{\mathsf w_\xi<\tfrac43\}$,
+\[
+  \sum_i(\mathsf u_i-\bar{\mathsf u})^2=\varsigma^2n\,(\mathsf w_\xi-\bar\xi^2)\le\varsigma^2n\,\mathsf w_\xi<\tfrac43n\varsigma^2\le2(n-1)\varsigma^2 ,
+\]
+the last step because $n\ge3$. So $\mathcal E_0^c\subseteq\{\mathsf w_\xi\ge\tfrac43\}$ and
+$\P(\mathcal E_0^c)\le e^{-c_1n/L^4}$. Only one upper tail is needed, so no factor $p$ appears.
+\emph{Energy.} On $\mathcal E_0$, by~\eqref{eq:B-aux-signal} and Assumption~\ref{a:th-bs},
+$\norm{P^\perp_{\one}\Xr\bstar}^2\le2(n-1)\varsigma^2\le2\bar\kappa\,\sigs^2(n-1)$.
+\emph{Coefficients.} If $\sz=0$, then $\DX\bstar=0$. Let $\sz\ge1$. On $\mathcal E_1$ every $d_j$ is positive, so
+$p_{\mathrm{ret}}=p$, the vector $\DX\bstar$ is supported on $\Sz$, and
+$P^\perp_{\one}\Xr\bstar=\sum_{j\in\Sz}d_j\beta^*_jX_j=X_{\Sz}(\DX\bstar)_{\Sz}$. Hence
+\[
+  \norm{P^\perp_{\one}\Xr\bstar}^2=(\DX\bstar)_{\Sz}^\top G_{\Sz}(\DX\bstar)_{\Sz}\ge\lmin(G_{\Sz})\,\norm{\DX\bstar}^2 .
+\]
+Since $1\le\abs\Sz\le q'$, part~(e), whose proof does not use~(b), gives $\lmin(G_{\Sz})\ge c_\psi/4\ge g_0$ on
+$\mathcal E_{\rm des}(q)$. On $\mathcal E^+_{\rm des}(q)$ the energy bound holds as well, so
+$\norm{\DX\bstar}^2\le2\bar\kappa\,\sigs^2(n-1)/g_0$.
 
 \emph{(c)} \emph{Step 0: reduction to finitely many sets.} A vector $w\in\R^p$ with $\abs{\supp w}\le q$ has
 $\supp w\subseteq T$ for some $T\subseteq\set p$ with $\abs T=q'$. Fix such a $T$ and put

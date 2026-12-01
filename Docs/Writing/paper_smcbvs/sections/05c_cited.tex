@@ -85,14 +85,25 @@ events are functions of $x_1,\dots,x_n$ only. Let $\bar\zeta:=n^{-1}\sum_i\zeta_
 $\hat\Sigma^\zeta:=n^{-1}\sum_i(\zeta_i-\bar\zeta)(\zeta_i-\bar\zeta)^\top$ (divisor $n$), with $\hat\Sigma^\zeta_T$ its block on a set
 $T$ of columns, and $\Theta_T:=\operatorname{diag}\{\sd(x_j)/d_j\}_{j\in T}$; then
 $G_T=n\Theta_T\hat\Sigma^\zeta_T\Theta_T$ on $\{p_{\mathrm{ret}}=p\}$. Let $c_1:=1/576$, $c_2:=10^{-5}$ and $g_0:=c_\psi/8$.
+For a deterministic $\bstar\in\R^p$, the \emph{signal event} and the enlarged design event are
+\[
+  \mathcal E_0:=\Big\{\norm{P^\perp_{\one}\Xr\bstar}^2\le2(n-1)\Var(x^\top\bstar)\Big\},\qquad
+  \mathcal E^+_{\rm des}(q):=\mathcal E_{\rm des}(q)\cap\mathcal E_0 .
+\]
+The vector $P^\perp_{\one}\Xr\bstar$ has coordinates $x_i^\top\bstar-n^{-1}\sum_kx_k^\top\bstar$, so $\mathcal E_0$ says that the
+sample variance of the signal $x_i^\top\bstar$ is at most twice its population variance. It is a function of
+$x_1,\dots,x_n$ only.
 
 \begin{proposition}[Design concentration]\label{prop:B-conc}
 In this setting:
 \begin{enumerate}[label=(\alph*)]
   \item If Assumption~\ref{a:th-subg} holds at this $n$ for every $w$ with a single nonzero coordinate, then
     $\P(\mathcal E_1^c)\le4p\,e^{-c_1n/L^4}$.
-  \item On $\mathcal E_1$, under Assumptions~\ref{a:th-sparse} and~\ref{a:th-bs}:
-    $\norm{P^\perp_{\one}\Xr\bstar}^2\le2s^2\bar b^2\sigs^2(n-1)$ and $\norm{\DX\bstar}^2\le2s\bar b^2\sigs^2$.
+  \item Let $\bstar\in\R^p$ be deterministic with $\sz=\abs{\supp\bstar}\le q'$. If Assumption~\ref{a:th-subg} holds at this
+    $n$ for every $w$ supported on at most $q'$ predictors, then $\P(\mathcal E_0^c)\le e^{-c_1n/L^4}$. Under
+    Assumption~\ref{a:th-bs}, on $\mathcal E_0$: $\norm{P^\perp_{\one}\Xr\bstar}^2\le2\bar\kappa\,\sigs^2(n-1)$. If moreover
+    $\lmin\{\Corr(x_T)\}\ge c_\psi/n$ for every $T$ with $1\le\abs T\le q'$, then on $\mathcal E^+_{\rm des}(q)$:
+    $\norm{\DX\bstar}^2\le\norm{P^\perp_{\one}\Xr\bstar}^2/g_0\le2\bar\kappa\,\sigs^2(n-1)/g_0$.
   \item If Assumption~\ref{a:th-subg} holds at this $n$ for every $w$ supported on at most $q'$ predictors, and
     $q'\log(ep/q')\le c_2n/L^4$, then $\P\{\mathcal E_2(q)^c\}\le e^{-c_2n/L^4}$; and $\mathcal E_2(q)$ is measurable.
   \item If $q=q_n(M)$ with $1\le M\le\sqrt n/\log n$, the condition $q'\log(ep/q')\le c_2n/L^4$ holds for every
