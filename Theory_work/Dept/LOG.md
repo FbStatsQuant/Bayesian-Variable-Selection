@@ -950,3 +950,8 @@
   - O1–O3 OK.
   - ERROR in the meta-claim: O1–O3 show non-implication from A1–A7′, not that no posterior/design condition can replace discovery. (a) with W=Ω is itself posterior-only sufficient. F2: (H-visit) not shown to be a genuine restriction for the shipped start law.
   - HQ ACTION before the owner decides: revise the package; answer whether a checkable posterior-only condition (e.g. (a) with large W) plausibly holds in S1/S2/1M, informed by E1. Forwarded to the THM5 lead.
+- THM5 phase 1 rev 2 at 90d15fa3, head 8196cfb6 (REVISION_R2.md maps each API item to its fix). Sent to HQ for the API re-check of changed parts.
+  - Meta-claim now reads as non-implication; the shipped case is OPEN.
+  - (c) gaps fixed: frozen settings sequence plus uniform version; b_n on the potential run; P(completed ∩ wrong).
+  - Answer on a posterior-only condition: fully posterior-only, no (O3, and 903). (a) with W = truth-subsets plus ≤R extras is a possible route plus sparse runs; E1 decides it. 903 fails it for R ≥ 2 from stored data.
+  - E1 is not back yet. New owner decision 3: the paper's emphasis after E1.
