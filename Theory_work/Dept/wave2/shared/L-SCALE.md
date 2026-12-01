@@ -52,8 +52,9 @@ $(\tilde\alpha,\tilde\beta,\tilde\sigma^2):=((\alpha^*-a)/\sigma,\ \beta^*/\sigm
    $\Pi(d_H(f,f^*)\in B,\ S\in\mathcal S\mid x,y)=\Pi(d_H(f,\tilde f^*)\in B,\ S\in\mathcal S\mid x,\tilde y)$.
 5. **(truth)** under A1 with $(\alpha^*,\beta^*,\sigma_*^2)$, the rows $(x_i,\tilde y_i)$ are i.i.d. from A1 with
    $(\tilde\alpha,\tilde\beta,\tilde\sigma^2)$, the same $P_x$ and $\operatorname{supp}\tilde\beta=\operatorname{supp}\beta^*$.
-   The standardised effects $b_j=|\beta^*_j|\operatorname{sd}(x_j)/\sigma_*$ are unchanged, so A2–A6 (and A7′) hold
-   with the same constants for the transformed problem.
+   The standardised effects $b_j=|\beta^*_j|\operatorname{sd}(x_j)/\sigma_*$ and the ratio
+   $\operatorname{Var}(x^\top\beta^*)/\sigma_*^2$ (A6 of LOCK v1.1; $\operatorname{Var}(x^\top\tilde\beta)/\tilde\sigma^2=\operatorname{Var}(x^\top\beta^*)/\sigma_*^2$)
+   are unchanged, so A2–A6 (and A7′) hold with the same constants for the transformed problem.
 6. **(paper units)** items 1–4 hold verbatim for the paper's posterior of $(S,\beta,\sigma^2)$ in original units and
    for the paper's $f$ (mean $\bar y+(x-\bar x)^\top\beta$).
 

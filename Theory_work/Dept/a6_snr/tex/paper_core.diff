@@ -1,0 +1,460 @@
+diff -ru a/Docs/Writing/paper_smcbvs/sections/05a_notation.tex b/Docs/Writing/paper_smcbvs/sections/05a_notation.tex
+--- a/Docs/Writing/paper_smcbvs/sections/05a_notation.tex	2026-12-01 11:58:44.504105724 -0600
++++ b/Docs/Writing/paper_smcbvs/sections/05a_notation.tex	2026-12-01 11:58:44.530106004 -0600
+@@ -63,7 +63,7 @@
+ \midrule
+ $r_n$, $\epsilon_n$, $M$ & $\rn$; $\sqrt{M\log n/n}$; the level $M\ge1$ & \eqref{eq:th-rates} \\
+ $c$, $n_c$ & window of a sparse set (at most $c\log n$ predictors); onset of Assumptions~\ref{a:th-subg}--\ref{a:th-nec} at that window & Sec.~\ref{sec:theory-setting} \\
+-$s$, $A$, $L$, $c_\psi$, $\bar b$ & constants of Assumptions~\ref{a:th-sparse}, \ref{a:th-dim}, \ref{a:th-subg}, \ref{a:th-nec}, \ref{a:th-bs} & Sec.~\ref{sec:theory-assumptions} \\
++$s$, $A$, $L$, $c_\psi$, $\bar\kappa$ & constants of Assumptions~\ref{a:th-sparse}, \ref{a:th-dim}, \ref{a:th-subg}, \ref{a:th-nec}, \ref{a:th-bs} & Sec.~\ref{sec:theory-assumptions} \\
+ $\varphi$, $C_\beta$, $n_\beta$, $j_0$ & square root of the eigenvalue floor $\varphi^2$, beta-min constant and its onset, window size $\lceil(2A+1)\sz\rceil+1$ & Sec.~\ref{sec:theory-selection}, Assumption~\ref{a:th-id} \\
+ $C_q$ & $2\{s(A+2)+4\}/\log2$ & Remark~\ref{rem:th-thresholds} \\
+ $q_n(M)$, $q_n$ & window $\min\{p,\lceil C_qM\log n\rceil\}$; $q_n=q_n(1)$, used in Sections~\ref{sec:B-design} and~\ref{sec:B-proof-S} & Lemma~\ref{lem:B-window} \\
+@@ -91,12 +91,12 @@
+ $O$, $\gamma$, $\alpha_O$, $\varepsilon_O$, $\tau^2$ & omitted true predictors $\Sz\setminus\mathcal C$; slopes, intercept and residual of the linear form of $x_O^\top\bstar_O$ in $x_{\mathcal C}$; residual variance & Sec.~\ref{sec:theory-mis} \\
+ $\mathcal P_n$ & proof domain $\{p_{\mathrm{ret}}\ge2,\ P^\perp_{\one}\yr\ne0\}$ & Sec.~\ref{sec:B-notation} \\
+ $\vartheta^*$, $\mu$ & coded true coefficients $\DX\bstar$ and signal $X\vartheta^*$ (unit noise) & Sec.~\ref{sec:B-notation} \\
+-$\mathcal E_1$, $\mathcal E_2(q)$, $\mathcal E_{\rm des}(q)$, $q'$ & design events at a window $q$; $q'=\min(q,p)$ & Sec.~\ref{sec:B-cited} \\
+-$\mathcal E_{\rm des}$, $\mathcal E^M_{\rm des}$ & $\mathcal E_{\rm des}(q_n)$ in Sections~\ref{sec:B-design} and~\ref{sec:B-proof-S}; $\mathcal E_{\rm des}(q_n(M))$ in Section~\ref{sec:B-proof-D} & Lemma~\ref{lem:B-floor}; Sec.~\ref{sec:B-proof-D} \\
++$\mathcal E_1$, $\mathcal E_2(q)$, $\mathcal E_{\rm des}(q)$, $\mathcal E_0$, $\mathcal E^+_{\rm des}(q)$, $q'$ & design events at a window $q$; signal event $\mathcal E_0$ and $\mathcal E^+_{\rm des}(q)=\mathcal E_{\rm des}(q)\cap\mathcal E_0$; $q'=\min(q,p)$ & Sec.~\ref{sec:B-cited} \\
++$\mathcal E_{\rm des}$, $\mathcal E^M_{\rm des}$ & $\mathcal E_{\rm des}(q_n)$ in Sections~\ref{sec:B-design} and~\ref{sec:B-proof-S}; $\mathcal E^+_{\rm des}(q_n(M))$ in Section~\ref{sec:B-proof-D} & Lemma~\ref{lem:B-floor}; Sec.~\ref{sec:B-proof-D} \\
+ $\bar\zeta$, $\hat\Sigma^\zeta$, $\Theta_T$ & mean and covariance (divisor $n$) of the standardised rows; $\operatorname{diag}\{\sd(x_j)/d_j\}_{j\in T}$ & Sec.~\ref{sec:B-cited} \\
+ $c_1$, $c_2$, $n_B$, $g_0$ & constants of the design events & Sec.~\ref{sec:B-cited} \\
+ $c_D$ & positive parameter of (ND); $c_D=g_0/(1+g_0)$ in Proposition~\ref{prop:B-conc}(f) & Definition~\ref{def:B-fd}; Proposition~\ref{prop:B-conc} \\
+-$M_E$, $M_C$ & $2s^2\bar b^2$, $2s\bar b^2$ & Sec.~\ref{sec:B-design} \\
++$M_E$, $M_C$, $M^{\rm sel}_E$ & $2\bar\kappa$, $16\bar\kappa/c_\psi$ (Theorem~\ref{thm:th-dist}); $2s^2\bar\kappa/\varphi^2$ (Theorem~\ref{thm:th-select}) & Sec.~\ref{sec:B-design} \\
+ $\varphi_0$, $c_\beta$ & from Lemma~\ref{lem:B-floor} on: $\varphi/2$; $C_\beta^2/16$ & Lemma~\ref{lem:B-floor} \\
+ $J^{\rm samp}_n(c_{\rm bm})$, $m_n(t)$ & true predictors with $\vartheta^{*2}_j\ge c_{\rm bm}\log n/(n\varphi_0^2)$; size bound of the contraction result & Sec.~\ref{sec:B-cited} \\
+ $e$, $\P_e$, $\E_e$ & unit Gaussian noise vector, its law $\Normal_n(0,I_n)$ and the expectation under it & Sec.~\ref{sec:B-cited} \\
+diff -ru a/Docs/Writing/paper_smcbvs/sections/05b_tools.tex b/Docs/Writing/paper_smcbvs/sections/05b_tools.tex
+--- a/Docs/Writing/paper_smcbvs/sections/05b_tools.tex	2026-12-01 11:58:44.506105746 -0600
++++ b/Docs/Writing/paper_smcbvs/sections/05b_tools.tex	2026-12-01 11:58:44.531106015 -0600
+@@ -152,7 +152,7 @@
+     $\Pi\{d_H(f,f^*)\in\mathsf E,\ S\in\mathcal S\mid\Xr,\yr\}=\Pi\{d_H(f,\tilde f^*)\in\mathsf E,\ S\in\mathcal S\mid\Xr,\tilde y^{\mathrm r}\}$.
+   \item \emph{(Truth.)} Under Assumption~\ref{a:th-gl} with $(\alpha^*,\bstar,\sigs^2)$, the rows
+     $(x_i,\tilde y^{\mathrm r}_i)$ are i.i.d.\ from Assumption~\ref{a:th-gl} with $(\tilde\alpha,\tilde\beta,\tilde\sigma^2)$, the
+-    same $\Px$ and $\supp\tilde\beta=\supp\bstar$. The standardised effects $b_j$ are unchanged, so
++    same $\Px$ and $\supp\tilde\beta=\supp\bstar$. The standardised effects $b_j$ and the ratio $\Var(x^\top\bstar)/\sigs^2$ are unchanged, so
+     Assumptions~\ref{a:th-sparse}--\ref{a:th-bs} and~\ref{a:th-id} hold with the same constants for the transformed
+     problem.
+   \item \emph{(Original units.)} Items~(a)--(d) hold verbatim for the posterior $\Pin{\cdot}$ of $(S,\beta,\sigma^2)$ in
+diff -ru a/Docs/Writing/paper_smcbvs/sections/05c_cited.tex b/Docs/Writing/paper_smcbvs/sections/05c_cited.tex
+--- a/Docs/Writing/paper_smcbvs/sections/05c_cited.tex	2026-12-01 11:58:44.507105757 -0600
++++ b/Docs/Writing/paper_smcbvs/sections/05c_cited.tex	2026-12-01 11:58:44.533106037 -0600
+@@ -85,14 +85,25 @@
+ $\hat\Sigma^\zeta:=n^{-1}\sum_i(\zeta_i-\bar\zeta)(\zeta_i-\bar\zeta)^\top$ (divisor $n$), with $\hat\Sigma^\zeta_T$ its block on a set
+ $T$ of columns, and $\Theta_T:=\operatorname{diag}\{\sd(x_j)/d_j\}_{j\in T}$; then
+ $G_T=n\Theta_T\hat\Sigma^\zeta_T\Theta_T$ on $\{p_{\mathrm{ret}}=p\}$. Let $c_1:=1/576$, $c_2:=10^{-5}$ and $g_0:=c_\psi/8$.
++For a deterministic $\bstar\in\R^p$, the \emph{signal event} and the enlarged design event are
++\[
++  \mathcal E_0:=\Big\{\norm{P^\perp_{\one}\Xr\bstar}^2\le2(n-1)\Var(x^\top\bstar)\Big\},\qquad
++  \mathcal E^+_{\rm des}(q):=\mathcal E_{\rm des}(q)\cap\mathcal E_0 .
++\]
++The vector $P^\perp_{\one}\Xr\bstar$ has coordinates $x_i^\top\bstar-n^{-1}\sum_kx_k^\top\bstar$, so $\mathcal E_0$ says that the
++sample variance of the signal $x_i^\top\bstar$ is at most twice its population variance. It is a function of
++$x_1,\dots,x_n$ only.
+ 
+ \begin{proposition}[Design concentration]\label{prop:B-conc}
+ In this setting:
+ \begin{enumerate}[label=(\alph*)]
+   \item If Assumption~\ref{a:th-subg} holds at this $n$ for every $w$ with a single nonzero coordinate, then
+     $\P(\mathcal E_1^c)\le4p\,e^{-c_1n/L^4}$.
+-  \item On $\mathcal E_1$, under Assumptions~\ref{a:th-sparse} and~\ref{a:th-bs}:
+-    $\norm{P^\perp_{\one}\Xr\bstar}^2\le2s^2\bar b^2\sigs^2(n-1)$ and $\norm{\DX\bstar}^2\le2s\bar b^2\sigs^2$.
++  \item Let $\bstar\in\R^p$ be deterministic with $\sz=\abs{\supp\bstar}\le q'$. If Assumption~\ref{a:th-subg} holds at this
++    $n$ for every $w$ supported on at most $q'$ predictors, then $\P(\mathcal E_0^c)\le e^{-c_1n/L^4}$. Under
++    Assumption~\ref{a:th-bs}, on $\mathcal E_0$: $\norm{P^\perp_{\one}\Xr\bstar}^2\le2\bar\kappa\,\sigs^2(n-1)$. If moreover
++    $\lmin\{\Corr(x_T)\}\ge c_\psi/n$ for every $T$ with $1\le\abs T\le q'$, then on $\mathcal E^+_{\rm des}(q)$:
++    $\norm{\DX\bstar}^2\le\norm{P^\perp_{\one}\Xr\bstar}^2/g_0\le2\bar\kappa\,\sigs^2(n-1)/g_0$.
+   \item If Assumption~\ref{a:th-subg} holds at this $n$ for every $w$ supported on at most $q'$ predictors, and
+     $q'\log(ep/q')\le c_2n/L^4$, then $\P\{\mathcal E_2(q)^c\}\le e^{-c_2n/L^4}$; and $\mathcal E_2(q)$ is measurable.
+   \item If $q=q_n(M)$ with $1\le M\le\sqrt n/\log n$, the condition $q'\log(ep/q')\le c_2n/L^4$ holds for every
+diff -ru a/Docs/Writing/paper_smcbvs/sections/05d_design.tex b/Docs/Writing/paper_smcbvs/sections/05d_design.tex
+--- a/Docs/Writing/paper_smcbvs/sections/05d_design.tex	2026-12-01 11:58:44.509105778 -0600
++++ b/Docs/Writing/paper_smcbvs/sections/05d_design.tex	2026-12-01 11:58:44.535106058 -0600
+@@ -4,12 +4,16 @@
+ 
+ This section turns the assumptions of Section~\ref{sec:theory} into the fixed-design conditions of
+ Definition~\ref{def:B-fd}, on events that depend on the design alone. The design events $\mathcal E_1$,
+-$\mathcal E_2(q)$, $\mathcal E_{\rm des}(q)$ and the constants $c_1$, $c_2$, $g_0$ are those of
++$\mathcal E_2(q)$, $\mathcal E_{\rm des}(q)$, $\mathcal E_0$, $\mathcal E^+_{\rm des}(q)$ and the constants $c_1$, $c_2$, $g_0$ are those of
+ Section~\ref{sec:B-cited}. Put
+ \[
+-  M_E:=2s^2\bar b^2,\qquad M_C:=2s\bar b^2,
++  M_E:=2\bar\kappa,\qquad M_C:=\frac{M_E}{g_0}=\frac{16\bar\kappa}{c_\psi},\qquad
++  M^{\rm sel}_E:=\frac{2s^2\bar\kappa}{\varphi^2},
+ \]
+ and $c_D=g_0/(1+g_0)$ as in Proposition~\ref{prop:B-conc}(f); recall from Section~\ref{sec:B-notation} that $\vartheta^*=\DX\bstar$ on $\{p_{\mathrm{ret}}=p\}$.
++The constants $M_E$ and $M_C$ serve Theorem~\ref{thm:th-dist}, through Lemma~\ref{lem:B-des}. The constant
++$M^{\rm sel}_E$ serves Theorem~\ref{thm:th-select}, through Lemma~\ref{lem:B-floor}; there $\varphi$ is the constant of
++Assumption~\ref{a:th-id}(a).
+ 
+ \begin{lemma}[Design events]\label{lem:B-des}
+ Let the rows $x_1,\dots,x_n$ be i.i.d.\ copies of $x\in\R^p$, with $2\le p\le n^A$, $\Var(x_j)\in(0,\infty)$ for every
+@@ -18,6 +22,10 @@
+   \item[(P)] If Assumption~\ref{a:th-subg} holds at this $n$ for every $w$ supported on at most $q'$ predictors, and
+     $q'\log(ep/q')\le c_2n/L^4$, then $\P\{\mathcal E_{\rm des}(q)^c\}\le4p\,e^{-c_1n/L^4}+e^{-c_2n/L^4}\le5p\,e^{-c_2n/L^4}$.
+     If $q=q_n(M)$ with $1\le M\le\sqrt n/\log n$, the condition $q'\log(ep/q')\le c_2n/L^4$ holds for every $n\ge n_B(s,A,L)$.
++  \item[(P$^+$)] Let $\bstar\in\R^p$ be deterministic with $\sz=\abs{\supp\bstar}\le q'$. Under the hypotheses of the first
++    sentence of~(P), $\P(\mathcal E_0^c)\le e^{-c_1n/L^4}$ and
++    $\P\{\mathcal E^+_{\rm des}(q)^c\}\le(4p+1)\,e^{-c_1n/L^4}+e^{-c_2n/L^4}\le5p\,e^{-c_2n/L^4}$. If $q=q_n(M)$ with $M\ge1$ and
++    Assumption~\ref{a:th-sparse} holds, then $\sz\le q'$.
+ \end{itemize}
+ On $\mathcal E_{\rm des}(q)$:
+ \begin{enumerate}[label=(\roman*)]
+@@ -29,11 +37,12 @@
+     $w^\top\hat\Sigma^\zeta w\ge\tfrac12w^\top\Corr(x)w$.
+   \item If Assumption~\ref{a:th-nec} holds at this $n$ for every $T$ with $1\le\abs T\le q'$, then
+     $\lmin(G_T)\ge c_\psi/4\ge g_0$ for every such $T$.
+-  \item Under Assumptions~\ref{a:th-sparse} and~\ref{a:th-bs}:
+-    $\norm{\mu}^2\le2s^2\bar b^2\sigs^2(n-1)\le nM_E\sigs^2$ and $\norm{\vartheta^*}^2\le2s\bar b^2\sigs^2\le nM_C\sigs^2$, where
+-    $\mu=P^\perp_{\one}\Xr\bstar$. This is (E; $M_E$) and (C; $M_C$) in units of $\sigs^2$; after
++  \item Let $\sz\le q'$ and let Assumption~\ref{a:th-bs} hold. If the design is also in $\mathcal E_0$, that is, on
++    $\mathcal E^+_{\rm des}(q)$: $\norm{\mu}^2\le2\bar\kappa\,\sigs^2(n-1)\le nM_E\sigs^2$, where
++    $\mu=P^\perp_{\one}\Xr\bstar$ (this bound needs $\mathcal E_0$ only); and, under the hypothesis of~(iii),
++    $\norm{\vartheta^*}^2\le\norm\mu^2/g_0\le nM_C\sigs^2$. This is (E; $M_E$) and (C; $M_C$) in units of $\sigs^2$; after
+     Lemma~\ref{lem:B-scale} with $(a_\circ,\sigma_\circ)=(\alpha^*,\sigs)$ it is (E; $M_E$) and (C; $M_C$) for the
+-    unit-noise problem.
++    unit-noise problem, with the same event $\mathcal E_0$.
+   \item Under the hypothesis of~(iii):
+     \begin{itemize}
+       \item[(DG)] $\mathsf D_{S\cup J}/\mathsf D_S\ge\{c_D(n+1)\}^{\abs J}$ for all disjoint $S,J\subseteq\set p$ with
+@@ -51,14 +60,20 @@
+ $p\ge1$, $4p\,e^{-c_1n/L^4}+e^{-c_2n/L^4}\le5p\,e^{-c_2n/L^4}$. The second sentence is
+ Proposition~\ref{prop:B-conc}(d); its proof uses $q_n(M)\le C_qM\log n+1\le C_q\sqrt n+1$, because $M\log n\le\sqrt n$,
+ and $\log\{ep/q_n(M)\}\le1+A\log n$.
++\par(P$^+$) Proposition~\ref{prop:B-conc}(b) gives $\P(\mathcal E_0^c)\le e^{-c_1n/L^4}$. With the two bounds of~(P) and a union
++bound, $\P\{\mathcal E^+_{\rm des}(q)^c\}\le(4p+1)e^{-c_1n/L^4}+e^{-c_2n/L^4}\le(4p+2)e^{-c_2n/L^4}\le5p\,e^{-c_2n/L^4}$, since
++$c_2<c_1$ and $p\ge2$. For $q=q_n(M)$: $\sz\le p$ because $\Sz\subseteq\set p$, and $\sz\le s<C_q\le C_qM\log n$ because
++$M\ge1$ and $n\ge3$; so $\sz\le\min\{p,\lceil C_qM\log n\rceil\}=q_n(M)=q'$.
+ \par(i) On $\mathcal E_1$, $d_j^2\ge\Var(x_j)/2>0$ for every $j$, and $\vartheta^*_j=d_j\beta^*_j$.
+ \par(ii) The first inequality is the definition of $\mathcal E_2(q)$. Every $w\in\R^p$ with at most $q$ nonzero entries has
+ $\abs{\supp w}\le q'$, so ``at most $q$'' and ``at most $q'$'' are the same condition.
+ For the second inequality take $a=-w^\top\bar\zeta$ in that definition. Its left side is then
+ $w^\top\hat\Sigma^\zeta w$ and its right side is at least $\tfrac12\Var(w^\top\zeta)=\tfrac12 w^\top\Corr(x)w$.
+ \par(iii) Proposition~\ref{prop:B-conc}(e).
+-\par(iv) Proposition~\ref{prop:B-conc}(b). For $\mu$ the argument is the triangle inequality
+-$\norm{\mu}\le\sum_{j\in\Sz}\abs{\beta^*_j}d_j\sqrt{n-1}$, with $d_j^2\le2\Var(x_j)$ and $\abs\Sz\le s$.
++\par(iv) Proposition~\ref{prop:B-conc}(b); its hypothesis on $\Corr(x_T)$ is that of~(iii). Also
++$2\bar\kappa(n-1)\le nM_E$ and $M_E/g_0=M_C$. The event $\mathcal E_0$ and the ratio $\Var(x^\top\bstar)/\sigs^2$ do not change
++when $\bstar$ and $\sigs$ are both divided by $\sigs$, and they do not involve $\alpha^*$; so the unit-noise problem
++satisfies Assumption~\ref{a:th-bs} with the same $\bar\kappa$ and has the same event $\mathcal E_0$.
+ \par(v) (DG) and (ND) are Proposition~\ref{prop:B-conc}(f): for $1\le j\le\min(m,p-\sz)$,
+ $\abs{\Sz\cup J}\le\min\{\sz+m,p\}\le q'$. (W) follows from Proposition~\ref{prop:B-conc}(g): $\sz\le s$,
+ $m_n(M\log n)+s\le\lceil C_qM\log n\rceil$, and $m_n$ is nondecreasing in $t$.
+@@ -67,7 +82,7 @@
+ Three remarks on the use of Lemma~\ref{lem:B-des}. First, (v) needs only unions $\Sz\cup J\subseteq\set p$, so the
+ condition is $\min\{p,\sz+m\}\le q'$, never $\sz+m\le q'$, which fails when $q_n=p$. Unions with $\abs{\Sz\cup J}>K$,
+ which lie outside $\Om$, enter only through $\mathsf D_{\Sz\cup J}$ and the score; they receive no posterior
+-probability. Second, $\mathcal E_{\rm des}(q)$ is a function of $x_1,\dots,x_n$; the proofs condition on it before the
++probability. Second, $\mathcal E_{\rm des}(q)$ and $\mathcal E^+_{\rm des}(q)$ are functions of $x_1,\dots,x_n$; the proofs condition on them before the
+ noise enters. The non-constant response is not part of the event; under Assumption~\ref{a:th-gl} it holds
+ $\P^*$-almost surely. Third, $\sqrt n/\log n\ge e/2>1$ for every $n\ge2$, so $M=1$ is always admissible; then
+ $q=q_n(1)$, and Assumptions~\ref{a:th-subg}--\ref{a:th-nec} are used at the window $c=C_q+1$.
+@@ -98,7 +113,7 @@
+ On $\mathcal E_{\rm des}$:
+ \begin{enumerate}[label=(\roman*)]
+   \item $p_{\mathrm{ret}}=p\ge2$; $\supp\vartheta^*=\Sz$, $\abs{\supp\vartheta^*}=\sz$, and $\sz\le K$.
+-  \item (E; $M_E$): $\norm\mu^2\le nM_E$.
++  \item (E; $M^{\rm sel}_E$): $\norm\mu^2\le nM^{\rm sel}_E$.
+   \item (F$_\lambda$; $\varphi_0$): $\lmin\{G_{\Sz\cup J}/(n-1)\}\ge\varphi_0^2$ for every $J\subseteq\set p\setminus\Sz$ with
+     $\abs J\le j_0$, $J=\emptyset$ included; and $0<\varphi_0\le\tfrac12$.
+   \item (F$_w$; $g_0$): $\lmin(G_{\Sz\cup J})\ge g_0$ for every $J\subseteq\set p\setminus\Sz$ with $\abs J\le m^\sharp_n$; the
+@@ -110,7 +125,7 @@
+   \item \emph{(Measurability.)} $\mathcal E_{\rm des}$ is a measurable function of $\Xr$; on $\{p_{\mathrm{ret}}=p\}$,
+     $(X,\vartheta^*)$ is a Borel function of $\Xr$, and so is $J^{\rm samp}_n(c_\beta)$; $J_n$ is deterministic.
+ \end{enumerate}
+-The constants $(M_E,\varphi_0,g_0,c_\beta)$ depend only on $(s,\bar b,\varphi,c_\psi,C_\beta)$; they are common to all
++The constants $(M^{\rm sel}_E,\varphi_0,g_0,c_\beta)$ depend only on $(s,\bar\kappa,\varphi,c_\psi,C_\beta)$; they are common to all
+ $n$, all $p\in[2,n^A]$ and all $\sz\in\{1,\dots,s\}$.
+ \end{lemma}
+ 
+@@ -128,12 +143,16 @@
+ and $p\le n^A$ (Assumption~\ref{a:th-dim}), this is at most $(4p+1)e^{-c_2n/L^4}\le5n^Ae^{-c_2n/L^4}$.
+ \par\emph{Step 2 ((i), (ii), (v)).} On $\mathcal E_1$, $d_j>0$ for every $j$, so $p_{\mathrm{ret}}=p$, which is at least $2$ by
+ Assumption~\ref{a:th-dim}, and $\supp\vartheta^*=\supp\bstar=\Sz$. Also $\sz\le p$ because $\Sz\subseteq\set p$, and
+-$\sz\le s\le\lfloor n/2\rfloor$ because $n\ge2s$; so $\sz\le K$. For (ii), on $\mathcal E_1$,
++$\sz\le s\le\lfloor n/2\rfloor$ because $n\ge2s$; so $\sz\le K$. For (ii), Assumptions~\ref{a:th-bs}
++and~\ref{a:th-id}(a) together bound every standardised effect. With unit noise and $w:=(\beta^*_j\sd(x_j))_{j\in\Sz}$,
++$\Var(x^\top\bstar)=w^\top\Corr(x_{\Sz})w\ge\varphi^2\norm w^2=\varphi^2\sum_{j\in\Sz}b_j^2$, by
++Assumption~\ref{a:th-id}(a) at $J=\emptyset$. So $\sum_{j\in\Sz}b_j^2\le\bar\kappa/\varphi^2$, and
++$b_j\le\bar b:=\sqrt{\bar\kappa}/\varphi$ for every $j$. On $\mathcal E_1$,
+ $\mu=\sum_{j\in\Sz}\vartheta^*_jX_j$ with $\norm{X_j}=\sqrt{n-1}$ and
+ $\abs{\vartheta^*_j}=d_j\abs{\beta^*_j}\le\sqrt2\,\sd(x_j)\abs{\beta^*_j}=\sqrt2\,b_j$. By the triangle inequality,
+-$\norm\mu\le\sqrt{2(n-1)}\sum_{j\in\Sz}b_j\le\sqrt{2(n-1)}\,s\bar b$, by Assumption~\ref{a:th-sparse} ($\abs\Sz\le s$) and
+-Assumption~\ref{a:th-bs} ($b_j\le\bar b$); hence $\norm\mu^2\le2s^2\bar b^2(n-1)\le nM_E$. Only the event $\mathcal E_1$ is
+-used here; no sub-Gaussian hypothesis enters. For (v), on $\mathcal E_1$,
++$\norm\mu\le\sqrt{2(n-1)}\sum_{j\in\Sz}b_j\le\sqrt{2(n-1)}\,s\bar b$, by Assumption~\ref{a:th-sparse} ($\abs\Sz\le s$);
++hence $\norm\mu^2\le2s^2\bar\kappa(n-1)/\varphi^2\le nM^{\rm sel}_E$. Only the event $\mathcal E_1$ is
++used here; neither a sub-Gaussian hypothesis nor the event $\mathcal E_0$ enters. For (v), on $\mathcal E_1$,
+ $\vartheta^{*2}_j=d_j^2\beta^{*2}_j\ge\tfrac12\Var(x_j)\beta^{*2}_j=\tfrac12b_j^2$. Note that $b_j$ uses the population
+ standard deviation and $\vartheta^*_j$ the sample one.
+ \par\emph{Step 3 ((iii)).} Let $J\subseteq\set p\setminus\Sz$ with $\abs J\le j_0$, and $T=\Sz\cup J$; $T\ne\emptyset$ since
+diff -ru a/Docs/Writing/paper_smcbvs/sections/05e_proof_D.tex b/Docs/Writing/paper_smcbvs/sections/05e_proof_D.tex
+--- a/Docs/Writing/paper_smcbvs/sections/05e_proof_D.tex	2026-12-01 11:58:44.511105800 -0600
++++ b/Docs/Writing/paper_smcbvs/sections/05e_proof_D.tex	2026-12-01 11:58:44.536106069 -0600
+@@ -25,15 +25,15 @@
+     $\kappa_0=\tfrac12$.
+ \end{itemize}
+ 
+-\paragraph{Constants.} Evaluate~\eqref{eq:B-contract} at $\sigs^2=1$ and $\kappa_0=\tfrac12$; at $\mathsf B=M_E=2s^2\bar b^2$
+-and $\mathsf B'=M_C=2s\bar b^2$; at $c_D=g_0/(1+g_0)$ with $g_0=c_\psi/8$; and take the worst case over
++\paragraph{Constants.} Evaluate~\eqref{eq:B-contract} at $\sigs^2=1$ and $\kappa_0=\tfrac12$; at $\mathsf B=M_E=2\bar\kappa$
++and $\mathsf B'=M_C=16\bar\kappa/c_\psi$; at $c_D=g_0/(1+g_0)$ with $g_0=c_\psi/8$; and take the worst case over
+ $\sz\in\{0,\dots,s\}$ (R-b), enlarged as in (R-c). This gives constants $c_\star=\tfrac12$, $C_\star\ge1$, $C'_\star\ge1$,
+-$M_{0\star}$ and $n_{0\star}$, all functions of $(s,A,\bar b,c_\psi)$ only; $L$ does not enter them, and $a_0=b_0=0.01$ are
++$M_{0\star}$ and $n_{0\star}$, all functions of $(s,A,\bar\kappa,c_\psi)$ only; $L$ does not enter them, and $a_0=b_0=0.01$ are
+ fixed. The constants of Theorem~\ref{thm:th-dist} are
+ \begin{equation}\label{eq:B-D-constants}
+   c_H:=\frac{c_\star}{2C_\star^2}=\frac1{4C_\star^2},\qquad M_0:=\max\{1,\ C_\star^2M_{0\star}\}.
+ \end{equation}
+-They depend only on $(s,A,c_\psi,\bar b)$, a fortiori only on $(s,A,L,c_\psi,\bar b)$. For the threshold, let $n_B(s,A,L)$
++They depend only on $(s,A,c_\psi,\bar\kappa)$, a fortiori only on $(s,A,L,c_\psi,\bar\kappa)$. For the threshold, let $n_B(s,A,L)$
+ be as in Proposition~\ref{prop:B-conc}(d), and let $n_R(A,L,c_H)$ be the least integer $\ge3$ such that
+ $10N^A\exp(-c_2N/L^4+c_H\sqrt N)\le1$ for all $N\ge n_R(A,L,c_H)$; it is finite because the exponent is $-c_2N/L^4+O(\sqrt N)$ and
+ $N^A=e^{A\log N}$. Put
+@@ -41,7 +41,7 @@
+   \bar n_0:=\max\{n_{0\star},\,3,\,2s,\,n_B(s,A,L),\,\lceil6^{1/c_H}\rceil,\,n_R(A,L,c_H)\},\qquad
+   n_0(M):=\max\{\bar n_0,\ n_{C_qM+1},\ n_M\},
+ \]
+-with $n_M$ of Lemma~\ref{lem:B-window}(b). $\bar n_0$ depends only on $(s,A,L,c_\psi,\bar b)$, and $n_0(M)$ depends on
++with $n_M$ of Lemma~\ref{lem:B-window}(b). $\bar n_0$ depends only on $(s,A,L,c_\psi,\bar\kappa)$, and $n_0(M)$ depends on
+ $M$ only through the onset $n_{C_qM+1}$ and through $n_M$.
+ 
+ \paragraph{Exceptional data sets.} Outside the proof domain $\mathcal P_n$ the proof does not use the posterior, and the
+@@ -62,9 +62,9 @@
+ $\{p_{\mathrm{ret}}<p\}\subseteq\mathcal E_1^c$ (Lemma~\ref{lem:B-D-exc}(a)), and Lemma~\ref{lem:B-D-exc}(c) and Step~5 below
+ count the design failure once.
+ 
+-\paragraph{Setting of the next lemma.} The design event of this section is taken at the window $q_n(M)$:
++\paragraph{Setting of the next lemma.} The design event of this section is taken at the window $q_n(M)$ and includes the signal event $\mathcal E_0$ of Section~\ref{sec:B-cited}:
+ \[
+-  \mathcal E^M_{\rm des}:=\mathcal E_{\rm des}(q_n(M))=\mathcal E_1\cap\mathcal E_2(q_n(M)).
++  \mathcal E^M_{\rm des}:=\mathcal E^+_{\rm des}(q_n(M))=\mathcal E_1\cap\mathcal E_2(q_n(M))\cap\mathcal E_0.
+ \]
+ Part~(c) of the lemma is stated in the unit-noise problem, to which Lemma~\ref{lem:B-scale} with
+ $(a_\circ,\sigma_\circ)=(\alpha^*,\sigs)$ reduces the general one (Step~1 of the proof of
+@@ -132,7 +132,7 @@
+ 
+ \begin{proposition}[Theorem~\ref{thm:th-dist} with explicit constants]\label{prop:B-D-explicit}
+ Let $c_H$ and $M_0$ be as in~\eqref{eq:B-D-constants} and $n_0(M)$ as above. Suppose that
+-Assumptions~\ref{a:th-gl}--\ref{a:th-bs} hold with constants $(s,A,L,c_\psi,\bar b)$. Fix $M\ge M_0$ and $n\ge n_0(M)$. Then
++Assumptions~\ref{a:th-gl}--\ref{a:th-bs} hold with constants $(s,A,L,c_\psi,\bar\kappa)$. Fix $M\ge M_0$ and $n\ge n_0(M)$. Then
+ $\P^*(\mathcal F_n)\le n^{-c_HM}$. In particular Theorem~\ref{thm:th-dist} holds.
+ \end{proposition}
+ 
+@@ -147,7 +147,7 @@
+ $(\Xr,\yr)$ and $f^*$ or from $(\Xr,\tilde y^{\mathrm r})$ and the unit-noise truth $\tilde f^*$. By
+ Lemma~\ref{lem:B-scale}(e), the reduced rows are i.i.d.\ from Assumption~\ref{a:th-gl} with $\tilde\alpha=0$,
+ $\tilde\beta=\bstar/\sigs$ and $\tilde\sigma^2=1$, with the same $\Px$ and support, and
+-Assumptions~\ref{a:th-sparse}--\ref{a:th-bs} hold with the same constants. The exceptional sets coincide too, since
++Assumptions~\ref{a:th-sparse}--\ref{a:th-bs} hold with the same constants; for Assumption~\ref{a:th-bs}, $\Var(x^\top\tilde\beta)=\Var(x^\top\bstar)/\sigs^2\le\bar\kappa$, and the event $\mathcal E_0$ is the same for both problems. The exceptional sets coincide too, since
+ $p_{\mathrm{ret}}$ depends on the design only and $\tilde y^{\mathrm r}$ is constant if and only if $\yr$ is. From here on,
+ $\sigs=1$ and $\alpha^*=0$.
+ \par\emph{Step 2 (range of $t$).} $t\ge M_{0\star}\log n$, because $M\ge M_0\ge C_\star^2M_{0\star}$. Also
+@@ -166,15 +166,15 @@
+ good event of Proposition~\ref{prop:B-contract}.
+ \par\emph{Step 4 (remainder; Lemma~\ref{lem:B-des} with $q=q_n(M)$).} By Step~0, Lemma~\ref{lem:B-des} applies at this
+ $n$: Assumption~\ref{a:th-subg} holds on supports of at most $q_n(M)$ predictors; $n\ge\max\{3,n_B\}$; and
+-$1\le M\le\sqrt n/\log n$, so $q_n(M)\log\{ep/q_n(M)\}\le c_2n/L^4$ (Lemma~\ref{lem:B-des}(P)). On $\mathcal E^M_{\rm des}$ the
++$1\le M\le\sqrt n/\log n$, so $q_n(M)\log\{ep/q_n(M)\}\le c_2n/L^4$ (Lemma~\ref{lem:B-des}(P)); and $\sz\le q_n(M)$ (Lemma~\ref{lem:B-des}(P$^+$)). On $\mathcal E^M_{\rm des}$ the
+ following hold: $\{p_{\mathrm{ret}}\ge2\}$ (Lemma~\ref{lem:B-des}(i)); (E; $M_E$) and (C; $M_C$) (Lemma~\ref{lem:B-des}(iv),
+-unit noise; Assumptions~\ref{a:th-sparse} and~\ref{a:th-bs}); and (ND; $c_D,m_n(t)$), because $t\le M\log n$
++unit noise; Assumption~\ref{a:th-bs}, and Assumption~\ref{a:th-nec} through $q_n(M)$ for (C)); and (ND; $c_D,m_n(t)$), because $t\le M\log n$
+ (Lemma~\ref{lem:B-des}(v)(W); Assumption~\ref{a:th-nec} through $q_n(M)$). So the remainder event
+-of~\eqref{eq:B-contract} is contained in $(\mathcal E^M_{\rm des})^c$. By Lemma~\ref{lem:B-des}(P) and $p\le n^A$,
+-\[
+-  \P^*\big(\{p_{\mathrm{ret}}\ge2\}^c\cup(\mathrm E;M_E)^c\cup(\mathrm C;M_C)^c\cup(\mathrm{ND};c_D,m_n(t))^c\big)
+-  \le4p\,e^{-c_1n/L^4}+e^{-c_2n/L^4}\le5n^Ae^{-c_2n/L^4}.
+-\]
++of~\eqref{eq:B-contract} is contained in $(\mathcal E^M_{\rm des})^c$. By Lemma~\ref{lem:B-des}(P$^+$) and $p\le n^A$,
++\begin{multline*}
++  \P^*\big(\{p_{\mathrm{ret}}\ge2\}^c\cup(\mathrm E;M_E)^c\cup(\mathrm C;M_C)^c\cup(\mathrm{ND};c_D,m_n(t))^c\big)\\
++  \le(4p+1)\,e^{-c_1n/L^4}+e^{-c_2n/L^4}\le5n^Ae^{-c_2n/L^4}.
++\end{multline*}
+ \par\emph{Step 5 (collect; one joint union bound).} Let $\mathcal E^{\rm if}_t$ and $\mathcal E^{\rm good}_t$ be the events of
+ Lemma~\ref{lem:B-D-exc}(c) at this $(n,t)$. The lemma applies, because $n\ge \bar n_0$ and Step~2 gives
+ $M_{0\star}\log n\le t\le\sqrt n$.
+@@ -188,7 +188,7 @@
+ \]
+ \par\emph{The design failure is counted once.} By Step~4, $(\mathcal E^{\rm if}_t)^c\subseteq(\mathcal E^M_{\rm des})^c$, so
+ $(\mathcal E^{\rm if}_t)^c\cup(\mathcal E^M_{\rm des})^c=(\mathcal E^M_{\rm des})^c$. By Lemma~\ref{lem:B-D-exc}(b) and~(c3), then
+-Lemma~\ref{lem:B-des}(P) with $p\le n^A$, as in Step~4,
++Lemma~\ref{lem:B-des}(P$^+$) with $p\le n^A$, as in Step~4,
+ \[
+   \P^*(\mathcal F_n)\le\P^*\big\{(\mathcal E^{\rm good}_t)^c\cup(\mathcal E^M_{\rm des})^c\big\}\le3e^{-c_\star t}+
+   \P^*\big\{(\mathcal E^M_{\rm des})^c\big\}\le3n^{-2c_HM}+5n^Ae^{-c_2n/L^4}.
+diff -ru a/Docs/Writing/paper_smcbvs/sections/05f_proof_S.tex b/Docs/Writing/paper_smcbvs/sections/05f_proof_S.tex
+--- a/Docs/Writing/paper_smcbvs/sections/05f_proof_S.tex	2026-12-01 11:58:44.512105811 -0600
++++ b/Docs/Writing/paper_smcbvs/sections/05f_proof_S.tex	2026-12-01 11:58:44.538106090 -0600
+@@ -21,8 +21,9 @@
+ the model marginal unchanged: $\Pi(S\mid\Xr,\yr)=\Pi(S\mid\Xr,\tilde y^{\mathrm r})$ for every $S$. The map to the original
+ units acts on $(\beta,\sigma^2)$ only, so it does not change the model marginal, and $\PIP_j$, $\HPM$ and $\MPM$ are
+ functions of the model marginal. The new problem has $\alpha^*=0$, $\sigs=1$, coefficients $\bstar/\sigs$, the same
+-support $\Sz$, and the same standardised effects $b_j=\abs{\beta^*_j}\sd(x_j)/\sigs$; the assumptions are statements
+-about $x$, the $b_j$, $\Sz$ and the noise law, so they hold for it with the same constants. From now on $\alpha^*=0$,
++support $\Sz$, the same standardised effects $b_j=\abs{\beta^*_j}\sd(x_j)/\sigs$ and the same ratio
++$\Var(x^\top\bstar)/\sigs^2$; the assumptions are statements about $x$, the $b_j$, this ratio, $\Sz$ and the noise law, so
++they hold for it with the same constants. From now on $\alpha^*=0$,
+ $\sigs=1$, and $\bstar$ denotes the rescaled coefficient $\bstar/\sigs$; this is the setting of Lemma~\ref{lem:B-floor}.
+ \par\emph{Proof domain.} Data sets outside $\mathcal P_n$ count as failures: put
+ $\delta^{(a)}_n:=1-\Pi(S\supseteq J_n\mid\Dn)$ and $\delta^{(b)}_n:=1-\Pin{\Sz}$ on $\mathcal P_n$, and
+@@ -31,12 +32,12 @@
+ \par\emph{Step 1 (design event; Lemma~\ref{lem:B-floor}).} Let $q_n=\min\{p,\lceil C_q\log n\rceil\}$,
+ $\mathcal E_{\rm des}=\mathcal E_1\cap\mathcal E_2(q_n)$, and
+ \[
+-  \mathbf c:=(M_E,\varphi_0,g_0,c_\beta)=(2s^2\bar b^2,\ \varphi/2,\ c_\psi/8,\ C_\beta^2/16),
++  \mathbf c:=(M^{\rm sel}_E,\varphi_0,g_0,c_\beta)=(2s^2\bar\kappa/\varphi^2,\ \varphi/2,\ c_\psi/8,\ C_\beta^2/16),
+ \]
+-which depends only on $(s,\bar b,\varphi,c_\psi,C_\beta)$. Let $n\ge\max\{3,2s,n_B(s,A,L),n_{C_q+1}\}$. By
++which depends only on $(s,\bar\kappa,\varphi,c_\psi,C_\beta)$. Let $n\ge\max\{3,2s,n_B(s,A,L),n_{C_q+1}\}$. By
+ Lemma~\ref{lem:B-window}(a) with $M=1$ and Assumptions~\ref{a:th-subg}--\ref{a:th-nec} at the window $c=C_q+1$,
+ (H$_n$) holds. Lemma~\ref{lem:B-floor} gives:~(o) $\P(\mathcal E_{\rm des}^c)\le5n^Ae^{-c_2n/L^4}$; and, on
+-$\mathcal E_{\rm des}$: (i) $p_{\mathrm{ret}}=p\ge2$, $\supp\vartheta^*=\Sz$, $\sz\le K$; (ii) (E; $M_E$); (iii)
++$\mathcal E_{\rm des}$: (i) $p_{\mathrm{ret}}=p\ge2$, $\supp\vartheta^*=\Sz$, $\sz\le K$; (ii) (E; $M^{\rm sel}_E$); (iii)
+ (F$_\lambda$; $\varphi_0$) on $\Sz\cup J$, $\abs J\le j_0$, with $0<\varphi_0\le\tfrac12$; (iv) (F$_w$; $g_0$) on $\Sz\cup J$,
+ $\abs J\le m^\sharp_n$, sizes clipped at $p$; (v) $\vartheta^{*2}_j\ge b_j^2/2$; (vi) $c_\beta>c_0(s,A)\ge c_0(\sz,A)$ and
+ $J_n\subseteq J^{\rm samp}_n(c_\beta)$, with $J_n=\Sz$ and (BM; $c_\beta$) if Assumption~\ref{a:th-id}(b) holds at $n$;
+@@ -44,7 +45,7 @@
+ $J^{\rm samp}_n(c_\beta)$ are Borel functions of $\Xr$; $J_n$ is deterministic. Here $X=P^\perp_{\one}\Xr\DX^{-1}$ and
+ $\vartheta^*=\DX\bstar$.
+ \par Consequently, with the classes of Section~\ref{sec:B-design} at the support size $\sz=\sz(n)$ and with the
+-constants $\mathbf c$, so that $\mathsf B=M_E$ and $c_{\rm bm}=c_\beta>c_0(\sz,A)$ as those classes require: \emph{on
++constants $\mathbf c$, so that $\mathsf B=M^{\rm sel}_E$ and $c_{\rm bm}=c_\beta>c_0(\sz,A)$ as those classes require: \emph{on
+ $\mathcal E_{\rm des}$, $(X,\vartheta^*)\in\mathcal X_n$; if Assumption~\ref{a:th-id}(b) holds at $n$,
+ $(X,\vartheta^*)\in\mathcal X^{\rm BM}_n$.} Indeed $X$ is centred with $\norm{X_j}^2=n-1$ (definition of the
+ standardisation, $p_{\mathrm{ret}}=p$), $2\le p\le n^A$ (Assumption~\ref{a:th-dim}), $\abs{\supp\vartheta^*}=\sz\le K$
+@@ -76,7 +77,7 @@
+ $K_\eta(s'_0)$ and $N_\eta(s'_0)$ be the constants of Lemma~\ref{lem:B-unif} for the classes with support size $s'_0$
+ and constants $\mathbf c$, valid since $c_\beta>c_0(s,A)\ge c_0(s'_0,A)$. Put
+ $K^\circ_\eta:=\max_{s'_0\le s}K_\eta(s'_0)$ and $N^\circ_\eta:=\max_{s'_0\le s}N_\eta(s'_0)$; they depend only on
+-$(\eta,s,A,\mathbf c)$, that is, on $(\eta,s,A,\bar b,\varphi,c_\psi,C_\beta)$. The support size $\sz=\sz(n)$ may vary with
++$(\eta,s,A,\mathbf c)$, that is, on $(\eta,s,A,\bar\kappa,\varphi,c_\psi,C_\beta)$. The support size $\sz=\sz(n)$ may vary with
+ $n$. Let $n\ge\max\{3,2s,n_B,n_{C_q+1},N^\circ_\eta\}$ and $\sz=\sz(n)$. For a raw design $\mathsf X\in\mathcal E_{\rm des}$
+ set $\mathsf h_n(\mathsf X,e):=\ind{\delta^{\rm inc}(X(\mathsf X),\vartheta^*(\mathsf X),e)>K^\circ_\eta r_n}$, and set $\mathsf h_n(\mathsf X,e):=0$ for
+ $\mathsf X\notin\mathcal E_{\rm des}$; so $(X,\vartheta^*)$, which is defined only on
+@@ -98,7 +99,7 @@
+   K_\varepsilon:=K^\circ_{\varepsilon/2},\qquad
+   n'_\varepsilon:=\max\big\{3,\ 2s,\ n_B(s,A,L),\ n_P(\varepsilon,A,L),\ N^\circ_{\varepsilon/2},\ \lceil c_\beta/\{c_\beta-c_0(s,A)\}\rceil\big\},
+ \]
+-which depend only on $\varepsilon$ and $(s,A,L,c_\psi,\bar b,\varphi,C_\beta)$. The last term is the onset
++which depend only on $\varepsilon$ and $(s,A,L,c_\psi,\bar\kappa,\varphi,C_\beta)$. The last term is the onset
+ $n\ge c_{\rm bm}/\{c_{\rm bm}-c_0(\sz,A)\}$ of Proposition~\ref{prop:B-fd} at $c_{\rm bm}=c_\beta$. Since $c_{\rm bm}/(c_{\rm bm}-c_0)$
+ is increasing in $c_0<c_{\rm bm}$ and $c_0(s,A)\ge c_0(\sz,A)$, it covers $c_\beta/\{c_\beta-c_0(\sz,A)\}$ for every $\sz\le s$; it
+ depends on $(s,A,C_\beta)$ only. The bound of Step~3 holds for $n\ge N^\circ_{\varepsilon/2}$, and a larger threshold keeps
+@@ -151,7 +152,7 @@
+ 
+ \begin{proposition}[Expectation bound]\label{prop:B-S-exp}
+ Under the hypotheses of Theorem~\ref{thm:th-select}(b) there are $C^\circ$ and $n''$, depending only on
+-$(s,A,L,c_\psi,\bar b,\varphi,C_\beta)$, such that for every $n\ge\max\{n_{C_q+1},\,n_\beta,\,n''\}$
++$(s,A,L,c_\psi,\bar\kappa,\varphi,C_\beta)$, such that for every $n\ge\max\{n_{C_q+1},\,n_\beta,\,n''\}$
+ \[
+   \E^*\{1-\Pin{\Sz}\}\le\E^*\delta^{(b)}_n\le C^\circ r_n+\P(\mathcal E_{\rm des}^c)\le C^\circ r_n+5n^Ae^{-c_2n/L^4}.
+ \]
+@@ -165,13 +166,13 @@
+ 
+ \begin{proof}
+ (1) \emph{Fixed-design bound.} Fix $s'_0\in\{1,\dots,s\}$ and let $n_{\rm E}(s'_0)$ and $C_{\rm E}(s'_0)$ be the constants of
+-Proposition~\ref{prop:B-fd-exp} for $\sz=s'_0$, $\mathsf B=M_E$, $\varphi_0$, $c_{\rm bm}=c_\beta$ and $g_0$, the constants $\mathbf c$
++Proposition~\ref{prop:B-fd-exp} for $\sz=s'_0$, $\mathsf B=M^{\rm sel}_E$, $\varphi_0$, $c_{\rm bm}=c_\beta$ and $g_0$, the constants $\mathbf c$
+ of Step~1, valid since $c_\beta>c_0(s,A)\ge c_0(s'_0,A)$. Every $(X,\vartheta^*)\in\mathcal X^{\rm BM}_n$ with support size
+ $s'_0$ satisfies its hypotheses at $n$: the size conditions $s'_0\le K$ and $2\le p\le n^A$, and (E), (F$_\lambda$),
+ (F$_w$; $g_0$) and (BM; $c_\beta$), are the defining conditions of $\mathcal X^{\rm BM}_n$; and the noise $e\sim\Normal_n(0,I_n)$
+ is unit Gaussian. So for $n\ge n_{\rm E}(s'_0)$, $\int\delta^{\rm ex}(X,\vartheta^*,e)\,d\P_e(e)\le C_{\rm E}(s'_0)r_n$ for every
+ such pair. Put $C^\circ:=\max_{s'_0\le s}C_{\rm E}(s'_0)$ and $n^\circ_{\rm E}:=\max_{s'_0\le s}n_{\rm E}(s'_0)$; they depend only
+-on $(s,A,\mathbf c)$, that is, on $(s,A,\bar b,\varphi,c_\psi,C_\beta)$.
++on $(s,A,\mathbf c)$, that is, on $(s,A,\bar\kappa,\varphi,c_\psi,C_\beta)$.
+ \par(2) \emph{Design event.} Let $n'':=\max\{3,2s,n_B(s,A,L),n^\circ_{\rm E}\}$ and $n\ge\max\{n_{C_q+1},n_\beta,n''\}$. By
+ Step~1 and Lemma~\ref{lem:B-floor}(vi), on $\mathcal E_{\rm des}$, $(X,\vartheta^*)\in\mathcal X^{\rm BM}_n$ at the actual
+ support size $\sz=\sz(n)$, and by Step~2, $\delta^{(b)}_n=\delta^{\rm ex}(X,\vartheta^*,e)$ almost surely on
+diff -ru a/Docs/Writing/paper_smcbvs/sections/05g_proof_M.tex b/Docs/Writing/paper_smcbvs/sections/05g_proof_M.tex
+--- a/Docs/Writing/paper_smcbvs/sections/05g_proof_M.tex	2026-12-01 11:58:44.514105832 -0600
++++ b/Docs/Writing/paper_smcbvs/sections/05g_proof_M.tex	2026-12-01 11:58:44.539106101 -0600
+@@ -508,7 +508,10 @@
+     theorems are applied;
+   \item Assumptions~\ref{a:th-subg} and~\ref{a:th-nec} for the candidate problem follow from the full-design
+     Assumptions~\ref{a:th-subg} and~\ref{a:th-nec} whenever those hold (with the same $L$, $c_\psi$ and thresholds $n_c$).
+-    Assumptions~\ref{a:th-bs} and~\ref{a:th-id} for the candidate problem are hypotheses, not consequences.
++    Assumption~\ref{a:th-bs} for the candidate problem, that is,
++    $\Var(x_{\mathcal C}^\top\beta^{\mathcal C})\le\bar\kappa\,\sigma^2_{\mathcal C}$, follows with the same $\bar\kappa$ from
++    Assumptions~\ref{a:th-gl} and~\ref{a:th-bs} for the full model whenever those hold. Assumption~\ref{a:th-id} for the
++    candidate problem is a hypothesis, not a consequence.
+ \end{enumerate}
+ \end{lemma}
+ \begin{proof}
+@@ -518,7 +521,16 @@
+ computed from $(\yr,\Xr_{\mathcal C})$; Section~\ref{sec:theory-setting} defines $\Pi(\cdot\mid\Dn)$ as the method's posterior on
+ $(\yr,\Xr)$ for any design. (e) $\zeta_j$ is the same for $j\in\mathcal C$ in both problems; a $w$ supported on at most $c\log n$
+ candidates is supported on at most $c\log n$ predictors of the full design; a set $T\subseteq\mathcal C$ has the same
+-$\Corr(x_T)$. $b^{\mathcal C}_j$ and Assumption~\ref{a:th-id}(a) on $\Sz^{\mathcal C}\cup J$ involve $\beta^{\mathcal C}$ (equal to
++$\Corr(x_T)$. For Assumption~\ref{a:th-bs}, let Assumptions~\ref{a:th-gl} and~\ref{a:th-bs} hold for the full model.
++By~(a), $\varepsilon_{\mathcal C}$ is centred and independent of $x_{\mathcal C}$, so
++$\Var(\yr)=\Var(x_{\mathcal C}^\top\beta^{\mathcal C})+\sigma^2_{\mathcal C}$ and
++$\alpha_{\mathcal C}+x_{\mathcal C}^\top\beta^{\mathcal C}=\E[\yr\mid x_{\mathcal C}]$; likewise
++$\Var(\yr)=\Var(x^\top\bstar)+\sigs^2$ and $\alpha^*+x^\top\bstar=\E[\yr\mid x]$. The conditional mean given $x$ minimises
++the mean squared error over all square-integrable functions of $x$, and $\E[\yr\mid x_{\mathcal C}]$ is one of them. So
++$\sigma^2_{\mathcal C}=\E(\yr-\E[\yr\mid x_{\mathcal C}])^2\ge\E(\yr-\E[\yr\mid x])^2=\sigs^2$. Subtracting the two variance
++identities,
++$\Var(x_{\mathcal C}^\top\beta^{\mathcal C})=\Var(x^\top\bstar)-(\sigma^2_{\mathcal C}-\sigs^2)\le\Var(x^\top\bstar)\le\bar\kappa\,\sigs^2\le\bar\kappa\,\sigma^2_{\mathcal C}$.
++$b^{\mathcal C}_j$ and Assumption~\ref{a:th-id}(a) on $\Sz^{\mathcal C}\cup J$ involve $\beta^{\mathcal C}$ (equal to
+ $\bstar_{\mathcal C}+\gamma$ when Assumption~\ref{a:th-gl} also holds) and $\sigma_{\mathcal C}$, which the full-design
+ assumptions do not control (see the discussion after Assumption~\ref{a:th-mis}).
+ \end{proof}
+@@ -528,7 +540,7 @@
+ Assumptions~\ref{a:th-gl}--\ref{a:th-dim} (with $s=s_{\mathcal C}$, $p=p_{\mathcal C}$), and
+ Assumptions~\ref{a:th-subg}--\ref{a:th-bs} are assumed for it. Theorem~\ref{thm:th-dist} applied to this problem, verbatim,
+ gives the conclusion of Theorem~\ref{thm:th-dist} for $\Pi(\cdot\mid\Dn^{\mathcal C})$ with $f_0$ in the place of $f^*$, constants
+-$c_H,M_0$ depending on $(s_{\mathcal C},A,L,c_\psi,\bar b)$ of the candidate problem, and $n_0(M)$ from the candidate-problem
++$c_H,M_0$ depending on $(s_{\mathcal C},A,L,c_\psi,\bar\kappa)$ of the candidate problem, and $n_0(M)$ from the candidate-problem
+ threshold $n_c$ at $c=C_qM+1$ and the requirements $n\ge3$, $\sqrt n/\log n\ge M$. (This is a statement about the fitted joint
+ law only.)
+ 
+diff -ru a/Docs/Writing/paper_smcbvs/sections/05h_cited_proofs.tex b/Docs/Writing/paper_smcbvs/sections/05h_cited_proofs.tex
+--- a/Docs/Writing/paper_smcbvs/sections/05h_cited_proofs.tex	2026-12-01 11:58:44.515105843 -0600
++++ b/Docs/Writing/paper_smcbvs/sections/05h_cited_proofs.tex	2026-12-01 11:58:44.541106123 -0600
+@@ -230,13 +230,40 @@
+ $\P\{d_j^2/\Var(x_j)\notin[\tfrac12,2]\}\le4\exp\{-n/(576L^4)\}$. A union bound over $j\le p$ gives~(a) with
+ $c_1=1/576$.
+ 
+-\emph{(b)} By Assumptions~\ref{a:th-sparse} and~\ref{a:th-bs}, $\abs{\Sz}\le s$ and $\abs{\beta^*_j}\sd(x_j)\le\bar b\sigs$.
+-On $\mathcal E_1$, $d_j\le\sqrt2\,\sd(x_j)$. Since $\norm{P^\perp_{\one}\Xr_j}^2=(n-1)d_j^2$, the triangle inequality gives
++\emph{(b)} Put $\mathsf u_i:=x_i^\top\bstar$, $\bar{\mathsf u}:=n^{-1}\sum_i\mathsf u_i$ and $\varsigma^2:=\Var(x^\top\bstar)$, which is
++finite. The vector $P^\perp_{\one}\Xr\bstar$ has coordinates $\mathsf u_i-\bar{\mathsf u}$, so
++\begin{equation}\label{eq:B-aux-signal}
++  \norm{P^\perp_{\one}\Xr\bstar}^2=\sum_{i=1}^n(\mathsf u_i-\bar{\mathsf u})^2
++\end{equation}
++on every data set.
++\emph{Probability.} If $\varsigma=0$, then $\mathsf u_i=\E\mathsf u_1$ almost surely for every $i$, the sum
++in~\eqref{eq:B-aux-signal} is $0$ almost surely, and $\P(\mathcal E_0^c)=0$. Let $\varsigma>0$. The vector
++$w:=(\beta^*_j\sd(x_j))_{j\le p}$ is supported on $\Sz$, a set of $\sz\le q'$ predictors, with
++$w^\top\zeta_i=\mathsf u_i-\E\mathsf u_1$ and $\Var(w^\top\zeta)=\varsigma^2$. Put $\xi_i:=(\mathsf u_i-\E\mathsf u_1)/\varsigma$. The
++$\xi_i$ are i.i.d.\ with $\E\xi_i^2=1$, and Assumption~\ref{a:th-subg} for this $w$, at $t=\lambda/\varsigma$, gives
++$\E\exp(\lambda\xi_i)\le\exp(L^2\lambda^2/2)$ for every $\lambda\in\R$. Let $\mathsf w_\xi:=n^{-1}\sum_i\xi_i^2$ and
++$\bar\xi:=n^{-1}\sum_i\xi_i$. As for the second probability in~(a), Markov's inequality and
++Lemma~\ref{lem:B-aux-subg}(iv) with $\mathsf c=L$ and $\lambda=1/(96L^4)\le1/(4L^2)$ give
+ \[
+-  \norm{P^\perp_{\one}\Xr\bstar}\le\sum_{j\in\Sz}\abs{\beta^*_j}\,d_j\sqrt{n-1}
+-  \le\sqrt{2(n-1)}\sum_{j\in\Sz}\abs{\beta^*_j}\sd(x_j)\le\sqrt{2(n-1)}\,s\,\bar b\,\sigs ,
++  \P(\mathsf w_\xi\ge\tfrac43)=\P\big\{\textstyle\sum_i(\xi_i^2-1)\ge n/3\big\}\le\exp(-\lambda n/3+16n\lambda^2L^4)=\exp\{-n/(576L^4)\}.
+ \]
+-and $\norm{\DX\bstar}^2=\sum_{j\in\Sz}d_j^2\beta_j^{*2}\le2\sum_{j\in\Sz}\{\sd(x_j)\beta^*_j\}^2\le2s\bar b^2\sigs^2$.
++On $\{\mathsf w_\xi<\tfrac43\}$,
++\[
++  \sum_i(\mathsf u_i-\bar{\mathsf u})^2=\varsigma^2n\,(\mathsf w_\xi-\bar\xi^2)\le\varsigma^2n\,\mathsf w_\xi<\tfrac43n\varsigma^2\le2(n-1)\varsigma^2 ,
++\]
++the last step because $n\ge3$. So $\mathcal E_0^c\subseteq\{\mathsf w_\xi\ge\tfrac43\}$ and
++$\P(\mathcal E_0^c)\le e^{-c_1n/L^4}$. Only one upper tail is needed, so no factor $p$ appears.
++\emph{Energy.} On $\mathcal E_0$, by~\eqref{eq:B-aux-signal} and Assumption~\ref{a:th-bs},
++$\norm{P^\perp_{\one}\Xr\bstar}^2\le2(n-1)\varsigma^2\le2\bar\kappa\,\sigs^2(n-1)$.
++\emph{Coefficients.} If $\sz=0$, then $\DX\bstar=0$. Let $\sz\ge1$. On $\mathcal E_1$ every $d_j$ is positive, so
++$p_{\mathrm{ret}}=p$, the vector $\DX\bstar$ is supported on $\Sz$, and
++$P^\perp_{\one}\Xr\bstar=\sum_{j\in\Sz}d_j\beta^*_jX_j=X_{\Sz}(\DX\bstar)_{\Sz}$. Hence
++\[
++  \norm{P^\perp_{\one}\Xr\bstar}^2=(\DX\bstar)_{\Sz}^\top G_{\Sz}(\DX\bstar)_{\Sz}\ge\lmin(G_{\Sz})\,\norm{\DX\bstar}^2 .
++\]
++Since $1\le\abs\Sz\le q'$, part~(e), whose proof does not use~(b), gives $\lmin(G_{\Sz})\ge c_\psi/4\ge g_0$ on
++$\mathcal E_{\rm des}(q)$. On $\mathcal E^+_{\rm des}(q)$ the energy bound holds as well, so
++$\norm{\DX\bstar}^2\le2\bar\kappa\,\sigs^2(n-1)/g_0$.
+ 
+ \emph{(c)} \emph{Step 0: reduction to finitely many sets.} A vector $w\in\R^p$ with $\abs{\supp w}\le q$ has
+ $\supp w\subseteq T$ for some $T\subseteq\set p$ with $\abs T=q'$. Fix such a $T$ and put

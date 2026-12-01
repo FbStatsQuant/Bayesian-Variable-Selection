@@ -1,6 +1,34 @@
-# LOCKED STATEMENTS: final assumptions A1–A10 and final theorem list (Wave 1 Lead-A, v1.0.1 LOCKED, 2026-11-28)
+# LOCKED STATEMENTS: final assumptions A1–A10 and final theorem list (Wave 1 Lead-A, v1.0.1 LOCKED, 2026-11-28; **v1.1, 2026-12-01**)
 
-**Status: LOCKED v1.0.1 (2026-11-28; v1.0 = 13ff8109 plus the post-lock erratum in `council/R3_TRIAGE.md`).** Plan Council PASSED at R3 (Opus 8.9/8.8, Sol 8.8/8.7, Neon 9.4/9.2; 0 open blocking;
+**Status: LOCK v1.1 (2026-12-01): A6 is now the bounded signal-to-noise ratio, and the wording around A9′ and Thm M is corrected (two owner decisions, 2026-12-01). Check record: council PASS at R2, 2026-12-01 (R1 Opus 8.6, Sol 8.4, Neon 8.3; R2 Opus 9.1, Sol 9.6, Neon 9.4; reviews in `Theory_work/Dept/a6_snr/COUNCIL_R1/`, `COUNCIL_R2/`).**
+
+**Change history.**
+- **v1.0** = `13ff8109`. **v1.0.1** = `f47c99eb` (2026-11-28): v1.0 plus the post-lock erratum in `council/R3_TRIAGE.md`.
+- **v1.0.2** = v1.0.1 + **F16** (§0: $b_{\min}:=+\infty$ when $S_0=\emptyset$) + **F17** (A8: "$K=|\mathcal C|$ whenever all candidate
+  columns are retained"). HQ-approved and integrated in the paper's Section 3 (writing/main, `Docs/Writing/LOG.md`, entry
+  2026-11-28 21:00). Fragments: `Theory_work/Dept/proofs_fix/tex/fragments/LOCK_03_F16_empty_truth.tex`, `LOCK_03_F17_cap.tex`.
+- **v1.0.3** = v1.0.2 + **G1(a)**, **G1(b)** (the two cap sentences of the paper's Section 3; paper wording only, no
+  counterpart in this file) + **G2** (Cor M1(ii): "some lower bound on $C_\beta$ is needed"). HQ-approved and integrated
+  (same log, entry 2026-11-28 22:10). Fragments: `Theory_work/Dept/proofs_fix2/tex/fragments/LOCK_03_G1_cap_comparison.tex`,
+  `LOCK_03_G1_cap_prior.tex`, `LOCK_03_G2_lower_bound.tex`.
+  v1.0.2 and v1.0.3 are recorded here as already approved; this file had not been updated for them, and the F16, F17 and
+  G2 wordings are now entered below.
+- **v1.1** (2026-12-01) = v1.0.3 + **new A6**. Old A6 ("Bounded effects": a fixed $\bar b$ with $b_j\le\bar b$ for every
+  $j$) is replaced by "Bounded signal-to-noise ratio": a fixed $\bar\kappa$ with
+  $\operatorname{Var}(x^\top\beta^*)\le\bar\kappa\,\sigma_*^2$. Owner decision of 2026-12-01, relayed by HQ; basis
+  `Theory_work/Dept/a6_snr/A6_REVIEW_2026-12-01.md`; proof bridge `Theory_work/Dept/a6_snr/BRIDGE.md`. Edits in this
+  file: §1 A6; §1a (A6 column and note); the constant lists of Thm D and Thm S note 5 ($\bar b\to\bar\kappa$); the
+  Cor S1 nesting note (effect conditions); the Cor M1 parenthetical on inherited assumptions (the new A6 is inherited);
+  §3 (A6′ is no longer a supplement remark). No other assumption and no conclusion of any theorem changes. A7′(b),
+  $b_{\min}$, $C_{\rm sel}$ and A2 are unchanged.
+  **Also in v1.1: wording of the Gaussian assumptions** (second owner order of 2026-12-01, relayed by HQ; basis
+  `Theory_work/Dept/a6_snr/gauss/GAUSS_JOINT_2026-12-01.md`). A1 and A9′ are kept exactly as stated; no statement and no
+  proof changes. **G-a:** the remark after A9′ no longer says that "the equivalence fails" without a nonsingular
+  candidate covariance. **G-b:** the plain-English text of A9′ (what it does and does not require), the plain-English
+  text of Thm M (the limit is the best Gaussian linear approximation and may differ from the true conditional law), and Cor M1 note (3) (the
+  Grünwald–van Ommen citation is related work, an analogy only).
+
+*Record of the v1.0.1 lock.* LOCKED v1.0.1 (2026-11-28; v1.0 = 13ff8109 plus the post-lock erratum in `council/R3_TRIAGE.md`). Plan Council PASSED at R3 (Opus 8.9/8.8, Sol 8.8/8.7, Neon 9.4/9.2; 0 open blocking;
 bars 8.5 statements / 8.0 plan, Handbook rule 9). The Theory Manager ruled on every finding of R1–R3 (`council/RESPONSE_R1.md`,
 `council/RESPONSE_R2.md`, `council/R3_TRIAGE.md`). Any change to A1–A10 or to a theorem statement now needs a new council review.
 Sources: HQ curated packet `Theory_work/Wave3/HQ_ADVISORS_2026-11-28/CURATED_PACKET.md` (= "the packet"; §n = its
@@ -21,7 +49,7 @@ Numbering. A1–A10 keep the draft's numbers. A7 is replaced by **A7′**, A9 by
   on $n$.
 - Truth (when A1 holds): $y=\alpha^*+x^\top\beta^*+\varepsilon$, $\varepsilon\sim N(0,\sigma_*^2)$, $S_0=\operatorname{supp}\beta^*$,
   $s_0=|S_0|$. $\zeta_j=(x_j-Ex_j)/\operatorname{sd}(x_j)$.
-- **Standardised effect** of predictor $j$: $b_j:=|\beta^*_j|\operatorname{sd}(x_j)/\sigma_*$; $b_{\min}:=\min_{j\in S_0}b_j$.
+- **Standardised effect** of predictor $j$: $b_j:=|\beta^*_j|\operatorname{sd}(x_j)/\sigma_*$; $b_{\min}:=\min_{j\in S_0}b_j$ ($\min\emptyset:=+\infty$; v1.0.2, F16).
 - $\Pi(\cdot\mid D_n)$: the exact posterior of $(S,\beta,\sigma^2)$ of the method as coded, mapped to original units. Its
   model marginal is $\Pi(S\mid D_n)$, with $\mathrm{PIP}_j=\Pi(j\in S\mid D_n)$, $\mathrm{HPM}=\arg\max_S\Pi(S\mid D_n)$
   (any tie rule) and $\mathrm{MPM}=\{j:\mathrm{PIP}_j>1/2\}$.
@@ -79,10 +107,20 @@ predictor keeps a residual variance (given the others) of at least order $1/n$ o
 but no faster than $1-c_\psi/n$.
 *Change:* none.
 
-**A6 (Bounded effects).** There is a fixed $\bar b>0$ with $b_j=|\beta^*_j|\operatorname{sd}(x_j)/\sigma_*\le\bar b$ for every $j$.
-*Plain English:* no standardised effect is more than a fixed multiple of the noise level. This bounds the signal
-**relative** to the noise ($\sigma_*$ itself may tend to 0), and excludes the noiseless limit.
-*Change:* none. The bounded-SNR variant A6′ appears at most as a supplement remark (packet §1, §5).
+**A6 (Bounded signal-to-noise ratio).** There is a fixed $\bar\kappa>0$ with $\operatorname{Var}(x^\top\beta^*)\le\bar\kappa\,\sigma_*^2$.
+*Plain English:* the variance of the signal is at most a fixed multiple of the noise variance. Equivalently, the
+population $R^2=\operatorname{Var}(x^\top\beta^*)/\operatorname{Var}(y)$ is at most $\bar\kappa/(1+\bar\kappa)<1$. This bounds the signal
+**relative** to the noise ($\sigma_*$ itself may tend to 0), and keeps $R^2$ uniformly below one. It places no lower bound
+on any effect.
+*Relation to bounded effects.* Under A2, the old condition "$b_j\le\bar b$ for every $j$" implies A6 with
+$\bar\kappa=s^2\bar b^2$ (with any $\bar\kappa>0$ if $s=0$). Conversely, when $s_0\ge1$ and A7′(a) holds, A6 gives $\sum_{j\in S_0}b_j^2\le\bar\kappa/\varphi^2$, hence
+$b_j\le\sqrt{\bar\kappa}/\varphi$ for every $j$. Without such a floor A6 bounds no single effect: under A5 two
+predictors with correlation $1-c_\psi/n$ and opposite effects may have $b_j^2$ of order $n$
+(`Theory_work/Dept/a6_snr/BRIDGE.md` Lemma BS and §2.3 (4)).
+*Change (v1.1, 2026-12-01; owner decision):* replaces "A6 (Bounded effects): there is a fixed $\bar b>0$ with
+$b_j=|\beta^*_j|\operatorname{sd}(x_j)/\sigma_*\le\bar b$ for every $j$" of v1.0–v1.0.3, in which the bounded-SNR form was the
+variant A6′, at most a supplement remark (packet §1, §5). The proofs use A6 only to bound the signal energy
+$\|\mu\|^2$ and the coefficient cost $\|\theta^*\|^2$ (`Theory_work/Dept/a6_snr/BRIDGE.md`).
 
 **A7′ (Identifiability and signal), replaces A7.** Put $j_0:=\lceil(2A+1)s_0\rceil+1$.
 - **(a) Small-set floor (anchored at the true model).** $\lambda_{\min}\{\operatorname{Corr}(x_{S_0\cup J})\}\ge\varphi^2$
@@ -129,8 +167,8 @@ $s^{\mathcal C}_0=|S_0^{\mathcal C}|$, and $f_0(x_{\mathcal C},y)=P_{x_{\mathcal
 copies of $(x_{\mathcal C},y)$, whose joint law is fixed (it does not depend on $n$); $\mathcal C$ is a fixed set with
 $2\le|\mathcal C|<\infty$; **(a)** $Ey^2<\infty$, $E\|x_{\mathcal C}\|^2<\infty$,
 $\operatorname{Var}(x_{\mathcal C})$ is nonsingular and $\sigma^2_{\mathcal C}>0$; **(b)** (used only for exact
-support) $E(x_j^2\varepsilon^2_{\mathcal C})<\infty$ for every $j\in\mathcal C$. Results concern $n\ge2|\mathcal C|$,
-where the cap is $K=|\mathcal C|$.
+support) $E(x_j^2\varepsilon^2_{\mathcal C})<\infty$ for every $j\in\mathcal C$. Results concern $n\ge2|\mathcal C|$.
+In this range $K=|\mathcal C|$ whenever all candidate columns are retained (v1.0.2, F17).
 *Plain English:* a fixed set of candidate predictors is used, with any joint law of the candidates and the response
 that has finite second moments, non-degenerate candidates and a response not exactly linear in them. The response may be discrete, heteroscedastic or nonlinear.
 *Why one fixed law:* with an $n$-dependent law, e.g. $y=n^{-1}x_1+\varepsilon$, the projected support is $\{1\}$ for
@@ -152,15 +190,27 @@ problem).
 *Remark (data-split candidates; not part of the theorem).* If $\mathcal C$ is chosen on data independent of the
 analysis sample, Cor M1 applies conditionally on $\mathcal C$, provided its hypotheses and constants (including the
 $n_c$) hold uniformly over the admissible realisations of $\mathcal C$.
-*Plain English:* given the measured candidates, the response is still Gaussian and linear. Only the coefficients and
-the noise variance change.
+*Plain English:* the candidates leave normal noise of constant variance. Given the measured candidates, the response
+is a linear function of them plus normal noise whose variance does not depend on them. Compared with A1, only the
+coefficients and the noise variance change.
+*What it does and does not require (v1.1, G-b).* The Gaussian part of A9′ restricts only what the candidates leave unexplained. It does
+**not** ask the predictors to be jointly Gaussian, exactly or approximately: the candidates may have any law that the
+design assumptions allow. Under A1, if $\operatorname{Var}(x_{\mathcal C})$ is nonsingular, A9′ holds whenever the left-out
+signal is affine in the candidates plus a centred normal term independent of them, possibly identically zero; no other
+condition on the law of the candidates is needed. Under A1 it fails when the only left-out signal is an active binary
+predictor whose value stays random given the candidates (both values have positive conditional probability on a set of
+candidate values of positive probability): what the candidates leave is then, on that set, a mixture of two normal
+laws with different means, not a normal law.
 *Remark that replaces the old structural wording (paper).* Assume A1 and that $\operatorname{Var}(x_{\mathcal C})$ is
 nonsingular. Then A9′ is equivalent to the structural form: the
 left-out signal is $x_O^\top\beta^*_O=\alpha_O+x_{\mathcal C}^\top\gamma+\varepsilon_O$, with
 $\varepsilon_O\sim N(0,\tau^2)$, $\tau^2\ge0$ ($\tau^2=0$: $\varepsilon_O\equiv0$), independent of $x_{\mathcal C}$. Then $\beta^{\mathcal C}=\beta^*_{\mathcal C}+\gamma$ and
 $\sigma^2_{\mathcal C}=\sigma_*^2+\tau^2$ (Cramér's decomposition theorem). This holds whenever $(x_{\mathcal C},x_O)$ is
-jointly Gaussian with $\operatorname{Var}(x_{\mathcal C})$ nonsingular. (Without nonsingularity, $\beta^{\mathcal C}$ is not
-unique and the equivalence fails: Plan Council R1, NEON-2.) A9′ itself does not need A1.
+jointly Gaussian with $\operatorname{Var}(x_{\mathcal C})$ nonsingular; joint Gaussianity is sufficient, not necessary. (Without
+nonsingularity the best linear predictor from the candidates and its residual are still unique as random variables.
+The coefficient vector $(\alpha_{\mathcal C},\beta^{\mathcal C})$ is not unique, so specifying the support $S_0^{\mathcal C}$
+requires a convention. Plan Council R1, NEON-2; wording corrected at v1.1, G-a: the earlier text said "the equivalence fails",
+which was too broad.) A9′ itself does not need A1.
 *Change:* the candidate versions of A3–A7′ move out of the assumption and are listed in Cor M1.
 
 **A10 (Sparse pseudo-true model).** $|S_0^{\mathcal C}|\le s_{\mathcal C}$ for a fixed integer $s_{\mathcal C}\ge0$.
@@ -171,26 +221,32 @@ unique and the equivalence fails: Plan Council R1, NEON-2.) A9′ itself does no
 
 | | A1 | A2 | A3 | A4 | A5 | A6 | A7′(a) | A7′(b) | A8 | A9′ | A10 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Thm D (density) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | | | | | |
-| Thm S(a) (inclusion) | ✓ | ✓ ($s_0\ge1$) | ✓ | ✓ | ✓ | ✓ | ✓ | per strong $j$ | | | |
-| Thm S(b), Cor S1 | ✓ | ✓ ($s_0\ge1$) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | | | |
+| Thm D (density) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ (with A4, A5) | | | | | |
+| Thm S(a) (inclusion) | ✓ | ✓ ($s_0\ge1$) | ✓ | ✓ | ✓ | ✓ (with A7′(a)) | ✓ | per strong $j$ | | | |
+| Thm S(b), Cor S1 | ✓ | ✓ ($s_0\ge1$) | ✓ | ✓ | ✓ | ✓ (with A7′(a)) | ✓ | ✓ | | | |
 | Thm M (any law) | | | | | | | | | ✓ | | |
 | Cor M1 (many candidates) | via A9′ | via A10 | cand. | cand. | cand. | cand. | cand. (selection) | cand. (selection) | | ✓ | ✓ |
 
 "cand." = the assumption for the candidate problem $(x_{\mathcal C},y;\beta^{\mathcal C},\sigma^2_{\mathcal C})$.
+*A6 column (v1.1).* A6 is the bounded signal-to-noise ratio. Thm D uses it with A4 and A5: on a design event of
+probability at least $1-5p\,e^{-c_2n/L^4}$, $\|\mu\|^2\le2\bar\kappa\sigma_*^2n$ and $\|\theta^*\|^2\le(16\bar\kappa/c_\psi)\sigma_*^2n$
+(`Theory_work/Dept/a6_snr/BRIDGE.md` Lemma BR). Thm S and Cor S1 use it with A7′(a), through $b_j\le\sqrt{\bar\kappa}/\varphi$
+(Lemma BS there). Cor M1 uses the candidate-problem A6, $\operatorname{Var}(x_{\mathcal C}^\top\beta^{\mathcal C})\le\bar\kappa\,\sigma^2_{\mathcal C}$,
+in the same two ways. Thm M does not use A6.
 
 ## 2. Final theorem statements
 
 ### Thm D — Consistency of the fitted density (SL Thms 1–2, Cor 1). Statement unchanged from the draft (Thm 3.1)
 
-**(math)** Assume A1–A6. There are fixed constants $c_H>0$ and $M_0$, depending only on $s,A,L,c_\psi,\bar b$ (with $a_0=b_0=0.01$ fixed), such that, for every fixed $M\ge M_0$ and all
+**(math)** Assume A1–A6. There are fixed constants $c_H>0$ and $M_0$, depending only on $s,A,L,c_\psi,\bar\kappa$ (with $a_0=b_0=0.01$ fixed), such that, for every fixed $M\ge M_0$ and all
 $n\ge n_0(M)$,
 $$P^*\big[\Pi\{d_H(f,f^*)>\epsilon_n\mid D_n\}>n^{-c_HM}\big]\le n^{-c_HM},\qquad \epsilon_n=\sqrt{M\log n/n}.$$
 **(plain English)** Except on data sets of probability at most $n^{-c_HM}$, the posterior gives at most that much
 probability to joint laws of $(x,y)$ farther than $\sqrt{M\log n/n}$ from the truth. No beta-min condition and no fixed
 eigenvalue floor are needed.
 **Notes.** (1) The quantifier order is "for each fixed $M\ge M_0$, for $n\ge n_0(M)$" (packet §4). The source
-(W3-DIST Theorem A(i)) is stronger, with one $n_0$ for all $M\le\sqrt n/\log n$; the paper does not claim that.
+(W3-DIST Theorem A(i)) has one $n_0$ for all $M\le\sqrt n/\log n$, on the bounded-effects sub-class for which it is
+stated (old A6; v1.1); the paper does not claim that.
 (2) For level $M$ the proof uses A4–A5 on the single window $q_n=\min\{p,\lceil C_qM\log n\rceil\}$,
 $C_q=2(s(A+2)+4)/\log2$, which is a sparse set with $c=C_qM+1$ (since $\lceil C_qM\log n\rceil\le(C_qM+1)\log n$ for
 $n\ge3$). Hence $n_0(M)$ depends on $M$, the constants above, and the threshold $n_c$ of A4–A5 at $c=C_qM+1$; it also
@@ -227,7 +283,7 @@ by **population** effects. The proof shows $J_n\subseteq J^{\rm sample}_n(c)$ on
 claimed (packet §5). (5) Meaning of $O_P$, with every starting index displayed. Let $n_{C_q+1}$ be the A4–A5 threshold at $c=C_q+1$. Let
 $n_\beta$ be the least integer such that A7′(b) holds with this $C_\beta$ at every $n\ge n_\beta$ ($n_\beta=1$ if it
 holds for all $n$); like $n_c$, it is a property of the sequence of laws. For every $\varepsilon>0$ there are
-$K_\varepsilon$ and $n'_\varepsilon$, depending only on $\varepsilon$ and $(s,A,L,c_\psi,\bar b,\varphi,C_\beta)$
+$K_\varepsilon$ and $n'_\varepsilon$, depending only on $\varepsilon$ and $(s,A,L,c_\psi,\bar\kappa,\varphi,C_\beta)$
 ($n'_\varepsilon$ through $C_\beta$ also via $n\ge c/(c-c_0)$, [T03R] (C10)), such that:
 part (a): $P^*\{1-\Pi(S\supseteq J_n\mid D_n)\le K_\varepsilon r_n\}\ge1-\varepsilon$ for every
 $n\ge n^{(a)}_\varepsilon:=\max\{n_{C_q+1},\,n'_\varepsilon\}$ ($n_\beta$ does not enter: $J_n$ is defined row by row
@@ -261,9 +317,10 @@ that Cor S1 generalises the old theorem. *Supplement remark:* in the per-$n$ for
 (A4 and A5 on sets of at most $q_n(1)$, the latter with $c_\psi=\varphi^2$, and A7′(a)) at every $n\ge3$ with
 $\min\{p,\lceil C_q\log n\rceil\}\le5(A+1)(s_0+1)\log n$, where $C_q$ is computed at $s$. A sufficient condition is
 $C_q+1/\log n\le5(A+1)(s_0+1)$. It holds for $s=s_0\ge2$ and every $A\ge1$, and for $s=s_0=1$ when $A\ge1.1$ and $n\ge8$
-(at $A=1.03$, for example, when $\log n\ge64$); it fails at every $n$ for $s=s_0=1$ with $A\le1.027$ (when $p>\lceil C_q\log n\rceil$), and it can fail when $s>s_0$. The effect conditions need no
-comparison: both statements assume the same standardised conditions, A6 and $b_{\min}\ge\underline b$ (draft `03_theory.tex`
-l.103–105, 142–144). So this remark concerns the design conditions only.
+(at $A=1.03$, for example, when $\log n\ge64$); it fails at every $n$ for $s=s_0=1$ with $A\le1.027$ (when $p>\lceil C_q\log n\rceil$), and it can fail when $s>s_0$. The effect conditions: the old
+theorem assumed $b_j\le\bar b$ for every $j$ and $b_{\min}\ge\underline b$ (draft `03_theory.tex` l.103–105, 142–144). With A2
+the first implies A6 with $\bar\kappa=s^2\bar b^2$ (v1.1; remark after A6), and the second is the hypothesis of Cor S1. So the
+old effect conditions imply the new ones, and this remark concerns the design conditions only.
 
 ### Thm M — Misspecification: fixed candidates, any response law (SL Thm 4, Cor 2)
 
@@ -283,6 +340,8 @@ All statements hold along one i.i.d. sequence from the fixed law. $S_0^{\mathcal
 best Gaussian linear approximation built from them. Almost surely, the posterior probability of keeping every candidate
 that this approximation uses tends to one.
 If the scores have finite variance, it selects exactly those candidates.
+The limit is the best Gaussian linear approximation. It may differ from the true conditional law of the response:
+the theorem claims neither recovery of that law nor calibrated uncertainty (v1.1, G-b).
 **Notes.** (1) SL Thm 4 assumes a Gaussian linear full model; A8 drops it. SL Cor 2 is inclusion in probability;
 (ii) is almost sure; (iii) adds exclusion, which SL do not prove. (2) The moment condition in (iii) is used only for
 exclusion, through the LIL. (3) $f_0$ is called the KL projection (SL (17); $\beta^{\mathcal C}$ is their (19)) only when some Gaussian working law
@@ -294,7 +353,10 @@ truth, yet the log-score maximiser $N(1/2,1/4)$ is unique (adviser memo, item 1)
 
 **(math)** Let $\mathcal C=\mathcal C_n$ be fixed before the data are seen, with $2\le|\mathcal C|\le n^A$ for a fixed
 $A\ge1$. Assume A9′ and A10, and assume A4–A6 for the candidate problem (A4 and A5 are inherited from the full-design A4,
-A5 when those hold; A6 and A7′ are not, since $\beta^{\mathcal C}=\beta^*_{\mathcal C}+\gamma$ in units of $\sigma_{\mathcal C}$), i.e. with
+A5 when those hold, and A6 from the full-model A1 and A6, with the same $\bar\kappa$, since then
+$\operatorname{Var}(x_{\mathcal C}^\top\beta^{\mathcal C})\le\operatorname{Var}(x^\top\beta^*)$ and $\sigma^2_{\mathcal C}\ge\sigma_*^2$; A7′ is not, since
+its floor is anchored at $S_0^{\mathcal C}$ and its effects are those of $\beta^{\mathcal C}=\beta^*_{\mathcal C}+\gamma$, in units of
+$\sigma_{\mathcal C}$; v1.1), i.e. with
 $(x_{\mathcal C},\beta^{\mathcal C},\sigma^2_{\mathcal C})$ in place of $(x,\beta^*,\sigma_*^2)$.
 - **(i)** The conclusion of Thm D holds for $\Pi(\cdot\mid D_n^{\mathcal C})$ with $f_0$ in place of $f^*$, and with
   $s_{\mathcal C}$ in place of $s$ in the constants.
@@ -303,11 +365,12 @@ $(x_{\mathcal C},\beta^{\mathcal C},\sigma^2_{\mathcal C})$ in place of $(x,\bet
   Fix $C_\beta>C_{\rm sel}(s_{\mathcal C},A)$. **(a)** If A7′(a) holds for the candidate problem, the conclusion of
   Thm S(a) holds with $S_0^{\mathcal C}$, $b^{\mathcal C}_j$ in place of $S_0$, $b_j$. **(b)** If, in addition, A7′(b) holds for
   the candidate problem with this $C_\beta$, the conclusion of Thm S(b) holds with $S_0^{\mathcal C}$ in place of $S_0$.
-  (The explicit threshold is needed: with $|\mathcal C|=2$ and one signal of size $C_\beta\sqrt{\log(2\sqrt n)/n}$,
-  $C_\beta<\sqrt2$, the true model's posterior tends to 0; Plan Council R1, SOL-3.)
+  (Some lower bound on $C_\beta$ is needed: with $|\mathcal C|=2$ independent standard normal candidates and one signal
+  of size $C_\beta\sqrt{\log(2\sqrt n)/n}$, $C_\beta<\sqrt2$, the true model's posterior tends to 0 in probability; Plan
+  Council R1, SOL-3; wording of v1.0.3, G2.)
   Thresholds are as in Thm S note 5, with the candidate-problem $n_c$ and, for (b), the candidate-problem $n_\beta$.
 
-**(plain English)** If the measured candidates leave Gaussian noise behind, the candidate problem is itself a Gaussian
+**(plain English)** If the measured candidates leave normal noise of constant variance behind (A9′), the candidate problem is itself a Gaussian
 linear model, with coefficients $\beta^{\mathcal C}$ and noise variance $\sigma^2_{\mathcal C}$. So Thm D and Thm S
 apply to it, each under its own hypotheses, and nothing more is claimed.
 (i) Under A10 and the candidate A3–A6, the posterior concentrates on joint laws of $(x_{\mathcal C},y)$ within
@@ -330,14 +393,17 @@ and $f_0$ is their true joint density. So Cor M1 is Thm D and Thm S applied to t
 follows from W3-POST2 Claim C case (i) (`W3-POST2/lemmas/C_expectation.md:8-16`). It is not part of Criterion 2. The rate needs the per-$n$ inequality $E\delta_n\le Cr_n+P(\mathcal A_n^c)$ with
 B3's exponentially small design-failure bound, preprocessing failures included under a bounded loss convention; mere
 $P(\mathcal A_n^c)=o(1)$ would lose the rate (adviser memo, item 8).
-(3) The Grünwald–van Ommen sentence (why the high-dimensional result needs A9′ and Thm M does not) stays between Thm M
-and A9′.
+(3) Grünwald and van Ommen are cited between Thm M and A9′ as **related work**: they show inconsistency empirically, for
+their models and priors. This is an analogy. It is not a result about this posterior or about many candidates, and it is
+not cited as the reason why the high-dimensional result needs A9′ (v1.1, G-b; the earlier text called it the sentence on
+"why the high-dimensional result needs A9′ and Thm M does not").
 
 ## 3. Dropped and moved (packet §2, §5)
 
 - **Dropped from the main text:** draft Thm 3.5 (`thm:th-omitted`, Gaussian predictors; covered by Cor M1), Conjecture 3.3
   (selection under A7), Conjecture 3.6 (misspecification).
-- **Moved to the supplement:** A7 (margin form) and its conjecture; A6′ (bounded SNR), at most as a remark; the
+- **Moved to the supplement:** A7 (margin form) and its conjecture; the old bounded-effects form of A6 ($b_j\le\bar b$),
+  at most as a remark (v1.1: the bounded-SNR form, formerly the variant A6′, is now the main assumption A6); the
   sharpened constant $\approx5.16(1+\eta)$ (optional, separately reviewed; it gives $O_P(r_n+n^{-\gamma})$); the null
   model $s_0=0$ (optional).
 - **Not targeted:** a general response law in growing dimension.

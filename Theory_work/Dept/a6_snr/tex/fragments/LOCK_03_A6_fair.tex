@@ -1,0 +1,15 @@
+% TARGET: sections/03_theory.tex l.214–218 at 0fd2cb7c (LOCK CHANGE); ACTION: replace
+% OLD: \emph{Why it is fair.} It is the price of a fixed prior on the standardised scale. With
+% OLD: Assumption~\ref{a:th-sparse} it bounds the signal-to-noise ratio $\Var(x^\top\bstar)/\sigs^2$ by $s^2\bar b^2$;
+% OLD: sequences in which this ratio diverges are excluded.
+% OLD: \citet{YangWainwrightJordan2016} note that some upper bound on the signal, in terms of $g$, is needed for selection
+% OLD: consistency under the $g$-prior; their bound may grow with $n$, ours is fixed.
+%%
+\emph{Why it is fair.} It is the price of a fixed prior on the standardised scale: it excludes the sequences in which
+the signal-to-noise ratio $\Var(x^\top\bstar)/\sigs^2$ is unbounded, and no others. It is weaker than a bound on every
+effect: if $b_j\le\bar b$ for every $j$, with $b_j$ the standardised effect~\eqref{eq:th-beff}, then, by
+Assumption~\ref{a:th-sparse}, $\Var(x^\top\bstar)\le s^2\bar b^2\sigs^2$. In the other direction it bounds no single
+effect, unless the true predictors are well separated: under Assumption~\ref{a:th-id}(a) below, it gives
+$b_j\le\sqrt{\bar\kappa}/\varphi$ for every $j$.
+\citet{YangWainwrightJordan2016} note that some upper bound on the signal, in terms of $g$, is needed for selection
+consistency under the $g$-prior; their bound may grow with $n$, ours is fixed.
