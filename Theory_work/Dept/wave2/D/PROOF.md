@@ -5,7 +5,7 @@
 $M_E=2\bar\kappa$, $M_C=16\bar\kappa/c_\psi$, design event $\mathcal E^+_{\rm des}=\mathcal E_{\rm des}\cap\mathcal E_0$ with the same
 probability bound. The edits are in §0, §1 (L-DES row), §3.1, §3.3, §5 (the design event $\mathcal E^+_{\rm des}$), §6 (Theorem
 D.1, Steps 0, 1, 4, 5), §6.3 (4), §6.4 and §10 (T-14, T-25); no other step changes (change table:
-`Theory_work/Dept/a6_snr/CHANGES.md`). Check record for v1.1: council pending (`Theory_work/Dept/a6_snr/`).
+`Theory_work/Dept/a6_snr/CHANGES.md`). Check record for v1.1: council PASS at R2, 2026-12-01 (R1 Opus 8.6, Sol 8.4, Neon 8.3; R2 Opus 9.1, Sol 9.6, Neon 9.4; reviews in `Theory_work/Dept/a6_snr/COUNCIL_R1/`, `COUNCIL_R2/`).
 **Record of v1.0: DEFINITIVE v1.0 (2026-11-28).** Council R1 PASSED (Opus 9.3/9.0, Sol 9.5/9.2, Neon 9.3/9.2; 0 blocking;
 Manager ruling PASS, no R2). v1.0 = v0.2 (Sol line check fixes and the joint union bound, `council/RESPONSE_v02.md`)
 + the R1 adopted annotation fixes (`council/RESPONSE_R1.md`). Base: LOCK v1.0.1 = `f47c99eb` on `dept/theory`

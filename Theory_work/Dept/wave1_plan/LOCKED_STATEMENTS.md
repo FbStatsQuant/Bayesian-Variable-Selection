@@ -1,6 +1,6 @@
 # LOCKED STATEMENTS: final assumptions A1–A10 and final theorem list (Wave 1 Lead-A, v1.0.1 LOCKED, 2026-11-28; **v1.1, 2026-12-01**)
 
-**Status: LOCK v1.1 (2026-12-01): A6 is now the bounded signal-to-noise ratio, and the wording around A9′ and Thm M is corrected (two owner decisions, 2026-12-01). Check record: council review of v1.1 pending (`Theory_work/Dept/a6_snr/`).**
+**Status: LOCK v1.1 (2026-12-01): A6 is now the bounded signal-to-noise ratio, and the wording around A9′ and Thm M is corrected (two owner decisions, 2026-12-01). Check record: council PASS at R2, 2026-12-01 (R1 Opus 8.6, Sol 8.4, Neon 8.3; R2 Opus 9.1, Sol 9.6, Neon 9.4; reviews in `Theory_work/Dept/a6_snr/COUNCIL_R1/`, `COUNCIL_R2/`).**
 
 **Change history.**
 - **v1.0** = `13ff8109`. **v1.0.1** = `f47c99eb` (2026-11-28): v1.0 plus the post-lock erratum in `council/R3_TRIAGE.md`.

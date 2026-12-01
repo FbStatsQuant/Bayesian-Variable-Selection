@@ -5,7 +5,7 @@ $\operatorname{Var}(x^\top\beta^*)\le\bar\kappa\sigma_*^2$. This file assumes A7
 $b_j\le\bar b$ for every $j$, with $\bar b:=\sqrt{\bar\kappa}/\varphi$ (`Dept/a6_snr/BRIDGE.md` Lemma BS; quoted in Step 2). **In
 this file $\bar b$ denotes $\sqrt{\bar\kappa}/\varphi$**, so $M_E=2s^2\bar b^2=2s^2\bar\kappa/\varphi^2$. The edits are: this note, the
 definition of $\bar b$ under Constants, the first sentence of Step 2 (ii), the constant list after (vii), and the crosswalk
-sentence. No event, bound or step changes. Check record for these edits: council pending (`Dept/a6_snr/`).
+sentence. No event, bound or step changes. Check record for these edits: council PASS at R2, 2026-12-01 (R1 Opus 8.6, Sol 8.4, Neon 8.3; R2 Opus 9.1, Sol 9.6, Neon 9.4; reviews in `Theory_work/Dept/a6_snr/COUNCIL_R1/`, `COUNCIL_R2/`).
 
 **Status, as consumed by Thm S: PROMISING until the council N7-R2 PASS and the Manager's approval are recorded in the final status line of `Dept/wave2/S/PROOF.md` §8, DEFINITIVE thereafter.** Check record: (S-3′ Sol line check at `5da5aea7`: VERIFIED-WITH-AMENDMENTS, amendments applied. See Check record below. Text added after that check (deterministic interface, SOL-2 wording of (ii)) is checked in the OPUS-1 Sol delta check (`Dept/wave2/S/LINECHECK_SOL_DELTA.md`, head `437296c2`: VERIFIED-WITH-AMENDMENTS, 0 ERROR, amendments applied). Selection proof council R1 PASS on `b1527ade`, Manager 2026-11-28; the later changes (`b1527ade`→`6ebf8b7b`) are the scope of council N7-R2 part (B).)
 Base: LOCK v1.0.1 (`dept/theory` f47c99eb). Interface: `Theory_work/Dept/wave1_plan/MASTER_PROOF_PLAN.md` §1 row L-FLOOR

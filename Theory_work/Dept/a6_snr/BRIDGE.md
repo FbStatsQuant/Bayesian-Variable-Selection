@@ -2,7 +2,7 @@
 
 **Status: v0.2 (Lead-K, 2026-12-01).** Written forward by the lead; the HQ review's sketch
 (`A6_REVIEW_2026-12-01.md` §3, option B, marked UNVERIFIED there) was not used as a premise. Line check: Astra
-(`LINECHECK_ASTRA.md`: VERIFIED-WITH-AMENDMENT, no blocking finding; amendments F3–F5 applied in v0.2). Council review pending. Base: `dept/theory` 8639d450; LOCK v1.0.3 → v1.1.
+(`LINECHECK_ASTRA.md`: VERIFIED-WITH-AMENDMENT, no blocking finding; amendments F3–F5 applied in v0.2). Council: PASS at R2, 2026-12-01 (R1 Opus 8.6, Sol 8.4, Neon 8.3; R2 Opus 9.1, Sol 9.6, Neon 9.4). Base: `dept/theory` 8639d450; LOCK v1.0.3 → v1.1.
 Paths are relative to `Theory_work/` unless they start with `Docs/`. [LS] = `Dept/wave1_plan/LOCKED_STATEMENTS.md`;
 [DIST] = `Wave3/W3-DIST/STATEMENT.md`; `B1.md`, `B2.md` = `Wave3/W3-DIST/work/E_bridges/B1.md` (sha `9c06b7ffabb109ce`),
 `B2.md` (sha `5c1328b5bad99922`); L-DES = `Dept/wave2/shared/L-DES.md`; L-FLOOR = `Dept/wave2/shared/L-FLOOR.md`.

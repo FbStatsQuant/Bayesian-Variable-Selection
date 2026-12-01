@@ -285,4 +285,4 @@ interface errata. See `STATUS.md` for the OPUS-1 delta-check record.
 - **LOCK v1.1 edit (Lead-K, 2026-12-01; after the final status line above, which records v0.4).** New A6 (bounded signal-to-noise ratio).
   The edits are listed in the header note; they change the source of $b_j\le\bar b$ (now L-FLOOR Step 2 (ii) from the new A6 and A7′(a),
   with $\bar b:=\sqrt{\bar\kappa}/\varphi$) and the names in the dependence lists, and nothing else. Check record: council review of
-  LOCK v1.1 pending (`Dept/a6_snr/`).
+  LOCK v1.1: PASS at R2, 2026-12-01 (R1 Opus 8.6, Sol 8.4, Neon 8.3; R2 Opus 9.1, Sol 9.6, Neon 9.4; `Dept/a6_snr/COUNCIL_R1/`, `COUNCIL_R2/`).

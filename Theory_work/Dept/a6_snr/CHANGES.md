@@ -3,7 +3,7 @@
 Baseline: `dept/theory` @ `8639d450`. Branch: `dept/theory-a6snr`. Paper baseline for the fragments: `writing/main` @
 `0fd2cb7c` (never edited). Review the proofs with `git diff 8639d450 -- Theory_work/Dept/wave2 Theory_work/Dept/wave1_plan`.
 
-**Status: council R1 done (Opus 8.6, Sol 8.4, Neon 8.3; not a pass); R1 fixes applied (`COUNCIL_R1/RESPONSE_R1.md`); R2 pending.**
+**Status: council R1 done (Opus 8.6, Sol 8.4, Neon 8.3; not a pass); R1 fixes applied (`COUNCIL_R1/RESPONSE_R1.md`); council R2 PASS, 2026-12-01 (Opus 9.1, Sol 9.6, Neon 9.4; every R1 finding RESOLVED, no new issue).**
 
 ## 1. What changes, in one paragraph
 
@@ -167,4 +167,4 @@ All nine were fixed before council. Each fix was drafted by the Lead from Astra'
 | Round | Opus 5.5 high | Sol high | Neon high | Result |
 |---|---|---|---|---|
 | R1 (package `514bc08d`) | 8.6 | 8.4 | 8.3 | not a pass; 1 BLOCKING (SOL-1), 3 MAJOR, 8 MINOR; all fixed (`COUNCIL_R1/RESPONSE_R1.md`) |
-| R2 (fix-only) | pending | pending | pending | |
+| R2 (fix-only; diff `e3a3ad85`..`92890878`) | 9.1 | 9.6 | 9.4 | PASS; 12 of 12 R1 findings RESOLVED (Opus 3, Sol 5, Neon 4), no new issue (`COUNCIL_R2/`) |
