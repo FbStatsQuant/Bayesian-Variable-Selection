@@ -298,6 +298,8 @@ Checked on `origin/dept/theory-thm5` @ 5b226990 on 2026-12-01. The blob ids fix 
 | Astra OBSTRUCTIONS | `method-v3.1.1-listpip:Scripts/SMC_BVS/core/cpp/v3_engine.h` | 111–132; 145–216; 342–365 | Gibbs step (comment 111–112, function from 113); swap and independence steps, order and `one_round`, `population_round` (215–216); burn-in and measured loops, PIP = sum/(N·Hm) at 364 | not recorded |
 | Astra OBSTRUCTIONS | `method-v3.1.1-listpip:Scripts/SMC_BVS/core/cpp/v3_ledger.h` | 82–92 | HPM running best `offer_hpm` (82–88) and `offer_stores` (89–92) | not recorded |
 | Astra SHELL, OBSTRUCTIONS | `Theory_work/Dept/thm5/astra/HARD_STEPS.md` 5–20; `DERIVATION.md` 7–27 (816ecec1) | as given | H1 (5–9) and H2 (11–20); D1 (7), D2 (14), D3 (21) | — |
+| Lead STATEMENT rev 2; PROOF_PLAN §1, §6 | `Theory_work/Wave3/W3-SAMP/STATEMENT.md` | 90; 33–35; 41; 181 | Lemma PC (completed vs potential records), stated for the production core (v3) under EX-A; the two probability levels and "no claim is conditional on completion" (33–35); {completed} ⊆ calibration success (34, 41); "Not claimed" (181) | f3a2ac23 |
+| PROOF_PLAN §8.3 (903 check) | `origin/dept/theory-smcthm` @ 159dc36d: `Theory_work/Dept/smcthm/inputs/START_MASS_2026-12-01.md` | 19 | table row for 903: start mode of size 4, misses 6 truths, adds 0 nulls | — |
 
 The rows from "Astra FIXEDQ" down were checked on `origin/dept/theory-thm5` @ a4ada720 or f5d854a4 (same blobs) (and the tag `method-v3.1.1-listpip`) by reading the lines. I checked that the lines hold the content named; I did not check the mathematical use Astra makes of them.
 
