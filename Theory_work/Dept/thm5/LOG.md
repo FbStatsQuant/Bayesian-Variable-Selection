@@ -14,3 +14,6 @@ method and data; method and prior unchanged; start concentration π₀(S₀) →
 - 2026-12-01 Lead: briefs written (briefs/COMMON.md, ASTRA.md, FABLE.md). Split: Astra = mechanism, conditions,
   hard steps (routes R-T terminal repair, R-B bridge discovery+selection); Fable = engine map (both engines),
   data evidence table, citations list, later drafting.
+- 2026-12-01 Lead: spawned THM5-Astra (codex gpt-6.2-astra, high; worktree; branch dept/theory-thm5-astra) and
+  THM5-Fable (claudeAgent claude-fable-5-2, high; worktree; branch dept/theory-thm5-fable), both briefed at c4b74756.
+- 2026-12-01 Lead → Manager: ENG_REQUEST ready (commit 36324287, path Theory_work/Dept/thm5/ENG_REQUEST.md).
