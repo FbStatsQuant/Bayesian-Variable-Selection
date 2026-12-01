@@ -131,3 +131,6 @@
   PAPER_DELTA V1. No lock step false.
 - 2026-12-01 — check.sh final PASSED at 1d8b96b8. Neon v1.1 read (`plan/NEON_CP1_v1.1_READ.md`): MATCH-WITH-LISTED-
   DEVIATIONS 9.4, 0 blocking; minors M1–M4 fixed (umbrella, docstrings, dead code, (L₀) comment).
+- 2026-12-01 — HQ request: second non-vacuity instance with β* ≠ 0 (`nvTruthB`, `nonvacuous_signal`, `ThmD/NonVacuity.lean`):
+  p = 2, Pₓ = N(0, I₂), β* = (√κ̄, 0), σ* = 1, s ≥ 1; all six assumptions and 0 < Var(xᵀβ*) = κ̄σ*². New declarations
+  only; no statement, assumption or proved lemma touched.

@@ -86,7 +86,8 @@ v1.0 `DesConclusions`/`ldes_window`/`ldes_truth` (`LDes.lean`). The density rout
 
 Non-vacuity (`ThmD/NonVacuity.lean`): the witness has `β* = 0`, so `Var(xᵀβ*) = 0` and `BoundedSNR` holds for every
 `κ̄ ≥ 0` (`nv_boundedSNR`); `nonvacuous_general` now takes `κ̄ > 0`. As before, it shows the six structures are jointly
-satisfiable, not that A6 has content.
+satisfiable. A second instance (`nvTruthB`, `nonvacuous_signal`; for `s ≥ 1`) takes `β* = (√κ̄, 0)` with the same law:
+all six hold and `0 < Var(xᵀβ*) = κ̄ σ*²`, so A6 holds with content (with equality).
 
 ## 3. Deviations and PAPER_DELTA
 
