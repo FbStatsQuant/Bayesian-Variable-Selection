@@ -1075,3 +1075,8 @@ outward-facing; every decision tagged "(overnight)"; morning brief for the owner
 - Judged: the Theorem 4 statement; how defensible Theorem 5's extra assumption is (pi_0(S_0) -> 1, chosen by the owner), measured by its role in the proof; the Theorem 5 statement; plus the makers' main proof idea for each.
 - Owner rule: nitpicking is forbidden; only relevant issues are addressed. Every cited source is read in full by an independent Sonnet. Done when a round produces no relevant issue.
 - Deliverable: a brief description of the theorems, the new assumptions and their justification, and the proof ideas. No lock change and no full proofs until the owner approves.
+
+## 2026-12-01: LOCK v1.1 locked (A6 = bounded SNR; Gaussian wording)
+- Theory: dept/theory 5fdaaad4; council R2 9.1/9.6/9.4 PASS; selection proofs verbatim except constants; Theorem 1 gets bridge Lemma BR (new event E_0, rate unchanged); Corollary 2's A6 now inherited from the full model.
+- HQ approved the Section 3 lock edits on the owner's prior orders (A6 option B; Gaussian wording). Writing: apply the package to the paper, write the G-b prose, brief v13. Lean: GO on Theorem 1 under v1.1 (Opus lead), then statement sign-off, council, freeze.
+- Heteroskedastic counterexample verified TRUE; stays on the Maybe list.
