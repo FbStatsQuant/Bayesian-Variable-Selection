@@ -81,3 +81,4 @@ method and data; method and prior unchanged; start concentration π₀(S₀) →
   in citecheck/RESULTS.md: Hoeffding CONFIRMED (Thm 2 = (2.6), p. 16; Astra's (2.10) wrong); BLM Thm 5.6
   CONFIRMED-WITH-CORRECTION (unofficial 2012 draft only; printed edition paywalled → owner); Griffin et al. CONFIRMED;
   HTT CONFIRMED (grid not factorial); YWJ pending.
+- 2026-12-01 Lead: YWJ check in: CONFIRMED with corrections (D(s₀) lower bound; A.2 exponential only for α ≥ 3/2; journal blocked).
