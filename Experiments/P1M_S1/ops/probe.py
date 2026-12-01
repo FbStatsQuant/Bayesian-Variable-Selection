@@ -65,6 +65,22 @@ def container_sections(path):
         return None
 
 
+def f64_section(path, name):
+    """one f64 section by seek (no hash check): used for st_ess of a finished island (34 doubles)."""
+    try:
+        with open(path, "rb") as fh:
+            h = fh.read(128)
+            ns = struct.unpack_from("<I", h, 20)[0]; tbl = fh.read(128 * ns)
+            for i in range(ns):
+                o = 128 * i
+                if tbl[o:o + 48].split(b"\0")[0].decode() == name:
+                    d0, d1, off, ln = struct.unpack_from("<4Q", tbl, o + 56)
+                    fh.seek(off); return list(struct.unpack("<%dd" % (ln // 8), fh.read(ln)))
+    except Exception:
+        return None
+    return None
+
+
 subs = jl(os.path.join(RUNS, "submissions.jsonl"))
 fits = {}
 for r in subs:
@@ -117,12 +133,16 @@ for rid, rows in fits.items():
         if j is None:
             continue
         s = j.get("seconds")
-        isl[str(k)] = {"status": j.get("status"), "seconds_total": s.get("total") if isinstance(s, dict) else s, "T": j.get("T")}
+        e = f64_section(os.path.join(d, "island_%d.bin" % k), "st_ess")
+        isl[str(k)] = {"status": j.get("status"), "seconds_total": s.get("total") if isinstance(s, dict) else s, "T": j.get("T"), "logZ": j.get("logZ"),
+                       "min_ess_over_N": (min(e) / float(j.get("N") or 2500)) if e else None, "min_ess_stage": (1 + e.index(min(e))) if e else None}
     files["islands"] = isl
     card = J(os.path.join(d, "card.json")) or {}
     files["card_pass"] = card.get("pass")
     ev = J(os.path.join(d, "eval.bin.json")) or {}
     files["eval_S0_dropped"] = (ev.get("selection") or {}).get("S0_dropped_columns")
+    fl = ((ev.get("fit") or {}).get("meta") or {}).get("flags") or {}
+    files["eval_flags"] = {k: fl.get(k) for k in ("E1", "E2", "E3", "low_empirical_ESS", "checks_passed_final", "E_any", "local_limit", "final_local_limit")} if fl else None
     files["exits"] = [x for x in jl(os.path.join(RUNS, "exits.jsonl")) if x.get("run_id") == rid][-12:]
     files["peaks"] = jl(os.path.join(d, "log", "datagen_peaks.jsonl"))[-6:]
     try:

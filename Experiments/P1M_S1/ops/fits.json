@@ -283,6 +283,51 @@
    "permute": 20261130,
    "keep_flat": false,
    "label": "1M SNR 3 column-permuted (HQ addition; only if R1c differs from R1b)"
+  },
+  {
+   "run_id": "L_p1e6_c902_snr2_perm_r01",
+   "group": "L",
+   "profile": "p1e6",
+   "n": 500,
+   "p": 1000000,
+   "snr": 2,
+   "cell": 902,
+   "rep": 1,
+   "suite": 1,
+   "from_settings": null,
+   "permute": 20261130,
+   "keep_flat": false,
+   "label": "1M SHUFFLED SNR 2 (cell 902) (column-permuted, seed 20261130; Phase 4 ladder)"
+  },
+  {
+   "run_id": "L_p1e6_c903_snr1p5_perm_r01",
+   "group": "L",
+   "profile": "p1e6",
+   "n": 500,
+   "p": 1000000,
+   "snr": 1.5,
+   "cell": 903,
+   "rep": 1,
+   "suite": 1,
+   "from_settings": null,
+   "permute": 20261130,
+   "keep_flat": false,
+   "label": "1M SHUFFLED SNR 1.5 (cell 903) (column-permuted, seed 20261130; Phase 4 ladder)"
+  },
+  {
+   "run_id": "L_p1e6_c904_snr1_perm_r01",
+   "group": "L",
+   "profile": "p1e6",
+   "n": 500,
+   "p": 1000000,
+   "snr": 1,
+   "cell": 904,
+   "rep": 1,
+   "suite": 1,
+   "from_settings": null,
+   "permute": 20261130,
+   "keep_flat": false,
+   "label": "1M SHUFFLED SNR 1 (cell 904) (column-permuted, seed 20261130; Phase 4 ladder)"
   }
  ]
 }

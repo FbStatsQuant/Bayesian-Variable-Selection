@@ -139,6 +139,36 @@ T["islands"] = {"array_submitted_utc": iso(isub), "released_utc": iso(rel), "hel
                 "per_island": [{"job": r["job"], "partition": r["partition"], "node": r["node"], "start": iso(r["start"]), "end": iso(r["end"]), "elapsed_s": r["elapsed_s"], "cpus": r["cpus"]} for r in sorted(isl, key=lambda r: r["job"])]}
 json.dump(T, open(RUN + "/collect/timing.json", "w"), indent=1, sort_keys=True)
 print("timing: " + json.dumps({k: T.get(k) for k in ("first_job_submitted_utc", "eval_json_mtime_utc", "a_literal_end_to_end_s", "b_stated_length_s", "c_running_time_union_s", "waiting_s_b_minus_c")}) + " islands: " + json.dumps({k: T["islands"][k] for k in ("held_interval_s", "peak_concurrent_islands", "peak_partitions")}))
+
+# ---- island logZ for every island; for a low_empirical_ESS fit the FULL st_ess / st_phi / grid (verify=True) of every island whose min ESS/N < 0.5 and of the min-ESS island (the lead's explanation file needs them)
+isl_files = sorted(glob.glob(RUN + "/island_*.bin"), key=lambda p_: int(re.findall(r"island_(\d+)", p_)[0]))
+logz = {}; mins = {}
+for f_ in isl_files:
+    k_ = int(re.findall(r"island_(\d+)", f_)[0]); sj_ = J(f_ + ".json"); logz[k_] = sj_.get("logZ")
+    try:
+        ss_ = R.read_sections(f_, ["st_ess"], verify=True); N_ = sj_.get("N") or 2500; e_ = [float(x) for x in ss_["st_ess"]]; mins[k_] = (min(e_) / N_, 1 + e_.index(min(e_)))
+    except Exception as ex_:
+        mins[k_] = (None, str(ex_))
+json.dump({"logZ_by_island": logz, "min_ess_over_N_by_island": {k_: {"min_ess_over_N": v_[0], "stage": v_[1]} for k_, v_ in mins.items()}}, open(RUN + "/collect/island_logZ.json", "w"), indent=1, sort_keys=True)
+try:
+    fl_ = ((J(RUN + "/eval.bin.json").get("fit") or {}).get("meta") or {}).get("flags") or {}
+except Exception:
+    fl_ = {}
+good16 = {k_: v_ for k_, v_ in mins.items() if v_[0] is not None}
+if good16:
+    k16 = min(good16, key=lambda k_: good16[k_][0]); tw = (k16 == 16)
+    print("TRIPWIRE_ISLAND16: %s (lowest min-ESS island %s, ESS/N %.4f stage %s)" % ("YES: HOLD the next rung" if tw else "no", k16, good16[k16][0], good16[k16][1]))
+    if 16 in good16:
+        s16 = R.read_sections("%s/island_16.bin" % RUN, ["st_ess", "st_phi", "grid"], verify=True); sj16 = J("%s/island_16.bin.json" % RUN)
+        json.dump({"island": 16, "N": sj16.get("N"), "T": sj16.get("T"), "logZ": sj16.get("logZ"), "lowest_ess_island": k16, "tripwire": tw, "st_ess": [float(x) for x in s16["st_ess"]], "st_phi": [float(x) for x in s16["st_phi"]], "grid": [float(x) for x in s16["grid"]]}, open(RUN + "/collect/island16.json", "w"), indent=1, sort_keys=True)
+if fl_.get("low_empirical_ESS") or not fl_.get("checks_passed_final", True):
+    good = {k_: v_ for k_, v_ in mins.items() if v_[0] is not None}; kmin = min(good, key=lambda k_: good[k_][0]) if good else None
+    flagged = sorted({k_ for k_, v_ in good.items() if v_[0] < 0.5} | ({kmin} if kmin else set())); out_ = {"flags": fl_, "global_min": {"island": kmin, "min_ess_over_N": good[kmin][0], "stage": good[kmin][1]} if kmin else None, "islands": {}}
+    for k_ in flagged:
+        ss_ = R.read_sections("%s/island_%d.bin" % (RUN, k_), ["st_ess", "st_phi", "grid"], verify=True); sj_ = J("%s/island_%d.bin.json" % (RUN, k_))
+        out_["islands"][str(k_)] = {"N": sj_.get("N"), "T": sj_.get("T"), "logZ": sj_.get("logZ"), "st_ess": [float(x) for x in ss_["st_ess"]], "st_phi": [float(x) for x in ss_["st_phi"]], "grid": [float(x) for x in ss_["grid"]]}
+    json.dump(out_, open(RUN + "/collect/ess_flagged.json", "w"), indent=1, sort_keys=True)
+    print("ess_flagged.json: islands %s (global min island %s ess/N %.4f stage %s); flags %s" % (flagged, kmin, good[kmin][0] if kmin else -1, good[kmin][1] if kmin else None, {k_: v_ for k_, v_ in fl_.items() if v_ and k_ in ("E1", "E2", "E3", "low_empirical_ESS")}))
 print("cost: billed %.2f core-h; stages %s" % (cost["billed_core_h"], {k: (v["tasks"], v["attempts"], round(v["billed_core_h"], 2), v["partitions"]) for k, v in cost["stages"].items()}))
 print("blocks:", {k: blocks.get(k) for k in ("S0_blocks", "S0_in_one_block", "S0_block_sizes", "n_blocks", "max_block_size", "setup_sidecar_B", "error")})
 sel = (J(RUN + "/eval.bin.json").get("selection") or {}) if os.path.exists(RUN + "/eval.bin.json") else {}

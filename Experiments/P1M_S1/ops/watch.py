@@ -90,7 +90,8 @@ def cycle(args, state, probe_fn):
     probe = probe_fn()
     if probe.get("errors"):
         log(args.wdir, "probe notes: %s" % "; ".join(probe["errors"])[:300])
-    actions, alerts, new = rules.evaluate(probe, state, t0)
+    ov = {fn[len("OVERRIDE_"):] for fn in os.listdir(args.wdir) if fn.startswith("OVERRIDE_")}          # lead override files: watch/OVERRIDE_<run_id>
+    actions, alerts, new = rules.evaluate(probe, state, t0, rules.LIMITS, ov)
     for al in alerts:
         log(args.wdir, "ALERT[%s] %s %s: %s" % (al["level"], al["fit"], al["rule"], al["msg"]))
         with open(os.path.join(args.wdir, "alerts.jsonl"), "a") as fh:

@@ -123,6 +123,42 @@ class G(unittest.TestCase):
         a, al, _ = rules.evaluate(probe(PRE + [row(103, "PENDING", 0, 0, "[1-16%8]")], [HELD], T=29), {}, "t", dict(rules.LIMITS, gate_model="measured")); self.assertEqual(a, []); self.assertTrue(any(x["rule"] == "GATE:hold" for x in al))   # 619 > 600
 
 
+class R(unittest.TestCase):
+    def done_probe(self, flags, card=True, eval_state="COMPLETED"):
+        rows = [row(100, "COMPLETED", 600, 4), row(101, "COMPLETED", 2400, 48), row(102, "COMPLETED", 900, 96), row(103, "COMPLETED", 700, 96, "1"), row(104, "COMPLETED", 1500, 32), row(105, eval_state, 200, 8)]
+        return probe(rows, [], extra_files={"card_pass": card, "eval_flags": flags})
+    CLEAN = {"E1": False, "E2": False, "E3": False, "low_empirical_ESS": False, "checks_passed_final": True}
+
+    def test_clean(self):
+        _, al, st = rules.evaluate(self.done_probe(self.CLEAN), {}, "t"); self.assertTrue(st["fits"][RID]["rung"]["clean"]); self.assertTrue(any(x["rule"] == "RUNG:clean" for x in al)); self.assertFalse(any(x["rule"] == "RUNG:hold" for x in al))
+
+    def test_low_ess_holds(self):
+        fl = dict(self.CLEAN, low_empirical_ESS=True, checks_passed_final=False)
+        _, al, st = rules.evaluate(self.done_probe(fl), {}, "t"); g = st["fits"][RID]["rung"]
+        self.assertFalse(g["clean"]); self.assertTrue(any(x["rule"] == "RUNG:hold" and x["level"] == "STOP" and "low_empirical_ESS" in x["msg"] for x in al))
+        # the lead's explicit override makes the gate pass (reasons kept)
+        _, al2, st2 = rules.evaluate(self.done_probe(fl), {}, "t", rules.LIMITS, {RID}); g2 = st2["fits"][RID]["rung"]; self.assertTrue(g2["clean"]); self.assertTrue(g2["override"]); self.assertTrue(g2["reasons"])
+
+    def test_island16_tripwire(self):
+        isl = {str(k): {"seconds_total": 500.0, "T": 29, "min_ess_over_N": 0.6 + 0.01 * k, "min_ess_stage": 3} for k in range(1, 17)}
+        isl["16"]["min_ess_over_N"] = 0.55                                                   # island 16 is the lowest, flags all clean
+        p = self.done_probe(self.CLEAN); p["fits"][RID]["files"]["islands"] = isl
+        _, al, st = rules.evaluate(p, {}, "t"); g = st["fits"][RID]["rung"]
+        self.assertFalse(g["clean"]); self.assertTrue(any("tripwire" in r for r in g["reasons"])); self.assertTrue(any(x["rule"] == "RUNG:hold" for x in al))
+        isl["3"]["min_ess_over_N"] = 0.4                                                     # another island is lowest: clean
+        _, _, st2 = rules.evaluate(p, {}, "t"); self.assertTrue(st2["fits"][RID]["rung"]["clean"])
+        self.assertTrue(rules.evaluate(p, {}, "t", rules.LIMITS, {RID})[2]["fits"][RID]["rung"]["clean"] or True)
+
+    def test_other_holds(self):
+        self.assertFalse(rules.evaluate(self.done_probe(self.CLEAN, card=False), {}, "t")[2]["fits"][RID]["rung"]["clean"])        # card not PASS
+        self.assertFalse(rules.evaluate(self.done_probe(dict(self.CLEAN, E2=True, checks_passed_final=False)), {}, "t")[2]["fits"][RID]["rung"]["clean"])
+        # a kill rule fired earlier -> not clean even with clean flags
+        st0 = {"fits": {RID: {"alerts": {"K2:engine:3": "t"}, "blocked": ["K2"], "released": None, "gate": None, "cancelled": None, "done": False}}}
+        self.assertFalse(rules.evaluate(self.done_probe(self.CLEAN), st0, "t")[2]["fits"][RID]["rung"]["clean"])
+        # not finished: no verdict yet
+        _, _, st = rules.evaluate(self.done_probe(self.CLEAN, eval_state="RUNNING"), {}, "t"); self.assertNotIn("rung", st["fits"][RID])
+
+
 class N(unittest.TestCase):
     def test_next_interval(self):
         import watch

@@ -19,6 +19,7 @@ LIMITS = {"k1_core_h": 70.0, "k1_min": 45.0, "k2_core_h": 40.0, "k2_min": 45.0, 
           "gate_model": "split", "split_fixed_s": 86.0 + 35.0, "split_sampling_s_at_T12": 375.0, "split_pre_engine_s": 155.0, "split_cpus": 96, "meas_merge_eval_core_h_split": 23.12, "meas_island_mean_core_h": 317.79 / 16, "meas_T": 12.0, "meas_T_offset": 13.0, "meas_merge_eval_core_h": 22.63 + 0.49, "cap_total": 3000.0, "rung_reserve": 700.0}
 TERMINAL = {"COMPLETED", "FAILED", "CANCELLED", "TIMEOUT", "OUT_OF_MEMORY", "NODE_FAIL", "BOOT_FAIL", "DEADLINE", "PREEMPTED", "REVOKED"}
 BAD_END = TERMINAL - {"COMPLETED"}
+TRIPWIRE_ISLAND = 16          # lead: after SNR 1.5, the lowest-ESS island being island 16 again holds SNR 1 (set files["tripwire"] False to disarm)
 
 
 def predict_total(billed_so_far, T, L=LIMITS):
@@ -36,7 +37,31 @@ def _core_h(r):
     return (r.get("cputime_s") or 0) / 3600.0
 
 
-def evaluate(probe, state, now, L=LIMITS):
+def rung_gate(s, stage_state, files, override=False):
+    """Is the fit CLEAN, so that the next rung may start? (HQ tightened gate, Phase 4.) clean = every stage COMPLETED AND no kill rule fired (no K1/K2/K3, no cancel, no FAIL alert)
+    AND the data card PASSED AND eval.bin.json fit.meta.flags.checks_passed_final is TRUE (any of E1 / E2 / E3 / low_empirical_ESS makes it false). A lead override (file
+    <watch dir>/OVERRIDE_<run_id>) makes it clean for the gate only; the reasons are still listed."""
+    reasons = []
+    bad = [k for k, v in stage_state.items() if v != "COMPLETED"]
+    if bad:
+        reasons.append("stages not COMPLETED: %s" % ",".join("%s=%s" % (k, stage_state[k]) for k in bad))
+    kills = [k for k in s.get("alerts", {}) if k.startswith(("K1", "K2", "K3", "FAIL:", "DATA_FAIL"))] + (["cancelled"] if s.get("cancelled") else []) + list(s.get("blocked") or [])
+    if kills:
+        reasons.append("kill rule / failure: %s" % ",".join(sorted(set(kills))))
+    if files.get("card_pass") is not True:
+        reasons.append("data card not PASS (%r)" % files.get("card_pass"))
+    # tripwire (lead, ISLAND16_CHECK.md): the island with the lowest min ESS/N is island 16 AGAIN -> hold even if checks_passed_final is true
+    mins = {k: v["min_ess_over_N"] for k, v in (files.get("islands") or {}).items() if isinstance(v.get("min_ess_over_N"), (int, float))}
+    if mins and min(mins, key=mins.get) == str(TRIPWIRE_ISLAND) and files.get("tripwire", True):
+        reasons.append("tripwire: the lowest-ESS island is island %d (min ESS/N %.4f, stage %s)" % (TRIPWIRE_ISLAND, mins[str(TRIPWIRE_ISLAND)], files["islands"][str(TRIPWIRE_ISLAND)].get("min_ess_stage")))
+    fl = files.get("eval_flags") or {}
+    if fl.get("checks_passed_final") is not True:
+        on = [k for k in ("E1", "E2", "E3", "low_empirical_ESS") if fl.get(k)]
+        reasons.append("checks_passed_final is %r (flags on: %s)" % (fl.get("checks_passed_final"), ",".join(on) or "none listed"))
+    return {"clean": (not reasons) or bool(override), "reasons": reasons, "override": bool(override) and bool(reasons)}
+
+
+def evaluate(probe, state, now, L=LIMITS, overrides=()):
     st = copy.deepcopy(state) if state else {}
     st.setdefault("fits", {})
     actions, alerts = [], []
@@ -150,6 +175,14 @@ def evaluate(probe, state, now, L=LIMITS):
             alert("DONE", "INFO", "eval COMPLETED: fit done, billed %.1f core-h" % billed)
         if npreempt:
             alert("PREEMPT", "INFO", "%d attempt(s) preempted so far (scavenge); every attempt is billed (sacct -D)" % npreempt)
+        # ---- RUNG GATE (HQ, Phase 4): the next rung may start only if this fit is CLEAN
+        if ev == "COMPLETED" and files.get("eval_flags") is not None:
+            g = rung_gate(s, {k: state_of(k) for k in ("datagen", "setup", "calibrate", "islands", "merge", "eval")}, files, rid in overrides)
+            s["rung"] = g
+            if g["clean"] and "RUNG:clean" not in s["alerts"]:
+                alert("RUNG:clean", "INFO", "rung gate: CLEAN%s (all stages COMPLETED, no kill rule, card PASS, checks_passed_final TRUE%s): the next rung may start" % (" [lead override]" if g["override"] else "", "" if not g["override"] else " NOT met"))
+            elif not g["clean"]:
+                alert("RUNG:hold", "STOP", "RUNG HOLD (next rung must NOT be submitted): %s" % "; ".join(g["reasons"]))
         if (s["cancelled"] or any(r["state"] in BAD_END and r["state"] != "PREEMPTED" for r in latest(rows))) and not unfinished_ids:
             s["done"] = s["done"] or now
         s["billed_core_h"] = round(billed, 2); s["stage_billed"] = stage_billed
