@@ -1080,3 +1080,8 @@ outward-facing; every decision tagged "(overnight)"; morning brief for the owner
 - Theory: dept/theory 5fdaaad4; council R2 9.1/9.6/9.4 PASS; selection proofs verbatim except constants; Theorem 1 gets bridge Lemma BR (new event E_0, rate unchanged); Corollary 2's A6 now inherited from the full model.
 - HQ approved the Section 3 lock edits on the owner's prior orders (A6 option B; Gaussian wording). Writing: apply the package to the paper, write the G-b prose, brief v13. Lean: GO on Theorem 1 under v1.1 (Opus lead), then statement sign-off, council, freeze.
 - Heteroskedastic counterexample verified TRUE; stays on the Maybe list.
+
+## 2026-12-01: OWNER - SMC-THM split; Theorem 5 must be understood
+- START-MASS (Engineering): log pi_0(S_0) is negligible on almost all 25 datasets (1M shuffled -23..-76; S1 to -44; S2 -18..-42), yet S_0 is recovered wherever the data support it; pi_0 depends on column order, the posterior does not.
+- Theorem 4 is delivered separately for the owner's greenlight once a council round finds no relevant issue (its new bounds passed the API line check).
+- Theorem 5: the owner rejects "keep it with a remark". The makers must find the mechanism (path, later-temperature moves, resampling, islands), and the condition that makes it provable and holds in S1/S2/1M. They may request read-only Engineering diagnostics through HQ.
