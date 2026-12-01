@@ -29,3 +29,10 @@ method and data; method and prior unchanged; start concentration π₀(S₀) →
   from design conditions at the method's L; 903 explained via the measured bridge-end occupancy b (proposition with an
   algorithmic hypothesis, π₀-dependent scope). Astra resumed for DERIVATION.md and HARD_STEPS.md.
 - 2026-12-01 Lead → Manager: candidate mechanism/assumption line sent.
+- 2026-12-01 Astra → Lead: astra/DERIVATION.md + HARD_STEPS.md at 40aadd47. Finite-sample inheritance (D1–D3; sup bound
+  d + (1−d)min(1,(B+5)ρ), p-free); posterior-only hitting recursion q_a with reversible-row relaxation (H4); fixed-L
+  obstruction via swaps (D6; shipped L = max(4,⌈log₂(n+1)⌉) grows, so not fatal); R-mark + LS0 alternative (D8, H5–H7)
+  with a low-dimensional design regime (D9); E1 certificate (D10); occupancy/amplification proposition (D11, H8).
+- 2026-12-01 Lead: re-derived D2/D3 and agrees. Main line fixed: H1–H4 + H9(i); alternative R-mark + LS0; H8/D11 for 903.
+  Open and decisive: non-vacuity of (R)/R-mark at p = n^A with K = ⌊n/2⌋. Astra resumed for astra/HIGHDIM.md
+  (non-vacuity in high dimension; precise 903 trap scope remark).
