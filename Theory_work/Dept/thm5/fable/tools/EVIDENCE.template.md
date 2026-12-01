@@ -199,9 +199,9 @@ Each item is CHECKED-ON-DATA on these 28 data sets only. None is a general claim
     minimum over all such windows is smaller still.
     CONJECTURE: for p ≥ n that minimum is not bounded away from zero at the rate a proof would need. Not checked.
 
-### 8.3 How the data relate to the statement of Theorem 5 (STATEMENT.tex, 2026-12-01)
+### 8.3 How the data relate to the statement of Theorem 5 (STATEMENT.tex rev 2, 2026-12-01)
 
-The statement has three parts (PROOF_PLAN.md §4–§6): (a) a deterministic shell certificate, (b) a bound from the
+The statement has three parts (`../PROOF_PLAN.md` §4–§6): (a) a deterministic band certificate, (b) a bound from the
 occupancy at one time, (c) the asymptotic statement under Thm 2(b) and (H-visit).
 "S₀ is the posterior mode with a margin" is **not** an assumption of the theorem: it is what Thm 2(b) concludes.
 
@@ -225,6 +225,10 @@ occupancy at one time, (c) the asymptotic statement under Thm 2(b) and (H-visit)
   from the start mode stops at a certified local maximum 15.17 below F(S₀) (item 7). So a condition that asks the
   terminal rounds to repair every capped state fails on this data set while the run succeeds. Parts (a) and (b)
   attribute the success to where the particles were when the marks were read. That is not stored.
+  The same local maximum rules out one way of using part (a) on this data set: the set "any subset of the truth plus
+  at most R extra predictors" with R ≥ 2 contains that model (it has at most 6 columns; at most 2 are nulls, by the
+  start mode's content in START_MASS), and there the conditional inclusion probability of a missing truth is at most
+  1/2. Details and qualifications: `../PROOF_PLAN.md` §8.3.
 - **Design floors** (items 8 and 10) are not in the statement. They are kept as a record of why a floor up to the
   cap size was not chosen.
 - **(H-visit) is not checked on any stored data set.** Whether a particle was at S₀ at some time before the measured
