@@ -944,3 +944,9 @@
   - (3) The design-label fix is with Engineering.
   - (4) The sources are with the owner.
   - Phase 2 waits for owner approval of the two decisions. HOLD.
+- THM5 API check back (msgbatch_019v7zoGTMwdpQQ7myHUYTWq; _local/hq/thm5_api1/):
+  - (a)/(b) correct, MINORs only (b needs the joint product law in the implementation clause).
+  - (c) has 2 GAPs: the quantifier scope of the settings vs b_n; b_n/outputs undefined off completed runs and on the exact branch.
+  - O1–O3 OK.
+  - ERROR in the meta-claim: O1–O3 show non-implication from A1–A7′, not that no posterior/design condition can replace discovery. (a) with W=Ω is itself posterior-only sufficient. F2: (H-visit) not shown to be a genuine restriction for the shipped start law.
+  - HQ ACTION before the owner decides: revise the package; answer whether a checkable posterior-only condition (e.g. (a) with large W) plausibly holds in S1/S2/1M, informed by E1. Forwarded to the THM5 lead.
