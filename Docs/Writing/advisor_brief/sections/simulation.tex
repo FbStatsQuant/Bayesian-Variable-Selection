@@ -40,6 +40,15 @@ BAS is the standard model-space package, and its MC3 sampler targets the same ki
 % Docs/Literature/BENCHMARK_RECOMMENDATION_20261003.md:145 ("The fastest-rising Bayesian comparator", "built
 % specifically for correlated predictors", "It yields PIPs and credible sets, so it maps directly onto the SMC outputs").
 SuSiE is the fastest-rising Bayesian comparator, built for correlated predictors, and it gives PIPs, as SMC-BVS does.
+% v11 (owner order via HQ).  Design: "The design follows" Griffin et al. Sec. 4.1 and Table 1 (Design paragraph above;
+% cite audit C01, C05), so "follows", not "comes from".  Posterior: Griffin et al., Biometrika advance-access copy,
+% Sec. 2.1, printed p. 3: "gamma in {0,1}^p ... indicator variables", "y = alpha 1_n + X_gamma beta_gamma + e", and
+% "the target distribution pi_p(gamma) = p(gamma | y)"; ASI's prior (Sec. 4.1, p. 11): "V_gamma = 9I and h = 10/p".
+% SMC-BVS: exact posterior over models S with the other coefficients zero (intro; notation table of the theory setting).
+% Differences, not printed: ASI uses N(0, 9 sigma^2 I) on the active coefficients and a Bernoulli(10/p) model prior
+% on all 2^p models; SMC-BVS uses the g-prior with g = n and a unit ridge, BB(1, p), and models of size at most K.
+ASI is the adaptive MCMC sampler of \citet{GriffinLatuszynskiSteel2021}, the paper the design of our data simulation
+follows, and it samples the same kind of posterior over models as SMC-BVS.
 
 \subsection{Results}\label{sec:sim-results}
 
