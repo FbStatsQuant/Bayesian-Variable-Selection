@@ -908,3 +908,13 @@
     R2 is a fix-only check of THM4.md by the three seats, then THM4 goes to HQ.
   - Thm 5: all R1 rows filed as maker input. Key point CF-1: in successful runs Π̂(S₀|D) is only 0.06–0.60.
   - Maker-Astra: the stored provenance shows S₀ first scored by Gibbs flips mid-path (ξ = .11, .24, .82) on the three successful shuffled 1M fits; route: MPM/PIP-margin plus a posterior-only terminal-repair certificate.
+
+## 2026-12-01 — NEW TASK: THM5 (owner order via HQ)
+- Theorem 5 leaves SMC-THM and becomes task THM5. **PRIORITY CHANGE (owner):** THM5 phases 1–2 come first. SMC-THM (Thm 4) is PAUSED: agents finish their current step, commit, and go idle; the threads are kept, not respawned. It resumes only after THM5 phase 2 is locked, on HQ's word. Its Thm 4 material (THM4.md, A2_DERIVATION, the API check, RULINGS R1) stays as input. All Theory capacity goes to THM5.
+- Goal (owner): Thm 5 = the output inherits Theorem 2(b). It must be defensible and aligned with our method and our data, from the assumption through the paper to Lean. (SC) is out unless something new rescues it. The proof must be flawless. Method and prior unchanged.
+- Phases:
+  - Phase 1 (lead with Fable 5.2 on Claude Work and Astra 6.2 on codex): mechanism; assumptions on the design/posterior, checked on S1/S2/1M; exact statement and a Lean-aware proof plan; Sonnet full-paper citation checks; the math check through the HQ API; PHASE1.md to HQ for the owner's approval.
+  - Phase 2: provers (Fable on Claude Third and an Astra) and a council (Astra, Fable, Neon); I judge, with no nitpicks; then the lock and owner sign-off.
+  - Phase 3: Lean Dept.
+- Launched **THM5 Lead** (Opus 5.5 high on claudeAgent_claude_third, worktree, branch dept/theory-thm5, dir Theory_work/Dept/thm5/). The lead spawns THM5-Fable and THM5-Astra. ENG_REQUEST goes through me to HQ early.
+- SMC-THM makers stopped and handed over. Maker-Astra's handoff is at dept/theory-smcthm-astra 3b8138cf (astra/MECHANISM.md, unreviewed), forwarded to the lead. Maker-Fable is finishing its current step (THM4.md state + T5_HANDOFF/) and will then go idle. The council seats are idle.
