@@ -36,3 +36,10 @@ method and data; method and prior unchanged; start concentration π₀(S₀) →
 - 2026-12-01 Lead: re-derived D2/D3 and agrees. Main line fixed: H1–H4 + H9(i); alternative R-mark + LS0; H8/D11 for 903.
   Open and decisive: non-vacuity of (R)/R-mark at p = n^A with K = ⌊n/2⌋. Astra resumed for astra/HIGHDIM.md
   (non-vacuity in high dimension; precise 903 trap scope remark).
+- 2026-12-01 Astra → Lead: astra/HIGHDIM.md at 719f5150. At p = n^α, α > 1, K = ⌊n/2⌋, iid Gaussian: R-mark fails (a
+  superset of size n^{2/3} has a null with inclusion odds ≥ n^{1/6}); H4's history-adaptive row relaxation gives
+  q_L → 0 for every locked design with α > e/2 (adversarial re-insertion of spent nulls). Exact escape formula from T*.
+- 2026-12-01 Lead: both global conditions are out as the main assumption. New candidate (R*): worst case over FIXED
+  proposal laws q (order- and state-independent) of the burn-in miss probability → 0; posterior-only, relabelling
+  invariant (covers π₀ under every column order). Astra resumed for astra/FIXEDQ.md: formalize (R*), test non-vacuity
+  for iid Gaussian p = n^α, and whether it extends to the locked design class.
