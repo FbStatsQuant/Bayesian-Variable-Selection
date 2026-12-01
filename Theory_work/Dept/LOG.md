@@ -923,3 +923,18 @@
   - T5_HANDOFF/ (ENGINE_NOTES, ENG_REQUEST_draft, both unsent) forwarded to the THM5 lead. Key finding: on shuffled 1M SNR 1.5, steepest ascent from the start mode stops at a local maximum 15 log units below S₀, yet the sampler finds S₀, so "increasing path" alone does not cover it.
   - Maker-Astra idle (3b8138cf). Council seats idle.
 - Writing FYI (at HQ's request): paper Sec 3 (writing/main c7e8b8ea, 03_theory.tex l.497) now says "misspecified noise" in the Grünwald–van Ommen sentence, instead of "misspecification of the error law", to match cite-audit C36. **Pending for the next lock revision** (likely the THM5 lock): carry the same wording into the lock v1.1 prose, LOCKED_STATEMENTS.md around l.29 and l.396. The exact old phrase does not occur in the lock, so align whatever G–vO wording is used there. No action now.
+- **THM5 PHASE 1 COMPLETE** (lead, dept/theory-thm5 b16f41ad, Theory_work/Dept/thm5/). Reported to HQ for owner approval.
+  - Theorem 5:
+    - (a) deterministic shell certificate: band ω_j of conditional inclusion probabilities on W, τ = π(Ω∖W), β_j = share of recorded states outside W, giving |PIP-hat − PIP| ≤ ω+(1−ω)max(β,τ); margin-free form;
+    - (b) occupancy at the bridge end + Hoeffding (2.6);
+    - (c) Thm 2(b) + (H-visit: share never visiting S₀ during burn-in → 0) gives consistency for every start law, order, grid, N, R, L.
+  - Three counterexamples inside Thm 2's class (iid Gaussian basin p=n^α; two-null trap; mark-direction failure): no design/posterior condition can replace (H-visit).
+  - Evidence: compatible in 16/17 successes; S2_070 rep 1 (margin 0.064) is likely not certifiable; all 11 failures are posterior failures. Neither hypothesis is verified on stored runs yet.
+  - Owner decisions: (1) the form; (2) (H-visit) as a measured run hypothesis.
+  - Sent to HQ in one message:
+    - the API check paths (STATEMENT, PROOF_PLAN, astra/DERIVATION, HARD_STEPS, SHELL, OBSTRUCTIONS + FIXEDQ/LOCAL/HIGHDIM);
+    - ENG_REQUEST (§2 E1–E4, §5 Addendum A, §6 Addendum B);
+    - the 1M truth.json design-label error (says IND/rho 0; generator AR(1) rho 0.6);
+    - the owner-fetch list (Hoeffding JASA 1963, load-bearing; BLM 2013; YWJ 2016; Griffin 2021 and HTT 2020 page numbers only).
+  - Manager note to the owner: (H-visit) reads close to the conclusion; its value is that it separates a measured run property from a checkable posterior condition.
+  - Process: the lead's interim lines stayed in its own thread. Fixed: the lead now uses t3_thread_send to the parent. The lead and makers are idle until the owner approves.
