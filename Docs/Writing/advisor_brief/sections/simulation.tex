@@ -16,14 +16,14 @@ SNR multiplies the ten nonzero coefficients; the noise variance is fixed. The gr
 and $(n,p)\in\{(500,500),(500,5000),(1000,500),(1000,5000)\}$, 16 settings, with $100$ data sets each, the same for
 every method. A fit \emph{succeeds} when the selected model $\Shat$ is the true model $\Sz$.
 
-\paragraph{Methods.} SMC-BVS (version 3.1.1) ran with its defaults, the other methods with package defaults
+\paragraph{Methods.} SMC-BVS (version 3.1.1) ran with its defaults, the others with package defaults
 except where stated: the \emph{lasso} \citep{Tibshirani1996} with glmnet \citep{FriedmanHastieTibshirani2010},
 penalty by tenfold cross-validation with the one-standard-error rule; \emph{SCAD} \citep{FanLi2001} with ncvreg
 \citep{BrehenyHuang2011}, $a=3.7$, penalty minimising the tenfold cross-validation error; \emph{BAS}
 \citep{ClydeGhoshLittman2011}, the MC3 sampler \citep{RafteryMadiganHoeting1997} with the Zellner--Siow prior
 \citep{ZellnerSiow1980}, a $\BB(1,1)$ model prior and $180{,}000$ steps; \emph{SuSiE}
 \citep{WangSarkarCarbonettoStephens2020} with $L=20$ single effects; and \emph{ASI}
-\citep{GriffinLatuszynskiSteel2021}, with the authors' code and prior, run as in the code of
+\citep{GriffinLatuszynskiSteel2021}, with their code and prior, run as in the code of
 \citet{LiangLivingstoneGriffin2022}: $25$ chains of $6{,}000$ iterations, the first $2{,}000$ discarded. SMC-BVS,
 BAS, SuSiE and ASI select the median probability model $\{j:\PIPhat_j>1/2\}$; the lasso and SCAD, the nonzero
 coefficients. Each fit ran on one core.
@@ -100,10 +100,10 @@ against $7.08$ for ASI and $6.59$ for BAS, so it is more conservative than both.
 %   counts above, not from the citations.  (iii) Leng et al. prove their result for orthogonal designs and a
 %   two-predictor correlated case: keep "in general".
 \emph{Why the lasso scores $0$.} At $\mathrm{SNR}\ge2$ it selects too much: at $\mathrm{SNR}=3$ its selection
-contains $\Sz$ in $396$ of $400$ fits but adds $52.3$ null predictors on average, and $35.8$ at $\mathrm{SNR}=2$.
-Cross-validation aims at prediction, and the penalty best for prediction lets many null predictors
+contains $\Sz$ in $396$ of $400$ fits but adds $52.3$ null predictors on average, and at $\mathrm{SNR}=2$ it adds
+$35.8$. Cross-validation aims at prediction, and the penalty that is best for prediction lets many null predictors
 in \citep[Sec.~2.2]{MeinshausenBuhlmann2006} and is in general not consistent for selection
-\citep{LengLinWahba2006}; the one-standard-error rule raises it, too little here.
+\citep{LengLinWahba2006}; the one-standard-error rule raises the penalty, too little here.
 
 The design scales every coefficient by $\sqrt{\log p/n}$, the order of the signal threshold in
 Assumption~\ref{a:th-id}(b), and recovery switches on between $\mathrm{SNR}=1$ and $2$.

@@ -74,9 +74,9 @@ Let
 
 \subsubsection*{Misspecification}
 
-The method may be run on the response and a set $\mathcal C\subseteq\{1,\dots,p\}$ of candidate predictors, with
-a working model that may be wrong. Let $\Pi(\cdot\mid\Dn^{\mathcal C})$ be the posterior computed from
-$(\yr,\Xr_{\mathcal C})$, with $p$ replaced by $\abs{\mathcal C}$. For any candidate set $\mathcal C$, the \emph{pseudo-true objects} are
+The method may be run on a set $\mathcal C\subseteq\{1,\dots,p\}$ of candidate predictors, with a working model that
+may be wrong; $\Pi(\cdot\mid\Dn^{\mathcal C})$ is the posterior from $(\yr,\Xr_{\mathcal C})$, with $p$ replaced by
+$\abs{\mathcal C}$. The \emph{pseudo-true objects} are
 \begin{equation}\label{eq:th-pseudo}
 \begin{gathered}
   (\alpha_{\mathcal C},\beta^{\mathcal C})=\arg\min_{\alpha,\beta}\E(\yr-\alpha-x_{\mathcal C}^\top\beta)^2,\qquad

@@ -14,7 +14,7 @@
 
 % ======================================================================================================== A1
 % BEGIN A1
-\paragraph{Backing.} It is the model of \citet{SongLiang2015} (Gaussian errors, random design) plus an intercept,
+\paragraph{Backing.} It is the model of \citet{SongLiang2015}, Gaussian errors and a random design, plus an intercept,
 and of the data simulation. Theorem~\ref{thm:th-mis} does not use it;
 Corollary~\ref{cor:th-many} keeps it for the measured predictors only.
 
@@ -76,10 +76,10 @@ Part~(a) holds, for example, with $\varphi^2=(1-\rho)/(1+\rho)$ when $\Corr(x_j,
 $0\le\rho<1$, which gives $\varphi^2=0.25$ in our data simulation, and in factor models whose idiosyncratic parts are
 uncorrelated with each other and with the factors, with $\varphi^2$ the smallest idiosyncratic share of variance,
 however strong the factors. For part~(b), $\sqrt{\log p/n}$ is the
-order below which no method can recover the support for i.i.d.\ standard Gaussian designs and a support drawn at
-random \citep[Thm.~2]{WainwrightIT2009}; the sum $\log p+\tfrac12\log n$ per predictor is the form of
-the extended BIC penalty with $\gamma=1$ \citep{ChenChen2008}, and a threshold of the same order, $\log(\sqrt n\vee p)$,
-appears in condition~4.4 of \citet{NarisettyHe2014}.
+order below which no method can recover the support for i.i.d.\ standard Gaussian designs and a random
+support \citep[Thm.~2]{WainwrightIT2009}; the sum $\log p+\tfrac12\log n$ per predictor is the form of
+the extended BIC penalty with $\gamma=1$ \citep{ChenChen2008}, and condition~4.4 of
+\citet{NarisettyHe2014} has a threshold of the same order, $\log(\sqrt n\vee p)$.
 
 % END A7p
 
