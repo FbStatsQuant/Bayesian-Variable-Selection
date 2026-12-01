@@ -275,15 +275,6 @@ def muVec (D : Data n p) (β : Fin p → ℝ) : Fin n → ℝ :=
 /-- `θ* = D_x β*` with `D_x = diag(ŝ_j)`. -/
 def thetaVec (D : Data n p) (β : Fin p → ℝ) : Fin p → ℝ := fun j => dcol D j * β j
 
-lemma norm_sq_col (hn : 2 ≤ n) (D : Data n p) (j : Fin p) :
-    ∑ i, (xcol D j i - xbar D j) ^ 2 = ((n : ℝ) - 1) * dcol D j ^ 2 := by
-  have h := ssd_sq_eq hn (xcol D j)
-  have hn1 : (n : ℝ) - 1 ≠ 0 := by
-    have : (2 : ℝ) ≤ n := by exact_mod_cast hn
-    linarith
-  unfold dcol xbar
-  rw [h]
-  field_simp
 
 -- B1(c) (the old-A6 bounds on `‖μ‖²`, `‖θ*‖²`) was removed at LOCK v1.1: on Theorem 1's chain (E) and (C)
 -- now come from BRIDGE Lemma BR (`Design/BR.lean`). `muVec`, `thetaVec` above are kept.

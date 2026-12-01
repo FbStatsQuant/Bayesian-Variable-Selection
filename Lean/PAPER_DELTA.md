@@ -4,7 +4,7 @@ Owner order (11-30). A running file: every gap filled, step fixed, constant chan
 Lean work gets one entry. It is the input for the paper update after CP3.
 
 Locations: **T** = `Docs/Writing/paper_smcbvs/sections/03_theory.tex`, **M** = `.../01_model.tex` (both at
-`writing/main` 954a81f1); **PROOF** = `Theory_work/Dept/wave2/D/PROOF.md` v1.0. Lean paths are relative to `Lean/`.
+`writing/main` 954a81f1); **PROOF** = `Theory_work/Dept/wave2/D/PROOF.md` v1.0 (v1.1 for row V1). Lean paths are relative to `Lean/`.
 
 Kinds: *statement* (changes what Theorem 1 says), *definition* (makes a definition precise), *gap* (a step the
 paper or PROOF.md leaves out), *fix* (a step that was wrong as written; also reported to the manager under the

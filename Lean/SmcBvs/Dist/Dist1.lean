@@ -19,7 +19,7 @@ of (1.1) runs on the good event `G_t ∩ 𝒯_{1,t} ∩ 𝓘_t ∩ 𝓗_t`:
 Lean form (lead-fixed statement, CP3; DECISIONS L-9): the instance used by PROOF.md §6 — unit noise and zero
 intercept (after L-SCALE), `κ₀ = ½` (`t ≤ √n`), the size clause dropped (PROOF.md §6 Step 3 drops it), and the
 remainder is the outer measure of the data whose design is outside a design set `G` on which the interfaces
-`p_ret = p`, (E; M), (C; M′), (ND; c_D, m_n(t)) hold (PROOF.md Lemma D-3.1(c3), Step 5: `G = E_des(q_n(M))`, so
+`p_ret = p`, (E; M), (C; M′), (ND; c_D, m_n(t)) hold (PROOF.md Lemma D-3.1(c3), Step 5: `G = E⁺_des(q_n(M))` at LOCK v1.1, so
 the design failure is counted once). Exceptional data (`p_ret < 2` or constant `y`) count as failures: the
 first is excluded on `G`, the second is null (Lemma D-3.1(b)).
 

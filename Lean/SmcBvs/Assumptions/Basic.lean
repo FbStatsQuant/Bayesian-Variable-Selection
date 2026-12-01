@@ -4,7 +4,8 @@ import SmcBvs.LinAlg.LambdaMin
 /-!
 # Assumptions `a:th-gl` … `a:th-bs`
 
-Paper §3.2 (`sec:theory-assumptions`), branch `writing/main` at 954a81f1, `03_theory.tex` l.98–224. Each
+Paper §3.2 (`sec:theory-assumptions`), branch `writing/main` at 954a81f1, `03_theory.tex` l.98–224, with `a:th-bs` as
+edited by LOCK v1.1 (`dept/theory` 5fdaaad4, `LOCKED_STATEMENTS.md` l.110; paper package `lock_03.diff`). Each
 assumption is one `structure` (a `Prop`), taken as an explicit hypothesis by the main theorem. The fixed constants
 `s, A, L, c_ψ, κ̄` are parameters of the structures. "Sparse-set" assumptions (`a:th-subg`, `a:th-nec`) are in the
 paper's form: for every fixed `c > 0` there is `n_c` such that for `n ≥ n_c` they hold on all sets of at most

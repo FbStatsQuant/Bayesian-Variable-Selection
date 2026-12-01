@@ -98,9 +98,6 @@ lemma nv_S0 (n : ℕ) : nvTruth.S0 n = ∅ := by
   simp [TruthSeq.S0, nvTruth] at hj
   exact Finset.notMem_empty _ hj
 
-lemma nv_beff (n : ℕ) (j : Fin (nvTruth.p n)) : nvTruth.beff n j = 0 := by
-  unfold TruthSeq.beff; simp [nvTruth]
-
 end Fields
 
 section Structures

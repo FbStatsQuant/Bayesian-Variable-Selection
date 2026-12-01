@@ -129,3 +129,5 @@
   5p, E, C via the FW floor at T = S₀, s₀ ≤ q_n) and holds the v1.1 L-DES assembly; `B1c` and the v1.0 assembly removed;
   Proof.lean M = 2κ̄, M′ = 16κ̄/c_ψ, affine truth keeps the ratio; NonVacuity on β* = 0. `CP1_v1.1.md`, DECISIONS L-10,
   PAPER_DELTA V1. No lock step false.
+- 2026-12-01 — check.sh final PASSED at 1d8b96b8. Neon v1.1 read (`plan/NEON_CP1_v1.1_READ.md`): MATCH-WITH-LISTED-
+  DEVIATIONS 9.4, 0 blocking; minors M1–M4 fixed (umbrella, docstrings, dead code, (L₀) comment).

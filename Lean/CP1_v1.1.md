@@ -58,7 +58,7 @@ structure BoundedEffects (tr : TruthSeq) (bbar : ℝ) : Prop where
 | # | Lock v1.1 / paper clause (verbatim LaTeX) | Lean form | Deviation |
 |---|---|---|---|
 | 21′ | `a:th-bs`, `03_theory.tex` after `lock_03.diff` l.206–207: `There is a fixed $\bar\kappa>0$ with $\Var(x^\top\bstar)\le\bar\kappa\,\sigs^2$.` (LOCKED_STATEMENTS l.110: `There is a fixed $\bar\kappa>0$ with $\operatorname{Var}(x^\top\beta^*)\le\bar\kappa\,\sigma_*^2$.`) | `BoundedSNR tr κbar`: `∀ n, evariance (tr.signal n) (tr.Px n) ≤ ENNReal.ofReal (κbar * tr.σ n ^ 2)`, `tr.signal n x = ∑ j, x j * tr.β n j`; `0 < κbar` is the theorem hypothesis `hκ`; "fixed" = `κbar` bound before `tr` | none. `Var` is Mathlib's extended variance `evariance` (`∞` when `xᵀβ*` is not square integrable), so the assumption fails, as it should, for a signal of infinite variance; Mathlib's real `variance` would be `0` there and would make A6 vacuous on such laws. `σ*` is `tr.σ n` (standard deviation, CP1 row 2), so `σ*² = tr.σ n ^ 2`. The label `a:th-bs` is kept, as in the lock |
-| 23′ | `03_theory.tex` l.228–229 (lock token edit): `There are fixed constants $c_H>0$ and $M_0$, depending only on $s,A,L,c_\psi,\bar\kappa$ (with $a_0=b_0=0.01$ fixed)` | `∀ s A L cψ κbar, (hyps) → ∃ cH > 0, ∃ M0 ≥ 1, ∀ tr P, …` | none (as CP1 row 23) |
+| 23′ | `03_theory.tex` l.232–233 after `lock_03.diff` (l.228–229 before; lock token edit): `There are fixed constants $c_H>0$ and $M_0$, depending only on $s,A,L,c_\psi,\bar\kappa$ (with $a_0=b_0=0.01$ fixed)` | `∀ s A L cψ κbar, (hyps) → ∃ cH > 0, ∃ M0 ≥ 1, ∀ tr P, …` | none (as CP1 row 23) |
 
 ## 2. Proof-layer items (L-DES v1.1, BRIDGE Lemma BR, PROOF.md v1.1)
 
@@ -77,7 +77,7 @@ All in `SmcBvs/Design/BR.lean` unless stated. None is part of the theorem statem
 | §2.3 (5) (L₀): `L_{S_0}\le(\|\mu\|^2+\|\theta^*\|^2)/n\le(M_E+M_C)\sigma_*^2` | last line of `DesConclusions` (iv)′: `(‖μ‖² + ‖θ*‖²)/n ≤ (2κ̄ + 16κ̄/c_ψ) σ*²` | none (the variational identity for `L_{S₀}` is not needed downstream) |
 | L-DES v1.1 (iv)′ and (P⁺) at `q = q_n(M)` | `DesConclusions`, `ldes_window`, `ldes_truth` (moved from `Design/LDes.lean`; `5p e^{−c₂n/L⁴}` bound, conclusions on `𝓔⁺_des`) | none |
 | PROOF.md v1.1 §3 l.159: `M=M_E:=2\bar\kappa` and `M'=M_C:=M_E/g_0=16\bar\kappa/c_\psi` | `ThmD/Proof.lean`: `dist1_good … (M := 2 * κbar) (M' := 16 * κbar / cψ)` | none |
-| PROOF.md v1.1 Step 0 (l.317): `\operatorname{Var}(x^\top\tilde\beta)=\operatorname{Var}(x^\top\beta^*)/\sigma_*^2\le\bar\kappa`; the event `\mathcal E_0` is the same for both problems | `ThmD/Proof.lean`: `hSNR'` (`BoundedSNR` for `tr.affine α* σ*` via `evariance_mul`); `EdesPlus` at the affine truth | none |
+| PROOF.md v1.1 §6 Step 1 (scale; l.317): `\operatorname{Var}(x^\top\tilde\beta)=\operatorname{Var}(x^\top\beta^*)/\sigma_*^2\le\bar\kappa`; the event `\mathcal E_0` is the same for both problems | `ThmD/Proof.lean`: `hSNR'` (`BoundedSNR` for `tr.affine α* σ*` via `evariance_mul`); `EdesPlus` at the affine truth | none |
 | PROOF.md v1.1 Step 4 (l.347): `\le(4p+1)\,e^{-c_1n/L^4}+e^{-c_2n/L^4}\le5n^Ae^{-c_2n/L^4}` | `ldes_window` gives `5p e^{−c₂n/L⁴}`; `p ≤ n^A` as before | none |
 
 Removed: `B1c` and its helpers (`B1.lean`: old B1(c), `‖μ‖² ≤ 2s²b̄²σ*²(n−1)`, `‖θ*‖² ≤ 2sb̄²σ*²`), and the
@@ -96,4 +96,8 @@ No deviation from the lock text. No lock step was found false. One definition ro
 
 ## 4. Neon read
 
-(Filled after the independent read: `plan/NEON_CP1_v1.1_READ.md`.)
+`plan/NEON_CP1_v1.1_READ.md` (Gemini 4 Neon, high; independent, read before this file): **MATCH-WITH-LISTED-DEVIATIONS,
+9.4/10, 0 blocking, 4 minor, 5 notes.** Statement delta exact (three tokens); `BoundedSNR` faithful; every Lemma BR item
+matches; no lock step false. Minor M1–M3 (stale umbrella `Design/Basic.lean`, stale v1.0 docstrings, dead
+`norm_sq_col`/`nv_beff`/`hσn`) fixed; M4 (the variational half of the (L₀) line is not recorded, as in v1.0) is now
+said in the `DesConclusions` comment. Line references in rows 23′ and Step 1 corrected.

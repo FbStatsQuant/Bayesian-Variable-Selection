@@ -44,7 +44,7 @@ def E0 (β : Fin p → ℝ) (v2 : ℝ) (D : Data n p) : Prop :=
 /-- **(1.1)** `μ = C Xʳ β* = (uᵢ − ū)ᵢ` on every data set. -/
 lemma muVec_eq_sigU (D : Data n p) (β : Fin p → ℝ) (i : Fin n) :
     muVec D β i = sigU D β i - smean (sigU D β) := by
-  unfold muVec sigU smean xbar smean xcol
+  unfold muVec sigU smean xbar smean xcol  -- `xbar` unfolds to `smean`, hence twice
   simp_rw [mul_sub, Finset.sum_sub_distrib]
   congr 1
   · exact Finset.sum_congr rfl fun j _ => mul_comm _ _
@@ -382,7 +382,9 @@ def DesConclusions (tr : TruthSeq) (s : ℕ) (A cψ κbar M : ℝ) (n : ℕ) (D 
   E2 (tr.mean n) (tr.sd n) (Matrix.of (tr.corr n)) (qwin n (tr.p n) s A M) D ∧
   -- (iii) `(F_w; c_ψ/8)` through `q`, i.e. `λ_min(G_T) ≥ c_ψ/8` for `1 ≤ |T| ≤ q`
   FW (Xmat D) (qwin n (tr.p n) s A M) (cψ / 8) ∧
-  -- (iv)′ (E; M_E), (C; M_C) in units of `σ*²` (BRIDGE Lemma BR (E), (C); remark 5 for the last line)
+  -- (iv)′ (E; M_E), (C; M_C) in units of `σ*²` (BRIDGE Lemma BR (E), (C)). The last line is the right-hand half
+  -- of remark 5, `(‖μ‖² + ‖θ*‖²)/n ≤ (M_E + M_C) σ*²`; the variational half `L_{S₀} ≤ (‖μ‖² + ‖θ*‖²)/n` is not
+  -- recorded (not used downstream: `dist1_good` takes (E) and (C) directly)
   ((∑ i, muVec D (tr.β n) i ^ 2 ≤ 2 * ((n : ℝ) - 1) * (κbar * tr.σ n ^ 2)) ∧
     (∑ i, muVec D (tr.β n) i ^ 2 ≤ n * (2 * κbar) * tr.σ n ^ 2) ∧
     (∑ j, thetaVec D (tr.β n) j ^ 2 ≤ (∑ i, muVec D (tr.β n) i ^ 2) / (cψ / 8)) ∧
@@ -469,7 +471,6 @@ theorem ldes_window {P : ∀ n, Measure (Data n (tr.p n))} {L cψ A κbar M : �
     have hn2'' : 2 ≤ n := by omega
     have hE1 : E1 (fun j => Real.sqrt (colVar (tr.Px n) j)) D := hE.1
     have hD : D ∈ E1D (tr.Px n) n := mem_E1D_of_E1 hv hE1
-    have hσn := hGL.σ_pos n
     have hFW : FW (Xmat D) q (cψ / 8) := FW_of_Edes (tr.mean n) (tr.sd n) _ q D hn1' hcψ hσ hΓ hE hA5
     -- (iv)′: (E) and (C)
     have hκσ : 0 ≤ κbar * tr.σ n ^ 2 := by positivity

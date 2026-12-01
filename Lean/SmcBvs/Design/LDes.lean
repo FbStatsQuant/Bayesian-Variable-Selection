@@ -626,7 +626,7 @@ theorem Edes_prob_data (tr : TruthSeq) (n q : ℕ) (bound : ℝ≥0∞)
 
 end Truth
 
-/-! ## (L4) The `TruthSeq`-level corollary used by the main proof -/
+/-! ## (L4) Window and bridge helpers (the v1.1 corollary `ldes_window`/`ldes_truth` is in `Design/BR.lean`) -/
 
 section Corollary
 
