@@ -3,7 +3,7 @@
 Phase 1 document: for each part of the theorem, the lemmas, the hypotheses, the dependencies and the Lean needs.
 It contains no full proof and no Lean code, and it changes no locked statement.
 
-**Statement this plan follows.** `Theory_work/Dept/thm5/STATEMENT.tex`, rev 2, on `origin/dept/theory-thm5` @ 08bd0bc3
+**Statement this plan follows.** `Theory_work/Dept/thm5/STATEMENT.tex`, rev 3, on `origin/dept/theory-thm5` (rev 2 as checked by HQ at 90d15fa3; rev 3 is prose only, see `REVISION_R3.md`)
 (draft for owner approval; not locked). Parts: **(a)** band certificate (deterministic), **(b)** occupancy at one
 time, **(c)** asymptotics under Thm 2(b) and (H-visit). Supplement: propositions O1–O3.
 
@@ -101,6 +101,7 @@ Nothing uses π₀(S₀), full support of q, irreducibility or aperiodicity.
 | IC-2 | **Ideal uniforms.** The random numbers are ideal independent uniforms, independent of the data. | Philox4x32-10 (v4), xoshiro256** (v3) (ENGINE_MAP §7). | assumption |
 | IC-3 | **Product law.** Given the data, the settings and the endpoints, the M terminal paths are independent: each particle uses its own round orders and its own uniforms, and nothing in the terminal phase is shared between particles. | Code reading, both engines: a fresh order per particle and per round (ENGINE_MAP §2.5); v4 per-particle addresses for the order and every uniform (ENGINE_MAP §7.1–7.3); v3 one serial stream per island, each step using fresh draws and its own particle's state; no resampling in the terminal phase. | hypothesis, supported by CODE reading; not tested as such |
 | IC-4 | **1M kernel.** The 1M label-major kernel has the same **joint** law of the M terminal paths as the reference kernel. | Label-major code read in full: same function of the same addressed uniforms (ENGINE_MAP §7.4.2). Stored tests against the reference only at p ≤ 300; at 2·10⁴ to 10⁶ only thread, restart and instruction-set invariance (ENGINE_MAP §7.4.3–7.4.4). | CODE + tested at small p |
+| IC-5 | **Completed = potential (rev 3).** On a completed fit the reported quantities equal those of the potential run. | Locked Lemma PC (`Theory_work/Wave3/W3-SAMP/STATEMENT.md` l.90) for the v3 core; for the 1M engine code reading only (ENGINE_MAP). Both limits of (c) for reported 1M outputs depend on it. | LOCKED (v3) / CODE (1M) |
 
 **Which part uses which.**
 
@@ -177,10 +178,11 @@ A3 gives the bound; A4 or A5 gives the MPM.
 |---|---|---|
 | **Near the truth:** G_R = {z ∪ V : \|V\| ≤ R} ∩ Ω | narrow band of marks on the supersets of z with at most R extras; mass outside small. Mild. | the recorded states must be near the truth: β_j counts every pre-draw state that misses a truth or holds more than R extras |
 | **Truth lattice plus a shell:** Λ_R = {A ∪ V : A ⊆ z, V ∩ z = ∅, \|V\| ≤ R} ∩ Ω, with the margin-free form | stronger: every truth's marks above 1/2 and every null's marks below 1/2 on all of Λ_R, **including the partial models** | weaker: sparsity only. β_j counts the pre-draw states with more than R extras, whether or not they contain the truth |
-| **Everything:** W = Ω | all marks of each j within a band ω_j < m_z of each other, over all models | **none** (β_j = 0, τ = 0): \|PIP-hat_j − π_j\| ≤ ω_j for every run |
+| **Everything:** W = Ω | all marks of each j within a band ω_j < m_z of each other, over all models | **none when K ≥ p_ret** (β_j = 0, τ = 0): \|PIP-hat_j − π_j\| ≤ ω_j for every run; when K < p_ret only nearly so (cap detail below) |
 
-- The third row shows that a condition on the posterior alone can be sufficient. In high dimension it is not implied
-  by the locked assumptions (O3, §7).
+- The third row shows that a condition on the posterior alone can be sufficient, exactly so only when K ≥ p_ret (for
+  K < p_ret no deterministic posterior-only certificate exists: records of a truth j taken only at cap models missing
+  j give PIP-hat_j = 0). It is not implied by the locked assumptions; it fails in the design of O3 (§7).
 - Cap detail for the third row (mine; not in the statement): when K < p_ret, a state at the cap has mark 0 for every
   absent j, so with W = Ω every a_j is 0. The usable set is Ω without the cap layer; then τ = π{|S| = K} and β_j is
   the share of pre-draw states at the cap. §11, item 6.
@@ -330,7 +332,7 @@ Notes.
 
 | id | lemma | uses |
 |---|---|---|
-| C0 | **Whole-space definitions.** Three disjoint cases: exact enumeration (no particles; b_n := 0; outputs exact); calibration failure (no final island; b_n := 1; the fit is not completed); sampler branch with final islands (b_n, d̄ and the outputs are those of the potential run). Every event in (c) is then defined everywhere. | §1 |
+| C0 | **Whole-space definitions.** Three disjoint cases: exact enumeration (no particles; b_n := 0; outputs exact); calibration failure (no final island; b_n := 1; the fit is not completed); sampler branch with final islands (b_n, d̄ and the outputs are those of the potential run). Rev 3 (HQ R2 MINORs): also b_n := 1 when the data are outside the proof domain or z ∉ Ω (vanishing probability under the lock's convention, as C6 uses), and d̄ := b_n in every case other than the sampler branch with final islands. Every event in (c) is then defined everywhere. | §1 |
 | C1 | **Hit decomposition, without conditioning.** For a fixed sequence of orders write the law at elementary time t as ν_t + η_t, with ν_t the part on "z not visited up to t" (time 0, the endpoint, included). Then η_t ≤ P(visited up to t)·π/π(z), by induction on t. The end of burn-in is a deterministic time, so the bound persists through the measured rounds. | K-D |
 | C2 | From z, the probability of leaving z during one round is at most (B + 3)ρ, ρ = (1 − π(z))/π(z): at most ρ for all Gibbs labels together and ρ for each of the B + 2 other labels. | K-E |
 | C3 | At z every mark is within ρ of the right bit: \|o_j(z) − 1{j ∈ z}\| ≤ π(z △ j)/π(z) ≤ ρ, and it is 0 when the addition is infeasible. | definition |
@@ -449,10 +451,10 @@ in the statement. "Not implied" means: not implied by A1–A7′.
 
 | candidate | status |
 |---|---|
-| favourable marks on all capped supports (the band condition with W = Ω) | valid sufficient condition, posterior-only; not implied (O3) |
+| favourable marks on all capped supports (the band condition with W = Ω) | valid sufficient condition, posterior-only when K ≥ p_ret; not implied (fails in the O3 design) |
 | the burn-in miss probability → 0, uniformly over proposals fixed before the round and over all capped starts | not implied (O1) |
 | proposal dominates the posterior, q ≥ ε_n·π with L·ε_n → ∞ | valid sufficient condition; not supported by the recorded start masses (log π₀(S₀) down to −51.6 in successes; EVIDENCE §8.2 item 3) |
-| a share → 1 of endpoints in G_m, m ≥ 1, with nothing else | not sufficient under A1–A7′ for proposals fixed before the data (O2, within its scope) |
+| a share → 1 of endpoints in G_m, m ≥ 2, with nothing else | not sufficient under A1–A7′ for proposals fixed before the data (O2, within its scope: O2's launch point Y lies in G_2; for m = 1 the LOCAL.md argument needs a data-chosen q) |
 | the same plus the posterior-only conditions (i)–(ii) of LOCAL.md | valid sufficient condition (LOCAL.md); not implied |
 
 ---
@@ -569,7 +571,9 @@ steps of the round; for 903, all 16 islands.
 
 - **Delivers.**
   - **β_j for part (a), both routes** (item 7). The share of (particle, round) pairs that left the region at any
-    step is an upper bound on β_j for every j at once; the statement allows an upper bound. Near-truth route: "more
+    step is an upper bound on β_j for every j at once; the statement allows an upper bound. This holds only if the
+    log of measured round h includes the state at the round's start: the first-drawn label's pre-draw state is the
+    previous round's end state (the end of burn-in for h = 1). ENG_REQUEST item 7 now says so. Near-truth route: "more
     than R nulls, or a truth missing". Lattice route: "more than R nulls" only.
   - b for part (b), on the logged island, at the bridge end or at any burn-in round end, for r = 0..3 (item 6).
   - The visit share of part (c) (item 6), which the bound of (c) cannot use at these posterior masses (§6, scope).

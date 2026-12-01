@@ -107,3 +107,4 @@ method and data; method and prior unchanged; start concentration π₀(S₀) →
   PROOF_PLAN alignment and a check of the 903 lattice-route argument.
 - 2026-12-01 Fable → Lead: a73d5171 PROOF_PLAN aligned to rev 2 (merged). Lead follow-up edits to STATEMENT/PHASE1 per Fable's flags. Revision 2 complete.
 - 2026-12-01 Lead → Manager (t3_thread_send): revision 2 at 90d15fa3; changed files; one line per API item; plain answer on a posterior-only condition; decisions. Holding idle.
+- 2026-12-01 Manager → Lead: HQ re-check of rev 2 (msgbatch_01RrjFQDTDuoUoVHKF69ZpZ7): math fixed; one PHASE1 GAP (scan cannot 'settle' use B) + MINORs. Lead: rev 3 (prose only), REVISION_R3.md.

@@ -1,5 +1,5 @@
 % THM5 phase 1: full statement of Theorem 5 (THM5 Lead). Draft for owner approval; not locked.
-% Rev. 2 (2026-12-01): revised after the HQ API check (msgbatch_019v7zoGTMwdpQQ7myHUYTWq; reports
+% Rev. 3 (2026-12-01; prose only, REVISION_R3.md). Rev. 2: revised after the HQ API check (msgbatch_019v7zoGTMwdpQQ7myHUYTWq; reports
 % origin/main:Theory_work/Wave3/API_AUDIT/thm5_p1/results/{thm5_ab_shell,thm5_c_inherit,thm5_obstructions}.md).
 % Change list: Theory_work/Dept/thm5/REVISION_R2.md (this branch).
 % Sources: astra/{DERIVATION,HARD_STEPS,OBSTRUCTIONS,SHELL}.md, fable/ENGINE_MAP.md, PROOF_PLAN.md. Every step is PROVED-SKETCH.
@@ -47,8 +47,10 @@ the start-mode local search evaluates it.
 (IC-2) The random numbers are ideal independent uniforms, independent of the data. (IC-3, product law) Given the data,
 the settings and the endpoints, the $M$ terminal paths are independent: each particle uses its own round orders and its
 own uniforms, and nothing in the terminal phase is shared between particles. (IC-4) The 1M label-major kernel has the
-same joint law of the $M$ terminal paths as the reference kernel. (Code reading supports IC-3 for both engines; IC-4 was
-tested against the reference only at $p\le300$; see the plan.)
+same joint law of the $M$ terminal paths as the reference kernel. (IC-5) On a completed fit the reported quantities equal
+those of the potential run (locked Lemma PC for the v3 core; for the 1M engine this rests on code reading and is assumed
+here). (Code reading supports IC-3 for both engines; IC-4 was tested against the reference only at $p\le300$; see the
+plan.)
 
 \subsection*{Theorem 5 (the sampler's output inherits selection consistency)}
 
@@ -87,12 +89,14 @@ calibration-dependent, fixed before the final islands' random numbers) with $B_n
 method has $B\le16$). Say that particle $i$ \emph{visits} $z$ if its potential terminal path is at $z$ at some elementary
 step from its bridge endpoint (included) to the end of burn-in. On the sequential-Monte-Carlo branch let $b_n$ be the share
 of the $M_n$ final particles that do not visit $z$, with $b_n:=1$ when the calibration fails and no final islands run, and
-$b_n:=0$ on the exact-enumeration branch. Assume
+$b_n:=0$ on the exact-enumeration branch; also $b_n:=1$ when the data fall outside the proof domain or $z\notin\Omega$
+(events of vanishing probability under the lock's convention). Define $\bar d_n$, the mean over particles of the
+conditional non-visit probabilities given the data, the settings and the endpoints, on the sequential-Monte-Carlo branch,
+and put $\bar d_n:=b_n$ in the other cases. Assume
 \[
   \textbf{(H-visit)}\qquad b_n\to0\quad\text{in probability under the joint law of the data and the sampler}
 \]
-(equivalently, the mean over particles of the conditional non-visit probabilities tends to $0$ in probability). Then,
-under (IC), for every $\varepsilon>0$,
+(equivalently, $\bar d_n\to0$ in probability). Then, under (IC), for every $\varepsilon>0$, the joint probabilities
 \[
   \Pr\Bigl\{\text{fit completed},\ \max_j\bigl|\widehat{\mathrm{PIP}}_j-\mathbf 1\{j\in z\}\bigr|>\varepsilon\Bigr\}\to0,\qquad
   \Pr\bigl\{\text{fit completed},\ \widehat{\mathrm{MPM}}\ne z\ \text{or}\ \widehat{\mathrm{HPM}}\ne z\bigr\}\to0 .
@@ -105,15 +109,17 @@ data, the settings and the endpoints,
   \le \bar d+(1-\bar d)\min\Bigl\{1,(B+5)\frac{1-\pi(z)}{\pi(z)}\Bigr\},
 \]
 which uses no independence between particles; and, on the event that $z$ is the unique posterior mode, $\widehat{\mathrm{HPM}}=z$
-as soon as one particle visits $z$ or the pilot or the local search scores $z$. \emph{Uniform version:} if
-$\sup_{\mathfrak s\in\mathcal C_n}E\,b_n(\mathfrak s)\to0$ for a class $\mathcal C_n$ of settings, the two probabilities above
-tend to $0$ uniformly over $\mathcal C_n$. The conclusions are claimed only for the settings sequence on which (H-visit) is
+as soon as one particle visits $z$ or the pilot or the local search scores $z$. \emph{Uniform version:} let
+$\mathcal C_n$ be a class of settings rules (maps from the data and the calibration to settings), all with $B\le\bar B$ for
+one fixed $\bar B$. If $\sup_{\mathfrak s\in\mathcal C_n}E\,b_n(\mathfrak s)\to0$, the two joint probabilities above tend to $0$
+uniformly over $\mathcal C_n$. The conclusions are claimed only for the settings sequence on which (H-visit) is
 assumed.
 
 \subsection*{Remarks (scope)}
 \begin{enumerate}
-\item No hypothesis involves the start law, the column order, or $\pi_0(z)$ (the start law enters only through the
-      endpoints and the proposal $q$, over which all bounds are uniform). (b) uses that each kernel leaves $\pi$
+\item No hypothesis is stated in terms of the start law, the column order or $\pi_0(z)$. The run quantities $b$,
+      $\beta_j$, $b_n$ do depend on them through the bridge; the bounds hold for every endpoint vector and every $q$, as
+      functions of $b$ or $\bar d$ (and, in (b) with a non-static $\ell$, of $q$). (b) uses that each kernel leaves $\pi$
       invariant, the product law (IC-3), and Hoeffding (1963, Theorem~2, inequality (2.6), p.~16).
 \item The band conditions on $W$ ($a_j,c_j,\tau$, and the static choice of $\ell$) are properties of the posterior alone and
       are unchanged by relabelling the columns. The occupancy quantities ($\beta_j$, $b$, $b_n$) are properties of the run.
@@ -124,8 +130,9 @@ assumed.
       including partial models), and the run condition weakens to sparsity: the recorded states must hold at most $R$
       extra predictors, whether or not they contain the truth. With $W=\Omega$ (when $K<p_{\rm ret}$, $\Omega$ without the
       models at the cap that miss a true predictor, whose marks for that predictor are $0$; $\beta_j$ then counts records
-      taken there) the run condition disappears or nearly so, and (a) becomes a posterior-only sufficient condition; in high
-      dimension it fails (O3 below).
+      taken there) the run condition disappears when $K\ge p_{\rm ret}$ and nearly so otherwise (for $K<p_{\rm ret}$ no
+      deterministic posterior-only certificate exists: records of a truth $j$ taken only at cap models missing $j$ give
+      $\widehat{\mathrm{PIP}}_j=0$). This version is not implied by A1--A7$'$; it fails in the design of O3 below.
 \item \emph{What the supplement's constructions show} (Propositions O1--O3; every construction satisfies A1--A7$'$). They
       prove \emph{non-implication} from A1--A7$'$, not that no posterior condition can replace the run condition:
       (O1) independent Gaussian columns with $p=n^\alpha$, $\alpha>1$: with probability tending to one there is a set of order

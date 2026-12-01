@@ -149,7 +149,8 @@ The theorem's finite-data parts need two things the current requests do not give
 **E3, add item 7 (occupancy inside the recording rounds; all islands).** For the logged runs, during each measured
 round: for every particle, whether its state left G_R = {S₀ ∪ V : |V| ≤ R} at any elementary step before each Gibbs
 label (it suffices to record, per particle and measured round, the maximum number of nulls held and whether a true
-predictor was ever missing). R = 2, 3, 5. For one data set (903 first), do this for **all 16 islands**, not island 1 only
+predictor was ever missing), **including the state at the start of the round** (the first-drawn label's pre-draw
+state is the previous round's end state, i.e. the end of burn-in for the first measured round). R = 2, 3, 5. For one data set (903 first), do this for **all 16 islands**, not island 1 only
 (this item alone needs no other logging; it can be a separate cheaper re-run of the terminal phase from stored or
 re-generated bridge endpoints if those exist).
 Why: the theorem's deterministic part bounds each reported inclusion probability's error by the band width plus the
