@@ -43,3 +43,12 @@ method and data; method and prior unchanged; start concentration π₀(S₀) →
   proposal laws q (order- and state-independent) of the burn-in miss probability → 0; posterior-only, relabelling
   invariant (covers π₀ under every column order). Astra resumed for astra/FIXEDQ.md: formalize (R*), test non-vacuity
   for iid Gaussian p = n^α, and whether it extends to the locked design class.
+- 2026-12-01 Fable → Lead: F1 ENGINE_MAP (0eaea583), F2 EVIDENCE + tools/data (5d6ce99a), F3 CITATIONS (0dddd675) on
+  dept/theory-thm5-fable. 28 data sets: 17 successes (HPM = MPM = S₀ in all), 11 failures (all with HPM score above
+  F(S₀): posterior failures). Successes: Π(S₀|D) ≤ 0.13–0.62, superset share ≥ 0.966 in 16/17; start mass does not
+  separate. 1M island PIP spread ≤ 0.0084 in successes. Small-window floors 0.15–0.23 do not separate; cap-size windows
+  0.03–0.14 (a cap-window floor is indefensible). Hoeffding is the only load-bearing citation; YWJ 2016 not importable.
+- 2026-12-01 Lead: verified records/p1m_s1/*/truth.json: `design: IND, rho: 0.0` while generator_info says AR(1) recursion,
+  rho_generating 0.6, truths at original columns 1..10, then permuted. Label error; reported to Manager for Engineering.
+- 2026-12-01 Lead → Fable: answers; confirm label-major conformance evidence and v4 class-A scoring; partial go for F4:
+  PROOF_PLAN.md (fixed parts; slot for sufficient conditions for (R*)). Statement and PHASE1 wait for FIXEDQ.
