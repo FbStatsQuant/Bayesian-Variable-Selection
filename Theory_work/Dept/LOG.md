@@ -918,3 +918,7 @@
   - Phase 3: Lean Dept.
 - Launched **THM5 Lead** (Opus 5.5 high on claudeAgent_claude_third, worktree, branch dept/theory-thm5, dir Theory_work/Dept/thm5/). The lead spawns THM5-Fable and THM5-Astra. ENG_REQUEST goes through me to HQ early.
 - SMC-THM makers stopped and handed over. Maker-Astra's handoff is at dept/theory-smcthm-astra 3b8138cf (astra/MECHANISM.md, unreviewed), forwarded to the lead. Maker-Fable is finishing its current step (THM4.md state + T5_HANDOFF/) and will then go idle. The council seats are idle.
+- SMC-THM paused state:
+  - Maker-Fable is idle at dept/theory-smcthm 159dc36d. THM4.md has all four R1 fixes (abe4b0d6) and the head line PAUSED; only the council's R2 fix-only check remains. Fable's wording choices: "≥~1e9 in our large runs with shuffled columns" (the index-order run gives no bound >1); "~2,000" uses Remark 4.2's T=60.
+  - T5_HANDOFF/ (ENGINE_NOTES, ENG_REQUEST_draft, both unsent) forwarded to the THM5 lead. Key finding: on shuffled 1M SNR 1.5, steepest ascent from the start mode stops at a local maximum 15 log units below S₀, yet the sampler finds S₀, so "increasing path" alone does not cover it.
+  - Maker-Astra idle (3b8138cf). Council seats idle.
