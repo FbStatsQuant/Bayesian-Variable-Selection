@@ -89,3 +89,4 @@ method and data; method and prior unchanged; start concentration π₀(S₀) →
 - 2026-12-01 Lead: STATEMENT.tex drafted: Thm 5 (a) deterministic shell certificate (marks on W within [a_j,c_j];
   |PIP-hat_j − π_j| ≤ ω_j + (1−ω_j)max(β_j, τ)); (b) occupancy at one time + Hoeffding; (c) asymptotics under
   Thm 2(b) + (H-visit). Remarks: π₀-free; relabelling invariant; obstructions O1–O3.
+- 2026-12-01 Lead: PHASE1.md drafted (evidence section waits for fable/PHASE1_EVIDENCE.md).
