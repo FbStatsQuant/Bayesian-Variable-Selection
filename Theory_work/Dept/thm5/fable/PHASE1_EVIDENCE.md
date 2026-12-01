@@ -45,3 +45,32 @@ How to read it.
   predictor and how many extras, at the end of the tempering path and after each warm-up round; and whether it was at
   the true model at any time before recording starts. Two things are not yet requested and are needed: the same
   information *inside* the recording rounds, and for all islands, not only the first.
+
+## Static scan and stored-record reads (added by the Lead, revision 4)
+
+Source: Engineering, `_local/engineering/reports/THM5_DIAG_E1E2.md` and `_local/engineering/thm5_diag/E1/<data set>/`
+(engine-scored; independent numpy check agrees to 5e−10). The counts below were recomputed by the Lead from
+`lattice_moves.csv`, `pair_interactions.csv` and `superset_deletions.csv`.
+
+**Use B (all partial models): refuted on all 28 fits, at every R.** On every truth lattice some true predictor's
+addition lowers the posterior score on some partial model (its record is below one half there): 1,306 to 3,789 of the
+s₀·2^(s₀−1) truth additions on the 10-truth fits, 36 and 46 of 80 on the 5-truth fits. Correlated true predictors
+mask each other. The SNR 1.5 trap is one such partial model (5 of the 10 truths, no nulls), reached by the start-mode
+local search's swap; the lattice also offers an increasing truth-only path from the start mode.
+
+**Use A (near the truth): not refuted.**
+
+| group | truth records at the truth and at truth + each of the 20 strongest nulls | best single null's record at the truth | null pair above the truth? | null records above ½ next to a partner null (top 200 nulls) |
+|---|---|---|---|---|
+| million-column successes (901, 902, 903) and p = 10⁵, 5,000 | ≥ 0.977 (903), ≥ 0.9999 elsewhere | ≤ 0.15 | no | 903: 3 states (each with posterior weight ≤ e^{−6.8} of the truth's), 901: 5 (≤ e^{−2.7}), p = 10⁵: 1, p = 5,000: 4, 902: 0 |
+| S1 successes | ≥ 0.91 | ≤ 0.29 | no | 0 except S1_07 r1 (4; the same data as the p = 5,000 fit) |
+| S2 successes | ≥ 0.26 (S2_070 r1), ≥ 0.91 otherwise | ≤ 0.29 | no | S2_070 r2: 180 (its median model ≠ truth anyway) |
+
+Caveat for certification at the SNR 1.5 fit: the posterior mass outside "truth plus at most one null" is at least
+1 − 0.294·(1 + e^{0.31}) ≈ 0.31, above the measured margin 0.30, so a certificate there needs regions with two or more
+extra nulls; the records and mass there are a static computation not yet requested.
+
+**Stored-record reads (E2).** On every million-column success all 16 islands give median and highest-probability
+models equal to the truth, and the per-round inclusion probability of the weakest truth varies by ≤ 0.001
+(903: 0.9964–0.9974). The S1/S2 records store no local-search path, no best-model provenance and no per-island
+inclusion probabilities.

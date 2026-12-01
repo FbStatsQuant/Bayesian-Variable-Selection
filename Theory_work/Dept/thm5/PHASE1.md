@@ -1,7 +1,7 @@
 # Theorem 5, phase 1: statement, assumptions, proof plan (for the owner's approval)
 
-Date 2026-12-01, revision 3 (revisions 2–3 follow the independent mathematical checks; changes: `REVISION_R2.md`,
-`REVISION_R3.md`). Full statement: `STATEMENT.tex`. Full plan:
+Date 2026-12-01, revision 4 (revisions 2–3 follow the independent mathematical checks, revision 4 the static scan;
+changes: `REVISION_R2.md`, `REVISION_R3.md`, `REVISION_R4.md`). Full statement: `STATEMENT.tex`. Full plan:
 `PROOF_PLAN.md`. The method and the prior are unchanged.
 
 ## What we learned
@@ -66,7 +66,7 @@ used in two ways:
 | use | posterior condition | run condition | status in our data |
 |---|---|---|---|
 | **A. Near the truth.** W = truth plus a few extra predictors | weak: records vary little near the truth | the records must be taken near the truth, so the particles must reach it | stored fits are compatible in 16 of 17 successes; not yet verified |
-| **B. All partial models.** W = every subset of the truth, plus a few extra predictors | stronger: on every partial model, true predictors' records above one half and nulls' below | weaker: the records must be taken on sparse models; reaching the truth is not needed | **fails for the SNR 1.5 million-column fit when R ≥ 2** (its trap is such a partial model; from the stored record plus the start-mass report); R = 0, 1 undecided there; for the other fits the static scan can refute it or leave it compatible |
+| **B. All partial models.** W = every subset of the truth, plus a few extra predictors | stronger: on every partial model, true predictors' records above one half and nulls' below | weaker: the records must be taken on sparse models; reaching the truth is not needed | **refuted on all 28 fits, at every R, by the static scan** (on every truth lattice some true predictor's record is below one half on some partial model) |
 
 Using W = all models removes the run condition when the size cap is at least the number of predictors; our method's
 cap is 250, so for us it only nearly removes it. Theorem 2's assumptions do not imply that version; it fails in the
@@ -88,6 +88,9 @@ data?"**
 - **SNR 1.5 million-column fit:** use B fails there for R ≥ 2 already (stored record plus the start-mass report).
   What is shown is that any region containing the trap model is excluded; use A remains available and needs the
   logged re-run.
+- **Outcome of the static scan (added in revision 4):** use B is refuted on every fit (S1, S2 and million-column),
+  because correlated true predictors mask each other on partial models. Use A is not refuted; details in
+  `fable/PHASE1_EVIDENCE.md`.
 
 **Evidence from the stored fits** (table in `fable/PHASE1_EVIDENCE.md`).
 - **Successes.** In every success the reported median and highest-probability models equal the truth, although the
@@ -136,3 +139,8 @@ is under way. The logged re-runs await a cost quote and the owner's word.
      bounds and the logged re-run before it can be certified. The SNR 1.5 fit would be the documented exception.
    - Otherwise the paper leads with use A ("the band near the truth plus reaching the truth"), supported by the logged
      re-runs.
+   - **Outcome (revision 4):** the scan refutes use B on all 28 fits, so use A is the lead route. Still pending for
+     use A: a static extension of the scan (posterior mass and records on models with two or three extra nulls; no
+     sampler run), which decides whether use A can be certified at our sample sizes; and the logged re-run for the
+     occupancy side. The million-column inputs are purged around 2026-12-14, so any million-column re-run must be
+     approved early enough to finish before then, or its inputs rebuilt.
