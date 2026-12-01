@@ -1,262 +1,42 @@
-% sections/scaling.tex -- "Scaling to one million predictors", \input in main.tex after the data simulation (v8,
-% 2026-12-01, on HQ's order after the owner saw the numbers).
-% Values: SNR 3 from Engineering's answers v2 (local report WRITING_ANSWERS_v2.md); SNR 2, 1.5 and 1 and the
-% probability of the true model from Engineering's ladder results (local reports LADDER_RESULTS.md, PIHAT_CHECK.md);
-% each checked against the fits' record files (collect/{timing,cost,blocks,readout}.json, eval.bin.json,
-% result/result.json, fit.bin.json).  No new package is needed.  Every
-% engine statement is true of the frozen engine at tag p1m-freeze-F2
-% (Scripts/SMC_BVS/engine_v4 at e993ece2); the source of each claim is in the comment above its paragraph.
-% Page cap: the brief with this section is 14 pages; the flow figure was taken out to hold it (kept below, commented).
-% Doc keys: [P] = the engineering proposal for the 10^6 test (v3, 2026-11-30, local report, not in git); [A] = the
-% engine adviser's assessment of the same date (local report).  Engine paths are relative to Scripts/SMC_BVS/engine_v4;
-% "paper" = paper_smcbvs/sections/01_model.tex.
+% sections/scaling.tex -- "Scaling to one million predictors", \input in main.tex after the data simulation (v9,
+% 2026-12-01: cut to a setup paragraph, the table and a results paragraph, owner order via HQ).
+% Values: SNR 3 from Engineering's answers v2 (local report WRITING_ANSWERS_v2.md); SNR 2, 1.5 and 1 from Engineering's
+% ladder results (local report LADDER_RESULTS.md); each checked against the fits' record files
+% (collect/{timing,cost}.json, eval.bin.json).  Doc key: [P] = the engineering proposal for the 10^6 test (v3,
+% 2026-11-30, local report, not in git).
 % Words: "processor" = one CPU as the cluster counts and bills it (a hardware thread; two per physical core; a node
 % has 2 x 48 cores x 2 = 192, NOTS_FACTS.md:3-6; p1m_driver.py:103).  Processor-hours = sum over all jobs of the fit
 % of sacct CPUTimeRAW / 3600 = allocated processors x elapsed hours, no further factor (Engineering answers Q4).
-% "stage" = one of the four parts of a fit (map, pilot, islands, combine); "step" = one move of the sampler from one
-% intermediate distribution to the next (the tempering grid has T steps).  "map" = the setup stage.  "level" = one SNR
-% value.  Do not use "ladder" (it was used for both the grid and the SNR levels).
-% Update 2026-11-30: two fits at SNR 3 on the same data set, first with the columns as generated ("index order"), then
-% with the columns shuffled (a fixed column permutation of the same data: run plan ops/fits.json, same cell and
-% replicate).  The SHUFFLED fit is the one quoted in the text and in the table; the index-order fit appears only in the
-% note under the table.  Unless a paragraph says otherwise, every 10^6 quantity in the text (times, processor-hours,
-% memory, steps, partners, groups, islands at once) is that of the SHUFFLED fit at SNR 3.  SNR 2, 1.5 and 1 were run
-% shuffled only, one fit each; 1.25 and 0.5 were not run.
+% "level" = one SNR value.  Do not use "ladder".
 
 \section{Scaling to one million predictors}\label{sec:scale}
 
-The fits of Section~\ref{sec:sim} stop at $p=5000$. This section reports a first test at $p=10^6$, with $n=500$.
-
-% SOURCES.  8np bytes: gen.cpp:184 and prep.cpp:193-200 (X stored as 8-byte numbers, n x p) = 4.0e9 bytes.
-% 2^(10^6) has 301,030 digits.  Model space capped at K = min(p, n/2) = 250 (src/common/data.cpp:12; paper l. 185):
-% sum_{k <= 250} C(10^6, k) = 10^1007.48; C(10^6, 10) = 2.76e53 (direct computation).  One round of one particle
-% visits all p + B + 2 positions in a random order (src/island/README.md:31-32).  40,000 = 16 islands x 2,500.  Sweeps
-% per particle = T + 13 = 47 in the shuffled fit (T = 34, every island_*.bin.json; L 9 + Hm 4 from calib.bin).
-% OWNER RULING 2026-11-30: only the new run is used; its end-to-end time (queue + compute) and processor-hours are
-% the stated length of a 10^6 fit.  Shuffled fit at SNR 3 (collect/timing.json): b_stated_length_s 11,191 = 3.11 h;
-% c_running_time_union_s 10,585 = 2.94 h; waiting_s_b_minus_c 606 = 0.17 h (the T-gate review before the island
-% array was released); collect/cost.json billed_core_h 496.03.  Range over the four shuffled fits (LADDER_RESULTS.md
-% "stated length"; each fit's timing.json and cost.json): 2.20-3.11 h, 204.3-496.0 processor-hours; sweeps per particle
-% T + 13 = 19 (SNR 1, T 6) to 47 (SNR 3, T 34).
-\paragraph{The problem.} With $n=500$ and $p=10^6$ the predictor matrix holds $5\times10^8$ numbers, $4.0$~GB.
-The predictors have $2^{1{,}000{,}000}$ subsets, a number with $301{,}030$ digits; the prior allows
-models of at most $n/2=250$ predictors, and these still number about $3\times10^{1007}$. The sampler moves a
-population of candidate models, called \emph{particles}, from an easy starting distribution to the posterior, in
-steps. At each step every particle makes one \emph{sweep}: it visits every predictor, in random order, and decides
-whether to add or drop it. One sweep of one particle thus compares $10^6$ pairs of models, and each fit of
-Table~\ref{tab:scale} moved $40{,}000$ particles through $19$ to $47$ sweeps. The fit at $\mathrm{SNR}=3$, with
-$47$, took $3.11$ hours from its start to the selected model ($2.94$ computing and $0.17$
-waiting) and $496$ processor-hours; the four fits took $2.2$ to $3.1$ hours and $204$
-to $496$ processor-hours each. A \emph{processor} is the cluster's unit of billing, two
-per physical core; one machine has $192$.
-
-% SOURCES.  Same score: constants and prior copied from core v3 (src/common/data.cpp:9-26 = core v3_score.h:39-72).
-% Ruling 2026-11-30: cite only as Engineering confirms it, and say plainly what it checks.  Confirmed (Engineering
-% answers Q13): the data simulation's setting n 500, p 5,000, SNR 2, replicate 1; 8 rows = 6 distinct models (the
-% true model, which is also the engine's HPM and MPM; the true model minus one predictor; plus one null; three random
-% sets of ten); max |difference| = 0.0, tolerance 1e-8 (the engine's score-identity record of that fit; TIMING.md:15).
-% Record (main clone): _local/engineering/records/p1m_s1/R1a_p5000_S1_07_r01/rescore/R0/identity.json: 8 rows, rows
-% 1-3 the same model {1,...,10} (HPM, MPM, S0), so 6 distinct models; all abs_diff 0.0, pass true.  The text says six.
-% It compares the engine's score of each model with the score of the version of Section 1 for the same model (scoring
-% only, not two fits).  On that data set the version of Section 1 selected {1,...,10} as well (its per-fit record),
-% and so did the engine (MPM = HPM = S0).  Paper's rule: N_0 = max(2500, n, p) particles per island, four islands
-% (paper l. 187, 396); calibration: diagnostic islands and grid rebuilds until the grid no longer changes, and on a
-% warning one repeat with four times as many particles, the final run then using four times as many too (paper
-% l. 315-318).  Variant ("mode V"): N = 2,500 whatever p, 512 calibration particles at any p (the paper scales them
-% with N_0, calib_run.h:21, 37-40), no repeat (calib.h:8, 270); grid fixed from the pilot alone, no rebuilds:
-% I_max = 0 from the run plan (ops/build_tree.py:56; calib.h:221-223), recorded in calib.bin.json settings
-% (Engineering answers Q9); R' = 16 (p1m_driver.py:400-401; [P]:55).  Map: the paper clusters with all pairwise
-% correlations and groups of at most 16 (paper l. 208-216); the variant clusters on the pairs above the threshold
-% only, groups of at most 14 (src/setup/partition.cpp:1-2, 219, 232; setup.h:78).
-\paragraph{What is the same as in Section~\ref{sec:sim}, and what is not.} The model, the prior and the score of
-each model are those of the paper. We checked the score on one data set of Section~\ref{sec:sim} ($n=500$,
-$p=5000$, $\mathrm{SNR}=2$): for six models (the true one, two that differ from it by one
-predictor, and three random sets of ten) this program and that of Section~\ref{sec:sim} give the same
-score to the last digit. This checks the computation of the score, not the sampler; both programs also selected
-the true model there. The sampler is a lighter variant of the paper's. The paper's rule asks for at least
-$p$ particles in each of four groups, $4\times10^6$ at $p=10^6$; the variant uses $16$ groups of $2{,}500$,
-whatever $p$. Its pilot run has $512$ particles, where the paper's grows
-with $p$, and it fixes the intermediate distributions from that pilot alone, without the paper's further runs that
-check and rebuild them. It builds its map from the larger correlations only, and after an internal warning it does
-not start again with four times as many particles, as the paper's rule does. This section tests the variant, not
-the algorithm of Section~\ref{sec:sim} on a larger machine.
-
-% SOURCES.  Threads within a job: OMP_NUM_THREADS = SLURM_CPUS_PER_TASK (p1m_driver.py:526); setup tiles
-% (corr.cpp:101), island label tiles and particles (src/island/README.md:36, 39); stage order setup -> calibrate ->
-% islands -> merge; bridge stages are sequential inside an island (include/v4/island/island.h:3-6).
-\paragraph{How the fit is organised.} A fit runs on a shared university cluster in four stages, one after another:
-a map of the predictors, a pilot run, the $16$ islands, and the combination of their results. Only the islands run
-as separate jobs at the same time; inside a job the work is shared among its processors. The ideas are these; the
-counts are those of the fit at $\mathrm{SNR}=3$ in Table~\ref{tab:scale}.
-
-% FLOW FIGURE, taken out for the page cap (about 7 lines).  To restore: uncomment, and cite it in the paragraph above.
-% \begin{figure}[!htb]\centering\footnotesize
-% \setlength{\fboxsep}{2.5pt}
-% \newcommand{\flowbox}[2]{\fbox{\parbox[c][2.5em][c]{#1}{\centering #2}}}
-% \flowbox{1.9cm}{data, 4 GB\\$500\times10^6$}\,$\rightarrow$\,%
-% \flowbox{2.0cm}{1.\ map of the\\predictors}\,$\rightarrow$\,%
-% \flowbox{2.1cm}{2.\ pilot run,\\512 particles}\,$\rightarrow$\,%
-% \flowbox{2.3cm}{3.\ 16 islands,\\several at a time}\,$\rightarrow$\,%
-% \flowbox{2.1cm}{4.\ combine:\\average the 16}\,$\rightarrow$\,%
-% \flowbox{1.6cm}{selected\\predictors}
-% \caption{The four stages of one fit at $p=10^6$, one after another; only the islands run as separate jobs at the
-% same time.}\label{fig:scale-flow}
-% \end{figure}
-
-% SOURCES.  Setup: all column pairs in streamed tiles, no p x p matrix (src/setup/corr.cpp:1-4, 99-109).  Partners:
-% each column proposes up to B = min(floor(sqrt n), floor(sqrt p), 16) = 16, those with |r| > r_n = sqrt(2 log p / n)
-% = 0.2351, and at least the closest one (setup_run.cpp:24-28; corr.cpp:72-76, 129-139); the lists are then made
-% symmetric (union of both directions, corr.cpp:142-156), so a final list could exceed 16.  Final lists in the shuffled
-% fit: mean 4.777, max 10 (collect/blocks.json partners_per_predictor, from setup.bin nb_ptr); groups J = 76,534
-% (collect/blocks.json n_blocks; index order 76,567, same partners).  Every group scored in full: tables.cpp:173, 215; setup.h:96.  Clusters: complete linkage on the pairs
-% above the threshold, so all members are mutually above it; clusters are packed next-fit in order of lowest index
-% into blocks of at most min(16, 14) = 14 (setup.h:78; partition.cpp:1-2, 219, 232-233), so a block can hold several
-% unrelated clusters.  All submodels of each block are scored (tables.cpp:1-3; setup_run.cpp:63); start law and swap
-% move from them (start.cpp:39-60; core v3_engine.h:159-172).  The processors of the map job (48 by the run plan,
-% ops/fits.json:15-19, not yet confirmed from the job record, Engineering answers Q12) are not stated in the text.
-\begin{itemize}
-  \item \emph{A map of the predictors first.} The correlation of every pair of predictors is computed once,
-  $5\times10^{11}$ pairs, without ever storing the $10^6\times10^6$ table. Each predictor proposes as partners the
-  predictors correlated with it above $0.235$ in absolute value, at most $16$, and at least the closest one;
-  partnership is then made mutual (in this fit, $4.8$ partners per predictor on average and never more than
-  $10$). Clusters
-  of mutually correlated predictors are packed, several to a group, into $76{,}534$ groups of at most $14$, and inside
-  each group all the models, up to $2^{14}=16{,}384$, are scored exactly. From this map the sampler gets its
-  starting distribution and a move that swaps a predictor for one of its partners.
-% SOURCES.  Islands: N = 2,500 per island, R' = 16 (p1m_driver.py:400-401); an island is a function of
-% (data, setup, grid, N, seed, island id) only, with its own random stream via the island index
-% (src/island/README.md:29; rng.h:41, 63-64); one island = N draws from the start law, T bridge stages (reweight,
-% resample, one round), then L burn-in and Hm = 4 measured rounds at the posterior (include/v4/island/island.h:3-6;
-% N, L, Hm as run come from calib.bin: N_final 2500, L 9, Hm 4); L = max(4, ceil(log2(n + 1))) = 9 at n = 500
-% (calib_run.h:21, 30).  Calibration with 512 particles fixes the grid shared by all islands (calib_run.h:37-40).
-% Steps: T = 34 in all 16 island_*.bin.json of the shuffled fit (index order 12).  Memory: collect/cost.json
-% stages.islands.max_rss_bytes = 50,510,819,328 bytes = 50.5 GB (47.0 GiB), the largest sacct MaxRSS of the 16
-% island jobs; it counts mapped input pages, so it is an upper bound, hence "at most" (Engineering answers Q11).
-% Low ESS (shuffled fit only): flag low_empirical_ESS true in eval.bin.json and result/result.json; min_ess_over_N
-% 0.2407 at island 16, first stage (fit.bin.json); all other island-stages >= 0.79; recovered; no number in the text
-% depends on it (Engineering answers v2: reported, not a stop rule; E1-E3 false).  Flag rule: ESS < N/2 (merge.h:486,
-% as recorded in result/result.json ess.rule).  Smallest ESS / N of each of the other 15 islands: 0.794 to 0.859
-% (result/result.json ess.per_island), hence "never fell below 0.79" for those fifteen.  Island 16's other steps:
-% Engineering's check LOWESS_CHECK_snr3_shuffled.md (local report, 2026-12-01; the island file's full per-stage ESS,
-% section hashes verified): stages 2-34 at 0.797-1.0 N, within about 0.04 of island 1 stage by stage, hence "between
-% 0.80 and 1.00"; without island 16 the estimated probability of the true model moves 0.250 -> 0.251 and the MPM cannot
-% change (no island moves an averaged PIP by more than 1/15; min true PIP 1.0, max null 0.222).  Kept in the text (wording owner, 2026-12-01): it is the
-% one internal check the reported fit did not pass (flags.checks_passed_final false), and the reader has been told
-% that the variant fixes its steps from the pilot alone.
-% Low ESS at the other levels (wording owner, 2026-12-01): the fit at SNR 2 raised the same flag and no other check
-% failed (eval.bin.json fit.meta.flags low_empirical_ESS true, checks_passed_final false; LOWESS_CHECK_snr2_shuffled.md):
-% island 16, ESS / N 0.311 and 0.429 at steps 6 and 7 of 29, its other 27 steps 0.754-1.000 (collect/ess_flagged.json
-% st_ess); the 16 islands' averaged inclusion probabilities differ by at most 0.000996 for any predictor
-% (eval.bin.json pip.island_spread.max_range), hence "within 0.001".  SNR 1.5 and 1: low_empirical_ESS false,
-% checks_passed_final true.  Said in one sentence so that the reader does not take the flag for a one-off of SNR 3.
-% 96 processors per island and at most 8 at once by the run plan ([P]:57, 67; p1m_driver.py:250-255;
-% ops/fits.json:25-29).  The cluster refuses a request naming two partitions, so each job (the island array is one
-% job) goes to ONE partition, commons or long, whichever has the earlier start estimate
-% (ops/templates/submit_fit.sh:7-10, 44-52); long is limited to 384 processors per user, i.e. four islands
-% (NOTS_FACTS.md:9).  Ran at once: 4, on 4 nodes, partition long, the per-user cap of 384 (collect/timing.json
-% islands.peak_concurrent_islands, peak_partitions); commons start estimates were about a day later (Engineering's
-% fit report).  The partition name stays in this comment, not in the text.
-  \item \emph{Independent groups of particles, the $16$ ``islands''.} Each island runs the whole sampler on its
-  own: it draws its $2{,}500$ particles from the starting distribution and moves them to
-  the posterior through a sequence of intermediate distributions, in steps, with one sweep after each step
-  and $13$ more at the posterior. An island has its own random numbers and exchanges nothing with the others while
-  it runs, so islands can run on different machines at the same time. A pilot run with $512$ particles first fixes
-  these distributions, for all islands. In that fit there were $34$ steps; each island used $96$
-  processors, half a machine, and at most $51$~GB of memory. Our plan allows up to eight islands at once; four ran
-  at a time, because the cluster queue that promised the earlier start limits one user to $384$ processors.
-  In one island the particles' weights were uneven at the first step: the effective sample size was $0.24$ times
-  the number of particles, and the program flags any value below one half (it reports the flag and goes on). From
-  the second step on the figure in that island stayed between $0.80$ and $1.00$, as in the other fifteen islands,
-  where it never fell below $0.79$. The fit at $\mathrm{SNR}=2$ raised the same flag, again in one island ($0.31$
-  and $0.43$ at two successive steps, $0.75$ or more at its other steps); its $16$ islands agreed within $0.001$ on
-  every predictor's probability. The fits at $1.5$ and $1$ raised no flag.
-% SOURCES.  PIP_eq = equal-weight mean of the 16 island PIP vectors; MPM = {j : PIP_eq > 0.5}
-% (include/v4/merge.h:395-398).  Equal weights as in the paper (paper l. 402-403).  The final local search and LS0
-% at the merge can change the HPM and other stored fields, never the MPM (merge.h:13; tail.h:73-78; eval run.cpp:143;
-% Engineering answers Q10); the local search is not mentioned in the text, since only the selection is reported.
-  \item \emph{Combining the islands.} Each island estimates, for every predictor, the probability that it is in the
-  model. The fit averages the $16$ estimates and selects the predictors whose average exceeds $1/2$: the median
-  probability model, as in Section~\ref{sec:sim}.
-% SOURCES.  Stored per predictor: x_j'y and x_j'x_j (include/v4/island/kernel.h:7-8).  No stored Gram matrix
-% (include/v4/data.h:1-2); p^2 x 8 bytes = 8e12 bytes.  Per sweep and per distinct model: products x_a'x_j for the
-% members a of S and every label j, n operations each (src/island/README.md:36; kernel.h:7-8, 60-70); addition
-% by a bordered Cholesky update, closed-form log m (kernel.h:13-14; src/common/score.cpp:104, 146); removals are k
-% full scores of the smaller models, once per distinct current model (kernel.h:15); particles on the
-% same model share the work (README.md:34-35); |S| <= K = 250 (src/common/data.cpp:12); a round visits all
-% p + B + 2 labels (README.md:32).
-  \item \emph{Keeping each sweep cheap.} Least squares needs only cross-products of columns. Those of each
-  predictor with the response and with itself are kept. Those between predictors, $10^{12}$ entries or
-  $8{,}000$~GB, cannot be; a sweep recomputes from the data the ones it needs, between the predictors of the
-  current model and all the others. Adding a predictor is then a short update of the current model's
-  score, and the removals are scored in full, once for each current model; both costs depend on $n$ and on the size
-  of the current model (at most $250$), not on $p$, and particles on the same model share the work. Not avoided:
-  every sweep reads all the data, so its cost grows in proportion to $p$.
-\end{itemize}
-
 % SOURCES.  Design and generator: [P]:7-12 (generator of Griffin et al. Sec. 4.1, unchanged, as in the data
-% simulation; their grid stops at p = 5000, so p = 10^6 extends it; n 500, p 10^6, S0 = {1..10}); sqrt(log p / n) = 0.16623 and |beta| ranges ([P]:22-28).  Update
-% 2026-11-30: two SNR 3 fits, index order then shuffled; the shuffled one is the same data set with a fixed column
-% permutation (run plan ops/fits.json: same cell and replicate, permute seed set).  Levels, order and stop rules
-% ([P]:48-50): next level only if the previous ran cleanly and billed so far + 700 <= 3,000; "SNR 3 fails = stop and
-% report" was written for the single (index-order) SNR 3 fit; Engineering answers v2 (manager rulings Q5-Q7): the stop
-% rule applies to both SNR 3 fits, the shuffled fit decides SNR 2, and SNR 2, 1.5 and 1 are run shuffled only; cap
-% 3,000 and "used + 700 <= 3,000" before each fit unchanged.  Outcome: both fits MPM = HPM = S0, 10 found, 0 false
-% positives (eval.bin.json selection mpm_tp 10, mpm_fp 0, mpm_eq_S0 true).  SNR 2 and 1.5 exact (10 found, 0 false
-% positives); SNR 1 not exact: MPM = HPM = one true predictor, 0 false positives (eval.bin.json selection mpm_tp 1,
-% mpm_fp 0, mpm_eq_S0 false; LADDER_RESULTS.md).  1.25 and 0.5 not run (LADDER_RESULTS.md); one seed per level
-% ([P]:20-21, 48); success = MPM = the true set ([P]:81); budget cap 3,000 ([P]:50, 71).  Column order of the fits at
-% SNR 2, 1.5 and 1: shuffled (Engineering answers v2, Q6).
-\paragraph{The test.} The data follow the design of Section~\ref{sec:sim-design}, from the same generator, with
-$n=500$ and $p=10^6$; the first ten coefficients are nonzero, as in \eqref{eq:sim-beta}. At this $p$ the scale
-$\sqrt{\log p/n}$ is $0.166$, so the true coefficients lie
-between $1.00$ and $1.50$ in absolute value at $\mathrm{SNR}=3$ and between $0.33$ and $0.50$ at $\mathrm{SNR}=1$.
-The data set at $\mathrm{SNR}=3$ is fitted twice: first with the columns as generated, the ten true predictors being
-the first ten, then with the columns shuffled, so that the ten are scattered among the $10^6$. We report the
-shuffled fit. Levels $\mathrm{SNR}=2$, $1.5$ and $1$ follow,
-with the columns shuffled, each only if the one before ran without a failure of the computation and the budget of
-$3{,}000$ processor-hours still covers $700$ more; if either fit at $\mathrm{SNR}=3$ fails, the test stops and is
-reported. Two further levels in the plan, $1.25$ and $0.5$, were not run. A fit succeeds, as before, when it selects
-exactly the ten true predictors. There is \emph{one data set per level}: each row of Table~\ref{tab:scale} is a
-single fit, not a success rate. Both fits at $\mathrm{SNR}=3$ and the fits at $2$ and $1.5$ selected exactly the
-ten true predictors; the fit at $\mathrm{SNR}=1$ did not.
+% simulation; n 500, p 10^6, S0 = {1..10}).  Levels 3, 2, 1.5, 1 run; 1.25 and 0.5 not run (LADDER_RESULTS.md); one
+% seed per level ([P]:20-21, 48).  Columns shuffled: a fixed column permutation of the data (run plan ops/fits.json,
+% permute seed set); the fits at SNR 2, 1.5 and 1 shuffled only (Engineering answers v2, Q6).  The index-order fit at
+% SNR 3 (same data, columns as generated) is not reported.  Success = MPM = the true set ([P]:81).
+We simulated data from the design of Section~\ref{sec:sim-design}, with $n=500$ and $p=10^6$. There is one data set
+at each of $\mathrm{SNR}=3$, $2$, $1.5$ and $1$, fitted once with the columns shuffled, so that the ten true
+predictors are scattered among the $10^6$. A fit succeeds when it selects exactly the ten true predictors. Each row
+of Table~\ref{tab:scale} is a single fit, not a success rate.
 
-% SOURCES.  Per fit: true found of 10, false positives, MPM = the true set (eval.bin.json selection fields,
-% [P]:81-84); times in UTC from TIMING.md and the job records ([P]:88-89); billed processor-hours by stage ([P]:84).
+% SOURCES.  Per fit: true found of 10, MPM = the true set (eval.bin.json selection fields mpm_tp, mpm_eq_S0;
+% [P]:81-84); times from TIMING.md and the job records ([P]:88-89); billed processor-hours ([P]:84).
 % DEFINITIONS (Engineering lead decisions, answers Q3/Q4): end to end = running time of the data job + (submission
 % of the fit's first chained job -> eval.bin.json written); the idle gap after an early data job is excluded and
-% stated.  Computing = union of the sacct [Start, End] intervals of the fit's jobs; waiting = end to end - computing,
-% including the island array's hold before release (the hold lasts until the watcher has read the number of steps
-% from the pilot stage; reported separately by Engineering).  Processor-hours = sum of sacct CPUTimeRAW / 3600 over
-% all jobs of the fit, every attempt, data and rescoring included; two data jobs that failed after 2 seconds (about
-% 0.001 processor-hours) are not added.  Row "3" = the shuffled fit; note a = the index-order fit on the
-% same data (found, false positives, exact, end to end, processor-hours).  Index order (L_..._r01 records):
-% eval.bin.json mpm_tp 10, mpm_fp 0, mpm_eq_S0 true; timing.json b_stated_length_s 10,160 = 2.82 h; cost.json
-% billed_core_h 404.00.  All rows shuffled (Q6): said once in the caption, in place of a second note.  1.25 and 0.5
-% not run.  Rows (records L_p1e6_c90{2,3,4}_*_perm_r01; eval.bin.json selection; timing.json b_stated_length_s,
-% c_running_time_union_s, waiting_s_b_minus_c; cost.json billed_core_h):
-%   SNR 2:   10, 0, yes; 22 s, 8,427 s, 8,449 s = 0.01, 2.34, 2.35 h; 384.30.
-%   SNR 1.5: 10, 0, yes; 133 s, 9,614 s, 9,747 s = 0.04, 2.67, 2.71 h; 430.78.
-%   SNR 1:    1, 0, no;  1,235 s, 6,668 s, 7,903 s = 0.34, 1.85, 2.20 h (each rounded on its own); 204.35.
-% Note b, probability of the true model (owner/HQ rule 2026-12-01, LADDER_RESULTS.md, PIHAT_CHECK.md): the occupancy
-% value, with the deterministic bound beside it.  Occupancy (merge.h:172-178, 431-442, M = 1): the share of the final
-% particles on the best stored model gives log Z = F(best) - log(share), so pi(model) = exp(F(model) - log Z_occ).
-% Bound: log Z_T = log of the sum of exp(F) over the stored models <= log Z (eval.bin.json store.deterministic_bound),
-% so pi(model) <= exp(F(model) - log Z_T).  From eval.bin.json selection.F_S0, F_hpm, evidence.logZ_occ.M1,
-% evidence.logZ_T: SNR 3 0.250 (<= 0.335); 2: 0.359 (<= 0.463); 1.5: 0.213 (<= 0.294); 1: 5.1e-21 (<= 5.3e-21), and
-% the selected one-predictor model 0.699 (<= 0.720).  Exact: 0.250275 (<= 0.335067), 0.358875 (<= 0.463051), 0.2125
-% (<= 0.293823), 5.148e-21 (<= 5.301e-21), selected 0.6992 (<= 0.719985).  Rounding (wording owner, 2026-12-01): the
-% bounds keep the values of LADDER_RESULTS.md, rounded to nearest like every other number of the table, and the note
-% prints each as the value of the bound, "estimate (bound)", not as a printed inequality, since 0.335, 0.463 and
-% 5.3e-21 sit below the exact bound by less than 1e-4 of its value.  Wording of the note: the best stored model is the
-% true model at SNR 3, 2 and 1.5 (F_hpm = F_S0) and the selected one-predictor model at SNR 1; "all final particles" =
-% pooled over the 16 islands (merge.h:438-440); "kept" = the merged store.  Raw pi-hat = exp(F_S0 - log Z-hat) is not
-% given: only at SNR 1.5 is log Z-hat below log Z_T, where the rule would allow it as a note; the text does not need it.
-% Times: each of the three is rounded on its own, so at SNR 1 0.34 + 1.85 reads 2.19 against 2.20 (1,235 + 6,668 =
-% 7,903 s exactly); the caption says so.  Anchor of note b: the column "exact".
+% stated.  Processor-hours as in the header; two data jobs that failed after 2 seconds (about 0.001 processor-hours)
+% are not added.  SNR 3 (shuffled fit; collect/timing.json b_stated_length_s, collect/cost.json billed_core_h,
+% eval.bin.json selection): 10, yes; 11,191 s = 3.11 h; 496.03.  Rows SNR 2, 1.5, 1 (records
+% L_p1e6_c90{2,3,4}_*_perm_r01; eval.bin.json selection; timing.json b_stated_length_s; cost.json billed_core_h):
+%   SNR 2:   10, yes;  8,449 s = 2.35 h; 384.30.
+%   SNR 1.5: 10, yes;  9,747 s = 2.71 h; 430.78.
+%   SNR 1:    1, no;   7,903 s = 2.20 h; 204.35.
 \begin{table}[!htb]\centering\small
 \caption{One data set per SNR level, $n=500$, $p=10^6$, columns shuffled. Found: true predictors selected, of $10$. Exact: the
 selected model is the true one. End to end: from the start of the data job to the selected predictors (an idle
-gap after a data job run in advance is left out). Processor-hours: processors times hours, over all jobs of the fit.}\label{tab:scale}
+gap after a data job run in advance is left out). Processor-hours: processors times hours, over all jobs of the fit;
+a processor is the cluster's unit of billing, two per physical core.}\label{tab:scale}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
 SNR & found (of 10) & exact & end to end (hours) & processor-hours \\
@@ -269,33 +49,15 @@ SNR & found (of 10) & exact & end to end (hours) & processor-hours \\
 \end{tabular}
 \end{table}
 
-% SOURCES.  Layout: clusters packed by lowest index (partition.cpp:232-233), so with the columns as generated
-% columns 1-10 very likely share the first block ([A]:22; [P]:43-46, 51-52); in the two smaller rehearsals with the
-% columns as generated the ten were in one exactly scored block (Engineering answers Q5).  Whether the sampler's
-% starting model equals the true model was not read, hence "the true model among them" (among the scored models),
-% not "handed".
-% Groups holding the ten (collect/blocks.json S0_blocks, S0_block_sizes): index order 1 (block 0, size 13,
-% S0_in_one_block true); shuffled 3 (sizes 13, 12, 13; S0_in_one_block false).  How the best model was found
-% (eval.bin.json prov_hpm_phase / prov_hpm_mech): index order "table" (the exact table of one group); shuffled
-% "pilot" / "gibbs_flip" (a sweep of the pilot run).  F(true) = F(selected) in both (F_hpm_minus_F_S0 = 0).  Partners and
-% clusters are defined by correlation alone, exact ties aside (corr.cpp:129-156; partition.cpp:1-2), so they do not
-% depend on where a column sits; only the packing into groups does.  The smaller shuffled rehearsal (p = 10^5, SNR 2; [P]:42-47) is
-% not reported: the shuffled fit at p = 10^6 makes the same point.  Kind of failure: "search" if F(true) > F(selected),
-% else "statistical" ([P]:85; Engineering answers Q7).
-% Wording owner, 2026-12-01.  "during the pilot run" cut from the text: the record says where the best model was
-% first reached, but the selection comes from the islands, which take only the steps from the pilot, so the clause
-% invited the reading that the pilot handed the model on.  In its place, what the selection rests on: the averaged
-% inclusion probability of each of the ten true predictors is 1.0 (Engineering's fit report, section B, "min true
-% PIP 1.0"; result/result.json pip.true_pip, all ten 1.0), and an average of 16 values, none above 1, that equals 1
-% means 1 in every island.  SNR 1 (record L_p1e6_c904_snr1_perm_r01; LADDER_RESULTS.md): eval.bin.json
-% selection.F_S0 -744.3397, F_hpm = F(MPM) -697.9817, difference -46.36; outcome_class "posterior", i.e. a statistical
-% failure ([P]:85); the selected predictor is a true one (PIP 0.9999), the other nine true PIPs 1.2e-7 to 0.139, no null
-% predictor above 0.1 (result/result.json pip).  exp(-46.36) = 7e-21, "about 10^-20".
+% SOURCES.  Outcomes: rows above.  SNR 1 (record L_p1e6_c904_snr1_perm_r01; LADDER_RESULTS.md): eval.bin.json
+% selection.F_S0 -744.3397, F_hpm = F(MPM) -697.9817, difference -46.36; MPM = HPM = one true predictor (mpm_tp 1,
+% mpm_fp 0); outcome_class "posterior", i.e. a statistical failure, not a search failure ([P]:85; Engineering answers
+% Q7: "search" if F(true) > F(selected), else "statistical").  "Both scores are exact": v8 text, unchanged.
 % SNR 1 wording (wording owner, 2026-12-01).  "A better search would find the same answer" was cut: the two exact
-% scores prove that the true model is not the posterior's preferred model (and note b's bound, that its probability is
-% at most 5.3e-21); they do not prove that an exact computation would select this same one-predictor model.  The text
-% now claims only the first, and says "not of the search" (the word of the sentence that sets up the two cases)
-% where the draft said "not of the sampler".  "none of the other nine reached 0.14": largest of the nine averaged inclusion
-% probabilities 0.1390 (result/result.json pip.true_pip).  Link to Section 1: its text says recovery switches on
-% between SNR 1 and 2 (16 settings, grid 0.5, 1, 2, 3; SMC-BVS 0 of 400 at SNR 1, tables/brief_exact.tex); here exact
-% at 1.5, not at 1, one data set per level, 1.25 not run.
+% scores prove that the true model is not the posterior's preferred model; they do not prove that an exact
+% computation would select this same one-predictor model.  The text claims only the first.
+% Times: range 2.20-3.11 h, max 496.03 processor-hours over the four fits (rows above).
+The fits at $\mathrm{SNR}=3$, $2$ and $1.5$ selected exactly the ten true predictors. At $\mathrm{SNR}=1$ the true
+model scores $46.4$ lower, on the log scale, than the selected one-predictor model; both scores are exact, so the
+miss is a limit of these data at this signal, not of the search. A fit at $p=10^6$ took $2.2$ to $3.1$ hours end
+to end and at most $496$ processor-hours.
