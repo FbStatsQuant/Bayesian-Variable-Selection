@@ -3,7 +3,7 @@ import SmcBvs.Probability.SubExp
 import SmcBvs.Model.Data
 
 /-!
-# B1: single-coordinate sub-Gaussianity ⇒ `𝓔₁`, `(b)`, `(c)` (probability part of L-DES)
+# B1: single-coordinate sub-Gaussianity ⇒ `𝓔₁`, `(b)` (probability part of L-DES)
 
 Source: `Theory_work/Wave3/W3-DIST/work/E_bridges/B1.md` (statement l.13–19, proofs below it);
 target `STATEMENT.md:346-350`.  The sources' `K` is the paper's `L`.
@@ -18,8 +18,8 @@ Probabilities of data events are the (outer) measure of the sets `{X | …}`.
 
 * `B1a_one_le`, `B1a_col`, `B1a_prob`: (a) (`K ≥ 1`; one coordinate; `P(𝓔₁ᶜ) ≤ 4p exp(−c₁ n/K⁴)`, `c₁ = 1/576`, `n ≥ 3`).
 * `B1b_*`: (b) (`p_ret = p`, `supp θ* = supp β*`, `𝓔₁ ⊆ 𝒟_n` for `p ≥ 2`; deterministic on `𝓔₁`).
-* `B1c_*`, `B1c`: (c) the bounds on `‖μ‖²`, `‖θ*‖²` and `(‖μ‖²+‖θ*‖²)/n` (deterministic on `𝓔₁`); the
-  variational formula `L_{S₀} ≤ (‖μ‖²+‖θ*‖²)/n` is not part of this file.
+* (c) is not used at LOCK v1.1 (it needs the old `a:th-bs`, `b_j ≤ b̄`); its replacement on Theorem 1's chain is
+  BRIDGE Lemma BR, `Design/BR.lean`. `muVec` (`μ = C Xʳ β*`) and `thetaVec` (`θ* = D_x β*`) stay here.
 
 Status: PROVED (CP2, W1); no axioms.
 -/
@@ -285,136 +285,7 @@ lemma norm_sq_col (hn : 2 ≤ n) (D : Data n p) (j : Fin p) :
   rw [h]
   field_simp
 
-/-- Centred column `C x^r_j` as a vector of `ℝⁿ` with the Euclidean norm. -/
-def colVec (D : Data n p) (j : Fin p) : EuclideanSpace ℝ (Fin n) :=
-  WithLp.toLp 2 (fun i => xcol D j i - xbar D j)
-
-lemma toLp_muVec (D : Data n p) (β : Fin p → ℝ) :
-    WithLp.toLp 2 (muVec D β) = ∑ j, β j • colVec D j := by
-  ext i
-  simp [muVec, colVec]
-
-lemma norm_colVec_le (Px : Measure (Fin p → ℝ)) (hv : ∀ j, 0 < colVar Px j) (hn : 2 ≤ n)
-    {D : Data n p} (hD : D ∈ E1D Px n) (j : Fin p) :
-    ‖colVec D j‖ ≤ Real.sqrt (2 * ((n : ℝ) - 1)) * Real.sqrt (colVar Px j) := by
-  have hn2 : (2 : ℝ) ≤ n := by exact_mod_cast hn
-  rw [← Real.sqrt_mul (by linarith)]
-  refine Real.le_sqrt_of_sq_le ?_
-  rw [EuclideanSpace.real_norm_sq_eq]
-  have e : ∑ i, (colVec D j i) ^ 2 = ∑ i, (xcol D j i - xbar D j) ^ 2 := rfl
-  rw [e, norm_sq_col hn D j]
-  have h2 := (hD j).2
-  rw [← dcol_sq_div] at h2
-  have hd : dcol D j ^ 2 ≤ 2 * colVar Px j := by
-    have := (div_le_iff₀ (hv j)).1 h2; linarith
-  have hn1 : (0 : ℝ) ≤ (n : ℝ) - 1 := by linarith
-  calc ((n : ℝ) - 1) * dcol D j ^ 2 ≤ ((n : ℝ) - 1) * (2 * colVar Px j) :=
-        mul_le_mul_of_nonneg_left hd hn1
-    _ = 2 * ((n : ℝ) - 1) * colVar Px j := by ring
-
-/-- **B1(c), `‖μ‖`** (`B1.md` l.17–18, first bound): on `𝓔₁`, with `|supp β*| ≤ s` and
-`|β*_j|·sd(x_j) ≤ b̄σ*` (reader (A5)),  `‖μ‖² ≤ 2 s² b̄² σ*² (n−1)`. -/
-theorem B1c_mu_sq (Px : Measure (Fin p → ℝ)) (hv : ∀ j, 0 < colVar Px j) (hn : 2 ≤ n)
-    {D : Data n p} (hD : D ∈ E1D Px n)
-    (β : Fin p → ℝ) {s : ℕ} (hsupp : (Finset.univ.filter fun j => β j ≠ 0).card ≤ s)
-    {bbar σ : ℝ} (hb : 0 ≤ bbar) (hσ : 0 ≤ σ)
-    (hA5 : ∀ j, |β j| * Real.sqrt (colVar Px j) ≤ bbar * σ) :
-    ∑ i, muVec D β i ^ 2 ≤ 2 * (s : ℝ) ^ 2 * bbar ^ 2 * σ ^ 2 * ((n : ℝ) - 1) := by
-  have hn2 : (2 : ℝ) ≤ n := by exact_mod_cast hn
-  have hnorm := norm_colVec_le Px hv hn hD
-  obtain ⟨M, hM⟩ : ∃ M : ℝ, M = Real.sqrt (2 * ((n : ℝ) - 1)) * (bbar * σ) := ⟨_, rfl⟩
-  have hM0 : 0 ≤ M := by rw [hM]; exact mul_nonneg (Real.sqrt_nonneg _) (mul_nonneg hb hσ)
-  have hterm : ∀ j, |β j| * ‖colVec D j‖ ≤ if β j ≠ 0 then M else 0 := by
-    intro j
-    by_cases h : β j = 0
-    · simp [h]
-    · simp only [h, ne_eq, not_false_eq_true, ite_true]
-      calc |β j| * ‖colVec D j‖ ≤ |β j| * (Real.sqrt (2 * ((n : ℝ) - 1)) * Real.sqrt (colVar Px j)) :=
-            mul_le_mul_of_nonneg_left (hnorm j) (abs_nonneg _)
-        _ = Real.sqrt (2 * ((n : ℝ) - 1)) * (|β j| * Real.sqrt (colVar Px j)) := by ring
-        _ ≤ M := by rw [hM]; exact mul_le_mul_of_nonneg_left (hA5 j) (Real.sqrt_nonneg _)
-  have hsum : ‖WithLp.toLp 2 (muVec D β)‖ ≤ (s : ℝ) * M := by
-    rw [toLp_muVec]
-    refine (norm_sum_le _ _).trans ?_
-    calc ∑ j, ‖β j • colVec D j‖ = ∑ j, |β j| * ‖colVec D j‖ :=
-          Finset.sum_congr rfl fun j _ => by rw [norm_smul, Real.norm_eq_abs]
-      _ ≤ ∑ j, (if β j ≠ 0 then M else 0) := Finset.sum_le_sum fun j _ => hterm j
-      _ = ((Finset.univ.filter fun j => β j ≠ 0).card : ℝ) * M := by
-          rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul]
-      _ ≤ (s : ℝ) * M := mul_le_mul_of_nonneg_right (by exact_mod_cast hsupp) hM0
-  have e : ∑ i, muVec D β i ^ 2 = ‖WithLp.toLp 2 (muVec D β)‖ ^ 2 := by
-    rw [EuclideanSpace.real_norm_sq_eq]
-  have hM2 : M ^ 2 = 2 * ((n : ℝ) - 1) * (bbar * σ) ^ 2 := by
-    rw [hM, mul_pow, Real.sq_sqrt (by linarith)]
-  have h3 : ‖WithLp.toLp 2 (muVec D β)‖ ^ 2 ≤ ((s : ℝ) * M) ^ 2 :=
-    pow_le_pow_left₀ (norm_nonneg _) hsum 2
-  rw [e]
-  refine h3.trans (le_of_eq ?_)
-  rw [mul_pow, hM2]; ring
-
-/-- **B1(c), `‖θ*‖`** (`B1.md` l.18): on `𝓔₁`, `‖θ*‖² ≤ 2 s b̄² σ*²`. -/
-theorem B1c_theta_sq (Px : Measure (Fin p → ℝ)) (hv : ∀ j, 0 < colVar Px j)
-    {D : Data n p} (hD : D ∈ E1D Px n)
-    (β : Fin p → ℝ) {s : ℕ} (hsupp : (Finset.univ.filter fun j => β j ≠ 0).card ≤ s)
-    {bbar σ : ℝ}
-    (hA5 : ∀ j, |β j| * Real.sqrt (colVar Px j) ≤ bbar * σ) :
-    ∑ j, thetaVec D β j ^ 2 ≤ 2 * (s : ℝ) * bbar ^ 2 * σ ^ 2 := by
-  have hterm : ∀ j, thetaVec D β j ^ 2 ≤ if β j ≠ 0 then 2 * (bbar * σ) ^ 2 else 0 := by
-    intro j
-    by_cases h : β j = 0
-    · simp [thetaVec, h]
-    · simp only [h, ne_eq, not_false_eq_true, ite_true]
-      have := (hD j).2
-      rw [← dcol_sq_div] at this
-      have hd : dcol D j ^ 2 ≤ 2 * colVar Px j := by
-        have := (div_le_iff₀ (hv j)).1 this; linarith
-      have hsq : (|β j| * Real.sqrt (colVar Px j)) ^ 2 ≤ (bbar * σ) ^ 2 :=
-        pow_le_pow_left₀ (by positivity) (hA5 j) 2
-      have e : (|β j| * Real.sqrt (colVar Px j)) ^ 2 = β j ^ 2 * colVar Px j := by
-        rw [mul_pow, sq_abs, Real.sq_sqrt (hv j).le]
-      unfold thetaVec
-      rw [mul_pow]
-      nlinarith [sq_nonneg (β j)]
-  calc ∑ j, thetaVec D β j ^ 2 ≤ ∑ j, (if β j ≠ 0 then 2 * (bbar * σ) ^ 2 else 0) :=
-        Finset.sum_le_sum fun j _ => hterm j
-    _ = ((Finset.univ.filter fun j => β j ≠ 0).card : ℝ) * (2 * (bbar * σ) ^ 2) := by
-        rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul]
-    _ ≤ (s : ℝ) * (2 * (bbar * σ) ^ 2) :=
-        mul_le_mul_of_nonneg_right (by exact_mod_cast hsupp) (by positivity)
-    _ = 2 * (s : ℝ) * bbar ^ 2 * σ ^ 2 := by ring
-
-/-- **B1(c), `(E; M_E)`, `(C; M_C)`, `(L₀; M_E + M_C)` in units of `σ*²`** (`B1.md` l.17–19): with
-`M_E = 2s²b̄²`, `M_C = 2sb̄²`, on `𝓔₁` (and `n ≥ 2`):
-`‖μ‖² ≤ n·M_E σ*²`, `‖θ*‖² ≤ n·M_C σ*²`, and `(‖μ‖²+‖θ*‖²)/n ≤ (M_E+M_C) σ*²`. (The remaining inequality
-`L_{S₀} ≤ (‖μ‖²+‖θ*‖²)/n` of `B1.md` l.19 is the variational formula of `API_CARDS.md`, not in this file.) -/
-theorem B1c (Px : Measure (Fin p → ℝ)) (hv : ∀ j, 0 < colVar Px j) (hn : 2 ≤ n)
-    {D : Data n p} (hD : D ∈ E1D Px n)
-    (β : Fin p → ℝ) {s : ℕ} (hsupp : (Finset.univ.filter fun j => β j ≠ 0).card ≤ s)
-    {bbar σ : ℝ} (hb : 0 ≤ bbar) (hσ : 0 ≤ σ)
-    (hA5 : ∀ j, |β j| * Real.sqrt (colVar Px j) ≤ bbar * σ) :
-    (∑ i, muVec D β i ^ 2 ≤ 2 * (s : ℝ) ^ 2 * bbar ^ 2 * σ ^ 2 * ((n : ℝ) - 1)) ∧
-    (∑ i, muVec D β i ^ 2 ≤ n * (2 * (s : ℝ) ^ 2 * bbar ^ 2) * σ ^ 2) ∧
-    (∑ j, thetaVec D β j ^ 2 ≤ 2 * (s : ℝ) * bbar ^ 2 * σ ^ 2) ∧
-    (∑ j, thetaVec D β j ^ 2 ≤ n * (2 * (s : ℝ) * bbar ^ 2) * σ ^ 2) ∧
-    ((∑ i, muVec D β i ^ 2 + ∑ j, thetaVec D β j ^ 2) / n ≤
-      (2 * (s : ℝ) ^ 2 * bbar ^ 2 + 2 * (s : ℝ) * bbar ^ 2) * σ ^ 2) := by
-  have hn2 : (2 : ℝ) ≤ n := by exact_mod_cast hn
-  have h1 := B1c_mu_sq Px hv hn hD β hsupp hb hσ hA5
-  have h2 := B1c_theta_sq Px hv hD β hsupp hA5
-  have hs0 : (0 : ℝ) ≤ 2 * (s : ℝ) ^ 2 * bbar ^ 2 * σ ^ 2 := by positivity
-  have hs1 : (0 : ℝ) ≤ 2 * (s : ℝ) * bbar ^ 2 * σ ^ 2 := by positivity
-  refine ⟨h1, ?_, h2, ?_, ?_⟩
-  · calc _ ≤ 2 * (s : ℝ) ^ 2 * bbar ^ 2 * σ ^ 2 * ((n : ℝ) - 1) := h1
-      _ ≤ 2 * (s : ℝ) ^ 2 * bbar ^ 2 * σ ^ 2 * n := mul_le_mul_of_nonneg_left (by linarith) hs0
-      _ = _ := by ring
-  · calc _ ≤ 2 * (s : ℝ) * bbar ^ 2 * σ ^ 2 := h2
-      _ ≤ 2 * (s : ℝ) * bbar ^ 2 * σ ^ 2 * n := le_mul_of_one_le_right hs1 (by linarith)
-      _ = _ := by ring
-  · rw [div_le_iff₀ (by linarith)]
-    have : 2 * (s : ℝ) * bbar ^ 2 * σ ^ 2 ≤ 2 * (s : ℝ) * bbar ^ 2 * σ ^ 2 * n :=
-      le_mul_of_one_le_right hs1 (by linarith)
-    have h3 : 2 * (s : ℝ) ^ 2 * bbar ^ 2 * σ ^ 2 * ((n : ℝ) - 1) ≤
-        2 * (s : ℝ) ^ 2 * bbar ^ 2 * σ ^ 2 * n := mul_le_mul_of_nonneg_left (by linarith) hs0
-    nlinarith
+-- B1(c) (the old-A6 bounds on `‖μ‖²`, `‖θ*‖²`) was removed at LOCK v1.1: on Theorem 1's chain (E) and (C)
+-- now come from BRIDGE Lemma BR (`Design/BR.lean`). `muVec`, `thetaVec` above are kept.
 
 end SmcBvs

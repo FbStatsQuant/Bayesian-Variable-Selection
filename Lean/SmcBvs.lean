@@ -16,6 +16,8 @@ import SmcBvs.Scale.Basic
 import SmcBvs.Design.Basic
 import SmcBvs.Design.B1
 import SmcBvs.Design.B2
+import SmcBvs.Design.LDes
+import SmcBvs.Design.BR
 import SmcBvs.Hellinger.Reduction
 import SmcBvs.Dist.Transfer
 import SmcBvs.Dist.LemmaX

@@ -36,7 +36,7 @@ the old `Lean/BVSCert` stub, which this project replaces; same pin as the BNP Le
 | `SmcBvs/ThmD/Statement.lean` | **Theorem 1** `SmcBvs.thm_th_dist` | `thm:th-dist` |
 | `SmcBvs/Posterior/Conjugacy.lean` | (planned) well-definedness, closed forms, contrast identity | [P1] lem:slab, lem:IGint, prop:closed, T01(i) |
 | `SmcBvs/Scale/Basic.lean` | (planned) L-SCALE | `shared/L-SCALE.md` |
-| `SmcBvs/Design/Basic.lean` | (planned) L-DES (B1, B2-core, B2), window lemmas | `shared/L-DES.md` |
+| `SmcBvs/Design/{Basic,B1,B2,LDes,BR}.lean` | L-DES v1.1 (B1, B2-core, B2, window lemmas; `BR`: Lemma BR, 𝓔₀, (P⁺), (iv)′) | `shared/L-DES.md` v1.1, `Dept/a6_snr/BRIDGE.md` |
 | `SmcBvs/Hellinger/Reduction.lean` | (planned) L-HELL (H-pop), (H-id) | `shared/L-HELL.md` |
 | `SmcBvs/Dist/Transfer.lean` | (planned) Lemma T | W3-DIST `T.md` |
 | `SmcBvs/Dist/LemmaX.lean` | (planned) Lemma X, Lemma V(a) | W3-DIST `X.md` |
@@ -49,8 +49,8 @@ the old `Lean/BVSCert` stub, which this project replaces; same pin as the BNP Le
 
 ## Assumption ↔ hypothesis table
 
-The main theorem `SmcBvs.thm_th_dist` takes the fixed constants `s A L cψ bbar` with `1 ≤ A`, `1 ≤ L`, `0 < cψ`,
-`0 < bbar` (`s : ℕ`), and, for a sequence `tr : TruthSeq` with data laws `P n`, the hypotheses:
+The main theorem `SmcBvs.thm_th_dist` takes the fixed constants `s A L cψ κbar` with `1 ≤ A`, `1 ≤ L`, `0 < cψ`,
+`0 < κbar` (`s : ℕ`), and, for a sequence `tr : TruthSeq` with data laws `P n`, the hypotheses:
 
 | Paper | Lean structure (`SmcBvs/Assumptions/Basic.lean`) | Fields |
 |---|---|---|
@@ -59,6 +59,6 @@ The main theorem `SmcBvs.thm_th_dist` takes the fixed constants `s A L cψ bbar`
 | `a:th-dim` Dimension | `Dimension tr A` | `bounds` (for n ≥ 2; deviation D1) |
 | `a:th-subg` Sub-Gaussian predictors | `SubGaussian tr L` | `memLp_two`, `var_pos`, `mgf_le` |
 | `a:th-nec` No near-exact collinearity | `NoNearCollinearity tr cψ` | `lmin_ge` |
-| `a:th-bs` Bounded effects | `BoundedEffects tr bbar` | `beff_le` |
+| `a:th-bs` Bounded signal-to-noise ratio (LOCK v1.1; `CP1_v1.1.md`) | `BoundedSNR tr κbar` | `var_le : evariance (xᵀβ*) ≤ κ̄ σ*²` |
 | model §2, §3 | definitions in `Model/`, `Posterior/`, `Hellinger/` | `TruthSeq.Px_prob` (Pₓ is a probability law) |
 | prior §2 | definitions in `Prior/` | a₀ = b₀ = 0.01 |

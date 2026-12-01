@@ -23,7 +23,7 @@ predicates `SubGaussianAt`, `NoNearCollinearityAt` and the companion's docstring
 thm_th_dist  ⇐  thm_th_dist_window + SubGaussian.mgf_le / NoNearCollinearity.lmin_ge at c = C_q M + 1
 thm_th_dist_window (ThmD/Proof)   PROOF.md §3, §6 Steps 0–5
   ├─ L-SCALE      Scale/Basic            TruthSeq.affine, iidLaw_affine, postProb_affineY, dH_affine
-  ├─ L-DES        Design/{B1,B2,LDes}    ldes_window (per-n), ldes_truth, DesConclusions (i)–(v)
+  ├─ L-DES v1.1   Design/{B1,B2,LDes,BR} ldes_window (per-n), ldes_truth, DesConclusions (i)–(iii),(iv)′,(v); BR = Lemma BR (E₀, P0, P, E, C)
   ├─ onsets       ThmD/Numeric           n_M = ⌈(4 max M 1)⁴⌉+3, ⌈6^{1/c_H}⌉, n_R
   └─ DIST-1       Dist/Dist1 (+Dist1/)   dist1_good: good event G ∩ 𝒯 ∩ 𝓘 ∩ 𝓗 (DIST12.md §D)
        ├─ Lemma T Dist/Transfer (+Transfer/{Comb,Rad,Ghost,PropR,Extend})   T.md

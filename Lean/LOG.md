@@ -124,3 +124,8 @@
   docstrings updated (LambdaMin, Conjugacy, ChiSquare, Gaussian, Size/Tail, LemmaX, Dist1).
 - 2026-11-30 — Neon CP3e final module review: MATCH 9.9/10, 0 blocking, 0 minor, 8 notes; independent check.sh final
   mode PASSED; 19 key declarations axioms standard; no new PAPER_DELTA/DECISIONS rows. CP3 reported to the manager.
+- 2026-12-01 — LOCK v1.1 A6 (new lead, from cad9db01). `BoundedSNR` (evariance form) replaces `BoundedEffects`;
+  `Design/BR.lean` proves Lemma BR (E₀, (1.1), P0 via B1_upper_tail with Z = wᵀζ/v*, v*² = 0 a.s. case, P with 4p+1 and
+  5p, E, C via the FW floor at T = S₀, s₀ ≤ q_n) and holds the v1.1 L-DES assembly; `B1c` and the v1.0 assembly removed;
+  Proof.lean M = 2κ̄, M′ = 16κ̄/c_ψ, affine truth keeps the ratio; NonVacuity on β* = 0. `CP1_v1.1.md`, DECISIONS L-10,
+  PAPER_DELTA V1. No lock step false.

@@ -7,12 +7,12 @@ import SmcBvs.LinAlg.LambdaMinEig
 # G-d: non-vacuity of the hypotheses of Theorem 1
 
 The hypotheses of `thm_th_dist` (`GaussianLinearModel`, `Sparsity`, `Dimension`, `SubGaussian`,
-`NoNearCollinearity`, `BoundedEffects`) are jointly satisfiable for every constant tuple `(s, A, L, c_ψ, b̄)`
+`NoNearCollinearity`, `BoundedSNR`) are jointly satisfiable for every constant tuple `(s, A, L, c_ψ, κ̄)`
 the theorem quantifies over: take `p = 2`, `Pₓ = N(0, I₂)`, `α* = 0`, `β* = 0`, `σ* = 1`
 (`nvTruth`, `nonvacuous_general`; the packaged statement is `nonvacuous`).
 
 Explicit constants: `s₀ = 0`; `p = 2 ≤ n ≤ n^A`; mgf equality for Gaussian linear forms (`n_c = 0`); `Corr = I`,
-so `n λ_min = n ≥ c_ψ` for `n ≥ n_c := ⌈c_ψ⌉`; `b_j = 0`.
+so `n λ_min = n ≥ c_ψ` for `n ≥ n_c := ⌈c_ψ⌉`; `Var(xᵀβ*) = 0 ≤ κ̄ σ*²` (`a:th-bs`, LOCK v1.1).
 -/
 
 noncomputable section
@@ -194,26 +194,30 @@ lemma nv_noNearCollinearity {cψ : ℝ} : NoNearCollinearity nvTruth cψ := by
   have h3 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
   nlinarith
 
-lemma nv_boundedEffects {bbar : ℝ} (hb : 0 ≤ bbar) : BoundedEffects nvTruth bbar :=
-  ⟨fun n j => by rw [nv_beff]; exact hb⟩
+lemma nv_signal (n : ℕ) : nvTruth.signal n = 0 := by
+  funext x; simp [TruthSeq.signal, nvTruth]
+
+/-- `a:th-bs` (LOCK v1.1): `Var(xᵀβ*) = Var(0) = 0 ≤ κ̄ σ*²`. -/
+lemma nv_boundedSNR {κbar : ℝ} : BoundedSNR nvTruth κbar :=
+  ⟨fun n => by rw [nv_signal, evariance_zero]; exact bot_le⟩
 
 end Structures
 
-/-- **G-d, general constants.** For every constant tuple `(s, A, L, c_ψ, b̄)` quantified over by `thm_th_dist`
-(`A, L ≥ 1`, `c_ψ, b̄ > 0`), the instance `nvTruth` (`p = 2`, `Pₓ = N(0, I₂)`, `α* = β* = 0`, `σ* = 1`) with
+/-- **G-d, general constants.** For every constant tuple `(s, A, L, c_ψ, κ̄)` quantified over by `thm_th_dist`
+(`A, L ≥ 1`, `c_ψ, κ̄ > 0`), the instance `nvTruth` (`p = 2`, `Pₓ = N(0, I₂)`, `α* = β* = 0`, `σ* = 1`) with
 `P n = tr.iidLaw n` satisfies all six assumption structures. -/
-theorem nonvacuous_general (s : ℕ) (A L cψ bbar : ℝ) (hA : 1 ≤ A) (hL : 1 ≤ L) (_hcψ : 0 < cψ)
-    (hbbar : 0 < bbar) :
+theorem nonvacuous_general (s : ℕ) (A L cψ κbar : ℝ) (hA : 1 ≤ A) (hL : 1 ≤ L) (_hcψ : 0 < cψ)
+    (_hκ : 0 < κbar) :
     GaussianLinearModel nvTruth (fun n => nvTruth.iidLaw n) ∧ Sparsity nvTruth s ∧ Dimension nvTruth A ∧
-      SubGaussian nvTruth L ∧ NoNearCollinearity nvTruth cψ ∧ BoundedEffects nvTruth bbar :=
+      SubGaussian nvTruth L ∧ NoNearCollinearity nvTruth cψ ∧ BoundedSNR nvTruth κbar :=
   ⟨nv_gaussianLinearModel, nv_sparsity s, nv_dimension hA, nv_subGaussian hL, nv_noNearCollinearity,
-    nv_boundedEffects hbbar.le⟩
+    nv_boundedSNR⟩
 
 /-- **G-d (non-vacuity of the hypotheses of Theorem 1).** -/
 theorem nonvacuous :
     ∃ (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n))),
       GaussianLinearModel tr P ∧ Sparsity tr 0 ∧ Dimension tr 1 ∧ SubGaussian tr 1 ∧
-        NoNearCollinearity tr 1 ∧ BoundedEffects tr 1 :=
+        NoNearCollinearity tr 1 ∧ BoundedSNR tr 1 :=
   ⟨nvTruth, fun n => nvTruth.iidLaw n, nonvacuous_general 0 1 1 1 1 le_rfl le_rfl one_pos one_pos⟩
 
 end SmcBvs
