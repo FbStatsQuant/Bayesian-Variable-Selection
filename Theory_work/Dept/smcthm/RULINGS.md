@@ -7,3 +7,11 @@ Done when a round produces no relevant issue.
 
 | Round | Remark | Seat | Ruling | Reason |
 |---|---|---|---|---|
+| R1-pre | MA-1 Thm 5 limits are under the joint law (data, calibration, run); bounds are fixed-data | Maker-Astra | RELEVANT (CORRECTNESS) | probability statement was ambiguous; fixed at 2f9c39c6 |
+| R1-pre | MA-2 necessity is for evidence on every N and grid; a weaker assumption must restrict N or the grid, or drop the evidence | Maker-Astra | RELEVANT (ASSUMPTION) | scope of the converse was overstated; fixed at 2f9c39c6 |
+| R1-pre | MA-3 Thm 5 proof step 1: "at most", not equality | Maker-Astra | RELEVANT (CORRECTNESS) | fixed at 2f9c39c6 |
+| R1-pre | MA-4 independent example needs s_0 < p | Maker-Astra | RELEVANT (MISSING-CASE) | fixed at 2f9c39c6 |
+| R1-API | HQ API line check (Fable batch msgbatch_01UEqhxb…, on 5da5e5ee): T4a/T4b/T4c, T5c converse, EX1 OK; T5r MINOR ×2 | HQ API | — | counts as the independent check of the new derivations |
+| R1-API | API-1 state the particle-rate condition in localised form, 1_𝒜·min(1, M_n(T+1)/N) → 0 in probability (T, N exist only on launches) | HQ API | RELEVANT (CORRECTNESS) | the unlocalised form is undefined off the launch event; for the R1 revision |
+| R1-API | API-2 the TR example is existence only (L must dominate M_n, at least of order e^{cn}/(2(p−1)); not computable) | HQ API | RELEVANT (MISLEADING) | a reader could take it as a usable recipe; say so; for the R1 revision |
+| R1-API | API-3 EX1 table: read A4/A5 as variance-normalised sparse-window conditions (λ_max(Σ) ≈ ρn) per lock v1.1 | HQ API | RELEVANT (MISLEADING) | a hypothesis check that cites the lock must match the lock's normalisation; for the R1 revision |
