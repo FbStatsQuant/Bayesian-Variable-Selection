@@ -1085,3 +1085,9 @@ outward-facing; every decision tagged "(overnight)"; morning brief for the owner
 - START-MASS (Engineering): log pi_0(S_0) is negligible on almost all 25 datasets (1M shuffled -23..-76; S1 to -44; S2 -18..-42), yet S_0 is recovered wherever the data support it; pi_0 depends on column order, the posterior does not.
 - Theorem 4 is delivered separately for the owner's greenlight once a council round finds no relevant issue (its new bounds passed the API line check).
 - Theorem 5: the owner rejects "keep it with a remark". The makers must find the mechanism (path, later-temperature moves, resampling, islands), and the condition that makes it provable and holds in S1/S2/1M. They may request read-only Engineering diagnostics through HQ.
+
+## 2026-12-01: OWNER - new task THM5 (Theorem 5 end to end)
+- Theorem 5 must be defensible and aligned with our method and data, from the assumption to the paper and the Lean proof. The assumption must be justifiable and hold in our data; the proof must be flawless; the method and prior are unchanged.
+- New Opus lead in Theory. Phase 1 (formalization, assumptions, audit and verification): Fable 5.2 (Claude Work) + Astra 6.2; independent check via the HQ API; Sonnet full-text citation checks; read-only Engineering diagnostics through HQ; ends with an owner approval of the statement, assumptions and proof plan.
+- Phase 2: provers Fable 5.2 (Claude Third) + Astra vs council Astra + Fable + Neon; the Theory manager judges, nitpicking forbidden. Phase 3: Lean Department.
+- SMC-THM continues for Theorem 4 only.
