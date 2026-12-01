@@ -1092,3 +1092,8 @@ outward-facing; every decision tagged "(overnight)"; morning brief for the owner
 - Phase 2: provers Fable 5.2 (Claude Third) + Astra vs council Astra + Fable + Neon; the Theory manager judges, nitpicking forbidden. Phase 3: Lean Department.
 - SMC-THM continues for Theorem 4 only.
 - Owner, same evening: Theorem 5 first. SMC-THM (Theorem 4) is paused until THM5 phase 2 is locked; then Theorem 4 resumes.
+
+## 2026-12-01 (late): OWNER PAUSE of SMC work
+- The owner paused SMC to work on another project. All departments hold; nothing new starts; the Engineering HYGIENE 12-02 pass is postponed.
+- Open for the owner on resume: the Lean Theorem 1 (LOCK v1.1) statement sign-off (API fidelity OK); THM5 decisions 1-3 (route A) and GO for the static extended scan (a) and the S1/S2 logged re-run (b); papers to fetch (Hoeffding 1963 first, BLM 2013, YWJ 2016).
+- Deadlines: 1M inputs on NOTS scratch purge ~12-14 (a 903 re-run needs a decision by ~12-08); API key bvs-audit expires 12-11.
