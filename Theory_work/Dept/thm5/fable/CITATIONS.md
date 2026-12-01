@@ -2,7 +2,15 @@
 
 Scope: every external source that a file of the THM5 package names, from Fable, Astra or the Lead, as of
 `origin/dept/theory-thm5` @ 5b226990, `origin/dept/theory-thm5-astra` @ 40aadd47 and this branch. Internal locked
-results that the package cites by path and line are in §3. This file will be extended when F4 starts.
+results that the package cites by path and line are in §3.
+
+Updated 2026-12-01 after the Lead's answers (sources as of `origin/dept/theory-thm5` @ 2b888424 and
+`origin/dept/theory-thm5-astra` @ 719f5150): C5 removed; the Hoeffding equation-number discrepancy recorded for the
+independent checker (C4); two internal references of HIGHDIM.md added to §3; PROOF_PLAN.md adds no external source.
+
+Updated again 2026-12-01 for PROOF_PLAN.md (sources as of `origin/dept/theory-thm5` @ a4ada720 and
+`origin/dept/theory-thm5-astra` @ c7e9fa4c): C10 added (the one external source of Astra's FIXEDQ.md); internal
+references of FIXEDQ.md and LOCAL.md added to §3.
 
 How each entry was checked. I downloaded the open text on 2026-12-01 and read the cited passage. "VERIFIED" means I
 read the passage in the version named. "NOT VERIFIED" means I did not read it; the item must not be used until someone
@@ -15,15 +23,16 @@ linearised from the typeset PDF. Page numbers are those of the version read.
 |---|---|---|---|---|---|
 | C1 | Chatterjee and Diaconis (2018) | COMMON.md (hygiene note) | none so far | carried over; confirmed for its earlier use | yes (arXiv) |
 | C2 | Marion, Mathews and Schmidler (2023) | COMMON.md (hygiene note) | none so far | carried over; confirmed for its earlier use | yes (arXiv) |
-| C3 | Chopin (2004) | COMMON.md; ENGINE_MAP §3.3 | consistency of the equal-weight average as N → ∞ (description only) | carried over; confirmed for its earlier use | yes (arXiv) |
-| C4 | Hoeffding (1963) | Astra, HARD_STEPS H2; used in ROUTE and DERIVATION D1 | **used**: the concentration radius 2p·exp(−2Mt²) | VERIFIED; **equation number in Astra's text is wrong for the journal version** | journal no; scan read |
-| C5 | Del Moral (2004); Naesseth, Lindsten and Schön (2019) | Fable, ENGINE_MAP §3.3 | description of the engine only; the THM5 route does not use it | f ≡ 1: VERIFIED (NLS); general f: NOT VERIFIED (Del Moral) | NLS yes; Del Moral no |
+| C3 | Chopin (2004) | COMMON.md; ENGINE_MAP §3.3 (named as not used) | none | carried over; confirmed for its earlier use | yes (arXiv) |
+| C4 | Hoeffding (1963) | Astra, HARD_STEPS H2; used in ROUTE and DERIVATION D1 | **used**: the concentration radius 2p·exp(−2Mt²) | VERIFIED by Fable; **equation-number discrepancy open**: (2.6) by Fable's reading, (2.10) in Astra's text; the independent checker settles it | journal no; scan read |
+| C5 | (retired) | — | removed 2026-12-01 on the Lead's instruction: unbiasedness is Thm 4's business and THM5 does not use it | — | — |
 | C6 | Yang, Wainwright and Jordan (2016) | Lead, briefs/ASTRA.md line 27 ("compare") | comparison only; no result is imported | VERIFIED (arXiv v1) | yes (arXiv) |
 | C7 | Griffin, Łatuszyński and Steel (2021) | Fable, EVIDENCE §1 | data design S1, 1M, R1 | VERIFIED (arXiv v3) | yes (arXiv) |
 | C8 | Hastie, Tibshirani and Tibshirani (2020) | Fable, EVIDENCE §1 | data design S2 | VERIFIED (arXiv v2) | yes (arXiv) |
 | C9 | Salmon, Moraes, Dror and Shaw (2011) | Fable, ENGINE_MAP §7.2 (generator name) | none: the theorem idealises the generator | NOT VERIFIED (not read; no claim taken from it) | not checked |
+| C10 | Boucheron, Lugosi and Massart (2013) | Astra, FIXEDQ.md (step 1 of the barrier) | **used only in obstruction O1** (PROOF_PLAN §5.2): Gaussian concentration for Lipschitz functions. Not used in any step of Theorem 5 | statement VERIFIED by Fable in a draft copy; theorem number and page in the published edition NOT VERIFIED | not checked (book; the copy read is a third-party upload) |
 
-Only C4 carries mathematical weight in the present THM5 route. Astra's files state that no other external result is
+Only C4 carries mathematical weight in the proof of Theorem 5. C10 carries weight in obstruction O1 only. Astra's files state that no other external result is
 used (HARD_STEPS H2: "The only external concentration result used is Hoeffding (1963)").
 
 ## 1. New for THM5
@@ -64,57 +73,28 @@ given the bridge endpoints: Pr(max_{j≤p} |M⁻¹Σᵢ(Y_ij − EY_ij)| ≥ t) 
    give it. It must be proved from the engine's random-number layout (ENGINE_MAP §7).
 5. The probability is conditional on the endpoints. Integrating it over the bridge law is ours.
 
-**Correction for Astra's text.** HARD_STEPS H2 says "Theorem 2, equation (2.10)". In the journal version Theorem 2
-is inequality **(2.6)**. Equation (2.10) there is a two-point distribution in the discussion of Theorem 3. Either
-the linked file numbers differently (NOT VERIFIED) or the number is a slip. Cite "Theorem 2, inequality (2.6), p. 16".
+**Recorded discrepancy, for the independent checker to settle (Lead, 2026-12-01).**
+- Fable's reading: in the journal version (JASA 58(301), scan read on 2026-12-01 from the UMBC course copy named
+  above), Theorem 2 is inequality **(2.6)**, p. 16. Equation (2.10) in that version is a two-point distribution in
+  the discussion of Theorem 3.
+- Astra's text: HARD_STEPS H2 cites "Theorem 2, equation **(2.10)**", with a link to an NCSU repository copy. I could
+  not open that link (it returned a bot-check page), so I did not see the numbering of that copy. NOT VERIFIED.
+- Possible explanations: the NCSU copy is the 1962 technical-report version with different equation numbers, or the
+  number is a slip. I do not know which.
+- What does not depend on the number: the statement used (Theorem 2: independent Xᵢ with aᵢ ≤ Xᵢ ≤ bᵢ, every t > 0,
+  bound exp(−2n²t²/Σ(bᵢ−aᵢ)²)) is the one quoted above. PROOF_PLAN.md cites it as "Hoeffding (1963), Theorem 2" and
+  gives the equation number as "(2.6) in the journal version, pending the checker".
 
 **We do not claim** that the paper covers dependent variables in the form we need. Its Sections 5 and 6 treat some
 dependent sums (U-statistics, sampling without replacement). We do not use them. Theorem 1 alone would not be enough
 as stated: it has the restriction 0 < t < 1 − μ. Theorem 2 holds for every t > 0.
 
-### C5. Unbiasedness of the unnormalised particle estimate
+### C5. (retired)
 
-Primary source: P. Del Moral, *Feynman–Kac Formulae: Genealogical and Interacting Particle Systems with Applications*,
-Springer, New York, 2004. DOI: 10.1007/978-1-4684-9393-1. **Theorem 7.4.2: NOT VERIFIED.** The book is not open
-access and I did not read it. The theorem number is taken from the secondary source below.
-
-Secondary source, read: C. A. Naesseth, F. Lindsten and T. B. Schön, "Elements of sequential Monte Carlo",
-*Foundations and Trends in Machine Learning* 12(3), 187–306, 2019. DOI: 10.1561/2200000074. Open full text:
-arXiv:1903.04797, https://arxiv.org/abs/1903.04797. Read: v3 (5 Dec 2024).
-
-**Location.** Theorem 2.3.1, p. 32. Proposition 4.1.1, p. 64. Appendix 4.A, p. 85.
-
-**Exact text.** p. 32: "The theorems we discuss below all hold for a number of conditions on the proposal,
-probabilistic model, and test functions. For brevity we have omitted these exact conditions and refer to the cited
-proofs for details." "Theorem 2.3.1 (Unbiasedness). E[ ∏ₖ₌₁ᵗ (1/N) Σⱼ w̃ₖʲ · Σᵢ wₜⁱ hₜ(x₁:ₜⁱ) ] = ∫ hₜ(x₁:ₜ) γ̃ₜ(x₁:ₜ) dx₁:ₜ.
-Proof. See Del Moral [2004, Theorem 7.4.2]. For the special case hₜ ≡ 1 see also Section 4.1 and Appendix 4.A."
-
-p. 64: "Proposition 4.1.1. The SMC normalization constant estimate Ẑₜ is non-negative and unbiased: E[Ẑₜ] = Zₜ, Ẑₜ ≥ 0."
-
-p. 85: "For clarity we prove the unbiasedness of the normalizing constant estimate for the version of SMC presented
-in Algorithm 3, which involves multinomial resampling at each iteration of the algorithm."
-
-**Hypotheses.** For Theorem 2.3.1 the source states none (see the first quotation). For Proposition 4.1.1 the proof
-is written for multinomial resampling at every iteration, with a fixed number of particles and a fixed sequence of
-targets and proposals.
-
-**Our sentence** (ENGINE_MAP §3.3). Conditionally on the calibration output, Ẑ_r·(1/N)Σᵢ f(Sᵢ) is unbiased for
-Z·π_φ(f) at every stage; in particular E[Ẑ_r | grid] = Z.
-
-**How it maps (our own steps).**
-1. The engine resamples multinomially at every stage and uses a fixed N (ENGINE_MAP §3).
-2. The grid must be fixed before the island's random numbers are drawn. ENGINE_MAP §3.3 and §7 give this for the
-   final islands (frozen grid, disjoint random numbers). It is false for the pilot, whose grid is adaptive.
-3. The source's algorithm is written on path space with proposals. A tempered sampler with π_φ-invariant moves fits
-   it through the backward-kernel construction of Del Moral, Doucet and Jasra (2006), "Sequential Monte Carlo
-   samplers", *J. R. Stat. Soc. B* 68(3), 411–436, DOI 10.1111/j.1467-9868.2006.00553.x. **NOT VERIFIED: not read.**
-
-**Status and advice.** Verified with an open proof: the case f ≡ 1 (the evidence), in the path-space form. Not
-verified: general f, and step 3. The THM5 route does not use this result (Astra, HARD_STEPS H9: no "evidence
-consistency" enters). If F4 needs the general-f statement, a direct proof by induction over stages on our finite
-state space is short and avoids the two unverified sources. ENGINE_MAP §3.3 now carries this status.
-
-**We do not claim** unbiasedness of the equal-weight PIP, of log Ẑ, or of any ratio.
+This entry was "Unbiasedness of the unnormalised particle estimate" (Del Moral 2004, Theorem 7.4.2, NOT VERIFIED;
+Naesseth, Lindsten and Schön 2019, Proposition 4.1.1, read). The Lead removed unbiasedness from the THM5 package on
+2026-12-01: it belongs to Thm 4 and no step of THM5 uses it. No THM5 file cites these sources any more (ENGINE_MAP
+§3.3 was edited). The key C5 is not reused. The earlier text is in this file's history at commit 0dddd675.
 
 ### C6. Yang, Wainwright and Jordan (2016)
 
@@ -227,6 +207,35 @@ DOI: 10.1145/2063384.2063405. **NOT VERIFIED: not read.** Open access not checke
 paper. Any theorem treats the uniforms as ideal independent U(0, 1) variables; that is a modelling assumption, to be
 stated as such in F4.
 
+### C10. Boucheron, Lugosi and Massart (2013)
+
+S. Boucheron, G. Lugosi and P. Massart, *Concentration Inequalities: A Nonasymptotic Theory of Independence*,
+Oxford University Press, 2013. ISBN and DOI: not checked.
+
+**Copy read.** The PDF that FIXEDQ.md links (a file hosted at hse.ru; 483 pages; title page "Clarendon Press, Oxford,
+2012"; sha256 starts 7337ca41f193d7c8). It looks like a pre-publication draft. I read PDF pages 131–132 (printed
+pages 122–123). **The theorem number and the page of the published 2013 edition are NOT VERIFIED.** The checker should
+use the published book.
+
+**Statement as read (Theorem 5.6, "Gaussian concentration inequality", printed p. 123 of that copy; Section 5.4,
+"Gaussian concentration: the Tsirelson–Ibragimov–Sudakov inequality").** Let X = (X₁, …, Xₙ) be a vector of n
+independent standard normal random variables. Let f: ℝⁿ → ℝ be an L-Lipschitz function. Then for all t > 0,
+
+    P{ f(X) − E f(X) ≥ t } ≤ exp(−t²/(2L²)).
+
+"L-Lipschitz" is defined in Theorem 5.5 just before it: |f(x) − f(y)| ≤ L‖x − y‖ for all x, y (Euclidean norm).
+The book notes that the right-hand side does not depend on n.
+
+**Hypotheses.** Independent standard normal coordinates; a finite dimension n; f Lipschitz for the Euclidean norm.
+The lower tail follows by applying the theorem to −f.
+
+**Use in the package.** FIXEDQ.md, step "1. An auxiliary distribution and transfer back to the data law" (line 40): "for a Euclidean Lipschitz function of finitely many
+independent standard normals, applied to both signs". That matches the statement. I did **not** check that the
+function to which FIXEDQ applies it is Lipschitz with the constant FIXEDQ uses; that belongs to the review of
+obstruction O1 (`astra/OBSTRUCTIONS.md`, pending).
+
+**Not used** in the proof of Theorem 5 (PROOF_PLAN §§1–5.1, §5.3, §6).
+
 ## 2. Carried over from SMC-THM (C1–C3)
 
 The full entries (reference, location, exact text, hypotheses) are in
@@ -244,9 +253,9 @@ their prior uses" and that C1 "needs its concentration condition". I did not re-
 - **C3.** N. Chopin, "Central limit theorem for sequential Monte Carlo methods and its application to Bayesian
   inference", *Ann. Statist.* 32(6), 2385–2411, 2004. DOI 10.1214/009053604000000698. arXiv:math/0508594 (v1).
   Theorem 1, pp. 7–8: multinomial resampling, unit function in the class Φ_t^(1) (true for bounded weights), limit as
-  the number of particles H → ∞ for a fixed sequence of targets. **THM5 use:** ENGINE_MAP §3.3, one descriptive
-  sentence (the equal-weight average is consistent as N → ∞ for a fixed grid). The mapping to our terminal rounds
-  ("one last mutation on path space") is our own step and was not written out. Nothing in the THM5 route needs it.
+  the number of particles H → ∞ for a fixed sequence of targets. **THM5 use: none.** ENGINE_MAP §3.3 names it only to
+  say that consistency as N → ∞ is not used. The mapping to our terminal rounds ("one last mutation on path space")
+  was never written out.
 
 ## 3. Internal sources cited by path and line (line references checked)
 
@@ -259,17 +268,32 @@ Checked on `origin/dept/theory-thm5` @ 5b226990 on 2026-12-01. The blob ids fix 
 | Astra H9 | same | 172–174 | PIP bound, with the dropped-column convention | b907afae |
 | Astra H9 | same | 175–178 | HPM = MPM = S₀ when Π(S₀\|D_n) > 1/2 | b907afae |
 | Astra H5 | `Theory_work/Dept/wave2/shared/L-SCORE.md` | 15–25 | notation (starts at line 13; Ω, H_S, D_S, Q_S, ν at 15–17) and Lemma (1)(a)–(e); (a) line 21, (c) line 23, (d) line 24 | 8626f4e2 |
+| Astra HIGHDIM | `Theory_work/Dept/wave2/S/PROOF.md` | 167–178; 197–212 | Step 4(b) as above; Step 6 (heading at line 188) proof parts (1)–(3): fixed-design bound, design event, integration | b907afae |
+| Astra HIGHDIM | `Theory_work/Wave3/W3-POST2/lemmas/C_expectation.md` | 31–39 | Lemma C2 (expected size tail), statement and proof | e12fd34f |
+| Astra FIXEDQ | `Theory_work/Dept/wave2/S/PROOF.md` | 167–178 | Step 4(b), as above | b907afae |
+| Astra FIXEDQ | `Theory_work/Dept/wave2/shared/L-SCORE.md` | 13–21; 29–35 | notation 13–17; (1)(a) at line 21; (2) Conditional posterior (a)–(c) at 29–35 | 8626f4e2 |
+| Astra LOCAL | `method-v3.1.1-listpip:Scripts/SMC_BVS/core/cpp/v3_blocks.h` | 146–172 | neighbour graph: threshold r_n = √(2 log p / n), at least the largest, at most B, symmetric union (comment 146–148, function 149–173; line 173 is its closing brace, one line past the cited range) | 9667333c |
+| Astra LOCAL | `Theory_work/Dept/wave2/shared/L-SCORE.md` | 15–24 | (1)(a) at line 21, inside the range | 8626f4e2 |
+| Astra LOCAL | `Theory_work/Dept/wave2/S/PROOF.md` | 167–178 | Step 4(b), as above | b907afae |
+| Astra LOCAL | `Theory_work/Wave3/W3-T03ACC/sources/W1-T03R/PROOF.md` | 178–201 | the list (C3)–(C10); the cited (C5), (C8), (C10) are inside the range | 5bfc465f |
+| Astra LOCAL | `Theory_work/Wave3/W3-POST2/lemmas/C_expectation.md` | 31–53 | Lemma C2 and "Proof of the statement" (tail expectations) | e12fd34f |
 
-All five references point at the stated content; the two range remarks above are cosmetic. Engineering reports used by this branch: START_MASS_2026-12-01.md §1
+The seven added rows were checked on `origin/dept/theory-thm5` @ a4ada720 (and the tag `method-v3.1.1-listpip`) by reading the lines. I checked that the lines hold the content named; I did not check the mathematical use Astra makes of them.
+
+All of the first seven references point at the stated content (the last two were checked on `origin/dept/theory-thm5` @ 2b888424; same blobs for the first five); the two range remarks above are cosmetic. Engine and test line references behind the theorem's implementation clause are in ENGINE_MAP §7.4 and §8.1 (v4 at `e993ece2`; review records on `origin/main`). Engineering reports used by this branch: START_MASS_2026-12-01.md §1
 (EVIDENCE, column log π₀(S₀)); the harness `SPEC.md` §1 (design quotations, C7 and C8).
 
 ## 4. Open points for the checker and the Lead
 
-1. C4: fix the equation number in HARD_STEPS H2 ((2.6), not (2.10)), and give a location the checker can open.
+1. C4: the equation number of Theorem 2 is recorded as a discrepancy ((2.6) vs (2.10)); the independent checker settles it and should name a copy that can be opened.
 2. C4: the conditional independence of the M terminal paths is the real hypothesis. It is ours to prove.
-3. C5: decide whether F4 needs it. If yes, prove it in-house or have the checker read Del Moral (2004) Thm 7.4.2.
+3. C5: closed. Unbiasedness was removed from the THM5 package (Lead, 2026-12-01).
 4. C6: keep it as a comparison only. Do not write that its conditions "imply" anything for our sampler.
 5. C9 and the ideal-uniforms assumption: state the assumption in F4.
-6. Named mathematical facts used without a citation in Astra's files (Markov's inequality, union bound, detailed
+6. C10: check Theorem 5.6 in the published 2013 edition (number, page, wording). It is needed only if obstruction O1
+   goes into the supplement.
+7. LOCAL.md (obstruction O2) uses Gaussian maxima and tail facts without naming a source. If O2 goes into the
+   supplement, `astra/OBSTRUCTIONS.md` must either prove them or cite them; none is listed here yet.
+8. Named mathematical facts used without a citation in Astra's files (Markov's inequality, union bound, detailed
    balance, Schur complements, Gaussian and chi-square tail bounds "from the mgf") are elementary and are proved or
    to be proved in-house. No source is claimed for them, so none is listed.

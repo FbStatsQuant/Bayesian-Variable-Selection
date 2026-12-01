@@ -32,8 +32,12 @@ Sources.
   to 1, equally spaced (beta-type 1) or the first s (beta-type 2), σ² = β′Σβ/ν. References in CITATIONS.md (C7, C8).
 - "Shuffled" = the same data with the columns permuted (seed 20261130, `perm.json`). Rows 1 and 5 are the same data
   set in two column orders; so are rows 27 and 28. Row 26 is the data of row 14 fitted with v4.
-- Note on a record label: `truth.json` of the 1M and R1 records has `design: "IND"` and `rho: 0.0`. The generating
-  design is AR(1) with ρ = 0.6 (`generator_info.rho_generating`). The table uses the generating design.
+- **Generating design of rows 1–5 and 26–28 (CHECKED-ON-DATA).** The rows of X are drawn from the AR(1) design with
+  ρ = 0.6 (`truth.json`: `generator_info.rho_generating = 0.6`), with the truths in the first 10 generated columns.
+  In the "shuffled" rows the columns are then permuted. A shuffled data set is therefore an AR(1) design in a
+  permuted column order. It is **not** an independent design. The table states the generating design.
+- The top-level fields `design: "IND"` and `rho: 0.0` in `truth.json` of these records are a label error. The Lead
+  verified it on 2026-12-01 and passed it to the Manager for Engineering. Nothing in this file uses those two fields.
 
 ## 2. Posterior mass at S₀, PIPs, MPM and HPM
 
@@ -134,20 +138,23 @@ with y (y-window), the nulls most correlated with a truth (t-window), or nulls d
 Source: `tools/cap_window.R`, `data/cap_window.tsv`. These are a few windows, not a minimum over all windows of size K.
 The minimum over all windows can only be smaller.
 
-## 7. What is not stored (requests for the Lead to pass to Engineering if needed)
+## 7. What is not stored
+
+Status after the Lead's answers of 2026-12-01. ENG_REQUEST E2 (origin/dept/theory-thm5,
+`Theory_work/Dept/thm5/ENG_REQUEST.md`) already asks Engineering for items 1, 3 and 4. Nothing new is requested here.
 
 1. **Per-island PIPs of the truths and of the top nulls.** S1/S2: not stored at all. v4: only the maximum over all
-   columns of the range and the SD (§3). If the theorem needs island-level PIPs for named columns, Engineering has to
-   export them from the island files (v4) or re-run with island output (S1/S2; that is a new fit).
-2. **Full top-model list.** S1/S2: top 50 only. v4: none locally. The exact superset share needs one pass over the
-   store on NOTS (v4), or a re-run (S1/S2). The intervals of §5 have width at most 0.023 in 27 of 28 rows (row 16: 0.158).
-3. **LS0 move counts and paths for S1/S2.** Only flags are stored.
-4. **HPM phase for S1/S2** (where the HPM was first scored). Not stored.
-5. **J_p floors for the 1M and p = 10⁵ records.** Needs the PIP vector and `perm.json` (on NOTS).
+   columns of the range and the SD (§3). Requested in E2(c).
+2. **Full top-model list.** S1/S2: top 50 only. v4: none locally. The intervals of §5 have width at most 0.023 in 27 of
+   28 rows (row 16: 0.158). Not requested: the theorem does not use the list.
+3. **LS0 move counts and paths for S1/S2.** Only flags are stored. Requested in E2(a).
+4. **HPM phase for S1/S2** (where the HPM was first scored). Not stored. Requested in E2(b).
+5. **J_p floors for the 1M and p = 10⁵ records.** Not computed (the PIP vector and `perm.json` are on NOTS).
+   **Dropped**: not needed for the theorem (Lead).
 6. **min ESS/N for rows 5, 26, 27, 28.** `collect/island_logZ.json` is missing for these records.
-7. **log π₀(S₀) for R1a, R1b, R1c.** Not in START_MASS. Not needed if π₀(S₀) stays out of the theorem.
-8. **The `design: "IND"`, `rho: 0.0` label** in `truth.json` of the 1M and R1 records should be corrected or
-   explained by Engineering (§1).
+   **Dropped**: not needed for the theorem (Lead).
+7. **log π₀(S₀) for R1a, R1b, R1c.** Not in START_MASS. Not needed: π₀(S₀) is not in the theorem.
+8. **The `truth.json` label** (§1): passed by the Lead to the Manager for Engineering.
 
 ## 8. Observations
 
@@ -192,17 +199,35 @@ Each item is CHECKED-ON-DATA on these 28 data sets only. None is a general claim
     minimum over all such windows is smaller still.
     CONJECTURE: for p ≥ n that minimum is not bounded away from zero at the rate a proof would need. Not checked.
 
-### 8.3 Consequences for the statement (for the Lead; suggestions, not decisions)
+### 8.3 How the data relate to the architecture the Lead fixed (2026-12-01)
 
-- CHECKED-ON-DATA supports a statement about **PIPs and the MPM through the superset mass**, with Π(S₀|D) → 1 only as
-  the asymptotic regime. Items 1 and 2.
-- An assumption of the form "S₀ is the posterior mode with a margin" is consistent with all 17 successes and fails in
-  all 11 failures. Item 1. It is invariant under relabelling.
-- A design floor restricted to **small windows** (S₀ plus about 20 columns) holds with a constant near 0.15 to 0.2 for
-  n = 500. A floor up to the cap does not look defensible. Items 8 and 10.
-- The data cannot say which mechanism brings the particles to the good set: the bridge or the terminal rounds. Item 6
-  shows when S₀ was first **scored**, not where the particles were at the end of the bridge. That needs E3 of
-  ENG_REQUEST (bridge-end occupancy).
+The architecture is in PROOF_PLAN.md: (a) a finite-data inheritance bound with no extra assumption, (b) the asymptotic
+Theorem 5 = Thm 2(b)'s hypotheses plus one hypothesis on the algorithm's paths, currently (H-visit): the share of
+particles that never visit S₀ between the bridge end and the end of burn-in tends to 0 (exact wording pending),
+(c) a bridge-occupancy proposition.
+"S₀ is the posterior mode with a margin" is **not** an assumption of the theorem: it is what Thm 2(b) concludes.
+
+- **Part (a) is an asymptotic tool, not a description of the simulations.** Its bound uses
+  ρ = (1 − Π(S₀|D))/Π(S₀|D). In the 17 successes Π(S₀|D) is at most 0.13 to 0.62 (item 2), so ρ ≥ 0.6 and
+  (B + 5)ρ > 1: the bound d̄ + (1 − d̄)·min{1, (B+5)ρ} equals 1 on every stored data set. CHECKED-ON-DATA.
+  The bound is informative only when Π(S₀|D) is close to 1, which is Thm 2(b)'s regime.
+- **The Hoeffding version of (a), relative to the exact PIPs, is the one that fits the stored successes**: the MPM
+  equals S₀ although Π(S₀|D) is far from 1, because the mass sits on supersets of S₀ (item 2). That version needs the
+  terminal particles to be close to the posterior law, not to sit at S₀.
+- **All 11 failures are posterior failures** (item 1): the HPM scores above S₀ in every one. They are outside
+  Thm 2(b)'s conclusion, so the theorem says nothing about them, and they say nothing against it.
+- **903 (row 3) is the case part (c) is for.** It is a success: MPM = HPM = S₀ and the island PIPs agree within
+  0.0084 (items 4, 5). Yet LS0 from the start mode stops at a certified local maximum 15.17 below F(S₀) (item 7), and
+  Astra's HIGHDIM.md gives the exact probability of leaving that state in one round. So a condition that asks the
+  terminal rounds to repair every capped state fails on this data set while the run succeeds. Part (c) attributes
+  the success to where the bridge left the particles. That occupancy is not stored (E3 of ENG_REQUEST).
+- **Design floors** (items 8 and 10) are not in the architecture. They are kept as a record of why a floor up to the
+  cap size was not chosen.
+- **(H-visit) is not checked on any stored data set.** Whether a particle was at S₀ at some time before the measured
+  rounds is not stored for any fit. What is stored: the share of terminal states at S₀ (§5, last column; 0.212 for
+  903), which is a different quantity, and the phase in which S₀ was first **scored** (item 6), which bears on the
+  HPM clause only. The logged re-run has to record a visit flag per particle (PROOF_PLAN.md §5.1).
+- In general the stored data cannot say where the particles were at the end of the bridge.
 
 ## 9. Data identity and reproduction
 

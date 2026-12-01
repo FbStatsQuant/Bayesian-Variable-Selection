@@ -10,6 +10,8 @@ Every item has a line reference. Two engines are covered.
 
 Reference form: `v3 cpp/v3_engine.h:113-132` or `v4 src/island/island_run.h:765-787`.
 All line numbers were read in this session. Items I could not confirm are marked **NOT CONFIRMED** and listed in §9.
+Updated 2026-12-01 after the Lead's answers to F1–F3: §3.3 and §4.4 (unbiasedness dropped), §7.4 (label-major audit),
+§8.1 (class-A scoring), §9.2–§9.4.
 
 Claim labels: **CODE** = read in the source at the cited lines. **PROVED-SKETCH** = a short argument from the code facts.
 **CHECKED-ON-DATA** = read in a stored record. **CONJECTURE** = not established.
@@ -170,12 +172,11 @@ Source: v3 `cpp/v3_engine.h:274-368` (`run_island_s`); v4 `src/island/island_run
 - Conditionally on the calibration output (grid, inherited models), the final islands are R' independent runs of the
   standard tempered SMC sampler of §3.1 with a deterministic grid, because their random numbers are disjoint from
   the calibration's (§7).
-- For such a sampler, `Ẑ_r · (1/N) Σ_i f(S_i)` is unbiased for `Z · π_φ(f)` at every stage (standard Feynman–Kac
-  unbiasedness; CITATIONS.md C5, where the general-f case is marked NOT VERIFIED against the primary source and only
-  the case f ≡ 1 has a verified open proof). In particular E[Ẑ_r | grid] = Z = Σ_S ϖ(|S|) m(S).
-- No such exact statement holds for the equal-weight average (1/N) Σ_i f(S_i) at finite N. It is consistent as
-  N → ∞ for a fixed grid (CITATIONS.md C3). Its finite-N bias is not quantified here (the usual order 1/N is a
-  CONJECTURE for this file: no verified source, and nothing in the THM5 route uses it).
+- The unbiasedness of Ẑ_r and of the Ẑ-weighted averages is **not part of the THM5 package** (Lead, 2026-12-01: it is
+  Thm 4's business and nothing in the THM5 route uses it). It was removed from this file and from CITATIONS.md.
+- The equal-weight average (1/N) Σ_i f(S_i) at the bridge end has no exact finite-N law. The THM5 route does not need
+  one: it conditions on the bridge end, whatever it is (PROOF_PLAN.md §3). Consistency as N → ∞ for a fixed grid
+  (CITATIONS.md C3) is not used either.
 
 ---
 
@@ -219,10 +220,9 @@ v3 `:128` (recorded before the draw), `:364`; v4 `island_pm.h:141`, `island_run.
 - Pooled evidence: `log Ẑ = log[(1/R') Σ_r Ẑ_r]` (v3 `v3_run.R`; v4 `merge.h:391`).
 
 **4.4 Other PIP fields (CODE; not the primary output).**
-- `pip_Z` = Σ_r W_r PIP-hat_{r,j}, W_r = Ẑ_r / Σ Ẑ_r (v4 `merge.h:399-405`). **PROVED-SKETCH:** numerator and denominator
-  are averages of unbiased estimates (§3.3), so this ratio converges to PIP_j as R' → ∞ at fixed N, if the particle law
-  claim of §3.3 is extended through the π₁-invariant terminal rounds. The equal-weight PIP-hat does not have this
-  property; it needs N → ∞.
+- `pip_Z` = Σ_r W_r PIP-hat_{r,j}, W_r = Ẑ_r / Σ Ẑ_r (v4 `merge.h:399-405`). Not an output of Theorem 5; its
+  large-R' behaviour rests on the unbiasedness results that were dropped from the THM5 package (§3.3), so no claim
+  is made about it here.
 - `pip_T` / `pip_list` = PIPs renormalised over the stored top-model list (v4 `merge.h:406-411`; v3 `v3_run.R` list
   fields, computed last). `log_Z_T` = `log_Z_list` = log Σ_store e^F is a deterministic lower bound on log Z.
 
@@ -352,16 +352,71 @@ candidate is updated before that test (`store.h:443-447`), so the floor does not
 - Within an island, particles interact **only through resampling** (stages 1..T). In the terminal phase nothing is
   shared: each particle's path is driven by its own uniforms.
 
-**7.4 Label-major batching in the 1M runs (CODE for the design; equality NOT CONFIRMED by me).**
-- The 1M runs use the label-major kernel (`island_1.bin.json kernel = "label_major"`): a pass computes the Gibbs odds
-  of many labels for each distinct support, finds each particle's first change, applies it, and repeats.
-- Each particle still uses its own order (`src/island/island_lm.h:88`) and its own addressed uniforms (`:211`, `:369`);
-  "bounded scoring" only skips labels that no particle will consume (`:269-277`).
-- The engine's stated invariant (T3) is that the outputs are identical to the particle-major reference for any thread
-  count and group size (`src/island/README.md:26-46`, `island_lm.h:37-41`). I read the design and these comments. I did
-  not audit the body of `island_lm.h` line by line and did not run the T3 tests.
-- If T3 holds, batching does not change the law of a particle path: the path is the same function of the same
-  uniforms.
+**7.4 Label-major batching in the 1M runs (CODE, read in full on 2026-12-01; tests read, not re-run).**
+The 1M runs use the label-major kernel (`island_<r>.bin.json`: `kernel = "label_major"`, `G_used = 256`,
+`threads = 96`, `binary.island_isa = "sapphirerapids"`, `binary.git_commit = e993ece2…`; **CHECKED-ON-DATA**).
+
+*7.4.1 The reference (particle-major) round, `src/island/island_pm.h:111-151`.* For particle i the round reads only:
+the particle's own state `P[i]`; the data, the start-law tables and the neighbour graph (fixed before the island);
+the round context (phase, stage index, φ); and uniforms at addresses whose particle field is i + 1:
+- the order: Fisher–Yates with the uniforms `(phase, stage, i+1, position 0, ORDER slot d)`, d = 0..m−2 (`:81-108`);
+- a Gibbs label at position pos: `include = u < o` with u at `(phase, stage, i+1, pos, ACCEPT)` (`:142-144`);
+- U and N_b steps: uniforms `(…, i+1, pos, MOVE_J / MOVE_L / ACCEPT)` (`:36-67`);
+- the I step: a π₀ draw from `(…, i+1, pos, PI0_* slots)` (`:14-30`) and the accept uniform (`:73-75`).
+Every other object touched is an output (ledger offers, counters, the failure record).
+
+*7.4.2 The label-major round, `src/island/island_lm.h:43-546`, by reading.*
+- Admission (`:79-96`): for each admitted particle the same `draw_order` (`:88`) and, ahead of time, the same I
+  proposal `draw_indep` at the I label's position (`:92-93`). Both use only the particle's own addresses.
+- A pass groups the active particles by their current support (`:107-125`) and builds one score cache per distinct
+  support (`:133-137`). Scores are functions of the support and the data, so sharing them changes no value.
+- Phase A (`:203-215`, `:337-380`): for each particle, the first position after its current position q at which
+  its own accept uniform changes the state, with the same test as the reference (member: change iff `!(u < o)`;
+  non-member: change iff `u < o`). "Bounded scoring" (`:268-310`) only skips labels no particle of the support can
+  still consume.
+- Walk (`:396-421`): the U, N_b and I labels with q < position < first Gibbs change, in position order, through the
+  same `step_nongibbs` as the reference (`:409`); the walk stops at the first accepted move.
+- Apply (`:524-541`): the particle's state changes at that position; q moves there; the pass repeats until q = m.
+- Rao–Blackwell sum (`:468-469`): each consumed Gibbs label adds its inclusion probability once, as in the reference
+  (`island_pm.h:141`).
+- Quantities shared between particles: score buffers and Gram rows (functions of supports and data), the stores and
+  ledgers (outputs; their cut-offs at `:478-479` decide only what is stored), and the failure record (after a
+  numerical failure no further particle is admitted, `:78-79`; a failed island exports nothing).
+
+**PROVED-SKETCH (from the reading).** On the event of no numerical failure, in both kernels the state of particle i
+after a round is the same function of (its state before the round, the data and fixed tables, its own addressed
+uniforms of that round). The terminal phase has no resampling (`island_run.h:789-803`: burn-in and measured rounds
+call only `round`). So a particle's terminal path is a function of its bridge-end state and of its own addressed
+uniforms, whose addresses (phases BURN, MEASURED) are disjoint from every bridge address.
+
+*7.4.3 Stored test evidence (read, not re-run).*
+- `tests/test_island.cpp:300-332` (`t3_invariance_bit`, `t3_invariance_classA`): one fixed island (n = 100, p = 300,
+  N = 48, L = 2, Hm = 2, B = 14, 5 bridge stages); the particle-major, 1-thread output hash is the reference; one
+  particle-major 3-thread run and six label-major runs (threads 1–3, G ∈ {1, 7, 16, 48}, tiles 64–256) must give the
+  same hash, in both arithmetic forms. Bounded scoring equals dense scoring in bits (`:337-360`).
+- `tests/test_island_golden.cpp:190-212` (`golden_island_vs_core_engine`): v3's `Engine::run_island`, compiled
+  unchanged and fed the same addressed uniforms, against v4 bit form with both kernels (two fixtures, p = 220 and
+  150): log Z, stage table, move counts, HPM and provenance, logical counters and the top store in bits; RB sums and
+  PIPs to 1e-12 relative. The test at `:218` compares the compat path with v3's own serial stream in bits (three fixtures,
+  one with the cap reached).
+- Recorded results: `CAMPAIGN_FREEZE.md:66-95` (Owls, 2026-11-18, freeze tree): quick suite PASS, 207 C++ cases, 0
+  failed; golden 568,269 checks, 0 failures; T3 hashes bit `44a15bfc6fb8d233`, class A `d2df149413596a19`
+  (portable) and `e9cc4ab39f8a72db` (x86-64-v3). The same hashes are recorded by independent reviewers in
+  `Docs/Experiments/P1M/reviews/` (PR21, PR24, PR26, PR39, PR42, PR43, PR47, PR49, PR53, PR57, PR64, PR68, PR70 on
+  `origin/main`). `REPRODUCIBILITY.md` §1, §4.4 state the guarantee and its scope.
+- No test log file is stored in the repo or under `_local/engineering`; the evidence is the test sources plus these
+  recorded results.
+
+*7.4.4 Limits of that evidence.*
+- T3 (label-major = particle-major) is tested at p ≤ 300 on one machine (Owls). At p = 2·10⁴, 10⁵ and 10⁶ the
+  stored checks are thread-count, restart and ISA invariance of the label-major kernel (`Docs/Experiments/P1M/LOG.md`
+  2026-11-17; `results/T5_1e5.md` D-32), not a comparison with the particle-major reference. The freeze check at
+  10⁵ on NOTS is recorded as **not run** (`CAMPAIGN_FREEZE.md:98-114`).
+- The 1M production build is `sapphirerapids`; its class-A T3 hash is "expected" equal to the x86-64-v3 value
+  (`CAMPAIGN_FREEZE.md:72`), measured for an island at 10⁵ (`T5_1e5.md` D-32), not for the T3 fixture.
+- So the theorem's implementation clause (the 1M kernel conforms to the reference kernel) rests on: the reading
+  above (the code path does not depend on p), tests at small p, and invariance checks at large p. It is a
+  **CODE + tested-at-small-p** fact, not a proved one.
 
 ---
 
@@ -373,15 +428,41 @@ candidate is updated before that test (`store.h:443-447`), so the floor does not
 | 2 | final islands R' | 4 | 16 | pooling constant only |
 | 3 | calibration | coded rule: diagnostic islands, rebuilds, one escalation | bounded rule; records have I_max = 0: pilot + preliminary grid only | the grid is data- and pilot-dependent in both; fewer checks in V |
 | 4 | block partition | exact complete linkage on all columns, leaf-order packing | truncated linkage at r_n, packing by smallest column index, blocks ≤ 14 | π₀ and S̃₀ differ; both depend on column order |
-| 5 | arithmetic | one scoring route ("bit form") | class A flip scores in the kernel; every accepted state is re-scored by the reference route (`island_run.h:252-256`) | Gibbs odds are exact up to rounding in both; M-2 covers it |
+| 5 | arithmetic | one scoring route ("bit form") | class A addition scores in the Gibbs step; deletions, MH steps and every accepted state use the reference route (`island_run.h:252-256`, §8.1) | Gibbs odds are exact up to rounding in both; M-2 covers it (§8.1) |
 | 6 | Rao–Blackwell sum | double | exact integer sum of ⌊o_j · 2⁶³⌋ (`src/island/README.md:50-53`) | none (error ≤ 2⁻⁶³ per term) |
 | 7 | random numbers | serial stream per island | addressed, per particle | none under M-1 |
 | 8 | store floor | none | final-island store offers below τ_cal dropped | affects the list fields only; not PIP-hat, MPM-hat, HPM-hat |
 | 9 | HPM tie rule | F, size, lexicographic | the same, then event key | none for a unique mode |
-| 10 | round implementation | particle by particle | label-major batching | none if T3 holds (§7.4) |
+| 10 | round implementation | particle by particle | label-major batching | none: same function of the same uniforms (§7.4, by reading; tested at small p) |
 
 Not different: state space and cap, prior, score, the four kernels, the round, the bridge recursion, resampling at
 every stage, the terminal phase, the PIP and MPM formulas, the local-search rules, LS0.
+
+**8.1 Class-A scoring equals the coded score in exact arithmetic (PROVED-SKETCH, checked by reading on 2026-12-01).**
+- Where class A is used: only for the score of an addition S ∪ {j}, j ∉ S, inside the Gibbs step
+  (`include/v4/island/kernel.h:249-266` `flip8_A`, called from `eval8_add` `:290-306` and `eval1` `:311-334`).
+  Deletion scores are full reference scores (`kernel.h:178-190`), U, N_b and I proposals are scored by the reference
+  scorer (`island_pm.h:29`, `:45`, `:62`), and an accepted Gibbs change stores the reference score of the new state
+  (`island_run.h:252-256`, `island_lm.h:534`). So a particle's stored fields are functions of its model alone.
+- The formula. With L_H L_H' = H_S = (n+1) G_S + I, L_A L_A' = A_S = G_S + I, u = X_S' x_j, g = x_j' x_j, z_j = x_j' y:
+  v_H = L_H⁻¹ (n+1) u, v_A = L_A⁻¹ u, d_H = (n+1) g + 1 − |v_H|², d_A = g + 1 − |v_A|²,
+  quad = |w_H|² + (z_j − v_H' w_H)² / d_H with L_H w_H = z_S, Q = y'y − n · quad, and
+  log m(S ∪ j) = log C_n − (½ log det H_S − ½ log det A_S) − ½ log(d_H / d_A) − ν log(2 b₀ + Q).
+- This is §1.4 for S ∪ {j}: d_H and d_A are the Schur complements of the bordered matrices, so
+  det H_{S∪j} = det H_S · d_H and det A_{S∪j} = det A_S · d_A; and z' H⁻¹ z for the bordered matrix is
+  |w_H|² + (z_j − v_H' w_H)² / d_H. Determinants and quadratic forms do not depend on the position of j in the
+  ordering. The odds are then plogis(log γ_φ(S ∪ j) − log γ_φ(S)) (`kernel.h:270-285`), as in v3
+  `cpp/v3_engine.h:124-126`.
+- In floating point the class-A value differs from the reference value. Tests (read, not re-run):
+  `tests/test_island.cpp:132-176` (bit-form flip scores equal the scorer bits, odds equal v3's formula written out),
+  `:178-201` (class A against bit form on one fixture, n = 200, p = 600: |Δ log m| ≤ 1e-9 relative, odds ≤ 1e-8),
+  `tests/test_island_golden.cpp:55-77` (bit-form flip scores equal `v3::Scorer` in bits, 13,000 flips),
+  `tests/test_score.cpp:45-134` (reference scorer equals v3 in bits).
+- Consequence for a theorem. With class A, the probability of adding j from S uses the class-A score of S ∪ {j},
+  while the probability of keeping j at S ∪ {j} uses the reference scores. The two agree only up to rounding (odds
+  within 1e-8 on the tested fixture), so the implemented Gibbs step is not exactly reversible for the floating-point
+  target. This is the same kind of gap as any floating-point evaluation of §1.4, and convention M-2 (exact scores)
+  removes it. The theorem must state M-2 as part of its implementation clause.
 
 ---
 
@@ -397,24 +478,41 @@ every stage, the terminal phase, the PIP and MPM formulas, the local-search rule
    (block tables, the LS0 path) and calibration models.
 
 **9.2 What is and is not available without new assumptions.**
-- Available: invariance and reversibility (§2), unbiasedness of Ẑ_r and of the Ẑ-weighted averages (§3.3), the
-  identity E[o_j] = P(j ∈ S) (§4.2), the deterministic facts D-a to D-c (§5.5).
+- Available: invariance and reversibility (§2), the identity E[o_j] = P(j ∈ S) (§4.2), the conditional independence
+  of the terminal paths given the bridge end (§7.3, §7.4), the deterministic facts D-a to D-c (§5.5).
 - Not available: any rate for R₁ or for the SMC error at the recorded budgets (N = 2,500, T ≤ 34, L + Hm = 13 rounds at
   p = 10⁶). Any statement "PIP-hat is close to PIP" needs an assumption or a proof about mixing or about the bridge.
   **CONJECTURE** status until F4.
 - The start law enters only through π₀ > 0, the independence proposal and the first weights. π₀(S₀) is not used
   anywhere in §9.1.
 
-**9.3 Not confirmed.**
-1. v4 start-law code (`src/setup/start.cpp`, `tables.cpp`, `include/v4/setup.h`) was not read line by line (§1.6).
-2. The body of `src/island/island_lm.h` and the T3 equality were not audited or re-run (§7.4).
-3. v4 class-A scoring formulas (`include/v4/island/kernel.h` `eval1`, `eval8_add`) were not checked against §1.4.
-4. v4 `sum_mode = "blocked"` (`calib.bin.json`) was not read; I assume it only fixes a floating-point summation order.
-5. v3 score cache (`cpp/v3_runtime.h`, `cpp/v3_holder.h`) was not read; a cache returns the same score, so it should not
-   change the law.
-6. v3 `v3_calib.R` and `v3_run.R` are cited by function, not by line, except `v3_run.R:7-40`.
-7. Duplicate-column groups (v3 `cpp/v3_core.cpp:742-760`; v4 `src/setup/corr.cpp:62-66`) are computed and reported; I did
-   not find a use that changes the kernels, but did not trace every use.
-8. `truth.json` of the shuffled v4 records says `design = "IND"`, `rho = 0.0` while `generator_info.rho_generating = 0.6`
-   (AR(1) columns, then shuffled). The field looks like a label for the evaluator, not the generating design. To be
-   stated correctly in EVIDENCE.md.
+**9.3 Status of the items that were not confirmed in F1 (updated 2026-12-01 after the Lead's answers).**
+1. **v4 start-law code** (`src/setup/start.cpp`, `tables.cpp`, `include/v4/setup.h`): still not read line by line.
+   It no longer matters for Theorem 5. π₀ enters the terminal phase only as a proposal law fixed before the round,
+   and every step of the inheritance bound holds for any such law (PROOF_PLAN.md §2, K-I). Full support is needed
+   only for irreducibility remarks, not for the inheritance bound.
+2. **Label-major kernel**: body read in full; conformance to the reference confirmed by reading; stored test
+   evidence and its limits are in §7.4. **Closed as CODE + tested at small p.**
+3. **v4 class-A scoring**: equal to §1.4 in exact arithmetic, by reading (§8.1); floating-point gap tested
+   ≤ 1e-9 relative on one fixture. **Closed under M-2.**
+4. **v4 `sum_mode = "blocked"`**: read. It is used only in the calibration's grid rule (`include/v4/calib.h:204`,
+   `include/v4/calib_rules.h:60-94`: the order of a floating-point sum of weights). It changes at most the grid.
+   The theorem holds for any grid, so it does not affect the law used.
+5. **v3 score cache** (`cpp/v3_runtime.h`, `cpp/v3_holder.h`): not read. A cache returns the stored score of the
+   same model, a deterministic function of the model, so it cannot change a kernel. The v4 golden tests run v3 with
+   the cache off (`tests/test_island_golden.cpp:200`: `E.cache = nullptr`), so v4 = v3 was tested without it.
+6. **v3 `v3_calib.R`, `v3_run.R`** cited by function: they fix the grid, the start-law tables and the inherited
+   models before the final islands start. The theorem conditions on the bridge end and holds for any grid and
+   start law, so the missing line numbers do not affect it.
+7. **Duplicate-column groups**: traced. v4 computes them in setup (`src/setup/corr.cpp:62`, `:163`;
+   `src/setup/account.cpp:245`) and only writes their count to the record (`src/setup/setup_run.cpp:127`, `:239`);
+   nothing under `src/island/` reads them. v3 stores them in `fit$preprocessing$dup_components`
+   (`v3_fit.R:119`) and no kernel file reads them. They do not affect the law.
+8. **`truth.json` label**: the shuffled v4 records say `design = "IND"`, `rho = 0.0`; the generating design is
+   AR(1) with ρ = 0.6, columns then shuffled (`generator_info.rho_generating = 0.6`). EVIDENCE.md states the
+   generating design. The Lead verified the label error and passed it to the Manager for Engineering.
+
+**9.4 Still open, flagged.**
+- T3 has no stored comparison of the label-major kernel with the particle-major reference above p = 300 (§7.4.4).
+- The class-A rounding gap has one tested fixture and no proved bound (§8.1).
+- Both are covered in the theorem by an explicit implementation clause (M-1, M-2, conformance), not by a proof.
