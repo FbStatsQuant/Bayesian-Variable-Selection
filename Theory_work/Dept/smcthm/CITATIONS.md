@@ -1,10 +1,10 @@
 # SMC-THM · Citations for the independent checker
 
-Three sources. For each: the version read, the location, the exact text, the sentence of ours that it backs, and what we do not claim it says. The texts were retrieved from the arXiv PDFs on 2026-12-01. Page numbers are those of the arXiv version; journal page numbers were not checked. Formulas are linearised from the typeset PDF. **Status of all three: awaiting the checker.** Anything not confirmed is dropped or reworded.
+Three sources. For each: the full reference with DOI, an open full-text location, the version read, the location, the exact text, the sentence of ours that it backs, and what we do not claim it says. The texts were retrieved from the arXiv PDFs on 2026-12-01. Page numbers are those of the arXiv version; journal page numbers were not checked. Formulas are linearised from the typeset PDF. The DOIs were checked against Crossref on 2026-12-01. All three have an open full text on arXiv; none is PAYWALLED. **Status of all three: awaiting the checker.** Anything not confirmed is dropped or reworded.
 
 ## C1. Chatterjee and Diaconis (2018)
 
-S. Chatterjee and P. Diaconis, "The sample size required in importance sampling", *Annals of Applied Probability* 28(2), 1099–1135. Read: arXiv:1511.01437v3, https://arxiv.org/pdf/1511.01437.
+S. Chatterjee and P. Diaconis, "The sample size required in importance sampling", *The Annals of Applied Probability* 28(2), 1099–1135, 2018. DOI: 10.1214/17-AAP1326. Open full text: arXiv:1511.01437, https://arxiv.org/abs/1511.01437. Read: v3.
 
 **Location.** Theorem 1.1, p. 3; notation on p. 1.
 
@@ -25,7 +25,7 @@ P(I_n(1) ≥ 1 − δ) ≤ e^{−t/2} + P(log ρ(Y) ≤ L − t/2) / (1 − δ).
 
 ## C2. Marion, Mathews and Schmidler (2023)
 
-J. Marion, J. Mathews and S. C. Schmidler, "Finite-sample complexity of sequential Monte Carlo estimators", *Annals of Statistics* 51(3), 1357–1375. Read: arXiv:1803.09365v3, https://arxiv.org/pdf/1803.09365.
+J. Marion, J. Mathews and S. C. Schmidler, "Finite-sample complexity of sequential Monte Carlo estimators", *The Annals of Statistics* 51(3), 1357–1375, 2023. DOI: 10.1214/23-AOS2295. Open full text: arXiv:1803.09365, https://arxiv.org/abs/1803.09365. Read: v3.
 
 **Location.** Algorithm, p. 3; assumptions AS1–AS2 and Theorem 1, pp. 5–6.
 
@@ -41,7 +41,7 @@ Theorem 1 (pp. 5–6): "Assume AS1 and AS2. Fix ε > 0 and sample X_0^{1:N} inde
 
 ## C3. Chopin (2004)
 
-N. Chopin, "Central limit theorem for sequential Monte Carlo methods and its application to Bayesian inference", *Annals of Statistics* 32(6), 2385–2411. Read: arXiv:math/0508594v1 (IMS reprint; it "differs from the original in pagination"), https://arxiv.org/pdf/math/0508594.
+N. Chopin, "Central limit theorem for sequential Monte Carlo methods and its application to Bayesian inference", *The Annals of Statistics* 32(6), 2385–2411, 2004. DOI: 10.1214/009053604000000698. Open full text: arXiv:math/0508594, https://arxiv.org/abs/math/0508594. Read: v1 (IMS reprint; it "differs from the original in pagination").
 
 **Location.** Theorem 1, pp. 7–8; algorithm, pp. 4–5; the remark on bounded weights, p. 8.
 
