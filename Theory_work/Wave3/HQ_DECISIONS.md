@@ -1057,3 +1057,9 @@ outward-facing; every decision tagged "(overnight)"; morning brief for the owner
 ## 2026-12-01: A6 open for later (owner)
 - Advisor brief: the A6 backing no longer says "their bound may grow with n, ours is fixed" (v12).
 - Owner: later, explore whether A6 can follow Yang, Wainwright & Jordan (2016) (a bound allowed to grow with n) or treat b_j differently. Not started; no department tasked yet.
+
+## 2026-12-01: OWNER - A6 replaced by a bounded signal-to-noise ratio (option B)
+- New A6: a fixed kappa-bar > 0 with Var(x'beta*) <= kappa-bar * sigma*^2 (basis: HQ Fable review A6_REVIEW_2026-12-01, option B).
+- Theory: one Fable 5.2 lead on Claude Work updates the affected proofs (Theorem 1 bridge; Theorems 2(a)/(b), Corollaries 1-2 restate the energy bound) and the lock (new version), council per Handbook v2.0. Theorem 3 unaffected.
+- Then Lean Department: an Opus lead updates the Lean proof of Theorem 1 (thm:th-dist) to the new hypothesis and makes it compile. Lean has a heads-up; no Lean change until Theory locks.
+- The A6 text in the advisor brief changes after the lock.
