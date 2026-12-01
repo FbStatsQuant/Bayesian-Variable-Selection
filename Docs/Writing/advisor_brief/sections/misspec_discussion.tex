@@ -7,10 +7,33 @@
 
 Theorem~\ref{thm:th-mis} fixes the number of candidates and assumes no model for the response;
 Corollary~\ref{cor:th-many} lets the number of candidates grow like a power of $n$ and, in exchange, asks the
-candidates to leave Gaussian noise behind. Table~\ref{tab:brief-mis} sets Theorem~\ref{thm:th-mis} against
+candidates to leave Gaussian noise behind.
+% v13 (owner order via HQ; Fable mild-points review 2026-12-01, point 1).  Theorem 3 assumes a fixed set (A8) and
+% Corollary 2 a set "fixed before the data are seen"; the paper's data-splitting remark (03_theory.tex, after
+% Corollary 3.7) is not in the brief, so the warning stands here, right after the two results are introduced.
+Both results need the candidates to be chosen without the data: screening them on the same data is not covered,
+since the null predictors that survive a screen are those with the largest chance correlations with the response.
+Table~\ref{tab:brief-mis} sets Theorem~\ref{thm:th-mis} against
 \citet{SongLiang2015}, whose Theorem~4 keeps the Gaussian linear model for the full set of predictors, so that the
 only misspecification is that some true predictors are missing. Theorem~\ref{thm:th-mis} covers, for example, a binary
 or count response, errors that are skewed or whose variance depends on the candidates, and a mean that is not linear.
+% v13 (owner order via HQ; Fable mild-points review 2026-12-01, "other points" 2; HQ retry ruling).  Two fresh
+% verifiers (2026-12-01).  Nishii: open full text found only as the report version (Technical Report 87-01, Center for
+% Multivariate Analysis, Univ. of Pittsburgh, 1987; DTIC ADA186027), quotes read from the page images, printed pages:
+% p. 2 "We prove the strong consistency of BIC type criteria in a very general setting" (true density need not lie in
+% the family, p. 2-3); p. 3 quasi-true theta_g "minimizes I(g;f,theta)" (Kullback-Leibler information); p. 7
+% "c_n = log n (BIC)", "We call J_* = {1,...,q} the quasi-true model"; p. 8 "THEOREM 4 ... If c_n satisfies both
+% lim n^-1 c_n = 0 and lim c_n/log log n = +infinity (3.2), then J_n is a strongly consistent estimator of the
+% quasi-true model J_*, i.e., lim J_n = J_* a.s." (nested submodels of one fixed parametric family, conditions A1-A5;
+% J_* is the smallest submodel with the best expected log-likelihood, p. 8).  The journal version (abstract,
+% EconPapers; zbMATH review: "the BIC and AIC criteria being shown to be strongly consistent and inconsistent") matches.
+% Lv and Liu (2014), arXiv:1005.5483v2, PDF p. 2: "a procedure is consistent if it can asymptotically select the
+% model in the family that is theoretically closest to the true model, according to a certain discrepancy measure
+% such as the KL divergence"; p. 17: "the classical asymptotic setting of fixed dimensionality".  Sin and White
+% (1996) dropped: no open full text (OpenAlex/Semantic Scholar closed; no working-paper version found), no quote.
+In fixed dimension and under regularity conditions, BIC-type criteria select almost surely, even when the true law
+lies outside the candidate family, the smallest submodel closest to it in Kullback--Leibler divergence
+\citep{Nishii1988}; \citet{LvLiu2014} define consistency under misspecification as selecting the closest model.
 
 \begin{table}[!h]
 \centering\small

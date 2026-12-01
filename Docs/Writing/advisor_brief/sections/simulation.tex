@@ -8,13 +8,13 @@
 
 The design follows \citet[Sec.~4.1 and Table~1]{GriffinLatuszynskiSteel2021}, adapted from
 \citet[Sec.~3.4.1]{YangWainwrightJordan2016}. The rows of $\Xr$ are independent $\Normal_p(0,\Sigma)$ with
-$\Sigma_{jk}=0.6^{\abs{j-k}}$, the noise variance is $\sigs^2=1$, and the first ten coefficients are nonzero,
+$\Sigma_{jk}=0.6^{\abs{j-k}}$, the noise variance is $\sigs^2=1$, and
 \begin{equation}\label{eq:sim-beta}
   \bstar=\mathrm{SNR}\sqrt{\log p/n}\;(2,-3,2,2,-3,3,-2,3,-2,3,0,\dots,0)^\top .
 \end{equation}
-SNR multiplies the coefficients; the noise variance is fixed. The grid is $\mathrm{SNR}\in\{0.5,1,2,3\}$ and
-$(n,p)\in\{(500,500),(500,5000),(1000,500),(1000,5000)\}$, 16 settings, with $100$ data sets each; every method is
-fitted to the same data sets. A fit \emph{succeeds} when the selected model $\Shat$ equals the true model, $\Shat=\Sz$.
+SNR multiplies the ten nonzero coefficients; the noise variance is fixed. The grid is $\mathrm{SNR}\in\{0.5,1,2,3\}$
+and $(n,p)\in\{(500,500),(500,5000),(1000,500),(1000,5000)\}$, 16 settings, with $100$ data sets each, the same for
+every method. A fit \emph{succeeds} when the selected model $\Shat$ is the true model $\Sz$.
 
 \paragraph{Methods.} SMC-BVS (version 3.1.1) ran with its default settings. The other methods used package defaults
 except where stated: the \emph{lasso} \citep{Tibshirani1996} with glmnet \citep{FriedmanHastieTibshirani2010},
@@ -22,11 +22,11 @@ penalty by tenfold cross-validation with the one-standard-error rule; \emph{SCAD
 \citep{BrehenyHuang2011}, $a=3.7$, penalty minimising the tenfold cross-validation error; \emph{BAS}
 \citep{ClydeGhoshLittman2011}, the MC3 sampler \citep{RafteryMadiganHoeting1997} with the Zellner--Siow prior
 \citep{ZellnerSiow1980}, a $\BB(1,1)$ model prior and $180{,}000$ steps; \emph{SuSiE}
-\citep{WangSarkarCarbonettoStephens2020} with $L=20$ single effects; and \emph{ASI}, the adaptive MCMC sampler of
-\citet{GriffinLatuszynskiSteel2021}, with their code and prior, run as in the code of
+\citep{WangSarkarCarbonettoStephens2020} with $L=20$ single effects; and \emph{ASI}
+\citep{GriffinLatuszynskiSteel2021}, with the authors' code and prior, run as in the code of
 \citet{LiangLivingstoneGriffin2022}: $25$ chains of $6{,}000$ iterations, the first $2{,}000$ discarded. SMC-BVS,
-BAS, SuSiE and ASI select the median probability model $\{j:\PIPhat_j>1/2\}$; the lasso and SCAD select the nonzero
-coefficients. Each fit ran on a single core.
+BAS, SuSiE and ASI select the median probability model $\{j:\PIPhat_j>1/2\}$; the lasso and SCAD, the nonzero
+coefficients. Each fit ran on one core.
 
 % v10 (owner order via HQ): reasons only from the project records; one source comment per sentence.
 \paragraph{Why these methods.}
@@ -78,7 +78,7 @@ At $\mathrm{SNR}\ge2$, SMC-BVS recovers $\Sz$ in $92$ to $98$ of the $100$ data 
 $\briefsmcexact$ of $800$ in all (Table~\ref{tab:sim-exact}, Figure~\ref{fig:sim-exact}). ASI recovers
 $\briefasiexact$ and is ahead in each of these eight settings, by one to four data sets; paired by data set, SMC-BVS
 alone succeeded in $1$ and ASI alone in $15$ (exact McNemar test, $p<0.001$). BAS recovers $305$ and $352$ of $400$
-at $\mathrm{SNR}=2$ and $3$; SuSiE recovers $391$ of $400$ at $\mathrm{SNR}=3$ and $164$ at $\mathrm{SNR}=2$. Nearly
+at $\mathrm{SNR}=2$ and $3$; SuSiE recovers $164$ and $391$. Nearly
 all misses of SMC-BVS add one variable (Table~\ref{tab:sim-fpfn}). The lasso never recovers $\Sz$, and SCAD does so
 only at $\mathrm{SNR}=3$. At $\mathrm{SNR}\le1$ no method recovers $\Sz$, apart from one BAS fit among the $800$ data
 sets; at $\mathrm{SNR}=1$ SMC-BVS makes $0.01$ false selections per fit and misses $7.65$ of the ten true predictors,
@@ -100,10 +100,10 @@ against $7.08$ for ASI and $6.59$ for BAS, so it is more conservative than both.
 %   counts above, not from the citations.  (iii) Leng et al. prove their result for orthogonal designs and a
 %   two-predictor correlated case: keep "in general".
 \emph{Why the lasso scores $0$.} At $\mathrm{SNR}\ge2$ it selects too much: at $\mathrm{SNR}=3$ its selection
-contains $\Sz$ in $396$ of $400$ fits but adds $52.3$ null predictors on average, and at $\mathrm{SNR}=2$ it adds
-$35.8$. Cross-validation aims at prediction, and the penalty that is best for prediction lets many null predictors
+contains $\Sz$ in $396$ of $400$ fits but adds $52.3$ null predictors on average, and $35.8$ at $\mathrm{SNR}=2$.
+Cross-validation aims at prediction, and the penalty best for prediction lets many null predictors
 in \citep[Sec.~2.2]{MeinshausenBuhlmann2006} and is in general not consistent for selection
-\citep{LengLinWahba2006}; the one-standard-error rule raises the penalty, too little here.
+\citep{LengLinWahba2006}; the one-standard-error rule raises it, too little here.
 
 The design scales every coefficient by $\sqrt{\log p/n}$, the order of the signal threshold in
 Assumption~\ref{a:th-id}(b), and recovery switches on between $\mathrm{SNR}=1$ and $2$.
