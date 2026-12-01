@@ -52,3 +52,12 @@ method and data; method and prior unchanged; start concentration π₀(S₀) →
   rho_generating 0.6, truths at original columns 1..10, then permuted. Label error; reported to Manager for Engineering.
 - 2026-12-01 Lead → Fable: answers; confirm label-major conformance evidence and v4 class-A scoring; partial go for F4:
   PROOF_PLAN.md (fixed parts; slot for sufficient conditions for (R*)). Statement and PHASE1 wait for FIXEDQ.
+- 2026-12-01 Astra → Lead: astra/FIXEDQ.md at b99a5529. (R*) fails: iid Gaussian, p = n^α, any α > 1 (inside the locked
+  class): with high probability a data-selected set C of O(n/log n) nulls forms a basin whose one-move boundary has
+  posterior mass ≤ e^{−ξn} relative to S₀ ∪ C; with a point-mass q, escape fails for any subexponential number of rounds.
+  Positive: from S₀ ∪ V, |V| ≤ r fixed, the shipped L repairs uniformly over fixed q (iid Gaussian).
+- 2026-12-01 Lead: conclusion: no posterior/design-only condition can make the output guarantee hold for every bridge
+  outcome. DECISION NEEDED (sent to Manager): Theorem 5 carries a checkable bridge-delivery hypothesis (share of
+  endpoints in G_m = {S₀ ∪ V : |V| ≤ m}) plus local terminal repair under the locked hypotheses. Astra resumed for
+  astra/LOCAL.md (local repair under the locked class; discovery-only variant; assembly). Fable steered: (R*) slot →
+  (H-bridge) slot in PROOF_PLAN.
