@@ -48,6 +48,9 @@ predictor $j$ in the run (the states at which its marks were read) that lie outs
 and $\widehat{\mathrm{MPM}}=z$ whenever $\max_j\{\omega_j+(1-\omega_j)\max(\beta_j,\tau)\}<m_z$.
 (Proof: the average of the marks lies in $[(1-\beta_j)a_j,(1-\beta_j)c_j+\beta_j]$ and $\pi_j=E_\pi o_j$ lies in
 $[(1-\tau)a_j,(1-\tau)c_j+\tau]$.)
+\emph{Margin-free form.} Put $\epsilon_j=\max(\beta_j,\tau)$. If $c_j+(1-c_j)\epsilon_j<\tfrac12$ for every $j\notin z$ and
+$a_j(1-\epsilon_j)>\tfrac12$ for every $j\in z$, then $\widehat{\mathrm{MPM}}=\mathrm{MPM}=z$; this needs no knowledge of $m_z$
+(both the reported and the exact inclusion probabilities lie in the same intervals).
 
 \noindent\textbf{(b) Finite data: from occupancy at one time.} Fix $r\ge0$ and let $b$ be the share of endpoints outside
 $G_r=\{z\cup V:\ V\cap z=\varnothing,\ |V|\le r\}$. Take $W\supseteq G_r$ and $a_j,c_j,\omega_j,\tau$ as in (a). Let $\ell$

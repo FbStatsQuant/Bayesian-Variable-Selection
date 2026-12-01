@@ -141,3 +141,22 @@ the 1M successes (901 shuffled, 902, 903), then S2_090 rep 1 and S1_07 rep 2.
 Why: a large positive I(k,l) between two nulls is the signature of a "two-null trap" (two correlated nulls that jointly
 fit noise and hold each other in); the theorem's local condition excludes it, and this scan is how we check it holds
 in our data.
+
+## 6. Addendum B (2026-12-01): what is still missing to certify a stored run
+
+The theorem's finite-data parts need two things the current requests do not give (THM5 plan §8, `fable/PROOF_PLAN.md`).
+
+**E3, add item 7 (occupancy inside the recording rounds; all islands).** For the logged runs, during each measured
+round: for every particle, whether its state left G_R = {S₀ ∪ V : |V| ≤ R} at any elementary step before each Gibbs
+label (it suffices to record, per particle and measured round, the maximum number of nulls held and whether a true
+predictor was ever missing). R = 2, 3, 5. For one data set (903 first), do this for **all 16 islands**, not island 1 only
+(this item alone needs no other logging; it can be a separate cheaper re-run of the terminal phase from stored or
+re-generated bridge endpoints if those exist).
+Why: the theorem's deterministic part bounds each reported inclusion probability's error by the band width plus the
+share of recorded states outside the region; round-end counts do not give that share.
+
+**E1, add item 6 (posterior mass outside the region; truth marks).** At base A = S₀ and at A = S₀ ∪ {k} for the
+top 20 nulls k: the total addition odds Σ_{k ∉ A} exp(F(A∪{k}) − F(A)) over **all** nulls (one pass of rank-one
+updates per base), the maximum single term, and, for every true predictor j, the deletion odds exp(F(A∖{j}) − F(A)).
+Why: these give a rigorous upper bound on the posterior mass outside "truth plus a few extras" (layer by layer) and the
+truth part of the band; without them the band condition cannot be certified, only falsified.

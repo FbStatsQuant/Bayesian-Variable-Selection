@@ -49,7 +49,14 @@ Date 2026-12-01. Full statement: `STATEMENT.tex`. Full plan: `PROOF_PLAN.md`. Th
 | **Narrow band of conditional inclusion probabilities near the truth** (parts 1–2) | posterior only; unchanged by relabelling the columns | necessary in substance: the two-null example shows that without it a particle can sit near the truth with wrong records. It is checkable by a static scan of the posterior near the truth, with no sampler run. At our scale it is attainable: a constructed example at n = 500, p = 10⁶ with posterior mass 0.27 on the truth gives an error below 4e−5 | see `fable/PHASE1_EVIDENCE.md`; the static scan is requested from Engineering |
 | **Particles reach the truth** (occupancy, or visits in the large-sample part) | property of the run, measured | cannot be replaced by a design condition (the three counterexamples). It does not depend on the start law or the column order. The logged re-run measures it directly | indirect so far (next paragraph); direct measurement requested |
 
-Indirect evidence from the stored fits (details in `fable/PHASE1_EVIDENCE.md`):
+**Honest status.** Neither condition is recorded in any stored fit, so neither is verified yet; the requested static
+scan and logged re-run are what will verify them. The stored numbers are compatible with both in 16 of the 17 successes.
+One success (second design, 100 observations, replicate 1: a true predictor at 0.564, margin 0.064) probably does not
+meet the band condition; the theorem would not certify that fit. All 11 failures are posterior failures, outside the
+theorem's claim. The large-sample part needs the truth's posterior mass near one and therefore describes the limit,
+not these fits; parts 1–2 are the ones that apply at our sample sizes.
+
+Indirect evidence from the stored fits (table in `fable/PHASE1_EVIDENCE.md`):
 - In every success the reported median and highest-probability models equal the truth, although the truth has only
   0.06–0.6 posterior mass. The posterior mass sits on supersets of the truth (at least 0.966 of the stored model list
   in 16 of 17 successes).

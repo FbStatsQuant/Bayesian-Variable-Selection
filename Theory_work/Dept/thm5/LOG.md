@@ -90,3 +90,11 @@ method and data; method and prior unchanged; start concentration π₀(S₀) →
   |PIP-hat_j − π_j| ≤ ω_j + (1−ω_j)max(β_j, τ)); (b) occupancy at one time + Hoeffding; (c) asymptotics under
   Thm 2(b) + (H-visit). Remarks: π₀-free; relabelling invariant; obstructions O1–O3.
 - 2026-12-01 Lead: PHASE1.md drafted (evidence section waits for fable/PHASE1_EVIDENCE.md).
+- 2026-12-01 Fable → Lead: bda573fb: PROOF_PLAN.md rewritten to STATEMENT (a)/(b)/(c) (4/7/10 lemmas; IC-1..IC-5;
+  data-check §8 with 903 numbers), PHASE1_EVIDENCE.md, CITATIONS updated. Re-derived STATEMENT; no error. Flags:
+  margin not observable (margin-free rule proposed); current requests cannot certify a run (no τ bound, no in-round
+  occupancy, island 1 only); S2_070 rep 1 likely not certifiable.
+- 2026-12-01 Lead: merged origin/dept/theory-thm5-astra (816ecec1) and -fable (bda573fb) into dept/theory-thm5.
+  Fixed Hoeffding "(2.10)" → "(2.6), p. 16" in astra/HARD_STEPS.md and astra/OBSTRUCTIONS.md (marked as Lead fix).
+  STATEMENT: margin-free form added to (a). PHASE1: honest-status paragraph. ENG_REQUEST Addendum B (in-round occupancy,
+  all islands for 903; addition-odds sums and truth deletion odds for the τ bound).
