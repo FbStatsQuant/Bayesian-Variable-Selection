@@ -1053,3 +1053,7 @@ outward-facing; every decision tagged "(overnight)"; morning brief for the owner
 - Clean gate from SNR 2 on: checks_passed_final true, or each failed check explained in a file.
 - Brief reports pi(S0) as occupancy with the deterministic bound; raw pi-hat only as a note where log Z-hat < log Z_T.
 - Writing inserts the 1M section into the advisor brief (v8); earlier-fit comparison stays owner-only.
+
+## 2026-12-01: A6 open for later (owner)
+- Advisor brief: the A6 backing no longer says "their bound may grow with n, ours is fixed" (v12).
+- Owner: later, explore whether A6 can follow Yang, Wainwright & Jordan (2016) (a bound allowed to grow with n) or treat b_j differently. Not started; no department tasked yet.
