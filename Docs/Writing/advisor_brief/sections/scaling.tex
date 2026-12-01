@@ -143,6 +143,12 @@ counts are those of the fit at $\mathrm{SNR}=3$ in Table~\ref{tab:scale}.
 % change (no island moves an averaged PIP by more than 1/15; min true PIP 1.0, max null 0.222).  Kept in the text (wording owner, 2026-12-01): it is the
 % one internal check the reported fit did not pass (flags.checks_passed_final false), and the reader has been told
 % that the variant fixes its steps from the pilot alone.
+% Low ESS at the other levels (wording owner, 2026-12-01): the fit at SNR 2 raised the same flag and no other check
+% failed (eval.bin.json fit.meta.flags low_empirical_ESS true, checks_passed_final false; LOWESS_CHECK_snr2_shuffled.md):
+% island 16, ESS / N 0.311 and 0.429 at steps 6 and 7 of 29, its other 27 steps 0.754-1.000 (collect/ess_flagged.json
+% st_ess); the 16 islands' averaged inclusion probabilities differ by at most 0.000996 for any predictor
+% (eval.bin.json pip.island_spread.max_range), hence "within 0.001".  SNR 1.5 and 1: low_empirical_ESS false,
+% checks_passed_final true.  Said in one sentence so that the reader does not take the flag for a one-off of SNR 3.
 % 96 processors per island and at most 8 at once by the run plan ([P]:57, 67; p1m_driver.py:250-255;
 % ops/fits.json:25-29).  The cluster refuses a request naming two partitions, so each job (the island array is one
 % job) goes to ONE partition, commons or long, whichever has the earlier start estimate
@@ -161,7 +167,9 @@ counts are those of the fit at $\mathrm{SNR}=3$ in Table~\ref{tab:scale}.
   In one island the particles' weights were uneven at the first step: the effective sample size was $0.24$ times
   the number of particles, and the program flags any value below one half (it reports the flag and goes on). From
   the second step on the figure in that island stayed between $0.80$ and $1.00$, as in the other fifteen islands,
-  where it never fell below $0.79$.
+  where it never fell below $0.79$. The fit at $\mathrm{SNR}=2$ raised the same flag, again in one island ($0.31$
+  and $0.43$ at two successive steps, $0.75$ or more at its other steps); its $16$ islands agreed within $0.001$ on
+  every predictor's probability. The fits at $1.5$ and $1$ raised no flag.
 % SOURCES.  PIP_eq = equal-weight mean of the 16 island PIP vectors; MPM = {j : PIP_eq > 0.5}
 % (include/v4/merge.h:395-398).  Equal weights as in the paper (paper l. 402-403).  The final local search and LS0
 % at the merge can change the HPM and other stored fields, never the MPM (merge.h:13; tail.h:73-78; eval run.cpp:143;
@@ -207,7 +215,7 @@ the first ten, then with the columns shuffled, so that the ten are scattered amo
 shuffled fit; the other is in the note to Table~\ref{tab:scale}. Levels $\mathrm{SNR}=2$, $1.5$ and $1$ follow,
 with the columns shuffled, each only if the one before ran without a failure of the computation and the budget of
 $3{,}000$ processor-hours still covers $700$ more; if either fit at $\mathrm{SNR}=3$ fails, the test stops and is
-reported. Levels $1.25$ and $0.5$ were not run. A fit succeeds, as before, when it selects
+reported. Two further levels in the plan, $1.25$ and $0.5$, were not run. A fit succeeds, as before, when it selects
 exactly the ten true predictors. There is \emph{one data set per level}: each row of Table~\ref{tab:scale} is a
 single fit, not a success rate. Both fits at $\mathrm{SNR}=3$ and the fits at $2$ and $1.5$ selected exactly the
 ten true predictors; the fit at $\mathrm{SNR}=1$ did not.
@@ -236,12 +244,18 @@ ten true predictors; the fit at $\mathrm{SNR}=1$ did not.
 % so pi(model) <= exp(F(model) - log Z_T).  From eval.bin.json selection.F_S0, F_hpm, evidence.logZ_occ.M1,
 % evidence.logZ_T: SNR 3 0.250 (<= 0.335); 2: 0.359 (<= 0.463); 1.5: 0.213 (<= 0.294); 1: 5.1e-21 (<= 5.3e-21), and
 % the selected one-predictor model 0.699 (<= 0.720).  Exact: 0.250275 (<= 0.335067), 0.358875 (<= 0.463051), 0.2125
-% (<= 0.293823), 5.148e-21 (<= 5.301e-21), selected 0.6992 (<= 0.719985); the bounds are given to three figures as in
-% LADDER_RESULTS.md, so 0.335, 0.463 and 5.3e-21 sit below the exact bound by less than 1e-4 of its value.  Raw pi-hat = exp(F_S0 - log Z-hat) is not given: only at SNR 1.5 is log Z-hat below
-% log Z_T, where the rule would allow it as a note; the text does not need it.
+% (<= 0.293823), 5.148e-21 (<= 5.301e-21), selected 0.6992 (<= 0.719985).  Rounding (wording owner, 2026-12-01): the
+% bounds keep the values of LADDER_RESULTS.md, rounded to nearest like every other number of the table, and the note
+% prints each as the value of the bound, "estimate (bound)", not as a printed inequality, since 0.335, 0.463 and
+% 5.3e-21 sit below the exact bound by less than 1e-4 of its value.  Wording of the note: the best stored model is the
+% true model at SNR 3, 2 and 1.5 (F_hpm = F_S0) and the selected one-predictor model at SNR 1; "all final particles" =
+% pooled over the 16 islands (merge.h:438-440); "kept" = the merged store.  Raw pi-hat = exp(F_S0 - log Z-hat) is not
+% given: only at SNR 1.5 is log Z-hat below log Z_T, where the rule would allow it as a note; the text does not need it.
+% Times: each of the three is rounded on its own, so at SNR 1 0.34 + 1.85 reads 2.19 against 2.20 (1,235 + 6,668 =
+% 7,903 s exactly); the caption says so.  Anchor of note b: the column "exact".
 \begin{table}[!htb]\centering\small
 \caption{One data set per SNR level, $n=500$, $p=10^6$, columns shuffled. Found: true predictors selected, of $10$. Exact: the
-selected model is the true one. Times in hours, from the start of the data job to the selected predictors (an idle
+selected model is the true one. Times in hours, each rounded on its own, from the start of the data job to the selected predictors (an idle
 gap after a data job run in advance is left out): computing, when at least one job of the fit was running, reading
 and checking input files included; waiting, the rest, in the cluster's queue or held until the pilot's result is
 checked. Processor-hours: processors times hours, over all jobs of the fit.}\label{tab:scale}
@@ -249,7 +263,7 @@ checked. Processor-hours: processors times hours, over all jobs of the fit.}\lab
 \toprule
 & & & & \multicolumn{3}{c}{time (hours)} & \\
 \cmidrule(lr){5-7}
-SNR & found (of 10) & false positives & exact & waiting & computing & end to end & processor-hours \\
+SNR & found (of 10) & false positives & exact$^{b}$ & waiting & computing & end to end & processor-hours \\
 \midrule
 3$^{a}$ & $10$ & $0$ & yes & $0.17$ & $2.94$ & $3.11$ & $496$ \\
 2   & $10$ & $0$ & yes & $0.01$ & $2.34$ & $2.35$ & $384$ \\
@@ -261,10 +275,12 @@ SNR & found (of 10) & false positives & exact & waiting & computing & end to end
 \smallskip
 \parbox{\linewidth}{\footnotesize $^{a}$\,The same data with the columns as generated: found $10$, false
 positives $0$, exact yes; $2.82$ hours end to end, $404$ processor-hours.\quad $^{b}$\,Posterior probability of the
-true model, estimated from the share of the final particles on the best model, with an upper bound from the exact
-scores of all models the sampler kept: $0.250$ ($\le0.335$) at $\mathrm{SNR}=3$, $0.359$ ($\le0.463$) at $2$,
-$0.213$ ($\le0.294$) at $1.5$, and $5.1\times10^{-21}$ ($\le5.3\times10^{-21}$) at $1$, where the selected model has
-$0.699$ ($\le0.720$).}
+true model, estimate (upper bound): $0.250$ ($0.335$) at $\mathrm{SNR}=3$, $0.359$ ($0.463$) at $2$, $0.213$
+($0.294$) at $1.5$, and $5.1\times10^{-21}$ ($5.3\times10^{-21}$) at $1$, where the selected model has $0.699$
+($0.720$). The estimate takes the share of all final particles on the highest-scoring model as that model's
+probability; the exact scores give any other model's probability relative to it. The bound divides the model's
+weight, the exponential of its score, by the total weight of the models the sampler kept, not of all models; that
+total is the smaller, so the bound holds whatever the sampler missed.}
 \end{table}
 
 % SOURCES.  Layout: clusters packed by lowest index (partition.cpp:232-233), so with the columns as generated
@@ -289,6 +305,14 @@ $0.699$ ($\le0.720$).}
 % selection.F_S0 -744.3397, F_hpm = F(MPM) -697.9817, difference -46.36; outcome_class "posterior", i.e. a statistical
 % failure ([P]:85); the selected predictor is a true one (PIP 0.9999), the other nine true PIPs 1.2e-7 to 0.139, no null
 % predictor above 0.1 (result/result.json pip).  exp(-46.36) = 7e-21, "about 10^-20".
+% SNR 1 wording (wording owner, 2026-12-01).  "A better search would find the same answer" was cut: the two exact
+% scores prove that the true model is not the posterior's preferred model (and note b's bound, that its probability is
+% at most 5.3e-21); they do not prove that an exact computation would select this same one-predictor model.  The text
+% now claims only the first, and says "not of the search" (the word of the sentence that sets up the two cases)
+% where the draft said "not of the sampler".  "none of the other nine reached 0.14": largest of the nine averaged inclusion
+% probabilities 0.1390 (result/result.json pip.true_pip).  Link to Section 1: its text says recovery switches on
+% between SNR 1 and 2 (16 settings, grid 0.5, 1, 2, 3; SMC-BVS 0 of 400 at SNR 1, tables/brief_exact.tex); here exact
+% at 1.5, not at 1, one data set per level, 1.25 not run.
 \paragraph{What a success does and does not show.} With the columns as generated the ten true predictors are
 the first ten columns, and the map put all ten into one group, whose models are all scored
 exactly, the true model among them; that success is then partly the map's work. Hence
@@ -297,7 +321,9 @@ has to assemble it. It did so in every island: each of the $16$ gave every one o
 of $1$. The map still helps: it groups predictors by correlation, wherever their columns are.
 When a fit misses the true model, the two scores say which part failed: if the true model scores higher the search
 missed it; if not, the posterior itself prefers another model at that signal. The fit at $\mathrm{SNR}=1$ is the
-second case. It selected one predictor, a true one, and no null predictor. The true model scores $46.4$ lower, on
-the log scale, than this one-predictor model, so the posterior gives it about $10^{-20}$ times the probability
-(note b of Table~\ref{tab:scale}). A better search would find the same answer: the miss is a limit of these data
-at this signal, not of the sampler.
+second case. It selected a single predictor, one of the ten true ones; none of the other nine reached an estimated
+probability of $0.14$. The true model scores $46.4$ lower, on the log scale, than this one-predictor model, so the
+posterior gives it about $10^{-20}$ times the probability (note b of Table~\ref{tab:scale}). Both scores are exact,
+so no better search would change this comparison: the miss is a limit of these data at this signal, not of the
+search. This agrees with Section~\ref{sec:sim}, where recovery switches on between $\mathrm{SNR}=1$ and $2$; here,
+with one data set per level, it does so between $1$ and $1.5$.
