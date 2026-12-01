@@ -1,47 +1,59 @@
-% THM5 phase 1: full statement of Theorem 5 (THM5 Lead, 2026-12-01). Draft for owner approval; not locked.
-% Sources: astra/{DERIVATION,HARD_STEPS,OBSTRUCTIONS,SHELL}.md (origin/dept/theory-thm5-astra @ 816ecec1),
-% fable/{ENGINE_MAP,PROOF_PLAN}.md (origin/dept/theory-thm5-fable @ e72d0816). Every step is at PROVED-SKETCH level.
+% THM5 phase 1: full statement of Theorem 5 (THM5 Lead). Draft for owner approval; not locked.
+% Rev. 2 (2026-12-01): revised after the HQ API check (msgbatch_019v7zoGTMwdpQQ7myHUYTWq; reports
+% Theory_work/Wave3/API_AUDIT/thm5_p1/results/{thm5_ab_shell,thm5_c_inherit,thm5_obstructions}.md). Change list: REVISION_R2.md.
+% Sources: astra/{DERIVATION,HARD_STEPS,OBSTRUCTIONS,SHELL}.md, fable/ENGINE_MAP.md, PROOF_PLAN.md. Every step is PROVED-SKETCH.
 
 \subsection*{Setting}
 
-Fix a data set $D_n$ in the proof domain of Theorem~2 and write $z=S_0$. Let
+Fix a data set $D_n$ with at least two retained non-constant columns and non-constant response, and write $z=S_0$. Let
 $\Omega=\{S\subseteq\{1,\dots,p_{\rm ret}\}:|S|\le K\}$ be the capped model space of the method, assume $z\in\Omega$, and
 let $\pi(S)=\Pi(S\mid D_n)$ be the exact capped posterior of the method as coded, with log score $F=\log\pi+\mathrm{const}$.
+(Parts (a) and (b) need nothing else about the data; part (c) works in the proof domain of Theorem~2.)
 Write $\pi_j=\pi\{S:j\in S\}$ for the exact inclusion probabilities, and
 \[
   m_z=\min_{1\le j\le p_{\rm ret}}\bigl(2\cdot\mathbf 1\{j\in z\}-1\bigr)\bigl(\pi_j-\tfrac12\bigr)
 \]
-for the signed margin of the exact median model at the truth ($m_z>0$ iff $\mathrm{MPM}=z$).
+for the signed margin of the exact median model at the truth; $m_z>0$ implies $\mathrm{MPM}=z$.
 For a predictor $j$ and a model $S$, the \emph{mark} is the conditional inclusion probability
 \[
   o_j(S)=\pi\bigl(j\in T\mid T\setminus\{j\}=S\setminus\{j\}\bigr),
 \]
 with $o_j(S)=0$ when $j\notin S$ and $|S|=K$ (the addition is infeasible). Then $E_\pi\,o_j=\pi_j$.
 
-\paragraph{The sampler's terminal phase.} After the tempering bridge, the $M=NR'$ final particles sit at endpoints
-$x_1,\dots,x_M\in\Omega$ (whatever the start law, grid and resampling produced). Each particle then runs $L$ burn-in
-rounds and $H\ge1$ measured rounds at temperature one, with no resampling. A round applies, in a fresh uniformly random
-order, the $p_{\rm ret}$ Gibbs flips, one uniform swap, $B$ neighbour swaps on a symmetric graph with the shipped proposal
-correction, and one independence Metropolis--Hastings step whose proposal is a fixed law $q$ on $\Omega$ (the method uses
-its block start law; nothing below depends on which $q$). Each kernel leaves $\pi$ invariant. Immediately before the
-Gibbs draw of predictor $j$ in a measured round the method records the mark $o_j$ of the current state. The outputs are
+\paragraph{The sampler and its potential run.} On the sequential-Monte-Carlo branch of the method (the other branch
+enumerates $\Omega$ exactly and reports exact quantities), the \emph{settings} $\mathfrak s$ are the start law, the tempering
+grid, $N$, the number $R'$ of final islands, $L$, $H$, the neighbour graph with $B$ neighbour labels, and the independence
+proposal law $q$ on $\Omega$. They may depend on the data and on the calibration, but they are fixed before the final
+islands' random numbers are drawn. All quantities below refer to the \emph{potential} run, the uninterrupted run computed from
+the same random numbers; on the event that the fit completes, the reported quantities equal the potential ones (locked
+Lemma PC, \texttt{Theory\_work/Wave3/W3-SAMP/STATEMENT.md} l.90).
+After the tempering bridge, the $M=NR'$ final particles sit at endpoints $x_1,\dots,x_M\in\Omega$. Each particle then runs
+$L\ge0$ burn-in rounds and $H\ge1$ measured rounds at temperature one, with no resampling. A round applies, in a fresh
+uniformly random order, the $p_{\rm ret}$ Gibbs flips, one uniform swap, $B$ neighbour swaps on the symmetric graph with the
+shipped proposal correction, and one independence Metropolis--Hastings step with proposal $q$. Each kernel leaves $\pi$
+invariant. Immediately before the Gibbs draw of predictor $j$ in a measured round the method records the mark $o_j$ of
+the current state (the \emph{pre-draw state} of $j$). The outputs are
 \[
   \widehat{\mathrm{PIP}}_j=\frac1{MH}\sum_{i=1}^M\sum_{h=1}^H o_j\bigl(X^{(i)}_{h,j-}\bigr),\qquad
   \widehat{\mathrm{MPM}}=\{j:\widehat{\mathrm{PIP}}_j>\tfrac12\},\qquad
   \widehat{\mathrm{HPM}}=\arg\max\{F(S):S\ \text{scored during the fit}\},
 \]
-where a model is scored if any particle visits it, any Gibbs flip offers it, or the pilot or the start-mode local search
-evaluates it.
+where a model is scored if any particle is at it at any elementary step, any Gibbs flip or swap offers it, or the pilot or
+the start-mode local search evaluates it.
 
-\paragraph{Implementation clause.} Scores are exact; the uniforms are ideal and independent; the 1M label-major kernel has
-the same path law as the reference kernel. (Our 1M engine was tested against the reference only at $p\le300$; see the plan.)
+\paragraph{Implementation clause (IC).} (IC-1) Scores, marks and acceptance decisions use exact arithmetic.
+(IC-2) The random numbers are ideal independent uniforms, independent of the data. (IC-3, product law) Given the data,
+the settings and the endpoints, the $M$ terminal paths are independent: each particle uses its own round orders and its
+own uniforms, and nothing in the terminal phase is shared between particles. (IC-4) The 1M label-major kernel has the
+same joint law of the $M$ terminal paths as the reference kernel. (Code reading supports IC-3 for both engines; IC-4 was
+tested against the reference only at $p\le300$; see the plan.)
 
 \subsection*{Theorem 5 (the sampler's output inherits selection consistency)}
 
-\noindent\textbf{(a) Finite data: a shell certificate.} Let $W\subseteq\Omega$ be any set of models (in applications,
-the truth plus at most $R$ extra predictors). Suppose that for each $j$ every mark on $W$ lies in $[a_j,c_j]$, and put
-$\omega_j=c_j-a_j$ and $\tau=\pi(\Omega\setminus W)$. Let $\beta_j$ be the share of the $MH$ recorded pre-draw states of
-predictor $j$ in the run (the states at which its marks were read) that lie outside $W$. Then, deterministically,
+\noindent\textbf{(a) Finite data: a band certificate.} Let $W\subseteq\Omega$ be any set of models; it may be chosen after the
+run. Suppose that for each $j$ every mark on $W$ lies in $[a_j,c_j]\subseteq[0,1]$, and put $\omega_j=c_j-a_j$ and
+$\tau=\pi(\Omega\setminus W)$. Let $\beta_j$ (or any upper bound on it) be the share of the $MH$ pre-draw states of
+predictor $j$ in the run that lie outside $W$. Then, deterministically,
 \[
   \bigl|\widehat{\mathrm{PIP}}_j-\pi_j\bigr|\le\omega_j+(1-\omega_j)\max(\beta_j,\tau)\qquad\text{for every }j,
 \]
@@ -50,54 +62,79 @@ and $\widehat{\mathrm{MPM}}=z$ whenever $\max_j\{\omega_j+(1-\omega_j)\max(\beta
 $[(1-\tau)a_j,(1-\tau)c_j+\tau]$.)
 \emph{Margin-free form.} Put $\epsilon_j=\max(\beta_j,\tau)$. If $c_j+(1-c_j)\epsilon_j<\tfrac12$ for every $j\notin z$ and
 $a_j(1-\epsilon_j)>\tfrac12$ for every $j\in z$, then $\widehat{\mathrm{MPM}}=\mathrm{MPM}=z$; this needs no knowledge of $m_z$
-(both the reported and the exact inclusion probabilities lie in the same intervals).
+(the reported and the exact inclusion probabilities lie in the same intervals). Part (a) uses only (IC-1) and the
+definition of the marks; it holds for any procedure that reports averaged pre-draw marks.
 
-\noindent\textbf{(b) Finite data: from occupancy at one time.} Fix $r\ge0$ and let $b$ be the share of endpoints outside
-$G_r=\{z\cup V:\ V\cap z=\varnothing,\ |V|\le r\}$. Take $W\supseteq G_r$ and $a_j,c_j,\omega_j,\tau$ as in (a). Let $\ell$
-bound, for every start $x\in G_r$, every measured round $h$ and every $j$, the probability that the pre-draw state of
-$j$ in round $h$ lies outside $W$ (for instance $\ell=\min\{1,\tau/\min_{x\in G_r}\pi(x)\}$, valid for every proposal $q$), and
-put $u=\max_j\{\omega_j+(1-\omega_j)\max(\ell,\tau)\}$. Then, conditionally on the data, the settings and the endpoints, for every
-$t>0$,
+\noindent\textbf{(b) Finite data: from occupancy at one time.} Fix in advance (not depending on the terminal phase) $r\ge0$
+and $t>0$, and let $b$ be the share of endpoints outside $G_r=\{z\cup V:\ V\cap z=\varnothing,\ |V|\le r\}\cap\Omega$.
+Take $W\supseteq G_r$ and $a_j,c_j,\omega_j,\tau$ as in (a). Let $\ell$ bound, for every start $x\in G_r$, every measured
+round $h$ and every $j$, the probability that the pre-draw state of $j$ in round $h$ lies outside $W$, and put
+$u=\max_j\{\omega_j+(1-\omega_j)\max(\ell,\tau)\}$. (The choice $\ell=\min\{1,\tau/\min_{x\in G_r}\pi(x)\}$ is valid for every
+$q$, graph, $L$ and $H$ and depends on the posterior only; other valid choices may depend on $q$, the graph, $L$ and $H$.)
+Then, under (IC), conditionally on the data, the settings and the endpoints, the potential run satisfies
 \[
   \Pr\Bigl\{\max_j\bigl|\widehat{\mathrm{PIP}}_j-\pi_j\bigr|>b+(1-b)u+t\Bigr\}\le 2p_{\rm ret}\,e^{-2Mt^2},
 \]
-so $\widehat{\mathrm{MPM}}=z$ except on that event whenever $b+(1-b)u+t<m_z$.
+so $\widehat{\mathrm{MPM}}=z$ except on that event whenever $b+(1-b)u+t<m_z$; for the reported outputs the same bound holds
+for the event \{fit completed and the inequality fails\}.
 
 \noindent\textbf{(c) Asymptotics.} Assume the hypotheses of Theorem~2(b): A1--A6 with $1\le s_0\le s$, A7$'$(a), and A7$'$(b)
-with $C_\beta>C_{\rm sel}(s,A)$. Let $b_n$ be the share of the $M_n$ final particles whose path does not visit $z$ between the
-end of the bridge and the end of burn-in, and assume
+with $C_\beta>C_{\rm sel}(s,A)$. Let $\mathfrak s_n$ be any sequence of settings as above (possibly data- or
+calibration-dependent, fixed before the final islands' random numbers) with $B_n\le\bar B$ for a fixed $\bar B$ (the
+method has $B\le16$). Say that particle $i$ \emph{visits} $z$ if its potential terminal path is at $z$ at some elementary
+step from its bridge endpoint (included) to the end of burn-in. On the sequential-Monte-Carlo branch let $b_n$ be the share
+of the $M_n$ final particles that do not visit $z$, with $b_n:=1$ when the calibration fails and no final islands run, and
+$b_n:=0$ on the exact-enumeration branch. Assume
 \[
-  \textbf{(H-visit)}\qquad b_n\to0\quad\text{in probability (over the data and the sampler).}
+  \textbf{(H-visit)}\qquad b_n\to0\quad\text{in probability under the joint law of the data and the sampler}
 \]
-Then, for every start law, grid, $N\ge1$, $R'\ge1$, $L\ge0$, $H\ge1$ and fixed independence proposal,
+(equivalently, the mean over particles of the conditional non-visit probabilities tends to $0$ in probability). Then,
+under (IC), for every $\varepsilon>0$,
 \[
-  \max_j\bigl|\widehat{\mathrm{PIP}}_j-\mathbf 1\{j\in z\}\bigr|\to0\ \text{in probability},\qquad
-  \Pr\bigl(\widehat{\mathrm{MPM}}=\widehat{\mathrm{HPM}}=z\bigr)\to1 .
+  \Pr\Bigl\{\text{fit completed},\ \max_j\bigl|\widehat{\mathrm{PIP}}_j-\mathbf 1\{j\in z\}\bigr|>\varepsilon\Bigr\}\to0,\qquad
+  \Pr\bigl\{\text{fit completed},\ \widehat{\mathrm{MPM}}\ne z\ \text{or}\ \widehat{\mathrm{HPM}}\ne z\bigr\}\to0 .
 \]
-More precisely, conditionally on the data, the settings and the visit indicators,
+(On the exact-enumeration branch the outputs are exact and Theorem~2(b) gives the same conclusions.) More precisely, on the
+sequential-Monte-Carlo branch, with $\bar d$ the mean over particles of the conditional non-visit probabilities given the
+data, the settings and the endpoints,
 \[
-  E\Bigl[\max_j\bigl|\widehat{\mathrm{PIP}}_j-\mathbf 1\{j\in z\}\bigr|\Bigr]\le b+(1-b)\min\Bigl\{1,(B+5)\frac{1-\pi(z)}{\pi(z)}\Bigr\},
+  E\Bigl[\max_j\bigl|\widehat{\mathrm{PIP}}_j-\mathbf 1\{j\in z\}\bigr|\;\Big|\;\text{data, settings, endpoints}\Bigr]
+  \le \bar d+(1-\bar d)\min\Bigl\{1,(B+5)\frac{1-\pi(z)}{\pi(z)}\Bigr\},
 \]
-and, on the event that $z$ is the unique posterior mode, $\widehat{\mathrm{HPM}}=z$ as soon as one particle visits $z$ (or the
-pilot or the local search scores it).
+which uses no independence between particles; and, on the event that $z$ is the unique posterior mode, $\widehat{\mathrm{HPM}}=z$
+as soon as one particle visits $z$ or the pilot or the local search scores $z$. \emph{Uniform version:} if
+$\sup_{\mathfrak s\in\mathcal C_n}E\,b_n(\mathfrak s)\to0$ for a class $\mathcal C_n$ of settings, the two probabilities above
+tend to $0$ uniformly over $\mathcal C_n$. The conclusions are claimed only for the settings sequence on which (H-visit) is
+assumed.
 
 \subsection*{Remarks (scope)}
 \begin{enumerate}
-\item Nothing depends on the start law, on the column order, or on $\pi_0(z)$. (a) holds for any algorithm that reports
-      averaged pre-draw marks; it needs no mixing and no probability. (b) uses only that each kernel leaves $\pi$
-      invariant, that particle paths are conditionally independent given the endpoints, and Hoeffding (1963,
-      Theorem~2, inequality (2.6)).
-\item The conditions on $W$ in (a) and (b) are properties of the posterior alone and are unchanged by relabelling
-      the columns. Discovery ($\beta$, $b$, or (H-visit)) is a property of the run and is measured, not assumed away.
-\item Why discovery cannot be replaced by a condition on the design and posterior (supplement, Propositions O1--O3;
-      every construction satisfies A1--A7$'$): (O1) independent Gaussian columns with $p=n^\alpha$, $\alpha>1$, contain with
-      probability tending to one a set of order $n/\log n$ nulls that jointly fit the noise, around which local moves
-      are trapped for any subexponential number of rounds; (O2) two correlated nulls can jointly fit opposite noise
-      extremes and hold a particle at $z\cup\{j,k\}$ through the whole terminal phase, for every pre-data proposal;
-      (O3) the condition ``every conditional inclusion probability points the right way from every model'' fails.
-      Hence the shell condition of (a)--(b) is a genuine restriction on the posterior (O2 violates it), and the
-      occupancy is a genuine restriction on the run.
-\item The shell route of (a)--(b) does not need $\pi(z)$ near one; the asymptotic bound in (c) does, and is meant only
+\item No hypothesis involves the start law, the column order, or $\pi_0(z)$ (the start law enters only through the
+      endpoints and the proposal $q$, over which all bounds are uniform). (b) uses that each kernel leaves $\pi$
+      invariant, the product law (IC-3), and Hoeffding (1963, Theorem~2, inequality (2.6), p.~16).
+\item The band conditions on $W$ ($a_j,c_j,\tau$, and the static choice of $\ell$) are properties of the posterior alone and
+      are unchanged by relabelling the columns. The occupancy quantities ($\beta_j$, $b$, $b_n$) are properties of the run.
+\item \emph{Two ways to use (a).} With $W$ a neighbourhood of the truth (the truth plus at most $R$ extra predictors), the
+      band is narrow under mild conditions, and the run must bring the recorded states near the truth. With $W$ the
+      \emph{truth lattice plus a shell} (every subset of $z$ plus at most $R$ extra predictors) and the margin-free form,
+      the posterior condition is stronger (every truth's marks above, every null's marks below, one half on all of $W$,
+      including partial models), and the run condition weakens to sparsity: the recorded states must hold at most $R$
+      extra predictors, whether or not they contain the truth. With $W=\Omega$ the run condition disappears
+      ($\beta_j=0$) and (a) becomes a purely posterior-only sufficient condition; in high dimension it fails (O3 below).
+\item \emph{What the supplement's constructions show} (Propositions O1--O3; every construction satisfies A1--A7$'$). They
+      prove \emph{non-implication} from A1--A7$'$, not that no posterior condition can replace the run condition:
+      (O1) independent Gaussian columns with $p=n^\alpha$, $\alpha>1$: with probability tending to one there is a set of order
+      $n/\log n$ nulls around which local moves, with a point-mass independence proposal, miss $z$ from some endpoint for
+      any subexponential number of rounds; so A1--A7$'$ do not imply a guarantee uniform over endpoints and proposals.
+      (O2) two correlated nulls fitting opposite noise extremes hold a particle at $z\cup\{j,k\}$ for $T_n\le C_0\log n$ rounds,
+      for every proposal fixed before the data (the supremum over such proposals is taken outside the data probability; the
+      claim fails for $q=\pi$); in O2 the marks of $j$ at $z$ and at $z\cup\{k\}$ tend to $0$ and $1$, so the band
+      condition fails for every $W\supseteq G_1$ (it holds for $W=\{z\}$).
+      (O3) the condition ``every mark points the right way at every model'' (the band condition with $W=\Omega$) is not
+      implied: at a superset of size $n^{2/3}$ some null's mark tends to one.
+      \emph{Open:} whether A1--A7$'$ imply (H-visit) for the method as shipped, with its data-fitted block start law, grid and
+      budgets. Neither O1 nor O2 bounds the shipped bridge's occupancy.
+\item The band route of (a)--(b) does not need $\pi(z)$ near one; the asymptotic bound in (c) does, and is meant only
       for the limit. At our sample sizes $\pi(z)\approx0.06$--$0.6$, so only (a)--(b) can certify a stored run.
 \item Evidence estimation plays no role (Theorem~4 treats it).
 \end{enumerate}
