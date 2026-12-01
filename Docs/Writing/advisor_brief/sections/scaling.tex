@@ -132,8 +132,11 @@ counts are those of the fit at $\mathrm{SNR}=3$ in Table~\ref{tab:scale}.
 % 0.2407 at island 16, first stage (fit.bin.json); all other island-stages >= 0.79; recovered; no number in the text
 % depends on it (Engineering answers v2: reported, not a stop rule; E1-E3 false).  Flag rule: ESS < N/2 (merge.h:486,
 % as recorded in result/result.json ess.rule).  Smallest ESS / N of each of the other 15 islands: 0.794 to 0.859
-% (result/result.json ess.per_island), hence "never fell below 0.79" for those fifteen; island 16's other steps are
-% not in that record, so the text says nothing about them.  Kept in the text (wording owner, 2026-12-01): it is the
+% (result/result.json ess.per_island), hence "never fell below 0.79" for those fifteen.  Island 16's other steps:
+% Engineering's check LOWESS_CHECK_snr3_shuffled.md (local report, 2026-12-01; the island file's full per-stage ESS,
+% section hashes verified): stages 2-34 at 0.797-1.0 N, within about 0.04 of island 1 stage by stage, hence "between
+% 0.80 and 1.00"; without island 16 the estimated probability of the true model moves 0.250 -> 0.251 and the MPM cannot
+% change (no island moves an averaged PIP by more than 1/15; min true PIP 1.0, max null 0.222).  Kept in the text (wording owner, 2026-12-01): it is the
 % one internal check the reported fit did not pass (flags.checks_passed_final false), and the reader has been told
 % that the variant fixes its steps from the pilot alone.
 % 96 processors per island and at most 8 at once by the run plan ([P]:57, 67; p1m_driver.py:250-255;
@@ -152,8 +155,9 @@ counts are those of the fit at $\mathrm{SNR}=3$ in Table~\ref{tab:scale}.
   processors, half a machine, and at most $51$~GB of memory. Our plan allows up to eight islands at once; four ran
   at a time, because the cluster queue that promised the earlier start limits one user to $384$ processors.
   In one island the particles' weights were uneven at the first step: the effective sample size was $0.24$ times
-  the number of particles, and the program flags any value below one half (it reports the flag and goes on). In
-  the other fifteen islands the figure never fell below $0.79$.
+  the number of particles, and the program flags any value below one half (it reports the flag and goes on). From
+  the second step on the figure in that island stayed between $0.80$ and $1.00$, as in the other fifteen islands,
+  where it never fell below $0.79$.
 % SOURCES.  PIP_eq = equal-weight mean of the 16 island PIP vectors; MPM = {j : PIP_eq > 0.5}
 % (include/v4/merge.h:395-398).  Equal weights as in the paper (paper l. 402-403).  The final local search and LS0
 % at the merge can change the HPM and other stored fields, never the MPM (merge.h:13; tail.h:73-78; eval run.cpp:143;
