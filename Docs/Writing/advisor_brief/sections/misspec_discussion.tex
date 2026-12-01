@@ -9,21 +9,21 @@
 % differ from the true conditional law of the response: the theorem claims neither recovery of that law nor
 % calibrated uncertainty"; Cor M1 plain English "leave normal noise of constant variance behind (A9')"; Cor M1
 % parenthetical and paper fragment LOCK_03_A6_inherited.tex (A6 inherited, same kappa-bar).
-Theorem~\ref{thm:th-mis} fixes the number of candidates and assumes no model for the response; its limit is the
-best Gaussian linear approximation, which may differ from the true conditional law of the response.
-Corollary~\ref{cor:th-many} lets the number of candidates grow like a power of $n$ and, in exchange, asks the
-candidates to leave normal noise of constant variance behind. Its Assumption~\ref{a:th-bs} is inherited from the
-full model, with the same $\bar\kappa$, when Assumptions~\ref{a:th-gl} and~\ref{a:th-bs} hold there: leaving
-predictors out can only lower the variance of the signal and raise that of the noise.
+Theorem~\ref{thm:th-mis} fixes the number of candidates and assumes no model for the response; its limit, the best
+Gaussian linear approximation, may differ from the true conditional law of the response.
+Corollary~\ref{cor:th-many} lets the number of candidates grow like a power of $n$ but asks them to leave normal
+noise of constant variance. It inherits Assumption~\ref{a:th-bs}, with the same $\bar\kappa$, from a full
+model satisfying Assumptions~\ref{a:th-gl} and~\ref{a:th-bs}: leaving predictors out can only lower the signal
+variance and raise the noise variance.
 % v13 (owner order via HQ; Fable mild-points review 2026-12-01, point 1).  Theorem 3 assumes a fixed set (A8) and
 % Corollary 2 a set "fixed before the data are seen"; the paper's data-splitting remark (03_theory.tex, after
 % Corollary 3.7) is not in the brief, so the warning stands here, right after the two results are introduced.
-Both results need the candidates to be chosen without the data: screening them on the same data is not covered,
-since the null predictors that survive a screen are those with the largest chance correlations with the response.
-Table~\ref{tab:brief-mis} sets Theorem~\ref{thm:th-mis} against
-\citet{SongLiang2015}, whose Theorem~4 keeps the Gaussian linear model for the full set of predictors, so that the
-only misspecification is that some true predictors are missing. Theorem~\ref{thm:th-mis} covers, for example, a binary
-or count response, errors that are skewed or whose variance depends on the candidates, and a mean that is not linear.
+Both results need candidates chosen without the data: screening them on the same data is not covered,
+since the null predictors that survive a screen are those most correlated with the response by chance.
+Table~\ref{tab:brief-mis} compares Theorem~\ref{thm:th-mis} with \citet{SongLiang2015}, whose Theorem~4 keeps the
+Gaussian linear model for all the predictors and only leaves some true ones out.
+Theorem~\ref{thm:th-mis} covers, for example, a binary or count response, skewed errors, errors whose variance
+depends on the candidates, and a nonlinear mean.
 % v13 (owner order via HQ; Fable mild-points review 2026-12-01, "other points" 2; HQ retry ruling).  Two fresh
 % verifiers (2026-12-01).  Nishii: open full text found only as the report version (Technical Report 87-01, Center for
 % Multivariate Analysis, Univ. of Pittsburgh, 1987; DTIC ADA186027), quotes read from the page images, printed pages:
