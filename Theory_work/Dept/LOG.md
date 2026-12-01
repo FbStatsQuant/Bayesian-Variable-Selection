@@ -955,3 +955,8 @@
   - (c) gaps fixed: frozen settings sequence plus uniform version; b_n on the potential run; P(completed ∩ wrong).
   - Answer on a posterior-only condition: fully posterior-only, no (O3, and 903). (a) with W = truth-subsets plus ≤R extras is a possible route plus sparse runs; E1 decides it. 903 fails it for R ≥ 2 from stored data.
   - E1 is not back yet. New owner decision 3: the paper's emphasis after E1.
+
+## 2026-12-01 — THM5 R2 API re-check back (HQ)
+- HQ API re-check of rev 2 (msgbatch_01RrjFQDTDuoUoVHKF69ZpZ7; _local/hq/thm5_api1/thm5_r2.md): math fixed (c-GAP1, c-GAP2, obs-F1 fixed with MINORs; obs-F2 and (a)/(b) OK; new issues MINOR only).
+- One GAP left, in PHASE1.md prose: E1 can only refute use B or leave it compatible; it cannot settle it (a certificate also needs the partial-model shell/mass bounds and the logged re-run). Reword PHASE1 l.71–79 and Decision 3, plus the minor overclaims. Prose only; no new API re-check.
+- Forwarded to the THM5 Lead for rev 3 (prose only). The final PHASE1.md and its commit go to HQ, then to the owner together with E1.
