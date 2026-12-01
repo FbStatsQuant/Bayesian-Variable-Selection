@@ -99,3 +99,4 @@ method and data; method and prior unchanged; start concentration π₀(S₀) →
   STATEMENT: margin-free form added to (a). PHASE1: honest-status paragraph. ENG_REQUEST Addendum B (in-round occupancy,
   all islands for 903; addition-odds sums and truth deletion odds for the τ bound).
 - 2026-12-01 Lead: fable/PROOF_PLAN.md moved to thm5/PROOF_PLAN.md (pointer left). Phase-1 package ready for the HQ API check.
+- 2026-12-01 Manager → Lead: phase 1 (b16f41ad) forwarded to HQ (owner deliverable, API check paths, ENG_REQUEST §2 + Addenda A/B, truth.json label error, owner-fetch list). Process fix: Manager messages go by t3_thread_send to the parent thread. Hold idle until owner approval; makers idle.
