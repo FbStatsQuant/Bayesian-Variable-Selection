@@ -49,19 +49,3 @@ variance depends on the candidates; a mean that is not linear; left-out predicto
 Corollary~\ref{cor:th-many}: a correct Gaussian linear model with jointly Gaussian predictors, some of them left out,
 % ELEMENTARY: any subset of columns of N_p(0, Sigma), Sigma nonsingular, satisfies the Gaussian-residual assumption.
 as when columns are removed from the design of the data simulation.
-
-\paragraph{Where the two results stop.} Theorem~\ref{thm:th-mis}: infinite variances, or a law that changes with
-$n$, such as an effect that shrinks like $1/n$. Corollary~\ref{cor:th-many}: a left-out binary predictor that is
-independent of the candidates, since the residual is then a mixture of two normals; errors that are not normal or not
-of constant variance (the backing of Assumption~\ref{a:th-mis} says why); a dense target, as under common factors that
-load on many predictors; and a candidate set chosen with the same data.
-
-\paragraph{What the target means.} The target support is the support of the best linear predictor, not the set of
-predictors that matter. It can contain a candidate with no effect of its own that stands in for a left-out predictor,
-and it can omit a true predictor whose effect is cancelled.
-% ELEMENTARY: x_1 ~ N(0,1) independent of the other candidates and of eps (finite variance), y = x_1^2 + eps.
-% Then Cov(x_1, y) = E x_1^3 = 0 and Cov(x_1, x_k) = 0, so the coefficient of x_1 in the best linear predictor is
-% zero.  The moment condition (b) holds, so part (iii) of the theorem applies; an empty target support is covered.
-When the truth is not linear it can miss a predictor altogether: if $\yr=x_1^2+\varepsilon$ with $x_1$ standard
-normal and independent of the other candidates and of the noise, the best linear predictor does not use $x_1$, and
-the posterior, correctly for its target, drops it.
