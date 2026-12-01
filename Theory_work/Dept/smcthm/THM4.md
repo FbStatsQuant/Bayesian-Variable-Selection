@@ -1,5 +1,7 @@
 # Theorem 4: Monte Carlo error of the sampler, for any data set
 
+**PAUSED (owner order, 2026-12-01). Open items: none of the four R1 fixes is outstanding (CF-4a, CF-4b, CF-8, CN-3 applied at abe4b0d6). Not yet done: the council's R2 fix-only check of this file.**
+
 Makers: Fable and Astra. 2026-12-01. Sections 3 to 5 are DRAFT.md §0–§1 at 2f9c39c6 without the convention lines that concern only Theorem 5, with the four R1 rulings applied (RULINGS.md: CF-4a, CF-4b, CF-8, CN-3).
 
 ## 1. Plain description
