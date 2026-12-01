@@ -175,7 +175,7 @@ Source: v3 `cpp/v3_engine.h:274-368` (`run_island_s`); v4 `src/island/island_run
 - The unbiasedness of Ẑ_r and of the Ẑ-weighted averages is **not part of the THM5 package** (Lead, 2026-12-01: it is
   Thm 4's business and nothing in the THM5 route uses it). It was removed from this file and from CITATIONS.md.
 - The equal-weight average (1/N) Σ_i f(S_i) at the bridge end has no exact finite-N law. The THM5 route does not need
-  one: it conditions on the bridge end, whatever it is (PROOF_PLAN.md §3). Consistency as N → ∞ for a fixed grid
+  one: it conditions on the bridge end, whatever it is (PROOF_PLAN.md §3, §5). Consistency as N → ∞ for a fixed grid
   (CITATIONS.md C3) is not used either.
 
 ---

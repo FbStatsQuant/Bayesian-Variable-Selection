@@ -12,6 +12,21 @@ Updated again 2026-12-01 for PROOF_PLAN.md (sources as of `origin/dept/theory-th
 `origin/dept/theory-thm5-astra` @ c7e9fa4c): C10 added (the one external source of Astra's FIXEDQ.md); internal
 references of FIXEDQ.md and LOCAL.md added to §3.
 
+**Checker results, 2026-12-01** (`Theory_work/Dept/thm5/citecheck/RESULTS.md` on `origin/dept/theory-thm5` @ f5d854a4;
+independent checkers, one per source). They settle the open points of this file:
+- C4 Hoeffding: **CONFIRMED.** Theorem 2 is inequality **(2.6), p. 16**. "(2.10)" is the two-point law of Theorem 3;
+  cite "Theorem 2, (2.6), p. 16". The two-sided form is by applying the theorem to both signs.
+- C10 Boucheron–Lugosi–Massart: **CONFIRMED-WITH-CORRECTION** in the 2012 pre-publication copy (Theorem 5.6, p. 123;
+  Euclidean norm from Theorem 5.5; lower tail by applying it to −f, as in Example 5.7). The numbering and page of
+  the printed 2013 edition are unchecked; an owner fetch is requested. DOI 10.1093/acprof:oso/9780199535255.001.0001.
+- C6, C7, C8: **CONFIRMED** (C6 and C8 with corrections that do not touch our use: C6 is a comparison only; C8 is
+  the S2 design, whose grid is not factorial).
+- C1, C2, C3, C5, C9: **retired from the THM5 package** (not used; the theorem idealises the uniforms).
+
+The statement (`STATEMENT.tex` @ f5d854a4) uses one external result, C4, in part (b). Parts (a) and (c) use none.
+C10 is used in supplement proposition O1 only. Sources as of `origin/dept/theory-thm5-astra` @ 816ecec1; internal
+references of SHELL.md and OBSTRUCTIONS.md are added to §3.
+
 How each entry was checked. I downloaded the open text on 2026-12-01 and read the cited passage. "VERIFIED" means I
 read the passage in the version named. "NOT VERIFIED" means I did not read it; the item must not be used until someone
 does. DOIs were checked by resolving them at doi.org on 2026-12-01 (the returned reference matched). Formulas are
@@ -24,13 +39,13 @@ linearised from the typeset PDF. Page numbers are those of the version read.
 | C1 | Chatterjee and Diaconis (2018) | COMMON.md (hygiene note) | none so far | carried over; confirmed for its earlier use | yes (arXiv) |
 | C2 | Marion, Mathews and Schmidler (2023) | COMMON.md (hygiene note) | none so far | carried over; confirmed for its earlier use | yes (arXiv) |
 | C3 | Chopin (2004) | COMMON.md; ENGINE_MAP §3.3 (named as not used) | none | carried over; confirmed for its earlier use | yes (arXiv) |
-| C4 | Hoeffding (1963) | Astra, HARD_STEPS H2; used in ROUTE and DERIVATION D1 | **used**: the concentration radius 2p·exp(−2Mt²) | VERIFIED by Fable; **equation-number discrepancy open**: (2.6) by Fable's reading, (2.10) in Astra's text; the independent checker settles it | journal no; scan read |
+| C4 | Hoeffding (1963) | Astra, HARD_STEPS H2; used in ROUTE and DERIVATION D1 | **used**: the concentration radius 2p·exp(−2Mt²) | VERIFIED by Fable; **CONFIRMED by the checker: Theorem 2, (2.6), p. 16** (Astra's "(2.10)" is wrong) | journal no; scan read |
 | C5 | (retired) | — | removed 2026-12-01 on the Lead's instruction: unbiasedness is Thm 4's business and THM5 does not use it | — | — |
 | C6 | Yang, Wainwright and Jordan (2016) | Lead, briefs/ASTRA.md line 27 ("compare") | comparison only; no result is imported | VERIFIED (arXiv v1) | yes (arXiv) |
 | C7 | Griffin, Łatuszyński and Steel (2021) | Fable, EVIDENCE §1 | data design S1, 1M, R1 | VERIFIED (arXiv v3) | yes (arXiv) |
 | C8 | Hastie, Tibshirani and Tibshirani (2020) | Fable, EVIDENCE §1 | data design S2 | VERIFIED (arXiv v2) | yes (arXiv) |
 | C9 | Salmon, Moraes, Dror and Shaw (2011) | Fable, ENGINE_MAP §7.2 (generator name) | none: the theorem idealises the generator | NOT VERIFIED (not read; no claim taken from it) | not checked |
-| C10 | Boucheron, Lugosi and Massart (2013) | Astra, FIXEDQ.md (step 1 of the barrier) | **used only in obstruction O1** (PROOF_PLAN §5.2): Gaussian concentration for Lipschitz functions. Not used in any step of Theorem 5 | statement VERIFIED by Fable in a draft copy; theorem number and page in the published edition NOT VERIFIED | not checked (book; the copy read is a third-party upload) |
+| C10 | Boucheron, Lugosi and Massart (2013) | Astra, FIXEDQ.md (step 1 of the barrier) | **used only in supplement proposition O1** (PROOF_PLAN §7), for f and −f: Gaussian concentration for Lipschitz functions. Not used in any step of Theorem 5 | statement VERIFIED by Fable and CONFIRMED-WITH-CORRECTION by the checker, both in the 2012 draft copy; printed 2013 edition unchecked (owner fetch requested) | not checked (book; the copy read is a third-party upload) |
 
 Only C4 carries mathematical weight in the proof of Theorem 5. C10 carries weight in obstruction O1 only. Astra's files state that no other external result is
 used (HARD_STEPS H2: "The only external concentration result used is Hoeffding (1963)").
@@ -82,8 +97,8 @@ given the bridge endpoints: Pr(max_{j≤p} |M⁻¹Σᵢ(Y_ij − EY_ij)| ≥ t) 
 - Possible explanations: the NCSU copy is the 1962 technical-report version with different equation numbers, or the
   number is a slip. I do not know which.
 - What does not depend on the number: the statement used (Theorem 2: independent Xᵢ with aᵢ ≤ Xᵢ ≤ bᵢ, every t > 0,
-  bound exp(−2n²t²/Σ(bᵢ−aᵢ)²)) is the one quoted above. PROOF_PLAN.md cites it as "Hoeffding (1963), Theorem 2" and
-  gives the equation number as "(2.6) in the journal version, pending the checker".
+  bound exp(−2n²t²/Σ(bᵢ−aᵢ)²)) is the one quoted above. PROOF_PLAN.md cites it as "Hoeffding (1963), Theorem 2,
+  inequality (2.6), p. 16", as the checker confirmed.
 
 **We do not claim** that the paper covers dependent variables in the form we need. Its Sections 5 and 6 treat some
 dependent sums (U-statistics, sampling without replacement). We do not use them. Theorem 1 alone would not be enough
@@ -234,7 +249,7 @@ independent standard normals, applied to both signs". That matches the statement
 function to which FIXEDQ applies it is Lipschitz with the constant FIXEDQ uses; that belongs to the review of
 obstruction O1 (`astra/OBSTRUCTIONS.md`, pending).
 
-**Not used** in the proof of Theorem 5 (PROOF_PLAN §§1–5.1, §5.3, §6).
+**Not used** in the proof of Theorem 5 (PROOF_PLAN §4–§6). Used in supplement proposition O1 (PROOF_PLAN §7).
 
 ## 2. Carried over from SMC-THM (C1–C3)
 
@@ -277,15 +292,21 @@ Checked on `origin/dept/theory-thm5` @ 5b226990 on 2026-12-01. The blob ids fix 
 | Astra LOCAL | `Theory_work/Dept/wave2/S/PROOF.md` | 167–178 | Step 4(b), as above | b907afae |
 | Astra LOCAL | `Theory_work/Wave3/W3-T03ACC/sources/W1-T03R/PROOF.md` | 178–201 | the list (C3)–(C10); the cited (C5), (C8), (C10) are inside the range | 5bfc465f |
 | Astra LOCAL | `Theory_work/Wave3/W3-POST2/lemmas/C_expectation.md` | 31–53 | Lemma C2 and "Proof of the statement" (tail expectations) | e12fd34f |
+| Lead STATEMENT; Astra OBSTRUCTIONS | `Theory_work/Dept/wave1_plan/LOCKED_STATEMENTS.md` | 77–110; 125–133; 256–267 | A1 (77), A2 (84), A3 (89), A4 (94), A5 (102), A6 (110); A7′ with (a) at 126 and (b) at 130; Thm S heading 256, statement 261–267 | 9bd71d40 |
+| Astra SHELL, OBSTRUCTIONS | `Theory_work/Dept/wave2/shared/L-SCORE.md` | 13–24; 29–43; 15–25 | notation and (1)(a)–(e); (2) conditional posterior and the start of its proof (37–43) | 8626f4e2 |
+| Astra OBSTRUCTIONS | `Theory_work/Wave3/W3-T03ACC/sources/W1-T03R/PROOF.md` | 178–185; 194–201 | (C3)–(C5); (C8)–(C10) | 5bfc465f |
+| Astra OBSTRUCTIONS | `method-v3.1.1-listpip:Scripts/SMC_BVS/core/cpp/v3_engine.h` | 111–132; 145–216; 342–365 | Gibbs step (comment 111–112, function from 113); swap and independence steps, order and `one_round`, `population_round` (215–216); burn-in and measured loops, PIP = sum/(N·Hm) at 364 | not recorded |
+| Astra OBSTRUCTIONS | `method-v3.1.1-listpip:Scripts/SMC_BVS/core/cpp/v3_ledger.h` | 82–92 | HPM running best `offer_hpm` (82–88) and `offer_stores` (89–92) | not recorded |
+| Astra SHELL, OBSTRUCTIONS | `Theory_work/Dept/thm5/astra/HARD_STEPS.md` 5–20; `DERIVATION.md` 7–27 (816ecec1) | as given | H1 (5–9) and H2 (11–20); D1 (7), D2 (14), D3 (21) | — |
 
-The seven added rows were checked on `origin/dept/theory-thm5` @ a4ada720 (and the tag `method-v3.1.1-listpip`) by reading the lines. I checked that the lines hold the content named; I did not check the mathematical use Astra makes of them.
+The rows from "Astra FIXEDQ" down were checked on `origin/dept/theory-thm5` @ a4ada720 or f5d854a4 (same blobs) (and the tag `method-v3.1.1-listpip`) by reading the lines. I checked that the lines hold the content named; I did not check the mathematical use Astra makes of them.
 
 All of the first seven references point at the stated content (the last two were checked on `origin/dept/theory-thm5` @ 2b888424; same blobs for the first five); the two range remarks above are cosmetic. Engine and test line references behind the theorem's implementation clause are in ENGINE_MAP §7.4 and §8.1 (v4 at `e993ece2`; review records on `origin/main`). Engineering reports used by this branch: START_MASS_2026-12-01.md §1
 (EVIDENCE, column log π₀(S₀)); the harness `SPEC.md` §1 (design quotations, C7 and C8).
 
 ## 4. Open points for the checker and the Lead
 
-1. C4: the equation number of Theorem 2 is recorded as a discrepancy ((2.6) vs (2.10)); the independent checker settles it and should name a copy that can be opened.
+1. C4: settled by the checker: Theorem 2, (2.6), p. 16. Astra's `OBSTRUCTIONS.md` line 70 still says "(2.10)" and should be corrected.
 2. C4: the conditional independence of the M terminal paths is the real hypothesis. It is ours to prove.
 3. C5: closed. Unbiasedness was removed from the THM5 package (Lead, 2026-12-01).
 4. C6: keep it as a comparison only. Do not write that its conditions "imply" anything for our sampler.

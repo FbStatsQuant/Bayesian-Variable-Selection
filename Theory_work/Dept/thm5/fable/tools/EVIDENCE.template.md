@@ -199,35 +199,38 @@ Each item is CHECKED-ON-DATA on these 28 data sets only. None is a general claim
     minimum over all such windows is smaller still.
     CONJECTURE: for p ≥ n that minimum is not bounded away from zero at the rate a proof would need. Not checked.
 
-### 8.3 How the data relate to the architecture the Lead fixed (2026-12-01)
+### 8.3 How the data relate to the statement of Theorem 5 (STATEMENT.tex, 2026-12-01)
 
-The architecture is in PROOF_PLAN.md: (a) a finite-data inheritance bound with no extra assumption, (b) the asymptotic
-Theorem 5 = Thm 2(b)'s hypotheses plus one hypothesis on the algorithm's paths, currently (H-visit): the share of
-particles that never visit S₀ between the bridge end and the end of burn-in tends to 0 (exact wording pending),
-(c) a bridge-occupancy proposition.
+The statement has three parts (PROOF_PLAN.md §4–§6): (a) a deterministic shell certificate, (b) a bound from the
+occupancy at one time, (c) the asymptotic statement under Thm 2(b) and (H-visit).
 "S₀ is the posterior mode with a margin" is **not** an assumption of the theorem: it is what Thm 2(b) concludes.
 
-- **Part (a) is an asymptotic tool, not a description of the simulations.** Its bound uses
+- **Part (c) is an asymptotic tool, not a description of the simulations.** Its bound uses
   ρ = (1 − Π(S₀|D))/Π(S₀|D). In the 17 successes Π(S₀|D) is at most 0.13 to 0.62 (item 2), so ρ ≥ 0.6 and
-  (B + 5)ρ > 1: the bound d̄ + (1 − d̄)·min{1, (B+5)ρ} equals 1 on every stored data set. CHECKED-ON-DATA.
+  (B + 5)ρ > 1: the bound b + (1 − b)·min{1, (B+5)ρ} equals 1 on every stored data set. CHECKED-ON-DATA.
   The bound is informative only when Π(S₀|D) is close to 1, which is Thm 2(b)'s regime.
-- **The Hoeffding version of (a), relative to the exact PIPs, is the one that fits the stored successes**: the MPM
-  equals S₀ although Π(S₀|D) is far from 1, because the mass sits on supersets of S₀ (item 2). That version needs the
-  terminal particles to be close to the posterior law, not to sit at S₀.
+- **Parts (a) and (b) are the ones that can fit the stored successes**: the MPM equals S₀ although Π(S₀|D) is far
+  from 1, because the mass sits on supersets of S₀ (item 2). They compare the output with the exact PIPs and need
+  the recorded states to lie mostly in a set of models on which the marks vary little.
+- **No input of (a) or (b) is stored for any fit**: not the mark ranges on a shell, not the posterior mass outside
+  it, not the share of recorded states outside it, not the occupancy at a round boundary. PROOF_PLAN.md §8 lists
+  what the static scan and the logged re-run must deliver.
+- **What the stored numbers do say.** The empirical margin (distance of the measured PIPs from 1/2) is the room a
+  certificate has: 0.28 to 0.47 on the 1M successes, 0.20 to 0.48 on the S1 successes, and 0.064 to 0.435 on the S2
+  successes (§2). S2_070 rep 1 has margin 0.064 and at most 59% of its list weight on supersets of S₀ (§5): a shell
+  around S₀ cannot certify that fit if the list weights are close to the posterior.
 - **All 11 failures are posterior failures** (item 1): the HPM scores above S₀ in every one. They are outside
-  Thm 2(b)'s conclusion, so the theorem says nothing about them, and they say nothing against it.
-- **903 (row 3) is the case part (c) is for.** It is a success: MPM = HPM = S₀ and the island PIPs agree within
-  0.0084 (items 4, 5). Yet LS0 from the start mode stops at a certified local maximum 15.17 below F(S₀) (item 7), and
-  Astra's HIGHDIM.md gives the exact probability of leaving that state in one round. So a condition that asks the
-  terminal rounds to repair every capped state fails on this data set while the run succeeds. Part (c) attributes
-  the success to where the bridge left the particles. That occupancy is not stored (E3 of ENG_REQUEST).
-- **Design floors** (items 8 and 10) are not in the architecture. They are kept as a record of why a floor up to the
+  Thm 2(b)'s conclusion, so part (c) says nothing about them, and they say nothing against it.
+- **903 (row 3).** It is a success: MPM = HPM = S₀ and the island PIPs agree within 0.0084 (items 4, 5). Yet LS0
+  from the start mode stops at a certified local maximum 15.17 below F(S₀) (item 7). So a condition that asks the
+  terminal rounds to repair every capped state fails on this data set while the run succeeds. Parts (a) and (b)
+  attribute the success to where the particles were when the marks were read. That is not stored.
+- **Design floors** (items 8 and 10) are not in the statement. They are kept as a record of why a floor up to the
   cap size was not chosen.
 - **(H-visit) is not checked on any stored data set.** Whether a particle was at S₀ at some time before the measured
   rounds is not stored for any fit. What is stored: the share of terminal states at S₀ (§5, last column; 0.212 for
   903), which is a different quantity, and the phase in which S₀ was first **scored** (item 6), which bears on the
-  HPM clause only. The logged re-run has to record a visit flag per particle (PROOF_PLAN.md §5.1).
-- In general the stored data cannot say where the particles were at the end of the bridge.
+  HPM clause only. The logged re-run records a visit flag per particle (ENG_REQUEST, Addendum A).
 
 ## 9. Data identity and reproduction
 
