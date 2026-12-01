@@ -98,3 +98,4 @@ method and data; method and prior unchanged; start concentration π₀(S₀) →
   Fixed Hoeffding "(2.10)" → "(2.6), p. 16" in astra/HARD_STEPS.md and astra/OBSTRUCTIONS.md (marked as Lead fix).
   STATEMENT: margin-free form added to (a). PHASE1: honest-status paragraph. ENG_REQUEST Addendum B (in-round occupancy,
   all islands for 903; addition-odds sums and truth deletion odds for the τ bound).
+- 2026-12-01 Lead: fable/PROOF_PLAN.md moved to thm5/PROOF_PLAN.md (pointer left). Phase-1 package ready for the HQ API check.

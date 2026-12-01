@@ -144,7 +144,7 @@ in our data.
 
 ## 6. Addendum B (2026-12-01): what is still missing to certify a stored run
 
-The theorem's finite-data parts need two things the current requests do not give (THM5 plan §8, `fable/PROOF_PLAN.md`).
+The theorem's finite-data parts need two things the current requests do not give (THM5 plan §8, `PROOF_PLAN.md`).
 
 **E3, add item 7 (occupancy inside the recording rounds; all islands).** For the logged runs, during each measured
 round: for every particle, whether its state left G_R = {S₀ ∪ V : |V| ≤ R} at any elementary step before each Gibbs
