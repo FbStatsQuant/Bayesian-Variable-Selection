@@ -82,3 +82,10 @@ method and data; method and prior unchanged; start concentration π₀(S₀) →
   CONFIRMED-WITH-CORRECTION (unofficial 2012 draft only; printed edition paywalled → owner); Griffin et al. CONFIRMED;
   HTT CONFIRMED (grid not factorial); YWJ pending.
 - 2026-12-01 Lead: YWJ check in: CONFIRMED with corrections (D(s₀) lower bound; A.2 exponential only for α ≥ 3/2; journal blocked).
+- 2026-12-01 Astra → Lead: astra/SHELL.md at 816ecec1: mark-range certificate (Loc-M) giving u for any fixed q;
+  interleaved swaps break Gibbs-only Dobrushin contraction (so no α^L claim); exact pair-interaction formula (3);
+  stopping rule for scans; constructed shipped-score example at n=500, p=1e6 with u < 3.71e-5 from every G_2 launch at
+  π(S₀) = 0.267 (non-vacuity at our scale); 903 empirical signed margin 0.3031.
+- 2026-12-01 Lead: STATEMENT.tex drafted: Thm 5 (a) deterministic shell certificate (marks on W within [a_j,c_j];
+  |PIP-hat_j − π_j| ≤ ω_j + (1−ω_j)max(β_j, τ)); (b) occupancy at one time + Hoeffding; (c) asymptotics under
+  Thm 2(b) + (H-visit). Remarks: π₀-free; relabelling invariant; obstructions O1–O3.
