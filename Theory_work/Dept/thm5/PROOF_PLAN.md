@@ -678,11 +678,9 @@ not need it.
 
 ## 11. Open items and flags for the Lead
 
-1. **`PHASE1.md` still carries the withdrawn meta-claim** (I did not edit it): the bullet "No condition on the design
-   and posterior alone can guarantee that the particles find the true model, whatever the bridge does" (lines 13–14)
-   and the table cell "cannot be replaced by a design condition (the three counterexamples)" (line 50).
-2. **STATEMENT.tex rev 2, header:** it names `REVISION_R2.md` and the reports under
-   `Theory_work/Wave3/API_AUDIT/thm5_p1/results/`. Neither exists in the repository at 08bd0bc3.
+1. **Resolved by the Lead (rev 2):** PHASE1.md no longer carries the withdrawn meta-claim.
+2. **Resolved by the Lead (rev 2):** the STATEMENT header now points to the API results on origin/main and to
+   `REVISION_R2.md` on this branch.
 3. **903 and the lattice route** (§8.3): the argument holds for R ≥ 2, with the three qualifications there. The
    "at most 2 nulls" step rests on START_MASS, not on the 903 record.
 4. **Lemma PC covers the production core (v3).** For the 1M engine the statement "completed implies reported =
