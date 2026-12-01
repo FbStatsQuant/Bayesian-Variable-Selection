@@ -17,3 +17,6 @@ method and data; method and prior unchanged; start concentration π₀(S₀) →
 - 2026-12-01 Lead: spawned THM5-Astra (codex gpt-6.2-astra, high; worktree; branch dept/theory-thm5-astra) and
   THM5-Fable (claudeAgent claude-fable-5-2, high; worktree; branch dept/theory-thm5-fable), both briefed at c4b74756.
 - 2026-12-01 Lead → Manager: ENG_REQUEST ready (commit 36324287, path Theory_work/Dept/thm5/ENG_REQUEST.md).
+- 2026-12-01 Manager → Lead: Maker-Astra handoff at origin/dept/theory-smcthm-astra 3b8138cf (already read). Maker-Fable's
+  T5_HANDOFF is already on origin/dept/theory-smcthm at 159dc36d (read; ENGINE_NOTES and ENG_REQUEST_draft folded into
+  ENG_REQUEST.md and the briefs).
