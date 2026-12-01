@@ -54,7 +54,15 @@ def remote_action(a, wdir):
     ids = [str(j) for j in a["jobs"]]
     if not ids or not all(re.fullmatch(r"[0-9]+", j) for j in ids):
         raise RuntimeError("refusing: job ids must be digits: %r" % ids)
-    if a["type"] == "release":
+    if a["type"] == "release" and a["fit"].startswith("L_"):
+        # 1M island array (lead, Phase 3): commons (8 wide) unless long's test-only estimate is >= 2 h earlier at release time; then Partition=long QOS=nots_long before the release
+        J = ids[0]
+        cmd = (r"""J=%s; read C M T < <(scontrol show job $J -o | tr ' ' '\n' | awk -F= '/^NumCPUs=/{c=$2} /^MinMemoryNode=/{m=$2} /^TimeLimit=/{t=$2} END{print c, m, t}')
+est() { sbatch --test-only -p $1 --account=commons --constraint=sapphirerapids --nodes=1 --ntasks=1 --cpus-per-task=$C --mem=$M --time=$T --array=1-16%%8 --wrap hostname 2>&1 | sed -n 's/.*to start at \([0-9T:-]*\).*/\1/p' | head -1; }
+EC=$(est commons); EL=$(est long); echo "test-only (cpus $C mem $M time $T): commons=$EC long=$EL"
+if [ -n "$EC" ] && [ -n "$EL" ] && [ $(( $(date -d "$EC" +%%s) - $(date -d "$EL" +%%s) )) -ge 7200 ]; then scontrol update JobId=$J Partition=long QOS=nots_long && echo "moved $J to long (>= 2 h earlier)"; else echo "stay on commons"; fi
+scontrol release $J && squeue -h -j $J -o '%%i %%T %%r %%P'""" % J)
+    elif a["type"] == "release":
         cmd = "scontrol release %s && squeue -h -j %s -o '%%i %%T %%r'" % (ids[0], ids[0])
     elif a["type"] == "hold":
         cmd = "scontrol hold %s && squeue -h -j %s -o '%%i %%T %%r'" % (ids[0], ids[0])
@@ -107,6 +115,19 @@ def cycle(args, state, probe_fn):
     return new
 
 
+def next_interval(state, base, fast=60):
+    """Phase 3 (lead): poll every `fast` s from the calibrate start until the island array is released (or the fit is blocked / done); `base` otherwise. One ssh per poll either way."""
+    for f in (state.get("fits") or {}).values():
+        if f.get("done") or f.get("cancelled"):
+            continue
+        ss = f.get("stage_state") or {}
+        cal_started = ss.get("calibrate") == "RUNNING" or (ss.get("setup") == "COMPLETED" and ss.get("calibrate") in ("PENDING", "RUNNING"))
+        gate_open = ss.get("calibrate") == "COMPLETED" and f.get("held_now") and not f.get("released") and not f.get("blocked")
+        if cal_started or gate_open:
+            return fast
+    return base
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--interval", type=int, default=300)
@@ -150,7 +171,8 @@ def main(argv=None):
                     fh.write("%s [WARN] * SSH: three failed cycles in a row (%s)\n" % (utc(), str(e)[:200]))
         if args.once:
             break
-        for _ in range(args.interval):
+        iv = next_interval(state, args.interval)
+        for _ in range(iv):
             if STOP["flag"]:
                 break
             time.sleep(1)

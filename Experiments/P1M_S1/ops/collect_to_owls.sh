@@ -5,6 +5,7 @@ set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); . "$HERE/common.sh"
 RID=${1:?run_id}; SC=/scratch/fb31/SMC-BVS; RUN=$SC/runs/p1m_s1/$RID; DEST=$OWLS_REC/$RID
 REL=$(python3 -I -c "import json,sys; f=json.load(open(sys.argv[1]))[\"fits\"].get(sys.argv[2],{}); print(f.get(\"released\") or \"\")" "$OPSTMP/watch/state.json" "$RID" 2>/dev/null || true)   # the T-gate release time (watcher)
+[ -n "${REL_OVERRIDE:-}" ] && REL=$REL_OVERRIDE   # a manual release by the lead's ruling (shuffled 1M fit)
 ssh $NOTS "nice -n 19 ionice -c3 python3 - $RID ${REL:+--release-utc $REL}" < "$HERE/collect_fit.py" | tee "$OPSTMP/collect_$RID.txt" | tail -25 | cut -c1-400
 ssh $NOTS "set -e; cd $RUN; for f in starts ends exits submissions; do grep -h \"$RID\" $SC/runs/p1m_s1/\$f.jsonl > collect/batch_\$f.jsonl || true; done
   { for b in *.bin rescore/*/*.bin; do [ -f \"\$b\" ] && printf '%s\t%s\t%s\n' \"\$(stat -c %s \$b)\" \"\$b\" \"\$(python3 -I -c \"import json,sys;j=json.load(open(sys.argv[1]+'.json'));print(j.get('content_sha256') or (j.get('outputs') or {}) or '-')\" \$b 2>/dev/null | cut -c1-120)\"; done; } > collect/BIGFILES.txt || true

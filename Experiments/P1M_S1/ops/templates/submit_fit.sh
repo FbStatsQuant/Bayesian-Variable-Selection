@@ -56,6 +56,7 @@ run() { local st=$1 held=$2; shift 2
   local H=(); [[ $held == true ]] && H=(--hold)
   local base=("--job-name=p1m_s1_${st}_${RID}" $(ov "$st") "${H[@]}" "$@")
   local part; part=$(pick "$st" "${base[@]}"); local rq=(); [[ $part == scavenge ]] && rq=(--requeue)
+  if [[ $st == islands && $GROUP == L ]]; then part=${ISLANDS_PART:-commons}; echo "   islands (1M): partition $part (commons preferred, 8 wide; the watcher moves the held array to long at release only if long's estimate is >= 2 h earlier)" >&2; fi
   if [[ ${DRY:-} == 1 ]]; then echo "-- $st -> partition $part ${rq[*]}: sbatch -p $part ${base[*]}" >&2; echo "DRY_$st"; return 0; fi
   local j; j=$(sbatch --parsable -p "$part" "${rq[@]}" "${base[@]}"); logj "$st" "$j" "$held" "$part"
   echo "$st $j ($part)" >&2; echo "$j"

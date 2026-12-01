@@ -14,13 +14,21 @@ IDEMPOTENT: every action has a precondition read from the probe (held / unfinish
 import copy
 
 LIMITS = {"k1_core_h": 70.0, "k1_min": 45.0, "k2_core_h": 40.0, "k2_min": 45.0, "k3_core_h": 700.0, "gate_core_h": 600.0, "merge_eval_core_h": 25.0,
-          "island_core_h_at_Tref": 16.8, "T_ref": 27.0, "Rp": 16, "cap_total": 3000.0, "rung_reserve": 700.0}
+          "island_core_h_at_Tref": 16.8, "T_ref": 27.0, "Rp": 16,
+          # Phase 3 (lead): the T-scaled formula under-predicted the index-order 1M fit (207.6 vs 404). Gate model now MEASURED on that fit (collect cost.json): per-island billed mean, merge + eval billed
+          "gate_model": "split", "split_fixed_s": 86.0 + 35.0, "split_sampling_s_at_T12": 375.0, "split_pre_engine_s": 155.0, "split_cpus": 96, "meas_merge_eval_core_h_split": 23.12, "meas_island_mean_core_h": 317.79 / 16, "meas_T": 12.0, "meas_T_offset": 13.0, "meas_merge_eval_core_h": 22.63 + 0.49, "cap_total": 3000.0, "rung_reserve": 700.0}
 TERMINAL = {"COMPLETED", "FAILED", "CANCELLED", "TIMEOUT", "OUT_OF_MEMORY", "NODE_FAIL", "BOOT_FAIL", "DEADLINE", "PREEMPTED", "REVOKED"}
 BAD_END = TERMINAL - {"COMPLETED"}
 
 
 def predict_total(billed_so_far, T, L=LIMITS):
-    """Predicted billed core-h of the whole fit at the gate (islands scaled linearly in T)."""
+    """Predicted billed core-h of the whole fit at the gate. measured (default): billed so far + Rp x (measured mean billed per island of the index-order 1M fit, T 12)
+    x (T + 13) / (12 + 13) + the measured merge + eval billed of that fit. 'linear' = the old islands-linear-in-T formula (16.8 core-h at T 27), kept for reference."""
+    if L.get("gate_model") == "split":      # lead's ruling (TGATE_RULING_shuffled_snr3.md): only the sampling part scales with T + 13; load, other engine time and the pre-engine wait do not
+        per_island_s = L["split_fixed_s"] + L["split_sampling_s_at_T12"] * (float(T) + L["meas_T_offset"]) / (L["meas_T"] + L["meas_T_offset"]) + L["split_pre_engine_s"]
+        return billed_so_far + L["Rp"] * per_island_s / 3600.0 * L["split_cpus"] + L["meas_merge_eval_core_h_split"]
+    if L.get("gate_model") == "measured":
+        return billed_so_far + L["Rp"] * L["meas_island_mean_core_h"] * (float(T) + L["meas_T_offset"]) / (L["meas_T"] + L["meas_T_offset"]) + L["meas_merge_eval_core_h"]
     return billed_so_far + L["Rp"] * L["island_core_h_at_Tref"] * float(T) / L["T_ref"] + L["merge_eval_core_h"]
 
 
@@ -123,10 +131,10 @@ def evaluate(probe, state, now, L=LIMITS):
                 actions.append({"type": "release", "fit": rid, "jobs": [isl_job], "rule": "GATE", "reason": "T %d: predicted fit total %.1f <= %.0f core-h" % (T, pred, L["gate_core_h"])})
                 s["released"] = now
                 s["gate"] = {"T": T, "billed_so_far": round(pre, 2), "predicted_total": round(pred, 1), "decision": "release", "utc": now}
-                alert("GATE:release", "INFO", "T gate: T = %d, billed so far %.1f, predicted fit total %.1f <= %.0f: releasing the island array %s" % (T, pre, pred, L["gate_core_h"], isl_job))
+                alert("GATE:release", "INFO", "T gate: T = %d, billed so far %.1f, predicted fit total %.1f <= %.0f (model %s; see TGATE_RULING_shuffled_snr3.md): releasing the island array %s" % (T, pre, pred, L["gate_core_h"], L.get("gate_model"), isl_job))
             else:
                 s["gate"] = {"T": T, "billed_so_far": round(pre, 2), "predicted_total": round(pred, 1), "decision": "hold", "utc": now}
-                alert("GATE:hold", "STOP", "T gate: T = %d, billed so far %.1f, predicted fit total %.1f > %.0f core-h: islands %s stay HELD; ask the lead" % (T, pre, pred, L["gate_core_h"], isl_job))
+                alert("GATE:hold", "STOP", "T gate: T = %d, billed so far %.1f, predicted fit total %.1f > %.0f core-h (model %s): islands %s stay HELD; ask the lead" % (T, pre, pred, L["gate_core_h"], L.get("gate_model"), isl_job))
         elif s["gate"] is None and pred is not None:
             s["gate_preview"] = {"T": T, "predicted_total": round(pred, 1)}
         # ---- stage failures / completion (information)

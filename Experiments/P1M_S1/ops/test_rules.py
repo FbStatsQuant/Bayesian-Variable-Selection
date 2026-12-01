@@ -27,7 +27,7 @@ PRE = [row(100, "COMPLETED", 600, 4), row(101, "COMPLETED", 2400, 48), row(102, 
 
 class T(unittest.TestCase):
     def ev(self, p, st=None):
-        return rules.evaluate(p, st or {}, "2026-12-01T01:00:00Z")
+        return rules.evaluate(p, st or {}, "2026-12-01T01:00:00Z", dict(rules.LIMITS, gate_model="linear"))
 
     def test_gate_release_at_T27(self):
         a, al, st = self.ev(probe(PRE + [row(103, "PENDING", 0, 0, "[1-16%8]")], [HELD], T=27))
@@ -104,6 +104,36 @@ class T(unittest.TestCase):
     def test_ladder_headroom(self):
         rows = [row(100, "COMPLETED", 3600, 4000)]
         _, al, st = self.ev(probe(rows)); self.assertTrue(any(x["rule"] == "LADDER" for x in al)); self.assertLess(st["headroom_next_rung"], 0)
+
+
+class S(unittest.TestCase):
+    def test_split_model(self):
+        # the shuffled 1M fit: billed 58.8, T 34 -> ~501 (lead's ruling); actual 496.0.  Index-order: 63.1 + T 12 -> ~ 63.1 + 16 x 17.4 + 23 = 364 (actual 404 with the stall)
+        self.assertAlmostEqual(rules.predict_total(58.8, 34), 500.5, delta=1.0)
+        self.assertAlmostEqual(rules.predict_total(63.1, 12), 63.1 + 16 * 651 / 3600.0 * 96 + 23.12, delta=0.5)
+
+
+class G(unittest.TestCase):
+    def test_measured_gate(self):
+        pre = (600 * 4 + 2400 * 48 + 900 * 96) / 3600.0
+        for T, exp in ((12, pre + 317.79 + 23.12), (24, pre + 317.79 * 37 / 25.0 + 23.12), (27, pre + 317.79 * 40 / 25.0 + 23.12)):
+            a, al, st = rules.evaluate(probe(PRE + [row(103, "PENDING", 0, 0, "[1-16%8]")], [HELD], T=T), {}, "t", dict(rules.LIMITS, gate_model="measured"))
+            self.assertAlmostEqual(st["fits"][RID]["predicted_total"], exp, delta=0.2)
+        a, _, _ = rules.evaluate(probe(PRE + [row(103, "PENDING", 0, 0, "[1-16%8]")], [HELD], T=27), {}, "t", dict(rules.LIMITS, gate_model="measured")); self.assertEqual([x["type"] for x in a], ["release"])   # 594 <= 600
+        a, al, _ = rules.evaluate(probe(PRE + [row(103, "PENDING", 0, 0, "[1-16%8]")], [HELD], T=29), {}, "t", dict(rules.LIMITS, gate_model="measured")); self.assertEqual(a, []); self.assertTrue(any(x["rule"] == "GATE:hold" for x in al))   # 619 > 600
+
+
+class N(unittest.TestCase):
+    def test_next_interval(self):
+        import watch
+        mk = lambda ss, **kw: {"fits": {"x": dict({"stage_state": ss}, **kw)}}
+        self.assertEqual(watch.next_interval(mk({"setup": "RUNNING", "calibrate": "PENDING"}), 300), 300)
+        self.assertEqual(watch.next_interval(mk({"setup": "COMPLETED", "calibrate": "PENDING"}), 300), 60)
+        self.assertEqual(watch.next_interval(mk({"calibrate": "RUNNING"}), 300), 60)
+        self.assertEqual(watch.next_interval(mk({"calibrate": "COMPLETED"}, held_now=True, released=None), 300), 60)
+        self.assertEqual(watch.next_interval(mk({"calibrate": "COMPLETED"}, held_now=False, released="t"), 300), 300)
+        self.assertEqual(watch.next_interval(mk({"calibrate": "COMPLETED"}, held_now=True, released="t"), 300), 300)
+        self.assertEqual(watch.next_interval(mk({"calibrate": "RUNNING"}, done="t"), 300), 300)
 
 
 class W(unittest.TestCase):
