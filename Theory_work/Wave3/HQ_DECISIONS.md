@@ -1063,3 +1063,9 @@ outward-facing; every decision tagged "(overnight)"; morning brief for the owner
 - Theory: one Fable 5.2 lead on Claude Work updates the affected proofs (Theorem 1 bridge; Theorems 2(a)/(b), Corollaries 1-2 restate the energy bound) and the lock (new version), council per Handbook v2.0. Theorem 3 unaffected.
 - Then Lean Department: an Opus lead updates the Lean proof of Theorem 1 (thm:th-dist) to the new hypothesis and makes it compile. Lean has a heads-up; no Lean change until Theory locks.
 - The A6 text in the advisor brief changes after the lock.
+
+## 2026-12-01: OWNER - Gaussian-noise assumptions: keep, wording only
+- Basis: joint memo of the HQ Fable + HQ Astra advisers (GAUSS_JOINT_2026-12-01, both AGREE): keep A1 and A9-prime; no theorem or proof changes; no error found.
+- Theory folds the wording fixes into the same new lock version as A6 (A9-prime remark on nonsingular covariance; A9-prime described as normal leftover noise of constant variance; Grunwald-van Ommen as analogy; Theorem 3 = best Gaussian linear approximation). Line-check only of the unequal-variance counterexample; whether it becomes a proposition is the owner's later call.
+- Then Writing updates the brief (v13) and paper wording; Lean updates Theorem 1 for the new A6.
+- Also: sampler-theorem scoping started at HQ (new Fable 5.2 on Claude Third + Astra 6.2, joint memo). Growing sparsity (A2) parked by the owner.
