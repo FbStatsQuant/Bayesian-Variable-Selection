@@ -1046,3 +1046,10 @@ outward-facing; every decision tagged "(overnight)"; morning brief for the owner
   - About 380 billed core-h per fit; ladder about 1.4-2.2k, cap 3,000; %8 throttle default.
   - HQ addition: if the permuted 1e5 rehearsal is materially worse, add one permuted 1M fit at SNR 3; the report says whether S0 fell in one enumerated block.
 - 2026-11-30. **OWNER: the 1M results go into the advisor brief** after HQ shows them to the owner. New section "Scaling to one million predictors": plain language with no jargon, for statisticians with no CS/C++ background. Content: how the design makes 1M feasible, the test, and per-SNR results (true predictors found, FP, end-to-end time split into queue and compute, core-h). Writing drafts it now (Fable CP on top) and inserts the numbers on arrival; page cap 14.
+
+## 2026-12-01: 1M ladder closed
+- Shuffled ladder (n 500, p 1e6, one seed): SNR 3 / 2 / 1.5 exact; SNR 1 not exact (statistical: F(S0) - F(MPM) = -46.4). Index-order SNR 3 exact (note only). Fit length 2.2-3.1 h, 204-496 billed CPU-h; 2,002 of 3,000 used.
+- HQ: no SNR 1.25; 1M lead closed. Multi-seed phase not approved (owner decision).
+- Clean gate from SNR 2 on: checks_passed_final true, or each failed check explained in a file.
+- Brief reports pi(S0) as occupancy with the deterministic bound; raw pi-hat only as a note where log Z-hat < log Z_T.
+- Writing inserts the 1M section into the advisor brief (v8); earlier-fit comparison stays owner-only.
