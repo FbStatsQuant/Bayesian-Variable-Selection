@@ -22,7 +22,7 @@ Date 2026-12-01, revision 2, after the independent mathematical check. Full stat
   posterior condition could replace it, and for the method exactly as shipped the question is open.
 - **Our own data.** In the SNR 1.5 million-column fit, local search from the start mode stops at a genuine local
   maximum 15 log units below the truth, with at least four true predictors missing. At that model some missing true
-  predictor's record points the wrong way. The fit still recovered the truth, so there the particles must have been
+  predictor's record is at most one half, so it does not point the right way. The fit still recovered the truth, so there the particles must have been
   away from that model when the records were taken.
 
 ## (a) The statement

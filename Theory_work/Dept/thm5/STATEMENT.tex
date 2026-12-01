@@ -1,6 +1,7 @@
 % THM5 phase 1: full statement of Theorem 5 (THM5 Lead). Draft for owner approval; not locked.
 % Rev. 2 (2026-12-01): revised after the HQ API check (msgbatch_019v7zoGTMwdpQQ7myHUYTWq; reports
-% Theory_work/Wave3/API_AUDIT/thm5_p1/results/{thm5_ab_shell,thm5_c_inherit,thm5_obstructions}.md). Change list: REVISION_R2.md.
+% origin/main:Theory_work/Wave3/API_AUDIT/thm5_p1/results/{thm5_ab_shell,thm5_c_inherit,thm5_obstructions}.md).
+% Change list: Theory_work/Dept/thm5/REVISION_R2.md (this branch).
 % Sources: astra/{DERIVATION,HARD_STEPS,OBSTRUCTIONS,SHELL}.md, fable/ENGINE_MAP.md, PROOF_PLAN.md. Every step is PROVED-SKETCH.
 
 \subsection*{Setting}
@@ -26,7 +27,8 @@ grid, $N$, the number $R'$ of final islands, $L$, $H$, the neighbour graph with 
 proposal law $q$ on $\Omega$. They may depend on the data and on the calibration, but they are fixed before the final
 islands' random numbers are drawn. All quantities below refer to the \emph{potential} run, the uninterrupted run computed from
 the same random numbers; on the event that the fit completes, the reported quantities equal the potential ones (locked
-Lemma PC, \texttt{Theory\_work/Wave3/W3-SAMP/STATEMENT.md} l.90).
+Lemma PC, \texttt{Theory\_work/Wave3/W3-SAMP/STATEMENT.md} l.90, stated for the v3 production core; for the 1M engine
+the same fact rests on code reading).
 After the tempering bridge, the $M=NR'$ final particles sit at endpoints $x_1,\dots,x_M\in\Omega$. Each particle then runs
 $L\ge0$ burn-in rounds and $H\ge1$ measured rounds at temperature one, with no resampling. A round applies, in a fresh
 uniformly random order, the $p_{\rm ret}$ Gibbs flips, one uniform swap, $B$ neighbour swaps on the symmetric graph with the
@@ -67,7 +69,8 @@ definition of the marks; it holds for any procedure that reports averaged pre-dr
 
 \noindent\textbf{(b) Finite data: from occupancy at one time.} Fix in advance (not depending on the terminal phase) $r\ge0$
 and $t>0$, and let $b$ be the share of endpoints outside $G_r=\{z\cup V:\ V\cap z=\varnothing,\ |V|\le r\}\cap\Omega$.
-Take $W\supseteq G_r$ and $a_j,c_j,\omega_j,\tau$ as in (a). Let $\ell$ bound, for every start $x\in G_r$, every measured
+Take $W\supseteq G_r$ and $a_j,c_j,\omega_j,\tau$ as in (a); $W$, $a_j$, $c_j$, $\tau$ and $\ell$ may be chosen after the run.
+Let $\ell$ bound, for every start $x\in G_r$, every measured
 round $h$ and every $j$, the probability that the pre-draw state of $j$ in round $h$ lies outside $W$, and put
 $u=\max_j\{\omega_j+(1-\omega_j)\max(\ell,\tau)\}$. (The choice $\ell=\min\{1,\tau/\min_{x\in G_r}\pi(x)\}$ is valid for every
 $q$, graph, $L$ and $H$ and depends on the posterior only; other valid choices may depend on $q$, the graph, $L$ and $H$.)
@@ -119,8 +122,10 @@ assumed.
       \emph{truth lattice plus a shell} (every subset of $z$ plus at most $R$ extra predictors) and the margin-free form,
       the posterior condition is stronger (every truth's marks above, every null's marks below, one half on all of $W$,
       including partial models), and the run condition weakens to sparsity: the recorded states must hold at most $R$
-      extra predictors, whether or not they contain the truth. With $W=\Omega$ the run condition disappears
-      ($\beta_j=0$) and (a) becomes a purely posterior-only sufficient condition; in high dimension it fails (O3 below).
+      extra predictors, whether or not they contain the truth. With $W=\Omega$ (when $K<p_{\rm ret}$, $\Omega$ without the
+      models at the cap that miss a true predictor, whose marks for that predictor are $0$; $\beta_j$ then counts records
+      taken there) the run condition disappears or nearly so, and (a) becomes a posterior-only sufficient condition; in high
+      dimension it fails (O3 below).
 \item \emph{What the supplement's constructions show} (Propositions O1--O3; every construction satisfies A1--A7$'$). They
       prove \emph{non-implication} from A1--A7$'$, not that no posterior condition can replace the run condition:
       (O1) independent Gaussian columns with $p=n^\alpha$, $\alpha>1$: with probability tending to one there is a set of order

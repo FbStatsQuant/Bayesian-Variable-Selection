@@ -24,3 +24,8 @@ Changed files: `STATEMENT.tex`, `PHASE1.md`, `PROOF_PLAN.md`, this file, `LOG.md
 | obs F3: "O2 violates the shell condition" | MINOR | "for every W ⊇ G_1 (it holds for W = {z})" (Remark 4) |
 | obs F4: O2 budget and quantifier | MINOR | "T_n ≤ C₀ log n rounds; sup over pre-data q outside the data probability; fails for q = π" (Remark 4) |
 | HQ Do-3: posterior-only condition that plausibly holds? | question | answered in PHASE1 §(b) "Plain answer": fully posterior-only: no; posterior-only plus sparsity (truth lattice + shell, margin-free form): possibly, settled by the static scan (numbers listed); fails at 903 from the stored LS0 record |
+
+Follow-ups from Fable's review of rev 2 (a73d5171): STATEMENT header points to the API results on origin/main and to
+this file; (b) says W, a_j, c_j, τ, ℓ may be chosen after the run; Lemma PC noted as stated for the v3 core (1M: code
+reading); Remark 3 handles the cap layer for W = Ω; PHASE1 says the 903 trap mark is "at most one half". Fable confirmed
+the 903 lattice-route failure for R ≥ 2 (needs START_MASS's "−6/+0" for the start mode plus one column per move).

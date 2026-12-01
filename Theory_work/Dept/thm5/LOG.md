@@ -105,3 +105,4 @@ method and data; method and prior unchanged; start concentration π₀(S₀) →
   (non-implication ≠ "no condition can replace"); GAP F2 (shipped case open). Action: revise before the owner decides.
 - 2026-12-01 Lead: STATEMENT rev 2 (08bd0bc3); PHASE1 rev 2; REVISION_R2.md (one line per API item). Fable tasked with
   PROOF_PLAN alignment and a check of the 903 lattice-route argument.
+- 2026-12-01 Fable → Lead: a73d5171 PROOF_PLAN aligned to rev 2 (merged). Lead follow-up edits to STATEMENT/PHASE1 per Fable's flags. Revision 2 complete.
