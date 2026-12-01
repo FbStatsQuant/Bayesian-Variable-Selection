@@ -171,9 +171,11 @@ Source: v3 `cpp/v3_engine.h:274-368` (`run_island_s`); v4 `src/island/island_run
   standard tempered SMC sampler of §3.1 with a deterministic grid, because their random numbers are disjoint from
   the calibration's (§7).
 - For such a sampler, `Ẑ_r · (1/N) Σ_i f(S_i)` is unbiased for `Z · π_φ(f)` at every stage (standard Feynman–Kac
-  unbiasedness; the citation and its hypotheses go in CITATIONS.md). In particular E[Ẑ_r | grid] = Z = Σ_S ϖ(|S|) m(S).
-- No such exact statement holds for the equal-weight average (1/N) Σ_i f(S_i) at finite N: it is consistent as
-  N → ∞ for a fixed grid, with a bias of order 1/N.
+  unbiasedness; CITATIONS.md C5, where the general-f case is marked NOT VERIFIED against the primary source and only
+  the case f ≡ 1 has a verified open proof). In particular E[Ẑ_r | grid] = Z = Σ_S ϖ(|S|) m(S).
+- No such exact statement holds for the equal-weight average (1/N) Σ_i f(S_i) at finite N. It is consistent as
+  N → ∞ for a fixed grid (CITATIONS.md C3). Its finite-N bias is not quantified here (the usual order 1/N is a
+  CONJECTURE for this file: no verified source, and nothing in the THM5 route uses it).
 
 ---
 
