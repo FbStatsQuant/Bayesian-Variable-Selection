@@ -23,7 +23,7 @@ argument is proved in Lean, §6). Cite as **L-DES@1.1** (items (i)–(iii), (v) 
 **LOCK v1.1 note (2026-12-01).** Item (iv) of the frozen interface is stated under the old A6 ($b_j\le\bar b$). Under
 LOCK v1.1, A6 is $\operatorname{Var}(x^\top\beta^*)\le\bar\kappa\sigma_*^2$, and (iv) is superseded by **(iv)′** of §3: on the
 design event $\mathcal E^+_{\rm des}(q)=\mathcal E_{\rm des}(q)\cap\mathcal E_0$, whose failure probability has the same bound
-$5p\,e^{-cn/L^4}$, (E) and (C) hold with $M_E=2\bar\kappa$ and $M_C=16\bar\kappa/c_\psi$ (under A2, A4, A5, A6). The other
+$5p\,e^{-c_2n/L^4}$, (E) and (C) hold with $M_E=2\bar\kappa$ and $M_C=16\bar\kappa/c_\psi$ (under A2, A4, A5, A6). The other
 items are unchanged.
 
 ## 2. Sources (checked) and label crosswalk

@@ -29,7 +29,7 @@ T-25 row. No step of the argument changes (change table: `Dept/a6_snr/CHANGES.md
 >   $$1-\Pi(S_0\mid D_n)=O_P(r_n),\qquad \max_{1\le j\le p}|\mathrm{PIP}_j-\mathbf 1\{j\in S_0\}|\le1-\Pi(S_0\mid D_n),$$
 >   and $P^*(\mathrm{HPM}=\mathrm{MPM}=S_0)\to1$.
 >
-> Note (5) [abridged to its claim; full text [LS] l.281–294 at LOCK v1.1]: for every $\varepsilon>0$ there are $K_\varepsilon$ and $n'_\varepsilon$, depending only on
+> Note (5) [abridged to its claim; full text [LS] l.283–296 at LOCK v1.1]: for every $\varepsilon>0$ there are $K_\varepsilon$ and $n'_\varepsilon$, depending only on
 > $\varepsilon$ and $(s,A,L,c_\psi,\bar\kappa,\varphi,C_\beta)$, such that
 > part (a): $P^*\{1-\Pi(S\supseteq J_n\mid D_n)\le K_\varepsilon r_n\}\ge1-\varepsilon$ for every
 > $n\ge n^{(a)}_\varepsilon:=\max\{n_{C_q+1},\,n'_\varepsilon\}$;
@@ -44,7 +44,7 @@ T-25 row. No step of the argument changes (change table: `Dept/a6_snr/CHANGES.md
 What is proved below: Thm S(a), (b) **in the note (5) form** (which implies the $O_P$ statements), Cor S1, and, for (b) only,
 the **note (7) expectation form** (Step 6). Notes (1)–(4), (6) are checked in §6.
 
-> Note (7) [LS] l.297–299 at LOCK v1.1: "Target for DEFINITIVE, not for Criterion 2: the expectation form $E^*\{1-\Pi(S_0\mid D_n)\}=O(r_n)$ in
+> Note (7) [LS] l.299–301 at LOCK v1.1: "Target for DEFINITIVE, not for Criterion 2: the expectation form $E^*\{1-\Pi(S_0\mid D_n)\}=O(r_n)$ in
 > (b), via `W3-POST2/lemmas/C_expectation.md` case (i) and the per-$n$ bound $E\delta_n\le Cr_n+P(\mathcal A_n^c)$. It needs its own
 > line check (Fable memo 4.3). It is not claimed for (a)."
 

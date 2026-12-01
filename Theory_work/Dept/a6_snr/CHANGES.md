@@ -3,7 +3,7 @@
 Baseline: `dept/theory` @ `8639d450`. Branch: `dept/theory-a6snr`. Paper baseline for the fragments: `writing/main` @
 `0fd2cb7c` (never edited). Review the proofs with `git diff 8639d450 -- Theory_work/Dept/wave2 Theory_work/Dept/wave1_plan`.
 
-**Status: council review pending.**
+**Status: council R1 done (Opus 8.6, Sol 8.4, Neon 8.3; not a pass); R1 fixes applied (`COUNCIL_R1/RESPONSE_R1.md`); R2 pending.**
 
 ## 1. What changes, in one paragraph
 
@@ -64,18 +64,26 @@ A6 and are cited only for the abstract interfaces (E), (C)).
 
 **G-a (remark after A9′).**
 - OLD: "(Without nonsingularity, $\beta^{\mathcal C}$ is not unique and the equivalence fails: Plan Council R1, NEON-2.)"
-- NEW: "(Without nonsingularity the best linear predictor from the candidates and its residual are still unique, as
-  random variables; only the coefficients (the intercept and $\beta^{\mathcal C}$), and hence the support
-  $S_0^{\mathcal C}$, are not unique and would need a convention. Plan Council R1, NEON-2; wording corrected at v1.1,
-  G-a: the earlier text said "the equivalence fails", which was too broad.)" The preceding sentence also gains
-  "; joint Gaussianity is sufficient, not necessary".
+- NEW: "(Without nonsingularity the best linear predictor from the candidates and its residual are still unique as
+  random variables. The coefficient vector $(\alpha_{\mathcal C},\beta^{\mathcal C})$ is not unique, so specifying the
+  support $S_0^{\mathcal C}$ requires a convention. Plan Council R1, NEON-2; wording corrected at v1.1, G-a: the
+  earlier text said "the equivalence fails", which was too broad.)" The preceding sentence, which already has
+  "with $\operatorname{Var}(x_{\mathcal C})$ nonsingular", also gains "; joint Gaussianity is sufficient, not necessary".
+- Paper: fragment `LOCK_03_Ga_remark.tex` (`03_theory.tex` l.518, LOCK CHANGE) carries the same two sentences.
 
 **G-b (prose).**
 - A9′ plain English. OLD: "given the measured candidates, the response is still Gaussian and linear. Only the
   coefficients and the noise variance change." NEW: "the candidates leave normal noise of constant variance. Given the
   measured candidates, the response is a linear function of them plus normal noise whose variance does not depend on
   them. Compared with A1, only the coefficients and the noise variance change." plus a new paragraph "What it does and
-  does not require": A9′ does **not** ask the predictors to be jointly Gaussian, exactly or approximately.
+  does not require": "The Gaussian part of A9′ restricts only what the candidates leave unexplained. It does **not** ask
+  the predictors to be jointly Gaussian, exactly or approximately: the candidates may have any law that the design
+  assumptions allow. Under A1, if $\operatorname{Var}(x_{\mathcal C})$ is nonsingular, A9′ holds whenever the left-out
+  signal is affine in the candidates plus a centred normal term independent of them, possibly identically zero; no
+  other condition on the law of the candidates is needed. Under A1 it fails when the only left-out signal is an active
+  binary predictor whose value stays random given the candidates (both values have positive conditional probability on
+  a set of candidate values of positive probability): what the candidates leave is then, on that set, a mixture of two
+  normal laws with different means, not a normal law."
 - Thm M plain English, added: "The limit is the best Gaussian linear approximation. It may differ from the true
   conditional law of the response: the theorem claims neither recovery of that law nor calibrated uncertainty."
 - Cor M1 plain English: "leave Gaussian noise behind" → "leave normal noise of constant variance behind (A9′)".
@@ -83,20 +91,39 @@ A6 and are cited only for the abstract interfaces (E), (C)).
   stays between Thm M and A9′." NEW: Grünwald and van Ommen are cited as **related work**; an analogy; not a result
   about this posterior or about many candidates; not cited as the reason why the high-dimensional result needs A9′.
 
-A1 and A9′ themselves are unchanged. No theorem statement and no proof changes for G-a or G-b. **No paper fragment** is
-produced for G-a or G-b (Writing rewords the prose; one site to check is `03_theory.tex` l.574, "leave Gaussian noise
-behind").
+A1 and A9′ themselves are unchanged. No theorem statement and no proof changes for G-a or G-b.
+
+**Hand-off to the paper (Manager ruling on R1).** G-a has one fragment, `LOCK_03_Ga_remark.tex`, at `03_theory.tex`
+l.518 (LOCK CHANGE). The G-b prose stays with Writing. Every G-b site is in Section 3, which is LOCK text, so Writing's
+rewording must follow the lock v1.1 sentence named in the table. Lines are those of `03_theory.tex` at `0fd2cb7c`.
+
+| Lines | Current text (short quote) | Governing lock v1.1 text (`LOCKED_STATEMENTS.md`) | What Writing does |
+|---|---|---|---|
+| l.10–13 | "in high dimension when the omitted predictors leave Gaussian noise behind" | Cor M1, plain English: "If the measured candidates leave normal noise of constant variance behind (A9′), the candidate problem is itself a Gaussian linear model, with coefficients $\beta^{\mathcal C}$ and noise variance $\sigma^2_{\mathcal C}$." | say "the measured candidates leave normal noise of constant variance" |
+| l.471–474 | Thm M "In words": "the posterior settles on the best Gaussian linear approximation built from them. … it selects exactly those candidates." | Thm M, plain English (v1.1, G-b): "The limit is the best Gaussian linear approximation. It may differ from the true conditional law of the response: the theorem claims neither recovery of that law nor calibrated uncertainty." | keep the text; add the second sentence |
+| l.486–488 | "as \citet{GrunwaldVanOmmen2017} show empirically. The many-candidate result therefore asks …" | Cor M1 note (3): "Grünwald and van Ommen are cited between Thm M and A9′ as **related work**: they show inconsistency empirically, for their models and priors. This is an analogy. It is not a result about this posterior or about many candidates, and it is not cited as the reason why the high-dimensional result needs A9′" | keep the citation as related work; remove "therefore" |
+| l.488–490 | "whose signal is Gaussian and linear given the candidates, as when all the predictors are jointly Gaussian" | A9′, "What it does and does not require" (quoted above) and the remark after it: "This holds whenever $(x_{\mathcal C},x_O)$ is jointly Gaussian with $\operatorname{Var}(x_{\mathcal C})$ nonsingular; joint Gaussianity is sufficient, not necessary." | joint Gaussianity is an example, not the requirement; state nonsingularity with any sufficient condition |
+| l.501–502 | A9′ "In words": "the response is still Gaussian and linear. Only the coefficients and the noise variance change." | A9′, plain English: "the candidates leave normal noise of constant variance. Given the measured candidates, the response is a linear function of them plus normal noise whose variance does not depend on them. Compared with A1, only the coefficients and the noise variance change." | replace the gloss |
+| l.504–505 | "It is exactly Assumption A1 for the candidate data, and it covers omitted predictors whose signal is Gaussian and linear given the candidates." | the remark after A9′: "Assume A1 and that $\operatorname{Var}(x_{\mathcal C})$ is nonsingular. Then A9′ is equivalent to the structural form …" | qualify "covers" by nonsingularity, or start from the equivalence at l.505–508, which already states it |
+| l.515–516 | "This holds whenever $(x_{\mathcal C},x_O)$ is jointly Gaussian with $\Var(x_{\mathcal C})$ nonsingular" | same remark: "…; joint Gaussianity is sufficient, not necessary." | already correct; the final clause is optional |
+| l.516–518 (to "normals.") | "it fails, for example, when a left-out true predictor is binary and independent of the candidates" | A9′, "What it does and does not require", last sentence (quoted above) | say "the only left-out signal", and that the value stays random given the candidates |
+| l.574–576 | Cor M1 "In words": "If the measured candidates leave Gaussian noise behind" | Cor M1, plain English (first row) | say "normal noise of constant variance"; "true joint density" there is correct under A9′ |
+
+Checked and not affected (Astra's sweep of the whole paper tree at `0fd2cb7c`): Table `tab:sl-map` (l.30–32), l.416–419,
+l.433–440, l.467–469, l.476–484, l.522–524, l.532–539 of `03_theory.tex`; `05a_notation.tex` l.89; `05g_proof_M.tex`
+l.8–10, l.493–497, l.515–516. No site calls the limit of Thm M "the true density". `main.tex` has an abstract
+placeholder and no separate introduction or discussion; `01_model.tex` and the simulation sections make no G-b claim.
 
 ## 5. Paper package (`tex/`)
 
 Format of `proofs_fix2/tex/`. `python3 apply_package.py SECTIONS_DIR --with-lock` on a **copy** of `sections/` at
 `0fd2cb7c`. The script checks the SHA-256 of every target before it writes, and refuses a second run.
 
-- **LOCK CHANGE (Section 3, `03_theory.tex`; `lock_03.diff`; 7 edits):** `LOCK_03_A6_statement.tex` (l.206–208),
+- **LOCK CHANGE (Section 3, `03_theory.tex`; `lock_03.diff`; 8 edits):** `LOCK_03_A6_statement.tex` (l.206–208),
   `LOCK_03_A6_words.tex` (l.210–212), `LOCK_03_A6_fair.tex` (l.214–218), `LOCK_03_A6_use.tex` (l.220–223),
-  `LOCK_03_A6_inherited.tex` (l.567–569), and two token edits $\bar b\to\bar\kappa$ in the constant lists of
+  `LOCK_03_A6_inherited.tex` (l.567–569), `LOCK_03_Ga_remark.tex` (l.518; G-a), and two token edits $\bar b\to\bar\kappa$ in the constant lists of
   Theorem `thm:th-dist` (l.229) and of Theorem `thm:th-select` (l.355). The label `a:th-bs` is kept.
-- **Appendix B (`paper_core.diff`; 44 edits in 8 files):**
+- **Appendix B (`paper_core.diff`; 45 edits in 8 files):**
   - `05a_notation.tex`: table rows ($\bar\kappa$; $\mathcal E_0$, $\mathcal E^+_{\rm des}$; $M_E$, $M_C$, $M^{\rm sel}_E$).
   - `05b_tools.tex`: scaling keeps the ratio.
   - `05c_cited.tex`: definition of $\mathcal E_0$, $\mathcal E^+_{\rm des}(q)$; Proposition `prop:B-conc`(b) restated.
@@ -104,7 +131,7 @@ Format of `proofs_fix2/tex/`. `python3 apply_package.py SECTIONS_DIR --with-lock
   - `05d_design.tex`: constants; Lemma `lem:B-des` (P$^+$), (iv) and their proofs; Lemma `lem:B-floor`: (E; $M^{\rm sel}_E$)
     and Step 2 (the bound $b_j\le\sqrt{\bar\kappa}/\varphi$).
   - `05e_proof_D.tex`: constants; $\mathcal E^M_{\rm des}:=\mathcal E^+_{\rm des}(q_n(M))$; Steps 0, 4, 5.
-  - `05f_proof_S.tex`: $M_E\to M^{\rm sel}_E$ and $\bar b\to\bar\kappa$ in constant lists.
+  - `05f_proof_S.tex`: Step 0 (scaling keeps the ratio; `A6_05f_step0_scale.tex`); $M_E\to M^{\rm sel}_E$ and $\bar b\to\bar\kappa$ in constant lists.
   - `05g_proof_M.tex`: Lemma `lem:B-red`(e) and its proof (candidate A6 inherited).
 - **One notational choice.** The paper had one symbol $M_E$ with one value. It now has two energy constants: $M_E=2\bar\kappa$
   (density route) and $M^{\rm sel}_E=2s^2\bar\kappa/\varphi^2$ (selection route), so that no symbol has two values.
@@ -114,7 +141,10 @@ Format of `proofs_fix2/tex/`. `python3 apply_package.py SECTIONS_DIR --with-lock
   2.8pt. No PDF is committed.
 - **Notes for Writing.** (i) `05g_proof_M.tex` l.343–349 uses a local $\bar\varkappa$ in the proof of Theorem M; it is
   unrelated to the new $\bar\kappa$ and is left as it is. (ii) Intro, abstract and Section 6 prose that says "bounded
-  effects" is outside this package. (iii) G-b prose, see §4.
+  effects" is outside this package. (iii) G-b prose: the table of sites in §4.
+- **Old-A6 sweep (after R1).** In the patched paper, $\bar b$ remains only in the comparison remark of Section 3
+  ("Why it is fair") and in Lemma `lem:B-floor` Step 2, where $\bar b:=\sqrt{\bar\kappa}/\varphi$. No sentence of Section 3 or
+  Appendix B still describes A6 as a bound on each effect (two independent sweeps: Lead, Astra).
 
 ## 6. Astra line-check findings and what was done (`LINECHECK_ASTRA.md`)
 
@@ -130,8 +160,11 @@ All nine were fixed before council. Each fix was drafted by the Lead from Astra'
 | F6 | MINOR | $s=0$ in "old A6 implies new A6" | "(any $\bar\kappa>0$ if $s=0$)" (lock, D) |
 | F7 | MINOR | stale lock line references | refreshed (D, S, M) |
 | F8 | SHOULD-FIX | M quoted the pre-G2 remark; "consumes" rows did not separate the old pins from the v1.1 versions | fixed (M; L-DES §4 heading) |
-| F9 | MINOR | G-a: the intercept is also not unique; Thm M wording; units of $\beta^{\mathcal C}$ | fixed (lock; M Lemma R-M1(e)) |
+| F9 | MINOR | G-a: the coefficient vector (intercept and slopes together) is not unique; Thm M wording; units of $\beta^{\mathcal C}$ | fixed (lock; M Lemma R-M1(e)); G-a reworded again at council R1 (SOL-2) |
 
 ## 7. Council record
 
-Pending.
+| Round | Opus 5.5 high | Sol high | Neon high | Result |
+|---|---|---|---|---|
+| R1 (package `514bc08d`) | 8.6 | 8.4 | 8.3 | not a pass; 1 BLOCKING (SOL-1), 3 MAJOR, 8 MINOR; all fixed (`COUNCIL_R1/RESPONSE_R1.md`) |
+| R2 (fix-only) | pending | pending | pending | |

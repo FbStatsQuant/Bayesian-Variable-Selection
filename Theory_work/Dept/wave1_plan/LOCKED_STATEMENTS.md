@@ -25,7 +25,7 @@
   `Theory_work/Dept/a6_snr/gauss/GAUSS_JOINT_2026-12-01.md`). A1 and A9′ are kept exactly as stated; no statement and no
   proof changes. **G-a:** the remark after A9′ no longer says that "the equivalence fails" without a nonsingular
   candidate covariance. **G-b:** the plain-English text of A9′ (what it does and does not require), the plain-English
-  text of Thm M (the limit is the best Gaussian linear approximation, not the true density), and Cor M1 note (3) (the
+  text of Thm M (the limit is the best Gaussian linear approximation and may differ from the true conditional law), and Cor M1 note (3) (the
   Grünwald–van Ommen citation is related work, an analogy only).
 
 *Record of the v1.0.1 lock.* LOCKED v1.0.1 (2026-11-28; v1.0 = 13ff8109 plus the post-lock erratum in `council/R3_TRIAGE.md`). Plan Council PASSED at R3 (Opus 8.9/8.8, Sol 8.8/8.7, Neon 9.4/9.2; 0 open blocking;
@@ -110,7 +110,7 @@ but no faster than $1-c_\psi/n$.
 **A6 (Bounded signal-to-noise ratio).** There is a fixed $\bar\kappa>0$ with $\operatorname{Var}(x^\top\beta^*)\le\bar\kappa\,\sigma_*^2$.
 *Plain English:* the variance of the signal is at most a fixed multiple of the noise variance. Equivalently, the
 population $R^2=\operatorname{Var}(x^\top\beta^*)/\operatorname{Var}(y)$ is at most $\bar\kappa/(1+\bar\kappa)<1$. This bounds the signal
-**relative** to the noise ($\sigma_*$ itself may tend to 0), and rules out $R^2\to1$. It places no lower bound
+**relative** to the noise ($\sigma_*$ itself may tend to 0), and keeps $R^2$ uniformly below one. It places no lower bound
 on any effect.
 *Relation to bounded effects.* Under A2, the old condition "$b_j\le\bar b$ for every $j$" implies A6 with
 $\bar\kappa=s^2\bar b^2$ (with any $\bar\kappa>0$ if $s=0$). Conversely, when $s_0\ge1$ and A7′(a) holds, A6 gives $\sum_{j\in S_0}b_j^2\le\bar\kappa/\varphi^2$, hence
@@ -193,21 +193,23 @@ $n_c$) hold uniformly over the admissible realisations of $\mathcal C$.
 *Plain English:* the candidates leave normal noise of constant variance. Given the measured candidates, the response
 is a linear function of them plus normal noise whose variance does not depend on them. Compared with A1, only the
 coefficients and the noise variance change.
-*What it does and does not require (v1.1, G-b).* A9′ restricts only what the candidates leave unexplained. It does
+*What it does and does not require (v1.1, G-b).* The Gaussian part of A9′ restricts only what the candidates leave unexplained. It does
 **not** ask the predictors to be jointly Gaussian, exactly or approximately: the candidates may have any law that the
-design assumptions allow. Under A1 it holds whenever the left-out signal is linear in the candidates plus independent
-normal noise, whatever the law of the candidates. Under A1 it fails when the only left-out signal is an active binary
-predictor whose value stays random given the candidates: what the candidates leave is then a mixture of two normal
-laws, not a normal law.
+design assumptions allow. Under A1, if $\operatorname{Var}(x_{\mathcal C})$ is nonsingular, A9′ holds whenever the left-out
+signal is affine in the candidates plus a centred normal term independent of them, possibly identically zero; no other
+condition on the law of the candidates is needed. Under A1 it fails when the only left-out signal is an active binary
+predictor whose value stays random given the candidates (both values have positive conditional probability on a set of
+candidate values of positive probability): what the candidates leave is then, on that set, a mixture of two normal
+laws with different means, not a normal law.
 *Remark that replaces the old structural wording (paper).* Assume A1 and that $\operatorname{Var}(x_{\mathcal C})$ is
 nonsingular. Then A9′ is equivalent to the structural form: the
 left-out signal is $x_O^\top\beta^*_O=\alpha_O+x_{\mathcal C}^\top\gamma+\varepsilon_O$, with
 $\varepsilon_O\sim N(0,\tau^2)$, $\tau^2\ge0$ ($\tau^2=0$: $\varepsilon_O\equiv0$), independent of $x_{\mathcal C}$. Then $\beta^{\mathcal C}=\beta^*_{\mathcal C}+\gamma$ and
 $\sigma^2_{\mathcal C}=\sigma_*^2+\tau^2$ (Cramér's decomposition theorem). This holds whenever $(x_{\mathcal C},x_O)$ is
 jointly Gaussian with $\operatorname{Var}(x_{\mathcal C})$ nonsingular; joint Gaussianity is sufficient, not necessary. (Without
-nonsingularity the best linear predictor from the candidates and its residual are still unique, as random variables;
-only the coefficients (the intercept and $\beta^{\mathcal C}$), and hence the support $S_0^{\mathcal C}$, are not unique and
-would need a convention. Plan Council R1, NEON-2; wording corrected at v1.1, G-a: the earlier text said "the equivalence fails",
+nonsingularity the best linear predictor from the candidates and its residual are still unique as random variables.
+The coefficient vector $(\alpha_{\mathcal C},\beta^{\mathcal C})$ is not unique, so specifying the support $S_0^{\mathcal C}$
+requires a convention. Plan Council R1, NEON-2; wording corrected at v1.1, G-a: the earlier text said "the equivalence fails",
 which was too broad.) A9′ itself does not need A1.
 *Change:* the candidate versions of A3–A7′ move out of the assumption and are listed in Cor M1.
 

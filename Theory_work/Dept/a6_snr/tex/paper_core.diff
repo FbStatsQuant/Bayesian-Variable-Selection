@@ -1,6 +1,6 @@
 diff -ru a/Docs/Writing/paper_smcbvs/sections/05a_notation.tex b/Docs/Writing/paper_smcbvs/sections/05a_notation.tex
---- a/Docs/Writing/paper_smcbvs/sections/05a_notation.tex	2026-12-01 11:27:34.774968661 -0600
-+++ b/Docs/Writing/paper_smcbvs/sections/05a_notation.tex	2026-12-01 11:27:34.800968941 -0600
+--- a/Docs/Writing/paper_smcbvs/sections/05a_notation.tex	2026-12-01 11:58:44.504105724 -0600
++++ b/Docs/Writing/paper_smcbvs/sections/05a_notation.tex	2026-12-01 11:58:44.530106004 -0600
 @@ -63,7 +63,7 @@
  \midrule
  $r_n$, $\epsilon_n$, $M$ & $\rn$; $\sqrt{M\log n/n}$; the level $M\ge1$ & \eqref{eq:th-rates} \\
@@ -27,8 +27,8 @@ diff -ru a/Docs/Writing/paper_smcbvs/sections/05a_notation.tex b/Docs/Writing/pa
  $J^{\rm samp}_n(c_{\rm bm})$, $m_n(t)$ & true predictors with $\vartheta^{*2}_j\ge c_{\rm bm}\log n/(n\varphi_0^2)$; size bound of the contraction result & Sec.~\ref{sec:B-cited} \\
  $e$, $\P_e$, $\E_e$ & unit Gaussian noise vector, its law $\Normal_n(0,I_n)$ and the expectation under it & Sec.~\ref{sec:B-cited} \\
 diff -ru a/Docs/Writing/paper_smcbvs/sections/05b_tools.tex b/Docs/Writing/paper_smcbvs/sections/05b_tools.tex
---- a/Docs/Writing/paper_smcbvs/sections/05b_tools.tex	2026-12-01 11:27:34.775968672 -0600
-+++ b/Docs/Writing/paper_smcbvs/sections/05b_tools.tex	2026-12-01 11:27:34.802968963 -0600
+--- a/Docs/Writing/paper_smcbvs/sections/05b_tools.tex	2026-12-01 11:58:44.506105746 -0600
++++ b/Docs/Writing/paper_smcbvs/sections/05b_tools.tex	2026-12-01 11:58:44.531106015 -0600
 @@ -152,7 +152,7 @@
      $\Pi\{d_H(f,f^*)\in\mathsf E,\ S\in\mathcal S\mid\Xr,\yr\}=\Pi\{d_H(f,\tilde f^*)\in\mathsf E,\ S\in\mathcal S\mid\Xr,\tilde y^{\mathrm r}\}$.
    \item \emph{(Truth.)} Under Assumption~\ref{a:th-gl} with $(\alpha^*,\bstar,\sigs^2)$, the rows
@@ -39,8 +39,8 @@ diff -ru a/Docs/Writing/paper_smcbvs/sections/05b_tools.tex b/Docs/Writing/paper
      problem.
    \item \emph{(Original units.)} Items~(a)--(d) hold verbatim for the posterior $\Pin{\cdot}$ of $(S,\beta,\sigma^2)$ in
 diff -ru a/Docs/Writing/paper_smcbvs/sections/05c_cited.tex b/Docs/Writing/paper_smcbvs/sections/05c_cited.tex
---- a/Docs/Writing/paper_smcbvs/sections/05c_cited.tex	2026-12-01 11:27:34.777968693 -0600
-+++ b/Docs/Writing/paper_smcbvs/sections/05c_cited.tex	2026-12-01 11:27:34.803968973 -0600
+--- a/Docs/Writing/paper_smcbvs/sections/05c_cited.tex	2026-12-01 11:58:44.507105757 -0600
++++ b/Docs/Writing/paper_smcbvs/sections/05c_cited.tex	2026-12-01 11:58:44.533106037 -0600
 @@ -85,14 +85,25 @@
  $\hat\Sigma^\zeta:=n^{-1}\sum_i(\zeta_i-\bar\zeta)(\zeta_i-\bar\zeta)^\top$ (divisor $n$), with $\hat\Sigma^\zeta_T$ its block on a set
  $T$ of columns, and $\Theta_T:=\operatorname{diag}\{\sd(x_j)/d_j\}_{j\in T}$; then
@@ -65,13 +65,13 @@ diff -ru a/Docs/Writing/paper_smcbvs/sections/05c_cited.tex b/Docs/Writing/paper
 +    $n$ for every $w$ supported on at most $q'$ predictors, then $\P(\mathcal E_0^c)\le e^{-c_1n/L^4}$. Under
 +    Assumption~\ref{a:th-bs}, on $\mathcal E_0$: $\norm{P^\perp_{\one}\Xr\bstar}^2\le2\bar\kappa\,\sigs^2(n-1)$. If moreover
 +    $\lmin\{\Corr(x_T)\}\ge c_\psi/n$ for every $T$ with $1\le\abs T\le q'$, then on $\mathcal E^+_{\rm des}(q)$:
-+    $\norm{\DX\bstar}^2\le2\bar\kappa\,\sigs^2(n-1)/g_0$.
++    $\norm{\DX\bstar}^2\le\norm{P^\perp_{\one}\Xr\bstar}^2/g_0\le2\bar\kappa\,\sigs^2(n-1)/g_0$.
    \item If Assumption~\ref{a:th-subg} holds at this $n$ for every $w$ supported on at most $q'$ predictors, and
      $q'\log(ep/q')\le c_2n/L^4$, then $\P\{\mathcal E_2(q)^c\}\le e^{-c_2n/L^4}$; and $\mathcal E_2(q)$ is measurable.
    \item If $q=q_n(M)$ with $1\le M\le\sqrt n/\log n$, the condition $q'\log(ep/q')\le c_2n/L^4$ holds for every
 diff -ru a/Docs/Writing/paper_smcbvs/sections/05d_design.tex b/Docs/Writing/paper_smcbvs/sections/05d_design.tex
---- a/Docs/Writing/paper_smcbvs/sections/05d_design.tex	2026-12-01 11:27:34.779968715 -0600
-+++ b/Docs/Writing/paper_smcbvs/sections/05d_design.tex	2026-12-01 11:27:34.805968995 -0600
+--- a/Docs/Writing/paper_smcbvs/sections/05d_design.tex	2026-12-01 11:58:44.509105778 -0600
++++ b/Docs/Writing/paper_smcbvs/sections/05d_design.tex	2026-12-01 11:58:44.535106058 -0600
 @@ -4,12 +4,16 @@
  
  This section turns the assumptions of Section~\ref{sec:theory} into the fixed-design conditions of
@@ -174,8 +174,8 @@ diff -ru a/Docs/Writing/paper_smcbvs/sections/05d_design.tex b/Docs/Writing/pape
  \par\emph{Step 2 ((i), (ii), (v)).} On $\mathcal E_1$, $d_j>0$ for every $j$, so $p_{\mathrm{ret}}=p$, which is at least $2$ by
  Assumption~\ref{a:th-dim}, and $\supp\vartheta^*=\supp\bstar=\Sz$. Also $\sz\le p$ because $\Sz\subseteq\set p$, and
 -$\sz\le s\le\lfloor n/2\rfloor$ because $n\ge2s$; so $\sz\le K$. For (ii), on $\mathcal E_1$,
-+$\sz\le s\le\lfloor n/2\rfloor$ because $n\ge2s$; so $\sz\le K$. For (ii), Assumption~\ref{a:th-bs} first bounds every
-+effect. With unit noise and $w:=(\beta^*_j\sd(x_j))_{j\in\Sz}$,
++$\sz\le s\le\lfloor n/2\rfloor$ because $n\ge2s$; so $\sz\le K$. For (ii), Assumptions~\ref{a:th-bs}
++and~\ref{a:th-id}(a) together bound every standardised effect. With unit noise and $w:=(\beta^*_j\sd(x_j))_{j\in\Sz}$,
 +$\Var(x^\top\bstar)=w^\top\Corr(x_{\Sz})w\ge\varphi^2\norm w^2=\varphi^2\sum_{j\in\Sz}b_j^2$, by
 +Assumption~\ref{a:th-id}(a) at $J=\emptyset$. So $\sum_{j\in\Sz}b_j^2\le\bar\kappa/\varphi^2$, and
 +$b_j\le\bar b:=\sqrt{\bar\kappa}/\varphi$ for every $j$. On $\mathcal E_1$,
@@ -191,8 +191,8 @@ diff -ru a/Docs/Writing/paper_smcbvs/sections/05d_design.tex b/Docs/Writing/pape
  standard deviation and $\vartheta^*_j$ the sample one.
  \par\emph{Step 3 ((iii)).} Let $J\subseteq\set p\setminus\Sz$ with $\abs J\le j_0$, and $T=\Sz\cup J$; $T\ne\emptyset$ since
 diff -ru a/Docs/Writing/paper_smcbvs/sections/05e_proof_D.tex b/Docs/Writing/paper_smcbvs/sections/05e_proof_D.tex
---- a/Docs/Writing/paper_smcbvs/sections/05e_proof_D.tex	2026-12-01 11:27:34.780968726 -0600
-+++ b/Docs/Writing/paper_smcbvs/sections/05e_proof_D.tex	2026-12-01 11:27:34.806969006 -0600
+--- a/Docs/Writing/paper_smcbvs/sections/05e_proof_D.tex	2026-12-01 11:58:44.511105800 -0600
++++ b/Docs/Writing/paper_smcbvs/sections/05e_proof_D.tex	2026-12-01 11:58:44.536106069 -0600
 @@ -25,15 +25,15 @@
      $\kappa_0=\tfrac12$.
  \end{itemize}
@@ -285,9 +285,21 @@ diff -ru a/Docs/Writing/paper_smcbvs/sections/05e_proof_D.tex b/Docs/Writing/pap
    \P^*(\mathcal F_n)\le\P^*\big\{(\mathcal E^{\rm good}_t)^c\cup(\mathcal E^M_{\rm des})^c\big\}\le3e^{-c_\star t}+
    \P^*\big\{(\mathcal E^M_{\rm des})^c\big\}\le3n^{-2c_HM}+5n^Ae^{-c_2n/L^4}.
 diff -ru a/Docs/Writing/paper_smcbvs/sections/05f_proof_S.tex b/Docs/Writing/paper_smcbvs/sections/05f_proof_S.tex
---- a/Docs/Writing/paper_smcbvs/sections/05f_proof_S.tex	2026-12-01 11:27:34.782968747 -0600
-+++ b/Docs/Writing/paper_smcbvs/sections/05f_proof_S.tex	2026-12-01 11:27:34.808969027 -0600
-@@ -31,12 +31,12 @@
+--- a/Docs/Writing/paper_smcbvs/sections/05f_proof_S.tex	2026-12-01 11:58:44.512105811 -0600
++++ b/Docs/Writing/paper_smcbvs/sections/05f_proof_S.tex	2026-12-01 11:58:44.538106090 -0600
+@@ -21,8 +21,9 @@
+ the model marginal unchanged: $\Pi(S\mid\Xr,\yr)=\Pi(S\mid\Xr,\tilde y^{\mathrm r})$ for every $S$. The map to the original
+ units acts on $(\beta,\sigma^2)$ only, so it does not change the model marginal, and $\PIP_j$, $\HPM$ and $\MPM$ are
+ functions of the model marginal. The new problem has $\alpha^*=0$, $\sigs=1$, coefficients $\bstar/\sigs$, the same
+-support $\Sz$, and the same standardised effects $b_j=\abs{\beta^*_j}\sd(x_j)/\sigs$; the assumptions are statements
+-about $x$, the $b_j$, $\Sz$ and the noise law, so they hold for it with the same constants. From now on $\alpha^*=0$,
++support $\Sz$, the same standardised effects $b_j=\abs{\beta^*_j}\sd(x_j)/\sigs$ and the same ratio
++$\Var(x^\top\bstar)/\sigs^2$; the assumptions are statements about $x$, the $b_j$, this ratio, $\Sz$ and the noise law, so
++they hold for it with the same constants. From now on $\alpha^*=0$,
+ $\sigs=1$, and $\bstar$ denotes the rescaled coefficient $\bstar/\sigs$; this is the setting of Lemma~\ref{lem:B-floor}.
+ \par\emph{Proof domain.} Data sets outside $\mathcal P_n$ count as failures: put
+ $\delta^{(a)}_n:=1-\Pi(S\supseteq J_n\mid\Dn)$ and $\delta^{(b)}_n:=1-\Pin{\Sz}$ on $\mathcal P_n$, and
+@@ -31,12 +32,12 @@
  \par\emph{Step 1 (design event; Lemma~\ref{lem:B-floor}).} Let $q_n=\min\{p,\lceil C_q\log n\rceil\}$,
  $\mathcal E_{\rm des}=\mathcal E_1\cap\mathcal E_2(q_n)$, and
  \[
@@ -303,7 +315,7 @@ diff -ru a/Docs/Writing/paper_smcbvs/sections/05f_proof_S.tex b/Docs/Writing/pap
  (F$_\lambda$; $\varphi_0$) on $\Sz\cup J$, $\abs J\le j_0$, with $0<\varphi_0\le\tfrac12$; (iv) (F$_w$; $g_0$) on $\Sz\cup J$,
  $\abs J\le m^\sharp_n$, sizes clipped at $p$; (v) $\vartheta^{*2}_j\ge b_j^2/2$; (vi) $c_\beta>c_0(s,A)\ge c_0(\sz,A)$ and
  $J_n\subseteq J^{\rm samp}_n(c_\beta)$, with $J_n=\Sz$ and (BM; $c_\beta$) if Assumption~\ref{a:th-id}(b) holds at $n$;
-@@ -44,7 +44,7 @@
+@@ -44,7 +45,7 @@
  $J^{\rm samp}_n(c_\beta)$ are Borel functions of $\Xr$; $J_n$ is deterministic. Here $X=P^\perp_{\one}\Xr\DX^{-1}$ and
  $\vartheta^*=\DX\bstar$.
  \par Consequently, with the classes of Section~\ref{sec:B-design} at the support size $\sz=\sz(n)$ and with the
@@ -312,7 +324,7 @@ diff -ru a/Docs/Writing/paper_smcbvs/sections/05f_proof_S.tex b/Docs/Writing/pap
  $\mathcal E_{\rm des}$, $(X,\vartheta^*)\in\mathcal X_n$; if Assumption~\ref{a:th-id}(b) holds at $n$,
  $(X,\vartheta^*)\in\mathcal X^{\rm BM}_n$.} Indeed $X$ is centred with $\norm{X_j}^2=n-1$ (definition of the
  standardisation, $p_{\mathrm{ret}}=p$), $2\le p\le n^A$ (Assumption~\ref{a:th-dim}), $\abs{\supp\vartheta^*}=\sz\le K$
-@@ -76,7 +76,7 @@
+@@ -76,7 +77,7 @@
  $K_\eta(s'_0)$ and $N_\eta(s'_0)$ be the constants of Lemma~\ref{lem:B-unif} for the classes with support size $s'_0$
  and constants $\mathbf c$, valid since $c_\beta>c_0(s,A)\ge c_0(s'_0,A)$. Put
  $K^\circ_\eta:=\max_{s'_0\le s}K_\eta(s'_0)$ and $N^\circ_\eta:=\max_{s'_0\le s}N_\eta(s'_0)$; they depend only on
@@ -321,7 +333,7 @@ diff -ru a/Docs/Writing/paper_smcbvs/sections/05f_proof_S.tex b/Docs/Writing/pap
  $n$. Let $n\ge\max\{3,2s,n_B,n_{C_q+1},N^\circ_\eta\}$ and $\sz=\sz(n)$. For a raw design $\mathsf X\in\mathcal E_{\rm des}$
  set $\mathsf h_n(\mathsf X,e):=\ind{\delta^{\rm inc}(X(\mathsf X),\vartheta^*(\mathsf X),e)>K^\circ_\eta r_n}$, and set $\mathsf h_n(\mathsf X,e):=0$ for
  $\mathsf X\notin\mathcal E_{\rm des}$; so $(X,\vartheta^*)$, which is defined only on
-@@ -98,7 +98,7 @@
+@@ -98,7 +99,7 @@
    K_\varepsilon:=K^\circ_{\varepsilon/2},\qquad
    n'_\varepsilon:=\max\big\{3,\ 2s,\ n_B(s,A,L),\ n_P(\varepsilon,A,L),\ N^\circ_{\varepsilon/2},\ \lceil c_\beta/\{c_\beta-c_0(s,A)\}\rceil\big\},
  \]
@@ -330,7 +342,7 @@ diff -ru a/Docs/Writing/paper_smcbvs/sections/05f_proof_S.tex b/Docs/Writing/pap
  $n\ge c_{\rm bm}/\{c_{\rm bm}-c_0(\sz,A)\}$ of Proposition~\ref{prop:B-fd} at $c_{\rm bm}=c_\beta$. Since $c_{\rm bm}/(c_{\rm bm}-c_0)$
  is increasing in $c_0<c_{\rm bm}$ and $c_0(s,A)\ge c_0(\sz,A)$, it covers $c_\beta/\{c_\beta-c_0(\sz,A)\}$ for every $\sz\le s$; it
  depends on $(s,A,C_\beta)$ only. The bound of Step~3 holds for $n\ge N^\circ_{\varepsilon/2}$, and a larger threshold keeps
-@@ -151,7 +151,7 @@
+@@ -151,7 +152,7 @@
  
  \begin{proposition}[Expectation bound]\label{prop:B-S-exp}
  Under the hypotheses of Theorem~\ref{thm:th-select}(b) there are $C^\circ$ and $n''$, depending only on
@@ -339,7 +351,7 @@ diff -ru a/Docs/Writing/paper_smcbvs/sections/05f_proof_S.tex b/Docs/Writing/pap
  \[
    \E^*\{1-\Pin{\Sz}\}\le\E^*\delta^{(b)}_n\le C^\circ r_n+\P(\mathcal E_{\rm des}^c)\le C^\circ r_n+5n^Ae^{-c_2n/L^4}.
  \]
-@@ -165,13 +165,13 @@
+@@ -165,13 +166,13 @@
  
  \begin{proof}
  (1) \emph{Fixed-design bound.} Fix $s'_0\in\{1,\dots,s\}$ and let $n_{\rm E}(s'_0)$ and $C_{\rm E}(s'_0)$ be the constants of
@@ -356,8 +368,8 @@ diff -ru a/Docs/Writing/paper_smcbvs/sections/05f_proof_S.tex b/Docs/Writing/pap
  Step~1 and Lemma~\ref{lem:B-floor}(vi), on $\mathcal E_{\rm des}$, $(X,\vartheta^*)\in\mathcal X^{\rm BM}_n$ at the actual
  support size $\sz=\sz(n)$, and by Step~2, $\delta^{(b)}_n=\delta^{\rm ex}(X,\vartheta^*,e)$ almost surely on
 diff -ru a/Docs/Writing/paper_smcbvs/sections/05g_proof_M.tex b/Docs/Writing/paper_smcbvs/sections/05g_proof_M.tex
---- a/Docs/Writing/paper_smcbvs/sections/05g_proof_M.tex	2026-12-01 11:27:34.783968758 -0600
-+++ b/Docs/Writing/paper_smcbvs/sections/05g_proof_M.tex	2026-12-01 11:27:34.810969049 -0600
+--- a/Docs/Writing/paper_smcbvs/sections/05g_proof_M.tex	2026-12-01 11:58:44.514105832 -0600
++++ b/Docs/Writing/paper_smcbvs/sections/05g_proof_M.tex	2026-12-01 11:58:44.539106101 -0600
 @@ -508,7 +508,10 @@
      theorems are applied;
    \item Assumptions~\ref{a:th-subg} and~\ref{a:th-nec} for the candidate problem follow from the full-design
@@ -398,8 +410,8 @@ diff -ru a/Docs/Writing/paper_smcbvs/sections/05g_proof_M.tex b/Docs/Writing/pap
  law only.)
  
 diff -ru a/Docs/Writing/paper_smcbvs/sections/05h_cited_proofs.tex b/Docs/Writing/paper_smcbvs/sections/05h_cited_proofs.tex
---- a/Docs/Writing/paper_smcbvs/sections/05h_cited_proofs.tex	2026-12-01 11:27:34.785968779 -0600
-+++ b/Docs/Writing/paper_smcbvs/sections/05h_cited_proofs.tex	2026-12-01 11:27:34.812969070 -0600
+--- a/Docs/Writing/paper_smcbvs/sections/05h_cited_proofs.tex	2026-12-01 11:58:44.515105843 -0600
++++ b/Docs/Writing/paper_smcbvs/sections/05h_cited_proofs.tex	2026-12-01 11:58:44.541106123 -0600
 @@ -230,13 +230,40 @@
  $\P\{d_j^2/\Var(x_j)\notin[\tfrac12,2]\}\le4\exp\{-n/(576L^4)\}$. A union bound over $j\le p$ gives~(a) with
  $c_1=1/576$.

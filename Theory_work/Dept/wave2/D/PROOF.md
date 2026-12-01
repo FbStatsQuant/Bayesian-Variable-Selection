@@ -3,8 +3,8 @@
 **Status: v1.1 (Lead-K, 2026-12-01; LOCK v1.1 = new A6, bounded signal-to-noise ratio).** v1.1 = v1.0 with the source of
 (E; $M_E$), (C; $M_C$) changed from L-DES(iv) (old A6) to L-DES(iv)′ = `Theory_work/Dept/a6_snr/BRIDGE.md` Lemma BR:
 $M_E=2\bar\kappa$, $M_C=16\bar\kappa/c_\psi$, design event $\mathcal E^+_{\rm des}=\mathcal E_{\rm des}\cap\mathcal E_0$ with the same
-probability bound. The edits are in §0, §1 (L-DES row), §3.1, §3.3, §5 (definition of the design event), §6 (Theorem
-D.1, Steps 0, 1, 4), §6.3 (4), §6.4, §8 (L-DES row) and §10 (T-14, T-25); no other step changes (change table:
+probability bound. The edits are in §0, §1 (L-DES row), §3.1, §3.3, §5 (the design event $\mathcal E^+_{\rm des}$), §6 (Theorem
+D.1, Steps 0, 1, 4, 5), §6.3 (4), §6.4 and §10 (T-14, T-25); no other step changes (change table:
 `Theory_work/Dept/a6_snr/CHANGES.md`). Check record for v1.1: council pending (`Theory_work/Dept/a6_snr/`).
 **Record of v1.0: DEFINITIVE v1.0 (2026-11-28).** Council R1 PASSED (Opus 9.3/9.0, Sol 9.5/9.2, Neon 9.3/9.2; 0 blocking;
 Manager ruling PASS, no R2). v1.0 = v0.2 (Sol line check fixes and the joint union bound, `council/RESPONSE_v02.md`)
@@ -13,7 +13,7 @@ Manager ruling PASS, no R2). v1.0 = v0.2 (Sol line check fixes and the joint uni
 `TRANSCRIPTION_CHECKLIST.md` = [TC]). Author: Lead-D (Claude Opus 5.5). Reconciliation notes: `STATUS.md` (this directory).
 Paths are relative to `Theory_work/Wave3/` unless they start with `Theory_work/`. [DIST] = `W3-DIST/STATEMENT.md`.
 
-## 0. Statement (verbatim from [LS] §2 at LOCK v1.1, l.239–252)
+## 0. Statement (verbatim from [LS] §2 at LOCK v1.1, l.241–254)
 
 > **Thm D — Consistency of the fitted density.** Assume A1–A6. There are fixed constants $c_H>0$ and $M_0$, depending
 > only on $s,A,L,c_\psi,\bar\kappa$ (with $a_0=b_0=0.01$ fixed), such that, for every fixed $M\ge M_0$ and all $n\ge n_0(M)$,

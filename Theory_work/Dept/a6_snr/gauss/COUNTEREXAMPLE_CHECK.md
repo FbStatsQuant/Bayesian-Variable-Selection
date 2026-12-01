@@ -13,7 +13,7 @@ The claim holds as stated, with three precisions that do not change it:
 2. the condition is $A(\varrho-1)>\tfrac12$ with **strict** inequality, $\varrho=1/v$, $v=q+(1-q)\delta^2$; at
    $q=\tfrac14$, $\delta=\tfrac12$: $v=\tfrac7{16}$, $\varrho=\tfrac{16}7$, and the condition reads $A>\tfrac7{18}$, so it
    holds for every $A\ge1$. Only sufficiency is checked; nothing is claimed when $A(\varrho-1)\le\tfrac12$;
-3. the divergence is slow: the log odds of the best spurious superset are
+3. the divergence is slow: the largest log odds against the truth among the one-null additions $S_0\cup\{j\}$ are
    $\{A(\varrho-1)-\tfrac12\}\log n-\tfrac\varrho2\log\log p+O_P(1)$ (§4 gives a lower bound; §6 the exact form), so at
    moderate $n$ the true model keeps visible mass (§5).
 
@@ -73,7 +73,7 @@ coefficient gives $\mathrm{rss}_S\le Q_S\le\mathrm{rss}_S+\{\|P_S\mathsf y\|^2+\
 where $\mathrm{rss}_S$ is the residual sum of squares of $\mathsf y$ on $X_S$ and $\|P_S\mathsf y\|^2\le n-1$. Write
 $\mathrm{RSS}_S=s_y^2\,\mathrm{rss}_S$ for the raw scale, $M$ for the projection off the span of $\{\mathbf 1,w\}$, and
 $$\Delta_j:=\mathrm{RSS}_{S_0}-\mathrm{RSS}_{S_j}=\frac{(x_j^\top Mu)^2}{x_j^\top Mx_j},\qquad \mathrm{RSS}_{S_0}=\|Mu\|^2$$
-(raw columns; $My=Mu$). On the event $\Lambda_j:=\{\lambda_{\min}(G_{S_j})\ge1\}$ (and $\lambda_{\min}(G_{S_0})=n-1\ge1$),
+(raw columns; $My=Mu$; the quotient is read as zero when $Mx_j=0$, since the added column then leaves the fitted space unchanged). On the event $\Lambda_j:=\{\lambda_{\min}(G_{S_j})\ge1\}$ (and $\lambda_{\min}(G_{S_0})=n-1\ge1$),
 $$\frac{Q_{S_0}-Q_{S_j}}{2b_0+Q_{S_j}}\ \ge\ \frac{\mathrm{rss}_{S_0}-\mathrm{rss}_{S_j}-2}{2b_0+\mathrm{rss}_{S_0}+2}
 =\frac{\Delta_j-2s_y^2}{\|Mu\|^2+(2+2b_0)s_y^2}=:x_j^{\flat} ,$$
 using $Q_{S_j}\le Q_{S_0}$ (a larger model has a smaller minimum) in the denominator. For $0<\eta<1$,
@@ -134,7 +134,7 @@ threshold; nothing about non-normal residuals that are independent of the candid
 ## 5. Numerical sanity check (not part of the proof)
 
 Script `gc_sim.py` (this folder; `python3 gc_sim.py A reps n1 n2 …`, seed fixed): exact coded odds of every $\{w,j\}$ against $\{w\}$, $A=1$,
-$q=\tfrac14$, $\delta=\tfrac12$, $b=1$ ($\varrho=16/7$, $A(\varrho-1)-\tfrac12=0.786$). "max" = $\log\{\pi(S_{j^*})/\pi(S_0)\}$;
+$q=\tfrac14$, $\delta=\tfrac12$, $b=1$ ($\varrho=16/7$, $A(\varrho-1)-\tfrac12=0.786$). "max" = $\max_{1\le j\le p-1}\log\{\pi(S_j)/\pi(S_0)\}$;
 "sum" = $\log\sum_j\pi(S_j)/\pi(S_0)$; the last column is the mean over replications of the resulting upper bound
 $1/(1+\sum_j\pi(S_j)/\pi(S_0))$ on $\Pi(S_0\mid D_n)$.
 
@@ -149,7 +149,7 @@ $1/(1+\sum_j\pi(S_j)/\pi(S_0))$ on $\Pi(S_0\mid D_n)$.
 | 0.3 | 8 000 | 14 | 20 | −2.36 (−5.85) | −1.59 (−3.87) | 0.754 | −1.03 |
 | 0.3 | 32 000 | 22 | 20 | −2.62 (−5.14) | −2.03 (−3.86) | 0.827 | −1.19 |
 
-Reading. At $A=1$ the odds of the best spurious superset are above 1 in every replication from $n=32\,000$ on (minimum
+Reading. At $A=1$ the odds of the best one-null addition against the truth are above 1 in every replication from $n=32\,000$ on (minimum
 log odds 3.27), and the bound on $\Pi(S_0\mid D_n)$ falls from 0.11 to below 0.004. The growth is slow and noisy, as
 the formula of §6 says: the centring is $\tfrac{11}{14}\log n-\tfrac\varrho2\log\log(p-1)$, and the fluctuation
 $\tfrac\varrho2G_m$ has standard deviation about 2.9 per replication (the limit law of $G_m$ is of Gumbel type with scale

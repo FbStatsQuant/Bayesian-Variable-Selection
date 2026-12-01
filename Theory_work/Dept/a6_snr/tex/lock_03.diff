@@ -1,5 +1,5 @@
---- a/Docs/Writing/paper_smcbvs/sections/03_theory.tex	2026-12-01 11:27:34.769968607 -0600
-+++ b/Docs/Writing/paper_smcbvs/sections/03_theory.tex	2026-12-01 11:27:34.889969901 -0600
+--- a/Docs/Writing/paper_smcbvs/sections/03_theory.tex	2026-12-01 11:58:44.500105681 -0600
++++ b/Docs/Writing/paper_smcbvs/sections/03_theory.tex	2026-12-01 11:58:44.611106876 -0600
 @@ -203,30 +203,35 @@
  larger than needed. Without it the penalty can vanish: a zero eigenvalue of $G_S$ contributes a factor one, so a
  duplicated column enters at no Occam cost.
@@ -19,11 +19,11 @@
 -sequences in which this ratio diverges are excluded.
 +\emph{In words.} The variance of the signal $x^\top\bstar$ is at most a fixed multiple of the noise variance.
 +Equivalently, the population $R^2=\Var(x^\top\bstar)/\Var(\yr)$ is at most $\bar\kappa/(1+\bar\kappa)<1$. This bounds the
-+signal \emph{relative} to the noise: $\sigs$ itself may tend to zero, but $R^2$ may not tend to one. It places no lower
++signal \emph{relative} to the noise: $\sigs$ itself may tend to zero, but $R^2$ stays uniformly below one. It places no lower
 +bound on any effect.
 +
 +\emph{Why it is fair.} It is the price of a fixed prior on the standardised scale: it excludes the sequences in which
-+the signal-to-noise ratio $\Var(x^\top\bstar)/\sigs^2$ diverges, and no others. It is weaker than a bound on every
++the signal-to-noise ratio $\Var(x^\top\bstar)/\sigs^2$ is unbounded, and no others. It is weaker than a bound on every
 +effect: if $b_j\le\bar b$ for every $j$, with $b_j$ the standardised effect~\eqref{eq:th-beff}, then, by
 +Assumption~\ref{a:th-sparse}, $\Var(x^\top\bstar)\le s^2\bar b^2\sigs^2$. In the other direction it bounds no single
 +effect, unless the true predictors are well separated: under Assumption~\ref{a:th-id}(a) below, it gives
@@ -31,13 +31,14 @@
  \citet{YangWainwrightJordan2016} note that some upper bound on the signal, in terms of $g$, is needed for selection
  consistency under the $g$-prior; their bound may grow with $n$, ours is fixed.
  
- \emph{What it is used for.} It keeps the true noise variance on the standardised scale, $\sigs^2/\Var(\yr)$, above
+-\emph{What it is used for.} It keeps the true noise variance on the standardised scale, $\sigs^2/\Var(\yr)$, above
 -$1/(1+s^2\bar b^2)$, and so bounds the true coefficients on that scale. Both bounds enter through the prior: the prior
 -of $v$ is fixed on this scale (Section~\ref{sec:model-prior}), and the prior mass near the truth depends on the size of
 -the true coefficients.
-+$1/(1+\bar\kappa)$. With Assumption~\ref{a:th-nec} it also bounds the true coefficients on that scale: their squared
-+length is at most a fixed multiple of $n$, which is the prior variance of the slab~\eqref{eq:slab} in a direction of
-+near-collinearity. Both bounds enter through the prior: the prior of $v$ is fixed on this scale
++\emph{What it is used for.} It keeps the true noise variance on the standardised scale, $\sigs^2/\Var(\yr)$, at or
++above $1/(1+\bar\kappa)$. With Assumption~\ref{a:th-nec} it also bounds the true coefficients on that scale: their squared
++length is at most a fixed multiple of $n$, which is the order of the prior variance of the slab~\eqref{eq:slab} in a
++direction of near-collinearity (about $nv$). Both bounds enter through the prior: the prior of $v$ is fixed on this scale
 +(Section~\ref{sec:model-prior}), and the prior mass near the truth depends on the size of the true coefficients.
  
  \subsection{Consistency of the fitted density}\label{sec:theory-density}
@@ -58,7 +59,18 @@
  \begin{align*}
    &\text{(a)}\quad \P^*\{1-\Pi(S\supseteq J_n\mid\Dn)\le K_\varepsilon r_n\}\ge1-\varepsilon
     \quad\text{for every } n\ge\max\{n_{C_q+1},\,n'_\varepsilon\},\\
-@@ -564,8 +569,12 @@
+@@ -515,7 +520,9 @@
+ changes exactly when $\gamma_j\ne0$, and the noise variance grows exactly when $\tau^2>0$. This holds whenever
+ $(x_{\mathcal C},x_O)$ is jointly Gaussian with $\Var(x_{\mathcal C})$ nonsingular; it fails, for example, when a
+ left-out true predictor is binary and independent of the candidates, since the residual is then a mixture of two
+-normals. Without nonsingularity $\beta^{\mathcal C}$ is not unique and the equivalence fails.
++normals. Without nonsingularity the best linear predictor from the candidates and its residual are still
++unique as random variables. The coefficient vector $(\alpha_{\mathcal C},\beta^{\mathcal C})$ is not unique, so specifying the
++support $\Sz^{\mathcal C}$ requires a convention.
+ Assumption~\ref{a:th-mis} itself does not need Assumption~\ref{a:th-gl}. It trades a wrong full model for a change of
+ target: the candidate model is correct, with coefficients $\beta^{\mathcal C}$ rather than $\bstar_{\mathcal C}$.
+ 
+@@ -564,8 +571,12 @@
  \end{corollary}
  
  Assumptions~\ref{a:th-subg} and~\ref{a:th-nec} for the candidate problem are inherited from the full-design ones when

@@ -67,6 +67,7 @@ EDITS = [
  ('05e_proof_D.tex', 173, 173, 'By Lemma~\\ref{lem:B-des}(P) and $p\\le n^A$,', 'By Lemma~\\ref{lem:B-des}(P$^+$) and $p\\le n^A$,'),
  ('05e_proof_D.tex', 174, 177, None, 'A6_05e_step4_bound.tex'),
  ('05e_proof_D.tex', 191, 191, 'Lemma~\\ref{lem:B-des}(P) with $p\\le n^A$, as in Step~4,', 'Lemma~\\ref{lem:B-des}(P$^+$) with $p\\le n^A$, as in Step~4,'),
+ ('05f_proof_S.tex', 24, 25, None, 'A6_05f_step0_scale.tex'),
  ('05f_proof_S.tex', 34, 34, '\\mathbf c:=(M_E,\\varphi_0,g_0,c_\\beta)=(2s^2\\bar b^2,', '\\mathbf c:=(M^{\\rm sel}_E,\\varphi_0,g_0,c_\\beta)=(2s^2\\bar\\kappa/\\varphi^2,'),
  ('05f_proof_S.tex', 36, 36, '$(s,\\bar b,\\varphi,c_\\psi,C_\\beta)$', '$(s,\\bar\\kappa,\\varphi,c_\\psi,C_\\beta)$'),
  ('05f_proof_S.tex', 39, 39, '(E; $M_E$)', '(E; $M^{\\rm sel}_E$)'),
@@ -90,6 +91,7 @@ LOCK = [
  ('03_theory.tex', 229, 229, '$s,A,L,c_\\psi,\\bar b$', '$s,A,L,c_\\psi,\\bar\\kappa$'),
  ('03_theory.tex', 355, 355, '$(s,A,L,c_\\psi,\\bar b,\\varphi,C_\\beta)$', '$(s,A,L,c_\\psi,\\bar\\kappa,\\varphi,C_\\beta)$'),
  ('03_theory.tex', 567, 569, 'those hold, since they concern sets of candidates only. Assumptions~\\ref{a:th-bs} and~\\ref{a:th-id}(b) are not\ninherited, since the effects $b^{\\mathcal C}_j$ are measured in units of $\\sigma_{\\mathcal C}$, and\nAssumption~\\ref{a:th-id}(a) is not inherited, since it is anchored at $\\Sz^{\\mathcal C}$ rather than $\\Sz$.', 'LOCK_03_A6_inherited.tex'),
+ ('03_theory.tex', 518, 518, 'Without nonsingularity $\\beta^{\\mathcal C}$ is not unique and the equivalence fails.', 'LOCK_03_Ga_remark.tex'),
 ]
 
 
