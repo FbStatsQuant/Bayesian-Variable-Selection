@@ -1,6 +1,7 @@
 # Wave 2 Lead-M — PROOF of Thm M (misspecification under A8) and Cor M1 (many candidates)
 
 **Version:** v1.2 (2026-11-28; Cor M1(ii) update after Thm S became DEFINITIVE at `dept/theory` `6d130fde`: Thm S re-pinned at PROOF@0.4, Thm D re-pinned at `a5349603`, L-POST@1.0 and L-RAND@1.0 (U) pinned, status wording — no proof change; v1.1 = `268c0355`: pin update after Lead-S and Lead-D delivery, per Manager R1 ruling — no proof change; v1.0 = `5a0890e4`: council R1 PASSED on v0.3 = `2b76d181` — Opus 9.2/8.9, Sol 9.5/9.6, Neon 9.4/9.3, 0 blocking; R1 corrections per Manager ruling, `council/RESPONSE_R1.md`; pre-council fixes from Astra P0, Sol line check, Fable P0 — see `FIX_LOG.md`). **Base:** LOCK v1.0.1 = `f47c99eb` on `dept/theory` (`Theory_work/Dept/wave1_plan/LOCKED_STATEMENTS.md`, = [LS]).
+**LOCK v1.1 edit (Lead-K, 2026-12-01; new A6 = bounded signal-to-noise ratio, $\operatorname{Var}(x^\top\beta^*)\le\bar\kappa\sigma_*^2$).** Thm M does not use A6 and is unchanged. In Cor M1 the edits are: the parenthetical on inherited assumptions in the statement quote (§0), Lemma R-M1(e) and its proof (the candidate A6 now **follows** from the full-model A1 and A6, with the same $\bar\kappa$; the candidate A7′ is still a hypothesis), the constant lists in §8.2 (i) and §8.3 ($\bar b\to\bar\kappa$), and the T-29 row. Cor M1 still assumes the candidate A6, so the assembly §8.2 is unchanged (change table: `Theory_work/Dept/a6_snr/CHANGES.md`). Check record for this edit: council review of LOCK v1.1 pending (`Theory_work/Dept/a6_snr/`).
 **Route:** `MASTER_PROOF_PLAN.md` §3 (= [MPP]), steps M-1 … M-5.
 **Aliases** (as in [MPP] l.5–8): [P1] = T01/T02 `PROOF_v3.tex`, cited here at its copy `Theory_work/Wave3/W3-T03ACC/sources/P1/PROOF_v3.tex` (LF sha16 `585fe943e7766bf0`, identical to the [MPP] pin `…/main@c4ef0dc/Docs/Theory/proofs/T01_T02_contrast_dimension/PROOF_v3.tex`); [W3P] = `Theory_work/Wave3/W3-POST/STATEMENT.md`; [LS], [MPP] as above.
 **Status (T-18 words): Thm M, Cor M1(i) and Cor M1(ii) are PROMISING until the council CM1-R1 PASS and the Manager's approval are recorded in the final status line of §11 (item 5), DEFINITIVE thereafter.** Check coverage, by commit: (1) the Sol line check reviewed §§2–7 of v0.1 = `ed269180` (`reviews/LC_sol.md`: VERIFIED-WITH-AMENDMENTS); its amendments and the pre-council adviser fixes were applied in v0.2 and v0.3 (`FIX_LOG.md` R0); (2) proof council R1 reviewed v0.3 = `2b76d181` (Thm M / Cor M1: Opus 9.2/8.9, Sol 9.5/9.6, Neon 9.4/9.3; zero blockers; Manager ruling PASS, 2026-11-28; `council/R1_*.md`); (3) the adopted R1 fixes and the R1 housekeeping edits (`2b76d181`→`5a0890e4` = v1.0; `council/RESPONSE_R1.md`) were drafted and cross-checked by Lead-M and the two advisers, but no council scored them before CM1-R1; they are the scope of CM1-R1 part (A); (4) the pin update v1.1 (`5a0890e4`→`268c0355`) and the Cor M1(ii) update v1.2 change no proof step; they are the scope of CM1-R1 part (B). Cor M1 is a reduction to Thm D (Lead-D) and Thm S (Lead-S), and its status can never exceed theirs: Thm D v1.0 is DEFINITIVE at `dept/theory` `a5349603` (caps Cor M1(i)), and Thm S PROOF@0.4 is DEFINITIVE at `dept/theory` `6d130fde` (caps Cor M1(ii)). Thm M is self-contained modulo the cited checked deterministic lemmas and two classical probability theorems (SLLN; Hartman–Wintner LIL).
@@ -8,7 +9,7 @@
 
 ---
 
-## 0. Statements proved (verbatim from [LS] v1.0.1 §2)
+## 0. Statements proved (verbatim from [LS] v1.0.1 §2; the Cor M1 parenthetical on inherited assumptions is as at LOCK v1.1)
 
 **Thm M — Misspecification: fixed candidates, any response law (SL Thm 4, Cor 2).**
 Assume A8(a). Then, $P^*$-almost surely (one null set for all $\epsilon$):
@@ -27,7 +28,10 @@ All statements hold along one i.i.d. sequence from the fixed law. $S_0^{\mathcal
 **Cor M1 — Many candidates (omitted predictors, high dimension).**
 Let $\mathcal C=\mathcal C_n$ be fixed before the data are seen, with $2\le|\mathcal C|\le n^A$ for a fixed
 $A\ge1$. Assume A9′ and A10, and assume A4–A6 for the candidate problem (A4 and A5 are inherited from the full-design A4,
-A5 when those hold; A6 and A7′ are not, since $\beta^{\mathcal C}=\beta^*_{\mathcal C}+\gamma$ in units of $\sigma_{\mathcal C}$), i.e. with
+A5 when those hold, and A6 from the full-model A1 and A6, with the same $\bar\kappa$, since then
+$\operatorname{Var}(x_{\mathcal C}^\top\beta^{\mathcal C})\le\operatorname{Var}(x^\top\beta^*)$ and $\sigma^2_{\mathcal C}\ge\sigma_*^2$; A7′ is not, since
+its floor is anchored at $S_0^{\mathcal C}$ and its effects are those of $\beta^{\mathcal C}=\beta^*_{\mathcal C}+\gamma$, in units of
+$\sigma_{\mathcal C}$; v1.1), i.e. with
 $(x_{\mathcal C},\beta^{\mathcal C},\sigma^2_{\mathcal C})$ in place of $(x,\beta^*,\sigma_*^2)$.
 - **(i)** The conclusion of Thm D holds for $\Pi(\cdot\mid D_n^{\mathcal C})$ with $f_0$ in place of $f^*$, and with
   $s_{\mathcal C}$ in place of $s$ in the constants.
@@ -36,8 +40,9 @@ $(x_{\mathcal C},\beta^{\mathcal C},\sigma^2_{\mathcal C})$ in place of $(x,\bet
   Fix $C_\beta>C_{\rm sel}(s_{\mathcal C},A)$. **(a)** If A7′(a) holds for the candidate problem, the conclusion of
   Thm S(a) holds with $S_0^{\mathcal C}$, $b^{\mathcal C}_j$ in place of $S_0$, $b_j$. **(b)** If, in addition, A7′(b) holds for
   the candidate problem with this $C_\beta$, the conclusion of Thm S(b) holds with $S_0^{\mathcal C}$ in place of $S_0$.
-  (The explicit threshold is needed: with $|\mathcal C|=2$ and one signal of size $C_\beta\sqrt{\log(2\sqrt n)/n}$,
-  $C_\beta<\sqrt2$, the true model's posterior tends to 0; Plan Council R1, SOL-3.)
+  (Some lower bound on $C_\beta$ is needed: with $|\mathcal C|=2$ independent standard normal candidates and one signal
+  of size $C_\beta\sqrt{\log(2\sqrt n)/n}$, $C_\beta<\sqrt2$, the true model's posterior tends to 0 in probability; Plan
+  Council R1, SOL-3; wording of v1.0.3, G2.)
   Thresholds are as in Thm S note 5, with the candidate-problem $n_c$ and, for (b), the candidate-problem $n_\beta$.
 
 (The assumptions A8(a), A8(b), A9′, A10 and the pseudo-true objects are as in [LS] §1; they are restated in §1 below
@@ -56,8 +61,8 @@ in the notation used here, without change of content.)
 | **L-LIL@1.0** (this file, §4; owner Lead-M) | §7 | Lemma L | NEW; consumes Hartman–Wintner (named axiom P6) |
 | SLLN (Kolmogorov) | §3 | i.i.d. integrable $W_i$: $n^{-1}\sum_{i\le n}W_i\to EW_1$ a.s. | classical (Mathlib `ProbabilityTheory.strong_law_ae`) |
 | Hartman–Wintner LIL | §4 | i.i.d. $W_i$, $EW_1=0$, $EW_1^2=\varsigma^2<\infty$: $\limsup_n\sum_{i\le n}W_i/\sqrt{2n\log\log n}=\varsigma$ a.s. (one-sided form; applied to $W$ and to $-W$) | classical (Hartman & Wintner 1941); Lean named axiom P6 ([MPP] L-LIL row), registered in O-form (LEAN_PLAN §2; see the §4 Lean note) |
-| Thm D@Lead-D (`wave2/D/PROOF.md`) | §8 (Cor M1(i)) | [LS] Thm D verbatim, for any sequence of laws satisfying A1–A6 | Thm D v1.0 DEFINITIVE (council R1 PASS; D-R2 resolved all four R1 items and required a further round; D-R3 resolved both follow-up items with zero blockers, Manager PASS 2026-11-28; check-record line at `wave2/D/PROOF.md` l.478), `wave2/D/PROOF.md` LF sha16 `d69d0076e30fa2c9` at `dept/theory` `a5349603` (since `94b7ee11`: one duplicated sentence removed and the check-record line added; no proof step changed); interfaces confirmed and unchanged (§8.3) |
-| Thm S(a), (b)@Lead-S (`wave2/S/PROOF.md`) | §8 (Cor M1(ii)) | [LS] Thm S verbatim (incl. note 5 thresholds), for any sequence of laws satisfying its hypotheses | Thm S PROOF@0.4 DEFINITIVE (check record in `wave2/S/PROOF.md` §8: council R1 PASS; N7-R1 passed Step 6 on the mathematics and required status corrections; N7-R2 fix-only PASS, Manager's approval 2026-11-28, final status line DEFINITIVE), `wave2/S/PROOF.md` LF sha16 `80521319268a46b0` at `dept/theory` `6d130fde`; proved via the uniform route L-RAND@1.0 (U) (`Dept/wave2/shared/L-RAND.md`, LF sha16 `2fb3d467b737ad84` at `6d130fde`, DEFINITIVE as consumed by Thm S; Cor M1 applies Thm S as stated; the L-RAND(U) pin identifies the route used in its proof). Consumed here: the conclusions of Thm S(a) and (b) in the [LS] (math) block, with $O_P$ and the thresholds read as in note 5. Not consumed: Step 6 of PROOF@0.4, the note (7) expectation form of (b). The optional expectation sentence of [LS] Cor M1 note (2) is not claimed in this file; [LS] says it is not part of Criterion 2. Interfaces confirmed and unchanged (§8.3) |
+| Thm D@Lead-D (`wave2/D/PROOF.md`) | §8 (Cor M1(i)) | [LS] Thm D verbatim, for any sequence of laws satisfying A1–A6 | Thm D v1.0 DEFINITIVE (council R1 PASS; D-R2 resolved all four R1 items and required a further round; D-R3 resolved both follow-up items with zero blockers, Manager PASS 2026-11-28; check-record line at `wave2/D/PROOF.md` l.478), `wave2/D/PROOF.md` LF sha16 `d69d0076e30fa2c9` at `dept/theory` `a5349603` (since `94b7ee11`: one duplicated sentence removed and the check-record line added; no proof step changed); interfaces confirmed and unchanged (§8.3). **LOCK v1.1:** the pin above is the record of Thm D v1.0 (old A6). Cor M1(i) under the new A6 invokes Thm D **v1.1** (`wave2/D/PROOF.md` at LOCK v1.1, energy bounds from `Theory_work/Dept/a6_snr/BRIDGE.md` Lemma BR; check record in `Theory_work/Dept/a6_snr/`) |
+| Thm S(a), (b)@Lead-S (`wave2/S/PROOF.md`) | §8 (Cor M1(ii)) | [LS] Thm S verbatim (incl. note 5 thresholds), for any sequence of laws satisfying its hypotheses | Thm S PROOF@0.4 DEFINITIVE (check record in `wave2/S/PROOF.md` §8: council R1 PASS; N7-R1 passed Step 6 on the mathematics and required status corrections; N7-R2 fix-only PASS, Manager's approval 2026-11-28, final status line DEFINITIVE), `wave2/S/PROOF.md` LF sha16 `80521319268a46b0` at `dept/theory` `6d130fde`; proved via the uniform route L-RAND@1.0 (U) (`Dept/wave2/shared/L-RAND.md`, LF sha16 `2fb3d467b737ad84` at `6d130fde`, DEFINITIVE as consumed by Thm S; Cor M1 applies Thm S as stated; the L-RAND(U) pin identifies the route used in its proof). Consumed here: the conclusions of Thm S(a) and (b) in the [LS] (math) block, with $O_P$ and the thresholds read as in note 5. Not consumed: Step 6 of PROOF@0.4, the note (7) expectation form of (b). The optional expectation sentence of [LS] Cor M1 note (2) is not claimed in this file; [LS] says it is not part of Criterion 2. Interfaces confirmed and unchanged (§8.3). **LOCK v1.1:** the pin above is the record of PROOF@0.4 (old A6). Under the new A6 the same proof applies with $\bar b=\sqrt{\bar\kappa}/\varphi$ (`Theory_work/Dept/a6_snr/BRIDGE.md` Lemma BS; `wave2/S/PROOF.md` at LOCK v1.1; check record in `Theory_work/Dept/a6_snr/`) |
 
 No other result is used beyond elementary facts (Cauchy interlacing; continuity of eigenvalues and of the matrix inverse; the mean and variance of an inverse-gamma law; Markov's and Chebyshev's inequalities; the law of total variance). In particular (T-15) no Gaussian-likelihood identity of the truth ($E^*[m_b/f_0]=1$, exact
 $\chi^2$ laws, truncated moments) is used anywhere in §2–§7: the response law under A8 is arbitrary.
@@ -384,21 +389,33 @@ $(\alpha',\beta',\sigma'^2):=(\alpha_{\mathcal C},\beta^{\mathcal C},\sigma^2_{\
   function of $D_n^{\mathcal C}$ alone. So each sampling event in those conclusions has the form $\{D_n^{\mathcal C}\in B\}$, and its $P^*$-probability is its
   probability under the law of the candidate data $(x'_i,y_i)_{i\le n}$, which is the law to which the two theorems are applied;
 - (e) A4 and A5 for the candidate problem follow from the full-design A4, A5 whenever those hold (with the same $L$,
-  $c_\psi$ and thresholds $n_c$). A6 and A7′ for the candidate problem are hypotheses, not consequences.
+  $c_\psi$ and thresholds $n_c$). A6 for the candidate problem follows from the full-model A1 and A6 whenever those hold (with the
+  same $\bar\kappa$; LOCK v1.1). A7′ for the candidate problem is a hypothesis, not a consequence.
 
 *Proof.* (a) A9′ verbatim. (b) $f^{*\prime}$ is the joint law of $(x',y)$ under (a), which by definition of $f_0$ in [LS] §1 is $f_0$;
 the other identities are definitions. (c) Definitions. (d) [LS] Thm M (closing paragraph; the same symbol is used in Cor M1) defines $\Pi(\cdot\mid D_n^{\mathcal C})$ as the posterior computed
 from $(y,X_{\mathcal C})$; [LS] §0 defines $\Pi(\cdot\mid D_n)$ as the method's posterior on $(y,X)$ for any design. (e) $\zeta_j$ is the same
 for $j\in\mathcal C$ in both problems; a $w$ supported on at most $c\log n$ candidates is supported on at most $c\log n$
-predictors of the full design; a set $T\subseteq\mathcal C$ has the same $\operatorname{Corr}(x_T)$. $b^{\mathcal C}_j$ and A7′(a) on
-$S_0^{\mathcal C}\cup J$ involve $\beta^{\mathcal C}$ (equal to $\beta^*_{\mathcal C}+\gamma$ when A1 also holds) and $\sigma_{\mathcal C}$, which the full-design assumptions do not control
+predictors of the full design; a set $T\subseteq\mathcal C$ has the same $\operatorname{Corr}(x_T)$.
+*A6 (LOCK v1.1).* Assume the full-model A1 and A6, so $y=\alpha^*+x^\top\beta^*+\varepsilon$ with $\varepsilon\sim N(0,\sigma_*^2)$ independent
+of $x$ and $\operatorname{Var}(x^\top\beta^*)\le\bar\kappa\sigma_*^2<\infty$. Then $\operatorname{Var}(y)=\operatorname{Var}(x^\top\beta^*)+\sigma_*^2<\infty$.
+By (a), $\varepsilon_{\mathcal C}$ is centred and independent of $x_{\mathcal C}$, so $\operatorname{Var}(y)=\operatorname{Var}(x_{\mathcal C}^\top\beta^{\mathcal C})+\sigma^2_{\mathcal C}$
+and $\alpha_{\mathcal C}+x_{\mathcal C}^\top\beta^{\mathcal C}=E[y\mid x_{\mathcal C}]$. Since $E[y\mid x]=\alpha^*+x^\top\beta^*$ minimises the mean squared
+error over all square-integrable functions of $x$, and $E[y\mid x_{\mathcal C}]$ is one of them,
+$$\sigma^2_{\mathcal C}=E\big(y-E[y\mid x_{\mathcal C}]\big)^2\ \ge\ E\big(y-E[y\mid x]\big)^2=\sigma_*^2 .$$
+Subtracting the two variance identities,
+$\operatorname{Var}(x_{\mathcal C}^\top\beta^{\mathcal C})=\operatorname{Var}(x^\top\beta^*)-(\sigma^2_{\mathcal C}-\sigma_*^2)\le\operatorname{Var}(x^\top\beta^*)\le\bar\kappa\sigma_*^2\le\bar\kappa\sigma^2_{\mathcal C}$,
+which is A6 for the candidate problem with the same $\bar\kappa$. (The old A6, $b_j\le\bar b$, was not inherited: $b^{\mathcal C}_j$ involves $\beta^{\mathcal C}_j$,
+which the full-design assumptions do not bound coordinate by coordinate.)
+*A7′.* $b^{\mathcal C}_j$ and A7′(a) on
+$S_0^{\mathcal C}\cup J$ involve $\beta^{\mathcal C}$ (equal to $\beta^*_{\mathcal C}+\gamma$, in raw units, when A1 also holds), its support $S_0^{\mathcal C}$, and, for $b^{\mathcal C}_j$, the scale $\sigma_{\mathcal C}$, which the full-design assumptions do not control
 ([LS] remark after A9′). $\square$
 
 ### 8.2 Assembly
 
 (i) By Lemma R-M1(a)–(d), the candidate problem satisfies A1–A3 (with $s=s_{\mathcal C}$, $p=p'$), and A4–A6 are assumed for it.
 Thm D applied to this problem, verbatim, gives the conclusion of Thm D for $\Pi(\cdot\mid D_n^{\mathcal C})$ with $f^{*\prime}=f_0$, constants
-$c_H,M_0$ depending on $(s_{\mathcal C},A,L,c_\psi,\bar b)$ of the candidate problem, and $n_0(M)$ from the candidate-problem
+$c_H,M_0$ depending on $(s_{\mathcal C},A,L,c_\psi,\bar\kappa)$ of the candidate problem, and $n_0(M)$ from the candidate-problem
 threshold $n_c$ at $c=C_qM+1$ and the requirements $n\ge3$, $\sqrt n/\log n\ge M$ (T-3, T-23, T-26). (T-34: this is a statement about the fitted joint law only.)
 (ii) Assume also $1\le|S_0^{\mathcal C}|\le s_{\mathcal C}$ (T-4). Thm S is stated with $s_0$ varying in $\{1,\dots,s\}$ (T-7; Lead-S S-0).
 (a) With candidate A7′(a) (that is, with $j_0=\lceil(2A+1)|S_0^{\mathcal C}|\rceil+1$ and $J$ ranging over the subsets of $\mathcal C\setminus S_0^{\mathcal C}$ of size at most $j_0$) and $C_\beta>C_{\rm sel}(s_{\mathcal C},A)$, Thm S(a) applied verbatim gives
@@ -417,7 +434,7 @@ A7′(a)+(b) ((ii)(b)). Part (i) makes no coefficient or support claim.
 Cor M1 consumes Thm D and Thm S **as stated in [LS]**, and needs from their proofs only the following, which are properties of the
 locked statements: (I-1) the theorems hold for **every** sequence of laws of $(x,y)$ satisfying their hypotheses (the law
 and $p$ may depend on $n$); (I-2) the posterior is the method's posterior on the design actually fed to the engine, with
-$p$ = its raw number of columns, with retention and exceptional-data conventions as in [LS] §0, and no property of predictors outside the design is used; (I-3) use [LS] Thm D notes 1–2 and Thm S note 5 with candidate parameters throughout. In D, $c_H,M_0$ depend only on $(s_{\mathcal C},A,L,c_\psi,\bar b)$. For each fixed $M\ge M_0$, $n_0(M)$ also accounts for $M$ and the candidate onset at $c=C_qM+1$ and enforces $n\ge3$ and $\sqrt n/\log n\ge M$ (Lead-D, `wave2/D/PROOF.md` l.163–165 at `9077fbea`: $n_0(M)=\max\{n_0^{\rm A},\ n_{C_qM+1},\ n_M\}$, where $n_0^{\rm A}$ depends only on the constants $(s_{\mathcal C},A,L,c_\psi,\bar b)$, $n_{C_qM+1}$ is the candidate A4–A5 onset at $c=C_qM+1$ (the larger one if the A4 and A5 onsets differ), and $n_M=\min\{N\ge8:\sqrt N/\log N\ge M\}$). Here $C_q=2(s_{\mathcal C}(A+2)+4)/\log2$. In S, $C_{\rm sel}$ depends only on $(s_{\mathcal C},A)$, while $K_\varepsilon,n'_\varepsilon$ depend only on $(\varepsilon,s_{\mathcal C},A,L,c_\psi,\bar b,\varphi,C_\beta)$. The onset for (a) is $\max\{n_{C_q+1},n'_\varepsilon\}$; (b) additionally takes the maximum with the candidate $n_\beta$. Lemma R-M1 verifies the hypotheses of these two applications. Cor M1 introduces no new lemma and duplicates none of Lead-S's or Lead-D's machinery.
+$p$ = its raw number of columns, with retention and exceptional-data conventions as in [LS] §0, and no property of predictors outside the design is used; (I-3) use [LS] Thm D notes 1–2 and Thm S note 5 with candidate parameters throughout. In D, $c_H,M_0$ depend only on $(s_{\mathcal C},A,L,c_\psi,\bar\kappa)$. For each fixed $M\ge M_0$, $n_0(M)$ also accounts for $M$ and the candidate onset at $c=C_qM+1$ and enforces $n\ge3$ and $\sqrt n/\log n\ge M$ (Lead-D, `wave2/D/PROOF.md` l.163–165 at `9077fbea` for the threshold formula, and §3.3 "Threshold" at LOCK v1.1 for the parameter list with $\bar\kappa$: $n_0(M)=\max\{n_0^{\rm A},\ n_{C_qM+1},\ n_M\}$, where $n_0^{\rm A}$ depends only on the constants $(s_{\mathcal C},A,L,c_\psi,\bar\kappa)$, $n_{C_qM+1}$ is the candidate A4–A5 onset at $c=C_qM+1$ (the larger one if the A4 and A5 onsets differ), and $n_M=\min\{N\ge8:\sqrt N/\log N\ge M\}$). Here $C_q=2(s_{\mathcal C}(A+2)+4)/\log2$. In S, $C_{\rm sel}$ depends only on $(s_{\mathcal C},A)$, while $K_\varepsilon,n'_\varepsilon$ depend only on $(\varepsilon,s_{\mathcal C},A,L,c_\psi,\bar\kappa,\varphi,C_\beta)$. The onset for (a) is $\max\{n_{C_q+1},n'_\varepsilon\}$; (b) additionally takes the maximum with the candidate $n_\beta$. Lemma R-M1 verifies the hypotheses of these two applications. Cor M1 introduces no new lemma and duplicates none of Lead-S's or Lead-D's machinery.
 
 ---
 
@@ -453,7 +470,7 @@ $p$ = its raw number of columns, with retention and exceptional-data conventions
 | T-26 | Cor M1 | §8.2, §8.3 (I-3): Thm D onset at $c=C_qM+1$ and $n\ge3$, $\sqrt n/\log n\ge M$; Thm S(a) at $c=C_q+1$; (ii)(b) adds candidate $n_\beta$ |
 | T-27 | N/A | (Prop. LB) |
 | T-28 | Yes | Lemma F2 note (1); §6 Step 4 (one null set $\Omega_0^c$ for all $\epsilon$); §7 Step 3 ($N_2(\omega)$) |
-| T-29 | Yes | §8.1(b), §8.2: units of $\sigma_{\mathcal C}$; $C_{\rm sel}(s_{\mathcal C},A)$; candidate A6/A7′ not inherited (Lemma R-M1(e)) |
+| T-29 | Yes | §8.1(b), §8.2: units of $\sigma_{\mathcal C}$; $C_{\rm sel}(s_{\mathcal C},A)$; candidate A7′ not inherited; candidate A6 inherited from the full-model A1 and A6 (LOCK v1.1; Lemma R-M1(e)) |
 | T-30 | Yes | §1 ($Q_S$ standardised, $Q^c_S=s_y^2Q_S$); §6 Step 2 (IG rate $b_0s_y^2$ on the response scale); §7 Step 2 (rate $b_0$ on the standardised scale) |
 | T-31 | N/A to Thm M (no use of $E[m_b/f_0]=1$ at all) | §0a, §5–§7; Cor M1 inherits the data-free-rate restriction from D/S. |
 | T-32 | Yes | §5 ($2b_0$ kept in the denominator); §4/§7 (raw uncentred $\mathbb Z_S$; $Q^c_S-\mathrm{RSS}_S\in[0,2s_y^2]$ by Lemma F1(iii)) |

@@ -1,0 +1,18 @@
+% TARGET: sections/05d_design.tex l.131–136 at 0fd2cb7c; ACTION: replace
+% OLD: $\sz\le s\le\lfloor n/2\rfloor$ because $n\ge2s$; so $\sz\le K$. For (ii), on $\mathcal E_1$,
+% OLD: $\mu=\sum_{j\in\Sz}\vartheta^*_jX_j$ with $\norm{X_j}=\sqrt{n-1}$ and
+% OLD: $\abs{\vartheta^*_j}=d_j\abs{\beta^*_j}\le\sqrt2\,\sd(x_j)\abs{\beta^*_j}=\sqrt2\,b_j$. By the triangle inequality,
+% OLD: $\norm\mu\le\sqrt{2(n-1)}\sum_{j\in\Sz}b_j\le\sqrt{2(n-1)}\,s\bar b$, by Assumption~\ref{a:th-sparse} ($\abs\Sz\le s$) and
+% OLD: Assumption~\ref{a:th-bs} ($b_j\le\bar b$); hence $\norm\mu^2\le2s^2\bar b^2(n-1)\le nM_E$. Only the event $\mathcal E_1$ is
+% OLD: used here; no sub-Gaussian hypothesis enters. For (v), on $\mathcal E_1$,
+%%
+$\sz\le s\le\lfloor n/2\rfloor$ because $n\ge2s$; so $\sz\le K$. For (ii), Assumption~\ref{a:th-bs} first bounds every
+effect. With unit noise and $w:=(\beta^*_j\sd(x_j))_{j\in\Sz}$,
+$\Var(x^\top\bstar)=w^\top\Corr(x_{\Sz})w\ge\varphi^2\norm w^2=\varphi^2\sum_{j\in\Sz}b_j^2$, by
+Assumption~\ref{a:th-id}(a) at $J=\emptyset$. So $\sum_{j\in\Sz}b_j^2\le\bar\kappa/\varphi^2$, and
+$b_j\le\bar b:=\sqrt{\bar\kappa}/\varphi$ for every $j$. On $\mathcal E_1$,
+$\mu=\sum_{j\in\Sz}\vartheta^*_jX_j$ with $\norm{X_j}=\sqrt{n-1}$ and
+$\abs{\vartheta^*_j}=d_j\abs{\beta^*_j}\le\sqrt2\,\sd(x_j)\abs{\beta^*_j}=\sqrt2\,b_j$. By the triangle inequality,
+$\norm\mu\le\sqrt{2(n-1)}\sum_{j\in\Sz}b_j\le\sqrt{2(n-1)}\,s\bar b$, by Assumption~\ref{a:th-sparse} ($\abs\Sz\le s$);
+hence $\norm\mu^2\le2s^2\bar\kappa(n-1)/\varphi^2\le nM^{\rm sel}_E$. Only the event $\mathcal E_1$ is
+used here; neither a sub-Gaussian hypothesis nor the event $\mathcal E_0$ enters. For (v), on $\mathcal E_1$,
