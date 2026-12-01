@@ -100,3 +100,8 @@ method and data; method and prior unchanged; start concentration π₀(S₀) →
   all islands for 903; addition-odds sums and truth deletion odds for the τ bound).
 - 2026-12-01 Lead: fable/PROOF_PLAN.md moved to thm5/PROOF_PLAN.md (pointer left). Phase-1 package ready for the HQ API check.
 - 2026-12-01 Manager → Lead: phase 1 (b16f41ad) forwarded to HQ (owner deliverable, API check paths, ENG_REQUEST §2 + Addenda A/B, truth.json label error, owner-fetch list). Process fix: Manager messages go by t3_thread_send to the parent thread. Hold idle until owner approval; makers idle.
+- 2026-12-01 Manager → Lead: HQ API check of phase 1 (msgbatch_019v7zoGTMwdpQQ7myHUYTWq): (a), (b) OK with MINORs;
+  (c) 2 GAPs (quantifier scope; undefined off completed runs / exact branch); obstructions OK; ERROR in the meta-claim
+  (non-implication ≠ "no condition can replace"); GAP F2 (shipped case open). Action: revise before the owner decides.
+- 2026-12-01 Lead: STATEMENT rev 2 (08bd0bc3); PHASE1 rev 2; REVISION_R2.md (one line per API item). Fable tasked with
+  PROOF_PLAN alignment and a check of the 903 lattice-route argument.
