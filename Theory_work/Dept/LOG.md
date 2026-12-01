@@ -899,3 +899,12 @@
 - OWNER ORDER via HQ (12-01): SMC-THM is SPLIT.
   - (1) Thm 4 goes ahead alone. When a council round on its statement and proof idea finds no relevant issue, send HQ the Thm 4 part (plain description, assumptions none on the data, proof idea, LaTeX) for the greenlight. So far R1 has no RELEVANT Thm 4 item (Astra none, C3 confirmed, API OK); Fable and Neon are pending and were steered to put their Thm 4 findings first. Maker-Fable is preparing THM4.md.
   - (2) Thm 5 is NOT settled: the owner rejects "keep (SC) with an honest remark". The makers must UNDERSTAND THE MECHANISM: why the sampler reaches S₀ from a start that misses it, which part does the work, which design/posterior condition (not on π₀) makes it provable and whether it holds in S1/S2/1M, and the best Thm 5 and its proof difficulty. Engineering diagnostics go via the judge to HQ (ENG_REQUEST.md). Same team, council, judge and no-nitpick rule. Report to HQ at a candidate mechanism or a decision point.
+- SMC-THM R1 closed (RULINGS @ fdfd00c9).
+  - Thm 4: the math was confirmed by all three seats and the API check; 4 RELEVANT wording/attribution items went to Maker-Fable for THM4.md:
+    - CF-4a: M_n ≥ ~2.5e9 measured, so the bounds are vacuous at our settings; column order;
+    - CF-4b: unbiasedness bounds only overestimation;
+    - CF-8: step-4 wording;
+    - CN-3: invariance attribution.
+    R2 is a fix-only check of THM4.md by the three seats, then THM4 goes to HQ.
+  - Thm 5: all R1 rows filed as maker input. Key point CF-1: in successful runs Π̂(S₀|D) is only 0.06–0.60.
+  - Maker-Astra: the stored provenance shows S₀ first scored by Gibbs flips mid-path (ξ = .11, .24, .82) on the three successful shuffled 1M fits; route: MPM/PIP-margin plus a posterior-only terminal-repair certificate.
