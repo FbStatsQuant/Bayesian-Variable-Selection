@@ -25,15 +25,20 @@ Gaussian linear model for all the predictors and only leaves some true ones out.
 Theorem~\ref{thm:th-mis} covers, for example, a binary or count response, skewed errors, errors whose variance
 depends on the candidates, and a nonlinear mean.
 % v13 (owner order via HQ; Fable mild-points review 2026-12-01, "other points" 2; HQ retry ruling).  Two fresh
-% verifiers (2026-12-01).  Nishii: open full text found only as the report version (Technical Report 87-01, Center for
-% Multivariate Analysis, Univ. of Pittsburgh, 1987; DTIC ADA186027), quotes read from the page images, printed pages:
-% p. 2 "We prove the strong consistency of BIC type criteria in a very general setting" (true law need not lie in
-% the family, p. 2-3); p. 3 quasi-true theta_g "minimizes I(g;f,theta)" (Kullback-Leibler information); p. 7
-% "c_n = log n (BIC)", "We call J_* = {1,...,q} the quasi-true model"; p. 8 "THEOREM 4 ... If c_n satisfies both
-% lim n^-1 c_n = 0 and lim c_n/log log n = +infinity (3.2), then J_n is a strongly consistent estimator of the
-% quasi-true model J_*, i.e., lim J_n = J_* a.s." (nested submodels of one fixed parametric family, conditions A1-A5;
-% J_* is the smallest submodel with the best expected log-likelihood, p. 8).  The journal version (abstract,
-% EconPapers; zbMATH review: "the BIC and AIC criteria being shown to be strongly consistent and inconsistent") matches.
+% verifiers (2026-12-01).  Nishii (1988): journal text (owner-supplied copy, sha256 0cc7e474..., fresh Sonnet
+% verifier, full read, printed journal pages): p. 393 x_1..x_n "independently and identically distributed as a
+% probability density function (pdf) g"; quasi-true theta_g minimises I(g; f, theta) (Kullback-Leibler), g need not
+% lie in the family (p. 392 "if this assumption is not true, do similar results remain valid?"); Theta in R^p, p fixed,
+% finitely many models.  Sec. 3, p. 399: nested submodels M(J), J subset of J_0 = {1,...,p}; "We denote {1, ..., q}
+% by J* and call it the quasi true model"; "e(g; f, theta_J) = e(g; f, theta_g) if the model J is bigger than or equal
+% to the quasi true model J*, and e(g; f, theta_J) < e(g; f, theta_g) if the model J does not include the quasi true
+% model J*" (so J* is the smallest submodel closest in KL); assumptions A1-A5 (p. 394) for every submodel.  p. 400
+% "THEOREM 4 ... If c_n satisfies both conditions lim n^-1 c_n = 0 and lim c_n / log log n = +infinity (3.2), then J_n
+% is a strongly consistent estimator of the quasi true model J*, i.e., lim J_n = J* a.s."; p. 398 "c_n ~ log n (BIC)"
+% and p. 392 "We prove the strong consistency of BIC type criteria in a very general setting" (log n meets (3.2));
+% p. 402 AIC "is not consistent"; p. 402 Theorems 1-5 "still remain valid even if n observations have weak dependency
+% which ensure the central limit theorem and the law of the iterated logarithm" (remark, no proof; the brief cites
+% Sin & White for dependent data).  Agrees with the 1987 report version (TR 87-01, Theorem 4, p. 8).
 % Lv and Liu (2014), arXiv:1005.5483v2, PDF p. 2: "a procedure is consistent if it can asymptotically select the
 % model in the family that is theoretically closest to the true model, according to a certain discrepancy measure
 % such as the KL divergence"; p. 17: "the classical asymptotic setting of fixed dimensionality".
