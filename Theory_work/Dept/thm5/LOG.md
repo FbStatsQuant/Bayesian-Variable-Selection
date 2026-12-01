@@ -61,3 +61,10 @@ method and data; method and prior unchanged; start concentration π₀(S₀) →
   endpoints in G_m = {S₀ ∪ V : |V| ≤ m}) plus local terminal repair under the locked hypotheses. Astra resumed for
   astra/LOCAL.md (local repair under the locked class; discovery-only variant; assembly). Fable steered: (R*) slot →
   (H-bridge) slot in PROOF_PLAN.
+- 2026-12-01 Astra → Lead: astra/LOCAL.md at c7e9fa4c. Under the locked class, delivery to G_m with m ≥ 1 is not enough:
+  two correlated nulls fitting opposite noise extremes (Y = S₀ ∪ {j,k}, block design with population eigenvalue floor
+  3/16) hold through burn-in for any fixed q (G_2 trap); the G_1 failure uses a data-chosen q (artifact of the sup over q).
+  m = 0 needs no extra condition (a time-zero visit counts).
+- 2026-12-01 Lead: hypothesis slot → (H-visit): share of particles never visiting S₀ between bridge end and end of
+  burn-in → 0 (measured b at finite n). Refined recommendation sent to Manager. Astra resumed for astra/OBSTRUCTIONS.md
+  (O1 barrier, O2 two-null trap, O3 R-mark failure; supplement-ready; assembly under (H-visit)). Fable told.
