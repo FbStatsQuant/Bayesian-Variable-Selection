@@ -9,3 +9,8 @@ method and data; method and prior unchanged; start concentration π₀(S₀) →
   `local_certified`, termination `no_improvement`, returned F −696.60 vs F(S₀) −681.43 (a true local maximum over all
   flips and swaps). 901-shuffled 1 move, 902 5 moves, R1c 2 moves, all reach the HPM.
 - 2026-12-01 Lead: ENG_REQUEST.md written (E1 static truth-lattice scan; E2 stored items; E3 logged re-run; E4 controls).
+- 2026-12-01 Lead: pushed 36324287 (ENG_REQUEST). Note: the first `git push -u` targeted the tracked upstream
+  dept/theory and was rejected (non-fast-forward); nothing landed there. Branch now tracks origin/dept/theory-thm5.
+- 2026-12-01 Lead: briefs written (briefs/COMMON.md, ASTRA.md, FABLE.md). Split: Astra = mechanism, conditions,
+  hard steps (routes R-T terminal repair, R-B bridge discovery+selection); Fable = engine map (both engines),
+  data evidence table, citations list, later drafting.
