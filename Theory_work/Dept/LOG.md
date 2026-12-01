@@ -938,3 +938,9 @@
     - the owner-fetch list (Hoeffding JASA 1963, load-bearing; BLM 2013; YWJ 2016; Griffin 2021 and HTT 2020 page numbers only).
   - Manager note to the owner: (H-visit) reads close to the conclusion; its value is that it separates a measured run property from a checkable posterior condition.
   - Process: the lead's interim lines stayed in its own thread. Fixed: the lead now uses t3_thread_send to the parent. The lead and makers are idle until the owner approves.
+- HQ routed THM5 phase 1:
+  - (1) API check submitted (msgbatch_019v7zoGTMwdpQQ7myHUYTWq; 3 requests: (a)/(b)+SHELL, (c)+DERIVATION/HARD_STEPS, the counterexamples); results to come.
+  - (2) Engineering has a GO for E1, E2 and the no-re-run parts of Addenda A/B. E3/E4 and the in-round 1M re-run need a cost quote plus owner approval.
+  - (3) The design-label fix is with Engineering.
+  - (4) The sources are with the owner.
+  - Phase 2 waits for owner approval of the two decisions. HOLD.
