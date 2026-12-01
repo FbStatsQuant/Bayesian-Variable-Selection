@@ -44,9 +44,11 @@ SuSiE is the fastest-rising Bayesian comparator, built for correlated predictors
 % cite audit C01, C05), so "follows", not "comes from".  Posterior: Griffin et al., Biometrika advance-access copy,
 % Sec. 2.1, printed p. 3: "gamma in {0,1}^p ... indicator variables", "y = alpha 1_n + X_gamma beta_gamma + e", and
 % "the target distribution pi_p(gamma) = p(gamma | y)"; ASI's prior (Sec. 4.1, p. 11): "V_gamma = 9I and h = 10/p".
-% SMC-BVS: exact posterior over models S with the other coefficients zero (intro; notation table of the theory setting).
-% Differences, not printed: ASI uses N(0, 9 sigma^2 I) on the active coefficients and a Bernoulli(10/p) model prior
-% on all 2^p models; SMC-BVS uses the g-prior with g = n and a unit ridge, BB(1, p), and models of size at most K.
+% SMC-BVS: the paper's Sec. "Priors and posterior" (paper_smcbvs/sections/01_model.tex): "the coefficients of the
+% other predictors are zero" and "The posterior over models ... S in Omega".
+% Differences, not printed: ASI uses N(0, 9 sigma^2 I) on the active coefficients, a Bernoulli(10/p) model prior on
+% all 2^p models and p(sigma^2) propto sigma^-2; SMC-BVS uses the g-prior with g = n and a unit ridge, BB(1, p),
+% models of size at most K, and IG(0.01, 0.01) on the variance.
 ASI is the adaptive MCMC sampler of \citet{GriffinLatuszynskiSteel2021}, the paper the design of our data simulation
 follows, and it samples the same kind of posterior over models as SMC-BVS.
 
