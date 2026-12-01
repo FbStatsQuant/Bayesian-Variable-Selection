@@ -1091,3 +1091,4 @@ outward-facing; every decision tagged "(overnight)"; morning brief for the owner
 - New Opus lead in Theory. Phase 1 (formalization, assumptions, audit and verification): Fable 5.2 (Claude Work) + Astra 6.2; independent check via the HQ API; Sonnet full-text citation checks; read-only Engineering diagnostics through HQ; ends with an owner approval of the statement, assumptions and proof plan.
 - Phase 2: provers Fable 5.2 (Claude Third) + Astra vs council Astra + Fable + Neon; the Theory manager judges, nitpicking forbidden. Phase 3: Lean Department.
 - SMC-THM continues for Theorem 4 only.
+- Owner, same evening: Theorem 5 first. SMC-THM (Theorem 4) is paused until THM5 phase 2 is locked; then Theorem 4 resumes.
