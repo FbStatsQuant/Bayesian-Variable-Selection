@@ -46,7 +46,7 @@ steps. At each step every particle makes one \emph{sweep}: it visits every predi
 whether to add or drop it. One sweep of one particle thus compares $10^6$ pairs of models, and each fit of
 Table~\ref{tab:scale} moved $40{,}000$ particles through $19$ to $47$ sweeps. The fit at $\mathrm{SNR}=3$, with
 $47$, took $3.11$ hours from its start to the selected model ($2.94$ computing and $0.17$
-waiting, as defined there) and $496$ processor-hours; the four fits took $2.2$ to $3.1$ hours and $204$
+waiting) and $496$ processor-hours; the four fits took $2.2$ to $3.1$ hours and $204$
 to $496$ processor-hours each. A \emph{processor} is the cluster's unit of billing, two
 per physical core; one machine has $192$.
 
@@ -212,7 +212,7 @@ $\sqrt{\log p/n}$ is $0.166$, so the true coefficients lie
 between $1.00$ and $1.50$ in absolute value at $\mathrm{SNR}=3$ and between $0.33$ and $0.50$ at $\mathrm{SNR}=1$.
 The data set at $\mathrm{SNR}=3$ is fitted twice: first with the columns as generated, the ten true predictors being
 the first ten, then with the columns shuffled, so that the ten are scattered among the $10^6$. We report the
-shuffled fit; the other is in the note to Table~\ref{tab:scale}. Levels $\mathrm{SNR}=2$, $1.5$ and $1$ follow,
+shuffled fit. Levels $\mathrm{SNR}=2$, $1.5$ and $1$ follow,
 with the columns shuffled, each only if the one before ran without a failure of the computation and the budget of
 $3{,}000$ processor-hours still covers $700$ more; if either fit at $\mathrm{SNR}=3$ fails, the test stops and is
 reported. Two further levels in the plan, $1.25$ and $0.5$, were not run. A fit succeeds, as before, when it selects
@@ -255,32 +255,18 @@ ten true predictors; the fit at $\mathrm{SNR}=1$ did not.
 % 7,903 s exactly); the caption says so.  Anchor of note b: the column "exact".
 \begin{table}[!htb]\centering\small
 \caption{One data set per SNR level, $n=500$, $p=10^6$, columns shuffled. Found: true predictors selected, of $10$. Exact: the
-selected model is the true one. Times in hours, each rounded on its own, from the start of the data job to the selected predictors (an idle
-gap after a data job run in advance is left out): computing, when at least one job of the fit was running, reading
-and checking input files included; waiting, the rest, in the cluster's queue or held until the pilot's result is
-checked. Processor-hours: processors times hours, over all jobs of the fit.}\label{tab:scale}
-\begin{tabular}{@{}lccccccc@{}}
+selected model is the true one. End to end: from the start of the data job to the selected predictors (an idle
+gap after a data job run in advance is left out). Processor-hours: processors times hours, over all jobs of the fit.}\label{tab:scale}
+\begin{tabular}{@{}lcccc@{}}
 \toprule
-& & & & \multicolumn{3}{c}{time (hours)} & \\
-\cmidrule(lr){5-7}
-SNR & found (of 10) & false positives & exact$^{b}$ & waiting & computing & end to end & processor-hours \\
+SNR & found (of 10) & exact & end to end (hours) & processor-hours \\
 \midrule
-3$^{a}$ & $10$ & $0$ & yes & $0.17$ & $2.94$ & $3.11$ & $496$ \\
-2   & $10$ & $0$ & yes & $0.01$ & $2.34$ & $2.35$ & $384$ \\
-1.5 & $10$ & $0$ & yes & $0.04$ & $2.67$ & $2.71$ & $431$ \\
-1   & $1$  & $0$ & no  & $0.34$ & $1.85$ & $2.20$ & $204$ \\
+3   & $10$ & yes & $3.11$ & $496$ \\
+2   & $10$ & yes & $2.35$ & $384$ \\
+1.5 & $10$ & yes & $2.71$ & $431$ \\
+1   & $1$  & no  & $2.20$ & $204$ \\
 \bottomrule
 \end{tabular}
-
-\smallskip
-\parbox{\linewidth}{\footnotesize $^{a}$\,The same data with the columns as generated: found $10$, false
-positives $0$, exact yes; $2.82$ hours end to end, $404$ processor-hours.\quad $^{b}$\,Posterior probability of the
-true model, estimate (upper bound): $0.250$ ($0.335$) at $\mathrm{SNR}=3$, $0.359$ ($0.463$) at $2$, $0.213$
-($0.294$) at $1.5$, and $5.1\times10^{-21}$ ($5.3\times10^{-21}$) at $1$, where the selected model has $0.699$
-($0.720$). The estimate takes the share of all final particles on the highest-scoring model as that model's
-probability; the exact scores give any other model's probability relative to it. The bound divides the model's
-weight, the exponential of its score, by the total weight of the models the sampler kept, not of all models; that
-total is the smaller, so the bound holds whatever the sampler missed.}
 \end{table}
 
 % SOURCES.  Layout: clusters packed by lowest index (partition.cpp:232-233), so with the columns as generated
@@ -313,17 +299,3 @@ total is the smaller, so the bound holds whatever the sampler missed.}
 % probabilities 0.1390 (result/result.json pip.true_pip).  Link to Section 1: its text says recovery switches on
 % between SNR 1 and 2 (16 settings, grid 0.5, 1, 2, 3; SMC-BVS 0 of 400 at SNR 1, tables/brief_exact.tex); here exact
 % at 1.5, not at 1, one data set per level, 1.25 not run.
-\paragraph{What a success does and does not show.} With the columns as generated the ten true predictors are
-the first ten columns, and the map put all ten into one group, whose models are all scored
-exactly, the true model among them; that success is then partly the map's work. Hence
-the shuffled fit: there the ten are spread over three groups, so no group holds the true model and the sampler
-has to assemble it. It did so in every island: each of the $16$ gave every one of the ten an estimated probability
-of $1$. The map still helps: it groups predictors by correlation, wherever their columns are.
-When a fit misses the true model, the two scores say which part failed: if the true model scores higher the search
-missed it; if not, the posterior itself prefers another model at that signal. The fit at $\mathrm{SNR}=1$ is the
-second case. It selected a single predictor, one of the ten true ones; none of the other nine reached an estimated
-probability of $0.14$. The true model scores $46.4$ lower, on the log scale, than this one-predictor model, so the
-posterior gives it about $10^{-20}$ times the probability (note b of Table~\ref{tab:scale}). Both scores are exact,
-so no better search would change this comparison: the miss is a limit of these data at this signal, not of the
-search. This agrees with Section~\ref{sec:sim}, where recovery switches on between $\mathrm{SNR}=1$ and $2$; here,
-with one data set per level, it does so between $1$ and $1.5$.
