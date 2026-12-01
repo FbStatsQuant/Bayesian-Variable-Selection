@@ -885,3 +885,13 @@
 - HQ addendum (owner: API credits replace subscription usage): independent line check of the NEW bounds (Thm 4 variance/simultaneous; Thm 5 particle-rate form) done by HQ via API (Fable batch), not by a subscription agent. Paths sent to HQ (A2_DERIVATION.md, T5_CHECK.md l.25/l.33 @ 5da5e5ee). Makers, council, Sonnet checkers unchanged. HQ confirmed receipt of LOCK v1.1 (Writing + Lean have go).
 - SMC-THM R1 started. Draft 0b7a8317 superseded by 2f9c39c6: four maker corrections found by Astra, ruled RELEVANT and fixed; CITATIONS.md now has DOIs, none paywalled. Council seats spawned (Fable 5.2 on Claude Third, Astra 6.2 on codex, Neon on gemini-4-neon high) and steered to review 2f9c39c6. Three fresh Sonnet 5.5 citation checkers (C1 Chatterjee–Diaconis 2018, C2 Marion–Mathews–Schmidler 2023, C3 Chopin 2004), one per source, reading each paper in full.
 - HQ API line check DONE (Fable batch msgbatch_01UEqhxb…, on astra 5da5e5ee; reports in _local/hq/smcthm_api1/). T4a variance, T4b simultaneous PIP, T4c HPM, T5c one-stage converse and EX1 all OK. T5r particle-rate form: MINOR ×2 (localised 1_𝒜·min(1,·) form; TR example is existence only), plus the EX1 A4/A5 normalisation note. Ruled RELEVANT; held for the consolidated R1 revision so the draft does not change under the council.
+- SMC-THM R1 so far:
+  - Citations: C2 and C3 CONFIRMED. C1 has 1 NOT CONFIRMED: the DRAFT overstates Chatterjee–Diaconis Thm 1.1 by omitting its tail terms and the concentration condition. RELEVANT, together with a hedge in PLAIN.
+  - Council-Astra: CA-1..CA-7, 6 RELEVANT and 1 NITPICK, all in RULINGS.md @ c919c9cf:
+    - necessity under the launch convention;
+    - islands R left out of the escape list;
+    - the step-1 rescaling gap;
+    - the mid-sweep first-departure gap;
+    - the C–D citation;
+    - PLAIN calling (SC) "checked/refuted".
+- HQ forwarded Engineering's START_MASS_2026-12-01 (_local/engineering/reports/). On 25 data sets log π₀(S₀) ranges from −0.7 to −76, the start mode misses 1–10 truths, and S₀ is still recovered at π₀ ≈ 1e−18. π₀ depends on column order: 1M SNR 3 gives 0.37 in index order and ≈1e−10 shuffled, with the same posterior. So (SC) fails in essentially all our simulations. Sent to Council-Fable and Council-Neon (steer, in R1) and to Council-Astra (R1 addendum, item 2 only). It goes to the makers in the consolidated R1 message. HQ will raise a research item on the final-temperature moves with the owner; no action until he decides.
