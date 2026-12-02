@@ -1,0 +1,1 @@
+| 2026-11-17 | F1M_pilot (1 fits, 20 tasks; dry run 2026-11-17T13:32:37Z) | 1M pilot fit (P10; HQ P9 GO 11-17; MANIFEST_CELLS pilot rule Sol F7: rep 1 iff the frozen configuration is unchanged afterwards); expected ≈ 450 core-h, stop at ≈ 675 | (from submissions.jsonl) | 1816.0 | — | generated |

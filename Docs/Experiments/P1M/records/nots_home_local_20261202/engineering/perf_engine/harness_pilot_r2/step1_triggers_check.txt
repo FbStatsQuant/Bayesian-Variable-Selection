@@ -1,0 +1,15 @@
+json keys identical: TRUE  nested summary keys identical: TRUE 
+rds top-level names identical: TRUE 
+extra names added: triggers_by_tier  removed:  
+non-volatile diffs outside extra: 1 
+non-volatile diffs in shared extra: 0 
+json non-volatile diffs: 1 
+List of 1
+ $ :List of 7
+  ..$ E1                : logi FALSE
+  ..$ E2                : logi FALSE
+  ..$ E3                : logi FALSE
+  ..$ forced_pilot_steps: logi FALSE
+  ..$ grid_failure      : logi FALSE
+  ..$ grid_unconverged  : logi FALSE
+  ..$ local_limit       : logi FALSE

@@ -1,0 +1,37 @@
+OFFLOADED_group2 - files below were copied to Owls, verified (sha256sum -c vs NOTS manifest, sizes), then deleted from NOTS.
+date: 2026-11-18   NOTS dir: /home/fb31/SMC_Engineering_Department/scripts/T5_1e5
+Owls destination: /home/fb31/SMC_Engineering_Department/records/hygiene_1117/group2/home/T5_1e5/   (manifest: /home/fb31/SMC_Engineering_Department/records/hygiene_1117/group2_manifest_nots.tsv)
+sha256  bytes  path-relative-to-NOTS-dir
+427a3c21b1dc5fb4dc47e056937392c654a9bc2541c25121dace66244589443a  4888  a.out
+49f81a0b4ed9fac51e27e2b1a94046ab68ce5614b512449aa859883c8681dbec  2130672  bin/smcbvs4
+c7df7a1b3199bb7bcf2f7f3173a7fd05bcdcb365099a5bb6ab8b7c0e04cebe89  2154344  bin/smcbvs4_isa_check
+3ece68fea5fd8738ef0bc840683574e593ee070bdf9b8c340207e85d5a10ba1f  141  bin/smcbvs4_isa_check.sha256
+e515fdd080e3eb4b495fd1c9c58c442050d1dd0f9cc8df314ada1cc5472ce02a  131  bin/smcbvs4.sha256
+62d6ef171140fa43aa3c4765b81d55de614d4d4c68923b29ae77ee93f29e5538  982856  bin/v4_bench_island
+6b26eab1ef122cf45f0973279e8ec07eb93001a04d0e9a65d5b1ed395b9c178f  1006808  bin/v4_bench_island_isa_check
+ba7124937ab7b29698c0d7099cc6e408c09c7071f69da9d763b6f6977ad24f21  1027392  bin/v4_bench_island_portable
+3369fca99f1135bf612d81f93cce7bff6c291b0c73bdbd5d968d283844633c84  2045  build.sh
+204caec9764701bbe7ae18319f294ec0530a51554470cbc92ecfa2f6a99dfdad  38509  build_stdout.log
+5b7792db150c92733fa1ff51a182c934caba30bff44e36f6647a40f77fcf07ae  871  env.sh
+e6c21e8d260fe71882debdb339d2402a2ca7648529bc2303f48649bce0380017  3  fit_rp.txt
+26a33dc835936f6af3654f55abdcbccc75609ea078f001ff13f996438af6a62f  253  ledger_row.md
+5c90b17197f25bc98f5f8054d61f6b277ffc1a74359c80df3faf662096008527  897  manifests/5-AR-n200-r01-V-s1/calibrate.json
+e1f2a668a094608bed8224756bfa9f8ba018e0092f4e7c8ae2f0c84f06a96681  834  manifests/5-AR-n200-r01-V-s1/eval.json
+97830ac08d1000d22a18beb40bfd7899ad17abda49f5a1225b7b0d31ce780886  582  manifests/5-AR-n200-r01-V-s1/gen.json
+1a44fea917b627058608841445632a75d24a4bed6d25b1e989b3fc64419f681c  995  manifests/5-AR-n200-r01-V-s1/island.json
+88f2de9e1aafa863ec61c3a9aace60b2c8a1831e377aedee76f76dba28a2a753  2665  manifests/5-AR-n200-r01-V-s1/merge.json
+45c81df0866a77a2b2ec55b31cc3e6037990962b57b58928f65312e820cdc09c  717  manifests/5-AR-n200-r01-V-s1/post.json
+d7a1e5c1ca525e6c9a62201c0af7147a3ae026f00d1563b0128b05854917ed75  790  manifests/5-AR-n200-r01-V-s1/prep.json
+cbb0e0ebc2ff28f9e4e35feee55b769bd8b35bfa3c5132b15f740cde500b0431  792  manifests/5-AR-n200-r01-V-s1/setup.json
+1ac303eb60b06b57163b6c38240eed5c1b031dc890ceeb18f960b51c67a37a75  4858  p1m_manifest.py
+ce8e66a0d7ad66a177f64b9ce40b6ad4c3bc7d931e365742b37d07c822a917ee  14535  p1m_stage_cost.py
+a4ea1b4c5833769858e5b634e5cb647172eb9150287219f9491a55c422d0e41e  1676  plan.resolved.json
+1f08526c48fd4a563737499121093fdcc3f966802320e3299f6171ce362527f1  1055  run_manifests/5-AR-n200-r01-V-s1.json
+b819c2ca97f454e467122100ab5e3cd1827f57d2b8e275dbd13da12bebe54181  2103  SHA256SUMS
+154800e28b9ecee57bd892f984b9171377b08f5938c8fc80d572bdc6fc759531  2435  stage_calibrate.sbatch
+e926f70ba6d3b9713b7156b770c34aa8b33ebdb225c8e9dc5c82011db339eb9e  2778  stage_eval.sbatch
+502df283259728a8f291512c6411353501765cb4263675724c0304648b58e765  2865  stage_isa_check.sbatch
+88136440008882a4f0b0264046286b1c6c18b4a66d4fd1a699f90b0030800dd7  2436  stage_islands.sbatch
+63dbb5c99d1d9f084e42748439c7a25e01a3b61cf58f483d37b32f11e965011b  2358  stage_merge.sbatch
+9fed3601899917eaf40af2903b5d1ca5ec3c55f9793ecae7a68e5493a3cb9e27  2860  stage_setup.sbatch
+2f1b76d9e5b0cd1526c7b6140fa356445273401c7fb6056dfb992020f288a9cc  2707  submit.sh

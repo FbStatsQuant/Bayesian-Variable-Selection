@@ -1,0 +1,10 @@
+OFFLOADED_theory - the files of this tree were copied to Owls, verified by SHA-256 (fresh NOTS hash == Owls copy, sha256sum -c), then deleted from NOTS. Theory sign-off: D5 section of NOTS_HYGIENE_INVENTORY.md (Theory Dept manager, 2026-11-18).
+date: 2026-11-18   NOTS tree: /scratch/fb31/w3scale   files deleted: 1525   bytes: 452568936
+Owls copy: /home/fb31/SMC_Engineering_Department/records/W3-SCALE/w3scale (kept there; Engineering records)
+Owls checksums (NOTS-computed): /home/fb31/SMC_Engineering_Department/records/W3-SCALE/SHA256SUMS_nots.txt
+Fresh verification manifest: /home/fb31/SMC_Engineering_Department/records/hygiene_1117/theory_manifest_nots.tsv (path, bytes, mtime, sha256 per file)
+KEPT on NOTS: code/v32dev_6866f57/ (S31, 28 files, until HQ confirms G0 closed); its Owls copy is verified too.
+
+PARTIAL (2026-11-18 07:23Z): 391 files (1,899,907 B) were NOT deleted (Permission denied: read-only mode 555 runs/*/scripts dirs); verified on Owls. List: /home/fb31/SMC_Engineering_Department/records/hygiene_1117/theory_prep/NOT_DELETED_permission_denied.tsv . Plus the 28 kept S31 files.
+
+COMPLETED (2026-11-18, second pass): the 391 files listed above as PARTIAL were deleted after chmod u+w on their read-only directories. Only code/v32dev_6866f57 (S31, 28 files) and its parent dir code/ remain.

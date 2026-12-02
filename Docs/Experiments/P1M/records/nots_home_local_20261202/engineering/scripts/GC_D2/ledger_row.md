@@ -1,0 +1,1 @@
+| 2026-11-20 | GC_D2 (1 fits, 20 tasks; dry run 2026-11-20T21:23:27Z) | gated (G-C / 1M; option D RESUBMISSION after the setup TIMEOUT of GC_D, HQ ruling d99c67b4: setup 4:00 [one-off exception to the 2-h norm], calibrate 2:00, islands 2:30 / 80G, merge 3:00, eval 1:00; fit, seed, arm and code unchanged) | (from submissions.jsonl) | 4328.0 | — | generated |

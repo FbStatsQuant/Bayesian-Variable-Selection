@@ -1,0 +1,5 @@
+OFFLOADED_theory - the files of this tree were copied to Owls, verified by SHA-256 (fresh NOTS hash == Owls copy, sha256sum -c), then deleted from NOTS. Theory sign-off: D5 section of NOTS_HYGIENE_INVENTORY.md (Theory Dept manager, 2026-11-18).
+date: 2026-11-18   NOTS tree: /scratch/fb31/theory_w3   files deleted: 1858   bytes: 3015990
+Owls copy: /home/fb31/SMC_Theory_Department/records/theory_w3
+Owls checksums (NOTS-computed): /home/fb31/SMC_Theory_Department/records/SHA256SUMS_theory_w3_nots.txt
+Fresh verification manifest: /home/fb31/SMC_Engineering_Department/records/hygiene_1117/theory_manifest_nots.tsv (path, bytes, mtime, sha256 per file)

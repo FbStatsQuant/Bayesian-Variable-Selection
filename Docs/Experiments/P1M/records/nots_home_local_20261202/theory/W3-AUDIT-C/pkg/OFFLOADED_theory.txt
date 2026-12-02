@@ -1,0 +1,6 @@
+OFFLOADED_theory - the 20 files of this tree (W3-AUDIT-C pkg: scripts + data) were copied to Owls, verified by SHA-256 (fresh NOTS hash == Owls copy, sha256sum -c), then deleted from NOTS.
+date: 2026-11-18   NOTS tree: /home/fb31/SMC_Theory_Department/W3-AUDIT-C/pkg   files deleted: 20   bytes: 7614405
+Owls copy: /home/fb31/SMC_Theory_Department/records/w3_audit_c/home_pkg
+Owls checksums (NOTS-computed): /home/fb31/SMC_Theory_Department/records/w3_audit_c/SHA256SUMS_w3_audit_c_nots.txt
+Fresh verification manifest: /home/fb31/SMC_Engineering_Department/records/hygiene_1117/theory_manifest_nots.tsv
+(Deleted in a second pass after chmod u+w on the read-only pkg directories.)

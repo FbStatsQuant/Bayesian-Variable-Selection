@@ -1,0 +1,4 @@
+OFFLOADED_rerun2400 - the rerun2400 files of this tree (rerun finished, HQ accepted the verdict) were copied/verified on Owls by SHA-256 (fresh NOTS hash == Owls copy), then deleted from NOTS.
+date: 2026-11-18   NOTS tree: /home/fb31/SMC_Engineering_Department/scripts/rerun2400   files deleted: 90   bytes: 3929682
+Owls copy: bundle: /home/fb31/SMC_Engineering_Department/staging/rerun2400/bundle_20261118/ (70 files, SHA256SUMS verified) + /home/fb31/SMC_Engineering_Department/records/rerun2400/home_scripts_extra/ (20 files: compile caches and run/ config files)
+Manifest (path, bytes, mtime, sha256, Owls path): /home/fb31/SMC_Engineering_Department/records/hygiene_1117/rerun2400_manifest_nots.tsv

@@ -1,0 +1,7 @@
+OFFLOADED_group2 - files below were copied to Owls, verified (sha256sum -c vs NOTS manifest, sizes), then deleted from NOTS.
+date: 2026-11-18   NOTS dir: /home/fb31/SMC_Engineering_Department/scripts/wp3_l5
+Owls destination: /home/fb31/SMC_Engineering_Department/records/hygiene_1117/group2/home/wp3_l5/   (manifest: /home/fb31/SMC_Engineering_Department/records/hygiene_1117/group2_manifest_nots.tsv)
+sha256  bytes  path-relative-to-NOTS-dir
+c82198dc3dc85d056cc83bb6bbddf269176a9f87b2c48ba2857a256c32a55d68  4864  a.out
+4e742a01a4b47b31db9c6e659d4088359600cc7aa49eb4c65b72342b70d89656  3822  l5_1e6.sbatch
+3d68c45839d8ac497689fdae5d8db637a422d8f36a217269b509838bca5637f5  197  SHA256SUMS

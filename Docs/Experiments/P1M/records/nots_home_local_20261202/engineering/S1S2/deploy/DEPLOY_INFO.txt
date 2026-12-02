@@ -1,0 +1,5 @@
+deployed_utc: 2026-11-27T13:47:29Z
+source: commit 93301b1ca115ef37e5b1d82d62f21dbdfa1d0083
+core: /home/fb31/Bayesian-Variable-Selection/_local/engineering/ext/smcbvs_core@7100bb3b (tag method-v3.1.1-listpip, commit 15a6d841, core tree 61b0a582)
+manifest: MANIFEST.sha256 (every file except itself and DEPLOY_INFO.txt; .cpp_cache excluded)
+manifest_sha256: 29f1e50d6fa743a9eb217086438b01e285be03126294f8d61b32dc3bb2544001

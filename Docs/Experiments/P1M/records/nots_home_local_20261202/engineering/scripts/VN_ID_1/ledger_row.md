@@ -1,0 +1,1 @@
+| 2026-11-19 | VN_ID_1 (1 fits, 20 tasks; dry run 2026-11-19T17:19:14Z) | gated (HQ 4a47e8a4: F2 default-N identity check, one V fit = the overlap W0 V2 configuration) | (from submissions.jsonl) | 46.7 | — | generated |

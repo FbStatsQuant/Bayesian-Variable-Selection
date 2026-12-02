@@ -1,0 +1,1 @@
+| 2026-11-20 | RG_T6 (1 fits, 1 tasks; dry run 2026-11-20T12:38:13Z) | gate T6 at 1e5 (G-C item): restart by REAL kills (WP7 O4); one island of GB_G1a inputs; t6_only (HQ H-40) | (from submissions.jsonl) | 72.0 | — | generated |

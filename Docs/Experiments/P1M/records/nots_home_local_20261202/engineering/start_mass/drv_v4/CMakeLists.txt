@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.20)
+project(start_mass_v4 LANGUAGES CXX)
+set(V4_TESTS OFF CACHE BOOL "" FORCE)
+add_subdirectory(${ENGINE_DIR} engine_v4)
+add_executable(start_mass_v4 start_mass_v4.cpp)
+target_compile_options(start_mass_v4 PRIVATE ${V4_BIT_FLAGS})
+target_link_libraries(start_mass_v4 PRIVATE v4_bit)

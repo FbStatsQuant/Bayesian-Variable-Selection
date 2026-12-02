@@ -1,0 +1,28 @@
+OFFLOADED_group2 - files below were copied to Owls, verified (sha256sum -c vs NOTS manifest, sizes), then deleted from NOTS.
+date: 2026-11-18   NOTS dir: /home/fb31/SMC_Engineering_Department/scripts/T6_1e5
+Owls destination: /home/fb31/SMC_Engineering_Department/records/hygiene_1117/group2/home/T6_1e5/   (manifest: /home/fb31/SMC_Engineering_Department/records/hygiene_1117/group2_manifest_nots.tsv)
+sha256  bytes  path-relative-to-NOTS-dir
+f3fd3ade4c606e9812cfbe34ef73f0aea4a73e163b439a857e3837cdb499e5f6  4888  a.out
+611281fca288171570e2ee7df5684bdae7a505e0ff19a898699fac1db4983c72  2208328  bin/smcbvs4
+c59ac1929d4e7940b4e843b0cc16b6fb9dd41aa898d07e6b471843bd91f3f867  131  bin/smcbvs4.sha256
+66c75f543121a0630a995130c130151d5fd55404601c5e9fa396d05e5f2a7028  1061  build.sh
+77044ceca71581e9c29c243b058b0527068f02f98a34b32b020bdbae491e6d14  20106  build_stdout.log
+19e7fe789cdf033e61d4f7f1fad383ab6b5b65b9dc28b1a1be404d82f7e98d1b  871  env.sh
+e6c21e8d260fe71882debdb339d2402a2ca7648529bc2303f48649bce0380017  3  fit_rp.txt
+853e0d0afbecf4100a2e40ffdf06ed2c2852100cbb31d782d00e839e2236c26e  240  ledger_row.md
+c8f6eee34a55b365bc7b1e90742ac2f9f0029e3c2a211670bbad90a9565561d7  896  manifests/5-AR-n200-r01-V-s1/calibrate.json
+6b1b8a3ae8e2daf7c23c56d2f60ff87d73a50d307ae581aeb5167776edbbebee  833  manifests/5-AR-n200-r01-V-s1/eval.json
+4bac8a7a0546706e7fa4616a82fbfb1e5966aaf2fba83b57ac7d49c5b8635cb5  581  manifests/5-AR-n200-r01-V-s1/gen.json
+985e7e163447742fb9390844348d9071a71c8a9d93827599837c56be6012a073  994  manifests/5-AR-n200-r01-V-s1/island.json
+3f8d5472c4cb7d8a3befe13e8565ba0aa14d35afff4438e42a80c1d496d4a424  2664  manifests/5-AR-n200-r01-V-s1/merge.json
+d80d162eaa8079ae461ccdb21b2fa3bd6e24c5f0caed2f2178bff1b04f2ebb45  716  manifests/5-AR-n200-r01-V-s1/post.json
+7fd0cc1ebd667954aa1a16c11588dba87d987c8bbc5c02705a3978b193388b71  789  manifests/5-AR-n200-r01-V-s1/prep.json
+547497a98400867f1b69624c4cc5bfd82c5a763ba492ebe084b6e43dbd8ce787  791  manifests/5-AR-n200-r01-V-s1/setup.json
+1ac303eb60b06b57163b6c38240eed5c1b031dc890ceeb18f960b51c67a37a75  4858  p1m_manifest.py
+ce8e66a0d7ad66a177f64b9ce40b6ad4c3bc7d931e365742b37d07c822a917ee  14535  p1m_stage_cost.py
+c12df8bd1ffb8bac7e14a5773a6cf0845e5080c058b7362df70b1bd0b96aa549  9133  p1m_t6.py
+047ab9768409714ddcf180e8b2f736419561fa35e4567b32c74d3e2163c3258b  1466  plan.resolved.json
+e50519ecc4873f3aa60e541bb062d3f3621f6d40ba1d7494ce196c65821ac048  1053  run_manifests/5-AR-n200-r01-V-s1.json
+e47d834048991fcfdf5fc624537558279b8c0647cd9696151b2bedbdb3676728  1745  SHA256SUMS
+f56eb838065860672bcfd5406e519aea11a8d2f500fa890065a06a0445587857  2333  stage_t6.sbatch
+9117cad4cdf0f4643d5e4053790dfcdd185df240270d90225011c16057cfc4bf  1711  submit_t6.sh

@@ -1,0 +1,5 @@
+OFFLOADED_group4 - build/code trees (regenerable from the repo commit) copied to Owls, verified (sha256sum -c vs NOTS manifest, sizes), then deleted from NOTS home.
+date: 2026-11-18   NOTS dir: /home/fb31/SMC_Engineering_Department/scripts/wp3_bench
+Owls destination: /home/fb31/SMC_Engineering_Department/records/hygiene_1117/group4/wp3_bench/   (manifest: /home/fb31/SMC_Engineering_Department/records/hygiene_1117/group4_manifest_nots.tsv)
+sha256  bytes  path-relative-to-NOTS-dir
+61524c2108daba733fa954a4513ee23c11f2f5bb8531cf6c014927962be0bacb  11624860  engine_v4_cd1a7e02.tgz
