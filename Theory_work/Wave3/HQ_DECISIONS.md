@@ -1097,3 +1097,8 @@ outward-facing; every decision tagged "(overnight)"; morning brief for the owner
 - The owner paused SMC to work on another project. All departments hold; nothing new starts; the Engineering HYGIENE 12-02 pass is postponed.
 - Open for the owner on resume: the Lean Theorem 1 (LOCK v1.1) statement sign-off (API fidelity OK); THM5 decisions 1-3 (route A) and GO for the static extended scan (a) and the S1/S2 logged re-run (b); papers to fetch (Hoeffding 1963 first, BLM 2013, YWJ 2016).
 - Deadlines: 1M inputs on NOTS scratch purge ~12-14 (a 903 re-run needs a decision by ~12-08); API key bvs-audit expires 12-11.
+
+## 2026-12-02: OWNER - v3 transition to the desktop
+- Owls (shared, out of memory and blocked often) is retired for agents. Every department gets a v3 thread on the owner's desktop: "no new work, just a flawless transition". SMC stays paused.
+- v3 threads launched (ids in HQ_NOW): Engineering (Claude Work), Theory, Writing, Lean (Claude Personal), all Opus 5.5 high, each in `C:\Users\felip\BVS-wt\<DEPT>` on its branch. Plan: `Docs/HQ/V3_TRANSITION.md`. Phase 1 (toolchain checks, TRANSITION_V3.md) now; phase 2 (read v2 thread, push unpushed Owls work, copy `_local/<dept>/` sha-verified, recreate schedules, retire v2) when Owls answers. An hourly watch pings HQ then.
+- Owner also ordered a Sonnet worker to organize the whole repo (branch `hq/repo-organize`, SAFE moves only, HQ merges) and an HQ Haiku transcriber of all his messages and rules ("everything has to be in the repo"). HQ holds the transcript on local branch `hq/owner-log` until the owner confirms publishing it in the public repo.

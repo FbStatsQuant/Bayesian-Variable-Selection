@@ -18,18 +18,29 @@ than this refresh are in git history.
 5. Simulation suite is S1 + S2 only. The p = 10⁶ project comes last.
 
 ## DEPARTMENTS / ACTIVE THREADS
-All departments run on the Owls environment `b18966a3-98dd-4510-a488-d5dfb1650daa`.
+From 2026-12-02 (owner order) all departments run as **v3 threads on the owner's desktop**, environment
+`1fde6176-4453-43b0-82cc-70fda5110037`, project `9f3c29f1-84a2-4ede-ae7c-17ab9a0dc6a0`. Owls (shared, often out of
+memory) is retired for agents. The move is tracked in `Docs/HQ/V3_TRANSITION.md`.
 
 | thread | id | worktree | branch | manager model |
 |---|---|---|---|---|
-| SMC - Engineering | `mcp:launch:81cb86a5dee3bab7b1224fda192e57da97f15ffbd65a7b15c351bf4bb92291c0` | `/home/fb31/BVS-wt/P1M` | `exp/P1M` | Opus 5.5 (Claude Work) |
-| SMC - Theory | `mcp:launch:9b7e3aec8c798b6db80b42cfd9a4c8a8235538d4ae909a408a45a6c955c7b3b9` | `/home/fb31/Bayesian-Variable-Selection/_wt/THEORY-DEPT` (old path symlinked) | `dept/theory` | Opus 5.5 (Claude Work), from 11-28 |
-| SMC - Writing | `mcp:launch:3533e1d6e710c91c7fe41094cfbeec715ffc82883e32a6386d64d9b4845b06e5` | `/home/fb31/Bayesian-Variable-Selection/_wt/WRITING` (old path symlinked) | `writing/main` | Opus 5.5 (Claude Work), from 11-28 |
+| SMC - Engineering v3 | `mcp:launch:5d79e41272f8ca580cbdaaebea7667b2e3c37444d0fad4162dc3e7f7c7fc06d3` | `C:\Users\felip\BVS-wt\ENGINEERING` | `exp/P1M` | Opus 5.5 high (Claude Work) |
+| SMC - Theory v3 | `mcp:launch:5dbc121f665e7cb72c39a48e09b2c4dd47f4bec1e90e1bfc6edf0b89a7aa718a` | `C:\Users\felip\BVS-wt\THEORY` | `dept/theory` | Opus 5.5 high (Claude Personal) |
+| SMC - Writing v3 | `mcp:launch:1916899cee44dc86f42630fdfef58ae559d12fd1e4f8818eb267a02e7a34705a` | `C:\Users\felip\BVS-wt\WRITING` | `writing/main` | Opus 5.5 high (Claude Personal) |
+| SMC - Lean v3 | `mcp:launch:a2b1bd3c5f64df3b995318a546e95f39047aed5512c82d19251e8d30900478fe` | `C:\Users\felip\BVS-wt\LEAN` | `lean/thm1` | Opus 5.5 high (Claude Personal) |
+
+Retiring v2 threads (Owls environment `b18966a3-98dd-4510-a488-d5dfb1650daa`): Engineering
+`mcp:launch:81cb86a5dee3bab7b1224fda192e57da97f15ffbd65a7b15c351bf4bb92291c0`, Theory
+`mcp:launch:9b7e3aec8c798b6db80b42cfd9a4c8a8235538d4ae909a408a45a6c955c7b3b9`, Writing
+`mcp:launch:3533e1d6e710c91c7fe41094cfbeec715ffc82883e32a6386d64d9b4845b06e5`, Lean
+`mcp:launch:4f9b6721d3caf4636d98bcc82548cbd4a201474fb3eac1ffa2b84dbaeae69338`. The owner settles them himself.
 
 - **HQ:** `mcp:4f1a2e12-7ac4-4619-9128-1469ea92eb2e`, desktop environment `1fde6176-4453-43b0-82cc-70fda5110037`,
   Claude Work, Opus 5.5 high.
 - **Peer:** BNP Lean HQ, `mcp:0a4bc001-e5d5-40be-b36a-3d4f45984c49`.
-- No Lean department yet; Lean work belongs to Theory.
+- **HQ helpers (desktop):** Haiku transcriber (owner messages and rules → `Docs/HQ/OWNER/`, local branch `hq/owner-log`,
+  not pushed until the owner confirms publishing his messages in the public repo); Sonnet repo organizer
+  (branch `hq/repo-organize`, HQ merges).
 
 ## ACCOUNT ALLOCATION (owner sets; HQ relays to all managers)
 - **Manager threads:** as in the roster above (owner sets per department).
