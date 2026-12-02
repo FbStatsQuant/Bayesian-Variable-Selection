@@ -140,3 +140,14 @@ R11-4 own PDFs vs rule 11; R11-5 tracked data (riboflavin, W2-FAC-XA numerics, r
 deletions; D-4 department folder homes; ST-4 move live HQ files into `Docs/HQ/`; N-1 naming convention; E-1 `Others/`;
 T-1/T-2/T-3/T-6 tracked temp and output files and the `*.pkl/*.npz` ignore policy; L-1/L-2 links to never-committed
 files; I-3 READMEs for active department folders.
+
+## 5. HQ rulings (2026-12-02)
+
+The owner's order for this period is "no new work, just a flawless transition". So nothing in a department folder is moved or deleted while the v3 transition is open.
+
+- **R11-1:** the owner's e-mail is redacted in the tree: 5 files, including 4 in `Old_Projects/New_BVS_Headquarters` that the audit missed. Git history keeps it as the commit author; that is queued for the owner.
+- **R11-2, R11-3:** accepted as functional. New text avoids personal paths where it can.
+- **R11-4 (our own manuscript PDFs, public):** queued for the owner.
+- **R11-5 (tracked data):** kept. These are evidence for tickets and registry entries. No new ignore rule for `*.pkl/*.npz/*.RData`, because it could hide new records silently.
+- **D-2, D-3, T-1 (duplicates, `.rc_log_*`):** approved in principle. Done after the v3 transition closes, one department at a time, by that department on its own branch.
+- **ST-4, D-4, N-1, E-1, T-2, T-3, T-6, L-1, L-2, I-3:** keep as is. Revisit after the transition.
