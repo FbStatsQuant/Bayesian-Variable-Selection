@@ -31,6 +31,20 @@ Plan: `Docs/HQ/V3_TRANSITION.md` (main). SMC is PAUSED: no new work, nothing sub
 | Desktop Windows task "SMC Engineering offload pull" (hourly at :20, `D:\SMC_Engineering_Department\scripts\pull_desktop.ps1`) | Ready; last run 12-02 12:20 returned rc 4, presumably because Owls is down. Left enabled |
 | Children spawned | none |
 
+## NOTS home hygiene (HQ order 2026-12-02, after Phase 1)
+
+- Offloaded all of NOTS `~/SMC-BVS/_local` (engineering and theory: 9,215 files, 448 MB, 15 symlinks) to the desktop unit
+  `D:\SMC_Engineering_Department\records\hygiene_20261202_nots\home_local\`. Tar sha256 `f27b1abe…c573a3`. Every member
+  was re-hashed against the per-file manifest made on NOTS: 9,215/9,215, 0 missing, 0 extra, 0 mismatches.
+- Text records and diagnostic scripts not already in git (232 files): `records/nots_home_local_20261202/` (commit 1ce18192).
+- Freed on NOTS after a second sha re-check there. Tombstones are in `_local/{engineering,theory}/OFFLOADED_20261202.txt`,
+  plus an entry in NOTS `~/SMC-BVS/INDEX.md`. `_wt/` untouched.
+- The first free attempt aborted on its own guard: my temp manifest was counted as a new file. Nothing was removed in that attempt.
+- `_wt` has no branches with unpushed commits: `clone_e993ece2` has no refs (unborn master); `VN_e993ece2_code` is
+  detached at e993ece2, which is on `origin/exp/P1M-engine`.
+- Home quota went from 9,831M before to 9,899M after. `~/SMC-BVS` went from 962 MB to 514 MB. Meanwhile the owner's tooling
+  grew: `.t3` 4,227 MB, `.vscode-server` 2,569, `.codex` 1,071, `.claude` 796.
+
 ## Text records that exist only on Owls (Phase 2: copy into the repo)
 
 Source: `/home/fb31/Bayesian-Variable-Selection/_local/engineering/`. None of these is in git on any branch. They are
