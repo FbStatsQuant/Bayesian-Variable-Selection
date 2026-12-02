@@ -1,5 +1,7 @@
 # Operational facts: NOTS, Owls, transfers (as of 2026-11-02)
 
+> **Historical (2026-11-02 text).** The compute rules are now `POLICIES.md` section 6, which wins on any conflict. Index: `Docs/HQ/README.md`.
+
 Learned the hard way during campaigns 2 and New Campaign. The binding rules are in `Docs/HQ/RULES.md`; this page holds the facts and gotchas. The OPS tools are under `Scripts/Campaigns/2026-10-28_New_Campaign/ops/`.
 
 ## Hosts and access
