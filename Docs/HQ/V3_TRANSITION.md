@@ -68,3 +68,13 @@ HQ wakes each v3 manager when `ssh owls` works.
 - Children only if the setup needs them (Sonnet/Haiku), effort at most high.
 - Report to HQ (`mcp:4f1a2e12-7ac4-4619-9128-1469ea92eb2e`, environment `1fde6176-…`, `t3_thread_send` mode
   queue), at most 5 lines, at the end of each phase.
+
+## Status
+
+- **2026-12-02, Phase 1 DONE for all four departments:**
+  - Engineering: `exp/P1M` babb8fa4. Engine core and tests pass; the file watcher needs POSIX, so it runs on NOTS/Owls only. NOTS SMC home offload is sha-verified, and NOTS home is at 63% after HQ cleared old T3 runtimes (owner OK).
+  - Theory: `dept/theory` 177cec61. CI passes on the desktop; LOCK v1.1 merged to main at 581e3652.
+  - Writing: `writing/main` 179bf17a. Paper 102 pp and brief 9 pp build; the brief is pixel-identical to v13.
+  - Lean: `lean/thm1` 70e7a81a. Lean v4.35.0-rc2; `check.sh` passes in 32 min; no `.lean` file changed.
+- All managers and agents are on Claude Work (owner, 2026-12-02).
+- Phase 2 waits for Owls.
