@@ -25,9 +25,9 @@ memory) is retired for agents. The move is tracked in `Docs/HQ/V3_TRANSITION.md`
 | thread | id | worktree | branch | manager model |
 |---|---|---|---|---|
 | SMC - Engineering v3 | `mcp:launch:5d79e41272f8ca580cbdaaebea7667b2e3c37444d0fad4162dc3e7f7c7fc06d3` | `C:\Users\felip\BVS-wt\ENGINEERING` | `exp/P1M` | Opus 5.5 high (Claude Work) |
-| SMC - Theory v3 | `mcp:launch:5dbc121f665e7cb72c39a48e09b2c4dd47f4bec1e90e1bfc6edf0b89a7aa718a` | `C:\Users\felip\BVS-wt\THEORY` | `dept/theory` | Opus 5.5 high (Claude Personal) |
-| SMC - Writing v3 | `mcp:launch:1916899cee44dc86f42630fdfef58ae559d12fd1e4f8818eb267a02e7a34705a` | `C:\Users\felip\BVS-wt\WRITING` | `writing/main` | Opus 5.5 high (Claude Personal) |
-| SMC - Lean v3 | `mcp:launch:a2b1bd3c5f64df3b995318a546e95f39047aed5512c82d19251e8d30900478fe` | `C:\Users\felip\BVS-wt\LEAN` | `lean/thm1` | Opus 5.5 high (Claude Personal) |
+| SMC - Theory v3 | `mcp:launch:5dbc121f665e7cb72c39a48e09b2c4dd47f4bec1e90e1bfc6edf0b89a7aa718a` | `C:\Users\felip\BVS-wt\THEORY` | `dept/theory` | Opus 5.5 high (Claude Work) |
+| SMC - Writing v3 | `mcp:launch:1916899cee44dc86f42630fdfef58ae559d12fd1e4f8818eb267a02e7a34705a` | `C:\Users\felip\BVS-wt\WRITING` | `writing/main` | Opus 5.5 high (Claude Work) |
+| SMC - Lean v3 | `mcp:launch:a2b1bd3c5f64df3b995318a546e95f39047aed5512c82d19251e8d30900478fe` | `C:\Users\felip\BVS-wt\LEAN` | `lean/thm1` | Opus 5.5 high (Claude Work) |
 
 Retiring v2 threads (Owls environment `b18966a3-98dd-4510-a488-d5dfb1650daa`): Engineering
 `mcp:launch:81cb86a5dee3bab7b1224fda192e57da97f15ffbd65a7b15c351bf4bb92291c0`, Theory
@@ -43,9 +43,8 @@ Retiring v2 threads (Owls environment `b18966a3-98dd-4510-a488-d5dfb1650daa`): E
   (branch `hq/repo-organize`, HQ merges).
 
 ## ACCOUNT ALLOCATION (owner sets; HQ relays to all managers)
-- **Manager threads:** as in the roster above (owner sets per department).
-- **Task leads:** Claude Personal by default (the owner adjusts by usage). Engineering currently runs its leads (and
-  its Claude workers and reviewers) on Claude Third.
-- **HQ:** Claude Third (Opus 5.5 high, from 11-28; was Claude Work).
+- **Owner, 2026-12-02: every Claude manager and agent runs on Claude Work (`claudeAgent`)**: HQ, the department
+  managers, leads, workers, reviewers and Fable seats. Claude Personal and Claude Third are not used for SMC. Codex
+  seats stay on `codex`. Effort high at most.
 
 ## CODEX PACING LEVEL (owner sets): **1 (light pacing)** since 2026-11-16 late (owner: "let's have a surplus to burn when we actually need it"; Codex at 95% with the weekly reset in 6d20h). Previously 0.
