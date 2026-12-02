@@ -134,3 +134,4 @@
 - 2026-12-01 — HQ request: second non-vacuity instance with β* ≠ 0 (`nvTruthB`, `nonvacuous_signal`, `ThmD/NonVacuity.lean`):
   p = 2, Pₓ = N(0, I₂), β* = (√κ̄, 0), σ* = 1, s ≥ 1; all six assumptions and 0 < Var(xᵀβ*) = κ̄σ*². New declarations
   only; no statement, assumption or proved lemma touched.
+- 2026-12-02 — v3 transition Phase 1 (desktop, Git Bash): elan 4.5.0, Lean v4.35.0-rc2, mathlib cache (8915 files, 755 s); check.sh final PASSED in 1941 s at 68738284 (no .lean change; check.sh Windows fallback: no taskset, UTF-8 locale). `TRANSITION_V3.md`. Phase 2 waits for Owls.

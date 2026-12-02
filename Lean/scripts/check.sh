@@ -21,6 +21,9 @@ MAINS=("SmcBvs.thm_th_dist" "SmcBvs.thm_th_dist_window")
 ALLOWED="Classical.choice Quot.sound propext"
 NCPU="$(nproc)"; MAXCPU=$(( NCPU < 8 ? NCPU - 1 : 7 ))
 RUN=(nice -n 10 taskset -c "0-${MAXCPU}")
+# Windows / Git Bash (owner's desktop, v3): no taskset, and `grep -P` needs a UTF-8 locale. Linux is unchanged.
+if ! command -v taskset > /dev/null 2>&1; then RUN=(nice -n 10); fi
+[[ "${OSTYPE:-}" == msys* || "${OSTYPE:-}" == cygwin* ]] && export LC_ALL=C.UTF-8
 FAIL=0
 fail() { echo "FAIL: $*"; FAIL=1; }
 
