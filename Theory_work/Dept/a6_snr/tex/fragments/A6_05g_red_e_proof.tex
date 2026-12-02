@@ -1,0 +1,13 @@
+% TARGET: sections/05g_proof_M.tex l.521 at 0fd2cb7c; ACTION: replace substring
+% OLD: $\Corr(x_T)$. $b^{\mathcal C}_j$ and Assumption~\ref{a:th-id}(a)
+%%
+$\Corr(x_T)$. For Assumption~\ref{a:th-bs}, let Assumptions~\ref{a:th-gl} and~\ref{a:th-bs} hold for the full model.
+By~(a), $\varepsilon_{\mathcal C}$ is centred and independent of $x_{\mathcal C}$, so
+$\Var(\yr)=\Var(x_{\mathcal C}^\top\beta^{\mathcal C})+\sigma^2_{\mathcal C}$ and
+$\alpha_{\mathcal C}+x_{\mathcal C}^\top\beta^{\mathcal C}=\E[\yr\mid x_{\mathcal C}]$; likewise
+$\Var(\yr)=\Var(x^\top\bstar)+\sigs^2$ and $\alpha^*+x^\top\bstar=\E[\yr\mid x]$. The conditional mean given $x$ minimises
+the mean squared error over all square-integrable functions of $x$, and $\E[\yr\mid x_{\mathcal C}]$ is one of them. So
+$\sigma^2_{\mathcal C}=\E(\yr-\E[\yr\mid x_{\mathcal C}])^2\ge\E(\yr-\E[\yr\mid x])^2=\sigs^2$. Subtracting the two variance
+identities,
+$\Var(x_{\mathcal C}^\top\beta^{\mathcal C})=\Var(x^\top\bstar)-(\sigma^2_{\mathcal C}-\sigs^2)\le\Var(x^\top\bstar)\le\bar\kappa\,\sigs^2\le\bar\kappa\,\sigma^2_{\mathcal C}$.
+$b^{\mathcal C}_j$ and Assumption~\ref{a:th-id}(a)

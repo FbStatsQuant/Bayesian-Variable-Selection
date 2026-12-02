@@ -1,6 +1,7 @@
 # MASTER PROOF PLAN: Wave 2 (Lead-S, Lead-M, Lead-D) and the hand-off to Wave 3 (Lead-L) — Lead-A v1.0 LOCKED, 2026-11-28
 
 **Status: LOCKED v1.0 (2026-11-28). Plan Council PASSED at R3 (all seats ≥ 8.0 plan, 0 blocking); Manager rulings in `council/RESPONSE_R1.md`, `council/RESPONSE_R2.md`, `council/R3_TRIAGE.md`.** The statements proved here are those of `LOCKED_STATEMENTS.md` (= [LS]).
+**LOCK v1.1 note (Lead-K, 2026-12-01; this plan is otherwise left as locked at v1.0).** [LS] v1.1 replaces A6 (bounded effects, $b_j\le\bar b$) by the bounded signal-to-noise ratio $\operatorname{Var}(x^\top\beta^*)\le\bar\kappa\sigma_*^2$. Where this plan writes $\bar b$ or "the paper's A6 is [DIST] (A5)" (the L-DES and L-FLOOR rows of §1, S-1, S-3, M-5, D-1), read: on the density route, (E; $2\bar\kappa$) and (C; $16\bar\kappa/c_\psi$) come from L-DES(iv)′ on the event $\mathcal E_{\rm des}(q)\cap\mathcal E_0$, and [DIST] (A5) is not assumed; on the selection route, $\bar b:=\sqrt{\bar\kappa}/\varphi$ is derived from the new A6 and A7′(a), so $(E;2s^2\bar b^2)=(E;2s^2\bar\kappa/\varphi^2)$; the candidate A6 is inherited from the full-model A1 and A6. Details: `Theory_work/Dept/a6_snr/BRIDGE.md`, `CHANGES.md`.
 Paths are relative to `Theory_work/Wave3/` unless they start with `Theory_work/` or `Docs/`.
 Aliases: [P1] = T01/T02 `PROOF_v3.tex`, [P3] = T03 `PROOF_v2.tex` (both pinned under
 `Theory_work/Old_Projects/New_BVS_Headquarters/branch_snapshots/main@c4ef0dc/Docs/Theory/proofs/`);

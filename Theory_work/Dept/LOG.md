@@ -861,3 +861,109 @@
 - **Lead-Q DELIVERY — G1–G10 DEFINITIVE.** R2 fix-only: Fable 9.6 · Astra 9.7 · Neon 9.8; T1–T6 RESOLVED except Astra PARTIAL on T5 (explanation-only wording in PROOFS_FIXES_R2 G5(o); paper text correct; noted in status line). **Manager ruling: PASS** (T5 PARTIAL is doc-only, not a proof defect). Branch head c528ea6e (R2 reviews + status line only); merged --no-ff d72a06ba (parents 278ebec1 + c528ea6e); verified scope proofs_fix2/ only, no PDFs. Build 100 pp clean; patch ≡ apply_package.py --with-lock. LOCK CHANGE: G1(a) l.249, G1(b) l.453–454 (adds "a.s. all candidates retained for large n", by Lemma B.25(a)), G2 l.568–570 (wording; lemma not strengthened). Lead-Q closed. Report sent to HQ.
 - Lead-G VERDICT (branch e035bb89; 9 files, explore_growing_s/ only): overall **PARTLY, 80%**. D: PARTLY (s0 log(p∨n)=o(n) under energy U=O(s0 log n); s0=o(√n) under A6 alone). S(a): PARTLY/likely YES at target (65–75%, needs new D′ size lemma). S(b)/S1: PARTLY, NO at locked rate — s0=o(√(n/log n)), rate s0·r_n (80–85%). M1: inherits. Obstructions O1 (Prop LB: 1−Π(S0) ≳ s0/√n for every design — coded Beta-binomial + g=n; matches Rossell 2022), O2 (density under A6 alone fails s0≳√n), O3 (HPM fails s0≫√(n log p)). Route: A2′+ (proposed LOCK changes), D′ 8–10 d, S′(b)/S1′ ~8.5 d, S′(a) +2–3 d, M1′ 1 d; first step = line check of D′ step 4. Advisers AGREE-WITH-CHANGES, no OBJECT. **Manager ruling: ACCEPTED; merge.**
 - Lead-G DONE: merged --no-ff 9cca5555 (parents daa4cfaa + e035bb89); verified 9 files, explore_growing_s/ only. Advisers finished. Lead-G closed. Report sent to HQ. No Theory work running; Lean awaits HQ order.
+
+## 2026-11-28 — STAND DOWN (HQ, owner)
+- Owner decisions: A2 stays fixed in the paper; growing-sparsity backup proofs (D′/S′/M1′) parked as item 1 in Theory_work/FOLLOW_UPS.md on main — do not open; Lean planned next week on HQ order only.
+- Department idle: no leads, advisers or seats running (Lead-P, Lead-Q, Lead-G, Lead-B all closed). Nothing new started.
+
+## 2026-12-01 — NEW TASK: replace A6 by bounded SNR (owner order via HQ)
+- New A6: fixed κ̄>0 with Var(xᵀβ*) ≤ κ̄σ*² (replaces b_j ≤ b̄). Basis: HQ Fable review _local/hq/A6_REVIEW_2026-12-01.md (sha256 50d9b687…d8ca): A6 enters only via (E) ‖μ‖² ≤ nM_E, (C) ‖θ*‖² ≤ nM_C; selection equivalent under A7′(a); density needs bridge M_C = 16κ̄/c_ψ (UNVERIFIED).
+- Launched **Lead-K** (Fable 5.2 high on claudeAgent/Claude Work, worktree, branch dept/theory-a6snr, dir Theory_work/Dept/a6_snr/) + 1 Astra 6.2 adviser (audit + bridge line check + fix co-drafts). Council Handbook v2.0: Opus 5.5 + Sol 6.2 + Neon high, ≥8.5, ≤3 rounds, fix-only R2+, Fable arbiter. Deliverables: BRIDGE.md, full A6 dependency audit, minimal proof updates (CHANGES.md), LOCK v1.1 (built on v1.0.3 = v1.0.1+F16/F17+G1/G2, history recorded), paper fragments vs writing/main 0fd2cb7c. Report to HQ at lock (then HQ → Lean Dept, Thm 1).
+- Lead-K START: branch dept/theory-a6snr @ 8639d450, dir a6_snr/ (review copied, sha verified). Astra adviser running the A6 dependency audit (AUDIT_ASTRA.md). Bridge plan: E_0 = {sample var of xᵀβ* ≤ 2Var} via B1(a) Chernoff on S_0 → (E) M_E = 2κ̄; with A5 weak floor → (C) M_C = 8κ̄/c_ψ; selection: under A7′(a) new A6 ⇒ old A6 with b̄ = √κ̄/φ.
+- SCOPE ADDITION (second owner order 12-01 via HQ), same lock v1.1 + same council: Gaussian-noise memo _local/hq/GAUSS_JOINT_2026-12-01.md (sha256 171c611e…cbbd; HQ Fable+Astra AGREE): keep A1, A9′; (G-a) fix the post-A9′ "equivalence fails" remark (BLP + residual unique; only coefficients/support need a convention); (G-b) lock prose: A9′ = "candidates leave normal noise of constant variance", Grünwald–van Ommen = analogy only, Thm M = "best Gaussian linear approximation"; (G-c) line-check only of the unequal-variance counterexample (ϱ = 16/7, A(ϱ−1) > ½) → TRUE/FALSE/NEEDS-FIX, not in lock. Forwarded to Lead-K. Report both to HQ together at lock.
+- Lead-K AUDIT: no blocker. Lead + Astra (AUDIT_ASTRA.md: 67 grouped uses; 8 direct) agree all direct b̄ uses are producers of (E)/(C) (B1(c)/Prop B.9(b) → bridge; L-FLOOR Step 2 kept via b_j ≤ √κ̄/φ under A7′(a); [DIST] crosswalk reworded). C_sel, A7′(b), b_min, Thm M independent of A6. Constants: M_E = 2κ̄, M_C = M_E/g_0 = 16κ̄/c_ψ (g_0 = c_ψ/8), event E_des(q) ∩ E_0, failure bound unchanged; selection M_E = 2s²κ̄/φ². Consequential LOCK change: Cor M1 parenthetical — candidate A6 now inherited from full A1+A6 with same κ̄ (Var of BLP ≤ Var(xᵀβ*), σ_C² ≥ σ*²; Lemma R-M1(e)); Cor M1 still assumes it. **Manager: accepted (correct, direct consequence of the A6 change; council sees it marked).**
+- 11:40 CST: Lead-K run FAILED on the Claude Work 5-hour limit (resets 11:50). State safe: commits 514bc08d (package: lock v1.1, bridge, proof updates, paper package, G-a/G-b, G-c note) + 0f062cae (R1 brief) pushed; R1 reviews written but uncommitted in its worktree — Opus 8.6 · Sol 8.4 · Neon 8.3 (Sol, Neon below 8.5). Resume scheduled 11:53 CST (same thread, same account; no account switch without HQ/owner order).
+- Lead-K resumed itself after the limit reset (scheduled resume deleted). Council R1 (e3a3ad85): Opus 8.6 · Sol 8.4 · Neon 8.3 — NOT PASS. Math cleared by all seats; 1 BLOCKING (SOL-1: G-b sufficiency sentence lacks nonsingular candidate covariance), 3 MAJOR (G-a/G-b not carried to paper Sec 3; 05f l.24–25 stale "b_j" Step 0), 8 MINOR. **Manager ruling: fix all; hand-off option (a) — one LOCK-CHANGE fragment for the G-a remark (03_theory l.518), G-b sites listed by line in CHANGES.md, prose stays with Writing (option (c) declined); sweep 05*.tex for stale old-A6 wording; fix-only R2 same seats.** SOL62 row added (F BETTER).
+
+## 2026-12-01 — NEW TASK: SMC-THM, Theorems 4 and 5 (sampler guarantees) (owner order via HQ; parallel to Lead-K)
+- Inputs: _local/hq/SMCTHM_{JOINT,REVIEW_FABLE,REVIEW_ASTRA}_2026-12-01.md (copied + SHA256SUMS on branch dept/theory-smcthm @ c8d1f125, Theory_work/Dept/smcthm/inputs/). Engineering START_MASS_2026-12-01.md pending (makers check for it before wording the sim remark).
+- Thm 4: A1 (proved) + A2 bounds in M_n (new, UNVERIFIED) + A3 remark; no data assumptions. Thm 5: inherits Thm 2(b) under ONE extra assumption π₀(S₀) → 1 in prob. (W3-SAMP Thm C); o_P(N) form as remark; equicorrelated weak point stated honestly.
+- Staff (same threads all rounds): Maker-Fable (Fable 5.2, Claude Work) owns drafts; Maker-Astra (Astra 6.2, codex) derives/checks (branch dept/theory-smcthm-astra). Council (spawned at first draft): Council-Fable (Fable 5.2, Claude Third), Council-Astra (separate Astra 6.2), Council-Neon (gemini-4-neon high, antigravity). Citation checker: fresh Sonnet 5.5 on Claude Work per cited source, whole paper, quotes; PAYWALLED → report to HQ (owner fetches), not dropped. Judge = Theory Manager; NITPICKING FORBIDDEN; every remark ruled RELEVANT/NITPICK in smcthm/RULINGS.md; done when a round has no relevant issue (no score bar, no round cap).
+- Deliverable: ≤1.5-page plain PLAIN.md (theorems, assumptions, justification w/ verified citations, proof ideas) + LaTeX statements + ruling log. No lock change, no full proofs until owner approves.
+- **Lead-K DELIVERY — LOCK v1.1 (A6 bounded SNR + Gaussian-noise wording) PASS at R2.** R2 fix-only: Opus 9.1 · Sol 9.6 · Neon 9.4; 12/12 R1 findings RESOLVED, 0 new. Lock v1.1 at 514bc08d, R1 fixes 92890878, branch head 97b9b890 (status lines only after R2); merged --no-ff 5fdaaad4 (parents 56f2a71b + 97b9b890). Manager verified: diff = a6_snr/ + LOCKED_STATEMENTS v1.1, MASTER_PROOF_PLAN, TRANSCRIPTION_CHECKLIST, wave2/{D,S,M}/PROOF.md, shared/L-DES, L-FLOOR, L-SCALE; no PDFs. Bridge: M_E = 2κ̄, M_C = 16κ̄/c_ψ (Lemma BR, event E_0, P ≤ 5p e^{-c_2 n/L^4}); Lemma BS b_j ≤ √κ̄/φ. G-c counterexample TRUE (A > 7/18). 8 Section-3 LOCK CHANGE edits for owner approval. SOL62 R2 row added. Lead-K closed. Report sent to HQ.
+- SMC-THM: Maker-Astra R1 notes at dept/theory-smcthm-astra 5da5e5ee (A2_DERIVATION: Var ≤ T(M−1)/N, PIP ≤ Mε no side condition, HPM bound OK; T5_CHECK: start concentration necessary for the all-N/R/grid evidence guarantee (one-stage converse), particle-rate form sufficient; EXAMPLES). Its first push fast-forwarded dept/theory-smcthm to 3c43246b (notes only; harmless, corrected).
+- HQ addendum (owner: API credits replace subscription usage): independent line check of the NEW bounds (Thm 4 variance/simultaneous; Thm 5 particle-rate form) done by HQ via API (Fable batch), not by a subscription agent. Paths sent to HQ (A2_DERIVATION.md, T5_CHECK.md l.25/l.33 @ 5da5e5ee). Makers, council, Sonnet checkers unchanged. HQ confirmed receipt of LOCK v1.1 (Writing + Lean have go).
+- SMC-THM R1 started. Draft 0b7a8317 superseded by 2f9c39c6: four maker corrections found by Astra, ruled RELEVANT and fixed; CITATIONS.md now has DOIs, none paywalled. Council seats spawned (Fable 5.2 on Claude Third, Astra 6.2 on codex, Neon on gemini-4-neon high) and steered to review 2f9c39c6. Three fresh Sonnet 5.5 citation checkers (C1 Chatterjee–Diaconis 2018, C2 Marion–Mathews–Schmidler 2023, C3 Chopin 2004), one per source, reading each paper in full.
+- HQ API line check DONE (Fable batch msgbatch_01UEqhxb…, on astra 5da5e5ee; reports in _local/hq/smcthm_api1/). T4a variance, T4b simultaneous PIP, T4c HPM, T5c one-stage converse and EX1 all OK. T5r particle-rate form: MINOR ×2 (localised 1_𝒜·min(1,·) form; TR example is existence only), plus the EX1 A4/A5 normalisation note. Ruled RELEVANT; held for the consolidated R1 revision so the draft does not change under the council.
+- SMC-THM R1 so far:
+  - Citations: C2 and C3 CONFIRMED. C1 has 1 NOT CONFIRMED: the DRAFT overstates Chatterjee–Diaconis Thm 1.1 by omitting its tail terms and the concentration condition. RELEVANT, together with a hedge in PLAIN.
+  - Council-Astra: CA-1..CA-7, 6 RELEVANT and 1 NITPICK, all in RULINGS.md @ c919c9cf:
+    - necessity under the launch convention;
+    - islands R left out of the escape list;
+    - the step-1 rescaling gap;
+    - the mid-sweep first-departure gap;
+    - the C–D citation;
+    - PLAIN calling (SC) "checked/refuted".
+- HQ forwarded Engineering's START_MASS_2026-12-01 (_local/engineering/reports/). On 25 data sets log π₀(S₀) ranges from −0.7 to −76, the start mode misses 1–10 truths, and S₀ is still recovered at π₀ ≈ 1e−18. π₀ depends on column order: 1M SNR 3 gives 0.37 in index order and ≈1e−10 shuffled, with the same posterior. So (SC) fails in essentially all our simulations. Sent to Council-Fable and Council-Neon (steer, in R1) and to Council-Astra (R1 addendum, item 2 only). It goes to the makers in the consolidated R1 message. HQ will raise a research item on the final-temperature moves with the owner; no action until he decides.
+- SMC-THM addendum from Council-Astra: CA-8 (the simulation text is stale; state that (SC) fails while recovery still occurs) and CA-9 ((SC) depends on the block partition and column order) are both RELEVANT (RULINGS @ 185b5195).
+- OWNER ORDER via HQ (12-01): SMC-THM is SPLIT.
+  - (1) Thm 4 goes ahead alone. When a council round on its statement and proof idea finds no relevant issue, send HQ the Thm 4 part (plain description, assumptions none on the data, proof idea, LaTeX) for the greenlight. So far R1 has no RELEVANT Thm 4 item (Astra none, C3 confirmed, API OK); Fable and Neon are pending and were steered to put their Thm 4 findings first. Maker-Fable is preparing THM4.md.
+  - (2) Thm 5 is NOT settled: the owner rejects "keep (SC) with an honest remark". The makers must UNDERSTAND THE MECHANISM: why the sampler reaches S₀ from a start that misses it, which part does the work, which design/posterior condition (not on π₀) makes it provable and whether it holds in S1/S2/1M, and the best Thm 5 and its proof difficulty. Engineering diagnostics go via the judge to HQ (ENG_REQUEST.md). Same team, council, judge and no-nitpick rule. Report to HQ at a candidate mechanism or a decision point.
+- SMC-THM R1 closed (RULINGS @ fdfd00c9).
+  - Thm 4: the math was confirmed by all three seats and the API check; 4 RELEVANT wording/attribution items went to Maker-Fable for THM4.md:
+    - CF-4a: M_n ≥ ~2.5e9 measured, so the bounds are vacuous at our settings; column order;
+    - CF-4b: unbiasedness bounds only overestimation;
+    - CF-8: step-4 wording;
+    - CN-3: invariance attribution.
+    R2 is a fix-only check of THM4.md by the three seats, then THM4 goes to HQ.
+  - Thm 5: all R1 rows filed as maker input. Key point CF-1: in successful runs Π̂(S₀|D) is only 0.06–0.60.
+  - Maker-Astra: the stored provenance shows S₀ first scored by Gibbs flips mid-path (ξ = .11, .24, .82) on the three successful shuffled 1M fits; route: MPM/PIP-margin plus a posterior-only terminal-repair certificate.
+
+## 2026-12-01 — NEW TASK: THM5 (owner order via HQ)
+- Theorem 5 leaves SMC-THM and becomes task THM5. **PRIORITY CHANGE (owner):** THM5 phases 1–2 come first. SMC-THM (Thm 4) is PAUSED: agents finish their current step, commit, and go idle; the threads are kept, not respawned. It resumes only after THM5 phase 2 is locked, on HQ's word. Its Thm 4 material (THM4.md, A2_DERIVATION, the API check, RULINGS R1) stays as input. All Theory capacity goes to THM5.
+- Goal (owner): Thm 5 = the output inherits Theorem 2(b). It must be defensible and aligned with our method and our data, from the assumption through the paper to Lean. (SC) is out unless something new rescues it. The proof must be flawless. Method and prior unchanged.
+- Phases:
+  - Phase 1 (lead with Fable 5.2 on Claude Work and Astra 6.2 on codex): mechanism; assumptions on the design/posterior, checked on S1/S2/1M; exact statement and a Lean-aware proof plan; Sonnet full-paper citation checks; the math check through the HQ API; PHASE1.md to HQ for the owner's approval.
+  - Phase 2: provers (Fable on Claude Third and an Astra) and a council (Astra, Fable, Neon); I judge, with no nitpicks; then the lock and owner sign-off.
+  - Phase 3: Lean Dept.
+- Launched **THM5 Lead** (Opus 5.5 high on claudeAgent_claude_third, worktree, branch dept/theory-thm5, dir Theory_work/Dept/thm5/). The lead spawns THM5-Fable and THM5-Astra. ENG_REQUEST goes through me to HQ early.
+- SMC-THM makers stopped and handed over. Maker-Astra's handoff is at dept/theory-smcthm-astra 3b8138cf (astra/MECHANISM.md, unreviewed), forwarded to the lead. Maker-Fable is finishing its current step (THM4.md state + T5_HANDOFF/) and will then go idle. The council seats are idle.
+- SMC-THM paused state:
+  - Maker-Fable is idle at dept/theory-smcthm 159dc36d. THM4.md has all four R1 fixes (abe4b0d6) and the head line PAUSED; only the council's R2 fix-only check remains. Fable's wording choices: "≥~1e9 in our large runs with shuffled columns" (the index-order run gives no bound >1); "~2,000" uses Remark 4.2's T=60.
+  - T5_HANDOFF/ (ENGINE_NOTES, ENG_REQUEST_draft, both unsent) forwarded to the THM5 lead. Key finding: on shuffled 1M SNR 1.5, steepest ascent from the start mode stops at a local maximum 15 log units below S₀, yet the sampler finds S₀, so "increasing path" alone does not cover it.
+  - Maker-Astra idle (3b8138cf). Council seats idle.
+- Writing FYI (at HQ's request): paper Sec 3 (writing/main c7e8b8ea, 03_theory.tex l.497) now says "misspecified noise" in the Grünwald–van Ommen sentence, instead of "misspecification of the error law", to match cite-audit C36. **Pending for the next lock revision** (likely the THM5 lock): carry the same wording into the lock v1.1 prose, LOCKED_STATEMENTS.md around l.29 and l.396. The exact old phrase does not occur in the lock, so align whatever G–vO wording is used there. No action now.
+- **THM5 PHASE 1 COMPLETE** (lead, dept/theory-thm5 b16f41ad, Theory_work/Dept/thm5/). Reported to HQ for owner approval.
+  - Theorem 5:
+    - (a) deterministic shell certificate: band ω_j of conditional inclusion probabilities on W, τ = π(Ω∖W), β_j = share of recorded states outside W, giving |PIP-hat − PIP| ≤ ω+(1−ω)max(β,τ); margin-free form;
+    - (b) occupancy at the bridge end + Hoeffding (2.6);
+    - (c) Thm 2(b) + (H-visit: share never visiting S₀ during burn-in → 0) gives consistency for every start law, order, grid, N, R, L.
+  - Three counterexamples inside Thm 2's class (iid Gaussian basin p=n^α; two-null trap; mark-direction failure): no design/posterior condition can replace (H-visit).
+  - Evidence: compatible in 16/17 successes; S2_070 rep 1 (margin 0.064) is likely not certifiable; all 11 failures are posterior failures. Neither hypothesis is verified on stored runs yet.
+  - Owner decisions: (1) the form; (2) (H-visit) as a measured run hypothesis.
+  - Sent to HQ in one message:
+    - the API check paths (STATEMENT, PROOF_PLAN, astra/DERIVATION, HARD_STEPS, SHELL, OBSTRUCTIONS + FIXEDQ/LOCAL/HIGHDIM);
+    - ENG_REQUEST (§2 E1–E4, §5 Addendum A, §6 Addendum B);
+    - the 1M truth.json design-label error (says IND/rho 0; generator AR(1) rho 0.6);
+    - the owner-fetch list (Hoeffding JASA 1963, load-bearing; BLM 2013; YWJ 2016; Griffin 2021 and HTT 2020 page numbers only).
+  - Manager note to the owner: (H-visit) reads close to the conclusion; its value is that it separates a measured run property from a checkable posterior condition.
+  - Process: the lead's interim lines stayed in its own thread. Fixed: the lead now uses t3_thread_send to the parent. The lead and makers are idle until the owner approves.
+- HQ routed THM5 phase 1:
+  - (1) API check submitted (msgbatch_019v7zoGTMwdpQQ7myHUYTWq; 3 requests: (a)/(b)+SHELL, (c)+DERIVATION/HARD_STEPS, the counterexamples); results to come.
+  - (2) Engineering has a GO for E1, E2 and the no-re-run parts of Addenda A/B. E3/E4 and the in-round 1M re-run need a cost quote plus owner approval.
+  - (3) The design-label fix is with Engineering.
+  - (4) The sources are with the owner.
+  - Phase 2 waits for owner approval of the two decisions. HOLD.
+- THM5 API check back (msgbatch_019v7zoGTMwdpQQ7myHUYTWq; _local/hq/thm5_api1/):
+  - (a)/(b) correct, MINORs only (b needs the joint product law in the implementation clause).
+  - (c) has 2 GAPs: the quantifier scope of the settings vs b_n; b_n/outputs undefined off completed runs and on the exact branch.
+  - O1–O3 OK.
+  - ERROR in the meta-claim: O1–O3 show non-implication from A1–A7′, not that no posterior/design condition can replace discovery. (a) with W=Ω is itself posterior-only sufficient. F2: (H-visit) not shown to be a genuine restriction for the shipped start law.
+  - HQ ACTION before the owner decides: revise the package; answer whether a checkable posterior-only condition (e.g. (a) with large W) plausibly holds in S1/S2/1M, informed by E1. Forwarded to the THM5 lead.
+- THM5 phase 1 rev 2 at 90d15fa3, head 8196cfb6 (REVISION_R2.md maps each API item to its fix). Sent to HQ for the API re-check of changed parts.
+  - Meta-claim now reads as non-implication; the shipped case is OPEN.
+  - (c) gaps fixed: frozen settings sequence plus uniform version; b_n on the potential run; P(completed ∩ wrong).
+  - Answer on a posterior-only condition: fully posterior-only, no (O3, and 903). (a) with W = truth-subsets plus ≤R extras is a possible route plus sparse runs; E1 decides it. 903 fails it for R ≥ 2 from stored data.
+  - E1 is not back yet. New owner decision 3: the paper's emphasis after E1.
+
+## 2026-12-01 — THM5 R2 API re-check back (HQ)
+- HQ API re-check of rev 2 (msgbatch_01RrjFQDTDuoUoVHKF69ZpZ7; _local/hq/thm5_api1/thm5_r2.md): math fixed (c-GAP1, c-GAP2, obs-F1 fixed with MINORs; obs-F2 and (a)/(b) OK; new issues MINOR only).
+- One GAP left, in PHASE1.md prose: E1 can only refute use B or leave it compatible; it cannot settle it (a certificate also needs the partial-model shell/mass bounds and the logged re-run). Reword PHASE1 l.71–79 and Decision 3, plus the minor overclaims. Prose only; no new API re-check.
+- Forwarded to the THM5 Lead for rev 3 (prose only). The final PHASE1.md and its commit go to HQ, then to the owner together with E1.
+- THM5 rev 3 (prose only) done by the lead at dept/theory-thm5 332d9c82: PHASE1 scan wording (refute or leave compatible; no certificate without the partial-model bounds and the logged re-run), Decision 3 reworded, all R2 MINORs fixed (REVISION_R3.md). Verified on origin. Sent to HQ with the final PHASE1.md path; it goes to the owner with E1. Holding: phase 2 starts on owner approval.
+- Engineering v2 delivered THM5 E1/E2 plus the no-re-run parts of A/B (_local/engineering/reports/THM5_DIAG_E1E2.md; thm5_diag/). E3, E4 and the 903 item-7 logging are held for the owner (cost quote); 1M inputs purge ~12-14. The truth.json "IND / rho 0" label is deliberate on the permuted copies (data is AR(1) ρ = 0.6 in original order; LABEL_AUDIT_20261201). Forwarded to the THM5 lead.
+- HQ asks for ≤ 10 owner lines: use B refuted or compatible per class; what E2 adds; which Decision 3 route; minimal re-runs needed with reasons. PHASE1 unchanged unless E1 changes a statement. Lead steered accordingly.
+- THM5 rev 4 (lead, 8388ce8a): E1 refutes route B on all 28 fits (Manager-verified from lattice_moves.csv: truth additions with Δ₁ < 0 on S₀ subsets in every fit, so refuted at R = 0). Route A is not refuted; the SNR 1.5 certificate needs a static ≥2-null extension. Decision 3 → route A. Phase 2 needs no re-run. Minimal data asks: (a) static 2–3-null scan extension (no run); (b) S1/S2 logged re-run (< 10 CPU-h). 903 island-1 held until (a), needs approval by ~12-08 (purge 12-14). The 16-island run and E4 are not needed. The 10 owner lines went to HQ; awaiting owner approval.
+
+## 2026-12-01 — OWNER PAUSE (via HQ)
+- Owner pauses SMC work. THM5 is held at 8388ce8a awaiting the owner's decisions (1–3, Decision 3 = route A; GO for (a) and (b)). SMC-THM (Thm 4) stays paused. All threads kept; no agents running. Resume only on HQ's word.

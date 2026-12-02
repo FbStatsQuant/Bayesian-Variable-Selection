@@ -1,0 +1,87 @@
+--- a/Docs/Writing/paper_smcbvs/sections/03_theory.tex	2026-12-01 11:58:44.500105681 -0600
++++ b/Docs/Writing/paper_smcbvs/sections/03_theory.tex	2026-12-01 11:58:44.611106876 -0600
+@@ -203,30 +203,35 @@
+ larger than needed. Without it the penalty can vanish: a zero eigenvalue of $G_S$ contributes a factor one, so a
+ duplicated column enters at no Occam cost.
+ 
+-\begin{assumption}[Bounded effects]\label{a:th-bs}
+-There is a fixed $\bar b>0$ with $b_j\le\bar b$ for every $j$, where $b_j$ is the standardised effect~\eqref{eq:th-beff}.
++\begin{assumption}[Bounded signal-to-noise ratio]\label{a:th-bs}
++There is a fixed $\bar\kappa>0$ with $\Var(x^\top\bstar)\le\bar\kappa\,\sigs^2$.
+ \end{assumption}
+ 
+-\emph{In words.} No standardised effect is more than a fixed multiple of the noise level. This bounds the signal
+-\emph{relative} to the noise: $\sigs$ itself may tend to zero, but the signal-to-noise ratio may not grow. It places
+-no lower bound on any effect.
+-
+-\emph{Why it is fair.} It is the price of a fixed prior on the standardised scale. With
+-Assumption~\ref{a:th-sparse} it bounds the signal-to-noise ratio $\Var(x^\top\bstar)/\sigs^2$ by $s^2\bar b^2$;
+-sequences in which this ratio diverges are excluded.
++\emph{In words.} The variance of the signal $x^\top\bstar$ is at most a fixed multiple of the noise variance.
++Equivalently, the population $R^2=\Var(x^\top\bstar)/\Var(\yr)$ is at most $\bar\kappa/(1+\bar\kappa)<1$. This bounds the
++signal \emph{relative} to the noise: $\sigs$ itself may tend to zero, but $R^2$ stays uniformly below one. It places no lower
++bound on any effect.
++
++\emph{Why it is fair.} It is the price of a fixed prior on the standardised scale: it excludes the sequences in which
++the signal-to-noise ratio $\Var(x^\top\bstar)/\sigs^2$ is unbounded, and no others. It is weaker than a bound on every
++effect: if $b_j\le\bar b$ for every $j$, with $b_j$ the standardised effect~\eqref{eq:th-beff}, then, by
++Assumption~\ref{a:th-sparse}, $\Var(x^\top\bstar)\le s^2\bar b^2\sigs^2$. In the other direction it bounds no single
++effect, unless the true predictors are well separated: under Assumption~\ref{a:th-id}(a) below, it gives
++$b_j\le\sqrt{\bar\kappa}/\varphi$ for every $j$.
+ \citet{YangWainwrightJordan2016} note that some upper bound on the signal, in terms of $g$, is needed for selection
+ consistency under the $g$-prior; their bound may grow with $n$, ours is fixed.
+ 
+-\emph{What it is used for.} It keeps the true noise variance on the standardised scale, $\sigs^2/\Var(\yr)$, above
+-$1/(1+s^2\bar b^2)$, and so bounds the true coefficients on that scale. Both bounds enter through the prior: the prior
+-of $v$ is fixed on this scale (Section~\ref{sec:model-prior}), and the prior mass near the truth depends on the size of
+-the true coefficients.
++\emph{What it is used for.} It keeps the true noise variance on the standardised scale, $\sigs^2/\Var(\yr)$, at or
++above $1/(1+\bar\kappa)$. With Assumption~\ref{a:th-nec} it also bounds the true coefficients on that scale: their squared
++length is at most a fixed multiple of $n$, which is the order of the prior variance of the slab~\eqref{eq:slab} in a
++direction of near-collinearity (about $nv$). Both bounds enter through the prior: the prior of $v$ is fixed on this scale
++(Section~\ref{sec:model-prior}), and the prior mass near the truth depends on the size of the true coefficients.
+ 
+ \subsection{Consistency of the fitted density}\label{sec:theory-density}
+ 
+ \begin{theorem}[Consistency of the fitted density]\label{thm:th-dist}
+ Assume \ref{a:th-gl}--\ref{a:th-bs}. There are fixed constants $c_H>0$ and $M_0$, depending only on
+-$s,A,L,c_\psi,\bar b$ (with $a_0=b_0=0.01$ fixed), such that, for every fixed $M\ge M_0$ and all $n\ge n_0(M)$,
++$s,A,L,c_\psi,\bar\kappa$ (with $a_0=b_0=0.01$ fixed), such that, for every fixed $M\ge M_0$ and all $n\ge n_0(M)$,
+ \[
+   \P^*\big[\,\Pi\{d_H(f,f^*)>\epsilon_n\mid\Dn\}>n^{-c_HM}\,\big]\le n^{-c_HM},\qquad
+   \epsilon_n=\sqrt{M\log n/n}.
+@@ -352,7 +357,7 @@
+ Assumptions~\ref{a:th-subg}--\ref{a:th-nec} at the window $c=C_q+1$, and let $n_\beta$ be the index from which
+ Assumption~\ref{a:th-id}(b) holds with the given $C_\beta$; like $n_c$, it is a property of the sequence of laws. The statement $\OP(r_n)$ in Theorem~\ref{thm:th-select}
+ means: for every $\varepsilon>0$ there are $K_\varepsilon$ and $n'_\varepsilon$, depending only on $\varepsilon$ and
+-$(s,A,L,c_\psi,\bar b,\varphi,C_\beta)$, such that
++$(s,A,L,c_\psi,\bar\kappa,\varphi,C_\beta)$, such that
+ \begin{align*}
+   &\text{(a)}\quad \P^*\{1-\Pi(S\supseteq J_n\mid\Dn)\le K_\varepsilon r_n\}\ge1-\varepsilon
+    \quad\text{for every } n\ge\max\{n_{C_q+1},\,n'_\varepsilon\},\\
+@@ -515,7 +520,9 @@
+ changes exactly when $\gamma_j\ne0$, and the noise variance grows exactly when $\tau^2>0$. This holds whenever
+ $(x_{\mathcal C},x_O)$ is jointly Gaussian with $\Var(x_{\mathcal C})$ nonsingular; it fails, for example, when a
+ left-out true predictor is binary and independent of the candidates, since the residual is then a mixture of two
+-normals. Without nonsingularity $\beta^{\mathcal C}$ is not unique and the equivalence fails.
++normals. Without nonsingularity the best linear predictor from the candidates and its residual are still
++unique as random variables. The coefficient vector $(\alpha_{\mathcal C},\beta^{\mathcal C})$ is not unique, so specifying the
++support $\Sz^{\mathcal C}$ requires a convention.
+ Assumption~\ref{a:th-mis} itself does not need Assumption~\ref{a:th-gl}. It trades a wrong full model for a change of
+ target: the candidate model is correct, with coefficients $\beta^{\mathcal C}$ rather than $\bstar_{\mathcal C}$.
+ 
+@@ -564,8 +571,12 @@
+ \end{corollary}
+ 
+ Assumptions~\ref{a:th-subg} and~\ref{a:th-nec} for the candidate problem are inherited from the full-design ones when
+-those hold, since they concern sets of candidates only. Assumptions~\ref{a:th-bs} and~\ref{a:th-id}(b) are not
+-inherited, since the effects $b^{\mathcal C}_j$ are measured in units of $\sigma_{\mathcal C}$, and
++those hold, since they concern sets of candidates only. Assumption~\ref{a:th-bs} is inherited too, with the same
++$\bar\kappa$, when Assumptions~\ref{a:th-gl} and~\ref{a:th-bs} hold for the full model: leaving predictors out can only
++lower the variance of the signal and raise that of the noise, so
++$\Var(x_{\mathcal C}^\top\beta^{\mathcal C})\le\Var(x^\top\bstar)$ and $\sigma^2_{\mathcal C}\ge\sigs^2$
++(Lemma~\ref{lem:B-red}(e)). Assumption~\ref{a:th-id}(b) is not
++inherited, since the effects $b^{\mathcal C}_j$ are those of $\beta^{\mathcal C}$, measured in units of $\sigma_{\mathcal C}$, and
+ Assumption~\ref{a:th-id}(a) is not inherited, since it is anchored at $\Sz^{\mathcal C}$ rather than $\Sz$. Some
+ lower bound on $C_\beta$ in~(ii) is needed: with $\abs{\mathcal C}=2$ independent standard normal candidates and one
+ signal of size $C_\beta\sqrt{\log(2\sqrt n)/n}$, $C_\beta<\sqrt2$, the posterior probability of the true model tends

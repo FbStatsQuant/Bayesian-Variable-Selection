@@ -1,5 +1,12 @@
 # L-FLOOR@1.0 — two-floor bridge B3′ (owner: Lead-S)
 
+**LOCK v1.1 note (Lead-K, 2026-12-01).** A6 is now the bounded signal-to-noise ratio,
+$\operatorname{Var}(x^\top\beta^*)\le\bar\kappa\sigma_*^2$. This file assumes A7′(a), under which the new A6 implies the old one,
+$b_j\le\bar b$ for every $j$, with $\bar b:=\sqrt{\bar\kappa}/\varphi$ (`Dept/a6_snr/BRIDGE.md` Lemma BS; quoted in Step 2). **In
+this file $\bar b$ denotes $\sqrt{\bar\kappa}/\varphi$**, so $M_E=2s^2\bar b^2=2s^2\bar\kappa/\varphi^2$. The edits are: this note, the
+definition of $\bar b$ under Constants, the first sentence of Step 2 (ii), the constant list after (vii), and the crosswalk
+sentence. No event, bound or step changes. Check record for these edits: council PASS at R2, 2026-12-01 (R1 Opus 8.6, Sol 8.4, Neon 8.3; R2 Opus 9.1, Sol 9.6, Neon 9.4; reviews in `Theory_work/Dept/a6_snr/COUNCIL_R1/`, `COUNCIL_R2/`).
+
 **Status, as consumed by Thm S: PROMISING until the council N7-R2 PASS and the Manager's approval are recorded in the final status line of `Dept/wave2/S/PROOF.md` §8, DEFINITIVE thereafter.** Check record: (S-3′ Sol line check at `5da5aea7`: VERIFIED-WITH-AMENDMENTS, amendments applied. See Check record below. Text added after that check (deterministic interface, SOL-2 wording of (ii)) is checked in the OPUS-1 Sol delta check (`Dept/wave2/S/LINECHECK_SOL_DELTA.md`, head `437296c2`: VERIFIED-WITH-AMENDMENTS, 0 ERROR, amendments applied). Selection proof council R1 PASS on `b1527ade`, Manager 2026-11-28; the later changes (`b1527ade`→`6ebf8b7b`) are the scope of council N7-R2 part (B).)
 Base: LOCK v1.0.1 (`dept/theory` f47c99eb). Interface: `Theory_work/Dept/wave1_plan/MASTER_PROOF_PLAN.md` §1 row L-FLOOR
 (frozen). This file is the fresh statement **B3′** that replaces `Theory_work/Wave3/W3-DIST/work/E_bridges/B3.md`
@@ -11,8 +18,8 @@ Conventions. Paper assumptions A1–A7′ as in `LOCKED_STATEMENTS.md` (= [LS]) 
 Shas: first 16 hex of the LF-normalised sha-256. Labels of the W3-DIST bridges are the W3-DIST reader labels; the
 crosswalk (T-25) is: B1's (SG₁) and B2-core's (SG_q) = paper **A4** restricted to sets of size 1 and of size $\le q$
 (B1/B2-core's $K$ = paper $L$); B2's (A4_q) = paper **A5** on sets of size $\le q$; B1(c)'s "reader (A5)"
-$|\beta^*_j|\operatorname{sd}(x_j)\le\bar b\sigma_*$ = paper **A6**; paper A2 gives $|\operatorname{supp}\beta^*|\le s$, and paper A2 and A3 together give [DIST] (A2). In full, paper A4/A5/A6
-correspond to [DIST] (A3)/(A4)/(A5). B3's "(A4)" denotes the DIST logarithmic-window floor and "(A6)(a)" its old
+$|\beta^*_j|\operatorname{sd}(x_j)\le\bar b\sigma_*$ = the old paper A6, which under LOCK v1.1 follows from paper **A6** and A7′(a) with $\bar b=\sqrt{\bar\kappa}/\varphi$ (Step 2); paper A2 gives $|\operatorname{supp}\beta^*|\le s$, and paper A2 and A3 together give [DIST] (A2). In full, paper A4/A5
+correspond to [DIST] (A3)/(A4), and [DIST] (A5) is the old A6 (see above). B3's "(A4)" denotes the DIST logarithmic-window floor and "(A6)(a)" its old
 bounded-window floor; here the bounded-window step uses paper A7′(a).
 
 ## Setting and notation
@@ -24,7 +31,7 @@ $D_x=\operatorname{diag}(\hat s_j)$, $X=CX^rD_x^{-1}$ (centred, $\|x_j\|^2=n-1$)
 $G_T=X_T^\top X_T$, $S_0=\operatorname{supp}\beta^*$, $s_0=|S_0|$, $K=\min(p,\lfloor n/2\rfloor)$.
 
 Constants: $C_q=2(s(A+2)+4)/\log 2$; $q_n:=\min\{p,\lceil C_q\log n\rceil\}$ (window $q_n(1)$ of [LS] §0);
-$M_E:=2s^2\bar b^2$; $\varphi_0:=\varphi/2$; $g_0:=c_\psi/8$; $j_0:=\lceil(2A+1)s_0\rceil+1$;
+$\bar b:=\sqrt{\bar\kappa}/\varphi$ (LOCK v1.1; $\bar\kappa$ of A6, $\varphi$ of A7′(a)); $M_E:=2s^2\bar b^2=2s^2\bar\kappa/\varphi^2$; $\varphi_0:=\varphi/2$; $g_0:=c_\psi/8$; $j_0:=\lceil(2A+1)s_0\rceil+1$;
 $c_0(s,A)$, $C_{\rm sel}(s,A)=4\sqrt{c_0(s,A)}$ as in [LS] Thm S; $c:=C_\beta^2/16$;
 $m^\sharp_n$ = the data-free size cutoff of `Wave3/W3-POST/STATEMENT.md:36-37` computed from $(n,p,s_0)$;
 $J_n:=\{j\in S_0:\varphi b_j\ge C_\beta\sqrt{\log(p\sqrt n)/n}\}$ (population, deterministic);
@@ -64,7 +71,7 @@ On $\mathcal A_n$:
 - **(vii) Measurability.** $\mathcal A_n$ is $\sigma(X^r)$-measurable; on $\{p_{\rm ret}=p\}$, $(X,\theta^*)$ is a Borel function of
   $X^r$, and so is $J^{\rm samp}_n(c)$; $J_n$ is deterministic.
 
-The constants $(M_E,\varphi_0,g_0,c)$ depend only on $(s,\bar b,\varphi,c_\psi,C_\beta)$; they are common to all $n$, all
+The constants $(M_E,\varphi_0,g_0,c)$ depend only on $(s,\bar\kappa,\varphi,c_\psi,C_\beta)$; they are common to all $n$, all
 $p\in[2,n^A]$ and all $s_0\in\{1,\dots,s\}$.
 
 ## Results used (checked excerpts; notation normalised, omissions marked)
@@ -93,9 +100,12 @@ $p\le n^A$ (A3), this is $\le(4p+1)e^{-c_2n/L^4}\le5n^Ae^{-c_2n/L^4}$. *[Lean: t
 
 **Step 2 ((i), (ii), (v)).** On $\mathcal E_1$, B1(b): $p_{\rm ret}=p$ ($\ge2$ by A3) and $\operatorname{supp}\theta^*=\operatorname{supp}\beta^*=S_0$,
 since $\hat s_j>0$. $s_0\le p$ because $S_0\subseteq[p]$, and $s_0\le s\le\lfloor n/2\rfloor$ because $n\ge2s$; so $s_0\le K$.
-(ii): by the deterministic calculation in the proof of B1(c) (`B1.md:67-70`), on $\mathcal E_1$: $\mu=\sum_{j\in S_0}\theta^*_jx_j$ with
+(ii): *the old A6 holds with $\bar b=\sqrt{\bar\kappa}/\varphi$ (LOCK v1.1).* With $w=(\beta^*_j\operatorname{sd}(x_j))_{j\in S_0}$ and A7′(a)
+at $J=\emptyset$ ($S_0\ne\emptyset$), $\operatorname{Var}(x^\top\beta^*)=w^\top\operatorname{Corr}(x_{S_0})w\ge\varphi^2\|w\|^2=\varphi^2\sum_{j\in S_0}b_j^2$
+(unit noise). By A6, $\operatorname{Var}(x^\top\beta^*)\le\bar\kappa$. So $b_j^2\le\bar\kappa/\varphi^2=\bar b^2$ for every $j$
+(`Dept/a6_snr/BRIDGE.md` Lemma BS). Then, by the deterministic calculation in the proof of B1(c) (`B1.md:67-70`), on $\mathcal E_1$: $\mu=\sum_{j\in S_0}\theta^*_jx_j$ with
 $\|x_j\|=\sqrt{n-1}$ and $|\theta^*_j|=\hat s_j|\beta^*_j|\le\sqrt2\,\operatorname{sd}(x_j)|\beta^*_j|=\sqrt2\,b_j$, so by the triangle inequality
-$\|\mu\|\le\sqrt{2(n-1)}\sum_{j\in S_0}b_j\le\sqrt{2(n-1)}\,s\bar b$ by A2 ($|S_0|\le s$) and A6 ($b_j\le\bar b$); hence
+$\|\mu\|\le\sqrt{2(n-1)}\sum_{j\in S_0}b_j\le\sqrt{2(n-1)}\,s\bar b$ by A2 ($|S_0|\le s$) and $b_j\le\bar b$; hence
 $\|\mu\|^2\le2s^2\bar b^2(n-1)\le nM_E$. Only the event $\mathcal E_1$ is used; no sub-Gaussian hypothesis enters (A4 enters (o)
 only). (v): on
 $\mathcal E_1$, $\theta^{*2}_j=\hat s_j^2\beta^{*2}_j\ge\tfrac12\operatorname{Var}(x_j)\beta^{*2}_j=\tfrac12b_j^2$ (T-11: $b_j$ uses the
