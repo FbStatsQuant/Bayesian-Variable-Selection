@@ -967,3 +967,6 @@
 
 ## 2026-12-01 — OWNER PAUSE (via HQ)
 - Owner pauses SMC work. THM5 is held at 8388ce8a awaiting the owner's decisions (1–3, Decision 3 = route A; GO for (a) and (b)). SMC-THM (Thm 4) stays paused. All threads kept; no agents running. Resume only on HQ's word.
+
+## 2026-12-02 — v3 PHASE 1 ACCEPTED (HQ)
+- HQ: Phase 1 accepted. LOCK v1.1 and TRANSITION_V3.md merged to main at 581e3652 (check: 0 ERROR). Owner order: all managers and agents run on Claude Work (claudeAgent); every child, Fable seats included, on claudeAgent at effort high max; Codex seats stay on Codex. Theory keeps holding (THM5 8388ce8a, Thm 4 159dc36d). Phase 2 waits for HQ's wake when Owls is reachable.
