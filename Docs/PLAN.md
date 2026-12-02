@@ -1,5 +1,7 @@
 # SMC-BVS: master plan from here to a proved, Lean-checked paper
 
+> **Historical (2026-11-03).** Superseded by `POLICIES.md` (v2.0), `Theory_work/Wave3/PROGRAM.md` and `Theory_work/Wave3/HQ_NOW.md`. Index: `Docs/README.md`.
+
 **As of 2026-11-03.** The empirical phase is **DONE** (HQ D94), and this repo has been refreshed with the final results (`Docs/SYNC_LATER.md`, done). Per Felipe (D77), "the theory campaign is being executed elsewhere", so the old HQ stopped after the empirical work. §3 onwards is the plan for whoever runs the theory phase.
 
 ## Read with
