@@ -44,6 +44,7 @@ Plan: `Docs/HQ/V3_TRANSITION.md` (main). SMC is PAUSED: no new work, nothing sub
   detached at e993ece2, which is on `origin/exp/P1M-engine`.
 - Home quota went from 9,831M before to 9,899M after. `~/SMC-BVS` went from 962 MB to 514 MB. Meanwhile the owner's tooling
   grew: `.t3` 4,227 MB, `.vscode-server` 2,569, `.codex` 1,071, `.claude` 796.
+- CORRECTION (HQ, 2026-12-02): HQ deleted the 7 old T3 runtime versions in parallel, with the owner's OK. Home quota is now 6,473 of 10,240 MB (63%): `~/.t3` 634 MB, `~/SMC-BVS` 514 MB.
 
 ## Text records that exist only on Owls (Phase 2: copy into the repo)
 
