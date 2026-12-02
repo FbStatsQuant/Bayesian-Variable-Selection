@@ -57,8 +57,8 @@ HQ wakes each v3 manager when `ssh owls` works.
    paper PDFs, secrets and the owner's email never go into the repo (rule 11): those go to the git-ignored
    `_local/<dept>/` in the desktop worktree. Delete nothing on Owls.
 4. Recreate on the desktop any scheduled task bound to the v2 thread, bound to the v3 thread. Disable the Owls copy.
-5. Send the v2 thread one last message: "Retired; the v3 thread on the desktop took over. Start nothing." Do not
-   settle, archive or delete it; the owner does that.
+5. Send the v2 thread one last message: "Retired; the v3 thread on the desktop took over. Start nothing." Then tell
+   HQ; HQ settles it (owner order 2026-12-02: "settle all previous manager threads"). Never archive or delete it.
 6. Update `TRANSITION_V3.md` to DONE and report to HQ in ≤ 5 lines.
 
 ## Rules during the transition
