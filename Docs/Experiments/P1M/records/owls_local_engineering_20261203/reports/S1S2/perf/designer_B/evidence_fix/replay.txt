@@ -1,0 +1,8 @@
+   raw report    gap 
+   -10    -10     NA 
+   raw report    gap 
+   -10    -10     -1 
+   raw report    gap 
+   -10     -9      1 
+           n      flagged     adjusted    remaining rerun_core_h 
+  13600.0000     269.0000     526.0000       0.0000     171.3258 

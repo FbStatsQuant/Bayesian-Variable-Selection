@@ -1,0 +1,7 @@
+Wed Nov 25 11:09:34 AM CST 2026
+Filesystem                             1B-blocks          Used     Available Use% Mounted on
+yorick.stat.rice.edu:/u/grads/fb31 4797352640512 2285716373504 2511636267008  48% /home/fb31
+/dev/sde3                            75094818816   66281508864    8813309952  89% /
+Filesystem                          Size  Used Avail Use% Mounted on
+yorick.stat.rice.edu:/u/grads/fb31  4.4T  2.1T  2.3T  48% /home/fb31
+/dev/sde3                            70G   62G  8.3G  89% /

@@ -1,0 +1,37 @@
+### host loginx1.nots.rice.edu 2026-11-24T23:19:58Z
+### quota -s
+Disk quotas for user fb31 (uid 71711): 
+     Filesystem   space   quota   limit   grace   files   quota   limit   grace
+data191.nots.rice.edu:/rhf/allocations/ea14
+                 16384G*     0K  16384G           4059k       0       0        
+nfs1:/export/nots/home
+                  5771M  10240M  10240M           71455       0       0        
+### df -h
+Filesystem                 Size  Used Avail Use% Mounted on
+nfs1:/export/nots/home      10T  5.1T  4.4T  55% /home
+vast:/scratch              895T  740T  156T  83% /scratch
+fs1:/shares/nots/projects   20T   14T  6.9T  66% /projects
+### squeue
+JOBID NAME STATE TIME WORK_DIR
+### du ~ depth1 (excl projects)
+5.5G	/home/fb31
+2.6G	/home/fb31/.vscode-server
+1.2G	/home/fb31/.codex
+606M	/home/fb31/.t3
+412M	/home/fb31/.claude
+265M	/home/fb31/.gemini
+234M	/home/fb31/SMC_Engineering_Department
+212M	/home/fb31/R
+73M	/home/fb31/.local
+12M	/home/fb31/.t3-recovery
+5.1M	/home/fb31/archive
+308K	/home/fb31/.cache
+### du ~/SMC_Engineering_Department depth1
+234M	/home/fb31/SMC_Engineering_Department/scripts
+234M	/home/fb31/SMC_Engineering_Department
+56K	/home/fb31/SMC_Engineering_Department/crews
+4.0K	/home/fb31/SMC_Engineering_Department/results
+### du /scratch/fb31 depth1 (SMC runs du skipped: 33k files, see usage_before note; no scratch deletions in this pass)
+1.1G	/scratch/fb31/SMC_Engineering_Department/archive/home_guard
+1.1G	/scratch/fb31/SMC_Engineering_Department/archive
+### NOTE: the ssh call hit timeout 300 during the last du (code_ws, ~100k files); code_ws and BQTF sizes not re-measured. Nothing in scratch was deleted in this pass; SMC runs/ is still 370.2 GB (find at 23:07Z). Home quota fell 6344M -> 5771M between 23:03Z and 23:14Z BEFORE any delete of mine: ~/.t3 went 1.6G -> 606M (T3 nightly cleanup by another process); .codex grew 701M -> 1.2G. My own deletes freed 25,794 bytes.

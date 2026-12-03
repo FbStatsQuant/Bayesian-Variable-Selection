@@ -1,0 +1,122 @@
+diff -ruN -x .cpp_cache a/cpp/v3_core.cpp b/cpp/v3_core.cpp
+--- a/cpp/v3_core.cpp
++++ b/cpp/v3_core.cpp
+@@ -409,6 +409,7 @@
+   ScoreCache cache; cache.init(D.W, (size_t)o.cache_capacity);
+   Engine E(D, st, h->Nb, h->B);
+   E.cache = &cache; E.led = &led; E.guard = runtime_ptr(runtime);
++  E.export_final = true;   // PERF export: keep the final population of each final island
+   List islands(o.islands);
+   std::string status = "completed", message;
+   List local, hpm_before, ls0, hpm_before_ls0, smode;
+@@ -513,6 +514,13 @@
+                                                              _["clears"] = (double)cache.clears, _["entries_at_end"] = (double)cache.count),
+                           _["seconds_local"] = sec_local, _["seconds_total"] = secs_since(t_all),
+                           _["log_m0"] = D.logm0, _["log_Zbar0"] = st.logZbar0);
++  if (status == "completed") {   // PERF export (output only): final population and running max |S| per final island
++    List pe(res.size());
++    for (size_t r = 0; r < res.size(); ++r)
++      pe[r] = List::create(_["models"] = models_to_list(D, res[r].final_models), _["counts"] = res[r].final_counts,
++                           _["final_max_size"] = res[r].final_max_size, _["max_size_visited"] = res[r].max_size_visited);
++    out["particle_export"] = pe;
++  }
+   if (o.ls0) { out["ls0"] = ls0; out["hpm_before_ls0"] = hpm_before_ls0; out["start_mode"] = smode; out["seconds_ls0"] = sec_ls0; }
+   return out;
+ }
+diff -ruN -x .cpp_cache a/cpp/v3_engine.h b/cpp/v3_engine.h
+--- a/cpp/v3_engine.h
++++ b/cpp/v3_engine.h
+@@ -41,6 +41,9 @@
+   int forced = 0;                            // pilot: forced (floor) steps
+   uint64_t init_hash = 0;                    // hash of the initial draws (particle order; R6 instrumentation)
+   double seconds_init = 0, seconds_bridge = 0, seconds_burn = 0, seconds_measured = 0;
++  // PERF export (output only): largest |S| any particle held at any point of the island; final population as unique models + counts.
++  int max_size_visited = 0, final_max_size = 0;
++  std::vector<std::vector<int>> final_models; std::vector<int> final_counts;
+ };
+ 
+ struct LocalArchive {
+@@ -66,6 +69,7 @@
+   bool rb_on = false; std::vector<double> rb_acc;
+   std::vector<std::pair<int,int>> scratch;
+   Particle tmpQ;
++  int max_sz = 0; bool export_final = false;   // PERF export: running max |S| (plain integer); export switch (final run only)
+ 
+   Engine(const Data& d, const Start& s, const std::vector<std::vector<int>>& nb, int B_) : D(d), st(s), Nb(nb), B(B_), sc(&d) {}
+ 
+@@ -128,7 +132,7 @@
+     if (rb_on) rb_acc[j] += oj;  // R8: recorded before the draw
+     double u = vs->u("gibbs");
+     bool include = u < oj;
+-    if (include != in) { P = tmpQ; m.gibbs_change++; }
++    if (include != in) { P = tmpQ; m.gibbs_change++; if ((int)P.S.size() > max_sz) max_sz = (int)P.S.size(); }
+   }
+   // m-th (0-based) non-member in increasing index order (word-level popcount skip).
+   int nth_nonmember(const std::vector<uint64_t>& bits, int m) const {
+@@ -188,7 +192,7 @@
+     double alpha = (la >= 0) ? 1.0 : std::exp(la);
+     double u = vs->u("indep_accept");
+     bool acc = u < alpha;
+-    if (acc) { P = tmpQ; ms.in_acc++; }
++    if (acc) { P = tmpQ; ms.in_acc++; if ((int)P.S.size() > max_sz) max_sz = (int)P.S.size(); }
+   }
+   // Round order: uniformly random permutation of the m labels (canonical list G1..Gp, U, N1..NB, I) by Fisher-Yates:
+   // for i = m down to 2 (1-based): j = floor(u i) + 1, swap positions i and j  (m - 1 uniforms, purpose "order").
+@@ -281,6 +285,7 @@
+     auto PH = [&](int ph) { return phase_override >= 0 ? phase_override : ph; };
+     ev = EventCtx(); ev.island = r; ev.tier = tier; ev.iter = iter;
+     std::vector<Particle> P(N);
++    max_sz = 0;
+     auto t0 = Clock::now();
+     ev.phase = PH(PH_FINAL_INIT); ev.stage = 0; ev.round = 0; ev.phi = 0;
+     for (int i = 0; i < N; ++i) {
+@@ -289,6 +294,7 @@
+       if (init_states) S = (*init_states)[i]; else draw_start(S);
+       set_model(P[i], S);
+       eval(P[i], ME_INIT);
++      if ((int)P[i].S.size() > max_sz) max_sz = (int)P[i].S.size();
+     }
+     ev.particle = 0;
+     // hash of the initial population: h <- SplitMix64(h xor Zobrist(S_i) xor i), i = 1..N (instrumentation only)
+@@ -333,7 +339,7 @@
+       res.distinct_moved.push_back(distinct(P));
+       phi_prev = phi_new;
+       if (guard && guard->check(secs_since(stage_start), "bridge_stage", ev)) {
+-        res.partial = true; res.logZ = logZ; res.seconds_bridge = secs_since(t0);
++        res.partial = true; res.logZ = logZ; res.seconds_bridge = secs_since(t0); res.max_size_visited = max_sz;
+         ev = EventCtx(); return res;
+       }
+     }
+@@ -363,6 +369,17 @@
+     res.pip.assign(p, 0.0);
+     for (int j = 0; j < p; ++j) res.pip[j] = rb_acc[j] / ((double)N * Hm);  // PIP_rj = mean over particles and rounds
+     res.logZ = logZ;
++    res.max_size_visited = max_sz;
++    if (export_final) {   // PERF export: read-only pass over the final population (equal weights after the last resampling)
++      std::unordered_map<uint64_t, std::vector<int>> seen;
++      for (int i = 0; i < N; ++i) {
++        int sz = (int)P[i].S.size(); if (sz > res.final_max_size) res.final_max_size = sz;
++        auto& v = seen[P[i].h]; int f = -1;
++        for (int u : v) if (res.final_models[u] == P[i].S) { f = u; break; }
++        if (f < 0) { f = (int)res.final_models.size(); v.push_back(f); res.final_models.push_back(P[i].S); res.final_counts.push_back(0); }
++        res.final_counts[f]++;
++      }
++    }
+     ev = EventCtx();
+     return res;
+   }
+diff -ruN -x .cpp_cache a/v3_run.R b/v3_run.R
+--- a/v3_run.R
++++ b/v3_run.R
+@@ -216,6 +216,11 @@
+   if (v31) out$timings$ls0 <- raw$seconds_ls0
+   out$log_m0 <- raw$log_m0; out$log_Zbar0 <- raw$log_Zbar0
+   out$estimates_available <- TRUE
++  # PERF export (output only): per island, the final population as unique models (original indices) + counts, the max |S| in it, and the running max |S| over the island
++  if (!is.null(raw$particle_export)) {
++    out$final_models <- lapply(raw$particle_export, function(x) x[c("models", "counts", "final_max_size")])
++    out$max_size_visited <- vapply(raw$particle_export, function(x) as.integer(x$max_size_visited), 1L)
++  }
+   # list-renormalised PIP fields (SPEC_LIST_PIP.md; v3_list_fields at the end of this file): last, from the returned top store
+   if (isTRUE(list_fields)) out <- v3_add_list_fields(out, v3_list_fields(out$top_store, orig, names(out$pip_primary)))
+   out

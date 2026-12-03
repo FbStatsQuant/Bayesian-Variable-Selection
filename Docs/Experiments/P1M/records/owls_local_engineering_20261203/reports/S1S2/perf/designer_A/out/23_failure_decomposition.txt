@@ -1,0 +1,9 @@
+S2 nu=3.52 btall       fits  1200 | R0 exact   81 | failures 1119: d >= 0   14 | -1 < d < 0   36 | d <= -1 1069 (d <= -3  975) || among failures with d < 0: HPM only misses 1014, only adds   13, both   78
+S2 nu=6 bt1            fits   600 | R0 exact  383 | failures  217: d >= 0   56 | -1 < d < 0   57 | d <= -1  104 (d <= -3   51) || among failures with d < 0: HPM only misses   96, only adds   44, both   21
+S2 nu=6 bt2            fits   600 | R0 exact  140 | failures  460: d >= 0   17 | -1 < d < 0   19 | d <= -1  424 (d <= -3  380) || among failures with d < 0: HPM only misses  396, only adds   14, both   33
+strong S1 p=500        fits   400 | R0 exact  378 | failures   22: d >= 0    3 | -1 < d < 0   12 | d <= -1    7 (d <= -3    1) || among failures with d < 0: HPM only misses    1, only adds   18, both    0
+strong S1 p=5000       fits   400 | R0 exact  381 | failures   19: d >= 0    1 | -1 < d < 0    7 | d <= -1   11 (d <= -3    2) || among failures with d < 0: HPM only misses    0, only adds   18, both    0
+strong S1 all          fits   800 | R0 exact  759 | failures   41: d >= 0    4 | -1 < d < 0   19 | d <= -1   18 (d <= -3    3) || among failures with d < 0: HPM only misses    1, only adds   36, both    0
+S2 nu=6 all            fits  1200 | R0 exact  523 | failures  677: d >= 0   73 | -1 < d < 0   76 | d <= -1  528 (d <= -3  431) || among failures with d < 0: HPM only misses  492, only adds   58, both   54
+
+S2 nu=6 beta-type 1 by n: d >= 0 failures: 50 11, 100 45 

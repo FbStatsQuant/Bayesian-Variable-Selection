@@ -1,0 +1,12 @@
+2026-11-25 (Opus-OWLS): The manager repacked hygiene_20261125_nots/w3scale_code (README + v32dev_6866f57.tar) and W3-SCALE (README + w3scale_payload.tar) at 12:46-12:48, after these manifest copies were made.
+The desktop verified the REPACKED units (pull 12:47:57; desktop_verified 722 at 12:48:33), and Owls deleted them at 12:49:03.
+The SHA256SUMS.txt kept here for those two units (and w3scale_code/v32dev_6866f57/) describe the PRE-repack loose files, which are now the contents of the tars.
+The repacked units' own SHA256SUMS exist only on the desktop copy (D:\SMC_Engineering_Department\records\<unit>\SHA256SUMS).
+
+Repacked units' own SHA256SUMS (as shipped 12:47:57 and desktop-verified), recorded by the v2 manager:
+hygiene_20261125_nots/w3scale_code:
+b8e71724f40bfea240c83c2bb3afc7cde73c124fd09c35b4ae84f5b6df87d714  README.txt
+3207388f3abedc21781408ed0aef2ca4853c939564bc943576c73517abfd24d3  v32dev_6866f57.tar
+W3-SCALE:
+b15fcbfc8dc834e33816a9c85e121953e7121a2602e0ea56750a7b21798f9b3b  README.txt
+a3ea50159d059820947352358ef6ec78a6c374d67473648b6d62648019d624e4  w3scale_payload.tar

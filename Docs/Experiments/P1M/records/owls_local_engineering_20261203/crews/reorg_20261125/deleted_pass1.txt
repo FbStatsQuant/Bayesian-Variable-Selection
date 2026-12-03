@@ -1,0 +1,4 @@
+reorg_20261125_owls/A1_wt_residue
+reorg_20261125_owls/A2_eng_tmp
+reorg_20261125_owls/A3_theory_tmp
+reorg_20261125_owls/A4_tmp_misc

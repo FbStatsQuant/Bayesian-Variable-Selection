@@ -1,0 +1,3 @@
+## Evidence report correction • first two end-to-end checks
+
+Please run the B candidate in evidence_fix/core with evidence_fix/fit_smcbvs.R on S2_080 reps 48 and 80, paired to the same-seed frozen records. Set SMCBVS_CORE_DIR explicitly. Their archived raw gaps were 1.26 and 13.16 nats; together their fit times were 543 seconds (0.151 core-h, approximately 0.30 billed CPU-h for one pass; allow 1 billed CPU-h). Return all raw-output comparisons from evidence_fix/README.md, the projected points and any mismatches. These are the only two diagnostic datasets requested. E0 subset enumeration is complete.

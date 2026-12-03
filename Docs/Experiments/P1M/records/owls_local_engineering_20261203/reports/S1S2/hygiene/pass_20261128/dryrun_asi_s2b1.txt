@@ -1,0 +1,5 @@
+G1 ok: desktop verified S1S2_asi_s2b1
+G2 ok: Owls copies match (6000 files)
+G3 ok: S1S2_asi_s2b1 tars verify
+G4 ok (dry run): present NOTS files match the manifest
+present on NOTS: 6000 of 6000

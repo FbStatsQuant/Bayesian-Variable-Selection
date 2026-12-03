@@ -1,0 +1,10 @@
+       lower lower_report          raw       report          gap 
+   -12.99573    -12.99573    -10.00000    -10.00000           NA 
+       lower lower_report          raw       report          gap 
+   -12.99573    -11.00000    -10.00000    -10.00000     -1.00000 
+       lower lower_report          raw       report          gap 
+   -12.99573     -9.00000    -10.00000     -9.00000      1.00000 
+                n           flagged          adjusted    lower_adjusted 
+       13600.0000          269.0000          526.0000        13598.0000 
+ lower_below_list lower_above_point         remaining      rerun_core_h 
+           0.0000            0.0000            0.0000          171.3258 

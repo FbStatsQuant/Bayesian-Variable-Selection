@@ -1,0 +1,21 @@
+X2 decision, frozen rule v5 (sha256 5234161e...f46eaef1; lock 6f098a60...1af48c07). Records: /tmp/claude-71711/-home-fb31-BVS-wt-P1M/65caa9a5-33f0-4d25-83ed-3f7f465de32e/scratchpad/fxr_12/R030 
+S2 nu = 6     planned 240 | ok 237 | terminal failures 3 | missing 0 | NA mpm_list 5 | complete
+S2 nu = 3.52  planned 240 | ok 237 | terminal failures 3 | missing 0 | NA mpm_list 8 | complete
+strong S1     planned 240 | ok 238 | terminal failures 2 | missing 0 | NA mpm_list 6 | complete
+weak S1       planned  80 | ok  79 | terminal failures 1 | missing 0 | NA mpm_list 2 | complete
+
+R1 | S2 nu 6: W 22 L 2 of 240; McNemar one-sided p 0.0000, Holm-adjusted 0.0000; stratified z p 0.0000 (reported, no gate); Gain +0.0833; dHam -0.3292
+   W, L by cell: S2_010 1,0; S2_020 1,0; S2_030 4,0; S2_040 1,0; S2_050 1,0; S2_060 2,1; S2_070 5,0; S2_080 2,1; S2_090 1,0; S2_100 1,0; S2_110 2,0; S2_120 1,0 
+R1 | S2 nu 3.52: W 29 L 4 of 240; dHam -0.4083
+R1 | strong S1: W 1 L 2 of 240; 95% upper limit on the loss rate 0.0260; dHam +0.0167
+R1 | weak S1: dHam +0.0125 over 80 fits
+R1 gates: P1 pass | P2 pass | G2a pass | G2c pass | G1 FAIL | NI FAIL | G2b pass | G2d pass
+
+R2 | S2 nu 6: W 33 L 0 of 240; McNemar one-sided p 0.0000, Holm-adjusted 0.0000; stratified z p 0.0000 (reported, no gate); Gain +0.1375; dHam -0.5750
+   W, L by cell: S2_010 4,0; S2_020 1,0; S2_030 2,0; S2_040 5,0; S2_050 1,0; S2_060 5,0; S2_070 3,0; S2_080 5,0; S2_090 1,0; S2_100 3,0; S2_110 3,0; S2_120 0,0 
+R2 | S2 nu 3.52: W 39 L 1 of 240; dHam -0.6417
+R2 | strong S1: W 0 L 2 of 240; 95% upper limit on the loss rate 0.0260; dHam +0.0292
+R2 | weak S1: dHam +0.0625 over 80 fits
+R2 gates: P1 pass | P2 pass | G2a pass | G2c pass | G1 FAIL | NI FAIL | G2b pass | G2d FAIL
+
+DECISION: no rule passes: keep v3.1.1 (option 0).

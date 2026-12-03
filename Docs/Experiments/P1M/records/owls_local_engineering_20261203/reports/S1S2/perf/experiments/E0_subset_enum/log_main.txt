@@ -1,0 +1,7 @@
+2026-11-27 08:49:01 start: 680 datasets, cores 4 
+2026-11-27 08:49:25 done; failed: 0  elapsed(s): 24.003 
+
+real	0m24.309s
+user	1m11.653s
+sys	0m26.147s
+rows 1360 datasets 680  total CPU-h 0.02396028 

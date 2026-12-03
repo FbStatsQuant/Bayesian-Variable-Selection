@@ -1,0 +1,55 @@
+fits: 13600 
+
+== exact recovery by rule, given the Theory predictor (min t2 > 2 x price) ==
+all                                n 13600 | pred yes  2134: R0 1356 R1 1420 R2 1424 (0.635 0.665 0.667) | pred no 11466: R0   9 R1   7 R2   9
+S1                                 n  1600 | pred yes   800: R0  759 R1  762 R2  760 (0.949 0.953 0.950) | pred no   800: R0   0 R1   0 R2   0
+S2                                 n 12000 | pred yes  1334: R0  597 R1  658 R2  664 (0.448 0.493 0.498) | pred no 10666: R0   9 R1   7 R2   9
+S1 SNR 2-3                         n   800 | pred yes   799: R0  759 R1  762 R2  760 (0.950 0.954 0.951) | pred no     1: R0   0 R1   0 R2   0
+S2 nu 6                            n  1200 | pred yes   819: R0  521 R1  574 R2  575 (0.636 0.701 0.702) | pred no   381: R0   2 R1   2 R2   2
+S2 nu 3.52                         n  1200 | pred yes   469: R0   74 R1   82 R2   87 (0.158 0.175 0.186) | pred no   731: R0   7 R1   5 R2   7
+S1 SNR <=1                         n   800 | pred yes     1: R0    0 R1    0 R2    0 (0.000 0.000 0.000) | pred no   799: R0   0 R1   0 R2   0
+S2 nu <=2.07                       n  9600 | pred yes    46: R0    2 R1    2 R2    2 (0.043 0.043 0.043) | pred no  9554: R0   0 R1   0 R2   0
+S2 nu 6 n=50 bt1|rho0              n   400 | pred yes   391: R0  256 R1  261 R2  273 (0.655 0.668 0.698) | pred no     9: R0   1 R1   1 R2   1
+S2 nu 6 n=100 bt1|rho0             n   400 | pred yes   395: R0  257 R1  307 R2  295 (0.651 0.777 0.747) | pred no     5: R0   1 R1   1 R2   1
+S2 nu 6 bt2 rho>0                  n   400 | pred yes    33: R0    8 R1    6 R2    7 (0.242 0.182 0.212) | pred no   367: R0   0 R1   0 R2   0
+S2 nu 3.52 n=50 bt1|rho0           n   400 | pred yes   254: R0   42 R1   42 R2   48 (0.165 0.165 0.189) | pred no   146: R0   4 R1   3 R2   4
+S2 nu 3.52 n=100 bt1|rho0          n   400 | pred yes   214: R0   32 R1   40 R2   39 (0.150 0.187 0.182) | pred no   186: R0   3 R1   2 R2   3
+S2 nu 3.52 bt2 rho>0               n   400 | pred yes     1: R0    0 R1    0 R2    0 (0.000 0.000 0.000) | pred no   399: R0   0 R1   0 R2   0
+
+== exact recovery by rule and ratio bin (min t2 / price) ==
+
+ S1 SNR 2-3 
+ bin fits  R0  R1  R2
+ 1-2    1   0   0   0
+ 2-3   21  20  19  20
+ 3-5  249 229 231 230
+  >5  529 510 512 510
+
+ S2 nu 6 
+ bin fits  R0  R1  R2
+ <=1  232   0   0   0
+ 1-2  149   2   2   2
+ 2-3  128  56  63  58
+ 3-5  476 306 339 338
+  >5  215 159 172 179
+
+ S2 nu 3.52 
+ bin fits R0 R1 R2
+ <=1  380  0  0  0
+ 1-2  351  7  5  7
+ 2-3  364 47 54 55
+ 3-5  105 27 28 32
+
+== median ratio by stratum ==
+           str ratio_min_t2_price.10% ratio_min_t2_price.50%
+1   S1 SNR <=1                   0.01                   0.27
+2   S1 SNR 2-3                   3.66                   6.79
+3 S2 nu <=2.07                   0.00                   0.02
+4   S2 nu 3.52                   0.03                   1.65
+5      S2 nu 6                   0.17                   3.47
+  ratio_min_t2_price.90%
+1                   1.05
+2                  12.24
+3                   0.63
+4                   2.93
+5                   5.39

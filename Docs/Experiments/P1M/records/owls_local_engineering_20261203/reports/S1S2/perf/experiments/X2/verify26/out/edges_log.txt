@@ -1,0 +1,28 @@
+baseline decision: DECISION: both pass; tie-break D_S2 +0.0000 (480 fits), D_S1 +0.0000 (320 fits): recommend R1 
+a. failed stub WITH support                    status=0  identical-to-baseline=FALSE
+[1] "S2 nu = 6     planned 240 | ok 239 | terminal failures 1 | missing 0 | NA mpm_list 0 | complete"
+b. failed stub WITHOUT support                 status=1  identical-to-baseline=FALSE
+    Execution halted 
+c. tranche d + out-of-design reps (junk)       status=0  identical-to-baseline=TRUE
+d. NA mpm_list as logical                      status=0  identical-to-baseline=FALSE
+    S2 nu = 6     planned 240 | ok 240 | terminal failures 0 | missing 0 | NA mpm_list 1 | complete 
+d. NA mpm_list as real                         status=0  identical-to-baseline=FALSE
+    S2 nu = 6     planned 240 | ok 240 | terminal failures 0 | missing 0 | NA mpm_list 1 | complete 
+d. NA mpm_list as integer                      status=0  identical-to-baseline=FALSE
+    S2 nu = 6     planned 240 | ok 240 | terminal failures 0 | missing 0 | NA mpm_list 1 | complete 
+e. mpm_list = NULL                             status=0  identical-to-baseline=FALSE
+    R2 | S2 nu 6: W 12 L 1 of 240; McNemar one-sided p 0.0017, Holm-adjusted 0.0017; stratified z p 0.0000 (reported, no gate); Gain +0.0458; dHam -0.0375 
+e. mpm_list = int0                             status=0  identical-to-baseline=FALSE
+    R2 | S2 nu 6: W 12 L 1 of 240; McNemar one-sided p 0.0017, Holm-adjusted 0.0017; stratified z p 0.0000 (reported, no gate); Gain +0.0458; dHam -0.0375 
+e. mpm_list = num0                             status=0  identical-to-baseline=FALSE
+    R2 | S2 nu 6: W 12 L 1 of 240; McNemar one-sided p 0.0017, Holm-adjusted 0.0017; stratified z p 0.0000 (reported, no gate); Gain +0.0458; dHam -0.0375 
+f. failed rds without support                  status=0  identical-to-baseline=FALSE
+g1. ok record with hpm = NA                    status=1  identical-to-baseline=FALSE
+    Execution halted 
+g2. ok record without `selected`               status=1  identical-to-baseline=FALSE
+    Execution halted 
+h. json ok, rds absent                         status=0  identical-to-baseline=FALSE
+[1] "DECISION: no recommendation; incomplete package ( S2 nu = 6 not complete)."
+i. status failed but models present            status=0  identical-to-baseline=FALSE
+    S2 nu = 6     planned 240 | ok 239 | terminal failures 1 | missing 0 | NA mpm_list 0 | complete 
+j. double/unsorted indices                     status=0  identical-to-baseline=TRUE

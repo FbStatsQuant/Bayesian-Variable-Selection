@@ -1,0 +1,12 @@
+diff -ruN -x .cpp_cache a/v3_calib.R b/v3_calib.R
+--- a/v3_calib.R
++++ b/v3_calib.R
+@@ -151,7 +151,7 @@
+     a <- v3_cal_tier(state, setup, e, runtime, grid_fallback = grid_fallback)
+     tiers[[length(tiers) + 1]] <- a
+     if (a$status != "ok") { status <- a$status; break }
+-    fired <- any(unlist(a$triggers))
++    fired <- any(unlist(a$triggers[setdiff(names(a$triggers), "grid_unconverged")]))
+     if (!fired || e == 1) break
+     # preflight again before the escalation (M §8.6); if it fails the escalation does not happen (review RC-3)
+     if (!is.null(preflight) && isTRUE(preflight(1))) { status <- "resource_limit"; blocked <- "resource_limit"; break }

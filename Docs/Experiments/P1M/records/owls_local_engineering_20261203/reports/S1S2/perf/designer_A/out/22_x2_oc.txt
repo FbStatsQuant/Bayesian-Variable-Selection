@@ -1,0 +1,146 @@
+
+=== scenario: archived | strong-S1 fits in the slice design: 240 | B = 20000 ===
+  P1 draft 4 (pooled exact McNemar, Holm)        R1  75.7%   R2  88.2%
+  P1 stratified z (Holm)                         R1  83.7%   R2  93.8%
+  P1 both tests (Holm each)                      R1  75.7%   R2  88.2%
+  P2 (gain >= 0.02)                              R1  93.5%   R2  97.1%
+  P1 & P2, draft 4                               R1  75.7%   R2  88.2%
+  P1 & P2, draft 5 (both tests)                  R1  75.7%   R2  88.2%
+  G2a nu 6                                       R1  99.8%   R2 100.0%
+  G2c nu 3.52                                    R1   8.6%   R2  98.4%
+  G1 on 80 strong S1 (draft 4)                   R1  89.6%   R2 100.0%
+  G2b on 80 strong S1                            R1 100.0%   R2 100.0%
+  G1 on 240 strong S1                            R1  87.9%   R2 100.0%
+  NI on 240 strong S1 (CP upper < 0.02)          R1  87.7%   R2 100.0%
+  G2b on 240 strong S1                           R1 100.0%   R2 100.0%
+  G2d on 80 S1 SNR <= 1                          R1  87.7%   R2 100.0%
+  draft-4 gates, minimum (a+b)                   R1  67.9%   R2  88.2%
+  draft-4 gates, recommended (a+b+c)             R1   6.0%   R2  86.7%
+  draft-5 S2 side (P1, P2, G2a, G2c)             R1   6.6%   R2  86.7%
+  draft-5 S1 side (G1, NI, G2b, G2d)             R1  72.1%   R2 100.0%
+  draft-5 rule passes (both sides)               R1   4.9%   R2  86.7%
+  decision, draft-4 gates, minimum:      
+     R2      R1 R0 kept 
+   83.5     5.7    10.8 
+  decision, draft-4 gates, recommended:  
+     R2      R1 R0 kept 
+   86.7     0.1    13.2 
+  decision, draft-5 S2 side only (a+b+c):
+     R2      R1 R0 kept 
+   86.7     0.1    13.2 
+  decision, draft-5 full (a+b+c+slice):  
+     R2      R1 R0 kept 
+   86.7     0.1    13.2 
+  mean estimated gain given the rule passes (R1, R2): 0.0509, 0.0481 | unconditional: 0.0443, 0.0451
+
+=== scenario: half | strong-S1 fits in the slice design: 240 | B = 20000 ===
+  P1 draft 4 (pooled exact McNemar, Holm)        R1  35.5%   R2  43.4%
+  P1 stratified z (Holm)                         R1  53.8%   R2  66.0%
+  P1 both tests (Holm each)                      R1  35.5%   R2  43.4%
+  P2 (gain >= 0.02)                              R1  60.3%   R2  62.6%
+  P1 & P2, draft 4                               R1  35.5%   R2  43.4%
+  P1 & P2, draft 5 (both tests)                  R1  35.5%   R2  43.4%
+  G2a nu 6                                       R1  99.2%   R2 100.0%
+  G2c nu 3.52                                    R1  31.3%   R2  99.1%
+  G1 on 80 strong S1 (draft 4)                   R1  92.8%   R2 100.0%
+  G2b on 80 strong S1                            R1 100.0%   R2 100.0%
+  G1 on 240 strong S1                            R1  88.2%   R2 100.0%
+  NI on 240 strong S1 (CP upper < 0.02)          R1  96.4%   R2 100.0%
+  G2b on 240 strong S1                           R1 100.0%   R2 100.0%
+  G2d on 80 S1 SNR <= 1                          R1  96.1%   R2 100.0%
+  draft-4 gates, minimum (a+b)                   R1  32.9%   R2  43.4%
+  draft-4 gates, recommended (a+b+c)             R1  10.4%   R2  43.0%
+  draft-5 S2 side (P1, P2, G2a, G2c)             R1  11.2%   R2  43.0%
+  draft-5 S1 side (G1, NI, G2b, G2d)             R1  84.0%   R2 100.0%
+  draft-5 rule passes (both sides)               R1   9.5%   R2  43.0%
+  decision, draft-4 gates, minimum:      
+     R2      R1 R0 kept 
+   30.1    17.0    52.9 
+  decision, draft-4 gates, recommended:  
+     R2      R1 R0 kept 
+   40.5     3.6    55.9 
+  decision, draft-5 S2 side only (a+b+c):
+     R2      R1 R0 kept 
+   40.3     3.8    55.8 
+  decision, draft-5 full (a+b+c+slice):  
+     R2      R1 R0 kept 
+   40.7     3.2    56.0 
+  mean estimated gain given the rule passes (R1, R2): 0.0346, 0.0316 | unconditional: 0.0221, 0.0225
+
+=== scenario: null | strong-S1 fits in the slice design: 240 | B = 20000 ===
+  P1 draft 4 (pooled exact McNemar, Holm)        R1   1.7%   R2   1.6%
+  P1 stratified z (Holm)                         R1   3.0%   R2   3.0%
+  P1 both tests (Holm each)                      R1   1.7%   R2   1.6%
+  P2 (gain >= 0.02)                              R1  14.7%   R2  10.8%
+  P1 & P2, draft 4                               R1   1.7%   R2   1.6%
+  P1 & P2, draft 5 (both tests)                  R1   1.7%   R2   1.6%
+  G2a nu 6                                       R1  67.8%   R2  67.9%
+  G2c nu 3.52                                    R1  74.9%   R2  79.5%
+  G1 on 80 strong S1 (draft 4)                   R1  76.2%   R2 100.0%
+  G2b on 80 strong S1                            R1 100.0%   R2 100.0%
+  G1 on 240 strong S1                            R1  63.6%   R2 100.0%
+  NI on 240 strong S1 (CP upper < 0.02)          R1  66.0%   R2 100.0%
+  G2b on 240 strong S1                           R1 100.0%   R2 100.0%
+  G2d on 80 S1 SNR <= 1                          R1  90.6%   R2 100.0%
+  draft-4 gates, minimum (a+b)                   R1   1.2%   R2   1.6%
+  draft-4 gates, recommended (a+b+c)             R1   0.9%   R2   1.3%
+  draft-5 S2 side (P1, P2, G2a, G2c)             R1   1.3%   R2   1.3%
+  draft-5 S1 side (G1, NI, G2b, G2d)             R1  49.9%   R2 100.0%
+  draft-5 rule passes (both sides)               R1   0.6%   R2   1.3%
+  decision, draft-4 gates, minimum:      
+     R2      R1 R0 kept 
+    1.1     1.1    97.9 
+  decision, draft-4 gates, recommended:  
+     R2      R1 R0 kept 
+    0.9     0.9    98.2 
+  decision, draft-5 S2 side only (a+b+c):
+     R2      R1 R0 kept 
+    0.8     1.2    98.0 
+  decision, draft-5 full (a+b+c+slice):  
+     R2      R1 R0 kept 
+    1.0     0.6    98.4 
+  mean estimated gain given the rule passes (R1, R2): 0.0424, 0.0371 | unconditional: 0.0001, 0.0001
+
+=== scenario: archived | strong-S1 fits in the slice design: 80 | B = 20000 ===
+  P1 draft 4 (pooled exact McNemar, Holm)        R1  74.8%   R2  87.4%
+  P1 stratified z (Holm)                         R1  83.2%   R2  93.3%
+  P1 both tests (Holm each)                      R1  74.8%   R2  87.4%
+  P2 (gain >= 0.02)                              R1  93.3%   R2  97.0%
+  P1 & P2, draft 4                               R1  74.8%   R2  87.4%
+  P1 & P2, draft 5 (both tests)                  R1  74.8%   R2  87.4%
+  G2a nu 6                                       R1  99.8%   R2 100.0%
+  G2c nu 3.52                                    R1   8.5%   R2  98.4%
+  G1 on 80 strong S1 (draft 4)                   R1  88.9%   R2 100.0%
+  G2b on 80 strong S1                            R1 100.0%   R2 100.0%
+  G1 on 80 strong S1                             R1  89.2%   R2 100.0%
+  NI on 80 strong S1 (CP upper < 0.02)           R1   0.0%   R2   0.0%
+  G2b on 80 strong S1                            R1 100.0%   R2 100.0%
+  G2d on 80 S1 SNR <= 1                          R1  87.3%   R2 100.0%
+  draft-4 gates, minimum (a+b)                   R1  66.5%   R2  87.4%
+  draft-4 gates, recommended (a+b+c)             R1   5.5%   R2  86.0%
+  draft-5 S2 side (P1, P2, G2a, G2c)             R1   6.3%   R2  86.0%
+  draft-5 S1 side (G1, NI, G2b, G2d)             R1   0.0%   R2   0.0%
+  draft-5 rule passes (both sides)               R1   0.0%   R2   0.0%
+  decision, draft-4 gates, minimum:      
+     R2      R1 R0 kept 
+   82.5     5.9    11.6 
+  decision, draft-4 gates, recommended:  
+     R2      R1 R0 kept 
+   86.0     0.1    13.9 
+  decision, draft-5 S2 side only (a+b+c):
+     R2      R1 R0 kept 
+   86.0     0.1    13.9 
+  decision, draft-5 full (a+b+c+slice):  
+     R2      R1 R0 kept 
+      0       0     100 
+  mean estimated gain given the rule passes (R1, R2): NaN, NaN | unconditional: 0.0442, 0.0451
+
+=== size at 0.05 / 0.025, one rule, average effect zero ===
+  homogeneous, a = b = 0.038 (archived R1 discordance)       McNemar 0.0317 / 0.0147 | stratified z 0.0510 / 0.0251 | both 0.0317 / 0.0147
+  homogeneous, a = b = 0.0275 (archived R2 discordance)      McNemar 0.0244 / 0.0109 | stratified z 0.0481 / 0.0210 | both 0.0244 / 0.0109
+  homogeneous, a = b = 0.01                                  McNemar 0.0120 / 0.0040 | stratified z 0.0568 / 0.0241 | both 0.0120 / 0.0040
+  6 cells all wins 0.076, 6 cells all losses 0.076           McNemar 0.0263 / 0.0108 | stratified z 0.0518 / 0.0251 | both 0.0263 / 0.0108
+  2 cells +0.25, 10 cells -0.05                              McNemar 0.0240 / 0.0089 | stratified z 0.0605 / 0.0341 | both 0.0240 / 0.0089
+  1 cell -0.30, 11 cells +0.0273                             McNemar 0.0177 / 0.0083 | stratified z 0.0428 / 0.0181 | both 0.0177 / 0.0083
+  archived R1 cell discordance, signs re-centred             McNemar 0.0311 / 0.0136 | stratified z 0.0500 / 0.0248 | both 0.0311 / 0.0136
+  concentrated: 2 cells a = b = 0.2, 10 cells none           McNemar 0.0299 / 0.0137 | stratified z 0.0501 / 0.0275 | both 0.0299 / 0.0137

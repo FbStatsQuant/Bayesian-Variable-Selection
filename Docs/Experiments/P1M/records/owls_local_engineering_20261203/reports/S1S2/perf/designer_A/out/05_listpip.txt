@@ -1,0 +1,95 @@
+== exact recovery: MPM (SMC PIPs) vs list-MPM vs HPM ==
+             grp mpm mpm_list hpm
+1        S1 SNR1   0        0   0
+2        S1 SNR2 376      377 377
+3        S1 SNR3 383      383 385
+4 S2 n100 nu2.07   0        0   0
+5 S2 n100 nu3.52  35       42  42
+6    S2 n100 nu6 260      298 310
+7  S2 n50 nu2.07   2        2   2
+8  S2 n50 nu3.52  46       52  45
+9     S2 n50 nu6 263      279 266
+
+== max |pip_list - pip_smc| quantiles; logZ_list - logZ ==
+             grp maxdiff_pip.50% maxdiff_pip.90% maxdiff_pip.99%
+1        S1 SNR1           0.002           0.007           0.022
+2        S1 SNR2           0.003           0.007           0.010
+3        S1 SNR3           0.003           0.006           0.010
+4 S2 n100 nu2.07           0.009           0.028           0.093
+5 S2 n100 nu3.52           0.022           0.096           0.540
+6    S2 n100 nu6           0.031           0.247           0.930
+7  S2 n50 nu2.07           0.016           0.049           0.101
+8  S2 n50 nu3.52           0.021           0.071           0.319
+9     S2 n50 nu6           0.018           0.096           0.639
+             grp logZ_list_minus_logZ.1% logZ_list_minus_logZ.10%
+1        S1 SNR1                  -0.088                   -0.036
+2        S1 SNR2                  -0.184                   -0.143
+3        S1 SNR3                  -0.187                   -0.141
+4 S2 n100 nu2.07                  -0.417                   -0.186
+5 S2 n100 nu3.52                  -1.504                   -0.421
+6    S2 n100 nu6                  -1.165                   -0.535
+7  S2 n50 nu2.07                  -0.381                   -0.216
+8  S2 n50 nu3.52                  -0.606                   -0.360
+9     S2 n50 nu6                  -1.354                   -0.479
+  logZ_list_minus_logZ.50% logZ_list_minus_logZ.90% logZ_list_minus_logZ.99%
+1                   -0.012                    0.000                    0.015
+2                   -0.072                   -0.030                    0.022
+3                   -0.069                   -0.032                   -0.015
+4                   -0.063                   -0.015                   -0.009
+5                   -0.122                   -0.008                    2.423
+6                   -0.105                    4.512                    9.658
+7                   -0.093                   -0.030                   -0.019
+8                   -0.147                   -0.033                    0.957
+9                   -0.202                    0.452                    3.076
+
+== HPM = S0 but MPM != S0: island spread ==
+                logZ_range_gt1
+grp              FALSE TRUE
+  S1 SNR2            2    0
+  S1 SNR3            2    0
+  S2 n100 nu3.52     4    5
+  S2 n100 nu6       28   28
+  S2 n50 nu3.52      3    2
+  S2 n50 nu6        13    3
+list-MPM exact among them: 59 of 90 
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+0.05345 0.10462 0.18913 0.18236 0.24752 0.39082 
+    Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
+0.003973 0.056547 0.424208 0.415609 0.737039 0.999725 
+
+== all high-signal fits: logZ_range > 1 vs outcome ==
+, , mpm_ok = 0
+
+                big
+grp              FALSE TRUE
+  S1 SNR1          399    1
+  S1 SNR2           24    0
+  S1 SNR3           17    0
+  S2 n100 nu2.07   600    0
+  S2 n100 nu3.52   537   28
+  S2 n100 nu6      274   66
+  S2 n50 nu2.07    595    3
+  S2 n50 nu3.52    544   10
+  S2 n50 nu6       320   17
+
+, , mpm_ok = 1
+
+                big
+grp              FALSE TRUE
+  S1 SNR1            0    0
+  S1 SNR2          375    1
+  S1 SNR3          383    0
+  S2 n100 nu2.07     0    0
+  S2 n100 nu3.52    18   17
+  S2 n100 nu6       83  177
+  S2 n50 nu2.07      1    1
+  S2 n50 nu3.52     38    8
+  S2 n50 nu6       175   88
+
+
+== big island spread: |pip_list - pip| ==
+  I(logZ_range > 1) suite maxdiff_pip.50% maxdiff_pip.90%
+1             FALSE     1           0.003           0.007
+2              TRUE     1           0.004           0.006
+3             FALSE     2           0.017           0.062
+4              TRUE     2           0.036           0.258

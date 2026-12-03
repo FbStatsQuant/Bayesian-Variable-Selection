@@ -1,0 +1,6 @@
+[priority] subset=priority: 4400 fits, cores=16, score=TRUE
+[priority] 4400/4400 ok, wall 599 s, summed per-fit time 9488 s (+gen_data not included in cpu_sec)
+
+real	10m1.850s
+user	149m1.444s
+sys	10m41.876s

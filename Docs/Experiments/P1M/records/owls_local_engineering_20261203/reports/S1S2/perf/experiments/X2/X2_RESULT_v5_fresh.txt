@@ -1,0 +1,39 @@
+X2 decision, frozen rule v5 (sha256 5234161e...f46eaef1; lock 6f098a60...1af48c07). Records: /home/fb31/Bayesian-Variable-Selection/_local/engineering/perf_runs/X1/records/smcbvs 
+S2 nu = 6     planned 240 | ok 240 | terminal failures 0 | missing 0 | NA mpm_list 0 | complete
+S2 nu = 3.52  planned 240 | ok 240 | terminal failures 0 | missing 0 | NA mpm_list 0 | complete
+strong S1     planned 240 | ok 240 | terminal failures 0 | missing 0 | NA mpm_list 0 | complete
+weak S1       planned  80 | ok  80 | terminal failures 0 | missing 0 | NA mpm_list 0 | complete
+
+R1 | S2 nu 6: W 10 L 3 of 240; McNemar one-sided p 0.0461, Holm-adjusted 0.0923; stratified z p 0.0266 (reported, no gate); Gain +0.0292; dHam -0.1375
+   W, L by cell: S2_010 0,0; S2_020 1,0; S2_030 2,1; S2_040 0,0; S2_050 0,0; S2_060 0,0; S2_070 1,0; S2_080 3,1; S2_090 2,0; S2_100 1,1; S2_110 0,0; S2_120 0,0
+R1 | S2 nu 3.52: W 3 L 0 of 240; dHam +0.2833
+   W, L by cell: S2_009 0,0; S2_019 1,0; S2_029 1,0; S2_039 0,0; S2_049 0,0; S2_059 0,0; S2_069 0,0; S2_079 0,0; S2_089 0,0; S2_099 1,0; S2_109 0,0; S2_119 0,0
+R1 | strong S1: W 0 L 2 of 240; 95% upper limit on the loss rate 0.0260; dHam +0.0083
+   W, L by cell: S1_03 0,1; S1_04 0,1; S1_11 0,0; S1_12 0,0
+R1 | weak S1: dHam -0.0250 over 80 fits
+   W, L by cell: S1_01 0,0; S1_02 0,0; S1_09 0,0; S1_10 0,0
+R1 gates: P1 FAIL | P2 pass | G2a pass | G2c FAIL | G1 FAIL | NI FAIL | G2b pass | G2d pass
+
+R2 | S2 nu 6: W 6 L 1 of 240; McNemar one-sided p 0.0625, Holm-adjusted 0.0923; stratified z p 0.0294 (reported, no gate); Gain +0.0208; dHam -0.2583
+   W, L by cell: S2_010 0,0; S2_020 1,0; S2_030 1,0; S2_040 0,0; S2_050 0,0; S2_060 0,0; S2_070 0,0; S2_080 1,1; S2_090 2,0; S2_100 1,0; S2_110 0,0; S2_120 0,0
+R2 | S2 nu 3.52: W 3 L 0 of 240; dHam +0.0292
+   W, L by cell: S2_009 0,0; S2_019 1,0; S2_029 1,0; S2_039 0,0; S2_049 0,0; S2_059 0,0; S2_069 0,0; S2_079 0,0; S2_089 0,0; S2_099 1,0; S2_109 0,0; S2_119 0,0
+R2 | strong S1: W 0 L 0 of 240; 95% upper limit on the loss rate 0.0124; dHam +0.0000
+   W, L by cell: S1_03 0,0; S1_04 0,0; S1_11 0,0; S1_12 0,0
+R2 | weak S1: dHam +0.0125 over 80 fits
+   W, L by cell: S1_01 0,0; S1_02 0,0; S1_09 0,0; S1_10 0,0
+R2 gates: P1 FAIL | P2 pass | G2a pass | G2c pass | G1 pass | NI pass | G2b pass | G2d pass
+
+DECISION: no rule passes: keep v3.1.1 (option 0).
+
+Bootstrap 95% percentile intervals (descriptive; 10,000 resamples within cell; seed 20261127):
+R1 | S2 nu = 6     Gain +0.0292 [+0.0000, +0.0583] | dHam -0.1375 [-0.3083, +0.0208]
+R2 | S2 nu = 6     Gain +0.0208 [+0.0000, +0.0417] | dHam -0.2583 [-0.4375, -0.1000]
+R1 | S2 nu = 3.52  Gain +0.0125 [+0.0000, +0.0292] | dHam +0.2833 [+0.1375, +0.4417]
+R2 | S2 nu = 3.52  Gain +0.0125 [+0.0000, +0.0292] | dHam +0.0292 [-0.0875, +0.1292]
+R1 | strong S1     Gain -0.0083 [-0.0208, +0.0000] | dHam +0.0083 [+0.0000, +0.0208]
+R2 | strong S1     Gain +0.0000 [+0.0000, +0.0000] | dHam +0.0000 [+0.0000, +0.0000]
+R1 | weak S1       Gain +0.0000 [+0.0000, +0.0000] | dHam -0.0250 [-0.1000, +0.0500]
+R2 | weak S1       Gain +0.0000 [+0.0000, +0.0000] | dHam +0.0125 [+0.0000, +0.0375]
+R2 - R1 Hamming, S2 (480 fits): -0.1875 [-0.2792, -0.1021]
+R2 - R1 Hamming, S1 (320 fits): +0.0031 [-0.0187, +0.0250]

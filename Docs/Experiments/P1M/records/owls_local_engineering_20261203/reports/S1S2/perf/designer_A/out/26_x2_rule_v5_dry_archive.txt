@@ -1,0 +1,23 @@
+X2 decision, frozen rule v5 (sha256 5234161e...f46eaef1; lock 6f098a60...1af48c07). Records: /home/fb31/Bayesian-Variable-Selection/_local/engineering/runs/S1S2/smcbvs 
+*** DRY RUN on archived records (reps 1-20; strong S1 reps 1-60). A mechanical test of the code. NOT a result. ***
+S2 nu = 6     planned 240 | ok 240 | terminal failures 0 | missing 0 | NA mpm_list 0 | complete
+S2 nu = 3.52  planned 240 | ok 240 | terminal failures 0 | missing 0 | NA mpm_list 0 | complete
+strong S1     planned 240 | ok 240 | terminal failures 0 | missing 0 | NA mpm_list 0 | complete
+weak S1       planned  80 | ok  80 | terminal failures 0 | missing 0 | NA mpm_list 0 | complete
+
+R1 | S2 nu 6: W 14 L 3 of 240; McNemar one-sided p 0.0064, Holm-adjusted 0.0064; stratified z p 0.0029 (reported, no gate); Gain +0.0458; dHam -0.2958
+   W, L by cell: S2_010 0,0; S2_020 1,1; S2_030 0,0; S2_040 1,1; S2_050 0,1; S2_060 0,0; S2_070 2,0; S2_080 4,0; S2_090 3,0; S2_100 3,0; S2_110 0,0; S2_120 0,0 
+R1 | S2 nu 3.52: W 4 L 1 of 240; dHam +0.0625
+R1 | strong S1: W 2 L 1 of 240; 95% upper limit on the loss rate 0.0196; dHam -0.0042
+R1 | weak S1: dHam +0.0875 over 80 fits
+R1 gates: P1 pass | P2 pass | G2a pass | G2c FAIL | G1 pass | NI pass | G2b pass | G2d FAIL
+
+R2 | S2 nu 6: W 12 L 0 of 240; McNemar one-sided p 0.0002, Holm-adjusted 0.0005; stratified z p 0.0002 (reported, no gate); Gain +0.0500; dHam -0.4458
+   W, L by cell: S2_010 0,0; S2_020 2,0; S2_030 0,0; S2_040 1,0; S2_050 0,0; S2_060 0,0; S2_070 1,0; S2_080 3,0; S2_090 2,0; S2_100 3,0; S2_110 0,0; S2_120 0,0 
+R2 | S2 nu 3.52: W 4 L 0 of 240; dHam -0.0750
+R2 | strong S1: W 0 L 0 of 240; 95% upper limit on the loss rate 0.0124; dHam +0.0000
+R2 | weak S1: dHam +0.0000 over 80 fits
+R2 gates: P1 pass | P2 pass | G2a pass | G2c pass | G1 pass | NI pass | G2b pass | G2d pass
+
+DECISION: recommend R2 
+*** DRY RUN: the line above has no meaning as a result. ***

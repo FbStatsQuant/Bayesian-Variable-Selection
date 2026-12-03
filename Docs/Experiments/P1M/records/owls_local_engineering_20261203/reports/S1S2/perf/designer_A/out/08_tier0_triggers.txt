@@ -1,0 +1,19 @@
+== escalated fits: reconstructed tier-0 triggers (grid_unconverged, E2 on the last diagnostic iteration) ==
+               grp  esc unconv0 E2_0 unconv_no_E2 neither coreh_esc coreh_unconv_no_E2
+1   S1 p500 SNR0.5    4       4    0            4       0       0.1                0.1
+2     S1 p500 SNR1   15      15    0           15       0       0.5                0.5
+3     S1 p500 SNR2    3       3    0            3       0       0.5                0.5
+4     S1 p500 SNR3    6       6    0            6       0       0.5                0.5
+5  S1 p5000 SNR0.5    5       5    0            5       0       6.3                6.3
+6    S1 p5000 SNR1  107     107    1          106       0     274.4              270.0
+7    S1 p5000 SNR2   47      47    0           47       0     358.5              358.5
+8    S1 p5000 SNR3   53      53    0           53       0     457.3              457.3
+9     S2 n100 nu<1  409     409    0          409       0      39.8               39.8
+10 S2 n100 nu>=3.5  487     326  214          266       7     308.4               93.8
+11   S2 n100 nu1-2  329     329    0          329       0      44.2               44.2
+12     S2 n50 nu<1 2196    2196    1         2195       0     258.8              258.6
+13  S2 n50 nu>=3.5  663     624   77          586       0     212.5              178.0
+14    S2 n50 nu1-2  890     889    1          889       0     156.0              155.8
+
+totals:               esc            unconv0               E2_0       unconv_no_E2            neither          coreh_esc coreh_unconv_no_E2 
+            5214.0             5013.0              294.0             4913.0                7.0             2117.8             1863.9 

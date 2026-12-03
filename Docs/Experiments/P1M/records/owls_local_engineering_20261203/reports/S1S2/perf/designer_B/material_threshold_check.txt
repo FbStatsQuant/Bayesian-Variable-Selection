@@ -1,0 +1,14 @@
+All archived fits
+            S1  S2
+half       759 606
+two_thirds 777 588
+Against reference 759 606 : separate suite upper bounds 767 609 
+Against reference 762 665 : no common threshold matches both
+Against reference 760 673 : no common threshold matches both
+Strong S1 (800) and S2 nu=6 (1200)
+            S1  S2
+half       759 523
+two_thirds 777 524
+Against reference 759 523 : separate suite upper bounds 778 528 
+Against reference 762 576 : no common threshold matches both
+Against reference 760 577 : no common threshold matches both

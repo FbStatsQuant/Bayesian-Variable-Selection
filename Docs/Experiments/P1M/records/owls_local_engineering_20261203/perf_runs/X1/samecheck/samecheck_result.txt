@@ -1,0 +1,26 @@
+
+== S1_03 rep 42  campaign host bb4u13c1 / R version 4.5.2 (2025-10-31)  | new host bb2u15c1 / R version 4.5.2 (2025-10-31) 
+key fields identical(): data_md5=TRUE  hpm=TRUE  selected=TRUE  pip=TRUE  log_Z=TRUE  log_Z_list=TRUE  top_models=TRUE 
+top-level names identical: TRUE | extra names added: pip_r,final_models,max_size_visited,triggers_by_tier | removed:  
+differing paths in the whole rds (excl. new fields): 21  of which non-volatile: 0 
+volatile paths differing (all): /host /started /wall_sec_harness /runtime_sec /software/core_dir /summary/total_sec /diag_sec /finished extra/timings/setup extra/timings/setup_total extra/timings/calibration extra/timings/final extra/timings/final_detail/islands extra/timings/final_detail/local extra/timings/final_detail/final_total extra/timings/final_detail/ls0 extra/timings/total extra/timings_calibration/1 extra/peak_memory_kb extra/preflight/ls0_worst_case/seconds_per_score extra/preflight/ls0_worst_case/est_seconds 
+json keys identical: TRUE  summary keys identical: TRUE  non-volatile json diffs: 0 
+VERDICT S1_03 42 BIT-IDENTICAL (scientific fields) 
+
+== S2_081 rep 93  campaign host bc11u19n1 / R version 4.5.2 (2025-10-31)  | new host bc12u13n2 / R version 4.5.2 (2025-10-31) 
+key fields identical(): data_md5=TRUE  hpm=TRUE  selected=TRUE  pip=TRUE  log_Z=TRUE  log_Z_list=TRUE  top_models=TRUE 
+top-level names identical: TRUE | extra names added: pip_r,final_models,max_size_visited,triggers_by_tier | removed:  
+differing paths in the whole rds (excl. new fields): 21  of which non-volatile: 0 
+volatile paths differing (all): /host /started /wall_sec_harness /runtime_sec /software/core_dir /summary/total_sec /diag_sec /finished extra/timings/setup extra/timings/setup_total extra/timings/calibration extra/timings/final extra/timings/final_detail/islands extra/timings/final_detail/local extra/timings/final_detail/final_total extra/timings/final_detail/ls0 extra/timings/total extra/timings_calibration/1 extra/peak_memory_kb extra/preflight/ls0_worst_case/seconds_per_score extra/preflight/ls0_worst_case/est_seconds 
+json keys identical: TRUE  summary keys identical: TRUE  non-volatile json diffs: 0 
+VERDICT S2_081 93 BIT-IDENTICAL (scientific fields) 
+
+== S2_010 rep 5  campaign host bc11u17n2 / R version 4.5.2 (2025-10-31)  | new host bc12u13n2 / R version 4.5.2 (2025-10-31) 
+key fields identical(): data_md5=TRUE  hpm=TRUE  selected=TRUE  pip=TRUE  log_Z=TRUE  log_Z_list=TRUE  top_models=TRUE 
+top-level names identical: TRUE | extra names added: pip_r,final_models,max_size_visited,triggers_by_tier | removed:  
+differing paths in the whole rds (excl. new fields): 22  of which non-volatile: 0 
+volatile paths differing (all): /host /started /wall_sec_harness /runtime_sec /software/core_dir /summary/total_sec /diag_sec /finished extra/timings/setup extra/timings/setup_total extra/timings/calibration extra/timings/final extra/timings/final_detail/islands extra/timings/final_detail/local extra/timings/final_detail/final_total extra/timings/final_detail/ls0 extra/timings/total extra/timings_calibration/1 extra/timings_calibration/2 extra/peak_memory_kb extra/preflight/ls0_worst_case/seconds_per_score extra/preflight/ls0_worst_case/est_seconds 
+json keys identical: TRUE  summary keys identical: TRUE  non-volatile json diffs: 0 
+VERDICT S2_010 5 BIT-IDENTICAL (scientific fields) 
+
+OVERALL: PASS 

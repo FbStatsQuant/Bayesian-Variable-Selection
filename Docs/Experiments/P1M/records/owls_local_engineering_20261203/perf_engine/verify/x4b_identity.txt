@@ -1,0 +1,21 @@
+S2_010   rep 141  IDENTICAL | non-volatile rds diffs 0, json diffs 0 | volatile diffs 22 | extra added: top_store
+S2_010   rep 143  IDENTICAL | non-volatile rds diffs 0, json diffs 0 | volatile diffs 21 | extra added: top_store
+S2_010   rep 146  IDENTICAL | non-volatile rds diffs 0, json diffs 0 | volatile diffs 22 | extra added: top_store
+S2_010   rep 147  IDENTICAL | non-volatile rds diffs 0, json diffs 0 | volatile diffs 21 | extra added: top_store
+S2_010   rep 148  IDENTICAL | non-volatile rds diffs 0, json diffs 0 | volatile diffs 21 | extra added: top_store
+S2_010   rep 151  IDENTICAL | non-volatile rds diffs 0, json diffs 0 | volatile diffs 21 | extra added: top_store
+S2_010   rep 152  IDENTICAL | non-volatile rds diffs 0, json diffs 0 | volatile diffs 21 | extra added: top_store
+S2_010   rep 154  IDENTICAL | non-volatile rds diffs 0, json diffs 0 | volatile diffs 21 | extra added: top_store
+S2_010   rep 155  IDENTICAL | non-volatile rds diffs 0, json diffs 0 | volatile diffs 22 | extra added: top_store
+S2_010   rep 156  IDENTICAL | non-volatile rds diffs 0, json diffs 0 | volatile diffs 22 | extra added: top_store
+S2_010   rep 159  IDENTICAL | non-volatile rds diffs 0, json diffs 0 | volatile diffs 21 | extra added: top_store
+S2_010   rep 160  IDENTICAL | non-volatile rds diffs 0, json diffs 0 | volatile diffs 21 | extra added: top_store
+S2_020   rep 142  IDENTICAL | non-volatile rds diffs 0, json diffs 0 | volatile diffs 21 | extra added: top_store
+S2_020   rep 143  IDENTICAL | non-volatile rds diffs 0, json diffs 0 | volatile diffs 21 | extra added: top_store
+S2_020   rep 144  IDENTICAL | non-volatile rds diffs 0, json diffs 0 | volatile diffs 21 | extra added: top_store
+S2_020   rep 148  IDENTICAL | non-volatile rds diffs 0, json diffs 0 | volatile diffs 22 | extra added: top_store
+S2_020   rep 152  IDENTICAL | non-volatile rds diffs 0, json diffs 0 | volatile diffs 22 | extra added: top_store
+S2_020   rep 153  IDENTICAL | non-volatile rds diffs 0, json diffs 0 | volatile diffs 22 | extra added: top_store
+S2_020   rep 154  IDENTICAL | non-volatile rds diffs 0, json diffs 0 | volatile diffs 21 | extra added: top_store
+S2_020   rep 156  IDENTICAL | non-volatile rds diffs 0, json diffs 0 | volatile diffs 21 | extra added: top_store
+OVERALL: PASS  ( 20 fits)

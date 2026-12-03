@@ -1,0 +1,2 @@
+2026-11-27 08:48:54 start: 5 datasets, cores 1 
+2026-11-27 08:48:55 done; failed: 0  elapsed(s): 1.022 

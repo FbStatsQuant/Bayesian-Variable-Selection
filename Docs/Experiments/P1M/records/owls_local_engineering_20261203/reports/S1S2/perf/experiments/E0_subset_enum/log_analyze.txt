@@ -1,0 +1,42 @@
+== by group x rho x prior ==
+         group  rho prior datasets S0_rank1 med_gap med_gap_ll med_gap_prior med_best_size med_rank S0_rank1_ll_only med_rank_ll
+     S1_strong 0.60  BB1p       40     1.00    0.00     0.0000          0.00            10      1.0             1.00         1.0
+     S1_strong 0.60 BB1p4       40     1.00    0.00     0.0000          0.00            10      1.0             1.00         1.0
+       S1_weak 0.60  BB1p       40     0.00  -44.98     3.0710        -53.92             1    898.0             0.25        21.5
+       S1_weak 0.60 BB1p4       40     0.00  -40.97     2.1580        -48.52             1    857.5             0.25        21.5
+ S2_bt1_spaced 0.00  BB1p      100     0.10  -34.93     0.0000        -33.21             0     32.0             0.31        13.0
+ S2_bt1_spaced 0.00 BB1p4      100     0.12  -32.51     0.0000        -30.85             0     32.0             0.31        13.0
+ S2_bt1_spaced 0.35  BB1p      100     0.10  -36.35     0.0000        -33.21             0     32.0             0.33        13.0
+ S2_bt1_spaced 0.35 BB1p4      100     0.12  -33.41     0.0000        -30.85             0     32.0             0.33        13.0
+ S2_bt1_spaced 0.70  BB1p      100     0.10  -35.56     0.0000        -33.21             0     32.0             0.30        16.5
+ S2_bt1_spaced 0.70 BB1p4      100     0.13  -32.99     0.0000        -30.85             0     32.0             0.30        16.5
+ S2_bt2_contig 0.00  BB1p      100     0.10  -33.22     0.0121        -33.21             0     32.0             0.35        14.0
+ S2_bt2_contig 0.00 BB1p4      100     0.11  -30.86     0.0000        -30.85             0     32.0             0.35        14.0
+ S2_bt2_contig 0.35  BB1p      100     0.00  -35.88     1.0100        -33.21             0     32.0             0.17        28.5
+ S2_bt2_contig 0.35 BB1p4      100     0.00  -33.04     0.6706        -30.85             0     32.0             0.17        28.5
+ S2_bt2_contig 0.70  BB1p      100     0.00  -39.78    -3.8280        -33.43             1    442.0             0.00        32.0
+ S2_bt2_contig 0.70 BB1p4      100     0.00  -37.23    -4.0750        -30.85             1    412.0             0.00        32.0
+== by group x prior ==
+         group prior datasets S0_rank1 med_gap med_gap_ll med_gap_prior med_best_size med_rank S0_rank1_ll_only med_rank_ll
+     S1_strong  BB1p       40  1.00000    0.00     0.0000          0.00            10      1.0           1.0000         1.0
+     S1_strong BB1p4       40  1.00000    0.00     0.0000          0.00            10      1.0           1.0000         1.0
+       S1_weak  BB1p       40  0.00000  -44.98     3.0710        -53.92             1    898.0           0.2500        21.5
+       S1_weak BB1p4       40  0.00000  -40.97     2.1580        -48.52             1    857.5           0.2500        21.5
+ S2_bt1_spaced  BB1p      300  0.10000  -35.42     0.0000        -33.21             0     32.0           0.3133        14.0
+ S2_bt1_spaced BB1p4      300  0.12330  -32.92     0.0000        -30.85             0     32.0           0.3133        14.0
+ S2_bt2_contig  BB1p      300  0.03333  -36.76    -0.8297        -33.21             0     32.0           0.1733        31.0
+ S2_bt2_contig BB1p4      300  0.03667  -34.25    -1.1450        -30.85             0     32.0           0.1733        31.0
+== paired effect BB(1,p/4) - BB(1,p) ==
+         group  rho datasets med_d_gap mean_d_gap win_BB1p win_BB1p4 n_to_win n_to_lose med_best_size_BB1p med_best_size_BB1p4
+ S2_bt1_spaced 0.00      100     2.355      3.028      0.1      0.12        2         0                  0                   0
+ S2_bt2_contig 0.00      100     2.355      3.061      0.1      0.11        1         0                  0                   0
+ S2_bt1_spaced 0.35      100     2.355      3.029      0.1      0.12        2         0                  0                   0
+ S2_bt2_contig 0.35      100     2.355      3.047      0.0      0.00        0         0                  0                   0
+     S1_strong 0.60       40     0.000      0.000      1.0      1.00        0         0                 10                  10
+       S1_weak 0.60       40     4.248      3.951      0.0      0.00        0         0                  1                   1
+ S2_bt1_spaced 0.70      100     2.355      2.982      0.1      0.13        3         0                  0                   0
+ S2_bt2_contig 0.70      100     2.594      3.031      0.0      0.00        0         0                  1                   1
+overall: median d_gap 2.355  min/max 0 4.733 ; n flipped to win 8  to lose 0  of 680 
+cpu: gen 0.009582  enum 0.01259  total CPU-h 0.02396  max enum s 0.177 
+nqre (non-negative Q fallback) total: 0 
+ties: 0 

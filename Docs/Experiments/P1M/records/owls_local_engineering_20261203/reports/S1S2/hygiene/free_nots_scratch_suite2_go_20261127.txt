@@ -1,0 +1,17 @@
+== s2b1 --go 18:06:41
+G1 ok: desktop verified S1S2_smcbvs_s2b1
+G2 ok: Owls copies match (6000 files)
+G3 ok: S1S2_smcbvs_s2b1 tars verify
+G4 ok: deleted 6000 files (rest already gone)
+rc=0
+== s2b2 --go 18:08:10
+G1 ok: desktop verified S1S2_smcbvs_s2b2
+G2 ok: Owls copies match (8400 files)
+G3 ok: S1S2_smcbvs_s2b2 tars verify
+== (resume 23:3xZ) s2b2: dry run shows 0 of 8400 present -> done, rc inferred (interrupted at G4 by the board stop)
+== s2b3 --go 23:39:26
+G1 ok: desktop verified S1S2_smcbvs_s2b3
+G2 ok: Owls copies match (9600 files)
+G3 ok: S1S2_smcbvs_s2b3 tars verify
+G4 ok: deleted 9600 files (rest already gone)
+rc=0

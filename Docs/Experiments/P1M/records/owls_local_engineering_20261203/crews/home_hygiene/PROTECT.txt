@@ -1,0 +1,4 @@
+# Versions/servers the prune must never delete (one name per line; HQ sets these).
+# HQ 0d4af23d (2026-11-18 evening): per-name nightly protections REPLACED by the durable rule in nots_home_prune.sh:
+#   the newest 2 T3 nightlies are always kept; an older one is pruned once superseded and no process on any login node
+#   references it (fail-closed on all login nodes). 0.1.11-nightly.20261117.4851 unprotected and pruned; 4877 kept as one of the newest 2.

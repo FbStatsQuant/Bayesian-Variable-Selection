@@ -1,0 +1,86 @@
+   rep            raw          list_         report            gap
+48  48 -141.049378906 -139.793176864 -139.793176864  1.25620204234
+80  80 -147.476039196 -134.313150340 -134.313150340 13.16288885612
+   archived_stored_raw     stored_gap wall_frozen wall_cand wall_stored
+48      -141.049378906  1.25620204234      64.067    75.422      70.704
+80      -147.476039196 13.16288885612     436.052   389.622     475.445
+
+non-identical rows (identical == FALSE):
+    rep comparison       field                     identical
+32  48  frozen_vs_cand   extra$engine_tag          FALSE    
+48  48  frozen_vs_cand   extra$timings             FALSE    
+49  48  frozen_vs_cand   extra$timings_calibration FALSE    
+54  48  frozen_vs_cand   extra$peak_memory_kb      FALSE    
+56  48  frozen_vs_cand   extra$preflight (raw)     FALSE    
+88  48  frozen_vs_stored pip                       FALSE    
+90  48  frozen_vs_stored extra$hpm_F               FALSE    
+91  48  frozen_vs_stored extra$log_Z               FALSE    
+92  48  frozen_vs_stored extra$log_Z_r             FALSE    
+93  48  frozen_vs_stored extra$log_Z_list          FALSE    
+94  48  frozen_vs_stored extra$pip_list            FALSE    
+95  48  frozen_vs_stored extra$top_models          FALSE    
+96  48  frozen_vs_stored extra$log_Z_rel_m0        FALSE    
+97  48  frozen_vs_stored extra$log_Z_lower95       FALSE    
+102 48  frozen_vs_stored data_md5                  FALSE    
+104 48  frozen_vs_stored host                      FALSE    
+105 48  frozen_vs_stored R_version                 FALSE    
+147 80  frozen_vs_cand   extra$engine_tag          FALSE    
+163 80  frozen_vs_cand   extra$timings             FALSE    
+164 80  frozen_vs_cand   extra$timings_calibration FALSE    
+169 80  frozen_vs_cand   extra$peak_memory_kb      FALSE    
+171 80  frozen_vs_cand   extra$preflight (raw)     FALSE    
+203 80  frozen_vs_stored pip                       FALSE    
+205 80  frozen_vs_stored extra$hpm_F               FALSE    
+206 80  frozen_vs_stored extra$log_Z               FALSE    
+207 80  frozen_vs_stored extra$log_Z_r             FALSE    
+208 80  frozen_vs_stored extra$log_Z_list          FALSE    
+209 80  frozen_vs_stored extra$pip_list            FALSE    
+210 80  frozen_vs_stored extra$top_models          FALSE    
+211 80  frozen_vs_stored extra$log_Z_rel_m0        FALSE    
+212 80  frozen_vs_stored extra$log_Z_lower95       FALSE    
+217 80  frozen_vs_stored data_md5                  FALSE    
+219 80  frozen_vs_stored host                      FALSE    
+220 80  frozen_vs_stored R_version                 FALSE    
+    note                                                          
+32  expected: candidate tag adds '+ evidence-report-v2'           
+48  timing/resource counter: informational, excluded from equality
+49  timing/resource counter: informational, excluded from equality
+54  timing/resource counter: informational, excluded from equality
+56  differs only in the measured timing subfields; informational  
+88  max|diff|=3.19883e-15                                         
+90  max|diff|=1.13687e-13                                         
+91  max|diff|=2.84217e-14                                         
+92  max|diff|=2.84217e-14                                         
+93  max|diff|=8.52651e-14                                         
+94  max|diff|=1.52101e-14                                         
+95                                                                
+96  max|diff|=2.84217e-14                                         
+97  max|diff|=2.84217e-14                                         
+102                                                               
+104 owls.stat.rice.edu vs bc12u27n3                               
+105 R version 4.6.0 (2026-04-24) | R version 4.5.2 (2025-10-31)   
+147 expected: candidate tag adds '+ evidence-report-v2'           
+163 timing/resource counter: informational, excluded from equality
+164 timing/resource counter: informational, excluded from equality
+169 timing/resource counter: informational, excluded from equality
+171 differs only in the measured timing subfields; informational  
+203 max|diff|=4.02456e-16                                         
+205 max|diff|=1.42109e-13                                         
+206 max|diff|=2.84217e-14                                         
+207 max|diff|=5.68434e-14                                         
+208 max|diff|=1.7053e-13                                          
+209 max|diff|=9.38138e-15                                         
+210                                                               
+211 max|diff|=2.84217e-14                                         
+212 max|diff|=2.84217e-14                                         
+217                                                               
+219 owls.stat.rice.edu vs bc11u15n2                               
+220 R version 4.6.0 (2026-04-24) | R version 4.5.2 (2025-10-31)   
+
+n rows: 230  by comparison:
+                  
+                   FALSE TRUE <NA>
+  cand_only_fields     0    0   12
+  frozen_vs_cand      10  152    0
+  frozen_vs_stored    24   12    0
+  report_point         0   18    2

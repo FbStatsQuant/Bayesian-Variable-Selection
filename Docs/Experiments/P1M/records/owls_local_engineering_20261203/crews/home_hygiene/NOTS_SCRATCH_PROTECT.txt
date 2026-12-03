@@ -1,0 +1,3 @@
+# Extra scratch batch-name regexes the wave hygiene check must never auto-delete from (one per line; HQ/ops add the next rung's batches).
+# Built in: ^(GB_|RG_|T5_|F1M|FREEZE_CHECK). The F2 binary sha prefix da0cf85b is built in. code_ws/VN_e993ece2_code and vn_minileg/clone_e993ece2 (F2 worktree + its clone) are never touched by the script.
+^RG

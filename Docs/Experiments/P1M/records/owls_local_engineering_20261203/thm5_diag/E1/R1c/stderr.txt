@@ -1,0 +1,17 @@
+[v4] data loaded 5.0s n=500 p=100000 K=250
+[v4] setup read 21.5s J=7722 nb_rows=100000
+[v4] fit.bin ls0: centre |8|, 2 path models, scanned_F 3
+[scan] lattice items 1-2 done (1024 subsets)
+[scan] lattice item 3: 128/1024
+[scan] lattice item 3: 256/1024
+[scan] lattice item 3: 384/1024
+[scan] lattice item 3: 512/1024
+[scan] lattice item 3: 640/1024
+[scan] lattice item 3: 768/1024
+[scan] lattice item 3: 896/1024
+[scan] lattice item 3: 1024/1024
+[scan] items 4, B6 done
+[scan] Addendum A item 5 done (20881 pairs)
+[scan] mode/LS0 path done
+[scan] trap done: 2869 single moves, 1620 within window, 1311390 pairs
+[v4] done 35.8s

@@ -1,0 +1,1 @@
+| 2026-11-17 | T5_1e5 (1 fits, 21 tasks; dry run 2026-11-17T06:38:01Z) | gate T5 (end-to-end NOTS gate at 1e5, all stages via the driver; MANIFEST_CELLS T5 row 200 core-h; worst case pre-announced) | (from submissions.jsonl) | 382.0 | — | generated |

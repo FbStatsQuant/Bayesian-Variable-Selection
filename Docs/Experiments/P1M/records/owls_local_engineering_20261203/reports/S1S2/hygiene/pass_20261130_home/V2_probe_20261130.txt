@@ -1,0 +1,6 @@
+== loginx1 2026-11-30T22:19:32Z
+ssh: Could not resolve hostname loginx1.nots.rice.edu: Name or service not known
+rc=255
+== loginx2 2026-11-30T22:19:32Z
+ssh: Could not resolve hostname loginx2.nots.rice.edu: Name or service not known
+rc=255

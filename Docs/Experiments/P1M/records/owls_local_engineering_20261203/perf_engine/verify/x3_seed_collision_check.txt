@@ -1,0 +1,3 @@
+codes: smcbvs 1 lasso_cv 2 scad 3 bas_mc3 4 asi 5 susie 6 
+X3 seeds: 8160  collide with ANY method seed (settings x reps 1..300 x all methods): 0  max: 517120200  < 2^31-1: TRUE 
+data seeds in range of X3 seeds: 0 

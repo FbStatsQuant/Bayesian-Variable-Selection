@@ -1,0 +1,71 @@
+### host loginx1.nots.rice.edu 2026-11-24T23:03:32Z
+### quota -s
+Disk quotas for user fb31 (uid 71711): 
+     Filesystem   space   quota   limit   grace   files   quota   limit   grace
+data191.nots.rice.edu:/rhf/allocations/ea14
+                 16384G*     0K  16384G           4059k       0       0        
+nfs1:/export/nots/home
+                  6344M  10240M  10240M           86052       0       0        
+### df -h
+Filesystem                 Size  Used Avail Use% Mounted on
+nfs1:/export/nots/home      10T  5.1T  4.4T  55% /home
+vast:/scratch              895T  740T  156T  83% /scratch
+fs1:/shares/nots/projects   20T   14T  6.9T  66% /projects
+### squeue
+JOBID NAME STATE TIME WORK_DIR
+### du ~ depth1 (excl projects, R)
+6.0G	/home/fb31
+2.5G	/home/fb31/.vscode-server
+1.6G	/home/fb31/.t3
+701M	/home/fb31/.codex
+412M	/home/fb31/.claude
+265M	/home/fb31/.gemini
+234M	/home/fb31/SMC_Engineering_Department
+212M	/home/fb31/R
+73M	/home/fb31/.local
+12M	/home/fb31/.t3-recovery
+5.1M	/home/fb31/archive
+308K	/home/fb31/.cache
+288K	/home/fb31/.dotnet
+80K	/home/fb31/.copilot
+56K	/home/fb31/.ipython
+48K	/home/fb31/.config
+48K	/home/fb31/bin
+20K	/home/fb31/.ssh
+16K	/home/fb31/SMC_Theory_Department
+12K	/home/fb31/.vscode
+12K	/home/fb31/.mozilla
+8.0K	/home/fb31/Python
+8.0K	/home/fb31/.nv
+8.0K	/home/fb31/.conda
+8.0K	/home/fb31/.claude-science-scratch
+4.0K	/home/fb31/lib
+4.0K	/home/fb31/archive_control
+
+### 2026-11-24T23:03:55Z du ~/SMC_Engineering_Department depth1 and /scratch/fb31 depth1 and SMC scratch depth1
+## du -h --max-depth=1 /home/fb31/SMC_Engineering_Department
+234M	/home/fb31/SMC_Engineering_Department/scripts
+234M	/home/fb31/SMC_Engineering_Department
+56K	/home/fb31/SMC_Engineering_Department/crews
+4.0K	/home/fb31/SMC_Engineering_Department/tmp
+4.0K	/home/fb31/SMC_Engineering_Department/results
+## du -h --max-depth=1 /scratch/fb31
+18M	/scratch/fb31/BQTF
+44K	/scratch/fb31/.claude-science
+## du -h --max-depth=1 /scratch/fb31/SMC_Engineering_Department
+1.1G	/scratch/fb31/SMC_Engineering_Department/archive
+334M	/scratch/fb31/SMC_Engineering_Department/code_ws
+0	/scratch/fb31/SMC_Engineering_Department/data
+
+### NOTE: du of scratch SMC dir timed out at 90 s (33k files); runs/ sizes below come from one niced find -printf at ~23:07Z (sum of apparent bytes, GB = 1e9)
+/scratch/fb31/SMC_Engineering_Department/runs total GB 370.2 in 33007 files
+  family PL: 120.4 GB
+  family GC: 111.0 GB
+  family RG: 73.1 GB
+  family GB: 25.2 GB
+  family VN: 22.7 GB
+  family OV: 17.6 GB
+  family FREEZE: 0.2 GB
+  family other: 0.0 GB
+  family F1M: 0.0 GB
+scratch dept other (du, partial): archive 1.1G, code_ws 334M, data 0, /scratch/fb31/BQTF 18M (not ours, not touched)

@@ -1,0 +1,170 @@
+joined 72600 json only 9 rds only 0 mismatch md5 0 missing md5 9 rds status and md5 mismatches 0 0 exact disagreements 0 fn/fp disagreements 0 
+1 asi 1600 1600 773 0.62 4.224 4012.23 2349.1 paired 1600 exact W/L 15 1 Hamming W/L 200 9 
+2 asi 3000 3000 127 0.197 6.608 1794.08 1549 paired 3000 exact W/L 16 43 Hamming W/L 388 379 
+1 bas_mc3 1600 1600 658 0.621 4.233 8.5 5.1 paired 1600 exact W/L 2 103 Hamming W/L 196 141 
+2 bas_mc3 12000 11919 556 0.196 6.963 5.71 28.6 paired 11919 exact W/L 92 141 Hamming W/L 1291 1923 
+1 lasso_cv 1600 1600 0 0.256 26.843 2.1 1.4 paired 1600 exact W/L 0 759 Hamming W/L 117 1033 
+2 lasso_cv 12000 12000 94 0.198 8.911 0.16 0.8 paired 12000 exact W/L 90 602 Hamming W/L 1503 3159 
+1 scad 1600 1600 193 0.448 26.196 30.83 17 paired 1600 exact W/L 0 566 Hamming W/L 56 1238 
+2 scad 12000 12000 21 0.2 14.934 0.39 1.9 paired 12000 exact W/L 20 605 Hamming W/L 641 8136 
+1 smcbvs 1600 1600 759 0.596 4.401 241.47 1931.3 paired 1600 exact W/L 0 0 Hamming W/L 0 0 
+2 smcbvs 12000 12000 606 0.159 6.579 239.06 1351.2 paired 12000 exact W/L 0 0 Hamming W/L 0 0 
+1 susie 1600 1600 555 0.547 5.064 2.76 3.5 paired 1600 exact W/L 11 215 Hamming W/L 108 365 
+2 susie 12000 12000 3 0.088 7.124 0.63 2.8 paired 12000 exact W/L 0 603 Hamming W/L 407 1949 
+suite 1 cal/total 0.6432901 stage rows 701191 gibbs 5.445663e+12 change rate 0.0003014639 spread 0.0103638 0.04436965 prior count 762 747 
+        w         l        f1   hamming        fp        fn 
+4.0000000 1.0000000 0.5941944 4.4112500 0.0287500 4.3825000 
+         w          l         f1    hamming         fp         fn 
+ 0.0000000 62.0000000  0.6152347  4.2843750  0.0818750  4.2025000 
+suite 2 cal/total 0.5867951 stage rows 3190540 gibbs 3.997923e+12 change rate 0.001619378 spread 0.005143135 0.2325772 prior count 666 730 
+         w          l         f1    hamming         fp         fn 
+86.0000000 27.0000000  0.1558515  6.5732500  0.0460000  6.5272500 
+          w           l          f1     hamming          fp          fn 
+ 95.0000000 149.0000000   0.1959753   6.4302500   0.1437500   6.2865000 
+1 asi 
+rhat_logpost mean median q95 1 1 1.001 
+accept_final mean median q95 0.463 0.446 0.708 
+sampler_sec mean median q95 5146.895 4012.227 9997.441 
+octave_startup_io_sec mean median q95 137.697 84.82 411.133 
+1 bas_mc3 
+rank_deficient mean median q95 0 0 0 
+n_unique_models_stored mean median q95 7407.074 7864 14194.6 
+1 lasso_cv 
+lambda_min_at_path_end mean median q95 0 0 0 
+n_selected_lambda_1se mean median q95 27.548 12 92 
+n_selected_lambda_min mean median q95 77.453 70 213.05 
+1 scad 
+lambda_min_at_path_end mean median q95 0 0 0 
+cv_min_in_nonconvex_region mean median q95 0.741 1 1 
+max_iter_reached mean median q95 0.018 0 0 
+1 smcbvs 
+1 susie 
+converged mean median q95 0.982 1 1 
+n_effects_with_prior_var_gt_tol mean median q95 10.967 10 20 
+var_ratio mean median q95 1.088 1.052 1.349 
+2 asi 
+rhat_logpost mean median q95 1.003 1.001 1.011 
+accept_final mean median q95 0.511 0.545 0.732 
+sampler_sec mean median q95 1778.621 1794.075 1885.733 
+octave_startup_io_sec mean median q95 79.772 25.295 319.852 
+2 bas_mc3 
+rank_deficient mean median q95 0.093 0 1 
+n_unique_models_stored mean median q95 14668.95 14091 33145.9 
+2 lasso_cv 
+lambda_min_at_path_end mean median q95 0.027 0 0 
+n_selected_lambda_1se mean median q95 5.315 0 27 
+n_selected_lambda_min mean median q95 19.949 12 64 
+2 scad 
+lambda_min_at_path_end mean median q95 0 0 0 
+cv_min_in_nonconvex_region mean median q95 0.525 1 1 
+max_iter_reached mean median q95 0 0 0 
+2 smcbvs 
+2 susie 
+converged mean median q95 1 1 1 
+n_effects_with_prior_var_gt_tol mean median q95 7.315 2 20 
+var_ratio mean median q95 1.793 1.329 4.501 
+   Group.1           x
+1      asi 7809.624444
+2  bas_mc3   86.182222
+3 lasso_cv    8.789444
+4     scad   42.449444
+5   smcbvs 5675.669444
+6    susie   17.190556
+          
+           CANCELLED COMPLETED OUT_OF_MEMORY
+  asi              0      4600             0
+  bas_mc3          1      3680           278
+  lasso_cv         0       680             0
+  scad             0       776             0
+  smcbvs           0     13210             0
+  susie            0       776             0
+       
+           0    1
+  FALSE 8192 4827
+  TRUE   194  387
+  snr hgain qgain
+1 0.5     0     0
+2 1.0     0     0
+3 2.0     1   -40
+4 3.0     2   -22
+     nu hgain qgain
+1  0.05     0     0
+2  0.09     0     0
+3  0.14     0     0
+4  0.25     0     0
+5  0.42     0     0
+6  0.71     0     0
+7  1.22     0     0
+8  2.07     0     4
+9  3.52     6    11
+10 6.00    53   -69
+  suite exact       ess      spread      mintrue    maxnull      corr
+1     1     0 0.9001766 0.003477503 5.155488e-05 0.01272784 0.6012370
+2     2     0 0.8893945 0.004760244 1.519705e-04 0.04004443 0.5253988
+3     1     1 0.8738662 0.016553311 1.000000e+00 0.06014858 0.5991268
+4     2     1 0.7909901 0.421611823 9.758764e-01 0.14515938 0.5113906
+  lambda_min
+1  0.2429047
+2  0.5266766
+3  0.2430974
+4  0.5796221
+  suite tier         rt       cal      total
+1     1    0   169.0455   58.0160   168.0590
+2     2    0    63.2965   30.8605    62.1815
+3     1    1 11730.0465 7500.2280 11728.0355
+4     2    1   475.9165  309.0430   474.8830
+  suite eflag       ess     spread
+1     1 FALSE 0.8883741 0.01031802
+2     2 FALSE 0.8892657 0.00477877
+3     1  TRUE 0.3291467 0.01841965
+4     2  TRUE 0.3446087 0.05960186
+  snr exgain hgain
+1 0.5      0   -50
+2 1.0      0  -220
+3 2.0      6    -6
+4 3.0      8    -8
+     nu exgain hgain
+1  0.05      0    38
+2  0.09      0    59
+3  0.14      0    25
+4  0.25      0    46
+5  0.42      0    27
+6  0.71      0     5
+7  1.22      0   -43
+8  2.07      1  -107
+9  3.52      4   -54
+10 6.00    -32   114
+  beta_type  rho exgain hgain
+1         1 0.00     -5     8
+2         2 0.00     -5     9
+3         1 0.35     -9    34
+4         2 0.35     -1    23
+5         1 0.70     -7    48
+6         2 0.70      0   -12
+  suite tier       cal   total
+1     1    0 1861185.0 2996834
+2     2    0  684122.7 1179132
+3     1    1 2609582.8 3953013
+4     2    1 2162034.8 3671211
+     nu     m.exact    q.exact     h.exact         m.f1        q.f1
+1  0.05 0.000000000 0.00000000 0.000000000 0.0009848485 0.001994949
+2  0.09 0.000000000 0.00000000 0.000000000 0.0018290043 0.004172078
+3  0.14 0.000000000 0.00000000 0.000000000 0.0034325397 0.007842667
+4  0.25 0.000000000 0.00000000 0.000000000 0.0102254690 0.022511054
+5  0.42 0.000000000 0.00000000 0.000000000 0.0321870491 0.053101713
+6  0.71 0.000000000 0.00000000 0.000000000 0.0603351510 0.106272658
+7  1.22 0.000000000 0.00000000 0.000000000 0.1063458301 0.171214949
+8  2.07 0.001666667 0.00500000 0.001666667 0.2058779274 0.287753668
+9  3.52 0.067500000 0.07666667 0.072500000 0.4131774855 0.503400759
+10 6.00 0.435833333 0.37833333 0.480000000 0.7524228580 0.801488260
+           h.f1
+1  0.0009848485
+2  0.0018290043
+3  0.0038744589
+4  0.0104274892
+5  0.0331801532
+6  0.0624743312
+7  0.1056834369
+8  0.1893817618
+9  0.3800192251
+10 0.7706606055

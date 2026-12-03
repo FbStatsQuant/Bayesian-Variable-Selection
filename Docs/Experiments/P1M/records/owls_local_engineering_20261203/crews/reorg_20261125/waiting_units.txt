@@ -1,0 +1,8 @@
+hygiene_20261125_nots/runs_meta
+hygiene_20261125_nots/w3scale_code
+hygiene_20261125_nots/w3scale_code/v32dev_6866f57
+reorg_20261125_owls/A1_wt_residue
+reorg_20261125_owls/A2_eng_tmp
+reorg_20261125_owls/A3_theory_tmp
+reorg_20261125_owls/A4_tmp_misc
+W3-SCALE

@@ -1,0 +1,23 @@
+== s2b1 dry 23:32:44
+G1 ok: desktop verified S1S2_smcbvs_s2b1
+G2 ok: Owls copies match (6000 files)
+G3 ok: S1S2_smcbvs_s2b1 tars verify
+sha256sum: 'standard input': no file was verified
+G4 FAIL (dry run)
+present on NOTS: 0 of 6000
+rc=0
+== s2b2 dry 23:33:19
+G1 ok: desktop verified S1S2_smcbvs_s2b2
+G2 ok: Owls copies match (8400 files)
+G3 ok: S1S2_smcbvs_s2b2 tars verify
+sha256sum: 'standard input': no file was verified
+G4 FAIL (dry run)
+present on NOTS: 0 of 8400
+rc=0
+== s2b3 dry 23:34:00
+G1 ok: desktop verified S1S2_smcbvs_s2b3
+G2 ok: Owls copies match (9600 files)
+G3 ok: S1S2_smcbvs_s2b3 tars verify
+G4 ok (dry run): present NOTS files match the manifest
+present on NOTS: 9600 of 9600
+rc=0

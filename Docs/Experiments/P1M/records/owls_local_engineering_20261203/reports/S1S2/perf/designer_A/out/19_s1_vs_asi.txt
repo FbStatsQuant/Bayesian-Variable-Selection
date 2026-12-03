@@ -1,0 +1,38 @@
+S1 fits paired with ASI: 1600  exact: ASI 773  R0 759  R1 762  R2 760 
+R0 against ASI: exact W/T/L 1/1584/15 ; Hamming W/T/L 9/1391/200 ; mean Hamming 4.401 against 4.224
+R1 against ASI: exact W/T/L 0/1589/11 ; Hamming W/T/L 9/1397/194 ; mean Hamming 4.411 against 4.224
+R2 against ASI: exact W/T/L 1/1585/14 ; Hamming W/T/L 9/1391/200 ; mean Hamming 4.402 against 4.224
+
+fits where ASI is exact and the MPM is not: 15 
+      snr
+p      2 3
+  500  4 5
+  5000 3 3
+HPM exact in 4 ; list-PIP MPM exact in 1 ; MPM error: false positives only 15 , false negatives only 0 , both 0 
+ setting_id rep tp0 fp0 tp1 fp1 tp2 fp2 F_hpm_minus_F_S0 max_null_pip
+      S1_03  37  10   1  10   1  10   1             0.13    0.5311523
+      S1_03  79  10   1  10   0  10   1             0.00    0.5505202
+      S1_03  95  10   1  10   1  10   1             0.25    0.5939763
+      S1_04  10  10   1  10   1  10   1             0.04    0.5298513
+      S1_04  33  10   1  10   0  10   1             0.00    0.5099732
+      S1_04  36  10   1  10   1  10   1             0.03    0.5169120
+      S1_04  76  10   1  10   1  10   1             0.28    0.5849837
+      S1_07  56  10   1  10   1  10   1             0.09    0.5412102
+      S1_08  99  10   1  10   1  10   1             0.03    0.5187929
+      S1_11  53  10   1  10   1  10   1             0.02    0.5076036
+      S1_12  48  10   1  10   0  10   1             0.00    0.6168892
+      S1_15  36  10   1  10   0  10   0             0.00    0.5038080
+      S1_15  85  10   1  10   1  10   1             0.40    0.6107737
+      S1_16  27  10   1  10   1  10   1             0.06    0.5409944
+      S1_16  61  10   1  10   1  10   1             0.20    0.5620320
+
+by p and SNR: mean FP and FN (MPM against ASI), Hamming wins and losses of the MPM, and what the losses are
+           n FP_smc FP_asi FN_smc FN_asi ham_W ham_L L_more_FN L_more_FP
+500.0.5  200  0.000  0.005  9.835  9.715     1    24        24         0
+5000.0.5 200  0.005  0.020  9.835  9.685     2    29        29         0
+500.1    200  0.015  0.035  7.710  7.065     3    75        75         0
+5000.1   200  0.015  0.020  7.585  7.105     2    57        57         0
+500.2    200  0.055  0.035  0.005  0.010     1     4         0         4
+5000.2   200  0.065  0.050  0.000  0.000     0     3         0         3
+500.3    200  0.050  0.025  0.000  0.000     0     5         0         5
+5000.3   200  0.035  0.020  0.000  0.000     0     3         0         3

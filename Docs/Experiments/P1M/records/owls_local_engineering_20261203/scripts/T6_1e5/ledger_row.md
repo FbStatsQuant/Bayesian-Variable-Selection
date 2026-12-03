@@ -1,0 +1,1 @@
+| 2026-11-17 | T6_1e5 (1 fits, 1 tasks; dry run 2026-11-17T16:53:55Z) | gate T6 at 1e5: restart by REAL kills (WP7 O4); one island of the T5 fit's inputs; t6_only: no full-fit submit.sh | (from submissions.jsonl) | 40.0 | — | generated |

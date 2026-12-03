@@ -1,0 +1,1 @@
+SCOREBOARD C1_X4c vs v3.1.1 (reps 141–160, 40 fits, 15 eq-base): S1 SNR≥2 exact 0/0 (n/a); S2 ν≥3.52 exact 0/0 (n/a); mean Hamming 4.675 vs 4.675 (+0.000); p=5000 wall med/q90 n/a, no p=5000 fit; billed 2.5 CPU-h est (cand runs; base 8.4 est); S1 gap to ASI archived reps 1–100 S1 SNR≥2: v3.1.1 -14 (759 vs 773/800), C1_X4c implied n/a (not run on archived reps 1–100)

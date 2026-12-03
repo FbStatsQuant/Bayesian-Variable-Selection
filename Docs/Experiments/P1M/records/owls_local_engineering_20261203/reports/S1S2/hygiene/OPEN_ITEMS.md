@@ -1,0 +1,69 @@
+# Hygiene open items (CAMPAIGN-OPS lead; read by each daily pass)
+
+Updated 2026-11-28 11:30Z (CAMPAIGN-OPS lead, at hand-back). Pass 2026-11-28: ASI units s1b2/s1b3/s2b1/s2b2/s2b3 freed (26,400 files; scratch asi 442M -> 0).
+
+**2026-11-30 (HYGIENE lead, Job #1, HQ quota ruling; detail in pass_20261130_home/INVENTORY.md and EXECUTED.md):** NOTS home went from 9936M to 8264M.
+- **Deleted:** T3 runtimes 5345, 5359, 5385 and 5399; `~/.codex/cache/{remote_plugin_catalog,codex_app_directory}`. Total 2171M.
+- **Item (b) codex cache:** partly closed. `codex_apps_*` (3M) is kept: it was written 11-27, and an app-server is live.
+- **Items (c), (e), (h) tooling:**
+  - T3 0.1.12-5209 is KEPT. The 11-24 server that owns `~/.t3/userdata` runs from it, on another node.
+  - T3 5413 is kept, a manager decline: a launcher still names it.
+  - T3 5465 has been superseded by a new nightly, 5492, which T3 installed itself at 22:29Z. It is a candidate for a later pass.
+  - VS Code `Stable-8a14f0cc` (687M) is kept: loginx1 and loginx2 cannot be verified, because their names do not resolve from Owls.
+  - PR extension 0.180.0 is kept: `extensions.json` still references it.
+- **Still above the 7168M target, by 1096M.** The manager takes it to HQ.
+- **Job #1 CLOSED at 8,264M** (manager, 2026-11-30): HQ accepts stopping short of 7 GiB.
+- **Item 2 standing re-check (manager ruling 2026-11-30):** at each pass, re-check stale T3 runtimes. Today these are 5465 and 5413, plus any later ones.
+  - **Test:** a runtime is stale only if all four hold:
+    - it is not the live server's version (today 5209);
+    - it is not the newest;
+    - no `ssh-launch/*/run-t3.sh` names it;
+    - no process uses it (exe, cwd, maps, fds, cmdline).
+  - Session stores are off limits.
+  - Every deletion list goes to the manager first.
+- **Job #4 (owner order via HQ, 2026-11-30 22:39Z): NOTS home went from 8,800M to 6,781M.**
+  - **Removed (2,032M):**
+    - T3 runtimes 5413 and 5465;
+    - VS Code old build and CLI 8a14f0cc;
+    - VS Code cached VSIX files and old logs;
+    - Codex `plugins/cache` and `cache/codex_apps_*`;
+    - the old Claude `srv` build;
+    - `~/.cache/lmod`.
+  - Details: `pass_20261130_home/EXECUTED_job4.md`.
+  - **Note:** T3 auto-installs nightlies, about 517M each. Expect regrowth; the standing rule below handles it.
+- **HQ STANDING RULE (2026-11-30, via the manager; supersedes the item 2 re-check above):** applies to NOTS home and Owls home, in every Job #3 pass.
+  - **T3 runtimes:** keep the live runtime, the newest 2, and any runtime a launcher (`ssh-launch/*/run-t3.sh`) still names. Prune every other stale runtime, each re-checked right before `rm` (no process, not live, not named by a launcher).
+  - **VS Code server builds:** the same rule. Keep the live build, the newest 2, and any build still referenced (`lru.json` or a launcher). Prune the rest after the same re-check.
+  - **Pre-approved:** items that fit this rule strictly. Execute them and list them in the pass's before/after line. Anything outside the rule still needs the manager's approval first.
+  - **Off limits:**
+    - session and transcript stores: no deletion, no listing;
+    - Owls `~/.ssh`, credentials, the riboflavin folder, units and crontab, and other projects.
+  - **ALERT:** if NOTS home is above 9,500M at any check, tell the manager at once in one line.
+  - **State on 2026-11-30:**
+    - NOTS T3 runtimes: 5209 is live, 5492 and 5465 are the newest 2, and 5413 is named by a launcher. Nothing is prunable.
+    - NOTS VS Code: two builds (661626d0 live, 8a14f0cc). Nothing is prunable.
+    - Owls has not been inventoried yet.
+
+- (a) DONE 2026-11-27: s2b1 --go rc=0 (18:06Z); s2b2 interrupted at G4 by the board stop, re-dry-run 23:33Z shows 0 of 8400 present -> done, rc inferred; s2b3 --go 23:39Z rc=0 (9600 deleted). NOTS runs/S1S2/smcbvs: 219M -> 0. Logs: free_nots_scratch_suite2_dryrun2_20261127.txt, free_nots_scratch_suite2_go_20261127.txt. Record in the next EXECUTED.md.
+- (a, history) smcbvs S2 units S1S2_smcbvs_s2b1/s2b2/s2b3 (570.7 MB; 6000/8400/9600 files).
+  - `free_nots_scratch.sh` now takes `--method smcbvs --suite 2`; the NOTS-side sha256sum is now niced.
+  - Uncommitted diff in /home/fb31/BVS-wt/P1M; copy in `free_nots_scratch_suite2.diff`; with the manager to commit.
+  - Dry run 17:25–17:30Z: G1–G4 ok for all three, NOTS present = manifest count (`free_nots_scratch_suite2_dryrun_20261127.txt`).
+  - Once committed and approved, the `--go` commands are:
+    - `free_nots_scratch.sh --method smcbvs --suite 2 --batch 1 --manifest runs/S1S2/_manifests/pull_s2b1_20261126T185712Z.sha256 --go`
+    - the same with `--batch 2` and `pull_s2b2_20261126T222131Z.sha256`;
+    - the same with `--batch 3` and `pull_s2b3_20261127T005648Z.sha256`.
+- (b) `~/.codex/cache/` (105M). HOLD: app-server PID 4058944 (started 11-25 20:44, loginx2) is live and wrote `codex_apps_*` at 11-27 09:56 CST.
+  - Re-check at each pass; delete only when no app-server runs and nothing was written for 24 h.
+  - Possible partial: `remote_plugin_catalog` (98M, last write 11-23) and `codex_app_directory` (7.8M, 11-22). Only if their atime is also > 7 days old; propose in a dry run first.
+- (c) VS Code / T3 older builds (DRYRUN_tooling §4b, about 2.1G). Candidates from 2026-12-02, after the keep rules are re-checked.
+- (d) RECORDED in pass_20261128/EXECUTED.md. Unit S1S2_scad_s2b3: rc=0 was inferred (first `--go` was killed during G4, the rerun had rc=1 "no file verified", 0 of 9,600 present). Record it in the next pass's EXECUTED.md as "done, rc inferred".
+- (e) DONE 2026-11-28 00:24Z: T3 0.1.13-5245/5258 + 0.1.14-5319 deleted (owner waiver); quota 9661M -> 8181M. Remaining T3 candidates: 0.1.12-5209 (494M) once loginx2 shows no T3 process from it; 0.1.14-5345 once no launcher references it. History: NOTS home quota 9660M/10240M at 23:35Z (was 8,620M after pass 1). Per-dir: SMC-BVS 920M, .t3 3.1G (was ~2.1G: likely a new T3 runtime version), .vscode-server 3.4G, .codex 693M. Next pass: DRYRUN_tooling for .t3 versions under the keep rules (newest + in use + 7-day atime kept).
+- (f) SMC-PERF perf X1/X4 outputs on NOTS scratch: purge date 2026-12-11 (manager, 11-28). Hand back in the CAMPAIGN-OPS final report.
+- (g, 2026-11-30, HYGIENE lead) Started under the manager's Job #3 brief (summary, tar.gz + sha256, pull and verify; then free with approval). No jobs are live.
+  - Stage-1 lists are on Owls in `pass_20261130_home/item5_logs_stage1/`: 66,804 files, 72.1 MB, mtimes 11-25 to 11-28, 248 groups, 13,576 non-empty `.err`.
+  - The niced tar stalled in D state (scratch NFS `rpc_wait`). I killed it and removed my partial tar. Nothing was deleted from the logs dir.
+  - Retry armed for 2026-12-02 15:00Z. The flag scan must use `xargs`, because the glob hit ARG_MAX.
+- (g) runs/S1S2/logs on scratch (66,804 ended-job Slurm files, 75 MB; manager 11-28: KEEP for now). Future pass: summary md + tar.gz with sha256, pulled to Owls runs/S1S2/_logs/ and sha-verified, then free.
+- (h) Tooling dated candidates (pass_20261128/DRYRUN_tooling.md): about 1.8G eligible 2026-12-01..12-04 (older VS Code server build, older extension versions, T3 0.1.12-5209 and 0.1.14-5345), each still subject to the keep rules at that date. Codex cache/ (105M) and the deleted-but-mapped codex 0.167.2 stay held while app-server PID 3448037 is live.
+- (i) Kept by manager: empty slurm_out/benchtest, perf_engine .cpp_cache (3.2 MB), _wt clones K9 (514 MB).

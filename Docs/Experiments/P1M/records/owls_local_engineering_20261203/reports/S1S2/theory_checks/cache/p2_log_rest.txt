@@ -1,0 +1,6 @@
+[rest] subset=rest: 9200 fits, cores=16
+[rest] 9200/9200 ok, wall 534 s, summed per-fit time 8131 s
+
+real	9m7.582s
+user	125m13.615s
+sys	17m24.537s

@@ -1,0 +1,60 @@
+fits read: 13600  with a list sum: 13600 
+
+== (1) is the bound on the same scale? gap = log_Z_list - log_Z, quantiles by stratum ==
+                     n     1%    10%    50%    90%    99%   100% gt1 gt0
+S1 SNR <=1         800 -0.075 -0.026 -0.004 -0.001  0.009  0.125   0  46
+S1 SNR 2-3         800 -0.187 -0.142 -0.070 -0.031  0.000  0.605   0   8
+S2 n100 nu <=2.07 4800 -0.223 -0.071 -0.013 -0.008 -0.006  0.033   0   2
+S2 n100 nu 3.52    600 -1.504 -0.421 -0.122 -0.008  2.423  5.347  23  58
+S2 n100 nu 6       600 -1.165 -0.535 -0.105  4.512  9.658 13.163 201 275
+S2 n50 nu <=2.07  4800 -0.272 -0.111 -0.033 -0.019 -0.014  2.348   2   9
+S2 n50 nu 3.52     600 -0.606 -0.360 -0.147 -0.033  0.957  2.527   6  22
+S2 n50 nu 6        600 -1.354 -0.479 -0.202  0.452  3.076  4.635  37 106
+
+== (2) is the bound itself an artifact? ==
+top-50 lists with a duplicated model: 0 of 13600 
+log_Z_list below the sum over its own top 50 (must be 0): 0 
+fits where ONE stored model alone exceeds the SMC evidence (hpm_F > log_Z): 203 ; by more than 1 nat: 134 
+among the 269 fits with gap > 1: one model alone exceeds log_Z in 201 ; by more than 1 nat in 134 
+
+== (3) the 269 fits with gap > 1 ==
+
+ S2 n100 nu 3.52     S2 n100 nu 6 S2 n50 nu <=2.07   S2 n50 nu 3.52 
+              23              201                2                6 
+     S2 n50 nu 6 
+              37 
+
+gap quantiles:
+   0%   25%   50%   75%   90%  100% 
+ 1.00  1.58  2.42  4.36  6.43 13.16 
+
+islands below the bound by > 1 nat (of 4):
+
+  2   3   4 
+  6  56 207 
+islands above the bound:
+
+  0   1 
+262   7 
+gap of the BEST island > 1: 207 ; best island within 1 nat of the bound or above: 62 
+tier:
+tier
+  0   1 
+ 65 204 
+flags among them: E2 92  E1 2  E3 0  low_ESS 116  any E flag 139  ls0_improved 0  ls0_hpm_changed 0 
+HPM = S0: 213  MPM = S0: 172  top list weight of the HPM (median): 0.219  median HPM size: 10  median s0: 10 
+
+== (4) same stratum, gap > 1 against gap <= 1 ==
+S2 n100 nu 6     gap>1: n 201  HPM=S0 0.82  MPM=S0 0.66  top_w 0.21  island range 1.93  tier1 0.78  ls0_changed 0.00  min ESS/N 0.495  stages 21 | gap<=1: n  399  HPM=S0 0.37  MPM=S0 0.32  top_w 0.20  island range 0.14  tier1 0.23  ls0_changed 0.00  min ESS/N 0.863  stages 22
+S2 n100 nu 3.52  gap>1: n  23  HPM=S0 0.57  MPM=S0 0.52  top_w 0.16  island range 1.14  tier1 0.65  ls0_changed 0.00  min ESS/N 0.753  stages 18 | gap<=1: n  577  HPM=S0 0.05  MPM=S0 0.04  top_w 0.27  island range 0.05  tier1 0.39  ls0_changed 0.00  min ESS/N 0.869  stages 12
+S2 n50 nu 6      gap>1: n  37  HPM=S0 0.92  MPM=S0 0.73  top_w 0.34  island range 1.45  tier1 0.73  ls0_changed 0.00  min ESS/N 0.674  stages 13 | gap<=1: n  563  HPM=S0 0.41  MPM=S0 0.42  top_w 0.30  island range 0.11  tier1 0.48  ls0_changed 0.00  min ESS/N 0.859  stages 15
+
+== (5) unbiasedness check: E[Zhat/Z] = 1 and Z >= Z_list, so the mean of Zhat/Z_list over fits must be >= 1 up to noise ==
+S1 SNR <=1         n   800  mean Zhat/Z_list 1.009  (bootstrap 95% 1.008 to 1.011)  median 1.004  max 1.15  share < 1/e 0.000
+S1 SNR 2-3         n   800  mean Zhat/Z_list 1.083  (bootstrap 95% 1.079 to 1.086)  median 1.073  max 1.43  share < 1/e 0.000
+S2 n100 nu <=2.07  n  4800  mean Zhat/Z_list 1.031  (bootstrap 95% 1.030 to 1.033)  median 1.013  max 1.86  share < 1/e 0.000
+S2 n100 nu 3.52    n   600  mean Zhat/Z_list 1.517  (bootstrap 95% 1.172 to 2.156)  median 1.129  max 182.87  share < 1/e 0.038
+S2 n100 nu 6       n   600  mean Zhat/Z_list 0.990  (bootstrap 95% 0.878 to 1.141)  median 1.110  max 33.04  share < 1/e 0.335
+S2 n50 nu <=2.07   n  4800  mean Zhat/Z_list 1.055  (bootstrap 95% 1.053 to 1.057)  median 1.033  max 1.83  share < 1/e 0.000
+S2 n50 nu 3.52     n   600  mean Zhat/Z_list 1.188  (bootstrap 95% 1.170 to 1.206)  median 1.158  max 3.32  share < 1/e 0.010
+S2 n50 nu 6        n   600  mean Zhat/Z_list 1.269  (bootstrap 95% 1.211 to 1.341)  median 1.224  max 13.22  share < 1/e 0.062

@@ -1,0 +1,44 @@
+    flag
+tier FALSE TRUE
+   0  6961   65
+   1  4770  204
+    flag
+tier FALSE TRUE
+   0   306   45
+   1    93  156
+  tier  flag       ess         gap
+1    0 FALSE 0.8960465 -0.01984791
+2    1 FALSE 0.8701819 -0.04012220
+3    0  TRUE 0.5985969  2.31931585
+4    1  TRUE 0.5721377  2.46884803
+  tier  flag       ess         gap
+1    0 FALSE 0.8682472 -0.25621192
+2    1 FALSE 0.8434363  0.01976455
+3    0  TRUE 0.5139328  3.31296954
+4    1  TRUE 0.4906303  2.69009592
+  tier  flag       ess        gap
+1    0 FALSE 0.8046664 -0.3372244
+2    1 FALSE 0.7956349  0.2143805
+3    0  TRUE 0.5672613  3.8645386
+4    1  TRUE 0.4367143  2.8753566
+         tier1_cal
+tier0_cal FALSE TRUE
+    FALSE  4939   25
+    TRUE     45  205
+         final_gap
+tier0_cal FALSE TRUE
+    FALSE  4947   17
+    TRUE     63  187
+         tier1_cal
+tier0_cal FALSE TRUE
+    FALSE     5   12
+    TRUE     13  174
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+      0       0       0       0       0       0 
+[1] 0
+     rep tier     N       ess      gap0     gap1       gap   topdiff    E1
+9548  48    0  2500 0.8733518  1.243332       NA  1.256202 0.5406231 FALSE
+9580  80    1 10000 0.9955583 13.164609 13.16299 13.162889 0.9148929  TRUE
+     distinct unrepresented_lb
+9548     2567                0
+9580     3834                0
