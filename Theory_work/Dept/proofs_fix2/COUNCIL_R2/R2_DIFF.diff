@@ -1,0 +1,360 @@
+diff --git a/Theory_work/Dept/proofs_fix2/PROOFS_FIXES_R2.md b/Theory_work/Dept/proofs_fix2/PROOFS_FIXES_R2.md
+index 616a4929..046875d9 100644
+--- a/Theory_work/Dept/proofs_fix2/PROOFS_FIXES_R2.md
++++ b/Theory_work/Dept/proofs_fix2/PROOFS_FIXES_R2.md
+@@ -6,12 +6,12 @@ Lead-P's F1–F18 package (`../proofs_fix/`). Drafters (all at high effort): Fab
+ Fable-2 (Fable 5.2) drafted G5; Astra (Astra 6.2) drafted G3, G4, G6 and G7. The Lead integrated and checked every item.
+ Raw drafts with full rationale and line evidence are in `drafts/{fable1,fable2,astra}/NOTES.md`.
+ 
+-**Status:** DRAFT for council R1.
++**Status:** DRAFT for council R2 (fix-only). R1 Fable 9.3 / Astra 9.4 / Neon 9.5; fixes T1–T6 in RESPONSE_R1.md.
+ 
+ ## How to use this package
+ 
+ - **Primary route (Appendix B edits).** From the root of a fresh Writing checkout at 05290403, run
+-  `patch -p1 < tex/paper_core.diff`. It edits `05c_cited.tex`, `05g_proof_M.tex` and `05h_cited_proofs.tex`.
++  `patch -p1 < tex/paper_core.diff`. It edits `05c_cited.tex`, `05d_design.tex`, `05g_proof_M.tex` and `05h_cited_proofs.tex`.
+ - **LOCK edits (only if HQ approves).** Then run `patch -p1 < tex/lock_03.diff`, which edits `03_theory.tex` (G1, G2).
+ - **Checked alternative.** On a fresh copy of the 05290403 sections run
+   `python3 tex/apply_package.py SECTIONS_COPY [--with-lock]`. The script checks the SHA-256 of every target against
+@@ -33,7 +33,7 @@ Raw drafts with full rationale and line evidence are in `drafts/{fable1,fable2,a
+ | G1 | **LOCK CHANGE** (both cap sentences now agree with F17) | 03_theory l.249; l.453–454 | Fable-1 |
+ | G2 | **LOCK CHANGE** (wording: "Some lower bound on $C_\beta$ … is needed"; lemma not strengthened) | 03_theory l.568–570 | Fable-1 |
+ | G3 | CORRECTED (closing sentence names $K_\eta=C_{\rm E}/\eta$, $N_\eta=n_{\rm fd}$) | 05h after l.1050 | Astra |
+-| G4 | CORRECTED (C_E: no $\varphi_0$, adds $a_0,b_0$; $n_{\rm fd}$, B.11, B.12: add $a_0,b_0$) | 05c l.177, l.183; 05h l.833, l.837, l.1048–1049 | Astra |
++| G4 | CORRECTED (C_E: no $\varphi_0$, adds $a_0,b_0$; $n_{\rm fd}$, B.11, B.12, B.18: add $a_0,b_0$) | 05c l.177, l.183; 05d l.257, l.266; 05h l.833, l.837, l.1048–1049 | Astra |
+ | G5 | 9 of 19 rows taken: APPROVED c, d, n, p; AMENDED a, e, i, j, o; REJECTED b, f, g, h, k, l, m, q, r, s | 05g l.556–561; 05h (see table) | Fable-2 (q ruled by Lead) |
+ | G6 | KEEP separate (one clarifying phrase) | 05h l.136 | Astra |
+ | G7 | CORRECTED (reading aid "which does not use (2c)") | 05h l.892 | Astra, amended by Lead |
+@@ -97,7 +97,7 @@ This keeps the common onset $N_\eta$ separate from the first index $n_{\rm s}$ o
+ 
+ From the formula of $C_{\rm E}$ (05h l.1029–1032), its inputs are $C_1$, $\bar\rho$, $\mathsf k_0$, $\mathsf k_{j_0}$,
+ $j_0$ and $C_t$ (l.814–819, l.897–899). These involve $\sz, A, \mathsf B, g_0$ and the prior constants: $a_0$ through
+-the exponent $a_0+\frac12$, and $b_0$ through $b_+=8b_0(\mathsf B+1)$ in $c_{\rm IG}$. They do not involve
++the exponent $a_0+\frac12$, and $b_0$ through $b'_+=8b_0(\mathsf B+1)$ in $c_{\rm IG}$ (written $b_+$ at 05290403; renamed $b'_+$ by G5(j)). They do not involve
+ $\varphi_0$ or $c_{\rm bm}$. The onset $n_{\rm fd}$ (B.26) also uses $\varphi_0$ and $c_{\rm bm}$, $a_0$ (through
+ $\mathsf u_n$) and $b_0$ (last condition). 05h l.812 already says the constants may depend on $a_0,b_0$. The lists now
+ state this at every occurrence:
+@@ -106,29 +106,34 @@ state this at every occurrence:
+ |---|---|---|---|
+ | 05h l.833 ($n_{\rm fd}$) | `$(\sz,A,\mathsf B,\varphi_0,g_0,c_{\rm bm})$` | `$(\sz,A,\mathsf B,\varphi_0,g_0,c_{\rm bm},a_0,b_0)$` | `G4_05h_nfd.tex` |
+ | 05h l.837 (Lemma B.42, $C_{\rm E}$) | `$(\sz,A,\mathsf B,\varphi_0,g_0)$` | `$(\sz,A,\mathsf B,g_0,a_0,b_0)$` | `G4_05h_B42_multiplier.tex` |
+-| 05h l.1048–1049 (proof of B.11) | "Both $C_{\rm E}$ and $n_{\rm fd}$ depend only on $(\sz,A,\varphi_0,\mathsf B,g_0)$ and $c_{\rm bm}$, and $n_{\rm fd}\ge\dots$ by (B.26)." | "Here $C_{\rm E}$ depends only on $(\sz,A,\mathsf B,g_0,a_0,b_0)$, and $n_{\rm fd}$ depends only on these constants, $\varphi_0$ and $c_{\rm bm}$. By (B.26), $n_{\rm fd}\ge\dots$." | `G4_05h_B11_proof.tex` |
++| 05h l.1048–1049 (proof of B.11) | "Both $C_{\rm E}$ and $n_{\rm fd}$ depend only on $(\sz,A,\varphi_0,\mathsf B,g_0)$ and $c_{\rm bm}$, and $n_{\rm fd}\ge\dots$ by (B.26). Neither depends on the sequence:" | "Here $C_{\rm E}$ depends only on $(\sz,A,\mathsf B,g_0,a_0,b_0)$, and $n_{\rm fd}$ depends only on these constants, $\varphi_0$ and $c_{\rm bm}$. By (B.26), $n_{\rm fd}\ge\dots$. Neither $C_{\rm E}$ nor $n_{\rm fd}$ depends on the sequence:" | `G4_05h_B11_proof.tex` |
+ | 05c l.177 (statement of B.11) | "…$g_0,c_{\rm bm})$," | "…$g_0,c_{\rm bm})$ and on the fixed prior constants $a_0,b_0$," | `G4_05c_B11_constants.tex` |
++| 05d l.257, l.266 (Lemma B.18 and its proof, which quote B.11) | "depend(ing) only on $(\eta,\sz,A,\mathbf c)$" | "… $(\eta,\sz,A,\mathbf c)$ and on the fixed prior constants $a_0,b_0$" | `G4_05d_B18_statement.tex`, `G4_05d_B18_proof.tex` |
+ | 05c l.183 (statement of B.12) | "…$c_{\rm bm},g_0)$," | "…$c_{\rm bm},g_0)$ and on the fixed prior constants $a_0,b_0$," | `G4_05c_B12_constants.tex` |
+ 
+ The statements of B.11 and B.12 change, but only in their dependence clauses. They are Appendix B text, not LOCK.
+-Downstream uses (B.18, 05f) work under the standing fixed prior and need no edit.
++Lemma B.18 quotes the constants of B.11, so its list follows B.11 (R1 fix T1). The lists in 05f (l.78–79, l.101–103,
++l.173–174) concern the model constants of Section 3 and need no edit: 01_model l.114 fixes $a_0=b_0=0.01$ throughout,
++which covers the maxima over support sizes and the combined onsets there.
+ 
+ ## G5. Rename bundle: ruling per row
+ 
+ The test (Fable-2, adopted by the Lead): a clash is **real** when (1) one symbol has two meanings in one statement or
+ proof; (2) an exact glyph of Tables B1–B4 is redefined as another object; or (3) Lemmas B.40 and B.42, whose proofs
+ share their notation, give one name two different values. Identical repeated definitions, proof-local tags, glyphs
+-that differ in form, and bound variables are not clashes, so those rows are rejected as churn. No row touches
++that differ in form, and bound variables are not clashes, so those rows are rejected as churn. Test (2) has one recorded exception, the thresholds $x_k$, $x_{\abs S}$, $x_j$
++kept in row e. Row d is not excepted: the proof of B.10 is a random-design proof in which the column s.d.s exist,
++$d_1$ has its table meaning in B.32 (05g l.597–609), and the free $d_{\rm tr}$ is at hand. No row touches
+ Section 1, Section 3 or a LOCK symbol, so G5 contains **no LOCK CHANGE**. Every new symbol was checked by grep and is
+ free in all section files, `macros.tex` and `preamble.tex`.
+ 
+ | Row | Ruling | Reason (short; full evidence in drafts/fable2/NOTES.md) | Edits |
+ |---|---|---|---|
+ | a | AMEND: class $\mathcal C,\mathcal C_0\to\mathcal W,\mathcal W_0$; members $C_{a,u,r},C_k,C$ kept | $\mathcal C$ is the candidate set (Table B3), so the clash is real. The members are not table symbols, and the proof has no constant $C_\ast$. | 9 |
+-| b | REJECT | $\theta$ (scalar), $\mathcal A_n$ and $\tau_n$ are local to the proof of B.32, and none is a table glyph. The proposed $\mathsf p$ and $\mathsf g_n$ are already used (05b l.177–184, 05f l.179–185). | 0 |
++| b | REJECT | $\theta$ is the Section 1 / Table B1 letter (the draw $(S,\theta_S,v)$), but the statement and proof of B.32 never use $\theta_S$, so the scalar $\theta$ (05g l.604–630) has one meaning there. $\mathcal A_n$ and $\tau_n$ are local to that proof. The proposed $\mathsf p$ and $\mathsf g_n$ are already used (05b l.177–184, 05f l.179–185). | 0 |
+ | c | APPROVE (reworded, no new symbol) | $x_1$ is both the first row and the first coordinate in one sentence (05g l.556–558). The new wording states the generic law first, then the copies. | 2 |
+ | d | APPROVE: $d_1\to d_{\rm tr}$ in the proof of B.10 | $d_j$ is the sample s.d. (Table B1), used as such in B.32. | 9 |
+-| e | AMEND: write $X_j$ at 05h l.73–77; keep the tail arguments $x_k,x_{\abs S},x_j$ | "$x:=X_j$" redefines the generic row (Table B1). The tail arguments are the bound $x$ of Lemma B.35(a), and the proposed $\mathsf l$ / $t_j$ read worse or clash. | 3 |
++| e | AMEND: write $X_j$ at 05h l.73–77; keep the tail arguments $x_k,x_{\abs S},x_j$ | "$x:=X_j$" (l.73) redefines the generic row (Table B1). The kept $x_k$, $x_{\abs S}$ (l.465–497) and $x_j$ (l.867–869) are the Table B1 glyph, so test (2) catches them. They stay as a recorded exception: each is the threshold of a union bound in a fixed-design lemma (B.40, B.42), defined in the step that uses it, and neither proof has a row $x$ or a coordinate of one. The proposed $\mathsf l$ / $t_j$ read worse or clash. | 3 |
+ | f | REJECT | $\phi$ is a bound variable (05h l.147–159, l.447–457), and the density $\phi$ never occurs in 05h. The proposed $\mathsf h$ is taken ($\mathsf h_k$). | 0 |
+ | g | REJECT | $\bar a_n:=a_0+n/2$ is the same definition, repeated at the head of each scope. | 0 |
+ | h | REJECT | The duplicated objects mean the same in both places, and merging would rewrite both proof openings. | 0 |
+@@ -138,7 +143,7 @@ free in all section files, `macros.tex` and `preamble.tex`.
+ | l | REJECT | $j_t$ is the same formula in the statement and in the proof that uses it. | 0 |
+ | m | REJECT | $\mathcal U_t$ and $\mathcal U$ differ in form and live in different proofs. The proposed $\mathcal M_{\rm u}$ would sit beside $\mathcal M_1,\dots,\mathcal M_4$. | 0 |
+ | n | APPROVE: chain $T_l$, $T_0=S$ | At $l=1$ the chain prints $S_0$, which is the true model three lines later (05h l.348–354). | 2 |
+-| o | AMEND: one sentence at 05h l.443 (the flag's second option, completed) | It covers the cross terms $e^\top\mu$, $e^\top(I-\mathsf M_S)\mu$. "$\mathsf e$ throughout" would be wrong, since (G2) uses the law of $e$. | 1 |
++| o | AMEND: one sentence at 05h l.443 (the flag's second option, completed) | The converse of test (1): two spellings, $e$ and $\mathsf e=P^\perp_{\one}e$, in one display (l.587). The sentence states that they agree in the cross terms $e^\top\mu$, $e^\top(I-\mathsf M_S)\mu$. "$\mathsf e$ throughout" is also correct, since $P_T\mathsf e=P_Te$ pathwise, but it rewrites 13 lines (l.462–621); one sentence is cheaper. | 1 |
+ | p | APPROVE: $\E\to\E_e$ (8 places in the proof of B.42) | This makes B.40, B.42 and Table B3 agree. | 8 |
+ | q | REJECT (Lead; drafter marked it the weakest row) | $C_t$ and $C_T$ differ by case and sit in different proofs. Renaming is churn. | 0 |
+ | r | REJECT | $\mathsf w_j$ and $\mathsf w_S$ differ in index type, sit 750 lines apart, and neither is a table symbol. | 0 |
+diff --git a/Theory_work/Dept/proofs_fix2/RESPONSE_R1.md b/Theory_work/Dept/proofs_fix2/RESPONSE_R1.md
+new file mode 100644
+index 00000000..f963c456
+--- /dev/null
++++ b/Theory_work/Dept/proofs_fix2/RESPONSE_R1.md
+@@ -0,0 +1,18 @@
++# Response to council R1 (Lead-Q)
++
++R1 scores were Fable 9.3, Astra 9.4 and Neon 9.5, with 0 BLOCKING and 0 MAJOR findings. The Manager approved the triage (TRIAGE_R1.md) as proposed, including the decline of the optional tex rewrite under T4, and ordered a short fix-only R2.
++
++| Fix | Findings | What changed | Drafted by | Integrated / checked |
++|---|---|---|---|---|
++| T1 | R1-FABLE-1 | 05d l.257 and l.266, Lemma B.18 and its proof: "… $(\eta,\sz,A,\mathbf c)$ and on the fixed prior constants $a_0,b_0$". New fragments `G4_05d_B18_statement.tex` and `G4_05d_B18_proof.tex`, plus two new edits in `apply_package.py`. G4 write-up: one line on why the 05f lists need no edit (01_model l.114 fixes $a_0=b_0=0.01$). | Astra | Lead-Q |
++| T2 | R1-NEON-1 | `G4_05h_B11_proof.tex` now reads "Neither $C_{\rm E}$ nor $n_{\rm fd}$ depends on the sequence:". | Astra | Lead-Q |
++| T3 | R1-ASTRA-1, R1-NEON-3 | PROOFS_FIXES_R2.md, G4: $b'_+=8b_0(\mathsf B+1)$, with a note on the G5(j) rename. | Lead-Q | Lead-Q |
++| T4 | R1-ASTRA-2, R1-FABLE-2(e), R1-NEON-2 | PROOFS_FIXES_R2.md, G5 row e: the kept $x_k,x_{\abs S},x_j$ are recorded as an explicit exception to test (2). The grounds are that each is a fixed-design union-bound threshold, defined at its use, with no row $x$. One sentence in the test paragraph says why row d is not an exception. No tex change; the optional rewrite is declined. | Fable-2 (test sentence shortened by Lead-Q) | Lead-Q |
++| T5 | R1-ASTRA-3, R1-FABLE-2(o) | PROOFS_FIXES_R2.md, G5 row o: the false reason is removed. "$\mathsf e$ throughout" is also correct ($P_T\mathsf e=P_Te$); the ruling rests on cost. | Fable-2 | Lead-Q |
++| T6 | R1-FABLE-2(b) | PROOFS_FIXES_R2.md, G5 row b: θ is the Section 1 / Table B1 letter, but B.32 never uses $\theta_S$, so the scalar θ has one meaning there. | Fable-2 | Lead-Q |
++
++Re-check after the fixes:
++- Both routes give byte-identical sections: `patch -p1` with paper_core.diff and lock_03.diff, and `apply_package.py --with-lock`.
++- Build: pdflatex, bibtex, pdflatex ×3. Result: 0 errors, 0 undefined references, 0 overfull boxes, 0 rerun warnings, 100 pp.
++- Every label number is unchanged against the 05290403 base build. Only the page of (B.19) moves, from 87 to 86.
++- No LOCK change from R1.
+diff --git a/Theory_work/Dept/proofs_fix2/drafts/astra/R1fix/FIXES.md b/Theory_work/Dept/proofs_fix2/drafts/astra/R1fix/FIXES.md
+new file mode 100644
+index 00000000..e43cdc36
+--- /dev/null
++++ b/Theory_work/Dept/proofs_fix2/drafts/astra/R1fix/FIXES.md
+@@ -0,0 +1,5 @@
++# G4 council fixes at 05290403
++
++T1. Apply `G4_05d_B18_statement.tex` at line 257 and `G4_05d_B18_proof.tex` at line 266. Both name the fixed prior constants alongside the design parameters, as in B.11.
++T2. Use this folder’s `G4_05h_B11_proof.tex` in place of the earlier fragment. Its closing sentence explicitly names both sequence-independent constants.
++G4 write-up. The dependence lists in 05f (lines 78–79, 101–103 and 173–174) need no edit because 01_model line 114 fixes $a_0=b_0=0.01$ throughout, including when taking maxima over support sizes and combining onsets.
+diff --git a/Theory_work/Dept/proofs_fix2/drafts/astra/R1fix/G4_05d_B18_proof.tex b/Theory_work/Dept/proofs_fix2/drafts/astra/R1fix/G4_05d_B18_proof.tex
+new file mode 100644
+index 00000000..e027c5b0
+--- /dev/null
++++ b/Theory_work/Dept/proofs_fix2/drafts/astra/R1fix/G4_05d_B18_proof.tex
+@@ -0,0 +1,4 @@
++% TARGET: 05d_design.tex l.266–266 at 05290403; ACTION: replace substring
++% OLD: depend only on $(\eta,\sz,A,\mathbf c)$
++%%
++depend only on $(\eta,\sz,A,\mathbf c)$ and on the fixed prior constants $a_0,b_0$
+diff --git a/Theory_work/Dept/proofs_fix2/drafts/astra/R1fix/G4_05d_B18_statement.tex b/Theory_work/Dept/proofs_fix2/drafts/astra/R1fix/G4_05d_B18_statement.tex
+new file mode 100644
+index 00000000..e6644f1c
+--- /dev/null
++++ b/Theory_work/Dept/proofs_fix2/drafts/astra/R1fix/G4_05d_B18_statement.tex
+@@ -0,0 +1,4 @@
++% TARGET: 05d_design.tex l.257–257 at 05290403; ACTION: replace substring
++% OLD: depending only on $(\eta,\sz,A,\mathbf c)$
++%%
++depending only on $(\eta,\sz,A,\mathbf c)$ and on the fixed prior constants $a_0,b_0$
+diff --git a/Theory_work/Dept/proofs_fix2/drafts/astra/R1fix/G4_05h_B11_proof.tex b/Theory_work/Dept/proofs_fix2/drafts/astra/R1fix/G4_05h_B11_proof.tex
+new file mode 100644
+index 00000000..3a8e5e6b
+--- /dev/null
++++ b/Theory_work/Dept/proofs_fix2/drafts/astra/R1fix/G4_05h_B11_proof.tex
+@@ -0,0 +1,4 @@
++% TARGET: 05h_cited_proofs.tex l.1048–1049 at 05290403; ACTION: replace
++%%
++$\max\{n_{\rm s},n_{\rm fd}\}$. Here $C_{\rm E}$ depends only on $(\sz,A,\mathsf B,g_0,a_0,b_0)$, and $n_{\rm fd}$ depends only on these constants, $\varphi_0$ and $c_{\rm bm}$.
++By~\eqref{eq:B-fd-nfd}, $n_{\rm fd}\ge c_{\rm bm}/\{c_{\rm bm}-c_0(\sz,A)\}$. Neither $C_{\rm E}$ nor $n_{\rm fd}$ depends on the sequence:
+diff --git a/Theory_work/Dept/proofs_fix2/drafts/fable2/R1fix/G5_REASONS.md b/Theory_work/Dept/proofs_fix2/drafts/fable2/R1fix/G5_REASONS.md
+new file mode 100644
+index 00000000..ee981d6c
+--- /dev/null
++++ b/Theory_work/Dept/proofs_fix2/drafts/fable2/R1fix/G5_REASONS.md
+@@ -0,0 +1,82 @@
++# G5 reasons, R1 fixes T4–T6 (Fable-2)
++
++Scope: the reason text of rows b, e and o in the G5 table of `PROOFS_FIXES_R2.md`, and one sentence for the "test"
++paragraph. The rulings do not change (b REJECT, e AMEND, o AMEND), the edit counts do not change (0, 3, 1), and
++there is no tex change. Line numbers are at 05290403.
++
++## 1. Replacement cells (column "Reason")
++
++Paste each block as one line in place of the present reason cell of that row. The other three cells of each row stay.
++
++**Row b** (T6; 337 characters)
++
++```
++$\theta$ is the Section 1 / Table B1 letter (the draw $(S,\theta_S,v)$), but the statement and proof of B.32 never use $\theta_S$, so the scalar $\theta$ (05g l.604–630) has one meaning there. $\mathcal A_n$ and $\tau_n$ are local to that proof. The proposed $\mathsf p$ and $\mathsf g_n$ are already used (05b l.177–184, 05f l.179–185).
++```
++
++**Row e** (T4; 370 characters)
++
++```
++"$x:=X_j$" (l.73) redefines the generic row (Table B1). The kept $x_k$, $x_{\abs S}$ (l.465–497) and $x_j$ (l.867–869) are the Table B1 glyph, so test (2) catches them. They stay as a recorded exception: each is the threshold of a union bound in a fixed-design lemma (B.40, B.42), defined in the step that uses it, and neither proof has a row $x$ or a coordinate of one.
++```
++
++**Row o** (T5; 338 characters)
++
++```
++The converse of test (1): two spellings, $e$ and $\mathsf e=P^\perp_{\one}e$, in one display (l.587). The sentence states that they agree in the cross terms $e^\top\mu$, $e^\top(I-\mathsf M_S)\mu$. "$\mathsf e$ throughout" is also correct, since $P_T\mathsf e=P_Te$ pathwise, but it rewrites 13 lines (l.462–621); one sentence is cheaper.
++```
++
++## 2. One sentence for the "test" paragraph
++
++Insert after "…so those rows are rejected as churn." It records the exception of row e and says why row d is not one.
++
++```
++Test (2) has one recorded exception, the thresholds $x_k$, $x_{\abs S}$, $x_j$ kept in row e; row d is not excepted, because the proof of B.10 is a random-design proof in which the column s.d.s exist (they enter $\beta(\vartheta)$ at 05h l.750, and the token $d_1$ has its table meaning in B.32, 05g l.597–609), and $d_1$ is used at nine places over 55 lines with the free $d_{\rm tr}$ at hand.
++```
++
++No other change to the paragraph is needed. Tests (1) and (3) keep their wording; row o is now classified in its own
++cell.
++
++## 3. Evidence for the new statements
++
++| Statement | Checked at 05290403 |
++|---|---|
++| b: $\theta$ is the Section 1 / Table B1 letter | 01_model l.55 "We write $\theta$ for coefficients"; 05a l.45 "$(S,\theta_S,v)$" |
++| b: B.32 never uses $\theta_S$ | In 05g l.555–631, `\theta` occurs only at l.604, 621, 625, 626, 630, always the scalar $\theta:=(1+\eta)^5C_\beta^2/2$ |
++| b: $\mathcal A_n$, $\tau_n$ local | $\mathcal A_n$ declared l.606, used to l.623; $\tau_n$ declared l.613, used to l.620. Tables B1–B4 have no $\mathcal A$; they have $\tau^2$ only (05a l.91) |
++| e: the kept thresholds are the table glyph | 05a l.26 "$x_j$ … coordinate $j$ of the row"; 05h l.465 "Let $x_k:=k(\log p+1)+t+1$"; l.867 "Take $x_j:=j\log(2p)+\log n$" |
++| e: fixed-design lemmas | 05h l.416 "a fixed design" (B.40); l.837–838 "every fixed design" (B.42) |
++| e: defined in the step that uses it | $x_k$: Step 2 of B.40 is l.465–504, with uses at l.469 and l.497 only. $x_j$: item (G3), l.867–869 only |
++| e: no row $x$ in either proof | In 05h l.430–655 and l.846–1037 the letter $x$ is only a threshold or a bound variable (l.472–478, 564, 596, 864–872, 1021). The rows $x_i$ occur in 05h only at l.204–254, 658–696 and 754 |
++| e/d: the s.d.s exist in the proof of B.10 | 05h l.750 "$u:=\beta(\vartheta)-\bstar$", with $\beta(\vartheta)_j=\vartheta_j/d_j$ (05b l.132); rows $x_i$ at l.754; raw design $\Xr$ at l.719–742. The glyph $d_j$ itself is not printed in l.705–786, as the Fable seat notes |
++| d: $d_1$ with its table meaning | 05g l.597 "$P^\perp_{\one}\Xr_1=d_1X_1$", and l.598, 601, 606, 608, 609 |
++| d: nine places over 55 lines | 05h l.709, 711, 751, 754, 755, 757, 760 (×2), 764 |
++| o: both spellings are correct | 05h l.442–443: "all column spaces lie in $\one^\perp$, so $P_S\mathsf e=P_Se$ and $\mathsf M^{(c)}_S\mathsf e=\mathsf M^{(c)}_Se$" |
++| o: 13 lines | The bare $e$ stands at 05h l.462, 468, 469, 473, 476, 485, 493, 496, 553, 555, 587, 616, 621 |
++
++Two points behind the choices:
++
++- **Row e against row d.** Test (2) catches both. The difference is whether the table object can be meant where the
++  glyph stands. In Lemmas B.40 and B.42 the design is fixed, so a coordinate of a random row has no referent, and each
++  threshold is used twice, inside the step that defines it. In the proof of B.10 the design is random and the draw is
++  mapped to original units, so the s.d. of column 1 is an object of the proof, and $d_1$ runs through 55 lines. The
++  cost also differs: $d_{\rm tr}$ is free and self-explaining; for $x$ the candidates were $\mathsf l$ and $t_j$, which
++  read worse or clash.
++- **Row o.** A pass to "$\mathsf e$ throughout" would touch the 13 lines above, including the Gaussian identity at
++  l.555, which is stated for $e\sim\Normal_n(0,I_n)$ and a general symmetric $\mathsf W$. The added sentence leaves
++  those lines as they are.
++
++## 4. NOTES.md sentences that these cells supersede
++
++`drafts/fable2/NOTES.md` is not edited (this round writes only in `R1fix/`). Three of its sentences are withdrawn:
++
++| Row | Withdrawn sentence in NOTES.md | Why |
++|---|---|---|
++| b | "none is a table glyph" | False for $\theta$. The reason is now that B.32 never uses $\theta_S$ |
++| e | The tail arguments are "the argument $x$ of Lemma B.35(a) at a model size" (given as the whole reason) | This mixed the bound variable with the thresholds defined by `:=`. They are table glyphs, kept as a recorded exception |
++| o | "'$\mathsf e$ throughout' is not right: (G2) and the identity at l.555 use the law … of $e$"; and the label "Real, type 1" | False: $P_T\mathsf e=P_Te$ pathwise. The reason is cost. Row o is the converse of test (1), not a case of it |
++
++## 5. Declined
++
++The optional tex rewrite of l.867–869 ("Take $x:=j\log(2p)+\log n$", proposed by the Fable and Neon seats) is not
++made, as instructed. It would be correct; the recorded exception makes it unnecessary.
+diff --git a/Theory_work/Dept/proofs_fix2/tex/apply_package.py b/Theory_work/Dept/proofs_fix2/tex/apply_package.py
+index 04bcdb3c..24e3c352 100644
+--- a/Theory_work/Dept/proofs_fix2/tex/apply_package.py
++++ b/Theory_work/Dept/proofs_fix2/tex/apply_package.py
+@@ -37,6 +37,8 @@ EDITS = [
+  # G3, G4 (Astra)
+  ('05c_cited.tex', 177, 177, 'g_0,c_{\\rm bm})$', 'G4_05c_B11_constants.tex'),
+  ('05c_cited.tex', 183, 183, 'c_{\\rm bm},g_0)$', 'G4_05c_B12_constants.tex'),
++ ('05d_design.tex', 257, 257, 'depending only on $(\\eta,\\sz,A,\\mathbf c)$', 'G4_05d_B18_statement.tex'),
++ ('05d_design.tex', 266, 266, 'depend only on $(\\eta,\\sz,A,\\mathbf c)$', 'G4_05d_B18_proof.tex'),
+  ('05h_cited_proofs.tex', 833, 833, 'g_0,c_{\\rm bm})', 'G4_05h_nfd.tex'),
+  ('05h_cited_proofs.tex', 837, 837, '$(\\sz,A,\\mathsf B,\\varphi_0,g_0)$', 'G4_05h_B42_multiplier.tex'),
+  ('05h_cited_proofs.tex', 1048, 1049, None, 'G4_05h_B11_proof.tex'),
+diff --git a/Theory_work/Dept/proofs_fix2/tex/fragments/G4_05d_B18_proof.tex b/Theory_work/Dept/proofs_fix2/tex/fragments/G4_05d_B18_proof.tex
+new file mode 100644
+index 00000000..e027c5b0
+--- /dev/null
++++ b/Theory_work/Dept/proofs_fix2/tex/fragments/G4_05d_B18_proof.tex
+@@ -0,0 +1,4 @@
++% TARGET: 05d_design.tex l.266–266 at 05290403; ACTION: replace substring
++% OLD: depend only on $(\eta,\sz,A,\mathbf c)$
++%%
++depend only on $(\eta,\sz,A,\mathbf c)$ and on the fixed prior constants $a_0,b_0$
+diff --git a/Theory_work/Dept/proofs_fix2/tex/fragments/G4_05d_B18_statement.tex b/Theory_work/Dept/proofs_fix2/tex/fragments/G4_05d_B18_statement.tex
+new file mode 100644
+index 00000000..e6644f1c
+--- /dev/null
++++ b/Theory_work/Dept/proofs_fix2/tex/fragments/G4_05d_B18_statement.tex
+@@ -0,0 +1,4 @@
++% TARGET: 05d_design.tex l.257–257 at 05290403; ACTION: replace substring
++% OLD: depending only on $(\eta,\sz,A,\mathbf c)$
++%%
++depending only on $(\eta,\sz,A,\mathbf c)$ and on the fixed prior constants $a_0,b_0$
+diff --git a/Theory_work/Dept/proofs_fix2/tex/fragments/G4_05h_B11_proof.tex b/Theory_work/Dept/proofs_fix2/tex/fragments/G4_05h_B11_proof.tex
+index ccbb5b23..3a8e5e6b 100644
+--- a/Theory_work/Dept/proofs_fix2/tex/fragments/G4_05h_B11_proof.tex
++++ b/Theory_work/Dept/proofs_fix2/tex/fragments/G4_05h_B11_proof.tex
+@@ -1,4 +1,4 @@
+ % TARGET: 05h_cited_proofs.tex l.1048–1049 at 05290403; ACTION: replace
+ %%
+ $\max\{n_{\rm s},n_{\rm fd}\}$. Here $C_{\rm E}$ depends only on $(\sz,A,\mathsf B,g_0,a_0,b_0)$, and $n_{\rm fd}$ depends only on these constants, $\varphi_0$ and $c_{\rm bm}$.
+-By~\eqref{eq:B-fd-nfd}, $n_{\rm fd}\ge c_{\rm bm}/\{c_{\rm bm}-c_0(\sz,A)\}$. Neither depends on the sequence:
++By~\eqref{eq:B-fd-nfd}, $n_{\rm fd}\ge c_{\rm bm}/\{c_{\rm bm}-c_0(\sz,A)\}$. Neither $C_{\rm E}$ nor $n_{\rm fd}$ depends on the sequence:
+diff --git a/Theory_work/Dept/proofs_fix2/tex/lock_03.diff b/Theory_work/Dept/proofs_fix2/tex/lock_03.diff
+index 480cd2fc..1ee397f5 100644
+--- a/Theory_work/Dept/proofs_fix2/tex/lock_03.diff
++++ b/Theory_work/Dept/proofs_fix2/tex/lock_03.diff
+@@ -1,5 +1,5 @@
+---- a/Docs/Writing/paper_smcbvs/sections/03_theory.tex	2026-11-28 21:18:40.956127372 -0600
+-+++ b/Docs/Writing/paper_smcbvs/sections/03_theory.tex	2026-11-28 21:18:41.488133120 -0600
++--- a/Docs/Writing/paper_smcbvs/sections/03_theory.tex	2026-11-28 21:38:16.078821919 -0600
+++++ b/Docs/Writing/paper_smcbvs/sections/03_theory.tex	2026-11-28 21:38:16.430825722 -0600
+ @@ -246,7 +246,7 @@
+  $\exp(-c_1n\epsilon_n^2)$ equals $n^{-c_1M}$ at our rate, and, as there, no lower bound on the effects is needed. The
+  difference lies in the prior. They require conditions (9)--(14) on the prior inclusion probability, the size cap and
+diff --git a/Theory_work/Dept/proofs_fix2/tex/paper_core.diff b/Theory_work/Dept/proofs_fix2/tex/paper_core.diff
+index 7ec251d9..d7bbb6f9 100644
+--- a/Theory_work/Dept/proofs_fix2/tex/paper_core.diff
++++ b/Theory_work/Dept/proofs_fix2/tex/paper_core.diff
+@@ -1,6 +1,6 @@
+ diff -ru a/Docs/Writing/paper_smcbvs/sections/05c_cited.tex b/Docs/Writing/paper_smcbvs/sections/05c_cited.tex
+---- a/Docs/Writing/paper_smcbvs/sections/05c_cited.tex	2026-11-28 21:18:40.972127545 -0600
+-+++ b/Docs/Writing/paper_smcbvs/sections/05c_cited.tex	2026-11-28 21:18:41.240130441 -0600
++--- a/Docs/Writing/paper_smcbvs/sections/05c_cited.tex	2026-11-28 21:38:16.091822060 -0600
+++++ b/Docs/Writing/paper_smcbvs/sections/05c_cited.tex	2026-11-28 21:38:16.302824339 -0600
+ @@ -174,13 +174,13 @@
+  For each $\eta>0$, both tail bounds hold with a common multiplier $K_\eta$ and onset $N_\eta$:
+  the probability that the respective loss exceeds $K_\eta r_n$ is at most $\eta$ for each
+@@ -17,9 +17,30 @@ diff -ru a/Docs/Writing/paper_smcbvs/sections/05c_cited.tex b/Docs/Writing/paper
+  $\sz\le K$, $2\le p\le n^A$, (E; $\mathsf B$), (F$_\lambda$; $\varphi_0$), (F$_w$; $g_0$) and (BM; $c_{\rm bm}$), with unit Gaussian
+  noise,
+  \[
++diff -ru a/Docs/Writing/paper_smcbvs/sections/05d_design.tex b/Docs/Writing/paper_smcbvs/sections/05d_design.tex
++--- a/Docs/Writing/paper_smcbvs/sections/05d_design.tex	2026-11-28 21:38:16.094822092 -0600
+++++ b/Docs/Writing/paper_smcbvs/sections/05d_design.tex	2026-11-28 21:38:16.304824361 -0600
++@@ -254,7 +254,7 @@
++ continuous functions, and $J^{\rm samp}_n(c_{\rm bm})$ and $\Sz$ are given by finitely many Borel conditions on $\vartheta^*$.
++ 
++ \begin{lemma}[Uniform fixed-design bound]\label{lem:B-unif}
++-For every $\eta>0$ there are $K_\eta<\infty$ and $N_\eta$, depending only on $(\eta,\sz,A,\mathbf c)$, such that for
+++For every $\eta>0$ there are $K_\eta<\infty$ and $N_\eta$, depending only on $(\eta,\sz,A,\mathbf c)$ and on the fixed prior constants $a_0,b_0$, such that for
++ every $n\ge N_\eta$
++ \[
++   \sup_{(X,\vartheta^*)\in\mathcal X_n}\P_e\{\delta^{\rm inc}>K_\eta r_n\}\le\eta,\qquad
++@@ -263,7 +263,7 @@
++ \end{lemma}
++ 
++ \begin{proof}
++-Apply Proposition~\ref{prop:B-fd}(a) and~(b) at level $\eta$ with its common $K_\eta$ and $N_\eta$, which depend only on $(\eta,\sz,A,\mathbf c)$.
+++Apply Proposition~\ref{prop:B-fd}(a) and~(b) at level $\eta$ with its common $K_\eta$ and $N_\eta$, which depend only on $(\eta,\sz,A,\mathbf c)$ and on the fixed prior constants $a_0,b_0$.
++ For $n\ge N_\eta$, each member of $\mathcal X_n$ satisfies the hypotheses of~(a), and each member of $\mathcal X_n^{\rm BM}$ those of~(b).
++ Taking the supremum of the respective tail probabilities over each class proves the bounds.
++ \end{proof}
+ diff -ru a/Docs/Writing/paper_smcbvs/sections/05g_proof_M.tex b/Docs/Writing/paper_smcbvs/sections/05g_proof_M.tex
+---- a/Docs/Writing/paper_smcbvs/sections/05g_proof_M.tex	2026-11-28 21:18:40.985127686 -0600
+-+++ b/Docs/Writing/paper_smcbvs/sections/05g_proof_M.tex	2026-11-28 21:18:41.253130581 -0600
++--- a/Docs/Writing/paper_smcbvs/sections/05g_proof_M.tex	2026-11-28 21:38:16.102822179 -0600
+++++ b/Docs/Writing/paper_smcbvs/sections/05g_proof_M.tex	2026-11-28 21:38:16.308824404 -0600
+ @@ -553,12 +553,12 @@
+  $\Sz^{\mathcal C}=\Sz$, $\sigma_{\mathcal C}=\sigs$ and $b^{\mathcal C}_j=b_j$.
+  
+@@ -36,8 +57,8 @@ diff -ru a/Docs/Writing/paper_smcbvs/sections/05g_proof_M.tex b/Docs/Writing/pap
+  Assumption~\ref{a:th-id}(b) holds, with equality, with this $C_\beta$ and $p=2$. Moreover
+  \[
+ diff -ru a/Docs/Writing/paper_smcbvs/sections/05h_cited_proofs.tex b/Docs/Writing/paper_smcbvs/sections/05h_cited_proofs.tex
+---- a/Docs/Writing/paper_smcbvs/sections/05h_cited_proofs.tex	2026-11-28 21:18:40.987127707 -0600
+-+++ b/Docs/Writing/paper_smcbvs/sections/05h_cited_proofs.tex	2026-11-28 21:18:41.246130505 -0600
++--- a/Docs/Writing/paper_smcbvs/sections/05h_cited_proofs.tex	2026-11-28 21:38:16.104822200 -0600
+++++ b/Docs/Writing/paper_smcbvs/sections/05h_cited_proofs.tex	2026-11-28 21:38:16.306824383 -0600
+ @@ -70,11 +70,11 @@
+  By the identity $\det(I-UV)=\det(I-VU)$,
+  $\det(I-\mathsf M_S)=\det(I-nH_S^{-1}G_S)=\det(H_S-nG_S)/\det H_S=\det(G_S+I)/\det H_S$.
+@@ -288,7 +309,7 @@ diff -ru a/Docs/Writing/paper_smcbvs/sections/05h_cited_proofs.tex b/Docs/Writin
+ -$\max\{n_{\rm s},n_{\rm fd}\}$. Both $C_{\rm E}$ and $n_{\rm fd}$ depend only on $(\sz,A,\varphi_0,\mathsf B,g_0)$ and
+ -$c_{\rm bm}$, and $n_{\rm fd}\ge c_{\rm bm}/\{c_{\rm bm}-c_0(\sz,A)\}$ by~\eqref{eq:B-fd-nfd}. Neither depends on the sequence:
+ +$\max\{n_{\rm s},n_{\rm fd}\}$. Here $C_{\rm E}$ depends only on $(\sz,A,\mathsf B,g_0,a_0,b_0)$, and $n_{\rm fd}$ depends only on these constants, $\varphi_0$ and $c_{\rm bm}$.
+-+By~\eqref{eq:B-fd-nfd}, $n_{\rm fd}\ge c_{\rm bm}/\{c_{\rm bm}-c_0(\sz,A)\}$. Neither depends on the sequence:
+++By~\eqref{eq:B-fd-nfd}, $n_{\rm fd}\ge c_{\rm bm}/\{c_{\rm bm}-c_0(\sz,A)\}$. Neither $C_{\rm E}$ nor $n_{\rm fd}$ depends on the sequence:
+  at each $n\ge n_{\rm fd}$ the two bounds hold for every fixed design that satisfies the hypotheses at that $n$.
+ +Thus for each $\eta>0$ take $K_\eta=C_{\rm E}/\eta$ and $N_\eta=n_{\rm fd}$, so the bounds apply along the stated sequence from $\max\{n_{\rm s},N_\eta\}$.
+  \end{proof}

@@ -1,5 +1,7 @@
 # Felipe's standing rules (binding for HQ and every thread)
 
+> **Superseded in part (2026-11-02 text).** Where this conflicts with `POLICIES.md` (v2.0), `POLICIES.md` wins. Index: `Docs/HQ/README.md`.
+
 Collected 2026-11-02 from the New Campaign charter, DECISIONS D1–D71, the GH handoff gap list and the HQ memory. The decision numbers (Dxx) refer to `Docs/HQ/DECISIONS.md`. Where an older rule was superseded, only the current one is written here.
 
 ## 1. Order, no clutter

@@ -1,0 +1,29 @@
+% TARGET: sections/05h_cited_proofs.tex (new file; sixth and last item, after the proof of Proposition B.12) at c4255bef; ACTION: new file
+% SOURCE: W3-POST/lemmas/LB_rate_lower_bound.md (whole proof); W3-POST/STATEMENT.md Theorem 1, item 7
+% NEW BIB: none
+% USES: Lemma B.2(a),(c) and Lemma lem:B-aux-det(b) of the fragment F1_prop_B11.tex.
+
+\paragraph{Proof of Proposition~\ref{prop:B-lb}.}
+\begin{proof}
+Take a data set in the proof domain. If a column of $\Sz$ is constant in the sample, the method removes it, no model
+of the posterior equals $\Sz$, and $\Pin{\Sz}=0$. Otherwise $\Sz$ is a set of retained columns, and we use the setting
+of Lemma~\ref{lem:B-score}, in which $p$ is the number of retained columns; $\sz+1\le K$ gives $\sz<p$ there. Let
+$j\notin\Sz$ and $S:=\Sz\cup\{j\}$. Then $S\in\Om$, and, by Lemma~\ref{lem:B-score}(a),
+\[
+  \frac{\Pin{S}}{\Pin{\Sz}}
+  =\frac{w(\sz+1)}{w(\sz)}\Big(\frac{\mathsf D_{\Sz}}{\mathsf D_S}\Big)^{1/2}
+   \Big(\frac{2b_0+\SSq_{\Sz}}{2b_0+\SSq_S}\Big)^{a_0+n/2}
+  \ge\frac{\sz+1}{2p-1-\sz}\cdot\frac1{\sqrt{n+1}} .
+\]
+The inequality uses $w(\sz+1)/w(\sz)=(\sz+1)/(2p-1-\sz)$ from~\eqref{eq:modelprior}, $\mathsf D_S/\mathsf D_{\Sz}\le n+1$
+(Lemma~\ref{lem:B-aux-det}(b)) and $\SSq_S\le\SSq_{\Sz}$ (Lemma~\ref{lem:B-score}(c)). There are $p-\sz$ such models,
+and
+\[
+  (\sz+1)(p-\sz)-(2p-1-\sz)=(\sz-1)(p-\sz-1)\ge0
+\]
+because $1\le\sz<p$. Summing over $j$,
+\[
+  1-\Pin{\Sz}\ \ge\sum_{j\notin\Sz}\Pin{\Sz\cup\{j\}}\ \ge\ \frac{\Pin{\Sz}}{\sqrt{n+1}} ,
+\]
+so $\Pin{\Sz}\le\sqrt{n+1}/(1+\sqrt{n+1})$, which is the claim.
+\end{proof}

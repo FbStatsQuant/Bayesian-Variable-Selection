@@ -12,10 +12,16 @@ Local-to-global Bayesian variable selection: a sequential Monte Carlo sampler ov
 
 | If you want… | Read |
 |---|---|
+| the company rules (binding) | [`POLICIES.md`](POLICIES.md) |
+| current priorities, roster, holds | [`Theory_work/Wave3/HQ_NOW.md`](Theory_work/Wave3/HQ_NOW.md) |
+| the theory program (waves, registry, CI) | [`Theory_work/README.md`](Theory_work/README.md) |
+| the Lean formalization | [`Lean/README.md`](Lean/README.md) |
+| an index of all documents, with status | [`Docs/README.md`](Docs/README.md) |
+| the repo audit and open clean-up items | [`Docs/HQ/REPO_ORGANIZE_PLAN.md`](Docs/HQ/REPO_ORGANIZE_PLAN.md) |
 | the plan from here to the paper | [`Docs/PLAN.md`](Docs/PLAN.md) |
 | the theory targets we will pursue | [`Docs/THEORY_PRIORITIES.md`](Docs/THEORY_PRIORITIES.md) |
 | every theorem and its status | [`Docs/THEORY.md`](Docs/THEORY.md), one-pagers in `Docs/Theory/one_pagers/` |
-| how the HQ agent runs this project | [`Docs/HQ/BOOTSTRAP.md`](Docs/HQ/BOOTSTRAP.md), [`Docs/HQ/RULES.md`](Docs/HQ/RULES.md) |
+| how the old repo-based HQ ran the New Campaign (historical) | [`Docs/HQ/README.md`](Docs/HQ/README.md) |
 | what must be refreshed after the experiments | [`Docs/SYNC_LATER.md`](Docs/SYNC_LATER.md) |
 | to build and run the large-p engine `smcbvs4` (p up to 10⁶), and what its results guarantee | [`Scripts/SMC_BVS/engine_v4/README.md`](Scripts/SMC_BVS/engine_v4/README.md), [`REPRODUCIBILITY.md`](Scripts/SMC_BVS/engine_v4/REPRODUCIBILITY.md) |
 
@@ -24,10 +30,10 @@ Data and per-seed outputs are **not** in Git. The New Campaign's bulk data curre
 ## Layout
 
 ```
-README.md
-Docs/
+README.md  POLICIES.md  POLICIES_CHANGES.md   front page; company handbook (binding) and its change list
+Docs/            (index: Docs/README.md)
   PLAN.md  THEORY.md  THEORY_PRIORITIES.md  SYNC_LATER.md  PUSH_CHECKLIST.md
-  HQ/            BOOTSTRAP, RULES, OPS_FACTS, DECISIONS (final log D1–D94), STATUS (results summary)
+  HQ/            old repo-based HQ (BOOTSTRAP, RULES, OPS_FACTS, DECISIONS D1–D94, STATUS), V3_TRANSITION, REPO_ORGANIZE_PLAN
   Campaigns/2026-10-28_New_Campaign/   charter, status, decisions, campaign plan, theory-extraction strategy (snapshot)
   Theory/        THEORY.tex/pdf, THEOREM_MAP, RULINGS, DROPPED; theorems/ (T01–T36);
                  proofs/ (locked register, statements, proofs, reviews); PAPER_SELECTION_20261028/
@@ -37,13 +43,15 @@ Docs/
   Records/       run records, handoff plans (GH_HANDOFF/), status briefing 2026-10-28, LEVERS
   History/       earlier campaigns, HQ tracker history
   Literature/
-Scripts/
+Theory_work/     the theory program: INFRA (registry, CI), Wave1–Wave3, Dept, State_of_Project, Old_Projects (see its README)
+Lean/            Lean 4 formalization of Theorem 1 (see its README)
+Scripts/         (index: Scripts/README.md)
   Campaigns/2026-10-28_New_Campaign/   the vetted New Campaign code, bundles and review records (see its README)
   SMC_BVS/       v2.1 method code and its tooling (2026-10-23 production)
   Benchmarks/    the 8 benchmark methods of the n = 200 study + scoring (produced the reused p ≫ n benchmark results)
   Data_generators/  Exact/
-Results/         final summary tables: 2026-10-23 production, benchmark study, and 2026-10-28_New_Campaign/ (L_20261102, H2_20261102, H_existing_20261030)
-Papers/          reference papers
+Results/         (index: Results/README.md) final summary tables: 2026-10-23 production, benchmark study, and 2026-10-28_New_Campaign/ (L_20261102, H2_20261102, H_existing_20261030)
+Papers/          bibliography index only; paper PDFs are git-ignored (rule 11)
 Others/          legacy holding area (no new material)
 ```
 

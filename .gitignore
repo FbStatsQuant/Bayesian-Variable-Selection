@@ -69,3 +69,24 @@ Docs/Writing/paper_smcbvs/main.pdf
 
 # advisor brief PDF (POLICIES rule 11: no paper PDFs in the public repo)
 Docs/Writing/advisor_brief/main.pdf
+# --- added 2026-12-02 (REPO-ORGANIZE) ---
+# agent scratch directory mandated by POLICIES section 7 (never tracked)
+.rc_tmp/
+# local CI output (run_ci.py default is Theory_work/INFRA/ci/out/; the GitHub workflow writes ci_out/)
+Theory_work/INFRA/ci/out/
+/ci_out/
+# OS, editor and tool junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.idea/
+.vscode/
+.pytest_cache/
+.ipynb_checkpoints/
+*.bak
+*.tmp
+# key material (rule 11)
+*.pem
+*.key

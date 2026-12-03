@@ -1,0 +1,42 @@
+% TARGET: sections/05d_design.tex l.191 at c4255bef (after \end{proof} of Lemma B.15, before Remark rem:B-floor-scope); ACTION: insert after
+% SOURCE: Dept/wave1_plan/LOCKED_STATEMENTS.md:215-225 (Notes (1)-(3) under Thm S) and 355-365 (item 3);
+%         sections/05d_design.tex l.173-184 (Step 5 of the proof of Lemma B.15); W3-T03ACC/sources/P3/STATEMENT.md:21
+% NEW BIB: none
+% New label: rem:B-csel.  It refers to lem:B-aux-below (fragment F3_below_threshold.tex); drop that sentence if F3 is not adopted.
+\begin{remark}[The constant $C_{\rm sel}$]\label{rem:B-csel}
+\emph{How it enters.} Theorem~\ref{thm:th-select} assumes $C_\beta>C_{\rm sel}(s,A)$, where $C_\beta$ multiplies
+$\sqrt{\log(p\sqrt n)/n}$ in the lower bound on $\varphi\,b_j$ (Assumption~\ref{a:th-id}(b) and the set $J_n$).
+Propositions~\ref{prop:B-fd} and~\ref{prop:B-fd-exp} need a constant $c_{\rm bm}>c_0(\sz,A)$ in the fixed-design
+condition $\vartheta^{*2}_j\ge c_{\rm bm}\log n/(n\varphi_0^2)$. Step~5 of the proof of Lemma~\ref{lem:B-floor} passes
+from the first condition to the second with $c_{\rm bm}=c_\beta=C_\beta^2/16$. The factor $16$ is a product of three
+losses: $2$, because $\vartheta^{*2}_j\ge b_j^2/2$ on $\mathcal E_1$; $4$, because $\varphi_0=\varphi/2$; and $2$, because
+$\log(p\sqrt n)\ge\tfrac12\log n$. Hence
+\[
+  C_\beta>C_{\rm sel}(s,A)=4\sqrt{c_0(s,A)}\iff c_\beta>c_0(s,A),\qquad\text{and}\quad c_0(s,A)\ge c_0(\sz,A)\ \text{ for }\sz\le s .
+\]
+So $C_\beta>C_{\rm sel}(s,A)$ is sufficient for Theorem~\ref{thm:th-select}, for every $2\le p\le n^A$ and every
+$\sz\in\{1,\dots,s\}$. It is not necessary and $C_{\rm sel}$ is not sharp: each step of the argument is conservative.
+In the other direction, Lemma~\ref{lem:B-aux-below} shows that a constant below $\sqrt2$ is not sufficient.
+
+\emph{Values.} For $s=5$ and $A=2$: $j_0(5)=26$ and
+$C_{\rm fd}(5,2)=10+3\,(52+5+\log27+1)=184+3\log27=193.887\ldots$, so $4C_{\rm fd}(5,2)=736+12\log27=775.5500\ldots$,
+which exceeds $32\,(5\cdot3+2)=544$. Hence $c_0(5,2)=736+12\log27\approx775.55$ and
+$C_{\rm sel}(5,2)=4\sqrt{c_0(5,2)}=111.394\ldots$. Theorem~\ref{thm:th-select} assumes the strict inequality
+$C_\beta>C_{\rm sel}(5,2)$, so $C_\beta\ge111.4$ suffices. The second term of the maximum is the larger one for small
+$k$ and $A$: $c_0(1,1)=128>4C_{\rm fd}(1,1)=80+12\log5\approx99.3$.
+
+\emph{When $p$ is a power of $n$.} The third loss is needed only when $p$ is small. If $p\ge n^{a}$ at the $n$
+considered, for a fixed $a\in[0,A]$, then $\log(p\sqrt n)\ge(a+\tfrac12)\log n$, and the display in Step~5 gives
+$J_n\subseteq J^{\rm samp}_n(c)$ with $c=(2a+1)C_\beta^2/16$. The proof of Theorem~\ref{thm:th-select} uses $c_\beta$ only
+through $c_\beta>c_0(s,A)$, this inclusion and (BM; $c_\beta$). So, for such $p$, it goes through with $c$ in place of
+$c_\beta$ whenever
+\[
+  C_\beta>\frac{C_{\rm sel}(s,A)}{\sqrt{2a+1}}=\sqrt{\frac{8\,c_0(s,A)}{a+1/2}} .
+\]
+For $p=n^2$ (so $a=A=2$) and $s=5$ this is $C_\beta>C_{\rm sel}(5,2)/\sqrt5=\sqrt{8\,c_0(5,2)/2.5}=49.817\ldots$; the
+inequality is strict, so $C_\beta\ge49.82$ suffices (the cutoff is approximately $49.8$). Both cutoffs are in the units
+of Assumption~\ref{a:th-id}(b), as multipliers of $\sqrt{\log(p\sqrt n)/n}$ in a lower bound on $\varphi\,\bbmin$, and
+both come from the same conservative argument: $C_\beta\ge111.4$ is sufficient for every $2\le p\le n^2$, and
+$C_\beta\ge49.82$ is shown to be sufficient only when $p=n^2$. Theorem~\ref{thm:th-select} is stated and proved with
+$C_{\rm sel}(s,A)$; the smaller value is not used.
+\end{remark}
