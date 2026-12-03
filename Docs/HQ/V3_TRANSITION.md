@@ -78,3 +78,12 @@ HQ wakes each v3 manager when `ssh owls` works.
   - Lean: `lean/thm1` 70e7a81a. Lean v4.35.0-rc2; `check.sh` passes in 32 min; no `.lean` file changed.
 - All managers and agents are on Claude Work (owner, 2026-12-02).
 - Phase 2 waits for Owls.
+- **2026-12-03, Phase 2 DONE for all four departments; the transition is CLOSED.**
+  - Nothing was unpushed on Owls.
+  - All Owls files were copied to the desktop sha256-verified: Engineering 264,310 files (~9.4 GB), Theory 747, Writing (incl. v2 PDFs), Lean 131. Text records are in the repo on the department branches.
+  - The desktop paper build matches v2 on all 102 pages.
+  - Engineering's daily report was recreated DISABLED.
+  - HQ commented out the SMC snapshot crons and the riboflavin @reboot relaunch on Owls; the backup is in Owls `_local/hq/cron_backup/`.
+  - All v2 manager threads are settled.
+  - Nothing was deleted on Owls.
+- Owner order (12-03): every department now holds completely. No work until the owner says so.
