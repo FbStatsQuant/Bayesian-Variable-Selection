@@ -1105,3 +1105,8 @@ outward-facing; every decision tagged "(overnight)"; morning brief for the owner
 
 ## 2026-12-03: OWNER - full hold
 - "make sure departments are updated but that's it, nodoby can do any work unless I say so". Departments finish only the v3 phase 2 update, then hold completely. No work of any kind, including HQ-started agents and scheduled tasks, until the owner says so.
+
+## 2026-12-03: OWNER - theorem additions (scope only; full hold continues)
+- Added to the theory plan: (1) Theorem 5 for the misspecified target: the sampler's output selects $S_0^{\mathcal C}$ under Theorem 3(iii) and Corollary 2(ii)(b); (2) coefficient contraction under misspecification: under Corollary 2 the posterior of $\beta$ concentrates around the projection $\beta^{\mathcal C}$ at rate $\sqrt{\log n/n}$ in the norm $\|\Sigma^{1/2}(\cdot)\|_2$.
+- Discussed, not yet decided: coefficient contraction around $\beta^*$ without beta-min (the well-specified version of (2), from Theorem 1 plus the posterior size bound); a BvM corollary of Theorem 2(b); posterior predictive consistency (corollary of Theorem 1); a remark that the model credible set is $\{S_0\}$ w.p. tending to one.
+- No work starts; the owner resumes SMC on 2026-12-04 and gives the order then.
