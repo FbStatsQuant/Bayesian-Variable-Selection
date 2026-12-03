@@ -1,5 +1,7 @@
 # Push checklist (for Felipe, before `git push`)
 
+> **Historical (2026-11-03 handoff).** The repository rules are now `POLICIES.md` section 5 and rule 11; `Scripts/Tools/prepush_scan.sh` is still current. Index: `Docs/README.md`.
+
 Prepared 2026-11-02 by GH-PACK. Agents did **not** commit or push anything. **The repo is PUBLIC**: everything you commit is world-readable.
 
 > **State on Owls at 2026-11-03 (after the post-campaign refresh).** HEAD is still `c4ef0dc` ("Transfer", the first snapshot, pushed 2026-11-02). Everything below is **uncommitted** in the working tree, about 278 files vs `c4ef0dc` (33 modified, 245 new). Commit and push them together (§5).

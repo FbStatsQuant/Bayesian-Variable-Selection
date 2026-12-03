@@ -2,8 +2,8 @@
 
 The old HQ thread ("SMC BVS HQ", 647bfd65-83bc-403a-b3b0-0a8352044e7f, desktop env 1fde6176-…, ~3,300 items) is retired
 to cut cache cost (owner ruling c5c69912, 11-21). HQ v2 starts from this note, the repo and HQ memory; it has no memory
-of the old thread. **Account: Claude Work** (`claudeAgent`, Opus 5.5, effort high; owner 11-23). HQ memory lives in
-`C:/Users/felip/.claude-work/projects/C--Users-felip-Bayesian-Variable-Selection/memory/` (synced 11-23 from the
+of the old thread. **Account: Claude Third** (Opus 5.5, effort high; owner 11-28; was Claude Work from 11-23). HQ memory lives in
+`C:/Users/felip/.claude-third/projects/C--Users-felip-Bayesian-Variable-Selection/memory/` (copied 11-28 from .claude-work, itself synced 11-23 from the
 Personal store; read MEMORY.md, especially ceo-role, token-lean-staffing, departments-model, compute-discipline,
 v2-thread-handoff, thesis-context, model-roles, owner-works-every-day).
 

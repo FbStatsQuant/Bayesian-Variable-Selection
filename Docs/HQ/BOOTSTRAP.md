@@ -1,5 +1,7 @@
 # Bootstrap brief for the new HQ (first message of the new "Headquarters" thread)
 
+> **Historical (2026-11-02).** The current HQ rules are `POLICIES.md` (v2.0); priorities and roster are `Theory_work/Wave3/HQ_NOW.md`. Index: `Docs/HQ/README.md`.
+
 Prepared 2026-11-02, from the handoff plan's brief (`Docs/Records/GH_HANDOFF/ASTRA_HANDOFF_PLAN.md` §D) and the spin-up plan (`Docs/Records/GH_HANDOFF/HQ_SPINUP_PLAN.md`).
 
 **Use only after:**

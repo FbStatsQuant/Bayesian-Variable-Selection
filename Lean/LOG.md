@@ -1,0 +1,82 @@
+# Lean Department, Theorem 1 task: log
+
+- 2026-11-30 — Task lead started (brief `Lean/BRIEF.md` @ 53163eca). Read POLICIES v2.0, paper §2–§3 (954a81f1), PROOF.md v1.0,
+  shared L-SCALE, L-HELL, L-DES, W3-DIST STATEMENT §0–§3, DIST12, X.md §0–§1, T.md header, old LEAN_PLAN.
+- 2026-11-30 — Lake project `Lean/` (SmcBvs) set up; Mathlib oleans unpacked from the shared cache (no download).
+  Model, prior, posterior, Hellinger, assumptions and Theorem 1 statement written; build green with 1 expected `sorry`
+  (commit 3bb3991f). `scripts/check.sh` written and tested (checkpoint mode passes; final mode fails as expected on the
+  `sorry`; axiom-keyword regex tested on a sample).
+- 2026-11-30 — Neon partner spawned (antigravity / gemini-4-neon, thought_level high) for the independent fidelity read.
+  Sonnet 5.5 worker spawned for the Mathlib coverage survey (`.rc_tmp/workers/mathlib_survey.md`).
+- 2026-11-30 — Survey back (`plan/MATHLIB_SURVEY.md`); gaps folded into CP1 §3. Neon read back: MATCH-WITH-LISTED-DEVIATIONS,
+  9.5/10, 0 BLOCKING, 1 MINOR (n₀(M) uniformity remark, now scope item S1 / Q1), 3 NOTE; N2 adopted (`1 ≤ M0` in the
+  statement). Report committed as `plan/NEON_CP1_READ.md`; CP1 §2 filled. Check (checkpoint mode) passes, 1 sorry.
+  CP1 reported to the manager; waiting for HQ approval. Neon kept for reuse.
+- 2026-11-30 — Owner GO on CP1 (via HQ, manager): statement frozen as approved (D1–D3, S1); 2 concurrent workers allowed;
+  n₀(M) companion theorem is a CP3 deliverable. main had moved (5c12ce9f, HQ_DECISIONS); lean/thm1 rebased onto it
+  (manager: "rebase OK"), check re-run (PASS, 1 sorry), cite step PASS (40/40) at HEAD c156e5fa, pushed
+  `c156e5fa:main` fast-forward. **CP1 merged to main at c156e5fa.** `PAPER_DELTA.md` started (D1, D2, D3, S1).
+- 2026-11-30 — [P1] T01 read by the lead (PROOF_v3.tex §1–§2, T01(i), T01(ii), T01(iii), thm:Ta, lem:num, lem:den) against
+  X.md §0–§7. No step found false. Every [P1] item X.md uses is finite-dimensional or elementary. Two items were not in the
+  CP1 plan: (1) the orthonormal contrast basis `U` (`UᵀU = I`, `UUᵀ = C`) and the density `f₀` of `y_c = Uᵀyʳ` on ℝ^{n−1},
+  needed by lem:num / lem:den; (2) the T01(ii) envelope (short). Together about +3–5 agent-days on modules 2 and 12. This
+  is not "much larger than planned", so there is no early alert to the manager. Recorded for CP2.
+- 2026-11-30 — CP2 wave 1: lead fixed the `lem:prior` statements (`Prior/Lemmas.lean`, d718288c). Workers (Sonnet 5.5,
+  high, 2 concurrent, cores 0-3 / 4-7, no git writes):
+  - W1: `lem:prior` (a)–(e) proofs and `lem:IGint` (`Posterior/Conjugacy.lean`);
+  - W2: `lem:spec` (a)–(e), the `M^{(c)}` / `Q^{(c)}` monotonicity of X.md §1, the column projection, and guard lemma G-c
+    (`LinAlg/Spectral.lean`).
+- 2026-11-30 — W1 done: `lem:prior` (a)–(e) proved (statements unchanged; (a) by a telescoping partial-sum identity, no Beta
+  integral) and `lem:IGint` (Bochner + lintegral) + `igDens_integral`. 0 sorry, `#print axioms` standard. Committed.
+- 2026-11-30 — W1: `Probability/ChiSquare.lean` proved (ChiSqMgf / ChiSqMgfLe, lem_chi_a, Laurent–Massart both tails with
+  1 ≤ N, Gamma mgf from `gammaPDFReal`, Gamma tails, generic sub-gamma tails). 0 sorry, axioms standard. Next W1:
+  `Probability/Gaussian.lean`.
+- 2026-11-30 — W1: `Probability/Gaussian.lean` proved: `stdGaussPi`, rotation invariance, `aᵀz ~ N(0,‖a‖²)`, scaling, (F3)
+  (non-strict, all σ), (F4) `lintegral_exp_quad` (Hermitian A, (1−A) PosDef), `chiSqMgf_proj` (P idempotent, trace r),
+  `chiSqMgfLe_of_le_proj`, `lintegral_exp_le_proj` (X.md §3 Step 2 bound). 0 sorry, axioms standard.
+- 2026-11-30 — W2: `LinAlg/` proved (1,700 lines, 0 sorry, axioms standard): ridge min-form of Q and Q^{(c)} (lem:slab
+  deterministic part), lem:spec (a)–(e), X.md §1(ii) monotonicity in columns and c, `colProj` with its characterisation,
+  G-c `lambdaMin_eq_min_eigenvalues`. Routes differ from [P1] (min-form instead of functional calculus; determinant
+  ratios by one-column matrix-determinant-lemma updates instead of Cauchy interlacing). The statements are as in [P1]; no
+  step was false. Full `check.sh --allow-sorry` PASS (1 sorry, main theorem).
+- 2026-11-30 — Neon CP2a statement read (Prior, IGint, ChiSquare, Gaussian, LinAlg): MATCH-WITH-MINOR-GAPS, 9.3/10, 0
+  BLOCKING, 2 MINOR, 4 NOTE (`plan/NEON_CP2a_STATEMENT_READ.md`). Both MINORs are missing bridges for wiring X.md, not
+  wrong statements: M1 `colProj` trace = rank ≤ #columns (→ W2), M2 `s = 0` case of the N(0,s²) tail (→ W1). N2
+  (`wPrior_ge` export) and N3 (rectangular isometry `Uᵀ`, the contrast map) are queued for the Lemma X wiring. N1 and N4
+  need no action.
+- 2026-11-30 — W2: `LinAlg/Net.lean` (volumetric net `(1+2/ε)^d` from `addHaar_ball_of_pos`; net-to-sphere with the source
+  constants; ≤ 21^{dim V} in V-coordinates) and `Design/B2.lean` (B2(a)–(e); window `mcut`/`qwin`/`Cq`; `E2_of_net`, a
+  deterministic implication from net events to E₂(q)). 0 sorry, axioms standard. The Moore–Penrose root of B2core is
+  replaced by a CFC square-root factor (a different route, not a delta). Open obligations: the null event 𝓝_T (a.s.) and
+  `Corr` PSD, to be discharged at the wiring step.
+- 2026-11-30 — W1: `Probability/SubExp.lean` + `Design/B1.lean` proved (1,290 lines, 0 sorry, axioms standard): B1.0–B1.1,
+  i.i.d. Chernoff tails, B1(a)–(c), and the B2core Step 2 tails (exp(−n/(6400L⁴)), exp(−n/(768L⁴))). PAPER_DELTA G1, G2
+  (implicit cases of B1.md). L-DES now has every piece; the composition P(E_des(q)ᶜ) ≤ 5p e^{−c₂n/L⁴} (union over net
+  points + E2_of_net) is the remaining wiring step.
+- 2026-11-30 — W1 Neon follow-ups: M2 `gaussianReal_abs_gt_le_sigma_of_nonneg` (strict form only; the non-strict form
+  fails at s = 0: δ₀{|x| ≥ 0} = 1 > 2e⁻¹); N3 `stdGaussPi_map_mulVec_of_mul_transpose` (rectangular isometry, via
+  characteristic functions); N2 `wPrior_ge`. Additions only.
+- 2026-11-30 — W2 Neon follow-up M1: `colProj_isHermitian`, `colProj_idem`, `colProj_trace_eq_rank`, `colProj_colSub_trace`; the lead checked that they discharge `chiSqMgf_proj`. All Neon CP2a follow-ups are closed.
+- 2026-11-30 — W2: posterior closed forms proved (`Posterior/GaussInt.lean`, `ClosedForm.lean`; 625 lines, 0 sorry, axioms
+  standard). k-dim Lebesgue Gaussian integral (a Mathlib gap), lem:slab integral (k = 0 included), `slabDens` = N_k(0,
+  nv(G+I)⁻¹) exactly, so there is no constant mismatch. prop:closed eq. (m) (`mS` checked against [P1] l.159). Guard lemma
+  G-a holds for n ≥ 1, with no non-exceptionality needed (∅ ∈ Ω, m(∅) > 0). The conditional law of v given S
+  (IG(ν, b₀+Q_S/2)) holds for every measurable B.
+- 2026-11-30 — W1: L-HELL (`Hellinger/Reduction.lean`) and L-SCALE (`Scale/Basic.lean`) proved (745 lines, 0 sorry, axioms
+  standard). G-b proved. No step false. The old axiom G1 (normal affinity) is now a theorem. Clarifications, none of them
+  deltas: H_id uses μ̂ = s_y·X_Sθ (θ is on the standardised scale); `ystd` invariance needs only n ≠ 0; `dH_affine` needs
+  no v > 0.
+- 2026-11-30 — Scope check: L-SIZE is not on Thm D's chain (`shared/L-SIZE.md` l.8–10, PROOF.md l.51: L-SIZE-S is a
+  companion; X.md §4 re-derives the size-tail instance it uses). That instance (lem_prior_c_tail + R_m bound) will live
+  with Lemma X (post-CP2). The CP2 shared lemmas are L-SCALE ✔, L-HELL ✔, L-DES (assembly with W2), plus guard lemmas
+  G-a ✔, G-b ✔, G-c ✔, G-d (W1).
+- 2026-11-30 — G-d proved (W1): `ThmD/NonVacuity.lean`, `nonvacuous_general` (all constant tuples; axioms standard;
+  219 lines, 0 sorry). Guard lemmas G-a…G-d all proved. STATUS table rows re-ordered (stray rows moved into the table).
+- 2026-11-30 — L-DES assembled (W2): `Design/LDes.lean` (819 lines, 0 sorry), `ldes_truth`, `Edes_prob_data`,
+  `Gam_posSemidef`, `null_ae` — axioms standard. Extra hypotheses `1 ≤ L`, `0 < cψ`, `0 ≤ b̄`, `1 ≤ A` are all
+  hypotheses of `thm_th_dist`; no missing assumption, no false step. `colVec` in SpectralDet renamed `colVecM` (clash
+  with B1). Full `check.sh --allow-sorry` PASSED (1 sorry: main theorem). Shared lemmas L-SCALE, L-HELL, L-DES and
+  guard lemmas G-a…G-d all proved.
+- 2026-11-30 — Neon CP2b statement read (at 490b6492): MATCH, 9.5/10, 0 BLOCKING, 2 MINOR, 4 NOTE; no false source
+  step. M2 (PAPER_DELTA G1/G2/D3 wording) fixed by lead; M1 (export θ | S, v, y law) and N3 (six structures under
+  `TruthSeq.affine`) carried to CP3 in `CP2.md` §2. CP2 reached.
