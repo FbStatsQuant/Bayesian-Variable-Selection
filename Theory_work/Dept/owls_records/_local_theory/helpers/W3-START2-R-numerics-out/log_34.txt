@@ -1,0 +1,1 @@
+runs 3 4 jobs 150 elapsed 684 s; non-ok: 0 -> /home/fb31/BVS-wt/W3-START2-R/Theory_work/Wave3/W3-START2-R/numerics/out/raw_runs34.csv 

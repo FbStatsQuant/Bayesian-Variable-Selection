@@ -1,6 +1,6 @@
 # Theory Department: v3 transition (Owls → owner's desktop)
 
-Status: **PHASE 1 DONE (2026-12-02); PHASE 2 WAITING** for Owls (HQ wakes the v3 manager when `ssh owls` works).
+Status: **DONE.** Phase 1 2026-12-02; Phase 2 2026-12-03 (§5). Theory holds completely (owner order 12-03).
 Order: `Docs/HQ/V3_TRANSITION.md` (main). SMC work is PAUSED (owner, 12-01); Theory holds. No new work.
 
 - v3 manager: "SMC - Theory Department v3", Opus 5.5 high, Claude Personal, desktop DESKTOP-955G53S
@@ -97,9 +97,37 @@ Lead-K's one-off scheduled resume was deleted (LOG 12-01). Phase 2 confirms none
    large-scale design survey).
 8. Internal, no owner action: carry the Grünwald–van Ommen "misspecified noise" wording into the next lock revision.
 
-## 4. Phase 2 checklist (when Owls answers)
+## 4. Phase 2 checklist (as ordered)
 
 Read the whole v2 thread; compare `_wt/THEORY-DEPT` and every lead/ticket worktree with origin and push unpushed
 work to the same branch; copy §2's folders sha256-verified (text → repo on `dept/theory`, PDFs/data → `_local/theory/`);
 recreate any scheduled task bound to the v2 thread; send the v2 thread "Retired; the v3 thread on the desktop took
 over. Start nothing."; mark this file DONE; ≤ 5 lines to HQ. Delete nothing on Owls.
+
+## 5. Phase 2 results (2026-12-03, Owls reachable; one multiplexed ssh connection, all reads under nice/ionice)
+
+- **Main first.** `origin/main` (c4e30d11) merged into `dept/theory` (8436bdf4); LOCK v1.1 already on main (581e3652).
+- **Unpushed work on Owls: none.** `git worktree list` on the Owls clone shows `_wt/THEORY-DEPT` (`dept/theory`
+  abf4459d) and 13 `.t3/worktrees/...` on `dept/theory-*` (§2 table; plus `dept/theory-smcthm-fable` at 159dc36d =
+  `origin/dept/theory-smcthm`): every one has 0 commits ahead of origin and a clean tree. 11 `t3/review-*`/`t3/check-*`
+  reviewer worktrees and local-only `theory/F-PXN`, `theory/LH-LOCK`, `theory/W3-POST2-diff`, plus the `.rc_tmp`
+  detached heads (2f9c39c6, c4255bef, 0fd2cb7c, fdfd00c9) all point at commits already on origin branches. The Wave 3
+  ticket worktrees under `/home/fb31/BVS-wt/` no longer exist (removed 11-25); `bvs_tmp/` and `scratch_recorder` are
+  gone; `SMC_Theory_Department/` now holds only `TH_PREP/` (the rest moved to `_local/theory/` on 11-25).
+- **Copy (sha256 747/747 OK).** Owls `_local/theory/` (245 MB, 737 files), `SMC_Theory_Department/` (8 files) and the
+  two git-ignored logs in `_wt/THEORY-DEPT/Theory_work/Dept/song_assumptions/logs/` → desktop
+  `_local/theory/from_owls/` (git-ignored; Owls paths kept; manifest `SHA256SUMS_owls.txt` computed on Owls).
+  Nothing deleted or moved on Owls.
+- **Text records into the repo.** 44 of 51 text records were already in git byte-for-byte (BENCH_DESIGN, BENCH_METHODS,
+  SMC_LIT notes/search, TH_PREP). The 7 that were not are now in `Theory_work/Dept/owls_records/`: `_local/theory`
+  `INDEX.md`, BENCH_DESIGN `REPORT_BODY.md` and `REPORT_BODY.pre_check.md`, two W3-START2-R run logs, two
+  song_assumptions e9 logs (renamed `.log.txt`; `*.log` is git-ignored). PDFs (155), CSV/TSV data and the W3-AUDIT-C
+  job logs stay in `_local/theory/from_owls/` only (rule 11). No secrets or owner email found in the text files.
+- **Not Theory's, not copied:** `_local/papers/` (shared library), `_local/hq/`, `_local/tmp/astraB`, `astraF` (HQ Astra
+  scratch, 11-25), `_local/engineering/`.
+- **v2 thread** (`mcp:launch:9b7e3aec…`) read: last runs 12-01 (THM5 rev 3/E1 outcome → HQ; owner pause). Nothing open
+  beyond §3; no promise or pending task not already in LOG/§3. It was already **settled** (2026-12-03 19:02Z) before
+  this phase. Retirement message sent (below).
+- **Scheduled tasks:** none bound to the v2 thread. The old Theory thread's (`21e33dae…`) heartbeat, daily report and
+  S4 ping are disabled; nothing to recreate. **Owls crontab** still runs HQ's `snapshot_ticket.sh THEORY-DEPT …
+  dept/theory` every 15 min: HQ's job, left for HQ.
