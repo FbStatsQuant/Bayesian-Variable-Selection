@@ -2,13 +2,44 @@
 
 Plan: `Docs/HQ/V3_TRANSITION.md` (main). SMC is PAUSED: no new work, nothing submitted on NOTS.
 
-**Status: PHASE 1 DONE (2026-12-02). PHASE 2 OPEN** (waits for Owls; HQ wakes this thread).
+**Status: DONE (Phase 1 on 2026-12-02, Phase 2 on 2026-12-03).** Engineering holds completely; nothing runs and nothing is enabled.
 
 - v3 thread: SMC - Engineering Department v3, desktop DESKTOP-955G53S (environment `1fde6176-4453-43b0-82cc-70fda5110037`),
   Claude Work, Opus 5.5 high.
 - Worktree: `C:\Users\felip\BVS-wt\ENGINEERING`, branch `exp/P1M`.
-- v2 thread (Owls, retiring): `mcp:launch:81cb86a5dee3bab7b1224fda192e57da97f15ffbd65a7b15c351bf4bb92291c0`, worktree
-  `/home/fb31/Bayesian-Variable-Selection/_wt/P1M`.
+- v2 thread (Owls, retired): `mcp:launch:81cb86a5dee3bab7b1224fda192e57da97f15ffbd65a7b15c351bf4bb92291c0`, worktree
+  `/home/fb31/BVS-wt/P1M` (not `_wt/P1M`).
+
+## Phase 2 (2026-12-03, Owls back)
+
+- **Owls worktree vs GitHub:** clean, HEAD bdddcb3c, an ancestor of origin/exp/P1M. Nothing was unpushed.
+- **Copies to the desktop.** All go to the git-ignored `_local/engineering/owls_import_20261203/`. Each is a tar stream plus a
+  per-file sha256 manifest made on Owls, and every tar member was re-hashed on the desktop:
+  | unit | source | files | result |
+  |---|---|---|---|
+  | `reports.tar` | `_local/engineering/reports/` | 1,948 | all match |
+  | `local_rest.tar` | the rest of `_local/engineering` except the five below | 11,152 | all match |
+  | `local_big.tar` (7.2 GB) | `envs/ runs/ records/ Rlib/ ext/` | 249,900 (incl. hard links) | all match |
+  | `home_misc.tar` | `~/SMC_Engineering_Department` (riboflavin, 1M build), the Owls worktree's git-ignored files, and the Owls repo-root memory folders (`.claude`, `.claude-personal`, `.claude-third`) | 1,310 | all match |
+- **Into the repo** (`exp/P1M`): 1,578 text records and small scripts not already in git, at
+  `records/owls_local_engineering_20261203/` (07745abd, 4ad22dd4). They include LADDER_RESULTS, SNR3_REPORT, PROPOSAL_1M_S1,
+  ADVISER_A/B, PIHAT_CHECK, START_MASS, THM5_DIAG_E1E2, THM5_DIAG_HELD_QUOTES, LABEL_AUDIT_20261201, the 1M record notes, and the
+  S1/S2 final, SMC-PERF and TH-CHECKS reports. Also added: `records/v2_manager_notes_20261201.md`, the v2 manager's working note,
+  which fills the LOG gap from 11-28 to the 12-01 pause. A scan for emails and keys found nothing. The memory folders stay in `_local` only.
+- **v2 thread read:** in full detail from 12-01 07:57Z to the end; earlier history is covered by LOG.md and the manager note.
+  Open items, all the owner's: the THM5 re-runs (E3/E4/item 7; quotes in THM5_DIAG_HELD_QUOTES; best decided before the
+  ~12-14 NOTS purge), the 20-seed 1M phase, C1 scope and the external expected-size prior. Unsettled: the HYGIENE lead
+  thread (under v2). Waiting on HQ: the idle Owls `s1s2-s2throttle` timer.
+- **Scheduled tasks:**
+  - Daily report recreated on the desktop, bound to v3, **DISABLED**: `scheduled-task:db22d409-87a6-425d-b0a4-cea1cd2dfe4f`.
+  - The Owls copy `be4c26b5` is disabled. `67a48fbe` and `ba74bc20` were deleted on 11-28.
+  - The HYGIENE passes `94beac66` (12-02) and `95114355` (12-11) are disabled.
+  - Owls crontab not touched: the riboflavin @reboot line and HQ's snapshot lines remain.
+- **v2 retirement message** sent on 12-03. HQ had already settled the thread.
+- **Method notes:**
+  - Windows ssh cannot multiplex, and the desktop has no rsync, so the copies used sequential single ssh connections, never concurrent.
+  - One copy wrote a temporary file list to Owls `/dev/shm` and removed it at once.
+  - Nothing was deleted or moved on Owls.
 
 ## Phase 1 checks (2026-12-02, about 18:00–18:50 UTC)
 
@@ -88,9 +119,9 @@ These go to the git-ignored desktop `_local/engineering/` and never into the rep
 
 ## Phase 2 checklist
 
-- [ ] Read the whole v2 thread (environment `b18966a3-…`): open items, promises, schedules.
-- [ ] Owls worktree vs GitHub: push any unpushed `exp/P1M` work.
-- [ ] Copy the items listed above, sha256-verified: text into the repo, data into `_local/engineering/`. Delete nothing on Owls.
-- [ ] Scheduled tasks as above.
-- [ ] Send the v2 thread its retirement message.
-- [ ] Mark this file DONE; report to HQ.
+- [x] Read the whole v2 thread (environment `b18966a3-…`): open items, promises, schedules.
+- [x] Owls worktree vs GitHub: push any unpushed `exp/P1M` work.
+- [x] Copy the items listed above, sha256-verified: text into the repo, data into `_local/engineering/`. Delete nothing on Owls.
+- [x] Scheduled tasks as above.
+- [x] Send the v2 thread its retirement message.
+- [x] Mark this file DONE; report to HQ.
