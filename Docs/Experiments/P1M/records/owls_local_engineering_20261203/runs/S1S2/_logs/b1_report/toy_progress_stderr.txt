@@ -1,0 +1,15 @@
+PROGRESS 2026-11-26T13:23:17Z fit_t=0 v3_fit start n=100 p=200 seed=511099001
+PROGRESS 2026-11-26T13:23:18Z fit_t=1 cpp_cal_pilot start tier=0 iter=NA
+PROGRESS 2026-11-26T13:23:21Z fit_t=3 cpp_cal_pilot end tier=0 iter=NA secs=2.9 status=ok stages=12
+PROGRESS 2026-11-26T13:23:21Z fit_t=3 cpp_cal_V start tier=NA iter=NA
+PROGRESS 2026-11-26T13:23:21Z fit_t=4 cpp_cal_V end tier=NA iter=NA secs=0.0 status=NA stages=-
+PROGRESS 2026-11-26T13:23:21Z fit_t=4 cpp_cal_diag start tier=0 iter=1
+PROGRESS 2026-11-26T13:23:34Z fit_t=17 cpp_cal_diag end tier=0 iter=1 secs=13.1 status=ok stages=17,17,17,17
+PROGRESS 2026-11-26T13:23:34Z fit_t=17 cpp_cal_V start tier=NA iter=NA
+PROGRESS 2026-11-26T13:23:34Z fit_t=17 cpp_cal_V end tier=NA iter=NA secs=0.0 status=NA stages=-
+PROGRESS 2026-11-26T13:23:34Z fit_t=17 cpp_cal_diag start tier=0 iter=2
+PROGRESS 2026-11-26T13:23:46Z fit_t=29 cpp_cal_diag end tier=0 iter=2 secs=12.4 status=ok stages=17,17,17,17
+PROGRESS 2026-11-26T13:23:46Z fit_t=29 cpp_cal_V start tier=NA iter=NA
+PROGRESS 2026-11-26T13:23:46Z fit_t=29 cpp_cal_V end tier=NA iter=NA secs=0.0 status=NA stages=-
+PROGRESS 2026-11-26T13:23:47Z fit_t=30 cpp_final_run start tier=NA iter=NA
+PROGRESS 2026-11-26T13:24:46Z fit_t=89 cpp_final_run end tier=NA iter=NA secs=59.1 status=completed stages=17,17,17,17

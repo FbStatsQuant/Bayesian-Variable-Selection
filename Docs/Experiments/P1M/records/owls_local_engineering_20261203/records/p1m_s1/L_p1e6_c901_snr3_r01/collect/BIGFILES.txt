@@ -1,0 +1,23 @@
+11199903744	calib.bin	-
+4044010880	data.bin	0bc49d61cc2296e68819a1c6c7140aea80b033396d5770df36e5900d5bfe8cd3
+356160	eval.bin	{'eval.bin': '05a9f8c760c8f0bb306469100762915005680aed696e9fe868d61e3688c1666c'}
+3175371776	fit.bin	-
+3050987008	island_10.bin	-
+3051363264	island_11.bin	-
+3051463552	island_12.bin	-
+3051948224	island_13.bin	-
+3051606528	island_14.bin	-
+3051243456	island_15.bin	-
+3051418688	island_16.bin	-
+3051376896	island_1.bin	-
+3051232192	island_2.bin	-
+3051732032	island_3.bin	-
+3051502208	island_4.bin	-
+3051364928	island_5.bin	-
+3051476224	island_6.bin	-
+3051432704	island_7.bin	-
+3051593984	island_8.bin	-
+3051642688	island_9.bin	-
+771770624	law.bin	{'law.bin': 'e26fc75c72dcb287075d181f30ede31932eef2bdde9efa86534e091ab0c36eba'}
+4000005760	raw.bin	-
+9536417024	setup.bin	{'/scratch/fb31/SMC-BVS/runs/p1m_s1/L_p1e6_c901_snr3_r01/setup.bin': 'aea90ca961aac9b1fd1a35ca4aa149cdfd2eb0e57e47e53ab2
