@@ -135,3 +135,4 @@
   p = 2, Pₓ = N(0, I₂), β* = (√κ̄, 0), σ* = 1, s ≥ 1; all six assumptions and 0 < Var(xᵀβ*) = κ̄σ*². New declarations
   only; no statement, assumption or proved lemma touched.
 - 2026-12-02 — v3 transition Phase 1 (desktop, Git Bash): elan 4.5.0, Lean v4.35.0-rc2, mathlib cache (8915 files, 755 s); check.sh final PASSED in 1941 s at 68738284 (no .lean change; check.sh Windows fallback: no taskset, UTF-8 locale). `TRANSITION_V3.md`. Phase 2 waits for Owls.
+- 2026-12-03 — v3 transition Phase 2 DONE: main merged (5c02430a); Owls worktree clean, nothing unpushed; Owls scratch 125/125 and v2 transcripts 6/6 sha256-verified to `_local/lean/`; no scheduled tasks; v2 thread told it is retired. `TRANSITION_V3.md`. Holding (owner PAUSE).
