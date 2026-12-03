@@ -1,5 +1,7 @@
 # HQ status board (repo-based)
 
+> **Historical (2026-11-03).** Current status is `Theory_work/Wave3/HQ_NOW.md`. Index: `Docs/HQ/README.md`.
+
 **State on 2026-11-03: the New Campaign's empirical phase is COMPLETE (HQ D94).**
 - All runs are closed on NOTS, pulled and verified (OPS closed, D93).
 - The final analyses are accepted.

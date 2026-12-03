@@ -1027,3 +1027,78 @@ outward-facing; every decision tagged "(overnight)"; morning brief for the owner
 - 2026-11-30. **OWNER GO on Lean CP1** (lean/thm1 e91b0c75): statement approved with D1 (a:th-dim for n>=2 only; paper wording fix), D2 (lambda_min as Rayleigh inf, equality proved), D3 (posterior by Bayes formula, closed forms proved), S1 (n0(M) remark proved later as a companion theorem at CP3); 2 concurrent Sonnet/Haiku workers; skeleton to main. Estimate 100-160 agent-days (9-14 wk with 2 workers). After the whole Lean proof compiles, the paper proof is updated from it, using Lean/PAPER_DELTA.md (kept from now). No assumption changed in substance.
 - 2026-11-30. **OWNER MEMO, 1M engine:** p = 1M resumes only after all S1/S2 fits and tables are done. Engineering sets up a dedicated Opus 5.5 agent lead for the 1M engine now and keeps it IDLE until the owner says "go all in". Test design: S1 DGP with its SNR parametrisation, adapted to about n = 500, p = 1M; easiest SNR first, then harder, one seed each; later the owner picks 2 SNR scenarios x 20 seeds (about a month out). No runs now.
 - 2026-11-30. **HQ: Lean CP2 accepted, GO for CP3** (lean/thm1 1343c647). Shared lemmas (L-SCALE, L-HELL, L-DES), guards and [P1] lemmas proved, about 8.5k lines, 0 sorry outside the main theorem, standard axioms only; statement unchanged since e91b0c75; Neon 9.5/10, nothing blocking; no false step found. PAPER_DELTA adds G1-G2 (implicit hypotheses made explicit). CP2 merges to main by rebase plus fast-forward. Remaining work 53-90 agent-days, about 2-5 working days of wall clock. Outer-measure fallback for Lemma T's sup event pre-approved within the D3 convention; any other weakening comes to HQ first. Slip past 2x -> early warning.
+- 2026-11-30. **OWNER: Lean program order.** (1) Lean proofs of all our theorems; the owner says when each theorem after Thm 1 starts. (2) Once all compile: minimisation, i.e. look for shorter, more efficient proofs, treated like shrinking a program's code structure. (3) Once minimal and structurally sound: turn it back into a human proof for the paper. This supersedes "update the paper right after Thm 1 compiles": the paper proof is rewritten from the minimised Lean. **Before minimisation starts, each original Lean proof is saved as a frozen copy** (git tag plus a snapshot folder) for a final original-vs-minimised comparison. PAPER_DELTA.md is kept throughout.
+- 2026-11-30 (amends the entry above). **OWNER: write ALL proofs in Lean first, so every one is 100% checked; trimming starts only after that.** No per-theorem wait for the owner: after Thm 1 (thm:th-dist) passes CP3, the Lean Dept goes on serially through thm:th-select, cor:th-fixed, thm:th-mis and cor:th-many. Each theorem gets the same CP1 statement-fidelity review (HQ checks, owner signs) and the same CP3 audit, and its original is frozen (tag plus archive snapshot) before any trimming. Then minimisation, then human proofs for the paper.
+- 2026-11-30 (amends the two entries above). **OWNER: Lean does Thm 1 only, for now.** All proofs go into Lean before any trimming, but the owner says when each later theorem starts. After Thm 1 passes CP3 (and its original is frozen), the Lean Dept stops and waits. No work on thm:th-select / cor:th-fixed / thm:th-mis / cor:th-many until the owner says so.
+- 2026-11-30. **OWNER: ADVISOR BRIEF to Writing** (for the owner's meeting with his advisor; 8-12 pp; ASAP). It is a copy of the paper (writing/main 954a81f1), reduced to: (1) the data simulation, i.e. S1 only and never named "S1": design, references, success/100 tables for all methods; (2) theory: notation; assumptions with intuition and references/evidence (the key part: advisor acceptance closes the theory); every proved theorem stated without proof; a short discussion after the misspecification theorem (difference from Song & Liang, what is assumed about the true law, concrete examples). Staffing: one Fable 5.2 CP (high) on top (outline, assumptions, sign-off); an Opus lead writes. Folder Docs/Writing/advisor_brief/; paper untouched.
+- 2026-11-30. **OWNER: "GO ALL IN" on the 1M engine** (S1/S2 done). The 1M lead is woken, and may spawn one Fable 5.2 CW (high) adviser to assess the whole engine and process. HQ rulings under the go:
+  - Data from an outside generator, raw.bin + truth.json, by the AR(0.6) recursion; S1's beta at n=500, p=1e6. Not an engine edit; F2 frozen. Identity check on one S1 p=5000 set.
+  - Rehearsal at p=5000 and 1e5 (plus a permuted copy). Then 1M at SNR 3 first, one seed; then 2 -> 1.5 -> 1 if each rung is clean.
+  - F2 arm (N 2,500, R' 16). I/O staging fix as ops.
+  - Ladder cap 3,000 billed core-h; per-fit kill at about 700; re-quote after SNR 3. NOTS only.
+  - Full council waived: Fable reviews once, HQ approves. Owner wants as soon as possible.
+  - Mandatory report: end-to-end wall time (go -> selected predictors; Slurm start -> output) with its breakdown, and how many of the 10 true predictors were found, plus FP, pi_hat(S0), min ESS, core-h.
+- 2026-11-30. **HQ approved 1M PROPOSAL_1M_S1 v3** (Fable adviser 8/10, findings adopted).
+  - Data from S1's own generate.R at n=500, p=1e6, wrapped as raw.bin/truth.json.
+  - R0: identity check on S1_07 (|dF| <= 1e-8).
+  - R1: rehearsal at 5000, 1e5 and a permuted 1e5.
+  - Then 1M at SNR 3 -> 2 -> 1.5 -> 1, serial, one seed.
+  - About 380 billed core-h per fit; ladder about 1.4-2.2k, cap 3,000; %8 throttle default.
+  - HQ addition: if the permuted 1e5 rehearsal is materially worse, add one permuted 1M fit at SNR 3; the report says whether S0 fell in one enumerated block.
+- 2026-11-30. **OWNER: the 1M results go into the advisor brief** after HQ shows them to the owner. New section "Scaling to one million predictors": plain language with no jargon, for statisticians with no CS/C++ background. Content: how the design makes 1M feasible, the test, and per-SNR results (true predictors found, FP, end-to-end time split into queue and compute, core-h). Writing drafts it now (Fable CP on top) and inserts the numbers on arrival; page cap 14.
+
+## 2026-12-01: 1M ladder closed
+- Shuffled ladder (n 500, p 1e6, one seed): SNR 3 / 2 / 1.5 exact; SNR 1 not exact (statistical: F(S0) - F(MPM) = -46.4). Index-order SNR 3 exact (note only). Fit length 2.2-3.1 h, 204-496 billed CPU-h; 2,002 of 3,000 used.
+- HQ: no SNR 1.25; 1M lead closed. Multi-seed phase not approved (owner decision).
+- Clean gate from SNR 2 on: checks_passed_final true, or each failed check explained in a file.
+- Brief reports pi(S0) as occupancy with the deterministic bound; raw pi-hat only as a note where log Z-hat < log Z_T.
+- Writing inserts the 1M section into the advisor brief (v8); earlier-fit comparison stays owner-only.
+
+## 2026-12-01: A6 open for later (owner)
+- Advisor brief: the A6 backing no longer says "their bound may grow with n, ours is fixed" (v12).
+- Owner: later, explore whether A6 can follow Yang, Wainwright & Jordan (2016) (a bound allowed to grow with n) or treat b_j differently. Not started; no department tasked yet.
+
+## 2026-12-01: OWNER - A6 replaced by a bounded signal-to-noise ratio (option B)
+- New A6: a fixed kappa-bar > 0 with Var(x'beta*) <= kappa-bar * sigma*^2 (basis: HQ Fable review A6_REVIEW_2026-12-01, option B).
+- Theory: one Fable 5.2 lead on Claude Work updates the affected proofs (Theorem 1 bridge; Theorems 2(a)/(b), Corollaries 1-2 restate the energy bound) and the lock (new version), council per Handbook v2.0. Theorem 3 unaffected.
+- Then Lean Department: an Opus lead updates the Lean proof of Theorem 1 (thm:th-dist) to the new hypothesis and makes it compile. Lean has a heads-up; no Lean change until Theory locks.
+- The A6 text in the advisor brief changes after the lock.
+
+## 2026-12-01: OWNER - Gaussian-noise assumptions: keep, wording only
+- Basis: joint memo of the HQ Fable + HQ Astra advisers (GAUSS_JOINT_2026-12-01, both AGREE): keep A1 and A9-prime; no theorem or proof changes; no error found.
+- Theory folds the wording fixes into the same new lock version as A6 (A9-prime remark on nonsingular covariance; A9-prime described as normal leftover noise of constant variance; Grunwald-van Ommen as analogy; Theorem 3 = best Gaussian linear approximation). Line-check only of the unequal-variance counterexample; whether it becomes a proposition is the owner's later call.
+- Then Writing updates the brief (v13) and paper wording; Lean updates Theorem 1 for the new A6.
+- Also: sampler-theorem scoping started at HQ (new Fable 5.2 on Claude Third + Astra 6.2, joint memo). Growing sparsity (A2) parked by the owner.
+
+## 2026-12-01: OWNER - SMC-THM (Theorems 4 and 5) in Theory
+- Maker team: Fable 5.2 (Claude Work) + Astra 6.2. Council: Fable 5.2 (Claude Third) + Astra 6.2 + Neon. Same agents for the whole process. Judge: the Theory manager (Opus).
+- Judged: the Theorem 4 statement; how defensible Theorem 5's extra assumption is (pi_0(S_0) -> 1, chosen by the owner), measured by its role in the proof; the Theorem 5 statement; plus the makers' main proof idea for each.
+- Owner rule: nitpicking is forbidden; only relevant issues are addressed. Every cited source is read in full by an independent Sonnet. Done when a round produces no relevant issue.
+- Deliverable: a brief description of the theorems, the new assumptions and their justification, and the proof ideas. No lock change and no full proofs until the owner approves.
+
+## 2026-12-01: LOCK v1.1 locked (A6 = bounded SNR; Gaussian wording)
+- Theory: dept/theory 5fdaaad4; council R2 9.1/9.6/9.4 PASS; selection proofs verbatim except constants; Theorem 1 gets bridge Lemma BR (new event E_0, rate unchanged); Corollary 2's A6 now inherited from the full model.
+- HQ approved the Section 3 lock edits on the owner's prior orders (A6 option B; Gaussian wording). Writing: apply the package to the paper, write the G-b prose, brief v13. Lean: GO on Theorem 1 under v1.1 (Opus lead), then statement sign-off, council, freeze.
+- Heteroskedastic counterexample verified TRUE; stays on the Maybe list.
+
+## 2026-12-01: OWNER - SMC-THM split; Theorem 5 must be understood
+- START-MASS (Engineering): log pi_0(S_0) is negligible on almost all 25 datasets (1M shuffled -23..-76; S1 to -44; S2 -18..-42), yet S_0 is recovered wherever the data support it; pi_0 depends on column order, the posterior does not.
+- Theorem 4 is delivered separately for the owner's greenlight once a council round finds no relevant issue (its new bounds passed the API line check).
+- Theorem 5: the owner rejects "keep it with a remark". The makers must find the mechanism (path, later-temperature moves, resampling, islands), and the condition that makes it provable and holds in S1/S2/1M. They may request read-only Engineering diagnostics through HQ.
+
+## 2026-12-01: OWNER - new task THM5 (Theorem 5 end to end)
+- Theorem 5 must be defensible and aligned with our method and data, from the assumption to the paper and the Lean proof. The assumption must be justifiable and hold in our data; the proof must be flawless; the method and prior are unchanged.
+- New Opus lead in Theory. Phase 1 (formalization, assumptions, audit and verification): Fable 5.2 (Claude Work) + Astra 6.2; independent check via the HQ API; Sonnet full-text citation checks; read-only Engineering diagnostics through HQ; ends with an owner approval of the statement, assumptions and proof plan.
+- Phase 2: provers Fable 5.2 (Claude Third) + Astra vs council Astra + Fable + Neon; the Theory manager judges, nitpicking forbidden. Phase 3: Lean Department.
+- SMC-THM continues for Theorem 4 only.
+- Owner, same evening: Theorem 5 first. SMC-THM (Theorem 4) is paused until THM5 phase 2 is locked; then Theorem 4 resumes.
+
+## 2026-12-01 (late): OWNER PAUSE of SMC work
+- The owner paused SMC to work on another project. All departments hold; nothing new starts; the Engineering HYGIENE 12-02 pass is postponed.
+- Open for the owner on resume: the Lean Theorem 1 (LOCK v1.1) statement sign-off (API fidelity OK); THM5 decisions 1-3 (route A) and GO for the static extended scan (a) and the S1/S2 logged re-run (b); papers to fetch (Hoeffding 1963 first, BLM 2013, YWJ 2016).
+- Deadlines: 1M inputs on NOTS scratch purge ~12-14 (a 903 re-run needs a decision by ~12-08); API key bvs-audit expires 12-11.
+
+## 2026-12-02: OWNER - v3 transition to the desktop
+- Owls (shared, out of memory and blocked often) is retired for agents. Every department gets a v3 thread on the owner's desktop: "no new work, just a flawless transition". SMC stays paused.
+- v3 threads launched (ids in HQ_NOW): Engineering (Claude Work), Theory, Writing, Lean (Claude Personal), all Opus 5.5 high, each in `C:\Users\felip\BVS-wt\<DEPT>` on its branch. Plan: `Docs/HQ/V3_TRANSITION.md`. Phase 1 (toolchain checks, TRANSITION_V3.md) now; phase 2 (read v2 thread, push unpushed Owls work, copy `_local/<dept>/` sha-verified, recreate schedules, retire v2) when Owls answers. An hourly watch pings HQ then.
+- Owner also ordered a Sonnet worker to organize the whole repo (branch `hq/repo-organize`, SAFE moves only, HQ merges) and an HQ Haiku transcriber of all his messages and rules ("everything has to be in the repo"). HQ holds the transcript on local branch `hq/owner-log` until the owner confirms publishing it in the public repo.

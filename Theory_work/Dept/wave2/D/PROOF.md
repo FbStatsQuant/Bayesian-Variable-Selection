@@ -1,19 +1,26 @@
 # Thm D — Consistency of the fitted density: proof (Wave 2, Lead-D)
 
-**Status: DEFINITIVE v1.0 (2026-11-28).** Council R1 PASSED (Opus 9.3/9.0, Sol 9.5/9.2, Neon 9.3/9.2; 0 blocking;
+**Status: v1.1 (Lead-K, 2026-12-01; LOCK v1.1 = new A6, bounded signal-to-noise ratio).** v1.1 = v1.0 with the source of
+(E; $M_E$), (C; $M_C$) changed from L-DES(iv) (old A6) to L-DES(iv)′ = `Theory_work/Dept/a6_snr/BRIDGE.md` Lemma BR:
+$M_E=2\bar\kappa$, $M_C=16\bar\kappa/c_\psi$, design event $\mathcal E^+_{\rm des}=\mathcal E_{\rm des}\cap\mathcal E_0$ with the same
+probability bound. The edits are in §0, §1 (L-DES row), §3.1, §3.3, §5 (the design event $\mathcal E^+_{\rm des}$), §6 (Theorem
+D.1, Steps 0, 1, 4, 5), §6.3 (4), §6.4 and §10 (T-14, T-25); no other step changes (change table:
+`Theory_work/Dept/a6_snr/CHANGES.md`). Check record for v1.1: council PASS at R2, 2026-12-01 (R1 Opus 8.6, Sol 8.4, Neon 8.3; R2 Opus 9.1, Sol 9.6, Neon 9.4; reviews in `Theory_work/Dept/a6_snr/COUNCIL_R1/`, `COUNCIL_R2/`).
+**Record of v1.0: DEFINITIVE v1.0 (2026-11-28).** Council R1 PASSED (Opus 9.3/9.0, Sol 9.5/9.2, Neon 9.3/9.2; 0 blocking;
 Manager ruling PASS, no R2). v1.0 = v0.2 (Sol line check fixes and the joint union bound, `council/RESPONSE_v02.md`)
 + the R1 adopted annotation fixes (`council/RESPONSE_R1.md`). Base: LOCK v1.0.1 = `f47c99eb` on `dept/theory`
 (`Theory_work/Dept/wave1_plan/LOCKED_STATEMENTS.md` = [LS], `MASTER_PROOF_PLAN.md` = [MPP] §4 D-1…D-5,
 `TRANSCRIPTION_CHECKLIST.md` = [TC]). Author: Lead-D (Claude Opus 5.5). Reconciliation notes: `STATUS.md` (this directory).
 Paths are relative to `Theory_work/Wave3/` unless they start with `Theory_work/`. [DIST] = `W3-DIST/STATEMENT.md`.
 
-## 0. Statement (verbatim from [LS] §2, l.186–198)
+## 0. Statement (verbatim from [LS] §2 at LOCK v1.1, l.241–254)
 
 > **Thm D — Consistency of the fitted density.** Assume A1–A6. There are fixed constants $c_H>0$ and $M_0$, depending
-> only on $s,A,L,c_\psi,\bar b$ (with $a_0=b_0=0.01$ fixed), such that, for every fixed $M\ge M_0$ and all $n\ge n_0(M)$,
+> only on $s,A,L,c_\psi,\bar\kappa$ (with $a_0=b_0=0.01$ fixed), such that, for every fixed $M\ge M_0$ and all $n\ge n_0(M)$,
 > $$P^*\big[\Pi\{d_H(f,f^*)>\epsilon_n\mid D_n\}>n^{-c_HM}\big]\le n^{-c_HM},\qquad \epsilon_n=\sqrt{M\log n/n}.$$
 > **Notes.** (1) The quantifier order is "for each fixed $M\ge M_0$, for $n\ge n_0(M)$" (packet §4). The source (W3-DIST
-> Theorem A(i)) is stronger, with one $n_0$ for all $M\le\sqrt n/\log n$; the paper does not claim that. (2) For level $M$
+> Theorem A(i)) has one $n_0$ for all $M\le\sqrt n/\log n$, on the bounded-effects sub-class for which it is stated (old
+> A6; v1.1); the paper does not claim that. (2) For level $M$
 > the proof uses A4–A5 on the single window $q_n=\min\{p,\lceil C_qM\log n\rceil\}$, $C_q=2(s(A+2)+4)/\log2$, which is a
 > sparse set with $c=C_qM+1$ (since $\lceil C_qM\log n\rceil\le(C_qM+1)\log n$ for $n\ge3$). Hence $n_0(M)$ depends on $M$,
 > the constants above, and the threshold $n_c$ of A4–A5 at $c=C_qM+1$; it also enforces $\sqrt n/\log n\ge M$ (the range
@@ -21,7 +28,8 @@ Paths are relative to `Theory_work/Wave3/` unless they start with `Theory_work/`
 > when $c_HM>1$ (Borel–Cantelli).
 
 The objects $\Pi(\cdot\mid D_n)$, $f$, $d_H$, $P^*$, $\zeta$, $b_j$ and the exceptional-data convention are those of
-[LS] §0 (l.19–43). Constants and assumptions A1–A6 are those of [LS] §1 (l.49–85).
+[LS] §0 (l.45–71 at LOCK v1.1). Constants and assumptions A1–A6 are those of [LS] §1 (l.77–123 at LOCK v1.1); A6 is
+$\operatorname{Var}(x^\top\beta^*)\le\bar\kappa\,\sigma_*^2$.
 
 **What is proved here.** Theorem D.1 below gives the constants explicitly (§3), then proves Thm D (§6). The forward
 route is
@@ -44,7 +52,7 @@ All shas are LF-normalised sha256, first 16 hex (`tr -d '\r' | sha256sum`). Each
 | W3-DIST:H@1.0.2 = **L-HELL@1.0** | premise of DIST-1; D-2(2) | [DIST]:322–326; `H.md:35–40` | `work/B_transfer/H.md` @ `1ca0d39c24eebd49` | PROVED-CHECKED; DEPS row H OK (Sol `L3_sol_B.md` VERIFIED) |
 | W3-DIST:B0@1.0.3 = **L-SCALE@1.0** | Step 1 (scale) | [DIST]:385–390; `B0.md:19–37` | `work/E_bridges/B0.md` @ `e60274f7fb68242a` | PROVED-CHECKED; DEPS row B0 OK (Sol `L4_sol_E.md` VERIFIED) |
 | W3-MISR:R′@1.0.2 (a), (a′) | premise of B0 | `W3-MISR/STATEMENT.md:70–77` | `W3-MISR/lemmas/R_reduction.md` @ `99ee5fcefde1fe44` (statement file `84eb0f27000da51c`) | `claims.tsv:412` PROVED-CHECKED, council R2 (Sol 9.2, Opus 8.9) |
-| W3-DIST:B1@1.0.3, B2core@1.0.3, B2@1.0.3 = **L-DES@1.0** | Step 4 (design events) | [DIST]:391–408; `B1.md:6–24`, `B2core.md:7–25`, `B2.md:16–34` | `B1.md` @ `9c06b7ffabb109ce`, `B2core.md` @ `77eaa30c4d7ba5ef`, `B2.md` @ `5c1328b5bad99922` | PROVED-CHECKED; DEPS rows B1, B2-core, B2 OK (Sol `L4_sol_E.md`) |
+| W3-DIST:B1@1.0.3, B2core@1.0.3, B2@1.0.3 = **L-DES@1.1** (B1(c) is replaced by `Theory_work/Dept/a6_snr/BRIDGE.md` Lemma BR = L-DES(iv)′; v1.1) | Step 4 (design events) | [DIST]:391–408; `B1.md:6–24`, `B2core.md:7–25`, `B2.md:16–34` | `B1.md` @ `9c06b7ffabb109ce`, `B2core.md` @ `77eaa30c4d7ba5ef`, `B2.md` @ `5c1328b5bad99922` | PROVED-CHECKED; DEPS rows B1, B2-core, B2 OK (Sol `L4_sol_E.md`) |
 | W3-DIST:Thm-A@1.0.3 (i) | cross-check only (§6.4) | [DIST]:185–191 | `work/E_bridges/ASSEMBLY.md` §1 @ `e2bb6ed765be030f` | `claims.tsv:488` PROVED-CHECKED; DEPS row R/Theorem-A OK (Sol `L4_sol_E.md`, `D1_sol_diff.md`) |
 | [DIST] statement carrier | definitions §0 | [DIST]:17–70 @ `dd90dc79c3187892` | — | display (1.1) and Thm A(i) are byte-identical to the Sol-checked carrier `1662ba905918bb90` (Sol line check §8; §2.3) |
 | Locked T01 [P1] | premises of Lemma X (through DIST-1) | as listed at `X.md:31` | [P1] `PROOF_v3.tex` (pinned, [MPP] aliases) | locked |
@@ -116,10 +124,10 @@ DIST12 consequence (e) (the posterior predictive) cites `work/D_output/P6_DISTC.
 | A2 ($s_0\le s$) + A3 ($2\le p\le n^A$, $A\ge1$) | (A2) | identical |
 | A4 at window $c$, constant $L\ge1$ | (A3) on $q_n$, constant $K$ | $L=K$. A4's first sentence ("positive finite variance") is (A3)'s. [DIST] uses $K$ for this constant only in §1R and B1–B2; elsewhere $K$ is the cap $\min(p,\lfloor n/2\rfloor)$ ([DIST]:269, Remark (8)) |
 | A5 at window $c$ ($n\lambda_{\min}\operatorname{Corr}(x_T)\ge c_\psi$, $T\ne\emptyset$) | (A4) on $q_n$ ($\lambda_{\min}\operatorname{Corr}(x_T)\ge c_\psi/n$) | identical on each $T$ |
-| A6 ($b_j=|\beta^*_j|\operatorname{sd}(x_j)/\sigma_*\le\bar b$) | (A5) ($|\beta^*_j|\operatorname{sd}(x_j)\le\bar b\sigma_*$) | identical |
+| A6 ($\operatorname{Var}(x^\top\beta^*)\le\bar\kappa\sigma_*^2$; LOCK v1.1) | none | [DIST] (A5), $|\beta^*_j|\operatorname{sd}(x_j)\le\bar b\sigma_*$, is the old A6. With (A2) it implies the new A6 with $\bar\kappa=s^2\bar b^2$ (any $\bar\kappa>0$ if $s=0$), not conversely. The chain below does not use (A5): its only role in [DIST] is B1(c), which gives (E) and (C), and those now come from L-DES(iv)′ (BRIDGE Lemma BR) |
 
 Two symbol clashes are not the paper's. `X.md` §0 defines $\bar b:=0.04(M+\sigma^2)$, an internal bound on $2b$
-(`X.md:35,94`). In `X.md:23` and `DIST12.md:13`, $s:=s_0^{\rm r}$ is the actual raw sparsity used in the transfer level (§4(4)).
+(`X.md:35,94`; it is not the $\bar b$ of the old A6). In `X.md:23` and `DIST12.md:13`, $s:=s_0^{\rm r}$ is the actual raw sparsity used in the transfer level (§4(4)).
 
 ### 3.2 The window and its onset ([TC] T-23, T-26)
 
@@ -148,25 +156,25 @@ increasing on $[8,\infty)$ and $g\to\infty$, which makes $n_M$ finite. For $n\ge
 
 **Master constants.** Evaluate DIST-1 (1.1) at:
 - $\sigma_*^2=1$ and $\kappa_0=\tfrac12$;
-- $M=M_E:=2s^2\bar b^2$ and $M'=M_C:=2s\bar b^2$;
+- $M=M_E:=2\bar\kappa$ and $M'=M_C:=M_E/g_0=16\bar\kappa/c_\psi$ (L-DES(iv)′; v1.0 had $2s^2\bar b^2$ and $2s\bar b^2$);
 - $c_D:=g_0/(1+g_0)$ with $g_0:=c_\psi/8$;
 - the worst case over $s_0^{\rm r}\in\{0,\dots,s\}$ (R-b), enlarged (R-c).
 
 This gives $c_\star=\tfrac12$, $C_\star\ge1$, $C'_\star\ge1$, $M_{0\star}$ and $n_{0\star}$. All are functions of
-$(s,A,\bar b,c_\psi)$ only. In particular $L$ does not enter them, and $a_0=b_0=0.01$ are fixed inside Lemma X
+$(s,A,\bar\kappa,c_\psi)$ only. In particular $L$ does not enter them, and $a_0=b_0=0.01$ are fixed inside Lemma X
 ($b_\pm$, $\kappa$, $c_{\rm IG}$; `X.md:31`). For orientation (not used): $M_{0\star}\le16+4(1+s)(A+1)+3(M_E+M_C)/2$
 (`X.md:39–41`, at $\sigma^2=1$).
 
 **Theorem constants.**
 $$c_H:=\frac{c_\star}{2C_\star^2}=\frac1{4C_\star^2},\qquad M_0:=\max\{1,\ C_\star^2M_{0\star}\}.$$
-These depend only on $(s,A,c_\psi,\bar b)$, a fortiori only on $(s,A,L,c_\psi,\bar b)$, as Thm D requires ([TC] T-14).
+These depend only on $(s,A,c_\psi,\bar\kappa)$, a fortiori only on $(s,A,L,c_\psi,\bar\kappa)$, as Thm D requires ([TC] T-14).
 
 **Threshold.** Let $c_1:=1/576$ and $c_2:=10^{-5}$ (B1, B2-core). Define:
 - $n_B(s,A,L)$ := the least integer $\ge3$ with $(C_q\sqrt N+1)(1+A\log N)\le c_2N/L^4$ for all $N\ge n_B$ (`B2.md:33–34`);
 - $n_R(A,L,c)$ := the least integer $\ge3$ with $10N^A\exp(-c_2N/L^4+c\sqrt N)\le1$ for all $N\ge n_R$. This is finite
   because the exponent is $-c_2N/L^4+O(\sqrt N)$ and $N^A=e^{A\log N}$ (`ASSEMBLY.md:57–58`);
 - $n_0^{\rm A}:=\max\{n_{0\star},\,3,\,2s,\,n_B(s,A,L),\,\lceil6^{1/c_H}\rceil,\,n_R(A,L,c_H)\}$, which depends only on
-  $(s,A,L,c_\psi,\bar b)$;
+  $(s,A,L,c_\psi,\bar\kappa)$;
 - $$n_0(M):=\max\{n_0^{\rm A},\ n_{C_qM+1},\ n_M\}.$$
 
 $n_0(M)$ depends on $M$ only through the A4–A5 onset $n_{C_qM+1}$ and through $n_M$ ([TC] T-3, T-26).
@@ -241,10 +249,10 @@ Two facts fix what the larger set costs.
   $\{p_{\rm ret}<p\}\subseteq\mathcal E_1^c$, with $\mathcal E_1$ the first design event of L-DES §3 (Lemma D-3.1(a)).
   Lemma D-3.1(c) and §6, Step 5 count the design failure once.
 
-**Lemma D-3.1.** Let $\mathcal E_{\rm des}:=\mathcal E_{\rm des}(q_n(M))=\mathcal E_1\cap\mathcal E_2(q_n(M))$ (L-DES §3) and
+**Lemma D-3.1.** Let $\mathcal E^+_{\rm des}:=\mathcal E^+_{\rm des}(q_n(M))=\mathcal E_1\cap\mathcal E_2(q_n(M))\cap\mathcal E_0$ (L-DES §3; v1.1: the signal event $\mathcal E_0$ is included, and the superscript $+$ is kept throughout this section and §6; in §6, $q_n$ stands for $q_n(M)$) and
 $\mathcal N:=\{y\text{ constant}\}$. Then:
-(a) On $\mathcal E_{\rm des}$, $p_{\rm ret}=p\ge2$ and $S_0=\operatorname{supp}\beta^*$. So
-$\{p_{\rm ret}<2\}\cup\{p_{\rm ret}<p\}\subseteq\mathcal E_1^c\subseteq\mathcal E_{\rm des}^c$.
+(a) On $\mathcal E^+_{\rm des}$, $p_{\rm ret}=p\ge2$ and $S_0=\operatorname{supp}\beta^*$. So
+$\{p_{\rm ret}<2\}\cup\{p_{\rm ret}<p\}\subseteq\mathcal E_1^c\subseteq\mathcal E^+_{\rm des}^c$.
 (b) Under A1, $P^*(\mathcal N)=0$.
 (c) Work in the unit-noise problem (§6, Step 1). Let $n\ge n_0^{\rm A}$ and $M_{0\star}\log n\le t\le\sqrt n$, so that
 (1.1) applies with the master constants of §3.3. Let
@@ -253,10 +261,10 @@ $\mathcal G:=G_t\cap\mathcal T_{1,t}\cap\mathcal I_t\cap\mathcal H_t$ be the goo
 (`DIST12.md:50–63`). Let $\mathrm{Bad}_t$ be the bad set of (1.1) with the master constants (displayed in §6, Step 3).
 Then:
 - (c1) The convention is invoked exactly on $\{p_{\rm ret}<p\}\cup\mathcal N$, and
-  $\{p_{\rm ret}<p\}\cup\mathcal N\subseteq\mathcal E_{\rm des}^c\cup\mathcal N$.
-- (c2) On $(\mathcal G\cap\mathcal E_{\rm des})\setminus\mathcal N$ the posterior is defined, the convention is not
+  $\{p_{\rm ret}<p\}\cup\mathcal N\subseteq\mathcal E^+_{\rm des}^c\cup\mathcal N$.
+- (c2) On $(\mathcal G\cap\mathcal E^+_{\rm des})\setminus\mathcal N$ the posterior is defined, the convention is not
   invoked, and $\Pi(\mathrm{Bad}_t\mid D_n)\le e^{-c_\star t}$.
-- (c3) $P^*(\mathcal G^c\cup\mathcal E_{\rm des}^c)\le3e^{-c_\star t}+P^*(G_t^c\cup\mathcal E_{\rm des}^c)$.
+- (c3) $P^*(\mathcal G^c\cup\mathcal E^+_{\rm des}^c)\le3e^{-c_\star t}+P^*(G_t^c\cup\mathcal E^+_{\rm des}^c)$.
 
 *Proof.* (a) is L-DES(i) (B1(a), (b), `B1.md:13–15`). (b) Condition on the design. Given $x$,
 $y=\alpha^*\mathbf1+X^r\beta^*+\varepsilon$ is constant iff $\varepsilon\in\{c\mathbf1-\alpha^*\mathbf1-X^r\beta^*:c\in\mathbb R\}$,
@@ -273,25 +281,25 @@ $\sigma_*^2=1$ and the interface constants of §3.3. All line numbers are in `DI
   Its value on $G_t^c$ drops out of $G_t\cap\mathcal H_t^c$, and $P^*(\mathcal N)=0$ by (b).
 
 (c1) The first claim is the definition of the convention in this section. By (a),
-$\{p_{\rm ret}<p\}\subseteq\mathcal E_1^c\subseteq\mathcal E_{\rm des}^c$.
+$\{p_{\rm ret}<p\}\subseteq\mathcal E_1^c\subseteq\mathcal E^+_{\rm des}^c$.
 
-(c2) On $\mathcal E_{\rm des}$, $p_{\rm ret}=p\ge2$ by (a). Off $\mathcal N$, $y$ is non-constant. So the posterior is
+(c2) On $\mathcal E^+_{\rm des}$, $p_{\rm ret}=p\ge2$ by (a). Off $\mathcal N$, $y$ is non-constant. So the posterior is
 defined and the convention is not invoked. On $\mathcal G$, l.56–61 give posterior mass at most $e^{-t/2}$ to the bad
 set of (1.1) written with the proof constants $C$ and $C'=33$ of this instance. The master constants satisfy
 $C_\star\ge C$ and $C'_\star\ge C'$ (R-b, R-c), so $\mathrm{Bad}_t$ is a subset of that set. Also $c_\star=\tfrac12$.
 Hence $\Pi(\mathrm{Bad}_t\mid D_n)\le e^{-t/2}=e^{-c_\star t}$.
 
 (c3) $\mathcal G^c=G_t^c\cup\mathcal T_{1,t}^c\cup\mathcal I_t^c\cup(G_t\cap\mathcal H_t^c)$. Hence
-$$\mathcal G^c\cup\mathcal E_{\rm des}^c=(G_t^c\cup\mathcal E_{\rm des}^c)\cup\mathcal T_{1,t}^c\cup\mathcal I_t^c\cup(G_t\cap\mathcal H_t^c),$$
+$$\mathcal G^c\cup\mathcal E^+_{\rm des}^c=(G_t^c\cup\mathcal E^+_{\rm des}^c)\cup\mathcal T_{1,t}^c\cup\mathcal I_t^c\cup(G_t\cap\mathcal H_t^c),$$
 and the union bound gives
-$P^*(\mathcal G^c\cup\mathcal E_{\rm des}^c)\le P^*(G_t^c\cup\mathcal E_{\rm des}^c)+e^{-t}+2e^{-t}+2e^{-t/2}$.
+$P^*(\mathcal G^c\cup\mathcal E^+_{\rm des}^c)\le P^*(G_t^c\cup\mathcal E^+_{\rm des}^c)+e^{-t}+2e^{-t}+2e^{-t/2}$.
 Here $t\ge M_{0\star}\log n\ge16>2\log3$ (l.21), so $3e^{-t}\le e^{-t/2}$ (l.63). The last three terms are therefore at
-most $3e^{-t/2}=3e^{-c_\star t}$. This is the count of l.62 with $G_t^c\cup\mathcal E_{\rm des}^c$ in place of $G_t^c$.
+most $3e^{-t/2}=3e^{-c_\star t}$. This is the count of l.62 with $G_t^c\cup\mathcal E^+_{\rm des}^c$ in place of $G_t^c$.
 No independence between the events is used. ∎
 
 ## 6. D-4: forward assembly (proof of Thm D)
 
-**Theorem D.1.** Let $c_H$, $M_0$ and $n_0(M)$ be as in §3.3. Assume A1–A6 with constants $(s,A,L,c_\psi,\bar b)$. Fix
+**Theorem D.1.** Let $c_H$, $M_0$ and $n_0(M)$ be as in §3.3. Assume A1–A6 with constants $(s,A,L,c_\psi,\bar\kappa)$. Fix
 $M\ge M_0$ and $n\ge n_0(M)$. Then $P^*(\mathfrak E_n)\le n^{-c_HM}$. This is Thm D.
 
 *Proof.* Fix $M\ge M_0\ (\ge1)$ and $n\ge n_0(M)$. Put $t:=M\log n/C_\star^2$ and $q_n:=q_n(M)$.
@@ -299,13 +307,14 @@ $M\ge M_0$ and $n\ge n_0(M)$. Then $P^*(\mathfrak E_n)\le n^{-c_HM}$. This is Th
 **Step 0 (hypotheses at this $n$).**
 - $n\ge3$ and $n\ge2s$.
 - By Lemma D-1.1 ($n\ge n_{C_qM+1}$), [DIST] (A3) and (A4) hold on $q_n$, with $K=L$.
-- [DIST] (A1), (A2) and (A5) are A1, A2+A3 and A6 (§3.1).
+- [DIST] (A1) and (A2) are A1 and A2+A3 (§3.1). [DIST] (A5) is not assumed and not used; A6 enters in Step 4 only.
 - By Lemma D-1.2 ($n\ge n_M$), $M\le\sqrt n/\log n$.
 
 **Step 1 (scale; L-SCALE with $(a,\sigma)=(\alpha^*,\sigma_*)$).** By L-SCALE items 4 and 6, $\mathfrak E_n$ is the same
 set of data sets whether it is defined from $(x,y)$ and $f^*$ or from $(x,\tilde y)$ and the unit-noise truth
 $\tilde f^*$. By L-SCALE item 5 the reduced rows are i.i.d. from A1 with $\tilde\alpha=0$, $\tilde\beta=\beta^*/\sigma_*$
-and $\tilde\sigma^2=1$, with the same $P_x$ and support. A2–A6 hold with the same constants. Under the convention of §5
+and $\tilde\sigma^2=1$, with the same $P_x$ and support. A2–A6 hold with the same constants (for A6:
+$\operatorname{Var}(x^\top\tilde\beta)=\operatorname{Var}(x^\top\beta^*)/\sigma_*^2\le\bar\kappa$; the event $\mathcal E_0$ is the same for both problems). Under the convention of §5
 the exceptional sets coincide too, since $p_{\rm ret}$ depends on $x$ only and $\tilde y$ is constant iff $y$ is. From
 here on, $\sigma_*=1$ and $\alpha^*=0$.
 
@@ -324,32 +333,35 @@ uses the actual posterior mass ([DIST]:31,150–152). Step 5 therefore uses the 
 **Step 4 (remainder; L-DES with $q=q_n(M)$).** By Step 0, L-DES applies at this $n$:
 - A4 on supports $\le q_n$;
 - $n\ge\max\{3,n_B\}$;
-- $1\le M\le\sqrt n/\log n$, so $q_n\log(ep/q_n)\le c_2n/L^4$ (L-DES (P)).
+- $1\le M\le\sqrt n/\log n$, so $q_n\log(ep/q_n)\le c_2n/L^4$ (L-DES (P));
+- $s_0\le q_n$ (L-DES (P$^+$)), so A4 applies to vectors supported on $S_0$. Indeed $s_0\le p$ because
+  $S_0\subseteq[p]$, and $s_0\le s<C_q\le C_qM\log n$ because $M\ge1$ and $n\ge3$; so
+  $s_0\le\min\{p,\lceil C_qM\log n\rceil\}=q_n$. (The bound $s$ itself may exceed $p$, so "$s\le q_n$" is not claimed.)
 
-On $\mathcal E_{\rm des}(q_n)$ the following hold:
+On $\mathcal E^+_{\rm des}(q_n)$ (Lemma D-3.1) the following hold:
 - $\mathcal D_n$ (L-DES(i));
-- (E; $M_E$) and (C; $M_C$) (L-DES(iv), unit noise; A2 and A6);
+- (E; $M_E$) and (C; $M_C$) (L-DES(iv)′, unit noise; A2, A6, and A5 through $q_n$ for (C));
 - (ND; $c_D,m_n(t)$), because $t\le M\log n$ (L-DES(v)(W); A5 through $q_n$).
 
-So the remainder event of (1.1) is contained in $\mathcal E_{\rm des}(q_n)^c$. By L-DES (P) and $p\le n^A$,
-$$P^*\big(\mathcal D_n^c\cup(E;M_E)^c\cup(C;M_C)^c\cup(ND;c_D,m_n(t))^c\big)\le4p\,e^{-c_1n/L^4}+e^{-c_2n/L^4}\le5n^Ae^{-c_2n/L^4}.$$
+So the remainder event of (1.1) is contained in $\mathcal E^+_{\rm des}(q_n)^c$. By L-DES (P$^+$) and $p\le n^A$,
+$$P^*\big(\mathcal D_n^c\cup(E;M_E)^c\cup(C;M_C)^c\cup(ND;c_D,m_n(t))^c\big)\le(4p+1)\,e^{-c_1n/L^4}+e^{-c_2n/L^4}\le5n^Ae^{-c_2n/L^4}.$$
 
 **Step 5 (collect; one joint union bound).** Let $G_t$ and $\mathcal G$ be the events of Lemma D-3.1(c) at this
 $(n,t)$ (`DIST12.md:50–63`). The lemma applies, because $n\ge n_0^{\rm A}$ and Step 2 gives
 $M_{0\star}\log n\le t\le\sqrt n$.
 
-*Inclusion.* Take a data set in $(\mathcal G\cap\mathcal E_{\rm des}(q_n))\setminus\mathcal N$. By Lemma D-3.1(c2) the
+*Inclusion.* Take a data set in $(\mathcal G\cap\mathcal E^+_{\rm des}(q_n))\setminus\mathcal N$. By Lemma D-3.1(c2) the
 posterior is defined, the convention of §5 is not invoked, and $\Pi(\mathrm{Bad}_t\mid D_n)\le e^{-c_\star t}$. By
 Step 3, $\Pi\{d_H>\epsilon_n\mid D_n\}\le\Pi(\mathrm{Bad}_t\mid D_n)\le e^{-c_\star t}=n^{-2c_HM}\le n^{-c_HM}$. So the
 data set is not in $\mathfrak E_n$. Hence
-$$\mathfrak E_n\subseteq\mathcal G^c\cup\mathcal E_{\rm des}(q_n)^c\cup\mathcal N.$$
+$$\mathfrak E_n\subseteq\mathcal G^c\cup\mathcal E^+_{\rm des}(q_n)^c\cup\mathcal N.$$
 
-*The design failure is counted once.* By Step 4, $G_t^c\subseteq\mathcal E_{\rm des}(q_n)^c$, so
-$G_t^c\cup\mathcal E_{\rm des}(q_n)^c=\mathcal E_{\rm des}(q_n)^c$. By Lemma D-3.1(b) and (c3), then L-DES (P) with
+*The design failure is counted once.* By Step 4, $G_t^c\subseteq\mathcal E^+_{\rm des}(q_n)^c$, so
+$G_t^c\cup\mathcal E^+_{\rm des}(q_n)^c=\mathcal E^+_{\rm des}(q_n)^c$. By Lemma D-3.1(b) and (c3), then L-DES (P$^+$) with
 $p\le n^A$ (as in Step 4),
-$$P^*(\mathfrak E_n)\le P^*\big(\mathcal G^c\cup\mathcal E_{\rm des}(q_n)^c\big)\le3e^{-c_\star t}+P^*\big(\mathcal E_{\rm des}(q_n)^c\big)\le3n^{-2c_HM}+5n^Ae^{-c_2n/L^4}.$$
-This is the right side of (1.1) with its remainder replaced by $P^*(\mathcal E_{\rm des}(q_n)^c)$. The statement of
-(1.1) is not added to $P^*(\mathcal E_{\rm des}(q_n)^c)$: that would count the design failure twice.
+$$P^*(\mathfrak E_n)\le P^*\big(\mathcal G^c\cup\mathcal E^+_{\rm des}(q_n)^c\big)\le3e^{-c_\star t}+P^*\big(\mathcal E^+_{\rm des}(q_n)^c\big)\le3n^{-2c_HM}+5n^Ae^{-c_2n/L^4}.$$
+This is the right side of (1.1) with its remainder replaced by $P^*(\mathcal E^+_{\rm des}(q_n)^c)$. The statement of
+(1.1) is not added to $P^*(\mathcal E^+_{\rm des}(q_n)^c)$: that would count the design failure twice.
 - ($\alpha$) $3n^{-2c_HM}\le\tfrac12n^{-c_HM}$ iff $n^{c_HM}\ge6$. This holds because $M\ge1$ and $n\ge\lceil6^{1/c_H}\rceil$.
 - ($\beta$) $M\log n\le\sqrt n$ gives $n^{-c_HM}=e^{-c_HM\log n}\ge e^{-c_H\sqrt n}$. Also $n\ge n_R(A,L,c_H)$ gives
   $10n^Ae^{-c_2n/L^4}\le e^{-c_H\sqrt n}$. Hence $5n^Ae^{-c_2n/L^4}\le\tfrac12n^{-c_HM}$.
@@ -380,20 +392,22 @@ $p_{\rm ret}=p$ and $s_0=|\operatorname{supp}\beta^*|$ (L-DES(i); B1(a), (b)). T
 predictors" are excluded, and it is a design event.
 
 (4) $c_H=c_\star/(2C_\star^2)$ and $M_0=\max\{1,C_\star^2M_{0\star}\}$ are the constants of the (A4) route of
-`ASSEMBLY.md` §1 (l.52–58; [DIST]:264–266). [DIST] Thm A(i) states the same display with its final reader constants,
-which also cover the sentence without (A4) (`ASSEMBLY.md:100–106, 192–195`). The final exponent is a minimum, so it is
-at most $c_H$. The final $M_0$ is a maximum, so it is at least the $M_0$ here. The final $n_0$ is recomputed with the
-final exponent and is not compared with $n_0^{\rm A}$ (as $c$ decreases, $\lceil6^{1/c}\rceil$ grows and $n_R(A,L,c)$
-shrinks). The size constant $C_1=\max\{C'_\star/C_\star^2,\ \dots\}$ belongs to Thm A(ii) and
-is not needed here. The dependence of $M_0$ on $(s,A,\bar b,c_\psi)$ is not made explicit beyond the orientation bound in
+`ASSEMBLY.md` §1 (l.52–58; [DIST]:264–266): the **formulas** are those of that route, evaluated at the new energy
+budgets $(M_E,M_C)=(2\bar\kappa,16\bar\kappa/c_\psi)$ in place of $(2s^2\bar b^2,2s\bar b^2)$. [DIST] Thm A(i) states the same
+display with its final reader constants, which also cover the sentence without (A4) (`ASSEMBLY.md:100–106, 192–195`)
+and are evaluated at the old budgets. No ordering between the reader's constants and $(c_H,M_0,n_0^{\rm A})$ is
+claimed (v1.1: the two are evaluated at different budgets). The size constant $C_1=\max\{C'_\star/C_\star^2,\ \dots\}$ belongs to Thm A(ii) and
+is not needed here. The dependence of $M_0$ on $(s,A,\bar\kappa,c_\psi)$ is not made explicit beyond the orientation bound in
 §3.3 ([DIST]:267, Remark (5)).
 
 ### 6.4 Cross-check against [DIST] Theorem A(i)
 
 [DIST] Theorem A(i) ([DIST]:185–189) gives the display of Thm D with its final reader constants (§6.3 (4)), for
 all $n$ and $M$ above its own thresholds with $M\le\sqrt n/\log n$. Its hypothesis is that (A1)–(A5) hold with the window $q_n$ of this $M$. Lemma D-1.1
-and Lemma D-1.2 turn the paper's A1–A6 into exactly that hypothesis for $n\ge\max\{n_{C_qM+1},n_M\}$. So Thm A(i),
-restricted to one fixed $M$, also proves Thm D, with its constants in place of $(c_H,M_0)$. Thm D only asserts that
+and Lemma D-1.2 turn the paper's A1–A5 **and the old A6** ($b_j\le\bar b$, which is [DIST] (A5)) into exactly that hypothesis for $n\ge\max\{n_{C_qM+1},n_M\}$. So Thm A(i),
+restricted to one fixed $M$, also proves Thm D **for laws with bounded effects**, with its constants in place of $(c_H,M_0)$. Under LOCK v1.1 this
+covers only that sub-class of A6 (the laws with $b_j\le\bar b$, for which one may take $\bar\kappa=s^2\bar b^2$, or any $\bar\kappa>0$ if $s=0$), with the reader's own constants and thresholds; for the other laws
+allowed by the new A6 the cross-check is not available, and the proof is the forward assembly above. Thm D only asserts that
 such constants exist. Our proof uses the (A4) route of `ASSEMBLY.md:46–86`, with the shared-lemma IDs in place of the
 bridge names and the joint event bound of §6 Step 5, so that the paper's proof depends on DIST-1 plus the shared
 lemmas only.
@@ -446,14 +460,14 @@ Record: `council/LINECHECK_sol.md` (gpt-6.2-sol high, 2026-11-28): VERIFIED-WITH
 | T-11 | N/A (selection units) | — |
 | T-12 | ✓ $d_H^2=1-\int\sqrt{fg}$ = SL's$/2$; $e^{-c_\star t}=n^{-2c_HM}$ at $t=M\log n/C_\star^2$, i.e. SL's $e^{-c\,n\epsilon_n^2}$ becomes $n^{-cM}$ | §0, §6 Step 3; L-HELL §5 |
 | T-13 | N/A | — |
-| T-14 | ✓ $c_H,M_0$ depend on $(s,A,c_\psi,\bar b)$ only, with $a_0=b_0=0.01$ inside Lemma X | §3.3 |
+| T-14 | ✓ $c_H,M_0$ depend on $(s,A,c_\psi,\bar\kappa)$ only, with $a_0=b_0=0.01$ inside Lemma X | §3.3 |
 | T-15 – T-16 | N/A (Thm M) | — |
 | T-17 | ✓ "high-dimensional" only ($p\le n^A$) | whole file |
 | T-18 | ✓ status DEFINITIVE v1.0 after council R1; stale headers reconciled in `STATUS.md`, not in frozen files | header; `STATUS.md` |
 | T-19 – T-22 | N/A | — |
 | T-23 | ✓ onset $n_{C_qM+1}$ via $\lceil C_qM\log n\rceil\le(C_qM+1)\log n$, $n\ge3$ | Lemma D-1.1 |
 | T-24 | N/A (S-4) | — |
-| T-25 | ✓ crosswalk; $L=K$; the $\bar b$ and $s$ clashes in X.md | §3.1 |
+| T-25 | ✓ crosswalk; $L=K$; the $\bar b$ and $s$ clashes in X.md; the new A6 has no [DIST] label (v1.1) | §3.1 |
 | T-26 | ✓ onset at $c=C_qM+1$; $\sqrt n/\log n\ge M$ via $n_M$; onsets kept apart from constants | §3.2, §3.3 |
 | T-27 – T-29 | N/A | — |
 | T-30 | ✓ IG rate $b_0s_y^2$ on the response scale, $b_0$ on the standardised scale ([DIST]:36–37); $Q_S$ standardised ([MPP] §1 scale convention); Lemma X works with $b=b_0s_y^2$ and handles it on $\mathcal B_n$ | §2; T-31 row |

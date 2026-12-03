@@ -134,7 +134,7 @@ Reached only through the PC (the PC's T3 server connects over ssh to login node 
 ## 2. GitHub
 
 ### 2.1 Repo and PR #1
-- Repo: `FbStatsQuant/Bayesian-Variable-Selection` (public), https://github.com/FbStatsQuant/Bayesian-Variable-Selection. Commits by Felipe/the HQ carry author FelipeBedoyaR1991 `fb31@rice.edu`; cloud sessions commit as "Claude".
+- Repo: `FbStatsQuant/Bayesian-Variable-Selection` (public), https://github.com/FbStatsQuant/Bayesian-Variable-Selection. Commits by Felipe/the HQ carry author FelipeBedoyaR1991 `[redacted-email]`; cloud sessions commit as "Claude".
 - **PR #1**: https://github.com/FbStatsQuant/Bayesian-Variable-Selection/pull/1, head branch `theory/E-SPINE` (tip `cec1680`; two commits over `c4ef0dc`: `dd0ec8a` "Theory docs: replace 'tempering is needed' with 'moving off the start is needed'; record 2026-11-02 decisions", `cec1680` "Amendments note: record campaign-branch commit SHAs"). The spine correction: 7 files, +160/-14: `Docs/PLAN.md`, `Docs/THEORY.md`, `Docs/THEORY_PRIORITIES.md`, `Docs/Theory/AMENDMENTS_20261102.md` (new, 131 lines), `Docs/Theory/one_pagers/{T27,T38,T39}.md`. Snapshot: `branch_snapshots/E-SPINE/`. The HQ linked it with `link_pull_request` [pos 848] and told Felipe "It isn't merged" [pos 850]. On 2026-11-04 `theory/E-SPINE` is NOT an ancestor of `origin/main` and `Docs/Theory/AMENDMENTS_20261102.md` is absent from main (ssh check), so it is still unmerged; the live PR state on GitHub is **UNVERIFIED** (no `gh` on Owls; the stored token was deliberately not used).
 - `origin` currently holds 89 refs (`git ls-remote`).
 
