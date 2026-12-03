@@ -970,3 +970,4 @@
 
 ## 2026-12-02 — v3 PHASE 1 ACCEPTED (HQ)
 - HQ: Phase 1 accepted. LOCK v1.1 and TRANSITION_V3.md merged to main at 581e3652 (check: 0 ERROR). Owner order: all managers and agents run on Claude Work (claudeAgent); every child, Fable seats included, on claudeAgent at effort high max; Codex seats stay on Codex. Theory keeps holding (THM5 8388ce8a, Thm 4 159dc36d). Phase 2 waits for HQ's wake when Owls is reachable.
+- 2026-12-03: a message from thread mcp:launch:5dbc121f… (env 1fde6176) said: "Retired; the v3 thread on the desktop took over. Start nothing." It is not from the HQ v2 thread (4f1a2e12), so the HQ address is unchanged until HQ confirms. The owner pause stands: nothing started, nothing running.
