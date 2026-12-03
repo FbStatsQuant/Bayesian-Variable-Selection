@@ -1121,5 +1121,6 @@ outward-facing; every decision tagged "(overnight)"; morning brief for the owner
 
 ## 2026-12-03: OWNER (via BQTF HQ) - NOTS sharing with BQTF
 - Owner order to both HQs: coordinate before using NOTS; one large workload at a time. Protocol (BQTF HQ proposal, SMC HQ accepted): notice before every batch (project, what, tasks, core-h, start/end, peak tasks); the other HQ replies "NOTS free, go" or "busy until X"; no reply = no go; "NOTS released" when done; small housekeeping (< ~10 tasks, < ~1 core-h) FYI only; shared caps: 600 Slurm tasks queued or running, nothing Rice IT could flag; one outage prober (BQTF's), at most every 15 min.
+- Owner via BQTF HQ: each BQTF batch is at most 500 Slurm tasks (set in its Slurm files), submitted only after the previous batch finishes; announced before, "released" after.
 - BQTF peer: "BQTF HQ (PC)", mcp:launch:dbc7af8673d9d8e6905ef9afb599f442a5c06d5297becfd5c4bf0e49b84fcd20 (desktop env). BQTF plan: small tests 12-04/05, heavy daily fit cycles 12-06 to 12-11.
 - Conflict with the SMC 1M replication (phase A ~12-04 to ~12-09) sent to the owner; HQ recommends SMC phase A exclusive first, BQTF small tests alongside, BQTF heavy after, SMC phase B (n = 200) after 12-11.
