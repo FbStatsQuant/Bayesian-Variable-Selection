@@ -1102,3 +1102,6 @@ outward-facing; every decision tagged "(overnight)"; morning brief for the owner
 - Owls (shared, out of memory and blocked often) is retired for agents. Every department gets a v3 thread on the owner's desktop: "no new work, just a flawless transition". SMC stays paused.
 - v3 threads launched (ids in HQ_NOW): Engineering (Claude Work), Theory, Writing, Lean (Claude Personal), all Opus 5.5 high, each in `C:\Users\felip\BVS-wt\<DEPT>` on its branch. Plan: `Docs/HQ/V3_TRANSITION.md`. Phase 1 (toolchain checks, TRANSITION_V3.md) now; phase 2 (read v2 thread, push unpushed Owls work, copy `_local/<dept>/` sha-verified, recreate schedules, retire v2) when Owls answers. An hourly watch pings HQ then.
 - Owner also ordered a Sonnet worker to organize the whole repo (branch `hq/repo-organize`, SAFE moves only, HQ merges) and an HQ Haiku transcriber of all his messages and rules ("everything has to be in the repo"). HQ holds the transcript on local branch `hq/owner-log` until the owner confirms publishing it in the public repo.
+
+## 2026-12-03: OWNER - full hold
+- "make sure departments are updated but that's it, nodoby can do any work unless I say so". Departments finish only the v3 phase 2 update, then hold completely. No work of any kind, including HQ-started agents and scheduled tasks, until the owner says so.
