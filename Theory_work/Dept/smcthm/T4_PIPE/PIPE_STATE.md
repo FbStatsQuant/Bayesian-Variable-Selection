@@ -27,3 +27,4 @@ Prover-F to unify] → council (Fable/Claude Work, Astra council, Neon) → judg
 - round 2: chooser (Fable CT, fresh) picked DRAFT_A; council round 2 on round2/DRAFT_A.md.
 - round 2: council reviews in (CA 0/4, CF 0/5, CN 0/0 self-marked); judge round 2.
 - round 2: judge IMPORTANT 4 / NITPICK 5 → J2-1..J2-4; PACKAGE.md to both provers for round 3 (base round2/DRAFT_A.md).
+- round 3: drafts A and F in; Sol launched.
