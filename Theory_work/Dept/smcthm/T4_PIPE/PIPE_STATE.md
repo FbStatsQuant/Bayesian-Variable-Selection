@@ -36,3 +36,4 @@ Prover-F to unify] → council (Fable/Claude Work, Astra council, Neon) → judg
 - round 4: Sol NOT DIVERGENT (identical check-8 wording; both keep 'paths share ancestors', true only as a possibility); A's draft to Prover-F to unify → round4/UNIFIED.md.
 - round 4: UNIFIED.md (J3-1 + 'can share ancestors'); council round 4.
 - round 4: council reviews in (CA 0/0, CF 0/2, CN 0/0 self-marked); judge round 4 (final).
+- round 4: judge IMPORTANT 1 (J4-1, one-sentence comment fix) / NITPICK 1. 4-round limit reached → PAUSED; STATUS_PAUSE.md; THM4.md not updated.
