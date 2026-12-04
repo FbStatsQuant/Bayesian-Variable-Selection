@@ -33,3 +33,4 @@ Prover-F to unify] → council (Fable/Claude Work, Astra council, Neon) → judg
 - round 3: council reviews in (CA 0/1, CF 0/2, CN 0/0 self-marked); judge round 3.
 - round 3: judge IMPORTANT 1 / NITPICK 2 → J3-1; PACKAGE.md to both provers for round 4 (LAST; base round3/DRAFT_A.md).
 - round 4: drafts A and F in; Sol launched.
+- round 4: Sol NOT DIVERGENT (identical check-8 wording; both keep 'paths share ancestors', true only as a possibility); A's draft to Prover-F to unify → round4/UNIFIED.md.
