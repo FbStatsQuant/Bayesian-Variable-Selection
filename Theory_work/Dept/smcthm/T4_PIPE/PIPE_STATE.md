@@ -22,3 +22,4 @@ Prover-F to unify] → council (Fable/Claude Work, Astra council, Neon) → judg
 - round 1: UNIFIED.md by Prover-F; council launched (BRIEF_COUNCIL.md).
 - round 1: council reviews in (CA 2 imp/7 min, CN 1/6, CF 0/11 self-marked); judge launched.
 - round 1: judge IMPORTANT 25 / NITPICK 2 → J1-1..J1-10; PACKAGE.md sent to both provers for round 2.
+- round 2: drafts A and F in; Sol launched.
