@@ -974,3 +974,4 @@
 
 ## 2026-12-04 — THEOREM 4 RESUMES (owner order via HQ; hold lifted for this task only)
 - Owner-designed proof pipeline (provers A/F → Sol → chooser/unify → council of 3 → judge → package; ≤ 4 rounds). Records on dept/theory-smcthm under Theory_work/Dept/smcthm/T4_PIPE/ (PIPE_STATE.md has seat task ids). Round 1 provers launched (28d38176). Desktop worktree BVS-wt/T4.
+- 2026-12-04 Theorem 4 pipeline closed: rounds 1–4 (IMPORTANT 25 → 4 → 1 → 1); paused at the 4-round limit; owner order: Prover-F resolved J4-1, no new round. Final proof in Theory_work/Dept/smcthm/THM4.md on dept/theory-smcthm 7eda85a2. All seats idle; Theory holds.
