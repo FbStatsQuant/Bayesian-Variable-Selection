@@ -1136,3 +1136,6 @@ Theory Department resumes Theorem 4 only (full written proof, parts 1–4 + Rema
 4. Judge: Fable 5.2 (Claude Personal) rules IMPORTANT / NITPICK.
 5. The IMPORTANT package goes to both original provers; repeat.
 Stop when the judge finds nothing important. Cap: 4 rounds, then pause and report status to the owner. Artefacts: Theory_work/Dept/smcthm/T4_PIPE/round<k>/.
+
+## 2026-12-04 — Theorem 4 FINAL
+Pipeline: 4 rounds; important remarks 25 → 4 → 1 → 1; no false inequality found. The owner had Prover-F (Fable, Claude Third) resolve the last item (J4-1) with no new round. Final proof: Theory_work/Dept/smcthm/THM4.md on dept/theory-smcthm at 7eda85a2. New result: the variance bound T(M_n−1)/N is sharp for the class of moves the proof covers.
