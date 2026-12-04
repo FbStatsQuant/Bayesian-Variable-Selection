@@ -31,3 +31,4 @@ Prover-F to unify] → council (Fable/Claude Work, Astra council, Neon) → judg
 - round 3: Sol DIVERGENT (F's (I3) claims cross-island independence of pi0 draws needs independent streams; counterexample); fresh Fable chooser launched.
 - round 3: chooser (fresh Fable CT) picked DRAFT_A; council round 3 on round3/DRAFT_A.md.
 - round 3: council reviews in (CA 0/1, CF 0/2, CN 0/0 self-marked); judge round 3.
+- round 3: judge IMPORTANT 1 / NITPICK 2 → J3-1; PACKAGE.md to both provers for round 4 (LAST; base round3/DRAFT_A.md).
