@@ -10,9 +10,9 @@ Prover-F to unify] → council (Fable/Claude Work, Astra council, Neon) → judg
 | Prover-A | codex gpt-6.2-astra high | node:delegated-task:command%3Amcp%3A71ba95dd-36a3-4c06-9a91-aa5104879dfa%3Adelegate-task%3A49fe4d34-04f2-4c99-81bd-554b968094ce |
 | Prover-F | claudeAgent_claude_third claude-fable-5-2 high | node:delegated-task:command%3Amcp%3A71ba95dd-36a3-4c06-9a91-aa5104879dfa%3Adelegate-task%3Acd8d3733-481d-422e-bcf5-0fa22bf00013 |
 | Sol | codex gpt-6.2-sol high | node:delegated-task:command%3Amcp%3A2c3b3701-7430-4df5-9b3d-4db62ddec007%3Adelegate-task%3A07c282ee-4d09-49fb-850f-c30669c0041a |
-| Council-Fable | claudeAgent claude-fable-5-2 high | |
-| Council-Astra | codex gpt-6.2-astra high | |
-| Council-Neon | antigravity gemini-4-neon thought_level high | |
+| Council-Fable | claudeAgent claude-fable-5-2 high | node:delegated-task:command%3Amcp%3Acc3aa4c8-e8fb-4005-a069-866a550fd914%3Adelegate-task%3Ad65fc951-ab07-49ba-8e0a-1229c22f0a45 |
+| Council-Astra | codex gpt-6.2-astra high | node:delegated-task:command%3Amcp%3Acc3aa4c8-e8fb-4005-a069-866a550fd914%3Adelegate-task%3A3e8a6c05-0749-4a13-a7d6-189db773ad54 |
+| Council-Neon | antigravity gemini-4-neon thought_level high | node:delegated-task:command%3Amcp%3Acc3aa4c8-e8fb-4005-a069-866a550fd914%3Adelegate-task%3Ad81868ce-3592-4118-8716-f476e0e4a7c2 |
 | Judge | claude-personal claude-fable-5-2 high | |
 
 ## Log
@@ -20,3 +20,4 @@ Prover-F to unify] → council (Fable/Claude Work, Astra council, Neon) → judg
 - round 1: drafts A (24 kB) and F (58 kB) committed 0b4ea2cc; Sol launched.
 - round 1: Sol NOT DIVERGENT; A's draft sent to Prover-F to unify → round1/UNIFIED.md.
 - round 1: UNIFIED.md by Prover-F; council launched (BRIEF_COUNCIL.md).
+- round 1: council reviews in (CA 2 imp/7 min, CN 1/6, CF 0/11 self-marked); judge launched.
