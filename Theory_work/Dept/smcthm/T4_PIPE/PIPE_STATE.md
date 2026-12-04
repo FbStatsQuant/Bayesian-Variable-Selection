@@ -37,3 +37,4 @@ Prover-F to unify] → council (Fable/Claude Work, Astra council, Neon) → judg
 - round 4: UNIFIED.md (J3-1 + 'can share ancestors'); council round 4.
 - round 4: council reviews in (CA 0/0, CF 0/2, CN 0/0 self-marked); judge round 4 (final).
 - round 4: judge IMPORTANT 1 (J4-1, one-sentence comment fix) / NITPICK 1. 4-round limit reached → PAUSED; STATUS_PAUSE.md; THM4.md not updated.
+- 2026-12-04 FINAL (owner order): Prover-F resolved J4-1 and dropped change tables → T4_PIPE/FINAL.md; final proof saved into THM4.md (§0 change table dropped there, kept in FINAL.md). No new round. All seats idle.
