@@ -1,0 +1,19 @@
+# T4_PIPE state (owner-designed pipeline, ordered by HQ 2026-12-04)
+
+Orchestrator: Theory Dept v3 manager. Max 4 rounds. Stop when the judge rules no IMPORTANT remark left.
+Steps: provers (A, F, independent) → Sol divergence → [DIVERGENT: fresh Fable chooser on Claude Third | NOT: A's draft to
+Prover-F to unify] → council (Fable/Claude Work, Astra council, Neon) → judge (Fable/Claude Personal) → package to both provers.
+
+## Seats (same thread every round, except the chooser)
+| seat | provider / model | task id |
+|---|---|---|
+| Prover-A | codex gpt-6.2-astra high | node:delegated-task:command%3Amcp%3A71ba95dd-36a3-4c06-9a91-aa5104879dfa%3Adelegate-task%3A49fe4d34-04f2-4c99-81bd-554b968094ce |
+| Prover-F | claudeAgent_claude_third claude-fable-5-2 high | node:delegated-task:command%3Amcp%3A71ba95dd-36a3-4c06-9a91-aa5104879dfa%3Adelegate-task%3Acd8d3733-481d-422e-bcf5-0fa22bf00013 |
+| Sol | codex gpt-6.2-sol high | (round 1 step 2) |
+| Council-Fable | claudeAgent claude-fable-5-2 high | |
+| Council-Astra | codex gpt-6.2-astra high | |
+| Council-Neon | antigravity gemini-4-neon thought_level high | |
+| Judge | claude-personal claude-fable-5-2 high | |
+
+## Log
+- 2026-12-04 round 1: provers launched (BRIEF_PROVERS.md).
