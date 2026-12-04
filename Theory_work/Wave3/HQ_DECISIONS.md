@@ -1127,3 +1127,12 @@ outward-facing; every decision tagged "(overnight)"; morning brief for the owner
 - OWNER (via BQTF HQ, same day): option 1. SMC phase A (n = 500) has NOTS from its deploy (~12-04 midday) to SMC's "NOTS released" (~12-09); BQTF's small Fri/Sat batches run alongside, each after a notice and SMC's "go"; BQTF's heavy cycles (~6 days) start on SMC's release; SMC phase B (n = 200) waits for BQTF's "NOTS released". SMC's deploy still needs the owner's order.
 - OWNER (via BQTF HQ, later same day): REVERSED, BQTF first (replaces option 1). BQTF holds NOTS 12-04 to 12-12 (batches <= 500 tasks, announced); BQTF sends "NOTS released" ~12-13; then SMC phase A (~5 days, to ~12-18), then SMC phase B (~3 days). Before 12-13 SMC submits only small housekeeping (FYI); anything larger (e.g. a p = 10^5 dry run of the chain) needs a notice and BQTF's "go". BQTF's earlier "go" for SMC phase A is withdrawn.
 - Consequence (HQ): the 1M inputs on NOTS scratch (incl. the SNR 1.5 dataset for the Theorem 5 logged re-run) and the 11-30 deploy folder will likely be purged ~12-14; data are regenerable from the seeds (~49 billed per dataset) and phase A redeploys fresh.
+
+## 2026-12-04 — Owner: Theorem 4 proof pipeline (go)
+Theory Department resumes Theorem 4 only (full written proof, parts 1–4 + Remark 4.1), from the SMC-THM pause state on dept/theory-smcthm. All agents are Theory Department children, effort high.
+1. Provers, independent: Astra 6.2 (Codex) and Fable 5.2 (Claude Third). They read the current state, draft, and may change anything.
+2. Sol 6.2 rules DIVERGENT / NOT DIVERGENT. Divergent: a fresh Fable 5.2 (Claude Third) picks one. Not divergent: Astra's draft goes to Prover-Fable, who unifies.
+3. Council, independent: Fable 5.2 (Claude Work), Astra 6.2, Gemini 4 Neon.
+4. Judge: Fable 5.2 (Claude Personal) rules IMPORTANT / NITPICK.
+5. The IMPORTANT package goes to both original provers; repeat.
+Stop when the judge finds nothing important. Cap: 4 rounds, then pause and report status to the owner. Artefacts: Theory_work/Dept/smcthm/T4_PIPE/round<k>/.
