@@ -13,7 +13,7 @@ Prover-F to unify] → council (Fable/Claude Work, Astra council, Neon) → judg
 | Council-Fable | claudeAgent claude-fable-5-2 high | node:delegated-task:command%3Amcp%3Acc3aa4c8-e8fb-4005-a069-866a550fd914%3Adelegate-task%3Ad65fc951-ab07-49ba-8e0a-1229c22f0a45 |
 | Council-Astra | codex gpt-6.2-astra high | node:delegated-task:command%3Amcp%3Acc3aa4c8-e8fb-4005-a069-866a550fd914%3Adelegate-task%3A3e8a6c05-0749-4a13-a7d6-189db773ad54 |
 | Council-Neon | antigravity gemini-4-neon thought_level high | node:delegated-task:command%3Amcp%3Acc3aa4c8-e8fb-4005-a069-866a550fd914%3Adelegate-task%3Ad81868ce-3592-4118-8716-f476e0e4a7c2 |
-| Judge | claude-personal claude-fable-5-2 high | |
+| Judge | claude-personal claude-fable-5-2 high | node:delegated-task:command%3Amcp%3Ab48b0be1-38e0-40a4-a348-d820af1f15c3%3Adelegate-task%3A853ef95b-b920-4ce2-a7e4-0455bd80ab17 |
 
 ## Log
 - 2026-12-04 round 1: provers launched (BRIEF_PROVERS.md).
@@ -21,3 +21,4 @@ Prover-F to unify] → council (Fable/Claude Work, Astra council, Neon) → judg
 - round 1: Sol NOT DIVERGENT; A's draft sent to Prover-F to unify → round1/UNIFIED.md.
 - round 1: UNIFIED.md by Prover-F; council launched (BRIEF_COUNCIL.md).
 - round 1: council reviews in (CA 2 imp/7 min, CN 1/6, CF 0/11 self-marked); judge launched.
+- round 1: judge IMPORTANT 25 / NITPICK 2 → J1-1..J1-10; PACKAGE.md sent to both provers for round 2.
