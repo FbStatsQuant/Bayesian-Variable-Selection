@@ -19,3 +19,4 @@ Prover-F to unify] → council (Fable/Claude Work, Astra council, Neon) → judg
 - 2026-12-04 round 1: provers launched (BRIEF_PROVERS.md).
 - round 1: drafts A (24 kB) and F (58 kB) committed 0b4ea2cc; Sol launched.
 - round 1: Sol NOT DIVERGENT; A's draft sent to Prover-F to unify → round1/UNIFIED.md.
+- round 1: UNIFIED.md by Prover-F; council launched (BRIEF_COUNCIL.md).
