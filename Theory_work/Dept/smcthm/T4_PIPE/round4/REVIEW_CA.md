@@ -1,0 +1,9 @@
+Overall: Parts 1–4 and Remark 4.1 are valid for the stated ideal sampler, and the unified draft resolves all 15 required fixes, including J3-1.
+
+**J3-1.** With \(p=1\), the Gibbs pair is \(\{\emptyset,\{1\}\}\) from either state. Every measured recording therefore equals \(\pi(\{1\})=\mathrm{PIP}_1\), so \(h_1\) is constant and Lemma 6 gives \(U_T(h_1)=0\). Check 8 now covers this case. Its qualification about ancestry is also exact. Given positive normalized weights \(w_1,\ldots,w_N\), all \(N\) parent indices are distinct with probability \(N!\prod_i w_i>0\). The concentration proof correctly treats the four recordings on a path as one bounded mark.
+
+**Whole-draft review.** The martingale decomposition gives the two unbiasedness identities and the variance recursion (3.3). The signed inclusion tests use intervals of length one, giving the simultaneous tail in part 3 and the bias bound in R3. Part 4 counts the start draw and every independence proposal, including rejections. The proofs use cross-island independence precisely where the pooled variance, joint miss probability, or pooled Gaussian limit requires it. The central limit theorem allows singular covariance, including the constant-recording case. The sharpness construction in check 3 takes the grid limit at fixed positive weights before approaching the variance supremum.
+
+The engine source tree matches the cited v3.1.1 tag. The guarded bounds apply to joint completion and error under the stated idealisations. I checked the empirical arithmetic against the figures reported in the draft. The historical run records, the separate equicorrelation derivations and the internal T12(iv.b) example were outside the permitted source set for direct verification. None is needed for the proof of Theorem 4.
+
+No numbered remarks.
