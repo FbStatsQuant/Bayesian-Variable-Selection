@@ -25,3 +25,4 @@ Prover-F to unify] → council (Fable/Claude Work, Astra council, Neon) → judg
 - round 2: drafts A and F in; Sol launched.
 - round 2: Sol DIVERGENT (F's strict-improvement claim fails at N=1; F check 9 excludes PIP ties); fresh Fable chooser launched.
 - round 2: chooser (Fable CT, fresh) picked DRAFT_A; council round 2 on round2/DRAFT_A.md.
+- round 2: council reviews in (CA 0/4, CF 0/5, CN 0/0 self-marked); judge round 2.
