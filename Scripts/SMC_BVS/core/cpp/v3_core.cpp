@@ -386,6 +386,69 @@ static void ingest_tables(Ledger& led, const Holder& h) {
   }
 }
 
+// ---------------------------------------------------------------------------------------------
+// T5 visit logging (experiment branch dept/theory-t5-exp; off by default). cpp_visit_config(targets) sets a named
+// list of target models (1-based original indices) for every LATER cpp_final_run in this R process, NULL switches it
+// off. The log of the last final run is held here, outside every returned object, and cpp_visit_take() returns and
+// clears it (NULL if none). The fit object is unchanged whether logging is on or off.
+// ---------------------------------------------------------------------------------------------
+static std::vector<std::pair<std::string, std::vector<int>>> g_visit_cfg;
+static bool g_visit_on = false;
+static std::unique_ptr<VisitLog> g_visit_last;
+
+// [[Rcpp::export]]
+bool cpp_visit_config(SEXP targets) {
+  g_visit_cfg.clear(); g_visit_on = false; g_visit_last.reset();
+  if (Rf_isNull(targets)) return false;
+  List tl(targets);
+  if (tl.size() == 0 || Rf_isNull(tl.attr("names"))) stop("cpp_visit_config: a non-empty named list of integer vectors is required");
+  CharacterVector nm = tl.attr("names");
+  for (int k = 0; k < tl.size(); ++k) {
+    IntegerVector v(tl[k]);
+    std::vector<int> o(v.begin(), v.end());
+    for (int x : o) if (x == NA_INTEGER || x < 1) stop("cpp_visit_config: target indices must be positive integers");
+    std::sort(o.begin(), o.end());
+    if (std::adjacent_find(o.begin(), o.end()) != o.end()) stop("cpp_visit_config: duplicated index in a target");
+    g_visit_cfg.push_back({as<std::string>(nm[k]), o});
+  }
+  g_visit_on = true;
+  return true;
+}
+
+static List visit_island_to_list(const VisitIslandLog& g) {
+  return List::create(_["island"] = g.island, _["N"] = g.N, _["L"] = g.L, _["measured_rounds"] = g.Hm, _["T"] = g.T,
+    _["partial"] = g.partial, _["reached_endpoint"] = g.reached_endpoint, _["burn_complete"] = g.burn_complete,
+    _["measured_complete"] = g.measured_complete, _["init_count"] = g.init_count,
+    _["anc_visit"] = wrap(g.anc_visit), _["anc_first_stage"] = wrap(g.anc_first_stage), _["endpoint"] = wrap(g.endpoint),
+    _["first_round"] = wrap(g.first_round), _["first_pos"] = wrap(g.first_pos), _["end_burn"] = wrap(g.end_burn),
+    _["burn_steps_at"] = wrap(g.burn_steps_at), _["meas_visit"] = wrap(g.meas_visit),
+    _["meas_steps_at"] = wrap(g.meas_steps_at), _["meas_first_round"] = wrap(g.meas_first_round),
+    _["round_end_count"] = wrap(g.round_end_count),
+    _["offers"] = NumericVector::create(_["bridge"] = (double)g.offers_bridge, _["burn_in"] = (double)g.offers_burn,
+                                        _["measured"] = (double)g.offers_measured));
+}
+
+// [[Rcpp::export]]
+SEXP cpp_visit_take() {
+  if (!g_visit_last) return R_NilValue;
+  const VisitLog& V = *g_visit_last;
+  List tg(V.targets.size());
+  CharacterVector nm(V.targets.size());
+  for (size_t t = 0; t < V.targets.size(); ++t) {
+    const VisitTarget& z = V.targets[t];
+    List isl(V.islands[t].size());
+    for (size_t r = 0; r < V.islands[t].size(); ++r) isl[r] = visit_island_to_list(V.islands[t][r]);
+    tg[t] = List::create(_["label"] = z.label, _["model"] = wrap(z.orig), _["representable"] = z.representable,
+                         _["reason"] = z.reason, _["islands"] = isl);
+    nm[t] = z.label;
+  }
+  tg.names() = nm;
+  List out = List::create(_["run_status"] = V.run_status, _["targets"] = tg,
+    _["definitions"] = "v3_visit.h: per terminal particle; first_round 0 = bridge endpoint, 1..L = burn-in round, -1 = never");
+  g_visit_last.reset();
+  return out;
+}
+
 // The final run on a frozen grid. Returns raw results; R assembles the reported outputs.
 // [[Rcpp::export]]
 List cpp_final_run(SEXP setup, NumericVector grid, List ro, double seed, SEXP inherited, SEXP runtime) {
@@ -409,6 +472,25 @@ List cpp_final_run(SEXP setup, NumericVector grid, List ro, double seed, SEXP in
   ScoreCache cache; cache.init(D.W, (size_t)o.cache_capacity);
   Engine E(D, st, h->Nb, h->B);
   E.cache = &cache; E.led = &led; E.guard = runtime_ptr(runtime);
+  std::unique_ptr<VisitLog> vlog;   // T5 observer (off unless cpp_visit_config set targets)
+  g_visit_last.reset();
+  if (g_visit_on) {
+    vlog.reset(new VisitLog());
+    vlog->phase_bridge = PH_FINAL_BRIDGE; vlog->phase_burn = PH_BURN_IN; vlog->phase_measured = PH_MEASURED;
+    for (auto& c : g_visit_cfg) {
+      VisitTarget z; z.label = c.first; z.orig = c.second; z.representable = true; z.bits.assign(D.W, 0);
+      for (int v : c.second) {
+        auto it = std::lower_bound(D.orig.begin(), D.orig.end(), v);
+        if (it == D.orig.end() || *it != v) { z.representable = false; z.reason = "index not retained by preprocessing"; break; }
+        int j = (int)(it - D.orig.begin());
+        z.S.push_back(j); bit_set(z.bits, j); z.h ^= D.zob.key[j];
+      }
+      if (z.representable && (int)z.S.size() > D.K) { z.representable = false; z.reason = "target larger than K"; }
+      vlog->targets.push_back(z);
+    }
+    vlog->islands.resize(vlog->targets.size());
+    E.vlog = vlog.get();
+  }
   List islands(o.islands);
   std::string status = "completed", message;
   List local, hpm_before, ls0, hpm_before_ls0, smode;
@@ -514,6 +596,7 @@ List cpp_final_run(SEXP setup, NumericVector grid, List ro, double seed, SEXP in
                           _["seconds_local"] = sec_local, _["seconds_total"] = secs_since(t_all),
                           _["log_m0"] = D.logm0, _["log_Zbar0"] = st.logZbar0);
   if (o.ls0) { out["ls0"] = ls0; out["hpm_before_ls0"] = hpm_before_ls0; out["start_mode"] = smode; out["seconds_ls0"] = sec_ls0; }
+  if (vlog) { E.vlog = nullptr; E.vcur = nullptr; vlog->run_status = status; g_visit_last = std::move(vlog); }
   return out;
 }
 
