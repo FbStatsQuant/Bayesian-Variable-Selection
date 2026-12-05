@@ -1,0 +1,18 @@
+# Theorem 5 cycle state (owner order 2026-12-05; protocol Docs/HQ/THEORY_PROTOCOL.md)
+
+Phase 1 (≤ 5 rounds). Council sees nothing until experiment results are complete and committed (hard stop).
+Same seats for phases 1 and 2. Branches: `dept/theory-t5` (records), `dept/theory-t5-exp` (experiment lead).
+
+| seat | provider / model | task id |
+|---|---|---|
+| Prover-F | claude-personal claude-fable-5-2 high | node:delegated-task:command%3Amcp%3A35370e77-8fce-4b20-8aa2-4e23d137ba04%3Adelegate-task%3Ae210c3d4-8cec-48b1-82a2-86074f9bc184 |
+| Prover-A | codex gpt-6.2-astra high | node:delegated-task:command%3Amcp%3A35370e77-8fce-4b20-8aa2-4e23d137ba04%3Adelegate-task%3Ac8538a0c-7dc5-48f0-8adb-1c8c76ffa446 |
+| Experiment lead | claude-personal claude-opus-5-5 high | node:delegated-task:command%3Amcp%3A35370e77-8fce-4b20-8aa2-4e23d137ba04%3Adelegate-task%3A28c66582-7e64-4bf4-8c33-a5d3101352d5 |
+| Council-Fable | claudeAgent_claude_third claude-fable-5-2 high | (after experiments) |
+| Council-Astra | codex gpt-6.2-astra high | (after experiments) |
+| Council-Neon | antigravity gemini-4-neon thought_level high | (after experiments) |
+| Judge | claudeAgent claude-fable-5-2 high | (after council) |
+| Citation verifier | Sonnet (Haiku only locates) | (when literature claims exist) |
+
+## Log
+- 2026-12-05: ledger seeding (Haiku) started; provers and experiment lead launched (briefs 23fa90d0).
