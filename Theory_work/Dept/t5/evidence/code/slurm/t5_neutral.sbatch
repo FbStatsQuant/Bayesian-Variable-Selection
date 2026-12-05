@@ -1,7 +1,7 @@
 #!/bin/bash
 # t5_neutral.sbatch -- output-neutrality test on NOTS (the production platform). One array task per case; each runs
 # ref, ref2 (unmodified core in $ROOT/ref_core) and off, on (instrumented core in $ROOT/core) concurrently on 4 CPUs.
-#   sbatch --array=0-1 --time=04:00:00 --mem=8G t5_neutral.sbatch      (cases listed in CASES below)
+#   sbatch --array=0-3 --time=24:00:00 --mem=24G t5_neutral.sbatch   (cases listed in CASES below)
 #SBATCH --job-name=t5neutral
 #SBATCH --account=commons
 #SBATCH --partition=commons

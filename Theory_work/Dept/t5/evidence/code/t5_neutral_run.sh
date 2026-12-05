@@ -5,7 +5,7 @@
 set -euo pipefail
 REF=$1; NEW=$2; OUT=$3; shift 3
 HERE=$(cd "$(dirname "$0")" && pwd)
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 FLEXIBLAS_NUM_THREADS=1
 mkdir -p "$OUT"
 for core in "$REF" "$NEW"; do Rscript -e "suppressMessages(source(file.path('$core','v3.R'))); cat(V3_CPP_KEY, '\n')" >> "$OUT/compile.log" 2>&1; done
 for c in "$@"; do
