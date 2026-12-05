@@ -1139,3 +1139,10 @@ Stop when the judge finds nothing important. Cap: 4 rounds, then pause and repor
 
 ## 2026-12-04 — Theorem 4 FINAL
 Pipeline: 4 rounds; important remarks 25 → 4 → 1 → 1; no false inequality found. The owner had Prover-F (Fable, Claude Third) resolve the last item (J4-1) with no new round. Final proof: Theory_work/Dept/smcthm/THM4.md on dept/theory-smcthm at 7eda85a2. New result: the variance bound T(M_n−1)/N is sharp for the class of moves the proof covers.
+
+## 2026-12-05 — Owner: new theory protocol; Theorem 5 starts
+- Protocol: Docs/HQ/THEORY_PROTOCOL.md (4675a4f6). It covers the credibility rule (verified literature / fundamental / empirical with a hard stop), phase 1 (at most 5 rounds, credibility only) and phase 2 (at most 4), owner gates and signatures, reverse order 5 → 1, the assumption ledger, and the Opus experiment lead.
+- Routine: provers Fable CP + Astra; Fable merges; council Fable CT, Astra, Neon; judge Fable CW; from round 2 the council checks fixes only.
+- Theorem 5: a bridge between consistency around the true model and the SMC outputs; the provers choose the form. All agents fresh and kept for the whole Theorem 5 cycle.
+- Evidence grid (owner): 550 fits at p ≤ 10^4 (S1 SNR 2, p ∈ {1e3, 1e4} × n ∈ {200, 500, 1000}; SNR 1 control; equicorrelated arm), 50 seeds per cell. Results go before the council.
+- NOTS released by BQTF HQ to SMC on 12-05. SMC sends "NOTS released" when done. The Theory experiment lead stays at or under 400 tasks and 468 CPUs.
