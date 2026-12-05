@@ -22,7 +22,7 @@
 #   (suite 9, cells 501-503); the true column is column 1.
 
 T5_S1_GENERATOR_SHA256 <- "9d098d104d49097a2b87c5df3106c843655a8cb3b38054420d0956443f869954"
-RHO_EQUI <- as.numeric(Sys.getenv("T5_RHO_EQUI", "0.5"))   # PENDING manager confirmation (not specified in the order)
+RHO_EQUI <- 0.5   # manager decision 2026-12-05 (MERGED.md §5.1); C_sel, b_* = 13.0398 verified (logging_validation/)
 N_STAR_EQUI <- 200
 C_SEL_11 <- 4 * sqrt(128)
 SEEDS_PER_CELL <- 50L

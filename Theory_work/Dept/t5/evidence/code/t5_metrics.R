@@ -19,7 +19,7 @@ t5_key <- function(S) paste(sort(as.integer(S)), collapse = ",")
 T5_VISIT_FIELDS <- c("visit_log", "visit_run_status", "target_representable", "target_reason", "R_logged", "visit_complete",
   "N_logged", "L_logged", "m_terminal", "b", "b_r1", "b_r2", "b_r3", "b_r4", "b_max_island", "n_nonvisit", "ep", "A",
   "A_r_max", "occ_meas", "vmeas", "anc", "init_count", "first_hist", "first_burn_frac", "offers_bridge", "offers_burn",
-  "offers_measured", "T_islands")
+  "offers_measured", "T_islands", "b_curve")
 
 # Fixed schema (every field always present, NA when not observed). Burn-in metrics (b, A, first visits) require all
 # four islands to have completed burn-in; measured metrics require completed measured rounds; endpoint/ancestry metrics
@@ -59,6 +59,7 @@ t5_visit_summary <- function(vl, target = "truth") {
     out$A_r_max <- max(vapply(isl, function(g) mean(g$end_burn), 0))
     out$first_hist <- paste(tabulate(fr[fr >= 0] + 1L, nbins = L + 1L), collapse = ";")
     out$first_burn_frac <- sum(fr >= 1) / length(I)
+    out$b_curve <- paste(format(1 - cumsum(tabulate(fr[fr >= 0] + 1L, nbins = L + 1L)) / length(I), digits = 10), collapse = ";")  # b(l), l = 0..L
   }
   if (meas_ok) {
     out$occ_meas <- mean(unlist(lapply(isl, function(g) g$round_end_count[g$L + 1L + seq_len(g$measured_rounds)] / g$N)))

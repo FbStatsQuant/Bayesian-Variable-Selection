@@ -45,6 +45,18 @@ struct VisitIslandLog {
   uint64_t offers_bridge = 0, offers_burn = 0, offers_measured = 0;
 };
 
+#ifdef T5_VISIT_TRACE
+// TEST BUILDS ONLY (t5_fixture_test.R defines T5_VISIT_TRACE in a copy of the core): raw trace for the reference
+// first-visit computation. kind 0 = state after a burn-in elementary step, 1 = model scored inside a burn-in step
+// (offer), 2 = state at the bridge endpoint. S = internal indices (from the bit vector). Never in production builds.
+struct VisitTraceRec { int island, particle, kind, round, pos; std::vector<int> S; };
+inline std::vector<int> visit_bits_to_S(const std::vector<uint64_t>& bits) {
+  std::vector<int> S;
+  for (size_t w = 0; w < bits.size(); ++w) for (int b = 0; b < 64; ++b) if ((bits[w] >> b) & 1ULL) S.push_back((int)(64 * w) + b);
+  return S;
+}
+#endif
+
 struct VisitLog {
   std::vector<VisitTarget> targets;
   std::vector<std::vector<VisitIslandLog>> islands;     // [target][island]
@@ -52,6 +64,10 @@ struct VisitLog {
   std::string run_status;                                // final-run status (completed, resource_limit, ...)
   int phase_bridge, phase_burn, phase_measured;          // phase codes (set by the engine header)
   std::vector<int> tmp_i;
+#ifdef T5_VISIT_TRACE
+  std::vector<VisitTraceRec> trace;
+  int cur_island = 0;
+#endif
 
   inline bool at(const VisitTarget& z, uint64_t h, const std::vector<uint64_t>& bits) const {
     return z.representable && h == z.h && bits == z.bits;
@@ -65,6 +81,9 @@ struct VisitLog {
       islands[t].push_back(g);
     }
     cur = (int)islands[0].size() - 1;
+#ifdef T5_VISIT_TRACE
+    cur_island = r;
+#endif
   }
   // initial draw of particle i (0-based)
   void init_state(int i, uint64_t h, const std::vector<uint64_t>& bits) {
@@ -82,6 +101,9 @@ struct VisitLog {
   }
   // after every elementary step of particle i (0-based) in a final island
   void after_step(int i, uint64_t h, const std::vector<uint64_t>& bits, int phase, int stage, int round, int pos) {
+#ifdef T5_VISIT_TRACE
+    if (phase == phase_burn) trace.push_back(VisitTraceRec{cur_island, i + 1, 0, round, pos, visit_bits_to_S(bits)});
+#endif
     for (size_t t = 0; t < targets.size(); ++t) {
       if (!at(targets[t], h, bits)) continue;
       VisitIslandLog& g = islands[t][cur];
@@ -98,6 +120,9 @@ struct VisitLog {
   }
   // z evaluated inside a final-island step (proposal or Gibbs flip configuration)
   void offered(uint64_t h, const std::vector<uint64_t>& bits, int phase) {
+#ifdef T5_VISIT_TRACE
+    if (phase == phase_burn) trace.push_back(VisitTraceRec{cur_island, -1, 1, -1, -1, visit_bits_to_S(bits)});
+#endif
     for (size_t t = 0; t < targets.size(); ++t) {
       if (!at(targets[t], h, bits)) continue;
       VisitIslandLog& g = islands[t][cur];
@@ -107,6 +132,9 @@ struct VisitLog {
   }
   void bridge_partial(int t_done) { for (auto& v : islands) { v[cur].partial = true; v[cur].T = t_done; } }
   void endpoint_state(int i, uint64_t h, const std::vector<uint64_t>& bits, int T) {
+#ifdef T5_VISIT_TRACE
+    trace.push_back(VisitTraceRec{cur_island, i + 1, 2, 0, 0, visit_bits_to_S(bits)});
+#endif
     for (size_t t = 0; t < targets.size(); ++t) {
       VisitIslandLog& g = islands[t][cur]; g.T = T; g.reached_endpoint = true;
       if (at(targets[t], h, bits)) { g.endpoint[i] = 1; g.first_round[i] = 0; g.first_pos[i] = 0; }

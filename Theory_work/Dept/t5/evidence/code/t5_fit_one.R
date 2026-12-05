@@ -50,7 +50,13 @@ invisible(.v3cpp$cpp_visit_config(NULL))
 seconds_wall_fit <- proc.time()[["elapsed"]] - t_wall
 
 # Rescore the target and the HPM on the fit's own preprocessing (one context; scores only, no randomness).
-extra <- list(F_z = NA_real_, F_hpm_rescored = NA_real_, hpm_F_bitmatch = NA)
+# MERGED.md §5.3: F(S0) = the engine's exact score of S0 on the fit's data; pi_ub = exp{F(S0) - log(exp(log_Z_list) +
+# 1{S0 not in store} exp(F(S0)))} (deterministic upper bound on Pi(S0 | D)); g = hpm_F - F(S0).
+extra <- list(F_z = NA_real_, F_hpm_rescored = NA_real_, hpm_F_bitmatch = NA, z_in_store = NA, pi_ub = NA_real_,
+              g = NA_real_, logZr_minus_Fz = NA_character_, z_retained = NA_character_, B = fit$B %||% NA_integer_,
+              K = fit$budgets$K %||% NA_integer_, R = length(fit$log_Z_r %||% NULL))
+kept <- fit$preprocessing$kept
+if (!is.null(kept)) extra$z_retained <- paste(match(d$support, kept), collapse = ",")   # retained labels (NA = dropped)
 if (identical(fit$branch_run, "smc") && length(fit$hpm)) {
   pre <- v3_preprocess(d$X, d$y, dup_components = FALSE)
   ctx <- v3_context(pre$X, pre$y, orig = pre$kept, return_gram = FALSE)
@@ -58,6 +64,17 @@ if (identical(fit$branch_run, "smc") && length(fit$hpm)) {
   extra$F_hpm_rescored <- v3_score(ctx, fit$hpm)$F
   extra$hpm_F_bitmatch <- identical(extra$F_hpm_rescored, fit$hpm_F)
   rm(ctx, pre); invisible(gc())
+  if (is.finite(extra$F_z)) {
+    extra$g <- fit$hpm_F - extra$F_z
+    if (is.numeric(fit$log_Z_r)) extra$logZr_minus_Fz <- paste(format(fit$log_Z_r - extra$F_z, digits = 10), collapse = ";")
+    if (is.numeric(fit$log_Z_list) && is.finite(fit$log_Z_list)) {
+      zk <- t5_key(d$support)
+      extra$z_in_store <- any(vapply(fit$top_store$models, t5_key, "") == zk)
+      lz <- fit$log_Z_list; fz <- extra$F_z
+      den <- if (extra$z_in_store) lz else max(lz, fz) + log1p(exp(-abs(lz - fz)))
+      extra$pi_ub <- exp(fz - den)
+    }
+  }
 }
 checks <- if (!is.null(vl)) t5_visit_checks(vl) else character(0)
 
@@ -73,7 +90,7 @@ row <- t5_fit_row(task, fit, vl, seconds_wall_fit, c(extra, prov))
 row <- lapply(row, function(v) if (is.null(v) || length(v) == 0) NA else if (length(v) > 1) paste(v, collapse = ";") else v)
 
 saveRDS(fit, file.path(adir, "fit.rds"))
-saveRDS(vl, file.path(adir, "visit.rds"))
+saveRDS(list(visit = vl, target_orig = as.integer(d$support), kept = kept, task = task), file.path(adir, "visit.rds"))
 utils::write.table(as.data.frame(row, stringsAsFactors = FALSE), file.path(adir, "row.tsv"), sep = "\t", quote = FALSE, row.names = FALSE)
 writeLines(checks, file.path(adir, "checks.txt"))
 fs <- c("fit.rds", "visit.rds", "row.tsv", "checks.txt")

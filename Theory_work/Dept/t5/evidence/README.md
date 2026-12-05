@@ -78,7 +78,7 @@ rule). Dry runs and tests use reps > 50 only.
 | engine | v3_fit defaults, method v3.1.1 (`method-v3.1.1-listpip`, ls0 on), visit logging on | frozen method |
 | S1 generator | `code/s1_generate.R` = `Experiments/S1S2/harness/generate.R` @ d97eecba (origin/exp/P1M), byte-identical (sha256 pinned in `t5_design.R`); original column order (truth = columns 1..10), raw X | repo S1 design, as used by the S1S2 campaign |
 | allocation | `hours = 1e6` (all fits), `mem_gb = 8`, or 16 for p = 1e4 with n >= 500 | **OURS, operational guard** (S1 adapter precedent for hours; see `t5_allocation()`) |
-| equicorrelation rho | 0.5 | **NOT SPECIFIED by the order; PENDING manager** |
+| equicorrelation rho, noise variance 1 | 0.5, 1 | **not in the order; manager decision 2026-12-05 (MERGED.md §5.1)** |
 | equi generator, seeds, true column 1, n_* = 200 | `t5_design.R::gen_equi` | **T5-specific (flagged)** |
 | equi effect | b_* = (C_sel(1,1)+1) sqrt(1.5 log 200 / 200) / sqrt(1 - rho); C_sel(1,1) = 32 sqrt 2 = 45.2548 (c_0(1,1) = 128) | ASTRA_R2 §3 formula; value 13.04 at rho = 0.5 |
 
