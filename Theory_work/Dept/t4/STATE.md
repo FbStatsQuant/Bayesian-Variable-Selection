@@ -1,0 +1,18 @@
+# Theorem 4 protocol run: state (owner order 2026-12-05, second order; protocol Docs/HQ/THEORY_PROTOCOL.md)
+
+Runs in parallel with Theorem 5; Theorem 5 has priority (pause this team first if usage runs short).
+Scope: THM4.md final (dept/theory-smcthm 7eda85a2). Phase 1 main; phase 2 only if phase 1 changes a statement or
+assumption. This team owns ledger rows L-11 onward (ideal-algorithm setting). No experiment lead unless HQ approves.
+
+| seat | provider / model | task id |
+|---|---|---|
+| Prover-F4 | claude-personal claude-fable-5-2 high | node:delegated-task:command%3Amcp%3A34ce8b8c-e5fe-4510-a382-123886e7f012%3Adelegate-task%3A13cf8d1f-6a9a-47ad-9147-972ceb5e589a |
+| Prover-A4 | codex gpt-6.2-astra high | node:delegated-task:command%3Amcp%3A34ce8b8c-e5fe-4510-a382-123886e7f012%3Adelegate-task%3A1ba4a97d-134a-4507-be83-8391223c7588 |
+| Council-Fable4 | claudeAgent_claude_third claude-fable-5-2 high | |
+| Council-Astra4 | codex gpt-6.2-astra high | |
+| Council-Neon4 | antigravity gemini-4-neon high | |
+| Judge4 | claudeAgent claude-fable-5-2 high | |
+| Citation verifier | Sonnet (Haiku only locates) | |
+
+## Log
+- 2026-12-05: branch dept/theory-t4 from main; round 1 brief adf369c7; provers launched.
