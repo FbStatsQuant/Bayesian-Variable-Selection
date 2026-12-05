@@ -16,3 +16,4 @@ Same seats for phases 1 and 2. Branches: `dept/theory-t5` (records), `dept/theor
 
 ## Log
 - 2026-12-05: ledger seeding (Haiku) started; provers and experiment lead launched (briefs 23fa90d0).
+- 2026-12-05: ledger seeded and pushed to main bb7de1d0 (21 rows: L-01..L-10 = A1..A10 (A7′, A9′); L-11..L-16 = THM4 (I1)–(I6); L-17..L-21 = THM4 §2 conventions; L-20/L-21 may be scope, for the judge).
