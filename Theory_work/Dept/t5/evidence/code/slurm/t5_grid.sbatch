@@ -12,7 +12,8 @@
 #SBATCH --output=/scratch/fb31/t5_exp/logs/%x_%A_%a.out
 set -euo pipefail
 ROOT=/scratch/fb31/t5_exp
-module load GCC/14.3.0 R/4.5.2
+module purge   # the login profile loads foss/2023b, which conflicts with GCC/14.3.0
+module load GCC/14.3.0 R/4.5.2   # R 4.5.2 ships Rcpp 1.1.0 and digest 0.6.37 as extensions
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 FLEXIBLAS_NUM_THREADS=1
 cd "$ROOT"
 echo "task ${SLURM_ARRAY_TASK_ID} job ${SLURM_ARRAY_JOB_ID}_${SLURM_ARRAY_TASK_ID} host $(hostname) start $(date -u +%FT%TZ)"

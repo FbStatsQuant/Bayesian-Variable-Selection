@@ -16,39 +16,55 @@
 
 t5_key <- function(S) paste(sort(as.integer(S)), collapse = ",")
 
+T5_VISIT_FIELDS <- c("visit_log", "visit_run_status", "target_representable", "target_reason", "R_logged", "visit_complete",
+  "N_logged", "L_logged", "m_terminal", "b", "b_r1", "b_r2", "b_r3", "b_r4", "b_max_island", "n_nonvisit", "ep", "A",
+  "A_r_max", "occ_meas", "vmeas", "anc", "init_count", "first_hist", "first_burn_frac", "offers_bridge", "offers_burn",
+  "offers_measured", "T_islands")
+
+# Fixed schema (every field always present, NA when not observed). Burn-in metrics (b, A, first visits) require all
+# four islands to have completed burn-in; measured metrics require completed measured rounds; endpoint/ancestry metrics
+# require every island to have reached the endpoint. An interrupted phase never turns unobserved visits into nonvisits.
 t5_visit_summary <- function(vl, target = "truth") {
-  na <- list(visit_log = "absent")
-  if (is.null(vl)) return(na)
+  out <- setNames(rep(list(NA), length(T5_VISIT_FIELDS)), T5_VISIT_FIELDS)
+  if (is.null(vl)) { out$visit_log <- "absent"; return(out) }
   tg <- vl$targets[[target]]
-  if (is.null(tg)) return(list(visit_log = "no_target"))
-  out <- list(visit_log = "present", visit_run_status = vl$run_status, target_representable = tg$representable,
-              target_reason = tg$reason, R_logged = length(tg$islands))
-  if (!tg$representable || !length(tg$islands)) return(out)
+  if (is.null(tg)) { out$visit_log <- "no_target"; return(out) }
+  out$visit_log <- "present"; out$visit_run_status <- vl$run_status; out$target_representable <- tg$representable
+  out$target_reason <- tg$reason; out$R_logged <- length(tg$islands)
+  if (!tg$representable || !length(tg$islands)) { out$visit_complete <- FALSE; return(out) }
   isl <- tg$islands
-  N <- isl[[1]]$N; L <- isl[[1]]$L
-  complete <- all(vapply(isl, function(g) isTRUE(g$burn_complete), TRUE)) && length(isl) == 4L
-  I <- unlist(lapply(isl, function(g) as.integer(g$first_round >= 0)))
-  per <- vapply(isl, function(g) 1 - mean(g$first_round >= 0), 0)
-  fr <- unlist(lapply(isl, function(g) g$first_round))
-  hist <- tabulate(fr[fr >= 0] + 1L, nbins = L + 1L)
-  meas_occ <- unlist(lapply(isl, function(g) { k <- length(g$round_end_count); if (k >= L + 1 + 4) g$round_end_count[(L + 2):(L + 5)] / g$N else rep(NA_real_, 4) }))
-  c(out, list(
-    visit_complete = complete, N_logged = N, L_logged = L, m_terminal = length(I),
-    b = 1 - mean(I), b_r1 = per[1], b_r2 = per[2], b_r3 = per[3], b_r4 = per[4],
-    b_max_island = max(per), n_nonvisit = sum(1 - I),
-    ep = mean(unlist(lapply(isl, `[[`, "endpoint"))),
-    A = mean(unlist(lapply(isl, `[[`, "end_burn"))),
-    A_r_max = max(vapply(isl, function(g) mean(g$end_burn), 0)),
-    occ_meas = mean(meas_occ),
-    vmeas = mean(unlist(lapply(isl, `[[`, "meas_visit"))),
-    anc = mean(unlist(lapply(isl, `[[`, "anc_visit"))),
-    init_count = sum(vapply(isl, `[[`, 0L, "init_count")),
-    first_hist = paste(hist, collapse = ";"),
-    first_burn_frac = if (length(I)) sum(fr >= 1) / length(I) else NA_real_,
-    offers_bridge = sum(vapply(isl, function(g) g$offers[["bridge"]], 0)),
-    offers_burn = sum(vapply(isl, function(g) g$offers[["burn_in"]], 0)),
-    offers_measured = sum(vapply(isl, function(g) g$offers[["measured"]], 0)),
-    T_islands = paste(vapply(isl, `[[`, 0L, "T"), collapse = ";")))
+  all4 <- length(isl) == 4L
+  ep_ok <- all4 && all(vapply(isl, function(g) isTRUE(g$reached_endpoint), TRUE))
+  burn_ok <- all4 && all(vapply(isl, function(g) isTRUE(g$burn_complete), TRUE))
+  meas_ok <- all4 && all(vapply(isl, function(g) isTRUE(g$measured_complete), TRUE))
+  out$visit_complete <- burn_ok
+  out$N_logged <- isl[[1]]$N; out$L_logged <- isl[[1]]$L
+  out$init_count <- sum(vapply(isl, `[[`, 0L, "init_count"))
+  out$offers_bridge <- sum(vapply(isl, function(g) g$offers[["bridge"]], 0))
+  out$offers_burn <- sum(vapply(isl, function(g) g$offers[["burn_in"]], 0))
+  out$offers_measured <- sum(vapply(isl, function(g) g$offers[["measured"]], 0))
+  out$T_islands <- paste(vapply(isl, `[[`, 0L, "T"), collapse = ";")
+  if (ep_ok) {
+    out$ep <- mean(unlist(lapply(isl, `[[`, "endpoint")))
+    out$anc <- mean(unlist(lapply(isl, `[[`, "anc_visit")))
+  }
+  if (burn_ok) {
+    I <- unlist(lapply(isl, function(g) as.integer(g$first_round >= 0)))
+    per <- vapply(isl, function(g) 1 - mean(g$first_round >= 0), 0)
+    fr <- unlist(lapply(isl, function(g) g$first_round)); L <- isl[[1]]$L
+    out$m_terminal <- length(I); out$b <- 1 - mean(I)
+    out$b_r1 <- per[1]; out$b_r2 <- per[2]; out$b_r3 <- per[3]; out$b_r4 <- per[4]
+    out$b_max_island <- max(per); out$n_nonvisit <- sum(1 - I)
+    out$A <- mean(unlist(lapply(isl, `[[`, "end_burn")))
+    out$A_r_max <- max(vapply(isl, function(g) mean(g$end_burn), 0))
+    out$first_hist <- paste(tabulate(fr[fr >= 0] + 1L, nbins = L + 1L), collapse = ";")
+    out$first_burn_frac <- sum(fr >= 1) / length(I)
+  }
+  if (meas_ok) {
+    out$occ_meas <- mean(unlist(lapply(isl, function(g) g$round_end_count[g$L + 1L + seq_len(g$measured_rounds)] / g$N)))
+    out$vmeas <- mean(unlist(lapply(isl, `[[`, "meas_visit")))
+  }
+  out
 }
 
 # Internal consistency of a visit log (returns character vector of violations; empty = clean).
@@ -78,7 +94,7 @@ t5_visit_checks <- function(vl) {
       if (any((g$meas_visit == 1) != (g$meas_steps_at > 0))) bad <- c(bad, paste(tag, "measured visit <=> steps"))
       if (any((g$meas_visit == 1) != (g$meas_first_round >= 1))) bad <- c(bad, paste(tag, "measured first round"))
       if (g$measured_complete && length(rc) != 1 + L + H) bad <- c(bad, paste(tag, "round count length"))
-      if (g$init_count > 0 && sum(g$anc_first_stage == 0) > N) bad <- c(bad, paste(tag, "init ancestry"))
+      if (g$init_count == 0 && any(g$anc_first_stage == 0)) bad <- c(bad, paste(tag, "stage-0 ancestry without an initial draw at z"))
       if (any((g$anc_visit == 1) != (g$anc_first_stage >= 0))) bad <- c(bad, paste(tag, "ancestor flag/stage"))
       if (any(g$anc_first_stage > g$T)) bad <- c(bad, paste(tag, "ancestor stage > T"))
       # a particle at z at the endpoint sits on a line that was at z after the last bridge step (stage T)

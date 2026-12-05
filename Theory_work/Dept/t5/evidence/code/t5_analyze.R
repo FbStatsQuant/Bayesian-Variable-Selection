@@ -42,7 +42,9 @@ inc_dry <- identical(Sys.getenv("T5_INCLUDE_DRY"), "1")   # dry runs are analyse
 used <- att[att$done & (inc_dry | !as.logical(att$dry_run)), ]
 used <- used[order(used$cell_id, used$rep, used$attempt), ]
 used <- used[!duplicated(used[c("cell_id", "rep")]), ]
-rows <- do.call(rbind, lapply(used$path, function(a) utils::read.delim(file.path(a, "row.tsv"), stringsAsFactors = FALSE)))
+rbind_fill <- function(l) { cols <- unique(unlist(lapply(l, names)))
+  do.call(rbind, lapply(l, function(d) { for (cc in setdiff(cols, names(d))) d[[cc]] <- NA; d[cols] })) }
+rows <- rbind_fill(lapply(used$path, function(a) utils::read.delim(file.path(a, "row.tsv"), stringsAsFactors = FALSE)))
 rows$attempt_used <- used$attempt
 utils::write.table(rows, file.path(out, "fits.tsv"), sep = "\t", quote = FALSE, row.names = FALSE)
 

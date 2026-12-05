@@ -50,7 +50,9 @@ identical inputs: `ref`, `ref2` (unmodified core, `git archive method-v3.1.1-lis
 logging off / on with targets {truth, empty model}). The complete fit objects are flattened to leaves (every list node
 also contributes its names and attributes) and compared with `identical()`: bit-exact doubles, no tolerance. Only
 numeric clock leaves are projected (regex in the comparator: measured seconds, peak memory, guard elapsed time);
-structure is never projected. `ref` vs `ref2` identifies the clock leaves empirically (a non-clock difference there
+structure is never projected. Scope of the claim: the observer adds CPU time, so with a *binding* runtime guard it
+could move a guard stop; every T5 fit uses `hours = 1e6` (guard nonbinding; Slurm bounds the wall time), so all
+non-clock outputs are unaffected (Sol review, accepted as a documented scope, not a code change). `ref` vs `ref2` identifies the clock leaves empirically (a non-clock difference there
 voids the case). The visit log must pass `t5_visit_checks()` (internal consistency) when the SMC final run started.
 
 Results: `logging_validation/` (one report per platform).
