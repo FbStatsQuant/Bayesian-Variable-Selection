@@ -1146,3 +1146,9 @@ Pipeline: 4 rounds; important remarks 25 → 4 → 1 → 1; no false inequality 
 - Theorem 5: a bridge between consistency around the true model and the SMC outputs; the provers choose the form. All agents fresh and kept for the whole Theorem 5 cycle.
 - Evidence grid (owner): 550 fits at p ≤ 10^4 (S1 SNR 2, p ∈ {1e3, 1e4} × n ∈ {200, 500, 1000}; SNR 1 control; equicorrelated arm), 50 seeds per cell. Results go before the council.
 - NOTS released by BQTF HQ to SMC on 12-05. SMC sends "NOTS released" when done. The Theory experiment lead stays at or under 400 tasks and 468 CPUs.
+
+## 2026-12-05 — Owner: Theorem 4 through the protocol, in parallel with Theorem 5
+- A separate fresh team with the same routine; no experiment lead unless needed.
+- Phase 1 checks the credibility of the ideal-algorithm assumptions and engine conformance. Phase 2 runs only if something changes.
+- The Theorem 4 team owns the shared ideal-algorithm ledger rows; Theorem 5 cites them.
+- Theorem 4 has its own gates and signature. Theorem 5 keeps priority: if usage runs short, the Theorem 4 team pauses first. Branch dept/theory-t4.
