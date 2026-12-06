@@ -16,7 +16,7 @@
 theorem or ledger rows L-28 onward. The names B1 and B2 inside [DES] and [PD] are the W3-DIST bridge lemmas
 (`Wave3/W3-DIST/work/E_bridges/`), not the theorem B1.
 
-**Inputs: Theorem 3 = Thm M and Corollary 2(ii)(b) = Cor M1(ii)(b), as locked at [LS] v1.2 (both unchanged from v1.1); Corollary 2(i) as signed in [T1] (§1.3, with §1.5 note 2; main `330e884d`; file sha256 `07ada8adee26ae34` @ `dcd1fdb3`) and locked as Cor M1(i) in [LS] v1.2. A change to one of these statements marks Corollary 3 REVISIT.** A change to [T1] outside §1.1–§1.3 and note 2 (its status line, for example) does not.
+**Inputs: Theorem 3 = Thm M and Corollary 2(ii)(b) = Cor M1(ii)(b), as locked at [LS] v1.2 (both unchanged from v1.1); Corollary 2(i) as signed in [T1] (§1.3, with §1.5 note 2; signed text merged at main `330e884d`, file sha256 `53242f532df05446`; current file sha256 `07ada8adee26ae34` @ `dcd1fdb3`, which differs from it only in the status line and in D.3(iv), outside §1.1–§1.3 and note 2) and locked as Cor M1(i) in [LS] v1.2. A change to one of these statements marks Corollary 3 REVISIT.** A change to [T1] outside §1.1–§1.3 and note 2 (its status line, for example) does not.
 Also consumed, as checked lemmas at these pins: [DES] v1.1 §3 (`7574af0fb7d0be6d` @ `97b9b890`); [SC] (1)(a), (1)(c), (2)(c) (`a24fa9fec91f7b1d` @ `3def1282`); [HL] §4 (`d37295316eda3ac8` @ `386c1992`); [PM] Lemma M0 and Lemma R-M1(a) (`92a063a7dd52b1b4` @ `97b9b890`); [PD] Lemma D-3.1(b) (`917441014785cc60` @ `97b9b890`). A change to one of them marks the part that uses it REVISIT: C.7 for [DES] and [PD]; C.3, C.5, C.7 and C.9 for [SC]; C.4 and C.6 for [HL]; Part I for Lemma M0; C.8 for Lemma R-M1(a).
 
 Contents: A signed statement · B assumptions · C proof (C.0 conventions; C.1 norms; C.2 Hellinger lemmas; C.3
@@ -27,7 +27,7 @@ Readings of record (ruled readings, not changes): F-1, F-2, F-10 (Part F); F-3 n
 
 Text-only edit at sign-off: §1.5 note 3 (lower bound, now proved by Proposition SH)
 
-Text-only edits at the REVISIT after Theorem 1 (citation only; `Dept/cor3/REVISIT_T1.md`): §0, first line "For the owner"; §1.3 (II-a), first sentence; §1.7, row (II-a), first two sentences of the third cell.
+Text-only edits at the REVISIT after Theorem 1 (citation only; `Dept/cor3/REVISIT_T1.md`): §0, the first bullet under "For the owner", and the third (ledger status of L-08; `Dept/cor3/REVISIT_HAIKU_RULING.md`); §1.3 (II-a), first sentence; §1.7, row (II-a), first two sentences of the third cell.
 
 ## A. Signed statement (verbatim from `phase1/PROPOSAL_FINAL.md` §0 and §1.1–§1.7; heading levels shifted by one; with the text-only edits named in the header; Corollary 2(i) is quoted in C.6)
 
@@ -47,7 +47,7 @@ This is the "in particular" of (II-a).
 **For the owner, one line each.**
 - The headline consumes Corollary 2(i) (density and model size), signed with Theorem 1 (`Dept/t1/THM1.md`). When Corollary 3 was signed, this input was Lemma D⁺: the same display, taken from the proof of Theorem 1 as a pinned checked lemma.
 - A9′ is strong; removing it is B1, which Corollary 3 does not use.
-- L-08 changed in wording only (a usage parenthesis deleted); Thm M is marked REVISIT for that wording only.
+- L-08 changed in wording only (a usage parenthesis deleted); Thm M was marked REVISIT for that wording only, and the mark has since been cleared (ledger, Theorem 3 judge, 2026-12-06; L-08 reads "passed").
 - The three White papers are unreachable and carry no row; nothing waits for them.
 
 ### 1. Statement
