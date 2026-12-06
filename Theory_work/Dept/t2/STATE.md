@@ -12,7 +12,7 @@ lead without HQ approval. Beta-min constant sharpening NOT in scope.
 | Council-Astra2 | codex gpt-6.2-astra high | |
 | Council-Neon2 | antigravity gemini-4-neon high | |
 | Judge2 | claudeAgent claude-fable-5-2 high | |
-| Citation verifier2 | claudeAgent claude-sonnet-5-5 high | |
+| Citation verifier2 | claudeAgent claude-sonnet-5-5 high | node:delegated-task:command%3Amcp%3Abde40eaf-55df-4ff8-9631-d09419bca7c0%3Adelegate-task%3A4ce10b82-7509-4352-b3e9-1b379bb0cf1d |
 
 ## Log
 - 2026-12-05: branch dept/theory-t2 from main c77da07d; round 1 brief.
