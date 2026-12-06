@@ -19,3 +19,4 @@ lead without HQ approval. Beta-min constant sharpening NOT in scope.
 - provers launched.
 - 2026-12-05 owner: no new CP seats. Prover-F2 (CP) cancelled after writing its draft (kept as DRAFT_F_cp.md); fresh Fable 5.2 on Claude Third takes the seat and writes DRAFT_F.md from it.
 - round 1: DRAFT_F.md (Prover-F2 CT) in; merge → round1/MERGED.md.
+- round 1: MERGED.md (Prover-F2): base = locked; Δ1, posterior formula, Δ2 proposals to judge; 7 rows 'uses'; 18 literature items → verifier; sim gap settled (S1 SNR2 G≈65–70; J_n empty in every simulated cell).
