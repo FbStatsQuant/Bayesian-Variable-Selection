@@ -20,3 +20,4 @@ assumption. This team owns ledger rows L-11 onward (ideal-algorithm setting). No
 - round 1: MERGED.md (Prover-F4): 5 REMOVE (L-16,18,19,20,21), 5 NEW (S1–S5), no row edited; Lit-1 Chopin 2004, Lit-2 Marion–Mathews–Schmidler 2023 → Sonnet verifier; no experiment needed.
 - round 1: CITE_VERIFY.md (Lit-1a–c, Lit-2a–b VERIFIED; S1 evidence-factor sentence not backed by Chopin; Marion = arXiv v3); council launched.
 - round 1: council reviews in (CA 2/4, CN 4/3, CF 2/10 self-marked); judge launched.
+- round 1: ledger updated on main from Judge4 rulings; PACKAGE.md to both provers for round 2.
