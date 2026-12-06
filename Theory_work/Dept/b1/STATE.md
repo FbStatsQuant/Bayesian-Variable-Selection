@@ -21,3 +21,4 @@ No Claude Personal seats.
 - round 1: council reviews (CA 9/4, CN 7/2, CF 4/7 self-marked); judge launched.
 - round 1: ledger L-28 (A9″ passed), L-29 ((R1) pending) on main 903fe9dc; PACKAGE.md to both provers (Option A until owner chooses).
 - round 2: drafts A and F in; merge to Prover-F.
+- round 2: MERGED.md (unified; FG nested alternatives for the judge; L-29 addition with L-02); council fix-check launched.
