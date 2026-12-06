@@ -118,7 +118,7 @@ Prover-F, 2026-12-06. File edited: `Theory_work/Dept/wave1_plan/LOCKED_STATEMENT
 
 **New:**
 
-> (i) Under A10 and the candidate A3–A6, the fitted law of $(x_{\mathcal C},y)$ is within $\sqrt{M\log n/n}$ of $f_0$, the law built from
+> (i) Under A10 and the candidate A3–A6, the conclusion of Thm D holds for the candidate problem: the fitted law of $(x_{\mathcal C},y)$ is within $\sqrt{M\log n/n}$ of $f_0$, the law built from
 > the best linear predictor from the candidates, and the fitted models have at most $C_1M$ candidates more than that
 > predictor uses. This bounds how many candidates are selected. It does not say which, and it says nothing about
 > individual coefficients.
@@ -139,7 +139,7 @@ Rule: take the new lock span, drop the lock's own label at its start, take the m
 - *"Theorem 1" → "Thm D", "Theorem 2" → "Thm S".* The lock uses its working labels ([LS] "Numbering").
 - *"Then the conclusion …" → "The conclusion …" (S6).* In the lock the hypotheses of Cor M1 are a preamble and (i) is a list item; the preamble is unchanged.
 - *Signed sentences of §1.3 not copied into S6:* the first two ("Let $\mathcal C=\mathcal C_n$ …", "Assume A9′ and A10, … (hypotheses unchanged from [LS] Cor M1)."), because they are the lock's own, unchanged preamble of Cor M1, with the same hypotheses; and the last ("Corollary 2(ii) is not touched."), which describes the change and is not statement content.
-- *Lead of S7.* The signed paragraph opens "If the measured candidates leave normal noise of constant variance behind (A9′), the same holds for the candidate problem:". The lock's plain-English paragraph already opens with that condition, and its item (i) keeps its own lead, "(i) Under A10 and the candidate A3–A6,". From "the fitted law of" to the end the text is the signed one.
+- *Lead of S7.* The signed paragraph opens "If the measured candidates leave normal noise of constant variance behind (A9′), the same holds for the candidate problem:". The lock's plain-English paragraph already opens with that condition, and its item (i) keeps its own lead, "(i) Under A10 and the candidate A3–A6,", followed by "the conclusion of Thm D holds for the candidate problem:" (the signed "the same holds for the candidate problem:" in the lock's labels; judge E-1, `SIGNATURE_LEDGER_RULING.md` §5). From "the fitted law of" to the end the text is the signed one.
 - *Labels `**(math)**`, `**(plain English)**`, `- **(i)**`, `(i)`.* The lock's layout.
 - *Not carried into the lock, by the scope of this change:* the setting §1.1 (the lock's §0 is unchanged; $|S|$ is the number of predictors in the model) and the signed notes of §1.5.
 

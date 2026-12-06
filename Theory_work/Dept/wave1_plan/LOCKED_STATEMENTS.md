@@ -393,7 +393,7 @@ $(x_{\mathcal C},\beta^{\mathcal C},\sigma^2_{\mathcal C})$ in place of $(x,\bet
 **(plain English)** If the measured candidates leave normal noise of constant variance behind (A9′), the candidate problem is itself a Gaussian
 linear model, with coefficients $\beta^{\mathcal C}$ and noise variance $\sigma^2_{\mathcal C}$. So Thm D and Thm S
 apply to it, each under its own hypotheses, and nothing more is claimed.
-(i) Under A10 and the candidate A3–A6, the fitted law of $(x_{\mathcal C},y)$ is within $\sqrt{M\log n/n}$ of $f_0$, the law built from
+(i) Under A10 and the candidate A3–A6, the conclusion of Thm D holds for the candidate problem: the fitted law of $(x_{\mathcal C},y)$ is within $\sqrt{M\log n/n}$ of $f_0$, the law built from
 the best linear predictor from the candidates, and the fitted models have at most $C_1M$ candidates more than that
 predictor uses. This bounds how many candidates are selected. It does not say which, and it says nothing about
 individual coefficients.
