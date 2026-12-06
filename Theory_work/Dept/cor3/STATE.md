@@ -7,10 +7,10 @@ B1. Phase 1 ≤ 5 rounds. Runs in parallel with Theorem 5 phase 1. Owner plan: a
 |---|---|---|
 | Prover-F | claude-personal claude-fable-5-2 high (owner order) | node:delegated-task:command%3Amcp%3A24673093-0617-464d-a231-410b69f5e10c%3Adelegate-task%3A8fd1065e-f3b0-49f0-aa0d-b6e26bc9ef24 |
 | Prover-A | codex gpt-6.2-astra high | node:delegated-task:command%3Amcp%3A24673093-0617-464d-a231-410b69f5e10c%3Adelegate-task%3Adbf9a57a-1bf0-4e37-b29c-1a86527789e9 |
-| Council-Fable | claudeAgent_claude_third claude-fable-5-2 high | node:delegated-task:command%3Amcp%3A790eb5a2-f6d6-42a9-b769-34aea5563926%3Adelegate-task%3Aa7a155e3-d689-44c8-8e98-73a66f2f3347 |
+| Council-Fable | claude-personal claude-fable-5-2 high | node:delegated-task:command%3Amcp%3A790eb5a2-f6d6-42a9-b769-34aea5563926%3Adelegate-task%3Aa7a155e3-d689-44c8-8e98-73a66f2f3347 |
 | Council-Astra | codex gpt-6.2-astra high | node:delegated-task:command%3Amcp%3A790eb5a2-f6d6-42a9-b769-34aea5563926%3Adelegate-task%3A4c40bc6e-4722-4fa1-ad85-77f0e847e371 |
 | Council-Neon | antigravity gemini-4-neon high | node:delegated-task:command%3Amcp%3A790eb5a2-f6d6-42a9-b769-34aea5563926%3Adelegate-task%3A44691a9a-b1f4-451b-8932-590715000125 |
-| Judge | claudeAgent claude-fable-5-2 high | node:delegated-task:command%3Amcp%3A60065259-5fc6-4261-937b-011b4bee376e%3Adelegate-task%3A4ed08337-d159-418a-90c6-7e2e7d258d2d |
+| Judge | claude-personal claude-fable-5-2 high | node:delegated-task:command%3Amcp%3A60065259-5fc6-4261-937b-011b4bee376e%3Adelegate-task%3A4ed08337-d159-418a-90c6-7e2e7d258d2d |
 | Citation verifier | claudeAgent claude-sonnet-5-5 high | node:delegated-task:command%3Amcp%3A790eb5a2-f6d6-42a9-b769-34aea5563926%3Adelegate-task%3A53e1b4ff-7450-4c19-9188-409093dbb3ce |
 
 ## Log
@@ -24,3 +24,4 @@ B1. Phase 1 ≤ 5 rounds. Runs in parallel with Theorem 5 phase 1. Owner plan: a
 - round 2: MERGED.md (unified; 'For the judge' L-08(b) wording; L-10 cell display note); council fix-check launched.
 - round 2: fix-checks CF/CA/CN 6/6 FIXED, 0 remarks (82b014ab); judge R2 asked (J1 closure, L-08(b) Test fix (A6)->(A3)+(A7) + centred bound, L-10 delimiters, pause check). Pinned Lemma D⁺ files (for the Theorem 1 dependency): Dept/wave2/D/PROOF.md v1.1 @97b9b890 sha256 917441014785cc60 (§3.3, Lemma D-3.1(a),(b),(c2),(c3), §6 Steps 0–5); Dept/wave2/M/PROOF.md Lemma R-M1(a)–(d) @97b9b890 sha256 92a063a7dd52b1b4; Wave3/W3-DIST/lemmas/DIST12.md @111c31af7990b881 (DIST-1 (1.1); claims.tsv:484).
 - round 2: judge 6/6 closed, L-08 passed, L-10 display fix, SAFE STOP (fc617205); ledger main 761da5a9; PROPOSAL_FINAL (text-only) asked of Prover-F; then Haiku check, report.
+- 2026-12-06 OWNER ORDER (via HQ): all Fable seats on Claude Personal (claude-personal, claude-fable-5-2, high); seat table updated; other seats unchanged.
