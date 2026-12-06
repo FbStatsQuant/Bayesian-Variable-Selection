@@ -33,3 +33,4 @@ No Claude Personal seats.
 - 2026-12-06 OWNER ORDER (via HQ): all Claude Work children on Claude Personal (any model); seat table updated.
 - phase 1: judge DIFF_RULING D-1..D-5 applied (2fb05be6); Haiku LEDGER_CHECK CLEAN; PHASE1_REPORT; SAFE STOP; report to HQ (new rule 12-06: HQ + 2 advisers sign phase 1); phase 2 HELD until HQ's word.
 - 2026-12-06: phase 1 SIGNED by HQ under owner delegation (Fable AGREE / Astra AGREE). PHASE 2 started (cap 4); brief to both provers. Carry-forwards in PHASE1_REPORT; L-07 users-cell alignment asked of the judge; tell Writing the 'general Corollary 2' wording rule at hand-off.
+- phase 2 R1: drafts A and F in; merge to Prover-F.
