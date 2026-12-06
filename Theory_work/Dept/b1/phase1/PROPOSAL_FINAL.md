@@ -4,7 +4,7 @@
 **Owner's choice (2026-12-06): OPTION A, Parts I + II, with $\varkappa$ FIXED in (R2)** (rows L-30, L-31). No part is
 dropped. Part II uses L-32, L-33 and L-43. The $\varkappa=1$ alternative is not used.
 **Base:** `round3/MERGED.md` (the unified text of the two provers) with the incorporation edits of `round3/JUDGE_RULINGS.md` (items 1–22) and the edits of `DIFF_RULING.md`. Rulings: `round1/JUDGE_RULINGS.md` (`2eb89172`), `round2/JUDGE_RULINGS.md` (`93448be9`), `round3/JUDGE_RULINGS.md` (`2a90b727`). Ledger: `Theory_work/LEDGER.md` on main `1ead10d3` (L-28 … L-33 and L-43; the tests of L-10 and L-29; Note 3 on L-07; Note 5 on L-43). [LS] = `Theory_work/Dept/wave1_plan/LOCKED_STATEMENTS.md` v1.1.
-**Status.** Phase 1 final proposal; judge round 3 safe stop; awaiting the owner's approval. Proof sketches at phase-1 level; the remaining line checks are listed in §6.4. No experiment was run. Citations carry the verifier's records (`round1/CITE_VERIFY.md`, `round2/CITE_VERIFY.md`); round 3 added no citation.
+**Status.** Phase 1 SIGNED by HQ under owner delegation, 2026-12-06 (advisers Fable AGREE / Astra AGREE). Proof sketches at phase-1 level; the remaining line checks are listed in §6.4. No experiment was run. Citations carry the verifier's records (`round1/CITE_VERIFY.md`, `round2/CITE_VERIFY.md`); round 3 added no citation.
 **Marks.** "[Part I only]" on a heading means the section serves Part I only. Under Option A nothing is removed.
 
 Provenance: Part II, the families (FG-0) and (FJ) and the bounded counterexample come from Prover-A's drafts; (R1), (R2), Part I, the map of uses and the family (FG-H) come from Prover-F's drafts.

@@ -1,4 +1,6 @@
-# Corollary 2G (B1: Corollary 2 without Gaussian residuals): phase 1 report — SAFE STOP, for HQ sign-off
+# Corollary 2G (B1: Corollary 2 without Gaussian residuals): phase 1 report — SIGNED
+
+**Signed by HQ under owner delegation 12-06, advisers Fable AGREE / Astra AGREE.** Carry-forwards (not blocking): phase-2 line checks of §6.4 item 7; Theorem 5's bridge does not chain to Part I (non-Gaussian residuals reach the sampler's outputs only through the Part II families); paper wording: never "general Corollary 2" without both qualifiers (size-capped posterior; three families), to be told to Writing at hand-off; L-07 users cell to be aligned with §6.2 by a judge ruling; (R2)/L-30 is the weakest row: keep its justification visible.
 
 **Final proposal:** `Theory_work/Dept/b1/phase1/PROPOSAL_FINAL.md` (dept/theory-b1). **Rounds used:** 3 of 5.
 Owner's choice: Option A (Parts I + II), $\varkappa$ fixed.
