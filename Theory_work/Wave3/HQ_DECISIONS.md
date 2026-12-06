@@ -1221,3 +1221,4 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - Phase 2 started (cap 4; owner deadline 12-07).
   - Cor 2G does not claim the size clause or the (ii)(b) expectation bound/rate; ledger Note 7 must say so.
 - 2026-12-06. Theory section delivered by Writing (_local/theory_section_1206/theory_section.pdf, 38 pp, 4 rounds).
+- 2026-12-07. **Theorem 3 + Cor 2 final proof SIGNED by HQ under owner delegation** (dept/theory-t3 a130a434; Fable + Astra AGREE). Theory merges it with [LS] v1.3 (Thm M, Cor M1, Thm S aligned verbatim to the signed texts, labels kept) and ledger Note 7 extended. **ALL theorems and corollaries in scope are now signed:** Thms 1-5, Cors 1, 2, 2G, 3, 4. T5-misspecification and BvM remain paused (owner).
