@@ -37,3 +37,4 @@ B1. Phase 1 ≤ 5 rounds. Runs in parallel with Theorem 5 phase 1. Owner plan: a
 - phase 2 R2: MERGED.md (F + A's additions; J6-2 ruled text + one proved sentence); council fix-check launched.
 - phase 2 R2: fix-checks CF 20/0, CA 20/0, CN 17/0 FIXED, 0 remarks; judge R2 asked.
 - phase 2 R2: judge 16/16 closed; SAFE STOP (2 of 4). Final COR3.md (judge §5) asked of Prover-F; note-3 option (judge §7) put to HQ.
+- phase 2: Haiku check FAIL(1) → judge HAIKU_RULING: notation only, CLEAN; PHASE2_REPORT; SAFE STOP; report to HQ for adviser sign-off.
