@@ -23,3 +23,4 @@ No Claude Personal seats. Final proposal → `Theory_work/Dept/t5u/PROPOSAL.md`.
 - round 2: judge IMPORTANT 1 (J2-1) / NITPICK 4; J1-14(iii) qualified accepted; PACKAGE.md to the pair for round 3.
 - round 3: pair AGREE; round3/PROPOSAL.md (J2-1 + 4 nitpicks); council fix-check of J2-1.
 - round 3: fix-checks CF, CA, CN: J2-1 FIXED, no other change; judge round 3 (final).
+- round 3: judge 0/0; proposal stage COMPLETE (3 of 4 rounds); final PROPOSAL.md = round3/PROPOSAL.md; owner summary in round3/JUDGE_RULINGS.md; WAITING for owner.
