@@ -764,7 +764,9 @@ rests on item 1, SP-2(b) on items 5–6, SP-2(c) on item 7 for the form only; no
 
 ## 14. Disputed points
 **None, and no J1 item is disputed.** Co-author sign-off (Astra, 2026-12-05, on the final round-2 file): "AGREE. All 15
-required fixes are verified in the round-2 proposal. No disputed points remain."
+required fixes are verified in the round-2 proposal. No disputed points remain." Confirmed in Astra's closing message:
+"AGREE. I verified all fifteen J1 fixes against the round-2 manuscript, including the final flips-and-swaps/local_certified
+correction in §4.4. No disputed points."
 
 One judge instruction was qualified rather than applied literally, with both authors agreeing: J1-14(iii) asked for the
 A-ins collapse to be stated concretely; §6.3 states it as a finite-$n$ **risk** with its two conditions (remaining mass
