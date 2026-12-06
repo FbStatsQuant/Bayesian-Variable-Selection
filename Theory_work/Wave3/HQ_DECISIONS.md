@@ -1200,3 +1200,4 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - Thm 1 scope: add the model-size clause to Thm 1 and Cor 2(i) (the D⁺ condition), with a statement delta kept for Lean; no Lean work now.
   - Thm 3 scope: the L-08 wording-only REVISIT plus the full protocol.
 - 2026-12-06. **OWNER: Theorem 5 under misspecification and BvM are PAUSED until further notice.** Focus on the current work: the Cor 3 and B1 proofs, then Theorems 1 and 3 through the protocol.
+- 2026-12-06. **Corollary 3 final proof SIGNED by HQ under owner delegation** (Fable + Astra AGREE, no blockers). dept/theory-cor3 f8da0264 merged into main. The headline (II-a) rests on Lemma D⁺ as pinned. Note 3 is replaced by the Proposition SH wording (no minimax claim). Theory to set status SIGNED and update the users cells.
