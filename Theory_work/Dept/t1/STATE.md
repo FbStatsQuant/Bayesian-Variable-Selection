@@ -14,3 +14,4 @@ No experiment lead without HQ approval.
 - 2026-12-06: branch dept/theory-t1 from main; round 1 brief.
 - provers launched (council, judge, verifier spawned when first needed, all Claude seats on claude-personal).
 - round 1: drafts A and F in; merge to Prover-F.
+- round 1: MERGED.md (no mathematical disagreement; size clause |S|>s_0+C_1M; Cor 2(i) = Lemma D⁺); verifier + council launched.
