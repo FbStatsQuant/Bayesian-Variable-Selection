@@ -1188,3 +1188,8 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - Fable AGREE (D⁺ re-derived; no blockers). Astra approved Parts I, II-a, II-b and the assumptions; its sole objection, note 5 (constant conditional variance is sufficient, not necessary, for sandwich = model-based; finiteness needs A8(b)), was verified and is fixed as text.
   - Lemma D⁺ accepted. Phase 2 started (cap 4).
   - Standing condition: Thm 1's phase-1 brief puts the size clause in the statements of Thm 1 and Cor 2(i).
+- 2026-12-06. **B1 (Cor 2G) phase 1 SIGNED by HQ under the delegation** (dept/theory-b1 c10f6d6e). Fable AGREE (core algebra re-derived), Astra AGREE; no blockers. Phase 2 started (cap 4). Carry-forwards:
+  - Part I covers only the size-capped posterior, so T5's bridge cannot chain to it.
+  - The paper heading needs both qualifiers.
+  - Align the L-07 users cell.
+  - (R2)/L-30 is the weakest row (no source gives the numerical bound).
