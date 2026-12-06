@@ -22,3 +22,4 @@ assumption. This team owns ledger rows L-11 onward (ideal-algorithm setting). No
 - round 1: council reviews in (CA 2/4, CN 4/3, CF 2/10 self-marked); judge launched.
 - round 1: ledger updated on main from Judge4 rulings; PACKAGE.md to both provers for round 2.
 - round 2: drafts A4 and F4 in; merge sent to Prover-F4 → round2/MERGED.md.
+- round 2: MERGED.md (stopped call settled from v3_run.R:121–148); council fix-check launched.
