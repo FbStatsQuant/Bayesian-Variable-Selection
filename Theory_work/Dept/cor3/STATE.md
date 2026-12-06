@@ -10,7 +10,7 @@ B1. Phase 1 ≤ 5 rounds. Runs in parallel with Theorem 5 phase 1. Owner plan: a
 | Council-Fable | claudeAgent_claude_third claude-fable-5-2 high | node:delegated-task:command%3Amcp%3A790eb5a2-f6d6-42a9-b769-34aea5563926%3Adelegate-task%3Aa7a155e3-d689-44c8-8e98-73a66f2f3347 |
 | Council-Astra | codex gpt-6.2-astra high | node:delegated-task:command%3Amcp%3A790eb5a2-f6d6-42a9-b769-34aea5563926%3Adelegate-task%3A4c40bc6e-4722-4fa1-ad85-77f0e847e371 |
 | Council-Neon | antigravity gemini-4-neon high | node:delegated-task:command%3Amcp%3A790eb5a2-f6d6-42a9-b769-34aea5563926%3Adelegate-task%3A44691a9a-b1f4-451b-8932-590715000125 |
-| Judge | claudeAgent claude-fable-5-2 high | |
+| Judge | claudeAgent claude-fable-5-2 high | node:delegated-task:command%3Amcp%3A60065259-5fc6-4261-937b-011b4bee376e%3Adelegate-task%3A4ed08337-d159-418a-90c6-7e2e7d258d2d |
 | Citation verifier | claudeAgent claude-sonnet-5-5 high | node:delegated-task:command%3Amcp%3A790eb5a2-f6d6-42a9-b769-34aea5563926%3Adelegate-task%3A53e1b4ff-7450-4c19-9188-409093dbb3ce |
 
 ## Log
