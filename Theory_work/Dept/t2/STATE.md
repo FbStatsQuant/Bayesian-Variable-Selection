@@ -24,3 +24,4 @@ lead without HQ approval. Beta-min constant sharpening NOT in scope.
 - round 1: council reviews (CA 4/4, CN 2/5, CF 2/11 self-marked); Judge2 launched.
 - round 1: ledger updated on main from Judge2 rulings; PACKAGE.md to both provers for round 2.
 - round 2: drafts A2 and F2 in; merge to Prover-F2.
+- round 2: MERGED.md (unified; rounding fixes c_max ≤ 7.71, G ≥ 85 — L-07 note 2 says 86, for the judge); council fix-check launched.
