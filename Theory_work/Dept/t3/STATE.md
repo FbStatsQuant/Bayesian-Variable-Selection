@@ -12,6 +12,7 @@ phase 1 ≤ 5, phase 2 ≤ 4. Signatures: HQ + two HQ advisers. No experiment le
 | Council-Astra | codex gpt-6.2-astra high | node:delegated-task:command%3Amcp%3Af8a656e7-2c5e-4983-ba27-ee640b0208ec%3Adelegate-task%3A0be0e0a5-e151-4b79-93f2-6d61625379c7 |
 | Council-Neon | antigravity gemini-4-neon high | node:delegated-task:command%3Amcp%3Af8a656e7-2c5e-4983-ba27-ee640b0208ec%3Adelegate-task%3Ad548de6a-54a8-4ec2-bd81-67f921625278 |
 | Citation verifier | claude-personal claude-sonnet-5-5 high | node:delegated-task:command%3Amcp%3Af8a656e7-2c5e-4983-ba27-ee640b0208ec%3Adelegate-task%3A72881775-8c18-4267-a4ce-5752da94ec93 |
+| Judge | claude-personal claude-fable-5-2 high (separate thread) | node:delegated-task:command%3Amcp%3A93d2e097-5cac-4972-b4f8-206a8faba302%3Adelegate-task%3Afb75ed45-66be-4472-a6c4-d466eee67486 |
 
 ## Log
 - 2026-12-06: branch dept/theory-t3 from main 6d95c0c0; round 1 brief.
@@ -19,3 +20,4 @@ phase 1 ≤ 5, phase 2 ≤ 4. Signatures: HQ + two HQ advisers. No experiment le
 - round 1: drafts A (96450644) and F (25dbfd7c) in; merge to Prover-F (citation list for the verifier asked).
 - round 1: MERGED.md (63a5fe9a; no disagreement; NEW/CHANGES empty; flags J-1 (ii)(b) all of Thm 2(b), J-2 title wording, J-3 Cor 2(i) input); verifier (5 new items) + council launched.
 - round 1: council CA 3/4, CF 2/6, CN 1/5 (important/minor; Lean delta missing, note 3 rests on commentary, S1/S2 non-empty support, note 1 on V-1); judge waits for CITE_VERIFY.
+- round 1: CITE_VERIFY (419c0b56; Part B 5 verified, 2 unreachable, nothing waits; V-1 inclusion ⊂ξ confirmed; erratum to Cor 3 R1 item 6(a) logged); judge R1 asked.
