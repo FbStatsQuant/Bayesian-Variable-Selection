@@ -28,3 +28,5 @@ under owner delegation 2026-12-06 (advisers Fable AGREE / Astra AGREE).
 verbatim with the signed Theorem 2, all labels kept (judge scope check + Haiku comparison; in progress). Corollary 3:
 header line only. Users-cell seed labels (judge's mapping). Ledger Note 7 extended: Corollary 2G does not claim the size
 clause, the (ii)(b) expectation bound, or the rate.
+
+**Signed 2026-12-06** by HQ under owner delegation (advisers Fable AGREE / Astra AGREE). Merge to main bundled with [LS] v1.3, the Cor 3 header line, the seed labels and ledger Note 7 extended.
