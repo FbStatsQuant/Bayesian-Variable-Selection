@@ -94,3 +94,50 @@ after that sentence, as Corollary 3's file records its sign-off edit:
 > One text edit after the signature: D.3(iv), the sentences on the non-unique triple of A1 without A5 (adviser Fable; judge ACCEPT, `SIGNATURE_LEDGER_RULING.md` §4; `dept/theory-t1` `b16b0450`). Parts A and B are unchanged.
 
 No new Haiku check is needed: no ledger text, Part A or Part B changed.
+
+## 5. Scope check: `LOCKED_STATEMENTS.md` v1.2 (`dept/theory-t1` `bdc5ec60`; record `Dept/t1/LS_V12_DIFF.md`)
+
+**Verdict: ACCEPT, with one edit of seven words in S7 (E-1 below). S3 is accepted. The three items left untouched
+stay as they are; none is a required edit.**
+
+**(1) Scope and equality.** Checked with my own script against `HEAD~1`.
+- The file diff has exactly seven hunks, and each lies inside one of S0 … S7. Nothing else changed.
+- S0, S1, S2 are the version record of the change. S1 keeps the v1.1 status sentence word for word as a "Record of
+  the v1.1 lock", as the file already does for v1.0.1. In scope.
+- S4, S5, S6, S7 equal the signed text under the substitutions listed in the diff file (my script: all four EQUAL).
+  Part A of `THM1.md` at this commit equals Part A at the signature merge `330e884d`.
+- S4 and S6 carry, besides the size clause, "$M_0\ge1$" and the sentences on $n_0(M)$. These are the signed §1.2 and
+  §1.3. Aligning with the signed statement means copying them, so they are in scope.
+- **One span is not a notation substitution: the lead of S7.** The signed paragraph reads "…, the same holds for the
+  candidate problem: the fitted law of …". The lock drops "the same holds for the candidate problem:", so its item
+  (i) now says that the fitted law *is* within the radius, with no reference to the posterior statement of Thm D.
+  The v1.1 text had "the posterior concentrates on"; the signed text has "the same holds". Restore it:
+
+  **E-1 (lock, v1.2 l.396; exact text of the opening of item (i)).** Replace
+  > (i) Under A10 and the candidate A3–A6, the fitted law of $(x_{\mathcal C},y)$ is within
+
+  by
+  > (i) Under A10 and the candidate A3–A6, the conclusion of Thm D holds for the candidate problem: the fitted law of $(x_{\mathcal C},y)$ is within
+
+  The rest of item (i) is unchanged. "The conclusion of Thm D" stands for the signed "the same", in the lock's own
+  labels. In `LS_V12_DIFF.md`, the "New" text of S7 and the "Lead of S7" bullet of §3 are updated to match; the
+  compared passage of S7 is unchanged, so its EQUAL stands. No further check is needed after E-1.
+
+**(2) S3, the heading of Thm D: accept.** "Statement unchanged from the draft (Thm 3.1)" is false in v1.2, so the
+heading had to change. The new title, "Consistency of the fitted density, with the model size", is the title of the
+signed §1.2, and "the draft's statement (Thm 3.1) with the model-size clause added (v1.2)" is accurate. The heading
+still begins "### Thm D — Consistency of the fitted density".
+
+**(3) The three items left untouched: leave them.**
+- *Note (3) of Thm D.* True as it stands, and narrower than the signed note 8. The signed text itself cites it as
+  "[LS] note 3, unchanged". HQ's scope excludes it. If the lock is opened again, one clause ("for both parts") can be
+  added then.
+- *The "Two floors" sentence on Prop. NEC* (v1.2 l.154–155). Outside this scope, and not a statement of Thm D. It
+  stays an open item for Writing and HQ (`THM1.md` G-4): the signed proof claims no necessity of A5 through NEC, and
+  Proposition C covers the size clause only. Nobody should read v1.2 as endorsing that sentence.
+- *Shifted line numbers.* No edit. The closed records cite "[LS] v1.1" lines, and v1.1 is in the history. New
+  citations name v1.2 and its lines; `LS_V12_DIFF.md` §5 gives the map.
+
+**For the manager, one consequence.** With this commit [LS] Cor M1(i) changes, so the rule in the header of
+`Dept/cor3/COR3.md` now applies: Corollary 3 is REVISIT for citation and pins only (the edit due is in `THM1.md`
+G-2). [PD], [PM] and [D12] are not touched by v1.2.

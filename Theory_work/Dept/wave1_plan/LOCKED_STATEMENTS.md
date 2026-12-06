@@ -1,6 +1,8 @@
-# LOCKED STATEMENTS: final assumptions A1–A10 and final theorem list (Wave 1 Lead-A, v1.0.1 LOCKED, 2026-11-28; **v1.1, 2026-12-01**)
+# LOCKED STATEMENTS: final assumptions A1–A10 and final theorem list (Wave 1 Lead-A, v1.0.1 LOCKED, 2026-11-28; **v1.1, 2026-12-01**; **v1.2, 2026-12-06**)
 
-**Status: LOCK v1.1 (2026-12-01): A6 is now the bounded signal-to-noise ratio, and the wording around A9′ and Thm M is corrected (two owner decisions, 2026-12-01). Check record: council PASS at R2, 2026-12-01 (R1 Opus 8.6, Sol 8.4, Neon 8.3; R2 Opus 9.1, Sol 9.6, Neon 9.4; reviews in `Theory_work/Dept/a6_snr/COUNCIL_R1/`, `COUNCIL_R2/`).**
+**Status: LOCK v1.2 (2026-12-06): Thm D and Cor M1(i) gain the model-size clause, aligned with the signed Theorem 1 / Corollary 2(i) (`Theory_work/Dept/t1/THM1.md`, main `330e884d`); lock change approved by HQ under owner delegation. No other change.**
+
+*Record of the v1.1 lock.* LOCK v1.1 (2026-12-01): A6 is now the bounded signal-to-noise ratio, and the wording around A9′ and Thm M is corrected (two owner decisions, 2026-12-01). Check record: council PASS at R2, 2026-12-01 (R1 Opus 8.6, Sol 8.4, Neon 8.3; R2 Opus 9.1, Sol 9.6, Neon 9.4; reviews in `Theory_work/Dept/a6_snr/COUNCIL_R1/`, `COUNCIL_R2/`).
 
 **Change history.**
 - **v1.0** = `13ff8109`. **v1.0.1** = `f47c99eb` (2026-11-28): v1.0 plus the post-lock erratum in `council/R3_TRIAGE.md`.
@@ -27,6 +29,9 @@
   candidate covariance. **G-b:** the plain-English text of A9′ (what it does and does not require), the plain-English
   text of Thm M (the limit is the best Gaussian linear approximation and may differ from the true conditional law), and Cor M1 note (3) (the
   Grünwald–van Ommen citation is related work, an analogy only).
+- **v1.2 (2026-12-06):** Thm D and Cor M1(i) gain the model-size clause, aligned with the signed Theorem 1 / Corollary 2(i) (THM1.md, main 330e884d); lock change approved by HQ under owner delegation. No other change.
+  Edits in this file: the heading, (math) and (plain English) of Thm D; item (i) of Cor M1 and item (i) of its plain
+  English. Old and new texts, with the check against the signed text: `Theory_work/Dept/t1/LS_V12_DIFF.md`.
 
 *Record of the v1.0.1 lock.* LOCKED v1.0.1 (2026-11-28; v1.0 = 13ff8109 plus the post-lock erratum in `council/R3_TRIAGE.md`). Plan Council PASSED at R3 (Opus 8.9/8.8, Sol 8.8/8.7, Neon 9.4/9.2; 0 open blocking;
 bars 8.5 statements / 8.0 plan, Handbook rule 9). The Theory Manager ruled on every finding of R1–R3 (`council/RESPONSE_R1.md`,
@@ -236,14 +241,22 @@ in the same two ways. Thm M does not use A6.
 
 ## 2. Final theorem statements
 
-### Thm D — Consistency of the fitted density (SL Thms 1–2, Cor 1). Statement unchanged from the draft (Thm 3.1)
+### Thm D — Consistency of the fitted density, with the model size (SL Thms 1–2, Cor 1). The draft's statement (Thm 3.1) with the model-size clause added (v1.2)
 
-**(math)** Assume A1–A6. There are fixed constants $c_H>0$ and $M_0$, depending only on $s,A,L,c_\psi,\bar\kappa$ (with $a_0=b_0=0.01$ fixed), such that, for every fixed $M\ge M_0$ and all
-$n\ge n_0(M)$,
-$$P^*\big[\Pi\{d_H(f,f^*)>\epsilon_n\mid D_n\}>n^{-c_HM}\big]\le n^{-c_HM},\qquad \epsilon_n=\sqrt{M\log n/n}.$$
-**(plain English)** Except on data sets of probability at most $n^{-c_HM}$, the posterior gives at most that much
-probability to joint laws of $(x,y)$ farther than $\sqrt{M\log n/n}$ from the truth. No beta-min condition and no fixed
-eigenvalue floor are needed.
+**(math)** Assume A1–A6. There are fixed constants $c_H>0$, $M_0\ge1$ and $C_1>0$, depending only on $(s,A,L,c_\psi,\bar\kappa)$
+(with $a_0=b_0=0.01$ fixed), such that, for every fixed $M\ge M_0$ and all $n\ge n_0(M)$,
+$$P^*\Big[\,\Pi\big\{d_H(f,f^*)>\epsilon_n\ \ \text{or}\ \ |S|>s_0+C_1M\ \big|\ D_n\big\}>n^{-c_HM}\Big]\ \le\ n^{-c_HM},\qquad\epsilon_n=\sqrt{M\log n/n}.$$
+The constant $C_1$ can be taken to depend on $(s,A,c_\psi,\bar\kappa)$ only.
+Here $n_0(M)$ depends only on $M$, on the constants, and on the index $n_{C_qM+1}$ from which A4 and A5 hold on sets of
+at most $(C_qM+1)\log n$ predictors.
+**(plain English)** Except on data sets of total probability at most $n^{-c_HM}$, the posterior gives at most that much
+probability to (a) joint laws of $(x,y)$ farther than $\sqrt{M\log n/n}$ from the truth and (b) models with more than
+$C_1M$ predictors beyond the number of true ones. So posterior mass at least $1-n^{-c_HM}$ is on draws that meet both
+bounds: the posterior contracts at the rate $\sqrt{\log n/n}$, and the models it supports exceed the true model size by
+at most a fixed number of predictors, however many predictors there are. Part (b) bounds how many predictors are
+selected; it does not say that they are the true ones (Thm S treats their identities). No beta-min condition and
+no fixed eigenvalue floor are needed; what is asked is that no predictor is an exact or near-exact linear combination
+of a few others (A5). $s_0=0$ and arbitrarily small effects are covered.
 **Notes.** (1) The quantifier order is "for each fixed $M\ge M_0$, for $n\ge n_0(M)$" (packet §4). The source
 (W3-DIST Theorem A(i)) has one $n_0$ for all $M\le\sqrt n/\log n$, on the bounded-effects sub-class for which it is
 stated (old A6; v1.1); the paper does not claim that.
@@ -358,8 +371,15 @@ $\operatorname{Var}(x_{\mathcal C}^\top\beta^{\mathcal C})\le\operatorname{Var}(
 its floor is anchored at $S_0^{\mathcal C}$ and its effects are those of $\beta^{\mathcal C}=\beta^*_{\mathcal C}+\gamma$, in units of
 $\sigma_{\mathcal C}$; v1.1), i.e. with
 $(x_{\mathcal C},\beta^{\mathcal C},\sigma^2_{\mathcal C})$ in place of $(x,\beta^*,\sigma_*^2)$.
-- **(i)** The conclusion of Thm D holds for $\Pi(\cdot\mid D_n^{\mathcal C})$ with $f_0$ in place of $f^*$, and with
-  $s_{\mathcal C}$ in place of $s$ in the constants.
+- **(i)** The conclusion of Thm D holds for $\Pi(\cdot\mid D_n^{\mathcal C})$ with $f_0$ in place of $f^*$,
+  $S_0^{\mathcal C}$ in place of $S_0$, and $s_{\mathcal C}$ in place of $s$ in the constants. In full: there are fixed
+  $c_H>0$, $M_0\ge1$ and $C_1>0$, depending only on $(s_{\mathcal C},A,L,c_\psi,\bar\kappa)$, such that, for every fixed
+  $M\ge M_0$ and all $n\ge n_0(M)$,
+  $$P^*\Big[\,\Pi\big\{d_H(f,f_0)>\epsilon_n\ \ \text{or}\ \ |S|>|S_0^{\mathcal C}|+C_1M\ \big|\ D_n^{\mathcal C}\big\}>n^{-c_HM}\Big]\ \le\ n^{-c_HM}.$$
+  The constant $C_1$ can be taken to depend on $(s_{\mathcal C},A,c_\psi,\bar\kappa)$ only.
+  $n_0(M)$ is that of Thm D with the candidate-problem index $n_{C_qM+1}$, $C_q$ computed at $s_{\mathcal C}$. The size
+  threshold is centred at the actual size of the projected support (it may be 0); the bound $s_{\mathcal C}$ enters only the
+  constants.
 - **(ii)** Suppose also $1\le|S_0^{\mathcal C}|$ (so $s_{\mathcal C}\ge1$), and write
   $b^{\mathcal C}_j=|\beta^{\mathcal C}_j|\operatorname{sd}(x_j)/\sigma_{\mathcal C}$ (units of $\sigma_{\mathcal C}$, not $\sigma_*$).
   Fix $C_\beta>C_{\rm sel}(s_{\mathcal C},A)$. **(a)** If A7′(a) holds for the candidate problem, the conclusion of
@@ -373,9 +393,10 @@ $(x_{\mathcal C},\beta^{\mathcal C},\sigma^2_{\mathcal C})$ in place of $(x,\bet
 **(plain English)** If the measured candidates leave normal noise of constant variance behind (A9′), the candidate problem is itself a Gaussian
 linear model, with coefficients $\beta^{\mathcal C}$ and noise variance $\sigma^2_{\mathcal C}$. So Thm D and Thm S
 apply to it, each under its own hypotheses, and nothing more is claimed.
-(i) Under A10 and the candidate A3–A6, the posterior concentrates on joint laws of $(x_{\mathcal C},y)$ within
-$\sqrt{M\log n/n}$ of $f_0$, the law built from the best linear predictor from the candidates. This concerns the fitted
-law only: it says nothing about which candidates are selected, or about individual coefficients.
+(i) Under A10 and the candidate A3–A6, the conclusion of Thm D holds for the candidate problem: the fitted law of $(x_{\mathcal C},y)$ is within $\sqrt{M\log n/n}$ of $f_0$, the law built from
+the best linear predictor from the candidates, and the fitted models have at most $C_1M$ candidates more than that
+predictor uses. This bounds how many candidates are selected. It does not say which, and it says nothing about
+individual coefficients.
 (ii)(a) Under the candidate small-set floor A7′(a), every candidate whose projected effect $b^{\mathcal C}_j$ clears the
 threshold is included with posterior probability close to one. Nothing is claimed about excluding the other candidates.
 (ii)(b) If, in addition, every nonzero projected effect clears the threshold (candidate A7′(b)), the posterior
