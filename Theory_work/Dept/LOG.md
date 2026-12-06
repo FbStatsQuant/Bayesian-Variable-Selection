@@ -975,3 +975,8 @@
 ## 2026-12-04 — THEOREM 4 RESUMES (owner order via HQ; hold lifted for this task only)
 - Owner-designed proof pipeline (provers A/F → Sol → chooser/unify → council of 3 → judge → package; ≤ 4 rounds). Records on dept/theory-smcthm under Theory_work/Dept/smcthm/T4_PIPE/ (PIPE_STATE.md has seat task ids). Round 1 provers launched (28d38176). Desktop worktree BVS-wt/T4.
 - 2026-12-04 Theorem 4 pipeline closed: rounds 1–4 (IMPORTANT 25 → 4 → 1 → 1); paused at the 4-round limit; owner order: Prover-F resolved J4-1, no new round. Final proof in Theory_work/Dept/smcthm/THM4.md on dept/theory-smcthm 7eda85a2. All seats idle; Theory holds.
+
+## 2026-12-06 — status
+- Theorem 2 + Corollary 1: owner signed phase 2; HQ merged dept/theory-t2 into main (c796ce64). T2 team stood down (all 7 seats cancelled/settled).
+- Theorem 5: owner signed phase 1 (D-1(a); PathSearch dropped: L-38, L-42 withdrawn; u = 16; post-processing). Phase 2 running (dept/theory-t5).
+- Corollary 3: phase 1 round 2 running (dept/theory-cor3). B1 holding. T5 experiment: equicorrelated arm DROPPED (owner); grid = batch A + batch B.
