@@ -5,12 +5,12 @@ No Claude Personal seats.
 
 | seat | provider / model | task id |
 |---|---|---|
-| Prover-F | claudeAgent_claude_third claude-fable-5-2 high | node:delegated-task:command%3Amcp%3Aa0377483-24f2-44a5-8d79-ebc181dfb756%3Adelegate-task%3A31741d52-37f0-4463-adcf-0c6c07df8874 |
+| Prover-F | claude-personal claude-fable-5-2 high | node:delegated-task:command%3Amcp%3Aa0377483-24f2-44a5-8d79-ebc181dfb756%3Adelegate-task%3A31741d52-37f0-4463-adcf-0c6c07df8874 |
 | Prover-A | codex gpt-6.2-astra high | node:delegated-task:command%3Amcp%3Aa0377483-24f2-44a5-8d79-ebc181dfb756%3Adelegate-task%3A5da64076-7071-44b4-91a1-94968f7395f0 |
-| Council-Fable | claudeAgent claude-fable-5-2 high | node:delegated-task:command%3Amcp%3A3b1f2d69-5ca4-437a-b21e-58c599d2a82e%3Adelegate-task%3A2ae511ad-ab52-4857-b00f-54f2c7a0e001 |
+| Council-Fable | claude-personal claude-fable-5-2 high | node:delegated-task:command%3Amcp%3A3b1f2d69-5ca4-437a-b21e-58c599d2a82e%3Adelegate-task%3A2ae511ad-ab52-4857-b00f-54f2c7a0e001 |
 | Council-Astra | codex gpt-6.2-astra high | node:delegated-task:command%3Amcp%3A3b1f2d69-5ca4-437a-b21e-58c599d2a82e%3Adelegate-task%3A748db3de-ec4c-4a94-afe6-19d23bdb25a6 |
 | Council-Neon | antigravity gemini-4-neon high | node:delegated-task:command%3Amcp%3A3b1f2d69-5ca4-437a-b21e-58c599d2a82e%3Adelegate-task%3A71cc6c28-175b-46fe-a75d-4d6db3d15820 |
-| Judge | claudeAgent claude-fable-5-2 high (separate thread) | node:delegated-task:command%3Amcp%3A58895515-d3cf-4ed2-9422-e0fb33b6186c%3Adelegate-task%3A52bd7914-be47-4116-a0a5-b652fdc25de6 |
+| Judge | claude-personal claude-fable-5-2 high (separate thread) | node:delegated-task:command%3Amcp%3A58895515-d3cf-4ed2-9422-e0fb33b6186c%3Adelegate-task%3A52bd7914-be47-4116-a0a5-b652fdc25de6 |
 | Citation verifier | claudeAgent claude-sonnet-5-5 high | node:delegated-task:command%3Amcp%3A3b1f2d69-5ca4-437a-b21e-58c599d2a82e%3Adelegate-task%3A7cdcec56-62b4-42dd-8e28-c1568d872b6f |
 
 ## Log
@@ -29,3 +29,4 @@ No Claude Personal seats.
 - round 3: MERGED.md (A's text; (FG-H) separable in §7, statement without it); council fix-check + (FG-H) review launched.
 - round 3: council CF/CA/CN 3/3 FIXED each, (FG-H) ACCEPT x3, minors only (25d8a085); judge R3 asked (J2 closure, (FG-H) as NEW L-43 or not, minors, safe stop).
 - round 3: judge 0 IMPORTANT / 6 NITPICK; (FG-H) ACCEPTED as NEW L-43 (Note 5), in Part II; SAFE STOP, no round 4 (2a90b727). Ledger main 1ead10d3. PROPOSAL_FINAL (incorporation items 1–22) asked of Prover-F; then diff check + Haiku check (manager-verified, no council).
+- 2026-12-06 OWNER ORDER (via HQ): all Fable seats on Claude Personal (claude-personal, claude-fable-5-2, high); seat table updated; other seats unchanged.
