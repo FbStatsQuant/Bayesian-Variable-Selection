@@ -18,3 +18,4 @@ lead without HQ approval. Beta-min constant sharpening NOT in scope.
 - 2026-12-05: branch dept/theory-t2 from main c77da07d; round 1 brief.
 - provers launched.
 - 2026-12-05 owner: no new CP seats. Prover-F2 (CP) cancelled after writing its draft (kept as DRAFT_F_cp.md); fresh Fable 5.2 on Claude Third takes the seat and writes DRAFT_F.md from it.
+- round 1: DRAFT_F.md (Prover-F2 CT) in; merge → round1/MERGED.md.
