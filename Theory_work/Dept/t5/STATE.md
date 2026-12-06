@@ -38,3 +38,4 @@ Same seats for phases 1 and 2. Branches: `dept/theory-t5` (records), `dept/theor
 - 2026-12-06 OWNER ORDER (via HQ): all Claude Work children on Claude Personal (any model); seat table updated.
 - phase 2 R2: drafts A and F in; merge to Prover-F.
 - phase 2 R2: MERGED.md (A's Lemma M and (C.10), F's rest); council fix-check launched.
+- phase 2 R2: fix-checks CF 2+10/0, CA 14/0, CN 13/0 FIXED, 0 remarks; judge R2 asked.
