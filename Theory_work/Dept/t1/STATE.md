@@ -19,3 +19,4 @@ No experiment lead without HQ approval.
 - provers launched (council, judge, verifier spawned when first needed, all Claude seats on claude-personal).
 - round 1: drafts A and F in; merge to Prover-F.
 - round 1: MERGED.md (no mathematical disagreement; size clause |S|>s_0+C_1M; Cor 2(i) = Lemma D⁺); verifier + council launched.
+- round 1: CITE_VERIFY 16/16 VERIFIED; council CF 1/7, CA 0/4, CN 0/5 (important/minor; CF-1 Cor 2(i) vs Lemma D⁺ constant clause); judge launched.
