@@ -6,7 +6,7 @@ lead without HQ approval. Beta-min constant sharpening NOT in scope.
 
 | seat | provider / model | task id |
 |---|---|---|
-| Prover-F2 | claude-personal claude-fable-5-2 high | node:delegated-task:command%3Amcp%3A7c4102ee-531e-4237-9a04-f5ffbf5724bf%3Adelegate-task%3A1f7eb190-b0d1-452a-badb-d0773844d106 |
+| Prover-F2 | claudeAgent_claude_third claude-fable-5-2 high (replaced CP seat, owner 12-05) | node:delegated-task:command%3Amcp%3Ad88bb2bc-165d-4224-ac47-f47cec7d634a%3Adelegate-task%3A8e6d8d0a-9dee-47e5-8e57-f21dd7f8dbfa |
 | Prover-A2 | codex gpt-6.2-astra high | node:delegated-task:command%3Amcp%3A7c4102ee-531e-4237-9a04-f5ffbf5724bf%3Adelegate-task%3A4cdfca75-972d-4ceb-95cb-9305a99bd2e2 |
 | Council-Fable2 | claudeAgent_claude_third claude-fable-5-2 high | |
 | Council-Astra2 | codex gpt-6.2-astra high | |
@@ -17,3 +17,4 @@ lead without HQ approval. Beta-min constant sharpening NOT in scope.
 ## Log
 - 2026-12-05: branch dept/theory-t2 from main c77da07d; round 1 brief.
 - provers launched.
+- 2026-12-05 owner: no new CP seats. Prover-F2 (CP) cancelled after writing its draft (kept as DRAFT_F_cp.md); fresh Fable 5.2 on Claude Third takes the seat and writes DRAFT_F.md from it.
