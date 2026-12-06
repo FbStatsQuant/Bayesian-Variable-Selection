@@ -29,3 +29,4 @@ Same seats for phases 1 and 2. Branches: `dept/theory-t5` (records), `dept/theor
 - phase1b R2: MERGED.md (unified; ranking totality stated); council fix-check launched.
 - phase1b R2: fix-checks CF 5/5, CN 5/5 (L-40 confirmed), CA 4/5 (1 minor; L-40 confirmed); judge R2.
 - phase1b: Haiku LEDGER_CHECK CLEAN; PROPOSAL_FINAL.md; PHASE1_REPORT.md; WAITING for owner decisions (D-1, u, placement, PathSearch) and approval.
+- 2026-12-06 OWNER SIGNED phase 1: D-1(a), PathSearch dropped (L-38, L-42 withdrawn), u=16, post-processing. PHASE 2 started (≤ 4 rounds); routine milestones: no HQ messages.
