@@ -28,3 +28,4 @@ No Claude Personal seats.
 - round 3: drafts A and F in (F submits optional (FG-H) sub-family, with reversion list); merge to Prover-F.
 - round 3: MERGED.md (A's text; (FG-H) separable in §7, statement without it); council fix-check + (FG-H) review launched.
 - round 3: council CF/CA/CN 3/3 FIXED each, (FG-H) ACCEPT x3, minors only (25d8a085); judge R3 asked (J2 closure, (FG-H) as NEW L-43 or not, minors, safe stop).
+- round 3: judge 0 IMPORTANT / 6 NITPICK; (FG-H) ACCEPTED as NEW L-43 (Note 5), in Part II; SAFE STOP, no round 4 (2a90b727). Ledger main 1ead10d3. PROPOSAL_FINAL (incorporation items 1–22) asked of Prover-F; then diff check + Haiku check (manager-verified, no council).
