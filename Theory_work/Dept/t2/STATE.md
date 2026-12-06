@@ -26,3 +26,4 @@ lead without HQ approval. Beta-min constant sharpening NOT in scope.
 - round 2: drafts A2 and F2 in; merge to Prover-F2.
 - round 2: MERGED.md (unified; rounding fixes c_max ≤ 7.71, G ≥ 85 — L-07 note 2 says 86, for the judge); council fix-check launched.
 - round 2: fix-checks CF 5/5, CN 5/5, CA 4/5 (J1-5 two minor numerical qualifications); Judge2 round 2.
+- phase 1: Haiku LEDGER_CHECK CLEAN; PHASE1_REPORT.md; WAITING for owner.
