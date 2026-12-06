@@ -18,3 +18,4 @@ No Claude Personal seats. Final proposal → `Theory_work/Dept/t5u/PROPOSAL.md`.
 - round 1: lead + co-author AGREE; PROPOSAL.md committed 5c64a901; verifier and council launched in parallel.
 - round 1: council reviews (CA 7/5, CF 5/5, CN 7/3 self-marked); CITE_VERIFY 89cbc223; Opus judge launched.
 - round 1: Opus judge IMPORTANT 27 / NITPICK 5 → J1-1..J1-15; PACKAGE.md to the pair for round 2.
+- round 2: pair AGREE (all 15 fixes); round2/PROPOSAL.md; council fix-check launched.
