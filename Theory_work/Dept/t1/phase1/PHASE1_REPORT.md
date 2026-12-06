@@ -1,4 +1,6 @@
-# Theorem 1 (density): phase 1 report — SAFE STOP, for HQ sign-off (HQ + two advisers)
+# Theorem 1 (density): phase 1 report — SIGNED
+
+**Signed by HQ under owner delegation 12-06, advisers Fable AGREE / Astra AGREE.** Carry-forwards: line-check the §3.6 example in phase 2 (do not delete; best defence of A5); pinned proof files are not edited in place (O-8); paper: $C_1M\ge528$ is a proof artefact (or omit the number), A5's known limits belong in the paper, O-11 ($p=10^6$ design unread).
 
 **Final proposal:** `Theory_work/Dept/t1/phase1/PROPOSAL_FINAL.md` (dept/theory-t1). **Rounds used:** 2 of 5.
 - **Statement change (the only one):** the posterior event of Theorem 1 gains "or $|S|>s_0+C_1M$"; Corollary 2(i) the same

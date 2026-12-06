@@ -27,3 +27,4 @@ No experiment lead without HQ approval.
 - round 2: fix-checks CF/CA/CN 12/0 FIXED each, 0 remarks; judge R2 asked.
 - round 2: judge 11/11 closed; SAFE STOP. PROPOSAL_FINAL (7 edits) asked of Prover-F; then Haiku; report to HQ.
 - phase 1: Haiku check FAIL(1) → judge HAIKU_RULING: reference not a use, CLEAN; PHASE1_REPORT; SAFE STOP; report to HQ.
+- 2026-12-06: phase 1 SIGNED by HQ under owner delegation (Fable AGREE / Astra AGREE). PHASE 2 started (cap 4); brief to both provers. Carry-forwards in PHASE1_REPORT.
