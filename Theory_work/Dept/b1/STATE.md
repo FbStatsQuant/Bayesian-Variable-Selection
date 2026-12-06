@@ -7,9 +7,9 @@ No Claude Personal seats.
 |---|---|---|
 | Prover-F | claudeAgent_claude_third claude-fable-5-2 high | node:delegated-task:command%3Amcp%3Aa0377483-24f2-44a5-8d79-ebc181dfb756%3Adelegate-task%3A31741d52-37f0-4463-adcf-0c6c07df8874 |
 | Prover-A | codex gpt-6.2-astra high | node:delegated-task:command%3Amcp%3Aa0377483-24f2-44a5-8d79-ebc181dfb756%3Adelegate-task%3A5da64076-7071-44b4-91a1-94968f7395f0 |
-| Council-Fable | claudeAgent claude-fable-5-2 high | |
-| Council-Astra | codex gpt-6.2-astra high | |
-| Council-Neon | antigravity gemini-4-neon high | |
+| Council-Fable | claudeAgent claude-fable-5-2 high | node:delegated-task:command%3Amcp%3A3b1f2d69-5ca4-437a-b21e-58c599d2a82e%3Adelegate-task%3A2ae511ad-ab52-4857-b00f-54f2c7a0e001 |
+| Council-Astra | codex gpt-6.2-astra high | node:delegated-task:command%3Amcp%3A3b1f2d69-5ca4-437a-b21e-58c599d2a82e%3Adelegate-task%3A748db3de-ec4c-4a94-afe6-19d23bdb25a6 |
+| Council-Neon | antigravity gemini-4-neon high | node:delegated-task:command%3Amcp%3A3b1f2d69-5ca4-437a-b21e-58c599d2a82e%3Adelegate-task%3A71cc6c28-175b-46fe-a75d-4d6db3d15820 |
 | Judge | claudeAgent claude-fable-5-2 high (separate thread) | |
 | Citation verifier | claudeAgent claude-sonnet-5-5 high | node:delegated-task:command%3Amcp%3A3b1f2d69-5ca4-437a-b21e-58c599d2a82e%3Adelegate-task%3A7cdcec56-62b4-42dd-8e28-c1568d872b6f |
 
@@ -18,3 +18,4 @@ No Claude Personal seats.
 - round 1: drafts A and F in; merge to Prover-F → round1/MERGED.md.
 - round 1: MERGED.md (Prover-F): Cor 2G = Part I (R1,R2; restricted posterior) + Part II (C or R; method's posterior); options §6.1; ledger: CHANGES L-09→A9″, NEW R1,R2,C,R, CHANGES L-07 (κ>1); 17 literature items → verifier.
 - round 1: CITE_VERIFY (13 read: 10 verified as stated, some partial/not verified; 4 UNREACHABLE → owner); findings: sharp-constant ϰ not supported by items 2/3; Hanson–Wright needs independence; (R1) lacks clean literature. Council launched.
+- round 1: council reviews (CA 9/4, CN 7/2, CF 4/7 self-marked); judge launched.
