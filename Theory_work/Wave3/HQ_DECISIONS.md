@@ -1152,3 +1152,6 @@ Pipeline: 4 rounds; important remarks 25 → 4 → 1 → 1; no false inequality 
 - Phase 1 checks the credibility of the ideal-algorithm assumptions and engine conformance. Phase 2 runs only if something changes.
 - The Theorem 4 team owns the shared ideal-algorithm ledger rows; Theorem 5 cites them.
 - Theorem 4 has its own gates and signature. Theorem 5 keeps priority: if usage runs short, the Theorem 4 team pauses first. Branch dept/theory-t4.
+
+## 2026-12-05 — Owner approves Theorem 4 phase 1; phase 2 starts
+Phase 1 reached a safe stop in 2 of 5 rounds: 12 assumptions, all passed on the Fundamental route (exact arithmetic and ideal random numbers are stated as idealisations), with v3 conformance checked at method-v3.1.1-listpip. The 1M engine is not covered. Phase 2, capped at 4 rounds, proves the new part-3 lemma, the pooled tail, part 5 under random calibration, and writes out the complete proof. Report: dept/theory-t4 4d0c052d.
