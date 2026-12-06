@@ -1,4 +1,4 @@
-VERDICT: REVISIT for citations and pins only. 20 edits to COR3.md, listed below. No statement, assumption or mathematics changes. Ledger: none.
+VERDICT: REVISIT for citations and pins only. 20 edits to COR3.md, listed below, citing [LS] v1.2 (addendum, §3a). No statement, assumption or mathematics changes. Ledger: none.
 
 # Corollary 3: REVISIT after the signature of Theorem 1 + Corollary 2(i) (judge ruling)
 
@@ -53,10 +53,15 @@ holds for outer probabilities, so the reading of $P^*$ in [T1] C.7 item 2(d) pas
 
 > with the edits of §5 and §7 of `phase2/round2/JUDGE_RULINGS.md` and the edits of `Dept/cor3/REVISIT_T1.md`, and no other.
 
-**R-4 (label key, l.14–15).** Old: "L-SCALE = `Dept/wave2/shared/L-SCALE.md`. **Theorem 3** = Thm M of [LS];
+**R-4 (label key, l.12 and l.14–15).**
+(a) l.12. Old: "[LS] = `Dept/wave1_plan/LOCKED_STATEMENTS.md` (v1.1)." New:
+
+> [LS] = `Dept/wave1_plan/LOCKED_STATEMENTS.md` (v1.2; it differs from v1.1 only in Thm D and Cor M1(i), which gain the signed model-size clause).
+
+(b) l.14–15. Old: "L-SCALE = `Dept/wave2/shared/L-SCALE.md`. **Theorem 3** = Thm M of [LS];
 **Corollary 2** = Cor M1 of [LS], with A9′." New:
 
-> [T1] = `Dept/t1/THM1.md` (Theorem 1 and Corollary 2(i), signed 2026-12-06). **Theorem 3** = Thm M of [LS]; **Corollary 2(i)** = Corollary 2(i) of [T1], §1.3 (Cor M1(i) of [LS] with the model-size clause added); **Corollary 2(ii)** = Cor M1(ii) of [LS], with A9′.
+> [T1] = `Dept/t1/THM1.md` (Theorem 1 and Corollary 2(i), signed 2026-12-06). **Theorem 3** = Thm M of [LS]; **Corollary 2(i)** = Corollary 2(i) of [T1], §1.3, locked as Cor M1(i) in [LS] v1.2; **Corollary 2(ii)** = Cor M1(ii) of [LS], with A9′.
 
 **R-5 (l.17).** Old: "Part A is the signed text, copied by script." New:
 
@@ -64,12 +69,12 @@ holds for outer probabilities, so the reading of $P^*$ in [T1] C.7 item 2(d) pas
 
 **R-6 (pins, l.21–27).** Replace the whole paragraph, from "**Inputs as locked at [LS] v1.1" to "Part I for Lemma M0.", by:
 
-> **Inputs: Theorem 3 = Thm M and Corollary 2(ii)(b) = Cor M1(ii)(b), as locked at [LS] v1.1; Corollary 2(i) as signed in [T1] (§1.3, with §1.5 note 2; main `330e884d`; file sha256 `53242f532df05446` @ `1a490eb3`). A change to one of these statements marks Corollary 3 REVISIT.** A change to [T1] outside §1.1–§1.3 and note 2 (its status line, for example) does not.
+> **Inputs: Theorem 3 = Thm M and Corollary 2(ii)(b) = Cor M1(ii)(b), as locked at [LS] v1.2 (both unchanged from v1.1); Corollary 2(i) as signed in [T1] (§1.3, with §1.5 note 2; main `330e884d`; file sha256 `53242f532df05446` @ `1a490eb3`) and locked as Cor M1(i) in [LS] v1.2. A change to one of these statements marks Corollary 3 REVISIT.** A change to [T1] outside §1.1–§1.3 and note 2 (its status line, for example) does not.
 > Also consumed, as checked lemmas at these pins: [DES] v1.1 §3 (`7574af0fb7d0be6d` @ `97b9b890`); [SC] (1)(a), (1)(c), (2)(c) (`a24fa9fec91f7b1d` @ `3def1282`); [HL] §4 (`d37295316eda3ac8` @ `386c1992`); [PM] Lemma M0 and Lemma R-M1(a) (`92a063a7dd52b1b4` @ `97b9b890`); [PD] Lemma D-3.1(b) (`917441014785cc60` @ `97b9b890`). A change to one of them marks the part that uses it REVISIT: C.7 for [DES] and [PD]; C.3, C.5, C.7 and C.9 for [SC]; C.4 and C.6 for [HL]; Part I for Lemma M0; C.8 for Lemma R-M1(a).
 
 **R-7 (l.35).** After the line "Text-only edit at sign-off: §1.5 note 3 (lower bound, now proved by Proposition SH)" add the line:
 
-> Text-only edits at the REVISIT after Theorem 1 (citation only; `Dept/cor3/REVISIT_T1.md`): §0, first line "For the owner"; §1.3 (II-a), first sentence; §1.7, row (II-a), first sentence of the third cell.
+> Text-only edits at the REVISIT after Theorem 1 (citation only; `Dept/cor3/REVISIT_T1.md`): §0, first line "For the owner"; §1.3 (II-a), first sentence; §1.7, row (II-a), first two sentences of the third cell.
 
 **R-8 (Part A heading, l.37, and §0, l.53–55).**
 (a) Heading. Old: "cross-references to §2.3 and §3.4 inside Part A are to `phase1/PROPOSAL_FINAL.md`; Lemma D⁺ is quoted in C.6)". New:
@@ -84,13 +89,21 @@ holds for outer probabilities, so the reading of $P^*$ in [T1] C.7 item 2(d) pas
 
 > Let $c_H$, $M_0$ and $C_1$ be constants of Corollary 2(i), with $C_1$ depending only on $(s_{\mathcal C},A,c_\psi,\bar\kappa)$.
 
-**R-10 (§1.7, row (II-a), l.219).** Old: "Lemma D⁺ read in coefficient units through Lemma HL." New:
+**R-10 (§1.7, row (II-a), third cell, l.219).**
+(a) Old: "Lemma D⁺ read in coefficient units through Lemma HL." New:
 
 > Corollary 2(i) read in coefficient units through Lemma HL.
 
+(b) Old: "[LS] says of Cor M1(i): "it says nothing about … individual coefficients"." New:
+
+> Its plain English ([T1] §1.4; locked as Cor M1(i) in [LS] v1.2) says: "it says nothing about individual coefficients".
+
+The quoted words are those of signed [T1] §1.4. The v1.1 sentence that the old text quoted is one of the two [LS]
+passages that v1.2 changes, so the quotation moves to the signed text.
+
 **R-11 (C.6, l.563–594).** Replace everything from the line "> **Lemma D⁺ (density and model size; …" to the end of derivation item 4 ("…so the bound of Step 5 holds for $\mathrm{Bad}_t$ itself.)") by:
 
-> > **Input: Corollary 2(i)** ([T1] §1.3, display (2); signed). Under the hypotheses above there are fixed $c_H>0$,
+> > **Input: Corollary 2(i)** ([T1] §1.3, display (2); signed; locked as Cor M1(i) in [LS] v1.2). Under the hypotheses above there are fixed $c_H>0$,
 > > $M_0\ge1$ and $C_1>0$, depending only on $(s_{\mathcal C},A,L,c_\psi,\bar\kappa)$, with $C_1$ depending on
 > > $(s_{\mathcal C},A,c_\psi,\bar\kappa)$ only, such that, for every fixed $M\ge M_0$ and all $n\ge n_0(M)$,
 > > $$P^*\Big[\,\Pi\big\{d_H(f,f_0)>\epsilon_n\ \ \text{or}\ \ |S|>|S_0^{\mathcal C}|+C_1M\ \big|\ D_n^{\mathcal C}\big\}>n^{-c_HM}\Big]\ \le\ n^{-c_HM}.$$
@@ -116,7 +129,7 @@ The display is display (2) of [T1] §1.3, copied without its tag.
 **R-14 (Part D, l.1046–1048, 1053, 1054).**
 (a) Replace the three rows "Corollary 2(i), Corollary 2(ii)(a)", "**Lemma D⁺**" and "L-SCALE §3 items 4–6" by the two rows:
 
-> | Corollary 2(i) ([T1] §1.3, display (2); §1.5 note 2) | input from another theorem | used in C.6, conclusion only |
+> | Corollary 2(i) ([T1] §1.3, display (2); §1.5 note 2; [LS] v1.2 Cor M1(i)) | input from another theorem | used in C.6, conclusion only |
 > | Corollary 2(ii)(a) | — | conclusion not used |
 
 (b) Row [PM] Lemma R-M1. New:
@@ -144,7 +157,7 @@ The display is display (2) of [T1] §1.3, copied without its tag.
 **R-19 (Part G, l.1184–1191).**
 (a) Old: "**Inputs from other theorems** (as locked at [LS] v1.1): Thm M(i) in C.4; Thm M(ii) in C.5; Cor M1(ii)(b) in C.7." New:
 
-> **Inputs from other theorems.** As locked at [LS] v1.1: Thm M(i) in C.4; Thm M(ii) in C.5; Cor M1(ii)(b) in C.7. As signed in [T1]: Corollary 2(i) (§1.3, display (2); §1.5 note 2) in C.6.
+> **Inputs from other theorems.** As locked at [LS] v1.2 (unchanged from v1.1): Thm M(i) in C.4; Thm M(ii) in C.5; Cor M1(ii)(b) in C.7. As signed in [T1] and locked as Cor M1(i) in [LS] v1.2: Corollary 2(i) (§1.3, display (2); §1.5 note 2) in C.6.
 
 (b) Delete the line "**Pinned lemma.** Lemma D⁺, source as quoted in C.6." and the blank line after it.
 (c) In "Checked lemmas of the repository": delete "`Dept/wave2/shared/L-SCALE.md` §3 items 4–6; ", and "Lemma R-M1(a)–(d)" becomes "Lemma R-M1(a)".
@@ -154,9 +167,36 @@ the sentence changes: Part B, rows A9′, A3 and A5 (l.228, 230, 232); C.6 Step 
 616); C.6 "Standardised coefficients" (l.629); C.6 "Constants" (l.631); C.6 "Where the hypotheses enter", twice
 (l.637, 639); Part E, "Constants" (l.1104).
 
-**Not edited:** `phase1/PROPOSAL_FINAL.md` and the files under `phase2/` (records of the signature); [LS]; `THM1.md`.
+**Not edited by this REVISIT:** `phase1/PROPOSAL_FINAL.md` and the files under `phase2/` (records of the signature);
+`THM1.md`; [LS] (its v1.2 is written by its own owner and lands on main first, §3a).
 The sentence "The names B1 and B2 inside [DES] and [PD] are the W3-DIST bridge lemmas" stays. C.7 keeps its citation
 of [PD] Lemma D-3.1(b), and C.8 its citation of [PM] Lemma R-M1(a).
+
+## 3a. Addendum: [LS] v1.2 (manager's note of 2026-12-06, after HQ approved it)
+
+HQ approved `LOCKED_STATEMENTS.md` v1.2: Thm D and Cor M1(i) gain the signed model-size clause, and nothing else
+changes. It lands on main before the `COR3.md` edits, in the same bundle. I wrote this section before v1.2 was on
+main (main `82dfc41c` still has v1.1, sha256 `750278434503e4d0`), so I have not read it; item 8 of §5 checks it.
+
+**What changed in the edit list above.** Seven texts now cite [LS] v1.2: R-4(a) (new: the version in the label key),
+R-4(b), R-6, R-10(b) (new), R-11, R-14(a) and R-19(a). The count stays at 20 edits. Still citations only.
+
+**Where `COR3.md` cites the lock, and what happens to each.**
+
+| Citation of [LS] in `COR3.md` | Changed by v1.2? | Edit |
+|---|---|---|
+| Cor M1(i), as the input of (II-a) (header, C.6, Parts D and G) | yes: the size clause | cited as [T1] §1.3 and [LS] v1.2 Cor M1(i): R-4(b), R-6, R-11, R-14(a), R-19(a) |
+| Cor M1(i), plain-English quotation in §1.7 (l.219) | yes | R-10(b): the quotation is taken from signed [T1] §1.4 |
+| Thm D (l.1075, "[LS] Thm D") | yes | already replaced by [T1] §1.3 in R-15; no [LS] citation is left there |
+| Thm M(i), (ii); Cor M1(ii), (ii)(b); §0; §1; Thm S note 5; the remark after A9′; "candidate form … as in [LS] Cor M1" (hypotheses) | no | none. They read at v1.2 through the label key (R-4(a)) |
+
+**Does any `COR3.md` pin to [LS] change?** `COR3.md` holds no hash of [LS]; it cites [LS] by version only. So no
+hash changes. The version label changes from v1.1 to v1.2 in three places: the label key (R-4(a)), the inputs line
+(R-6) and Part G (R-19(a)). I add no hash for [LS]: the inputs line is a rule on statements, and the statements of
+Theorem 3 and Corollary 2(ii)(b) are the same at both versions.
+
+**Order.** Prover-F applies the list only after v1.2 is on main. If v1.2 turns out to change anything outside Thm D
+and Cor M1(i) that `COR3.md` cites (item 8 of §5), stop and return to me before editing.
 
 ## 4. Ledger
 
@@ -187,5 +227,15 @@ mathematics.
 7. **Ledger.** Items 6.1–6.3 of `phase2/round2/JUDGE_RULINGS.md` again: the ten row texts of Part B equal the
    ledger's; tags are L-01 … L-10 only (and "L-28 onward" in the header); each of the ten rows names "Corollary 3"
    with its qualifier. "cand." for "candidate form" is not a difference.
+
+8. **[LS] v1.2.** (a) The header of `Dept/wave1_plan/LOCKED_STATEMENTS.md` at the commit checked says v1.2.
+   (b) Every hunk of its diff against v1.1 (`97b9b890`, sha256 `750278434503e4d0`) lies in the header and change
+   history, in Thm D, or in Cor M1(i) (statement, plain English, notes of these two items, and a table row that
+   names them). No hunk touches §0, A1–A10, Thm M, Cor M1(ii), Thm S or the remark after A9′. (c) The display of
+   Cor M1(i) in v1.2 equals display (2) of `THM1.md` §1.3 up to markup. (d) In `COR3.md` the string "[LS] v1.1" does
+   not occur; "(v1.1)" remains only after [PD] and [DES]. A failure of (b) or (c) is a finding about [LS]: report
+   it to the manager, who returns it to the judge before `COR3.md` is edited.
+
+In item 3, R-10 now has two new texts, (a) and (b). In item 1, R-4 has two parts.
 
 A difference in markup only (line breaks, table escapes) is reported as markup and is not a failure.
