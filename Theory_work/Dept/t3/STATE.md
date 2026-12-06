@@ -40,3 +40,4 @@ phase 1 ≤ 5, phase 2 ≤ 4. Signatures: HQ + two HQ advisers. No experiment le
 - phase 2: THM3.md final (969c92d3; E0, E1, N1–N6); Haiku ledger check launched; LS v1.3 being drafted in parallel (T1 Prover-F).
 - phase 2: Haiku CLEAN after judge ruling; PHASE2_REPORT; SAFE STOP; report to HQ (LS v1.3 bundle in progress).
 - 2026-12-07 (HQ record): THEOREM 3 + COROLLARY 2 SIGNED by HQ under owner delegation (Fable AGREE / Astra AGREE). Merge bundled with LS v1.3 (judge scope check + Haiku), Cor 3 header line, seed labels, Note 7 extended. Then all proof teams stand down.
+- final bundle: Haiku BUNDLE_CHECK 5 PASS + 1 FLAG (ledger line named the signed report commit, not the THM3 commit) → line now names both (969c92d3 THM3.md; signed at a130a434). Merging to main.
