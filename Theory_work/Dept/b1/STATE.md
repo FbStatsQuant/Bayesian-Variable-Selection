@@ -5,8 +5,8 @@ No Claude Personal seats.
 
 | seat | provider / model | task id |
 |---|---|---|
-| Prover-F | claudeAgent_claude_third claude-fable-5-2 high | |
-| Prover-A | codex gpt-6.2-astra high | |
+| Prover-F | claudeAgent_claude_third claude-fable-5-2 high | node:delegated-task:command%3Amcp%3Aa0377483-24f2-44a5-8d79-ebc181dfb756%3Adelegate-task%3A31741d52-37f0-4463-adcf-0c6c07df8874 |
+| Prover-A | codex gpt-6.2-astra high | node:delegated-task:command%3Amcp%3Aa0377483-24f2-44a5-8d79-ebc181dfb756%3Adelegate-task%3A5da64076-7071-44b4-91a1-94968f7395f0 |
 | Council-Fable | claudeAgent claude-fable-5-2 high | |
 | Council-Astra | codex gpt-6.2-astra high | |
 | Council-Neon | antigravity gemini-4-neon high | |
