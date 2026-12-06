@@ -35,3 +35,4 @@ No experiment lead without HQ approval.
 - phase 2: THM1.md final (1a490eb3; E0, N1–N10); Haiku ledger check launched.
 - phase 2: Haiku LEDGER_CHECK 0 FAIL / 1 FLAG (item 5: two header phrases added at the manager's instruction); judge asked to accept or strike.
 - phase 2: judge HAIKU_RULING (phrases accepted; CLEAN); PHASE2_REPORT; SAFE STOP; report to HQ.
+- 2026-12-06: SIGNED by HQ under owner delegation (Fable AGREE / Astra AGREE); merged to main 330e884d. HQ: outer-probability convention once in the paper (+ Borel remark), all five theorems; Writing sentence "A5 cannot be dropped from Theorem 1"; D.3(iv) sentence (post-signature text fix, Prover-F); Lean delta held (owner gates Lean); ledger users cells by judge ruling; Cor 3 REVISIT (citations and pins) started.

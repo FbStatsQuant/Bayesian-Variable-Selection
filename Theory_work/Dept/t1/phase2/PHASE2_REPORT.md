@@ -25,7 +25,7 @@ owner delegation 2026-12-06 (advisers Fable AGREE / Astra AGREE).
    Lean delta (Part I, L-Δ1…L-Δ10) goes to the Lean Department.
 6. Still unread: the $p=10^6$ design specification (G-7), for the paper's sentence on the designs.
 
-**Paper (carry-forward, judge's exact sentence for Writing):** "A5 cannot be dropped. If all $p=n$ predictors are
+**Paper (carry-forward, judge's exact sentence for Writing):** "A5 cannot be dropped from Theorem 1 (only the size clause is shown to fail). If all $p=n$ predictors are
 copies of one standard normal variable and there is no signal, A1–A4 and A6 hold, yet every fixed model size $k\ge1$
 keeps posterior probability of exact order $n^{-1/2}$, so the size bound fails at every level with $c_HM>\tfrac12$. In
 that example the posterior still puts mass $1-O_P(n^{-1/2})$ on the true, empty model." Not to be written: that a
@@ -35,3 +35,9 @@ code check. From phase 1: $C_1M\ge528$ is a proof artefact (not sharp); A5's kno
 dummy sets, compositional parts) belong in the paper.
 
 At signature: status → SIGNED; merge to main as for Theorem 2, Corollary 3 and Corollary 2G.
+
+**Signed 2026-12-06** by HQ under owner delegation (advisers Fable AGREE / Astra AGREE); merged to main `330e884d`.
+HQ at signature: (i) measurability, for all five theorems: the paper states the outer-probability convention once, in the
+setting, with one supplement remark that the events are Borel; no per-theorem proofs; Theorem 5 keeps its reading (R-B).
+(ii) Writing sentence begins "A5 cannot be dropped from Theorem 1" (corrected above). (iii) D.3(iv) gets one sentence on
+non-unique representations without A5 (post-signature text fix). (iv) Lean delta L-Δ1…L-Δ10 held until the owner reopens Lean.
