@@ -30,3 +30,4 @@ phase 1 ≤ 5, phase 2 ≤ 4. Signatures: HQ + two HQ advisers. No experiment le
 - round 2: fix-checks CA 19/0, CF 19/0 (+1 minor, F-1 parenthesis wording), CN 19/0; judge R2 asked.
 - round 2: judge — all closed; SAFE STOP (no round 3). F-1 accepted with "The"/"Then the" correction; F-2 lock lead wins (edit in §1.4(i)). Manager ACCEPTS the edit-list exception for these two signed-text edits (council saw both texts; no hypothesis/conclusion/note touched; status paragraph names them; Haiku compares). PROPOSAL_FINAL (9 edits) asked of Prover-F; then Haiku; report.
 - phase 1: PROPOSAL_FINAL (8769ef89; nine items); Haiku ledger check launched.
+- phase 1: Haiku CLEAN after judge ruling (non-use statement accepted); PHASE1_REPORT; SAFE STOP; report to HQ.
