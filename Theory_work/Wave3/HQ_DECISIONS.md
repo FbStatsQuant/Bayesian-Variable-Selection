@@ -1171,3 +1171,6 @@ B1 is Corollary 2 without Gaussian residuals (drop A9′): find the properties t
 
 ## 2026-12-06 — Theorem 2 + Corollary 1: phase 1 signed, phase 2 started
 Owner signed phase 1 (dept/theory-t2 6a09f958; rows L-01–L-07 passed). Phase 2 (formal proof) ordered to the Theory Department: same agents, statement and rows frozen, 4-round cap, report at safe stop or cap. B1 holding; T5 provers parked.
+
+## 2026-12-06 — Theorem 5: form adopted, phase 1 restarted
+Owner adopted the new form: Theorem T + Theorem C (main), Corollary S labelled, old visit result as a conditional corollary under (V½); no engine option; sampler and Theorem 4 untouched. Phase 1 restarted in parallel with the Theorem 2 proof. Seats: parked Prover-F (Fable CP, owner's explicit choice) + Prover-A (Astra); council Fable CT / Astra / Neon; judge Fable CW; verifier Sonnet.
