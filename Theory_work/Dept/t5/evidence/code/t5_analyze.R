@@ -25,6 +25,12 @@ args <- commandArgs(TRUE); runs <- args[1]; out <- args[2]; extf <- if (length(a
 code_dir <- normalizePath(dirname(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])))
 dir.create(out, recursive = TRUE, showWarnings = FALSE)
 tasks <- utils::read.delim(file.path(code_dir, "tasks.tsv"), stringsAsFactors = FALSE)
+# Owner decision 2026-12-06: the equicorrelated arm is dropped ("equi arm not run: infeasible under the shipped start
+# law (probe 3120679: n=200 ≈20 h/fit, n=500 >100 h, n=1000 weeks); method limitation on strongly correlated designs,
+# for the paper"). Its 150 planned tasks are excluded from the attempt table and its gates (E1 equi cells, E2a) are
+# reported as "not run (owner decision)", never as non-delivered attempts.
+DROPPED_ARMS <- "equi"
+tasks <- tasks[!tasks$arm %in% DROPPED_ARMS, ]
 include_dry <- identical(Sys.getenv("T5_INCLUDE_DRY"), "1")   # tests only: dry runs (rep > 50) mapped onto rep - 50
 
 U50 <- function(x, k = 50) if (x >= k) 1 else stats::qbeta(0.95, x + 1, k - x)   # one-sided exact upper bound
@@ -129,8 +135,10 @@ if (nrow(eq) == 3) {
   G$E2a_verdict[G$arm == "equi" & !ok_mean & G$E2a_verdict %in% "PASS"] <- "FAIL"
 }
 utils::write.table(G, file.path(out, "gates.tsv"), sep = "\t", quote = FALSE, row.names = FALSE)
-disp <- c(N1_E1 = if (all(G$E1_verdict[G$arm %in% c("main", "equi")] == "PASS")) "PASSED" else "NOT PASSED",
-          N2 = if (all(G$E2a_verdict[G$arm == "equi"] == "PASS") && all(G$E2b_verdict[G$arm == "main"] %in% c("PASS", "not assessable"))) "PASSED" else "NOT PASSED",
+disp <- c(N1_E1_main = if (all(G$E1_verdict[G$arm == "main"] == "PASS")) "PASS in all 6 main cells" else "NOT PASSED",
+          E1_equi = "not run (equi arm dropped, owner decision 2026-12-06)",
+          E2a = "not run (equi arm dropped, owner decision 2026-12-06)",
+          E2b_main = if (all(G$E2b_verdict[G$arm == "main"] %in% c("PASS", "not assessable"))) paste0("no failure (", sum(G$E2b_verdict[G$arm == "main"] == "PASS"), " PASS, ", sum(G$E2b_verdict[G$arm == "main"] == "not assessable"), " not assessable)") else "NOT PASSED",
           C0 = if (any(G$C0_verdict[G$arm == "snr1"] %in% "FAIL")) "FAILED (E1/E2 not accepted until explained)" else "no failure")
 writeLines(sprintf("%s\t%s", names(disp), disp), file.path(out, "dispositions.tsv"))
 print(G[, intersect(c("cell_id", "delivered", "n_piub_q", "n_piub_h", "E1_x", "E1_verdict", "E2a_x", "E2a_verdict", "E2b_x", "E2b_verdict", "C0_x", "C0_verdict"), names(G))])

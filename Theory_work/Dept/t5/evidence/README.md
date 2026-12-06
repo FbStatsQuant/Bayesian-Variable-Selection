@@ -57,7 +57,9 @@ voids the case). The visit log must pass `t5_visit_checks()` (internal consisten
 
 Results: `logging_validation/` (one report per platform).
 
-## 3. Grid (FIXED by the owner; 550 fits; never p = 10^6)
+## 3. Grid (FIXED by the owner; 550 fits planned; never p = 10^6)
+
+**Owner decision 12-06: the equicorrelated arm is dropped** ("equi arm not run: infeasible under the shipped start law (probe 3120679: n=200 ≈20 h/fit, n=500 >100 h, n=1000 weeks); method limitation on strongly correlated designs, for the paper"). The run grid is main + SNR1: 400 fits (tasks 1-400).
 
 `code/tasks.tsv` (task id = Slurm array index), from `code/t5_make_tasks.R`.
 
