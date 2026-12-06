@@ -1155,3 +1155,6 @@ Pipeline: 4 rounds; important remarks 25 → 4 → 1 → 1; no false inequality 
 
 ## 2026-12-05 — Owner approves Theorem 4 phase 1; phase 2 starts
 Phase 1 reached a safe stop in 2 of 5 rounds: 12 assumptions, all passed on the Fundamental route (exact arithmetic and ideal random numbers are stated as idealisations), with v3 conformance checked at method-v3.1.1-listpip. The 1M engine is not covered. Phase 2, capped at 4 rounds, proves the new part-3 lemma, the pooled tail, part 5 under random calibration, and writes out the complete proof. Report: dept/theory-t4 4d0c052d.
+
+## 2026-12-05 — Theorem 4 SIGNED by the owner and merged to main (b3f55584)
+Protocol run: phase 1 took 2 rounds and phase 2 took 2 rounds. Final proof: Theory_work/Dept/t4/THM4.md. 12 assumptions, all passed (Fundamental). New Lemma 9: particles needed grow like M_n, not M_n². Scope: the v3 engine with exact arithmetic; the 1M engine and finite precision are outside. The ledger check flagged two cross-reference fixes, which the judge ruled editorial.
