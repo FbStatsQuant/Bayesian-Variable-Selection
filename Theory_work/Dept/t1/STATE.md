@@ -29,3 +29,4 @@ No experiment lead without HQ approval.
 - phase 1: Haiku check FAIL(1) → judge HAIKU_RULING: reference not a use, CLEAN; PHASE1_REPORT; SAFE STOP; report to HQ.
 - 2026-12-06: phase 1 SIGNED by HQ under owner delegation (Fable AGREE / Astra AGREE). PHASE 2 started (cap 4); brief to both provers. Carry-forwards in PHASE1_REPORT.
 - phase 2 round 1: drafts A (1a83290b) and F (c0c97ef7) in; merge to Prover-F.
+- phase 2 round 1: MERGED.md (a173de90; no disagreement; A's Lemma C.3a joint bound; §3.6 two-sided, n≥3); council full review launched.
