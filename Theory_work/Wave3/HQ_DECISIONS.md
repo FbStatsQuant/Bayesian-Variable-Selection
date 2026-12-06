@@ -1183,3 +1183,8 @@ Owner signed the phase-2 proof (Theory_work/Dept/t2/THM2.md); dept/theory-t2 mer
 
 ## 2026-12-06 — B1: option A chosen
 Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round 3), existing seats; phase 2 only on the owner's signature.
+- 2026-12-06. **OWNER DELEGATION:** for all current theorems, phase-1 sign-off goes to HQ plus the HQ advisers (Fable CP, Astra). If all approve, the proof starts; concerns are resolved with Theory.
+- 2026-12-06. **Cor 3 phase 1 SIGNED by HQ under the delegation** (dept/theory-cor3 8971391b).
+  - Fable AGREE (D⁺ re-derived; no blockers). Astra approved Parts I, II-a, II-b and the assumptions; its sole objection, note 5 (constant conditional variance is sufficient, not necessary, for sandwich = model-based; finiteness needs A8(b)), was verified and is fixed as text.
+  - Lemma D⁺ accepted. Phase 2 started (cap 4).
+  - Standing condition: Thm 1's phase-1 brief puts the size clause in the statements of Thm 1 and Cor 2(i).
