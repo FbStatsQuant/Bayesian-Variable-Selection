@@ -39,3 +39,4 @@ No Claude Personal seats.
 - phase 2 R1: judge IMPORTANT 5 (J7-1 (FG) def; J7-2 Lemma 4.2 scaling; J7-3 Part I thresholds; J7-4 Remark 2 size bound — stop if it does not close; J7-5 write out cited-lemma steps) / NITPICK 11; 'about 240' a reading (no erratum; W-1 optional for signer); ledger Note 6 on main f70f7863. PACKAGE to both provers.
 - phase 2 R2: drafts A and F in (J7-4 closes in both); merge to Prover-F.
 - phase 2 R2: MERGED.md (F's file + A's additions; Lemma 6.1 via checked lemmas, A's route as cross-check); council fix-check launched.
+- phase 2 R2: fix-checks CF 16/0, CN 16/0, CA 16/1 (1 important: Lemma 6.2 needs 0<η<γ); judge R2 asked.
