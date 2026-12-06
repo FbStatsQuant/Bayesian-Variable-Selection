@@ -32,3 +32,4 @@ assumption. This team owns ledger rows L-11 onward (ideal-algorithm setting). No
 - phase 2 R1: council reviews (CA 1/4, CF 1/5, CN 1/2 self-marked); Judge4 phase 2 R1.
 - phase 2 R1: Judge4 IMPORTANT 4 / NITPICK 6 (J2P-1..4); O1 = reading; PACKAGE to provers; verifier recording Durrett Thm 1.7.1 + normal ch.f.
 - phase 2 R2: drafts A4 and F4 in; merge to Prover-F4.
+- phase 2 R2: MERGED.md; council fix-check launched.
