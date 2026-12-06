@@ -27,3 +27,4 @@ assumption. This team owns ledger rows L-11 onward (ideal-algorithm setting). No
 - phase 1: Judge4 R2 safe-stop conditions hold; ledger ae50b15d all passed; Haiku LEDGER_CHECK CLEAN; PHASE1_REPORT.md; WAITING for owner.
 - 2026-12-05 OWNER APPROVED phase 1. PHASE 2 started (≤ 4 rounds), same team; brief phase2/round1/BRIEF_PROVERS.md.
 - phase 2 R1: drafts A4 and F4 in; merge to Prover-F4 → phase2/round1/MERGED.md.
+- phase 2 R1: MERGED.md (Lévy dropped via self-contained Lemma 11; one citation V1 Fubini/Durrett 5e Thm 1.7.2 → verifier; O1 measurability reading, O5 standard facts → council).
