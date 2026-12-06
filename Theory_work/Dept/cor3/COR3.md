@@ -1,11 +1,9 @@
 # Corollary 3 — Coefficient contraction under misspecification (protocol run, final proof)
 
-**Status: final proof; awaiting signature.** Phase 2 safe stop (judge, round 2 of 4;
+**Status: final proof; SIGNED 2026-12-06 by HQ under owner delegation (advisers Fable AGREE / Astra AGREE).** Phase 2 safe stop (judge, round 2 of 4;
 `phase2/round2/JUDGE_RULINGS.md`, `dept/theory-cor3` `e279cea5`). The statement and the assumptions are as signed in
 `phase1/PROPOSAL_FINAL.md` (HQ under owner delegation, 2026-12-06), with the sign-off edit named below. Lemma D⁺
-was accepted by HQ at the phase-1 signature as a pinned checked lemma. Ledger: `Theory_work/LEDGER.md`; the row
-texts of Part B match main `1e31c2b6` (script; the Haiku ledger
-check names its own commit in its report). Records: `phase1/` (statement, assumptions, credibility),
+was accepted by HQ at the phase-1 signature as a pinned checked lemma. Ledger: `Theory_work/LEDGER.md`; the row texts of Part B match main `f70f7863`, the commit of the Haiku ledger check (`phase2/LEDGER_CHECK.md`, with `phase2/HAIKU_RULING.md`); they are identical at `2d20f754` and `1e31c2b6`. Records: `phase1/` (statement, assumptions, credibility),
 `phase2/round1/` and `phase2/round2/` (drafts, merged proofs, council reviews, rulings). This file is
 `phase2/round2/MERGED.md` with the edits of §5 and §7 of `phase2/round2/JUDGE_RULINGS.md` and no other. Protocol:
 `Docs/HQ/THEORY_PROTOCOL.md`. Paths are relative to `Theory_work/` unless they start with `Docs/`, `phase1/` or
