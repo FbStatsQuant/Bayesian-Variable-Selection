@@ -21,3 +21,4 @@ phase 1 ≤ 5, phase 2 ≤ 4. Signatures: HQ + two HQ advisers. No experiment le
 - round 1: MERGED.md (63a5fe9a; no disagreement; NEW/CHANGES empty; flags J-1 (ii)(b) all of Thm 2(b), J-2 title wording, J-3 Cor 2(i) input); verifier (5 new items) + council launched.
 - round 1: council CA 3/4, CF 2/6, CN 1/5 (important/minor; Lean delta missing, note 3 rests on commentary, S1/S2 non-empty support, note 1 on V-1); judge waits for CITE_VERIFY.
 - round 1: CITE_VERIFY (419c0b56; Part B 5 verified, 2 unreachable, nothing waits; V-1 inclusion ⊂ξ confirmed; erratum to Cor 3 R1 item 6(a) logged); judge R1 asked.
+- 2026-12-06 HQ: LOCKED_STATEMENTS v1.2 approved (Thm D, Cor M1(i) gain the signed size clause); Cor 2(i) must cite [LS] v1.2 (carry into phase-1 final / phase 2). OWNER DEADLINE: all signed and merged by Mon 12-07; no idle gaps; no extra rounds if R1 is clean.
