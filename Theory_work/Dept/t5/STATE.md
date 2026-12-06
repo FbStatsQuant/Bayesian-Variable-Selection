@@ -28,3 +28,4 @@ Same seats for phases 1 and 2. Branches: `dept/theory-t5` (records), `dept/theor
 - phase1b R2: drafts A and F in; merge to Prover-F.
 - phase1b R2: MERGED.md (unified; ranking totality stated); council fix-check launched.
 - phase1b R2: fix-checks CF 5/5, CN 5/5 (L-40 confirmed), CA 4/5 (1 minor; L-40 confirmed); judge R2.
+- phase1b: Haiku LEDGER_CHECK CLEAN; PROPOSAL_FINAL.md; PHASE1_REPORT.md; WAITING for owner decisions (D-1, u, placement, PathSearch) and approval.
