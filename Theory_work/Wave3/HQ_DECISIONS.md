@@ -1158,3 +1158,10 @@ Phase 1 reached a safe stop in 2 of 5 rounds: 12 assumptions, all passed on the 
 
 ## 2026-12-05 — Theorem 4 SIGNED by the owner and merged to main (b3f55584)
 Protocol run: phase 1 took 2 rounds and phase 2 took 2 rounds. Final proof: Theory_work/Dept/t4/THM4.md. 12 assumptions, all passed (Fundamental). New Lemma 9: particles needed grow like M_n, not M_n². Scope: the v3 engine with exact arithmetic; the 1M engine and finite precision are outside. The ledger check flagged two cross-reference fixes, which the judge ruled editorial.
+
+## 2026-12-05 — Owner: unified Theorem 5 proposal (proposal stage only)
+- Inputs: the 4-theorist bridge brainstorm (main Theory_work/Wave3/ADVISORS/thm5_bridge, 4b5870aa), the current visit-condition draft, and the advisers' proposal.
+- Team (no Claude Personal): theorist pair Fable CT (pen) + Astra; council Fable CW, Astra, Neon; judge Opus 5.5 CW; Sonnet citation verifier; 4 rounds.
+- Constraints: keep MPM and HPM both open; the engine is fixed, with any engine change only as a costed option; do not redo the proofs of Theorems 1–4.
+- The proposal gives per route: statements, assumptions with defensibility, a proof sketch, engine changes, ramifications for Theorem 4, Theorems 1–3 and the simulations, and a gain/cost summary. The owner then makes a risk–benefit decision.
+- Claude Personal usage is low: no new CP agents (Theorem 2's Fable prover moved to CT).
