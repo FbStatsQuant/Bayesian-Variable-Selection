@@ -11,3 +11,5 @@
 | ~19:40 | Grid batch A submitted: job 3113731, tasks 1-150, 301-350 (main + SNR1, p = 1e3), commons, 4 GB, 24 h. |
 | ~19:40 | Grid batch B submitted: job 3113732, tasks 151-300, 351-398 (main + SNR1, p = 1e4), long, 12 GB, 3 d. Tasks 399-400 held back for the 400-task cap while 2 validation tasks run. |
 | ~19:50 | HQ: B should have waited for the p = 1e4 bit-identity task (3111968_3, still running). B pending tasks held, then released on HQ's follow-up order: **B is QUARANTINED** — no B result enters analysis or commits until 3111968_3 passes; if it fails, B is cancelled at once. Rule from now on: no batch is submitted ahead of its validation (equi waits for 3111968_1). |
+| ~20:00 | HQ: keep running B tasks (quarantined), hold the rest until the p = 1e4 test passes. Re-held; 55 B tasks had started in the released interval; 143 held. |
+| ~20:05 | HQ (messages had crossed): leave B fully running, quarantined. Hold released. Quarantine rule unchanged. |

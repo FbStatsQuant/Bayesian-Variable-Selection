@@ -141,3 +141,30 @@ t5_fit_row <- function(task, fit, vl, seconds_wall, extra = list()) {
 }
 
 `%||%` <- function(a, b) if (is.null(a)) b else a
+
+# Target scores (MERGED §5.3), deterministic given the fit and its data: F(S0) (engine's exact score), F(HPM) rescored,
+# pi_ub = exp{F(S0) - log(exp(log_Z_list) + 1{S0 not in store} exp(F(S0)))}, g = hpm_F - F(S0), log Zhat_r - F(S0).
+# Applies to every completed SMC fit, including an empty HPM (t5_rescore.R; t5_fit_one.R skipped empty HPMs).
+t5_target_scores <- function(fit, d) {
+  out <- list(F_z = NA_real_, F_hpm_rescored = NA_real_, hpm_F_bitmatch = NA, z_in_store = NA, pi_ub = NA_real_,
+              g = NA_real_, logZr_minus_Fz = NA_character_)
+  if (!identical(fit$branch_run, "smc") || is.null(fit$hpm_F)) return(out)
+  pre <- v3_preprocess(d$X, d$y, dup_components = FALSE)
+  ctx <- v3_context(pre$X, pre$y, orig = pre$kept, return_gram = FALSE)
+  if (all(d$support %in% pre$kept) && length(d$support) <= ctx$K) out$F_z <- v3_score(ctx, d$support)$F
+  out$F_hpm_rescored <- v3_score(ctx, as.integer(fit$hpm))$F
+  out$hpm_F_bitmatch <- identical(out$F_hpm_rescored, fit$hpm_F)
+  rm(ctx, pre); invisible(gc())
+  if (is.finite(out$F_z)) {
+    out$g <- fit$hpm_F - out$F_z
+    if (is.numeric(fit$log_Z_r)) out$logZr_minus_Fz <- paste(format(fit$log_Z_r - out$F_z, digits = 10), collapse = ";")
+    if (is.numeric(fit$log_Z_list) && length(fit$log_Z_list) == 1 && is.finite(fit$log_Z_list)) {
+      zk <- t5_key(d$support)
+      out$z_in_store <- any(vapply(fit$top_store$models, t5_key, "") == zk)
+      lz <- fit$log_Z_list; fz <- out$F_z
+      den <- if (out$z_in_store) lz else max(lz, fz) + log1p(exp(-abs(lz - fz)))
+      out$pi_ub <- exp(fz - den)
+    }
+  }
+  out
+}

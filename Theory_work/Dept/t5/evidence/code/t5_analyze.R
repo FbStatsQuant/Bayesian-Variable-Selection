@@ -63,7 +63,12 @@ rows <- rbind_fill(lapply(seq_len(nrow(tasks)), function(k) {
   base <- data.frame(task = t$task, cell_id = t$cell_id, arm = t$arm, n = t$n, p = t$p, snr = t$snr, rep = t$rep,
                      data_seed = t$data_seed, method_seed = t$method_seed, attempt_used = if (nrow(u)) u$attempt else NA,
                      rerun = nrow(u) == 1 && u$attempt > 1, run = nrow(u) == 1, stringsAsFactors = FALSE)
-  if (!is.null(r)) base <- cbind(base, r[, setdiff(names(r), idcols), drop = FALSE])
+  if (!is.null(r)) {
+    rf <- file.path(u$path, "rescore.tsv")   # t5_rescore.R: canonical target scores; row.tsv values kept as row_* for audit
+    if (file.exists(rf)) { rs <- utils::read.delim(rf, stringsAsFactors = FALSE)
+      for (k in intersect(names(rs), names(r))) r[[paste0("row_", k)]] <- r[[k]]
+      for (k in names(rs)) r[[k]] <- rs[[k]]; r$rescored <- TRUE } else r$rescored <- FALSE
+    base <- cbind(base, r[, setdiff(names(r), idcols), drop = FALSE]) }
   base
 }))
 for (cc in c("status", "branch", "visit_complete", "b", "pi_ub", "g", "b_curve")) if (is.null(rows[[cc]])) rows[[cc]] <- NA
