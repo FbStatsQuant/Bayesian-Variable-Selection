@@ -25,3 +25,4 @@ No experiment lead without HQ approval.
 - round 2: drafts A and F in; merge to Prover-F.
 - round 2: MERGED.md (no disagreement; judge's J1-1 sentence; §3.6 commentary); council fix-check launched.
 - round 2: fix-checks CF/CA/CN 12/0 FIXED each, 0 remarks; judge R2 asked.
+- round 2: judge 11/11 closed; SAFE STOP. PROPOSAL_FINAL (7 edits) asked of Prover-F; then Haiku; report to HQ.
