@@ -703,7 +703,13 @@ $\liminf_nP^*[\Pi(|S|>m\mid D_n)>n^{-\gamma}]\ge1-\delta$ for every $\delta$, wh
 For display (1): here $s_0=0$, so its event contains $\{|S|>C_1M\}=\{|S|>m\}$ with $m:=\lfloor C_1M\rfloor$. Take
 $\gamma:=c_HM$. If $c_HM>\tfrac12$ the probability on the left of (1) tends to one, while the right side tends to
 zero. Since $c_H>0$, every $M>\max\{M_0,1/(2c_H)\}$ is such a level, and Theorem 1 claims (1) at every fixed
-$M\ge M_0$. So no constants make the conclusion of Theorem 1 true on this sequence, although A1–A4 and A6 hold. ∎
+$M\ge M_0$. Without A5 the triple of A1 is not unique for this law (Lemma C.6 does not apply): A1 holds exactly for
+the triples $(\alpha,\beta,\sigma)=(0,\beta,1)$ with $\sum_j\beta_j=0$, and for every such $\beta$ with
+$s_0':=|\operatorname{supp}\beta|\le s$ the law $f^*$ is the same, A2 and A6 hold, and the event of display (1) with
+centre $s_0'$ contains $\{|S|>s_0'+C_1M\}\supseteq\{|S|>m\}$ with $m:=s+\lfloor C_1M\rfloor$, so, because the limit of (iv)
+holds for every fixed $m$, display (1) fails in the same way whichever representation with at most $s$ nonzero
+coefficients is taken as the truth. So no constants make the conclusion of Theorem 1 true on this sequence, although
+A1–A4 and A6 hold. ∎
 
 **Reading, and what is not claimed.**
 - By (ii) and (iii), in this example every model size $k\ge1$ has posterior probability of exact order $n^{-1/2}$ in
