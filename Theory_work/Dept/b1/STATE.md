@@ -35,3 +35,4 @@ No Claude Personal seats.
 - 2026-12-06: phase 1 SIGNED by HQ under owner delegation (Fable AGREE / Astra AGREE). PHASE 2 started (cap 4); brief to both provers. Carry-forwards in PHASE1_REPORT; L-07 users-cell alignment asked of the judge; tell Writing the 'general Corollary 2' wording rule at hand-off.
 - phase 2 R1: drafts A and F in; merge to Prover-F.
 - phase 2 R1: MERGED.md (F backbone + A's window inequality, Fourier, sign-design steps; counterexample two-sided); council full review launched.
+- phase 2 R1: council CF 1/8, CA 3/5, CN 2/6 (important/minor; (FG) definition missing, Part II kernel, Part I onset, size bridge); judge R1 asked.
