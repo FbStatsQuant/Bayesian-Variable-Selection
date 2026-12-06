@@ -13,3 +13,4 @@ No experiment lead without HQ approval.
 ## Log
 - 2026-12-06: branch dept/theory-t1 from main; round 1 brief.
 - provers launched (council, judge, verifier spawned when first needed, all Claude seats on claude-personal).
+- round 1: drafts A and F in; merge to Prover-F.
