@@ -20,3 +20,4 @@ B1. Phase 1 ≤ 5 rounds. Runs in parallel with Theorem 5 phase 1. Owner plan: a
 - round 1: council reviews (CA 3/4, CF 3/6, CN 3/3); CITE_VERIFY (8 read, 3 White papers UNREACHABLE → owner); judge launched.
 - round 1: judge 6 IMPORTANT / 9 NITPICK; D⁺ = pinned Lemma D⁺ (option a); ledger on main 96f38694; PACKAGE.md to provers; verifier addendum (A2). DEPENDENCY to track: Theorem 1 brief must ask for the model-size clause in its statement.
 - round 2: verifier addendum: (A2) VERIFIED (bounded centred covariates; conflicts with Gaussian designs, so not for L-09's Gaussian leg); (A5)(b) VERIFIED. Round-1 record ERROR on (A6) (lower bound, not upper); erratum requested; L-08(b) Test in the ledger cites (A6) for finiteness → judge must correct in round 2.
+- round 2: drafts A and F in; merge to Prover-F.
