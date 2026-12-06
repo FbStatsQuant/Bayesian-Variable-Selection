@@ -1216,3 +1216,8 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - Writing wording: "A5 cannot be dropped from Theorem 1".
   - D.3(iv): add one sentence on the non-unique representation.
   - Cor 3 REVISIT (citations and pins only); the Lean delta L-Δ1…L-Δ10 goes to Lean when the owner reopens Lean.
+- 2026-12-06. **Theorem 3 + Cor 2 phase 1 SIGNED by HQ under owner delegation** (dept/theory-t3 ebb85a3c; Fable + Astra AGREE).
+  - Changes: Cor 2(i) = signed THM1 text; Cor 2(ii)(b) gains Theorem 2's expectation bound and rate; note 3 says A8(b) is sufficient. No assumption change.
+  - Phase 2 started (cap 4; owner deadline 12-07).
+  - Cor 2G does not claim the size clause or the (ii)(b) expectation bound/rate; ledger Note 7 must say so.
+- 2026-12-06. Theory section delivered by Writing (_local/theory_section_1206/theory_section.pdf, 38 pp, 4 rounds).
