@@ -53,6 +53,8 @@ Kept by the Theory Department manager under Docs/HQ/THEORY_PROTOCOL.md. One row 
 
 **Note 5 (conventions for L-43; B1 judge, phase 1 R3).** The rows $(H_i,x_{\mathcal C,i},y_i)$ are i.i.d. Only the law of $(x_{\mathcal C},y)$ matters: the row says that this law has such a representation, with $\tau>0$. The maximum and minimum of $c$ are over the levels of positive probability. The probabilities of the levels, $c$, $d$, $\tau$, $m_n$ and $\Sigma_n$ may change with $n$; the number of levels and $C_0$ do not. $H$ is the omitted factor, not the moment matrix $H_n$ of the comparison inequality.
 
+**Note 6 (pointers in the B1 Tests; B1 judge, phase 2 R1).** In the Tests of L-10, L-29, L-32, L-33 and L-43 and in Note 3, "the theorem file" is `Theory_work/Dept/b1/phase1/PROPOSAL_FINAL.md`, and the section numbers are its section numbers (§2.2, §2.3, §4.2, §4.3). The proof file of Corollary 2G has its own numbering and carries a crosswalk under its §A.
+
 ## Removed rows
 
 Removed by the Theorem 4 judge, phase 1 round 1 (T4 phase 1 R1 JUDGE_RULINGS.md (dept/theory-t4 9d604d93)). Kept here for the record.
@@ -86,3 +88,4 @@ Removed by the Theorem 4 judge, phase 1 round 1 (T4 phase 1 R1 JUDGE_RULINGS.md 
 - 2026-12-06: B1 judge, phase 1 R3 (dept/theory-b1 2a90b727): NEW L-43 (FG-H), passed (Note 5: conventions). Owner's choice recorded (Option A, fixed ϰ): L-29–L-33 status "passed" without conditions. Corollary 2G added to the users of L-03–L-07. L-09 not retired. No row text changed.
 - 2026-12-06: B1 judge, ledger ruling after the phase-1 signature (dept/theory-b1 df6c02f6): L-07 users cell, Corollary 2G entry completed ("(a) in Part I when ϰ=1 (L-31 when ϰ>1)"; users column only, no row text change, no REVISIT). B1 phase 1 signed by HQ under owner delegation (dept/theory-b1 a3de4ee1); the label "(B1, proposed)" stays in the users cells until phase 2 is signed, as for Theorem 5.
 - 2026-12-06: Theorem 5 SIGNED (HQ under owner delegation; final proof dept/theory-t5 62097f0f, merged to main d2faeb09). Per the Theorem 5 judge, phase 2 R2 ruling §4 (dept/theory-t5 76393b4d): "Theorem 5 (phase 1, proposed)" → "Theorem 5" in the "Theorems using it" cell of the 26 rows used, qualifiers kept (bookkeeping; no row change, no REVISIT). Removed rows unchanged.
+- 2026-12-06: B1 judge, phase 2 R1 (dept/theory-b1 3047fcdc): Note 6 added (pointers in the B1 Tests resolve to phase1/PROPOSAL_FINAL.md). No row text, Test, Evidence or Status changed.
