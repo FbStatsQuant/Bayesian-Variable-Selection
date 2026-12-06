@@ -1,6 +1,6 @@
 # LOCKED_STATEMENTS v1.2 → v1.3: every changed span, the check against the signed texts, and the pointers into the lock
 
-Prover-F, 2026-12-07. File edited: `Theory_work/Dept/wave1_plan/LOCKED_STATEMENTS.md` (not committed). Base: the file at `dept/theory-t3` `f1a4267e`, LOCK v1.2 (LF-normalised sha256 `10a7c7d50a8d9b63`); v1.3 has `48f5722ed4d2503b`. Lock change approved by HQ under owner delegation (12-06/07); scope as in `phase2/round1/JUDGE_RULINGS.md`, "Owed at the final signature", item 1, with Thm S aligned in the same change (HQ).
+Prover-F, 2026-12-07. File edited: `Theory_work/Dept/wave1_plan/LOCKED_STATEMENTS.md` (not committed). Base: the file at `dept/theory-t3` `f1a4267e`, LOCK v1.2 (LF-normalised sha256 `10a7c7d50a8d9b63`); v1.3 has `c64ad819f6a14913`. Lock change approved by HQ under owner delegation (12-06/07); scope as in `phase2/round1/JUDGE_RULINGS.md`, "Owed at the final signature", item 1, with Thm S aligned in the same change (HQ).
 
 **Signed sources.** [T3] = `Theory_work/Dept/t3/phase1/PROPOSAL_FINAL.md`, Part A (§1.1–§1.5; frozen; it is Part A of `THM3.md`). [T2] = `Theory_work/Dept/t2/THM2.md`, Part A (§1.1–§1.4; signed, on main). `Theory_work/Dept/t1/THM1.md`, Part A §1.3, for Cor M1(i).
 
@@ -118,7 +118,7 @@ Cor S1 and Thm D are character-identical in v1.2 and v1.3 (asserted by the scrip
 
 **New (v1.3):**
 
-> **Status: LOCK v1.3 (2026-12-07): Thm M and Cor M1 aligned with the signed Theorem 3 + Corollary 2 (`Theory_work/Dept/t3/`, `dept/theory-t3`); Thm S aligned with the signed Theorem 2 (`Theory_work/Dept/t2/THM2.md`); lock change approved by HQ under owner delegation. No other change.**
+> **Status: LOCK v1.3 (2026-12-07): Thm M and Cor M1 aligned with the signed Theorem 3 + Corollary 2 (`Theory_work/Dept/t3/THM3.md`); Thm S aligned with the signed Theorem 2 (`Theory_work/Dept/t2/THM2.md`); lock change approved by HQ under owner delegation. No other change.**
 >
 > *Record of the v1.2 lock.* LOCK v1.2 (2026-12-06): Thm D and Cor M1(i) gain the model-size clause, aligned with the signed Theorem 1 / Corollary 2(i) (`Theory_work/Dept/t1/THM1.md`, main `330e884d`); lock change approved by HQ under owner delegation. No other change.
 
@@ -130,7 +130,7 @@ Cor S1 and Thm D are character-identical in v1.2 and v1.3 (asserted by the scrip
 
 **New (v1.3):**
 
-> - **v1.3 (2026-12-07):** Thm M and Cor M1 aligned with the signed Theorem 3 + Corollary 2 (dept/theory-t3); Thm S aligned with the signed Theorem 2 (THM2.md); lock change approved by HQ under owner delegation. No other change.
+> - **v1.3 (2026-12-07):** Thm M and Cor M1 aligned with the signed Theorem 3 + Corollary 2 (THM3.md); Thm S aligned with the signed Theorem 2 (THM2.md); lock change approved by HQ under owner delegation. No other change.
 >   Edits in this file: A8 (the parenthesis in (b), so that the text is ledger row L-08, as the signed Theorem 3 quotes
 >   it); Thm S (conventions, (math), (plain English), notes (5) and (7)); Thm M (heading, the sentence on "Assume
 >   A8(a)", (plain English), notes); Cor M1 (conventions, the hypotheses, item (ii), (plain English) other than item
@@ -158,7 +158,7 @@ Cor S1 and Thm D are character-identical in v1.2 and v1.3 (asserted by the scrip
 
 **New (v1.3):**
 
-> *Conventions (v1.3; from §1.1 of the signed Theorem 2: the items that §0 does not state).*
+> *Conventions (v1.3; from §1.1 of the signed Theorem 2: the items that §0 does not state. The tag [Δ1] in the display is that file's mark for the explicit $C_*$; it is kept because the text is copied word for word).*
 > - $r_n:=\sqrt{\log n/n}$; $t_{n,p}:=\sqrt{\log(p\sqrt n)/n}$. $P^*$, $E^*$: probability and expectation under the truth.
 > - **Other data sets** (constant response, or fewer than two non-constant predictors) count as failures in every
 >   probability, and the loss $1-\Pi(\cdot\mid D_n)$ is set to 1 on them in every expectation. A data set **has a
@@ -558,7 +558,7 @@ Found by a search of the signed files, the ledger and the Lean branch for refere
 | `Dept/wave2/M/PROOF.md` (pinned) l.153, l.368, l.65 | "[LS] Thm M note 3" (KL projection); "[LS] Thm M note 2" (moment condition); "[LS] Thm S verbatim (incl. note 5 thresholds)" | Pinned file, read at the lock v1.1; not edited. In v1.3 the KL note is Thm M note (4); the moment note is still (2); the names $n^{(a)}_\varepsilon$, $n^{(b)}_\varepsilon$ of its §8.3 are no longer in note (5) |
 | `Dept/wave2/S/PROOF.md` l.6 | "[LS] note (7)" (the expectation form as a target) | Read at v1.1. In v1.3 the expectation bound is in Thm S(b) and note (7) has other content |
 | `LEDGER.md`, users cells | seed labels "Thm S(a)", "Thm S(b)", "Cor S1", "Thm M (any law)", "Cor M1 (many candidates)" | Labels of the lock are unchanged, so the cells hold. The ruling replaces them by the paper numbers at the signature (its item 3); that is the manager's write |
-| `LEDGER.md`, L-08 | "Thm M REVISIT (wording only)" | The wording difference between the row and the lock's A8 is now closed (span A8). Clearing the mark is the manager's and the judge's |
+| `LEDGER.md`, L-08 | "Thm M REVISIT (wording only)" | Already cleared (main `bf5f9795`, Theorem 3 judge, phase 1 R1). The lock's A8 now also equals the row. |
 | Lean (`lean/thm1`): `ThmD/Statement.lean` l.8, `Assumptions/Basic.lean` l.8, `CP1_v1.1.md`, `plan/NEON_CP1_v1.1_READ.md` | `LOCKED_STATEMENTS.md` l.110, l.116, l.241–243 at LOCK v1.1 (A6; Thm D) | Texts unchanged in v1.3 (A6, Thm D). They are v1.1 line numbers and moved already in v1.2; in v1.3 A6 is at l.123 and Thm D (math) at l.254. No Lean file cites Thm S, Thm M or Cor M1 |
 | `Dept/t1/LS_V12_DIFF.md` §5 | v1.2 line numbers of the lock | A record of v1.2; not edited. All lines below A8 moved |
 

@@ -1,6 +1,6 @@
 # LOCKED STATEMENTS: final assumptions A1–A10 and final theorem list (Wave 1 Lead-A, v1.0.1 LOCKED, 2026-11-28; **v1.1, 2026-12-01**; **v1.2, 2026-12-06**; **v1.3, 2026-12-07**)
 
-**Status: LOCK v1.3 (2026-12-07): Thm M and Cor M1 aligned with the signed Theorem 3 + Corollary 2 (`Theory_work/Dept/t3/`, `dept/theory-t3`); Thm S aligned with the signed Theorem 2 (`Theory_work/Dept/t2/THM2.md`); lock change approved by HQ under owner delegation. No other change.**
+**Status: LOCK v1.3 (2026-12-07): Thm M and Cor M1 aligned with the signed Theorem 3 + Corollary 2 (`Theory_work/Dept/t3/THM3.md`); Thm S aligned with the signed Theorem 2 (`Theory_work/Dept/t2/THM2.md`); lock change approved by HQ under owner delegation. No other change.**
 
 *Record of the v1.2 lock.* LOCK v1.2 (2026-12-06): Thm D and Cor M1(i) gain the model-size clause, aligned with the signed Theorem 1 / Corollary 2(i) (`Theory_work/Dept/t1/THM1.md`, main `330e884d`); lock change approved by HQ under owner delegation. No other change.
 
@@ -34,7 +34,7 @@
 - **v1.2 (2026-12-06):** Thm D and Cor M1(i) gain the model-size clause, aligned with the signed Theorem 1 / Corollary 2(i) (THM1.md, main 330e884d); lock change approved by HQ under owner delegation. No other change.
   Edits in this file: the heading, (math) and (plain English) of Thm D; item (i) of Cor M1 and item (i) of its plain
   English. Old and new texts, with the check against the signed text: `Theory_work/Dept/t1/LS_V12_DIFF.md`.
-- **v1.3 (2026-12-07):** Thm M and Cor M1 aligned with the signed Theorem 3 + Corollary 2 (dept/theory-t3); Thm S aligned with the signed Theorem 2 (THM2.md); lock change approved by HQ under owner delegation. No other change.
+- **v1.3 (2026-12-07):** Thm M and Cor M1 aligned with the signed Theorem 3 + Corollary 2 (THM3.md); Thm S aligned with the signed Theorem 2 (THM2.md); lock change approved by HQ under owner delegation. No other change.
   Edits in this file: A8 (the parenthesis in (b), so that the text is ledger row L-08, as the signed Theorem 3 quotes
   it); Thm S (conventions, (math), (plain English), notes (5) and (7)); Thm M (heading, the sentence on "Assume
   A8(a)", (plain English), notes); Cor M1 (conventions, the hypotheses, item (ii), (plain English) other than item
@@ -276,7 +276,7 @@ enforces $\sqrt n/\log n\ge M$ (the range of [DIST] Theorem A) and $n\ge3$.
 
 ### Thm S — Selection consistency, headline (SL Thm 3; SL Thm S and Cor S1)
 
-*Conventions (v1.3; from §1.1 of the signed Theorem 2: the items that §0 does not state).*
+*Conventions (v1.3; from §1.1 of the signed Theorem 2: the items that §0 does not state. The tag [Δ1] in the display is that file's mark for the explicit $C_*$; it is kept because the text is copied word for word).*
 - $r_n:=\sqrt{\log n/n}$; $t_{n,p}:=\sqrt{\log(p\sqrt n)/n}$. $P^*$, $E^*$: probability and expectation under the truth.
 - **Other data sets** (constant response, or fewer than two non-constant predictors) count as failures in every
   probability, and the loss $1-\Pi(\cdot\mid D_n)$ is set to 1 on them in every expectation. A data set **has a

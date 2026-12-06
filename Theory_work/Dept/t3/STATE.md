@@ -39,4 +39,4 @@ phase 1 ≤ 5, phase 2 ≤ 4. Signatures: HQ + two HQ advisers. No experiment le
 - HQ: OK to align lock Thm S with signed Theorem 2 in [LS] v1.3 (verbatim from THM2, every label kept incl. "note (5)"; judge scope check + Haiku comparison; list any downstream pointer change, text-only REVISITs fine; lock change approved by HQ under owner delegation 12-06/07; bundled with Theorem 3 final signature).
 - phase 2: THM3.md final (969c92d3; E0, E1, N1–N6); Haiku ledger check launched; LS v1.3 being drafted in parallel (T1 Prover-F).
 - phase 2: Haiku CLEAN after judge ruling; PHASE2_REPORT; SAFE STOP; report to HQ (LS v1.3 bundle in progress).
-- 2026-12-06: THEOREM 3 + COROLLARY 2 SIGNED by HQ under owner delegation (Fable AGREE / Astra AGREE). Merge bundled with LS v1.3 (judge scope check + Haiku), Cor 3 header line, seed labels, Note 7 extended. Then all proof teams stand down.
+- 2026-12-07 (HQ record): THEOREM 3 + COROLLARY 2 SIGNED by HQ under owner delegation (Fable AGREE / Astra AGREE). Merge bundled with LS v1.3 (judge scope check + Haiku), Cor 3 header line, seed labels, Note 7 extended. Then all proof teams stand down.
