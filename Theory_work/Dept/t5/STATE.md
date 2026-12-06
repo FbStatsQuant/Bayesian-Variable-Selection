@@ -27,3 +27,4 @@ Same seats for phases 1 and 2. Branches: `dept/theory-t5` (records), `dept/theor
 - phase1b R1: judge 5 IMPORTANT / 7 NITPICK; ledger L-34..L-42 on main; PACKAGE.md to both provers; owner decisions D-1, u, placement, PathSearch sent to HQ.
 - phase1b R2: drafts A and F in; merge to Prover-F.
 - phase1b R2: MERGED.md (unified; ranking totality stated); council fix-check launched.
+- phase1b R2: fix-checks CF 5/5, CN 5/5 (L-40 confirmed), CA 4/5 (1 minor; L-40 confirmed); judge R2.
