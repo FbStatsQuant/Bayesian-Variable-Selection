@@ -11,7 +11,7 @@ B1. Phase 1 ≤ 5 rounds. Runs in parallel with Theorem 5 phase 1. Owner plan: a
 | Council-Astra | codex gpt-6.2-astra high | node:delegated-task:command%3Amcp%3A790eb5a2-f6d6-42a9-b769-34aea5563926%3Adelegate-task%3A4c40bc6e-4722-4fa1-ad85-77f0e847e371 |
 | Council-Neon | antigravity gemini-4-neon high | node:delegated-task:command%3Amcp%3A790eb5a2-f6d6-42a9-b769-34aea5563926%3Adelegate-task%3A44691a9a-b1f4-451b-8932-590715000125 |
 | Judge | claude-personal claude-fable-5-2 high | node:delegated-task:command%3Amcp%3A60065259-5fc6-4261-937b-011b4bee376e%3Adelegate-task%3A4ed08337-d159-418a-90c6-7e2e7d258d2d |
-| Citation verifier | claudeAgent claude-sonnet-5-5 high | node:delegated-task:command%3Amcp%3A790eb5a2-f6d6-42a9-b769-34aea5563926%3Adelegate-task%3A53e1b4ff-7450-4c19-9188-409093dbb3ce |
+| Citation verifier | claude-personal claude-sonnet-5-5 high | node:delegated-task:command%3Amcp%3A790eb5a2-f6d6-42a9-b769-34aea5563926%3Adelegate-task%3A53e1b4ff-7450-4c19-9188-409093dbb3ce |
 
 ## Log
 - 2026-12-06: branch dept/theory-cor3 from main; round 1 brief; provers launched.
@@ -26,3 +26,4 @@ B1. Phase 1 ≤ 5 rounds. Runs in parallel with Theorem 5 phase 1. Owner plan: a
 - round 2: judge 6/6 closed, L-08 passed, L-10 display fix, SAFE STOP (fc617205); ledger main 761da5a9; PROPOSAL_FINAL (text-only) asked of Prover-F; then Haiku check, report.
 - 2026-12-06 OWNER ORDER (via HQ): all Fable seats on Claude Personal (claude-personal, claude-fable-5-2, high); seat table updated; other seats unchanged.
 - phase 1: Haiku LEDGER_CHECK CLEAN (after markup-only fix); PHASE1_REPORT; SAFE STOP, report to HQ; WAITING for owner.
+- 2026-12-06 OWNER ORDER (via HQ): all Claude Work children on Claude Personal (any model); seat table updated.
