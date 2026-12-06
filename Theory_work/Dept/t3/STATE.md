@@ -27,3 +27,4 @@ phase 1 ≤ 5, phase 2 ≤ 4. Signatures: HQ + two HQ advisers. No experiment le
 - 2026-12-06 HQ: Cor 2G Part II = Corollary 2 as locked at v1.1 (ledger Note 7, main 7464b947). If the size clause carries over to 2G at once (same route through D⁺), note it as an OPEN REMARK only; not in scope for 12-07.
 - round 2: drafts A (2cac4f04) and F in; merge to Prover-F.
 - round 2: MERGED.md (no disagreement; F-1 §1.3(i) parenthesis manager-ordered; F-2 plain-English lead vs LS v1.2); council fix-check launched.
+- round 2: fix-checks CA 19/0, CF 19/0 (+1 minor, F-1 parenthesis wording), CN 19/0; judge R2 asked.
