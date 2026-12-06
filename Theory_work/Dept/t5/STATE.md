@@ -31,3 +31,4 @@ Same seats for phases 1 and 2. Branches: `dept/theory-t5` (records), `dept/theor
 - phase1b: Haiku LEDGER_CHECK CLEAN; PROPOSAL_FINAL.md; PHASE1_REPORT.md; WAITING for owner decisions (D-1, u, placement, PathSearch) and approval.
 - 2026-12-06 OWNER SIGNED phase 1: D-1(a), PathSearch dropped (L-38, L-42 withdrawn), u=16, post-processing. PHASE 2 started (≤ 4 rounds); routine milestones: no HQ messages.
 - phase 2 R1: drafts A and F in; merge to Prover-F.
+- phase 2 R1: MERGED.md (be8e5dae; unified, base F); council full review launched.
