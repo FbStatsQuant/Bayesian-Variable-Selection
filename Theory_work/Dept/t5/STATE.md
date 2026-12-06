@@ -36,3 +36,4 @@ Same seats for phases 1 and 2. Branches: `dept/theory-t5` (records), `dept/theor
 - phase 2 R1: judge IMPORTANT 2 (J5-1 Lemma M, J5-2 Lemma C n_C) / NITPICK 10; readings (Borel; per-island stream) not changes; ledger none; round 2 = fix-check. PACKAGE to both provers.
 - 2026-12-06 OWNER ORDER (via HQ): all Fable seats on Claude Personal (claude-personal, claude-fable-5-2, high); seat table updated; other seats unchanged.
 - 2026-12-06 OWNER ORDER (via HQ): all Claude Work children on Claude Personal (any model); seat table updated.
+- phase 2 R2: drafts A and F in; merge to Prover-F.
