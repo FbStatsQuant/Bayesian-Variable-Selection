@@ -40,3 +40,4 @@ No Claude Personal seats.
 - phase 2 R2: drafts A and F in (J7-4 closes in both); merge to Prover-F.
 - phase 2 R2: MERGED.md (F's file + A's additions; Lemma 6.1 via checked lemmas, A's route as cross-check); council fix-check launched.
 - phase 2 R2: fix-checks CF 16/0, CN 16/0, CA 16/1 (1 important: Lemma 6.2 needs 0<η<γ); judge R2 asked.
+- phase 2 R2: judge 0 IMPORTANT / 1 NITPICK (Lemma 6.2: 0<η<γ, E-4); 16/16 closed; SAFE STOP with final-file edits E-1..E-9. COR2G.md asked of Prover-F; then Haiku; report.
