@@ -32,3 +32,4 @@ Same seats for phases 1 and 2. Branches: `dept/theory-t5` (records), `dept/theor
 - 2026-12-06 OWNER SIGNED phase 1: D-1(a), PathSearch dropped (L-38, L-42 withdrawn), u=16, post-processing. PHASE 2 started (≤ 4 rounds); routine milestones: no HQ messages.
 - phase 2 R1: drafts A and F in; merge to Prover-F.
 - phase 2 R1: MERGED.md (be8e5dae; unified, base F); council full review launched.
+- phase 2 R1: council CF 1/5, CA 2/6, CN 1/2 (important/minor; Lemma M, Lemma C onset) (9e378f31); judge R1 asked.
