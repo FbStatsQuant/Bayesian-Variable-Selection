@@ -15,3 +15,4 @@ No Claude Personal seats.
 
 ## Log
 - 2026-12-05: branch dept/theory-b1 from main; round 1 brief; provers launched.
+- round 1: drafts A and F in; merge to Prover-F → round1/MERGED.md.
