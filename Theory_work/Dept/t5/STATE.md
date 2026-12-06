@@ -37,3 +37,4 @@ Same seats for phases 1 and 2. Branches: `dept/theory-t5` (records), `dept/theor
 - 2026-12-06 OWNER ORDER (via HQ): all Fable seats on Claude Personal (claude-personal, claude-fable-5-2, high); seat table updated; other seats unchanged.
 - 2026-12-06 OWNER ORDER (via HQ): all Claude Work children on Claude Personal (any model); seat table updated.
 - phase 2 R2: drafts A and F in; merge to Prover-F.
+- phase 2 R2: MERGED.md (A's Lemma M and (C.10), F's rest); council fix-check launched.
