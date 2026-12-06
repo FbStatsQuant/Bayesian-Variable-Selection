@@ -1,6 +1,6 @@
 # Theorem 2 + Corollary 1: final proof (THM2)
 
-**Status: Theorem 2 + Corollary 1, final proof; phase 2 safe stop; awaiting the owner's signature.**
+**Status: Theorem 2 + Corollary 1, final proof; SIGNED by the owner 2026-12-06 (merged to main at c796ce64).** Phase 2 safe stop.
 
 Prover-F2, 2026-12-06. Records of the phase-2 round (the brief, the two provers' drafts, the merge, the three council
 reviews and the judge's rulings): `phase2/round1/`. Protocol: `Docs/HQ/THEORY_PROTOCOL.md`, "Phase 2". Signed statement and

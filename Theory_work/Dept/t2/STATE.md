@@ -32,3 +32,4 @@ lead without HQ approval. Beta-min constant sharpening NOT in scope.
 - phase 2 R1: MERGED.md (all lemmas proved in file; route change kept; constants agree); council full review launched.
 - phase 2 R1: council reviews (CA 0/4, CN 0/3, CF 0/5); Judge2 phase 2 R1.
 - phase 2: Haiku LEDGER_CHECK CLEAN; THM2.md final; PHASE2_REPORT.md; WAITING for owner signature.
+- 2026-12-06: OWNER SIGNED the phase-2 proof (HQ_DECISIONS 12-06); merged to main c796ce64. Status line updated.
