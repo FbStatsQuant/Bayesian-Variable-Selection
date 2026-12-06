@@ -16,3 +16,4 @@ assumption. This team owns ledger rows L-11 onward (ideal-algorithm setting). No
 
 ## Log
 - 2026-12-05: branch dept/theory-t4 from main; round 1 brief adf369c7; provers launched.
+- round 1: drafts A4 and F4 in; merge sent to Prover-F4 → round1/MERGED.md.
