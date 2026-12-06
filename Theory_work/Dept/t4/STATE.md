@@ -12,7 +12,7 @@ assumption. This team owns ledger rows L-11 onward (ideal-algorithm setting). No
 | Council-Astra4 | codex gpt-6.2-astra high | |
 | Council-Neon4 | antigravity gemini-4-neon high | |
 | Judge4 | claudeAgent claude-fable-5-2 high | |
-| Citation verifier | Sonnet (Haiku only locates) | |
+| Citation verifier | claudeAgent claude-sonnet-5-5 high | node:delegated-task:command%3Amcp%3Adde2cdad-caec-4e39-8aec-869fee078efd%3Adelegate-task%3A02975664-2a41-4f08-b03b-523c9d586f3d |
 
 ## Log
 - 2026-12-05: branch dept/theory-t4 from main; round 1 brief adf369c7; provers launched.
