@@ -1,0 +1,19 @@
+Overall: All four approved issues J2P-1…J2P-4 are fixed as ruled, the statement and the twelve ledger texts are unchanged, every cited result is marked VERIFIED in a record, and I found no new issue that breaks the theorem.
+
+# Theorem 4, phase 2, round 2: fix-check CF (Council-Fable4)
+
+| J2P item | Verdict | Reason (location) |
+|---|---|---|
+| J2P-1 Lemma 9: natural range of (3.9) | FIXED | (3.9) is stated for every $j\ge0$ and $0\le u<2/j$, and the induction is written on that range ($u<2/(j+1)$ gives $w<2$). Lemma 9(b) uses $j=T+1$, $u<2/(T+1)$; Lemma 9(c) uses $j=T$, $0\le u<2/T$, so the upper evidence tail of part 2 is proved for every $\delta>0$. The checks row of §4 has the ruled wording. |
+| J2P-2 The reading (M2)/(M4) and Lemma 12 | FIXED | §2.2 opens with the judge's paragraph. (M2) states that every elementary draw is categorical, reads one entry (none if it has one outcome) and returns $y$ with $C_{y-1}\le u<C_y$; item (i) fixes the entry count by kind and input, item (ii) the comparison. The law (C1), the Borel property (C2) and the dependence on the grid (C3, the former (M4)) are derived, with the continuity argument written out; (C4) bounds the number of draws. Lemma 12 is proved from (M2)(i) and (C3), and "by (M4); so is the number of entries it reads" is gone. Lemma 1(c) cites (C1), (C2) and applies Lemma 1(a) to the Borel set $[C_{y-1},C_y)$, with the draws padded to $\bar\kappa$. |
+| J2P-3 Lemma 1(b) and its citation record | FIXED | §6: heading "Verified citations"; V1 has the ruled text (Theorem 1.7.2, statement p. 38, proof pp. 39–40; Example 4.1.7), with no "from memory" caveat and no Billingsley line; O4 is closed. Lemma 1(b) is stated for bounded $g$, and §3.12 "Parts 1–4" says every integrand is bounded and why. The product law of the pair is obtained from the uniqueness in Durrett's Theorem 1.7.1 (V2), on general measurable spaces, so the sequence space of the streams is covered; V2 is VERIFIED in `phase2/round2/CITE_VERIFY.md`. Theorem 2.1.11 is no longer used. |
+| J2P-4 Normal-law facts behind Lemma 11 | FIXED | Route A. (G1), the characteristic function of the standard normal law, is cited as V3 (Example 3.3.5, p. 126), VERIFIED in `phase2/round2/CITE_VERIFY.md`. (G2) is proved by the substitution $t=s/\sigma$ and a product over coordinates; (G3) gives $e^{-t^\top\Gamma t/2}$, the second moment $\operatorname{tr}\Gamma$ and the Lipschitz bound; (G4) gives the density of the smoothed limit and its Fourier formula, each exchange by V1 with an explicit integrable bound. Lemma 11 Steps A–E now cite (G2)–(G4). The sentence "$Y+\sigma G'\sim\mathcal N_d(0,\Gamma+\sigma^2I)$" and the diagonalisation are deleted. §6 "Standard facts" is the judge's list and O5 is closed. I rechecked the algebra of (G2)–(G4); it is correct. |
+
+## Confirmations
+
+- **Statement unchanged.** §1.2 is identical to the approved text of `phase1/round2/MERGED.md` (script comparison). §1.1 and §1.3 are identical to round 1; §1.1 differs from the approved setting only in the two pointers that the judge ruled editorial.
+- **Twelve ledger texts unchanged.** The row texts of §2.1 are identical to `Theory_work/LEDGER.md` at `ae50b15d` (script comparison).
+- **Every cited result is marked VERIFIED in a record.** The proof cites three results, all from Durrett (2019), author's Version 5: V1, Theorem 1.7.2 with Example 4.1.7 (`phase2/round1/CITE_VERIFY.md`); V2, Theorem 1.7.1 (`phase2/round2/CITE_VERIFY.md`); V3, Example 3.3.5 (`phase2/round2/CITE_VERIFY.md`). §6 lists no citation to verify, and I found no other cited result in the proof. Lit-1 and Lit-2 are not used in the proof.
+- **Rest of the proof.** §§3.1–3.2, §3.4 up to Lemma 9, §§3.9–3.10 and §3.13 are identical to round 1. The other edits (random-calibration wording, the event of part 4, §3.14) are the judge's nitpicks N1–N6 and change no claim.
+
+No remarks.
