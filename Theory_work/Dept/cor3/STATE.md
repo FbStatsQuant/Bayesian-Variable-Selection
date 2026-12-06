@@ -40,3 +40,4 @@ B1. Phase 1 ≤ 5 rounds. Runs in parallel with Theorem 5 phase 1. Owner plan: a
 - phase 2: Haiku check FAIL(1) → judge HAIKU_RULING: notation only, CLEAN; PHASE2_REPORT; SAFE STOP; report to HQ for adviser sign-off.
 - 2026-12-06: COROLLARY 3 SIGNED (HQ under owner delegation; Fable + Astra AGREE); merged to main. COR3.md status SIGNED + header hash; ledger users updated. Cor 3 team STOOD DOWN. For Writing at hand-off: the manuscript's Cor 3 footnote can drop 'proof in progress'.
 - 2026-12-06: Theorem 1 SIGNED → REVISIT (citations and pins only): judge REVISIT_T1.md, edits R-1…R-20, no statement/maths/ledger change; [LS] v1.2 addendum asked; then Prover-F applies, Haiku check.
+- REVISIT: R-1…R-20 applied (8c6667a4); Haiku check 0 FAIL / several FLAGs (R-11 sentence missing; R-7 header claim; THM1 pin label; L-07 "parts"; L-08 status wording) → judge.
