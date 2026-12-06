@@ -18,3 +18,4 @@ phase 1 ≤ 5, phase 2 ≤ 4. Signatures: HQ + two HQ advisers. No experiment le
 - provers launched.
 - round 1: drafts A (96450644) and F (25dbfd7c) in; merge to Prover-F (citation list for the verifier asked).
 - round 1: MERGED.md (63a5fe9a; no disagreement; NEW/CHANGES empty; flags J-1 (ii)(b) all of Thm 2(b), J-2 title wording, J-3 Cor 2(i) input); verifier (5 new items) + council launched.
+- round 1: council CA 3/4, CF 2/6, CN 1/5 (important/minor; Lean delta missing, note 3 rests on commentary, S1/S2 non-empty support, note 1 on V-1); judge waits for CITE_VERIFY.
