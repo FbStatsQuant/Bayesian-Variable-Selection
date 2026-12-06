@@ -21,3 +21,4 @@ No Claude Personal seats. Final proposal → `Theory_work/Dept/t5u/PROPOSAL.md`.
 - round 2: pair AGREE (all 15 fixes); round2/PROPOSAL.md; council fix-check launched.
 - round 2: fix-checks CN 15/15, CF 15/15 (one wording note), CA 11/15 (3 important, 1 minor); judge round 2.
 - round 2: judge IMPORTANT 1 (J2-1) / NITPICK 4; J1-14(iii) qualified accepted; PACKAGE.md to the pair for round 3.
+- round 3: pair AGREE; round3/PROPOSAL.md (J2-1 + 4 nitpicks); council fix-check of J2-1.
