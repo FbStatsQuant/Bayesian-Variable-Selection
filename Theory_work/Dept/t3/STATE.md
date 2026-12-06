@@ -33,3 +33,4 @@ phase 1 ≤ 5, phase 2 ≤ 4. Signatures: HQ + two HQ advisers. No experiment le
 - phase 1: Haiku CLEAN after judge ruling (non-use statement accepted); PHASE1_REPORT; SAFE STOP; report to HQ.
 - 2026-12-06: phase 1 SIGNED by HQ under owner delegation (Fable AGREE / Astra AGREE). PHASE 2 started (cap 4); brief to both provers (incl. O-11). At final signature: ledger Note 7 extended (2G does not claim the size clause nor the (ii)(b) expectation bound and rate).
 - phase 2 round 1: drafts A (77963496) and F in; merge to Prover-F.
+- phase 2 round 1: MERGED.md (no disagreement; F in-file route + A single event, ε-free density step, Prop N; O-11 reconciled; no new citations); council full review launched.
