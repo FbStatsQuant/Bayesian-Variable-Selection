@@ -30,3 +30,4 @@ assumption. This team owns ledger rows L-11 onward (ideal-algorithm setting). No
 - phase 2 R1: MERGED.md (Lévy dropped via self-contained Lemma 11; one citation V1 Fubini/Durrett 5e Thm 1.7.2 → verifier; O1 measurability reading, O5 standard facts → council).
 - phase 2 R1: CITE_VERIFY V1 Fubini VERIFIED (Durrett 5e author copy, Thm 1.7.2 p. 38, proof pp. 39–40; page fix needed); council launched.
 - phase 2 R1: council reviews (CA 1/4, CF 1/5, CN 1/2 self-marked); Judge4 phase 2 R1.
+- phase 2 R1: Judge4 IMPORTANT 4 / NITPICK 6 (J2P-1..4); O1 = reading; PACKAGE to provers; verifier recording Durrett Thm 1.7.1 + normal ch.f.
