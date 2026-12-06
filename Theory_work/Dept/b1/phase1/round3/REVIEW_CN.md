@@ -1,0 +1,37 @@
+Overall: All three round-2 required fixes (J2-1–J2-3) and nitpicks (N2-1–N2-4) are cleanly resolved with all six ledger rows matching main word for word, and the optional (FG-H) family is mathematically sound and credible on V-E6 claim 1 (verdict: ACCEPT), needing only minor housekeeping completions to §7.5's substitution list when folded in.
+
+## Fix-check table (J2-1 – J2-3)
+
+| J2 item | Status | Reason (location) |
+|---|---|---|
+| J2-1 | FIXED | Part II assumes `(FG-0)` or `(FJ)` with the judge's exact wording in §3 (l. 355–365) and Plain English case (1) (l. 397); Remark (5c) carries the wider `(FG)` verbatim (l. 379–385); §2.3 prints `L-32` (`FG-0`) first word for word, deletes `(FG-fixed)`, and derives $a_0=(1+C_0^2/4)^{-1/2}$, $\lvert V\rvert\le C_0/(2\sqrt{\pi_{\min}})$, and $c_0\ge\operatorname{Var}(W)/2>0$ (l. 183–204); routes in §2.3/§6.2/§6.5 drop unconfirmed T2 matches (l. 235–238, 713–718, 789); consequential edits in §§0, 1.2, 2.4, 4.1, 5.2, 5.4, 6.1 are complete. |
+| J2-2 | FIXED | Last sentence of Plain English of Part II (§3, l. 399) matches the judge's exact replacement text word for word. |
+| J2-3 | FIXED | Paper sentence (§2.2, l. 155), row E5b (§4.1, l. 416), and post-derivation sentence (§4.1, l. 432) carry the premises of Lemma R1 and the dense-example caveat verbatim. |
+
+*(Nitpicks N2-1–N2-4 also checked and cleanly applied: no `(FG-fixed)` or nesting claim; local-departure sentence in §3 l. 398 and `(E1)` in §4.1 key l. 407; cap written $\min\{p,\lfloor n/2\rfloor\}$ without $K$ in §3 l. 321, 336, 369; `L-28`–`L-33` match `main:Theory_work/LEDGER.md` word for word with ledger pointers outside row texts.)*
+
+## Review of the deferred (FG-H) proposal (§7)
+
+### 1. Re-derivation of `(FG-H) ⇒ (FG)` (§7.1–§7.2, l. 818–845): **CORRECT**
+- **Representation:** Given $(H, x_{\mathcal C})$, $y \sim N(c(H)+d^\top x_{\mathcal C},\,\tau^2)$ (with $\tau>0$ from the denominator of $\{\max c-\min c\}/\tau\le C_0$), so $e:=(y-c(H)-d^\top x_{\mathcal C})/\tau \sim N(0,1)$ is independent of $(H, x_{\mathcal C})$, and $y=c(H)+d^\top x_{\mathcal C}+\tau e$. Since $P_n^H$ depends only on the i.i.d. row law of $(x_{\mathcal C,i}, y_i)$ (A9″), we may realise $(x_{\mathcal C,i}, H_i, e_i)$ as i.i.d. copies on an enlarged probability space.
+- **Projection residual:** Set $h(H):=c(H)-Ec(H)$, so $Eh(H)=0$. Because $H\perp x_{\mathcal C}$ and $e\perp(H,x_{\mathcal C})$, $h(H)+\tau e$ is orthogonal to $(1,x_{\mathcal C}^\top)^\top$. Nonsingularity of $\Sigma_n=\operatorname{Var}(x_{\mathcal C})$ makes the best linear predictor unique, yielding $\alpha_{\mathcal C}=Ec(H)$, $\beta^{\mathcal C}=d$, $\varepsilon_{\mathcal C}=h(H)+\tau e$, and $\sigma_{\mathcal C}^2=\operatorname{Var}(c(H))+\tau^2\ge\tau^2>0$ (using $h(H)\perp e$).
+- **Embedding in `(FG)` at $k=0$:** Take $k=0$ ($w_i\equiv1$, $E[ww^\top]=1$, hence $c_0=1$ with no lower bound on the level probabilities of $H$). Write $x_{\mathcal C,i}=m_n+\Sigma_n^{1/2}z_i$ with $z_i\sim N(0,I_p)$ deterministic $(B_n,L_n)=(m_n^\top,\Sigma_n^{1/2})$, $V_i=h(H_i)/\sigma_{\mathcal C}$, and $a_n=\tau/\sigma_{\mathcal C}$. Since $z_i$ is a function of $x_{\mathcal C,i}$, $z_i\perp(V_i,e_i)$ and $e_i\perp(V_i,z_i)$; also $E[wU]=EU=0$ and $EU^2=1$.
+- **Constants depending only on $C_0$:** With $R:=\max c-\min c\le C_0\tau$ (over levels of positive probability), $\lvert h(H)\rvert\le R$ a.s., so $\lvert V\rvert=\lvert h(H)\rvert/\sigma_{\mathcal C}\le R/\tau\le C_0$. Comparing $Ec(H)$ with the midpoint $(\max c+\min c)/2$ gives $\operatorname{Var}(c(H))\le R^2/4\le C_0^2\tau^2/4$, hence $\sigma_{\mathcal C}^2\le\tau^2(1+C_0^2/4)$ and $a_n=\tau/\sigma_{\mathcal C}\ge a_0:=(1+C_0^2/4)^{-1/2}$. Applying §5.2 gives (K) with constants depending only on $C_0$, and §5.1 gives Part II. In particular, E3 with $H=x_O$, $c(H)=\beta^*_O H$, $\tau=\sigma_*$ satisfies `(FG-H)` whenever $\lvert\beta^*_O\rvert/\sigma_*\le C_0$ (even if $P(x_O=1)\to0$), while CN-6's counterexample ($\beta^*_O=n^{1/4}$, $\sigma_*=1$) is cleanly excluded.
+
+### 2. Credibility route (§7.3, l. 851–864): **VALID**
+- Conditional on $H=h$, $(x_{\mathcal C}, y)$ is multivariate Gaussian with positive-definite covariance $\begin{pmatrix}\Sigma_n & \Sigma_n d\\ d^\top\Sigma_n & d^\top\Sigma_n d+\tau^2\end{pmatrix}$ common to all levels of $H$ and cell-dependent mean $(m_n,\,c(h)+d^\top m_n)$. Because $H$ has a fixed finite number of levels, every law of `(FG-H)` lies strictly inside the verified conditional-Gaussian model class of Lee and Hastie (2015), §2, eqs. (4)–(5) (`round2/CITE_VERIFY.md`, V-E6, claim 1, VERIFIED).
+- Unlike rejected `(FG)` (which failed CA2-1 and added random $V\mid W$ / unequal variance outside V-E6), `(FG-H)` has the exact same *"Route L, same form, narrower"* standing as passed row `L-32` (`(FG-0)`), requires no new citation, honestly discloses every narrowing/regularity clause (unobserved non-candidate $H$, independence from $x_{\mathcal C}$, range bound $C_0$, structure-learning paper, no unequal variance or candidate-shifting factor), and aligns with V-E6 flag 2 and `round2/JUDGE_RULINGS.md` J2-1 point 7.
+
+### 3. Exactness of §7.5's substitutions (l. 874–897): **EXACT FOR THE STATEMENT AND LEDGER, WITH MINOR HOUSEKEEPING OMISSIONS OUTSIDE THE STATEMENT**
+- Items 1–6 and 9 cover every change to the frozen §3 statement, Plain English, Remark (5c), §4.1 table, and ledger cleanly (leaving `L-32` unchanged so no theorem is marked REVISIT).
+- A handful of minor consequential wording spots in §§0, 1.2, 2.3, 5.4, 6.1, 6.2, 6.5 (plus the header) are not yet listed in §7.5; they are collected in `CN3-1` below so the fold-in is completely clean.
+
+### Verdict on `(FG-H)`: **ACCEPT**
+- `(FG-H)` is rigorously proved to imply `(FG)` with constants depending only on $C_0$, stands on the same verified V-E6 claim 1 route as passed `L-32` with no new citation, adds zero Phase-2 proof work (same §5.2 family proposition at $k=0$), and upgrades E3 (the locked statements' motivating failure example of A9′) from a remark to a first-class hypothesis of Part II.
+
+## Remarks
+
+### CN3-1 `[minor]` — Minor consequential wording spots to add to §7.5 if `(FG-H)` is folded in
+- **Location:** `round3/MERGED.md` §7.5 (l. 874–897), affecting header (l. 5), §0 item 5 (l. 59), §1.2 (l. 96), §2.3 (l. 235–238), §5.4 (l. 663), §6.1 (l. 701), §6.2 (l. 709), §6.5 (l. 789, 795).
+- **Problem:** §7.5 covers every change to the §3 statement, §4.1, and the ledger, but leaves nine small prose/table references in §§0–6 pointing to "two" Part II families / "six" passed rows or omitting `(FG-H)` from secondary tables once §7 is folded in: (1) header l. 5 ("Part II uses L-32 and L-33"); (2) §0 item 5 l. 59 (delete the pointer sentence "A third family for Part II is proposed separately in §7; items 1–4 do not include it"); (3) §1.2 l. 96 ("(FJ) assumes it" → "(FJ) and (FG-H) assume it"); (4) §2.3 l. 235–238 (add a bullet for `(FG-H)` under `*Routes for the family rows*`); (5) §5.4 l. 663 right cell ("(FG-0) implies (FG)" → "(FG-0) and (FG-H) imply (FG)"); (6) §6.1 l. 701 ("the two family hypotheses" → "the three family hypotheses"); (7) §6.2 l. 709 ("The six rows below" → "The seven rows below"); (8) §6.5 l. 789 ("either Part II family" → "any Part II family") and l. 795 V-E6 `Used for` cell (add `(FG-H)`).
+- **Fix:** Include these nine one-line housekeeping updates when applying §7.5 (and remove §7 and the §7 pointers in the changelog and merge notes).
