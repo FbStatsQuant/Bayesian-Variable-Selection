@@ -43,3 +43,4 @@ No Claude Personal seats.
 - phase 2 R2: judge 0 IMPORTANT / 1 NITPICK (Lemma 6.2: 0<η<γ, E-4); 16/16 closed; SAFE STOP with final-file edits E-1..E-9. COR2G.md asked of Prover-F; then Haiku; report.
 - phase 2: Haiku LEDGER_CHECK CLEAN; PHASE2_REPORT; SAFE STOP; report to HQ.
 - 2026-12-06: COROLLARY 2G SIGNED (HQ under owner delegation; Fable + Astra AGREE); merged to main. COR2G.md status SIGNED; ledger users updated. B1 team STOOD DOWN. Paper carry-forwards: (i) print the ϰ=1 constant (193.9) or carry the 'about 240' reading note (§10 item 4); (ii) record that no formal line check was run on Part I's good events (Lemmas 2.1, 2.2, 3.1), the thresholds or (D1)–(D11). Writing told by HQ.
+- 2026-12-06 HQ ruling: Corollary 2G Part II delivers Corollary 2 as locked at v1.1 (no model-size clause; [LS] v1.2 adds it for Cor 2(i)); COR2G.md NOT edited; ledger Note 7. Paper: 2G Part II states the v1.1 conclusion; the size clause is not claimed under 2G (HQ tells Writing).
