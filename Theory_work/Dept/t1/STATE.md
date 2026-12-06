@@ -22,3 +22,4 @@ No experiment lead without HQ approval.
 - round 1: MERGED.md (no mathematical disagreement; size clause |S|>s_0+C_1M; Cor 2(i) = Lemma D⁺); verifier + council launched.
 - round 1: CITE_VERIFY 16/16 VERIFIED; council CF 1/7, CA 0/4, CN 0/5 (important/minor; CF-1 Cor 2(i) vs Lemma D⁺ constant clause); judge launched.
 - round 1: judge IMPORTANT 1 (J1-1 dependence of C_1 in Cor 2(i)) / NITPICK 10; ledger main fb594821 (L-05 Test+Evidence, L-02 Evidence); round 2 = fix-check. PACKAGE to both provers. Owed later: Cor 3 REVISIT (citation and pins only) at T1 final signature; Prop. NEC sentence to Writing/HQ; p=10^6 spec unread.
+- round 2: drafts A and F in; merge to Prover-F.
