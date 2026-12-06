@@ -1174,3 +1174,6 @@ Owner signed phase 1 (dept/theory-t2 6a09f958; rows L-01–L-07 passed). Phase 2
 
 ## 2026-12-06 — Theorem 5: form adopted, phase 1 restarted
 Owner adopted the new form: Theorem T + Theorem C (main), Corollary S labelled, old visit result as a conditional corollary under (V½); no engine option; sampler and Theorem 4 untouched. Phase 1 restarted in parallel with the Theorem 2 proof. Seats: parked Prover-F (Fable CP, owner's explicit choice) + Prover-A (Astra); council Fable CT / Astra / Neon; judge Fable CW; verifier Sonnet.
+
+## 2026-12-06 — Theorem 5 phase 1 signed; phase 2 started
+Owner signed phase 1 (dept/theory-t5 phase1b/PROPOSAL_FINAL.md) with: D-1 (a) C2(ii) for the augmented method, labelled, release gate RG-5; PathSearch dropped (SP-1, L-38, L-42 withdrawn by owner choice); cap u = 16; searches as post-processing. Phase 2 ordered, same seats, 4-round cap. Corollary 3 phase 1 running; writing manuscript ordered (local only).
