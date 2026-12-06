@@ -19,3 +19,4 @@ No Claude Personal seats.
 - round 1: MERGED.md (Prover-F): Cor 2G = Part I (R1,R2; restricted posterior) + Part II (C or R; method's posterior); options §6.1; ledger: CHANGES L-09→A9″, NEW R1,R2,C,R, CHANGES L-07 (κ>1); 17 literature items → verifier.
 - round 1: CITE_VERIFY (13 read: 10 verified as stated, some partial/not verified; 4 UNREACHABLE → owner); findings: sharp-constant ϰ not supported by items 2/3; Hanson–Wright needs independence; (R1) lacks clean literature. Council launched.
 - round 1: council reviews (CA 9/4, CN 7/2, CF 4/7 self-marked); judge launched.
+- round 1: ledger L-28 (A9″ passed), L-29 ((R1) pending) on main 903fe9dc; PACKAGE.md to both provers (Option A until owner chooses).
