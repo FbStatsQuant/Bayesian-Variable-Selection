@@ -1,6 +1,6 @@
 # Corollary 3 (coefficient contraction under misspecification), phase 1: PROPOSAL_FINAL
 
-**Status: phase 1 final proposal; judge round 2 safe stop; awaiting owner approval.**
+**Status: phase 1 SIGNED by HQ under owner delegation, 2026-12-06 (advisers Fable AGREE / Astra AGREE-after-note-5); text-only fixes at sign-off in §1.5 note 5 and §4 O-8.**
 
 Prover-F, 2026-12-06. This file is `round2/MERGED.md` (the unified text of the two provers) with the text-only
 edits listed in `round2/JUDGE_RULINGS.md`, "Pause check and safe stop" (`dept/theory-cor3` `fc617205`). Rulings:
@@ -153,8 +153,11 @@ left-out predictors ([LS], remark after A9′).
    under A8(a) alone: A8(a) controls only first absolute moments of the score.
 5. **Not claimed: calibrated uncertainty.** In Part I the posterior spread of $\beta$ has the model-based order
    $\sigma^2_{\mathcal C}\operatorname{Var}(x_S)^{-1}/n$, while the sampling variability of its centre has the sandwich form,
-   which differs unless $E(\varepsilon^2_{\mathcal C}\mid x_{\mathcal C})$ is constant. The corollary gives location and
-   rate, not coverage of credible sets ([LS] Thm M plain English says the same).
+   and the two agree exactly when $E[\tilde x\tilde x^\top\varepsilon^2_{\mathcal C}]=\sigma^2_{\mathcal C}E[\tilde x\tilde x^\top]$, with
+   $\tilde x$ the centred candidates. A constant $E(\varepsilon^2_{\mathcal C}\mid x_{\mathcal C})$ is sufficient for this, not
+   necessary: three independent Rademacher candidates with $E(\varepsilon^2_{\mathcal C}\mid x_{\mathcal C})=1+\tfrac12x_1x_2x_3$
+   give equal covariances. A finite sandwich covariance needs A8(b); A8(a) alone does not give it. The corollary
+   gives location and rate, not coverage of credible sets ([LS] Thm M plain English says the same).
 6. **Not claimed:** a general response law with many candidates (that is B1); the case $S_0^{\mathcal C}=\emptyset$ in
    (II-b) (outside its input; (II-a) covers it); anything about $\beta^*$ where it differs from $\beta^{\mathcal C}$; a
    bound uniform over laws at a single $n$ in (I-b), (II-b).
@@ -494,7 +497,7 @@ Part I uses no step from inside the proof of Thm M.
   re-derived in phase 2. They are not sharp.
 - **O-7. Expectation form of (II-b).** Not proposed, because [LS] Cor M1 does not carry the expectation bound.
 - **O-8 (new, small). The $p=10^6$ design.** The correlation type was confirmed for S1 and S2 only (§2.3). If the paper
-  sentence on A10 is to cover the $p=10^6$ runs, their specification must be read.
+  sentence on A10 is to cover the $p=10^6$ runs, their specification must be read. Until then (HQ sign-off, 2026-12-06), the paper's sentence on A10 does not cover the $p=10^6$ runs; O-8 stays open.
 
 ## 5. Literature
 

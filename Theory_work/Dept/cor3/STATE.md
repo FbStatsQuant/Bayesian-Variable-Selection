@@ -28,3 +28,4 @@ B1. Phase 1 ≤ 5 rounds. Runs in parallel with Theorem 5 phase 1. Owner plan: a
 - phase 1: Haiku LEDGER_CHECK CLEAN (after markup-only fix); PHASE1_REPORT; SAFE STOP, report to HQ; WAITING for owner.
 - 2026-12-06 OWNER ORDER (via HQ): all Claude Work children on Claude Personal (any model); seat table updated.
 - 2026-12-06 OWNER RULE (via HQ): phase 1 signed by HQ after reviews by HQ's two advisers; concerns -> fix round under protocol. Phase 2 HELD until HQ's word.
+- 2026-12-06: phase 1 SIGNED by HQ under owner delegation (Fable AGREE / Astra AGREE-after-note-5); D⁺ accepted; text-only fixes (note 5, O-8, report label). PHASE 2 started (cap 4); brief to both provers. Standing condition: Theorem 1's phase-1 brief puts the size clause in Theorem 1 and Corollary 2(i).

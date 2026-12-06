@@ -1,11 +1,13 @@
-# Corollary 3: phase 1 report — SAFE STOP, awaiting the owner
+# Corollary 3: phase 1 report — SIGNED
+
+**Signed by HQ under owner delegation 12-06, advisers Fable AGREE / Astra AGREE-after-note-5.** Lemma D⁺ accepted as a pinned checked lemma. Text-only fixes at sign-off: §1.5 note 5 (exact sandwich condition; constant conditional variance sufficient, not necessary; finite sandwich covariance needs A8(b)); this report's (I-b)/(II-b) label; O-8 stays open (the A10 sentence does not cover the $p=10^6$ runs). Standing condition: Theorem 1's phase-1 brief puts the size clause in the statements of Theorem 1 and Corollary 2(i).
 
 **Final proposal:** `Theory_work/Dept/cor3/phase1/PROPOSAL_FINAL.md` (dept/theory-cor3). **Rounds used:** 2 of 5.
 
 - **Headline (II-a):** under A9′, A10 and A4–A6 for the candidates, with no beta-min and no fixed eigenvalue floor,
   $\Pi\{\operatorname{sd}(x_{\mathcal C}^\top(\beta-\beta^{\mathcal C}))>C\sigma_{\mathcal C}\sqrt{\log n/n}\mid D\}\to0$ in probability:
   the fitted linear predictor is within $C\sigma_{\mathcal C}\sqrt{\log n/n}$ of the best linear predictor from the
-  candidates. Part I (general response law) and (II-b) (fixed-candidate $n^{-1/2}$ rate under A8(b)) as in the file.
+  candidates. Part I (general response law; its part (I-b) gives the fixed-candidate $n^{-1/2}$ rate under A8(b)) and (II-b) (coefficients under exact selection) as in the file.
 - **Inputs:** Theorem 3 and Corollary 2 as locked (A9′); Lemma D⁺ = a pinned, checked display from the proof of
   Theorem 1 (`wave2/D/PROOF.md` v1.1 @ 97b9b890). Does not use B1.
 - **Ledger (main 1ead10d3):** uses L-01…L-10, all passed. L-08: wording-only change (Theorem 3 REVISIT, wording only);
