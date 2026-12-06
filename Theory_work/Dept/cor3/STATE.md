@@ -16,3 +16,4 @@ B1. Phase 1 ≤ 5 rounds. Runs in parallel with Theorem 5 phase 1. Owner plan: a
 ## Log
 - 2026-12-06: branch dept/theory-cor3 from main; round 1 brief; provers launched.
 - round 1: drafts A and F in; merge to Prover-F.
+- round 1: MERGED.md (headline: prediction-norm contraction, no beta-min); 11 literature items → verifier; council launched in parallel.
