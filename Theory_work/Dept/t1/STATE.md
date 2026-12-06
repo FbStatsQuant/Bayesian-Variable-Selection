@@ -32,3 +32,4 @@ No experiment lead without HQ approval.
 - phase 2 round 1: MERGED.md (a173de90; no disagreement; A's Lemma C.3a joint bound; §3.6 two-sided, n≥3); council full review launched.
 - phase 2 round 1: council CF 0/6, CA 1/3 (failure-event measurability), CN 0/1 (important/minor); judge R1 asked.
 - phase 2 round 1: judge 0 IMPORTANT / 10 NITPICK (CA-1 measurability ruled nitpick: outer-probability reading as in pinned proof, Lean, Thm 2, Cor 3; HQ choice for all five); SAFE STOP. THM1.md (E0, N1–N10) asked of Prover-F; then Haiku; report.
+- phase 2: THM1.md final (1a490eb3; E0, N1–N10); Haiku ledger check launched.
