@@ -11,7 +11,7 @@ No Claude Personal seats.
 | Council-Astra | codex gpt-6.2-astra high | |
 | Council-Neon | antigravity gemini-4-neon high | |
 | Judge | claudeAgent claude-fable-5-2 high (separate thread) | |
-| Citation verifier | claudeAgent claude-sonnet-5-5 high | |
+| Citation verifier | claudeAgent claude-sonnet-5-5 high | node:delegated-task:command%3Amcp%3A3b1f2d69-5ca4-437a-b21e-58c599d2a82e%3Adelegate-task%3A7cdcec56-62b4-42dd-8e28-c1568d872b6f |
 
 ## Log
 - 2026-12-05: branch dept/theory-b1 from main; round 1 brief; provers launched.
