@@ -11,7 +11,7 @@ lead without HQ approval. Beta-min constant sharpening NOT in scope.
 | Council-Fable2 | claudeAgent_claude_third claude-fable-5-2 high | node:delegated-task:command%3Amcp%3Ab2845b0b-df40-46f0-8529-0c188184938b%3Adelegate-task%3A902a78fc-ffca-4148-84ee-f38033128200 |
 | Council-Astra2 | codex gpt-6.2-astra high | node:delegated-task:command%3Amcp%3Ab2845b0b-df40-46f0-8529-0c188184938b%3Adelegate-task%3A19be9de9-71f2-4627-818c-cb0158171075 |
 | Council-Neon2 | antigravity gemini-4-neon high | node:delegated-task:command%3Amcp%3Ab2845b0b-df40-46f0-8529-0c188184938b%3Adelegate-task%3Aa5347297-d7c1-4f9f-9f26-fd2210aefea0 |
-| Judge2 | claudeAgent claude-fable-5-2 high | |
+| Judge2 | claudeAgent claude-fable-5-2 high | node:delegated-task:command%3Amcp%3Ab2845b0b-df40-46f0-8529-0c188184938b%3Adelegate-task%3A17e5bcb1-a779-4f1f-a270-196f788209ca |
 | Citation verifier2 | claudeAgent claude-sonnet-5-5 high | node:delegated-task:command%3Amcp%3Abde40eaf-55df-4ff8-9631-d09419bca7c0%3Adelegate-task%3A4ce10b82-7509-4352-b3e9-1b379bb0cf1d |
 
 ## Log
