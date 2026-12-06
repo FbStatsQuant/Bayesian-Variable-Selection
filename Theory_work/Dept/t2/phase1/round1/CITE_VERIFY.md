@@ -20,8 +20,8 @@ formula quoted). No Haiku helper was used. No PDF is stored in the repo. Nothing
 
 | # | Item | Route it supports | Verdict |
 |---|---|---|---|
-| 1 | Song & Liang (2015), main paper | L-02 (core); L-01, L-04, L-06 (supp.) | UNREACHABLE |
-| 2 | Song & Liang (2015), online supplement | Cor 1 comparator (core); L-03, L-05, L-07(a) (supp.) | UNREACHABLE |
+| 1 | Song & Liang (2015), main paper (journal version, owner's copy) | L-02 (core); L-01, L-04, L-06 (supp.) | VERIFIED |
+| 2 | Song & Liang (2015), online supplement (owner's copy) | Cor 1 comparator (core); L-03, L-05, L-07(a) (supp.) | VERIFIED |
 | 3 | Narisetty & He (2014) | L-02, L-07(b) (core); L-04, L-05 (supp.) | VERIFIED (one correction: Remark 5 is an $\ell_2$ form) |
 | 4 | Yang, Wainwright & Jordan (2016) | L-07(a), L-07(b) (core); L-06 (supp.) | VERIFIED |
 | 5 | Castillo, Schmidt-Hieber & van der Vaart (2015) | L-07(a), L-07(b) (core) | VERIFIED |
@@ -39,9 +39,8 @@ formula quoted). No Haiku helper was used. No PDF is stored in the repo. Nothing
 | 17 | Jiang (2007) | L-01 (supp.) | VERIFIED |
 | 18 | Fletcher, Rangan & Goyal (2009) | L-07(b) necessity, order only (supp.) | VERIFIED (correction: Theorem 1 does state a constant; $k\to\infty$) |
 
-**Core items by row, status.** L-02: items 1 (UNREACHABLE), 3, 16 (two verified, so the row has two verified literature
-items). L-04: 10, 11 (both verified). L-05: 9, 13 (both verified). L-06: 15 (verified). L-07(a): 4, 5, 9 (all verified).
-L-07(b): 3, 4, 5, 7 (all verified). Cor 1 comparators: 2 (UNREACHABLE), 15 (verified).
+**Core items by row, status.** L-02: items 1, 3, 16 (all verified). L-04: 10, 11 (both verified). L-05: 9, 13 (both verified). L-06: 15 (verified). L-07(a): 4, 5, 9 (all verified).
+L-07(b): 3, 4, 5, 7 (all verified). Cor 1 comparators: 2, 15 (both verified). No item is UNREACHABLE.
 
 **Corrections to `MERGED.md` found (none changes a route; the council should see them).**
 1. Item 3: Remark 5 is stated in $\ell_2$ form, $\|\beta_t/\sigma\|_2^2\ge c'\log(n\vee p_n)/n$, not per coefficient
@@ -57,30 +56,67 @@ L-07(b): 3, 4, 5, 7 (all verified). Cor 1 comparators: 2 (UNREACHABLE), 15 (veri
    only a derivation of PN B6 is not right for this theorem.
 5. Item 12: the journal is *Statistica Sinica* 28(2), 1053–1078 (PN A3 says JASA; wrong). DOI confirmed.
 6. Item 16: an open copy of the journal version exists (UNC course page, below). It is therefore not UNREACHABLE.
-7. DOIs: all of the DOIs of §6 were checked against arXiv metadata or Crossref and are correct (items 1–18).
+7. Items 1–2 (read in the owner's copies, added later the same day): all claims of `MERGED.md` hold. Extras: Condition 3 (p. 955) gives a same-type population floor for L-05; Condition 1 is not nested with A4 (shown in item 1); the supplement's proofs treat $\min_i|eta^*_i|$ as a constant while the statements are silent (item 2).
+8. DOIs: all of the DOIs of §6 were checked against arXiv metadata or Crossref and are correct (items 1–18).
 
 ## Item 1. Song & Liang (2015), main paper
 
 **Reference.** Song, Q. and Liang, F. (2015). A split-and-merge Bayesian variable selection approach for ultrahigh
-dimensional regression. *J. R. Stat. Soc. Ser. B* 77(5), 947–972. doi:10.1111/rssb.12095 (Crossref confirms title,
-volume, issue, pages).
+dimensional regression. *J. R. Stat. Soc. Ser. B* 77(5), 947–972. doi:10.1111/rssb.12095 (Crossref confirms).
+**Source read.** Journal version, owner's copy (OUP download, 26 pages, git-ignored, read only, not copied). Page = journal
+page (947–972).
 
-**Search.** No arXiv version, author page copy, or open repository copy was found (web search for the title and for
-"author's version", Purdue pages, ResearchGate listing without full text; the Glasgow report that came up is a different
-paper). Secondary summaries (arXiv:1502.07989, arXiv:2102.10771) do not give the conditions and were not used. Content
-of (1), (3), (4), Theorem 1 and Condition 1 is not guessed.
+**Setting.** Model (1), p. 947. Quote: "$y=X\beta^*+\varepsilon$ ... $\varepsilon=(\varepsilon_1,\dots,\varepsilon_n)^T\sim N_n(0,\sigma^{*2})$ is Gaussian random error." Density of $(y,x)$, (2), p. 950:
+"$f^*(y,x)\,dy\,dx=\frac1{\sqrt{2\pi}\sigma^*}\exp\{-\frac{(y-x^T\beta^*)^2}{2\sigma^{*2}}\}\nu_x(dx)\,dy=\phi(y;x^T\beta^*,\sigma^*)\nu_x(dx)\,dy$", with $P_n\succ n^\theta$ for some $\theta>0$ ("$b_n\succ a_n$ means
+$\lim a_n/b_n=0$", p. 950).
 
-UNREACHABLE
+**(a) L-01.** Gaussian linear model, Gaussian noise with a scalar $\sigma^*$ (no $n$-subscript in the paper), design with its own law $\nu_x$ (random design; the product form (2) makes the noise independent of the design).
+The text read does not use the words "i.i.d." for the observations; the product density (2) and the Hellinger-distance set-up imply it, but it is not stated in so many words.
+Strength: **match** (Gaussian linear model with random design); ours also lets $\alpha^*,\sigma_*,P_x$ depend on $n$.
+
+**(b) L-02, (3)–(4), p. 950.** Quote: "One states that most components of $\beta^*$ are very small such that $\lim_{n\to\infty}\sum_{j=1}^{P_n}|\beta^*_j|<\infty$ (3)... The other is stronger but more usual, which requires that
+most components of $\beta^*$ are 0 such that $\lim_{n\to\infty}\sum_{j=1}^{P_n}\mathbf 1\{\beta^*_j\ne0\}<\infty$ (4)." And: "Thus, the strict sparsity condition (4) implies that the true model $\mathbf t=\{i:\beta^*_i\ne0,1\le i\le P_n\}$ has a finite model size."
+Form and strength: **match**: (4) is a bound on the number of nonzero coefficients that does not grow with $n$ (the limit being finite means the size is bounded from some $n$ on); ours is $s_0\le s$ for all $n$, with $s_0$ free inside $\{1,\dots,s\}$.
+Their Theorem 2 (p. 953) and Corollary 1 (p. 954) use (4); Theorem 1 (p. 952) uses (3).
+
+**(c) L-06, (3) with Theorem 1, p. 952.** Theorem 1: "Assume that the data set $D_n$ is drawn from model (1) and all predictors $|x_i|\le1$." The paper says it considers "the simple situation that all predictors have been standardized and uniformly bounded, and the sparsity condition (3) holds."
+**(derived)** $|x^T\beta^*|\le\sum_j|\beta^*_j|$, which is bounded by (3), so $\operatorname{Var}(x^T\beta^*)\le(\sup_n\sum_j|\beta^*_j|)^2$, and with the fixed $\sigma^*$ this gives A6 with $\bar\kappa=(\sup_n\sum_j|\beta^*_j|)^2/\sigma^{*2}$.
+Strength: **stronger** than A6 (an $\ell_1$ bound, bounded predictors, fixed $\sigma^*$). Theorem 2 relaxes the boundedness to Condition 1 but keeps (4) and the fixed $\sigma^*$.
+
+**(d) L-04, Condition 1, p. 953, and its remark, p. 954.** Quote: "There are some constants $M>0$ and $\delta>0$ such that for any subvector of $x$, $(x_{j_1},\dots,x_{j_r})^T$ with $1\le j_1<\dots<j_r\le P_n$, $r\le\bar r_n$, and $|a_i|\le\delta$ for $i=1,\dots,r$, we have
+$E[\exp\{(\sum_{i=1}^ra_ix_{j_i}/r)^2\}]\le\exp(M)$." Remark (p. 954): "Condition 1 imposes a stringent requirement for the distribution of predictors ... If the distribution of a predictor is heavy tailed, then condition 1 fails."
+Form: a sub-Gaussian-type bound on linear forms on sets of at most $\bar r_n$ predictors, but at an **absolute** scale (coefficients $a/r$ with $|a_i|\le\delta$) and not relative to the variance of the form; the predictors are not assumed standardised in the condition. Ours is relative: $E\exp(tw^T\zeta)\le\exp\{L^2t^2\operatorname{Var}(w^T\zeta)/2\}$ for all $t$ and all $w$ on at most $c\log n$ predictors.
+**(derived)** For standardised $\zeta$ and $w=a/r$, $\operatorname{Var}(w^T\zeta)\le(\sum_i|w_i|)^2\le\delta^2$, and averaging A4 over $t=\sqrt2g$, $g\sim N(0,1)$, gives $E\exp\{(w^T\zeta)^2\}\le(1-2L^2\delta^2)^{-1/2}$ for $2L^2\delta^2<1$. So A4 implies Condition 1 on sets up to $c\log n$ (with $\delta$ small and $M=-\tfrac12\log(1-2L^2\delta^2)$); Condition 1 is stated up to $\bar r_n$ (their $\bar r_n\prec\log^k n$ or $n^q$, p. 954), which is larger than $O(\log n)$ in general. Strength: **different** (not nested): same type (sub-Gaussian-type, bounded-coefficient sparse directions), as `MERGED.md` asks to be stated. The paper also notes Gaussian predictors with unit variance satisfy it, $(1-2\delta^2)^{-1/2}$ (p. 953).
+
+**(e) Extra for L-05 (not in `MERGED.md`): Condition 3 (identifiability), p. 955.** Quote: "A predictor $x_k$ is said to be identifiable among all other predictors, if, for any $1\le j_1,\dots,j_{\bar r_n}\le P_n$ ($j_i\ne k$ for all $i$) and $b_i\in\mathbb R$,
+$E[\exp\{-(x_k+\sum_{i=1}^{\bar r_n}b_ix_{j_i})^2\}]\le1-\delta_n$, $\delta_n\succ\epsilon_n^2$." Sufficient form (same page): "if $ch'_1\{\operatorname{var}(\tilde x)\}\succ\bar r_n\epsilon_n^2$ for any choice of $\tilde x$, $x_t$ is identifiable", where $ch'_1$ is the smallest eigenvalue of the covariance matrix of $\tilde x=(x_k,x_{j_1},\dots,x_{j_{\bar r_n}})^T$ (predictors bounded by 1 and centred).
+So their selection theorems need a **population** smallest-eigenvalue floor on sets of $\bar r_n+1$ predictors that may tend to 0 but stays above $\bar r_n\epsilon_n^2$ with $n\epsilon_n^2\to\infty$, i.e. above $\bar r_n/n$ up to a factor $\to\infty$ ($\epsilon_n\to0$ is also required, Theorem 2). A5's floor $c_\psi/n$ on correlation matrices of sets of size $c\log n$ is lower than this, so the cited condition is **stronger** than A5 in the floor and larger in the set size; same type (population, vanishing). Theorem 3 (sure screening, p. 956): "If a true predictor $x_t$ ($t\in\mathbf t$) is identifiable, then $P^*\{\pi\{t\in\xi\mid D_n\}<1-\exp(-c_1n\epsilon_n^2)\}<\exp(-c_1n\epsilon_n^2)$."
+
+VERIFIED
 
 ## Item 2. Song & Liang (2015), online supplement
 
-**Reference.** Same paper, online supplementary material (Theorem S, (22)–(23), (26), Cor S1; proof of Theorem 2.3).
-doi:10.1111/rssb.12095 (supplement is attached to the journal page).
+**Reference.** Same paper, online supplementary material (20 pages). doi:10.1111/rssb.12095.
+**Source read.** Supplement, owner's copy (git-ignored, read only, not copied); page = supplement page (printed page equals PDF page).
 
-**Search.** As for item 1: no open copy found. The claim that the supplement's proofs treat $\min_i|\beta^*_i|$ as a
-constant, with no lower bound stated, is the one that the Cor 1 comparator rests on; it is not checked here.
+**(a) Theorem S, p. 13 (§3.1), with (22)–(23).** Quote: "Theorem S. (Consistency of the MAP model) Let $D_n$ be a dataset generated from model (1) of the main text with a sparse true model $\mathbf t$. Assume condition (12) of the main text and the following eigen-structure conditions hold: For any model $\zeta$ with size
+$|\zeta|=\min\{|\mathbf t|+\bar r_n,n\}$, there exist a non-increasing sequence $\{l_n\}$ and a non-decreasing sequence $\{l'_n\}$ such that $nl_n<ch'_1(X_\zeta^TX_\zeta)\le ch_1(X_\zeta^TX_\zeta)<nl'_n$ (22), $\bar r_n\log P_n\prec nl_n$ (23)."
+Then, under $nl_n\succ\log l'_n$, $\log\frac{\sqrt{nl_n}}{r_n}\succ\sqrt{\log P_n}$ with $V_\xi^{-1}=I$, or $nl_n\succ l'_n$, $\log\frac{\sqrt n}{r_n}\succ\sqrt{\log P_n}$ with $V_\xi^{-1}=X_\xi^TX_\xi/n$: "$\max_{\mathbf k\ne\mathbf t}\pi(\mathbf k|D_n)/\pi(\mathbf t|D_n)\xrightarrow{p}0$ (24)."
+The hypotheses listed contain **no lower bound on the sizes of the nonzero coefficients**. The eigenvalues in (22) are of the **sample** matrix $X_\zeta^TX_\zeta$ on sets of size $|\mathbf t|+\bar r_n$ (up to $n$); $l_n$ is non-increasing and may tend to 0 (Corollary S1 takes $l_n=\log^{k_2}n/\sqrt n$).
+**Proof, p. 15.** Quote: "the noncentrality parameter $C=\beta_{\mathbf t}^{*T}X_{\mathbf t}^T(P_{X_u}-P_{X_k})X_{\mathbf t}\beta^*_{\mathbf t}=\beta_{\mathbf t}^{*T}X_{\mathbf t}^T(I-P_{X_k})X_{\mathbf t}\beta^*_{\mathbf t}\ge nl_nc^2$ ... $nl_n$ is the lower bound of the eigenvalues of $X_u^TX_u$, and $c=\min_{i\in\mathbf t}|\beta^*_i|$." Then "$\max_{k\not\supseteq\mathbf t}(R^*_k-R^*_u)/\sigma^2>nl_nc^2(1+o(1))$" using $nl_n\succ\log\bar r_n+\bar r_n\log P_n$.
+The factor $c^2$ is carried through as a constant multiplying $nl_n$; the printed $(1+o(1))$ form is valid for a fixed $c>0$. So the proof treats $c=\min_i|\beta^*_i|$ as a **positive constant**, not as a sequence that may vanish; the statement is silent.
 
-UNREACHABLE
+**(b) Proof of Theorem 2.3 (= main-text Theorem 3), pp. 5–6.** Quote: "$d^2(f^*,f)\ge\min\{\delta_n,\beta_t^{*2}\delta_n/20\sigma^{*2},1-\sqrt{0.8}\}$. Combining with the facts that $\delta_n\succ\epsilon_n^2$ and $\epsilon_n\to0$, we conclude $d(f^*,f)>\epsilon_n$." Here $\beta_t^{*2}$ multiplies $\delta_n$, and the conclusion that this term exceeds $\epsilon_n^2$ holds for a fixed $\beta^*_t$, not for one that tends to 0; the statement of Theorem 3 (main text, p. 956) has no lower bound on $\beta^*_t$ either.
+
+**(c) (26), p. 15.** Quote: "A feasible condition can be as follows: There exist two sequences $\{l_n\}$ and $\{l'_n\}$ and a constant $C$ such that for any model $|\zeta|=\bar r_n+|\mathbf t|$, $\Pr\{nl_n>ch'_1(X_\zeta^TX_\zeta)\text{ or }ch_1(X_\zeta^TX_\zeta)>nl'_n\}<e^{-nC}$ (26)... Hence, if (22) is replaced by (26), Theorem S still holds." Same page: "It is worth noting that the eigenvalue condition (22) is hardly satisfied, although similar conditions have been used in the literature, see e.g., Johnson and Rossel (2012)."
+
+**(d) Corollary S1, p. 16 (L-03).** Quote: "Consider a linear regression with a sparse true model $\mathbf t$. Assume that $P_n<n^{\kappa\log n}$ for some $\kappa\in(0,1/4)$, and the prior in Section 2.1.1 of the main text is used with $V_\xi^{-1}=X_\xi^TX_\xi/n$ or $X_\xi^TX_\xi/n+\tau I/n$. Let $\bar r_n\prec\log^{k_1}(n)$ or $\bar r_n\prec n^q$, for some $k_1>0$ or $q\le1/2-\sqrt\kappa$, and $l'_n=l_n^{-1}=\sqrt n/\log^{k_2}(n)$ for some $k_2>0$. Then the consistency of the MAP model holds."
+So $p$ may exceed any polynomial in $n$ ($n^{\kappa\log n}$); A3 ($p\le n^A$) is a deliberately narrower regime.
+
+**Match for the Cor 1 comparator, as `MERGED.md` claims.** (i) Theorem S states no lower bound on the effects; (ii) its proof and the proof of Theorem 2.3 treat $c=\min_i|\beta^*_i|$ as a constant; (iii) $l_n$ may vanish. So against Song & Liang, A7′(b) (a bound that may tend to 0 like $\sqrt{\log p/n}$) is weaker than what their proofs use, and Cor 1 ($b_{\min}\ge\underline b$ fixed) is the one-to-one statement. One precision: their statements are silent on the size of the effects; "treats it as a constant" is a statement about the proofs.
+Eigenvalue conditions (22)–(23) are on the sample matrix on larger sets with a vanishing floor; ours is a fixed population floor on bounded sets ($S_0\cup J$, $|J|\le j_0$): **different** (not nested), as `MERGED.md` says for L-07(a). For L-05, (22) is a sample floor $nl_n$ on sets of $|\mathbf t|+\bar r_n$ that may vanish: same type, set size larger than $O(\log n)$ if $\bar r_n\succ\log n$.
+
+VERIFIED
 
 ## Item 3. Narisetty & He (2014)
 
