@@ -28,3 +28,4 @@ assumption. This team owns ledger rows L-11 onward (ideal-algorithm setting). No
 - 2026-12-05 OWNER APPROVED phase 1. PHASE 2 started (≤ 4 rounds), same team; brief phase2/round1/BRIEF_PROVERS.md.
 - phase 2 R1: drafts A4 and F4 in; merge to Prover-F4 → phase2/round1/MERGED.md.
 - phase 2 R1: MERGED.md (Lévy dropped via self-contained Lemma 11; one citation V1 Fubini/Durrett 5e Thm 1.7.2 → verifier; O1 measurability reading, O5 standard facts → council).
+- phase 2 R1: CITE_VERIFY V1 Fubini VERIFIED (Durrett 5e author copy, Thm 1.7.2 p. 38, proof pp. 39–40; page fix needed); council launched.
