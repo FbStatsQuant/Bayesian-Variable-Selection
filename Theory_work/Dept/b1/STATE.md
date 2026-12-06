@@ -31,3 +31,4 @@ No Claude Personal seats.
 - round 3: judge 0 IMPORTANT / 6 NITPICK; (FG-H) ACCEPTED as NEW L-43 (Note 5), in Part II; SAFE STOP, no round 4 (2a90b727). Ledger main 1ead10d3. PROPOSAL_FINAL (incorporation items 1–22) asked of Prover-F; then diff check + Haiku check (manager-verified, no council).
 - 2026-12-06 OWNER ORDER (via HQ): all Fable seats on Claude Personal (claude-personal, claude-fable-5-2, high); seat table updated; other seats unchanged.
 - 2026-12-06 OWNER ORDER (via HQ): all Claude Work children on Claude Personal (any model); seat table updated.
+- phase 1: judge DIFF_RULING D-1..D-5 applied (2fb05be6); Haiku LEDGER_CHECK CLEAN; PHASE1_REPORT; SAFE STOP; report to HQ (new rule 12-06: HQ + 2 advisers sign phase 1); phase 2 HELD until HQ's word.
