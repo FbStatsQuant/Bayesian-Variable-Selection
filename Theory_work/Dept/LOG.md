@@ -981,3 +981,4 @@
 - Theorem 5: owner signed phase 1 (D-1(a); PathSearch dropped: L-38, L-42 withdrawn; u = 16; post-processing). Phase 2 running (dept/theory-t5).
 - Corollary 3: phase 1 round 2 running (dept/theory-cor3). B1 holding. T5 experiment: equicorrelated arm DROPPED (owner); grid = batch A + batch B.
 - 2026-12-06: Cor 3 phase 1 SIGNED (HQ, owner delegation), phase 2 started; B1 phase 1 SIGNED, phase 2 started; Theorem 5 phase 2 SIGNED and merged to main d2faeb09, ledger users updated 7f43cb07, T5 proof team stood down (experiment continues). All Claude seats on Claude Personal (owner order).
+- 2026-12-06 OWNER (via HQ): Theorem 5 under misspecification (12-07) and BvM (12-08) PAUSED until further notice; do not start. Focus: Cor 3 and B1 proofs, Theorem 1 then Theorem 3. Theorem 1 phase 1 started (dept/theory-t1).
