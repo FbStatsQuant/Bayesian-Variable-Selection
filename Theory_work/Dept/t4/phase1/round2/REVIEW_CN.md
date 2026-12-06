@@ -1,0 +1,13 @@
+Overall: All seven approved Phase 1 round-1 issues (J1-1 through J1-7) are cleanly fixed in `round2/MERGED.md`, all twelve ledger rows match `Theory_work/LEDGER.md` (`d0d60698`) verbatim, and no new theorem-breaking issue is introduced.
+
+| J1 item | Status | One-line reason (with location) |
+|---|---|---|
+| J1-1 | FIXED | Row S6 (`L-27`) is added verbatim with route F (`§2.1` line 142, `§2.3` line 188) and code conformance (`§2.2` line 165); "Guarded delivery" (`§1.2` line 91) and Gap (3) (`§2.2` line 169) adopt the judge's exact ideal-run comparison and stopped-call wording; Step 12 and the use list cite S6 (`§3` lines 257, 262). |
+| J1-2 | FIXED | S3 (`L-24`) is rewritten as the four-kernel move definition with the judge's route F text (`§1.1` lines 52–56, `§2.1` line 139, `§2.3` line 185); S4's route is the estimator definition (`§2.1` line 140); Lemmas 3 and 4 are listed as derived lines (`§2.1` lines 130–131); Step 2 states it proves Lemma 3 from S3 with header `(S3, S4; I3 for the proposal law)` (`§3` line 211). |
+| J1-3 | FIXED | Feasibility $\mathcal S\subseteq\Omega$ is added to `§1.1` Reported (line 60), S5 (`L-26`, `§2.3` line 187), Step 10 (`§3` line 251), and `§2.2` row S5 (line 164) with the exact feasibility guards and export lines `v3_run.R:141–142`. |
+| J1-4 | FIXED | "Random calibration" (`§1.2` line 89) adopts the judge's exact split between parts 1–4 and part 5 (deterministic $N$, random grid and $L$); Step 12 gives the conditional Borel–Cantelli and conditional-law argument (`§3` line 259); `L-14` drops the conditional-law sentence (`§2.3` line 180). |
+| J1-5 | FIXED | S1 and S2 route cells match the judge's text with "Either suffices" removed (`§2.1` lines 137–138); `§2.4` (lines 196–201) marks Lit-1 and Lit-2 `VERIFIED (CITE_VERIFY.md)`, cites the proof of Lemma A.3 and arXiv v3 for Lit-2, and updates O7 (`§4.1` line 276) and `§4.3` (line 285). |
+| J1-6 | FIXED | All twelve used rows (`L-11`–`L-15`, `L-17`, `L-22`–`L-27`) match `Theory_work/LEDGER.md` (`d0d60698`) verbatim (`§2.3` lines 177–188) with legacy section pointers removed; the positivity claim of old `L-11` is a derived line (`§2.1` line 129), Lemma 0's label is kept (`§1.1` line 45), and `L-16`, `L-18`–`L-21` are noted removed (line 190). |
+| J1-7 | FIXED | `§2.2` row S4 is `Yes, given I1` with the order/value split (line 163), and row I5 accurately records both the memory/LS0-time preflight (`v3_fit.R:43–48, 65, 114–117, 144–147`) and the exact stopped-call return including `hpm_incomplete` (line 159). |
+
+No `CN2-*` remarks: zero items are NOT FIXED and no new theorem-breaking issue was found.

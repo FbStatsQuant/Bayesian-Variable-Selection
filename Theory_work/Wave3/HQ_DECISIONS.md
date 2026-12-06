@@ -1146,3 +1146,31 @@ Pipeline: 4 rounds; important remarks 25 → 4 → 1 → 1; no false inequality 
 - Theorem 5: a bridge between consistency around the true model and the SMC outputs; the provers choose the form. All agents fresh and kept for the whole Theorem 5 cycle.
 - Evidence grid (owner): 550 fits at p ≤ 10^4 (S1 SNR 2, p ∈ {1e3, 1e4} × n ∈ {200, 500, 1000}; SNR 1 control; equicorrelated arm), 50 seeds per cell. Results go before the council.
 - NOTS released by BQTF HQ to SMC on 12-05. SMC sends "NOTS released" when done. The Theory experiment lead stays at or under 400 tasks and 468 CPUs.
+
+## 2026-12-05 — Owner: Theorem 4 through the protocol, in parallel with Theorem 5
+- A separate fresh team with the same routine; no experiment lead unless needed.
+- Phase 1 checks the credibility of the ideal-algorithm assumptions and engine conformance. Phase 2 runs only if something changes.
+- The Theorem 4 team owns the shared ideal-algorithm ledger rows; Theorem 5 cites them.
+- Theorem 4 has its own gates and signature. Theorem 5 keeps priority: if usage runs short, the Theorem 4 team pauses first. Branch dept/theory-t4.
+
+## 2026-12-05 — Owner approves Theorem 4 phase 1; phase 2 starts
+Phase 1 reached a safe stop in 2 of 5 rounds: 12 assumptions, all passed on the Fundamental route (exact arithmetic and ideal random numbers are stated as idealisations), with v3 conformance checked at method-v3.1.1-listpip. The 1M engine is not covered. Phase 2, capped at 4 rounds, proves the new part-3 lemma, the pooled tail, part 5 under random calibration, and writes out the complete proof. Report: dept/theory-t4 4d0c052d.
+
+## 2026-12-05 — Theorem 4 SIGNED by the owner and merged to main (b3f55584)
+Protocol run: phase 1 took 2 rounds and phase 2 took 2 rounds. Final proof: Theory_work/Dept/t4/THM4.md. 12 assumptions, all passed (Fundamental). New Lemma 9: particles needed grow like M_n, not M_n². Scope: the v3 engine with exact arithmetic; the 1M engine and finite precision are outside. The ledger check flagged two cross-reference fixes, which the judge ruled editorial.
+
+## 2026-12-05 — Owner: unified Theorem 5 proposal (proposal stage only)
+- Inputs: the 4-theorist bridge brainstorm (main Theory_work/Wave3/ADVISORS/thm5_bridge, 4b5870aa), the current visit-condition draft, and the advisers' proposal.
+- Team (no Claude Personal): theorist pair Fable CT (pen) + Astra; council Fable CW, Astra, Neon; judge Opus 5.5 CW; Sonnet citation verifier; 4 rounds.
+- Constraints: keep MPM and HPM both open; the engine is fixed, with any engine change only as a costed option; do not redo the proofs of Theorems 1–4.
+- The proposal gives per route: statements, assumptions with defensibility, a proof sketch, engine changes, ramifications for Theorem 4, Theorems 1–3 and the simulations, and a gain/cost summary. The owner then makes a risk–benefit decision.
+- Claude Personal usage is low: no new CP agents (Theorem 2's Fable prover moved to CT).
+
+## 2026-12-05 (late) — Owner: start backlog B1 now
+B1 is Corollary 2 without Gaussian residuals (drop A9′): find the properties the proof really uses, generalise them to the weakest mechanism, and give example distributions. It runs through the protocol with a fresh team and no Claude Personal (provers Fable CT + Astra; council Fable CW, Astra, Neon; judge Fable CW; Sonnet verifier). Phase 1 is capped at 5 rounds, then the owner gates phase 2. Usage priority: T5U > T2 > B1. Branch dept/theory-b1.
+
+## 2026-12-06 — Theorem 2 + Corollary 1: phase 1 signed, phase 2 started
+Owner signed phase 1 (dept/theory-t2 6a09f958; rows L-01–L-07 passed). Phase 2 (formal proof) ordered to the Theory Department: same agents, statement and rows frozen, 4-round cap, report at safe stop or cap. B1 holding; T5 provers parked.
+
+## 2026-12-06 — Theorem 5: form adopted, phase 1 restarted
+Owner adopted the new form: Theorem T + Theorem C (main), Corollary S labelled, old visit result as a conditional corollary under (V½); no engine option; sampler and Theorem 4 untouched. Phase 1 restarted in parallel with the Theorem 2 proof. Seats: parked Prover-F (Fable CP, owner's explicit choice) + Prover-A (Astra); council Fable CT / Astra / Neon; judge Fable CW; verifier Sonnet.
