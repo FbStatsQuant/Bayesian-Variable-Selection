@@ -32,3 +32,4 @@ B1. Phase 1 ≤ 5 rounds. Runs in parallel with Theorem 5 phase 1. Owner plan: a
 - phase 2 R1: drafts A and F in; merge to Prover-F.
 - phase 2 R1: MERGED.md (F layout + A's arguments; O-5, O-6 settled); council full review launched.
 - phase 2 R1: council CF 0/9, CA 2/4, CN 0/2 (important/minor); judge R1 asked.
+- phase 2 R1: judge IMPORTANT 3 (J6-1 D⁺ scale step; J6-2 radius sentence + reading F-10; J6-3 restore §2.3 premises) / NITPICK 13; readings F-1, F-2, F-10 readings; ledger none; round 2 = fix-check. PACKAGE to both provers. Signer note: note 3 lower bound now proved (Prop SH) — optional text-only edit at sign-off.
