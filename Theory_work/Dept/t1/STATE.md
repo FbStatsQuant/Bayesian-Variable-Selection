@@ -9,6 +9,10 @@ No experiment lead without HQ approval.
 |---|---|---|
 | Prover-F | claude-personal claude-fable-5-2 high | node:delegated-task:command%3Amcp%3A8362fc88-caea-4d6c-99f5-319b587c6903%3Adelegate-task%3A8db88687-997f-409b-8f8a-9732c16c847b |
 | Prover-A | codex gpt-6.2-astra high | node:delegated-task:command%3Amcp%3A8362fc88-caea-4d6c-99f5-319b587c6903%3Adelegate-task%3A53a3b12e-ff6e-4dad-9c25-8af4e7d0ba5f |
+| Council-Fable | claude-personal claude-fable-5-2 high | node:delegated-task:command%3Amcp%3A4ba3ab48-beaf-4d65-8aa1-ac7102802090%3Adelegate-task%3A1fb56a63-18b6-4e63-8820-cf3216f190f2 |
+| Council-Astra | codex gpt-6.2-astra high | node:delegated-task:command%3Amcp%3A4ba3ab48-beaf-4d65-8aa1-ac7102802090%3Adelegate-task%3Ad5a5ce5d-31bb-42bd-87ef-2e013b19da37 |
+| Council-Neon | antigravity gemini-4-neon high | node:delegated-task:command%3Amcp%3A4ba3ab48-beaf-4d65-8aa1-ac7102802090%3Adelegate-task%3A73d13f25-b958-4025-a4c3-a1c733672008 |
+| Citation verifier | claude-personal claude-sonnet-5-5 high | node:delegated-task:command%3Amcp%3A4ba3ab48-beaf-4d65-8aa1-ac7102802090%3Adelegate-task%3A69bfef2a-16a4-4e29-bd00-1168e305f90d |
 
 ## Log
 - 2026-12-06: branch dept/theory-t1 from main; round 1 brief.
