@@ -45,3 +45,10 @@ End with an overall recommendation and a short "Literature items for the verifie
 ## Rules
 Public repo: no PDFs, nothing from `Papers/Own_work`, no secrets. No NOTS; no compute beyond small local checks.
 Do not commit or push (the manager commits). Markdown with LaTeX; lean wording.
+
+## Addendum (owner, via HQ, 2026-12-05): Theorem 4 update grading
+For EVERY route that changes the SMC engine, the proposal must grade how aggressive the Theorem 4 update would be:
+(a) grade: none / local / substantial; (b) the exact Theorem 4 lemmas, parts and ledger rows affected (THM4.md on main;
+rows L-11…L-27); (c) estimated effort in protocol rounds and days; (d) new or changed assumptions and their
+credibility route; (e) any code change, plus validation and rerun cost (S1/S2, 1M). This feeds the owner's
+benefit-versus-cost decision.
