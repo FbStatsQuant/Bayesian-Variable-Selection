@@ -22,3 +22,4 @@ lead without HQ approval. Beta-min constant sharpening NOT in scope.
 - round 1: MERGED.md (Prover-F2): base = locked; Δ1, posterior formula, Δ2 proposals to judge; 7 rows 'uses'; 18 literature items → verifier; sim gap settled (S1 SNR2 G≈65–70; J_n empty in every simulated cell).
 - round 1: CITE_VERIFY all 18 VERIFIED (Song–Liang paper + supplement from owner's local copies); council launched.
 - round 1: council reviews (CA 4/4, CN 2/5, CF 2/11 self-marked); Judge2 launched.
+- round 1: ledger updated on main from Judge2 rulings; PACKAGE.md to both provers for round 2.
