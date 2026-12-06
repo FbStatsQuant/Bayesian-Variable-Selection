@@ -21,3 +21,4 @@ Same seats for phases 1 and 2. Branches: `dept/theory-t5` (records), `dept/theor
 - round 1: MERGED.md (Prover-F). Equicorrelated arm: rho_X=0.5, sigma=1 (manager decision, HQ told), beta≈13.04 fixed from n*=200. Thresholds E1/E2a/E2b/C0 sent to experiment lead (FIXED).
 - 2026-12-05 OWNER ORDER: T5 proof work PAUSED (owner + HQ settle form and assumptions). Provers idle since the round-1 merge (MERGED.md d529b1a8); no council/judge spawned. Experiment continues to completion; results committed, sent to no council.
 - 2026-12-06 OWNER ORDER: Theorem 5 phase 1 RESTARTS in the adopted T5U form (records under t5/phase1b/). Parked provers resumed (Prover-F CP by owner's explicit choice; Prover-A). Council: Fable CT, Astra (own thread), Neon; Judge Fable CW; verifier Sonnet. The old phase1/round1 was never council-reviewed.
+- phase1b R1: drafts A and F in; merge to Prover-F. N5-d cannot pass by code read (PathSearch/subset closure not in v3.1.1).
