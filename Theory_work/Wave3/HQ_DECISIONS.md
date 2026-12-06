@@ -1206,3 +1206,8 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - no formal line check was run on the Part I good events, the thresholds or (D1)-(D11);
   - the paper prints the kappa=1 constant (193.9), not "about 240", or carries a reading note.
 - 2026-12-06. **OWNER: theory moving slowly; start other results.** HQ started Theorem 3 + Cor 2 phase 1 in parallel with Theorem 1. T5-misspecification and BvM stay paused.
+- 2026-12-06. **Theorem 1 phase 1 SIGNED by HQ under owner delegation** (dept/theory-t1 0aa081cb; Fable + Astra AGREE).
+  - The only statement change is the size clause "or |S| > s0 + C1 M" in Thm 1 and Cor 2(i) (C1 free of L), matching Cor 3's D⁺. No assumption change.
+  - Phase 2 started (cap 4). Phase 2 line-checks the §3.6 example (A5 defence).
+  - Pinned proof files are not edited in place.
+  - The Lean statement will need updating later.
