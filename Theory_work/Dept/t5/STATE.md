@@ -24,3 +24,4 @@ Same seats for phases 1 and 2. Branches: `dept/theory-t5` (records), `dept/theor
 - phase1b R1: drafts A and F in; merge to Prover-F. N5-d cannot pass by code read (PathSearch/subset closure not in v3.1.1).
 - phase1b R1: MERGED.md (C_cert=√(2u)+√2 with Lemma D; N5-d OPEN as spec; owner choices u and placement); verifier + council launched.
 - phase1b R1: council reviews (CA 4/4, CN 3/5, CF 3/8 self-marked); CITE_VERIFY 6/6; judge launched.
+- phase1b R1: judge 5 IMPORTANT / 7 NITPICK; ledger L-34..L-42 on main; PACKAGE.md to both provers; owner decisions D-1, u, placement, PathSearch sent to HQ.
