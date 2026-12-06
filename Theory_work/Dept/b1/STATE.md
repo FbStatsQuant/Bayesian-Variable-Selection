@@ -10,7 +10,7 @@ No Claude Personal seats.
 | Council-Fable | claudeAgent claude-fable-5-2 high | node:delegated-task:command%3Amcp%3A3b1f2d69-5ca4-437a-b21e-58c599d2a82e%3Adelegate-task%3A2ae511ad-ab52-4857-b00f-54f2c7a0e001 |
 | Council-Astra | codex gpt-6.2-astra high | node:delegated-task:command%3Amcp%3A3b1f2d69-5ca4-437a-b21e-58c599d2a82e%3Adelegate-task%3A748db3de-ec4c-4a94-afe6-19d23bdb25a6 |
 | Council-Neon | antigravity gemini-4-neon high | node:delegated-task:command%3Amcp%3A3b1f2d69-5ca4-437a-b21e-58c599d2a82e%3Adelegate-task%3A71cc6c28-175b-46fe-a75d-4d6db3d15820 |
-| Judge | claudeAgent claude-fable-5-2 high (separate thread) | |
+| Judge | claudeAgent claude-fable-5-2 high (separate thread) | node:delegated-task:command%3Amcp%3A58895515-d3cf-4ed2-9422-e0fb33b6186c%3Adelegate-task%3A52bd7914-be47-4116-a0a5-b652fdc25de6 |
 | Citation verifier | claudeAgent claude-sonnet-5-5 high | node:delegated-task:command%3Amcp%3A3b1f2d69-5ca4-437a-b21e-58c599d2a82e%3Adelegate-task%3A7cdcec56-62b4-42dd-8e28-c1568d872b6f |
 
 ## Log
