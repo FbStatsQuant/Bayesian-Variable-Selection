@@ -16,3 +16,4 @@ No Claude Personal seats. Final proposal → `Theory_work/Dept/t5u/PROPOSAL.md`.
 ## Log
 - 2026-12-05: branch dept/theory-t5u from main; brief 7b600107; theorist pair launched and introduced.
 - round 1: lead + co-author AGREE; PROPOSAL.md committed 5c64a901; verifier and council launched in parallel.
+- round 1: council reviews (CA 7/5, CF 5/5, CN 7/3 self-marked); CITE_VERIFY 89cbc223; Opus judge launched.
