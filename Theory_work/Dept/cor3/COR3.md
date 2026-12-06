@@ -1,30 +1,23 @@
 # Corollary 3 — Coefficient contraction under misspecification (protocol run, final proof)
 
-**Status: final proof; SIGNED 2026-12-06 by HQ under owner delegation (advisers Fable AGREE / Astra AGREE).** Phase 2 safe stop (judge, round 2 of 4;
+**Status: final proof; SIGNED 2026-12-06 by HQ under owner delegation (advisers Fable AGREE / Astra AGREE).** **REVISIT after the signature of Theorem 1 (citations and pins only) applied 2026-12-06: `Dept/cor3/REVISIT_T1.md`.** Phase 2 safe stop (judge, round 2 of 4;
 `phase2/round2/JUDGE_RULINGS.md`, `dept/theory-cor3` `e279cea5`). The statement and the assumptions are as signed in
-`phase1/PROPOSAL_FINAL.md` (HQ under owner delegation, 2026-12-06), with the sign-off edit named below. Lemma D⁺
-was accepted by HQ at the phase-1 signature as a pinned checked lemma. Ledger: `Theory_work/LEDGER.md`; the row texts of Part B match main `f70f7863`, the commit of the Haiku ledger check (`phase2/LEDGER_CHECK.md`, with `phase2/HAIKU_RULING.md`); they are identical at `2d20f754` and `1e31c2b6`. Records: `phase1/` (statement, assumptions, credibility),
+`phase1/PROPOSAL_FINAL.md` (HQ under owner delegation, 2026-12-06), with the sign-off edit named below. When Corollary 3 was signed, the input of (II-a) was Lemma D⁺, a display from the proof of Theorem 1, accepted by HQ as a pinned checked lemma. Theorem 1 and Corollary 2(i) are now signed with the model-size clause, and the input is Corollary 2(i) ([T1] §1.3, display (2)): the same display, hypotheses and constants. Ledger: `Theory_work/LEDGER.md`; the row texts of Part B match main `f70f7863`, the commit of the Haiku ledger check (`phase2/LEDGER_CHECK.md`, with `phase2/HAIKU_RULING.md`); they are identical at `2d20f754` and `1e31c2b6`. Records: `phase1/` (statement, assumptions, credibility),
 `phase2/round1/` and `phase2/round2/` (drafts, merged proofs, council reviews, rulings). This file is
-`phase2/round2/MERGED.md` with the edits of §5 and §7 of `phase2/round2/JUDGE_RULINGS.md` and no other. Protocol:
+`phase2/round2/MERGED.md` with the edits of §5 and §7 of `phase2/round2/JUDGE_RULINGS.md` and the edits of `Dept/cor3/REVISIT_T1.md`, and no other. Protocol:
 `Docs/HQ/THEORY_PROTOCOL.md`. Paths are relative to `Theory_work/` unless they start with `Docs/`, `phase1/` or
 `phase2/`.
 
-[LS] = `Dept/wave1_plan/LOCKED_STATEMENTS.md` (v1.1). [PM] = `Dept/wave2/M/PROOF.md`. [PD] = `Dept/wave2/D/PROOF.md`
+[LS] = `Dept/wave1_plan/LOCKED_STATEMENTS.md` (v1.2; it differs from v1.1 only in Thm D and Cor M1(i), which gain the signed model-size clause). [PM] = `Dept/wave2/M/PROOF.md`. [PD] = `Dept/wave2/D/PROOF.md`
 (v1.1). [HL] = `Dept/wave2/shared/L-HELL.md`. [DES] = `Dept/wave2/shared/L-DES.md` (v1.1). [SC] =
-`Dept/wave2/shared/L-SCORE.md`. L-SCALE = `Dept/wave2/shared/L-SCALE.md`. **Theorem 3** = Thm M of [LS];
-**Corollary 2** = Cor M1 of [LS], with A9′.
+`Dept/wave2/shared/L-SCORE.md`. [T1] = `Dept/t1/THM1.md` (Theorem 1 and Corollary 2(i), signed 2026-12-06). **Theorem 3** = Thm M of [LS]; **Corollary 2(i)** = Corollary 2(i) of [T1], §1.3, locked as Cor M1(i) in [LS] v1.2; **Corollary 2(ii)** = Cor M1(ii) of [LS], with A9′.
 
-**No statement and no assumption is changed.** Part A is the signed text, copied by script. Nothing here uses B1's
+**No statement and no assumption is changed.** Part A is the signed text, copied by script, with the text-only edits named below. Nothing here uses B1's
 theorem or ledger rows L-28 onward. The names B1 and B2 inside [DES] and [PD] are the W3-DIST bridge lemmas
 (`Wave3/W3-DIST/work/E_bridges/`), not the theorem B1.
 
-**Inputs as locked at [LS] v1.1 (Theorem 3 = Thm M, Corollary 2 = Cor M1 with A9′) and Lemma D⁺ as pinned in §C.6. A
-change to either statement, to `wave2/D/PROOF.md` §3.3, §5 or §6, or to DIST-1 (1.1), marks Corollary 3 REVISIT.**
-Also consumed, as checked lemmas at these pins: L-SCALE §3 items 4–6 (`86da8d247fc6ef2e` @ `514bc08d`); [DES] v1.1 §3
-(`7574af0fb7d0be6d` @ `97b9b890`); [SC] (1)(a), (1)(c), (2)(c) (`a24fa9fec91f7b1d` @ `3def1282`); [HL] §4
-(`d37295316eda3ac8` @ `386c1992`); [PM] Lemma M0 (`92a063a7dd52b1b4` @ `97b9b890`). A change to one of them marks the
-part that uses it REVISIT: C.6 for L-SCALE, C.7 for [DES]; C.3, C.5, C.7 and C.9 for [SC]; C.4 and C.6 for [HL];
-Part I for Lemma M0.
+**Inputs: Theorem 3 = Thm M and Corollary 2(ii)(b) = Cor M1(ii)(b), as locked at [LS] v1.2 (both unchanged from v1.1); Corollary 2(i) as signed in [T1] (§1.3, with §1.5 note 2; main `330e884d`; file sha256 `07ada8adee26ae34` @ `dcd1fdb3`) and locked as Cor M1(i) in [LS] v1.2. A change to one of these statements marks Corollary 3 REVISIT.** A change to [T1] outside §1.1–§1.3 and note 2 (its status line, for example) does not.
+Also consumed, as checked lemmas at these pins: [DES] v1.1 §3 (`7574af0fb7d0be6d` @ `97b9b890`); [SC] (1)(a), (1)(c), (2)(c) (`a24fa9fec91f7b1d` @ `3def1282`); [HL] §4 (`d37295316eda3ac8` @ `386c1992`); [PM] Lemma M0 and Lemma R-M1(a) (`92a063a7dd52b1b4` @ `97b9b890`); [PD] Lemma D-3.1(b) (`917441014785cc60` @ `97b9b890`). A change to one of them marks the part that uses it REVISIT: C.7 for [DES] and [PD]; C.3, C.5, C.7 and C.9 for [SC]; C.4 and C.6 for [HL]; Part I for Lemma M0; C.8 for Lemma R-M1(a).
 
 Contents: A signed statement · B assumptions · C proof (C.0 conventions; C.1 norms; C.2 Hellinger lemmas; C.3
 posterior lemmas; C.4 (I-a); C.5 (I-b); C.6 (II-a); C.7 (II-b); C.8 plain-English claims and §1.6–§1.7; C.9 notes;
@@ -34,7 +27,9 @@ Readings of record (ruled readings, not changes): F-1, F-2, F-10 (Part F); F-3 n
 
 Text-only edit at sign-off: §1.5 note 3 (lower bound, now proved by Proposition SH)
 
-## A. Signed statement (verbatim from `phase1/PROPOSAL_FINAL.md` §0 and §1.1–§1.7; heading levels shifted by one; cross-references to §2.3 and §3.4 inside Part A are to `phase1/PROPOSAL_FINAL.md`; Lemma D⁺ is quoted in C.6)
+Text-only edits at the REVISIT after Theorem 1 (citation only; `Dept/cor3/REVISIT_T1.md`): §0, first line "For the owner"; §1.3 (II-a), first sentence; §1.7, row (II-a), first two sentences of the third cell.
+
+## A. Signed statement (verbatim from `phase1/PROPOSAL_FINAL.md` §0 and §1.1–§1.7; heading levels shifted by one; with the text-only edits named in the header; Corollary 2(i) is quoted in C.6)
 
 ### 0. Headline
 
@@ -50,9 +45,7 @@ predictors may have been left out. A response law that no Gaussian linear model 
 This is the "in particular" of (II-a).
 
 **For the owner, one line each.**
-- The headline consumes Lemma D⁺ (§3.4), a display from the proof of Theorem 1, which has not yet been through the
-  12-05 protocol. The judge accepted it as a pinned checked lemma. If the owner declines, (II-a) is withdrawn and the
-  headline is (II-b).
+- The headline consumes Corollary 2(i) (density and model size), signed with Theorem 1 (`Dept/t1/THM1.md`). When Corollary 3 was signed, this input was Lemma D⁺: the same display, taken from the proof of Theorem 1 as a pinned checked lemma.
 - A9′ is strong; removing it is B1, which Corollary 3 does not use.
 - L-08 changed in wording only (a usage parenthesis deleted); Thm M is marked REVISIT for that wording only.
 - The three White papers are unreachable and carry no row; nothing waits for them.
@@ -100,8 +93,7 @@ equivalent with constants of the law.
 Let $\mathcal C=\mathcal C_n$ be fixed before the data are seen, with $2\le|\mathcal C|\le n^A$, $A\ge1$ fixed. Assume A9′
 and A10, and A4–A6 for the candidate problem (the hypotheses of Corollary 2(i)).
 
-- **(II-a) No signal condition (headline).** Let $c_H$, $M_0$ be the constants of Corollary 2(i) and $C_1$ the constant
-  of Lemma D⁺ (§3.4), which depends only on $(s_{\mathcal C},A,c_\psi,\bar\kappa)$. There is a constant $C_L$ depending only
+- **(II-a) No signal condition (headline).** Let $c_H$, $M_0$ and $C_1$ be constants of Corollary 2(i), with $C_1$ depending only on $(s_{\mathcal C},A,c_\psi,\bar\kappa)$. There is a constant $C_L$ depending only
   on $L$ (one may take $C_L=162L^2$) such that, for every fixed $M\ge M_0$ and all $n\ge n_1(M)$,
   $$P^*\Big[\Pi\Big\{\|\beta-\beta^{\mathcal C}\|_{\rm pr}>C_L\,\sigma_{\mathcal C}\,\epsilon_n\ \ \text{or}\ \ \Big|\frac{\sigma^2}{\sigma^2_{\mathcal C}}-1\Big|>8\,\epsilon_n\ \ \text{or}\ \ |S|>|S_0^{\mathcal C}|+C_1M\ \Big|\ D_n^{\mathcal C}\Big\}>n^{-c_HM}\Big]\le n^{-c_HM}.$$
   In particular, with $C:=C_L\sqrt{M_0}$,
@@ -216,7 +208,7 @@ brief asked.
 |---|---|---|---|
 | (I-a) | No. Selection says which coefficients are nonzero, not that their values converge. | Equivalent to Thm M(i) for a fixed law (Lemma ID and [HL]). | New as a statement; no new mathematics beyond Lemma ID. |
 | (I-b) | No. | Not implied: Thm M has no rate. Uses inclusion (Thm M(ii)) and A8(b). | **New.** Extra ingredient: the explicit conditional posterior. |
-| (II-a) | No. Cor M1(ii) needs A7′(a) and the beta-min A7′(b); (II-a) needs neither. | Lemma D⁺ read in coefficient units through Lemma HL. [LS] says of Cor M1(i): "it says nothing about … individual coefficients". With $\mathcal C$ the full predictor set it is also a corollary of Theorem 1. | **New as a statement and in one lemma:** population prediction contraction without beta-min, with a coefficient bound whose radius depends on $\phi_n(M)$ and need not vanish. Headline. |
+| (II-a) | No. Cor M1(ii) needs A7′(a) and the beta-min A7′(b); (II-a) needs neither. | Corollary 2(i) read in coefficient units through Lemma HL. Its plain English ([T1] §1.4; locked as Cor M1(i) in [LS] v1.2) says: "it says nothing about individual coefficients". With $\mathcal C$ the full predictor set it is also a corollary of Theorem 1. | **New as a statement and in one lemma:** population prediction contraction without beta-min, with a coefficient bound whose radius depends on $\phi_n(M)$ and need not vanish. Headline. |
 | (II-b) | Follows in one page from exact selection, conjugacy and a design event. | Better than (II-a) by $\sqrt{\log n}$. | A corollary of selection. Content: magnitudes and signs, at the fixed-dimensional rate although the candidate list grows. May be a remark if the paper is tight. |
 
 ## B. Assumptions
@@ -225,11 +217,11 @@ brief asked.
 |---|---|---|---|
 | A8(a) | L-08, part (a) | (I-a), (I-b) | Lemma SB and Lemma ID (C.2); Lemma SL (C.3); C.4; C.5 |
 | A8(b) | L-08, part (b) | (I-b) | C.5 step 3 only |
-| A9′ | L-09 | (II-a), (II-b) | (II-a): through Lemma D⁺, and directly for $\phi_n(M)>0$ (nonsingular $\operatorname{Var}(x_{\mathcal C})$; C.6, standardised coefficients) and for (0.1). (II-b): C.7 step 2 (residual with mean 0, variance $\sigma^2_{\mathcal C}$, independent of the design) |
+| A9′ | L-09 | (II-a), (II-b) | (II-a): through Corollary 2(i), and directly for $\phi_n(M)>0$ (nonsingular $\operatorname{Var}(x_{\mathcal C})$; C.6, standardised coefficients) and for (0.1). (II-b): C.7 step 2 (residual with mean 0, variance $\sigma^2_{\mathcal C}$, independent of the design) |
 | A10 | L-10 | (II-a), (II-b) | C.6 step 2 (size of $U$); C.7 (constants) |
-| A3, candidate form | L-03 | (II-a), (II-b) | through Lemma D⁺; C.7 (probability of the design event) |
+| A3, candidate form | L-03 | (II-a), (II-b) | through Corollary 2(i); C.7 (probability of the design event) |
 | A4, candidate form | L-04 | (II-a), (II-b) | Lemma M4 and Lemma HL (C.2), used in C.6 step 2; C.7 (design event) |
-| A5, candidate form | L-05 | (II-a), (II-b) | none of its own; through Lemma D⁺ in (II-a) and Corollary 2(ii)(b) in (II-b) |
+| A5, candidate form | L-05 | (II-a), (II-b) | none of its own; through Corollary 2(i) in (II-a) and Corollary 2(ii)(b) in (II-b) |
 | A6, candidate form | L-06 | (II-a), (II-b) | through the inputs; C.7 step 2 (bias, size of $s_y^2$) |
 | A7′(a), candidate form | L-07, part (a) | (II-b) | C.7 step 2 (floor on $S_0^{\mathcal C}$); through Corollary 2(ii)(b) |
 | A7′(b), candidate form, $C_\beta>C_{\rm sel}(s_{\mathcal C},A)$ | L-07, part (b) | (II-b) | none of its own; through Corollary 2(ii)(b) |
@@ -560,45 +552,25 @@ used. $\square$
 Hypotheses: $\mathcal C=\mathcal C_n$ fixed before the data are seen, $2\le|\mathcal C|\le n^A$, A9′, A10, and A4–A6 for
 the candidate problem.
 
-> **Lemma D⁺ (density and model size; a checked lemma of the proof of Theorem 1, not a conclusion of Corollary 2(i)).**
-> Under the hypotheses of Corollary 2(i), with its constants $c_H$, $M_0$ and threshold $n_0(M)$, and with
-> $C_1:=C'_\star/C_\star^2$ (a function of $(s_{\mathcal C},A,c_\psi,\bar\kappa)$): for every fixed $M\ge M_0$ and all $n\ge n_0(M)$,
-> $$P^*\big[\Pi\{d_H(f,f_0)>\epsilon_n\ \ \text{or}\ \ |S|>|S_0^{\mathcal C}|+C_1M\mid D_n^{\mathcal C}\}>n^{-c_HM}\big]\le n^{-c_HM}.$$
-> *Source.* `Dept/wave2/D/PROOF.md` v1.1 (commit `97b9b890`, sha256 `917441014785cc60`): §3.3 (constants), Lemma
-> D-3.1(a), (b), (c2), (c3), §6 Steps 0–5; with `Dept/wave2/M/PROOF.md` Lemma R-M1(a)–(d) (same commit, sha256
-> `92a063a7dd52b1b4`) for the candidate problem. The display used inside is W3-DIST:DIST-1@1.0.3 (1.1)
-> (`Wave3/W3-DIST/lemmas/DIST12.md` @ `111c31af7990b881`; registry `claims.tsv:484`).
+> **Input: Corollary 2(i)** ([T1] §1.3, display (2); signed; locked as Cor M1(i) in [LS] v1.2). Under the hypotheses above there are fixed $c_H>0$,
+> $M_0\ge1$ and $C_1>0$, depending only on $(s_{\mathcal C},A,L,c_\psi,\bar\kappa)$, with $C_1$ depending on
+> $(s_{\mathcal C},A,c_\psi,\bar\kappa)$ only, such that, for every fixed $M\ge M_0$ and all $n\ge n_0(M)$,
+> $$P^*\Big[\,\Pi\big\{d_H(f,f_0)>\epsilon_n\ \ \text{or}\ \ |S|>|S_0^{\mathcal C}|+C_1M\ \big|\ D_n^{\mathcal C}\big\}>n^{-c_HM}\Big]\ \le\ n^{-c_HM}.$$
+> Here $n_0(M)=\max\{n_0^{\rm A},n_{C_qM+1},n_M\}$ with the candidate-problem onset $n_{C_qM+1}$, $C_q$ computed at
+> $s_{\mathcal C}$ ([T1] §1.3 and §1.5 note 2). On a data set with a constant response or fewer than two retained
+> candidates the posterior probability in the display is read as 1 ([T1] §1.1), which is the convention of C.0.
 
-**Status: accepted as a pinned checked lemma (judge, phase 1; HQ sign-off). It is consumed as pinned and not
-re-proved.** *Derivation of the display from the pinned lines* (no step of [PD] is reproved):
-1. [PM] Lemma R-M1(a)–(d): under A9′ the candidate data are i.i.d. from a law satisfying A1 with
-   $(\alpha_{\mathcal C},\beta^{\mathcal C},\sigma^2_{\mathcal C})$, its truth is $f_0$, its support is $S_0^{\mathcal C}$, A10 is A2
-   with $s=s_{\mathcal C}$, $2\le|\mathcal C|\le n^A$ is A3, and $\Pi(\cdot\mid D_n^{\mathcal C})$ is the method's posterior for
-   this problem, with the same proof domain. With the candidate A4–A6 the problem satisfies A1–A6, so [PD] applies to
-   it with $s_0=|S_0^{\mathcal C}|$ and the constants computed at $s_{\mathcal C}$.
-2. [PD] §6 Step 3, with $t=M\log n/C_\star^2$: $\mathrm{Bad}_t=\{d_H(f,f_0)>C_\star\sqrt{t/n}\ \text{or}\ |S|>s_0+C'_\star t/\log n\}$,
-   and $C_\star\sqrt{t/n}=\epsilon_n$, $C'_\star t/\log n=C_1M$. So $\mathrm{Bad}_t$ is the bad set of Lemma D⁺.
-   $\mathrm{Bad}_t$ is defined in the unit-noise problem of [PD] §6 Step 1, and that step states the invariance only
-   for $\mathfrak E_n$, which has the density clause alone. By L-SCALE §3 item 4 (with item 6, paper units), for every
-   Borel $B\subseteq[0,1]$ and every set $\mathcal S$ of models,
-   $\Pi(d_H(f,f_0)\in B,\ S\in\mathcal S\mid D)$ is the same for the original data and for the unit-noise data, and by
-   item 5 the support $S_0^{\mathcal C}$ is the same. Take $B=[0,\epsilon_n]$ and
-   $\mathcal S=\{|S|\le|S_0^{\mathcal C}|+C_1M\}$ and pass to the complement: the posterior probability of the bad set of
-   Lemma D⁺ is the same in both problems. The exceptional data sets coincide ([PD] §6 Step 1, last sentence).
-3. [PD] Lemma D-3.1(c2): on $(\mathcal G\cap\mathcal E^+_{\rm des})\setminus\mathcal N$ the posterior is defined and
-   $\Pi(\mathrm{Bad}_t\mid D_n)\le e^{-c_\star t}=n^{-2c_HM}\le n^{-c_HM}$.
-4. [PD] Lemma D-3.1(b), (c3) and §6 Steps 4–5: for $M\ge M_0$ and $n\ge n_0(M)$,
-   $P^*(\mathcal G^c\cup\mathcal E^{+c}_{\rm des}\cup\mathcal N)\le n^{-c_HM}$. By 3, the event of Lemma D⁺ (with the
-   convention of C.0 on data sets without a defined posterior) is contained in
-   $\mathcal G^c\cup\mathcal E^{+c}_{\rm des}\cup\mathcal N$. ([PD] §2.4: the size clause is dropped only at the event
-   inclusion of Step 3, so the bound of Step 5 holds for $\mathrm{Bad}_t$ itself.)
+It is used as a conclusion; nothing inside its proof is used. The posterior, the fitted law $f$ and the distance
+$d_H$ of [T1] §1.1 are those of C.0. *History.* When Corollary 3 was signed, this display was Lemma D⁺, pinned to
+lines of the proof of Theorem 1, and a derivation from those lines stood here. That derivation is now [T1] C.7;
+the display, the hypotheses and the constants are the same ([T1] C.7, last paragraph).
 
 **Proof of (II-a).** Fix $M\ge M_0$ and $n\ge n_1(M)$, where $n_1(M)$ is the largest of $n_0(M)$, the least $n$ from
 which $\epsilon_n\le1/(29L^2)$ (it exists: $\log n/n$ decreases for $n\ge3$), and the least $n$ with
 $m_M\le(C_qM+1)\log n$, $m_M=2s_{\mathcal C}+\lceil C_1M\rceil$.
 
 *Step 1 (A4 holds on the sets that occur).* $n\ge n_0(M)$ implies $n\ge n_{C_qM+1}$, the onset of the candidate A4 at
-the window $c=C_qM+1$ ([PD] §3.3: $n_0(M)=\max\{n_0^{\rm A},n_{C_qM+1},n_M\}$). So at this $n$ the inequality of A4 holds
+the window $c=C_qM+1$ ([T1] §1.3 and §1.5 note 2: $n_0(M)=\max\{n_0^{\rm A},n_{C_qM+1},n_M\}$, with the candidate-problem onset). So at this $n$ the inequality of A4 holds
 for every $w$ supported on at most $(C_qM+1)\log n$ candidates, in particular on every $U\subseteq\mathcal C$ with
 $|U|\le m_M$.
 
@@ -609,11 +581,11 @@ Lemma HL applies with $(a,b,v)=(\hat a,\beta,v)$, $g=f$ and $\epsilon=\epsilon_n
 $$\|\beta-\beta^{\mathcal C}\|_{\rm pr}^2\le E_x\Delta(x)^2\le C_L^2\sigma^2_{\mathcal C}\epsilon_n^2,\qquad\Big|\frac v{\sigma^2_{\mathcal C}}-1\Big|\le8\epsilon_n .\tag{6.1}$$
 Hence the bad set of (II-a),
 $\{\|\beta-\beta^{\mathcal C}\|_{\rm pr}>C_L\sigma_{\mathcal C}\epsilon_n\ \text{or}\ |\sigma^2/\sigma^2_{\mathcal C}-1|>8\epsilon_n\ \text{or}\ |S|>|S_0^{\mathcal C}|+C_1M\}$,
-is contained in the bad set of Lemma D⁺.
+is contained in the bad set of Corollary 2(i).
 
 *Step 3 (probability).* By Step 2 and the convention of C.0, on every data set the posterior probability of the bad
-set of (II-a) is at most that of the bad set of Lemma D⁺. So the event of (II-a) is contained in the event of
-Lemma D⁺, whose probability is at most $n^{-c_HM}$. This is the display of (II-a).
+set of (II-a) is at most that of the bad set of Corollary 2(i). So the event of (II-a) is contained in the event of
+Corollary 2(i), whose probability is at most $n^{-c_HM}$. This is the display of (II-a).
 
 *"In particular".* Take $M=M_0$: for $n\ge n_1(M_0)$, with probability at least $1-n^{-c_HM_0}$,
 $\Pi\{\|\beta-\beta^{\mathcal C}\|_{\rm pr}>C_L\sqrt{M_0}\,\sigma_{\mathcal C}\sqrt{\log n/n}\mid D\}\le n^{-c_HM_0}$. Both
@@ -626,17 +598,17 @@ single candidate otherwise), and $\phi_n(M)>0$ because $\operatorname{Var}(x_{\m
 bound independent of $n$ is used. By Lemma N(a) and (6.1),
 $\|\delta\|_{\rm st}\le\|\delta\|_{\rm pr}/\sqrt{\phi_n(M)}\le C_L\sigma_{\mathcal C}\epsilon_n/\sqrt{\phi_n(M)}$. So the bad set with
 the first clause replaced by $\|\beta-\beta^{\mathcal C}\|_{\rm st}>C_L\sigma_{\mathcal C}\epsilon_n/\sqrt{\phi_n(M)}$ is again
-contained in the bad set of Lemma D⁺, and Step 3 applies unchanged.
+contained in the bad set of Corollary 2(i), and Step 3 applies unchanged.
 
-*Constants.* $C_1$ is that of Lemma D⁺; $C_L=162L^2$ and the factor 8 come from Lemmas HL and V; $n_1(M)$ depends on
+*Constants.* $C_1$ is that of Corollary 2(i); $C_L=162L^2$ and the factor 8 come from Lemmas HL and V; $n_1(M)$ depends on
 $M$, the fixed constants and the A4–A5 onsets through $n_0(M)$. $\square$
 
 *Remark (what the size clause says).* The third clause bounds the number of predictors of the fitted model in
 excess of $|S_0^{\mathcal C}|$. It does not say that the fitted model contains $S_0^{\mathcal C}$.
 
-*Where the hypotheses enter.* A9′, A10, candidate A3, A5, A6: through Lemma D⁺. A9′ also directly for
+*Where the hypotheses enter.* A9′, A10, candidate A3, A5, A6: through Corollary 2(i). A9′ also directly for
 $\phi_n(M)>0$ (nonsingular $\operatorname{Var}(x_{\mathcal C})$; standardised coefficients) and for (0.1). A10 also in Step 2. Candidate A4:
-through Lemma D⁺ and in Steps 1–2 (Lemma HL).
+through Corollary 2(i) and in Steps 1–2 (Lemma HL).
 
 ### C.7 Proof of (II-b)
 
@@ -773,9 +745,8 @@ $O_P(r_n)$ is used in the total-variation line. $\square$
   because $\operatorname{Var}(x^\top\beta^{\mathcal C})=0$; and $\sigma_{\mathcal C}\epsilon_n=\sqrt{M\log n}$.) Raw units:
   note 1.
 - *§1.7.* (I-a) is equivalent to Thm M(i) for a fixed law: C.4 and its remark. (I-b) uses inclusion and A8(b) only:
-  C.5. (II-a) is Lemma D⁺ read through Lemma HL: C.6; with $\mathcal C$ the full predictor set, A9′ is A1 together with a
-  nonsingular $\operatorname{Var}(x)$ (A1 alone does not give it; it allows duplicated columns), and Lemma D⁺ is the
-  display of the proof of Theorem 1. (II-b) follows from exact selection, the conjugate posterior and a
+  C.5. (II-a) is Corollary 2(i) read through Lemma HL: C.6; with $\mathcal C$ the full predictor set, A9′ is A1 together with a
+  nonsingular $\operatorname{Var}(x)$ (A1 alone does not give it; it allows duplicated columns), and Corollary 2(i) is then Theorem 1 ([T1] §1.2, display (1)). (II-b) follows from exact selection, the conjugate posterior and a
   design event: C.7. The radius in $\|\cdot\|_{\rm st}$ need not vanish: Lemma N2.
 
 ### C.9 The notes that assert something
@@ -1043,15 +1014,14 @@ S2 only (O-8).
 | Theorem 3(ii) ([LS] Thm M(ii)) | input from another theorem | used in C.5 (and Lemma N4(i), note 7), conclusion only |
 | Theorem 3(iii) | — | not used in the proof; its conclusion is quoted once, in the reading F-1 |
 | Corollary 2(ii)(b) ([LS] Cor M1(ii)(b)) | input from another theorem | used in C.7 (and note 1, Lemma N4(ii)), conclusion only |
-| Corollary 2(i), Corollary 2(ii)(a) | — | conclusions not used; Corollary 2(i) enters only through Lemma D⁺ |
-| **Lemma D⁺** | pinned checked lemma | consumed as pinned (C.6); derivation from the pinned lines written, with the scale step; not re-proved |
-| L-SCALE §3 items 4–6 | checked lemma (cited by the pinned [PD] §6 Step 1) | cited in C.6, derivation item 2 |
+| Corollary 2(i) ([T1] §1.3, display (2); §1.5 note 2; [LS] v1.2 Cor M1(i)) | input from another theorem | used in C.6, conclusion only |
+| Corollary 2(ii)(a) | — | conclusion not used |
 | [SC] (1)(a), (1)(c), (2)(c) | checked lemma of the repository | cited (C.0: P1–P3) |
 | [HL] §4, fact 1 (Claim 1 of `H.md`: affinity of two normal laws) | checked lemma | cited in Lemma A |
 | [DES] §3: (P), (P$^+$), (i), (ii), (iv)′ | checked lemma | cited in C.7 Step 2; a remark there records a direct argument (not the proof of record) |
 | [PM] Lemma M0(a), (b) | checked lemma | cited in C.0, (0.1) |
-| [PM] Lemma R-M1(a)–(d) | checked lemma (part of the pin of Lemma D⁺) | cited in C.6 and C.8 |
-| [PD] Lemma D-3.1(b) (constant response has probability 0 under A1) | checked lemma (in the pin) | cited in C.7 Step 2 |
+| [PM] Lemma R-M1(a) | checked lemma | cited in C.8 (scope sentence) |
+| [PD] Lemma D-3.1(b) (constant response has probability 0 under A1) | checked lemma | cited in C.7 Step 2 |
 | [PM] Lemma L (L-LIL@1.0) | checked lemma | cited in note 7 only (outside the statement) |
 | Lemma N, A, V, PZ, M4, HL, SB, ID | new | proved in C.1–C.2 |
 | Lemma Q, C, SL | new (Q and C restate algebra of [SC]) | proved in C.3 |
@@ -1072,7 +1042,7 @@ S2 only (O-8).
   with at most $\min\{2,m_M\}$ elements. Lemma N2 and Proposition SH are instances with $|\mathcal C|=2$.
 - **$S_0^{\mathcal C}=\emptyset$.** Then $\beta^{\mathcal C}=0$. (I-a): Lemma ID does not use the support. (I-b): the model
   $\emptyset$ is a superset of $T$ and contributes 0 in (5.1); every nonempty $S$ is treated in Steps 2–3, where (0.2)
-  holds with $\beta^{\mathcal C}_S=0$. (II-a): Lemma D⁺ covers $|S_0^{\mathcal C}|=0$ (A2 allows $s_0=0$; [LS] Thm D); $U=S$,
+  holds with $\beta^{\mathcal C}_S=0$. (II-a): Corollary 2(i) covers $|S_0^{\mathcal C}|=0$ ([T1] §1.3: the centre of the size clause "may be 0"); $U=S$,
   $|U|\le C_1M\le m_M$; if $S=\emptyset$ then $\delta=0$; the size clause reads $|S|\le C_1M$. (II-b): excluded by its
   hypothesis $1\le|S_0^{\mathcal C}|$, as note 6 says. Lemma N4(i) assumes $T\ne\emptyset$ (see F-1).
 - **$|S_0^{\mathcal C}|=s_{\mathcal C}$.** Every bound uses $|T|\le s_{\mathcal C}$ only as an upper bound: $|U|\le2s_{\mathcal C}+C_1M$
@@ -1081,8 +1051,7 @@ S2 only (O-8).
 - **A data set with a constant response or fewer than two retained predictors.** By the signed convention the
   posterior probability of a bad event is 1 and $1-\Pi(S_0^{\mathcal C}\mid D)$ is 1. Part I: by Lemma SL(c) almost every
   path has a defined posterior from some $N_0(\omega)$ on, so such data sets do not affect the limits; in C.4 the
-  inclusion is between quantities that are both 1 on them. (II-a): such data sets are inside the event of Lemma D⁺
-  (C.6, derivation line 4), so they are counted in the bound $n^{-c_HM}$. (II-b): on them $\delta_n=1$ and (7.1) is
+  inclusion is between quantities that are both 1 on them. (II-a): such data sets are inside the event of Corollary 2(i) ([T1] §1.1: they count as failures), so they are counted in the bound $n^{-c_HM}$. (II-b): on them $\delta_n=1$ and (7.1) is
   trivial; they are counted in the $O_P(r_n)$ of the input; in Step 2 they have probability at most
   $5n^Ae^{-c_2n/L^4}$ (design event) plus 0 (constant response).
 - **A data set with a defined posterior but a dropped candidate column.** The draw has $\beta_j=0$ there; Lemmas
@@ -1101,7 +1070,7 @@ S2 only (O-8).
 - **Constants (O-6), reconciled.** $C_L=162L^2$, threshold $1/(29L^2)$ (Lemma HL: $810/841<1$, $\sqrt{25920}<162$), the
   factor 8 (Lemma V) and $n\ge4/\varphi^2$. $C_R=\{(24+32\bar\kappa)s_{\mathcal C}+4\bar\kappa\}/\varphi^2$ (C.7 (f)); the larger values
   $\{(24+32\bar\kappa)s_{\mathcal C}+16\bar\kappa\}/\varphi^2$ and $\{32(1+\bar\kappa)s_{\mathcal C}+8\bar\kappa\}/\varphi^2$ of the two round-1 drafts are
-  also valid. $c_H$, $M_0$, $C_1$, $n_0(M)$ come from Lemma D⁺. None is sharp.
+  also valid. $c_H$, $M_0$, $C_1$, $n_0(M)$ come from Corollary 2(i). None is sharp.
 - **Numerical check of Proposition SH (not a proof step).** The script of `phase2/round2/MERGED.md`, Part H (pure
   Python, seeded; run by the judge and by Prover-F with the same output) draws the centred Gram matrix of $(x_1,x_2,\varepsilon)$ exactly
   (Wishart), computes the four model probabilities from (P1), and takes the median of $\Pi(1\in S\mid D)$ over 4000
@@ -1155,11 +1124,10 @@ No change to a statement or an assumption is needed. The readings below are thos
 - **F-5. O-6 is settled** as far as the proof needs: all constants are re-derived and reconciled (Part E).
 - **F-6. O-8 stays open** (HQ sign-off): the paper's sentence on A10 does not cover the $p=10^6$ runs. Nothing in
   this proof depends on it.
-- **F-7. Dependence on Lemma D⁺.** (II-a) and the headline rest on the pinned lemma; Part I and (II-b) do not. If
-  the pin changes (REVISIT line in the header), C.6 is the only section affected.
+- **F-7. Dependence on Corollary 2(i).** (II-a) and the headline rest on Corollary 2(i) as signed in [T1]; Part I and (II-b) do not. If that statement changes (REVISIT line in the header), C.6 is the only section affected. Until Theorem 1 was signed this input was the pinned Lemma D⁺ (`Dept/cor3/REVISIT_T1.md`).
 - **F-8. Not proved because not claimed.** An expectation form of (II-b) (O-7); a bound uniform over laws at one
   $n$ in (I-b), (II-b); any statement on credible sets.
-- **F-9. Earlier open points.** O-1 is covered by HQ's acceptance of the pin, O-2 by the ledger pass, O-3 and O-4 by
+- **F-9. Earlier open points.** O-1 is closed: Theorem 1 and Corollary 2(i) are signed with the size clause ([T1]), as O-1 asked, O-2 by the ledger pass, O-3 and O-4 by
   the signed statement; O-7 stays outside the statement.
 - **F-10. Reading of §1.6, "informative".** The word is read in units of $\sigma_{\mathcal C}$, the units in which §1.1
   states both norms and in which note 1 says the statement must be read. The display of (II-a) carries
@@ -1181,13 +1149,11 @@ projection; (A6) is a lower bound, finiteness from (A3) and (A7), per the erratu
 proof). The S1/S2 covariance structure: §2.3 of `phase1/PROPOSAL_FINAL.md` (`02_simulations.tex` at `0fd2cb7c`;
 harness at `d97eecba`).
 
-**Inputs from other theorems** (as locked at [LS] v1.1): Thm M(i) in C.4; Thm M(ii) in C.5; Cor M1(ii)(b) in C.7.
-
-**Pinned lemma.** Lemma D⁺, source as quoted in C.6.
+**Inputs from other theorems.** As locked at [LS] v1.2 (unchanged from v1.1): Thm M(i) in C.4; Thm M(ii) in C.5; Cor M1(ii)(b) in C.7. As signed in [T1] and locked as Cor M1(i) in [LS] v1.2: Corollary 2(i) (§1.3, display (2); §1.5 note 2) in C.6.
 
 **Checked lemmas of the repository.** [SC] (`Dept/wave2/shared/L-SCORE.md`) (1)(a), (1)(c), (2)(c); [HL]
-(`Dept/wave2/shared/L-HELL.md`) §4; [DES] (`Dept/wave2/shared/L-DES.md`, v1.1) §3; `Dept/wave2/shared/L-SCALE.md` §3
-items 4–6; [PM] (`Dept/wave2/M/PROOF.md`) Lemma M0(a), (b), Lemma R-M1(a)–(d), and Lemma L for note 7; [PD]
+(`Dept/wave2/shared/L-HELL.md`) §4; [DES] (`Dept/wave2/shared/L-DES.md`, v1.1) §3;
+[PM] (`Dept/wave2/M/PROOF.md`) Lemma M0(a), (b), Lemma R-M1(a), and Lemma L for note 7; [PD]
 (`Dept/wave2/D/PROOF.md`, v1.1) Lemma D-3.1(b). Pins: header.
 
 **Classical results** (textbook; no assumption rests on them): Kolmogorov's strong law; the weak law; Markov's,
