@@ -101,6 +101,11 @@ G <- rbind_fill(lapply(seq_len(nrow(cells)), function(i) {
   if (cl$arm == "snr1") { gg <- dlv & x$g_num >= log(1000); gg[is.na(gg)] <- FALSE
     C0 <- gate((gg & b < 0.9) | !dlv, TRUE, sum(gg) >= 10); res$n_g_ge_log1000 <- sum(gg) }
   for (nm in c("E1", "E2a", "E2b", "C0")) { g <- get(nm); if (!is.null(g)) { res[[paste0(nm, "_x")]] <- g$x; res[[paste0(nm, "_U50")]] <- g$U; res[[paste0(nm, "_verdict")]] <- g$verdict } }
+  # every pass condition separately (manager instruction for the final report)
+  if (!is.null(E1)) { res$E1_cond_occ <- E1$x <= 1; res$E1_cond_count_n <- sum(pu >= 0.25); res$E1_cond_count_ok <- sum(pu >= 0.25) >= 30 }
+  if (!is.null(E2a)) { res$E2a_cond_occ <- E2a$x <= 1; res$E2a_cond_count_n <- sum(pu >= 0.5); res$E2a_cond_count_ok <- sum(pu >= 0.5) >= 45 }
+  if (!is.null(E2b)) { res$E2b_cond_occ <- E2b$x <= 1; res$E2b_assess_n <- sum(pu >= 0.5); res$E2b_assessable <- sum(pu >= 0.5) >= 10 }
+  if (!is.null(C0)) { res$C0_cond_occ <- C0$x <= 1; res$C0_assess_n <- res$n_g_ge_log1000; res$C0_assessable <- res$n_g_ge_log1000 >= 10 }
   # §5.5, reported without a pass rule
   bd <- as.numeric(x$b[dlv])
   res$b_mean_charged <- mean(b); res$b_mean_delivered <- if (length(bd)) mean(bd) else NA
@@ -119,6 +124,8 @@ eq <- G[G$arm == "equi", ]
 if (nrow(eq) == 3) {
   ok_mean <- eq$b_mean_charged[eq$n == 1000] <= max(eq$b_mean_charged[eq$n == 200], 0.01)
   G$E2a_mean_rule <- ifelse(G$arm == "equi", ok_mean, NA)
+  G$E2a_mean_b1000 <- ifelse(G$arm == "equi", eq$b_mean_charged[eq$n == 1000], NA)
+  G$E2a_mean_b200 <- ifelse(G$arm == "equi", eq$b_mean_charged[eq$n == 200], NA)
   G$E2a_verdict[G$arm == "equi" & !ok_mean & G$E2a_verdict %in% "PASS"] <- "FAIL"
 }
 utils::write.table(G, file.path(out, "gates.tsv"), sep = "\t", quote = FALSE, row.names = FALSE)
