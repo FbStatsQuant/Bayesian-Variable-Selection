@@ -27,3 +27,4 @@ B1. Phase 1 ≤ 5 rounds. Runs in parallel with Theorem 5 phase 1. Owner plan: a
 - 2026-12-06 OWNER ORDER (via HQ): all Fable seats on Claude Personal (claude-personal, claude-fable-5-2, high); seat table updated; other seats unchanged.
 - phase 1: Haiku LEDGER_CHECK CLEAN (after markup-only fix); PHASE1_REPORT; SAFE STOP, report to HQ; WAITING for owner.
 - 2026-12-06 OWNER ORDER (via HQ): all Claude Work children on Claude Personal (any model); seat table updated.
+- 2026-12-06 OWNER RULE (via HQ): phase 1 signed by HQ after reviews by HQ's two advisers; concerns -> fix round under protocol. Phase 2 HELD until HQ's word.
