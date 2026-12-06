@@ -37,3 +37,4 @@ No Claude Personal seats.
 - phase 2 R1: MERGED.md (F backbone + A's window inequality, Fourier, sign-design steps; counterexample two-sided); council full review launched.
 - phase 2 R1: council CF 1/8, CA 3/5, CN 2/6 (important/minor; (FG) definition missing, Part II kernel, Part I onset, size bridge); judge R1 asked.
 - phase 2 R1: judge IMPORTANT 5 (J7-1 (FG) def; J7-2 Lemma 4.2 scaling; J7-3 Part I thresholds; J7-4 Remark 2 size bound — stop if it does not close; J7-5 write out cited-lemma steps) / NITPICK 11; 'about 240' a reading (no erratum; W-1 optional for signer); ledger Note 6 on main f70f7863. PACKAGE to both provers.
+- phase 2 R2: drafts A and F in (J7-4 closes in both); merge to Prover-F.
