@@ -29,3 +29,4 @@ lead without HQ approval. Beta-min constant sharpening NOT in scope.
 - phase 1: Haiku LEDGER_CHECK CLEAN; PHASE1_REPORT.md; WAITING for owner.
 - 2026-12-06 OWNER SIGNED phase 1. PHASE 2 started (≤ 4 rounds), same team; brief phase2/round1/BRIEF_PROVERS.md. Routine milestones: no HQ messages (HQ order).
 - phase 2 R1: drafts A2 and F2 in; merge to Prover-F2.
+- phase 2 R1: MERGED.md (all lemmas proved in file; route change kept; constants agree); council full review launched.
