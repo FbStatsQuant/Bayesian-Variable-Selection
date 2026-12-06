@@ -1165,3 +1165,6 @@ Protocol run: phase 1 took 2 rounds and phase 2 took 2 rounds. Final proof: Theo
 - Constraints: keep MPM and HPM both open; the engine is fixed, with any engine change only as a costed option; do not redo the proofs of Theorems 1–4.
 - The proposal gives per route: statements, assumptions with defensibility, a proof sketch, engine changes, ramifications for Theorem 4, Theorems 1–3 and the simulations, and a gain/cost summary. The owner then makes a risk–benefit decision.
 - Claude Personal usage is low: no new CP agents (Theorem 2's Fable prover moved to CT).
+
+## 2026-12-05 (late) — Owner: start backlog B1 now
+B1 is Corollary 2 without Gaussian residuals (drop A9′): find the properties the proof really uses, generalise them to the weakest mechanism, and give example distributions. It runs through the protocol with a fresh team and no Claude Personal (provers Fable CT + Astra; council Fable CW, Astra, Neon; judge Fable CW; Sonnet verifier). Phase 1 is capped at 5 rounds, then the owner gates phase 2. Usage priority: T5U > T2 > B1. Branch dept/theory-b1.
