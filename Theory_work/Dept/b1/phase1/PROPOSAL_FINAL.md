@@ -1,40 +1,13 @@
-# B1, phase 1, round 3 — MERGED (Prover-F, from round-3 DRAFT_F and DRAFT_A)
+# Corollary 2G (Corollary 2 without Gaussian residuals; backlog B1), phase 1: PROPOSAL_FINAL
 
 **Item:** B1, Corollary 2 (Cor M1, many candidates, $p\le n^A$) without the Gaussian residual A9′.
 **Owner's choice (2026-12-06): OPTION A, Parts I + II, with $\varkappa$ FIXED in (R2)** (rows L-30, L-31). No part is
 dropped. Part II uses L-32, L-33 and L-43. The $\varkappa=1$ alternative is not used.
-**Base:** `round2/MERGED.md`; package `round2/PACKAGE.md`; rulings `round2/JUDGE_RULINGS.md` (J2-1, J2-2, J2-3; N2-1 …
-N2-4); ledger on main (L-28 … L-33, L-29, L-10, Note 3 on L-07). [LS] = `Theory_work/Dept/wave1_plan/LOCKED_STATEMENTS.md` v1.1.
-**Status.** A proposal with proof sketches at phase-1 level; the remaining line checks are listed in §6.4. No experiment
-was run. Citations carry the verifier's records (`round1/CITE_VERIFY.md`, `round2/CITE_VERIFY.md`); this round adds no
-citation.
+**Base:** `round3/MERGED.md` (the unified text of the two provers) with the incorporation edits of `round3/JUDGE_RULINGS.md` (items 1–22) and the edits of `DIFF_RULING.md`. Rulings: `round1/JUDGE_RULINGS.md` (`2eb89172`), `round2/JUDGE_RULINGS.md` (`93448be9`), `round3/JUDGE_RULINGS.md` (`2a90b727`). Ledger: `Theory_work/LEDGER.md` on main `1ead10d3` (L-28 … L-33 and L-43; the tests of L-10 and L-29; Note 3 on L-07; Note 5 on L-43). [LS] = `Theory_work/Dept/wave1_plan/LOCKED_STATEMENTS.md` v1.1.
+**Status.** Phase 1 final proposal; judge round 3 safe stop; awaiting the owner's approval. Proof sketches at phase-1 level; the remaining line checks are listed in §6.4. No experiment was run. Citations carry the verifier's records (`round1/CITE_VERIFY.md`, `round2/CITE_VERIFY.md`); round 3 added no citation.
 **Marks.** "[Part I only]" on a heading means the section serves Part I only. Under Option A nothing is removed.
 
-## Round-3 changes
-
-| Ruling | Revision | Location |
-|---|---|---|
-| J2-1 | Part II assumes **(FG-0) or (FJ)**, with the judge's sentences word for word. (FG-0) is printed as ledger row L-32. The three cell probabilities and $C_0$ control the constants for (FG-0); the derivation "(FG-0) implies (FG)" states $a_0$, the bound on $V$ and $c_0$. The wider (FG), with E3 and unequal conditional variance, is only the definition behind the family proposition and the new Remark (5c). (FG-fixed) is deleted. The family routes are the passed ledger tests; the Theorem 2 records that were "to be confirmed" are not used as support. Plain English, case (1): the judge's text. | §§0, 1.2, 2.3–2.4, 3, 4.1, 5.2, 5.4, 6.1–6.2, 6.5 |
-| J2-2 | The last plain-English sentence of Part II is the judge's exact text. | §3 |
-| J2-3 | The sentence for the paper and E5b carry the premises of Lemma R1, in the judge's wording; the dense example passes the variance test and fails (R1). | §§2.2, 4.1 |
-| N2-1 – N2-4 | The nesting claim and the fixed-law alternative are removed. The local-departure sentence and the reference case (E1) are added. In §3 the cap is written $\min\{p,\lfloor n/2\rfloor\}$ and $K$ is the constant of (R1). L-28 – L-33 are reproduced word for word in §§2.1–2.3, with the ledger pointer outside the row text. | §§2–4 |
-| J2-1, point 7 (permitted, not required) | **(FG-H), a third family for Part II** (jointly Gaussian candidates with an omitted factor independent of them): accepted in the round-3 ruling and incorporated, as ledger row L-43. | §§0, 1.2, 2.3, 3, 4.1, 4.2, 5.2, 5.4, 6.1, 6.2, 6.5 |
-
-## Merge notes
-
-1. **Choice: a unified version on Prover-A's text.** The two round-3 drafts agree on every required fix. A's draft
-   applies J2-1 … J2-3 and the nitpicks with the judge's sentences word for word and prints the six passed tests in
-   §6.2; it is the text of §§0–6 here. From F's draft: the header, one (FG-0) instance in §4.1, the explicit lower bound
-   $c_0\ge\operatorname{Var}(W)/2$ in §2.3, and §7.
-2. **The one difference: (FG-H).** F submitted the optional second sub-family; A did not. It was accepted in the
-   round-3 ruling and incorporated (ledger row L-43).
-3. **Does A's text conflict with (FG-H)? No.** It was accepted in the round-3 ruling and incorporated; the
-   substitutions are those of the ruling.
-4. **Earlier merge notes.** (a) is settled by the ruling: the row is (FG-0), (FG) is a remark. (b), (c) are in the
-   ledger: L-29's test lists L-01, L-02, L-04, L-06, L-10.
-
-Provenance (unchanged from round 1): Part II, its families and the bounded counterexample come from Prover-A's
-drafts; (R1), (R2), Part I and the map of uses come from Prover-F's drafts.
+Provenance: Part II, the families (FG-0) and (FJ) and the bounded counterexample come from Prover-A's drafts; (R1), (R2), Part I, the map of uses and the family (FG-H) come from Prover-F's drafts.
 
 ---
 
@@ -48,7 +21,7 @@ drafts; (R1), (R2), Part I and the map of uses come from Prover-F's drafts.
    $r_{n,\varkappa}=p^{\varkappa-1}\sqrt{(\log n)^\varkappa/n}$ ($=r_n$ at $\varkappa=1$). The size-capped posterior is
    that of the same method run with a model-size cap $\bar m_n\le c_w\log n$. Part I does not cover the method's own
    inclusion probabilities, HPM or MPM.
-3. **Part II.** For three families Corollary 2 holds for the method's posterior (rate $r_n$, same constants in (ii), polynomial bounds in (i)). In **(FG-0)** one three-level candidate allows a nonlinear response mean, with the remaining candidates and response jointly Gaussian given its level, common covariance, affine means for the remaining candidates, and the range bound in L-32. **(FG-H)** jointly Gaussian candidates with an omitted factor independent of them. In **(FJ)** the candidates are jointly Gaussian and the independent standardised residual has a fixed bounded density and bounded support.
+3. **Part II.** For three families Corollary 2 holds for the method's posterior (rate $r_n$, same constants in (ii), polynomial bounds in (i)). In **(FG-0)** one three-level candidate allows a nonlinear response mean, with the remaining candidates and response jointly Gaussian given its level, common covariance, affine means for the remaining candidates, and the range bound in L-32. In **(FG-H)** the candidates are jointly Gaussian, and an omitted factor with a fixed number of levels, independent of them, shifts the mean of the response by an amount that is bounded in units of the noise. In **(FJ)** the candidates are jointly Gaussian and the independent standardised residual has a fixed bounded density and bounded support.
 4. Open: the method's posterior for a general sub-Gaussian residual on a general design. The missing step is a bound
    on the model size without the Gaussian identity. No proof, no counterexample.
 5. The owner selected Option A with fixed $\varkappa$ and the enlarged floor in L-31 (§6.1).
@@ -754,7 +727,7 @@ Remark (5c) uses (FG) without a ledger row. The family proposition and transfer 
 - **L-10, passed Test:** "Route L (Literature). Same form and strength: a fixed bound on the number of nonzero coefficients of the target, as in the verified items of L-02 (Song and Liang (2015), strict sparsity (4), p. 950; Narisetty and He (2014), Condition 4.3, arXiv:1405.6545v1 p. 11; Johnson and Rossell (2012), §2, JASA p. 651). Here the target is the best linear predictor from the candidates. Same object: Bühlmann and van de Geer (2015), assumption (A5)(b), arXiv:1503.06426v1 p. 5, a sparsity condition on the projection itself, '$s_0=\lvert S_0\rvert=\lVert\beta^0\rVert_0^0=o(\sqrt n/\log(p))$' (growing sparsity allowed; a fixed bound is a special case). Two sufficient routes, same source: Corollary 1, p. 8 (block dependence: $\lVert\beta^0\rVert_0^0\le b_{\max}^2\lvert S_{f^0}\rvert$, with their bounded covariates); Proposition 3, p. 8 (jointly Gaussian covariates: $S_0\subseteq S_{f^0}$). With a fixed number of variables in the conditional mean, and a fixed block size or Gaussian candidates, these give a fixed bound. The source does not show that the projection is sparse under a general law; it says the opposite (§3.2, p. 6: 'the projected parameter … is not necessarily sparse'), and it is not cited for that. With a nonlinear mean and dependent non-Gaussian candidates the projection can be dense with small entries (example in the theorem file, §4.3); A10 is then a strong restriction. The use of Proposition 3 for $E[y\mid x_{\mathcal C}]$ under a general law is derived in the theorem file, not quoted."
   Evidence: B1 phase 1 R2 JUDGE_RULINGS.md (dept/theory-b1 93448be9); B1 phase 1 R2 CITE_VERIFY.md, V-L10; T2 phase 1 R1 CITE_VERIFY.md, items 1(b), 3(a), 16; Cor 3 phase 1 R1 JUDGE_RULINGS.md (dept/theory-cor3 c16bc3da), scope note; Cor 3 phase 1 R2 CITE_VERIFY.md, V-A5b
 - **L-07, Note 3:** "Candidate form under a general law (Corollary 2G): the effects are coefficients of the best linear predictor from the candidates, in units of the residual standard deviation $\sigma_{\mathcal C}$. A nonlinear conditional mean with dependent non-Gaussian candidates can give a dense vector with small nonzero effects; A7′(b) then fails, and candidate beta-min is a separate restriction (theorem file, §4.3)."
-- **uses** L-03, L-04, L-05, L-06 (passed), L-07 (passed; Part II, and Part I at $\varkappa=1$), L-10 (test above),
+- **uses** L-03, L-04, L-05, L-06 (passed), L-07 (passed; (a) and (b) in Part II; (b) in Part I, and (a) in Part I when $\varkappa=1$), L-10 (test above),
   L-28. **L-01:** usage note only (A1 holds for the reference by construction). **L-09:** unchanged.
 - No row: the size control (SZ), (SZ-P); the qualitative and polynomial comparison conditions of round 1 (rejected).
 
