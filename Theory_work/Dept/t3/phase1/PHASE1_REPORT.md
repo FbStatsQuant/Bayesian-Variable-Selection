@@ -32,3 +32,9 @@
 citation of `THM1.md`; the transfer line for the expectation form of (ii)(b); LIL cited from Einmahl–Li (2005); §3.5
 line-checked or deleted; note 12 by citation of Proposition SH (signed Cor 3); HQ's outer-probability convention
 applies. At the final signature: [LS] edit with script comparison; Corollary 3 pointers; users-cell seed labels.
+
+**Signed by HQ under owner delegation 12-06, advisers Fable AGREE / Astra AGREE.** Carry-forwards: (1) O-11 — phase 2
+owes the line that the loss (set to 1 where no posterior is defined) is a function of the candidate data alone, its mean
+taken under a law in Theorem 2(b)'s class; (2) at the final signature, ledger Note 7 names everything Corollary 2G does
+NOT claim: the size clause AND the expectation bound and rate for $P^*(\mathrm{HPM}=\mathrm{MPM}=S_0^{\mathcal C})$ of
+Cor 2(ii)(b) (COR2G Remark 4); the paper never says that under 2G "Corollary 2 holds exactly as stated".
