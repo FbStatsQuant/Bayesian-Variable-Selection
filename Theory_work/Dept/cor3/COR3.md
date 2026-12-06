@@ -1,6 +1,6 @@
 # Corollary 3 — Coefficient contraction under misspecification (protocol run, final proof)
 
-**Status: final proof; SIGNED 2026-12-06 by HQ under owner delegation (advisers Fable AGREE / Astra AGREE).** **REVISIT after the signature of Theorem 1 (citations and pins only) applied 2026-12-06: `Dept/cor3/REVISIT_T1.md`.** Phase 2 safe stop (judge, round 2 of 4;
+**Status: final proof; SIGNED 2026-12-06 by HQ under owner delegation (advisers Fable AGREE / Astra AGREE).** **REVISIT after the signature of Theorem 1 (citations and pins only) applied 2026-12-06: `Dept/cor3/REVISIT_T1.md`.** **REVISIT after the signature of Theorem 3 + Corollary 2 (citations only; lock v1.3) applied 2026-12-07: `Dept/cor3/REVISIT_T3.md`.** Phase 2 safe stop (judge, round 2 of 4;
 `phase2/round2/JUDGE_RULINGS.md`, `dept/theory-cor3` `e279cea5`). The statement and the assumptions are as signed in
 `phase1/PROPOSAL_FINAL.md` (HQ under owner delegation, 2026-12-06), with the sign-off edit named below. When Corollary 3 was signed, the input of (II-a) was Lemma D⁺, a display from the proof of Theorem 1, accepted by HQ as a pinned checked lemma. Theorem 1 and Corollary 2(i) are now signed with the model-size clause, and the input is Corollary 2(i) ([T1] §1.3, display (2)): the same display, hypotheses and constants. Ledger: `Theory_work/LEDGER.md`; the row texts of Part B match main `f70f7863`, the commit of the Haiku ledger check (`phase2/LEDGER_CHECK.md`, with `phase2/HAIKU_RULING.md`); they are identical at `2d20f754` and `1e31c2b6`. Records: `phase1/` (statement, assumptions, credibility),
 `phase2/round1/` and `phase2/round2/` (drafts, merged proofs, council reviews, rulings). This file is
@@ -8,7 +8,7 @@
 `Docs/HQ/THEORY_PROTOCOL.md`. Paths are relative to `Theory_work/` unless they start with `Docs/`, `phase1/` or
 `phase2/`.
 
-[LS] = `Dept/wave1_plan/LOCKED_STATEMENTS.md` (v1.2; it differs from v1.1 only in Thm D and Cor M1(i), which gain the signed model-size clause). [PM] = `Dept/wave2/M/PROOF.md`. [PD] = `Dept/wave2/D/PROOF.md`
+[LS] = `Dept/wave1_plan/LOCKED_STATEMENTS.md` (v1.3. v1.2 changed Thm D and Cor M1(i), which gained the signed model-size clause. v1.3 aligns Thm S, Thm M and Cor M1 with the signed Theorem 2 and the signed Theorem 3 + Corollary 2, `Dept/t3/THM3.md`. The parts this file consumes did not change: see "Inputs"). [PM] = `Dept/wave2/M/PROOF.md`. [PD] = `Dept/wave2/D/PROOF.md`
 (v1.1). [HL] = `Dept/wave2/shared/L-HELL.md`. [DES] = `Dept/wave2/shared/L-DES.md` (v1.1). [SC] =
 `Dept/wave2/shared/L-SCORE.md`. [T1] = `Dept/t1/THM1.md` (Theorem 1 and Corollary 2(i), signed 2026-12-06). **Theorem 3** = Thm M of [LS]; **Corollary 2(i)** = Corollary 2(i) of [T1], §1.3, locked as Cor M1(i) in [LS] v1.2; **Corollary 2(ii)** = Cor M1(ii) of [LS], with A9′.
 
@@ -16,7 +16,7 @@
 theorem or ledger rows L-28 onward. The names B1 and B2 inside [DES] and [PD] are the W3-DIST bridge lemmas
 (`Wave3/W3-DIST/work/E_bridges/`), not the theorem B1.
 
-**Inputs: Theorem 3 = Thm M and Corollary 2(ii)(b) = Cor M1(ii)(b), as locked at [LS] v1.2 (both unchanged from v1.1); Corollary 2(i) as signed in [T1] (§1.3, with §1.5 note 2; signed text merged at main `330e884d`, file sha256 `53242f532df05446`; current file sha256 `07ada8adee26ae34` @ `dcd1fdb3`, which differs from it only in the status line and in D.3(iv), outside §1.1–§1.3 and note 2) and locked as Cor M1(i) in [LS] v1.2. A change to one of these statements marks Corollary 3 REVISIT.** A change to [T1] outside §1.1–§1.3 and note 2 (its status line, for example) does not.
+**Inputs: Theorem 3 = Thm M and Corollary 2(ii)(b) = Cor M1(ii)(b), as locked at [LS] v1.3 and signed in `Dept/t3/THM3.md`. What this file consumes from them is unchanged from v1.1: Thm M(i)–(iii), word for word, and from Cor M1(ii)(b) the bound $1-\Pi(S_0^{\mathcal C}\mid D_n^{\mathcal C})=O_P(r_n)$ with its starting indices. Cor M1(ii)(b) now also has an expectation bound and a rate for $P^*(\mathrm{HPM}=\mathrm{MPM}=S_0^{\mathcal C})$, which this file does not use; Corollary 2(i) as signed in [T1] (§1.3, with §1.5 note 2; signed text merged at main `330e884d`, file sha256 `53242f532df05446`; current file sha256 `07ada8adee26ae34` @ `dcd1fdb3`, which differs from it only in the status line and in D.3(iv), outside §1.1–§1.3 and note 2) and locked as Cor M1(i) in [LS] v1.2, unchanged in v1.3. A change to one of these statements marks Corollary 3 REVISIT.** A change to [T1] outside §1.1–§1.3 and note 2 (its status line, for example) does not.
 Also consumed, as checked lemmas at these pins: [DES] v1.1 §3 (`7574af0fb7d0be6d` @ `97b9b890`); [SC] (1)(a), (1)(c), (2)(c) (`a24fa9fec91f7b1d` @ `3def1282`); [HL] §4 (`d37295316eda3ac8` @ `386c1992`); [PM] Lemma M0 and Lemma R-M1(a) (`92a063a7dd52b1b4` @ `97b9b890`); [PD] Lemma D-3.1(b) (`917441014785cc60` @ `97b9b890`). A change to one of them marks the part that uses it REVISIT: C.7 for [DES] and [PD]; C.3, C.5, C.7 and C.9 for [SC]; C.4 and C.6 for [HL]; Part I for Lemma M0; C.8 for Lemma R-M1(a).
 
 Contents: A signed statement · B assumptions · C proof (C.0 conventions; C.1 norms; C.2 Hellinger lemmas; C.3
@@ -1149,7 +1149,7 @@ projection; (A6) is a lower bound, finiteness from (A3) and (A7), per the erratu
 proof). The S1/S2 covariance structure: §2.3 of `phase1/PROPOSAL_FINAL.md` (`02_simulations.tex` at `0fd2cb7c`;
 harness at `d97eecba`).
 
-**Inputs from other theorems.** As locked at [LS] v1.2 (unchanged from v1.1): Thm M(i) in C.4; Thm M(ii) in C.5; Cor M1(ii)(b) in C.7. As signed in [T1] and locked as Cor M1(i) in [LS] v1.2: Corollary 2(i) (§1.3, display (2); §1.5 note 2) in C.6.
+**Inputs from other theorems.** As locked at [LS] v1.3 and signed in `Dept/t3/THM3.md` (the parts consumed are unchanged from v1.1): Thm M(i) in C.4; Thm M(ii) in C.5; Cor M1(ii)(b) in C.7. As signed in [T1] and locked as Cor M1(i) in [LS] v1.2: Corollary 2(i) (§1.3, display (2); §1.5 note 2) in C.6.
 
 **Checked lemmas of the repository.** [SC] (`Dept/wave2/shared/L-SCORE.md`) (1)(a), (1)(c), (2)(c); [HL]
 (`Dept/wave2/shared/L-HELL.md`) §4; [DES] (`Dept/wave2/shared/L-DES.md`, v1.1) §3;
