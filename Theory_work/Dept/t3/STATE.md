@@ -12,3 +12,4 @@ phase 1 ≤ 5, phase 2 ≤ 4. Signatures: HQ + two HQ advisers. No experiment le
 ## Log
 - 2026-12-06: branch dept/theory-t3 from main 6d95c0c0; round 1 brief.
 - provers launched.
+- round 1: drafts A (96450644) and F (25dbfd7c) in; merge to Prover-F (citation list for the verifier asked).
