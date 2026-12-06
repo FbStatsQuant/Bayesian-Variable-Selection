@@ -31,3 +31,4 @@ B1. Phase 1 ≤ 5 rounds. Runs in parallel with Theorem 5 phase 1. Owner plan: a
 - 2026-12-06: phase 1 SIGNED by HQ under owner delegation (Fable AGREE / Astra AGREE-after-note-5); D⁺ accepted; text-only fixes (note 5, O-8, report label). PHASE 2 started (cap 4); brief to both provers. Standing condition: Theorem 1's phase-1 brief puts the size clause in Theorem 1 and Corollary 2(i).
 - phase 2 R1: drafts A and F in; merge to Prover-F.
 - phase 2 R1: MERGED.md (F layout + A's arguments; O-5, O-6 settled); council full review launched.
+- phase 2 R1: council CF 0/9, CA 2/4, CN 0/2 (important/minor); judge R1 asked.
