@@ -1180,3 +1180,6 @@ Owner signed phase 1 (dept/theory-t5 phase1b/PROPOSAL_FINAL.md) with: D-1 (a) C2
 
 ## 2026-12-06 — Theorem 2 + Corollary 1 signed and merged; equicorrelated arm dropped
 Owner signed the phase-2 proof (Theory_work/Dept/t2/THM2.md); dept/theory-t2 merged to main. Equicorrelated arm of the T5 grid dropped (option D, owner-approved): probe showed n=200 ≈20 h/fit, n=500 >100 h, n=1000 weeks under the shipped start law; recorded as a method limitation (start law on strongly correlated designs), not run.
+
+## 2026-12-06 — B1: option A chosen
+Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round 3), existing seats; phase 2 only on the owner's signature.
