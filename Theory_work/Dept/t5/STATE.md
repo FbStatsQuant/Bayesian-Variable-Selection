@@ -40,3 +40,4 @@ Same seats for phases 1 and 2. Branches: `dept/theory-t5` (records), `dept/theor
 - phase 2 R2: MERGED.md (A's Lemma M and (C.10), F's rest); council fix-check launched.
 - phase 2 R2: fix-checks CF 2+10/0, CA 14/0, CN 13/0 FIXED, 0 remarks; judge R2 asked.
 - phase 2 R2: judge 0 IMPORTANT / 1 NITPICK (N6-1); 12/12 closed; SAFE STOP (2 of 4 rounds). Final THM5.md (edits 1–6) asked of Prover-F; then Haiku check; report.
+- phase 2: THM5.md (f366beeb); Haiku LEDGER_CHECK CLEAN with manager note (4c abbreviation); PHASE2_REPORT; SAFE STOP; report to HQ.
