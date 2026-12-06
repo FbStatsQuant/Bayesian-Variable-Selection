@@ -34,3 +34,4 @@ assumption. This team owns ledger rows L-11 onward (ideal-algorithm setting). No
 - phase 2 R2: drafts A4 and F4 in; merge to Prover-F4.
 - phase 2 R2: MERGED.md; council fix-check launched.
 - phase 2 R2: council fix-check all 4/4 FIXED, 0 remarks (CF, CA, CN); Judge4 phase 2 R2.
+- phase 2 R2: Judge4 0/0; all J2P resolved; phase-2 safe-stop conditions hold (pending Haiku ledger check + owner signature).
