@@ -239,3 +239,17 @@ This confirms `MERGED.md` §2.3 "Literature, implied by a stronger condition": S
 | 5 | Halbert White (1982), "Maximum Likelihood Estimation of Misspecified Models", *Econometrica* 50(1), 1–25 | 10.2307/1912526 | The theorems on the convergence of the quasi-maximum-likelihood estimator to the KL minimiser and on its asymptotic normality with the sandwich covariance (L-08, supporting) |
 
 All three are JSTOR / Econometric Society only. If the owner cannot fetch item 1, the readable sources for L-08(a) are items 3 and 4 (both verified); for L-08(b) no readable source states the moment condition (finding 2 above).
+
+---
+
+## Erratum (round 2, 2026-12-06)
+
+Applies to item 4(b) (L-08(b), the score variance), Bühlmann and van de Geer (2015), arXiv:1503.06426v1, p. 5. Nothing else in this file is changed.
+
+**Round-1 sentence (wrong).** Item 4(b) quotes "(A6) For the second moment $\omega_{p;jj}^2:=E|\varepsilon^{(0)}Z_j^0|^2$: $\omega_{p;jj}^2\le C_4$ ..." and the "Form" line says the variance of the score is "assumed finite (indeed bounded)"; the same reading is in the round-1 finding 2 and in the "Core items by row" paragraph insofar as they rely on (A6) for finiteness.
+
+**Correct reading (page image, p. 5).** (A6) is a **lower** bound: $\omega_{p;jj}^2:=E|\varepsilon^{(0)}Z_j^0|^2\ \ge\ C_4$ for some constant $C_4>0$. It is not an upper bound, and it is not what gives finiteness. The paper adds in a parenthesis that finiteness is a consequence of two other conditions.
+
+**Correct source of the finite score variance.** Quote (p. 5, directly after (A6)): "(The existence of $\omega_{p;jj}<\infty$ is implied by (A3) and (A7).)" Here (A3) is $\|Z_j^{(0)}\|_\infty\le C_3<\infty$ (p. 4; $Z_j^{(0)}$ is the residual of regressing $X_j^{(0)}$ on the other covariates) and (A7) (p. 5) is "(a) $|\varepsilon^{(0)}|\le V$, where $V$ is a fixed random variable (not depending on $p$) with $E|V|^2<\infty$; or (b) $E|\varepsilon^{(0)}|^{2+\delta}\le C_5<\infty$ for some $\delta>0$." (derived: with $|Z_j^0|\le C_3$ and $E|\varepsilon^{(0)}|^2<\infty$, $E|\varepsilon^{(0)}Z_j^0|^2\le C_3^2E|\varepsilon^{(0)}|^2<\infty$.)
+
+**Effect on the verdict.** None on the closing line of item 4 (form match for the object; different in strength). The sentence in item 4(b) should be read as: the variance of the least-squares score $\varepsilon^{(0)}Z_j^0$ is finite, by (A3) and (A7) (the paper states this in a remark after (A6)); (A6) itself is a lower bound on it, assumed for the normalisation of the central limit theorem. The statement "bounded" is withdrawn. The finiteness is for the adjusted regressor $Z_j^0$ under a sup-norm bound (A3), as `MERGED.md` and the finding 2 already say ("stated for the adjusted regressor, not $x_j$").
