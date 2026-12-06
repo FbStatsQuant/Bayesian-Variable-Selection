@@ -25,3 +25,4 @@ assumption. This team owns ledger rows L-11 onward (ideal-algorithm setting). No
 - round 2: MERGED.md (stopped call settled from v3_run.R:121–148); council fix-check launched.
 - round 2: council fix-check: CF, CA, CN all 7/7 FIXED, 0 remarks; Judge4 round 2.
 - phase 1: Judge4 R2 safe-stop conditions hold; ledger ae50b15d all passed; Haiku LEDGER_CHECK CLEAN; PHASE1_REPORT.md; WAITING for owner.
+- 2026-12-05 OWNER APPROVED phase 1. PHASE 2 started (≤ 4 rounds), same team; brief phase2/round1/BRIEF_PROVERS.md.
