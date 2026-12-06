@@ -24,3 +24,4 @@ No Claude Personal seats.
 - round 2: MERGED.md (unified; FG nested alternatives for the judge; L-29 addition with L-02); council fix-check launched.
 - round 2: fix-checks CN 9/9, CF 9/9 (1 minor; FG text choice), CA 6/9 (3 important); judge round 2.
 - round 2: judge 3 IMPORTANT (J2-1 FG-0 as family; J2-2 Part II plain-English; J2-3 E5b premises) / 4 NITPICK; ledger on main written (L-30..L-33, L-29, L-10, Note 3). Next per judge: owner chooses option (A/B/C/0, and ϰ form) → provers apply surviving J2 edits → fix-check (A/B) → Haiku → owner. HOLDING for the owner's option choice.
+- 2026-12-06 OWNER CHOICE: option A, ϰ fixed (L-30, L-31 kept). B1 resumes: round 3 package to both provers (J2-1..J2-3).
