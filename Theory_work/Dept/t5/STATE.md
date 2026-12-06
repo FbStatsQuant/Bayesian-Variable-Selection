@@ -11,7 +11,7 @@ Same seats for phases 1 and 2. Branches: `dept/theory-t5` (records), `dept/theor
 | Council-Fable | claudeAgent_claude_third claude-fable-5-2 high | node:delegated-task:command%3Amcp%3Ad1d80881-60be-482e-a5dd-5df324282b75%3Adelegate-task%3Afbb7e7af-430a-47fa-96ce-7c4fc3755bad |
 | Council-Astra | codex gpt-6.2-astra high | node:delegated-task:command%3Amcp%3Ad1d80881-60be-482e-a5dd-5df324282b75%3Adelegate-task%3A67549abe-8767-45c1-925f-85fbe64a4d04 |
 | Council-Neon | antigravity gemini-4-neon thought_level high | node:delegated-task:command%3Amcp%3Ad1d80881-60be-482e-a5dd-5df324282b75%3Adelegate-task%3A90acdd72-87ae-488d-9376-982d69d49eba |
-| Judge | claudeAgent claude-fable-5-2 high | (after council) |
+| Judge | claudeAgent claude-fable-5-2 high | node:delegated-task:command%3Amcp%3A9d63c60c-ddaf-4258-b051-540cd8ce5c5d%3Adelegate-task%3A0c16780b-37ee-49c0-87ba-0b033f9c17e8 |
 | Citation verifier | Sonnet (Haiku only locates) | node:delegated-task:command%3Amcp%3Ad1d80881-60be-482e-a5dd-5df324282b75%3Adelegate-task%3A267f003c-c289-4cc6-89c2-38437ba39e09 |
 
 ## Log
