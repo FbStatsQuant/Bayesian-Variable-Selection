@@ -23,3 +23,4 @@ phase 1 ≤ 5, phase 2 ≤ 4. Signatures: HQ + two HQ advisers. No experiment le
 - round 1: CITE_VERIFY (419c0b56; Part B 5 verified, 2 unreachable, nothing waits; V-1 inclusion ⊂ξ confirmed; erratum to Cor 3 R1 item 6(a) logged); judge R1 asked.
 - 2026-12-06 HQ: LOCKED_STATEMENTS v1.2 approved (Thm D, Cor M1(i) gain the signed size clause); Cor 2(i) must cite [LS] v1.2 (carry into phase-1 final / phase 2). OWNER DEADLINE: all signed and merged by Mon 12-07; no idle gaps; no extra rounds if R1 is clean.
 - round 1: judge 2 IMPORTANT (J1-1 note 3 → sufficient, necessity not claimed; J1-2 Lean delta §7) / 14 NITPICK; J-1 all of Thm 2(b), J-2 title stands, J-3 cite THM1.md (no loop); ledger L-08 status passed + Test note + Evidence; round 2 fix-check; PACKAGE to provers.
+- round 1: ledger L-08 written to main bf5f9795 (status passed; Test note; Evidence). Round 2 package sent to both provers (cite THM1.md + [LS] v1.2 for Cor 2(i)).
