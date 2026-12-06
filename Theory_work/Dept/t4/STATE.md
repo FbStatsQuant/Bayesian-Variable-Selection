@@ -11,7 +11,7 @@ assumption. This team owns ledger rows L-11 onward (ideal-algorithm setting). No
 | Council-Fable4 | claudeAgent_claude_third claude-fable-5-2 high | node:delegated-task:command%3Amcp%3Af3ed7c8e-ef53-4ad1-8138-ef0df922b65d%3Adelegate-task%3A2c8ff987-d91f-431d-9e19-16153de394bb |
 | Council-Astra4 | codex gpt-6.2-astra high | node:delegated-task:command%3Amcp%3Af3ed7c8e-ef53-4ad1-8138-ef0df922b65d%3Adelegate-task%3A6ce85b7e-d5d7-4cfe-9cfc-c568bbb4471e |
 | Council-Neon4 | antigravity gemini-4-neon high | node:delegated-task:command%3Amcp%3Af3ed7c8e-ef53-4ad1-8138-ef0df922b65d%3Adelegate-task%3A54709dc7-a6d4-421c-84c2-2da7c6d02087 |
-| Judge4 | claudeAgent claude-fable-5-2 high | |
+| Judge4 | claudeAgent claude-fable-5-2 high | node:delegated-task:command%3Amcp%3Ad184f01a-25d4-4369-acba-b5edcef8e8be%3Adelegate-task%3A496fffd3-3507-4c93-bb3e-3aa48c652cb1 |
 | Citation verifier | claudeAgent claude-sonnet-5-5 high | node:delegated-task:command%3Amcp%3Adde2cdad-caec-4e39-8aec-869fee078efd%3Adelegate-task%3A02975664-2a41-4f08-b03b-523c9d586f3d |
 
 ## Log
