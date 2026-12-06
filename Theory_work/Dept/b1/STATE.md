@@ -27,3 +27,4 @@ No Claude Personal seats.
 - 2026-12-06 OWNER CHOICE: option A, ϰ fixed (L-30, L-31 kept). B1 resumes: round 3 package to both provers (J2-1..J2-3).
 - round 3: drafts A and F in (F submits optional (FG-H) sub-family, with reversion list); merge to Prover-F.
 - round 3: MERGED.md (A's text; (FG-H) separable in §7, statement without it); council fix-check + (FG-H) review launched.
+- round 3: council CF/CA/CN 3/3 FIXED each, (FG-H) ACCEPT x3, minors only (25d8a085); judge R3 asked (J2 closure, (FG-H) as NEW L-43 or not, minors, safe stop).
