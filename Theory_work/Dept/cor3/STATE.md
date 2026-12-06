@@ -7,13 +7,14 @@ B1. Phase 1 ≤ 5 rounds. Runs in parallel with Theorem 5 phase 1. Owner plan: a
 |---|---|---|
 | Prover-F | claude-personal claude-fable-5-2 high (owner order) | node:delegated-task:command%3Amcp%3A24673093-0617-464d-a231-410b69f5e10c%3Adelegate-task%3A8fd1065e-f3b0-49f0-aa0d-b6e26bc9ef24 |
 | Prover-A | codex gpt-6.2-astra high | node:delegated-task:command%3Amcp%3A24673093-0617-464d-a231-410b69f5e10c%3Adelegate-task%3Adbf9a57a-1bf0-4e37-b29c-1a86527789e9 |
-| Council-Fable | claudeAgent_claude_third claude-fable-5-2 high | |
-| Council-Astra | codex gpt-6.2-astra high | |
-| Council-Neon | antigravity gemini-4-neon high | |
+| Council-Fable | claudeAgent_claude_third claude-fable-5-2 high | node:delegated-task:command%3Amcp%3A790eb5a2-f6d6-42a9-b769-34aea5563926%3Adelegate-task%3Aa7a155e3-d689-44c8-8e98-73a66f2f3347 |
+| Council-Astra | codex gpt-6.2-astra high | node:delegated-task:command%3Amcp%3A790eb5a2-f6d6-42a9-b769-34aea5563926%3Adelegate-task%3A4c40bc6e-4722-4fa1-ad85-77f0e847e371 |
+| Council-Neon | antigravity gemini-4-neon high | node:delegated-task:command%3Amcp%3A790eb5a2-f6d6-42a9-b769-34aea5563926%3Adelegate-task%3A44691a9a-b1f4-451b-8932-590715000125 |
 | Judge | claudeAgent claude-fable-5-2 high | |
-| Citation verifier | claudeAgent claude-sonnet-5-5 high | |
+| Citation verifier | claudeAgent claude-sonnet-5-5 high | node:delegated-task:command%3Amcp%3A790eb5a2-f6d6-42a9-b769-34aea5563926%3Adelegate-task%3A53e1b4ff-7450-4c19-9188-409093dbb3ce |
 
 ## Log
 - 2026-12-06: branch dept/theory-cor3 from main; round 1 brief; provers launched.
 - round 1: drafts A and F in; merge to Prover-F.
 - round 1: MERGED.md (headline: prediction-norm contraction, no beta-min); 11 literature items → verifier; council launched in parallel.
+- round 1: council reviews (CA 3/4, CF 3/6, CN 3/3); CITE_VERIFY (8 read, 3 White papers UNREACHABLE → owner); judge launched.
