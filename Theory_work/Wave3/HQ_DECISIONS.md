@@ -1206,3 +1206,18 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - no formal line check was run on the Part I good events, the thresholds or (D1)-(D11);
   - the paper prints the kappa=1 constant (193.9), not "about 240", or carries a reading note.
 - 2026-12-06. **OWNER: theory moving slowly; start other results.** HQ started Theorem 3 + Cor 2 phase 1 in parallel with Theorem 1. T5-misspecification and BvM stay paused.
+- 2026-12-06. **Theorem 1 phase 1 SIGNED by HQ under owner delegation** (dept/theory-t1 0aa081cb; Fable + Astra AGREE).
+  - The only statement change is the size clause "or |S| > s0 + C1 M" in Thm 1 and Cor 2(i) (C1 free of L), matching Cor 3's D⁺. No assumption change.
+  - Phase 2 started (cap 4). Phase 2 line-checks the §3.6 example (A5 defence).
+  - Pinned proof files are not edited in place.
+  - The Lean statement will need updating later.
+- 2026-12-06. **Theorem 1 + Cor 2(i) final proof SIGNED by HQ under owner delegation** (Fable + Astra AGREE; Proposition C re-derived). dept/theory-t1 2217d778 merged into main. Measurability (CA-1): both advisers agree with the judge.
+  - HQ ruling for all five theorems: the paper states the outer-probability convention once, in the setting, plus one supplement remark that the events are Borel; no per-theorem measurability proofs.
+  - Writing wording: "A5 cannot be dropped from Theorem 1".
+  - D.3(iv): add one sentence on the non-unique representation.
+  - Cor 3 REVISIT (citations and pins only); the Lean delta L-Δ1…L-Δ10 goes to Lean when the owner reopens Lean.
+- 2026-12-06. **Theorem 3 + Cor 2 phase 1 SIGNED by HQ under owner delegation** (dept/theory-t3 ebb85a3c; Fable + Astra AGREE).
+  - Changes: Cor 2(i) = signed THM1 text; Cor 2(ii)(b) gains Theorem 2's expectation bound and rate; note 3 says A8(b) is sufficient. No assumption change.
+  - Phase 2 started (cap 4; owner deadline 12-07).
+  - Cor 2G does not claim the size clause or the (ii)(b) expectation bound/rate; ledger Note 7 must say so.
+- 2026-12-06. Theory section delivered by Writing (_local/theory_section_1206/theory_section.pdf, 38 pp, 4 rounds).
