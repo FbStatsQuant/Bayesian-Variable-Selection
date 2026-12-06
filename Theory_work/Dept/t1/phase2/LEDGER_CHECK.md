@@ -1,5 +1,7 @@
 LEDGER CHECK: NOT CLEAN (0 FAIL, 1 FLAG). The one FLAG is check 5: THM1 line 3 carries two phrases that the ruling's E0 text does not contain. Checks 1–4, 6 and 7 are PASS. If the judge accepts the E0 text as written, the check is CLEAN.
 
+> Judge ruling (`phase2/HAIKU_RULING.md`): check 5, the two phrases in the status paragraph of `THM1.md` l.3 are status and provenance only; accepted as part of E0, no edit. Part I, L-Δ7 … L-Δ10 are unchanged from the reviewed `MERGED.md` and need nothing. Check CLEAN.
+
 No prior ruling applies to this file. This is the first Haiku ledger check of THM1.
 
 ## Scope and commits

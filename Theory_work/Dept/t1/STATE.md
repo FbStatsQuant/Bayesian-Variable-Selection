@@ -34,3 +34,4 @@ No experiment lead without HQ approval.
 - phase 2 round 1: judge 0 IMPORTANT / 10 NITPICK (CA-1 measurability ruled nitpick: outer-probability reading as in pinned proof, Lean, Thm 2, Cor 3; HQ choice for all five); SAFE STOP. THM1.md (E0, N1–N10) asked of Prover-F; then Haiku; report.
 - phase 2: THM1.md final (1a490eb3; E0, N1–N10); Haiku ledger check launched.
 - phase 2: Haiku LEDGER_CHECK 0 FAIL / 1 FLAG (item 5: two header phrases added at the manager's instruction); judge asked to accept or strike.
+- phase 2: judge HAIKU_RULING (phrases accepted; CLEAN); PHASE2_REPORT; SAFE STOP; report to HQ.
