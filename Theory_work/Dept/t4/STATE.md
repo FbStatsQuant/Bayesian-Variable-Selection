@@ -8,9 +8,9 @@ assumption. This team owns ledger rows L-11 onward (ideal-algorithm setting). No
 |---|---|---|
 | Prover-F4 | claude-personal claude-fable-5-2 high | node:delegated-task:command%3Amcp%3A34ce8b8c-e5fe-4510-a382-123886e7f012%3Adelegate-task%3A13cf8d1f-6a9a-47ad-9147-972ceb5e589a |
 | Prover-A4 | codex gpt-6.2-astra high | node:delegated-task:command%3Amcp%3A34ce8b8c-e5fe-4510-a382-123886e7f012%3Adelegate-task%3A1ba4a97d-134a-4507-be83-8391223c7588 |
-| Council-Fable4 | claudeAgent_claude_third claude-fable-5-2 high | |
-| Council-Astra4 | codex gpt-6.2-astra high | |
-| Council-Neon4 | antigravity gemini-4-neon high | |
+| Council-Fable4 | claudeAgent_claude_third claude-fable-5-2 high | node:delegated-task:command%3Amcp%3Af3ed7c8e-ef53-4ad1-8138-ef0df922b65d%3Adelegate-task%3A2c8ff987-d91f-431d-9e19-16153de394bb |
+| Council-Astra4 | codex gpt-6.2-astra high | node:delegated-task:command%3Amcp%3Af3ed7c8e-ef53-4ad1-8138-ef0df922b65d%3Adelegate-task%3A6ce85b7e-d5d7-4cfe-9cfc-c568bbb4471e |
+| Council-Neon4 | antigravity gemini-4-neon high | node:delegated-task:command%3Amcp%3Af3ed7c8e-ef53-4ad1-8138-ef0df922b65d%3Adelegate-task%3A54709dc7-a6d4-421c-84c2-2da7c6d02087 |
 | Judge4 | claudeAgent claude-fable-5-2 high | |
 | Citation verifier | claudeAgent claude-sonnet-5-5 high | node:delegated-task:command%3Amcp%3Adde2cdad-caec-4e39-8aec-869fee078efd%3Adelegate-task%3A02975664-2a41-4f08-b03b-523c9d586f3d |
 
@@ -19,3 +19,4 @@ assumption. This team owns ledger rows L-11 onward (ideal-algorithm setting). No
 - round 1: drafts A4 and F4 in; merge sent to Prover-F4 → round1/MERGED.md.
 - round 1: MERGED.md (Prover-F4): 5 REMOVE (L-16,18,19,20,21), 5 NEW (S1–S5), no row edited; Lit-1 Chopin 2004, Lit-2 Marion–Mathews–Schmidler 2023 → Sonnet verifier; no experiment needed.
 - round 1: CITE_VERIFY.md (Lit-1a–c, Lit-2a–b VERIFIED; S1 evidence-factor sentence not backed by Chopin; Marion = arXiv v3); council launched.
+- round 1: council reviews in (CA 2/4, CN 4/3, CF 2/10 self-marked); judge launched.
