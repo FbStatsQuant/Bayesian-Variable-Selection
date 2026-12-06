@@ -17,3 +17,4 @@ No Claude Personal seats.
 - 2026-12-05: branch dept/theory-b1 from main; round 1 brief; provers launched.
 - round 1: drafts A and F in; merge to Prover-F → round1/MERGED.md.
 - round 1: MERGED.md (Prover-F): Cor 2G = Part I (R1,R2; restricted posterior) + Part II (C or R; method's posterior); options §6.1; ledger: CHANGES L-09→A9″, NEW R1,R2,C,R, CHANGES L-07 (κ>1); 17 literature items → verifier.
+- round 1: CITE_VERIFY (13 read: 10 verified as stated, some partial/not verified; 4 UNREACHABLE → owner); findings: sharp-constant ϰ not supported by items 2/3; Hanson–Wright needs independence; (R1) lacks clean literature. Council launched.
