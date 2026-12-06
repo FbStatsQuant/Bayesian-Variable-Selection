@@ -1193,3 +1193,4 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - The paper heading needs both qualifiers.
   - Align the L-07 users cell.
   - (R2)/L-30 is the weakest row (no source gives the numerical bound).
+- 2026-12-06. **Theorem 5 final proof SIGNED by HQ under owner delegation** (owner: "go to your advisors"; Fable + Astra AGREE, no blockers). dept/theory-t5 62097f0f merged into main. C2(ii) is about the augmented method (check (H), u=16, post-processing) and certifies no released fit until RG-5 passes. Ledger users "Theorem 5 (phase 1, proposed)" -> "Theorem 5" by Theory.
