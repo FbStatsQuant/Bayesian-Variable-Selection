@@ -24,3 +24,4 @@ No experiment lead without HQ approval.
 - round 1: judge IMPORTANT 1 (J1-1 dependence of C_1 in Cor 2(i)) / NITPICK 10; ledger main fb594821 (L-05 Test+Evidence, L-02 Evidence); round 2 = fix-check. PACKAGE to both provers. Owed later: Cor 3 REVISIT (citation and pins only) at T1 final signature; Prop. NEC sentence to Writing/HQ; p=10^6 spec unread.
 - round 2: drafts A and F in; merge to Prover-F.
 - round 2: MERGED.md (no disagreement; judge's J1-1 sentence; §3.6 commentary); council fix-check launched.
+- round 2: fix-checks CF/CA/CN 12/0 FIXED each, 0 remarks; judge R2 asked.
