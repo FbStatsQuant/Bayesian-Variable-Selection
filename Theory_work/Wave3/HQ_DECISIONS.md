@@ -1194,3 +1194,8 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - Align the L-07 users cell.
   - (R2)/L-30 is the weakest row (no source gives the numerical bound).
 - 2026-12-06. **Theorem 5 final proof SIGNED by HQ under owner delegation** (owner: "go to your advisors"; Fable + Astra AGREE, no blockers). dept/theory-t5 62097f0f merged into main. C2(ii) is about the augmented method (check (H), u=16, post-processing) and certifies no released fit until RG-5 passes. Ledger users "Theorem 5 (phase 1, proposed)" -> "Theorem 5" by Theory.
+- 2026-12-06. **OWNER:**
+  - (1) Cor 3 and B1 final proofs are signed by HQ + its advisers (Fable CP, Astra) in place of the owner; tell the owner when they are fully done.
+  - (2) Theorems 1 and 3 go through the current protocol one at a time (Thm 1 first, then Thm 3 + Cor 2; Thm 2 + Cor 1 already done), with HQ + advisers signing at every owner point.
+  - Thm 1 scope: add the model-size clause to Thm 1 and Cor 2(i) (the D⁺ condition), with a statement delta kept for Lean; no Lean work now.
+  - Thm 3 scope: the L-08 wording-only REVISIT plus the full protocol.
