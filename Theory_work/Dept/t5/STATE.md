@@ -33,3 +33,4 @@ Same seats for phases 1 and 2. Branches: `dept/theory-t5` (records), `dept/theor
 - phase 2 R1: drafts A and F in; merge to Prover-F.
 - phase 2 R1: MERGED.md (be8e5dae; unified, base F); council full review launched.
 - phase 2 R1: council CF 1/5, CA 2/6, CN 1/2 (important/minor; Lemma M, Lemma C onset) (9e378f31); judge R1 asked.
+- phase 2 R1: judge IMPORTANT 2 (J5-1 Lemma M, J5-2 Lemma C n_C) / NITPICK 10; readings (Borel; per-island stream) not changes; ledger none; round 2 = fix-check. PACKAGE to both provers.
