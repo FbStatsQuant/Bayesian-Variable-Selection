@@ -1177,3 +1177,6 @@ Owner adopted the new form: Theorem T + Theorem C (main), Corollary S labelled, 
 
 ## 2026-12-06 — Theorem 5 phase 1 signed; phase 2 started
 Owner signed phase 1 (dept/theory-t5 phase1b/PROPOSAL_FINAL.md) with: D-1 (a) C2(ii) for the augmented method, labelled, release gate RG-5; PathSearch dropped (SP-1, L-38, L-42 withdrawn by owner choice); cap u = 16; searches as post-processing. Phase 2 ordered, same seats, 4-round cap. Corollary 3 phase 1 running; writing manuscript ordered (local only).
+
+## 2026-12-06 — Theorem 2 + Corollary 1 signed and merged; equicorrelated arm dropped
+Owner signed the phase-2 proof (Theory_work/Dept/t2/THM2.md); dept/theory-t2 merged to main. Equicorrelated arm of the T5 grid dropped (option D, owner-approved): probe showed n=200 ≈20 h/fit, n=500 >100 h, n=1000 weeks under the shipped start law; recorded as a method limitation (start law on strongly correlated designs), not run.
