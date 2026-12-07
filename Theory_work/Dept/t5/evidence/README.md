@@ -98,3 +98,10 @@ the S1 harness's original order, as the S1S2 campaign did.
   until the provers' final versions arrive via the manager.
 - Committed: `code/`, `tasks.tsv`, logging validation, and after the grid the per-fit `fits.tsv`, `attempts.tsv`,
   `per_cell.tsv`. Raw fits and per-particle logs stay on NOTS scratch (copied off sha-verified before deletion).
+
+## 5. Engine memory note (report item; no correctness meaning)
+
+Batch-B task 161 (main n = 200, p = 1e4, rep 11) was killed by Slurm OUT_OF_MEMORY at 38.7 h under a 12 GB request
+while the sampled MaxRSS was 3.2 GB: the v3.1.1 engine's true peak exceeded 12 GB at least once in a short spike that
+accounting sampling missed. Rerun once with the same seed and 32 GB (manager ruling 12-07; DECISIONS D11 precedent).
+The final report lists every OOM attempt and the number of B tasks that needed an OOM rerun.
