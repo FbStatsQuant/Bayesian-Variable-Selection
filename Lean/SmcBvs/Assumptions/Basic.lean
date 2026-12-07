@@ -4,9 +4,10 @@ import SmcBvs.LinAlg.LambdaMin
 /-!
 # Assumptions `a:th-gl` … `a:th-bs`
 
-Paper §3.2 (`sec:theory-assumptions`), branch `writing/main` at 954a81f1, `03_theory.tex` l.98–224. Each
+Paper §3.2 (`sec:theory-assumptions`), branch `writing/main` at 954a81f1, `03_theory.tex` l.98–224, with `a:th-bs` as
+edited by LOCK v1.1 (`dept/theory` 5fdaaad4, `LOCKED_STATEMENTS.md` l.110; paper package `lock_03.diff`). Each
 assumption is one `structure` (a `Prop`), taken as an explicit hypothesis by the main theorem. The fixed constants
-`s, A, L, c_ψ, b̄` are parameters of the structures. "Sparse-set" assumptions (`a:th-subg`, `a:th-nec`) are in the
+`s, A, L, c_ψ, κ̄` are parameters of the structures. "Sparse-set" assumptions (`a:th-subg`, `a:th-nec`) are in the
 paper's form: for every fixed `c > 0` there is `n_c` such that for `n ≥ n_c` they hold on all sets of at most
 `c log n` predictors, with constants that do not depend on `c`.
 -/
@@ -56,9 +57,13 @@ structure NoNearCollinearity (tr : TruthSeq) (cψ : ℝ) : Prop where
   lmin_ge : ∀ c : ℝ, 0 < c → ∃ nc : ℕ, ∀ n : ℕ, nc ≤ n → ∀ T : Finset (Fin (tr.p n)),
     T.Nonempty → (T.card : ℝ) ≤ c * Real.log n → cψ ≤ n * lambdaMin (corrMat tr n T)
 
-/-- **`a:th-bs` (Bounded effects).** There is a fixed `b̄ > 0` with `b_j ≤ b̄` for every `j`, where
-`b_j = |β*_j| sd(x_j) / σ*` is the standardised effect (eq. `th-beff`). -/
-structure BoundedEffects (tr : TruthSeq) (bbar : ℝ) : Prop where
-  beff_le : ∀ n j, tr.beff n j ≤ bbar
+/-- The signal `xᵀβ*` as a function of the design row (`= trueMean − α*`). -/
+def TruthSeq.signal (tr : TruthSeq) (n : ℕ) (x : Fin (tr.p n) → ℝ) : ℝ := ∑ j, x j * tr.β n j
+
+/-- **`a:th-bs` (Bounded signal-to-noise ratio; LOCK v1.1).** There is a fixed `κ̄ > 0` with
+`Var(xᵀβ*) ≤ κ̄ σ*²`. (`evariance` is the extended-real variance, `∞` when `xᵀβ*` is not square integrable, so
+the field says exactly what the lock says; the label `a:th-bs` is kept, as in the paper package.) -/
+structure BoundedSNR (tr : TruthSeq) (κbar : ℝ) : Prop where
+  var_le : ∀ n, evariance (tr.signal n) (tr.Px n) ≤ ENNReal.ofReal (κbar * tr.σ n ^ 2)
 
 end SmcBvs

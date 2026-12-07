@@ -7,13 +7,13 @@ Planned: Cochran for orthogonal projections with orthogonal ranges (independent 
 tails; [P1] lem:chi(a); Gamma tails for real shape (F1) by Chernoff on the Gamma mgf; inverse-gamma
 concentration.
 
-Status: PARTIAL. Proved (all from moment generating functions, no Gaussian vectors): real inequalities
+Status: complete for Theorem 1. Proved (all from moment generating functions, no Gaussian vectors): real inequalities
 `neg_log_one_sub_le`, `log_one_add_ge`; generic sub-gamma Chernoff tails `subGamma_right`, `subGamma_left`;
 `ChiSqMgf`/`ChiSqMgfLe` with [P1] `lem:chi`(a) = X.md (F2) (`lem_chi_a`); Laurent–Massart = X.md (F1) for
 `ν = N/2` (`laurentMassart_upper`, `laurentMassart_lower`, needs `1 ≤ N`); the Gamma mgf
 `mgf_gammaMeasure`, and Gamma tails (F1) for real shape (`gamma_upper`, `gamma_lower`, with versions for
-`gammaMeasure ν 1`). Still planned: Cochran, inverse-gamma concentration, [P1] `lem:chi`(b),(c), the mgf
-identity for `‖P z‖²`. See `Lean/CP1.md` §3 for the dependency graph.
+`gammaMeasure ν 1`). Not needed on the Theorem 1 chain (not proved): Cochran, inverse-gamma concentration, [P1] `lem:chi`(b),(c);
+the mgf identity for `‖P z‖²` is `chiSqMgf_proj` in `Probability/Gaussian.lean`.
 -/
 
 noncomputable section

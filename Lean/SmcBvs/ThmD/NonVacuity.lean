@@ -7,12 +7,14 @@ import SmcBvs.LinAlg.LambdaMinEig
 # G-d: non-vacuity of the hypotheses of Theorem 1
 
 The hypotheses of `thm_th_dist` (`GaussianLinearModel`, `Sparsity`, `Dimension`, `SubGaussian`,
-`NoNearCollinearity`, `BoundedEffects`) are jointly satisfiable for every constant tuple `(s, A, L, c_ψ, b̄)`
+`NoNearCollinearity`, `BoundedSNR`) are jointly satisfiable for every constant tuple `(s, A, L, c_ψ, κ̄)`
 the theorem quantifies over: take `p = 2`, `Pₓ = N(0, I₂)`, `α* = 0`, `β* = 0`, `σ* = 1`
-(`nvTruth`, `nonvacuous_general`; the packaged statement is `nonvacuous`).
+(`nvTruth`, `nonvacuous_general`; the packaged statement is `nonvacuous`). With a nonzero signal (`s ≥ 1`):
+`β* = (√κ̄, 0)` (`nvTruthB`, `nonvacuous_signal`) gives `0 < Var(xᵀβ*) = κ̄ σ*²`, so `BoundedSNR` holds with content
+(with equality).
 
 Explicit constants: `s₀ = 0`; `p = 2 ≤ n ≤ n^A`; mgf equality for Gaussian linear forms (`n_c = 0`); `Corr = I`,
-so `n λ_min = n ≥ c_ψ` for `n ≥ n_c := ⌈c_ψ⌉`; `b_j = 0`.
+so `n λ_min = n ≥ c_ψ` for `n ≥ n_c := ⌈c_ψ⌉`; `Var(xᵀβ*) = 0 ≤ κ̄ σ*²` (`a:th-bs`, LOCK v1.1).
 -/
 
 noncomputable section
@@ -97,9 +99,6 @@ lemma nv_S0 (n : ℕ) : nvTruth.S0 n = ∅ := by
   refine Finset.eq_empty_iff_forall_notMem.2 fun j hj => ?_
   simp [TruthSeq.S0, nvTruth] at hj
   exact Finset.notMem_empty _ hj
-
-lemma nv_beff (n : ℕ) (j : Fin (nvTruth.p n)) : nvTruth.beff n j = 0 := by
-  unfold TruthSeq.beff; simp [nvTruth]
 
 end Fields
 
@@ -194,26 +193,116 @@ lemma nv_noNearCollinearity {cψ : ℝ} : NoNearCollinearity nvTruth cψ := by
   have h3 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
   nlinarith
 
-lemma nv_boundedEffects {bbar : ℝ} (hb : 0 ≤ bbar) : BoundedEffects nvTruth bbar :=
-  ⟨fun n j => by rw [nv_beff]; exact hb⟩
+lemma nv_signal (n : ℕ) : nvTruth.signal n = 0 := by
+  funext x; simp [TruthSeq.signal, nvTruth]
+
+/-- `a:th-bs` (LOCK v1.1): `Var(xᵀβ*) = Var(0) = 0 ≤ κ̄ σ*²`. -/
+lemma nv_boundedSNR {κbar : ℝ} : BoundedSNR nvTruth κbar :=
+  ⟨fun n => by rw [nv_signal, evariance_zero]; exact bot_le⟩
 
 end Structures
 
-/-- **G-d, general constants.** For every constant tuple `(s, A, L, c_ψ, b̄)` quantified over by `thm_th_dist`
-(`A, L ≥ 1`, `c_ψ, b̄ > 0`), the instance `nvTruth` (`p = 2`, `Pₓ = N(0, I₂)`, `α* = β* = 0`, `σ* = 1`) with
+/-- **G-d, general constants.** For every constant tuple `(s, A, L, c_ψ, κ̄)` quantified over by `thm_th_dist`
+(`A, L ≥ 1`, `c_ψ, κ̄ > 0`), the instance `nvTruth` (`p = 2`, `Pₓ = N(0, I₂)`, `α* = β* = 0`, `σ* = 1`) with
 `P n = tr.iidLaw n` satisfies all six assumption structures. -/
-theorem nonvacuous_general (s : ℕ) (A L cψ bbar : ℝ) (hA : 1 ≤ A) (hL : 1 ≤ L) (_hcψ : 0 < cψ)
-    (hbbar : 0 < bbar) :
+theorem nonvacuous_general (s : ℕ) (A L cψ κbar : ℝ) (hA : 1 ≤ A) (hL : 1 ≤ L) (_hcψ : 0 < cψ)
+    (_hκ : 0 < κbar) :
     GaussianLinearModel nvTruth (fun n => nvTruth.iidLaw n) ∧ Sparsity nvTruth s ∧ Dimension nvTruth A ∧
-      SubGaussian nvTruth L ∧ NoNearCollinearity nvTruth cψ ∧ BoundedEffects nvTruth bbar :=
+      SubGaussian nvTruth L ∧ NoNearCollinearity nvTruth cψ ∧ BoundedSNR nvTruth κbar :=
   ⟨nv_gaussianLinearModel, nv_sparsity s, nv_dimension hA, nv_subGaussian hL, nv_noNearCollinearity,
-    nv_boundedEffects hbbar.le⟩
+    nv_boundedSNR⟩
 
 /-- **G-d (non-vacuity of the hypotheses of Theorem 1).** -/
 theorem nonvacuous :
     ∃ (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n))),
       GaussianLinearModel tr P ∧ Sparsity tr 0 ∧ Dimension tr 1 ∧ SubGaussian tr 1 ∧
-        NoNearCollinearity tr 1 ∧ BoundedEffects tr 1 :=
+        NoNearCollinearity tr 1 ∧ BoundedSNR tr 1 :=
   ⟨nvTruth, fun n => nvTruth.iidLaw n, nonvacuous_general 0 1 1 1 1 le_rfl le_rfl one_pos one_pos⟩
+
+/-! ## G-d with a nonzero signal: `BoundedSNR` with content
+
+Same design and noise as `nvTruth` (`p = 2`, `Pₓ = N(0, I₂)`, `α* = 0`, `σ* = 1`), with `β* = (b, 0)`. Then
+`Var(xᵀβ*) = b²`; at `b = √κ̄` this is `κ̄ = κ̄ σ*²`, so `a:th-bs` holds with equality and `0 < Var(xᵀβ*)`. -/
+
+/-- The instance with one nonzero coefficient: `β* = (b, 0)`. -/
+def nvTruthB (b : ℝ) : TruthSeq where
+  p := fun _ => 2
+  Px := fun _ => stdGaussPi 2
+  Px_prob := fun _ => inferInstance
+  α := fun _ => 0
+  β := fun _ j => if j = 0 then b else 0
+  σ := fun _ => 1
+
+section Signal
+
+variable (b : ℝ)
+
+lemma nvB_signal (n : ℕ) :
+    (nvTruthB b).signal n = fun x => b * x (0 : Fin 2) := by
+  funext x
+  change ∑ j : Fin 2, x j * (if j = 0 then b else 0) = b * x (0 : Fin 2)
+  simp [mul_comm]
+
+lemma nvB_variance_signal (n : ℕ) : variance ((nvTruthB b).signal n) ((nvTruthB b).Px n) = b ^ 2 := by
+  rw [nvB_signal]
+  have h1 : variance (fun x : Fin 2 → ℝ => x 0) (stdGaussPi 2) = 1 := nv_var 0 (0 : Fin 2)
+  change variance (fun x : Fin 2 → ℝ => b * x 0) (stdGaussPi 2) = b ^ 2
+  rw [variance_const_mul, h1, mul_one]
+
+lemma nvB_memLp_signal (n : ℕ) : MemLp ((nvTruthB b).signal n) 2 ((nvTruthB b).Px n) := by
+  rw [nvB_signal]
+  have h := (measurePreserving_eval (fun _ : Fin 2 => gaussianReal 0 (1 : NNReal)) 0)
+  have : MemLp (id : ℝ → ℝ) 2 (gaussianReal 0 (1 : NNReal)) := IsGaussian.memLp_two_id
+  exact (this.comp_measurePreserving h).const_mul b
+
+lemma nvB_gaussianLinearModel : GaussianLinearModel (nvTruthB b) (fun n => (nvTruthB b).iidLaw n) :=
+  ⟨fun _ => one_pos, fun _ => rfl⟩
+
+lemma nvB_sparsity {s : ℕ} (hs : 1 ≤ s) : Sparsity (nvTruthB b) s := by
+  classical
+  refine ⟨fun n => le_trans ?_ hs⟩
+  change (Finset.univ.filter fun j : Fin 2 => (if j = 0 then b else 0) ≠ 0).card ≤ 1
+  have : (Finset.univ.filter fun j : Fin 2 => (if j = 0 then b else 0) ≠ 0) ⊆ {0} := by
+    intro j hj
+    by_cases h : j = 0
+    · simp [h]
+    · simp [h] at hj
+  simpa using Finset.card_le_card this
+
+lemma nvB_dimension {A : ℝ} (hA : 1 ≤ A) : Dimension (nvTruthB b) A :=
+  ⟨fun n hn => (nv_dimension hA).bounds n hn⟩
+
+lemma nvB_subGaussian {L : ℝ} (hL : 1 ≤ L) : SubGaussian (nvTruthB b) L :=
+  let h := nv_subGaussian hL
+  ⟨h.memLp_two, h.var_pos, h.mgf_le⟩
+
+lemma nvB_noNearCollinearity {cψ : ℝ} : NoNearCollinearity (nvTruthB b) cψ :=
+  ⟨(nv_noNearCollinearity (cψ := cψ)).lmin_ge⟩
+
+/-- `a:th-bs` for `β* = (b, 0)`: `Var(xᵀβ*) = b² ≤ κ̄ σ*²` whenever `b² ≤ κ̄`. -/
+lemma nvB_boundedSNR {κbar : ℝ} (hb : b ^ 2 ≤ κbar) : BoundedSNR (nvTruthB b) κbar := by
+  refine ⟨fun n => ?_⟩
+  rw [← (nvB_memLp_signal b n).ofReal_variance_eq, nvB_variance_signal]
+  apply ENNReal.ofReal_le_ofReal
+  simpa [nvTruthB] using hb
+
+end Signal
+
+/-- **G-d with a nonzero signal.** For every constant tuple with `s ≥ 1` (`A, L ≥ 1`, `c_ψ, κ̄ > 0`), the instance
+`nvTruthB (√κ̄)` (`p = 2`, `Pₓ = N(0, I₂)`, `α* = 0`, `β* = (√κ̄, 0)`, `σ* = 1`) satisfies all six assumption
+structures, and its signal has `0 < Var(xᵀβ*) = κ̄ σ*²`: `a:th-bs` holds with equality, so `BoundedSNR` is not
+satisfied vacuously. (`s ≥ 1` is needed: `s₀ = 1`.) -/
+theorem nonvacuous_signal (s : ℕ) (A L cψ κbar : ℝ) (hs : 1 ≤ s) (hA : 1 ≤ A) (hL : 1 ≤ L) (_hcψ : 0 < cψ)
+    (hκ : 0 < κbar) :
+    GaussianLinearModel (nvTruthB √κbar) (fun n => (nvTruthB √κbar).iidLaw n) ∧
+      Sparsity (nvTruthB √κbar) s ∧ Dimension (nvTruthB √κbar) A ∧ SubGaussian (nvTruthB √κbar) L ∧
+      NoNearCollinearity (nvTruthB √κbar) cψ ∧ BoundedSNR (nvTruthB √κbar) κbar ∧
+      ∀ n, 0 < variance ((nvTruthB √κbar).signal n) ((nvTruthB √κbar).Px n) ∧
+        variance ((nvTruthB √κbar).signal n) ((nvTruthB √κbar).Px n) = κbar * (nvTruthB √κbar).σ n ^ 2 := by
+  have hsq : (√κbar) ^ 2 = κbar := Real.sq_sqrt hκ.le
+  refine ⟨nvB_gaussianLinearModel _, nvB_sparsity _ hs, nvB_dimension _ hA, nvB_subGaussian _ hL,
+    nvB_noNearCollinearity _, nvB_boundedSNR _ hsq.le, fun n => ?_⟩
+  rw [nvB_variance_signal, hsq]
+  exact ⟨hκ, by simp [nvTruthB]⟩
 
 end SmcBvs

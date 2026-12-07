@@ -80,3 +80,59 @@
 - 2026-11-30 — Neon CP2b statement read (at 490b6492): MATCH, 9.5/10, 0 BLOCKING, 2 MINOR, 4 NOTE; no false source
   step. M2 (PAPER_DELTA G1/G2/D3 wording) fixed by lead; M1 (export θ | S, v, y law) and N3 (six structures under
   `TruthSeq.affine`) carried to CP3 in `CP2.md` §2. CP2 reached.
+- 2026-11-30 — CP2 merged to main at 3f318abe (rebased on 99aa0f8f; check --allow-sorry PASSED, cite 40/40). GO for CP3.
+- 2026-11-30 — Owner plan (via HQ/manager): Lean proofs of every theorem in 03_theory.tex, serially (Thm 1 →
+  thm:th-select → cor:th-fixed → thm:th-mis → cor:th-many), each with CP1 sign-off, CP3 audit and a freeze
+  (`lean-<thm>-original` tag + `Lean/archive/<thm>-original/`); no paper edits or minimisation until all pass CP3.
+  Prep done: `check.sh` audits only `SmcBvs/` + `SmcBvs.lean` (archive/* excluded; tested with a probe), the axiom
+  audit takes a list (`MAINS`, companion theorem to be added); lakefile comment (archive never imported/built).
+  Owner correction (later relay): finish Thm 1 only; after CP3 + freeze, STOP (no later theorem, no estimate).
+  CP3 report to add: `Lean/HANDOFF.md`.
+- 2026-11-30 — CP3 interfaces fixed (DECISIONS L-9): `lemmaT`, `lemmaX`, `dist1_good`; Neon CP3a read MATCH 9.8/10,
+  0 blocking (N1: Fubini on a measurable superset of G; N2: M0s ≥ 2s). Companion `thm_th_dist_window` stated
+  (`ThmD/Companion.lean`): ∃ cH M0 N(·) before the law; bound at every n ≥ N(M) where a:th-subg/a:th-nec hold on the
+  window c = C_q M + 1 (paper l.84–92, 241–244). W1: Lemma T; W2: Lemma X skeleton (X0).
+- 2026-11-30 — Neon CP3b companion read: MATCH 9.9/10, 0 blocking; thm_th_dist follows with n₀ = max(N M, onsets).
+- 2026-11-30 — Lemma T proved (W1; lead-verified: build, 0 sorry in 6 files, `#print axioms lemmaT` standard,
+  lead-fixed statement unchanged). T1–T5, T-G, Prop. R, Steps 2–4; bound δ/2; outer-measure fallback not used.
+- 2026-11-30 — Lemma X X0 skeleton (W2; lead-verified: full build, `lemmaX` statement and defs unchanged, defs moved
+  verbatim to `LemmaX/Defs.lean`, 21 sub-lemma sorries, `lemmaX` itself sorry-free). W2 notes: WLOG c_D ≤ 1 not
+  needed (dropped); S₀ ∈ Ω made explicit (`Setting.suppF_mem_Omega`); `cIG_pos` to be proved in P1 filling.
+- 2026-11-30 — Neon CP3c Lemma X X0 read: MATCH 9.4/10, 0 blocking, 21/21 sub-lemma statements true; M1/M2 (restore
+  WLOG c_D ≤ 1 as `min c_D 1` in N0Cond (d); fix suppF_mem_Omega docstring) assigned to W2 with tranche X1.
+- 2026-11-30 — DIST-1 `dist1_good` proved (W1; lead-verified: build, statement unchanged, 0 sorry in 6 files, helper
+  axioms standard, `sorryAx` only via `lemmaX`). Deviation from Neon N1: Tonelli on a measurable subset
+  G₁ = (toMeasurable Gᶜ)ᶜ ⊆ G (same remainder) instead of a superset; Π(badX | D) proved Borel. C_T = 4(34(A+9)+2).
+- 2026-11-30 — Lemma X tranche X1 (W2; lead-verified: build, statements unchanged, axioms standard): exists_n0,
+  suppF_mem_Omega, Qc_eq_Qscore, sy_sq_eq, exists_contrastBasis, noise_prob, noise_consequences; cIG_pos/cIG_le.
+  N0Cond (d) uses min c_D 1 (Neon M1, restores X.md WLOG). noise_prob sums from k = 0 (total ≤ 5 as X.md).
+- 2026-11-30 — Theorem 1 and the n₀(M) companion proved in `ThmD/Proof.lean` modulo `lemmaX` (W1; lead-verified: full
+  build, statements text-identical to e91b0c75 / Companion, `#print axioms` = standard + sorryAx via lemmaX only;
+  `ldes_window`, Numeric onsets standard). Statements moved to Proof.lean (Lean states and proves in one file);
+  Statement/Companion keep docstrings + window predicates. Deviation: n_M = ⌈(4 max M 1)⁴⌉+3 via log x ≤ 4x^{1/4}
+  (D-1.2 not needed). check.sh MAINS now includes `thm_th_dist_window`.
+- 2026-11-30 — Neon CP3d module reviews (`plan/NEON_CP3d_MODULE_REVIEW.md`): Lemma T 9.9, DIST-1 9.8, Thm 1 + companion
+  9.9 (statements identical to e91b0c75 / 75dd7e8a), Lemma X X1 9.6; 0 blocking. Lead fixed M1 (stale "Sorry" tags in
+  LemmaX/Noise), N4 (Dist1 docstring C′), N7 (empty namespace in Statement). N6 (PAPER_DELTA S1 wording) at CP3 close.
+- 2026-11-30 — Lemma X tranche X2 (W2; lead-verified: build, statements unchanged, axioms standard): post_model_eq,
+  lemNum, lemDenRho, thmTa, F1_prob, sizeTail_det, far_det, + helpers (P1Aux, GaussDens, ContrastMarg, NumAux,
+  DenAux, SizeAux, FarAux). Uses lem:prior(c) tail form Σ_{k>m} q_k ≤ 2^{-m} (X.md exact).
+- 2026-11-30 — Lemma X tranche X3 (W1; lead-verified): igMeasure_tail, cond_theta (Neon CP2b M1 conditional θ law),
+  good_center, good_scale, good_cond, mid_det, mid_prob. Markov on a continuous majorant (noise event need not be
+  measurable); power-mean in place of concavity; ND passed to min c_D 1. **0 sorry. check.sh final mode PASSES**;
+  `#print axioms` thm_th_dist, thm_th_dist_window = propext, Classical.choice, Quot.sound. Stale CP1/CP2 "planned"
+  docstrings updated (LambdaMin, Conjugacy, ChiSquare, Gaussian, Size/Tail, LemmaX, Dist1).
+- 2026-11-30 — Neon CP3e final module review: MATCH 9.9/10, 0 blocking, 0 minor, 8 notes; independent check.sh final
+  mode PASSED; 19 key declarations axioms standard; no new PAPER_DELTA/DECISIONS rows. CP3 reported to the manager.
+- 2026-12-01 — LOCK v1.1 A6 (new lead, from cad9db01). `BoundedSNR` (evariance form) replaces `BoundedEffects`;
+  `Design/BR.lean` proves Lemma BR (E₀, (1.1), P0 via B1_upper_tail with Z = wᵀζ/v*, v*² = 0 a.s. case, P with 4p+1 and
+  5p, E, C via the FW floor at T = S₀, s₀ ≤ q_n) and holds the v1.1 L-DES assembly; `B1c` and the v1.0 assembly removed;
+  Proof.lean M = 2κ̄, M′ = 16κ̄/c_ψ, affine truth keeps the ratio; NonVacuity on β* = 0. `CP1_v1.1.md`, DECISIONS L-10,
+  PAPER_DELTA V1. No lock step false.
+- 2026-12-01 — check.sh final PASSED at 1d8b96b8. Neon v1.1 read (`plan/NEON_CP1_v1.1_READ.md`): MATCH-WITH-LISTED-
+  DEVIATIONS 9.4, 0 blocking; minors M1–M4 fixed (umbrella, docstrings, dead code, (L₀) comment).
+- 2026-12-01 — HQ request: second non-vacuity instance with β* ≠ 0 (`nvTruthB`, `nonvacuous_signal`, `ThmD/NonVacuity.lean`):
+  p = 2, Pₓ = N(0, I₂), β* = (√κ̄, 0), σ* = 1, s ≥ 1; all six assumptions and 0 < Var(xᵀβ*) = κ̄σ*². New declarations
+  only; no statement, assumption or proved lemma touched.
+- 2026-12-02 — v3 transition Phase 1 (desktop, Git Bash): elan 4.5.0, Lean v4.35.0-rc2, mathlib cache (8915 files, 755 s); check.sh final PASSED in 1941 s at 68738284 (no .lean change; check.sh Windows fallback: no taskset, UTF-8 locale). `TRANSITION_V3.md`. Phase 2 waits for Owls.
+- 2026-12-03 — v3 transition Phase 2 DONE: main merged (5c02430a); Owls worktree clean, nothing unpushed; Owls scratch 125/125 and v2 transcripts 6/6 sha256-verified to `_local/lean/`; no scheduled tasks; v2 thread told it is retired. `TRANSITION_V3.md`. Holding (owner PAUSE).

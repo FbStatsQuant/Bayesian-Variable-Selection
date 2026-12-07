@@ -11,5 +11,7 @@ rev = "065356127b1dc0016f66b7283ce0ce2c4055aa55"
 [leanOptions]
 autoImplicit = false
 
+# The library is the root module `SmcBvs` and its imports only. `archive/` (frozen read-only snapshots,
+# e.g. archive/thm1-original/) is never imported and so is never built.
 [[lean_lib]]
 name = "SmcBvs"

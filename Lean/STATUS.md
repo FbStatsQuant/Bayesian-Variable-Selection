@@ -1,14 +1,14 @@
 # STATUS — Theorem 1 Lean proof
 
-**Phase: CP1 approved (owner GO 11-30) and merged to main at c156e5fa. Now working toward CP2 (shared lemmas proved, no sorry in their modules).** Statement frozen.
+**Phase: LOCK v1.1 update (A6 → bounded SNR) on lean/thm1 from cad9db01. `BoundedSNR` replaces `BoundedEffects`; Lemma BR in `Design/BR.lean`; v1.1 L-DES assembly (`DesConclusions` (iv)′, `ldes_window`, `ldes_truth`) moved there; `B1c` removed; M_E = 2κ̄, M_C = 16κ̄/c_ψ in `ThmD/Proof.lean`. Fidelity file `CP1_v1.1.md`. Statement diff vs e91b0c75: `bbar→κbar`, `hbbar→hκ`, `BoundedEffects→BoundedSNR` only. check.sh final PASSES; Neon v1.1 read 9.4 (0 blocking, minors fixed). Next: report to manager; then council (on manager's word), merge, tag `lean-thm1-original`, archive.**
 
 | Item | State |
 |---|---|
 | Lake project, toolchain, Mathlib pin | done (`lakefile.toml`, v4.35.0-rc2, Mathlib 065356127b1d) |
 | Model, prior, posterior, Hellinger definitions | done, compiling |
 | Assumptions `a:th-gl` … `a:th-bs` | done, compiling (`Assumptions/Basic.lean`) |
-| Theorem 1 statement `SmcBvs.thm_th_dist` | done, proof `sorry` |
-| `scripts/check.sh` | done; `--allow-sorry` passes with 1 sorry; final mode fails (expected) |
+| Theorem 1 `SmcBvs.thm_th_dist` | **proved** (statement frozen at e91b0c75; v1.1 edit `bbar→κbar`, `BoundedEffects→BoundedSNR` only, `CP1_v1.1.md`; stated and proved in `ThmD/Proof.lean`) |
+| `scripts/check.sh` | done; MAINS = `thm_th_dist`, `thm_th_dist_window`; **final mode PASSES** |
 | Fidelity table + Neon read + proof plan | `CP1.md` (Neon: MATCH-WITH-LISTED-DEVIATIONS, 9.5/10, 0 blocking) |
 | [P1] T01 read (top risk, Lemma X) | done 11-30: no false step; +3–5 agent-days (contrast basis U / density f₀, T01(ii) envelope) |
 | `Prior/Lemmas.lean` lem:prior (a)–(e) | **proved** (0 sorry; axioms standard) |
@@ -19,14 +19,21 @@
 | `Hellinger/Reduction.lean` L-HELL: normal affinity closed form, **G-b** affinity ∈ [0,1], (H-pop) general target `hellinger_sq_le` / `dH_sq_le`, (H-id) `H_id` | **proved** |
 | `Scale/Basic.lean` L-SCALE: `ystd` invariance, posterior unchanged, draw-wise `dH_affine`, reduced truth `TruthSeq.affine`, law of reduced data | **proved** |
 | `LinAlg/Net.lean` (volumetric 1/10-net, net-to-sphere) + `Design/B2.lean` (B2(a) Gram floor, (b) DG, (c) ND, (d) window, (e) n_B; `E2_of_net` deterministic B2-core) | **proved** |
-| `Probability/SubExp.lean` + `Design/B1.lean`: B1.0, B1.1, i.i.d. Chernoff tails, B1(a) P(E₁ᶜ) ≤ 4p e^{−n/(576L⁴)}, B1(b), B1(c); B2core Step 2 tails | **proved** |
-| `Design/LDes.lean` L-DES assembly: (L1) null event 𝓝_T a.s. `null_ae`; (L2) `Gam_posSemidef`, `Gam_diag`; (L3) `Edes_prob_sample5` P(E_desᶜ) ≤ 5p e^{−c₂n/K⁴}, `Edes_prob_data` (outer measure under `iidLaw`); (L4) `ldes_truth`: n₀ = max(n_B, n_c), for n ≥ n₀ and M ≤ √n/log n the tail bound and `DesConclusions` (L-DES §3 (i)–(v)) | **proved** |
-| `ThmD/NonVacuity.lean` **G-d**: `nonvacuous_general` — the law N(0, I₂), p = 2, β* = 0, σ* = 1 satisfies all six assumptions for every constant tuple (s, A ≥ 1, L ≥ 1, cψ > 0, b̄ > 0) | **proved** |
+| `Probability/SubExp.lean` + `Design/B1.lean`: B1.0, B1.1, i.i.d. Chernoff tails, B1(a) P(E₁ᶜ) ≤ 4p e^{−n/(576L⁴)}, B1(b) (B1(c) removed at v1.1); B2core Step 2 tails | **proved** |
+| `Design/LDes.lean` L-DES assembly: (L1) null event 𝓝_T a.s. `null_ae`; (L2) `Gam_posSemidef`, `Gam_diag`; (L3) `Edes_prob_sample5` P(E_desᶜ) ≤ 5p e^{−c₂n/K⁴}, `Edes_prob_data` (outer measure under `iidLaw`); (L4) `ldes_truth` (v1.1: moved to `Design/BR.lean`, on 𝓔⁺_des): n₀ = max(n_B, n_c), for n ≥ n₀ and M ≤ √n/log n the tail bound and `DesConclusions` (L-DES §3 (i)–(v)) | **proved** |
+| `ThmD/NonVacuity.lean` **G-d**: `nonvacuous_general` — the law N(0, I₂), p = 2, β* = 0, σ* = 1 satisfies all six assumptions for every constant tuple (s, A ≥ 1, L ≥ 1, cψ > 0, κ̄ > 0) (v1.1: `BoundedSNR`, Var(xᵀβ*) = 0); `nonvacuous_signal` — same law with β* = (√κ̄, 0), s ≥ 1: all six hold and 0 < Var(xᵀβ*) = κ̄σ*² (A6 with content) | **proved** |
 | CP2 summary, remaining gaps, revised estimate | `CP2.md`; Neon CP2b read MATCH 9.5/10, 0 blocking (`plan/NEON_CP2b_STATEMENT_READ.md`) |
-| Other proof modules (Dist/Transfer, Dist/LemmaX, Dist/Dist1, ThmD/Proof) | skeleton docstrings only |
-| `PAPER_DELTA.md` | running: D1, D2, D3, S1, G1, G2 |
+| CP3 interfaces (lead-fixed, DECISIONS L-9): `lemmaT`, `lemmaX`, `dist1_good` | stated (sorry); Neon CP3a read MATCH 9.8/10, 0 blocking (`plan/NEON_CP3a_INTERFACE_READ.md`) |
+| `ThmD/Companion.lean` `thm_th_dist_window` (n₀(M) companion, Q1): `N(M)` before the law; window hypotheses at `c = C_q M + 1` at each `n` | stated (sorry); Neon CP3b read MATCH 9.9/10, 0 blocking (`plan/NEON_CP3b_COMPANION_READ.md`) |
+| `Dist/Transfer.lean` Lemma T (W1) + `Dist/Transfer/{Comb,Rad,Ghost,PropR,Extend}` | **proved** (0 sorry; axioms standard); Neon CP3d MATCH 9.9. Proved bound δ/2 ≤ δ; outer-measure fallback **not used** (bad set ⊆ measurable countable union, `measure_mono`) |
+| `Dist/LemmaX.lean` Lemma X (W2): X0 skeleton `Dist/LemmaX/{Defs,Constants,Contrast,Noise,CondLaw,P1,Moment,SizeTail,Far,Good}` | **proved** (0 sorry; axioms standard): X0 skeleton (W2; Neon CP3c 9.4), X1 Constants/Contrast/Noise (W2; CP3d 9.6), X2 P1/SizeTail/Far (W2), X3 CondLaw/Good/Moment (W1); Neon CP3e MATCH 9.9 (`plan/NEON_CP3e_FINAL_MODULE_REVIEW.md`) |
+| `Dist/Dist1.lean` DIST-1 good-event form (W1) + `Dist/Dist1/{Prod,Meas,Noise,Numeric,Pointwise}` | **proved** (0 sorry; axioms standard); Neon CP3d MATCH 9.8. Cs = √(C_X²+C_X/2+1+C_T), C_T = 4(34(A+9)+2), M0s = max M0 2s |
+| `Design/BR.lean` (v1.1) Lemma BR: E₀, (1.1) `muVec_eq_sigU`, (P0) `E0_prob_sample` P(E₀ᶜ) ≤ e^{−n/(576L⁴)}, (P) `EdesPlus_prob_sample5` ≤ 5p e^{−c₂n/L⁴}, (E) `BR_E`, (C) `BR_C_floor`, `card_le_qwin` (s₀ ≤ q_n); v1.1 `DesConclusions`, `ldes_window`, `ldes_truth` on 𝓔⁺_des | **proved** |
+| `ThmD/Proof.lean` Thm 1 + n₀(M) companion (W1) + `ThmD/Numeric.lean`, `ldes_window` (`Design/BR.lean` at v1.1) | **proved** (0 sorry; axioms standard; statements identical to e91b0c75 / CP3b); Neon CP3d MATCH 9.9. cH = 1/(4Cs²), M0 = max 1 (Cs² M0s), N(M) = max(n0s, nB, ⌈6^{1/cH}⌉, n_R, n_M), n_M = ⌈(4 max M 1)⁴⌉+3 |
+| `PAPER_DELTA.md` | D1, D2, D3, S1 (companion proved), G1, G2; v1.1: V1 (A6 with extended variance), G2 note |
+| `HANDOFF.md` | written (module map, conventions, gotchas) |
 
-`sorry` count: 1 (the main theorem; proof modules being filled). Axioms of the main theorem: `propext, sorryAx, Classical.choice, Quot.sound`.
+`sorry` count: **0**. Axioms of both main theorems: `propext, Classical.choice, Quot.sound`.
 
 **Open obligations for wiring:** none (𝓝_T a.s. and Corr PSD closed in `Design/LDes.lean`).
 
