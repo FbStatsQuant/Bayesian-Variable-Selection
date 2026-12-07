@@ -1,5 +1,9 @@
 # Checkpoint 1: Theorem 2 statement (Lean)
 
+**SIGNED by HQ (owner delegation), 2026-12-07, at 6d60bb7c.** Q1 Corollary 1 in scope (MAINS); Q2 D-S1, D-S2 approved;
+Q3 R1–R4 approved (no signed constant, index, quantifier order or hypothesis may change). Allowed: D-S3 = `3 ≤ n` in
+items 2–3 of Thm 2 and (iii) of Cor 1, only if needed (not taken so far).
+
 Task THM2 (owner order 2026-12-07). Task lead: Opus 5.5 (Claude Personal, high). Branch `lean/thm2`.
 Signed text: `Theory_work/Dept/t2/THM2.md` §1–§2 (verbatim `phase1/PROPOSAL_FINAL.md` §1.1–§1.4, ledger rows
 L-01 … L-07), signed by the owner 2026-12-06. Human proof: `THM2.md` §3–§4. Lean file:
