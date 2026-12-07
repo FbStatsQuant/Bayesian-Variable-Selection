@@ -90,7 +90,7 @@ theorem union_chi_le {N : ℕ} (hp : 1 ≤ p) (Q : Finset (Fin p) → Matrix (Fi
               ≤ z ⬝ᵥ Q T *ᵥ z} := measure_mono fun z hz => hz.2
         _ ≤ ENNReal.ofReal (Real.exp (-((T.card : ℝ) * (Real.log p + 1) + t))) :=
             chi_upper (hs T) (hQ T) hr hrT hx
-        _ = ENNReal.ofReal (g T) := by rw [show g T = f T from ite_cond_eq_false _ _ (eq_false hT)]
+        _ = ENNReal.ofReal (g T) := by rw [show g T = f T from ite_eq_right_of_eq_false _ _ (eq_false hT)]
   -- `Σ_T g T ≤ e^{−t}`
   have hsum : ∑ T : Finset (Fin p), g T ≤ Real.exp (-t) := by
     have hS := LX.sum_card_le hp 1 t (by norm_num)
@@ -101,10 +101,10 @@ theorem union_chi_le {N : ℕ} (hp : 1 ≤ p) (Q : Finset (Fin p) → Matrix (Fi
       (Finset.add_sum_erase _ _ (Finset.mem_univ _)).symm
     have h2 : ∑ T : Finset (Fin p), g T = ∑ T ∈ (univ : Finset (Finset (Fin p))).erase ∅, f T := by
       rw [← Finset.add_sum_erase _ g (Finset.mem_univ (∅ : Finset (Fin p)))]
-      have hge : g ∅ = 0 := ite_cond_eq_true _ _ (eq_true rfl)
+      have hge : g ∅ = 0 := ite_eq_left_of_eq_true _ _ (eq_true rfl)
       rw [hge, zero_add]
       refine Finset.sum_congr rfl fun T hT => ?_
-      exact ite_cond_eq_false _ _ (eq_false (Finset.ne_of_mem_erase hT))
+      exact ite_eq_right_of_eq_false _ _ (eq_false (Finset.ne_of_mem_erase hT))
     have hf0 : f ∅ = Real.exp (-t) := by simp [hf]
     have hr := Real.exp_one_gt_d9
     have hr1 : Real.exp (-1) ≤ 1 / 2 := by
