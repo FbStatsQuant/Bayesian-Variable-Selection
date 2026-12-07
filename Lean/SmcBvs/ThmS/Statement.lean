@@ -179,13 +179,14 @@ def nStar (s : ℕ) (A φ bl : ℝ) : ℕ :=
 
 /-- **Corollary 1 (fixed effects).** `THM2.md` §1.3 with notes 7–8: under A1–A6 with `1 ≤ s₀ ≤ s` and A7′(a), if
 `b_min ≥ b̲` for a fixed `b̲ > 0`, the conclusions of Theorem 2(b) hold with `C_β := C_sel(s,A) + 1` and
-`n_β ≤ n*(b̲, φ, A, s)`. Stated as: (i) A7′(b) holds with this `C_β` at every `n ≥ n*` (so `n_β ≤ n*`); (ii) the
-`O_P` form of (b) with `K_ε`, `n'_ε` chosen before `b̲` and the law; (iii) the expectation and HPM/MPM bounds with
-`C_E`, `n_E` depending only on `(s, A, L, c_ψ, κ̄, φ)`, for every `n ≥ max{n_{C_q+1}, n*, n_E}`. The inclusion-probability
-inequality of (b) holds on every data set with a defined posterior (`thm_th_select`, item 3). -/
+`n_β ≤ n*(b̲, φ, A, s)`. Stated as: (i) A7′(b) holds with this `C_β` at every `n ≥ n*` (so the least such index
+`n_β` is at most `n*`); (ii) the `O_P` form of (b), (iii) the inclusion-probability inequality, (iv) the expectation
+and HPM/MPM bounds, each from the actual `n_β` on (any index from which A7′(b) holds with `C_β = C_sel + 1`, so
+`n_β` itself), with `K_ε`, `n'_ε`, `C_E`, `n_E` chosen before `b̲` and the law (so `C_E`, `n_E` depend only on
+`(s, A, L, c_ψ, κ̄, φ)`, note 8). (CP1 Astra read: B1, B2, M1.) -/
 theorem cor_fixed_effects (s : ℕ) (A L cψ κbar φ : ℝ) (hA : 1 ≤ A) (hL : 1 ≤ L) (hcψ : 0 < cψ)
     (hκ : 0 < κbar) (hφ0 : 0 < φ) (hφ1 : φ ≤ 1) :
-    -- (i) n_β ≤ n*
+    -- (i) A7′(b) with `C_β = C_sel + 1` from `n*` on, hence `n_β ≤ n*`
     (∀ bl : ℝ, 0 < bl → ∀ (tr : TruthSeq), Dimension tr A →
       (∀ n : ℕ, ∀ j ∈ tr.S0 n, bl ≤ tr.beff n j) →
       ∀ n : ℕ, nStar s A φ bl ≤ n → BetaMinAt tr φ (Csel s A + 1) n) ∧
@@ -193,13 +194,18 @@ theorem cor_fixed_effects (s : ℕ) (A L cψ κbar φ : ℝ) (hA : 1 ≤ A) (hL 
     (∀ ε : ℝ, 0 < ε → ∃ Kε : ℝ, ∃ nε : ℕ, ∀ bl : ℝ, 0 < bl →
       ∀ (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n))), SelAssumptions tr P s A L cψ κbar φ →
         (∀ n : ℕ, ∀ j ∈ tr.S0 n, bl ≤ tr.beff n j) →
-          ∀ n : ℕ, max (nWindow tr s A L cψ) (max (nStar s A φ bl) nε) ≤ n →
+        ∀ nβ : ℕ, (∀ n : ℕ, nβ ≤ n → BetaMinAt tr φ (Csel s A + 1) n) →
+          ∀ n : ℕ, max (nWindow tr s A L cψ) (max nβ nε) ≤ n →
             P n {D | Exceptional D ∨ Kε * rN n < 1 - postModel D (tr.S0 n)} ≤ ENNReal.ofReal ε) ∧
-    -- (iii) expectation bound and HPM = MPM = S₀
+    -- (iii) (b): inclusion probabilities, on every data set with a defined posterior
+    (∀ (tr : TruthSeq) (n : ℕ) (D : Data n (tr.p n)), ¬ Exceptional D →
+      ∀ j : Fin (tr.p n), |pip D j - (if j ∈ tr.S0 n then 1 else 0)| ≤ 1 - postModel D (tr.S0 n)) ∧
+    -- (iv) expectation bound and HPM = MPM = S₀
     (∃ CE : ℝ, ∃ nE : ℕ, ∀ bl : ℝ, 0 < bl →
       ∀ (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n))), SelAssumptions tr P s A L cψ κbar φ →
         (∀ n : ℕ, ∀ j ∈ tr.S0 n, bl ≤ tr.beff n j) →
-          ∀ n : ℕ, max (nWindow tr s A L cψ) (max (nStar s A φ bl) nE) ≤ n →
+        ∀ nβ : ℕ, (∀ n : ℕ, nβ ≤ n → BetaMinAt tr φ (Csel s A + 1) n) →
+          ∀ n : ℕ, max (nWindow tr s A L cψ) (max nβ nE) ≤ n →
             OuterExpLE (P n) (fun D => ENNReal.ofReal (lossExact tr n D)) (ENNReal.ofReal (CE * rN n)) ∧
             ∀ hpm : Data n (tr.p n) → Finset (Fin (tr.p n)),
               (∀ D, ¬ Exceptional D → IsHPM D (hpm D)) →
