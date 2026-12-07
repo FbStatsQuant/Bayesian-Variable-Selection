@@ -141,7 +141,7 @@ theorem fd_sq_rpow_half {y : ℝ} (hy : 0 ≤ y) (j : ℕ) : (y ^ 2) ^ ((j : ℝ
   rw [← Real.rpow_natCast y 2, ← Real.rpow_mul hy, ← Real.rpow_natCast y j]
   congr 1; push_cast; ring
 
-/-- `υ_n ≥ 1`, `ε_n ≥ 0` (needs `1 ≤ A`, see the report on `upsN_ge_one`). -/
+/-- `υ_n ≥ 1`, `ε_n ≥ 0` (needs `1 ≤ A`; replaces the skeleton's `upsN_ge_one`, which was false without it and is removed, DECISIONS T2-8). -/
 theorem fd_upsN_ge_one (hA : 1 ≤ A) (h : NCond s0 A M φ0 g0 c n) :
     1 ≤ upsN s0 A n ∧ 0 ≤ epsN s0 A n := by
   have hn : (16 : ℝ) ≤ n := by exact_mod_cast h.n16
@@ -202,12 +202,6 @@ theorem ups_measurable (j1 : ℕ) : Measurable fun ε : Fin n → ℝ => ups s0 
   unfold ups
   refine Finset.measurable_sum _ fun J _ => ?_
   exact (fd_trunc_measurable X β J _).const_mul _
-
-/-- `υ_n ≥ 1` and `ε_n ≥ 0` under the `n₀` conditions. -/
-theorem upsN_ge_one (h : NCond s0 A M φ0 g0 c n) : 1 ≤ upsN s0 A n ∧ 0 ≤ epsN s0 A n := by
-  -- STOP (W1, phase 2): false without `1 ≤ A` (for `A` very negative `C_A < 0`, `δ_n < 0`, `υ_n < 1`).
-  -- Header fix requested from the lead; `fd_upsN_ge_one` is the version with `1 ≤ A`, used instead.
-  sorry
 
 /-- `ν n/((n+1)N(1−δ)) = υ_n/2`. -/
 theorem fd_coef (hn : 16 ≤ n) {d : ℝ} (hd : d ≤ 1 / 2) :
