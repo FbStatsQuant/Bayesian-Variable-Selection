@@ -83,7 +83,7 @@ Corollary 1 (`cor_fixed_effects`) is stated in the same file, **proposed, pendin
 | 24 | l.62–63 "on every data set with a defined posterior $\max_{1\le j\le p}\lvert\mathrm{PIP}_j-\mathbf 1\{j\in S_0\}\rvert\le1-\Pi(S_0\mid D_n)$" | item 3 (every truth, every `n`, every `j`; no assumption needed) | none (stronger: no assumption, every `n`) |
 | 25 | l.63–66 "there are $C_E$ and $n_E$, depending only on $(s,A,L,c_\psi,\bar\kappa,\varphi,C_\beta)$, such that for every $n\ge\max\{n_{C_q+1},n_\beta,n_E\}$: $E^*\{1-\Pi(S_0\mid D_n)\}\le C_Er_n$ and $P^*(\mathrm{HPM}=\mathrm{MPM}=S_0)\ge1-2C_Er_n$" | item 4: `∃ CE nE` before `∀ tr P` (dependence by quantifier order); `OuterExpLE (P n) (ofReal ∘ lossExact) (ofReal (CE r_n))`; HPM/MPM as `P n {Exceptional ∨ hpm ≠ S₀ ∨ mpm ≠ S₀} ≤ 2 CE r_n` for every tie rule `hpm` | **D-S1**, **D-S2** (§1.1) |
 | 26 | l.68–71 Meaning of $O_P$: for every $\varepsilon>0$ there are $K_\varepsilon,n'_\varepsilon$ depending only on $\varepsilon$ and the constants, such that the probability of a failure (an excluded data set, or a loss above $K_\varepsilon r_n$) is at most $\varepsilon$: in (a) for every $n\ge\max\{n_{C_q+1},n'_\varepsilon\}$; in (b) for every $n\ge\max\{n_{C_q+1},n_\beta,n'_\varepsilon\}$ | item 1: `∀ ε > 0, ∃ Kε nε, ∀ tr P, SelAssumptions → …`; one pair `(Kε, nε)` serves (a) and (b) (the text says "there are $K_\varepsilon$, $n'_\varepsilon$ … in (a) … in (b)") | none |
-| 27 | l.79–83 Corollary 1 | `cor_fixed_effects` (`St`): (i) A7′(b) with `C_β = C_sel+1` at every `n ≥ n*` (so `n_β ≤ n*`); (ii) `O_P` form of (b); (iii) expectation and HPM/MPM with `C_E, n_E` depending on `(s,A,L,c_ψ,κ̄,φ)` (note 8); `nStar` = least `n ≥ 3` with `(C_sel+1)√((A+½)log n/n) ≤ φ b̲` | **proposed** (Q1). The inclusion-probability clause of (b) is item 3 of the theorem (no hypothesis) |
+| 27 | l.79–83 Corollary 1; note 8 | `cor_fixed_effects` (`St`): (i) under A3 and `b_min ≥ b̲`, A7′(b) with `C_β = C_sel+1` at every `n ≥ n*` (so `n_β ≤ n*`); (ii) `O_P` form of (b), (iii) the PIP inequality, (iv) expectation and HPM/MPM, each **from the actual `n_β`** (any index from which A7′(b) holds with `C_β = C_sel+1`); `K_ε, n'_ε, C_E, n_E` before `b̲` and the law, so `C_E, n_E` depend on `(s,A,L,c_ψ,κ̄,φ)` (note 8); `nStar` = least `n ≥ 3` with `(C_sel+1)√((A+½)log n/n) ≤ φ b̲` | **proposed** (Q1). Revised after Astra's read (B1, B2, M1)
 | 28 | l.90–114 Notes 1–8 | not encoded (they travel with the statement but are not clauses of Theorem 2; brief: target = parts (a), (b)). Note 7's choice of `K_ε` is how the proof will produce item 1 | scope (§1.2) |
 
 ### 1.1 Deviations, complete list
@@ -111,7 +111,25 @@ Corollary 1 (`cor_fixed_effects`) is stated in the same file, **proposed, pendin
 
 ## 2. Astra's independent fidelity read
 
-Pending (spawned with the signed text and the Lean file only). Result and the lead's resolution table go here.
+Astra 6.2 (`codex`, `gpt-6.2-astra`, reasoningEffort high), given `THM2.md` §1–§2 and the Lean sources only (not this
+map), at commit b17ce78f. Full report: `plan/ASTRA_CP1_THM2_READ.md`.
+
+**Verdict: MISMATCH, 7/10, for Corollary 1 only. Theorem 2: every clause MATCH or DEVIATION (equivalent forms and
+strengthenings), no mismatch.** Non-vacuity: Astra gives a law satisfying every hypothesis of both declarations
+(`p = 2`, independent Rademacher predictors, `β* = (1,0)`, unit noise, all constants 1; A7′(b) from some `n_β`) and finds
+no definition that trivialises an event or a bound (`toReal`, `sInf ∅`, `x/0`, `log`, `fold max 0`, `lambdaMin` on an
+empty index all checked).
+
+| Astra point | Lead's resolution |
+|---|---|
+| **B1 (BLOCKING)** Cor. (i) omits A3; false at `n = 3, p = 64` | Fixed (605ead12, found by the lead in parallel): (i) takes `Dimension tr A` |
+| **B2 (BLOCKING)** Cor. (ii)–(iii) start at `n*` instead of the actual `n_β ≤ n*` | Fixed (2a79fa95): the conclusions quantify over every index `n_β` from which A7′(b) holds with `C_β = C_sel+1`; (i) shows `n*` is such an index |
+| **M1 (MINOR)** Cor. has the PIP inequality only in a comment | Fixed (2a79fa95): conjunct (iii) |
+| **N1 (NOTE)** Theorem 2 accepts every valid beta-min start (includes the least) | No change: stronger; recorded in row 17 |
+| **N2 (NOTE)** deterministic clauses drop the assumptions and extend to `n = 2` | No change: stronger; recorded in rows 3, 22, 24 |
+| **N3 (NOTE)** `K_ε`, `C_E` carry no sign field | No change: they may be enlarged to `≥ 1` by the proof; no effect on meaning |
+
+Re-check of the fixes by Astra: see §2.1.
 
 ## 3. Proof plan
 
