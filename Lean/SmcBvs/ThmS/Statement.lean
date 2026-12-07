@@ -186,7 +186,8 @@ inequality of (b) holds on every data set with a defined posterior (`thm_th_sele
 theorem cor_fixed_effects (s : ℕ) (A L cψ κbar φ : ℝ) (hA : 1 ≤ A) (hL : 1 ≤ L) (hcψ : 0 < cψ)
     (hκ : 0 < κbar) (hφ0 : 0 < φ) (hφ1 : φ ≤ 1) :
     -- (i) n_β ≤ n*
-    (∀ bl : ℝ, 0 < bl → ∀ (tr : TruthSeq), (∀ n : ℕ, ∀ j ∈ tr.S0 n, bl ≤ tr.beff n j) →
+    (∀ bl : ℝ, 0 < bl → ∀ (tr : TruthSeq), Dimension tr A →
+      (∀ n : ℕ, ∀ j ∈ tr.S0 n, bl ≤ tr.beff n j) →
       ∀ n : ℕ, nStar s A φ bl ≤ n → BetaMinAt tr φ (Csel s A + 1) n) ∧
     -- (ii) (b) in probability
     (∀ ε : ℝ, 0 < ε → ∃ Kε : ℝ, ∃ nε : ℕ, ∀ bl : ℝ, 0 < bl →
