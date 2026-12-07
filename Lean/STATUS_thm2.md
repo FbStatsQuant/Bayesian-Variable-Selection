@@ -16,5 +16,5 @@ pending the READY marker; then joint merge with `lean-thm1-original`, freeze (`l
 | `sorry`/`admit`/`native_decide`/`axiom` in `ThmS/**` | none |
 | `#print axioms` (both mains) | `[propext, Classical.choice, Quot.sound]` (desktop sequential rebuild of all 25 modules, 2026-12-07) |
 | `scripts/check.sh` MAINS | includes both; final mode on NOTS **pending** |
-| CP3 | Sol-2: PASS-WITH-NOTES 9.7 (non-blocking notes fixed); Astra: pending |
+| CP3 (at 70b61d4b) | Sol-2 PASS-WITH-NOTES 9.7, Astra PASS-WITH-NOTES 9.5; 0 blocking; doc/record notes fixed (48f84d38, comments + records only); reports `plan/CP3_THM2_{SOL2,ASTRA}.md`. Desktop check done; NOTS check pending |
 | Route decisions | `DECISIONS.md` T2-1 … T2-10; paper deltas `PAPER_DELTA_thm2.md` |
