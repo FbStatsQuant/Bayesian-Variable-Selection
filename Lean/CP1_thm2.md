@@ -53,7 +53,7 @@ of (a) have probability at most `ε`, and if A7′(b) holds from `n_β` on, at e
 failure event of (b) has probability at most `ε`; (2), (3) are the two deterministic clauses; (4) there are `C_E`,
 `n_E`, chosen before the law, with the expectation and HPM/MPM bounds at every `n ≥ max{n_{C_q+1}, n_β, n_E}`.
 
-Corollary 1 (`cor_fixed_effects`) is stated in the same file, **proposed, pending HQ's ruling** (§3.4, Q1).
+Corollary 1 (`cor_fixed_effects`) is stated in the same file; **signed by HQ at CP1** (Q1: in scope, in MAINS).
 
 ## 1. Fidelity table
 
@@ -87,7 +87,7 @@ Corollary 1 (`cor_fixed_effects`) is stated in the same file, **proposed, pendin
 | 24 | l.62–63 "on every data set with a defined posterior $\max_{1\le j\le p}\lvert\mathrm{PIP}_j-\mathbf 1\{j\in S_0\}\rvert\le1-\Pi(S_0\mid D_n)$" | item 3 (every truth, every `n`, every `j`; no assumption needed) | none (stronger: no assumption, every `n`) |
 | 25 | l.63–66 "there are $C_E$ and $n_E$, depending only on $(s,A,L,c_\psi,\bar\kappa,\varphi,C_\beta)$, such that for every $n\ge\max\{n_{C_q+1},n_\beta,n_E\}$: $E^*\{1-\Pi(S_0\mid D_n)\}\le C_Er_n$ and $P^*(\mathrm{HPM}=\mathrm{MPM}=S_0)\ge1-2C_Er_n$" | item 4: `∃ CE nE` before `∀ tr P` (dependence by quantifier order); `OuterExpLE (P n) (ofReal ∘ lossExact) (ofReal (CE r_n))`; HPM/MPM as `P n {Exceptional ∨ hpm ≠ S₀ ∨ mpm ≠ S₀} ≤ 2 CE r_n` for every tie rule `hpm` | **D-S1**, **D-S2** (§1.1) |
 | 26 | l.68–71 Meaning of $O_P$: for every $\varepsilon>0$ there are $K_\varepsilon,n'_\varepsilon$ depending only on $\varepsilon$ and the constants, such that the probability of a failure (an excluded data set, or a loss above $K_\varepsilon r_n$) is at most $\varepsilon$: in (a) for every $n\ge\max\{n_{C_q+1},n'_\varepsilon\}$; in (b) for every $n\ge\max\{n_{C_q+1},n_\beta,n'_\varepsilon\}$ | item 1: `∀ ε > 0, ∃ Kε nε, ∀ tr P, SelAssumptions → …`; one pair `(Kε, nε)` serves (a) and (b) (the text says "there are $K_\varepsilon$, $n'_\varepsilon$ … in (a) … in (b)") | none |
-| 27 | l.79–83 Corollary 1; note 8 | `cor_fixed_effects` (`St`): (i) under A3 and `b_min ≥ b̲`, A7′(b) with `C_β = C_sel+1` at every `n ≥ n*` (so `n_β ≤ n*`); (ii) `O_P` form of (b), (iii) the PIP inequality, (iv) expectation and HPM/MPM, each **from the actual `n_β`** (any index from which A7′(b) holds with `C_β = C_sel+1`); `K_ε, n'_ε, C_E, n_E` before `b̲` and the law, so `C_E, n_E` depend on `(s,A,L,c_ψ,κ̄,φ)` (note 8); `nStar` = least `n ≥ 3` with `(C_sel+1)√((A+½)log n/n) ≤ φ b̲` | **proposed** (Q1). Revised after Astra's read (B1, B2, M1)
+| 27 | l.79–83 Corollary 1; note 8 | `cor_fixed_effects` (`St`): (i) under A3 and `b_min ≥ b̲`, A7′(b) with `C_β = C_sel+1` at every `n ≥ n*` (so `n_β ≤ n*`); (ii) `O_P` form of (b) and (iv) expectation and HPM/MPM, each **from the actual `n_β`**; (iii) the PIP inequality deterministically on every defined posterior (no onset) (any index from which A7′(b) holds with `C_β = C_sel+1`); `K_ε, n'_ε, C_E, n_E` before `b̲` and the law, so `C_E, n_E` depend on `(s,A,L,c_ψ,κ̄,φ)` (note 8); `nStar` = least `n ≥ 3` with `(C_sel+1)√((A+½)log n/n) ≤ φ b̲` | **signed** (Q1 yes). Revised after Astra's read (B1, B2, M1)
 | 28 | l.90–114 Notes 1–8 | not encoded (they travel with the statement but are not clauses of Theorem 2; brief: target = parts (a), (b)). Note 7's choice of `K_ε` is how the proof will produce item 1 | scope (§1.2) |
 
 ### 1.1 Deviations, complete list
@@ -111,7 +111,7 @@ Corollary 1 (`cor_fixed_effects`) is stated in the same file, **proposed, pendin
 
 - **S1 (notes).** Notes 1–8 of §1.4 are not encoded. Notes 3, 5 have proofs in `THM2.md` Step 8 and could be added as
   companion theorems later if HQ wants them (A.7 ingredients exist; see §3).
-- **S2 (Corollary 1).** Proposed (Q1).
+- **S2 (Corollary 1).** Signed by HQ (Q1 yes, in MAINS).
 
 ## 2. Astra's independent fidelity read
 

@@ -127,7 +127,7 @@ structure SelAssumptions (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n)))
 /-! ## Theorem 2 -/
 
 
-/-! ## Corollary 1 (fixed effects): proposed at CP1, pending HQ's ruling -/
+/-! ## Corollary 1 (fixed effects): signed at CP1 (HQ ruling Q1: in scope, in MAINS) -/
 
 /-- `n*(b̲, φ, A, s)`: the least `n ≥ 3` with `(C_sel + 1) √((A + ½) log n / n) ≤ φ b̲` (`THM2.md` §1.3). -/
 def nStar (s : ℕ) (A φ bl : ℝ) : ℕ :=
