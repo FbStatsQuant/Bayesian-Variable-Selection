@@ -221,3 +221,9 @@ wall-clock, NOTS builds permitting.
 Never merge to main. After CP3 and the freeze (tag `lean-thm2-original`, snapshot `Lean/archive/thm2-original/`): push
 `lean/thm2` and the tag to origin; report to the manager the branch + SHA, the `check.sh` output, `#print axioms` for
 each main theorem and the NOTS scratch path. HQ reruns `check.sh` on NOTS and merges.
+
+## 6. Staffing update (owner, relayed 2026-12-07; replaces §3.4's split where it differs)
+
+Proof workers are Opus 5.5 on Claude Personal (effort high); no new Sonnet/Haiku workers (W4, already running on
+Sonnet with elementary items, finishes its current task and is not relaunched). Cap ≤ 9 agents incl. the lead.
+External seats: Astra + Sol-2 only (Neon-2 retired, never launched here). CP3 auditors: Sol-2 + Astra, independent.
