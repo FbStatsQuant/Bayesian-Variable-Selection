@@ -243,3 +243,12 @@ Full proof → NOTS `check.sh` final → CP3 (Sol-2 + Astra, independent) → if
 `lean-thm2-original` + `Lean/archive/thm2-original/`, both pushed) → report to the manager. No separate HQ pass before
 the freeze; HQ reruns `check.sh` at the joint merge. `lean/thm1` (Thm 1 size clause) is merged into `lean/thm2` only if
 THM2 uses the updated Thm 1, and only after telling the manager (THM2 does not use Thm 1's statement).
+
+## 8. CP3 start (manager, 2026-12-07)
+CP3 started at 70b61d4b (Sol-2 + Astra, independent) before the NOTS run, on conditions: (1) freeze only after BOTH
+auditors pass AND NOTS `check.sh` final passes; any source change forced by the NOTS build is re-checked by both
+auditors before the freeze. (2) NOTS: THM1 lead's `/scratch/fb31/smc_lean/env.sh` (sets `CURL_CA_BUNDLE`), shared
+packages, own `thm2/` checkout, 1 Slurm job, ≤ 16 cores. (3) Joint merge: once `lean-thm1-original` exists, merge it
+into `lean/thm2`, run `check.sh` final on the combined tree, tag `lean-thm2-original` on the combined commit if ready
+in time (else on the Thm 2 commit and tell the manager); report any merge conflict in `Lean/SmcBvs/` before resolving.
+(4) T2-8 accepted as recorded. New Claude agents on CT only.
