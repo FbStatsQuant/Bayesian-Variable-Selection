@@ -75,17 +75,5 @@ def Zi (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ) (ε : Fin n → ℝ) :
   classical exact if IsConstVec (yraw (noiseData X β ε)) then 1
     else 1 - postModel (noiseData X β ε) (suppF β)
 
-/-- **Theorem FD** (`THM2.md` Part C). There are `C_FD`, `n_FD` depending only on `(s₀, A, M, φ₀, g₀, c)` such that for
-every `n ≥ n_FD`, every `2 ≤ p ≤ n^A` and every pair in the class: `E_e Z^(iv) ≤ C_FD r_n`, and under BM(c)
-`E_e Z^(i) ≤ C_FD r_n`. -/
-theorem thmFD (s0 : ℕ) (hs0 : 1 ≤ s0) {A M φ0 g0 c : ℝ} (hA : 1 ≤ A) (hM : 0 ≤ M) (hφ0 : 0 < φ0)
-    (hφ1 : φ0 ≤ 1) (hg0 : 0 < g0) (hc : Lstar s0 A < c) :
-    ∃ CFD : ℝ, ∃ nFD : ℕ, ∀ n : ℕ, nFD ≤ n → ∀ p : ℕ, 2 ≤ p → (p : ℝ) ≤ (n : ℝ) ^ A →
-      ∀ (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ), FDClass n p s0 A M φ0 g0 X β →
-        ∫⁻ ε, ENNReal.ofReal (Ziv n c φ0 X β ε) ∂(stdGaussPi n) ≤ ENNReal.ofReal (CFD * rN n) ∧
-        (BM n c φ0 X β →
-          ∫⁻ ε, ENNReal.ofReal (Zi X β ε) ∂(stdGaussPi n) ≤ ENNReal.ofReal (CFD * rN n)) := by
-  sorry
-
 end TS
 end SmcBvs
