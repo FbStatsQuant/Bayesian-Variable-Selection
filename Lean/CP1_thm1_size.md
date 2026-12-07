@@ -105,6 +105,13 @@ Small and local (all steps are the human proof C.4 / [D12] D.4 Step 2, item (a))
 3. `thm_th_dist` from the companion, as before. Density forms by monotonicity.
 4. check.sh final mode in a NOTS Slurm job; CP3 audit (Sol-1, Neon-1); HQ rerun; freeze.
 
-## 5. Independent fidelity read
+## 5. Independent fidelity reads (both on 78316648, read only)
 
-(to be filled: seat, verdict, score, findings)
+| Seat | Verdict | Score | Blocking | File |
+|---|---|---|---|---|
+| Sol-1 (`gpt-6.2-sol`, high) | MATCH-WITH-LISTED-DEVIATIONS (standing D1 only; THM1_SIZE delta exact) | 9.5 | 0 | `plan/SOL_CP1_SIZE_READ.md` |
+| Neon (`gemini-4-neon`, high) | MATCH-WITH-LISTED-DEVIATIONS (standing D1–D3, S1, V1 only; THM1_SIZE delta exact) | 9.8 | 0 | `plan/NEON_CP1_SIZE_READ.md` |
+
+Minor findings (all documentation, fixed after the reads): stale sentence in `ThmD/Proof.lean` module docstring
+(Sol-1, Neon M2; `C₁` added to the constants line), `DECISIONS.md` L-9 marked superseded by L-11 (Sol-1), stale
+`STATUS.md` rows (Neon M1). Sol-1's other minor is the standing D1 convention (`a:th-dim` for `n ≥ 2`), unchanged.

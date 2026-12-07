@@ -15,12 +15,13 @@ response); Step 3 is the identity `C₁ M = 33 t / log n`; Steps 4–5 are uncha
 `thm_th_dist_density`, `thm_th_dist_window_density` (the statements of tag `lean-thm1-v1-presize`) follow by
 monotonicity of the posterior in the event (`density_failure_subset`; `THM1.md` note 3, L-Δ3).
 
-Both statements are moved here, text unchanged, from `ThmD/Statement.lean` and `ThmD/Companion.lean`
-(a Lean theorem is proved in the file that states it; names and namespace are unchanged).
+Both statements were moved here (2026-11-30), text unchanged at the time, from `ThmD/Statement.lean` and
+`ThmD/Companion.lean` (a Lean theorem is proved in the file that states it). Since THM1_SIZE (2026-12-07) they carry
+the signed size clause below; the pre-size statements are the `_density` forms.
 
 **Companion (`thm_th_dist_window`).** Constants (`PROOF.md` v1.1 §3.3, §6): `dist1_good` at `σ = 1`,
 `M_E = 2κ̄`, `M_C = M_E/g₀ = 16κ̄/c_ψ` (L-DES(iv)′, BRIDGE Lemma BR; LOCK v1.1), `c_D = c_D(c_ψ/8)` gives `C⋆ ≥ 1`,
-`M₀⋆`, `n₀⋆`; then `c_H = 1/(4 C⋆²)`, `M₀ = max{1, C⋆² M₀⋆}` and
+`M₀⋆`, `n₀⋆`; then `C₁ = 33/C⋆²` (before `L`), `c_H = 1/(4 C⋆²)`, `M₀ = max{1, C⋆² M₀⋆}` and
 `N(M)` is the maximum of `n₀⋆`, `n_B(s,A,L)`, the three onsets of `ThmD/Numeric.lean` (`⌈6^{1/c_H}⌉`, `n_R`, `n_M`).
 For `n ≥ N(M)` the proof is `PROOF.md` §6: Step 1 reduces by L-SCALE (`TruthSeq.affine tr tr.α tr.σ`) to `α = 0`,
 `σ = 1` (the affine truth satisfies `a:th-bs` with the same `κ̄`: `Var(xᵀβ̃) = Var(xᵀβ*)/σ*²`); Step 2 takes
