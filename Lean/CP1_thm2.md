@@ -236,3 +236,10 @@ each main theorem and the NOTS scratch path. HQ reruns `check.sh` on NOTS and me
 Proof workers are Opus 5.5 on Claude Personal (effort high); no new Sonnet/Haiku workers (W4, already running on
 Sonnet with elementary items, finishes its current task and is not relaunched). Cap ≤ 9 agents incl. the lead.
 External seats: Astra + Sol-2 only (Neon-2 retired, never launched here). CP3 auditors: Sol-2 + Astra, independent.
+
+## 7. End game (HQ order relayed 2026-12-07; replaces §5's sequence where it differs)
+
+Full proof → NOTS `check.sh` final → CP3 (Sol-2 + Astra, independent) → if CP3 passes, freeze at once (tag
+`lean-thm2-original` + `Lean/archive/thm2-original/`, both pushed) → report to the manager. No separate HQ pass before
+the freeze; HQ reruns `check.sh` at the joint merge. `lean/thm1` (Thm 1 size clause) is merged into `lean/thm2` only if
+THM2 uses the updated Thm 1, and only after telling the manager (THM2 does not use Thm 1's statement).
