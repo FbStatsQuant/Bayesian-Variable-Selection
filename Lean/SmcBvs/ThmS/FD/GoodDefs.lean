@@ -50,7 +50,40 @@ structure Good (s0 : ℕ) (A : ℝ) (X : Fin n → Fin p → ℝ) (β : Fin p �
 /-- `𝒢_n` is a measurable set of noise vectors (finitely many closed conditions on `ε`). -/
 theorem measurableSet_good (s0 : ℕ) (A : ℝ) (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ) :
     MeasurableSet {ε : Fin n → ℝ | Good s0 A X β ε} := by
-  sorry
+  have hE : Continuous fun ε : Fin n → ℝ => eC ε := by
+    refine continuous_pi fun i => ?_
+    simp only [eC]
+    exact (continuous_apply i).sub ((continuous_finsetSum _ fun k _ => continuous_apply k).div_const _)
+  have hC : ∀ M : Matrix (Fin n) (Fin n) ℝ, Continuous fun ε : Fin n → ℝ => sq (M *ᵥ eC ε) := by
+    intro M
+    have h1 : Continuous fun ε : Fin n → ℝ => M *ᵥ eC ε := continuous_const.matrix_mulVec hE
+    exact h1.dotProduct h1
+  have hM : ∀ M : Matrix (Fin n) (Fin n) ℝ, Measurable fun ε : Fin n → ℝ => sq (M *ᵥ eC ε) :=
+    fun M => (hC M).measurable
+  have h1 : Continuous fun ε : Fin n → ℝ => sq (eC ε) := by
+    simpa using hC 1
+  have hset : {ε : Fin n → ℝ | Good s0 A X β ε} =
+      {ε | G1 n ε ∧ G2 s0 A X ε ∧ G3 s0 A X β ε ∧ G4 s0 A X β ε} := by
+    ext ε
+    exact ⟨fun h => ⟨h.1, h.2, h.3, h.4⟩, fun h => ⟨h.1, h.2.1, h.2.2.1, h.2.2.2⟩⟩
+  rw [hset, measurableSet_setOfPred]
+  refine Measurable.and ?_ (Measurable.and ?_ (Measurable.and ?_ ?_))
+  · unfold G1
+    exact measurableSet_setOfPred.mp
+      (measurableSet_le ((h1.sub continuous_const).abs.measurable) measurable_const)
+  · unfold G2
+    refine Measurable.forall fun T => Measurable.imp measurable_const (Measurable.imp measurable_const ?_)
+    exact measurableSet_setOfPred.mp (measurableSet_le (hM _) measurable_const)
+  · unfold G3
+    refine Measurable.forall fun J => Measurable.imp measurable_const
+      (Measurable.imp measurable_const (Measurable.imp measurable_const ?_))
+    unfold chiJ
+    exact measurableSet_setOfPred.mp (measurableSet_le (hM _) measurable_const)
+  · unfold G4
+    refine Measurable.forall fun S => Measurable.imp measurable_const
+      (Measurable.imp measurable_const (Measurable.imp measurable_const ?_))
+    unfold NS
+    exact measurableSet_setOfPred.mp (measurableSet_le (hM _) measurable_const)
 
 end TS
 end SmcBvs
