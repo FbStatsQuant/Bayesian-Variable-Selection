@@ -1,0 +1,2 @@
+cell_id	rep	attempt	reason
+main_n0200_p10000_snr2	11	1	Slurm OUT_OF_MEMORY kill at 38.7 h (job 3113732_161, request 12 GB, sampled MaxRSS 3.2 GB); no engine status returned; rerun once with identical inputs and seeds, 32 GB (job 3129797)
