@@ -1,6 +1,7 @@
 # STATUS — Theorem 1 Lean proof
 
-**Phase: LOCK v1.1 update (A6 → bounded SNR) on lean/thm1 from cad9db01. `BoundedSNR` replaces `BoundedEffects`; Lemma BR in `Design/BR.lean`; v1.1 L-DES assembly (`DesConclusions` (iv)′, `ldes_window`, `ldes_truth`) moved there; `B1c` removed; M_E = 2κ̄, M_C = 16κ̄/c_ψ in `ThmD/Proof.lean`. Fidelity file `CP1_v1.1.md`. Statement diff vs e91b0c75: `bbar→κbar`, `hbbar→hκ`, `BoundedEffects→BoundedSNR` only. check.sh final PASSES; Neon v1.1 read 9.4 (0 blocking, minors fixed). Next: report to manager; then council (on manager's word), merge, tag `lean-thm1-original`, archive.**
+**Phase: THM1_SIZE (owner order 2026-12-07): Theorem 1 at the signed statement (size clause `d_H > ε ∨ |S| > s₀ + C₁M`, `C₁ = 33/Cs²` bound before `L`; `THM1.md` L-Δ1…L-Δ10). Baseline 721cbf6f tagged `lean-thm1-v1-presize`, archived `archive/thm1-v1-presize/`. Statements + full proof written (`dist1_good` size clause restored; `thm_th_dist`, `thm_th_dist_window` signed forms; `thm_th_dist_density`, `thm_th_dist_window_density` = the 721cbf6f statements); desktop single-file checks clean, axioms standard. `CP1_thm1_size.md`. Next: CP1 fidelity read (Sol-1, Neon), check.sh final on NOTS, CP3 audit, freeze `lean-thm1-original`.**
+
 
 | Item | State |
 |---|---|
@@ -8,7 +9,7 @@
 | Model, prior, posterior, Hellinger definitions | done, compiling |
 | Assumptions `a:th-gl` … `a:th-bs` | done, compiling (`Assumptions/Basic.lean`) |
 | Theorem 1 `SmcBvs.thm_th_dist` | **proved** (statement frozen at e91b0c75; v1.1 edit `bbar→κbar`, `BoundedEffects→BoundedSNR` only, `CP1_v1.1.md`; stated and proved in `ThmD/Proof.lean`) |
-| `scripts/check.sh` | done; MAINS = `thm_th_dist`, `thm_th_dist_window`; **final mode PASSES** |
+| `scripts/check.sh` | done; MAINS = `thm_th_dist`, `thm_th_dist_window`, `thm_th_dist_density`, `thm_th_dist_window_density` (THM1_SIZE); Slurm-aware (no taskset in a job) |
 | Fidelity table + Neon read + proof plan | `CP1.md` (Neon: MATCH-WITH-LISTED-DEVIATIONS, 9.5/10, 0 blocking) |
 | [P1] T01 read (top risk, Lemma X) | done 11-30: no false step; +3–5 agent-days (contrast basis U / density f₀, T01(ii) envelope) |
 | `Prior/Lemmas.lean` lem:prior (a)–(e) | **proved** (0 sorry; axioms standard) |

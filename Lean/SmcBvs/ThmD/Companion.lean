@@ -10,15 +10,17 @@ Paper `03_theory.tex` (954a81f1) l.84–92 ("Sparse sets and thresholds") and l.
 > constants and the threshold of Assumptions `a:th-subg`–`a:th-nec` at the window `c = C_q M + 1`, with `C_q` as in
 > Remark `rem:th-thresholds`, and it also ensures `n ≥ 3` and `√n / log n ≥ M`.
 
-`thm_th_dist` leaves `n₀` existential (it matches the displayed theorem). This companion states the remark:
+`thm_th_dist` leaves `n₀` existential (it matches the displayed theorem). This companion states the remark (signed
+Theorem 1, `THM1.md` §1.2 last sentence and note 2: "The size clause does not move `n₀(M)`"):
 there is `N(M)`, chosen from the fixed constants and `M` before the sequence of laws, such that the bound of
-Theorem 1 holds at every `n ≥ N(M)` at which `a:th-subg` and `a:th-nec` hold on the one window `c = C_q M + 1`
+Theorem 1 (joint event: distance or size, with the size witness `C₁` bound before `L`) holds at every `n ≥ N(M)` at which `a:th-subg` and `a:th-nec` hold on the one window `c = C_q M + 1`
 (`C_q = 2(s(A+2)+4)/log 2`, `Cq` in `Design/B2.lean`). The other assumptions are those of Theorem 1; the
 first sentence of `a:th-subg` (positive finite variances) is kept as the hypotheses `hL2`, `hvar`.
 So `n₀(M) = max{N(M), n_{C_q M + 1}}`, which is the remark. `thm_th_dist` follows from it (`ThmD/Proof.lean`).
 
 This file keeps the window predicates `SubGaussianAt`, `NoNearCollinearityAt`; the companion theorem
-`SmcBvs.thm_th_dist_window` (statement unchanged) is stated and proved in `ThmD/Proof.lean`.
+`SmcBvs.thm_th_dist_window` is stated and proved in `ThmD/Proof.lean` (size clause added by THM1_SIZE, 2026-12-07;
+the density-only form is `thm_th_dist_window_density`).
 -/
 
 noncomputable section

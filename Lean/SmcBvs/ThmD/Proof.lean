@@ -6,7 +6,14 @@ import SmcBvs.Design.BR
 import SmcBvs.Scale.Basic
 
 /-!
-# Proof of Theorem 1 (`PROOF.md` §3–§6) and of its `n₀(M)` companion
+# Proof of Theorem 1 (`PROOF.md` §3–§6; signed `THM1.md` C.4) and of its `n₀(M)` companion
+
+**Size clause (THM1_SIZE, 2026-12-07; `THM1.md` L-Δ1 … L-Δ10).** The draw event is `d_H > εₙ ∨ |S| > s₀ + C₁M` with
+`C₁ = 33 / C⋆²` (`= 132 c_H`), bound before `L` (`C⋆` comes from `dist1_good`, which does not take `L`). Step 1 runs
+on the joint predicate (`postProb_affineY`, `dH_affine`, `S0_affine`: the size half does not involve `(θ, v)` or the
+response); Step 3 is the identity `C₁ M = 33 t / log n`; Steps 4–5 are unchanged. The density-only forms
+`thm_th_dist_density`, `thm_th_dist_window_density` (the statements of tag `lean-thm1-v1-presize`) follow by
+monotonicity of the posterior in the event (`density_failure_subset`; `THM1.md` note 3, L-Δ3).
 
 Both statements are moved here, text unchanged, from `ThmD/Statement.lean` and `ThmD/Companion.lean`
 (a Lean theorem is proved in the file that states it; names and namespace are unchanged).
@@ -33,9 +40,9 @@ namespace SmcBvs
 
 /-- **Companion to Theorem 1**: `n₀(M)` depends on the sequence of laws only through the threshold of
 `a:th-subg`–`a:th-nec` at the window `c = C_q M + 1`. Paper `03_theory.tex` l.84–92, l.241–244; see the module
-docstring of `ThmD/Companion.lean` (PAPER_DELTA S1). -/
-theorem thm_th_dist_window (s : ℕ) (A L cψ κbar : ℝ) (hA : 1 ≤ A) (hL : 1 ≤ L) (hcψ : 0 < cψ)
-    (hκ : 0 < κbar) :
+docstring of `ThmD/Companion.lean` (PAPER_DELTA S1). Size clause: `THM1.md` §1.2, L-Δ1 … L-Δ10. -/
+theorem thm_th_dist_window (s : ℕ) (A cψ κbar : ℝ) (hA : 1 ≤ A) (hcψ : 0 < cψ) (hκ : 0 < κbar) :
+    ∃ C1 : ℝ, 0 < C1 ∧ ∀ L : ℝ, 1 ≤ L →
     ∃ cH : ℝ, 0 < cH ∧ ∃ M0 : ℝ, 1 ≤ M0 ∧ ∃ N : ℝ → ℕ,
       ∀ (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n))),
         GaussianLinearModel tr P → Sparsity tr s → Dimension tr A →
@@ -44,15 +51,18 @@ theorem thm_th_dist_window (s : ℕ) (A L cψ κbar : ℝ) (hA : 1 ≤ A) (hL : 
         ∀ M : ℝ, M0 ≤ M → ∀ n : ℕ, N M ≤ n →
           SubGaussianAt tr L (Cq s A * M + 1) n → NoNearCollinearityAt tr cψ (Cq s A * M + 1) n →
           P n {D | Exceptional D ∨
-              (n : ℝ) ^ (-(cH * M)) < postProb D (fun S θ v => epsN M n < dH tr n D S θ v)}
+              (n : ℝ) ^ (-(cH * M)) < postProb D (fun S θ v => epsN M n < dH tr n D S θ v ∨
+                ((tr.S0 n).card : ℝ) + C1 * M < (S.card : ℝ))}
             ≤ ENNReal.ofReal ((n : ℝ) ^ (-(cH * M))) := by
   classical
   have hA0 : (0 : ℝ) ≤ A := by linarith
-  have hL0 : 0 < L := by linarith
   have hcD : 0 < cD (cψ / 8) := by unfold cD; positivity
   obtain ⟨Cs, M0s, hCs, hM0s, n0s, hDist⟩ := dist1_good s (A := A) (M := 2 * κbar)
     (M' := 16 * κbar / cψ) (cD := cD (cψ / 8)) hA (by positivity) (by positivity) hcD
   have hCs0 : 0 < Cs := by linarith
+  -- the size witness `C₁ = 33 / C⋆²` (THM1.md L-Δ7): chosen before `L`
+  refine ⟨33 / Cs ^ 2, by positivity, fun L hL => ?_⟩
+  have hL0 : 0 < L := by linarith
   set cH : ℝ := 1 / (4 * Cs ^ 2) with hcH
   have hcH0 : 0 < cH := by positivity
   obtain ⟨N6, h6⟩ := exists_onset_six hcH0
@@ -164,11 +174,13 @@ theorem thm_th_dist_window (s : ℕ) (A L cψ κbar : ℝ) (hA : 1 ≤ A) (hL : 
   have hu1 : u ≤ 1 := by linarith
   -- event inclusion (`dH_affine`, `postProb_affineY`, `exceptional_affineY`)
   have hn0 : n ≠ 0 := by omega
-  have hincl : {D : Data n (tr.p n) | Exceptional D ∨ u < postProb D (fun S θ v => epsN M n < dH tr n D S θ v)} ⊆
+  have hincl : {D : Data n (tr.p n) | Exceptional D ∨ u < postProb D (fun S θ v =>
+        epsN M n < dH tr n D S θ v ∨ ((tr.S0 n).card : ℝ) + 33 / Cs ^ 2 * M < (S.card : ℝ))} ⊆
       (fun D i => ((D i).1, ((D i).2 - tr.α n) / tr.σ n)) ⁻¹'
         {D : Data n ((tr.affine tr.α tr.σ).p n) | Exceptional D ∨
           Real.exp (-(t / 2)) < postProb D (fun S θ v =>
-            Cs * Real.sqrt (t / n) < dH (tr.affine tr.α tr.σ) n D S θ v)} := by
+            Cs * Real.sqrt (t / n) < dH (tr.affine tr.α tr.σ) n D S θ v ∨
+              (((tr.affine tr.α tr.σ).S0 n).card : ℝ) + 33 * t / Real.log n < (S.card : ℝ))} := by
     intro D hD
     have hDeq : affineY (tr.α n) (tr.σ n) (scaleY (tr.α n) (tr.σ n) D) = D :=
       affineY_scaleY (hσ n).ne' _ D
@@ -177,24 +189,31 @@ theorem thm_th_dist_window (s : ℕ) (A L cψ κbar : ℝ) (hA : 1 ≤ A) (hL : 
     · left
       rw [← exceptional_affineY (hσ n) (tr.α n), hDeq]; exact hD
     · right
+      have hC1M : 33 / Cs ^ 2 * M = 33 * t / Real.log n := by
+        rw [ht]; field_simp
+      -- Step 1 for the joint predicate: the size half involves neither `(θ, v)` nor the response
       have key := postProb_affineY hn0 (hσ n) (tr.α n) (scaleY (tr.α n) (tr.σ n) D)
-        (fun S θ v => epsN M n < dH tr n D S θ v)
+        (fun S θ v => epsN M n < dH tr n D S θ v ∨ ((tr.S0 n).card : ℝ) + 33 / Cs ^ 2 * M < (S.card : ℝ))
       rw [hDeq] at key
       have hd := dH_affine tr tr.α tr.σ n hn0 (hσ n) (scaleY (tr.α n) (tr.σ n) D)
       rw [hDeq] at hd
-      have e2 : (fun (S : Finset (Fin (tr.p n))) (θ : S → ℝ) (v : ℝ) => epsN M n < dH tr n D S θ v) =
+      have e2 : (fun (S : Finset (Fin (tr.p n))) (θ : S → ℝ) (v : ℝ) =>
+            epsN M n < dH tr n D S θ v ∨ ((tr.S0 n).card : ℝ) + 33 / Cs ^ 2 * M < (S.card : ℝ)) =
           fun S θ v => Cs * Real.sqrt (t / n) <
-            dH (tr.affine tr.α tr.σ) n (scaleY (tr.α n) (tr.σ n) D) S θ v := by
+            dH (tr.affine tr.α tr.σ) n (scaleY (tr.α n) (tr.σ n) D) S θ v ∨
+              (((tr.affine tr.α tr.σ).S0 n).card : ℝ) + 33 * t / Real.log n < (S.card : ℝ) := by
         funext S θ v
-        rw [heps, hd S θ v]
+        rw [heps, hd S θ v, hC1M, S0_affine tr tr.α tr.σ n (hσ n).ne']
         rfl
       have key' : postProb D (fun (S : Finset (Fin (tr.p n))) (θ : S → ℝ) (v : ℝ) =>
-          epsN M n < dH tr n D S θ v) = postProb (scaleY (tr.α n) (tr.σ n) D) (fun S θ v =>
-            Cs * Real.sqrt (t / n) < dH (tr.affine tr.α tr.σ) n (scaleY (tr.α n) (tr.σ n) D) S θ v) := by
+          epsN M n < dH tr n D S θ v ∨ ((tr.S0 n).card : ℝ) + 33 / Cs ^ 2 * M < (S.card : ℝ)) =
+          postProb (scaleY (tr.α n) (tr.σ n) D) (fun S θ v =>
+            Cs * Real.sqrt (t / n) < dH (tr.affine tr.α tr.σ) n (scaleY (tr.α n) (tr.σ n) D) S θ v ∨
+              (((tr.affine tr.α tr.σ).S0 n).card : ℝ) + 33 * t / Real.log n < (S.card : ℝ)) := by
         rw [key, e2]
         rfl
       have hlt : Real.exp (-(t / 2)) < postProb D (fun (S : Finset (Fin (tr.p n))) (θ : S → ℝ) (v : ℝ) =>
-          epsN M n < dH tr n D S θ v) :=
+          epsN M n < dH tr n D S θ v ∨ ((tr.S0 n).card : ℝ) + 33 / Cs ^ 2 * M < (S.card : ℝ)) :=
         calc Real.exp (-(t / 2)) = u ^ 2 := hexp
           _ ≤ u := by nlinarith
           _ < _ := hD
@@ -204,10 +223,12 @@ theorem thm_th_dist_window (s : ℕ) (A L cψ κbar : ℝ) (hA : 1 ≤ A) (hL : 
   have hmeas : Measurable (fun (D : Data n (tr.p n)) (i : Fin n) =>
       ((D i).1, ((D i).2 - tr.α n) / tr.σ n)) := by fun_prop
   have h1 : tr.iidLaw n {D : Data n (tr.p n) | Exceptional D ∨
-      u < postProb D (fun S θ v => epsN M n < dH tr n D S θ v)} ≤
+      u < postProb D (fun S θ v => epsN M n < dH tr n D S θ v ∨
+        ((tr.S0 n).card : ℝ) + 33 / Cs ^ 2 * M < (S.card : ℝ))} ≤
       (tr.affine tr.α tr.σ).iidLaw n {D : Data n ((tr.affine tr.α tr.σ).p n) | Exceptional D ∨
         Real.exp (-(t / 2)) < postProb D (fun S θ v =>
-          Cs * Real.sqrt (t / n) < dH (tr.affine tr.α tr.σ) n D S θ v)} :=
+          Cs * Real.sqrt (t / n) < dH (tr.affine tr.α tr.σ) n D S θ v ∨
+            (((tr.affine tr.α tr.σ).S0 n).card : ℝ) + 33 * t / Real.log n < (S.card : ℝ))} :=
     calc _ ≤ tr.iidLaw n _ := measure_mono hincl
       _ ≤ (tr.iidLaw n).map (fun D i => ((D i).1, ((D i).2 - tr.α n) / tr.σ n)) _ :=
           Measure.le_map_apply hmeas.aemeasurable _
@@ -237,21 +258,25 @@ theorem thm_th_dist_window (s : ℕ) (A L cψ κbar : ℝ) (hA : 1 ≤ A) (hL : 
       (ENNReal.ofReal_add (by positivity) (by positivity)).symm
     _ ≤ ENNReal.ofReal u := ENNReal.ofReal_le_ofReal hnum
 
-/-- **Theorem 1 (`thm:th-dist`), consistency of the fitted density.** Paper `03_theory.tex` (954a81f1) l.229–237;
-quotation and reading conventions in the module docstring of `ThmD/Statement.lean`. Statement frozen at e91b0c75;
-LOCK v1.1 (`a:th-bs` = `BoundedSNR`, constant `κ̄` in place of `b̄`): see `Lean/CP1_v1.1.md`. -/
-theorem thm_th_dist (s : ℕ) (A L cψ κbar : ℝ) (hA : 1 ≤ A) (hL : 1 ≤ L) (hcψ : 0 < cψ)
-    (hκ : 0 < κbar) :
+/-- **Theorem 1 (`thm:th-dist`), consistency of the fitted density, with the model size.** Signed statement
+`Theory_work/Dept/t1/THM1.md` §1.2 (SIGNED 2026-12-06; Lean delta L-Δ1 … L-Δ10); quotation and reading conventions
+in the module docstring of `ThmD/Statement.lean`; line-by-line map in `Lean/CP1_thm1_size.md`. The witness `C1` is
+bound before `L`: "`C₁` can be taken to depend on `(s, A, c_ψ, κ̄)` only"; `cH`, `M0` follow `L` as in the text. -/
+theorem thm_th_dist (s : ℕ) (A cψ κbar : ℝ) (hA : 1 ≤ A) (hcψ : 0 < cψ) (hκ : 0 < κbar) :
+    ∃ C1 : ℝ, 0 < C1 ∧ ∀ L : ℝ, 1 ≤ L →
     ∃ cH : ℝ, 0 < cH ∧ ∃ M0 : ℝ, 1 ≤ M0 ∧
       ∀ (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n))),
         GaussianLinearModel tr P → Sparsity tr s → Dimension tr A → SubGaussian tr L →
         NoNearCollinearity tr cψ → BoundedSNR tr κbar →
         ∀ M : ℝ, M0 ≤ M → ∃ n0 : ℕ, ∀ n : ℕ, n0 ≤ n →
           P n {D | Exceptional D ∨
-              (n : ℝ) ^ (-(cH * M)) < postProb D (fun S θ v => epsN M n < dH tr n D S θ v)}
+              (n : ℝ) ^ (-(cH * M)) < postProb D (fun S θ v => epsN M n < dH tr n D S θ v ∨
+                ((tr.S0 n).card : ℝ) + C1 * M < (S.card : ℝ))}
             ≤ ENNReal.ofReal ((n : ℝ) ^ (-(cH * M))) := by
   classical
-  obtain ⟨cH, hcH, M0, hM0, N, hN⟩ := thm_th_dist_window s A L cψ κbar hA hL hcψ hκ
+  obtain ⟨C1, hC1, hW⟩ := thm_th_dist_window s A cψ κbar hA hcψ hκ
+  refine ⟨C1, hC1, fun L hL => ?_⟩
+  obtain ⟨cH, hcH, M0, hM0, N, hN⟩ := hW L hL
   refine ⟨cH, hcH, M0, hM0, fun tr P hGL hSp hDim hSG hNC hSNR M hM => ?_⟩
   have hC := Cq_pos s (by linarith : 0 ≤ A)
   have hM1 : 1 ≤ M := hM0.trans hM
@@ -265,5 +290,53 @@ theorem thm_th_dist (s : ℕ) (A L cψ κbar : ℝ) (hA : 1 ≤ A) (hL : 1 ≤ L
     (le_trans (le_max_left _ _) hn)
     (h1 n (le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hn))
     (h2 n (le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hn))
+
+/-- The density part of the event is a sub-event of the joint one, so its failure set is smaller
+(THM1.md note 3, L-Δ3): `{Exc ∨ u < Π(d_H > ε)} ⊆ {Exc ∨ u < Π(d_H > ε ∨ size)}`. -/
+lemma density_failure_subset {n : ℕ} (tr : TruthSeq) (u r : ℝ) (Q : Finset (Fin (tr.p n)) → Prop) :
+    {D : Data n (tr.p n) | Exceptional D ∨ u < postProb D (fun S θ v => r < dH tr n D S θ v)} ⊆
+      {D | Exceptional D ∨ u < postProb D (fun S θ v => r < dH tr n D S θ v ∨ Q S)} := by
+  intro D hD
+  rcases hD with hD | hD
+  · exact Or.inl hD
+  · exact Or.inr (lt_of_lt_of_le hD (D1.postProb_mono D fun _ _ _ _ h => Or.inl h))
+
+/-- **Companion, density-only form** (the statement of `lean-thm1-v1-presize`, [LS] v1.1; THM1.md note 3, L-Δ3):
+the same `cH`, `M0`, `N` as `thm_th_dist_window`. -/
+theorem thm_th_dist_window_density (s : ℕ) (A L cψ κbar : ℝ) (hA : 1 ≤ A) (hL : 1 ≤ L) (hcψ : 0 < cψ)
+    (hκ : 0 < κbar) :
+    ∃ cH : ℝ, 0 < cH ∧ ∃ M0 : ℝ, 1 ≤ M0 ∧ ∃ N : ℝ → ℕ,
+      ∀ (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n))),
+        GaussianLinearModel tr P → Sparsity tr s → Dimension tr A →
+        (hL2 : ∀ n j, MemLp (fun x : Fin (tr.p n) → ℝ => x j) 2 (tr.Px n)) →
+        (hvar : ∀ n j, 0 < tr.var n j) → BoundedSNR tr κbar →
+        ∀ M : ℝ, M0 ≤ M → ∀ n : ℕ, N M ≤ n →
+          SubGaussianAt tr L (Cq s A * M + 1) n → NoNearCollinearityAt tr cψ (Cq s A * M + 1) n →
+          P n {D | Exceptional D ∨
+              (n : ℝ) ^ (-(cH * M)) < postProb D (fun S θ v => epsN M n < dH tr n D S θ v)}
+            ≤ ENNReal.ofReal ((n : ℝ) ^ (-(cH * M))) := by
+  obtain ⟨C1, -, hW⟩ := thm_th_dist_window s A cψ κbar hA hcψ hκ
+  obtain ⟨cH, hcH, M0, hM0, N, hN⟩ := hW L hL
+  refine ⟨cH, hcH, M0, hM0, N, fun tr P hGL hSp hDim hL2 hvar hSNR M hM n hn hSG hNC => ?_⟩
+  exact le_trans (measure_mono (density_failure_subset tr _ _ _))
+    (hN tr P hGL hSp hDim hL2 hvar hSNR M hM n hn hSG hNC)
+
+/-- **Theorem 1, density-only form** (the statement of `lean-thm1-v1-presize`, [LS] v1.1; THM1.md note 3, L-Δ3):
+the same `cH`, `M0`, `n0` as `thm_th_dist`. -/
+theorem thm_th_dist_density (s : ℕ) (A L cψ κbar : ℝ) (hA : 1 ≤ A) (hL : 1 ≤ L) (hcψ : 0 < cψ)
+    (hκ : 0 < κbar) :
+    ∃ cH : ℝ, 0 < cH ∧ ∃ M0 : ℝ, 1 ≤ M0 ∧
+      ∀ (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n))),
+        GaussianLinearModel tr P → Sparsity tr s → Dimension tr A → SubGaussian tr L →
+        NoNearCollinearity tr cψ → BoundedSNR tr κbar →
+        ∀ M : ℝ, M0 ≤ M → ∃ n0 : ℕ, ∀ n : ℕ, n0 ≤ n →
+          P n {D | Exceptional D ∨
+              (n : ℝ) ^ (-(cH * M)) < postProb D (fun S θ v => epsN M n < dH tr n D S θ v)}
+            ≤ ENNReal.ofReal ((n : ℝ) ^ (-(cH * M))) := by
+  obtain ⟨C1, -, hW⟩ := thm_th_dist s A cψ κbar hA hcψ hκ
+  obtain ⟨cH, hcH, M0, hM0, hT⟩ := hW L hL
+  refine ⟨cH, hcH, M0, hM0, fun tr P hGL hSp hDim hSG hNC hSNR M hM => ?_⟩
+  obtain ⟨n0, hn0⟩ := hT tr P hGL hSp hDim hSG hNC hSNR M hM
+  exact ⟨n0, fun n hn => le_trans (measure_mono (density_failure_subset tr _ _ _)) (hn0 n hn)⟩
 
 end SmcBvs

@@ -16,8 +16,9 @@ ALLOW_SORRY=0
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
-# Theorems whose axioms are audited (Thm 1; the n0(M) companion is added when it lands at CP3).
-MAINS=("SmcBvs.thm_th_dist" "SmcBvs.thm_th_dist_window")
+# Theorems whose axioms are audited: Thm 1 at the signed statement (size clause) and its n0(M) companion, and the
+# density-only forms kept by THM1_SIZE (THM1.md L-Δ3; the statements of tag lean-thm1-v1-presize).
+MAINS=("SmcBvs.thm_th_dist" "SmcBvs.thm_th_dist_window" "SmcBvs.thm_th_dist_density" "SmcBvs.thm_th_dist_window_density")
 ALLOWED="Classical.choice Quot.sound propext"
 NCPU="$(nproc)"; MAXCPU=$(( NCPU < 8 ? NCPU - 1 : 7 ))
 RUN=(nice -n 10 taskset -c "0-${MAXCPU}")
