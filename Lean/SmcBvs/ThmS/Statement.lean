@@ -126,50 +126,6 @@ structure SelAssumptions (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n)))
 
 /-! ## Theorem 2 -/
 
-/-- **Theorem 2 (`thm:th-select`, selection consistency).** `THM2.md` §1.2, signed 2026-12-06. Fixed constants
-`s, A ≥ 1, L ≥ 1, c_ψ > 0, κ̄ > 0, φ ∈ (0,1]` and `C_β > C_sel(s,A)`.
-
-1. **(a), `O_P` form, and (b), `O_P` form** ("Meaning of `O_P`"): for every `ε > 0` there are `K_ε`, `n'_ε` (chosen
-   before the law, so depending only on `ε` and the constants) such that for every law satisfying the assumptions:
-   in (a), for every `n ≥ max{n_{C_q+1}, n'_ε}`, the failure probability of `Π(S ⊇ J_n ∣ Dₙ) = 1 - O_P(r_n)` and of
-   `max_{j∈J_n}(1 - PIP_j) = O_P(r_n)` is at most `ε`; in (b), if A7′(b) holds from `n_β` on, for every
-   `n ≥ max{n_{C_q+1}, n_β, n'_ε}` the failure probability of `1 - Π(S₀ ∣ Dₙ) = O_P(r_n)` is at most `ε`.
-2. **(a), last sentence:** if `J_n = ∅`, `Π(S ⊇ J_n ∣ Dₙ) = 1` on every data set with a defined posterior.
-3. **(b), inclusion probabilities:** on every data set with a defined posterior,
-   `max_j |PIP_j - 1{j ∈ S₀}| ≤ 1 - Π(S₀ ∣ Dₙ)`.
-4. **(b), expectation and HPM/MPM:** there are `C_E`, `n_E` (chosen before the law) such that, if A7′(b) holds from
-   `n_β` on, for every `n ≥ max{n_{C_q+1}, n_β, n_E}`: `E*{1 - Π(S₀ ∣ Dₙ)} ≤ C_E r_n` and, for every tie rule,
-   `P*(HPM = MPM = S₀) ≥ 1 - 2 C_E r_n` (as: the failure event has outer probability `≤ 2 C_E r_n`). -/
-theorem thm_th_select (s : ℕ) (A L cψ κbar φ Cβ : ℝ) (hA : 1 ≤ A) (hL : 1 ≤ L) (hcψ : 0 < cψ)
-    (hκ : 0 < κbar) (hφ0 : 0 < φ) (hφ1 : φ ≤ 1) (hCβ : Csel s A < Cβ) :
-    -- 1. (a) and (b) in probability, with every starting index shown
-    (∀ ε : ℝ, 0 < ε → ∃ Kε : ℝ, ∃ nε : ℕ,
-      ∀ (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n))), SelAssumptions tr P s A L cψ κbar φ →
-        (∀ n : ℕ, max (nWindow tr s A L cψ) nε ≤ n →
-          P n {D | Exceptional D ∨ Kε * rN n < 1 - postProb D (fun S _ _ => Jsel tr φ Cβ n ⊆ S)}
-              ≤ ENNReal.ofReal ε ∧
-          P n {D | Exceptional D ∨ ∃ j ∈ Jsel tr φ Cβ n, Kε * rN n < 1 - pip D j}
-              ≤ ENNReal.ofReal ε) ∧
-        (∀ nβ : ℕ, (∀ n : ℕ, nβ ≤ n → BetaMinAt tr φ Cβ n) →
-          ∀ n : ℕ, max (nWindow tr s A L cψ) (max nβ nε) ≤ n →
-            P n {D | Exceptional D ∨ Kε * rN n < 1 - postModel D (tr.S0 n)} ≤ ENNReal.ofReal ε)) ∧
-    -- 2. (a): `J_n = ∅` gives posterior probability 1 on every data set with a defined posterior
-    (∀ (tr : TruthSeq) (n : ℕ) (D : Data n (tr.p n)), Jsel tr φ Cβ n = ∅ → ¬ Exceptional D →
-      postProb D (fun S _ _ => Jsel tr φ Cβ n ⊆ S) = 1) ∧
-    -- 3. (b): inclusion probabilities, on every data set with a defined posterior
-    (∀ (tr : TruthSeq) (n : ℕ) (D : Data n (tr.p n)), ¬ Exceptional D →
-      ∀ j : Fin (tr.p n), |pip D j - (if j ∈ tr.S0 n then 1 else 0)| ≤ 1 - postModel D (tr.S0 n)) ∧
-    -- 4. (b): expectation bound and HPM = MPM = S₀
-    (∃ CE : ℝ, ∃ nE : ℕ,
-      ∀ (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n))), SelAssumptions tr P s A L cψ κbar φ →
-        ∀ nβ : ℕ, (∀ n : ℕ, nβ ≤ n → BetaMinAt tr φ Cβ n) →
-          ∀ n : ℕ, max (nWindow tr s A L cψ) (max nβ nE) ≤ n →
-            OuterExpLE (P n) (fun D => ENNReal.ofReal (lossExact tr n D)) (ENNReal.ofReal (CE * rN n)) ∧
-            ∀ hpm : Data n (tr.p n) → Finset (Fin (tr.p n)),
-              (∀ D, ¬ Exceptional D → IsHPM D (hpm D)) →
-              P n {D | Exceptional D ∨ hpm D ≠ tr.S0 n ∨ mpm D ≠ tr.S0 n}
-                ≤ ENNReal.ofReal (2 * CE * rN n)) := by
-  sorry
 
 /-! ## Corollary 1 (fixed effects): proposed at CP1, pending HQ's ruling -/
 
@@ -177,40 +133,5 @@ theorem thm_th_select (s : ℕ) (A L cψ κbar φ Cβ : ℝ) (hA : 1 ≤ A) (hL 
 def nStar (s : ℕ) (A φ bl : ℝ) : ℕ :=
   sInf {n : ℕ | 3 ≤ n ∧ (Csel s A + 1) * Real.sqrt ((A + 1 / 2) * Real.log n / n) ≤ φ * bl}
 
-/-- **Corollary 1 (fixed effects).** `THM2.md` §1.3 with notes 7–8: under A1–A6 with `1 ≤ s₀ ≤ s` and A7′(a), if
-`b_min ≥ b̲` for a fixed `b̲ > 0`, the conclusions of Theorem 2(b) hold with `C_β := C_sel(s,A) + 1` and
-`n_β ≤ n*(b̲, φ, A, s)`. Stated as: (i) A7′(b) holds with this `C_β` at every `n ≥ n*` (so the least such index
-`n_β` is at most `n*`); (ii) the `O_P` form of (b), (iii) the inclusion-probability inequality, (iv) the expectation
-and HPM/MPM bounds, each from the actual `n_β` on (any index from which A7′(b) holds with `C_β = C_sel + 1`, so
-`n_β` itself), with `K_ε`, `n'_ε`, `C_E`, `n_E` chosen before `b̲` and the law (so `C_E`, `n_E` depend only on
-`(s, A, L, c_ψ, κ̄, φ)`, note 8). (CP1 Astra read: B1, B2, M1.) -/
-theorem cor_fixed_effects (s : ℕ) (A L cψ κbar φ : ℝ) (hA : 1 ≤ A) (hL : 1 ≤ L) (hcψ : 0 < cψ)
-    (hκ : 0 < κbar) (hφ0 : 0 < φ) (hφ1 : φ ≤ 1) :
-    -- (i) A7′(b) with `C_β = C_sel + 1` from `n*` on, hence `n_β ≤ n*`
-    (∀ bl : ℝ, 0 < bl → ∀ (tr : TruthSeq), Dimension tr A →
-      (∀ n : ℕ, ∀ j ∈ tr.S0 n, bl ≤ tr.beff n j) →
-      ∀ n : ℕ, nStar s A φ bl ≤ n → BetaMinAt tr φ (Csel s A + 1) n) ∧
-    -- (ii) (b) in probability
-    (∀ ε : ℝ, 0 < ε → ∃ Kε : ℝ, ∃ nε : ℕ, ∀ bl : ℝ, 0 < bl →
-      ∀ (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n))), SelAssumptions tr P s A L cψ κbar φ →
-        (∀ n : ℕ, ∀ j ∈ tr.S0 n, bl ≤ tr.beff n j) →
-        ∀ nβ : ℕ, (∀ n : ℕ, nβ ≤ n → BetaMinAt tr φ (Csel s A + 1) n) →
-          ∀ n : ℕ, max (nWindow tr s A L cψ) (max nβ nε) ≤ n →
-            P n {D | Exceptional D ∨ Kε * rN n < 1 - postModel D (tr.S0 n)} ≤ ENNReal.ofReal ε) ∧
-    -- (iii) (b): inclusion probabilities, on every data set with a defined posterior
-    (∀ (tr : TruthSeq) (n : ℕ) (D : Data n (tr.p n)), ¬ Exceptional D →
-      ∀ j : Fin (tr.p n), |pip D j - (if j ∈ tr.S0 n then 1 else 0)| ≤ 1 - postModel D (tr.S0 n)) ∧
-    -- (iv) expectation bound and HPM = MPM = S₀
-    (∃ CE : ℝ, ∃ nE : ℕ, ∀ bl : ℝ, 0 < bl →
-      ∀ (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n))), SelAssumptions tr P s A L cψ κbar φ →
-        (∀ n : ℕ, ∀ j ∈ tr.S0 n, bl ≤ tr.beff n j) →
-        ∀ nβ : ℕ, (∀ n : ℕ, nβ ≤ n → BetaMinAt tr φ (Csel s A + 1) n) →
-          ∀ n : ℕ, max (nWindow tr s A L cψ) (max nβ nE) ≤ n →
-            OuterExpLE (P n) (fun D => ENNReal.ofReal (lossExact tr n D)) (ENNReal.ofReal (CE * rN n)) ∧
-            ∀ hpm : Data n (tr.p n) → Finset (Fin (tr.p n)),
-              (∀ D, ¬ Exceptional D → IsHPM D (hpm D)) →
-              P n {D | Exceptional D ∨ hpm D ≠ tr.S0 n ∨ mpm D ≠ tr.S0 n}
-                ≤ ENNReal.ofReal (2 * CE * rN n)) := by
-  sorry
 
 end SmcBvs
