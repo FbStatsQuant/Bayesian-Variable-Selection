@@ -131,6 +131,11 @@ empty index all checked).
 
 Re-check of the fixes by Astra: see §2.1.
 
+### 2.1 Astra round 2 (re-check of the fixes, commit 2a79fa95)
+
+**MATCH-WITH-LISTED-DEVIATIONS, 10/10.** B1, B2, M1 resolved; N1–N3 remain documented; no statement regression.
+Report: `plan/ASTRA_CP1_THM2_RECHECK.md`.
+
 ## 3. Proof plan
 
 ### 3.1 Dependency graph (THM2.md §4 → Lean modules, new code under `SmcBvs/ThmS/`)
