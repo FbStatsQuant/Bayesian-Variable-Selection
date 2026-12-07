@@ -215,3 +215,9 @@ wall-clock, NOTS builds permitting.
   `cor_fixed_effects`. `SmcBvs.lean` imports `SmcBvs.ThmS.Statement`; `scripts/check.sh` MAINS gains
   `SmcBvs.thm_th_select` (and `SmcBvs.cor_fixed_effects` if Q1 is yes). NOTS `check.sh --allow-sorry` runs once
   `/scratch/fb31/smc_lean/READY` exists.
+
+## 5. Delivery (owner order relayed by the manager, 2026-12-07)
+
+Never merge to main. After CP3 and the freeze (tag `lean-thm2-original`, snapshot `Lean/archive/thm2-original/`): push
+`lean/thm2` and the tag to origin; report to the manager the branch + SHA, the `check.sh` output, `#print axioms` for
+each main theorem and the NOTS scratch path. HQ reruns `check.sh` on NOTS and merges.
