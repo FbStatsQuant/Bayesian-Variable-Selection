@@ -6,7 +6,7 @@
 #                  or any axiom of the main theorem outside {propext, Classical.choice, Quot.sound}.
 #   --allow-sorry  checkpoint mode: same audits, but `sorry` (and sorryAx) are REPORTED with their count
 #                  instead of failing. admit / native_decide / `axiom` still fail.
-# Builds use `nice -n 10` and at most 8 cores (taskset; lake has no -j flag).
+# Builds use `nice -n 10` and at most 8 cores (taskset; lake has no -j flag); in a Slurm job, the allocation.
 # `archive/` (read-only frozen snapshots, e.g. archive/thm1-original/) is outside the Lake library and is
 # excluded from every audit below; only SmcBvs/ and SmcBvs.lean are checked.
 set -uo pipefail
@@ -23,6 +23,9 @@ NCPU="$(nproc)"; MAXCPU=$(( NCPU < 8 ? NCPU - 1 : 7 ))
 RUN=(nice -n 10 taskset -c "0-${MAXCPU}")
 # Windows / Git Bash (owner's desktop, v3): no taskset, and `grep -P` needs a UTF-8 locale. Linux is unchanged.
 if ! command -v taskset > /dev/null 2>&1; then RUN=(nice -n 10); fi
+# NOTS (v3): inside a Slurm job the allocation's cgroup already caps the cores, and `taskset -c 0-7` may name CPUs
+# outside it; use the allocation as is.
+[[ -n "${SLURM_JOB_ID:-}" ]] && RUN=(nice -n 10)
 [[ "${OSTYPE:-}" == msys* || "${OSTYPE:-}" == cygwin* ]] && export LC_ALL=C.UTF-8
 FAIL=0
 fail() { echo "FAIL: $*"; FAIL=1; }
