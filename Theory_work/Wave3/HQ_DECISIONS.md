@@ -1233,3 +1233,8 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - HQ independent check: a fresh clone at lean-thm2-original with a clean project build. NOTS Slurm 3143854 (16 cores, commons, /scratch/fb31/smc_lean): build OK (9025 jobs); sorry/admit/native_decide/axiom 0/0/0/0; #print axioms of all six mains (thm_th_dist, thm_th_dist_window, the two density companions, thm_th_select, cor_fixed_effects) = [propext, Classical.choice, Quot.sound]; CHECK PASSED (final mode).
   - CP3: Thm 1 Sol-1 9.8 and Neon 9.8; Thm 2 Sol-2 9.8 and Astra 9.8 after the delta re-check. Statements are identical to the CP1-signed ones (d8d681e3, 6d60bb7c).
   - Manuscript: the JRSS-B draft (LaTeX + PDF) is published at Manuscript/jrssb_draft/ (owner-approved for the public repo). The review notes and older manuscript sources stay in _local/.
+- 2026-12-08. **T5 batch-B timeout reruns approved (BQTF HQ agreed).**
+  - Scope: up to 6 tasks in cell n=200, p=1e4, SNR 2 (155/159/165/180/195/197). Only the tasks that actually time out at 72 h (19:36 CST) are rerun.
+  - Jobs: one per task, same seed and footprint, `long` partition, 7-day limit, ≤6 jobs.
+  - Reporting: the primary analysis is right-censored at 72 h (D11 resource_limit); the reruns are a sensitivity check only.
+  - The rest of the BQTF NOTS hold stands.
