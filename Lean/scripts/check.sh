@@ -6,7 +6,9 @@
 #                  or any axiom of the main theorem outside {propext, Classical.choice, Quot.sound}.
 #   --allow-sorry  checkpoint mode: same audits, but `sorry` (and sorryAx) are REPORTED with their count
 #                  instead of failing. admit / native_decide / `axiom` still fail.
-# Builds use `nice -n 10` and at most 8 cores (taskset; lake has no -j flag).
+# Builds use `nice -n 10` and at most 8 cores (taskset; lake has no -j flag); in a Slurm job, the allocation.
+# `archive/` (read-only frozen snapshots, e.g. archive/thm1-original/) is outside the Lake library and is
+# excluded from every audit below; only SmcBvs/ and SmcBvs.lean are checked.
 set -uo pipefail
 
 ALLOW_SORRY=0
@@ -14,10 +16,19 @@ ALLOW_SORRY=0
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
-MAIN="SmcBvs.thm_th_dist"
+# Theorems whose axioms are audited: Thm 1 at the signed statement (size clause) and its n0(M) companion, the
+# density-only forms kept by THM1_SIZE (THM1.md L-Δ3; the statements of tag lean-thm1-v1-presize), and Thm 2
+# (`thm:th-select`) with Corollary 1 (THM2, CP1 signed at 6d60bb7c).
+MAINS=("SmcBvs.thm_th_dist" "SmcBvs.thm_th_dist_window" "SmcBvs.thm_th_dist_density" "SmcBvs.thm_th_dist_window_density" "SmcBvs.thm_th_select" "SmcBvs.cor_fixed_effects")
 ALLOWED="Classical.choice Quot.sound propext"
 NCPU="$(nproc)"; MAXCPU=$(( NCPU < 8 ? NCPU - 1 : 7 ))
 RUN=(nice -n 10 taskset -c "0-${MAXCPU}")
+# Windows / Git Bash (owner's desktop, v3): no taskset, and `grep -P` needs a UTF-8 locale. Linux is unchanged.
+if ! command -v taskset > /dev/null 2>&1; then RUN=(nice -n 10); fi
+# NOTS (v3): inside a Slurm job the allocation's cgroup already caps the cores, and `taskset -c 0-7` may name CPUs
+# outside it; use the allocation as is.
+[[ -n "${SLURM_JOB_ID:-}" ]] && RUN=(nice -n 10)
+[[ "${OSTYPE:-}" == msys* || "${OSTYPE:-}" == cygwin* ]] && export LC_ALL=C.UTF-8
 FAIL=0
 fail() { echo "FAIL: $*"; FAIL=1; }
 
@@ -29,7 +40,7 @@ if grep -q "^error" .lake/check_build.log || ! grep -q "Build completed successf
 fi
 
 echo "== 2. source audit (comments stripped)"
-mapfile -t FILES < <(find SmcBvs SmcBvs.lean -name '*.lean' | sort)
+mapfile -t FILES < <(find SmcBvs SmcBvs.lean -name '*.lean' -not -path 'archive/*' | sort)
 strip() { perl -0777 -pe 's{/-.*?-/}{}gs; s{--[^\n]*}{}g' "$1"; }
 count_kw() { # $1 = perl regex
   local total=0
@@ -52,18 +63,14 @@ out=$(count_kw '^\s*(@\[[^\]]*\]\s*)?((private|protected|noncomputable|unsafe)\s
 echo "$out" | sed '$d'; echo "   total: $n"
 (( n > 0 )) && fail "axiom keyword found"
 
-echo "== 3. axiom audit: #print axioms $MAIN"
+echo "== 3. axiom audit: #print axioms ${MAINS[*]}"
 mkdir -p .lake/check
-cat > .lake/check/AxiomAudit.lean <<EOF
-import SmcBvs
-#print axioms $MAIN
-EOF
+{ echo "import SmcBvs"; for m in "${MAINS[@]}"; do echo "#print axioms $m"; done; } > .lake/check/AxiomAudit.lean
 AX=$("${RUN[@]}" lake env lean .lake/check/AxiomAudit.lean 2>&1)
 echo "$AX"
-LIST=$(echo "$AX" | tr -d '\n' | sed -n 's/.*depends on axioms: \[\(.*\)\].*/\1/p' | tr -d ' ' | tr ',' '\n' | sort)
-if [[ -z "$LIST" ]]; then
-  echo "$AX" | grep -q "does not depend on any axioms" || fail "could not read #print axioms output"
-fi
+NREP=$(echo "$AX" | grep -cE "depends on axioms|does not depend on any axioms" || true)
+(( NREP == ${#MAINS[@]} )) || fail "could not read #print axioms output for every audited theorem"
+LIST=$(echo "$AX" | tr '\n' ' ' | grep -oE 'depends on axioms: \[[^]]*\]' | sed 's/.*\[\(.*\)\]/\1/' | tr -d ' ' | tr ',' '\n' | sort -u)
 for a in $LIST; do
   if [[ " $ALLOWED " == *" $a "* ]]; then continue; fi
   if [[ "$a" == "sorryAx" && $ALLOW_SORRY -eq 1 ]]; then echo "   sorryAx present (reported: checkpoint mode)"; continue; fi

@@ -1,0 +1,17 @@
+# THM2 independent CP3 delta audit · Astra
+
+**PASS-WITH-NOTES · 9.8/10 · zero blocking findings.** Reviewed `70b61d4b..1675f24c` on `lean/thm2`, with signed CP1 at `6d60bb7c`. Freeze still requires the lead's final-mode result for the combined tree from NOTS job `3143411`. This review used Git objects and a Bash syntax check. I did not run Lean locally or inspect that job.
+
+## Verification
+
+- **Signed statements and proofs.** Compared the raw Git bytes from each theorem keyword through `:= by`, including internal comments. CP1 `SmcBvs/ThmS/Statement.lean:143,187` matches merged `SmcBvs/ThmS/Proof.lean:64,190` exactly for Theorem 2 and Corollary 1 respectively. Across all 25 ThmS modules, the only edits since the previous CP3 are the corollary docstring and the CP1 approval heading at `SmcBvs/ThmS/Statement.lean:130`.
+- **Dependencies.** The project import closure of `SmcBvs/ThmS/Proof.lean:1` contains all 25 ThmS modules and 50 inherited modules. Only two inherited blobs changed. Both changes are confined to documentation. In particular the window predicates at `SmcBvs/ThmD/Companion.lean:34,40` are unchanged. The closure includes the three Dist1 submodules Prod, Meas and Noise, and ThmD.Numeric. It excludes the aggregate Dist.Dist1 and ThmD.Proof where the size-clause changes live. The merged inherited sources match the frozen THM1 sources at `92625225`.
+- **Combined audit script.** `scripts/check.sh:22` lists the four THM1 mains and both THM2 mains exactly once. The root module imports both proof modules at `SmcBvs.lean:33,34`. A nonempty Slurm job ID selects `nice -n 10` at `scripts/check.sh:30`, leaving CPU placement to the allocation. The non-Slurm path is unchanged. The build, source checks, per-main axiom report count, allowlist and final-mode failure logic are unchanged since the previous CP3. Git Bash accepted `bash -n Lean/scripts/check.sh`.
+- **Prohibited constructs and archives.** An independent source scan excluding nested comments, line comments and strings found zero occurrences of `sorry`, `sorryAx`, `admit`, `native_decide`, or the `axiom` keyword in all 94 live Lean files and all 138 Lean files in the two added archives. The 69 files in each archive match the corresponding source blobs at `721cbf6f` and `92625225` respectively.
+- **Record preservation.** Both parents' log entries survive. The decisions ledger retains T2-1 through T2-10 and the signed THM1 L-11 with its amendment to L-9. No first-parent THM2 file was removed. The dedicated CP1, status, paper-delta and auditor records survived the merge. The THM1 run recorded at `LOG.md:141` covers its four mains. The combined-tree result remains outstanding in this report.
+
+## Findings
+
+1. **Low · status.** `STATUS_thm2.md:6` still lists READY and the joint merge as future events. `LOG.md:141` records READY, and `1675f24c` is the merge itself. Update the status at freeze with the combined-tree job result.
+2. **Low · inventory.** `STATUS_thm2.md:11,14` gives the CP1 declaration location in the present tense and counts 19 FD files. Both current declarations live in `ThmS/Proof.lean:64,190`. The committed `ThmS/FD/` directory contains 18 Lean files.
+3. **Low · wording.** At `SmcBvs/ThmS/Proof.lean:187` and `CP1_thm2.md:90`, the parenthetical defining a valid beta-min start follows “no onset” for item (iii). Move the parenthetical next to items (ii) and (iv). The signed header at `SmcBvs/ThmS/Proof.lean:203` already gives (iii) for every row with a defined posterior.

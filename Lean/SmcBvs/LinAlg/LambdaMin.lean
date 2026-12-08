@@ -5,7 +5,7 @@ import Mathlib
 
 `lambdaMin C` is the infimum of the Rayleigh quotient `wᵀCw / wᵀw` over `w ≠ 0`. For a real symmetric matrix
 this is its smallest eigenvalue (Courant–Fischer); the equivalence with Mathlib's
-`Matrix.IsHermitian.eigenvalues` is a planned lemma (`lambdaMin_eq_min_eigenvalues`, CP2).
+`Matrix.IsHermitian.eigenvalues` is proved in `LinAlg/LambdaMinEig.lean` (`lambdaMin_eq_min_eigenvalues`).
 Used in Assumption `a:th-nec`.
 -/
 

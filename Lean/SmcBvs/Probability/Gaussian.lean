@@ -8,14 +8,14 @@ Planned: Gaussian affinity; `E exp(zᵀAz/2) = det(I - A)^{-1/2}` for symmetric 
 `ℝⁿ` as `Measure.pi` of `gaussianReal`; rotation invariance; `P(|N(0,1)| > √(2x)) ≤ 2e^{-x}` (F3);
 a proper affine subspace is Lebesgue-null (Lemma D-3.1(b)).
 
-Status: PARTIAL. Proved: `stdGaussPi N := Measure.pi (gaussianReal 0 1)`; rotation invariance
+Status: complete for Theorem 1. Proved: `stdGaussPi N := Measure.pi (gaussianReal 0 1)`; rotation invariance
 `stdGaussPi_map_orth` (`Oᵀ O = 1`); linear functionals `stdGaussPi_map_dotProduct` (`aᵀz ~ N(0, a⬝a)`); scaling
 `stdGaussPi_map_smul` (`σ z ~ N(0,σ²)^{⊗N}`); (F3) `gaussianReal_one_abs_ge_le` (non-strict, stronger) /
 `gaussianReal_one_abs_gt_le`, and the `N(0,s²)` versions `gaussianReal_abs_ge_le_sigma`; (F4)
 `lintegral_exp_quad` (`E exp(zᵀAz/2) = det(1-A)^{-1/2}`, via `exists_orthDiag`, `lintegral_exp_orthDiag`);
 χ² instances `chiSqMgf_proj` (`P` symmetric idempotent, `tr P = r`), `chiSqMgf_dotProduct_self`,
-`chiSqMgfLe_of_le_proj` (`0 ⪯ B ⪯ P`), `lintegral_exp_le_proj` (X.md §3 Step 2 mgf bound). Still planned:
-Cochran, proper affine subspace is Lebesgue-null (Lemma D-3.1(b)), Gaussian affinity.
+`chiSqMgfLe_of_le_proj` (`0 ⪯ B ⪯ P`), `lintegral_exp_le_proj` (X.md §3 Step 2 mgf bound). Lemma D-3.1(b) is
+`D1.const_y_null` (`Dist/Dist1/Noise.lean`). Not needed on the Theorem 1 chain (not proved): Cochran, Gaussian affinity.
 -/
 
 noncomputable section

@@ -20,8 +20,9 @@ Proved (no `sorry`):
   `TruthSeq.affine`, `trueMean_affine`);
 * item 4: `postProb_dH_affine` (events `{d_H ∈ B, S ∈ 𝒮}`);
 * item 5: `S0_affine`, `beff_affine`, `rowLaw_affine`, `iidLaw_affine` (law of the reduced data). The statements
-  "A2–A6 hold with the same constants" are about `Pₓ`, `supp β*` and `b_j` only; these are unchanged
-  (`TruthSeq.affine` has the same `p`, `Pₓ`; `S0_affine`, `beff_affine`), and are not restated here;
+  "A2–A6 hold with the same constants" are about `Pₓ`, `supp β*`, `b_j` and (LOCK v1.1 A6) the ratio
+  `Var(xᵀβ*)/σ*²`; these are unchanged (`TruthSeq.affine` has the same `p`, `Pₓ`; `S0_affine`, `beff_affine`; the
+  ratio for A6 is shown inline in `ThmD/Proof.lean`, `hSNR'`), and are not restated here;
 * item 6: the paper-units statements are the `betaOrig`/`sigma2Orig`/`fittedMean` lemmas above.
 
 Status: DONE for items 1–6 as consumed (`L-SCALE.md` §3). See `Lean/CP1.md` §3 for the dependency graph.

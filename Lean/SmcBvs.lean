@@ -9,11 +9,15 @@ import SmcBvs.LinAlg.LambdaMin
 import SmcBvs.Assumptions.Basic
 import SmcBvs.ThmD.Statement
 import SmcBvs.ThmD.NonVacuity
+import SmcBvs.ThmD.Companion
+import SmcBvs.ThmD.Numeric
 -- CP1 skeleton modules (documentation only until CP2 work starts)
 import SmcBvs.Scale.Basic
 import SmcBvs.Design.Basic
 import SmcBvs.Design.B1
 import SmcBvs.Design.B2
+import SmcBvs.Design.LDes
+import SmcBvs.Design.BR
 import SmcBvs.Hellinger.Reduction
 import SmcBvs.Dist.Transfer
 import SmcBvs.Dist.LemmaX
@@ -27,3 +31,4 @@ import SmcBvs.Probability.ChiSquare
 import SmcBvs.Probability.SubExp
 import SmcBvs.LinAlg.Spectral
 import SmcBvs.ThmD.Proof
+import SmcBvs.ThmS.Proof
