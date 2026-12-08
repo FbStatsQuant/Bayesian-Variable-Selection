@@ -183,9 +183,8 @@ theorem thm_th_select (s : ℕ) (A L cψ κbar φ Cβ : ℝ) (hA : 1 ≤ A) (hL 
 `b_min ≥ b̲` for a fixed `b̲ > 0`, the conclusions of Theorem 2(b) hold with `C_β := C_sel(s,A) + 1` and
 `n_β ≤ n*(b̲, φ, A, s)`. Stated as: (i) A7′(b) holds with this `C_β` at every `n ≥ n*` (so the least such index
 `n_β` is at most `n*`); (ii) the `O_P` form of (b) and (iv) the expectation and HPM/MPM bounds, each from the
-actual `n_β` on; (iii) the inclusion-probability inequality holds deterministically on every data set with a
-defined posterior (no onset) (any index from which A7′(b) holds with `C_β = C_sel + 1`, so
-`n_β` itself), with `K_ε`, `n'_ε`, `C_E`, `n_E` chosen before `b̲` and the law (so `C_E`, `n_E` depend only on
+actual `n_β` on (any index from which A7′(b) holds with `C_β = C_sel + 1`, so `n_β` itself); (iii) the
+inclusion-probability inequality holds deterministically on every data set with a defined posterior (no onset); with `K_ε`, `n'_ε`, `C_E`, `n_E` chosen before `b̲` and the law (so `C_E`, `n_E` depend only on
 `(s, A, L, c_ψ, κ̄, φ)`, note 8). (CP1 Astra read: B1, B2, M1.) -/
 theorem cor_fixed_effects (s : ℕ) (A L cψ κbar φ : ℝ) (hA : 1 ≤ A) (hL : 1 ≤ L) (hcψ : 0 < cψ)
     (hκ : 0 < κbar) (hφ0 : 0 < φ) (hφ1 : φ ≤ 1) :
