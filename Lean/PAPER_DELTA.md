@@ -26,3 +26,6 @@ counterexample rule), *constant* (a changed or newly explicit constant), *scope*
 - 2026-11-30 — G1, G2 (W1, L-DES B1): implicit cases/hypotheses of B1.md made explicit; no false step.
 - 2026-11-30 — Neon CP2b read (M2): G1, G2, D3 wording corrected; no new rows needed.
 - 2026-12-01 — LOCK v1.1 A6 (bounded SNR): V1 added; G2 note (B1c removed). No lock step false; no statement row.
+- 2026-12-07 — THM1_SIZE (signed Theorem 1 with the size clause, `THM1.md` L-Δ1…L-Δ10; `CP1_thm1_size.md`): no new
+  row. The Lean statement follows the signed text with no deviation; `C1` is bound before `L` (the signed "C₁ can be
+  taken to depend on (s,A,c_ψ,κ̄) only"). D1–D3, S1, G1, G2, V1 stand.
