@@ -1238,3 +1238,7 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - Jobs: one per task, same seed and footprint, `long` partition, 7-day limit, ≤6 jobs.
   - Reporting: the primary analysis is right-censored at 72 h (D11 resource_limit); the reruns are a sensitivity check only.
   - The rest of the BQTF NOTS hold stands.
+- 2026-12-08. **T5 timeout reruns CANCELLED by Theory (approval unused; BQTF told).**
+  - Why they would fail: 3 d is the account's maximum wall time on NOTS; the originals already ran on `long` at 3 d (2 CPUs, 12G each); the engine has no checkpoint/resume; a same-seed rerun would time out again (~860 core-hours wasted).
+  - The cell ships censored under D11, with "runtime > 72 h" and the run-time distribution.
+  - A real long run would need a longer QOS from CRC or checkpoint/resume; both are out of T5 scope.
