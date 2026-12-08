@@ -1,6 +1,6 @@
 # STATUS — Theorem 1 Lean proof
 
-**Phase: THM1_SIZE (owner order 2026-12-07): Theorem 1 at the signed statement (size clause `d_H > ε ∨ |S| > s₀ + C₁M`, `C₁ = 33/Cs²` bound before `L`; `THM1.md` L-Δ1…L-Δ10). Baseline 721cbf6f tagged `lean-thm1-v1-presize`, archived `archive/thm1-v1-presize/`. Statements + full proof written (`dist1_good` size clause restored; `thm_th_dist`, `thm_th_dist_window` signed forms; `thm_th_dist_density`, `thm_th_dist_window_density` = the 721cbf6f statements); desktop single-file checks clean, axioms standard. `CP1_thm1_size.md`. Next: CP1 fidelity read (Sol-1, Neon), check.sh final on NOTS, CP3 audit, freeze `lean-thm1-original`.**
+**Phase: THM1_SIZE (owner order 2026-12-07): Theorem 1 at the signed statement (size clause `d_H > ε ∨ |S| > s₀ + C₁M`, `C₁ = 33/Cs²` bound before `L`; `THM1.md` L-Δ1…L-Δ10). Baseline 721cbf6f tagged `lean-thm1-v1-presize`, archived `archive/thm1-v1-presize/`. Statements + full proof written (`dist1_good` size clause restored; `thm_th_dist`, `thm_th_dist_window` signed forms; `thm_th_dist_density`, `thm_th_dist_window_density` = the 721cbf6f statements); desktop single-file checks clean, axioms standard. `CP1_thm1_size.md`; CP1 signed by HQ at d8d681e3 (L-11). check.sh final mode PASSED on NOTS at 92625225 (Slurm job 3143042; `CP3_thm1_size.md`). CP3: Sol-1 PASS-WITH-MINORS 9.8, Neon PASS-WITH-MINORS 9.8, 0 blocking (`plan/SOL_CP3_SIZE_READ.md`, `plan/NEON_CP3_SIZE_READ.md`); doc minors fixed. Frozen: tag `lean-thm1-original`, `archive/thm1-original/`. HQ reruns check.sh at the joint Thm 1 + Thm 2 merge.**
 
 
 | Item | State |
@@ -34,7 +34,7 @@
 | `PAPER_DELTA.md` | D1, D2, D3, S1 (companion proved), G1, G2; v1.1: V1 (A6 with extended variance), G2 note |
 | `HANDOFF.md` | written (module map, conventions, gotchas) |
 
-`sorry` count: **0**. Axioms of all four `MAINS` (`thm_th_dist`, `thm_th_dist_window`, `thm_th_dist_density`, `thm_th_dist_window_density`): `propext, Classical.choice, Quot.sound` (desktop single-file check 2026-12-07; NOTS check.sh pending).
+`sorry` count: **0**. Axioms of all four `MAINS` (`thm_th_dist`, `thm_th_dist_window`, `thm_th_dist_density`, `thm_th_dist_window_density`): `propext, Classical.choice, Quot.sound` (desktop single-file check 2026-12-07; NOTS check.sh final mode PASSED at 92625225, Slurm job 3143042).
 
 **Open obligations for wiring:** none (𝓝_T a.s. and Corr PSD closed in `Design/LDes.lean`).
 
