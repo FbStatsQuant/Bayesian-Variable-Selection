@@ -1,0 +1,65 @@
+% Section 6: Discussion (what is shown, limits, open problems).
+
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{What is shown.} The paper follows one method from its prior to its reported output, through three
+probability laws: the law of the data, the law of the random numbers of a run, and their joint law. Under the law
+of the data, the posterior of a prescribed prior is consistent for the law of the data and, under a beta-min
+condition, selects the true model at rate $\sqrt{\log n/n}$ when $p\le n^A$; under misspecification its target is
+the best linear predictor from the candidates. With fixed candidates and second moments only, the posterior
+eventually includes the support of that predictor, along almost every data sequence, and a further moment
+condition gives exact recovery of the support, almost surely; with many candidates the corresponding conclusions
+hold under the separate hypotheses of Corollaries~\ref{cor:many} and~\ref{cor:manyG}. Under the law of the run,
+the sampler estimates the evidence without bias, with explicit error bounds at fixed data. Under the joint law, a
+run with any number of particles is tied to the model on which the posterior concentrates, with bounds on the
+joint probability that a check passes and the output is wrong. In the simulations of Section~\ref{sec:sim}, at the
+two larger signal multipliers, the method recovers the true model in at least $92$ of the $100$ data sets of every
+setting, and nearly all of its misses add a single predictor.
+
+\paragraph{Limits.} Five limits should be kept in view.
+
+\emph{The regime.} The number of predictors is polynomial in $n$, the number of true predictors is bounded, the
+signal-to-noise ratio is bounded, and the design satisfies a sub-Gaussian condition along sparse directions and a
+fixed correlation floor on small sets around the true model. Each assumption is discussed where it is stated
+(Section~\ref{sec:asm}) and again in Appendix~\ref{app:assumptions}. The constants are proof constants and are not
+sharp; the constant of the beta-min condition, in particular, is at least $32\sqrt2$.
+
+\emph{The target under misspecification.} The posterior then finds the best Gaussian linear approximation, which
+may differ from the conditional law of the response; neither recovery of that law nor calibrated uncertainty is
+claimed. With many candidates and a residual that is not normal, the general result concerns a size-capped version
+of the posterior, not the summaries that the method reports, and the result for the posterior itself is confined
+to three families of laws (Corollary~\ref{cor:manyG}).
+
+\emph{The Monte Carlo bounds.} The bounds of Theorem~\ref{thm:smc} are governed by $M_n$, the largest factor by
+which the start law under-weights a model. They are worst-case in $M_n$, the run does not supply $M_n$, and we
+prove no bound on it. The theorem describes an idealised run, with exact arithmetic and ideal random numbers, that
+is not interrupted; nothing is claimed conditionally on a run completing within a time limit.
+
+\emph{The link.} The bounds of Theorem~\ref{thm:bridge} are joint, not conditional: they bound the probability
+that a check passes \emph{and} the output is wrong, and say nothing about the frequency of passes. Its transfer
+bounds are inequalities at fixed data and for any number of particles; its conclusions on false passes are
+large-sample statements under the conditions of Theorem~\ref{thm:select}. Whether the true model is scored, and
+whether the particles visit it, are hypotheses of Corollary~\ref{cor:visit} and of Remark~\ref{rem:search}, not
+conclusions. The one certificate that needs no such hypothesis is proved for an augmented version of the method,
+which the present implementation does not perform.
+
+\emph{The simulations.} The comparison covers one family of correlated designs and measures selection from end to
+end, under different priors and penalties; it does not measure the Monte Carlo error of the sampler. On this
+design the adaptive sampler of \citet{GriffinLatuszynskiSteel2021} recovers the true model slightly more often than
+SMC-BVS in every setting at the two larger signal multipliers, and ten SMC-BVS fits, in three settings, reached
+the $24$-hour limit on a single core and were rerun with the same data and seeds.
+
+\paragraph{Open problems.} The first is a bound on $M_n$. A bound for the block start law, under conditions on the
+design of the kind used for the posterior, would turn Theorem~\ref{thm:smc} into a statement on the number of
+particles that suffices as $n$ and $p$ grow, and would give sufficient conditions for the visit hypotheses of
+Corollary~\ref{cor:visit} that do not refer to the run. The second concerns the certificate of
+Theorem~\ref{thm:bridge}, whose signal constant $\Ccert/\varphi=(\sqrt{2u}+\sqrt2)/\varphi$ grows with the size
+cap $u$ of its check. It is open whether this dependence on $u$ is needed. Below the smaller threshold
+$\sqrt2/\varphi$ there is a design in which a wrong model is add-stationary with probability tending to one
+(Proposition~\ref{prop:B-cert}), which does not by itself defeat the certificate; between the two constants
+nothing is proved either way. The third is the regime: sharp constants in the beta-min condition, a number of true
+predictors that grows with $n$, and $p$ beyond polynomial order, where a prescribed prior may no longer give a
+single rate. The fourth is whether, with many candidates and a general residual, the size cap can be removed
+outside the three families treated here. Finally, the start law rests on exact computation within small blocks;
+whether the same construction, and the same three-layer theory, extend to model spaces with other structure is a
+question we leave open.

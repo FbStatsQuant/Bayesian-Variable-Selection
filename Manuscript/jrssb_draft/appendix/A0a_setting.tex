@@ -1,0 +1,245 @@
+% A0a_setting.tex -- setting and statements of the auxiliary propositions (earlier density, selection and misspecification
+% results).  Included by A0_preliminaries.tex.  Original labels are kept.
+% Assumptions A1--A10 are those of Section~\ref{sec:asm}; in the earlier text they carried the labels a:th-*,
+% which are replaced here by their numbers: gl=A1, sparse=A2, dim=A3, subg=A4, nec=A5, bs=A6, id=A7', mom=A8,
+% mis=A9', sparse-c=A10.
+
+\subsubsection{Setting and the auxiliary propositions}\label{sec:theory-setting}
+
+The proofs of the results of Section~\ref{sec:results} use five auxiliary results on the exact posterior: the consistency
+of the fitted density, the selection of the true model and its corollary for fixed effects, and two results under
+misspecification, for a fixed set of candidates and for many candidates. They are stated as
+Propositions~\ref{thm:th-dist}--\ref{cor:th-many} below, with their proofs in
+Sections~\ref{sec:B-proof-D}--\ref{sec:B-proof-M}. This subsection fixes the setting and notation that they share.
+
+Throughout, $(x,\yr)$ is a generic observation in the original units: $x\in\R^p$ is a row of the design,
+written as a column vector, with coordinates $x_j$, and $\yr$ is the matching response. Here $p$ is the
+number of predictors before any column is removed, the $\praw$ of Section~\ref{sec:model-data}; under
+Assumptions~A3 and~A4, no column is constant in the sample with probability tending to
+one, and then $p$ is also the number of retained predictors. Both $p$ and the law of $(x,\yr)$ may depend on $n$. A
+constant is \emph{fixed} if it does not depend on $n$. When the linear model holds, the truth is
+\begin{equation}\label{eq:th-truth}
+  \yr=\alpha^*+x^\top\bstar+\varepsilon,\qquad \varepsilon\sim\Normal(0,\sigs^2),\qquad
+  \Sz=\supp\bstar,\quad \sz=\abs{\Sz}.
+\end{equation}
+We write $\Px$ for the law of $x$, $\zeta_j=(x_j-\E x_j)/\sd(x_j)$ for the standardised predictors, $\P^*$ for the law
+of the data, $\E^*$ for its expectation, and $\phi(\cdot\,;\mu,\sigma^2)$ for the $\Normal(\mu,\sigma^2)$ density.
+The \emph{standardised effect} of predictor~$j$ and the smallest true one are
+\begin{equation}\label{eq:th-beff}
+  b_j:=\frac{\abs{\beta^*_j}\,\sd(x_j)}{\sigs},\qquad \bbmin:=\min_{j\in\Sz}b_j
+  \quad(\min\emptyset:=+\infty).
+\end{equation}
+
+\paragraph{The posterior.} A posterior draw $(S,\theta_S,v)$ on the standardised scale of
+Section~\ref{sec:model-data} maps to coefficients $\beta$ and a variance $\sigma^2=s_y^2v$ in the original units. Let
+$\Pin{\cdot}$ be the resulting exact posterior of $(S,\beta,\sigma^2)$. Its model marginal
+$\Pin{S}$ is the posterior probability $\pis{S}$ of Section~\ref{sec:model-prior}, and, with any rule for ties in
+the highest posterior model,
+\begin{equation}\label{eq:th-summaries}
+  \PIP_j=\Pi(j\in S\mid\Dn),\qquad \HPM=\argmax_{S}\Pin{S},\qquad \MPM=\{j:\PIP_j>1/2\}.
+\end{equation}
+A draw defines a joint law of $(x,\yr)$: $x\sim\Px$, and, given $x$, the response is
+$\Normal\{\bar y^{\mathrm r}+(x-\bar x^{\mathrm r})^\top\beta,\sigma^2\}$, where $\bar y^{\mathrm r}$ and
+$\bar x^{\mathrm r}$ are the sample means used to centre the data. With respect to $\Px(dx)\,dy$, its density and the
+true one are
+\begin{equation}\label{eq:th-dens}
+  f(x,y)=\phi\big(y;\bar y^{\mathrm r}+(x-\bar x^{\mathrm r})^\top\beta,\sigma^2\big),\qquad
+  f^*(x,y)=\phi\big(y;\alpha^*+x^\top\bstar,\sigs^2\big).
+\end{equation}
+The method has no intercept parameter, so $f$ depends on the data through these plug-ins as well as through the draw.
+We measure distance by the Hellinger distance
+\begin{equation}\label{eq:th-hell}
+  d_H(f,g)=\Big(1-\int\!\!\int\sqrt{f(x,y)\,g(x,y)}\;\Px(dx)\,dy\Big)^{1/2},
+\end{equation}
+which is the distance of \citet{SongLiang2015} divided by $\sqrt2$. The rates are
+\begin{equation}\label{eq:th-rates}
+  r_n:=\rn\qquad\text{and}\qquad \epsilon_n:=\sqrt{M\log n/n}\quad\text{for a level }M\ge1 .
+\end{equation}
+
+\paragraph{Sparse sets and thresholds.} A \emph{sparse set} is a set of at most $c\log n$ predictors. Two
+assumptions, A4 and~A5, are required on sparse sets in the following form: for every fixed
+$c>0$ there is $n_c$ such that, for $n\ge n_c$, they hold for all sets of at most $c\log n$ predictors, with constants
+that do not depend on $c$. The index $n_c$ is a property of the sequence of laws, not of the constants. Each result
+uses this form at one window $c$ only. Accordingly, every ``for $n\ge n_0$'' below is a threshold that may depend on
+the fixed constants \emph{and} on $n_c$ at the one window $c$ that the result uses; when Assumption~A7$'$(b)
+holds only from some index on, it may also depend on that index $n_\beta$ (Remark~\ref{rem:th-thresholds}). No
+threshold depends on the constants alone, since a sequence of laws may violate the sparse-set conditions for all
+$n<N$, with $N$ arbitrary.
+
+\paragraph{Exceptional data sets.} The proofs work on data sets with at least two non-constant columns and a
+non-constant response. (The method also runs with a single retained column, Section~\ref{sec:model-data}; that case is
+outside the results below.) Every probability statement counts the other data sets as failures.
+
+\subsubsection{Density consistency and selection: auxiliary propositions}\label{sec:theory-density}
+
+\begin{proposition}[Consistency of the fitted density]\label{thm:th-dist}
+Assume A1--A6. There are fixed constants $c_H>0$ and $M_0$, depending only on
+$s,A,L,c_\psi,\bar\kappa$ (with $a_0=b_0=0.01$ fixed), such that, for every fixed $M\ge M_0$ and all $n\ge n_0(M)$,
+\[
+  \P^*\big[\,\Pi\{d_H(f,f^*)>\epsilon_n\mid\Dn\}>n^{-c_HM}\,\big]\le n^{-c_HM},\qquad
+  \epsilon_n=\sqrt{M\log n/n}.
+\]
+\end{proposition}
+
+The level $M$ is fixed first, and the threshold $n_0(M)$ may depend on it: $n_0(M)$ depends on $M$, the fixed
+constants and the threshold of Assumptions~A4--A5 at the window $c=C_qM+1$, with $C_q$ as in
+Remark~\ref{rem:th-thresholds}, and it also ensures $n\ge3$ and $\sqrt n/\log n\ge M$. The proof is in
+Section~\ref{sec:B-proof-D}.
+
+\subsubsection{Selection of the true model: auxiliary propositions}\label{sec:theory-selection}
+
+Let
+\[
+  j_0:=\lceil(2A+1)\sz\rceil+1 .
+\]
+Assumption~A7$'$ of Section~\ref{sec:asm} has two parts: (a), a floor $\lmin\{\Corr(x_{\Sz\cup J})\}\ge\varphi^2$,
+for a fixed $\varphi\in(0,1]$, for every set $J$ of at most $j_0$ predictors outside $\Sz$; and (b), the beta-min
+condition $\varphi\,\bbmin\ge C_\beta\sqrt{\log(p\sqrt n)/n}$ for a fixed constant $C_\beta$, which may hold only from
+some index on; $n_\beta$ is the least integer such that~(b) holds at every $n\ge n_\beta$ ($n_\beta=1$ if it holds at
+every $n$).
+
+\begin{remark}[A checkable form of the floor]\label{rem:th-floor}
+Assumption~A7$'$(a) holds if $\lmin\{\Corr(x_T)\}\ge\varphi^2$ for every set $T$ of at most $(2A+2)s+2$
+predictors, since $\sz+j_0\le(2A+2)s+2$. The anchored form is strictly weaker: it says nothing about how the null
+predictors relate to one another beyond the window around $\Sz$. It still gives the floor on every set of at most
+$j_0$ predictors, so it excludes duplicated columns.
+\end{remark}
+
+\begin{proposition}[Selection consistency]\label{thm:th-select}
+Assume A1--A6 with $1\le\sz\le s$, and Assumption~A7$'$(a). There is a constant
+$C_{\rm sel}(s,A)$, given in~\eqref{eq:B-csel} and not sharp, such that the following holds for every fixed
+$C_\beta>C_{\rm sel}(s,A)$.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Inclusion of strong predictors, with no lower bound on the other effects.} Let
+    \[
+      J_n:=\Big\{j\in\Sz:\ \varphi\,b_j\ge C_\beta\sqrt{\log(p\sqrt n)/n}\Big\},
+    \]
+    a deterministic set. Then $\Pi(S\supseteq J_n\mid\Dn)=1-\OP(r_n)$. Hence $\max_{j\in J_n}(1-\PIP_j)=\OP(r_n)$
+    (vacuous if $J_n=\emptyset$).
+  \item \emph{Exact selection.} If also Assumption~A7$'$(b) holds with this $C_\beta$ (from its index
+    $n_\beta$ on), so that $J_n=\Sz$ for $n\ge n_\beta$, then
+    \[
+      1-\Pin{\Sz}=\OP(r_n),\qquad
+      \max_{1\le j\le p}\big\lvert\PIP_j-\ind{j\in\Sz}\big\rvert\le1-\Pin{\Sz},
+    \]
+    and $\P^*(\HPM=\MPM=\Sz)\to1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}[Thresholds and the meaning of $\OP$]\label{rem:th-thresholds}
+The inequality $C_\beta>C_{\rm sel}$ is strict. Let $C_q:=2\{s(A+2)+4\}/\log2$, let $n_{C_q+1}$ be the threshold of
+Assumptions~A4--A5 at the window $c=C_q+1$, and let $n_\beta$ be the index from which
+Assumption~A7$'$(b) holds with the given $C_\beta$; like $n_c$, it is a property of the sequence of laws. The statement
+$\OP(r_n)$ in Proposition~\ref{thm:th-select}
+means: for every $\varepsilon>0$ there are $K_\varepsilon$ and $n'_\varepsilon$, depending only on $\varepsilon$ and
+$(s,A,L,c_\psi,\bar\kappa,\varphi,C_\beta)$, such that
+\begin{align*}
+  &\text{(a)}\quad \P^*\{1-\Pi(S\supseteq J_n\mid\Dn)\le K_\varepsilon r_n\}\ge1-\varepsilon
+   \quad\text{for every } n\ge\max\{n_{C_q+1},\,n'_\varepsilon\},\\
+  &\text{(b)}\quad \P^*\{1-\Pin{\Sz}\le K_\varepsilon r_n\}\ge1-\varepsilon
+   \quad\text{for every } n\ge\max\{n_{C_q+1},\,n_\beta,\,n'_\varepsilon\}.
+\end{align*}
+In~(a), $n_\beta$ does not enter: $J_n$ is defined at each $n$ and may be empty. At an $n<n_\beta$ with a true effect
+below the threshold, (b) claims nothing, and (a) still applies to $J_n\subsetneq\Sz$. The limit
+$\P^*(\HPM=\MPM=\Sz)\to1$ is along $n\ge n_\beta$. The empty true model, $\sz=0$, is not covered.
+\end{remark}
+
+The rate in~(b) is close to the best possible for this posterior. When $1\le\sz<p$ and $\sz+1\le K$, every data set in
+the proof domain has $1-\Pin{\Sz}\ge1/(1+\sqrt{n+1})$ (Proposition~\ref{prop:B-lb}), so the rate $r_n$ cannot be improved by more than a factor
+$\sqrt{\log n}$. (For $\sz=p$ or $\sz=K$ there is no superset of $\Sz$ in the model space and this bound does not
+apply.) The proof is in Section~\ref{sec:B-proof-S}.
+
+\begin{proposition}[Fixed effects]\label{cor:th-fixed}
+Assume A1--A6 with $1\le\sz\le s$, and Assumption~A7$'$(a). If $\bbmin\ge\underline b$
+for a fixed $\underline b>0$, the conclusions of Proposition~\ref{thm:th-select}(b) hold.
+\end{proposition}
+
+The proposition follows from Proposition~\ref{thm:th-select}(b) with $C_\beta:=C_{\rm sel}+1$:
+since $\log(p\sqrt n)\le(A+\tfrac12)\log n$, Assumption~A7$'$(b) then holds at every $n\ge3$ with
+$C_\beta\sqrt{(A+\tfrac12)\log n/n}\le\varphi\,\underline b$, so here $n_\beta$ is bounded by a threshold that depends
+only on $(\underline b,\varphi,A,s)$.
+
+\subsubsection{Misspecified models: auxiliary propositions}\label{sec:theory-mis}
+
+Suppose that the method is run on the response and a set $\mathcal C\subseteq\{1,\dots,p\}$ of
+candidate predictors, and that the working model may be wrong: $\mathcal C$ may miss some true predictors, or the
+response may not be Gaussian and linear at all. Let $\Pi(\cdot\mid\Dn^{\mathcal C})$
+be the posterior computed from $(\yr,\Xr_{\mathcal C})$ as in Section~\ref{sec:model}, with $p$ replaced by
+$\abs{\mathcal C}$. For any candidate set $\mathcal C$, the \emph{pseudo-true objects} are
+\begin{equation}\label{eq:th-pseudo}
+\begin{gathered}
+  (\alpha_{\mathcal C},\beta^{\mathcal C})=\arg\min_{\alpha,\beta}\E(\yr-\alpha-x_{\mathcal C}^\top\beta)^2,\qquad
+  \varepsilon_{\mathcal C}=\yr-\alpha_{\mathcal C}-x_{\mathcal C}^\top\beta^{\mathcal C},\qquad
+  \sigma^2_{\mathcal C}=\E\varepsilon_{\mathcal C}^2,\\
+  \Sz^{\mathcal C}=\supp\beta^{\mathcal C},\qquad
+  f_0(x_{\mathcal C},y)=\phi\big(y;\alpha_{\mathcal C}+x_{\mathcal C}^\top\beta^{\mathcal C},\sigma^2_{\mathcal C}\big),
+\end{gathered}
+\end{equation}
+where $f_0$ is a density with respect to $P_{x_{\mathcal C}}(dx_{\mathcal C})\,dy$ and $P_{x_{\mathcal C}}$ is the law
+of $x_{\mathcal C}$. The minimiser is unique when $\Var(x_{\mathcal C})$ is nonsingular. The fitted density $f$ is
+defined as in~\eqref{eq:th-dens} with $x_{\mathcal C}$ in place of $x$, and $d_H(f,f_0)$ compares two Gaussian
+conditional laws of the response averaged over the same $P_{x_{\mathcal C}}$, whatever the true law of the response.
+
+Assumption~A8 of Section~\ref{sec:asm} reads: the pairs $(x_{\mathcal C,i},\yr_i)$, $i=1,2,\dots$, form one sequence of
+independent copies of $(x_{\mathcal C},\yr)$, whose joint law is fixed (it does not depend on $n$), and $\mathcal C$ is
+a fixed set with $2\le\abs{\mathcal C}<\infty$; (a) $\E\{(\yr)^2\}<\infty$, $\E\norm{x_{\mathcal C}}^2<\infty$,
+$\Var(x_{\mathcal C})$ is nonsingular and $\sigma^2_{\mathcal C}>0$; (b) (used only for exact support)
+$\E(x_j^2\varepsilon^2_{\mathcal C})<\infty$ for every $j\in\mathcal C$. The results concern $n\ge2\abs{\mathcal C}$; in
+this range $K=\abs{\mathcal C}$ whenever all candidate columns are retained.
+
+\begin{proposition}[Misspecification: fixed candidates, any response law]\label{thm:th-mis}
+Assume A8(a). Then, $\P^*$-almost surely, with one null set for all $\epsilon$:
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{Density.} $\Pi\{d_H(f,f_0)>\epsilon\mid\Dn^{\mathcal C}\}\to0$ for every fixed $\epsilon>0$.
+  \item \emph{Inclusion.} $\Pi(S\supseteq\Sz^{\mathcal C}\mid\Dn^{\mathcal C})\to1$.
+  \item \emph{Exact support.} If in addition A8(b) holds, then
+    $\Pi(\Sz^{\mathcal C}\mid\Dn^{\mathcal C})\to1$, and $\HPM=\MPM=\Sz^{\mathcal C}$ for all large $n$.
+\end{enumerate}
+\end{proposition}
+
+Here $f_0$ is \emph{defined} as the Gaussian linear law that maximises the expected Gaussian log score
+$\E\log\phi(\yr;\alpha+x_{\mathcal C}^\top\beta,\sigma^2)$, uniquely by A8(a). All statements hold along
+one sequence of independent observations from the fixed law, and $\Sz^{\mathcal C}=\emptyset$ is covered.
+The proof is in Section~\ref{sec:B-proof-M}.
+
+Assumptions~A9$'$ and~A10 of Section~\ref{sec:asm} read: for a candidate set $\mathcal C=\mathcal C_n$ that is fixed
+before the data are seen, the pairs $(x_{\mathcal C,i},\yr_i)$ are independent copies of $(x_{\mathcal C},\yr)$,
+$\Var(x_{\mathcal C})$ is nonsingular, and the residual
+$\varepsilon_{\mathcal C}=\yr-\alpha_{\mathcal C}-x_{\mathcal C}^\top\beta^{\mathcal C}$ is
+$\Normal(0,\sigma^2_{\mathcal C})$ and independent of the whole vector $x_{\mathcal C}$, with
+$\sigma^2_{\mathcal C}>0$ (A9$'$); and $\abs{\Sz^{\mathcal C}}\le s_{\mathcal C}$ for a fixed integer
+$s_{\mathcal C}\ge0$ (A10).
+
+\begin{proposition}[Many candidates]\label{cor:th-many}
+Let $\mathcal C=\mathcal C_n$ be fixed before the data are seen, with $2\le\abs{\mathcal C}\le n^A$ for a fixed
+$A\ge1$. Assume A9$'$ and~A10, and assume A4--A6 for the candidate
+problem, that is, with $(x_{\mathcal C},\beta^{\mathcal C},\sigma^2_{\mathcal C})$ in place of
+$(x,\bstar,\sigs^2)$.
+\begin{enumerate}[label=(\roman*)]
+  \item The conclusion of Proposition~\ref{thm:th-dist} holds for $\Pi(\cdot\mid\Dn^{\mathcal C})$ with $f_0$ in place of
+    $f^*$, and with $s_{\mathcal C}$ in place of $s$ in the constants.
+  \item Suppose also $\abs{\Sz^{\mathcal C}}\ge1$ (so $s_{\mathcal C}\ge1$), and write
+    $b^{\mathcal C}_j=\abs{\beta^{\mathcal C}_j}\sd(x_j)/\sigma_{\mathcal C}$, in units of $\sigma_{\mathcal C}$, not
+    $\sigs$. Fix $C_\beta>C_{\rm sel}(s_{\mathcal C},A)$.
+    \begin{enumerate}[label=(\alph*)]
+      \item If Assumption~A7$'$(a) holds for the candidate problem, the conclusion of
+        Proposition~\ref{thm:th-select}(a) holds with $\Sz^{\mathcal C}$, $b^{\mathcal C}_j$ in place of $\Sz$, $b_j$.
+      \item If, in addition, Assumption~A7$'$(b) holds for the candidate problem with this $C_\beta$, the
+        conclusion of Proposition~\ref{thm:th-select}(b) holds with $\Sz^{\mathcal C}$ in place of $\Sz$.
+    \end{enumerate}
+\end{enumerate}
+Thresholds are as in Remark~\ref{rem:th-thresholds}, with the thresholds $n_c$ of the candidate problem and, for
+(ii)(b), its index $n_\beta$.
+\end{proposition}
+
+Assumptions~A4 and~A5 for the candidate problem are inherited from the full-design ones when
+those hold, since they concern sets of candidates only. Assumption~A6 is inherited too, with the same
+$\bar\kappa$, when A1 and~A6 hold for the full model: leaving predictors out can only
+lower the variance of the signal and raise that of the noise, so
+$\Var(x_{\mathcal C}^\top\beta^{\mathcal C})\le\Var(x^\top\bstar)$ and $\sigma^2_{\mathcal C}\ge\sigs^2$
+(Lemma~\ref{lem:B-red}(e)). Assumption~A7$'$(b) is not
+inherited, since the effects $b^{\mathcal C}_j$ are those of $\beta^{\mathcal C}$, measured in units of $\sigma_{\mathcal C}$, and
+Assumption~A7$'$(a) is not inherited, since it is anchored at $\Sz^{\mathcal C}$ rather than $\Sz$. Some
+lower bound on $C_\beta$ in~(ii) is needed: with $\abs{\mathcal C}=2$ independent standard normal candidates and one
+signal of size $C_\beta\sqrt{\log(2\sqrt n)/n}$, $C_\beta<\sqrt2$, the posterior probability of the true model tends
+to zero in probability (Lemma~\ref{lem:B-aux-below}). The proof is in Section~\ref{sec:B-proof-M}.

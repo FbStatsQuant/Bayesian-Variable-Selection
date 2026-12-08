@@ -1,0 +1,215 @@
+% Section 1: Introduction.
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Two questions}\label{sec:intro-questions}
+
+In the linear model $y=\alpha^*+x^\top\bstar+\varepsilon$ with $p$ predictors, of which only a few matter, variable
+selection asks which coordinates of $\bstar$ are nonzero. The Bayesian answer puts a prior on the models, that is, on
+the subsets $S\subseteq\{1,\dots,p\}$, and reports their posterior \citep{GeorgeMcCulloch1993}. The posterior does
+more than select. It gives every model a probability and every predictor an inclusion probability, and its two
+standard point summaries, the highest posterior model and the median probability model of
+\citet{BarbieriBerger2004}, come with a measure of how far they can be trusted.
+
+Whether that trust is deserved depends on two questions, which are usually addressed separately.
+
+\emph{Does the posterior find the truth?} A large literature shows that it does, as the sample size $n$ grows and
+$p$ grows with it \citep{JohnsonRossell2012,NarisettyHe2014,CastilloSchmidtHieberVanDerVaart2015,SongLiang2015}. In
+much of it the prior that is analysed is not one prior but a sequence: an inclusion probability, a cap on the model
+size or a prior variance must follow rates tied to $n$ and $p$, so the theorem speaks of a prior that the analyst
+has still to choose.
+
+\emph{Does the computation report the posterior?} The model space has $\sum_{k\le K}\binom pk$ elements and cannot be
+enumerated, so what the analyst holds is the output of one run of a sampler. Mixing-time bounds control the distance
+between the law of a Markov chain and the posterior at a prescribed run length, under conditions on the design and
+the signal \citep{YangWainwrightJordan2016,ZhouYangVatsRobertsRosenthal2022}; they do not say when the output of a
+finished run may be believed. A statement that the reported model is the true one requires both answers at once,
+and a link between them: the posterior must concentrate, and the run must be tied to the model on which it
+concentrates.
+
+This paper gives one method and answers both questions for it, together with the link. We call the method SMC-BVS,
+for sequential Monte Carlo Bayesian variable selection.
+
+\subsection{The method}\label{sec:intro-method}
+
+The model and the prior are standard, and they are prescribed. Predictors and response are centred and scaled. A
+model is a set of at most $K=\min(p,\lfloor n/2\rfloor)$ predictors; the prior on the models is beta-binomial, a
+$\mathrm{Beta}(1,p)$ mixture of independent inclusion indicators, which adjusts for multiplicity
+\citep{ScottBerger2010} and penalises model size as complexity priors do \citep{CastilloVanDerVaart2012}; given
+the model, the coefficients have Zellner's $g$-prior \citep{Zellner1986} with $g=n$ and a unit ridge, and the
+variance an inverse-gamma prior. The prior depends on $n$ and $p$ only through $g=n$, the $\mathrm{Beta}(1,p)$
+weight and the cap $K$; it has no tuning constant for the user to choose, and none that depends on the unknown
+number of true predictors. The marginal likelihood of every model is available in closed form. The posterior over
+the models, its inclusion probabilities $\PIP_j$, its evidence $Z$, the highest posterior model ($\HPM$) and the
+median probability model ($\MPM$) are therefore well-defined targets, and they are the objects of the first group
+of theorems.
+
+The sampler is a sequential Monte Carlo algorithm \citep{Chopin2002,DelMoralDoucetJasra2006} on the space of
+models. Its distinctive ingredient is the law from which it starts. The predictors are partitioned into small
+blocks of correlated predictors. The start law is the product, over the blocks, of the exact marginal-likelihood
+ratio of each block's part of a model against the empty model, coupled only by the prior on the model size. It can
+be sampled exactly, and it already gives the models within any one block their exact relative weights. A tempering
+path then brings in what the product leaves out, the correlation between blocks and the coupling of all blocks
+through the shared residual variance, and ends at the posterior over all models. The blocks decide where the
+sampler starts, not which models it can reach. Along the path, several populations of particles (\emph{islands})
+are reweighted, resampled and moved by Gibbs updates of every predictor, swaps, and independence proposals from the
+start law. A run reports an evidence estimate $\Zhat$ with a lower confidence limit, inclusion estimates
+$\PIPhat_j$ and the median model $\MPMhat$ they define, and the best model it has scored, $\HPMhat$.
+Section~\ref{sec:model} gives the details.
+
+\subsection{Main results}\label{sec:intro-results}
+
+The theory follows the two layers of the method, the exact posterior and the run that estimates it, and then joins
+them. Table~\ref{tab:glance} lists the results.
+
+\emph{The posterior and the truth.} Theorems~\ref{thm:dist}--\ref{thm:mis} are large-sample statements about the
+exact posterior, whatever algorithm computes it. In a Gaussian linear model with polynomially many predictors
+($p\le n^A$ for a fixed $A\ge1$) and a bounded number of true ones, the posterior concentrates on joint laws of the
+predictors and the response within Hellinger distance $\sqrt{M\log n/n}$ of the truth, for every sufficiently large
+fixed level $M$, and on models whose size exceeds the number of true predictors by at most a fixed amount; no effect
+has to be large (Theorem~\ref{thm:dist}). The predictors keep their true law in this comparison, so the distance is
+between fitted and true conditional laws of the response, averaged over the predictors. True predictors whose
+standardised effects exceed a detection threshold of order $\sqrt{\log(p\sqrt n)/n}$ are included. When all of them
+do, the posterior mass outside the true model $\Sz$ is $O_P(\sqrt{\log n/n})$, and the highest posterior model and
+the median probability model both equal $\Sz$ except on data sets of probability $O(\sqrt{\log n/n})$
+(Theorem~\ref{thm:select}); effects that do not shrink with $n$ suffice (Corollary~\ref{cor:fixed}).
+
+\emph{The posterior under misspecification.} When predictors are unmeasured, or the response is not Gaussian and
+linear, the target of the posterior is the best linear predictor of the response from the measured candidates. For
+a fixed set of candidates and any law of the response with finite second moments, the fitted law converges to the
+Gaussian linear law built from that predictor and the candidates it uses are included, almost surely; exact
+recovery of its support needs a further moment condition (Theorem~\ref{thm:mis}). For up to $n^A$ candidates that
+leave a normal residual independent of them, the rates of the well-specified case hold (Corollary~\ref{cor:many}).
+With other residuals, the conclusions hold for a size-capped version of the posterior under two conditions on the
+residual, and for the posterior itself in three families of laws (Corollary~\ref{cor:manyG}).
+Corollary~\ref{cor:coef} gives rates for the coefficients themselves.
+
+\emph{The run and the posterior.} Theorem~\ref{thm:smc} holds for one fixed data set, whatever $n$, $p$ and the
+design, and concerns only the random numbers of an idealised, uninterrupted run at a frozen calibration. The
+evidence estimate of that run is unbiased for the evidence of the standardised working model, so its lower limit is
+valid at any number of particles. The evidence and the inclusion estimates carry explicit, simultaneous error
+bounds and converge to their exact posterior values as the number $N$ of particles grows, at rate $N^{-1/2}$, with a
+normal limit for each island and, when the islands are independent, for the pooled estimates; and the best scored
+model is eventually the highest posterior model. One number governs every bound: the largest factor by which the
+start law under-weights a model.
+
+\emph{The run and the truth.} That factor is not known to the analyst, and Theorem~\ref{thm:bridge} does not use
+it. Its first part holds for a run with any number of particles and gives separate bounds when the posterior
+concentrates on a model. One controls the joint event that the reported inclusion probabilities are far from the
+indicators of that model while the evidence estimate is not far too small. Another bounds the inclusion error by
+the share of particles that never visited the model, plus a remainder with a small mean. And the best scored model
+is that model as soon as it has been scored once. The second part concerns checks that the analyst can compute
+from the output, such as agreement between the reported median model and the best scored model. Under the
+conditions of Theorem~\ref{thm:select}, the probability that the true model is scored, such a check passes and the
+output is wrong is of order $\sqrt{\log n/n}$. Under further conditions on the design and the signal, one more
+check, defined for an augmented version of the method that the present implementation does not perform, has a
+vanishing joint probability of a pass and a wrong best model, with no hypothesis on scoring. All these bounds are
+joint: the events of the run are intersected with the event that a run is launched, and none is conditional on a
+pass or on completion. Corollary~\ref{cor:visit} and Remark~\ref{rem:search} give two routes to a correct report:
+through the share of particles that visit the model on which the posterior concentrates, and through a
+deterministic search that reaches it.
+
+\begin{table}[!ht]
+\centering\small
+\caption{The results at a glance. ``Truth'' is the data-generating Gaussian linear model; the ``target'' is the best
+linear predictor from the measured candidates. Here $n$ is the sample size, $p$ the number of predictors, $A\ge1$ a
+fixed exponent, $M$ a fixed level and $N$ the number of particles per island.}\label{tab:glance}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.39\linewidth}@{}}
+\toprule
+Result & Compares & Regime & Conclusion \\
+\midrule
+Theorem~\ref{thm:dist} & posterior and truth & $n\to\infty$, $p\le n^A$ & posterior concentrates within Hellinger
+  distance $\sqrt{M\log n/n}$ of the truth, for large fixed $M$, and on models whose size exceeds the true size by
+  a bounded amount; no signal condition \\\addlinespace[2pt]
+Theorem~\ref{thm:select}, Corollary~\ref{cor:fixed} & posterior and truth & $n\to\infty$, $p\le n^A$ & strong
+  predictors included; under a beta-min condition, exact selection at rate $\sqrt{\log n/n}$ \\\addlinespace[2pt]
+Theorem~\ref{thm:mis} & posterior and target & fixed candidates, any response law with finite second moments &
+  fitted law and inclusion, almost surely; exact support, almost surely, under a further moment
+  condition \\\addlinespace[2pt]
+Corollary~\ref{cor:many} & posterior and target & up to $n^A$ candidates, normal residual & fitted law and model
+  size as in Theorem~\ref{thm:dist}; strong candidates included; under a beta-min condition, exact selection at
+  rate $\sqrt{\log n/n}$, in probability and in expectation, as in Theorem~\ref{thm:select} \\\addlinespace[2pt]
+Corollary~\ref{cor:manyG} & posterior and target & up to $n^A$ candidates, other residuals & fitted law, inclusion
+  and exact selection in probability (no size bound, no expectation bound, no rate for the highest posterior and
+  median probability models): for a size-capped posterior, at a rate slowed by excess residual variance (Part~I);
+  for the posterior itself in three families of laws, with posterior mass of the target support
+  $1-O_P(\sqrt{\log n/n})$ (Part~II) \\\addlinespace[2pt]
+Corollary~\ref{cor:coef} & coefficients and target & both candidate regimes & fixed candidates, under a moment
+  condition: raw coefficients at rate $n^{-1/2}$; many candidates, in units of the residual standard deviation:
+  prediction norm at rate $\sqrt{\log n/n}$ with no signal condition, prediction and standardised coefficient norms
+  at rate $n^{-1/2}$ under exact selection \\
+\midrule
+Theorem~\ref{thm:smc} & run and posterior & fixed valid data, uninterrupted ideal run; any $N$; $N\to\infty$ &
+  unbiased evidence; explicit Monte Carlo error bounds for the evidence and the primary inclusion estimates;
+  consistency \\
+\midrule
+Theorem~\ref{thm:bridge}, Corollary~\ref{cor:visit}, Remark~\ref{rem:search} & run and concentrated model
+  (the truth, under Theorem~\ref{thm:select}) & any $N$; $n\to\infty$ & outputs tied to that model; bounds on the
+  joint probability of a passed check and a wrong output; visit and search routes to a correct report \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Simulations.} Section~\ref{sec:sim} compares SMC-BVS with five methods on the correlated design of
+\citet{GriffinLatuszynskiSteel2021}, in which ten coefficients are multiples of $\sqrt{\log p/n}$, with multipliers
+$0.5$, $1$, $2$ and $3$. Exact recovery of the true model rises between the multipliers $1$ and $2$. At the two
+larger ones SMC-BVS recovers the true model in $92$ to $98$ of the $100$ data sets of every setting, $759$ of $800$
+in all. The adaptive sampler of \citet{GriffinLatuszynskiSteel2021} recovers $773$; the other methods recover at
+most $657$, and the lasso none. The methods use different priors or penalties, so the study compares selection
+from end to end; it does not measure the Monte Carlo error of the sampler.
+
+\subsection{Related work}\label{sec:intro-related}
+
+\emph{Posterior consistency.} Our results on the posterior are closest to those of \citet{SongLiang2015}, whose
+split-and-merge method rests on the same conjugate structure. Theorem~\ref{thm:dist} has the form of their
+Theorems~1 and~2, and Theorem~\ref{thm:select} is the counterpart of their results on the inclusion of identifiable
+predictors and on the highest posterior model. The difference lies in the prior: theirs must satisfy conditions on
+the prior inclusion probability, the size cap and the prior covariance, to be met by a choice of tuning sequences,
+whereas ours is prescribed, with a size cap of order $n$. Contraction under complexity priors of the kind we use is
+established by \citet{CastilloVanDerVaart2012} for the sequence model and by
+\citet{CastilloSchmidtHieberVanDerVaart2015} for regression with a fixed design; Theorem~\ref{thm:dist} concerns a
+random design and the joint law of predictors and response, the setting of \citet{Jiang2007} and
+\citet{SongLiang2015}. Selection consistency under other priors or designs is studied by \citet{ShangClayton2011},
+\citet{JohnsonRossell2012}, \citet{NarisettyHe2014}, \citet{ShinBhattacharyaJohnson2018} and \citet{Rossell2022}.
+The $\sqrt{\log p/n}$ part of our detection threshold is the order below which no method recovers the support
+uniformly over its location, for standard Gaussian designs and polynomial $p$ \citep{WainwrightIT2009}; the factor
+$\sqrt n$ inside the logarithm is the price of the unit-information prior, and the threshold has the form of the
+penalty of the extended Bayesian information criterion \citep{ChenChen2008}.
+
+\emph{Misspecification.} The target of Theorem~\ref{thm:mis}, the best linear predictor, is that of
+\citet{BujaEtAl2019} and \citet{BuhlmannVanDeGeer2015}. Theorem~4 of \citet{SongLiang2015} treats omitted
+predictors within a Gaussian linear model for the full set; Theorem~\ref{thm:mis} drops that model, holds almost
+surely and, under a further moment condition, adds the exclusion of the candidates that the target does not use.
+Posterior model probabilities under misspecification are studied, for other priors and likelihoods, by
+\citet{RossellRubio2018} and \citet{Rossell2022}.
+
+\emph{Computation.} How fast Markov chain samplers mix on the model space depends on $p$ and on the correlation
+between predictors \citep{YangWainwrightJordan2016,ZhouYangVatsRobertsRosenthal2022}, and adaptive and informed
+proposals have been designed for very large $p$
+\citep{ZanellaRoberts2019,GriffinLatuszynskiSteel2021,LiangLivingstoneGriffin2022}. \citet{SchaferChopin2013}
+introduced sequential Monte Carlo on binary spaces, with independence proposals from a parametric family fitted to
+the particles; particle methods for selection were also proposed by \citet{ShiDunson2011} and \citet{Duan2019}.
+SMC-BVS differs in its start law, which is exact within blocks and needs no fitting, and in a temperature grid that
+is frozen before the final run, so that this run is a standard sequential Monte Carlo algorithm given its
+calibration. \citet{PapaspiliopoulosRossell2017} compute posterior quantities exactly when the Gram matrix is block
+diagonal, and use that structure as a heuristic to explore the model space of general designs. Our start law also
+computes exactly within blocks, but it is only a starting distribution: it is not the posterior even when the
+blocks are orthogonal, because all blocks share the residual variance, and the tempering path carries it to the
+full posterior, correcting for this coupling and for the correlation between blocks. In the method of
+\citet{SongLiang2015} the subsets of predictors decide which predictors enter the final analysis; here they decide
+only where the sampler starts. The Monte Carlo bounds of Theorem~\ref{thm:smc} are in the tradition of the
+Feynman--Kac analysis of particle systems \citep{DelMoral2004,Chopin2004} and of its non-asymptotic forms
+\citep{Schweizer2012a,MarionMathewsSchmidler2018}. Theorem~\ref{thm:bridge} is of a different kind. Mixing bounds
+and Monte Carlo error bounds control the distance between the law of a sampler and the posterior at a prescribed
+amount of computation; Theorem~\ref{thm:bridge} bounds joint events of the data and of the reported output, at a
+number of particles that need not grow.
+
+\subsection{Outline}\label{sec:intro-outline}
+
+Section~\ref{sec:model} defines the model, the prior, the sampler and the reported quantities.
+Section~\ref{sec:asm} states the assumptions, each with what it says, why it is reasonable and where it is
+used. Section~\ref{sec:results} states the theorems, each followed by a reading in words.
+Section~\ref{sec:sim} reports the simulation study, and Section~\ref{sec:discussion} discusses limits and open
+problems. All proofs are in Appendix~\ref{app:proofs}. Appendix~\ref{app:assumptions} returns to the assumptions,
+with their role in the proofs, what is known of their necessity and how they compare with published conditions,
+and collects remarks on the scope of each result.

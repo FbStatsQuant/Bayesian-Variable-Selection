@@ -1,0 +1,191 @@
+% sections/05f_proof_S.tex -- Appendix B.6: proof of Theorem 3.3, Corollary 3.5 and the expectation form of Theorem 3.3(b).
+
+\subsubsection{Proof of Proposition~\ref{thm:th-select} and Proposition~\ref{cor:th-fixed}}\label{sec:B-proof-S}
+
+Every conclusion concerns the model marginal, which does not change under a deterministic shift and scaling of the
+response, so we take unit noise. On an event that depends on the design alone, the standardised design satisfies the
+conditions of the fixed-design result with constants free of $n$, $p$ and $\sz$. The noise is independent of the
+design, so a tail bound uniform over all admissible designs integrates over the design. The statements on inclusion
+probabilities and point estimates are deterministic consequences.
+
+We prove Proposition~\ref{thm:th-select} in the form of Remark~\ref{rem:th-thresholds}, which implies the $\OP$
+statements, with $C_{\rm sel}(s,A)=4\sqrt{c_0(s,A)}$ of~\eqref{eq:B-csel}. Throughout,
+Assumptions~A1--A6 hold with $1\le\sz\le s$, Assumption~A7$'$(a) holds, and
+$C_\beta>C_{\rm sel}(s,A)$ is fixed.
+
+\begin{proof}[Proof of Proposition~\ref{thm:th-select}]
+\emph{Step 0 (reduction).} Let $\Dn=(\Xr,\yr)$ with $\yr=\alpha^*\one+\Xr\bstar+\varepsilon$,
+$\varepsilon\sim\Normal_n(0,\sigs^2I_n)$ independent of $\Xr$ (Assumption~A1, i.i.d.\ rows). Put
+$\tilde y^{\mathrm r}:=(\yr-\alpha^*\one)/\sigs=\Xr(\bstar/\sigs)+e$ with $e:=\varepsilon/\sigs\sim\Normal_n(0,I_n)$,
+independent of $\Xr$; $\alpha^*$ and $\sigs$ are deterministic. On the proof domain, Lemma~\ref{lem:B-score}(e) leaves
+the model marginal unchanged: $\Pi(S\mid\Xr,\yr)=\Pi(S\mid\Xr,\tilde y^{\mathrm r})$ for every $S$. The map to the original
+units acts on $(\beta,\sigma^2)$ only, so it does not change the model marginal, and $\PIP_j$, $\HPM$ and $\MPM$ are
+functions of the model marginal. The new problem has $\alpha^*=0$, $\sigs=1$, coefficients $\bstar/\sigs$, the same
+support $\Sz$, the same standardised effects $b_j=\abs{\beta^*_j}\sd(x_j)/\sigs$ and the same ratio
+$\Var(x^\top\bstar)/\sigs^2$; the assumptions are statements about $x$, the $b_j$, this ratio, $\Sz$ and the noise law, so
+they hold for it with the same constants. From now on $\alpha^*=0$,
+$\sigs=1$, and $\bstar$ denotes the rescaled coefficient $\bstar/\sigs$; this is the setting of Lemma~\ref{lem:B-floor}.
+\par\emph{Proof domain.} Data sets outside $\mathcal P_n$ count as failures: put
+$\delta^{(a)}_n:=1-\Pi(S\supseteq J_n\mid\Dn)$ and $\delta^{(b)}_n:=1-\Pin{\Sz}$ on $\mathcal P_n$, and
+$\delta^{(a)}_n=\delta^{(b)}_n:=1$ off it. Both lie in $[0,1]$. Since $1\le\sz\le s$, the statements are about a nonempty
+$\Sz$; $\sz=0$ is not claimed.
+\par\emph{Step 1 (design event; Lemma~\ref{lem:B-floor}).} Let $q_n=\min\{p,\lceil C_q\log n\rceil\}$,
+$\mathcal E_{\rm des}=\mathcal E_1\cap\mathcal E_2(q_n)$, and
+\[
+  \mathbf c:=(M^{\rm sel}_E,\varphi_0,g_0,c_\beta)=(2s^2\bar\kappa/\varphi^2,\ \varphi/2,\ c_\psi/8,\ C_\beta^2/16),
+\]
+which depends only on $(s,\bar\kappa,\varphi,c_\psi,C_\beta)$. Let $n\ge\max\{3,2s,n_B(s,A,L),n_{C_q+1}\}$. By
+Lemma~\ref{lem:B-window}(a) with $M=1$ and Assumptions~A4--A5 at the window $c=C_q+1$,
+(H$_n$) holds. Lemma~\ref{lem:B-floor} gives:~(o) $\P(\mathcal E_{\rm des}^c)\le5n^Ae^{-c_2n/L^4}$; and, on
+$\mathcal E_{\rm des}$: (i) $p_{\mathrm{ret}}=p\ge2$, $\supp\vartheta^*=\Sz$, $\sz\le K$; (ii) (E; $M^{\rm sel}_E$); (iii)
+(F$_\lambda$; $\varphi_0$) on $\Sz\cup J$, $\abs J\le j_0$, with $0<\varphi_0\le\tfrac12$; (iv) (F$_w$; $g_0$) on $\Sz\cup J$,
+$\abs J\le m^\sharp_n$, sizes clipped at $p$; (v) $\vartheta^{*2}_j\ge b_j^2/2$; (vi) $c_\beta>c_0(s,A)\ge c_0(\sz,A)$ and
+$J_n\subseteq J^{\rm samp}_n(c_\beta)$, with $J_n=\Sz$ and (BM; $c_\beta$) if Assumption~A7$'$(b) holds at $n$;
+(vii) $\mathcal E_{\rm des}$ is a measurable function of $\Xr$, and on $\{p_{\mathrm{ret}}=p\}$ the pair $(X,\vartheta^*)$ and
+$J^{\rm samp}_n(c_\beta)$ are Borel functions of $\Xr$; $J_n$ is deterministic. Here $X=P^\perp_{\one}\Xr\DX^{-1}$ and
+$\vartheta^*=\DX\bstar$.
+\par Consequently, with the classes of Section~\ref{sec:B-design} at the support size $\sz=\sz(n)$ and with the
+constants $\mathbf c$, so that $\mathsf B=M^{\rm sel}_E$ and $c_{\rm bm}=c_\beta>c_0(\sz,A)$ as those classes require: \emph{on
+$\mathcal E_{\rm des}$, $(X,\vartheta^*)\in\mathcal X_n$; if Assumption~A7$'$(b) holds at $n$,
+$(X,\vartheta^*)\in\mathcal X^{\rm BM}_n$.} Indeed $X$ is centred with $\norm{X_j}^2=n-1$ (definition of the
+standardisation, $p_{\mathrm{ret}}=p$), $2\le p\le n^A$ (Assumption~A3), $\abs{\supp\vartheta^*}=\sz\le K$
+by~(i), and (E), (F$_\lambda$), (F$_w$) and (BM) are (ii), (iii), (iv) and (vi). The condition (F$_w$) of
+Definition~\ref{def:B-fd} quantifies over $\abs J\le m^\sharp_n$ with $m^\sharp_n$ formed from $(n,p,\sz)$, exactly as
+in~(iv).
+\par\emph{Step 2 (on $\mathcal E_{\rm des}$ the posterior is the fixed-design posterior).} On $\mathcal E_{\rm des}$, so
+that $p_{\mathrm{ret}}=p$: $P^\perp_{\one}\yr=P^\perp_{\one}\Xr\bstar+P^\perp_{\one}e=X\DX\bstar+P^\perp_{\one}e=X\vartheta^*+P^\perp_{\one}e$.
+The fixed-design data $(X,\ X\vartheta^*+e)$ of Section~\ref{sec:B-cited} have the same centred response,
+$P^\perp_{\one}(X\vartheta^*+e)=X\vartheta^*+P^\perp_{\one}e$ because $P^\perp_{\one}X=X$, so the same $y$; and the same
+$X$ (Lemma~\ref{lem:B-score}(e), replacing $\Xr$ by $X$). Hence, for every $S$,
+\[
+  \Pin{S}=\Pi_{X,\vartheta^*,e}(S)\qquad\text{on }\mathcal E_{\rm des}\cap\{P^\perp_{\one}\yr\ne0\}.
+\]
+On $\{P^\perp_{\one}\yr=0\}$ the data set is outside the proof domain and $\delta^{(a)}_n=\delta^{(b)}_n=1$ (Step~0); the
+event is null, so the convention for $\Pi_{X,\vartheta^*,e}$ there plays no role. It is null because $P^\perp_{\one}e$ has a
+nondegenerate Gaussian law on the $(n-1)$-dimensional space $\{v:\one^\top v=0\}$ and is independent of $\Xr$. Off this null
+event, on $\mathcal E_{\rm des}$, $\Dn$ is in the proof domain, so $\delta^{(a)}_n=\Pi_{X,\vartheta^*,e}(S\not\supseteq J_n)$
+and $\delta^{(b)}_n=\delta^{\rm ex}(X,\vartheta^*,e)$ there. By~(vi) and monotonicity, since $J_n\subseteq J^{\rm samp}_n(c_\beta)$
+implies $\{S\not\supseteq J_n\}\subseteq\{S\not\supseteq J^{\rm samp}_n(c_\beta)\}$,
+\[
+  \delta^{(a)}_n\le\delta^{\rm inc}(X,\vartheta^*,e)\qquad\text{almost surely on }\mathcal E_{\rm des}.
+\]
+Independence: $e$ is independent of $\Xr$, hence of $\mathcal E_{\rm des}$ and of the Borel functions $(X,\vartheta^*)$
+and $J^{\rm samp}_n(c_\beta)$ of $\Xr$ (Lemma~\ref{lem:B-floor}(vii)). No quantity computed from the response enters
+$\mathcal E_{\rm des}$, $X$, $\vartheta^*$ or $J^{\rm samp}_n(c_\beta)$; $s_y$ enters only through $y$, inside the
+posterior, after conditioning.
+\par\emph{Step 3 (uniform transfer; Lemma~\ref{lem:B-unif}).} For $s'_0\in\{1,\dots,s\}$ and $\eta>0$ let
+$K_\eta(s'_0)$ and $N_\eta(s'_0)$ be the constants of Lemma~\ref{lem:B-unif} for the classes with support size $s'_0$
+and constants $\mathbf c$, valid since $c_\beta>c_0(s,A)\ge c_0(s'_0,A)$. Put
+$K^\circ_\eta:=\max_{s'_0\le s}K_\eta(s'_0)$ and $N^\circ_\eta:=\max_{s'_0\le s}N_\eta(s'_0)$; they depend only on
+$(\eta,s,A,\mathbf c)$, that is, on $(\eta,s,A,\bar\kappa,\varphi,c_\psi,C_\beta)$. The support size $\sz=\sz(n)$ may vary with
+$n$. Let $n\ge\max\{3,2s,n_B,n_{C_q+1},N^\circ_\eta\}$ and $\sz=\sz(n)$. For a raw design $\mathsf X\in\mathcal E_{\rm des}$
+set $\mathsf h_n(\mathsf X,e):=\ind{\delta^{\rm inc}(X(\mathsf X),\vartheta^*(\mathsf X),e)>K^\circ_\eta r_n}$, and set $\mathsf h_n(\mathsf X,e):=0$ for
+$\mathsf X\notin\mathcal E_{\rm des}$; so $(X,\vartheta^*)$, which is defined only on
+$\{p_{\mathrm{ret}}=p\}\supseteq\mathcal E_{\rm des}$, is never evaluated off $\mathcal E_{\rm des}$. This function is jointly
+Borel by Step~1 (Lemma~\ref{lem:B-floor}(vii)) and the measurability of $\delta^{\rm inc}$ (Section~\ref{sec:B-design}).
+By the independence of Step~2 and Fubini's theorem,
+\begin{gather*}
+  \P\big[\mathcal E_{\rm des}\cap\{\delta^{\rm inc}(X,\vartheta^*,e)>K^\circ_\eta r_n\}\big]=\E\{\mathsf h_n(\Xr,e)\}=\E\{\Phi_n(\Xr)\},\\
+  \Phi_n(\mathsf X):=\int \mathsf h_n(\mathsf X,e)\,d\P_e(e)\le\eta\,\mathbf 1_{\mathcal E_{\rm des}}(\mathsf X),
+\end{gather*}
+by Lemma~\ref{lem:B-unif} at the actual support size $\sz$, since $(X,\vartheta^*)\in\mathcal X_n$ on
+$\mathcal E_{\rm des}$ (Step~1). Thus the fixed-design upper-tail event, restricted to $\mathcal E_{\rm des}$, has
+probability at most $\eta$. The same argument holds with $\delta^{\rm ex}$ and $\mathcal X^{\rm BM}_n$ at every such $n$ at
+which Assumption~A7$'$(b) holds.
+\par\emph{Step 4 (assembly of (a) and (b)).} Fix $\varepsilon\in(0,1)$. Let $n_P(\varepsilon,A,L)$ be the least integer
+$\ge3$ with $5n^Ae^{-c_2n/L^4}\le\varepsilon/2$ for every $n\ge n_P$; it exists because the left side tends to $0$ and is
+decreasing once $n\ge AL^4/c_2$. Put
+\[
+  K_\varepsilon:=K^\circ_{\varepsilon/2},\qquad
+  n'_\varepsilon:=\max\big\{3,\ 2s,\ n_B(s,A,L),\ n_P(\varepsilon,A,L),\ N^\circ_{\varepsilon/2},\ \lceil c_\beta/\{c_\beta-c_0(s,A)\}\rceil\big\},
+\]
+which depend only on $\varepsilon$ and $(s,A,L,c_\psi,\bar\kappa,\varphi,C_\beta)$. The last term is the onset
+$n\ge c_{\rm bm}/\{c_{\rm bm}-c_0(\sz,A)\}$ of Proposition~\ref{prop:B-fd} at $c_{\rm bm}=c_\beta$. Since $c_{\rm bm}/(c_{\rm bm}-c_0)$
+is increasing in $c_0<c_{\rm bm}$ and $c_0(s,A)\ge c_0(\sz,A)$, it covers $c_\beta/\{c_\beta-c_0(\sz,A)\}$ for every $\sz\le s$; it
+depends on $(s,A,C_\beta)$ only. The bound of Step~3 holds for $n\ge N^\circ_{\varepsilon/2}$, and a larger threshold keeps
+it. The constants $K^\circ_{\varepsilon/2}$ and $N^\circ_{\varepsilon/2}$ are, as in Step~3, the
+maxima over $1\le s'_0\le s$ of the multipliers and onsets of Lemma~\ref{lem:B-unif} at level $\varepsilon/2$.
+\par(a) Let $n\ge\max\{n_{C_q+1},n'_\varepsilon\}$. By Steps~2 and~3, the failure event
+$\mathcal P_n^c\cup\big[\mathcal P_n\cap\{1-\Pi(S\supseteq J_n\mid\Dn)>K_\varepsilon r_n\}\big]$ is contained, up to a null event,
+in $\mathcal E_{\rm des}^c$ together with the fixed-design upper-tail event $\{\delta^{\rm inc}>K_\varepsilon r_n\}$
+restricted to $\mathcal E_{\rm des}$: on $\mathcal E_{\rm des}\cap\{P^\perp_{\one}\yr\ne0\}$ the data set is in $\mathcal P_n$
+and $\delta^{(a)}_n\le\delta^{\rm inc}$. By Lemma~\ref{lem:B-floor}(o) and Step~3, its probability is at most
+$\P(\mathcal E_{\rm des}^c)+\varepsilon/2\le\varepsilon$. So $\P^*\{1-\Pi(S\supseteq J_n\mid\Dn)\le K_\varepsilon r_n\}\ge1-\varepsilon$,
+with every data set outside $\mathcal P_n$ counted as a failure, whatever the size of $K_\varepsilon r_n$. $n_\beta$ is not
+used: $J_n$ is defined at each $n$ and may be empty, and then $\delta^{(a)}_n=0$ on the domain. This is the form of
+Remark~\ref{rem:th-thresholds}(a), and it implies $\Pi(S\supseteq J_n\mid\Dn)=1-\OP(r_n)$. By
+Lemma~\ref{lem:B-post}(d) with $J=J_n$, for every $j\in J_n$, $1-\PIP_j\le\Pi(S\not\supseteq J_n\mid\Dn)$, so
+$\max_{j\in J_n}(1-\PIP_j)=\OP(r_n)$, vacuous if $J_n=\emptyset$.
+\par(b) Suppose that Assumption~A7$'$(b) holds with this $C_\beta$ for $n\ge n_\beta$, and let
+$n\ge\max\{n_{C_q+1},n_\beta,n'_\varepsilon\}$. By Lemma~\ref{lem:B-floor}(vi) at this $n$, $J_n=\Sz$ and (BM; $c_\beta$)
+holds on $\mathcal E_{\rm des}$, so $(X,\vartheta^*)\in\mathcal X^{\rm BM}_n$ there (Step~1), and on $\mathcal E_{\rm des}$,
+$\delta^{(b)}_n=\delta^{\rm ex}(X,\vartheta^*,e)$ almost surely (Step~2). As in~(a), the failure event
+$\mathcal P_n^c\cup\big[\mathcal P_n\cap\{1-\Pin{\Sz}>K_\varepsilon r_n\}\big]$ is contained, up to a null event, in
+$\mathcal E_{\rm des}^c$ together with the fixed-design upper-tail event for $\delta^{\rm ex}$ restricted to
+$\mathcal E_{\rm des}$; its probability is at most $\P(\mathcal E_{\rm des}^c)+\varepsilon/2\le\varepsilon$. Hence
+$1-\Pin{\Sz}=\OP(r_n)$.
+\par\emph{Inclusion probabilities.} Lemma~\ref{lem:B-post}(a) with $\Pi=\Pin{\cdot}$, extended by $0$ off $\Om$, gives,
+for every data set in the domain, $\max_{j\le p}\abs{\PIP_j-\ind{j\in\Sz}}\le1-\Pin{\Sz}$. This is deterministic and holds
+on the whole domain: a removed column has $\PIP_j=0$, and $\Pin{\Sz}=0$ when $\Sz$ contains a removed column or
+$\sz>K$, so Lemma~\ref{lem:B-post}(a) applies with the zero extension.
+\par\emph{Point estimates.} Let $\varepsilon\in(0,1)$ and $n\ge\max\{n_{C_q+1},n_\beta,n'_\varepsilon\}$ with in addition
+$K_\varepsilon r_n<\tfrac12$, which holds for all large $n$ since $r_n\to0$. On $\{\delta^{(b)}_n\le K_\varepsilon r_n\}$ the
+data set is in the domain and $\Pin{\Sz}>\tfrac12$, so by Lemma~\ref{lem:B-post}(b), $\HPM=\MPM=\Sz$ for every rule for
+ties. Hence $\P^*(\HPM=\MPM=\Sz)\ge1-\varepsilon$ for all large $n$; as $\varepsilon$ is arbitrary,
+$\P^*(\HPM=\MPM=\Sz)\to1$ along $n\ge n_\beta$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{cor:th-fixed}]
+Take $C_\beta:=C_{\rm sel}(s,A)+1>C_{\rm sel}$. For $n\ge3$ and $p\le n^A$, $\log(p\sqrt n)\le(A+\tfrac12)\log n$. If
+$\bbmin\ge\underline b$, then $\varphi b_j\ge\varphi\underline b$ for every $j\in\Sz$, and
+$\varphi\underline b\ge C_\beta\sqrt{(A+\tfrac12)\log n/n}$ implies $\varphi b_j\ge C_\beta\sqrt{\log(p\sqrt n)/n}$, which is
+Assumption~A7$'$(b) at $n$. Since $\log n/n$ is decreasing on $n\ge3$, the condition
+$C_\beta^2(A+\tfrac12)\log n/n\le\varphi^2\underline b^2$ holds for every $n\ge n^*$, where
+$n^*=n^*(\underline b,\varphi,A,s)$ is the least integer $\ge3$ at which it holds; it exists because $\log n/n\to0$, and
+$C_\beta$ depends on $(s,A)$ only. So $n_\beta\le n^*$, and Proposition~\ref{thm:th-select}(b) applies from
+$\max\{n_{C_q+1},n^*,n'_\varepsilon\}$ on.
+\end{proof}
+
+\paragraph{Expected posterior loss under Proposition~\ref{thm:th-select}(b).} The same conditioning, with the fixed-design
+expectation bound in place of the tail bound, controls the mean of the loss; off the design event the loss is at most
+one. This form is not used elsewhere, and nothing of the kind is claimed for part~(a).
+
+\begin{proposition}[Expectation bound]\label{prop:B-S-exp}
+Under the hypotheses of Proposition~\ref{thm:th-select}(b) there are $C^\circ$ and $n''$, depending only on
+$(s,A,L,c_\psi,\bar\kappa,\varphi,C_\beta)$, such that for every $n\ge\max\{n_{C_q+1},\,n_\beta,\,n''\}$
+\[
+  \E^*\{1-\Pin{\Sz}\}\le\E^*\delta^{(b)}_n\le C^\circ r_n+\P(\mathcal E_{\rm des}^c)\le C^\circ r_n+5n^Ae^{-c_2n/L^4}.
+\]
+Hence $\E^*\{1-\Pin{\Sz}\}=O(r_n)$ along $n\ge n_\beta$.
+\end{proposition}
+
+Here $\delta^{(b)}_n$ is the loss of Step~0, equal to $1$ off the proof domain, so the first inequality holds for any
+measurable $[0,1]$-valued convention off the domain. Nothing uniform over laws is claimed: the display is a bound at
+each $n$, and its onset involves $n_{C_q+1}$ and $n_\beta$, which are properties of the sequence of laws, as in
+Remark~\ref{rem:th-thresholds}.
+
+\begin{proof}
+(1) \emph{Fixed-design bound.} Fix $s'_0\in\{1,\dots,s\}$ and let $n_{\rm E}(s'_0)$ and $C_{\rm E}(s'_0)$ be the constants of
+Proposition~\ref{prop:B-fd-exp} for $\sz=s'_0$, $\mathsf B=M^{\rm sel}_E$, $\varphi_0$, $c_{\rm bm}=c_\beta$ and $g_0$, the constants $\mathbf c$
+of Step~1, valid since $c_\beta>c_0(s,A)\ge c_0(s'_0,A)$. Every $(X,\vartheta^*)\in\mathcal X^{\rm BM}_n$ with support size
+$s'_0$ satisfies its hypotheses at $n$: the size conditions $s'_0\le K$ and $2\le p\le n^A$, and (E), (F$_\lambda$),
+(F$_w$; $g_0$) and (BM; $c_\beta$), are the defining conditions of $\mathcal X^{\rm BM}_n$; and the noise $e\sim\Normal_n(0,I_n)$
+is unit Gaussian. So for $n\ge n_{\rm E}(s'_0)$, $\int\delta^{\rm ex}(X,\vartheta^*,e)\,d\P_e(e)\le C_{\rm E}(s'_0)r_n$ for every
+such pair. Put $C^\circ:=\max_{s'_0\le s}C_{\rm E}(s'_0)$ and $n^\circ_{\rm E}:=\max_{s'_0\le s}n_{\rm E}(s'_0)$; they depend only
+on $(s,A,\mathbf c)$, that is, on $(s,A,\bar\kappa,\varphi,c_\psi,C_\beta)$.
+\par(2) \emph{Design event.} Let $n'':=\max\{3,2s,n_B(s,A,L),n^\circ_{\rm E}\}$ and $n\ge\max\{n_{C_q+1},n_\beta,n''\}$. By
+Step~1 and Lemma~\ref{lem:B-floor}(vi), on $\mathcal E_{\rm des}$, $(X,\vartheta^*)\in\mathcal X^{\rm BM}_n$ at the actual
+support size $\sz=\sz(n)$, and by Step~2, $\delta^{(b)}_n=\delta^{\rm ex}(X,\vartheta^*,e)$ almost surely on
+$\mathcal E_{\rm des}$.
+\par(3) \emph{Integration.} As in Step~3, set $\mathsf g_n(\mathsf X,e):=\delta^{\rm ex}(X(\mathsf X),\vartheta^*(\mathsf X),e)$ for
+$\mathsf X\in\mathcal E_{\rm des}$ and $\mathsf g_n(\mathsf X,e):=0$ otherwise; it is jointly Borel and $[0,1]$-valued
+(Lemma~\ref{lem:B-floor}(vii); Section~\ref{sec:B-design}). Since $0\le\delta^{(b)}_n\le1$, by Step~2, independence and
+Fubini's theorem,
+\begin{gather*}
+  \E^*\delta^{(b)}_n\le\E\{\mathsf g_n(\Xr,e)\}+\P(\mathcal E_{\rm des}^c)=\E\{\Psi_n(\Xr)\}+\P(\mathcal E_{\rm des}^c),\\
+  \Psi_n(\mathsf X):=\int \mathsf g_n(\mathsf X,e)\,d\P_e(e)\le C^\circ r_n\mathbf 1_{\mathcal E_{\rm des}}(\mathsf X),
+\end{gather*}
+by~(1) at $\sz$. Lemma~\ref{lem:B-floor}(o) bounds $\P(\mathcal E_{\rm des}^c)$. Since $5n^Ae^{-c_2n/L^4}/r_n\to0$, there
+is an $n_{\rm r}(A,L)$, depending only on $(A,L)$, such that $5n^Ae^{-c_2n/L^4}\le r_n$ for every $n\ge n_{\rm r}(A,L)$. Thus
+$\E^*\delta^{(b)}_n\le(C^\circ+1)r_n$ for every $n\ge\max\{n_{C_q+1},n_\beta,n'',n_{\rm r}(A,L)\}$, which gives the $O(r_n)$ bound.
+\end{proof}

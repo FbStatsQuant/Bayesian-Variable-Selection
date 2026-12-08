@@ -1,0 +1,45 @@
+% A0_preliminaries.tex -- notation, probabilistic and deterministic tools, cited results, design lemmas, and the proofs of the
+% auxiliary propositions (density consistency, selection, misspecification) that the proofs of Section 4 cite.
+% Ported from the previous paper's appendix (parts: A0a setting and statements; A0b notation; A0c deterministic tools;
+% A0d results used by the assemblies; A0e random design; A0f--A0h proofs of the auxiliary propositions; A0i proofs of A0d).
+% All original labels are kept.  Local environments below are guarded so that this file compiles in main.tex as is.
+
+\makeatletter
+\@ifundefined{definition}{\theoremstyle{definition}\newtheorem{definition}[lemma]{Definition}}{}
+\@ifundefined{remarkA}{\theoremstyle{definition}\newtheorem{remarkA}[lemma]{Remark}}{}
+\makeatother
+% macros of the previous appendix that main.tex / macros.tex may not define
+\providecommand{\Px}{P_x}
+\providecommand{\Pin}[1]{\Pi(#1\mid\Dn)}
+\providecommand{\pis}[1]{\pi(#1\mid y)}
+\providecommand{\SSq}{\mathrm{SS}}
+\providecommand{\lmin}{\lambda_{\min}}
+\providecommand{\rn}{\sqrt{\log n/n}}
+
+\subsection{Notation, tools and auxiliary results}\label{app:prelim}
+
+This subsection collects what the proofs of Section~\ref{sec:results} share. Section~\ref{sec:theory-setting} fixes the
+setting and states, as Propositions~\ref{thm:th-dist}--\ref{cor:th-many}, the results on density consistency, on the
+selection of the true model and on misspecification that the proofs of the results of Section~\ref{sec:results} cite;
+the proofs of these propositions are kept here. Section~\ref{sec:B-notation} lists the notation and the conventions that
+all proofs share. Section~\ref{sec:B-tools} gives deterministic tools,
+Section~\ref{sec:B-cited} states the results on which the proofs of Propositions~\ref{thm:th-dist}
+and~\ref{thm:th-select} rest, and Section~\ref{sec:B-design} gives the lemmas on the random design.
+Sections~\ref{sec:B-proof-D}, \ref{sec:B-proof-S} and~\ref{sec:B-proof-M} prove
+Proposition~\ref{thm:th-dist}, Propositions~\ref{thm:th-select} and~\ref{cor:th-fixed}, and
+Propositions~\ref{thm:th-mis} and~\ref{cor:th-many}. The proof of Proposition~\ref{thm:th-mis} uses only
+Sections~\ref{sec:B-notation} and~\ref{sec:B-tools}; Proposition~\ref{cor:th-many} also uses
+Propositions~\ref{thm:th-dist} and~\ref{thm:th-select}. Section~\ref{sec:B-proof-M} ends with the example behind the
+sentence that follows Proposition~\ref{cor:th-many} (Lemma~\ref{lem:B-aux-below}).
+Section~\ref{sec:B-cited-proofs} proves the results of Section~\ref{sec:B-cited},
+using only Sections~\ref{sec:B-notation}--\ref{sec:B-cited} and auxiliary lemmas of its own.
+
+\input{appendix/A0a_setting}
+\input{appendix/A0b_notation}
+\input{appendix/A0c_tools}
+\input{appendix/A0d_cited}
+\input{appendix/A0e_design}
+\input{appendix/A0f_proof_D}
+\input{appendix/A0g_proof_S}
+\input{appendix/A0h_proof_M}
+\input{appendix/A0i_cited_proofs}

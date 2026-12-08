@@ -1,0 +1,643 @@
+% sections/05g_proof_M.tex -- Appendix B.7: proof of Theorem 3.6 and Corollary 3.7.
+
+\subsubsection{Proof of Proposition~\ref{thm:th-mis} and Proposition~\ref{cor:th-many}}\label{sec:B-proof-M}
+
+Besides Lemmas~\ref{lem:B-score}, \ref{lem:B-hell} and~\ref{lem:B-post}, the strong law of large numbers and the law of
+the iterated logarithm of \citet{HartmanWintner1941}, the proof uses no other result beyond elementary facts (Cauchy
+interlacing; continuity of eigenvalues and of the matrix inverse; the mean and variance of an inverse-gamma law;
+Markov's and Chebyshev's inequalities; the law of total variance). In particular, no Gaussian-likelihood identity of
+the truth (the identity for the expected ratio of the marginal likelihood to the true density, exact $\chi^2$ laws,
+truncated moments) is used in the proof of Proposition~\ref{thm:th-mis}: the response law under
+Assumption~A8 is arbitrary.
+
+The section is organised as follows. Lemmas~\ref{lem:B-pop}--\ref{lem:B-lil} give the population least-squares
+facts, deterministic bounds on the scores, the almost-sure limits of the sample moments, and a law of the iterated
+logarithm for the score. Proposition~\ref{thm:th-mis} is then proved in the order (ii), (i), (iii), because the proof of
+part~(ii) is used in the proofs of parts~(i) and~(iii). Lemma~\ref{lem:B-red} shows that the candidate problem of
+Proposition~\ref{cor:th-many} is a problem of the kind treated in Propositions~\ref{thm:th-dist} and~\ref{thm:th-select}, and
+the corollary follows. The section ends with Lemma~\ref{lem:B-aux-below}, the two-candidate example behind the sentence
+that follows Proposition~\ref{cor:th-many}.
+
+\paragraph{Setting and notation under Assumption~A8.} Throughout the proof of
+Proposition~\ref{thm:th-mis}, Assumption~A8(a) holds. Write $p_{\mathcal C}:=\abs{\mathcal C}$,
+$2\le p_{\mathcal C}<\infty$, relabel $\mathcal C=\{1,\dots,p_{\mathcal C}\}$, and write $x:=x_{\mathcal C}\in\R^{p_{\mathcal C}}$,
+$x_i:=x_{\mathcal C,i}$. The pairs $(x_i,\yr_i)$, $i=1,2,\dots$, are \emph{one} i.i.d.\ sequence from a fixed law,
+whose probability is $\P^*$; all almost-sure statements refer to this sequence, and
+$\Dn^{\mathcal C}=\{(x_i,\yr_i)\}_{i\le n}$. Indices written $N$ with a subscript ($N_0$, $N_1$, $N_S$, $N''_S$, $N_2$,
+$N'_\epsilon$) are finite and depend on the sample path, and $N'_\epsilon$ depends also on $\epsilon$; the path is not
+named. In this section $\Px$ is the law of $x=x_{\mathcal C}$.
+
+\emph{Population objects.} $\mu_x:=\E x$, $\Sigma:=\Var(x)\succ0$, $c_{xy}:=\Cov(x,\yr)$, $\sigma_y^2:=\Var(\yr)$,
+$\Corr(x)$ is the correlation matrix of $x$. A subscript $S\subseteq\mathcal C$ restricts a vector to the coordinates in
+$S$ and a matrix to the rows and columns in $S$: $x_S$, $\mu_{x,S}$, $\Sigma_S$, $c_{Sy}=\Cov(x_S,\yr)$, and
+$\hat\Sigma_S$, $\hat c_{Sy}$ for the sample objects below.
+$\check x:=(1,x^\top)^\top\in\R^{p_{\mathcal C}+1}$, $\Upsilon:=\E\check x\check x^\top$; for $S\subseteq\mathcal C$,
+$\check x_S:=(1,x_S^\top)^\top$ and $\Upsilon_S:=\E\check x_S\check x_S^\top$ (a principal submatrix of $\Upsilon$).
+All entries are finite by Assumption~A8(a) and the Cauchy--Schwarz inequality ($\E\abs{x_jx_l},\E\abs{x_j\yr}<\infty$).
+For $S\subseteq\mathcal C$,
+\[
+  \sigma^2_S:=\inf_{a\in\R,\,b\in\R^S}\E(\yr-a-x_S^\top b)^2,\qquad \rho^2_S:=1-\sigma^2_S/\sigma_y^2 .
+\]
+The pseudo-true objects of~\eqref{eq:th-pseudo} are $(\alpha_{\mathcal C},\beta^{\mathcal C},\sigma^2_{\mathcal C})$,
+$u:=\varepsilon_{\mathcal C}=\yr-\alpha_{\mathcal C}-x^\top\beta^{\mathcal C}$, and $\Sz^{\mathcal C}=\supp\beta^{\mathcal C}$.
+The copies of $u$ are $u_i:=\yr_i-\alpha_{\mathcal C}-x_i^\top\beta^{\mathcal C}$, and $U:=(u_1,\dots,u_n)^\top$.
+
+\emph{Sample objects.} $\bar x^{\mathrm r}$, $\bar y^{\mathrm r}$ are the sample means; $Y_c:=P^\perp_{\one}\yr$ (the centred
+response, $\yr=(\yr_1,\dots,\yr_n)^\top$); $s_y^2:=\norm{Y_c}^2/(n-1)$; $d_j^2:=\sum_i(x_{ij}-\bar x^{\mathrm r}_j)^2/(n-1)$;
+$\hat\Sigma:=\sum_i(x_i-\bar x^{\mathrm r})(x_i-\bar x^{\mathrm r})^\top/(n-1)$ (divisor $n-1$; the matrix
+$\hat\Sigma^\zeta$ of Section~\ref{sec:B-cited} has divisor $n$),
+$\hat c_{xy}:=\sum_i(x_i-\bar x^{\mathrm r})(\yr_i-\bar y^{\mathrm r})/(n-1)$; $\DX=\operatorname{diag}(d_j)$, and
+$(\DX)_S$ is its block for $S$. When all $d_j>0$ and $s_y>0$, the standardised design $X$ and response $y$ of
+\eqref{eq:standardise} have columns $X_j=(\Xr_j-\bar x^{\mathrm r}_j\one)/d_j$ ($\norm{X_j}^2=n-1$,
+$\one^\top X_j=0$) and $\norm{y}^2=n-1$, and for $S\subseteq\mathcal C$
+\[
+  G_S=X_S^\top X_S=(n-1)(\DX)_S^{-1}\hat\Sigma_S(\DX)_S^{-1},\quad H_S=(n+1)G_S+I,\quad
+  \mathsf D_S=\frac{\det H_S}{\det(G_S+I)},
+\]
+\[
+  \SSq_S=y^\top y-n\,y^\top X_SH_S^{-1}X_S^\top y,\qquad a_0=b_0=0.01 .
+\]
+($\mathsf D_\emptyset=1$, $\SSq_\emptyset=n-1$.) The raw OLS residual sum of squares with intercept is
+\[
+  \mathrm{RSS}_S:=\min_{a,b}\norm{\yr-a\one-\Xr_Sb}^2=\norm{(I-P_{\check X_S})\yr}^2,\qquad
+  \check X_S:=[\one,\Xr_S]\in\R^{n\times(\abs S+1)},
+\]
+with $\Xr$ the \emph{raw, uncentred} $n\times p_{\mathcal C}$ matrix of the $x_i$ and $\Xr_j$ its $j$th column. Since
+$\operatorname{span}\check X_S=\operatorname{span}\{\one\}\oplus\operatorname{span}X_S$ (orthogonal sum, as $X_S$ is
+centred and has the same span as the centred raw columns),
+\begin{equation}\label{eq:B-M11}
+  \mathrm{RSS}_S=\norm{(I-P_{X_S})Y_c}^2=s_y^2\,\norm{(I-P_{X_S})y}^2=:s_y^2\,\mathrm{RSS}^{\mathrm{std}}_S .
+\end{equation}
+
+\emph{The posterior.} $\Pi(\cdot\mid\Dn^{\mathcal C})$ is the method's exact posterior run on $(\yr,\Xr)$ with $p$ replaced by
+$p_{\mathcal C}$ (Section~\ref{sec:theory-mis}). On the all-retained event $p_{\mathrm{ret}}=p_{\mathcal C}$ with $s_y>0$ (inside the
+proof domain, $p_{\mathrm{ret}}\ge2$ and $s_y>0$, of Section~\ref{sec:theory-setting}) and for $n\ge2p_{\mathcal C}$ the cap is
+$K=\min(p_{\mathcal C},\lfloor n/2\rfloor)=p_{\mathcal C}$, so $\Om=2^{\mathcal C}$, and by Lemma~\ref{lem:B-score}(a) and the model
+prior~\eqref{eq:score} with $p=p_{\mathcal C}$,
+\begin{equation}\label{eq:B-M12}
+  \pis{S}:=\Pi(S\mid\Dn^{\mathcal C})=\frac{\varpi(\abs S)\,\mathsf D_S^{-1/2}(2b_0+\SSq_S)^{-(a_0+n/2)}}
+  {\sum_{S'\subseteq\mathcal C}\varpi(\abs{S'})\,\mathsf D_{S'}^{-1/2}(2b_0+\SSq_{S'})^{-(a_0+n/2)}},
+\end{equation}
+where in~\eqref{eq:score} $w(j)=\tfrac12\tbinom{2p_{\mathcal C}-1}{j}^{-1}$. Every prior ratio is bounded by a constant of $p_{\mathcal C}$ alone:
+\begin{equation}\label{eq:B-M13}
+  \frac{\varpi(\abs S)}{\varpi(\abs{S'})}=\frac{w(\abs S)}{w(\abs{S'})}\le c_{\mathcal C}:=\binom{2p_{\mathcal C}-1}{p_{\mathcal C}}
+  \qquad(S,S'\subseteq\mathcal C),
+\end{equation}
+since $1\le\binom{2p_{\mathcal C}-1}{j}\le\binom{2p_{\mathcal C}-1}{p_{\mathcal C}}$ for $0\le j\le p_{\mathcal C}$. Given $S$, a
+draw $(\theta_S,v)$ on the standardised scale has response-scale coefficient $\vartheta_S=s_y\theta_S$ and variance
+$\sigma^2=s_y^2v$ (Section~\ref{sec:B-notation}), and is mapped to original units by
+$\beta_j:=\vartheta_j/d_j$ ($j\in S$), $\beta_j:=0$ ($j\notin S$), the plug-in intercept
+$\hat\alpha:=\bar y^{\mathrm r}-\bar x^{\mathrm r\top}\beta$, and defines the density, with respect to $\Px(dx)\,dy$,
+\[
+  f(x,y)=\phi(y;\hat\alpha+x^\top\beta,\sigma^2)=\phi\big(y;\bar y^{\mathrm r}+(x-\bar x^{\mathrm r})^\top\beta,\sigma^2\big)
+  \qquad(\text{see }\eqref{eq:th-dens}).
+\]
+Data sets outside the proof domain are failures in every statement (Section~\ref{sec:theory-setting}). Data sets in the
+proof domain with $p_{\mathrm{ret}}<p_{\mathcal C}$ or $n<2p_{\mathcal C}$ are not described by~\eqref{eq:B-M12}: the method then
+uses $p_{\mathrm{ret}}$ columns, or a cap $K<p_{\mathcal C}$. By Lemma~\ref{lem:B-F2}(a), almost surely only finitely many $n$
+are of either kind. Every statement of Proposition~\ref{thm:th-mis} is a limit as $n\to\infty$ along one path, so these $n$ do
+not affect it.
+
+\medskip
+\begin{lemma}[Population least squares]\label{lem:B-pop}
+Under Assumption~A8(a):
+\begin{enumerate}[label=(\alph*)]
+  \item For every $S\subseteq\mathcal C$ the infimum $\sigma^2_S$ is attained at a unique $(\alpha_S,\beta^S)$, with
+    $\beta^S=\Sigma_S^{-1}c_{Sy}$ ($\beta^\emptyset$ empty), $\alpha_S=\E\yr-\mu_{x,S}^\top\beta^S$ and
+    $\sigma^2_S=\sigma_y^2-c_{Sy}^\top\Sigma_S^{-1}c_{Sy}$. In particular
+    $(\alpha_{\mathcal C},\beta^{\mathcal C})=(\alpha_{\mathcal C},\Sigma^{-1}c_{xy})$ is unique, and
+    $\sigma^2_{\mathcal C}\le\sigma^2_S\le\sigma^2_\emptyset=\sigma_y^2$; hence $\sigma_y^2\ge\sigma^2_{\mathcal C}>0$ and
+    $1-\rho^2_S=\sigma^2_S/\sigma_y^2\ge 1-\rho^2_{\mathcal C}>0$.
+  \item (\emph{Normal equations.}) $\E u=0$, $\E(x_ju)=0$ for all $j\in\mathcal C$, i.e.\ $\E(\check xu)=0$; and
+    $\E u^2=\sigma^2_{\mathcal C}$.
+  \item (\emph{Supersets share the pseudo-true value.}) If $S\supseteq\Sz^{\mathcal C}$ then
+    $(\alpha_S,\beta^S)=(\alpha_{\mathcal C},\beta^{\mathcal C}_S)$ and $\sigma^2_S=\sigma^2_{\mathcal C}$.
+  \item (\emph{Risk gap.}) If $S\not\supseteq\Sz^{\mathcal C}$ then $\sigma^2_S>\sigma^2_{\mathcal C}$, i.e.\
+    $\rho^2_S<\rho^2_{\mathcal C}$.
+  \item (\emph{Log score; the definition of $f_0$.}) For $(a,b,\varsigma^2)\in\R\times\R^{p_{\mathcal C}}\times(0,\infty)$,
+    $\mathcal L(a,b,\varsigma^2):=\E\log\phi(\yr;a+x^\top b,\varsigma^2)=-\tfrac12\log(2\pi\varsigma^2)-\E(\yr-a-x^\top b)^2/(2\varsigma^2)$ is finite and is
+    uniquely maximised at $(\alpha_{\mathcal C},\beta^{\mathcal C},\sigma^2_{\mathcal C})$. Distinct parameters give distinct laws
+    $\Px(dx)\,\phi(y;a+x^\top b,\varsigma^2)\,dy$: if $a+x^\top b=a'+x^\top b'$ $\Px$-a.s., then $\Var((b-b')^\top x)=0$, so
+    $b=b'$ by $\Sigma\succ0$, and then $a=a'$. So the maximising law $f_0$ is unique.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) $r_S(a,b):=\E(\yr-a-x_S^\top b)^2$ is a finite quadratic in $(a,b)$ with Hessian $2\Upsilon_S$. $\Upsilon_S\succ0$:
+for $(a,b)\ne0$, $(a,b^\top)\Upsilon_S(a,b^\top)^\top=\E(a+x_S^\top b)^2=(a+\mu_{x,S}^\top b)^2+b^\top\Sigma_Sb>0$, because $\Sigma_S$ is a principal
+submatrix of $\Sigma\succ0$. So $r_S$ is strictly convex and coercive, its minimiser is unique and solves the normal
+equations $\E[\check x_S(\yr-a-x_S^\top b)]=0$, whose solution is the displayed one; substituting gives $\sigma^2_S$.
+Monotonicity in $S$ holds because the feasible set grows with $S$; $\sigma^2_\emptyset=\sigma_y^2$ is the variance;
+$\sigma^2_{\mathcal C}>0$ is Assumption~A8(a).
+
+(b) The normal equations for $S=\mathcal C$, and $\E u^2=r_{\mathcal C}(\alpha_{\mathcal C},\beta^{\mathcal C})=\sigma^2_{\mathcal C}$.
+
+(c) Since $\supp\beta^{\mathcal C}=\Sz^{\mathcal C}\subseteq S$, the pair $(\alpha_{\mathcal C},\beta^{\mathcal C}_S)$ is feasible for $S$ and
+attains $r_{\mathcal C}(\alpha_{\mathcal C},\beta^{\mathcal C})=\sigma^2_{\mathcal C}\le\sigma^2_S$. Hence it is a minimiser for $S$, and by
+uniqueness it is $(\alpha_S,\beta^S)$.
+
+(d) If $\sigma^2_S=\sigma^2_{\mathcal C}$, then $(\alpha_S,\beta^S)$ padded with zeros on $\mathcal C\setminus S$ attains
+$\sigma^2_{\mathcal C}$ over $\mathcal C$, so by uniqueness in~(a) it equals $(\alpha_{\mathcal C},\beta^{\mathcal C})$; then
+$\Sz^{\mathcal C}=\supp\beta^{\mathcal C}\subseteq S$, a contradiction. With~(a), $\sigma^2_S>\sigma^2_{\mathcal C}$.
+
+(e) $\E(\yr-a-x^\top b)^2<\infty$ by Assumption~A8(a). For fixed $\varsigma^2$, $\mathcal L$ is maximised exactly where $r_{\mathcal C}$ is minimised, i.e.\
+uniquely at $(\alpha_{\mathcal C},\beta^{\mathcal C})$ by~(a); the profile $-\tfrac12\log(2\pi\varsigma^2)-\sigma^2_{\mathcal C}/(2\varsigma^2)$ has derivative
+$(\sigma^2_{\mathcal C}-\varsigma^2)/(2\varsigma^4)$ in $\varsigma^2$, so it is uniquely maximised at $\varsigma^2=\sigma^2_{\mathcal C}>0$. Any maximiser
+$(a,b,\varsigma^2)$ satisfies $\mathcal L(a,b,\varsigma^2)\le\mathcal L(\alpha_{\mathcal C},\beta^{\mathcal C},\varsigma^2)\le\mathcal L(\alpha_{\mathcal C},\beta^{\mathcal C},\sigma^2_{\mathcal C})$ with equality
+throughout only at the stated point.
+\end{proof}
+
+\begin{lemma}[Deterministic score bounds]\label{lem:B-F1}
+Fix $n\ge3$ and a data set with $d_j>0$ for all $j\in\mathcal C$ and $s_y>0$. Suppose
+$\lmin(G_{\mathcal C})\ge g$ for some $g\ge1$. Then for every $S\subseteq\mathcal C$:
+\begin{enumerate}[label=(\roman*)]
+  \item $\lmin(G_S)\ge g$ (for $S\ne\emptyset$);
+  \item $\abs S\log(n+1)-\abs S\log2\le\log\mathsf D_S\le\abs S\log(n+1)$;
+  \item $\mathrm{RSS}^{\mathrm{std}}_S\le\SSq_S\le\mathrm{RSS}^{\mathrm{std}}_S+2$, equivalently
+    $\mathrm{RSS}_S\le s_y^2\SSq_S\le\mathrm{RSS}_S+2s_y^2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) $G_S$ is a principal submatrix of $G_{\mathcal C}$, so $\lmin(G_S)\ge\lmin(G_{\mathcal C})$ (Cauchy interlacing).
+
+(ii) By Lemma~\ref{lem:B-score}(b), $\mathsf D_S=\prod_{i\le\abs S}\upsilon_n(\lambda_i(G_S))$ with
+$\upsilon_n(\lambda)=((n+1)\lambda+1)/(\lambda+1)$ increasing and $\upsilon_n<n+1$; for $\lambda\ge g\ge1$,
+$\upsilon_n(\lambda)\ge(n+1)\lambda/(\lambda+1)\ge(n+1)/2$. Take logarithms. ($S=\emptyset$: $\mathsf D_\emptyset=1$.)
+
+(iii)
+Apply Lemma~\ref{lem:B-score}(f) to $S$. By its lower bound,
+$\SSq_S\ge\norm{(I-P_{X_S})y}^2=\mathrm{RSS}^{\mathrm{std}}_S$. By the upper bound with $g$ from~(i),
+$\SSq_S\le\norm{(I-P_{X_S})y}^2+\mathsf r_g\norm{P_{X_S}y}^2$ with $\mathsf r_g=(1+1/g)/(n+1)\le2/(n+1)$, and
+$\norm{P_{X_S}y}^2\le\norm{y}^2=n-1$, so $\SSq_S-\mathrm{RSS}^{\mathrm{std}}_S\le2(n-1)/(n+1)<2$.
+($S=\emptyset$: $\SSq_\emptyset=n-1=\mathrm{RSS}^{\mathrm{std}}_\emptyset$.)
+Multiply by $s_y^2$ and use~\eqref{eq:B-M11}.
+\end{proof}
+
+In words: once $\lmin(G_{\mathcal C})\ge1$, the ridge changes $\SSq_S$ by less than $2$ (an $O(1)$ ridge correction) and
+$\log\mathsf D_S-\abs S\log(n+1)\in[-\abs S\log2,0]$ (the determinant scale), for all $2^{p_{\mathcal C}}$ models at once.
+
+\begin{lemma}[Almost-sure limits]\label{lem:B-F2}
+Under Assumption~A8(a) there is an event $\mathcal B_0$ with $\P^*(\mathcal B_0)=1$ such that for every sample
+path in $\mathcal B_0$, as $n\to\infty$:
+\begin{equation}\label{eq:B-M31}
+  \begin{gathered}
+  \bar x^{\mathrm r}\to\mu_x,\quad \bar y^{\mathrm r}\to\E\yr,\quad \hat\Sigma\to\Sigma,\quad \hat c_{xy}\to c_{xy},\quad
+  s_y^2\to\sigma_y^2,\\
+  n^{-1}\check X_{\mathcal C}^\top\check X_{\mathcal C}\to\Upsilon .
+  \end{gathered}
+\end{equation}
+Consequently, for every path in $\mathcal B_0$:
+\begin{enumerate}[label=(\alph*)]
+  \item there is $N_0<\infty$ such that for all $n\ge N_0$: $n\ge\max\{4,2p_{\mathcal C}\}$;
+    $d_j^2\in[\Sigma_{jj}/2,2\Sigma_{jj}]$ for all $j$ (so all $p_{\mathcal C}$ columns are retained,
+    $p_{\mathrm{ret}}=p_{\mathcal C}$, $K=p_{\mathcal C}$, $\Om=2^{\mathcal C}$); $s_y^2\in[\sigma_y^2/2,2\sigma_y^2]$ (so $\yr$ is
+    non-constant); $\lmin(G_{\mathcal C})\ge(n-1)\lmin\{\Corr(x)\}/2\ge1$; and
+    $\lmin(n^{-1}\check X_S^\top\check X_S)\ge\lmin(\Upsilon)/2>0$ for every $S\subseteq\mathcal C$. In particular the
+    data set is in the proof domain and Lemma~\ref{lem:B-F1} applies with $g=1$ for all $n\ge N_0$.
+  \item for every $S\subseteq\mathcal C$: $\mathrm{RSS}_S/(n-1)\to\sigma^2_S$,
+    $\mathrm{RSS}^{\mathrm{std}}_S/(n-1)\to1-\rho^2_S$ and $\SSq_S/(n-1)\to1-\rho^2_S$;
+  \item for every nonempty $S\subseteq\mathcal C$: $\hat\Sigma_S^{-1}\hat c_{Sy}\to\beta^S$, and on this same path, for every
+    sequence of conformable matrices $E_n\to0$, $(\hat\Sigma_S+E_n)^{-1}\hat c_{Sy}\to\beta^S$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The finitely many variables $x_j$, $\yr$, $x_jx_l$, $x_j\yr$, $(\yr)^2$ ($j,l\le p_{\mathcal C}$) are integrable
+(Assumption~A8(a), Cauchy--Schwarz). Let $\mathcal B_0$ be the intersection of the finitely many probability-one
+events on which their sample means converge (the strong law of large numbers). On $\mathcal B_0$,
+$\bar x^{\mathrm r}\to\mu_x$, $\bar y^{\mathrm r}\to\E\yr$, $n^{-1}\sum_ix_ix_i^\top\to\E xx^\top$, etc.; then
+$\hat\Sigma=\tfrac n{n-1}(n^{-1}\sum_ix_ix_i^\top-\bar x^{\mathrm r}\bar x^{\mathrm r\top})\to\E xx^\top-\mu_x\mu_x^\top=\Sigma$, and likewise
+$\hat c_{xy}\to c_{xy}$, $s_y^2\to\sigma_y^2$, $n^{-1}\check X^\top_{\mathcal C}\check X_{\mathcal C}\to\Upsilon$. This is~\eqref{eq:B-M31}.
+
+(a) $d_j^2=\hat\Sigma_{jj}\to\Sigma_{jj}>0$ and $s_y^2\to\sigma_y^2>0$ (Lemma~\ref{lem:B-pop}(a)). The sample correlation matrix
+$G_{\mathcal C}/(n-1)=(\DX)^{-1}\hat\Sigma(\DX)^{-1}$ tends to $\Corr(x)$, and $\lmin$ is continuous,
+with $\lmin\{\Corr(x)\}>0$ since $\Sigma\succ0$. So eventually $\lmin(G_{\mathcal C})\ge(n-1)\lmin\{\Corr(x)\}/2$, which is $\ge1$ once
+$n\ge1+2/\lmin\{\Corr(x)\}$. The $\check X_S$ claim follows from $n^{-1}\check X_S^\top\check X_S\to\Upsilon_S$ and
+$\lmin(\Upsilon_S)\ge\lmin(\Upsilon)>0$ (interlacing; $\Upsilon\succ0$ by the argument of Lemma~\ref{lem:B-pop}(a)). Each condition holds from some
+finite $n$ on; $N_0$ is the maximum of these finitely many indices and of $\max\{4,2p_{\mathcal C}\}$.
+
+(b) For $n\ge N_0$ and $S\neq\emptyset$, $\hat\Sigma_S\succ0$ and, by the OLS formula in centred coordinates,
+$\mathrm{RSS}_S=(n-1)(s_y^2-\hat c_{Sy}^\top\hat\Sigma_S^{-1}\hat c_{Sy})$; for $S=\emptyset$, $\mathrm{RSS}_\emptyset=(n-1)s_y^2$. By~\eqref{eq:B-M31} and continuity of
+the inverse at $\Sigma_S\succ0$, $\mathrm{RSS}_S/(n-1)\to\sigma_y^2-c_{Sy}^\top\Sigma_S^{-1}c_{Sy}=\sigma^2_S$ (Lemma~\ref{lem:B-pop}(a)). Divide by $s_y^2\to\sigma_y^2$
+(by~\eqref{eq:B-M11}) for the second limit; the third follows from Lemma~\ref{lem:B-F1}(iii), since $2/(n-1)\to0$.
+
+(c) Continuity of $(A,c)\mapsto A^{-1}c$ at $(\Sigma_S,c_{Sy})$, $\Sigma_S\succ0$, and Lemma~\ref{lem:B-pop}(a).
+\end{proof}
+
+\begin{remarkA}[The event $\mathcal B_0$]\label{rem:B-F2-event}
+The event $\mathcal B_0$ is defined by finitely many events of the strong law of large numbers; it does not depend on
+$\epsilon$, on $S$, or on any other quantity in the theorem. All ``eventually'' statements are pathwise: $N_0$ depends
+on the path.
+\end{remarkA}
+
+\begin{lemma}[Score law of the iterated logarithm]\label{lem:B-lil}
+Suppose that Assumption~A8(a) and~(b) hold. Put $W:=\check xu\in\R^{p_{\mathcal C}+1}$ (raw, \emph{uncentred}
+$\check x=(1,x^\top)^\top$, $u=\varepsilon_{\mathcal C}$) and
+$\mathsf V:=\E\norm{W}^2=\E u^2+\sum_{j\in\mathcal C}\E(x_j^2u^2)<\infty$. There is an event $\mathcal B_1$ with
+$\P^*(\mathcal B_1)=1$ such that for every sample path in $\mathcal B_1$ there is $3\le N_1<\infty$ with
+\begin{equation}\label{eq:B-M41}
+  \Big\|\sum_{i\le n}\check x_iu_i\Big\|^2\le2(\mathsf V+1)\,n\log\log n\qquad\text{for all }n\ge N_1 .
+\end{equation}
+In particular $\norm{\check X_S^\top U}^2\le2(\mathsf V+1)n\log\log n$ for every $S\subseteq\mathcal C$ and $n\ge N_1$.
+\end{lemma}
+\begin{proof}
+Write $W_j:=(\check x)_ju$ for $j=0,\dots,p_{\mathcal C}$, where $(\check x)_0\equiv1$ and $(\check x)_j=x_j$ for $j\ge1$.
+These coordinates satisfy $\E W_j=0$ (Lemma~\ref{lem:B-pop}(b)) and $\E W_j^2=\E\{(\check x)_j^2u^2\}<\infty$
+($j=0$: $\E u^2=\sigma^2_{\mathcal C}$; $j\ge1$: Assumption~A8(b)), and $(W_{i,j})_{i\ge1}$ is i.i.d. By the
+law of the iterated logarithm of \citet{HartmanWintner1941} (one-sided form, applied to $W_j$ and to $-W_j$; the $\limsup$
+of $\abs{\cdot}$ is the larger of the two one-sided $\limsup$s, which are equal), there is a probability-one event on
+which $\limsup_n(\sum_{i\le n}W_{i,j})^2/(2n\log\log n)=\E W_j^2$ when $\E W_j^2>0$. If $\E W_j^2=0$, then $W_{i,j}=0$
+almost surely for all $i$ (countable intersection), giving the same squared $\limsup$, $0$. Let $\mathcal B_1$ be the
+intersection over $j=0,\dots,p_{\mathcal C}$. On $\mathcal B_1$, for all large $n$,
+$(\sum_{i\le n}W_{i,j})^2\le(\E W_j^2+\tfrac1{p_{\mathcal C}+1})\,2n\log\log n$ for each $j$; sum over $j$.
+$\check X_S^\top U$ is a subvector of $\sum_i\check x_iu_i$.
+\end{proof}
+
+\begin{remarkA}[The raw, uncentred $\check x$]\label{rem:B-lil-raw}
+$\sum_i\check x_iu_i$ is a sum of i.i.d.\ mean-zero vectors, so the i.i.d.\ law of the iterated logarithm applies
+directly; no such law is applied to empirically centred products. The moments used are those of
+Proposition~\ref{thm:th-mis}(iii): the intercept coordinate needs only $\E u^2<\infty$, which holds by
+Lemma~\ref{lem:B-pop}(b), and the others need $\E(x_j^2u^2)<\infty$.
+\end{remarkA}
+
+\begin{proof}[Proof of Proposition~\ref{thm:th-mis}(ii)]
+Fix a path in $\mathcal B_0$ and $n\ge N_0$ (Lemma~\ref{lem:B-F2}(a)); then
+\eqref{eq:B-M12}, \eqref{eq:B-M13} and Lemma~\ref{lem:B-F1} (with $g=1$) hold. For $S\subseteq\mathcal C$, by~\eqref{eq:B-M12},
+\begin{equation}\label{eq:B-M51}
+\begin{aligned}
+  \log\frac{\pis{S}}{\pis{\mathcal C}}={}&\log\frac{\varpi(\abs S)}{\varpi(\abs{\mathcal C})}-\tfrac12\log\mathsf D_S+\tfrac12\log\mathsf D_{\mathcal C}\\
+  &-(a_0+n/2)\log\frac{2b_0+\SSq_S}{2b_0+\SSq_{\mathcal C}} .
+\end{aligned}
+\end{equation}
+By~\eqref{eq:B-M13} the first term is $\le\log c_{\mathcal C}$. By Lemma~\ref{lem:B-F1}(ii), $-\tfrac12\log\mathsf D_S\le0$ and
+$\tfrac12\log\mathsf D_{\mathcal C}\le\tfrac{p_{\mathcal C}}2\log(n+1)$.
+
+Now let $S\not\supseteq\Sz^{\mathcal C}$ (if $\Sz^{\mathcal C}=\emptyset$ there is no such $S$ and (ii) is trivial). The $2b_0$ is kept in the
+denominator: by Lemma~\ref{lem:B-F1}(iii), $2b_0+\SSq_S\ge\mathrm{RSS}^{\mathrm{std}}_S$ and
+$2b_0+\SSq_{\mathcal C}\le\mathrm{RSS}^{\mathrm{std}}_{\mathcal C}+2+2b_0$, so
+\[
+  \frac{2b_0+\SSq_S}{2b_0+\SSq_{\mathcal C}}\ \ge\ \mathcal R_n(S):=\frac{\mathrm{RSS}^{\mathrm{std}}_S/(n-1)}{\mathrm{RSS}^{\mathrm{std}}_{\mathcal C}/(n-1)+2.02/(n-1)} .
+\]
+By Lemma~\ref{lem:B-F2}(b), as $n\to\infty$,
+\[
+  \mathcal R_n(S)\ \longrightarrow\ \frac{1-\rho^2_S}{1-\rho^2_{\mathcal C}}=\frac{\sigma^2_S}{\sigma^2_{\mathcal C}}=:1+\mathrm{gap}_S ,
+\]
+where $\mathrm{gap}_S>0$ by Lemma~\ref{lem:B-pop}(d) and the denominator limit $1-\rho^2_{\mathcal C}$ is
+$>0$ (Lemma~\ref{lem:B-pop}(a)). Only a lower bound on the numerator is used, so no step depends on the sign of
+$\SSq_S-\SSq_{\mathcal C}$; the upper bound on the denominator includes $2b_0$. Hence there is $N_S\ge N_0$ with
+$\mathcal R_n(S)\ge1+\mathrm{gap}_S/2$ for $n\ge N_S$, and since $a_0+n/2\ge n/2$,
+\begin{equation}\label{eq:B-M52}
+  \log\pis{S}\le\log\frac{\pis{S}}{\pis{\mathcal C}}\le\log c_{\mathcal C}+\frac{p_{\mathcal C}}2\log(n+1)-\frac n2\log\Big(1+\frac{\mathrm{gap}_S}2\Big)\xrightarrow[n\to\infty]{}-\infty .
+\end{equation}
+So $\pis{S}\to0$ for each of the finitely many $S\not\supseteq\Sz^{\mathcal C}$, and
+\[
+  \Pi(S\not\supseteq\Sz^{\mathcal C}\mid\Dn^{\mathcal C})=\sum_{S\not\supseteq\Sz^{\mathcal C}}\pis{S}\to0\qquad\text{on }\mathcal B_0 .
+\]
+This is (ii), almost surely (stronger than the in-probability inclusion of Corollary~2 of \citet{SongLiang2015}). For each
+such $S$, exponentiating~\eqref{eq:B-M52} gives $\pis{S}\le c_{\mathcal C}(n+1)^{p_{\mathcal C}/2}(1+\mathrm{gap}_S/2)^{-n/2}$ for $n\ge N_S$.
+This upper bound decays exponentially in $n$, but its onset $N_S$ depends on the path and is not controlled, so
+Proposition~\ref{thm:th-mis} claims no rate.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{thm:th-mis}(i)]
+Fix a path in $\mathcal B_0$ and $n\ge N_0$. For every $\epsilon>0$,
+\begin{equation}\label{eq:B-M61}
+\begin{aligned}
+  \Pi\{d_H(f,f_0)>\epsilon\mid\Dn^{\mathcal C}\}&=\sum_{S\subseteq\mathcal C}\pis{S}\,\Pi\{d_H>\epsilon\mid S,\Dn^{\mathcal C}\}\\
+  &\le\Pi(S\not\supseteq\Sz^{\mathcal C}\mid\Dn^{\mathcal C})+\sum_{S\supseteq\Sz^{\mathcal C}}\Pi\{d_H>\epsilon\mid S,\Dn^{\mathcal C}\}.
+\end{aligned}
+\end{equation}
+Here $d_H$ abbreviates $d_H(f,f_0)$, and in the steps below $\Pi\{\cdot\mid S\}$, $\E[\cdot\mid S]$ and $\Var[\cdot\mid S]$
+are the posterior probability, mean and variance given the model $S$ and the data $\Dn^{\mathcal C}$.
+The first term $\to0$ by the proof of part~(ii). It remains to show
+$\Pi\{d_H(f,f_0)>\epsilon\mid S,\Dn^{\mathcal C}\}\to0$ for each of the finitely many $S\supseteq\Sz^{\mathcal C}$; the tied
+supersets are handled model by model, which is why part~(ii) alone does not suffice. Fix such an $S$ and write
+$\Delta_\beta:=\beta-\beta^{\mathcal C}\in\R^{p_{\mathcal C}}$; since $\beta$ vanishes off $S$ and $\supp\beta^{\mathcal C}=\Sz^{\mathcal C}\subseteq S$,
+$\Delta_\beta$ is supported on $S$ and $\norm{\Delta_\beta}=\norm{\beta_S-\beta^{\mathcal C}_S}$. ($d_H$ is a continuous function of $(\theta_S,v)$ for fixed data,
+so all events below are measurable.)
+
+\emph{Step 1 (Hellinger reduction; the plug-in intercept and the cross term).} By Lemma~\ref{lem:B-hell}(a) with
+$\mu^\dagger(x)=\alpha_{\mathcal C}+x^\top\beta^{\mathcal C}$ and $\sigma_\dagger^2=\sigma^2_{\mathcal C}$, so that $f^\dagger=f_0$, and
+$\min\{1,t\}\le t$,
+\[
+  d_H^2(f,f_0)\le\Big(\frac{\sigma^2}{\sigma^2_{\mathcal C}}-1\Big)^2+\frac{\E_x\Delta(x)^2}{4\sigma^2_{\mathcal C}},\qquad
+  \Delta(x)=(\hat\alpha+x^\top\beta)-(\alpha_{\mathcal C}+x^\top\beta^{\mathcal C}),
+\]
+where $\E_x$ integrates a fresh $x\sim\Px$ with the data and the draw fixed. No step uses the law of $\yr$ or of the data. Since
+$\alpha_{\mathcal C}=\E\yr-\mu_x^\top\beta^{\mathcal C}$ and $\hat\alpha=\bar y^{\mathrm r}-\bar x^{\mathrm r\top}\beta$,
+\[
+  \Delta(x)=a_\Delta+(x-\mu_x)^\top\Delta_\beta,\qquad a_\Delta:=(\bar y^{\mathrm r}-\E\yr)-(\bar x^{\mathrm r}-\mu_x)^\top\beta .
+\]
+Indeed,
+\[
+  \hat\alpha-\alpha_{\mathcal C}+x^\top\Delta_\beta=\bar y^{\mathrm r}-\bar x^{\mathrm r\top}\beta-\E\yr+\mu_x^\top\beta^{\mathcal C}
+  +(x-\mu_x)^\top\Delta_\beta+\mu_x^\top\beta-\mu_x^\top\beta^{\mathcal C}.
+\]
+The second term of $a_\Delta$ is the cross term between the coefficient and the sample centring $\bar x^{\mathrm r}-\E x$ at a
+fresh $x$. As $\E_x(x-\mu_x)=0$ and $\E_x\norm{x}^2<\infty$ (Assumption~A8(a)),
+$\E_x\Delta^2=a_\Delta^2+\Delta_\beta^\top\Sigma\Delta_\beta$ is finite, and with $\norm{\beta}\le\norm{\beta^{\mathcal C}}+\norm{\Delta_\beta}$,
+\begin{gather*}
+  \E_x\Delta(x)^2\le\mathcal A_n+\varkappa_n\norm{\Delta_\beta}^2,\\
+  \mathcal A_n:=2(\bar y^{\mathrm r}-\E\yr)^2+4\norm{\bar x^{\mathrm r}-\mu_x}^2\norm{\beta^{\mathcal C}}^2,\qquad
+  \varkappa_n:=4\norm{\bar x^{\mathrm r}-\mu_x}^2+\lambda_{\max}(\Sigma).
+\end{gather*}
+$\mathcal A_n,\varkappa_n$ depend on the data only, and on $\mathcal B_0$, $\mathcal A_n\to0$ and $\varkappa_n\to\lambda_{\max}(\Sigma)$ by~\eqref{eq:B-M31}. Let
+$N'_\epsilon\ge N_0$ be such that $\mathcal A_n\le\sigma^2_{\mathcal C}\epsilon^2$ and $\varkappa_n\le\bar\varkappa:=2\lambda_{\max}(\Sigma)$ for $n\ge N'_\epsilon$. If
+$(\sigma^2/\sigma^2_{\mathcal C}-1)^2\le\epsilon^2/2$ and $\norm{\Delta_\beta}^2\le\sigma^2_{\mathcal C}\epsilon^2/\bar\varkappa$, then
+$d_H^2\le\epsilon^2/2+(\sigma^2_{\mathcal C}\epsilon^2+\sigma^2_{\mathcal C}\epsilon^2)/(4\sigma^2_{\mathcal C})=\epsilon^2$. Hence for $n\ge N'_\epsilon$,
+\begin{equation}\label{eq:B-M62}
+\begin{aligned}
+  \Pi\{d_H>\epsilon\mid S,\Dn^{\mathcal C}\}\le{}&\Pi\{\abs{\sigma^2-\sigma^2_{\mathcal C}}>\sigma^2_{\mathcal C}\epsilon/\sqrt2\mid S\}\\
+  &+\Pi\{\norm{\beta_S-\beta^{\mathcal C}_S}^2>\sigma^2_{\mathcal C}\epsilon^2/\bar\varkappa\mid S\}.
+\end{aligned}
+\end{equation}
+(The truncation $\min\{1,\cdot\}$ of Lemma~\ref{lem:B-hell} is not needed here because $\E\norm{x}^2<\infty$; dropping it only
+enlarges the bound.)
+
+\emph{Step 2 (the variance; scale $b_0s_y^2$ on the response scale).} By Lemma~\ref{lem:B-score}(h),
+$\sigma^2\mid S,\Dn^{\mathcal C}\sim\IG(a_0+n/2,\mathsf b_n)$ with $\mathsf b_n:=b_0s_y^2+s_y^2\SSq_S/2=s_y^2(b_0+\SSq_S/2)$.
+For $a_0+n/2>2$ (true for $n\ge4$),
+\[
+  \E[\sigma^2\mid S]=\frac{\mathsf b_n}{a_0+n/2-1},\qquad \Var[\sigma^2\mid S]=\frac{\mathsf b_n^2}{(a_0+n/2-1)^2(a_0+n/2-2)} .
+\]
+On $\mathcal B_0$, $\mathsf b_n/n\to\sigma_y^2(1-\rho^2_S)/2=\sigma^2_S/2=\sigma^2_{\mathcal C}/2$ (Lemma~\ref{lem:B-F2}(b),
+$s_y^2\to\sigma_y^2$, Lemma~\ref{lem:B-pop}(c)), and $(a_0+n/2)/n\to\tfrac12$.
+Hence $\E[\sigma^2\mid S]\to\sigma^2_{\mathcal C}$ and $\Var[\sigma^2\mid S]=O(1/n)\to0$, and by Chebyshev's inequality, for every $t>0$,
+\[
+  \Pi\{\abs{\sigma^2-\sigma^2_{\mathcal C}}>t\mid S\}\le\frac{\Var[\sigma^2\mid S]+(\E[\sigma^2\mid S]-\sigma^2_{\mathcal C})^2}{t^2}\to0 .
+\]
+The data-dependent scale parameter $b_0s_y^2$ enters only through $\mathsf b_n$, and $b_0s_y^2/n\to0$; the shape $a_0+n/2$ is that of the method.
+
+\emph{Step 3 (the coefficients; map to original units).} If $S=\emptyset$, then $\Sz^{\mathcal C}=\emptyset$ and the coefficient error
+in~\eqref{eq:B-M62} is identically zero ($\beta=\beta^{\mathcal C}=0$). For the remainder of Step~3 suppose $S\ne\emptyset$.
+By Lemma~\ref{lem:B-score}(h), $\vartheta_S\mid\sigma^2,S\sim\Normal(\bar\vartheta,\ n\sigma^2H_S^{-1})$ with
+$\bar\vartheta:=nH_S^{-1}X_S^\top Y_c$, which does not depend on $\sigma^2$; and $\beta_S=(\DX)_S^{-1}\vartheta_S$. Hence
+\begin{equation}\label{eq:B-M63}
+  \E\big[\norm{\beta_S-\beta^{\mathcal C}_S}^2\mid S\big]=\norm{(\DX)_S^{-1}\bar\vartheta-\beta^{\mathcal C}_S}^2
+  +\E[\sigma^2\mid S]\;n\operatorname{tr}\big((\DX)_S^{-1}H_S^{-1}(\DX)_S^{-1}\big).
+\end{equation}
+\emph{Mean.} $X_S^\top Y_c=(n-1)(\DX)_S^{-1}\hat c_{Sy}$ and $G_S=(n-1)(\DX)_S^{-1}\hat\Sigma_S(\DX)_S^{-1}$, so
+$(\DX)_SH_S(\DX)_S=(n+1)(n-1)\hat\Sigma_S+(\DX)_S^2$ and
+\[
+  (\DX)_S^{-1}\bar\vartheta=n(n-1)\big[(n+1)(n-1)\hat\Sigma_S+(\DX)_S^2\big]^{-1}\hat c_{Sy}
+  =\frac n{n+1}\Big[\hat\Sigma_S+\frac{(\DX)_S^2}{(n+1)(n-1)}\Big]^{-1}\hat c_{Sy}\to\beta^S=\beta^{\mathcal C}_S
+\]
+on $\mathcal B_0$, by Lemma~\ref{lem:B-F2}(c) with $E_n=(\DX)_S^2/((n+1)(n-1))\to0$ and Lemma~\ref{lem:B-pop}(c).
+
+\emph{Spread.} $H_S\succeq((n+1)\lmin(G_S)+1)I$, so
+\[
+  n\operatorname{tr}\big((\DX)_S^{-1}H_S^{-1}(\DX)_S^{-1}\big)\le\dfrac{n\abs S}{(n+1)\lmin(G_S)\min_jd_j^2}
+  \le\dfrac{4\abs S}{(n-1)\lmin\{\Corr(x)\}\min_j\Sigma_{jj}}\to0
+\]
+for $n\ge N_0$ (Lemma~\ref{lem:B-F2}(a)), and $\E[\sigma^2\mid S]\to\sigma^2_{\mathcal C}$ (Step~2). So \eqref{eq:B-M63} $\to0$, and by Markov's inequality
+$\Pi\{\norm{\beta_S-\beta^{\mathcal C}_S}^2>t\mid S\}\to0$ for every $t>0$.
+
+\emph{Step 4 (assembly; one null set).} By~\eqref{eq:B-M62} and Steps~2--3, $\Pi\{d_H>\epsilon\mid S,\Dn^{\mathcal C}\}\to0$ for every
+$S\supseteq\Sz^{\mathcal C}$; with~\eqref{eq:B-M61} and the proof of part~(ii), $\Pi\{d_H(f,f_0)>\epsilon\mid\Dn^{\mathcal C}\}\to0$. Every step
+holds for every path in $\mathcal B_0$ and every $\epsilon>0$; the eventual indices for the bounds (e.g.\ $N'_\epsilon$) may
+depend on $\epsilon$, but the event $\mathcal B_0$ is fixed (Remark~\ref{rem:B-F2-event}). So the single null set
+$\mathcal B_0^c$ serves all $\epsilon>0$ at once, and no countable union over $\epsilon$ is needed. This is (i).
+\end{proof}
+
+\begin{remarkA}[Limits for every nonempty model]\label{rem:B-F2-all}
+On each path in $\mathcal B_0$, for every nonempty $S\subseteq\mathcal C$, $G_S/n\to\Corr(x_S)\succ0$ by taking principal
+submatrices in Lemma~\ref{lem:B-F2}(a) and multiplying by $(n-1)/n$. For every $S$, Lemma~\ref{lem:B-F1} gives
+$\abs{\log\mathsf D_S-\abs S\log(n+1)}\le\abs S\log2$ and $0\le s_y^2\SSq_S-\mathrm{RSS}_S\le2s_y^2\le4\sigma_y^2$ eventually.
+For any sequence of original-unit coefficients $\beta_{S,n}\to\beta^S$, the plug-in intercept
+$\bar y^{\mathrm r}-(\bar x^{\mathrm r}_S)^\top\beta_{S,n}\to\E\yr-\mu_{x,S}^\top\beta^S=\alpha_S$ by~\eqref{eq:B-M31}, including
+$S=\emptyset$.
+The original-unit posterior mean given $S$, $(\DX)_S^{-1}\bar\vartheta$, is such a sequence by the identity in Step~3 of the
+proof above and by Lemma~\ref{lem:B-F2}(c), whose algebra applies to every nonempty $S$ before the specialisation
+$S\supseteq\Sz^{\mathcal C}$. These hold on $\mathcal B_0$ for $n\ge N_0$.
+\end{remarkA}
+
+\begin{proof}[Proof of Proposition~\ref{thm:th-mis}(iii)]
+Suppose that Assumption~A8(b) also holds. Fix a path in
+$\mathcal B_0\cap\mathcal B_1$ (probability one) and $n\ge\max\{N_0,N_1,16\}$ (so $\log\log n>0$). Let
+$S\supsetneq\Sz^{\mathcal C}$, $k:=\abs{S\setminus\Sz^{\mathcal C}}\ge1$.
+
+\emph{Step 1 (exact gain via the raw projection).} In the sample,
+$\yr=\alpha_{\mathcal C}\one+\Xr\beta^{\mathcal C}+U=\alpha_{\mathcal C}\one+\Xr_{\Sz^{\mathcal C}}\beta^{\mathcal C}_{\Sz^{\mathcal C}}+U$
+exactly, with $u_i=\varepsilon_{\mathcal C,i}$ (definition of $u_i$; $\supp\beta^{\mathcal C}=\Sz^{\mathcal C}$). The vector
+$\alpha_{\mathcal C}\one+\Xr_{\Sz^{\mathcal C}}\beta^{\mathcal C}_{\Sz^{\mathcal C}}$ lies in
+$\operatorname{span}\check X_{\Sz^{\mathcal C}}\subseteq\operatorname{span}\check X_S$, hence
+$(I-P_{\check X_{\Sz^{\mathcal C}}})\yr=(I-P_{\check X_{\Sz^{\mathcal C}}})U$, $(I-P_{\check X_S})\yr=(I-P_{\check X_S})U$, and, as
+$P_{\check X_{\Sz^{\mathcal C}}}P_{\check X_S}=P_{\check X_{\Sz^{\mathcal C}}}$ (nested spans, so
+$P_{\check X_S}-P_{\check X_{\Sz^{\mathcal C}}}$ is an orthogonal projection) and
+$P_{\check X_S}=\check X_S(\check X_S^\top\check X_S)^{-1}\check X_S^\top$ ($\check X_S^\top\check X_S\succ0$ by
+Lemma~\ref{lem:B-F2}(a)),
+\begin{align*}
+  0\le\mathrm{RSS}_{\Sz^{\mathcal C}}-\mathrm{RSS}_S&=U^\top(P_{\check X_S}-P_{\check X_{\Sz^{\mathcal C}}})U\le U^\top P_{\check X_S}U\\
+  &=(\check X_S^\top U)^\top(\check X_S^\top\check X_S)^{-1}(\check X_S^\top U)\le\frac{\norm{\check X_S^\top U}^2}{\lmin(\check X_S^\top\check X_S)} .
+\end{align*}
+By Lemma~\ref{lem:B-lil} and Lemma~\ref{lem:B-F2}(a),
+\begin{equation}\label{eq:B-M71}
+  \mathrm{RSS}_{\Sz^{\mathcal C}}-\mathrm{RSS}_S\le\frac{2(\mathsf V+1)n\log\log n}{n\lmin(\Upsilon)/2}=\frac{4(\mathsf V+1)}{\lmin(\Upsilon)}\log\log n .
+\end{equation}
+This is the ridge-free gain; the ridge enters only in Step~2.
+
+\emph{Step 2 (score on the standardised scale).} By~\eqref{eq:B-M12},
+\[
+  \log\frac{\pis{S}}{\pis{\Sz^{\mathcal C}}}=\log\frac{w(\abs S)}{w(\abs{\Sz^{\mathcal C}})}-\tfrac12(\log\mathsf D_S-\log\mathsf D_{\Sz^{\mathcal C}})
+  +(a_0+n/2)\log\frac{2b_0+\SSq_{\Sz^{\mathcal C}}}{2b_0+\SSq_S}.
+\]
+By~\eqref{eq:B-M13}, the first term is $\le\log c_{\mathcal C}$. By Lemma~\ref{lem:B-F1}(ii),
+$\log\mathsf D_S-\log\mathsf D_{\Sz^{\mathcal C}}\ge\abs S\log(n+1)-\abs S\log2-\abs{\Sz^{\mathcal C}}\log(n+1)=k\log(n+1)-\abs S\log2$:
+the Occam factor is $-\tfrac k2\log(n+1)+O(1)$. For the last term use $\log t\le t-1$:
+\[
+  (a_0+n/2)\log\frac{2b_0+\SSq_{\Sz^{\mathcal C}}}{2b_0+\SSq_S}\le(a_0+n/2)\,\frac{\SSq_{\Sz^{\mathcal C}}-\SSq_S}{2b_0+\SSq_S}.
+\]
+By Lemma~\ref{lem:B-F1}(iii), \eqref{eq:B-M11} and~\eqref{eq:B-M71},
+\[
+  \SSq_{\Sz^{\mathcal C}}-\SSq_S\le\mathrm{RSS}^{\mathrm{std}}_{\Sz^{\mathcal C}}+2-\mathrm{RSS}^{\mathrm{std}}_S
+  =(\mathrm{RSS}_{\Sz^{\mathcal C}}-\mathrm{RSS}_S)/s_y^2+2\le\dfrac{8(\mathsf V+1)}{\sigma_y^2\lmin(\Upsilon)}\log\log n+2,
+\]
+using $s_y^2\ge\sigma_y^2/2$ (Lemma~\ref{lem:B-F2}(a)). (So the ridge correction contributes at most the ``$+2$'', and the
+response-scale parameter $b_0s_y^2$ does not enter: on the standardised scale the scale parameter is the constant $b_0$.) For the
+denominator, $2b_0+\SSq_S\ge\mathrm{RSS}^{\mathrm{std}}_S$ and $\mathrm{RSS}^{\mathrm{std}}_S/(n-1)\to1-\rho^2_S=1-\rho^2_{\mathcal C}>0$
+(Lemma~\ref{lem:B-F2}(b), Lemma~\ref{lem:B-pop}(c)), so for $n\ge N''_S$, where $N''_S\ge\max\{N_0,N_1,16\}$ is finite,
+$2b_0+\SSq_S\ge(n-1)(1-\rho^2_{\mathcal C})/2$. From here on $n\ge N''_S$. With $a_0+n/2\le n$ and $n/(n-1)\le2$,
+\[
+  (a_0+n/2)\frac{\SSq_{\Sz^{\mathcal C}}-\SSq_S}{2b_0+\SSq_S}\le\frac4{1-\rho^2_{\mathcal C}}\Big(\frac{8(\mathsf V+1)}{\sigma_y^2\lmin(\Upsilon)}\log\log n+2\Big)=:C_1\log\log n+C_2 ,
+\]
+with $C_1,C_2$ constants of the fixed law. (The bound on $\SSq_{\Sz^{\mathcal C}}-\SSq_S$ is positive, so dividing it by a lower
+bound of the positive denominator is valid whatever the sign of $\SSq_{\Sz^{\mathcal C}}-\SSq_S$.) Hence, for $n\ge N''_S$,
+\begin{equation}\label{eq:B-M72}
+\begin{aligned}
+  \log\pis{S}&\le\log\frac{\pis{S}}{\pis{\Sz^{\mathcal C}}}\\
+  &\le\log c_{\mathcal C}+\frac{\abs S}2\log2+C_2+C_1\log\log n-\frac k2\log(n+1)\xrightarrow[n\to\infty]{}-\infty ,
+\end{aligned}
+\end{equation}
+since $k\ge1$. So $\pis{S}\to0$ for each of the finitely many $S\supsetneq\Sz^{\mathcal C}$.
+
+\emph{Step 3 (assembly).} $1-\pis{\Sz^{\mathcal C}}=\sum_{S\not\supseteq\Sz^{\mathcal C}}\pis{S}+\sum_{S\supsetneq\Sz^{\mathcal C}}\pis{S}\to0$ on
+$\mathcal B_0\cap\mathcal B_1$ by the proof of part~(ii) and~\eqref{eq:B-M72}. This is
+$\Pi(\Sz^{\mathcal C}\mid\Dn^{\mathcal C})\to1$ a.s. Hence for every path in $\mathcal B_0\cap\mathcal B_1$ there is $N_2$ with
+$1-\pis{\Sz^{\mathcal C}}<\tfrac12$ for $n\ge N_2$, and Lemma~\ref{lem:B-post}(b), applied to the probability $\pis{\cdot}$ on
+$\Om=2^{\mathcal C}\ni\Sz^{\mathcal C}$, gives $\MPM=\Sz^{\mathcal C}$ and $\HPM=\Sz^{\mathcal C}$ (for every tie rule) for all
+$n\ge N_2$. ``For all large $n$'' depends on the path.
+\end{proof}
+
+\begin{remarkA}[The moment condition and the rate]\label{rem:B-M-moment}
+Without Assumption~A8(b), $\norm{\check X_S^\top U}=o(n)$ a.s.\ by the strong law of
+large numbers only, which does not beat the $\tfrac k2\log n$ Occam factor; this is why the moment condition is used for
+exclusion only (see the comments after Assumption~A8). The rate in~\eqref{eq:B-M72} is
+$\pis{S}/\pis{\Sz^{\mathcal C}}\le C\,n^{-k/2}(\log n)^{C_1}$, with $C$ depending on the path; no rate is claimed.
+\end{remarkA}
+
+\begin{lemma}[The candidate problem]\label{lem:B-red}
+Let $\mathcal C=\mathcal C_n$ be deterministic (fixed before the data) with $2\le\abs{\mathcal C}\le n^A$, and suppose that
+Assumption~A9$'$ holds. Put $p_{\mathcal C}:=\abs{\mathcal C}$. The \emph{candidate problem} is the problem with
+predictor vector $x_{\mathcal C}$, response $\yr$ and data $\Dn^{\mathcal C}$; here $x_{\mathcal C}$ is written out and not
+abbreviated to $x$. Then:
+\begin{enumerate}[label=(\alph*)]
+  \item the pairs $(x_{\mathcal C,i},\yr_i)$, $i\le n$, are i.i.d.\ copies of $(x_{\mathcal C},\yr)$ with
+    $\yr=\alpha_{\mathcal C}+x_{\mathcal C}^\top\beta^{\mathcal C}+\varepsilon_{\mathcal C}$,
+    $\varepsilon_{\mathcal C}\sim\Normal(0,\sigma^2_{\mathcal C})$ independent of $x_{\mathcal C}$, $\sigma^2_{\mathcal C}>0$:
+    this is Assumption~A1 for the candidate problem, whose law may depend on $n$;
+  \item its true density, with respect to $P_{x_{\mathcal C}}(dx_{\mathcal C})\,dy$, is
+    $\phi(y;\alpha_{\mathcal C}+x_{\mathcal C}^\top\beta^{\mathcal C},\sigma^2_{\mathcal C})=f_0(x_{\mathcal C},y)$; its support is
+    $\supp\beta^{\mathcal C}=\Sz^{\mathcal C}$, and its standardised effects are
+    $\abs{\beta^{\mathcal C}_j}\sd(x_j)/\sigma_{\mathcal C}=b^{\mathcal C}_j$ (in units of $\sigma_{\mathcal C}$);
+  \item Assumption~A10 is Assumption~A2 for this problem with $s:=s_{\mathcal C}$;
+    $2\le p_{\mathcal C}\le n^A$ is Assumption~A3;
+  \item the posterior $\Pi(\cdot\mid\Dn^{\mathcal C})$ is, data set by data set, the method's posterior on the data
+    $(\yr,\Xr_{\mathcal C})$ of this problem (the method sees only these data, with $p$ replaced by $p_{\mathcal C}$), and the
+    proof domain and the failure convention of Section~\ref{sec:theory-setting} are the same. Every posterior quantity in the
+    conclusions of Propositions~\ref{thm:th-dist} and~\ref{thm:th-select} for this problem is a function of $\Dn^{\mathcal C}$
+    alone. So each sampling event in those conclusions has the form $\{\Dn^{\mathcal C}\in\mathsf E\}$ for a Borel set $\mathsf E$, and its $\P^*$-probability
+    is its probability under the law of the candidate data $(x_{\mathcal C,i},\yr_i)_{i\le n}$, which is the law to which the two
+    theorems are applied;
+  \item Assumptions~A4 and~A5 for the candidate problem follow from the full-design
+    Assumptions~A4 and~A5 whenever those hold (with the same $L$, $c_\psi$ and thresholds $n_c$).
+    Assumption~A6 for the candidate problem, that is,
+    $\Var(x_{\mathcal C}^\top\beta^{\mathcal C})\le\bar\kappa\,\sigma^2_{\mathcal C}$, follows with the same $\bar\kappa$ from
+    Assumptions~A1 and~A6 for the full model whenever those hold. Assumption~A7$'$ for the
+    candidate problem is a hypothesis, not a consequence.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Assumption~A9$'$ verbatim. (b) The true density is that of the joint law of $(x_{\mathcal C},\yr)$ under~(a), which by the definition of $f_0$
+in~\eqref{eq:th-pseudo} is $f_0$; the other identities are definitions. (c) Definitions. (d) Section~\ref{sec:theory-mis}
+(opening paragraph; the same symbol is used in Proposition~\ref{cor:th-many}) defines $\Pi(\cdot\mid\Dn^{\mathcal C})$ as the posterior
+computed from $(\yr,\Xr_{\mathcal C})$; Section~\ref{sec:theory-setting} defines $\Pi(\cdot\mid\Dn)$ as the method's posterior on
+$(\yr,\Xr)$ for any design. (e) $\zeta_j$ is the same for $j\in\mathcal C$ in both problems; a $w$ supported on at most $c\log n$
+candidates is supported on at most $c\log n$ predictors of the full design; a set $T\subseteq\mathcal C$ has the same
+$\Corr(x_T)$. For Assumption~A6, let Assumptions~A1 and~A6 hold for the full model.
+By~(a), $\varepsilon_{\mathcal C}$ is centred and independent of $x_{\mathcal C}$, so
+$\Var(\yr)=\Var(x_{\mathcal C}^\top\beta^{\mathcal C})+\sigma^2_{\mathcal C}$ and
+$\alpha_{\mathcal C}+x_{\mathcal C}^\top\beta^{\mathcal C}=\E[\yr\mid x_{\mathcal C}]$; likewise
+$\Var(\yr)=\Var(x^\top\bstar)+\sigs^2$ and $\alpha^*+x^\top\bstar=\E[\yr\mid x]$. The conditional mean given $x$ minimises
+the mean squared error over all square-integrable functions of $x$, and $\E[\yr\mid x_{\mathcal C}]$ is one of them. So
+$\sigma^2_{\mathcal C}=\E(\yr-\E[\yr\mid x_{\mathcal C}])^2\ge\E(\yr-\E[\yr\mid x])^2=\sigs^2$. Subtracting the two variance
+identities,
+$\Var(x_{\mathcal C}^\top\beta^{\mathcal C})=\Var(x^\top\bstar)-(\sigma^2_{\mathcal C}-\sigs^2)\le\Var(x^\top\bstar)\le\bar\kappa\,\sigs^2\le\bar\kappa\,\sigma^2_{\mathcal C}$.
+$b^{\mathcal C}_j$ and Assumption~A7$'$(a) on $\Sz^{\mathcal C}\cup J$ involve $\beta^{\mathcal C}$ (equal to
+$\bstar_{\mathcal C}+\gamma$ when Assumption~A1 also holds) and $\sigma_{\mathcal C}$, which the full-design
+assumptions do not control (see the discussion after Assumption~A9$'$).
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{cor:th-many}]
+(i) By Lemma~\ref{lem:B-red}(a)--(d), the candidate problem satisfies
+Assumptions~A1--A3 (with $s=s_{\mathcal C}$, $p=p_{\mathcal C}$), and
+Assumptions~A4--A6 are assumed for it. Proposition~\ref{thm:th-dist} applied to this problem, verbatim,
+gives the conclusion of Proposition~\ref{thm:th-dist} for $\Pi(\cdot\mid\Dn^{\mathcal C})$ with $f_0$ in the place of $f^*$, constants
+$c_H,M_0$ depending on $(s_{\mathcal C},A,L,c_\psi,\bar\kappa)$ of the candidate problem, and $n_0(M)$ from the candidate-problem
+threshold $n_c$ at $c=C_qM+1$ and the requirements $n\ge3$, $\sqrt n/\log n\ge M$. (This is a statement about the fitted joint
+law only.)
+
+(ii) Suppose also that $1\le\abs{\Sz^{\mathcal C}}\le s_{\mathcal C}$. Proposition~\ref{thm:th-select} is stated with $\sz$ varying in
+$\{1,\dots,s\}$.
+(a) With candidate Assumption~A7$'$(a) (that is, with $j_0=\lceil(2A+1)\abs{\Sz^{\mathcal C}}\rceil+1$ and $J$ ranging over
+the subsets of $\mathcal C\setminus\Sz^{\mathcal C}$ of size at most $j_0$) and $C_\beta>C_{\rm sel}(s_{\mathcal C},A)$,
+Proposition~\ref{thm:th-select}(a) applied verbatim gives
+$\Pi(S\supseteq J_n^{\mathcal C}\mid\Dn^{\mathcal C})=1-\OP(r_n)$ with
+$J_n^{\mathcal C}=\{j\in\Sz^{\mathcal C}:\varphi\,b^{\mathcal C}_j\ge C_\beta\sqrt{\log(p_{\mathcal C}\sqrt n)/n}\}$, where
+$\varphi^2$ is the eigenvalue floor of the candidate Assumption~A7$'$(a). Consequently
+$\max_{j\in J_n^{\mathcal C}}(1-\PIP_j)=\OP(r_n)$, vacuously if $J_n^{\mathcal C}=\emptyset$.
+(b) With candidate Assumption~A7$'$(b) as well, Proposition~\ref{thm:th-select}(b) gives
+$1-\Pi(\Sz^{\mathcal C}\mid\Dn^{\mathcal C})=\OP(r_n)$, the PIP bound and $\P^*(\HPM=\MPM=\Sz^{\mathcal C})\to1$ (along
+$n\ge n_\beta$ of the candidate problem). Thresholds: Remark~\ref{rem:th-thresholds} with the candidate-problem $n_{C_q+1}$ and
+$n_\beta$.
+\end{proof}
+
+\paragraph{A signal below the threshold.} The next lemma proves the statement that follows
+Proposition~\ref{cor:th-many}: some lower bound on the constant $C_\beta$ of Assumption~A7$'$(b) is needed. In the
+example the candidates are all the predictors, so the candidate problem is the linear model itself, with
+$\Sz^{\mathcal C}=\Sz$, $\sigma_{\mathcal C}=\sigs$ and $b^{\mathcal C}_j=b_j$.
+
+\begin{lemma}[Two candidates, one signal below the threshold]\label{lem:B-aux-below}
+Let $p=2$ and fix $C_\beta\in(0,\sqrt2)$. For each $n\ge4$ let the generic observation $(x,\yr)$ satisfy
+\[
+  x=(x_1,x_2)^\top\sim\Normal_2(0,I_2),\qquad \yr=\beta_n\,x_1+\varepsilon,\qquad
+  \beta_n:=C_\beta\sqrt{\frac{\log(2\sqrt n)}n},
+\]
+where $\varepsilon\sim\Normal(0,1)$ is independent of $x$, and let the data be $n$ independent copies of $(x,\yr)$.
+Then $\Sz=\{1\}$, $\sigs=1$, $b_1=\bbmin=\beta_n$, Assumption~A7$'$(a) holds with $\varphi=1$, and
+Assumption~A7$'$(b) holds, with equality, with this $C_\beta$ and $p=2$. Moreover
+\[
+  \Pin{\Sz}\to0\quad\text{in $\P^*$-probability, and}\quad \E^*\Pin{\Sz}\to0 .
+\]
+More precisely, for every $\kappa<\tfrac12-C_\beta^2/4$, $\P^*\{\Pin{\Sz}\le n^{-\kappa}\}\to1$.
+\end{lemma}
+
+The example satisfies every hypothesis of Proposition~\ref{thm:th-select}(b), and of
+Proposition~\ref{cor:th-many}(ii)(b) with $\mathcal C=\{1,2\}$, except $C_\beta>C_{\rm sel}$ (Assumptions~A1
+to~A6 hold with $s=1$, any $A\ge1$ and fixed constants, because $x$ is standard Gaussian and
+$\beta_n\to0$), and by the lemma the conclusion fails. The value $\sqrt2$ is where the gain of the true predictor in the log score,
+about $\tfrac n2b_1^2=\tfrac12C_\beta^2\log(p\sqrt n)$, equals its cost, which is $\log(p\sqrt n)$ up to a constant: the
+prior odds of about $1/(2p)$ and the Occam factor $n^{-1/2}$ (Section~\ref{sec:model-prior}). This is the scaling of
+the extended information criterion of \citet{ChenChen2008}.
+
+\begin{proof}
+The statements about $\Sz$, $b_1$ and Assumption~A7$'$ are immediate: $\sd(x_1)=1$, $\Corr(x)=I_2$, and
+$\log(p\sqrt n)=\log(2\sqrt n)$. With probability one both columns and the response are not constant, so the data are
+in the proof domain, $K=2$, and Lemma~\ref{lem:B-score} applies with $p=2$.
+
+\emph{Step 1 (posterior odds against the empty model).} By~\eqref{eq:score}, $w(0)=\tfrac12$ and
+$w(1)=\tfrac16$. Since $G_{\{1\}}=n-1$, Lemma~\ref{lem:B-score}(b) gives
+$\mathsf D_{\{1\}}=\upsilon_n(n-1)=n$. Also $\SSq_\emptyset=n-1$, and, by Lemma~\ref{lem:B-score}(f),
+$\SSq_{\{1\}}\ge\norm{(I-P_{X_1})y}^2=(n-1)(1-\hat r^2)$, where $\hat r:=X_1^\top y/(n-1)$ is the sample correlation of
+$\Xr_1$ and $\yr$. Almost surely $\hat r^2<1$: equality holds only if $P^\perp_{\one}\yr$ is a multiple of $X_1$, and,
+given the design, $P^\perp_{\one}\yr$ has a normal law on $\one^\perp$ with covariance $P^\perp_{\one}$, where
+$\dim\one^\perp=n-1\ge3$. For $c\ge0$ and $a\ge a'>0$, $(c+a)/(c+a')\le a/a'$. So, when $\hat r^2<1$,
+Lemma~\ref{lem:B-score}(a) gives
+\begin{equation*}
+  \Pin{\Sz}\le\frac{\Pin{\{1\}}}{\Pin{\emptyset}}
+  =\frac{w(1)}{w(0)}\,\mathsf D_{\{1\}}^{-1/2}\Big(\frac{2b_0+\SSq_\emptyset}{2b_0+\SSq_{\{1\}}}\Big)^{a_0+n/2}
+  \le\frac1{3\sqrt n}\,(1-\hat r^2)^{-(a_0+n/2)} .
+\end{equation*}
+
+\emph{Step 2 (the sample correlation).} Since $P^\perp_{\one}\Xr_1=d_1X_1$,
+$P^\perp_{\one}\yr=\beta_nd_1X_1+P^\perp_{\one}\varepsilon$, where $\varepsilon$ now denotes the noise vector. With
+$\mathsf z_n:=X_1^\top\varepsilon/\sqrt{n-1}$,
+\[
+  \sqrt{n-1}\,\hat r=\frac{X_1^\top P^\perp_{\one}\yr}{s_y\sqrt{n-1}}=\frac{\sqrt{n-1}\,\beta_nd_1+\mathsf z_n}{s_y} .
+\]
+Given the design, $\mathsf z_n\sim\Normal(0,1)$, because $\norm{X_1}^2=n-1$; so $\mathsf z_n\sim\Normal(0,1)$. Choose
+$\eta\in(0,1)$ with $\theta:=(1+\eta)^5C_\beta^2/2<1$, and let
+\[
+  \mathcal A_n:=\big\{d_1^2\le1+\eta\big\}\cap\big\{s_y^2\ge(1+\eta)^{-1}\big\}\cap\big\{\mathsf z_n^2\le\log\log n\big\}.
+\]
+Then $\P^*(\mathcal A_n)\to1$. Indeed, $d_1^2\to1$ in probability by the law of large numbers. By the triangle
+inequality, $s_y\ge s_\varepsilon-\beta_nd_1$, where $s_\varepsilon^2:=\norm{P^\perp_{\one}\varepsilon}^2/(n-1)\to1$ in
+probability and $\beta_n\to0$. And $\P(\mathsf z_n^2>\log\log n)\to0$. On $\mathcal A_n$, by
+$(u+z)^2\le(1+\eta)u^2+(1+\eta^{-1})z^2$ and $(n-1)\beta_n^2\le C_\beta^2\log(2\sqrt n)$,
+\[
+  (n-1)\hat r^2\le\tau_n:=(1+\eta)^3C_\beta^2\log(2\sqrt n)+(1+\eta)(1+\eta^{-1})\log\log n ,
+\]
+a deterministic sequence with $\tau_n/n\to0$.
+
+\emph{Step 3 (conclusion).} Let $n$ be so large that $\tau_n/(n-1)\le\eta/(1+\eta)$ and $(2a_0+n)/(n-1)\le1+\eta$. On
+$\mathcal A_n$ then $1/(1-\hat r^2)\le1+\eta$, and, by $-\log(1-x)\le x/(1-x)$,
+\[
+  \Big(a_0+\frac n2\Big)\{-\log(1-\hat r^2)\}\le\frac{2a_0+n}{2(n-1)}\,(1+\eta)\,(n-1)\hat r^2\le\frac{(1+\eta)^2}2\,\tau_n
+  =\theta\log(2\sqrt n)+c_\eta\log\log n ,
+\]
+with $c_\eta:=(1+\eta)^3(1+\eta^{-1})/2$. By Step~1, on $\mathcal A_n$,
+\[
+  \log\Pin{\Sz}\le-\log3-\tfrac12\log n+\theta\log2+\tfrac\theta2\log n+c_\eta\log\log n
+  \le-\tfrac12(1-\theta)\log n+c_\eta\log\log n .
+\]
+The right side is deterministic and tends to $-\infty$. So $\Pin{\Sz}\to0$ in probability, and in expectation because
+$0\le\Pin{\Sz}\le1$. For the last statement, given $\kappa<\tfrac12-C_\beta^2/4$ choose $\eta$ so small that
+$\tfrac12(1-\theta)>\kappa$; the right side is then below $-\kappa\log n$ for all large $n$.
+\end{proof}

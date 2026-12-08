@@ -1,0 +1,21 @@
+% Summary (JRSS-B style: one paragraph) and keywords.
+\begin{quote}
+\small\noindent\textbf{Summary.}\enspace
+Bayesian variable selection raises two questions, usually addressed separately: whether the posterior recovers
+the truth, and whether a sampler that cannot enumerate the models delivers that posterior. We propose SMC-BVS, a
+sequential Monte Carlo method for the Gaussian linear model, and answer both. The prior is prescribed, with no
+tuning constants: beta-binomial on models, and Zellner's $g$-prior with $g=n$ and a unit ridge on coefficients. The
+sampler starts from an exactly sampled law, built from marginal likelihoods within blocks of correlated predictors,
+and tempers it to the posterior. For polynomially many predictors, the fitted law contracts in Hellinger distance
+at rate $\sqrt{\log n/n}$ without signal-strength conditions; under a beta-min condition the true model has
+posterior mass $1-O_P(\sqrt{\log n/n})$ and equals the highest posterior and median probability models with
+probability tending to one. Under misspecification, the posterior targets the best linear predictor from the
+measured candidates. For fixed data and a frozen calibration, an uninterrupted ideal run gives an unbiased evidence
+estimate, with explicit Monte Carlo error bounds. A final theorem ties a run with any number of particles to the
+model on which the posterior concentrates, and bounds the joint probability that the true model is scored, an
+output check passes and the report is wrong. In simulations, SMC-BVS recovers the true model in $759$ of $800$
+data sets at the two larger signal multipliers, against $773$ for an adaptive Markov chain Monte Carlo sampler.
+\end{quote}
+
+\keywords{Bayesian model selection; High-dimensional regression; Median probability model; Model misspecification;
+Posterior consistency; Sequential Monte Carlo}

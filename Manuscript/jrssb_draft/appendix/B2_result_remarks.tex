@@ -1,0 +1,302 @@
+% B2: remarks on the main results (Appendix B, continued). Section 4 prints statements only.
+\subsection{Remarks on the main results}\label{app:remarks}
+
+This part collects the remarks on the results of Section~\ref{sec:results}: the order of quantifiers, the thresholds,
+what is and is not claimed, and the examples that show where a hypothesis cannot be dropped. They are grouped by
+result, in the order of Section~\ref{sec:results}.
+
+\subsubsection{Theorem 1 (consistency of the fitted density, with the model size)}\label{app:rem-thm1}
+
+\begin{enumerate}
+  \item \emph{Order of quantifiers.} The level $M\ge M_0$ is fixed first; the threshold $n_0(M)$ may depend on it. A
+    single $n_0$ for all $M$ is not claimed.
+  \item \emph{The threshold.} At level $M$ the proof uses A4--A5 on a single window, the sets of at most
+    $\min\{p,\lceil C_qM\log n\rceil\}$ predictors; these are sparse sets with $c=C_qM+1$. Besides the index
+    $n_{C_qM+1}$, the threshold $n_0(M)$ ensures $M\log n\le\sqrt n$ and conditions that depend on the constants only
+    (among them $n\ge3$ and $n\ge2s$). The size clause does not move it.
+  \item \emph{The two parts separately.} The events $\{d_H(f,f^*)>\epsilon_n\}$ and $\{\abs S>\sz+C_1M\}$ are subsets
+    of the event in~\eqref{eq:thm1}, so each has posterior probability at most $n^{-c_HM}$ outside the same
+    exceptional set of data.
+  \item \emph{The constants are not sharp.} $c_H$, $M_0$ and $C_1$ are proof constants. What the size clause says is
+    that the excess over the true size is bounded by a number that does not grow with $n$ or $p$. A slack that grows
+    with $M$ cannot be avoided: for $s\ge1$, any constants for which~\eqref{eq:thm1} holds over the whole class
+    satisfy $C_1\ge2c_H$, so ``$\abs S>\sz$'' cannot replace the size clause at high levels.
+  \item \emph{The true size.} In the size clause $\sz$ is the number of nonzero coordinates of $\bstar$; it may vary
+    with $n$ inside $\{0,\dots,s\}$. Under A2 and A5, for $n\ge n_0(M)$ the coefficient vector with at most $s$
+    nonzero entries is unique, so $\sz$ is a feature of the law.
+  \item \emph{Not claimed.} Which predictors are selected, and any statement about individual coefficients; these
+    are the subjects of Theorem~\ref{thm:select} and Corollary~\ref{cor:coef}. A size clause with a slack that does
+    not grow with $M$. A form of the theorem without A5: it fails (Section~\ref{sec:asm-model}).
+\end{enumerate}
+
+\subsubsection{Theorem 2 (selection consistency)}\label{app:rem-thm2}
+
+\begin{enumerate}
+  \item \emph{The constants are not sharp.} $\Csel$ is a proof constant, and the inequality $C_\beta>\Csel$ is
+    strict. $C_E$ is an existence constant; in the meaning of $\OP$ in~(b) one may take $K_\varepsilon=C_E/\varepsilon$
+    and $n'_\varepsilon$ the least $n\ge n_E$ with $C_Er_n<\varepsilon$. In Corollary~\ref{cor:fixed}, ``the
+    conclusions of Theorem~\ref{thm:select}(b)'' include the expectation bound and the probability bound at the end
+    of part~(b), with $C_E$ and $n_E$
+    depending only on $(s,A,L,c_\psi,\bar\kappa,\varphi)$.
+  \item \emph{Scope of the beta-min condition.} Both parts need a fixed $C_\beta>\Csel(s,A)\ge45.25$. None of the
+    simulation settings of this paper satisfies A7$'$(b) with such a $C_\beta$, so part~(b) gives no guarantee of
+    exact selection for them. In every one of them the largest effect is below the threshold, so the strong set
+    $J_n$ is empty and the conclusion of part~(a) is vacuous. The theorem therefore says nothing about the
+    simulations. Under Corollary~\ref{cor:fixed} the constant only moves the index $n^*$.
+  \item \emph{The strong set.} $J_n$ is defined by population effects and may be empty. At an $n<n_\beta$ with a true
+    effect below the threshold, (b) claims nothing and (a) still applies to $J_n\subsetneq\Sz$.
+  \item \emph{The rate.} At sample sizes $n$ with $\sz<p$ and $\sz+1\le\min(p,\lfloor n/2\rfloor)$ the rate in (b)
+    cannot be improved by more than $\sqrt{\log n}$: on every data set with a non-constant response and no predictor
+    dropped, $1-\Pin{\Sz}\ge1/(1+\sqrt{n+1})$. At such $n$ the expectation in (b) is between the orders $n^{-1/2}$ and
+    $\sqrt{\log n/n}$. If $\sz=p$ or $\sz=K$ no model strictly contains $\Sz$ and no lower bound is claimed.
+  \item \emph{Some lower bound on $C_\beta$ is necessary for this posterior.} With two independent standard normal
+    predictors and one effect $C_\beta\sqrt{\log(2\sqrt n)/n}$, $C_\beta<\sqrt2$, the posterior probability of the
+    true model tends to $0$ in probability. This example is outside the theorem.
+  \item \emph{Not claimed.} A bound uniform over all laws at a single $n$; an expectation bound in (a); the null model
+    $\sz=0$.
+\end{enumerate}
+
+\subsubsection{Corollary 1 (fixed effects)}\label{app:rem-cor1}
+
+Remarks~1 and~2 of Appendix~\ref{app:rem-thm2} apply to this corollary as they stand. Two statements in them are
+specific to it. In Corollary~\ref{cor:fixed}, ``the conclusions of Theorem~\ref{thm:select}(b)'' include the
+expectation bound and the probability bound at the end of part~(b), with $C_E$ and $n_E$ depending only on
+$(s,A,L,c_\psi,\bar\kappa,\varphi)$. And under Corollary~\ref{cor:fixed} the constant $\Csel$ only moves the index
+$n^*$: it does not appear in the hypothesis.
+
+\subsubsection{Theorem 3 (misspecification: fixed candidates, any response law with a finite second moment)}\label{app:rem-thm3}
+
+\begin{enumerate}
+  \item \emph{Relation to Song and Liang.} Theorem~4 of \citet{SongLiang2015} assumes a Gaussian linear model for the
+    full set of predictors; A8 does not. Their Corollary~2 is inclusion in probability; part~(ii) is almost sure.
+    Part~(iii) adds exclusion, which they do not prove.
+  \item \emph{The moment condition A8(b).} In this theorem it is used in (iii) only, for the exclusion of the models
+    that strictly contain $\SzC$, through the law of the iterated logarithm. Parts~(i) and~(ii) need second moments
+    only. Corollary~\ref{cor:coef}~(I-b) uses A8(b) a second time, for the rate of the coefficients.
+  \item \emph{When A8(b) holds.} Under A8(a) it holds when the residual $\epsC$ is independent of the candidates,
+    whatever its law (then $E(x_j^2\epsC^2)=Ex_j^2\,\sigC^2$); when the centred candidates are bounded; and when
+    $E\norm{x_{\Cc}}^4<\infty$ and $Ey^4<\infty$, so for Gaussian candidates with any response that has a fourth
+    moment, and for a bounded or binary response with candidates that have fourth moments. A8(b) is a sufficient
+    condition for the exact support recovery of (iii); its necessity is not claimed.
+  \item \emph{$f_0$ and the Kullback--Leibler projection.} $f_0$ is the Kullback--Leibler projection of the truth
+    on the Gaussian linear laws only when some Gaussian working law has finite Kullback--Leibler divergence from the
+    truth. An example with none: $x_{\Cc}$ two independent $\Normal(0,1)$ predictors and
+    $y\sim\mathrm{Bernoulli}(1/2)$ independent of them. Every Gaussian law has infinite divergence from the truth,
+    yet the log-score maximiser $\Normal(1/2,1/4)$ is unique.
+  \item \emph{Data sets without a defined posterior} play no part in the limits: under A8(a), almost surely, for
+    all large $n$ the data set has a defined posterior, no candidate is dropped and every subset of $\Cc$ is a
+    model.
+  \item \emph{Not claimed.} A rate (Corollary~\ref{cor:coef}~(I-b) gives one for the coefficients); recovery of the
+    true conditional law; calibrated uncertainty; a law that changes with $n$ or a growing candidate set
+    (Corollary~\ref{cor:many} under A9$'$; Corollary~\ref{cor:manyG} for other residual laws); a candidate set
+    chosen from the same data; laws without second moments; exactly collinear candidates (the best linear predictor
+    is then still unique, its coefficients and support are not).
+\end{enumerate}
+
+\subsubsection{Corollary 2 (many candidates: omitted predictors, high dimension)}\label{app:rem-cor2}
+
+\begin{enumerate}
+  \item \emph{Which hypotheses follow from the full model.} The candidate A4 and A5 follow from A4 and A5 for the
+    full design when those hold, with the same $L$, $c_\psi$ and $n_c$. The candidate A6 follows from A1 and A6 for
+    the full model, with the same $\bar\kappa$, since then $\Var(x_{\Cc}^\top\bC)\le\Var(x^\top\bstar)$ and
+    $\sigC^2\ge\sigs^2$. The candidate A7$'$ does not follow: its floor is anchored at $\SzC$, and its effects are
+    those of $\bC$, in units of $\sigC$. The candidate A10 does not follow from A2 either
+    (Section~\ref{sec:asm-mis}).
+  \item \emph{What the target is.} When A1 also holds, $\bC=\bstar_{\Cc}+\eta$, with $\eta$ the vector of
+    Section~\ref{sec:asm-mis} that carries the left-out signal. So $\SzC$ can contain a candidate with no effect of
+    its own that stands in for a left-out predictor ($\beta^*_j=0$, $\eta_j\ne0$), and it can omit a true predictor
+    whose effect is cancelled ($\beta^*_j\ne0$, $\beta^*_j+\eta_j=0$). The method is shown to keep a stand-in only
+    when its projected effect is strong, under~(ii)(a), and to drop a cancelled predictor only when exact selection
+    holds, under~(ii)(b). Without the selection hypotheses of (ii), no claim is made that the posterior recovers
+    these features of the target support.
+  \item \emph{The constant.} $\Csel(s_{\Cc},A)$ is the proof constant of Theorem~\ref{thm:select}; it is a
+    sufficient constant, it is not sharp, and the inequality $C_\beta>\Csel$ is strict. Remark~2 on
+    Theorem~\ref{thm:select} (Appendix~\ref{app:rem-thm2}) on the scope of the beta-min condition applies as it
+    stands, and some lower bound on $C_\beta$ is needed, by the example in remark~5 there.
+  \item \emph{Not claimed.} In (i), which candidates are selected, or anything about individual coefficients
+    (Corollary~\ref{cor:coef}~(II-a) treats these). In (ii)(a), exclusion of the other candidates, and an
+    expectation bound. The null target $\SzC=\emptyset$ in (ii); it is covered in (i). A bound uniform over all
+    laws at a single $n$. A candidate set chosen from the same data. A residual that is not normal or depends on
+    the candidates (Theorem~\ref{thm:mis} for a fixed law; Corollary~\ref{cor:manyG}).
+  \item \emph{Candidates chosen on other data.} If $\Cc$ is chosen on data independent of the analysis sample,
+    Corollary~\ref{cor:many} applies conditionally on $\Cc$, provided its hypotheses and constants, including the
+    $n_c$, hold uniformly over the admissible realisations of $\Cc$. This is a remark outside the corollary.
+\end{enumerate}
+
+\subsubsection{Corollary 2G (non-Gaussian residuals: size-capped posterior; three families of laws)}\label{app:rem-cor2g}
+
+\begin{enumerate}
+  \item \emph{What Part I does and does not reach.} If $\mbar\ge\min\{\abs{\Cc},\lfloor n/2\rfloor\}$, then
+    $\Piw=\Pi$ and Part~I is a statement about the posterior of the method; this choice is possible, for all sufficiently large $n$, only when
+    $\abs{\Cc}\le c_w\log n$. Otherwise, for every event $B$,
+    $\Pi(B\mid\DnC)\le\Piw(B\mid\DnC)+\Pi(\abs S>\mbar\mid\DnC)$, and Part~I reaches $\Pi$ only with a bound on the
+    last term that matches the error level required (a bound on the model size at a multiple of $\log n$ that grows
+    with that level, and a cap $\mbar$ chosen at least as large). Such a bound is known under A9$'$ and for the laws
+    to which the comparison behind Part~II applies. There it returns nothing new: under A9$'$, the density
+    contraction, the inclusion and the exact selection in probability of Corollary~\ref{cor:many}, and in the other
+    cases conclusions that Part~II already gives. It gives no bound on the model size at $\abs{\SzC}+C_1M$, no
+    expectation bound and no rate for $\Ps(\HPM=\MPM=\SzC)$. It is not known under R1 and R2 alone. The open question is therefore this: under
+    the hypotheses of Part~I, R2 with its strict bound included, does the posterior of the method put all but
+    negligible mass on models of order $\log n$ predictors, on a general candidate design? There is no proof and no
+    counterexample. (When the bound of R2 fails, exact selection can fail for the posterior of the method too;
+    see the discussion of R2 in Section~\ref{sec:asm-gen}.)
+
+    Part~T of Theorem~\ref{thm:bridge} takes as its input a model on which the posterior of the method
+    concentrates. Part~I(ii)(b) supplies one, the target support $\SzC$, when the cap covers the whole model space,
+    and otherwise only through such a bound. Parts C1(b) and C2 of Theorem~\ref{thm:bridge} are for the true model
+    of A1 only, so nothing here certifies the target support of a misspecified model.
+  \item \emph{Window and thresholds of Part I.} A4, A5 and R2 are used on the single window that contains every
+    union $S\cup\SzC$ with $\abs S\le\mbar$, that is, on sets of at most $(c_w+s_{\Cc})\log n$ candidates. The
+    threshold $n_0(M)$ and the starting indices of (ii) depend on $c_w$, and on $n_\beta$ for (ii)(b); $c_H$, $M_0$
+    and $\Csel$ do not depend on $c_w$.
+  \item \emph{What $\vk>1$ costs.} The window $\jzk$ and the constant $\Csel(s_{\Cc},A,\vk)$ grow without bound as
+    $\vk\uparrow1+1/(2A)$. At $s_0^{\Cc}=5$, $A=2$ and $\vk=1.24$, $\jzk=626$ against $j_0=26$, and the constant
+    $\vk\,C_*$ that takes the place of $C_*$ of~\eqref{eq:csel} is about $4.7\times10^3$ on the window $\jzk$,
+    against about $240$ on the window $j_0$ at the same $\vk$; at $\vk=1$ it is $C_*(5,2)=193.9$.
+  \item \emph{Limits of Part II.} Its proof compares the law of the sample means and cross-products of the data
+    with that of a Gaussian reference, the data of Corollary~\ref{cor:many} with the same target. The comparison
+    holds for FG-0, FG-H and FJ. It fails for jointly Gaussian candidates with a fixed independent residual on a
+    lattice, and for independent sign-valued candidates, at least twice as many as observations, with a fixed
+    independent residual whose fourth moment differs from the normal value $E\tres^{\,4}=3$. These are failures of
+    the method of proof; they do not show that the posterior misbehaves. On a general design the comparison
+    remains open.
+
+    \emph{Extensions (remarks, not hypotheses of the corollary).} The comparison is also proved in three cases
+    beyond the three families.
+    \begin{itemize}
+      \item Under A9$'$ it holds trivially, and Part~II then gives Corollary~\ref{cor:many}(i) without its size clause,
+        and Corollary~\ref{cor:many}(ii) without an expectation bound or a rate for $\Ps(\HPM=\MPM=\SzC)$.
+      \item For departures from a normal residual that vanish at rate $n^{-1/2}$: if the density of $\tres$ given
+        $x_{\Cc}$ is $\phi(z;0,1)\{1+n^{-1/2}h(x_{\Cc},z)\}$ with $\abs h\le\tfrac12$ and
+        $\int\phi h\,dz=\int z\phi h\,dz=\int(z^2-1)\phi h\,dz=0$, the conclusions of Part~II hold on any admissible
+        design.
+      \item For a wider family that contains FG-0 and FG-H. With fixed constants $C_0<\infty$, $c_0>0$ and
+        $a_0\in(0,1]$ and a fixed integer $k\ge0$: the candidates are $x_{\Cc}=B_n^\top w+L_n^\top z$, where
+        $w=(1,\omega^\top)^\top$, the covariates $\omega\in\R^k$ (which need not be observed) satisfy
+        $\norm{\omega}\le C_0$ and $\lmin(E[ww^\top])\ge c_0$, $z$ has i.i.d.\ standard normal entries, and $B_n$,
+        $L_n$ are deterministic matrices; the standardised residual is $\tres=v+a_n e$, where $\abs v\le C_0$ and $v$
+        may depend on $\omega$, $e$ is standard normal, $a_n\ge a_0$, and $E[w\,\tres]=0$; and $z$ is independent of
+        $(\omega,v,e)$ and $e$ of $(\omega,v,z)$. The mean, the variance and the shape of the residual may then
+        depend on the candidates, through $\omega$. The conclusions of Part~II hold. If the bound $\abs v\le C_0$
+        is replaced by $\sup_nE\tres^{\,4}<\infty$, only a weaker comparison holds: it gives part~(ii), and
+        part~(i) in probability, without the polynomial bound.
+    \end{itemize}
+  \item \emph{Thresholds and constants of Part II.} The thresholds are those of the Gaussian reference together
+    with the index from which the comparison holds, and $\OP$ is read as in Theorem~\ref{thm:select}, with constants
+    that depend also on the family. $\Csel(s_{\Cc},A)$ is the constant of~\eqref{eq:csel}; it is not sharp, and
+    remark~2 on Theorem~\ref{thm:select} (Appendix~\ref{app:rem-thm2}) on the scope of the beta-min condition
+    applies to both parts. No
+    expectation bound is claimed in either part, and no rate for $\Ps(\HPM=\MPM=\SzC)$ or for
+    $\Ps(\HPM^w=\MPM^w=\SzC)$. As the statement says, neither part carries the model-size clause
+    of Corollary~\ref{cor:many}(i): in Part~I the size is capped at $\mbar$, which may grow like $\log n$, and
+    Part~II(i) bounds the fitted law only.
+  \item \emph{What the target means when the residual depends on the candidates.} $\SzC$ is the set of candidates
+    with a nonzero coefficient in the best linear predictor. It is not the set of candidates on which the response
+    depends: a candidate is outside $\SzC$ exactly when the response is uncorrelated with the part of that candidate
+    that the other candidates do not explain linearly. A purely nonlinear effect can have a nonzero projected slope
+    or a zero one, and the posterior is shown to exclude such a candidate only under the exact-selection hypotheses
+    of (ii)(b). With a nonlinear conditional mean and dependent non-Gaussian candidates the projection can be dense
+    with small nonzero entries; A10 and the candidate beta-min condition are then strong restrictions. As in
+    Theorem~\ref{thm:mis}, part~(i) claims neither recovery of the actual conditional law nor calibrated
+    uncertainty.
+\end{enumerate}
+
+\subsubsection{Corollary 3 (coefficients around the target)}\label{app:rem-cor3}
+
+\begin{enumerate}
+  \item \emph{Why not raw units in Part II.} Let $x_1=z_1/\sqrt n$ and $y=z_1+e$, with $z_1$, $e$ and the other
+    candidates independent standard normals. Then $\SzC=\{1\}$, the candidate correlation matrix is the identity,
+    the standardised effect and the noise scale are $1$, and all hypotheses of (II-b) hold eventually. The raw
+    coefficient is $\sqrt n$, and given the target model its posterior variance is
+    $E[\sigma^2\mid S=\SzC,\DnC]/(n\,d_1^2)\to1$ in probability, with $d_1$ the sample standard deviation of $x_1$.
+    So $\norm{\beta-\bC}_2$ does not contract at all, while $\norm{\beta-\bC}_{\rm st}$ contracts at $n^{-1/2}$. With
+    laws that change with $n$, the statement must be in scale-free units.
+  \item \emph{Individual coefficients in (II-a).} By~\eqref{eq:normrel}, each $\sd(x_j)\abs{\beta_j-\beta^{\Cc}_j}$
+    is at most $C_L\sigC\epsilon_n/\sqrt{\phi_n(M)}$ on the same event. $\phi_n(M)$ is a property of the design, not
+    an assumption. If it is bounded below by a fixed number, every standardised coefficient is recovered at the rate
+    $\sigC\sqrt{\log n/n}$. Under A5 alone it may be as small as $c_\psi/n$: two candidates with correlation
+    $1-c_\psi/n$ can exchange a standardised effect $b$ at a cost $2b^2c_\psi/n$ in squared prediction norm, far
+    below the rate. So without a floor only the prediction norm can contract, and (II-a) is stated in it.
+  \item \emph{The two statements of Part II are not nested.} (II-a) needs neither part of A7$'$ and is slower by
+    $\sqrt{\log n}$; (II-b) needs both parts and gives the rate of a known support. Under the hypotheses of (II-b),
+    (II-a) still holds and adds the variance and size clauses, with polynomially small exceptional probability.
+  \item \emph{The rate in (II-a)} cannot be improved for this posterior without a signal condition. In the
+    two-predictor example of remark~5 on Theorem~\ref{thm:select} (Appendix~\ref{app:rem-thm2}; one effect
+    $C_\beta\sqrt{\log(2\sqrt n)/n}$,
+    $C_\beta<\sqrt2$), on every model that omits the active candidate $\norm{\beta-\bC}_{\rm pr}$ is at least that
+    effect, and the posterior probability of the models that contain the active candidate tends to $0$ in
+    probability. So $\Pi\{\norm{\beta-\bC}_{\rm pr}>c\,\sigC\sqrt{\log n/n}\mid\DnC\}\to1$ in probability for every
+    $c<C_\beta/\sqrt2$, and for classes with $s_{\Cc}\ge1$ the constant $C$ of (II-a) cannot be below~$1$. This
+    concerns this posterior; no minimax bound over procedures is claimed.
+  \item \emph{The rate in (I-b) and (II-b).} $n^{-1/2}$ is the rate of least squares on a fixed set of predictors.
+    The multiplier $a_n$ must diverge because the conditional posterior itself has spread of order $n^{-1/2}$. A diverging multiplier is needed over the class because it contains nonempty targets. For the empty target in (I-b), any fixed positive multiplier suffices. (I-b)
+    is not claimed under A8(a) alone: A8(a) controls only first absolute moments of the products $x_j\epsC$.
+  \item \emph{Constants and the signal hypothesis.} $C_L=162L^2$, $1/(29L^2)$ and $8$ are not sharp. The signal
+    hypothesis of (II-b) is that of Theorem~\ref{thm:select}, and remark~2 on it (Appendix~\ref{app:rem-thm2})
+    applies; (II-a) has no such hypothesis.
+  \item \emph{Not claimed.} Calibrated uncertainty: in Part~I the posterior spread of $\beta$ has the model-based
+    order $\sigC^2\Var(x_S)^{-1}/n$, while the sampling variability of its centre has the sandwich form, and the two
+    agree exactly when $E[\tilde x\tilde x^\top\epsC^2]=\sigC^2E[\tilde x\tilde x^\top]$, with $\tilde x$ the centred
+    predictors of the fixed model $S$. A constant $E(\epsC^2\mid x_{\Cc})$ is sufficient for this, not necessary: three independent
+    Rademacher candidates with $E(\epsC^2\mid x_{\Cc})=1+\tfrac12x_1x_2x_3$ give equal covariances. Finiteness of this
+    sandwich covariance requires the moments in A8(b) for $j\in S$. The corollary gives location and rate, not
+    coverage of credible sets. Also not claimed: a general response law with many candidates (see
+    Corollary~\ref{cor:manyG}); the case $\SzC=\emptyset$ in (II-b), which is outside its hypotheses and is covered
+    by (II-a); anything about $\bstar$ where it differs from $\bC$; a bound uniform over laws at a single $n$ in
+    (I-b) and (II-b).
+  \item \emph{Intercept.} In (I-a) and (II-a) the bound is in fact on
+    $E_x\{(\hat a+x^\top\beta)-(\alpha_{\Cc}+x^\top\bC)\}^2$, with $\hat a=\bar y-\bar x^\top\beta$ the plug-in
+    intercept and $E_x$ the expectation over a new $x=x_{\Cc}$; this is $\norm{\beta-\bC}_{\rm pr}^2$ plus the
+    squared error of the fitted mean at $x=Ex_{\Cc}$. So the reading of (II-a) is true with the fitted intercept.
+\end{enumerate}
+
+\subsubsection{Theorem 4 (Monte Carlo error and consistency as $N\to\infty$)}\label{app:rem-thm4}
+
+\begin{enumerate}
+  \item \emph{What kind of statement.} A Monte Carlo statement at fixed data: it compares the run with the exact
+    posterior, not the posterior with the truth. It holds for every valid data set, whatever $n$, $p$ and the design.
+  \item \emph{The bounds are worst-case in $M_n$.} They are explicit but not sharp for a given data set, and the run
+    does not supply $M_n$. Part~T of Theorem~\ref{thm:bridge} gives bounds that do not involve $M_n$.
+  \item \emph{Not claimed.} Beyond the limits stated under ``Guarded delivery'' and ``Scope'': any bound on $M_n$
+    itself, and any rate in $n$.
+\end{enumerate}
+
+\subsubsection{Theorem 5 (transfer and certificate)}\label{app:rem-thm5}
+
+\begin{enumerate}
+  \item \emph{The constant of C2(ii) against that of Theorem~\ref{thm:select}.} The maximum in (ii) equals
+    $\Csel(s,A)$ exactly when $\varphi\,\Csel(s,A)\ge\sqrt{2u}+\sqrt2=5\sqrt2$. On that domain, which contains every
+    $\varphi\ge5/32$, whatever $(s,A)$, since $\Csel(s,A)\ge\Csel(1,1)=32\sqrt2$, the hypothesis on the signal is the
+    one of Theorem~\ref{thm:select}(b) and nothing more. This is a comparison of two sufficient proof
+    constants, at the present value of $\Csel$, which is not sharp. Outside the domain the theorem asks more than
+    Theorem~\ref{thm:select}(b). Some extra condition is needed for a check based on add-stationarity: when
+    $\varphi\,C_\beta<\sqrt2$ there is a design satisfying every hypothesis of Theorem~\ref{thm:select}(b) in which a
+    wrong model is add-stationary with probability tending to one. For
+    $\sqrt2\le\varphi\,C_\beta\le\sqrt{2u}+\sqrt2$ nothing is proved either way. The example concerns
+    add-stationarity; it does not show that the conclusion of (ii) fails.
+  \item \emph{How C2(ii) works.} A trapped model $\Sz\cup\{j,k\}$ of size at most $u$ is repaired by the closure. The
+    closure is performed at every passing candidate, also when one of its subsets scores above it. The guarantee
+    covers the whole list $\CH$, because the event of (i) is simultaneous over all models of size at most $u$.
+    Agreement of the models, (AG-M), allows individual inclusion estimates arbitrarily close to one half; only
+    (AG-P) with $t_n\to0$ covers the inclusion estimates.
+  \item \emph{What part C does not say.} The bounds are joint. ``A run that passes is right'' is a conditional
+    statement; it would need the pass frequency to stay bounded below, which is neither assumed nor claimed.
+  \item \emph{What part T leaves open.} Whether $\Sz$ is scored, and whether the islands visit $\Sz$. Part T turns
+    each into a bound; it proves neither. Corollary~\ref{cor:visit} and Remark~\ref{rem:search} take them as
+    hypotheses.
+  \item \emph{Constants and scope.} $\Ccert$ is a proof constant; whether its term $\sqrt{2u}$ is needed is open.
+    Every large-sample statement with target $\Sz$, except C2(i) and (i$'$), rests on Theorem~\ref{thm:select}(b)
+    and inherits the scope of its beta-min condition (remark~2 on it, Appendix~\ref{app:rem-thm2}); C2(i) and (i$'$)
+    use A1--A4, A6 and A7$'$
+    directly, with their own constant. Its large-sample statements are asymptotic: the theorem does not certify
+    any finite-sample fit, the simulations of this paper included. C2 is for $\Sz$ only: it gives no certificate for
+    the target support of a misspecified model. The list outputs are covered only through condition P1.
+\end{enumerate}
+
+\subsubsection{Corollary 4 (visits)}\label{app:rem-cor4}
+
+Conditions (V$\tfrac12$) and (V0) are hypotheses of this corollary. They are not assumed to hold, and no frequency of
+visits, of completion or of passes is assumed. Sufficient conditions for them, also not assumed, are:
+$o_0(z_n)\to0$ in probability (by T(2)); a tight lower tail of the evidence ratio,
+$\lim_{a\downarrow0}\limsup_n\Ps(W_r<a)=0$ (by the last inequality of T(3)); and $T_n(M_n-1)=\oP(N_n)$, with $T_n$ and
+$N_n$ the numbers of stages and of particles at sample size $n$ (by Theorem~\ref{thm:smc}).

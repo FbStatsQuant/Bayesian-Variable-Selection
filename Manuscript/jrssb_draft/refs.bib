@@ -1,0 +1,943 @@
+% refs.bib -- bibliography of the SMC-BVS paper (APA style through apacite).
+% Owner: Writing Department, Task Lead 1.  Seeded from Docs/Writing/shared/refs.bib (2026-11-27).
+% Every DOI, author list, volume, issue and page range below was checked against Crossref on
+% 2026-11-27, except where a comment says otherwise.  Titles are in sentence case with proper
+% nouns braced; journal names are in title case.  No notes: APA prints them.
+%
+% Changes from shared/refs.bib:
+%  * SongLiang2015: DOI added (10.1111/rssb.12095).
+%  * arXiv-only entries replaced by their published versions, with new keys
+%    (shared key -> paper key): YangWainwrightJordan2015 -> YangWainwrightJordan2016;
+%    ShinBhattacharyaJohnson2017 -> ShinBhattacharyaJohnson2018; ShangClayton2012 -> ShangClayton2011;
+%    RaskuttiWainwrightYu2009 -> RaskuttiWainwrightYu2011; Wainwright2006 -> Wainwright2009;
+%    RudelsonZhou2011 -> RudelsonZhou2013; BickelRitovTsybakov2009 keeps its key.
+%    The project's page-level quotes were taken from arXiv versions (see shared/refs.bib notes);
+%    cite sections, not page numbers, when quoting these.
+%  * "note" fields with arXiv provenance removed; DOIs added to all journal articles.
+%  * Round 1 review (2026-11-28): publisher locations removed (APA 7); article number printed as
+%    "Article 84"; Griffin, Jim E. and Tibshirani, Ryan J. given their initials; added ChenChen2008,
+%    ZellnerSiow1980, RafteryMadiganHoeting1997, CastilloVanDerVaart2012, RossellRubio2018 (Crossref-checked).
+%  * Added: Tibshirani1996, FanLi2001, ClydeGhoshLittman2011, WangSarkarCarbonettoStephens2020,
+%    KassWasserman1995, Chopin2002.
+
+% ===================================================================== core model and method
+
+@article{SongLiang2015,
+  author  = {Song, Qifan and Liang, Faming},
+  title   = {A split-and-merge {B}ayesian variable selection approach for ultrahigh dimensional regression},
+  journal = {Journal of the Royal Statistical Society: Series B (Statistical Methodology)},
+  volume  = {77},
+  number  = {5},
+  pages   = {947--972},
+  year    = {2015},
+  doi     = {10.1111/rssb.12095}
+}
+
+% Book chapter; no DOI exists.  Fields as in the published volume.
+@incollection{Zellner1986,
+  author    = {Zellner, Arnold},
+  title     = {On assessing prior distributions and {B}ayesian regression analysis with $g$-prior distributions},
+  booktitle = {Bayesian Inference and Decision Techniques: Essays in Honor of {B}runo de {F}inetti},
+  editor    = {Goel, Prem K. and Zellner, Arnold},
+  publisher = {North-Holland},
+  pages     = {233--243},
+  year      = {1986}
+}
+
+@article{KassWasserman1995,
+  author  = {Kass, Robert E. and Wasserman, Larry},
+  title   = {A reference {B}ayesian test for nested hypotheses and its relationship to the {S}chwarz criterion},
+  journal = {Journal of the American Statistical Association},
+  volume  = {90},
+  number  = {431},
+  pages   = {928--934},
+  year    = {1995},
+  doi     = {10.1080/01621459.1995.10476592}
+}
+
+@article{ScottBerger2010,
+  author  = {Scott, James G. and Berger, James O.},
+  title   = {{B}ayes and empirical-{B}ayes multiplicity adjustment in the variable-selection problem},
+  journal = {The Annals of Statistics},
+  volume  = {38},
+  number  = {5},
+  pages   = {2587--2619},
+  year    = {2010},
+  doi     = {10.1214/10-AOS792}
+}
+
+@article{BarbieriBerger2004,
+  author  = {Barbieri, Maria Maddalena and Berger, James O.},
+  title   = {Optimal predictive model selection},
+  journal = {The Annals of Statistics},
+  volume  = {32},
+  number  = {3},
+  pages   = {870--897},
+  year    = {2004},
+  doi     = {10.1214/009053604000000238}
+}
+
+@article{GeorgeMcCulloch1993,
+  author  = {George, Edward I. and McCulloch, Robert E.},
+  title   = {Variable selection via {G}ibbs sampling},
+  journal = {Journal of the American Statistical Association},
+  volume  = {88},
+  number  = {423},
+  pages   = {881--889},
+  year    = {1993},
+  doi     = {10.1080/01621459.1993.10476353}
+}
+
+% ===================================================================== sequential Monte Carlo
+
+@article{DelMoralDoucetJasra2006,
+  author  = {Del Moral, Pierre and Doucet, Arnaud and Jasra, Ajay},
+  title   = {Sequential {M}onte {C}arlo samplers},
+  journal = {Journal of the Royal Statistical Society: Series B (Statistical Methodology)},
+  volume  = {68},
+  number  = {3},
+  pages   = {411--436},
+  year    = {2006},
+  doi     = {10.1111/j.1467-9868.2006.00553.x}
+}
+
+@article{Chopin2002,
+  author  = {Chopin, Nicolas},
+  title   = {A sequential particle filter method for static models},
+  journal = {Biometrika},
+  volume  = {89},
+  number  = {3},
+  pages   = {539--552},
+  year    = {2002},
+  doi     = {10.1093/biomet/89.3.539}
+}
+
+@book{DelMoral2004,
+  author    = {Del Moral, Pierre},
+  title     = {{F}eynman--{K}ac formulae: Genealogical and interacting particle systems with applications},
+  series    = {Probability and Its Applications},
+  publisher = {Springer},
+  year      = {2004},
+  doi       = {10.1007/978-1-4684-9393-1}
+}
+
+@article{SchaferChopin2013,
+  author  = {Sch{\"a}fer, Christian and Chopin, Nicolas},
+  title   = {Sequential {M}onte {C}arlo on large binary sampling spaces},
+  journal = {Statistics and Computing},
+  volume  = {23},
+  number  = {2},
+  pages   = {163--184},
+  year    = {2013},
+  doi     = {10.1007/s11222-011-9299-z}
+}
+
+@article{ShiDunson2011,
+  author  = {Shi, Minghui and Dunson, David B.},
+  title   = {{B}ayesian variable selection via particle stochastic search},
+  journal = {Statistics \& Probability Letters},
+  volume  = {81},
+  number  = {2},
+  pages   = {283--291},
+  year    = {2011},
+  doi     = {10.1016/j.spl.2010.10.011}
+}
+
+@article{YoussfiChopin2025,
+  author  = {Youssfi, Youn{\`e}s and Chopin, Nicolas},
+  title   = {Scalable {B}ayesian bi-level variable selection in generalized linear models},
+  journal = {Foundations of Data Science},
+  volume  = {7},
+  number  = {4},
+  pages   = {1020--1033},
+  year    = {2025},
+  doi     = {10.3934/fods.2024010}
+}
+
+% arXiv preprint; its DOI is a DataCite DOI (not in Crossref), checked against arXiv.
+@misc{Schweizer2012a,
+  author       = {Schweizer, Nikolaus},
+  title        = {Non-asymptotic error bounds for sequential {MCMC} and stability of {F}eynman--{K}ac propagators},
+  year         = {2012},
+  howpublished = {arXiv preprint arXiv:1204.2382},
+  doi          = {10.48550/arXiv.1204.2382}
+}
+
+@misc{Duan2019,
+  author       = {Duan, Jin-Chuan},
+  title        = {Variable selection with big data based on zero norm and via sequential {M}onte {C}arlo},
+  year         = {2019},
+  howpublished = {SSRN working paper 3377038},
+  doi          = {10.2139/ssrn.3377038}
+}
+
+% ===================================================================== MCMC and search for BVS
+
+@article{YangWainwrightJordan2016,
+  author  = {Yang, Yun and Wainwright, Martin J. and Jordan, Michael I.},
+  title   = {On the computational complexity of high-dimensional {B}ayesian variable selection},
+  journal = {The Annals of Statistics},
+  volume  = {44},
+  number  = {6},
+  pages   = {2497--2532},
+  year    = {2016},
+  doi     = {10.1214/15-AOS1417}
+}
+
+@article{GriffinLatuszynskiSteel2021,
+  author  = {Griffin, Jim E. and {\L}atuszy{\'n}ski, Krzysztof and Steel, Mark F. J.},
+  title   = {In search of lost mixing time: Adaptive {M}arkov chain {M}onte {C}arlo schemes for {B}ayesian variable selection with very large $p$},
+  journal = {Biometrika},
+  volume  = {108},
+  number  = {1},
+  pages   = {53--69},
+  year    = {2021},
+  doi     = {10.1093/biomet/asaa055}
+}
+
+% Article number 84 (no page range).
+@article{LiangLivingstoneGriffin2022,
+  author  = {Liang, Xitong and Livingstone, Samuel and Griffin, Jim E.},
+  title   = {Adaptive random neighbourhood informed {M}arkov chain {M}onte {C}arlo for high-dimensional {B}ayesian variable selection},
+  journal = {Statistics and Computing},
+  volume  = {32},
+  number  = {5},
+  pages   = {Article 84},
+  year    = {2022},
+  doi     = {10.1007/s11222-022-10137-8}
+}
+
+@article{ZanellaRoberts2019,
+  author  = {Zanella, Giacomo and Roberts, Gareth},
+  title   = {Scalable importance tempering and {B}ayesian variable selection},
+  journal = {Journal of the Royal Statistical Society: Series B (Statistical Methodology)},
+  volume  = {81},
+  number  = {3},
+  pages   = {489--517},
+  year    = {2019},
+  doi     = {10.1111/rssb.12316}
+}
+
+@article{ZhouYangVatsRobertsRosenthal2022,
+  author  = {Zhou, Quan and Yang, Jun and Vats, Dootika and Roberts, Gareth O. and Rosenthal, Jeffrey S.},
+  title   = {Dimension-free mixing for high-dimensional {B}ayesian variable selection},
+  journal = {Journal of the Royal Statistical Society: Series B (Statistical Methodology)},
+  volume  = {84},
+  number  = {5},
+  pages   = {1751--1784},
+  year    = {2022},
+  doi     = {10.1111/rssb.12546}
+}
+
+@article{LiangLiuCarroll2007,
+  author  = {Liang, Faming and Liu, Chuanhai and Carroll, Raymond J.},
+  title   = {Stochastic approximation in {M}onte {C}arlo computation},
+  journal = {Journal of the American Statistical Association},
+  volume  = {102},
+  number  = {477},
+  pages   = {305--320},
+  year    = {2007},
+  doi     = {10.1198/016214506000001202}
+}
+
+@article{ClydeGhoshLittman2011,
+  author  = {Clyde, Merlise A. and Ghosh, Joyee and Littman, Michael L.},
+  title   = {{B}ayesian adaptive sampling for variable selection and model averaging},
+  journal = {Journal of Computational and Graphical Statistics},
+  volume  = {20},
+  number  = {1},
+  pages   = {80--101},
+  year    = {2011},
+  doi     = {10.1198/jcgs.2010.09049}
+}
+
+@article{ClydeGhosh2012,
+  author  = {Clyde, Merlise A. and Ghosh, Joyee},
+  title   = {Finite population estimators in stochastic search variable selection},
+  journal = {Biometrika},
+  volume  = {99},
+  number  = {4},
+  pages   = {981--988},
+  year    = {2012},
+  doi     = {10.1093/biomet/ass040}
+}
+
+@article{GarciaDonatoMartinezBeneito2013,
+  author  = {Garc{\'\i}a-Donato, Gonzalo and Mart{\'\i}nez-Beneito, Miguel A.},
+  title   = {On sampling strategies in {B}ayesian variable selection problems with large model spaces},
+  journal = {Journal of the American Statistical Association},
+  volume  = {108},
+  number  = {501},
+  pages   = {340--352},
+  year    = {2013},
+  doi     = {10.1080/01621459.2012.742443}
+}
+
+@article{Ma2015,
+  author  = {Ma, Li},
+  title   = {Scalable {B}ayesian model averaging through local information propagation},
+  journal = {Journal of the American Statistical Association},
+  volume  = {110},
+  number  = {510},
+  pages   = {795--809},
+  year    = {2015},
+  doi     = {10.1080/01621459.2014.980908}
+}
+
+% Crossref holds a stub record ("OUP accepted manuscript"); title from the published article.
+@article{PapaspiliopoulosRossell2017,
+  author  = {Papaspiliopoulos, Omiros and Rossell, David},
+  title   = {{B}ayesian block-diagonal variable selection and model averaging},
+  journal = {Biometrika},
+  volume  = {104},
+  number  = {2},
+  pages   = {343--359},
+  year    = {2017},
+  doi     = {10.1093/biomet/asx019}
+}
+
+% ===================================================================== benchmark methods
+
+@article{Tibshirani1996,
+  author  = {Tibshirani, Robert},
+  title   = {Regression shrinkage and selection via the lasso},
+  journal = {Journal of the Royal Statistical Society: Series B (Methodological)},
+  volume  = {58},
+  number  = {1},
+  pages   = {267--288},
+  year    = {1996},
+  doi     = {10.1111/j.2517-6161.1996.tb02080.x}
+}
+
+@article{FanLi2001,
+  author  = {Fan, Jianqing and Li, Runze},
+  title   = {Variable selection via nonconcave penalized likelihood and its oracle properties},
+  journal = {Journal of the American Statistical Association},
+  volume  = {96},
+  number  = {456},
+  pages   = {1348--1360},
+  year    = {2001},
+  doi     = {10.1198/016214501753382273}
+}
+
+@article{WangSarkarCarbonettoStephens2020,
+  author  = {Wang, Gao and Sarkar, Abhishek and Carbonetto, Peter and Stephens, Matthew},
+  title   = {A simple new approach to variable selection in regression, with application to genetic fine mapping},
+  journal = {Journal of the Royal Statistical Society: Series B (Statistical Methodology)},
+  volume  = {82},
+  number  = {5},
+  pages   = {1273--1300},
+  year    = {2020},
+  doi     = {10.1111/rssb.12388}
+}
+
+% ===================================================================== simulation designs
+
+@article{HastieTibshiraniTibshirani2020,
+  author  = {Hastie, Trevor and Tibshirani, Robert and Tibshirani, Ryan J.},
+  title   = {Best subset, forward stepwise or lasso? {A}nalysis and recommendations based on extensive comparisons},
+  journal = {Statistical Science},
+  volume  = {35},
+  number  = {4},
+  pages   = {579--592},
+  year    = {2020},
+  doi     = {10.1214/19-STS733}
+}
+
+@article{DezeureBuhlmannMeierMeinshausen2015,
+  author  = {Dezeure, Ruben and B{\"u}hlmann, Peter and Meier, Lukas and Meinshausen, Nicolai},
+  title   = {High-dimensional inference: Confidence intervals, $p$-values and {R}-software {hdi}},
+  journal = {Statistical Science},
+  volume  = {30},
+  number  = {4},
+  pages   = {533--558},
+  year    = {2015},
+  doi     = {10.1214/15-STS527}
+}
+
+@article{BuhlmannKalischMeier2014,
+  author  = {B{\"u}hlmann, Peter and Kalisch, Markus and Meier, Lukas},
+  title   = {High-dimensional statistics with a view toward applications in biology},
+  journal = {Annual Review of Statistics and Its Application},
+  volume  = {1},
+  pages   = {255--278},
+  year    = {2014},
+  doi     = {10.1146/annurev-statistics-022513-115545}
+}
+
+% ===================================================================== theory precedents
+
+@article{NarisettyHe2014,
+  author  = {Narisetty, Naveen Naidu and He, Xuming},
+  title   = {{B}ayesian variable selection with shrinking and diffusing priors},
+  journal = {The Annals of Statistics},
+  volume  = {42},
+  number  = {2},
+  pages   = {789--817},
+  year    = {2014},
+  doi     = {10.1214/14-AOS1207}
+}
+
+@article{CastilloSchmidtHieberVanDerVaart2015,
+  author  = {Castillo, Isma{\"e}l and Schmidt-Hieber, Johannes and {van der Vaart}, Aad},
+  title   = {{B}ayesian linear regression with sparse priors},
+  journal = {The Annals of Statistics},
+  volume  = {43},
+  number  = {5},
+  pages   = {1986--2018},
+  year    = {2015},
+  doi     = {10.1214/15-AOS1334}
+}
+
+% Crossref lists the authors in the order Bhattacharya, Shin, Johnson (metadata error);
+% the published article lists Shin, Bhattacharya and Johnson.
+@article{ShinBhattacharyaJohnson2018,
+  author  = {Shin, Minsuk and Bhattacharya, Anirban and Johnson, Valen E.},
+  title   = {Scalable {B}ayesian variable selection using nonlocal prior densities in ultrahigh-dimensional settings},
+  journal = {Statistica Sinica},
+  volume  = {28},
+  number  = {2},
+  pages   = {1053--1078},
+  year    = {2018},
+  doi     = {10.5705/ss.202016.0167}
+}
+
+@article{ShangClayton2011,
+  author  = {Shang, Zuofeng and Clayton, Murray K.},
+  title   = {Consistency of {B}ayesian linear model selection with a growing number of parameters},
+  journal = {Journal of Statistical Planning and Inference},
+  volume  = {141},
+  number  = {11},
+  pages   = {3463--3474},
+  year    = {2011},
+  doi     = {10.1016/j.jspi.2011.05.002}
+}
+
+@article{Rossell2022,
+  author  = {Rossell, David},
+  title   = {Concentration of posterior model probabilities and normalized {$L_0$} criteria},
+  journal = {Bayesian Analysis},
+  volume  = {17},
+  number  = {2},
+  pages   = {565--591},
+  year    = {2022},
+  doi     = {10.1214/21-BA1262}
+}
+
+@article{ZhangHuang2008,
+  author  = {Zhang, Cun-Hui and Huang, Jian},
+  title   = {The sparsity and bias of the lasso selection in high-dimensional linear regression},
+  journal = {The Annals of Statistics},
+  volume  = {36},
+  number  = {4},
+  pages   = {1567--1594},
+  year    = {2008},
+  doi     = {10.1214/07-AOS520}
+}
+
+@article{BickelRitovTsybakov2009,
+  author  = {Bickel, Peter J. and Ritov, Ya'acov and Tsybakov, Alexandre B.},
+  title   = {Simultaneous analysis of lasso and {D}antzig selector},
+  journal = {The Annals of Statistics},
+  volume  = {37},
+  number  = {4},
+  pages   = {1705--1732},
+  year    = {2009},
+  doi     = {10.1214/08-AOS620}
+}
+
+@article{MeinshausenYu2009,
+  author  = {Meinshausen, Nicolai and Yu, Bin},
+  title   = {Lasso-type recovery of sparse representations for high-dimensional data},
+  journal = {The Annals of Statistics},
+  volume  = {37},
+  number  = {1},
+  pages   = {246--270},
+  year    = {2009},
+  doi     = {10.1214/07-AOS582}
+}
+
+@article{Wainwright2009,
+  author  = {Wainwright, Martin J.},
+  title   = {Sharp thresholds for high-dimensional and noisy sparsity recovery using $\ell_1$-constrained quadratic programming ({L}asso)},
+  journal = {IEEE Transactions on Information Theory},
+  volume  = {55},
+  number  = {5},
+  pages   = {2183--2202},
+  year    = {2009},
+  doi     = {10.1109/TIT.2009.2016018}
+}
+
+@article{RaskuttiWainwrightYu2011,
+  author  = {Raskutti, Garvesh and Wainwright, Martin J. and Yu, Bin},
+  title   = {Minimax rates of estimation for high-dimensional linear regression over $\ell_q$-balls},
+  journal = {IEEE Transactions on Information Theory},
+  volume  = {57},
+  number  = {10},
+  pages   = {6976--6994},
+  year    = {2011},
+  doi     = {10.1109/TIT.2011.2165799}
+}
+
+@article{RudelsonZhou2013,
+  author  = {Rudelson, Mark and Zhou, Shuheng},
+  title   = {Reconstruction from anisotropic random measurements},
+  journal = {IEEE Transactions on Information Theory},
+  volume  = {59},
+  number  = {6},
+  pages   = {3434--3447},
+  year    = {2013},
+  doi     = {10.1109/TIT.2013.2243201}
+}
+
+@article{BuhlmannKalischMaathuis2010,
+  author  = {B{\"u}hlmann, Peter and Kalisch, Markus and Maathuis, Marloes H.},
+  title   = {Variable selection in high-dimensional linear models: Partially faithful distributions and the {PC}-simple algorithm},
+  journal = {Biometrika},
+  volume  = {97},
+  number  = {2},
+  pages   = {261--278},
+  year    = {2010},
+  doi     = {10.1093/biomet/asq008}
+}
+
+@article{FanLv2008,
+  author  = {Fan, Jianqing and Lv, Jinchi},
+  title   = {Sure independence screening for ultrahigh dimensional feature space},
+  journal = {Journal of the Royal Statistical Society: Series B (Statistical Methodology)},
+  volume  = {70},
+  number  = {5},
+  pages   = {849--911},
+  year    = {2008},
+  doi     = {10.1111/j.1467-9868.2008.00674.x}
+}
+
+@article{BarutFanVerhasselt2016,
+  author  = {Barut, Emre and Fan, Jianqing and Verhasselt, Anneleen},
+  title   = {Conditional sure independence screening},
+  journal = {Journal of the American Statistical Association},
+  volume  = {111},
+  number  = {515},
+  pages   = {1266--1277},
+  year    = {2016},
+  doi     = {10.1080/01621459.2015.1092974}
+}
+
+% ===================================================================== added 2026-11-28 for Sections 2 and 3
+% Keys used by sections/02_simulations.tex and sections/03_theory.tex; all checked against Crossref 2026-11-28.
+
+@article{FriedmanHastieTibshirani2010,
+  author  = {Friedman, Jerome and Hastie, Trevor and Tibshirani, Robert},
+  title   = {Regularization paths for generalized linear models via coordinate descent},
+  journal = {Journal of Statistical Software},
+  volume  = {33},
+  number  = {1},
+  pages   = {1--22},
+  year    = {2010},
+  doi     = {10.18637/jss.v033.i01}
+}
+
+@article{BrehenyHuang2011,
+  author  = {Breheny, Patrick and Huang, Jian},
+  title   = {Coordinate descent algorithms for nonconvex penalized regression, with applications to biological feature selection},
+  journal = {The Annals of Applied Statistics},
+  volume  = {5},
+  number  = {1},
+  pages   = {232--253},
+  year    = {2011},
+  doi     = {10.1214/10-AOAS388}
+}
+
+@article{Wilson1927,
+  author  = {Wilson, Edwin B.},
+  title   = {Probable inference, the law of succession, and statistical inference},
+  journal = {Journal of the American Statistical Association},
+  volume  = {22},
+  number  = {158},
+  pages   = {209--212},
+  year    = {1927},
+  doi     = {10.1080/01621459.1927.10502953}
+}
+
+@article{JohnsonRossell2012,
+  author  = {Johnson, Valen E. and Rossell, David},
+  title   = {{B}ayesian model selection in high-dimensional settings},
+  journal = {Journal of the American Statistical Association},
+  volume  = {107},
+  number  = {498},
+  pages   = {649--660},
+  year    = {2012},
+  doi     = {10.1080/01621459.2012.682536}
+}
+
+% Chosen from the citing context in 03_theory.tex (linear regression, EBIC, signal-to-log p ratio); Lead 3 to confirm.
+@article{LuoChen2013,
+  author  = {Luo, Shan and Chen, Zehua},
+  title   = {Extended {BIC} for linear regression models with diverging number of relevant features and high or ultra-high feature spaces},
+  journal = {Journal of Statistical Planning and Inference},
+  volume  = {143},
+  number  = {3},
+  pages   = {494--504},
+  year    = {2013},
+  doi     = {10.1016/j.jspi.2012.08.015}
+}
+
+@article{FletcherRanganGoyal2009,
+  author  = {Fletcher, Alyson K. and Rangan, Sundeep and Goyal, Vivek K.},
+  title   = {Necessary and sufficient conditions for sparsity pattern recovery},
+  journal = {IEEE Transactions on Information Theory},
+  volume  = {55},
+  number  = {12},
+  pages   = {5758--5772},
+  year    = {2009},
+  doi     = {10.1109/TIT.2009.2032726}
+}
+
+@article{GrunwaldVanOmmen2017,
+  author  = {Gr{\"u}nwald, Peter and {van Ommen}, Thijs},
+  title   = {Inconsistency of {B}ayesian inference for misspecified linear models, and a proposal for repairing it},
+  journal = {Bayesian Analysis},
+  volume  = {12},
+  number  = {4},
+  pages   = {1069--1103},
+  year    = {2017},
+  doi     = {10.1214/17-BA1085}
+}
+
+% ===================================================================== added after the round 1 review (Crossref, 2026-11-28)
+
+@article{ChenChen2008,
+  author  = {Chen, Jiahua and Chen, Zehua},
+  title   = {Extended {B}ayesian information criteria for model selection with large model spaces},
+  journal = {Biometrika},
+  volume  = {95},
+  number  = {3},
+  pages   = {759--771},
+  year    = {2008},
+  doi     = {10.1093/biomet/asn034}
+}
+
+@article{ZellnerSiow1980,
+  author  = {Zellner, Arnold and Siow, Aloysius},
+  title   = {Posterior odds ratios for selected regression hypotheses},
+  journal = {Trabajos de Estad{\'\i}stica y de Investigaci{\'o}n Operativa},
+  volume  = {31},
+  number  = {1},
+  pages   = {585--603},
+  year    = {1980},
+  doi     = {10.1007/BF02888369}
+}
+
+% MC3 (Markov chain Monte Carlo model composition) for linear regression.
+@article{RafteryMadiganHoeting1997,
+  author  = {Raftery, Adrian E. and Madigan, David and Hoeting, Jennifer A.},
+  title   = {{B}ayesian model averaging for linear regression models},
+  journal = {Journal of the American Statistical Association},
+  volume  = {92},
+  number  = {437},
+  pages   = {179--191},
+  year    = {1997},
+  doi     = {10.1080/01621459.1997.10473615}
+}
+
+@article{CastilloVanDerVaart2012,
+  author  = {Castillo, Isma{\"e}l and {van der Vaart}, Aad},
+  title   = {Needles and straw in a haystack: {P}osterior concentration for possibly sparse sequences},
+  journal = {The Annals of Statistics},
+  volume  = {40},
+  number  = {4},
+  pages   = {2069--2101},
+  year    = {2012},
+  doi     = {10.1214/12-AOS1029}
+}
+
+@article{RossellRubio2018,
+  author  = {Rossell, David and Rubio, Francisco J.},
+  title   = {Tractable {B}ayesian variable selection: {B}eyond normality},
+  journal = {Journal of the American Statistical Association},
+  volume  = {113},
+  number  = {524},
+  pages   = {1742--1758},
+  year    = {2018},
+  doi     = {10.1080/01621459.2017.1371025}
+}
+
+@article{WainwrightIT2009,
+  author  = {Wainwright, Martin J.},
+  title   = {Information-theoretic limits on sparsity recovery in the high-dimensional and noisy setting},
+  journal = {IEEE Transactions on Information Theory},
+  volume  = {55},
+  number  = {12},
+  pages   = {5728--5741},
+  year    = {2009},
+  doi     = {10.1109/TIT.2009.2032816}
+}
+
+@article{Cramer1936,
+  author  = {Cram{\'e}r, Harald},
+  title   = {{\"U}ber eine {E}igenschaft der normalen {V}erteilungsfunktion},
+  journal = {Mathematische Zeitschrift},
+  volume  = {41},
+  number  = {1},
+  pages   = {405--414},
+  year    = {1936},
+  doi     = {10.1007/BF01180430}
+}
+
+@book{Kolmogorov1933,
+  author    = {Kolmogoroff, A.},
+  title     = {Grundbegriffe der {W}ahrscheinlichkeitsrechnung},
+  series    = {Ergebnisse der Mathematik und ihrer Grenzgebiete},
+  publisher = {Springer},
+  year      = {1933},
+  doi       = {10.1007/978-3-642-49888-6}
+}
+
+@article{HartmanWintner1941,
+  author  = {Hartman, Philip and Wintner, Aurel},
+  title   = {On the law of the iterated logarithm},
+  journal = {American Journal of Mathematics},
+  volume  = {63},
+  number  = {1},
+  pages   = {169--176},
+  year    = {1941},
+  doi     = {10.2307/2371287}
+}
+
+@article{LaurentMassart2000,
+  author  = {Laurent, B{\'e}atrice and Massart, Pascal},
+  title   = {Adaptive estimation of a quadratic functional by model selection},
+  journal = {The Annals of Statistics},
+  volume  = {28},
+  number  = {5},
+  pages   = {1302--1338},
+  year    = {2000},
+  doi     = {10.1214/aos/1015957395}
+}
+@article{BoucheronBousquetLugosi2005,
+  author  = {Boucheron, St{\'e}phane and Bousquet, Olivier and Lugosi, G{\'a}bor},
+  title   = {Theory of classification: a survey of some recent advances},
+  journal = {ESAIM: Probability and Statistics},
+  volume  = {9},
+  pages   = {323--375},
+  year    = {2005},
+  doi     = {10.1051/ps:2005018}
+}
+@article{AnthonyShaweTaylor1993,
+  author  = {Anthony, Martin and Shawe-Taylor, John},
+  title   = {A result of {V}apnik with applications},
+  journal = {Discrete Applied Mathematics},
+  volume  = {47},
+  number  = {3},
+  pages   = {207--217},
+  year    = {1993},
+  doi     = {10.1016/0166-218X(93)90126-9}
+}
+@article{Sauer1972,
+  author  = {Sauer, N.},
+  title   = {On the density of families of sets},
+  journal = {Journal of Combinatorial Theory, Series A},
+  volume  = {13},
+  number  = {1},
+  pages   = {145--147},
+  year    = {1972},
+  doi     = {10.1016/0097-3165(72)90019-2}
+}
+
+% ===================================================================== added for the theory manuscript (2026-12-06)
+% Added by the lead writer from the references named in the assumption ledger and the Theorem 4-5 records.
+% NOT Crossref-checked (unlike the entries above).  DOIs are given only where a frozen source prints them.
+
+@article{Jiang2007,
+  author  = {Jiang, Wenxin},
+  title   = {Bayesian variable selection for high dimensional generalized linear models: Convergence rates of the fitted densities},
+  journal = {The Annals of Statistics},
+  volume  = {35},
+  number  = {4},
+  pages   = {1487--1511},
+  year    = {2007}
+}
+
+@book{Vershynin2018,
+  author    = {Vershynin, Roman},
+  title     = {High-dimensional probability: An introduction with applications in data science},
+  publisher = {Cambridge University Press},
+  year      = {2018},
+  doi       = {10.1017/9781108231596}
+}
+
+@article{BuhlmannVanDeGeer2015,
+  author  = {B{\"u}hlmann, Peter and van de Geer, Sara},
+  title   = {High-dimensional inference in misspecified linear models},
+  journal = {Electronic Journal of Statistics},
+  volume  = {9},
+  number  = {1},
+  pages   = {1449--1473},
+  year    = {2015}
+}
+
+@article{Chopin2004,
+  author  = {Chopin, Nicolas},
+  title   = {Central limit theorem for sequential {M}onte {C}arlo methods and its application to {B}ayesian inference},
+  journal = {The Annals of Statistics},
+  volume  = {32},
+  number  = {6},
+  pages   = {2385--2411},
+  year    = {2004}
+}
+
+@article{MarionMathewsSchmidler2018,
+  author  = {Marion, Joe and Mathews, Joseph and Schmidler, Scott C.},
+  title   = {Finite-sample complexity of sequential {M}onte {C}arlo estimators},
+  journal = {The Annals of Statistics},
+  volume  = {51},
+  number  = {3},
+  pages   = {1357--1375},
+  year    = {2023},
+  doi     = {10.1214/23-AOS2295}
+}
+
+@article{SongLiang2023,
+  author  = {Song, Qifan and Liang, Faming},
+  title   = {Nearly optimal {B}ayesian shrinkage for high-dimensional regression},
+  journal = {Science China Mathematics},
+  volume  = {66},
+  number  = {2},
+  pages   = {409--442},
+  year    = {2023},
+  doi     = {10.1007/s11425-020-1912-6}
+}
+
+% ===================================================================== added for the theory section (2026-12-06)
+% Added by the section writer from the references named in the assumption ledger (rows on A8, R1, R2, FG-0, FG-H, FJ).
+% NOT Crossref-checked.  No DOI is given: no frozen source prints one.  See FLAGS.md.
+
+@article{BujaEtAl2019,
+  author  = {Buja, Andreas and Brown, Lawrence and Berk, Richard and George, Edward and Pitkin, Emil and Traskin, Mikhail and Zhang, Kai and Zhao, Linda},
+  title   = {Models as approximations {I}: Consequences illustrated with linear regression},
+  journal = {Statistical Science},
+  volume  = {34},
+  number  = {4},
+  pages   = {523--544},
+  year    = {2019}
+}
+
+@article{GaoVanDerVaartZhou2020,
+  author  = {Gao, Chao and van der Vaart, Aad W. and Zhou, Harrison H.},
+  title   = {A general framework for {B}ayes structured linear models},
+  journal = {The Annals of Statistics},
+  volume  = {48},
+  number  = {5},
+  pages   = {2848--2878},
+  year    = {2020}
+}
+
+@article{LeeHastie2015,
+  author  = {Lee, Jason D. and Hastie, Trevor J.},
+  title   = {Learning the structure of mixed graphical models},
+  journal = {Journal of Computational and Graphical Statistics},
+  volume  = {24},
+  number  = {1},
+  pages   = {230--253},
+  year    = {2015}
+}
+
+@article{YiNeykov2024,
+  author  = {Yi, Yufei and Neykov, Matey},
+  title   = {Non-asymptotic bounds for the $\ell_\infty$ estimator in linear regression with uniform noise},
+  journal = {Bernoulli},
+  volume  = {30},
+  number  = {1},
+  pages   = {534--553},
+  year    = {2024}
+}
+
+% Added by the bibliography agent (2026-12-07). MeinshausenBuhlmann2006 and LengLinWahba2006 copied from
+% sources/advisor_brief/refs.bib. The remaining four entries are built from the citation records in
+% sources/THM3.md (section H), sources/THM4.md (section 6), sources/COR2G.md (verified records table), since
+% no bib source file contains them. Odlyzko's title is NOT in any source: it is supplied from memory and must be checked.
+
+@article{MeinshausenBuhlmann2006,
+  author  = {Meinshausen, Nicolai and B{\"u}hlmann, Peter},
+  title   = {High-dimensional graphs and variable selection with the {L}asso},
+  journal = {The Annals of Statistics},
+  volume  = {34},
+  number  = {3},
+  pages   = {1436--1462},
+  year    = {2006},
+  doi     = {10.1214/009053606000000281}
+}
+
+@article{LengLinWahba2006,
+  author  = {Leng, Chenlei and Lin, Yi and Wahba, Grace},
+  title   = {A note on the lasso and related procedures in model selection},
+  journal = {Statistica Sinica},
+  volume  = {16},
+  number  = {4},
+  pages   = {1273--1284},
+  year    = {2006}
+}
+
+@article{Odlyzko1988,
+  author  = {Odlyzko, Andrew M.},
+  title   = {On subspaces spanned by random selections of {$\pm 1$} vectors},
+  journal = {Journal of Combinatorial Theory, Series A},
+  volume  = {47},
+  number  = {1},
+  pages   = {124--133},
+  year    = {1988},
+  doi     = {10.1016/0097-3165(88)90046-5}
+}
+
+@book{Durrett2019,
+  author    = {Durrett, Rick},
+  title     = {Probability: Theory and Examples},
+  edition   = {5},
+  publisher = {Cambridge University Press},
+  year      = {2019},
+  doi       = {10.1017/9781108591034}
+}
+
+@book{Feller1971,
+  author    = {Feller, William},
+  title     = {An Introduction to Probability Theory and Its Applications, Volume {II}},
+  edition   = {2},
+  publisher = {Wiley},
+  year      = {1971}
+}
+
+@article{Hoeffding1963,
+  author  = {Hoeffding, Wassily},
+  title   = {Probability inequalities for sums of bounded random variables},
+  journal = {Journal of the American Statistical Association},
+  volume  = {58},
+  number  = {301},
+  pages   = {13--30},
+  year    = {1963},
+  doi     = {10.1080/01621459.1963.10500830}
+}
+
+% Added by the bibliography agent (2026-12-07), for appendix/A3_thm3.tex. Not in any bib source file: built from the
+% verified citation records in sources/THM3.md (section H, rows for Etemadi and Einmahl--Li). Author initials only,
+% as in that record; the journal name is written out from its abbreviation there.
+@article{Etemadi1981,
+  author  = {Etemadi, N.},
+  title   = {An elementary proof of the strong law of large numbers},
+  journal = {Zeitschrift f{\"u}r Wahrscheinlichkeitstheorie und verwandte Gebiete},
+  volume  = {55},
+  number  = {1},
+  pages   = {119--122},
+  year    = {1981},
+  doi     = {10.1007/BF01013465}
+}
+
+@article{EinmahlLi2005,
+  author  = {Einmahl, U. and Li, D.},
+  title   = {Some results on two-sided {LIL} behavior},
+  journal = {The Annals of Probability},
+  volume  = {33},
+  number  = {4},
+  pages   = {1601--1624},
+  year    = {2005},
+  doi     = {10.1214/009117905000000198}
+}

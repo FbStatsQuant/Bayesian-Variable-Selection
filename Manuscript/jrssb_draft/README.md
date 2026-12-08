@@ -1,0 +1,27 @@
+# SMC-BVS: JRSS-B draft (2026-12-07)
+
+This is a working draft of the SMC-BVS paper for JRSS-B. It covers the results available as of 2026-12-07 and was written by the Writing Department.
+
+## Build
+
+```
+pdflatex main && bibtex main && pdflatex main && pdflatex main
+```
+
+- `main.pdf` is the compiled draft as of 2026-12-07.
+- Each section is a separate file in `sections/`.
+- All proofs are in `appendix/` (A0–A7).
+- `appendix/B_assumptions.tex` discusses the assumptions in depth.
+
+## Status: draft, not for submission
+
+The following are still open:
+
+- the author and affiliation placeholders;
+- the `\todo` markers in the appendix proofs (most are in Corollary 2G);
+- the length of the paper and how it is split with the supplement;
+- a 200-word abstract;
+- shortening the "where used" lists in §3;
+- a check of the `Odlyzko1988` bibliography entry.
+
+The Lean 4 formalisations of Theorem 1 (with the size clause), Theorem 2 and Corollary 1 are in `Lean/`, with freeze tags `lean-thm1-original` and `lean-thm2-original`.

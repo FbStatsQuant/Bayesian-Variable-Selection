@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+
+% ---------------------------------------------------------------- page and fonts
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\frenchspacing
+
+% ---------------------------------------------------------------- mathematics
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{bm}
+
+% ---------------------------------------------------------------- tables and lists
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[labelfont=bf,font=small]{caption}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{placeins}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.85}
+\setlist[enumerate]{leftmargin=2em,itemsep=1pt,topsep=3pt}
+\setlist[itemize]{leftmargin=1.5em,itemsep=1pt,topsep=3pt}
+\usepackage{xcolor}
+
+% ---------------------------------------------------------------- citations (APA, author-year), as in the paper
+\usepackage[natbibapa]{apacite}
+\bibliographystyle{apacite}
+\renewcommand{\doiprefix}{}
+\makeatletter\NAT@longnamesfalse\makeatother
+
+% ---------------------------------------------------------------- JRSS-B house style (emulated; official RSS class not available offline)
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\itshape}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\itshape}{\thesubsubsection.}{0.5em}{}
+\usepackage{graphicx}
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO:} #1\textbf{]}}}
+\newcommand{\keywords}[1]{\par\medskip\noindent\textit{Keywords}: #1\par}
+
+% ---------------------------------------------------------------- hyperlinks (load last)
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,
+            urlcolor=blue!50!black,breaklinks=true,pdftitle={Sequential Monte Carlo for Bayesian variable selection}]{hyperref}
+\AtBeginDocument{\renewcommand{\doi}[1]{\urlstyle{same}\url{https://doi.org/#1}}}
+\urlstyle{same}
+\AtBeginDocument{\urlstyle{same}}
+
+% ---------------------------------------------------------------- statements
+% Theorems 1-5 and Corollaries 1-4 are numbered across the section, each kind with its own counter.
+% Corollary 2G has a fixed number and its own counter, so that Corollary 3 follows Corollary 2.
+% Upright bodies: several statements are long and carry displays and lists.  Assumptions are set in italics.
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+\newtheorem{corollaryx}{Corollary}
+\renewcommand{\thecorollaryx}{2G}
+\numberwithin{equation}{section}
+% appendix results: lemmas and propositions numbered within appendix sections
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+
+\input{macros}
+
+% ---------------------------------------------------------------- local notation (this section only)
+\renewcommand{\OP}{O_P}                            % O_P under whichever law the statement names
+\renewcommand{\oP}{o_P}
+\newcommand{\Ps}{P^*}                              % law of the data (in Theorem 5: of data, calibration and streams)
+\newcommand{\Es}{E^*}                              % its expectation
+\newcommand{\Cc}{\mathcal C}                       % candidate set
+\newcommand{\SzC}{S_0^{\Cc}}                       % target support
+\newcommand{\bC}{\beta^{\Cc}}                      % target coefficients
+\newcommand{\sigC}{\sigma_{\Cc}}                   % target residual sd
+\newcommand{\epsC}{\varepsilon_{\Cc}}              % projection residual
+\newcommand{\DnC}{\Dn^{\Cc}}                       % candidate data
+\newcommand{\pret}{p_{\mathrm{ret}}}               % number of predictors not constant in the sample
+\newcommand{\ty}{\tilde y}                         % standardised response
+\newcommand{\tnp}{t_{n,p}}                         % threshold sqrt(log(p sqrt n)/n)
+\newcommand{\Csel}{C_{\mathrm{sel}}}
+\newcommand{\Ccert}{C_{\mathrm{cert}}}
+\newcommand{\PIPl}{\PIP^{\mathrm{list}}}           % list inclusion probability
+\newcommand{\MPMl}{\MPM^{\mathrm{list}}}           % list median model
+\newcommand{\Zl}{Z^{\mathrm{list}}}                % list evidence
+\newcommand{\Sc}{\mathcal S}                       % scored set
+\newcommand{\CH}{\Cc_H}                            % candidates tested by check (H)
+\newcommand{\Hhat}{\hat H}                         % best scored model after every search and closure
+\newcommand{\Ln}{\mathcal L_n}                     % launch event
+\newcommand{\Ez}{\E_0}                             % expectation given data and frozen calibration
+\newcommand{\Pz}{\P_0}                             % probability given data and frozen calibration
+\newcommand{\vk}{\varkappa}                        % variance-inflation constant of (R2)
+\newcommand{\KR}{K_R}                              % sub-Gaussian constant of (R1)
+\newcommand{\Piw}{\Pi^{w}}                         % size-capped posterior
+\newcommand{\mbar}{\bar m_n}                       % its model-size cap
+\newcommand{\rnk}{r_{n,\vk}}                       % rate of Corollary 2G, Part I
+\newcommand{\jzk}{j_0^{\vk}}                       % enlarged window of A7'^kappa(a)
+\newcommand{\tres}{\tilde\varepsilon_{\Cc}}        % standardised projection residual
+\newcommand{\code}[1]{\texttt{#1}}
+% assumptions: bold head, italic statement
+\newenvironment{asm}[2]{\par\medskip\Needspace{4\baselineskip}\noindent\textbf{#1 (#2).}\enspace\itshape}{\par\smallskip}
+\newcommand{\inwords}{\par\smallskip\noindent\emph{In words.}\enspace}
+\newcommand{\remarks}{\par\smallskip\Needspace{4\baselineskip}\noindent\emph{Remarks.}\enspace}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Sequential Monte Carlo for Bayesian variable selection: guarantees for the posterior and for its computation\par}
+\vspace{1em}
+{\large \todo{Authors}\par}
+\vspace{0.3em}
+{\small\itshape \todo{Affiliations}\par}
+\end{center}
+
+\input{sections/00_abstract}
+\input{sections/01_introduction}
+\input{sections/02_model_method}
+\input{sections/03_assumptions}
+\input{sections/04_main_results}
+\input{sections/05_simulation}
+\input{sections/06_discussion}
+
+\bibliography{refs}
+
+\appendix
+\input{appendix/A_proofs}
+\input{appendix/B_assumptions}
+\input{appendix/B2_result_remarks}
+
+\end{document}
