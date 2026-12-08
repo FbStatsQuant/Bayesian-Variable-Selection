@@ -2,8 +2,8 @@
 
 Kept separate from `STATUS.md` (Theorem 1) so the two branches merge without conflicts.
 
-**Phase: freeze pending.** Full proof complete; CP3 passed at 70b61d4b (Sol-2 9.7, Astra 9.5); `lean-thm1-original`
-(0b4a62d7) merged into `lean/thm2` (1675f24c); delta re-check passed (Sol-2 9.8, Astra 9.8, 0 blocking); NOTS READY
+**Phase: freeze pending.** Full proof complete; CP3 passed at 70b61d4b (Sol-2 9.7, Astra 9.5); `origin/lean/thm1`
+@ 0b4a62d7 (contains tag `lean-thm1-original` = 92625225) merged into `lean/thm2` (1675f24c); delta re-check passed (Sol-2 9.8, Astra 9.8, 0 blocking); NOTS READY
 exists; combined-tree `check.sh` final on NOTS (Slurm) running; then freeze (`lean-thm2-original`, `archive/thm2-original/`).
 
 | Item | State |
