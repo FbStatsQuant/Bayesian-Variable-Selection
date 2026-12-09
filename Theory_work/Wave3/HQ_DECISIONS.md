@@ -1323,3 +1323,24 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - **D0 SIGNED: the paper tex is the baseline.** Conditions: a non-author Fable checks K5–K11 on their merits; the A1 l.119 \todo is closed; three witnesses are recorded (tex C_X = 10,344; X.md 12,672; Lean). Cor 2G uses Thm 1's constants as symbols only.
 - 2026-12-08 (night). **T2 CP-A v2: partially signed** (Astra approves with conditions). §4.2, §4.3, D3, D4 (ten pointer edits, branch kept whole), D5 and D6 are approved. §4.1 (deleting the selection branch) is in prep, with the final go after the Fable verdict. All route options and ST-1 are deferred to the owner.
 - 2026-12-08 (night). **C2G CP-A: partially signed** (Astra approves with conditions). Gap fixes (a)–(c), D3, the Hoeffding (4.16)/(2.6) and DLMF 5.6.1 citations, and the same-proof cuts are approved. D1 and D2 are held for the Fable; Astra's condition on D2 is that the printed C_sz is kept. Priority 2 is deferred.
+- 2026-12-08 (night). **T2 CP-A v2 FULLY SIGNED** (Astra and Fable consultants).
+  - **§4.1, delete the selection branch: GO.**
+    - Keep "M=1 admissible", which Cor 2G and Cor 3 use (audit row S20 was wrong).
+    - Redirects in the same commit (incl. ThmD/Companion.lean:11); zero undefined references; tag the pre-cut commit.
+    - Retired stronger claims are recorded, including the sharper threshold C_β > C_sel/√(2a+1) for p ≥ n^a (owner told).
+  - **§4.2:** GO, except that B.1(iii) is kept and there is no general-window (B.1) display (rule 4).
+  - **D1, D2:** OUT.
+  - **D3:** keep.
+  - **D4:** nine pointer swaps, plus a ≈38-line stub for thm:th-select / rem:th-thresholds; sections/04 untouched.
+  - **D5:** a separate commit that carries the signed values of both THM1.md and THM2.md.
+  - **D6:** adopt.
+  - **Routes and ST-1:** owner.
+  - **Independent check:** by a non-author Fable.
+- 2026-12-08 (night). **C2G CP-A FULLY SIGNED** (Astra and Fable consultants).
+  - **Same-proof plan, gap fixes (a)–(c) and D3:** GO.
+  - **Citations:** Hoeffding by theorem number; DLMF in the paper only, with the Lean proof of (A4.2) kept.
+  - **D1:** GO, keeping n_{c_w+s} and n_β.
+  - **D2:** GO, only for the Gaussian reference G_n, with the printed C_sz kept.
+  - **M1:** conservative form only (the consultants split): shared algebra, both power choices kept.
+  - **Request 4 to T2 and P2-A:** owner.
+  - **Owner note:** a possible lemSZ/lemSZK merge.
