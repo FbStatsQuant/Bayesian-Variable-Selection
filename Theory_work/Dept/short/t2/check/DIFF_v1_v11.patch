@@ -1,0 +1,261 @@
+diff --git a/Theory_work/Dept/short/t2/THM2_SHORT.md b/Theory_work/Dept/short/t2/THM2_SHORT.md
+index 3ecff12e..eb8d50d1 100644
+--- a/Theory_work/Dept/short/t2/THM2_SHORT.md
++++ b/Theory_work/Dept/short/t2/THM2_SHORT.md
+@@ -5,13 +5,16 @@ Not signed.** The signed proof is `Theory_work/Dept/t2/THM2.md` (owner, 2026-12-
+ This file is the **same mathematical proof, only shorter**: the same strategy and skeleton, the same events
+ ($\mathcal E_1$, $\mathcal E_2(q_n)$, $\mathcal A_n$, the good event (G1)–(G4)), the same lemmas in the same roles, the same
+ constants. What changed is listed item by item in `CORRESPONDENCE.md` (old ↔ new, every main step). Nothing was done
+-except: tangents cut, duplicated steps written once, lemmas used once inlined, bookkeeping compressed, writing tightened.
++except: tangents cut, duplicated steps written once, lemmas used once inlined, bookkeeping compressed, writing tightened,
++and one exact citation adopted (decision D6 of CP-A).
+ 
+ **What this file is.** §1 and §2 are the signed statement and assumptions, copied without change from `THM2.md`. §3 says
+-how the proof is organised. §4 is the proof; every lemma it uses is proved in it. §5 lists the elementary facts used
+-without proof.
++how the proof is organised. §4 is the proof; every lemma it uses is proved in it, except the two chi-square tail bounds
++of Lemma C.1(a), which are cited. §5 lists the elementary facts used without proof and that citation.
+ 
+-Inside §1 and §2 the cross-references "§4", "§2.3", "§1.5" and the file paths are those of the signed phase-1 file.
++Inside §1 and §2 the cross-references "§4", "§2.3", "§1.5" and the file paths are those of the signed phase-1 file,
++`Theory_work/Dept/t2/phase1/PROPOSAL_FINAL.md`; the keys [LS] and [FL] there are
++`Theory_work/Dept/wave1_plan/LOCKED_STATEMENTS.md` and `Theory_work/Dept/wave2/shared/L-FLOOR.md`.
+ 
+ ## 1. The signed statement (verbatim: `phase1/PROPOSAL_FINAL.md` §1.1–§1.4)
+ 
+@@ -128,7 +131,7 @@ $1-5n^Ae^{-c_2n/L^4}$, the standardised design has bounded energy (E), a fixed f
+ strong predictor, and under BM($c$) of all wrong models, is at most $C_{\rm FD}r_n$ in expectation at each $n\ge n_{\rm FD}$
+ (Theorem FD, Part C). The noise is independent of the design: Fubini, Markov and Lemma A.6 give every clause (Part D).
+ 
+-Where each assumption enters: A1 in Lemmas B.2, B.3 (i.i.d. rows), Steps 1, 3, 4 and Part C (normal, independent
++Where each assumption enters: A1 in Lemmas B.2, B.3 (i.i.d. rows), Steps 1–4 and Part C (normal, independent
+ noise); A2 in Lemma B.5 and Step 4; A3 in Lemma B.5 (o), (i), (iv) (through Lemma A.5(d)), (vi), Part C (union bounds,
+ Lemma A.5(d)) and Step 7; A4 in Lemmas B.2, B.3 (probability of $\mathcal A_n$) and, first clause, in the
+ definitions; A5 in Lemma B.5(iv); A6 in Lemma B.5(ii); A7′(a) in Lemma B.5(ii), (iii), (vi); A7′(b) in Lemma B.5(vi) and
+@@ -137,9 +140,11 @@ Step 6, and through its threshold in $J_n$ for (a).
+ ## 4. Proof
+ 
+ **Plan.** Part A: algebra of the posterior, valid for every data set with a defined posterior. Part B: the design event.
+-Part C: the fixed-design core. Part D: Theorem 2, Corollary 1 and notes 3, 5, 7, 8. Every lemma is proved here. The only
+-facts used without proof are elementary and are listed in §5. Numbers of the signed proof: Lemma A.7 is in Step 8;
+-Lemma B.4 is inlined in the proof of Lemma B.5(ii); Lemma B.5 has no item (v).
++Part C: the fixed-design core. Part D: Theorem 2, Corollary 1 and notes 3, 5, 7, 8. Every lemma is proved here, except
++the two tail bounds of Lemma C.1(a), which are cited there (Laurent and Massart 2000). The other facts used without proof
++are elementary and are listed in §5. Numbers of the signed proof: Lemma A.7 is in Step 8; Lemma B.4 is inlined in the
++proof of Lemma B.5(ii); Lemma B.5 has no item (v); there is no Lemma C.5, C.8 or C.9 (C.5 is step (a) of the proof of
++Lemma C.6; C.8 is in Lemma C.7(b); C.9 is the first paragraph of the proof of Theorem FD, displays (C.6), (C.7)).
+ 
+ **Standing notation.** $C:=I_n-\mathbf 1\mathbf 1^\top/n$. For a data set $(X^r,y^r)$ with a defined posterior: $p_{\rm ret}$
+ is the number of predictors that are not constant in the sample; $\hat s_j^2:=\|Cx^r_j\|^2/(n-1)$;
+@@ -200,6 +205,7 @@ projection onto the column space of $\mathsf A$.
+ - (e) $D=\prod_{i\le k}f(\lambda_i(G))$, so $1\le D\le(n+1)^k$. If $\mathsf A'$ is $\mathsf A$ with $j\ge1$ columns adjoined, with determinant
+   ratio $D'$: $1\le D'/D\le(n+1)^j$; and if $\lambda_{\min}(\mathsf A'^\top\mathsf A')\ge g>0$, then $D'/D\ge f(g)^j\ge\big[(n+1)(1+1/g)^{-1}\big]^j$.
+ - For $\mathsf A=X_S$, $Y=\tilde y$: $Q_S=\tilde y^\top(I-\mathsf M_S)\tilde y\ge0$; (d), (e) apply to $S\subseteq T$ ($\mathsf A'=X_T$, $j=|T|-|S|$).
++  For $S\subseteq T$: $Q_T\le Q_S$ and $1\le D_T/D_S\le(n+1)^{|T|-|S|}$ (with equality when $T=S$).
+ 
+ *Proof.* (a) $\mathsf A((n+1)\mathsf A^\top\mathsf A+I)=((n+1)\mathsf A\mathsf A^\top+I)\mathsf A$, so
+ $\mathsf AH^{-1}=((n+1)\mathsf A\mathsf A^\top+I)^{-1}\mathsf A$ and $\mathsf M=n((n+1)\mathsf A\mathsf A^\top+I)^{-1}\mathsf A\mathsf A^\top=h(\mathsf A\mathsf A^\top)$.
+@@ -359,7 +365,7 @@ $\|\mu\|\le\sqrt{2(n-1)}\sum_{j\in S_0}b_j\le\sqrt{2(n-1)}\,s\sqrt{\bar\kappa}/\
+ *An identity.* $Cx^r_j=\operatorname{sd}(x_j)\,C\zeta_{\cdot j}$, so $x_j=(\operatorname{sd}(x_j)/\hat s_j)\,C\zeta_{\cdot j}$. For
+ $T\subseteq[p]$ and $u\in\mathbb R^T$ put $\tilde u_j:=u_j\operatorname{sd}(x_j)/\hat s_j$ (padded by zeros). Then
+ $u^\top G_Tu=\|X_Tu\|^2=\sum_i(\tilde u^\top\zeta_i-\overline{\tilde u^\top\zeta})^2=\min_a\sum_i(a+\tilde u^\top\zeta_i)^2$. If
+-$|T|\le q_n$, then on $\mathcal E_2(q_n)$ this is at least $\frac n2\tilde u^\top\Gamma_T\tilde u$, and on $\mathcal E_1$,
++$|T|\le q_n$, then on $\mathcal E_2(q_n)$ this is at least $\frac n2\tilde u_T^\top\Gamma_T\tilde u_T$, and on $\mathcal E_1$,
+ $\|\tilde u\|^2\ge\frac12\|u\|^2$. So, on $\mathcal A_n$, for every $T$ with $1\le|T|\le q_n$:
+ $$u^\top G_Tu\ \ge\ \tfrac n4\,\lambda_{\min}(\Gamma_T)\,\|u\|^2 .\tag{B.1}$$
+ 
+@@ -423,14 +429,14 @@ For a model $S$: $J(S):=S_0\setminus S$, $J'(S):=S\setminus S_0$, $S':=S\cup S_0
+ $J(S)=\emptyset\ne J'(S)$ and **underfitting** if $J(S)\ne\emptyset$. Put $\eta_n:=\frac1{(n+1)N\varphi_0^2}$,
+ $C_A:=8+3A$, $\tau_j:=C_Aj\log n$.
+ 
+-**Lemma C.1 (chi-square facts).** Let $\chi^2_d$ be chi-square with $d\ge1$ degrees of freedom.
++**Lemma C.1 (chi-square facts).** Let $\chi^2_d$ be chi-square with an integer $d\ge1$ degrees of freedom.
+ (a) For $x>0$: $P(\chi^2_d\ge d+2\sqrt{dx}+2x)\le e^{-x}$, $P(\chi^2_d\le d-2\sqrt{dx})\le e^{-x}$, and
+-$d+2\sqrt{dx}+2x\le2d+3x$; if $d\le d'$ then $P(\chi^2_d\ge t)\le P(\chi^2_{d'}\ge t)$.
++$d+2\sqrt{dx}+2x\le2d+3x$; if $d\le d'$ are integers then $P(\chi^2_d\ge t)\le P(\chi^2_{d'}\ge t)$.
+ (b) For $\tau>0$: $E[e^{\chi^2_d/2}\mathbf 1\{\chi^2_d\le\tau\}]=\frac{(\tau/2)^{d/2}}{\Gamma(d/2+1)}\le(e\tau/d)^{d/2}$.
+ 
+ *Proof.* (a) $\chi^2_d$ is the sum of the squares of $d$ independent standard normal variables, so the two tail bounds
+-are inequalities (4.3) and (4.4) of Laurent and Massart (2000, *Ann. Statist.* 28, §4.1, p. 1325), with $D=d$ and unit
+-weights. $2\sqrt{dx}\le d+x$. $\chi^2_{d'}$ is $\chi^2_d$ plus an independent nonnegative variable. (b) The density is
++are inequalities (4.3) and (4.4) of Laurent and Massart (2000), *Ann. Statist.* 28, §4.1, p. 1325, with $D=d$.
++$2\sqrt{dx}\le d+x$. $\chi^2_{d'}$ is $\chi^2_d$ plus an independent nonnegative variable. (b) The density is
+ $x^{d/2-1}e^{-x/2}/(2^{d/2}\Gamma(d/2))$, so the truncated moment is $\tau^{d/2}/(2^{d/2}\frac d2\Gamma(\frac d2))$; and
+ $\Gamma(z+1)\ge\int_z^\infty t^ze^{-t}dt\ge z^ze^{-z}$. ∎
+ 
+@@ -442,8 +448,8 @@ and $C_T$ depends only on $(s_0,M,\varphi_0)$.
+ 
+ *Proof.* *Contrast marginals.* For $b'>0$ and $S\in\Omega$ put, for $x\in\mathbb R^N$,
+ $m^c_{b'}(S)(x):=\iint N_N(x;X_{c,S}\theta,vI)\,N(\theta;0,nv(G_S+I)^{-1})\,\mathrm{IG}(v;0.51,b')\,d\theta\,dv$, a probability density in $x$
+-(Tonelli: a joint density under a proper prior). This is the integral of Lemmas A.1 and A.2 at dimension $a=N$,
+-with $\mathsf A=X_{c,S}$, $Y=x$, prior shape $0.51$ and rate $b'$, and $0.51+N/2=\nu$; so, with $Q^c_S(x):=x^\top(I-\mathsf M_S)x$,
++(Tonelli: a joint density under a proper prior). By Lemma A.1 ($a=N$, $\mathsf A=X_{c,S}$, $Y=x$) and the gamma integral in the
++proof of Lemma A.2 ($\mathfrak a=0.51+N/2=\nu$, $\mathfrak b=b'+Q^c_S(x)/2$), with $Q^c_S(x):=x^\top(I-\mathsf M_S)x$,
+ $$m^c_{b'}(S)(x)=\int_0^\infty(2\pi v)^{-N/2}D_S^{-1/2}e^{-Q^c_S(x)/(2v)}\,\mathrm{IG}(v;0.51,b')\,dv=(2\pi)^{-N/2}\frac{b'^{0.51}\Gamma(\nu)}{\Gamma(0.51)}D_S^{-1/2}\big(b'+Q^c_S(x)/2\big)^{-\nu}.\tag{C.2}$$
+ So $\ell(S)$ is a factor free of $S$ times $w(|S|)\,m^c_b(S)(y_c)$ at $b=b_0s_y^2$, and
+ $\pi(S)=w(|S|)m^c_b(S)(y_c)/\sum_{T\in\Omega}w(|T|)m^c_b(T)(y_c)$.
+@@ -459,7 +465,7 @@ $P_e(\mathcal B_n^c)\le(8+24M)/(n-1)$.
+ *Numerator.* $y_c\sim N_N(\mu_c,I)$ has density $f_0>0$. Since $b_-$ does not depend on the data and $m^c_{b_-}(S)$ is a
+ density, $E_e[m^c_{b_-}(S)(y_c)/f_0(y_c)]=1$. So, for $\mathcal E\subseteq\Omega$,
+ $\mathsf N_{\mathcal E}:=\sum_{S\in\mathcal E}w(|S|)\,m^c_{b_-}(S)(y_c)/f_0(y_c)\ge0$ has $E_e\mathsf N_{\mathcal E}=\sum_{S\in\mathcal E}w(|S|)$.
+-*Denominator.* By Lemma A.1 with $\theta=\theta^*_{S_0}$: $Q^c_{S_0}\le\|y_c-\mu_c\|^2+\theta^{*\top}(G_{S_0}+I)\theta^*/n=E'+\rho$,
++*Denominator.* By Lemma A.1 with $\theta=\theta^*_{S_0}$: $Q^c_{S_0}\le\|y_c-\mu_c\|^2+\theta^{*\top}_{S_0}(G_{S_0}+I)\theta^*_{S_0}/n=E'+\rho$,
+ $\rho:=(\|\mu\|^2+\|\theta^*\|^2)/n$. And $\|\theta^*\|^2\le\|\mu\|^2/\lambda_{\min}(G_{S_0})\le nM/(N\varphi_0^2)\le\frac32M/\varphi_0^2$, so
+ $0\le\rho\le M+\frac{3M}{2n\varphi_0^2}\le\bar\rho$. By (C.2) and $f_0(y_c)=(2\pi)^{-N/2}e^{-E'/2}$,
+ $$\frac{m^c_{b_+}(S_0)(y_c)}{f_0(y_c)}=D_{S_0}^{-1/2}\int_0^\infty\exp\Big\{-\frac N2\log v+\frac{E'}2-\frac{Q^c_{S_0}}{2v}\Big\}\mathrm{IG}(v;0.51,b_+)\,dv .$$
+@@ -521,31 +527,33 @@ $E_n\le12b_0(M+1)+N+3\sqrt{N\log n}+8(M+1)\le2N$ once $(12b_0+8)(M+1)+3\sqrt{N\l
+ $\eta_n\|y_c\|^2\le4n(M+1)/((n+1)N\varphi_0^2)$ by (a), $B\ge N/2$, and $n^3\le(n+1)^2(n-1)$ give the first inequality; the
+ second is $8(M+1)\le N\varphi_0^2$. ∎
+ 
+-**Lemma C.6 (supersets).** For $J\subseteq[p]\setminus S_0$ with $1\le|J|=j\le m^\sharp_n$ put
+-$a_J:=\frac{w(s_0+j)}{w(s_0)}\big[\frac{4(1+1/g_0)}{n+1}\big]^{j/2}$; for $j\ge1$ let
+-$\Xi_j:=\sum_{J\subseteq[p]\setminus S_0,|J|=j}\ell(S_0\cup J)/\ell(S_0)$; and define
+-$$\Upsilon_n:=\sum_{j=1}^{m^\sharp_n}\sum_{|J|=j}a_J\,e^{\chi^2_J/2}\mathbf 1\{\chi^2_J\le\tau_j\},\qquad q_n:=\Big[\frac{eC_A\log n}{n+1}\Big(1+\frac1{g_0}\Big)\Big]^{1/2},$$
+-with $\Upsilon_n^{>j_1}$ the part with $j>j_1$, and $K_{s_0,j_1}:=\sum_{i\ge0}(j_1+2+i)^{s_0}2^{-i}$,
+-$c_q:=\sqrt{eC_A(1+1/g_0)}$. For $n\ge n_0$ and every integer $j_1\ge0$:
+-(a) on $\mathcal G_n$, $\ell(S_0\cup J)/\ell(S_0)\le e\,a_J\,e^{\chi^2_J/2}$ for every such $J$ ($S_0\cup J$ inside $\Omega$ or not);
+-hence $\sum_{j=j_1+1}^{m^\sharp_n}\Xi_j\le e\,\Upsilon_n^{>j_1}$;
++For $n$ with $\bar\delta_n\le\frac12$ put $\upsilon_n:=\frac{1+(0.02n+1)/(n^2-1)}{1-\delta_n}\ge1$ and $\epsilon_n:=(\upsilon_n-1)C_A\log n/2$. Since
++$\upsilon_n-1\le2(\delta_n+\frac{0.02n+1}{n^2-1})$ and $\delta_n\log n\to0$ uniformly, $\epsilon_n$ is bounded by a sequence tending to 0 that
++depends only on $(s_0,A)$ and $n$.
++
++**Lemma C.6 (superset sums).** For $j\ge1$ let $\Xi_j:=\sum_{J\subseteq[p]\setminus S_0,|J|=j}\ell(S_0\cup J)/\ell(S_0)$, and define
++$$\Upsilon_n:=\sum_{j=1}^{m^\sharp_n}\sum_{|J|=j}\frac{w(s_0+j)}{w(s_0)}(n+1)^{-j/2}\Big(1+\frac1{g_0}\Big)^{j/2}e^{j\epsilon_n}e^{\chi^2_J/2}\mathbf 1\{\chi^2_J\le\tau_j\},\qquad q_n:=\Big[\frac{eC_A\log n}{4(n+1)}\Big(1+\frac1{g_0}\Big)e^{2\epsilon_n}\Big]^{1/2},$$
++with $\Upsilon_n^{>j_1}$ the part with $j>j_1$ (here and to the end of Part C, $q_n$ denotes this quantity, not the window of
++Lemma B.5), $K_{s_0,j_1}:=\sum_{i\ge0}(j_1+2+i)^{s_0}2^{-i}$ and $c_q:=\sqrt{eC_A(1+1/g_0)}$. For $n\ge n_0$ and every integer $j_1\ge0$:
++(a) on $\mathcal G_n$, $\sum_{j=j_1+1}^{m^\sharp_n}\Xi_j\le e\,\Upsilon_n^{>j_1}$;
+ (b) $q_n\le\min\{\frac12,c_qr_n\}$ and $E_e\Upsilon_n^{>j_1}\le2K_{s_0,j_1}q_n^{j_1+1}$.
+ 
+-*Proof.* (a) Let $S=S_0\cup J$. By (C.1), $\frac{\ell(S)}{\ell(S_0)}=\frac{w(s_0+j)}{w(s_0)}\big(\frac{D_{S_0}}{D_S}\big)^{1/2}\big(1+\frac{t_S-t_{S_0}}{2b+Q^c_S}\big)^\nu$.
++*Proof.* (a) Let $J\subseteq[p]\setminus S_0$ with $1\le|J|=j\le m^\sharp_n$ and $S=S_0\cup J$ (inside $\Omega$ or not). By (C.1),
++$\frac{\ell(S)}{\ell(S_0)}=\frac{w(s_0+j)}{w(s_0)}\big(\frac{D_{S_0}}{D_S}\big)^{1/2}\big(1+\frac{t_S-t_{S_0}}{2b+Q^c_S}\big)^\nu$.
+ *Determinant:* (F$_w$) and Lemma A.4(e) give $(D_{S_0}/D_S)^{1/2}\le(n+1)^{-j/2}(1+1/g_0)^{j/2}$. *Numerator:* by
+ Lemma A.4(b) for $S$ and Lemma A.4(c) for $S_0$ (with $g=N\varphi_0^2$, from (F$_\lambda$) at $J=\emptyset$),
+ $\mathsf M_S-\mathsf M_{S_0}\preceq\frac n{n+1}\big[(P_S-P_{S_0})+\eta_nP_{S_0}\big]$; and $(P_S-P_{S_0})y_c=(P_S-P_{S_0})e_c$ because both
+ projections fix $\mu_c$. So $0\le t_S-t_{S_0}\le\frac n{n+1}[\chi^2_J+\eta_n\|y_c\|^2]$ (the left inequality is Lemma A.4(d)).
+ *Denominator:* $2b+Q^c_S\ge N(1-\delta_n)\ge N/2$ (Lemma C.4(b)). With $\log(1+x)\le x$ and Lemma C.4(d),
+-$$\nu\log\Big(1+\frac{t_S-t_{S_0}}{2b+Q^c_S}\Big)\le\frac{\nu n}{(n+1)N(1-\delta_n)}\chi^2_J+1=\frac{\upsilon_n}2\chi^2_J+1,\qquad\upsilon_n:=\frac{1+(0.02n+1)/(n^2-1)}{1-\delta_n}\ge1,$$
+-because $\frac{\nu n}{(n+1)N}=\frac12\big(1+\frac{0.02n+1}{n^2-1}\big)$. *Truncation:* since $\delta_n\le\frac12$,
+-$\upsilon_n-1\le2\big(\delta_n+\frac{0.02n+1}{n^2-1}\big)$, so $(\upsilon_n-1)C_A\log n\le2\log2$ for $n\ge n_0$. By (G3),
+-$\chi^2_J\le\tau_j=C_Aj\log n$, hence $\frac{\upsilon_n-1}2\chi^2_J\le j\log2$. Together:
+-$\frac{\ell(S)}{\ell(S_0)}\le\frac{w(s_0+j)}{w(s_0)}(n+1)^{-j/2}(1+\frac1{g_0})^{j/2}\,2^j\,e\,e^{\chi^2_J/2}=e\,a_J\,e^{\chi^2_J/2}$. On $\mathcal G_n$ every
+-indicator in $\Upsilon_n$ equals 1 by (G3); sum over $J$ with $j_1<|J|\le m^\sharp_n$.
+-(b) $q_n^2=c_q^2r_n^2\cdot\frac n{n+1}\le c_q^2r_n^2$, and $q_n\le\frac12$ for $n\ge n_0$. The weights $a_J$ are deterministic and
+-each $\chi^2_J$ is exactly $\chi^2_j$, so by Lemma C.1(b) each term has expectation at most $a_J(e\tau_j/j)^{j/2}=a_J(eC_A\log n)^{j/2}$.
+-By Lemma A.5(c), $\sum_{|J|=j}a_J(eC_A\log n)^{j/2}\le2(j+1)^{s_0}2^{-j}\big[\frac{4(1+1/g_0)}{n+1}eC_A\log n\big]^{j/2}=2(j+1)^{s_0}q_n^j$. Hence
++$\nu\log\big(1+\frac{t_S-t_{S_0}}{2b+Q^c_S}\big)\le\frac{\nu n}{(n+1)N(1-\delta_n)}\chi^2_J+1$, and
++$\frac{\nu n}{(n+1)N}=\frac12\big(1+\frac{0.02n+1}{n^2-1}\big)$. Hence
++$$\frac{\ell(S)}{\ell(S_0)}\le\frac{w(s_0+j)}{w(s_0)}(n+1)^{-j/2}\Big(1+\frac1{g_0}\Big)^{j/2}\exp\Big\{\frac{\upsilon_n}2\chi^2_J+1\Big\}.$$
++On $\mathcal G_n$, (G3) makes every indicator equal to 1, and for $\chi^2_J\le\tau_j$,
++$e^{\upsilon_n\chi^2_J/2}\le e^{\chi^2_J/2}e^{(\upsilon_n-1)\tau_j/2}=e^{\chi^2_J/2}e^{j\epsilon_n}$. Insert this into the display and sum over the $J$ with
++$j_1<|J|\le m^\sharp_n$.
++(b) $q_n^2=c_q^2r_n^2\cdot\frac n{n+1}\cdot\frac{e^{2\epsilon_n}}4\le c_q^2r_n^2$ once $e^{2\epsilon_n}\le4$, and $q_n\le\frac12$ for $n\ge n_0$. The
++weights are deterministic and each $\chi^2_J$ is exactly $\chi^2_j$, so by Lemma C.1(b) each term has expectation at most
++its weight times $(e\tau_j/j)^{j/2}=(eC_A\log n)^{j/2}$. By Lemma A.5(c),
+ $E_e\Upsilon_n^{>j_1}\le\sum_{j>j_1}2(j+1)^{s_0}q_n^j=2q_n^{j_1+1}\sum_{i\ge0}(j_1+2+i)^{s_0}q_n^i\le2K_{s_0,j_1}q_n^{j_1+1}$. ∎
+ 
+ **Lemma C.7 ($S$ against $S'$).** Let $S$ be underfitting, $J=J(S)$.
+@@ -580,18 +588,19 @@ $\ell(S)/\ell(S')\le\exp\{s_0(A+1)\log n+1-(s_0(A+1)+2)\log n\}=e\,n^{-2}$. ∎
+ **The threshold $n_0$.** It is defined by the following conditions, required for all $n\ge n_0$; each depends only on
+ $(s_0,A,M,\varphi_0,g_0,c)$:
+ $$\begin{gathered}n\ge16;\qquad N\ge4\log n\ \text{ and }\ 3\sqrt{\log n/N}\le1;\qquad\bar\delta_n\le\tfrac12;\qquad N\varphi_0^2\ge1;\qquad(12b_0+8)(M+1)+3\sqrt{N\log n}\le N;\\
+-8(M+1)\le N\varphi_0^2;\qquad\Big(\bar\delta_n+\frac{0.02n+1}{n^2-1}\Big)C_A\log n\le\log2\ \text{ and }\ q_n\le\tfrac12;\qquad n\ge c/(c-L_*);\qquad n/5\ge(s_0(A+1)+2)\log n .\end{gathered}$$
++8(M+1)\le N\varphi_0^2;\qquad e^{2\epsilon_n}\le4\ \text{ and }\ q_n\le\tfrac12\ \text{ (with }\epsilon_n\text{ replaced by its bound in }(s_0,A)\text{ and }n);\\
++n\ge c/(c-L_*);\qquad n/5\ge(s_0(A+1)+2)\log n .\end{gathered}$$
+ 
+ **Proof of Theorem FD.** Let $n\ge n_0$.
+ 
+ *Assembling the underfitting mass.* Let $\mathcal U$ be a collection of underfitting models in $\Omega$ with $|S|\le m^\sharp_n$,
+-and $\kappa_n(\mathcal U):=\max\{\ell(S)/\ell(S'):S\in\mathcal U,\ |J'(S)|\le j_0\}$ ($\max\emptyset:=0$). Then, on $\mathcal G_n$,
++and $\kappa_n(\mathcal U):=\max\{\ell(S)/\ell(S'):S\in\mathcal U,\ |J'(S)|\le j_0\}$ ($\max\emptyset:=0$). On $\mathcal G_n$, (C.6) holds; unconditionally, (C.7) holds:
+ $$\pi(\mathcal U)\le\sum_{S\in\mathcal U}\frac{\ell(S)}{\ell(S_0)}\le2^{s_0}\kappa_n(\mathcal U)\big(1+e\,\Upsilon_n\big)+2^{s_0}(2p)^{s_0}(n+1)^{s_0/2}e\,\Upsilon_n^{>j_0},\tag{C.6}$$
+ $$E_e\big[(2p)^{s_0}(n+1)^{s_0/2}\Upsilon_n^{>j_0}\big]\le2K_{s_0,j_0}2^{3s_0/2}c_q^{j_0+1}(\log n)^{(j_0+1)/2}/n .\tag{C.7}$$
+ For (C.6) write $\frac{\ell(S)}{\ell(S_0)}=\frac{\ell(S)}{\ell(S')}\cdot\frac{\ell(S')}{\ell(S_0)}$. A given $S'=S_0\cup J'$ arises from at most
+ $2^{s_0}-1$ underfitting $S$, and $|J'|\le|S|\le m^\sharp_n$. For $|J'|\le j_0$ bound the first factor by $\kappa_n(\mathcal U)$;
+-the second, summed over the distinct $S'$, is 1 (for $J'=\emptyset$) plus terms of $\sum_{j\le m^\sharp_n}\Xi_j\le e\,\Upsilon_n$
+-(Lemma C.6(a)). For $|J'|>j_0$ bound the first factor by Lemma C.7(a), which needs no eigenvalue condition, and the sum
++for the second, the distinct completions $S'$ contribute at most $1+\sum_{j=1}^{m^\sharp_n}\Xi_j\le1+e\,\Upsilon_n$ (the 1 is for $J'=\emptyset$;
++Lemma C.6(a)). For $|J'|>j_0$ bound the first factor by Lemma C.7(a), which needs no eigenvalue condition, and the sum
+ of the second by $e\,\Upsilon_n^{>j_0}$. For (C.7), Lemma C.6(b) gives $E_e\Upsilon_n^{>j_0}\le2K_{s_0,j_0}(c_q^2\log n/n)^{(j_0+1)/2}$;
+ $(2p)^{s_0}\le2^{s_0}n^{As_0}$; and $\frac{j_0+1}2\ge s_0(A+\frac12)+1$ gives $n^{As_0}(n+1)^{s_0/2}n^{-(j_0+1)/2}\le2^{s_0/2}n^{-1}$.
+ 
+@@ -620,16 +629,17 @@ Assume A1–A6 with $1\le s_0\le s$, A7′(a), and fix $C_\beta>C_{\rm sel}(s,A)
+ $\varepsilon\sim N_n(0,\sigma_*^2I_n)$ independent of $X^r$ (A1). Put $e:=\varepsilon/\sigma_*\sim N_n(0,I_n)$, independent of $X^r$, and
+ $\tilde y^r:=(y^r-\alpha^*\mathbf 1)/\sigma_*=X^r(\beta^*/\sigma_*)+e$. As $\alpha^*$, $\sigma_*$ are deterministic, Lemma A.3(i) gives
+ $\Pi(S\mid X^r,y^r)=\Pi(S\mid X^r,\tilde y^r)$ for every $S$ on every data set with a defined posterior, and the two data sets
+-have a defined posterior together. The new problem has $\alpha^*=0$, $\sigma_*=1$, coefficient $\beta^*/\sigma_*$, and the same
+-$S_0$, $b_j$, $J_n$, $n_\beta$; A1–A7′ hold for it with the same constants, being statements about the law of $x$, the $b_j$,
+-$S_0$, the noise law and $\operatorname{Var}(x^\top\beta^*)/\sigma_*^2$. **From now on $\alpha^*=0$, $\sigma_*=1$**, and $\beta^*$ is the rescaled coefficient.
++have a defined posterior together. The new problem has $\alpha^*=0$, $\sigma_*=1$, coefficient $\beta^*/\sigma_*$, and the same $S_0$
++and $b_j$. The rescaling preserves A1–A6, A7′(a) (with the same constants: they are statements about the law of $x$, the
++$b_j$, $S_0$, the noise law and $\operatorname{Var}(x^\top\beta^*)/\sigma_*^2$), and the truth of A7′(b) at each index, hence its onset $n_\beta$
++whenever it exists; $J_n$ is the same. **From now on $\alpha^*=0$, $\sigma_*=1$**, and $\beta^*$ is the rescaled coefficient.
+ 
+ *Losses.* Put $Z^{(a)}_n:=1-\Pi(S\supseteq J_n\mid D_n)$ and $Z^{(b)}_n:=1-\Pi(S_0\mid D_n)$ on data sets with a defined
+ posterior, and $Z^{(a)}_n=Z^{(b)}_n:=1$ on the others (the convention of §1.1). Both are in $[0,1]$.
+ 
+ **Steps 2–3 (the design event; on it the posterior is a fixed-design posterior).** Let $\mathcal A_n$, $q_n$, $n_B$ and
+ $(M_E,\varphi_0,g_0,c)$ be as in Lemma B.5, and let $n\ge\max\{3,2s,n_B,n_{C_q+1}\}$, so that A4 and A5 hold at $n$ on every
+-set of at most $q_n$ predictors and Lemma B.5 gives (o)–(vii). On $\mathcal A_n$, with $s_0=s_0(n)$ the support size at this
++set of at most $q_n$ predictors and Lemma B.5 gives (o), (i)–(iv), (vi), (vii). On $\mathcal A_n$, with $s_0=s_0(n)$ the support size at this
+ $n$ and the class of Part C built with the constants $(s_0,A,M_E,\varphi_0,g_0,c)$:
+ $$(X,\theta^*)\in\mathcal X_n(p),\qquad\text{and}\qquad(X,\theta^*)\in\mathcal X^{\rm BM}_n(p)\ \text{ if A7′(b) holds at }n .$$
+ Indeed $X$ is centred with $\|x_j\|^2=n-1$, $2\le p\le n^A$ (A3), $|\operatorname{supp}\theta^*|=s_0\le K$ by (i), (E), (F$_\lambda$),
+@@ -666,7 +676,7 @@ $C_Er_n/(K_\varepsilon r_n)=\varepsilon$.
+ $\Pi(S\supseteq J_n\mid D_n)=1-O_P(r_n)$ in the sense defined in the statement; $n_\beta$ is not used. For $j\in J_n$,
+ $1-\mathrm{PIP}_j\le\Pi(S\not\supseteq J_n\mid D_n)$ on every data set with a defined posterior (Lemma A.6(3)), so
+ $\max_{j\in J_n}(1-\mathrm{PIP}_j)=O_P(r_n)$. If $J_n=\emptyset$, every model contains $J_n$, so $\Pi(S\supseteq J_n\mid D_n)=1$ on
+-every data set with a defined posterior. ∎ (a)
++every data set with a defined posterior. The maximum of an empty family of these $[0,1]$-valued losses is taken to be 0. ∎ (a)
+ 
+ **Step 6 (part (b)).** Assume A7′(b) with this $C_\beta$ from $n_\beta$ on; then $J_n=S_0$ for $n\ge n_\beta$.
+ *Expectation.* (D.1) is the first displayed inequality of (b): $E^*\{1-\Pi(S_0\mid D_n)\}\le C_Er_n$ for every
+@@ -701,12 +711,13 @@ Take a row with $s_0<p$ and $s_0+1\le\min(p,\lfloor n/2\rfloor)$. On a data set
+ predictor dropped, $K=\min(p,\lfloor n/2\rfloor)$, and Lemma A.7 gives $1-\Pi(S_0\mid D_n)\ge1/(1+\sqrt{n+1})$. On $\mathcal A_n$ no
+ predictor is dropped, and the response is non-constant almost surely (Steps 2–3), so
+ $E^*\{1-\Pi(S_0\mid D_n)\}\ge P^*(\mathcal A_n)/(1+\sqrt{n+1})$; and $P^*(\mathcal A_n)\ge1-5n^Ae^{-c_2n/L^4}\to1$ along
+-$n\ge\max\{3,2s,n_B,n_{C_q+1}\}$ (Lemma B.5(o)). With (D.1) the expectation is between the orders $n^{-1/2}$ and
+-$\sqrt{\log n/n}$. If $s_0=p$ or $s_0=K$, no model of $\Omega$ strictly contains $S_0$ and Lemma A.7 does not apply.
++$n\ge\max\{3,2s,n_B,n_{C_q+1}\}$ (Lemma B.5(o)). Under (b), for $n\ge\max\{n_{C_q+1},n_\beta,n_E\}$, (D.1) also gives the upper
++bound $C_Er_n$, so the expectation is between the orders $n^{-1/2}$ and $\sqrt{\log n/n}$. If $s_0=p$ or $s_0=K$, no model of
++$\Omega$ strictly contains $S_0$ and Lemma A.7 does not apply.
+ *Note 5.* The first claim is Lemma A.6(1). Let $q\in(0,1)$ and $n\ge\max\{n_{C_q+1},n_\beta,n_E\}$. On
+ $\{Z^{(b)}_n<\min(q,1-q)\}$ the posterior is defined, $\mathrm{PIP}_j\ge1-Z^{(b)}_n>q$ for $j\in S_0$ and
+-$\mathrm{PIP}_j\le Z^{(b)}_n<q$ for $j\notin S_0$, so $\{j:\mathrm{PIP}_j>q\}=S_0$. By Markov's inequality and (D.1) the
+-complement has probability at most $C_Er_n/\min(q,1-q)$.
++$\mathrm{PIP}_j\le Z^{(b)}_n<q$ for $j\notin S_0$, so $\{j:\mathrm{PIP}_j>q\}=S_0$. Under (b), for these $n$, by Markov's
++inequality and (D.1) the complement has probability at most $C_Er_n/\min(q,1-q)$.
+ *Note 7.* It is (M) as used in Step 6 ("In probability"). $C_E=C^\circ+1$, and $C^\circ$ is an existence constant:
+ Theorem FD gives no formula for it.
+ *Note 8.* In Corollary 1, $C_\beta=C_{\rm sel}(s,A)+1$ is a function of $(s,A)$, so $C_E$ and $n_E$ depend only on
+@@ -714,18 +725,18 @@ $(s,A,L,c_\psi,\bar\kappa,\varphi)$, and both displayed inequalities of (b) hold
+ 
+ ## 5. Facts used without proof, and citations
+ 
+-**Elementary facts used without proof** (the list of the signed proof, §8, unchanged). Tonelli's and Fubini's theorems;
+-Markov's, Chebyshev's and Chernoff's inequalities; the moment generating function and the density of a chi-square
+-variable; Gaussian integrals and the change-of-variables formula; the spectral theorem and functional calculus for
+-symmetric matrices; the Moore–Penrose inverse; Courant–Fischer and Cauchy interlacing for principal submatrices; that
+-inversion reverses the Loewner order; Taylor's formula with second-order remainder; that an orthogonal projection of
+-rank $d$ applied to a standard normal vector has squared norm $\chi^2_d$; that a linear image of a normal vector is
+-normal; the bound $\binom p{q'}\le(ep/q')^{q'}$; the mean and variance of $\chi^2_N$; the monotone convergence theorem.
+-The volume bound for a $\tfrac1{10}$-separated subset of a unit sphere is proved in the text (Lemma B.3).
+-
+-**Citations used in the proof: none** in the main text of §4. One exact citation is offered as an alternative for
+-Lemma C.1(a) (marked there; decision D6 of CP-A): Laurent and Massart (2000), *Ann. Statist.* 28, §4.1, p. 1325,
+-inequalities (4.3) and (4.4).
++**Elementary facts used without proof** (the list of the signed proof, §8, less the chi-square moment generating
++function, which only the signed proof of Lemma C.1(a) used). Tonelli's and Fubini's theorems; Markov's, Chebyshev's and
++Chernoff's inequalities; the density of a chi-square variable; Gaussian integrals and the change-of-variables formula;
++the spectral theorem and functional calculus for symmetric matrices; the Moore–Penrose inverse; Courant–Fischer and
++Cauchy interlacing for principal submatrices; that inversion reverses the Loewner order; Taylor's formula with
++second-order remainder; that an orthogonal projection of rank $d$ applied to a standard normal vector has squared norm
++$\chi^2_d$; that a linear image of a normal vector is normal; the bound $\binom p{q'}\le(ep/q')^{q'}$; the mean and
++variance of $\chi^2_N$; the monotone convergence theorem. The volume bound for a $\tfrac1{10}$-separated subset of a unit
++sphere is proved in the text (Lemma B.3).
++
++**Citations used in the proof: one.** The two tail bounds of Lemma C.1(a) are inequalities (4.3) and (4.4) of Laurent
++and Massart (2000), *Ann. Statist.* 28, §4.1, p. 1325 (decision D6 of CP-A). No other step of §4 uses a citation.
+ 
+ **Outside the proof**, as in the signed file: note 4 of §1.4 (the $\sqrt2$ example) is a remark outside the theorem; no
+ step of §4 uses it.
