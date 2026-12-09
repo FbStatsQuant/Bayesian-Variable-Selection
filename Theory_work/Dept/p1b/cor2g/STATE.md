@@ -86,3 +86,4 @@ tex/bib only at commit 1 / commit 2, LF line endings (writers' files come back C
 - Theory manager ruling: (a) v4 re-check → non-author CT Fable (fallback non-author CP Fable) as soon as v4 is ready; (b) tightening review waits for ~16:25 Codex reset; if no reset by 18:00 CT → non-author CT Fable. Scout items folded into the tightening pass.
 - HQ: full speed; non-author Fable (CT or CP) for ALL gating reviews until Codex reset confirmed. Tightening pass reassigned from F-LEAD (steered: v4 only) to O-TIGHT (Opus CT) to run in parallel.
 - Lean P1B-COR2G pod RUNNING (lean/p1b-cor2g; thread …194c9977-622b-4838-9b98-f032c8796d24): Track T + low-level B only; rest waits for the v4 interface freeze (re-checked v4 → Theory manager relays). Lean pod may send paper questions directly (cc Theory manager + Lean Dept): answer promptly.
+- CODEX BACK (owner reset 14:26 CT). Astra resumes for workers + gating reviews (non-author Fable still valid). 06:10–06:25 CT flush stands.
