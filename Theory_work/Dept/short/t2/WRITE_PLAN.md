@@ -1,0 +1,41 @@
+# Team T2: writing plan for CP-B (starts when HQ signs CP-A; nothing below is started before)
+
+Product: `Theory_work/Dept/short/t2/THM2_SHORT.md`, the signed proof of Thm 2 + Cor 1 made shorter along CP_A §4.
+The signed `Theory_work/Dept/t2/THM2.md` is never edited. The appendix tex is updated by the Writing Dept after the
+merge, from our edit lists. The Lean code is written by the Lean Dept from our handoff note.
+
+## Fixed rules for every writer
+- Same proof: skeleton, events (G1)–(G4), $\mathcal E_1$, $\mathcal E_2(q_n)$, $\mathcal A_n$, Theorem FD's statement, lemma roles and
+  all constants of the statement as signed. Only the five allowed kinds (CP_A §4.2–§4.3).
+- §1 (statement) and §2 (assumptions) are copied verbatim from THM2.md.
+- Every lemma keeps a number; numbering of Part A stays (THM3.md cites A.1, A.2, A.4, A.6 by number).
+- Each writer delivers, with the text, the old ↔ new table for its Part (signed lines → new lines, kind).
+- Items waiting on a ruling are written in BOTH forms, the default in the text and the alternative in a marked box:
+  D1 (scale event in C.2: default = signed form), D2 (one-direction bound: default = adopted if T1 and HQ agree,
+  alternative = signed B.1(iv)/B.2).
+
+## Wave W1 (writing; 3 seats)
+| seat | writes | from |
+|---|---|---|
+| F2 (Fable) | Part C and Part D → `write/PART_CD.md` | `audit/F2_core_routes.md` §A (A.4.1–A.4.5 drafted text), `audit/N2_chains.md` §3–§5 for further bookkeeping compression |
+| F3 (Fable) | preamble, Part A, Part B → `write/PART_AB.md` | `audit/F3_partsAB_architecture.md` §I.A (S1–S10), `audit/O3_partsAB.md` §2–§3 |
+| Lead | integration → `THM2_SHORT.md`; §3 organisation (≤ 6 lines); §5 lemma status; correspondence table `CORRESPONDENCE.md` | both |
+
+## Wave W2 (support; 2 Opus, in parallel with W1)
+| seat | writes | from |
+|---|---|---|
+| Opus A | `A1_EDIT_LIST.md`: exact deletion list for the §A.1 selection branch (file, line range, item) and the redirect edits, in the order the Writing Dept should apply them; removed/merged lemma list with every user | `audit/O4_A1_selection_branch.md`, `audit/O1_ledger_usage.md` §2 |
+| Opus B | `LEAN_HANDOFF.md`: new paper skeleton ↔ Lean files; paper lemmas inlined/merged and the Lean lemmas that stay finer; Lean delta list (import pruning, dead code, duplicates) with file:line; what needs manager coordination (shared files) | `audit/O2_lean.md`, `CORRESPONDENCE.md` |
+
+## Wave W3 (checks; after W1)
+| seat | checks |
+|---|---|
+| Neon 1 | line check of `THM2_SHORT.md` Parts A–B against THM2.md: every inequality, every constant, every index |
+| Neon 2 | the same for Parts C–D |
+| Opus C | independent check of the correspondence table: every signed step has a row; nothing on the path was dropped; frozen constants and onsets traced end to end |
+| Astra | review of `THM2_SHORT.md` + `CORRESPONDENCE.md`; the Fables answer each point in writing |
+
+## CP-B contents (BRIEF §6)
+`THM2_SHORT.md`; length ledger before/after (lines measured; pages estimated at 41 THM2.md lines per page and, for §A.1,
+from the tex line counts); `A1_EDIT_LIST.md` with the removed/merged lemma list; `CORRESPONDENCE.md`; Astra's review and
+the answers; `LEAN_HANDOFF.md`; `LATER.md`; open points.
