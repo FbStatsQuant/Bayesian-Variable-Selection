@@ -3,6 +3,8 @@
 % Ported from the previous paper's appendix (parts: A0a setting and statements; A0b notation; A0c deterministic tools;
 % A0e random design; A0i auxiliary lemmas). The older density proposition, its proof (A0f) and the results it used
 % (A0d) were removed 2026-12-09: Theorem 1 is proved once, in A1_thm1.tex, with the lemmas that only it uses.
+% D5 (2026-12-09): A0t is the one copy of the shared tools and comes right after the notation; the earlier tools of
+% A0c/A0i that it covers are crosswalk lemmas (old labels and item letters, no proofs); one notation throughout.
 % The earlier misspecification branch (A0h, and the end of A0a) was removed 2026-12-08: Theorem 3 and Corollary 2 are
 % proved self-contained in A3_thm3.tex and A1_thm1.tex. The earlier selection branch (A0g, the selection statements of
 % A0a, the fixed-design selection results of A0d, A0e, A0i) was removed the same day: Theorem 2 and Corollary 1 are
@@ -26,15 +28,15 @@
 
 This subsection collects what the proofs of Section~\ref{sec:results} share. Section~\ref{sec:theory-setting} fixes the
 setting, and Section~\ref{sec:B-notation} lists the notation and the conventions that all proofs share.
-Section~\ref{sec:B-tools} gives deterministic tools, Section~\ref{sec:B-design} the lemmas on the random design,
-and Section~\ref{sec:B-cited-proofs} auxiliary lemmas. The proof of Theorem~\ref{thm:dist}, with the lemmas that
-only it uses, is in Section~\ref{app:thm1}.
-Section~\ref{sec:B-posttools} gives, in the notation of Section~\ref{app:thm2}, the algebra of the exact posterior, the
-chi-square facts and the concentration lemmas for the design rows that the proof of Theorem~\ref{thm:select} uses.
+Section~\ref{sec:B-posttools} gives, once, the shared tools: the algebra of the exact posterior, the chi-square facts
+and the concentration lemmas for the design rows. Section~\ref{sec:B-tools} gives the scale reduction and the
+Hellinger bound, and Section~\ref{sec:B-design} the lemmas on the random design. Earlier labels of the shared tools
+are kept as crosswalk lemmas in Sections~\ref{sec:B-tools} and~\ref{sec:B-cited-proofs}. The proof of
+Theorem~\ref{thm:dist}, with the lemmas that only it uses, is in Section~\ref{app:thm1}.
 
 \input{appendix/A0a_setting}
 \input{appendix/A0b_notation}
+\input{appendix/A0t_tools}
 \input{appendix/A0c_tools}
 \input{appendix/A0e_design}
 \input{appendix/A0i_cited_proofs}
-\input{appendix/A0t_tools}

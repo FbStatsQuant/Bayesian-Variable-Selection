@@ -15,7 +15,6 @@ T01_T02_contrast_dimension/PROOF_v3.tex`, `lem:slab` (l.68–81) and `prop:close
   (the `k`-dimensional Gaussian integral is `Posterior/GaussInt.lean`: `lintegral_exp_neg_quad`).
 * `slab_lik_lintegral` (C2): the same for `slabDens D S v` and `lik D S · v` (`slabDens_eq`, `lik_eq` show that the
   normalising constant of `slabDens` is exactly that of `N_k(0, nv(G+I)⁻¹)`).
-* `marginal_lik_lintegral` (C3): [P1] eq. (m), `∫_{v>0}∫ slab·IG(a₀,b₀)·lik = m(S)` (`mS`).
 * `postNum_univ_pos_lt_top` (C4, guard G-a), `postProb_mem_Icc`.
 * `cond_law_integral` (C5): `∫_B ∫ joint dθ dv = π(S) m(S) · IG(ν, b₀+Q_S/2)(B)` (`igMeasure`);
   `joint_lintegral`: the case `B = (0,∞)`.
@@ -349,21 +348,6 @@ lemma igMeasure_Ioi {a b : ℝ} (ha : 0 < a) (hb : 0 < b) : igMeasure a b (Set.I
     rw [igDens_integral ha hb]; exact one_ne_zero
   rw [← ofReal_integral_eq_lintegral_ofReal hint (ae_of_all _ fun v => igDens_nonneg ha hb.le v),
     igDens_integral ha hb, ENNReal.ofReal_one]
-
-/-- **(C3)** [P1] `prop:closed` eq. (m): `∫_{v>0} ∫ slab·IG(a₀,b₀)·lik dθ dv = m(S)`. -/
-theorem marginal_lik_lintegral (hn : 1 ≤ n) (D : Data n p) (S : Finset (Fin p)) :
-    ∫⁻ v in Set.Ioi (0 : ℝ), ∫⁻ θ : S → ℝ,
-        ENNReal.ofReal (slabDens D S v θ * igDens a0 b0 v * lik D S θ v)
-      = ENNReal.ofReal (mS D S) := by
-  have h : ∀ v : ℝ, ∫⁻ θ : S → ℝ, ENNReal.ofReal (slabDens D S v θ * igDens a0 b0 v * lik D S θ v)
-      = ENNReal.ofReal (mS D S) * ENNReal.ofReal (igDens (nuPost n) (bPost D S) v) := fun v =>
-    inner_u hn D S v
-  simp_rw [h]
-  rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
-  have := igMeasure_Ioi (nuPost_pos n) (bPost_pos hn D S)
-  unfold igMeasure at this
-  rw [withDensity_apply _ measurableSet_Ioi] at this
-  rw [this, mul_one]
 
 lemma WK_pos (n p : ℕ) : 0 < WK n p := by
   have h : qPrior p 0 ≤ WK n p :=

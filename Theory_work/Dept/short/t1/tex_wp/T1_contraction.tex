@@ -77,8 +77,8 @@ defined, it gives the set in the display mass at most $e^{-t/2}$. On the range o
 \end{proposition}
 
 \begin{proof}
-\emph{Constants and events.} Replacing $c_D$ by $\min\{c_D,1\}$ only weakens (ND; $c_D,m$). Let $n\ge n_X$ and
-$M_X\log n\le t\le\sqrt n$; then $t\ge16$. Put $j_t:=\lceil32t/\log n\rceil$, $d_{\rm tr}:=\min\{p,2\sz+j_t\}$ and
+\emph{Constants and events.} Replacing $c_D$ by $\min\{c_D,1\}$ only weakens (ND; $c_D,m$). Let $n$ and $t$ be as in the
+statement (so $t\ge M_X\log n\ge16$). Put $j_t:=\lceil32t/\log n\rceil$, $d_{\rm tr}:=\min\{p,2\sz+j_t\}$ and
 $\mathcal T_{1,t}:=\mathcal E^{\rm tr}(d_{\rm tr},e^{-t})$. By Lemma~\ref{lem:B-aux-transfer}, $\mathcal T_{1,t}$ depends on
 the design only and $\Ps\{(\mathcal T_{1,t})^c\}\le e^{-t}$; since $\sqrt n\,\bar\varepsilon\sim\Normal(0,1)$,
 $\Ps\{(\mathcal I_t)^c\}\le2e^{-t}$.
@@ -110,20 +110,19 @@ $G_t$ give $\Ps\{G_t\cap(\mathcal H_t)^c\}\le2e^{-t/2}$.
 $G_t\cap\mathcal T_{1,t}\cap\mathcal I_t\cap\mathcal H_t$ take a draw
 $(S,\theta_S,v)\notin\mathcal U_t$, so $\abs S\le s_0^{\rm ret}+j_t$. Apply Lemma~\ref{lem:B-hell}(a) with $f^\dagger=f^*$, that
 is, $\mu^\dagger(x)=\alpha^*+x^\top\bstar$ and $\sigma_\dagger^2=1$: here $\Delta(x)=a+u^\top x$ with $a:=\hat\alpha-\alpha^*$ and
-$u:=\beta(\theta)-\bstar$, and $d_H^2(f,f^*)\le(v-1)^2+\E_x\min\{1,\Delta(x)^2/4\}$. The vector $u$ is supported in
+$u:=\beta(\theta)-\bstar$. The vector $u$ is supported in
 $S\cup\supp\bstar$, so $\abs{\supp u}\le\min\{p,\abs S+\sz\}\le\min\{p,s_0^{\rm ret}+j_t+\sz\}\le d_{\rm tr}$. By
-Lemma~\ref{lem:B-aux-transfer} with $c=4$ on $\mathcal T_{1,t}$, then $\min\{1,z\}\le z$ and Lemma~\ref{lem:B-hell}(b),
+Lemma~\ref{lem:B-hell}(a), Lemma~\ref{lem:B-aux-transfer} with $c=4$ on $\mathcal T_{1,t}$, $\min\{1,z\}\le z$ and
+Lemma~\ref{lem:B-hell}(b),
 \[
-  \E_x\min\Big\{1,\frac{\Delta(x)^2}4\Big\}\le\frac1{2n}\sum_{i=1}^n\Delta(x_i)^2+\eta_n^2(d_{\rm tr},e^{-t})
-  =\frac{\bar\varepsilon^2}2+\frac{\norm{X_S\theta_S-\mu}^2}{2n}+\eta_n^2(d_{\rm tr},e^{-t}).
+  d_H^2(f,f^*)\le(v-1)^2+\E_x\min\Big\{1,\frac{\Delta(x)^2}4\Big\}
+  \le(v-1)^2+\frac{\bar\varepsilon^2}2+\frac{\norm{X_S\theta_S-\mu}^2}{2n}+\eta_n^2(d_{\rm tr},e^{-t}).
 \]
 Since $d_{\rm tr}\log n\le(2\sz+1)\log n+32t\le34t$, $\log p\le A\log n$, $\log(2n+1)\le2\log n$, $4\log n\le t$ and
 $\log4\le t$,
 \[
   \eta_n^2(d_{\rm tr},e^{-t})\le\frac4n\big\{(A+4)\,d_{\rm tr}\log n+4\log n+2t\big\}\le\frac{C_T\,t}n.
 \]
-Hence $d_H^2(f,f^*)\le(v-1)^2+\bar\varepsilon^2/2+\norm{X_S\theta_S-\mu}^2/(2n)+\eta_n^2(d_{\rm tr},e^{-t})$ with
-$\eta_n^2(d_{\rm tr},e^{-t})\le C_Tt/n$.
 
 \emph{The bound on the good event.} For such a draw, $\abs S\le s_0^{\rm ret}+j_t\le\sz+33t/\log n$, because $s_0^{\rm ret}\le\sz$ and
 $j_t\le32t/\log n+1\le33t/\log n$ as $t/\log n\ge1$. Also $(v-1)^2\le C_X^2t/n$ and $\norm{X_S\theta_S-\mu}^2\le C_Xt$,
@@ -135,6 +134,5 @@ the draw under the bijection of Lemma~\ref{lem:B-scale}(f).
 \emph{The probability bound.} The event in~\eqref{eq:B-contract} is contained in
 $(G_t)^c\cup(\mathcal T_{1,t})^c\cup(\mathcal I_t)^c\cup\{G_t\cap(\mathcal H_t)^c\}$,
 of probability at most $\Ps\{(G_t)^c\}+3e^{-t}+2e^{-t/2}\le\Ps\{(G_t)^c\}+3e^{-t/2}$, because
-$3e^{-t}\le e^{-t/2}$ for $t\ge16$. This proves~\eqref{eq:B-contract} with $c_{\rm ct}=\frac12$, and the statements on the
-four events.
+$3e^{-t}\le e^{-t/2}$ for $t\ge16$.
 \end{proof}

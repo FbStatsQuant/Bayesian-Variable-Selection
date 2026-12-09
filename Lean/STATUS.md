@@ -39,3 +39,12 @@
 **Open obligations for wiring:** none (𝓝_T a.s. and Corr PSD closed in `Design/LDes.lean`).
 
 **Neon CP2a follow-ups:** all closed (M1 W2; M2, N2, N3 W1).
+
+## SHORT status (2026-12-09)
+- `lean/thm1-short` = `lean/thm2-short` = one tree, Lean at **e65714b7** (cleanup + O1a); later commits docs only.
+- NOTS job 3164335: `statement_guard.sh` PASS, `check.sh` FINAL PASS, `#print axioms` of all six mains =
+  [propext, Classical.choice, Quot.sound].
+- Length (code lines, import-closure metric): Thm 1 14,298 → 12,827 (−10.3%); Thm 2 16,104 → 12,605 (−21.7%).
+- Next: fresh Fable verifier per theorem (manager), then tags `lean-thm1-short` / `lean-thm2-short`.
+- Read first: `tasks/SHORT/LEDGER.md`, `tasks/SHORT/HANDOFF_MAP.md`, `tasks/SHORT/STEP3_NOTE.md`,
+  `tasks/SHORT/O1/O1_REPORT.md`, `PAPER_DELTA.md` § SHORT, `tasks/SHORT/COMMON.md`.

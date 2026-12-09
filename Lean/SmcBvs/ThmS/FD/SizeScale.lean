@@ -39,10 +39,8 @@ theorem sy_sq_eq (hn : 2 ≤ n) (X : Fin n → Fin p → ℝ) (β : Fin p → �
   have hN : (0 : ℝ) < (n : ℝ) - 1 := by linarith
   have h1 : ((n : ℝ) - 1) * sy (noiseData X β ε) ^ 2 =
       ∑ i, LX.ycen (noiseData X β ε) i ^ 2 := by
-    unfold sy ssd
-    rw [Real.sq_sqrt (div_nonneg (Finset.sum_nonneg fun i _ => sq_nonneg _) hN.le), mul_div_assoc',
-      mul_div_cancel_left₀ _ hN.ne']
-    rfl
+    rw [LX.sy_sq_eq hn, mul_div_assoc', mul_div_cancel_left₀ _ hN.ne']
+    simp only [dotProduct, pow_two]
   rw [h1]
   simp only [LX.ycen_noise]
   have hs := LX.muVec_sum (by omega) X β

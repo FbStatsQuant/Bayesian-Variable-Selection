@@ -1,5 +1,5 @@
 import SmcBvs.Design.LDes
-import SmcBvs.Hellinger.Reduction
+import SmcBvs.Hellinger.FitCent
 import SmcBvs.Posterior.ClosedForm
 import SmcBvs.Probability.Gaussian
 

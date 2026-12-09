@@ -20,21 +20,21 @@ constant is \emph{fixed} if it does not depend on $n$. When the linear model hol
   \yr=\alpha^*+x^\top\bstar+\varepsilon,\qquad \varepsilon\sim\Normal(0,\sigs^2),\qquad
   \Sz=\supp\bstar,\quad \sz=\abs{\Sz}.
 \end{equation}
-We write $\Px$ for the law of $x$, $\zeta_j=(x_j-\E x_j)/\sd(x_j)$ for the standardised predictors, $\P^*$ for the law
-of the data, $\E^*$ for its expectation, and $\phi(\cdot\,;\mu,\sigma^2)$ for the $\Normal(\mu,\sigma^2)$ density.
+We write $\Px$ for the law of $x$, $\zeta_j=(x_j-\E x_j)/\sd(x_j)$ for the standardised predictors, $\Ps$ for the law
+of the data, $\Es$ for its expectation, and $\phi(\cdot\,;\mu,\sigma^2)$ for the $\Normal(\mu,\sigma^2)$ density.
 The \emph{standardised effect} of predictor~$j$ and the smallest true one are
 \begin{equation}\label{eq:th-beff}
   b_j:=\frac{\abs{\beta^*_j}\,\sd(x_j)}{\sigs},\qquad \bbmin:=\min_{j\in\Sz}b_j
   \quad(\min\emptyset:=+\infty).
 \end{equation}
 
-\paragraph{The posterior.} A posterior draw $(S,\theta_S,v)$ on the standardised scale of
-Section~\ref{sec:model-data} maps to coefficients $\beta$ and a variance $\sigma^2=s_y^2v$ in the original units. Let
-$\Pin{\cdot}$ be the resulting exact posterior of $(S,\beta,\sigma^2)$. Its model marginal
-$\Pin{S}$ is the posterior probability $\pis{S}$ of Section~\ref{sec:model-prior}, and, with any rule for ties in
+\paragraph{The posterior.} A posterior draw $(S,\vartheta_S,\tau^2)$ on the standardised scale of
+Section~\ref{sec:model-data} maps to coefficients $\beta$ and a variance $\sigma^2=s_y^2\tau^2$ in the original units. Let
+$\Pi(\cdot\mid D_n)$ be the resulting exact posterior of $(S,\beta,\sigma^2)$. Its model marginal
+$\Pi(S\mid D_n)$ is the posterior probability of $S$ in Section~\ref{sec:model-prior}, and, with any rule for ties in
 the highest posterior model,
 \begin{equation}\label{eq:th-summaries}
-  \PIP_j=\Pi(j\in S\mid\Dn),\qquad \HPM=\argmax_{S}\Pin{S},\qquad \MPM=\{j:\PIP_j>1/2\}.
+  \PIP_j=\Pi(j\in S\mid D_n),\qquad \HPM=\argmax_{S}\Pi(S\mid D_n),\qquad \MPM=\{j:\PIP_j>1/2\}.
 \end{equation}
 A draw defines a joint law of $(x,\yr)$: $x\sim\Px$, and, given $x$, the response is
 $\Normal\{\bar y^{\mathrm r}+(x-\bar x^{\mathrm r})^\top\beta,\sigma^2\}$, where $\bar y^{\mathrm r}$ and
@@ -57,12 +57,14 @@ which is the distance of \citet{SongLiang2015} divided by $\sqrt2$. The rates ar
 \paragraph{Sparse sets and thresholds.} A \emph{sparse set} is a set of at most $c\log n$ predictors. Two
 assumptions, A4 and~A5, are required on sparse sets in the following form: for every fixed
 $c>0$ there is $n_c$ such that, for $n\ge n_c$, they hold for all sets of at most $c\log n$ predictors, with constants
-that do not depend on $c$. The index $n_c$ is a property of the sequence of laws, not of the constants. Each result
-uses this form at one window $c$ only. Accordingly, every ``for $n\ge n_0$'' below is a threshold that may depend on
-the fixed constants \emph{and} on $n_c$ at the one window $c$ that the result uses. No
-threshold depends on the constants alone, since a sequence of laws may violate the sparse-set conditions for all
-$n<N$, with $N$ arbitrary.
+that do not depend on $c$. The index $n_c$ is a property of the sequence of laws, not of the constants; if the two
+assumptions have different onsets, $n_c$ is the larger one. Each result uses this form at one window $c$ only
+($c=C_qM+1$ for Theorem~\ref{thm:dist}, $c=C_q+1$ for Theorem~\ref{thm:select}).
+The threshold for a conclusion that uses A4 and A5 must include $n_c$ at its chosen window, since a sequence of
+laws may violate either assumption up to an arbitrarily large index.
 
-\paragraph{Exceptional data sets.} The proofs work on data sets with at least two non-constant columns and a
-non-constant response. (The method also runs with a single retained column, Section~\ref{sec:model-data}; that case is
-outside the results below.) Every probability statement counts the other data sets as failures.
+\paragraph{Exceptional data sets (the proof domain).} The proofs work on data sets with at least two non-constant
+columns and a non-constant response, that is, with a defined posterior (Section~\ref{sec:model-prior}). (The method
+also runs with a single retained column, Section~\ref{sec:model-data}; that case is outside the results below.) Every
+probability statement counts the other data sets as failures: a posterior probability of a bad set is read as $1$ on
+them, and a posterior probability of a good set as $0$.

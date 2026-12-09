@@ -255,13 +255,6 @@ theorem B1b_theta_ne_zero_iff (Px : Measure (Fin p → ℝ)) {D : Data n p} (hD 
   have := dcol_ne_zero_of_E1 Px hD j
   simp [this]
 
-/-- **B1(b)**: `supp θ* = supp β*` (so `S₀ = supp β*` and `s₀ = |supp β*|`). -/
-theorem B1b_support (Px : Measure (Fin p → ℝ)) {D : Data n p} (hD : D ∈ E1D Px n)
-    (β : Fin p → ℝ) :
-    (Finset.univ.filter fun j => dcol D j * β j ≠ 0) = Finset.univ.filter fun j => β j ≠ 0 := by
-  ext j; simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-  exact B1b_theta_ne_zero_iff Px hD β j
-
 /-- **B1(b)**: if `p ≥ 2`, `𝓔₁ ⊆ 𝒟_n = {p_ret ≥ 2}`. -/
 theorem B1b_Dn (Px : Measure (Fin p → ℝ)) (hp : 2 ≤ p) {D : Data n p} (hD : D ∈ E1D Px n) :
     2 ≤ pret D := by

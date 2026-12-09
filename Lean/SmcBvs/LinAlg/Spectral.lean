@@ -21,11 +21,10 @@ Name map (`n ≥ 1` throughout; `c`-versions have `c > 0`):
 
 * lem:slab, min representation and `Q ≥ 0`: `QcScore_eq_Jc_min`, `QcScore_le_Jc`, `QcScore_nonneg`,
   `Qscore_le_J`, `Qscore_nonneg`.
-* lem:spec (a), `Q = Yᵀ(I−M)Y`: `Qscore_eq_dot`; `M = n((n+1)AAᵀ+I)⁻¹AAᵀ`: `Msmooth_eq_resolvent`.
-* lem:spec (b): `Msmooth_posSemidef`, `Msmooth_le_scaled_proj`, `Qscore_ge_proj`, `Qscore_ge_norm`;
-  `McSmooth_posSemidef`, `McSmooth_le_proj`, `McSmooth_eigenvalues` (eigenvalues in `[0, n/(n+c)]`).
-* lem:spec (d) / X.md §1(ii): `QcScore_antitone_cols`, `QcScore_mono_c`, `McSmooth_mono_cols`,
-  `McSmooth_anti_c`, `Msmooth_mono_cols`, `Qscore_antitone_cols`.
+* lem:spec (a), `Q = Yᵀ(I−M)Y`: `Qscore_eq_dot`.
+* lem:spec (b): `Msmooth_posSemidef`, `Msmooth_le_scaled_proj`, `Qscore_ge_proj`;
+  `McSmooth_posSemidef`, `McSmooth_le_proj`.
+* lem:spec (d) / X.md §1(ii): `QcScore_antitone_cols`, `QcScore_mono_c`, `Qscore_antitone_cols`.
 * lem:spec (c): `Msmooth_ge_proj_of_lambdaMin`, `one_sub_Msmooth_le_of_lambdaMin`
   (and the Gram form `…_of_gram`).
 * G-c: `lambdaMin_eq_min_eigenvalues`, `le_lambdaMin_iff`.

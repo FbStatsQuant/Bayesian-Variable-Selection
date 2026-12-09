@@ -1,130 +1,28 @@
-% A0i_cited_proofs.tex -- auxiliary lemmas (determinants, chi-square bounds, prior weights, a probability density).
-% The proofs of the earlier cited results moved with them (2026-12-09): design concentration to A0e, the
-% contraction bound and its two lemmas to Section A.2.
+% A0i_cited_proofs.tex -- crosswalk lemmas for four earlier labels (determinants, chi-square bounds, prior weights, tails
+% of the weights). D5 (Team T1, 2026-12-09): their statements and proofs are in A0t_tools.tex (one copy); the
+% labels stay, with their old item letters, for the later sections that cite them.
 
 \subsubsection{Auxiliary lemmas}\label{sec:B-cited-proofs}
 
-Lemmas~\ref{lem:B-aux-det}--\ref{lem:B-aux-mix} collect facts on determinants, chi-square laws, the prior weights
-and a probability density that the proofs of Section~\ref{app:thm1} and of later sections use. Besides elementary
-facts, they take from the literature only the chi-square bounds of \citet{LaurentMassart2000}
-(Lemma~\ref{lem:B-aux-chi}).
+Lemmas~\ref{lem:B-aux-det}--\ref{lem:B-aux-tail} keep four labels of an earlier version of this appendix: each of their
+items, under its old letter, is a result of Section~\ref{sec:B-posttools}, which proves it.
 
 \begin{lemma}[Determinants and projections]\label{lem:B-aux-det}
-In the setting of Lemma~\ref{lem:B-score}, let $S\subseteq\set p$.
-\begin{enumerate}[label=(\alph*)]
-  \item $I-\mathsf M_S=\{I+nX_S(G_S+I)^{-1}X_S^\top\}^{-1}$. This matrix is symmetric and positive definite,
-    $(I-\mathsf M_S)\one=\one$, and $\det(I-\mathsf M_S)=1/\mathsf D_S$.
-  \item For $j\notin S$: $1\le\mathsf D_{S\cup\{j\}}/\mathsf D_S\le n+1$. Hence
-    $1\le\mathsf D_{S'}/\mathsf D_S\le(n+1)^{\abs{S'\setminus S}}$ for $S\subseteq S'\subseteq\set p$.
-  \item For nonempty $T\subseteq\set p$ disjoint from $S$ and $u\in\R^{\abs T}$:
-    $\norm{(I-P_{X_S})X_Tu}^2\ge\lmin(G_{S\cup T})\norm u^2$.
-\end{enumerate}
+(a) is Lemma~\ref{A0t:det}(a). (b) For $S\subseteq S'\subseteq\set p$: $1\le D_{S'}/D_S\le(n+1)^{\abs{S'\setminus S}}$, by
+Lemma~\ref{A2:smoother}(e) with $\mathsf A=X_S$, $\mathsf A'=X_{S'}$, as stated after it; $S'=S\cup\{j\}$ gives
+$1\le D_{S\cup\{j\}}/D_S\le n+1$ for $j\notin S$. (c) is Lemma~\ref{A0t:det}(b).
 \end{lemma}
-
-\begin{proof}
-We use the identity $I-cX_S(cG_S+I)^{-1}X_S^\top=(I+cX_SX_S^\top)^{-1}$ for $c>0$, which is checked by multiplying the
-left side by $I+cX_SX_S^\top$.
-
-(a) Put $C:=G_S+I$, so that $H_S=C+nG_S$. Then
-\[
-  (I+nX_SC^{-1}X_S^\top)(I-nX_SH_S^{-1}X_S^\top)=I+nX_SC^{-1}(H_S-C-nG_S)H_S^{-1}X_S^\top=I .
-\]
-So $I-\mathsf M_S$ is the inverse of a symmetric matrix that is $\succeq I$. Since $X^\top\one=0$, $\mathsf M_S\one=0$.
-By the identity $\det(I-UV)=\det(I-VU)$,
-$\det(I-\mathsf M_S)=\det(I-nH_S^{-1}G_S)=\det(H_S-nG_S)/\det H_S=\det(G_S+I)/\det H_S$.
-
-(b) Put $B:=X_SX_S^\top$ ($B=0$ if $S=\emptyset$). The determinant of a block matrix is the determinant
-of the block of $S$ times the Schur complement, so, by the identity above with $c=n+1$ and with $c=1$,
-\[
-  \frac{\det H_{S\cup\{j\}}}{\det H_S}=1+(n+1)\,X_j^\top\{I+(n+1)B\}^{-1}X_j,\qquad
-  \frac{\det(G_{S\cup\{j\}}+I)}{\det(G_S+I)}=1+X_j^\top(I+B)^{-1}X_j .
-\]
-The matrices $\{I+(n+1)B\}^{-1}$ and $(I+B)^{-1}$ commute, and
-$(I+B)^{-1}\preceq(n+1)\{I+(n+1)B\}^{-1}\preceq(n+1)(I+B)^{-1}$. So the first ratio lies between the second and $n+1$
-times the second. The second statement follows by adding the elements of $S'\setminus S$ one at a time.
-
-(c) $\norm{(I-P_{X_S})X_Tu}^2=\min_v\norm{X_Tu-X_Sv}^2$, and $\norm{X_Tu-X_Sv}^2$ is the quadratic form of
-$G_{S\cup T}$ at the vector with blocks $u$ and $-v$, whose squared norm is at least $\norm u^2$.
-\end{proof}
 
 \begin{lemma}[Chi-square bounds]\label{lem:B-aux-chi}
-Let $\chi^2_d$ be a chi-square variable with $d\ge1$ degrees of freedom.
-\begin{enumerate}[label=(\alph*)]
-  \item For $x>0$: $\P(\chi^2_d\ge d+2\sqrt{dx}+2x)\le e^{-x}$ and $\P(\chi^2_d\le d-2\sqrt{dx})\le e^{-x}$. In particular
-    $\P(\chi^2_d>2d+3x)\le e^{-x}$.
-  \item For $\tau>0$: $\E\big[e^{\chi^2_d/2}\ind{\chi^2_d\le\tau}\big]=(\tau/2)^{d/2}/\Gamma(d/2+1)\le(e\tau/d)^{d/2}$.
-\end{enumerate}
+(a) and (b) are Lemma~\ref{A2:chisq}(a) and~(b); in particular $\P(\chi^2_d>2d+3x)\le\P(\chi^2_d\ge d+2\sqrt{dx}+2x)\le e^{-x}$.
 \end{lemma}
-
-\begin{proof}
-(a) is Lemma~1 of \citet{LaurentMassart2000}; the last bound uses $2\sqrt{dx}\le d+x$. (b) The density of $\chi^2_d$ is
-$x^{d/2-1}e^{-x/2}/\{2^{d/2}\Gamma(d/2)\}$, so the expectation is
-$\int_0^\tau x^{d/2-1}dx/\{2^{d/2}\Gamma(d/2)\}=(\tau/2)^{d/2}/\Gamma(d/2+1)$. The inequality is $\Gamma(x+1)\ge(x/e)^x$
-for $x>0$, which holds because $\Gamma(x+1)\ge\int_x^\infty t^xe^{-t}\,dt\ge x^xe^{-x}$.
-\end{proof}
 
 \begin{lemma}[Prior weights]\label{lem:B-aux-prior}
-Let $p\ge2$ and let $w$ be the weight of~\eqref{eq:score}.
-\begin{enumerate}[label=(\alph*)]
-  \item For $0\le k\le k'\le p$: $w(k)/w(k')\le(2p)^{k'-k}$.
-  \item If $\sz\ge1$ and $0\le j\le p-\sz$: $\binom{p-\sz}{j}w(\sz+j)/w(\sz)\le\binom{\sz+j}{j}2^{-j}\le(j+1)^{\sz}2^{-j}$.
-\end{enumerate}
+(a) is Lemma~\ref{A2:weights}(a) (for $k=k'$ both sides equal $1$; the ratio $w(k+1)/w(k)=(k+1)/(2p-1-k)$ is proved in
+Lemma~\ref{A0t:weights}).
 \end{lemma}
-
-\begin{proof}
-By~\eqref{eq:score}, $w(k+1)/w(k)=(k+1)/(2p-1-k)$ for $0\le k<p$. (a) follows from $(2p-1-k)/(k+1)\le2p$.
-(b) The left side equals
-\[
-  \prod_{i=0}^{j-1}\frac{p-\sz-i}{i+1}\cdot\frac{\sz+i+1}{2p-1-\sz-i}
-  =\binom{\sz+j}{j}\prod_{i=0}^{j-1}\frac{p-\sz-i}{2p-1-\sz-i},
-\]
-and each factor of the last product is at most $\tfrac12$, because $\sz+i\ge1$. Finally
-$\binom{\sz+j}{j}=\prod_{i=1}^{\sz}(j+i)/i\le(j+1)^{\sz}$.
-\end{proof}
 
 \begin{lemma}[Sums and tails of the prior weights]\label{lem:B-aux-tail}
-Let $p\ge2$ and let $w$ be the weight of~\eqref{eq:score}.
-\begin{enumerate}[label=(\alph*)]
-  \item $\binom pkw(k)\le\frac23\,2^{-k}$ for $1\le k\le p$. Hence $\sum_{k>m}\binom pkw(k)\le2^{-m}$ for every integer
-    $m\ge0$, and $\sum_{k=0}^p\binom pkw(k)\le2$.
-  \item $1/w(k)\le2(2p)^k$ for $0\le k\le p$.
-  \item For $0\le s_0\le p$ and $0\le j\le p-s_0$: $\binom{p-s_0}{j}w(s_0+j)/w(s_0)\le2(j+1)^{s_0}2^{-j}$.
-\end{enumerate}
+(a) and (b) are Lemma~\ref{A0t:weights}(a) and~(b). (c) is Lemma~\ref{A2:weights}(c), which allows $s_0=0$ (for $j=0$
+the left side equals $1$).
 \end{lemma}
-
-\begin{proof}
-By~\eqref{eq:score}, $w(0)=\frac12$ and $w(k+1)/w(k)=(k+1)/(2p-1-k)$. (a) The ratio of $\binom p{k+1}w(k+1)$ to
-$\binom pkw(k)$ is $(p-k)/(2p-1-k)$. It equals $p/(2p-1)\le\frac23$ at $k=0$ and is at most $\frac12$ for $k\ge1$. So
-$\binom pkw(k)\le\frac12\cdot\frac23\cdot2^{-(k-1)}$ for $k\ge1$; sum the geometric series, and add $w(0)=\frac12$ for the
-last claim. (b) is Lemma~\ref{lem:B-aux-prior}(a) with $k=0$. (c) For $s_0\ge1$ the stronger bound without the factor $2$ follows from
-Lemma~\ref{lem:B-aux-prior}(b). For $s_0=0$ the left side is $2\binom pjw(j)$, which is $1$ at $j=0$ and at most
-$\frac43\,2^{-j}$ for $j\ge1$, by~(a).
-\end{proof}
-
-\begin{lemma}[A probability density]\label{lem:B-aux-mix}
-In the setting of Lemma~\ref{lem:B-score}, let $\bar a_n:=a_0+\frac n2$. Identify the hyperplane $\one^\perp\subset\R^n$ with $\R^{n-1}$ through an orthonormal basis, and let $du$ be the
-Lebesgue measure on it. For $c>0$, $S\subseteq\set p$ and $u\in\one^\perp$ let
-\[
-  \mathsf m_c(S;u):=\mathsf C_n(c)\,\mathsf D_S^{-1/2}\,\{2c+u^\top(I-\mathsf M_S)u\}^{-\bar a_n},\qquad
-  \mathsf C_n(c):=\frac{2^{\bar a_n}\,\Gamma(\bar a_n)\,c^{a_0+1/2}}{(2\pi)^{(n-1)/2}\,\Gamma(a_0+\frac12)} .
-\]
-Then
-\[
-  \mathsf m_c(S;u)=\int_0^\infty\mathsf n_{S,v}(u)\,\mathrm{ig}_c(v)\,dv,\qquad
-  \mathsf n_{S,v}(u):=(2\pi v)^{-(n-1)/2}\,\mathsf D_S^{-1/2}\exp\Big\{-\frac{u^\top(I-\mathsf M_S)u}{2v}\Big\},
-\]
-where $\mathrm{ig}_c$ is the density of $\IG(a_0+\frac12,c)$, and $\int_{\one^\perp}\mathsf m_c(S;u)\,du=1$.
-\end{lemma}
-
-\begin{proof}
-By Lemma~\ref{lem:B-aux-det}(a), $I-\mathsf M_S$ maps $\one^\perp$ to itself, and its restriction to $\one^\perp$ is
-positive definite with determinant $1/\mathsf D_S$, since its eigenvalue on $\one$ is $1$. So $\mathsf n_{S,v}$ is the
-density on $\one^\perp$ of the centred Gaussian law with covariance $v(I-\mathsf M_S)^{-1}$, and the mixture
-$\int_0^\infty\mathsf n_{S,v}\,\mathrm{ig}_c(v)\,dv$ is a probability density. With
-$\mathrm{ig}_c(v)=c^{a_0+1/2}v^{-a_0-3/2}e^{-c/v}/\Gamma(a_0+\frac12)$ and $Q:=u^\top(I-\mathsf M_S)u$, the mixture equals
-\[
-  \frac{c^{a_0+1/2}\,\mathsf D_S^{-1/2}}{(2\pi)^{(n-1)/2}\Gamma(a_0+\frac12)}\int_0^\infty v^{-\bar a_n-1}e^{-(c+Q/2)/v}\,dv
-  =\frac{c^{a_0+1/2}\,\mathsf D_S^{-1/2}\,\Gamma(\bar a_n)}{(2\pi)^{(n-1)/2}\Gamma(a_0+\frac12)}\Big(c+\frac Q2\Big)^{-\bar a_n},
-\]
-which is $\mathsf m_c(S;u)$.
-\end{proof}

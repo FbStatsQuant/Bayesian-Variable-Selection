@@ -1,4 +1,5 @@
-import SmcBvs.Dist.LemmaX.P1
+import SmcBvs.Dist.LemmaX.Ell
+import SmcBvs.Dist.LemmaX.Noise
 
 /-!
 # Lemma X §3 (X4(b),(c)): sizes in `(d_t, m_n(t)]`, untruncated fractional moment
@@ -44,16 +45,6 @@ theorem wPrior_pow_le {p k : ℕ} : ∀ r : ℕ, k + r ≤ p →
       _ ≤ (2 * (p : ℝ)) ^ r * (2 * p * wPrior p (k + r + 1)) := mul_le_mul_of_nonneg_left h2 h3
       _ = (2 * (p : ℝ)) ^ (r + 1) * wPrior p (k + (r + 1)) := by
           rw [pow_succ, ← add_assoc]; ring
-
-theorem ell_nonneg (hn : 1 ≤ n) (D : Data n p) (hsy : 0 < sy D) (S : Finset (Fin p)) : 0 ≤ ell D S := by
-  have h1 := modelPrior_nonneg D S
-  have h2 := b0_pos
-  have h3 := QS_nonneg hn D S
-  have hs2 : 0 < sy D ^ 2 := by positivity
-  have h4 : 0 ≤ Qc D S := by unfold Qc; positivity
-  have h5 := DS_pos D S
-  have h6 : 0 < 2 * (b0 * sy D ^ 2) + Qc D S := by positivity
-  unfold ell; positivity
 
 /-- `ℓ(S) ≤ (2p)^r (n+1)^{r/2} ℓ(S')` for `S ⊆ S'`, `r = |S'| − |S|` (X.md §3 Step 4). -/
 theorem ell_le_of_subset (hn : 1 ≤ n) (D : Data n p) (hsy : 0 < sy D) (hret : pret D = p)
@@ -456,32 +447,6 @@ theorem rho_le {P : Par} {X : Fin n → Fin p → ℝ} {β : Fin p → ℝ} {t :
   unfold Par.B
   nlinarith
 
-/-- `ℓ(S)/ℓ(S₀)` in product form. -/
-theorem ell_ratio_eq {D : Data n p} {S S0 : Finset (Fin p)} (h0 : 0 < modelPrior D S0)
-    (hd : 0 < DS D S) (hd0 : 0 < DS D S0) (hu : 0 < 2 * (b0 * sy D ^ 2) + Qc D S)
-    (hu0 : 0 < 2 * (b0 * sy D ^ 2) + Qc D S0) :
-    ell D S / ell D S0 = (modelPrior D S / modelPrior D S0) * Real.sqrt (DS D S0 / DS D S) *
-      ((2 * (b0 * sy D ^ 2) + Qc D S0) / (2 * (b0 * sy D ^ 2) + Qc D S)) ^ (nuPost n) := by
-  unfold ell
-  set a := modelPrior D S
-  set a0 := modelPrior D S0
-  set d := DS D S
-  set d0 := DS D S0
-  set u := 2 * (b0 * sy D ^ 2) + Qc D S
-  set u0 := 2 * (b0 * sy D ^ 2) + Qc D S0
-  have e1 : d ^ (-(1 : ℝ) / 2) = (d ^ (1 / 2 : ℝ))⁻¹ := by
-    rw [show (-(1 : ℝ) / 2) = -(1 / 2) by ring, Real.rpow_neg hd.le]
-  have e2 : d0 ^ (-(1 : ℝ) / 2) = (d0 ^ (1 / 2 : ℝ))⁻¹ := by
-    rw [show (-(1 : ℝ) / 2) = -(1 / 2) by ring, Real.rpow_neg hd0.le]
-  have e3 : u ^ (-(nuPost n)) = (u ^ (nuPost n))⁻¹ := Real.rpow_neg hu.le _
-  have e4 : u0 ^ (-(nuPost n)) = (u0 ^ (nuPost n))⁻¹ := Real.rpow_neg hu0.le _
-  rw [Real.sqrt_eq_rpow, Real.div_rpow hd0.le hd.le, Real.div_rpow hu0.le hu.le, e1, e2, e3, e4]
-  have p1 : 0 < d ^ (1 / 2 : ℝ) := Real.rpow_pos_of_pos hd _
-  have p2 : 0 < d0 ^ (1 / 2 : ℝ) := Real.rpow_pos_of_pos hd0 _
-  have p3 : 0 < u ^ (nuPost n) := Real.rpow_pos_of_pos hu _
-  have p4 : 0 < u0 ^ (nuPost n) := Real.rpow_pos_of_pos hu0 _
-  field_simp
-
 
 /-- **Step 1 (pointwise, on `𝓔_t`)** of X.md §3: `BF_J ≤ [w(s₀+j)/w(s₀)] (D_{S₀}/D_{S_J})^{1/2}
 exp{((1+ε₃)/2)(εᵀD′_Jε + 3B)}`. -/
@@ -683,10 +648,6 @@ theorem lam_pos (P : Par) : 0 < P.lam := by
 theorem lam_le_one (P : Par) : P.lam ≤ 1 := by
   unfold Par.lam; have := P.hA
   rw [div_le_one (by positivity)]; linarith
-
-theorem one_sub_lam (P : Par) : 1 - P.lam = 1 / (4 * P.A + 2) := by
-  unfold Par.lam; have := P.hA
-  field_simp; ring
 
 theorem layer_exp_identity (P : Par) : P.A * (1 - P.lam) - P.lam / 2 = -(1 / 4) := by
   unfold Par.lam; have := P.hA
@@ -1185,15 +1146,10 @@ theorem final_bound {P : Par} {X : Fin n → Fin p → ℝ} {β : Fin p → ℝ}
         mul_le_mul_of_nonneg_right hcl (Real.exp_pos _).le
     _ = Real.exp (-t) := by rw [← Real.exp_add]; congr 1; ring
 
-theorem continuous_quad (M : Matrix (Fin n) (Fin n) ℝ) :
-    Continuous fun ε : Fin n → ℝ => ε ⬝ᵥ M *ᵥ ε := by
-  simp only [dotProduct, mulVec]
-  fun_prop
-
 theorem Hfun_measurable (P : Par) (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ) (t : ℝ)
     (J : Finset (Fin p)) : Measurable (Hfun P X β t J) := by
   unfold Hfun
-  have := continuous_quad (n := n) (Dp n (Xmat (DX X)) (suppF β) (suppF β ∪ J))
+  have := continuous_quad (Dp n (Xmat (DX X)) (suppF β) (suppF β ∪ J))
   have hc : Continuous fun ε : Fin n → ℝ => kap X β J * Real.exp ((1 + eps3 P n t) / 2 *
     (ε ⬝ᵥ Dp n (Xmat (DX X)) (suppF β) (suppF β ∪ J) *ᵥ ε + 3 * P.B)) := by fun_prop
   exact hc.measurable

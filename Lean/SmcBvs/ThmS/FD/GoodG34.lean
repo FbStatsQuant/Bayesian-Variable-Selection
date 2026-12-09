@@ -27,7 +27,7 @@ theorem g3_bad_le (hn : 3 ≤ n) {A : ℝ} (hA : 1 ≤ A) (hp : 1 ≤ p) (hpA : 
     (s0 : ℕ) (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ) :
     stdGaussPi n {ε | ¬ G3 s0 A X β ε} ≤ ENNReal.ofReal (1 / n) := by
   have hn0 : (0 : ℝ) < n := by exact_mod_cast (by omega : 0 < n)
-  have hL := one_le_log_of_three_le hn
+  have hL := log_ge_one hn
   have ht : 0 < Real.log n := by linarith
   have hsub : {ε : Fin n → ℝ | ¬ G3 s0 A X β ε} ⊆ ⋃ J : Finset (Fin p), {z | 1 ≤ J.card ∧
       2 * (J.card : ℝ) + 3 * ((J.card : ℝ) * (Real.log p + 1) + Real.log n)
@@ -96,7 +96,7 @@ theorem g4_thr_le (hn : 3 ≤ n) {A : ℝ} (hp : 1 ≤ p) (hpA : (p : ℝ) ≤ (
     2 * (s0 : ℝ) + 3 * ((j0 : ℝ) * Real.log p + (s0 : ℝ) * Real.log 2 + Real.log ((j0 : ℝ) + 1)
       + Real.log n)
       ≤ (2 * (s0 : ℝ) + 3 * (A * (j0 : ℝ) + (s0 : ℝ) + Real.log ((j0 : ℝ) + 1) + 1)) * Real.log n := by
-  have hL := one_le_log_of_three_le hn
+  have hL := log_ge_one hn
   have hlp := log_le_A_log hn hp hpA
   have hs : (0 : ℝ) ≤ s0 := Nat.cast_nonneg _
   have hj : (0 : ℝ) ≤ j0 := Nat.cast_nonneg _
@@ -116,7 +116,7 @@ theorem g4_bad_le (hn : 3 ≤ n) {A : ℝ} (hA : 1 ≤ A) (hp : 1 ≤ p) (hpA : 
     stdGaussPi n {ε | ¬ G4 s0 A X β ε} ≤ ENNReal.ofReal (1 / n) := by
   have hn0 : (0 : ℝ) < n := by exact_mod_cast (by omega : 0 < n)
   have hp0 : (0 : ℝ) < p := by exact_mod_cast (by omega : 0 < p)
-  have hL := one_le_log_of_three_le hn
+  have hL := log_ge_one hn
   have ht : 0 < Real.log n := by linarith
   have hj1 : (0 : ℝ) < (j0sel A s0 : ℝ) + 1 := by positivity
   set F : Finset (Finset (Fin p)) :=

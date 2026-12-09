@@ -22,6 +22,9 @@ shortening; Astra found it in the review, and the second Fable confirmed that th
 It is not part of Corollary 2G's statement (Parts I and II); it concerns a remark.
 **Options:** (a) reword the three places to "independent uniform signs" (one word each; the proof then matches);
 (b) extend the proof to biased signs (new mathematics, not attempted). Team C2G edited none of the three places.
+**Decided 2026-12-09 (owner; consultants Fable CP and Astra concur): option (a).** Done after the signature:
+the two paper places in c5bb1840 on `dept/theory-a1-short` ("candidates that are independent uniform signs";
+"designs of independent uniform signs with $p\ge2n$"), and `b1/COR2G.md` §A (two sentences) as a dated erratum.
 
 ## 1. What is delivered
 
@@ -123,7 +126,8 @@ independent Fable checks):
     the Gamma-function bounds (A4.2), whose display keeps $e^{-1/2}$ and $8$.
 12. Remark unit: (SZ; $C_{\rm sz}$) for the Gaussian reference is proved from Theorem 1's size clause at
     $M=\max\{M_0^{\rm ref},M'/c_H^{\rm ref}\}$, with the printed $C_{\rm sz}$ kept; only $n_{\rm sz}(M')$ grows
-    (HQ ruling D2). The old proof rested on a fixed-design size-tail lemma that was never ported (part 2, l.515).
+    (HQ ruling D2: applied, signed by HQ with both consultants at CP-A and at CP-B; HQ confirmed on 2026-12-09
+    that the merged proof stands). The old proof rested on a fixed-design size-tail lemma that was never ported (part 2, l.515).
     The counterexample keeps only its proof, as "Proof of Proposition `prop:B-R2`(b),(c)" under the label
     `A4:propCounter`; its law, hypotheses and statement live once, in Appendix B.
 13. Notation: the vector in (F$_\lambda$) is $a$ (was $c$); in Part II the exponents are $\chi,\chi'$ as in the
@@ -188,6 +192,7 @@ $C_*(5,2,26)=10+3(52+5+\log27+1)=184+3\log27=193.887\ldots$ is printed as one li
 | Eq. (3.1) | moved from inside (U2) into Lemma 3.1 | Lemma 3.2, (U2)(iii) |
 | Display (S-hyp), label `A4:Shyp` | removed with the old proof of `A4:lemSZ` (it was the hypothesis of the unported fixed-design size-tail lemma) | only that old proof |
 | New label `A4:eqLM` (display (LM)) | the Chernoff arithmetic in the proof of Lemma SC(b), now a labelled display valid for real $d,x>0$ | proof of Lemma SC(b); upper Gamma tail in (D9) |
+| New label `A4:eq2.2` (display (2.2)) | conservative M1: parameterised superset-BF bound (floor $g$ as parameter; paper-only, unlocked after `lean-cor2g-original` freeze) | §2.4 Step 1 ($g=g_0$); Lemma 3.2 ($g=N\varphi_0^2$) |
 | The rest of the CP-A tangent list: part 1 l.390, 414-415, 532, 540-541, 606, 619-620 | removed | nothing |
 
 Per-unit detail: Appendix B, part (3) of each unit's notes. Label table (every old `A4:` label → its unit, or
@@ -199,9 +204,11 @@ Per-unit detail: Appendix B, part (3) of each unit's notes. Label table (every o
 |---|---|---|
 | `appendix/B_assumptions.tex` 508 | "see Proposition `\ref{A4:propCounter}`" | "the proof is in Appendix `\ref{A4:propCounter}`" (the label is now on the proof's heading). DONE in beae3dc1 |
 | `refs.bib` | no `DLMF` entry | add the entry drafted in `CITATIONS.md` (the units cite `\citet[eq.~5.6.1]{DLMF}`). DONE in beae3dc1 |
-| `appendix/B2_result_remarks.tex` 159, `B_assumptions.tex` 557 | "independent sign-valued candidates" | "independent uniform signs" (the proof, old and new, is for uniform signs; found by Astra) |
+| `refs.bib` | no `Teschl2014` entry; stale comment at l.858 ("Odlyzko's title is NOT in any source") | add `Teschl2014` (`CITATIONS_P2E.md` §A.5) for P2-E and remove the stale Odlyzko title comment (verified against Crossref + author's copy). DONE in c22b6766 (`dept/theory-a1-short`) |
+| `appendix/B2_result_remarks.tex` 159 | "independent sign-valued candidates" | OWNER DECISION 2026-12-09: narrowed to independent uniform signs. DONE in c5bb1840 (`dept/theory-a1-short`); earlier proposal: "independent uniform sign-valued candidates" (the proof, old and new, is for uniform signs; found by Astra; see §0) |
+| `appendix/B_assumptions.tex` 557 | "i.i.d. sign designs with $p\ge2n$" (row corrected 2026-12-09 on HQ's signature: this line does not say "sign-valued candidates") | OWNER DECISION 2026-12-09: narrowed to independent uniform signs. DONE in c5bb1840 (`dept/theory-a1-short`); earlier proposal: "i.i.d. uniform sign designs with $p\ge2n$" (same finding; see §0) |
 | `appendix/A1_thm1.tex` 454, `A3_thm3.tex` 894 | "Appendix A.5" for Corollary 3 material | stale: A.5 is this proof |
-| new `c2g_s0.tex`, §0.2, one sentence | names §A.1's $\mathsf M_S$, $P_{X_S}$, $\mathrm{SS}_S$ | reword to T1's final symbols after its notation pass |
+| new `c2g_s0.tex`, §0.2, one sentence | names §A.1's $\mathsf M_S$, $P_{X_S}$, $\mathrm{SS}_S$ | nothing to do: T1's final dictionary (`t1/SYMBOLS_FINAL.md`, dept/theory-t1-short) keeps all three names (checked 2026-12-09) |
 | new `c2g_s1.tex`, Lemma E3(ii) | "the events ... of Lemma `lem:B-des`" | correct once T1 merges `prop:B-conc` into `lem:B-des`; until then the events are defined in `sec:B-cited` |
 | Outside labels the units cite | `app:prelim`; `lem:B-post`(a),(b),(d); `lem:B-score`(a),(b),(d),(h); `lem:B-scale`(a)-(d),(f); `lem:B-hell`(a); `lem:B-des`(i)-(v); `lem:B-aux-det`(b),(c); `-prior`(a); `-tail`(b),(c); `-ridge`(a),(b); `-chi`(a); `thm:dist`, `thm:select`; `prop:B-R2`; `sec:set-post` | the list T1 keeps as aliases (sent to the manager and to the T1 orchestrator); full table with lines: `LEDGER_AFTER.md` §4 |
 | No longer cited | `lem:B-floor`; `lem:B-des`(P$^+$) at $q_n(1)$; "Step 1" of Theorem 1's proof; `lem:B-aux-tail`(a) | — |
@@ -245,10 +252,11 @@ improve"; all are followed:
   resolved), forbidden content (none), constants compared as strings with the old text (identical, with exactly
   the permitted changes), cross-unit interfaces, tangents, notes files, build. Record: `CONTROL.md` (the board is
   being rerun on the final commit; its first pass found one new outside citation in `c2g_p2a`, which was removed).
-- Citation desk (Sonnet; `CITATIONS.md`): Hoeffding (1963) read in the paper: eq. (4.16) is the lemma; Theorem 2
-  carries eq. (2.6) (not (2.3)). DLMF 5.6.1 read on the NIST page (real $x>0$). Odlyzko (1988): bibliographic data
-  confirmed; the theorem was read through a later restatement, not in the original (open check, as before).
-- Not verified by anyone tonight: Odlyzko's theorem in the original paper.
+- Citation desk (Sonnet; `CITATIONS.md`, `CITATIONS_P2E.md`): Hoeffding (1963) read in the paper: eq. (4.16) is the lemma; Theorem 2
+  carries eq. (2.6) (not (2.3)). DLMF 5.6.1 read on the NIST page (real $x>0$). Odlyzko (1988): read in the author's
+  own copy (`random.vectors.pdf`, 2026-12-09): unnumbered Theorem with displays (1.1)–(1.3); (L2)(2) follows exactly
+  after relabelling $(p,n)\to(n,p)$ (printed JCTA page/label unverified due to Elsevier 403). Teschl (2014, AMS GSM 157,
+  2nd ed., author PDF): eq. (7.3), Theorems 7.4–7.5, Lemmas 7.6–7.7 verified directly from the book for P2-E.
 
 ## 7. Lean handoff
 
@@ -280,5 +288,21 @@ fractional-moment steps) and Part II's measure theory (kernel, densities, Fourie
 - LATER list (other results; not acted on): `A6_thm4.tex` 460-468 re-proves Hoeffding's lemma (cite (4.16));
   `prop:B-conc`(a),(c) are the fixed-deviation case of Lemma E3; `B_assumptions.tex` 464-470 and 511-514 say the
   same thing twice; the stale "Appendix A.5" pointers above.
+- Standing rule (owner, 2026-12-09): the owner is out of the process; every item marked "for the owner" or
+  "with the owner" in this document is now decided by HQ with Fable CP and Astra. The consolidated list of
+  Team C2G's open options is `Theory_work/Dept/short/OPEN_DECISIONS.md` §C on main.
+- **HQ rulings on `OPEN_DECISIONS.md` §C (2026-12-09), PASSED CT Fable gate (`CHECK_CT_P2E_M1.md`):**
+  - **Approved & applied, P2-E** (Fourier citations in `c2g_p2b.tex` Step 2): uses `Teschl2014` (eq. (7.3),
+    Theorems 7.4–7.5, Lemmas 7.6–7.7, verified directly in the published 2nd ed. PDF; keeping all constants and the
+    strict $|\phi|<1$ step; Lean keeps its in-house proof). PASSED all 3 HQ points (`CHECK_CT_P2E_M1.md`; R2 wording
+    adopted).
+  - **Approved, unlocked & applied, conservative M1** (superset-lemma half only: one parameterised display
+    `\eqref{A4:eq2.2}` for §2.4 Step 1 and Lemma 3.2; paper-only): unlocked after Cor 2G Lean froze as
+    `lean-cor2g-original` (main `7d86b4a4`); applied in `c2g_s2.tex` and `c2g_s3.tex`. PASSED all 5 HQ conditions
+    (`CHECK_CT_P2E_M1.md`; R4 wording adopted). No sequence, threshold, power, $\lambda_2$, or $\mathfrak q_n$ changed;
+    Lean untouched.
+  - **Odlyzko original verification & `CP_A.md:271`:** applied in `c2g_rem.tex` (`\citep[main theorem, (1.1)--(1.3)]{Odlyzko1988}`,
+    uniformly in $n$; PASSED in `CHECK_CT_P2E_M1.md`) and `CP_A.md:271`.
+  - **Rejected (status quo):** P2-A, B, C, D, F, error-sequence merge, SZ-MERGE.
 - Line lengths in the tex sources exceed 120 characters in places (cosmetic; the Writing Dept re-wraps on
   integration).

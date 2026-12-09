@@ -126,14 +126,17 @@ Lemma~\ref{A4:lemPR} is at most $\Delta_n$, and $(1+5\delta_n)(\norm{\mathsf W}+
 
 \AfourSub{2.4}{Sizes in $(d_t,\mbar]$: a fractional moment without Gaussianity}
 For $J$ as in \Ar{S}, $\abs J=j$, put $S_J:=S_0\cup J$, $\mathrm{BF}_J:=\ell(S_J)/\ell(S_0)$, and $\mathsf W_J:=\mathsf W_{S_J\mid S_0}\in\R^j$;
-$\abs{S_J}\le q$ ($\S\ref{A4:s0.3}$).
+$\abs{S_J}\le q$ ($\S\ref{A4:s0.3}$). For data as in $\S\ref{A4:s0.2}$, if \Ar{DG} holds, $b>0$, and $s_0=0$ or $\lmin(G_{S_0})\ge g>0$, then, with $\chi^2_J$ of \Ar{E5p},
+\begin{equation}\label{A4:eq2.2}\tag{2.2}
+\mathrm{BF}_J\le\frac{w(s_0+j)}{w(s_0)}[c_D(n+1)]^{-j/2}\exp\Big\{\frac\nu{2b+Q_{S_J}}\cdot\frac n{n+1}\Big[\chi^2_J+\frac{\norm{y_c}^2}{(n+1)g}\Big]\Big\}
+\end{equation}
+(no last term if $s_0=0$). Indeed, by $\S\ref{A4:s0.2}$,
+$\mathrm{BF}_J=\frac{w(s_0+j)}{w(s_0)}(D_{S_0}/D_{S_J})^{1/2}\big(1+\frac{t_{S_J}-t_{S_0}}{2b+Q_{S_J}}\big)^\nu$; the determinant factor
+is at most $[c_D(n+1)]^{-j/2}$ \Ar{DG}; $t_{S_J}\ge t_{S_0}$ and $Q_{S_J}\ge0$ \Ar{D1}; $\log(1+x)\le x$; and \Ar{D10}.
 
-\emph{Step 1 (on $\mathcal E_t$).} By $\S\ref{A4:s0.2}$,
-$\mathrm{BF}_J=\frac{w(s_0+j)}{w(s_0)}(D_{S_0}/D_{S_J})^{1/2}\{(2b+Q_{S_0})/(2b+Q_{S_J})\}^\nu$. Since $Q_{S_0}\ge Q_{S_J}>0$
-(\Ar{D1}, \Ar{E3p}) and $b>0$, the last ratio is at most $Q_{S_0}/Q_{S_J}$, and
-$(Q_{S_0}/Q_{S_J})^\nu\le\exp\{\frac\nu{Q_{S_J}}(Q_{S_0}-Q_{S_J})\}$. By \Ar{DG},
-$(D_{S_0}/D_{S_J})^{1/2}\le[c_D(n+1)]^{-j/2}$. By \Ar{D10} with $g=g_0$ (\Ar{WF}) and \Ar{E2p},
-$Q_{S_0}-Q_{S_J}\le\chi^2_J+\frac{n}{(n+1)^2g_0}\cdot2N(M_E+1)\le\chi^2_J+\rho_w$. By \Ar{E3p} and \Ar{E5p},
+\emph{Step 1 (on $\mathcal E_t$).} In \eqref{A4:eq2.2} with $g=g_0$ (\Ar{WF}; \Ar{DG} by \Ar{E0}, $b>0$ by \Ar{E2p}):
+$\frac\nu{2b+Q_{S_J}}\le\frac\nu{Q_{S_J}}\le\frac{1+\varepsilon_3}2$ \Ar{E3p}, $\frac n{n+1}\chi^2_J\le\chi^2_J$, and
+$\frac n{n+1}\frac{\norm{y_c}^2}{(n+1)g_0}\le\frac{n}{(n+1)^2g_0}\cdot2N(M_E+1)\le\rho_w$ \Ar{E2p}. With \Ar{E5p},
 \[\mathrm{BF}_J\le\frac{w(s_0+j)}{w(s_0)}[c_D(n+1)]^{-j/2}\exp\Big\{\frac{1+\varepsilon_3}2(\rho_w+\omega_n)\Big\}\exp\Big\{\frac{(1+\varepsilon_3)(1+5\delta_n)}2\norm{\mathsf W_J}^2\Big\}.\]
 
 \emph{Step 2 ($\lambda$-th moment).} On $\mathcal E_t$, $\norm{\mathsf W_J}\le R_{0,j}:=\{\bar\varkappa_n(2j+3x_j)\}^{1/2}\le C_R\log n$.

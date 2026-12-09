@@ -99,3 +99,18 @@ These edits are checked by the second Fable (`CHECK_F2_part2.md`), which wrote n
    proof of Lemma `A4:lemKernel` uses only the design part of (FG) and the independence of $Z$ and $(W,U)$; so with
    $k=0$, ... it gives" ((FJ) is not an instance of (FG)); in (2b) the reason "(a density bounded by $M_3$
    convolved with a probability law)" is restored from P2:381.
+
+## P2-E edit (2026-12-09, HQ ruling; PASSED CT Fable gate `CHECK_CT_P2E_M1.md`, R2 applied)
+- Step 2 (lines 38–69): replaced the in-house Gaussian-mollifier arguments in (2b), (2c) and (2e) by citations to
+  `Teschl2014` (all theorem numbers read directly in the published PDF, `CITATIONS_P2E.md`):
+  - Preamble: drops $k_\epsilon$ and the Gaussian integral; states Teschl's unitary transform eq. (7.3) on $\R^2$.
+  - (2a): unchanged, names the density $g_3\le M_3$.
+  - (2b): Plancherel (`Theorem 7.5` + `Lemma 7.6`) on $g_3\in L^1\cap L^2(\R^2)$ gives $(2\pi)^{-2}I_6=\int g_3^2\le M_3$.
+  - (2c): Riemann–Lebesgue (`Lemma 7.7`) on $g_3\in L^1(\R^2)$ gives $\phi(z)^3\to0$, hence $\phi(z)\to0$; the strict
+    $|\phi|<1$ step and compact-annulus conclusion stay verbatim.
+  - (2d): unchanged, carries the definition $\norm\xi\le c_\xi:=c_U+c_U^2+1$ moved from (2c).
+  - (2e): uses $p_n\le nM_3$ from (2a) so $p_n,\hat p_n\in L^1\cap L^2(\R^2)$; $L^2$ inversion (`Theorems 7.4--7.5`)
+    and `Lemma 7.6` give $p_n(x)=(2\pi)^{-2}\int e^{-\mathrm iw\cdot x}\phi_n(w)\,dw$ a.e., bounded everywhere by
+    $\bar p:=I_{\rm FJ}/(2\pi)^2$.
+- Every named constant ($M_3, I_6, c_\xi, \delta_0, I_{\rm FJ}, \bar p, C_p^{\rm FJ}$) and numeric factor is identical.
+- Lean keeps the in-house Gaussian-mollifier proof as the alternate derivation (`LEAN_HANDOFF.md` §4.4, §11).

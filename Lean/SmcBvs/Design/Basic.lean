@@ -15,9 +15,8 @@ Status: PROVED (CP2, W2 assembly in `Design/LDes.lean`; v1.1 assembly in `Design
 
 * (L1) null event `𝓝_T` has probability one: `null_ae` (`hnull_ae` for `E2_of_net`).
 * (L2) `Gam Px` (= `Matrix.of (tr.corr n)`, `Gam_eq`) is PSD (`Gam_posSemidef`), `Gam_diag`, `variance_wzs`.
-* (L3) (P): `Edes_prob_sample`, `Edes_prob_sample5` (sample law `Measure.pi Px`), `Edes_prob_data`
-  (data law `tr.iidLaw n`, outer measure); union bound `hbd_prob`, scalar tails `tail_dir`, numeric `numeric_union`.
+* (L3) (P): `Edes_prob_sample` (sample law `Measure.pi Px`); union bound `hbd_prob`, scalar tails `tail_dir`, numeric `numeric_union`.
 * (P⁺) `E0_prob_sample`, `EdesPlus_prob_sample5`, `EdesPlus_prob_data`; (iv)′ `BR_E`, `BR_C_floor` (`Design/BR.lean`).
-* (L4) `ldes_window`, `ldes_truth` (with `DesConclusions` = L-DES v1.1 §3 (i)–(iii), (iv)′, (v); `Design/BR.lean`) and
+* (L4) `ldes_window` (with `DesConclusions` = L-DES v1.1 §3 (i)–(iii), (iv)′, (v); `Design/BR.lean`) and
   the bridge `SGq_of_mgf` (`SubGaussian.mgf_le` ⇒ `(SG_q)`, `Design/LDes.lean`).
 -/

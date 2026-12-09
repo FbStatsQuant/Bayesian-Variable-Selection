@@ -3,7 +3,7 @@ import SmcBvs.ThmD.Numeric
 import SmcBvs.Dist.Dist1
 import SmcBvs.Design.LDes
 import SmcBvs.Design.BR
-import SmcBvs.Scale.Basic
+import SmcBvs.Scale.Hellinger
 
 /-!
 # Proof of Theorem 1 (`PROOF.md` §3–§6; signed `THM1.md` C.4) and of its `n₀(M)` companion
@@ -142,15 +142,18 @@ theorem thm_th_dist_window (s : ℕ) (A cψ κbar : ℝ) (hA : 1 ≤ A) (hcψ : 
         ∑ j, thetaVec (DX X) ((tr.affine tr.α tr.σ).β n) j ^ 2 ≤ n * (16 * κbar / cψ) ∧
         NDAvg n (Xmat (DX X)) ((tr.affine tr.α tr.σ).S0 n) (cD (cψ / 8))
           (mcut n ((tr.affine tr.α tr.σ).p n) ((tr.affine tr.α tr.σ).S0 n).card
-            (capK n ((tr.affine tr.α tr.σ).p n)) t) := by
+            (capK n ((tr.affine tr.α tr.σ).p n)) t) ∧
+        ∀ (a : ℝ) (u : Fin ((tr.affine tr.α tr.σ).p n) → ℝ), supSize u ≤ 2 * s + ⌈32 * t / Real.log n⌉₊ →
+          ∫ x, (a + u ⬝ᵥ x) ^ 2 ∂((tr.affine tr.α tr.σ).Px n) ≤ 2 / n * ∑ i, (a + u ⬝ᵥ X i) ^ 2 := by
     intro X hX
-    obtain ⟨⟨-, hret, -, -, -⟩, -, -, ⟨-, hmu, -, hth, -⟩, -, -, hWc⟩ := hW.2 (DX X) hX
-    refine ⟨fun j hj => ?_, ?_, ?_, hWc _ _ t hS0' htM⟩
+    obtain ⟨⟨-, hret, -, -, -⟩, hE2, -, ⟨-, hmu, -, hth, -⟩, -, -, hWc⟩ := hW.2 (DX X) hX
+    refine ⟨fun j hj => ?_, ?_, ?_, hWc _ _ t hS0' htM, fun a u hu => E2_raw (hL2 n) (hvar n) hE2 a u
+      (supSize_le_qwin_O1 hA0 hM1 hn3 hM0s ht1 ht2 htM hu)⟩
     · have hj' : j ∈ retained (DX X) := by rw [hret]; exact Finset.mem_univ j
       exact (Finset.mem_filter.1 hj').2 hj
     · rw [hσ'] at hmu; linarith
     · rw [hσ'] at hth; linarith
-  have hmain := hDist n hn0s t ht1 ht2 (tr.affine tr.α tr.σ) hα' hσ' hp2 hpA hS0' _ hG
+  have hmain := hDist n hn0s t ht1 ht2 (tr.affine tr.α tr.σ) hα' hσ' hp2 hpA hS0' (hL2 n) _ hG
   -- Step 3: rate and level
   set u : ℝ := (n : ℝ) ^ (-(cH * M)) with hu
   have hu0 : 0 < u := Real.rpow_pos_of_pos hnR0 _
