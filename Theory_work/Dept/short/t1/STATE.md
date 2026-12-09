@@ -125,6 +125,10 @@ m samp}_n$ inside `def:B-fd`. Joint: (E), (C),
   (ND), $m_n(t)$, `rem:th-thresholds`, and the tools in A0c, A0d, A0i before l.815. Redirects T2 lists (later
   results): A0h l.~547–582 → main-text `thm:select`; `A4_cor2g_part1.tex` l.726, 760 → `A2:design`. T2 audits to
   read when pushed: `t2/audit/N1_cross.md`, `t2/audit/O5_A1_misspec_branch.md`.
+- 2026-12-08: T2's clause list and pinned-constants list for the joint tools recorded in `JOINT_CELL.md` (the working
+  contract of the joint cell). T2's condition accepted: Thm 2's Parts C–D go through unchanged apart from references.
+  Open point: A.4(c) versus `lem:B-score`(f). Hold on joint tools stands until T2's clause-by-clause comparison and
+  co-signature.
 
 ## Next
 1. HQ signature of CP-A; rulings D1–D4, Q1, Q5; the owner's decision on option O1 (transfer lemma).
