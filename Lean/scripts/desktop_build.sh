@@ -22,6 +22,12 @@
 # headroom (gave up waiting); 7 killed by the watchdog.
 set -uo pipefail
 
+# HQ order 2026-12-08: desktop Lean builds suspended. Refuses unless HQ re-enables them and SMC_DESKTOP_ENABLED=1.
+if [[ "${SMC_DESKTOP_ENABLED:-0}" != 1 ]]; then
+  echo "desktop_build: desktop disabled for SMC (HQ order); not starting. Set SMC_DESKTOP_ENABLED=1 only when HQ allows it."
+  exit 8
+fi
+
 LOCK="C:/Users/felip/BVS-wt/.lean-desktop-lock"      # shared by every SMC agent on this desktop (COMMON §7)
 AFFINITY=3F; START_MB=8192; KILL_MB=4096; POLL=30; MAXWAIT_MIN=60
 

@@ -127,6 +127,8 @@ work. Handbook: `POLICIES.md`.
   ~/Bayesian-Variable-Selection/_local/lean/owls_build.lock nice -n 10 taskset -c 70-79 lake env lean F.lean`.
 
 ### Desktop (quick iteration): DESKTOP-955G53S, 8 logical CPUs, 32 GB
+- **SUSPENDED (HQ order, 2026-12-08 night):** `desktop_build.sh` refuses to start unless `SMC_DESKTOP_ENABLED=1`,
+  to be set only when HQ allows desktop builds again.
 - The desktop runs T3 and every agent thread: a crash stops the company. **Every SMC Lean build or single-file
   check on the desktop goes through `Lean/scripts/desktop_build.sh`** (Git Bash): `build <targets>`, `lean <file>`,
   `guard`, `check`. It takes the shared lock `C:/Users/felip/BVS-wt/.lean-desktop-lock` (one build at a time for
