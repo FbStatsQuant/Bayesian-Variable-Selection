@@ -54,16 +54,18 @@ Total estimated in-house code: **~4,000–4,500 LOC** (Option A) across the modu
 |---|---|---|---|
 | 1 | `Thm4/Statement.lean` | §4.4 (`thm:smc`) defs & structures ONLY (100% sorry-free, sole `normalLaw`) | Signed/CP1 definitions |
 | 1 | `Thm4/GaussianLimit.lean` | `normalLaw = multivariateGaussian 0 Γ`, `A6:lemGauss` (Option A via `LevyConvergence`), CLT Taylor bounds (imports `Statement.lean` at integration, single `normalLaw`) | Wave 1 (Worker 1B) |
-| 1 | `Thm4/AnalyticHelpers.lean` | `A6:lemHoeff`, `Lem 9` triangle/iterates, `Part 2/Lem 10(B)` algebra, `Part 3` layer-cake, `Lem 1(a)–(b)` | Wave 1 (Worker 1C) |
+| 1 | `Thm4/AnalyticHelpers.lean` | `A6:lemHoeff`, `Lem 9` triangle/iterates, `Part 2/Lem 10(B)` algebra, `Part 3` layer-cake, `Lem 1(a)–(b)` | Integrated (`df86f2c5`, 614 LOC) |
 | 1.5 | `Thm4/AbstractFeynmanKac.lean` | Standalone abstract finite-state FK engine (`Lem 5`, `Lem 6`, `Part 1`, `Part 2`, `Lem 8–10`, `Part 3`, designed at `WorstCaseInstance` class generality from the start) | Wave 1.5 (Astra 2A-r2) |
 | 1.5 | `Thm4/AbstractStreamCore.lean` | Standalone adaptive categorical stream machine (`(M1)–(M3)`, `Lem 1(a)–(c)`, `Lem 12` Borel measurability) | Wave 1.5 (Astra 2B-r2) |
-| 1.5 | `Thm4/AbstractCltCore.lean` | Standalone SMC martingale CF CLT engine (`A6:e-Sigma`, Steps 1–5, pooled CLT, `LevyConvergence`) | Wave 1.5 (Astra 2C) |
-| 2A | `Thm4/WorstCaseCore.lean` | Standalone §A.7.14 worst-case 2-state family, coalescence `(1-1/N)^T`, sharpness & `T=1` lower bound | Wave 2A (CP Opus 2D) |
+| 1.5 | `Thm4/AbstractCltCore.lean` | Standalone SMC martingale CF CLT engine (`A6:e-Sigma`, Steps 1–5, pooled CLT, `LevyConvergence`) | Integrated (`2051ec5b`, 1,242 LOC) |
+| 2A | `Thm4/WorstCaseCore.lean` | Standalone §A.7.14 worst-case 2-state family, coalescence `(1-1/N)^T`, sharpness & `T=1` lower bound | Integrated (`224fa08c`, 1,063 LOC) |
 | 2A | `Thm4/ReversibilityCore.lean` | Standalone `Lemma 0` (backward sampler) + `Lemma 3` (reversibility) + `Lemma 4` (stationary recording) | Wave 2A (CP Opus 2E) |
-| 2B | `Thm4/RandomCalibCore.lean` | Standalone §A.7.12 disintegration & conditional law kernel, Part 5(a)–(c) fixed/random Borel–Cantelli, §A.7.13 guarded delivery | Wave 2B (Astra 2F) |
-| 2B | `Thm4/PosteriorOrderCore.lean` | Standalone §A.7.2 Lemma P bridge (`SmcBvs.Posterior.ClosedForm`) + `lexLT`/`modelGt` strict total order & `IsSuccMax` | Wave 2B (Astra 2G) |
+| 2B | `Thm4/RandomCalibCore.lean` | Standalone §A.7.12 disintegration & conditional law kernel, Part 5(a)–(c) fixed/random Borel–Cantelli, §A.7.13 guarded delivery | Integrated (`2be7852e`, 256 LOC) |
+| 2B | `Thm4/PosteriorOrderCore.lean` | Standalone §A.7.2 Lemma P bridge (`SmcBvs.Posterior.ClosedForm`) + `lexLT`/`modelGt` strict total order & `IsSuccMax` | Integrated (`4384daa9`, 369 LOC) |
 | 2B | `Thm4/ListCatCore.lean` | Standalone `List`-based `catIndex`/`catDraw`/`seqMap`/`drawOrder` uniform `1/m!` bijection law & joint Borel measurability | Wave 2B (Astra 2H) |
-| 2 | `Thm4/Positive.lean` | §A.7.2 `Lemma P`, §A.7.3 `Lemma 0` (backward sampler) | Planned |
+| 3A | `Thm4/Positive.lean` | §A.7.2 `Lemma P`, `hpmPost`, `Gbar`/`muT`/`GridSpace` bridge to `Statement.lean` | Wave 3A (Astra 3A) |
+| 3A | `Thm4/NormalBridge.lean` | Option A `normalLaw = multivariateGaussian`, `A6:lemGauss`, `sigmaMat = AbstractCLT.sigma`, pooled CLT bridge | Wave 3A (Astra 3B) |
+| 3A | `Thm4/RandomGuardBridge.lean` | Complete `thm_smc_guarded`, `Part 5(a)–(c)`, `thm_smc_random_calib_fixedN`, and `thm_smc_random_calib_asymp` reductions | Wave 3A (Astra 3C) |
 | 2 | `Thm4/StreamMachine.lean` | §A.7.1 `(M1)–(M3)`, §A.7.4 `Lemma 1(c)`, §A.7.12 `Lemma 12` measurability | Planned |
 | 2 | `Thm4/Structure.lean` | §A.7.5 `Lemma 2` (`P1`, `P2`, `P3`) | Planned |
 | 2 | `Thm4/Invariance.lean` | §A.7.6 `Lemma 3` (reversibility) & `Lemma 4` (stationary rounds & recording) | Planned |

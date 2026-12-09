@@ -39,3 +39,5 @@ import SmcBvs.Thm4.Proof
 import SmcBvs.Thm4.AnalyticHelpers
 import SmcBvs.Thm4.AbstractCltCore
 import SmcBvs.Thm4.RandomCalibCore
+import SmcBvs.Thm4.PosteriorOrderCore
+import SmcBvs.Thm4.WorstCaseCore
