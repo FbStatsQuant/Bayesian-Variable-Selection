@@ -1,40 +1,55 @@
 # Corollary 2G, Part I: Lean delta and Lean sketch for commit 2 (R1–R3)
 
-Lead theorist, 2026-12-09, **v3.1** (v3 + the review response of §0). Paper text: `Manuscript/jrssb_draft/appendix/A4_cor2g_part1.tex` in the working
-tree (commit 2 = commit 1 + R1–R3 + the fixes of `REVIEW_C1_PART1.md` and `REVIEW_C2_LINECHECK.md`); `R_draft.tex`
-is the earlier unit form. Lean names and spans are those of `LEAN_MAP.md` (tree at tag `lean-cor2g-original`).
-This pod edits nothing under `Lean/`. Lean signatures are sketches in the style of the present files; they have
-not been compiled.
+Lead theorist, 2026-12-09, **v4**. Paper text: `Manuscript/jrssb_draft/appendix/A4_cor2g_part1.tex` at commit 2
+(`d4a8c039`). Lean names and spans are those of `LEAN_MAP.md` (tree at tag `lean-cor2g-original`). This pod edits
+nothing under `Lean/`. Lean signatures are sketches in the style of the present files; **none has been compiled**.
 
-v3 answers `REVIEW_LEAN_SKETCH.md` (Astra, on v1: six blocking findings on the module split, the selection
-interface and the witness arities). Its facts about the frozen tree that I spot-checked myself: `RedSetting`
-takes the draw type `Dr` and `DesFacts.D8` quantifies over draws (Dist 964, 1049, 3171); `good` uses the
-level-specific `deltaE3 … t` (Dist 1149); `ThetaEps`/`Keps` take `(ε s A ϰ)`/`(ε s A cψ ϰ)` (Select 2931–2937);
-`TS.chi_trunc`, `floor_of`, `D6_of`, `gramE2_of`, `D1_upper`, `D1_lower`, `proj_nested_pyth` exist; the import
-order is Defs → {Tools, Thresholds, Dist, Select} → Bridge → {DistInst, SelInst} → {PostResid, SelResid}. The
-rest of that review's inventory (§8) is taken over as reported, not re-verified by me.
+v4 answers `REVIEW_LEAN_SKETCH_V3.md` (blocking B1–B4, non-blocking N1–N3); v3 answered `REVIEW_LEAN_SKETCH.md`.
+Both responses are in §0. For v4 I checked by grep in the frozen tree every declaration and line this note newly
+relies on: `RedSetting` and its fields `hpA, hS0, hmbar1, hmbar2` (Dist 964–999), `Jbig` (Dist 1026), `DesFacts`
+(Dist 1040), `Lem22T1.E0_E3` (Dist 1501), `window` (Dist 3171); `P1Par` (Dist 43); `SelPar`, `SelPar.Valid`
+(Select 37–62), `P1SelAt` (Select 1054–1170), `P1SelInputs` (1175), `Stand` (1198), `notExc` uses (3162, 3224,
+3233), `four_vk_Cst_lt`, `signal_const_lt` (403, 407), `log_rN` (1939; callers 2886, 2913); `toP1Par` (SelResid
+379); `lemBHyp_holds`, `sphereNetHyp_holds`, `corrPosDefHyp_of_cp`, `P1DistInstantiation`, `P1SelInstantiation`,
+`selInputsOf` (Bridge 59, 106, 188, 206, 222, 237); `mkRed`, `excF`, `PostFacts.D8` and its use (DistInst 144, 135,
+209, 907); `post_le_of` (SelInst 252); `lemE3_ii_consequences` (Tools 592–599); the present import lines of all
+`Part1/*.lean`. The inventory of §8 is still the first reviewer's, not re-verified by me.
 
-Order: §0 review response; §1 LEAN-DELTA; §2 the new lemmas, as Lean should prove them; §3 the `n ≥ n_*`
-conditions; §4 layering and parallel work split; §5 what does not change; §6 existing lemmas that stay; §7 points
-to check; §8 inventory by frozen location; §9 budget and final verification.
+Order: §0 review responses; §1 LEAN-DELTA; §2 the new lemmas, as Lean should prove them; §3 the `n ≥ n_*`
+conditions; §4 files, imports and parallel work split; §5 what does not change; §6 existing lemmas that stay;
+§7 points to check; §8 inventory by frozen location; §9 budget and final verification.
 
-## 0. Review response (`REVIEW_LEAN_SKETCH.md`, on v1 at `0ef12105`)
+## 0. Review responses
 
-Every blocking finding is resolved by a change of this note; none is dismissed as inapplicable. Nothing here has
-been compiled, so "resolved" means the note now states an interface that does not have the reported defect.
+### 0.1 `REVIEW_LEAN_SKETCH.md` (on v1 at `0ef12105`); statuses as re-checked in `REVIEW_LEAN_SKETCH_V3.md`
+
+"Resolved" means the note states an interface without the reported defect; nothing has been compiled. The
+re-check found findings 3, 4, 6, 7, 8, 10 resolved and 1, 2, 5, 9 partly; the remainders are B1–B4, N1, N3 of §0.2.
 
 | # | Finding | Status | Where, and what changed |
 |---|---|---|---|
-| 1 | BLOCKING. A core record cut at `sy2_eq` still needs posterior draws: `RedSetting` takes `Dr`, `des` returns `DesFacts` with `D8` over draws | Resolved | §2.2. The data and the proofs are both split: `RowSetting`/`RowDesFacts`/`P1CoreInputs` (no `Dr`, no `D8`) and a draw layer (`RedSetting`, `DesFacts` = row facts + `D8`, `P1DistInputs`). One concrete row constructor and one proof of its inputs; `inputs_mkRed` = that proof + `PostFacts`; `window` takes `D8` from the draw layer. |
-| 2 | BLOCKING. Import cycles in the split; no link from the core Bayes factors to `P1SelAt` | Resolved | §4: a Base layer below Core holds `P1Par`, `toP1Par`, the row definitions, `supJ`, the `Ksel` family, `sum_tail_le_Ksel`, one `rpow_sum_le`; a RowInst layer sits below DistInst and SelInst; the shared signatures are frozen first (track B). §2.5 "Interface": `P1SelAt` is rebuilt on the row setting, or an explicit adapter supplies the BF identity, equality of measures, the good event at `log n`, the same `UpsK` and the cap inclusion of `post_le`. |
+| 1 | BLOCKING. A core record cut at `sy2_eq` still needs posterior draws: `RedSetting` takes `Dr`, `des` returns `DesFacts` with `D8` over draws | Partly at v3; completed in v4 | §2.2: row layer (`RowSetting`, row-only `DesFacts`, `P1CoreInputs`) and draw layer (`RedSetting`, `P1DistInputs`). v3 lost four standing bounds and gave the density proof no (D8): see B1, B2 in §0.2. |
+| 2 | BLOCKING. Import cycles in the split; no link from the core Bayes factors to `P1SelAt` | Partly at v3; completed in v4 | §4.1 (one file per declaration, import lists) and §2.5 (one selection record over the row setting). v3 left `toP1Par`'s argument types in Select and offered two selection representations: see B3, B4. |
 | 3 | BLOCKING. The selection witness changes arity (`exp ρ_w` needs `κbar`; `C_𝔮` needs `s`), and Bridge hard-codes the call | Resolved | §2.5 "Witnesses": new `ThetaEps (ε s A cψ κbar ϰ)`, `Keps (ε s A cψ κbar ϰ)`, one `Keps` for both clauses, chosen after `κbar` and before `c_w`; the declarations to update are listed (`tail_le_third`, `bad_prob`, `good_bound`, `cor2g_part1_select_reduced`, Bridge 397 and 431–505). §1.3, row "§3.5", is marked RESTATED for this reason. |
-| 4 | BLOCKING. Lemma U: `Jn` was free; `signal` must be instantiable and keep the missing coordinate | Resolved | §2.5: `Jn` is the explicit filter of `S0` (or the scalar inequality, as in the stated `lemU`); every field is `∀ D ∈ Gn I`; `(n : ℝ)/2`; both `S.card ≤ m` and `(S \ S0).card ≤ js …` are kept. "Proving `signal`" follows the reviewer's recipe (projection witness and coordinate identity of `D6_of`, explicit `w` and the `E₂(q)` step of `gramE2_of`, then `floor_of`); `ridge_up` from `D1_lower` with (WF), `Q_ge_RS` from `D1_upper`, `NS_le_Pe` from `proj_nested_pyth`; `under_bound`, `super_bound` reworked for the sum form; `BetaMinAt` identifies `Jn = S0`. |
-| 5 | BLOCKING. The good event must keep the level-specific design tolerance; quantifiers of Lemma 2.2 to be pinned | Resolved | §2.3: `good t` uses `deltaE3 … t` (the v1 text had `δ_n`; that was my error, the paper has $\mathcal E_3(q,t)$); (E3′) only for `S0 ⊆ S`, `S.card ≤ q`; ranges bound in (N2′), (E5′); the chain `Pe ≤ WT + h_n ≤ C_N(…)`; `0 < b`, `2b ≤ b̄`; empty sets; the consequence `nu/(2b+Q) ≤ (1+eps3Star)/2`; the density consumers to migrate; `propXw` inserts `V ≤ UpsK` and adds the two complements. |
+| 4 | BLOCKING. Lemma U: `Jn` was free; `signal` must be instantiable and keep the missing coordinate | Resolved (v3) | §2.5: the strong set is the explicit filter of `S0` (`lemU` takes the scalar inequality); `(n : ℝ)/2`; both `S.card ≤ m` and `(S \ S0).card ≤ js …`; `signal` by the reviewer's recipe (`D6_of`, `gramE2_of`, `floor_of`); `ridge_up`, `Q_ge_RS`, `NS_le_Pe` from `D1_lower`, `D1_upper`, `proj_nested_pyth`; `under_bound`, `super_bound` reworked; `BetaMinAt` gives `Jn = S0`. The placement of the fields in the record is settled by B4. |
+| 5 | BLOCKING. The good event must keep the level-specific design tolerance; quantifiers of Lemma 2.2 to be pinned | Partly at v3; completed in v4 | §2.3: `good t` uses `deltaE3 … t` (the v1 text had `δ_n`; my error); ranges bound in every item; the chain `Pe ≤ WT + h_n ≤ C_N(…)`; `0 < b`, `2b ≤ b̄`; `nu/(2b+Q) ≤ (1+eps3Star)/2`; consumers to migrate; `propXw`. v3 omitted the standing inputs of Lemma 2.1 and the concrete (E0) projections: see B1, N1. |
 | 6 | BLOCKING. The optional two-family route gives `9e^{-t}`, `9/n`, `27/ε`, not the paper's bounds | Resolved | §6: the option is withdrawn. `lemSC_tail` may stay only as an unused theorem. |
 | 7 | Non-blocking. SC(c) from `lemSC_trunc_mgf` is valid | Taken | §2.1: binder `hvk : 1 ≤ ϰ`; `SphereNetHyp.half`; Route A helper `TS.chi_trunc`; hints for (1.1). Track T can start at once. |
 | 8 | Non-blocking. Complete the superset signatures and the threshold table | Taken | §2.4: common binders, `jbar`, count by `card_powersetCard`, exported measurability, nonnegativity and both moment forms, `C_𝔮 r ≤ 1` from (e). §3: `eps3Star`, the form of `NII`, radius from (c) and (a). |
-| 9 | Non-blocking. Declaration inventory and labels | Taken | §1 rows corrected (`lem3_1_prob` RESTATED, `lemSC_trunc_mgf` KEPT under Route B, qualified names); §8 reproduces the reviewer's inventory by frozen location. |
+| 9 | Non-blocking. Declaration inventory and labels | Partly at v3; completed in v4 | §1 rows corrected; §8 reproduces the reviewer's inventory. The `log_rN` conflict and the margin lemmas are fixed by N3. |
 | 10 | Non-blocking. Line budget and final verification | Taken | §9: relocation separated from new proof (about 1,700–2,400 new, 1,200–1,600 relocated); compare `Statement.lean` and `Proof.lean` with the tag directly; `check.sh` FINAL. |
+
+### 0.2 `REVIEW_LEAN_SKETCH_V3.md` (on v3 at `b835c6a6`)
+
+| # | Finding | Status in v4 | Where, and what changed |
+|---|---|---|---|
+| B1 | Restore `hpA`, `hS0`, `hmbar1`, `hmbar2` in the row record; explicit `CondI`/`P1CoreInputs` arguments for `lem2_1`, `lem2_2`; derive `S0 ∈ Omw` in (E0) | Resolved | §2.2: `RowSetting` lists the five standing bounds of Dist 970–974. §2.3: both lemmas take `(hI : CondI P n) (I : P1CoreInputs P n X)`; `E0_S0` is derived from `hS0`, `hmbar1` and `2s ≤ n` of (a), as at Dist 1757–1765. |
+| B2 | No field returned (D8) to the density proof | Resolved | §2.2 "Draw layer": `P1DistInputs` has the field `D8` with the signature of `PostFacts.D8` (DistInst 209), filled by `hPF.D8`; `window` calls it with `E0_E3` at the envelope tolerance. `DesFacts` is row-only; there is no second, richer facts type. `piw`, `GS` stay definitions on the draw data. |
+| B3 | Imports not acyclic (`toP1Par`'s argument types live in Select; Bridge adapters needed below Bridge; RowInst against DistInst); declarations assigned to two files | Resolved | §4.1: one file per declaration and the import list of every file. `SelPar`, `SelPar.Valid`, `toP1Par` move to Base with `P1Par`; the three adapters move to a new `Adapters` below Bridge and RowInst; the concrete row quantities move from DistInst to RowInst, and DistInst imports RowInst (never the converse); `CondI` is defined in Base and `exists_nI` proved in Thresholds. §4.2 gives each track its prerequisites, with PostResid after the density constructor. |
+| B4 | Two selection representations offered; `notExc`, the model family of `post_le`, validity for `toP1Par` | Resolved | §2.5: **one** representation: `P1SelAt pp hv n p S0 m μ bj` contains a row setting indexed by the same `μ, p, S0, m` and its `P1CoreInputs`; extra fields are premised on `X.good (Real.log n) D` (no reference to the record under construction); `Gn` is derived. `notExc` is kept as a field. `post_le` keeps the size-only family `P1Sel.Omw p m` in its premise and is stated for the common `X.ell`; `under_bound` is proved for all models with `S.card ≤ m`. `hv` is threaded through `NII`, `Stand`, `P1SelInputs`, `P1SelInstantiation`, `selInputsOf`. |
+| N1 | Name the concrete (E0) and Lemma 3.1 projections | Taken | §2.2 "Concrete side": `mkRow_E0` from `lemE3_ii_consequences` gives `EdesPlus`, `pret D = tr.p n` and `FW … (p1_g0 cψ)`; the abstract `Lem22` keeps `E0_E3 : X.E3 (P.dn n) ω`. |
+| N2 | Exact whitening equality; a single `ϰ` binder; `(n : ℝ) - 1` | Taken | §2.1: track T publishes `WT (S0 ∪ J) = WT S0 + WJ J` for disjoint `J` and `WJ_le_WT` follows by nonnegativity; `lemSC_crit_mgf` has the one binder `hvk : 1 ≤ varkappa` in place of the old `0 ≤ varkappa`; scale identities use `((n : ℝ) - 1)` (§2.5). |
+| N3 | Inventory conflicts: `log_rN`; margin lemmas after deleting `ccp`; where `C_R` occurs | Taken | §1.3 and §8: `log_rN` is KEPT (callers at Select 2886, 2913); `four_vk_Cst_lt`, `signal_const_lt` are retargeted to `cc` through `c0_le_c0max`, `c0max_lt_cc`. §5, §7: `C_R` is absent from the witnesses but occurs in (E0), the projection bound and the radius check, not "in thresholds only". |
 
 ## 1. LEAN-DELTA
 
@@ -98,7 +113,7 @@ the file before commit 2 (prefix `A4:`); the last column gives the new paper ite
 | (S6), $J^{\rm samp}_n$ | `Jsamp`, `S6` | Select 1676–1721 | REMOVED, except its last line ($J_n=S_0$ under A7′(b)), KEPT | Lemma 3.1 |
 | Lemma 3.2 | `upsTerm`, `Ups`, `lem3_2` | Select 1722–1862 | MERGED into `lemSup_a` | Lemma Sup(a) |
 | Lemma 3.3(a) | `term_bound`, `Ups_measurable`, `lem3_3a` | Select 1863–1938, 2159–2381 | MERGED into `lemSup_b` | Lemma Sup(b) |
-| Lemma 3.3(b) | `log_rN`, `log_qn`, `log_Cq`, `log_CqrN_le`, `lem3_3b`, `CqrN_le` | Select 1939–2158 | REMOVED: replaced by $\mathfrak q_n^{ϰ}\le C_𝔮r_{n,ϰ}$ (two lines). `rN_pos`, `rN_le_one`, `inv_sq_le_rN` KEPT (re-proved from (e)) | Sup(b), "The base" |
+| Lemma 3.3(b) | `log_qn`, `log_Cq`, `log_CqrN_le`, `lem3_3b`, `CqrN_le` (`log_rN` at 1939 is KEPT: `lem3_5_tail` calls it) | Select 1939–2158 | REMOVED: replaced by $\mathfrak q_n^{ϰ}\le C_𝔮r_{n,ϰ}$ (two lines). `rN_pos`, `rN_le_one`, `inv_sq_le_rN` KEPT (re-proved from (e)) | Sup(b), "The base" |
 | Lemma 3.3(c) | `lem3_3c` | Select 2382–2423 | RESTATED: $4eK_{s_0,j_1}Θ^{-1/2}$ → $16e^{ρ_w}K_{s_0,k}Θ^{-2/3}$, at the level $(C_𝔮r_{n,ϰ})^{k+1}$ | Sup(c) |
 | (U2), (U3) | `U2`, `U3`; D1/D5 instances | Select 2424–2696; SelInst 383–519 | REMOVED; NEW `lemU` | Lemma U |
 | Lemma 3.5 | `lem3_5`, `lem3_5_tail` | Select 2697–2923 | RESTATED: general $κ_n$ → $n^{-2}$ built in, for $\mathcal U=\{S\in Ω^w:J(S)\cap J_n\neq\emptyset\}$; the exponent computation of the tail is unchanged | Lemma 3.5 |
@@ -121,9 +136,10 @@ Proof: half-net (`SphereNetHyp.half`, as at Tools 1753), `lemSC_cumulant` at `θ
 `√(2ϰx)`: exponent `−2x + x + 3b³(2x/ϰ)^{3/2}/√n`. The "Truncation" paragraph of the present proof of `lemSC_tail`
 is the same argument with a cruder exponent and can be adapted.
 
-(c) NEW `lemSC_crit_mgf`. Hypotheses as `lemSC_trunc_mgf` up to `hDq`, then
+(c) NEW `lemSC_crit_mgf`. Hypotheses as `lemSC_trunc_mgf` up to `hDq`, with its binder `(hvk : 0 ≤ varkappa)`
+(Tools 1487) **replaced** by `(hvk : 1 ≤ varkappa)` (one binder; the old premise is derived locally), then
 ```
-(hd : 1 ≤ d) (hvk : 1 ≤ varkappa) {R : ℝ} (hR0 : 0 ≤ R) (hRd : 4 * (d : ℝ) ≤ R ^ 2)
+(hd : 1 ≤ d) {R : ℝ} (hR0 : 0 ≤ R) (hRd : 4 * (d : ℝ) ≤ R ^ 2)
 (hRn : 16 * bSC L K * R ≤ Real.sqrt n) :
 ∫⁻ D, (if W D ⬝ᵥ W D ≤ R ^ 2 then ENNReal.ofReal (Real.exp ((W D ⬝ᵥ W D) / (2 * varkappa))) else 0) ∂(P n)
   ≤ ENNReal.ofReal (2 * Real.exp (24 * bSC L K ^ 3 * R ^ 3 / Real.sqrt n)
@@ -140,31 +156,43 @@ Two routes; the Lean pod chooses.
   `SmcBvs.TS.chi_trunc`, `ThmS/FD/Chi.lean` 83, with the identity projector and `τ = 4R²`).
 
 (1.1) NEW, small. For `IsWhitenedBlock tr n Dset.card Dset Λ` and `… Λ'` on the same `Dset`:
-`scoreSum … Λ' D = O *ᵥ scoreSum … Λ D` with `O` orthogonal (`O = Λ' Λ⁻¹`, `O Oᵀ = Λ' Corr(x_D) Λ'ᵀ = 1`). Form
-used: for disjoint `J`, `S₀`: `‖W_{S₀∪J ∣ S₀}‖² ≤ ‖W_{S₀∪J}‖²`, because `(u_{S₀}, u_{S₀∪J∣S₀})` is a whitened block of
-full dimension in `S₀ ∪ J` (`stackBlock_dim`, `stackBlock_whitened`; reindex the square map by `Dset.equivFin`;
-`eval_stack_left/right` and the componentwise score equalities are in `lemPR`). It must hold for every data
-set, empty components included.
+`scoreSum … Λ' D = O *ᵥ scoreSum … Λ D` with `O` orthogonal (`O = Λ' Λ⁻¹`, `O Oᵀ = Λ' Corr(x_D) Λ'ᵀ = 1`), for every
+data set, empty components included (`stackBlock_dim`, `stackBlock_whitened`; reindex the square map by
+`Dset.equivFin`; `eval_stack_left/right` and the componentwise score equalities are in `lemPR`). Track T publishes
+the concrete corollary, the paper's (1.1): for `Disjoint J (tr.S0 n)`,
+`WTF D (tr.S0 n ∪ J) = WTF D (tr.S0 n) + WJF D J` (with `WTF D ∅ = 0`). The input field `WJ_le_WT` of §2.2 follows
+from it by `WT_nn`.
 
 ### 2.2 Settings and inputs: a row layer and a draw layer
 
-`RedSetting` takes the draw type and `DesFacts` contains (D8), a statement about draws, so the shared part cannot
-be a prefix of `P1DistInputs`. Split both the data and the proofs:
+**Row setting.** The present `RedSetting` (Dist 964–999) carries the draw type, and selection needs the measure,
+dimension, support and cap to be those of its own statement. The shared record is therefore indexed by them and
+has no draw data:
+```
+structure RowSetting (P : P1Par) (n : ℕ) (Ω : Type*) [MeasurableSpace Ω]
+    (μ : Measure Ω) (p : ℕ) (S0 : Finset (Fin p)) (mbar : ℕ) where
+  hp2    : 2 ≤ p
+  hpA    : (p : ℝ) ≤ (n : ℝ) ^ P.A
+  hS0    : S0.card ≤ P.s
+  hmbar1 : P.s ≤ mbar
+  hmbar2 : (mbar : ℝ) ≤ P.cw * Real.log n
+  w      : ℕ → ℝ
+  Dd Q Pe chi2 Lk cr eMe ctr WT WJ : Ω → Finset (Fin p) → ℝ
+  sy2 e2 sE eb mu2 th2 : Ω → ℝ
+  E3     : ℝ → Ω → Prop
+  exc    : Ω → Prop
+```
+These are the fields of the present `RedSetting` before `post`, in the same order, with `μ, p, S0, mbar` turned
+into parameters. The five standing bounds are those of Dist 970–974; `deltaE3_le` (Dist 1199) needs `hpA` and
+`card_union_le_q` (Dist 1536) needs `hS0`, `hmbar1`, `hmbar2`. Reducible accessors `RowSetting.μ`, `.p`, `.S0`,
+`.mbar` (returning the parameters) keep the present dot notation. The derived definitions `s0, b, nu, ell, Omw,
+BF, Jbig` (Dist 1006–1028) and `xd` (restated, §2.3) move with the record; `piw` and `GS` (Dist 1019–1021) stay
+with the draw data.
 
-- **Row layer** (no `Dr`): `RowSetting P n Ω` with `μ, p, S0, mbar, hp2`, the row quantities (`w, Dd, Q, sy2, sE,
-  eb, e2, mu2, th2, Pe, Lk, cr, eMe, ctr, WT, WJ, chi2, E3, exc`), and the derived `s0, b, nu, ell, BF, Omw, Jbig`.
-  `RowDesFacts` = `DesFacts` without `D8` (`noexc`, `DG`, `D10`, `E`, `C`, `PRT`, `PRJ` and the cap fact).
-  `P1CoreInputs` = the fields of `P1DistInputs` from `E3prob` to `sy2_eq`, with `des` returning `RowDesFacts` and
-  with the three changes below.
-- **Draw layer** (density only): `RedSetting` extends `RowSetting` by `Dr`, `post`, `mdl, vD, chiD, GS, muErr, dH`;
-  `DesFacts` = `RowDesFacts` + `D8`; `P1DistInputs` = `P1CoreInputs` + `post_out … dH_nn`. `window` (Dist 3171) takes
-  `D8` from this projection.
-- One concrete constructor of the row setting on `Ω = Data n p` and one proof of `P1CoreInputs` for it (from the
-  design, residual and score hypotheses); `inputs_mkRed` = that proof + `PostFacts` (`postFacts_holds` unchanged).
-  Selection uses the same concrete row setting, so `CoreIn`, `good_unfold`, `good_compl_le`, `tier1_part`,
-  `coreIn_Xr` and the `Unit` draw space of SelResid go.
-
-In `P1CoreInputs`, replace `SCbT`, `SCbJ`, `SCcJ` by
+`DesFacts P n X δ ω` becomes row-only: the present fields `noexc`, `DG`, `D10`, `E`, `C`, `PRT`, `PRJ` (Dist
+1040–1048), without `D8`. `P1CoreInputs P n X` (a `Prop`, `X : RowSetting …`) has the fields of the present
+`P1DistInputs` from `E3prob` to `sy2_eq` (Dist 1056–1105), with `des` returning the row-only `DesFacts` and
+`SCbT`, `SCbJ`, `SCcJ` replaced by
 ```
 SCnetT : ∀ T, 1 ≤ T.card → T.card ≤ P.q n → ∀ x, 0 < x → Real.sqrt (2*x) ≤ Real.sqrt n / (4*P.bS) →
   X.μ {ω | 8 * P.vk * x < X.WT ω T}
@@ -176,37 +204,83 @@ SCcritJ : ∀ J, Disjoint J X.S0 → 1 ≤ J.card → J.card ≤ X.mbar → ∀ 
 WJ_le_WT : ∀ ω J, Disjoint J X.S0 → X.WJ ω J ≤ X.WT ω (X.S0 ∪ J)
 ```
 (`WT`, `WJ` are squared norms, as now; `WJ ω J` is the **residual** score $\|W_{S_0∪J∣S_0}\|^2$, written
-$\mathsf W_{J\mid S_0}$ in the paper, not the full score `WT ω J`.) The concrete side replaces `SCbT_of`, `SCcJ_of`,
-drops `SCbJ_of`, and adds the comparison; `WJF_meas`, `WTF_empty`, `D10F`, `PRT_of`, `PRJ_of`, `exists_nA` stay.
+$\mathsf W_{J\mid S_0}$ in the paper, not the full score `WT ω J`.)
+
+**Draw layer (density only).**
+```
+structure RedSetting (P : P1Par) (n : ℕ) (Ω : Type*) [MeasurableSpace Ω] (Dr : Type*) [MeasurableSpace Dr]
+    (μ : Measure Ω) (p : ℕ) (S0 : Finset (Fin p)) (mbar : ℕ) extends RowSetting P n Ω μ p S0 mbar where
+  post : Ω → Measure Dr
+  mdl  : Dr → Finset (Fin p)
+  vD   : Dr → ℝ
+  chiD muErr dH : Ω → Dr → ℝ
+structure P1DistInputs (P : P1Par) (n : ℕ) (X : RedSetting P n Ω Dr μ p S0 mbar) : Prop where
+  core : P1CoreInputs P n X.toRowSetting
+  -- the present fields `post_out` … `dH_nn` (Dist 1107–1126), unchanged
+  D8 : ∀ (δ : ℝ) (ω : Ω), δ ≤ 1 / 8 → X.E3 δ ω → ∀ d : Dr, X.mdl d ∈ X.Omw →
+         X.dH ω d ^ 2 ≤ (X.vD d - 1) ^ 2 + (X.eb ω ^ 2 + X.muErr ω d / n) / 2
+```
+`D8` has the signature of `PostFacts.D8` (DistInst 209) and is filled by `hPF.D8`, as `DesFacts.D8` is filled at
+DistInst 907. In `window` (Dist 3171), `T1.E0_des.D8 d hd` becomes `I.D8 (P.dn n) ω hδ T1.E0_E3 d hd`, with
+`E0_E3 : X.E3 (P.dn n) ω` at the envelope tolerance (Dist 1501) and `hδ : P.dn n ≤ 1/8` from (b).
+
+**Concrete side (RowInst, DistInst).** `mkRow P tr n mbar hp2 hpA hS0 hm1 hm2 μ :
+RowSetting P n (Data n (tr.p n)) μ (tr.p n) (tr.S0 n) mbar` is the row part of the present `mkRed` (DistInst 144),
+built from `QF, DdF, PeF, chi2F, LkF, crF, eMeF, ctrF, WTF, WJF, sy2F, e2F, sEF, mu2F, th2F, excF, wF` (DistInst
+66–140). `coreInputs_mkRow : P1CoreInputs P n (mkRow …)` is the row part of `inputs_mkRed` (DistInst 862–960), with
+the new `SCnetT`, `SCcritJ`, `WJ_le_WT` in place of `SCbT_of`, `SCbJ_of`, `SCcJ_of`; `WJF_meas`, `WTF_empty`, `D10F`,
+`PRT_of`, `PRJ_of`, `exists_nA` move with it. `mkRed := { toRowSetting := mkRow …, post := …, … }`, and
+`inputs_mkRed` = `coreInputs_mkRow` + `PostFacts` (including `D8`); `postFacts_holds` is unchanged. Selection uses
+the same `mkRow`, so `CoreIn`, `good_unfold`, `good_compl_le`, `tier1_part`, `coreIn_Xr` and the `Unit` draw space
+of SelResid go.
+
+The concrete design conclusions that the abstract (E0) does not carry are published once, next to `mkRow`:
+```
+theorem mkRow_E0 … {δ : ℝ} (hδ : δ ≤ 1 / 8) {D} (hE : (mkRow …).E3 δ D) :
+    EdesPlus tr (P.q n) n D ∧ pret D = tr.p n ∧ FW (Xmat D) (P.q n) (p1_g0 P.cψ)
+```
+from `lemE3_ii_consequences` (Tools 592–599). It supplies the weak floor for `ridge_up` and `E₂(q)` for `signal`
+(§2.5) without putting design matrices into the abstract setting.
 
 ### 2.3 Good event, Lemmas 2.1 and 2.2
 
+Throughout, `X : RowSetting P n Ω μ p S0 mbar`; every theorem takes `(hI : CondI P n) (I : P1CoreInputs P n X)`
+explicitly (the threshold predicate contains none of the sample quantities; those come from the five standing
+bounds of `X`).
+
 - The event keeps the **level-specific** design clause, as in the paper ($\mathcal E_3(q,t)$) and in the present
-  `good`: `good t ω := X.E3 (deltaE3 P.L n X.p (P.q n) t) ω ∧ X.N1 t ω ∧ X.ST t ω`, with
-  `ST t ω := ∀ T, 1 ≤ T.card → T.card ≤ P.q n → X.WT ω T ≤ 8 * P.vk * xd T.card t` and
-  `xd d t := d * (Real.log (5 * X.p) + 1) + t`. `SJ` leaves the event. Uniform design consequences come from
+  `good` (Dist 1149): `X.good t ω := X.E3 (deltaE3 P.L n X.p (P.q n) t) ω ∧ X.N1 t ω ∧ X.ST t ω`, with
+  `X.ST t ω := ∀ T, 1 ≤ T.card → T.card ≤ P.q n → X.WT ω T ≤ 8 * P.vk * X.xd T.card t` and
+  `X.xd d t := d * (Real.log (5 * X.p) + 1) + t`. `SJ` leaves the event. Uniform design consequences come from
   `deltaE3_le` and `E3mono`, as now.
-- `lem2_1 : 1 ≤ t → t ≤ (Real.log n)^2 → X.μ {ω | ¬ X.good t ω} ≤ ENNReal.ofReal (7 * Real.exp (-t))`.
+- `theorem RowSetting.lem2_1 (hI) (I) {t : ℝ} (ht1 : 1 ≤ t) (ht2 : t ≤ (Real.log n)^2) :
+  X.μ {ω | ¬ X.good t ω} ≤ ENNReal.ofReal (7 * Real.exp (-t))`.
   Count `1 + 4 + 2/(e−1)`: the `5^d` of `SCnetT` cancels against `exp(−d log(5p))`, and the factor 2 is
-  `e^{ϱ_n} ≤ 2` (condition (c)); `xd d t ≤ C_R²(log n)²/12`, so `√(2 xd) ≤ C_R log n ≤ √n/(4b)` and
+  `e^{ϱ_n} ≤ 2` (condition (c)); `X.xd d t ≤ C_R²(log n)²/12` uses `hpA`, so `√(2 xd) ≤ C_R log n ≤ √n/(4b)` and
   `9b³ xd^{3/2}/√n ≤ ϱ_n`.
-- `lem2_2`, on `good t`, for **all** `1 ≤ t ≤ (log n)²`:
-  - (E0): `RowDesFacts`, and `∀ T, 1 ≤ T.card → T.card ≤ q → WT ω T ≤ C_R²(log n)²`;
-  - (E1′): as now;
-  - (N2′): `∀ T, 1 ≤ T.card → T.card ≤ q → Pe ω T ≤ WT ω T + h_n ∧ WT ω T + h_n ≤ C_N (T.card * log n + t)`;
-  - (N3′): as now;
-  - (E2′): `1/2 ≤ sy2 ω ∧ sy2 ω ≤ 2(M_E+1)`, hence `0 < b ω ∧ 2 * b ω ≤ b̄`;
-  - (E3′): `∀ S, X.S0 ⊆ S → S.card ≤ q → N(1 − ε₂ t) ≤ Q ω S`, `ε₂ t ≤ 1/2`, and the consequence
-    `nu / (2 * b ω + Q ω S) ≤ (1 + eps3Star n) / 2`;
-  - (E5′): `∀ J, Disjoint J S0 → 1 ≤ J.card → J.card ≤ mbar → WJ ω J ≤ 8ϰ xd (s0 + J.card) t ∧
-    chi2 ω J ≤ WJ ω J + h_n`.
+- `theorem RowSetting.lem2_2 (hI) (I) {t : ℝ} (ht1 : 1 ≤ t) (ht2 : t ≤ (Real.log n)^2) {ω} (hω : X.good t ω) :
+  X.Lem22 t ω`, where the structure `Lem22` (replacing `Lem22T1` and the tier-2 part that no longer needs (2.1)) has
+  - `E0_E3 : X.E3 (P.dn n) ω`; `E0_des : DesFacts P n X (P.dn n) ω`; `E0_S0 : X.S0 ∈ X.Omw` (from `hS0`, `hmbar1`
+    and `2s ≤ n` of (a), as at Dist 1757–1765); `E0_W : ∀ T, 1 ≤ T.card → T.card ≤ P.q n → X.WT ω T ≤ C_R²(log n)²`;
+  - (E1′): `E1a`, `E1b`, `E1c`, as now;
+  - (N2′): `N2a : ∀ T, 1 ≤ T.card → T.card ≤ P.q n → X.Pe ω T ≤ X.WT ω T + h_n` and
+    `N2 : … → X.Pe ω T ≤ P.CN * (T.card * Real.log n + t)`;
+  - (N3′): `N3`, as now;
+  - (E2′): `E2a : 1/2 ≤ X.sy2 ω`, `E2b : X.sy2 ω ≤ 2 * (P.ME + 1)`, hence `E2c : 0 < X.b ω ∧ 2 * X.b ω ≤ P.bbar`;
+  - (E3′): `E3a : ∀ S, X.S0 ⊆ S → S.card ≤ P.q n → ((n:ℝ) - 1) * (1 - P.eps2 n t) ≤ X.Q ω S`,
+    `E3b : P.eps2 n t ≤ 1/2`, and `E3c : ∀ S, X.S0 ⊆ S → S.card ≤ P.q n →
+    X.nu / (2 * X.b ω + X.Q ω S) ≤ (1 + P.eps3Star n) / 2`;
+  - (E5′): `E5 : ∀ J, Disjoint J X.S0 → 1 ≤ J.card → J.card ≤ X.mbar →
+    X.WJ ω J ≤ 8 * P.vk * X.xd (X.s0 + J.card) t ∧ X.chi2 ω J ≤ X.WJ ω J + h_n` (uses `card_union_le_q`).
   Empty sets use `WT_empty`, `Pe_empty` (density with `S0 = ∅`). The scalar inequality behind (N2′), (E5′) is the
   paper's (2.3): `0 ≤ w → w ≤ C_R log n → 0 ≤ a → a ≤ Δ_n → (1 + 5δ_n)(w + a)² ≤ w² + h_n`. (E2′) uses
   `2|μ_cᵀe| ≤ 2‖μ‖√((s+1)C_N) log n` in place of `2‖μ‖√(2C_N t)`.
-- (E4′) for `t` in (2.1) only, as now.
-- Downstream density lemmas (`Lem22T1`, `Lem22`, `far_core`, `far`, `good_slice`, `propXw`, `window`, `An_le`)
-  consume the old threshold predicates; either migrate their arguments to `CondI` or publish compatibility
-  projections for the inequalities that survive ((d5), (d6), `log n ≥ 8`, `ε₂ ≤ 1/2`).
+- (E4′): `theorem RowSetting.lem2_2_E4 (hI) (I) {t} (ht0 : P.M0s * Real.log n ≤ t) (ht2) {ω} (hω)`, for `t` in (2.1)
+  only, as now.
+- Downstream density lemmas (`far_core`, `far`, `good_slice`, `propXw`, `window`, `An_le`) consume the old
+  threshold predicates `CondABC`, `CondDEF` and the structures `Lem22T1`, `Lem22`; migrate their arguments to
+  `CondI` and the new `Lem22`, or publish compatibility projections for the inequalities that survive ((d5), (d6),
+  `log n ≥ 8`, `ε₂ ≤ 1/2`).
 
 ### 2.4 The superset lemma
 
@@ -214,7 +288,7 @@ drops `SCbJ_of`, and adds the comparison; `WJF_meas`, `WTF_empty`, `D10F`, `PRT_
 def jbar (X) : ℕ := min X.mbar (X.p - X.s0)
 def aSup (X) (j : ℕ) : ℝ := X.w (X.s0 + j) / X.w X.s0 * (P.cD * (n + 1)) ^ (-(j : ℝ) / 2)
 def UpsK (X) (k : ℕ) (ω : Ω) : ℝ :=
-  2 * Real.exp P.rhow * ∑ J ∈ X.Jbig k,                    -- Disjoint J S₀, k < J.card ≤ jbar X  (= supJ … k)
+  2 * Real.exp P.rhow * ∑ J ∈ X.Jbig k,                    -- J ⊆ univ \ S₀, k < J.card ≤ mbar (Dist 1026)
     aSup X J.card * (if X.WJ ω J ≤ P.CW * J.card * Real.log n then Real.exp (X.WJ ω J / 2) else 0)
 def qSup (P) (p n : ℕ) : ℝ :=
   2 ^ (-(1 / P.vk)) * (p : ℝ) ^ (1 - 1 / P.vk) * (P.cD * (n + 1)) ^ (-(1 / (2 * P.vk)))
@@ -252,74 +326,99 @@ budgets `5e^{-t}`, `10e^{-t}` are unchanged.
 
 ### 2.5 Lemma U and the selection core (Select)
 
-**Interface.** `P1SelAt` now has its own `ell, wt, DS, QS, bb, Ecal` and no `Pe`. Either rebuild it on the row
-setting of §2.2 (recommended: `P1SelAt` = `RowSetting` + `P1CoreInputs` + the selection fields below), or keep it
-and add an adapter giving, on the good event, `I.ell D (S0 ∪ J) / I.ell D S0 = X.BF D J`, equality of the
-measures, `I.Ecal = {D | X.good (log n) D}`, the same `UpsK`, and the cap inclusion used by `post_le`
-(density's `Omw` is `min mbar (capK n p)`, selection's filters by `m` alone). The concrete identifications
-(`QSr_eq_QF`, `bbr_eq_mul`) need the positive response scale of (E2′).
+**One representation.** The present `P1SelAt` (Select 1054–1170) has its own `Ecal, ell, wt, DS, QS, bb, …`. It is
+replaced by a record over the shared row setting, indexed by the same data as the statement:
+```
+structure P1SelAt (pp : SelPar) (hv : pp.Valid) (n p : ℕ) (S0 : Finset (Fin p)) (m : ℕ)
+    (μ : Measure (Data n p)) (bj : Fin p → ℝ) where
+  X     : RowSetting (toP1Par pp hv) n (Data n p) μ p S0 m
+  core  : P1CoreInputs (toP1Par pp hv) n X
+  RS VS NS DelS : Data n p → Finset (Fin p) → ℝ
+  notExc   : ∀ D, X.good (Real.log n) D → ¬ Exceptional D
+  post_le  : ∀ D, X.good (Real.log n) D → ∀ (E : Finset (Fin p) → Prop) (U : Finset (Finset (Fin p))),
+      (∀ S ∈ Omw p m, ¬ E S → S ∈ U) →
+      1 - postProbCap D m (fun S _ _ => E S) ≤ ∑ S ∈ U, X.ell D S / X.ell D S0
+  signal   : ∀ D, X.good (Real.log n) D → ∀ S j, j ∈ S0 \ S → S.card ≤ m → (S \ S0).card ≤ js pp S0.card →
+      (n : ℝ) / 2 * (pp.φ * bj j) ^ 2 ≤ DelS D S
+  Q_ge_RS  : ∀ D, X.good (Real.log n) D → ∀ S, RS D S ≤ X.Q D S
+  ridge_up : ∀ D, X.good (Real.log n) D → ∀ T, T.Nonempty → T.card ≤ qw pp n →
+      X.Q D T ≤ RS D T + (1 + 1 / p1_g0 pp.cψ) * (((n : ℝ) - 1) * X.sy2 D) / ((n : ℝ) + 1)
+  pyth     : ∀ D, X.good (Real.log n) D → ∀ S, RS D S = RS D (S ∪ S0) + VS D S
+  sqrtV    : ∀ D, X.good (Real.log n) D → ∀ S, Real.sqrt (DelS D S) - Real.sqrt (NS D S) ≤ Real.sqrt (VS D S)
+  NS_le_Pe : ∀ D, X.good (Real.log n) D → ∀ S, NS D S ≤ X.Pe D (S ∪ S0)
+  VS_nonneg NS_nonneg DelS_nonneg : ∀ D, X.good (Real.log n) D → ∀ S, 0 ≤ …
+def P1SelAt.Gn (I : P1SelAt pp hv n p S0 m μ bj) : Set (Data n p) := {D | I.X.good (Real.log n) D}
+```
+- The extra fields are premised on `X.good (Real.log n) D`, a predicate of the already supplied `X`; `Gn` is derived
+  afterwards. `μ, p, S0, m` are those of the statement by typing, so no identification proofs are carried.
+- Everything else the present record lists (`prob_Ecal`, `ell_pos`, `ell_def`, `wt_pos`, `DS_pos`, `QS_nonneg`,
+  `D2`, `D3a`, `D3b`, `D11`, `DG`, `E1`, `E_mu`, `yc_le`, `bb_eq`, `bb_pos`, `E3`, `S_T`, `N1`, `PR_J`, `D10`,
+  `Q_mono`, `WT_empty`, `WJ_meas`, nonnegativity of the row quantities) now comes from `core` and from
+  `lem2_1`, `lem2_2` at `t = log n` (probability `7/n`). `gram_E2`, `floor`, `th2_ge`, `S_J`, `PR_S`, `D1Q`, `RS_le`,
+  `D5`, `D6`, `SCb`, `SCc`, `WG`, `th2` and the index `varw` are removed.
+- **Defined posterior.** `notExc` stays a field: Select 3162, 3224, 3233 need `¬ Exceptional D`, also for the
+  HPM/MPM conclusion. Concretely it follows from `Exceptional D → excF D` (immediate, DistInst 135), `noexc` of
+  `DesFacts` and (E2′). The concrete (D7) of `P1SelInputs.D7` (from Bridge 237–249) is unchanged.
+- **Posterior domination.** `post_le` keeps the premise of the present field and of `post_le_of` (SelInst
+  252–256): coverage of every bad model in the **size-only** family `P1Sel.Omw p m`. It is stated for the common
+  `X.ell`; the instantiation proves it from `post_le_of` and transports `ellr` to `X.ell` on the good event with
+  `QSr_eq_QF`, `bbr_eq_mul` (positive response scale from (E2′)). Accordingly `under_bound` and the sum bound of
+  Lemma 3.5 are proved for **all models with `S.card ≤ m`**, not only the capped family $\Omega^w$ of the paper:
+  Lemma U has exactly the hypothesis `S.card ≤ m`, the multiplicity count is unchanged, and the paper's sum is the
+  smaller one by nonnegativity.
+- **Validity.** `toP1Par pp hv` needs `hv : pp.Valid`, so `hv` is an explicit argument of `NII` (it contains
+  `CondI (toP1Par pp hv) n`), `Stand`, `P1SelAt`, `P1SelInputs` (`at_n : ∀ n, nIn ≤ n → P1SelAt pp hv n (tr.p n)
+  (tr.S0 n) (mbar n) (P n) (fun j => tr.beff n j)`), `P1SelInstantiation` and `selInputsOf` (Bridge 222, 237).
 
-**Strong set.** Do not leave `Jn` free: define it per sample as
+**Strong set.** `Jn` is not free: per sample,
 `Jn := S0.filter fun j => pp.Cβ * Real.sqrt (Real.log (p * Real.sqrt n) / n) ≤ pp.φ * bj j`, identified with
-`Jsel tr pp.φ pp.Cβ n` in the instantiation (or pass the scalar inequality next to `j ∈ S0 \ S`). Under
-`BetaMinAt` after `nβ`, `Jn = S0`; this replaces the `Jsamp`/`S6` step at Select 3136–3148.
+`Jsel tr pp.φ pp.Cβ n` in the instantiation; `lemU` below takes the scalar inequality. Under `BetaMinAt` after
+`nβ`, `Jn = S0`; this replaces the `Jsamp`/`S6` step at Select 3136–3148.
 
-**Fields read by Lemma U**, each stated `∀ D ∈ Gn I, …` (they replace `floor`, `gram_E2`, `th2_ge`, `D5`, `D6`,
-`D1Q` at `g = 1` and the conditional-block score `WGF`):
-```
-signal   : ∀ S j, j ∈ S0 \ S → S.card ≤ m → (S \ S0).card ≤ js pp S0.card →
-             (n : ℝ) / 2 * (pp.φ * bj j) ^ 2 ≤ Delta D S
-Q_ge_RS  : ∀ S, RS D S ≤ Q D S                                 -- `D1_upper`, no floor
-ridge_up : ∀ T, T.Nonempty → T.card ≤ qw → Q D T ≤ RS D T + (1 + 1/g₀) * yc2 D / (n + 1)
-                                                               -- `D1_lower` at g₀ with (WF) of `lemE3_ii_consequences`
-pyth     : ∀ S, RS D S - RS D (S ∪ S0) = VS D S                -- exists (`proj_nested_pyth`)
-sqrtV    : ∀ S, Real.sqrt (Delta D S) - Real.sqrt (NS D S) ≤ Real.sqrt (VS D S)   -- exists (`sqrtV_of`)
-NS_le_Pe : ∀ S, NS D S ≤ Pe D (S ∪ S0)                         -- `proj_nested_pyth`
-```
-with `yc2 = (n − 1) sy2`, plus from the core at `t = log n`: (N2′), `ST`, (E1′), (E2′), `Q D S0 ≤ e2 + B`, `Qmono`,
-(D2), (D3a), `ell_def`. `S.card ≤ m` gives `|S ∪ S0| ≤ q`; the old `NII.sj_le` is not needed.
-
-**Proving `signal`** (no minimiser theorem needed). Take the projection witness, the padded coefficient
-difference `u` and the coordinate identity of `D6_of` (SelResid 553–563, 570–581), so that
-`Delta D S = ‖X u‖²` with `u_j = θ*_j` at the missing index. Keep the explicit `w = pad (sd/dcol * u)` and the
-`E₂(q)` inequality of `gramE2_of` (615–629, 651–684): `‖X u‖² ≥ (n/2) Var(wᵀζ)`. Since the fitted coefficient at
-`j` vanishes and `dcol > 0`, `|w_j| = |β_j| sd_j = bj j`. Apply `floor_of` (SelInst 535–570) at `J = S \ S0` to get
-`Var(wᵀζ) ≥ φ² w_j²`. The code that builds `signal` must receive the `SmallSetFloorKappa` hypothesis
-(`selResid_at` does not take it now).
+**Proving `signal`** (SelInst; no minimiser theorem needed). Take the projection witness, the padded coefficient
+difference `u` and the coordinate identity of `D6_of` (SelResid 553–563, 570–581), so that `DelF D S = ‖X u‖²` with
+`u_j = θ*_j` at the missing index. Keep the explicit `w = pad (sd/dcol * u)` and the `E₂(q)` inequality inside
+`gramE2_of` (SelResid 615–629, 651–684), with `E₂(q)` from `mkRow_E0`: `‖X u‖² ≥ (n/2) Var(wᵀζ)`. Since the fitted
+coefficient at `j` vanishes and `dcol > 0`, `|w_j| = |β_j| sd_j = bj j`. Apply `floor_of` (SelInst 535–570) at
+`J = S \ S0`: `Var(wᵀζ) ≥ φ² w_j²`. The constructor of the record must receive the `SmallSetFloorKappa` hypothesis
+(`selResid_at` does not take it now). `ridge_up` is `D1_lower` (DetFacts 433) at `g₀` with `FW` from `mkRow_E0`;
+`Q_ge_RS` is `D1_upper` (DetFacts 413); `pyth`, `NS_le_Pe` are `proj_nested_pyth`; `sqrtV` is `sqrtV_of`.
 
 ```
-lemma lemU (hv : pp.Valid) (hS : Stand pp n p S0 m) (I) {D} (hD : D ∈ Gn I) {S : Finset (Fin p)}
-    (hSm : S.card ≤ m) {j : Fin p} (hj : j ∈ S0 \ S)
+lemma lemU (hv : pp.Valid) (hS : Stand pp hv n p S0 m) (I : P1SelAt pp hv n p S0 m μ bj) {D} (hD : D ∈ I.Gn)
+    {S : Finset (Fin p)} (hSm : S.card ≤ m) {j : Fin p} (hj : j ∈ S0 \ S)
     (hjJ : pp.Cβ * Real.sqrt (Real.log (p * Real.sqrt n) / n) ≤ pp.φ * bj j)
     (hJ' : (S \ S0).card ≤ js pp S0.card) :
-    I.ell D S / I.ell D (S ∪ S0) ≤ (n : ℝ) ^ (-(2 : ℝ))
+    I.X.ell D S / I.X.ell D (S ∪ S0) ≤ (n : ℝ) ^ (-(2 : ℝ))
 ```
-Scalar steps: `Delta ≥ 4c log n` (`c = C_β²/16`; `log(p√n) ≥ ½ log n`);
+Scalar steps: `DelS ≥ 4c log n` (`c = cc pp = C_β²/16`; `log(p√n) ≥ ½ log n`);
 `NS ≤ Pe ≤ 8ϰ(A(s₀+j_*)+1) log n + 32(s₀+j_*) + 1 ≤ 4ϰC_* log n ≤ c log n`
 (`4C_* − 8(A(s₀+j_*)+1) = 20s₀ + 4A(j_*−2s₀) + 12 log(j_*+1) + 4 ≥ 4(s₀+j_*)` from `js_ge`; `log n ≥ 9`);
-`VS ≥ c log n`; `Q S − Q (S∪S₀) ≥ c log n − ρ_u ≥ 0`; `2b + Q (S∪S₀) ≤ 2N`;
+`VS ≥ c log n`; `Q S − Q (S∪S₀) ≥ c log n − ρ_u ≥ 0`; `2b + Q (S∪S₀) ≤ 2N` (`Qmono`, `D4`, (E1′), (E2′), (d5));
 `ν log(1 + x) ≥ (n/4) min(x, 1)`; `min((c log n − ρ_u)/8, n/4) ≥ (s₀(A+1)+2) log n`; weights and determinants
-`≤ n^{s₀(A+1)}`.
+`≤ n^{s₀(A+1)}` (`D2c`, `D3a`). The two margins are the present `four_vk_Cst_lt` and `signal_const_lt` (Select 403,
+407), retargeted from `ccp` to `cc` through `c0_le_c0max` and `c0max_lt_cc`.
 
-**Assembly.** `under_bound`: for `𝒰 := {S ∈ Ω^w : (S₀ \ S) ∩ J_n ≠ ∅}`, on `Gn`,
+**Assembly.** `under_bound`: for `𝒰 := {S : S.card ≤ m ∧ (S₀ \ S) ∩ Jn ≠ ∅}`, on `Gn`,
 `∑_{S∈𝒰} ell S / ell S₀ ≤ 2^{s₀} n^{-2} (1 + UpsK 0) + 2^{s₀} (2p)^{s₀}(n+1)^{s₀/2} UpsK j_*`. `super_bound` now uses
 the pointwise `lem3_2` (Select 3083); with the sum-form `lemSup_a`, first inject the filtered models into the
-increments `Jbig 0`, enlarge the `BF` sum by nonnegativity, then apply `lemSup_a`; keep the empty-increment term
-(the 1) separate. Tail of `Zn`: `lemSup_c` at `k = j_*` and the present exponent computation of `lem3_5_tail`.
+increments `X.Jbig 0`, enlarge the `BF` sum by nonnegativity, then apply `lemSup_a`; keep the empty-increment term
+(the 1) separate. Tail of `Zn`: `lemSup_c` at `k = j_*` and the present exponent computation of `lem3_5_tail`
+(which keeps `log_rN`).
 
-**Witnesses (arity changes).** The tail constant contains `exp ρ_w`, `ρ_w = 2(M_E+1)/g₀`, `M_E = 2κbar`, and
-`C_𝔮` contains `s`. So `ThetaEps` and `Keps` take `κbar` (and `cψ`), e.g.
+**Witnesses (arity changes).** The tail constant contains `exp ρ_w`, `ρ_w = p1_rhow cψ κbar` (Defs 27), and `C_𝔮`
+contains `s`. So `ThetaEps` and `Keps` (Select 2931–2937) take `κbar` and `cψ`:
 ```
 def ThetaEps (ε : ℝ) (s : ℕ) (A cψ κbar varkappa : ℝ) : ℝ :=
   max 1 ((48 * Real.exp (p1_rhow cψ κbar) * KselMax s A varkappa / ε) ^ (3/2 : ℝ))
 def Keps (ε : ℝ) (s : ℕ) (A cψ κbar varkappa : ℝ) : ℝ :=
   2 ^ s * (1 + Θ * C_𝔮 + Θ) + Θ * C_𝔮          -- Θ := ThetaEps …, C_𝔮 := p1_Cq s A cψ varkappa
 ```
-One `Keps` serves both clauses (the paper now does the same). It is chosen after `κbar` and before `c_w`, as the
-header allows (`∀ L cψ κbar K φ Cβ …, ∀ ε, ∃ Kε, ∀ cw …`). Update `tail_le_third`, `bad_prob`, `good_bound`,
-`cor2g_part1_select_reduced`, and every use in `Bridge.cor2g_part1_select_impl_of_inst` (397; 431–505). The
-`s = 0` branch (Bridge 345–346) and the full range `ε > 0` stay; the two public wrappers called at Proof 51, 101
-keep their types. `Gn` has probability `≥ 1 − 7/n`, so the onset uses `⌈21/ε⌉`.
+One `Keps` serves both clauses (the paper does the same). It is chosen after `κbar` and before `c_w` (Bridge
+350–356 binds both parameters before the witness and `cw` after it). Update `tail_le_third`, `bad_prob`,
+`good_bound`, `cor2g_part1_select_reduced`, and every use in `Bridge.cor2g_part1_select_impl_of_inst` (397;
+431–505). The `s = 0` branch (Bridge 345–346) and the full range `ε > 0` stay; the two public wrappers called at
+Proof 51, 101 keep their types. `Gn` has probability `≥ 1 − 7/n`, so the onset uses `⌈21/ε⌉`.
 
 ## 3. The `n ≥ n_*` conditions
 
@@ -344,36 +443,53 @@ A5, (R2) at the window `c_w + s` is separate and depends on the sequence of laws
 | (II-2) `2^{1.5s} C_𝔮^{j_*+1}(log n)^{ϰj_*/2} n^{-ϑ} ≤ 1` for each `1 ≤ s₀ ≤ s` | Lemma 3.5 tail | finitely many `j_*(s₀)` |
 
 `n_I` = `CondI`: (a)–(e); the radius bound in (c) uses (c) **and** `n ≥ e⁸` from (a). `eps3Star n` is defined
-with `eps2 n ((log n)^2)` (the present `eps3` is level-dependent, Dist 271). `NII` carries `CondI`, the three
-scalar bounds (II-1), and (II-2) stated `∀ s0 ∈ Finset.Icc 1 s`; it no longer depends on `φ` or `C_β`. Level facts used with (2.1)
+with `eps2 n ((log n)^2)` (the present `eps3` is level-dependent, Dist 271). `NII pp hv n` carries `CondI (toP1Par pp hv) n`, the three
+scalar bounds (II-1), and (II-2) stated `∀ s0 ∈ Finset.Icc 1 pp.s`; it no longer depends on `φ` or `C_β`. Level facts used with (2.1)
 only: `t ≥ 16`, `s log n ≤ t`, `(s₀+1) log n ≤ 2t`, `n^{(A+1)s₀} ≤ e^t`, `t ≥ 8 log C_5`.
 
-## 4. Layering and parallel work split
+## 4. Files, imports and parallel work split
 
-Import order today: Defs → {Tools, Thresholds, Dist, Select} → Bridge → {DistInst, SelInst} → {PostResid,
-SelResid}. A shared core cannot import Dist or Select, and it needs things that now live in them. Proposed layers:
+### 4.1 One file per declaration
 
-1. **Base** (in Defs or a new `Part1/Base`, below everything): `P1Par` and `toP1Par`; the row definitions;
-   `supJ`, `mem_supJ`; the `Ksel` family and `sum_tail_le_Ksel`; one `rpow_sum_le`; the new constants and sequences.
-2. **Core** (new `Part1/Core`, imports Base and Thresholds): `RowSetting`, `RowDesFacts`, `P1CoreInputs`, `CondI`,
-   `exists_nI`, `good`, `lem2_1`, `lem2_2`, the superset lemma.
-3. **Dist** (draw layer) and **Select**, both on Core. Then Bridge.
-4. **RowInst** (new, below DistInst and SelInst): the concrete row setting and the proof of `P1CoreInputs`.
-5. DistInst/PostResid (draw fields) and SelInst/SelResid (selection fields), then Proof.
+Present imports (checked): Defs ← Statement; Tools, Thresholds, Dist, Select ← Defs; Bridge ← CapPosterior,
+DetFacts, GenericProb, Thresholds, Tools, Dist, Select; DistInst, SelInst ← Bridge; PostResid ← DistInst;
+SelResid ← SelInst, DistInst. Proposed (new files in bold; every arrow points to an import; no cycle):
 
-| Track | Module area | Work | Can start | Rough size |
+| File | Imports | Declarations it owns |
+|---|---|---|
+| Defs | Statement | scalar constants `p1_*`: NEW `p1_CW`, `p1_Cq` ($C_{\mathfrak q}$), `p1_rhou`; RESTATED `p1_CR`; REMOVED `p1_lam`, `p1_Gamma`, `p1_vkbar`, `p1_CA`, `p1_CqSel` |
+| **Base** | Defs | `P1Par` and its constant accessors (now Dist 43–251, without `lam`, `Gam`); `SelPar`, `SelPar.Valid` (now Select 37–62); `toP1Par` (now SelResid 379); the sequences `q, dn, eps1, eps2, eps3Star, Del, hn, sig, rho, qSup`; the **definition** of `CondI`; the `Ksel` family and `sum_tail_le_Ksel` (now Select 151–253); one `rpow_sum_le` |
+| Thresholds | Base | positivity and identities of the constants; envelopes of the sequences; `exists_nI : ∃ nI, ∀ n ≥ nI, CondI P n` (now `Dist.exists_nI`); rate helpers |
+| Tools | Defs (+ its present imports) | NEW `lemSC_net_tail`, `lemSC_crit_mgf`, the orthogonality lemma and the exact equality (1.1); everything it has now |
+| **Adapters** | Tools, GenericProb, DetFacts | `lemBHyp_holds`, `sphereNetHyp_holds`, `corrPosDefHyp_of_cp` (now Bridge 59, 106, 188) |
+| **Core** | Base | `RowSetting` and `s0, b, nu, ell, Omw, xd, BF, Jbig`; row-only `DesFacts`; `P1CoreInputs`; `good`, `lem2_1`, `Lem22`, `lem2_2`, `lem2_2_E4`; `aSup`, `UpsK`, `lemSup_a/b/b'/b''/c` |
+| Dist | Core, Hellinger.Reduction, Posterior.ClosedForm | `RedSetting`, `piw`, `GS`, `P1DistInputs` (with `D8`); `D11`, `step4`, `An_le`, new `step5`; `far*`, `good_slice`, `propXw`, `window`, `cor2g_part1_dist_reduced` |
+| Select | Core, Posterior.ClosedForm | `js, Cst, c0max, cc` and their comparisons; `NII`, `exists_nII`; `Stand`; `P1SelAt`, `P1SelInputs`; `lemU`; `under_bound`, `super_bound`, `lem3_5_tail`; `KselMax`, `ThetaEps`, `Keps`; `cor2g_part1_select_reduced` |
+| Bridge | Adapters, Thresholds, Dist, Select, CapPosterior, DetFacts, GenericProb | parameter records, scale transfers, `P1DistInstantiation`, `P1SelInstantiation`, `selInputsOf`, the two `…_impl_of_inst` |
+| **RowInst** | Core, Adapters, Tools, DetFacts, LinAlg.Spectral | the concrete row quantities (now DistInst 66–140 and their lemmas 238–560); `mkRow`; `coreInputs_mkRow`; `mkRow_E0`; `PRT_of`, `PRJ_of`, `D10F`, `exists_nA` |
+| DistInst | Bridge, RowInst | `mkRed` (extending `mkRow`), `PostFacts`, `P1DistPostResidual`, `inputs_mkRed`, `p1DistInstantiation_of_residual` |
+| PostResid | DistInst, Posterior.GaussInt | as now |
+| SelInst | Bridge, RowInst | `post_le_of` and its transport to `X.ell`; `floor_of`; the constructors of `signal`, `ridge_up`, `NS_le_Pe`; the residual interface |
+| SelResid | SelInst | closure; `cor2g_part1_select_uncond` (no import of DistInst any more) |
+
+RowInst does not import Bridge, DistInst or Select; DistInst and SelInst import RowInst, never the converse.
+
+### 4.2 Tracks
+
+| Track | Files | Work | Prerequisites | Rough size |
 |---|---|---|---|---|
-| **T** | Tools | `lemSC_net_tail`, `lemSC_crit_mgf` (Route B), (1.1) | at once | +250–350 new |
-| **B** | Defs, Thresholds, Base | move the shared definitions down; new constants; `CondI` and its existence; signatures of `RowSetting`, `RowDesFacts`, `P1CoreInputs` **frozen first** | at once; everything else waits for its signatures | mostly relocation; +150–250 new threshold proofs |
-| **C** | Core | `good`, `lem2_1`, `lem2_2`, `lemSup_a/b/c` and scalar facts | after B's signatures | 500–700 relocated from Dist 1127–1916 and adapted; +450–600 for the superset lemma |
-| **D** | Dist, PostResid | draw layer; new `step5`; `propXw`, `window` migration; removal of Steps 2–3 | after the statements of C | net about −450 |
-| **S** | Select, Bridge | `P1SelAt` on the row setting (or adapter); `NII`; `lemU`; `under_bound`, `super_bound`; witnesses and the Bridge call | after the statements of C | +700–900 for about −2,300 |
-| **R** | RowInst, DistInst | concrete row setting; `SCnetT`, `SCcritJ`, `WJ_le_WT`; split of `inputs_mkRed` | after B's signatures and T's statements | +250–400, partly relocated |
-| **I** | SelInst, SelResid | `signal`, `ridge_up`, `NS_le_Pe`; removal of the old residual interface and the rerun | after S's field statements and R | +250–350 for about −800 |
-| **F** | Proof, scripts | wrappers; statement comparison; `check.sh` FINAL | last | ≈ 0 |
+| **T** | Tools | SC(b), SC(c) by Route B, (1.1) with the exact equality | none (released) | +250–350 new |
+| **B** | Defs, Base, Thresholds, Adapters; the *signatures* of `RowSetting`, `DesFacts`, `P1CoreInputs`, `Lem22`, `mkRow` | relocation of parameters and shared definitions; new constants and sequences; `CondI`, `exists_nI`; extraction of the three adapters; **freeze of the signatures of §2.2–§2.3** | none; its signatures gate C, D, S, R | mostly relocation; +150–250 new threshold proofs |
+| **C** | Core | `good`, `lem2_1`, `lem2_2`, `lem2_2_E4`, the superset lemma | B's signatures | 500–700 relocated and adapted; +450–600 new |
+| **D** | Dist | draw layer; new `step5`; migration of `far*`, `good_slice`, `propXw`, `window`; removal of Steps 2–3 | the statements of C | net about −450 |
+| **S** | Select, selection part of Bridge | `P1SelAt` of §2.5; `NII`; `lemU`; `under_bound`, `super_bound`; witnesses; the Bridge call | the statements of C | +700–900 for about −2,300 |
+| **R** | RowInst | `mkRow`, `coreInputs_mkRow`, `mkRow_E0`, the three SC instances | B's signatures, T's statements, Adapters | +250–400, partly relocated |
+| **D′** | DistInst, PostResid | `mkRed` on `mkRow`; `inputs_mkRed`; residual closure | R, D, Bridge | small |
+| **I** | SelInst, SelResid | `signal`, `ridge_up`, `NS_le_Pe`, `post_le` transport; removal of the old residual interface | R, S, Bridge | +250–350 for about −800 |
+| **F** | Proof, scripts | wrappers; statement comparison; `check.sh` FINAL | all | ≈ 0 |
 
-T and B are independent. D and S are independent of each other once the statements of C are fixed, but the
-concrete closures (R, I) need the shared row instantiation, so its signature must be frozen with B.
+T and B start now and are independent. C needs only B's signatures. D and S are independent of each other and of
+R; R is independent of D and S. D′ and I are the only tracks that need Bridge.
 
 ## 5. What does not change
 
@@ -384,8 +500,9 @@ concrete closures (R, I) need the shared row instantiation, so its signature mus
 - Part II and its Lean. Lemma B(b) keeps 640.
 
 New constants: `C_W := 12((s+1)(A+1)+1)`; `C_𝔮 := (4eC_W)^{ϰ/2}/(2√c_D)` (replaces `p1_CqSel`);
-`ρ_u := 2(1+1/g₀)(M_E+1)`. Changed: `C_R := (C_W(c_w+s+1))^{1/2}` (was `(48((c_w+s)(A+2)+1))^{1/2}`); it occurs in
-thresholds only.
+`ρ_u := 2(1+1/g₀)(M_E+1)`. Changed: `C_R := (C_W(c_w+s+1))^{1/2}` (was `(48((c_w+s)(A+2)+1))^{1/2}`). It is absent
+from the witnesses `c_H, M_0, C_sel, K_ε`; it occurs in the thresholds, in (E0) (`WT ≤ C_R²(log n)²`), in the
+projection bound (2.3) through `h_n`, and in the radius check of the superset lemma.
 
 ## 6. Existing Lean lemmas that remain valid as stronger statements
 
@@ -404,7 +521,11 @@ thresholds only.
 - `ℱ₂` is an event of the rows alone.
 - (E2′) on the full range is what makes the posterior defined on `𝒢_n`; it replaces (S2), (S3).
 - Lemma U uses the weak floor `g₀` on `D = S ∪ S₀` (nonempty as `s₀ ≥ 1`; `|D| ≤ m̄ + s ≤ q`), never `Nφ₀²`.
-- `K_ε`, `Θ_ε` are built before `c_w`; `C_R` (which contains `c_w`) occurs in thresholds only.
+- `K_ε`, `Θ_ε` are built before `c_w`; `C_R` (which contains `c_w`) is absent from every witness (it enters (E0),
+  `h_n` and the radius check).
+- Encoding to confirm at track B's first compile, before the freeze: `μ, p, S0, mbar` as parameters of
+  `RowSetting` with reducible accessors. The mathematics does not depend on it; if the accessors do not elaborate
+  in the relocated proofs, B reports before C, D, S, R start.
 - `ϰ = 1`: the power is 1, `rpow_sum_le` is an equality, and `Θ^{-1} ≤ Θ^{-2/3}`.
 - The paper's (D9)(i) now has a direct proof; `gamma_upper` needs no change.
 
@@ -420,7 +541,7 @@ field, `Q_mono` its selection counterpart.
 | Defs 29–31, 74–100; Thresholds 57–105, 289, 515–555 | Remove `p1_lam`, `p1_Gamma`, `p1_vkbar`, `p1_CA` and their identities and limits. Keep `bSC`, `p1_Cj`, the signed witnesses, `j0kappa`, the rate and envelope helpers. Restate `p1_CR`; replace `p1_CqSel` and its positivity. |
 | Dist 252–724, 942–1126, 1129–1916 | Keep `q, dn, j1, eps1, eps2` and the uniform-delta arithmetic. Restate `eps3` (→ `eps3Star`), `Dn`, `CR_sq`, onset and level facts. Replace `om, vkn, lam2` and the predicates `SCbTail`, `SCcMom`. Migrate `RedSetting`, `DesFacts`, `P1DistInputs` (§2.2). Restate `xd, ST, good, xd_pos, radius_le, S_block, geom_S, Wbound_le, Lem22T1, Lem22`. Remove `SJ`. Keep `N1` and the union, cap and nonnegativity helpers. |
 | Dist 1917–2701, 2702–3306 | Keep `K11, An, V, D11, ell_pos, log_ell, nu_eq, BF_pos`, the normalisation lemmas and Step 4 (moving the row-only ones). Remove `Kj, lr, R0j`, the BF powers and `step3`. Restate `F2`, `step5`. Migrate the consumers named in §2.3. Keep the (D9) lemmas and `BadX`. |
-| Select 34–1046, 1047–1721 | Keep `js, Cst, c0max, cc, js_ge`, the signed constant comparisons, the `Ksel` family. Replace the moving-power and perturbation definitions and envelopes, `ccp` and its margins. Merge `qw, del, xd, aj, qn` with the core quantities. Restate `NII, ev_NII, exists_nII, Stand, Gn, P1SelAt, P1SelInputs`. Keep `supJ`, `mem_supJ`, cap and multiplicity facts; `undJ`, `card_undJ`, `card_small_sets` may stay as library facts. |
+| Select 34–1046, 1047–1721 | Keep `js, Cst, c0max, cc, js_ge`, the signed constant comparisons, the `Ksel` family. Replace the moving-power and perturbation definitions and envelopes and `ccp`; retarget the margin lemmas `four_vk_Cst_lt`, `signal_const_lt` to `cc` (via `c0_le_c0max`, `c0max_lt_cc`). Move `SelPar`, `SelPar.Valid` and the `Ksel` family to Base. Merge `qw, del, xd, aj, qn` with the core quantities. Restate `NII, ev_NII, exists_nII, Stand, Gn, P1SelAt, P1SelInputs`. `supJ`, `mem_supJ` give way to `X.Jbig` (Dist 1026) and its membership lemma; keep the cap and multiplicity facts; `undJ`, `card_undJ`, `card_small_sets` may stay as library facts. |
 | Select 1722–3252 | Merge the truncation and power-sum helpers; restate measurability for `UpsK`; keep `log_rN, rN_pos, inv_sq_le_rN, rN_le_env, KselMax, Ksel_le_max`. Retarget `BF, D11c, Zn, tailEv, bad_prob, good_bound, under_bound, super_bound` and the reduced theorem. Keep the exponent argument of `lem3_5_tail`; replace its moving-power premise and tail constant. |
 | DistInst, SelInst, SelResid, PostResid, Bridge | Replace `SCbT_of`, `SCcJ_of`; remove `SCbJ_of`; add the score comparison. Keep `WJF_meas, WTF_empty, D10F, PRT_of, PRJ_of, exists_nA`. Split `inputs_mkRed`. Merge `CoreIn, good_unfold, good_compl_le, tier1_part, coreIn_Xr`. Remove `WGF, WGF_nonneg, SCbG_of` and the old conditional PR field. Keep `NSF, DelF, RSr, VSr, QSr_eq_QF, sqrtV_of, post_le_of, D11_of`. Restate `SelResid, p1SelAtOfResid, selResid_at` and their closures. Keep the draw and affine-transfer mathematics and the two public endpoints. |
 | CapPosterior, DetFacts, GenericProb, Proof, Part II | Keep. Part II imports no `Part1/*`; it uses shared code (`hCP.memLp_candRes`, `gamma_bounds`). |
