@@ -9,7 +9,11 @@ Team context: `TEAM_BRIEF.md` (§8 = HQ orders of 2026-12-08).
 - Second Fable (F2) and third Fable (F3, Claude Work, owner-authorised) work under the lead.
 - No agent above effort high. Agents are added in waves, sized by need (no burst).
 - Nothing on Thm 3, Cor 2(ii)/2G/3, Thm 4, Thm 5 is rewritten now; savings seen there go to `LATER.md`.
-- Lean: builds only through the Lean Dept; no Owls builds for now.
+- Lean: builds only through the Lean Dept (NOTS: at most 2 jobs / 32 cores for both teams).
+- Owls (owner order via the manager, 2026-12-08; amends BRIEF §3 rule 6): open for Lean prototype builds under a cap
+  for ALL of SMC of 10 cores and 40 GB RAM in total. Every Owls build is queued through the Lean Dept, which enforces
+  the cap with a memory guard (paces down below 25 GB free RAM; stops below 15 GB free or if swap is in use). No
+  independent heavy builds on Owls by the team, and no simulations.
 
 ## Phase
 **CP-A in progress.** Method (HQ): critical path first, cut what is off it, rebuild straight along it; §A.1 is the
