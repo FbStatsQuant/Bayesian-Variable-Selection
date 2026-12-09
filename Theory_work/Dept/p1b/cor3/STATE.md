@@ -25,6 +25,25 @@ Branch `theory/p1b-cor3` from main 8701b940. Charter: `Theory_work/Dept/p1b/BRIE
 - Commit B = anything that changes a step, an intermediate statement, an event, a constant or the route. Drafted separately
   (`commitB/`) with a Lean memo; held until the Cor 3 Lean freeze.
 
+## Theory manager rulings on the PLAN (2026-12-09)
+- PLAN approved.
+- X1–X3 approved for A, subject to two conditions, both checked by the manager:
+  - (a) neither `A5:conv-rem` nor the size-clause remark is a signed remark. The signed remarks of Cor 3 are B2 `app:rem-cor3`
+    (= COR3.md §1.5 notes); neither remark is there. The size-clause remark is COR3.md C.6 proof prose, and its content is
+    printed in B2 l.20 (Cor 2). The converse remark is COR3.md C.4 proof prose. It backs the §1.7 table cell "(I-a): equivalent
+    to Thm M(i) for a fixed law", which the paper does not print (no "equivalent"/"converse" claim in B2 or sections/).
+    Deleting it leaves no printed claim unproved.
+  - (b) `grep -rn A5:conv-rem Manuscript/` finds only the label itself. The Cor 3 lock list names it only as "cited by no
+    Lean document" (THEORY_LOCKS l.87).
+  - The checker is relaxed for exactly these items (allowlist in `tools/stepstable.py`): label `A5:conv-rem`, the remarks
+    [The converse…] and [What the size clause says], and the heads Part I. / Part II, (II-a). / Part II, (II-b). /
+    The scale of the radius in (II-a). Tested: the X1–X3 deletion passes; deleting `\emph{Scope.}` or `\label{A5:N2}` fails.
+- O5 approved, as its own hunk in A; the non-author review must check it explicitly. It is the only addition.
+- O1: the manager lists it for HQ at the Cor 3 freeze; not done. O2 and O3: declined.
+- F1 (K14): held in B. The Lean lead was asked; their answer is pending.
+- The removal of the red `	odo` and the deletion of the wrong TV sentence in (II-b) Step 3 are OK in A. The wrong
+  sentence goes in the review packet.
+
 ## Staff
 | seat | provider / model | task id |
 |---|---|---|
@@ -42,7 +61,7 @@ Branch `theory/p1b-cor3` from main 8701b940. Charter: `Theory_work/Dept/p1b/BRIE
 - Theory manager order: work runs around the clock; relaunch children at once on usage limits and report.
 
 ## Step status
-1. PLAN: sent to the Theory manager @ b3c3ea224 (`PLAN.md`); awaiting OK on plan, X1–X3, O5. F1 (K14) asked of the Cor 3 Lean lead, cc the manager.
+1. PLAN: sent to the Theory manager @ b3c3ea224 (`PLAN.md`); APPROVED (see rulings). F1 (K14) asked of the Cor 3 Lean lead, cc the manager.
    Headline: 14.0 → ≈12.2 pp; A −1.3 to −1.6 pp (−1.7 to −2.0 with X1–X3); B −0.25 pp held.
 2. Commit A: drafting under the current checker (not committed): card A4 Sonnet running; then A3 Opus, A2 Opus, A1 Sonnet, A5 Haiku.
 3. Non-author review: —
