@@ -94,3 +94,7 @@ of the closed conditions $n^{-1}\sum_i A_i-\Sigma/2\succeq0$ over these $T$.
   doi     = {10.1007/s00440-016-0738-9}
 }
 ~~~
+
+## Applied
+
+The 37-line proof at lines 342--378 of A0t_tools.tex is now 14 lines (342--355). It cites the journal's Theorem 4.1, p. 1183, with multiplier 9. The final sentence proves measurability by a finite intersection of closed PSD conditions on the sample. The old proof had no internal labels or numbered displays, and its callers in A0e, A1 and A2 use the lemma statement. The bibliography gained the single entry Oliveira2016.
