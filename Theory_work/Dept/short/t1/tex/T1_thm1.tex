@@ -76,15 +76,15 @@ only.
 \subsubsection{Proof of Theorem~\ref{thm:dist}}\label{A1:sec:proof}
 
 Assume A1--A6 with constants $(s,A,L,c_\psi,\bar\kappa)$. Fix $M\ge M_0$ and $n\ge n_0(M)$, and put
-$t:=M\log n/C_\star^2$ and $q_n:=q_n(M)$. We show $\Ps(\AoneF_n)\le n^{-c_HM}$.
+$t:=M\log n/C_\star^2$; the window is $q_n(M)$ throughout. We show $\Ps(\AoneF_n)\le n^{-c_HM}$.
 
 \medskip\noindent\textbf{Step 0 (what holds at this $n$).} $n\ge3$, $n\ge2s$ and $M\ge M_0\ge1$. By
-Lemma~\ref{lem:B-window}(a), since $n\ge n_{C_qM+1}$, the inequalities of A4 and A5 hold on sets of at most $q_n$
+Lemma~\ref{lem:B-window}(a), since $n\ge n_{C_qM+1}$, the inequalities of A4 and A5 hold on sets of at most $q_n(M)$
 predictors. Since $n\ge n_M$, $M\log n\le\sqrt n$.
 
 \medskip\noindent\textbf{Step 1 (scale).} Apply Lemma~\ref{lem:B-scale} with $(a_\circ,\sigma_\circ)=(\alpha^*,\sigs)$.
 By its parts~(d) and~(f) with $\mathsf E=[0,\epsilon_n]$ (a subset of $[0,1]$: $\epsilon_n^2\le n^{-1/2}$ by Step~0) and
-$\mathcal S=\{S:\abs S\le s_0+C_1M\}$, passing to the complement, $B_n$ has the same posterior probability whether it is
+$\mathcal S=\{S:\abs S\le s_0+C_1M\}$, passing to the complement, on a data set with a defined posterior $B_n$ has the same posterior probability whether it is
 formed from $(X^{\mathrm r},y^{\mathrm r})$ and $f^*$ or from the transformed data and their truth. The number $s_0$ and
 the set of data sets with a defined posterior are the same for the two problems ($\supp(\bstar/\sigs)=\supp\bstar$;
 $\pret$ depends on the design only; the transformed response is constant if and only if $y^{\mathrm r}$ is). So
@@ -93,24 +93,26 @@ noise and A2--A6 with the same constants and onsets, and the event $\mathcal E_0
 (Lemma~\ref{lem:B-des}(iv)). \emph{From here on $\alpha^*=0$ and $\sigs=1$.}
 
 \medskip\noindent\textbf{Step 2 (the level).} $t\ge M_{0\star}\log n$, because $M\ge M_0\ge C_\star^2M_{0\star}$; so $t\ge16$.
-$t\le M\log n\le\sqrt n$, because $C_\star\ge1$ and by Step~0. And $n\ge n_0^{\rm A}\ge n_{0\star}$. So
-Proposition~\ref{prop:B-contract} applies at $(n,t)$ with the constants of Section~\ref{A1:sec:const}.
+$t\le M\log n\le\sqrt n$, because $C_\star\ge1$ and by Step~0. And $n\ge n_0^{\rm A}\ge n_{0\star}$. By
+A1--A3 the unit-noise law is of the form of Proposition~\ref{prop:B-contract} (i.i.d.\ rows, normal noise independent of
+the design, $p\le n^A$), with $s_0\le s$. So the proposition applies at $(n,t)$ with the constants of
+Section~\ref{A1:sec:const}.
 
 \medskip\noindent\textbf{Step 3 (the event).} By~\eqref{A1:eq:arith}, $C_\star\sqrt{t/n}=\epsilon_n$ and
 $C'_\star t/\log n=C_1M$. So $B_n$ is the set of display~\eqref{eq:B-contract} at these constants, with both clauses and
 with the same centre $s_0$; a design that has lost columns is dealt with inside the proposition
 ($\abs S>s_0+x$ implies $\abs S>s_0^{\rm ret}+x$). Also $e^{-c_\star t}=n^{-2c_HM}\le n^{-c_HM}$.
 
-\medskip\noindent\textbf{Step 4 (design event).} Lemma~\ref{lem:B-des} applies at this $n$ with $q=q_n$: i.i.d.\ rows (A1);
-$2\le p\le n^A$ (A3); positive finite variances and the inequalities of A4 and A5 on sets of at most $q_n$ predictors
-(Step~0); $n\ge\max\{3,n_B\}$ and $1\le M\le\sqrt n/\log n$, which give the condition of~(P); and $s_0\le q_n$
+\medskip\noindent\textbf{Step 4 (design event).} Lemma~\ref{lem:B-des} applies at this $n$ with $q=q_n(M)$: i.i.d.\ rows (A1);
+$2\le p\le n^A$ (A3); positive finite variances and the inequalities of A4 and A5 on sets of at most $q_n(M)$ predictors
+(Step~0); $n\ge\max\{3,n_B\}$ and $1\le M\le\sqrt n/\log n$, which give the condition of~(P); and $s_0\le q_n(M)$
 ((P$^+$), A2). By (P$^+$) and $p\le n^A$,
 \[
   \Ps(\mathcal E^{+c})\le(4p+1)e^{-c_1n/L^4}+e^{-c_2n/L^4}\le5n^Ae^{-c_2n/L^4}.
 \]
 On $\mathcal E^+$: every column is retained, so $\pret=p\ge2$ (Lemma~\ref{lem:B-des}(i)); (E; $M_E$) and (C; $M_C$) hold
-for the unit-noise problem (Lemma~\ref{lem:B-des}(iv); A6, and A5 on $q_n$ for (C)); and (ND; $c_D,m_n(t)$) holds,
-because $0\le t\le M\log n$ (Lemma~\ref{lem:B-des}(v)(W); A5 on $q_n$). These are the four conditions of $G_t$. Hence
+for the unit-noise problem (Lemma~\ref{lem:B-des}(iv); A6, and A5 on $q_n(M)$ for (C)); and (ND; $c_D,m_n(t)$) holds,
+because $0\le t\le M\log n$ (Lemma~\ref{lem:B-des}(v)(W); A5 on $q_n(M)$). These are the four conditions of $G_t$. Hence
 $\mathcal E^+\subseteq G_t$.
 
 \medskip\noindent\textbf{Step 5 (collect).} Let $\mathcal G:=G_t\cap\mathcal T_{1,t}\cap\mathcal I_t\cap\mathcal H_t$ be the
@@ -135,7 +137,8 @@ $\Pi(B_n\mid D_n)\le e^{-t/2}=n^{-2c_HM}\le n^{-c_HM}$. So it is not in $\AoneF_
   \Ps(\AoneF_n)\le\Ps(\mathcal E^{+c})+e^{-t}+2e^{-t}+2e^{-t/2}+0\le5n^Ae^{-c_2n/L^4}+3n^{-2c_HM},
 \end{gather*}
 because $3e^{-t}\le e^{-t/2}$ for $t\ge16$, and $e^{-t/2}=n^{-2c_HM}$. No independence between the events is used. A data
-set with $\pret<p$ lies in $\mathcal E_1^c\subseteq\mathcal E^{+c}$ (Lemma~\ref{lem:B-des}(i)), whether or not its posterior
+set with $\pret<p$ lies in $\mathcal E_1^c\subseteq\mathcal E^{+c}$ (on $\mathcal E_1$ every column has positive sample
+variance, so it is retained), whether or not its posterior
 is defined: the data sets with $2\le\pret<p$ are charged to the failure of the design event, which enters the bound
 once, and nothing is used about their posterior.
 \begin{itemize}
@@ -151,11 +154,10 @@ Therefore $\Ps(\AoneF_n)\le n^{-c_HM}$, which is display~\eqref{eq:thm1}. \qed
 \begin{proposition}[Each clause alone]\label{T1s:density}
 Assume A1--A6, with $c_H$, $M_0$, $C_1$ and $n_0(M)$ as in Section~\ref{A1:sec:const}. For every fixed $M\ge M_0$ and all
 $n\ge n_0(M)$,
-\[
-  \Ps\big[\Pi\{d_H(f,f^*)>\epsilon_n\mid D_n\}>n^{-c_HM}\big]\le n^{-c_HM}
-  \qquad\text{and}\qquad
-  \Ps\big[\Pi\{\abs S>s_0+C_1M\mid D_n\}>n^{-c_HM}\big]\le n^{-c_HM},
-\]
+\begin{align*}
+  \Ps\big[\Pi\{d_H(f,f^*)>\epsilon_n\mid D_n\}>n^{-c_HM}\big]&\le n^{-c_HM},\\
+  \Ps\big[\Pi\{\abs S>s_0+C_1M\mid D_n\}>n^{-c_HM}\big]&\le n^{-c_HM},
+\end{align*}
 with the same failure convention and with exceptional sets of data contained in $\AoneF_n$.
 \end{proposition}
 \begin{proof}
@@ -174,11 +176,11 @@ number $s_0$ in display~\eqref{eq:thm1} is a feature of the law of $(x,y)$.
 \begin{proof}
 In both representations the noise is centred and independent of $x$, and $x^\top\beta$, $x^\top\beta'$ have finite variance.
 So $\E[y\mid x]=\alpha+x^\top\beta=\alpha'+x^\top\beta'$ almost surely. Put $\delta:=\beta-\beta'$ and $T:=\supp\delta$, so
-$\abs T\le2s$. Then $x_T^\top\delta_T$ is almost surely constant, and with $w_j:=\sd(x_j)\delta_j$,
+$\abs T\le2s$. Then $x_T^\top\delta_T$ is almost surely constant. If $T\ne\emptyset$, then with $w_j:=\sd(x_j)\delta_j$,
 \[
-  0=\Var(x_T^\top\delta_T)=w^\top\Corr(x_T)\,w\ \ge\ \lmin\{\Corr(x_T)\}\,\norm w^2 .
+  0=\Var(x_T^\top\delta_T)=w^\top\Corr(x_T)\,w\ \ge\ \lmin\{\Corr(x_T)\}\,\norm w^2 ,
 \]
-If $T\ne\emptyset$ this forces $w=0$, hence $\delta=0$ because the standard deviations are positive: a contradiction. So
+which forces $w=0$, hence $\delta=0$ because the standard deviations are positive: a contradiction. So
 $T=\emptyset$, $\beta=\beta'$, then $\alpha=\alpha'$ and $\sigma^2=\Var(y-\alpha-x^\top\beta)=\sigma'^2$. For the last
 sentence: $C_q=2(s(A+2)+4)/\log2>2s$, $M\ge1$ and $\log n\ge1$ give $2s\le(C_qM+1)\log n$, and for
 $n\ge n_0(M)\ge n_{C_qM+1}$ A5 gives $\lmin\{\Corr(x_T)\}\ge c_\psi/n>0$ on such $T$.

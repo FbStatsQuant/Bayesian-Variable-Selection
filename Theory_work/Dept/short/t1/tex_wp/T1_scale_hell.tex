@@ -24,7 +24,8 @@ In this setting:
   \item \emph{(Truth.)} Under Assumption~A1 with $(\alpha^*,\bstar,\sigs^2)$, the rows $(x_i,\tilde y^{\mathrm r}_i)$ are
     i.i.d.\ from Assumption~A1 with $(\tilde\alpha,\tilde\beta,\tilde\sigma^2)$, the same $\Px$ and
     $\supp\tilde\beta=\supp\bstar$. The standardised effects $b_j$ and the ratio $\Var(x^\top\bstar)/\sigs^2$ are
-    unchanged, so Assumptions~A2--A6 and~A7$'$ hold with the same constants for the transformed problem.
+    unchanged, so each of Assumptions~A2--A6 and~A7$'$ that holds for the original problem holds with the same
+    constants for the transformed problem.
   \item \emph{(Original units.)} Items~(a)--(d) hold verbatim for the posterior $\Pi(\cdot\mid D_n)$ of $(S,\beta,\sigma^2)$ in
     the original units and for the fitted density $f$ of~\eqref{eq:th-dens}.
 \end{enumerate}
@@ -34,7 +35,7 @@ $\tilde\sigma=1$ and $\tilde\beta=\bstar/\sigs$.
 
 \begin{proof}
 (a) Since $C\tilde y^{\mathrm r}=C\yr/\sigma_\circ\ne0$, the transformed response has sample
-standard deviation $s_y/\sigma_\circ>0$ and the same standardised vector $\tilde y$, so the posterior of $(S,\vartheta_S,\tau^2)$ is
+standard deviation $s_y/\sigma_\circ>0$ and the same standardised vector $\tilde y=C\yr/s_y$, so the posterior of $(S,\vartheta_S,\tau^2)$ is
 the same for both data sets (Lemma~\ref{lem:B-score}(a), (g)). By Lemma~\ref{lem:B-score}(h), one standardised draw
 gives the response-scale draw $(S,s_y\vartheta_S,s_y^2\tau^2)$ for $\yr$ and $(S,(s_y/\sigma_\circ)\vartheta_S,(s_y/\sigma_\circ)^2\tau^2)$
 for $\tilde y^{\mathrm r}$; the first is $\mathsf T$ of the second. As $\mathsf T$ keeps $S$, the model marginals agree.
@@ -45,7 +46,7 @@ With $\bar y^{\mathrm r}=a_\circ+\sigma_\circ\bar{\tilde y}^{\mathrm r}$, $\hat\
 preserves this affinity of two Lebesgue densities on $\R$ and sends $\Normal(m,w)$ to
 $\Normal(a_\circ+\sigma_\circ m,\sigma_\circ^2w)$, so $d_H$ between two normal laws on $\R$ is unchanged when both are
 pushed forward by $u\mapsto a_\circ+\sigma_\circ u$.
-By~(b), given $x$ the draw $\mathsf T(S,\theta,v)$ built from $(\Xr,\yr)$ has law
+By~(b), given $x$ the fitted density of the draw $\mathsf T(S,\theta,v)$ built from $(\Xr,\yr)$ is that of
 $\Normal\{a_\circ+\sigma_\circ(\tilde a+x^\top\tilde b),\sigma_\circ^2v\}$, with
 $\tilde a=\hat\alpha(\theta;\tilde y^{\mathrm r})$ and $\tilde b=\beta(\theta)$, and the truth has law
 $\Normal(\alpha^*+x^\top\bstar,\sigs^2)=\Normal\{a_\circ+\sigma_\circ(\tilde\alpha+x^\top\tilde\beta),\sigma_\circ^2\tilde\sigma^2\}$.
@@ -60,9 +61,10 @@ from $(\tilde y^{\mathrm r},\tilde f^*)$. By~(c), $F\circ\mathsf T=\tilde F$; by
 for image measures, $\int F\,d\Pi(\cdot\mid\Xr,\yr)=\int\tilde F\,d\Pi(\cdot\mid\Xr,\tilde y^{\mathrm r})$.
 \par(e) $\tilde y^{\mathrm r}_i=\tilde\alpha+x_i^\top\tilde\beta+\varepsilon_i/\sigma_\circ$, and
 $\varepsilon_i/\sigma_\circ\sim\Normal(0,\tilde\sigma^2)$ is independent of $x_i$; the map is fixed and acts row by row,
-so the rows stay i.i.d. Also $\abs{\tilde\beta_j}\sd(x_j)/\tilde\sigma=\abs{\beta^*_j}\sd(x_j)/\sigs$, and
+so the rows stay i.i.d. Also $\abs{\tilde\beta_j}\sd(x_j)/\tilde\sigma=\abs{\beta^*_j}\sd(x_j)/\sigs$ and
+$\Var(x^\top\tilde\beta)/\tilde\sigma^2=\Var(x^\top\bstar)/\sigs^2$ (Assumptions~A6 and~A7$'$(b)), and
 Assumptions~A2--A5 and~A7$'$(a) involve only $x$ and $\supp\bstar$.
-\par(f) The map $(S,\theta,v)\mapsto(S,\beta(\theta),v)$ is a bijection that depends on $\Xr$ only
+\par(f) The map $(S,\theta,v)\mapsto(S,\beta(\theta),\sigma^2)$, $\sigma^2=v$, is a bijection that depends on $\Xr$ only
 and commutes with $\mathsf T$, and the mean of~\eqref{eq:th-dens} is $\bar y^{\mathrm r}+(x-\bar x^{\mathrm r})^\top\beta=\hat\alpha+x^\top\beta$.
 \end{proof}
 The design $\Xr$, $X$ and the $\hat s_j$ do not change; as $\tilde\beta=\bstar/\sigma_\circ$, the coded truth and the centred

@@ -24,7 +24,8 @@ In this setting:
   \item \emph{(Truth.)} Under Assumption~A1 with $(\alpha^*,\bstar,\sigs^2)$, the rows $(x_i,\tilde y^{\mathrm r}_i)$ are
     i.i.d.\ from Assumption~A1 with $(\tilde\alpha,\tilde\beta,\tilde\sigma^2)$, the same $\Px$ and
     $\supp\tilde\beta=\supp\bstar$. The standardised effects $b_j$ and the ratio $\Var(x^\top\bstar)/\sigs^2$ are
-    unchanged, so Assumptions~A2--A6 and~A7$'$ hold with the same constants for the transformed problem.
+    unchanged, so each of Assumptions~A2--A6 and~A7$'$ that holds for the original problem holds with the same
+    constants for the transformed problem.
   \item \emph{(Original units.)} Items~(a)--(d) hold verbatim for the posterior $\Pin{\cdot}$ of $(S,\beta,\sigma^2)$ in
     the original units and for the fitted density $f$ of~\eqref{eq:th-dens}.
 \end{enumerate}
@@ -45,7 +46,7 @@ With $\bar y^{\mathrm r}=a_\circ+\sigma_\circ\bar{\tilde y}^{\mathrm r}$, $\hat\
 preserves this affinity of two Lebesgue densities on $\R$ and sends $\Normal(m,w)$ to
 $\Normal(a_\circ+\sigma_\circ m,\sigma_\circ^2w)$, so $d_H$ between two normal laws on $\R$ is unchanged when both are
 pushed forward by $u\mapsto a_\circ+\sigma_\circ u$.
-By~(b), given $x$ the draw $\mathsf T(S,\vartheta,\sigma^2)$ built from $(\Xr,\yr)$ has law
+By~(b), given $x$ the fitted density of the draw $\mathsf T(S,\vartheta,\sigma^2)$ built from $(\Xr,\yr)$ is that of
 $\Normal\{a_\circ+\sigma_\circ(\tilde a+x^\top\tilde b),\sigma_\circ^2\sigma^2\}$, with
 $\tilde a=\hat\alpha(\vartheta;\tilde y^{\mathrm r})$ and $\tilde b=\beta(\vartheta)$, and the truth has law
 $\Normal(\alpha^*+x^\top\bstar,\sigs^2)=\Normal\{a_\circ+\sigma_\circ(\tilde\alpha+x^\top\tilde\beta),\sigma_\circ^2\tilde\sigma^2\}$.
@@ -60,7 +61,8 @@ from $(\tilde y^{\mathrm r},\tilde f^*)$. By~(c), $F\circ\mathsf T=\tilde F$; by
 for image measures, $\int F\,d\Pi(\cdot\mid\Xr,\yr)=\int\tilde F\,d\Pi(\cdot\mid\Xr,\tilde y^{\mathrm r})$.
 \par(e) $\tilde y^{\mathrm r}_i=\tilde\alpha+x_i^\top\tilde\beta+\varepsilon_i/\sigma_\circ$, and
 $\varepsilon_i/\sigma_\circ\sim\Normal(0,\tilde\sigma^2)$ is independent of $x_i$; the map is fixed and acts row by row,
-so the rows stay i.i.d. Also $\abs{\tilde\beta_j}\sd(x_j)/\tilde\sigma=\abs{\beta^*_j}\sd(x_j)/\sigs$, and
+so the rows stay i.i.d. Also $\abs{\tilde\beta_j}\sd(x_j)/\tilde\sigma=\abs{\beta^*_j}\sd(x_j)/\sigs$ and
+$\Var(x^\top\tilde\beta)/\tilde\sigma^2=\Var(x^\top\bstar)/\sigs^2$ (Assumptions~A6 and~A7$'$(b)), and
 Assumptions~A2--A5 and~A7$'$(a) involve only $x$ and $\supp\bstar$.
 \par(f) The map $(S,\vartheta,\sigma^2)\mapsto(S,\beta(\vartheta),\sigma^2)$ is a bijection that depends on $\Xr$ only
 and commutes with $\mathsf T$, and the mean of~\eqref{eq:th-dens} is $\bar y^{\mathrm r}+(x-\bar x^{\mathrm r})^\top\beta=\hat\alpha+x^\top\beta$.

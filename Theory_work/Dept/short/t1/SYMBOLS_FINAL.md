@@ -100,3 +100,32 @@ In co/ct/E2 only the response scale occurs (C2–C4); the standardised scale occ
    $s_0^{\rm ret}$; $r\to s_0^{\rm ret}$ (C15); $k$ is not introduced. The draft `SYMBOLS.md` (another worker, read after
    this file was first written) agrees with §3 (its F7) and with the $\mathcal H_t$ / $\mathcal H_1,\mathcal H_2$ clash (its
    F14); it proposed no resolution for F14, C17 is ours.
+
+## 5. The seam: symbols of the legacy tools that Theorem 1's text cites (added 2026-12-09, TR1)
+
+Cited items (from `tex_wp/tr1_cites.py`): `lem:B-score` (a), (b), (d), (e), (f), (g), (h); `lem:B-aux-det` (b);
+`lem:B-aux-chi` (a); `lem:B-aux-prior` (a); `lem:B-aux-tail` (a), (b), (c); `lem:B-aux-mix` (whole). `lem:B-post` is
+not cited by the units. Plus the surviving conventions `A0a_setting.tex` l.1–72 and `A0b_notation.tex` l.1–16, 143–177.
+These stay in the legacy notation; the bridge `tex_wp/T1_bridge.tex` (Table `T1s:tab-bridge`) translates them.
+Every symbol of their statements is listed here; "same" = same meaning in both notations.
+
+| legacy symbol (where) | in §A.2 | status / bridge row |
+|---|---|---|
+| standardised draw $(S,\theta_S,v)$ (B-score(g); A0a l.32; A0b scale table) | $(S,\vartheta_S,\tau^2)$ | changed — row 1 (C5, C6) |
+| standardised response $y$ (B-score setting, (e), (f), (g)) | $\tilde y$ | changed — row 1 (C9). Generic $y$ (row response, density argument in A0a) same |
+| response-scale draw $(S,\vartheta_S,\sigma^2)$, $\vartheta_S=s_y\theta_S$, $\sigma^2=s_y^2v$ (B-score(h); A0b) | $(S,\theta_S,v)$, $\theta_S=s_y\vartheta_S$, $v=s_y^2\tau^2$ | changed — row 2 (C3, C4) |
+| coded truth $\vartheta^*=\DX\bstar$ (A0b l.158–160) | $\theta^*=D_x\bstar$ | changed — row 3 (C2, C8) |
+| $d_j$, $\DX$ (eq:standardise via the B-score setting; A0b) | $\hat s_j$, $D_x$ | changed — row 3 (C7, C8) |
+| $P^\perp_{\one}$ (B-score(h); A0b) | $C$ | changed — row 4 (C1); $\one^\perp$ same |
+| proof domain $\mathcal P_n$ (A0b l.165–167) | "data sets with a defined posterior" (WP-T1 l.18–19) | changed — row 4 (new) |
+| $\SSq_S$ (B-score setting, (a), (c), (f), (g), (h)) | $Q_S$ | changed — row 5 (C12) |
+| $\mathsf D_S$ (B-score setting, (a), (b), (d); B-aux-det(b); B-aux-mix) | $D_S$ | changed — row 5 (C11) |
+| $\Dn$, $\Pin{S}$, $\pis{S}$ (B-score setting, (a), (e), (g); A0a; A0b) | $D_n$, $\Pi(S\mid D_n)$ | changed — row 6 (C10; `\Pin`, `\pis` new) |
+| $\P^*$ (A0a l.23; A0b l.13) | $\Ps$ | changed — row 6 (C13) |
+| $\mathsf M_S$, $P_{X_S}$, $G_S$, $z_S$, $H_S$, $\Om$, $K$, $\varpi$, $w$, $\upsilon_n$, $\lambda_l$, $\lmin$, $g$, $\mathsf r_g$, $a_0$, $b_0$, $a_0+n/2=\bar a_n$, $s_y$, $a_\circ$, $\sigma_\circ$, $\Xr$, $\yr$, $X$, $X_S$, $p$ (= $\pret$) | same | same (named in the bridge's "same" list or generic). $\upsilon_n$ is WP-A2's $f(\lambda)$, kept (clash with the density $f$) |
+| B-aux-mix: $\mathsf m_c(S;u)$, $\mathsf C_n(c)$, $\mathsf n_{S,v}$, $\mathrm{ig}_c$, $\one^\perp$, $du$, $v$ | same | same; $v$ there is an integration variable (the bridge says so) |
+| B-aux-chi(a): $\chi^2_d$, $d$, $x$; B-aux-prior(a), B-aux-tail(a)–(c): $w$, $k$, $k'$, $m$, $j$, $s_0$ (a generic integer) | same | same |
+| A0a: $x$, $x_j$, $\alpha^*$, $\bstar$, $\varepsilon$, $\sigs$, $\Sz$, $\sz$, $\Px$, $\zeta_j$, $\E^*$, $\phi$, $b_j$, $\bbmin$, $\PIP_j$, $\HPM$, $\MPM$, $f$, $f^*$, $d_H$, $\bar y^{\mathrm r}$, $\bar x^{\mathrm r}$, $r_n$, $\epsilon_n$, $M$, $c$, $n_c$, $\praw$; original-units draw $(S,\beta,\sigma^2)$ | same | same. $b_j$ (standardised effect) no longer clashes: WP-A1 (I-4)'s $b_j=\theta_j/\hat s_j$ is in the part WP-T1 replaces |
+| A0b l.1–16: $\P$, $\P_e$, $\set p$, $\lmin$, $\lambda_{\max}$, candidate $x_{\mathcal C}$, $P_{x_{\mathcal C}}$, $p_{\mathcal C}$, $\Dn^{\mathcal C}$ | same ($\Dn^{\mathcal C}\to D_n^{\mathcal C}$, row 6) | same |
+
+Mechanical check: `tex_wp/tr1_bridge_check.py` (output `tex_wp/bridge_check.out`): 0 unclassified symbols.

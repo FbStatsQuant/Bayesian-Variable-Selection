@@ -1,7 +1,8 @@
 % T1_core.tex (W1, T1 shortening wave): A0d l.18-25, 48-56, 67-72; A0i l.141-160, 402-683. Table: T1_core.notes.md.
 
 \paragraph{Fixed designs.} A \emph{fixed design} is a pair $(X,\theta^*)$ with $X\in\R^{n\times p}$,
-$CX=X$, $\norm{X_j}^2=n-1$ for every $j$, and $\theta^*\in\R^p$. Put $\Sz:=\supp\theta^*$,
+$CX=X$ for the centring matrix $C:=I_n-\one\one^\top/n$, $\norm{X_j}^2=n-1$ for every $j$, and
+$\theta^*\in\R^p$. Put $\Sz:=\supp\theta^*$,
 $\sz:=\abs\Sz$, $\mu:=X\theta^*$, $G_T:=X_T^\top X_T$ and $K:=\min(p,\lfloor n/2\rfloor)$. The data are $(X,\yr)$ with
 $\yr=\alpha^*\one+X\theta^*+e$, where $e\sim\P_e:=\Normal_n(0,I_n)$ (unit Gaussian noise), with expectation $\E_e$, and
 $\Pi_{X,\theta^*,e}$ denotes the posterior of Section~\ref{sec:model} computed from these data, with the
@@ -51,7 +52,7 @@ the column space of $X_T$, which lies in $\one^\perp$ because the columns are ce
 $\bar a_n:=a_0+n/2$, $\mathsf c_A:=(4A+1)/(4A+2)$, and
 \begin{equation}\label{eq:B-aux-CX}
 \begin{gathered}
-  C_{X,1}:=3A+5,\qquad C_{X,2}:=2\bar s+1+\frac{\bar s(A+2)+5}{\log2},\qquad
+  C_{X,1}:=3A+5,\qquad C_{X,2}:=2\bar s+1+\frac{\bar s(A+2)+5}{\log2},\\
   C_{X,3}:=34\,C_{X,1}+3,\qquad C_{X,4}:=34(A+1)+2,\\
   C_{X,5}:=\max\Big\{32\,C_{X,4},\ 8\,C_{X,3},\ 8\bar{\mathsf B},\ \frac{48}{\log2}\Big\},\qquad
   C_{X,6}:=C_{X,3}+2\sqrt{2\,C_{X,4}C_{X,5}}+C_{X,5},\\
@@ -100,8 +101,9 @@ $S\subseteq\set p$ (not only $S\in\Om$) put $\mathsf q(S):=w(\abs S)\,D_S^{-1/2}
 As $n\ge2\bar s$ and $\sz\le p$, $\Sz\in\Om$. As $\varpi$ is proportional to $w$ and $2b_0+Q_S=(2\hat b+\mathsf Q_S)/s_y^2$,
 Lemma~\ref{lem:B-score}(a) gives $\Pi(S)\le\mathsf q(S)/\mathsf q(\Sz)$ for $S\in\Om$. The null event $\{\mathsf y=0\}$ is
 left out; off it, the posterior probabilities below are continuous functions of $e$, hence measurable. Note that
-$t\ge M_X\log n\ge\max\{16,\log n\}$ and $\log n\ge8$. All column spaces and $\mu$ lie in $\one^\perp$, so $\norm{P_Se}^2$,
-$e^\top\mathsf M^{(c)}_Se$ ($c>0$) and $e^\top(I-\mathsf M_S)\mu$ are unchanged when $e$ is replaced by $\mathsf e$.
+$t\ge M_X\log n\ge\max\{16,\log n\}$ and $\log n\ge8$. All column spaces and $\mu$ lie in $\one^\perp$, so $P_S\mathsf e=P_Se$ and
+$\mathsf M^{(c)}_S\mathsf e=\mathsf M^{(c)}_Se$ for every $c>0$; hence $\norm{P_Se}^2$, $e^\top\mathsf M^{(c)}_Se$ and
+$e^\top(I-\mathsf M_S)\mu$ are unchanged when $e$ is replaced by $\mathsf e$.
 
 \emph{Step 1 (signal and noise).} Let $\Sz\subseteq S\subseteq\set p$. Then $X_S\theta^*_S=\mu$, and by (E) and~(C)
 the penalty $\mathsf z(\phi):=\norm{X_S\phi}^2+\norm\phi^2$ of Lemma~\ref{lem:B-aux-ridge}(a) satisfies
@@ -132,7 +134,7 @@ degrees of freedom; by Lemma~\ref{lem:B-aux-chi}(a) with $x=k(\log p+1)+t$ it ex
 probability at most $e^{-x}$, and a union over the at most $p^k$ sets of size $k$ gives
 $e^{-t}\sum_{k\ge1}e^{-k}\le0.59\,e^{-t}$. (G3): $e^\top(I-\mathsf M_S)\mu$ is centred normal with variance
 $\norm{(I-\mathsf M_S)\mu}^2\le\mathsf d_S$, because $0\preceq I-\mathsf M_S\preceq I$, and a standard normal variable
-exceeds $\sqrt{2x}$ in absolute value with probability at most $2e^{-x}$; the union over sizes gives
+exceeds $\sqrt{2x}$ in absolute value with probability at most $2e^{-x}$; the union over the at most $p^k$ sets of each size $k\le m$, at level $x=x_k$, gives
 $2e^{-t-1}\sum_{k\ge0}e^{-k}\le1.17\,e^{-t}$.
 
 On $\mathcal Z_t$ the following hold, by~\eqref{eq:B-aux-sandwich}.

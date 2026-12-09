@@ -88,14 +88,15 @@ with rows $\zeta_i^\top$. Since $\Xr_j=(\E x_j)\one+\sd(x_j)\mathsf Z_j$,
 \emph{(a)} Fix $j$. The $\zeta_{ij}$, $i\le n$, are i.i.d.\ with $\E\zeta_{ij}^2=1$ and
 $\E\exp(\lambda\zeta_{ij})\le\exp(L^2\lambda^2/2)$ (Assumption~A4 for the $j$-th unit vector). Markov's inequality with
 Lemma~\ref{lem:B-aux-subg}(iv) for $\mathsf c=L\ge1$, at $\lambda=1/(64L^4)$ in the first line and at
-$\lambda=1/(96L^4)\le1/(4L^2)$ in the second, and Lemma~\ref{lem:B-aux-subg}(i) for $\bar\zeta_j$ with $\mathsf c^2=L^2/n$
-(since $\E\exp(\lambda\bar\zeta_j)=\prod_i\E\exp(\lambda\zeta_{ij}/n)\le\exp\{L^2\lambda^2/(2n)\}$) in the third, give
+$\lambda=1/(96L^4)\le1/(4L^2)$ in the second, and Lemma~\ref{lem:B-aux-subg}(i) for $\bar\zeta_j$ with $\mathsf c^2=L^2/n$ (its proof gives the same bound for
+$\P(\abs Y\ge t)$;
+since $\E\exp(\lambda\bar\zeta_j)=\prod_i\E\exp(\lambda\zeta_{ij}/n)\le\exp\{L^2\lambda^2/(2n)\}$) in the third, give
 \begin{align*}
   \P(\mathsf w_j\le\tfrac34)&=\P\big\{\textstyle\sum_i(1-\zeta_{ij}^2)\ge n/4\big\}\le\exp(-\lambda n/4+8n\lambda^2L^4)=\exp\{-n/(512L^4)\},\\
   \P(\mathsf w_j\ge\tfrac43)&=\P\big\{\textstyle\sum_i(\zeta_{ij}^2-1)\ge n/3\big\}\le\exp(-\lambda n/3+16n\lambda^2L^4)=\exp\{-n/(576L^4)\},\\
   \P(\abs{\bar\zeta_j}\ge\tfrac12)&\le2\exp\{-n/(8L^2)\}\le2\exp\{-n/(8L^4)\}.
 \end{align*}
-Outside these three events, $\tfrac12<\tfrac34-\tfrac14<\mathsf w_j-\bar\zeta_j^2\le\mathsf w_j<\tfrac43$, so
+Outside these three events, $\tfrac12=\tfrac34-\tfrac14<\mathsf w_j-\bar\zeta_j^2\le\mathsf w_j<\tfrac43$, so
 by~\eqref{eq:B-aux-zeta} $d_j^2/\Var(x_j)>\tfrac12$ and $d_j^2/\Var(x_j)<4n/\{3(n-1)\}\le2$, the last step because $n\ge3$.
 Each exponent is at least $n/(576L^4)$, so $\P\{d_j^2/\Var(x_j)\notin[\tfrac12,2]\}\le4\exp\{-n/(576L^4)\}$. A union
 bound over $j\le p$ gives~(a) with $c_1=1/576$.
@@ -213,8 +214,10 @@ $\mathsf Z^\top P^\perp_{\one}\mathsf Z=\sum_i(\zeta_i-\bar\zeta)(\zeta_i-\bar\z
 Let $1\le\abs T\le q'$ and $u\in\R^T$, and let $w\in\R^p$ equal $\Theta_Tu$ on $T$ and $0$ elsewhere, so
 $\abs{\supp w}\le q$. With $a:=-w^\top\bar\zeta$, on $\mathcal E_2(q)$,
 \begin{equation}\label{eq:B-aux-centred}
-  u^\top G_Tu=n\,w^\top\hat\Sigma^\zeta w=\sum_i(a+w^\top\zeta_i)^2\ge\tfrac n2\big\{a^2+\Var(w^\top\zeta)\big\}
-  \ge\tfrac n2\,w_T^\top\Corr(x_T)w_T\ge\tfrac{c_\psi}2\norm w^2\ge\tfrac{c_\psi}4\norm u^2 ,
+\begin{split}
+  u^\top G_Tu&=n\,w^\top\hat\Sigma^\zeta w=\sum_i(a+w^\top\zeta_i)^2\ge\tfrac n2\big\{a^2+\Var(w^\top\zeta)\big\}\\
+  &\ge\tfrac n2\,w_T^\top\Corr(x_T)w_T\ge\tfrac{c_\psi}2\norm w^2\ge\tfrac{c_\psi}4\norm u^2 ,
+\end{split}
 \end{equation}
 the last step because $\norm w^2=\sum_{j\in T}\{\Var(x_j)/d_j^2\}u_j^2$ and $d_j^2\le2\Var(x_j)$ on $\mathcal E_1$.
 

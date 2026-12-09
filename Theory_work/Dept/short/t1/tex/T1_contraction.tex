@@ -43,11 +43,13 @@ last inequality over $\rho\in[0,1)$: $\E_xg=\int_0^1\Px\{g>\rho\}\,d\rho$, and t
 
 \paragraph{Posterior contraction for a random design.} At a given $n$, let the rows $(x_i,\yr_i)$ be i.i.d., with
 $x_i\sim\Px$ an arbitrary law on $\R^p$, $\yr_i=\alpha^*+x_i^\top\bstar+\varepsilon_i$ and $\varepsilon_i\sim\Normal(0,1)$
-independent of the design (unit noise), $\sz=\abs{\supp\bstar}$ and $p\le n^A$. On $\{p_{\mathrm{ret}}\ge2\}$, with $R$ the set
-of retained columns, put $\mu:=P^\perp_{\one}\Xr\bstar$ and let $\vartheta^*:=\DX\bstar$ be restricted to $R$. Two support
+independent of the design (unit noise), $\sz=\abs{\supp\bstar}$ and $p\le n^A$, $A\ge1$. On $\{p_{\mathrm{ret}}\ge2\}$, with
+$R$ the set of retained columns, put $\vartheta^*:=(d_j\beta^*_j)_{j\in R}$ and $\mu:=P^\perp_{\one}\Xr\bstar$; a removed
+column is constant in the sample, so $\mu=X\vartheta^*$. Two support
 sizes enter: the population size $\sz$, and the retained size $r:=\abs{\supp\vartheta^*}=\abs{R\cap\supp\bstar}\le\sz$,
-with $r=\sz$ when no column is removed. In (C), (ND) and $m_n(t)$ the true model is $\supp\vartheta^*$ and its size is
-$r$; the conditions (E; $\mathsf B$), (C; $\mathsf B'$) and (ND; $c_D,m$) of Definition~\ref{def:B-fd} are then events
+with $r=\sz$ when no column is removed. In (C), (ND) and $m_n(t)$ the design is the retained one: the true model is
+$\supp\vartheta^*$, its size is $r$, and $p$, $K$ there are $p_{\mathrm{ret}}$ and $\min(p_{\mathrm{ret}},\lfloor n/2\rfloor)$,
+as in the prior; the conditions (E; $\mathsf B$), (C; $\mathsf B'$) and (ND; $c_D,m$) of Definition~\ref{def:B-fd} are then events
 of the design.
 
 \begin{proposition}[Contraction bound]\label{prop:B-contract}

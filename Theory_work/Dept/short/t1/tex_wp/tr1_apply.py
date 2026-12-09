@@ -26,7 +26,7 @@ RULES = [
   ("C17 H_1 -> L_1 (core)", re.escape(L("~mathcal H_1")), L("~mathcal L_1"), "T1_core"),
   ("C17 H_2 -> L_2 (core)", re.escape(L("~mathcal H_2")), L("~mathcal L_2"), "T1_core"),
   ("C9 y -> tilde y (core l.97)", re.escape("so $y=" + L("~mathsf y/s_y$")), "so $" + L("~tilde y=~mathsf y/s_y$"), "T1_core"),
-  ("C7 d_j -> hat s_j", "(?<![A-Za-z"+RB+"{_^])d_j", L("~hat s_j"), "T1_alt_E2"),
+  ("C7 d_j -> hat s_j", "(?<![A-Za-z"+RB+"{_^])d_j", L("~hat s_j"), "T1_contraction T1_alt_E2"),
   # C15: bare r (retained size) -> s_0^{ret}; not inside \rm, \mathrm r, words
   ("C15 r -> s_0^ret", "(?<![A-Za-z"+RB+"])(?<!"+RB+"mathrm )r(?![A-Za-z{])", L("s_0^{~rm ret}"), "T1_contraction T1_alt_E2"),
 ]

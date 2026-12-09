@@ -13,15 +13,15 @@ where $\E_x$ integrates $x\sim\Px$ with the sample fixed.
 \end{lemma}
 
 \begin{proof}
-Let $\mathcal W$ be the class of the sets $W_{a,u,\tau}:=\{x\in\R^p:\abs{a+u^\top x}>\tau\}$ with $a\in\R$,
-$\abs{\supp u}\le d$ and $\tau\ge0$, and $\mathcal W_0$ its countable subclass with rational $a$, $u$, $\tau$. Write
+Let $\mathcal W$ be the class of the sets $W_{a,u,r}:=\{x\in\R^p:\abs{a+u^\top x}>r\}$ with $a\in\R$,
+$\abs{\supp u}\le d$ and $r\ge0$, and $\mathcal W_0$ its countable subclass with rational $a$, $u$, $r$. Write
 $\Px(W)$ for the probability of $W$ and $\hat\Px(W):=n^{-1}\sum_i\ind{x_i\in W}$ for its sample frequency.
 
 \emph{Number of traces.} For a fixed $T\subseteq\set p$ with $\abs T=d$, the functions $x\mapsto a+u^\top x$ with
 $\supp u\subseteq T$ form a vector space of dimension at most $d+1$. So the sets $\{a+u^\top x\ge0\}$ form a class of
 Vapnik--Chervonenkis dimension at most $d+1$, which by Sauer's lemma \citep{Sauer1972} has at most $(N+1)^{d+1}$ distinct
 traces on any $N$ points \citep[Section~3]{BoucheronBousquetLugosi2005}; so has the class of the complements
-$\{a+u^\top x>0\}$. Since $W_{a,u,\tau}=\{a-\tau+u^\top x>0\}\cup\{-a-\tau-u^\top x>0\}$ and every $u$ with $\abs{\supp u}\le d$
+$\{a+u^\top x>0\}$. Since $W_{a,u,r}=\{a-r+u^\top x>0\}\cup\{-a-r-u^\top x>0\}$ and every $u$ with $\abs{\supp u}\le d$
 is supported in one of the $\binom pd\le p^d$ sets $T$, $\mathcal W$ has at most $p^d(N+1)^{2(d+1)}$ traces on $N$ points.
 
 \emph{Relative deviations.} By the relative deviation inequality of Vapnik and Chervonenkis in the form of
@@ -30,11 +30,11 @@ $N=2n$, there is an event $\mathcal E^{\rm tr}(d,\delta)$ of probability at leas
 $\Px(W)-\hat\Px(W)\le\eta_n(d,\delta)\sqrt{\Px(W)}$ for every $W\in\mathcal W_0$. With
 $\eta\sqrt{\Px(W)}\le\frac12\Px(W)+\frac12\eta^2$ this gives $\Px(W)\le2\hat\Px(W)+\eta_n^2(d,\delta)$ for $W\in\mathcal W_0$.
 
-\emph{All real parameters.} Fix the sample in $\mathcal E^{\rm tr}(d,\delta)$ and $W=W_{a,u,\tau}\in\mathcal W$. Choose
+\emph{All real parameters.} Fix the sample in $\mathcal E^{\rm tr}(d,\delta)$ and $W=W_{a,u,r}\in\mathcal W$. Choose
 rational $(a_k,u_k)\to(a,u)$ with $\supp u_k\subseteq\supp u$, put $\epsilon_k:=\abs{a_k-a}+\norm{u_k-u}\max_i\norm{x_i}$,
-choose rational $\tau_k\in[\tau+\epsilon_k,\tau+\epsilon_k+1/k]$, and let $W_k:=W_{a_k,u_k,\tau_k}\in\mathcal W_0$. If
-$x_i\in W_k$, then $\abs{a+u^\top x_i}>\tau_k-\epsilon_k\ge\tau$; so $\hat\Px(W_k)\le\hat\Px(W)$. If $x\in W$, then
-$x\in W_k$ for all large $k$, since $\abs{a_k+u_k^\top x}\to\abs{a+u^\top x}>\tau$ and $\tau_k\to\tau$; so
+choose rational $r_k\in[r+\epsilon_k,r+\epsilon_k+1/k]$, and let $W_k:=W_{a_k,u_k,r_k}\in\mathcal W_0$. If
+$x_i\in W_k$, then $\abs{a+u^\top x_i}>r_k-\epsilon_k\ge r$; so $\hat\Px(W_k)\le\hat\Px(W)$. If $x\in W$, then
+$x\in W_k$ for all large $k$, since $\abs{a_k+u_k^\top x}\to\abs{a+u^\top x}>r$ and $r_k\to r$; so
 $\Px(W)\le\liminf_k\Px(W_k)$ by Fatou's lemma. Hence $\Px(W)\le2\hat\Px(W)+\eta_n^2(d,\delta)$ for every $W\in\mathcal W$.
 
 \emph{Integration.} For $g(x):=\min\{1,(a+u^\top x)^2/c\}$ and $0\le\rho<1$, $\{g>\rho\}=W_{a,u,\sqrt{c\rho}}$. Integrate the
@@ -43,11 +43,13 @@ last inequality over $\rho\in[0,1)$: $\E_xg=\int_0^1\Px\{g>\rho\}\,d\rho$, and t
 
 \paragraph{Posterior contraction for a random design.} At a given $n$, let the rows $(x_i,\yr_i)$ be i.i.d., with
 $x_i\sim\Px$ an arbitrary law on $\R^p$, $\yr_i=\alpha^*+x_i^\top\bstar+\varepsilon_i$ and $\varepsilon_i\sim\Normal(0,1)$
-independent of the design (unit noise), $\sz=\abs{\supp\bstar}$ and $p\le n^A$. On $\{p_{\mathrm{ret}}\ge2\}$, with $R$ the set
-of retained columns, put $\mu:=C\Xr\bstar$ and let $\theta^*:=D_x\bstar$ be restricted to $R$. Two support
+independent of the design (unit noise), $\sz=\abs{\supp\bstar}$ and $p\le n^A$, $A\ge1$. On $\{p_{\mathrm{ret}}\ge2\}$, with
+$R$ the set of retained columns, put $\theta^*:=(\hat s_j\beta^*_j)_{j\in R}$ and $\mu:=C\Xr\bstar$; a removed
+column is constant in the sample, so $\mu=X\theta^*$. Two support
 sizes enter: the population size $\sz$, and the retained size $s_0^{\rm ret}:=\abs{\supp\theta^*}=\abs{R\cap\supp\bstar}\le\sz$,
-with $s_0^{\rm ret}=\sz$ when no column is removed. In (C), (ND) and $m_n(t)$ the true model is $\supp\theta^*$ and its size is
-$s_0^{\rm ret}$; the conditions (E; $\mathsf B$), (C; $\mathsf B'$) and (ND; $c_D,m$) of Definition~\ref{def:B-fd} are then events
+with $s_0^{\rm ret}=\sz$ when no column is removed. In (C), (ND) and $m_n(t)$ the design is the retained one: the true model is
+$\supp\theta^*$, its size is $s_0^{\rm ret}$, and $p$, $K$ there are $p_{\mathrm{ret}}$ and $\min(p_{\mathrm{ret}},\lfloor n/2\rfloor)$,
+as in the prior; the conditions (E; $\mathsf B$), (C; $\mathsf B'$) and (ND; $c_D,m$) of Definition~\ref{def:B-fd} are then events
 of the design.
 
 \begin{proposition}[Contraction bound]\label{prop:B-contract}
