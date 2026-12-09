@@ -64,3 +64,4 @@ Measured with `python Lean/scripts/lean_length.py --modules`.
 | W3-R (Track R RowInst) | `3474788ec` | 15025 | 24456 | +2467 / +2467 | Additive Part1/RowInst.lean (842 lines) before DistInst/SelInst/SelResid deletion; NOTS PASS (`3165847`) |
 | W3-C (Track C Core) | `04db3325a` | 16339 | 25770 | +3781 / +3781 | Additive 21 Track C proofs in Part1/Core.lean (1,821 raw / 1,577 code) before Dist/Select deletion |
 | W4-S (Track S Select) | `729f5d7e1` | 14266 | 23697 | +1708 / +1708 | Rewrote Select.lean on Core (3,252→822 raw, 2,814→741 code, −2,073 code lines); Dist/SelInst/SelResid pending |
+| W4-D (Track D Dist) | `fcb642510` | 12558 | 21989 | 0 / 0 | Rewrote Dist.lean on Core (3,306→1,385 raw, 2,911→1,203 code, −1,708 code lines); net back to baseline; Bridge/DistInst/PostResid/SelInst/SelResid/Tools/Thresholds cleanup pending |

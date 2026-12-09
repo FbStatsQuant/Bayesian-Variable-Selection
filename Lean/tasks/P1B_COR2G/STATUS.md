@@ -1,6 +1,7 @@
 # Phase 1B Status: Corollary 2G Part I (`lean/p1b-cor2g`)
 
-- **Updated:** 2026-12-09 16:47 CT
+- **Updated:** 2026-12-09 16:58 CT
+- **Pod lead:** Fable 5.2 on Claude Personal (effort high) from 16:55 CT (owner order; no antigravity/Neon agents)
 - **Branch:** `lean/p1b-cor2g`
 - **Base commit:** `1e29223c9` merged (`051224fe` initial base; 18 MAINS incl. Thm 3, `wzs_eq`, `lem_IGint_lintegral`, `Bridge.lean` Hellinger import)
 - **Frozen statement check:** `Statement.lean` (`ec25595fce70dc5b695651ae826190a602bf1f3e`) and `Proof.lean` (`4e0aec1b620f6a9dc11d3eaddddae00eed43a2c9`) verified byte-identical to `lean-cor2g-original`.
@@ -30,7 +31,7 @@
 ## Wave 4 Tasks (Authoring-Only, Parallel)
 | Task | Track | Target File(s) | Model | Task ID | Status |
 |---|---|---|---|---|---|
-| W4-D | Track D | `Lean/SmcBvs/Cor2G/Part1/Dist.lean` | Opus (`claude-personal` / `claude-opus-5-5`, high) | `node:delegated-task:command%3Amcp%3Ae133e2d3-ba01-46eb-b396-e0b93b210c9b%3Adelegate-task%3Afff45361-1aac-43d1-b67b-d9153864ab19` | Running (worktree, authoring-only) |
+| W4-D | Track D | `Lean/SmcBvs/Cor2G/Part1/Dist.lean` | Opus (`claude-personal` / `claude-opus-5-5`, high) | `node:delegated-task:command%3Amcp%3Ae133e2d3-ba01-46eb-b396-e0b93b210c9b%3Adelegate-task%3Afff45361-1aac-43d1-b67b-d9153864ab19` | Cherry-picked (`fcb642510` from `f5e79b3b4`, 1,385 raw / 1,203 code lines, was 3,306 / 2,911); compile pending next NOTS slot after `3165959` |
 | W4-S | Track S | `Lean/SmcBvs/Cor2G/Part1/Select.lean` | Astra (`codex` / `gpt-6.2-astra`, high) | `node:delegated-task:command%3Amcp%3Ae133e2d3-ba01-46eb-b396-e0b93b210c9b%3Adelegate-task%3A468b575a-1253-4ff8-a2ac-a1a885214d94` | Cherry-picked (`729f5d7e1`, 822 raw / 741 code lines); compile pending next NOTS slot after `3165959` |
 
 ## Schedule & Reporting
