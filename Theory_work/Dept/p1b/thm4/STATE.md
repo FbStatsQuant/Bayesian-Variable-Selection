@@ -115,3 +115,4 @@ Commit rule: zero-Lean changes land after the manager's OK. Lean-impacting chang
 - Wave 2b launched:
   - U7 Opus: node:delegated-task:command%3Amcp%3A3029615c-2494-4654-b21b-114ae8ac6895%3Adelegate-task%3A6926924a-95fe-42a8-ad4e-dfadb3b395e3
   - U8 Opus: node:delegated-task:command%3Amcp%3A3029615c-2494-4654-b21b-114ae8ac6895%3Adelegate-task%3A96ccbabd-3522-42c7-8324-79d914195d78
+- U5 DONE: 107 → 100 (−7); confirm the $av$ case-split wording at review. Wave 2c: U10 Opus launched.
