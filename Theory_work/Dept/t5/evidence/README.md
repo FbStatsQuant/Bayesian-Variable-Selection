@@ -105,3 +105,9 @@ Batch-B task 161 (main n = 200, p = 1e4, rep 11) was killed by Slurm OUT_OF_MEMO
 while the sampled MaxRSS was 3.2 GB: the v3.1.1 engine's true peak exceeded 12 GB at least once in a short spike that
 accounting sampling missed. Rerun once with the same seed and 32 GB (manager ruling 12-07; DECISIONS D11 precedent).
 The final report lists every OOM attempt and the number of B tasks that needed an OOM rerun.
+
+Output-neutrality job 3122874 (p = 1e4 case, rep 61; four concurrent fits on 4 CPUs) was killed OUT_OF_MEMORY at
+61.9 h with MaxRSS 12.58 GB under a 12 GB request. Cause: the lead lowered the request from 24 GB to 12 GB on 12-06 to
+pass the per-user memory queue limit, which was too little for four concurrent p = 1e4 fits. The "off" process was
+killed, so there was no verdict (not a FAIL). The ref, ref2 and on outputs are kept on scratch. The hedge 3157634
+(rep 42, 24 GB) decides the batch-B quarantine. No partial comparison (manager ruling 12-09).
