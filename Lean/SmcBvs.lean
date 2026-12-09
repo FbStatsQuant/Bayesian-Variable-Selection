@@ -22,7 +22,6 @@ import SmcBvs.Hellinger.Reduction
 import SmcBvs.Dist.Transfer
 import SmcBvs.Dist.LemmaX
 import SmcBvs.Dist.Dist1
-import SmcBvs.Size.Tail
 import SmcBvs.Posterior.Conjugacy
 import SmcBvs.Posterior.GaussInt
 import SmcBvs.Posterior.ClosedForm

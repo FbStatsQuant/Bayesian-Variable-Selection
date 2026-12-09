@@ -15,13 +15,6 @@ noncomputable section
 
 namespace SmcBvs
 
-/-- `log n ≤ 4 n^{1/4}`-type bound: for `x ≥ 1`, `log x ≤ 4 x^{1/4}`. -/
-lemma log_le_four_rpow {x : ℝ} (hx : 1 ≤ x) : Real.log x ≤ 4 * x ^ ((1 : ℝ) / 4) := by
-  have hx0 : 0 < x := by linarith
-  have h := Real.log_le_sub_one_of_pos (Real.rpow_pos_of_pos hx0 ((1 : ℝ) / 4))
-  rw [Real.log_rpow hx0] at h
-  linarith
-
 lemma exists_window_onset (M : ℝ) :
     ∃ N : ℕ, 3 ≤ N ∧ ∀ n : ℕ, N ≤ n → M * Real.log n ≤ Real.sqrt n := by
   set R : ℝ := 4 * max M 1 with hR
@@ -29,6 +22,11 @@ lemma exists_window_onset (M : ℝ) :
   refine ⟨⌈R ^ 4⌉₊ + 3, by omega, fun n hn => ?_⟩
   have hN1 : (1 : ℝ) ≤ n := by exact_mod_cast (by omega : 1 ≤ n)
   have hN0 : (0 : ℝ) ≤ n := by linarith
+  have hlog : Real.log n ≤ 4 * (n : ℝ) ^ ((1 : ℝ) / 4) := by
+    have hn0 : (0 : ℝ) < n := by linarith
+    have h := Real.log_le_sub_one_of_pos (Real.rpow_pos_of_pos hn0 ((1 : ℝ) / 4))
+    rw [Real.log_rpow hn0] at h
+    linarith
   set r : ℝ := (n : ℝ) ^ ((1 : ℝ) / 4) with hr
   have hr1 : 1 ≤ r := Real.one_le_rpow hN1 (by norm_num)
   have hr4 : r ^ 4 = n := by
@@ -43,7 +41,6 @@ lemma exists_window_onset (M : ℝ) :
   have hsq : Real.sqrt n = r ^ 2 := by
     rw [show (n : ℝ) = (r ^ 2) ^ 2 by rw [← hr4]; ring]
     exact Real.sqrt_sq (by positivity)
-  have hlog : Real.log n ≤ 4 * r := log_le_four_rpow hN1
   have hlog0 : 0 ≤ Real.log n := Real.log_nonneg hN1
   have hM : M ≤ max M 1 := le_max_left _ _
   have hM0 : 0 ≤ max M 1 := by linarith [le_max_right M 1]
