@@ -213,7 +213,7 @@ restated agrees with §A.1 (third Fable, B2).
 | 6 minor | three scope clauses in the proof of Theorem 1 | First and third **taken**. Second (take $\mathcal H_t$ to fail off $G_t$) **not taken**: the set identity of Step 5 uses only $G_t^c\subseteq\mathcal E^{+c}$ and holds for either extension; the third Fable agrees |
 | 7 minor | the alternate unit's header omits conditions | **Taken in the O1a unit** (now approved; §8) |
 | 8 minor | clarifications to the scale lemma and the uniqueness proof | **Taken** |
-| 9 minor | line ranges in the correspondence tables and redirect list | **In progress**: a worker is re-deriving the ranges against the frozen files; the tables' content was checked row by row by the third Fable |
+| 9 minor | line ranges in the correspondence tables and redirect list | **Taken.** Every source range Astra names agrees with the frozen files; 150 line references into the new units were re-derived after the fixes, and three more source ranges were corrected (Sonnet worker; not re-read by a Fable) |
 | §D | 46–76 further lines can go | **Deferred** (follow-up with D5) |
 | §E | later consumers | Recorded in §5; no consumer cites a missing label |
 
@@ -244,7 +244,11 @@ restated agrees with §A.1 (third Fable, B2).
 | **Data-set symbol** | the appendix prints $D_n$, Section 4 prints $\mathcal D_n$ | Writing Dept, one choice for the whole appendix |
 | **Combined-tree build before D5 (HQ's condition)** | done twice: Team T2's build at `062cc396` (209 pages, 0 undefined references) and the port's build, `c1ee9f97` (195 pages, 0 undefined references, 0 multiply defined labels) | – |
 
-Not checked by anyone: the Lean code was not rebuilt by Team T1 (the Lean Dept's job 3157557 is the record).
+Outside the independent check: (1) the Lean code was not rebuilt by Team T1 (the Lean Dept's job 3157557 is the
+record); (2) the move of Proposition S to Appendix B was not read by the third Fable: the lead compared the moved text
+with its source by `diff`, and it is identical except for one pointer (`A1:lem:dep` → `A1:sec:const`) and the first
+sentence reworded in the port; (3) the deletion of Proposition C rests on the CP-A audits (it restates `prop:B-A5` of
+Appendix B) and on the port's search, which finds no reference to it.
 
 ## 9. LATER list
 
@@ -297,12 +301,12 @@ constants.
 
 ## Appendix B. Correspondence, old ↔ new
 
-- **Index for the whole proof:** `CORRESPONDENCE_INDEX.md` (one row per main step of the old proof); being written, it
-  follows this delivery.
+- **Index for the whole proof:** `CORRESPONDENCE_INDEX.md` (80 rows, one per main step of the old proof; an index of
+  the five tables, with no new judgement).
 - **Per unit, step by step, with constants, removed items and the writers' doubts:** `tex/T1_thm1.notes.md` (25 rows),
   `tex/T1_core.notes.md` (22), `tex/T1_contraction.notes.md` (20), `tex/T1_design.notes.md` (39),
-  `tex/T1_scale_hell.notes.md` (24). The third Fable found each table true row by row (`CHECK_F3.md` Part B). Line
-  numbers into the new units shifted by up to four lines with this morning's fixes; the correction of the ranges is in
-  progress.
+  `tex/T1_scale_hell.notes.md` (24). The third Fable found each table true row by row (`CHECK_F3.md` Part B). After
+  that check the line numbers were re-derived for the units as they stand (the fixes shifted them by up to four lines),
+  and each notes file ends with the list of changes made after the checks.
 - **Symbols:** `SYMBOLS_FINAL.md` (binding dictionary); completeness check for the bridge: `tex_wp/T1_bridge.notes.md`
   (24 citations of the six tools, 0 gaps).

@@ -820,3 +820,17 @@ second moments alone. Fix O1a-F3.
   deducing it from $\mathcal E_2(q)$."
 
 When the built SHA arrives I will re-read the same Lean lines against it.
+
+### O1a re-check of the applied fixes (`git diff 83934cd5 cbc46619 -- tex_wp/O1a/*.tex`): PASS
+
+- O1a-F1 and O1a-F2 are in as written. **Remark `T1s:rem-sm`, last sentences (l.112–116):** every clause is true (the
+  proposition's window covers every support used; Lean has $\abs{S_0}\le s$ and assumes the inequality on its design
+  set for $\abs{\supp u}\le2s+\lceil32t/\log n\rceil$, `Dist1.lean` l.83, 90, which covers $2\sz+j_t$; coordinates in
+  $L^2$ make $\E_x(a+u^\top x)^2$ finite). One word overreaches: positive variances are used once more in the paper's
+  proof, for retention on $\mathcal E_1$ (l.78, $\hat s_j^2\ge\Var(x_j)/2>0$). Optional, for exactness: replace
+  "positive variances enter only in deducing the inequality from $\mathcal E_2(q)$" by "positive variances enter only
+  in deducing the inequality from $\mathcal E_2(q)$ and retention from $\mathcal E_1$".
+- **Step 3 of Theorem 1 (`O1a/T1_thm1.tex` l.106–107):** true (a lost column has $\hat s_j=0$, so the design is
+  outside $\mathcal E_1\supseteq\mathcal E_{\rm des}(q_n(M))$, and that failure is in the proposition's remainder and
+  in $\mathcal E^{+c}$ of Step 5). Nothing is lost: Step 3 needs no implication, since $B_n$ equals the display's set,
+  and $s_0^{\rm ret}\le\sz$ is still used where it belongs, in the proposition's bound on the good event (l.93).

@@ -14,22 +14,22 @@ Baseline (source l.128–291 compiled alone): 3 pages, 0 errors. Finer measure (
 | B-scale (b) Intercept | 147–148 | 18–19 | UNCHANGED | verbatim |
 | B-scale (c) Distance | 149–150 | 20–21 | UNCHANGED | verbatim |
 | B-scale (d) Events | 151–152 | 22–23 | UNCHANGED | verbatim |
-| B-scale (e) Truth (incl. A2–A6, A7′) | 153–157 | 24–27 | UNCHANGED | verbatim (A7′ clause kept, see (e) below) |
-| B-scale (f) Original units | 158–159 | 28–29 | UNCHANGED | verbatim |
-| B-scale closing sentence (unit noise) | 161–162 | 31–32 | UNCHANGED | verbatim |
-| Proof (a) | 166–172 | 36–40 | WRITING | Same steps: $P^\perp_{\one}\tilde y^{\rm r}=P^\perp_{\one}\yr/\sigma_\circ\ne0$; same standardised data ⇒ same posterior by B-score(a),(g); B-score(h) gives the two response-scale draws, related by $\mathsf T$; $\mathsf T$ keeps $S$ ⇒ marginals |
-| Proof (b) | 173–176 | 41–43 | WRITING | Same two identities, same computation |
-| Proof (c) | 177–194 | 44–57 | WRITING | Same argument: substitution $y=a_\circ+\sigma_\circ u$ preserves the affinity and maps normals to normals; conditional laws via (b); Tonelli per $x$; same final display. The 4-line display `eq:B-hell-affine` is said in one sentence (label dropped, no citation anywhere in the repo) |
-| Proof (d) | 195–197 | 58–60 | UNCHANGED | verbatim up to punctuation |
-| Proof (e) | 198–201 | 61–64 | WRITING | Dropped the restatement $(\yr_i-a_\circ)/\sigma_\circ=$; same facts (noise law, independence, row-wise map, $b_j$ invariance, A2–A5 and A7′(a) depend on $x$ and support only) |
-| Proof (f) | 202–204 | 65–66 | UNCHANGED | verbatim, two sentences joined |
-| Closing remark | 207–211 | 68–69 | TANGENT + WRITING | Kept only the facts consumers use (A0i l.806–809, A0e l.44): design, $X$, $d_j$ unchanged; coded truth and signal become $\vartheta^*/\sigma_\circ$, $\mu/\sigma_\circ$ |
-| B-hell (a) General target | 216–224 | 74–82 | UNCHANGED | verbatim (general $f^\dagger$, $\mu^\dagger$ Borel, any $\Px$) |
-| B-hell (b) In-sample identity | 225–230 | 83–88 | UNCHANGED | verbatim, incl. "whether or not columns of $\supp\bstar$ have been removed" (ZC-11 rejected) |
-| Proof (a): measurability | 234–235 | 92–93 | UNCHANGED | verbatim |
-| Proof (a): affinity of two normal laws | 237–255 | 94–112 | WRITING | Same completing-the-square identity, same reason (leading coefficient, minimiser, minimum), same closed form (2-line align kept), same Tonelli integration; heading "Affinity of two normal laws" kept because A5_cor3 l.135 cites it by that name. No citation substituted (CITB item 1: no verified source) |
-| Proof (a): pointwise bound | 257–268 | 113–122 | WRITING | Same split $1-\mathsf a_\sigma\mathsf a_\mu\le(1-\mathsf a_\sigma)+(1-\mathsf a_\mu)$, same $\mathsf a_\sigma\ge\mathsf a_\sigma^4=4\mathsf q/(1+\mathsf q)^2$, same $1-e^{-u}\le\min\{1,u\}$, same $\sigma^2+\sigma_\dagger^2\ge\sigma_\dagger^2$ (implicit in the last $\le$); the two bounds now share one display. "Uses neither the linearity of $\mu^\dagger$ nor the model equation" kept, and the remark's "$\E_x\Delta^2$ may be infinite; no condition on $\Px$" folded into it |
-| Proof (b) | 270–286 | 123–136 | WRITING | Same steps: $X_j=P^\perp\Xr_j/d_j$, coordinate of $P^\perp\Xr b$, $P^\perp\Xr\beta(\vartheta)=\hat\mu$; model equation enters only via $\bar y^{\rm r}$ (kept: A4 part 1 l.142 relies on it); same $\Delta_i$ display, orthogonality, Pythagoras; same "whether or not removed" justification |
+| B-scale (e) Truth (incl. A2–A6, A7′) | 153–157 | 24–28 | UNCHANGED | verbatim (A7′ clause kept, see (e) below) |
+| B-scale (f) Original units | 158–159 | 29–30 | UNCHANGED | verbatim |
+| B-scale closing sentence (unit noise) | 161–162 | 32–33 | UNCHANGED | verbatim |
+| Proof (a) | 166–172 | 37–41 | WRITING | Same steps: $P^\perp_{\one}\tilde y^{\rm r}=P^\perp_{\one}\yr/\sigma_\circ\ne0$; same standardised data ⇒ same posterior by B-score(a),(g); B-score(h) gives the two response-scale draws, related by $\mathsf T$; $\mathsf T$ keeps $S$ ⇒ marginals |
+| Proof (b) | 173–176 | 42–44 | WRITING | Same two identities, same computation |
+| Proof (c) | 177–194 | 45–58 | WRITING | Same argument: substitution $y=a_\circ+\sigma_\circ u$ preserves the affinity and maps normals to normals; conditional laws via (b); Tonelli per $x$; same final display. The 4-line display `eq:B-hell-affine` is said in one sentence (label dropped, no citation anywhere in the repo) |
+| Proof (d) | 195–197 | 59–61 | UNCHANGED | verbatim up to punctuation |
+| Proof (e) | 198–201 | 62–66 | WRITING | Dropped the restatement $(\yr_i-a_\circ)/\sigma_\circ=$; same facts (noise law, independence, row-wise map, $b_j$ invariance, A2–A5 and A7′(a) depend on $x$ and support only) |
+| Proof (f) | 202–204 | 67–68 | UNCHANGED | verbatim, two sentences joined |
+| Closing remark | 207–211 | 70–71 | TANGENT + WRITING | Kept only the facts consumers use (A0i l.806–809, A0e l.44): design, $X$, $d_j$ unchanged; coded truth and signal become $\vartheta^*/\sigma_\circ$, $\mu/\sigma_\circ$ |
+| B-hell (a) General target | 216–224 | 76–84 | UNCHANGED | verbatim (general $f^\dagger$, $\mu^\dagger$ Borel, any $\Px$) |
+| B-hell (b) In-sample identity | 225–230 | 85–90 | UNCHANGED | verbatim, incl. "whether or not columns of $\supp\bstar$ have been removed" (ZC-11 rejected) |
+| Proof (a): measurability | 234–235 | 94–95 | UNCHANGED | verbatim |
+| Proof (a): affinity of two normal laws | 237–255 | 96–114 | WRITING | Same completing-the-square identity, same reason (leading coefficient, minimiser, minimum), same closed form (2-line align kept), same Tonelli integration; heading "Affinity of two normal laws" kept because A5_cor3 l.135 cites it by that name. No citation substituted (CITB item 1: no verified source) |
+| Proof (a): pointwise bound | 257–268 | 115–124 | WRITING | Same split $1-\mathsf a_\sigma\mathsf a_\mu\le(1-\mathsf a_\sigma)+(1-\mathsf a_\mu)$, same $\mathsf a_\sigma\ge\mathsf a_\sigma^4=4\mathsf q/(1+\mathsf q)^2$, same $1-e^{-u}\le\min\{1,u\}$, same $\sigma^2+\sigma_\dagger^2\ge\sigma_\dagger^2$ (implicit in the last $\le$); the two bounds now share one display. "Uses neither the linearity of $\mu^\dagger$ nor the model equation" kept, and the remark's "$\E_x\Delta^2$ may be infinite; no condition on $\Px$" folded into it |
+| Proof (b) | 270–286 | 125–138 | WRITING | Same steps: $X_j=P^\perp\Xr_j/d_j$, coordinate of $P^\perp\Xr b$, $P^\perp\Xr\beta(\vartheta)=\hat\mu$; model equation enters only via $\bar y^{\rm r}$ (kept: A4 part 1 l.142 relies on it); same $\Delta_i$ display, orthogonality, Pythagoras; same "whether or not removed" justification |
 | Remark after B-hell | 289–290 | — | TANGENT | Cited `thm:th-dist` and `sec:B-proof-M` (removed branch, lead's correction); the only mathematical content ("needs no condition on $\Px$", "$\E_x\Delta^2$ may be infinite") moved into the last sentence of proof (a) |
 
 ## (b) Lines before → after (source lines, incl. blank lines)
@@ -37,15 +37,15 @@ Baseline (source l.128–291 compiled alone): 3 pages, 0 errors. Finer measure (
 | Item | Before | After |
 |---|---|---|
 | Setting paragraph | 13 | 12 |
-| `lem:B-scale` statement | 23 | 21 |
-| its proof | 41 | 33 |
+| `lem:B-scale` statement | 23 | 22 |
+| its proof | 41 | 34 |
 | closing remark | 5 | 2 (+1 blank) |
-| **B-scale total** (A0c 128–211 vs new 1–70) | **84** | **70** |
+| **B-scale total** (A0c 128–211 vs new 1–72) | **84** | **72** |
 | `lem:B-hell` statement | 20 | 20 |
 | its proof | 55 | 47 |
 | remark | 2 (+1 blank) | 0 |
-| **B-hell total** (A0c 212–291 vs new 71–137) | **80** | **67** |
-| **Unit** | **164** | **137** |
+| **B-hell total** (A0c 212–291 vs new 73–139) | **80** | **67** |
+| **Unit** | **164** | **139** |
 
 The scale lemma is above the 60–65 target because its statement (a)–(f) and the setting are kept verbatim (Cor 2G, A0f,
 A0i, A1 cite every letter); all cuts are in the proof and the remark. B-hell is at 67 against 62–66.
@@ -108,6 +108,20 @@ invariance" makes §A.3 cite `lem:B-scale`; A0f Step 1 also cites (e) for the as
 
 1. B-scale (e) states that A6 and A7′ hold with the same constants; the proof shows $b_j$ invariance (A7′(b)) and that
    A2–A5, A7′(a) depend on $x$ and the support only, but leaves the A6 ratio $\Var(x^\top\tilde\beta)/\tilde\sigma^2
-   =\Var(x^\top\bstar)/\sigs^2$ to the statement itself. It is immediate; A0f Step 1 writes it out. Kept as in the source.
+   =\Var(x^\top\bstar)/\sigs^2$ to the statement itself. It is immediate; A0f Step 1 writes it out. Kept as in the source. [Resolved 2026-12-09 by B5-F1: the proof of (e) now states the ratio, l.64–65.]
 2. The Setting fixes $p_{\rm ret}\ge2$ and a non-constant $\yr$ (the proof domain $\mathcal P_n$ of A0b); unchanged.
 3. None of the source's steps looked wrong.
+
+## Changes after the checks (2026-12-09)
+
+Fixes applied to `T1_scale_hell.tex` by the lead (pairs: `tex/fixes_cpb.py`; `git diff c0c60397 298f244f`). Line numbers are
+those of the file as it stands now (139 lines; 137 when delivered). Every line reference of section (a), (b) above was
+re-derived from this file on 2026-12-09.
+
+| Line (now) | What changed | Source of the fix |
+|---|---|---|
+| 27–28 | (e): "each of Assumptions A2–A6 and A7$'$ that holds for the original problem holds with the same constants for the transformed problem" (was: "Assumptions A2–A6 and A7$'$ hold …"); one line added | Astra minor 8 |
+| 49 | Proof of (c): "given $x$ the fitted density of the draw $\mathsf T(S,\vartheta,\sigma^2)$ built from $(\Xr,\yr)$ is that of …" (was: "the draw … has law …"): the Gaussian law is that of the fitted density | Astra minor 8 |
+| 64–65 | Proof of (e): the ratio is stated, "$\Var(x^\top\tilde\beta)/\tilde\sigma^2=\Var(x^\top\bstar)/\sigs^2$ (Assumptions A6 and A7$'$(b))" (one line added). Doubt (f) 1 is settled | CHECK_F3 B5-F1 (recommended); Astra minor 8 |
+
+Net effect: lines 28 to 63 moved down by 1, lines after 64 by 2 (137 → 139 lines).

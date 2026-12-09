@@ -1,6 +1,6 @@
 # T1_thm1.tex — notes (writer F2, 2026-12-08 night; final pass)
 
-Unit: the one proof of Theorem 1, notes 3, 5, 8, Corollary 2(i). File `T1_thm1.tex`, **222 lines** (first delivery:
+Unit: the one proof of Theorem 1, notes 3, 5, 8, Corollary 2(i). File `T1_thm1.tex`, **224 lines** (222 when checked; first delivery:
 278). Sources: `A1_thm1.tex` l.1–453 (453 lines), `A0f_proof_D.tex` (216 lines), the statement at `A0a_setting.tex`
 l.75–90 (16 lines): 685 lines. The commentary `A1_thm1.tex` l.455–680 (226 lines) is not in the unit (§f).
 **Notation: that of `A1_thm1.tex`** (HQ's final ruling). Constants: every value kept, tex baseline (D0). Compile result:
@@ -20,7 +20,7 @@ Kinds: TANGENT, DUPLICATE, INLINE, BOOKKEEPING, WRITING, UNCHANGED. "A1" = `A1_t
 | Opening | A1: 9–19; A0f: 5–9 | 8–12 | WRITING | Road map only. The `\todo` of A1 l.18 goes: the complements now carry labels |
 | Conventions: defined posterior, failure convention, $B_n$, $\mathfrak F_n$, outer probability | A1: 23–27, 37–44; A0f: 47–51 | 17–28 | UNCHANGED / WRITING | Same definitions, same convention (posterior probability read as 1 without a defined posterior), same reading of display (1) as $P^*(\mathfrak F_n)\le n^{-c_HM}$ |
 | Response-scale coordinates $(S,\theta,v)$ | A1: 28–31 | — | TANGENT | Needed only by the restated items (I-4)(b)–(e). The proof cites `prop:B-contract`, whose display is in the original units |
-| Two supports | A1: 32–36, 198–220 (`A1:lem:support`, display C.4) | 29–31 (convention), 101–102 (the one sentence) | INLINE | The display of `prop:B-contract` is centred at the population size $s_0$ (A0d l.136), so $B_n$ **is** its bad set. The passage from the retained size ($\lvert S\rvert>s_0+x\Rightarrow\lvert S\rvert>s_0^{\rm ret}+x$) is made inside the proposition's proof (`T1_contraction.tex` l.126–127); the sentence here records it. The support lemma is not needed |
+| Two supports | A1: 32–36, 198–220 (`A1:lem:support`, display C.4) | 29–31 (convention), 103–104 (the one sentence) | INLINE | The display of `prop:B-contract` is centred at the population size $s_0$ (A0d l.136), so $B_n$ **is** its bad set. The passage from the retained size ($\lvert S\rvert>s_0+x\Rightarrow\lvert S\rvert>s_0^{\rm ret}+x$) is made inside the proposition's proof (`T1_contraction.tex` l.128–129); the sentence here records it. The support lemma is not needed |
 | Names of the events | A1: (I-4)(a)–(d), l.98–112; A0f: 65–79 | 32–34 | BOOKKEEPING | The four events are defined in `prop:B-contract`; here only their names |
 | "Results used" (I-1)–(I-7) | A1: 47–150 | — | DUPLICATE | Restatements of `lem:B-scale`, `lem:B-window`, `prop:B-conc`/`lem:B-des`, `prop:B-contract` with its lemmas, `lem:B-D-exc`. Each is cited by label and letter where used. `\todo` l.119: see (e) |
 | Reading conventions (R-a)–(R-d) | A0f: 11–26 | 44–51 (R-b, R-c in one sentence); Step 1 (R-d) | TANGENT | (R-b), (R-c): the maxima over $k\le s$ are the values at $\bar s=s$, and raising $M_{\rm ct}$, $n_{\rm ct}$ only restricts the range. (R-a) is the wording of the proposition ("every law of this form at that $n$") |
@@ -28,21 +28,21 @@ Kinds: TANGENT, DUPLICATE, INLINE, BOOKKEEPING, WRITING, UNCHANGED. "A1" = `A1_t
 | Boxed $c_H$, $M_0$, $C_1$; $n_0^{\rm A}$, $n_0(M)$; $n_B$, $n_R$, $n_M$ | A0f: 33–45; A1: 163–173 | 52–62 | UNCHANGED | Same formulas, same components. $n_B$ and $n_M$ are cited (`lem:B-des`(P), `lem:B-window`(b)); $n_R$ is defined here, as before |
 | Dependence | A1: 175–188 (`A1:lem:dep`); A0f: 31, 36, 44–45 | 64–68 | INLINE | Same statement, same argument |
 | Arithmetic | A1: 190–196 | 70–74 | UNCHANGED | |
-| `A1:lem:joint` | A1: 222–256 | 118–119 (cited property of the good event) | DUPLICATE | It re-proves the good-event clause of `prop:B-contract` (A0d l.151–152; A0i l.773–796): size $32\to33$, sparsity of the difference, distance |
+| `A1:lem:joint` | A1: 222–256 | 120–121 (cited property of the good event) | DUPLICATE | It re-proves the good-event clause of `prop:B-contract` (A0d l.151–152; A0i l.773–796): size $32\to33$, sparsity of the difference, distance |
 | Step 0 | A0f: 141–144; A1: 264–266 | 81–83 | DUPLICATE | Same facts |
 | Step 1 (scale) | A0f: 145–152; A1: 268–279 | 85–93 | DUPLICATE, WRITING | Same application of `lem:B-scale`(d), (f), (e) at $(\alpha^*,\sigma_*)$ to the joint event, by the complement as in A1; the displayed identity of A1 is now a sentence |
-| Step 2 (level) | A0f: 153–155; A1: 281–283 | 95–97 | DUPLICATE | Same three checks |
-| Step 3 (event) | A0f: 156–166; A1: 285–291 | 99–102 | DUPLICATE | Both clauses kept. $B_n$ equals the set of the display at the constants of the theorem, so the separate name $\mathrm{Bad}_t$ is not needed |
-| Step 4 (design event) | A0f: 167–177; A1: 293–312, (I-6) | 104–114 | DUPLICATE | Same hypotheses of `lem:B-des`, same bound $5n^Ae^{-c_2n/L^4}$, same conclusion $\mathcal E^+\subseteq G_t$. A1's four bullets re-derive (iv) and (v) of `lem:B-des`; they are cited |
-| `lem:B-D-exc`(a) | A0f: 84–85, 99 | 111, 138–140 | INLINE | It is `lem:B-des`(i) |
-| `lem:B-D-exc`(b): constant response null | A0f: 86, 100–103; A1: (I-5)(b) | 119–126, display `T1s:null` | INLINE | Same proof, word for word |
-| `lem:B-D-exc`(c), (c1)–(c3); larger convention | A0f: 47–63, 87–95, 104–128; A1: 324–333 | 116–119, 128–140 | INLINE | (c2) is the inclusion (l.128–131), (c3) the union bound $e^{-t}+2e^{-t}+2e^{-t/2}$ with the design failure counted once (l.132–136), (c1) the sentence on $\pret<p$ (l.138–140). The object $F_n^+$ is gone; its content stays |
-| Step 5: ($\alpha$), ($\beta$), conclusion | A0f: 178–206; A1: 314–354 | 116–147 | DUPLICATE | Same inclusion, same union bound in the same order, same two numerical inequalities |
+| Step 2 (level) | A0f: 153–155; A1: 281–283 | 95–99 | DUPLICATE | Same three checks |
+| Step 3 (event) | A0f: 156–166; A1: 285–291 | 101–104 | DUPLICATE | Both clauses kept. $B_n$ equals the set of the display at the constants of the theorem, so the separate name $\mathrm{Bad}_t$ is not needed |
+| Step 4 (design event) | A0f: 167–177; A1: 293–312, (I-6) | 106–116 | DUPLICATE | Same hypotheses of `lem:B-des`, same bound $5n^Ae^{-c_2n/L^4}$, same conclusion $\mathcal E^+\subseteq G_t$. A1's four bullets re-derive (iv) and (v) of `lem:B-des`; they are cited |
+| `lem:B-D-exc`(a) | A0f: 84–85, 99 | 113, 140–143 | INLINE | It is `lem:B-des`(i) |
+| `lem:B-D-exc`(b): constant response null | A0f: 86, 100–103; A1: (I-5)(b) | 121–128, display `T1s:null` (l.122) | INLINE | Same proof, word for word |
+| `lem:B-D-exc`(c), (c1)–(c3); larger convention | A0f: 47–63, 87–95, 104–128; A1: 324–333 | 118–121, 130–143 | INLINE | (c2) is the inclusion (l.130–133), (c3) the union bound $e^{-t}+2e^{-t}+2e^{-t/2}$ with the design failure counted once (l.134–138), (c1) the sentence on $\pret<p$ (l.140–143). The object $F_n^+$ is gone; its content stays |
+| Step 5: ($\alpha$), ($\beta$), conclusion | A0f: 178–206; A1: 314–354 | 118–150 | DUPLICATE | Same inclusion, same union bound in the same order, same two numerical inequalities |
 | Uniformity remark; table of assumptions | A1: 356–376; A0f: 204–206 | — | TANGENT | Not claimed in the statement; the table repeats the steps |
-| Note 3 and Proposition th-dist | A1: 380–383; A0a: 75–90 | 151–165 (`T1s:density`) | DUPLICATE | Monotonicity of the posterior in the event; same $c_H$, $M_0$, $n_0(M)$, exceptional set inside $\mathfrak F_n$ |
-| Note 5 (`A1:lem:uniq`) | A1: 385–410 | 167–187 | WRITING | Same statement and proof |
-| Note 8 (almost sure) | A1: 412–421; A0f: 209–216 (`rem:B-D-as`) | 189–195 | DUPLICATE | Same Borel–Cantelli step, on the events of Step 5 that contain $\mathfrak F_n$ |
-| Corollary 2(i) | A1: 423–453 | 197–222 | WRITING | Items 1 and 2(a)–(d) kept as numbered items (they are (o), (a)–(d) of `A3:R`); old items 3–4 are item 3. No citation of `lem:B-red`. `\todo` l.452 goes |
+| Note 3 and Proposition th-dist | A1: 380–383; A0a: 75–87 | 154–167 (`T1s:density`) | DUPLICATE | Monotonicity of the posterior in the event; same $c_H$, $M_0$, $n_0(M)$, exceptional set inside $\mathfrak F_n$ |
+| Note 5 (`A1:lem:uniq`) | A1: 385–410 | 169–189 | WRITING | Same statement and proof |
+| Note 8 (almost sure) | A1: 412–423; A0f: 209–216 (`rem:B-D-as`) | 191–197 | DUPLICATE | Same Borel–Cantelli step, on the events of Step 5 that contain $\mathfrak F_n$ |
+| Corollary 2(i) | A1: 425–453 | 199–224 | WRITING | Items 1 and 2(a)–(d) kept as numbered items (they are (o), (a)–(d) of `A3:R`); old items 3–4 are item 3. No citation of `lem:B-red`. `\todo` l.452 goes |
 
 ## (b) Lines before and after; what is irreducible
 
@@ -53,17 +53,17 @@ Kinds: TANGENT, DUPLICATE, INLINE, BOOKKEEPING, WRITING, UNCHANGED. "A1" = `A1_t
 | Constants, dependence, arithmetic | 45 (A1) + 18 + 16 (A0f, with R-a–R-d) | 38 |
 | Support lemma, joint lemma | 23 + 35 | 0 (one sentence in Step 3, one clause in Step 5) |
 | `lem:B-D-exc` and its setting | 65 (A0f l.65–129) | inside Step 5 |
-| Steps 0–5 | 97 (A1) + 69 (A0f l.139–207) | 72 |
+| Steps 0–5 | 97 (A1) + 69 (A0f l.139–207) | 75 |
 | Remark, table | 21 | 0 |
-| Notes 3, 5, 8 | 44 (A1) + 16 (A0a) + 8 (A0f) | 47 |
+| Notes 3, 5, 8 | 44 (A1) + 16 (A0a) + 8 (A0f) | 46 |
 | Corollary 2(i) | 31 | 26 |
-| **Total** | **685** | **222** (counted with blank lines and headings) |
+| **Total** | **685** | **224** (counted with blank lines and headings; 222 when checked) |
 
 **Why 222 and not the plan's 110–130.** The plan's figure (mine, in `F2_routes.md`) assumed four things that the
 rulings changed:
 - Step 5 by the display alone (≈ 10 lines). HQ ruled that all of `lem:B-D-exc` is carried: the null constant
   response with its proof and label, the good event, the inclusion, partial retention, the three-term bound. Step 5 is
-  32 lines; Steps 0–5 are 72.
+  33 lines; Steps 0–5 are 75 (32 and 72 when checked).
 - Note 3 as three lines of text. It is now a labelled statement that replaces Proposition th-dist (15 lines with
   its proof).
 - Note 5 as an 11-line paragraph. The lemma keeps its label and its full statement and proof (21 lines).
@@ -84,7 +84,7 @@ listed as "do not drop".
 - `A1:lem:support`, `A1:lem:joint`, `A1:lem:dep`, `lem:B-D-exc`, `prop:B-D-explicit` as separate statements: inlined
   (single use) or duplicates of `prop:B-contract`.
 - A0f's larger failure convention and A1's $F_n^+$: the proof uses the theorem's own convention; partial retention is
-  charged to $\mathcal E^{+c}$ in one sentence (l.138–140).
+  charged to $\mathcal E^{+c}$ in one sentence (l.140–143).
 - The set $\mathrm{Bad}_t$ as a separate name: it equals $B_n$ once the display is centred at $s_0$.
 - The response-scale bullet, the uniformity remark, the where-used table, (R-a): tangents.
 - In Step 4, A1's clause "$s_0\le K$ because $n\ge2s$": not one of the four conditions of $G_t$; the fixed-design lemma
@@ -121,7 +121,7 @@ listed as "do not drop".
 | $\bar n_0$ | $n_0^{\rm A}$ |
 | $\sz$, $\Sz$ (population) | $s_0$, $S_0$ |
 | $r$ (retained size, `T1_contraction.tex`) | $s_0^{\rm ret}$ |
-| $q_n(M)$ written out | $q_n:=q_n(M)$ |
+| $q_n(M)$ written out | $q_n(M)$ throughout (the shorthand $q_n:=q_n(M)$ was dropped; CHECK_F2_translit F2) |
 | $\mathrm{Bad}_t$ | not used ($=B_n$ at the theorem's constants) |
 
 Unchanged in both notations (Cor 2G reads them): $\mathcal E_0$, $\mathcal E_1$, $\mathcal E_2(q)$,
@@ -152,11 +152,11 @@ lemma. A1's $C^{(k)}$, $M_0^{(k)}$, $n_0^{(k)}$ are the proposition's $C_{\rm ct
 The new text restates none of these, so nothing remains to check there.
 
 **Dependencies on the other units (all resolved tonight).**
-1. `prop:B-contract` names $M_{\rm ct}=M_X$ and $n_{\rm ct}=n_X$ in its statement (`T1_contraction.tex` l.54–57). My
+1. `prop:B-contract` names $M_{\rm ct}=M_X$ and $n_{\rm ct}=n_X$ in its statement (`T1_contraction.tex` l.56–59). My
    l.42–51 rely on this.
-2. Its display is centred at the population size (`T1_contraction.tex` l.61); Step 3 uses this.
-3. `lem:B-des`(iv) carries the alias "(iv)′" (`T1_design.tex` l.290). I cite (iv).
-4. `T1_contraction.tex` l.54–55 takes the constants of `lem:B-aux-core` "at $\bar s=\sz$". My constants are those at
+2. Its display is centred at the population size (`T1_contraction.tex` l.63); Step 3 uses this.
+3. `lem:B-des`(iv) carries the alias "(iv)′" (`T1_design.tex` l.293). I cite (iv).
+4. `T1_contraction.tex` l.56–57 takes the constants of `lem:B-aux-core` "at $\bar s=\sz$". My constants are those at
    sparsity $s$; l.44–50 say why they serve for every $s_0\le s$. Nothing in W2's unit needs to change for this.
 
 **Checked for my own sentence on the maxima.** $C_X$ does not depend on $\bar s$ (A0i l.411–419: only $C_{X,2}$ and
@@ -230,4 +230,24 @@ Pointer needed in `B2_result_remarks.tex` l.21–23: after "satisfy $C_1\ge2c_H$
 ## Compile
 
 `python Theory_work/Dept/short/t1/tex/measure.py Theory_work/Dept/short/t1/tex/T1_thm1.tex`, final file (222 lines):
-**4 pages, 0 errors**, 43 undefined references, all to labels outside the unit. (First delivery, 278 lines: 5 pages.)
+**4 pages, 0 errors**, 43 undefined references, all to labels outside the unit. (Measured on the delivered file; the
+fixes of 2026-12-09 added two lines and were not re-measured here.) (First delivery, 278 lines: 5 pages.)
+
+## Changes after the checks (2026-12-09)
+
+Fixes applied to `T1_thm1.tex` by the lead (pairs: `tex/fixes_cpb.py`; `git diff c0c60397 298f244f`). Line numbers are those of the
+file as it stands now (224 lines; 222 when checked). Every line reference of sections (a), (b), (c), (e) above, including those
+into `T1_contraction.tex` and `T1_design.tex`, was re-derived from the files on 2026-12-09; the three source ranges of
+rows "Note 3", "Note 8" and "Corollary 2(i)" were corrected from the frozen `A1_thm1.tex` and `A0a_setting.tex` (Astra CP-B
+finding 9).
+
+| Line (now) | What changed | Source of the fix |
+|---|---|---|
+| 79, 82, 106–108, 114–115 | $q_n$ is written $q_n(M)$ in seven places (l.79 now reads "the window is $q_n(M)$ throughout"; the shorthand $q_n:=q_n(M)$ is gone), as in the design unit | CHECK_F2_translit F2 |
+| 87 | Step 1: "on a data set with a defined posterior $B_n$ has the same posterior probability …" | Astra minor 6 |
+| 96–99 | Step 2: "By A1–A3 the unit-noise law is of the form of Proposition `prop:B-contract` (i.i.d. rows, normal noise independent of the design, $p\le n^A$), with $s_0\le s$. So the proposition applies at $(n,t)$ …" (two lines added) | CHECK_F3 B2-F1 (required) |
+| 140–141 | Step 5: "(on $\mathcal E_1$ every column has positive sample variance, so it is retained)" replaces the reference to Lemma `lem:B-des`(i) for $\{\pret<p\}\subseteq\mathcal E_1^c$ (one line added) | Astra minor 6 |
+| 157–160 | `T1s:density`: the two displays are set in one `align*` on two lines (was one `\[ … \]` line, 55.67 pt overfull); same statement (one line fewer) | Astra major 4 |
+| 179–183 | `A1:lem:uniq`: "If $T\ne\emptyset$, then with $w_j:=\sd(x_j)\delta_j$, …, which forces $w=0$ …": the eigenvalue of $\Corr(x_T)$ is taken only for nonempty $T$ | Astra minor 8 |
+
+Net effect: 224 lines (was 222): +2 at l.96, +1 at l.140, −1 at l.157.
