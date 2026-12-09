@@ -196,23 +196,12 @@ jointly Gaussian, unit variances, `Corr(x₁, x₃) = ρ = 1/2`, `x₂` independ
 
 ## 5. Build record
 
-- 2026-12-09, worktree `t3-4b085d27-…` at `eaae4674` + this change: `bash Lean/scripts/statement_guard.sh --text-only`
-  — **the guard reports `STATEMENT GUARD FAILED`, for reasons that predate this change**: its baseline
-  `Lean/tasks/SHORT/guard/` is not on this branch (it lives on `lean/short-cleanup` at `a6741f15`, not an ancestor of
-  `eaae4674`). Run with that baseline restored temporarily (untracked, removed after the run):
-  build pins `same`; `ThmD/Statement.lean` `same`; **all 6 signatures identical**; two FAILs, both doc-comment-only edits
-  already present at `eaae4674` and not touched here (`ThmS/Statement.lean` l.6 module-doc title
-  `thm:th-select` → `thm:select`; `ThmD/Companion.lean` l.11 "Remark `rem:th-thresholds`" → "the display `eq:csel`"; both
-  from the paper-label cleanup, e.g. `062cc396`). `git diff --stat eaae4674` over every protected directory
-  (`ThmD ThmS Cor2G Assumptions Model Posterior Hellinger Design LinAlg Probability Prior Scale Size`, build pins):
-  empty.
-- Elaboration: **pending (lead integration / NOTS)**. A targeted desktop build (`desktop_build.sh build
-  SmcBvs.Cor2.Statement`, 22-module closure, no Mathlib build) was queued but blocked: the shared desktop lock
-  `C:/Users/felip/BVS-wt/.lean-desktop-lock` has been held since 2026-12-09 00:15 by a build of worktree
-  `t3-ea84ded4-…` (`desktop_build.sh build SmcBvs.Cor2G.Part1.Dist`, bash PID 30448; its `cmd` 25268 alive with no
-  `lake`/`lean` child). Left alone; the queued job was stopped. Static API check against the pinned Mathlib source
-  (`lean-toolchain` v4.35.0-rc2, manifest identical to `BVS-wt/LEAN`): `IndepFun {_mΩ} [MeasurableSpace β]
-  [MeasurableSpace γ] (f) (g) (μ := by volume_tac)` (`Probability/Independence/Basic.lean:144`); `gaussianReal (μ : ℝ)
-  (v : ℝ≥0)` (`Probability/Distributions/Gaussian/Real.lean:222`); `Measure.le_map_apply` (`MeasureTheory/Measure/Map.lean:218`);
-  `Measure.pi` needs no σ-finiteness to be formed; `MemLp`, `covMat`, `candRes`, `Measure.pi (fun _ : Fin n => Q n)` against a
-  `Measure (Data n (tr.p n))` used exactly as in the compiled `Cor2G/Statement.lean` (`CandidateProjection`).
+- 2026-12-09, NOTS **`check.sh --allow-sorry`** + binder/`#check` sanity check, Slurm job **`3164701`** (`smclean-cor2-cp1`, 16 cores on `bb3u20c1`, `--mem=64G`, staged to node-local `/tmp/smclean-cor2-cp1-3164701` on XFS with `ELAN_HOME=/scratch/fb31/smc_lean/elan2`, commit **`2790c6d3`** = `2790c6d3a2c26a19d1913e50e3122a7c57afc185`, log `/scratch/fb31/smc_lean/logs/cor2-cp1-3164701.out`, `check_build.log` at `/scratch/fb31/smc_lean/logs/cor2-cp1-3164701-check_build.log`): **COMPLETED (exit `0:0`, elapsed `00:19:20`, `MaxRSS 31581004K`, `staging dir removed: yes`)**:
+  - `lake build Mathlib --no-build`: up to date (8555 Mathlib `.olean`s, 8536 `.lean`s; mode `staged`); `Lean (version 4.35.0-rc2, x86_64-unknown-linux-gnu, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)`.
+  - Protected files diff vs `9ae4b5eb`: `0` lines changed.
+  - `check.sh --allow-sorry` (`real 5m41.091s`): `Build completed successfully (9050 jobs).`, `sorry: 3` (`SmcBvs/Cor2/Statement.lean` lines 75, 95, 121 only), `admit: 0`, `native_decide: 0`, `axiom: 0`, `CHECK PASSED (checkpoint mode: sorries reported above)`.
+  - `#print axioms` (all 17 `MAINS`): all 14 existing mains (`thm_th_dist*`, `thm_th_select`, `cor_fixed_effects`, `cor2g_*`) depend only on `[propext, Classical.choice, Quot.sound]`; the 3 Cor 2 mains (`SmcBvs.cor_many_dist`, `SmcBvs.cor_many_dist_window`, `SmcBvs.cor_many_select`) depend only on `[propext, sorryAx, Classical.choice, Quot.sound]`.
+  - `#check @SmcBvs.cor_many_dist`, `#check @SmcBvs.cor_many_dist_window`, `#check @SmcBvs.cor_many_select`: `check_stmt exit 0`; `SUMMARY cor2-cp1 2790c6d3a2c26a19d1913e50e3122a7c57afc185 check=PASS stmt=PASS`.
+- 2026-12-09, worktree `t3-4b085d27-…` at `eaae4674` + CP1 files: `bash Lean/scripts/statement_guard.sh --text-only`
+  — **reported `STATEMENT GUARD FAILED`, for reasons predating this branch**: baseline `Lean/tasks/SHORT/guard/` is not on `9ae4b5eb` (it lives on `lean/short-cleanup` at `a6741f15`). Run with that baseline restored temporarily (untracked, removed afterwards): build pins `same`; `ThmD/Statement.lean` `same`; **all 6 signatures identical**; two FAILs, both pre-existing doc-comment edits already at `9ae4b5eb` (`ThmS/Statement.lean` l.6 `thm:th-select` → `thm:select`; `ThmD/Companion.lean` l.11 "Remark `rem:th-thresholds`" → "the display `eq:csel`"). `git diff --stat 9ae4b5eb` over every protected directory (`ThmD ThmS Cor2G Assumptions Model Posterior Hellinger Design LinAlg Probability Prior Scale Size`, build pins): empty.
+- Note on desktop lock: `C:/Users/felip/BVS-wt/.lean-desktop-lock` has been held since `2026-12-09 00:15` by `t3-ea84ded4` (`desktop_build.sh build SmcBvs.Cor2G.Part1.Dist`); desktop builds were avoided and CP1 compilation was verified on NOTS (`3164701`) plus independently in `W4-NonVacuity` (`229b3e21`, compiling `Cor2/Statement.lean` + `Cor2/NonVacuity.lean` against scratch oleans).
