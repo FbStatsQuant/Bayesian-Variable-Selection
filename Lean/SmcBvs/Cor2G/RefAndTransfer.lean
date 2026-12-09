@@ -272,7 +272,8 @@ lemma retainedH_gramHn {n p : ℕ} (hn : n ≠ 0) (D : Data n p) : retainedH n (
   rw [cenH_gramHn hn, augCol_Ix, isConstVec_iff_sum hn]
 
 lemma OmegaH_gramHn {n p : ℕ} (hn : n ≠ 0) (D : Data n p) : OmegaH n (gramHn D) = Omega D := by
-  simp only [OmegaH, omegaOf, Omega, pret, retainedH_gramHn hn]
+  ext S
+  simp only [OmegaH, omegaOf, Omega, pret, retainedH_gramHn hn, Finset.mem_filter]
 
 lemma ne_zero_of_not_exc {n p : ℕ} (D : Data n p) (hD : ¬ Exceptional D) : n ≠ 0 := by
   rintro rfl

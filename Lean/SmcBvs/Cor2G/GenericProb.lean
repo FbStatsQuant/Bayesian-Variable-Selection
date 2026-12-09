@@ -1192,7 +1192,7 @@ theorem householderMat_orth (τ : Fin d → ℝ) : (householderMat τ)ᵀ * hous
     have hPP : vecMulVec u u * vecMulVec u u = (u ⬝ᵥ u) • vecMulVec u u := by
       rw [vecMulVec_mul_vecMulVec]
       ext i j
-      simp only [vecMulVec_apply, Matrix.smul_apply, smul_eq_mul]
+      simp only [vecMulVec_apply, Matrix.smul_apply, Pi.smul_apply, smul_eq_mul]
       ring
     rw [transpose_sub, transpose_one, transpose_smul, transpose_vecMulVec]
     simp only [sub_mul, mul_sub, one_mul, mul_one, Matrix.smul_mul, Matrix.mul_smul, hPP,
