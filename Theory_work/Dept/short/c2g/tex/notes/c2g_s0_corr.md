@@ -109,3 +109,10 @@ New: 102 lines, 8,738 characters (ratio 0.75). Unit build: 2 pages (the old §0 
 | (D5) upper and lower halves | `appendix/A2_thm2.tex`:575–576 (upper: smoother (b) for $S$, (c) for $S_0$) and :619–621 (lower: smoother (c) for $S'$, (b) for $S$), the inline form of [P3] `cor:diff`; general floor and the two hypotheses as in `w1/A_linecheck_part1.md` §1.3(c) |
 | (D10) from (D5) | P1 160–163 (old proof, now through (D5)(upper)); `w1/A_linecheck_part1.md` §1.3(c) "Consequence" |
 | $\R^n\to$ contrast coordinates sentence | `w1/A_linecheck_part1.md` §1.1, remark 1 (G7); `lem:B-score`(h) at `appendix/A0c_tools.tex`:67 |
+
+## Addendum by the orchestrator (2026-12-08, 23:55 CST)
+After the writer's notes were written, two clauses were added at commit eab8942d on the third Fable's advice and
+re-checked by it: (D1) "under the floor they are $\ge g$, and $h(g)\ge\frac n{n+1}(1-\frac1{(n+1)g})$"; size cap
+"$s_0\le\min(\bar m_n,K_{\rm cap})$ (as $s_0\le s\le\bar m_n$, $s_0\le p$, $s\le n/2$)". The final file has 103
+lines and 8,909 characters, so the new-line numbers of this file from (D1) on are one too small: (D1) 65-71,
+(D2) 72-73, (D3) 74-78, (D4) 79-81, (D5) 82-87, (D6) 88-91, (D7) 92-94, (D10) 95-98, (D11) 99-102.

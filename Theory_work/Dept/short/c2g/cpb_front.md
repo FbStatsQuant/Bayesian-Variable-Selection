@@ -29,13 +29,33 @@ notes.
 
 ## 2. Length ledger (before → after)
 
-@@LEDGER@@
+Final text: commit 54df4e4e (the only later change to a unit is one re-wrapped line in `c2g_rem.tex`, l.77-78, no
+change of content, at 8031b8b7). Source: `LEDGER_AFTER.md` (rerun on the final text; counting rules there). Lines are
+tex lines of the old ranges against the new units; characters exclude comment lines; page-equivalents come from
+the two local builds under the same wrapper.
+
+| Group | tex lines | words | characters | page-equivalents |
+|---|---|---|---|---|
+| Part I (§0-§3) | 948 → 796 (−16.0%) | 7,057 → 5,287 (−25.1%) | 77,879 → 64,016 (−17.8%) | 17.0 → 14.0 (−17.7%) |
+| Part II on the path | 420 → 320 (−23.8%) | 3,418 → 2,495 (−27.0%) | 31,767 → 24,742 (−22.1%) | 7.0 → 5.1 (−27.7%) |
+| **Corollary proper** (Parts I and II) | 1,368 → 1,116 (−18.4%) | 10,475 → 7,782 (−25.7%) | 109,646 → 88,758 (−19.1%) | 24.0 → 19.0 (−20.6%) |
+| Remark unit | 303 → 185 (−38.9%) | 3,119 → 1,591 (−49.0%) | 26,434 → 14,644 (−44.6%) | 6.8 → 3.8 (−44.2%) |
+| **Everything (§A.5)** | 1,671 → 1,301 (−22.1%) | 13,594 → 9,373 (−31.1%) | 136,080 → 103,402 (−24.0%) | 30.8 → 22.8 (−25.8%) |
+
+- Builds: frozen proof alone 31 pages; the seven units alone 23 pages; 0 tex errors, 0 undefined `A4:`
+  references, 0 multiply defined labels.
+- In the full paper (integration tested on `dept/theory-a1-short` @ a3d846e9 with the new files, three passes,
+  0 undefined references or citations): the proof of Corollary 2G runs from p. 135 to the top of p. 157, about
+  22 pages (Part I pp 135-149, Part II pp 149-154, remark unit pp 154-157); in the old `main.pdf` it runs from
+  p. 147 to the top of p. 177, about 30 pages.
+- Per unit (characters, new/old): §0 0.76; §1 0.81; §2 0.91 (printed 4.4 pages against 5.0); §3 0.78; transfer
+  and Steps 1-5 0.73; the three families 0.89; remark unit 0.55.
 
 - The corollary proper is Parts I and II. The remark unit proves claims of the paper's remarks and of Appendix B;
   where it is placed is the Writing Dept's decision (HQ ruling D3).
 - Open TODO markers: 27 before (11 in part 1, 16 in part 2); 0 after.
-- Against the CP-A estimate (about 20.7 pp in total, 17.8 pp for the corollary proper): the total is close; the
-  corollary proper is longer than estimated, for three reasons. (i) The two optional merges that HQ allowed
+- Against the CP-A estimate (about 20.7 pp in total, 17.8 pp for the corollary proper): the delivery is about
+  2 pages longer in total (22.8) and about 1.2 pages longer for the corollary proper (19.0), for three reasons. (i) The two optional merges that HQ allowed
   (one shared algebra for §2.4 and §3.3 in the conservative form; one error sequence instead of two in §3) were
   not done tonight, for time and risk; they remain available (about 15-25 lines). (ii) §2 carries the
   explicitness that the 12-06 signature asked for (hypothesis checks at the point of use, "used at" tags on the
@@ -63,10 +83,15 @@ independent Fable checks):
 8. Closures of the open "to port" markers, each in place, ported from the existing proofs (sources in the notes):
    (D1) by the eigenvalue computation; $\sum_Sw(|S|)=1$ by the integral form of $w$; (D5) in two lines from (D1);
    the chi-square bound of (D9) by Markov at $\frac14$; the Gamma tails of (D9) (upper tail by the Chernoff
-   arithmetic of the proof of Lemma SC(b), display (LM), at $d=2\nu$; lower tail in one line).
+   arithmetic of the proof of Lemma SC(b), display (LM), at $d=2\nu$; lower tail in one line); and the "reconcile" marker of §1.2 (part 1, l.267), closed by "(iii) gives
+   $\lambda_{\min}(G_T)\ge c_\psi/4\ge g_0$", with "(iv)$'$" corrected to "(iv)".
 9. Explicitness fixes: the line $\lVert\hat\mu-\mu\rVert^2\le[2v(2C_d+4)+4(C_P+\Lambda)]t\le C_Xt$ ($v\le2$) in §2.6;
    the two radius arithmetics ((G4$'$); Lemma 3.3(a)); "$\varkappa\ge1$ (R2), $K\ge1$ (R1)" said once; the
-   conditional laws cited from `lem:B-score`(h); one sentence on the passage to contrast coordinates.
+   conditional laws cited from `lem:B-score`(h); one sentence on the passage to contrast coordinates; the "used
+   at" tags on the conditions of $n_{\rm I}$ and $n_{\rm II}$ (with "$\log n\ge8$" stated in the $n_{\rm II}$ list);
+   and the further one-clause justifications listed as kind X in the tables of Appendix B (e.g. the two claims of
+   (D3) named in §2.5; "$t\ge\log C_5$" in Step 5; "$\lambda\le\lambda\varkappa<1$"; "$\rho_n\le1$" in §3.5(a);
+   the last inference of (D1); $\log(1+\lambda)\ge\lambda-\lambda^2/2$ in (D9)).
 10. Transfer proposition (ii): inequality (K) is applied to the union of the failure set and
     $\{\Psi_i>K_{\varepsilon'}r_n\}$ (the old text lost data sets with no defined posterior when
     $K_{\varepsilon'}r_n\ge1$).
@@ -88,13 +113,32 @@ independent Fable checks):
 15. (D7) loses its third claim ($1-\mathrm{PIP}_j\le\pi(S\not\supseteq J)$), which no step of Part I uses.
 16. (S1) and (S2) now cite whole items (E0), (E1$'$), so they also carry (C) and the bound on $\bar\varepsilon$,
     which the old (S1), (S2) did not list. True and unused.
-17. Cuts of commentary outside the tangent list of CP-A §3 (none carries a step): part 1 lines 43-48 (letter
-    clashes; now one sentence), 301, 448-450, 560, 638-639 (second sentence).
+17. Cuts of commentary, restatement or provenance outside the tangent list of CP-A §3 (none carries a step):
+    part 1 lines 34-36 (two sentences of "Results used as inputs"), 43-48 (letter clashes; now one sentence),
+    142-143 (where `lem:B-hell`(b) is stated), 153 ("laws under the posterior, not under the data"), 301, 349
+    (pointer to `lem:B-aux-chi`(a)), 448-450, 451-453 in part, 466-468 (parenthetical of Lemma 2.1), 556-557, 560,
+    630-631 ("through condition (a), $n_0(M)\ge e^{s/c_w}$"), 638-639 (second sentence), 659-660, 960 ("(b) also
+    uses $n_\beta$"). Part 1 l.400 is not cut but moved to the end of §2.8.
 18. (FG-0), (FG-H): the proofs use the names of the paper's definitions (`sections/03_assumptions.tex`); every
     range, variance and eigenvalue estimate is the same.
 19. Lemma `A4:lemSZK` keeps its first claim only; its in-probability second claim and the "in probability"
     paragraph after the bridge are cut (no text of the paper claims them). `b1/COR2G.md` names $C_{\rm sz}$ and
     (SZ-P); the paper names neither. The paper's fourth-moment conclusions keep their direct proof.
+20. Lemma E3(ii): the inclusion $\mathcal E_3(q,t)\subseteq\mathcal E^+_{\rm des}(q)$ is stated "when $s_0\le q$"
+    (the old text attached the condition to $\mathcal E_0$ only; a precision of the same claim, asked by Astra),
+    and its parenthetical pointer is dropped. Lemma PR: one closing clause in the proof, on the coefficient
+    $\delta$ of the second display.
+21. Standing hypotheses: "$n\ge\max\{n_{\rm I},n_c\}$" (§2) and "$n\ge\max\{n_{\rm II},n_c\}$, on $\mathcal G_n$"
+    (§3.3-§3.5) are stated once; Lemmas 2.1, 2.2, Proposition 2.7, Lemmas 3.1, 3.2, 3.3, 3.5 and §3.4 no longer
+    repeat them. The wording of those seven statements changes, not their content.
+22. Form only: four displays are now inline or a sentence with the same bound (part 1 l.528, 594, 614, 752); the
+    union of $\mathcal G_n^c$ and the two tail events of §3.5 is named $\mathcal B_\varepsilon$; the titles of §0,
+    §0.1, §0.2, §0.4 are shorter; (D4) no longer points to `lem:B-score`(f); local letters $\mathsf y$ (proof of
+    Lemma E3) and $\mathsf m$ (proof of (E2$'$)); the units use the paper's macros (`\norm`, `\Var`, ...) where the
+    old files spelled the markup out (same output). Part II: Lemma Meas names the response-scale draw
+    $(\vartheta_S,v_{\rm draw})$, $b_{\rm draw}$; the Theorem 1 constants in the remark unit carry the superscript
+    "ref" ($C_1^{\rm ref}$ avoids a clash with the $C_1$ of Lemma Tail); thresholds of Steps 2-5 are written
+    $64(k+1)^2$ (equal to the old maxima for every $k\ge0$).
 
 **Not changed:** every named constant and numeric factor (§2.1, §3.1 of Part I; $C_p$, $c_g$, $c_t$, $C_t$,
 $C_{\mathcal W}$, $c_{\mathcal W}$, $C_K$, $c_K$, $n_K$, $M_3$, $I_{\rm FJ}$, $C_p^{\rm FJ}$, $c_t^{\rm FJ}$ in Part II);
@@ -118,6 +162,8 @@ $C_*(5,2,26)=10+3(52+5+\log27+1)=184+3\log27=193.887\ldots$ is printed as one li
 | Proof of the Gamma bounds (A4.2) | replaced by the citation (display kept) | Lemmas Dens, Low |
 | Old proof of `A4:lemSZ` (fixed-design size tail), "registered form", "second derivation", the $p=\bar m_n=2$ example, "(c) What is known", "Reading" | removed | nothing in the paper |
 | Law and statement of the counterexample | removed (they are `prop:B-R2`) | `B_assumptions.tex` 508 |
+| Eq. (3.1) | moved from inside (U2) into Lemma 3.1 | Lemma 3.2, (U2)(iii) |
+| The rest of the CP-A tangent list: part 1 l.390, 414-415, 532, 540-541, 606, 619-620 | removed | nothing |
 
 Per-unit detail: Appendix B, part (3) of each unit's notes. Label table (every old `A4:` label → its unit, or
 "removed"): `LEDGER_AFTER.md` §3.
@@ -137,7 +183,47 @@ Per-unit detail: Appendix B, part (3) of each unit's notes. Label table (every o
 
 ## 6. Checks and reviews
 
-@@REVIEWS@@
+**Who wrote and who checked (owner rule: a gating check comes from a Fable that did not write the text).**
+
+| Unit | Writer | Independent Fable check | Verdict at 54df4e4e | Record |
+|---|---|---|---|---|
+| `c2g_s0` (§0) | Opus | third Fable (Claude Work; wrote nothing) | same proof: yes; correct: yes | `CHECK_F3_part1.md` |
+| `c2g_s1` (§1) | Opus | third Fable | same proof: yes; correct: yes | `CHECK_F3_part1.md` |
+| `c2g_s2` (§2) | second Fable | third Fable | same proof: yes; correct: yes | `CHECK_F3_part1.md` |
+| `c2g_s3` (§3) | Opus | third Fable | same proof: yes; correct: yes | `CHECK_F3_part1.md` |
+| `c2g_p2a` (transfer, (FG), Steps 1-5) | Opus | second Fable | same proof: yes; correct: yes | `CHECK_F2_part2.md` |
+| `c2g_p2b` ((FG-0), (FG-H), (FJ)) | Opus, then five small review edits by the orchestrator | second Fable | same proof: yes; correct: yes | `CHECK_F2_part2.md` |
+| `c2g_rem` (remark unit) | Opus | second Fable | same proof: yes, except Lemma `A4:lemSZ` (new proof by HQ ruling D2); correct: yes | `CHECK_F2_part2.md` |
+| Correspondence record for Part I (§3, §4 here; notes of s0-s3) | orchestrator and writers | third Fable | complete and accurate after its corrections C1-C6, which are applied (items 8, 9, 17, 20-22 of §3; two rows of §4; addenda in the notes) | `CHECK_F3_part1.md`, last section |
+
+Both Fables report **nothing blocking for CP-B**. Each recomputed every display of its units; each re-read the
+final text at 54df4e4e after the last edits (the third Fable also re-checked the nine wording edits the
+orchestrator made in Part I at eab8942d).
+
+**Astra (`REVIEW_ASTRA.md`; advice).** All seven units: correct, same proof. Five "must fix" items and four "would
+improve"; all are followed:
+
+| Astra's item | Response |
+|---|---|
+| 1. Lemma Meas: distinguish the drawn slopes and variance from the fixed target; cross-products come from the full Gram matrix | done in `c2g_p2a` ($(\vartheta_S,v_{\rm draw})$, $b_{\rm draw}$); re-checked by the second Fable |
+| 2. (FJ) Step 4: the reduction of $\{|v|>R\}$ holds on $\{|T_n|\le R\}$ | done in `c2g_p2b`; the count $4e^{-c_t^{\rm FJ}R^2}$ is unchanged |
+| 3. (FJ): $M_f=\lVert f\rVert_\infty$ (the draft said "let $M_f$ bound the density", which loosened the named constant $M_3$) | done; the old definition is restored |
+| 4. $t_3$ paragraph: the displayed density is that of $\mathsf T$, not of $U$ | done in `c2g_rem` |
+| 5. (L2) is proved for uniform signs; the paper's remark says "independent sign-valued candidates" | the unit says "i.i.d. uniform signs" (as the old text); the paper's wording goes to the Writing Dept (§5); not edited by us, because it is remark text |
+| Would improve 1-3: qualify E3(ii); the PR coefficient; separate the three uses of `lem:B-post` in transfer (ii); cite the proof of Lemma Kernel for (FJ); $\Sigma_\xi$ as a matrix | all done |
+| Would improve 4: carry the (D6), local-renaming and (SZ-P) decisions into the record | items 14, 18, 19 of §3 |
+
+**Other checks.**
+- Wave-1 line checks of the OLD text (`w1/A_linecheck_part1.md`, `w1/N2_part2_math.md`, `w1/D_audit_part2.md`): no
+  mathematical error in the frozen proof; three gaps, fixed in the new text (items 1, 9, 10 of §3).
+- Controller (Neon; not a mathematical check): labels (none missing, none duplicated, every `A4:` reference
+  resolved), forbidden content (none), constants compared as strings with the old text (identical, with exactly
+  the permitted changes), cross-unit interfaces, tangents, notes files, build. Record: `CONTROL.md` (the board is
+  being rerun on the final commit; its first pass found one new outside citation in `c2g_p2a`, which was removed).
+- Citation desk (Sonnet; `CITATIONS.md`): Hoeffding (1963) read in the paper: eq. (4.16) is the lemma; Theorem 2
+  carries eq. (2.6) (not (2.3)). DLMF 5.6.1 read on the NIST page (real $x>0$). Odlyzko (1988): bibliographic data
+  confirmed; the theorem was read through a later restatement, not in the original (open check, as before).
+- Not verified by anyone tonight: Odlyzko's theorem in the original paper.
 
 ## 7. Lean handoff
 

@@ -129,3 +129,8 @@ Kinds: T tangent, D duplicate, I inline, B bookkeeping, W writing, C citation, X
    note "(Bare numbers: lemmas.)". A style choice that saves characters; it can become "Lemma~\ref{…}" if preferred
    (+~60 characters).
 6. No mathematical step of the old §3 was found wrong; nothing was stopped under rule 1.
+
+## Addendum by the orchestrator (2026-12-08, 23:55 CST)
+Three wording edits were made at commit eab8942d on the third Fable's advice and re-checked by it: "$\chi^2_J$ of
+(E5$'$)"; "$C_N$ of §2.1"; the three tags of $n_{\rm II}$ now read "Lemma~\ref{...}" and the note "(Bare numbers:
+lemmas.)" is gone (§4 item 5 above describes the earlier form). Final size: 20,564 characters.

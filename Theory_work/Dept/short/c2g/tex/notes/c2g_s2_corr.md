@@ -132,3 +132,7 @@ items Dev, N1p, S, E0, E1p, N2p, N3p, E2p, E3p, E4p, E5p, D8, D9. Labels of othe
 | Ratio | 0.96 | 0.85 | 0.91 | 0.88 |
 
 Target of the brief: about 215 lines; budget of the orchestrator: 19,275 characters. Neither is met; see §4 item 2.
+
+## Addendum by the orchestrator (2026-12-08, 23:55 CST)
+One clause was added at commit eab8942d on the third Fable's advice and re-checked by it: in (D9)(ii),
+"($\log(1+\lambda)\ge\lambda-\lambda^2/2$)". Final size: 19,965 characters.
