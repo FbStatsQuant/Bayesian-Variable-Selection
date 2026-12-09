@@ -1564,3 +1564,9 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - Merged `6537ab44` + `021ce109` + `5133dadf` onto `main`, keeping `main`'s 14 `MAINS` + `Cor2G` imports + newest `desktop_build.sh`/`nots_submit.sh` and taking `6537ab44`'s `owls_build.sh` (Owls-disabled guard) and `statement_guard.sh` (DAG hash fix); `Manuscript/` and `Theory_work/` untouched by Lean merges.
   - Lean Manager cleared to run one combined NOTS `check.sh` FINAL sanity check on merged `main` in the Phase 1B slot.
 - **Theory unlocked:** **Pod 2 (Thm 1 + Thm 2 + shared design/concentration core Phase 1B)** cleared to launch immediately (`theory/p1b-thm12-core`, Opus CP + Fable CP + full-throttle Astras).
+
+## 2026-12-09 — Thm 4 Lean CP1 FROZEN by HQ (lean/thm4 @ 8b11d70b; Fable CP diff verdict FREEZE 5/5)
+- Fresh 1-pass Fable CP diff check (`a18b8996..8b11d70b`) returned **`FREEZE`** (5/5 PASS, 0 blockers, 0 protected-dir diffs):
+  - `Lean/SmcBvs/Thm4/Statement.lean` (751 lines) is 100% sorry-free (definitions/structures only, no `variable`/`[Fact`/hidden instances); all 9 `thm_smc_*` stubs live in `Lean/SmcBvs/Thm4/Proof.lean` (acyclic imports; desktop build `8950` jobs exit `0`).
+  - `GuardedSpec`/`thm_smc_guarded` faithfully cover Part 4 guarded scored sets (`Sc`/`ScG` on `Cev`, `ScoredSpec`, outer-measure monotonicity, non-vacuous); `thm_smc_worst_case` (`wcProbAbsGt`) includes class-wide evidence probability guarantees; Part 1 clauses 1–3 carry explicit `Integrable` conjuncts; Option A (`PD-T4-3`) and plan/witness fixes verified.
+- **Frozen:** `Lean/SmcBvs/Thm4/Statement.lean` and the 9 `thm_smc_*` main theorem headers in `Lean/SmcBvs/Thm4/Proof.lean` at `8b11d70ba7d712d051598b57f6423a794e113d16` are **FROZEN** (non-blocking doc nit: `PLAN.md:37`/`CP1_thm4.md:198` `psdSqrt` → `CFC.sqrt`; keep `Statement.lean` line endings untouched so hashes remain byte-identical).
