@@ -64,3 +64,4 @@ commit and the route commit; LF endings. Astra work committed and pushed 06:10�
 - Commit 2a integration started (F-R2).
 - A-LD: NO Lean declaration becomes deletable (B = 0): every bypassed old-route declaration has a caller on main, a lean/* branch, Pod 1 or Pod 3. Hence R1/R2 Lean = new sibling lemmas, old ones kept: total Lean lines GROW; the gain is in Thm 1/Thm 2's own proof closure. Reported to the Theory manager.
 - HQ: PROCEED full R0+R1+R2+R3. COMMIT 2a = f76f57b3 (R0 frame A0r_frame.tex §A.1.6 + R2; A2:weights(d) removed; 186 pp; lock PASS NOTE 2d). Gating review of the integrated 2a by A-RV3. Commit 2b (R1) integration by F-LEAD (keeps lem:B-aux-ridge until Pod 1 lands).
+- COMMIT 2b (R1) committed (A1 560→429 lines; 184 pp; lock PASS); gating review of integrated 2b by A-RV5. Lean Dept add-on: keep wzs_eq, lem_IGint_lintegral, phi_nonneg, likG_nonneg (restored on lean/fix-main-cor2g), dH_affine (A-LD told); Thm 3's LX.slabG_mul_likG_eq protected.
