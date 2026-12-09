@@ -217,3 +217,11 @@ in `[0, 1]`.
     branch rather than `9ae4b5eb`; verified `git diff 9ae4b5eb..HEAD` over all 14 existing mains and their statement
     closure (`ThmD/`, `ThmS/`, `Cor2G/`, `Assumptions/`, `Design/`, `Hellinger/`, `LinAlg/`, `Model/`, `Posterior/`,
     `Prior/`, `Probability/`, `Scale/`, `lean-toolchain`, `lakefile.toml`, `lake-manifest.json`) is empty.
+- **2026-12-09, NOTS staged `check.sh` FINAL mode (Slurm job `3165044`):** `smclean-thm3-chk`, 16 cores on
+  `bc12u21n2`, Lean-verified commit `0dd784fb451d880d2cadad10a7bfa14d2d571a1c` (`lean/thm3`), logs
+  `/scratch/fb31/smc_lean/logs/thm3-final-3165044.out` and `/scratch/fb31/smc_lean/logs/thm3-final-3165044-check_build.log`:
+  - `== 1. build`: `Build completed successfully (9060 jobs).` All 11 `SmcBvs.ThmM.*` modules compiled with 0 errors and 0 warnings.
+  - `== 2. source audit (comments stripped)`: `sorry: 0`, `admit: 0`, `native_decide: 0`, `axiom keyword: 0`.
+  - `== 3. axiom audit`: all 15 `MAINS` (14 existing + `SmcBvs.thm_mis`) depend **only** on `[propext, Classical.choice, Quot.sound]`.
+  - `== result`: **`CHECK PASSED (final mode)`** (`exit 0`, 6m5.9s build + check, 13m42s total).
+  - `BASE9AE PASS`: zero diffs vs `9ae4b5eb` across all 14 existing verified mains, their dependencies, and build pins; `statement_guard.sh` guard 2 confirmed `all 6 signatures identical` (diagnostic guard 1/3 diffs vs `a6741f15` are only pre-`9ae4b5eb` doc comments in `ThmS/Statement.lean` & `ThmD/Companion.lean` and `a6741f15` dump format `value-uses:` vs `value:`).
