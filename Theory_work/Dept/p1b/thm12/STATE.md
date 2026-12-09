@@ -9,7 +9,8 @@ Never `git commit -a`; commit pod notes with `git commit -- Theory_work/Dept/p1b
 commit and the route commit; LF endings. Astra work committed and pushed 06:10–06:25 CT 2026-12-10 at the latest.
 
 ## Phase
-1. Reduction plan: `PLAN.md` (F-LEAD) sent to the Theory manager; awaiting OK. Package Z1,Z3–Z6 (zero-Lean, −4.2 to −5.6 pp) + R0,R1,R2,R3 (route, −5.5 to −7.1 pp); 37.3 → ~26 pp.
+1. Reduction plan: `PLAN.md` (F-LEAD) APPROVED (Z1,Z3–Z6 commit 1; R0–R3 commit 2). Rulings: R1 written with a clean swap to the fallback (Lean capacity asked via HQ); C_⋆ value change → HQ (not assumed; answer absorption in draft/CSTAR.md); O-1 only if source-verified and c_2 unchanged; O-3 → HQ (location reported); O-2, O-4, O-5 DECLINED; Pod 1 coordination (a)–(c) approved; commit 2 rebases on Pod 1 after HQ merges it.
+2. Commit 1 writing (3 writers); commit 2 drafting in `draft/` (F-LEAD: R0, R1; F-R2: R2). Package Z1,Z3–Z6 (zero-Lean, −4.2 to −5.6 pp) + R0,R1,R2,R3 (route, −5.5 to −7.1 pp); 37.3 → ~26 pp.
 
 ## Agents
 | Id | Agent | Task | Output | Status |
@@ -21,6 +22,7 @@ commit and the route commit; LF endings. Astra work committed and pushed 06:10�
 | F-PC | Fable 5.2 CT high (non-author) | pre-check of R0–R2, Z1(vi), Z3 (replaces A-PC) | `PRECHECK.md` | running (task ...0011b2ae) |
 | F-W1 | Fable 5.2 CT high | WRITE Z3+Z4 — owns A1_thm1.tex | `W_ZEROLEAN_T1.md` | running (task ...7b2bca4d) |
 | S-W2 | Sonnet 5.5 CT high | WRITE Z6 housekeeping — owns A0_prelim, A0a, A0b, A0c, A0i, A0t | `W_ZEROLEAN_A1HOUSE.md` | running (task ...13941deb) |
+| F-R2 | Fable 5.2 CT high | DRAFT R2 (Thm 2 Part C on the frame) | `draft/R2_partC.tex`, `draft/R2_NOTES.md` | running (task ...85875288) |
 | A-S2 | Astra 6.2 high | independent Thm 2 route scout (incl. O3) | `SCOUT_T2.md` | DONE: −190–255 lines, Lean −750–1450 est.; O3 transfers (task ...bbfe56a6) |
 
 ## Log
