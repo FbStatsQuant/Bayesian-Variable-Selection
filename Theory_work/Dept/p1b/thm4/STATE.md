@@ -70,3 +70,6 @@ Commit rule: zero-Lean changes land after the manager's OK. Lean-impacting chang
 - Lean EARLY HAND-OFF DRAFT received: `origin/lean/thm4:Lean/tasks/THM4/THEORY_HANDOFF.md` @ be52dff4e, copied to `plan/THEORY_HANDOFF_be52dff4.md`.
   - Its §1 LOCK LIST is merged into `tools/lean_cited.txt` (54 names, stricter than the grep list). stepstable PASS on the base.
   - Consequence: the (G1)–(G4) items of `A6:lemG` and Steps A–E of `A6:lemGauss` are on the lock list, although lemG is not formalised (PD-T4-3). Citing Lévy continuity in their place therefore moves listed items. → FLAG to the Theory manager before any commit.
+- FLAG F1 sent to the Theory manager: release (G2), (G4) and Steps A–E of lemG/lemGauss from the lock (Lean dropped them, PD-T4-3, via Lévy continuity); about −70..−90 lines. Pending.
+- OWNER ORDER: around the clock; relaunch on a usage limit; end turns waiting on children.
+- Tool `tools/splice.py`: each worker writes `tex/U<k>.tex` for a disjoint base range listed in `tex/units.txt`, and the manager assembles A6 with CRLF preserved. Tested: identity when no unit is present.
