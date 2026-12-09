@@ -1,16 +1,18 @@
-# CP-A: plan for shortening Theorem 1 + Corollary 2(i) (Team T1)
+# CP-A: plan for shortening Theorem 1 + Corollary 2(i) (Team T1), v1.1
 
 Signed by the T1 orchestrator (Fable 5.2), 2026-12-08. Branch `dept/theory-t1-short`. Charter: `../BRIEF.md`; orders in
 force: `TEAM_BRIEF.md` §8–§10 (critical path first; §A.1 main target; clean; **same proof, only shorter**; new routes
 only as owner options). Evidence: the eleven reports in `audit/` (cited below by file name). All lengths are tex lines
-and pages of `main.pdf` (2026-12-07 build); targets are estimates from line counts (±10%), not from a written draft.
-Nothing has been rewritten.
+and pages of `main.pdf` (2026-12-07 build); targets are estimates from line counts, not measured and not calibrated
+(no draft exists yet). Nothing has been rewritten. **v1.1 (same night): amended after the reviewer Astra's report
+(`audit/ASTRA_CPA_review.md`, verdict AGREE WITH CHANGES); the changes and the lead's responses are in §14.**
 
 ## 0. Summary
 
 | | Now | Same-proof target | Change |
 |---|---|---|---|
-| Theorem 1 + Cor 2(i), counted length (§A.2 + the part of §A.1 it uses) | 30.0 pp by logic (12.3 + 17.7); 34.3 pp by `\ref` closure | **≈ 16.5 pp** (≈ 990 lines) | **about −45% to −50%** |
+| Theorem 1 + Cor 2(i), **printed proof**: §A.2 without its commentary + the §A.1 units it cites | ≈ 32 pp (1,840 lines = 31.3 pp by explicit `\ref` closure; 34.3 pp with setting and notation background) | **≈ 16.5 pp** (≈ 990 lines) | **about −48%** |
+| Theorem 1 + Cor 2(i), **logical path** only (what the conclusion needs, signed notes included) | 1,336 lines, 22.0 pp | **≈ 16.5 pp** | **about −25%** |
 | §A.2 (`A1_thm1.tex`) | 680 lines, 12.3 pp | ≈ 2 pp if the Theorem-1-only lemmas stay in §A.1; ≈ 7.5–8 pp if they move to §A.2 (recommended, Q4) | |
 | §A.1, all of it | 3,438 lines, 55.9 pp | **≈ 13.5 pp** if T2's selection branch and the old misspecification branch also go; ≈ 23.7 pp if the misspecification branch stays | −32 to −42 pp |
 | Lean, import closure of the Theorem 1 mains | 65 files, 17,694 lines | ≈ −800 to −1,200 lines (cleanup only) | −5% to −7% |
@@ -21,7 +23,8 @@ Nothing has been rewritten.
    again, in its signed form, in §A.2, §A.3, §A.4. No file outside §A.1 cites any of the five. §A.3 (Theorem 2) cites
    no §A.1 label at all.
 3. **Theorem 1's assembly is written three times** (inside the contraction bound, in A0f, in §A.2). Proving Theorem 1
-   once is the largest cut (≈ 620 of the ≈ 930 lines saved). Lean already has this shape.
+   once is the largest cut: the assemblies, together with the notation, constants, notes and corollary that hang on
+   them, account for ≈ 620 of the ≈ 930 lines saved. Lean already has this shape.
 4. **The mathematics of the core is already tight.** The fixed-design lemma is 93% on the path; its four model classes
    are all needed. It shrinks by a quarter (constants, unused generality, writing), not more.
 5. **Exact citations save almost nothing** (about 3 lines verified, about 24 more if three textbook sources are
@@ -33,9 +36,9 @@ Nothing has been rewritten.
 
 | Item | Lines | Pages | Source |
 |---|---|---|---|
-| §A.2 `A1_thm1.tex` | 680 | 12.3 (pp 103–114) | `U_usage_ledger.md` §1 |
+| §A.2 `A1_thm1.tex` | 680 | 12.0 measured (pp 103–114); 12.3 in F3's page allocation | `U_usage_ledger.md` §1 |
 | of which statement-relevant core / commentary (Props S, C) | 456 / 224 | 8.0 / 4.0 | U §1 |
-| §A.1 (`A0*.tex`) | 3,438 (3,393 without comments) | 55.9 (pp 47–102) | U §1; `F3_critical_path.md` §3 |
+| §A.1 (`A0*.tex`) | 3,438 (3,393 in A0a–A0i + 45 in `A0_preliminaries`) | 55.9 (pp 47–102) | U §1; `F3_critical_path.md` §3 |
 | §A.1 units in Theorem 1's `\ref` closure | 1,384 (1,649 with setting/notation) | 23.2 (26.3) | U §2 |
 | §A.1 logically on the path | 1,103 | 17.7 | F3 §3 |
 | Signed working proof `THM1.md` | 995 | – | U §1 |
@@ -123,7 +126,7 @@ lemma role and union bound is kept. Sources: `F2_routes.md` §3.2, `F3` §4, `ZA
 | K4 | (E), (C), (ND) on the design event | `def:B-fd`; A0f Step 4; A1 Step 4, (I-6) | definitions once (10); verified once (Step 4, 8 lines) | D, W |
 | K5 | Core: constants | A0i l.408–440 (33) | ≈ 20: $\kappa_0=\tfrac12$ only; constants used once inlined; values unchanged | B, T |
 | K6–K11 | Core: statement, notation, Steps 1–7 | A0i l.442–683 (243) | ≈ 190: same (G1)–(G3), (2a)–(2c), $\mathcal M_1$–$\mathcal M_4$, $\mathcal H_1$, $\mathcal H_2$, same counts | W, B |
-| K12 | Auxiliary lemmas of the core | A0i l.49–189 (141) | ≈ 105: one prior-weight lemma (`-prior` and `-tail` restate each other; the superset step stated once); `-det`(b) from `lem:B-score`(d); ridge facts proved once | D, W |
+| K12 | Auxiliary lemmas of the core | A0i l.49–189 (141) | ≈ 105: `-prior` and `-tail` share one proof of the common ratio; **every bound and its lettering are kept** (prior(b) has factor 1 for $s_0\ge1$, tail(c) factor 2 for $s_0\ge0$; Cor 2G cites the letters); the superset step stated once; `-det`(b) from `lem:B-score`(d); ridge facts proved once | D, W |
 | K13 | Transfer | `lem:B-aux-transfer` (48) | ≈ 40 | W |
 | K14 | Hellinger bound, in-sample identity | `lem:B-hell` (80) | ≈ 62 | W, (C) |
 | K15 | Contraction bound | statement A0d l.123–159; proof A0i l.732–814 (83) | statement ≈ 16 at unit noise, $t\le\sqrt n$; proof ≈ 60: the four events, measurability, inclusion, union bound | T, D, W |
@@ -134,8 +137,9 @@ lemma role and union bound is kept. Sources: `F2_routes.md` §3.2, `F3` §4, `ZA
 | K23 | Commentary: Propositions S and C | A1 l.456–680 (225) | 0 in §A.2 (C is a copy of `prop:B-A5`; S: decision D3) | D, T |
 
 Totals: Theorem-1-only text ≈ 1,140 → ≈ 450 lines; shared tools on the path ≈ 780 → ≈ 540 lines; **≈ 1,920 → ≈ 990
-lines (≈ 32 → ≈ 16.5 pp)**. Three independent estimates agree (F2: 16.5 pp; F3: 17.5 pp before the block audits; the
-block audits summed by the lead: ≈ 16 pp).
+lines (≈ 32 → ≈ 16.5 pp)**. This is F2's scenario (`F2_routes.md` §4). F3's table gives 17.5 pp before the block audits,
+and the block audits summed by the lead give ≈ 16 pp; the three use overlapping evidence (the same line ranges, and
+ZC's block overlaps ZA's by ≈ 115 lines), so they are consistent, not independent. CP-B reports measured pages.
 
 **Deliverable form at CP-B.** The shortened proof is written as new tex units under `short/t1/tex/` (frozen files are
 not edited), compiled locally to measure pages, with `short/t1/THM1_SHORT.md` holding the statement verbatim, the old ↔
@@ -150,10 +154,10 @@ proof is written once (tex), not twice.
 | R2 | **The contraction bound stays a proposition** (unit noise, $t\le\sqrt n$); not inlined | a main lemma keeps its role; inlining would save ≈ 15 lines and make one long argument |
 | R3 | **Core and contraction bound stated at the consumed generality**: $\sigma_*^2=1$, $\kappa_0=\tfrac12$; $\mathsf B,\mathsf B',c_D$ stay symbols | nothing consumes the generality (grep: cited only in A0b, A0d, A0f, A0i, A1) |
 | R4 | **Core applied once at $\bar s=s$**; the maxima over $k\le s$ go | $C_X$ does not depend on $\bar s$; $M_X$, $n_X$ are nondecreasing in it: the constants are the same numbers |
-| R5 | **Constants: values kept** (F2's B2(a)); single-use names inlined | no value moves |
+| R5 | **Constants: values kept** (F2's B2(a)); single-use names inlined by algebraic substitution only; the uniform-in-$n$ tests and the $\mathcal M_3/\mathcal M_4$ threshold stay visible. The core's budget is the R5-only one (no absorbing of constants) | no value moves |
 | R6 | **One design lemma**: statement of `prop:B-conc` and `lem:B-des` merged, items lettered as now, label `lem:B-des` kept | `lem:B-des` only passes `prop:B-conc` through |
-| R7 | **Proposition C leaves §A.2** | word-for-word copy of `prop:B-A5` (Appendix B) |
-| R8 | **Corollary 2(i) written out in ≈ 10 lines**, with no citation of A0h | §A.2 already re-derives (a)–(d); A0h's fate is then independent of Theorem 1 |
+| R7 | **Proposition C leaves §A.2** | `prop:B-A5` (Appendix B) is the same proposition with its own proof; it is mathematically sufficient (it supplies the bound of A1's separate (ii′) and treats every sparse representation), not a verbatim copy |
+| R8 | **Corollary 2(i) written out in ≈ 10 lines**, with no citation of A0h; kept: uniqueness of the target, the candidate marginal law, the identical posterior and failure convention, the candidate onset, the measurable-preimage bound for outer probabilities; its first two steps stay identifiable (`A3_thm3.tex` l.663 cites them) | §A.2 already re-derives (a)–(d); A0h's fate is then independent of Theorem 1 |
 
 Not adopted, kept as they are: coarsening the core's constants (F2 B2(b); it changes the unprinted value of $C_\star$:
 question Q1); replacing $\mathsf W_J$ by $P_{S_0\cup J}$ in the core's Step 1 (F2 B5: a changed estimate); dropping the
@@ -177,6 +181,15 @@ Details: `CITA_probability_design.md`, `CITB_posterior_contraction.md`.
 
 ## 8. Decisions asked of HQ / the manager
 
+- **D0 (baseline witness; sharpened Q1, raised by Astra as its one blocker).** The paper's appendix and the signed
+  working proof already choose different numerical witnesses: at $A=c_\psi=\bar\kappa=1$ the tex (A0i l.408–419) gives
+  $C_X=10{,}344$, the pinned `X.md` gives $12{,}672$, so $c_H$ and $C_1$ differ numerically; the working proof also has
+  a separate transfer onset; Lean has a third $C_T$. The signed statement is existential in $c_H$, $M_0$, $C_1$, so both
+  are witnesses of it; the discrepancy predates this campaign. **The lead's baseline: the paper's appendix text.** The
+  shortened proof keeps the tex's constants, onset $n_X$ and Step 3 exactly (R5), and the correspondence table is drawn
+  against the tex. The working proof and Lean are recorded as differing from the paper, not changed. HQ to confirm, or
+  to name the working proof's witnesses as the baseline (then the core is written with `X.md`'s constants and onset; the
+  plan and its lengths stand either way).
 - **D1 (rule check).** Confirm R1: proving Theorem 1 once counts as removing a duplicated step.
 - **D2 (placement, Q4).** May the Theorem-1-only lemmas (core, transfer, contraction bound, (E)/(C)/(ND)) move from
   §A.1 to §A.2? No mathematics changes; §A.2 becomes self-contained like §A.3, and §A.1 holds only shared tools. The
@@ -188,8 +201,7 @@ Details: `CITA_probability_design.md`, `CITB_posterior_contraction.md`.
   §A.4 proves Theorem 3 without it; `lem:B-pop` and `lem:B-red` have exact twins `A3:M0`, `A3:R`. It is on neither
   team's path and the manager has ruled "LATER list only". It is the largest single block left in §A.1. The lead
   recommends authorising its removal now (four redirects in `A5_cor3.tex`), since no later proof is touched.
-- **Q1 (constants).** Does "frozen constants" cover the proof's boxed formulas only, or also the unprinted value of
-  $C_X$? The plan keeps every value (R5), so this matters only for the ≈ 13 lines of F2's B2(b).
+- **Q1 (constants).** Beyond D0: may constants be coarsened (F2's B2(b), ≈ 13 lines)? The plan does not do it.
 - **Q5 (notation).** §A.1 and §A.2 use two notations for every object ($(\theta,v)$ and $\vartheta$ swapped; $d_j$ /
   $\hat s_j$; event names). The rewrite needs one. Cor 2G and Cor 3 read §A.1's symbols. The lead proposes: keep §A.1's
   notation for the surviving tools and write §A.2 in it, so no later result is touched.
@@ -235,22 +247,42 @@ material; Lean items shared with Theorem 2.
 **O1, with dossier: the design event does the work of the transfer lemma.**
 - *Sketch.* On $\mathcal E_2(q)$, for every $a$ and every $u$ with $|\operatorname{supp}u|\le q$, writing
   $a+u^\top x=\tilde a+w^\top\zeta$ ($w_j=\operatorname{sd}(x_j)u_j$): $E_x(a+u^\top x)^2=\tilde a^2+\operatorname{Var}(w^\top\zeta)\le\frac2n\sum_i(a+u^\top x_i)^2$.
-  A draw outside the core's bad set has $|\operatorname{supp}u|\le s_0+(s_0+j_t)\le s+m_n(t)\le\lceil C_qM\log n\rceil$
-  (core (2c); `prop:B-conc`(g)), so it lies in the window. Hence
+  On $\mathcal E^+_{\rm des}(q_n(M))$ all columns are retained, and a draw outside the core's bad set has $|S|\le m_n(t)$
+  (core (2c)), so for $t\le M\log n$: $|\operatorname{supp}u|\le\min\{p,k+|S|\}\le\min\{p,s+m_n(t)\}\le q_n(M)$
+  (`prop:B-conc`(g)); it lies in the window. (v1.0 wrote the chain through $s_0+j_t\le m_n(t)$, which fails when the cap
+  $K$ binds; corrected after Astra.) A4 gives finite positive variances, so the identity holds also for $u=0$. Hence
   $E_x\min\{1,\Delta^2/4\}\le\tfrac14E_x\Delta^2\le\tfrac12\{\bar\varepsilon^2+\|\hat\mu-\mu\|^2/n\}$: the present
-  display with $\eta_n^2=0$. Checked by the lead line by line; found independently by `ZC`, `CITA`, `F2`, `F3`, `N1`.
+  display with $\eta_n^2=0$. Checked by the lead and by Astra against the tex; found independently by `ZC`, `CITA`,
+  `F2`, `F3`, `N1`.
+- *What changes in the statements.* The contraction bound can no longer be the distribution-free proposition with only
+  $P^*((\mathcal E^{\rm if}_t)^c)$ on the right: the design conditions alone give no population isometry. It is restated
+  with the window and A4, and its remainder is the complement of a design event that includes $\mathcal E_2$ (in
+  practice: it is applied directly on $\mathcal E^+_{\rm des}$, whose complement is bounded once). No later signed result
+  needs the distribution-free form.
 - *Length against the floor.* Removes `lem:B-aux-transfer`, the event $\mathcal E^{\rm tr}_t$, $d_{\rm tr}$, $C_T$ and two
   outside citations (one not yet verified): ≈ 65–75 paper lines (≈ 1.1 pp of 16.5), plus ≈ 210 working-proof lines.
-- *Constants.* $C_\star$ becomes $(C_X^2+C_X/2+1)^{1/2}$: smaller, so $c_H$ and $C_1$ improve; the signed statements
-  (paper and Lean) are existential in them and do not change.
+- *Constants: two variants for the owner.* **O1a:** keep $C_\star$, $t$ and every constant as they are (the term $C_T$
+  stays in $C_\star$ as slack, since $0\le C_Tt/n$): no witness moves. **O1b:** drop $C_T$, so $C_\star$ becomes
+  $(C_X^2+C_X/2+1)^{1/2}$: then $c_H=1/(4C_\star^2)$ grows (a stronger level), $M_0$ falls, and $C_1=33/C_\star^2$ grows
+  (a looser size cutoff at a fixed $M$); $n_R(A,L,c_H)$ moves too. The signed statements are existential, so both are
+  admissible; O1a changes nothing numerically, O1b is cleaner to read. The lead recommends O1a tonight.
 - *Error risk.* Low. One inequality; the window arithmetic is already in the proof. The paper's Cor 2G reportedly
   makes the same move (COR2G §2.8).
-- *Lean impact.* `Dist/Transfer*` (1,306 lines, Theorem-1-only) goes; ≈ 100–200 new lines to use the existing `E2`
-  event in the pointwise bound and to drop $C_T$ from the numerics. The rest of the Theorem 1 Lean code is unchanged.
+- *Lean impact (revised after Astra: larger than v1.0 said).* The Lean contraction lemma (`Dist/Dist1.lean` l.77–91)
+  quantifies over an arbitrary design event with retention, (E), (C), (ND); under O1 its hypotheses gain the
+  second-moment inequality and the moment assumptions, and its caller (`ThmD/Proof.lean` l.61, 141–153) must supply
+  them from `E2` (`Design/B2.lean` l.279), transported from population-standardised coordinates to a raw affine draw.
+  `Dist1/Pointwise.lean` and `Dist1/Numeric.lean` change. The 1,306 lines of `Dist/Transfer*` are the **gross** lines
+  that would leave Theorem 1's import closure; the new proof lines are not estimated reliably (v1.0's 100–200 was a
+  guess), and no build was run. The signed Lean statements stay as they are. The Lean Dept should size this before the
+  owner decides.
 - *Verification plan.* Write the 10-line replacement; Astra and the second Fable check it against `prop:B-conc`(c), (g)
   and core (2c); the Lean Dept confirms the delta on `lean/thm1-short`.
-- *Confidence.* High. *Why it is still an option:* it removes a main lemma and an event from the good event.
-- *Lead's recommendation.* Approve.
+- *Confidence.* High for the mathematics; medium for the Lean saving. *Why it is still an option:* it removes a main
+  lemma and an event, and it changes the hypotheses of the contraction bound.
+- *Lead's recommendation.* Approve O1a for the paper once the Lean Dept has sized the Lean change; if tonight's
+  bar (both consultants: clearly worth it) is not met, it waits for the morning and the same-proof plan proceeds with
+  the transfer lemma kept (ruling R2 needs it).
 
 **Sketch level only** (dossiers on request, after the floor is accepted):
 
@@ -282,3 +314,32 @@ A general published contraction theorem is not an option: none applies to this p
 2. **Wave B (joint tools, after T2's comparison and co-signature):** K1, K2, K3–K4, K12, K14, A0a/A0b.
 3. **Wave C:** compile and measure; correspondence table; redirect list verified by grep; Astra review; T2 reviewer on
    joint tools; Lean handoff note; CP-B.
+
+## 14. Amendments after Astra's review (v1.1), and the lead's responses
+
+Astra's report: `audit/ASTRA_CPA_review.md` (verdict AGREE WITH CHANGES; 1 blocker, 5 major, 2 minor). Astra confirmed
+R1 (the display covers partial retention under the original failure convention), R4 (exact in the tex, including
+$s=0$), the mathematics of O1 on the design event, and the Boucheron–Bousquet–Lugosi (2005) Theorem 5.1 step of the
+transfer lemma against the published text.
+
+| # | Astra's finding | Response |
+|---|---|---|
+| 1 (blocker) | The tex and the signed working proof choose different numerical witnesses ($C_X$, onset, Step 3) | **Taken.** Now decision D0 (§8): the baseline is the paper's tex; HQ confirms or names the other. It does not change the plan's structure or lengths |
+| 2 | R1 needs two support symbols and the original failure convention in the surviving proposition | **Taken; a writing requirement for K15–K16.** $r=\lvert R\cap\operatorname{supp}\beta^*\rvert\le k=\lvert\operatorname{supp}\beta^*\rvert\le s$: $r$ for the fixed-design core and the retained $m_n(t)$; $k$ for the theorem's centre and the bound on the support of the difference ($d_{\rm tr}=\min\{p,2k+j_t\}$); $s$ only for uniform constants. One sentence ($\lvert S\rvert>k+x\Rightarrow\lvert S\rvert>r+x$) replaces the support lemma. Kept: the null constant response (A0f l.100–103, A0i l.467–469), the Borel stratification by retained set, measurability of the posterior kernel and Fubini (A0i l.755–771); outer monotonicity for the final inclusion. $\sigma^2$ denotes the response-scale variance, $v$ the standardised one |
+| 3 | O1: the support chain as written fails when the cap $K$ binds; the proposition's interface must change; $C_1$ grows if $C_T$ is dropped | **Taken.** §11 corrected: chain through $\lvert S\rvert\le m_n(t)$; restated proposition; variants O1a / O1b |
+| 4 | O1's Lean impact is understated | **Taken.** §11 revised: signature and caller change; 1,306 is gross; Lean Dept to size it |
+| 5 | Redirects are incomplete; D4 and the T2 hold have distinct outcomes | **Taken.** See the outcome table below |
+| 6 | The length estimates use different denominators | **Taken.** §0 and §1 restated: −48% against the ≈ 32 pp printed proof, −25% against the 22.0 pp logical path; no ±10%; the 620 lines are not all R1; the three estimates are consistent, not independent; relocation, removal and joint savings are kept apart in §4 |
+| 7 (minor) | R5, R6, R8, R7 hold under specific reading conditions | **Taken.** §5 K12 and §6 R5, R7, R8 reworded. R6: the merged design lemma keeps both probability bounds, the $\sigma_*^2$-scaled energy and coefficient claims, the arbitrary-$q$ and $M=1$ cases, (DG), (ND), (W), and an alias for (iv)′; references to `prop:B-conc`(a)–(g) in any surviving older proof are redirected |
+| 8 (minor) | Complete the downstream record | **Taken.** Astra's table of consumers (its finding 8) is adopted as the checklist for the redirect list at CP-B: Cor 2G (paper and COR2G.md), Cor 3 (paper and COR3.md; the null-response fact gets a stable anchor in the collect step), Thm 3 (C.7 and the ordered reduction of Cor 2(i)), Appendix B and B2. The pinned working-proof citations stay as archival citations, with the new paper counterpart recorded next to each |
+
+**Redirect outcomes that depend on decisions not yet taken** (Astra finding 5):
+
+| Decision | Outcome | What the redirect list must then contain |
+|---|---|---|
+| D4 = the older misspecification branch stays | `thm:th-dist` is still cited at A0a l.219 and A0h l.17, 505, 541, 542 | the label `thm:th-dist` is kept on a three-line density consequence at note 3; nothing in A0h is edited |
+| D4 = it goes, `lem:B-pop` and `lem:B-red` stay | A0h shrinks to the two lemmas (1.6 pp) | their prerequisites inside A0h are kept; l.505 is repaired to point to Theorem 1 / note 3 |
+| D4 = it goes, and the twins `A3:M0`, `A3:R` replace the two lemmas | A0h goes entirely (0 pp) | `A5_cor3.tex` l.21 (two targets), 32, 607 redirected; `A3:R`(o)'s finite-moment and nonsingularity justification under A9′ checked |
+| T2 removes the older selection branch | `lem:B-floor` is cited by Cor 2G (`A4_cor2g_part1.tex` l.726, 760) | T2 co-signs either a surviving `lem:B-floor` with its prerequisites (A0e l.94, 102–109, 133–141, 179, 192, 207), priced, or a redirect to `A2:design`; the §4 figure "0" for that block is T2's to confirm |
+
+The plan's §4 budgets the second D4 outcome (two lemmas stay, 1.6 pp); the third would save 1.6 pp more.
