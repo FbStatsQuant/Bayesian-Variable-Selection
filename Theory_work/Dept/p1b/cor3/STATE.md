@@ -34,6 +34,8 @@ Branch `theory/p1b-cor3` from main 8701b940. Charter: `Theory_work/Dept/p1b/BRIE
 ## Log
 - 2026-12-09: branch created from origin/main 8701b940; tools written and tested; pushed 5431a44b.
 - Wave 1 (planning): Fable lead -> `plan/FABLE_PLAN.md`; Astra independent scout -> `plan/ASTRA_SCOUT.md`. Baseline build running.
+- Baseline build at 8701b940: 182 pp; 0 errors, 0 undefined refs/cites, 0 multiply-defined. §A.5 (`app:cor3`) pp.114–128 (~14 pp): conv 114, norms 115, hell 116, post 118, Ia/Ib 119, IIa 120, IIb 121, rem 123 (N2/SH 125, N4/N5 127), app:thm4 128.
+- Theory manager order: work runs around the clock; relaunch children at once on usage limits and report.
 
 ## Step status
 1. PLAN: in progress
