@@ -97,9 +97,8 @@ lemma c3_not_const_of_mem {n p : ℕ} {D : Data n p} {S : Finset (Fin p)} (hS : 
   unfold Omega at hS
   rw [Finset.mem_filter, Finset.mem_powerset] at hS
   have hr := hS.1 hj
-  unfold retained at hr
-  rw [Finset.mem_filter] at hr
-  exact hr.2
+  simp only [retained, Finset.mem_filter, Finset.mem_univ, true_and] at hr
+  exact hr
 
 /-- `d_j > 0` for every predictor of a model in `Ω`. -/
 lemma c3_dcol_pos {n p : ℕ} (D : Data n p) (hD : ¬ Exceptional D) {S : Finset (Fin p)}
@@ -280,9 +279,6 @@ theorem QS_le_split' {n p : ℕ} (hn : 1 ≤ n) (D : Data n p) (S : Finset (Fin 
 /-- `Q_∅ = ‖ỹ‖²`. -/
 lemma QS_empty {n p : ℕ} (D : Data n p) : QS D ∅ = ∑ i, ystd D i ^ 2 := by
   unfold QS Qscore
-  have h0 : ((Aof D ∅)ᵀ *ᵥ ystd D) ⬝ᵥ (Hmat n (Aof D ∅))⁻¹ *ᵥ ((Aof D ∅)ᵀ *ᵥ ystd D) = 0 := by
-    simp [dotProduct]
-  rw [h0, mul_zero, sub_zero]
   simp [dotProduct, sq]
 
 /-- `‖ỹ‖² = n - 1` (the standardised response has sample variance `1`). -/
@@ -298,11 +294,11 @@ lemma sum_ystd_sq {n p : ℕ} (D : Data n p) (hn : 2 ≤ n) (hsy : 0 < sy D) :
     rw [Finset.sum_div]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [div_pow]
-  have hΣ : (∑ i, (yraw D i - ybar D) ^ 2) ≠ 0 := by
+  have hsum : (∑ i, (yraw D i - ybar D) ^ 2) ≠ 0 := by
     intro h0
     rw [hsy2, h0, zero_div] at hpos
     exact lt_irrefl 0 hpos
-  rw [e, hsy2, div_div_eq_mul_div, mul_div_right_comm, div_self hΣ, one_mul]
+  rw [e, hsy2, div_div_eq_mul_div, mul_div_right_comm, div_self hsum, one_mul]
 
 /-- `Q_S ≤ Q_∅ = n - 1` on a data set with a defined posterior (`A5:C`(i) uses this). -/
 lemma QS_le_n_sub_one {n p : ℕ} (D : Data n p) (hD : ¬ Exceptional D) (S : Finset (Fin p)) :
