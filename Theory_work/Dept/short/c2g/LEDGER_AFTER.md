@@ -1,10 +1,27 @@
 # LEDGER_AFTER: old against new, shortened proof of Corollary 2G (W1-E, wave 2, task 2)
 
-Generated 2026-12-08 23:15 (local time) from the seven units `tex/c2g_*.tex` as they stand now, and from local builds `tex/_out/c2g_old.pdf` (frozen `A4_cor2g_part1/2.tex`) and `tex/_out/c2g_new.pdf` (units in the order of `units_new.txt`). File modification times of the units at generation: s0 22:59, s1 23:11, s2 23:06, s3 22:59, p2a 23:09, p2b 22:57, rem 22:59.
+## 0. Compact table for CP-B (old → new)
+
+| group | tex lines | words | characters | page-equivalents |
+|---|---|---|---|---|
+| Part I (`c2g_s0`–`c2g_s3`) | 948 → 796 (-16.0%) | 7057 → 5287 (-25.1%) | 77879 → 64016 (-17.8%) | 16.96 → 13.96 (-17.7%) |
+| Part II on the path (`c2g_p2a`, `c2g_p2b`) | 420 → 320 (-23.8%) | 3418 → 2495 (-27.0%) | 31767 → 24742 (-22.1%) | 6.99 → 5.06 (-27.7%) |
+| **Corollary proper** (Part I + Part II path) | 1368 → 1116 (-18.4%) | 10475 → 7782 (-25.7%) | 109646 → 88758 (-19.1%) | 23.95 → 19.02 (-20.6%) |
+| Remark unit (`c2g_rem`) | 303 → 185 (-38.9%) | 3119 → 1591 (-49.0%) | 26434 → 14644 (-44.6%) | 6.82 → 3.80 (-44.2%) |
+| **Everything** | 1671 → 1301 (-22.1%) | 13594 → 9373 (-31.1%) | 136080 → 103402 (-24.0%) | 30.77 → 22.82 (-25.8%) |
+
+- **Pages of the two builds:** old build 31 pages, new build 23 pages (local `tex/build.sh`, one article-class document each; the old frozen files 31, the seven units 23).
+- **Markers in the new units:** `\todo` 0, `\Aimp` 0, `\AfourImp` 0.
+- **New build, undefined `A4:`/`app:cor2g` references:** 0; **multiply defined labels:** 0; LaTeX errors: 0.
+- **Outside labels cited by the new units (21, item letters as cited):** `app:assumptions`, `app:prelim`, `app:rem-cor2g`, `cor:manyG`, `eq:thm1`, `lem:B-aux-chi` (a), `lem:B-aux-det` (b),(c), `lem:B-aux-prior` (a), `lem:B-aux-ridge` (b),(a), `lem:B-aux-tail` (b),(c), `lem:B-des`, `lem:B-hell` (a), `lem:B-post` (a),(b),(d), `lem:B-scale` (a),(b),(c),(d),(f), `lem:B-score` (a),(b),(h),(d), `prop:B-R2` (b),(c), `sec:asm-gen`, `sec:set-dens`, `sec:set-post`, `thm:dist`, `thm:select`.
+- **Citations (`\cite*`) in the new units:** `DLMF`, `Hoeffding1963`, `Odlyzko1988`.
+- Source: commit d2370be4 (`git rev-parse --short HEAD` at generation).
+
+Generated 2026-12-08 23:39 (local time) from the seven units `tex/c2g_*.tex` as they stand now, and from local builds `tex/_out/c2g_old.pdf` (frozen `A4_cor2g_part1/2.tex`) and `tex/_out/c2g_new.pdf` (units in the order of `units_new.txt`). File modification times of the units at generation: s0 23:18, s1 23:24, s2 23:17, s3 23:17, p2a 23:23, p2b 23:25, rem 23:33.
 
 **Counting rules.** "lines" = every line of the old range or of the new file (blank and comment lines included); "content" = non-blank, non-comment lines; "words" = whitespace tokens after removing comments and `\label{...}` (math included); "chars" = characters of the non-comment lines (the metric of `tex/count.py` and the budgets). Old line ranges per unit are those of `tex/count.py` (s0 = P1 11–136 and 157–171; s1 = P1 173–390; s2 = P1 392–631 and 137–156 (D8, D9 moved to §2); s3 = P1 633–961; p2a = P2 6–322; p2b = P2 325–427; rem = P2 429–731, which includes the two off-path paragraphs P2 429–480). Not assigned to any unit: P1 1–10 (macros), P1 172, 391, 632 and P2 1–5, 323–324, 428 (blank or separator lines, macro definitions). **Pages** = page-equivalents (pe): the same `pdftotext -layout` line-fraction method as `w1/E_ledger.md` (±0.1 page per boundary), but on the local builds, in which the proof starts on the first lines of page 1 after the heading "A. Proofs". For the old build a unit's pe is the sum over the old blocks of the block pe times the share of the block (by characters) lying in the unit's ranges.
 
-Build status: old build 31 pages (LaTeX errors: 0, undefined references in the log: 57); new build 22 pages (LaTeX errors: 0, undefined references in the log: 50). pe totals: old 30.80, new 21.94 (the full old proof in `main.pdf` is 30.17 pe, pp 147–177).
+Build status: old build 31 pages (LaTeX errors: 0, undefined references in the log: 57); new build 23 pages (LaTeX errors: 0, undefined references in the log: 50). pe totals: old 30.80, new 22.82 (the full old proof in `main.pdf` is 30.17 pe, pp 147–177).
 
 ## 1. Totals, old against new
 
@@ -12,36 +29,36 @@ Build status: old build 31 pages (LaTeX errors: 0, undefined references in the l
 
 | unit | old lines | new lines | Δ | content old/new | old words | new words | Δ | old chars | new chars | Δ | old pe | new pe | Δ | old pp | new pp |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| c2g_s0 | 141 | 102 | -27.7% | 130 / 101 | 1203 | 733 | -39.1% | 11676 | 8738 | -25.2% | 2.50 | 1.96 | -21.6% | 1–3 | 1–2 |
-| c2g_s1 | 218 | 174 | -20.2% | 198 / 159 | 1680 | 1276 | -24.0% | 17964 | 14368 | -20.0% | 3.61 | 2.73 | -24.3% | 4–7 | 2–5 |
-| c2g_s2 | 260 | 250 | -3.8% | 240 / 230 | 1929 | 1636 | -15.2% | 21904 | 19923 | -9.0% | 5.07 | 4.63 | -8.6% | 7–12 | 5–10 |
-| c2g_s3 | 329 | 268 | -18.5% | 292 / 238 | 2245 | 1597 | -28.9% | 26335 | 20537 | -22.0% | 5.78 | 4.64 | -19.7% | 12–17 | 10–14 |
-| c2g_p2a | 317 | 236 | -25.6% | 273 / 206 | 2397 | 1598 | -33.3% | 22476 | 16182 | -28.0% | 5.09 | 3.57 | -29.8% | 18–23 | 14–18 |
-| c2g_p2b | 103 | 82 | -20.4% | 89 / 73 | 1021 | 829 | -18.8% | 9291 | 8050 | -13.4% | 1.90 | 1.43 | -25.0% | 23–25 | 18–19 |
-| c2g_rem | 303 | 182 | -39.9% | 263 / 163 | 3119 | 1562 | -49.9% | 26434 | 14465 | -45.3% | 6.82 | 2.98 | -56.3% | 25–31 | 19–22 |
+| c2g_s0 | 141 | 103 | -27.0% | 130 / 102 | 1203 | 753 | -37.4% | 11676 | 8909 | -23.7% | 2.50 | 1.96 | -21.6% | 1–3 | 1–2 |
+| c2g_s1 | 218 | 175 | -19.7% | 198 / 160 | 1680 | 1299 | -22.7% | 17964 | 14578 | -18.8% | 3.61 | 2.74 | -24.1% | 4–7 | 2–5 |
+| c2g_s2 | 260 | 250 | -3.8% | 240 / 230 | 1929 | 1637 | -15.1% | 21904 | 19965 | -8.9% | 5.07 | 4.62 | -8.8% | 7–12 | 5–10 |
+| c2g_s3 | 329 | 268 | -18.5% | 292 / 238 | 2245 | 1598 | -28.8% | 26335 | 20564 | -21.9% | 5.78 | 4.64 | -19.7% | 12–17 | 10–14 |
+| c2g_p2a | 317 | 238 | -24.9% | 273 / 208 | 2397 | 1627 | -32.1% | 22476 | 16428 | -26.9% | 5.09 | 3.58 | -29.7% | 18–23 | 14–18 |
+| c2g_p2b | 103 | 82 | -20.4% | 89 / 73 | 1021 | 868 | -15.0% | 9291 | 8314 | -10.5% | 1.90 | 1.48 | -22.3% | 23–25 | 18–20 |
+| c2g_rem | 303 | 185 | -38.9% | 263 / 166 | 3119 | 1591 | -49.0% | 26434 | 14644 | -44.6% | 6.82 | 3.80 | -44.2% | 25–31 | 20–23 |
 
 ### 1.2 Per group and total
 
 | group | old lines | new lines | Δ | old content | new content | Δ | old words | new words | Δ | old chars | new chars | Δ | old pe | new pe | Δ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **Part I (s0-s3)** | 948 | 794 | -16.2% | 860 | 728 | -15.3% | 7057 | 5242 | -25.7% | 77879 | 63566 | -18.4% | 16.96 | 13.96 | -17.7% |
-| **Part II on the path (p2a, p2b)** | 420 | 318 | -24.3% | 362 | 279 | -22.9% | 3418 | 2427 | -29.0% | 31767 | 24232 | -23.7% | 6.99 | 5.00 | -28.5% |
-| **Remark unit (rem)** | 303 | 182 | -39.9% | 263 | 163 | -38.0% | 3119 | 1562 | -49.9% | 26434 | 14465 | -45.3% | 6.82 | 2.98 | -56.3% |
-| **Everything** | 1671 | 1294 | -22.6% | 1485 | 1170 | -21.2% | 13594 | 9231 | -32.1% | 136080 | 102263 | -24.9% | 30.77 | 21.94 | -28.7% |
+| **Part I (s0-s3)** | 948 | 796 | -16.0% | 860 | 730 | -15.1% | 7057 | 5287 | -25.1% | 77879 | 64016 | -17.8% | 16.96 | 13.96 | -17.7% |
+| **Part II on the path (p2a, p2b)** | 420 | 320 | -23.8% | 362 | 281 | -22.4% | 3418 | 2495 | -27.0% | 31767 | 24742 | -22.1% | 6.99 | 5.06 | -27.7% |
+| **Remark unit (rem)** | 303 | 185 | -38.9% | 263 | 166 | -36.9% | 3119 | 1591 | -49.0% | 26434 | 14644 | -44.6% | 6.82 | 3.80 | -44.2% |
+| **Everything** | 1671 | 1301 | -22.1% | 1485 | 1177 | -20.7% | 13594 | 9373 | -31.1% | 136080 | 103402 | -24.0% | 30.77 | 22.82 | -25.8% |
 
-Notes. (i) The "Everything" row compares the seven units with the old text assigned to them (1671 old lines of the 1692 lines of the two old files; the rest is macros and separator lines). Whole-file totals: old 961 + 731 = 1692 lines; new (7 units) 1294 lines. (ii) The measured old total in the local old build is 30.80 pe against 30.77 pe for the unit-sum above; the difference (0.03 pe) is the unassigned lines (macros, blanks) and the heading lines of the old A.5 subsection. (iii) Whole-document pe: old 30.80, new 21.94, change -28.8%.
+Notes. (i) The "Everything" row compares the seven units with the old text assigned to them (1671 old lines of the 1692 lines of the two old files; the rest is macros and separator lines). Whole-file totals: old 961 + 731 = 1692 lines; new (7 units) 1301 lines. (ii) The measured old total in the local old build is 30.80 pe against 30.77 pe for the unit-sum above; the difference (0.03 pe) is the unassigned lines (macros, blanks) and the heading lines of the old A.5 subsection. (iii) Whole-document pe: old 30.80, new 22.82, change -25.9%.
 
 Budget check against `tex/count.py` (characters, comment lines excluded):
 
 | unit | old chars | new chars | ratio | budget ratio | budget chars | status |
 |---|---|---|---|---|---|---|
-| c2g_s0 | 11676 | 8738 | 0.75 | 0.75 | 8757 | within |
-| c2g_s1 | 17964 | 14368 | 0.80 | 0.80 | 14371 | within |
-| c2g_s2 | 21904 | 19923 | 0.91 | 0.88 | 19275 | over by 648 |
-| c2g_s3 | 26335 | 20537 | 0.78 | 0.78 | 20541 | within |
-| c2g_p2a | 22476 | 16182 | 0.72 | 0.72 | 16182 | within |
-| c2g_p2b | 9291 | 8050 | 0.87 | 0.84 | 7804 | over by 246 |
-| c2g_rem | 26434 | 14465 | 0.55 | 0.55 | 14538 | within |
+| c2g_s0 | 11676 | 8909 | 0.76 | 0.75 | 8757 | over by 152 |
+| c2g_s1 | 17964 | 14578 | 0.81 | 0.80 | 14371 | over by 207 |
+| c2g_s2 | 21904 | 19965 | 0.91 | 0.88 | 19275 | over by 690 |
+| c2g_s3 | 26335 | 20564 | 0.78 | 0.78 | 20541 | over by 23 |
+| c2g_p2a | 22476 | 16428 | 0.73 | 0.72 | 16182 | over by 246 |
+| c2g_p2b | 9291 | 8314 | 0.89 | 0.84 | 7804 | over by 510 |
+| c2g_rem | 26434 | 14644 | 0.55 | 0.55 | 14538 | over by 106 |
 
 ## 2. Markers in the new units (must be 0)
 
@@ -72,7 +89,7 @@ Labels defined more than once among the new units: none. LaTeX "multiply defined
 
 | label | referenced from (outside the proof) | status in the new units |
 |---|---|---|
-| `A4:propCounter` | appendix/B_assumptions.tex:508 | defined in c2g_rem:123 |
+| `A4:propCounter` | appendix/B_assumptions.tex:508 | defined in c2g_rem:125 |
 | `app:cor2g` | sections/04_main_results.tex:329 | defined in c2g_s0:2 |
 
 ### 3.2 Full table, old label to new unit
@@ -89,16 +106,16 @@ Labels defined more than once among the new units: none. LaTeX "multiply defined
 | `A4:s0.3` | p1:105 | c2g_s0:58 | kept |  |
 | `A4:s0.4` | p1:111 | c2g_s0:62 | kept |  |
 | `A4:D1` | p1:114 | c2g_s0:65 | kept |  |
-| `A4:D2` | p1:118 | c2g_s0:71 | kept |  |
-| `A4:D3` | p1:120 | c2g_s0:73 | kept |  |
-| `A4:D4` | p1:125 | c2g_s0:78 | kept |  |
-| `A4:D5` | p1:128 | c2g_s0:81 | kept |  |
-| `A4:D6` | p1:131 | c2g_s0:87 | kept |  |
-| `A4:D7` | p1:134 | c2g_s0:91 | kept |  |
+| `A4:D2` | p1:118 | c2g_s0:72 | kept |  |
+| `A4:D3` | p1:120 | c2g_s0:74 | kept |  |
+| `A4:D4` | p1:125 | c2g_s0:79 | kept |  |
+| `A4:D5` | p1:128 | c2g_s0:82 | kept |  |
+| `A4:D6` | p1:131 | c2g_s0:88 | kept |  |
+| `A4:D7` | p1:134 | c2g_s0:92 | kept |  |
 | `A4:D8` | p1:137 | c2g_s2:223 | kept | moved from old section 0.4 to its single use (W2_RULES 3.8) |
 | `A4:D9` | p1:147 | c2g_s2:179 | kept | moved from old section 0.4 to its single use (W2_RULES 3.8) |
-| `A4:D10` | p1:157 | c2g_s0:94 | kept |  |
-| `A4:D11` | p1:164 | c2g_s0:98 | kept |  |
+| `A4:D10` | p1:157 | c2g_s0:95 | kept |  |
+| `A4:D11` | p1:164 | c2g_s0:99 | kept |  |
 | `A4:s1` | p1:173 | c2g_s1:2 | kept |  |
 | `A4:s1.1` | p1:175 | c2g_s1:4 | kept |  |
 | `A4:lemB` | p1:177 | c2g_s1:6 | kept |  |
@@ -165,54 +182,54 @@ Labels defined more than once among the new units: none. LaTeX "multiply defined
 | `A4:K` | p2:18 | c2g_p2a:9 | kept |  |
 | `A4:lemRef` | p2:22 | c2g_p2a:13 | kept |  |
 | `A4:lemMeas` | p2:36 | c2g_p2a:25 | kept |  |
-| `A4:propTransfer` | p2:81 | c2g_p2a:48 | kept |  |
-| `A4:fam` | p2:114 | c2g_p2a:76 | kept |  |
-| `A4:propFamily` | p2:131 | c2g_p2a:91 | kept |  |
-| `A4:step1` | p2:141 | c2g_p2a:101 | kept |  |
-| `A4:lemKernel` | p2:154 | c2g_p2a:111 | kept |  |
-| `A4:comp` | p2:182 | c2g_p2a:131 | kept |  |
-| `A4:step2` | p2:187 | c2g_p2a:139 | kept |  |
-| `A4:gam` | p2:189 | c2g_p2a:140 | kept |  |
-| `A4:chimax` | p2:202 | c2g_p2a:160 | kept |  |
-| `A4:lemDens` | p2:206 | c2g_p2a:147 | kept |  |
-| `A4:step3` | p2:227 | c2g_p2a:165 | kept |  |
-| `A4:lemLow` | p2:229 | c2g_p2a:167 | kept |  |
-| `A4:step4` | p2:251 | c2g_p2a:186 | kept |  |
-| `A4:lemHoef` | p2:254 | c2g_p2a:188 | kept |  |
-| `A4:lemTail` | p2:271 | c2g_p2a:196 | kept |  |
-| `A4:step5` | p2:310 | c2g_p2a:228 | kept |  |
+| `A4:propTransfer` | p2:81 | c2g_p2a:49 | kept |  |
+| `A4:fam` | p2:114 | c2g_p2a:78 | kept |  |
+| `A4:propFamily` | p2:131 | c2g_p2a:93 | kept |  |
+| `A4:step1` | p2:141 | c2g_p2a:103 | kept |  |
+| `A4:lemKernel` | p2:154 | c2g_p2a:113 | kept |  |
+| `A4:comp` | p2:182 | c2g_p2a:133 | kept |  |
+| `A4:step2` | p2:187 | c2g_p2a:141 | kept |  |
+| `A4:gam` | p2:189 | c2g_p2a:142 | kept |  |
+| `A4:chimax` | p2:202 | c2g_p2a:162 | kept |  |
+| `A4:lemDens` | p2:206 | c2g_p2a:149 | kept |  |
+| `A4:step3` | p2:227 | c2g_p2a:167 | kept |  |
+| `A4:lemLow` | p2:229 | c2g_p2a:169 | kept |  |
+| `A4:step4` | p2:251 | c2g_p2a:188 | kept |  |
+| `A4:lemHoef` | p2:254 | c2g_p2a:190 | kept |  |
+| `A4:lemTail` | p2:271 | c2g_p2a:198 | kept |  |
+| `A4:step5` | p2:310 | c2g_p2a:230 | kept |  |
 | `A4:fgfam` | p2:325 | c2g_p2b:3 | kept |  |
 | `A4:fj` | p2:360 | c2g_p2b:29 | kept |  |
-| `A4:limits` | p2:442 | c2g_rem:59 | kept |  |
+| `A4:limits` | p2:442 | c2g_rem:60 | kept |  |
 | `A4:rems` | p2:481 | c2g_rem:2 | kept |  |
 | `A4:bridge` | p2:492 | c2g_rem:9 | kept |  |
 | `A4:lemSZ` | p2:500 | c2g_rem:16 | kept |  |
 | `A4:Shyp` | p2:518 | - | removed |  |
 | `A4:lemSZK` | p2:552 | c2g_rem:31 | kept |  |
-| `A4:propBridge` | p2:567 | c2g_rem:43 | kept |  |
-| `A4:counter` | p2:619 | c2g_rem:122 | kept |  |
+| `A4:propBridge` | p2:567 | c2g_rem:44 | kept |  |
+| `A4:counter` | p2:619 | c2g_rem:124 | kept |  |
 | `A4:lemHyp` | p2:629 | - | removed (planned) |  |
-| `A4:propCounter` | p2:646 | c2g_rem:123 | kept |  |
-| `A4:score` | p2:669 | c2g_rem:133 | kept |  |
-| `A4:chimaxj` | p2:701 | c2g_rem:164 | kept |  |
+| `A4:propCounter` | p2:646 | c2g_rem:125 | kept |  |
+| `A4:score` | p2:669 | c2g_rem:135 | kept |  |
+| `A4:chimaxj` | p2:701 | c2g_rem:166 | kept |  |
 
 ## 4. Outside labels referenced by the new units
 
-21 distinct outside labels, 50 reference uses in the seven units (old files: 16 labels, 57 uses). Item letters as in `w1/E_ledger.md` §3 ("-" = no item letter next to that use). References between the new units (258 uses) are not listed.
+21 distinct outside labels, 50 reference uses in the seven units (old files: 16 labels, 57 uses). Item letters as in `w1/E_ledger.md` §3 ("-" = no item letter next to that use). The "Lemma A.xx (p. n)" numbers come from the older `main.pdf` and may have shifted after the appendix merge. References between the new units (260 uses) are not listed.
 
 ### appendix/A0_preliminaries.tex (1 labels)
 
 | label | defined at | what it labels | #uses new | #uses old | uses in new units (unit:line items) | all items cited |
 |---|---|---|---|---|---|---|
-| `app:prelim` | A0_preliminaries.tex:19 | subsection "Notation, tools and auxiliary results" | 2 | 1 | s0:8; s0:39 | - |
+| `app:prelim` | A0_preliminaries.tex:21 | subsection "Notation, tools and auxiliary results" | 2 | 1 | s0:8; s0:39 | - |
 
 ### appendix/A0c_tools.tex (4 labels)
 
 | label | defined at | what it labels | #uses new | #uses old | uses in new units (unit:line items) | all items cited |
 |---|---|---|---|---|---|---|
-| `lem:B-post` | A0c_tools.tex:7 | lemma [Posterior summaries] — Lemma A.6 (p. 52) | 4 | 5 | s0:7; s0:93 (a),(b); p2a:71 (d), (a), and (b); rem:56 (a),(b),(d) | (a),(b),(d) |
-| `lem:B-score` | A0c_tools.tex:48 | lemma [Score and conditional posterior] — Lemma A.7 (p. 53) | 6 | 6 | s0:7; s0:37 (a),(b),(h); s0:72 (b); s2:180 (h); p2a:41 (a),(h); rem:168 (d),(b) | (a),(b),(h),(d) |
-| `lem:B-scale` | A0c_tools.tex:141 | lemma [Scale reduction] — Lemma A.8 (p. 57) | 3 | 3 | s0:7; s0:16 (a)--(d), (f); p2a:43 (f) | (a),(b),(c),(d),(f) |
+| `lem:B-post` | A0c_tools.tex:7 | lemma [Posterior summaries] — Lemma A.6 (p. 52) | 4 | 5 | s0:7; s0:94 (a),(b); p2a:72 (d); rem:57 (a),(b),(d) | (a),(b),(d) |
+| `lem:B-score` | A0c_tools.tex:48 | lemma [Score and conditional posterior] — Lemma A.7 (p. 53) | 6 | 6 | s0:7; s0:37 (a),(b),(h); s0:73 (b); s2:180 (h); p2a:41 (a),(h); rem:170 (d),(b) | (a),(b),(h),(d) |
+| `lem:B-scale` | A0c_tools.tex:141 | lemma [Scale reduction] — Lemma A.8 (p. 57) | 3 | 3 | s0:7; s0:16 (a)--(d), (f); p2a:44 (f) | (a),(b),(c),(d),(f) |
 | `lem:B-hell` | A0c_tools.tex:213 | lemma [Hellinger bound] — Lemma: 2 hits (A.9 p. 58; A.81 p. 136) | 2 | 3 | s0:7; s2:223 (a) | (a) |
 
 ### appendix/A0e_design.tex (1 labels)
@@ -225,11 +242,11 @@ Labels defined more than once among the new units: none. LaTeX "multiply defined
 
 | label | defined at | what it labels | #uses new | #uses old | uses in new units (unit:line items) | all items cited |
 |---|---|---|---|---|---|---|
-| `lem:B-aux-det` | A0i_cited_proofs.tex:49 | lemma [Determinants and projections] — Lemma A.39 (p. 86) | 3 | 5 | s0:8; s0:72 (b); s0:89 (c) | (b),(c) |
-| `lem:B-aux-chi` | A0i_cited_proofs.tex:87 | lemma [Chi-square bounds] — Lemma A.40 (p. 86) | 2 | 4 | rem:118 (a); rem:145 (a) | (a) |
-| `lem:B-aux-prior` | A0i_cited_proofs.tex:103 | lemma [Prior weights] — Lemma A.41 (p. 86) | 2 | 3 | s0:8; s0:75 (a) | (a) |
-| `lem:B-aux-tail` | A0i_cited_proofs.tex:122 | lemma [Sums and tails of the prior weights] — Lemma A.42 (p. 87) | 2 | 4 | s0:8; s0:75 (b),(c) | (b),(c) |
-| `lem:B-aux-ridge` | A0i_cited_proofs.tex:141 | lemma [Ridge quadratic forms] — Lemma A.43 (p. 87) | 3 | 3 | s0:8; s0:70 (b); s0:79 (a) | (b),(a) |
+| `lem:B-aux-det` | A0i_cited_proofs.tex:49 | lemma [Determinants and projections] — Lemma A.39 (p. 86) | 3 | 5 | s0:8; s0:73 (b); s0:90 (c) | (b),(c) |
+| `lem:B-aux-chi` | A0i_cited_proofs.tex:87 | lemma [Chi-square bounds] — Lemma A.40 (p. 86) | 2 | 4 | rem:120 (a); rem:147 (a) | (a) |
+| `lem:B-aux-prior` | A0i_cited_proofs.tex:103 | lemma [Prior weights] — Lemma A.41 (p. 86) | 2 | 3 | s0:8; s0:76 (a) | (a) |
+| `lem:B-aux-tail` | A0i_cited_proofs.tex:122 | lemma [Sums and tails of the prior weights] — Lemma A.42 (p. 87) | 2 | 4 | s0:8; s0:76 (b),(c) | (b),(c) |
+| `lem:B-aux-ridge` | A0i_cited_proofs.tex:141 | lemma [Ridge quadratic forms] — Lemma A.43 (p. 87) | 3 | 3 | s0:8; s0:71 (b); s0:80 (a) | (b),(a) |
 
 ### appendix/B2_result_remarks.tex (1 labels)
 
@@ -242,14 +259,14 @@ Labels defined more than once among the new units: none. LaTeX "multiply defined
 | label | defined at | what it labels | #uses new | #uses old | uses in new units (unit:line items) | all items cited |
 |---|---|---|---|---|---|---|
 | `app:assumptions` | B_assumptions.tex:3 | section "Discussion of the assumptions" | 1 | 0 | rem:4 | - |
-| `prop:B-R2` | B_assumptions.tex:475 | proposition [The bound of R2 cannot be dropped] — Proposition B.4 (p. 234) | 2 | 0 | rem:122 (b),(c); rem:124 | (b),(c) |
+| `prop:B-R2` | B_assumptions.tex:475 | proposition [The bound of R2 cannot be dropped] — Proposition B.4 (p. 234) | 2 | 0 | rem:124 (b),(c); rem:126 | (b),(c) |
 
 ### sections/02_model_method.tex (2 labels)
 
 | label | defined at | what it labels | #uses new | #uses old | uses in new units (unit:line items) | all items cited |
 |---|---|---|---|---|---|---|
-| `sec:set-post` | 02_model_method.tex:52 | subsection "Prior and posterior" | 2 | 0 | s0:76; p2a:40 | - |
-| `sec:set-dens` | 02_model_method.tex:163 | subsection "Fitted law and distance" | 1 | 0 | p2a:43 | - |
+| `sec:set-post` | 02_model_method.tex:52 | subsection "Prior and posterior" | 2 | 0 | s0:77; p2a:40 | - |
+| `sec:set-dens` | 02_model_method.tex:163 | subsection "Fitted law and distance" | 1 | 0 | p2a:44 | - |
 
 ### sections/03_assumptions.tex (1 labels)
 
@@ -261,9 +278,9 @@ Labels defined more than once among the new units: none. LaTeX "multiply defined
 
 | label | defined at | what it labels | #uses new | #uses old | uses in new units (unit:line items) | all items cited |
 |---|---|---|---|---|---|---|
-| `thm:dist` | 04_main_results.tex:23 | theorem [Consistency of the fitted density, with the model size] — Theorem 1 (p. 25) | 4 | 7 | p2a:13; p2a:50; p2a:66; rem:22 | - |
+| `thm:dist` | 04_main_results.tex:23 | theorem [Consistency of the fitted density, with the model size] — Theorem 1 (p. 25) | 4 | 7 | p2a:13; p2a:51; p2a:67; rem:22 | - |
 | `eq:thm1` | 04_main_results.tex:27 | equation in theorem [Consistency of the fitted density, with the model size] — Theorem 1 (p. 25) | 1 | 0 | rem:26 | - |
-| `thm:select` | 04_main_results.tex:60 | theorem [Selection consistency] — Theorem 2 (p. 26) | 3 | 4 | p2a:13; p2a:58; p2a:69 | - |
+| `thm:select` | 04_main_results.tex:60 | theorem [Selection consistency] — Theorem 2 (p. 26) | 3 | 4 | p2a:13; p2a:59; p2a:70 | - |
 | `cor:manyG` | 04_main_results.tex:257 | corollaryx [Non-Gaussian residuals: size-capped posterior; three families of laws] — Corollary 2G (p. 29) | 3 | 3 | s0:2; s0:3; rem:3 | - |
 
 Outside labels cited by the old files but by no new unit: `lem:B-floor`.
@@ -284,10 +301,10 @@ LaTeX errors in the new build: 0. LaTeX errors in the old build: 0.
 
 ## 6. Summary
 
-- Everything: lines 1671 → 1294 (-22.6%), words 13594 → 9231 (-32.1%), chars 136080 → 102263 (-24.9%), pe 30.77 → 21.94 (-28.7%); whole-document pe 30.80 → 21.94 (-28.8%).
-- Part I (s0-s3): lines 948 → 794 (-16.2%), words 7057 → 5242 (-25.7%), pe 16.96 → 13.96 (-17.7%).
-- Part II on the path (p2a, p2b): lines 420 → 318 (-24.3%), words 3418 → 2427 (-29.0%), pe 6.99 → 5.00 (-28.5%).
-- Remark unit (rem): lines 303 → 182 (-39.9%), words 3119 → 1562 (-49.9%), pe 6.82 → 2.98 (-56.3%).
+- Everything: lines 1671 → 1301 (-22.1%), words 13594 → 9373 (-31.1%), chars 136080 → 103402 (-24.0%), pe 30.77 → 22.82 (-25.8%); whole-document pe 30.80 → 22.82 (-25.9%).
+- Part I (s0-s3): lines 948 → 796 (-16.0%), words 7057 → 5287 (-25.1%), pe 16.96 → 13.96 (-17.7%).
+- Part II on the path (p2a, p2b): lines 420 → 320 (-23.8%), words 3418 → 2495 (-27.0%), pe 6.99 → 5.06 (-27.7%).
+- Remark unit (rem): lines 303 → 185 (-38.9%), words 3119 → 1591 (-49.0%), pe 6.82 → 3.80 (-44.2%).
 - Markers: `\todo` 0, `\Aimp` 0, `\AfourImp` 0.
 - Labels: 116 old, 111 defined in the new units, 5 removed (A4:remSC, A4:cor3.4, A4:U1, A4:Shyp, A4:lemHyp); outside references into the proof: A4:propCounter defined; app:cor2g defined.
 - Undefined `A4:` references in the new build: 0; LaTeX errors: 0.

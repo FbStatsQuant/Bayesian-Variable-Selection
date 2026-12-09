@@ -11,9 +11,10 @@ budget (≤ 14,500 characters); the notation $C_1^{\rm ref}$.
 | | lines | words | characters (`count.py`) |
 |---|---|---|---|
 | old P2 429–731 | 303 | 3119 | 26,434 |
-| new `c2g_rem.tex` | 182 | 1563 | 14,465 (ratio 0.55; budget 14,538 by `count.py`, 14,500 by the lead) |
+| new `c2g_rem.tex` | 185 | 1592 | 14,644 (ratio 0.55; ceiling 14,900 granted by the lead for the review fixes) |
 
-Unit build: 3 pages, `tex errors: 0` (see §4.6 on the build script).
+Unit build: 4 pages (3 before the review fixes; the last lines spill over), `tex errors: 0` (see §4.6 on the build
+script). New line numbers below refer to the version before the review fixes (shifts of at most 3 lines).
 
 ## 1. Correspondence table (old P2 lines ↔ new lines)
 
@@ -156,4 +157,21 @@ Labels kept: `A4:rems`, `A4:bridge`, `A4:lemSZ`, `A4:lemSZK`, `A4:propBridge`, `
 | `B_assumptions.tex:489-490` (`prop:B-R2`(b)): "$\max_{2\le j\le p}\log\{\ell(\{1,j\})/\ell(\{1\})\}=\{A(v-1)-\tfrac12+o_P(1)\}\log n$" | steps (1)–(6), new 122–182; display at new 179–180 |
 | `B_assumptions.tex:491-494` (`prop:B-R2`(c)): "If $A(v-1)>\tfrac12$, then $\Pin{\SzC}\to0$ in probability, and the same holds for … $\Piw$ for every cap $\mbar\ge2$ … At $A=1$, $q=\tfrac14$, $v=3$ the largest odds … are $n^{3/2+o_P(1)}$." | step (6), new 179–182 |
 | `B_assumptions.tex:508`: "The proof is given in Appendix A; see Proposition~\ref{A4:propCounter}." | heading, new 122–123 (label target) |
+| `B2_result_remarks.tex`:159 and `B_assumptions.tex`:557 say "independent sign-valued candidates" | the proof ((L2)) covers uniform signs; wording correction for the Writing Dept: "independent uniform signs" |
 | `sections/03_assumptions.tex:230-232`: "it cannot simply be dropped, since for $A(\vk-1)>\tfrac12$ there are laws that satisfy every other hypothesis … for which exact selection fails"; B2:141-142 | `prop:B-R2`(a) (in Appendix B) with steps (1)–(6) here |
+
+## 7. Review fixes (Astra `REVIEW_ASTRA.md` findings 4, 5; Fable `CHECK_F2_part2.md` S4 and minor items)
+
+1. $t_3$ paragraph: "Its density" (read as the density of $U$) replaced by "$U$ has a bounded density. The density of
+   $\mathsf T$ is …", as in P2:429-431.
+2. (L2): the design is stated as "i.i.d. uniform signs" (as P2:453), and the reason for the $2^j$ count is restored:
+   "(some $j$ coordinates determine a point of the subspace)" (P2:460).
+3. Step (5): the value $\frac{(n+1)N/2+1}{N/2+1}$ is written instead of $\upsilon_n(N/2)$ (the symbol $\upsilon_n$ also
+   names a sequence of Part I §3.1).
+4. Lemma `A4:lemSZK`: the loss is read as $1$ on the failure set $\mathsf F$ (as in Lemma `A4:lemMeas`), so the event $B$
+   contains $\mathsf F$ and no union is needed.
+5. Same-proof record (Astra): the old second claim of Lemma `A4:lemSZK` (the in-probability version under the
+   fourth-moment variant, P2:554-555, 564) and the "In probability" paragraph after the bridge (P2:587-589) were cut as
+   claimed nowhere in the paper, although `b1/COR2G.md` registers (SZ-P). The paper's fourth-moment conclusions
+   (B2:180-182) keep their direct proof in this unit (fourth-moment variant, under remark 4).
+6. $C_1^{\rm ref}$ (not $C_1$) for Theorem 1's constant in `A4:lemSZ` (lead's notation order).

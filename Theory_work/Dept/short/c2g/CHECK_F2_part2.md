@@ -217,3 +217,53 @@ Second Fable, 2026-12-09.
 13. Coordination S6: Cor 2G now cites `lem:B-score`(d) and (h); the manager's "must survive" list has (a), (b), (f), (g). S7: redirect `B_assumptions.tex`:508.
 14. Minor: three one-clause reasons dropped in the cuts (B:46, B:76, R:74); the controller's F3 on Lemma `A4:lemSZK` is not a gap.
 15. Not verified by me: Odlyzko's theorem in the original paper (the desk checked a restatement); `B_assumptions.tex` 520–560.
+
+---
+
+## Final re-check at 54df4e4e
+
+Second Fable, 2026-12-09. Object: `tex/c2g_p2a.tex`, `tex/c2g_p2b.tex`, `tex/c2g_rem.tex` as committed at **54df4e4e**
+(md5 prefixes 0f003356c8ca, b955550668e6, 0886a6382aa8).
+
+**Method.** The versions I line-checked above are byte-identical to the blobs at e0d81c4f (md5 c7a7d132d6e7,
+2333032a34b2, ff74495de0ed: the prefixes at the head of this file). So `git diff e0d81c4f 54df4e4e` on the three files
+is the complete list of changes since that check: 11 hunks (4 in A, 3 in B, 4 in R). I read every changed line in its
+context and re-derived what each asserts. No hunk touches the statement of a lemma or proposition, a displayed
+constant, or a threshold: all eleven are inside proofs, except the roadmap sentence after Proposition `A4:propFamily`.
+Also checked at 54df4e4e: no control character, braces and dollars balanced, no marker (`\todo`, `\Aimp`,
+`\AfourImp`) in the three files; each unit builds with "tex errors: 0" (A 4 pages, B 2, R 4). The working tree differs
+from 54df4e4e in R only by one re-wrapped line (R:77–78, no change of content).
+
+| Item of the first check | Where at 54df4e4e | Resolved? | Re-derivation |
+|---|---|---|---|
+| S1: fitted law written with the target's $\beta$, $\sigma^2$ | A:38–46 | **yes** | the response-scale draw is $(\vartheta_S,v_{\rm draw})$, $b_{{\rm draw},j}=\vartheta_j/\hat s_j$ on $S$; mean $\bar y+(x-\bar x)^\top b_{\rm draw}$, variance $v_{\rm draw}$: this is `lem:B-score`(h) with `lem:B-scale`(f). The centred cross-products now come from "the first row (the means) and the other blocks (the raw cross-products)": correct |
+| S2: $M_f$ | B:30–31 | **yes** | $M_f:=\lVert f\rVert_\infty$, so $M_3=\pi M_f^3/\sqrt3$ is the old constant. $\Sigma_\xi:=\operatorname{Var}((U,U^2)^\top)$, a $2\times2$ matrix: the same object as before, nonsingular by FJ |
+| S3: "its density" | R:110–113 | **yes** | "The density of $\mathsf T$ is $\frac2{\pi\sqrt3}(1+\mathsf t^2/3)^{-2}\ge\frac9{2\pi\sqrt3}\mathsf t^{-4}$ for $\mathsf t^2\ge3$"; the added "$U$ has a bounded density" is true and is the point of the paragraph |
+| S4: $\upsilon_n(N/2)$ | R:170–171 | **yes** | $\frac{(n+1)N/2+1}{N/2+1}\ge\frac{(n+1)N/2}{N/2+1}=(n+1)(1+2/N)^{-1}$; no symbol $\upsilon_n$ left in R |
+| S5: Lemma `A4:lemKernel` used for FJ | B:33 | **yes** | the sentence says what the proof of the lemma uses (design part of (FG); $Z$ independent of $(W,U)$), and both hold under FJ with $k=0$ |
+| Minor: Step 4 of FJ on $\{\lvert T_n\rvert\le R\}$ | B:75–78 | **yes** | on $\{\lvert T_n\rvert\le R\}$, $\lvert v\rvert>R$ forces the second event; the first bound covers $\{\lvert T_n\rvert>R\}$; total $4e^{-c_t^{\rm FJ}R^2}$ unchanged |
+| Minor: reason in (2b) | B:46 | **yes** | restored |
+| Minor: reason for $2^j$ in (L2) | R:75–76 | **yes** | restored |
+| Minor: $B\supseteq\mathsf F$ in Lemma `A4:lemSZK` | R:36–38 | **yes** | the loss is read as $1$ on $\mathsf F$ and $n^{-M''}<1$; line 38 reads `$C_{\rm sz}/\chi'\ge1$` correctly (no corrupted macro left) |
+| Other change: three uses of `lem:B-post` in Proposition `A4:propTransfer`(ii) | A:72–74 | correct | (d) gives $\max_{j\in J_n}(1-\PIP_j)\le1-\Pi(S\supseteq J_n\mid\DnC)$ (true on every data set off $\mathsf F$, in particular off $E_2$); (a) is the PIP bound off $\mathsf F$; (b) gives $\HPM=\MPM=S_0^{\Cc}$ off $E_3$ once $K_{\varepsilon'}r_n<\frac12$ |
+| Other changes: "a set of $H_n$-values"; "(b)--(d) are proved after Step 5"; "Else take" | A:69, 101, 234 | wording only | — |
+
+Already in the version of the first check, and unchanged: Lemma `A4:lemHoef` with Hoeffding (1963) eq. (4.16) and
+Theorem 2, eq. (2.6) (A:195–196); (A4.2) through DLMF 5.6.1 and $\Gamma(z+1)=z\Gamma(z)$ (A:145–147); Chernoff's bound in
+step (2) of Lemma `A4:lemTail` (A:216–217); the Theorem 1 constants as symbols in R.
+
+**Nothing changed for the worse.** Statements, named constants and steps at 54df4e4e are those I checked, plus the
+fixes above. Sections A to F of this file stand for the committed text. Still open, none of them in these three
+files: S6 (tell the manager that `lem:B-score`(d), (h) must survive), S7 (redirect `B_assumptions.tex`:508), the two
+wording points for the Writing Dept, and Odlyzko's theorem read only through a restatement. Cosmetic leftovers in A
+(the bare "(A4.3)" after the inline formula at A:162; $\Psi$ used for two things) do not affect correctness.
+
+### Signed verdict at 54df4e4e
+
+| Unit | Same proof | Correct | Blocking for CP-B |
+|---|---|---|---|
+| `c2g_p2a` | yes | **yes** | none |
+| `c2g_p2b` | yes | **yes** | none |
+| `c2g_rem` | yes, except Lemma `A4:lemSZ` (new proof by HQ ruling D2) | **yes** | none |
+
+Second Fable (non-author of the three units), 2026-12-09.

@@ -5,14 +5,15 @@ Frozen reference: `Manuscript/jrssb_draft/appendix/A4_cor2g_part1.tex` (**P1:lin
 `Theory_work/Dept/short/c2g/tex/`, **as committed in `eab8942d`**: `c2g_s0.tex` (103 lines, last change 23:18),
 `c2g_s1.tex` (174, 23:17), `c2g_s2.tex` (250, 23:17), `c2g_s3.tex` (268, 23:17); 795 lines against 961. Notes:
 `tex/notes/c2g_s{0,1,2,3}_corr.md`.
-**This is the signed record for CP-B.** It is valid for the four files of commit `eab8942d`; if a unit changes again,
-the changed passages must be re-checked.
+**This is the signed record for CP-B.** Final state: commit **`54df4e4e`** (`c2g_s0.tex` 103 lines, `c2g_s1.tex` 175,
+`c2g_s2.tex` 250, `c2g_s3.tex` 268; 796 lines against 961); see the last section, "Final re-check at 54df4e4e and
+check of the correspondence record". If a unit changes again, the changed passages must be re-checked.
 
 **Round 2 (23:24).** After round 1 (files of 22:59–23:11) the orchestrator applied nine wording edits (should-fix
 2–4 and three minor items). A word-level diff of each unit against the version I had signed shows exactly these
 nine edits and nothing else. Each was re-checked as mathematics and is correct (list below). The four units were
 rebuilt together: 0 tex errors, 0 undefined `A4:` references, 0 multiply defined labels, 0 overfull boxes, 14 pages.
-Line numbers in this file refer to the round-1 files; in `c2g_s0.tex` every line after 54 moved down by one.
+Line numbers in sections A–F refer to the round-1 files; in `c2g_s0.tex` every line after 70 moved down by one.
 
 ## Status
 
@@ -244,3 +245,85 @@ are applied and re-checked.
 13. Decision 1: (D6) is now stated with a general floor $g$; harmless and recorded in the notes, but not on the list of `W2_RULES.md` §3; accept it explicitly in the CP-B record.
 14. Decision 2–3: a few commentary sentences were cut beyond the CP-A tangent list (no step lost); Lemma E3(ii) says "events of Lemma B-des", right only after T1's merge.
 15. Verdict for each of `c2g_s0`, `c2g_s1`, `c2g_s2`, `c2g_s3`: same proof yes; correct yes. Signed, third Fable, 2026-12-08 23:17 CST; re-signed for commit `eab8942d` after round 2, 23:24 CST.
+
+## Final re-check at 54df4e4e and check of the correspondence record
+
+Date: 2026-12-08, 23:50 CST. Text checked: the four Part I units as committed in `54df4e4e` (the working tree is
+identical to that commit for these four files).
+
+### 1. Part I re-check
+
+`git diff eab8942d 54df4e4e -w` on the four units, and a word-level diff against the versions I signed in round 2:
+only `c2g_s1.tex` changed, in exactly two places.
+
+| Where | New text | Check |
+|---|---|---|
+| `c2g_s1.tex:56–57`, Lemma E3(ii) | "… and so does $\mathcal E_0$ if $s_0\le q$; that is, $\mathcal E_3(q,t)\subseteq\mathcal E^+_{\rm des}(q)$ when $s_0\le q$" | OK. $\mathcal E^+_{\rm des}(q)=\mathcal E_1\cap\mathcal E_2(q)\cap\mathcal E_0$, and $\mathcal E_0$ is obtained only for $s_0\le q$; the old wording (P1:237–238) left the condition off the inclusion. Every use is covered: §1.2 assumes $s_0\le q$; §2.8 and (F$_\lambda$) use only $\mathcal E_3\subseteq\mathcal E_2(q)$, which is unconditional |
+| `c2g_s1.tex:173–174`, end of the proof of Lemma PR | "The second display is $\mathsf A=\emptyset$, where $\rho=\mathsf s=\mathsf W_{\mathsf D}-\sqrt n\,\bar u_{\mathsf D}\bar\varepsilon$ and $\lVert\bar u_{\mathsf D}\rVert\le\delta$ give the coefficient $\delta$" | OK. With $\mathsf A=\emptyset$: $J=\mathsf D$, $\mathsf v=u_{\mathsf D}$, $\rho=\mathsf s_J=\mathsf s$, so $\lVert\rho\rVert\le\lVert\mathsf W_{\mathsf D}\rVert+\delta\sqrt n\lvert\bar\varepsilon\rvert$, and $\widehat G\succeq(1-2\delta)I$ gives the factor $1+5\delta$. Same facts as P1:379, 384, 388 |
+
+Nothing else changed. No statement's content, constant, event or step is affected.
+
+**Part I: same proof, correct, at 54df4e4e: yes** (each of `c2g_s0`, `c2g_s1`, `c2g_s2`, `c2g_s3`).
+
+### 2. The correspondence record for Part I, checked against the text
+
+Record checked: `cpb_front.md` §3 (items 1–9, 13–17 concern Part I) and §4; the four notes files
+`tex/notes/c2g_s{0,1,2,3}_corr.md`, parts 1–3.
+
+**(a) Is the list of `cpb_front.md` §3 complete?** Not quite. Every difference that matters mathematically is
+there. The following differences between the frozen Part I and the four units are in the unit notes but not in §3:
+
+| # | Missing from §3 | Where | Proposed addition |
+|---|---|---|---|
+| C1 | Lemma E3(ii) ends "… $\subseteq\mathcal E^+_{\rm des}(q)$ when $s_0\le q$" (the old text attached "if $s_0\le q$" to $\mathcal E_0$ only) and its parenthetical pointer (P1:238) is dropped; the proof of Lemma PR has a closing clause on the coefficient $\delta$ | `c2g_s1.tex:56–57, 173–174` | a new item: "Lemma E3(ii): the inclusion is stated 'when $s_0\le q$' (a precision of the same claim; Astra). Lemma PR: one closing clause in the proof" |
+| C2 | The hypotheses "$n\ge\max\{n_{\rm I},n_c\}$" (§2) and "$n\ge\max\{n_{\rm II},n_c\}$, on $\mathcal G_n$" (§3) are standing lines; Lemmas 2.1, 2.2, Prop. 2.7, Lemmas 3.1, 3.2, 3.3, 3.5 and §3.4 no longer repeat them | `c2g_s2.tex:4–5`, `c2g_s3.tex:59, 126` | a new item (it changes the wording of seven statements, not their content) |
+| C3 | Item 8 omits one marker closure: P1:267 ("reconcile the constant"), closed by "(iii) ($\lambda_{\min}(G_T)\ge c_\psi/4\ge g_0$)", with "(iv)$'$" corrected to "(iv)" | `c2g_s1.tex:80–81` | add to item 8 |
+| C4 | Item 9 is not the full list of explicitness additions. Not named there: the "used at" tags on the conditions of $n_{\rm I}$ and $n_{\rm II}$ (with "$\log n\ge8$" stated in the $n_{\rm II}$ list); the two claims of (D3) named in §2.5; "$t\ge\log C_5$" in Step 5; "(2.1) holds ($M\ge C_\star^2M_{0\star}$; $\log n\ge M/C_\star^2$)"; "$\lambda\le\lambda\varkappa<1$"; "$\rho_n\le1$" in §3.5(a); the clauses added in `eab8942d` ((D1) last inference; $\log(1+\lambda)\ge\lambda-\lambda^2/2$) | rows of kind X in the notes | end item 9 with "…; the 'used at' tags on the threshold conditions; and the further one-clause justifications listed as kind X in the tables of Appendix B" |
+| C5 | Item 17 is not the full list of commentary cuts outside the tangent list. Also cut (all commentary, restatement or provenance; none carries a step): P1:34–36 (two sentences of "Results used as inputs"), 142–143 (where `lem:B-hell`(b) is stated), 153 ("These are laws under the posterior, not under the data"), 349 (pointer to `lem:B-aux-chi`(a)), 451–453 in part ("In addition $n\ge n_c$ … is required"), 466–468 (parenthetical of Lemma 2.1), 556–557 ("for every data set in the domain"), 630–631 ("through condition (a), $n_0(M)\ge e^{s/c_w}$"), 659–660 ("they dominate the sequences at $t=\log n$"), 960 ("(b) also uses $n_\beta$"). P1:400 is not cut but moved to the end of §2.8 | notes of s0, s1, s2, s3 | add these line numbers to item 17 |
+| C6 | Form only: four displays are now inline or a sentence with the same bound (P1:528, 594, 614, 752); the union of $\mathcal G_n^c$ and the two tail events of §3.5 is named $\mathcal B_\varepsilon$; the titles of §0, §0.1, §0.2, §0.4 are shorter; (D4) no longer points to `lem:B-score`(f); local letters $\mathsf y$ (proof of Lemma E3) and $\mathsf m$ (proof of (E2$'$)) | notes | one sentence in §3, or a pointer to Appendix B |
+
+**(b) Is each Part I item of §3 accurate?** Yes: items 1–7, 13, 14, 15, 16 are stated exactly as the text has
+them (item 16: (E0) adds (C), and (E1$'$) adds the bound on $\bar\varepsilon$; item 4: $\tilde\delta_n$ is the old
+formula; item 9: $[2v(2C_d+4)+4(C_P+\Lambda)]t$ with $v\le2$ is the line of `c2g_s2.tex:208`). Items 8, 9, 17 are
+accurate but incomplete (C3, C4, C5). The paragraph "Not changed" is accurate.
+
+`cpb_front.md` §4 (table): the Part I rows are accurate. Two additions: the row of removed commentary names six
+pieces but not the rest of the CP-A tangent list (P1:390, 414–415, 532, 540–541, 606, 619–620, all cut); and
+eq. (3.1), moved from (U2) into Lemma 3.1 (S2) and used by Lemma 3.2 and (U2)(iii), is a "moved" item with no row
+(it is item 7 of §3).
+
+**(c) Do the notes tables tile the old text, and do they point to the right new lines?**
+- Tiling (script over the old-line column of the four tables): P1:11–960 is covered with no gap of content. The
+  only old lines in no row are blank lines and eight environment delimiters (P1:113, 171, 263, 351, 715, 766, 831,
+  893). (D8), (D9) (P1:137–156) are covered by the s2 table.
+- New lines: `c2g_s1_corr.md`, `c2g_s2_corr.md`, `c2g_s3_corr.md` point to the right lines of the final files,
+  exactly. `c2g_s0_corr.md` was written for the 102-line file; the final file has 103 lines, so its rows from (D1)
+  on are off by one: (D1) 65–71, (D2) 72–73, (D3) 74–78, (D4) 79–81, (D5) 82–87, (D6) 88–91, (D7) 92–94, (D10)
+  95–98, (D11) 99–102 (and $\nu$, $w$ are on line 36, not 37, in its constants table). Nowhere is a pointer off by
+  more than one line.
+- Stale text in the notes (no effect on the mathematics): `c2g_s3_corr.md` §4 item 5 still describes the tags as
+  "[\ref{…}]" with the note "(Bare numbers: lemmas.)"; they now read "Lemma~\ref{…}" and the note is gone. The
+  clauses added in `eab8942d` are not recorded in `c2g_s0_corr.md` (two), `c2g_s2_corr.md` (one) and
+  `c2g_s3_corr.md` (three wording edits); the size lines of `c2g_s0_corr.md` (102 lines, 8,738 characters) and
+  `c2g_s3_corr.md` (20,537 characters) predate them.
+
+**(d) Constants (part 2 of the notes), checked as strings on the final units.** Script, formula by formula after
+normalising macros, re-run at `54df4e4e`, and the two blocks read side by side:
+- old §2.1 (P1:402–409): $M_E$, $M_C$, $B$, $g_0$, $c_D$, $\rho_w$, $\vartheta$, $\lambda$, $\Gamma$, $C_j$, $C_N$, $C_d$, $C_P$,
+  $C_x$, $\Lambda$, $C_Q$, $\bar b$, $C_\beta'$, $C_v$, $C_X$, $C_\star$, $C_5$, $M_{0\star}$, $c_H$, $M_0$: all 25 identical
+  (`c2g_s2.tex:9–17`).
+- old §2.2 (P1:420–430, 438–446): (2.1), $j_1$, $d_t$, $C_R$, $\bar\varkappa_n$, $\varepsilon_1$, $\varepsilon_2$, $\varepsilon_3$,
+  $\Delta_n$, $\omega_n$, $\lambda_2$ and every sub-condition of (a)–(f): identical; $\delta_n$ differs by the one
+  permitted symbol.
+- old §3.1 (P1:643–687): $j_*$, $C_A$, $\tau_j$, $C_*$, $c_0^\varkappa$, $C_{\rm sel}$, $c$, $c'$, $\varphi_0$, $\eta_n$, $\rho_n$,
+  $J_n$, $J^{\rm samp}_n$, $K_{s_0,j_1}$, $\delta''_n$, $\upsilon_n$, $\Delta^{\rm s}_n$, $\omega^{\rm s}_n$, $\varepsilon'_n$,
+  $\varepsilon^\flat_n$, $\iota_n$, $\lambda_n$, $\mathfrak q_n$, $C_{\mathfrak q}$ and the 15 kept conditions of $n_{\rm II}$:
+  identical (`c2g_s3.tex:9–55`); $\tilde\delta_n$ is the old expression, introduced as "$\varepsilon_2$ at $t=\log n$".
+- The constants tables of the four notes list these with the right new lines (s0: off by one, as in (c)).
+  Their statement "no constant changed, added or removed" is true.
+
+**Correspondence record for Part I: complete and accurate: yes, with these corrections** (C1–C6 to `cpb_front.md`
+§3; the two additions to §4; the line shift and the stale sentences in `c2g_s0_corr.md`, `c2g_s3_corr.md`,
+`c2g_s2_corr.md`). None of the corrections concerns a step, a statement's content or a constant.
+
+Signed, third Fable, 2026-12-08 23:50 CST, for commit `54df4e4e`.
