@@ -1,15 +1,17 @@
 # R1: Theorem 1's fixed-design lemma by three tests. Step map, thresholds, Lean sketch
 
-Lead theorist (Fable 5.2), 2026-12-09. Draft `R1_core.tex` (four blocks against `A1_thm1.tex` at f84be884); frame
+Lead theorist (Fable 5.2), 2026-12-09. Draft `R1_core.tex` (four blocks against `A1_thm1.tex` at 7c63018d, commit 1b;
+ranges in its header); gating review `../REVIEW_R1.md` (PASS-WITH-FIXES, all findings applied); frame
 `R0_frame_tight.tex` (labels `A0r:sec`, `A0r:noise`, `A0r:test`); constants `CSTAR.md`. Full R1 is GO (Lean Dept);
 the fallback is not used, but the swap point stays documented in the header of `R1_core.tex`.
 
 ## 1. Measured
 
-Private build of f84be884 + tight frame + the four blocks: 0 errors; the only undefined references are the three
-expected ones (`def:B-fd`, `eq:B-mnt`, `lem:B-aux-ridge`, see §4). `A1_thm1.tex` 561 → 388 lines (40,725 → 28,422
-bytes, −30%); §A.2 about 8.3 → 6.0 pp; the fixed-design subsection (statement, constants, proof) is 2.0 pp
-(was 4.3). Total 188 → 187 pp with the frame (1.3 pp) added and nothing yet removed from §A.3.
+Private build of 7c63018d + tight frame + the four blocks (after the review fixes, with `def:B-fd` kept): 0 errors,
+one undefined reference (`lem:B-aux-ridge` from `A4`, §4 item 1). `A1_thm1.tex` 560 → 408 lines (40,529 → 29,434
+bytes, −27%; −30% once the kept definition goes with R3); §A.2 about 8.3 → 6.2 pp; the fixed-design subsection
+(kept definition, constants, statement, proof) is about 2.2 pp (was 4.3). Total 188 → 187 pp with the frame
+(1.3 pp) added and nothing yet removed from §A.3.
 
 ## 2. Old → new step map
 
@@ -47,15 +49,24 @@ $\lVert X_S\theta-\mu\rVert^2>C_Xt$ (d).
 - Order of definition: $H\to C_X\to C_\star\to C_w\to n_X$; $C_X$ is a function of $A$, so there is no circularity.
 - In the theorem: $\bar s=s$, $\mathsf B=M_E=2\bar\kappa$, $g_0=c_\psi/8$, $C_w=C_qC_\star^2+1$. No $L$ anywhere.
 
-## 4. Conditions for landing BLOCK A (PLAN §4)
+## 4. Conditions for landing BLOCK A (PLAN §4; review finding 2)
 
-1. `lem:B-aux-ridge` is cited by main's `A4_cor2g_part1.tex` (20, 82, 91): delete only after Pod 1's citation pass
-   is merged, else redirect there ((a), $c=1$ → `A2:slab`; (b), $c=1$ → `A2:smoother`(b),(d)).
-2. `eq:B-mnt` ($m_n(t)$) is still named by `lem:B-des`(g), (v)(W), by `A0b`, and by `A2`'s (C.0) (commit 1, Z2). R2
-   removes (C.0); R3 removes (g) and (W). Until both land, keep the one display `eq:B-mnt`.
-3. `A0b`: rows of (C), (ND), $m_n(t)$, $\mathsf M^{(c)}_T$, $C_T$, $\bar a_n$-objects of the old proof go; `def:B-fd` is
-   cited there (2 rows) and must be repointed to `A0r:sec`.
+1. `lem:B-aux-ridge` (7c63018d: `A1` 58–78) is cited by main's `A4_cor2g_part1.tex` (20, 82, 91): delete only after
+   Pod 1's citation pass is merged; if it is not merged when R1 lands, keep those lines verbatim after the
+   definition, or redirect in `A4` ((a), $c=1$ → `A2:slab`; (b), $c=1$ → `A2:smoother`(b),(d)).
+2. While the design lemma retains (iv)'s (C) and (v)'s (ND), their definitions and the notation-table target are
+   preserved: at 7c63018d, `lem:B-des`(iv) names (C; $M_C$), (v) names (ND; $c_D,m$), (W) names $m_n(t)$; commit 1b
+   moved the old estimate (g) into the proof and the cutoff paragraph (`A0e` 158–169, display `eq:B-cutoff-window`),
+   which cite `eq:B-mnt`; `A0b` 87, 89, 107 cite `def:B-fd` and `eq:B-mnt`. So BLOCK A **keeps the complete
+   definition `def:B-fd`, with `eq:B-mnt`, verbatim**, each label once, with one sentence saying that the lemma of
+   the section does not use (C), (ND), $m_n(t)$. The cutoff stays while the design proof or the opening of §A.3 cites
+   it (`A2`'s (C.0) goes with R2, commit 2a; `A2:weights`(d) is removed there too). When R3 removes the remaining
+   uses, the obsolete clauses, the definition and the affected rows of `A0b` go in the same change.
+3. `A0b` rows of the old proof's own objects ($\mathsf M^{(c)}_T$, $C_T$, $\mathsf f$, $\bar a_n$-objects, $C_{X,\cdot}$) go with
+   BLOCK A; the rows of (C), (ND), $m_n(t)$ stay until R3.
 4. `lock_check.py` check 5 looks for "$C_\star\ge1$", "$M_{0\star}\ge16$" and the two boxed forms: BLOCK B keeps them.
+5. With BLOCK A as drafted, a private build on 7c63018d + tight frame has 0 errors and one undefined reference,
+   `lem:B-aux-ridge` from `A4` (condition 1).
 
 ## 5. Lean sketch (for the hand-off; R2 goes first)
 
@@ -70,7 +81,8 @@ and `dist1_good` stay as they are, unused by `ThmD/Proof.lean` after the switch.
 `prior_tail_le`); in `Core`: `den_analytic`, `window_ineq`, `lemDenRho`, `Setting` (its (C), (ND) fields); in `Noise`:
 the N3 part of `NoiseEv`/`noise_prob` and `noise_consequences`; `Constants` (`Par.C`, `exists_n0`, unless choice (I) of
 `CSTAR.md` is taken for `C`, `M0`); `LemmaX.lean` (`lemmaX`, `lemmaX_setting`, `postProb_bad_le`,
-`postProb_le_of_slices`); in `Design/B2`: `NDAvg`, `ND`, `ND_of_Edes`, `W_of_Edes`, `mcut`, `window_arith`,
+`postProb_le_of_slices`); (until R3 the paper still states (ND) and (W) in `lem:B-des`, so their Lean counterparts stay
+proved, just not called by the new Theorem 1 proof) in `Design/B2`: `NDAvg`, `ND`, `ND_of_Edes`, `W_of_Edes`, `mcut`, `window_arith`,
 `window_min_le`; the general-$c$ ridge lemmas of `LinAlg/SpectralCore` (`McSmooth_*`, `QcScore_*`).
 
 **Still used:** `Defs` (`noiseData`, `suppF`, `badX`: the bad set is unchanged), `Contrast`, `ContrastMarg` (`mgen`,
@@ -103,8 +115,17 @@ FW_of_Edes), BR, LDes}`, `Dist/Dist1/{Prod, Meas, Noise, Numeric, Pointwise}`, `
    `p ≤ q ∨ 2^{-q} ≤ e^{-8t}`); same conclusion on `badX … C 32 t`.
 10. `dist1_good_tests`: `dist1_good` with the same replacement in the interface of the design set $G$; its proof is
     the present one with `lemmaX_tests`; the $E_2$ clause already has supports $\le2s+\lceil32t/\log n\rceil$.
+    In the new interface choose the explicit $C_X$ (respectively $C_\star$) and $M_X$ before quantifying over
+    $C_w\ge1$, then choose $n_X(C_w)$. Quantify $q$ with the design and level, and include or derive
+    $s_0\le\min(q,K)$. This order permits the theorem to instantiate $C_w=C_qC_\star^2+1$.
 11. `ThmD/Proof.lean`: call 10 with $G=\mathcal E^+_{\rm des}(q_n(M))$; supply `FW` by `FW_of_Edes` (exists) instead of
     `ND_of_Edes`/`W_of_Edes`; add the two window facts of Step 0. The six locked headers are untouched; the
     existential witnesses may stay (choice (I) of `CSTAR.md`) or change.
+
+**Witnesses (ruling).** The paper takes the clean $C_X=C_X^\circ(A)$ (choice (II) of `CSTAR.md`). The Lean pod **may
+keep its old witnesses `C` and `M0`**: the lemma holds for any $C_X\ge C_X^\circ$ (the bad set shrinks), Lean's
+`Par.C` is far above $C_X^\circ\le210A+426$, and $M_X$ only has to satisfy the three lower bounds of §3. It **must
+re-derive `n0`** with the four conditions of §3 at $C_w=C_qC_\star^2+1$ for its own $C_\star$ (take the maximum with the
+old `n0` where convenient): the old onset does not imply them.
 
 Rough size: 1,000–2,000 new lines (items 3 and 7 dominate), nothing deleted in shared files.

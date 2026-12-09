@@ -1,8 +1,8 @@
 # $C_\star$ under R1: what it is now, what R1 needs, and whether the old value absorbs it
 
-Lead theorist (Fable 5.2), 2026-12-09. Base text: `A1_thm1.tex` at f84be884. Draft: `R1_core.tex`.
+Lead theorist (Fable 5.2), 2026-12-09. Base text: `A1_thm1.tex` at f84be884 (unchanged in these passages at 7c63018d, one line earlier). Draft: `R1_core.tex`.
 **Answer in one line: yes, absorbable.** R1 works with the present $C_X$, $C_\star$, $c_H$, $C_1$ and the present $M_X$,
-$M_0$ unchanged; only the internal onset $n_X$ (hence $n_{0\star}$, $n_0^{\rm A}$) must grow. HQ has also approved the
+$M_0$ unchanged; only the internal onset $n_X$ (hence $n_{0\star}$, $n_0^{\rm A}$) may need to grow. HQ has also approved the
 clean new value, and the draft uses it; both choices satisfy invariants (a)–(d).
 
 ## 1. Now (f84be884)
@@ -14,7 +14,7 @@ $(\mathsf B,\mathsf B')=(2\bar\kappa,16\bar\kappa/c_\psi)$, with $C_{X,3}=34(3A+
 $C_{X,5}=\max\{32C_{X,4},8C_{X,3},8\bar{\mathsf B},48/\log2\}$, $C_{X,7}=2(2b_++C_{X,6}+11)$. It depends on
 $(A,c_\psi,\bar\kappa)$, not on $s$ and not on $L$. In every case
 $$C_X\ \ge\ 4(71+C_{X,3}+32\,C_{X,4})=4760A+5584 .$$
-At $A=1$ and moderate $\bar\kappa$: $C_X=10{,}344$, $C_\star^2\approx1.07\times10^8$, $c_H\approx2.3\times10^{-9}$,
+At $A=1$ and $\bar\kappa=c_\psi=1$: $C_X=10{,}344$, $C_\star^2\approx1.07\times10^8$, $c_H\approx2.3\times10^{-9}$,
 $C_1\approx3.1\times10^{-7}$. (Lean's own witness is $12{,}672$; `LEAN_MAP.md`.)
 
 ## 2. What R1 needs
@@ -42,10 +42,11 @@ $\tfrac12\log C_{X,8}^{\rm new}\le2.70+0.70\,\bar s+0.52\,\bar{\mathsf B}$. The 
 $M_X=\max\{16,(A+1)\bar s,\log C_{X,8}^{\rm old},5+\bar{\mathsf B}\}$ has
 $\log C_{X,8}^{\rm old}=(\bar s+1)\log4+\tfrac{\bar s}2\log(8A+4)+\tfrac32\bar{\mathsf B}\ge1.38+2.62\,\bar s+1.5\,\bar{\mathsf B}$.
 If $0.70\bar s+0.52\bar{\mathsf B}\le13.3$ the new requirement is $\le16$; otherwise it is below $\log C_{X,8}^{\rm old}$
-(difference $\ge-1.32+1.92\bar s+0.98\bar{\mathsf B}>0$). Hence $M_X^{\rm old}\ge M_X^\circ$: the old $M_X$, hence
+(difference $\ge-1.32+1.92\bar s+0.98\bar{\mathsf B}>0$). (Reviewer's direct check: $M_X^{\rm old}\ge\tfrac12(16+\log C_{X,8}^{\rm old})\ge8.69+1.31\bar s+0.75\bar{\mathsf B}$.)
+Hence $M_X^{\rm old}\ge M_X^\circ$: the old $M_X$, hence
 $M_{0\star}$ and $M_0=\max\{1,C_\star^2M_{0\star}\}$, can be kept.
 
-**$n_X$: not absorbable, and it need not be.** R1's conditions (`eq:B-aux-nX` of the draft) involve the window
+**A sufficient onset for R1.** R1's conditions (`eq:B-aux-nX` of the draft) involve the window
 constant $C_w=C_qC_\star^2+1$ (so that $d_T\ge n/2$ and $\lvert W_T/d_T-1\rvert\le10\sqrt{t/n}$ for all $t\le\sqrt n$) and
 $C_m=2e(3A+6)/c_D$; the old conditions do not imply them. Take $n_X:=\max\{n_X^{\rm old},n_X^{\rm R1}\}$ if the old
 constants are kept, or $n_X^{\rm R1}$ alone with the new ones. $n_X$ is in the constants only and free of $t$ and $M$
@@ -63,7 +64,7 @@ dependence.
 | paper | 8 more lines, constants without a role | shorter; each constant has one use |
 | Lean | `Par.C`, `Par.M0` can stay; only `n0` and the proof change | new witnesses, same existential statements |
 
-Recommendation: (II) in the paper (HQ ruling), and tell the Lean pod that (I) is available to them: the statements
+**Ruling (Theory manager): (II) in the paper.** The Lean pod is told that (I) is available to them: the statements
 `lemmaX`-type `∃ C M0 n0` and the locked `thm_th_dist*` headers are existential, so Lean may keep its present `C` and
 `M0` and change only `n0` and the proof.
 

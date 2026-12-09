@@ -1,34 +1,43 @@
 % R1_core.tex -- DRAFT for commit 2 (PLAN.md R1). Theorem 1's fixed-design lemma proved by three tests of a draw.
-% Base: A1_thm1.tex at f84be884 (commit 1). Uses the frame draft/R0_frame_tight.tex by label only:
+% Base: A1_thm1.tex at 7c63018d (commit 1b; the ranges below are against that blob; at f84be884 every number in
+% A1_thm1.tex is one higher). Uses the frame draft/R0_frame_tight.tex by label only:
 %   A0r:sec (setting, contrast coordinates, (E; B), (F; g_0,q), s_0 <= min(q,K)), A0r:noise ((N1), (N2), H_x(d),
 %   the bounds b_- <= b <= b_+), A0r:test ((b), kappa, c_den, the bound on D_n).
-% Status: full R1 is GO (Lean Dept); the fallback is NOT used. Notes: draft/R1_NOTES.md (step map, thresholds, Lean
-% sketch), draft/CSTAR.md (constants). Private build f84be884 + tight frame + these blocks: 0 errors.
+% Status: full R1 is GO (Lean Dept); gating review REVIEW_R1.md PASS-WITH-FIXES, all findings applied. Notes:
+% draft/R1_NOTES.md (step map, thresholds, Lean sketch), draft/CSTAR.md (constants).
 %
 % SWAP POINT. The interface is Lemma lem:B-aux-core: its CONCLUSION, the set U_t, j_t = ceil(32t/log n), the range
-% M_X log n <= t <= sqrt n, n >= n_X, and the names C_X, M_X, n_X are the same in this draft, in the text of
-% f84be884 and in the fallback (draft/R1_fallback.tex). Only the HYPOTHESES on the fixed design differ:
+% M_X log n <= t <= sqrt n, n >= n_X, and the names C_X, M_X, n_X are the same in this draft, in the present text
+% and in the fallback (draft/R1_fallback.tex). Only the HYPOTHESES on the fixed design differ:
 %   this draft:  (E; B), (F; g_0,q) with s_0 <= min(q,K), q <= C_w t, and (q >= p or 2^{-q} <= e^{-8t});
-%   f84be884 and fallback:  (E; B), (C; B'), (ND; c_D, m_n(t)).
-% So the draft is four blocks; to fall back, apply NONE of them and apply draft/R1_fallback.tex to f84be884 instead.
-%   BLOCK A  replaces A1_thm1.tex 31-328  (subsubsection T1s:sec-core: setting, def:B-fd, lem:B-aux-ridge, constants,
-%            lem:B-aux-core and its proof);
-%   BLOCK B  replaces 332-341 (first paragraph of A1:sec:const, up to "The constants of the theorem are") and the
-%            "Dependence" paragraph 353-358;
-%   BLOCK C  replaces, in Step 0 (373-379), its last two sentences, and in Step 2 the items (D2), (D3) and the
-%            sentence after the list (405-414);
-%   BLOCK D  replaces the paragraph "Support." of Step 4 (469-475).
-% Nothing else in A1_thm1.tex changes: the boxed display A1:eq:consts, A1:eq:arith, Steps 1, 3, 5, the complements.
+%   present text and fallback:  (E; B), (C; B'), (ND; c_D, m_n(t)).
+% Choose either the R1 blocks below or the fallback. The fallback ranges are against a504edfa; rebase them by content
+% before applying that draft to a later manuscript.
 %
-% Removed by BLOCK A: (C; B'), (ND; c_D,m), m_n(t) = eq:B-mnt, lem:B-aux-ridge, eq:B-aux-CX, eq:B-aux-nX,
-% eq:B-aux-sandwich, the constants C_{X,1},...,C_{X,7}, the events (G3), L_1, L_2, the classes M_1..M_4.
-% Conditions before BLOCK A can land (PLAN section 4): (1) lem:B-aux-ridge is cited by main's A4_cor2g_part1.tex
-% (20, 82, 91): remove only after Pod 1's citation pass, else redirect there; (2) lem:B-des(g), (v)(W) and A2's (C.0)
-% still name m_n(t): keep the one display eq:B-mnt (moved to the setting of A0e) until R2/R3 remove those uses;
-% (3) A0b's table rows for (C), (ND), m_n(t), M^{(c)}_T, C_T go.
+% The following inclusive ranges are against 7c63018d:A1_thm1.tex.
+% A: replace 30-327 (subsubsection T1s:sec-core up to the \end{proof} of lem:B-aux-core).
+% B: replace 331-340 (first paragraph of A1:sec:const, through "The constants of the theorem are") and 354-359
+%    (the "Dependence" paragraph). Keep the entire box and threshold, lines 341-352, and the blank line 353.
+% C: on line 377 keep the opening through "$n\ge n_0^{\rm A}\ge n_{0\star}$." Replace the remainder of 377 and all
+%    of 378 with the new Step 0 text. Replace 407-409 (D2-D3) and 413-414 (after the list). Keep 410-412 (D4 and the
+%    end of the list).
+% D: replace 467-472, the Support paragraph, ending before Distance.
+% A reuses eq:B-aux-CX and eq:B-aux-nX for the new constants and onset. It removes the old sandwich
+% (eq:B-aux-sandwich), C_{X,1} through C_{X,7}, the old events (G1)-(G3), L_1, L_2 and the model classes M_1..M_4
+% from this subsection. Nothing else in A1_thm1.tex changes: the boxed display A1:eq:consts, A1:eq:arith, Steps 1,
+% 3, 5, the complements, Cor 2(i).
 %
-% Constants: C_X is a clean parameter (any number >= C_X^circ(A) works; the paper takes C_X := C_X^circ). See
-% draft/CSTAR.md: the old C_X, hence the old C_star, c_H, C_1, and the old M_X, hence M_0, can also be kept as slack.
+% STAGED LANDING (review finding 2). At 7c63018d the design lemma still uses the old definitions: lem:B-des(iv) names
+% (C; M_C), (v) names (ND; c_D,m) and (W) names m_n(t); A0e_design.tex 162, 167 and A0b_notation.tex 87, 89, 107 cite
+% eq:B-mnt and def:B-fd. So BLOCK A KEEPS Definition def:B-fd complete and verbatim (with eq:B-mnt), each label once.
+% When R3 removes (C), (ND), (W) from lem:B-des, delete the definition, its introductory sentence and the affected
+% rows of A0b in the same change. A2's cite of eq:B-mnt (display (C.0)) goes with R2 (commit 2a).
+% lem:B-aux-ridge (7c63018d: 58-78) is NOT in BLOCK A: it is cited by main's A4_cor2g_part1.tex (20, 82, 91). If
+% Pod 1's citation pass is not merged when R1 lands, keep lines 58-78 verbatim after the definition; else it goes
+% (or redirect in A4: (a), c=1 -> A2:slab; (b), c=1 -> A2:smoother(b),(d)).
+%
+% Constants: C_X is a clean parameter (any number >= C_X^circ(A) works; the paper takes C_X := C_X^circ, ruling (II)).
+% See draft/CSTAR.md: the old C_X, hence the old C_star, c_H, C_1, and the old M_X, hence M_0, also work as slack.
 
 % ============================================================ BLOCK A ====================================================
 \subsubsection{The fixed-design lemma}\label{T1s:sec-core}
@@ -36,6 +45,26 @@
 The setting is that of Section~\ref{A0r:sec}: a fixed design $(X,\theta^*)$ with $2\le p\le n^A$ and unit Gaussian noise
 $e$, the posterior $\Pi=\Pi_{X,\theta^*,e}$ of a draw $(S,\theta_S,v)$ on the response scale, the contrast coordinates
 $y_c=\mu_c+e_c$, and the conditions \textup{(E; $\mathsf B$)} and \textup{(F; $g_0,q$)}, the latter with $\sz\le\min(q,K)$.
+Lemma~\ref{lem:B-aux-core} uses these two conditions only. The next definition records, for a fixed design, the
+conditions (C) and (ND) and the cutoff $m_n(t)$ that Lemma~\ref{lem:B-des}(iv), (v) names; they are not used in this
+section.
+
+\begin{definition}[Conditions on a fixed design]\label{def:B-fd}
+Let $(X,\theta^*)$ be a fixed design. For constants $\mathsf B,\mathsf B'\ge0$, $c_D>0$ and an integer $m\ge0$:
+\begin{itemize}[leftmargin=6.2em,labelwidth=5.7em,labelsep=0.5em,align=left]
+  \item[(E; $\mathsf B$)] \emph{energy}: $\norm{\mu}^2\le n\mathsf B$;
+  \item[(C; $\mathsf B'$)] \emph{coefficient size}: $\norm{\theta^*}^2\le n\mathsf B'$;
+  \item[(ND; $c_D,m$)] \emph{no degeneracy on average}: for $1\le j\le\min(m,p-\sz)$,
+    \[
+      \binom{p-\sz}{j}^{-1}\sum_{J\subseteq\set p\setminus\Sz,\ \abs J=j}\Big(\frac{D_{\Sz}}{D_{\Sz\cup J}}\Big)^{1/2}
+      \le\{c_D(n+1)\}^{-j/2}.
+    \]
+\end{itemize}
+The \emph{size cutoff} of the fixed-design lemma is
+\begin{equation}\label{eq:B-mnt}
+  m_n(t):=\min\Big\{K,\ \sz+\Big\lceil\frac{\sz\log(2p)+\frac{\sz+2}2\log(n+1)+3t}{\log2}\Big\rceil\Big\}\qquad(t\in\R).
+\end{equation}
+\end{definition}
 
 \paragraph{Constants.} Fix an integer $\bar s\ge0$, $A\ge1$, $\mathsf B\ge0$, $g_0>0$ and $C_w\ge1$. With $c_D=g_0/(1+g_0)$,
 $b_-=b_0/2$, $b_+=3b_0(\mathsf B+1)$ and $\kappa$, $c_{\rm den}$ as in Lemma~\ref{A0r:test}, put
@@ -96,7 +125,8 @@ defined through $(X,\theta^*)$ and $t$ only,
   \E_e\big[\mathbf 1\{y_c\in\mathcal G\}\,\Pi(\mathcal U_t)\big]\le\mathsf D_n\sum_{S\in\Om}w(\abs S)\,\mathsf I_S,\qquad
   \mathsf I_S:=\int\mathbf 1_{\mathcal U_t}(S,\theta,v)\,Q_{S,\theta,v}(\mathcal G)\,K_{b_-,S}(d\theta,dv)\ \le1 .
 \]
-We show that $\mathsf I_S\le2e^{-8t}$ whenever $\abs S\le q$. With Lemma~\ref{A0t:weights}(a) this gives
+We show that $\mathsf I_S\le2e^{-8t}$ whenever $\abs S\le q$. For (a), the models with $\abs S>q$, use
+$\mathsf I_S\le1$. Lemma~\ref{A0t:weights}(a) then gives
 \[
   \sum_{S\in\Om}w(\abs S)\,\mathsf I_S\le\sum_{k>q}\binom pkw(k)+2e^{-8t}\sum_{k\le p}\binom pkw(k)\le e^{-8t}+4e^{-8t} :
 \]

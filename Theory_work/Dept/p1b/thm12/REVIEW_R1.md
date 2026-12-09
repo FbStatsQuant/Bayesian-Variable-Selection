@@ -63,3 +63,26 @@ The other two terms in the new maximum already occur in the old one. This proves
 4. **Minor — CSTAR.md:5, 17, 48.** A strictly larger onset is unnecessary whenever the old onset already covers the new conditions. The illustrative old $C_X$ also depends on $c_\psi$ through $\bar{\mathsf B}$, even with bounded $\bar\kappa$. At line 5 replace “must grow” with “may need to grow”. At line 48 replace the bold lead with “**A sufficient onset for R1.**” At line 17 replace “At $A=1$ and moderate $\bar\kappa$” with “At $A=1$ and $\bar\kappa=c_\psi=1$”.
 
 5. **Minor — R1_core.tex:99–105.** The printed proof starts numbering at (b). Give the prior-tail case its referenced label. Replace “With Lemma~\ref{A0t:weights}(a) this gives” with “For (a), the models with $\abs S>q$, use $\mathsf I_S\le1$. Lemma~\ref{A0t:weights}(a) then gives”.
+
+## Applied (lead theorist, 2026-12-09)
+
+All five findings are applied in `draft/R1_core.tex`, `draft/R1_NOTES.md`, `draft/CSTAR.md`; nothing in `Manuscript/`
+or `Lean/` was edited. The blocks were re-anchored on the current HEAD (commit 1b, 7c63018d), where every number in
+`A1_thm1.tex` is one lower than at f84be884.
+
+| # | Finding | What was done |
+|---|---|---|
+| 1 | Splice ranges cut through retained text; fallback has another base | Header of `R1_core.tex` rewritten with the reviewer's text, renumbered for 7c63018d: A 30–327; B 331–340 and 354–359 (box and threshold 341–352 kept); C remainder of 377 and all of 378, then 407–409 and 413–414 (410–412 kept); D 467–472. Each boundary was checked against the blob. The fallback note says its ranges are against a504edfa |
+| 2 | (C), (ND), $m_n(t)$ must stay defined while `lem:B-des` names them | Checked at 7c63018d: `lem:B-des`(iv) names (C; $M_C$), (v) names (ND; $c_D,m$), (W) names $m_n(t)$; `A0e` 162, 167 and `A0b` 87, 89, 107 cite `eq:B-mnt`, `def:B-fd`. BLOCK A now **keeps Definition `def:B-fd` complete and verbatim, with `eq:B-mnt`**, each label once, preceded by one sentence saying that the lemma of the section does not use (C), (ND), $m_n(t)$. Header and `R1_NOTES.md` §4 carry the reviewer's landing instruction (remove with R3, table rows in the same change; Pod 1 redirect for `lem:B-aux-ridge` kept separate; `A2`'s cite goes with R2). `lem:B-aux-ridge` is left out of BLOCK A with the instruction to keep 58–78 if Pod 1 is not merged |
+| 3 | Order of quantifiers in the Lean interface | Appended verbatim to item 10 of `R1_NOTES.md` §5 |
+| 4 | `CSTAR.md` wording | "may need to grow"; "**A sufficient onset for R1.**"; "At $A=1$ and $\bar\kappa=c_\psi=1$"; the reviewer's direct check of $M_X^{\rm old}\ge M_X^\circ$ added |
+| 5 | Label for case (a) | Sentence replaced as proposed |
+
+Rulings recorded with the fixes: the paper takes the clean $C_X=C_X^\circ(A)$ (`CSTAR.md` §4, choice (II));
+`R1_NOTES.md` §5 states that the Lean pod may keep its old witnesses `C`, `M0` (any $C_X\ge C_X^\circ$ works) and must
+re-derive `n0` with the four conditions at its own $C_w$; `A2:weights`(d) and `A2`'s display (C.0) go with R2
+(commit 2a), before R1 (commit 2b).
+
+Check after the fixes: private build of 7c63018d + `R0_frame_tight.tex` + the four blocks: 0 errors; the only
+undefined reference is `lem:B-aux-ridge` from `A4_cor2g_part1.tex` (Pod 1 condition); `def:B-fd` and `eq:B-mnt`
+resolve. `A1_thm1.tex` 560 → 408 lines.
