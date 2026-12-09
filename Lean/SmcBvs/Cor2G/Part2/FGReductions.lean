@@ -28,8 +28,7 @@ namespace Cor2G
 /-! ## A. Gaussian moments -/
 
 lemma gauss1_memLp2 : MemLp (fun e : ℝ => e) 2 (gaussianReal 0 1) := by
-  have := memLp_id_gaussianReal (μ := 0) (v := 1) 2
-  simpa using this
+  exact_mod_cast memLp_id_gaussianReal (μ := 0) (v := 1) 2
 
 lemma gauss1_integrable : Integrable (fun e : ℝ => e) (gaussianReal 0 1) :=
   gauss1_memLp2.integrable (by norm_num)
@@ -47,8 +46,7 @@ lemma gauss1_integral_sq : ∫ e : ℝ, e ^ 2 ∂(gaussianReal 0 1) = 1 := by
   simpa using variance_fun_id_gaussianReal (μ := 0) (v := 1)
 
 lemma gaussianReal_integrable_id (v : NNReal) : Integrable (fun x : ℝ => x) (gaussianReal 0 v) := by
-  have := memLp_id_gaussianReal (μ := 0) (v := v) 1
-  simpa using this.integrable (by simp)
+  exact (memLp_id_gaussianReal (μ := 0) (v := v) 1).integrable (by simp)
 
 lemma stdGauss_dot_integrable {N : ℕ} (a : Fin N → ℝ) :
     Integrable (fun z => a ⬝ᵥ z) (stdGaussPi N) := by
@@ -80,7 +78,7 @@ lemma charFun_gauss1 (b : ℝ) :
   rw [charFun_apply_real] at this
   simp at this
   push_cast
-  simpa [mul_assoc] using this
+  simpa [mul_assoc, neg_div] using this
 
 /-! ## B. Schur complement representation of a nondegenerate Gaussian -/
 
@@ -100,11 +98,14 @@ lemma quad_Lt {p : ℕ} (L : Matrix (Fin p) (Fin p) ℝ) (y : Fin p → ℝ) :
 
 lemma cont_mulVec {p : ℕ} (M : Matrix (Fin p) (Fin p) ℝ) :
     Continuous (fun z : Fin p → ℝ => M *ᵥ z) := by
-  simp only [Matrix.mulVec, dotProduct]; fun_prop
+  refine continuous_pi fun i => ?_
+  simp only [Matrix.mulVec, dotProduct]
+  fun_prop
 
 lemma cont_dot {p : ℕ} (a : Fin p → ℝ) : Continuous (fun z : Fin p → ℝ => a ⬝ᵥ z) := by
   simp only [dotProduct]; fun_prop
 
+set_option maxHeartbeats 4000000 in
 lemma schur_law {p : ℕ} (L : Matrix (Fin p) (Fin p) ℝ) (hL : L.det ≠ 0) (j0 : Fin p) :
     ∃ (d : Fin p → ℝ) (τ : ℝ), 0 < τ ∧ τ = Real.sqrt ((((L * Lᵀ)⁻¹) j0 j0)⁻¹) ∧ d j0 = 0 ∧
       (stdGaussPi p).map (fun z => L *ᵥ z) =
@@ -240,6 +241,7 @@ lemma schur_law {p : ℕ} (L : Matrix (Fin p) (Fin p) ℝ) (hL : L.det ≠ 0) (j
 
 /-! ## C. Uniqueness of the best linear predictor -/
 
+set_option maxHeartbeats 4000000 in
 lemma blp_unique (tr : TruthSeq) (Q : ∀ n, Measure ((Fin (tr.p n) → ℝ) × ℝ))
     (P : ∀ n, Measure (Data n (tr.p n))) (hCP : CandidateProjection tr Q P) (n : ℕ)
     (c : ℝ) (b : Fin (tr.p n) → ℝ)
@@ -384,7 +386,9 @@ lemma blp_unique (tr : TruthSeq) (Q : ∀ n, Measure ((Fin (tr.p n) → ℝ) × 
 
 lemma cont_mulVec' {m p : ℕ} (M : Matrix (Fin m) (Fin p) ℝ) :
     Continuous (fun z : Fin p → ℝ => M *ᵥ z) := by
-  simp only [Matrix.mulVec, dotProduct]; fun_prop
+  refine continuous_pi fun i => ?_
+  simp only [Matrix.mulVec, dotProduct]
+  fun_prop
 
 lemma measurable_fgWVec {k : ℕ} : Measurable (fun W : Fin k → ℝ => fgWVec W) := by
   refine measurable_pi_iff.mpr fun a => ?_
@@ -429,8 +433,17 @@ lemma int_cross {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
         + τ * (ξ q.1 * ((1 : ℝ) * q.2.2)) + τ * ((1 : ℝ) * (η q.2.1 * q.2.2)) := by
     intro q; ring
   simp_rw [hexp]
-  rw [integral_add (((i1.add i2).add (i3.const_mul τ))) (i4.const_mul τ),
-    integral_add ((i1.add i2)) (i3.const_mul τ), integral_add i1 i2,
+  have I12 : Integrable (fun q : α × (β × ℝ) =>
+      (ξ q.1 * h q.1) * ((1 : ℝ) * (1 : ℝ)) + h q.1 * (η q.2.1 * (1 : ℝ)))
+      (μ.prod (ν.prod κ)) := i1.add i2
+  have I3 : Integrable (fun q : α × (β × ℝ) => τ * (ξ q.1 * ((1 : ℝ) * q.2.2)))
+      (μ.prod (ν.prod κ)) := i3.const_mul τ
+  have I4 : Integrable (fun q : α × (β × ℝ) => τ * ((1 : ℝ) * (η q.2.1 * q.2.2)))
+      (μ.prod (ν.prod κ)) := i4.const_mul τ
+  have I123 : Integrable (fun q : α × (β × ℝ) =>
+      (ξ q.1 * h q.1) * ((1 : ℝ) * (1 : ℝ)) + h q.1 * (η q.2.1 * (1 : ℝ))
+        + τ * (ξ q.1 * ((1 : ℝ) * q.2.2))) (μ.prod (ν.prod κ)) := I12.add I3
+  rw [integral_add I123 I4, integral_add I12 I3, integral_add i1 i2,
     integral_const_mul, integral_const_mul, e1, e2, e3, e4]
   simp only [integral_const, smul_eq_mul, measureReal_univ_eq_one, one_mul, mul_one]
   ring
@@ -455,14 +468,21 @@ lemma int_sq_resid {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
         + τ ^ 2 * ((1 : ℝ) * ((1 : ℝ) * q.2.2 ^ 2)) := by
     intro q; ring
   simp_rw [hexp]
-  rw [integral_add ((i1.add (i2.const_mul (2 * τ)))) (i3.const_mul (τ ^ 2)),
-    integral_add i1 (i2.const_mul (2 * τ)), integral_const_mul, integral_const_mul, e1, e2, e3]
+  have I2' : Integrable (fun q : α × (β × ℝ) => (2 * τ) * (h q.1 * ((1 : ℝ) * q.2.2)))
+      (μ.prod (ν.prod κ)) := i2.const_mul (2 * τ)
+  have I3' : Integrable (fun q : α × (β × ℝ) => τ ^ 2 * ((1 : ℝ) * ((1 : ℝ) * q.2.2 ^ 2)))
+      (μ.prod (ν.prod κ)) := i3.const_mul (τ ^ 2)
+  have I12 : Integrable (fun q : α × (β × ℝ) =>
+      h q.1 ^ 2 * ((1 : ℝ) * (1 : ℝ)) + (2 * τ) * (h q.1 * ((1 : ℝ) * q.2.2)))
+      (μ.prod (ν.prod κ)) := i1.add I2'
+  rw [integral_add I12 I3', integral_add i1 I2', integral_const_mul, integral_const_mul, e1, e2, e3]
   simp only [integral_const, smul_eq_mul, measureReal_univ_eq_one, one_mul, mul_one, he0, he1]
   ring
 
 
 /-! ## E. The core reduction (one `n`) -/
 
+set_option maxHeartbeats 4000000 in
 theorem core_reduction (tr : TruthSeq) (Q : ∀ n, Measure ((Fin (tr.p n) → ℝ) × ℝ))
     (P : ∀ n, Measure (Data n (tr.p n))) (hCP : CandidateProjection tr Q P) (n : ℕ)
     {K k m : ℕ} (μ : Measure (Fin K)) [IsProbabilityMeasure μ]
@@ -649,7 +669,7 @@ theorem core_reduction (tr : TruthSeq) (Q : ∀ n, Measure ((Fin (tr.p n) → �
 
 lemma integral_fin {K : ℕ} (μ : Measure (Fin K)) [IsFiniteMeasure μ] (f : Fin K → ℝ) :
     ∫ s, f s ∂μ = ∑ s, μ.real {s} * f s := by
-  rw [integral_fintype f Integrable.of_finite]
+  rw [integral_fintype (Integrable.of_finite : Integrable f μ)]
   simp [smul_eq_mul]
 
 lemma sum_weights {K : ℕ} (μ : Measure (Fin K)) [IsProbabilityMeasure μ] :
@@ -822,7 +842,7 @@ lemma measurableSet_fgBound (k : ℕ) (C0 : ℝ) :
     MeasurableSet {p : (Fin k → ℝ) × ℝ | (∑ j : Fin k, p.1 j ^ 2) ≤ C0 ^ 2 ∧ |p.2| ≤ C0} := by
   refine (measurableSet_le ?_ measurable_const).inter (measurableSet_le ?_ measurable_const)
   · exact Finset.measurable_sum _ (fun j _ => ((measurable_pi_apply j).comp measurable_fst).pow_const 2)
-  · exact continuous_abs.measurable.comp measurable_snd
+  · exact (continuous_abs.measurable : Measurable (fun x : ℝ => |x|)).comp measurable_snd
 
 lemma lambdaMin_one_ge (M : Matrix (Fin (0 + 1)) (Fin (0 + 1)) ℝ) (hM : M 0 0 = 1) :
     1 ≤ lambdaMin M := by
@@ -832,7 +852,7 @@ lemma lambdaMin_one_ge (M : Matrix (Fin (0 + 1)) (Fin (0 + 1)) ℝ) (hM : M 0 0 
   obtain ⟨w, hw⟩ := w
   have hw0 : w 0 ≠ 0 := by
     intro h; apply hw; funext i
-    have : i = 0 := Subsingleton.elim _ _
+    have : i = 0 := by fin_cases i; rfl
     simp [this, h]
   show 1 ≤ (w ⬝ᵥ M *ᵥ w) / (w ⬝ᵥ w)
   have e1 : w ⬝ᵥ M *ᵥ w = w 0 * w 0 := by
@@ -840,6 +860,7 @@ lemma lambdaMin_one_ge (M : Matrix (Fin (0 + 1)) (Fin (0 + 1)) ℝ) (hM : M 0 0 
   have e2 : w ⬝ᵥ w = w 0 * w 0 := by simp [dotProduct, Fin.sum_univ_succ]
   rw [e1, e2, div_self (mul_self_ne_zero.mpr hw0)]
 
+set_option maxHeartbeats 4000000 in
 theorem fgh_implies_fg {C0 : ℝ} (hC0 : 0 ≤ C0) (kH : ℕ) (tr : TruthSeq)
     (Q : ∀ n, Measure ((Fin (tr.p n) → ℝ) × ℝ)) (P : ∀ n, Measure (Data n (tr.p n)))
     (hCP : CandidateProjection tr Q P) (hFGH : FamilyFGH tr Q kH C0) :
@@ -878,7 +899,7 @@ theorem fgh_implies_fg {C0 : ℝ} (hC0 : 0 ≤ C0) (kH : ℕ) (tr : TruthSeq)
     simp [hEc]
   have horth : ∀ a : Fin (0 + 1), ∫ s, fgWVec (Wf s) a * h s ∂μH = 0 := by
     intro a
-    have ha : a = 0 := Subsingleton.elim _ _
+    have ha : a = 0 := by fin_cases a; rfl
     subst ha
     simp only [hw0, one_mul]
     exact hh0
@@ -992,6 +1013,7 @@ lemma abs_mul_sqrt_le {x R w πmin : ℝ} (hπ : 0 < πmin) (hw : πmin ≤ w) (
   nlinarith [mul_pos (sub_pos.mpr hlt) (by linarith : 0 < |x| * Real.sqrt πmin + R)]
 
 
+set_option maxHeartbeats 4000000 in
 theorem fg0_implies_fg {πm1 π0 π1 C0 : ℝ} (h1 : 0 < πm1) (h2 : 0 < π0) (h3 : 0 < π1)
     (hs : πm1 + π0 + π1 = 1) (hC0 : 0 ≤ C0) (tr : TruthSeq)
     (Q : ∀ n, Measure ((Fin (tr.p n) → ℝ) × ℝ)) (P : ∀ n, Measure (Data n (tr.p n)))
@@ -1115,7 +1137,9 @@ theorem fg0_implies_fg {πm1 π0 π1 C0 : ℝ} (h1 : 0 < πm1) (h2 : 0 < π0) (h
     have hx : ∑ j, (Bᵀ *ᵥ fgWVec (Wf s) + Tᵀ *ᵥ z) j *
         (Pi.single j0 (g1 - c1) : Fin (tr.p n) → ℝ) j = fg0Code s * (g1 - c1) := by
       simp [Pi.single_apply, hxeq]
-    rw [hx, hA', hh, hdB]
+    rw [hx]
+    simp only [hA', hh]
+    rw [hdB]
     ring
   have horthcore : ∀ a : Fin (1 + 1), ∫ s, fgWVec (Wf s) a * h s ∂(fg0CellLaw πm1 π0 π1) = 0 := by
     intro a
