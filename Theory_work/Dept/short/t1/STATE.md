@@ -4,7 +4,17 @@ Branch `dept/theory-t1-short` (paper). No Lean prototype; `lean/thm1-short` belo
 Team context: `TEAM_BRIEF.md` (§8 = HQ orders of 2026-12-08).
 
 ## Cold resume (read this first if you take over this thread)
-- **MORNING OF 2026-12-09 (newest; overrides the older bullets below where they differ).**
+- **2026-12-09, ~09:05 CST (newest; overrides older bullets below where they differ).**
+  - **Model / gating rules (HQ owner order):** Lead is now on Gemini 4 Neon (`antigravity`, `gemini-4-neon`). Launch **no CW Fable**. Fable-role gating checks wait for **Claude Third Fable** after **13:00 CST** (`claudeAgent_claude_third`, `claude-fable-5-2`, effort `high`). Neon (including F3's thread) is for **mechanical pre-checks only**; no gating read goes to Neon.
+  - **CP-B SIGNED AND MERGED TO `main`** (`b01ebf27`; HQ 4-pass build 195 pp, 0/0/0; Astra SIGN, Fable CP SIGN WITH CONDITIONS, record-level only). Current `origin/main` tip: `7d8444f3` (includes `dept/theory-a1-short` @ `c1ee9f97`).
+  - **Fable CP condition 2 record fixes DONE** on `dept/theory-t1-short`: `CORRESPONDENCE_INDEX.md` (`A1:eq:C5` row 12 → 14, `b63a194b`, alongside F3's Neon mechanical pre-check of §8 gaps); `THM1_SHORT.md` §5 (`A4_cor2g_part2` rows marked moot, `A5_cor3:529–530` kept, `d5f9ef50`).
+  - **D5 Wave 1 DONE:** `W1` (`T1_core` 303→298 + trivial $S=S^+$ note), `W2` (`T1_thm1` 224→215, `T1_contraction` 140→138, O1a synced + `T1s:rem-sm` tweak + `eq:B-aux-E2` fix), `W3` (`T1_design` 330→214, R6 merged lemma, `A2:scalar`/`sampvar`/`isometry` cited), `W4` (`T1_scale_hell` 139→126), plus advisers' optional Cor 2(i) `A3:R`(o),(a)–(d) cut (outer-probability sentence kept). Combined 5 units: **17 pp, 0 errors, 0 overfull** (`a820422c` on `dept/theory-t1-short`). `D5-TOOLS` DONE (`75555925` on local branch `d5/tools`, 193 pp clean, scale-seam tie statement in `A0b_notation.tex`, `d5_cites.py`).
+  - **D5 Wave 2 RUNNING (`D5-PORT`, Opus CT, isolated worktree, thread `...fee36ac3-274b-4d34-8af0-61baa01493e9`):** assembling **ONE self-contained commit** on local branch `port/d5-final` directly on top of `origin/main` (`7d8444f3`), not pushed: `D5-TOOLS` + 4 lead refinements (drop unused `A0t:weights`(c); tighten `A0t:condlaw`(a) via `A2:closedform`/`A2:slab`; `A0b_notation:88` → `Lemma~\ref{lem:B-des}`; `B_assumptions:234` → `Lemma~\ref{A0t:weights}`), 5 Wave-1 units + `d5_cites.py`, drop bridge + repeated roadmap at `A1_thm1:70–71`, update `A4_cor2g_part1:18–20` (`lem:B-aux-ridge` in §A.2), close `A5_cor3:529–530` `\todo` via `A3:R`(a)+`T1s:null`, verify `def:B-msharp` gone and `eq:B-mnt` rendered in PDF via `pdftotext`, full 4-pass PDF build (0/0/0).
+  - **13:00 CST Claude Third Fable batch (HOLD until CT Fable resets at 13:00 CST):**
+    1. **D5 non-author gate check** (shared tools vs `THM1.md` and `THM2.md`, R6 lemma, all cuts, seam closure, `eq:B-mnt`, `A4_cor2g_part1`, `A5_cor3`), then fixes, fast-forward `dept/theory-a1-short` onto `port/d5-final`, push, send SHA to manager.
+    2. **O1a final statement check** against the passing Lean SHA (pending Lean job 3163783 from manager), then O1a port commit on `dept/theory-a1-short`.
+    3. **T2 correspondence table diff-only read (non-blocking):** `git diff 52de7bfd..e127a187 -- Theory_work/Dept/short/t2/CORRESPONDENCE.md` vs `Theory_work/Dept/short/t2/check/CORRESPONDENCE_CHECK.md` (F1–F12); one-line verdict to manager.
+- **MORNING OF 2026-12-09 (older; superseded above where they differ).**
   - The lead stalled on the Claude Third Fable limit from about 00:05 to 08:10 CST; HQ moved it to Claude Work. CP-B was
     due 05:00; new ETA given to the manager: 11:00 CST.
   - All three gating reports are in: `CHECK_F3.md` (five units: no fail; 3 required one-line fixes),
