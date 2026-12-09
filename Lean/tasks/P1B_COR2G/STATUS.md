@@ -16,7 +16,7 @@
 | W1-T | Track T | `Lean/SmcBvs/Cor2G/Part1/Tools.lean` | Astra (`codex` / `gpt-6.2-astra`, high) | `node:delegated-task:command%3Amcp%3Addb1d16e-4426-405a-ad18-27e5b36c6459%3Adelegate-task%3A45b935e3-28c7-44a7-88df-0add84627b8d` | Authored & cherry-picked (`27e40280`, Route B; compile-check pending main fix) |
 | W1-B | Track B (low-level) | `Lean/SmcBvs/Cor2G/Part1/P1BThresholds.lean` | Opus (`claude-personal` / `claude-opus-5-5`, high) | `node:delegated-task:command%3Amcp%3Addb1d16e-4426-405a-ad18-27e5b36c6459%3Adelegate-task%3A23a27877-25c0-4c05-80f9-fa9bfc7351b7` | Authored & cherry-picked (`ff5ca657`, 1,481 lines; consolidating into v5 Defs/Base/Thresholds in W2-B) |
 | W2-Ad | Track B (Adapters) | `Lean/SmcBvs/Cor2G/Part1/Adapters.lean` | Astra (`codex` / `gpt-6.2-astra`, high) | `node:delegated-task:command%3Amcp%3A58e0ebae-ea62-447c-94c8-29efaddacc7c%3Adelegate-task%3A85e7fb35-4fe0-4ec3-9e05-05323de3e6ad` | Authored & cherry-picked (`476cfc09`, compile-check pending main fix) |
-| W2-B | Track B (Freeze) | `Defs`, `Base`, `Thresholds`, `Core` sigs, `SIGNATURES.md` | Opus (`claude-personal` / `claude-opus-5-5`, high) | pending launch | Launching |
+| W2-B | Track B (Freeze) | `Defs`, `Base`, `Thresholds`, `Core` sigs, `SIGNATURES.md` | Opus (`claude-personal` / `claude-opus-5-5`, high) | `node:delegated-task:command%3Amcp%3A2d7a3bbb-ddab-4b63-8455-0b3ef0c595dc%3Adelegate-task%3Ad09430c5-0d7c-4d47-88f8-e77573b7c1f1` | Running (worktree, authoring-only) |
 
 ## Schedule & Reporting
 - **Codex Astra flush deadline:** 2026-12-10 06:10–06:25 CT (expires ~06:34 CT; zero Codex after flush).
