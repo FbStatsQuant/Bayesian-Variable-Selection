@@ -30,6 +30,7 @@ for t in "${TARGETS[@]}"; do
 done
 
 STAGE=/tmp/smclean-p1bt12-$J
+trap 'exit 143' TERM INT
 trap 'cd /; rm -rf "$STAGE"; echo "staging dir removed: $([[ -e $STAGE ]] && echo NO || echo yes)"' EXIT
 mkdir -p "$STAGE"
 git clone -q --no-hardlinks "$SMC_LEAN/$SRC_CO" "$STAGE/clone" || { echo "ABORT: clone failed"; exit 2; }
