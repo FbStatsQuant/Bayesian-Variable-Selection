@@ -316,8 +316,9 @@ Part I and the correspondence table; the second Fable checks Part II and the rem
      the Lean Dept manager.
 - Also closed: the §0.2 sentence needs no rewording (T1's final dictionary keeps $\mathsf M_S$, $P_{X_S}$,
   $\mathrm{SS}_S$); T2 removes `lem:B-floor` itself (manager's option 1), nothing needed from Team C2G.
-- OWNER ITEMS, NOT applied by Team C2G (HQ's instruction): the sign-design rewording; the new proof of
-  `A4:lemSZ` from Theorem 1's size clause; the weakly enlarged $n_{\rm I}$.
+- The three items HQ listed as the owner's (status corrected 2026-12-09, 09:00 CST): the sign-design rewording
+  (decided and done, see below); the new proof of `A4:lemSZ` from Theorem 1's size clause (APPLIED, D2, signed:
+  it is in the merged text and stands); the weakly enlarged $n_{\rm I}$ (in the merged text; accepted).
 - Workers: none running (checked in the T3 thread list at 08:11 CST); nothing to cancel.
 - Still available, not done: the conservative M1 merge and the single error sequence in §3 (about 15–25 lines);
   Odlyzko's theorem was read through a later restatement only, not in the original paper.
@@ -334,7 +335,13 @@ Part I and the correspondence table; the second Fable checks Part II and the rem
 - Signed working statement: `Theory_work/Dept/b1/COR2G.md` §A, l.90 and l.125 (were l.88, l.123), with a dated
   ERRATUM paragraph directly under the Status paragraph. Other mentions in that file (heading of (L2) in §5.8,
   the lemma-status row) are left as they were, per "change nothing else"; the text of (L2) already says uniform.
-- `COR2G_SHORT.md` §0 and §5 record the decision. Remaining owner item not applied: the new proof of `A4:lemSZ`.
+- `COR2G_SHORT.md` §0 and §5 record the decision. The new proof of `A4:lemSZ` is applied, D2, signed (see the 09:00 entry).
 - 08:40 CST, on HQ's yes (asked by Astra; within the owner's decision): in `b1/COR2G.md` the heading of (L2) in
   §5.8 and the (L2) row of the lemma-status table (§8) now say "independent uniform signs" too, and the 12-09
   erratum lists both spots. Nothing else changed.
+- 09:00 CST. HQ confirms that the merged proof of `A4:lemSZ` STANDS: ruling D2, signed by HQ with both consultants
+  at CP-A and at CP-B. It was never unapplied: the proof from Theorem 1's size clause has been in the delivered
+  text since CP-B (`COR2G_SHORT.md` §3 item 12); my earlier "not applied" wording was wrong and is corrected above.
+- Standing rule (owner, 12-09): the owner is out of the process; every formerly owner-reserved item is decided by
+  HQ with Fable CP and Astra. Team C2G's open options are in `Theory_work/Dept/short/OPEN_DECISIONS.md` §C on main
+  (P2-A to P2-G, SZ-MERGE, C2G-M). None is started.

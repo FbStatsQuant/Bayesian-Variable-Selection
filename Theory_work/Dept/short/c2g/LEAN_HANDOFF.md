@@ -646,8 +646,10 @@ files (tag `proof-cor2g-original`). Two rows of §3 stated the old forms and are
 | 21 | The standing hypotheses are stated once and no longer repeated in the statements: "$n\ge\max\{n_{\rm I},n_c\}$" for §2 (Lemmas 2.1, 2.2, Proposition 2.7), and "$n\ge\max\{n_{\rm II},n_c\}$, on $\mathcal G_n$" for §3.3–§3.5 (Lemmas 3.1, 3.2, 3.3, 3.5 and §3.4) | **each Lean statement must still carry them explicitly**: read every lemma of §2 with $n\ge\max\{n_{\rm I},n_c\}$, and every lemma of §3.3–§3.5 with $n\ge\max\{n_{\rm II},n_c\}$ and on $\mathcal G_n$ |
 | 22 | Form only: four displays are inline (same bounds); the union of $\mathcal G_n^c$ and the two tail events of §3.5 is named $\mathcal B_\varepsilon$; (D4) no longer points to `lem:B-score`(f); local letters $\mathsf y$ (proof of Lemma E3), $\mathsf m$ (proof of (E2$'$)); Lemma Meas names the response-scale draw $(\vartheta_S,v_{\rm draw})$, $b_{\rm draw}$; the thresholds of Steps 2–5 in Part II are written $64(k+1)^2$, equal to the old maxima for every $k\ge0$ | none; the threshold values of §5 are unchanged |
 
-**Three points HQ has reserved for the owner** (Team C2G applied none of them, and the text on main is as described
-in this note): the wording of the sign-design remark (out of scope for Lean), the new proof of the size bound
-`A4:lemSZ` from Theorem 1's size clause (out of scope for Lean), and the weakly enlarged $n_{\rm I}$. The last is in
-scope: as I read it, it is header item 1 ($\delta_n$ with $\log(9n^A)$ in place of $\log(9p)$, which makes
-$n_{\rm I}$ no smaller); §5.3 and §5.6 give the form now on main. HQ will say if the owner changes it.
+**Three points that were reserved for the owner, all settled on 2026-12-09** (paragraph corrected the same day).
+- The weakly enlarged $n_{\rm I}$ ($\delta_n$ with $\log(9n^A)$ in place of $\log(9p)$, header item 1) is
+  ACCEPTED. This is the only one in scope for Lean: §5.3 and §5.6 give the final form.
+- The proof of the size bound `A4:lemSZ` from Theorem 1's size clause is in the merged text and STANDS (ruling D2,
+  signed by HQ with both consultants). Out of scope for Lean.
+- The sign-design limit of Part II is narrowed to "independent uniform signs" in the paper's two remarks and in
+  `b1/COR2G.md` (erratum of 2026-12-09). Out of scope for Lean; no statement of Parts I and II changes.

@@ -126,7 +126,8 @@ independent Fable checks):
     the Gamma-function bounds (A4.2), whose display keeps $e^{-1/2}$ and $8$.
 12. Remark unit: (SZ; $C_{\rm sz}$) for the Gaussian reference is proved from Theorem 1's size clause at
     $M=\max\{M_0^{\rm ref},M'/c_H^{\rm ref}\}$, with the printed $C_{\rm sz}$ kept; only $n_{\rm sz}(M')$ grows
-    (HQ ruling D2). The old proof rested on a fixed-design size-tail lemma that was never ported (part 2, l.515).
+    (HQ ruling D2: applied, signed by HQ with both consultants at CP-A and at CP-B; HQ confirmed on 2026-12-09
+    that the merged proof stands). The old proof rested on a fixed-design size-tail lemma that was never ported (part 2, l.515).
     The counterexample keeps only its proof, as "Proof of Proposition `prop:B-R2`(b),(c)" under the label
     `A4:propCounter`; its law, hypotheses and statement live once, in Appendix B.
 13. Notation: the vector in (F$_\lambda$) is $a$ (was $c$); in Part II the exponents are $\chi,\chi'$ as in the
@@ -284,5 +285,8 @@ fractional-moment steps) and Part II's measure theory (kernel, densities, Fourie
 - LATER list (other results; not acted on): `A6_thm4.tex` 460-468 re-proves Hoeffding's lemma (cite (4.16));
   `prop:B-conc`(a),(c) are the fixed-deviation case of Lemma E3; `B_assumptions.tex` 464-470 and 511-514 say the
   same thing twice; the stale "Appendix A.5" pointers above.
+- Standing rule (owner, 2026-12-09): the owner is out of the process; every item marked "for the owner" or
+  "with the owner" in this document is now decided by HQ with Fable CP and Astra. The consolidated list of
+  Team C2G's open options is `Theory_work/Dept/short/OPEN_DECISIONS.md` §C on main.
 - Line lengths in the tex sources exceed 120 characters in places (cosmetic; the Writing Dept re-wraps on
   integration).
