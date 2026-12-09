@@ -1290,3 +1290,7 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - **Desktop DESKTOP-955G53S (8 cores, 32 GB; also hosts T3 and all agents):** one build at a time, ≤6 cores, low priority; no build starts below 8 GB free, and the build is killed below 4 GB free.
   - **Owls:** unchanged (≤10 cores, ≤40 GB).
   - BQTF agreed to 4/64 on one condition: before each sbatch, the fb31 total (≤600 cap) must leave room for BQTF's next pending submission (margin ≥100 when the size is unknown). If a BQTF submission is ever blocked, SMC drops back to 2/32 at once.
+- 2026-12-08 (night). **Cor 2G Lean project opened (owner):** there is no Lean for Cor 2G yet.
+  - **Lead:** a Neon agent inside the Lean Dept, spawning Opus, Sonnet and Haiku on CT as needed.
+  - **Done when:** the code compiles (check.sh final, standard axioms) and it reflects the SHORTEST C2G proof.
+  - **Order of work:** CP1 statement now (the statement is frozen), plus infrastructure and the consumed Thm 1/2 lemmas. The proof starts after the C2G CP-B handoff. Then CP3, and the freeze tag lean-cor2g-original.
