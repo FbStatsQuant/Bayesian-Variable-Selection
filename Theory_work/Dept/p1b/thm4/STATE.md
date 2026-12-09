@@ -50,3 +50,7 @@ Commit rule: zero-Lean changes land after the manager's OK. Lean-impacting chang
   - also locked: `thm:smc` and its items as frozen at 8b11d70b; `thm:bridge`, `cor:visit`, `rem:search`, `tab:smc-rows`; conditions D, I1–I5, S1–S5, P3 and P4;
   - all of these live outside A6, so the out-of-scope file check guards them; A6's mentions of the condition names stay;
   - any edit that moves anything on a list is FLAGGED to the Theory manager BEFORE committing.
+- Baseline build at 757c3eab:
+  - 182 pp; 0 errors, 0 undefined refs/cites, 0 multiply-defined labels;
+  - §A.6 (`app:thm4`, A.7) runs pp.128–148, about 20 pp; Part 1 and Part 2 start at p.136, Part 3 at p.139, Part 4 at p.140, Part 5 at p.141, random calibration at p.145, guarded delivery at p.146, worst case at p.147, and `app:thm5` at p.148;
+  - the full build takes about 12 min on this machine.
