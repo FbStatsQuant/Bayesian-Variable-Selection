@@ -78,7 +78,17 @@ The one residual is an artefact of the checker: the new `C` is glued to the subs
 
 ## Compilation (`measure.py`)
 
-See the bottom section (filled in from the run).
+`python Theory_work/Dept/short/t1/tex/measure.py [tex_wp/_shim.tex] tex_wp/<file>.tex`, run 23:40–23:47 CST:
+
+| unit | without shim | with `_shim.tex` | source in `tex/` (with shim) |
+|---|---|---|---|
+| `T1_core` | 5 pp, **2 errors** (`definition` environment undefined: the known preamble gap) | **5 pp, 0 errors**, 19 undef. refs | 5 pp, 0 errors, 19 undef. refs |
+| `T1_contraction` | 3 pp, 0 errors, 12 undef. refs | 3 pp, 0 errors, 12 | 3 pp, 0 errors, 12 |
+| `T1_alt_E2` | 1 p, 0 errors, 4 undef. refs | 1 p, 0 errors, 4 | 1 p, 0 errors, 4 |
+
+Same page counts and same numbers of undefined references as the sources (all to labels outside the units). The new
+macros used (`\Ps`, `\mathcal Z`, `\mathcal L`, `\mathcal T`, `\mathcal I`, `\tilde y`, `\hat s_j`) compile.
+Sources re-checked at 23:47 CST: md5 unchanged, so no re-application was needed.
 
 ## Ambiguities / things for the checker
 
