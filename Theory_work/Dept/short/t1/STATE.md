@@ -158,6 +158,12 @@ Team context: `TEAM_BRIEF.md` (§8 = HQ orders of 2026-12-08).
     (statement verbatim; correspondence table from the five notes files; removed/merged list; redirect list; ledger
     before/after measured; Astra's review and responses; Lean handoff note final; LATER list; O1 dossier with the
     Lean sizing and C2G's precedent; symbol dictionary); send CP-B to the manager.
+- **Brief amendments (main d94acbde, `Theory_work/Dept/short/BRIEF_AMENDMENTS.md`; relayed about 00:20 CST):** the Lean
+  NOTS cap is 4 jobs / 64 cores in total across all SMC Lean work (the Lean Dept's `nots_submit.sh` is authoritative);
+  Owls is unavailable tonight (BNP hold); **when T2's selection cut lands on `dept/theory-a1-short`, the COMBINED tree
+  (misspec removal + T2's cut) must build with 0 undefined references BEFORE D5 starts (HQ's condition; T1 or T2 runs
+  it and records the SHA).** T1's port agent rebases on T2's cut and builds the whole paper, so its phase-2 build is
+  that record if T2 has not already made one; D5 does not start before it.
 - **After the writers report:** (1) lead reads each unit; (2) the non-author Fable (F3, thread ...8e22a959..., Claude
   Work) checks every unit against the frozen text and K5–K11 on their merits; (3) Astra reviews correctness and
   clarity; (4) compile all units with `tex/measure.py`, measure pages; (5) `THM1_SHORT.md`: statement verbatim,

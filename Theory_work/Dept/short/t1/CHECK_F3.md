@@ -361,3 +361,132 @@ conclusion and $j_t$; Cor 2G cites `lem:B-aux-ridge`(a), (b), which are verbatim
   `A0d_cited.tex` l.48, whose longer definition is still used by the selection branch (`lem:B-floor`, `prop:B-fd`,
   `lem:B-unif`, A0g) until the Theorem 2 team's deletion lands. The port must either land after that deletion, or keep
   one definition (the three conditions first, the selection conditions after) so that the label is defined once.
+
+### B3. `T1_contraction.tex` (138 lines): **PASS**; `T1_alt_E2.tex`: mathematics CORRECT
+
+(Read before B2 because `T1_thm1.tex` rests on this statement.) Sources: `A0d_cited.tex` l.123–158;
+`A0i_cited_proofs.tex` l.684–813.
+
+**(i) Statements.**
+- `lem:B-aux-transfer` (l.1–13): verbatim, same $\eta_n^2(d,\delta)$. (I also checked the constant against the cited
+  inequality: $4\,\mathsf S(2n)e^{-n\epsilon^2/4}\le\delta$ with $\mathsf S(2n)\le p^d(2n+1)^{2(d+1)}$ gives this
+  $\eta_n^2$.)
+- Setting (l.44–51): the source's law, with unit noise (R3). Two support symbols, as ruled: the population size
+  $\sz=\abs{\supp\bstar}$ and the retained size $r=\abs{R\cap\supp\bstar}\le\sz$; "in (C), (ND) and $m_n(t)$ the true
+  model is $\supp\vartheta^*$ and its size is $r$" is the source's sentence with the symbol named.
+- `prop:B-contract` (l.53–75): the source's "Moreover" clause is now the statement: $c_{\rm ct}=\frac12$,
+  $C'_{\rm ct}=33$, $C_{\rm ct}=(C_X^2+C_X/2+1+C_T)^{1/2}$, $C_T=4[34(A+7)+8]$, $M_{\rm ct}=M_X$, $n_{\rm ct}=n_X$ at
+  $\bar s=\sz$ and $(A,\mathsf B,\mathsf B',\min\{c_D,1\})$: the values of A0d l.140–142 and A0i l.733–735, 801–802.
+  Range $M_{\rm ct}\log n\le t\le\sqrt n$. Display `eq:B-contract`: verbatim, centred at the population $\sz$ (A0d
+  l.125, 136). The four events and their probabilities, the good-event clause, "$t\ge16$": verbatim. General
+  $\sigma_*^2$ and $\kappa_0$ are cut (R3 lifted); no surviving text cites them (only A0f and §A.2 cited this
+  proposition, and both are replaced).
+
+**(ii) Proof, step by step.** Transfer: traces, relative deviations ($N=2n$), all real parameters, integration: all
+present; the bound variable $r$ is renamed $\tau$ and nothing else. Proposition: constants and events
+($j_t$, $d_{\rm tr}=\min\{p,2\sz+j_t\}$, $\mathcal E^{\rm tr}_t$, $\mathcal E^{\rm int}_t$); the fixed design given
+the design ($\yr$ decomposition, `lem:B-score`(e), (h), $\mathcal U_t$, $\mathcal E^{\rm post}_t$); measurability on
+the strata of retained sets, Tonelli, Fubini; the pointwise bound; the bound on the good event; the probability bound
+($e^{-t}+2e^{-t}+2e^{-t/2}$, $3e^{-t}\le e^{-t/2}$): all present, same events, same constants, same order. Checked in
+particular:
+- l.109–112: $\abs S\le r+j_t$ and $\abs{\supp u}\le\min\{p,\abs S+\sz\}\le\min\{p,r+j_t+\sz\}\le d_{\rm tr}$. Correct,
+  and it is here that both symbols are needed ($u$ may be nonzero on removed columns of $\supp\bstar$).
+- l.113–116: transfer at $c=4$ gives $\frac2n\sum\min\{1,\Delta_i^2/4\}+\eta_n^2\le\frac1{2n}\sum\Delta_i^2+\eta_n^2$.
+- l.118–122: $\eta_n^2\le\frac4n\{(A+4)d_{\rm tr}\log n+4\log n+2t\}\le\frac4n\{34(A+4)+3\}t\le C_Tt/n$;
+  $(2\sz+1)\log n\le2t$ holds because $M_X\ge\max\{16,(A+1)\sz\}$.
+- l.126–129: $\abs S\le r+j_t\le\sz+33t/\log n$; $d_H^2\le(C_X^2+1+C_X/2+C_T)t/n$. This is the old
+  `A1:lem:support` and the size part of `A1:lem:joint`, in one sentence. It holds on data sets with
+  $2\le p_{\rm ret}<p$ as well.
+- l.98–99: "which is $\P_e$-null for each such design" is new and true (the response is constant only if
+  $\varepsilon$ lies on an affine line); it is what lets $\mathcal E^{\rm post}_t$ include "the response is not
+  constant" at no cost. The source used it silently.
+- The pointwise step is one isolated paragraph (l.107–124) and the next paragraph uses only its last sentence, as
+  ruling 6 asks.
+
+**(iii) Cuts.** General noise variance (A0i l.805–812), general $\kappa_0$: R3. Remark after the statement (A0d
+l.156–158): tangent. Second definition of $\mathcal E^{\rm int}_t$: duplicate. Nothing downstream breaks.
+
+**(iv) Notes' table (20 rows):** true row by row.
+
+**(v) Clarity:** better than the source ($r$ against $\sz$; the constants in the statement).
+
+**Optional clarification B3-F1** (`T1_contraction.tex` l.49–50; the writer's doubt 2). The source never says with
+which $p$ the cutoff and (ND) are formed on a design that has lost columns. The proof applies the fixed-design lemma to
+the retained design, so they are formed with its number of columns. To say so, replace "and its size is $r$;" by
+"and its size is $r$, and $p$, $K$ are those of the retained design ($p_{\mathrm{ret}}$ and
+$\min(p_{\mathrm{ret}},\lfloor n/2\rfloor)$);". Theorem 1 uses the conditions only on $\mathcal E_1$, where
+$p_{\mathrm{ret}}=p$ and $r=\sz$, so nothing depends on this.
+
+**`T1_alt_E2.tex` (alternate pointwise paragraph, not counted).**
+- Mathematics: CORRECT. On $\mathcal E_1$ all columns are retained and $r=\sz$. A draw outside $\mathcal U_t$ has
+  $\abs S\le\sz+j_t\le m_n(t)$ (the deterministic part of (2c): $32/\log n\le3/\log2$, $\abs S\le K$). For
+  $t\le M\log n$, $\abs{\supp u}\le\min\{p,\sz+m_n(t)\}\le\min\{p,s+m_n(M\log n)\}\le q_n(M)$ by `prop:B-conc`(g).
+  With $a'=a+u^\top\E x$, $w_j=u_j\sd(x_j)$: $\E_x\Delta^2=a'^2+\Var(w^\top\zeta)\le\frac2n\sum_i\Delta(x_i)^2$ on
+  $\mathcal E_2(q_n(M))$, whose definition quantifies over every $a$ and every $q$-sparse $w$. Then
+  $\E_x\min\{1,\Delta^2/4\}\le\frac1{2n}\sum_i\Delta_i^2$ and `lem:B-hell`(b). Each inequality closes.
+- Its list of what else would change (header l.4–13): right on (2) the event and the remainder, (3) what leaves the
+  proof, (4) Theorem 1's union bound and the check $t\le M\log n$. Two corrections:
+  1. Item (1) says the proposition "gains A4 at the window". That is needed only if the bound on
+     $\P\{\mathcal E_{\rm des}(q_n(M))^c\}$ is stated inside the proposition. If the probability stays in the
+     remainder, as item (2) writes it, the proposition needs only positive finite variances (to define $\zeta$),
+     $\sz\le s$ and the level $M$ with $t\le M\log n$; its constants do not change and nothing depends on $L$ or $M$.
+     Items (1) and (2) should describe the same one of the two versions.
+  2. Missing from the list: in `T1_thm1.tex` the event $\mathcal T_{1,t}$ disappears from the names (l.32), from
+     $\mathcal G$ (l.116) and from the union bound (l.134–135; $2e^{-t}+2e^{-t/2}\le3e^{-t/2}$ still, so ($\alpha$),
+     ($\beta$) and $n_0(M)$ are unchanged); the sentence "an arbitrary law $\Px$" of the setting changes; the three
+     citations of the transfer lemma leave the bibliography and the introduction of the section that names them; the
+     Lean transfer chain is dropped (the signed Lean statements are existential in $c_H$, $M_0$, $C_1$, so they stand).
+
+### B2. `T1_thm1.tex` (222 lines): **PASS WITH FIXES**
+
+Sources: `A1_thm1.tex` l.1–455; `A0f_proof_D.tex`; the statement at `A0a_setting.tex` l.75–90. Frozen statement:
+`Theory_work/Dept/t1/THM1.md` Part A. Read together with `T1_contraction.tex`, `T1_core.tex` and the items of
+`T1_design.tex` and `T1_scale_hell.tex` that it cites.
+
+**Does the theorem follow? Yes.** Point by point:
+
+| Point | Where | Check |
+|---|---|---|
+| Failure convention | l.17–19, 24–28 | A data set without a defined posterior is in $\mathfrak F_n$; display (1) is $P^*(\mathfrak F_n)\le n^{-c_HM}$. As signed (§1.1) |
+| Centre of the size clause | l.29–31, 99–102 | The bad set of `eq:B-contract` is centred at the population $s_0$ (A0d l.125, 136; `T1_contraction.tex` l.61), so $B_n$ **is** that set at the constants of the theorem: no inclusion is needed. The passage to the retained size is inside the proposition ($\abs S\le r+j_t\le\sz+33t/\log n$). **Steps 3 and 5 close under this reading on data sets with $2\le p_{\rm ret}<p$**: on the good event the bound holds for them too, and in Step 5 they are in $\mathcal E_1^c\subseteq\mathcal E^{+c}$ anyway (l.137–140) |
+| Constants at $\bar s=s$ | l.39–50 | $C_X$ has no $\bar s$; $M_X$, $n_X$ are nondecreasing in $\bar s$ (Part A, §A.1). So $C_\star=\max_kC^{(k)}$, $M_{0\star}=\max_kM_0^{(k)}$, $n_{0\star}=\max_kn_0^{(k)}$: the numbers of `A1_thm1.tex` l.157–158. For a law with $s_0=k\le s$ the proposition at its own $\bar s=k$ has the same $C_{\rm ct}$ and a wider range of $(n,t)$, so it holds on the range used here |
+| $c_H$, $M_0$, $C_1$; $n_0^{\rm A}$, $n_0(M)$ | l.51–62 | Equal to `A1_thm1.tex` l.163–173 and to signed note 2: $n_0(M)=\max\{n_0^{\rm A},n_{C_qM+1},n_M\}$, $n_0^{\rm A}$ a function of the constants (it contains 3 and $2s$) |
+| Dependence | l.64–68 | $M_E$, $M_C$, $c_D$ are functions of $(c_\psi,\bar\kappa)$; the proposition's constants are functions of $(\bar s,A,\mathsf B,\mathsf B',c_D)$; so $c_H$, $M_0$, $C_1$ depend on $(s,A,c_\psi,\bar\kappa)$ only, and $L$ enters $n_B$, $n_R$ only. As signed (§1.2) |
+| $t=M\log n/C_\star^2$, arithmetic | l.70–74, 95–97 | $C_\star\sqrt{t/n}=\epsilon_n$; $33t/\log n=C_1M$; $e^{-t/2}=n^{-2c_HM}$; $M_{0\star}\log n\le t\le M\log n\le\sqrt n$; $t\ge16$ |
+| Step 1 (scale) | l.85–93 | `lem:B-scale`(d), (f) at $\mathsf E=[0,\epsilon_n]\subseteq[0,1]$, $\mathcal S=\{\abs S\le s_0+C_1M\}$, complement; $\mathfrak F_n$ is the same set of data sets; (e) keeps A1–A6 with the same constants and onsets; $\mathcal E_0$ unchanged |
+| Step 4 (design event) | l.104–114 | Hypotheses of `lem:B-des` at $q=q_n(M)$ listed one by one; $P^*(\mathcal E^{+c})\le5n^Ae^{-c_2n/L^4}$; $\mathcal E^+\subseteq G_t$ through (i), (iv), (v)(W) with $0\le t\le M\log n$ |
+| All of the old `lem:B-D-exc` | l.116–140 | (a): l.111, 138; (b): display `T1s:null` with the source's proof (affine line, density, Fubini); (c2): the inclusion at l.128–131; (c3): the union bound at l.132–136 with the design failure counted once; (c1): l.137–140 |
+| Union bound | l.133–136 | $\mathfrak F_n\subseteq\mathcal E^{+c}\cup\mathcal T_{1,t}^c\cup\mathcal I_t^c\cup(G_t\cap\mathcal H_t^c)\cup\mathcal N$: the set identity uses $G_t^c\subseteq\mathcal E^{+c}$; the sum is $P^*(\mathcal E^{+c})+e^{-t}+2e^{-t}+2e^{-t/2}+0$, the source's terms in the source's order |
+| ($\alpha$), ($\beta$) | l.141–146 | The source's two inequalities, with $\lceil6^{1/c_H}\rceil$ and $n_R(A,L,c_H)$ |
+| Note 3 | `T1s:density`, l.151–165 | Each clause alone, same $c_H$, $M_0$, $n_0(M)$, exceptional set inside $\mathfrak F_n$. As signed; it replaces the older proposition as a consequence |
+| Note 5 | `A1:lem:uniq`, l.167–187 | Statement and proof of the source; "so $s_0$ is a feature of the law" moved into the statement, as the signed note says it |
+| Note 8 | l.189–195 | Borel–Cantelli applied to the measurable events of Step 5 that contain $\mathfrak F_n$ (cleaner than the source's "measurable cover"); covers both clauses |
+| Corollary 2(i) | l.197–222 | Unique target from nonsingular $\Var(x_{\Cc})$; (a)–(d) with their one-line reasons; outer probability through the preimage; constants at $s_{\Cc}$, onset of the candidate A4, A5, $C_q$ at $s_{\Cc}$; $C_1$ free of $L$. As signed (§1.3). No pointer to the removed `lem:B-red` |
+
+**(ii) Nothing replaced.** Same skeleton (Steps 0–5), same events, same union bound. What is gone is restatement:
+(I-1)–(I-7), (R-a)–(R-d), `A1:lem:support`, `A1:lem:joint`, `prop:B-D-explicit`, the larger convention $F_n^+$, the
+uniformity remark, the where-used table. `A1:lem:joint` is not lost: its content is the proposition's "bound on the
+good event" (`T1_contraction.tex` l.126–131), now with the size clause in the conclusion.
+
+**The `\todo` of `A1_thm1.tex` l.119 (HQ's condition): closed.** The restated forms no longer exist; what they
+restated agrees with §A.1: $M_0^{(k)}\ge\max\{16,(A+1)k\}$ is $M_X$ at $\bar s=k$; the pointwise bound is
+`lem:B-hell`(a), then the transfer at $c=4$, then `lem:B-hell`(b); 33 is $C'_{\rm ct}$.
+
+**(iv) Notes' tables:** (a) true row by row (25 rows); (g), the fate of every outside reference, agrees with my own
+scan of `jrssb_draft`. The symbol table has the row $r\leftrightarrow s_0^{\rm ret}$, which the transliteration needs.
+
+**(v) Clarity:** better than the source.
+
+**Fix B2-F1 (required, small).** `T1_thm1.tex` l.96–97. The source checks that the law is in the proposition's setting
+(A0f l.143: "Assumptions A1–A3 give the setting of Proposition `prop:B-contract`"); the new Step 2 does not. Replace
+"So Proposition~\ref{prop:B-contract} applies at $(n,t)$ with the constants of Section~\ref{A1:sec:const}."
+by
+"By A1--A3 the unit-noise law is of the form of Proposition~\ref{prop:B-contract} (i.i.d.\ rows, normal noise
+independent of the design, $p\le n^A$), with $s_0\le s$. So the proposition applies at $(n,t)$ with the constants of
+Section~\ref{A1:sec:const}."
+
+**Notes for the port (not defects).**
+- The labels dropped with A0f and the older statement (`thm:th-dist`, `sec:B-proof-D`, `eq:B-D-constants`) are still
+  cited from `A0_preliminaries.tex`, `A0a`, `A0b`, `A0c` l.289, `A0d`, `A0e`: the redirects of notes §(g) must land in
+  the same commit.
+- `T1_thm1.tex` says $s_0^{\rm ret}$ where `T1_contraction.tex` says $r$: one symbol after the transliteration.
