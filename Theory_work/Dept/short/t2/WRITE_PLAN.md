@@ -15,7 +15,7 @@ merge, from our edit lists. The Lean code is written by the Lean Dept from our h
   alternative = signed B.1(iv)/B.2).
 
 - **(B.1) for a general window** (accepted request from Cor 2G, via the manager): state identity (B.1) as a displayed
-  item for every integer $q\ge1$: on $\mathcal E_1\cap\mathcal E_2(q)$, $u^	op G_Tu\gerac n4\lambda_{\min}(\Gamma_T)\|u\|^2$ for
+  item for every integer $q\ge1$: on $\mathcal E_1\cap\mathcal E_2(q)$, $u^\top G_Tu\ge\frac n4\lambda_{\min}(\Gamma_T)\|u\|^2$ for
   $1\le|T|\le q$. Derivation as signed (THM2.md l.398–403) with $q$ for $q_n$; Lemma B.5 uses it at $q=q_n$.
 
 ## Wave W1 (writing; 3 seats)
