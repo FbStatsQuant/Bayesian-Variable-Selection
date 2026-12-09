@@ -5,6 +5,7 @@ import SmcBvs.Dist.Dist1.Meas
 import SmcBvs.Dist.Dist1.Noise
 import SmcBvs.Dist.Dist1.Numeric
 import SmcBvs.Dist.Dist1.Pointwise
+import SmcBvs.ThmD.E2Raw
 
 /-!
 # DIST-1, display (1.1), in the good-event form used by PROOF.md (W3-DIST `lemmas/DIST12.md` §D.0–D.5)
