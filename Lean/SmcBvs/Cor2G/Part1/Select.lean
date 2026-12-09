@@ -1743,9 +1743,9 @@ lemma upsTerm_nonneg (I : P1SelAt pp n p S0 m μ bj varw) (hv : pp.Valid) (D : D
 lemma Ups_nonneg (I : P1SelAt pp n p S0 m μ bj varw) (hv : pp.Valid) (j1 : ℕ) (D : Data n p) :
     0 ≤ Ups I j1 D := sum_nonneg fun J _ => upsTerm_nonneg I hv D J
 
+set_option maxHeartbeats 800000 in
 /-- **Lemma 3.2 (one superset).** On `𝒢_n`, for `1 ≤ |J| = j ≤ j̄`:
 `BF_J = ℓ(S₀ ∪ J)/ℓ(S₀) ≤ a_j e^{‖W_J‖²/2} 1{‖W_J‖² ≤ ϰ̄_n τ_j}`. -/
-set_option maxHeartbeats 800000 in
 lemma lem3_2 (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S0 m μ bj varw)
     {D : Data n p} (hD : D ∈ Gn I) {J : Finset (Fin p)} (hJ : J ∈ supJ p S0 m 0) :
     I.ell D (S0 ∪ J) / I.ell D S0 ≤ upsTerm I D J := by
@@ -2023,6 +2023,7 @@ lemma log_CqrN_le : Real.log (Cq pp * rNKappa n p pp.vk) ≤ Real.log (1 / 4) :=
   rw [hln] at h2
   nlinarith
 
+set_option maxHeartbeats 1600000 in
 /-- **Lemma 3.3(b).** `q_n^{1/λ_n} ≤ C_q r_{n,ϰ}` and `q_n ≤ 1/2` (keeping `p` general, `2 ≤ p ≤ n^A`). -/
 lemma lem3_3b : qn pp p n ^ (1 / lam pp n) ≤ Cq pp * rNKappa n p pp.vk ∧ qn pp p n ≤ 1 / 2 := by
   have hN := hS.nII
@@ -2111,12 +2112,18 @@ lemma lem3_3b : qn pp p n ^ (1 / lam pp n) ≤ Cq pp * rNKappa n p pp.vk ∧ qn 
     rw [one_div, Real.log_inv]
     have hb2 : Real.log (qn pp p n) = lam pp n * (1 / lam pp n * Real.log (qn pp p n)) := by field_simp <;> ring
     rw [hb2]
-    have : lam pp n * (1 / lam pp n * Real.log (qn pp p n)) ≤ lam pp n * Real.log (Cq pp * rNKappa n p pp.vk) :=
+    have hs1 : lam pp n * (1 / lam pp n * Real.log (qn pp p n)) ≤ lam pp n * Real.log (Cq pp * rNKappa n p pp.vk) :=
       mul_le_mul_of_nonneg_left hb1 hlam0.le
     rw [hlog4] at hc4
-    have : lam pp n * Real.log (Cq pp * rNKappa n p pp.vk) ≤ lam pp n * (-2 * Real.log 2) :=
+    have hs2 : lam pp n * Real.log (Cq pp * rNKappa n p pp.vk) ≤ lam pp n * (-2 * Real.log 2) :=
       mul_le_mul_of_nonneg_left hc4 hlam0.le
-    nlinarith
+    have hlog2pos : 0 < Real.log 2 := Real.log_pos (by norm_num)
+    have hs3 : lam pp n * (-2 * Real.log 2) ≤ -Real.log 2 := by
+      have hm : 0 ≤ (lam pp n - 1 / 2) * Real.log 2 :=
+        mul_nonneg (sub_nonneg.2 hlamh) hlog2pos.le
+      have hexp : lam pp n * (-2 * Real.log 2) = -2 * ((lam pp n - 1 / 2) * Real.log 2) - Real.log 2 := by ring
+      rw [hexp]; linarith
+    exact le_trans (le_trans hs1 hs2) hs3
   exact (Real.log_le_log_iff hq (by norm_num)).mp hlq2
 
 lemma CqrN_le : Cq pp * rNKappa n p pp.vk ≤ 1 / 4 := by
