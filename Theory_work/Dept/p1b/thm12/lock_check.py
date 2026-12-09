@@ -179,6 +179,13 @@ for lab in protected:
         continue
     a = statement_block(old_txt[defined_old[lab]], lab)
     b = statement_block(new_txt[defined_new[lab]], lab)
+    if a != b and lab == "A2:weights":
+        # Theory manager 2026-12-09: item (d) may be removed in commit 2 (cited only by the superseded signed
+        # THM2.md Part C); the label, the opening and (a)-(c) must stay verbatim.
+        a_wo_d = re.sub(r"\\item\[\(d\)\].*?(?=\\end\{itemize\})", "", a)
+        if " ".join(a_wo_d.split()) == " ".join(b.split()):
+            print("NOTE 2d: A2:weights item (d) removed as approved; label, opening and (a)-(c) verbatim")
+            continue
     if a != b and lab in ("lem:B-des", "prop:B-conc"):
         pa, pb = des_part(a), des_part(b)
         if pa is not None and pb is not None:
