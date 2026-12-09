@@ -45,3 +45,8 @@ Commit rule: zero-Lean changes land after the manager's OK. Lean-impacting chang
   - labelled displays are identical;
   - the names in `tools/lean_cited.txt` are kept. This is a conservative grep-derived list, to be replaced by the Lean Dept's list.
 - The checker was tested: it catches a lemma edit and a removed label.
+- ~17:4x: Lean Dept note (via the Theory manager):
+  - the Thm 4 Lean lead will send its lock list and an EARLY HAND-OFF DRAFT on origin/lean/thm4 (for example `Lean/tasks/THM4/THEORY_HANDOFF.md`); we lock-check against it once it lands;
+  - also locked: `thm:smc` and its items as frozen at 8b11d70b; `thm:bridge`, `cor:visit`, `rem:search`, `tab:smc-rows`; conditions D, I1–I5, S1–S5, P3 and P4;
+  - all of these live outside A6, so the out-of-scope file check guards them; A6's mentions of the condition names stay;
+  - any edit that moves anything on a list is FLAGGED to the Theory manager BEFORE committing.
