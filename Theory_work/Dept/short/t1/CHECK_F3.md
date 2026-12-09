@@ -8,8 +8,8 @@ part is finished. Status line per part at its head.
 | A | tex core `A0i_cited_proofs.tex` l.402–683 on its merits, at $\kappa_0=\frac12$ | **CORRECT** (no error, no gap that affects the result; one cosmetic remark) |
 | C | removal of the older misspecification branch, commit `a3d846e9` | **PASS** (one optional wording fix, C-F1; nothing blocks a rebase on it) |
 | B1 | `tex/T1_core.tex` against A0d l.18–25, 48–73 and A0i l.141–160, 402–683 | **PASS WITH FIXES** (1 small required fix, 1 optional, notes stale on one label; a port condition) |
-| B2 | `tex/T1_thm1.tex` | pending |
-| B3 | `tex/T1_contraction.tex` (+ `T1_alt_E2.tex`) | pending |
+| B2 | `tex/T1_thm1.tex` against `A1_thm1.tex` l.1–455, `A0f_proof_D.tex`, THM1.md Part A | **PASS WITH FIXES** (1 small required fix; the theorem, notes 3, 5, 8 and Cor 2(i) follow as signed) |
+| B3 | `tex/T1_contraction.tex` against A0d l.123–158, A0i l.684–813; `T1_alt_E2.tex` | **PASS** (1 optional clarification); alternate paragraph: mathematics CORRECT, its list needs 2 corrections |
 | B4 | `tex/T1_design.tex` | pending |
 | B5 | `tex/T1_scale_hell.tex` | pending |
 
