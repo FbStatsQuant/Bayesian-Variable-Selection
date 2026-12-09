@@ -56,6 +56,7 @@ import SmcBvs.Thm4.AbstractCltCore
 import SmcBvs.Thm4.RandomCalibCore
 import SmcBvs.Thm4.PosteriorOrderCore
 import SmcBvs.Thm4.WorstCaseCore
+import SmcBvs.Thm4.WorstCase
 import SmcBvs.Thm4.Positive
 import SmcBvs.Thm4.AbstractStreamCore
 import SmcBvs.Thm4.AbstractFeynmanKac
