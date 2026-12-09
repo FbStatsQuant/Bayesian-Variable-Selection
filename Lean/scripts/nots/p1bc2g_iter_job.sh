@@ -5,6 +5,7 @@
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=64G
+#SBATCH --exclude=bc12u33n[1-4]
 #SBATCH --time=04:00:00
 #SBATCH --output=/scratch/fb31/smc_lean/logs/p1bc2g-iter-%j.slurm.out
 # SMC Lean P1B-Cor2G: WARM iteration job (development only; the FINAL gate uses a cold job). Adapted from cor3_iter_job.sh.
@@ -14,7 +15,8 @@
 # Mathlib would rebuild. The staging dir is deleted on exit.
 #
 # Submit (login node):
-#   /scratch/fb31/smc_lean/nots_submit.sh /scratch/fb31/smc_lean/p1bc2g_iter_job.sh p1b_cor2g <sha> [idle_seconds] [warm_target]
+#   /scratch/fb31/smc_lean/nots_submit.sh /scratch/fb31/smc_lean/p1bc2g_iter_job.sh p1b_cor2g <sha> [idle_seconds] [warm_target] [queue_suffix]
+#   (queue dir = $SMC_LEAN/p1bc2g_iter[_<queue_suffix>]; one job per queue dir)
 # Request <name> (login node), files in $SMC_LEAN/p1bc2g_iter/req/:
 #   <name>.tar   optional overlay, paths relative to Lean/: only SmcBvs/Cor2G/Part1/<File>.lean
 #   <name>.req   written LAST; lines  SHA=<sha|empty>  and  TARGETS=<lake targets | CHECK [--allow-sorry]>
@@ -25,7 +27,8 @@
 SRC_CO="${1:?usage}"; WANT="${2:?usage}"; IDLE_MAX="${3:-2400}"; WARM="${4:-SmcBvs.Cor2G.Proof}"
 source /scratch/fb31/smc_lean/env.sh
 J=${SLURM_JOB_ID:-nojob}
-Q="$SMC_LEAN/p1bc2g_iter"; mkdir -p "$Q/req" "$Q/out" "$Q/done"
+QSUF="${5:-}"; [[ "$QSUF" =~ ^[A-Za-z0-9]*$ ]] || { echo "bad queue suffix"; exit 2; }
+Q="$SMC_LEAN/p1bc2g_iter${QSUF:+_$QSUF}"; mkdir -p "$Q/req" "$Q/out" "$Q/done"
 LOG="$SMC_LEAN/logs/p1bc2g-iter-$J.out"
 exec > "$LOG" 2>&1
 echo "p1bc2g_iter_job: src $SRC_CO want $WANT idle_max $IDLE_MAX job $J host $(hostname) cpus $(nproc) start $(date -Is)"

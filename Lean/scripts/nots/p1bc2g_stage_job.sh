@@ -5,6 +5,7 @@
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=64G
+#SBATCH --exclude=bc12u33n[1-4]
 #SBATCH --time=02:00:00
 #SBATCH --output=/scratch/fb31/smc_lean/logs/p1bc2g-%j.slurm.out
 # SMC Lean P1B-Cor2G: staged offline build of explicit targets on node-local /tmp.
