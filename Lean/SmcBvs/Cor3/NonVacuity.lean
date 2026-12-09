@@ -40,20 +40,17 @@ abbrev I8 := Fin 2 × Fin 2 × Fin 2
 def rad (a : Fin 2) : ℝ := if a = 0 then 1 else -1
 
 lemma rad_zero : rad 0 = 1 := by
-  first
-  | exact if_pos rfl
-  | simp [rad]
+  simp [rad]
 
 lemma rad_one : rad 1 = -1 := by
-  first
-  | exact if_neg (by decide)
-  | simp [rad]
+  simp [rad]
 
 /-- A sum over the eight sign patterns, written out. -/
 lemma sum8 (f : I8 → ℝ) :
     ∑ s, f s = f (0, 0, 0) + f (0, 0, 1) + f (0, 1, 0) + f (0, 1, 1) +
       f (1, 0, 0) + f (1, 0, 1) + f (1, 1, 0) + f (1, 1, 1) := by
-  simp only [Fintype.sum_prod_type, Fin.sum_univ_two] <;> ring
+  simp only [Fintype.sum_prod_type, Fin.sum_univ_two]
+  ring
 
 /-- The uniform law on the eight points `pt s`, `s ∈ I8`: `∑_s 8⁻¹ δ_{pt s}`. -/
 def law8 (pt : I8 → (Fin 2 → ℝ) × ℝ) : Measure ((Fin 2 → ℝ) × ℝ) :=
@@ -213,8 +210,8 @@ def seqZ : ℕ → (ℕ → (Fin 2 → ℝ) × ℝ) → (Fin 2 → ℝ) × ℝ :
 
 /-- **A8(a)** for the Rademacher rows, for every `κ`. -/
 theorem fixedCandA8a_K (κ : ℝ) : FixedCandA8a 2 (lawK κ) (seqP κ) seqZ := by
-  haveI : IsProbabilityMeasure (lawK κ) := lawK_prob κ
-  haveI : ∀ _ : ℕ, IsProbabilityMeasure (lawK κ) := fun _ => lawK_prob κ
+  have : IsProbabilityMeasure (lawK κ) := lawK_prob κ
+  have : ∀ _ : ℕ, IsProbabilityMeasure (lawK κ) := fun _ => lawK_prob κ
   have hP : IsProbabilityMeasure (seqP κ) := by
     unfold seqP
     infer_instance
@@ -300,22 +297,26 @@ theorem cor3_ov_witness :
     (∀ Cβ : ℝ, ∃ nβ : ℕ, ∀ n : ℕ, nβ ≤ n → BetaMinAt trOV 1 Cβ n) ∧
     (∀ L cψ : ℝ, 1 ≤ L → 0 < cψ → ∀ c : ℝ, 0 < c → ∃ nc : ℕ, ∀ n : ℕ, nc ≤ n →
       SubGaussianAt trOV L c n ∧ NoNearCollinearityAt trOV cψ c n) ∧
-    (∀ n : ℕ, trOV.β n 0 = 3 / 2 ∧ trOV.β n 1 = 0) ∧ (∀ n : ℕ, trOV.β n 0 ≠ 1) ∧
+    (∀ n : ℕ, trOV.β n ⟨0, by show 0 < 2; decide⟩ = 3 / 2 ∧
+      trOV.β n ⟨1, by show 1 < 2; decide⟩ = 0) ∧
+    (∀ n : ℕ, trOV.β n ⟨0, by show 0 < 2; decide⟩ ≠ 1) ∧
     (∀ n : ℕ, trOV.σ n ^ 2 = 7 / 4) ∧ (∀ n : ℕ, 1 < trOV.σ n ^ 2) := by
   obtain ⟨hA9, hSp, hcard, hDim, hSG, hNC, hSNR, hFl, hβ⟩ := omitted_predictor_witness
-  have hb0 : ∀ n : ℕ, trOV.β n 0 = 3 / 2 := fun n => by
-    first
-    | rfl
-    | simp [trOV]
-  have hb1 : ∀ n : ℕ, trOV.β n 1 = 0 := fun n => by
-    first
-    | rfl
-    | simp [trOV]
+  have hb0 : ∀ n : ℕ, trOV.β n ⟨0, by show 0 < 2; decide⟩ = 3 / 2 := fun _ => by
+    change (if (⟨0, by decide⟩ : Fin 2) = 0 then (3 / 2 : ℝ) else 0) = 3 / 2
+    split_ifs with h
+    · rfl
+    · exact absurd (by decide : (⟨0, by decide⟩ : Fin 2) = 0) h
+  have hb1 : ∀ n : ℕ, trOV.β n ⟨1, by show 1 < 2; decide⟩ = 0 := fun _ => by
+    change (if (⟨1, by decide⟩ : Fin 2) = 0 then (3 / 2 : ℝ) else 0) = 0
+    split_ifs with h
+    · exact absurd (congrArg Fin.val h) (by decide)
+    · rfl
   have hσ : ∀ n : ℕ, trOV.σ n ^ 2 = 7 / 4 := fun n => by
     show (Real.sqrt 7 / 2) ^ 2 = 7 / 4
     rw [div_pow, Real.sq_sqrt (by norm_num)]
     norm_num
-  have hne : ∀ n : ℕ, trOV.β n 0 ≠ 1 := fun n => by
+  have hne : ∀ n : ℕ, trOV.β n ⟨0, by show 0 < 2; decide⟩ ≠ 1 := fun n => by
     rw [hb0 n]
     norm_num
   have hgt : ∀ n : ℕ, 1 < trOV.σ n ^ 2 := fun n => by
