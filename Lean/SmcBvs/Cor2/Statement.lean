@@ -154,6 +154,7 @@ theorem cor_many_select (sC : ℕ) (A L cψ κbar φ Cβ : ℝ) (hA : 1 ≤ A) (
         SmallSetFloor tr A φ →
         ∀ nβ : ℕ, (∀ n : ℕ, nβ ≤ n → BetaMinAt tr φ Cβ n) →
           ∀ n : ℕ, max (nWindow tr sC A L cψ) (max nβ nE) ≤ n →
+            Integrable (fun ω => lossExact tr n (DnC n ω)) (Pstar n) ∧
             (∫ ω, lossExact tr n (DnC n ω) ∂(Pstar n) ≤ CE * rN n) ∧
             OuterExpLE (Pstar n) (fun ω => ENNReal.ofReal (lossExact tr n (DnC n ω)))
               (ENNReal.ofReal (CE * rN n)) ∧

@@ -1,6 +1,6 @@
 # Checkpoint 1: Corollary 2 statement (Lean)
 
-**DRAFT for HQ fidelity review (not yet signed).** Task COR2, branch `lean/cor2`, base `9ae4b5eb` (W1-CP1 `claude-opus-5-5`, high).
+**SIGNED WITH CONDITIONS by HQ (2026-12-09), based on `bcb6d94d`** (Fable CP + Astra concurred; all 5 conditions satisfied in this commit; `Cor2/Statement.lean` frozen once compiled on NOTS). Task COR2, branch `lean/cor2`, base `9ae4b5eb` (W1-CP1 `claude-opus-5-5`, high).
 
 Signed texts:
 - `Theory_work/Dept/t3/THM3.md` Part A §1.3 (Corollary 2, (i) and (ii), and the `O_P` paragraph), §1.1 (setting:
@@ -37,7 +37,7 @@ Main theorems:
    window `c = C_q(s_𝒞, A) M + 1`. No `hL2`, `hvar` premises (they follow from A9′; see D-C2).
 3. `SmcBvs.cor_many_select` (`St:121`) — Corollary 2(ii), in the form of `thm_th_select` (`ThmS/Proof.lean:64`), items 1–4
    verbatim with `P n {D | …}` replaced by `Pstar n {ω | … DnC n ω …}`, `SelAssumptions` unfolded into the eight explicit
-   hypotheses (A9′ in place of A1, A10 in place of A2), and in item 4 a Bochner-integral clause added before the
+   hypotheses (A9′ in place of A1, A10 in place of A2), and in item 4 an `Integrable` + Bochner-integral clause added before the
    `OuterExpLE` clause (D-C3) and the tie rule `hpm : Ω n → Finset _` (D-C4).
 
 Hygiene: **zero `variable` blocks, zero hidden instances, zero `[Fact …]`, zero `universe` parameters** in `St`. Every outer
@@ -81,7 +81,7 @@ Lean paths under `Lean/SmcBvs/`.
 | 21 | M l.201–202: "If $J^\Cc_n=\emptyset$, then $\Pi(S\supseteq J^\Cc_n\mid\DnC)=1$ on every data set with a defined posterior" | item 2 (`St:142–143`): `∀ tr n (D : Data n (tr.p n)), Jsel tr φ Cβ n = ∅ → ¬ Exceptional D → postProb D (fun S _ _ => Jsel … ⊆ S) = 1` (every candidate data set, so every `DnC n ω`) | none |
 | 22 | M l.203–207 + l.218–222 (`O_P` in (b)): $n_\beta$ the index of candidate A7′(b) with this $C_\beta$; $1-\Pi(\SzC\mid\DnC)=\OP(r_n)$ from $n\ge\max\{n_{C_q+1},n_\beta,n'_\varepsilon\}$ | item 1, second conjunct (`St:137–140`): `∀ nβ, (∀ n ≥ nβ, BetaMinAt tr φ Cβ n) → ∀ n, max (nWindow …) (max nβ nε) ≤ n → Pstar n {Exc ∨ Kε r_n < 1 - postModel (DnC n ω) (tr.S0 n)} ≤ ε` | none (any valid `n_β`, as Thm 2) |
 | 23 | M l.208–211: $\max_{j\in\Cc}\abs{\PIP_j-\ind{j\in\SzC}}\le1-\Pi(\SzC\mid\DnC)$ on every data set with a defined posterior | item 3 (`St:145–146`): `∀ tr n D, ¬ Exceptional D → ∀ j, |pip D j - (if j ∈ tr.S0 n then 1 else 0)| ≤ 1 - postModel D (tr.S0 n)` | none |
-| 24 | M l.212–215: $C_E$, $n_E$ depending only on $(s_\Cc,A,L,c_\psi,\bar\kappa,\varphi,C_\beta)$; for $n\ge\max\{n_{C_q+1},n_\beta,n_E\}$: $\Es\{1-\Pi(\SzC\mid\DnC)\}\le C_Er_n$ and $\Ps(\HPM=\MPM=\SzC)\ge1-2C_Er_n$; T3 §1.1: loss 1 on data sets without a defined posterior | item 4 (`St:148–163`): `∃ CE nE` before the law; `(∫ ω, lossExact tr n (DnC n ω) ∂(Pstar n) ≤ CE * rN n) ∧ OuterExpLE (Pstar n) (ofReal ∘ lossExact ∘ DnC n) (ofReal (CE r_n)) ∧ ∀ hpm : Ω n → Finset _, (∀ ω, ¬ Exc → IsHPM (DnC n ω) (hpm ω)) → Pstar n {Exc ∨ hpm ω ≠ S₀^𝒞 ∨ mpm (DnC n ω) ≠ S₀^𝒞} ≤ 2 CE r_n`; `lossExact` = 1 on `Exceptional` (`ThmS/Statement.lean:102`) | `D-S1`, `D-S2`, **D-C3**, **D-C4** |
+| 24 | M l.212–215: $C_E$, $n_E$ depending only on $(s_\Cc,A,L,c_\psi,\bar\kappa,\varphi,C_\beta)$; for $n\ge\max\{n_{C_q+1},n_\beta,n_E\}$: $\Es\{1-\Pi(\SzC\mid\DnC)\}\le C_Er_n$ and $\Ps(\HPM=\MPM=\SzC)\ge1-2C_Er_n$; T3 §1.1: loss 1 on data sets without a defined posterior | item 4 (`St:148–164`): `∃ CE nE` before the law; `Integrable (fun ω => lossExact tr n (DnC n ω)) (Pstar n) ∧ (∫ ω, lossExact tr n (DnC n ω) ∂(Pstar n) ≤ CE * rN n) ∧ OuterExpLE (Pstar n) (ofReal ∘ lossExact ∘ DnC n) (ofReal (CE r_n)) ∧ ∀ hpm : Ω n → Finset _, (∀ ω, ¬ Exc → IsHPM (DnC n ω) (hpm ω)) → Pstar n {Exc ∨ hpm ω ≠ S₀^𝒞 ∨ mpm (DnC n ω) ≠ S₀^𝒞} ≤ 2 CE r_n`; `lossExact` = 1 on `Exceptional` (`ThmS/Statement.lean:102`) | `D-S1`, `D-S2`, **D-C3**, **D-C4** |
 | 25 | M l.218–222: $K_\varepsilon$, $n'_\varepsilon$ depending only on $\varepsilon$ and $(s_\Cc,A,L,c_\psi,\bar\kappa,\varphi,C_\beta)$; failure = no defined posterior or loss above $K_\varepsilon r_n$ | `∃ Kε nε` after `ε`, before `∀ (tr) (Q) (Ω) …` (`St:124–125`); `Exceptional (DnC n ω) ∨ Kε * rN n < loss` | none |
 | 26 | M l.222–224: $n_{C_q+1}$ the index from which candidate A4, A5 hold on sets of at most $(C_q+1)\log n$ candidates, $C_q$ at $s_\Cc$; $\PIP_j$, $\HPM$, $\MPM$ of $\Pi(\cdot\mid\DnC)$ | `nWindow tr sC A L cψ` (`ThmS/Statement.lean:57`); `pip`, `mpm`, `IsHPM`, `postModel` applied to `DnC n ω` | none |
 | 27 | M l.163: $t_{n,\Cc}:=\sqrt{\log(\abs\Cc\sqrt n)/n}$; $\Csel$, $C_q$ at $s=s_\Cc$; $r_n=\sqrt{\log n/n}$ | `tNp n (tr.p n)`, `Csel sC A`, `Cq sC A`, `rN n` (`ThmS/Statement.lean:48,51`) | none |
@@ -102,14 +102,15 @@ Inherited (signed at Thm 1 / Thm 2 CP1):
 New for Corollary 2 (none weakens the signed text):
 - **D-C1 (explicit probability space and candidate-data map).** The paper's $\Ps$ is the law of the full data and
   $\DnC$ is a function of it. Lean quantifies over any sample spaces `Ω n` with σ-algebras `[∀ n, MeasurableSpace (Ω n)]`,
-  measures `Pstar n`, and measurable maps `DnC n : Ω n → Data n (tr.p n)` whose law is `Q n ^ n` (`law`). The full-data
-  reading is the instance `Ω n := Data n p_full`, `Pstar n :=` the full-data law, `DnC n := candProjectData (C n)`
-  (`St:42`) with `C n : Fin |𝒞_n| ↪ Fin p_full` deterministic. Since every event and loss in the conclusions is a
-  function of `DnC n ω` (Lemma `A3:R`(d)), the conclusions depend on `(Pstar n, DnC n)` only through the law of `DnC n`,
-  so the general form is equivalent to, and implies, the full-data form. `Ω` varies with `n` (no coupling across `n` is
-  needed: every conclusion is a statement at a single `n`, as in Thms 1–2). "Fixed before the data are seen" is the
-  requirement that `tr`, `Q` are fixed functions of `n` and that the rows of `DnC n` are i.i.d. `Q n` (`law`); a
-  data-chosen candidate set generally violates `law` and is excluded (T3 note 9).
+  measures `Pstar n`, and arbitrary measurable maps `DnC n : Ω n → Data n (tr.p n)` whose law is `Q n ^ n` (`law`); the
+  product law alone does not certify how columns were chosen. The paper's fixed-before-data setting is recovered by
+  specialising `DnC n` to `candProjectData (C n)` (`St:42`) for a deterministic embedding `C n : Fin |𝒞_n| ↪ Fin p_full`,
+  with `Ω n := Data n p_full` and `Pstar n :=` the full-data law. Except possibly for an `ω`-dependent tie rule `hpm`,
+  every event and loss in the conclusions is a function of `DnC n ω` (Lemma `A3:R`(d)); and for an arbitrary tie rule
+  `hpm : Ω n → Finset (Fin (tr.p n))` (which need not factor through `DnC n`), its failure event is bounded via direct
+  inclusion in `{ω | 1 / 2 ≤ lossExact tr n (DnC n ω)}` + Markov (`A3_thm3.tex` l.733–747, giving `≤ 2 * CE * rN n` for
+  every tie rule including nonmeasurable ones), or equivalently via `D-C4`'s worst-maximiser reduction. `Ω` varies with
+  `n` (no coupling across `n` is needed: every conclusion is a statement at a single `n`, as in Thms 1–2).
 - **D-C2 (A9′ in primitive form, `CandGaussianResidual`).** The target `(α_𝒞, β^𝒞, σ_𝒞)` is carried by `tr`, and A9′ says:
   `y - tr.α n - x_𝒞ᵀ tr.β n ~ N(0, tr.σ n²)` independent of `x_𝒞` with `tr.σ n > 0`, `x_𝒞 ∈ L²`, `Var(x_𝒞)` nonsingular
   (`cov_nonsing` on `covMat`, the covariance under `tr.Px n = (Q n).map Prod.fst`). This is equivalent to A9′ with the
@@ -124,33 +125,38 @@ New for Corollary 2 (none weakens the signed text):
   `beff`. Consequences proved later (not hypotheses): `Q n = tr.rowLaw n`, `(Pstar n).map (DnC n) = tr.iidLaw n`,
   `GaussianLinearModel tr (fun n => tr.iidLaw n)`, `∀ n j, MemLp (x j) 2 (tr.Px n)` and `0 < tr.var n j` (the `hL2`, `hvar`
   premises of `thm_th_dist_window`; `var j = 0` would make row `j` of `covMat` zero).
-- **D-C3 (expectation in item 4: outer expectation and Bochner integral).** `E*{1 − Π(S₀^𝒞 ∣ D_n^𝒞)} ≤ C_E r_n` is stated
-  twice: `OuterExpLE` (D-S1; the faithful form, `∞`-safe) and the plain Bochner integral
-  `∫ ω, lossExact tr n (DnC n ω) ∂(Pstar n) ≤ CE * rN n`, as the paper's transfer line (`A3:sec-cor2ii`, "The transfer line for
-  the expectation") writes it. The Bochner clause alone would be weak (it is `0` for a non-integrable integrand), so it
-  is an addition, not a replacement; it follows from the `OuterExpLE` clause and `CE ≥ 0` (the loss is in `[0, 1]`), and
-  Lemma `A3:R`(d) (Borel loss, planned `measurable_lossExact`) makes the two coincide. Strictly more than Thm 2 states.
+- **D-C3 (expectation in item 4: outer expectation, integrability, and Bochner integral).** `E*{1 − Π(S₀^𝒞 ∣ D_n^𝒞)} ≤ C_E r_n`
+  is stated both via `OuterExpLE` (D-S1; `∞`-safe) and via `Integrable (fun ω => lossExact tr n (DnC n ω)) (Pstar n) ∧
+  (∫ ω, lossExact tr n (DnC n ω) ∂(Pstar n) ≤ CE * rN n)`, matching the paper's transfer line (`A3:sec-cor2ii`). Pairing
+  the Bochner bound with `Integrable` prevents vacuous satisfaction when the integrand is non-integrable. Note that
+  `thm_th_select` (`ThmS/Proof.lean:84`) does not export `0 ≤ CE`, so `Cor2/Proof.lean` witnesses `max CE 0` as the
+  common law-independent constant; integrability and the Bochner bound then follow from measurability of `lossExact`
+  (`TS.PD.meas_lossExact`, or `Psi3_gramHn` + `measurable_Psi3` + `measurable_gramHn`), `DnC_meas`, the `[0, 1]` bound,
+  and unit-mass `Pstar n` (`Pstar_prob`), via the real pushforward identity `integral_map` matching `A3:sec-cor2ii`.
+  Strictly more than Thm 2 states.
 - **D-C4 (tie rule on the sample space).** `hpm : Ω n → Finset (Fin (tr.p n))` may depend on `ω`, not only on `DnC n ω`
-  (a tie rule that uses extra randomness on `Ω n`). Stronger than D-S2 applied to the candidate data; it follows from
-  Thm 2's form by choosing, data set by data set, a maximiser different from `S₀^𝒞` whenever one exists.
+  (a tie rule that uses extra randomness on `Ω n`, and need not be measurable). Stronger than D-S2 applied to the
+  candidate data; it follows directly from inclusion in `{ω | 1 / 2 ≤ lossExact tr n (DnC n ω)}` + Markov (`A3_thm3.tex`
+  l.733–747, `Cor2/LemmaR.lean:hpm_mpm_of_outerExpLE`, covering all tie rules including nonmeasurable ones), or
+  equivalently by choosing, candidate data set by data set, a non-`S₀^𝒞` maximiser whenever one exists.
 
 ## 2. Scope and non-claims checklist (T3 §1.5 notes 6–9; Lemma `A3:R`(e))
 
 | Note / item | Source | Lean status |
 |---|---|---|
 | Note 6: one-paragraph proof (A9′ = A1 for the candidate data, A10 = A2 with $s=s_\Cc$, $2\le\abs\Cc\le n^A$ = A3; Cor 2 = Thms 1, 2 applied to the candidate problem) | T3 l.220–223, C.14 | Proof route, §4: `LemmaR` + black-box `thm_th_dist`, `thm_th_dist_window`, `thm_th_select`. Not a statement clause. |
-| Note 7: candidate A4, A5 follow from the full-design A4, A5; candidate A6 from full A1 + A6; candidate A7′ and A10 do not follow | T3 l.224–230; Lemma `A3:R`(e) (A3 l.592–595, proof l.616–667) | **Not in the statement**: the mains assume the candidate A4–A6, A7′, A10 directly, as the corollary does. (e) positive is optional `LemmaR` content (`cand_subg_of_full`, `cand_nec_of_full`, `cand_snr_of_full`); (e) negative is optional `Counterexamples.lean`. Neither is a main. |
+| Note 7: candidate A4, A5 follow from the full-design A4, A5; candidate A6 from full A1 + A6; candidate A7′ and A10 do not follow | T3 l.224–230; Lemma `A3:R`(e) (A3 l.592–595, proof l.616–656) | **Not in the statement**: the mains assume the candidate A4–A6, A7′, A10 directly, as the corollary does. (e) positive is in `Cor2/LemmaR.lean` (`full_to_cand_subGaussian`, `full_to_cand_noNearCollinearity`, `full_to_cand_boundedSNR`); (e) negative is in `Cor2/Counterexamples.lean`. Neither is a main. |
 | Note 8: $\Csel(s_\Cc,A)$ is Thm 2's sufficient, non-sharp constant; strict inequality | T3 l.231–234 | `hCβ : Csel sC A < Cβ` (strict), `Csel` is Thm 2's (`ThmS/Statement.lean:45`). No sharpness claim. |
 | Note 9.1: in (i), which candidates are selected / individual coefficients | T3 l.235 | Absent: `cor_many_dist{,_window}` conclude only the joint density-or-size event. |
 | Note 9.2: in (ii)(a), exclusion of the other candidates | T3 l.236 | Absent: item 1 (a) bounds `1 - Π(J ⊆ S)` and `1 - PIP_j` for `j ∈ J` only. |
 | Note 9.3: in (ii)(a), an expectation bound | T3 l.236 | Absent: `OuterExpLE` and `∫` appear only in item 4, which assumes the candidate A7′(b) (`BetaMinAt`), i.e. (ii)(b). |
 | Note 9.4: the null target $\SzC=\emptyset$ in (ii) (covered in (i)) | T3 l.237 | (ii) assumes `∀ n, 1 ≤ (tr.S0 n).card`; (i) has no such hypothesis (`sC = 0` allowed; §3 witness). |
 | Note 9.5: a bound uniform over all laws at a single $n$ | T3 l.237 | Absent: `n0` (i) is after the law; in (ii) the starting indices contain `nWindow tr …` and `nβ`, both law-dependent. Only `Kε, nε, CE, nE, cH, M0, C1, N` are law-free, as signed. |
-| Note 9.6: a candidate set chosen from the same data | T3 l.238 | Excluded: `tr`, `Q` are deterministic in `n` and `law` forces i.i.d. `Q n` rows (D-C1). |
+| Note 9.6: a candidate set chosen from the same data | T3 l.238 | Not claimed / outside the intended deterministic-embedding specialisation: `CandGaussianResidual` takes a measurable `DnC n` with i.i.d. product law `Q n ^ n`; the paper's fixed-before-data regime is recovered by specialising `DnC n := candProjectData (C n)` for deterministic `C n` (`D-C1`), whereas a data-chosen candidate set generally violates the i.i.d. product law. |
 | Note 9.7: a residual that is not normal or depends on the candidates | T3 l.239 | Excluded by `res_law`, `res_indep` (that is Theorem 3 / Corollary 2G). |
 | Note 9.8: Grünwald–van Ommen is related work only | T3 l.240 | No Lean content. |
-| Lemma `A3:R`(d) scope: every posterior quantity is a function of $\DnC$ alone; events $\{\DnC\in\mathcal B\}$, Borel losses | A3 l.584–591 | Built into the types: every event is `{ω \| P(DnC n ω)}` for a predicate `P` on candidate data; Borel-ness is not needed for the outer-measure form (D-S1) and is planned in `LemmaR` for the Bochner clause (D-C3). |
-| Lemma `A3:R`(e) scope: hypotheses that follow from the full model (not hypotheses of the corollary) | A3 l.592–595, l.616–667 | See note 7 row. |
+| Lemma `A3:R`(d) scope: every posterior quantity is a function of $\DnC$ alone; events $\{\DnC\in\mathcal B\}$, Borel losses | A3 l.584–591 | Built into the types: every event except possibly an `ω`-dependent tie rule `hpm` has the form `{ω \| P(DnC n ω)}` for a predicate `P` on candidate data; for an arbitrary `hpm : Ω n → Finset _`, the HPM/MPM failure event is contained in `{ω \| 1 / 2 ≤ lossExact tr n (DnC n ω)}` (`A3_thm3.tex` l.733–747), bounded by Markov (`≤ 2 * CE * rN n`). Borel-ness of `lossExact` gives `Integrable` and the Bochner bound (D-C3). |
+| Lemma `A3:R`(e) scope: hypotheses that follow from the full model (not hypotheses of the corollary) | A3 l.592–595, l.616–656 | See note 7 row. |
 
 ## 3. Explicit non-vacuity witnesses
 
@@ -174,20 +180,22 @@ jointly Gaussian, unit variances, `Corr(x₁, x₃) = ρ = 1/2`, `x₂` independ
   `NonVacuity.lean`).
 
 **W-NULL (null target; `cor_many_dist`, `cor_many_dist_window`, with `sC = 0`).** `(x₁, x₂, x₃)` i.i.d. `N(0, 1)`,
-`y = x₃ + ε`, `ε ~ N(0, 1)`, `𝒞 = {1, 2}`. Then `ε_𝒞 = x₃ + ε ~ N(0, 2)` independent of `x_𝒞`, `β^𝒞 = 0`, `σ_𝒞² = 2`,
+`y = x₃ + ε`, `ε ~ N(0, 1)` independent of `(x₁, x₂, x₃)`, `𝒞 = {1, 2}`. Then `ε_𝒞 = x₃ + ε ~ N(0, 2)` independent of `x_𝒞`, `β^𝒞 = 0`, `σ_𝒞² = 2`,
 `S₀^𝒞 = ∅`; A10 with `sC = 0`; candidate A4–A6 with `L = 1`, `cψ = 1`, any `κ̄ > 0` (`Var(0) = 0`). The size clause reads
 `|S| > C₁ M`, centred at `0` (M l.182). (ii) is not claimed here (note 9.4), consistent with its `1 ≤ |S₀^𝒞|` premise.
 
 ## 4. Proof plan (black-box reduction; same proof as the paper)
 
-1. **`Cor2/LemmaR.lean` — Lemma `A3:R`** (A3 l.574–667, `A1:sec:cor` items 1–2):
+1. **`Cor2/LemmaR.lean` — Lemma `A3:R`** (A3 l.574–657, `A1:sec:cor` items 1–2):
    (o) `CandGaussianResidual → CandidateProjection` (normal equations, `y ∈ L²`, uniqueness via `Cor2G/DetFacts.lean`);
    (a) `rowLaw_eq : Q n = tr.rowLaw n` (independence ⇒ `(Q n).map (fst, candRes) = Px ⊗ N(0, σ²)`, then the affine map back),
    `map_DnC_eq_iidLaw`, `toGaussianLinearModel : GaussianLinearModel tr (fun n => tr.iidLaw n)`;
-   `memLp_Px` and `var_pos` (from `x_memLp`, `Px_eq`, `cov_nonsing`) for `hL2`, `hvar`;
+   `px_memLp` and `var_pos` (from `x_memLp`, `Px_eq`, `cov_nonsing`) for `hL2`, `hvar`;
    (d) `Pstar n (DnC n ⁻¹' E) ≤ tr.iidLaw n E` (`Measure.le_map_apply`), the `OuterExpLE` transfer
-   (`g ∘ DnC n`, `lintegral_map`), the Bochner clause, and the tie-rule transfer (D-C4);
-   (e) optional positive inheritance of candidate A4, A5, A6.
+   (`g ∘ DnC n`, `lintegral_map`), `Integrable` and the Bochner clause (via `TS.PD.meas_lossExact` / `Psi3`, `[0, 1]` bound,
+   `Pstar_prob`, and `integral_map`), and the HPM/MPM tie-rule transfer via `{ω | 1 / 2 ≤ lossExact tr n (DnC n ω)}` +
+   Markov (`hpm_mpm_of_outerExpLE`);
+   (e) positive inheritance of candidate A4, A5, A6.
 2. **`Cor2/Proof.lean`** — the three mains with byte-identical CP1 headers: (i) from `thm_th_dist` / `thm_th_dist_window`
    at `s := sC` with `P := fun n => tr.iidLaw n` (`A3:sec-cor2i`, "nothing is re-proved"); (ii) from `thm_th_select` at
    `s := sC`, items 2–3 verbatim, items 1 and 4 by the transfers of (d) (`A3:sec-cor2ii` Steps 1–4).
