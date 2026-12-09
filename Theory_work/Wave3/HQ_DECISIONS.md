@@ -1247,3 +1247,8 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - **Originals frozen:** proof-thm1-original and proof-thm2-original (main b8f17549).
   - **Rules:** statements, assumptions, constants and rates are frozen (any trade-off goes to the owner); dependents (Thm 3, Cors, Thms 4–5, Lean) must not break; rigour first; branches dept/theory-t1-short and t2-short; Lean untouched (delta list only); no NOTS.
   - **Gates:** CP-A (plan, HQ signs) → CP-B (delivery, HQ + Fable + Astra sign) → merge → Writing updates the appendix.
+- 2026-12-08. **Shortening campaign, owner additions.**
+  - **Audit:** each team runs an explicit audit for redundancy, logic chains, dead weight and better tools, in both the paper and Lean versions; it is reported at CP-A.
+  - **Target:** the proofs reduced AS MUCH AS POSSIBLE; statements frozen.
+  - **Direction:** either way (Lean ↔ paper).
+  - **Pipeline:** the Theory teams own the shortened maths; after CP-B, the Lean Dept writes working Lean code (lean/thm{1,2}-short, check.sh final, CP3, freeze tags lean-thm{1,2}-short). Lean staffing: as many Opus/Sonnet CT agents as needed (owner), ramped in waves. NOTS stays at ≤2 jobs / 32 cores while BQTF has priority.
