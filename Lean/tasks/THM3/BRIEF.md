@@ -27,7 +27,7 @@ Branch: `lean/thm3` (seeded from `origin/lean/thm3` at `9ae4b5eb`, containing al
 - **Workers:** `delegate_task` via `claudeAgent_claude_third`, models `claude-opus-5-5` (CP1, LIL, hard lemmas), `claude-sonnet-5-5` (bulk), `claude-haiku-5-5` (audits/chores), `options: { effort: "high" }` (NEVER above `high`, NO `claudeAgent`, NO Fable). Ramp up in waves; editing workers get `isolation: "worktree"` on a dedicated `work/thm3-*` branch from `origin/lean/thm3`.
 - **Compute:** **NOTS ONLY** (`ssh nots`, `/scratch/fb31/smc_lean/`). Never use Owls.
   - Submit ONLY via `/scratch/fb31/smc_lean/nots_submit.sh` with job names `smclean-thm3-*` (never `smclean-w*`). Only lead submits.
-  - **Cap:** ≤ 1 job (16 cores) until manager clears the 13:00 Thm 1/2 verifiers (~13:45 CT); then ≤ 2 jobs.
+  - **Cap (updated 2026-12-09 12:12 CT):** ≤ 1 job (16 cores) until ~13:45 CT; after ~13:45 CT, with Thm 4 (`lean/thm4`) starting, the default split is ≤ 1 job per team (a 2nd job only if `squeue -u fb31 -h -o %j | grep -c smclean` ≤ 2 at submission and never blocking another team's single slot).
   - Environment: `source /scratch/fb31/smc_lean/env.sh` (`ELAN_HOME=/scratch/fb31/smc_lean/elan2`, never `elan/`).
   - Offline: abort if `lake build Mathlib --no-build` fails. Stage clone + `$ELAN_HOME` toolchain + `packages/` onto `/tmp` with `--mem=64G` and `trap ... EXIT` cleanup.
   - Never `touch` existing `/scratch` files, never touch `$HOME`, `~/.ssh`, `~/.codex`, `~/.t3`, `~/.claude*`, or other users'/BQTF jobs. One `ssh nots` at a time; poll ≤ every 5 min.
