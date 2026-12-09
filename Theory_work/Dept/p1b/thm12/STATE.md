@@ -10,7 +10,7 @@ commit and the route commit; LF endings. Astra work committed and pushed 06:10�
 
 ## Phase
 1. Reduction plan: `PLAN.md` (F-LEAD) APPROVED (Z1,Z3–Z6 commit 1; R0–R3 commit 2). Rulings: R1 written with a clean swap to the fallback (Lean capacity asked via HQ); C_⋆ value change → HQ (not assumed; answer absorption in draft/CSTAR.md); O-1 only if source-verified and c_2 unchanged; O-3 → HQ (location reported); O-2, O-4, O-5 DECLINED; Pod 1 coordination (a)–(c) approved; commit 2 rebases on Pod 1 after HQ merges it.
-2. COMMIT 1 = f84be884, COMMIT 1b = 7c63018d (lem:B-des (a)–(g) dissolved + review fixes; 188 pp; lock PASS); 1b under review (A-RV4). Commit 2 drafting in `draft/` (F-LEAD: R0, R1; F-R2: R2). Package Z1,Z3–Z6 (zero-Lean, −4.2 to −5.6 pp) + R0,R1,R2,R3 (route, −5.5 to −7.1 pp); 37.3 → ~26 pp.
+2. COMMIT 1 = f84be884, COMMIT 1b = 7c63018d (lem:B-des (a)–(g) dissolved + review fixes; 188 pp; lock PASS); 1b PASSED review (A-RV4) → commits 1+1b ready to merge (sent to the Theory manager). Commit 2 drafting in `draft/` (F-LEAD: R0, R1; F-R2: R2). Package Z1,Z3–Z6 (zero-Lean, −4.2 to −5.6 pp) + R0,R1,R2,R3 (route, −5.5 to −7.1 pp); 37.3 → ~26 pp.
 
 ## Agents
 | Id | Agent | Task | Output | Status |
@@ -32,7 +32,7 @@ commit and the route commit; LF endings. Astra work committed and pushed 06:10�
 | S-FX1 | Sonnet 5.5 CT high | apply commit-1 review fixes (A1, A2, A0a, A0t) | Applied sections in REVIEW_C1_PART{1,2}.md | DONE: 7 findings applied; lem:B-des(P) for n_B (task ...96224ba8) |
 | A-LD | Astra 6.2 high | Lean-delta inventory: bypassed-but-used vs genuinely unused (main + all lean/* + Pod 1) | `LEAN_DELTA_INV.md` | running (task ...eb446b0c) |
 | A-RV3 | Astra 6.2 high | gating review R0 (tight) + R2 drafts | `REVIEW_R0R2.md` | DONE: both PASS-WITH-FIXES (6 fixes, 1 nit); constants verbatim; 10 removed labels unreferenced (task ...48f57e2a) |
-| A-RV4 | Astra 6.2 high | gating review commit 1b | `REVIEW_C1B.md` | running (task ...ba48d91c) |
+| A-RV4 | Astra 6.2 high | gating review commit 1b | `REVIEW_C1B.md` | PASS (one optional nit, not taken) (task ...ba48d91c) |
 | A-RV5 | Astra 6.2 high | gating review R1 | `REVIEW_R1.md` | running (task ...85a7314e) |
 | A-S2 | Astra 6.2 high | independent Thm 2 route scout (incl. O3) | `SCOUT_T2.md` | DONE: −190–255 lines, Lean −750–1450 est.; O3 transfers (task ...bbfe56a6) |
 
