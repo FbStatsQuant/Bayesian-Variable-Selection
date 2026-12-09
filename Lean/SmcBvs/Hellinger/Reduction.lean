@@ -30,8 +30,6 @@ lemma phi_eq {μ s y : ℝ} (hs : 0 < s) :
   have : ((s.toNNReal : NNReal) : ℝ) = s := Real.coe_toNNReal _ hs.le
   rw [this]
 
-lemma phi_nonneg (μ s y : ℝ) : 0 ≤ phi μ s y := gaussianPDFReal_nonneg _ _ _
-
 lemma phi_of_nonpos {μ s y : ℝ} (hs : s ≤ 0) : phi μ s y = 0 := by
   unfold phi gaussianPDFReal
   have : s.toNNReal = 0 := Real.toNNReal_of_nonpos hs

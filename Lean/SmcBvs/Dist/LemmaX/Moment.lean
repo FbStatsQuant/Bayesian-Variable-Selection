@@ -649,10 +649,6 @@ theorem lam_le_one (P : Par) : P.lam ≤ 1 := by
   unfold Par.lam; have := P.hA
   rw [div_le_one (by positivity)]; linarith
 
-theorem one_sub_lam (P : Par) : 1 - P.lam = 1 / (4 * P.A + 2) := by
-  unfold Par.lam; have := P.hA
-  field_simp; ring
-
 theorem layer_exp_identity (P : Par) : P.A * (1 - P.lam) - P.lam / 2 = -(1 / 4) := by
   unfold Par.lam; have := P.hA
   field_simp; ring
@@ -1150,15 +1146,10 @@ theorem final_bound {P : Par} {X : Fin n → Fin p → ℝ} {β : Fin p → ℝ}
         mul_le_mul_of_nonneg_right hcl (Real.exp_pos _).le
     _ = Real.exp (-t) := by rw [← Real.exp_add]; congr 1; ring
 
-theorem continuous_quad (M : Matrix (Fin n) (Fin n) ℝ) :
-    Continuous fun ε : Fin n → ℝ => ε ⬝ᵥ M *ᵥ ε := by
-  simp only [dotProduct, mulVec]
-  fun_prop
-
 theorem Hfun_measurable (P : Par) (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ) (t : ℝ)
     (J : Finset (Fin p)) : Measurable (Hfun P X β t J) := by
   unfold Hfun
-  have := continuous_quad (n := n) (Dp n (Xmat (DX X)) (suppF β) (suppF β ∪ J))
+  have := continuous_quad (Dp n (Xmat (DX X)) (suppF β) (suppF β ∪ J))
   have hc : Continuous fun ε : Fin n → ℝ => kap X β J * Real.exp ((1 + eps3 P n t) / 2 *
     (ε ⬝ᵥ Dp n (Xmat (DX X)) (suppF β) (suppF β ∪ J) *ᵥ ε + 3 * P.B)) := by fun_prop
   exact hc.measurable

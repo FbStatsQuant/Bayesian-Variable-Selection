@@ -172,17 +172,6 @@ theorem Omega_noiseData (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ) (ε :
       ∀ S, modelPrior (noiseData X β ε) S = modelPrior (DX X) S := by
   exact ⟨rfl, fun _ => rfl⟩
 
-/-- With no constant column, `Ω = {S : |S| ≤ K}`. -/
-theorem mem_Omega_iff {X : Fin n → Fin p → ℝ} (hnc : ∀ j, ¬ IsConstVec (xcol (DX X) j))
-    (S : Finset (Fin p)) : S ∈ Omega (DX X) ↔ S.card ≤ capK n p := by
-  classical
-  have hret : retained (DX X) = Finset.univ := by
-    unfold retained; exact Finset.filter_true_of_mem fun j _ => hnc j
-  have hpret : pret (DX X) = p := by unfold pret; rw [hret]; simp
-  unfold Omega
-  rw [hret, hpret]
-  simp
-
 /-- `m♯ + s₀ ≤ C_m log n` (Lemma A.5(d) for the R4 cutoff; `p ≤ n^A`). -/
 theorem msharp_add_le {s0 : ℕ} {A : ℝ} (hA : 1 ≤ A) (hn : 3 ≤ n) (hp : 2 ≤ p)
     (hpA : (p : ℝ) ≤ (n : ℝ) ^ A) :
