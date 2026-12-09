@@ -1492,3 +1492,7 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   1. **LIL truncation fix (both advisers):** Replace the false series `Σ P(|W| > c√(n/log log n)) < ∞` (`CP1_thm3.md` l.194–198) with **de Acosta's valid finite-variance step** (`E Σ_n |W_n| 1{|W_n| > τ√(n/LLn)} / √(n LLn) ≤ C·E W²/τ`, then Kronecker); handle `ς = 0` without division by `ς`; state eventual `δ`-bound directly; resize `PLAN.md:17,24` (~800–1500 lines). If de Acosta's upper LIL stalls, escalate to HQ before switching to an `o(n log n)` fallback (`thm_mis` remains byte-identical).
   2. **F2 moment fix (Astra):** Correct `Lean/tasks/THM3/PLAN.md:16` from `L²` to **`L¹`** for `x_j x_l, x_j y, y²` under A8(a) (do not impose 4th-moment requirements).
   3. **CP1 doc cleanups:** `CP1_thm3.md:175` (empty-target inclusion is automatic; exact selection of `∅` is substantive), `CP1_thm3.md:109–113` (D-M5 rational-threshold equivalence), and `CP1_thm3.md:38–39` (`Model/Data.lean:23`, `Posterior/Basic.lean:40,49,57,60`).
+
+## 2026-12-09 — Owner account rule: Codex ends today (2026-12-09); HQ advisor is Fable-only from 2026-12-10
+- **Through end of 2026-12-09:** Codex (`gpt-6.2-astra`, `gpt-6.2-sol`) remains available.
+- **From 2026-12-10 00:00 CT onwards:** Do **not** use Astra, Sol, or any Codex agent anywhere (neither HQ advisory nor departments). HQ advisory/fidelity sign-off uses **Fable only** (`claude-fable-5-2` on `claude-personal`, plus a second independent CT Fable if two reads are ever needed; still **NO** Claude Work Fables).
