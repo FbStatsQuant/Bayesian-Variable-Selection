@@ -1,6 +1,6 @@
 # Task COR3: Corollary 3 (`cor:coef`) Lean 4 / Mathlib Formalisation
 
-- **Lead:** Orchestrator (Neon) (`gemini-pro-orchestrator-neon`).
+- **Lead:** Orchestrator, Fable 5.2 on Claude Personal (effort high) since 2026-12-09 ~16:55 CT (was Neon; no antigravity/Neon agents from then on, owner order via the manager).
 - **Manager:** Lean Dept manager (`mcp:launch:a2b1bd3c5f64df3b995318a546e95f39047aed5512c82d19251e8d30900478fe`, env `1fde6176-4453-43b0-82cc-70fda5110037`).
 - **HQ:** `mcp:4f1a2e12-7ac4-4619-9128-1469ea92eb2e`, env `1fde6176-4453-43b0-82cc-70fda5110037`.
 - **Contact:** Use `t3_thread_send`. Blockers, rule questions, and trade-offs go straight to HQ, copying the manager.

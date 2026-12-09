@@ -85,6 +85,7 @@ time bash scripts/check.sh $ALLOW_FLAG; C=$?
 echo "check.sh exit $C"
 cp .lake/check_build.log "$SMC_LEAN/logs/cor3-$LABEL-$J-check_build.log" 2>/dev/null
 echo "--- errors in the build log:"; grep -E "^error" .lake/check_build.log | head -40
+echo "--- error counts per Cor3 file:"; grep -oE "^error: SmcBvs/Cor3/[A-Za-z0-9_]+\.lean" .lake/check_build.log | sort | uniq -c
 
 echo "################ extra #check & NonVacuity axiom audit"
 cat > "$STAGE/check_extra.lean" << 'EOF'
@@ -95,6 +96,11 @@ import SmcBvs.Cor3.NonVacuity
 #check @SmcBvs.cor_coef_IIa
 #check @SmcBvs.cor_coef_IIa_window
 #check @SmcBvs.cor_coef_IIb
+#print axioms SmcBvs.cor3_w_p1_nonnull
+#print axioms SmcBvs.cor3_w_p1_null
+#print axioms SmcBvs.cor3_window_of_global
+#print axioms SmcBvs.cor3_ov_witness
+#print axioms SmcBvs.cor3_null_witness
 EOF
 lake env lean "$STAGE/check_extra.lean"; E=$?
 echo "check_extra exit $E"

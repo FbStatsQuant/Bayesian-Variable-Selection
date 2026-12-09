@@ -1,7 +1,7 @@
 # Checkpoint 1: Corollary 3 statement (Lean)
 
-**DRAFT for HQ fidelity review** (task COR3, branch `lean/cor3`, base `970d2209`; W1-CP1 `claude-opus-5-5`, high).
-Not yet compiled: the build record (§5) is filled by the lead after the NOTS CP1 job.
+**For HQ fidelity review** (task COR3, branch `lean/cor3`, CP1 commit `070efaa8b`; W1-CP1 `claude-opus-5-5`, high).
+Compiled on NOTS (job 3165929, checkpoint mode): see the build record (§5).
 
 Signed text:
 - `Theory_work/Dept/cor3/COR3.md` Part A §1.1–§1.3 (l.55–120), §1.5 notes 1–9 (l.143–), Part B (assumption table and
@@ -244,6 +244,19 @@ Modules (`Lean/tasks/COR3/PLAN.md` §2):
 
 ## 5. Build record
 
-Pending NOTS CP1 job; to be filled by lead. (W1-CP1 did not run `lean`/`lake`: no `.lake` in the worktree and desktop
-builds are not allowed for this task. `NonVacuity.lean` is therefore uncompiled at hand-off; its proofs were written
-against the pinned Mathlib sources (`Lean v4.35.0-rc2`), with `first | …` fallbacks in the eight-point evaluations.)
+NOTS job **3165929** (`smclean-cor3-chk`, 16 cores, staged cold build), commit
+`070efaa8b66b2d895aa8c1a1cefcc0d5f161e576`, `check.sh --allow-sorry`; log
+`/scratch/fb31/smc_lean/logs/cor3-cp1-3165929.out`. `SUMMARY cp1 070efaa8… base=PASS check=PASS extra=PASS`.
+- **Protected files:** zero diffs on the 18 verified mains and their dependencies vs `origin/main` (`daa0cf7f`).
+- **Build:** `Build completed successfully (9068 jobs)`; the only warnings in `Cor3/` are the five
+  `declaration uses sorry` on the mains (`Statement.lean:89, 104, 124, 162, 200`).
+- **Source audit:** `sorry` 5 (all in `Cor3/Statement.lean`), `admit` 0, `native_decide` 0, `axiom` 0.
+  `Cor3/NonVacuity.lean` compiles with 0 `sorry`.
+- **Axioms:** the 18 verified mains = `[propext, Classical.choice, Quot.sound]`; the five `cor_coef_*` mains =
+  `[propext, sorryAx, Classical.choice, Quot.sound]` (checkpoint mode, as expected).
+- **`#check`** of the five mains elaborates to the statements of §0 (same log).
+- History: job 3165885 at `3592e930c` failed only in `NonVacuity.lean` (numerals `0`, `1` in `Fin (trOV.p n)`, where
+  `trOV.p n` is not a literal); fixed in `070efaa8b` with explicit `Fin` indices. `Statement.lean` is unchanged since
+  `3592e930c`.
+- `#print axioms` of the witnesses (`cor3_w_p1_nonnull`, `cor3_w_p1_null`, `cor3_ov_witness`, `cor3_null_witness`,
+  `cor3_window_of_global`) is added to the stage job from the next run on.
