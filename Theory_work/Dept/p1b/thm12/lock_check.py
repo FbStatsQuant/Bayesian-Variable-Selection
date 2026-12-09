@@ -1,7 +1,7 @@
 """Pod 2 lock check (Thm 1 + Cor 2(i), Thm 2 + Cor 1, shared Sec. A.1 core).
 
 Usage (from anywhere in the repo):  python lock_check.py [BASE] [--rev REV]
-  BASE defaults to a504edfa; REV = a commit to check (default: working tree).
+  BASE defaults to 611a1545 (commit 2; commit 1 used a504edfa); REV = a commit to check (default: working tree).
 
 PASS requires:
  1. Every file outside the pod scope is an EMPTY diff vs BASE. Pod scope = appendix/A0*.tex, A1_thm1.tex,
@@ -19,7 +19,7 @@ import re
 import subprocess
 import sys
 
-BASE = "a504edfa"
+BASE = "611a1545"  # commit 2 base (main after commit 1+1b merge); commit 1 was checked against a504edfa
 REV = None
 args = sys.argv[1:]
 if "--rev" in args:
