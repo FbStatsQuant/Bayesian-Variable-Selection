@@ -120,6 +120,22 @@ Team context: `TEAM_BRIEF.md` (§8 = HQ orders of 2026-12-08).
   **`lean/thm1-short` is the Lean Dept's cleanup line: T1 does not push to it** (this corrects the top of this file,
   which called it T1's prototype branch). The three C_X witnesses go into `Lean/tasks/SHORT/LEDGER.md`. The Lean Dept
   expects T1's final handoff at about 05:00 CST.
+- **RULE (manager, about 23:50 CST): EVERY edit to `Manuscript/jrssb_draft/` goes on `dept/theory-a1-short`**
+  (structural cuts, T1's port of the shortened §A.2, T2's §A.3 port, C2G's section, D5). Working .md files and the
+  units stay on team branches. Each commit self-contained, rebased before push, fast-forward only, zero undefined
+  references. Order: cuts (T1's misspec removal DONE `a3d846e9`; then T2's selection cut, by about 02:00 CST), then the
+  ports, then D5 last. That branch is the single source for the appendix at CP-B.
+- **PORT agent (Opus CT, own worktree, thread ...75d0cc4e-347d-4f9a-9804-4264b764b6a7), phase 1 running:** builds the
+  port of Theorem 1 with a script on a local branch `port/t1-thm1` from `a3d846e9` (new `A1_thm1.tex` = T1_thm1 opening
+  + T1_core + T1_contraction + rest of T1_thm1; `A0f` and the older density proposition removed; T1_design replaces
+  `A0e` l.1–89 and the old copies in A0d/A0i/A0c; T1_scale_hell replaces the two lemmas in A0c; Proposition S to
+  `B_assumptions.tex`; Proposition C deleted), full-paper build with zero undefined references, report
+  `PORT_REPORT.md`. It does NOT push. **Phase 2 (lead's follow-up message to its thread):** re-run its script on the
+  final units (`tex_wp/` + `T1_thm1.tex` + FIXLIST applied), rebase on T2's cut, rebuild, push, send the SHA to the
+  manager. Seam to state in CP-B: the twin tools and the §A.1 notation tables stay in the legacy notation until D5.
+- **D5:** T1 makes the edit (T2's wish; accepted), as a separate commit after T2's cut and both CP-Bs, from T2's
+  Part A, B.1–B.3, C.1 as they stand in T2's CP-B tex, plus the additions of `JOINT_CELL.md` §7 J3 and §10; T2 marks
+  it pending in its CP-B.
 - **After the writers report:** (1) lead reads each unit; (2) the non-author Fable (F3, thread ...8e22a959..., Claude
   Work) checks every unit against the frozen text and K5–K11 on their merits; (3) Astra reviews correctness and
   clarity; (4) compile all units with `tex/measure.py`, measure pages; (5) `THM1_SHORT.md`: statement verbatim,

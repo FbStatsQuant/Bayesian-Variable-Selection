@@ -1,0 +1,137 @@
+\paragraph{Setting of the next lemma.} Fix $n\ge3$ and a raw design $\Xr\in\R^{n\times p}$ with $p_{\mathrm{ret}}\ge2$.
+Let $a_\circ\in\R$ and $\sigma_\circ>0$ be deterministic: they may depend on $n$, but not on the data. For a
+non-constant $\yr\in\R^n$ put $\tilde y^{\mathrm r}:=(\yr-a_\circ\one)/\sigma_\circ$ and
+$\mathsf T(S,\theta,v):=(S,\sigma_\circ\theta,\sigma_\circ^2v)$. For a response-scale draw
+$(S,\theta,v)$ let $\beta(\theta)$ have coordinates $\theta_j/\hat s_j$ on $S$ and $0$ elsewhere, let
+$\hat\alpha(\theta;\yr):=\bar y^{\mathrm r}-\bar x^{\mathrm r\top}\beta(\theta)$ be the plug-in intercept, and let
+$f^{\yr}_{S,\theta,v}(x,y):=\phi\{y;\hat\alpha(\theta;\yr)+x^\top\beta(\theta),v\}$ be the fitted
+density. Let $f^*(x,y)=\phi(y;\alpha^*+x^\top\bstar,\sigs^2)$, as in~\eqref{eq:th-dens}, and
+$\tilde f^*(x,y):=\phi(y;\tilde\alpha+x^\top\tilde\beta,\tilde\sigma^2)$, all three densities with respect to
+$\Px(dx)\,dy$, with $(\tilde\alpha,\tilde\beta,\tilde\sigma^2):=((\alpha^*-a_\circ)/\sigma_\circ,\ \bstar/\sigma_\circ,\ \sigs^2/\sigma_\circ^2)$.
+Write $\Pi(\cdot\mid\Xr,\yr)$ for the posterior of $(S,\theta_S,v)$ and $\Pi(S\mid\Xr,\yr)$ for its model marginal.
+
+\begin{lemma}[Scale reduction]\label{lem:B-scale}
+In this setting:
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{(Posterior.)} $\tilde y^{\mathrm r}$ is non-constant, $\Pi(\cdot\mid\Xr,\yr)$ is the image of
+    $\Pi(\cdot\mid\Xr,\tilde y^{\mathrm r})$ under $\mathsf T$, and $\Pi(S\mid\Xr,\yr)=\Pi(S\mid\Xr,\tilde y^{\mathrm r})$ for every $S$.
+  \item \emph{(Intercept.)} $\beta(\sigma_\circ\theta)=\sigma_\circ\beta(\theta)$ and
+    $\hat\alpha(\sigma_\circ\theta;\yr)=a_\circ+\sigma_\circ\hat\alpha(\theta;\tilde y^{\mathrm r})$.
+  \item \emph{(Distance.)} For every draw with $v>0$:
+    $d_H\big(f^{\yr}_{\mathsf T(S,\theta,v)},f^*\big)=d_H\big(f^{\tilde y^{\mathrm r}}_{S,\theta,v},\tilde f^*\big)$.
+  \item \emph{(Events.)} For every Borel $\mathsf E\subseteq[0,1]$ and every set $\mathcal S$ of models,
+    $\Pi\{d_H(f,f^*)\in\mathsf E,\ S\in\mathcal S\mid\Xr,\yr\}=\Pi\{d_H(f,\tilde f^*)\in\mathsf E,\ S\in\mathcal S\mid\Xr,\tilde y^{\mathrm r}\}$.
+  \item \emph{(Truth.)} Under Assumption~A1 with $(\alpha^*,\bstar,\sigs^2)$, the rows $(x_i,\tilde y^{\mathrm r}_i)$ are
+    i.i.d.\ from Assumption~A1 with $(\tilde\alpha,\tilde\beta,\tilde\sigma^2)$, the same $\Px$ and
+    $\supp\tilde\beta=\supp\bstar$. The standardised effects $b_j$ and the ratio $\Var(x^\top\bstar)/\sigs^2$ are
+    unchanged, so Assumptions~A2--A6 and~A7$'$ hold with the same constants for the transformed problem.
+  \item \emph{(Original units.)} Items~(a)--(d) hold verbatim for the posterior $\Pi(\cdot\mid D_n)$ of $(S,\beta,\sigma^2)$ in
+    the original units and for the fitted density $f$ of~\eqref{eq:th-dens}.
+\end{enumerate}
+With $(a_\circ,\sigma_\circ)=(\alpha^*,\sigs)$ the transformed problem has unit noise: $\tilde\alpha=0$,
+$\tilde\sigma=1$ and $\tilde\beta=\bstar/\sigs$.
+\end{lemma}
+
+\begin{proof}
+(a) Since $C\tilde y^{\mathrm r}=C\yr/\sigma_\circ\ne0$, the transformed response has sample
+standard deviation $s_y/\sigma_\circ>0$ and the same standardised vector $\tilde y$, so the posterior of $(S,\vartheta_S,\tau^2)$ is
+the same for both data sets (Lemma~\ref{lem:B-score}(a), (g)). By Lemma~\ref{lem:B-score}(h), one standardised draw
+gives the response-scale draw $(S,s_y\vartheta_S,s_y^2\tau^2)$ for $\yr$ and $(S,(s_y/\sigma_\circ)\vartheta_S,(s_y/\sigma_\circ)^2\tau^2)$
+for $\tilde y^{\mathrm r}$; the first is $\mathsf T$ of the second. As $\mathsf T$ keeps $S$, the model marginals agree.
+\par(b) The $\hat s_j$ and the retained set depend on $\Xr$ only, so $\beta(\sigma_\circ\theta)=\sigma_\circ\beta(\theta)$.
+With $\bar y^{\mathrm r}=a_\circ+\sigma_\circ\bar{\tilde y}^{\mathrm r}$, $\hat\alpha(\sigma_\circ\theta;\yr)
+=a_\circ+\sigma_\circ\{\bar{\tilde y}^{\mathrm r}-\bar x^{\mathrm r\top}\beta(\theta)\}=a_\circ+\sigma_\circ\hat\alpha(\theta;\tilde y^{\mathrm r})$.
+\par(c) Write $d_H^2(\mathsf p_1,\mathsf p_2)=1-\int\sqrt{\mathsf p_1\mathsf p_2}$. The substitution $y=a_\circ+\sigma_\circ u$
+preserves this affinity of two Lebesgue densities on $\R$ and sends $\Normal(m,w)$ to
+$\Normal(a_\circ+\sigma_\circ m,\sigma_\circ^2w)$, so $d_H$ between two normal laws on $\R$ is unchanged when both are
+pushed forward by $u\mapsto a_\circ+\sigma_\circ u$.
+By~(b), given $x$ the draw $\mathsf T(S,\theta,v)$ built from $(\Xr,\yr)$ has law
+$\Normal\{a_\circ+\sigma_\circ(\tilde a+x^\top\tilde b),\sigma_\circ^2v\}$, with
+$\tilde a=\hat\alpha(\theta;\tilde y^{\mathrm r})$ and $\tilde b=\beta(\theta)$, and the truth has law
+$\Normal(\alpha^*+x^\top\bstar,\sigs^2)=\Normal\{a_\circ+\sigma_\circ(\tilde\alpha+x^\top\tilde\beta),\sigma_\circ^2\tilde\sigma^2\}$.
+Both joint densities have $x$-marginal $\Px$, so by Tonelli's theorem and this invariance for each $x$,
+\[
+  1-d_H^2\big(f^{\yr}_{\mathsf T(S,\theta,v)},f^*\big)
+  =\int\Px(dx)\,\big[1-d_H^2\{\Normal(\tilde a+x^\top\tilde b,v),\Normal(\tilde\alpha+x^\top\tilde\beta,\tilde\sigma^2)\}\big]
+  =1-d_H^2\big(f^{\tilde y^{\mathrm r}}_{S,\theta,v},\tilde f^*\big).
+\]
+\par(d) Let $F:=\ind{d_H(f^{\yr}_{S,\theta,v},f^*)\in\mathsf E,\ S\in\mathcal S}$ and define $\tilde F$ in the same way
+from $(\tilde y^{\mathrm r},\tilde f^*)$. By~(c), $F\circ\mathsf T=\tilde F$; by~(a) and the change-of-variables formula
+for image measures, $\int F\,d\Pi(\cdot\mid\Xr,\yr)=\int\tilde F\,d\Pi(\cdot\mid\Xr,\tilde y^{\mathrm r})$.
+\par(e) $\tilde y^{\mathrm r}_i=\tilde\alpha+x_i^\top\tilde\beta+\varepsilon_i/\sigma_\circ$, and
+$\varepsilon_i/\sigma_\circ\sim\Normal(0,\tilde\sigma^2)$ is independent of $x_i$; the map is fixed and acts row by row,
+so the rows stay i.i.d. Also $\abs{\tilde\beta_j}\sd(x_j)/\tilde\sigma=\abs{\beta^*_j}\sd(x_j)/\sigs$, and
+Assumptions~A2--A5 and~A7$'$(a) involve only $x$ and $\supp\bstar$.
+\par(f) The map $(S,\theta,v)\mapsto(S,\beta(\theta),v)$ is a bijection that depends on $\Xr$ only
+and commutes with $\mathsf T$, and the mean of~\eqref{eq:th-dens} is $\bar y^{\mathrm r}+(x-\bar x^{\mathrm r})^\top\beta=\hat\alpha+x^\top\beta$.
+\end{proof}
+The design $\Xr$, $X$ and the $\hat s_j$ do not change; as $\tilde\beta=\bstar/\sigma_\circ$, the coded truth and the centred
+signal of the transformed problem are $\theta^*/\sigma_\circ$ and $\mu/\sigma_\circ$.
+
+\begin{lemma}[Hellinger bound]\label{lem:B-hell}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{(General target.)} Let $\Px$ be any law on $\R^p$, let $\mu^\dagger:\R^p\to\R$ be Borel, let
+    $\sigma_\dagger^2>0$, and let $f^\dagger(x,y):=\phi(y;\mu^\dagger(x),\sigma_\dagger^2)$, a density with respect to
+    $\Px(dx)\,dy$. For every data set, every set $S$ of retained columns, every $\theta\in\R^S$ and every $v>0$,
+    put $\Delta(x):=\{\hat\alpha+x^\top\beta(\theta)\}-\mu^\dagger(x)$, with the plug-in intercept $\hat\alpha$ of
+    Lemma~\ref{lem:B-scale}, and write $f_{S,\theta,v}$ for the fitted density $f^{\yr}_{S,\theta,v}$. Then
+    \[
+      d_H^2(f_{S,\theta,v},f^\dagger)\le(v/\sigma_\dagger^2-1)^2+\E_x\min\{1,\Delta(x)^2/(4\sigma_\dagger^2)\},
+    \]
+    where $\E_x$ integrates $x\sim\Px$ with the data and the draw fixed.
+  \item \emph{(In-sample identity.)} Under Assumption~A1, with $\yr=\alpha^*\one+\Xr\bstar+\varepsilon$,
+    $\mu^\dagger(x)=\alpha^*+x^\top\bstar$ and $\Delta_i:=\Delta(x_i)$, put $\mu:=C\Xr\bstar$,
+    $\hat\mu:=X_S\theta$ and $\bar\varepsilon:=n^{-1}\one^\top\varepsilon$. Then
+    $\Delta=\bar\varepsilon\one+(\hat\mu-\mu)$, $\one^\top(\hat\mu-\mu)=0$ and
+    $n^{-1}\sum_i\Delta_i^2=\bar\varepsilon^2+\norm{\hat\mu-\mu}^2/n$. These hold whether or not columns of $\supp\bstar$
+    have been removed.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Both densities have $x$-marginal $\Px$ and Gaussian conditional laws with Borel means; $\Delta$ is Borel because
+$\mu^\dagger$ is Borel and $x\mapsto\hat\alpha+x^\top\beta(\theta)$ is affine for fixed data.
+\emph{Affinity of two normal laws.} For $m_1,m_2\in\R$ and $w_1,w_2>0$,
+\[
+  \frac{(y-m_1)^2}{4w_1}+\frac{(y-m_2)^2}{4w_2}=\frac{(y-\bar m)^2}{2\bar w}+\frac{(m_1-m_2)^2}{4(w_1+w_2)},\qquad
+  \bar w:=\frac{2w_1w_2}{w_1+w_2},\quad \bar m:=\frac{w_2m_1+w_1m_2}{w_1+w_2},
+\]
+since both sides are quadratic in $y$ with leading coefficient $(w_1+w_2)/(4w_1w_2)$, minimiser $\bar m$ and the same
+minimum. Hence
+\begin{align*}
+  \int\sqrt{\phi(y;m_1,w_1)\phi(y;m_2,w_2)}\,dy
+  &=\frac{(2\pi\bar w)^{1/2}}{(2\pi)^{1/2}(w_1w_2)^{1/4}}\exp\Big\{-\frac{(m_1-m_2)^2}{4(w_1+w_2)}\Big\}\\
+  &=\Big(\frac{2\sqrt{w_1w_2}}{w_1+w_2}\Big)^{1/2}\exp\Big\{-\frac{(m_1-m_2)^2}{4(w_1+w_2)}\Big\}.
+\end{align*}
+With $(m_1,w_1)=(\hat\alpha+x^\top\beta(\theta),v)$ and $(m_2,w_2)=(\mu^\dagger(x),\sigma_\dagger^2)$ for each
+$x$, Tonelli's theorem gives
+\[
+  d_H^2(f_{S,\theta,v},f^\dagger)=\E_x\{1-\mathsf a_\sigma\,\mathsf a_\mu(x)\},\qquad
+  \mathsf a_\sigma=\Big(\frac{2\sqrt{v\sigma_\dagger^2}}{v+\sigma_\dagger^2}\Big)^{1/2},\quad
+  \mathsf a_\mu(x)=\exp\Big\{-\frac{\Delta(x)^2}{4(v+\sigma_\dagger^2)}\Big\}.
+\]
+\emph{Pointwise bound.} Both factors lie in $(0,1]$, so
+$1-\mathsf a_\sigma\mathsf a_\mu(x)=(1-\mathsf a_\sigma)+\mathsf a_\sigma\{1-\mathsf a_\mu(x)\}\le(1-\mathsf a_\sigma)+\{1-\mathsf a_\mu(x)\}$.
+With $\mathsf q:=v/\sigma_\dagger^2$, $\mathsf a_\sigma\ge\mathsf a_\sigma^4=4\mathsf q/(1+\mathsf q)^2$ because
+$0<\mathsf a_\sigma\le1$; and $1-e^{-u}\le\min\{1,u\}$ for $u\ge0$. Hence
+\[
+  1-\mathsf a_\sigma\le\frac{(\mathsf q-1)^2}{(\mathsf q+1)^2}\le(\mathsf q-1)^2,\qquad
+  1-\mathsf a_\mu(x)\le\min\Big\{1,\frac{\Delta(x)^2}{4(v+\sigma_\dagger^2)}\Big\}\le\min\Big\{1,\frac{\Delta(x)^2}{4\sigma_\dagger^2}\Big\}.
+\]
+Adding and integrating over $\Px$ gives the claim. The argument uses neither the linearity of $\mu^\dagger$, nor the
+model equation, nor any moment of $\Px$ ($\E_x\Delta(x)^2$ may be infinite).
+\par(b) For every retained column $j$, $X_j=C\Xr_j/\hat s_j$ by~\eqref{eq:standardise}, and the $i$-th coordinate
+of $C\Xr b$ is $(x_i-\bar x^{\mathrm r})^\top b$ for every $b\in\R^p$. As $S$ consists of retained columns and
+$\beta(\theta)$ has coordinates $\theta_j/\hat s_j$ on $S$ and $0$ elsewhere,
+$C\Xr\beta(\theta)=\sum_{j\in S}(\theta_j/\hat s_j)\,C\Xr_j=X_S\theta=\hat\mu$.
+The model equation enters only through $\bar y^{\mathrm r}=\alpha^*+\bar x^{\mathrm r\top}\bstar+\bar\varepsilon$. With
+$\hat\alpha=\bar y^{\mathrm r}-\bar x^{\mathrm r\top}\beta(\theta)$, for every $i$,
+\[
+  \Delta_i=\hat\alpha+x_i^\top\beta(\theta)-\alpha^*-x_i^\top\bstar=\bar\varepsilon+(x_i-\bar x^{\mathrm r})^\top\{\beta(\theta)-\bstar\},
+\]
+that is, $\Delta=\bar\varepsilon\one+C\Xr\beta(\theta)-C\Xr\bstar=\bar\varepsilon\one+(\hat\mu-\mu)$.
+Both $\hat\mu$ and $\mu$ lie in the range of $C$, so $\one^\top(\hat\mu-\mu)=0$ and
+$\norm{\Delta}^2=n\bar\varepsilon^2+\norm{\hat\mu-\mu}^2$ by Pythagoras' theorem. Here $\mu$ is formed from the raw design
+with all $p$ columns and no step uses that the columns of $\supp\bstar$ are retained, so the identities hold whether or
+not columns of $\supp\bstar$ have been removed.
+\end{proof}

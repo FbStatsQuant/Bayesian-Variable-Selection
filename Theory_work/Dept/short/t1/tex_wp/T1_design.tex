@@ -1,0 +1,327 @@
+% T1_design.tex (Team T1, W3): random-design block; sources, and the placement of \label{sec:B-design}, in T1_design.notes.md.
+
+\paragraph{Design events.} Let the rows $x_1,\dots,x_n$ be i.i.d.\ copies of $x\in\R^p$, with $2\le p\le n^A$,
+$\Var(x_j)\in(0,\infty)$ for every $j$, and $n\ge3$. For an integer $q\ge1$ put $q':=\min(q,p)$, let $\zeta_i\in\R^p$ be the
+standardised $i$-th row, and let
+\begin{gather*}
+  \mathcal E_1:=\Big\{\tfrac12\le \hat s_j^2/\Var(x_j)\le2\ \ \forall j\le p\Big\},\\
+  \mathcal E_2(q):=\Big\{n^{-1}\textstyle\sum_i(a+w^\top\zeta_i)^2\ge\tfrac12\{a^2+\Var(w^\top\zeta)\}\ \ \forall a\in\R,\ \forall w:\abs{\supp w}\le q\Big\},
+\end{gather*}
+and $\mathcal E_{\rm des}(q):=\mathcal E_1\cap\mathcal E_2(q)$. Let $\bar\zeta:=n^{-1}\sum_i\zeta_i$ and
+$\hat\Sigma^\zeta:=n^{-1}\sum_i(\zeta_i-\bar\zeta)(\zeta_i-\bar\zeta)^\top$ (divisor $n$), with $\hat\Sigma^\zeta_T$ its block on a set
+$T$ of columns, and $\Theta_T:=\operatorname{diag}\{\sd(x_j)/\hat s_j\}_{j\in T}$; then
+$G_T=n\Theta_T\hat\Sigma^\zeta_T\Theta_T$ on $\{p_{\mathrm{ret}}=p\}$. Let $c_1:=1/576$, $c_2:=10^{-5}$ and $g_0:=c_\psi/8$.
+For a deterministic $\bstar\in\R^p$, the \emph{signal event} and the enlarged design event are
+\[
+  \mathcal E_0:=\Big\{\norm{C\Xr\bstar}^2\le2(n-1)\Var(x^\top\bstar)\Big\},\qquad
+  \mathcal E^+_{\rm des}(q):=\mathcal E_{\rm des}(q)\cap\mathcal E_0 .
+\]
+These events are functions of $x_1,\dots,x_n$ only; $\mathcal E_0$ says that the sample variance of the signal
+$x_i^\top\bstar$ is at most twice its population variance.
+
+\begin{lemma}[Scalar sub-Gaussian facts]\label{lem:B-aux-subg}
+Let $Y$ be a real random variable and $\mathsf c>0$ with $\E\exp(\lambda Y)\le\exp(\mathsf c^2\lambda^2/2)$ for every
+$\lambda\in\R$. Then:
+\begin{enumerate}[label=(\roman*)]
+  \item $\P(\abs Y>t)\le2\exp\{-t^2/(2\mathsf c^2)\}$ for $t\ge0$;
+  \item $\E Y^{2k}\le2\,k!\,(2\mathsf c^2)^k$ for every integer $k\ge1$;
+  \item $\E Y^2\le\mathsf c^2$;
+  \item if $\E Y^2=1$, then $\mathsf c\ge1$,
+    $\E\exp\{\lambda(Y^2-1)\}\le\exp(16\lambda^2\mathsf c^4)$ for $0\le\lambda\le1/(4\mathsf c^2)$, and
+    $\E\exp\{-\lambda(Y^2-1)\}\le\exp(8\lambda^2\mathsf c^4)$ for every $\lambda\ge0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) By Markov's inequality, $\P(Y>t)\le e^{-\lambda t}\E e^{\lambda Y}\le\exp(-\lambda t+\mathsf c^2\lambda^2/2)$ for
+$\lambda>0$; take $\lambda=t/\mathsf c^2$, do the same for $-Y$, and add.
+\par(ii) By Tonelli's theorem and~(i),
+$\E Y^{2k}=\int_0^\infty2kt^{2k-1}\P(\abs Y>t)\,dt\le4k\int_0^\infty t^{2k-1}e^{-t^2/(2\mathsf c^2)}dt
+=4k\cdot\tfrac12(2\mathsf c^2)^k\Gamma(k)=2\,k!\,(2\mathsf c^2)^k$.
+\par(iii) Since $\cosh u\ge1+u^2/2$,
+$1+\lambda^2\E Y^2/2\le\tfrac12(\E e^{\lambda Y}+\E e^{-\lambda Y})\le e^{\mathsf c^2\lambda^2/2}$, so
+$\E Y^2\le2(e^{\mathsf c^2\lambda^2/2}-1)/\lambda^2$ for every $\lambda\ne0$. Let $\lambda\to0$.
+\par(iv) $1=\E Y^2\le\mathsf c^2$ by~(iii). By monotone convergence and~(ii), for $0\le\lambda\le1/(4\mathsf c^2)$,
+\[
+  \E e^{\lambda Y^2}=1+\lambda+\sum_{k\ge2}\frac{\lambda^k\E Y^{2k}}{k!}\le1+\lambda+2\sum_{k\ge2}(2\lambda\mathsf c^2)^k
+  =1+\lambda+\frac{2(2\lambda\mathsf c^2)^2}{1-2\lambda\mathsf c^2}\le1+\lambda+16\lambda^2\mathsf c^4\le e^{\lambda+16\lambda^2\mathsf c^4}.
+\]
+For $\lambda\ge0$, $e^{-u}\le1-u+u^2/2$ ($u\ge0$) and $\E Y^4\le16\mathsf c^4$ (by~(ii)) give
+$\E e^{-\lambda Y^2}\le1-\lambda+\lambda^2\E Y^4/2\le1-\lambda+8\lambda^2\mathsf c^4\le e^{-\lambda+8\lambda^2\mathsf c^4}$.
+\end{proof}
+
+\begin{proposition}[Design concentration]\label{prop:B-conc}
+In the setting of the design events:
+\begin{enumerate}[label=(\alph*)]
+  \item If Assumption~A4 holds at this $n$ for every $w$ with a single nonzero coordinate, then
+    $\P(\mathcal E_1^c)\le4p\,e^{-c_1n/L^4}$.
+  \item Let $\bstar\in\R^p$ be deterministic with $\sz=\abs{\supp\bstar}\le q'$. If Assumption~A4 holds at this
+    $n$ for every $w$ supported on at most $q'$ predictors, then $\P(\mathcal E_0^c)\le e^{-c_1n/L^4}$. Under
+    Assumption~A6, on $\mathcal E_0$: $\norm{C\Xr\bstar}^2\le2\bar\kappa\,\sigs^2(n-1)$. If moreover
+    $\lmin\{\Corr(x_T)\}\ge c_\psi/n$ for every $T$ with $1\le\abs T\le q'$, then on $\mathcal E^+_{\rm des}(q)$:
+    $\norm{D_x\bstar}^2\le\norm{C\Xr\bstar}^2/g_0\le2\bar\kappa\,\sigs^2(n-1)/g_0$.
+  \item If Assumption~A4 holds at this $n$ for every $w$ supported on at most $q'$ predictors, and
+    $q'\log(ep/q')\le c_2n/L^4$, then $\P\{\mathcal E_2(q)^c\}\le e^{-c_2n/L^4}$; and $\mathcal E_2(q)$ is measurable.
+  \item If $q=q_n(M)$ with $1\le M\le\sqrt n/\log n$, the condition $q'\log(ep/q')\le c_2n/L^4$ holds for every
+    $n\ge n_B(s,A,L)$, the least integer $\ge3$ such that $(C_q\sqrt N+1)(1+A\log N)\le c_2N/L^4$ for all $N\ge n_B$.
+    It does not depend on $M$.
+  \item On $\mathcal E_{\rm des}(q)$, if $\lmin\{\Corr(x_T)\}\ge c_\psi/n$ for every $T$ with $1\le\abs T\le q'$, then
+    $\lmin(G_T)\ge c_\psi/4$ for every such $T$.
+  \item Under the hypothesis of~(e), on $\mathcal E_{\rm des}(q)$, with $c_D:=g_0/(1+g_0)$:
+    $D_{S\cup J}/D_S\ge\{c_D(n+1)\}^{\abs J}$ for all disjoint $S,J\subseteq\set p$ with
+    $\abs{S\cup J}\le q'$; and (ND; $c_D,m$) holds for the standardised design and $\Sz$ for every integer $m\ge0$ with
+    $\min\{p,\sz+m\}\le q'$.
+  \item Under Assumption~A2, $m_n(M\log n)+s\le\lceil C_qM\log n\rceil$ for all $n\ge2$ and $M\ge1$, and
+    $m_n(t)$ is nondecreasing in $t$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Throughout, $\zeta_{ij}=(x_{ij}-\E x_j)/\sd(x_j)$ is coordinate $j$ of $\zeta_i$, and $\mathsf Z$ is the $n\times p$ matrix
+with rows $\zeta_i^\top$. Since $\Xr_j=(\E x_j)\one+\sd(x_j)\mathsf Z_j$,
+\begin{equation}\label{eq:B-aux-zeta}
+  C\Xr_j=\sd(x_j)\,C\mathsf Z_j,\qquad
+  \frac{\hat s_j^2}{\Var(x_j)}=\frac{\norm{C\mathsf Z_j}^2}{n-1}=\frac{n}{n-1}\big(\mathsf w_j-\bar\zeta_j^2\big),\qquad
+  \mathsf w_j:=n^{-1}\textstyle\sum_i\zeta_{ij}^2 .
+\end{equation}
+
+\emph{(a)} Fix $j$. The $\zeta_{ij}$, $i\le n$, are i.i.d.\ with $\E\zeta_{ij}^2=1$ and
+$\E\exp(\lambda\zeta_{ij})\le\exp(L^2\lambda^2/2)$ (Assumption~A4 for the $j$-th unit vector). Markov's inequality with
+Lemma~\ref{lem:B-aux-subg}(iv) for $\mathsf c=L\ge1$, at $\lambda=1/(64L^4)$ in the first line and at
+$\lambda=1/(96L^4)\le1/(4L^2)$ in the second, and Lemma~\ref{lem:B-aux-subg}(i) for $\bar\zeta_j$ with $\mathsf c^2=L^2/n$
+(since $\E\exp(\lambda\bar\zeta_j)=\prod_i\E\exp(\lambda\zeta_{ij}/n)\le\exp\{L^2\lambda^2/(2n)\}$) in the third, give
+\begin{align*}
+  \P(\mathsf w_j\le\tfrac34)&=\P\big\{\textstyle\sum_i(1-\zeta_{ij}^2)\ge n/4\big\}\le\exp(-\lambda n/4+8n\lambda^2L^4)=\exp\{-n/(512L^4)\},\\
+  \P(\mathsf w_j\ge\tfrac43)&=\P\big\{\textstyle\sum_i(\zeta_{ij}^2-1)\ge n/3\big\}\le\exp(-\lambda n/3+16n\lambda^2L^4)=\exp\{-n/(576L^4)\},\\
+  \P(\abs{\bar\zeta_j}\ge\tfrac12)&\le2\exp\{-n/(8L^2)\}\le2\exp\{-n/(8L^4)\}.
+\end{align*}
+Outside these three events, $\tfrac12<\tfrac34-\tfrac14<\mathsf w_j-\bar\zeta_j^2\le\mathsf w_j<\tfrac43$, so
+by~\eqref{eq:B-aux-zeta} $\hat s_j^2/\Var(x_j)>\tfrac12$ and $\hat s_j^2/\Var(x_j)<4n/\{3(n-1)\}\le2$, the last step because $n\ge3$.
+Each exponent is at least $n/(576L^4)$, so $\P\{\hat s_j^2/\Var(x_j)\notin[\tfrac12,2]\}\le4\exp\{-n/(576L^4)\}$. A union
+bound over $j\le p$ gives~(a) with $c_1=1/576$.
+
+\emph{(b)} Put $\mathsf u_i:=x_i^\top\bstar$, $\bar{\mathsf u}:=n^{-1}\sum_i\mathsf u_i$ and $\varsigma^2:=\Var(x^\top\bstar)<\infty$.
+On every data set
+\begin{equation}\label{eq:B-aux-signal}
+  \norm{C\Xr\bstar}^2=\sum_{i=1}^n(\mathsf u_i-\bar{\mathsf u})^2 .
+\end{equation}
+\emph{Probability.} If $\varsigma=0$, the sum in~\eqref{eq:B-aux-signal} is $0$ almost surely and $\P(\mathcal E_0^c)=0$. Let
+$\varsigma>0$. The vector $w:=(\beta^*_j\sd(x_j))_{j\le p}$ is supported on $\Sz$, with $\sz\le q'$, and
+$w^\top\zeta_i=\mathsf u_i-\E\mathsf u_1$, $\Var(w^\top\zeta)=\varsigma^2$. The variables $\xi_i:=(\mathsf u_i-\E\mathsf u_1)/\varsigma$ are
+i.i.d.\ with $\E\xi_i^2=1$, and Assumption~A4 for this $w$, at $t=\lambda/\varsigma$, gives
+$\E\exp(\lambda\xi_i)\le\exp(L^2\lambda^2/2)$ for every $\lambda$: the hypotheses of the second bound of~(a). The same
+computation with $\xi_i$ in place of $\zeta_{ij}$ gives $\P(\mathsf w_\xi\ge\tfrac43)\le\exp\{-n/(576L^4)\}$ for
+$\mathsf w_\xi:=n^{-1}\sum_i\xi_i^2$. With $\bar\xi:=n^{-1}\sum_i\xi_i$, on
+$\{\mathsf w_\xi<\tfrac43\}$,
+$\sum_i(\mathsf u_i-\bar{\mathsf u})^2=\varsigma^2n(\mathsf w_\xi-\bar\xi^2)\le\varsigma^2n\mathsf w_\xi<\tfrac43n\varsigma^2\le2(n-1)\varsigma^2$
+($n\ge3$). So $\mathcal E_0^c\subseteq\{\mathsf w_\xi\ge\tfrac43\}$ and $\P(\mathcal E_0^c)\le e^{-c_1n/L^4}$.
+\emph{Energy.} On $\mathcal E_0$, by~\eqref{eq:B-aux-signal} and Assumption~A6,
+$\norm{C\Xr\bstar}^2\le2(n-1)\varsigma^2\le2\bar\kappa\,\sigs^2(n-1)$.
+\emph{Coefficients.} If $\sz=0$, then $D_x\bstar=0$. Let $\sz\ge1$. On $\mathcal E_1$ every $\hat s_j>0$, so $p_{\mathrm{ret}}=p$,
+$D_x\bstar$ is supported on $\Sz$ and $C\Xr\bstar=X_{\Sz}(D_x\bstar)_{\Sz}$. Hence
+$\norm{C\Xr\bstar}^2=(D_x\bstar)_{\Sz}^\top G_{\Sz}(D_x\bstar)_{\Sz}\ge\lmin(G_{\Sz})\norm{D_x\bstar}^2$, and
+$\lmin(G_{\Sz})\ge c_\psi/4\ge g_0$ on $\mathcal E_{\rm des}(q)$ by~(e) (whose proof does not use~(b)), since
+$1\le\sz\le q'$. With the energy bound, $\norm{D_x\bstar}^2\le2\bar\kappa\,\sigs^2(n-1)/g_0$ on $\mathcal E^+_{\rm des}(q)$.
+
+\emph{(c)} \emph{Step 0: finitely many sets.} Every $w$ with $\abs{\supp w}\le q$ has $\supp w\subseteq T$ for some
+$T\subseteq\set p$ with $\abs T=q'$. Fix such a $T$ and put
+\begin{gather*}
+  \check\zeta_i:=(1,\zeta_{i,T}^\top)^\top\in\R^{1+q'},\qquad \mathsf v:=(a,w_T^\top)^\top,\\
+  \mathsf R_T:=\E\check\zeta_1\check\zeta_1^\top=\operatorname{diag}\{1,\Corr(x_T)\},\qquad
+  \hat{\mathsf R}_T:=n^{-1}\textstyle\sum_i\check\zeta_i\check\zeta_i^\top ,
+\end{gather*}
+($\mathsf R_T$ is block diagonal because $\E\zeta=0$). Then $a+w^\top\zeta_i=\mathsf v^\top\check\zeta_i$, so the two sides of
+the inequality defining $\mathcal E_2(q)$ are $\mathsf v^\top\hat{\mathsf R}_T\mathsf v$ and $\tfrac12\mathsf v^\top\mathsf R_T\mathsf v$, and
+\begin{equation}\label{eq:B-aux-E2}
+  \mathcal E_2(q)=\bigcap_{T\subseteq\set p,\ \abs T=q'}\big\{\hat{\mathsf R}_T-\tfrac12\mathsf R_T\succeq0\big\},
+\end{equation}
+a finite intersection of closed conditions on $(x_1,\dots,x_n)$; so $\mathcal E_2(q)$ is measurable. Fix $T$, and let
+$\norm{\mathsf v}_{\mathsf R}:=(\mathsf v^\top\mathsf R_T\mathsf v)^{1/2}$ and $\norm{\mathsf v}_{\hat{\mathsf R}}:=(\mathsf v^\top\hat{\mathsf R}_T\mathsf v)^{1/2}$,
+seminorms on $\R^{1+q'}$.
+
+\emph{Step 1: degenerate directions.} Let $\mathcal K_T:=\ker\mathsf R_T=\{\mathsf v:\norm{\mathsf v}_{\mathsf R}=0\}$. For $\mathsf v$
+in a basis of $\mathcal K_T$, $\E(\mathsf v^\top\check\zeta_i)^2=0$, so $\mathsf v^\top\check\zeta_i=0$ almost surely; let
+$\mathcal A_T$ be the event that this holds for all $i$ and all basis vectors, so $\P(\mathcal A_T)=1$. On $\mathcal A_T$,
+$\norm{\mathsf v}_{\hat{\mathsf R}}=0$ for every $\mathsf v\in\mathcal K_T$, and
+\begin{equation}\label{eq:B-aux-dom}
+  \norm{\mathsf v}_{\hat{\mathsf R}}\le\rho_T\norm{\mathsf v}_{\mathsf R}\ \ \text{for all }\mathsf v\in\R^{1+q'},\qquad
+  \rho_T:=\sup\{\norm{\mathsf v}_{\hat{\mathsf R}}:\norm{\mathsf v}_{\mathsf R}=1\}<\infty .
+\end{equation}
+Indeed, both seminorms are unchanged when a vector of $\mathcal K_T$ is added to $\mathsf v$; on $\mathcal K_T^\perp$,
+$\norm\cdot_{\mathsf R}$ is a norm, so the continuous $\norm\cdot_{\hat{\mathsf R}}$ is bounded on its (compact) unit sphere
+there; homogeneity gives the inequality.
+
+\emph{Step 2: one direction.} Fix $\mathsf v_0=(a,w_T^\top)^\top$ with $\norm{\mathsf v_0}_{\mathsf R}=1$, that is, $a^2+\mathsf s^2=1$
+with $\mathsf s^2:=\Var(w^\top\zeta)$. Put $h_i:=\mathsf v_0^\top\check\zeta_i=a+Y_i$, $Y_i:=w^\top\zeta_i$; the $h_i$ are i.i.d.,
+$\E Y_i=0$, $\E h_i^2=1$ and $\norm{\mathsf v_0}^2_{\hat{\mathsf R}}=n^{-1}\sum_ih_i^2$. If $\mathsf s>0$, $Y_1$ satisfies the
+hypothesis of Lemma~\ref{lem:B-aux-subg} with $\mathsf c^2=L^2\mathsf s^2$ (Assumption~A4); if $\mathsf s=0$, $Y_1=0$ almost
+surely. In both cases $\E Y_1^{2k}\le2\,k!\,(2L^2\mathsf s^2)^k$ for $k\ge1$. Using
+$(a+y)^{2k}\le2^{2k-1}(a^{2k}+y^{2k})$, $a^2\le1$, $\mathsf s^2\le1$ and $L\ge1$,
+\begin{gather*}
+  \E h_1^4\le8(a^4+16L^4\mathsf s^4)\le128L^4(a^2+\mathsf s^2)^2=128L^4,\\
+  \frac{\E h_1^{2k}}{k!}\le2^{2k-1}\Big\{\frac{a^{2k}}{k!}+2(2L^2\mathsf s^2)^k\Big\}\le\frac32(8L^2)^k\quad(k\ge2).
+\end{gather*}
+As in Lemma~\ref{lem:B-aux-subg}(iv), $\E e^{-\lambda h_1^2}\le1-\lambda+\lambda^2\E h_1^4/2\le e^{-\lambda+64\lambda^2L^4}$ for
+$\lambda\ge0$ (lower tail); and for $0\le\lambda\le1/(16L^2)$, by monotone convergence (upper tail),
+$\E e^{\lambda h_1^2}\le1+\lambda+\tfrac32(8\lambda L^2)^2/(1-8\lambda L^2)\le1+\lambda+192\lambda^2L^4\le e^{\lambda+192\lambda^2L^4}$.
+Markov's inequality with $\lambda=1/(640L^4)$ in the first line and $\lambda=1/(384L^4)$ in the second gives
+\begin{align*}
+  \P\big(n^{-1}\textstyle\sum_ih_i^2\le\tfrac45\big)&\le e^{4\lambda n/5}\big(\E e^{-\lambda h_1^2}\big)^n\le\exp(-\lambda n/5+64n\lambda^2L^4)=\exp\{-n/(6400L^4)\},\\
+  \P\big(n^{-1}\textstyle\sum_ih_i^2\ge2\big)&\le e^{-2\lambda n}\big(\E e^{\lambda h_1^2}\big)^n\le\exp(-\lambda n+192n\lambda^2L^4)=\exp\{-n/(768L^4)\}.
+\end{align*}
+Hence
+\begin{equation}\label{eq:B-aux-onedir}
+  \P\big\{\norm{\mathsf v_0}^2_{\hat{\mathsf R}}\notin[\tfrac45,2]\big\}\le2\exp\{-n/(6400L^4)\}\qquad\text{for every fixed }\mathsf v_0\text{ with }\norm{\mathsf v_0}_{\mathsf R}=1 .
+\end{equation}
+
+\emph{Step 3: a net.} The range of $\mathsf R_T^{1/2}$ has dimension $r\le1+q'$, and $\norm{\mathsf v}_{\mathsf R}=\norm{\mathsf R_T^{1/2}\mathsf v}$,
+so $\mathsf v\mapsto\mathsf R_T^{1/2}\mathsf v$ maps $\{\norm{\mathsf v}_{\mathsf R}=1\}$ onto the unit sphere of this range. A maximal subset
+of that sphere whose points are pairwise more than $1/10$ apart has at most $21^r$ points (the balls of radius $1/20$
+around them are disjoint and lie in the ball of radius $21/20$), and every point of the sphere is within $1/10$ of it.
+One preimage of each point gives a set $\mathcal V_T$, determined by $\mathsf R_T$, of at most $21^{1+q'}$ vectors with
+$\norm{\mathsf v_0}_{\mathsf R}=1$ such that every $\mathsf v$ with $\norm{\mathsf v}_{\mathsf R}=1$ is within $\norm\cdot_{\mathsf R}$-distance $1/10$ of one.
+
+Suppose that $\mathcal A_T$ holds and that $\norm{\mathsf v_0}^2_{\hat{\mathsf R}}\in[\tfrac45,2]$ for every $\mathsf v_0\in\mathcal V_T$. For
+$\norm{\mathsf v}_{\mathsf R}=1$ and its $\mathsf v_0$, \eqref{eq:B-aux-dom} gives $\norm{\mathsf v-\mathsf v_0}_{\hat{\mathsf R}}\le\rho_T/10$.
+The triangle inequality gives first $\norm{\mathsf v}_{\hat{\mathsf R}}\le\sqrt2+\rho_T/10$, hence $\rho_T\le\sqrt2+\rho_T/10$
+and $\rho_T\le10\sqrt2/9$; and then
+\[
+  \norm{\mathsf v}_{\hat{\mathsf R}}\ge\sqrt{4/5}-\sqrt2/9>0.894-0.158=0.736,\qquad\text{so}\qquad
+  \norm{\mathsf v}^2_{\hat{\mathsf R}}>0.54>\tfrac12 .
+\]
+By homogeneity and Step~1, $\mathsf v^\top\hat{\mathsf R}_T\mathsf v\ge\tfrac12\mathsf v^\top\mathsf R_T\mathsf v$ for every $\mathsf v\in\R^{1+q'}$.
+
+\emph{Step 4: union bound.} By~\eqref{eq:B-aux-E2} and Step~3, $\mathcal E_2(q)$ contains the intersection over $T$ of
+$\mathcal A_T$ and of the events $\{\norm{\mathsf v_0}^2_{\hat{\mathsf R}}\in[\tfrac45,2]\}$, $\mathsf v_0\in\mathcal V_T$. There are at most
+$\binom p{q'}21^{1+q'}\le(ep/q')^{q'}21^{1+q'}$ pairs $(T,\mathsf v_0)$. Put $\mathsf k:=q'\log(ep/q')$; since $q'\le p$,
+$\mathsf k\ge q'\ge1$, so the logarithm of twice this number is at most
+$\log2+\mathsf k+(1+q')\log21\le(\log2+1+2\log21)\mathsf k\le7.79\,\mathsf k$. By~\eqref{eq:B-aux-onedir} and the hypothesis
+$\mathsf k\le c_2n/L^4$,
+\[
+  \P\{\mathcal E_2(q)^c\}\le\exp\Big\{7.79\,\mathsf k-\frac{n}{6400L^4}\Big\}\le\exp\Big\{-\Big(\frac1{6400}-7.79\,c_2\Big)\frac{n}{L^4}\Big\}
+  \le\exp\Big(-\frac{c_2n}{L^4}\Big),
+\]
+because $8.79\,c_2=8.79\cdot10^{-5}\le1/6400$.
+
+\emph{(d)} Here $q'=q=q_n(M)\le p$. Since $M\log n\le\sqrt n$, $q'\le C_qM\log n+1\le C_q\sqrt n+1$; and
+$\log(ep/q')\le1+\log p\le1+A\log n$. So $q'\log(ep/q')\le(C_q\sqrt n+1)(1+A\log n)\le c_2n/L^4$ for $n\ge n_B$. The
+threshold $n_B$ is finite because the left side is of order $\sqrt n\log n$, and it depends on $(s,A,L)$ only.
+
+\emph{(e)} On $\mathcal E_1$ every $\hat s_j>0$, so $p_{\mathrm{ret}}=p$, and by~\eqref{eq:B-aux-zeta}
+$X_j=\{\sd(x_j)/\hat s_j\}C\mathsf Z_j$, that is $X_T=C\mathsf Z_T\Theta_T$; since
+$\mathsf Z^\top C\mathsf Z=\sum_i(\zeta_i-\bar\zeta)(\zeta_i-\bar\zeta)^\top=n\hat\Sigma^\zeta$, $G_T=n\Theta_T\hat\Sigma^\zeta_T\Theta_T$.
+Let $1\le\abs T\le q'$ and $u\in\R^T$, and let $w\in\R^p$ equal $\Theta_Tu$ on $T$ and $0$ elsewhere, so
+$\abs{\supp w}\le q$. With $a:=-w^\top\bar\zeta$, on $\mathcal E_2(q)$,
+\begin{equation}\label{eq:B-aux-centred}
+  u^\top G_Tu=n\,w^\top\hat\Sigma^\zeta w=\sum_i(a+w^\top\zeta_i)^2\ge\tfrac n2\big\{a^2+\Var(w^\top\zeta)\big\}
+  \ge\tfrac n2\,w_T^\top\Corr(x_T)w_T\ge\tfrac{c_\psi}2\norm w^2\ge\tfrac{c_\psi}4\norm u^2 ,
+\end{equation}
+the last step because $\norm w^2=\sum_{j\in T}\{\Var(x_j)/\hat s_j^2\}u_j^2$ and $\hat s_j^2\le2\Var(x_j)$ on $\mathcal E_1$.
+
+\emph{(f)} Let $S,J$ be disjoint with $\abs{S\cup J}\le q'$, $J=\{j_1,\dots,j_r\}$, $r\ge1$, and
+$T_l:=S\cup\{j_1,\dots,j_l\}$ ($0\le l\le r$). Each $T_l$ with $l\ge1$ has $1\le\abs{T_l}\le q'$, so
+$\lmin(G_{T_l})\ge c_\psi/4\ge g_0$ by~(e), and by Lemma~\ref{lem:B-score}(d) and~(b), which concern the design alone,
+\[
+  \frac{D_{T_l}}{D_{T_{l-1}}}\ge\upsilon_n(g_0)=\frac{(n+1)g_0+1}{g_0+1}\ge\frac{g_0}{1+g_0}(n+1)=c_D(n+1).
+\]
+The product over $l\le r$ gives $D_{S\cup J}/D_S\ge\{c_D(n+1)\}^{\abs J}$, an equality for $J=\emptyset$. For
+(ND; $c_D,m$): if $1\le j\le\min(m,p-\sz)$ and $J\subseteq\set p\setminus\Sz$ has $\abs J=j$, then
+$\abs{\Sz\cup J}=\sz+j\le\min\{p,\sz+m\}\le q'$, so $(D_{\Sz}/D_{\Sz\cup J})^{1/2}\le\{c_D(n+1)\}^{-j/2}$, and so
+is the average of these terms over $J$.
+
+\emph{(g)} This part is deterministic, for every $p$ with $1\le p\le n^A$ and every $\sz\le s$ in the definition of $m_n$.
+With $\mathsf N(t):=\sz\log(2p)+\tfrac{\sz+2}2\log(n+1)+3t$, $m_n(t)=\min\{K,\sz+\lceil\mathsf N(t)/\log2\rceil\}$; since $\mathsf N$
+is increasing and $\lceil\cdot\rceil$, $\min\{K,\cdot\}$ are nondecreasing, $m_n$ is nondecreasing on $\R$. Next,
+$m_n(t)\le\sz+1+\mathsf N(t)/\log2$, and $\log(2p)\le\log2+A\log n$, $\log(n+1)\le2\log n$ ($n\ge2$) give
+$\mathsf N(M\log n)\le s\log2+(sA+s+2+3M)\log n$ and $m_n(M\log n)+s\le3s+1+(sA+s+2+3M)\log n/\log2$. The right side is at most $C_qM\log n=2(sA+2s+4)M\log n/\log2$ if and only if
+$(3s+1)\log2\le\{(2sA+4s+5)M-(sA+s+2)\}\log n$. Since $M\ge1$, the bracket is at least $sA+3s+3\ge3s+3$, and
+$\log n\ge\log2$; so the inequality holds, and $m_n(M\log n)+s\le C_qM\log n\le\lceil C_qM\log n\rceil$.
+\end{proof}
+
+\begin{lemma}[Window]\label{lem:B-window}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item Let $M\ge1$, $n\ge3$ and $q_n(M):=\min\{p,\lceil C_qM\log n\rceil\}$, with $C_q$ as in
+    Remark~\ref{rem:th-thresholds}. Then $q_n(M)\le(C_qM+1)\log n$. Hence, when Assumptions~A4 and~A5 are in force, for
+    $n\ge n_{C_qM+1}$ (their onset at the window $c=C_qM+1$), Assumption~A4 holds for every $w$ supported on at most
+    $q_n(M)$ predictors, in particular for every $w$ with a single nonzero coordinate, and Assumption~A5 holds for every
+    $T$ with $1\le\abs T\le q_n(M)$.
+  \item For $M\ge1$ put $n_M:=\min\{N\ge8:\sqrt N/\log N\ge M\}$. Then $\sqrt n/\log n\ge M$ for every $n\ge n_M$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $\lceil u\rceil\le u+1$ and $1<\log3\le\log n$, so $\lceil C_qM\log n\rceil\le(C_qM+1)\log n$. So every $w$ with at
+most $q_n(M)$ nonzero entries, and every $T$ with $\abs T\le q_n(M)$, lives on a set of at most $c\log n$ predictors,
+$c=C_qM+1$; apply Assumptions~A4 and~A5 at this window for $n\ge n_c$. A single predictor qualifies because $c\ge1$
+and $n\ge3$.
+\par(b) The derivative of $u\mapsto\sqrt u/\log u$ is $(\log u-2)/(2\sqrt u\log^2u)>0$ for $u>e^2$, and $e^2<8$; so the
+function is increasing on $[8,\infty)$ and tends to infinity, $n_M$ is finite, and
+$\sqrt n/\log n\ge\sqrt{n_M}/\log n_M\ge M$ for $n\ge n_M$.
+\end{proof}
+
+\noindent With $M=1$, part~(a) gives the window $q_n:=q_n(1)$: for $n\ge n_{C_q+1}$, Assumptions~A4--A5 hold on every set of
+at most $q_n$ predictors.
+
+\paragraph{Design lemma.} Put $M_E:=2\bar\kappa$ and $M_C:=M_E/g_0=16\bar\kappa/c_\psi$, and $c_D=g_0/(1+g_0)$ as in
+Proposition~\ref{prop:B-conc}(f); recall that $\theta^*=D_x\bstar$ on $\{p_{\mathrm{ret}}=p\}$.
+
+\begin{lemma}[Design events]\label{lem:B-des}
+In the setting of the design events, let $q\ge1$ be an integer and $q'=\min(q,p)$.
+\begin{itemize}
+  \item[(P)] If Assumption~A4 holds at this $n$ for every $w$ supported on at most $q'$ predictors, and
+    $q'\log(ep/q')\le c_2n/L^4$, then $\P\{\mathcal E_{\rm des}(q)^c\}\le4p\,e^{-c_1n/L^4}+e^{-c_2n/L^4}\le5p\,e^{-c_2n/L^4}$.
+    If $q=q_n(M)$ with $1\le M\le\sqrt n/\log n$, the condition $q'\log(ep/q')\le c_2n/L^4$ holds for every
+    $n\ge n_B(s,A,L)$ (Proposition~\ref{prop:B-conc}(d)).
+  \item[(P$^+$)] Let $\bstar\in\R^p$ be deterministic with $\sz=\abs{\supp\bstar}\le q'$. Under the hypotheses of the first
+    sentence of~(P), $\P(\mathcal E_0^c)\le e^{-c_1n/L^4}$ and
+    $\P\{\mathcal E^+_{\rm des}(q)^c\}\le(4p+1)\,e^{-c_1n/L^4}+e^{-c_2n/L^4}\le5p\,e^{-c_2n/L^4}$. If $q=q_n(M)$ with $M\ge1$ and
+    Assumption~A2 holds, then $\sz\le q'$.
+\end{itemize}
+On $\mathcal E_{\rm des}(q)$:
+\begin{enumerate}[label=(\roman*)]
+  \item $\tfrac12\le \hat s_j^2/\Var(x_j)\le2$ for every $j$. No column is constant in the sample, so $p_{\mathrm{ret}}=p\ge2$.
+    Also $\theta^*_j\ne0$ if and only if $\beta^*_j\ne0$, so $\Sz=\supp\bstar$ is also the true model on the
+    retained columns.
+  \item The inequality defining $\mathcal E_2(q)$ holds for every $a\in\R$ and every $w$ with $\abs{\supp w}\le q'$; in
+    particular $w^\top\hat\Sigma^\zeta w\ge\tfrac12w^\top\Corr(x)w$.
+  \item If Assumption~A5 holds at this $n$ for every $T$ with $1\le\abs T\le q'$, then
+    $\lmin(G_T)\ge c_\psi/4\ge g_0$ for every such $T$ (Proposition~\ref{prop:B-conc}(e)).
+  \item (also cited as (iv)$'$) Let $\sz\le q'$ and let Assumption~A6 hold. On $\mathcal E^+_{\rm des}(q)$:
+    $\norm{\mu}^2\le2\bar\kappa\,\sigs^2(n-1)\le nM_E\sigs^2$, where $\mu=C\Xr\bstar$ (this bound needs
+    $\mathcal E_0$ only); and, under the hypothesis of~(iii), $\norm{\theta^*}^2\le\norm\mu^2/g_0\le nM_C\sigs^2$. This is
+    (E; $M_E$) and (C; $M_C$) in units of $\sigs^2$; after Lemma~\ref{lem:B-scale} with
+    $(a_\circ,\sigma_\circ)=(\alpha^*,\sigs)$ it is (E; $M_E$) and (C; $M_C$) for the unit-noise problem, with the same
+    event $\mathcal E_0$.
+  \item Under the hypothesis of~(iii) (the two claims of Proposition~\ref{prop:B-conc}(f), and the window):
+    \begin{itemize}
+      \item[(DG)] $D_{S\cup J}/D_S\ge\{c_D(n+1)\}^{\abs J}$ for all disjoint $S,J\subseteq\set p$ with
+        $\abs{S\cup J}\le q'$;
+      \item[(ND)] (ND; $c_D,m$) holds for $\Sz$ for every integer $m\ge0$ with $\min\{p,\sz+m\}\le q'$;
+      \item[(W)] if $q=q_n(M)$ with $M\ge1$, Assumption~A2 holds and $0\le t\le M\log n$, then
+        $\min\{p,\sz+m_n(t)\}\le q_n(M)$, so (ND; $c_D,m_n(t)$) holds.
+    \end{itemize}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(P) The hypotheses contain those of Proposition~\ref{prop:B-conc}(a) and~(c); a union bound of their two bounds, with
+$c_2<c_1$ and $p\ge1$, gives the claim.
+\par(P$^+$) Proposition~\ref{prop:B-conc}(b) gives $\P(\mathcal E_0^c)\le e^{-c_1n/L^4}$; with~(P) and a union bound,
+$\P\{\mathcal E^+_{\rm des}(q)^c\}\le(4p+1)e^{-c_1n/L^4}+e^{-c_2n/L^4}\le(4p+2)e^{-c_2n/L^4}\le5p\,e^{-c_2n/L^4}$, since
+$c_2<c_1$ and $p\ge2$. For $q=q_n(M)$: $\sz\le p$, and $\sz\le s<C_q\le C_qM\log n$ because $M\ge1$ and $n\ge3$; so
+$\sz\le\min\{p,\lceil C_qM\log n\rceil\}=q_n(M)=q'$.
+\par(i) On $\mathcal E_1$, $\hat s_j^2\ge\Var(x_j)/2>0$ for every $j$, and $\theta^*_j=\hat s_j\beta^*_j$.
+\par(ii) A vector with at most $q$ nonzero entries has at most $q'$, so the first claim is the definition of
+$\mathcal E_2(q)$. Taking $a=-w^\top\bar\zeta$ there, the left side is $w^\top\hat\Sigma^\zeta w$ and the right side is at least
+$\tfrac12\Var(w^\top\zeta)=\tfrac12w^\top\Corr(x)w$.
+\par(iv) Proposition~\ref{prop:B-conc}(b), whose hypothesis on $\Corr(x_T)$ is that of~(iii); and
+$2\bar\kappa(n-1)\le nM_E$, $M_E/g_0=M_C$. The event $\mathcal E_0$ and the ratio $\Var(x^\top\bstar)/\sigs^2$ do not change
+when $\bstar$ and $\sigs$ are both divided by $\sigs$, and do not involve $\alpha^*$; so the unit-noise problem satisfies
+Assumption~A6 with the same $\bar\kappa$ and has the same event $\mathcal E_0$.
+\par(v) (DG) and (ND) are Proposition~\ref{prop:B-conc}(f). (W): by Proposition~\ref{prop:B-conc}(g), $m_n$ is
+nondecreasing and $\sz+m_n(t)\le s+m_n(M\log n)\le\lceil C_qM\log n\rceil$, so $\min\{p,\sz+m_n(t)\}\le q_n(M)$; apply (ND).
+\end{proof}
+
+\noindent Since $\sqrt n/\log n\ge e/2>1$ for every $n\ge2$, the level $M=1$ is always admissible in
+Lemma~\ref{lem:B-des}; then $q=q_n(1)$, and Assumptions~A4--A5 are used at the window $c=C_q+1$.
