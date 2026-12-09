@@ -1,15 +1,14 @@
-% A0a_setting.tex -- setting and statement of the auxiliary proposition (earlier density result; the earlier selection
-% and misspecification results were removed 2026-12-08, see Sections A.3, A.4 and A.2).  Included by A0_preliminaries.tex.
+% A0a_setting.tex -- setting (the earlier density, selection and misspecification results were removed 2026-12-08/09,
+% see Sections A.2, A.3 and A.4).  Included by A0_preliminaries.tex.
 % Assumptions A1--A10 are those of Section~\ref{sec:asm}; in the earlier text they carried the labels a:th-*,
 % which are replaced here by their numbers: gl=A1, sparse=A2, dim=A3, subg=A4, nec=A5, bs=A6, id=A7', mom=A8,
 % mis=A9', sparse-c=A10.
 
-\subsubsection{Setting and the auxiliary propositions}\label{sec:theory-setting}
+\subsubsection{Setting}\label{sec:theory-setting}
 
-The proofs of the results of Section~\ref{sec:results} use one auxiliary result on the exact posterior: the consistency
-of the fitted density. The selection results are Theorem~\ref{thm:select} and Corollary~\ref{cor:fixed}, proved in
-Appendix~\ref{app:thm2}. Proposition~\ref{thm:th-dist} is stated below, with its proof in
-Section~\ref{sec:B-proof-D}. This subsection fixes the setting and notation that it uses.
+Theorem~\ref{thm:dist} and Corollary~\ref{cor:many}(i) are proved in Section~\ref{app:thm1}; the selection results,
+Theorem~\ref{thm:select} and Corollary~\ref{cor:fixed}, in Appendix~\ref{app:thm2}. This subsection fixes the setting
+and notation that these proofs use.
 
 Throughout, $(x,\yr)$ is a generic observation in the original units: $x\in\R^p$ is a row of the design,
 written as a column vector, with coordinates $x_j$, and $\yr$ is the matching response. Here $p$ is the
@@ -67,19 +66,3 @@ $n<N$, with $N$ arbitrary.
 \paragraph{Exceptional data sets.} The proofs work on data sets with at least two non-constant columns and a
 non-constant response. (The method also runs with a single retained column, Section~\ref{sec:model-data}; that case is
 outside the results below.) Every probability statement counts the other data sets as failures.
-
-\subsubsection{Density consistency: auxiliary proposition}\label{sec:theory-density}
-
-\begin{proposition}[Consistency of the fitted density]\label{thm:th-dist}
-Assume A1--A6. There are fixed constants $c_H>0$ and $M_0$, depending only on
-$s,A,L,c_\psi,\bar\kappa$ (with $a_0=b_0=0.01$ fixed), such that, for every fixed $M\ge M_0$ and all $n\ge n_0(M)$,
-\[
-  \P^*\big[\,\Pi\{d_H(f,f^*)>\epsilon_n\mid\Dn\}>n^{-c_HM}\,\big]\le n^{-c_HM},\qquad
-  \epsilon_n=\sqrt{M\log n/n}.
-\]
-\end{proposition}
-
-The level $M$ is fixed first, and the threshold $n_0(M)$ may depend on it: $n_0(M)$ depends on $M$, the fixed
-constants and the threshold of Assumptions~A4--A5 at the window $c=C_qM+1$, with $C_q$ as in
-\eqref{eq:csel}, and it also ensures $n\ge3$ and $\sqrt n/\log n\ge M$. The proof is in
-Section~\ref{sec:B-proof-D}.
