@@ -21,6 +21,9 @@ Fables, nothing above high. Gating review by a non-author.
 ## Agents
 | Id | Agent | Task | Output | Status |
 |---|---|---|---|---|
+| F-LEAD | Fable 5.2 CP high | reduction analysis | `PLAN.md` | running (task ...32c78ae9) |
+| A-LMAP | Astra 6.2 high | paper→Lean map, Lean-line estimates | `LEAN_MAP.md` | running (task ...bdfd93b1) |
 
 ## Log
 - 2026-12-09: branch created and pushed; inputs surveyed.
+- 2026-12-09 13:26 CT: wave 1 launched (F-LEAD, A-LMAP).
