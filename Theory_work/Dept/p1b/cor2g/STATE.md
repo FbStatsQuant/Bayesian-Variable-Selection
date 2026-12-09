@@ -22,8 +22,11 @@ Fables, nothing above high. Gating review by a non-author.
 | Id | Agent | Task | Output | Status |
 |---|---|---|---|---|
 | F-LEAD | Fable 5.2 CP high | reduction analysis | `PLAN.md` | running (task ...32c78ae9) |
+| A-S1 | Astra 6.2 high | independent Part I route scout | `SCOUT_PART1.md` | running (task ...61573680) |
+| A-S2 | Astra 6.2 high | independent Part II route scout | `SCOUT_PART2.md` | running (task ...8678daa8) |
 | A-LMAP | Astra 6.2 high | paper→Lean map, Lean-line estimates | `LEAN_MAP.md` | running (task ...bdfd93b1) |
 
 ## Log
 - 2026-12-09: branch created and pushed; inputs surveyed.
 - 2026-12-09 13:26 CT: wave 1 launched (F-LEAD, A-LMAP).
+- 13:3x CT: manager relays owner FULL-THROTTLE ASTRA (waves; hold cleanly on any Codex limit before ~16:25 CT and report). Added A-S1, A-S2 (independent scouts feeding PLAN.md).
