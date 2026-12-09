@@ -3,12 +3,18 @@
 Branch `dept/theory-t1-short` (paper), `lean/thm1-short` (Lean prototypes, unused so far). Charter: `../BRIEF.md`.
 Team context: `TEAM_BRIEF.md` (§8 = HQ orders of 2026-12-08).
 
-## Roles (owner direction via HQ, 2026-12-08)
-- The lead Fable is the orchestrator: does the maths, owns the plan, integrates, signs CP-A and CP-B.
+## Roles (owner direction via HQ and the manager, 2026-12-08)
+- The lead Fable is Team T1's **orchestrator**. It does the maths itself (it is not just a dispatcher); it owns the
+  plan and decides how to use the second Fable, the 3 Opus, the 2 Neon, Astra's review and any extra workers; it
+  integrates the results and signs the team's CP-A and CP-B.
+- The second Fable (F2) is a full worker under the lead's direction (rival route, hard section). A third Fable (F3,
+  Claude Work, owner-authorised) works the same way.
+- The Theory manager stays above both teams: it coordinates the shared §A.1 and the Lean build queue, and reports
+  to HQ.
 - The lead is the decision owner of the joint §A.1 cell (items both Thm 1 and Thm 2 use); the T2 lead co-signs.
-- Second Fable (F2) and third Fable (F3, Claude Work, owner-authorised) work under the lead.
 - No agent above effort high. Agents are added in waves, sized by need (no burst).
-- Nothing on Thm 3, Cor 2(ii)/2G/3, Thm 4, Thm 5 is rewritten now; savings seen there go to `LATER.md`.
+- Scope is Thm 1 + Cor 2(i) only. Nothing on Thm 3, Cor 2(ii)/2G/3, Thm 4, Thm 5 is acted on; savings seen there go
+  to `LATER.md` (location, estimated saving), which is included in CP-A and CP-B.
 - Lean: builds only through the Lean Dept (NOTS: at most 2 jobs / 32 cores for both teams).
 - **Owls (Lean Dept rules, owner limits, relayed by the manager 2026-12-08; binding; amends BRIEF §3 rule 6):**
   - Until the Lean Dept says `Lean/scripts/owls_build.sh` is ready (it will land on `lean/thm{1,2}-short`; the manager
