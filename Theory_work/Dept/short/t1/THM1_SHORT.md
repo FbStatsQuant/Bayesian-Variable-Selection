@@ -156,8 +156,9 @@ For other owners, not edited by Team T1:
 
 | Where | What | Owner |
 |---|---|---|
-| `A4_cor2g_part2.tex` l.533; `A5_cor3.tex` l.529–530 | prose mention of the null constant-response fact: the anchor is now `T1s:null` in §A.2 | Corollary 2G / Corollary 3 |
-| `A4_cor2g_part2.tex` l.542–550 | quotes the archival $e^{-3t/2}$ size bound of the working proof; the paper's Step 3 proves $e^{-t}$ after its prefactor. Keep the archival pin; do not redirect it to the shortened Step 3 (Astra §E) | Corollary 2G |
+| `A4_cor2g_part2.tex` l.533 | prose mention of the null constant-response fact — **moot after the Cor 2G rewrite** (kept only for historical record) | Corollary 2G |
+| `A5_cor3.tex` l.529–530 | prose mention / `\todo` of the null constant-response fact: the anchor is now `T1s:null` in §A.2 (note: in `A5_cor3` under A9$'$, rather than A1) | Corollary 3 |
+| `A4_cor2g_part2.tex` l.542–550 | quotes the archival $e^{-3t/2}$ size bound of the working proof — **moot after the Cor 2G rewrite** (kept only for historical record) | Corollary 2G |
 | `Theory_work/Dept/t1/THM1.md` l.550 (frozen) | cites "the sentence after the proof" of Theorem 2's Lemma A.4, now folded into that lemma's statement | archival; not edited |
 | `A3_thm3.tex` l.89, 98, 103, 894 | stale printed numbers | LATER list L12, L13 |
 
