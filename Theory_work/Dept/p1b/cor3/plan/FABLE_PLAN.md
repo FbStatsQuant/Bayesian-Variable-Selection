@@ -10,7 +10,7 @@ A1 usage map and `OPEN_DECISIONS.md` (no Cor 3 item there). Baseline build run h
 ## 0. Bottom line
 
 - **§A.5 is 14.0 pp (pp.114–128). Realistic plan: 14.0 → about 12.2 pp.** Commit A (zero-Lean) −1.2 to −1.6 pp as the
-  checker stands, −1.5 to −2.0 pp with four small checker relaxations. Commit B (after the freeze) −0.2 pp at most.
+  checker stands, −1.7 to −2.0 pp with three small checker relaxations. Commit B (after the freeze) about −0.25 pp.
 - This is a smaller cut than Pods 1–4, for a stated reason: the proof proper (l.1–592, 9.1 pp) is already telegraphic,
   it is mirrored lemma by lemma in Lean that is half written (`Hellinger`, `PostCond`, `Norms`, `PartIa`, `PartIIa`
   exist), and its printed constants ($162L^2$, $1/(29L^2)$, $8$, $m_M$, $n_1(M)$) pin the Hellinger route. Its only
@@ -73,7 +73,7 @@ A* = zero-Lean but blocked by the checker; needs the relaxation of §2.2. B = he
 | Z11 | 643–672 | Remark 1: non-contraction obtained from Lemma N4(ii) at $M=\tfrac14$ (on $S=T$, $\norm\delta_2=\sqrt n\norm\delta_{\rm st}$), so the interval bound, the $v$-tail and the event bookkeeping go; keep the hypothesis check and "posterior variance → 1" (printed in B2 remark 1); drop the closing sentence (verbatim B2 213–214) | A | 10–12 | 0.18 | 0 | none (the Claim is plain text, not an environment; its constants $\tfrac14,\tfrac12$ are printed nowhere else) | medium: a re-proof with no Lean gate |
 | Z12 | 693–713 | Proof of N2: 15 → 11 (two-point bound and Gaussian total variation cited as standard, with the formula); afterword 6 → 3 | A | 6–7 | 0.1 | 0 | none | low |
 | Z13 | 730–737, 739–793 | SH: comment loses the sentence that repeats B2 230–231 and `B_assumptions` 349–350; proof 55 → 45 (Step 1 reuses the expansion of "Facts"; the three bullets of Step 2 run in). `A5:fitted`, the four step heads and the statement untouched | A | 10–12 | 0.18 | 0 | L46 label; consumers `prop:B-Cbeta`, A3 l.610 | medium: the only proof of `prop:B-Cbeta`, no Lean gate |
-| Z14 | 809–833 | N4 proof 21 → 18; afterword 4 → 2; **add** one line for the empty target (F2, §7) | A | 3–4 | 0.06 | 0 | none | low |
+| Z14 | 809–833 | N4 proof 21 → 18; afterword 4 → 2; **add** two lines for the empty target (F2, §7) | A | 2–3 | 0.06 | 0 | none | low |
 | Z15 | 854–884 | N5 proof: (d) 8 → 5; (e) example by citation of `prop:B-A8b`(1),(2) at $\gamma=3$ (same law); afterword 7 → 1 (it repeats B2 243–246) | A | 10–12 | 0.18 | 0 | none | low |
 | | | **Commit A, checker as is** | | **86–102** | **1.3–1.6** | **0** | | |
 | X1 | 362–370 | Delete remark `A5:conv-rem` ("not needed for (I-a)" by its title) | A* | 9 | 0.14 | 0 | label cited nowhere (paper or Lean list) | none |
@@ -185,10 +185,10 @@ Common rules, to be pasted into every card.
 
 | Card | Model | Exclusive base lines | Ids | Target |
 |---|---|---|---|---:|
-| A4 | Sonnet 5.5 | 794–884 | Z14, Z15, F2 | −13 to −16 |
+| A4 | Sonnet 5.5 | 794–884 | Z14, Z15, F2 | −12 to −15 |
 | A3 | Opus 5.5 | 714–793 | Z13 | −10 to −12 |
 | A2 | Opus 5.5 | 593–713 | Z9, Z10, Z11, Z12 (X3 if granted) | −29 to −34 (−37 to −42) |
-| A1 | Sonnet 5.5 | 1–592 | Z1–Z8, F1 (X1, X2 if granted) | −31 to −37 (−45 to −51) |
+| A1 | Sonnet 5.5 | 1–592 | Z1–Z8, F1 (X1, X2 if granted) | −34 to −40 (−48 to −54) |
 | A5 | Haiku 5.5 | none (read-only) | chores | — |
 | B | Opus 5.5 | none (patch file) | B1, B2, memo | held |
 
