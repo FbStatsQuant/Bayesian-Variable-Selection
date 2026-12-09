@@ -136,6 +136,28 @@ Team context: `TEAM_BRIEF.md` (§8 = HQ orders of 2026-12-08).
 - **D5:** T1 makes the edit (T2's wish; accepted), as a separate commit after T2's cut and both CP-Bs, from T2's
   Part A, B.1–B.3, C.1 as they stand in T2's CP-B tex, plus the additions of `JOINT_CELL.md` §7 J3 and §10; T2 marks
   it pending in its CP-B.
+- **STATUS at 00:00 CST (2026-12-09):**
+  - All five units FINAL from their writers. `tex/` (as written): T1_core 301, T1_contraction 138 (+ T1_alt_E2),
+    T1_design 327, T1_scale_hell 137, T1_thm1 222 lines. `tex_wp/` = the same in the working proofs' notation
+    (TR1, TR2; binding dictionary `SYMBOLS_FINAL.md`; re-apply scripts `tex_wp/tr1_apply.py`, `tex_wp/tr2_apply.py tex
+    tex_wp`). **Measured together: 19 pages, 0 errors** (`measure.py` with `tex_wp/_shim.tex` first, for the
+    `definition` environment). 1,600 source lines -> 1,036.
+  - Pointer fixes applied to `tex/` and re-applied to `tex_wp/` (see `tex/FIXLIST.md`): label `def:B-fd` on the
+    definition of (E), (C), (ND) in T1_core; `eq:csel` for C_q in T1_design l.245; `A1:sec:const` in T1_moved_to_appB.
+  - Controller report `tex/CONTROL_REPORT.md`: clean after the label fix.
+  - **Gating checks:** F3 Part A (tex core on its merits) CORRECT; Part C (misspec removal) PASS; **Part B (the five
+    units against sources) RUNNING** (restarted 23:56 CST: F3's turn had ended after Parts A and C) -> `CHECK_F3.md`.
+    **F2 is checking the transliteration** -> `CHECK_F2_translit.md`. **Astra is reviewing the delivery** ->
+    `audit/ASTRA_CPB_review.md`.
+  - Other agents running: W5 (redirects, removed/merged list; `SYMBOLS.md` draft done), PORT phase 1 (local branch
+    `port/t1-thm1`, not pushed), J3 (additions and crosswalk for the shared Tools file -> `tex_wp/J3_*`).
+  - Dictionary sent to the manager for C2G. Lean Dept: reading confirmed; last green check = HQ's job 3143854; fresh run
+    in progress; Lean constants recorded; O1a sized (about -1,170 Lean lines for Theorem 1); Step 3 kept in Lean (HQ).
+  - **CP-B assembly, to do when the checks land:** apply F3's/F2's/Astra's fixes to `tex/`, re-run the two apply
+    scripts, re-measure; PORT phase 2 (final units, rebase on T2's cut, push, SHA to the manager); `THM1_SHORT.md`
+    (statement verbatim; correspondence table from the five notes files; removed/merged list; redirect list; ledger
+    before/after measured; Astra's review and responses; Lean handoff note final; LATER list; O1 dossier with the
+    Lean sizing and C2G's precedent; symbol dictionary); send CP-B to the manager.
 - **After the writers report:** (1) lead reads each unit; (2) the non-author Fable (F3, thread ...8e22a959..., Claude
   Work) checks every unit against the frozen text and K5–K11 on their merits; (3) Astra reviews correctness and
   clarity; (4) compile all units with `tex/measure.py`, measure pages; (5) `THM1_SHORT.md`: statement verbatim,

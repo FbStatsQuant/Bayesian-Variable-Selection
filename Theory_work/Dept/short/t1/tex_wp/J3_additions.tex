@@ -1,0 +1,154 @@
+% J3_additions.tex (agent J3, Team T1, 2026-12-08/09). Items for the Tools file A0t_tools.tex, to be placed after
+% Theorem 2's items (A2:slab ... A2:chisq). Text taken from A0c_tools.tex l.47-126 and A0i_cited_proofs.tex l.49-189;
+% symbols changed by SYMBOLS_FINAL.md only. New labels: A0t:* (proposed; rename freely). Notes: J3.notes.md.
+% Old labels (lem:B-score, lem:B-aux-det, -prior, -tail, -mix, ...) live in J3_crosswalk.tex; lem:B-aux-ridge keeps
+% its own label (item 5 below; J4: it stays Theorem 1's own).
+
+\paragraph{Setting of the next lemmas.} A data set with a defined posterior, in the standing notation ($p$ stands for
+$p_{\rm ret}$). For a model $S$ let $\mathsf M_S:=nX_SH_S^{-1}X_S^\top$ (the matrix $\mathsf M$ of
+Lemma~\ref{A2:smoother} with $\mathsf A=X_S$), and let $P_{X_S}$ be the orthogonal projection onto the column space of $X_S$.
+
+% ---- Item 1: lem:B-score(g), (h). Source A0c l.75-81 (statement), l.89-101 and l.104-105 (proof).
+\begin{lemma}[Conditional posterior given the model]\label{A0t:condlaw}
+In the setting above, with $z_S=X_S^\top\tilde y$ of~\eqref{eq:HS}:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item[(a)] \emph{(Standardised scale.)} $S\mapsto\Pi(S\mid D_n)$ is the exact model marginal of the working
+    model $\tilde y\mid S,\vartheta_S,\tau^2\sim\Normal_n(X_S\vartheta_S,\tau^2I_n)$, $\vartheta_S\mid S,\tau^2\sim\Normal(0,n\tau^2(G_S+I)^{-1})$,
+    $\tau^2\sim\IG(a_0,b_0)$, $S\sim\varpi(\abs S)$. Given $S$,
+    $\vartheta_S\mid\tau^2,S,\tilde y\sim\Normal(nH_S^{-1}z_S,\ n\tau^2H_S^{-1})$ and $\tau^2\mid S,\tilde y\sim\IG(a_0+n/2,\ b_0+Q_S/2)$.
+\item[(b)] \emph{(Response scale.)} With $\theta_S:=s_y\vartheta_S$ and $v:=s_y^2\tau^2$,
+    $\theta_S\mid v,S\sim\Normal(nH_S^{-1}X_S^\top C\yr,\ nvH_S^{-1})$ and
+    $v\mid S\sim\IG(a_0+n/2,\ b_0s_y^2+s_y^2Q_S/2)$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) This is normal--inverse-gamma conjugacy. Given $\tau^2$, the prior precision of $\vartheta_S/\tau$ is $(G_S+I)/n$, so
+the posterior precision is $G_S+(G_S+I)/n=H_S/n$: the posterior mean is $(H_S/n)^{-1}X_S^\top\tilde y=nH_S^{-1}z_S$ and the
+posterior covariance is $n\tau^2H_S^{-1}$. Completing the square, the residual quadratic form is
+$\tilde y^\top\tilde y-z_S^\top(H_S/n)^{-1}z_S=Q_S$, so $\tau^2\mid S,\tilde y\sim\IG(a_0+n/2,b_0+Q_S/2)$. Integrating out $\vartheta_S$
+and $\tau^2$,
+\[
+  p(\tilde y\mid S)\propto\det\{I_n+nX_S(G_S+I)^{-1}X_S^\top\}^{-1/2}\,(b_0+Q_S/2)^{-(a_0+n/2)},
+\]
+and by Sylvester's determinant identity
+$\det\{I_n+nX_S(G_S+I)^{-1}X_S^\top\}=\det\{I+n(G_S+I)^{-1}G_S\}=\det\{(G_S+I)^{-1}H_S\}=D_S$.
+\par(b) Apply the map $(\vartheta_S,\tau^2)\mapsto(s_y\vartheta_S,s_y^2\tau^2)$ to~(a). Here $X_S^\top C\yr=s_yz_S$, and
+an $\IG(a,b)$ variable times $s_y^2$ is $\IG(a,s_y^2b)$.
+\end{proof}
+
+% ---- Item 2: the corollary line (f'), = lem:B-score(f). Statement: A0c l.73-74. Proof: new two-line derivation
+% from A2:smoother(a)-(c) (replaces A0c l.120-126).
+\begin{lemma}[Ridge fit]\label{A0t:ridgefit}
+In the setting above, $Q_S=\tilde y^\top(I-\mathsf M_S)\tilde y$ and $Q_S\ge\norm{(I-P_{X_S})\tilde y}^2$. If $S\ne\emptyset$
+and $\lmin(G_S)\ge g>0$, then $I-\mathsf M_S\preceq(I-P_{X_S})+\mathsf r_gP_{X_S}$ with $\mathsf r_g:=(1+1/g)/(n+1)$.
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{A2:smoother} with $\mathsf A=X_S$, $Y=\tilde y$. The identity is~(a). By~(b), $\mathsf M_S\preceq P_{X_S}$, so
+$I-\mathsf M_S\succeq I-P_{X_S}$: the lower bound. By~(c),
+$I-\mathsf M_S\preceq I-\frac n{n+1}\big(1-\frac1{(n+1)g}\big)P_{X_S}=(I-P_{X_S})+\big(\frac1{n+1}+\frac n{(n+1)^2g}\big)P_{X_S}$,
+and $\frac n{(n+1)^2g}\le\frac1{(n+1)g}$.
+\end{proof}
+
+% ---- Item 3: lem:B-aux-det(a), (c). Source A0i l.49-59 (statement), l.62-77 and l.87-88 (proof).
+\begin{lemma}[Determinants and projections]\label{A0t:det}
+In the setting above, let $S\subseteq\set p$.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item[(a)] $I-\mathsf M_S=\{I+nX_S(G_S+I)^{-1}X_S^\top\}^{-1}$. This matrix is symmetric and positive definite,
+    $(I-\mathsf M_S)\one=\one$, and $\det(I-\mathsf M_S)=1/D_S$.
+\item[(b)] For nonempty $T\subseteq\set p$ disjoint from $S$ and $u\in\R^{\abs T}$:
+    $\norm{(I-P_{X_S})X_Tu}^2\ge\lmin(G_{S\cup T})\norm u^2$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) As $H_S=(G_S+I)+nG_S$,
+\[
+  \{I+nX_S(G_S+I)^{-1}X_S^\top\}(I-nX_SH_S^{-1}X_S^\top)=I+nX_S(G_S+I)^{-1}\{H_S-(G_S+I)-nG_S\}H_S^{-1}X_S^\top=I .
+\]
+So $I-\mathsf M_S$ is the inverse of a symmetric matrix that is $\succeq I$. Since $X^\top\one=0$, $\mathsf M_S\one=0$.
+By the identity $\det(I-UV)=\det(I-VU)$,
+$\det(I-\mathsf M_S)=\det(I-nH_S^{-1}G_S)=\det(H_S-nG_S)/\det H_S=\det(G_S+I)/\det H_S$.
+
+(b) $\norm{(I-P_{X_S})X_Tu}^2=\min_v\norm{X_Tu-X_Sv}^2$, and $\norm{X_Tu-X_Sv}^2$ is the quadratic form of
+$G_{S\cup T}$ at the vector with blocks $u$ and $-v$, whose squared norm is at least $\norm u^2$.
+\end{proof}
+
+% ---- Item 4: lem:B-aux-tail(a), (b) and the s_0>=1 form lem:B-aux-prior(b). Source A0i l.110-111, 116-128
+% (prior(b)), l.131-149 (tail(a), (b)).
+\begin{lemma}[Prior weights: sums, tails and the form for $s_0\ge1$]\label{A0t:weights}
+Let $p\ge2$ and let $w$ be the weight of~\eqref{eq:score}.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item[(a)] $\binom pkw(k)\le\frac23\,2^{-k}$ for $1\le k\le p$. Hence $\sum_{k>m}\binom pkw(k)\le2^{-m}$ for every integer
+    $m\ge0$, and $\sum_{k=0}^p\binom pkw(k)\le2$.
+\item[(b)] $1/w(k)\le2(2p)^k$ for $0\le k\le p$.
+\item[(c)] If $s_0\ge1$ and $0\le j\le p-s_0$: $\binom{p-s_0}{j}w(s_0+j)/w(s_0)\le\binom{s_0+j}{j}2^{-j}\le(j+1)^{s_0}2^{-j}$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:score}, $w(0)=\frac12$ and $w(k+1)/w(k)=(k+1)/(2p-1-k)$. (a) The ratio of $\binom p{k+1}w(k+1)$ to
+$\binom pkw(k)$ is $(p-k)/(2p-1-k)$. It equals $p/(2p-1)\le\frac23$ at $k=0$ and is at most $\frac12$ for $k\ge1$. So
+$\binom pkw(k)\le\frac12\cdot\frac23\cdot2^{-(k-1)}$ for $k\ge1$; sum the geometric series, and add $w(0)=\frac12$ for the
+last claim. (b) is Lemma~\ref{A2:weights}(a) with $k=0$ (for $k=0$ in~(b), $1/w(0)=2$). (c) The left side equals
+\[
+  \prod_{i=0}^{j-1}\frac{p-s_0-i}{i+1}\cdot\frac{s_0+i+1}{2p-1-s_0-i}
+  =\binom{s_0+j}{j}\prod_{i=0}^{j-1}\frac{p-s_0-i}{2p-1-s_0-i},
+\]
+and each factor of the last product is at most $\tfrac12$, because $s_0+i\ge1$. Finally
+$\binom{s_0+j}{j}=\prod_{i=1}^{s_0}(j+i)/i\le(j+1)^{s_0}$.
+\end{proof}
+
+% ---- Item 6: lem:B-aux-mix. Source A0i l.168-189. (Item 5, the ridge lemma, is at the end of this file.)
+\begin{lemma}[A probability density]\label{A0t:mix}
+In the setting above, let $\bar a_n:=a_0+\frac n2$. Identify the hyperplane $\one^\perp\subset\R^n$ with $\R^{n-1}$ through an
+orthonormal basis, and let $du$ be the Lebesgue measure on it. For $c>0$, $S\subseteq\set p$ and $u\in\one^\perp$ let
+\[
+  \mathsf m_c(S;u):=\mathsf C_n(c)\,D_S^{-1/2}\,\{2c+u^\top(I-\mathsf M_S)u\}^{-\bar a_n},\qquad
+  \mathsf C_n(c):=\frac{2^{\bar a_n}\,\Gamma(\bar a_n)\,c^{a_0+1/2}}{(2\pi)^{(n-1)/2}\,\Gamma(a_0+\frac12)} .
+\]
+Then
+\[
+  \mathsf m_c(S;u)=\int_0^\infty\mathsf n_{S,v}(u)\,\mathrm{ig}_c(v)\,dv,\qquad
+  \mathsf n_{S,v}(u):=(2\pi v)^{-(n-1)/2}\,D_S^{-1/2}\exp\Big\{-\frac{u^\top(I-\mathsf M_S)u}{2v}\Big\},
+\]
+where $\mathrm{ig}_c$ is the density of $\IG(a_0+\frac12,c)$, and $\int_{\one^\perp}\mathsf m_c(S;u)\,du=1$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{A0t:det}(a), $I-\mathsf M_S$ maps $\one^\perp$ to itself, and its restriction to $\one^\perp$ is
+positive definite with determinant $1/D_S$, since its eigenvalue on $\one$ is $1$. So $\mathsf n_{S,v}$ is the
+density on $\one^\perp$ of the centred Gaussian law with covariance $v(I-\mathsf M_S)^{-1}$, and the mixture
+$\int_0^\infty\mathsf n_{S,v}\,\mathrm{ig}_c(v)\,dv$ is a probability density. With
+$\mathrm{ig}_c(v)=c^{a_0+1/2}v^{-a_0-3/2}e^{-c/v}/\Gamma(a_0+\frac12)$ and $Q:=u^\top(I-\mathsf M_S)u$, the mixture equals
+\[
+  \frac{c^{a_0+1/2}\,D_S^{-1/2}}{(2\pi)^{(n-1)/2}\Gamma(a_0+\frac12)}\int_0^\infty v^{-\bar a_n-1}e^{-(c+Q/2)/v}\,dv
+  =\frac{c^{a_0+1/2}\,D_S^{-1/2}\,\Gamma(\bar a_n)}{(2\pi)^{(n-1)/2}\Gamma(a_0+\frac12)}\Big(c+\frac Q2\Big)^{-\bar a_n},
+\]
+which is $\mathsf m_c(S;u)$.
+\end{proof}
+
+% ---- Item 5: lem:B-aux-ridge, general c. Source A0i l.151-166. No symbol of it changes under SYMBOLS_FINAL.
+% PLACEMENT (J4): it stays Theorem 1's own, next to the fixed-design lemma. tex_wp/T1_core.tex l.28-51 ALREADY
+% carries it with the same label (its proof is the writing wave's slightly reworded version). Place ONE copy only.
+\begin{lemma}[Ridge quadratic forms]\label{lem:B-aux-ridge}
+Let $X\in\R^{n\times p}$ have centred columns. For $T\subseteq\set p$ and $c>0$ put
+$\mathsf M^{(c)}_T:=X_T\{G_T+(c/n)(G_T+I)\}^{-1}X_T^\top$ ($\mathsf M^{(c)}_\emptyset=0$), and let $P_T$ be the
+orthogonal projection onto the column space of $X_T$ ($P_\emptyset=0$). Then $\mathsf M^{(1)}_T=\mathsf M_T$, and:
+\begin{enumerate}[label=(\alph*)]
+  \item for every $u\in\R^n$,
+    $u^\top(I-\mathsf M^{(c)}_T)u=\min_{\phi\in\R^T}\big\{\norm{u-X_T\phi}^2+(c/n)(\norm{X_T\phi}^2+\norm\phi^2)\big\}$;
+  \item $0\preceq\mathsf M^{(c)}_T\preceq P_T$; the range of $\mathsf M^{(c)}_T$ lies in the column space of $X_T$, which lies
+    in $\one^\perp$; $\mathsf M^{(c')}_T\preceq\mathsf M^{(c)}_T$ for $c\le c'$; and
+    $\mathsf M^{(c)}_T\preceq\mathsf M^{(c)}_{T'}$ for $T\subseteq T'$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+$G_T+(G_T+I)/n=H_T/n$, so $\mathsf M^{(1)}_T=\mathsf M_T$. (a) The function in braces is a quadratic in $\phi$ with Hessian
+$2\{G_T+(c/n)(G_T+I)\}\succ0$. Its minimiser is $\hat\phi=\{G_T+(c/n)(G_T+I)\}^{-1}X_T^\top u$, and its minimum is
+$\norm u^2-u^\top X_T\hat\phi$. (b) By~(a), the form $u^\top(I-\mathsf M^{(c)}_T)u$ is at most $\norm u^2$ (take $\phi=0$) and
+at least $\min_\phi\norm{u-X_T\phi}^2=u^\top(I-P_T)u$. The function in braces is nondecreasing in $c$, and for $T\subseteq T'$ a
+vector $\phi\in\R^T$ extended by zeros gives the same value for $T'$. The range claim is clear from the definition.
+\end{proof}
