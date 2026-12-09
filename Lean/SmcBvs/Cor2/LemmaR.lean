@@ -25,8 +25,9 @@ Every statement here is a consequence of A9′ (`CandGaussianResidual`, `Cor2/St
   `P*(D_n^𝒞 ∈ B) ≤ P'_n(B)` with `P'_n = tr.iidLaw n` (`measure_preimage_le_iidLaw`; equality for measurable `B`,
   `measure_preimage_eq_iidLaw`); outer expectations transfer (`outerExpLE_comp`); the loss `1 - Π(S₀^𝒞 ∣ ·)`
   (`lossExact`, `1` off the defined posteriors) is a Borel function with values in `[0, 1]`
-  (`Cor2.measurable_lossExact`, `Cor2.lossExact_nonneg`, `Cor2.lossExact_le_one`), so its Bochner expectation obeys
-  the outer bound (`integral_lossExact_le_of_outerExpLE`), and `P*(HPM = MPM = S₀^𝒞) ≥ 1 - 2b` for every tie rule
+  (`Cor2.measurable_lossExact`, `Cor2.lossExact_nonneg`, `Cor2.lossExact_le_one`), so it is `P*`-integrable
+  (`integrable_lossExact`) and its Bochner expectation obeys the outer bound
+  (`integral_lossExact_le_of_outerExpLE`), and `P*(HPM = MPM = S₀^𝒞) ≥ 1 - 2b` for every tie rule
   `hpm : Ω n → Finset _`, which may depend on `ω` and not only on `D_n^𝒞` (`hpm_mpm_of_outerExpLE`).
 * **(e), positive half.** For a deterministic embedding `C : Fin |𝒞| ↪ Fin p` of the candidates with
   `P_{x_𝒞} = P_x ∘ (x ↦ x_𝒞)⁻¹`: the full-design A4 and A5 give the candidate A4 and A5 with the same `L`, `c_ψ` and
@@ -383,6 +384,22 @@ theorem CandGaussianResidual.outerExpLE_comp {tr : TruthSeq}
         (lintegral_map hg (h.DnC_meas n)).symm
     _ = ∫⁻ x, g x ∂(tr.iidLaw n) := by rw [h.candLaw_eq n]
     _ ≤ b := hb
+
+/-- **(d)** The loss `lossExact tr n (DnC n ω)` is integrable under `P*` (measurable, bounded in `[0, 1]`, on a
+probability space). -/
+theorem CandGaussianResidual.integrable_lossExact {tr : TruthSeq}
+    {Q : ∀ n, Measure ((Fin (tr.p n) → ℝ) × ℝ)} {Ω : ℕ → Type} [∀ n, MeasurableSpace (Ω n)]
+    {Pstar : ∀ n, Measure (Ω n)} {DnC : ∀ n, Ω n → Data n (tr.p n)}
+    (h : CandGaussianResidual tr Q Ω Pstar DnC) (n : ℕ) :
+    Integrable (fun ω => lossExact tr n (DnC n ω)) (Pstar n) := by
+  haveI := h.Pstar_prob n
+  have hmeas : Measurable (fun ω => lossExact tr n (DnC n ω)) :=
+    (Cor2.measurable_lossExact tr n).comp (h.DnC_meas n)
+  exact integrable_of_le_of_le (g₁ := fun _ => (0 : ℝ)) (g₂ := fun _ => (1 : ℝ))
+    hmeas.aestronglyMeasurable
+    (Filter.Eventually.of_forall fun ω => Cor2.lossExact_nonneg tr n (DnC n ω))
+    (Filter.Eventually.of_forall fun ω => Cor2.lossExact_le_one tr n (DnC n ω))
+    (integrable_const (0 : ℝ)) (integrable_const (1 : ℝ))
 
 /-- **(d)** The Bochner expectation of the loss obeys the outer bound. -/
 theorem CandGaussianResidual.integral_lossExact_le_of_outerExpLE {tr : TruthSeq}
@@ -883,7 +900,7 @@ theorem full_to_cand_boundedSNR_at {trF trC : TruthSeq} {n : ℕ} {κbar : ℝ}
     have h0 : 0 ≤ ∫ x, projGap trF trC n C x ^ 2 ∂(trF.Px n) := integral_nonneg fun x => sq_nonneg _
     linarith
   have hκσ : ENNReal.ofReal (κbar * trF.σ n ^ 2) ≤ ENNReal.ofReal (κbar * trC.σ n ^ 2) := by
-    rcases le_or_lt 0 κbar with hκ | hκ
+    rcases le_or_gt 0 κbar with hκ | hκ
     · exact ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left hσle hκ)
     · have hneg : κbar * trF.σ n ^ 2 ≤ 0 := by nlinarith [sq_nonneg (trF.σ n)]
       rw [ENNReal.ofReal_of_nonpos hneg]
