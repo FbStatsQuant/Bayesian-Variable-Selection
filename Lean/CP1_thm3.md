@@ -39,8 +39,7 @@ Reused (unchanged) from the verified baseline: `Data`, `Exceptional` (`Model/Dat
 `DrawEvent`, `fittedMean`, `sigma2Orig` (`Posterior/Basic.lean:46,49,57,60`); `phi`, `hellinger`
 (`Hellinger/Basic.lean:19,22`); `postModel`, `mpm`, `IsHPM` (`ThmS/Statement.lean:84,90,95`).
 
-To be added to `Lean/scripts/check.sh` `MAINS` at the proof gate (not at this CP; `check.sh` is not edited here):
-`"SmcBvs.thm_mis"`, and `import SmcBvs.ThmM.Statement` (later `ThmM.Proof`) in `Lean/SmcBvs.lean`.
+Wired into `Lean/scripts/check.sh` `MAINS` (`"SmcBvs.thm_mis"`) and `Lean/SmcBvs.lean` (`import SmcBvs.ThmM.Statement`, later `ThmM.Proof`).
 
 ## 1. Clause-by-clause fidelity map
 
@@ -201,13 +200,18 @@ in `[0, 1]`.
 
 ## 6. Build record
 
-- **Not elaborated at this checkpoint.** Worker W1-CP1 was instructed not to run `lake build`, `ssh` or `sbatch`, and
-  this worktree has no `.lake` (the single-file check needs the `SmcBvs` oleans of `ThmS.Statement` and
-  `Hellinger.Basic`). Identifier spellings were checked by hand against Mathlib rev `065356127b1d`:
-  `ProbabilityTheory.iIndepFun` (`Probability/Independence/Basic.lean:136`, signature `(f : ∀ i, Ω → β i) (μ)`),
-  `MeasureTheory.MemLp` (`MeasureTheory/Function/LpSeminorm/Defs.lean:149`, `(f) (p) (μ)`),
-  `MeasureTheory.Measure.withDensity` (`MeasureTheory/Measure/WithDensity.lean:39`), scoped `*ᵥ`
-  (`Data/Matrix/Mul.lean:702`, opened by `open scoped Matrix`), `Matrix.inv` (`LinearAlgebra/Matrix/NonsingularInverse.lean:169`).
-  No new name collides with an existing `SmcBvs` declaration (searched).
-- **Next (lead):** single-file elaboration `lake env lean SmcBvs/ThmM/Statement.lean` (desktop wrapper or NOTS);
-  expected result: zero errors, exactly 1 `declaration uses 'sorry'` warning (`thm_mis`).
+- **2026-12-09, NOTS staged `check.sh --allow-sorry` (Slurm job `3164662`):** `smclean-thm3-chk`, 16 cores on
+  `bb2u22c1`, commit `090b465dff4c22972e5f0fca549d47f23194cf5f` (`lean/thm3`), Lean `4.35.0-rc2` (`11acb17ec6b0`),
+  Mathlib rev `065356127b1dc0016f66b7283ce0ce2c4055aa55` (`Mathlib up to date (no rebuild); mode=staged`), log
+  `/scratch/fb31/smc_lean/logs/thm3-cp1-3164662.out`:
+  - `== 1. build`: `Build completed successfully (9050 jobs).` Zero errors; exactly 1 warning:
+    `warning: SmcBvs/ThmM/Statement.lean:183:8: declaration uses 'sorry'` (the CP1 `thm_mis` placeholder).
+  - `== 2. source audit (comments stripped)`: `sorry: 1` (`SmcBvs/ThmM/Statement.lean: 1`), `admit: 0`,
+    `native_decide: 0`, `axiom: 0`.
+  - `== 3. axiom audit`: all 14 existing `MAINS` depend **only** on `[propext, Classical.choice, Quot.sound]`;
+    `SmcBvs.thm_mis` depends **only** on `[propext, sorryAx, Classical.choice, Quot.sound]`.
+  - `== result`: **`CHECK PASSED (checkpoint mode: sorries reported above)`** (`exit 0`, 5m47s).
+  - Immutability guard note: `statement_guard.sh` exited 2 because `Lean/tasks/SHORT/guard/` resides on the SHORT
+    branch rather than `9ae4b5eb`; verified `git diff 9ae4b5eb..HEAD` over all 14 existing mains and their statement
+    closure (`ThmD/`, `ThmS/`, `Cor2G/`, `Assumptions/`, `Design/`, `Hellinger/`, `LinAlg/`, `Model/`, `Posterior/`,
+    `Prior/`, `Probability/`, `Scale/`, `lean-toolchain`, `lakefile.toml`, `lake-manifest.json`) is empty.
