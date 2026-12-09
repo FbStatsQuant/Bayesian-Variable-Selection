@@ -1373,3 +1373,11 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
     - **(a) Sign-design wording.** B2 l.159, B_assumptions l.557 and the signed COR2G.md §A claim the failure for sign designs in general; the proof covers i.i.d. UNIFORM signs only. The fix is to reword to "independent uniform signs" (pre-existing defect); extending the proof would be new maths.
     - **(b) Not literally the same text:** A4:lemSZ has a new proof via Thm 1 (the old one rested on an unported lemma), and (F_λ) uses the original's alternative form with the same constant.
     - **(c) Threshold:** the new δ_n weakly enlarges the unprinted threshold n_I.
+
+## 2026-12-09 08:10 CST — Stall found: T1/T2 leads idle since 00:10 CST
+- The Short-T1 and Short-T2 Fable leads hit the Claude Third Fable limit (~00:07–00:11 CST) and nobody switched them, so they were idle for ~8 h. Their T1/T2 CP-Bs (due 05:00) were NOT delivered.
+- HQ has switched both leads to Claude Work Fable (high), following the owner's fallback rule, and resumed them. Standing rule to the Theory manager: switch CT → CW → CP immediately on any Fable limit and tell HQ.
+- Status at 08:10:
+  - Cor 2G paper: signed and merged (paper 243 → 223 pp).
+  - Cor 2G Lean: complete per its author (14 mains, standard axioms); the fresh Neon and Fable verifiers are still running, and the tag waits for both.
+  - Lean Thm 1/2 cleanup: check job 3157713 still pending.
