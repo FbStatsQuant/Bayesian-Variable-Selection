@@ -24,9 +24,12 @@ Fables, nothing above high. Gating review by a non-author.
 | F-LEAD | Fable 5.2 CP high | reduction analysis | `PLAN.md` | DONE (task ...32c78ae9; thread kept for writing) |
 | A-S1 | Astra 6.2 high | independent Part I route scout | `SCOUT_PART1.md` | DONE (task ...61573680) |
 | A-S2 | Astra 6.2 high | independent Part II route scout | `SCOUT_PART2.md` | DONE (task ...8678daa8) |
+| A-PC | Astra 6.2 high | independent pre-check of R1–R3 | `PRECHECK_R1R2R3.md` | running (task ...4bf6ffbe) |
+| A-BC | Astra 6.2 high | Bobkov–Chistyakov source verification (P3) | `CITE_BC2014.md` | running (task ...e75941f1) |
 | A-LMAP | Astra 6.2 high | paper→Lean map, Lean-line estimates | `LEAN_MAP.md` | DONE (task ...bdfd93b1) |
 
 ## Log
 - 2026-12-09: branch created and pushed; inputs surveyed.
 - 2026-12-09 13:26 CT: wave 1 launched (F-LEAD, A-LMAP).
 - 13:3x CT: manager relays owner FULL-THROTTLE ASTRA (waves; hold cleanly on any Codex limit before ~16:25 CT and report). Added A-S1, A-S2 (independent scouts feeding PLAN.md).
+- Plan sent to the Theory manager (b39ff48b). Pre-checks A-PC, A-BC launched while waiting (no tex edits).
