@@ -51,3 +51,6 @@ import SmcBvs.ThmM.PartIII
 import SmcBvs.ThmM.Proof
 import SmcBvs.Cor3.Statement
 import SmcBvs.Cor3.NonVacuity
+import SmcBvs.Cor3.Norms
+import SmcBvs.Cor3.Hellinger
+import SmcBvs.Cor3.PostCond
