@@ -5,6 +5,24 @@ Signed by the C2G orchestrator (Fable 5.2), 2026-12-09. Branch `dept/theory-c2g-
 `STATE.md`. This file is assembled by `mk_cpb.py` from `cpb_front.md`, the frozen statement and the writers'
 notes.
 
+## 0. Statement-side finding for HQ (not changed by this delivery; HQ decides)
+
+**A remark of the paper claims more than its proof covers.** The second "limit of Part II" (the sign-design
+failure of the comparison inequality) is stated for:
+- `appendix/B2_result_remarks.tex` l.159: "independent sign-valued candidates, at least twice as many as
+  observations, with a fixed independent residual whose fourth moment differs from the normal value";
+- `appendix/B_assumptions.tex` l.557: "i.i.d. sign designs with $p\ge2n$ and a fixed independent residual with
+  $EU^4\ne3$";
+- the signed working statement, `b1/COR2G.md` §A, "Limits of Part II": "i.i.d. sign designs with $p\ge2n$".
+
+The proof, in the frozen text (part 2, l.452-478) and in the shortened one (`c2g_rem.tex`, (L2)), is for entries
+that are i.i.d. **uniform** signs: both Odlyzko's count of sign vectors in the row space and the $2^{j-p}$ bound
+for full row rank use uniformity. Biased signs are not covered. This is not a defect introduced by the
+shortening; Astra found it in the review, and the second Fable confirmed that the proof is exactly the old one.
+It is not part of Corollary 2G's statement (Parts I and II); it concerns a remark.
+**Options:** (a) reword the three places to "independent uniform signs" (one word each; the proof then matches);
+(b) extend the proof to biased signs (new mathematics, not attempted). Team C2G edited none of the three places.
+
 ## 1. What is delivered
 
 - **The shortened proof**, in tex, as seven units under `Theory_work/Dept/short/c2g/tex/` (the frozen files
