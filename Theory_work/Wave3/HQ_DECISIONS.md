@@ -1397,3 +1397,23 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
 - **Standing rule from now on:** HQ decides every theory and Lean item together with its two consultants (Fable CP + Astra). This includes items formerly marked owner-reserved: constants, route changes, wording, and confirmations. When both consultants concur, HQ decides and logs it. When they split, HQ resolves it with another round. The owner gets FYIs only.
 - **lemSZ (Cor 2G):** the merged proof via Thm 1's size clause STANDS. This is D2, signed with both consultants at CP-A and again at the Cor 2G CP-B. The records are to be closed.
 - Theory is to send one consolidated list of the remaining formerly-owner items, for a single consultant batch.
+
+## 2026-12-09 — Rulings on OPEN_DECISIONS.md (2d7537fe), with Fable CP and Astra; where they split, the status quo stands
+- **APPROVED, to be executed in the D5 pass with a non-author Fable check:**
+  - **T1-R6:** carries out the signed ruling R6. All labels, item letters, floors, the measurability clause and M=1 are kept.
+  - **C2G-M, superset half (conservative M1):** paper only, after the Cor 2G Lean freeze. No sequence or threshold changes.
+  - **P2-E:** Fourier citations, with the strict |φ|<1 step kept. Condition: the citation desk first verifies the three sources. Lean keeps its in-house proof.
+- **SPLIT, status quo stands:** SZ-MERGE, the C2G-M error-sequence merge, RC-1, RC-4.
+- **REJECTED or DEFERRED by both:**
+  - T1-O2/O3/O4/O5/O6;
+  - LEAN-S3, keeping option (i);
+  - RC-2/3/5/8/9/11;
+  - ST-2, T2-16, T2-OPT2, T2-R1 (retired);
+  - P2-A/B/C/D/F;
+  - RC-6 + P2-G + T1-O2, kept as one joint item for after the campaign.
+- **Missing items sent to Theory:**
+  - Astra's further T1 cuts (46–76 lines): the same-proof ones go into the D5 pass;
+  - verification of Odlyzko against its source;
+  - T2 LATER L-M5/L-M6: check whether a rate became unstated after the A0h removal;
+  - c2g/CP_A.md:271 is stale.
+- **T2 CP-B:** Astra signs with conditions. The tag pre-cut-t2-selection-integrated is pushed on beae3dc1 as Astra's condition. Still awaiting the Fable consultant and the non-author Fable read of the correspondence table.
