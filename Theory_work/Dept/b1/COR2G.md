@@ -2,6 +2,8 @@
 
 **Status: final proof; SIGNED 2026-12-06 by HQ under owner delegation (advisers Fable AGREE / Astra AGREE).** Phase 2 safe stop (judge, round 2 of 4; `phase2/round2/JUDGE_RULINGS.md`, `dept/theory-b1` `de369bf3`). The statement and the assumptions are as signed in `phase1/PROPOSAL_FINAL.md` §3 (HQ under owner delegation, 2026-12-06; Option A, $\varkappa$ fixed). The statement is reproduced word for word in §A and is not changed anywhere in this file. Ledger: `Theory_work/LEDGER.md`; the statement cells and Notes 3, 5 and 6 of §B match main `fb594821` (`phase2/LEDGER_CHECK.md`). Records: `phase1/` (statement, assumptions, credibility), `phase2/round1/` and `phase2/round2/` (drafts, merged proofs, council reviews, rulings). This file is `phase2/round2/MERGED.md` with the edits E-1 … E-9 of `phase2/round2/JUDGE_RULINGS.md` and no other. No experiment was run. One literature record is a step of a proof (§11). Reading of record (a ruled reading, not a change): "about 240" (note under §A; §10 item 4). Protocol: `Docs/HQ/THEORY_PROTOCOL.md`.
 
+**ERRATUM 2026-12-09 (owner decision; consultants Fable CP and Astra concur).** The second situation of "Limits of Part II" is narrowed to independent uniform signs, in two places of §A: the formal sentence (was "for i.i.d. sign designs with $p\ge2n$"; now "for designs of independent uniform signs with $p\ge2n$") and the plain-language paragraph (was "independent sign-valued candidates"; now "candidates that are independent uniform signs"). Reason: the proof of (L2), §5.8, is for entries that are i.i.d. uniform signs (Odlyzko's count and the $2^{j-p}$ rank bound both use uniformity); biased signs are not covered. Found in the review of the shortened proof (`Theory_work/Dept/short/c2g/COR2G_SHORT.md` §0). This is the only change to §A since the signature of 2026-12-06; it concerns a stated limit of the proof, not Parts I and II. The paper carries the same wording (`appendix/B2_result_remarks.tex` l.159, `appendix/B_assumptions.tex` l.557).
+
 **What the reader gets.**
 - §A the signed statement; §B the assumptions with ledger rows.
 - §0 conventions and the reduction to unit residual variance.
@@ -85,7 +87,7 @@ Assume (R1) and (R2).
   under the candidate A7′(b), those of Thm S(b): $1-\Pi(S_0^{\mathcal C}\mid D_n^{\mathcal C})=O_P(r_n)$, the PIP bound, and
   $P^*(\mathrm{HPM}=\mathrm{MPM}=S_0^{\mathcal C})\to1$.
 - *Limits of Part II.* Its proof compares the law of the sample means and cross-products with that of a Gaussian
-  reference (inequality (K), §2.3). The comparison holds for (FG-0), (FG-H) and (FJ). It fails for jointly Gaussian candidates with a fixed independent lattice residual, and for i.i.d. sign designs with $p\ge2n$ and a fixed independent residual with $EU^4\ne3$. Elsewhere it is not known, and Part II claims nothing there.
+  reference (inequality (K), §2.3). The comparison holds for (FG-0), (FG-H) and (FJ). It fails for jointly Gaussian candidates with a fixed independent lattice residual, and for designs of independent uniform signs with $p\ge2n$ and a fixed independent residual with $EU^4\ne3$. Elsewhere it is not known, and Part II claims nothing there.
 
 **Remarks.**
 1. Under A9′ the conclusions of Part II are Cor M1 ((K) holds with equality of the two laws).
@@ -120,7 +122,7 @@ reports.
 *Part II.* For the method's own posterior, Corollary 2 holds exactly as stated in three cases. (1) One candidate takes three values, coded $-1$, $0$, $1$. Given it, the other candidates and the response are jointly normal with the same covariance in the three groups, and the group means of the other candidates are linear in the code. The mean of the response may differ between the groups in any way (for example an ordinal predictor entered as one number whose effect is not linear). The unexplained part then has a mean that is nonlinear in that candidate, and constant variance.
 (2) The candidates are jointly normal, and an unobserved factor with a few levels, independent of the candidates, shifts the mean of the response by amounts that are bounded in units of the noise; given the factor and the candidates the response is normal with constant variance (for example an omitted binary predictor). The unexplained part is then a mixture of normal laws, independent of the candidates.
 (3) The candidates are jointly normal, and the unexplained part is independent of them with a fixed law that has a bounded density and bounded support (for example uniform). Departures from a normal unexplained part that vanish at rate $n^{-1/2}$ are also covered, as a remark.
-The comparison behind this proof is known to fail in two situations: jointly normal candidates with an independent unexplained part that has a fixed law on a lattice; and independent sign-valued candidates, at least twice as many as observations, with an independent unexplained part that has a fixed law whose fourth moment differs from the normal value. Elsewhere it is not known.
+The comparison behind this proof is known to fail in two situations: jointly normal candidates with an independent unexplained part that has a fixed law on a lattice; and candidates that are independent uniform signs, at least twice as many as observations, with an independent unexplained part that has a fixed law whose fourth moment differs from the normal value. Elsewhere it is not known.
 
 ---
 

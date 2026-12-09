@@ -322,3 +322,16 @@ Part I and the correspondence table; the second Fable checks Part II and the rem
 - Still available, not done: the conservative M1 merge and the single error sequence in §3 (about 15–25 lines);
   Odlyzko's theorem was read through a later restatement only, not in the original paper.
 - The orchestrator stays available for owner questions.
+
+## AFTER STAND-DOWN: sign wording narrowed, on OWNER DECISION (2026-12-09, 08:30 CST)
+- Owner decision (consultants Fable CP and Astra concur): the sign-design limit of Part II is narrowed to
+  "independent uniform signs" in four places; nothing else changes. The weakly enlarged $n_{\rm I}$ ($\delta_n$
+  with $\log(9n^A)$) is ACCEPTED by the owner; no change.
+- Paper: `B2_result_remarks.tex` l.159 ("candidates that are independent uniform signs") and `B_assumptions.tex`
+  l.557 ("designs of independent uniform signs with $p\ge2n$"), one commit c5bb1840 on `dept/theory-a1-short`,
+  rebased on ab7a4a37 (the branch moved during the first build), pushed fast-forward. Full three-pass build on it:
+  208 pp, 0 undefined references or citations, 0 multiply defined labels, 0 errors.
+- Signed working statement: `Theory_work/Dept/b1/COR2G.md` §A, l.90 and l.125 (were l.88, l.123), with a dated
+  ERRATUM paragraph directly under the Status paragraph. Other mentions in that file (heading of (L2) in §5.8,
+  the lemma-status row) are left as they were, per "change nothing else"; the text of (L2) already says uniform.
+- `COR2G_SHORT.md` §0 and §5 record the decision. Remaining owner item not applied: the new proof of `A4:lemSZ`.

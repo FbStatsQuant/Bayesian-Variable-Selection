@@ -22,6 +22,9 @@ shortening; Astra found it in the review, and the second Fable confirmed that th
 It is not part of Corollary 2G's statement (Parts I and II); it concerns a remark.
 **Options:** (a) reword the three places to "independent uniform signs" (one word each; the proof then matches);
 (b) extend the proof to biased signs (new mathematics, not attempted). Team C2G edited none of the three places.
+**Decided 2026-12-09 (owner; consultants Fable CP and Astra concur): option (a).** Done after the signature:
+the two paper places in c5bb1840 on `dept/theory-a1-short` ("candidates that are independent uniform signs";
+"designs of independent uniform signs with $p\ge2n$"), and `b1/COR2G.md` §A (two sentences) as a dated erratum.
 
 ## 1. What is delivered
 
@@ -199,8 +202,8 @@ Per-unit detail: Appendix B, part (3) of each unit's notes. Label table (every o
 |---|---|---|
 | `appendix/B_assumptions.tex` 508 | "see Proposition `\ref{A4:propCounter}`" | "the proof is in Appendix `\ref{A4:propCounter}`" (the label is now on the proof's heading). DONE in beae3dc1 |
 | `refs.bib` | no `DLMF` entry | add the entry drafted in `CITATIONS.md` (the units cite `\citet[eq.~5.6.1]{DLMF}`). DONE in beae3dc1 |
-| `appendix/B2_result_remarks.tex` 159 | "independent sign-valued candidates" | OWNER ITEM, not applied. If reworded: "independent uniform sign-valued candidates" (the proof, old and new, is for uniform signs; found by Astra; see §0) |
-| `appendix/B_assumptions.tex` 557 | "i.i.d. sign designs with $p\ge2n$" (row corrected 2026-12-09 on HQ's signature: this line does not say "sign-valued candidates") | OWNER ITEM, not applied. If reworded: "i.i.d. uniform sign designs with $p\ge2n$" (same finding; see §0) |
+| `appendix/B2_result_remarks.tex` 159 | "independent sign-valued candidates" | OWNER DECISION 2026-12-09: narrowed to independent uniform signs. DONE in c5bb1840 (`dept/theory-a1-short`); earlier proposal: "independent uniform sign-valued candidates" (the proof, old and new, is for uniform signs; found by Astra; see §0) |
+| `appendix/B_assumptions.tex` 557 | "i.i.d. sign designs with $p\ge2n$" (row corrected 2026-12-09 on HQ's signature: this line does not say "sign-valued candidates") | OWNER DECISION 2026-12-09: narrowed to independent uniform signs. DONE in c5bb1840 (`dept/theory-a1-short`); earlier proposal: "i.i.d. uniform sign designs with $p\ge2n$" (same finding; see §0) |
 | `appendix/A1_thm1.tex` 454, `A3_thm3.tex` 894 | "Appendix A.5" for Corollary 3 material | stale: A.5 is this proof |
 | new `c2g_s0.tex`, §0.2, one sentence | names §A.1's $\mathsf M_S$, $P_{X_S}$, $\mathrm{SS}_S$ | nothing to do: T1's final dictionary (`t1/SYMBOLS_FINAL.md`, dept/theory-t1-short) keeps all three names (checked 2026-12-09) |
 | new `c2g_s1.tex`, Lemma E3(ii) | "the events ... of Lemma `lem:B-des`" | correct once T1 merges `prop:B-conc` into `lem:B-des`; until then the events are defined in `sec:B-cited` |
