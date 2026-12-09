@@ -86,3 +86,10 @@ The Borel losses at fixed \(J^\circ=J_n\), independence of the noise and the des
 ## Pass 2 — clarity and length
 
 The four short R0 lemmas retain the proof of the evidence bound and the direction of both density comparisons. R2 explicitly derives its signal, tail and count bounds. There is no deferred “it can be shown” step. The authors report 1.30 pages for tight R0 and about 3.5 pages for Part C, compared with the plan's 100–115-line Part C target and the actual 177 lines. The duplicate setting in finding 7, the obsolete cutoff in finding 4 and the duplicate Gram proof in finding 5 are the cuts to make first. The rank, scale-envelope, and sample-standard-deviation cancellation arguments justify their space.
+
+## Applied
+
+- **Finding 1 (R0).** The frame defines the smoother using the contrast design $X_{c,S}$ and the identity $I_N$ in the quadratic form. The empty-support identity explicitly assumes $D=S_0=\emptyset$.
+- **Finding 3 (R0).** The score definition and the ratio in comparison (a) now require $y_c\ne0$. The quadratic form and the evidence lower bound still apply at zero response.
+
+The private manuscript rebuild completed with 0 errors and 0 undefined references or citations. All five R0 labels were retained, and all 14 distinct labels defined or referenced by R0 resolved.
