@@ -2,9 +2,9 @@
 
 Agent F3 (Fable 5.2), 2026-12-08. Sources read in full: `A1_thm1.tex`, `A0_preliminaries.tex`, `A0a`–`A0g`, `A0i`
 lines 1–814; `A0h` and `A0i` 815–1109 read for structure and for Lemma `lem:B-red`. Labels come from the mathematics.
-A reference scan of every other section (my own script; the usage ledger `U_usage_ledger.md` did not exist when I
-finished) was used only for the consumer lists. Full item table: `F3_items.tsv` (86 rows, every line of the 11 files
-covered once). Pages are measured from `main.pdf` (heading positions), per file.
+A reference scan of every other section (my own script) was used only for the consumer lists. `U_usage.tsv` appeared
+when I had finished; I compared the classes (end of §3). Full item table: `F3_items.tsv` (97 rows, every line of the
+11 files covered once). Pages are measured from `main.pdf` (heading positions), per file.
 
 Under the owner rule (TEAM_BRIEF §9) everything below keeps the present proof. Changes of an event or of an argument
 are in §8 only.
@@ -13,7 +13,8 @@ are in §8 only.
 
 1. **§A.3 (Theorem 2) and §A.4 (Theorem 3) never cite §A.1.** `A2_thm2.tex` has no `\ref` to any §A.1 label and says
    "Every lemma is proved here"; `A3_thm3.tex` cites only `lem:B-post` and `app:thm1`. `A_proofs.tex` says each
-   `A?_*.tex` is self-contained. Only §A.2 (Theorem 1), §A.5 (Cor 2G) and §A.6 (Cor 3) cite §A.1.
+   `A?_*.tex` is self-contained. Apart from that one citation, only §A.2 (Theorem 1), §A.5 (Cor 2G) and §A.6 (Cor 3)
+   cite §A.1; §A.7 and §A.8 (Theorems 4, 5) do not.
 2. **So §A.1 is the previous paper's appendix, kept whole.** It states and proves the older Propositions
    (`thm:th-dist`, `thm:th-select`, `cor:th-fixed`, `thm:th-mis`, `cor:th-many`). Each is proved a second time, in its
    new form, in §A.2, §A.3, §A.4. No file outside §A.1 cites any of the five.
@@ -29,39 +30,39 @@ material, re-proved in §A.3); **OFF**.
 
 ```mermaid
 flowchart TD
-  A1a[A1 iid rows] --> DES
-  A3[A3] --> DES
-  A4[A4 on q-sparse w] --> DES
-  A5[A5 on T, size le q] --> DES
-  A6[A6] --> DES
-  A2[A2] --> DES
-  SUBG[N8 sub-Gaussian facts] --> DES
-  WIN[N5 window q_n M] --> DES
-  DES[N9-N10 design event E+des: prob, retained columns, Gram floor, E, C, ND]
-  ALG[N2 posterior algebra + N11 aux lemmas] --> CORE
-  A1b[A1 normal noise indep of x] --> CORE
+  A1a["A1: i.i.d. rows"] --> DES
+  A3["A3"] --> DES
+  A4["A4 on q-sparse w"] --> DES
+  A5["A5 on sets of at most q predictors"] --> DES
+  A6["A6"] --> DES
+  A2["A2"] --> DES
+  SUBG["N8 sub-Gaussian facts"] --> DES
+  WIN["N5 window"] --> DES
+  DES["N7, N9, N10 design event: probability, retained columns, Gram floor, (E), (C), (ND)"]
+  ALG["N2 posterior algebra, N11 auxiliary lemmas"] --> CORE
+  A1b["A1: normal noise independent of x"] --> CORE
   A1b --> SCALE
   A1b --> COND
-  FD[N6 fixed-design conditions E, C, ND, m_n t] --> CORE
-  CORE[N12 fixed-design core: bad set of three parts]
-  CORE --> COND[N14 conditioning on the design, Fubini, events tr, int, post]
+  FD["N6 fixed-design conditions, cutoff m_n(t)"] --> CORE
+  CORE["N12 fixed-design core: bad set of three parts"]
+  CORE --> COND["N14 conditioning on the design, Fubini, events tr, int, post"]
   DES --> COND
-  TR[N13 transfer sample to population] --> JOINT
-  HELL[N4 Hellinger bound + in-sample identity] --> JOINT
-  COND --> JOINT[N17-N18 joint bound on the good event, size clause kept]
-  SCALE[N3 scale reduction to unit noise] --> COLLECT
-  JOINT --> COLLECT[N16, N19 constants, level t, one union bound]
-  NULL[N15 P of constant response = 0] --> COLLECT
-  COLLECT --> D1[display 1]
-  D1 --> COR[N20 candidate problem: A9', A10 give A1, A2]
-  COR --> D2[display 2]
+  TR["N13 transfer from the sample to the population"] --> JOINT
+  HELL["N4 Hellinger bound, in-sample identity"] --> JOINT
+  COND --> JOINT["N17, N18 joint bound on the good event, size clause kept"]
+  SCALE["N3 scale reduction to unit noise"] --> COLLECT
+  JOINT --> COLLECT["N16, N19 constants, level t, one union bound"]
+  NULL["N15 constant response has probability 0"] --> COLLECT
+  COLLECT --> D1["display (1)"]
+  D1 --> COR["N20 candidate problem: A9 prime and A10 give A1 and A2"]
+  COR --> D2["display (2)"]
 ```
 
 Lengths are tex lines of the item / lines on the path. Lines per page: 55 in §A.2, 58–63 in §A.1.
 
 | Node | Label, file:lines | Lines (on path) | What the successors consume | Assumptions entering |
 |---|---|---|---|---|
-| N1 notation | `A1:sec:conv` A1:21–46; A0b:1–16, 143–171; A0d:18–25 | 70 (48) | $\vartheta^*=D_x\beta^*$, $\mu=CX^{\rm r}\beta^*$, the three scales of a draw, "defined posterior", $B_n$, $\mathfrak F_n$, fixed design and $\Pi_{X,\vartheta^*,e}$ | – |
+| N1 notation | A1:1–46 (`A1:sec:conv`); A0b:1–16, 143–171; A0d:18–25; A0i:1–17 | 116 (55) | $\vartheta^*=D_x\beta^*$, $\mu=CX^{\rm r}\beta^*$, the three scales of a draw, "defined posterior", $B_n$, $\mathfrak F_n$, fixed design and $\Pi_{X,\vartheta^*,e}$ | – |
 | N2 algebra | `lem:B-score` A0c:35–126 | 92 (66) | (a) closed form; (b) $1\le D_S\le(n+1)^{|S|}$, $D_S=\prod\upsilon_n(\lambda_l)$; (d) $D_{S\cup j}/D_S\ge\upsilon_n(\lambda_{\min})$; (e) invariance; (f) first identity only; (g), (h) conditional posterior. Not (c), not the two bounds of (f) | – |
 | N3 scale | `lem:B-scale` A0c:127–211 | 85 (77) | (d)+(f): equality of posterior events, at $(a_\circ,\sigma_\circ)=(\alpha^*,\sigma_*)$, $\mathsf E=[0,\epsilon_n]$, $\mathcal S=\{|S|\le s_0+C_1M\}$; (e): A1–A6 keep their constants. (a)–(c) only as steps to (d) | A1 (normal noise), A6 (ratio invariant) |
 | N4 Hellinger | `lem:B-hell` A0c:212–291 | 80 (72) | (a) at $f^\dagger=f^*$, $\sigma_\dagger=1$ only; (b) in-sample identity | A1 (model equation, in (b)) |
@@ -115,7 +116,8 @@ On the path now: **1,289 lines = 21.1 pp** (17.7 pp in §A.1, 3.4 pp in §A.2), 
 | A0h:486–537 | `lem:B-red` | 52 | LATER (Cor 3: (a)) | – | (a)–(d) are written out again, with the same one-line reasons, in `A1:sec:cor` items 1–2 and in `A3:R` |
 | A0h:562–643 | `lem:B-aux-below` | 82 | OFF | – | example for the older Cor 2; App. B cites `A5:SH` instead |
 | A0i:18–189 | `lem:B-aux-subg`, `-det`, `-chi`, `-prior`, `-tail`, `-ridge`, `-mix` | 172 | ON-T1, mostly twin | 150 | `-det`(c): Cor 2G; `-chi`(b): older Thm 2 |
-| A0i:190–202 | proof of `prop:B-cutoff` | 13 | OFF (T2 dup) | – | |
+| A0i:1–17, 402–407 | intro; roadmap of the proof of `prop:B-contract` | 23 | ON-T1 3 lines; rest OFF | 3 | keeps the list of outside citations |
+| A0i:190–202 | proof of `prop:B-cutoff` | 13 | OFF (T2 dup) | – | twin `A2:weights`(d) |
 | A0i:203–401 | proof of `prop:B-conc` | 199 | ON-T1; (a),(c),(e) twin | 198 | every part consumed |
 | A0i:408–683 | `lem:B-aux-core` with constants | 276 | ON-T1 | 273 | all three parts of the bad set at the consumed generality |
 | A0i:684–731 | `lem:B-aux-transfer` | 48 | ON-T1 | 47 | |
@@ -155,9 +157,16 @@ On the path now: **1,289 lines = 21.1 pp** (17.7 pp in §A.1, 3.4 pp in §A.2), 
   66, design events 21, `lem:B-aux-subg` 30, `-det` 28, `-chi` 9, `-prior` 18, `-tail` 18, `prop:B-conc` (a),(c),(e)
   120). The twins take about 230 lines in §A.3 (`A2:slab`–`A2:weights`, `A2:scalar`–`A2:isometry`, `A2:chisq`).
 - ON-T1 items that a later result also cites: `lem:B-score`, `lem:B-scale`, `lem:B-hell`, `lem:B-des`,
-  `lem:B-aux-det`/`-chi`/`-prior`/`-tail`/`-ridge` (5.6 pp of the ON-T1 text). They stay valid (§7).
-- Kind of cut among the OFF lines owned by Theorem 1's path (1,751): DUPLICATE 1,172, TANGENT 422, WRITING 80,
-  INLINE 20, BOOKKEEPING 16, not printed 28.
+  `lem:B-aux-det`/`-chi`/`-prior`/`-tail`/`-ridge` (about 5.4 pp of the ON-T1 text). They stay valid (§6).
+- Kind of cut among the 1,751 OFF lines (the T2 duplicates are not in this count): DUPLICATE 1,172, TANGENT 422,
+  WRITING 80, INLINE 20, BOOKKEEPING 16, not printed or blank 41.
+- Against `U_usage.tsv` (mechanical `\ref` closure). It agrees on the dead chains (`thm:th-dist`, `prop:B-D-explicit`,
+  `thm:th-mis`, `lem:B-aux-below`) and on the T1-only core. It differs where a `\ref` is not a logical need:
+  (i) it puts `A1:prop:C` in Theorem 1's closure, through the where-used table at A1:370; (ii) it sends
+  `thm:th-select`, `prop:B-fd`, `lem:B-aux-fd` to Cor 2G through `lem:B-floor`, which Cor 2G names twice as the source
+  of a computation that it then writes out (A4p1:724, 760); (iii) it sends `lem:B-aux-core` and `lem:B-window` to
+  Cor 2G through `lem:B-des`, which does not use them. Under the manager's rule LATER-ONLY items are not touched in
+  any case; (ii) only changes the name of the class, not what this campaign may cut.
 
 ## 4. The straight path: the present skeleton with the detours removed
 
@@ -209,7 +218,7 @@ I agree; it removes a duplicated step and changes no argument.
   "cross-checks only (they are not premises)"; (a) is `lem:B-des`(i).
 - No file outside §A.1 cites `thm:th-dist`, `prop:B-D-explicit`, `lem:B-D-exc`, `eq:B-D-constants` or `rem:B-D-as`
   (scan of A2–A7, B, B2 and `sections/`). Inside §A.1 the only uses are the older Cor 2 (`A0h`:538–546, superseded by
-  `A1:sec:cor`), `lem:B-red`(d), a remark at A0c:289 and the tables.
+  `A1:sec:cor`), `lem:B-red`(d), a remark at A0c:289, the roadmaps of A0a, A0d, A0e and the tables.
 - Lean already does this: `thm_th_dist_density` and `thm_th_dist_window_density` are obtained from the joint theorem
   by `measure_mono (density_failure_subset …)`.
 - Nothing needs the older proposition as a separate statement. What must be kept: note 3 (two lines), and the
