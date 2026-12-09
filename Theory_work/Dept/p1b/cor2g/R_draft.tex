@@ -127,8 +127,8 @@ Brackets: where each is used.
 \item (c) $\varrho_n\le\log2$; then also $16\,\mathsf bC_R\log n\le\sqrt n$, as
 $(16\,\mathsf bC_R\log n)^3=\frac{4096}{24}\varrho_n\sqrt n\le n^{3/2}$ [SC(b), (c): domain and remainder];
 \item (d) $\varepsilon_1^*+3(s+1)C_N(\log n)^2/N\le\frac12$ [\Ar{E2p}]; $\varepsilon_2^*\le\frac12$ [\Ar{E3p}]; $h_n\le1$
-[\Ar{N2p}]; $\varsigma_n\le\log2$ [Lemma~\ref{A4:lemSup}]; $\bar b+B+N(1+\varepsilon_1^*)\le2N$ and
-$(\log n)^2\le8n/\Lambda$ [\S2.5, \S2.6, Lemma~\ref{A4:lemU}]; $C_v\log n\le\sqrt n$ [\S2.6];
+[\Ar{N2p}]; $\varsigma_n\le\log2$ [Lemma~\ref{A4:lemSup}]; $\bar b+B+N(1+\varepsilon_1^*)\le2N$ [\S2.5,
+Lemma~\ref{A4:lemU}]; $(\log n)^2\le8n/\Lambda$ [\S2.5, \S2.6]; $C_v\log n\le\sqrt n$ [\S2.6];
 \item (e) $e^sC_{\mathfrak q}^{1/\varkappa}(\log n)^{1/2}\le n^{3\vartheta/(4\varkappa)}$ and $n^{\vartheta/(4\varkappa)}\ge2$
 [Lemma~\ref{A4:lemSup}].
 \end{itemize}
@@ -294,19 +294,17 @@ $\Theta^{-1/\varkappa}\le\Theta^{-2/3}$ as $\varkappa<\frac32$.
 \paragraph{Sizes in $(d_t,\mbar]$.}
 Let $t$ be in \eqref{A4:eq2.1}; then $t\le(j_1+1)\log n$, as $C_j\ge1$. \emph{Non-supersets.} Let $S\in\Om^w$ with
 $d_t<\abs S$, $J'=S\setminus S_0$, $S'=S\cup S_0=S_{J'}$. Then $j_1<\abs{J'}\le\bar\jmath$ and, by \Ar{D11},
-$\ell(S)/\ell(S')\le(2p)^{s_0}(n+1)^{s_0/2}$; each $S'$ arises from at most $2^{s_0}$ such $S$. With \eqref{A4:eq0.2} and
-Lemma~\ref{A4:lemSup}(a), on $\mathcal E_t$,
+$\ell(S)/\ell(S')\le(2p)^{s_0}(n+1)^{s_0/2}$ if $S\not\supseteq S_0$; each $S'$ arises from fewer than $2^{s_0}$ such $S$,
+and from itself. With \eqref{A4:eq0.2} and Lemma~\ref{A4:lemSup}(a), on $\mathcal E_t$,
 \[\pi^w(\abs S>d_t)\le A_n\sum_{j=j_1+1}^{\bar\jmath}\Xi_j\le A_n\Upsilon_{j_1},\qquad
-A_n:=2^{s_0}(2p)^{s_0}(n+1)^{s_0/2}\le4^{s_0}e^t .\]
+A_n:=1+2^{s_0}(2p)^{s_0}(n+1)^{s_0/2}\le2\cdot4^{s_0}e^t .\]
 \emph{Markov at the power $1/\varkappa$.} Let $\mathcal F_2:=\{A_n\Upsilon_{j_1}\le e^{-t}\}$. By the last bound of
 Lemma~\ref{A4:lemSup}(b), with $j_1+1\ge C_jt/\log n$ and $C_j\vartheta/(4\varkappa)=4$,
-\[\P(\mathcal F_2^c)\le e^{t/\varkappa}A_n^{1/\varkappa}\,\E\big[\Upsilon_{j_1}^{1/\varkappa}\big]\le e^t\cdot4^{s_0}e^t\cdot32e^{\rho_w}e^{-4t}
-=2C_5e^{-2t}\le e^{-t},\]
-as $t\ge M_{0\star}\log n\ge8\log C_5\ge\log(2C_5)$. So on $\mathcal E_t\cap\mathcal F_2$: $\pi^w(\abs S>d_t)\le e^{-t}$.
-% Note for the integration: the supersets S = S_J themselves (J(S) empty) are covered by the same display with the
-% factor 1 <= A_n; the present text bounds A_n by 1 + 2^{s_0}(...) <= 2 * 4^{s_0} e^t for that reason.  Here "each S'
-% arises from at most 2^{s_0} models S" counts S' itself (the subsets of S_0 removed, the empty one included), so
-% the 1 is not needed.  Check with the reviewer; either form gives 2 C_5 e^{-2t} or 4 C_5 e^{-2t} <= e^{-t}.
+\[\P(\mathcal F_2^c)\le e^{t/\varkappa}A_n^{1/\varkappa}\,\E\big[\Upsilon_{j_1}^{1/\varkappa}\big]\le e^t\cdot2\cdot4^{s_0}e^t\cdot32e^{\rho_w}e^{-4t}
+\le4C_5e^{-2t}\le e^{-t},\]
+as $t\ge M_{0\star}\log n\ge8\log C_5\ge\log(4C_5)$ ($C_5\ge16$). So on $\mathcal E_t\cap\mathcal F_2$:
+$\pi^w(\abs S>d_t)\le e^{-t}$.
+% Note: A_n and its bound are those of the present text (l.455-456), so the Lean lemmas step4 and An_le stay.
 
 %======================================================================================================
 % U7.  Sections 2.6 and 2.7: three sentences.
@@ -394,7 +392,8 @@ $\log(5p)+1\le A\log n+2.61$,
 \[\norm{P_De}^2\le8\varkappa\{d(A\log n+2.61)+\log n\}+1\le8\varkappa\{A(s_0+j_*)+1\}\log n+32(s_0+j_*)+1 .\]
 By the definition of $C_*$ and $j_*\ge2s_0$,
 \[4C_*-8\{A(s_0+j_*)+1\}=20s_0+4A(j_*-2s_0)+12\log(j_*+1)+4\ge4(s_0+j_*),\]
-and $32(s_0+j_*)+1\le4(s_0+j_*)\log n$ as $\log n\ge9$. So $N_S\le4\varkappa C_*\log n\le c_0^\varkappa\log n\le c\log n$.
+and $32(s_0+j_*)+1\le4(s_0+j_*)\log n$ as $\log n\ge9$. So, as $\varkappa\ge1$,
+$N_S\le4\varkappa C_*\log n\le c_0^\varkappa\log n\le c\log n$.
 
 \emph{$V_S\ge c\log n$.} $P_D\mu_c=\mu_c$ \eqref{A4:eq0.1}, so $(P_D-P_S)y_c=(I-P_S)\mu_c+(P_D-P_S)e$ and
 $\sqrt{V_S}\ge\sqrt{\Delta_S}-\sqrt{N_S}\ge(2-1)\sqrt{c\log n}$.
@@ -437,7 +436,7 @@ Write $p=n^a$, $0<a\le A$. The exponent of $n$ in the last factor is
 $\mathsf e(a)=(a+\frac12)s_0-j_*\{\frac12-a(\varkappa-1)\}$. Now $\frac12-a(\varkappa-1)\ge\vartheta$ and
 \[(A+\tfrac12)\{\tfrac12-a(\varkappa-1)\}-(a+\tfrac12)\vartheta=\tfrac{\varkappa}2(A-a)\ge0,\]
 so, as $j_*\ge(A+\frac12)s_0/\vartheta+1$, $\mathsf e(a)\le-\{\frac12-a(\varkappa-1)\}\le-\vartheta$. Conclude by the last
-condition of $n_{\rm II}$, which also gives $C_{\mathfrak q}\rnk\le1$.
+condition of $n_{\rm II}$.
 \end{proof}
 
 \AfourSub{3.5}{Proof of Part I(ii)}
@@ -453,7 +452,9 @@ $\P(\mathcal B_\varepsilon)\le\varepsilon$.
 Every $S\in\Om^w$ with $S\not\supseteq J_n$ is in $\mathcal U$. By \eqref{A4:eq0.2} and Lemma~\ref{A4:lem3.5}, on
 $\mathcal G_n$,
 \[\Piw(S\not\supseteq J_n\mid D_n)\le2^{s_0}n^{-2}(1+\Upsilon_0)+2^{s_0}Z_n .\]
-Off $\mathcal B_\varepsilon$ (using $n^{-2}\le\rnk\le1$)
+Off $\mathcal B_\varepsilon$ (using $n^{-2}\le n^{-1/2}\le\rnk$, and
+$\rnk\le C_{\mathfrak q}\rnk\le\{C_{\mathfrak q}^{1/\varkappa}(\log n)^{1/2}n^{-\vartheta/\varkappa}\}^\varkappa\le1$ by (e), as
+$C_{\mathfrak q}\ge1$)
 \[1-\Piw(S\supseteq J_n\mid\DnC)\le K_\varepsilon\,\rnk,\qquad K_\varepsilon:=2^s(1+\Theta_\varepsilon C_{\mathfrak q})+2^s\Theta_\varepsilon .\]
 This is $\Piw(S\supseteq J_n\mid\DnC)=1-\OP(\rnk)$ (trivially if $J_n=\emptyset$). $K_\varepsilon$ depends on
 $(\varepsilon,s,A,\varkappa,c_\psi,\bar\kappa)$ only.
