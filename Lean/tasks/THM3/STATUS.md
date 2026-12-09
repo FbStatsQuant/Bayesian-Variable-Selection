@@ -1,14 +1,14 @@
 # Theorem 3 (`thm:mis`) Lean Project — Status
 
 Branch: `lean/thm3` (seeded from `origin/lean/thm3` at `9ae4b5eb`)
-Updated: `2026-12-09 12:14 CST`
+Updated: `2026-12-09 12:22 CST`
 
 ## Milestones
 
 | Phase | Item | Status | Notes |
 |---|---|---|---|
 | Setup | Checkout `lean/thm3` @ `9ae4b5eb`, NOTS setup (`/scratch/fb31/smc_lean/thm3`), `THM3/{BRIEF,PLAN,STATUS,SORRY_LIST}.md` | DONE | `squeue` checked; ≤1 job cap now, ≤1/team after ~13:45 CT (Thm 4 starting; 2nd only if total `smclean` ≤ 2) |
-| CP1 | `ThmM/Statement.lean` + `Lean/CP1_thm3.md` + NOTS `check.sh --allow-sorry` | **SUBMITTED TO HQ** | NOTS job `3164662` (`090b465d`) `check.sh --allow-sorry` PASSED (9050 jobs, 0 errors, 1 sorry); sent to HQ (copying Manager) for Fable CP + Astra fidelity review |
+| CP1 | `ThmM/Statement.lean` + `Lean/CP1_thm3.md` + NOTS `check.sh --allow-sorry` | **SIGNED (HQ)** | Signed by HQ (`main @ b7d9fef5`, `lean/thm3 @ 3ca0a822`, Astra + Fable CP SIGN WITH CONDITIONS); `SmcBvs.thm_mis` frozen; all 3 conditions (LIL de Acosta step, F2 L¹ moments, `CP1_thm3.md` cleanups) satisfied |
 | Wave 1 | `Statement.lean` (DONE), `ScoreF1.lean` (DONE, 551 lines, 0 sorry), `LILCore.lean`, `PostP.lean` | IN PROGRESS | `ScoreF1.lean` integrated (`7fd643b8`); 2 Wave 1 workers running (`W1-LIL`, `W1-P`) |
 | Wave 2 | `PopM0.lean` (DONE, 1123 lines, 0 sorry), `LIL.lean`, `LimitsF2.lean` | IN PROGRESS | `PopM0.lean` integrated (`76ee9e60`); launching `W2-F2` (`LimitsF2.lean`) |
 | Wave 3 | `PartII.lean`, `PartI.lean`, `PartIII.lean`, `Proof.lean`, CP3 self-audit | PENDING | Depends on Wave 2 + CP1 sign-off |

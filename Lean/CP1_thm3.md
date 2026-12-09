@@ -1,7 +1,6 @@
 # Checkpoint 1: Theorem 3 (`thm:mis`) statement (Lean)
 
-**DRAFT for HQ fidelity review (Fable CP + Astra). Not signed.** Written by worker W1-CP1 (Claude Opus 5.5, high) on
-`work/thm3-cp1` from `origin/lean/thm3` (`17d8300f`).
+**SIGNED by HQ (owner delegation), 2026-12-09, at `3ca0a822` (logged on `main` @ `b7d9fef5`)** (Astra + Fable CP SIGN WITH CONDITIONS; zero statement changes; `SmcBvs.thm_mis` frozen in `Statement.lean`; all three documentation/plan conditions satisfied below). Written by worker W1-CP1 (Claude Opus 5.5, high) on `work/thm3-cp1` from `origin/lean/thm3` (`17d8300f`).
 
 Task THM3 (`Lean/tasks/THM3/BRIEF.md`). Branch `lean/thm3`.
 Signed text: `Theory_work/Dept/t3/THM3.md` Part A §1.1–§1.2 (verbatim [P1F] §1.1–§1.2) and Part B (ledger row L-08),
@@ -35,8 +34,8 @@ Supporting declarations (all new, all in `namespace SmcBvs`, `St` = `ThmM/Statem
 `betaC`, `alphaC`, `sigma2C`, `epsC`, `S0C` (l.82–97), `expectedLogScore`, `gaussLinearLaw`, `IsUniqueLogScoreMax`
 (l.102–131), `dH_mis` (l.137), `FixedCandA8a` (l.147), `FixedCandA8b` (l.171), `thm_mis` (l.183).
 
-Reused (unchanged) from the verified baseline: `Data`, `Exceptional` (`Model/Data.lean:24,52`); `postProb`,
-`DrawEvent`, `fittedMean`, `sigma2Orig` (`Posterior/Basic.lean:46,49,57,60`); `phi`, `hellinger`
+Reused (unchanged) from the verified baseline: `Data`, `Exceptional` (`Model/Data.lean:23,52`); `postProb`,
+`DrawEvent`, `fittedMean`, `sigma2Orig` (`Posterior/Basic.lean:40,49,57,60`); `phi`, `hellinger`
 (`Hellinger/Basic.lean:19,22`); `postModel`, `mpm`, `IsHPM` (`ThmS/Statement.lean:84,90,95`).
 
 Wired into `Lean/scripts/check.sh` `MAINS` (`"SmcBvs.thm_mis"`) and `Lean/SmcBvs.lean` (`import SmcBvs.ThmM.Statement`, later `ThmM.Proof`).
@@ -109,7 +108,8 @@ New for Theorem 3 (none weakens the signed text):
 - **D-M5 (`P*`-almost surely, one null set).** Encoded as `∃ Ω0 : Set Ω, MeasurableSet Ω0 ∧ P Ω0 = 1 ∧ ∀ ω ∈ Ω0, …`
   with `∀ ε > 0` inside. This is the literal "one null set for all `ε`" and is stronger than `∀ ε, ∀ᵐ ω ∂P, …`. The
   measurability of `Ω0` matches `A3` l.69–74 ("one measurable event `Ω⋆` with `P*(Ω⋆) = 1`") and is equivalent to a
-  `∀ᵐ` form (every `P`-a.e. set contains a measurable set of full measure). Under (a) and (b), conjunct (2) gives one
+  `∀ᵐ` form (every `P`-a.e. set contains a measurable set of full measure), and—by monotonicity of `Π{d_H > ε ∣ D_n}`
+  in `ε`—equivalent to intersecting over countable rational thresholds `ε_m = 1/(m + 1)`. Under (a) and (b), conjunct (2) gives one
   `Ωstar` for all conclusions and all `ε` (row 19); `Ωstar` is existential (the proof will take `Ω₀ ∩ Ω₁`, `A3` l.71).
 - **D-M6 (HPM under any tie rule).** "`HPM = MPM = S₀^𝒞` for all large `n`" with HPM "any tie rule" is encoded as:
   eventually `mpm D_n = S₀^𝒞` and `∀ S, IsHPM D_n S ↔ S = S₀^𝒞`. (→): every maximiser of `Π(· ∣ D_n^𝒞)` over all
@@ -168,9 +168,9 @@ Then `P_prob` holds, `Z_meas` holds (evaluations are measurable), `Z_indep` is M
    `sigma2C Q = popRiskInf Q = 1/4 > 0`. A8(b): `ε = y - 1/2 = ±1/2` independent of `x`, `E(x_j² ε²) = 1/4 < ∞`.
    Conclusion (0) holds non-trivially: `expectedLogScore Q a b s² = -½ log(2πs²) - (1/4 + (1/2 - a)² + |b|²)/(2s²)`,
    uniquely maximised at `(1/2, 0, 1/4)`, i.e. `f₀ = P_x ⊗ N(1/2, 1/4)`, although `Q` gives mass one to
-   `{y ∈ {0, 1}}` and every Gaussian linear law gives it mass zero (infinite KL from every working law). Conclusion
-   (2) then says that `Π(∅ ∣ D_n) → 1`, `MPM = ∅` and `∅` is the unique HPM eventually, almost surely: a genuine,
-   non-trivial claim.
+   `{y ∈ {0, 1}}` and every Gaussian linear law gives it mass zero (infinite KL from every working law). At `S₀^𝒞 = ∅`,
+   inclusion `(ii)` (`Π(S ⊇ ∅ ∣ D_n) = 1` on every data set with a defined posterior) is automatic, whereas conclusion
+   `(iii)` (`Π(∅ ∣ D_n) → 1`, `MPM = ∅`, and `∅` is the unique HPM eventually, almost surely) is substantive.
 
 Neither witness makes a hypothesis contradictory or a conclusion trivially true: `postProb` is a genuine probability
 on non-exceptional data sets (`postNum_univ_pos_lt_top`, `Posterior/ClosedForm.lean`), and `hellinger` takes values
@@ -191,12 +191,14 @@ in `[0, 1]`.
   `Probability/Moments/Basic.lean:429`), Borel–Cantelli (`MeasureTheory.measure_limsup_atTop_eq_zero`,
   `MeasureTheory/OuterMeasure/BorelCantelli.lean:62`), and the strong law for (I-5)
   (`ProbabilityTheory.strong_law_ae_real`, `Probability/StrongLaw.lean:597`).
-- **Estimate.** The plan's `ThmM/LILCore.lean` (truncation at `√(n / log log n)`, Kronecker's lemma for the truncated
-  means, an exponential bound for the bounded part, a maximal inequality on geometric blocks, Borel–Cantelli) is
-  sized at ~250–350 lines in `Lean/tasks/THM3/PLAN.md`. Under finite variance only (no higher moments), the
-  truncation and the tail control (`Σ_n P(|W| > c √(n / log log n)) < ∞` and the Kronecker step for the truncated
-  means) are the delicate part; a realistic range is **~400–800 lines**, and LILCore is the critical path of the task.
-  It is needed for (iii) only; (i) and (ii) use the strong law alone.
+- **Estimate.** `ThmM/LILCore.lean` formalises the upper Hartman–Wintner LIL via **de Acosta's valid finite-variance
+  truncation step**: `E Σ_n |W_n| · 1{|W_n| > τ √(n / log log n)} / √(n log log n) ≤ C · E W² / τ`, followed by
+  Kronecker's lemma for the truncated/tail means, an exponential Taylor bound + elementary Doob maximal inequality
+  for the bounded part, geometric blocks, and First Borel–Cantelli. (Unlike `Σ_n P(|W| > c √(n / log log n)) < ∞`,
+  which is false under `E W² < ∞` alone—e.g., `P(W² > t) = 1/[t log t (log log t)²]`—de Acosta's weighted tail
+  expectation holds whenever `E W² < ∞`.) The proof handles `ς = 0` separately without dividing by `ς` and exposes
+  the direct eventual `δ`-bound (avoiding unbounded real `limsup` traps). Realistic sizing: **~800–1500 lines**
+  (`PLAN.md`); `LILCore` is the critical path of the task and is needed for (iii) only ((i) and (ii) use SLLN alone).
 
 ## 6. Build record
 
