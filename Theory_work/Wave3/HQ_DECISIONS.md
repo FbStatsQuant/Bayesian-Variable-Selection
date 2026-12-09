@@ -1280,3 +1280,7 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - **Priority 1, first and main:** the same proof, made as efficient as possible.
   - **Priority 2:** a new strategy under the SAME assumptions and statement, only if the same-proof floor is still long. Scouting starts only after the floor is known, is limited to sketch level, and is written up as a dossier: length vs floor, error risk, Lean impact, verification plan, confidence.
   - **Decision:** HQ forwards only large-saving, controlled-risk dossiers. Nothing is executed without the owner's go.
+- 2026-12-08 (night). **Overnight mode (owner):** goal is the proofs as short as possible, with working Lean code, under the same assumptions.
+  - **Sign-off:** HQ signs CP-A, CP-B and the Lean checkpoints overnight. For every important decision HQ spawns consultants: Astra 6.2 (codex) and Fable 5.2 on Claude Personal (an owner exception to all-CT).
+  - **Merge and Lean:** each signed CP-B merges at once, and Lean starts.
+  - **Route changes:** only with agreement from both consultants on a full dossier; otherwise they wait for the owner.
