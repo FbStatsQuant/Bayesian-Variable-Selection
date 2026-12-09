@@ -68,7 +68,7 @@ theorem lemBHyp_holds : LemBHyp where
       calc (Measure.pi fun _ : Fin 0 => μ) {ω | τ ≤ |((0 : ℕ) : ℝ)⁻¹ * ∑ i, (X (ω i) ^ 2 - 1)|}
           ≤ (Measure.pi fun _ : Fin 0 => μ) ∅ := measure_mono fun ω hω => (hE ω hω).elim
         _ = 0 := measure_empty
-        _ ≤ _ := zero_le _
+        _ ≤ _ := zero_le
     · exact subg_sq_mean_tail hX hc h2 hmgf hn hτ hτ1
   mean_tail := by
     intro α _ μ _ X c hX hc _ hmgf n τ hτ
@@ -78,7 +78,7 @@ theorem lemBHyp_holds : LemBHyp where
       calc (Measure.pi fun _ : Fin 0 => μ) {ω | τ ≤ |((0 : ℕ) : ℝ)⁻¹ * ∑ i, X (ω i)|}
           ≤ (Measure.pi fun _ : Fin 0 => μ) ∅ := measure_mono fun ω hω => (hE ω hω).elim
         _ = 0 := measure_empty
-        _ ≤ _ := zero_le _
+        _ ≤ _ := zero_le
     · exact subg_mean_tail hX hc hmgf hn hτ
 
 /-- Reindexing a dot product along an equivalence. -/
@@ -320,7 +320,7 @@ theorem cor2g_part1_dist_impl_of_inst (hInst : P1DistInstantiation)
         have e2 : (fun (S : Finset (Fin (tr.p n))) (θ : S → ℝ) (v : ℝ) => epsN M n < dH tr n D S θ v) =
             fun S θ v => epsN M n < dH (trRed tr) n (scaleY (tr.α n) (tr.σ n) D) S θ v := by
           funext S θ v
-          rw [hd S θ v]
+          rw [hd S θ v]; rfl
         have key' : postProbCap D (mbar n) (fun S θ v => epsN M n < dH tr n D S θ v) =
             postProbCap (scaleY (tr.α n) (tr.σ n) D) (mbar n)
               (fun S θ v => epsN M n < dH (trRed tr) n (scaleY (tr.α n) (tr.σ n) D) S θ v) :=
@@ -426,7 +426,7 @@ theorem cor2g_part1_select_impl_of_inst (hInst : P1SelInstantiation) (sC : ℕ) 
     have hE : (fun (S : Finset (Fin (tr.p n))) (_ : S → ℝ) (_ : ℝ) => Jsel (trRed tr) φ Cβ n ⊆ S) =
         fun S _ _ => Jsel tr φ Cβ n ⊆ S := by
       funext S θ v
-      rw [Jsel_red n (hσ n)]
+      rw [Jsel_red n (hσ n)]; rfl
     have hincl : {D : Data n (tr.p n) | Exceptional D ∨
           P1Sel.Keps ε sC A cψ varkappa * rNKappa n (tr.p n) varkappa <
             1 - postProbCap D (mbar n) (fun S _ _ => Jsel tr φ Cβ n ⊆ S)} ⊆
