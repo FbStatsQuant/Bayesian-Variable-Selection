@@ -33,22 +33,17 @@ Topological order (15 modules under `SmcBvs.Cor2G` + `Part1/`):
 
 ## Wave Schedule (v5 §4.2 Release Order)
 
-### Wave 1 / Track T & Track B (ACTIVE, Authoring-Only)
-1. **Track T (`W1-T`, Astra high) — AUTHORED & CHERRY-PICKED (`27e40280`):**
-   - `Part1/Tools.lean` (additive): `lemSC_crit_mgf` (Route B, single `1 ≤ varkappa` binder), `lemSC_net_tail`, and `(1.1)` (`scoreSum_orth_eq`, `scoreSum_sq_eq_add_cond`, `scoreSum_union_sq_eq`, `scoreSum_cond_sq_le_union`). Compile-check pending fixed `main`.
-2. **Track B:**
-   - **W1-B (Opus CP high, running):** standalone `Part1/P1BThresholds.lean` (new constants, `P1BPar`, reduced §2.2 sequences, `CondI`/`CondII` + `exists_nI`/`exists_nII`, scalar `(2.3)`/Sup(b)/Lemma U bounds, `Ksel` family, new-arity `ThetaEps`/`Keps`).
-   - **W2-Ad (Astra high, launching now):** NEW `Part1/Adapters.lean` extracting `WaveOne` (`lemBHyp_holds`, `dot_comp_equiv`, `submatrix_mulVec_comp`, `quad_reindex`, `comp_symm_comp`, `sphereNetHyp_holds`, `corrPosDefHyp_of_cp`) from `Bridge.lean` 46–192.
-   - **W2-B (next after W1-B completes):** Consolidate W1-B into `Defs.lean`, `Base.lean`, `Thresholds.lean` (including `P1D.ev_log_ge` per note (ii)), and publish frozen `Core.lean` & `RowInst.lean` signatures (`RowSetting`, `DesFacts`, `P1CoreInputs`, `Lem22`, `mkRow`, `mkRow_E0`).
-   - **Early §7 Elaboration Check (running now on NOTS `smclean-p1bc2g-b7`):** Elaborating `Core.lean` (`ElabCheck`: `X.S0 : Finset (Fin X.p)`, `I.X.μ`, `RowSetting` and `RedSetting` constructors) plus `Defs`, `Base`, `Thresholds`, `Tools`, `Adapters`, and `RowInst` before releasing `D`, `S`, `D′`, `I`, `F` builds.
+### Wave 1–2 / Track T & Track B (COMPLETED & NOTS PASS at `3165847`)
+1. **Track T (`W1-T`, Astra high):** `Part1/Tools.lean` (`lemSC_crit_mgf`, `lemSC_net_tail`, `scoreSum_*`). Fixed `lemSC_net_tail` line 2083 (`338fb1835`), **NOTS PASS** (`3165847`).
+2. **Track B (`W1-B`, `W2-Ad`, `W2-B`):** `Defs.lean`, `Base.lean`, `Thresholds.lean`, `Adapters.lean`, `Core.lean` sigs & §7 `ElabCheck`, `SIGNATURES.md` (`P1BThresholds.lean` §§5–6 preserved at `ff5ca657`). Fixed `le_or_gt` & `ev_CondI` (`338fb1835`), **NOTS PASS** (`3165847`, incl. §7 `ElabCheck`).
 
-### Wave 3 — Track C (`Core.lean`)
-- After B publishes the corrected `Lem22`, `P1CoreInputs`, and constructor signatures: `good`, `lem2_1` (`7e^{-t}`), `lem2_2`, `lem2_2_E4`, shared `K11`/`ell_pos`/`log_ell`/`nu_eq`/`BF_pos`/`D11` (ratio form), `aSup`, `UpsK`, `UpsK_nonneg`, `UpsK_measurable`, `lemSup_a/b/b'/b''/c`.
+### Wave 3 — Track C (`Core.lean`, ACTIVE) & Track R (`RowInst.lean`, NOTS PASS)
+- **Track R (`W3-R`, Astra high):** `RowInst.lean` (`mkRow`, `coreInputs_mkRow`, `mkRow_E0`, SC instances, `WTF`/`WJF`) — **NOTS PASS** (`3165847`).
+- **Track C (`W3-C`, Opus CP high, ACTIVE):** `good`, `lem2_1` (`7e^{-t}`), `lem2_2`, `lem2_2_E4`, shared `K11`/`ell_pos`/`log_ell`/`nu_eq`/`BF_pos`/`D11`/`D11_mul`, `aSup`, `UpsK`, `UpsK_nonneg`, `UpsK_measurable`, `lemSup_a/b/b'/b''/c`.
 
-### Wave 4 — Parallel: Track D (`Dist.lean`), Track S (`Select.lean`), Track R (`RowInst.lean`)
-- **Track D:** Draw layer (`RedSetting`, event-conditional `D8` per B2), `piw`, `GS`, `step4`, `An_le`, new `step5`, `far*`, `good_slice`, `propXw` (`7+1 ≤ 10`), `window` migration.
-- **Track S:** `P1SelAt` over `RowSetting` (`notExc`, size-only `post_le`, `signal`, `Q_ge_RS`, `ridge_up` using `(toP1Par pp hv).q n`, `pyth`, `sqrtV`, `NS_le_Pe`), `NII` + `exists_nII`, `Stand`, `lemU`, `under_bound`, `super_bound`, `lem3_5_tail` (keeping `log_rN`), new-arity `ThetaEps`/`Keps`, `cor2g_part1_select_reduced`.
-- **Track R:** Concrete row quantities + lemmas (`candRes_mgf`, `candRes_sq_int`, `E3_mono`, `noexc_of` per note (ii)), `mkRow`, `WTF`/`WJF` corollary of `(1.1)`, `coreInputs_mkRow`, `mkRow_E0`.
+### Wave 4 — Parallel (ACTIVE): Track D (`Dist.lean`) & Track S (`Select.lean`)
+- **Track D (`W4-D`, Opus CP high, ACTIVE):** Draw layer (`RedSetting`, event-conditional `D8` per B2), `piw`, `GS`, `step4`, `An_le`, new `F2` + `step5`, `far*`, `good_slice`, `propXw` (`7+1 ≤ 10`), `window` migration, `cor2g_part1_dist_reduced`.
+- **Track S (`W4-S`, Astra high, ACTIVE):** Unified `P1SelAt` over `RowSetting` (`notExc`, size-only `post_le`, `signal`, `Q_ge_RS`, `ridge_up` using `(toP1Par pp hv).q n`, `pyth`, `sqrtV`, `NS_le_Pe`), `NII` + `exists_nII`, `Stand`, `lemU`, `under_bound`, `super_bound`, `lem3_5_tail` (keeping `log_rN`), new-arity `ThetaEps`/`Keps`, `cor2g_part1_select_reduced`.
 
 ### Wave 5 — Bridge Integration (Density + Selection Splits)
 - Merge D's density edits (`mkP1Par`, `P1DistInstantiation`, `cor2g_part1_dist_impl_of_inst`) and S's selection edits (`mkSelPar`, `P1SelInstantiation`, `selInputsOf`, `ThetaEps`/`Keps` arities, `cor2g_part1_select_impl_of_inst`) into `Bridge.lean` (removing `WaveOne` now in `Adapters.lean`, keeping `import SmcBvs.Scale.Hellinger`).
