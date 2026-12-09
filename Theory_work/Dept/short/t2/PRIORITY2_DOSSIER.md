@@ -275,19 +275,17 @@ decision that is not T2's.
 
 ## 3. Note on ST-1 ($C_{\rm sel}=2\sqrt{c_0}$); not a candidate
 
-F3's identity holds at the level of Part B, as the lead found: for $u=\theta^*_J$, $\tilde u_j=\theta^*_j\operatorname{sd}(x_j)/\hat s_j=\beta^*_j\operatorname{sd}(x_j)$,
-so $\Delta_S=\min_\gamma\|X_{S'}(\theta^*_J,-\gamma)\|^2\ge\frac n2\varphi^2b_j^2\ge\frac{C_\beta^2}4\log n$ for $j\in J_n\setminus S$. Part C cannot
-see this: its signal step is $\Delta_S\ge N\varphi_0^2\theta^{*2}_j$ with $J^{\rm samp}$ defined through $\theta^*_j$ and $\varphi_0$,
-and each of $\varphi_0^2=\varphi^2/4$ and $\theta^{*2}_j\ge b_j^2/2$ already carries one of the two losses. To realise ST-1:
-- **Theorem FD's class.** Replace the threshold on $\theta^*_j$ by a hypothesis on the lost signal: a set
+On the design event, for $j\in J_n\setminus S$: $\Delta_S=\min_\gamma\|X_{S'}(\theta^*_J,-\gamma)\|^2\ge\frac n2\varphi^2b_j^2\ge\frac{C_\beta^2}4\log n$
+(F3, lead). Part C cannot see this: its signal step is $\Delta_S\ge N\varphi_0^2\theta^{*2}_j$, and $\varphi_0^2=\varphi^2/4$ and
+$\theta^{*2}_j\ge b_j^2/2$ each already carry one of the two losses. To realise ST-1:
+- **Theorem FD's class:** replace the threshold on $\theta^*_j$ by a hypothesis on the lost signal: a set
   $J^\circ\subseteq S_0$ with (SIG) $\|(I-P_S)\mu\|^2\ge c\log n$ for every $S$ with $|S\setminus S_0|\le j_0$ that misses a
-  member of $J^\circ$; BM becomes $J^\circ=S_0$. (F$_\lambda$) stays for the ridge corrections only. C.8(a) moves to
-  Part B (it becomes the display above), and Step 2 uses $c:=C_\beta^2/4$.
-- **Lean.** `Jsamp`, `BM`, `Ziv` (`FD/Defs.lean:60–69`) and so `FDConclusion` change; `Integrate.lean:243` instantiates
-  `(Cβ^2/4)`; `design_step` proves (SIG); `Under.signal_lower` moves. `Csel` in `ThmS/Consts.lean` changes, so the two
-  signed mains change meaning: a new CP1 signature.
-- **Paper.** §1.1 ($C_{\rm sel}$), Corollary 1's $n^*$, §6.4; and Cor 2G, which repeats $c=C_\beta^2/16$ (its (S6)).
-A statement change: owner only. UNVERIFIED beyond the display above.
+  member of $J^\circ$; BM becomes $J^\circ=S_0$. (F$_\lambda$) stays for the ridge corrections only; C.8(a) moves to
+  Part B; Step 2 uses $c:=C_\beta^2/4$.
+- **Lean:** `Jsamp`, `BM`, `Ziv` (`FD/Defs.lean:60–69`), hence `FDConclusion`; `Integrate.lean:243` (`Cβ^2/4`);
+  `design_step` proves (SIG). `Csel` in `ThmS/Consts.lean` changes, so both signed mains need a new CP1 signature.
+- **Paper:** §1.1, Corollary 1's $n^*$, §6.4; Cor 2G repeats $c=C_\beta^2/16$ in its (S6).
+Owner only. UNVERIFIED beyond the display.
 
 ## 4. Recommendation
 
