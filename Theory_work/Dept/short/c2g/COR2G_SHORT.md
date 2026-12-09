@@ -177,7 +177,7 @@ Per-unit detail: Appendix B, part (3) of each unit's notes. Label table (every o
 
 | Where | Now | Should become |
 |---|---|---|
-| `appendix/B_assumptions.tex` 508 | "see Proposition `\ref{A4:propCounter}`" | "the proof is in Appendix `\ref{A4:propCounter}`" (the label is now on the proof's heading) |
+| `appendix/B_assumptions.tex` 508 | "see Proposition `\ref{A4:propCounter}`" | "the proof is in Appendix `\ref{A4:propCounter}`" (the label is now on the proof's heading). DONE in beae3dc1 |
 | `refs.bib` | no `DLMF` entry | add the entry drafted in `CITATIONS.md` (the units cite `\citet[eq.~5.6.1]{DLMF}`). DONE in beae3dc1 |
 | `appendix/B2_result_remarks.tex` 159, `B_assumptions.tex` 557 | "independent sign-valued candidates" | "independent uniform signs" (the proof, old and new, is for uniform signs; found by Astra) |
 | `appendix/A1_thm1.tex` 454, `A3_thm3.tex` 894 | "Appendix A.5" for Corollary 3 material | stale: A.5 is this proof |
