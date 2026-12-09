@@ -1,0 +1,18 @@
+% A0t_tools.tex -- tools for the exact posterior and for the design rows: one copy, shared by the proofs of the
+% results of Section 4. Written by Team T2 from the short proof of Theorem 2 (THM2_SHORT.md v1.1): standing notation,
+% Lemmas A.1--A.6 (algebra of the posterior), Lemma C.1 (chi-square facts), Lemmas B.1--B.3 (concentration of the rows).
+% Labels A2:*; item letters as cited by the other proofs.
+\subsubsection{Tools for the exact posterior and for the design rows}\label{sec:B-posttools}
+
+This section is self-contained. Its notation is fixed in the next paragraph and is the notation of
+Section~\ref{app:thm2}; it does not use the notation of Sections~\ref{sec:B-notation}--\ref{sec:B-cited-proofs}.
+
+\textbf{Standing notation.} $C:=I_n-\mathbf 1\mathbf 1^\top/n$. For a data set $(X^r,y^r)$ with a defined posterior: $p_{\rm ret}$
+is the number of predictors that are not constant in the sample; $\hat s_j^2:=\|Cx^r_j\|^2/(n-1)$;
+$D_x:=\operatorname{diag}(\hat s_j)$ over the retained predictors; $X:=CX^rD_x^{-1}$ (retained columns; centred,
+$\|x_j\|^2=n-1$); $s_y^2:=\|Cy^r\|^2/(n-1)>0$; $\tilde y:=Cy^r/s_y$. $K:=\min(p_{\rm ret},\lfloor n/2\rfloor)$,
+$\Omega:=\{S\subseteq[p_{\rm ret}]:|S|\le K\}$. For $S\subseteq[p_{\rm ret}]$: $G_S:=X_S^\top X_S$, $H_S:=(n+1)G_S+I$,
+$D_S:=\det H_S/\det(G_S+I)$ ($D_\emptyset:=1$), $Q_S:=\tilde y^\top\tilde y-n\,\tilde y^\top X_SH_S^{-1}X_S^\top\tilde y$
+($Q_\emptyset:=\tilde y^\top\tilde y$). $a_0=b_0=0.01$, $\nu:=a_0+n/2$. $w(k):=\tfrac12\big/\binom{2p_{\rm ret}-1}{k}$ for
+$0\le k\le p_{\rm ret}$. $N:=n-1$. In Lemmas~\ref{A2:slab}--\ref{A2:summaries}, $p$ stands for $p_{\rm ret}$. Throughout $n\ge3$.
+
