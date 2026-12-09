@@ -150,3 +150,27 @@ through the Lean Dept's queue and script).
 - **§3.2, Step 3:** the Lean Dept recommends keeping Lean's Step 3, with a note the verifier can see: aligning it with
   the paper saves only about 50–90 net lines (Theorem 2's tree needs the subtree anyway) and costs a 6–9 h rebuild. HQ
   has the recommendation. (This corrects the audit's estimate of about 350 lines in §3.2.)
+
+**Third answer (about 00:20 CST), the Lean Dept's SHORT lead: sizing of option O1a, from reading the code** (built
+numbers to follow; full text `Lean/tasks/SHORT/O1/SIZING.md` on `origin/lean/thm1-short-o1`):
+- **Third witness, exact:** Lean's $C_X=7776+4896A$, i.e. **12,672 at $A=1$**: the value of the signed working proof
+  (`X.md`), not the paper tex's 10,344. So the witnesses are two, not three, for $C_X$: paper tex 10,344; working
+  proof and Lean 12,672. ($C_T$: Lean's own form, to be quoted from the SHORT lead's ledger.)
+- **New and changed lines:** about +58 new (a transport lemma from `E2` to a raw affine draw, about 25, small because
+  `integral_shift_sq` already exists in `Design/LDes.lean` l.157; a window lemma, about 18; hypothesis pass-through,
+  about 11). About −117 removed outside Transfer (`Dist1/Numeric`: `etaSq_le`, `d_succ_le`, about 95; the transfer
+  branch of `Dist1`, about 22).
+- **Leaving Theorem 1's closure:** `Dist/Transfer*`, 1,108 code lines (1,306 raw); all deletable from the library
+  (imported only by `Dist1`, `Dist1.Numeric` and the root). **Net for Theorem 1: about −1,170 code lines** (range
+  −1,120 to −1,220), 14,298 → about 13,130.
+- **Touched:** not `ThmS` (Theorem 2 delta 0), not `Design/**`, `LemmaX/**`, `Hellinger/**`, `Dist1.{Meas,Prod,Noise}`.
+  The six mains are byte-identical. Internally `dist1_good` gains a second-moment hypothesis (`MemLp … 2`) and its
+  design clause gains the affine second-moment inequality on supports of size at most $2s+\lceil32t/\log n\rceil$; it
+  is no longer distribution-free; $C_T$ stays as slack. `D1.dH_sq_good` changes its hypotheses, not its conclusion.
+- **Risk and time:** transport LOW, window LOW–MEDIUM; about 85% chance of a clean build; about 3 h to a desktop
+  module pass, then about 2 h for the full NOTS check.
+- **Spec against code:** Lean's size clause is $\lceil32t/\log n\rceil$ (not $m_n(t)$), so the Lean chain is
+  $2s+\lceil32t/\log n\rceil\le q_n(M)$: same idea, different arithmetic from the paper's corrected chain. The
+  transport is about 25 lines, not the 100–200 guessed. The second-moment hypothesis (from A4) is a separate argument.
+  `Dist1` l.94–98 and `ThmD/Proof` l.61 do not change under O1a; `Dist1` l.116–127, 175–179, 239, 253–283 and
+  `Pointwise` l.59–62, 96–109 do (the budget $3e^{-t}$ becomes $2e^{-t}$, final bound unchanged).
