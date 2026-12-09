@@ -43,7 +43,9 @@ Team context: `TEAM_BRIEF.md` (§8 = HQ orders of 2026-12-08).
   and the three bibliography keys if unused. Withdrawn if the Lean build needs more than tactic-level fixes.
 - **D5 can start once both CP-Bs are signed:** T2's tools file `A0t_tools.tex` is on the branch (`ab7a4a37`). Inputs:
   `tex_wp/J3_additions.tex`, `J3_crosswalk.tex`, `J3.notes.md`, `JOINT_CELL.md` §7, §10. The bridge paragraph goes
-  with it. Gate: a Fable who wrote neither copy, against both signed proofs.
+  with it. Gate: a Fable who wrote neither copy, against both signed proofs. T2 (2026-12-09): `A2:smoother`(e) in
+  `A0t_tools.tex` @ `a601de04` already states the unconditional bound 1 <= D'/D <= (n+1)^j, so the recommendation of
+  `J3.notes.md` (add it to the statement) needs no edit; verify the wording when writing the crosswalk.
 - W6 (notes line ranges, `REMOVED_MERGED.md`, `CORRESPONDENCE_INDEX.md`) still running; its edits to
   `tex/*.notes.md` are uncommitted until it reports.
 - **Where things stand (2026-12-08, about 22:45 CST):** **HQ SIGNED CP-A** (v1.1; rulings below). **Writing wave
