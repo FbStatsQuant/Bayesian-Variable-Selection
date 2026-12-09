@@ -1,11 +1,13 @@
-import SmcBvs.ThmS.FD.GoodG12
-import SmcBvs.ThmS.FD.GoodG34
+import SmcBvs.ThmS.FD.Chi
+import SmcBvs.Frame.Noise
 
 /-!
-# Theorem FD: Lemma C.3, `P_e(𝒢_nᶜ) ≤ 5/n` (W1)
+# Theorem FD: the good event `H = ℋ_{log n}(q)` and `P_e(Hᶜ) ≤ 3/n`
 
-`THM2.md` Lemma C.3, assembled from (G1)–(G4) (`GoodG12.lean`, `GoodG34.lean`) by subadditivity of the (outer)
-measure; no measurability is needed. The conditions on `n` (`n ≥ 3`, `N ≥ 4 log n`) are among the `n₀` conditions.
+`A2_thm2.tex` Part C, "The good event": `H` is the noise event `ℋ_x(d̄)` of `A0r:noise` (`Frame/Noise.lean`) at
+`x = log n` and `d̄ = q` (the window): (N1) `|‖e_c‖² − N| ≤ 2√(N log n) + 2 log n` and (N2)
+`‖P_T e_c‖² ≤ (3A + 5)|T| log n + 3 log n` for every `T` with `1 ≤ |T| ≤ min{q, p}`. No property of the design is
+used; `P_e(Hᶜ) ≤ 3 e^{−log n} = 3/n` for `n ≥ 3`, `1 ≤ A`, `1 ≤ p ≤ n^A`.
 -/
 
 noncomputable section
@@ -17,41 +19,23 @@ namespace TS
 
 variable {n p : ℕ}
 
-/-- **Lemma C.3**: `P_e(𝒢_nᶜ) ≤ 5/n` for `n ≥ 3`, `N ≥ 4 log n`, `1 ≤ A`, `1 ≤ p ≤ n^A`, `|S₀| = s₀`. -/
-theorem good_bad_le (hn : 3 ≤ n) (hN : 4 * Real.log n ≤ (n : ℝ) - 1) {A : ℝ} (hA : 1 ≤ A) (hp : 1 ≤ p)
-    (hpA : (p : ℝ) ≤ (n : ℝ) ^ A) {s0 : ℕ} (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ)
-    (hS0 : (suppF β).card = s0) :
-    stdGaussPi n {ε | ¬ Good s0 A X β ε} ≤ ENNReal.ofReal (5 / n) := by
-  set a : Set (Fin n → ℝ) := {ε | ¬ G1 n ε} with ha
-  set b : Set (Fin n → ℝ) := {ε | ¬ G2 s0 A X ε} with hb
-  set c : Set (Fin n → ℝ) := {ε | ¬ G3 s0 A X β ε} with hc
-  set d : Set (Fin n → ℝ) := {ε | ¬ G4 s0 A X β ε} with hd
-  have hsub : {ε | ¬ Good s0 A X β ε} ⊆ ((a ∪ b) ∪ c) ∪ d := by
-    intro ε hε
-    by_contra h
-    simp only [ha, hb, hc, hd, Set.mem_union, Set.mem_ofPred_eq, not_or, not_not] at h
-    exact (show ¬ Good s0 A X β ε from hε) ⟨h.1.1.1, h.1.1.2, h.1.2, h.2⟩
-  have hn0 : (0 : ℝ) ≤ 1 / n := by positivity
-  have h2 : (0 : ℝ) ≤ 2 / n := by positivity
-  calc stdGaussPi n {ε | ¬ Good s0 A X β ε}
-      ≤ stdGaussPi n (((a ∪ b) ∪ c) ∪ d) := measure_mono hsub
-    _ ≤ ((stdGaussPi n a + stdGaussPi n b) + stdGaussPi n c) + stdGaussPi n d := by
-        calc stdGaussPi n (((a ∪ b) ∪ c) ∪ d)
-            ≤ stdGaussPi n ((a ∪ b) ∪ c) + stdGaussPi n d := measure_union_le _ _
-          _ ≤ (stdGaussPi n (a ∪ b) + stdGaussPi n c) + stdGaussPi n d := by
-              gcongr; exact measure_union_le _ _
-          _ ≤ ((stdGaussPi n a + stdGaussPi n b) + stdGaussPi n c) + stdGaussPi n d := by
-              gcongr; exact measure_union_le _ _
-    _ ≤ ((ENNReal.ofReal (2 / n) + ENNReal.ofReal (1 / n)) + ENNReal.ofReal (1 / n)) +
-          ENNReal.ofReal (1 / n) :=
-        add_le_add (add_le_add (add_le_add (g1_bad_le hn hN) (g2_bad_le hn hA hp hpA s0 X))
-          (g3_bad_le hn hA hp hpA s0 X β)) (g4_bad_le hn hA hp hpA X β hS0)
-    _ = ENNReal.ofReal (5 / n) := by
-        rw [← ENNReal.ofReal_add h2 hn0,
-          ← ENNReal.ofReal_add (by positivity : (0 : ℝ) ≤ 2 / n + 1 / n) hn0,
-          ← ENNReal.ofReal_add (by positivity : (0 : ℝ) ≤ 2 / n + 1 / n + 1 / n) hn0]
-        congr 1
-        ring
+/-- **The good event** `H = ℋ_{log n}(q)` (`A0r:noise` at `x = log n`, `d̄ = q`). -/
+def Good (A : ℝ) (n : ℕ) (X : Fin n → Fin p → ℝ) (q : ℕ) (ε : Fin n → ℝ) : Prop :=
+  Frame.NoiseEvent A n X q (Real.log n) ε
+
+theorem measurableSet_good (A : ℝ) (n : ℕ) (X : Fin n → Fin p → ℝ) (q : ℕ) :
+    MeasurableSet {ε : Fin n → ℝ | Good A n X q ε} :=
+  Frame.measurableSet_noiseEvent A n X q (Real.log n)
+
+/-- **`P_e(Hᶜ) ≤ 3/n`** for `n ≥ 3`, `1 ≤ A`, `1 ≤ p ≤ n^A` (`Frame.noiseEvent_bad_le` at `x = log n`). -/
+theorem good_bad_le (hn : 3 ≤ n) {A : ℝ} (hA : 1 ≤ A) (hp : 1 ≤ p) (hpA : (p : ℝ) ≤ (n : ℝ) ^ A)
+    (X : Fin n → Fin p → ℝ) (q : ℕ) :
+    stdGaussPi n {ε | ¬ Good A n X q ε} ≤ ENNReal.ofReal (3 / n) := by
+  have hn0 : (0 : ℝ) < n := by exact_mod_cast (by omega : 0 < n)
+  have hlog : 0 < Real.log n := lt_of_lt_of_le one_pos (log_ge_one hn)
+  have h := Frame.noiseEvent_bad_le hn hA hp hpA X q hlog
+  rw [Real.exp_neg, Real.exp_log hn0, ← div_eq_mul_inv] at h
+  exact h
 
 end TS
 end SmcBvs

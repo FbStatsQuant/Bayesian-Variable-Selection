@@ -1,11 +1,17 @@
 import SmcBvs.ThmS.FD.Frame
 
 /-!
-# Theorem FD: the threshold `n₀` (W11)
+# Theorem FD: the threshold `n₀`
 
-Each `n₀` condition of `NCond` (`THM2.md` "The threshold `n₀`") holds eventually in `n`, with constants depending only
-on `(s₀, A, M, φ₀, g₀, c)`. The only limit used is `(log n)^k/(n − 1) → 0` (`Real.tendsto_pow_log_div_mul_add_atTop`);
-every condition is reduced to finitely many bounds `(log n)^k ≤ η (n − 1)`. Assembled in `Main.exists_n0FD`.
+`A2_thm2.tex` Part C, "The threshold `n₀`": every `n ≥ n₀` satisfies `n ≥ max{5, M + 1}`, `δ_n ≤ ½`, `e^{2ε_n} ≤ 4`,
+`ϱ_n ≤ ½` and `c log n ≤ 2n` (`NCond`, `Frame.lean`); each condition depends only on `(s₀, A, M, g₀, c, C_w)` and holds
+for all large `n`. The only limit used is `(log n)^k/(n − 1) → 0` (`Real.tendsto_pow_log_div_mul_add_atTop`); every
+condition is reduced to finitely many bounds `C (log n)^k ≤ n − 1`.
+
+* `δ_n ≤ ½`: `2√(log n/N) ≤ ¼` and `[(3A+5)C_w+5](log n)²/N ≤ ¼`.
+* `e^{2ε_n} ≤ 4`: `υ_n − 1 ≤ 2(2/N + δ_n)` for `0 ≤ δ_n ≤ ½` (`ups_sub_one_le`), so
+  `2ε_n ≤ 4𝖡_A log n/N + 4𝖡_A √(log n/N) log n + 2𝖡_A[(3A+5)C_w+5](log n)³/N ≤ ¾ ≤ 1 < log 4`.
+* `ϱ_n ≤ ½`: from `e^{2ε_n} ≤ 4` and `4e𝖡_A log n ≤ c_D N`.
 -/
 
 noncomputable section
@@ -14,7 +20,9 @@ open Filter Topology
 namespace SmcBvs
 namespace TS
 
-variable {s0 : ℕ} {A M φ0 g0 c : ℝ}
+variable {s0 : ℕ} {A M g0 c Cw : ℝ}
+
+/-! ## Asymptotic helpers -/
 
 /-- `(log m)^k ≤ η (m − 1)` and `m ≥ 16`, eventually. -/
 theorem m_ev_pow (k : ℕ) {η : ℝ} (hη : 0 < η) :
@@ -31,6 +39,14 @@ theorem m_ev_pow (k : ℕ) {η : ℝ} (hη : 0 < η) :
   have hN : (0 : ℝ) < (m : ℝ) - 1 := by linarith
   exact ((div_lt_iff₀ hN).1 hm').le
 
+/-- `C (log m)^k ≤ m − 1` and `m ≥ 16`, eventually (`C > 0`). -/
+theorem m_ev_powC (k : ℕ) {C : ℝ} (hC : 0 < C) :
+    ∀ᶠ m : ℕ in atTop, 16 ≤ m ∧ C * Real.log m ^ k ≤ (m : ℝ) - 1 := by
+  filter_upwards [m_ev_pow k (one_div_pos.2 hC)] with m hm
+  refine ⟨hm.1, ?_⟩
+  have h := mul_le_mul_of_nonneg_left hm.2 hC.le
+  rwa [← mul_assoc, mul_one_div_cancel hC.ne', one_mul] at h
+
 /-- `3 √(log m/(m−1)) ≤ r`, eventually. -/
 theorem m_ev_sqrt {r : ℝ} (hr : 0 < r) :
     ∀ᶠ m : ℕ in atTop, 16 ≤ m ∧ 3 * Real.sqrt (Real.log m / ((m : ℝ) - 1)) ≤ r := by
@@ -45,250 +61,183 @@ theorem m_ev_sqrt {r : ℝ} (hr : 0 < r) :
   rw [Real.sqrt_sq (div_pos hr (by norm_num : (0 : ℝ) < 3)).le] at this
   linarith
 
-theorem m_CA_pos (hA : 1 ≤ A) : 0 < CAF A := by unfold CAF; linarith
+/-- `M + 1 ≤ m`, eventually. -/
+theorem m_ev_nM (M : ℝ) : ∀ᶠ m : ℕ in atTop, M + 1 ≤ (m : ℝ) := by
+  obtain ⟨N, hN⟩ := exists_nat_ge (M + 1)
+  filter_upwards [eventually_ge_atTop N] with m hm
+  exact hN.trans (by exact_mod_cast hm)
 
-theorem m_Cm_pos (hA : 1 ≤ A) : 0 < CmF s0 A := by
-  unfold CmF
-  have hs : (0 : ℝ) ≤ s0 := Nat.cast_nonneg _
-  have : 0 ≤ ((s0 : ℝ) * A + ((s0 : ℝ) + 2) / 2) / Real.log 2 :=
-    div_nonneg (add_nonneg (mul_nonneg hs (by linarith)) (by positivity)) (Real.log_pos one_lt_two).le
+/-! ## Constants -/
+
+/-- `K_δ = (3A + 5)C_w + 5 > 0`. -/
+theorem m_K_pos (hA : 1 ≤ A) (hCw : 1 ≤ Cw) : 0 < (3 * A + 5) * Cw + 5 := by
+  have := mul_pos (by linarith : (0 : ℝ) < 3 * A + 5) (by linarith : (0 : ℝ) < Cw)
   linarith
 
-theorem m_ev_logN : ∀ᶠ m : ℕ in atTop, 4 * Real.log m ≤ (m : ℝ) - 1 := by
-  filter_upwards [m_ev_pow 1 (by norm_num : (0 : ℝ) < 1 / 4)] with m hm
-  obtain ⟨_, h⟩ := hm
-  rw [pow_one] at h
-  linarith
-
-theorem m_ev_delta (hA : 1 ≤ A) : ∀ᶠ m : ℕ in atTop, deltaN s0 A m ≤ 1 / 2 := by
-  have hK : 0 < CAF A * CmF s0 A := mul_pos (m_CA_pos hA) (m_Cm_pos hA)
-  have hK' := hK.ne'
-  have hCA' := (m_CA_pos hA).ne'
-  have hCm' := (m_Cm_pos (s0 := s0) hA).ne'
-  filter_upwards [m_ev_sqrt (r := 1 / 4) (by norm_num),
-    m_ev_pow 2 (η := 1 / (4 * (CAF A * CmF s0 A))) (one_div_pos.2 (mul_pos (by norm_num) hK))] with m hs hp
-  obtain ⟨h16, hs⟩ := hs
-  obtain ⟨_, hp⟩ := hp
-  have hm16 : (16 : ℝ) ≤ m := by exact_mod_cast h16
-  have hN : (0 : ℝ) < (m : ℝ) - 1 := by linarith
-  unfold deltaN
-  have : CAF A * CmF s0 A * Real.log m ^ 2 / ((m : ℝ) - 1) ≤ 1 / 4 := by
-    rw [div_le_iff₀ hN]
-    calc CAF A * CmF s0 A * Real.log m ^ 2
-        ≤ CAF A * CmF s0 A * (1 / (4 * (CAF A * CmF s0 A)) * ((m : ℝ) - 1)) :=
-          mul_le_mul_of_nonneg_left hp hK.le
-      _ = 1 / 4 * ((m : ℝ) - 1) := by field_simp
-  linarith
-
-theorem m_ev_floor (hφ0 : 0 < φ0) : ∀ᶠ m : ℕ in atTop, 1 ≤ ((m : ℝ) - 1) * φ0 ^ 2 := by
-  filter_upwards [m_ev_pow 0 (pow_pos hφ0 2)] with m hm
-  obtain ⟨_, h⟩ := hm
-  rw [pow_zero, mul_comm] at h
-  exact h
-
-theorem m_ev_delta2 (hM : 0 ≤ M) : ∀ᶠ m : ℕ in atTop, delta2N M m ≤ 1 := by
-  have hK : 0 < (12 * b0 + 8) * (M + 1) := mul_pos (by have := b0_pos; linarith) (by linarith)
-  have hK' := hK.ne'
-  have hb' : 12 * b0 + 8 ≠ 0 := by have := b0_pos; positivity
-  have hM' : M + 1 ≠ 0 := by positivity
-  filter_upwards [m_ev_sqrt (r := 1 / 2) (by norm_num),
-    m_ev_pow 0 (η := 1 / (2 * ((12 * b0 + 8) * (M + 1)))) (one_div_pos.2 (mul_pos two_pos hK))] with m hs hp
-  obtain ⟨h16, hs⟩ := hs
-  obtain ⟨_, hp⟩ := hp
-  rw [pow_zero] at hp
-  have hm16 : (16 : ℝ) ≤ m := by exact_mod_cast h16
-  have hN : (0 : ℝ) < (m : ℝ) - 1 := by linarith
-  unfold delta2N
-  have : (12 * b0 + 8) * (M + 1) / ((m : ℝ) - 1) ≤ 1 / 2 := by
-    rw [div_le_iff₀ hN]
-    calc (12 * b0 + 8) * (M + 1) = (12 * b0 + 8) * (M + 1) * 1 := by ring
-      _ ≤ (12 * b0 + 8) * (M + 1) * (1 / (2 * ((12 * b0 + 8) * (M + 1))) * ((m : ℝ) - 1)) :=
-          mul_le_mul_of_nonneg_left hp hK.le
-      _ = 1 / 2 * ((m : ℝ) - 1) := by field_simp
-  linarith
-
-theorem m_ev_rho (hM : 0 ≤ M) (hφ0 : 0 < φ0) : ∀ᶠ m : ℕ in atTop, rhoN M φ0 m ≤ 1 := by
-  have hK : 0 < 8 * (M + 1) := by linarith
-  have hK' := hK.ne'
-  have hφ2 : 0 < φ0 ^ 2 := pow_pos hφ0 2
-  filter_upwards [m_ev_pow 0 (η := φ0 ^ 2 / (8 * (M + 1))) (div_pos hφ2 hK)] with m hm
-  obtain ⟨h16, h⟩ := hm
-  rw [pow_zero] at h
-  have hm16 : (16 : ℝ) ≤ m := by exact_mod_cast h16
-  have hN : (0 : ℝ) < (m : ℝ) - 1 := by linarith
-  unfold rhoN
-  rw [div_le_one (mul_pos hN hφ2)]
-  calc 8 * (M + 1) = 8 * (M + 1) * 1 := by ring
-    _ ≤ 8 * (M + 1) * (φ0 ^ 2 / (8 * (M + 1)) * ((m : ℝ) - 1)) := mul_le_mul_of_nonneg_left h hK.le
-    _ = ((m : ℝ) - 1) * φ0 ^ 2 := by field_simp
-
-theorem m_Lstar_pos (hs0 : 1 ≤ s0) (hA : 1 ≤ A) : 0 < Lstar s0 A := by
-  have hs : (1 : ℝ) ≤ s0 := by exact_mod_cast hs0
+theorem m_Lstar_pos (hA : 1 ≤ A) : 0 < Lstar s0 A := by
   have h : 0 < 32 * ((s0 : ℝ) * (A + 1) + 2) := by
-    have : 0 ≤ (s0 : ℝ) * (A + 1) := mul_nonneg (by linarith) (by linarith)
+    have : 0 ≤ (s0 : ℝ) * (A + 1) := mul_nonneg (Nat.cast_nonneg _) (by linarith)
     linarith
   exact lt_of_lt_of_le h (le_max_right _ _)
 
-theorem m_ev_sig (hs0 : 1 ≤ s0) (hA : 1 ≤ A) (hc : Lstar s0 A < c) :
-    ∀ᶠ m : ℕ in atTop, Lstar s0 A ≤ (1 - 1 / (m : ℝ)) * c := by
-  have hL := m_Lstar_pos hs0 hA
-  have hc0 : 0 < c := hL.trans hc
-  have hc' := hc0.ne'
-  filter_upwards [m_ev_pow 0 (η := (c - Lstar s0 A) / c) (div_pos (by linarith) hc0)] with m hm
-  obtain ⟨h16, h⟩ := hm
-  rw [pow_zero] at h
-  have hm16 : (16 : ℝ) ≤ m := by exact_mod_cast h16
-  have hm0 : (0 : ℝ) < m := by linarith
-  have h1 : c ≤ (c - Lstar s0 A) * ((m : ℝ) - 1) := by
-    have := mul_le_mul_of_nonneg_left h hc0.le
-    have e : c * ((c - Lstar s0 A) / c * ((m : ℝ) - 1)) = (c - Lstar s0 A) * ((m : ℝ) - 1) := by
-      field_simp
-    linarith
-  have h2 : c / m ≤ c - Lstar s0 A := by
-    rw [div_le_iff₀ hm0]; nlinarith
-  have e : (1 - 1 / (m : ℝ)) * c = c - c / m := by ring
-  linarith
+theorem deltaN_nonneg (hA : 1 ≤ A) (hCw : 1 ≤ Cw) {m : ℕ} (hm : 2 ≤ m) : 0 ≤ deltaN A Cw m := by
+  have hm2 : (2 : ℝ) ≤ m := by exact_mod_cast hm
+  have hN : (0 : ℝ) < (m : ℝ) - 1 := by linarith
+  have hK := m_K_pos hA hCw
+  unfold deltaN
+  exact add_nonneg (mul_nonneg (by norm_num) (Real.sqrt_nonneg _))
+    (div_nonneg (mul_nonneg hK.le (sq_nonneg _)) hN.le)
 
-theorem m_ev_prior (hA : 1 ≤ A) :
-    ∀ᶠ m : ℕ in atTop, ((s0 : ℝ) * (A + 1) + 2) * Real.log m ≤ (m : ℝ) / 5 := by
-  have hK : 0 < (s0 : ℝ) * (A + 1) + 2 := by
-    have : 0 ≤ (s0 : ℝ) * (A + 1) := mul_nonneg (Nat.cast_nonneg _) (by linarith)
-    linarith
-  have hK' := hK.ne'
-  filter_upwards [m_ev_pow 1 (η := 1 / (5 * ((s0 : ℝ) * (A + 1) + 2))) (one_div_pos.2 (mul_pos (by norm_num) hK))] with m hm
-  obtain ⟨_, h⟩ := hm
-  rw [pow_one] at h
-  calc ((s0 : ℝ) * (A + 1) + 2) * Real.log m
-      ≤ ((s0 : ℝ) * (A + 1) + 2) * (1 / (5 * ((s0 : ℝ) * (A + 1) + 2)) * ((m : ℝ) - 1)) :=
-        mul_le_mul_of_nonneg_left h hK.le
-    _ = ((m : ℝ) - 1) / 5 := by field_simp
-    _ ≤ (m : ℝ) / 5 := by linarith
+/-- `υ_n − 1 ≤ 2(2/N + δ_n)` for `0 ≤ δ_n ≤ ½` (`a₀ = 0.01`). -/
+theorem ups_sub_one_le {m : ℕ} (hm : 2 ≤ m) (hδ0 : 0 ≤ deltaN A Cw m) (hδ : deltaN A Cw m ≤ 1 / 2) :
+    upsN A Cw m - 1 ≤ 2 * (2 / ((m : ℝ) - 1) + deltaN A Cw m) := by
+  have hm2 : (2 : ℝ) ≤ m := by exact_mod_cast hm
+  have hN : (0 : ℝ) < (m : ℝ) - 1 := by linarith
+  have ha0 : a0 = 1 / 100 := by unfold a0; norm_num
+  unfold upsN
+  set δ := deltaN A Cw m with hδd
+  set N : ℝ := (m : ℝ) - 1 with hNd
+  have hden : 0 < N * (1 - δ) := mul_pos hN (by linarith)
+  have hr : 2 / N * N = 2 := div_mul_cancel₀ 2 hN.ne'
+  rw [sub_le_iff_le_add, div_le_iff₀ hden]
+  have e : (2 * (2 / N + δ) + 1) * (N * (1 - δ)) =
+      2 * (2 / N * N) * (1 - δ) + 2 * δ * N * (1 - δ) + N * (1 - δ) := by ring
+  rw [e, hr]
+  nlinarith [mul_nonneg (mul_nonneg hN.le hδ0) (show (0 : ℝ) ≤ 1 - 2 * δ by linarith)]
 
-/-- The `ε_n` condition, deterministic part: `2ε_n ≤ 1` from `δ_n ≤ ½` and three bounds on `log m`. -/
-theorem m_eps_le {m : ℕ} (h16 : 16 ≤ m) (hA : 1 ≤ A) (hδ : deltaN s0 A m ≤ 1 / 2)
-    (h1 : Real.log m ≤ 1 / (6 * CAF A) * ((m : ℝ) - 1))
-    (h3 : Real.log m ^ 3 ≤ (1 / (18 * CAF A)) ^ 2 * ((m : ℝ) - 1))
-    (h3' : Real.log m ^ 3 ≤ 1 / (6 * CAF A ^ 2 * CmF s0 A) * ((m : ℝ) - 1)) :
-    2 * epsN s0 A m ≤ 1 := by
+/-! ## The five conditions -/
+
+theorem m_ev_delta (hA : 1 ≤ A) (hCw : 1 ≤ Cw) : ∀ᶠ m : ℕ in atTop, deltaN A Cw m ≤ 1 / 2 := by
+  have hK := m_K_pos hA hCw
+  filter_upwards [m_ev_sqrt (r := 1 / 4) (by norm_num),
+    m_ev_powC 2 (C := 4 * ((3 * A + 5) * Cw + 5)) (mul_pos (by norm_num) hK)] with m hs hp
+  obtain ⟨h16, hs⟩ := hs
+  obtain ⟨_, hp⟩ := hp
   have hm16 : (16 : ℝ) ≤ m := by exact_mod_cast h16
   have hN : (0 : ℝ) < (m : ℝ) - 1 := by linarith
-  have hL0 : 0 ≤ Real.log m := (log_ge_one (by omega : 3 ≤ m)).trans' zero_le_one
-  have hCA := m_CA_pos hA
-  have hCm := m_Cm_pos (s0 := s0) hA
-  have hCA' := hCA.ne'
-  have hCm' := hCm.ne'
-  have ha0 : a0 = 1 / 100 := by unfold a0; norm_num
-  have hr0 : 0 ≤ (2 * a0 * m + 1) / ((m : ℝ) ^ 2 - 1) :=
-    div_nonneg (by rw [ha0]; positivity) (by nlinarith)
-  have hr : (2 * a0 * m + 1) / ((m : ℝ) ^ 2 - 1) ≤ 1 / ((m : ℝ) - 1) := by
-    rw [div_le_div_iff₀ (by nlinarith) hN, ha0]
-    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ m) hN.le]
-  have hδ0 : 0 ≤ deltaN s0 A m := by
-    unfold deltaN
-    exact add_nonneg (mul_nonneg (by norm_num) (Real.sqrt_nonneg _))
-      (div_nonneg (mul_nonneg (mul_nonneg hCA.le hCm.le) (sq_nonneg _)) hN.le)
-  -- `r L ≤ 1/(6 C_A)`
-  have hrL : (2 * a0 * m + 1) / ((m : ℝ) ^ 2 - 1) * Real.log m ≤ 1 / (6 * CAF A) := by
-    have hLN : Real.log m / ((m : ℝ) - 1) ≤ 1 / (6 * CAF A) := by rw [div_le_iff₀ hN]; exact h1
-    calc (2 * a0 * m + 1) / ((m : ℝ) ^ 2 - 1) * Real.log m ≤ 1 / ((m : ℝ) - 1) * Real.log m :=
-          mul_le_mul_of_nonneg_right hr hL0
-      _ = Real.log m / ((m : ℝ) - 1) := by ring
-      _ ≤ 1 / (6 * CAF A) := hLN
-  -- `√(L/N) L ≤ 1/(18 C_A)`
-  have hsL : Real.sqrt (Real.log m / ((m : ℝ) - 1)) * Real.log m ≤ 1 / (18 * CAF A) := by
-    have e : Real.sqrt (Real.log m / ((m : ℝ) - 1)) * Real.log m =
-        Real.sqrt (Real.log m ^ 3 / ((m : ℝ) - 1)) := by
-      rw [show Real.log m ^ 3 / ((m : ℝ) - 1) = Real.log m / ((m : ℝ) - 1) * Real.log m ^ 2 by ring,
-        Real.sqrt_mul (div_nonneg hL0 hN.le), Real.sqrt_sq hL0]
-    rw [e]
-    calc Real.sqrt (Real.log m ^ 3 / ((m : ℝ) - 1)) ≤ Real.sqrt ((1 / (18 * CAF A)) ^ 2) :=
-          Real.sqrt_le_sqrt (by rw [div_le_iff₀ hN]; exact h3)
-      _ = 1 / (18 * CAF A) := Real.sqrt_sq (one_div_pos.2 (mul_pos (by norm_num) hCA)).le
-  -- `C_A C_m L³/N ≤ 1/(6 C_A)`
-  have hL3 : CAF A * CmF s0 A * Real.log m ^ 3 / ((m : ℝ) - 1) ≤ 1 / (6 * CAF A) := by
+  have hsq0 := Real.sqrt_nonneg (Real.log m / ((m : ℝ) - 1))
+  have h2 : ((3 * A + 5) * Cw + 5) * Real.log m ^ 2 / ((m : ℝ) - 1) ≤ 1 / 4 := by
     rw [div_le_iff₀ hN]
-    calc CAF A * CmF s0 A * Real.log m ^ 3
-        ≤ CAF A * CmF s0 A * (1 / (6 * CAF A ^ 2 * CmF s0 A) * ((m : ℝ) - 1)) :=
-          mul_le_mul_of_nonneg_left h3' (mul_pos hCA hCm).le
-      _ = 1 / (6 * CAF A) * ((m : ℝ) - 1) := by field_simp
-  set r := (2 * a0 * m + 1) / ((m : ℝ) ^ 2 - 1) with hrdef
-  have key : (r + deltaN s0 A m) * Real.log m ≤ 1 / (2 * CAF A) := by
-    have e : (r + deltaN s0 A m) * Real.log m = r * Real.log m +
-        3 * (Real.sqrt (Real.log m / ((m : ℝ) - 1)) * Real.log m) +
-        CAF A * CmF s0 A * Real.log m ^ 3 / ((m : ℝ) - 1) := by
-      unfold deltaN; ring
-    have e2 : 1 / (2 * CAF A) = 1 / (6 * CAF A) + 3 * (1 / (18 * CAF A)) + 1 / (6 * CAF A) := by
-      field_simp
-      ring
-    rw [e, e2]
     linarith
-  have hden : 0 < 1 - deltaN s0 A m := by linarith
-  have hden' := hden.ne'
-  have hu : upsN s0 A m - 1 ≤ 2 * (r + deltaN s0 A m) := by
-    unfold upsN
-    rw [← hrdef]
-    have e : (1 + r) / (1 - deltaN s0 A m) - 1 = (r + deltaN s0 A m) / (1 - deltaN s0 A m) := by
-      field_simp
-      ring
-    rw [e, div_le_iff₀ hden]
-    nlinarith [mul_nonneg (add_nonneg hr0 hδ0) (show 0 ≤ (1 - deltaN s0 A m) - 1 / 2 by linarith)]
-  calc 2 * epsN s0 A m = (upsN s0 A m - 1) * (CAF A * Real.log m) := by unfold epsN; ring
-    _ ≤ 2 * (r + deltaN s0 A m) * (CAF A * Real.log m) :=
-        mul_le_mul_of_nonneg_right hu (mul_nonneg hCA.le hL0)
-    _ = 2 * CAF A * ((r + deltaN s0 A m) * Real.log m) := by ring
-    _ ≤ 2 * CAF A * (1 / (2 * CAF A)) := mul_le_mul_of_nonneg_left key (by linarith)
-    _ = 1 := by field_simp
+  unfold deltaN
+  linarith
 
-theorem m_ev_eps (hA : 1 ≤ A) : ∀ᶠ m : ℕ in atTop, Real.exp (2 * epsN s0 A m) ≤ 4 := by
-  have hCA := m_CA_pos hA
-  have hCm := m_Cm_pos (s0 := s0) hA
-  filter_upwards [m_ev_delta (s0 := s0) hA, m_ev_pow 1 (η := 1 / (6 * CAF A)) (one_div_pos.2 (mul_pos (by norm_num) hCA)),
-    m_ev_pow 3 (η := (1 / (18 * CAF A)) ^ 2) (pow_pos (one_div_pos.2 (mul_pos (by norm_num) hCA)) 2),
-    m_ev_pow 3 (η := 1 / (6 * CAF A ^ 2 * CmF s0 A))
-      (one_div_pos.2 (mul_pos (mul_pos (by norm_num) (pow_pos hCA 2)) hCm))] with m hδ h1 h3 h3'
-  obtain ⟨h16, h1⟩ := h1
+/-- `2ε_m ≤ 1` from `δ_m ≤ ½` and three bounds on `log m`. -/
+theorem m_eps_le {m : ℕ} (h16 : 16 ≤ m) (hA : 1 ≤ A) (hCw : 1 ≤ Cw) (hδ : deltaN A Cw m ≤ 1 / 2)
+    (h1 : 16 * BA s0 A * Real.log m ^ 1 ≤ (m : ℝ) - 1)
+    (h3 : (16 * BA s0 A) ^ 2 * Real.log m ^ 3 ≤ (m : ℝ) - 1)
+    (h3' : 8 * BA s0 A * ((3 * A + 5) * Cw + 5) * Real.log m ^ 3 ≤ (m : ℝ) - 1) :
+    2 * epsN s0 A Cw m ≤ 1 := by
+  have hm16 : (16 : ℝ) ≤ m := by exact_mod_cast h16
+  have hN : (0 : ℝ) < (m : ℝ) - 1 := by linarith
+  have hL0 : 0 ≤ Real.log m := Real.log_nonneg (by linarith)
+  have hB := BA_pos s0 hA
+  have hδ0 := deltaN_nonneg hA hCw (by omega : 2 ≤ m)
+  have hu := ups_sub_one_le (by omega : 2 ≤ m) hδ0 hδ
   rw [pow_one] at h1
-  have := m_eps_le h16 hA hδ h1 h3.2 h3'.2
+  have hE : 2 * epsN s0 A Cw m = (upsN A Cw m - 1) * (BA s0 A * Real.log m) := by
+    unfold epsN; ring
+  have hdL : deltaN A Cw m * Real.log m = 2 * (Real.sqrt (Real.log m / ((m : ℝ) - 1)) * Real.log m) +
+      ((3 * A + 5) * Cw + 5) * Real.log m ^ 3 / ((m : ℝ) - 1) := by
+    unfold deltaN; ring
+  set δ := deltaN A Cw m with hδd
+  set L := Real.log m with hLd
+  set N : ℝ := (m : ℝ) - 1 with hNd
+  set K := (3 * A + 5) * Cw + 5 with hKd
+  set B := BA s0 A with hBd
+  -- the three pieces
+  have ha : 16 * B * (L / N) ≤ 1 := by
+    rw [mul_div_assoc', div_le_one hN]; exact h1
+  have hb : 16 * B * (Real.sqrt (L / N) * L) ≤ 1 := by
+    have e1 : Real.sqrt (L / N) * L = Real.sqrt (L ^ 3 / N) := by
+      rw [show L ^ 3 / N = L / N * L ^ 2 by ring, Real.sqrt_mul (div_nonneg hL0 hN.le), Real.sqrt_sq hL0]
+    have hx : (16 * B) ^ 2 * (L ^ 3 / N) ≤ 1 := by
+      rw [mul_div_assoc', div_le_one hN]; exact h3
+    have e2 : Real.sqrt ((16 * B) ^ 2 * (L ^ 3 / N)) = 16 * B * Real.sqrt (L ^ 3 / N) := by
+      rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (by linarith : (0 : ℝ) ≤ 16 * B)]
+    have h4 := Real.sqrt_le_sqrt hx
+    rw [e2, Real.sqrt_one] at h4
+    rw [e1]; exact h4
+  have hc : 8 * B * (K * L ^ 3 / N) ≤ 1 := by
+    rw [mul_div_assoc', div_le_one hN]; linarith
+  have hBL : 0 ≤ B * L := mul_nonneg hB.le hL0
+  calc 2 * epsN s0 A Cw m = (upsN A Cw m - 1) * (B * L) := hE
+    _ ≤ 2 * (2 / N + δ) * (B * L) := mul_le_mul_of_nonneg_right hu hBL
+    _ = 4 * B * (L / N) + 2 * B * (δ * L) := by ring
+    _ = 4 * B * (L / N) + 4 * B * (Real.sqrt (L / N) * L) + 2 * B * (K * L ^ 3 / N) := by
+        rw [hdL]; ring
+    _ ≤ 1 := by linarith
+
+theorem m_ev_eps (hA : 1 ≤ A) (hCw : 1 ≤ Cw) :
+    ∀ᶠ m : ℕ in atTop, Real.exp (2 * epsN s0 A Cw m) ≤ 4 := by
+  have hB := BA_pos s0 hA
+  have hK := m_K_pos hA hCw
+  have e1 := m_ev_powC 1 (C := 16 * BA s0 A) (mul_pos (by norm_num) hB)
+  have e3 := m_ev_powC 3 (C := (16 * BA s0 A) ^ 2) (pow_pos (mul_pos (by norm_num) hB) 2)
+  have e3' := m_ev_powC 3 (C := 8 * BA s0 A * ((3 * A + 5) * Cw + 5))
+    (mul_pos (mul_pos (by norm_num) hB) hK)
+  filter_upwards [m_ev_delta hA hCw, e1, e3, e3'] with m hδ h1 h3 h3'
+  have := m_eps_le h1.1 hA hCw hδ h1.2 h3.2 h3'.2
   exact (Real.exp_le_exp.2 this).trans (by linarith [Real.exp_one_lt_d9])
 
-/-- `K L E/(4(m+1)) ≤ 1/4` from `E ≤ 4` and `L ≤ (m−1)/(4K)`. -/
-theorem m_q_alg {K L E x : ℝ} (hK : 0 < K) (hL : 0 ≤ L) (_hE0 : 0 ≤ E) (hE : E ≤ 4) (hx : 16 ≤ x)
-    (h1 : L ≤ 1 / (4 * K) * (x - 1)) : K * L / (4 * (x + 1)) * E ≤ 1 / 4 := by
-  have hK' := hK.ne'
-  have hKL : K * L ≤ (x - 1) / 4 := by
-    calc K * L ≤ K * (1 / (4 * K) * (x - 1)) := mul_le_mul_of_nonneg_left h1 hK.le
-      _ = (x - 1) / 4 := by field_simp
-  rw [div_mul_eq_mul_div, div_le_iff₀ (by linarith)]
-  nlinarith [mul_nonneg (sub_nonneg.2 hE) (mul_nonneg hK.le hL)]
-
-theorem m_ev_q (hA : 1 ≤ A) (hg0 : 0 < g0) : ∀ᶠ m : ℕ in atTop, qN s0 A g0 m ≤ 1 / 2 := by
-  have hCA := m_CA_pos hA
-  have hK : 0 < Real.exp 1 * CAF A * (1 + 1 / g0) :=
-    mul_pos (mul_pos (Real.exp_pos 1) hCA) (add_pos one_pos (one_div_pos.2 hg0))
-  filter_upwards [m_ev_eps (s0 := s0) hA,
-    m_ev_pow 1 (η := 1 / (4 * (Real.exp 1 * CAF A * (1 + 1 / g0))))
-      (one_div_pos.2 (mul_pos (by norm_num) hK))] with m he h1
+theorem m_ev_rho (hA : 1 ≤ A) (hg0 : 0 < g0) (hCw : 1 ≤ Cw) :
+    ∀ᶠ m : ℕ in atTop, rhoN s0 A g0 Cw m ≤ 1 / 2 := by
+  have hB := BA_pos s0 hA
+  have hcD := cDF_pos hg0
+  have he := Real.exp_pos 1
+  have hC : 0 < 4 * Real.exp 1 * BA s0 A * (1 / cDF g0) :=
+    mul_pos (mul_pos (mul_pos (by norm_num) he) hB) (one_div_pos.2 hcD)
+  filter_upwards [m_ev_eps (s0 := s0) hA hCw, m_ev_powC 1 hC] with m hE h1
   obtain ⟨h16, h1⟩ := h1
   rw [pow_one] at h1
   have hm16 : (16 : ℝ) ≤ m := by exact_mod_cast h16
-  have hL0 : 0 ≤ Real.log m := (log_ge_one (by omega : 3 ≤ m)).trans' zero_le_one
-  have hin := m_q_alg hK hL0 (Real.exp_pos _).le he hm16 h1
-  unfold qN
-  have e : Real.exp 1 * CAF A * Real.log m / (4 * ((m : ℝ) + 1)) * (1 + 1 / g0) *
-      Real.exp (2 * epsN s0 A m) = Real.exp 1 * CAF A * (1 + 1 / g0) * Real.log m / (4 * ((m : ℝ) + 1)) *
-      Real.exp (2 * epsN s0 A m) := by ring
-  rw [e]
-  calc Real.sqrt (Real.exp 1 * CAF A * (1 + 1 / g0) * Real.log m / (4 * ((m : ℝ) + 1)) *
-        Real.exp (2 * epsN s0 A m)) ≤ Real.sqrt ((1 / 2) ^ 2) := Real.sqrt_le_sqrt (by linarith)
+  have hL0 : 0 ≤ Real.log m := Real.log_nonneg (by linarith)
+  set L := Real.log m with hLd
+  set E := Real.exp (2 * epsN s0 A Cw m) with hEd
+  set B := BA s0 A with hBd
+  set D := cDF g0 with hDd
+  -- `4 e B L ≤ c_D (m − 1)`
+  have hkey : 4 * Real.exp 1 * B * L ≤ D * ((m : ℝ) - 1) := by
+    have h2 := mul_le_mul_of_nonneg_left h1 hcD.le
+    have e1 : D * (4 * Real.exp 1 * B * (1 / D) * L) = 4 * Real.exp 1 * B * L * (D * (1 / D)) := by ring
+    rw [e1, mul_one_div_cancel hcD.ne', mul_one] at h2
+    exact h2
+  have hden : 0 < 4 * D * ((m : ℝ) + 1) := mul_pos (mul_pos (by norm_num) hcD) (by linarith)
+  have hin : Real.exp 1 * B * L / (4 * D * ((m : ℝ) + 1)) * E ≤ 1 / 4 := by
+    rw [div_mul_eq_mul_div, div_le_iff₀ hden]
+    have h3 : Real.exp 1 * B * L * E ≤ Real.exp 1 * B * L * 4 :=
+      mul_le_mul_of_nonneg_left hE (mul_nonneg (mul_nonneg he.le hB.le) hL0)
+    have h4 : D * ((m : ℝ) - 1) ≤ D * ((m : ℝ) + 1) := mul_le_mul_of_nonneg_left (by linarith) hcD.le
+    linarith
+  have h14 : ((1 : ℝ) / 2) ^ 2 = 1 / 4 := by norm_num
+  unfold rhoN
+  rw [← hEd, ← hBd, ← hDd, ← hLd]
+  calc Real.sqrt (Real.exp 1 * B * L / (4 * D * ((m : ℝ) + 1)) * E)
+      ≤ Real.sqrt ((1 / 2) ^ 2) := Real.sqrt_le_sqrt (by rw [h14]; exact hin)
     _ = 1 / 2 := Real.sqrt_sq (by norm_num)
 
+theorem m_ev_clog (hA : 1 ≤ A) (hc : Lstar s0 A < c) :
+    ∀ᶠ m : ℕ in atTop, c * Real.log m ≤ 2 * (m : ℝ) := by
+  have hc0 : 0 < c := (m_Lstar_pos hA).trans hc
+  filter_upwards [m_ev_powC 1 hc0] with m hm
+  obtain ⟨h16, h⟩ := hm
+  rw [pow_one] at h
+  have hm16 : (16 : ℝ) ≤ m := by exact_mod_cast h16
+  linarith
+
 /-- **All `n₀` conditions hold eventually.** -/
-theorem m_ev_NCond (hs0 : 1 ≤ s0) (hA : 1 ≤ A) (hM : 0 ≤ M) (hφ0 : 0 < φ0) (hg0 : 0 < g0)
-    (hc : Lstar s0 A < c) : ∀ᶠ m : ℕ in atTop, NCond s0 A M φ0 g0 c m := by
-  filter_upwards [m_ev_pow 0 one_pos, m_ev_logN, m_ev_sqrt (r := 1) one_pos, m_ev_delta (s0 := s0) hA,
-    m_ev_floor hφ0, m_ev_delta2 hM, m_ev_rho hM hφ0, m_ev_eps (s0 := s0) hA, m_ev_q (s0 := s0) hA hg0,
-    m_ev_sig hs0 hA hc, m_ev_prior (s0 := s0) hA] with m h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10
-  exact ⟨h0.1, h1, h2.2, h3, h4, h5, h6, h7, h8, h9, h10⟩
+theorem m_ev_NCond (hA : 1 ≤ A) (hg0 : 0 < g0) (hCw : 1 ≤ Cw) (hc : Lstar s0 A < c) :
+    ∀ᶠ m : ℕ in atTop, NCond s0 A M g0 c Cw m := by
+  filter_upwards [eventually_ge_atTop 5, m_ev_nM M, m_ev_delta hA hCw, m_ev_eps (s0 := s0) hA hCw,
+    m_ev_rho (s0 := s0) hA hg0 hCw, m_ev_clog hA hc] with m h5 hM h1 h2 h3 h4
+  exact ⟨h5, hM, h1, h2, h3, h4⟩
+
+/-- **The threshold `n₀`** (`SIGNATURES_R0R2.md` §3C): the `n₀` conditions hold for all `n ≥ n₀`, with `n₀`
+depending only on `(s₀, A, M, g₀, c, C_w)`. -/
+theorem exists_n0FD (s0 : ℕ) (hs0 : 1 ≤ s0) {A M g0 c Cw : ℝ} (hA : 1 ≤ A) (hM : 0 ≤ M) (hg0 : 0 < g0)
+    (hCw : 1 ≤ Cw) (hc : Lstar s0 A < c) : ∃ n0 : ℕ, ∀ n, n0 ≤ n → NCond s0 A M g0 c Cw n := by
+  obtain ⟨n0, hn0⟩ := Filter.eventually_atTop.1 (m_ev_NCond (s0 := s0) (M := M) hA hg0 hCw hc)
+  exact ⟨n0, hn0⟩
 
 end TS
 end SmcBvs

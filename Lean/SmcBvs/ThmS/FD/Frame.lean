@@ -1,4 +1,5 @@
 import SmcBvs.ThmS.FD.Defs
+import SmcBvs.Frame.Comp
 import SmcBvs.Dist.LemmaX.P1
 import SmcBvs.Dist.LemmaX.Ell
 import SmcBvs.Dist.LemmaX.Retained
@@ -8,26 +9,24 @@ import SmcBvs.Prior.Lemmas
 import SmcBvs.Dist.Dist1.Noise
 
 /-!
-# Theorem FD (`THM2.md` §4 Part C): the frame of Part C (W1, skeleton)
+# Theorem FD (`A2_thm2.tex` Part C): the frame of Part C
 
-Notation shared by all Part C files (`ThmS/FD/*.lean`). Worker-fixed (W1): the definitions and statements of this
-file are the interface the Part C proof files consume; change them only through the lead.
+Notation shared by all Part C files (`ThmS/FD/*.lean`); interface frozen in
+`Lean/tasks/P1B_THM12/SIGNATURES_R0R2.md` §3B.
 
-**Contrast coordinates without `U`.** As in Lemma X (`Dist/LemmaX/Contrast.lean`), every THM2 quantity in the
+**Contrast coordinates without `U`.** As in Lemma X (`Dist/LemmaX/Contrast.lean`), every quantity in the
 contrast coordinates `Uᵀ(·) ∈ ℝ^N` is written as an `ℝⁿ` quantity of the *centred* vectors: `y_c` is
 `ycen (noiseData X β ε) = μ + Cε` (`LX.ycen_noise`), `e_c` is `eC ε = Cε`, and the projection `P_T` onto
 `col(X_{c,T})` is the `n × n` projection `PT X T = colProj (X_T)` onto the span of the centred standardised columns
 (`U P_T^c Uᵀ = PT X T`, so all norms agree). `Q^c_T` is `LX.Qc D T = Qscore n (X_T) y_c`, `b = b₀ s_y²` is `bsc`,
-`ℓ` is `LX.ell` (normalised prior `ϖ`; every ratio equals THM2's), `ℓ(S)/ℓ(T)` is `lr`.
+`ℓ` is `LX.ell` (normalised prior `ϖ`; every ratio equals the paper's), `ℓ(S)/ℓ(T)` is `lr`.
 
-**`δ_n` is replaced by a `p`-free upper bound** (W1 route note): `deltaN s₀ A n = 3√(log n/N) + C_A C_m (log n)²/N`
-with `C_m = CmF s₀ A` and `m♯ + s₀ ≤ C_m log n` (`msharp_add_le`); this is THM2's own bound on `δ_n` ("`δ_n log n`
-… bounded by sequences that tend to 0"), used as the definition, so that `υ_n`, `ε_n`, `q_n` and all `n₀` conditions
-depend only on `(s₀, A, M, φ₀, g₀, c)` and `n`. Lemma C.4(b) holds with it (it is larger than THM2's `δ_n`).
-`C_m` is enlarged from THM2's `2s₀+1+(s₀A+(s₀+2)/2)/log 2` to absorb the `log(2p)`, `log(n+1)` of the R4 cutoff.
+**Sequences.** `𝖡_A`, `τ_j`, `c_D`, `h̄`, `δ_n`, `υ_n`, `ε_n`, `ϱ_n`, `c_ϱ` as printed in `A2_thm2.tex` Part C
+(ll. 136–138); all deterministic in `(s₀, A, M, g₀, C_w)` and `n`. The shared frame constants `c_D`, `h̄` are those of
+`SmcBvs.Frame` (`Frame/Comp.lean`) at `𝖡 = M`.
 
-**The `n₀` conditions** are bundled in `NCond` (THM2 "The threshold `n₀`", with `δ_n`, `ε_n`, `q_n` as above), and
-all hypotheses of Part C at a given `n` in `FDHyp`.
+**The `n₀` conditions** are bundled in `NCond` (five printed conditions; `n ≥ max{5, M + 1}` is split into two
+fields), and all hypotheses of Part C at a given `n` in `FDHyp`.
 -/
 
 noncomputable section
@@ -57,10 +56,6 @@ def yc (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ) (ε : Fin n → ℝ) :
 /-- `b = b₀ s_y²`. -/
 def bsc (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ) (ε : Fin n → ℝ) : ℝ := b0 * sy (noiseData X β ε) ^ 2
 
-/-- `t_T = y_cᵀ 𝖬_T y_c`. -/
-def tS (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ) (ε : Fin n → ℝ) (T : Finset (Fin p)) : ℝ :=
-  yc X β ε ⬝ᵥ Msmooth n (XT X T) *ᵥ yc X β ε
-
 /-- `ℓ(S)/ℓ(T)` (`LX.ell`, normalised prior; the normalisation cancels). -/
 def lr (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ) (ε : Fin n → ℝ) (S T : Finset (Fin p)) : ℝ :=
   ell (noiseData X β ε) S / ell (noiseData X β ε) T
@@ -81,83 +76,78 @@ def VS (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ) (ε : Fin n → ℝ) (
 def DeltaS (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ) (S : Finset (Fin p)) : ℝ :=
   sq ((1 - PT X S) *ᵥ muVec (DX X) β)
 
-/-- `E_n = 2b + ‖e_c‖² + (2/(n+1)) ‖y_c‖²` (Lemma C.4(c)). -/
-def En (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ) (ε : Fin n → ℝ) : ℝ :=
-  2 * bsc X β ε + sq (eC ε) + 2 / ((n : ℝ) + 1) * sq (yc X β ε)
+/-! ## Deterministic sequences and constants (functions of `(s₀, A, M, g₀, C_w)` and `n` only)
 
-/-! ## Deterministic sequences and constants (functions of `(s₀, A, M, φ₀, g₀)` and `n` only) -/
+`A2_thm2.tex` Part C, ll. 136–138; `c_D` and `h̄` are those of the frame (`SmcBvs.Frame`) at `𝖡 = M`. -/
 
-/-- `C_A = 8 + 3A`. -/
-def CAF (A : ℝ) : ℝ := 8 + 3 * A
+/-- `𝖡_A = (3A + 5)(s₀ + 1) + 3`. -/
+def BA (s0 : ℕ) (A : ℝ) : ℝ := (3 * A + 5) * ((s0 : ℝ) + 1) + 3
 
-/-- `τ_j = C_A j log n`. -/
-def tauJ (A : ℝ) (n j : ℕ) : ℝ := CAF A * j * Real.log n
+/-- `τ_j = 𝖡_A j log n`. -/
+def tauJ (s0 : ℕ) (A : ℝ) (n j : ℕ) : ℝ := BA s0 A * j * Real.log n
 
-/-- `C_m` with `m♯ + s₀ ≤ C_m log n` (see the module docstring). -/
-def CmF (s0 : ℕ) (A : ℝ) : ℝ := 4 * (s0 : ℝ) + 2 + ((s0 : ℝ) * A + ((s0 : ℝ) + 2) / 2) / Real.log 2
+/-- `c_D = g₀/(1 + g₀)` (`A0r:comp`(e)). -/
+def cDF (g0 : ℝ) : ℝ := Frame.cD g0
 
-/-- `η_n = 1/((n+1) N φ₀²)`. -/
-def etaN (φ0 : ℝ) (n : ℕ) : ℝ := 1 / (((n : ℝ) + 1) * (((n : ℝ) - 1) * φ0 ^ 2))
+/-- `h̄ = 3(M + 1)(1 + 1/g₀)` (`A0r:noise`, last clause). -/
+def hBar (M g0 : ℝ) : ℝ := Frame.hBar M g0
 
-/-- `δ_n` (`p`-free form, module docstring) `= 3√(log n/N) + C_A C_m (log n)²/N`. -/
-def deltaN (s0 : ℕ) (A : ℝ) (n : ℕ) : ℝ :=
-  3 * Real.sqrt (Real.log n / ((n : ℝ) - 1)) + CAF A * CmF s0 A * Real.log n ^ 2 / ((n : ℝ) - 1)
+/-- `δ_n = 2√(log n/N) + [(3A + 5)C_w + 5](log n)²/N`. -/
+def deltaN (A Cw : ℝ) (n : ℕ) : ℝ :=
+  2 * Real.sqrt (Real.log n / ((n : ℝ) - 1)) +
+    ((3 * A + 5) * Cw + 5) * Real.log n ^ 2 / ((n : ℝ) - 1)
 
-/-- `δ''_n = 3√(log n/N) + (12b₀+8)(M+1)/N`. -/
-def delta2N (M : ℝ) (n : ℕ) : ℝ :=
-  3 * Real.sqrt (Real.log n / ((n : ℝ) - 1)) + (12 * b0 + 8) * (M + 1) / ((n : ℝ) - 1)
+/-- `υ_n = (n + 2a₀)/(N(1 − δ_n))`. -/
+def upsN (A Cw : ℝ) (n : ℕ) : ℝ :=
+  ((n : ℝ) + 2 * a0) / (((n : ℝ) - 1) * (1 - deltaN A Cw n))
 
-/-- `ρ_n = 8(M+1)/(N φ₀²)`. -/
-def rhoN (M φ0 : ℝ) (n : ℕ) : ℝ := 8 * (M + 1) / (((n : ℝ) - 1) * φ0 ^ 2)
+/-- `ε_n = (υ_n − 1) 𝖡_A log n / 2`. -/
+def epsN (s0 : ℕ) (A Cw : ℝ) (n : ℕ) : ℝ := (upsN A Cw n - 1) * BA s0 A * Real.log n / 2
 
-/-- `υ_n = (1 + (2a₀n+1)/(n²−1))/(1 − δ_n)` (`2a₀ = 0.02`). -/
-def upsN (s0 : ℕ) (A : ℝ) (n : ℕ) : ℝ :=
-  (1 + (2 * a0 * n + 1) / ((n : ℝ) ^ 2 - 1)) / (1 - deltaN s0 A n)
+/-- `ϱ_n = [e 𝖡_A log n /(4 c_D (n + 1)) e^{2ε_n}]^{1/2}`. -/
+def rhoN (s0 : ℕ) (A g0 Cw : ℝ) (n : ℕ) : ℝ :=
+  Real.sqrt (Real.exp 1 * BA s0 A * Real.log n / (4 * cDF g0 * ((n : ℝ) + 1)) *
+    Real.exp (2 * epsN s0 A Cw n))
 
-/-- `ε_n = (υ_n − 1) C_A log n / 2`. -/
-def epsN (s0 : ℕ) (A : ℝ) (n : ℕ) : ℝ := (upsN s0 A n - 1) * CAF A * Real.log n / 2
+/-- `c_ϱ = √(e 𝖡_A / c_D)`. -/
+def cRho (s0 : ℕ) (A g0 : ℝ) : ℝ := Real.sqrt (Real.exp 1 * BA s0 A / cDF g0)
 
-/-- `q_n = [e C_A log n /(4(n+1)) (1 + 1/g₀) e^{2ε_n}]^{1/2}`. -/
-def qN (s0 : ℕ) (A g0 : ℝ) (n : ℕ) : ℝ :=
-  Real.sqrt (Real.exp 1 * CAF A * Real.log n / (4 * ((n : ℝ) + 1)) * (1 + 1 / g0) *
-    Real.exp (2 * epsN s0 A n))
+theorem BA_pos (s0 : ℕ) {A : ℝ} (hA : 1 ≤ A) : 0 < BA s0 A := by
+  unfold BA
+  have hs : (0 : ℝ) ≤ s0 := Nat.cast_nonneg _
+  have h1 : 0 < (3 * A + 5) * ((s0 : ℝ) + 1) := mul_pos (by linarith) (by linarith)
+  linarith
 
-/-- `c_q = √(e C_A (1 + 1/g₀))`. -/
-def cqF (A g0 : ℝ) : ℝ := Real.sqrt (Real.exp 1 * CAF A * (1 + 1 / g0))
+theorem cDF_pos {g0 : ℝ} (hg0 : 0 < g0) : 0 < cDF g0 := Frame.cD_pos hg0
+
+theorem hBar_nonneg {M g0 : ℝ} (hM : 0 ≤ M) (hg0 : 0 < g0) : 0 ≤ hBar M g0 := Frame.hBar_nonneg hM hg0
 
 /-! ## The `n₀` conditions and the bundled hypotheses -/
 
-/-- **The `n₀` conditions** (THM2 "The threshold `n₀`"; `δ_n`, `ε_n`, `q_n` in the `p`-free form). Each holds for
-all large `n` (`Main.exists_n0FD`). -/
-structure NCond (s0 : ℕ) (A M φ0 g0 c : ℝ) (n : ℕ) : Prop where
-  n16 : 16 ≤ n
-  logN : 4 * Real.log n ≤ (n : ℝ) - 1
-  sqrtLog : 3 * Real.sqrt (Real.log n / ((n : ℝ) - 1)) ≤ 1
-  delta : deltaN s0 A n ≤ 1 / 2
-  floor1 : 1 ≤ ((n : ℝ) - 1) * φ0 ^ 2
-  delta2 : delta2N M n ≤ 1
-  rho : rhoN M φ0 n ≤ 1
-  eps : Real.exp (2 * epsN s0 A n) ≤ 4
-  q : qN s0 A g0 n ≤ 1 / 2
-  /-- `n ≥ c/(c − L_*)`, i.e. `(1 − 1/n) c ≥ L_*` -/
-  sig : Lstar s0 A ≤ (1 - 1 / (n : ℝ)) * c
-  /-- `n/5 ≥ (s₀(A+1)+2) log n` -/
-  prior : ((s0 : ℝ) * (A + 1) + 2) * Real.log n ≤ (n : ℝ) / 5
+/-- **The `n₀` conditions** (`A2_thm2.tex` "The threshold `n₀`"): `n ≥ max{5, M + 1}`, `δ_n ≤ ½`, `e^{2ε_n} ≤ 4`,
+`ϱ_n ≤ ½`, `c log n ≤ 2n`. Each holds for all large `n` (`Threshold.exists_n0FD`). -/
+structure NCond (s0 : ℕ) (A M g0 c Cw : ℝ) (n : ℕ) : Prop where
+  n5 : 5 ≤ n
+  nM : M + 1 ≤ n
+  delta : deltaN A Cw n ≤ 1 / 2
+  eps : Real.exp (2 * epsN s0 A Cw n) ≤ 4
+  rho : rhoN s0 A g0 Cw n ≤ 1 / 2
+  clog : c * Real.log n ≤ 2 * n
 
-/-- All hypotheses of Part C at sample size `n`: the constants of Theorem FD, the `n₀` conditions, `2 ≤ p ≤ n^A`,
-and the class `𝒳_n(p)`. -/
-structure FDHyp (s0 : ℕ) (A M φ0 g0 c : ℝ) (n p : ℕ) (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ) : Prop where
+/-- All hypotheses of Part C at sample size `n`: the constants of Proposition FD, the `n₀` conditions,
+`2 ≤ p ≤ n^A`, and the class `𝒳_n(p)`. -/
+structure FDHyp (s0 : ℕ) (A M g0 c Cw : ℝ) (n p q : ℕ) (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ)
+    (J : Finset (Fin p)) : Prop where
   hs0 : 1 ≤ s0
   hA : 1 ≤ A
   hM : 0 ≤ M
-  hφ0 : 0 < φ0
-  hφ1 : φ0 ≤ 1
   hg0 : 0 < g0
+  hCw : 1 ≤ Cw
   hc : Lstar s0 A < c
-  nc : NCond s0 A M φ0 g0 c n
+  nc : NCond s0 A M g0 c Cw n
   hp : 2 ≤ p
   hpA : (p : ℝ) ≤ (n : ℝ) ^ A
-  cl : FDClass n p s0 A M φ0 g0 X β
+  cl : FDClass n p s0 q A M g0 c Cw X β J
 
 /-! ## Basic facts of the frame -/
 
@@ -172,74 +162,10 @@ theorem Omega_noiseData (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ) (ε :
       ∀ S, modelPrior (noiseData X β ε) S = modelPrior (DX X) S := by
   exact ⟨rfl, fun _ => rfl⟩
 
-/-- `m♯ + s₀ ≤ C_m log n` (Lemma A.5(d) for the R4 cutoff; `p ≤ n^A`). -/
-theorem msharp_add_le {s0 : ℕ} {A : ℝ} (hA : 1 ≤ A) (hn : 3 ≤ n) (hp : 2 ≤ p)
-    (hpA : (p : ℝ) ≤ (n : ℝ) ^ A) :
-    ((msharp n p s0 : ℕ) : ℝ) + s0 ≤ CmF s0 A * Real.log n := by
-  have hn3 : (3 : ℝ) ≤ n := by exact_mod_cast hn
-  have hl2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
-  have hL1 : 1 ≤ Real.log n := by
-    rw [Real.le_log_iff_exp_le (by linarith)]
-    have := Real.exp_one_lt_d9; linarith
-  have hp0 : (0 : ℝ) < p := by exact_mod_cast (by omega : 0 < p)
-  have hp1 : (1 : ℝ) ≤ p := by exact_mod_cast (by omega : 1 ≤ p)
-  have hlogp : Real.log p ≤ A * Real.log n := by
-    have := Real.log_le_log hp0 hpA
-    rwa [Real.log_rpow (by linarith)] at this
-  have hlog2p : Real.log (2 * (p : ℝ)) = Real.log 2 + Real.log p :=
-    Real.log_mul (by norm_num) hp0.ne'
-  have hlogn1 : Real.log ((n : ℝ) + 1) ≤ Real.log 2 + Real.log n := by
-    rw [← Real.log_mul (by norm_num) (by linarith)]
-    exact Real.log_le_log (by linarith) (by linarith)
-  have hs0 : (0 : ℝ) ≤ s0 := Nat.cast_nonneg _
-  have hlp0 : 0 ≤ Real.log (2 * (p : ℝ)) := Real.log_nonneg (by linarith)
-  have hln0 : 0 ≤ Real.log ((n : ℝ) + 1) := Real.log_nonneg (by linarith)
-  set x : ℝ := ((s0 : ℝ) * Real.log (2 * p) + (((s0 : ℝ) + 2) / 2) * Real.log ((n : ℝ) + 1)
-    + 3 * 0) / Real.log 2 with hx
-  have hx0 : 0 ≤ x := by
-    rw [hx]
-    apply div_nonneg _ hl2.le
-    have : (0 : ℝ) ≤ ((s0 : ℝ) + 2) / 2 := by positivity
-    have h1 := mul_nonneg hs0 hlp0
-    have h2 := mul_nonneg this hln0
-    linarith
-  have hm : (msharp n p s0 : ℝ) ≤ s0 + x + 1 := by
-    have h1 : msharp n p s0 ≤ s0 + ⌈x⌉₊ := by unfold msharp mcut; exact min_le_right _ _
-    have h2 : (⌈x⌉₊ : ℝ) < x + 1 := Nat.ceil_lt_add_one hx0
-    have h1' : (msharp n p s0 : ℝ) ≤ (s0 : ℝ) + (⌈x⌉₊ : ℝ) := by exact_mod_cast h1
-    linarith
-  set K : ℝ := ((s0 : ℝ) * A + ((s0 : ℝ) + 2) / 2) / Real.log 2 with hK
-  have hxle : x ≤ (s0 : ℝ) + ((s0 : ℝ) + 2) / 2 + K * Real.log n := by
-    rw [hx, div_le_iff₀ hl2, hlog2p]
-    have e : ((s0 : ℝ) + ((s0 : ℝ) + 2) / 2 + K * Real.log n) * Real.log 2 =
-        ((s0 : ℝ) + ((s0 : ℝ) + 2) / 2) * Real.log 2 +
-          ((s0 : ℝ) * A + ((s0 : ℝ) + 2) / 2) * Real.log n := by
-      rw [hK]; field_simp
-    rw [e]
-    have h1 := mul_le_mul_of_nonneg_left hlogp hs0
-    have h2 := mul_le_mul_of_nonneg_left hlogn1 (by positivity : (0 : ℝ) ≤ ((s0 : ℝ) + 2) / 2)
-    nlinarith
-  have hK0 : 0 ≤ K := by
-    rw [hK]; apply div_nonneg _ hl2.le
-    have : 0 ≤ (s0 : ℝ) * A := mul_nonneg hs0 (by linarith)
-    positivity
-  unfold CmF
-  rw [← hK]
-  have h4 : (4 * (s0 : ℝ) + 2) * 1 ≤ (4 * (s0 : ℝ) + 2) * Real.log n :=
-    mul_le_mul_of_nonneg_left hL1 (by positivity)
-  nlinarith
-
 /-- `y_c = μ + e_c`. -/
 theorem yc_eq (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ) (ε : Fin n → ℝ) :
     yc X β ε = fun i => muVec (DX X) β i + eC ε i :=
   LX.ycen_noise X β ε
-
-/-- `Q^c_T = ‖y_c‖² − t_T` (Lemma A.4(a)). -/
-theorem Qc_eq_sub (hn : 1 ≤ n) (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ) (ε : Fin n → ℝ)
-    (T : Finset (Fin p)) :
-    Qc (noiseData X β ε) T = sq (yc X β ε) - tS X β ε T := by
-  rw [LX.Qc_eq_Qscore hn, Qscore_eq_dot, Matrix.sub_mulVec, Matrix.one_mulVec, dotProduct_sub]
-  rfl
 
 /-- `2b + Q^c_S > 0` when `s_y > 0`. -/
 theorem twob_add_Qc_pos (hn : 1 ≤ n) (D : Data n p) (hsy : 0 < sy D) (S : Finset (Fin p)) :
