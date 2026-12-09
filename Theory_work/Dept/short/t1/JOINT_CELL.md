@@ -179,3 +179,24 @@ The T2 orchestrator co-signed the joint section of T1's CP-A. Record: `Theory_wo
    HQ later ruled that this general display is not added for Cor 2G's sake. (e) keeps its present statement, and the
    general inequality stays a line of its proof.)
 6. Figure for T2's selection branch: about 868 lines, 14.5 pp.
+
+## 11. Division of the one-copy merge (D5), final (agreed with the T2 orchestrator, 2026-12-08 about 23:55 CST)
+
+T2 co-signed J1–J7 and J9 as written, and J8 corrected (B.1(iii) is KEPT: HQ). J6 is closed (not adopted).
+
+- **T2 writes the Tools file** `Manuscript/jrssb_draft/appendix/A0t_tools.tex` from its short proof: unit 1 = posterior
+  algebra (A.1 slab integral, A.2 closed form, A.3 invariance, A.4 smoother and determinant, A.5 prior weights and
+  cutoff, A.6 summaries) and the chi-square facts (C.1); unit 2 = scalar sub-Gaussian facts, sample variances, lower
+  isometry (B.1–B.3). Primary labels are the present `A2:*` ones with their present letters. §A.3 keeps its Lemma B.5,
+  Part C, Part D and cites the file. It lands with T2's §A.3 port on `dept/theory-a1-short` (tex expected about
+  02:30–03:00 CST).
+- **T1 then makes the D5 commit** on top: removes the §A.1 copies of the twins; adds the J3 items; keeps every old
+  label alive as a thin **crosswalk lemma** with its old letters and no proof ("(a) is `A2:closedform`; (b), (d) are
+  `A2:smoother`(e); …"), so that Cor 2G's, Cor 3's and Thm 3's lettered citations stay valid unedited; points Theorem
+  1's citations at the survivors. `lem:B-post`: letters (a), (b), (d) kept for A.6(1), (2), (3); its unused item (c) goes.
+- **J3 wording** (the conditional laws; the corollary line (f′); `lem:B-aux-det`(a), (c); `lem:B-aux-tail`(a), (b) and the
+  $s_0\ge1$ form; `lem:B-aux-ridge`; `lem:B-aux-mix`; the level-$M$ clause of $n_B$) is produced by T1 in the working
+  proofs' notation: agent J3 → `tex_wp/J3_additions.tex`, `tex_wp/J3_crosswalk.tex`, `tex_wp/J3.notes.md`; sent to T2
+  by about 02:00 CST; if late, T1 adds the items in its D5 commit.
+- A Fable who wrote none of it checks the merged text against THM1.md and THM2.md (HQ's condition).
+- If D5 is not in by 05:00 CST, both CP-Bs mark it pending.
