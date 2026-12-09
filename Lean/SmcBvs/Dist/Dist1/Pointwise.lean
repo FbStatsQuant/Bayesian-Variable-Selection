@@ -3,8 +3,9 @@ import SmcBvs.Dist.Dist1.Numeric
 /-!
 # DIST-1, step 4: the pointwise bound (DIST12.md §D.3)
 
-On a design outside the Lemma-T bad set, with `ε̄² ≤ 2t/n`, and a posterior draw `(S, θ, v)` outside `badX`:
-`d_H² ≤ (C_X² + C_X/2 + 1 + C_T) t/n`, by Lemma H (`dH_sq_le`), Lemma T at `c = 4` (`gLoss`) and (H-id).
+On a design satisfying the second-moment inequality of `E₂` for affine draws (O1a: `E(a + uᵀx)² ≤ (2/n) Σᵢ (a + uᵀxᵢ)²`,
+`|supp u| ≤ 2s + ⌈32t/log n⌉`), with `ε̄² ≤ 2t/n`, and a posterior draw `(S, θ, v)` outside `badX`:
+`d_H² ≤ (C_X² + C_X/2 + 1 + C_T) t/n` (`C_T ≥ 0` kept as slack), by Lemma H (`dH_sq_le`), `min{1, Δ²/4} ≤ Δ²/4` and (H-id).
 -/
 
 noncomputable section
@@ -56,14 +57,14 @@ lemma supp_card_le (tr : TruthSeq) (n : ℕ) (D : Data n (tr.p n)) (S : Finset (
   rw [a1, a2]; ring
 
 theorem dH_sq_good (tr : TruthSeq) (n : ℕ) (hn : 2 ≤ n) (hα : tr.α n = 0) (hσ : tr.σ n = 1)
-    (X : Fin n → Fin (tr.p n) → ℝ) (ε : Fin n → ℝ) (t CX CT : ℝ) (s d : ℕ)
-    (_hCX : 0 ≤ CX) (ht : 0 ≤ t)
+    (X : Fin n → Fin (tr.p n) → ℝ) (ε : Fin n → ℝ) (t CX CT : ℝ) (s : ℕ)
+    (_hCX : 0 ≤ CX) (hCT : 0 ≤ CT) (ht : 0 ≤ t)
     (hs : (tr.S0 n).card ≤ s)
-    (hdd : d = min (tr.p n) (2 * s + ⌈32 * t / Real.log n⌉₊))
+    (hL2 : ∀ j, MemLp (fun x : Fin (tr.p n) → ℝ => x j) 2 (tr.Px n))
+    (hE2 : ∀ (a : ℝ) (u : Fin (tr.p n) → ℝ), supSize u ≤ 2 * s + ⌈32 * t / Real.log n⌉₊ →
+      ∫ x, (a + u ⬝ᵥ x) ^ 2 ∂(tr.Px n) ≤ 2 / n * ∑ i, (a + u ⬝ᵥ X i) ^ 2)
     (hY : ¬ IsConstVec (yraw (noiseData X (tr.β n) ε)))
-    (hT : X ∉ transferBad (tr.Px n) n d (Real.exp (-t)))
     (hI : smean ε ^ 2 ≤ 2 * t / n)
-    (heta : etaSq (tr.p n) n d (Real.exp (-t)) ≤ CT * (t / n))
     (S : Finset (Fin (tr.p n))) (θ : S → ℝ) (v : ℝ) (hv : 0 < v)
     (hbad : ¬ badX (noiseData X (tr.β n) ε) (tr.β n) (supSize (tr.β n)) CX 32 t S θ v) :
     dH tr n (noiseData X (tr.β n) ε) S θ v ^ 2 ≤ (CX ^ 2 + CX / 2 + 1 + CT) * (t / n) := by
@@ -88,25 +89,25 @@ theorem dH_sq_good (tr : TruthSeq) (n : ℕ) (hn : 2 ≤ n) (hα : tr.α n = 0) 
   -- the affine form
   set a : ℝ := ybar D - ∑ j, xbar D j * betaOrig D S θ j - tr.α n with ha
   set u : Fin (tr.p n) → ℝ := fun j => betaOrig D S θ j - tr.β n j with hu
-  have hint_eq : (fun x => min 1 ((fittedMean D S θ x - tr.trueMean n x) ^ 2 / 4)) =
-      fun x => gLoss a u 4 x := by
-    funext x
-    rw [diff_eq]
-    rfl
-  have hcard : (Finset.univ.filter fun j => u j ≠ 0).card ≤ d := by
-    rw [hdd]
-    refine le_min ?_ ?_
-    · calc _ ≤ (Finset.univ : Finset (Fin (tr.p n))).card := Finset.card_le_card (Finset.subset_univ _)
-        _ = tr.p n := by simp
-    · have this : (Finset.univ.filter fun j => u j ≠ 0).card ≤ S.card + (tr.S0 n).card :=
-        supp_card_le tr n D S θ
-      have h3 : S.card ≤ (tr.S0 n).card + ⌈32 * t / Real.log n⌉₊ := hb3
-      omega
-  have hint : ∫ x, gLoss a u 4 x ∂(tr.Px n) ≤
-      2 * ((∑ i, gLoss a u 4 (X i)) / n) + etaSq (tr.p n) n d (Real.exp (-t)) := by
-    by_contra hlt
-    rw [not_le] at hlt
-    exact hT ⟨a, 4, u, by norm_num, hcard, hlt⟩
+  have hΔ : ∀ x, fittedMean D S θ x - tr.trueMean n x = a + u ⬝ᵥ x := diff_eq tr n D S θ
+  have hcard : supSize u ≤ 2 * s + ⌈32 * t / Real.log n⌉₊ := by
+    rw [← supSize_eq_card]
+    have : (Finset.univ.filter fun j => u j ≠ 0).card ≤ S.card + (tr.S0 n).card :=
+      supp_card_le tr n D S θ
+    have h3 : S.card ≤ (tr.S0 n).card + ⌈32 * t / Real.log n⌉₊ := hb3
+    omega
+  -- (E₂) in place of Lemma T: `E min{1, Δ²/4} ≤ E Δ²/4 ≤ (2/n) Σᵢ Δ(xᵢ)²/4`
+  have hInt : Integrable (fun x => (a + u ⬝ᵥ x) ^ 2) (tr.Px n) :=
+    ((memLp_const a).add (memLp_finsetSum _ fun j _ => (hL2 j).const_mul (u j))).integrable_sq
+  have hint : ∫ x, min 1 ((fittedMean D S θ x - tr.trueMean n x) ^ 2 / 4) ∂(tr.Px n) ≤
+      (2 / n * ∑ i, (a + u ⬝ᵥ X i) ^ 2) / 4 := by
+    simp only [hΔ]
+    calc ∫ x, min 1 ((a + u ⬝ᵥ x) ^ 2 / 4) ∂(tr.Px n)
+        ≤ ∫ x, (a + u ⬝ᵥ x) ^ 2 / 4 ∂(tr.Px n) :=
+          integral_mono_of_nonneg (Filter.Eventually.of_forall fun x => le_min zero_le_one (by positivity))
+            (hInt.div_const 4) (Filter.Eventually.of_forall fun x => min_le_right _ _)
+      _ = (∫ x, (a + u ⬝ᵥ x) ^ 2 ∂(tr.Px n)) / 4 := integral_div _ _
+      _ ≤ _ := by gcongr; exact hE2 a u hcard
   -- (H-id)
   have hy : ∀ i, yraw D i = tr.α n + ∑ j, xcol D j i * tr.β n j + ε i := by
     intro i
@@ -116,13 +117,6 @@ theorem dH_sq_good (tr : TruthSeq) (n : ℕ) (hn : 2 ≤ n) (hα : tr.α n = 0) 
     have := (H_id hn0 D (tr.α n) (tr.β n) ε hy S θ).2.2
     simp only [muVec_eq_centMean]
     exact this
-  have hsum : ∑ i, gLoss a u 4 (X i) ≤ (∑ i, (fittedMean D S θ (X i) - tr.trueMean n (X i)) ^ 2) / 4 := by
-    rw [Finset.sum_div]
-    refine Finset.sum_le_sum fun i _ => ?_
-    have := diff_eq tr n D S θ (X i)
-    unfold gLoss
-    refine (min_le_right _ _).trans_eq ?_
-    rw [this]
   have hF : (∑ i, (fitCent D S θ i - muVec D (tr.β n) i) ^ 2) / n ≤ CX * (t / n) := by
     rw [div_le_iff₀ hnR]
     have : CX * (t / n) * n = CX * t := by field_simp
@@ -130,22 +124,15 @@ theorem dH_sq_good (tr : TruthSeq) (n : ℕ) (hn : 2 ≤ n) (hα : tr.α n = 0) 
   have hI' : smean ε ^ 2 ≤ 2 * (t / n) := by
     have : 2 * t / n = 2 * (t / n) := by ring
     linarith
-  have hmid : 2 * ((∑ i, gLoss a u 4 (X i)) / n) ≤ (1 + CX / 2) * (t / n) := by
-    have h1 : (∑ i, gLoss a u 4 (X i)) / n ≤
-        ((∑ i, (fittedMean D S θ (X i) - tr.trueMean n (X i)) ^ 2) / 4) / n :=
-      div_le_div_of_nonneg_right hsum hnR.le
-    have h2 : ((∑ i, (fittedMean D S θ (X i) - tr.trueMean n (X i)) ^ 2) / 4) / n =
-        ((∑ i, (fittedMean D S θ (X i) - tr.trueMean n (X i)) ^ 2) / n) / 4 := by ring
-    rw [h2, hid] at h1
-    nlinarith
-  rw [← hint_eq] at *
-  have hlast := h0
+  have hmid : (2 / n * ∑ i, (a + u ⬝ᵥ X i) ^ 2) / 4 ≤ (1 + CX / 2) * (t / n) := by
+    have e : ∑ i, (a + u ⬝ᵥ X i) ^ 2 = ∑ i, (fittedMean D S θ (X i) - tr.trueMean n (X i)) ^ 2 :=
+      Finset.sum_congr rfl fun i _ => by rw [hΔ]
+    rw [e, show ∀ z : ℝ, 2 / (n : ℝ) * z / 4 = z / n / 2 from fun z => by ring, hid]
+    linarith
   calc dH tr n D S θ v ^ 2 ≤ (sigma2Orig D v - 1) ^ 2 +
-        ∫ x, min 1 ((fittedMean D S θ x - tr.trueMean n x) ^ 2 / 4) ∂(tr.Px n) := hlast
-    _ ≤ CX ^ 2 * (t / n) + (2 * ((∑ i, gLoss a u 4 (X i)) / n) + etaSq (tr.p n) n d (Real.exp (-t))) := by
-        rw [hint_eq]
-        exact add_le_add hA1 hint
-    _ ≤ (CX ^ 2 + CX / 2 + 1 + CT) * (t / n) := by nlinarith
+        ∫ x, min 1 ((fittedMean D S θ x - tr.trueMean n x) ^ 2 / 4) ∂(tr.Px n) := h0
+    _ ≤ CX ^ 2 * (t / n) + (1 + CX / 2) * (t / n) := add_le_add hA1 (hint.trans hmid)
+    _ ≤ (CX ^ 2 + CX / 2 + 1 + CT) * (t / n) := by nlinarith [mul_nonneg hCT hq]
 
 end D1
 end SmcBvs
