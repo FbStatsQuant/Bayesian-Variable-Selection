@@ -309,7 +309,7 @@ A1:sec:A5	U129	A1_thm1:548	A1	UNREF	0	1	0	0	0	0	0	0	0	0	0	0	0	0	A1_thm1:16[A1cor
 A1:prop:C	U130	A1_thm1:550	A1	UNREF	0	1	0	0	0	0	0	0	0	0	0	0	0	0	A1_thm1:370[A1core]
 
 #TABLE	dropped_edges_heuristic
-#COLS	rule(M1=from remark to theorem-like; M2=from a lemma-like unit outside A0a to an A0a Proposition)	src_unit	tgt_unit	label	at
+#COLS	rule(M1=from a remark to a theorem-like unit; M2=from a lemma-like unit outside A0a to an A0a Proposition; M3=from A1 core to A1 commentary; section-label refs NAV are not listed, 208 of them)	src_unit	tgt_unit	label	at
 M1	U010	U009	thm:th-select	A0a_setting:133
 M1	U010	U043	prop:B-lb	A0a_setting:148
 M2	U028	U006	thm:th-dist	A0c_tools:289
@@ -446,6 +446,184 @@ U116	Proof of Theorem~\ref{thm:dist}	U115	A1:lem:joint
 U118	Where each assumption is used.	U122	A1:lem:uniq	
 U124	Proof of Corollary~\ref{cor:many}(i)	U078	lem:B-red	
 U124	Proof of Corollary~\ref{cor:many}(i)	U111	A1:lem:dep	
+
+#TABLE	thm1_statement_refs
+#COLS	label	consumer_group	file	line
+thm:dist	A3	appendix/A3_thm3.tex	11
+thm:dist	A3	appendix/A3_thm3.tex	85
+thm:dist	A3	appendix/A3_thm3.tex	119
+thm:dist	A3	appendix/A3_thm3.tex	585
+thm:dist	A3	appendix/A3_thm3.tex	611
+thm:dist	A3	appendix/A3_thm3.tex	614
+thm:dist	A3	appendix/A3_thm3.tex	662
+thm:dist	A4	appendix/A4_cor2g_part2.tex	22
+thm:dist	A4	appendix/A4_cor2g_part2.tex	83
+thm:dist	A4	appendix/A4_cor2g_part2.tex	97
+thm:dist	A4	appendix/A4_cor2g_part2.tex	111
+thm:dist	A4	appendix/A4_cor2g_part2.tex	509
+thm:dist	A4	appendix/A4_cor2g_part2.tex	514
+thm:dist	A4	appendix/A4_cor2g_part2.tex	543
+thm:dist	A5	appendix/A5_cor3.tex	436
+thm:dist	A5	appendix/A5_cor3.tex	448
+thm:dist	Bass	appendix/B_assumptions.tex	31
+thm:dist	Bass	appendix/B_assumptions.tex	43
+thm:dist	Bass	appendix/B_assumptions.tex	79
+thm:dist	Bass	appendix/B_assumptions.tex	85
+thm:dist	Bass	appendix/B_assumptions.tex	88
+thm:dist	Bass	appendix/B_assumptions.tex	105
+thm:dist	Bass	appendix/B_assumptions.tex	153
+thm:dist	Bass	appendix/B_assumptions.tex	154
+thm:dist	Bass	appendix/B_assumptions.tex	157
+thm:dist	Bass	appendix/B_assumptions.tex	180
+thm:dist	Bass	appendix/B_assumptions.tex	382
+thm:dist	main	sections/01_introduction.tex	65
+thm:dist	main	sections/01_introduction.tex	70
+thm:dist	main	sections/01_introduction.tex	121
+thm:dist	main	sections/01_introduction.tex	130
+thm:dist	main	sections/01_introduction.tex	164
+thm:dist	main	sections/01_introduction.tex	170
+thm:dist	main	sections/02_model_method.tex	42
+thm:dist	main	sections/02_model_method.tex	108
+thm:dist	main	sections/02_model_method.tex	142
+thm:dist	main	sections/02_model_method.tex	158
+thm:dist	main	sections/03_assumptions.tex	29
+thm:dist	main	sections/03_assumptions.tex	49
+thm:dist	main	sections/03_assumptions.tex	86
+thm:dist	main	sections/03_assumptions.tex	87
+thm:dist	main	sections/03_assumptions.tex	437
+thm:dist	main	sections/03_assumptions.tex	439
+thm:dist	main	sections/03_assumptions.tex	463
+thm:dist	main	sections/04_main_results.tex	5
+thm:dist	main	sections/04_main_results.tex	45
+thm:dist	main	sections/04_main_results.tex	172
+thm:dist	main	sections/04_main_results.tex	181
+thm:dist	main	sections/04_main_results.tex	229
+thm:dist	main	sections/04_main_results.tex	292
+thm:dist	main	sections/04_main_results.tex	438
+thm:dist	A1core	appendix/A1_thm1.tex	7
+thm:dist	A1core	appendix/A1_thm1.tex	9
+thm:dist	A1core	appendix/A1_thm1.tex	13
+thm:dist	A1core	appendix/A1_thm1.tex	14
+thm:dist	A1core	appendix/A1_thm1.tex	18
+thm:dist	A1core	appendix/A1_thm1.tex	187
+thm:dist	A1core	appendix/A1_thm1.tex	226
+thm:dist	A1core	appendix/A1_thm1.tex	258
+thm:dist	A1core	appendix/A1_thm1.tex	375
+thm:dist	A1core	appendix/A1_thm1.tex	378
+thm:dist	A1core	appendix/A1_thm1.tex	423
+thm:dist	A1core	appendix/A1_thm1.tex	435
+thm:dist	A1core	appendix/A1_thm1.tex	446
+thm:dist	A1comm	appendix/A1_thm1.tex	459
+thm:dist	A1comm	appendix/A1_thm1.tex	576
+thm:dist	A1comm	appendix/A1_thm1.tex	655
+thm:dist	A1comm	appendix/A1_thm1.tex	661
+thm:dist	A1comm	appendix/A1_thm1.tex	670
+thm:dist	A1comm	appendix/A1_thm1.tex	672
+eq:thm1	B2	appendix/B2_result_remarks.tex	18
+eq:thm1	B2	appendix/B2_result_remarks.tex	22
+eq:thm1	A1core	appendix/A1_thm1.tex	42
+eq:thm1	A1core	appendix/A1_thm1.tex	188
+eq:thm1	A1core	appendix/A1_thm1.tex	351
+eq:thm1	A1core	appendix/A1_thm1.tex	407
+eq:thm1	A1core	appendix/A1_thm1.tex	447
+eq:thm1	A1comm	appendix/A1_thm1.tex	498
+eq:thm1	A1comm	appendix/A1_thm1.tex	504
+eq:thm1	A1comm	appendix/A1_thm1.tex	533
+eq:thm1	A1comm	appendix/A1_thm1.tex	533
+eq:thm1	A1comm	appendix/A1_thm1.tex	534
+eq:thm1	A1comm	appendix/A1_thm1.tex	536
+eq:thm1	A1comm	appendix/A1_thm1.tex	541
+eq:thm1	A1comm	appendix/A1_thm1.tex	575
+eq:thm1	A1comm	appendix/A1_thm1.tex	653
+eq:thm1	A1comm	appendix/A1_thm1.tex	654
+eq:thm1	A1comm	appendix/A1_thm1.tex	655
+eq:thm1	A1comm	appendix/A1_thm1.tex	658
+eq:thm1	A1comm	appendix/A1_thm1.tex	660
+cor:many	A3	appendix/A3_thm3.tex	3
+cor:many	A3	appendix/A3_thm3.tex	10
+cor:many	A3	appendix/A3_thm3.tex	64
+cor:many	A3	appendix/A3_thm3.tex	86
+cor:many	A3	appendix/A3_thm3.tex	571
+cor:many	A3	appendix/A3_thm3.tex	587
+cor:many	A3	appendix/A3_thm3.tex	659
+cor:many	A3	appendix/A3_thm3.tex	661
+cor:many	A3	appendix/A3_thm3.tex	687
+cor:many	A3	appendix/A3_thm3.tex	689
+cor:many	A3	appendix/A3_thm3.tex	749
+cor:many	A3	appendix/A3_thm3.tex	752
+cor:many	A3	appendix/A3_thm3.tex	883
+cor:many	A3	appendix/A3_thm3.tex	893
+cor:many	A3	appendix/A3_thm3.tex	897
+cor:many	A3	appendix/A3_thm3.tex	899
+cor:many	A5	appendix/A5_cor3.tex	15
+cor:many	A5	appendix/A5_cor3.tex	17
+cor:many	A5	appendix/A5_cor3.tex	430
+cor:many	A5	appendix/A5_cor3.tex	462
+cor:many	A5	appendix/A5_cor3.tex	465
+cor:many	A5	appendix/A5_cor3.tex	466
+cor:many	A5	appendix/A5_cor3.tex	480
+cor:many	A5	appendix/A5_cor3.tex	482
+cor:many	A5	appendix/A5_cor3.tex	492
+cor:many	A5	appendix/A5_cor3.tex	494
+cor:many	A5	appendix/A5_cor3.tex	499
+cor:many	A5	appendix/A5_cor3.tex	624
+cor:many	B2	appendix/B2_result_remarks.tex	91
+cor:many	B2	appendix/B2_result_remarks.tex	122
+cor:many	B2	appendix/B2_result_remarks.tex	136
+cor:many	B2	appendix/B2_result_remarks.tex	157
+cor:many	B2	appendix/B2_result_remarks.tex	167
+cor:many	B2	appendix/B2_result_remarks.tex	168
+cor:many	B2	appendix/B2_result_remarks.tex	191
+cor:many	Bass	appendix/B_assumptions.tex	36
+cor:many	Bass	appendix/B_assumptions.tex	192
+cor:many	Bass	appendix/B_assumptions.tex	246
+cor:many	Bass	appendix/B_assumptions.tex	275
+cor:many	Bass	appendix/B_assumptions.tex	294
+cor:many	Bass	appendix/B_assumptions.tex	382
+cor:many	Bass	appendix/B_assumptions.tex	406
+cor:many	Bass	appendix/B_assumptions.tex	540
+cor:many	main	sections/01_introduction.tex	82
+cor:many	main	sections/01_introduction.tex	129
+cor:many	main	sections/03_assumptions.tex	31
+cor:many	main	sections/03_assumptions.tex	51
+cor:many	main	sections/03_assumptions.tex	88
+cor:many	main	sections/03_assumptions.tex	138
+cor:many	main	sections/03_assumptions.tex	179
+cor:many	main	sections/03_assumptions.tex	191
+cor:many	main	sections/03_assumptions.tex	440
+cor:many	main	sections/03_assumptions.tex	470
+cor:many	main	sections/04_main_results.tex	7
+cor:many	main	sections/04_main_results.tex	128
+cor:many	main	sections/04_main_results.tex	237
+cor:many	main	sections/04_main_results.tex	240
+cor:many	main	sections/04_main_results.tex	242
+cor:many	main	sections/04_main_results.tex	314
+cor:many	main	sections/04_main_results.tex	333
+cor:many	main	sections/04_main_results.tex	373
+cor:many	main	sections/04_main_results.tex	376
+cor:many	main	sections/04_main_results.tex	399
+cor:many	main	sections/04_main_results.tex	418
+cor:many	main	sections/04_main_results.tex	421
+cor:many	main	sections/06_discussion.tex	12
+cor:many	A1core	appendix/A1_thm1.tex	7
+cor:many	A1core	appendix/A1_thm1.tex	13
+cor:many	A1core	appendix/A1_thm1.tex	425
+cor:many	A1comm	appendix/A1_thm1.tex	463
+eq:cor2i	A3	appendix/A3_thm3.tex	664
+eq:cor2i	A3	appendix/A3_thm3.tex	756
+eq:cor2i	A5	appendix/A5_cor3.tex	15
+eq:cor2i	A5	appendix/A5_cor3.tex	430
+eq:cor2i	A1core	appendix/A1_thm1.tex	434
+eq:cor2i	A1core	appendix/A1_thm1.tex	441
+eq:cor2i	A1core	appendix/A1_thm1.tex	441
+eq:cor2i	A1core	appendix/A1_thm1.tex	448
+eq:cor2i	A1core	appendix/A1_thm1.tex	452
+app:thm1	A3	appendix/A3_thm3.tex	10
+app:thm1	A3	appendix/A3_thm3.tex	119
+app:thm1	A3	appendix/A3_thm3.tex	663
+app:thm1	A5	appendix/A5_cor3.tex	15
+app:thm1	main	sections/04_main_results.tex	41
+app:thm1	main	sections/04_main_results.tex	232
 
 #TABLE	thm1md_sections
 #COLS	start	end	lines	level	heading

@@ -52,23 +52,24 @@ a full dossier and only if both consultants agree it is clearly worth it; otherw
 Standing rules hold. Blockers: report at once, do not idle; work around or escalate.
 
 ## Phase
-**CP-A in progress.** Method (HQ): critical path first, cut what is off it, rebuild straight along it; §A.1 is the
-main target; clean is a hard constraint. Nothing is rewritten before HQ signs CP-A.
+**CP-A written and sent (2026-12-08 night): `CPA_PLAN.md`.** Waiting for HQ's signature before the bulk of the
+writing. Same-proof floor: Theorem 1 + Cor 2(i) ≈ 30–34 pp → ≈ 16.5 pp; §A.1 55.9 pp → ≈ 13.5 pp (with T2's branch and
+decision D4). Joint section sent to the T2 orchestrator for co-signature. Astra review of the plan launched (advice).
 
 ## Audit waves (reports in `audit/`)
 | Agent | Model | Assignment | Report | Status |
 |---|---|---|---|---|
-| Z-A | Opus 5.5 (CT) | Assembly: §A.2, A0f, [PD]; Cor 2(i); commentary; Lean ThmD | `ZA_assembly.md` | running |
-| Z-B | Opus 5.5 (CT) | Fixed-design core (Lemma B-aux-core) + auxiliary lemmas; Lean Dist/Posterior/Prior/Probability | `ZB_core.md` | running |
-| Z-C | Opus 5.5 (CT) | Design event, transfer, Hellinger, scale; Lean Design/LinAlg/Hellinger/Scale | `ZC_design_transfer.md` | running |
-| F2 | Fable 5.2 (CT) | From-scratch architecture for the whole chain; freedom map | `F2_routes.md` | running |
-| N1 | Neon | Independent rival route | `N1_routes.md` | running |
-| N2 | Neon | Cross-theorem duplicates (Thm 1 vs Thm 2 vs §A.1), paper and Lean | `N2_cross.md` | running |
-| U | Sonnet 5.5 (CT) | Usage map (rule 2), page ledger, Lean import closure | `U_usage_ledger.md`, `U_usage.tsv` | running |
-| F3 | Fable 5.2 (CW) | Item-level critical-path graph, ON/OFF pages, straight path, redirect list | `F3_critical_path.md` | running (wave 2) |
-| CIT-A | Opus 5.5 (CT) | Exact citations: probability, design concentration, transfer | `CITA_probability_design.md` | running (wave 2) |
-| CIT-B | Opus 5.5 (CT) | Exact citations: posterior tools, contraction theorems | `CITB_posterior_contraction.md` | running (wave 2) |
-| NOT | Sonnet 5.5 (CT) | Notation vs main text; A0d↔A0i overlap; labels of A0g, A0h | `NOT_overlap.md` | running (wave 2) |
+| Z-A | Opus 5.5 (CT) | Assembly: §A.2, A0f, [PD]; Cor 2(i); commentary; Lean ThmD | `ZA_assembly.md` | done |
+| Z-B | Opus 5.5 (CT) | Fixed-design core (Lemma B-aux-core) + auxiliary lemmas; Lean Dist/Posterior/Prior/Probability | `ZB_core.md` | done |
+| Z-C | Opus 5.5 (CT) | Design event, transfer, Hellinger, scale; Lean Design/LinAlg/Hellinger/Scale | `ZC_design_transfer.md` | done |
+| F2 | Fable 5.2 (CT) | From-scratch architecture for the whole chain; freedom map | `F2_routes.md` | done |
+| N1 | Neon | Independent rival route | `N1_routes.md` | done |
+| N2 | Neon | Cross-theorem duplicates (Thm 1 vs Thm 2 vs §A.1), paper and Lean | `N2_cross.md` | done |
+| U | Sonnet 5.5 (CT) | Usage map (rule 2), page ledger, Lean import closure | `U_usage_ledger.md`, `U_usage.tsv` | done |
+| F3 | Fable 5.2 (CW) | Item-level critical-path graph, ON/OFF pages, straight path, redirect list | `F3_critical_path.md` | done (wave 2) |
+| CIT-A | Opus 5.5 (CT) | Exact citations: probability, design concentration, transfer | `CITA_probability_design.md` | done (wave 2) |
+| CIT-B | Opus 5.5 (CT) | Exact citations: posterior tools, contraction theorems | `CITB_posterior_contraction.md` | done (wave 2) |
+| NOT | Sonnet 5.5 (CT) | Notation vs main text; A0d↔A0i overlap; labels of A0g, A0h | `NOT_overlap.md` | done (wave 2) |
 
 Astra reviews the CP-A plan once the lead has merged the reports.
 
@@ -126,7 +127,8 @@ m samp}_n$ inside `def:B-fd`. Joint: (E), (C),
   read when pushed: `t2/audit/N1_cross.md`, `t2/audit/O5_A1_misspec_branch.md`.
 
 ## Next
-1. Collect the eleven reports; lead writes `CPA_PLAN.md`: path graph, ON/OFF pages now, target map per subsection
-   (current pages, target pages, owner), audit table, route chosen, redirect list, owner options, `LATER.md`.
-2. Astra review of the plan (correctness and clarity); respond.
-3. Send CP-A to the manager; wait for HQ's signature.
+1. HQ signature of CP-A; rulings D1–D4, Q1, Q5; the owner's decision on option O1 (transfer lemma).
+2. T2's pairwise comparison of the twin tools and co-signature of the joint section (hold on joint tools until then).
+3. After signature: Wave A (Theorem-1-only units: proof of Theorem 1, constants, notes, corollary, contraction bound,
+   core, transfer), Wave B (joint tools), Wave C (compile, correspondence table, redirects, Astra, Lean handoff, CP-B).
+   New tex units under `short/t1/tex/`; `THM1_SHORT.md` as the index.
