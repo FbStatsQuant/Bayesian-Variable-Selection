@@ -493,3 +493,124 @@ Section~\ref{A1:sec:const}."
   cited from `A0_preliminaries.tex`, `A0a`, `A0b`, `A0c` l.289, `A0d`, `A0e`: the redirects of notes §(g) must land in
   the same commit.
 - `T1_thm1.tex` says $s_0^{\rm ret}$ where `T1_contraction.tex` says $r$: one symbol after the transliteration.
+
+### B4. `T1_design.tex` (327 lines): **PASS WITH FIXES**
+
+Sources: `A0d_cited.tex` l.75–122; `A0i_cited_proofs.tex` l.18–48, 203–401; `A0c_tools.tex` l.292–315;
+`A0e_design.tex` l.1–89.
+
+**(i) Statements.**
+- Design events (l.3–20): $\mathcal E_1$, $\mathcal E_2(q)$, $\mathcal E_{\rm des}(q)$, $\mathcal E_0$,
+  $\mathcal E^+_{\rm des}(q)$, $\hat\Sigma^\zeta$, $\Theta_T$, $c_1=1/576$, $c_2=10^{-5}$, $g_0=c_\psi/8$: the source's.
+- `lem:B-aux-subg` (i)–(iv): verbatim.
+- `prop:B-conc` (a)–(g): verbatim, general $q$, the measurability clause of (c) kept.
+- `lem:B-window` (a), (b): verbatim, except that $C_q$ is taken from `\eqref{eq:csel}` (the lead's pointer edit).
+  **Confirmed the same formula**: `sections/04_main_results.tex` l.52 has $C_q:=2\{s(A+2)+4\}/\log2$, as
+  `rem:th-thresholds` (A0a l.130).
+- `lem:B-des` (P), (P$^+$), (i)–(v), (DG), (ND), (W): the source's items under the source's letters; (ii) says "the
+  inequality defining $\mathcal E_2(q)$" in place of the repeated display and keeps the "in particular" clause that
+  Cor 3 cites; (iv) carries the alias (iv)$'$; (W) has $0\le t\le M\log n$, as the source lemma (A0e l.51).
+  `A1_thm1.tex`'s "every real $t\le M\log n$" was its own restatement; the proof of Theorem 1 uses $t>0$.
+- $M^{\rm sel}_E$ is not taken (older Theorem 2 only).
+
+**(ii) Proofs, step by step.** All present, with the source's numbers, which I recomputed:
+- (a): $\lambda=1/(64L^4)$ gives $-n/(512L^4)$; $\lambda=1/(96L^4)\le1/(4L^2)$ gives $-n/(576L^4)$; the mean gives
+  $2e^{-n/(8L^2)}$; total $4e^{-n/(576L^4)}$; $d_j^2/\Var(x_j)<4n/\{3(n-1)\}\le2$ for $n\ge3$.
+- (b): the Chernoff display for $\xi$ is replaced by "the same computation with $\xi_i$ in place of $\zeta_{ij}$";
+  the hypotheses ($\E\xi_i^2=1$, the bound on the moment generating function, i.i.d.) are stated, so nothing is lost.
+  Energy and Coefficients as in the source ((e) is used and "its proof does not use (b)").
+- (c): Step 0 (finitely many sets, measurability), Step 1 (degenerate directions, kept in full), Step 2
+  ($128L^4$; $\frac32(8L^2)^k$; $\lambda=1/(640L^4)$ gives $-n/(6400L^4)$; $\lambda=1/(384L^4)\le1/(16L^2)$ gives
+  $-n/(768L^4)$), Step 3 ($21^{1+q'}$; $\rho_T\le10\sqrt2/9$; $0.736$; $0.54$), Step 4
+  ($\log2+1+2\log21=7.78\le7.79$; $8.79\cdot10^{-5}\le1/6400$).
+- (d), (f), (g): as in the source. (e): the source's two displays are one chain; each link checked
+  ($u^\top G_Tu=n\,w^\top\hat\Sigma^\zeta w$ with $w=\Theta_Tu$; $a=-w^\top\bar\zeta$;
+  $\frac n2\cdot\frac{c_\psi}n\norm w^2$; $\norm w^2\ge\frac12\norm u^2$ on $\mathcal E_1$).
+- `lem:B-window`, `lem:B-des`: as in the source; the proof of (P) no longer repeats the arithmetic of (d).
+
+**One error introduced (B4-F1).** l.98 reads "$\tfrac12<\tfrac34-\tfrac14<\mathsf w_j-\bar\zeta_j^2$". The first
+sign is false: $\tfrac34-\tfrac14=\tfrac12$. The source has "$\mathsf w_j-\bar\zeta_j^2>\tfrac34-\tfrac14=\tfrac12$".
+The conclusion drawn from it is right; it is a slip in merging two inequalities.
+
+**The writer's doubt on (a).** `lem:B-aux-subg`(i) is stated for $\P(\abs Y>t)$ and applied to
+$\P(\abs{\bar\zeta_j}\ge\tfrac12)$, in the source as here. The bound holds for "$\ge$" as well: the proof of (i) is
+Markov's inequality, which gives $\P(Y\ge t)\le e^{-\lambda t}\E e^{\lambda Y}$. Optional fix B4-F2 says so.
+
+**(iii) Cuts.** Remarks 1 and 2 after `lem:B-des` (clipping at $p$; the events are functions of the design): the
+first repeats the condition of (ND), the second is at l.19. Roadmap of A0e, $M^{\rm sel}_E$, the sentence "only one
+upper tail is needed". The remark "$M=1$ is always admissible" and the sentence on $q_n(1)$ are kept, as ordered.
+Consumers: Cor 2G cites `lem:B-des` (i), (iii), (iv)$'$, (v) and the definitions of the events; Cor 3 cites (P$^+$),
+(i), (ii), (iv): each is there with its letter and content.
+
+**(iv) Notes' table (39 rows):** true row by row.
+
+**(v) Clarity:** equal to the source.
+
+**Fixes.**
+- **B4-F1 (required).** `T1_design.tex` l.98. Replace
+  "$\tfrac12<\tfrac34-\tfrac14<\mathsf w_j-\bar\zeta_j^2\le\mathsf w_j<\tfrac43$"
+  by
+  "$\tfrac12=\tfrac34-\tfrac14<\mathsf w_j-\bar\zeta_j^2\le\mathsf w_j<\tfrac43$".
+- **B4-F2 (optional).** l.91. After "Lemma~\ref{lem:B-aux-subg}(i) for $\bar\zeta_j$ with $\mathsf c^2=L^2/n$" add
+  "(its proof gives the same bound for $\P(\abs Y\ge t)$)".
+
+### B5. `T1_scale_hell.tex` (137 lines): **PASS**
+
+Source: `A0c_tools.tex` l.128–291.
+
+**(i) Statements.** Setting, `lem:B-scale` (a)–(f) with its closing sentence, `lem:B-hell` (a) (general target, any
+$\Px$) and (b) ("whether or not columns of $\supp\bstar$ have been removed"): verbatim. The A7$'$ clause of (e) is
+kept.
+
+**(ii) Proofs.** `lem:B-scale`: (a) same standardised data, `lem:B-score`(a), (g), (h), image under $\mathsf T$; (b)
+the two identities; (c) the affine substitution, said in one sentence instead of the display `eq:B-hell-affine`, then
+Tonelli for each $x$ and the same final display; (d) $F\circ\mathsf T=\tilde F$ and the image-measure formula; (e), (f)
+as in the source. `lem:B-hell`: (a) measurability, the completing-the-square identity with its reason, the closed form
+of the affinity, Tonelli, the split $1-\mathsf a_\sigma\mathsf a_\mu\le(1-\mathsf a_\sigma)+(1-\mathsf a_\mu)$,
+$\mathsf a_\sigma\ge\mathsf a_\sigma^4=4\mathsf q/(1+\mathsf q)^2$, $1-e^{-u}\le\min\{1,u\}$; (b) the source's
+computation, with "the model equation enters only through $\bar y^{\mathrm r}$". Every step present; nothing replaced.
+The heading "Affinity of two normal laws", which Cor 3 cites by name, is kept.
+
+**The writer's doubt on (e).** The statement says the ratio $\Var(x^\top\bstar)/\sigs^2$ is unchanged, and the proof,
+in the source as here, does not write the one-line reason. It is written for the case used by Theorem 1 in the proof
+of `lem:B-des`(iv) (`T1_design.tex` l.319–321), so nothing is missing for Theorem 1. The older proof of the density
+proposition also wrote it (A0f l.150), and that text goes. Recommended addition B5-F1.
+
+**(iii) Cuts.** The two sentences "Only deterministic … never applied with $(\bar y^{\mathrm r},s_y)$" (the setting
+already says deterministic); the display `eq:B-hell-affine` (its label is cited nowhere else); the remark after
+`lem:B-hell`, whose content ("no condition on $\Px$", "$\E_x\Delta^2$ may be infinite") is now the last sentence of
+the proof of (a). Consumers: Cor 2G cites `lem:B-scale` (a)–(f) and `lem:B-hell` (a), (b); Cor 3 cites
+`lem:B-hell`(a) and its affinity identity: all unchanged.
+
+**(iv) Notes' table (24 rows):** true row by row.
+
+**(v) Clarity:** equal to the source.
+
+**B5-F1 (recommended, one clause).** `T1_scale_hell.tex` l.63–64. Replace
+"Also $\abs{\tilde\beta_j}\sd(x_j)/\tilde\sigma=\abs{\beta^*_j}\sd(x_j)/\sigs$, and"
+by
+"Also $\abs{\tilde\beta_j}\sd(x_j)/\tilde\sigma=\abs{\beta^*_j}\sd(x_j)/\sigs$ and
+$\Var(x^\top\tilde\beta)/\tilde\sigma^2=\Var(x^\top\bstar)/\sigs^2$ (Assumptions~A6 and~A7$'$(b)), and".
+
+**Notes for the port.**
+- With this unit in place the remark at `A0c_tools.tex` l.289–290 is gone, so fix C-F1 of Part C is no longer needed.
+- The unit cites `eq:th-dens`, defined at `A0a_setting.tex` l.45. If the setting paragraphs of A0a are cut later, the
+  citation goes to the Section 2 display `eq:dens` (`sections/02_model_method.tex` l.168).
+
+### Part B, summary
+
+| Unit | Verdict | Required | Optional / recommended |
+|---|---|---|---|
+| `T1_core.tex` | PASS WITH FIXES | B1-F1 (l.103–104: restore two vector identities) | B1-F2; notes stale on `def:B-fd` |
+| `T1_thm1.tex` | PASS WITH FIXES | B2-F1 (l.96–97: one sentence, A1–A3 give the proposition's setting) | – |
+| `T1_contraction.tex` | PASS | – | B3-F1 (which $p$ on a design that lost columns) |
+| `T1_alt_E2.tex` | mathematics CORRECT | – | two corrections to its list of consequences |
+| `T1_design.tex` | PASS WITH FIXES | B4-F1 (l.98: "$<$" must be "$=$") | B4-F2 |
+| `T1_scale_hell.tex` | PASS | – | B5-F1 |
+
+Across the five units: same statements, same events, same constants, same union bounds, same order of steps as the
+sources; the only changes of content are the two rulings (unit noise and $\kappa_0=\frac12$; the display of the
+contraction bound read with the population size, as A0d states it). No rival argument was introduced anywhere.
+
+Not checked here: the transliterated copies in `tex_wp/`; the build of the assembled appendix; `REDIRECTS.md`,
+`REMOVED_MERGED.md`, `SYMBOLS.md`, `T1_moved_to_appB.tex` (not released to me yet).

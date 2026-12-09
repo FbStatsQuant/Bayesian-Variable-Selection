@@ -171,6 +171,12 @@ Team context: `TEAM_BRIEF.md` (§8 = HQ orders of 2026-12-08).
   paragraph: TR1 writes `tex_wp/T1_bridge.tex` (+ notes with a mechanical completeness check); it is placed in the
   "Conventions and notation" subsubsection of the new §A.2 by the port; F2 (who wrote none of it) reads it with the
   transliteration check; F3 reads it in the port check if time allows.
+- **Integration branch at about 00:45 CST:** C2G's final Cor 2G text is on `dept/theory-a1-short` (`beae3dc1`), on top of
+  T1's `a3d846e9`. T2's selection cut comes next. **T1's port rebases onto the head after T2's cut** (so onto both).
+  Cor 2G's constraints on T1's items are relaxed (it no longer cites `lem:B-aux-tail`(a), `lem:B-des`(P+), "Step 1",
+  `lem:B-aux-core`, `prop:B-contract`, `prop:B-D-explicit`; of `lem:B-score` only (a), (b), (d), (h)), but nothing is
+  dropped on that account: Cor 3 still uses `lem:B-des` at q_n(1) and the M = 1 remark, and other consumers are
+  checked before anything pinned for Cor 2G is touched. The units keep everything as written.
 - **After the writers report:** (1) lead reads each unit; (2) the non-author Fable (F3, thread ...8e22a959..., Claude
   Work) checks every unit against the frozen text and K5–K11 on their merits; (3) Astra reviews correctness and
   clarity; (4) compile all units with `tex/measure.py`, measure pages; (5) `THM1_SHORT.md`: statement verbatim,
