@@ -1356,3 +1356,8 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
 - 2026-12-09 (night). **Cor 2G Lean CP1 SIGNED by HQ** (lean/cor2g 33887b1f, 8 mains). Reviews: Astra fidelity read (9/10, 0 blocking) and the HQ Fable consultant (sign with conditions; statement faithful, no change).
   - Conditions, documentation only: reword M1 and M2 as planned work; add the Part II(ii) strengthening to D-G5; record the result of NOTS job 3157493.
 - 2026-12-09 (night). **T2 §A.3 shortfall:** the faithful text is ≈575–580 of 631 lines (−8%, ≈14.4 pp), against the CP-A target of 495. Option 1 (freeze faithful, independent Fable check) is chosen. A wording squeeze (option 2) and the route options (option 3) go to the owner. Overall, Thm 2 material in the appendix: ≈30 → ≈14.4 pp.
+- 2026-12-09 (night). **T5 reproducibility hedge job approved; BQTF agreed (a one-off exception to the hold).**
+  - **Job:** one neutrality case on rep 42 (task 192); commons, 4 CPUs, 24G, 24 h; ≈40 core-hours. The seed change is logged as a deviation.
+  - **Purpose:** 3122874 (rep 61) has an ≈40% risk of timing out at 19:30 CST.
+  - **Conditions:** the fb31 cap check keeps BQTF's reserve free; cancel at once if BQTF is blocked; cancel if 3122874 passes first.
+- 2026-12-09 (night). **NOTS Lean cap confirmed at 4/64** for all SMC Lean work (Theory's brief updated from 2/32). Owls Lean is unavailable (BNP hold), so there are no Owls builds tonight.
