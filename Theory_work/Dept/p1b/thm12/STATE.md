@@ -58,3 +58,4 @@ commit and the route commit; LF endings. Astra work committed and pushed 06:10�
 - Theory manager: no objection, R0 commits with R2.
 - C_⋆ choice: paper uses the clean value (II) C_X := (√H+√32)², HQ-approved; CSTAR.md shows the old value would also absorb R1 (Lean pod may keep its old witness C, M0 and change only n0 — existential statement). R1 landing conditions: lem:B-aux-ridge only after Pod 1 lands (else redirect); keep eq:B-mnt display until R2/R3 remove its uses; A0b rows for (C),(ND),m_n(t) go, def:B-fd cites → A0r:sec.
 - R0R2 review fixes routed: R0 side → A-T0; R2 side → F-R2 (drafts only). Commit 2a = R0 (tight) + R2 integrated into .tex after commit 1b's review settles.
+- Theory manager: commit 1+1b (7c63018d) sent to HQ for merge. Ruling: DROP A2:weights(d) in commit 2 (cited only by the superseded signed THM2.md Part C; label and (a)–(c) verbatim) — lock_check check 2d allows exactly that (tamper-tested); step map entry required.
