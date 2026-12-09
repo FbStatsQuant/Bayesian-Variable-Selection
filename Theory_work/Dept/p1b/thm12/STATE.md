@@ -25,10 +25,11 @@ commit and the route commit; LF endings. Astra work committed and pushed 06:10�
 | F-R2 | Fable 5.2 CT high | DRAFT R2 (Thm 2 Part C on the frame) | `draft/R2_partC.tex`, `draft/R2_NOTES.md` | DONE: Part C 267→177 lines (≈−2.2 pp), constants verbatim, C_E·e^{3h̄} (task ...85875288) |
 | A-OL | Astra 6.2 high | O-1: verify Oliveira Thm 3.1 in the primary source | `CITE_OLIVEIRA.md` | USABLE (journal Thm 4.1 p.1183, K=9; c_2=10^{-5} kept); APPLIED: A2:isometry proof 37→14 lines, measurability kept, refs.bib +Oliveira2016; lock PASS; build 188 pp 0/0/0 (task ...c927edab) |
 | A-FB | Astra 6.2 high | draft the R1 fallback (ordinary projections, same interface) | `draft/R1_fallback.tex`, `draft/R1_FALLBACK_NOTES.md` | DONE: −34 lines, interface unchanged; reserve if Lean refuses R1 (task ...d7c31eaa) |
-| A-RV1 | Astra 6.2 high | gating review commit 1, Thm 1 side + §A.1 | `REVIEW_C1_PART1.md` | running (task ...0b1f96e8) |
-| A-RV2 | Astra 6.2 high | gating review commit 1, design + Thm 2 side | `REVIEW_C1_PART2.md` | running (task ...a0dfdc3c) |
+| A-RV1 | Astra 6.2 high | gating review commit 1, Thm 1 side + §A.1 | `REVIEW_C1_PART1.md` | PASS-WITH-FIXES (2 fixes, 2 nits; Thm 1 sound, Oliveira 0.309<1/2) (task ...0b1f96e8) |
+| A-RV2 | Astra 6.2 high | gating review commit 1, design + Thm 2 side | `REVIEW_C1_PART2.md` | PASS-WITH-FIXES (2 fixes, 1 nit; matches Lean) (task ...a0dfdc3c) |
 | A-T0 | Astra 6.2 high | tighten R0 (3 pp → ~1.2) keeping labels | `draft/R0_frame_tight.tex` | running (task ...4a24387f) |
 | A-W1B | Astra 6.2 high | commit 1b: dissolve lem:B-des (a)–(g) (item-level lock) — owns A0e (+ A2 l.87 sentence) | `W_C1B_DES.md` | running (task ...e8198e38) |
+| S-FX1 | Sonnet 5.5 CT high | apply commit-1 review fixes (A1, A2, A0a, A0t) | Applied sections in REVIEW_C1_PART{1,2}.md | running (task ...96224ba8) |
 | A-S2 | Astra 6.2 high | independent Thm 2 route scout (incl. O3) | `SCOUT_T2.md` | DONE: −190–255 lines, Lean −750–1450 est.; O3 transfers (task ...bbfe56a6) |
 
 ## Log
