@@ -43,7 +43,7 @@ defined, it gives the set in the display mass at most $e^{-t/2}$. On the range o
 
 \begin{proof}
 \emph{Constants and events.} Replacing $c_D$ by $\min\{c_D,1\}$ only weakens (ND; $c_D,m$). Let $n$, $t$ and $q$ be as in
-the statement. Put $j_t:=\lceil32t/\log n\rceil$. The event
+the statement (so $t\ge M_X\log n\ge16$). Put $j_t:=\lceil32t/\log n\rceil$. The event
 $\mathcal E_{\rm des}(q)$ is a Borel event of the design: $\mathcal E_1$ is a finite set of closed conditions on the
 $\hat s_j^2$, and $\mathcal E_2(q)$ is a finite intersection of closed conditions on the sample (proof of
 Lemma~\ref{A2:isometry}). Since
@@ -110,9 +110,9 @@ The proof uses $\mathcal E_2(q)$ only through $\E_x(a+u^\top x)^2\le\frac2n\sum_
 $a=\hat\alpha-\alpha^*$, $u=\beta(\theta)-\bstar$ of a draw outside $\mathcal U_t$; $\mathcal E_2(q)$ gives it when
 $\abs{\supp u}\le q$, by the centring $a'=a+u^\top\E x$, $w_j=u_j\sd(x_j)$ of the pointwise bound. On $\mathcal E_1$ such a draw
 has $\abs S\le\min\{m_n(t),\sz+j_t\}$, so $\abs{\supp u}\le\min\{p,\sz+\abs S\}\le\min\{p,\sz+m_n(t),2\sz+j_t\}$. Thus
-the window $\min\{p,\sz+m_n(t)\}$ of the proposition covers every support used here. The formal proof takes $s\ge\sz$
-and assumes the same inequality on its good design set for supports of size at most $2s+j_t$,
-$j_t=\lceil32t/\log n\rceil$, which also covers every support used. Finite second moments of the coordinates make the
+the window $\min\{p,\sz+m_n(t)\}$ of the proposition covers every support used here. The same proof holds if, for some
+$s\ge\sz$, the inequality is assumed directly, on a set of designs that replaces $\mathcal E_2(q)$, for supports of size
+at most $2s+j_t$, $j_t=\lceil32t/\log n\rceil$: this also covers every support used. Finite second moments of the coordinates make the
 population integral finite; positive variances enter only in deducing the inequality from $\mathcal E_2(q)$ and retention
 from $\mathcal E_1$.
 \end{remarkA}

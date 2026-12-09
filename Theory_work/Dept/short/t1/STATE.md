@@ -4,7 +4,14 @@ Branch `dept/theory-t1-short` (paper). No Lean prototype; `lean/thm1-short` belo
 Team context: `TEAM_BRIEF.md` (§8 = HQ orders of 2026-12-08).
 
 ## Cold resume (read this first if you take over this thread)
-- **2026-12-09, ~09:05 CST (newest; overrides older bullets below where they differ).**
+- **2026-12-09, ~13:20 CST (FINAL DELIVERY; supersedes older bullets below).**
+  - **CT Fable gating batch ALL PASSED (2026-12-09, 13:02–13:20 CST):**
+    1. **T2 correspondence diff (`52de7bfd..e127a187`):** CT Fable PASS WITH FIXES (all F1–F12 in; 3 table-only slips N1–N3). Applied N1–N3 as **`aaafc811`** on `origin/dept/theory-t2-short`; CT Fable re-check **PASS**; SHA sent to manager.
+    2. **D5 (`eaed4e1d` → final **`35987253`**):** CT Fable (`CHECK_D5_FABLE.md`) **PASS WITH FIXES** (mathematics exact; 4 small textual fixes F1–F4 + optional O3, O7 applied; no second gate needed). Rebuilt 4-pass clean: **191 pp**, 0 errors, 0 undefined refs/cites, 0 multiply-defined labels, same 3 pre-existing overfull boxes outside D5 text.
+    3. **O1a (`fd03c11b` → final **`3fd9e7b7`** directly on D5 `35987253`, vs passing Lean SHA `e65714b78918baece5600a1ba67b3603c10b39ff`):** CT Fable (`CHECK_O1a_FABLE.md`) **PASS WITH FIXES** (mathematics, Lean correspondence, support chain $|S|\le m_n(t)$, and port all PASS; 1 required wording fix R1 self-contained option (a) + O3 applied; no second gate needed). Rebuilt 4-pass clean: **190 pp**, 0 errors, 0 undefined refs/cites, 0 multiply-defined labels, same 3 pre-existing overfull boxes outside T1 text.
+  - **Pushed to `origin/dept/theory-a1-short`:** fast-forward stack `7d8444f3` → **`35987253`** (D5, 191 pp) → **`3fd9e7b7`** (O1a, 190 pp). Both SHAs sent to manager for HQ's merge.
+  - **Account rule recorded (owner, 2026-12-09):** no Codex agents (`Astra`, `Sol`) from `2026-12-10 00:00 CT`; reviews go to Fable only (`CT` or `CP`, never `CW`).
+- **2026-12-09, ~09:05 CST (earlier state).**
   - **Model / gating rules (HQ owner order):** Lead is now on Gemini 4 Neon (`antigravity`, `gemini-4-neon`). Launch **no CW Fable**. Fable-role gating checks wait for **Claude Third Fable** after **13:00 CST** (`claudeAgent_claude_third`, `claude-fable-5-2`, effort `high`). Neon (including F3's thread) is for **mechanical pre-checks only**; no gating read goes to Neon.
   - **CP-B SIGNED AND MERGED TO `main`** (`b01ebf27`; HQ 4-pass build 195 pp, 0/0/0; Astra SIGN, Fable CP SIGN WITH CONDITIONS, record-level only). Current `origin/main` tip: `7d8444f3` (includes `dept/theory-a1-short` @ `c1ee9f97`).
   - **Fable CP condition 2 record fixes DONE** on `dept/theory-t1-short`: `CORRESPONDENCE_INDEX.md` (`A1:eq:C5` row 12 → 14, `b63a194b`, alongside F3's Neon mechanical pre-check of §8 gaps); `THM1_SHORT.md` §5 (`A4_cor2g_part2` rows marked moot, `A5_cor3:529–530` kept, `d5f9ef50`).
