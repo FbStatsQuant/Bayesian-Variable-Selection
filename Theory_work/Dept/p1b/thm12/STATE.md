@@ -20,7 +20,7 @@ commit and the route commit; LF endings. Astra work committed and pushed 06:10�
 | A-S1 | Astra 6.2 high | independent Thm 1 route scout | `SCOUT_T1.md` | DONE: −265–370 lines best case; no gap (task ...ef5b92c2) |
 | A-PC | Astra 6.2 high | independent pre-check of R0–R2, Z1(vi), Z3 | `PRECHECK.md` | FAILED at start: Codex usage limit until 12-10 06:34 (task ...7428350e); HELD |
 | F-PC | Fable 5.2 CT high (non-author) | pre-check of R0–R2, Z1(vi), Z3 (replaces A-PC) | `PRECHECK.md` | DONE: none UNSOUND; R0/R1/R2/Z1(vi) SOUND-WITH-FIXES (forwarded); Z3 SOUND; pre-existing gap m♯_n vs Lean msharp → Z2 in commit 1 (task ...0011b2ae) |
-| F-W1 | Fable 5.2 CT high | WRITE Z3+Z4 — owns A1_thm1.tex | `W_ZEROLEAN_T1.md` | running (task ...7b2bca4d) |
+| F-W1 | Fable 5.2 CT high | WRITE Z3+Z4 — owns A1_thm1.tex | `W_ZEROLEAN_T1.md` | DONE: A1 628→561 (−67); labels prop:B-contract, eq:B-contract, T1s:rem-sm, T1s:sec-contract, T1s:density removed; +A1:eq:noise; lock PASS, build 188 pp (task ...7b2bca4d) |
 | S-W2 | Sonnet 5.5 CT high | WRITE Z6 housekeeping — owns A0_prelim, A0a, A0b, A0c, A0i, A0t | `W_ZEROLEAN_A1HOUSE.md` | DONE: Z6 in A0a/A0b/A0i/A0t, −18 lines + table rows; lock PASS, build 0/0/0 (task ...13941deb) |
 | F-R2 | Fable 5.2 CT high | DRAFT R2 (Thm 2 Part C on the frame) | `draft/R2_partC.tex`, `draft/R2_NOTES.md` | running (task ...85875288) |
 | A-OL | Astra 6.2 high | O-1: verify Oliveira Thm 3.1 in the primary source | `CITE_OLIVEIRA.md` | USABLE (journal Thm 4.1 p.1183, K=9; c_2=10^{-5} kept); APPLIED: A2:isometry proof 37→14 lines, measurability kept, refs.bib +Oliveira2016; lock PASS; build 188 pp 0/0/0 (task ...c927edab) |
@@ -40,3 +40,4 @@ commit and the route commit; LF endings. Astra work committed and pushed 06:10�
 - S-W2 follow-ups for commit 2 (R1/R3): A0b rows `(E;B),(C;B'),(ND)` and `m_n(t)` cite def:B-fd / eq:B-mnt — delete with them; A0b row `e,P_e,E_e` cites T1s:sec-core — repoint if that label goes; stale comment at A0t ~180 names lem:B-aux-mix.
 - F-PC pre-check: fixes forwarded — commit 1: lem:B-des(vi) floor form only (Lean exports only that), Z2 unconditional (closes a pre-existing paper>Lean gap in A2:FD's class); commit 2: F1 s_0≤min(q,K) and D=∅, R1 cover order and explicit M_X≥16/n_X, R2 h→h̄ (C_E gets e^{3h̄}), quadratic form of (vi) added in commit 2 (new Lean).
 - Theory manager OK: one refs.bib entry Oliveira 2016 (journal Thm 4.1); whoever lands second (Pod 1 / Pod 2) rebases.
+- Manager applied R-L1 (A0b q_n row) and repointed the A0b m_n(t) row ("size cutoff of the fixed-design lemma").
