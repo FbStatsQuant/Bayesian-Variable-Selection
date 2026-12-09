@@ -13,7 +13,9 @@ Team context: `TEAM_BRIEF.md` (§8 = HQ orders of 2026-12-08).
   `JOINT_CELL.md` → `LATER.md` → this file's Decisions and Next.
 - **Threads:** manager `mcp:launch:5dbc121f665e7cb72c39a48e09b2c4dd47f4bec1e90e1bfc6edf0b89a7aa718a`; T2 orchestrator
   `thread:delegated-task:command%3Amcp%3A81abb555-76c7-4e00-9838-8b58f28f7b5f%3Adelegate-task%3Ashort-t2-lead-1208`;
-  Lean Dept `mcp:launch:a2b1bd3c5f64df3b995318a546e95f39047aed5512c82d19251e8d30900478fe`; HQ `mcp:4f1a2e12-7ac4-4619-9128-1469ea92eb2e`
+  Lean Dept `mcp:launch:a2b1bd3c5f64df3b995318a546e95f39047aed5512c82d19251e8d30900478fe`;
+  Cor 2G orchestrator `thread:delegated-task:command%3Amcp%3A1a224531-6db0-4d93-aebf-fae7121a67d2%3Adelegate-task%3Ashort-c2g-lead-1208`
+  (copy it on any joint-tool change that touches what Cor 2G cites); HQ `mcp:4f1a2e12-7ac4-4619-9128-1469ea92eb2e`
   (all in env `1fde6176-4453-43b0-82cc-70fda5110037`). Report to the manager only, at checkpoints and on blockers.
 - **When HQ signs:** run plan §13 (Wave A on Theorem-1-only units at once; Wave B on joint tools after T2 co-signs;
   Wave C: compile with `tex/measure.py`, correspondence table, redirects, Astra, Lean handoff note, CP-B). New tex
@@ -166,6 +168,10 @@ m samp}_n$ inside `def:B-fd`. Joint: (E), (C),
   text survives for the twins; one notation (the working proofs'; Q5 reversed); T2's two extra cuts not taken now.
   Proposed to T2 that T2 produces the shared copies and T1 reviews them. CP-A is v1.2 (targets ≈ 15 pp for
   Theorem 1, ≈ 12 pp for §A.1). The hold is lifted for planning; writing waits for HQ's signature.
+- 2026-12-08: manager's instruction on T2's two open items: a yes needs a trace through every consumer. Trace of $c_1$
+  done (`JOINT_CELL.md` §8): it reaches no signed constant or rate; still "not now" (paper witness, Lean mismatch),
+  pending D0/Q1. Degenerate-direction cut: no. Cor 2G orchestrator copied on the planned joint-tool change and asked
+  for the clauses Cor 2G consumes.
 
 ## Next
 1. HQ signature of CP-A; rulings D1–D4, Q1, Q5; the owner's decision on option O1 (transfer lemma).
