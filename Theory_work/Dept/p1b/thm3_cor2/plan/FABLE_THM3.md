@@ -423,7 +423,8 @@ None of Z1–Z8 needs one. For the record:
 By block, zero-Lean: organisation 4–6; conventions 16–22; inputs 25–28; Lemma P 21–23; M0 3–6; F1 19–23; F2 5–8;
 (ii) 4–7; (i) 46–52; (iii) 8–13 (+ N3 0–1); setting and remarks 29–37.
 
-**Recommendation.** Adopt Z1–Z8, in that order of value; adopt no route change. Lean stays at the frozen tag, so
+**Recommendation (superseded for route changes by §9, which adopts two of the Astra scout's routes as a separate
+commit B).** Adopt Z1–Z8, in that order of value; adopt no route change. Lean stays at the frozen tag, so
 "re-verification" is the existing verdict plus a check that the old → new step map still matches module by module
 (it does: every surviving step is the one Lean formalises, and three of the cuts move the paper *towards* the Lean:
 `lem:B-hell`, `A0t:ridgefit`, the single route of (i)).
@@ -450,3 +451,148 @@ By block, zero-Lean: organisation 4–6; conventions 16–22; inputs 25–28; Le
 2. Item letters of the seven §A.1 items of §4 frozen for Pods 1 and 2; usage map refreshed.
 3. Line and page figures are estimates from a reading, not from a rewritten file; the measured PDF after the write
    wave is the number to report.
+
+---
+
+## 9. Adjudication of the Astra route proposals
+
+Source: `ASTRA_THM3_SCOUT.md`, "Proof-route reductions". Checked against the frozen baseline:
+`Dist/LemmaX/CondLaw.lean` (`igMeasure_tail` l.59, `gauss_tail_generic` l.183, `cond_theta` l.300),
+`Dist/LemmaX/Good.lean` (`good_cond` l.538–619), `Posterior/ClosedForm.lean` (`cond_law_integral` l.387,
+`postNum_univ_pos_lt_top` l.429), and against `A1_thm1.tex` l.312–328. Paper savings below are **in addition to**
+Z1–Z8 (each line counted once). My own R1 of §2 is the same idea as Astra's R2 and is replaced by it.
+
+**Summary.** Astra's R1 is right and I missed it: the baseline already holds both conditional tail bounds with no
+hypothesis on the data, and the proof of Theorem 1 already uses this technique in print. Astra's R2 is better than
+my R1, because it replaces the explicit envelopes by limits. R3 and R4 are correct but buy almost nothing in the
+paper.
+
+### R1 (Astra). Part (i) through two conditional tails — ADOPT, in commit B
+
+**(a) Mathematics: correct and complete.** Fix $\omega\in\Omega_0$, $S\supseteq T$, $t>0$.
+- *Variance.* Given $S$, $v=B_S/\mathsf G$ with $\mathsf G\sim\mathrm{Gamma}(\nu,1)$. Outside a conditional event of
+  mass at most $2e^{-t}$, $\nu-\sqrt{2\nu t}<\mathsf G<\nu+\sqrt{2\nu t}+t$. For $n$ large the left end is positive
+  ($\nu\ge n/2>2t$), so $v$ lies between $B_S/(\nu+\sqrt{2\nu t}+t)$ and $B_S/(\nu-\sqrt{2\nu t})$. Both ends tend
+  to $\sigC^2$, because $B_S/\nu\to\sigC^2$ (F2(b), M0(c)) and $t$ is fixed. So $\sup\abs{v-\sigC^2}$ over the good
+  draws tends to 0. One point to write out, which the scout leaves implicit: the positivity of the left end.
+- *Coefficients.* Given $(S,v)$, $X_S(\theta_S-\bar\theta_S)\sim N(0,v\mathsf M_S)$ with $\mathsf M_S\preceq P_{X_S}$
+  (`A0t:condlaw`(b), `A2:smoother`(b)). Outside a conditional event of mass at most $e^{-t}$,
+  $\norm{X_S(\theta_S-\bar\theta_S)}^2\le v(2\abs S\log2+4t)$ (chi-square moment generating function at $1/4$:
+  $2^{\abs S/2}e^{-(2\abs S\log2+4t)/4}=e^{-t}$). Then
+  $\norm{b-\bar b}^2\le\norm{X_S(\theta_S-\bar\theta_S)}^2/\{\lmin(G_S)\min_j\hat s_j^2\}\le4v(2\abs S\log2+4t)/\{(n-1)\lmin(R)\min_j\Sigma_{jj}\}$
+  by F2(a), which tends to 0 uniformly on the good draws, where $v$ is bounded.
+- *Uniformity.* On the good draws, $d_H^2\le(v/\sigC^2-1)^2+\{e_n+\kappa_n(2\norm{\bar b-\bC}^2+2\norm{b-\bar b}^2)\}/(4\sigC^2)$,
+  and every term is bounded by a quantity that depends on the data and on $t$ only and tends to 0. So there is
+  $N(\omega,S,t,\epsilon)$ from which every good draw has $d_H\le\epsilon$.
+- *Joint slice and limit.* For $n\ge N$, $\Pi(S,\ d_H>\epsilon\mid\Dn)\le3e^{-t}\,\pi(S)\le3e^{-t}$ (Tonelli over
+  $v$; union of the two bad sets). Hence $\limsup_n\Pi(S,d_H>\epsilon\mid\Dn)\le3e^{-t}$ for every $t>0$, so the
+  limit is 0. $\Omega_0$ is fixed before $S$, $t$, $\epsilon$: one null set, as required.
+- *Empty model.* $T=\emptyset$, $b=\bC=0$; the coefficient event is empty and only the variance tail is used.
+  `cond_theta` holds for $S=\emptyset$ (its condition reads $4vt<0$).
+- *Normaliser (Lean).* `good_cond` is the template: a pointwise bound in $v$ by `cond_theta`, then
+  `cond_law_integral` and `igMeasure_tail`, give
+  `modelMass D S E ≤ ofReal (3 * exp (-t)) * modelMass D S ⊤` for any event `E` that fails on the good draws.
+  `lintegral_mono` needs no measurability of `E`. `modelMass D S ⊤` is one term of `postNum D ⊤`, which is positive
+  and finite at a regular index (`postNum_univ_pos_lt_top`); divide and take `toReal`. The integrability
+  obligations of the present moment route (`integrable_PsiV`, `lintegral_ig_PsiV`) disappear.
+
+**(b) Composition with Z2.** It composes. Z2's citation of `lem:B-hell`(a) and Step 1 stay. R1 then keeps the
+*event* form of Steps 2–3 (the present `A3:hellred` structure, with exponential tails in place of Chebyshev and
+Markov) and deletes Step 4 and `A3:hellmean`; Z2 as written does the opposite. So R1 swaps which of the two routes
+survives: `A3:hellmean`, `A3:cond` and item 3 of Lemma P (inverse-gamma moments) go; `A3:hellred` goes as well (no
+$K_\Sigma$, no $N'$). On paper the two tails can be taken as in `A1_thm1.tex` l.312–324, from `A2:chisq`(a), with
+$4e^{-t}$ in place of $3e^{-t}$; the constant does not matter since $t\to\infty$. Do not cite Step 6 of the proof of
+Theorem 1 itself: it is not a labelled item and Pod 1 is rewriting it.
+
+**(c) Net estimate.** *Paper:* 0 to −10 lines beyond Z2 (the trace identity and the spread display, 9 lines, become
+6; the moment step and Lemma P item 3 lose 2–3; the tail statement and the "$t$ arbitrary" sentence add 4–6). The
+scout's 30–48 lines for l.355–431 is measured against the present text; Z2 already takes 24–29 of them. *Lean:*
+candidates for removal ≈ 840–875 lines (`PostP` l.42–190 inverse-gamma moments, l.210–372 Gaussian spread,
+l.387–518 `theta_lintegral_le` and helpers, l.700–996 `PsiV` to `postProb_slice_hellinger_le`; `PartI`
+`tendsto_condMeanV`, `tendsto_condVarV`, `tendsto_spread`, `tendsto_hellMeanBound_zero`). New ≈ 270–390 lines: the
+slice bound after `good_cond` (70–85), the transfer to `postProb` (30–50), the deterministic estimate on good draws
+(60–100), its limit on $\Omega_0$ (80–110), the $t\to\infty$ step (30–45). **Net −450 to −600**; if the
+inverse-gamma moments are kept as library facts, −300 to −450. The scout's −480 to −680 is the optimistic end of
+the same count. *Risk: Medium.* Part (i) is re-proved (`PostP` §5–7, `PartI` §4–5); what lowers the risk is that the
+pattern already compiles in `good_cond`, and that the two tail lemmas take no hypothesis on the data.
+`draw_hell_sq_le`, `ex_delta_sq_le`, `delta_sq_le`, `betaBar_eq`, `tendsto_betaBar_S`, `tendsto_meanErr`,
+`tendsto_eN`, `tendsto_kappaN` and the type of `tendsto_postProb_slice_hellinger_zero` stay.
+
+**(d) ADOPT**, as commit B1, separable. If the Lean pod cannot close it, drop the commit: commit A stands on the
+frozen tag.
+
+### R2 (Astra). One log-odds comparison, in limit form, for (ii) and (iii) — ADOPT, in commit B
+
+**(a) Mathematics: correct.** With $q_S:=2b_0+Q_S>0$ at a regular index,
+$\log\{\pi(S)/\pi(U)\}=\log\{w(\abs S)/w(\abs U)\}-\tfrac12\log(D_S/D_U)-\nu\log(q_S/q_U)$.
+- *(ii), $U=\Cc$.* The first two terms are $O(\log n)$ (F1(o), (ii)). $q_S/(n-1)\to1-\rho^2_S$ and
+  $q_\Cc/(n-1)\to1-\rho^2_\Cc>0$ (F2(b)), $\nu/n\to\tfrac12$. So
+  $n^{-1}\log\{\pi(S)/\pi(\Cc)\}\to-\tfrac12\log(\sigma^2_S/\sigC^2)<0$ for $S\not\supseteq T$ (M0(d)), hence
+  $\pi(S)\to0$. This is the present remark at l.322–327 used as the proof; $\varrho_n(S)$, $\eta_S$, $N_S$, $2.02$
+  and the display `A3:ex` are not needed.
+- *(iii), $U=T\subsetneq S$.* $\nu\log(q_T/q_S)\le(\nu/q_S)(Q_T-Q_S)\le(\nu/q_S)\,g_n$ with the present $g_n>0$; the
+  second inequality needs only $\nu/q_S>0$, whatever the sign of $Q_T-Q_S$. $\nu/q_S\to\tau_y^2/(2\sigC^2)$, so this
+  term is $O(\log\log n)$. With F1(ii), $\log\{\pi(S)/\pi(T)\}\le\log c_k+\tfrac{\abs S}2\log2-\tfrac d2\log(n+1)+O(\log\log n)$;
+  divide by $\log(n+1)$: the upper limit is at most $-d/2<0$. $N''_S$, $C_{1,P}$, $C_{2,P}$ are not needed.
+- Boundary cases $T=\emptyset$ and $T=\Cc$ are covered as now. Logs are taken on the eventually regular tail, where
+  every $\pi(S)>0$.
+
+**(b) Composition.** It overlaps Z7. Z7 already removes the two remarks and trims Step 1 and Step 3 of (iii); R2
+adds the shorter (ii) display and the shorter Step 2 of (iii). The scout's 18–29 lines include the remarks; beyond
+Z7 the gain is 8–14 lines. Labels `A3:ex` and `A3:odds` are internal (l.323, 502, 510, 535) and may go or be
+re-attached. F1 keeps its statement (my R1 would have dropped F1(ii); not needed).
+
+**(c) Net estimate.** *Paper:* −8 to −14 lines beyond Z7. *Lean:* −60 to −140 (`PartII` `postModel_le_exp` l.84–150,
+`half_mul_log_succ_le` l.152–170; `PartIII` `mul_log_le_quarter` l.169–191 and the envelope half of
+`tendsto_postModel_zero_of_ssuperset` l.193–394; replaced by one comparison lemma and two little-o steps). The two
+terminal limits keep their types. *Risk: Low–Medium*; independent of R1.
+
+**(d) ADOPT**, as commit B2, separable from B1.
+
+### R3 (Astra). Ridge centre and score limit together — OPTIONAL, not in the package
+
+**(a) Correct.** $Q_S=\tilde y^\top\tilde y-(X_S^\top\tilde y)^\top m_S$ with $m_S=\hat D_S\bar b_S/s_y$ and
+$X_S^\top\tilde y=(n-1)\hat D_S^{-1}\hat c_{Sy}/s_y$ gives the exact identity
+$s_y^2Q_S/(n-1)=s_y^2-\hat c_{Sy}^\top\bar b_S$, also for $S=\emptyset$. With $\bar b_S\to\beta^S$ for every $S$
+(display l.404, F2(c)) the right side tends to $\tau_y^2-c_{Sy}^\top\beta^S=\sigma^2_S$; F1(iii) and `A3:rss` give the
+other two limits of F2(b). The sample Schur identity is not needed.
+**(b)** It moves the "mean" computation of (i) Step 3 into Lemma F2, so F2(b) then depends on the ridge algebra;
+it shares the centre limit with R1 (count once). **(c)** *Paper:* 0 to −4 lines (the scout says 3–8). *Lean:* −30 to
+−80 (`rssRaw_eq_schur`, `rssRaw_empty`, about 100 lines, against a new identity and a reordering of `PostP` §8 below
+`LimitsF2`). *Risk: Medium* for almost no paper gain, and it couples two lemmas that are now independent.
+**(d) OPTIONAL.** Take it only if the Lean pod asks for it; it needs a four-line paper change to keep paper and Lean
+on the same route.
+
+### R4 (Astra). Factor the full-measure events — REJECT as a paper item; Lean-only tidying
+
+**(a) Correct** (complement of the measurable hulls of finitely many null sets). **(b)** Its paper saving is the
+"one null set" repetition, already counted in Z6: 0 lines beyond Z6. **(c)** *Lean:* −8 to −25. **(d)** No paper
+change, so it is not a route change; it joins the Lean-only list of §2, with the `phi_inj` simplification (−12 to
+−24; the two evaluations $\ell(1)+\ell(-1)-2\ell(0)=-1/s$ and $\ell(1)-\ell(-1)=2m/s$ are right).
+
+### Other differences from the scout
+
+- *Complements.* The scout proposes a shorter Fourier proof of step 4(a) of Proposition N (−9 to −15 lines). Z1
+  removes the whole A3 copy because Appendix B proves the proposition (`prop:B-A8b`); Z1 stands.
+- *N3.* The two wordings agree; either can be used.
+- *Weak iterated-logarithm bound.* Same conclusion as my R3 of §2: rejected.
+
+### Final recommended package for Theorem 3
+
+| Commit | Content | TeX lines (Thm 3 proper, l.1–568) | Pages | Lean lines |
+|---|---|---|---|---|
+| **A** (zero-Lean) | Z1–Z8 | −180 to −226; complements a further −113 to −116 | −3.2 to −4.0; complements −2.3 | 0 |
+| **B1** (route) | Astra R1: (i) through two conditional tails | 0 to −10 more | 0 to −0.2 | −450 to −600 |
+| **B2** (route) | Astra R2: one log-odds comparison, limit form | −8 to −14 more | −0.15 to −0.25 | −60 to −140 |
+| **A + B** | | **−188 to −250** (568 → 318–380), plus complements | **−3.3 to −4.4**, plus 2.3 | **−510 to −740** (`ThmM` 6561 → about 5820–6050) |
+
+Not in the package: R3 (optional), R4 and `phi_inj` (Lean-only, up to −50), unused declarations (−90, of which the
+43 lines in `PopM0` and 15 in `ScoreF1` are independent of B; `ig_variance` is inside B1's removal).
+
+**Order of work.** Commit A first; it is valid on the frozen tag by itself. B1 and B2 touch disjoint paper text
+((i) Steps 2–4; (ii) and (iii) Step 2) and disjoint Lean modules (`PostP`/`PartI`; `PartII`/`PartIII`), so each can
+be dropped without the other. If B1 is approved before the write wave, write (i) directly in the tail form to avoid
+writing Steps 2–4 twice, but keep it as its own commit. The hand-off memo for B must give the Lean pod the
+template (`good_cond`), the two tail lemmas and the list of declarations whose types must not change
+(`tendsto_postProb_slice_hellinger_zero`, `tendsto_postModel_zero_of_not_superset`,
+`tendsto_postModel_zero_of_ssuperset`, `thm_mis_partI_of_partII`, `thm_mis_partII`, `thm_mis_partIII`).
