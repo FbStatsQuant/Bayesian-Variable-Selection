@@ -242,7 +242,7 @@ lemma dotSelf_eq_sum_sq {ι : Type*} [Fintype ι] (v : ι → ℝ) : v ⬝ᵥ v 
   simp only [dotProduct, sq]
 
 lemma isEmpty_coe_empty (p : ℕ) : IsEmpty (↥(∅ : Finset (Fin p))) :=
-  ⟨fun x => by simpa using x.2⟩
+  ⟨fun x => Finset.notMem_empty x.1 x.2⟩
 
 lemma mulVec_emptyCols {p : ℕ} (A : Matrix (Fin n) (↥(∅ : Finset (Fin p))) ℝ) (v : ↥(∅ : Finset (Fin p)) → ℝ) :
     A *ᵥ v = 0 := by
@@ -722,10 +722,8 @@ lemma WJF_nonneg (D : Data n (tr.p n)) (J : Finset (Fin (tr.p n))) : 0 ≤ WJF D
 
 lemma WTF_empty (D : Data n (tr.p n)) : WTF D ∅ = 0 := by
   unfold WTF
-  haveI : IsEmpty (Fin (∅ : Finset (Fin (tr.p n))).card) := by
-    rw [Finset.card_empty]
-    infer_instance
-  simp [dotProduct]
+  simp only [dotProduct, Finset.card_empty]
+  exact Fintype.sum_empty _
 
 end Prob
 

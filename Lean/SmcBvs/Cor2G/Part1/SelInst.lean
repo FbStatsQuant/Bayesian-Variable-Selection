@@ -107,8 +107,9 @@ lemma NN_pos (hn : 2 ≤ n) : 0 < P1Sel.NN n := by
   unfold P1Sel.NN; linarith
 
 lemma retained_eq_univ {D : Data n p} (h : ∀ j, ¬ IsConstVec (xcol D j)) : retained D = Finset.univ := by
-  unfold retained
-  exact Finset.filter_true_of_mem fun j _ => h j
+  ext j
+  simp only [retained, Finset.mem_filter, Finset.mem_univ, true_and]
+  exact h j
 
 lemma pret_eq_of_allRet {D : Data n p} (h : ∀ j, ¬ IsConstVec (xcol D j)) : pret D = p := by
   unfold pret
@@ -695,7 +696,7 @@ def p1SelAtOfResid (R : SelResid pp n p S0 m μ bj varw) (hn : 2 ≤ n) (hp : 1 
   D3b := fun j hj hsj => by
     rw [wtp_eq (k := S0.card + j) hsj, wtp_eq (k := S0.card) (by omega)]
     obtain ⟨h1, h2⟩ := lem_prior_e (p := p) (s0 := S0.card) hj hsj
-    have e : (2 : ℝ) ^ (-(j : ℤ)) = (2 : ℝ)⁻¹ ^ j := by rw [zpow_neg, zpow_natCast, inv_pow]
+    have e : (2 : ℝ) ^ (-(j : ℤ)) = (2 : ℝ)⁻¹ ^ j := by rw [_root_.zpow_neg, zpow_natCast, inv_pow]
     rw [e]
     exact h1.trans h2
   D11 := fun D hD S =>

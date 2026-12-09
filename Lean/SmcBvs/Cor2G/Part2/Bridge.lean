@@ -71,7 +71,7 @@ theorem cor2g_part2_dist_fg0_uncond (πm1 π0 π1 C0 : ℝ)
   obtain ⟨hγ0, hγ1⟩ := fgγ_bounds (k := 1) (C0 := fg0C0 πm1 π0 π1 C0) hc0
   refine ⟨fgγ 1 (fg0C0 πm1 π0 π1 C0) (fg0c0 πm1 π1), hγ0, hγ1, ?_⟩
   intro sC A L cψ κbar cHref M0 _hA _hL _hcψ _hκbar hThm1 tr Q P hCP hSp hDim hSG hNC hSNR hFG0
-  have hFG := fg0_implies_fg πm1 π0 π1 C0 hπm1 hπ0 hπ1 hπsum hC0 tr Q P hCP hFG0
+  have hFG := fg0_implies_fg hπm1 hπ0 hπ1 hπsum hC0 tr Q P hCP hFG0
   have hK := transferIneqK_to_smcbvs (prop_family_fg_implies_K tr Q P 1
     (fg0C0 πm1 π0 π1 C0) (fg0c0 πm1 π1) (fgA0 C0) hCP hFG)
   exact transfer_part2_dist sC A L cψ κbar cHref M0 _ _ _ _ hThm1 tr Q P hCP hSp hDim hSG hNC hSNR hK
@@ -99,7 +99,7 @@ theorem cor2g_part2_dist_fgh_uncond (C0 : ℝ) (hC0 : 0 ≤ C0) :
   obtain ⟨hγ0, hγ1⟩ := fgγ_bounds (k := 0) (C0 := C0) zero_lt_one
   refine ⟨fgγ 0 C0 1, hγ0, hγ1, ?_⟩
   intro kH sC A L cψ κbar cHref M0 _hA _hL _hcψ _hκbar hThm1 tr Q P hCP hSp hDim hSG hNC hSNR hFGH
-  have hFG := fgh_implies_fg C0 hC0 kH tr Q P hCP hFGH
+  have hFG := fgh_implies_fg hC0 kH tr Q P hCP hFGH
   have hK := transferIneqK_to_smcbvs (prop_family_fg_implies_K tr Q P 0 C0 1 (fgA0 C0) hCP hFG)
   exact transfer_part2_dist sC A L cψ κbar cHref M0 _ _ _ _ hThm1 tr Q P hCP hSp hDim hSG hNC hSNR hK
 
@@ -174,7 +174,7 @@ theorem cor2g_part2_select_fg0_uncond (sC : ℕ) (A L cψ κbar φ Cβ πm1 π0 
   refine ⟨fun ε hε => ?_, hT.2.1, hT.2.2⟩
   obtain ⟨Kε, nε, hsel⟩ := hT.1 ε hε
   refine ⟨Kε, nε, fun tr Q P hCP hSp hs0 hDim hSG hNC hSNR hFl hFG0 => ?_⟩
-  have hFG := fg0_implies_fg πm1 π0 π1 C0 hπm1 hπ0 hπ1 hπsum hC0 tr Q P hCP hFG0
+  have hFG := fg0_implies_fg hπm1 hπ0 hπ1 hπsum hC0 tr Q P hCP hFG0
   have hK := transferIneqK_to_smcbvs (prop_family_fg_implies_K tr Q P 1
     (fg0C0 πm1 π0 π1 C0) (fg0c0 πm1 π1) (fgA0 C0) hCP hFG)
   exact hsel tr Q P hCP hSp hs0 hDim hSG hNC hSNR hFl hK
@@ -214,7 +214,7 @@ theorem cor2g_part2_select_fgh_uncond (sC : ℕ) (A L cψ κbar φ Cβ C0 : ℝ)
   refine ⟨fun ε hε => ?_, hT.2.1, hT.2.2⟩
   obtain ⟨Kε, nε, hsel⟩ := hT.1 ε hε
   refine ⟨Kε, nε, fun kH tr Q P hCP hSp hs0 hDim hSG hNC hSNR hFl hFGH => ?_⟩
-  have hFG := fgh_implies_fg C0 hC0 kH tr Q P hCP hFGH
+  have hFG := fgh_implies_fg hC0 kH tr Q P hCP hFGH
   have hK := transferIneqK_to_smcbvs (prop_family_fg_implies_K tr Q P 0 C0 1 (fgA0 C0) hCP hFG)
   exact hsel tr Q P hCP hSp hs0 hDim hSG hNC hSNR hFl hK
 
