@@ -1285,3 +1285,7 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - **Merge and Lean:** each signed CP-B merges at once, and Lean starts.
   - **Route changes:** only with agreement from both consultants on a full dossier; otherwise they wait for the owner.
 - 2026-12-08 (night). **Fable usage-limit fallback (owner):** Claude Third, then Claude Work, then Claude Personal (effort high). Switch when idle or relaunch from a handoff; every switch is logged to HQ. Non-Fable agents at their limit are escalated to HQ.
+- 2026-12-08 (night). **Lean resources opened (owner).** Opus on CT is ample.
+  - **NOTS:** raised to ≤4 jobs / 64 cores (commons, scratch only); BQTF HQ informed, and SMC drops back to 2/32 if BQTF objects.
+  - **Desktop DESKTOP-955G53S (8 cores, 32 GB; also hosts T3 and all agents):** one build at a time, ≤6 cores, low priority; no build starts below 8 GB free, and the build is killed below 4 GB free.
+  - **Owls:** unchanged (≤10 cores, ≤40 GB).
