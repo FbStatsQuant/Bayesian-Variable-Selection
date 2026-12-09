@@ -11,6 +11,10 @@ only), `lean-cor2-original` (d9f6abcb); signed `Theory_work/Dept/t3/THM3.md`; us
 - 2026-12-09 15:0x CT: branch created and pushed. Wave 1 (planning) launched: Fable lead (Thm 3 analysis + plan
   synthesis), Astra A (Cor 2 scout re-verification), Astra B (independent Thm 3 scout).
 
+- 15:2x CT: baseline build 190 pp, 0 err/undef/multi; §A.4 = pp.84–100 (Thm 3 84–94, Cor 2 94–97, notes/complements 97–100).
+  Tools: `tools/build.sh`, `tools/lockcheck.sh` (lockspans.txt pending).
+- Astra A DONE: `plan/ASTRA_COR2_RECHECK.md` — all 4 scout cuts adopted (1,3 confirmed; 2,4 with fix): −81..−98 TeX lines, −14..−22 Lean (cut 2 only).
+
 ## Step status
 1. Reduction plan: IN PROGRESS
 2. Write (2 commits: zero-Lean, then route): —
