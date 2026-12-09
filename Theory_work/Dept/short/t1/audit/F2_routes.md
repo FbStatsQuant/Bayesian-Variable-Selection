@@ -72,7 +72,7 @@ Chain (paper form). $\Rightarrow$ marks what each link delivers to the next.
 | 11 | **Assembly 3**: Theorem 1: conventions, "results used" (I-1)–(I-7), constants, support lemma, joint lemma, Steps 0–5 again, remark, table | A1 l.1–376 | 376 (6.3) |
 | 12 | Notes 3, 5, 8; Corollary 2(i) | A1 l.378–453 | 75 (1.2) |
 | 13 | Commentary (values of the constants, Propositions S and C) | A1 l.455–680 | 226 (3.8) |
-| | **Total** | | **≈ 2,170 (≈ 36 pp)**; without commentary ≈ 1,940 (≈ 32 pp) |
+| | **Total** | | **≈ 2,130 (≈ 35.5 pp)**; without commentary ≈ 1,900 (≈ 32 pp) |
 
 Where the length sits: the three assemblies (links 9–11) take **731 lines ≈ 12 pp, one third of the total**, and carry
 no estimate of their own. The mathematics is in links 4 (6 pp), 5–6 (6.7 pp) and 7–8 (2.1 pp). Working proofs:
@@ -169,10 +169,10 @@ Kinds: T = TANGENT, D = DUPLICATE, I = INLINE, B = BOOKKEEPING, W = WRITING, C =
   moves. Certainly allowed.
 - (b) *Values coarsened.* $C_{X,4}\le C_{X,3}$, so one constant $c_1:=34(3A+5)+3$ bounds both $\lVert P_Se\rVert^2/t$ and
   $x_{\lvert S\rvert}/t$. With $\Lambda:=\max\{32c_1,\,8\bar{\mathsf B},\,48/\log2\}$ in place of $C_{X,5}$: $C_{X,6}\le2\Lambda$,
-  and $C_X:=\max\{4(71+c_1+\Lambda),\,2(2b_++2\Lambda+11)\}$ can also stand for $C_{X,7}$. Ten names become six
-  ($C_{X,2}$, $c_1$, $\Lambda$, $C_X$, $C_{X,8}$, $M_X$). Each new constant dominates the one it replaces and every use
-  is an upper bound or the threshold between $\mathcal M_3$ and $\mathcal M_4$ (any value at least the maximum works). Saves
-  ≈ 13 lines. No step, event or dependence set changes; the boxed formulas and note 4 stay true word for word
+  $C_{X,7}:=2(2b_++2\Lambda+11)$ and $C_X:=\max\{4(71+c_1+\Lambda),\,C_{X,7}\}$. Ten names become seven
+  ($C_{X,2}$, $c_1$, $\Lambda$, $C_{X,7}$, $C_X$, $C_{X,8}$, $M_X$). Each new constant dominates the one it replaces and
+  every use is an upper bound or the threshold between $\mathcal M_3$ and $\mathcal M_4$ (any value at least the maximum
+  works; the bracket in Step 5 is still at least $\tfrac14$). Saves ≈ 13 lines. No step, event or dependence set changes; the boxed formulas and note 4 stay true word for word
   ($C_1=132c_H$, $C_1\le33$, $M_0\ge16C_\star^2$ do not depend on the value of $C_X$). The unprinted value of $C_\star$
   moves. I count this as bookkeeping; it waits on Q1.
 
@@ -226,17 +226,18 @@ carries it; `Contrast*.lean` (401 lines) if B5. The signed Lean statements are u
 
 | Part | Present | Target |
 |---|---|---|
-| Only Theorem 1 uses it: K0, K4–K11, K13, K15–K22 | 1,090 lines ≈ 18.2 pp | ≈ 450 lines ≈ 7.5 pp |
-| Shared tools on the path: `lem:B-score`, K1 (lemma), K2, K3, K12, K14 | ≈ 850 lines ≈ 14.2 pp | ≈ 540 lines ≈ 9.0 pp |
-| **Total** | **≈ 1,940 lines ≈ 32 pp** | **≈ 990 lines ≈ 16.5 pp** |
+| Only Theorem 1 uses it: K0, K4–K11, K13, K15–K22 | ≈ 1,140 lines ≈ 19 pp | ≈ 450 lines ≈ 7.5 pp |
+| Shared tools on the path: `lem:B-score`, K1 (lemma), K2, K3, K12, K14 | ≈ 780 lines ≈ 13 pp | ≈ 540 lines ≈ 9 pp |
+| **Total** | **≈ 1,920 lines ≈ 32 pp** | **≈ 990 lines ≈ 16.5 pp** |
 
-- With today's placement (Lemma X, Lemma T and the contraction bound stay in §A.1): §A.2 goes from 12 pp to
-  **≈ 2 pp** (≈ 110 lines: notation, constants, Steps 0–5, notes, corollary), and the part of §A.1 on Theorem 1's path
-  from ≈ 24 pp to **≈ 14.5 pp**.
-- With Q4 (those three items move to §A.2): §A.2 ≈ 7.5 pp, §A.1 on the path ≈ 9 pp, and §A.1 loses ≈ 14 pp in all
-  (A0f, the three moved items, the merged restatements).
-- About 600 of the ≈ 950 lines saved come from the assemblies (K0, K15–K18). The estimates themselves (K3, K5–K13)
-  shrink by about one fifth; they are already tight. These are estimates from line counts, not from a written draft.
+- With today's placement (Lemma X, Lemma T and the contraction bound stay in §A.1): §A.2 goes from 12 pp (8.2 pp
+  without the commentary) to **≈ 2 pp** (≈ 110 lines: notation, constants, Steps 0–5, notes, corollary), and the part
+  of §A.1 on Theorem 1's path from ≈ 24.5 pp to **≈ 14.5 pp**.
+- With Q4 (those three items move to §A.2): §A.2 ≈ 7.5 pp, §A.1 on the path ≈ 9 pp; §A.1 loses ≈ 15 pp in all (A0f,
+  the three moved items, the merged restatements).
+- About 620 of the ≈ 930 lines saved come from the assemblies and what hangs on them (K0, K15–K22). The estimates
+  themselves (K5–K14) shrink by about one fifth; they are already tight. K3 shrinks by more because its statement is
+  printed three times. All targets are estimates from line counts, not from a written draft.
 
 **Order of work.** (1) Rulings on B1 and Q1–Q4. (2) K16–K18: write the one proof of Theorem 1 from A0f; check the
 redirect list (A0h, Corollary 2G's citations of "Step 1" and the constants, Corollary 3). (3) K15, K5–K11 at the

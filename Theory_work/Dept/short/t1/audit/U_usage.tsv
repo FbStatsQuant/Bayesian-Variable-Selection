@@ -130,7 +130,7 @@ U126	A1_thm1	A1:461-467	7	6	111.08	111.19	0.111	anchor	paragraph		The values of 
 U127	A1_thm1	A1:468-495	28	27	111.19	111.66	0.467	anchor	lemma	A1:lem:super	Mass of the supersets of a model				T1-commentary-only	A1comm	A1comm=1	A1:lem:super
 U128	A1_thm1	A1:496-547	52	47	111.66	112.68	1.022	anchor	proposition	A1:prop:S	A slack of order $M$ is necessary				UNREF	-	-	A1:prop:S
 U129	A1_thm1	A1:548-549	2	1	112.68	112.70	0.022	anchor	subsubsection		Assumption A5 cannot be dropped				UNREF	-	-	A1:sec:A5
-U130	A1_thm1	A1:550-664	115	108	112.70	114.96	2.255	anchor	proposition	A1:prop:C	Exactly collinear predictors	Y			T1-only	A1core	A1core=1	A1:prop:C
+U130	A1_thm1	A1:550-664	115	108	112.70	114.96	2.255	anchor	proposition	A1:prop:C	Exactly collinear predictors				UNREF	-	-	A1:prop:C
 U131	A1_thm1	A1:665-680	16	16	114.96	114.97	0.015	anchor	paragraph		Reading, and what is not claimed.				UNREF	-	-	
 
 #TABLE	paper_files
@@ -306,7 +306,7 @@ A1:sec:slack	U125	A1_thm1:457	A1	UNREF	0	1	0	0	0	0	0	0	0	0	0	0	0	0	A1_thm1:16[A1
 A1:lem:super	U127	A1_thm1:468	A1	T1-commentary-only	0	0	1	0	0	0	0	0	0	0	0	0	0	0	A1_thm1:523[A1comm]
 A1:prop:S	U128	A1_thm1:496	A1	UNREF	0	0	0	0	0	0	0	0	0	0	0	0	0	0	
 A1:sec:A5	U129	A1_thm1:548	A1	UNREF	0	1	0	0	0	0	0	0	0	0	0	0	0	0	A1_thm1:16[A1core]
-A1:prop:C	U130	A1_thm1:550	A1	T1-only	0	1	0	0	0	0	0	0	0	0	0	0	0	0	A1_thm1:370[A1core]
+A1:prop:C	U130	A1_thm1:550	A1	UNREF	0	1	0	0	0	0	0	0	0	0	0	0	0	0	A1_thm1:370[A1core]
 
 #TABLE	dropped_edges_heuristic
 #COLS	rule(M1=from remark to theorem-like; M2=from a lemma-like unit outside A0a to an A0a Proposition)	src_unit	tgt_unit	label	at
@@ -340,6 +340,7 @@ M2	U078	U009	thm:th-select	A0h_proof_M:505
 M2	U078	U014	cor:th-many	A0h_proof_M:520
 M2	U080	U009	thm:th-select	A0h_proof_M:582
 M2	U080	U014	cor:th-many	A0h_proof_M:583
+M3	U118	U130	A1:prop:C	A1_thm1:370
 M1	U010	U009	thm:th-select	A0a_setting:133
 M1	U010	U043	prop:B-lb	A0a_setting:148
 M2	U028	U006	thm:th-dist	A0c_tools:289
@@ -370,6 +371,7 @@ M2	U078	U009	thm:th-select	A0h_proof_M:505
 M2	U078	U014	cor:th-many	A0h_proof_M:520
 M2	U080	U009	thm:th-select	A0h_proof_M:582
 M2	U080	U014	cor:th-many	A0h_proof_M:583
+M3	U118	U130	A1:prop:C	A1_thm1:370
 
 #TABLE	closure_edges_kept
 #COLS	src	src_name	tgt	tgt_name	cited_parts(raw regex; approximate)
@@ -442,12 +444,8 @@ U116	Proof of Theorem~\ref{thm:dist}	U111	A1:lem:dep
 U116	Proof of Theorem~\ref{thm:dist}	U113	A1:lem:support	
 U116	Proof of Theorem~\ref{thm:dist}	U115	A1:lem:joint	
 U118	Where each assumption is used.	U122	A1:lem:uniq	
-U118	Where each assumption is used.	U130	A1:prop:C	
 U124	Proof of Corollary~\ref{cor:many}(i)	U078	lem:B-red	
 U124	Proof of Corollary~\ref{cor:many}(i)	U111	A1:lem:dep	
-U130	A1:prop:C	U025	lem:B-score	(a)|(b)|(f)
-U130	A1:prop:C	U085	lem:B-aux-det	(a)
-U130	A1:prop:C	U122	A1:lem:uniq	
 
 #TABLE	thm1md_sections
 #COLS	start	end	lines	level	heading

@@ -109,6 +109,13 @@ m samp}_n$ are T2's to remove.
   ↔ `lem:B-score`, `-scale`, `-aux-det`, `-aux-ridge`, `-aux-mix`; `A2:weights` ↔ `lem:B-aux-prior`, `-aux-tail`
   (+ T2's cutoff items); `A2:summaries` ↔ `lem:B-post`; `A2:scalar/sampvar/isometry` ↔ `lem:B-aux-subg`,
   `prop:B-conc`(a),(c); `A2:snr/design` ↔ `lem:B-des`, `lem:B-floor`; `A2:chisq` ↔ `lem:B-aux-chi`.
+- 2026-12-08: T2's additions accepted (selection branch): A0a l.89–161 (`sec:theory-selection`, `rem:th-floor`,
+  `thm:th-select`, `cor:th-fixed`); A0d "Fixed-design selection" paragraph, `prop:B-fd`, `prop:B-fd-exp`; A0e
+  "Classes of fixed designs" and `rem:B-csel`; the matching A0b rows and A0_preliminaries roadmap sentences. Also
+  T2's: `def:B-msharp`, `prop:B-cutoff`, and (F_λ), (F_w), (BM), $J^{m samp}_n$ inside `def:B-fd`. Joint: (E), (C),
+  (ND), $m_n(t)$, `rem:th-thresholds`, and the tools in A0c, A0d, A0i before l.815. Redirects T2 lists (later
+  results): A0h l.~547–582 → main-text `thm:select`; `A4_cor2g_part1.tex` l.726, 760 → `A2:design`. T2 audits to
+  read when pushed: `t2/audit/N1_cross.md`, `t2/audit/O5_A1_misspec_branch.md`.
 
 ## Next
 1. Collect the eleven reports; lead writes `CPA_PLAN.md`: path graph, ON/OFF pages now, target map per subsection
