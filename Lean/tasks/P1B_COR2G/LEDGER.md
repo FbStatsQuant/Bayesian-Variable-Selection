@@ -59,3 +59,4 @@ Measured with `python Lean/scripts/lean_length.py --modules`.
 | Baseline | `051224fe` | 12558 | 21989 | 0 / 0 | Matches `lean-cor2g-original` (`b15a0370`) |
 | W1-T (Track T) | `27e40280` | 12804 | 22235 | +246 / +246 | W1-T Track T authored in Tools.lean; additive before cleanup; compile pending main fix |
 | W2-Ad (Track B Adapters) | `476cfc09` | 12939 | 22370 | +381 / +381 | Additive extraction of `WaveOne` into `Part1/Adapters.lean` before `Bridge.lean` deletion; compile pending main fix |
+| W1-B (Track B staging) | `ff5ca657` | 14162 | 23593 | +1604 / +1604 | Temporary staging file P1BThresholds.lean before W2-B relocation & cleanup |
