@@ -94,3 +94,20 @@ Write one Markdown file at the path given in your task. Keep it under about 300 
    them (redirect list); outright removal waits for that theorem's turn.
 5. **Reports** therefore add, per unit in the ledger: the path label and the pages (or lines) ON vs OFF.
 6. Highest-yield moves first: exact citations, merging duplicate estimates, one good event, one uniform constant.
+
+## 9. OWNER RULE, 2026-12-08 (relayed by HQ; overrides everything earlier in this file, including §6 item 4 and §8 item 6)
+**The assumptions do not change, and it must be the SAME mathematical proof, only shorter.**
+- **Keep:** the same strategy, skeleton, key ideas and main lemmas, each in the same role.
+- **Allowed ways to shorten, and no others:** cutting tangents; removing duplicated steps and estimates; inlining lemmas
+  used once; compressing bookkeeping; tighter writing.
+- **Withdrawn:** rival routes; a different good event or decomposition; a different order of the union bound; new
+  replacement proofs.
+- **Citations:** allowed only if the published result states EXACTLY a step the proof already does, with the skeleton
+  unchanged. Each such citation is listed at CP-A.
+- **Route changes** may be listed at CP-A only as options for the owner. They are not carried out, and nothing is built
+  on them.
+- **Correspondence table:** an old ↔ new table for every main step is kept; Astra and HQ check it at CP-B.
+
+Consequences for the reports: every proposed cut is tagged with its kind (TANGENT / DUPLICATE / INLINE / BOOKKEEPING /
+WRITING / EXACT-CITATION). Anything that changes an event, a decomposition, a union-bound order or replaces a proof goes
+under "Owner options" only, in a few lines, with its estimated saving.
