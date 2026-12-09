@@ -33,3 +33,8 @@ import SmcBvs.ThmD.Proof
 import SmcBvs.ThmS.Proof
 import SmcBvs.Cor2G.Statement
 import SmcBvs.Cor2G.Proof
+import SmcBvs.Cor2.Statement
+import SmcBvs.Cor2.LemmaR
+import SmcBvs.Cor2.Proof
+import SmcBvs.Cor2.NonVacuity
+import SmcBvs.Cor2.Counterexamples
