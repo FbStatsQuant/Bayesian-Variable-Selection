@@ -106,7 +106,7 @@ theorem NII.lemU_rate_min_ge (hII : NII pp hv n) {s0 : ℕ} (h1 : 1 ≤ s0) (hs 
   have hs0 : (1 : ℝ) ≤ s0 := by exact_mod_cast h1
   have hss : (s0 : ℝ) ≤ pp.s := by exact_mod_cast hs
   have hX : (s0 : ℝ) * (pp.A + 1) + 2 ≤ (pp.s : ℝ) * (pp.A + 1) + 2 := by
-    exact add_le_add_right (mul_le_mul_of_nonneg_right hss (by linarith only [hA])) 2
+    linarith only [mul_le_mul_of_nonneg_right hss (by linarith only [hA] : (0 : ℝ) ≤ pp.A + 1)]
   have hX4 : 4 ≤ (s0 : ℝ) * (pp.A + 1) + 2 := by
     have h := mul_le_mul hs0 (show (2 : ℝ) ≤ pp.A + 1 by linarith only [hA]) (by norm_num) (Nat.cast_nonneg s0)
     linarith only [h]
@@ -188,7 +188,8 @@ private lemma noise_le (hS : Stand pp hv n p S0 m) (I : P1SelAt pp hv n p S0 m �
   have hd : (T.card : ℝ) ≤ d := by
     change ((S ∪ S0).card : ℝ) ≤ (S0.card : ℝ) + js pp S0.card
     rw [union_comm, card_union_sdiff, Nat.cast_add]
-    exact add_le_add_left (Nat.cast_le.mpr hj) _
+    have hj' : (((S \ S0).card : ℕ) : ℝ) ≤ ((js pp S0.card : ℕ) : ℝ) := Nat.cast_le.mpr hj
+    linarith only [hj']
   have hT : 1 ≤ T.card := hS.s0_ge.trans (card_le_card subset_union_right)
   have hq := I.X.card_union_le_q hS.nII.condI hSm
   have hg : I.X.good (Real.log n) D := hD
@@ -206,8 +207,10 @@ private lemma noise_le (hS : Stand pp hv n p S0 m) (I : P1SelAt pp hv n p S0 m �
   have hA0 : 0 ≤ pp.A := by linarith only [hA]
   have hxd : I.X.xd T.card (Real.log n) ≤ d * (pp.A * Real.log n + 8 / 3) + Real.log n := by
     unfold RowSetting.xd
-    exact add_le_add_right ((mul_le_mul_of_nonneg_left hlog (Nat.cast_nonneg T.card)).trans
-      (mul_le_mul_of_nonneg_right hd (by positivity))) _
+    have h := (mul_le_mul_of_nonneg_left hlog (Nat.cast_nonneg T.card)).trans
+      (mul_le_mul_of_nonneg_right hd (by positivity))
+    show (T.card : ℝ) * (Real.log (5 * (p : ℝ)) + 1) + Real.log n ≤ d * (pp.A * Real.log n + 8 / 3) + Real.log n
+    linarith only [h]
   have hv0 : 0 ≤ 8 * pp.vk := by linarith only [hv.one_le_vk]
   have hv3 : pp.vk < 3 / 2 := P.vk_lt
   have hconst : 8 * pp.vk * (8 / 3) ≤ 32 := by linarith only [hv3]
@@ -462,7 +465,7 @@ lemma under_bound (hv : pp.Valid) (hS : Stand pp hv n p S0 m) (I : P1SelAt pp hv
     have hBF : I.X.BF D ∅ = 1 := by simp [RowSetting.BF, (I.X.ell_pos I.core hb S0).ne']
     calc _ ≤ ∑ J ∈ insert ∅ (I.X.Jbig 0), I.X.BF D J :=
           sum_le_sum_of_subset_of_nonneg hsub (fun J _ _ => hBF0 J)
-      _ ≤ _ := by rw [sum_insert hempty, hBF]; exact add_le_add_left (sum_BF_le hS I hD 0) _
+      _ ≤ _ := by rw [sum_insert hempty, hBF]; linarith only [sum_BF_le hS I hD 0]
   have hlarge : ∑ J ∈ A.filter (fun J => ¬ J.card ≤ js pp S0.card), I.X.BF D J ≤ I.X.UpsK (js pp S0.card) D := by
     refine le_trans ?_ (sum_BF_le hS I hD _)
     refine sum_le_sum_of_subset_of_nonneg ?_ (fun J _ _ => hBF0 J)
@@ -569,6 +572,7 @@ lemma lem3_5_tail (hv : pp.Valid) (hS : Stand pp hv n p S0 m) (I : P1SelAt pp hv
   refine le_trans (measure_mono ?_) (I.X.lemSup_c hS.nII.condI I.core (js pp S0.card) hΘ)
   intro D hD
   change Θ * rNKappa n p pp.vk < I.X.K11 * I.X.UpsK (js pp S0.card) D at hD
+  show Θ * ((toP1Par pp hv).Cq * rNKappa n p pp.vk) ^ (js pp S0.card + 1) < I.X.UpsK (js pp S0.card) D
   apply lt_of_not_ge
   intro h
   have h1 := mul_le_mul_of_nonneg_left h I.X.K11_pos.le
@@ -684,8 +688,8 @@ lemma good_bound (hv : pp.Valid) (hS : Stand pp hv n p S0 m) (I : P1SelAt pp hv 
   have hκ : (n : ℝ) ^ (-(2 : ℝ)) ≤ r := hS.nII.condI.inv_sq_le_rNKappa (one_le_two.trans hS.p_ge)
   have hq := P.Cq_pos
   have hΘ0 : 0 ≤ Θ := by linarith only [hΘ]
-  have h1 : 1 + I.X.UpsK 0 D ≤ 1 + Θ * P.Cq :=
-    add_le_add_left (hU.trans (mul_le_of_le_one_right (mul_nonneg hΘ0 hq.le) hr1)) _
+  have h1 : 1 + I.X.UpsK 0 D ≤ 1 + Θ * P.Cq := by
+    linarith only [hU.trans (mul_le_of_le_one_right (mul_nonneg hΘ0 hq.le) hr1)]
   have hs : (2 : ℝ) ^ S0.card ≤ 2 ^ pp.s := pow_le_pow_right₀ one_le_two hS.s0_le
   have hZ : Zn I D ≤ Θ * r := hT.2
   have hZ0 : 0 ≤ Zn I D := mul_nonneg I.X.K11_pos.le (I.X.UpsK_nonneg I.core _ D)
