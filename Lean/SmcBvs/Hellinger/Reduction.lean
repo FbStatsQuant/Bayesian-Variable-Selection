@@ -1,5 +1,5 @@
 import Mathlib
-import SmcBvs.Hellinger.Basic
+import SmcBvs.Hellinger.FitCent
 
 /-!
 # L-HELL: Hellinger reduction (`Theory_work/Dept/wave2/shared/L-HELL.md` v1.0; W3-DIST Lemma H, `H.md`)
@@ -284,12 +284,6 @@ end Hell
 
 section HId
 variable {n p : ℕ}
-
-/-- `(C Xʳ c)_i = ∑_j (x_ij - x̄_j) c_j`. -/
-def centMean (D : Data n p) (c : Fin p → ℝ) (i : Fin n) : ℝ := ∑ j, (xcol D j i - xbar D j) * c j
-
-/-- `μ̂ = s_y X_S θ` (fitted centred mean, response scale). -/
-def fitCent (D : Data n p) (S : Finset (Fin p)) (θ : S → ℝ) (i : Fin n) : ℝ := sy D * XSθ D S θ i
 
 lemma fitCent_eq (D : Data n p) (S : Finset (Fin p)) (θ : S → ℝ) (i : Fin n) :
     fitCent D S θ i = centMean D (betaOrig D S θ) i := by
