@@ -52,7 +52,7 @@ Measured page starts: `app:cor3` 114, `A5:norms` 115, `A5:hell` 116, `A5:post` 1
 ## 2. Candidate cuts
 
 A = zero-Lean, passes `lockcheck.sh` as it stands (proofs, prose paragraphs and unlabelled displays only; every label,
-environment body, labelled display, step head, line-initial `\emph{…}` head, item tag and lock span untouched).
+environment body, labelled display, `\emph{….}` head, item letter or tag and lock span untouched).
 A* = zero-Lean but blocked by the checker; needs the relaxation of §2.2. B = held until the Lean freeze.
 
 ### 2.1 Table
@@ -67,13 +67,13 @@ A* = zero-Lean but blocked by the checker; needs the relaxation of §2.2. B = he
 | Z6 | 396, 398–405, 423–425 | (I-b): Step 3 refers to the second display of `A5:C`(iv) instead of reprinting it; audit sentences of Steps 2, 4 | A | 6–7 | 0.1 | 0 | I16–I18 heads kept; "by A8(b)" kept | low |
 | Z7 | 436–440, 476 | (II-a): the three audit sentences after the input → half a line (keep the sentence on $n_0(M)$ and $n_{C_qM+1}$); "No lower bound independent of $n$ is used" | A | 3–4 | 0.06 | 0 | K11–K15 spans intact | none |
 | Z8 | 580–582, 590–591 | (II-b): the two closing audit sentences (keep "$C_R$ depends only on…" and the starting-index sentence) | A | 3–4 | 0.06 | 0 | K20, K22 kept | none |
-| F1 | 436–437, 448 | Citation fix, no saving: "Theorem 1, Remark 2" → the definition of $n_0(M)$ in `A1:sec:const` and remark 2 of `app:rem-thm1`, with `\ref`s (the lock list's unresolved U3); l.437 "depends on" → "is at least" | A | 0 | 0 | 0 | lock span of Step 1 intact (the fix is after it); K14 kept | none |
+| F1 | 436–437, 448 | Citation fix, no saving: "Theorem 1, Remark 2" → the definition of $n_0(M)$ in `A1:sec:const` and remark 2 of `app:rem-thm1`, with `\ref`s (the lock list's unresolved U3); l.437 "depends on" → "is at least" | **B by default**; A only if the Lean lead says it is safe (request to the manager, §7) | 0 | 0 | 0 | **touches K14** (the justification of the Step 1 implication) and the input paragraph of X03; the lock span itself does not move | Lean-sensitive: flagged, not in card A1 |
 | Z9 | 599–604, 609–625 | Reading in words: pointer paragraphs "Part I", "(II-a)", "(II-b)" to one line each; "The target" to a one-line pointer to `app:B-mis`; **delete the printed red `\todo`** (l.623–625; its three cases are printed at `B_assumptions` 511–520) | A | 8–9 | 0.14 | 0 | L47 (no keep) | none |
 | Z10 | 632–640 | "The scale of the radius in (II-a)": supports no printed sentence (no "radius" in `sections/`, B2 or App. B). Keep the head and the two criteria, drop the example | A | 5–6 | 0.09 | 0 | L47 | low |
 | Z11 | 643–672 | Remark 1: non-contraction obtained from Lemma N4(ii) at $M=\tfrac14$ (on $S=T$, $\norm\delta_2=\sqrt n\norm\delta_{\rm st}$), so the interval bound, the $v$-tail and the event bookkeeping go; keep the hypothesis check and "posterior variance → 1" (printed in B2 remark 1); drop the closing sentence (verbatim B2 213–214) | A | 10–12 | 0.18 | 0 | none (the Claim is plain text, not an environment; its constants $\tfrac14,\tfrac12$ are printed nowhere else) | medium: a re-proof with no Lean gate |
 | Z12 | 693–713 | Proof of N2: 15 → 11 (two-point bound and Gaussian total variation cited as standard, with the formula); afterword 6 → 3 | A | 6–7 | 0.1 | 0 | none | low |
-| Z13 | 730–737, 739–793 | SH: comment loses the sentence that repeats B2 230–231 and `B_assumptions` 349–350; proof 55 → 45 (Step 1 reuses the expansion of "Facts"; the three bullets of Step 2 run in). `A5:fitted`, the four step heads and the statement untouched | A | 10–12 | 0.18 | 0 | L46 label; consumers `prop:B-Cbeta`, A3 l.610 | medium: the only proof of `prop:B-Cbeta`, no Lean gate |
-| Z14 | 809–833 | N4 proof 21 → 18; afterword 4 → 2; **add** two lines for the empty target (F2, §7) | A | 2–3 | 0.06 | 0 | none | low |
+| Z13 | 730–737, 739–793 | SH: comment loses the sentence that repeats B2 230–231 and `B_assumptions` 349–350; proof 55 → 45 (Step 1 reuses the expansion of "Facts"; the three bullets of Step 2 tightened). `A5:fitted`, the eight heads (`Notation.`, `Facts.`, two steps, `Prior.`, `Determinant.`, `Fit.`, `Conclusion.`) and the statement untouched | A | 10–12 | 0.18 | 0 | L46 label; consumers `prop:B-Cbeta`, A3 l.610 | medium: the only proof of `prop:B-Cbeta`, no Lean gate |
+| Z14 | 809–833 | N4 proof 21 → 18; afterword 4 → 2. (The empty-target sentence is an addition, not a cut: option O5, §4; +2 lines if approved) | A | 4–5 | 0.07 | 0 | none | low |
 | Z15 | 854–884 | N5 proof: (d) 8 → 5; (e) example by citation of `prop:B-A8b`(1),(2) at $\gamma=3$ (same law); afterword 7 → 1 (it repeats B2 243–246) | A | 10–12 | 0.18 | 0 | none | low |
 | | | **Commit A, checker as is** | | **86–102** | **1.3–1.6** | **0** | | |
 | X1 | 362–370 | Delete remark `A5:conv-rem` ("not needed for (I-a)" by its title) | A* | 9 | 0.14 | 0 | label cited nowhere (paper or Lean list) | none |
@@ -95,7 +95,7 @@ restating (II-a) pointwise in $n$ as the transfer main does (R04, R05: +2 lines)
 
 X1–X3 are zero-Lean and cut text that proves nothing printed, but `stepstable.py` refuses them: X1 removes a label and
 a remark environment; X2 removes an unlabelled remark environment (the case named in the task); X3 removes four
-line-initial `\emph{…}` heads inside `A5:rem`. Justification: none is on the lock list (L47 says "none (not used by
+`\emph{….}` heads inside `A5:rem`. Justification: none is on the lock list (L47 says "none (not used by
 the Lean proof)"; the list names `A5:conv-rem` as cited by no Lean document; the size remark is unlabelled), and none
 is cited from another file. No printed number moves: `remark` has its own counter (`main.tex` l.59), and the only
 other remark in the paper, `rem:search` (`04_main_results.tex` l.790), comes before §A.5. The three pointer
@@ -104,9 +104,10 @@ posterior one would have had knowing the target support"; scout C4). Proposed fo
 checker with (i) label `A5:conv-rem`, (ii) the two remark environments by title, (iii) the four heads `Part I.`,
 `Part II, (II-a).`, `Part II, (II-b).`, `The scale of the radius in (II-a).` Everything else stays frozen.
 
-Two gaps in the checker, found by the scout (C5), for the manager: the items (a)–(f) of (II-b) Step 2 are
-`\smallskip\noindent(a) \emph{…}`, not `\item[…]`, so the skeleton does not see them although I23 locks them (add
-lock spans); and the skeleton depends on where source lines break (rule 2 of §6 guards against this).
+The two checker gaps found by the scout (C5) are closed in 1308e6e94: the checker now locks every `\emph{….}` head
+wherever it stands (44 heads) and the letters `\noindent(a)`–`(f)` of (II-b) Step 2, and it ignores line breaks. The
+plan was re-read against it: no A cut removes or reorders a head (Z13 keeps `Facts.`, `Prior.`, `Determinant.`,
+`Fit.`); only X3 needs heads to go.
 
 ### 2.3 Part 2 of the lock list as commit-B candidates
 
@@ -151,6 +152,7 @@ statement of SH repeats that of `prop:B-Cbeta` (X4). Nothing in `sections/` is r
 | O2 | Delete Lemma N2 with its proof and afterword | −33 lines (−0.55 pp), zero-Lean | B2 remark 2's last sentence is then backed by the arithmetic only, which shows what the bound cannot give, not that contraction fails; it reverses judge ruling J6-2 | keep N2 |
 | O3 | Move the proofs of the remarks out of §A.5 (to App. B beside `app:rem-cor3`, or to a supplement) | §A.5 → about 8.6 pp; the paper is not shorter unless they leave it | edits locked App. B; HQ decision | HQ's call; no gain in total pages |
 | O4 | Commit B (B1–B3) | −0.25 pp | every later Lemma A.k number shifts; Lean docstrings and CP1 cite two labels that vanish | skip unless bundled with another B change |
+| O5 | **Add the proof of B2 remark 5's empty-target sentence** ("For the empty target in (I-b), any fixed positive multiplier suffices"). A5 proves the remark for nonempty targets only (Lemma N4). The argument is not new mathematics: it is the ruled reading F-1 of the signed `COR3.md` (Part F, l.1100–1104). If $T=\emptyset$, under A8(a) and A8(b) Theorem 3(iii) gives $\Pi(\emptyset\mid\Dn)\to1$ almost surely, and $\beta=0=\bC$ on the empty model, so $\Pi\{\norm{\beta-\bC}_2>t\mid\Dn\}\le1-\Pi(\emptyset\mid\Dn)\to0$ for every $t\ge0$ | a signed sentence gets its proof in the paper | +2 lines, zero-Lean (no Lean file has the remarks); the remark then uses Theorem 3(iii), while the opening of A5 says the proofs of the four parts use (i), (ii) only, so the sentence must say that it is the remark that uses (iii) | approve; an addition, so it goes in commit A as its own hunk, named in the notes, or waits if the manager wants commit A to hold cuts only |
 
 ## 5. Headline
 
@@ -171,9 +173,9 @@ Common rules, to be pasted into every card.
    serially and bottom-up (A4, A3, A2, A1), each worker editing A5 in place inside its range only, so the base numbers
    of the cards still to run stay valid. Do not commit.
 2. Never change: any `\label`; the body of any `lemma`, `proposition` or `remark` environment; any labelled display;
-   `\subsubsection` and `\paragraph` titles; `\emph{Step …}` heads; `\item[…]` tags; any constant; any span of
-   `tools/lockspans.txt`. Every `\emph{…}` that starts a source line now must still start a source line, and no other
-   `\emph{` may come to start one (re-wrap the paragraph if the checker reports the skeleton).
+   `\subsubsection` and `\paragraph` titles; any `\emph{…}` whose text ends with a full stop (all are locked heads,
+   wherever they stand; keep each one, in order); the letters `\noindent(a)`–`(f)`; `\item[…]` tags; any constant; any
+   span of `tools/lockspans.txt`. Do not write a new `\emph{….}`. Reflowing lines is safe.
 3. Cuts only. No new claim and no new symbol unless the card says so. No "it can be shown", "clearly", "one checks",
    "it is easy to see". Each step that remains must be checkable from the text that remains, with the lemma and item
    it uses named.
@@ -185,12 +187,12 @@ Common rules, to be pasted into every card.
 
 | Card | Model | Exclusive base lines | Ids | Target |
 |---|---|---|---|---:|
-| A4 | Sonnet 5.5 | 794–884 | Z14, Z15, F2 | −12 to −15 |
+| A4 | Sonnet 5.5 | 794–884 | Z14, Z15 (O5 if approved: +2) | −14 to −17 |
 | A3 | Opus 5.5 | 714–793 | Z13 | −10 to −12 |
 | A2 | Opus 5.5 | 593–713 | Z9, Z10, Z11, Z12 (X3 if granted) | −29 to −34 (−37 to −42) |
-| A1 | Sonnet 5.5 | 1–592 | Z1–Z8, F1 (X1, X2 if granted) | −34 to −40 (−48 to −54) |
+| A1 | Sonnet 5.5 | 1–592 | Z1–Z8 (X1, X2 if granted; F1 only on the manager's word) | −34 to −40 (−48 to −54) |
 | A5 | Haiku 5.5 | none (read-only) | chores | — |
-| B | Opus 5.5 | none (patch file) | B1, B2, memo | held |
+| B | Opus 5.5 | none (patch file) | F1, B1–B3, memo | held |
 
 **Card A4 (Sonnet), l.794–884: Remarks 5 and 7.**
 - Z14, proof of `A5:N4` (809–829): shorten by about three lines without dropping a named fact (the variance of
@@ -199,15 +201,16 @@ Common rules, to be pasted into every card.
 - Afterword (830–833): keep "a fixed multiplier cannot give convergence to $0$ when the target is not empty" and one
   sentence on A8(a) (Step 3 of Section `A5:Ib` is the only use of A8(b); without it only $\hat c_{Su}\to0$, with no
   rate). Drop "No impossibility is claimed…".
-- F2: add after it two lines, from `COR3.md` Part F, F-1: if $T=\emptyset$, under A8(a) and A8(b)
-  Theorem `thm:mis`(iii) gives $\Pi(\emptyset\mid\Dn)\to1$ almost surely and $\beta=0=\bC$ on the empty model, so
+- O5, **only if the Theory manager approves it** (an addition, not a cut; its own hunk, named in the notes): after
+  the afterword, two lines from `COR3.md` Part F, F-1: if $T=\emptyset$, under A8(a) and A8(b) Theorem `thm:mis`(iii)
+  gives $\Pi(\emptyset\mid\Dn)\to1$ almost surely and $\beta=0=\bC$ on the empty model, so
   $\Pi\{\norm{\beta-\bC}_2>t\mid\Dn\}\le1-\Pi(\emptyset\mid\Dn)\to0$ for every $t\ge0$. Say that this remark, unlike the
-  proof of the corollary, uses part (iii). (B2 remark 5 prints the claim and A5 has no proof of it.)
+  proof of the corollary, uses part (iii).
 - Z15, proof of `A5:N5`: (a)–(c) as they are. (d): keep the example and the identities
   $\E(y\mid x)$, $u$, $\sigC^2=1$, $\Sigma=I_3$, $\E(u^2\mid x)$, and the parity argument in one sentence; target five
   lines. (e): keep the first sentence (diagonal finite iff $\E(x_j^2u^2)<\infty$; off-diagonal by Cauchy–Schwarz) and
-  add the clause "the same argument on $S$ gives $\Xi_S$ finite iff $\E(x_j^2u^2)<\infty$ for $j\in S$" (B2 remark 7
-  speaks of $j\in S$; scout C6);
+  add, in the proof only, the clause "the same argument on $S$ gives $\Xi_S$ finite iff $\E(x_j^2u^2)<\infty$ for
+  $j\in S$" (B2 remark 7 speaks of $j\in S$, the statement of (e) of $\Cc$; scout C6; name the clause in the notes);
   replace the example by "Proposition `prop:B-A8b`(1),(2) with $\gamma=3$ is a law with A8(a) and without A8(b)"
   after checking that its law is the one printed here ($x_1\sim t_3$, $x_2\sim\Normal(0,1)$, $y=\varsigma\abs{x_1}$).
 - Afterword (878–884): one sentence: "Location and rate, not coverage" states what is proved, (I-a) and (I-b), and
@@ -215,15 +218,16 @@ Common rules, to be pasted into every card.
 - Check: `\ref{A5:N5}` at l.882 disappears with the parenthesis; no other reference to these lines exists.
 
 **Card A3 (Opus), l.714–793: Remark 4 and Proposition SH.**
-- Statement 717–728 and `A5:fitted` untouched. Heads `\emph{Notation.}`, `\emph{Step 1 (the fitted part).}`,
-  `\emph{Step 2 (the odds against the empty model).}`, `\emph{Conclusion.}` stay at line starts.
+- Statement 717–728 and `A5:fitted` untouched. The eight heads `\emph{Notation.}`, `\emph{Facts.}`,
+  `\emph{Step 1 (the fitted part).}`, `\emph{Step 2 (the odds against the empty model).}`, `\emph{Prior.}`,
+  `\emph{Determinant.}`, `\emph{Fit.}`, `\emph{Conclusion.}` stay, in this order.
 - Comment 730–737: keep (i) the diverging-multiplier sentence with its parenthesis, (ii) "the first bullet holds for
   every $c<1$ … the constant $C$ of (II-a) cannot be below $1$" **with** its parenthesis (it is the proof of B2
   remark 4's last claim). Drop the final sentence (printed at B2 230–231 and `B_assumptions` 349–350).
 - Proof: target 45 lines from 55. Allowed: state the expansion
   $\norm{PY_c}^2=\beta_n^2\norm{a_1}^2+2\beta_n\norm{a_1}h_1^\top\varepsilon+\norm{P\varepsilon}^2$ once, for a projection $P$
-  with $Pa_1=a_1$, and use it for $\AfiveCen$ in "Facts" and for $P_S$ in Step 1; run the three bullets of Step 2 into
-  prose. Keep every numerical fact: the prior ratio $\tfrac13$, the eigenvalues $n-1$ and $(n-1)(1\pm r_{12})$, the
+  with $Pa_1=a_1$, and use it for $\AfiveCen$ in "Facts" and for $P_S$ in Step 1; tighten the three bullets of Step 2
+  (their heads stay). Keep every numerical fact: the prior ratio $\tfrac13$, the eigenvalues $n-1$ and $(n-1)(1\pm r_{12})$, the
   bound $-\tfrac{k'}2\log\tfrac{n+1}2$, $Q_S\ge(n-1)(1-t_S)$ from Lemma `A5:Q`, $-\log(1-u')\le u'+u'^2$ on $[0,\tfrac12]$,
   $\nu t_S=\tfrac12C_\beta^2\ell_n(1+o_P(1))$, the final display and $C_\beta^2/2<1\le k'$.
 - Extra acceptance: the notes list, for each sentence of `prop:B-Cbeta` (`B_assumptions` 334–342) and of B2 remark 4,
@@ -231,7 +235,10 @@ Common rules, to be pasted into every card.
 
 **Card A2 (Opus), l.593–713: reading in words, Remarks 3, 1, 2.**
 - Z9. "Headline and fitted intercept": keep, at most five lines. "Scope": unchanged (locked citation of `A3:R`(a)).
-  "Part I", "Part II, (II-a)", "Part II, (II-b)": one line each, head kept (or delete with X3). "The target": head,
+  "Part I", "Part II, (II-a)", "Part II, (II-b)": one line each, head kept (or delete with X3). These lines must not
+  quote `\inwords`: the phrases now quoted ("settles on", "the posterior one would have had knowing the target
+  support", "concentrates on models with at most…") are not in the current text (M 425–432). Name the item and the
+  step instead, e.g. "(I-a) and (I-b); A8(b) is the finite variance of the products $x_j\epsC$". "The target": head,
   then one sentence: under A1, $\bC=\bstar_{\Cc}+\eta$ (Appendix `app:B-mis`); this is not used in the proof. Delete the
   `\todo` and the letter $\gamma$.
 - Z10. Radius paragraph: keep the head, the formula of the radius and the two criteria (three lines); drop the
@@ -268,11 +275,13 @@ Common rules, to be pasted into every card.
 - Z5 (356–360), Z6 (396; 398–405: "By `A5:exact`, Lemma `A5:C`(iv) applies with $b^\circ=\bC_S$ and the residuals
   $u_i$. In its second display the last two terms are $O(1/n)$ on $\mathcal O_0$, because … (Lemma `A5:SL`(a), (e)).
   For the first, …"; 423–425), Z7 (436–440: keep "Here $n_0(M)$ is the threshold … $C_q$ computed at $s_{\Cc}$" and
-  "the posterior probability in the display is read as $1$ … (Section `A5:conv`)"; 476), Z8 (580–582, 590–591).
-- F1 (448): write "(by the definition of $n_0(M)$ in Section `A1:sec:const`, applied to the candidate problem through
-  Corollary `cor:many`(i); see also remark 2 in Appendix `app:rem-thm1`)"; the words before it are a lock span and do
-  not move. At l.437 write "is at least" for "depends on" (the statement of Theorem 1 says only "depends on"; the
-  definition, `A1_thm1.tex` l.348, gives the inequality). Check that `A1:sec:const` exists before citing it.
+  "the posterior probability in the display is read as $1$ … (Section `A5:conv`)", word for word; 476), Z8 (580–582;
+  590–591: delete the whole sentence "Only $\delta_n\to0$ … total-variation line", whose second half is wrong: the
+  total-variation line does not use the rate).
+- F1 is **not** in this card. l.436–437 (the sentence on $n_0(M)$) and l.447–450 (Step 1) stay byte-identical. If the
+  manager reports that the Lean lead cleared it, the text is: at l.448 "(by the definition of $n_0(M)$ in Section
+  `A1:sec:const`, applied to the candidate problem through Corollary `cor:many`(i); see also remark 2 in Appendix
+  `app:rem-thm1`)", and at l.437 "is at least" for "depends on".
 - Do not touch: Step 2 of (II-b) l.516–579 apart from Z8; the paragraphs "Constants." and "Where the hypotheses
   enter." (CP1 D-C3-12 cites the latter).
 - X1, X2 only if the manager says the relaxation is in the checker.
@@ -280,11 +289,12 @@ Common rules, to be pasted into every card.
 **Card A5 (Haiku), after the four cards.** Run `tools/lockcheck.sh` and `tools/build.sh`; report pages, errors,
 undefined, multiply-defined and the page of each `A5:*` label against the baseline in §1; `grep -n '\\todo'` in A5
 (expect none); list every `\ref`/`\eqref` in A5 whose target is outside A5 and confirm that it resolves
-(new ones: `A0t:ridgefit`, `prop:B-A8b`, `app:rem-thm1`, `A1:sec:const`, `app:B-mis`); confirm `git status` shows only A5 and the pod
+(new ones: `A0t:ridgefit`, `prop:B-A8b`, `app:B-mis`; with F1 also `app:rem-thm1`, `A1:sec:const`); confirm `git status` shows only A5 and the pod
 folder.
 
 **Card B (Opus), held; no edit of A5.** Write `commitB/B_PATCH.diff` against the commit-A text and
-`commitB/LEAN_MEMO.md`. Patch: B1 (PZ as a step of the proof of HL, with its two-line Cauchy–Schwarz proof in place;
+`commitB/LEAN_MEMO.md`. Patch: F1 as its own hunk (text in card A1; the memo quotes K14 and CP1 D-C3-12 beside it,
+so the Lean lead can clear it early), B1 (PZ as a step of the proof of HL, with its two-line Cauchy–Schwarz proof in place;
 Lemma `A5:PZ` removed), B2 (the statement and proof of SB become the first paragraph of the proof of ID, with
 $t_0$, $p_0$, $\lambda_\Gamma$, $\rho_0$ defined there) and B3 (ID stated as "for every $\epsilon>0$ there is
 $\eta(\epsilon)>0$ such that …", the three bounds with the intercept kept; $\eta_0$, $K_0$ move into the proof, and
@@ -296,18 +306,21 @@ adopted". The patch is applied only after the Lean lead announces the freeze and
 
 ## 7. Flags on locked items
 
-- **F1 (citation).** A5 l.448 cites "Theorem 1, Remark 2" with no `\ref`; the Lean lock list could not trace it (U3).
-  It is remark 2 of `app:rem-thm1` (B2 l.14–17). The inequality $n_0(M)\ge n_{C_qM+1}$ itself comes from the definition
-  of $n_0(M)$ (`A1_thm1.tex` l.348, `A1:sec:const`); the statement of Theorem 1 says only "depends on". Fixed in card
-  A1, outside the lock span. The fix cites a label of A1, which Pod 2 keeps (`B_assumptions` quotes it).
-- **F2 (a signed sentence without a proof in A5).** B2 remark 5 prints "For the empty target in (I-b), any fixed
-  positive multiplier suffices". Lemma N4 covers nonempty targets only; the proof is in `COR3.md` Part F (F-1) and not
-  in A5, and it uses Theorem 3(iii), which the proof of the corollary does not use. Card A4 adds it (+2 lines).
-- **F3 (visible TODO).** A5 l.623–625 prints a red "[TODO: port the three structured cases…]" in the PDF. The cases
-  are printed at `B_assumptions` 511–520; card A2 deletes the TODO. The same paragraph writes $\gamma$ for the vector
-  the paper calls $\eta$.
-- New read-only dependencies of A5 after commit A: `A0t:ridgefit` (§A.1; already frozen for Pod 3), `A1:sec:const`
-  (A1; Pod 2 keeps the label), `prop:B-A8b`, `app:rem-thm1`, `app:B-mis` (locked files). The citations of `A3:M0`(a),(b), `A3:R`(a), `eq:cor2i`, `lem:B-score`,
+### 7.1 The scout's flags: where each fix goes
+
+| Flag | Finding | Fix | Goes in |
+|---|---|---|---|
+| Printed TODO (scout C1) | A5 l.623–625 prints a red "[TODO: port the three structured cases…]". The cases are printed at `B_assumptions` 511–520. The paragraph also writes $\gamma$ for the paper's $\eta$ | delete the TODO; "The target" becomes a one-line pointer | **commit A**, card A2 (Z9) |
+| Empty target (C3) | B2 remark 5 prints "For the empty target in (I-b), any fixed positive multiplier suffices". A5 proves the remark for nonempty targets only. No new argument is needed: the proof is the ruled reading F-1 of the signed `COR3.md` (l.1100–1104; the scout missed it), and it uses Theorem 3(iii) | add two lines after Lemma N4 | an addition, not a cut: **option O5 for the Theory manager**; if approved, commit A, card A4, own hunk |
+| U3 pointer (C2) | A5 l.448 cites "Theorem 1, Remark 2" with no `\ref`. It is remark 2 of `app:rem-thm1`. The inequality $n_0(M)\ge n_{C_qM+1}$ comes from the definition of $n_0(M)$ (`A1:sec:const`, `A1_thm1.tex` l.348); Theorem 1 and l.436–437 say only "depends on" | new parenthesis at l.448; "is at least" at l.437 | **Lean-sensitive: it rewords the justification of K14 and the input paragraph (X03), which CP1 D-C3-12 quotes. Default commit B. Request to the manager:** ask the Lean lead; if cleared, it moves to commit A as its own hunk. Until then l.436–437 and l.447–450 do not change |
+| Stale reading (C4) | The pointer paragraphs "Part I", "(II-a)", "(II-b)" quote phrases that `\inwords` (M 425–432) no longer has | one line each, naming items and steps, no quotation | **commit A**, card A2 (Z9). Deleting them with their heads (X3) is a **request to the manager** (checker allowlist) |
+| N5(e) (C6) | The statement of (e) is about $\Xi_{\Cc}$; B2 remark 7 speaks of $j\in S$. The same argument gives the claim on $S$ | one clause in the proof of (e); the statement (a frozen environment) does not change | **commit A**, card A4 (Z15); wording, named in the notes |
+| (II-b) Step 3 (C7) | l.590–591 says the rate $\OP(r_n)$ "is used in the total-variation line". It is not; the line holds on every data set and the rate is only quoted | delete the sentence (audit prose). The starting-index sentence before it (K20, I24) stays | **commit A**, card A1 (Z8) |
+
+### 7.2 Other flags
+- New read-only dependencies of A5 after commit A: `A0t:ridgefit` (§A.1; already frozen for Pod 3), `prop:B-A8b`,
+  `app:B-mis` (locked files). With F1, also `app:rem-thm1` and `A1:sec:const` (A1; Pod 2 keeps the label, which
+  `B_assumptions` quotes). The citations of `A3:M0`(a),(b), `A3:R`(a), `eq:cor2i`, `lem:B-score`,
   `lem:B-hell`(a), `lem:B-des`, `T1s:null` are unchanged.
 - Z11 and Z13 re-word proofs that no Lean file checks. Their gate is the non-author Fable read; ask it to recompute
   the numbers of Z11 and to re-derive the final display of SH.
@@ -322,10 +335,11 @@ Lean-mirrored; keep N2; delete the printed TODO; fix the U3 pointer; add the emp
 environments and the same heads are the checker-blocked cuts. The scout re-derived the constants of (I-b), (II-a),
 $C_R$, SH, N4 and N5(b) and found no error.
 
-**Adopted from the scout** (already in the tables and cards above): the definition in `A1:sec:const` as the source
-of $n_0(M)\ge n_{C_qM+1}$, and "is at least" at l.437 (C2); that the empty-target proof uses Theorem 3(iii) (C3);
-the $j\in S$ clause in N5(e) (C6); l.140 and the classical-tools paragraph (its Z3, Z4); the stale phrases of the
-reading as a reason for X3 (C4); the two checker gaps (C5); ID without $\eta_0$, $K_0$ as B3 (its L4).
+**Adopted from the scout** (already in the tables and cards above; the place of each fix is in §7.1): the definition
+in `A1:sec:const` as the source of $n_0(M)\ge n_{C_qM+1}$, and "is at least" at l.437 (C2; held as Lean-sensitive);
+that the empty-target proof uses Theorem 3(iii) (C3; option O5); the $j\in S$ clause in N5(e) (C6); the wrong half of
+the last sentence of (II-b) Step 3 (C7); l.140 and the classical-tools paragraph (its Z3, Z4); the stale phrases of
+the reading (C4); the two checker gaps (C5, now closed); ID without $\eta_0$, $K_0$ as B3 (its L4).
 
 **Differences, with my ruling.**
 | Point | Scout | This plan | Ruling |
