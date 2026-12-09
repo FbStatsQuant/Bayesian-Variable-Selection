@@ -1,0 +1,169 @@
+% R0_frame.tex -- DRAFT for commit 2 (PLAN.md R0). New subsubsection of Section A.1, to be \input after A0e_design.tex.
+% One fixed-design frame for Theorems 1 and 2: setting and contrast coordinates, the joint posterior, comparisons (F1),
+% the noise event (F2), the evidence lower bound and the testing inequality (F3). Label prefix A0r:.
+% Notation is that of A2_thm2.tex Part C (y_c, e_c, mu_c, X_{c,S}, Q^c_S, b, ell, nu, N) and of A0t_tools.tex.
+% It replaces: A1_thm1.tex "Fixed designs", the Notation of lem:B-aux-core and its Step 3; A2_thm2.tex "Setting of
+% Part C" (frame part), "Contrast coordinates", (C.1)-(C.4), Lemma A2:sizetail, Lemma A2:sagainst(a).
+% Macros: those of A0e_design.tex / A1_thm1.tex (\norm, \abs, \lmin, \set, \one, \R, \E, \P, \IG, \Normal).
+
+\subsubsection{Fixed designs with unit Gaussian noise}\label{A0r:sec}
+
+On the design event the proofs of Theorems~\ref{thm:dist} and~\ref{thm:select} condition on the design. This section
+gives, once, what they use about a posterior computed from a fixed design and Gaussian noise.
+
+\paragraph{Setting.} Let $n\ge3$, $A\ge1$ and $2\le p\le n^A$. A \emph{fixed design} is a pair $(X,\theta^*)$ with
+$X\in\R^{n\times p}$, $CX=X$, $\norm{X_j}^2=N:=n-1$ for every $j$, and $\theta^*\in\R^p$. Put $\Sz:=\supp\theta^*$,
+$\sz:=\abs\Sz$, $\mu:=X\theta^*$, $G_T:=X_T^\top X_T$, $K:=\min(p,\lfloor n/2\rfloor)$, $\Om:=\{S\subseteq\set p:\abs S\le K\}$, and
+assume $\sz\le K$. The data are $(X,\yr)$ with $\yr=\alpha^*\one+X\theta^*+e$ and $e\sim\P_e:=\Normal_n(0,I_n)$, with expectation
+$\E_e$. The standardised design of $X$ is $X$, with all $p$ columns retained, and by Lemma~\ref{A2:invariance} the
+posterior does not depend on $\alpha^*$. The posterior $\Pi=\Pi_{X,\theta^*,e}$ of a draw $(S,\theta_S,v)$ on the response
+scale (Lemma~\ref{A0t:condlaw}(b)) is defined when $C\yr\ne0$; the event $\{C\yr=0\}$ is $\P_e$-null, because $Ce$ has a
+non-degenerate Gaussian law on $\one^\perp$. The standing notation is that of Section~\ref{sec:B-posttools}:
+$\nu=a_0+n/2$, $H_S$, $D_S$, $w(k)$; and $h_0:=a_0+\tfrac12$.
+
+\paragraph{Contrast coordinates.} Fix $U\in\R^{n\times N}$ with $U^\top U=I_N$ and $UU^\top=C$, and put $X_c:=U^\top X$,
+$y_c:=U^\top\yr$, $e_c:=U^\top e\sim\Normal_N(0,I_N)$, $\mu_c:=X_c\theta^*$. Since $CX=X$:
+$X_{c,S}^\top X_{c,S}=G_S$, $y_c=\mu_c+e_c$, $\norm{y_c}^2=Ns_y^2$, $\norm{\mu_c}=\norm\mu$,
+$\norm{X_{c,S}\theta-\mu_c}=\norm{X_S\theta-\mu}$, and $\mu_c$ lies in the column space of $X_{c,\Sz}$. For $S\subseteq\set p$ let
+$P_S$ be the orthogonal projection of $\R^N$ onto the column space of $X_{c,S}$ ($P_\emptyset=0$),
+$\mathsf M_S:=nX_{c,S}H_S^{-1}X_{c,S}^\top$, and
+\[
+  Q^c_S:=y_c^\top(I-\mathsf M_S)y_c,\qquad b:=b_0s_y^2=b_0\norm{y_c}^2/N,\qquad \ell(S):=w(\abs S)\,D_S^{-1/2}\,(2b+Q^c_S)^{-\nu}.
+\]
+Lemmas~\ref{A2:slab} and~\ref{A2:smoother} apply with $\mathsf A=X_{c,S}$, $Y=y_c$, $a=N$. As $X_{c,S}^\top y_c=s_yX_S^\top\tilde y$,
+$Q^c_S=s_y^2Q_S$ and $2b_0+Q_S=(2b+Q^c_S)/s_y^2$; so Lemma~\ref{A2:closedform} gives $\Pi(S)=\ell(S)/\sum_{T\in\Om}\ell(T)\le\ell(S)/\ell(\Sz)$
+for $S\in\Om$. For $x\in\R^N$ and $c>0$ write $Q^c_S(x):=x^\top(I-\mathsf M_S)x$ and
+$\mathsf m_c(S;x):=\mathsf C_n(c)\,D_S^{-1/2}\{2c+Q^c_S(x)\}^{-\nu}$: this is the probability density of Lemma~\ref{A0t:mix},
+written in the basis $U$ of $\one^\perp$. Let $\mathsf f$ be the density of $\Normal_N(\mu_c,I_N)$, the law of $y_c$.
+
+\paragraph{Conditions.} For $\mathsf B\ge0$, $g_0>0$ and an integer $q\ge1$:
+\begin{itemize}[leftmargin=6.2em,labelwidth=5.7em,labelsep=0.5em,align=left]
+  \item[(E; $\mathsf B$)] \emph{energy}: $\norm\mu^2\le n\mathsf B$;
+  \item[(F; $g_0,q$)] \emph{floor on the window}: $\lmin(G_T)\ge g_0$ for every $T\subseteq\set p$ with $1\le\abs T\le\min(q,p)$.
+\end{itemize}
+Put $c_D:=g_0/(1+g_0)$ and $\mathsf r:=(1+1/g_0)/(n+1)$. Whenever (F; $g_0,q$) is assumed below, so is
+$\sz\le\min(q,K)$: then $\Sz\in\Om$ and, if $\sz\ge1$, the floor holds on $\Sz$.
+
+\begin{lemma}[The joint posterior]\label{A0r:joint}
+For $S\subseteq\set p$ and $b'>0$ let $K_{b',S}$ be the law of $(\theta,v)\in\R^S\times(0,\infty)$ with $v\sim\IG(h_0,b')$ and
+$\theta\mid v\sim\Normal(0,nv(G_S+I)^{-1})$, and let $\mathsf q_{S,\theta,v}$ be the density of
+$Q_{S,\theta,v}:=\Normal_N(X_{c,S}\theta,vI_N)$. Then $\int\mathsf q_{S,\theta,v}(x)\,K_{b',S}(d\theta,dv)=\mathsf m_{b'}(S;x)$ for
+every $x\in\R^N$, and, for every data set with $C\yr\ne0$ and every Borel set $\mathcal U$ of draws,
+\[
+  \Pi(\mathcal U)=\frac{\sum_{S\in\Om}w(\abs S)\int\mathbf 1_{\mathcal U}(S,\theta,v)\,\mathsf q_{S,\theta,v}(y_c)\,K_{b,S}(d\theta,dv)}
+  {\sum_{S\in\Om}w(\abs S)\,\mathsf m_b(S;y_c)},\qquad b=b_0\norm{y_c}^2/N .
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{The integral.} By Lemma~\ref{A2:slab} ($a=N$, $\mathsf A=X_{c,S}$, $Y=x$) the integral over $\theta$ is
+$(2\pi v)^{-N/2}D_S^{-1/2}e^{-Q^c_S(x)/(2v)}$, the function $\mathsf n_{S,v}$ of Lemma~\ref{A0t:mix}; that lemma integrates it
+against $\IG(h_0,b')$ and gives $\mathsf m_{b'}(S;x)$.
+\emph{The posterior.} By Lemma~\ref{A0t:condlaw}(a) the posterior of $(S,\vartheta_S,\tau^2)$ has density proportional to
+$w(\abs S)\,\Normal_n(\tilde y;X_S\vartheta,\tau^2I_n)\,\Normal(\vartheta;0,n\tau^2(G_S+I)^{-1})\,\IG(\tau^2;a_0,b_0)$. Both
+$\tilde y$ and $X_S\vartheta$ lie in $\one^\perp$, so $\Normal_n(\tilde y;X_S\vartheta,\tau^2I_n)=(2\pi\tau^2)^{-1/2}\,
+\Normal_N(U^\top\tilde y;X_{c,S}\vartheta,\tau^2I_N)$, and $(\tau^2)^{-1/2}\IG(\tau^2;a_0,b_0)$ is a constant times
+$\IG(\tau^2;h_0,b_0)$. Now put $(\theta,v)=(s_y\vartheta,s_y^2\tau^2)$: $U^\top\tilde y=y_c/s_y$, so
+$\Normal_N(U^\top\tilde y;X_{c,S}\vartheta,\tau^2I_N)=s_y^N\,\mathsf q_{S,\theta,v}(y_c)$, and the image of
+$\IG(h_0,b_0)\otimes\Normal(0,n\tau^2(G_S+I)^{-1})$ is $K_{b_0s_y^2,S}=K_{b,S}$. The factors dropped do not depend on
+$(S,\theta,v)$; the normalising sum is the first claim at $b'=b$.
+\end{proof}
+
+\begin{lemma}[Comparisons]\label{A0r:comp}
+For every data set with $C\yr\ne0$:
+\begin{enumerate}[label=(\alph*)]
+  \item for $S\subseteq\set p$ and $D:=S\cup\Sz$: $\ell(S)/\ell(D)\le(2p)^{\abs{D\setminus S}}(n+1)^{\abs{D\setminus S}/2}\le(2p)^{\sz}(n+1)^{\sz/2}$;
+  \item for every $S$: $Q^c_S\ge\norm{(I-P_S)y_c}^2$; if $D\supseteq\Sz$, then $(I-P_D)y_c=(I-P_D)e_c$ and
+    $Q^c_D\ge\norm{(I-P_D)e_c}^2=\norm{e_c}^2-\norm{P_De_c}^2$;
+  \item under \textup{(F; $g_0,q$)}, for $D\supseteq\Sz$ with $1\le\abs D\le q$:
+    $Q^c_D\le\norm{(I-P_D)e_c}^2+\mathsf h$, where $\mathsf h:=\mathsf r\,\norm{y_c}^2$; for $D=\emptyset$ (possible only if
+    $\sz=0$), $Q^c_\emptyset=\norm{y_c}^2=\norm{e_c}^2$ and $D_\emptyset=1$;
+  \item under \textup{(E; $\mathsf B$)} and \textup{(F; $g_0,q$)}: $\norm{\theta^*}^2\le n\mathsf B/g_0$ and
+    $Q^c_{\Sz}\le\norm{e_c}^2+\rho$, where $\rho:=(\norm\mu^2+\norm{\theta^*}^2)/n\le\bar\rho:=\mathsf B(1+1/g_0)$;
+  \item under \textup{(F; $g_0,q$)}, for disjoint $S,J\subseteq\set p$ with $\abs{S\cup J}\le q$:
+    $D_{S\cup J}/D_S\ge\{c_D(n+1)\}^{\abs J}$, and $P_{S\cup J}-P_S$ is an orthogonal projection of rank $\abs J$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $\ell(S)/\ell(D)=\frac{w(\abs S)}{w(\abs D)}\big(\frac{D_D}{D_S}\big)^{1/2}\big(\frac{2b+Q^c_D}{2b+Q^c_S}\big)^\nu$; the three factors
+are at most $(2p)^{\abs{D\setminus S}}$ (Lemma~\ref{A2:weights}(a)), $(n+1)^{\abs{D\setminus S}/2}$ (Lemma~\ref{A2:smoother}(e)) and $1$
+(Lemma~\ref{A2:smoother}(d)). (b) $\mathsf M_S\preceq P_S$ (Lemma~\ref{A2:smoother}(b)); and $(I-P_D)\mu_c=0$ for $D\supseteq\Sz$.
+(c) By Lemma~\ref{A2:smoother}(c) with $g=g_0$, $I-\mathsf M_D\preceq(I-P_D)+\big(\frac1{n+1}+\frac n{(n+1)^2g_0}\big)P_D
+\preceq(I-P_D)+\mathsf rP_D$ (the computation of Lemma~\ref{A0t:ridgefit}); apply it to $y_c$ and use~(b).
+(d) If $\sz\ge1$, $\norm\mu^2=\theta^{*\top}_{\Sz}G_{\Sz}\theta^*_{\Sz}\ge g_0\norm{\theta^*}^2$. By the minimum formula of
+Lemma~\ref{A2:slab} at $\theta=\theta^*_{\Sz}$, $Q^c_{\Sz}\le\norm{y_c-\mu_c}^2+\theta^{*\top}_{\Sz}(G_{\Sz}+I)\theta^*_{\Sz}/n=\norm{e_c}^2+\rho$.
+If $\sz=0$, then $\mu=0$, $\rho=0$ and $Q^c_\emptyset=\norm{e_c}^2$. (e) If $J\ne\emptyset$, Lemma~\ref{A2:smoother}(e) with the floor
+$g_0$ on $G_{S\cup J}$ gives $D_{S\cup J}/D_S\ge[(n+1)(1+1/g_0)^{-1}]^{\abs J}$; and $G_{S\cup J}$ is nonsingular, so
+$X_{c,S\cup J}$ has full column rank.
+\end{proof}
+
+\begin{lemma}[The noise event]\label{A0r:noise}
+For $x>0$ and an integer $\bar d\ge0$ let $\mathcal H_x(\bar d)$ be the event on which
+\begin{itemize}[leftmargin=3.2em,labelwidth=2.6em,labelsep=0.5em,align=left]
+  \item[(N1)] $\big|\norm{e_c}^2-N\big|\le2\sqrt{Nx}+2x$;
+  \item[(N2)] $\norm{P_Te_c}^2\le(3A+5)\abs T\log n+3x$ for every $T\subseteq\set p$ with $1\le\abs T\le\min(\bar d,p)$.
+\end{itemize}
+Then $\P_e\{\mathcal H_x(\bar d)^c\}\le3e^{-x}$; no condition on the design is used. Suppose moreover \textup{(E; $\mathsf B$)},
+$\sz\le\bar d$ and $2\sqrt{x/N}+\{(3A+5)\sz\log n+5x\}/N\le\frac12$. Then, on $\mathcal H_x(\bar d)$,
+\[
+  \tfrac N2\le\norm{y_c}^2\le3(\mathsf B+1)N,\qquad\text{so}\qquad b_-\le b\le b_+,\quad b_-:=\tfrac{b_0}2,\quad b_+:=3b_0(\mathsf B+1),
+  \quad\text{and}\quad\mathsf h\le\bar{\mathsf h}:=3(\mathsf B+1)(1+1/g_0).
+\]
+\end{lemma}
+
+\begin{proof}
+(N1) $\norm{e_c}^2\sim\chi^2_N$; Lemma~\ref{A2:chisq}(a) bounds the failure probability by $2e^{-x}$. (N2) For $\abs T=k$,
+$\norm{P_Te_c}^2$ is chi-square with at most $k$ degrees of freedom; by Lemma~\ref{A2:chisq}(a) at the level
+$x_k:=k(\log p+1)+x$ it exceeds $2k+3x_k\le(3A+5)k\log n+3x$ with probability at most $e^{-x_k}$ ($\log p\le A\log n$,
+$\log n\ge1$), and a union over the at most $p^k$ sets of each size gives $e^{-x}\sum_{k\ge1}e^{-k}\le0.59\,e^{-x}$.
+\emph{Scale.} By Lemma~\ref{A0r:comp}(b) with $S=D=\Sz$ and (N1), (N2) (no projection if $\sz=0$),
+$\norm{y_c}^2\ge\norm{e_c}^2-\norm{P_{\Sz}e_c}^2\ge N-2\sqrt{Nx}-(3A+5)\sz\log n-3x\ge N/2$. And
+$\norm{y_c}^2\le2\norm\mu^2+2\norm{e_c}^2\le2n\mathsf B+2(N+2\sqrt{Nx}+2x)\le3\mathsf BN+3N$, as $2n\le3N$ for $n\ge3$. Finally
+$\mathsf h=\mathsf r\norm{y_c}^2\le3(\mathsf B+1)(1+1/g_0)N/(n+1)$.
+\end{proof}
+
+\begin{lemma}[Evidence lower bound and testing inequality]\label{A0r:test}
+Assume \textup{(E; $\mathsf B$)} and \textup{(F; $g_0,q$)} (with $\sz\le\min(q,K)$), and let $0<b_-\le b_+$. Put
+\[
+  \kappa:=(b_+/b_-)^{h_0},\qquad c_{\rm den}:=\frac{b_+^{\,h_0}\,e^{-b_+-\bar\rho/2-1/2}}{\Gamma(h_0)},\qquad
+  \mathsf D_n:=\frac{\kappa^2}{c_{\rm den}}\cdot\frac{\sqrt n\,(n+1)^{\sz/2}}{w(\sz)}\ \le\ \frac{2\kappa^2}{c_{\rm den}}\sqrt n\,(2p)^{\sz}(n+1)^{\sz/2}.
+\]
+\begin{enumerate}[label=(\alph*)]
+  \item For \emph{every} $x\in\R^N$: $\mathsf m_{b_+}(\Sz;x)\ge c_{\rm den}\,D_{\Sz}^{-1/2}\,\nu^{-1/2}\,\mathsf f(x)$.
+  \item Let $\mathcal G\subseteq\R^N$ be a Borel set with $b_-\le b_0\norm x^2/N\le b_+$ for every $x\in\mathcal G$, and let $\mathcal U$ be a
+    Borel set of draws $(S,\theta,v)$ that does not depend on the data. Then
+    \[
+      \E_e\big[\mathbf 1\{y_c\in\mathcal G\}\,\Pi(\mathcal U)\big]\ \le\ \mathsf D_n\sum_{S\in\Om}w(\abs S)\int\mathbf 1_{\mathcal U}(S,\theta,v)\,
+      Q_{S,\theta,v}(\mathcal G)\,K_{b_-,S}(d\theta,dv).
+    \]
+  \item In particular, for every set $\mathcal E\subseteq\Om$ of models,
+    $\E_e[\mathbf 1\{y_c\in\mathcal G\}\,\Pi(S\in\mathcal E)]\le\mathsf D_n\sum_{S\in\mathcal E}w(\abs S)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Put $\mathsf x:=b_++(\norm{x-\mu_c}^2+\rho)/2$. By Lemma~\ref{A0r:comp}(d), applied to the data vector $x$,
+$2b_++Q^c_{\Sz}(x)\le2\mathsf x$, so $\mathsf m_{b_+}(\Sz;x)\ge\mathsf C_n(b_+)D_{\Sz}^{-1/2}(2\mathsf x)^{-\nu}$. With
+$\mathsf C_n(b_+)=2^\nu\Gamma(\nu)b_+^{h_0}/\{(2\pi)^{N/2}\Gamma(h_0)\}$ and $\mathsf f(x)=(2\pi)^{-N/2}e^{-\mathsf x}e^{b_++\rho/2}$,
+\[
+  \frac{\mathsf m_{b_+}(\Sz;x)}{\mathsf f(x)}\ \ge\ \frac{b_+^{\,h_0}e^{-b_+-\rho/2}}{\Gamma(h_0)}\,D_{\Sz}^{-1/2}\;\Gamma(\nu)\,\mathsf x^{-\nu}e^{\mathsf x}.
+\]
+The function $z\mapsto z^{-\nu}e^z$ is least at $z=\nu$, so $\Gamma(\nu)\mathsf x^{-\nu}e^{\mathsf x}\ge\Gamma(\nu)\nu^{-\nu}e^\nu$. For
+$0\le r\le\sqrt\nu$, $\nu\log(1+r/\nu)-r\ge-r^2/(2\nu)\ge-\tfrac12$, so
+$\Gamma(\nu+1)\ge\int_\nu^{\nu+\sqrt\nu}z^\nu e^{-z}dz\ge\sqrt\nu\,e^{-1/2}\nu^\nu e^{-\nu}$, that is
+$\Gamma(\nu)\nu^{-\nu}e^\nu\ge e^{-1/2}\nu^{-1/2}$. With $\rho\le\bar\rho$ this is~(a).
+\par(b) Let $y_c\in\mathcal G$, so $b\in[b_-,b_+]$. The density of $\IG(h_0,b)$ divided by that of $\IG(h_0,b')$ is
+$(b/b')^{h_0}e^{-(b-b')/v}$: at most $\kappa$ for $b'=b_-$, at least $\kappa^{-1}$ for $b'=b_+$. The law of $\theta$ given $v$ is the same
+under $K_{b,S}$ and $K_{b',S}$. Hence $K_{b,S}\le\kappa K_{b_-,S}$ as measures and $\mathsf m_b(\Sz;y_c)\ge\kappa^{-1}\mathsf m_{b_+}(\Sz;y_c)$.
+In Lemma~\ref{A0r:joint} bound the denominator below by its term $\Sz\in\Om$ and use~(a), $D_{\Sz}\le(n+1)^{\sz}$
+(Lemma~\ref{A2:smoother}(e)) and $\nu\le n$:
+\[
+  \mathbf 1\{y_c\in\mathcal G\}\,\Pi(\mathcal U)\ \le\ \mathsf D_n\sum_{S\in\Om}w(\abs S)\int\mathbf 1_{\mathcal U}(S,\theta,v)\,
+  \mathbf 1\{y_c\in\mathcal G\}\,\frac{\mathsf q_{S,\theta,v}(y_c)}{\mathsf f(y_c)}\,K_{b_-,S}(d\theta,dv).
+\]
+Both sides are Borel functions of $e_c$ (finite sums of integrals of jointly Borel functions). Take $\E_e$; $y_c$ has
+density $\mathsf f$, and neither $\mathcal U$ nor $K_{b_-,S}$ depends on $y_c$, so by Tonelli's theorem the inner expectation is
+$\int_{\mathcal G}\mathsf q_{S,\theta,v}(x)\,dx=Q_{S,\theta,v}(\mathcal G)$. The bound on $\mathsf D_n$ is Lemma~\ref{A0t:weights}(b).
+(c) is (b) with $\mathcal U=\{S\in\mathcal E\}$ and $Q_{S,\theta,v}(\mathcal G)\le1$.
+\end{proof}

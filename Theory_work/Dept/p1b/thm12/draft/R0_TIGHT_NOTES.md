@@ -1,0 +1,18 @@
+# Shared fixed-design frame
+
+The source shrinks from 169 to 78 lines, including comments and blank lines. In the same private manuscript copy, the frame occupies **2.66 → 1.30 pages**. These figures use the page number and vertical position immediately before and after the input, normalized by the manuscript text height. The four lemmas use the manuscript's ordinary type and spacing.
+
+| Statement | Wording change and use by the two cores |
+|---|---|
+| `A0r:sec` | One paragraph identifies the fixed design, response, orthonormal contrasts, projections and scores. Section A.1 supplies the definitions of the posterior matrices, weights and model space. Orthogonal contrast coordinates preserve Gram matrices and distances between centred fits and remove the intercept. Both cores have the same (E) and (F) conditions. The latter includes $s_0\le\min(q,K)$. Scores are defined for all subsets on the posterior domain, as R2 requires for unions outside the model space. |
+| `A0r:joint` | The statement gives the normalized joint measure. Integrating it over a Borel draw set gives the original formula. Its model marginal and score bound now appear here. The mixture identity still holds for every contrast vector and every positive scale. The proof identifies the factor that changes the inverse-gamma shape and the response-scale transformation. |
+| `A0r:comp` (a) | The bound uses $j=\lvert D\setminus S\rvert\le s_0$ and combines the two factors into $(2p\sqrt{n+1})^j$. R2 uses the upper bound obtained at $s_0$. |
+| (b), (c) | The projection lower bound and residual identity lead directly to the lower and upper bounds for a superset of the truth. The ridge-fit lemma supplies the upper bound with the same random $\mathsf h$. The empty superset case gives $Q^c_\emptyset=\lVert y_c\rVert^2=\lVert e_c\rVert^2$ and $D_\emptyset=1$. R2 uses these bounds in its good-event and score comparisons. |
+| (d), (e) | Part (d) retains the coefficient bound and both $\rho$ and $\bar\rho$ for the evidence calculation. When the true support is empty, both terms in $\rho$ vanish. Part (e) retains the determinant lower bound and projection rank for disjoint additions, exactly the quantities in R2's superset sum. |
+| `A0r:noise` | (N1) and (N2) run inline. The failure probability, size range, scale threshold and both scale bounds agree for every $x,\bar d$. R1 uses $x=2t$ and R2 uses $x=\log n$. The deterministic $\bar{\mathsf h}=3(\mathsf B+1)(1+1/g_0)$ bounds the random ridge remainder on the stated event. |
+| `A0r:test` (a) | The evidence lower bound keeps the same $c_{\rm den}$ and $\nu^{-1/2}$, including at zero response. The proof uses the slab minimum, the mixture density and the gamma integral over $[\nu,\nu+\sqrt\nu]$. |
+| (b), (c) | The draw-set inequality is displayed for the same data-independent Borel set and scale-restricted data event. For a model set, (c) gives its right-hand side directly. The definition and polynomial upper bound on $\mathsf D_n$ keep the two factors of $\kappa$. R1 uses (b) and the polynomial bound. R2 uses (c) for the size tail. |
+
+Both consumer sources were searched. The live references in R1 are to the setting, noise and testing lemmas. R2 also cites comparisons (a), (b), (c) and (e). All five original labels and the cited part letters are present.
+
+The build inserted each version in turn after the design results in a private copy of the appendix. The full pdfLaTeX/BibTeX build and final reference passes produced 0 errors and 0 undefined references or citations. All 14 distinct labels defined or referenced by the tight source resolve in the auxiliary file. The log reports 0 overfull boxes in the frame.
