@@ -18,7 +18,8 @@ table (append a line under "Requests").
 | C1 (Opus): import pruning LN-4 + core-tree cleanup | `Dist/LemmaX.lean`, `Dist/LemmaX/**`, `Hellinger/**`, `Scale/**`, `ThmS/FD/Frame.lean`, `ThmS/FD/Defs.lean`, new leaf files under `Dist/LemmaX/` |
 | C2 (Sonnet): Thm 2-side cleanup + gram_floor_one | `ThmS/**` except `ThmS/FD/Frame.lean`, `ThmS/FD/Defs.lean`; `Design/**` |
 | C3 (Sonnet): shared dead code, foundations | `LinAlg/**`, `Probability/**`, `Prior/**`, `Posterior/**`, `Model/**`, `Assumptions/**` |
-| O1 (Opus): O1a | `Dist/Dist1.lean`, `Dist/Dist1/**`, `Dist/Transfer.lean`, `Dist/Transfer/**`, `ThmD/**`, `SmcBvs.lean` (root), `Size/**` |
+| O1 (Opus): O1a hedge | `Dist/Dist1.lean`, `Dist/Dist1/**`, `Dist/Transfer.lean`, `Dist/Transfer/**`, new `ThmD/E2Raw.lean`, `ThmD/Proof.lean` l.141–153 only, `SmcBvs.lean` (root: Transfer import line only) |
+| wave-2 ThmD (main line) | `ThmD/Proof.lean` except O1 lines, `ThmD/Numeric.lean`, `Size/**` |
 | Step 3 sizing (Opus) | read-only |
 | lead | `Lean/tasks/SHORT/{LEDGER,COORD}.md`, `Lean/{STATUS,LOG,DECISIONS,PAPER_DELTA}.md` |
 
@@ -31,6 +32,7 @@ Never edited by anyone: `Lean/scripts/check.sh` MAINS/check logic, `Lean/tasks/S
 
 ## Requests / flags
 (append: time, who, what)
+- 2026-12-08 ~23:45, lead: OWLS IS UNUSABLE (a hold script kills every lean process); use the desktop wrapper + NOTS only.
 
 ## Item assignment (Neon)
 

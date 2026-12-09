@@ -28,8 +28,8 @@ with its own numerical witnesses, which need not equal the paper's. Recorded so 
 
 | constant | paper tex | working proof X.md | Lean | where in Lean |
 |---|---|---|---|---|
-| C_X (core constant) | 10,344 | 12,672 | `LX.Par.C = max (4·(2·C_d + 4 + C_P + Λ)) C_v` with C_d = 34, C_P = C_A′·C_d + 4, Λ = max{32 C_x, 8 C_P, 8B, 48/log 2}, C_v = 2(C_β + 6) (parameter-dependent, X.md l.39). With C_x = 34(A+1)+2, C_P = 136A+208, Λ = 8C_P when 8(M+M′) ≤ 8C_P: **C_X = 7776 + 4896A = 12,672 at A = 1**, i.e. Lean follows X.md, not the tex | `SmcBvs/Dist/LemmaX/Constants.lean:116` (via `lemmaX`, `SmcBvs/Dist/LemmaX.lean:235`) |
-| C_T (transfer constant) | 4[34(A+7)+8] | — | 4(34(A+9)+2) | `SmcBvs/Dist/Dist1.lean:94` |
+| C_X (core constant) | 10,344 | 12,672 | `LX.Par.C = max (4·(2·C_d + 4 + C_P + Λ)) C_v` with C_d = 34, C_P = C_A′·C_d + 4, Λ = max{32 C_x, 8 C_P, 8B, 48/log 2}, C_v = 2(C_β + 6) (parameter-dependent, X.md l.39). With C_x = 34(A+1)+2, C_P = 136A+208, Λ = 8C_P when 8(M+M′) ≤ 8C_P: **C_X = 7776 + 4896A = 12,672 at A = 1** (requires M+M′ ≤ C_P = 344 there, M, M′ = Lean's bounds on Σμ²/n, Σθ²/n; then C_v ≈ 8,697 < C_X), i.e. Lean follows X.md, not the tex | `SmcBvs/Dist/LemmaX/Constants.lean:116` (via `lemmaX`, `SmcBvs/Dist/LemmaX.lean:235`) |
+| C_T (transfer constant) | 4[34(A+7)+8] (= 1,120 at A=1) | — | 4(34(A+9)+2) (= 1,368 at A=1; also `Dist1/Numeric.lean` `etaSq_le`) | `SmcBvs/Dist/Dist1.lean:94` |
 | C_⋆ and the other numeric witnesses (onsets n₀, M₀, …) | as in the tex | as in X.md | Lean's own (e.g. `C_⋆² = C_X² + C_X/2 + 1 + C_T`, `Dist1.lean:96`) | `Dist/LemmaX/Constants.lean`, `ThmD/Numeric.lean` |
 
 Each witness is admissible because the statement only asserts existence; the proof structure (which lemma plays which
