@@ -1,5 +1,7 @@
 import SmcBvs.Cor3.Statement
 import SmcBvs.Cor2.NonVacuity
+import SmcBvs.Cor2.Proof
+import SmcBvs.ThmS.Consts
 
 /-!
 # Corollary 3 (`cor:coef`): non-vacuity witnesses (`Lean/CP1_cor3.md` §3)
@@ -340,5 +342,67 @@ theorem cor3_null_witness :
   obtain ⟨hA9, hSp, _, hDim, hSG, hNC, hSNR⟩ := null_target_witness
   exact ⟨hA9, hSp 0, trNull_S0, hDim, hSG, hNC, hSNR,
     fun L cψ hL hcψ c hc => cor3_window_of_global (hSG L hL) (hNC cψ hcψ) c hc⟩
+
+/-! ## The transfer witness -/
+
+private theorem cor3_nv_eps_eq {M : ℝ} (hM : 0 ≤ M) (n : ℕ) :
+    epsN M n = Real.sqrt M * rN n := by
+  unfold epsN rN
+  rw [mul_div_assoc, Real.sqrt_mul hM]
+
+open Filter in
+/-- The two law-free cutoffs of Appendix A5 (`ε_n ≤ 1/(29 L²)` and `m_M ≤ (C_q M + 1) log n`), for one `M > 0`. -/
+private theorem cor3_nv_cutoff (sC : ℕ) (A L C1 M : ℝ) (hA : 1 ≤ A) (hL : 1 ≤ L) (hpos : 0 < M) :
+    ∃ K : ℕ, ∀ n : ℕ, K ≤ n →
+      epsN M n ≤ 1 / (29 * L ^ 2) ∧
+      (mM sC C1 M : ℝ) ≤ (Cq sC A * M + 1) * Real.log n := by
+  have ht : Tendsto (fun n : ℕ => epsN M n) atTop (nhds 0) := by
+    simp only [cor3_nv_eps_eq hpos.le]
+    simpa only [mul_zero] using TS.tendsto_rN.const_mul (Real.sqrt M)
+  have hLpos : 0 < L := zero_lt_one.trans_le hL
+  have he : (0 : ℝ) < 1 / (29 * L ^ 2) := by positivity
+  obtain ⟨ne, hne⟩ := eventually_atTop.1 (ht.eventually (ge_mem_nhds he))
+  have hc : 0 < Cq sC A * M + 1 :=
+    add_pos (mul_pos (Cq_pos sC (zero_lt_one.trans_le hA).le) hpos) zero_lt_one
+  have hlog : Tendsto (fun n : ℕ => Real.log (n : ℝ)) atTop atTop :=
+    Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
+  obtain ⟨nm, hnm⟩ := eventually_atTop.1 (hlog.eventually
+    (eventually_ge_atTop ((mM sC C1 M : ℝ) / (Cq sC A * M + 1))))
+  refine ⟨max ne nm, fun n hn => ⟨hne n ((le_max_left _ _).trans hn), ?_⟩⟩
+  have h := (div_le_iff₀ hc).1 (hnm n ((le_max_right _ _).trans hn))
+  simpa only [mul_comm (Real.log (n : ℝ))] using h
+
+/-- **W-TR (non-vacuity of `cor_coef_IIa_transfer`).** All premises of `cor_coef_IIa_transfer` are jointly
+satisfiable, for `s_𝒞 = A = L = 1` and the constants `C₁`, `c_H`, `M = M₀` of Corollary 2(i) itself, by the
+omitted-predictor law `trOV` of `Cor2/NonVacuity.lean`: candidate A9′, A10, A3 (`Sparsity`, `Dimension`), the
+candidate A4 on the window `c = C_q M + 1`, `ε_n ≤ 1/(29 L²)`, `m_M ≤ (C_q M + 1) log n`, and the display of
+Corollary 2(i), all at one common sample size `n` (the maximum of the four onsets). -/
+theorem cor3_transfer_witness :
+    ∃ (C1 cH M : ℝ) (n : ℕ), 0 < C1 ∧ 0 < M ∧
+      CandGaussianResidual trOV QOV (fun n => Data n 3) PstarOV (fun _ => candProjectData cor2Emb) ∧
+      Sparsity trOV 1 ∧ Dimension trOV 1 ∧
+      SubGaussianAt trOV 1 (Cq 1 1 * M + 1) n ∧
+      epsN M n ≤ 1 / (29 * (1 : ℝ) ^ 2) ∧
+      (mM 1 C1 M : ℝ) ≤ (Cq 1 1 * M + 1) * Real.log n ∧
+      PstarOV n {ω | Exceptional (candProjectData cor2Emb ω) ∨
+          (n : ℝ) ^ (-(cH * M)) < postProb (candProjectData cor2Emb ω) (fun S θ v =>
+            epsN M n < dH trOV n (candProjectData cor2Emb ω) S θ v ∨
+            ((trOV.S0 n).card : ℝ) + C1 * M < (S.card : ℝ))}
+        ≤ ENNReal.ofReal ((n : ℝ) ^ (-(cH * M))) := by
+  obtain ⟨hA9, hSp, _, hDim, hSG, hNC, hSNR, _, _⟩ := omitted_predictor_witness
+  obtain ⟨C1, hC1, hall⟩ := cor_many_dist 1 1 1 (9 / 7) le_rfl one_pos (by norm_num)
+  obtain ⟨cH, _, M0, hM0, hM⟩ := hall 1 le_rfl
+  have hMpos : 0 < M0 := zero_lt_one.trans_le hM0
+  obtain ⟨n0, hn0⟩ := hM trOV QOV (fun n => Data n 3) PstarOV (fun _ => candProjectData cor2Emb)
+    hA9 (hSp 1 le_rfl) (hDim 1 le_rfl) (hSG 1 le_rfl) (hNC 1 one_pos) (hSNR (9 / 7) le_rfl) M0 le_rfl
+  have hc : 0 < Cq 1 1 * M0 + 1 :=
+    add_pos (mul_pos (Cq_pos 1 (by norm_num : (0 : ℝ) ≤ 1)) hMpos) zero_lt_one
+  obtain ⟨n1, hn1⟩ := cor3_window_of_global (hSG 1 le_rfl) (hNC 1 one_pos) (Cq 1 1 * M0 + 1) hc
+  obtain ⟨K, hK⟩ := cor3_nv_cutoff 1 1 1 C1 M0 le_rfl le_rfl hMpos
+  have hn : n0 ≤ max (max n0 n1) K := (le_max_left _ _).trans (le_max_left _ _)
+  have hn' : n1 ≤ max (max n0 n1) K := (le_max_right _ _).trans (le_max_left _ _)
+  have hK' : K ≤ max (max n0 n1) K := le_max_right _ _
+  exact ⟨C1, cH, M0, max (max n0 n1) K, hC1, hMpos, hA9, hSp 1 le_rfl, hDim 1 le_rfl,
+    (hn1 _ hn').1, (hK _ hK').1, (hK _ hK').2, hn0 _ hn⟩
 
 end SmcBvs
