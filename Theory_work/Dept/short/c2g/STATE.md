@@ -280,3 +280,12 @@ Part I and the correspondence table; the second Fable checks Part II and the rem
   shared branch moves before the merge to main, nothing is needed from us unless a label we cite changes.
 - Scratch worktrees used for the integration (outside the repo, can be removed): `<scratchpad>/a1short`,
   `<scratchpad>/a1base`.
+
+## CP-B SENT (2026-12-08, 23:55 CST) to the manager; final-commit ping sent to the Lean Dept.
+- Waiting for HQ's signature (with its Fable and Astra consultants), then the merge. All children are idle.
+- If HQ asks for changes: edit the units in `tex/`, have the non-author Fable of that part re-check (third Fable:
+  Part I; second Fable: Part II and remark unit), rerun `tex/build.sh new`, `mk_cpb.py`, then `integrate.py
+  <checkout of dept/theory-a1-short>` and a clean full paper build (0 undefined refs) before committing there
+  (rebased, fast-forward only; do not commit `main.pdf`).
+- Still available, not done: the conservative M1 merge and the single error sequence in §3 (about 15-25 lines);
+  Priority-2 dossiers (CP_A §9) on HQ's word.
