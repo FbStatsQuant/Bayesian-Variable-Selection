@@ -122,3 +122,6 @@ Orchestrator's own graph and audit notes: `PATH_GRAPH.md` (v0).
 - CP-A written (`CP_A.md`): floor about 20.7 pp for §A.5 (30.2 now); corollary proper about 17.8 pp (24.0 now).
   Decisions asked: D1 thresholds may be restated; D2 (SZ) from Thm 1's size clause; D3 placement of the remark
   unit. Requests to T1/T2 listed in its §8 (the large one: T2 Part C lemmas on explicit hypotheses, about -45).
+- Scaffolding (no proof text): `tex/build.sh old|new` compiles the frozen A4 files or the units listed in
+  `tex/units_new.txt` with the paper's preamble (one pdflatex pass, output in `tex/_out/`, git-ignored).
+  Baseline check: the frozen proof builds standalone at 31 pages (ledger: 30.2 page-equivalents).
