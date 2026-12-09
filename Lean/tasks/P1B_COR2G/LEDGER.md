@@ -57,3 +57,4 @@ Measured with `python Lean/scripts/lean_length.py --modules`.
 | Milestone | Commit | `Part1/**` code | `Cor2G/**` code | Delta vs `051224fe` (`Part1` / `Cor2G`) | Notes |
 |---|---|---:|---:|---|---|
 | Baseline | `051224fe` | 12558 | 21989 | 0 / 0 | Matches `lean-cor2g-original` (`b15a0370`) |
+| W1-T (Track T) | `27e40280` | 12804 | 22235 | +246 / +246 | W1-T Track T authored in Tools.lean; additive before cleanup; compile pending main fix |
