@@ -1,0 +1,197 @@
+# CHECK_F3: independent checks for CP-B (Team T1)
+
+Checker: F3 (Fable 5.2, Claude Work). I wrote none of the text checked here. One section per part; updated as each
+part is finished. Status line per part at its head.
+
+| Part | Object | Verdict |
+|---|---|---|
+| A | tex core `A0i_cited_proofs.tex` l.402–683 on its merits, at $\kappa_0=\frac12$ | **CORRECT** (no error, no gap that affects the result; one cosmetic remark) |
+| C | removal of the older misspecification branch, commit `a3d846e9` | pending |
+| B | `T1_core`, `T1_contraction` (+ `T1_alt_E2`), `T1_design`, `T1_scale_hell`, `T1_thm1` | pending |
+
+---
+
+## Part A. The tex core on its merits (`A0i_cited_proofs.tex` l.402–683)
+
+**Status: done, 2026-12-09. Verdict: CORRECT.** Every inequality was re-derived by hand from the definitions in
+`eq:B-aux-CX`, `eq:B-aux-nX`; the arithmetic was then run on 158,837 random parameter points
+($\bar s\in\{0,\dots,8\}$, $\sz\le\bar s$, $A\in[1,6]$, $\mathsf B\le50$, $\mathsf B'\le100$, $\log n\in[8,60]$,
+$M_X\log n\le t\le\sqrt n$, $2\le p\le n^A$): 0 failures. The auxiliary lemmas are taken as stated (A0i l.18–188,
+`lem:B-score`); where the core uses one, I checked that the use matches the statement.
+
+### A.1 Constants, onset and (`eq:B-aux-sandwich`) (l.408–440)
+
+| Claim | Check | Verdict |
+|---|---|---|
+| $n_X$ finite | at $t=\sqrt n$: $\eta_1\sim2n^{-1/4}$, $t\log n/(n-1)\sim n^{-1/2}\log n$, so $\eta_2\to0$ and $\mathsf u_{n,t}\to1$ | CORRECT |
+| $\eta_1+4t/(n-1)\le\eta_2$ | $\eta_2-\eta_1=(C_{X,1}C_{X,2}+4)t\log n/(n-1)$ and $(C_{X,1}C_{X,2}+4)\log n\ge4$ | CORRECT |
+| $\eta_2\le\frac1{11}$ | $(n+2a_0)/(n-1)\ge1$ gives $1/(1-\eta_2)\le\mathsf u_{n,t}\le1+\frac1{8A+2}\le\frac{11}{10}$ ($A\ge1$) | CORRECT |
+| $\mathsf c_A\mathsf u_{n,t}\le1-\frac1{8A+4}$ | $\frac{4A+1}{4A+2}\cdot\frac{8A+3}{8A+2}=\frac{8A+3}{8A+4}$ | CORRECT |
+| $\sqrt{t/n}\le1/C_{X,7}\le\frac1{22}$ | $t/n\le n^{-1/2}\le C_{X,7}^{-2}$; $C_{X,7}=2(2b_++C_{X,6}+11)\ge22$ | CORRECT |
+| $C_{X,5}t/(8n)\le1$ | $t/n\le C_{X,7}^{-2}\le(2C_{X,5})^{-2}$, so the left side is $\le1/(32C_{X,5})$ | CORRECT |
+| $C_{X,7}\ge2C_{X,6}\ge2C_{X,5}\ge22$ | $C_{X,6}=C_{X,3}+2\sqrt{2C_{X,4}C_{X,5}}+C_{X,5}$; $C_{X,5}\ge48/\log2=69.2$ | CORRECT |
+| monotone in $t$ | $\eta_1$, $\eta_2$ increase with $t$; $\mathsf u_{n,t}$ increases with $\eta_2<1$; so the conditions at $t=\sqrt n$ give them for $1\le t\le\sqrt n$ | CORRECT |
+| dependence | $C_{X,1},C_{X,3},\dots,C_{X,7},C_X$ contain no $\bar s$ (functions of $(A,\mathsf B,\mathsf B')$ and $a_0,b_0$). $C_{X,2}$, $C_{X,8}$, $M_X$ are nondecreasing in $\bar s$. $n_X$: each condition of (`eq:B-aux-nX`) and the floor $\max\{e^8,2\bar s,4(\bar{\mathsf B}+1)\}$ is harder for larger $\bar s$ ($\eta_2$ through $C_{X,2}$), so the set of admissible onsets shrinks and $n_X$ is nondecreasing in $\bar s$ | CORRECT |
+
+So "apply the lemma once at $\bar s=s$" gives the same $C_X$ as any $\bar s\le s$ and the largest $M_X$, $n_X$.
+
+### A.2 Statement and notation (l.442–470)
+
+- $\Sz\in\Om$: $\sz\le\bar s\le n/2$ and $\sz$ is an integer, so $\sz\le\lfloor n/2\rfloor$; $\sz\le p$. CORRECT.
+- $\Pi(S)\le\mathsf q(S)/\mathsf q(\Sz)$ for $S\in\Om$: `lem:B-score`(a) with $2b_0+\SSq_S=(2\hat b+\mathsf Q_S)/s_y^2$; the factor
+  $s_y^{2\bar a_n}$ is common to all models. CORRECT.
+- $t\ge M_X\log n\ge\max\{16,\log n\}$, $\log n\ge8$ ($n\ge e^8$). CORRECT.
+- $P_S\mathsf e=P_Se$, $\mathsf M^{(c)}_S\mathsf e=\mathsf M^{(c)}_Se$, $u^\top\mathsf e=u^\top e$ for $u\in\one^\perp$, and
+  $(I-\mathsf M_S)\mu\in\one^\perp$. CORRECT.
+- "the posterior probabilities below are continuous functions of $e$, hence measurable" (l.468). The claim is true
+  (off $\{\mathsf y=0\}$ the model probabilities are continuous; for the conditional probabilities of $\mathcal U_t$
+  given $S$, write the draw as at A0i l.765–767 and use that the boundaries $\{\norm{\cdot}^2=C_Xt\}$,
+  $\{\abs{\sigma^2-1}=C_X\sqrt{t/n}\}$ are null for the fixed law of $(e',\mathsf G)$), but the text gives no argument.
+  Only measurability is used, and it is proved in full where the lemma is applied (A0i l.759–769). **Cosmetic
+  remark, not a gap in the result.**
+
+### A.3 Step 1 (l.472–490): CORRECT
+
+- $\frac12\mathsf z(\phi')-\mathsf z(\vartheta^*_S)\le\mathsf z(\vartheta^*_S+\phi')\le2\mathsf z(\phi')+2\mathsf z(\vartheta^*_S)$: $\mathsf z$ is a
+  squared Euclidean norm of $(X_S\phi,\phi)$.
+- With `lem:B-aux-ridge`(a) at $c=1$, $c=2$, $c=\frac12$ and $\mathsf z(\vartheta^*_S)\le n\bar{\mathsf B}$:
+  $\mathsf e^\top(I-\mathsf M^{(1/2)}_S)\mathsf e-\bar{\mathsf B}\le\mathsf Q_S\le\mathsf e^\top(I-\mathsf M^{(2)}_S)\mathsf e+2\bar{\mathsf B}$; and
+  $\mathsf Q_{\Sz}\le\norm{\mathsf e}^2+\bar{\mathsf B}$ at $\phi=\vartheta^*_{\Sz}$ (also when $\sz=0$: both sides are
+  $\norm{\mathsf e}^2$).
+- $0\preceq\mathsf W_J\preceq P_{\Sz\cup J}$: $\mathsf M^{(2)}_{\Sz}\preceq\mathsf M^{(1/2)}_{\Sz}\preceq\mathsf M^{(1/2)}_{\Sz\cup J}\preceq P_{\Sz\cup J}$
+  (`lem:B-aux-ridge`(b)); hence eigenvalues in $[0,1]$ and range inside that of $P_{\Sz\cup J}$, rank $\le\sz+\abs J$.
+- $0\le\mathsf Q_{\Sz}-\mathsf Q_{\Sz\cup J}\le e^\top\mathsf W_Je+3\bar{\mathsf B}$: upper bound at $S=\Sz$ minus lower bound at
+  $S=\Sz\cup J$.
+
+### A.4 Step 2 (l.492–530): CORRECT
+
+| Claim | Recomputation |
+|---|---|
+| (G1) fails w.p. $\le2e^{-t}$ | $\norm{\mathsf e}^2\sim\chi^2_{n-1}$; `lem:B-aux-chi`(a) at $x=t$; $(n-1)\eta_1=2\sqrt{(n-1)t}+2t$ |
+| (G2) fails w.p. $\le0.59e^{-t}$ | dof $\le k$; $\P(\chi^2>2k+3x)\le e^{-x}$ at $x=k(\log p+1)+t$; at most $p^k$ sets; $\sum_{k\ge1}e^{-k}=1/(e-1)=0.582$ |
+| $2k+3x\le(3A+5)k\log n+3t$ | $2k+3x=k(5+3\log p)+3t$, $\log p\le A\log n$, $5\le5\log n$ |
+| (G3) fails w.p. $\le1.17e^{-t}$ | variance $\norm{(I-\mathsf M_S)\mu}^2\le\mathsf d_S$ ($0\preceq I-\mathsf M_S\preceq I$); $2e^{-x_k}$ per set, $p^k$ sets, $2e^{-t-1}\sum_{k\ge0}e^{-k}=2/(e-1)\,e^{-t}=1.164e^{-t}$ |
+| $\P_e(\mathcal G_t^c)\le4e^{-t}$ | $2+0.582+1.164=3.746$ |
+| (2a) $\norm{\mathsf e}^2\le\frac{12}{11}(n-1)$ | (G1), $\eta_1\le\frac1{11}$ |
+| (2a) $s_y^2\ge\frac12$ | (G3) at $S=\emptyset$ ($x_0=t+1$, $\mathsf d_\emptyset=\norm\mu^2$) and $2ab\le a^2+b^2$: $\norm{\mathsf y}^2\ge\norm{\mathsf e}^2-2(t+1)\ge(n-1)(1-\eta_1-\frac{4t}{n-1})\ge(n-1)(1-\eta_2)\ge\frac{10}{11}(n-1)$ |
+| (2a) $s_y^2\le3(\mathsf B+1)$ | $2n\mathsf B\le3\mathsf B(n-1)$ for $n\ge3$; $\frac{24}{11}\le3$ |
+| (2b) $\abs S\le m+\sz\le C_{X,2}t$ | $m+\sz\le3\sz+1+\{\sz(A+1)+5\}t/\log2$ (using $\log n\le t$); $3\sz+1\le(2\bar s+1)t+\bar st/\log2$ for $t\ge1$. Slack: $C_{X,2}$ has $A+2$ where $A+1$ would do |
+| (2b) $\mathsf Q_S\ge(n-1)(1-\eta_2)$ | Step 1, $\mathsf M^{(1/2)}_S\preceq P_S$, (G1), (G2) at $T=S$ ($1\le\abs S\le\min\{p,m+\sz\}$), $3t+\bar{\mathsf B}\le4t\le4t\log n$ ($\bar{\mathsf B}\le M_X\le t$) |
+| (2b) $\bar a_n/\mathsf Q_S\le\mathsf u_{n,t}/2$ | definition of $\mathsf u_{n,t}$ |
+| (2c) $\sz+j_t\le m$ | $32/\log n\le4\le3/\log2=4.33$; $j_t\le\lceil3t/\log2\rceil\le\lceil\mathsf N(t)/\log2\rceil$; $\abs S\le K$ |
+| (2c) $\abs S\log n\le34t$ | $\abs S\le\sz+1+32t/\log n$; $(\bar s+1)\log n\le2t$ ($\bar s=0$: $\log n\le t$; $\bar s\ge1$: $(A+1)\bar s\ge\bar s+1$) |
+| (2c) $\norm{P_Se}^2\le C_{X,3}t$ | (G2): $C_{X,1}\cdot34t+3t$ |
+| (2c) $x_{\abs S}\le C_{X,4}t$ | $\abs S(\log p+1)+t+1\le(A+1)\abs S\log n+2t\le\{34(A+1)+2\}t$ |
+
+### A.5 Step 3 (l.532–561): CORRECT
+
+- $2^{-m}\le2^{-\sz}(2p)^{-\sz}(n+1)^{-(\sz+2)/2}e^{-3t}$ when $m<K$: $m\ge\sz+\mathsf N(t)/\log2$ and $2^{-\mathsf N/\log2}=e^{-\mathsf N}$.
+- $\E_e\mathsf H_t\le\sum_{k>m}\binom pkw(k)\le2^{-m}$: $\mathsf y$ has density $\mathsf f>0$ on $\one^\perp$, each
+  $\mathsf m_{b_-}(S;\cdot)$ integrates to 1 (`lem:B-aux-mix`), at most $\binom pk$ models of size $k$,
+  `lem:B-aux-tail`(a) ($m\ge0$ an integer). Markov gives $\P_e(\mathcal H_1^c)\le e^{-t}$.
+- $\mathsf q(S)\le w(\abs S)\mathsf m_{b_-}(S;\mathsf y)/\mathsf C_n(b_-)$ on $\mathcal G_t$: $\hat b\ge b_-$ (2a) and the definition of
+  $\mathsf m_c$. $\mathsf q(\Sz)\ge w(\sz)(n+1)^{-\sz/2}(2\mathsf x)^{-\bar a_n}$: $\mathsf D_{\Sz}\le(n+1)^{\sz}$, $\hat b\le b_+$,
+  $\mathsf Q_{\Sz}\le\norm{\mathsf e}^2+\bar{\mathsf B}$.
+- The display: $\mathsf f(\mathsf y)/\mathsf C_n(b_-)\cdot(2\mathsf x)^{\bar a_n}
+  =\Gamma(a_0+\frac12)b_-^{-(a_0+1/2)}\,\mathsf x^{\bar a_n}e^{-\norm{\mathsf e}^2/2}/\Gamma(\bar a_n)$: the powers of $2$ and of
+  $2\pi$ cancel exactly. Recomputed.
+- $\mathsf x^a/\Gamma(a)\le a\,e^{\mathsf x}$: $\Gamma(a+1)\ge a^ae^{-a}$; $e^a(\mathsf x/a)^a=\exp\{a+a\log(\mathsf x/a)\}\le e^{\mathsf x}$.
+  With $\mathsf x=b_++\bar{\mathsf B}/2+\norm{\mathsf e}^2/2$ the factor $e^{\norm{\mathsf e}^2/2}$ cancels against $\mathsf f$.
+- $(n+1)^{\sz/2}\mathsf H_t/w(\sz)\le2(n+1)^{-1}e^{-2t}$ on $\mathcal H_1$: `lem:B-aux-tail`(b) and the bound on $2^{-m}$
+  (the product is $2\cdot2^{-\sz}(n+1)^{-1}e^{-2t}$). $\bar a_n\le n+1$.
+- $c_\sharp=2\Gamma(0.51)\,(0.005)^{-0.51}=51.845<52$. **The margin is 0.3%: the value depends on $a_0=b_0=0.01$
+  exactly.** $t\ge5+\bar{\mathsf B}\ge\log52+b_++\bar{\mathsf B}/2$: $\log52=3.951$, $b_+=0.03(\mathsf B+1)$, and
+  $1.019+\bar{\mathsf B}/2-0.03\mathsf B\ge0$.
+
+### A.6 Step 4 (l.563–609): CORRECT
+
+- $\mathsf q(S)\le(2p)^{\sz}(n+1)^{\sz/2}\mathsf q(S^+)$: `lem:B-aux-prior`(a) with $\abs{S^+}-\abs S\le\sz$;
+  `lem:B-aux-det`(b); $\mathsf Q_{S^+}\le\mathsf Q_S$. At most $2^{\sz}$ sets $S$ per $S^+$. $\abs J>j_t$ because
+  $\abs J\ge\abs S-\sz$. So $\Pi(\mathcal M_2)\le\mathsf A_n\mathsf Y_t$ on every data set with $\mathsf y\ne0$.
+- $(1+x)^{\bar a_n}\le e^{\bar a_nx}$ with $x=(\mathsf Q_{\Sz}-\mathsf Q_S)/(2\hat b+\mathsf Q_S)\ge0$, then (2b) and Step 1.
+- Gaussian chaos: $\mathsf c_A\mathsf u_{n,t}\mathsf W_J$ has at most $\sz+j$ nonzero eigenvalues, each
+  $\le1-\frac1{8A+4}$; each factor $(1-\lambda)^{-1/2}\le(8A+4)^{1/2}$; $e^{\mathsf c_A\mathsf u_{n,t}3\bar{\mathsf B}/2}\le e^{3\bar{\mathsf B}/2}$.
+- Jensen with (ND; $c_D,m$): the range $j_t<j\le\min\{m,p-\sz\}$ is inside $1\le j\le\min(m,p-\sz)$.
+- `lem:B-aux-tail`(c) raised to the power $\mathsf c_A<1$: $\le2(j+1)^{\sz}$; $\binom{p-\sz}j^{1-\mathsf c_A}\le n^{A(1-\mathsf c_A)j}$.
+- $A(1-\mathsf c_A)-\mathsf c_A/2=\frac{A}{4A+2}-\frac{4A+1}{2(4A+2)}=-\frac14$. $c_D^{-\mathsf c_Aj/2}\le c_D^{-j/2}$ ($c_D\le1$).
+- $\mathsf v_n\le e^{-\bar s}n^{-1/8}$ (`eq:B-aux-nX`), $(j+1)^{\sz}\le e^{\bar sj}$, $n^{-1/8}\le e^{-1}\le\frac12$:
+  $\sum_{j>j_t}\le2n^{-(j_t+1)/8}\le2e^{-4t}$ because $(j_t+1)\log n>32t$.
+- $\mathsf A_n=4^{\sz}p^{\sz}(n+1)^{\sz/2}\le4^{\bar s}n^{(A+1)\bar s}\le4^{\bar s}e^t$.
+- Markov at power $\mathsf c_A$: $(4^{\bar s}e^{2t})^{\mathsf c_A}\le4^{\bar s}e^{2t}$ (base $\ge1$), times
+  $4e^{3\bar{\mathsf B}/2}(8A+4)^{\bar s/2}e^{-4t}$, equals $C_{X,8}e^{-2t}\le e^{-t}$ ($t\ge\log C_{X,8}$).
+
+### A.7 Step 5 (l.611–634): CORRECT
+
+- Expansion of $\mathsf Q_S$; (G3) with $\abs S\le m$ (2c); $\mathsf e^\top(I-\mathsf M_S)\mathsf e\ge\norm{\mathsf e}^2-\norm{P_Se}^2$.
+- The bracket: $2\sqrt{2C_{X,4}/C_{X,5}}\le\frac12$ ($C_{X,5}\ge32C_{X,4}$), $C_{X,3}/C_{X,5}\le\frac18$,
+  $\bar{\mathsf B}/C_{X,5}\le\frac18$; so it is $\ge\frac14$. The term $\bar{\mathsf B}\le\mathsf d_S\bar{\mathsf B}/C_{X,5}$ uses
+  $\mathsf d_S>C_{X,5}t\ge C_{X,5}$ ($t\ge1$). **The source leaves this implicit; it is true** (the core writer's doubt).
+- $2\hat b+\mathsf Q_{\Sz}\le2b_++\bar{\mathsf B}+\frac{12}{11}(n-1)\le2n$: with $\bar{\mathsf B}+1\le n/4$ the left side is
+  $\le1.36n$.
+- $(1+x)^{-\bar a_n}\le\exp\{-\frac n2x\log2\}$ for $x=C_{X,5}t/(8n)\le1$; $(\log2)C_{X,5}/16\ge3$ iff $C_{X,5}\ge48/\log2$.
+- $\Pi(\mathcal M_3)\le2\cdot2(2p)^{\sz}(n+1)^{\sz/2}e^{-3t}\le4\cdot2^{\bar s}e^{-2t}\le e^{-t}$ ($4\cdot2^{\bar s}\le4^{\bar s+1}\le C_{X,8}\le e^t$).
+
+### A.8 Step 6 (l.636–675): CORRECT
+
+- Conditional laws: `lem:B-score`(h); $X_S\vartheta_S\mid\sigma^2\sim\Normal(\mathsf M_S\mathsf y,\sigma^2\mathsf M_S)$.
+- Centre: $\norm{\mathsf M_Se}\le\norm{P_Se}$ ($\mathsf M_S=\mathsf M_SP_S$, $\mathsf M_S\preceq I$);
+  $\norm{\mathsf M_S\mathsf y-\mu}^2\le2C_{X,3}t+2C_{X,5}t$.
+- Scale: $\abs{\mathsf Q_S-\norm{\mathsf e}^2}\le C_{X,5}t+2\sqrt{2C_{X,4}C_{X,5}}\,t+C_{X,3}t=C_{X,6}t$;
+  $\abs{2\hat b+\mathsf Q_S-n}\le2b_++1+C_{X,6}t+2\sqrt{(n-1)t}+2t\le(2b_++C_{X,6}+5)\sqrt{nt}$ for $1\le t\le n$.
+- Variance: $\IG(\bar a_n,\beta)=\beta/\mathrm{Gamma}(\bar a_n)$, $\mathrm{Gamma}(a_0+\frac n2)=\mathsf G_1+\mathsf G_2$;
+  three tails of $e^{-t}$; $\abs{2\mathsf G/n-1}\le2\sqrt{t/n}+4t/n\le6\sqrt{t/n}\le\frac6{22}$;
+  $\abs{\sigma^2-1}\le\{(2b_++C_{X,6}+5)+6\}\sqrt{nt}/(n/2)=C_{X,7}\sqrt{t/n}\le1$.
+- Coefficients: $2\abs S+3t\le68t+3t=71t$ ($\abs S\le34t$).
+- $\norm{X_S\vartheta_S-\mu}^2\le2\sigma^2\cdot71t+2\cdot2(C_{X,3}+C_{X,5})t\le4(71+C_{X,3}+C_{X,5})t\le C_Xt$;
+  $C_{X,7}\le C_X$. Failure $\le3e^{-t}+e^{-t}$.
+
+### A.9 Step 7 (l.677–682): CORRECT
+
+$\Pi(\mathcal U_t)\le3e^{-t}+4e^{-t}=7e^{-t}\le e^{-t/2}$ for $t\ge2\log7=3.9$;
+$\P_e\{(\mathcal G_t\cap\mathcal H_1\cap\mathcal H_2)^c\}\le4e^{-t}+e^{-t}+e^{-t}=6e^{-t}\le2e^{-t/2}$ for $t\ge2\log3=2.2$.
+Both hold with $t\ge16$.
+
+### A.10 What $n\ge n_X$ and $M_X\log n\le t\le\sqrt n$ are used for (complete list)
+
+| Hypothesis | Used in |
+|---|---|
+| $n\ge e^8$ | $\log n\ge8$: (2c); $n^{-1/8}\le\frac12$: Step 4 |
+| $n\ge2\bar s$ | $\Sz\in\Om$ |
+| $n\ge4(\bar{\mathsf B}+1)$ | Step 5 ($2\hat b+\mathsf Q_{\Sz}\le2n$) |
+| $n^{1/8}\ge e^{\bar s}(8A+4)^{1/2}c_D^{-1/2}$ | Step 4 ($\mathsf v_n$) |
+| $n^{1/2}\ge C_{X,7}^2$ | $\sqrt{t/n}\le1/C_{X,7}$: Step 6; $C_{X,5}t/(8n)\le1$: Step 5 |
+| $\eta_2<1$, $\mathsf u_{n,t}\le1+\frac1{8A+2}$ at $t=\sqrt n$ | $\eta_2\le\frac1{11}$: (2a), (2b); $\mathsf c_A\mathsf u_{n,t}\le1-\frac1{8A+4}$: Step 4 |
+| $t\ge16\log n$ | $t\ge16$: Step 7; $t\ge1$, $\log n\le t$ throughout |
+| $t\ge(A+1)\bar s\log n$ | (2c); $\mathsf A_n\le4^{\bar s}e^t$; Step 5 |
+| $t\ge\log C_{X,8}$ | Steps 4, 5 |
+| $t\ge5+\bar{\mathsf B}$ | Step 3; $\bar{\mathsf B}\le t$ in (2b) |
+| $t\le\sqrt n$ | (sandwich) only |
+
+Nothing else is used. In particular no hypothesis on $t$ beyond the range enters, and $p\ge2$ enters only through the
+auxiliary lemmas on the prior weights.
+
+### A.11 The numbers HQ wants recorded ($A=c_\psi=\bar\kappa=1$, so $\mathsf B=2$, $\mathsf B'=16$, $\bar{\mathsf B}=18$, $b_+=0.09$)
+
+| tex core | value | | `X.md` l.33–38 | value |
+|---|---|---|---|---|
+| $C_{X,1}=3A+5$ | 8 | | $C_A'=4A+6$ | 10 |
+| $C_{X,2}$ | 8.21 ($\bar s=0$), 14.54 ($\bar s=1$) | | $C_m$ | same formula |
+| $C_{X,3}=34C_{X,1}+3$ | **275** | | $C_P=C_A'C_d+4$ | 344 |
+| $C_{X,4}=34(A+1)+2$ | 70 | | $C_x$ | 70 |
+| $C_{X,5}$ | **2240** ($=32C_{X,4}$; $8C_{X,3}=2200$) | | $\Lambda$ | 2752 ($=8C_P$) |
+| $C_{X,6}$ | 3635 ($\sqrt{2\cdot70\cdot2240}=560$) | | $C_Q$ | 4337.42 |
+| $C_{X,7}$ | 7292.36 | | $C_v$ | 8697.08 |
+| $C_X=4(71+275+2240)$ | **10,344** | | $C=4(68+4+344+2752)$ | **12,672** |
+| $\log C_{X,8}$, $M_X$ | 28.39 ($\bar s=0$), 31.02 ($\bar s=1$) | | | |
+
+Both reported values are confirmed. Also: $C_T=1120$ and $C_{\rm ct}=(C_X^2+C_X/2+1+C_T)^{1/2}=10{,}344.30$; the onset
+contains $n\ge C_{X,7}^4=2.8\times10^{15}$ at these values. The two cores differ in $C_{X,1}$ against $C_A'$ (the
+chi-square bound $2d+3x$ against $2d\log2+4x$), hence in every later constant, and in Step 3.
+
+### A.12 Summary of Part A
+
+- Errors: none. Gaps: none that touch the result.
+- Remarks for the record: (1) l.468, continuity asserted without argument (measurability is what is used, and it is
+  proved at l.759–769); (2) l.619, $\bar{\mathsf B}\le\mathsf d_S\bar{\mathsf B}/C_{X,5}$ uses $t\ge1$ silently; (3)
+  $c_\sharp<52$ holds with a margin of 0.3% and only for $a_0=b_0=0.01$; (4) $C_{X,2}$ is larger than the argument
+  needs ($A+2$ for $A+1$): harmless.

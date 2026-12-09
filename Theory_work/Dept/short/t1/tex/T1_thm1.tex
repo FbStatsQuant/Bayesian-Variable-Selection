@@ -1,6 +1,6 @@
 % T1_thm1.tex (Team T1, F2): the one proof of Theorem 1, its three signed complements (notes 3, 5, 8) and the proof of
 % Corollary 2(i).  Replaces A1_thm1.tex l.1-453, A0f_proof_D.tex and the statement at A0a_setting.tex l.75-90.
-% Notation: that of Section A.1 (A0b, A0d, A0f).  Sources and the symbol dictionary: T1_thm1.notes.md.
+% Notation: that of A1_thm1.tex (the working proofs').  Sources, checks and symbol table: T1_thm1.notes.md.
 
 \providecommand{\AoneF}{\mathfrak F}
 
@@ -14,58 +14,58 @@ Corollary~\ref{cor:many}(i).
 \subsubsection{Conventions and notation}\label{A1:sec:conv}
 
 \begin{itemize}
-  \item \emph{Proof domain.} $\mathcal P_n=\{p_{\mathrm{ret}}\ge2\}\cap\{P^\perp_{\one}\yr\ne0\}$ is the proof domain of
-    Section~\ref{sec:B-notation}: outside it the posterior is not defined, and a posterior probability of a bad set is
-    read as $1$. Put $\mathcal E^{\rm const}:=\{\yr\text{ is constant}\}=\{P^\perp_{\one}\yr=0\}$.
+  \item $n\ge3$ throughout. For a data set $(X^{\mathrm r},y^{\mathrm r})$, $\pret$ is the number of predictors that are
+    not constant in the sample. A data set \emph{has a defined posterior} if $y^{\mathrm r}$ is not constant and
+    $\pret\ge2$. Otherwise it counts as a failure: every posterior probability in a display is read as $1$ on it.
   \item \emph{The event of the theorem.} For a level $M$ and the constants $c_H$, $C_1$ of
     Section~\ref{A1:sec:const},
-    \[
-      B_n:=\big\{(S,\beta,\sigma^2):\ d_H(f,f^*)>\epsilon_n\ \ \text{or}\ \ \abs S>\sz+C_1M\big\},\qquad
-      \AoneF_n:=\mathcal P_n^c\cup\big\{\Pi(B_n\mid\Dn)>n^{-c_HM}\big\}.
-    \]
-    By the convention, display~\eqref{eq:thm1} is $\P^*(\AoneF_n)\le n^{-c_HM}$. Where a set is not known to be
-    measurable, $\P^*$ of it is its outer probability; $\AoneF_n$ is bounded below by inclusion in a union of events, so
-    only the monotonicity of the outer probability is used.
-  \item \emph{Two support sizes.} $\sz=\abs{\supp\bstar}$ is the population size; it is the centre of the size clause of
-    the theorem and of display~\eqref{eq:B-contract}. The retained size $r\le\sz\le s$ of the setting of
-    Proposition~\ref{prop:B-contract} enters only the proof of that proposition.
-  \item \emph{Design event.} $\mathcal E^M_{\rm des}:=\mathcal E^+_{\rm des}(q_n(M))=\mathcal E_1\cap\mathcal E_2(q_n(M))\cap\mathcal E_0$,
-    with the window $q_n(M)=\min\{p,\lceil C_qM\log n\rceil\}$.
+    \begin{align*}
+      B_n&:=\big\{(S,\beta,\sigma^2):\ d_H(f,f^*)>\epsilon_n\ \ \text{or}\ \ \abs S>s_0+C_1M\big\},\\
+      \AoneF_n&:=\big\{D_n\ \text{has no defined posterior}\big\}\cup\big\{\Pi(B_n\mid D_n)>n^{-c_HM}\big\}.
+    \end{align*}
+    By the convention, display~\eqref{eq:thm1} is $\Ps(\AoneF_n)\le n^{-c_HM}$. Where a set is not known to be
+    measurable, $\Ps$ of it is its outer probability; $\AoneF_n$ is bounded by inclusion in a union of events, so only
+    the monotonicity of the outer probability is used.
+  \item \emph{The two supports.} $s_0=\abs{\supp\bstar}$ is the population size; it is the centre of the size clause of
+    the theorem and of display~\eqref{eq:B-contract}. The size $s_0^{\rm ret}\le s_0\le s$ of the true model on the
+    retained columns enters only the proof of Proposition~\ref{prop:B-contract}.
+  \item \emph{Events.} $G_t$, $\mathcal T_{1,t}$, $\mathcal I_t$, $\mathcal H_t$ are the four events of
+    Proposition~\ref{prop:B-contract} at the level $t$, in its order; $\mathcal N:=\{y^{\mathrm r}\text{ is constant}\}$;
+    $\mathcal E^+:=\mathcal E^+_{\rm des}(q_n(M))$, with the window $q_n(M)=\min\{p,\lceil C_qM\log n\rceil\}$.
 \end{itemize}
 
 \subsubsection{Constants and what they depend on}\label{A1:sec:const}
 
-Let $g_0=c_\psi/8$, $M_E=2\bar\kappa$, $M_C=16\bar\kappa/c_\psi$ and $c_D=g_0/(1+g_0)$, as in Lemma~\ref{lem:B-des}. For
-$k\in\{0,\dots,s\}$ let $c_{\rm ct}=\frac12$, $C_{\rm ct}$, $C'_{\rm ct}=33$, $M_{\rm ct}$, $n_{\rm ct}$ be the constants of
-Proposition~\ref{prop:B-contract} at $(\mathsf B,\mathsf B',c_D)=(M_E,M_C,c_D)$ and $\sz=k$, and put
+Let $g_0:=c_\psi/8$, $M_E:=2\bar\kappa$, $M_C:=16\bar\kappa/c_\psi$ and $c_D:=g_0/(1+g_0)$, as in Lemma~\ref{lem:B-des}. Let
 \[
-  c_\star:=\tfrac12,\qquad C_\star:=\max_{0\le k\le s}C_{\rm ct},\qquad C'_\star:=33,\qquad
-  M_{0\star}:=\max_{0\le k\le s}M_{\rm ct},\qquad n_{0\star}:=\max_{0\le k\le s}n_{\rm ct}.
+  c_\star:=\tfrac12,\qquad C_\star,\qquad C'_\star:=33,\qquad M_{0\star},\qquad n_{0\star}
 \]
-These maxima are the values at $k=s$, that is, those of Lemma~\ref{lem:B-aux-core} applied once at $\bar s=s$:
-$C_{\rm ct}=(C_X^2+C_X/2+1+C_T)^{1/2}$ and $C_X$ does not depend on $\bar s$; $M_{\rm ct}=M_X$ and $n_{\rm ct}=n_X$ are
-nondecreasing in $\bar s$ (\eqref{eq:B-aux-CX}, \eqref{eq:B-aux-nX}); and that lemma at $\bar s=s$ covers every true model
-of at most $s$ elements. Raising $M_{\rm ct}$ and $n_{\rm ct}$ only restricts the range of $(n,t)$. So, whatever the value
-of $\sz\le s$, Proposition~\ref{prop:B-contract} and its statements on the four events hold with
-$(c_\star,C_\star,C'_\star,M_{0\star},n_{0\star})$. Also $C_\star\ge1$, because $C_T\ge1$, and $M_{0\star}\ge16$. The constants of
-the theorem are
-\begin{equation}\label{A1:eq:consts}\label{eq:B-D-constants}
+be the constants $c_{\rm ct}$, $C_{\rm ct}$, $C'_{\rm ct}$, $M_{\rm ct}$, $n_{\rm ct}$ of Proposition~\ref{prop:B-contract} at
+$(\mathsf B,\mathsf B',c_D)=(M_E,M_C,c_D)$ and sparsity $s$ (that is, $\bar s=s$ in Lemma~\ref{lem:B-aux-core}). They are the
+maxima of these constants over the possible values $k\in\{0,\dots,s\}$ of $s_0$, and the proposition holds with them
+whatever $s_0\le s$:
+$C_{\rm ct}=(C_X^2+C_X/2+1+C_T)^{1/2}$, where $C_X$ does not depend on $\bar s$; $M_{\rm ct}=M_X$ and $n_{\rm ct}=n_X$ are
+nondecreasing in $\bar s$ (\eqref{eq:B-aux-CX}, \eqref{eq:B-aux-nX}), and raising them only restricts the range of $(n,t)$;
+and Lemma~\ref{lem:B-aux-core} at $\bar s=s$ covers every true model of at most $s$ elements. Also $C_\star\ge1$ and
+$M_{0\star}\ge16$. The constants of the theorem are
+\begin{equation}\label{A1:eq:consts}
   \boxed{\ c_H:=\frac{c_\star}{2C_\star^2}=\frac1{4C_\star^2},\qquad M_0:=\max\{1,\ C_\star^2M_{0\star}\},\qquad
   C_1:=\frac{C'_\star}{C_\star^2}=\frac{33}{C_\star^2}\ }
 \end{equation}
-For the threshold, let $n_B(s,A,L)$ be as in Proposition~\ref{prop:B-conc}(d), let $n_R(A,L,c_H)$ be the least integer
-$\ge3$ such that $10N^A\exp(-c_2N/L^4+c_H\sqrt N)\le1$ for all $N\ge n_R(A,L,c_H)$ (finite, because the exponent is
-$-c_2N/L^4+O(\sqrt N)$), and let $n_M$ be as in Lemma~\ref{lem:B-window}(b). Put
+and the threshold is
 \[
-  \bar n_0:=\max\{n_{0\star},\,3,\,2s,\,n_B(s,A,L),\,\lceil6^{1/c_H}\rceil,\,n_R(A,L,c_H)\},\qquad
-  n_0(M):=\max\{\bar n_0,\ n_{C_qM+1},\ n_M\},
+  n_0^{\rm A}:=\max\{n_{0\star},\,3,\,2s,\,n_B(s,A,L),\,\lceil6^{1/c_H}\rceil,\,n_R(A,L,c_H)\},\qquad
+  n_0(M):=\max\{n_0^{\rm A},\ n_{C_qM+1},\ n_M\},
 \]
-where $n_{C_qM+1}$ is the larger of the onsets of A4 and A5 at the window $c=C_qM+1$.
+with $n_B$ of Lemma~\ref{lem:B-des}(P), $n_M$ of Lemma~\ref{lem:B-window}(b), $n_{C_qM+1}$ the larger of the onsets of A4
+and A5 at the window $c=C_qM+1$, and $n_R(A,L,c)$ the least integer $\ge3$ with $10N^A\exp(-c_2N/L^4+c\sqrt N)\le1$ for
+all $N\ge n_R$ (finite: the exponent is $-c_2N/L^4+O(\sqrt N)$).
 
-\emph{Dependence.} The constants of Proposition~\ref{prop:B-contract} depend only on $(\sz,A,\mathsf B,\mathsf B',c_D)$, and
-$M_E$, $M_C$, $c_D$ are functions of $(c_\psi,\bar\kappa)$; so $C_\star$, $M_{0\star}$, $n_{0\star}$, and with them $c_H$, $M_0$
-and $C_1$, are functions of $(s,A,c_\psi,\bar\kappa)$ only. $L$ enters only $n_B$ and $n_R$: $\bar n_0$ is a function of
-$(s,A,L,c_\psi,\bar\kappa)$, and $n_0(M)$ depends on $M$ only through $n_{C_qM+1}$ and $n_M$.
+\emph{Dependence.} The constants of Proposition~\ref{prop:B-contract} depend only on $(\bar s,A,\mathsf B,\mathsf B',c_D)$,
+and $M_E$, $M_C$, $c_D$ are functions of $(c_\psi,\bar\kappa)$. So $c_H$, $M_0$ and $C_1$ are functions of
+$(s,A,c_\psi,\bar\kappa)$ only. $L$ enters only $n_B$ and $n_R$: $n_0^{\rm A}$ is a function of
+$(s,A,L,c_\psi,\bar\kappa)$, and $n_0(M)$ depends, beyond these, on $M$ and on the sequence of laws through $n_{C_qM+1}$
+only.
 
 \emph{Arithmetic.} For $t:=M\log n/C_\star^2$,
 \begin{equation}\label{A1:eq:arith}
@@ -73,98 +73,78 @@ $(s,A,L,c_\psi,\bar\kappa)$, and $n_0(M)$ depends on $M$ only through $n_{C_qM+1
   e^{-c_\star t}=\exp\Big(-\frac{M\log n}{2C_\star^2}\Big)=n^{-2c_HM}.
 \end{equation}
 
-\subsubsection{Proof of Theorem~\ref{thm:dist}}\label{A1:sec:proof}\label{sec:B-proof-D}
+\subsubsection{Proof of Theorem~\ref{thm:dist}}\label{A1:sec:proof}
 
 Assume A1--A6 with constants $(s,A,L,c_\psi,\bar\kappa)$. Fix $M\ge M_0$ and $n\ge n_0(M)$, and put
-$t:=M\log n/C_\star^2$. The window is $q_n(M)$ throughout. We show $\P^*(\AoneF_n)\le n^{-c_HM}$.
+$t:=M\log n/C_\star^2$ and $q_n:=q_n(M)$. We show $\Ps(\AoneF_n)\le n^{-c_HM}$.
 
-\par\emph{Step 0 (hypotheses at this $n$).} $n\ge3$, $n\ge2s$ and $M\ge M_0\ge1$. By Lemma~\ref{lem:B-window}(a), since
-$n\ge n_{C_qM+1}$, Assumptions~A4 and~A5 hold on every set of at most $q_n(M)$ predictors. By
-Lemma~\ref{lem:B-window}(b), since $n\ge n_M$, $M\log n\le\sqrt n$.
+\medskip\noindent\textbf{Step 0 (what holds at this $n$).} $n\ge3$, $n\ge2s$ and $M\ge M_0\ge1$. By
+Lemma~\ref{lem:B-window}(a), since $n\ge n_{C_qM+1}$, the inequalities of A4 and A5 hold on sets of at most $q_n$
+predictors. Since $n\ge n_M$, $M\log n\le\sqrt n$.
 
-\par\emph{Step 1 (scale; Lemma~\ref{lem:B-scale} with $(a_\circ,\sigma_\circ)=(\alpha^*,\sigs)$).} Put
-$\tilde y^{\mathrm r}=(\yr-\alpha^*\one)/\sigs$, with truth $\tilde f^*$. On $\mathcal P_n$, Lemma~\ref{lem:B-scale}(d) and~(f)
-with $\mathsf E=[0,\epsilon_n]$ and $\mathcal S=\{S:\abs S\le\sz+C_1M\}$ give
-\[
-  \Pi\{d_H(f,f^*)\le\epsilon_n,\ \abs S\le\sz+C_1M\mid\Xr,\yr\}
-  =\Pi\{d_H(f,\tilde f^*)\le\epsilon_n,\ \abs S\le\sz+C_1M\mid\Xr,\tilde y^{\mathrm r}\};
-\]
-here $\epsilon_n^2=M\log n/n\le n^{-1/2}<1$ by Step~0, so $\mathsf E\subseteq[0,1]$. $B_n$ is the complement of the event on
-the left, so its posterior probability is the same for the two problems; $\sz$ is the same, because
-$\supp(\bstar/\sigs)=\supp\bstar$; and $\mathcal P_n$ is the same, because $p_{\mathrm{ret}}$ depends on the design only and
-$\tilde y^{\mathrm r}$ is constant if and only if $\yr$ is. So $\AoneF_n$ is the same set of data sets for the two problems.
-By Lemma~\ref{lem:B-scale}(e), the reduced rows are i.i.d.\ from Assumption~A1 with $\tilde\alpha=0$,
-$\tilde\beta=\bstar/\sigs$, $\tilde\sigma^2=1$ and the same $\Px$, and Assumptions~A2--A6 hold with the same constants and
-onsets; for A6, $\Var(x^\top\tilde\beta)=\Var(x^\top\bstar)/\sigs^2\le\bar\kappa$, and the event $\mathcal E_0$ is the same for
-both problems. From here on, $\sigs=1$ and $\alpha^*=0$.
+\medskip\noindent\textbf{Step 1 (scale).} Apply Lemma~\ref{lem:B-scale} with $(a_\circ,\sigma_\circ)=(\alpha^*,\sigs)$.
+By its parts~(d) and~(f) with $\mathsf E=[0,\epsilon_n]$ (a subset of $[0,1]$: $\epsilon_n^2\le n^{-1/2}$ by Step~0) and
+$\mathcal S=\{S:\abs S\le s_0+C_1M\}$, passing to the complement, $B_n$ has the same posterior probability whether it is
+formed from $(X^{\mathrm r},y^{\mathrm r})$ and $f^*$ or from the transformed data and their truth. The number $s_0$ and
+the set of data sets with a defined posterior are the same for the two problems ($\supp(\bstar/\sigs)=\supp\bstar$;
+$\pret$ depends on the design only; the transformed response is constant if and only if $y^{\mathrm r}$ is). So
+$\AoneF_n$ is the same set of data sets. By part~(e) the transformed problem satisfies A1 with zero intercept and unit
+noise and A2--A6 with the same constants and onsets, and the event $\mathcal E_0$ is the same
+(Lemma~\ref{lem:B-des}(iv)). \emph{From here on $\alpha^*=0$ and $\sigs=1$.}
 
-\par\emph{Step 2 (range of $t$).} $t\ge M_{0\star}\log n$, because $M\ge M_0\ge C_\star^2M_{0\star}$; so $t\ge16$. Also
-$t\le M\log n\le\sqrt n$, because $C_\star\ge1$ and by Step~0. And $n\ge\bar n_0\ge n_{0\star}$. So
+\medskip\noindent\textbf{Step 2 (the level).} $t\ge M_{0\star}\log n$, because $M\ge M_0\ge C_\star^2M_{0\star}$; so $t\ge16$.
+$t\le M\log n\le\sqrt n$, because $C_\star\ge1$ and by Step~0. And $n\ge n_0^{\rm A}\ge n_{0\star}$. So
 Proposition~\ref{prop:B-contract} applies at $(n,t)$ with the constants of Section~\ref{A1:sec:const}.
 
-\par\emph{Step 3 (the event).} By~\eqref{A1:eq:arith}, $C_\star\sqrt{t/n}=\epsilon_n$ and $C'_\star t/\log n=C_1M$. So $B_n$ is
-the set of display~\eqref{eq:B-contract} at these constants, with both clauses and with the same centre $\sz$; the
-retained size $r\le\sz$ of a design that has lost columns is dealt with inside the proposition
-($\abs S>\sz+x$ implies $\abs S>r+x$). Also $e^{-c_\star t}=n^{-2c_HM}\le n^{-c_HM}$. Hence
-$\AoneF_n\subseteq\mathcal P_n^c\cup\{\Pi(B_n\mid\Dn)>e^{-c_\star t}\}$.
+\medskip\noindent\textbf{Step 3 (the event).} By~\eqref{A1:eq:arith}, $C_\star\sqrt{t/n}=\epsilon_n$ and
+$C'_\star t/\log n=C_1M$. So $B_n$ is the set of display~\eqref{eq:B-contract} at these constants, with both clauses and
+with the same centre $s_0$; a design that has lost columns is dealt with inside the proposition
+($\abs S>s_0+x$ implies $\abs S>s_0^{\rm ret}+x$). Also $e^{-c_\star t}=n^{-2c_HM}\le n^{-c_HM}$.
 
-\par\emph{Step 4 (design event; Lemma~\ref{lem:B-des} with $q=q_n(M)$).} The lemma applies at this $n$: i.i.d.\ rows (A1),
-$2\le p\le n^A$ (A3), positive finite variances and the inequality of A4 on supports of at most $q_n(M)$ predictors
-(Step~0); $n\ge\max\{3,n_B\}$ and $1\le M\le\sqrt n/\log n$, so $q_n(M)\log\{ep/q_n(M)\}\le c_2n/L^4$ by~(P); and
-$\sz\le q_n(M)$ by~(P$^+$) and A2. By~(P$^+$) and $p\le n^A$,
+\medskip\noindent\textbf{Step 4 (design event).} Lemma~\ref{lem:B-des} applies at this $n$ with $q=q_n$: i.i.d.\ rows (A1);
+$2\le p\le n^A$ (A3); positive finite variances and the inequalities of A4 and A5 on sets of at most $q_n$ predictors
+(Step~0); $n\ge\max\{3,n_B\}$ and $1\le M\le\sqrt n/\log n$, which give the condition of~(P); and $s_0\le q_n$
+((P$^+$), A2). By (P$^+$) and $p\le n^A$,
 \[
-  \P^*\{(\mathcal E^M_{\rm des})^c\}\le(4p+1)\,e^{-c_1n/L^4}+e^{-c_2n/L^4}\le5n^Ae^{-c_2n/L^4}.
+  \Ps(\mathcal E^{+c})\le(4p+1)e^{-c_1n/L^4}+e^{-c_2n/L^4}\le5n^Ae^{-c_2n/L^4}.
 \]
-On $\mathcal E^M_{\rm des}$: $p_{\mathrm{ret}}=p\ge2$ and no column is removed (Lemma~\ref{lem:B-des}(i)); (E; $M_E$) and
-(C; $M_C$) hold for the unit-noise problem (Lemma~\ref{lem:B-des}(iv); A6, and A5 through $q_n(M)$ for (C)); and
-(ND; $c_D,m_n(t)$) holds, because $0\le t\le M\log n$ (Lemma~\ref{lem:B-des}(v)(W); A5 through $q_n(M)$). These are the four
-conditions of $\mathcal E^{\rm if}_t$. So $\mathcal E^M_{\rm des}\subseteq\mathcal E^{\rm if}_t$.
+On $\mathcal E^+$: every column is retained, so $\pret=p\ge2$ (Lemma~\ref{lem:B-des}(i)); (E; $M_E$) and (C; $M_C$) hold
+for the unit-noise problem (Lemma~\ref{lem:B-des}(iv); A6, and A5 on $q_n$ for (C)); and (ND; $c_D,m_n(t)$) holds,
+because $0\le t\le M\log n$ (Lemma~\ref{lem:B-des}(v)(W); A5 on $q_n$). These are the four conditions of $G_t$. Hence
+$\mathcal E^+\subseteq G_t$.
 
-\par\emph{Step 5 (collect; one union bound).} Let
-$\mathcal E^{\rm good}_t:=\mathcal E^{\rm if}_t\cap\mathcal E^{\rm tr}_t\cap\mathcal E^{\rm int}_t\cap\mathcal E^{\rm post}_t$ be the good
-event of Proposition~\ref{prop:B-contract} at this $(n,t)$. By the proposition:
-$\P^*\{(\mathcal E^{\rm tr}_t)^c\}\le e^{-t}$; $\P^*\{(\mathcal E^{\rm int}_t)^c\}\le2e^{-t}$;
-$\P^*\{\mathcal E^{\rm if}_t\cap(\mathcal E^{\rm post}_t)^c\}\le2e^{-t/2}$; and on $\mathcal E^{\rm good}_t\cap\mathcal P_n$,
-$\Pi(B_n\mid\Dn)\le e^{-t/2}$.
-
-\emph{The constant response.} Under Assumption~A1,
+\medskip\noindent\textbf{Step 5 (collect).} Let $\mathcal G:=G_t\cap\mathcal T_{1,t}\cap\mathcal I_t\cap\mathcal H_t$ be the
+good event of Proposition~\ref{prop:B-contract} at this $(n,t)$. By the proposition, $\Ps(\mathcal T_{1,t}^c)\le e^{-t}$,
+$\Ps(\mathcal I_t^c)\le2e^{-t}$, $\Ps(G_t\cap\mathcal H_t^c)\le2e^{-t/2}$, and on $\mathcal G$, whenever the posterior is
+defined, $\Pi(B_n\mid D_n)\le e^{-t/2}$ (Step~3). Under A1,
 \begin{equation}\label{T1s:null}
-  \P^*(\mathcal E^{\rm const})=0 .
+  \Ps(\mathcal N)=0 .
 \end{equation}
-Indeed, given the design, $\yr=\alpha^*\one+\Xr\bstar+\varepsilon$ is constant if and only if
-$\varepsilon\in\{a\one-\alpha^*\one-\Xr\bstar:a\in\R\}$, an affine line in $\R^n$, $n\ge2$. This line is Lebesgue-null and
-$\varepsilon\sim\Normal_n(0,\sigs^2I)$ has a density, so the conditional probability is $0$; $\varepsilon$ is independent of
+Indeed, given the design, $y^{\mathrm r}=\alpha^*\one+X^{\mathrm r}\bstar+\varepsilon$ is constant if and only if $\varepsilon$
+lies on the affine line $\{a\one-\alpha^*\one-X^{\mathrm r}\bstar:a\in\R\}$ of $\R^n$, $n\ge2$. This line is Lebesgue-null and
+$\varepsilon\sim\Normal_n(0,\sigs^2I_n)$ has a density, so the conditional probability is $0$; $\varepsilon$ is independent of
 the design, so Fubini's theorem gives~\eqref{T1s:null}.
 
-\emph{Inclusion.} Take a data set in $(\mathcal E^{\rm good}_t\cap\mathcal E^M_{\rm des})\setminus\mathcal E^{\rm const}$. On
-$\mathcal E^M_{\rm des}$, $p_{\mathrm{ret}}=p\ge2$ (Step~4); off $\mathcal E^{\rm const}$, $\yr$ is not constant. So the data set
-is in $\mathcal P_n$, and $\Pi(B_n\mid\Dn)\le e^{-t/2}=n^{-2c_HM}\le n^{-c_HM}$: it is not in $\AoneF_n$. Hence
-\[
-  \AoneF_n\subseteq(\mathcal E^{\rm good}_t)^c\cup(\mathcal E^M_{\rm des})^c\cup\mathcal E^{\rm const}.
-\]
-A data set with $p_{\mathrm{ret}}<p$ lies in $\mathcal E_1^c\subseteq(\mathcal E^M_{\rm des})^c$ (Lemma~\ref{lem:B-des}(i)),
-whether or not it is in $\mathcal P_n$. So the data sets with $2\le p_{\mathrm{ret}}<p$ are charged to the failure of the
-design event, which is counted once below; no other price is paid for them, and nothing is used about their posterior.
-
-\emph{Probability.} By Step~4, $(\mathcal E^{\rm if}_t)^c\subseteq(\mathcal E^M_{\rm des})^c$. So
-\[
-  (\mathcal E^{\rm good}_t)^c\cup(\mathcal E^M_{\rm des})^c=(\mathcal E^M_{\rm des})^c\cup(\mathcal E^{\rm tr}_t)^c
-  \cup(\mathcal E^{\rm int}_t)^c\cup\{\mathcal E^{\rm if}_t\cap(\mathcal E^{\rm post}_t)^c\},
-\]
-and the union bound, with~\eqref{T1s:null} and Step~4, gives
-\[
-  \P^*(\AoneF_n)\le\P^*\{(\mathcal E^M_{\rm des})^c\}+e^{-t}+2e^{-t}+2e^{-t/2}\le5n^Ae^{-c_2n/L^4}+3e^{-c_\star t}
-  =5n^Ae^{-c_2n/L^4}+3n^{-2c_HM},
-\]
-because $t\ge16>2\log3$, so $3e^{-t}\le e^{-t/2}$. No independence between the events is used.
+Take a data set in $(\mathcal G\cap\mathcal E^+)\setminus\mathcal N$. Its posterior is defined, because $\pret=p\ge2$ on
+$\mathcal E^+$ and the response is not constant off $\mathcal N$; and
+$\Pi(B_n\mid D_n)\le e^{-t/2}=n^{-2c_HM}\le n^{-c_HM}$. So it is not in $\AoneF_n$. With $G_t^c\subseteq\mathcal E^{+c}$
+(Step~4), this gives
+\begin{gather*}
+  \AoneF_n\ \subseteq\ \mathcal G^c\cup\mathcal E^{+c}\cup\mathcal N
+  =\mathcal E^{+c}\cup\mathcal T_{1,t}^c\cup\mathcal I_t^c\cup(G_t\cap\mathcal H_t^c)\cup\mathcal N,\\
+  \Ps(\AoneF_n)\le\Ps(\mathcal E^{+c})+e^{-t}+2e^{-t}+2e^{-t/2}+0\le5n^Ae^{-c_2n/L^4}+3n^{-2c_HM},
+\end{gather*}
+because $3e^{-t}\le e^{-t/2}$ for $t\ge16$, and $e^{-t/2}=n^{-2c_HM}$. No independence between the events is used. A data
+set with $\pret<p$ lies in $\mathcal E_1^c\subseteq\mathcal E^{+c}$ (Lemma~\ref{lem:B-des}(i)), whether or not its posterior
+is defined: the data sets with $2\le\pret<p$ are charged to the failure of the design event, which enters the bound
+once, and nothing is used about their posterior.
 \begin{itemize}
-  \item[($\alpha$)] $3n^{-2c_HM}\le\tfrac12n^{-c_HM}$ if and only if $n^{c_HM}\ge6$. This holds because $M\ge1$ and
+  \item[($\alpha$)] $3n^{-2c_HM}\le\tfrac12n^{-c_HM}$ if and only if $n^{c_HM}\ge6$; this holds because $M\ge1$ and
     $n\ge\lceil6^{1/c_H}\rceil$.
-  \item[($\beta$)] $M\log n\le\sqrt n$ gives $n^{-c_HM}=e^{-c_HM\log n}\ge e^{-c_H\sqrt n}$. Also $n\ge n_R(A,L,c_H)$ gives
-    $10n^Ae^{-c_2n/L^4}\le e^{-c_H\sqrt n}$. Hence $5n^Ae^{-c_2n/L^4}\le\tfrac12n^{-c_HM}$.
+  \item[($\beta$)] $M\log n\le\sqrt n$ gives $n^{-c_HM}\ge e^{-c_H\sqrt n}$; and $n\ge n_R(A,L,c_H)$ gives
+    $10n^Ae^{-c_2n/L^4}\le e^{-c_H\sqrt n}$. So $5n^Ae^{-c_2n/L^4}\le\tfrac12n^{-c_HM}$.
 \end{itemize}
-Therefore $\P^*(\AoneF_n)\le n^{-c_HM}$, which is display~\eqref{eq:thm1}, with the constants, the threshold and the
-dependence of Section~\ref{A1:sec:const}; in particular $C_1$ depends on $(s,A,c_\psi,\bar\kappa)$ only. \qed
+Therefore $\Ps(\AoneF_n)\le n^{-c_HM}$, which is display~\eqref{eq:thm1}. \qed
 
 \subsubsection{Complements to Theorem~\ref{thm:dist}}\label{A1:sec:compl}
 
@@ -172,72 +152,71 @@ dependence of Section~\ref{A1:sec:const}; in particular $C_1$ depends on $(s,A,c
 Assume A1--A6, with $c_H$, $M_0$, $C_1$ and $n_0(M)$ as in Section~\ref{A1:sec:const}. For every fixed $M\ge M_0$ and all
 $n\ge n_0(M)$,
 \[
-  \P^*\big[\Pi\{d_H(f,f^*)>\epsilon_n\mid\Dn\}>n^{-c_HM}\big]\le n^{-c_HM}
+  \Ps\big[\Pi\{d_H(f,f^*)>\epsilon_n\mid D_n\}>n^{-c_HM}\big]\le n^{-c_HM}
   \qquad\text{and}\qquad
-  \P^*\big[\Pi\{\abs S>\sz+C_1M\mid\Dn\}>n^{-c_HM}\big]\le n^{-c_HM},
+  \Ps\big[\Pi\{\abs S>s_0+C_1M\mid D_n\}>n^{-c_HM}\big]\le n^{-c_HM},
 \]
-with the same convention outside $\mathcal P_n$ and with exceptional sets of data contained in $\AoneF_n$.
+with the same failure convention and with exceptional sets of data contained in $\AoneF_n$.
 \end{proposition}
 \begin{proof}
-On $\mathcal P_n$, $\{d_H(f,f^*)>\epsilon_n\}$ and $\{\abs S>\sz+C_1M\}$ are subsets of $B_n$, so each has posterior
-probability at most $\Pi(B_n\mid\Dn)$. So the failure event of each clause is contained in $\AoneF_n$, and
-$\P^*(\AoneF_n)\le n^{-c_HM}$ by Section~\ref{A1:sec:proof}.
+For every data set with a defined posterior, $\{d_H(f,f^*)>\epsilon_n\}$ and $\{\abs S>s_0+C_1M\}$ are subsets of $B_n$,
+so each has posterior probability at most $\Pi(B_n\mid D_n)$. So the failure event of each clause is contained in
+$\AoneF_n$, and $\Ps(\AoneF_n)\le n^{-c_HM}$ by Section~\ref{A1:sec:proof}.
 \end{proof}
 
 \begin{lemma}[Uniqueness of the sparse representation]\label{A1:lem:uniq}
-Assume A1 holds for a law of $(x,\yr)$ with two triples $(\alpha,\beta,\sigma)$ and $(\alpha',\beta',\sigma')$, each with at
+Assume A1 holds for a law of $(x,y)$ with two triples $(\alpha,\beta,\sigma)$ and $(\alpha',\beta',\sigma')$, each with at
 most $s$ nonzero coefficients. Assume that every predictor has positive finite variance and that, at this $n$,
 $\lmin\{\Corr(x_T)\}>0$ for every nonempty $T$ with $\abs T\le2s$. Then $(\alpha,\beta,\sigma)=(\alpha',\beta',\sigma')$.
 Under A2, A4 (first sentence) and A5 the eigenvalue condition holds for every $n\ge n_0(M)$, $M\ge1$; so for such $n$ the
-number $\sz$ in display~\eqref{eq:thm1} is a feature of the law of $(x,\yr)$.
+number $s_0$ in display~\eqref{eq:thm1} is a feature of the law of $(x,y)$.
 \end{lemma}
 \begin{proof}
 In both representations the noise is centred and independent of $x$, and $x^\top\beta$, $x^\top\beta'$ have finite variance.
-So $\E[\yr\mid x]=\alpha+x^\top\beta=\alpha'+x^\top\beta'$ almost surely. Put $\delta:=\beta-\beta'$ and $T:=\supp\delta$, so
+So $\E[y\mid x]=\alpha+x^\top\beta=\alpha'+x^\top\beta'$ almost surely. Put $\delta:=\beta-\beta'$ and $T:=\supp\delta$, so
 $\abs T\le2s$. Then $x_T^\top\delta_T$ is almost surely constant, and with $w_j:=\sd(x_j)\delta_j$,
 \[
   0=\Var(x_T^\top\delta_T)=w^\top\Corr(x_T)\,w\ \ge\ \lmin\{\Corr(x_T)\}\,\norm w^2 .
 \]
 If $T\ne\emptyset$ this forces $w=0$, hence $\delta=0$ because the standard deviations are positive: a contradiction. So
-$T=\emptyset$, $\beta=\beta'$, then $\alpha=\alpha'$ and $\sigma^2=\Var(\yr-\alpha-x^\top\beta)=\sigma'^2$. For the last
-sentence: $C_q=2\{s(A+2)+4\}/\log2>2s$, $M\ge1$ and $\log n\ge1$ give $2s\le(C_qM+1)\log n$, and for
-$n\ge n_0(M)\ge n_{C_qM+1}$ Assumption~A5 gives $\lmin\{\Corr(x_T)\}\ge c_\psi/n>0$ on such $T$.
+$T=\emptyset$, $\beta=\beta'$, then $\alpha=\alpha'$ and $\sigma^2=\Var(y-\alpha-x^\top\beta)=\sigma'^2$. For the last
+sentence: $C_q=2(s(A+2)+4)/\log2>2s$, $M\ge1$ and $\log n\ge1$ give $2s\le(C_qM+1)\log n$, and for
+$n\ge n_0(M)\ge n_{C_qM+1}$ A5 gives $\lmin\{\Corr(x_T)\}\ge c_\psi/n>0$ on such $T$.
 \end{proof}
 
-The proof of Section~\ref{A1:sec:proof} does not use uniqueness; without A5, $\sz$ is read for the triple that A1 names.
+The proof of Section~\ref{A1:sec:proof} does not use uniqueness; without A5, $s_0$ is read for the triple that A1 names.
 
-\paragraph{The almost-sure form.} Assume that all $\Dn$, $n\ge1$, are defined on one probability space, for example as
-the first $n$ rows of one i.i.d.\ sequence; a triangular array needs such a coupling. Fix $M\ge M_0$ with $c_HM>1$. By
+\paragraph{The almost-sure form.} Assume that all $D_n$, $n\ge1$, are defined on one probability space (for example
+the first $n$ rows of one i.i.d.\ sequence; a triangular array needs such a coupling). Fix $M\ge M_0$ with $c_HM>1$. By
 Step~5, for $n\ge n_0(M)$ the set $\AoneF_n$ is contained in an event of probability at most $n^{-c_HM}$, and
-$\sum_nn^{-c_HM}<\infty$. By the Borel--Cantelli lemma, applied to these events, $\P^*$-almost surely only finitely many
-$\AoneF_n$ occur. So, almost surely, for all large $n$ the data set is in $\mathcal P_n$ and
-$\Pi\{d_H(f,f^*)>\epsilon_n\text{ or }\abs S>\sz+C_1M\mid\Dn\}\le n^{-c_HM}\to0$. No coupling is assumed in
+$\sum_nn^{-c_HM}<\infty$. By the first Borel--Cantelli lemma, applied to these events, almost surely only finitely many
+$\AoneF_n$ occur. So, almost surely, for all large $n$ the posterior is defined and
+$\Pi\{d_H(f,f^*)>\epsilon_n\text{ or }\abs S>s_0+C_1M\mid D_n\}\le n^{-c_HM}\to0$. No coupling is assumed in
 Theorem~\ref{thm:dist} itself. \qed
 
 \subsubsection{Proof of Corollary~\ref{cor:many}(i)}\label{A1:sec:cor}
 
-Let $\Cc=\Cc_n$ be fixed before the data are seen, $2\le\abs\Cc\le n^A$. Assume A9$'$, A10 and A4--A6 for the candidate
-problem. Put $p':=\abs\Cc$, $x':=x_\Cc$ and $(\alpha',\beta',\sigma'^2):=(\alpha_\Cc,\bC,\sigC^2)$.
+Let $\Cc=\Cc_n$ be fixed before the data are seen, $2\le\abs\Cc\le n^A$. Assume A9$'$, A10 and the candidate forms of
+A4--A6. Put $p':=\abs\Cc$, $x':=x_\Cc$ and $(\alpha',\beta',\sigma'^2):=(\alpha_\Cc,\bC,\sigC^2)$.
 \begin{enumerate}
   \item \emph{The target is well defined.} A9$'$ asks that $\Var(x_\Cc)$ be nonsingular. If $(\alpha,b)$ and $(\alpha'',b'')$
-    both minimise $\E(\yr-\alpha-x_\Cc^\top b)^2$, the two fitted values are the same projection of $\yr$, so
+    both minimise $\E(y-\alpha-x_\Cc^\top b)^2$, the two fitted values are the same projection of $y$, so
     $x_\Cc^\top(b-b'')$ is almost surely constant, $(b-b'')^\top\Var(x_\Cc)(b-b'')=0$, hence $b=b''$ and then
     $\alpha=\alpha''$. So $(\alpha_\Cc,\bC)$, $\SzC=\supp\bC$ and the centre $\abs{\SzC}$ of the size clause
     of~\eqref{eq:cor2i} are well defined.
   \item \emph{The candidate problem is an instance of the setting of Theorem~\ref{thm:dist}.}
-    (a) Under A9$'$ the pairs $(x'_i,\yr_i)$ are i.i.d.\ copies of $(x',\yr)$ with $\yr=\alpha'+x'^\top\beta'+\varepsilon'$,
-    $\varepsilon'=\epsC\sim\Normal(0,\sigma'^2)$ independent of $x'$ and $\sigma'^2>0$: this is A1 for $(x',\yr)$.
+    (a) Under A9$'$ the pairs $(x'_i,y_i)$ are i.i.d.\ copies of $(x',y)$ with $y=\alpha'+x'^\top\beta'+\varepsilon'$,
+    $\varepsilon'=\epsC\sim\Normal(0,\sigma'^2)$ independent of $x'$ and $\sigma'^2>0$: this is A1 for $(x',y)$.
     (b) Its true joint law is $f_0$ and its support is $\SzC$. (c) A10 is A2 for it with $s:=s_\Cc$, and
-    $2\le p'\le n^A$ is A3. (d) $\Pi(\cdot\mid\DnC)$ is, data set by data set, the posterior of the method computed from
-    the data $(x'_i,\yr_i)_{i\le n}$ with $p'$ in place of $p$, with the same rule for removing columns, the same proof
-    domain and the same failure convention. Every posterior quantity in~\eqref{eq:cor2i} is a function of $\DnC$ alone,
-    so the event inside $\P^*[\cdot]$ in~\eqref{eq:cor2i} has the form $\{\DnC\in\mathcal B\}$. Its outer probability is at
-    most that of $\mathcal B$ under the law of the candidate data: a measurable set that contains $\mathcal B$ has a
-    measurable preimage that contains the event.
+    $2\le p'\le n^A$ is A3. (d) $\Pi(\cdot\mid\DnC)$ is, data set by data set, the posterior of Section~\ref{sec:model}
+    computed from the data $(x'_i,y_i)_{i\le n}$ with $p'$ in place of $p$, with the same rule for dropping columns and
+    the same failure convention. Every posterior quantity in~\eqref{eq:cor2i} is a function of $\DnC$ alone, so the event
+    inside $\Ps[\cdot]$ in~\eqref{eq:cor2i} has the form $\{\DnC\in\mathcal B\}$. Its outer probability is at most that of
+    $\mathcal B$ under the law of the candidate data: a measurable set that contains $\mathcal B$ has a measurable
+    preimage that contains the event.
   \item \emph{Apply Theorem~\ref{thm:dist}} to the candidate problem: A1--A3 hold by item~2, with $s_\Cc$ in place of
-    $s$, and A4--A6 are hypotheses. Its $f^*$ is $f_0$, its $\Sz$ is $\SzC$ and its posterior is
-    $\Pi(\cdot\mid\DnC)$, so display~\eqref{eq:thm1} for it is display~\eqref{eq:cor2i}, with $c_H$, $M_0$, $C_1$ of
-    Section~\ref{A1:sec:const} computed at $s_\Cc$ and with $n_0(M)$ formed from the onset $n_{C_qM+1}$ of the candidate
-    A4 and A5, $C_q$ computed at $s_\Cc$. By Section~\ref{A1:sec:const}, $C_1$ depends on $(s_\Cc,A,c_\psi,\bar\kappa)$
-    only. \qed
+    $s$, and A4--A6 are hypotheses. Its $f^*$ is $f_0$, its $S_0$ is $\SzC$ and its posterior is $\Pi(\cdot\mid\DnC)$, so
+    display~\eqref{eq:thm1} for it is display~\eqref{eq:cor2i}, with $c_H$, $M_0$, $C_1$ of Section~\ref{A1:sec:const}
+    computed at $s_\Cc$ and with $n_0(M)$ formed from the onset $n_{C_qM+1}$ of the candidate A4 and A5, $C_q$ computed
+    at $s_\Cc$. By Section~\ref{A1:sec:const}, $C_1$ depends on $(s_\Cc,A,c_\psi,\bar\kappa)$ only. \qed
 \end{enumerate}
