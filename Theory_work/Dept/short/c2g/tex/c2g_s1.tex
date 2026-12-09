@@ -53,8 +53,8 @@ Then $\P(\mathcal E_3(q,t)^c)\le e^{-t}$. On $\mathcal E_3(q,t)$:
 \item for every whitened block $\mathsf v$ in a set of at most $q$ candidates:
   $\norm{n^{-1}\sum_i\mathsf v_i\mathsf v_i^\top-I}\le\delta$, $\norm{\bar{\mathsf v}}\le\delta$, and
   $\widehat G:=n^{-1}\sum_i(\mathsf v_i-\bar{\mathsf v})(\mathsf v_i-\bar{\mathsf v})^\top$ has $\norm{\widehat G-I}\le2\delta$;
-\item the events $\mathcal E_1$, $\mathcal E_2(q)$ of Lemma~\ref{lem:B-des} hold; if $s_0\le q$, so does $\mathcal E_0$,
-  that is, $\mathcal E_3(q,t)\subseteq\mathcal E^+_{\rm des}(q)$ when $s_0\le q$.
+\item the events $\mathcal E_1$, $\mathcal E_2(q)$ of Lemma~\ref{lem:B-des} hold, and so does $\mathcal E_0$
+  if $s_0\le q$; that is, $\mathcal E_3(q,t)\subseteq\mathcal E^+_{\rm des}(q)$ when $s_0\le q$.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
@@ -170,7 +170,6 @@ $\rho:=\mathsf s_J-\widehat G_{J\mathsf A}\widehat G_{\mathsf A\mathsf A}^{-1}\m
 $\norm{\bar{\mathsf v}}\le\delta$; so $\norm{\widehat G_{J\mathsf A}}\le2\delta$ and $\widehat G_{\mathsf A\mathsf A},\widehat G_{JJ\cdot\mathsf A}\succeq(1-2\delta)I$
 (Schur complement); so
 $\norm\rho\le\norm{\mathsf s_J}+\frac{2\delta}{1-2\delta}\norm{\mathsf s_{\mathsf A}}\le\norm{\mathsf W_{\mathsf D\mid\mathsf A}}+3\delta\norm{\mathsf W_{\mathsf A}}+(1+3\delta)\delta\sqrt n\abs{\bar\varepsilon}$
-and $(1-2\delta)^{-1}\le1+5\delta$. The second display is the case $\mathsf A=\emptyset$, read off
-before the bound on $\norm\rho$: there $\rho=\mathsf s=\mathsf W_{\mathsf D}-\sqrt n\,\bar u_{\mathsf D}\bar\varepsilon$ with $\norm{\bar u_{\mathsf D}}\le\delta$, so
-$\norm\rho\le\norm{\mathsf W_{\mathsf D}}+\delta\sqrt n\abs{\bar\varepsilon}$ (coefficient $\delta$, not $(1+3\delta)\delta$).
+and $(1-2\delta)^{-1}\le1+5\delta$. The second display is $\mathsf A=\emptyset$, where
+$\rho=\mathsf s=\mathsf W_{\mathsf D}-\sqrt n\,\bar u_{\mathsf D}\bar\varepsilon$ and $\norm{\bar u_{\mathsf D}}\le\delta$ give the coefficient $\delta$.
 \end{proof}

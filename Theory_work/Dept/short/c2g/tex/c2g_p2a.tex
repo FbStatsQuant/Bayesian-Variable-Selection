@@ -35,7 +35,7 @@ $\mathsf F$ and each $\Psi_i$ are the same in the two experiments.
 \end{lemma}
 
 \begin{proof}
-The first row of $H_n$ (the means $\bar x,\bar y$) and its other blocks (the raw cross-products) give the centred
+The first row of $H_n$ (the means) and its other blocks (the raw cross-products) give the centred
 cross-products, hence the standard deviations $\hat s_j$, the retained set $\mathsf R_{\rm ret}=\{j:\hat s_j>0\}$ and $\mathsf F$.
 On each cell $\{\mathsf R_{\rm ret}=R\}$ off $\mathsf F$ the method (Section~\ref{sec:set-post}) uses $G_S$, $X_{c,S}^\top y_c$,
 $\norm{y_c}^2$ ($S\subseteq R$), continuous in $H_n$; by Lemma~\ref{lem:B-score}(a),(h) so are $\pi(S)$ and the conditional law of
@@ -66,7 +66,7 @@ Theorem~\ref{thm:dist} for $(s_{\Cc},A,L,c_\psi,\bar\kappa)$.
 (i) $B_n:=\{\Psi_1>n^{-c_H^{\rm ref}M}\}$ has $G_n^H(B_n)\le n^{-c_H^{\rm ref}M}$ for $n\ge n_0^{\rm ref}(M)$ (Lemma~\ref{A4:lemRef},
 Theorem~\ref{thm:dist}), so by (K) $P_n^H(B_n)\le C_Kn^{-\chi c_H^{\rm ref}M}+C_Ke^{-c_Kn}\le n^{-\chi'c_H^{\rm ref}M}$ for large
 $n$; and $\{\Psi_1>n^{-c_HM}\}\subseteq B_n$ as $\chi'<1$.
-(ii) Let $E_i:=\mathsf F\cup\{\Psi_i>K_{\varepsilon'}r_n\}$, a set of values of $H_n$. By Lemma~\ref{A4:lemRef} and
+(ii) Let $E_i:=\mathsf F\cup\{\Psi_i>K_{\varepsilon'}r_n\}$, a set of $H_n$-values. By Lemma~\ref{A4:lemRef} and
 Theorem~\ref{thm:select}, $G_n^H(E_2)\le\varepsilon'$ for $n\ge\max\{n_{C_q+1},n'_{\varepsilon'}\}$ and, under A7$'$(b),
 $G_n^H(E_3)\le\varepsilon'$ for $n\ge\max\{n_{C_q+1},n_\beta,n'_{\varepsilon'}\}$. By (K),
 $P_n^H(E_i)\le C_K\varepsilon'^\chi+C_Ke^{-c_Kn}\le\varepsilon$: the two $\OP(r_n)$ claims. Lemma~\ref{lem:B-post}(d)
@@ -98,7 +98,7 @@ The joint law of $(W,V)$ may change with $n$ within these bounds.
 \end{proposition}
 
 With Proposition~\ref{A4:propTransfer}, (a)--(d) prove Part~II, with $\chi$ the exponent of (K) found here. (a) is
-Steps~1--5; (b), (c) and (d) are proved after Step~5.
+Steps~1--5; (b)--(d) are proved after Step~5.
 
 \paragraph{Step 1: a common kernel.}\label{A4:step1} Assume (FG). $H_W$ is $n\times(k+1)$ with rows $w_i^\top$, $Z$ is $n\times m$
 with rows $z_i^\top\in\R^m$, $X=H_WB_n+ZL_n$, $y=\alpha\one+X\beta+\sigma U$. Under the data $U=V+a_ne$ and $Z$, with
@@ -231,7 +231,7 @@ Add (1)--(3).
 Let $n\ge n_K:=64(k+1)^2$, $g:=G_n^H(B)$ and $\chi:=c_t/(5+c_t)\in(0,1)$. By (\ref{A4:comp}) and
 Lemmas~\ref{A4:lemDens}--\ref{A4:lemTail}, for $1\le R\le\sqrt n/8$,
 $P_n^H(B)\le\frac{C_p}{c_g}e^{5R^2}g+C_te^{-c_tR^2}+C_{\mathcal W}e^{-c_{\mathcal W}n}$. If $\log(1/g)<5+c_t$, then $g^\chi>e^{-c_t}$
-and $P_n^H(B)\le1<e^{c_t}g^\chi$. Otherwise take $R^2:=\min\{\log(1/g)/(5+c_t),n/64\}\in[1,n/64]$ ($n/64$ if $g=0$): then
+and $P_n^H(B)\le1<e^{c_t}g^\chi$. Else take $R^2:=\min\{\log(1/g)/(5+c_t),n/64\}\in[1,n/64]$ ($n/64$ if $g=0$): then
 $e^{5R^2}g\le g^{1-5/(5+c_t)}=g^\chi$ and $e^{-c_tR^2}=\max\{g^\chi,e^{-c_tn/64}\}$, so
 $P_n^H(B)\le(C_p/c_g+C_t)g^\chi+(C_t+C_{\mathcal W})e^{-c_Kn}$. So (K) holds with
 $C_K:=\max\{C_p/c_g+C_t,\ e^{c_t},\ C_t+C_{\mathcal W}\}$, $c_K:=\min\{c_{\mathcal W},c_t/64\}$ and this $\chi$, all depending only on

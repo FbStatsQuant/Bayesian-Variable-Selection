@@ -82,3 +82,16 @@ None. No lemma in this range. Only commentary was cut: P2 349 (nonlinear $h$), 3
 
 Old: P2 325-427 = 103 lines (9288 characters). New: 84 lines (8460 characters, of which 2 are a header comment). Unit build: 2 pages
 (about 1.5 pages of text), tex errors: 0.
+
+## Post-review edits by the orchestrator (2026-12-08, 23:25 CST; after Astra's review, findings 2, 3 and "would improve" 3)
+
+The writer's second pass was stopped (no file change for 28 minutes); the unit stays at the writer's first-pass
+text (8,050 characters, ratio 0.87; the 0.84 budget was not reached) plus these three edits (now 8,171 characters):
+1. (FJ) preamble: "let $f$ be the density of $U$, $M_f:=\lVert f\rVert_\infty$" (was "let $M_f$ bound the density"),
+   as in the old text (P2:369-370), so $M_3=\pi M_f^3/\sqrt3$ keeps its value; $\Sigma_\xi:=\operatorname{Var}((U,U^2)^\top)$,
+   a $2\times2$ matrix (was $\operatorname{Cov}(U,U^2)$).
+2. (FJ) Step 1: "The proof of Lemma `A4:lemKernel` with $k=0$ ..." (was "Lemma `A4:lemKernel` with ...").
+3. (FJ) Step 4: the reduction is stated on $\{|T_n|\le R\}$ ("on $\{|T_n|\le R\}$, $|v|>R$ forces the second event
+   (step (3) of Lemma `A4:lemTail` with $r=1$), and the first bound covers $\{|T_n|>R\}$"); the factor 4 and
+   $c_t^{\rm FJ}$ are unchanged.
+These edits are checked by the second Fable (`CHECK_F2_part2.md`), which wrote none of the unit.
