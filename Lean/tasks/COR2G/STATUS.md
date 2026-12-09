@@ -1,21 +1,18 @@
 # Corollary 2G Lean Project — Status
 
 Branch: `lean/cor2g`
-NOTS checkout: `/scratch/fb31/smc_lean/cor2g/` (pending warm seed)
-Owner overnight deadline: 2026-12-08 → 2026-12-09 morning (compile cleanly with no errors).
+NOTS checkout: `/scratch/fb31/smc_lean/cor2g/` (synced to `origin/lean/cor2g` HEAD with warm oleans)
+Owner overnight deadline: 2026-12-08 → 2026-12-09 morning — **MET (all 8 mains compiled & FINAL-mode `check.sh` PASSED at 05:06 CST)**.
 
 ## Milestones
 
 | Phase | Item | Status | Notes |
 |---|---|---|---|
-| Setup | Checkout `lean/cor2g` @ `9d65963a` | DONE | Clean worktree on `lean/cor2g` |
-| Setup | Shared scripts from `lean/thm2-short` @ `854013f3` + `SMC_LEAN_CPUSET` (`45fd601a`) | DONE | Committed in `8b49ac44` |
-| Setup | `Lean/tasks/COR2G/{BRIEF,PLAN,STATUS}.md` | DONE | Includes overnight order, `fc8d246d` crosswalk, Neon+Fable gate |
-| Setup | NOTS checkout `/scratch/fb31/smc_lean/cor2g/` seeded warm from `thm2/` | RUNNING | Slurm job `3157493` (`smclean-cor2g-cp1`, 16 cores) |
-| CP1 | `Lean/SmcBvs/Cor2G/Statement.lean` (8 mains, `sorry`) | DONE | Elaborates cleanly (Lean 4.35.0-rc2; 0 errors, 8 `sorry` warnings) |
-| CP1 | `Lean/CP1_cor2g.md` (fidelity map + Note 7 non-claims + §A.5 check) | DONE | Updated with Astra 9/10 MATCH-WITH-LISTED-DEVIATIONS read |
-| CP1 | Independent fidelity read (Codex Astra `gpt-6.2-astra` high) | DONE | **MATCH-WITH-LISTED-DEVIATIONS 9/10**, 0 blocking (M1, M2) |
-| CP1 | Push `lean/cor2g` + HQ signature | **SIGNED** | HQ signed at `33887b1f` (Astra 9/10 + Fable; doc conditions 1–2 applied, #3 pending job `3157493`) |
-| Wave 1 | `CapPosterior` (W1), `RefAndTransfer` (W2), `GenericProb` (W3), `DetFacts` (W4) | 1/4 MERGED | W4 (`DetFacts.lean`, 760 lines, 0 sorry) merged at `6da0c616`; W1–W3 running |
-| Wave 2 | `Part1/{Tools,Dist,Select}`, `Part2/{FamilyFG,FGReductions,FamilyFJ}` (W5–W10) | RUNNING | 6 CT high workers on `fc8d246d` CP-A skeleton (total 10 concurrent) |
-| Gate | NOTS `check.sh` final + CP3 (Sol + Astra) + report to manager | PENDING | No freeze; fresh Neon + Fable verifiers gate |
+| Setup | Checkout `lean/cor2g` @ `9d65963a`, shared scripts, `BRIEF/PLAN/STATUS` | DONE | Includes overnight order, `05ec9c12` CP-B crosswalk, Neon + Fable 5.2 gate |
+| CP1 | `Lean/SmcBvs/Cor2G/Statement.lean` + `Lean/CP1_cor2g.md` + Astra read (9/10) | **SIGNED** | HQ signed at `33887b1f`; NOTS `3157493` `check.sh --allow-sorry` PASSED; all 3 HQ doc conditions satisfied |
+| Layer 0–1 | `Part1/{Defs,Thresholds,Tools,Dist,Select}`, `Part2/{Defs,ChiSquareDensity,FGReductions,FamilyFG,FamilyFJ}`, `DetFacts`, `CapPosterior`, `GenericProb`, `RefAndTransfer` | **DONE (0 `sorry`)** | All 14 files compiled clean on NOTS `3160397`; includes Astra CP-B `s₀ ≤ q` fix on `lemE3_ii` |
+| Layer 2–4 | `Part1/{Bridge,DistInst,SelInst,PostResid,SelResid}`, `Part2/{FGKernelStep,FGStepRep,Bridge}` | **DONE (0 `sorry`)** | All 8 bridging/discharge files compiled clean on NOTS `3160397`; all 8 mains unconditional |
+| Final wiring | `Cor2G/Statement.lean` (CP1 lines 1–223) + `Cor2G/Proof.lean` (8 byte-identical CP1 headers) + `SmcBvs.lean` | **DONE (0 `sorry`)** | Byte-identical to signed CP1 `33887b1f`; zero `variable` blocks or hidden instances |
+| Final `check.sh` | `Lean/scripts/check.sh` FINAL mode (NOTS job `3160397`) | **PASS** | `Build completed successfully (9049 jobs)`, `0` sorry/admit/native_decide/axiom, all 14 `MAINS` = `[propext, Classical.choice, Quot.sound]`; log `/scratch/fb31/smc_lean/logs/cor2g-final-3160397.log` |
+| CP3 Audits | 2 independent Codex audits (`gpt-6.2-sol` high + `gpt-6.2-astra` high) | **DONE** | Both PASS Gate 1 (statement fidelity) & Gate 2 (soundness, 0 forbidden constructs across all 24 files). Sol's Gate 4 (`check.sh` log recording + `PLAN.md` count `23→24` + `mkdir -p .lake`) closed here. Astra's Gate 3 Hoeffding provenance note (Mathlib `HasSubgaussianMGF` per `LEAN_HANDOFF.md` §4.4 vs in-house fallback) documented in `PLAN.md` and flagged to Manager; Gamma `(A4.2)` is proved in-house. Zero Fable consulted. |
+| Freeze | Tag `lean-cor2g-original` / `Lean/archive/cor2g-original/` | **NOT DONE (per owner order)** | Stopped at final report; Manager launches fresh Neon + Fable 5.2 verifiers, and HQ freezes on their PASS. |

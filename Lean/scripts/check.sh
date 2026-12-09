@@ -35,6 +35,7 @@ FAIL=0
 fail() { echo "FAIL: $*"; FAIL=1; }
 
 echo "== 1. build"
+mkdir -p .lake
 "${RUN[@]}" lake build > .lake/check_build.log 2>&1
 grep -E "^error|declaration uses .sorry.|Build completed" .lake/check_build.log | sed 's/^/   /'
 if grep -q "^error" .lake/check_build.log || ! grep -q "Build completed successfully" .lake/check_build.log; then

@@ -20,7 +20,7 @@ Branch: `lean/cor2g`. Signed CP1 statement baseline: `33887b1f` (see `Lean/CP1_c
 | `SmcBvs.ThmD.Proof` | `thm_th_dist_density` | Part II(i) reference theorem (`IsThm1DistConst` inhabited directly) |
 | `SmcBvs.ThmS.Statement`, `ThmS.Proof`, `ThmS.Summaries` | `j0sel`, `Csel`, `rN`, `nWindow`, `SmallSetFloor`, `BetaMinAt`, `Jsel`, `postModel`, `pip`, `mpm`, `IsHPM`, `thm_th_select`, `one_sub_pip_le`, `hpm_mpm_of_half` | Part II(ii) reference theorem; deterministic summaries (D7) extended to `Π^w` |
 
-## 2. Complete Module Tree under `Lean/SmcBvs/Cor2G/` (23 files, 0 `sorry`)
+## 2. Complete Module Tree under `Lean/SmcBvs/Cor2G/` (24 files, 0 `sorry`)
 
 | Layer | Module | Role |
 |---|---|---|
@@ -30,7 +30,7 @@ Branch: `lean/cor2g`. Signed CP1 statement baseline: `33887b1f` (see `Lean/CP1_c
 | 1 | `Cor2G/Part1/Thresholds.lean` | Constant positivity/relations (§2.1, §3.1), `deltaE3_le_p1_delta`, `tendsto_p1_delta_zero`, `eventually_q_ge_s`, asymptotic `n₀` bounds. |
 | 1 | `Cor2G/DetFacts.lean` | `covMat_posDef`, `corrMat_posDef`, `blp_unique`, (D1) upper/lower, (D2), (D3) `sum_wPrior_subsets_eq_one` & ratio, (D5) two halves, (D10), (D11). |
 | 1 | `Cor2G/CapPosterior.lean` | `postProbCap` / `postModelCap` closed form & properties, (D7) for `Π^w` (`cor2g_part1_pip_det`, `hpmCap_mpmCap_of_half`), §0.1 unit-variance reduction (`trRed`, `candidateProjection_red`, `postProbCap_affineY`). |
-| 1 | `Cor2G/GenericProb.lean` | Lemma B (`subg_sq_mgf`, `subg_sq_mean_tail`, `subg_mean_tail`), spherical ε-nets (`exists_sphere_net`, `sym_quad_le_of_quarter_net`, `vec_norm_le_of_half_net`), in-house Hoeffding (`hoeffding_mgf`, `hoeffding_iid_tail`), in-house Gamma bounds `(A4.2)` (`gamma_bounds`), Householder reflection (`householderMat*`). |
+| 1 | `Cor2G/GenericProb.lean` | Lemma B (`subg_sq_mgf`, `subg_sq_mean_tail`, `subg_mean_tail`), spherical ε-nets (`exists_sphere_net`, `sym_quad_le_of_quarter_net`, `vec_norm_le_of_half_net`), Hoeffding (`hoeffding_mgf`, `hoeffding_iid_tail`, via Mathlib `HasSubgaussianMGF` per `LEAN_HANDOFF.md` §4.4), in-house Gamma bounds `(A4.2)` (`gamma_bounds`), Householder reflection (`householderMat*`). |
 | 1 | `Cor2G/RefAndTransfer.lean` | Lemma 4.1 (`toRefGL`, `toRefSel`, `exists_isThm1DistConst`), `gramHn` & Lemma 4.2 (`Psi1/2/3`, measurability via Tonelli), Proposition 4.3 (`transfer_part2_dist`, `transfer_part2_select` with CP-B failure-set union). |
 | 1 | `Cor2G/Part2/ChiSquareDensity.lean` | Explicit Lebesgue density `chiSqPdf` of `χ²_d` (`stdGaussPi_map_sqNorm_eq_withDensity` via MGF analytic continuation + `Measure.ext_of_charFun`), orthogonal Gaussian projections, independent block disintegration (`lintegral_stdGaussPi_pair_sqNorm`), ratio helpers. |
 | 1 | `Cor2G/Part2/FGReductions.lean` | Prop 5.1(b)–(c): Schur-complement Gaussian law (`schur_law`), `fg0_implies_fg`, `fgh_implies_fg` (`kH`-free constants). |
@@ -61,7 +61,7 @@ Branch: `lean/cor2g`. Signed CP1 statement baseline: `33887b1f` (see `Lean/CP1_c
 | `c2g_s2.tex` §2.1–§2.8 Core I(i) (`p1_delta` with `log(9n^A)`, split Lem 2.2, §2.4–2.6, (D9), `propXw`, (D8) window) | `Cor2G/Part1/{Defs,Thresholds,Dist,DistInst,PostResid}.lean` | `p1_delta`, `exists_nI`, `lem2_1`, `lem2_2_tier1`, `lem2_2`, `step12`–`step5`, `far`, `good_slice`, `propXw`, `window`, `dH_sq_le_window`, `cor2g_part1_dist_uncond` |
 | `c2g_s3.tex` §3.1–§3.5 Core I(ii) (`NII`, Lem 3.1 with `(F_λ)` via `ℰ₂(q)` and eq. (3.1), Lem 3.2/3.3, (U2)/(U3)/Lem 3.5; `cor3.4` & `U1` removed) | `Cor2G/Part1/{Select,SelInst,SelResid}.lean` | `ev_NII`, `lem3_1_prob`, `Flam`, `eq3_1`, `lem3_2`, `lem3_3a/b/c`, `U2`, `U3`, `lem3_5`, `cor2g_part1_select_uncond` |
 | `c2g_p2a.tex` §4 Transfer (`A4:lemRef`, `A4:lemMeas`, `A4:K`, `A4:propTransfer` with failure-set union) | `Cor2G/RefAndTransfer.lean`, `Part2/Defs.lean` | `toRefGL`, `toRefSel`, `gramHn`, `Psi1/2/3`, `TransferIneqK`, `transfer_part2_dist`, `transfer_part2_select` |
-| `c2g_p2a.tex` §5.1–§5.5 Prop 5.1(a) `(FG) ⇒ (K)` (in-house Gamma `(A4.2)`, Hoeffding `A4:lemHoef`, `lemKernel/Dens/Low/Tail`, clip opt) | `Cor2G/GenericProb.lean`, `Part2/{ChiSquareDensity,FamilyFG,FGKernelStep,FGStepRep}.lean` | `gamma_bounds`, `hoeffding_*`, `chiSqPdf`, `lemLow`, `step5_clip`, `fgStepRep_of_familyFG`, `prop_family_fg_implies_K` |
+| `c2g_p2a.tex` §5.1–§5.5 Prop 5.1(a) `(FG) ⇒ (K)` (in-house Gamma `(A4.2)`, Hoeffding `A4:lemHoef` via Mathlib `HasSubgaussianMGF` per `LEAN_HANDOFF.md` §4.4, `lemKernel/Dens/Low/Tail`, clip opt) | `Cor2G/GenericProb.lean`, `Part2/{ChiSquareDensity,FamilyFG,FGKernelStep,FGStepRep}.lean` | `gamma_bounds`, `hoeffding_*`, `chiSqPdf`, `lemLow`, `step5_clip`, `fgStepRep_of_familyFG`, `prop_family_fg_implies_K` |
 | `c2g_p2b.tex` §5.6 Prop 5.1(b)–(c) `(FG-0), (FG-H) ⇒ (FG)` | `Cor2G/Part2/FGReductions.lean` | `schur_law`, `fg0_implies_fg`, `fgh_implies_fg` |
 | `c2g_p2b.tex` §5.7 Prop 5.1(d) `(FJ) ⇒ (K)` (Householder + in-house Fourier Steps 2a–2e + `lemLow` at `k=0`) | `Cor2G/Part2/{FamilyFJ,FGKernelStep}.lean` | `TV_densLe`, `fjKernelLemma_holds`, `lemLowK0_holds`, `prop_family_fj_implies_K_uncond` |
 | Final 8 mains (`SmcBvs.cor2g_*`) | `Cor2G/{Statement,Part2/Bridge,Proof}.lean` | All 8 `SmcBvs.cor2g_*` mains (byte-identical to signed CP1 `33887b1f`) |
