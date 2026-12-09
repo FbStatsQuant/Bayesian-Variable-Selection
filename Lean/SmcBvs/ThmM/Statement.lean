@@ -171,41 +171,6 @@ structure FixedCandA8a (k : ℕ) {Ω : Type*} [MeasurableSpace Ω] (Q : Measure 
 def FixedCandA8b {k : ℕ} (Q : Measure ((Fin k → ℝ) × ℝ)) : Prop :=
   ∀ j : Fin k, Integrable (fun z : (Fin k → ℝ) × ℝ => (z.1 j) ^ 2 * (epsC Q z) ^ 2) Q
 
-/-! ## Theorem 3 -/
-
-/-- **Theorem 3 (`thm:mis`).** Assume A8(a). Then
-(0) `f₀` (built from `(α_𝒞, β^𝒞, σ_𝒞²)`) is the unique maximiser of the expected Gaussian log score, and is identified;
-(1) on one measurable event `Ω₀` with `P Ω₀ = 1`, chosen before `ε`: eventually every data set has a defined
-posterior, and **(i)** `Π{d_H(f, f₀) > ε ∣ D_n^𝒞} → 0` for every `ε > 0`, **(ii)** `Π(S ⊇ S₀^𝒞 ∣ D_n^𝒞) → 1`;
-(2) if in addition A8(b) holds, on one measurable event `Ω⋆` with `P Ω⋆ = 1` the conclusions of (1) hold together
-with **(iii)** `Π(S₀^𝒞 ∣ D_n^𝒞) → 1`, and for all large `n`, `MPM = S₀^𝒞` and `S₀^𝒞` is the unique highest-probability
-model (so `HPM = S₀^𝒞` under any tie rule). `S₀^𝒞 = ∅` is covered. -/
-theorem thm_mis (k : ℕ) {Ω : Type*} [MeasurableSpace Ω] (Q : Measure ((Fin k → ℝ) × ℝ))
-    (P : Measure Ω) (Z : ℕ → Ω → (Fin k → ℝ) × ℝ) (hA8a : FixedCandA8a k Q P Z) :
-    IsUniqueLogScoreMax Q (alphaC Q) (betaC Q) (sigma2C Q) ∧
-    (∃ Ω0 : Set Ω, MeasurableSet Ω0 ∧ P Ω0 = 1 ∧ ∀ ω ∈ Ω0,
-      (∀ᶠ n : ℕ in Filter.atTop, ¬ Exceptional (prefixData Z n ω)) ∧
-      (∀ ε : ℝ, 0 < ε →
-        Filter.Tendsto
-          (fun n : ℕ => postProb (prefixData Z n ω)
-            (fun S θ v => ε < dH_mis Q (prefixData Z n ω) S θ v))
-          Filter.atTop (nhds 0)) ∧
-      Filter.Tendsto (fun n : ℕ => postProb (prefixData Z n ω) (fun S _ _ => S0C Q ⊆ S))
-        Filter.atTop (nhds 1)) ∧
-    (FixedCandA8b Q →
-      ∃ Ωstar : Set Ω, MeasurableSet Ωstar ∧ P Ωstar = 1 ∧ ∀ ω ∈ Ωstar,
-        (∀ᶠ n : ℕ in Filter.atTop, ¬ Exceptional (prefixData Z n ω)) ∧
-        (∀ ε : ℝ, 0 < ε →
-          Filter.Tendsto
-            (fun n : ℕ => postProb (prefixData Z n ω)
-              (fun S θ v => ε < dH_mis Q (prefixData Z n ω) S θ v))
-            Filter.atTop (nhds 0)) ∧
-        Filter.Tendsto (fun n : ℕ => postProb (prefixData Z n ω) (fun S _ _ => S0C Q ⊆ S))
-          Filter.atTop (nhds 1) ∧
-        Filter.Tendsto (fun n : ℕ => postModel (prefixData Z n ω) (S0C Q)) Filter.atTop (nhds 1) ∧
-        (∀ᶠ n : ℕ in Filter.atTop,
-          mpm (prefixData Z n ω) = S0C Q ∧
-          ∀ S : Finset (Fin k), IsHPM (prefixData Z n ω) S ↔ S = S0C Q)) := by
-  sorry
+-- Theorem 3 (`SmcBvs.thm_mis`) is stated and proved (header byte-identical to CP1 `3ca0a822`) in `SmcBvs/ThmM/Proof.lean`.
 
 end SmcBvs

@@ -1,9 +1,7 @@
 # Theorem 3 (`thm:mis`) `sorry` Ledger (`Lean/tasks/THM3/SORRY_LIST.md`)
 
-Updated: `2026-12-09 11:55 CST` (branch `lean/thm3`).
+Updated: `2026-12-09 13:38 CST` (branch `lean/thm3`).
 
-## Remaining `sorry`s: **1** (CP1 placeholder)
+## Remaining `sorry`s: **0** (`ThmM/Statement.lean` stub moved verbatim to `ThmM/Proof.lean` and discharged)
 
-| Module | Theorem / Lemma | Status | Notes |
-|---|---|---|---|
-| `ThmM/Statement.lean` | `SmcBvs.thm_mis` | `sorry` (CP1) | Placeholder at CP1; will be discharged in `ThmM/Proof.lean` at Wave 3 |
+All 11 modules under `Lean/SmcBvs/ThmM/` contain 0 `sorry`, 0 `admit`, 0 `axiom`, 0 `native_decide`, 0 `variable` blocks, and 0 hidden instances (NOTS FINAL `check.sh` verification in progress).

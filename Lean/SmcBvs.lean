@@ -43,3 +43,5 @@ import SmcBvs.ThmM.LILCore
 import SmcBvs.ThmM.LIL
 import SmcBvs.ThmM.PartII
 import SmcBvs.ThmM.PartI
+import SmcBvs.ThmM.PartIII
+import SmcBvs.ThmM.Proof
