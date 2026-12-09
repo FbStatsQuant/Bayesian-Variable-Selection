@@ -51,7 +51,8 @@ theorem lemma_A5_V {v s ε : ℝ} (hv : 0 < v) (hs : 0 < s) (he : 0 ≤ ε)
   have hA : affA v s ^ 2 * (1 + r ^ 2) = 2 * r := by
     unfold affA
     rw [Real.sq_sqrt (by positivity), hroot, ← hvs]
-    field_simp [hs.ne', show r ^ 2 * s + s ≠ 0 by positivity] <;> ring
+    field_simp [hs.ne', show r ^ 2 * s + s ≠ 0 by positivity]
+    ring
   have hdef : 1 - affA v s ^ 2 ≤ 2 * ε ^ 2 := by
     nlinarith [sq_nonneg (1 - affA v s)]
   have hquad : (1 - r) ^ 2 ≤ 2 * ε ^ 2 * (1 + r ^ 2) := by
@@ -105,17 +106,30 @@ theorem lemma_A5_PZ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProba
           mul_nonneg (sq_nonneg m) (sq_nonneg (Y x))])
   change (∫ x, 4 * m * q * Y x ∂μ) ≤ ∫ x, 2 * m ^ 2 * q + m ^ 2 * Y x ^ 2 +
     T.indicator (fun _ => 4 * q ^ 2) x ∂μ at h
-  rw [integral_add ((integrable_const _).add (hY.integrable_sq.const_mul _)) hind,
-    integral_add (integrable_const _) (hY.integrable_sq.const_mul _),
-    integral_const_mul (4 * m * q) Y, integral_const_mul (m ^ 2) (fun x => Y x ^ 2),
-    integral_indicator_const _ ht] at h
-  simp only [integral_const, probReal_univ, one_smul, smul_eq_mul] at h
-  change 4 * m * q * m ≤ 2 * m ^ 2 * q + m ^ 2 * q + μ.real T * (4 * q ^ 2) at h
-  have hcancel : m ^ 2 * q ≤ (μ.real T * (4 * q)) * q := by nlinarith only [h]
-  have hbound := le_of_mul_le_mul_right hcancel hq
+  have hA : Integrable (fun x => 2 * m ^ 2 * q + m ^ 2 * Y x ^ 2) μ :=
+    (integrable_const (2 * m ^ 2 * q)).add (hY.integrable_sq.const_mul (m ^ 2))
+  have e1 : (∫ x, 2 * m ^ 2 * q + m ^ 2 * Y x ^ 2 + T.indicator (fun _ => 4 * q ^ 2) x ∂μ) =
+      (∫ x, 2 * m ^ 2 * q + m ^ 2 * Y x ^ 2 ∂μ) + ∫ x, T.indicator (fun _ => 4 * q ^ 2) x ∂μ :=
+    integral_add hA hind
+  have e2 : (∫ x, 2 * m ^ 2 * q + m ^ 2 * Y x ^ 2 ∂μ) =
+      (∫ _x, 2 * m ^ 2 * q ∂μ) + ∫ x, m ^ 2 * Y x ^ 2 ∂μ :=
+    integral_add (integrable_const (2 * m ^ 2 * q)) (hY.integrable_sq.const_mul (m ^ 2))
+  have e3 : (∫ x, m ^ 2 * Y x ^ 2 ∂μ) = m ^ 2 * q := integral_const_mul (m ^ 2) (fun x => Y x ^ 2)
+  have e4 : (∫ x, 4 * m * q * Y x ∂μ) = 4 * m * q * m := integral_const_mul (4 * m * q) Y
+  have e5 : (∫ _x : Ω, 2 * m ^ 2 * q ∂μ) = 2 * m ^ 2 * q := by
+    simp only [integral_const, probReal_univ, one_smul]
+  have e6 : (∫ x, T.indicator (fun _ => 4 * q ^ 2) x ∂μ) = μ.real T * (4 * q ^ 2) := by
+    rw [integral_indicator_const _ ht, smul_eq_mul]
+  have h' : 4 * m * q * m ≤ 2 * m ^ 2 * q + m ^ 2 * q + μ.real T * (4 * q ^ 2) := by
+    linarith [h, e1, e2, e3, e4, e5, e6]
+  have hcancel : m ^ 2 * q ≤ (μ.real T * (4 * q)) * q := by nlinarith only [h']
+  have hbound : m ^ 2 ≤ μ.real T * (4 * q) := le_of_mul_le_mul_right hcancel hq
+  have hT : μ.real T = (μ S).toReal := by
+    show (μ (toMeasurable μ S)).toReal = (μ S).toReal
+    rw [measure_toMeasurable]
   change m ^ 2 / (4 * q) ≤ (μ S).toReal
-  apply (div_le_iff₀ (by positivity)).2
-  simpa [Measure.real, T, measure_toMeasurable] using hbound
+  rw [← hT]
+  exact (div_le_iff₀ (by positivity : (0 : ℝ) < 4 * q)).2 hbound
 
 /-- The centered fourth-moment estimate, including the degenerate variance case. -/
 theorem subG_fourth {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
@@ -124,7 +138,7 @@ theorem subG_fourth {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
   have h := hsg.lintegral_pow_le hm (by positivity) (k := 2) (by decide)
   have hb : (∫⁻ x, ENNReal.ofReal (ξ x ^ 4) ∂μ) ≤ ENNReal.ofReal (16 * L ^ 4 * σ ^ 4) := by
     calc _ ≤ ENNReal.ofReal (2 * ((2 : ℕ).factorial : ℝ) * (2 * (L ^ 2 * σ ^ 2)) ^ 2) := h
-         _ = _ := by congr 1; norm_num [Nat.factorial] <;> ring
+         _ = _ := by congr 1; norm_num [Nat.factorial]; ring
   have hnn : ∀ᵐ x ∂μ, 0 ≤ ξ x ^ 4 := Eventually.of_forall fun x => by positivity
   have hmeas : AEStronglyMeasurable (fun x => ξ x ^ 4) μ := (hm.pow_const 4).aestronglyMeasurable
   refine ⟨(lintegral_ofReal_ne_top_iff_integrable hmeas hnn).1
@@ -148,22 +162,42 @@ theorem lemma_A5_M4 {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProba
         (ne_top_of_le_ne_top ENNReal.ofReal_ne_top (hsg.lintegral_sq_le hm (by positivity)))
   have hi₁ := ((memLp_two_iff_integrable_sq hm.aestronglyMeasurable).2 hi₂).integrable one_le_two
   have shift : (∫ x, (a + ξ x) ^ 2 ∂μ) = a ^ 2 + σ ^ 2 := by
-    simp_rw [show ∀ x, (a + ξ x) ^ 2 = a ^ 2 + (2 * a) * ξ x + ξ x ^ 2 by intro x; ring]
-    rw [integral_add ((integrable_const _).add (hi₁.const_mul _)) hi₂,
-      integral_add (integrable_const _) (hi₁.const_mul _), integral_const_mul, hm₁, hm₂]
-    simp
+    have e0 : (fun x => (a + ξ x) ^ 2) = fun x => a ^ 2 + 2 * a * ξ x + ξ x ^ 2 := by
+      funext x; ring
+    have hA : Integrable (fun x => a ^ 2 + 2 * a * ξ x) μ :=
+      (integrable_const (a ^ 2)).add (hi₁.const_mul (2 * a))
+    have e1 : (∫ x, a ^ 2 + 2 * a * ξ x + ξ x ^ 2 ∂μ) =
+        (∫ x, a ^ 2 + 2 * a * ξ x ∂μ) + ∫ x, ξ x ^ 2 ∂μ := integral_add hA hi₂
+    have e2 : (∫ x, a ^ 2 + 2 * a * ξ x ∂μ) = (∫ _x, a ^ 2 ∂μ) + ∫ x, 2 * a * ξ x ∂μ :=
+      integral_add (integrable_const (a ^ 2)) (hi₁.const_mul (2 * a))
+    have e3 : (∫ x, 2 * a * ξ x ∂μ) = 2 * a * ∫ x, ξ x ∂μ := integral_const_mul (2 * a) ξ
+    have e4 : (∫ _x : Ω, a ^ 2 ∂μ) = a ^ 2 := by
+      simp only [integral_const, probReal_univ, one_smul]
+    rw [e0, e1, e2, e3, e4, hm₁, hm₂, mul_zero, add_zero]
   have hpt (x : Ω) : (a + ξ x) ^ 4 ≤ 8 * (a ^ 4 + ξ x ^ 4) := by
-    convert (even_two_mul 2).add_pow_le (a := a) (b := ξ x) using 1 <;> norm_num
-  have hdom : Integrable (fun x => 8 * (a ^ 4 + ξ x ^ 4)) μ :=
-    ((integrable_const _).add hi₄).const_mul _
+    nlinarith only [mul_nonneg (sq_nonneg (a - ξ x)) (sq_nonneg (a + ξ x)),
+      mul_nonneg (sq_nonneg (a - ξ x)) (add_nonneg (sq_nonneg a) (sq_nonneg (ξ x)))]
+  have hi₀ : Integrable (fun x => a ^ 4 + ξ x ^ 4) μ := (integrable_const (a ^ 4)).add hi₄
+  have hdom : Integrable (fun x => 8 * (a ^ 4 + ξ x ^ 4)) μ := hi₀.const_mul 8
   have hi : Integrable (fun x => (a + ξ x) ^ 4) μ :=
-    hdom.mono' (by fun_prop) (Eventually.of_forall fun x => by
-      rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]; exact hpt x)
-  refine ⟨shift, (memLp_two_iff_integrable_sq (by fun_prop)).2 ?_, ?_⟩
-  · simpa only [← pow_mul] using hi
+    hdom.mono' (by fun_prop : Measurable fun x => (a + ξ x) ^ 4).aestronglyMeasurable
+      (Eventually.of_forall fun x => by
+        rw [Real.norm_eq_abs, abs_of_nonneg (by positivity : (0 : ℝ) ≤ (a + ξ x) ^ 4)]
+        exact hpt x)
+  refine ⟨shift, (memLp_two_iff_integrable_sq
+    (by fun_prop : Measurable fun x => (a + ξ x) ^ 2).aestronglyMeasurable).2 ?_, ?_⟩
+  · have e : (fun x => ((a + ξ x) ^ 2) ^ 2) = fun x => (a + ξ x) ^ 4 := by
+      funext x; ring
+    show Integrable (fun x => ((a + ξ x) ^ 2) ^ 2) μ
+    rw [e]; exact hi
   · have hh := integral_mono hi hdom hpt
-    rw [integral_const_mul, integral_add (integrable_const _) hi₄] at hh
-    simp only [integral_const, probReal_univ, one_smul] at hh
+    have e1 : (∫ x, 8 * (a ^ 4 + ξ x ^ 4) ∂μ) = 8 * ∫ x, a ^ 4 + ξ x ^ 4 ∂μ :=
+      integral_const_mul 8 (fun x => a ^ 4 + ξ x ^ 4)
+    have e2 : (∫ x, a ^ 4 + ξ x ^ 4 ∂μ) = (∫ _x, a ^ 4 ∂μ) + ∫ x, ξ x ^ 4 ∂μ :=
+      integral_add (integrable_const (a ^ 4)) hi₄
+    have e3 : (∫ _x : Ω, a ^ 4 ∂μ) = a ^ 4 := by
+      simp only [integral_const, probReal_univ, one_smul]
+    rw [e1, e2, e3] at hh
     rw [shift]
     have hL₄ : 1 ≤ L ^ 4 := one_le_pow₀ hL
     nlinarith only [hh, hb₄, mul_nonneg (sub_nonneg.mpr hL₄) (show 0 ≤ a ^ 4 by positivity),
@@ -237,9 +271,13 @@ private lemma fit_of_fourth {k : ℕ} (Px : Measure (Fin k → ℝ)) [IsProbabil
   have hr : 0 < r := by
     have hh := ThmM.integral_sq_eq Px inferInstance hY
     change r = q ^ 2 + ∫ x, (Y x - q) ^ 2 ∂Px at hh
-    nlinarith [integral_nonneg (μ := Px) (fun x => sq_nonneg (Y x - q)), sq_pos_of_pos hq]
+    have hnn : 0 ≤ ∫ x, (Y x - q) ^ 2 ∂Px := integral_nonneg fun x => sq_nonneg (Y x - q)
+    linarith [hnn, pow_pos hq 2]
   have hr' : r ≤ 128 * L ^ 4 * q ^ 2 := by
-    simpa only [r, q, Y, ← pow_mul] using h₄
+    have e : (fun x => ((m₁ x - m₀ x) ^ 2) ^ 2) = fun x => (m₁ x - m₀ x) ^ 4 := by
+      funext x; ring
+    show (∫ x, ((m₁ x - m₀ x) ^ 2) ^ 2 ∂Px) ≤ 128 * L ^ 4 * (∫ x, (m₁ x - m₀ x) ^ 2 ∂Px) ^ 2
+    rw [e]; exact h₄
   let S := {x | (1 / 2) * q < Y x}
   have hS : MeasurableSet S := measurableSet_lt measurable_const ((h₁.sub h₀).pow_const 2)
   have hp : 1 / (512 * L ^ 4) ≤ Px.real S := by
@@ -258,7 +296,7 @@ private lemma fit_of_fourth {k : ℕ} (Px : Measure (Fin k → ℝ)) [IsProbabil
            div_le_div_of_nonneg_left (sq_nonneg _) (by positivity) (by linarith)
   have hdef := (deficit_on_event Px h₁ h₀ hv hσ₂ S hS hu hcut).trans hd₂
   have hmin₀ : 0 ≤ min 1 u := le_min zero_le_one hu
-  have hh := (mul_le_mul_of_nonneg_right hp (show 0 ≤ 512 / 810 * min 1 u by positivity)).trans hdef
+  have hh := (mul_le_mul_of_nonneg_right hp (mul_nonneg (by norm_num : (0 : ℝ) ≤ 512 / 810) hmin₀)).trans hdef
   have hmin : min 1 u ≤ 810 * L ^ 4 * ε ^ 2 := by
     have hid : 1 / (512 * L ^ 4) * (512 / 810 * min 1 u) = min 1 u / (810 * L ^ 4) := by
       field_simp [hL₀.ne'] <;> ring
@@ -303,25 +341,35 @@ theorem lemma_A5_HL (tr : TruthSeq) (n : ℕ)
     have hsd : tr.sd n j ≠ 0 := (Real.sqrt_pos.mpr (hvar j)).ne'
     dsimp [w, TruthSeq.zeta]
     field_simp [hsd] <;> ring
-  have hξ : Measurable ξ := by dsimp [ξ, TruthSeq.wz, TruthSeq.zeta]; fun_prop
+  have hξ : Measurable ξ := by
+    show Measurable fun x : Fin (tr.p n) → ℝ => ∑ j, w j * ((x j - tr.mean n j) / tr.sd n j)
+    fun_prop
   have hmean : ∫ x, ξ x ∂(tr.Px n) = 0 := integral_wzs hL₂ w
   have hcov : δ ⬝ᵥ covMat tr n *ᵥ δ = ∫ x, ξ x ^ 2 ∂(tr.Px n) := by
     simp_rw [hw]
     exact covMat_quad tr n hL₂ δ
+  have hnn : 0 ≤ ∫ x, ξ x ^ 2 ∂(tr.Px n) := integral_nonneg fun x => sq_nonneg (ξ x)
   have hs : s ^ 2 = ∫ x, ξ x ^ 2 ∂(tr.Px n) := by
-    dsimp [s, predNorm]
-    rw [hcov, Real.sq_sqrt (integral_nonneg (fun x => sq_nonneg _))]
+    show Real.sqrt (δ ⬝ᵥ covMat tr n *ᵥ δ) ^ 2 = _
+    rw [hcov]
+    exact Real.sq_sqrt hnn
   have hvs : variance ξ (tr.Px n) = s ^ 2 :=
     (variance_of_integral_eq_zero hξ.aemeasurable hmean).trans hs.symm
   have hsg : SubG ξ (tr.Px n) (L ^ 2 * s ^ 2) := by
     intro t
-    have hh := hSG t w (fun j hj => by simp [w, δ, hsupp j hj])
+    have hh := hSG t w (fun j hj => by
+      show tr.sd n j * (b j - tr.β n j) = 0
+      rw [hsupp j hj, mul_zero])
     change _ ≤ ENNReal.ofReal (Real.exp (L ^ 2 * t ^ 2 * variance ξ (tr.Px n) / 2)) at hh
-    rw [hvs] at hh
-    simpa only [mul_assoc, mul_left_comm, mul_comm] using hh
+    rw [hvs, show L ^ 2 * t ^ 2 * s ^ 2 / 2 = L ^ 2 * s ^ 2 * t ^ 2 / 2 by ring] at hh
+    exact hh
   have hdiff (x) : (a + ∑ j, x j * b j) - tr.trueMean n x = c + ξ x := by
-    rw [hw]
-    simp only [c, δ, TruthSeq.trueMean, mul_sub, sub_mul, Finset.sum_sub_distrib, mul_comm] <;> ring
+    have e1 : ξ x = ∑ j, x j * b j - ∑ j, x j * tr.β n j - ∑ j, tr.mean n j * δ j := by
+      rw [hw x, ← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib]
+      exact Finset.sum_congr rfl fun j _ => by simp only [δ]; ring
+    rw [e1]
+    simp only [c, TruthSeq.trueMean]
+    ring
   obtain ⟨hsecond, hmem, hfourth⟩ := lemma_A5_M4 (tr.Px n) hξ hL hsg hmean hs.symm c
   have hh := fit_of_fourth (tr.Px n) (m₁ := fun x => a + ∑ j, x j * b j)
     (m₀ := tr.trueMean n) (by fun_prop) (measurable_trueMean tr n) hv hσ hL he he' hd
@@ -370,27 +418,27 @@ theorem exists_energy_tail_radius {k : ℕ} (Q : Measure ((Fin k → ℝ) × ℝ
       (fun n => Eventually.of_forall fun z => by
         have hE : 0 ≤ augmentedEnergy z := Finset.sum_nonneg fun _ _ => sq_nonneg _
         by_cases hz : (n : ℝ) + 1 < augmentedEnergy z <;>
-          simp [F, Set.indicator_apply, hz, Real.norm_eq_abs, abs_of_nonneg hE, hE])
+          simp [F, hz, Real.norm_eq_abs, abs_of_nonneg hE, hE])
       (Eventually.of_forall fun z => by
         refine tendsto_const_nhds.congr' ?_
         obtain ⟨N, hN⟩ := exists_nat_gt (augmentedEnergy z)
         filter_upwards [eventually_ge_atTop N] with n hn
         have hn' : (N : ℝ) ≤ n := by exact_mod_cast hn
-        simp [F, Set.indicator_apply, show ¬(n : ℝ) + 1 < augmentedEnergy z by linarith])
+        simp [F, show ¬(n : ℝ) + 1 < augmentedEnergy z by linarith])
     simpa using hD
   have hg : 0 < lambdaMin (popGamma Q) / 4 := div_pos (lambdaMin_popGamma_pos Q h) (by norm_num)
   obtain ⟨n, hn⟩ := (hlim.eventually (gt_mem_nhds hg)).exists
   refine ⟨Real.sqrt ((n : ℝ) + 1), Real.sqrt_pos.mpr (by positivity), ?_⟩
   rw [Real.sq_sqrt (by positivity)]
   refine le_trans (le_of_eq (integral_congr_pt (fun z => ?_))) hn.le
-  by_cases hz : (n : ℝ) + 1 < augmentedEnergy z <;> simp [F, Set.indicator_apply, hz]
+  by_cases hz : (n : ℝ) + 1 < augmentedEnergy z <;> simp [F, hz]
 
 /-- A5:SB. Uniform small-ball probability for all augmented coefficient vectors. -/
 theorem lemma_A5_SB {k : ℕ} (Q : Measure ((Fin k → ℝ) × ℝ)) (h : PopA8 Q) :
     ∃ t : ℝ, 0 < t ∧ ∃ p : ℝ, 0 < p ∧ p ≤ 1 ∧ ∀ b : Option (Fin k) → ℝ,
       ENNReal.ofReal p ≤ Q {z | t ^ 2 * (∑ o, b o ^ 2) ≤ (∑ o, b o * popZ z.1 o) ^ 2} := by
   classical
-  letI : IsProbabilityMeasure Q := h.prob
+  have : IsProbabilityMeasure Q := h.prob
   let g := lambdaMin (popGamma Q)
   have hg : 0 < g := lambdaMin_popGamma_pos Q h
   obtain ⟨R, hR, htail⟩ := exists_energy_tail_radius Q h
@@ -421,7 +469,7 @@ theorem lemma_A5_SB {k : ℕ} (Q : Measure ((Fin k → ℝ) × ℝ)) (h : PopA8 
     (measurableSet_lt measurable_const energy_measurable)
   have htail_g : (∫ z, tail z ∂Q) ≤ g / 4 := by
     refine le_trans (le_of_eq (integral_congr_pt (fun z => ?_))) htail
-    by_cases hz : R ^ 2 < augmentedEnergy z <;> simp [tail, Set.indicator_apply, hz]
+    by_cases hz : R ^ 2 < augmentedEnergy z <;> simp [tail, hz]
   have hcs (z) : D z ^ 2 ≤ N * augmentedEnergy z :=
     Finset.sum_mul_sq_le_sq_mul_sq _ _ _
   -- Charge large design rows to the common tail. On bounded rows only the
@@ -433,7 +481,7 @@ theorem lemma_A5_SB {k : ℕ} (Q : Measure ((Fin k → ℝ) × ℝ)) (h : PopA8 
       apply (hcs z).trans
       apply mul_le_mul_of_nonneg_left _ hpos.le
       by_cases big : R ^ 2 < augmentedEnergy z
-      · have heq : tail z = augmentedEnergy z := by simp [tail, Set.indicator_apply, big]
+      · have heq : tail z = augmentedEnergy z := by simp [tail, big]
         rw [heq]
         linarith [sq_nonneg t, sq_nonneg R]
       · linarith [le_of_not_gt big, sq_nonneg t]
@@ -444,9 +492,19 @@ theorem lemma_A5_SB {k : ℕ} (Q : Measure ((Fin k → ℝ) × ℝ)) (h : PopA8 
   have hh := integral_mono_of_nonneg (Eventually.of_forall (fun z => sq_nonneg (D z)))
     (((htail_i.add (integrable_const (t ^ 2))).add hI).const_mul N) (Eventually.of_forall hpt)
   change (∫ z, D z ^ 2 ∂Q) ≤ ∫ z, N * (tail z + t ^ 2 + S.indicator (fun _ => R ^ 2) z) ∂Q at hh
-  rw [integral_const_mul, integral_add (htail_i.add (integrable_const _)) hI,
-    integral_add htail_i (integrable_const _), integral_indicator_const _ hSm] at hh
-  simp only [integral_const, probReal_univ, one_smul, smul_eq_mul] at hh
+  have hA : Integrable (fun z => tail z + t ^ 2) Q := htail_i.add (integrable_const (t ^ 2))
+  have e1 : (∫ z, N * (tail z + t ^ 2 + S.indicator (fun _ => R ^ 2) z) ∂Q) =
+      N * ∫ z, tail z + t ^ 2 + S.indicator (fun _ => R ^ 2) z ∂Q :=
+    integral_const_mul N (fun z => tail z + t ^ 2 + S.indicator (fun _ => R ^ 2) z)
+  have e2 : (∫ z, tail z + t ^ 2 + S.indicator (fun _ => R ^ 2) z ∂Q) =
+      (∫ z, tail z + t ^ 2 ∂Q) + ∫ z, S.indicator (fun _ => R ^ 2) z ∂Q := integral_add hA hI
+  have e3 : (∫ z, tail z + t ^ 2 ∂Q) = (∫ z, tail z ∂Q) + ∫ _z, t ^ 2 ∂Q :=
+    integral_add htail_i (integrable_const (t ^ 2))
+  have e4 : (∫ _z : (Fin k → ℝ) × ℝ, t ^ 2 ∂Q) = t ^ 2 := by
+    simp only [integral_const, probReal_univ, one_smul]
+  have e5 : (∫ z, S.indicator (fun _ => R ^ 2) z ∂Q) = Q.real S * R ^ 2 := by
+    rw [integral_indicator_const _ hSm, smul_eq_mul]
+  rw [e1, e2, e3, e4, e5] at hh
   have hquad : b ⬝ᵥ popGamma Q *ᵥ b = ∫ z, D z ^ 2 ∂Q :=
     quad_gram Q (fun o z => popZ z.1 o)
       (fun i j => integrable_mul_of_memLp_two (memLp_popZ Q h.toPopMoments i) (memLp_popZ Q h.toPopMoments j)) b
@@ -470,7 +528,7 @@ theorem lemma_A5_ID {k : ℕ} (Q : Measure ((Fin k → ℝ) × ℝ)) (h : PopA8 
       euclidNorm (fun j => b j - betaC Q j) ≤ ε ∧ |v - sigma2C Q| ≤ ε := by
   classical
   let Px := Q.map Prod.fst
-  letI : IsProbabilityMeasure Px :=
+  have : IsProbabilityMeasure Px :=
     (Measure.isProbabilityMeasure_map_iff measurable_fst.aemeasurable).mpr h.prob
   let s := sigma2C Q
   have hs : 0 < s := sigma2C_pos Q h
@@ -504,8 +562,9 @@ theorem lemma_A5_ID {k : ℕ} (Q : Measure ((Fin k → ℝ) × ℝ)) (h : PopA8 
     let S := {x | t ^ 2 * N ≤ (m₁ x - m₀ x) ^ 2}
     have hS : MeasurableSet S := measurableSet_le measurable_const ((h₁.sub h₀).pow_const 2)
     have hdiff (x : Fin k → ℝ) : ∑ o, b' o * popZ x o = m₁ x - m₀ x := by
-      simp only [Fintype.sum_option, popZ, b', mul_one, m₁, m₀, sub_mul, mul_sub,
-        Finset.sum_sub_distrib, mul_comm] <;> ring
+      simp only [Fintype.sum_option, popZ, b', mul_one, m₁, m₀, mul_sub,
+        Finset.sum_sub_distrib, mul_comm]
+      ring
     have hmass : p ≤ Px.real S := by
       apply (ENNReal.ofReal_le_iff_le_toReal (measure_ne_top Px S)).mp
       change ENNReal.ofReal p ≤ (Q.map Prod.fst) S
@@ -527,7 +586,7 @@ theorem lemma_A5_ID {k : ℕ} (Q : Measure ((Fin k → ℝ) × ℝ)) (h : PopA8 
     exact (not_le_of_gt hηc) ((mul_le_mul_of_nonneg_right hmass hc.le).trans hh)
   · change |v - s| ≤ ε
     have hvabs : |v - s| = |v / s - 1| * s := by
-      calc |v - s| = |(v / s - 1) * s| := by congr 1; field_simp [hs.ne'] <;> ring
+      calc |v - s| = |(v / s - 1) * s| := by congr 1; field_simp [hs.ne']
            _ = _ := by rw [abs_mul, abs_of_pos hs]
     rw [hvabs]
     nlinarith only [mul_le_mul_of_nonneg_right hvar hs.le, (le_div_iff₀ (by positivity : 0 < 8 * s)).mp hηv]
