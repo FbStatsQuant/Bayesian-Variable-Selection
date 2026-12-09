@@ -92,8 +92,9 @@ $w_T=\Theta_Tu$".
 `A0_preliminaries.tex`, `A0b_notation.tex`).
 
 **Kept with new content:** `A2:FD`, `A2:ongood`, `A2:supersums`, `A2:sagainst`, `A2:eq:C.1`, `A2:eq:C.2`,
-`A2:eq:C.3`, `A2:design` (items (iii), (iv), (vi), (vii)), `lem:B-gram`, `eq:B-aux-centred`. None is cited outside
-`A0e_design.tex` / `A2_thm2.tex`.
+`A2:eq:C.3`, `A2:design` (items (iii), (iv), (vi), (vii)), `lem:B-gram`, `eq:B-aux-centred`.
+A0b_notation.tex:67 also cites A2:design for $q_n=q_n(1)$. All other uses of these labels are within
+A0e_design.tex and A2_thm2.tex.
 
 **Removed (10), consumers at base:**
 
@@ -137,17 +138,20 @@ full, with every step justified.
 
 ## 6. Lean note for R2 (final; read-only, nothing built)
 
-**Statements.** `ThmS/Statement.lean`, `thm_th_select` and `cor_fixed_effects` (`ThmS/Proof.lean`) must stay
-byte-identical; the public constants `j0sel`, `Cstar`, `c0sel`, `Csel`, `Cq`, `nWindow` do not move. The paper's
-statements are untouched (lock check 1). `FDClass`, `FDConclusion` and everything in `ThmS/FD` are internal.
+**Statements.** Keep ThmS/Statement.lean and the public declaration headers of thm_th_select and
+cor_fixed_effects byte-identical. Retain the public constants j0sel, Cstar, c0sel, Csel, Cq and nWindow.
+This commit changes no Lean file, and the paper's statements are untouched (lock check 1). `FDClass`,
+`FDConclusion` and everything in `ThmS/FD` are internal. The *proof body* of `thm_th_select` is not
+byte-identical after the port: at `ThmS/Proof.lean` 95–98 it supplies `FDConclusion` with $\varphi/2$ through
+the old `thmFD` interface.
 
 | Module (`Lean/SmcBvs/ThmS/…`) | Lines | After R2 |
 |---|---:|---|
-| `Statement`, `Summaries`, `Reduce`, `Proof`, `Consts` | 137, 174, 165, 224, 135 | **kept**; `Proof` re-reads the new `expectation_bound` |
+| `Statement`, `Summaries`, `Reduce`, `Proof`, `Consts` | 137, 174, 165, 224, 135 | Keep the public statements, summaries, reduction and constants. Update the local hFD witness and the application of expectation_bound in the proof of thm_th_select for the new class parameters. |
 | `FD/Chi` | 267 | **kept**: `chi_trunc` (needs $d\le\tau$; here $\tau_j=\mathsf B_Aj\log n\ge j$), `projDiff_*`, `chi_upper` |
 | `FD/Defs` | 78 | **rewritten**: `FDClass` with a window `q`, the floor on every `T` with `1 ≤ |T| ≤ q`, (W), and a target `J` with (SIG); `msharp`, `Jsamp`, `BM` deleted; `Ziv` takes `J`; `Zi`, `Lstar` kept |
 | `FD/Frame` | 377 | **reduced**: score ratio and posterior bounds kept (`lr`, `lr_eq`, `postProb_le_sum_lr`, `PT`, `yc`, `bsc`, `chiJ`, `NS`, `VS`); `En`, `etaN`, `delta2N`, `rhoN`, `CmF`, `msharp_add_le` deleted; `NCond` 11 → 5 fields |
-| `FD/SizeScale`, `FD/SizeDen`, `FD/SizeTail` | 178, 344, 352 | **replaced** by the frame's testing inequality and one call; `Dist/LemmaX/P1.thmTa`, `P1.lemNum`, `ContrastMarg` reused |
+| `FD/SizeScale`, `FD/SizeDen`, `FD/SizeTail` | 178, 344, 352 | Replace by the all-response evidence bound and the model-set testing bound. Reuse the contrast marginal, SmcBvs.LX.thmTa at parameter $3M/2$, and SmcBvs.LX.lemNum. |
 | `FD/GoodDefs`, `FD/GoodG12`, `FD/Good` | 89, 178, 57 | **reduced** to (N1), (N2) with the size-dependent threshold |
 | `FD/GoodG34` | 195 | **deleted** |
 | `FD/OnGood` | 348 | **rewritten** (about half) |
@@ -164,18 +168,22 @@ statements are untouched (lock check 1). `FDClass`, `FDConclusion` and everythin
    becomes its corollary with an unchanged statement (Theorem 1 and Cor 2G unaffected).
 2. *(SIG) from it* (about 60–100 lines): $\min_\gamma\lVert\mu-X_S\gamma\rVert^2$ as a quadratic form of $G_D$ at a
    vector with $j$-th entry $\theta^*_j$; A7$'$(a) on $D$; $(\sigma_j/\hat s_j)\theta^*_j=\sigma_j\beta^*_j$.
-3. *Frame* (shared with R1): the evidence lower bound for every $y$ (`A0r:test`(a), Gamma bound on
-   $[\nu,\nu+\sqrt\nu]$); the testing inequality for a model set and a data event (`A0r:test`(c), extending
-   `P1.thmTa` and `P1.lemNum`); the noise event with the size-dependent projection bound (`A0r:noise`).
+3. Prove A0r:test(a) for every response and A0r:noise with its size-dependent projection bound. For the
+   endpoints used by R2, LX.bplus $(3M/2)=3b_0(M+1)$ (frozen Lean has $\mathrm{bplus}(M)=b_0(2M+3)$,
+   `Dist/LemmaX/Constants.lean` 37; the frame uses $b_+=3b_0(M+1)$). On the good event apply LX.thmTa at that
+   parameter, use the new evidence bound, and bound the restricted numerator integral by its unrestricted value
+   from LX.lemNum. This gives A0r:test(c). The full shared A0r:test(b) additionally uses the response-scale joint
+   kernel and Tonelli for a fixed Borel draw set and response event.
 4. *The deterministic remainder bound* $\mathsf h\le\bar{\mathsf h}=3(\mathsf B+1)(1+1/g_0)$ on the noise event
    (`A0r:noise`, last clause) and the ridge-fit upper bound at the weak floor (`A0r:comp`(c)); they replace
    `fd_M_ge`, `fd_tdiff`, `onGood_c`, `onGood_d`.
-5. *Prior tail on the window*: $\sum_{|S\cup S_0|>q}w(|S|)\le2^{s_0-q}$ (from `Prior/Lemmas.lem_prior_c_tail`);
-   `prior_tail_msharp` goes. `Prior/Lemmas.lem_prior_d` (the Lean form of `A2:weights`(d)) stays in the frozen tree,
-   unused by Theorem 2.
+5. *Prior tail on the window*: $\sum_{|S\cup S_0|>q}w(|S|)\le2^{s_0-q}$ (from `Prior/Lemmas.lem_prior_c_tail`).
+   The window tail replaces TS.prior_tail_msharp in ThmS/FD/SizeTail.lean. Keep SmcBvs.lem_prior_d in
+   Prior/Lemmas.lean. It lower-bounds the normalized prior weight at the true size and is used by
+   Dist/LemmaX/Far.lean.
 
 Order for a matched proof: 1 → new `FDClass` / `FDConclusion` → frame items → `OnGood` → `Super*` → `Under` →
-`UnderMass` / `Assembly` / `Main` → `Design` → `Integrate` → rebuild `Proof` with `thm_th_select` byte-identical.
+`UnderMass` / `Assembly` / `Main` → `Design` → `Integrate` → rebuild `Proof` with the declaration header of `thm_th_select` byte-identical.
 Rough size (PLAN's estimate, not refined): 1,100–2,100 lines reworked, net −750 to −1,450.
 
 ## 7. Open points
@@ -188,3 +196,9 @@ Rough size (PLAN's estimate, not refined): 1,100–2,100 lines reworked, net −
    the pre-check's request); it can go.
 4. No reviewer has read the integrated `.tex`; the reviews covered the drafts. The three integration-time
    differences are listed at the end of §2.
+
+## 8. After the gating review (`REVIEW_C2A.md`, PASS-WITH-FIXES)
+
+Findings 1–4 are applied in §3 and §6 above; nits 5 and 6 in `A0b_notation.tex` (row of the two (W)s),
+`A0_preliminaries.tex` and `A2_thm2.tex` (`\Needspace{4\baselineskip}` before two headings). Gates rerun on top of
+commit 2b: lock check PASS, build 0 errors / 0 undefined / 0 multiply defined, 184 pages.
