@@ -68,7 +68,7 @@ lemma measurable_dot_of {α ι : Type*} [MeasurableSpace α] [Fintype ι] {f g :
 lemma measurable_mulVec_of {α : Type*} [MeasurableSpace α] {n : ℕ}
     {A : α → Matrix (Fin n) (Fin n) ℝ} {v : α → Fin n → ℝ} (hA : Measurable A) (hv : Measurable v) :
     Measurable fun a => A a *ᵥ v a := by
-  refine measurable_pi_lambda _ fun i => ?_
+  refine Measurable.of_eval fun i => ?_
   simp only [mulVec, dotProduct]
   exact Finset.measurable_sum _ fun j _ =>
     (Measurable.eval_matrix (i := i) (j := j) hA).mul ((measurable_pi_apply j).comp hv)
@@ -101,24 +101,24 @@ lemma measurable_reflMat {n : ℕ} : Measurable (reflMat : (Fin n → ℝ) → M
 
 /-- Product of two measures each dominated by a multiple of a reference measure. -/
 lemma prod_le_mul_of_le {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
-    {μ₁ λ₁ : Measure X} {μ₂ λ₂ : Measure Y} [SFinite μ₂] [SFinite λ₂] [SFinite μ₁] [SFinite λ₁]
+    {μ₁ ν₁ : Measure X} {μ₂ ν₂ : Measure Y} [SFinite μ₂] [SFinite ν₂] [SFinite μ₁] [SFinite ν₁]
     {C₁ C₂ : ℝ≥0∞}
-    (h₁ : ∀ A, MeasurableSet A → μ₁ A ≤ C₁ * λ₁ A) (h₂ : ∀ A, MeasurableSet A → μ₂ A ≤ C₂ * λ₂ A)
+    (h₁ : ∀ A, MeasurableSet A → μ₁ A ≤ C₁ * ν₁ A) (h₂ : ∀ A, MeasurableSet A → μ₂ A ≤ C₂ * ν₂ A)
     (A : Set (X × Y)) (hA : MeasurableSet A) :
-    μ₁.prod μ₂ A ≤ C₁ * C₂ * λ₁.prod λ₂ A := by
-  have hle : μ₁ ≤ C₁ • λ₁ := by
+    μ₁.prod μ₂ A ≤ C₁ * C₂ * ν₁.prod ν₂ A := by
+  have hle : μ₁ ≤ C₁ • ν₁ := by
     rw [Measure.le_iff]
     intro B hB
     rw [Measure.smul_apply, smul_eq_mul]
     exact h₁ B hB
-  have hm : Measurable fun x => λ₂ (Prod.mk x ⁻¹' A) := measurable_measure_prodMk_left hA
+  have hm : Measurable fun x => ν₂ (Prod.mk x ⁻¹' A) := measurable_measure_prodMk_left hA
   rw [Measure.prod_apply hA, Measure.prod_apply hA]
-  calc ∫⁻ x, μ₂ (Prod.mk x ⁻¹' A) ∂μ₁ ≤ ∫⁻ x, C₂ * λ₂ (Prod.mk x ⁻¹' A) ∂μ₁ :=
+  calc ∫⁻ x, μ₂ (Prod.mk x ⁻¹' A) ∂μ₁ ≤ ∫⁻ x, C₂ * ν₂ (Prod.mk x ⁻¹' A) ∂μ₁ :=
         lintegral_mono fun x => h₂ _ (measurable_prodMk_left hA)
-    _ ≤ ∫⁻ x, C₂ * λ₂ (Prod.mk x ⁻¹' A) ∂(C₁ • λ₁) := lintegral_mono' hle le_rfl
-    _ = C₁ * (C₂ * ∫⁻ x, λ₂ (Prod.mk x ⁻¹' A) ∂λ₁) := by
+    _ ≤ ∫⁻ x, C₂ * ν₂ (Prod.mk x ⁻¹' A) ∂(C₁ • ν₁) := lintegral_mono' hle le_rfl
+    _ = C₁ * (C₂ * ∫⁻ x, ν₂ (Prod.mk x ⁻¹' A) ∂ν₁) := by
         rw [lintegral_smul_measure, smul_eq_mul, lintegral_const_mul _ hm]
-    _ = C₁ * C₂ * ∫⁻ x, λ₂ (Prod.mk x ⁻¹' A) ∂λ₁ := by rw [mul_assoc]
+    _ = C₁ * C₂ * ∫⁻ x, ν₂ (Prod.mk x ⁻¹' A) ∂ν₁ := by rw [mul_assoc]
 
 /-- From `c ≤ λ_min(C)` (`c > 0`) to the quadratic-form bound `c ‖x‖² ≤ xᵀ C x`. -/
 lemma le_rayleigh_of_le_lambdaMin {r : ℕ} {C : Matrix (Fin r) (Fin r) ℝ} {c : ℝ} (hc : 0 < c)
@@ -269,12 +269,12 @@ theorem hhMat_zero (cols : ℕ → Fin n → ℝ) :
         hlo j (by omega), hy_ne j (by omega), add_zero]
 
 lemma measurable_hhTail (r : ℕ) : Measurable (hhTail (n := n) r) := by
-  refine measurable_pi_lambda _ fun j => ?_
+  refine Measurable.of_eval fun j => ?_
   simp only [hhTail]
   exact measurable_const.mul (measurable_pi_apply j)
 
 lemma measurable_hhTarget (r : ℕ) : Measurable (hhTarget (n := n) r) := by
-  refine measurable_pi_lambda _ fun j => ?_
+  refine Measurable.of_eval fun j => ?_
   simp only [hhTarget]
   exact measurable_const.mul (Real.continuous_sqrt.measurable.comp
     (measurable_dot_of (measurable_hhTail r) (measurable_hhTail r)))
@@ -284,7 +284,7 @@ lemma measurable_hhStep {α : Type*} [MeasurableSpace α] (r : ℕ) {M : α → 
     Measurable fun a => hhStep r (M a) (c a) := by
   have hx : Measurable fun a => M a *ᵥ c a := measurable_mulVec_of hM hc
   have hu : Measurable fun a => hhTail r (M a *ᵥ c a) - hhTarget r (M a *ᵥ c a) :=
-    measurable_pi_lambda _ fun j =>
+    Measurable.of_eval fun j =>
       ((measurable_pi_apply j).comp ((measurable_hhTail r).comp hx)).sub
         ((measurable_pi_apply j).comp ((measurable_hhTarget r).comp hx))
   simp only [hhStep]
@@ -347,7 +347,7 @@ lemma continuous_statG : Continuous (statG : (Fin (k + 1 + d) → ℝ) → TVSpa
   exact h1.prodMk ((continuous_vOfG d).comp h2)
 
 lemma measurable_canonNG (d : ℕ) : Measurable (canonNG (k := k) d) := by
-  refine measurable_pi_lambda _ fun j => ?_
+  refine Measurable.of_eval fun j => ?_
   refine Fin.addCases (fun a => ?_) (fun b => ?_) j
   · simp only [canonNG, Fin.append_left]
     exact (measurable_pi_apply a).comp measurable_fst
@@ -476,7 +476,7 @@ lemma measurable_colsN {n : ℕ} (r : ℕ) : Measurable fun ω : Fin n → RowWV
   · have e : (fun ω : Fin n → RowWV k => colsN ω r) = fun ω => colW ω ⟨r, h⟩ := by
       funext ω; simp [colsN, h]
     rw [e]
-    refine measurable_pi_lambda _ fun i => ?_
+    refine Measurable.of_eval fun i => ?_
     exact ((continuous_apply (⟨r, h⟩ : Fin (k + 1))).comp (continuous_fgWVec k)).measurable.comp
       (measurable_pi_apply i).fst
   · have e : (fun ω : Fin n → RowWV k => colsN ω r) = fun _ => 0 := by
@@ -616,6 +616,7 @@ lemma fgKer_apply (tr : TruthSeq) (Bn : Matrix (Fin (k + 1)) (Fin (tr.p (k + 1 +
     fgKer tr Bn Ln ω y = (Measure.pi fun _ : Fin (k + 1 + d) => stdGaussPi m).map (fgKerF tr Bn Ln ω y) :=
   kerOf_apply _ _ _ y
 
+set_option maxHeartbeats 400000 in
 /-- **`A4:lemKernel`, pointwise**: for every `(ω, U)`, the law of `gramHn(data(ω, Z, U))` over the Gaussian
 innovations `Z` is `𝒦(ω, statG (M(ω) U))`. -/
 theorem slice_eq (tr : TruthSeq) (Bn : Matrix (Fin (k + 1)) (Fin (tr.p (k + 1 + d))) ℝ)
@@ -647,7 +648,7 @@ theorem slice_eq (tr : TruthSeq) (Bn : Matrix (Fin (k + 1)) (Fin (tr.p (k + 1 + 
   have hQU : Qm *ᵥ U = (rotM ω)ᵀ *ᵥ canonNG d (statG (rotM ω *ᵥ U)) := by
     rw [hQm, ← mulVec_mulVec, ← mulVec_mulVec, hM, hRx]
   have hG : Measurable (fgKerF tr Bn Ln ω (statG (rotM ω *ᵥ U))) :=
-    (measurable_fgKerF tr Bn Ln ω).comp measurable_prodMk_left
+    (measurable_fgKerF tr Bn Ln ω).of_uncurry_left
   have hpre : {Z | gramHn (dataFG tr (k + 1 + d) Bn Ln ω Z U) ∈ B} =
       rotG Qm ⁻¹' (fgKerF tr Bn Ln ω (statG (rotM ω *ᵥ U)) ⁻¹' B) := by
     ext Z
@@ -727,10 +728,14 @@ theorem pi_split_eq {A B C : Type*} [MeasurableSpace A] [MeasurableSpace B] [Mea
 
 lemma measurable_splitArr {A B C : Type*} [MeasurableSpace A] [MeasurableSpace B] [MeasurableSpace C]
     (N : ℕ) : Measurable
-      (fun r : Fin N → A × B × C => ((fun i => (r i).1), ((fun i => (r i).2.1), (fun i => (r i).2.2)))) :=
-  (measurable_pi_lambda _ fun i => (measurable_pi_apply i).fst).prodMk
-    ((measurable_pi_lambda _ fun i => (measurable_pi_apply i).snd.fst).prodMk
-      (measurable_pi_lambda _ fun i => (measurable_pi_apply i).snd.snd))
+      (fun r : Fin N → A × B × C => ((fun i => (r i).1), ((fun i => (r i).2.1), (fun i => (r i).2.2)))) := by
+  have h1 : Measurable fun r : Fin N → A × B × C => fun i => (r i).1 :=
+    Measurable.of_eval fun i => (measurable_pi_apply (X := fun _ : Fin N => A × B × C) i).fst
+  have h2 : Measurable fun r : Fin N → A × B × C => fun i => (r i).2.1 :=
+    Measurable.of_eval fun i => (measurable_pi_apply (X := fun _ : Fin N => A × B × C) i).snd.fst
+  have h3 : Measurable fun r : Fin N → A × B × C => fun i => (r i).2.2 :=
+    Measurable.of_eval fun i => (measurable_pi_apply (X := fun _ : Fin N => A × B × C) i).snd.snd
+  exact h1.prodMk (h2.prodMk h3)
 
 /-- The pair `(f(a, b), c)` under `μ ⊗ ν₁ ⊗ ν₂` is `law(f) ⊗ ν₂`. -/
 lemma map_pair_indep {A B C D : Type*} [MeasurableSpace A] [MeasurableSpace B] [MeasurableSpace C]
@@ -806,7 +811,7 @@ def tvPF (an : ℝ) (ω : Fin (k + 1 + d) → RowWV k) (e : Fin (k + 1 + d) → 
 lemma measurable_tvPF (an : ℝ) : Measurable (Function.uncurry (tvPF (k := k) (d := d) an)) := by
   have hV : Measurable fun q : (Fin (k + 1 + d) → RowWV k) × (Fin (k + 1 + d) → ℝ) =>
       fun i => (q.1 i).2 + an * q.2 i := by
-    refine measurable_pi_lambda _ fun i => ?_
+    refine Measurable.of_eval fun i => ?_
     exact ((measurable_pi_apply i).comp measurable_fst).snd.add
       (measurable_const.mul ((measurable_pi_apply i).comp measurable_snd))
   exact continuous_statG.measurable.comp (measurable_mulVec_of (measurable_rotM.comp measurable_fst) hV)
@@ -821,7 +826,7 @@ lemma pWKer_apply (an : ℝ) (ω : Fin (k + 1 + d) → RowWV k) :
     pWKer k d an ω = (stdGaussPi (k + 1 + d)).map (tvPF an ω) := kerOf_apply _ _ _ ω
 
 lemma measurable_tvPF_slice (an : ℝ) (ω : Fin (k + 1 + d) → RowWV k) : Measurable (tvPF an ω) :=
-  (measurable_tvPF an).comp measurable_prodMk_left
+  (measurable_tvPF (k := k) (d := d) an).of_uncurry_left
 
 /-- The Gaussian-reference law of `(t, v)`: density `φ_{k+1}(t) √(2d) f_d(d + √(2d) v)`. -/
 def refLaw (k d : ℕ) : Measure (TVSpace k) :=
@@ -894,13 +899,13 @@ theorem repr_P_eq (tr : TruthSeq) (Q : ∀ n, Measure ((Fin (tr.p n) → ℝ) ×
   have hrow := measurable_rowPF tr (k + 1 + d) Bn Ln an
   have hrows : Measurable fun r : Fin (k + 1 + d) → RowWV k × (Fin m → ℝ) × ℝ =>
       fun i => rowPF tr (k + 1 + d) Bn Ln an (r i) :=
-    measurable_pi_lambda _ fun i => hrow.comp (measurable_pi_apply i)
+    Measurable.of_eval fun i => hrow.comp (measurable_pi_apply i)
   have hFm : Measurable fun q : (Fin (k + 1 + d) → RowWV k) × (Fin (k + 1 + d) → Fin m → ℝ) ×
       (Fin (k + 1 + d) → ℝ) =>
       gramHn (dataFG tr (k + 1 + d) Bn Ln q.1 q.2.1 (fun i => (q.1 i).2 + an * q.2.2 i)) := by
     have h1 : Measurable fun q : (Fin (k + 1 + d) → RowWV k) × (Fin (k + 1 + d) → Fin m → ℝ) ×
         (Fin (k + 1 + d) → ℝ) => (q.1, (q.2.1, fun i => (q.1 i).2 + an * q.2.2 i)) :=
-      measurable_fst.prodMk (measurable_snd.fst.prodMk (measurable_pi_lambda _ fun i =>
+      measurable_fst.prodMk (measurable_snd.fst.prodMk (Measurable.of_eval fun i =>
         ((measurable_pi_apply i).comp measurable_fst).snd.add
           (measurable_const.mul ((measurable_pi_apply i).comp measurable_snd.snd))))
     exact measurable_gramHn.comp ((continuous_dataFG tr (k + 1 + d) Bn Ln).measurable.comp h1)
@@ -948,7 +953,7 @@ theorem repr_G_eq (tr : TruthSeq) (Q : ∀ n, Measure ((Fin (tr.p n) → ℝ) ×
   have hrow := measurable_rowGF tr (k + 1 + d) Bn Ln
   have hrows : Measurable fun r : Fin (k + 1 + d) → RowWV k × (Fin m → ℝ) × ℝ =>
       fun i => rowGF tr (k + 1 + d) Bn Ln (r i) :=
-    measurable_pi_lambda _ fun i => hrow.comp (measurable_pi_apply i)
+    Measurable.of_eval fun i => hrow.comp (measurable_pi_apply i)
   have hFm : Measurable fun q : (Fin (k + 1 + d) → RowWV k) × (Fin (k + 1 + d) → Fin m → ℝ) ×
       (Fin (k + 1 + d) → ℝ) => gramHn (dataFG tr (k + 1 + d) Bn Ln q.1 q.2.1 q.2.2) :=
     measurable_gramHn.comp (continuous_dataFG tr (k + 1 + d) Bn Ln).measurable
@@ -996,7 +1001,7 @@ theorem gauss_shift_le (r : ℕ) (c : Fin r → ℝ) {a : ℝ} (ha : 0 < a) (A :
     (stdGaussPi r).map (fun g => c + a • g) A ≤
       ENNReal.ofReal ((2 * π * a ^ 2) ^ (-(r : ℝ) / 2)) * volume A := by
   have hf : Measurable fun g : Fin r → ℝ => c + a • g :=
-    (continuous_const.add (continuous_const.smul continuous_id)).measurable
+    (continuous_const.fun_add (continuous_const_smul a)).measurable
   have hden : ∀ x : Fin r → ℝ, ENNReal.ofReal (∏ i, gaussianPDFReal 0 1 (x i)) ≤
       ENNReal.ofReal ((2 * π) ^ (-(r : ℝ) / 2)) := by
     intro x
@@ -1149,15 +1154,17 @@ theorem pW_eq_prod {k d : ℕ} (an : ℝ) (ω : Fin (k + 1 + d) → RowWV k) :
   have hM := rotM_orth ω
   have hRm : Measurable fun e : Fin (k + 1 + d) → ℝ => rotM ω *ᵥ e :=
     measurable_mulVec_of measurable_const measurable_id
+  have hcg : Measurable fun g : Fin (k + 1 + d) → ℝ => c + an • g :=
+    (continuous_const.fun_add (continuous_const_smul an)).measurable
   have hst : Measurable fun g : Fin (k + 1 + d) → ℝ => statG (c + an • g) :=
-    continuous_statG.measurable.comp (continuous_const.add (continuous_const.smul continuous_id)).measurable
+    continuous_statG.measurable.comp hcg
   have e1 : tvPF an ω = (fun g => statG (c + an • g)) ∘ (fun e => rotM ω *ᵥ e) := by
     funext e
     show statG (rotM ω *ᵥ fun i => (ω i).2 + an * e i) = statG (c + an • (rotM ω *ᵥ e))
     have : (fun i => (ω i).2 + an * e i) = (fun i => (ω i).2) + an • e := by funext i; rfl
     rw [this, mulVec_add, mulVec_smul, hc]
   have hf₁ : Measurable fun t : Fin (k + 1) → ℝ => tStatG c + an • t :=
-    (continuous_const.add (continuous_const.smul continuous_id)).measurable
+    (continuous_const.fun_add (continuous_const_smul an)).measurable
   have hf₂ : Measurable fun τ : Fin d → ℝ => vOfG d (∑ b, (tauG c b + an * τ b) ^ 2) :=
     ((continuous_vOfG d).comp (continuous_finset_sum _ fun b _ =>
       (continuous_const.add (continuous_const.mul (continuous_apply b))).pow 2)).measurable
@@ -1363,9 +1370,9 @@ lemma mgf_mult_U (μWV : Measure (RowWV k)) [IsProbabilityMeasure μWV] {C0 B an
         ring
 
 /-- The `(k+1)²` Hoeffding events for the entries of `n⁻¹ H_Wᵀ H_W`. -/
-lemma quad_lower {r N : ℕ} (w : Fin N → Fin r → ℝ) (Σm : Matrix (Fin r) (Fin r) ℝ) {c0 τ0 : ℝ}
-    (hΣ : ∀ x : Fin r → ℝ, c0 * (x ⬝ᵥ x) ≤ x ⬝ᵥ Σm *ᵥ x) (hτ0 : 0 ≤ τ0)
-    (hgood : ∀ a b, |∑ i, (w i a * w i b - Σm a b)| < (N : ℝ) * τ0) (x : Fin r → ℝ) :
+lemma quad_lower {r N : ℕ} (w : Fin N → Fin r → ℝ) (Sg : Matrix (Fin r) (Fin r) ℝ) {c0 τ0 : ℝ}
+    (hSg : ∀ x : Fin r → ℝ, c0 * (x ⬝ᵥ x) ≤ x ⬝ᵥ Sg *ᵥ x) (hτ0 : 0 ≤ τ0)
+    (hgood : ∀ a b, |∑ i, (w i a * w i b - Sg a b)| < (N : ℝ) * τ0) (x : Fin r → ℝ) :
     ((N : ℝ) * c0 - (N : ℝ) * τ0 * (r : ℝ)) * (x ⬝ᵥ x) ≤ ∑ i, (∑ b, x b * w i b) ^ 2 := by
   have hexp : ∑ i, (∑ b, x b * w i b) ^ 2 = ∑ a, ∑ b, x a * x b * ∑ i, w i a * w i b := by
     calc ∑ i, (∑ b, x b * w i b) ^ 2 = ∑ i, ∑ a, ∑ b, x a * x b * (w i a * w i b) := by
@@ -1375,17 +1382,17 @@ lemma quad_lower {r N : ℕ} (w : Fin N → Fin r → ℝ) (Σm : Matrix (Fin r)
       _ = ∑ a, ∑ i, ∑ b, x a * x b * (w i a * w i b) := Finset.sum_comm
       _ = ∑ a, ∑ b, ∑ i, x a * x b * (w i a * w i b) := Finset.sum_congr rfl fun a _ => Finset.sum_comm
       _ = ∑ a, ∑ b, x a * x b * ∑ i, w i a * w i b := by simp only [Finset.mul_sum]
-  have hS : ∀ a b, ∑ i, w i a * w i b = (N : ℝ) * Σm a b + ∑ i, (w i a * w i b - Σm a b) := by
+  have hS : ∀ a b, ∑ i, w i a * w i b = (N : ℝ) * Sg a b + ∑ i, (w i a * w i b - Sg a b) := by
     intro a b
     rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
     ring
-  have hq : x ⬝ᵥ Σm *ᵥ x = ∑ a, ∑ b, x a * x b * Σm a b := by
+  have hq : x ⬝ᵥ Sg *ᵥ x = ∑ a, ∑ b, x a * x b * Sg a b := by
     simp only [dotProduct, mulVec, Finset.mul_sum]
     exact Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => by ring
-  have hD : ∀ a b, -(|x a| * |x b| * ((N : ℝ) * τ0)) ≤ x a * x b * ∑ i, (w i a * w i b - Σm a b) := by
+  have hD : ∀ a b, -(|x a| * |x b| * ((N : ℝ) * τ0)) ≤ x a * x b * ∑ i, (w i a * w i b - Sg a b) := by
     intro a b
     have h1 := hgood a b
-    have h2 : |x a * x b * ∑ i, (w i a * w i b - Σm a b)| ≤ |x a| * |x b| * ((N : ℝ) * τ0) := by
+    have h2 : |x a * x b * ∑ i, (w i a * w i b - Sg a b)| ≤ |x a| * |x b| * ((N : ℝ) * τ0) := by
       rw [abs_mul, abs_mul]
       exact mul_le_mul_of_nonneg_left h1.le (mul_nonneg (abs_nonneg _) (abs_nonneg _))
     exact (neg_le_neg h2).trans (neg_abs_le _)
@@ -1398,16 +1405,16 @@ lemma quad_lower {r N : ℕ} (w : Fin N → Fin r → ℝ) (Σm : Matrix (Fin r)
     rw [sq, Finset.sum_mul_sum]
   have hN : (0 : ℝ) ≤ N := Nat.cast_nonneg _
   calc ((N : ℝ) * c0 - (N : ℝ) * τ0 * r) * (x ⬝ᵥ x)
-      ≤ (N : ℝ) * (x ⬝ᵥ Σm *ᵥ x) - (N : ℝ) * τ0 * (∑ a, |x a|) ^ 2 := by
-        have h1 := mul_le_mul_of_nonneg_left (hΣ x) hN
+      ≤ (N : ℝ) * (x ⬝ᵥ Sg *ᵥ x) - (N : ℝ) * τ0 * (∑ a, |x a|) ^ 2 := by
+        have h1 := mul_le_mul_of_nonneg_left (hSg x) hN
         have h2 := mul_le_mul_of_nonneg_left hCS (mul_nonneg hN hτ0)
-        nlinarith
-    _ = ∑ a, ∑ b, (x a * x b * ((N : ℝ) * Σm a b) + -(|x a| * |x b| * ((N : ℝ) * τ0))) := by
+        linarith
+    _ = ∑ a, ∑ b, (x a * x b * ((N : ℝ) * Sg a b) + -(|x a| * |x b| * ((N : ℝ) * τ0))) := by
         rw [hq, ← hsq, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib]
         refine Finset.sum_congr rfl fun a _ => ?_
         rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib]
         exact Finset.sum_congr rfl fun b _ => by ring
-    _ ≤ ∑ a, ∑ b, (x a * x b * ((N : ℝ) * Σm a b) + x a * x b * ∑ i, (w i a * w i b - Σm a b)) := by
+    _ ≤ ∑ a, ∑ b, (x a * x b * ((N : ℝ) * Sg a b) + x a * x b * ∑ i, (w i a * w i b - Sg a b)) := by
         refine Finset.sum_le_sum fun a _ => Finset.sum_le_sum fun b _ => ?_
         exact add_le_add le_rfl (hD a b)
     _ = ∑ i, (∑ b, x b * w i b) ^ 2 := by
@@ -1482,6 +1489,7 @@ section Tail
 
 variable {k d : ℕ}
 
+set_option maxHeartbeats 400000 in
 /-- **The deterministic core of `A4:lemTail`**: if the empirical Gram matrix is within `τ₀ = c₀/(2(k+1))` of
 `E[w wᵀ]` entrywise, each `n⁻¹ ∑ wᵢ_b Uᵢ` is below `τ₂`, and `n⁻¹ ∑ (Uᵢ² - 1)` is below `τ₃`, then `(t, v) ∈ 𝖱`. -/
 theorem box_of_good {μWV : Measure (RowWV k)} {c0 R : ℝ}
@@ -1525,8 +1533,8 @@ theorem box_of_good {μWV : Measure (RowWV k)} {c0 R : ℝ}
     have hb := h2 b
     rw [abs_mul, abs_inv, abs_of_pos hNpos, inv_mul_lt_iff₀ hNpos] at hb
     have hab := abs_lt.mp hb
-    have hsq : (∑ i, colW ω b i * U i) ^ 2 < (Nr * √(c0 * R ^ 2 / (2 * ((k : ℝ) + 1) * Nr))) ^ 2 := by
-      nlinarith [hab.1, hab.2]
+    have hsq : (∑ i, colW ω b i * U i) ^ 2 < (Nr * √(c0 * R ^ 2 / (2 * ((k : ℝ) + 1) * Nr))) ^ 2 :=
+      sq_lt_sq' hab.1 hab.2
     have e : (Nr * √(c0 * R ^ 2 / (2 * ((k : ℝ) + 1) * Nr))) ^ 2 =
         Nr * (c0 * R ^ 2 / (2 * ((k : ℝ) + 1))) := by
       rw [mul_pow, hτ2sq]
@@ -1585,7 +1593,7 @@ theorem box_of_good {μWV : Measure (RowWV k)} {c0 R : ℝ}
       have h' : ((64 * (k + 1) ^ 2 : ℕ) : ℝ) ≤ ((k + 1 + d : ℕ) : ℝ) := by exact_mod_cast hn2
       rw [← hNr] at h'
       push_cast at h'
-      nlinarith [h']
+      linarith [h']
     rw [hsNdef]
     calc 8 * ((k : ℝ) + 1) = √((8 * ((k : ℝ) + 1)) ^ 2) := (Real.sqrt_sq (by positivity)).symm
       _ ≤ √Nr := Real.sqrt_le_sqrt h64
@@ -1597,15 +1605,18 @@ theorem box_of_good {μWV : Measure (RowWV k)} {c0 R : ℝ}
     exact Real.sqrt_le_sqrt (by rw [hdR]; linarith)
   have hR0 : 0 ≤ R := by linarith
   have hRR : R * R ≤ R * (sN / 8) := mul_le_mul_of_nonneg_left hR2 hR0
-  have hkR : (k : ℝ) + 1 ≤ R * (sN / 8) := by nlinarith [hsNpos0, hk8, hR1]
+  have hkR : (k : ℝ) + 1 ≤ R * (sN / 8) := by
+    have h8 : (0 : ℝ) ≤ sN / 8 := div_nonneg hsNpos0.le (by norm_num)
+    have h' := mul_le_mul_of_nonneg_right hR1 h8
+    linarith
   have hℓd : |ℓ - (d : ℝ)| ≤ R * √(2 * (d : ℝ)) := by
     have e : ℓ - (d : ℝ) = (s + ℓ - Nr) - s + ((k : ℝ) + 1) := by rw [hdR]; ring
     rw [e]
     have hA := abs_lt.mp h3'
     calc |(s + ℓ - Nr) - s + ((k : ℝ) + 1)| ≤ 3 * R * sN / 4 + R ^ 2 + ((k : ℝ) + 1) := by
           rw [abs_le]
-          constructor <;> nlinarith [hA.1, hA.2, hs0, htR, hk1]
-      _ ≤ R * sN := by nlinarith [hRR, hkR]
+          constructor <;> linarith [hA.1, hA.2, hs0, htR, hk1]
+      _ ≤ R * sN := by linarith [hRR, hkR]
       _ ≤ R * √(2 * (d : ℝ)) := mul_le_mul_of_nonneg_left h2d hR0
   show (∑ a, (statG x).1 a ^ 2) ≤ R ^ 2 ∧ |(statG x).2| ≤ R
   refine ⟨?_, ?_⟩
