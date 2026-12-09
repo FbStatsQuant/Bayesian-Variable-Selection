@@ -79,6 +79,7 @@ theorem good_compl_le {X : RedSetting P n Ω Dr} (hABC : P.CondABC n) (I : CoreI
     (ht2 : t ≤ Real.log n ^ 2) :
     X.μ {ω | ¬ X.good t ω} ≤ ENNReal.ofReal (9 * Real.exp (-t)) := by
   have hn1 : 1 ≤ n := by exact_mod_cast (show (1 : ℝ) ≤ n by have := P.n_ge hABC; linarith)
+  have hn0 : (0 : ℝ) < n := by have := P.n_ge hABC; linarith
   have hK := P.K_pos
   have hp1 : 1 ≤ X.p := by have := X.hp2; omega
   have hδ : deltaE3 P.L n X.p (P.q n) t ≤ 1 / 8 :=
@@ -128,7 +129,7 @@ theorem good_compl_le {X : RedSetting P n Ω Dr} (hABC : P.CondABC n) (I : CoreI
       rw [hτ2sq] at hsq
       have : (n : ℝ) * X.eb ω ^ 2 ≤ n * (P.K ^ 2 * (2 * t / n)) :=
         mul_le_mul_of_nonneg_left hsq.le hn0.le
-      have e : (n : ℝ) * (P.K ^ 2 * (2 * t / n)) = 2 * P.K ^ 2 * t := by field_simp; ring
+      have e : (n : ℝ) * (P.K ^ 2 * (2 * t / n)) = 2 * P.K ^ 2 * t := by field_simp
       linarith
     · intro T hT1 hTq
       by_contra hlt
@@ -216,6 +217,7 @@ theorem good_compl_le {X : RedSetting P n Ω Dr} (hABC : P.CondABC n) (I : CoreI
         congr 1; ring
 
 
+set_option maxHeartbeats 1600000 in
 /-- **(E1′) and (E3′) clause 1 of Lemma 2.2** (the corresponding steps of `Dist.lem2_2_tier1`, verbatim), under
 the deterministic facts `e2_eq`, `WT_nn`, `Qsup`, `Pe_empty` and Lemma PR (`PRT`) at `ω`. -/
 theorem tier1_part {X : RedSetting P n Ω Dr} (hABC : P.CondABC n) {t : ℝ} (ht1 : 1 ≤ t)
@@ -269,8 +271,7 @@ theorem tier1_part {X : RedSetting P n Ω Dr} (hABC : P.CondABC n) {t : ℝ} (ht
     have h44 : 44 * Real.sqrt (t / n) ≤ 15 * r := by
       rw [← hsq]; nlinarith [mul_le_mul_of_nonneg_left (show (44 : ℝ) ≤ 15 * n by linarith) hst]
     have h1 := mul_le_mul_of_nonneg_left h44 hK2
-    have e := congrArg (fun z => 44 * P.K ^ 2 * z) hsq
-    simp only at e
+    have e : 44 * P.K ^ 2 * (Real.sqrt (t / n) * n) = 44 * P.K ^ 2 * r := by rw [hsq]
     nlinarith
   have hE1c : X.eb ω ^ 2 ≤ 2 * P.K ^ 2 * t / n := by
     rw [le_div_iff₀ hn0]; linarith
@@ -289,9 +290,16 @@ theorem tier1_part {X : RedSetting P n Ω Dr} (hABC : P.CondABC n) {t : ℝ} (ht
       rw [hbb, mul_pow, mul_pow, Real.sq_sqrt hn0.le, sq_abs]; ring
     have hb2' : bb ^ 2 ≤ 2 * t := by
       rw [hb2]
-      have : P.dn n ^ 2 * P.K ^ 2 ≤ 1 := by nlinarith
+      have hdK0 : 0 ≤ P.dn n * P.K := mul_nonneg hδ0 (by linarith)
+      have hdK : P.dn n ^ 2 * P.K ^ 2 ≤ 1 := by
+        have h1 : (P.dn n * P.K) ^ 2 ≤ 1 := pow_le_one₀ hdK0 hδK
+        calc P.dn n ^ 2 * P.K ^ 2 = (P.dn n * P.K) ^ 2 := by ring
+          _ ≤ 1 := h1
       have h := mul_le_mul_of_nonneg_left hN1b (sq_nonneg (P.dn n))
-      nlinarith
+      calc P.dn n ^ 2 * (↑n * X.eb ω ^ 2) ≤ P.dn n ^ 2 * (2 * P.K ^ 2 * t) := h
+        _ = (P.dn n ^ 2 * P.K ^ 2) * (2 * t) := by ring
+        _ ≤ 1 * (2 * t) := mul_le_mul_of_nonneg_right hdK (by linarith)
+        _ = 2 * t := one_mul _
     have hab : (a + bb) ^ 2 ≤ 2 * X.WT ω T + 2 * bb ^ 2 := by nlinarith [sq_nonneg (a - bb)]
     have hvk2 := hABC.c_vk
     have hlp := X.log_p_le hn1
@@ -529,7 +537,7 @@ lemma D10_of (hn : 2 ≤ n) {D : Data n (tr.p n)} (hsy : sy D ≠ 0) (J : Finset
   · rw [Matrix.sub_mulVec]
     rfl
   · split_ifs with h0
-    · exact div_nonneg (mul_nonneg (by have : (2 : ℝ) ≤ n := by exact_mod_cast hn; linarith)
+    · exact div_nonneg (mul_nonneg (by have h2 : (2 : ℝ) ≤ n := (by exact_mod_cast hn); linarith)
         (sq_nonneg _)) hng.le
     · rw [ycV_dot hn D]
       exact le_rfl
@@ -903,6 +911,7 @@ theorem selResid_at (pp : SelPar) (hv : pp.Valid) (tr : TruthSeq) (Q : ∀ n, Me
       Finset.eq_univ_of_card _ (by rw [Fintype.card_fin]; exact hpret)
     have hj : j ∈ retained D := by rw [hu]; exact Finset.mem_univ j
     unfold retained at hj
+    classical
     exact (Finset.mem_filter.mp hj).2
   -- DG
   · intro D hD S J hd hSJ
