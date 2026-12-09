@@ -1,4 +1,5 @@
 import SmcBvs.ThmS.FD.Defs
+import SmcBvs.ThmS.Consts
 import SmcBvs.Design.BR
 
 /-!
@@ -142,13 +143,8 @@ theorem design_step {tr : TruthSeq} {P : ∀ n, Measure (Data n (tr.p n))} {s : 
   have hBMj : ∀ Cβ : ℝ, 0 ≤ Cβ → ∀ j, Cβ * tNp n (tr.p n) ≤ φ * tr.beff n j →
       Cβ ^ 2 / 16 * Real.log n / (n * (φ / 2) ^ 2) ≤ thetaVec (DX X) (tr.β n) j ^ 2 := by
     intro Cβ hCβ j hj
-    have hpR : (1 : ℝ) ≤ tr.p n := by exact_mod_cast (by omega : 1 ≤ tr.p n)
-    have hsn : 0 < Real.sqrt n := Real.sqrt_pos.2 hnR
-    have hlp : Real.log ((tr.p n : ℝ) * Real.sqrt n) = Real.log (tr.p n) + Real.log n / 2 := by
-      rw [Real.log_mul (by positivity) hsn.ne', Real.log_sqrt hnR.le]
-    have hlogp : 0 ≤ Real.log (tr.p n : ℝ) := Real.log_nonneg hpR
-    have hT0 : 0 ≤ Real.log ((tr.p n : ℝ) * Real.sqrt n) / n := by
-      rw [hlp]; positivity
+    have h12 := half_log_le_log_p_sqrt (n := n) (p := tr.p n) hn1 (by omega)
+    have hT0 : 0 ≤ Real.log ((tr.p n : ℝ) * Real.sqrt n) / n := div_nonneg (by linarith) hnR.le
     have ht2 : tNp n (tr.p n) ^ 2 = Real.log ((tr.p n : ℝ) * Real.sqrt n) / n := by
       unfold tNp; rw [Real.sq_sqrt hT0]
     have ht0 : 0 ≤ tNp n (tr.p n) := Real.sqrt_nonneg _
@@ -164,7 +160,7 @@ theorem design_step {tr : TruthSeq} {P : ∀ n, Measure (Data n (tr.p n))} {s : 
     have k2 : Cβ ^ 2 * Real.log ((tr.p n : ℝ) * Real.sqrt n) ≤ φ ^ 2 * tr.beff n j ^ 2 * n := by
       rw [← k1]; exact mul_le_mul_of_nonneg_right hsq hnR.le
     have k3 : Cβ ^ 2 * Real.log n ≤ 2 * (Cβ ^ 2 * Real.log ((tr.p n : ℝ) * Real.sqrt n)) := by
-      rw [hlp]; nlinarith [sq_nonneg Cβ]
+      nlinarith [mul_le_mul_of_nonneg_left h12 (sq_nonneg Cβ)]
     have k4 : φ ^ 2 * tr.beff n j ^ 2 * n ≤ 2 * thetaVec (DX X) (tr.β n) j ^ 2 * (φ ^ 2 * n) := by
       nlinarith [mul_pos hφ2 hnR]
     nlinarith
