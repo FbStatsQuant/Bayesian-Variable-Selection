@@ -1,129 +1,31 @@
-% sections/05b_tools.tex -- Appendix B.2: deterministic tools shared by the proofs.
+% A0c_tools.tex -- crosswalk lemmas for two earlier labels, then the scale reduction and the Hellinger bound.
+% D5 (Team T1, 2026-12-09): the statements and proofs of lem:B-post and lem:B-score are in A0t_tools.tex (one copy);
+% the two labels stay as thin crosswalk lemmas with their old item letters, for the later sections that cite them.
 
 \subsubsection{Deterministic tools}\label{sec:B-tools}
 
-The results of this section hold for every data set; no probability enters.
+The results of this section hold for every data set; no probability enters. Lemmas~\ref{lem:B-post}
+and~\ref{lem:B-score} keep two labels of an earlier version of this appendix: each of their items, under its old
+letter, is a result of Section~\ref{sec:B-posttools}, which proves it.
 
 \begin{lemma}[Posterior summaries]\label{lem:B-post}
-Let $p\ge1$, let $\Pi$ be any probability on the subsets of $\set p$ (for example, a probability on
-$\Om$, extended by zero), and let $\Sz\subseteq\set p$. Put $\PIP_j:=\Pi(\{S:j\in S\})$,
-$\MPM:=\{j:\PIP_j>\tfrac12\}$, and let $\HPM$ be any maximiser of $\Pi$, with any rule for ties. Then:
-\begin{enumerate}[label=(\alph*)]
-  \item $\max_{1\le j\le p}\abs{\PIP_j-\ind{j\in\Sz}}\le1-\Pi(\Sz)$; more generally,
-    $\abs{\Pi(\mathcal S)-\mathbf 1_{\mathcal S}(\Sz)}\le1-\Pi(\Sz)$ for every set $\mathcal S$ of models.
-  \item If $\Pi(\Sz)>\tfrac12$, then $\Sz$ is the unique maximiser of $\Pi$, so $\HPM=\Sz$ for every rule for ties,
-    and $\MPM=\Sz$.
-  \item $\sup_h\abs{\sum_S\Pi(S)h(S)-h(\Sz)}=1-\Pi(\Sz)$, the supremum being over all functions $h$ from the subsets
-    of $\set p$ to $[0,1]$.
-  \item For $J\subseteq\Sz$ and $j\in J$: $1-\PIP_j\le\Pi(\{S:S\not\supseteq J\})$.
-\end{enumerate}
+Items (a), (b) and (d) are items 1, 2 and 3 of Lemma~\ref{A2:summaries}, for any probability $\Pi$ on the subsets of
+$\set p$ (for example $\Pi(\cdot\mid D_n)$ extended by zero) and any $S_0\subseteq\set p$; in~(b), $\mathrm{HPM}=S_0$ for every
+rule for ties, since $S_0$ is the unique maximiser.
 \end{lemma}
-
-\begin{proof}
-(a) $\Pi(\mathcal S)-\mathbf 1_{\mathcal S}(\Sz)=\sum_{S\ne\Sz}\Pi(S)\{\mathbf 1_{\mathcal S}(S)-\mathbf 1_{\mathcal S}(\Sz)\}$, and each bracket lies in $[-1,1]$, so
-$\abs{\Pi(\mathcal S)-\mathbf 1_{\mathcal S}(\Sz)}\le\sum_{S\ne\Sz}\Pi(S)=1-\Pi(\Sz)$. Take $\mathcal S=\{S:j\in S\}$.
-(b) For $S\ne\Sz$, $\Pi(S)\le1-\Pi(\Sz)<\tfrac12<\Pi(\Sz)$. By~(a), $j\in\Sz$ implies $\PIP_j\ge\Pi(\Sz)>\tfrac12$, and
-$j\notin\Sz$ implies $\PIP_j\le1-\Pi(\Sz)<\tfrac12$; so $\MPM=\Sz$.
-(c) ``$\le$'': as in~(a), with $h(S)-h(\Sz)\in[-1,1]$. ``$\ge$'': $h(S)=\ind{S\ne\Sz}$ gives
-$\sum_S\Pi(S)h(S)-h(\Sz)=1-\Pi(\Sz)$.
-(d) $\{S:j\notin S\}\subseteq\{S:S\not\supseteq J\}$ because $j\in J$, so
-$1-\PIP_j=\Pi(\{S:j\notin S\})\le\Pi(\{S:S\not\supseteq J\})$.
-\end{proof}
-
-If $\Sz\notin\Om$ (for example, if $\sz>K$), then $\Pi(\Sz)=0$, so~(a) and~(c) are trivial and~(b) is vacuous.
-
-\paragraph{Setting of the next lemma.} Let $n\ge3$, and let the data have $p_{\mathrm{ret}}\ge2$ non-constant columns
-and a non-constant response. Within this setting $p$ stands for $p_{\mathrm{ret}}$, as in Section~\ref{sec:model}:
-$X$, $y$, $G_S$, $z_S$, $H_S$, $\SSq_S$ are those of~\eqref{eq:standardise} and~\eqref{eq:HS},
-$\Om=\{S\subseteq\set p:\abs S\le K\}$ with $K=\min(p,\lfloor n/2\rfloor)$, and the prior is $\varpi(\abs S)$
-of~\eqref{eq:score}. For a model $S$ let
-\[
-  \mathsf D_S:=\frac{\det H_S}{\det(G_S+I)}\quad(\mathsf D_\emptyset=1),\qquad
-  \upsilon_n(\lambda):=\frac{(n+1)\lambda+1}{\lambda+1}\quad(\lambda\ge0),\qquad
-  \mathsf M_S:=nX_SH_S^{-1}X_S^\top ,
-\]
-and let $P_{X_S}$ be the orthogonal projection onto the column space of $X_S$. The posterior probability of a model is
-$\Pin{S}=\pis{S}$ (Section~\ref{sec:theory-setting}).
 
 \begin{lemma}[Score and conditional posterior]\label{lem:B-score}
-In the setting above:
-\begin{enumerate}[label=(\alph*)]
-  \item $\Pin{S}\propto\varpi(\abs S)\,\mathsf D_S^{-1/2}\,(2b_0+\SSq_S)^{-(a_0+n/2)}$ on $\Om$.
-  \item If $\lambda_1,\dots,\lambda_{\abs S}\ge0$ are the eigenvalues of $G_S$, then
-    $\mathsf D_S=\prod_l\upsilon_n(\lambda_l)$; $\upsilon_n$ is increasing, with $\upsilon_n(0)=1$ and
-    $\sup_\lambda\upsilon_n(\lambda)=n+1$; hence $1\le\mathsf D_S\le(n+1)^{\abs S}$.
-  \item If $S\subseteq S'$, then $\SSq_{S'}\le\SSq_S$.
-  \item For $j\notin S$, with $\lambda:=\lmin(G_{S\cup\{j\}})$: $\mathsf D_{S\cup\{j\}}/\mathsf D_S\ge\upsilon_n(\lambda)$.
-  \item \emph{(Invariance.)} The model marginal $S\mapsto\Pin{S}$ depends on the data only through $(X,y)$. In particular it is
-    unchanged when $\yr$ is replaced by $(\yr-a_\circ\one)/\sigma_\circ$ for deterministic $a_\circ\in\R$ and
-    $\sigma_\circ>0$, and when the raw design $\Xr$ is replaced by any raw design with the same standardised matrix $X$,
-    for example by $X$ itself.
-  \item \emph{(Ridge fit.)} $\SSq_S=y^\top(I-\mathsf M_S)y$ and $\SSq_S\ge\norm{(I-P_{X_S})y}^2$. If $S\ne\emptyset$
-    and $\lmin(G_S)\ge g>0$, then $I-\mathsf M_S\preceq(I-P_{X_S})+\mathsf r_gP_{X_S}$ with $\mathsf r_g:=(1+1/g)/(n+1)$.
-  \item \emph{(Conditional posterior, standardised scale.)} $S\mapsto\Pin{S}$ is the exact model marginal of the working
-    model $y\mid S,\theta_S,v\sim\Normal_n(X_S\theta_S,vI_n)$, $\theta_S\mid S,v\sim\Normal(0,nv(G_S+I)^{-1})$,
-    $v\sim\IG(a_0,b_0)$, $S\sim\varpi(\abs S)$. Given $S$,
-    $\theta_S\mid v,S,y\sim\Normal(nH_S^{-1}z_S,\ nvH_S^{-1})$ and $v\mid S,y\sim\IG(a_0+n/2,\ b_0+\SSq_S/2)$.
-  \item \emph{(Conditional posterior, response scale.)} With $\vartheta_S:=s_y\theta_S$ and $\sigma^2:=s_y^2v$,
-    $\vartheta_S\mid\sigma^2,S\sim\Normal(nH_S^{-1}X_S^\top P^\perp_{\one}\yr,\ n\sigma^2H_S^{-1})$ and
-    $\sigma^2\mid S\sim\IG(a_0+n/2,\ b_0s_y^2+s_y^2\SSq_S/2)$.
-\end{enumerate}
+For a data set with a defined posterior, in the notation of Lemma~\ref{A2:smoother} with $\mathsf A=X_S$, $Y=\tilde y$:
+(a) is Lemma~\ref{A2:closedform} (the prior $\varpi(\abs S)$ is proportional to $w(\abs S)$ on $\Om$).
+(b) is Lemma~\ref{A2:smoother}(e): $D_S=\prod_l\upsilon_n(\lambda_l)$ over the eigenvalues $\lambda_l$ of $G_S$, and
+$1\le D_S\le(n+1)^{\abs S}$, with $\upsilon_n:=f$; $f(\lambda)=n+1-n/(\lambda+1)$ is increasing, $f(0)=1$, $\sup f=n+1$.
+(c) is Lemma~\ref{A2:smoother}(d): $S\subseteq S'$ implies $Q_{S'}\le Q_S$.
+(d) is Lemma~\ref{A2:smoother}(e) with one column adjoined, $\mathsf A'=X_{S\cup\{j\}}$ for $j\notin S$: with
+$\lambda:=\lmin(G_{S\cup\{j\}})$, the floor $g=\lambda$ gives $D_{S\cup\{j\}}/D_S\ge\upsilon_n(\lambda)$ if $\lambda>0$, and
+$D_{S\cup\{j\}}/D_S\ge1=\upsilon_n(0)$ if $\lambda=0$.
+(e) is Lemma~\ref{A2:invariance}(i), (ii), with $(a,\sigma)=(a_\circ,\sigma_\circ)$ deterministic.
+(f) is Lemma~\ref{A0t:ridgefit}. (g) and (h) are Lemma~\ref{A0t:condlaw}(a) and~(b).
 \end{lemma}
-
-The shape in~(g) and~(h) is $a_0+n/2$, that of the method (Section~\ref{sec:model-prior}). It is not the shape
-$a_0+(n-1)/2$ of the $(n-1)$-dimensional likelihood of the centred response; the results below are for the method as
-defined.
-
-\begin{proof}
-The items are proved in the order (g), (a), (h), (b)--(f), because (a) and~(h) follow from~(g).
-\par(g) This is normal--inverse-gamma conjugacy. Given $v$, the prior precision of $\theta_S/\sqrt v$ is $(G_S+I)/n$, so
-the posterior precision is $G_S+(G_S+I)/n=H_S/n$: the posterior mean is $(H_S/n)^{-1}X_S^\top y=nH_S^{-1}z_S$ and the
-posterior covariance is $nvH_S^{-1}$. Completing the square, the residual quadratic form is
-$y^\top y-z_S^\top(H_S/n)^{-1}z_S=\SSq_S$, so $v\mid S,y\sim\IG(a_0+n/2,b_0+\SSq_S/2)$. Integrating out $\theta_S$
-and $v$,
-\[
-  p(y\mid S)\propto\det\{I_n+nX_S(G_S+I)^{-1}X_S^\top\}^{-1/2}\,(b_0+\SSq_S/2)^{-(a_0+n/2)},
-\]
-and by Sylvester's determinant identity
-$\det\{I_n+nX_S(G_S+I)^{-1}X_S^\top\}=\det\{I+n(G_S+I)^{-1}G_S\}=\det\{(G_S+I)^{-1}H_S\}=\mathsf D_S$.
-\par(a) Multiply $p(y\mid S)$ by the prior $\varpi(\abs S)$; the factor $2^{a_0+n/2}$ cancels on normalising.
-\par(h) Apply the map $(\theta_S,v)\mapsto(s_y\theta_S,s_y^2v)$ to~(g). Here $X_S^\top P^\perp_{\one}\yr=s_yz_S$, and
-an $\IG(a,b)$ variable times $s_y^2$ is $\IG(a,s_y^2b)$.
-\par(b) Writing $G_S=Q\operatorname{diag}(\lambda_l)Q^\top$ with $Q$ orthogonal and $\lambda_l\ge0$
-gives $\mathsf D_S=\prod_l\upsilon_n(\lambda_l)$. The function $\upsilon_n$ is increasing from $\upsilon_n(0)=1$ to
-$\sup\upsilon_n=n+1$, so $1\le\mathsf D_S\le(n+1)^{\abs S}$.
-\par(c) Completing the square with $H_S=(n+1)G_S+I$ gives
-\[
- \SSq_S=\min_{u\in\R^{\abs S}}
- \left\{\norm{y-X_Su}^2+n^{-1}\big(\norm{X_Su}^2+\norm u^2\big)\right\},
-\]
-since the minimiser is $nH_S^{-1}z_S$ (the empty model gives $\norm y^2$).
-For $S\subseteq S'$, extending $u$ by zeros gives the same objective value on $S'$.
-Taking the minimum on $S'$ proves the claim.
-\par(d) Write $k=\abs S$. In increasing order let $\lambda'_1,\ldots,\lambda'_{k+1}$ be the eigenvalues of
-$G_{S\cup\{j\}}$ and $\lambda_1,\ldots,\lambda_k$ those of its principal submatrix $G_S$.
-For $1\le i\le k$, the span of the first $i+1$ eigenvectors of the larger matrix meets
-the coordinate hyperplane $u_j=0$ in dimension at least $i$. This intersection contains a nonzero vector
-orthogonal on $S$ to the first $i-1$ eigenvectors of $G_S$. Its Rayleigh quotient is at once
-$\ge\lambda_i$ and $\le\lambda'_{i+1}$, since the two quadratic forms agree on the hyperplane.
-By~(b) and monotonicity of $\upsilon_n$,
-$\mathsf D_S\le\prod_{i=1}^{k}\upsilon_n(\lambda'_{i+1})$.
-Dividing $\mathsf D_{S\cup\{j\}}$ by this upper bound leaves $\upsilon_n(\lambda'_1)$,
-also when $k=0$ by the empty-product convention.
-\par(e) $X$ and $y$ are the only data that enter~(a). Since
-$P^\perp_{\one}(\yr-a_\circ\one)/\sigma_\circ=P^\perp_{\one}\yr/\sigma_\circ$ and the sample standard deviation of
-$(\yr-a_\circ\one)/\sigma_\circ$ is $s_y/\sigma_\circ$, the vector $y$ is unchanged. The prior $\varpi$ and $K$
-depend only on $n$ and $p$. If $\Xr$ is replaced by $X$, which is centred with $\norm{X_j}^2=n-1$, then
-$P^\perp_{\one}X=X$ and every sample standard deviation is $1$, so the standardised matrix is again $X$.
-\par(f) Substituting $z_S=X_S^\top y$ gives $\SSq_S=y^\top(I-\mathsf M_S)y$.
-For each positive eigenvalue $\lambda$ of $G_S$, a corresponding left singular vector of $X_S$
-has $\mathsf M_S$-eigenvalue $n\lambda/\{(n+1)\lambda+1\}$.
-These vectors span $\operatorname{col}(X_S)$, and $\mathsf M_S$ vanishes on its orthogonal complement.
-Thus $\mathsf M_S\preceq P_{X_S}$, including for the empty model, giving the lower bound.
-Under the floor $\lambda\ge g>0$, the eigenvalues of $I-\mathsf M_S$ on the column space are
-$(\lambda+1)/\{(n+1)\lambda+1\}\le(\lambda+1)/\{(n+1)\lambda\}=(1+1/\lambda)/(n+1)\le(1+1/g)/(n+1)$.
-On the orthogonal complement $I-\mathsf M_S$ acts as the identity, proving the upper bound.
-\end{proof}
 
 \paragraph{Setting of the next lemma.} Fix $n\ge3$ and a raw design $\Xr\in\R^{n\times p}$ with $p_{\mathrm{ret}}\ge2$.
 Let $a_\circ\in\R$ and $\sigma_\circ>0$ be deterministic: they may depend on $n$, but not on the data. For a

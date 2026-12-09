@@ -9,7 +9,7 @@ constants of a single step, are defined where they appear and are not listed. Th
 a set or an absolute value, $\norm{\cdot}$ the Euclidean norm, $\lmin$ and $\lambda_{\max}$ the extreme eigenvalues,
 $\set{p}=\{1,\dots,p\}$, and $\log$ the natural logarithm. A displayed set of models
 such as $\{S\supseteq J\}$ is the set of models $S$ with that property. The index $i$ runs over observations and $j$
-over coordinates of the row, that is, over columns of the design. $\P^*$ is the law of the data; $\P$ without a star is
+over coordinates of the row, that is, over columns of the design. $\Ps$ is the law of the data; $\P$ without a star is
 the law of the row $x$ or of the variables named with it, and $\P_e$ is the law of the unit Gaussian noise vector.
 Densities of $(x,\yr)$ are taken with respect to $\Px(dx)\,dy$.
 
@@ -26,24 +26,24 @@ $\Xr$, $\Xr_j$, $\yr$ & raw design ($n\times p$, rows $x_i^\top$), its column $j
 $\alpha^*,\bstar,\varepsilon,\sigs$ & true intercept, coefficients, noise and noise s.d.\ under~\eqref{eq:th-truth} & \eqref{eq:th-truth} \\
 $\Sz$, $\sz$ & true model $\supp\bstar$ and its size & \eqref{eq:th-truth} \\
 $\Px$, $\zeta$, $\zeta_j$ & law of $x$; standardised row, $\zeta_j=(x_j-\E x_j)/\sd(x_j)$ & Sec.~\ref{sec:theory-setting} \\
-$\P^*$, $\E^*$ & law of the data and its expectation & Sec.~\ref{sec:theory-setting} \\
+$\Ps$, $\Es$ & law of the data and its expectation & Sec.~\ref{sec:theory-setting} \\
 $\phi(\cdot\,;\mu,\sigma^2)$ & $\Normal(\mu,\sigma^2)$ density & Sec.~\ref{sec:theory-setting} \\
 $b_j$, $\bbmin$ & standardised effect $\abs{\beta^*_j}\sd(x_j)/\sigs$; its minimum over $\Sz$ ($+\infty$ if $\Sz=\emptyset$) & \eqref{eq:th-beff} \\
-$P^\perp_{\one}$ & centring matrix $I_n-n^{-1}\one_n\one_n^\top$ & \eqref{eq:standardise} \\
-$d_j$, $\DX$, $s_y$ & sample s.d.\ of $\Xr_j$, $\DX=\operatorname{diag}(d_j)$, sample s.d.\ of $\yr$ (divisor $n-1$) & \eqref{eq:standardise} \\
-$X$, $X_j$, $y$ & standardised design, its column $j$ ($\norm{X_j}^2=n-1$), standardised response & \eqref{eq:standardise} \\
+$C$ & centring matrix $I_n-n^{-1}\one_n\one_n^\top$ & \eqref{eq:standardise}; Sec.~\ref{sec:B-posttools} \\
+$\hat s_j$, $D_x$, $s_y$ & sample s.d.\ of $\Xr_j$, $D_x=\operatorname{diag}(\hat s_j)$, sample s.d.\ of $\yr$ (divisor $n-1$) & \eqref{eq:standardise}; Sec.~\ref{sec:B-posttools} \\
+$X$, $X_j$, $\tilde y$ & standardised design, its column $j$ ($\norm{X_j}^2=n-1$), standardised response & \eqref{eq:standardise} \\
 $p_{\mathrm{ret}}$ & number of columns of $\Xr$ that are not constant in the sample & Sec.~\ref{sec:B-notation} \\
 $\Om$, $K$ & model space $\{S:\abs S\le K\}$, cap $K=\min(p_{\mathrm{ret}},\lfloor n/2\rfloor)$ & \eqref{eq:space} \\
-$G_S$, $z_S$, $H_S$ & $X_S^\top X_S$, $X_S^\top y$, $(n+1)G_S+I$ & Sec.~\ref{sec:model-prior}, \eqref{eq:HS} \\
-$\SSq_S$ & $y^\top y-n\,z_S^\top H_S^{-1}z_S$ ($\SSq_\emptyset=y^\top y=n-1$) & \eqref{eq:HS} \\
-$\mathsf D_S$ & $\det H_S/\det(G_S+I)$, the inverse square of the Occam factor ($\mathsf D_\emptyset=1$) & Lemma~\ref{lem:B-score} \\
+$G_S$, $z_S$, $H_S$ & $X_S^\top X_S$, $X_S^\top\tilde y$, $(n+1)G_S+I$ & Sec.~\ref{sec:model-prior}, \eqref{eq:HS} \\
+$Q_S$ & $\tilde y^\top\tilde y-n\,z_S^\top H_S^{-1}z_S$ ($Q_\emptyset=\tilde y^\top\tilde y=n-1$) & \eqref{eq:HS} \\
+$D_S$ & $\det H_S/\det(G_S+I)$, the inverse square of the Occam factor ($D_\emptyset=1$) & Sec.~\ref{sec:B-posttools} \\
 $a_0$, $b_0$ & inverse-gamma prior constants, $a_0=b_0=0.01$ & Sec.~\ref{sec:model-prior} \\
 $w(k)$, $\varpi(k)$ & weight $1/\{2\binom{2p-1}k\}$, with $p$ the number of columns in use; normalised prior mass of one model of size $k$ & \eqref{eq:score} \\
-$\pi(S)$, $\pis{S}$ & prior $\varpi(\abs S)$ and posterior probability of model $S$; $\pis{S}=\Pin{S}$ & \eqref{eq:score}, \eqref{eq:posterior} \\
-$(S,\theta_S,v)$ & posterior draw on the standardised scale & Sec.~\ref{sec:model-prior} \\
-$\vartheta_S$, $\sigma^2$ & response-scale coefficient $s_y\theta_S$ and variance $s_y^2v$ & Sec.~\ref{sec:B-notation} \\
-$(S,\beta,\sigma^2)$ & draw in original units, $\beta_j=\vartheta_j/d_j$ on $S$, $0$ off $S$ & Sec.~\ref{sec:model-data} \\
-$\Dn$, $\Pin{\cdot}$ & data set; exact posterior of $(S,\beta,\sigma^2)$ & Sec.~\ref{sec:theory-setting} \\
+$\pi(S)$, $\Pi(S\mid D_n)$ & prior $\varpi(\abs S)$ and posterior probability of model $S$ & \eqref{eq:score}, \eqref{eq:posterior} \\
+$(S,\vartheta_S,\tau^2)$ & posterior draw on the standardised scale & Sec.~\ref{sec:model-prior} \\
+$\theta_S$, $v$ & response-scale coefficient $s_y\vartheta_S$ and variance $s_y^2\tau^2$ & Sec.~\ref{sec:B-notation} \\
+$(S,\beta,\sigma^2)$ & draw in original units, $\beta_j=\theta_j/\hat s_j$ on $S$, $0$ off $S$ & Sec.~\ref{sec:model-data} \\
+$D_n$, $\Pi(\cdot\mid D_n)$ & data set; exact posterior of $(S,\beta,\sigma^2)$ & Sec.~\ref{sec:theory-setting} \\
 $\PIP_j$, $\HPM$, $\MPM$ & inclusion probability, highest posterior model, median probability model & \eqref{eq:th-summaries} \\
 $f$, $f^*$ & fitted and true densities of $(x,\yr)$ & \eqref{eq:th-dens} \\
 $\bar x^{\mathrm r}$, $\bar y^{\mathrm r}$, $\hat\alpha$ & sample means; plug-in intercept $\bar y^{\mathrm r}-\bar x^{\mathrm r\top}\beta$ & \eqref{eq:th-dens}; Lemma~\ref{lem:B-scale} \\
@@ -80,16 +80,15 @@ $K_\varepsilon$, $n'_\varepsilon$ & constants of the statement $\OP(r_n)$ & Theo
 \toprule
 Symbol & Meaning & Defined in \\
 \midrule
-$\mathcal P_n$ & proof domain $\{p_{\mathrm{ret}}\ge2,\ P^\perp_{\one}\yr\ne0\}$ & Sec.~\ref{sec:B-notation} \\
-$\vartheta^*$, $\mu$ & coded true coefficients $\DX\bstar$ and signal $X\vartheta^*$ (unit noise) & Sec.~\ref{sec:B-notation} \\
+$\theta^*$, $\mu$ & coded true coefficients $D_x\bstar$ and signal $X\theta^*$ (unit noise) & Sec.~\ref{sec:B-notation} \\
 $\mathcal E_1$, $\mathcal E_2(q)$, $\mathcal E_{\rm des}(q)$, $\mathcal E_0$, $\mathcal E^+_{\rm des}(q)$, $q'$ & design events at a window $q$; signal event $\mathcal E_0$ and $\mathcal E^+_{\rm des}(q)=\mathcal E_{\rm des}(q)\cap\mathcal E_0$; $q'=\min(q,p)$ & Sec.~\ref{sec:B-design} \\
-$\bar\zeta$, $\hat\Sigma^\zeta$, $\Theta_T$ & mean and covariance (divisor $n$) of the standardised rows; $\operatorname{diag}\{\sd(x_j)/d_j\}_{j\in T}$ & Sec.~\ref{sec:B-design} \\
+$\bar\zeta$, $\hat\Sigma^\zeta$, $\Theta_T$ & mean and covariance (divisor $n$) of the standardised rows; $\operatorname{diag}\{\sd(x_j)/\hat s_j\}_{j\in T}$ & Sec.~\ref{sec:B-design} \\
 $c_1$, $c_2$, $n_B$, $g_0$ & constants of the design events & Sec.~\ref{sec:B-design} \\
 $c_D$ & positive parameter of (ND); $c_D=g_0/(1+g_0)$ in Proposition~\ref{prop:B-conc}(f) & Definition~\ref{def:B-fd}; Proposition~\ref{prop:B-conc} \\
 $M_E$, $M_C$ & $2\bar\kappa$, $16\bar\kappa/c_\psi$ (Theorem~\ref{thm:dist}) & Sec.~\ref{sec:B-design} \\
 $m_n(t)$ & size bound of the contraction result & \eqref{eq:B-mnt} \\
 $e$, $\P_e$, $\E_e$ & unit Gaussian noise vector, its law $\Normal_n(0,I_n)$ and the expectation under it & Sec.~\ref{T1s:sec-core} \\
-$\Pi_{X,\vartheta^*,e}$ & posterior computed from a fixed design $X$, coded truth $\vartheta^*$ and noise $e$ & Sec.~\ref{T1s:sec-core} \\
+$\Pi_{X,\theta^*,e}$ & posterior computed from a fixed design $X$, coded truth $\theta^*$ and noise $e$ & Sec.~\ref{T1s:sec-core} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -101,9 +100,9 @@ $\Pi_{X,\vartheta^*,e}$ & posterior computed from a fixed design $X$, coded trut
 \toprule
 Symbol & Meaning & Defined in \\
 \midrule
-$\upsilon_n$, $\mathsf M_S$, $P_{X_S}$, $\mathsf r_g$ & $\upsilon_n(\lambda)=\{(n+1)\lambda+1\}/(\lambda+1)$; $nX_SH_S^{-1}X_S^\top$; projection onto the span of $X_S$; $(1+1/g)/(n+1)$ & Lemma~\ref{lem:B-score} \\
+$\upsilon_n$, $\mathsf M_S$, $P_{X_S}$, $\mathsf r_g$ & $\upsilon_n(\lambda)=\{(n+1)\lambda+1\}/(\lambda+1)$, the $f$ of Lemma~\ref{A2:smoother}; $nX_SH_S^{-1}X_S^\top$; projection onto the span of $X_S$; $(1+1/g)/(n+1)$ & Sec.~\ref{sec:B-posttools}; Lemma~\ref{A0t:ridgefit} \\
 $a_\circ$, $\sigma_\circ$, $\tilde y^{\mathrm r}$, $\mathsf T$ & shift and scale of the response; the transformed response; the map on draws & Lemma~\ref{lem:B-scale} \\
-$f^{\yr}_{S,\vartheta,\sigma^2}$, $\tilde f^*$, $(\tilde\alpha,\tilde\beta,\tilde\sigma^2)$ & fitted density as a function of the draw and the response; truth of the transformed problem and its parameters & Lemma~\ref{lem:B-scale} \\
+$f^{\yr}_{S,\theta,v}$, $\tilde f^*$, $(\tilde\alpha,\tilde\beta,\tilde\sigma^2)$ & fitted density as a function of the draw and the response; truth of the transformed problem and its parameters & Lemma~\ref{lem:B-scale} \\
 $\mu^\dagger$, $\sigma_\dagger^2$, $f^\dagger$, $\Delta(x)$, $\E_x$ & general target mean, variance and density; mean error at $x$; expectation over a fresh $x\sim\Px$ & Lemma~\ref{lem:B-hell} \\
 $\bar\varepsilon$, $n_M$ & mean of the sample noise, $n^{-1}\one^\top\varepsilon$; $\min\{N\ge8:\sqrt N/\log N\ge M\}$ & Lemmas~\ref{lem:B-hell}, \ref{lem:B-window} \\
 (E; $\mathsf B$), (C; $\mathsf B'$), (ND; $c_D,m$) & conditions on a fixed design: energy, coefficients, non-degeneracy & Definition~\ref{def:B-fd} \\
@@ -112,9 +111,9 @@ $c_{\rm ct}$, $C_{\rm ct}$, $C'_{\rm ct}$, $M_{\rm ct}$, $n_{\rm ct}$ & constant
 (P), (DG), (W) & conclusions of Lemma~\ref{lem:B-des} & Sec.~\ref{sec:B-design} \\
 $C_\star$, $C'_\star$, $c_\star$, $M_{0\star}$, $n_{0\star}$ & constants of the unit-noise problem & Sec.~\ref{A1:sec:const} \\
 $\bar s$; $C_X$, $M_X$, $n_X$; $C_T$ & bound on $\sz$ in Lemma~\ref{lem:B-aux-core}; its constants; $C_T=4[34(A+7)+8]$ & \eqref{eq:B-aux-CX}, \eqref{eq:B-aux-nX}; Proposition~\ref{prop:B-contract} \\
-$\bar a_n$; $\mathsf e$, $\mathsf y$, $\hat b$, $\mathsf Q_S$, $\mathsf q(S)$ & $a_0+n/2$; for a fixed design, $P^\perp_{\one}e$, $P^\perp_{\one}\yr=\mu+\mathsf e$, $b_0s_y^2$, $\mathsf y^\top(I-\mathsf M_S)\mathsf y$, $w(\abs S)\mathsf D_S^{-1/2}(2\hat b+\mathsf Q_S)^{-\bar a_n}$ & Lemma~\ref{lem:B-aux-mix}; Sec.~\ref{T1s:sec-core} \\
+$\bar a_n$; $\mathsf e$, $\mathsf y$, $\hat b$, $\mathsf Q_S$, $\mathsf q(S)$ & $a_0+n/2$; for a fixed design, $Ce$, $C\yr=\mu+\mathsf e$, $b_0s_y^2$, $\mathsf y^\top(I-\mathsf M_S)\mathsf y$, $w(\abs S)D_S^{-1/2}(2\hat b+\mathsf Q_S)^{-\bar a_n}$ & Lemma~\ref{A0t:mix}; Sec.~\ref{T1s:sec-core} \\
 $\mathsf M^{(c)}_T$ & ridge matrix $X_T\{G_T+(c/n)(G_T+I)\}^{-1}X_T^\top$; $\mathsf M^{(1)}_T=\mathsf M_T$ & Lemma~\ref{lem:B-aux-ridge} \\
-$\mathsf m_c(S;u)$, $\mathsf C_n(c)$; $\mathsf n_{S,v}$, $\mathrm{ig}_c$ & a probability density on $\one^\perp$ and its normalising constant; its Gaussian component and the $\IG(a_0+\frac12,c)$ density & Lemma~\ref{lem:B-aux-mix} \\
+$\mathsf m_c(S;u)$, $\mathsf C_n(c)$; $\mathsf n_{S,v}$, $\mathrm{ig}_c$ & a probability density on $\one^\perp$ and its normalising constant; its Gaussian component and the $\IG(a_0+\frac12,c)$ density & Lemma~\ref{A0t:mix} \\
 $\mathsf f$ & for a fixed design, the density $(2\pi)^{-(n-1)/2}\exp\{-\norm{u-\mu}^2/2\}$ of $\mathsf y$ on $\one^\perp$ & Sec.~\ref{T1s:sec-core} \\
 \bottomrule
 \end{tabular}
@@ -128,26 +127,26 @@ $\Om$ and $K$ are formed from the retained columns. A posterior draw appears on 
 \toprule
 scale & coefficients on $S$ & variance \\
 \midrule
-standardised & $\theta_S$ & $v$ \\
-response & $\vartheta_S:=s_y\theta_S$ & $\sigma^2:=s_y^2v$ \\
-original & $\beta_j=\vartheta_j/d_j$, $j\in S$ & $\sigma^2$ \\
+standardised & $\vartheta_S$ & $\tau^2$ \\
+response & $\theta_S:=s_y\vartheta_S$ & $v:=s_y^2\tau^2$ \\
+original & $\beta_j=\theta_j/\hat s_j$, $j\in S$ & $\sigma^2=v$ \\
 \bottomrule
 \end{tabular}
 \end{center}
+Sections~\ref{sec:model} and~\ref{sec:results} write $(\theta_S,v)$ for the standardised working parameters,
+$\mathcal D_n$ for the data, and $d_j$, $D_X$, $P^\perp_{\one}$ for $\hat s_j$, $D_x$, $C$. This appendix writes
+$(\vartheta_S,\tau^2)$ for the standardised draw, $(\theta_S,v)=(s_y\vartheta_S,s_y^2\tau^2)$ for the response scale and $D_n$ for the data.
 When $p_{\mathrm{ret}}=p$, the \emph{coded} true coefficients and the signal are
 \[
-  \vartheta^*:=\DX\bstar\quad(\vartheta^*_j=d_j\beta^*_j),\qquad \mu:=P^\perp_{\one}\Xr\bstar=X\vartheta^* ;
+  \theta^*:=D_x\bstar\quad(\theta^*_j=\hat s_j\beta^*_j),\qquad \mu:=C\Xr\bstar=X\theta^* ;
 \]
 they live on the response scale, and they are used after the reduction to unit noise, $\sigs=1$, so they carry no
 factor $1/\sigs$.
 
-\paragraph{The proof domain.} As stated in Section~\ref{sec:theory-setting}, the proofs work on data sets with at
-least two non-constant columns and a non-constant response,
-\[
-  \mathcal P_n:=\{p_{\mathrm{ret}}\ge2\}\cap\{P^\perp_{\one}\yr\ne0\},
-\]
-and every probability statement counts a data set outside $\mathcal P_n$ as a failure. Concretely, a posterior
-probability of a bad set is read as $1$, and a posterior probability of a good set as $0$, outside $\mathcal P_n$.
+\paragraph{The proof domain.} As stated in Section~\ref{sec:theory-setting}, the proofs work on data sets with a
+defined posterior (Section~\ref{sec:model-prior}): at least two non-constant columns and a non-constant response.
+Every probability statement counts any other data set as a failure. Concretely, on such a data set a posterior
+probability of a bad set is read as $1$, and a posterior probability of a good set as $0$.
 
 \paragraph{Thresholds.} Assumptions~A4 and~A5 are used on sparse sets in the form of
 Section~\ref{sec:theory-setting}: at a window $c$ they hold from the index $n_c$ on, a property of the sequence of
