@@ -1300,3 +1300,19 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - **Independence:** independent checks are done by FABLE only. The owner trusts only Fable as truly independent.
   - **Theory gates:** each gating check is done by a Fable that did not write the text.
   - **Lean final gates:** a fresh Fable verifier for Thm 1-short, Thm 2-short and Cor 2G. For Cor 2G, the owner's fresh Neon verifier is kept as well; both must PASS before freeze.
+- 2026-12-08 (night). **T1 CP-A (v1.1, dept/theory-t1-short 989ef351) SIGNED by HQ** with the consultants: Astra 6.2 (codex) and Fable 5.2 (CP).
+  - **D1/R1, prove Thm 1 once:** APPROVED. Conditions:
+    - all of `lem:B-D-exc` is carried into the single proof: the exceptional-set convention, the constant-response null event, the three-term union bound, and partially retained designs charged to design failure;
+    - the older candidate proof's use of the density proposition is redirected.
+  - **D2, move the Thm-1-only lemmas to §A.2:** APPROVED. Condition: (E) stays available to the selection proof, and `def:B-fd` is coordinated with T2.
+  - **D3:** Prop S goes to App. B with the qualifier s≥1.
+  - **R2–R8:** APPROVED. R3 is checked against Cor 2G's LATER L4, and R6 keeps the hypotheses, lettering, measurability and both floor values.
+  - **Q1:** keep every value, including C_X.
+  - **Q5:** §A.1 notation, plus a symbol dictionary in THM1_SHORT.md.
+  - **D4 (remove the old misspecification branch now): NOT approved; the consultants split** (Astra: reject under the later-results rule; Fable: all or nothing). The branch stays whole until Cor 3's turn; only the reference edits that T2's deletion needs are made.
+  - **O1a (drop the transfer lemma, E_2 used directly): APPROVED, both consultants YES.** Conditions:
+    - C_⋆ is kept unchanged (slack), so no boxed constant moves; striking C_T is the owner's call;
+    - E_2 joins the contraction proposition's good-design hypothesis, and that change of good event is recorded in the correspondence table;
+    - Lean: sizing first, then a full build on a branch before any transfer file is deleted;
+    - the "improved constants" claim is withdrawn.
+  - **D0 (numerical witness):** provisionally the tex values, pending the Fable addendum and C2G's consistency check.
