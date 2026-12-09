@@ -1294,3 +1294,9 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - **Lead:** a Neon agent inside the Lean Dept, spawning Opus, Sonnet and Haiku on CT as needed.
   - **Done when:** the code compiles (check.sh final, standard axioms) and it reflects the SHORTEST C2G proof.
   - **Order of work:** CP1 statement now (the statement is frozen), plus infrastructure and the consumed Thm 1/2 lemmas. The proof starts after the C2G CP-B handoff. Then CP3, and the freeze tag lean-cor2g-original.
+- 2026-12-08 (night). **Staffing and independence (owner).**
+  - **Workers:** Opus, Sonnet and Haiku on CT are very ample; spawn as many as needed for Theory and Lean, in waves, at effort ≤ high.
+  - **Neon:** a few, as few as necessary, used only as swarm controllers (coordination, de-duplication, enforcing the rules, completeness). Not for independent review.
+  - **Independence:** independent checks are done by FABLE only. The owner trusts only Fable as truly independent.
+  - **Theory gates:** each gating check is done by a Fable that did not write the text.
+  - **Lean final gates:** a fresh Fable verifier for Thm 1-short, Thm 2-short and Cor 2G. For Cor 2G, the owner's fresh Neon verifier is kept as well; both must PASS before freeze.
