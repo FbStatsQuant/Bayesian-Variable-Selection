@@ -37,7 +37,7 @@ tex/bib only at commit 1 / commit 2, LF line endings (writers' files come back C
 | A-R2 | Astra 6.2 high | non-author review commit 1 Part II | `REVIEW_C1_PART2.md` | PASS, 0 blocking, 3 clarity fixes → sent to A-W2 (task ...b78cefce) |
 | A-LC2 | Astra 6.2 high | non-author correctness line check of R_draft.tex @0ef12105 (gates hand-off) | `REVIEW_C2_LINECHECK.md` | PASS-WITH-FIXES, 0 blocking, 5 non-blocking → F-LEAD (task ...0d638807) |
 | A-LS | Astra 6.2 high | check LEAN_SKETCH_PART1.md vs frozen Lean | `REVIEW_LEAN_SKETCH.md` | REVISE: 6 blocking + 4 non-blocking → F-LEAD revises sketch before hand-off (task ...8339b834) |
-| A-RC2 | Astra 6.2 high | non-author review of COMMIT 2 integrated file (gate for hand-off) | `REVIEW_C2_FINAL.md` | running (task ...dc0f8025) |
+| A-RC2 | Astra 6.2 high | non-author review of COMMIT 2 integrated file (gate for hand-off) | `REVIEW_C2_FINAL.md` | PASS-WITH-FIXES, 0 blocking (2 wording fixes, 3 optional cuts ~9 lines) → with tightening pass (task ...dc0f8025) |
 | A-LS3 | Astra 6.2 high | re-check Lean sketch v3 | `REVIEW_LEAN_SKETCH_V3.md` | running (task ...6d30d818) |
 | A-CMP | Astra 6.2 high | §A.5 compression scout @d4a8c039 | `SCOUT_COMPRESS.md` | running (task ...b9d0d83b) |
 | A-LMAP | Astra 6.2 high | paper→Lean map, Lean-line estimates | `LEAN_MAP.md` | DONE (task ...bdfd93b1) |
