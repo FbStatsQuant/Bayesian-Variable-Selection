@@ -3,6 +3,11 @@
 Charter: `../BRIEF.md`. Team rules: `TEAM_RULES.md`. Branch `dept/theory-t2-short` (paper), `lean/thm2-short` (Lean prototypes, if any).
 Manager thread: `mcp:launch:5dbc121f665e7cb72c39a48e09b2c4dd47f4bec1e90e1bfc6edf0b89a7aa718a` (env 1fde6176-4453-43b0-82cc-70fda5110037).
 
+## Roles (owner direction via the manager, 2026-12-08)
+- **Lead = Team T2's ORCHESTRATOR Fable.** Does the maths itself (not just a dispatcher); owns the plan; decides how to use the second Fable, the 3 Opus, the 2 Neon, Astra's review and any extra workers; integrates the results; **signs the team's CP-A and CP-B**.
+- **Second Fable (F2):** a full worker under the lead's direction (a hard section; rival routes only as owner options, per the OWNER RULE).
+- **Manager** (above both teams): coordinates shared §A.1 and the Lean build queue; reports to HQ.
+
 ## Phase
 **CP-A (plan + audit): in progress.** No bulk writing before HQ signs CP-A.
 
@@ -54,3 +59,4 @@ O4 `93469327-5501-48ab-b326-282d3484699e` · O5 `77787aa5-740c-44ab-ab86-d1f4ae9
 - 2026-12-08: manager relayed the Lean Dept's binding Owls rules (Compute rules in force). No Owls builds until `owls_build.sh` is announced ready.
 - 2026-12-08: N1 (cross-theorem duplicates) delivered `audit/N1_cross.md` (not yet line-checked by the lead).
 - 2026-12-08: manager relayed the owner's scope direction (directive 5); `LATER.md` created; O4, O5, F3 told to put out-of-scope savings in a LATER section.
+- 2026-12-08: manager relayed the owner's direction on roles (Roles section).
