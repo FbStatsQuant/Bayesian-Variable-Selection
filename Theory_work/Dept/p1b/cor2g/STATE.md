@@ -45,3 +45,4 @@ Fables, nothing above high. Gating review by a non-author.
   constants are verified in the paper itself (CITE_BC2014.md quotes Cor 2 / eq. (4), p. 100 verbatim → condition met;
   the refs.bib addition is read as covered by this ruling and is flagged at delivery); O1, O2 DECLINED (Phase 2);
   O3 → Pod 2; O4, O5 declined.
+- Lean Dept CONFIRMS capacity for the full package (P1–P6 + R1–R3); lean/p1b-cor2g Neon pod launches on hand-off. Hand-off (Lean-delta note: REMOVED/MERGED/RESTATED per Part I lemma with module area) goes as soon as commit 2 passes Astra review. Forwarded to F-LEAD.
