@@ -52,9 +52,9 @@ Orchestrator: Fable 5.2 (Claude Third), thread `short-c2g-lead-1208`. Manager th
 | W1-B | Opus 5.5 (CT) | §0-§2 audit; duplicates vs Thm 1 and §A.1 | `w1/B_audit_s0_s2.md` | launched |
 | W1-C | Opus 5.5 (CT) | §3 audit; duplicates vs Thm 2/Thm 3 and `lem:B-floor` | `w1/C_audit_s3.md` | launched |
 | W1-D | Opus 5.5 (CT) | Part II audit; exact citations; ON/OFF-PATH and who cites the remark proofs | `w1/D_audit_part2.md` | launched |
-| W1-E | Sonnet 5.5 (CT) | Length ledger, label usage, TODO inventory, md-to-tex map | `w1/E_ledger.md` | launched |
-| W1-N1 | Neon | Independent audit of Part I: §2 vs §3 duplication, dead weight, notation | `w1/N1_part1_internal.md` | launched |
-| W1-N2 | Neon | Independent step check and minimal form of Part II (lines 1-427) | `w1/N2_part2_math.md` | launched |
+| W1-E | Sonnet 5.5 (CT) | Length ledger, label usage, TODO inventory, md-to-tex map | `w1/E_ledger.md` | DONE |
+| W1-N1 | Neon | Independent audit of Part I: §2 vs §3 duplication, dead weight, notation | `w1/N1_part1_internal.md` | DONE |
+| W1-N2 | Neon | Independent step check and minimal form of Part II (lines 1-427) | `w1/N2_part2_math.md` | DONE |
 
 Orchestrator's own graph and audit notes: `PATH_GRAPH.md` (v0).
 
@@ -85,3 +85,13 @@ Orchestrator's own graph and audit notes: `PATH_GRAPH.md` (v0).
   about 3 lines, with a different constant C (no statement names C_sz). To be listed with a rule check.
 - W1-E ledger in: 1692 tex lines, pp 147-177 (30.2 page-equivalents); Part I 951 lines / 17.0 pp; Part II files
   726 lines / 13.2 pp; 27 TODO markers (7 `\todo`, 5 `\Aimp`, 15 `\AfourImp`).
+- Manager (12-08 night): the answer on T1's CP-A was relayed to T1 as binding constraints (`lem:B-post` added;
+  generality of B-scale, B-hell(a), B-score, B-des and the aux letters preserved); R3 hold lifted.
+- W1-N2 in (Part II l.1-427): every constant verified; one small gap in Prop Transfer (ii) (the failure set when
+  K r_n >= 1; in-route fix: apply (K) to the union with the failure set); a stray symbol c in Lemma Meas.
+  Floor: 427 -> about 283 self-contained, about 247 with four exact citations (Hoeffding 1963 Thm 2 and (4.16);
+  DLMF 5.6.1; Sato 1999 Prop 2.5(xii); Plancherel). Citation numbers to be verified against the sources.
+- W1-N1 in (Part I internal): one fractional-moment lemma can serve §2.4 and §3.3 with every named constant
+  unchanged (8 intermediate sequences go; thresholds restated); (S2)-(S4) and part of (S1) of Lemma 3.1 are
+  Lemma 2.2 at t = log n; dead weight about 60 lines (Lemma cor3.4 unused, (U3) variant, Remark SC (3)-(5),
+  third item of (D7)). Floor for Part I: 961 -> about 736 (range 710-745).
