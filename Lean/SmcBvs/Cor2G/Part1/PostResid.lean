@@ -459,10 +459,11 @@ theorem postF_out (hn : 1 ≤ n) {D : Data n p} (hret : pret D = p) (m : ℕ) :
     measurableSet_sigma_index (fun S => S ∉ OmwF n p m)
   rw [← lintegral_indicator_one hs, lintegral_postF D m (measurable_one.indicator hs)]
   have hz : ∀ S ∈ Fcap D m, ∀ (v : ℝ) (θ : S → ℝ),
-      {d : DrT p | d.1 ∉ OmwF n p m}.indicator 1 (emb D S (v, θ)) = 0 := by
+      {d : DrT p | d.1 ∉ OmwF n p m}.indicator (1 : DrT p → ℝ≥0∞) (emb D S (v, θ)) = 0 := by
     intro S hS v θ
     have hSO : S ∈ OmwF n p m := by rw [← Fcap_eq hret m]; exact hS
-    exact Set.indicator_of_notMem (fun h => h hSO) _
+    exact Set.indicator_of_notMem
+      (show emb D S (v, θ) ∉ {d : DrT p | d.1 ∉ OmwF n p m} from fun h => h hSO) _
   rw [Finset.sum_eq_zero, mul_zero]
   intro S hS
   simp only [hz S hS, zero_mul, lintegral_zero]
@@ -664,7 +665,7 @@ theorem postF_model (hn : 2 ≤ n) {D : Data n (tr.p n)} (hret : pret D = tr.p n
     mul_nonneg (modelPrior_nonneg D T) (mS_pos hn1 D T).le
   have hZ : Zc D m = ENNReal.ofReal (∑ T ∈ Fcap D m, modelPrior D T * mS D T) := by
     rw [Zc_eq hn1 D m, ENNReal.ofReal_sum_of_nonneg fun T _ => hpos T]
-  have hΣ : 0 < ∑ T ∈ Fcap D m, modelPrior D T * mS D T := by
+  have hSum : 0 < ∑ T ∈ Fcap D m, modelPrior D T * mS D T := by
     have h := Zc_pos hn1 D m
     rw [hZ] at h
     exact ENNReal.ofReal_pos.1 h
@@ -672,7 +673,7 @@ theorem postF_model (hn : 2 ≤ n) {D : Data n (tr.p n)} (hret : pret D = tr.p n
     fun T => ell_eq hn hret hsy T
   simp_rw [hell]
   rw [← Finset.mul_sum, mul_div_mul_left _ _ (kappaF_pos hsy).ne', ← hFO, hZ,
-    ENNReal.ofReal_div_of_pos hΣ, ENNReal.div_eq_inv_mul]
+    ENNReal.ofReal_div_of_pos hSum, ENNReal.div_eq_inv_mul]
 
 lemma ctrF_nonneg (D : Data n (tr.p n)) (S : Finset (Fin (tr.p n))) : 0 ≤ P1Inst.ctrF (tr := tr) D S :=
   dot_self_nonneg'' _
@@ -1004,7 +1005,7 @@ theorem dH_sq_le_window (P : P1Par) (hα : tr.α n = 0) (hσ : tr.σ n = 1)
   obtain ⟨muE, hmuE⟩ : ∃ M : ℝ, M = 2 * sy D ^ 2 * qF D S θ / n + 2 * P1Inst.ctrF (tr := tr) D S :=
     ⟨_, rfl⟩
   rw [← hmuE]
-  have hΣ : ∑ i, centMean D c i ^ 2 ≤ muE := by
+  have hSum : ∑ i, centMean D c i ^ 2 ≤ muE := by
     rw [hmuE, hc]
     exact insample_le hn D hsy S θ
   have hsamp : ∑ i, centMean D c i ^ 2 = ∑ i, tr.wz n w (D i).1 ^ 2 - n * Lb ^ 2 := by
@@ -1017,14 +1018,14 @@ theorem dH_sq_le_window (P : P1Par) (hα : tr.α n = 0) (hσ : tr.σ n = 1)
     rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, hs, Finset.sum_const,
       Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
     ring
-  have hmu0 : 0 ≤ muE := le_trans (Finset.sum_nonneg fun i _ => sq_nonneg _) hΣ
+  have hmu0 : 0 ≤ muE := le_trans (Finset.sum_nonneg fun i _ => sq_nonneg _) hSum
   have hMn0 : 0 ≤ muE / n := div_nonneg hmu0 hnpos.le
   have hs2 : (n : ℝ) * ((n : ℝ)⁻¹ * ∑ i, tr.wz n w (D i).1 ^ 2) = ∑ i, tr.wz n w (D i).1 ^ 2 := by
     rw [← mul_assoc, mul_inv_cancel₀ hn0, one_mul]
   have hMn : (n : ℝ) * (muE / n) = muE := by field_simp
   have f3 : (n : ℝ)⁻¹ * ∑ i, tr.wz n w (D i).1 ^ 2 - Lb ^ 2 ≤ muE / n := by
     have h1 : (n : ℝ) * ((n : ℝ)⁻¹ * ∑ i, tr.wz n w (D i).1 ^ 2 - Lb ^ 2) ≤ n * (muE / n) := by
-      have hΣ' : ∑ i, tr.wz n w (D i).1 ^ 2 - n * Lb ^ 2 ≤ muE := by rw [← hsamp]; exact hΣ
+      have hSumq' : ∑ i, tr.wz n w (D i).1 ^ 2 - n * Lb ^ 2 ≤ muE := by rw [← hsamp]; exact hSum
       rw [mul_sub, hs2, hMn]
       linarith
     exact le_of_mul_le_mul_left h1 hnpos
@@ -1188,7 +1189,7 @@ theorem postProbCap_le_postF {p : ℕ} (hn : 1 ≤ n) (D : Data n p) (m : ℕ) (
   refine ENNReal.toReal_mono hfin ?_
   rw [← lintegral_indicator_one hA, lintegral_postF D m (measurable_one.indicator hA),
     ENNReal.div_eq_inv_mul]
-  refine mul_le_mul_of_nonneg_left ?_ (zero_le _)
+  refine mul_le_mul_of_nonneg_left ?_ zero_le
   unfold postNum
   rw [Fcap, Finset.sum_filter]
   refine Finset.sum_le_sum fun S hS => ?_
@@ -1198,7 +1199,7 @@ theorem postProbCap_le_postF {p : ℕ} (hn : 1 ≤ n) (D : Data n p) (m : ℕ) (
     · have hi : A.indicator 1 (emb D S (v, θ)) = (1 : ℝ≥0∞) :=
         Set.indicator_of_mem (hEA S hS hc v hv θ hC.2) _
       exact le_of_eq (by rw [hi, one_mul])
-    · exact zero_le _
+    · exact zero_le
   · calc _ ≤ ∫⁻ v in Set.Ioi (0 : ℝ), ∫⁻ θ : S → ℝ, (0 : ℝ≥0∞) :=
           lintegral_mono fun v => lintegral_mono fun θ => by
             split_ifs with hC
