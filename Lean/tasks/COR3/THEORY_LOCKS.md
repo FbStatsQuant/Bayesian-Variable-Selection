@@ -14,6 +14,13 @@ C.7 = (II-b)). Planned, not yet written: `Cor3/PartIa.lean`, `PartIb.lean`, `Par
 Frozen Lean statements: the five headers signed by HQ 2026-12-09 (`cor_coef_Ia`, `cor_coef_Ib`, `cor_coef_IIa`,
 `cor_coef_IIa_window`, `cor_coef_IIb`) and the sixth, `cor_coef_IIa_transfer` (pending HQ freeze).
 
+**Lead review (COR3 lead, 2026-12-09 ~17:30 CST).** Reviewed and adopted as the lock list. Three notes for the pod:
+1. The locks hold until the Lean freeze of Corollary 3 (final gate on `lean/cor3`); the lead announces it.
+2. Lean is being written against A5 as of commit `0e292af7a`. A label-stable edit that changes a hypothesis list,
+   a constant of §1.3, or the role of a lemma of §1.4 is NOT safe even if the label survives; ask the lead first.
+3. Part 2 lists where Lean already differs. In those places (R01–R03, R15–R20) the paper may keep its own argument;
+   nothing needs to change in A5 for the Lean proof. Open points U1–U8 are the Lean side's to resolve, not the pod's.
+
 ---
 
 # Part 1. LOCK LIST
