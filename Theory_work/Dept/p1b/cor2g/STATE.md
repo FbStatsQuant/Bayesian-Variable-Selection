@@ -33,7 +33,7 @@ tex/bib only at commit 1 / commit 2, LF line endings (writers' files come back C
 | A-W1 | Astra 6.2 high | WRITE Part I zero-Lean P1, P2, P6 (owns part1.tex until commit A) | `W_PART1_ZEROLEAN.md` | DONE −25 lines (task ...d0513205) |
 | A-W2 | Astra 6.2 high | WRITE Part II zero-Lean P4, P5, P6, then P3 (owns part2.tex) | `W_PART2_ZEROLEAN.md` | DONE −87 lines incl. P3 (task ...7ef48caf) |
 | F-LEAD r2 | Fable 5.2 CP high | R1–R3 into part1.tex (owns it now) + `LEAN_SKETCH_PART1.md` | `R_draft.tex` | running |
-| A-R1 | Astra 6.2 high | non-author review commit 1 Part I (correctness, clarity) | `REVIEW_C1_PART1.md` | running (task ...e7751227) |
+| A-R1 | Astra 6.2 high | non-author review commit 1 Part I (correctness, clarity) | `REVIEW_C1_PART1.md` | PASS-WITH-FIXES, 4 non-blocking → F-LEAD folds into commit 2; A-W1 makes fallback `C1_PART1_FIXES.patch` vs b38933d3 (task ...e7751227) |
 | A-R2 | Astra 6.2 high | non-author review commit 1 Part II | `REVIEW_C1_PART2.md` | PASS, 0 blocking, 3 clarity fixes → sent to A-W2 (task ...b78cefce) |
 | A-LMAP | Astra 6.2 high | paper→Lean map, Lean-line estimates | `LEAN_MAP.md` | DONE (task ...bdfd93b1) |
 
