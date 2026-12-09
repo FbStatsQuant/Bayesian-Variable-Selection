@@ -41,7 +41,7 @@ tex/bib only at commit 1 / commit 2, LF line endings (writers' files come back C
 | A-LS3 | Astra 6.2 high | re-check Lean sketch v3 | `REVIEW_LEAN_SKETCH_V3.md` | NOT READY: B1–B4 blocking (4 earlier partly) → F-LEAD v4; Track T released (task ...6d30d818) |
 | A-CMP | Astra 6.2 high | §A.5 compression scout @d4a8c039 | `SCOUT_COMPRESS.md` | report written (90–129 lines ranked, ~1.3–1.8 pp) then run FAILED on Codex usage limit (task ...b9d0d83b) |
 | O-TIGHT | Opus 5.5 CT high | WRITE commit 3 tightening pass (REVIEW_C2_FINAL fixes + SCOUT_COMPRESS + §2.3–2.4); owns both tex files | `W_TIGHTEN.md` | running (task ...1f82c24e) |
-| A-LS4 | Astra 6.2 high | re-check Lean sketch v4 @4b16f4f7 (FREEZE gate) | `REVIEW_LEAN_SKETCH_V4.md` | running |
+| A-LS4 | Astra 6.2 high | re-check Lean sketch v4 @4b16f4f7 (FREEZE gate) | `REVIEW_LEAN_SKETCH_V4.md` | NOT READY: 3 blocking (reachability, Lem22 2nd N2′ export, mkRow_E0 hypotheses) → F-LEAD v5 |
 | A-LMAP | Astra 6.2 high | paper→Lean map, Lean-line estimates | `LEAN_MAP.md` | DONE (task ...bdfd93b1) |
 
 ## Log
