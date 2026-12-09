@@ -36,6 +36,17 @@ including the size check in Lemma B.5 that was new arithmetic.
 | Astra 3, F4 AB-4, F5 m5 | `CORRESPONDENCE.md` did not exist at the frozen commit; the paths and keys inside the verbatim §§1–2 are relative to the signed file | `CORRESPONDENCE.md` is built by a separate seat with `THM2_SHORT.md` line numbers and the Lean column, then checked; the head now names the signed phase-1 file and the two keys. §§1–2 stay verbatim |
 | F4 AB-5, F5 m6 | Rows of the writers' tables (B.4's sum bound; line offsets; three missing threshold rows; one "kept" that is "compressed"; one range) | Corrected in the writers' tables and in `CORRESPONDENCE.md` |
 
+## One change the lead made on the correspondence seat's finding (D1)
+The seat that built `CORRESPONDENCE.md` found the only "changed" row of the threshold table: with $2^j$ in place of
+$e^{j\epsilon_n}$ in Lemma C.6, the condition "$q_n\le\frac12$" of $n_0$ sat on a larger $q_n$ than the signed one, so
+$n_0$ (hence $n_{\rm FD}$, $n^\circ$, $n_E$) could exceed the signed value. F5 and Astra saw the same and judged it
+harmless: $n_E$ is an existence constant, and the HQ-signed plan said so in advance. **I reverted it anyway.** HQ has
+since ruled "every value kept" and has refused a Lean change because the Lean must match the paper, and Lean's `NCond.q`
+(`ThmS/FD/Frame.lean:141`) encodes the signed $q_n$. Lemma C.6 therefore keeps the signed $\Upsilon_n$, $q_n$,
+$\epsilon_n$ and the signed $n_0$ conditions; Lemma C.5 stays inlined in its proof. Cost: a few lines. With it, no
+threshold, event or constant of the short proof differs from the signed one, and Astra's clarity point about the
+distant $\log2$ test and F5's m4 fall away.
+
 ## What was not changed, and why
 - The double use of the symbol $q_n$ and the local name $\upsilon_n$: inherited from the signed text; a clause is added, nothing renamed.
 - Astra's offer to retain the signed moment-generating-function proof of C.1(a) for real degrees of freedom: not taken;
