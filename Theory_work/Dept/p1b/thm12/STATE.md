@@ -16,7 +16,7 @@ commit and the route commit; LF endings. Astra work committed and pushed 06:10�
 |---|---|---|---|---|
 | F-LEAD | Fable 5.2 CP high | primary reduction analysis | `PLAN.md` | running (task ...0ab215be) |
 | A-MAP | Astra 6.2 high | refreshed §A.1 usage map + paper→Lean map | `USAGE_MAP_NOW.md`, `LEAN_MAP.md` | running (task ...fe3a7dad) |
-| A-S1 | Astra 6.2 high | independent Thm 1 route scout | `SCOUT_T1.md` | running (task ...ef5b92c2) |
+| A-S1 | Astra 6.2 high | independent Thm 1 route scout | `SCOUT_T1.md` | DONE: −265–370 lines best case; no gap (task ...ef5b92c2) |
 | A-S2 | Astra 6.2 high | independent Thm 2 route scout (incl. O3) | `SCOUT_T2.md` | running (task ...bbfe56a6) |
 
 ## Log
