@@ -1636,3 +1636,10 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - Before each result's Lean freeze: the PLAN and zero-Lean, step-stable, label-stable commits only. These merge after a non-author review PASS, a lock-check against the Lean lead's list of cited labels, and a clean build.
   - Route or step changes are drafted as a separate commit B and held until that result's Lean freeze.
   - Each Lean lead sends Theory its lock list and heavy-step list within the hour.
+
+## 2026-12-09 17:15 CST — NOTS login outage worked around; Owls ordered by the owner; Fables as planners
+- **NOTS:** nots.rice.edu:22 is unreachable from the desktop since about 17:00 CST. Running jobs are unaffected. **Workaround:** Owls can reach it, and `ssh -J owls nots` works (tested 17:12). All NOTS access uses `-J owls` until the direct route returns. No writes under ~/.ssh; Owls is a relay only, with polling no faster than every 3–5 minutes.
+- **Owner: "Go to Owls then, use 10 cores max."** Owls is idle (80 cores, 68 GB available), but BNP's `hold_lean.sh` (pid 245549) is running and kills Lean processes. HQ has not touched it and will not work around it. A memo went to BNP Lean HQ asking it to lift or exempt the hold for one SMC build at a time (cpuset 70–79, MemoryMax=40G) until about 08:00 CST on 12-10. Until BNP answers, Owls stays relay-only.
+- **Desktop builds stay suspended:** 8.6 GB free of 32 and CPU at 100% at 17:08.
+- **Owner on staffing: "make sure Fables are mainly planners, let them spawn as many Opus and other type of agents as needed."** Fable leads plan, decompose, review and integrate; execution goes to Opus/Sonnet/Haiku on CT/CP and Astra, with no fixed head-count. Still in force: effort high at most, no antigravity or CW, ramp in waves, one owner per unit. Fresh non-author Fables stay as the final-gate verifiers.
+- **Cor 3 CP1 delta:** the 6th main `cor_coef_IIa_transfer` (lean/cor3 @ 0e292af7a, not yet compiled) is with both consultants.
