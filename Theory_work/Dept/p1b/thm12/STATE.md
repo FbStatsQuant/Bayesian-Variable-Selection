@@ -33,7 +33,7 @@ commit and the route commit; LF endings. Astra work committed and pushed 06:10�
 | A-LD | Astra 6.2 high | Lean-delta inventory: bypassed-but-used vs genuinely unused (main + all lean/* + Pod 1) | `LEAN_DELTA_INV.md` | running (task ...eb446b0c) |
 | A-RV3 | Astra 6.2 high | gating review R0 (tight) + R2 drafts | `REVIEW_R0R2.md` | DONE: both PASS-WITH-FIXES (6 fixes, 1 nit); constants verbatim; 10 removed labels unreferenced (task ...48f57e2a) |
 | A-RV4 | Astra 6.2 high | gating review commit 1b | `REVIEW_C1B.md` | PASS (one optional nit, not taken) (task ...ba48d91c) |
-| A-RV5 | Astra 6.2 high | gating review R1 | `REVIEW_R1.md` | running (task ...85a7314e) |
+| A-RV5 | Astra 6.2 high | gating review R1 | `REVIEW_R1.md` | PASS-WITH-FIXES (fix ranges; keep defs used by lem:B-des); routed to F-LEAD (task ...85a7314e) |
 | A-S2 | Astra 6.2 high | independent Thm 2 route scout (incl. O3) | `SCOUT_T2.md` | DONE: −190–255 lines, Lean −750–1450 est.; O3 transfers (task ...bbfe56a6) |
 
 ## Log
