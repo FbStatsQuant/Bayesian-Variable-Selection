@@ -82,3 +82,4 @@ tex/bib only at commit 1 / commit 2, LF line endings (writers' files come back C
 - 14:21 CT: CODEX USAGE LIMIT hit (A-CMP failed: "try again at Dec 10 6:34 AM"). HOLD all Astra work; no retry; Theory
   manager told at once. Owner's Codex reset expected ~16:25 CT. SCOUT_COMPRESS.md was complete enough to use (committed).
 - Theory manager: hold Astra until reset confirmed; gating reviews may use a non-author Fable (CP or CT) if waiting would block. Reported: only A-CMP failed (output complete). Plan: v4 re-check → non-author CT Fable if before reset.
+- Theory manager ruling: (a) v4 re-check → non-author CT Fable (fallback non-author CP Fable) as soon as v4 is ready; (b) tightening review waits for ~16:25 Codex reset; if no reset by 18:00 CT → non-author CT Fable. Scout items folded into the tightening pass.
