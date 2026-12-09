@@ -47,4 +47,5 @@ Note: `SmcBvs.ThmM.*` and `SmcBvs.Cor2.*` are imported by `Lean/SmcBvs.lean` (no
 ## Milestone Delta Log
 | Milestone | Commit | `Cor2.*` (raw / code) | `ThmM.*` (raw / code) | Whole lib (raw / code) | Notes |
 |---|---|---:|---:|---:|---|
-| Baseline (`W0`) | `daa0cf7f` | 3131 / 2416 | 6561 / 5299 | 58473 / 47730 | Frozen tags on `main` |
+| Baseline (`W0`) | `a9e014e34` | 3131 / 2416 | 6561 / 5299 | 58473 / 47730 | Frozen tags on `main` (`daa0cf7f`) |
+| `B3` (`Cor2/LemmaR`) | pending | 3122 / 2407 (−9 / −9) | 6561 / 5299 | 58464 / 47721 (−9 / −9) | Authored (`hpm_mpm_of_outerExpLE` body), awaiting NOTS check |

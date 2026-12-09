@@ -11,9 +11,9 @@
 ## Wave Tracker
 | Wave | Scope | Target File(s) | Owner / Model | Status | Commit |
 |---|---|---|---|---|---|
-| `W0` | Setup, locks, baseline ledger | `Lean/tasks/P1B_THM3_COR2/*` | Lead | Done (committing) | — |
-| `B3` | Cor 2(ii)(b) Markov at 1/2 | `Lean/SmcBvs/Cor2/LemmaR.lean` | Lead | Queued (next) | — |
-| `B2` | Thm 3(ii),(iii) log-odds simplification | `Lean/SmcBvs/ThmM/{ScoreF1,PartII,PartIII}.lean` | Astra (`codex`/`gpt-6.2-astra`, high) | Queued (after B3) | — |
+| `W0` | Setup, locks, baseline ledger | `Lean/tasks/P1B_THM3_COR2/*` | Lead | Done | `a9e014e34` |
+| `B3` | Cor 2(ii)(b) Markov at 1/2 | `Lean/SmcBvs/Cor2/LemmaR.lean` | Lead | Authored (awaiting NOTS) | pending |
+| `B2` | Thm 3(ii),(iii) log-odds simplification | `Lean/SmcBvs/ThmM/{ScoreF1,PartII,PartIII}.lean` | Astra (`codex`/`gpt-6.2-astra`, high) | Launching next | — |
 | `B1` | Thm 3(i) two-tail re-proof | `Lean/SmcBvs/ThmM/{PostP,PartI}.lean` | Held pending Manager GO | Held | — |
 | `Gate` | Merge `main` + NOTS `check.sh` FINAL | Full library (18 mains) | Lead | Pending | — |
 

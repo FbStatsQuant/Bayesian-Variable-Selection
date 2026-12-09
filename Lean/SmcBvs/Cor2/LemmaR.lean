@@ -433,44 +433,35 @@ theorem CandGaussianResidual.hpm_mpm_of_outerExpLE {tr : TruthSeq}
     Pstar n {ω | Exceptional (DnC n ω) ∨ hpm ω ≠ tr.S0 n ∨ mpm (DnC n ω) ≠ tr.S0 n}
       ≤ ENNReal.ofReal (2 * b) := by
   have hsub : {ω | Exceptional (DnC n ω) ∨ hpm ω ≠ tr.S0 n ∨ mpm (DnC n ω) ≠ tr.S0 n}
-      ⊆ DnC n ⁻¹' {D | ENNReal.ofReal (1 / 2) ≤ ENNReal.ofReal (lossExact tr n D)} := by
+      ⊆ {ω | ENNReal.ofReal (1 / 2) ≤ ENNReal.ofReal (lossExact tr n (DnC n ω))} := by
     intro ω hω
-    have hω' : Exceptional (DnC n ω) ∨ hpm ω ≠ tr.S0 n ∨ mpm (DnC n ω) ≠ tr.S0 n := hω
+    change Exceptional (DnC n ω) ∨ hpm ω ≠ tr.S0 n ∨ mpm (DnC n ω) ≠ tr.S0 n at hω
     show ENNReal.ofReal (1 / 2) ≤ ENNReal.ofReal (lossExact tr n (DnC n ω))
     apply ENNReal.ofReal_le_ofReal
     by_contra hlt
     rw [not_le] at hlt
-    have hnE : ¬ Exceptional (DnC n ω) := by
-      intro hEx
+    have hnE : ¬ Exceptional (DnC n ω) := fun hEx => by
       have h1 : lossExact tr n (DnC n ω) = 1 := by
         unfold lossExact
         rw [if_pos hEx]
       linarith
-    have hn := TS.one_le_of_not_exceptional (DnC n ω) hnE
     have hpost : 1 / 2 < postModel (DnC n ω) (tr.S0 n) := by
       have h1 : lossExact tr n (DnC n ω) = 1 - postModel (DnC n ω) (tr.S0 n) := by
         unfold lossExact
         rw [if_neg hnE]
       linarith
-    obtain ⟨h1, h2⟩ := TS.hpm_mpm_of_half hn (DnC n ω) hnE (tr.S0 n) hpost
-    rcases hω' with hEx | hH | hM
+    obtain ⟨h1, h2⟩ := TS.hpm_mpm_of_half (TS.one_le_of_not_exceptional (DnC n ω) hnE)
+      (DnC n ω) hnE (tr.S0 n) hpost
+    rcases hω with hEx | hH | hM
     · exact hnE hEx
     · exact hH (h1 _ (hhpm ω hnE))
     · exact hM h2
-  have h12ne : ENNReal.ofReal (1 / 2) ≠ 0 :=
-    (ENNReal.ofReal_pos.mpr (by norm_num : (0 : ℝ) < 1 / 2)).ne'
-  have hdiv : ENNReal.ofReal b / ENNReal.ofReal (1 / 2) = ENNReal.ofReal (2 * b) := by
-    rw [← ENNReal.ofReal_div_of_pos (by norm_num : (0 : ℝ) < 1 / 2)]
-    congr 1
-    ring
-  calc Pstar n {ω | Exceptional (DnC n ω) ∨ hpm ω ≠ tr.S0 n ∨ mpm (DnC n ω) ≠ tr.S0 n}
-      ≤ Pstar n (DnC n ⁻¹' {D | ENNReal.ofReal (1 / 2) ≤ ENNReal.ofReal (lossExact tr n D)}) :=
-        measure_mono hsub
-    _ ≤ tr.iidLaw n {D | ENNReal.ofReal (1 / 2) ≤ ENNReal.ofReal (lossExact tr n D)} :=
-        h.measure_preimage_le_iidLaw n _
-    _ ≤ ENNReal.ofReal b / ENNReal.ofReal (1 / 2) :=
-        TS.outer_markov hE h12ne ENNReal.ofReal_ne_top
-    _ = ENNReal.ofReal (2 * b) := hdiv
+  refine (measure_mono hsub).trans ((TS.outer_markov (h.outerExpLE_comp n hE)
+    (ENNReal.ofReal_pos.mpr (by norm_num : (0 : ℝ) < 1 / 2)).ne' ENNReal.ofReal_ne_top).trans
+    (le_of_eq ?_))
+  rw [← ENNReal.ofReal_div_of_pos (by norm_num : (0 : ℝ) < 1 / 2)]
+  congr 1
+  ring
 
 /-! ## Lemma `A3:R`(e), positive half: candidate A4, A5, A6 from the full model -/
 
