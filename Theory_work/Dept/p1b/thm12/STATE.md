@@ -10,7 +10,7 @@ commit and the route commit; LF endings. Astra work committed and pushed 06:10�
 
 ## Phase
 1. Reduction plan: `PLAN.md` (F-LEAD) APPROVED (Z1,Z3–Z6 commit 1; R0–R3 commit 2). Rulings: R1 written with a clean swap to the fallback (Lean capacity asked via HQ); C_⋆ value change → HQ (not assumed; answer absorption in draft/CSTAR.md); O-1 only if source-verified and c_2 unchanged; O-3 → HQ (location reported); O-2, O-4, O-5 DECLINED; Pod 1 coordination (a)–(c) approved; commit 2 rebases on Pod 1 after HQ merges it.
-2. COMMIT 1 = f84be884, COMMIT 1b = 7c63018d (lem:B-des (a)–(g) dissolved + review fixes; 188 pp; lock PASS); 1b PASSED review (A-RV4) → commits 1+1b ready to merge (sent to the Theory manager). Commit 2 drafting in `draft/` (F-LEAD: R0, R1; F-R2: R2). Package Z1,Z3–Z6 (zero-Lean, −4.2 to −5.6 pp) + R0,R1,R2,R3 (route, −5.5 to −7.1 pp); 37.3 → ~26 pp.
+2. COMMIT 1 = f84be884, COMMIT 1b = 7c63018d — MERGED TO MAIN 611a1545 (HQ build 188 pp 0/0/0). Branch merged main (cb5ed070); lock_check BASE now 611a1545. (lem:B-des (a)–(g) dissolved + review fixes; 188 pp; lock PASS); 1b PASSED review (A-RV4) → commits 1+1b ready to merge (sent to the Theory manager). Commit 2 drafting in `draft/` (F-LEAD: R0, R1; F-R2: R2). Package Z1,Z3–Z6 (zero-Lean, −4.2 to −5.6 pp) + R0,R1,R2,R3 (route, −5.5 to −7.1 pp); 37.3 → ~26 pp.
 
 ## Agents
 | Id | Agent | Task | Output | Status |
@@ -59,3 +59,4 @@ commit and the route commit; LF endings. Astra work committed and pushed 06:10�
 - C_⋆ choice: paper uses the clean value (II) C_X := (√H+√32)², HQ-approved; CSTAR.md shows the old value would also absorb R1 (Lean pod may keep its old witness C, M0 and change only n0 — existential statement). R1 landing conditions: lem:B-aux-ridge only after Pod 1 lands (else redirect); keep eq:B-mnt display until R2/R3 remove its uses; A0b rows for (C),(ND),m_n(t) go, def:B-fd cites → A0r:sec.
 - R0R2 review fixes routed: R0 side → A-T0; R2 side → F-R2 (drafts only). Commit 2a = R0 (tight) + R2 integrated into .tex after commit 1b's review settles.
 - Theory manager: commit 1+1b (7c63018d) sent to HQ for merge. Ruling: DROP A2:weights(d) in commit 2 (cited only by the superseded signed THM2.md Part C; label and (a)–(c) verbatim) — lock_check check 2d allows exactly that (tamper-tested); step map entry required.
+- HQ: commits 2a/2b stay on this branch until lean/p1b-thm12 passes check.sh FINAL + fresh Fable verification; then HQ merges paper + Lean together. Lean note must keep shared Prior/Lemmas.lean declarations used elsewhere (A-LD told). Send R2's Lean note as soon as 2a is reviewed.
