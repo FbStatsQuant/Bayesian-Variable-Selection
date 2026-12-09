@@ -41,3 +41,7 @@ Fables, nothing above high. Gating review by a non-author.
   checked by script (`lock_check.sh`, PASS at base); detailed step map + Lean sketch before hand-off. O1, O2 → HQ; O3 → Thm 2
   pod; O4, O5 DECLINED.
 - Asked the Theory manager for OK to add one refs.bib entry (BobkovChistyakov2014). Pending.
+- HQ rulings (via the Theory manager): 2-commit split confirmed; B–C swap only if the exact statement, numbering and
+  constants are verified in the paper itself (CITE_BC2014.md quotes Cor 2 / eq. (4), p. 100 verbatim → condition met;
+  the refs.bib addition is read as covered by this ruling and is flagged at delivery); O1, O2 DECLINED (Phase 2);
+  O3 → Pod 2; O4, O5 declined.
