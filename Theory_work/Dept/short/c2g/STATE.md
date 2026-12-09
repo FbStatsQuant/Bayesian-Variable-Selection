@@ -37,3 +37,12 @@ Orchestrator's own graph and audit notes: `PATH_GRAPH.md` (v0).
 ## Next
 - Orchestrator: critical-path graph, own audit, integrate wave 1, CP-A draft.
 - Wave 1b: 2 Neon as independent auditors; Astra advisory read of the CP-A draft.
+
+## Shared items (manager's split, 12-08)
+- T2 owns `lem:B-floor`, `lem:B-unif` (to be removed; redirect to `A2:design` in §A.3). T1 decides on everything
+  joint (`def:B-fd`, `def:B-msharp`, `prop:B-cutoff`, A0c/A0d tools, A0i before l.815). T2 decides on its
+  selection-branch items. Requests go through the manager.
+- 12-08 check sent to the manager: Cor 2G cites `lem:B-floor`(iii),(vi) (P1 l.726, l.760) as attribution only;
+  both computations are written out in Cor 2G; `A2:design`(iii),(vi) are the same statements. No step breaks.
+  Optional request passed on: state identity (B.1) of `A2:design` for a general window q (saves about 12 lines
+  in (F_λ)).
