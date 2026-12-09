@@ -105,7 +105,7 @@ Not done: the Neon controller pass (dropped for time; the checks above cover its
 
 ## 9. Owner options and LATER
 
-- **Route changes (not carried out):** RC-1 to RC-11 and ST-1 in `CP_A.md` §6, with line savings. **ST-1 ($C_{m sel}=2\sqrt{c_0}$) is parked by the owner (12-09):** recorded in `LATER.md` with its one-display argument; adopted only if Theorem 2 is reopened for another reason. The two developed in `PRIORITY2_DOSSIER.md`: P1, Part C by the §A.1-style core, about −33 lines (−0.8 page), with about a third of the Lean fixed-design module rewritten; P2, one concentration statement shared with Cor 2G, about −8 lines for Theorem 2 alone. The team's recommendation stands: neither is clearly worth it.
+- **Route changes (not carried out):** RC-1 to RC-11 and ST-1 in `CP_A.md` §6, with line savings. **ST-1 ($C_{\rm sel}=2\sqrt{c_0}$) is parked by the owner (12-09):** recorded in `LATER.md` with its one-display argument; adopted only if Theorem 2 is reopened for another reason. The two developed in `PRIORITY2_DOSSIER.md`: P1, Part C by the §A.1-style core, about −33 lines (−0.8 page), with about a third of the Lean fixed-design module rewritten; P2, one concentration statement shared with Cor 2G, about −8 lines for Theorem 2 alone. The team's recommendation stands: neither is clearly worth it.
 - **Outside our scope:** `LATER.md` (Theorem 3, Cor 2G, Cor 3, Theorems 4 and 5, and notes for the Writing Dept).
 
 ## 10. Open
