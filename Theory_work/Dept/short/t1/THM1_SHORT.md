@@ -36,9 +36,14 @@ This delivery is late: the lead stalled on an account limit from about 00:05 to 
   | `T1_bridge.tex` | bridge paragraph and table for the notation seam (temporary; goes at D5) | – |
   | `T1_moved_to_appB.tex` | Proposition S and its lemma, moved to Appendix B (decision D3; the qualifier $s\ge1$ kept) | `A1_thm1.tex` l.456–547 |
 
-- **In the paper:** the port of these units into `Manuscript/jrssb_draft/appendix/` is commit **`@@PORT_SHA@@`** on
-  `dept/theory-a1-short`, on top of the misspecification removal (`a3d846e9`, Team T1), the new Corollary 2G text
-  (`beae3dc1`) and Team T2's selection cut (`062cc396`). Report: `PORT_REPORT.md` in that commit.
+- **In the paper:** the port of these units into `Manuscript/jrssb_draft/appendix/` is two commits on
+  `dept/theory-a1-short`, **`d1c09008`** (the port) and **`c1ee9f97`** (four small placement and wording points; the
+  branch tip). They sit on the misspecification removal (`a3d846e9`, Team T1), the new Corollary 2G text (`beae3dc1`),
+  Team T2's selection cut (`062cc396`) and Team T2's §A.3 port with the shared tools file (`ab7a4a37`, `a601de04`).
+  Build of the tip, whole paper, three passes with bibtex: **195 pages, 0 undefined references, 0 undefined citations,
+  0 multiply defined labels, 0 errors**; no overfull box above 1pt in the ported text. Report: `PORT_REPORT.md` in
+  those commits (it was written on base `c5bb1840`; the lead replayed the two commits on `a601de04`, which differs from
+  `c5bb1840` by typesetting fixes in Team T2's two files, and rebuilt).
 - **Not edited:** the frozen working proof `Theory_work/Dept/t1/THM1.md`; the main text; `Lean/`.
 - The statements are reproduced verbatim in Appendix A. The step-by-step old ↔ new tables are in Appendix B.
 
@@ -70,7 +75,7 @@ Whole paper (pages; clean three-pass builds):
 | after the new Corollary 2G `beae3dc1` | 223 | | |
 | after Team T2's selection cut `062cc396` | 209 (Team T2's build) | 29 (manager's figure) | 13 |
 | after Team T2's §A.3 port with the shared tools file, and a Cor 2G remark (`c5bb1840`; the port's base) | 208 | 35 (pp. 47–81; the tools file is its last subsection) | 13 (pp. 81–93) |
-| **after the port of Theorem 1 `@@PORT_SHA@@`** | **195** | **21** (pp. 47–67) | **12** (pp. 67–78) |
+| **after the port of Theorem 1 `c1ee9f97`** | **195** | **21** (pp. 47–67) | **12** (pp. 67–78) |
 
 The port takes 13 pages off the paper. §A.2 stays at 12 pages although the fixed-design lemma, the transfer lemma and
 the contraction bound moved into it from §A.1 (decision D2); it no longer holds Propositions S and C. Against the
@@ -202,13 +207,13 @@ restated agrees with §A.1 (third Fable, B2).
 |---|---|---|
 | 1 major | design l.98: false strict inequality; "$\ge$" against "$>$" | **Taken** (B4-F1, B4-F2) |
 | 2 major | two dimensions as well as two support sizes in the contraction setting | **Taken.** Fix-checked: every clause true, "as in the prior" agrees with Section 2 (`eq:space`, `eq:score`) |
-| 3 major | ruling R6 asks for one design statement and proof; the delivery has two | **Not done in this delivery.** Both statements are valid and every consumer's letter is in place. Merging them is a deferred cut of 16–26 lines, to be done with D5 unless HQ accepts two statements as the final form. The notes no longer present R6 as complete |
+| 3 major | ruling R6 asks for one design statement and proof; the delivery has two | **Not done in this delivery.** Both statements are valid and every consumer's letter is in place. Merging them is a deferred cut of 16–26 lines, to be done with D5 unless HQ accepts two statements as the final form. The unit's notes say "R6 applied with its conditions": read that as the conditions (letters, hypotheses, both Gram floors) kept, not as one statement |
 | 4 major | three overfull displays | **Taken.** 0 overfull boxes in the units; the port re-checks the assembled paper |
 | 5 major | the working-notation units use $C$ and the exchanged scale letters without introducing them | **Taken.** $C$ defined at first use; bridge paragraph and table; one sentence ties the letters to Section 2 |
 | 6 minor | three scope clauses in the proof of Theorem 1 | First and third **taken**. Second (take $\mathcal H_t$ to fail off $G_t$) **not taken**: the set identity of Step 5 uses only $G_t^c\subseteq\mathcal E^{+c}$ and holds for either extension; the third Fable agrees |
 | 7 minor | the alternate unit's header omits conditions | **Taken in the O1a unit** (now approved; §8) |
 | 8 minor | clarifications to the scale lemma and the uniqueness proof | **Taken** |
-| 9 minor | line ranges in the correspondence tables and redirect list | **Taken**: ranges re-derived against the frozen files (Appendix B) |
+| 9 minor | line ranges in the correspondence tables and redirect list | **In progress**: a worker is re-deriving the ranges against the frozen files; the tables' content was checked row by row by the third Fable |
 | §D | 46–76 further lines can go | **Deferred** (follow-up with D5) |
 | §E | later consumers | Recorded in §5; no consumer cites a missing label |
 
@@ -233,11 +238,11 @@ restated agrees with §A.1 (third Fable, B2).
 |---|---|---|
 | **Notation seam** | open | D5 |
 | **D5, the one-copy merge of the shared tools** | pending, required | Team T2's Tools file (`A0t_tools.tex`, labels `A2:*`) lands; Team T1's merge commit removes the §A.1 copies, adds the items Theorem 1 and Corollary 2G need and the crosswalk for the old labels (drafted: `tex_wp/J3_additions.tex`, `J3_crosswalk.tex`); a Fable who wrote neither checks it against both signed proofs; the bridge paragraph goes |
-| **O1a** | approved this morning; being written (`tex_wp/O1a/`) | third Fable and Astra check it; the Lean Dept's build. Interface chosen for the paper: `prop:B-contract` takes an integer window $q$ with $\min\{p,s_0+m_n(t)\}\le q$; $\mathcal E_1\cap\mathcal E_2(q)$ replaces the transfer event; its failure stays in the remainder; every constant kept. Lean's chain is $2s+\lceil32t/\log n\rceil\le q_n(M)$ |
+| **O1a** | approved this morning; written (`tex_wp/O1a/`: the contraction unit goes 140 → 114 lines, four passages change in the proof of Theorem 1, every constant unchanged). **Third Fable: PASS WITH FIXES** (three wording fixes, no mathematical defect; `CHECK_F3.md` section "O1a"). **Astra: AGREE WITH CHANGES**, no blocker or major finding (`audit/ASTRA_O1a_review.md`). Not in the paper yet | the wording fixes of the two reviews, then a short re-check; the Lean Dept's build (the third Fable re-reads the Lean statements at the SHA that passes); then a port commit. Interface chosen for the paper: `prop:B-contract` takes an integer window $q$ with $\min\{p,s_0+m_n(t)\}\le q$; $\mathcal E_1\cap\mathcal E_2(q)$ replaces the transfer event; its failure stays in the remainder; every constant kept. Lean's chain is $2s+\lceil32t/\log n\rceil\le q_n(M)$ |
 | **R6, one design statement** | not done | HQ: do it with D5, or accept two statements |
 | **Astra's further cuts (46–76 lines)** | not done | follow-up with D5 |
 | **Data-set symbol** | the appendix prints $D_n$, Section 4 prints $\mathcal D_n$ | Writing Dept, one choice for the whole appendix |
-| **Combined-tree build before D5 (HQ's condition)** | done twice: Team T2's build at `062cc396` (209 pages, 0 undefined references) and the port's build, `@@PORT_SHA@@` (195 pages, 0 undefined references, 0 multiply defined labels) | – |
+| **Combined-tree build before D5 (HQ's condition)** | done twice: Team T2's build at `062cc396` (209 pages, 0 undefined references) and the port's build, `c1ee9f97` (195 pages, 0 undefined references, 0 multiply defined labels) | – |
 
 Not checked by anyone: the Lean code was not rebuilt by Team T1 (the Lean Dept's job 3157557 is the record).
 
@@ -292,10 +297,12 @@ constants.
 
 ## Appendix B. Correspondence, old ↔ new
 
-- **Index for the whole proof:** `CORRESPONDENCE_INDEX.md` (one row per main step of the old proof).
+- **Index for the whole proof:** `CORRESPONDENCE_INDEX.md` (one row per main step of the old proof); being written, it
+  follows this delivery.
 - **Per unit, step by step, with constants, removed items and the writers' doubts:** `tex/T1_thm1.notes.md` (25 rows),
   `tex/T1_core.notes.md` (22), `tex/T1_contraction.notes.md` (20), `tex/T1_design.notes.md` (39),
-  `tex/T1_scale_hell.notes.md` (24). The third Fable found each table true row by row (`CHECK_F3.md` Part B); the
-  line ranges were re-derived after the fixes.
+  `tex/T1_scale_hell.notes.md` (24). The third Fable found each table true row by row (`CHECK_F3.md` Part B). Line
+  numbers into the new units shifted by up to four lines with this morning's fixes; the correction of the ranges is in
+  progress.
 - **Symbols:** `SYMBOLS_FINAL.md` (binding dictionary); completeness check for the bridge: `tex_wp/T1_bridge.notes.md`
   (24 citations of the six tools, 0 gaps).

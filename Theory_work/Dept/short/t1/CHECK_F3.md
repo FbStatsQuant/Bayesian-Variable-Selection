@@ -14,6 +14,7 @@ part is finished. Status line per part at its head.
 | B5 | `tex/T1_scale_hell.tex` against A0c l.128–291 | **PASS** (1 recommended one-clause addition) |
 
 | Fix-check | fixes at `298f244f`; `tex_wp/T1_bridge.tex`; `tex_wp/postfix_cpb.py` | **PASS** on all three (section at the end); nothing to replace |
+| O1a | `tex_wp/O1a/T1_contraction.tex`, `tex_wp/O1a/T1_thm1.tex`, remark `T1s:rem-sm` against Lean `84d9bdd7` | **PASS WITH FIXES** (three wording fixes, one required; section at the end) |
 
 No unit fails. Required fixes, all one line each: B1-F1 (`T1_core.tex` l.103–104), B2-F1 (`T1_thm1.tex` l.96–97),
 B4-F1 (`T1_design.tex` l.98). Everything else is optional or a note for the port.
@@ -708,3 +709,114 @@ The three that were not prescribed word for word:
 Agreed on both: Astra's major 3 is a cut that ruling R6 defers; and the set identity of Step 5,
 $\mathcal G^c\cup\mathcal E^{+c}=\mathcal E^{+c}\cup\mathcal T_{1,t}^c\cup\mathcal I_t^c\cup(G_t\cap\mathcal H_t^c)$,
 uses only $G_t^c\subseteq\mathcal E^{+c}$, so it holds whatever $\mathcal H_t$ is taken to be off $G_t$.
+
+---
+
+## O1a (gate; branch `dept/theory-t1-short` @ `83934cd5`)
+
+**Status: done, 2026-12-09. Verdict: PASS WITH FIXES (three wording fixes; no mathematical defect).** Read:
+`tex_wp/O1a/T1_contraction.tex` (114 lines) against `tex_wp/T1_contraction.tex`; `diff tex_wp/T1_thm1.tex
+tex_wp/O1a/T1_thm1.tex`; `O1a.notes.md`; `prop:B-conc`(g) and the cutoff in `tex_wp/`; `git grep` on
+`origin/dept/theory-a1-short` (`c5bb1840`); Lean on `origin/lean/thm1-short-o1` (`84d9bdd7`).
+
+### O1a-1. The proposition: PASS (two wording fixes)
+
+The proof proves exactly the statement. Step by step:
+
+| Step | Check | Verdict |
+|---|---|---|
+| Setting (l.4–15) | adds "every $\Var(x_j)$ positive and finite", which the standardised rows and $\mathcal E_2(q)$ need; the rest is the checked text | right |
+| Statement (l.17–40) | constants unchanged, none depends on $q$; new hypothesis: integer $q\ge1$ with $\min\{p,\sz+m_n(t)\}\le q$, $m_n(t)$ of the full design; remainder $3e^{-c_{\rm ct}t}+\Ps\{G_t^c\cup\mathcal E_{\rm des}(q)^c\}$ (one probability of a union, so the design failure is not counted twice); second event $\mathcal E_{\rm des}(q)$, with no probability bound claimed | right |
+| $\mathcal E_{\rm des}(q)$ is an event (l.45–47) | $\mathcal E_1$: finitely many closed conditions; $\mathcal E_2(q)$: the finite intersection `eq:B-aux-E2`, whose derivation uses finite variances only, not A4 | right |
+| Fixed design given the design; measurability and Fubini (l.50–71) | the checked text, unchanged | right |
+| Retention (l.77–79) | "On $\mathcal E_{\rm des}(q)$ every column is retained (`lem:B-des`(i))". **The citation is legitimate**: item (i) has no hypothesis beyond the setting of the design events (i.i.d. rows, $2\le p\le n^A$, positive finite variances, $n\ge3$), and all of these hold here ($p\ge p_{\rm ret}\ge2$ on $G_t$; $n\ge n_X$). But it imports a lemma for a fact that is the definition of $\mathcal E_1$. Fix O1a-F2 | right; cleaner by the definition |
+| $\abs S\le m_n(t)$ with no noise event (l.79–81) | $S\in\Om$ gives $\abs S\le K$; $\abs S\le s_0^{\rm ret}+j_t=\sz+j_t$; $32/\log n\le4\le3/\log2$ ($\log n\ge8$ from $n\ge n_X$), so $\sz+j_t\le\sz+\lceil\mathsf N(t)/\log2\rceil$. Deterministic; it does not claim $\sz+j_t\le m_n(t)$ | right |
+| The two readings of $m_n(t)$ | In $G_t$ the cutoff is the retained design's (setting, l.12–14); in the condition on $q$ it is the full design's (l.22–23). The proof uses the condition only after retention, where the two coincide (l.78–79). Consistent, but l.22–24 use the same symbol in both senses two lines apart. Fix O1a-F1 | right; clarify |
+| Support (l.81–82) | $\abs{\supp u}\le\min\{p,\sz+\abs S\}\le\min\{p,\sz+m_n(t)\}\le q$ | right |
+| Second moment (l.82–89) | $\Delta(x)=a'+w^\top\zeta$, $\E_x\Delta^2=a'^2+\Var(w^\top\zeta)\le\frac2n\sum_i\Delta(x_i)^2$ on $\mathcal E_2(q)$; then `lem:B-hell`(b) | right (as in B3) |
+| Good event (l.92–98) | $d_H^2\le(C_X^2+1+C_X/2)t/n\le C_{\rm ct}^2t/n$ as $C_T\ge0$; size clause as before | right |
+| Probability (l.100–104) | $\Ps\{G_t^c\cup\mathcal E_{\rm des}(q)^c\}+2e^{-t}+2e^{-t/2}$; $2e^{-t}\le e^{-t/2}$ for $t\ge16$ | right |
+
+### O1a-2. Theorem 1: PASS
+
+- **Step 2's new check.** `prop:B-conc`(g) as stated (`tex_wp/T1_design.tex` l.74–75): "Under A2,
+  $m_n(M\log n)+s\le\lceil C_qM\log n\rceil$ for all $n\ge2$ and $M\ge1$, and $m_n(t)$ is nondecreasing in $t$"; its
+  proof says it holds "for every $p$ with $1\le p\le n^A$ and every $\sz\le s$ in the definition of $m_n$". So the
+  $m_n$ of (g) is the cutoff formed from $(n,p,\sz)$ with the law's own support size, which is the full-design cutoff
+  of the proposition's condition. With $\sz\le s$ (A2) and $t\le M\log n$:
+  $\sz+m_n(t)\le s+m_n(t)\le s+m_n(M\log n)\le\lceil C_qM\log n\rceil$, hence $\min\{p,\sz+m_n(t)\}\le q_n(M)$.
+  It gives exactly this.
+- **Form of the law** (l.98–99): "the first sentence of A4" supplies the positive finite variances. Right.
+- **Step 5.** $\mathcal G=G_t\cap\mathcal E_{\rm des}(q_n(M))\cap\mathcal I_t\cap\mathcal H_t$; with
+  $G_t^c\subseteq\mathcal E^{+c}$ and $\mathcal E_{\rm des}(q_n(M))^c\subseteq\mathcal E^{+c}$,
+  $\mathfrak F_n\subseteq\mathcal E^{+c}\cup\mathcal I_t^c\cup(G_t\cap\mathcal H_t^c)\cup\mathcal N$ and
+  $P^*(\mathfrak F_n)\le P^*(\mathcal E^{+c})+2e^{-t}+2e^{-t/2}\le5n^Ae^{-c_2n/L^4}+3n^{-2c_HM}$. Right; the right side
+  is the one ($\alpha$), ($\beta$) received before.
+- **Unchanged, confirmed by the diff** (four hunks, nothing else): ($\alpha$), ($\beta$), $n_0^{\rm A}$, $n_0(M)$,
+  `A1:eq:consts`, `A1:eq:arith`, Steps 0, 1, 3, 4, notes 3, 5, 8 and Corollary 2(i). $C_T$ stays in $C_{\rm ct}$, so
+  $C_\star$, $c_H$, $M_0$, $C_1$, $M_{0\star}$, $n_{0\star}$ keep their values.
+
+### O1a-3. Nothing else lost: PASS
+
+- In the units (`tex_wp/O1a/*.tex`, `tex_wp/T1_core.tex`, `T1_design.tex`, `T1_scale_hell.tex`,
+  `T1_moved_to_appB.tex`): no occurrence of `lem:B-aux-transfer`, $\mathcal T_{1,t}$, $d_{\rm tr}$, $\eta_n^2$ or "an
+  arbitrary law".
+- On `origin/dept/theory-a1-short` (`c5bb1840`): these, `prop:B-contract` and `eq:B-contract` occur only in
+  `A0d_cited.tex`, `A0f_proof_D.tex`, `A0i_cited_proofs.tex`, `A1_thm1.tex` (all replaced by the units) and in two
+  rows of the notation tables. **No later section** (`A2`–`A7`, `B_assumptions`, `B2_result_remarks`, `sections/`)
+  cites the proposition, its display or the transfer lemma, and none uses a distribution-free form of it (no hit for
+  "arbitrary law" or an equivalent phrase outside A0d l.92 and A0i l.670).
+- For the port: `A0b_notation.tex` l.111 (the row with $\mathcal E^{\rm tr}_t$) and l.116 ($C_T$, which stays) need
+  the one event removed; `A0i_cited_proofs.tex` l.8–9, 14 (the sentences naming Sauer's lemma and the transfer lemma)
+  go; the keys `Sauer1972`, `AnthonyShaweTaylor1993`, `BoucheronBousquetLugosi2005` are cited nowhere else, so they
+  leave the bibliography. The notes' §5 says the same.
+
+### O1a-4. Paper against Lean: PASS (one wording fix in the remark)
+
+Lean lines my verdict rests on, all at `84d9bdd7` (not built):
+- `Lean/SmcBvs/Dist/Dist1.lean` l.79–95 (statement of `dist1_good`), l.98 and l.102 (its witnesses);
+- `Lean/SmcBvs/ThmD/E2Raw.lean` l.20–24 (`E2_raw`), l.52–53 (`window_O1`), l.78–81 (`supSize_le_qwin_O1`);
+- `Lean/SmcBvs/ThmD/Proof.lean` l.138–151 (the design set and the two lemmas feeding it), l.156, l.240–246 (the
+  design failure counted once).
+
+The correspondence stated in notes §6b is exact:
+
+| | Lean | Paper (O1a) | Same? |
+|---|---|---|---|
+| Hypotheses on the law | unit noise ($\alpha=0$, $\sigma=1$), $2\le p\le n^A$, $\abs{S_0}\le s$, each coordinate in $L^2$ (l.82–83) | unit noise, $p\le n^A$, positive finite variances; $\bar s=\sz$ in the proposition, $s$ in Theorem 1 | yes; Lean asks finite second moments only, because the inequality is a hypothesis there |
+| Design set | arbitrary $G$; on it: no constant column, (E), (C), `NDAvg` at `mcut n p |S0| (capK n p) t`, and the second-moment inequality (l.84–91) | $G_t\cap\mathcal E_{\rm des}(q)$: retention from $\mathcal E_1$, (E), (C), (ND; $c_D,m_n(t)$), and the inequality from $\mathcal E_2(q)$ | yes on the good set |
+| Support bound | $\abs{\supp u}\le2s+\lceil32t/\log n\rceil$ (l.90) | $\abs{\supp u}\le\min\{p,\sz+m_n(t)\}\le q$ | different bounds, each covering every support the proof uses: a draw outside $\mathcal U_t$ on $\mathcal E_1$ has $\abs{\supp u}\le\min\{p,\sz+m_n(t),2\sz+j_t\}$ |
+| Where the design event enters | in the caller: $G=\{\mathcal E^+_{\rm des}(q_n(M))\}$, with `E2_raw` and `supSize_le_qwin_O1` (`Proof.lean` l.138–151) | inside the proposition, as one of its four events | same content, placed one level apart |
+| Remainder | $3e^{-t/2}+P\{X\notin G\}$ (l.95) | $3e^{-t/2}+P^*\{G_t^c\cup\mathcal E_{\rm des}(q)^c\}$ | yes |
+| Conclusion | exceptional data or $e^{-t/2}<\Pi\{d_H>C\sqrt{t/n}\ \text{or}\ \abs S>\abs{S_0}+33t/\log n\}$ (l.92–94) | display `eq:B-contract` | yes, population centre and 33 in both |
+| Witnesses | $C_T=4(34(A+9)+2)$, $M_{0s}=\max\{M_0,2s\}$, onset $\max\{n_X,1600\}$ (l.98, 102) | $C_T=4[34(A+7)+8]$, $M_X$, $n_X$ | differ, as the notes record; the signed Lean statements are existential |
+
+`E2_raw` is the remark's centring step word for word ($a'=a+\sum_ju_jm_j$, $w_j=\mathrm{sd}_ju_j$; hypotheses: second
+moments, positive variances, $\mathcal E_2(q)$, $\abs{\supp u}\le q$). `window_O1` is
+$2s+\lceil32t/\log n\rceil\le\lceil C_qM\log n\rceil$ for $0\le t\le M\log n$, $M\ge1$, $\log n\ge3$, as the notes say.
+
+**Remark `T1s:rem-sm`, sentence by sentence.** Sentence 1 (what the proof uses of $\mathcal E_2(q)$): true. Sentence 2
+(the bound on $\abs{\supp u}$ on $\mathcal E_1$): true. Sentence 3, first half (each of the two support bounds covers
+every support used): true. Sentence 3, last clause, "the inequality itself needs only finite second moments": true in
+the sense meant (to state and use it, as in `dist1_good` l.83), but it reads as if the inequality held under finite
+second moments alone. Fix O1a-F3.
+
+### Fixes
+
+- **O1a-F1 (recommended).** `tex_wp/O1a/T1_contraction.tex` l.24. Replace
+  "$\ldots\cap(\mathrm{ND};c_D,m_n(t))$. Then"
+  by
+  "$\ldots\cap(\mathrm{ND};c_D,m_n(t))$, where (C), (ND) and this $m_n(t)$ are those of the retained design, as in
+  the setting. Then".
+- **O1a-F2 (recommended).** l.77–78. Replace
+  "On $\mathcal E_{\rm des}(q)$ every column is retained (Lemma~\ref{lem:B-des}(i)), so"
+  by
+  "On $\mathcal E_1\supseteq\mathcal E_{\rm des}(q)$ every column is retained, because $\hat s_j^2\ge\Var(x_j)/2>0$
+  for every $j$; so".
+- **O1a-F3 (required, wording).** l.113. Replace
+  "the inequality itself needs only finite second moments."
+  by
+  "to state and to use the inequality only finite second moments are needed; positive variances enter only in
+  deducing it from $\mathcal E_2(q)$."
+
+When the built SHA arrives I will re-read the same Lean lines against it.
