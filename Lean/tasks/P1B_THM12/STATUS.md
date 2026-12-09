@@ -2,8 +2,9 @@
 
 - **Branch:** `lean/p1b-thm12`
 - **Base commit:** `6207473ad5843e346ccac9a64af273a0cfd84e3b` (`W0` setup pushed at `c6c93bde7`); **`origin/main` @ `1e29223c9` (18 mains incl. `ThmM`) merged** at `de61d8ae8`.
-- **Current stage:** `W3-Design` (`113d9ad3b`) and `W4-Integrate` (`704f36a84`) landed on `lean/p1b-thm12`; running `W2R-Assembly` in parallel with `W3-Super`, `W1R-TestDraw`, and `W1R-Size`.
-- **R1 hand-off:** Arrived (`theory/p1b-thm12-core` @ `28311bf8`, `W_C2B.md`); `W1R-VarMean` done (`535fe4219`); `W1R-TestDraw` and `W1R-Size` running.
+- **Lead:** Fable 5.2 on Claude Personal (effort high) since 2026-12-09 16:55 CT (owner order; no antigravity/Neon agents).
+- **Current stage:** `W3-Design`, `W4-Integrate` and `W1R-Size` (`9c4d71986`) landed; running `W3-Super`, `W1R-TestDraw`, `W2R-Assembly`. Queued: `W3-Under` (needs `OnGood` from `W3-Super`), then `W4-Assembly`. NOTHING compiled yet: first NOTS build is the next lead action.
+- **R1 hand-off:** Arrived (`theory/p1b-thm12-core` @ `28311bf8`, `W_C2B.md`); `W1R-VarMean` (`535fe4219`) and `W1R-Size` done; `W1R-TestDraw` running.
 - **Main merge (`ThmM`):** Complete (`de61d8ae8` ← `1e29223c9`, zero conflicts, `ThmM` protected under `LEAN_DELTA_INV.md` v2 (A)).
 
 ## Wave Tracker
@@ -21,7 +22,7 @@
 | W4 | `W4-Assembly` | `ThmS/FD/{UnderMass,Assembly,Main}` | Opus | Queued (after W3) | — |
 | W4 | `W4-Integrate` | `ThmS/{Integrate,Proof}` | Astra (`codex` / `gpt-6.2-astra`, high) | Done | `704f36a84` |
 | W1R | `W1R-TestDraw` | `Frame/TestDraw.lean` | Opus (`claude-personal`, high) | Running | — |
-| W1R | `W1R-Size` | `Dist/Tests/Size.lean` | Opus (`claudeAgent_claude_third`, high) | Running | — |
+| W1R | `W1R-Size` | `Dist/Tests/Size.lean` | Opus (`claudeAgent_claude_third`, high) | Done (uncompiled) | `9c4d71986` |
 | W1R | `W1R-VarMean` | `Dist/Tests/VarMean.lean` | Astra (`codex` / `gpt-6.2-astra`, high) | Done | `535fe4219` |
 | W2R | `W2R-Assembly` | `Dist/Tests/Main`, `Dist/Dist1Tests`, `ThmD/Proof` | Astra (`codex` / `gpt-6.2-astra`, high) | Running | — |
 | Clean | B-deletion waves + Final Gate | `LEAN_DELTA_INV.md` v2 | Lead | Queued (post-R1/R2/R3 + `main` merge) | — |
