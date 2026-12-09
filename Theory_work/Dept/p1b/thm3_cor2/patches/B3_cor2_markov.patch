@@ -1,0 +1,61 @@
+diff --git a/Manuscript/jrssb_draft/appendix/A3_thm3.tex b/Manuscript/jrssb_draft/appendix/A3_thm3.tex
+index d68bdc65e..f65dbf28c 100644
+--- a/Manuscript/jrssb_draft/appendix/A3_thm3.tex
++++ b/Manuscript/jrssb_draft/appendix/A3_thm3.tex
+@@ -539,45 +539,19 @@ The posterior is the same on each candidate data set, and its loss events transf
+ from $\max\{n_{C_q+1},n'_\varepsilon\}$. If $J_n^\Cc$ is empty, every model contains it, so inclusion has mass one
+ on defined data and the PIP claim is vacuous.
+ 
+-\emph{Step 4 (part (b)).} Assume also the candidate A7$'$(b) with this $C_\beta$ from its index $n_\beta$ on.
+-Theorem~\ref{thm:select}(b) for the candidate problem gives, along $n\ge n_\beta$:
+-$1-\Pi(\SzC\mid\DnC)=O_P(r_n)$ with the starting index $\max\{n_{C_q+1},n_\beta,n'_\varepsilon\}$; the inequality
+-$\max_{j\in\Cc}\abs{\PIP_j-\ind{j\in\SzC}}\le1-\Pi(\SzC\mid\DnC)$ on every data set with a defined posterior (it is
+-(I-4), item 1, for the posterior extended by zero to the sets that contain a dropped candidate; so it also holds for a
+-candidate dropped on that data set, whose inclusion probability is 0); and $C_E$, $n_E$ depending only on
+-$(s_{\Cc},A,L,c_\psi,\bar\kappa,\varphi,C_\beta)$ such that, for every $n\ge\max\{n_{C_q+1},n_\beta,n_E\}$,
++\emph{Step 4 (part (b)).} Assume candidate A7$'$(b) with the same $C_\beta$ from $n_\beta$ on.
++By Theorem~\ref{thm:select}(b) the exact-support loss is $O_P(r_n)$ from $\max\{n_{C_q+1},n_\beta,n'_\varepsilon\}$.
++On every defined data set it bounds $\max_{j\in\Cc}\abs{\PIP_j-\ind{j\in\SzC}}$, including dropped candidates.
++Put $\mathcal L_n(d)=1-\Pi(\SzC\mid d)$ on defined candidate data and $\mathcal L_n(d)=1$ otherwise.
++This bounded Borel loss transfers by Lemma~\ref{A3:R}(d). With the $C_E,n_E$ of Theorem~\ref{thm:select}(b),
+ \[
+-  \Es\{1-\Pi(\SzC\mid\DnC)\}\le C_E\,r_n\qquad\text{and}\qquad\Ps(\HPM=\MPM=\SzC)\ge1-2C_E\,r_n .
++  \Es\mathcal L_n(\DnC)=\int\mathcal L_n(d)\,P'_n(dd)\le C_Er_n
++  \qquad\text{for }n\ge\max\{n_{C_q+1},n_\beta,n_E\}.
+ \]
+-
+-\emph{The transfer line for the expectation.} Let $P'_n$ be the joint law, under $\Ps$, of the $n$ candidate pairs. For a
+-candidate data set $d$ define the loss $\mathcal L_n(d):=1-\Pi(\SzC\mid d)$ if $d$ has a defined posterior and
+-$\mathcal L_n(d):=1$ otherwise. The target $\SzC$ is fixed by the law at row $n$. Whether $d$ has a defined posterior is
+-decided by $d$ alone (Section~\ref{sec:model}), and so is $\Pi(\SzC\mid d)$. Thus
+-$\mathcal L_n$ is a Borel function of the candidate data alone, with values in $[0,1]$, and (Lemma~\ref{A3:R}(d))
+-\[
+-  \Es\mathcal L_n(\DnC)=\int\mathcal L_n(d)\,P'_n(dd)\ \le\ C_E\,r_n\qquad\text{for }n\ge\max\{n_{C_q+1},n_\beta,n_E\} .
+-\]
+-The equality includes the mass of every data set without a defined posterior. The inequality is the bound of
+-Theorem~\ref{thm:select}(b): $P'_n$ is the law of $n$ i.i.d.\ copies of $(x',y)$, a member at each $n$ of a sequence of
+-laws that satisfies the hypotheses of Theorem~\ref{thm:select}(b) (Step 1), and $\mathcal L_n$ is exactly the loss of
+-Theorem~\ref{thm:select}(b) for that sequence, with the same convention.
+-
+-For any fixed Borel rule for choosing a mode from the candidate data, its success event is also a Borel event
+-of those data. Lemma~\ref{A3:R}(d) therefore transfers the joint HPM and MPM conclusion of
+-Theorem~\ref{thm:select}(b) under $P'_n$, with probability at least $1-2C_Er_n$ on the same range of $n$.
+-For a choice of maximiser that may also depend on the full outcome, the following check gives the same bound.
+-
+-\emph{Cross-check of the second bound.} Let $\mathcal B_n=\{d:\mathcal L_n(d)\ge\tfrac12\}$. Outside $\mathcal B_n$
+-the posterior exists and $\Pi(\SzC\mid d)>\tfrac12$, so $\SzC$ is both the unique mode and the MPM by (I-4), item~2.
+-Every failure, for any choice of mode, thus belongs to $\{\DnC\in\mathcal B_n\}$, including every exceptional outcome.
+-The latter event has probability $P'_n(\mathcal B_n)$ by Lemma~\ref{A3:R}(d). Markov's inequality for the candidate law gives
+-\[
+-  P'_n(\mathcal B_n)\le 2\int\mathcal L_n(d)\,P'_n(dd)\le 2C_Er_n .
+-\]
+-Hence on a measurable event of probability at least $1-2C_Er_n$ both models equal $\SzC$ for every tie rule.
+-
+-The $O_P$ bounds use the uniform constants of Section~\ref{A3:sec-T2} with the candidate indices. \qed
++If $\mathcal L_n(\DnC)<\tfrac12$, the posterior exists and $\Pi(\SzC\mid\DnC)>\tfrac12$.
++By (I-4), item~2, $\SzC$ is then the unique mode and the MPM. For every choice of mode, even one depending on
++the full outcome, failure lies in $\{\mathcal L_n(\DnC)\ge\tfrac12\}$. Markov's inequality bounds the probability
++of this event by $2\Es\mathcal L_n(\DnC)\le2C_Er_n$ on the same range of $n$. \qed
+ 
+ \subsubsection{The plain-English description of Corollary~\ref{cor:many} and the remarks that follow it}\label{A3:sec-notes}
+ 
