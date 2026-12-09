@@ -15,6 +15,7 @@ part is finished. Status line per part at its head.
 
 | Fix-check | fixes at `298f244f`; `tex_wp/T1_bridge.tex`; `tex_wp/postfix_cpb.py` | **PASS** on all three (section at the end); nothing to replace |
 | O1a | `tex_wp/O1a/T1_contraction.tex`, `tex_wp/O1a/T1_thm1.tex`, remark `T1s:rem-sm` against Lean `84d9bdd7` | **PASS WITH FIXES** (three wording fixes, one required; section at the end) |
+| CP-B gaps (Neon mechanical pre-check) | Prop S move (`c1ee9f97`), Prop C deletion, `CORRESPONDENCE_INDEX.md` (80 rows) | **PASS** (Prop S), **PASS** (Prop C), **PASS WITH FIXES** (correspondence: bookkeeping only; gating read covered by HQ's CP-B consultants) |
 
 No unit fails. Required fixes, all one line each: B1-F1 (`T1_core.tex` l.103–104), B2-F1 (`T1_thm1.tex` l.96–97),
 B4-F1 (`T1_design.tex` l.98). Everything else is optional or a note for the port.
@@ -834,3 +835,90 @@ When the built SHA arrives I will re-read the same Lean lines against it.
   outside $\mathcal E_1\supseteq\mathcal E_{\rm des}(q_n(M))$, and that failure is in the proposition's remainder and
   in $\mathcal E^{+c}$ of Step 5). Nothing is lost: Step 3 needs no implication, since $B_n$ equals the display's set,
   and $s_0^{\rm ret}\le\sz$ is still used where it belongs, in the proposition's bound on the good event (l.93).
+
+---
+
+## CP-B gaps (Prop S, Prop C, correspondence)
+
+**Status: done, 2026-12-09 (Neon mechanical pre-check; per HQ's ruling of 2026-12-09, the gating read of these three §8
+items is covered by HQ's CP-B consultants).** Check of the three items outside Parts B1–B5, against git snapshots
+`proof-thm1-original`, `298f244f` and `c1ee9f97` (and the frozen `tex/` files).
+
+### Gap 1. Move of Proposition S to Appendix B (`c1ee9f97`): **PASS**
+
+- **Exact diff** of `proof-thm1-original:Manuscript/jrssb_draft/appendix/A1_thm1.tex` l.457–547 (`A1:sec:slack`,
+  `A1:lem:super`, `A1:prop:S`) against `c1ee9f97:Manuscript/jrssb_draft/appendix/B_assumptions.tex` l.205–295 (l.204 is
+  the port comment): **only two lines differ**:
+  1. l.459 → l.207: `"This section and the next prove commentary that accompanies Theorem~\ref{thm:dist}; nothing in the
+     proof above depends on them."` → `"This section proves commentary on Theorem~\ref{thm:dist}; the proof in
+     Section~\ref{app:thm1} does not depend on it."`
+  2. l.462 → l.210: `"By Lemma~\ref{A1:lem:dep} it depends on $(s,A,c_\psi,\bar\kappa)$ only"` →
+     `"By Section~\ref{A1:sec:const} it depends on $(s,A,c_\psi,\bar\kappa)$ only"`.
+- Every mathematical statement, constant ($C_1=33/C_\star^2$, $c_H=1/(4C_\star^2)$, $C_1=132c_H$, $528$, $4$,
+  $3^{-j}(n+1)^{-j/2}$, $2c_H$), qualifier (including $s\ge1$, $A\ge1$, $L\ge1$, $c_\psi>0$, $\bar\kappa>0$,
+  $k_\circ+j\le K$, $p\ge2k_\circ+2j-3$), label and proof step matches **verbatim**.
+- **Pointers and macros at `c1ee9f97`:** all 13 distinct `\ref`/`\eqref` targets in l.205–295 exist and match their
+  cited items (`A1:sec:const` at `A1_thm1.tex:518`, `A1:eq:consts` at l.532, dependence paragraph l.545–549;
+  `lem:B-score`(a),(c), `lem:B-aux-det`(b), proof of `lem:B-aux-prior` l.75; `thm:dist`, `eq:thm1`, `thm:select`,
+  `cor:fixed`, `cor:many`, `app:thm1`, `A1:lem:super`). All macros (`\pret`, `\Cc`, `\lmin`, `\sigs`, `\bstar`, `\abs`,
+  `\norm`) are defined globally in `macros.tex`/`main.tex`.
+- **Reference in `B2_result_remarks.tex` l.24:** `(Proposition~\ref{A1:prop:S} in Appendix~\ref{app:assumptions}.)`
+  accurately supports remark 4 (l.20–23: $s\ge1$, $C_1\ge2c_H$) and resolves to `B_assumptions.tex`.
+
+### Gap 2. Deletion of Proposition C (`c1ee9f97`): **PASS**
+
+- **Mathematical comparison** of `proof-thm1-original:A1_thm1.tex` l.548–664 (`A1:sec:A5`, `A1:prop:C`) against
+  `c1ee9f97:B_assumptions.tex` l.88–159 (`prop:B-A5`): **same proposition and proof, no substantive difference.**
+  - Same sequence ($n\ge3$, $p=n$, $x=(z,\dots,z)$, $z\sim\Normal(0,1)$, $\alpha^*=0$, $\bstar=0$, $\sigs=1$,
+    $y=\varepsilon\sim\Normal(0,1)$ independent of $z$).
+  - Clauses (i), (ii), (iii), (iv) match identically ($\nu=a_0+n/2=0.01+n/2$ is defined in `B_assumptions.tex` l.18,
+    `eq:B-closed`; $T=\{1,2\}$ at $c=2$ is in proof (i) l.115–117; non-uniqueness of the A1 triple $(0,\beta,1)$ with
+    $\sum_j\beta_j=0$ is promoted into `prop:B-A5`(iv)'s statement).
+  - Item `(ii')` of `A1:prop:C` is folded into `(iii)` of `prop:B-A5` (statement l.101–102 and proof l.145–147, omitting
+    only the middle term $\Pin{\abs S\ge k}$ between $\Pin{\abs S=k}$ and $\Pin{\abs S\ge1}$, which is trivial by
+    monotonicity): no mathematical content is lost.
+  - Commentary `A1_thm1.tex` l.665–680 ("Reading, and what is not claimed") is duplicated in `B_assumptions.tex`
+    l.78–81 (Occam factor) and l.161–168 (growing copies vs one duplicated pair, concentration on $\emptyset$ at
+    $2U_n/\sqrt n$, not claimed in exact form or for nearly collinear designs); only the five-word tangent "anything
+    about the density clause in this example" is absent.
+- **Orphaned-reference check:** `A1_thm1.tex` l.548–680 defines only two labels (`A1:sec:A5` l.548, `A1:prop:C` l.550).
+  `git grep` on `c1ee9f97` across `Manuscript/jrssb_draft/` for `A1:prop:C`, `A1:sec:A5` and `Proposition[~ ]C` returns
+  **0 hits**.
+
+### Gap 3. Correspondence notes and `CORRESPONDENCE_INDEX.md` (80 rows): **PASS WITH FIXES** (bookkeeping only)
+
+All 80 rows of `CORRESPONDENCE_INDEX.md` were checked against `proof-thm1-original:Manuscript/jrssb_draft/appendix/`,
+`298f244f:Theory_work/Dept/short/t1/tex/` (plus `tex/T1_moved_to_appB.tex` for rows 20–21 and `B_assumptions.tex` for
+row 22), `tex/T1_*.notes.md` and `REMOVED_MERGED.md`. **Every row points at the right mathematical text**, and all
+non-blank mathematical lines of `A1_thm1.tex`, `A0f_proof_D.tex` and the five `tex/` units are covered (the only
+uncovered prose line in the five new units is the bridge `On $\mathcal E_{\rm des}(q)$:` at `T1_design.tex:284`).
+
+- **Required bookkeeping fix (1 label misplacement):**
+  - `CORRESPONDENCE_INDEX.md` **rows 12 and 14**: row 12 lists `A1:eq:C5` under `A1_thm1.tex:222–256` (`A1:lem:joint`),
+    but in `proof-thm1-original:A1_thm1.tex` `\label{A1:eq:C5}` sits at **l.324**, inside Step 5 (row 14,
+    `A1_thm1.tex:314–354`). Move `` `A1:eq:C5` `` from row 12 to row 14 (`REMOVED_MERGED.md` row A1-15 already has it
+    in `258–354`).
+- **Minor line-range / wording slips in `CORRESPONDENCE_INDEX.md` (optional):**
+  - Row 2: `A1_thm1.tex:23–27, 37–44` omits `\label{A1:sec:conv}` at l.21 (and `\end{itemize}` at l.45); write
+    `21–27, 37–45` or note `A1:sec:conv` l.21.
+  - Row 5: omits `\label{A1:sec:inputs}` (l.47). Row 6: Fate says "four statements" while Old lists five (the fifth,
+    `lem:B-D-exc`, is inlined in rows 29–31).
+  - Row 19: `A1_thm1.tex:425–453` stops one line before the end of the `\todo` at l.454 (same in `T1_thm1.notes.md`).
+  - Row 25: `T1_thm1.tex:44–51` includes `\begin{equation}\label{A1:eq:consts}` on l.51; (R-b)/(R-c) end on l.50
+    (inherited from `T1_thm1.notes.md` §(a)).
+  - Row 29: cites the whole lemma `A0f_proof_D.tex:81–129` for `lem:B-D-exc`(a), whereas rows 30–31 cite sub-ranges
+    (`T1_thm1.notes.md` gives `84–85, 99` for (a)).
+  - Rows 36 & 41: `A0c_tools.tex:144–162` (`lem:B-scale`) and `216–230` (`lem:B-hell`) start at `\item` (a), excluding
+    the `\begin{lemma}\label{...}` lines at **l.141** and **l.213** (collapse artifact from `T1_scale_hell.notes.md`;
+    exact ranges are `141–163` and `213–232`).
+  - Row 64: `A0i_cited_proofs.tex:409, 432–437, 444` misses $\kappa_0$ at l.429–430 and l.440, and cites l.444 instead
+    of l.445 (`T1_core.notes.md` §(a) has the exact list: `408–409, 429–430, 432–434, 440, 445`).
+  - Row 76: `T1_contraction.tex:55–76` stops one line before `\end{proposition}` at l.77 (`T1_contraction.notes.md`
+    §(b) has `55–77`).
+  - Rows 20–23 ("Checked by"): update from "not covered" to `third Fable, CHECK_F3.md (CP-B gaps)`.
+- **Stale entries found in `REMOVED_MERGED.md` §3 during cross-check** (not in `CORRESPONDENCE_INDEX.md`, which is
+  accurate on all four): A1.1-7 (`prop:B-conc`, l.72) still has `new location` `T1_design.tex:272 (lem:B-des)` instead
+  of `T1_design.tex:53 (prop:B-conc)`; A1.1-8 (`prop:B-contract`, l.73) still says "keeps general $\kappa_0$, $\sigs^2$";
+  A1.1-9 (`lem:B-des`, l.74) and A1.1-12 (l.77) still say "merged with `prop:B-conc`" / "merged under `lem:B-des`" and
+  A1.1-12 lists only `T1_design.tex l.127-205` (Steps 0–4 of (c)) rather than the full proof `79–242`. Also minor fate
+  wording differences ("inlined" vs "merged" at row 10/A1-11; "removed as duplicate" vs "merged" at row 12/A1-14).
