@@ -31,7 +31,7 @@ commit and the route commit; LF endings. Astra work committed and pushed 06:10�
 | A-W1B | Astra 6.2 high | commit 1b: dissolve lem:B-des (a)–(g) (item-level lock) — owns A0e (+ A2 l.87 sentence) | `W_C1B_DES.md` | DONE: (a)–(g) dissolved, −46 lines; lock 2c PASS; build 188 pp 0/0/0 (task ...e8198e38) |
 | S-FX1 | Sonnet 5.5 CT high | apply commit-1 review fixes (A1, A2, A0a, A0t) | Applied sections in REVIEW_C1_PART{1,2}.md | DONE: 7 findings applied; lem:B-des(P) for n_B (task ...96224ba8) |
 | A-LD | Astra 6.2 high | Lean-delta inventory: bypassed-but-used vs genuinely unused (main + all lean/* + Pod 1) | `LEAN_DELTA_INV.md` | running (task ...eb446b0c) |
-| A-RV3 | Astra 6.2 high | gating review R0 (tight) + R2 drafts | `REVIEW_R0R2.md` | running (task ...48f57e2a) |
+| A-RV3 | Astra 6.2 high | gating review R0 (tight) + R2 drafts | `REVIEW_R0R2.md` | DONE: both PASS-WITH-FIXES (6 fixes, 1 nit); constants verbatim; 10 removed labels unreferenced (task ...48f57e2a) |
 | A-RV4 | Astra 6.2 high | gating review commit 1b | `REVIEW_C1B.md` | running (task ...ba48d91c) |
 | A-RV5 | Astra 6.2 high | gating review R1 | `REVIEW_R1.md` | running (task ...85a7314e) |
 | A-S2 | Astra 6.2 high | independent Thm 2 route scout (incl. O3) | `SCOUT_T2.md` | DONE: −190–255 lines, Lean −750–1450 est.; O3 transfers (task ...bbfe56a6) |
@@ -57,3 +57,4 @@ commit and the route commit; LF endings. Astra work committed and pushed 06:10�
 - R0 margin reported: R0+R2 alone ≈ −1.1 pp net; with R1 ≈ −4.4 to −4.9 pp beyond commit 1.
 - Theory manager: no objection, R0 commits with R2.
 - C_⋆ choice: paper uses the clean value (II) C_X := (√H+√32)², HQ-approved; CSTAR.md shows the old value would also absorb R1 (Lean pod may keep its old witness C, M0 and change only n0 — existential statement). R1 landing conditions: lem:B-aux-ridge only after Pod 1 lands (else redirect); keep eq:B-mnt display until R2/R3 remove its uses; A0b rows for (C),(ND),m_n(t) go, def:B-fd cites → A0r:sec.
+- R0R2 review fixes routed: R0 side → A-T0; R2 side → F-R2 (drafts only). Commit 2a = R0 (tight) + R2 integrated into .tex after commit 1b's review settles.
