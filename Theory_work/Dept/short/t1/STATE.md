@@ -44,6 +44,13 @@ dossier per route (sketch, length vs floor, error risk, Lean impact, verificatio
 decides, nothing is carried out without his go. Inputs already in hand for that scouting: `audit/N1_routes.md` and
 the owner-options sections of the other reports. No scouting has started.
 
+**OVERNIGHT MODE (2026-12-08 night; manager, relayed from HQ; owner offline).** Goal: proofs as short as possible,
+with working Lean code, same assumptions. Do not wait for the owner: send CP-A and CP-B to the manager the moment
+each is ready; HQ signs at night (Astra 6.2 and Fable 5.2 consulting). When HQ signs CP-B it merges at once and the
+Lean Dept starts; the Lean handoff note must be inside CP-B. A Priority-2 route change is approved tonight only on
+a full dossier and only if both consultants agree it is clearly worth it; otherwise it waits for the morning.
+Standing rules hold. Blockers: report at once, do not idle; work around or escalate.
+
 ## Phase
 **CP-A in progress.** Method (HQ): critical path first, cut what is off it, rebuild straight along it; §A.1 is the
 main target; clean is a hard constraint. Nothing is rewritten before HQ signs CP-A.
@@ -112,7 +119,8 @@ m samp}_n$ are T2's to remove.
 - 2026-12-08: T2's additions accepted (selection branch): A0a l.89–161 (`sec:theory-selection`, `rem:th-floor`,
   `thm:th-select`, `cor:th-fixed`); A0d "Fixed-design selection" paragraph, `prop:B-fd`, `prop:B-fd-exp`; A0e
   "Classes of fixed designs" and `rem:B-csel`; the matching A0b rows and A0_preliminaries roadmap sentences. Also
-  T2's: `def:B-msharp`, `prop:B-cutoff`, and (F_λ), (F_w), (BM), $J^{m samp}_n$ inside `def:B-fd`. Joint: (E), (C),
+  T2's: `def:B-msharp`, `prop:B-cutoff`, and (F_λ), (F_w), (BM), $J^{
+m samp}_n$ inside `def:B-fd`. Joint: (E), (C),
   (ND), $m_n(t)$, `rem:th-thresholds`, and the tools in A0c, A0d, A0i before l.815. Redirects T2 lists (later
   results): A0h l.~547–582 → main-text `thm:select`; `A4_cor2g_part1.tex` l.726, 760 → `A2:design`. T2 audits to
   read when pushed: `t2/audit/N1_cross.md`, `t2/audit/O5_A1_misspec_branch.md`.
