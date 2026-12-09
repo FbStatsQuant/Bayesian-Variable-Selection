@@ -17,7 +17,7 @@
 3. **No hidden assumptions:** zero `variable` blocks, zero hidden instances, zero `[Fact ...]`. All hypotheses are explicit in the main theorems.
 4. **STOP rule:** if any part looks false, unformalisable as written, or needs an extra assumption, STOP and report to HQ (copy manager) immediately. Never weaken or alter a statement silently.
 5. **Gates:**
-   - **CP1:** `Lean/SmcBvs/Thm4/Statement.lean` + `Lean/CP1_thm4.md` (with SMC kernel/island architecture and Mathlib CF/Lévy/CLT audit) submitted to HQ (copy manager) for fidelity review.
+   - **CP1:** **FROZEN at `lean/thm4 @ 8b11d70b` (`main @ b3abd990`, Fable CP `5/5 PASS`, `0` blockers).** `Lean/SmcBvs/Thm4/Statement.lean` (751 lines, `0 sorry`, including CRLF) and the 9 `thm_smc_*` theorem signatures in `Lean/SmcBvs/Thm4/Proof.lean` are FROZEN — never modify a single byte of `Statement.lean` or any of the 9 headers in `Proof.lean`.
    - **Done:** `Lean/scripts/check.sh` passes in FINAL mode on NOTS (`0` sorry/admit/native_decide/axiom; `#print axioms` of ALL mains = `[propext, Classical.choice, Quot.sound]`). Then push `lean/thm4`, send final report to Manager, and STOP (do NOT tag or archive).
 
 ## Staffing & Compute

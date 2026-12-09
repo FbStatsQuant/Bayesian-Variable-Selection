@@ -1,6 +1,6 @@
 # Checkpoint 1: Theorem 4 statement (Lean)
 
-**Status: RESUBMITTED after HQ pre-freeze conditions (2026-12-09).** Applies the four pre-freeze fixes, HQ Decision 1 (Option A approved), Decision 2 (`D-T4-13` class-wide tail included), and doc/plan updates requested on `a18b8996`.
+**Status: FROZEN at `lean/thm4 @ 8b11d70b` (`main @ b3abd990`, 2026-12-09).** Fable CP 5/5 PASS (`0` blockers); `Statement.lean` (751 lines, `0 sorry`) and the 9 `thm_smc_*` headers in `Proof.lean` are frozen byte-identical. Applies the four pre-freeze fixes, HQ Decision 1 (Option A approved), Decision 2 (`D-T4-13` class-wide tail included), and doc/plan updates over `a18b8996`.
 
 Task THM4. Branch `lean/thm4`.
 Manuscript statement: `Manuscript/jrssb_draft/sections/04_main_results.tex` (`\label{thm:smc}`, l.444–536), setting
@@ -195,7 +195,7 @@ Total in-house estimate: ~4,000–4,500 LOC (Option A) across `Lean/tasks/THM4/P
 
 ### 2.3 Bridge Targets & Notes for the Proof Teams
 
-- **Single `psdSqrt` / `normalLaw`:** `Statement.lean` defines the sole `normalLaw` (via `CFC.sqrt` and `stdGaussPi`); `GaussianLimit.lean` imports `Statement.lean` at integration so there is no duplicate definition.
+- **Single `normalLaw` (using `CFC.sqrt` directly):** `Statement.lean` defines the sole `normalLaw` (via `CFC.sqrt` and `stdGaussPi`); `GaussianLimit.lean` imports `Statement.lean` at integration so there is no duplicate definition.
 - **Bridge targets to `Statement.lean`:**
   - `WorstCaseCore` → `WorstCaseInstance`, `wcPmf`, `wcW`, `wcMean`, `wcVar`, `wcProbLE`, `wcProbAbsGt`, `wcM`;
   - `ReversibilityCore` → `drawBackward`, `stepProb`, `Rker`, `Kker`, `KTker`, `piBar`, `hRec` (`FTable` restricted to `k ≤ K` and reachable residuals; support on `Ω`; marginalizing `ξ` in `stepProb .indep`);

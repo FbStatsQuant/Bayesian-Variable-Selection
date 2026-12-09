@@ -34,7 +34,7 @@ Inspected directly in Mathlib sources:
 
 ### What must be built in-house and sizing (Option A APPROVED by HQ)
 1. **Martingale CF CLT (Steps 1–5) + `A6:lemGauss` (Option A APPROVED, ~480 LOC total):**
-   - `GaussianLimit.lean`: imports `SmcBvs.Thm4.Statement` (keeps ONLY one `psdSqrt`/`normalLaw`, defined in `Statement.lean`), proves `normalLaw d Γ = multivariateGaussian 0 Γ` (`map_pi_eq_stdGaussian`, `CFC.sqrt`), derives `A6:lemGauss` via Mathlib's `ProbabilityMeasure.tendsto_of_tendsto_charFun` + `charFun_multivariateGaussian` + `tendstoInDistribution_iff_forall_integral_rclike_tendsto` (~40 LOC). Unused `A6:lemG` smoothing/density steps (`G2`, `G4`, Steps A–E) and intermediate uniform `L²` bound are dropped.
+   - `GaussianLimit.lean`: imports `SmcBvs.Thm4.Statement` (keeps ONLY one `normalLaw`, defined in `Statement.lean` via `CFC.sqrt` directly), proves `normalLaw d Γ = multivariateGaussian 0 Γ` (`map_pi_eq_stdGaussian`, `CFC.sqrt`), derives `A6:lemGauss` via Mathlib's `ProbabilityMeasure.tendsto_of_tendsto_charFun` + `charFun_multivariateGaussian` + `tendstoInDistribution_iff_forall_integral_rclike_tendsto` (~40 LOC). Unused `A6:lemG` smoothing/density steps (`G2`, `G4`, Steps A–E) and intermediate uniform `L²` bound are dropped.
    - `AbstractCltCore.lean` / Part 5(d) Steps 1–5 (mean-square convergence, conditional variances, complex Taylor bound `|e^{ix} - 1 - ix + x^2/2| ≤ |x|^3/6`, telescoping stage induction, $1/z_T \to 1/c$ perturbation, pooled independent-island CF product): ~420 LOC.
 2. **SMC Kernel / Island / Stream Architecture (~2,000–2,500 LOC):**
    - Finite-state posterior/prior/block/graph/order $\succ$ & backward sampler (`Lemma P`, `Lemma 0`): ~350 LOC (`FTable` identities restricted to `k ≤ K` and reachable residuals).
