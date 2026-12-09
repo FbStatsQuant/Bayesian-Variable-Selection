@@ -1,0 +1,349 @@
+% R2_partC.tex -- Phase 1B, Pod 2, commit 2, route change R2 (DRAFT; this file edits nothing in Manuscript/).
+% I.   Drop-in replacement for Part C of Manuscript/jrssb_draft/appendix/A2_thm2.tex: from
+%      "\subsubsection{Part C. The fixed-design core}\label{A2:partC}" up to, not including, the Part D heading.
+% II.  The edit of the design section (A0e) that R2 needs: the quadratic-form Gram inequality (PRECHECK I5).
+% III. Part B edits forced by R2.   IV. Part D edits forced by R2.   V. Opening of Section A.3.
+%      II--V are OLD -> NEW snippets; the NEW text is between \iffalse ... \fi, ready to paste.
+%
+% Frame: draft/R0_frame.tex as of 2026-12-09 (labels A0r:sec, A0r:comp(a)-(e), A0r:noise, A0r:test(a)-(c); notation
+% y_c, e_c, mu_c, X_{c,S}, Q^c_S, b, ell, \mathsf h, \bar{\mathsf h}, c_D, \mathsf D_n, \mathcal H_x(\bar d)).
+% Commit 1 (Z1, Z2): A_n := E^+_des(q_n(1)), M_E = 2 kappa-bar; Gram bound = Lemma lem:B-gram, display eq:B-aux-centred.
+%
+% Statements, assumptions and printed constants are untouched: C_*, j_0, c_0 (both branches), C_sel = 4 sqrt(c_0), C_q,
+% n_{C_q+1}, C_E, n_E, K_eps = C_E/eps. Labels kept: A2:partC, A2:FD, A2:ongood, A2:supersums, A2:sagainst, A2:eq:C.1--C.3
+% (new content). Labels removed: R2_NOTES.md section 2 (none has a consumer outside A2_thm2.tex).
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% I. NEW PART C
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Part C. The fixed-design core}\label{A2:partC}
+
+\textbf{Setting of Part C.} The setting and the notation are those of Section~\ref{A0r:sec}: a fixed design $(X,\theta^*)$ with
+$2\le p\le n^A$ and $s_0=|S_0|\le K$, unit Gaussian noise $e$ with $P_e$, $E_e$, the contrast coordinates $y_c=\mu_c+e_c$, the
+projections $P_S$, and $b$, $Q^c_S$, $\ell(S)$ for every $S\subseteq[p]$ (inside $\Omega$ or not). Write
+$\pi(S):=\Pi_{X,\theta^*,e}(S)$ for the posterior of the models, defined when $y_c\ne0$; $\{y_c=0\}$ is $P_e$-null, all bounds of
+Part C are for $y_c\ne0$, and the null event does not affect expectations. Recall that, for $S,T\subseteq[p]$,
+\[\frac{\ell(S)}{\ell(T)}=\frac{w(|S|)}{w(|T|)}\Big(\frac{D_T}{D_S}\Big)^{1/2}\Big(\frac{2b+Q^c_T}{2b+Q^c_S}\Big)^\nu,\qquad
+\pi(S)=\frac{\ell(S)}{\sum_\Omega\ell}\le\frac{\ell(S)}{\ell(S_0)}\ \ (S\in\Omega).\tag{C.1}\label{A2:eq:C.1}\]
+Fix an integer $s_0\ge1$, $A\ge1$, $M\ge0$, $g_0>0$, $C_w\ge1$ and
+\[\begin{gathered}c>L_*:=\max\{4C_*,\ 32[s_0(A+1)+2]\},\\ C_*:=C_*(s_0,A)=2s_0+3\big[Aj_0+s_0+\log(j_0+1)+1\big],\quad j_0:=\lceil(2A+1)s_0\rceil+1 .\end{gathered}\]
+For $n\ge3$ and $2\le p\le n^A$, the \textbf{class} $\mathcal X_n(p)$ is the set of the $(X,\theta^*,q,J^\circ)$ in which
+$(X,\theta^*)$ is a fixed design with $|S_0|=s_0\le K=\min(p,\lfloor n/2\rfloor)$, $q$ is an integer (the \emph{window}),
+$J^\circ\subseteq S_0$, and:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item (W) $s_0\le q\le\min\{p,\,C_w\log n\}$, and either $q=p$ or $2^q\ge n^{s_0(A+1)+1}$;
+\item (E; $M$) $\|\mu\|^2\le nM$;
+\item (F; $g_0,q$) $\lambda_{\min}(G_T)\ge g_0$ for every $T\subseteq[p]$ with $1\le|T|\le q$;
+\item (SIG) $\min_{\gamma\in\mathbb R^S}\|\mu-X_S\gamma\|^2\ge4c\log n$ for every $S\subseteq[p]$ with $S\not\supseteq J^\circ$,
+$|S\setminus S_0|\le j_0$ and $|S\cup S_0|\le q$.
+\end{itemize}
+So $1\le s_0\le\min(q,K)$, and (SIG) is empty when $J^\circ=\emptyset$. Put
+\[Z^{\rm(iv)}:=\pi(S\not\supseteq J^\circ),\qquad Z^{\rm(i)}:=1-\pi(S_0),\]
+both set to 1 on $\{y_c=0\}$. For a fixed $J^\circ$ they are Borel functions of $(X,\theta^*,e)$: finite sums and ratios of
+continuous functions on $\{y_c\ne0\}$, with $S_0$ given by finitely many Borel conditions on $\theta^*$.
+
+\begin{proposition}[fixed-design bound]\label{A2:FD}
+There are $C_{\rm FD}$ and $n_{\rm FD}$, depending only on $(s_0,A,M,g_0,c,C_w)$, such that for every $n\ge n_{\rm FD}$, every $p$
+with $2\le p\le n^A$ and every $(X,\theta^*,q,J^\circ)\in\mathcal X_n(p)$:
+\[E_e\,Z^{\rm(iv)}\le C_{\rm FD}\,r_n,\qquad\text{and}\qquad E_e\,Z^{\rm(i)}\le C_{\rm FD}\,r_n\ \text{ if }J^\circ=S_0 .\]
+
+\end{proposition}
+
+The rest of Part C proves it. Fix $n$, $p$ and $(X,\theta^*,q,J^\circ)\in\mathcal X_n(p)$. ``For $n\ge n_0$'' means: for all
+$n$ beyond a threshold that depends only on $(s_0,A,M,g_0,c,C_w)$; the conditions that define $n_0$ are listed once, before
+the proof of Proposition~\ref{A2:FD}. For a model $S$ put $J'(S):=S\setminus S_0$ and $D(S):=S\cup S_0$, its \emph{completion}; it is
+not empty, and $|D(S)|=s_0+|J'(S)|$. The models are split by whether the completion fits the window, $|D(S)|\le q$: on the
+window every completion has the floor $g_0$, and the others are handled by their prior mass. The constants and sequences are
+\[\begin{gathered}\mathsf B_A:=(3A+5)(s_0+1)+3,\qquad\tau_j:=\mathsf B_A\,j\log n,\qquad c_D=\frac{g_0}{1+g_0},\qquad\bar{\mathsf h}=3(M+1)\Big(1+\frac1{g_0}\Big),\\
+\delta_n:=2\sqrt{\frac{\log n}N}+\big[(3A+5)C_w+5\big]\frac{(\log n)^2}N,\qquad\upsilon_n:=\frac{n+2a_0}{N(1-\delta_n)},\qquad\epsilon_n:=(\upsilon_n-1)\frac{\mathsf B_A\log n}2,\\
+\varrho_n:=\Big[\frac{e\,\mathsf B_A\log n}{4c_D(n+1)}\,e^{2\epsilon_n}\Big]^{1/2},\qquad c_\varrho:=\sqrt{e\,\mathsf B_A/c_D},\qquad K_{s_0,a}:=\sum_{i\ge0}(a+2+i)^{s_0}2^{-i}\end{gathered}\]
+($\upsilon_n$, $\epsilon_n$, $\varrho_n$ for $n$ with $\delta_n<1$; $c_D$ and $\bar{\mathsf h}$ are those of the frame at
+$\mathsf B=M$). All are deterministic and depend only on $(s_0,A,M,g_0,C_w)$ and $n$; $\delta_n\log n\to0$ and
+$\upsilon_n-1=\frac{1+2a_0+N\delta_n}{N(1-\delta_n)}$, so $\epsilon_n\to0$ and $\varrho_n\to0$.
+
+\textbf{The good event} is $H:=\mathcal H_{\log n}(q)$ of Lemma~\ref{A0r:noise}: the set of the $e$ with (N1)
+$\big|\|e_c\|^2-N\big|\le2\sqrt{N\log n}+2\log n$ and (N2) $\|P_Te_c\|^2\le(3A+5)|T|\log n+3\log n$ for every $T\subseteq[p]$ with
+$1\le|T|\le q$. $P_e(H^c)\le3/n$ (Lemma~\ref{A0r:noise}); no property of the design is used. By Lemma~\ref{A0r:comp}(b), (c), for every
+$D\supseteq S_0$ with $|D|\le q$ and every $S\subseteq[p]$,
+\[\|(I-P_D)e_c\|^2\ \le\ Q^c_D\ \le\ \|(I-P_D)e_c\|^2+\mathsf h,\qquad\mathsf h=\Big(1+\frac1{g_0}\Big)\frac{\|y_c\|^2}{n+1},\qquad Q^c_S\ge\|(I-P_S)y_c\|^2 .\tag{C.2}\label{A2:eq:C.2}\]
+$\mathsf h$ depends on the noise; on $H$ it is replaced by the constant $\bar{\mathsf h}$ before any expectation is taken.
+
+\begin{lemma}[on $H$]\label{A2:ongood}
+For $n\ge n_0$, on $H$:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item[(a)] $\delta_n\le\frac12$; $\|e_c\|^2\le\frac32N$; and $\|(I-P_D)e_c\|^2\ge N(1-\delta_n)\ge N/2$ for every $D\supseteq S_0$ with $|D|\le q$.
+\item[(b)] $N/2\le\|y_c\|^2\le3(M+1)N$. Hence $y_c\ne0$, $b_-\le b\le b_+$ with $b_-=b_0/2$, $b_+=3b_0(M+1)$, and
+$\mathsf h\le\bar{\mathsf h}$; and $a_D:=2b+\|(I-P_D)e_c\|^2$ satisfies $N/2\le a_D\le2n$ for every $D$ as in (a).
+\item[(c)] $\|P_De_c\|^2\le\tau_j$ for every $D=S_0\cup J$ with $J\subseteq[p]\setminus S_0$, $|J|=j\ge1$ and $|D|\le q$; and
+$\|P_De_c\|^2\le4C_*\log n$ for every $D\supseteq S_0$ with $|D|\le\min\{q,s_0+j_0\}$.
+\end{itemize}
+
+\end{lemma}
+
+\begin{proof}
+(a) $\delta_n\le\frac12$ is a condition of $n_0$. $N\delta_n\ge2\sqrt{N\log n}+2\log n$, because $(3A+5)C_w+5\ge2$ and
+$\log n\ge1$; so (N1) gives $\|e_c\|^2\le N(1+\delta_n)\le\frac32N$. Let $D\supseteq S_0$, $|D|\le q$. Then $1\le|D|\le C_w\log n$
+by (W), so (N2) gives $\|P_De_c\|^2\le[(3A+5)C_w+3](\log n)^2$; with (N1) and $2\log n\le2(\log n)^2$,
+$\|(I-P_D)e_c\|^2=\|e_c\|^2-\|P_De_c\|^2\ge N-2\sqrt{N\log n}-[(3A+5)C_w+5](\log n)^2=N(1-\delta_n)$.
+(b) The scale part is Lemma~\ref{A0r:noise} at $x=\log n$, $\bar d=q$, $\mathsf B=M$; its condition
+$2\sqrt{\log n/N}+\{(3A+5)s_0\log n+5\log n\}/N\le\frac12$ follows from $\delta_n\le\frac12$, as $s_0\le q\le C_w\log n$. By (a),
+$a_D\ge\|(I-P_D)e_c\|^2\ge N/2$, and $a_D\le2b_++\|e_c\|^2\le6b_0(M+1)+\frac32N\le2n$, because $6b_0(M+1)\le\frac12n$ for
+$n\ge M+1$ ($b_0=0.01$).
+(c) (N2) applies, as $1\le|D|\le q$. In the first case $|D|=s_0+j\le(s_0+1)j$ and $3\le3j$, so
+$\|P_De_c\|^2\le[(3A+5)(s_0+1)+3]\,j\log n=\tau_j$. In the second, $\|P_De_c\|^2\le[(3A+5)(s_0+j_0)+3]\log n$, and
+$(3A+5)(s_0+j_0)+3\le5s_0+9Aj_0+3\le4C_*$: the first step uses $5j_0\le5Aj_0$ and $3As_0\le Aj_0$ (as $j_0\ge3s_0+1$), the
+second $4C_*=20s_0+12Aj_0+12\log(j_0+1)+12$.
+
+\end{proof}
+
+\begin{lemma}[supersets on the window]\label{A2:supersums}
+For $1\le j\le q-s_0$ let $\Xi_j:=\sum_{J\subseteq[p]\setminus S_0,\,|J|=j}\ell(S_0\cup J)/\ell(S_0)$ (the sets $S_0\cup J$ inside
+$\Omega$ or not), and for an integer $a\ge0$ let $\Xi_{>a}:=\sum_{j=a+1}^{q-s_0}\Xi_j$ (an empty sum is 0). For $n\ge n_0$:
+$\varrho_n\le\min\{\frac12,c_\varrho r_n\}$, and for every integer $a\ge0$,
+\[E_e\big[\mathbf 1_H\,\Xi_{>a}\big]\ \le\ 2e^{\bar{\mathsf h}}K_{s_0,a}\,\varrho_n^{\,a+1}.\]
+
+\end{lemma}
+
+\begin{proof}
+Let $J\subseteq[p]\setminus S_0$ with $1\le|J|=j\le q-s_0$, $D:=S_0\cup J$ and $\chi^2_J:=\|(P_D-P_{S_0})e_c\|^2$. As $|D|\le q$,
+Lemma~\ref{A0r:comp}(e) applies: $D_D/D_{S_0}\ge[c_D(n+1)]^j$, and $P_D-P_{S_0}$ is an orthogonal projection of rank $j$, so
+$\chi^2_J\sim\chi^2_j$ exactly (this is where the window is needed: beyond it $X_D$ may lose rank). By (\ref{A2:eq:C.1}),
+$\frac{\ell(D)}{\ell(S_0)}=\frac{w(s_0+j)}{w(s_0)}\big(\frac{D_{S_0}}{D_D}\big)^{1/2}\big(1+\frac{Q^c_{S_0}-Q^c_D}{2b+Q^c_D}\big)^\nu$.
+\emph{Fit, on $H$.} By (\ref{A2:eq:C.2}) for $S_0$ and for $D$,
+$Q^c_{S_0}-Q^c_D\le\|(I-P_{S_0})e_c\|^2+\mathsf h-\|(I-P_D)e_c\|^2=\chi^2_J+\mathsf h$, and $Q^c_{S_0}-Q^c_D\ge0$
+(Lemma~\ref{A2:smoother}(d)). By (\ref{A2:eq:C.2}) and Lemma~\ref{A2:ongood}(a), $2b+Q^c_D\ge N(1-\delta_n)$. With $\log(1+x)\le x$ and
+$\nu/N=(n+2a_0)/(2N)$, the last factor is at most $\exp\{\frac{\upsilon_n}2(\chi^2_J+\mathsf h)\}$. Here $\upsilon_n\le2$, because
+$e^{2\epsilon_n}\le4$ reads $(\upsilon_n-1)\mathsf B_A\log n\le\log4$ and $\mathsf B_A\log n\ge2$; so
+$e^{\upsilon_n\mathsf h/2}\le e^{\bar{\mathsf h}}$ (Lemma~\ref{A2:ongood}(b)). And $\chi^2_J\le\|P_De_c\|^2\le\tau_j$
+($P_D-P_{S_0}\preceq P_D$; Lemma~\ref{A2:ongood}(c)), so $e^{\upsilon_n\chi^2_J/2}\le e^{\chi^2_J/2}e^{(\upsilon_n-1)\tau_j/2}=e^{\chi^2_J/2}e^{j\epsilon_n}$.
+Hence, for every $e$,
+\[\mathbf 1_H\,\frac{\ell(D)}{\ell(S_0)}\ \le\ e^{\bar{\mathsf h}}\,\frac{w(s_0+j)}{w(s_0)}\,[c_D(n+1)]^{-j/2}\,e^{j\epsilon_n}\,e^{\chi^2_J/2}\,\mathbf 1\{\chi^2_J\le\tau_j\}.\tag{C.3}\label{A2:eq:C.3}\]
+\emph{Expectation.} The right side of (\ref{A2:eq:C.3}) is a deterministic weight times a function of $\chi^2_J$ alone; no independence
+of $H$ and $\chi^2_J$ is used. By Lemma~\ref{A2:chisq}(b) at the dimension $j$ of the increment,
+$E_e[e^{\chi^2_J/2}\mathbf 1\{\chi^2_J\le\tau_j\}]\le(e\tau_j/j)^{j/2}=(e\,\mathsf B_A\log n)^{j/2}$. There are $\binom{p-s_0}j$ sets $J$, and
+$\binom{p-s_0}j\frac{w(s_0+j)}{w(s_0)}\le2(j+1)^{s_0}2^{-j}$ (Lemma~\ref{A2:weights}(c); $s_0+j\le q\le p$). So
+$E_e[\mathbf 1_H\Xi_j]\le2e^{\bar{\mathsf h}}(j+1)^{s_0}\varrho_n^{\,j}$. Now
+$\varrho_n^2=c_\varrho^2r_n^2\cdot\frac n{n+1}\cdot\frac{e^{2\epsilon_n}}4\le c_\varrho^2r_n^2$ and $\varrho_n\le\frac12$ for $n\ge n_0$, so
+$\sum_{j>a}(j+1)^{s_0}\varrho_n^{\,j}=\varrho_n^{\,a+1}\sum_{i\ge0}(a+2+i)^{s_0}\varrho_n^{\,i}\le K_{s_0,a}\,\varrho_n^{\,a+1}$.
+
+\end{proof}
+
+\begin{lemma}[$S$ against its completion]\label{A2:sagainst}
+Let $n\ge n_0$, and let $S\subseteq[p]$ with $S\not\supseteq J^\circ$, $|J'(S)|\le j_0$ and $|D|\le q$, where $D:=D(S)$. On $H$,
+\[\ell(S)/\ell(D)\ \le\ e^{2\bar{\mathsf h}}\,n^{-2}.\]
+
+\end{lemma}
+
+\begin{proof}
+$S\not\supseteq S_0$, so $S\subsetneq D$; the column space of $X_{c,S}$ lies in that of $X_{c,D}$, so $P_D-P_S$ is an orthogonal
+projection. Put $V_S:=\|(P_D-P_S)y_c\|^2$ and $N_S:=\|(P_D-P_S)e_c\|^2$, and work on $H$.
+\emph{Fit.} By (\ref{A2:eq:C.2}) and Pythagoras' theorem, $2b+Q^c_S\ge2b+\|(I-P_S)y_c\|^2=2b+\|(I-P_D)y_c\|^2+V_S=a_D+V_S$, because
+$(I-P_D)y_c=(I-P_D)e_c$ (Lemma~\ref{A0r:comp}(b)); and $2b+Q^c_D\le a_D+\mathsf h$. So, with $\mathsf h\le\bar{\mathsf h}$ and
+$N/2\le a_D\le2n$ (Lemma~\ref{A2:ongood}(b)),
+\[\Big(\frac{2b+Q^c_D}{2b+Q^c_S}\Big)^\nu\le\Big(1+\frac{\mathsf h}{a_D}\Big)^\nu\Big(1+\frac{V_S}{a_D}\Big)^{-\nu}\le e^{2\bar{\mathsf h}}\Big(1+\frac{V_S}{2n}\Big)^{-\nu},\]
+since $\nu/a_D\le2\nu/N=(n+2a_0)/(n-1)\le2$.
+\emph{Signal and noise.} $P_D\mu_c=\mu_c$, so $(P_D-P_S)y_c=(I-P_S)\mu_c+(P_D-P_S)e_c$ and $\sqrt{V_S}\ge\|(I-P_S)\mu_c\|-\sqrt{N_S}$.
+By (SIG), $\|(I-P_S)\mu_c\|^2=\min_\gamma\|\mu_c-X_{c,S}\gamma\|^2=\min_\gamma\|\mu-X_S\gamma\|^2\ge4c\log n$. By Lemma~\ref{A2:ongood}(c)
+($|D|\le\min\{q,s_0+j_0\}$) and $4C_*\le L_*<c$: $N_S\le\|P_De_c\|^2\le4C_*\log n<c\log n$. Hence
+$\sqrt{V_S}\ge2\sqrt{c\log n}-\sqrt{c\log n}$, that is $V_S\ge c\log n$.
+\emph{Conclusion.} $x:=c\log n/(2n)\le1$ for $n\ge n_0$, and $\log(1+x)\ge x/2$ on $[0,1]$; with $\nu\ge n/2$,
+$(1+\frac{V_S}{2n})^{-\nu}\le(1+x)^{-\nu}\le e^{-\nu x/2}\le n^{-c/8}$. In (\ref{A2:eq:C.1}) with $T=D$ the prior factor is at most $(2p)^{s_0}$
+(Lemma~\ref{A2:weights}(a); $0<|D|-|S|\le s_0$) and the determinant factor at most $(n+1)^{s_0/2}$ (Lemma~\ref{A2:smoother}(e)); and
+$(2p)^{s_0}(n+1)^{s_0/2}\le n^{s_0(A+1)}$, as $p\le n^A$ and $2\sqrt{n+1}\le n$ for $n\ge5$. Since $c/8>L_*/8\ge4[s_0(A+1)+2]$,
+$\ell(S)/\ell(D)\le e^{2\bar{\mathsf h}}\,n^{s_0(A+1)-4[s_0(A+1)+2]}\le e^{2\bar{\mathsf h}}n^{-2}$.
+
+\end{proof}
+
+\textbf{The threshold $n_0$.} It is the least integer such that every $n\ge n_0$ satisfies the following conditions; each
+depends only on $(s_0,A,M,g_0,c,C_w)$, and each holds for all large $n$:
+\[n\ge\max\{5,\,M+1\};\qquad\delta_n\le\tfrac12;\qquad e^{2\epsilon_n}\le4\ \text{ and }\ \varrho_n\le\tfrac12;\qquad c\log n\le2n .\]
+
+\begin{proof}[Proof of Proposition~\ref{A2:FD}]
+Let $n\ge n_0$. By Lemma~\ref{A2:ongood}(b), $y_c\ne0$ and $b_-\le b\le b_+$ on $H$. Put
+\[\mathcal L:=\{S\in\Omega:|D(S)|>q\},\qquad\mathcal U:=\{S\in\Omega:|D(S)|\le q,\ S\not\supseteq J^\circ\}.\]
+Every model of $\Omega$ that does not contain $J^\circ$ is in $\mathcal L\cup\mathcal U$. If $J^\circ=S_0$, every model of
+$\Omega$ other than $S_0$ is in $\mathcal L\cup\mathcal U$ or is $S_0\cup J$ with $J\cap S_0=\emptyset$, $1\le|J|\le q-s_0$; by
+(\ref{A2:eq:C.1}) the latter have total mass at most $\Xi_{>0}$. So, as the losses are at most 1,
+\[Z^{\rm(iv)}\le\mathbf 1_{H^c}+\mathbf 1_H\,\pi(\mathcal L)+\mathbf 1_H\,\pi(\mathcal U),\qquad
+Z^{\rm(i)}\le\mathbf 1_{H^c}+\mathbf 1_H\,\pi(\mathcal L)+\mathbf 1_H\,\pi(\mathcal U)+\mathbf 1_H\,\Xi_{>0}\ \text{ if }J^\circ=S_0 .\]
+
+\emph{Sizes.} If $q=p$, $\mathcal L$ is empty. Otherwise $2^q\ge n^{s_0(A+1)+1}$ by (W), and every $S\in\mathcal L$ has
+$|S|\ge|D(S)|-s_0>q-s_0\ge0$, so $\sum_{S\in\mathcal L}w(|S|)\le\sum_{k>q-s_0}\binom pkw(k)\le2^{s_0-q}$ (Lemma~\ref{A0t:weights}(a)).
+Lemma~\ref{A0r:test}(c) applies with the model set $\mathcal L$ and the set $\mathcal G:=\mu_c+H$ of values of $y_c$ (closed, with
+$b\in[b_-,b_+]$ on it); with its bound on $\mathsf D_n$ and $(2p)^{s_0}(n+1)^{s_0/2}\le n^{s_0(A+1)}$:
+\[E_e\big[\mathbf 1_H\,\pi(\mathcal L)\big]\le\mathsf D_n\,2^{s_0-q}\le\frac{2^{s_0+1}\kappa^2}{c_{\rm den}}\,n^{1/2+s_0(A+1)}\,2^{-q}\le\frac{2^{s_0+1}\kappa^2}{c_{\rm den}}\,n^{-1/2},\]
+where $\kappa$ and $c_{\rm den}$ are the constants of Lemma~\ref{A0r:test}; they depend only on $(M,g_0)$.
+
+\emph{Underfitting.} For $S\in\mathcal U$ write $\frac{\ell(S)}{\ell(S_0)}=\frac{\ell(S)}{\ell(D)}\cdot\frac{\ell(D)}{\ell(S_0)}$ with
+$D=D(S)=S_0\cup J'(S)$, $|J'(S)|\le q-s_0$. A given completion arises from at most $2^{s_0}$ models $S$ (choose $S\cap S_0$). If
+$|J'(S)|\le j_0$, the first factor is at most $e^{2\bar{\mathsf h}}n^{-2}$ on $H$ (Lemma~\ref{A2:sagainst}), and the second factors of
+the distinct completions add up to at most $1+\Xi_{>0}$ (the 1 is for $J'=\emptyset$). If $|J'(S)|>j_0$, the first factor is at
+most $(2p)^{s_0}(n+1)^{s_0/2}$ (Lemma~\ref{A0r:comp}(a), for every data set), and the second factors add up to at most
+$\Xi_{>j_0}$. With (\ref{A2:eq:C.1}), on $H$,
+\[\pi(\mathcal U)\le\sum_{S\in\mathcal U}\frac{\ell(S)}{\ell(S_0)}\le2^{s_0}e^{2\bar{\mathsf h}}n^{-2}\big(1+\Xi_{>0}\big)+2^{s_0}(2p)^{s_0}(n+1)^{s_0/2}\,\Xi_{>j_0}.\]
+
+\emph{Expectations.} $P_e(H^c)\le3/n$. By Lemma~\ref{A2:supersums}, $E_e[\mathbf 1_H\Xi_{>0}]\le2e^{\bar{\mathsf h}}K_{s_0,0}c_\varrho r_n$ and
+$E_e[\mathbf 1_H\Xi_{>j_0}]\le2e^{\bar{\mathsf h}}K_{s_0,j_0}(c_\varrho r_n)^{j_0+1}$. Since $(2p)^{s_0}(n+1)^{s_0/2}\le2^{3s_0/2}n^{s_0(A+1/2)}$
+and $\frac{j_0+1}2\ge s_0(A+\frac12)+1$,
+\[(2p)^{s_0}(n+1)^{s_0/2}\,r_n^{\,j_0+1}\le2^{3s_0/2}\,n^{-1}(\log n)^{(j_0+1)/2}\le2^{3s_0/2}(j_0/e)^{j_0/2}\,r_n,\]
+the last step because $u^{j_0/2}e^{-u/2}\le(j_0/e)^{j_0/2}$ for $u=\log n>0$. With $1/n$, $n^{-1/2}$, $n^{-2}\le r_n$, every term of the
+two bounds on the losses has expectation at most a constant times $r_n$; the constants depend only on $(s_0,A,M,g_0)$,
+through $\kappa^2/c_{\rm den}$, $c_\varrho$, $K_{s_0,0}$, $K_{s_0,j_0}$ and powers of $e^{\bar{\mathsf h}}$ up to the third. The superset
+term $E_e[\mathbf 1_H\Xi_{>0}]$ is the only one of order $r_n$; the others are $O(n^{-1/2})$. Let $C_{\rm FD}$ be the sum of these
+constants and $n_{\rm FD}:=n_0$.
+
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% II. DESIGN SECTION (A0e_design.tex): THE QUADRATIC-FORM GRAM INEQUALITY, ADDED IN COMMIT 2 (PRECHECK I5)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% R2 needs  u^T G_T u >= (n/2) (Theta_T u)^T Corr(x_T) (Theta_T u)  (the sample standard deviations must cancel:
+% with the floor  lambda_min(G_T) >= (n/4) lambda_min Corr(x_T)  alone, (SIG) would hold with c log n, not 4c log n,
+% and the fit step of Lemma A2:sagainst fails for c just above 4 C_*). Frozen Lean exports the floor only
+% (Design/B2.lean, gram_floor_one); the quadratic form is its internal step hS. So commit 1 keeps the floor form and
+% commit 2 states the quadratic form. Host of the statement: Lemma lem:B-gram in the working tree (the brief's
+% "lem:B-des(vi)"); the snippet is written for lem:B-gram and reads the same as an item (vi) of lem:B-des.
+%
+% A-1. Statement.
+%   OLD (commit 1, floor form): on $\mathcal E_{\rm des}(q)$ every column is retained, and for every $T$ with $1\le\abs T\le q'$:
+%        $\lmin(G_T)\ge\tfrac n4\,\lmin\{\Corr(x_T)\}$.
+%   NEW (paste; this is also the text of the working tree on 2026-12-09, so if commit 1 lands that text, A-1 and A-2
+%        are no-ops and only the Lean hand-off of R2_NOTES.md section 5 remains):
+\iffalse
+\begin{lemma}[Gram form of the lower isometry]\label{lem:B-gram}
+In the setting of the design events, let $q\ge1$ be an integer and $q'=\min(q,p)$. On $\mathcal E_{\rm des}(q)$ every
+column is retained, and for every $T\subseteq\set p$ with $1\le\abs T\le q'$ and every $u\in\R^T$,
+\begin{equation}\label{eq:B-aux-centred}
+  u^\top G_Tu\ \ge\ \tfrac n2\,(\Theta_Tu)^\top\Corr(x_T)\,(\Theta_Tu)\ \ge\ \tfrac n4\,\lmin\{\Corr(x_T)\}\,\norm u^2 .
+\end{equation}
+This holds on the event; no probabilistic hypothesis is used.
+\end{lemma}
+\fi
+% A-2. Proof line for the first inequality (it is the chain eq:B-aux-centred of main before its last two steps).
+%   NEW (paste, in the proof, before the floor):
+\iffalse
+On $\mathcal E_1$ every $\hat s_j>0$, so $p_{\mathrm{ret}}=p$, and $X_T=C\mathsf Z_T\Theta_T$ by~\eqref{eq:B-aux-zeta}, so
+$G_T=n\Theta_T\hat\Sigma^\zeta_T\Theta_T$. Let $w\in\R^p$ equal $\Theta_Tu$ on $T$ and $0$ elsewhere, so $\abs{\supp w}\le q$, and put
+$a:=-w^\top\bar\zeta$. As $\E\zeta=0$, $\Var(w^\top\zeta)=w_T^\top\Corr(x_T)w_T$. On $\mathcal E_2(q)$,
+\[
+  u^\top G_Tu=n\,w^\top\hat\Sigma^\zeta w=\sum_i(a+w^\top\zeta_i)^2\ge\tfrac n2\big\{a^2+\Var(w^\top\zeta)\big\}\ge\tfrac n2\,(\Theta_Tu)^\top\Corr(x_T)(\Theta_Tu).
+\]
+The floor follows: $w_T^\top\Corr(x_T)w_T\ge\lmin\{\Corr(x_T)\}\norm w^2$ and
+$\norm w^2=\sum_{j\in T}\{\Var(x_j)/\hat s_j^2\}u_j^2\ge\tfrac12\norm u^2$, because $\hat s_j^2\le2\Var(x_j)$ on $\mathcal E_1$.
+\fi
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% III. PART B EDITS FORCED BY R2 (against the commit-1 working-tree text of Lemma A2:design; OLD -> NEW)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% B-1. Statement, display of the constants.
+%   OLD: \[q_n:=\min\{p,\lceil C_q\log n\rceil\},\qquad\mathcal A_n:=\mathcal E^+_{\rm des}(q_n),\qquad\varphi_0:=\frac\varphi2,\qquad c:=\frac{C_\beta^2}{16}.\]
+%   NEW: \[q_n:=\min\{p,\lceil C_q\log n\rceil\},\qquad\mathcal A_n:=\mathcal E^+_{\rm des}(q_n),\qquad c:=\frac{C_\beta^2}{16}.\]
+%
+% B-2. Statement, items (iii), (iv), (vi), (vii). Items (o), (i), (ii) are unchanged; the lettering
+%   "(o), (i)--(iv), (vi), (vii): there is no item (v)" of the opening stays true.
+%   OLD (iii): (F$_\lambda$) ... $\ge(n-1)\varphi_0^2$ for $|J|\le j_0$ ...; and $0<\varphi_0\le\frac12$.
+%   OLD (iv):  (F$_w$) ... $\ge g_0$ for $|J|\le m^\sharp_n$ ($m^\sharp_n$: Lemma A2:weights(d), or $m_n(0)$ after Z2).
+%   OLD (vi):  $\theta^{*2}_j\ge b_j^2/2$ ...; $J_n\subseteq J^{\rm samp}_n(c)$ ...; BM($c$).
+%   OLD (vii): ... $(X,\theta^*)$ and $J^{\rm samp}_n(c)$ are Borel functions of $X^r$; $J_n$ is deterministic.
+%   NEW (paste in place of the four items):
+\iffalse
+\item[(iii)] (F; $g_0,q_n$) $\lambda_{\min}(G_T)\ge g_0$ for every $T\subseteq[p]$ with $1\le|T|\le q_n$.
+\item[(iv)] (W) $s_0\le q_n\le\min\{p,(C_q+1)\log n\}$, and either $q_n=p$ or $2^{q_n}\ge n^{s_0(A+1)+1}$.
+\item[(vi)] (SIG) If $C_\beta>C_{\rm sel}(s,A)$, then $c>c_0(s,A)\ge\max\{4C_*(s_0,A),32[s_0(A+1)+2]\}$. With $j_0=\lceil(2A+1)s_0\rceil+1$,
+\[\min_{\gamma\in\mathbb R^S}\|\mu-X_S\gamma\|^2\ \ge\ 4c\log n\qquad\text{for every }S\subseteq[p]\text{ with }S\not\supseteq J_n,\ |S\setminus S_0|\le j_0,\ |S\cup S_0|\le q_n .\]
+If A7$'$(b) holds at this $n$ with this $C_\beta$, then $J_n=S_0$.
+\item[(vii)] $\mathcal A_n\in\sigma(X^r)$; on $\{p_{\rm ret}=p\}$, $(X,\theta^*)$ is a Borel function of $X^r$; $q_n$ and $J_n$ are deterministic.
+\fi
+%
+% B-3. Proof. The paragraph "(o), (i), (ii)" stays (it records $s_0\le q_n$ from (P$^+$)).
+%   DELETE: the paragraph "\emph{Size check for (iii) and (iv).} ..." (its $m^\sharp_n$ half has no use; its first half
+%           becomes one sentence at the end of (vi) below).
+%   OLD (iii), (iv), (vi), (vii): as in the working tree.
+%   NEW (paste):
+\iffalse
+(iii) Lemma~\ref{lem:B-des}(iii), with A5 at this $n$ on every $T$ with $1\le|T|\le q_n$: $\lambda_{\min}(G_T)\ge c_\psi/4\ge g_0$.
+
+(iv) $s_0\le q_n\le p$ was shown above, and $q_n\le(C_q+1)\log n$ by Lemma~\ref{lem:B-window}(a). If $q_n<p$, then
+$q_n=\lceil C_q\log n\rceil\ge C_q\log n$, so $2^{q_n}\ge n^{C_q\log2}=n^{2s(A+2)+8}\ge n^{s_0(A+1)+1}$.
+
+(vi) $C_\beta>4\sqrt{c_0(s,A)}$ is $c>c_0(s,A)$, and $c_0(s,A)$ is a maximum over $1\le k\le s$ that includes $k=s_0$.
+Let $S\not\supseteq J_n$ with $|S\setminus S_0|\le j_0$ and $|D|\le q_n$, where $D:=S\cup S_0$, and take $j\in J_n\setminus S$.
+For $\gamma\in\mathbb R^S$, $\mu-X_S\gamma=X_Du$ for the $u\in\mathbb R^D$ with $u_i=\theta^*_i-\gamma_i$ ($\theta^*_i:=0$ off $S_0$,
+$\gamma_i:=0$ off $S$); in particular $u_j=\theta^*_j$. As $1\le|D|\le q_n$, the first inequality of~\eqref{eq:B-aux-centred}
+(Lemma~\ref{lem:B-gram}) and A7$'$(a) on $D=S_0\cup(S\setminus S_0)$ give
+\[\|\mu-X_S\gamma\|^2=u^\top G_Du\ \ge\ \tfrac n2(\Theta_Du)^\top\Gamma_D(\Theta_Du)\ \ge\ \tfrac n2\,\varphi^2\,\|\Theta_Du\|^2\ \ge\ \tfrac n2\,\varphi^2\,(\Theta_Du)_j^2=\tfrac n2\,\varphi^2b_j^2 ,\]
+because $(\Theta_Du)_j=\theta^*_j\operatorname{sd}(x_j)/\hat s_j=\beta^*_j\operatorname{sd}(x_j)$: the sample standard deviation
+cancels. As $j\in J_n$, $\varphi^2b_j^2\ge C_\beta^2\log(p\sqrt n)/n$, and $\log(p\sqrt n)\ge\frac12\log n$; so
+$\|\mu-X_S\gamma\|^2\ge\frac{C_\beta^2}2\log(p\sqrt n)\ge\frac{C_\beta^2}4\log n=4c\log n$ for every $\gamma$.
+Under A7$'$(b) at $n$, every $j\in S_0$ is in $J_n$. (The condition $|S\cup S_0|\le q_n$ excludes no $S$ with
+$|S\setminus S_0|\le j_0$: $s_0+j_0\le(2A+2)s_0+2\le C_q\log n$, and $|S\cup S_0|\le p$.)
+
+(vii) $\mathcal E_1$ and $\mathcal E_0$ are given by finitely many continuous functions of $X^r$; $\mathcal E_2(q_n)$ is measurable
+(Lemma~\ref{A2:isometry}). On $\{p_{\rm ret}=p\}$, $X$ and $\theta^*$ are continuous in $X^r$. $q_n$ and $J_n$ depend only on the law and $(n,p)$.
+\fi
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% IV. PART D EDITS FORCED BY R2 (against the commit-1 working-tree text; OLD -> NEW). Steps 1, 5--8 and (M) are
+%     untouched; (D.1), C_E := C^\circ+1, n_E := max{3, 2s, n_B, n^\circ, n_{A,L}} and every index stay verbatim.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% D-1. Steps 2--3, from "Let $\mathcal A_n$, $q_n$, $n_B$ and $(M_E,\varphi_0,g_0,c)$ be as in ..." to
+%      "... BM($c$) is (vi), and $c>c_0(s,A)\ge L_*(s_0,A)$ by (vi)."
+%   NEW (paste):
+\iffalse
+Let $\mathcal A_n$, $q_n$, $n_B$ and $(M_E,g_0,c)$ be as in Lemma~\ref{A2:design} and before it, and let
+$n\ge\max\{3,2s,n_B,n_{C_q+1}\}$, so that A4 and A5 hold at $n$ on every set of at most $q_n$ predictors and Lemma~\ref{A2:design} gives
+(o), (i)--(iv), (vi), (vii). On $\mathcal A_n$, with $s_0=s_0(n)$ the support size at this $n$ and the class of Part C built with
+the constants $(s_0,A,M_E,g_0,c,C_w)$, $C_w:=C_q+1$:
+\[(X,\theta^*,q_n,J_n)\in\mathcal X_n(p),\qquad\text{and}\qquad J_n=S_0\ \text{ if A7$'$(b) holds at }n .\]
+Indeed $X$ is centred with $\|x_j\|^2=n-1$, $2\le p\le n^A$ (A3), $|\operatorname{supp}\theta^*|=s_0\le K$ by (i), $J_n\subseteq S_0$,
+(E; $M_E$), (F; $g_0,q_n$), (W), (SIG) for $J^\circ=J_n$ are (ii), (iii), (iv), (vi), and $c>c_0(s,A)\ge L_*(s_0,A)$ by (vi).
+\fi
+% D-2. Steps 2--3, the display of the losses and the two sentences after it.
+%   OLD: \[Z^{(b)}_n=Z^{\rm(i)}(X,\theta^*,e),\qquad Z^{(a)}_n=\pi_{X,\theta^*,e}(S\not\supseteq J_n)\le Z^{\rm(iv)}(X,\theta^*,e),\]
+%        the inequality because $J_n\subseteq J^{\rm samp}_n(c)$ (Lemma A2:design(vi)). By A1, $e$ is independent of $X^r$, hence of
+%        $\mathcal A_n$, $(X,\theta^*)$ and $J^{\rm samp}_n(c)$, which are functions of $X^r$ (Lemma A2:design(vii)).
+%   NEW (paste):
+\iffalse
+\[Z^{(b)}_n=Z^{\rm(i)}(X,\theta^*,e),\qquad Z^{(a)}_n=\pi_{X,\theta^*,e}(S\not\supseteq J_n)=Z^{\rm(iv)}(X,\theta^*,e)\ \text{ at }J^\circ=J_n .\]
+By A1, $e$ is independent of $X^r$, hence of $\mathcal A_n$ and $(X,\theta^*)$, which are functions of $X^r$; $q_n$ and $J_n$ are
+deterministic (Lemma~\ref{A2:design}(vii)).
+\fi
+% D-3. Step 4, first sentence and the sentence after the display of $C^\circ$, $n^\circ$.
+%   OLD: ... the constants of Proposition A2:FD for $(s_0',A,M_E,\varphi_0,g_0,c)$ (admissible since ...) ...
+%        They depend only on $(s,A,\bar\kappa,\varphi,c_\psi,C_\beta)$.
+%   NEW: ... the constants of Proposition~\ref{A2:FD} for $(s_0',A,M_E,g_0,c,C_q+1)$ (admissible since
+%        $c>c_0(s,A)\ge L_*(s_0',A)$) ...
+%        They depend only on $(s,A,\bar\kappa,c_\psi,C_\beta)$: $C^\circ$ through $\bar{\mathsf h}=3(2\bar\kappa+1)(1+8/c_\psi)$, among others.
+%   The sentence "which depend only on $(s,A,L,c_\psi,\bar\kappa,\varphi,C_\beta)$" for $C_E$, $n_E$ is kept VERBATIM: it is
+%   the list of the statement; the new $C_E$ carries the factor $e^{3\bar{\mathsf h}}$, a function of $(\bar\kappa,c_\psi)$, and no
+%   longer depends on $\varphi$; a function of a sublist is a function of the list.
+% D-4. Step 4, after the display of $\Psi_n$.
+%   OLD: by Proposition A2:FD at the support size $s_0(n)$; the same holds for $Z^{(b)}_n$ with $Z^{\rm(i)}$ at every such $n$ at
+%        which A7$'$(b) holds.
+%   NEW: by Proposition~\ref{A2:FD} at the support size $s_0(n)$, the window $q_n$ and $J^\circ=J_n$; the same holds for
+%        $Z^{(b)}_n$ with $Z^{\rm(i)}$ at every such $n$ at which A7$'$(b) holds, since then $J_n=S_0$.
+% D-5. Nothing else. In Step 8 the sentence "$C^\circ$ is an existence constant: Proposition A2:FD gives no formula for it"
+%      stays true (the proof ends with "let $C_{\rm FD}$ be the sum of these constants").
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% V. OPENING OF SECTION A.3 (roadmap sentences that name removed objects; against the commit-1 working tree)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% O-1. "Plan", the sentences on Part B and Part C.
+%   OLD: ... the standardised design has bounded energy (E), a fixed floor on $S_0$ plus at most $j_0$ nulls (F$_\lambda$), a floor
+%        $g_0$ on $S_0$ plus at most $m^\sharp_n$ nulls (F$_w$) and, under A7$'$(b), the sample beta-min BM($c$). Part C: for every
+%        such fixed design and independent unit Gaussian noise, the posterior mass of the models that miss a strong predictor,
+%        and under BM($c$) of all wrong models, is at most $C_{\rm FD}r_n$ in expectation at each $n\ge n_{\rm FD}$ (Proposition A2:FD).
+%   NEW (paste):
+\iffalse
+the standardised design has bounded energy (E), the floor $g_0$ on every set of the window $q_n$ (F), and every model that
+misses a strong predictor and adds at most $j_0$ nulls loses a signal of at least $4c\log n$ (SIG).
+Part C: for every such fixed design and independent unit Gaussian noise (the frame of Section~\ref{A0r:sec}), the posterior
+mass of the models that miss a strong predictor, and of all wrong models when every true predictor is strong, is at most
+$C_{\rm FD}r_n$ in expectation at each $n\ge n_{\rm FD}$ (Proposition~\ref{A2:FD}); the models are split by whether their completion
+$S\cup S_0$ fits the window.
+\fi
+% O-2. "Where each assumption enters".
+%   OLD: ... A5 gives (F$_w$); A6 gives (E); A7$'$(a) gives (F$_\lambda$) and enters BM($c$); A7$'$(b) gives BM($c$)
+%        (Lemma A2:design(vi), Step 6) and, through its threshold, defines $J_n$ for (a).
+%   NEW: ... A5 gives (F); A6 gives (E); A7$'$(a) gives (SIG) (Lemma~\ref{A2:design}(vi)); A7$'$(b) gives $J_n=S_0$
+%        (Lemma~\ref{A2:design}(vi), Step 6) and, through its threshold, defines $J_n$ for (a).
