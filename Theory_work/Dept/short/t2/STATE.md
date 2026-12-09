@@ -16,9 +16,21 @@ Manager thread: `mcp:launch:5dbc121f665e7cb72c39a48e09b2c4dd47f4bec1e90e1bfc6edf
 | O3 | Opus 5.5 (Claude Third, high) | audit Parts A, B; exact-citation candidates | `audit/O3_partsAB.md` |
 | N1 | Neon (antigravity, high) | cross-theorem redundancy (Thm 1 / Thm 2 / §A.1) | `audit/N1_cross.md` |
 | N2 | Neon (antigravity, high) | fresh-eyes logic-chain audit of Parts C, D | `audit/N2_chains.md` |
+| O4 | Opus 5.5 (Claude Third, high) | §A.1 selection branch vs §A.3: delimitation, comparison, redirect list | `audit/O4_A1_selection_branch.md` |
+| O5 | Opus 5.5 (Claude Third, high) | §A.1 misspecification branch: users, classification | `audit/O5_A1_misspec_branch.md` |
+| F3 | Fable 5.2 (Claude Work, high; owner-authorised extra seat) | Parts A+B rival route; one-copy tools architecture | `audit/F3_partsAB_architecture.md` |
 | Astra | gpt-6.2-astra (codex, high) | review of the CP-A draft (advice) | `audit/ASTRA_CPA.md` (not yet launched) |
 
-Task ids: see Log.
+Task ids (delegate_task; prefix `node:delegated-task:command%3Amcp%3Ac385f22b-2c42-4ab9-98db-0a2a2e884106%3Adelegate-task%3A`):
+F2 `84bced3a-27ff-4aeb-ad0d-8cb4c76b1f88` · O1 `f15b3287-7e34-41ed-ac35-41c33719c934` · O2 `70b55ab0-ac3c-4ff5-8a60-9df4c238543e` ·
+O3 `aae16727-c241-48d1-92db-4c836f0ba8d6` · N1 `08fb1bfb-ba8b-4f34-961f-5b8977c1a235` · N2 `3555af12-c7ce-4d8e-b00f-3008d03268ab` ·
+O4 `93469327-5501-48ab-b326-282d3484699e` · O5 `77787aa5-740c-44ab-ab86-d1f4ae91ff56` · F3 `39ba47e0-f64a-4879-aaba-a3fced65ed28`.
+
+## HQ directives received 2026-12-08 (from thread SMC BVS HQ v2, verified against the owner's messages there)
+1. Massive, well-directed attack; reduce especially §A.1 (56 pp). T2 owns §A.1 items only Thm 2 uses; co-signs the joint cell (T1 decides).
+2. Critical-path method: path graph; ON-PATH / later-only / OFF-PATH; cut off-path; rebuild along the path. CP-A shows the graph, pages on/off path, what is cut, §A.1 before/after per subsection, and the §A.3 target.
+3. One extra Fable on Claude Work authorised (launched: F3). No agent above HIGH on any provider. Team size is the lead's call; ramp in waves, never one burst.
 
 ## Log
-- 2026-12-08: lead on `dept/theory-t2-short` at c1b1d016; read BRIEF and THM2.md; team rules written; CP-A audit team launched.
+- 2026-12-08: lead on `dept/theory-t2-short` at c1b1d016; read BRIEF and THM2.md; team rules written; CP-A audit team launched (wave 1: F2, O1, O2, O3, N1, N2).
+- 2026-12-08: HQ directives (above). Label graph built (`audit/A1_itemgraph_auto.md`): §A.3 references no §A.1 label; §A.1 holds an older parallel proof of the selection result. Wave 2 launched (O4, O5, F3). `TARGET_MAP.md` (preliminary) sent to the manager. `LEAD_NOTES.md`: Lemma C.2 collapse (Stirling), (G2) redundant.
