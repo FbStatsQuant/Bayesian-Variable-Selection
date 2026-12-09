@@ -39,7 +39,8 @@ Orchestrator: Fable 5.2 (Claude Third), thread `short-c2g-lead-1208`. Manager th
 (none)
 
 ## Phase
-**Phase A (toward CP-A).** Started 2026-12-08.
+**CP-A SENT to the manager 2026-12-08 night (`CP_A.md`). Waiting for HQ's signature; no bulk writing before it.**
+Allowed meanwhile: scaffolding (tex preamble for local compile, correspondence table skeleton, constants ledger).
 
 ## Log
 - 12-08: orchestrator read the charter, the statement, `A4_cor2g_part1.tex` and `A4_cor2g_part2.tex` in full,
@@ -49,8 +50,8 @@ Orchestrator: Fable 5.2 (Claude Third), thread `short-c2g-lead-1208`. Manager th
 | Id | Agent | Task | Output | Status |
 |---|---|---|---|---|
 | W1-A | Fable 5.2 (CT) | Part I line check: (D1)-(D11), good events, thresholds, constants, 193.9; TODO closures | `w1/A_linecheck_part1.md` | DONE |
-| W1-B | Opus 5.5 (CT) | §0-§2 audit; duplicates vs Thm 1 and §A.1 | `w1/B_audit_s0_s2.md` | launched |
-| W1-C | Opus 5.5 (CT) | §3 audit; duplicates vs Thm 2/Thm 3 and `lem:B-floor` | `w1/C_audit_s3.md` | launched |
+| W1-B | Opus 5.5 (CT) | §0-§2 audit; duplicates vs Thm 1 and §A.1 | `w1/B_audit_s0_s2.md` | DONE |
+| W1-C | Opus 5.5 (CT) | §3 audit; duplicates vs Thm 2/Thm 3 and `lem:B-floor` | `w1/C_audit_s3.md` | DONE |
 | W1-D | Opus 5.5 (CT) | Part II audit; exact citations; ON/OFF-PATH and who cites the remark proofs | `w1/D_audit_part2.md` | DONE |
 | W1-E | Sonnet 5.5 (CT) | Length ledger, label usage, TODO inventory, md-to-tex map | `w1/E_ledger.md` | DONE |
 | W1-N1 | Neon | Independent audit of Part I: §2 vs §3 duplication, dead weight, notation | `w1/N1_part1_internal.md` | DONE |
@@ -112,3 +113,12 @@ Orchestrator's own graph and audit notes: `PATH_GRAPH.md` (v0).
   valid only with the floor on the SMALLER set in the upper half. (S2) clause 3 and (S3) clause 2 are NOT (E2');
   single good-event lemma: tier 1 (no change at all, 7-9 lines), tier 2 (drops two sequences, value of n_II
   changes, 6-8 lines).
+- W1-B in (§0-§2 vs Thm 1 / §A.1): 629 -> about 484 in route; Lemma B(b),(c) follow from `lem:B-aux-subg`(iv),(i)
+  (640 kept); (D1) = `A2:smoother`(b)-(d); §2.5-§2.6 share only the shape of core Steps 5-6 (not citable without
+  moving C_X); four small category-(II) requests. W1-C in (§3 vs Thm 2): §3 re-runs Thm 2 Part C
+  (`A2:goodprob`-`A2:assemble`) with the noise steps replaced; (U2) = `A2:ongood`(c) + `A2:sagainst`(b) as text;
+  329 -> about 255 in route, about 210 if T2 states those lemmas on explicit hypotheses; n_II fully traced, three
+  redundant conditions, none missing; no error.
+- CP-A written (`CP_A.md`): floor about 20.7 pp for §A.5 (30.2 now); corollary proper about 17.8 pp (24.0 now).
+  Decisions asked: D1 thresholds may be restated; D2 (SZ) from Thm 1's size clause; D3 placement of the remark
+  unit. Requests to T1/T2 listed in its §8 (the large one: T2 Part C lemmas on explicit hypotheses, about -45).
