@@ -65,7 +65,7 @@ Kinds: **kept verbatim** / **kept, compressed** (same content and argument; what
 | 36 | proof of (v) | 392 | proof of (vi), first sentence | 383 | inlined into the proof of (vi); "for every $j$" added | `PD.design_step` |
 | 37 | proof of (ii) | 394–396 | proof of (ii) | 360–363 | kept verbatim after B.4's proof (row 28); the citation "Lemma B.4" removed, "Now" added | `BR_E` `Design/BR.lean:62` |
 | 38 | *An identity*, (B.1) | 398–403 | same | 365–370 | kept verbatim except $\tilde u_T^\top\Gamma_T\tilde u_T$ for $\tilde u^\top\Gamma_T\tilde u$ (n.368, subscripts only); display (B.1) as signed | inside `gram_floor` `Design/B2.lean:334` and `PD.gram_floor_one` `ThmS/Design.lean:29` |
-| 39 | proof of (iii): size of $T$ | 405–407 | *Size check for (iii) and (iv)*, first claim | 372–375 | kept, compressed: one check for (iii) and (iv) with new arithmetic ($h:=\log n/\log2$); re-derived, correct (§6.4, fourth bullet) | inside the declarations of row 31 (iii) (no separate row in LEAN_DECLS) |
+| 39 | proof of (iii): size of $T$ | 405–407 | *Size check for (iii) and (iv)*, first claim | 372–375 | kept, compressed: one check for (iii) and (iv) with new arithmetic ($h:=\log n/\log2$); re-derived, correct (§6.4, fifth bullet, n.372–375) | inside the declarations of row 31 (iii) (no separate row in LEAN_DECLS) |
 | 40 | proof of (iii): floor | 408–409 | (iii) | 377–378 | kept verbatim | `PD.gram_floor_one` |
 | 41 | proof of (iv): size of $T$ | 411–415 | *Size check*, second claim (with A.5(d), row 16) | 372–375 | kept, compressed (as row 39); "the difference … is positive" cut | `msharp_add_le` `ThmS/FD/Frame.lean:187`; `gram_floor` |
 | 42 | proof of (iv): floor | 415–416 | (iv) | 380–381 | kept verbatim | `gram_floor` via `ND_of_Edes` |
@@ -143,7 +143,7 @@ Kinds: **kept verbatim** / **kept, compressed** (same content and argument; what
 
 **Counts of rows by kind (113 rows, one kind each, verified by F7):** kept verbatim 47; kept, compressed 40; inlined 8 (rows 28, 32, 36, 76, 77, 83, 85, 86); moved 8 (rows 13, 16, 18, 19, 87, 88, 92, 105); cut as tangent 9 (rows 2, 43, 46, 67, 89, 93, 96, 104, 107); proved by citation 1 (row 56). Rows 12, 37, 38, 44, 63, 72 are verbatim but for one named phrase or subscript; rows 14, 15, 17, 73 gain one added sentence or parenthesis; row 106 has two named changes (opening sentence replaced and empty-maximum sentence added).
 
-*Headings and overlaps.* Section and part headings (s.126, 153, 171, 281, 432, 689; n.125, 140, 159, 256, 392, 624) sit outside the rows. "One kind each" holds per row, not per line: s.411–412 is in rows 16 and 41, and five short ranges (n.345, 358–360, 372–375, 508, 576) are shared by two rows.
+*Headings and overlaps.* Section and part headings (s.126, 153, 171, 281, 432, 689; n.125, 140, 159, 256, 392, 624) sit outside the rows. "One kind each" holds per row, not per line: for example, s.411–412 is in rows 16 and 41, and several short ranges (such as n.345, 360, 372–375, 508, 541, 565, 576, plus boundary lines) are shared by two rows.
 
 ## Table 2. Exceptional events
 
@@ -239,7 +239,7 @@ equivalences, and #7 is the same threshold ($n\ge3$) with re-derived arithmetic.
 | signal step: $\frac n5$ | 607, 618, 624, 654 | 575–576, 585, 591 | same |
 | signal step: $\frac1{32}$ ($\frac{L\log n}{32}$, $L_*/32$) | 624, 661 | 585 | same |
 | $q_n$ (C.6), weights of $\Upsilon_n$, $c_q$, $K_{s_0,j_1}$ | 591–593 | 535–537 | same (v1.1 restored the signed forms) |
-| intermediate factor $e^{\rho_n}$, term $+\rho_n$ | 552, 562, 573, 577, 584, 594, 607, 617, 624, 636, 641, 643, 662, 669, 677 | 516, 528, 538, 550, 576, 586, 598, 602, 604, 610, 618 | $e$, $+1$ in intermediate bounds (same threshold $\rho_n\le1$ applied in C.4(d); final displays s.670 = n.611, s.679 = n.620 identical; lead confirmed bookkeeping within the rule) |
+| intermediate factor $e^{\rho_n}$, term $+\rho_n$ | 552, 562, 573, 577, 584, 594, 607, 614, 624, 636, 641, 643, 662, 669, 677 | 516, 528, 538, 548, 550, 571, 576, 586, 598, 602, 604, 610, 618 | $e$, $+1$ in intermediate bounds (same threshold $\rho_n\le1$ applied in C.4(d); final displays s.670 = n.611, s.679 = n.620 identical; lead confirmed bookkeeping within the rule) |
 
 All frozen constants HQ ordered kept are the same.
 
