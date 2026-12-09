@@ -58,9 +58,11 @@ Total estimated in-house code: **~3,800–4,800 LOC** across 13 modules.
 | 1 | `Thm4/Statement.lean` | §4.4 (`thm:smc`), §2.5–2.6, §3.6 (`tab:smc-rows`), 9 main declarations (`sorry`) | Wave 1 (Worker 1A) |
 | 1 | `Thm4/GaussianLimit.lean` | `psdSqrt`, `normalLaw`, `A6:lemG`, `A6:lemGauss`, CLT Taylor bounds | Wave 1 (Worker 1B) |
 | 1 | `Thm4/AnalyticHelpers.lean` | `A6:lemHoeff`, `Lem 9` triangle/iterates, `Part 2/Lem 10(B)` algebra, `Part 3` layer-cake, `Lem 1(a)–(b)` | Wave 1 (Worker 1C) |
-| 1.5 | `Thm4/AbstractFeynmanKac.lean` | Standalone abstract finite-state FK engine (`Lem 5`, `Lem 6`, `Part 1`, `Part 2`, `Lem 8–10`, `Part 3`) | Wave 1.5 (Astra 2A) |
-| 1.5 | `Thm4/AbstractStreamCore.lean` | Standalone adaptive categorical stream machine (`(M1)–(M3)`, `Lem 1(a)–(c)`, `Lem 12` Borel measurability) | Wave 1.5 (Astra 2B) |
+| 1.5 | `Thm4/AbstractFeynmanKac.lean` | Standalone abstract finite-state FK engine (`Lem 5`, `Lem 6`, `Part 1`, `Part 2`, `Lem 8–10`, `Part 3`) | Wave 1.5 (Astra 2A-r2) |
+| 1.5 | `Thm4/AbstractStreamCore.lean` | Standalone adaptive categorical stream machine (`(M1)–(M3)`, `Lem 1(a)–(c)`, `Lem 12` Borel measurability) | Wave 1.5 (Astra 2B-r2) |
 | 1.5 | `Thm4/AbstractCltCore.lean` | Standalone SMC martingale CF CLT engine (`A6:e-Sigma`, Steps 1–5, pooled CLT, `LevyConvergence`) | Wave 1.5 (Astra 2C) |
+| 2A | `Thm4/WorstCaseCore.lean` | Standalone §A.7.14 worst-case 2-state family, coalescence `(1-1/N)^T`, sharpness & `T=1` lower bound | Wave 2A (CP Opus 2D) |
+| 2A | `Thm4/ReversibilityCore.lean` | Standalone `Lemma 0` (backward sampler) + `Lemma 3` (reversibility) + `Lemma 4` (stationary recording) | Wave 2A (CP Opus 2E) |
 | 2 | `Thm4/Positive.lean` | §A.7.2 `Lemma P`, §A.7.3 `Lemma 0` (backward sampler) | Planned |
 | 2 | `Thm4/StreamMachine.lean` | §A.7.1 `(M1)–(M3)`, §A.7.4 `Lemma 1(c)`, §A.7.12 `Lemma 12` measurability | Planned |
 | 2 | `Thm4/Structure.lean` | §A.7.5 `Lemma 2` (`P1`, `P2`, `P3`) | Planned |
