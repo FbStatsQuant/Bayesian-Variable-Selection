@@ -281,16 +281,8 @@ theorem expectation_bound (s : ℕ) {A L cψ κbar φ Cβ : ℝ} (hA : 1 ≤ A) 
   obtain ⟨NR, hNR3, hNR⟩ := exists_onset_rN hA0 hL0
   refine ⟨C0 + 1, by linarith, max 3 (max (2 * s) (max (nB s A L) (max N0 NR))), le_max_left _ _, ?_⟩
   intro tr P hSel n hn
-  have hnW : nWindow tr s A L cψ ≤ n := (le_max_left _ _).trans hn
-  have hnE : max 3 (max (2 * s) (max (nB s A L) (max N0 NR))) ≤ n := (le_max_right _ _).trans hn
-  have hn3 : 3 ≤ n := (le_max_left _ _).trans hnE
-  have hn2s : 2 * s ≤ n := ((le_max_left _ _).trans (le_max_right _ _)).trans hnE
-  have hnB : nB s A L ≤ n :=
-    (((le_max_left _ _).trans (le_max_right _ _)).trans (le_max_right _ _)).trans hnE
-  have hnN0 : N0 ≤ n := ((((le_max_left _ _).trans (le_max_right _ _)).trans
-    (le_max_right _ _)).trans (le_max_right _ _)).trans hnE
-  have hnNR : NR ≤ n := ((((le_max_right _ _).trans (le_max_right _ _)).trans
-    (le_max_right _ _)).trans (le_max_right _ _)).trans hnE
+  simp only [max_le_iff] at hn
+  obtain ⟨hnW, hn3, hn2s, hnB, hnN0, hnNR⟩ := hn
   have hσ : 0 < tr.σ n := hSel.gl.σ_pos n
   have hn0 : n ≠ 0 := by omega
   -- Step 1: the reduced truth

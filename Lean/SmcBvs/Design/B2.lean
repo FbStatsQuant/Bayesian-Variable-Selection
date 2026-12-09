@@ -17,6 +17,14 @@ open Matrix Finset
 
 namespace SmcBvs
 
+/-- `1 ≤ log n` for `n ≥ 3` (the one copy, used by Thm 1 and Thm 2). -/
+lemma log_ge_one {n : ℕ} (hn : 3 ≤ n) : 1 ≤ Real.log n := by
+  have h3 : (3 : ℝ) ≤ n := by exact_mod_cast hn
+  have : 1 < Real.log 3 := by
+    rw [Real.lt_log_iff_exp_lt (by norm_num)]
+    have := Real.exp_one_lt_d9; linarith
+  linarith [Real.log_le_log (by norm_num) h3]
+
 /-! ## The window `q_n` and the cutoff `m_n` -/
 
 section Window
@@ -326,19 +334,16 @@ lemma zrow_sub_mean (m σ : Fin p → ℝ) (D : Data n p) (hn : 1 ≤ n) (j : Fi
   field_simp
   ring
 
-/-- **B2(a), the Gram floor** (`B2.md` l.45–52, `L-DES.md` §4 (iii)): on `E₁ ∩ E₂(q)`, with A5 on
-sets `T` of size `≤ q` (`λ_min(Corr(x_T)) ≥ c_ψ/n`), `λ_min(G_T) ≥ c_ψ/4` for `1 ≤ |T| ≤ q`, where
+/-- **B2(a), the Gram floor for one set `T`** (`B2.md` l.45–52, `L-DES.md` §4 (iii)): on `E₁ ∩ E₂(q)`,
+with A5 on `T` of size `≤ q` (`λ_min(Corr(x_T)) ≥ c_ψ/n`), `λ_min(G_T) ≥ c_ψ/4` for `1 ≤ |T| ≤ q`, where
 `G_T = X_Tᵀ X_T` for the standardised design `X = Xmat D`.  The proof follows the source:
 `X_T u = Σ_j ũ_j(ζ_j − ζ̄_j)` with `ũ_j = (σ_j/ŝ_j) u_j`, then `E₂` with `a = −wᵀζ̄`, then A5, then
 `ŝ_j² ≤ 2σ_j²`. -/
-theorem gram_floor (m σ : Fin p → ℝ) (Γ : Matrix (Fin p) (Fin p) ℝ) (q : ℕ) (D : Data n p)
+theorem gram_floor_one (m σ : Fin p → ℝ) (Γ : Matrix (Fin p) (Fin p) ℝ) (q : ℕ) (D : Data n p)
     {cψ : ℝ} (hn : 1 ≤ n) (hcψ : 0 < cψ) (hσ : ∀ j, 0 < σ j) (hΓ : Γ.IsHermitian)
-    (hE1 : E1 σ D) (hE2 : E2 m σ Γ q D)
-    (hA5 : ∀ T : Finset (Fin p), T.Nonempty → T.card ≤ q →
-      cψ / n ≤ lambdaMin (Γ.submatrix (Subtype.val : T → Fin p) Subtype.val)) :
-    ∀ T : Finset (Fin p), T.Nonempty → T.card ≤ q →
-      cψ / 4 ≤ lambdaMin ((colSub (Xmat D) T)ᵀ * colSub (Xmat D) T) := by
-  intro T hT hTq
+    (hE1 : E1 σ D) (hE2 : E2 m σ Γ q D) (T : Finset (Fin p)) (hT : T.Nonempty) (hTq : T.card ≤ q)
+    (hA5 : cψ / n ≤ lambdaMin (Γ.submatrix (Subtype.val : T → Fin p) Subtype.val)) :
+    cψ / 4 ≤ lambdaMin ((colSub (Xmat D) T)ᵀ * colSub (Xmat D) T) := by
   have : Nonempty T := hT.to_subtype
   rw [le_lambdaMin_iff (isHermitian_gram _)]
   intro u
@@ -398,7 +403,7 @@ theorem gram_floor (m σ : Fin p → ℝ) (Γ : Matrix (Fin p) (Fin p) ℝ) (q :
     rw [hrow, sq]
   rw [hsq]
   -- A5 and the ratio
-  have hA := rayleigh_supp Γ hΓ hT (hA5 T hT hTq) w hwT
+  have hA := rayleigh_supp Γ hΓ hT hA5 w hwT
   have hww : w ⬝ᵥ w = ũ ⬝ᵥ ũ := pad_dot hinj ũ
   have hratio : (1 / 2) * (u ⬝ᵥ u) ≤ ũ ⬝ᵥ ũ := by
     simp only [dotProduct]
@@ -429,6 +434,16 @@ theorem gram_floor (m σ : Fin p → ℝ) (Γ : Matrix (Fin p) (Fin p) ℝ) (q :
     mul_le_mul_of_nonneg_left hratio (by positivity)
   rw [hww] at h6
   nlinarith [h6, h7, hS, ha2, hnpos]
+
+/-- **B2(a), the Gram floor**: `gram_floor_one` for every `T` with `1 ≤ |T| ≤ q`. -/
+theorem gram_floor (m σ : Fin p → ℝ) (Γ : Matrix (Fin p) (Fin p) ℝ) (q : ℕ) (D : Data n p)
+    {cψ : ℝ} (hn : 1 ≤ n) (hcψ : 0 < cψ) (hσ : ∀ j, 0 < σ j) (hΓ : Γ.IsHermitian)
+    (hE1 : E1 σ D) (hE2 : E2 m σ Γ q D)
+    (hA5 : ∀ T : Finset (Fin p), T.Nonempty → T.card ≤ q →
+      cψ / n ≤ lambdaMin (Γ.submatrix (Subtype.val : T → Fin p) Subtype.val)) :
+    ∀ T : Finset (Fin p), T.Nonempty → T.card ≤ q →
+      cψ / 4 ≤ lambdaMin ((colSub (Xmat D) T)ᵀ * colSub (Xmat D) T) :=
+  fun T hT hTq => gram_floor_one m σ Γ q D hn hcψ hσ hΓ hE1 hE2 T hT hTq (hA5 T hT hTq)
 
 end Gram
 
@@ -811,12 +826,6 @@ theorem W_of_Edes (m σ : Fin p → ℝ) (Γ : Matrix (Fin p) (Fin p) ℝ) (D : 
     NDAvg n (Xmat D) S₀ (cD (cψ / 8)) (mcut n p S₀.card K t) :=
   ND_of_Edes m σ Γ _ D hn hcψ hσ hΓ hE hA5 S₀ _
     (window_min_le n p s S₀.card K A M t hn2 hA hM hp2 hpA hS₀ ht)
-
-/-- The population correlation matrix of a `TruthSeq`, as a real matrix (the `Γ` of `E2`), restricts
-to `corrMat` of `Assumptions/Basic.lean` (A5 is stated with this restriction). -/
-lemma corrMat_eq_submatrix (tr : TruthSeq) (k : ℕ) (T : Finset (Fin (tr.p k))) :
-    corrMat tr k T
-      = (Matrix.of (tr.corr k)).submatrix (Subtype.val : T → Fin (tr.p k)) Subtype.val := rfl
 
 end Assembly
 

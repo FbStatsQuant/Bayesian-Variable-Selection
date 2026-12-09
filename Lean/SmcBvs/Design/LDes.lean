@@ -264,9 +264,6 @@ def DX {n : ℕ} (X : Fin n → (Fin p → ℝ)) : Data n p := fun i => (X i, 0)
 def EdesX (Px : Measure (Fin p → ℝ)) (q : ℕ) {n : ℕ} (X : Fin n → (Fin p → ℝ)) : Prop :=
   Edes (colMean Px) (fun j => Real.sqrt (colVar Px j)) (Gam Px) q (DX X)
 
-lemma zrow_DX {n : ℕ} (X : Fin n → (Fin p → ℝ)) (i : Fin n) (j : Fin p) :
-    zrow (colMean Px) (fun j => Real.sqrt (colVar Px j)) (DX X) i j = zstd Px j (X i) := rfl
-
 lemma Qemp_DX {n : ℕ} (X : Fin n → (Fin p → ℝ)) (T : Finset (Fin p)) (v : ℝ × (T → ℝ)) :
     Qemp (zrow (colMean Px) (fun j => Real.sqrt (colVar Px j)) (DX X)) T v =
       ((n : ℝ))⁻¹ * ∑ i, (v.1 + wzs Px (padVec (Subtype.val : T → Fin p) v.2) (X i)) ^ 2 := by
@@ -538,31 +535,6 @@ theorem Edes_prob_sample (hL2 : ∀ j, MemLp (fun x : Fin p → ℝ => x j) 2 Px
   rw [hnu, zero_add]
   exact hb.trans (ENNReal.ofReal_le_ofReal hnum)
 
-/-- **(L3), (P) first sentence, sample level, with the constant `5p`.** -/
-theorem Edes_prob_sample5 (hL2 : ∀ j, MemLp (fun x : Fin p → ℝ => x j) 2 Px)
-    (hv : ∀ j, 0 < colVar Px j) {K : ℝ} (hK : 1 ≤ K) {q n : ℕ} (hq : 1 ≤ q) (hp : 1 ≤ p)
-    (hn : 3 ≤ n) (hSG : SGq Px K (min q p))
-    (hent : ((min q p : ℕ) : ℝ) * Real.log (Real.exp 1 * p / (min q p : ℕ)) ≤ c2 * n / K ^ 4) :
-    (Measure.pi fun _ : Fin n => Px) {X | ¬ EdesX Px q X} ≤
-      ENNReal.ofReal (5 * p * Real.exp (-(c2 * n / K ^ 4))) := by
-  refine (Edes_prob_sample hL2 hv hK hq hp hn hSG hent).trans ?_
-  rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
-  apply ENNReal.ofReal_le_ofReal
-  have hp1 : (1 : ℝ) ≤ p := by exact_mod_cast hp
-  have hK4 : 0 < K ^ 4 := by positivity
-  have h : Real.exp (-(1 / 576 * n / K ^ 4)) ≤ Real.exp (-(c2 * n / K ^ 4)) := by
-    apply Real.exp_le_exp.mpr
-    unfold c2
-    have : (1 / 100000 : ℝ) * n / K ^ 4 ≤ 1 / 576 * n / K ^ 4 := by
-      apply div_le_div_of_nonneg_right _ hK4.le
-      have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
-      nlinarith
-    linarith
-  have h0 : 0 < Real.exp (-(c2 * n / K ^ 4)) := Real.exp_pos _
-  have : 4 * (p : ℝ) * Real.exp (-(1 / 576 * n / K ^ 4)) ≤ 4 * p * Real.exp (-(c2 * n / K ^ 4)) :=
-    mul_le_mul_of_nonneg_left h (by positivity)
-  nlinarith
-
 end Sample
 
 /-! ## From the sample law to the data law, and the `TruthSeq` bridge -/
@@ -608,25 +580,9 @@ lemma measurable_proj : Measurable (fun (D : Data n (tr.p n)) i => (D i).1) :=
 
 end TruthSeq
 
-/-- The population parameters of a `TruthSeq` are those of `Px n` (`rfl`). -/
-lemma Edes_truth_iff (tr : TruthSeq) (n q : ℕ) (D : Data n (tr.p n)) :
-    Edes (tr.mean n) (tr.sd n) (Matrix.of (tr.corr n)) q D ↔
-      EdesX (tr.Px n) q (fun i => (D i).1) := Iff.rfl
-
-/-- **(L3), data level**: the design event has small (outer) probability under the data law. -/
-theorem Edes_prob_data (tr : TruthSeq) (n q : ℕ) (bound : ℝ≥0∞)
-    (h : (Measure.pi fun _ : Fin n => tr.Px n) {X | ¬ EdesX (tr.Px n) q X} ≤ bound) :
-    tr.iidLaw n {D | ¬ Edes (tr.mean n) (tr.sd n) (Matrix.of (tr.corr n)) q D} ≤ bound := by
-  have h1 : {D : Data n (tr.p n) | ¬ Edes (tr.mean n) (tr.sd n) (Matrix.of (tr.corr n)) q D} =
-      (fun (D : Data n (tr.p n)) i => (D i).1) ⁻¹' {X | ¬ EdesX (tr.Px n) q X} := rfl
-  rw [h1]
-  refine (Measure.le_map_apply (tr.measurable_proj n).aemeasurable _).trans ?_
-  rw [tr.iidLaw_map_proj n]
-  exact h
-
 end Truth
 
-/-! ## (L4) Window and bridge helpers (the v1.1 corollary `ldes_window`/`ldes_truth` is in `Design/BR.lean`) -/
+/-! ## (L4) Window and bridge helpers (the v1.1 corollary `ldes_window` is in `Design/BR.lean`) -/
 
 section Corollary
 
@@ -640,13 +596,6 @@ lemma qwin_one_le (n p s : ℕ) {A M : ℝ} (hA : 0 ≤ A) (hM : 1 ≤ M) (hp : 
   rw [Ne, Nat.ceil_eq_zero, not_le]
   positivity
 
-lemma log_ge_one {n : ℕ} (hn : 3 ≤ n) : 1 ≤ Real.log n := by
-  have h3 : (3 : ℝ) ≤ n := by exact_mod_cast hn
-  have : 1 < Real.log 3 := by
-    rw [Real.lt_log_iff_exp_lt (by norm_num)]
-    have := Real.exp_one_lt_d9; linarith
-  linarith [Real.log_le_log (by norm_num) h3]
-
 /-- **D-1.1** (`L-DES.md` §2, T-23): for `n ≥ 3`, `q_n(M) ≤ (C_q M + 1) log n`. -/
 lemma qwin_le_log (n p s : ℕ) {A M : ℝ} (hA : 0 ≤ A) (hM : 1 ≤ M) (hn : 3 ≤ n) :
     (qwin n p s A M : ℝ) ≤ (Cq s A * M + 1) * Real.log n := by
@@ -658,8 +607,6 @@ lemma qwin_le_log (n p s : ℕ) {A M : ℝ} (hA : 0 ≤ A) (hM : 1 ≤ M) (hn : 
   nlinarith
 
 variable {tr : TruthSeq} {L : ℝ}
-
-lemma wzs_eq (n : ℕ) (w : Fin (tr.p n) → ℝ) : wzs (tr.Px n) w = tr.wz n w := rfl
 
 lemma Gam_eq (n : ℕ) : Gam (tr.Px n) = Matrix.of (tr.corr n) := rfl
 
@@ -703,7 +650,7 @@ lemma mem_E1D_of_E1 {p n : ℕ} {Px : Measure (Fin p → ℝ)} (hv : ∀ j, 0 < 
   rw [← e, le_div_iff₀ (hv j), div_le_iff₀ (hv j)]
   exact this
 
--- `DesConclusions`, `ldes_window` and `ldes_truth` (L-DES v1.1, with (P⁺) and (iv)′ of BRIDGE Lemma BR) are in
+-- `DesConclusions` and `ldes_window` (L-DES v1.1, with (P⁺) and (iv)′ of BRIDGE Lemma BR) are in
 -- `Design/BR.lean`; the v1.0 versions (old `a:th-bs`, B1(c)) were replaced at LOCK v1.1.
 
 end Corollary

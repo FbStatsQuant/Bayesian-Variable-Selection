@@ -72,11 +72,6 @@ theorem logdiv_antitone {m n : ℕ} (hm : 3 ≤ m) (hmn : m ≤ n) :
   exact Real.log_div_self_antitoneOn (Set.mem_Ici.mpr (he.trans hm'))
     (Set.mem_Ici.mpr (he.trans (hm'.trans hmn'))) hmn'
 
-theorem rN_antitone : ∀ {m n : ℕ}, 3 ≤ m → m ≤ n → rN n ≤ rN m := by
-  intro m n hm hmn
-  unfold rN
-  exact Real.sqrt_le_sqrt (logdiv_antitone hm hmn)
-
 theorem rN_pos {n : ℕ} (hn : 2 ≤ n) : 0 < rN n := by
   unfold rN
   have h1 : (1 : ℝ) < n := by exact_mod_cast (by omega : 1 < n)

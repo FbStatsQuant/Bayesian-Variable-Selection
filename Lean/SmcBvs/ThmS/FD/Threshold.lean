@@ -31,11 +31,6 @@ theorem m_ev_pow (k : ℕ) {η : ℝ} (hη : 0 < η) :
   have hN : (0 : ℝ) < (m : ℝ) - 1 := by linarith
   exact ((div_lt_iff₀ hN).1 hm').le
 
-theorem m_one_le_log {m : ℕ} (h16 : 16 ≤ m) : 1 ≤ Real.log m := by
-  have hm : (16 : ℝ) ≤ m := by exact_mod_cast h16
-  rw [Real.le_log_iff_exp_le (by linarith)]
-  linarith [Real.exp_one_lt_d9]
-
 /-- `3 √(log m/(m−1)) ≤ r`, eventually. -/
 theorem m_ev_sqrt {r : ℝ} (hr : 0 < r) :
     ∀ᶠ m : ℕ in atTop, 16 ≤ m ∧ 3 * Real.sqrt (Real.log m / ((m : ℝ) - 1)) ≤ r := by
@@ -177,7 +172,7 @@ theorem m_eps_le {m : ℕ} (h16 : 16 ≤ m) (hA : 1 ≤ A) (hδ : deltaN s0 A m 
     2 * epsN s0 A m ≤ 1 := by
   have hm16 : (16 : ℝ) ≤ m := by exact_mod_cast h16
   have hN : (0 : ℝ) < (m : ℝ) - 1 := by linarith
-  have hL0 : 0 ≤ Real.log m := (m_one_le_log h16).trans' zero_le_one
+  have hL0 : 0 ≤ Real.log m := (log_ge_one (by omega : 3 ≤ m)).trans' zero_le_one
   have hCA := m_CA_pos hA
   have hCm := m_Cm_pos (s0 := s0) hA
   have hCA' := hCA.ne'
@@ -276,7 +271,7 @@ theorem m_ev_q (hA : 1 ≤ A) (hg0 : 0 < g0) : ∀ᶠ m : ℕ in atTop, qN s0 A 
   obtain ⟨h16, h1⟩ := h1
   rw [pow_one] at h1
   have hm16 : (16 : ℝ) ≤ m := by exact_mod_cast h16
-  have hL0 : 0 ≤ Real.log m := (m_one_le_log h16).trans' zero_le_one
+  have hL0 : 0 ≤ Real.log m := (log_ge_one (by omega : 3 ≤ m)).trans' zero_le_one
   have hin := m_q_alg hK hL0 (Real.exp_pos _).le he hm16 h1
   unfold qN
   have e : Real.exp 1 * CAF A * Real.log m / (4 * ((m : ℝ) + 1)) * (1 + 1 / g0) *

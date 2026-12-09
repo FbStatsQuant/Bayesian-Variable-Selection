@@ -1,4 +1,5 @@
 import SmcBvs.ThmS.FD.Defs
+import SmcBvs.ThmS.Consts
 import SmcBvs.Design.BR
 
 /-!
@@ -12,7 +13,7 @@ BM(`C_β²/16`) (Lemma B.5 (v), (vi)).
 
 Route deviation R1 (allowed by the brief): (E) is taken from Thm 1's event `E₀` (`BR_E`) with `M_E = 2κ̄`, instead
 of Lemma B.4's `M_E = 2s²κ̄/φ²`; Lemma B.4 is not needed.
-(F_λ) uses `gram_floor_one`, a single-set copy of `gram_floor` (`Design/B2.lean`) fed by A7′(a) with `c_ψ := nφ²`.
+(F_λ) uses `gram_floor_one` (`Design/B2.lean`, the single-set form of `gram_floor`) fed by A7′(a) with `c_ψ := nφ²`.
 -/
 
 noncomputable section
@@ -24,101 +25,6 @@ namespace TS
 namespace PD
 
 variable {n p : ℕ}
-
-/-- **B2(a) for one set `T`** (copy of `gram_floor`, `Design/B2.lean`, with the A5 hypothesis only at `T`). -/
-theorem gram_floor_one (m σ : Fin p → ℝ) (Γ : Matrix (Fin p) (Fin p) ℝ) (q : ℕ) (D : Data n p)
-    {cψ : ℝ} (hn : 1 ≤ n) (hcψ : 0 < cψ) (hσ : ∀ j, 0 < σ j) (hΓ : Γ.IsHermitian)
-    (hE1 : E1 σ D) (hE2 : E2 m σ Γ q D) (T : Finset (Fin p)) (hT : T.Nonempty) (hTq : T.card ≤ q)
-    (hA5 : cψ / n ≤ lambdaMin (Γ.submatrix (Subtype.val : T → Fin p) Subtype.val)) :
-    cψ / 4 ≤ lambdaMin ((colSub (Xmat D) T)ᵀ * colSub (Xmat D) T) := by
-  have : Nonempty T := hT.to_subtype
-  rw [le_lambdaMin_iff (isHermitian_gram _)]
-  intro u
-  rw [quad_G]
-  have hnpos : (0 : ℝ) < n := by exact_mod_cast hn
-  have hd0 : ∀ j, 0 < dcol D j := by
-    intro j
-    have h1 : 0 ≤ dcol D j := Real.sqrt_nonneg _
-    have h2 := (hE1 j).1
-    have h3 : 0 < σ j ^ 2 := by have := hσ j; positivity
-    rcases h1.eq_or_lt with h | h
-    · rw [← h] at h2; nlinarith
-    · exact h
-  set ũ : T → ℝ := fun j => σ j / dcol D j * u j with hũ
-  set w : Fin p → ℝ := padVec (Subtype.val : T → Fin p) ũ with hw
-  have hinj : Function.Injective (Subtype.val : T → Fin p) := Subtype.val_injective
-  have hwT : ∀ j, j ∉ T → w j = 0 := fun j hj =>
-    padVec_apply_of_notMem ũ (by rintro ⟨i, hi⟩; exact hj (by rw [← hi]; exact i.2))
-  have hsup : supSize w ≤ q := by
-    unfold supSize
-    refine le_trans (Finset.card_le_card ?_) hTq
-    intro j hj
-    rw [Finset.mem_filter] at hj
-    by_contra hjT
-    exact hj.2 (hwT j hjT)
-  set zbar : Fin p → ℝ := fun j => (∑ i, zrow m σ D i j) / n with hzbar
-  set a : ℝ := -∑ j, w j * zbar j with ha
-  have hrow : ∀ i, (colSub (Xmat D) T *ᵥ u) i = a + ∑ j, w j * zrow m σ D i j := by
-    intro i
-    have e1 : ∑ j, w j * zrow m σ D i j = ∑ k : T, ũ k * zrow m σ D i k :=
-      sum_pad hinj ũ (fun j t => t * zrow m σ D i j) (fun j => by simp)
-    have e2 : ∑ j, w j * zbar j = ∑ k : T, ũ k * zbar k :=
-      sum_pad hinj ũ (fun j t => t * zbar j) (fun j => by simp)
-    rw [e1, ha, e2, ← Finset.sum_neg_distrib]
-    rw [← Finset.sum_add_distrib]
-    simp only [Matrix.mulVec, dotProduct, colSub, Matrix.submatrix_apply, id]
-    refine Finset.sum_congr rfl fun k _ => ?_
-    have hk := hσ k
-    have hdk := hd0 k
-    have h := zrow_sub_mean m σ D hn k hk.ne' i
-    have h' : -(ũ k * zbar k) + ũ k * zrow m σ D i k
-        = ũ k * (zrow m σ D i k - zbar k) := by ring
-    have hX : Xmat D i k = (xcol D k i - xbar D k) / dcol D k := rfl
-    have hmv : (colSub (Xmat D) T *ᵥ u) i = ∑ k : T, Xmat D i k * u k := rfl
-    rw [h', hũ]
-    simp only [hzbar]
-    rw [h]
-    show Xmat D i k * u k = _
-    rw [hX]
-    field_simp
-  have hE := hE2 a w hsup
-  have hsq : (colSub (Xmat D) T *ᵥ u) ⬝ᵥ (colSub (Xmat D) T *ᵥ u)
-      = ∑ i, (a + ∑ j, w j * zrow m σ D i j) ^ 2 := by
-    simp only [dotProduct]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [hrow, sq]
-  rw [hsq]
-  have hA := rayleigh_supp Γ hΓ hT hA5 w hwT
-  have hww : w ⬝ᵥ w = ũ ⬝ᵥ ũ := pad_dot hinj ũ
-  have hratio : (1 / 2) * (u ⬝ᵥ u) ≤ ũ ⬝ᵥ ũ := by
-    simp only [dotProduct]
-    rw [Finset.mul_sum]
-    refine Finset.sum_le_sum fun k _ => ?_
-    have hk := hσ k
-    have hdk := hd0 k
-    have h2 := (hE1 k).2
-    have : ũ k * ũ k = (σ k / dcol D k) ^ 2 * (u k * u k) := by rw [hũ]; ring
-    rw [this]
-    have hq : 1 / 2 ≤ (σ k / dcol D k) ^ 2 := by
-      rw [div_pow, le_div_iff₀ (by positivity)]
-      linarith
-    nlinarith [mul_self_nonneg (u k)]
-  have hmul : (n : ℝ)⁻¹ * (∑ i, (a + ∑ j, w j * zrow m σ D i j) ^ 2) ≥
-      (1 / 2) * (a ^ 2 + w ⬝ᵥ Γ *ᵥ w) := hE
-  have hS : (n : ℝ) / 2 * (a ^ 2 + w ⬝ᵥ Γ *ᵥ w)
-      ≤ ∑ i, (a + ∑ j, w j * zrow m σ D i j) ^ 2 := by
-    have := mul_le_mul_of_nonneg_left hmul hnpos.le
-    rw [mul_inv_cancel_left₀ hnpos.ne'] at this
-    linarith
-  have hwq : cψ / n * (w ⬝ᵥ w) ≤ w ⬝ᵥ Γ *ᵥ w := hA
-  have ha2 : 0 ≤ a ^ 2 := sq_nonneg a
-  have h5 : (n : ℝ) / 2 * (cψ / n * (w ⬝ᵥ w)) = cψ / 2 * (w ⬝ᵥ w) := by field_simp
-  have h6 : cψ / 2 * (w ⬝ᵥ w) ≤ (n : ℝ) / 2 * (w ⬝ᵥ Γ *ᵥ w) := by
-    rw [← h5]; exact mul_le_mul_of_nonneg_left hwq (by positivity)
-  have h7 : cψ / 2 * ((1 / 2) * (u ⬝ᵥ u)) ≤ cψ / 2 * (ũ ⬝ᵥ ũ) :=
-    mul_le_mul_of_nonneg_left hratio (by positivity)
-  rw [hww] at h6
-  nlinarith [h6, h7, hS, ha2, hnpos]
 
 /-! ## Arithmetic -/
 
@@ -237,13 +143,8 @@ theorem design_step {tr : TruthSeq} {P : ∀ n, Measure (Data n (tr.p n))} {s : 
   have hBMj : ∀ Cβ : ℝ, 0 ≤ Cβ → ∀ j, Cβ * tNp n (tr.p n) ≤ φ * tr.beff n j →
       Cβ ^ 2 / 16 * Real.log n / (n * (φ / 2) ^ 2) ≤ thetaVec (DX X) (tr.β n) j ^ 2 := by
     intro Cβ hCβ j hj
-    have hpR : (1 : ℝ) ≤ tr.p n := by exact_mod_cast (by omega : 1 ≤ tr.p n)
-    have hsn : 0 < Real.sqrt n := Real.sqrt_pos.2 hnR
-    have hlp : Real.log ((tr.p n : ℝ) * Real.sqrt n) = Real.log (tr.p n) + Real.log n / 2 := by
-      rw [Real.log_mul (by positivity) hsn.ne', Real.log_sqrt hnR.le]
-    have hlogp : 0 ≤ Real.log (tr.p n : ℝ) := Real.log_nonneg hpR
-    have hT0 : 0 ≤ Real.log ((tr.p n : ℝ) * Real.sqrt n) / n := by
-      rw [hlp]; positivity
+    have h12 := half_log_le_log_p_sqrt (n := n) (p := tr.p n) hn1 (by omega)
+    have hT0 : 0 ≤ Real.log ((tr.p n : ℝ) * Real.sqrt n) / n := div_nonneg (by linarith) hnR.le
     have ht2 : tNp n (tr.p n) ^ 2 = Real.log ((tr.p n : ℝ) * Real.sqrt n) / n := by
       unfold tNp; rw [Real.sq_sqrt hT0]
     have ht0 : 0 ≤ tNp n (tr.p n) := Real.sqrt_nonneg _
@@ -259,7 +160,7 @@ theorem design_step {tr : TruthSeq} {P : ∀ n, Measure (Data n (tr.p n))} {s : 
     have k2 : Cβ ^ 2 * Real.log ((tr.p n : ℝ) * Real.sqrt n) ≤ φ ^ 2 * tr.beff n j ^ 2 * n := by
       rw [← k1]; exact mul_le_mul_of_nonneg_right hsq hnR.le
     have k3 : Cβ ^ 2 * Real.log n ≤ 2 * (Cβ ^ 2 * Real.log ((tr.p n : ℝ) * Real.sqrt n)) := by
-      rw [hlp]; nlinarith [sq_nonneg Cβ]
+      nlinarith [mul_le_mul_of_nonneg_left h12 (sq_nonneg Cβ)]
     have k4 : φ ^ 2 * tr.beff n j ^ 2 * n ≤ 2 * thetaVec (DX X) (tr.β n) j ^ 2 * (φ ^ 2 * n) := by
       nlinarith [mul_pos hφ2 hnR]
     nlinarith
