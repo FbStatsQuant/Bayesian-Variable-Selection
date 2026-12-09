@@ -10,8 +10,11 @@ part is finished. Status line per part at its head.
 | B1 | `tex/T1_core.tex` against A0d l.18–25, 48–73 and A0i l.141–160, 402–683 | **PASS WITH FIXES** (1 small required fix, 1 optional, notes stale on one label; a port condition) |
 | B2 | `tex/T1_thm1.tex` against `A1_thm1.tex` l.1–455, `A0f_proof_D.tex`, THM1.md Part A | **PASS WITH FIXES** (1 small required fix; the theorem, notes 3, 5, 8 and Cor 2(i) follow as signed) |
 | B3 | `tex/T1_contraction.tex` against A0d l.123–158, A0i l.684–813; `T1_alt_E2.tex` | **PASS** (1 optional clarification); alternate paragraph: mathematics CORRECT, its list needs 2 corrections |
-| B4 | `tex/T1_design.tex` | pending |
-| B5 | `tex/T1_scale_hell.tex` | pending |
+| B4 | `tex/T1_design.tex` against A0d l.75–122, A0i l.18–48, 203–401, A0c l.292–315, A0e l.1–89 | **PASS WITH FIXES** (1 required fix: a false inequality sign at l.98; 1 optional) |
+| B5 | `tex/T1_scale_hell.tex` against A0c l.128–291 | **PASS** (1 recommended one-clause addition) |
+
+No unit fails. Required fixes, all one line each: B1-F1 (`T1_core.tex` l.103–104), B2-F1 (`T1_thm1.tex` l.96–97),
+B4-F1 (`T1_design.tex` l.98). Everything else is optional or a note for the port.
 
 ---
 

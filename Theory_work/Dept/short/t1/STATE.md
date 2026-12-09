@@ -164,6 +164,13 @@ Team context: `TEAM_BRIEF.md` (§8 = HQ orders of 2026-12-08).
   (misspec removal + T2's cut) must build with 0 undefined references BEFORE D5 starts (HQ's condition; T1 or T2 runs
   it and records the SHA).** T1's port agent rebases on T2's cut and builds the whole paper, so its phase-2 build is
   that record if T2 has not already made one; D5 does not start before it.
+- **HQ ACCEPTED THE NOTATION SEAM (about 00:35 CST).** The port goes in the working proofs' notation with a bridge
+  paragraph. Conditions: (1) the non-author Fable check at CP-B also reads the bridge paragraph; (2) the symbol
+  dictionary is COMPLETE for every legacy symbol Theorem 1's text touches; (3) **D5 is a REQUIRED follow-up**; CP-B,
+  and the paper version the owner sees in the morning, state plainly that the seam is open until D5 lands. Bridge
+  paragraph: TR1 writes `tex_wp/T1_bridge.tex` (+ notes with a mechanical completeness check); it is placed in the
+  "Conventions and notation" subsubsection of the new §A.2 by the port; F2 (who wrote none of it) reads it with the
+  transliteration check; F3 reads it in the port check if time allows.
 - **After the writers report:** (1) lead reads each unit; (2) the non-author Fable (F3, thread ...8e22a959..., Claude
   Work) checks every unit against the frozen text and K5–K11 on their merits; (3) Astra reviews correctness and
   clarity; (4) compile all units with `tex/measure.py`, measure pages; (5) `THM1_SHORT.md`: statement verbatim,
