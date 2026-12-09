@@ -1,0 +1,263 @@
+% A0t_tools.tex -- tools for the exact posterior and for the design rows: one copy, shared by the proofs of the
+% results of Section 4. Written by Team T2 from the short proof of Theorem 2 (THM2_SHORT.md v1.1): standing notation,
+% Lemmas A.1--A.6 (algebra of the posterior), Lemma C.1 (chi-square facts), Lemmas B.1--B.3 (concentration of the rows).
+% Labels A2:*; item letters as cited by the other proofs.
+\subsubsection{Tools for the exact posterior and for the design rows}\label{sec:B-posttools}
+
+This section is self-contained. Its notation is fixed in the next paragraph and is the notation of
+Section~\ref{app:thm2}; it does not use the notation of Sections~\ref{sec:B-notation}--\ref{sec:B-cited-proofs}.
+
+\textbf{Standing notation.} $C:=I_n-\mathbf 1\mathbf 1^\top/n$. For a data set $(X^r,y^r)$ with a defined posterior: $p_{\rm ret}$
+is the number of predictors that are not constant in the sample; $\hat s_j^2:=\|Cx^r_j\|^2/(n-1)$;
+$D_x:=\operatorname{diag}(\hat s_j)$ over the retained predictors; $X:=CX^rD_x^{-1}$ (retained columns; centred,
+$\|x_j\|^2=n-1$); $s_y^2:=\|Cy^r\|^2/(n-1)>0$; $\tilde y:=Cy^r/s_y$. $K:=\min(p_{\rm ret},\lfloor n/2\rfloor)$,
+$\Omega:=\{S\subseteq[p_{\rm ret}]:|S|\le K\}$. For $S\subseteq[p_{\rm ret}]$: $G_S:=X_S^\top X_S$, $H_S:=(n+1)G_S+I$,
+$D_S:=\det H_S/\det(G_S+I)$ ($D_\emptyset:=1$), $Q_S:=\tilde y^\top\tilde y-n\,\tilde y^\top X_SH_S^{-1}X_S^\top\tilde y$
+($Q_\emptyset:=\tilde y^\top\tilde y$). $a_0=b_0=0.01$, $\nu:=a_0+n/2$. $w(k):=\tfrac12\big/\binom{2p_{\rm ret}-1}{k}$ for
+$0\le k\le p_{\rm ret}$. $N:=n-1$. In Lemmas~\ref{A2:slab}--\ref{A2:summaries}, $p$ stands for $p_{\rm ret}$. Throughout $n\ge3$.
+
+\paragraph{Algebra of the posterior.}\label{A2:partA}
+
+\begin{lemma}[slab integral]\label{A2:slab}
+Let $a\ge1$, $k\ge0$, $\mathsf A\in\mathbb R^{a\times k}$, $Y\in\mathbb R^a$, $v>0$, and put
+$G=\mathsf A^\top\mathsf A$, $H=(n+1)G+I_k$, $D=\det H/\det(G+I_k)$, $Q=Y^\top Y-n\,Y^\top\mathsf AH^{-1}\mathsf A^\top Y$. Then
+\[\begin{gathered}\int_{\mathbb R^k}N_a(Y;\mathsf A\theta,vI_a)\,N_k\big(\theta;0,nv(G+I)^{-1}\big)\,d\theta=(2\pi v)^{-a/2}D^{-1/2}e^{-Q/(2v)},\\
+Q=\min_\theta\Big\{\|Y-\mathsf A\theta\|^2+\tfrac1n\theta^\top(G+I)\theta\Big\}\ge0 .\end{gathered}\]
+(For $k=0$: the integral is the first factor, $D=1$, $Q=Y^\top Y$.)
+
+\end{lemma}
+
+\begin{proof}
+Let $k\ge1$. The exponent of the integrand is $-J(\theta)/(2v)$ with
+$J(\theta)=\|Y-\mathsf A\theta\|^2+\tfrac1n\theta^\top(G+I)\theta=Y^\top Y-2\theta^\top\mathsf A^\top Y+\tfrac1n\theta^\top H\theta$, because
+$G+\tfrac1n(G+I)=\tfrac1nH$. With $m:=nH^{-1}\mathsf A^\top Y$, completing the square gives
+$J(\theta)=(\theta-m)^\top\tfrac Hn(\theta-m)+Y^\top Y-m^\top\tfrac Hnm=(\theta-m)^\top\tfrac Hn(\theta-m)+Q$. This is the minimum
+formula. The constant in front of $e^{-J/(2v)}$ is $(2\pi v)^{-a/2}(2\pi)^{-k/2}\det(nv(G+I)^{-1})^{-1/2}$, and
+$\int e^{-(\theta-m)^\top H(\theta-m)/(2nv)}d\theta=(2\pi)^{k/2}\det(nvH^{-1})^{1/2}$. The determinants multiply to
+$\{(nv)^{-k}\det(G+I)\}^{1/2}\{(nv)^k/\det H\}^{1/2}=D^{-1/2}$.
+
+\end{proof}
+
+\begin{lemma}[closed form of the posterior]\label{A2:closedform}
+For every data set with a defined posterior, the marginal
+posterior of $S$ in the working model of Section~\ref{sec:model} is
+\[\Pi(S\mid D_n)=\frac{\ell_0(S)}{\sum_{T\in\Omega}\ell_0(T)},\qquad\ell_0(S):=w(|S|)\,D_S^{-1/2}\,(2b_0+Q_S)^{-\nu}\qquad(S\in\Omega).\]
+
+\end{lemma}
+
+\begin{proof}
+The marginal likelihood of $S$ is
+\[m(S)=\iint N_n(\tilde y;X_S\beta,\sigma^2I_n)N(\beta;0,n\sigma^2(G_S+I)^{-1})\,\mathrm{IG}(\sigma^2;a_0,b_0)\,d\beta\,d\sigma^2\]. By Tonelli and
+Lemma~\ref{A2:slab} ($a=n$, $\mathsf A=X_S$, $Y=\tilde y$, $v=\sigma^2$) the inner integral is
+$(2\pi\sigma^2)^{-n/2}D_S^{-1/2}e^{-Q_S/(2\sigma^2)}$. Since $\int_0^\infty v^{-\mathfrak a-1}e^{-\mathfrak b/v}dv=\Gamma(\mathfrak a)\mathfrak b^{-\mathfrak a}$
+(substitute $t=\mathfrak b/v$), with $\mathfrak a=a_0+n/2=\nu$ and $\mathfrak b=b_0+Q_S/2>0$,
+$m(S)=(2\pi)^{-n/2}\frac{b_0^{a_0}}{\Gamma(a_0)}\Gamma(\nu)D_S^{-1/2}(b_0+Q_S/2)^{-\nu}$, which is a factor free of $S$ times
+$D_S^{-1/2}(2b_0+Q_S)^{-\nu}$. The prior of Section~\ref{sec:model} is proportional to $1/\binom{2p_{\rm ret}-1}{|S|}=2w(|S|)$ on $\Omega$. Bayes'
+formula gives the claim.
+
+\end{proof}
+
+The two descriptions of the prior in Section~\ref{sec:model} agree:
+$\int_0^1\theta^k(1-\theta)^{p-k}\,p(1-\theta)^{p-1}d\theta=p\,\frac{k!\,(2p-k-1)!}{(2p)!}=\tfrac12\big/\binom{2p-1}{k}$.
+
+\begin{lemma}[invariance]\label{A2:invariance}
+$\Pi(\cdot\mid D_n)$ depends on the data only through $(X,\tilde y)$. It is unchanged (i) when
+$y^r$ is replaced by $(y^r-a\mathbf 1)/\sigma$, $a\in\mathbb R$, $\sigma>0$; (ii) when $X^r$ is replaced by any raw design with the
+same standardised retained matrix, for example by $X$ itself.
+
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{A2:closedform} only $X$, $\tilde y$, $n$ and $p_{\rm ret}$ enter. (i) $C(y^r-a\mathbf 1)/\sigma=Cy^r/\sigma$ and the sample
+standard deviation becomes $s_y/\sigma$, so $\tilde y$ is unchanged. (ii) $X$ is centred with $\|x_j\|^2=n-1$, so $CX=X$ and
+its sample standard deviations are 1: standardising $X$ returns $X$.
+
+\end{proof}
+
+\begin{lemma}[smoother and determinant]\label{A2:smoother}
+In the setting of Lemma~\ref{A2:slab} let $h(\lambda):=\frac{n\lambda}{(n+1)\lambda+1}$,
+$f(\lambda):=\frac{(n+1)\lambda+1}{\lambda+1}$, $\mathsf M:=n\mathsf AH^{-1}\mathsf A^\top$, and let $P_{\mathsf A}$ be the orthogonal
+projection onto the column space of $\mathsf A$.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item[(a)] $\mathsf M=h(\mathsf A\mathsf A^\top)$ and $Q=Y^\top(I-\mathsf M)Y$.
+\item[(b)] $0\preceq\mathsf M\preceq\frac n{n+1}P_{\mathsf A}$.
+\item[(c)] If $k\ge1$ and $\lambda_{\min}(G)\ge g>0$, then $\mathsf M\succeq\frac n{n+1}\big(1-\frac1{(n+1)g}\big)P_{\mathsf A}$.
+\item[(d)] If $\mathsf A'$ is $\mathsf A$ with columns adjoined, then $\mathsf M_{\mathsf A}\preceq\mathsf M_{\mathsf A'}$, hence $Q_{\mathsf A'}\le Q_{\mathsf A}$.
+\item[(e)] $D=\prod_{i\le k}f(\lambda_i(G))$, so $1\le D\le(n+1)^k$. If $\mathsf A'$ is $\mathsf A$ with $j\ge1$ columns adjoined, with determinant
+ratio $D'$: $1\le D'/D\le(n+1)^j$; and if $\lambda_{\min}(\mathsf A'^\top\mathsf A')\ge g>0$, then $D'/D\ge f(g)^j\ge\big[(n+1)(1+1/g)^{-1}\big]^j$.
+\item[] For $\mathsf A=X_S$, $Y=\tilde y$: $Q_S=\tilde y^\top(I-\mathsf M_S)\tilde y\ge0$; (d), (e) apply to $S\subseteq T$ ($\mathsf A'=X_T$, $j=|T|-|S|$).
+For $S\subseteq T$: $Q_T\le Q_S$ and $1\le D_T/D_S\le(n+1)^{|T|-|S|}$ (with equality when $T=S$).
+\end{itemize}
+
+\end{lemma}
+
+\begin{proof}
+(a) $\mathsf A((n+1)\mathsf A^\top\mathsf A+I)=((n+1)\mathsf A\mathsf A^\top+I)\mathsf A$, so
+$\mathsf AH^{-1}=((n+1)\mathsf A\mathsf A^\top+I)^{-1}\mathsf A$ and $\mathsf M=n((n+1)\mathsf A\mathsf A^\top+I)^{-1}\mathsf A\mathsf A^\top=h(\mathsf A\mathsf A^\top)$.
+\par (b) $h$ is increasing, $h(0)=0$, $h<\frac n{n+1}$; the eigenvectors of $\mathsf A\mathsf A^\top$ with nonzero eigenvalue span the
+column space, and $\mathsf M$ vanishes on its orthogonal complement. (c) The nonzero eigenvalues of $\mathsf A\mathsf A^\top$ are
+those of $G$, all $\ge g$, and $h(\lambda)=\frac n{n+1}\big(1-\frac1{(n+1)\lambda+1}\big)\ge\frac n{n+1}\big(1-\frac1{(n+1)g}\big)$ for
+$\lambda\ge g$. (d) $h(B)=\frac n{n+1}(I-((n+1)B+I)^{-1})$, and inversion reverses the Loewner order, so $0\preceq B_1\preceq B_2$
+gives $h(B_1)\preceq h(B_2)$; apply it to $\mathsf A\mathsf A^\top\preceq\mathsf A'\mathsf A'^\top$ and use (a). (e) $H$ and $G+I$ are
+polynomials in $G$, so $D=\prod_if(\lambda_i(G))$; $f$ is increasing with $f(0)=1$ and $f<n+1$. Order eigenvalues
+increasingly and write $G'=\mathsf A'^\top\mathsf A'$. $G$ is a principal submatrix of $G'$, so by Cauchy interlacing
+$\lambda_i(G')\le\lambda_i(G)\le\lambda_{i+j}(G')$ for $i\le k$. Hence
+$\prod_{i\le k}f(\lambda_i(G'))\le D\le\prod_{i\le k}f(\lambda_{i+j}(G'))$. Dividing $D'=\prod_{i\le k+j}f(\lambda_i(G'))$ by the lower
+bound gives $D'/D\le\prod_{i>k}f(\lambda_i(G'))\le(n+1)^j$; dividing by the upper bound gives $D'/D\ge\prod_{i\le j}f(\lambda_i(G'))$,
+which is at least 1, and at least $f(g)^j$ under the floor; and $f(g)\ge(n+1)g/(g+1)$.
+
+\end{proof}
+
+\begin{lemma}[prior weights and the size cutoff]\label{A2:weights}
+Let $p\ge2$. For $0\le k\le p-1$, $w(k+1)/w(k)=(k+1)/(2p-1-k)$. Hence:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item[(a)] $w(k)/w(k')\le(2p)^{k'-k}$ for $0\le k<k'\le p$.
+\item[(b)] With $q_k:=\binom pkw(k)$: $q_{k+1}/q_k=\frac{p-k}{2p-1-k}\le\frac12$ for $1\le k\le p-1$.
+\item[(c)] For $s_0\ge0$, $j\ge1$, $s_0+j\le p$: $\binom{p-s_0}j\frac{w(s_0+j)}{w(s_0)}\le2\binom{s_0+j}j2^{-j}\le2(j+1)^{s_0}2^{-j}$.
+\item[(d)] Let $1\le s_0\le K=\min(p,\lfloor n/2\rfloor)$, $R_m:=\sum_{k=m+1}^Kq_k/w(s_0)$ (empty sum $=0$) and
+$m^\sharp_n:=\min\{m\ge s_0:\ R_m\le n^{-(s_0+2)/2}\}$. Then
+\[s_0\le m^\sharp_n\le\min\Big\{K,\ s_0+\Big\lceil\frac{\log\binom p{s_0}+\frac{s_0+2}2\log n}{\log2}\Big\rceil\Big\}.\]
+$m^\sharp_n$ is a function of $(n,p,s_0)$ only. If moreover $p\le n^A$ with $A\ge1$, then
+$m^\sharp_n+s_0\le C_m\log n$, where $C_m:=2s_0+1+\frac{s_0A+(s_0+2)/2}{\log2}$.
+\end{itemize}
+
+\end{lemma}
+
+\begin{proof}
+$w(k)=\frac12k!(2p-1-k)!/(2p-1)!$ gives the ratio. (a) $w(k)/w(k+1)=(2p-1-k)/(k+1)\le2p$. (b) multiply the ratio by
+$\binom p{k+1}/\binom pk=(p-k)/(k+1)$; $2(p-k)\le2p-1-k$ iff $k\ge1$. (c) Both factors are products over $i=0,\dots,j-1$:
+$\binom{p-s_0}j\frac{w(s_0+j)}{w(s_0)}=\prod_i\frac{p-s_0-i}{i+1}\cdot\frac{s_0+i+1}{2p-s_0-i-1}=\binom{s_0+j}j\prod_i\frac{p-s_0-i}{2p-s_0-i-1}$.
+Each factor of the last product is $\le\frac12$ when $s_0+i\ge1$; the only other case is $s_0=i=0$, where it is
+$p/(2p-1)\le1$. And $\binom{s_0+j}j=\prod_{i=1}^{s_0}\frac{j+i}i\le(j+1)^{s_0}$. (d) $R_K=0$, so $m^\sharp_n\le K$. For
+$m\ge s_0$, (b) and $q_{s_0}/w(s_0)=\binom p{s_0}$ give $q_k/w(s_0)\le\binom p{s_0}2^{-(k-s_0)}$ for $k>s_0$, so
+$R_m\le\binom p{s_0}2^{-(m-s_0)}$. Let
+$\tilde m:=s_0+\big\lceil\big(\log\binom p{s_0}+\frac{s_0+2}2\log n\big)/\log2\big\rceil$ (not clipped at $K$). If $\tilde m\le K$, then
+$2^{-(\tilde m-s_0)}\le\binom p{s_0}^{-1}n^{-(s_0+2)/2}$, so $R_{\tilde m}\le n^{-(s_0+2)/2}$; if $\tilde m>K$, use $R_K=0$. Last claim:
+$\lceil u\rceil\le u+1$, $\log\binom p{s_0}\le s_0A\log n$ and $1\le\log n$ give $m^\sharp_n+s_0\le2s_0+1+(C_m-2s_0-1)\log n\le C_m\log n$.
+
+\end{proof}
+
+\begin{lemma}[posterior summaries]\label{A2:summaries}
+Let $\pi$ be a probability on $2^{[p]}$, $S_0\subseteq[p]$, $\delta:=1-\pi(S_0)$,
+$\mathrm{PIP}_j:=\pi(\{S:j\in S\})$, $\mathrm{MPM}:=\{j:\mathrm{PIP}_j>\frac12\}$, and HPM any maximiser of $\pi$. (For a data set with a defined
+posterior it applies to $\Pi(\cdot\mid D_n)$ extended by zero to $2^{[p]}$ (raw $p$): no mass on sets with a dropped predictor or larger than $K$.)
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item $|\pi(B)-\mathbf 1\{S_0\in B\}|\le\delta$ for every $B\subseteq2^{[p]}$; in particular $\max_{j\le p}|\mathrm{PIP}_j-\mathbf 1\{j\in S_0\}|\le\delta$.
+\item If $\pi(S_0)>\frac12$, then $S_0$ is the unique maximiser of $\pi$ and $\mathrm{MPM}=S_0$.
+\item For $J\subseteq S_0$ and $j\in J$: $1-\mathrm{PIP}_j\le\pi(\{S:S\not\supseteq J\})$.
+\end{enumerate}
+
+\end{lemma}
+
+\begin{proof}
+1. $\pi(B)-\mathbf 1\{S_0\in B\}=\sum_{S\ne S_0}\pi(S)(\mathbf 1\{S\in B\}-\mathbf 1\{S_0\in B\})$ and each bracket is in $[-1,1]$;
+take $B=\{S:j\in S\}$. 2. For $S\ne S_0$, $\pi(S)\le\delta<\frac12<\pi(S_0)$; by 1, $\mathrm{PIP}_j\ge1-\delta>\frac12$ for
+$j\in S_0$ and $\mathrm{PIP}_j\le\delta<\frac12$ for $j\notin S_0$. 3. $\{S:j\notin S\}\subseteq\{S:S\not\supseteq J\}$.
+
+\end{proof}
+\paragraph{Chi-square facts.}
+\begin{lemma}[chi-square facts]\label{A2:chisq}
+Let $\chi^2_d$ be chi-square with an integer $d\ge1$ degrees of freedom.
+\par (a) For $x>0$: $P(\chi^2_d\ge d+2\sqrt{dx}+2x)\le e^{-x}$, $P(\chi^2_d\le d-2\sqrt{dx})\le e^{-x}$, and
+$d+2\sqrt{dx}+2x\le2d+3x$; if $d\le d'$ are integers then $P(\chi^2_d\ge t)\le P(\chi^2_{d'}\ge t)$.
+\par (b) For $\tau>0$: $E[e^{\chi^2_d/2}\mathbf 1\{\chi^2_d\le\tau\}]=\frac{(\tau/2)^{d/2}}{\Gamma(d/2+1)}\le(e\tau/d)^{d/2}$.
+
+\end{lemma}
+
+\begin{proof}
+(a) $\chi^2_d$ is the sum of the squares of $d$ independent standard normal variables, so the two tail bounds
+are inequalities (4.3) and (4.4) of \citet[\S4.1, p.~1325]{LaurentMassart2000}, with $D=d$.
+$2\sqrt{dx}\le d+x$. $\chi^2_{d'}$ is $\chi^2_d$ plus an independent nonnegative variable. (b) The density is
+$x^{d/2-1}e^{-x/2}/(2^{d/2}\Gamma(d/2))$, so the truncated moment is $\tau^{d/2}/(2^{d/2}\frac d2\Gamma(\frac d2))$; and
+$\Gamma(z+1)\ge\int_z^\infty t^ze^{-t}dt\ge z^ze^{-z}$.
+
+\end{proof}
+\paragraph{Concentration of the design rows.}
+In Lemmas~\ref{A2:sampvar} and~\ref{A2:isometry} and in Part B of Section~\ref{app:thm2} the rows $x_1,\dots,x_n$ are i.i.d. copies of $x\in\mathbb R^p$ with $\operatorname{Var}(x_j)\in(0,\infty)$ for every
+$j$ (first clause of A4), $\zeta_j=(x_j-Ex_j)/\operatorname{sd}(x_j)$, $\zeta_i$ is the standardised $i$-th row,
+$\Gamma:=\operatorname{Corr}(x)=E\zeta\zeta^\top$, and $\Gamma_T$ is its block on $T$. Constants: $c_1:=1/576$, $c_2:=10^{-5}$.
+
+\begin{lemma}[scalar facts]\label{A2:scalar}
+Let $Y$ be real with $Ee^{\lambda Y}\le e^{\kappa^2\lambda^2/2}$ for all $\lambda\in\mathbb R$ ($\kappa>0$).
+\par (i) $P(|Y|>t)\le2e^{-t^2/(2\kappa^2)}$ for $t\ge0$. (ii) $EY^{2k}\le2\,k!\,(2\kappa^2)^k$ for every integer $k\ge1$.
+\par (iii) $EY^2\le\kappa^2$. (iv) If moreover $EZ^2=1$ and $Ee^{\lambda Z}\le e^{K^2\lambda^2/2}$ for all $\lambda$, then $K\ge1$,
+$Ee^{\lambda(Z^2-1)}\le e^{16\lambda^2K^4}$ for $0\le\lambda\le1/(4K^2)$, and $Ee^{-\mu(Z^2-1)}\le e^{8\mu^2K^4}$ for $\mu\ge0$.
+
+\end{lemma}
+
+\begin{proof}
+(i) $P(Y>t)\le e^{-\lambda t+\kappa^2\lambda^2/2}$ for $\lambda>0$; take $\lambda=t/\kappa^2$; the same for $-Y$.
+\par (ii) By Tonelli and (i), $EY^{2k}=\int_0^\infty2kt^{2k-1}P(|Y|>t)dt\le4k\int_0^\infty t^{2k-1}e^{-t^2/(2\kappa^2)}dt=4k\cdot\tfrac12(2\kappa^2)^k\Gamma(k)=2\,k!\,(2\kappa^2)^k$.
+\par (iii) $\cosh u\ge1+u^2/2$, so $1+\lambda^2EY^2/2\le E\cosh(\lambda Y)\le e^{\kappa^2\lambda^2/2}$; divide by $\lambda^2$ and let
+$\lambda\to0$. (iv) $K\ge1$ by (iii). By monotone convergence and (ii), for $2\lambda K^2\le\frac12$:
+$Ee^{\lambda Z^2}=1+\lambda+\sum_{k\ge2}\lambda^kEZ^{2k}/k!\le1+\lambda+2\sum_{k\ge2}(2\lambda K^2)^k\le1+\lambda+16\lambda^2K^4\le e^{\lambda+16\lambda^2K^4}$.
+For the other side, $e^{-u}\le1-u+u^2/2$ for $u\ge0$ and $EZ^4\le16K^4$ by (ii), so
+$Ee^{-\mu Z^2}\le1-\mu+8\mu^2K^4\le e^{-\mu+8\mu^2K^4}$. 
+
+\end{proof}
+
+\begin{lemma}[sample variances]\label{A2:sampvar}
+Suppose $Ee^{\lambda\zeta_j}\le e^{L^2\lambda^2/2}$ for every $j\le p$ and $\lambda\in\mathbb R$
+(A4 on single predictors). Let $\mathcal E_1:=\{\tfrac12\le\hat s_j^2/\operatorname{Var}(x_j)\le2\ \text{for every }j\le p\}$. Then
+$L\ge1$ and, for $n\ge3$, $P(\mathcal E_1^c)\le4p\,e^{-c_1n/L^4}$. On $\mathcal E_1$ no predictor is constant in the sample, so
+$p_{\rm ret}=p$, and $\hat s_j\beta^*_j\ne0$ iff $\beta^*_j\ne0$.
+
+\end{lemma}
+
+\begin{proof}
+Fix $j$, write $Z_i:=\zeta_{ij}$ (i.i.d., $EZ^2=1$), $W:=n^{-1}\sum_iZ_i^2$, $\bar Z:=n^{-1}\sum_iZ_i$. Then
+$\hat s_j^2/\operatorname{Var}(x_j)=\frac n{n-1}(W-\bar Z^2)$. By Lemma~\ref{A2:scalar}(iv) and Chernoff's bound: with $\mu=1/(64L^4)$,
+$P(W\le\tfrac34)\le\exp(-\mu n/4+8n\mu^2L^4)=e^{-n/(512L^4)}$; with $\lambda=1/(96L^4)\le1/(4L^2)$,
+$P(W\ge\tfrac43)\le\exp(-\lambda n/3+16n\lambda^2L^4)=e^{-n/(576L^4)}$. Also $Ee^{\lambda\bar Z}\le e^{L^2\lambda^2/(2n)}$, so by
+Lemma~\ref{A2:scalar}(i), $P(|\bar Z|\ge\tfrac12)\le2e^{-n/(8L^2)}\le2e^{-n/(8L^4)}$. Off these three events,
+$n(W-\bar Z^2)\ge n(\tfrac34-\tfrac14)\ge(n-1)/2$ and $n(W-\bar Z^2)\le\tfrac43n\le2(n-1)$ (as $n\ge3$). So the two-sided bound for
+$j$ fails with probability at most $4e^{-n/(576L^4)}$; sum over $j$. On $\mathcal E_1$, $\hat s_j>0$ for all $j$. 
+
+\end{proof}
+
+\begin{lemma}[lower isometry on sparse directions]\label{A2:isometry}
+Let $q\ge1$ be an integer, $q':=\min(q,p)$, and suppose
+$Ee^{\lambda u^\top\zeta}\le\exp\{L^2\lambda^2\operatorname{Var}(u^\top\zeta)/2\}$ for every $\lambda$ and every $u\in\mathbb R^p$ with at most
+$q$ nonzero entries (A4 on sets of at most $q$ predictors). Let
+\[\mathcal E_2(q):=\Big\{n^{-1}\sum_i(a+u^\top\zeta_i)^2\ge\tfrac12\big(a^2+\operatorname{Var}(u^\top\zeta)\big)\ \ \forall a\in\mathbb R,\ \forall u\text{ with at most }q\text{ nonzero entries}\Big\}.\]
+If $q'\log(ep/q')\le c_2n/L^4$, then $P(\mathcal E_2(q)^c)\le e^{-c_2n/L^4}$. $\mathcal E_2(q)$ is measurable.
+
+\end{lemma}
+
+\begin{proof}
+\emph{Reduction.} $L\ge1$ (Lemma~\ref{A2:scalar}(iii) with $Y=\zeta_1$). Every admissible $u$ has support inside some $T$ with
+$|T|=q'$. Fix $T$; put $w:=(1,\zeta_T^\top)^\top$, $w_i:=(1,\zeta_{i,T}^\top)^\top$, $v:=(a,u_T^\top)^\top$. Then
+$a+u^\top\zeta=v^\top w$, $E(v^\top w)^2=a^2+\operatorname{Var}(u^\top\zeta)=v^\top\Gamma^wv$ with
+$\Gamma^w:=Eww^\top=\operatorname{diag}(1,\Gamma_T)$, and $n^{-1}\sum_i(a+u^\top\zeta_i)^2=v^\top\hat Wv$ with
+$\hat W:=n^{-1}\sum_iw_iw_i^\top$. So $\mathcal E_2(q)=\bigcap_{|T|=q'}\{\hat W_T-\tfrac12\Gamma^w_T\succeq0\}$, a finite intersection
+of closed conditions on the sample; this is the measurability. Let $R$ be the range of $\Gamma^w$, of dimension
+$r\in[1,1+q']$, and $\mathcal N$ its kernel. For $v\in\mathcal N$, $E(v^\top w)^2=0$, so almost surely $v^\top w_i=0$ for all $i$
+and all $v$ in a basis of $\mathcal N$, hence $\hat Wv=0$ on $\mathcal N$. On that almost sure event, writing
+$v=v_R+v_{\mathcal N}$ and $\xi:=(\Gamma^w)^{1/2}v_R\in R$: $v^\top\hat Wv=\xi^\top B\xi$ and $v^\top\Gamma^wv=\|\xi\|^2$, where
+$B:=(\Gamma^w)^{+1/2}\hat W(\Gamma^w)^{+1/2}$ (Moore–Penrose root). So it suffices that $\xi^\top B\xi\ge\frac12$ for all unit
+$\xi\in R$.
+
+\emph{One direction.} Let $\xi_0\in R$ be a unit vector and $v_0:=(\Gamma^w)^{+1/2}\xi_0=(a,u_T^\top)^\top$. Then
+$a^2+\sigma^2=1$ with $\sigma^2:=\operatorname{Var}(u_T^\top\zeta_T)$, and $\xi_0^\top B\xi_0=n^{-1}\sum_iX_i^2$ with
+$X_i:=a+Y_i$, $Y_i:=u_T^\top\zeta_{i,T}$ i.i.d., $EY=0$, $EX^2=1$. By the hypothesis and Lemma~\ref{A2:scalar}(ii) (with
+$\kappa^2=L^2\sigma^2$; $Y=0$ a.s. if $\sigma=0$), $EY^{2k}\le2\,k!\,(2L^2\sigma^2)^k$. With
+$(a+y)^{2k}\le2^{2k-1}(a^{2k}+y^{2k})$, $a^4+16L^4\sigma^4\le16L^4(a^2+\sigma^2)=16L^4$: $EX^4\le128L^4$, and
+$EX^{2k}/k!\le\frac32(8L^2)^k$ for $k\ge2$. Lower tail: $Ee^{-\mu X^2}\le1-\mu+64\mu^2L^4\le e^{-\mu+64\mu^2L^4}$; Chernoff with
+$\mu=1/(640L^4)$ gives $P(n^{-1}\sum X_i^2\le\tfrac45)\le e^{-n/(6400L^4)}$. Upper tail: for $0\le\lambda\le1/(16L^2)$,
+$Ee^{\lambda X^2}\le1+\lambda+\frac32\frac{(8\lambda L^2)^2}{1-8\lambda L^2}\le e^{\lambda+192\lambda^2L^4}$; Chernoff with
+$\lambda=1/(384L^4)$ gives $P(n^{-1}\sum X_i^2\ge2)\le e^{-n/(768L^4)}$. So
+$P(\xi_0^\top B\xi_0\notin[\tfrac45,2])\le2e^{-n/(6400L^4)}$.
+
+\emph{Net.} Let $\mathcal N_T$ be a maximal set of unit vectors of $R$ at pairwise distance $>\frac1{10}$. The balls of radius
+$\frac1{20}$ around its points are disjoint and lie in the ball of radius $\frac{21}{20}$ of $R$, so
+$|\mathcal N_T|\le21^r\le21^{1+q'}$, and every unit $\xi\in R$ is within $\frac1{10}$ of $\mathcal N_T$. Suppose
+$\xi_0^\top B\xi_0\in[\frac45,2]$ for all $\xi_0\in\mathcal N_T$. With the seminorm $\|\xi\|_B:=(\xi^\top B\xi)^{1/2}$ and
+$\beta:=\sup\{\|\xi\|_B:\xi\in R,\|\xi\|=1\}$: $\beta\le\sqrt2+\beta/10$, so $\beta\le\sqrt2/0.9$; and
+$\|\xi\|_B\ge\sqrt{4/5}-\beta/10\ge0.8944-0.1572>0.737$, so $\xi^\top B\xi\ge0.543\ge\frac12$.
+
+\emph{Union bound.} The number of pairs $(T,\xi_0)$ is at most $\binom p{q'}21^{1+q'}\le(ep/q')^{q'}21^{1+q'}$. Put
+$\Lambda:=q'\log(ep/q')\ge q'\ge1$. The logarithm of the count is at most $(1+2\log21)\Lambda$. Hence
+$P(\mathcal E_2(q)^c)\le\exp\{\log2+(1+2\log21)\Lambda-n/(6400L^4)\}\le\exp\{(\log2+1+2\log21)c_2n/L^4-n/(6400L^4)\}\le e^{-c_2n/L^4}$,
+because $(\log2+2+2\log21)\,c_2<8.79\times10^{-5}\le1/6400$, as $c_2n/L^4\ge\Lambda\ge1$. 
+
+\end{proof}

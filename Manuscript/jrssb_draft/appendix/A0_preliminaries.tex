@@ -5,7 +5,8 @@
 % The earlier misspecification branch (A0h, and the end of A0a) was removed 2026-12-08: Theorem 3 and Corollary 2 are
 % proved self-contained in A3_thm3.tex and A1_thm1.tex. The earlier selection branch (A0g, the selection statements of
 % A0a, the fixed-design selection results of A0d, A0e, A0i) was removed the same day: Theorem 2 and Corollary 1 are
-% proved self-contained in A2_thm2.tex.
+% proved in A2_thm2.tex. A0t (added 2026-12-09) holds the tools for the exact posterior and the design rows that
+% A2_thm2.tex uses (labels A2:*), as the one shared copy.
 % All original labels are kept.  Local environments below are guarded so that this file compiles in main.tex as is.
 
 \makeatletter
@@ -31,6 +32,8 @@ rests, and Section~\ref{sec:B-design} gives the lemmas on the random design.
 Section~\ref{sec:B-proof-D} proves Proposition~\ref{thm:th-dist}.
 Section~\ref{sec:B-cited-proofs} proves the results of Section~\ref{sec:B-cited},
 using only Sections~\ref{sec:B-notation}--\ref{sec:B-cited} and auxiliary lemmas of its own.
+Section~\ref{sec:B-posttools} gives, in the notation of Section~\ref{app:thm2}, the algebra of the exact posterior, the
+chi-square facts and the concentration lemmas for the design rows that the proof of Theorem~\ref{thm:select} uses.
 
 \input{appendix/A0a_setting}
 \input{appendix/A0b_notation}
@@ -39,3 +42,4 @@ using only Sections~\ref{sec:B-notation}--\ref{sec:B-cited} and auxiliary lemmas
 \input{appendix/A0e_design}
 \input{appendix/A0f_proof_D}
 \input{appendix/A0i_cited_proofs}
+\input{appendix/A0t_tools}
