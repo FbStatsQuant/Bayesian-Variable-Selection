@@ -1,4 +1,4 @@
-import SmcBvs.Dist.LemmaX.NoiseAux2
+import SmcBvs.Dist.LemmaX.Core
 
 /-!
 # Lemma X §2 (X1): the noise event `𝓔_t` and its consequences (E1)–(E4)
