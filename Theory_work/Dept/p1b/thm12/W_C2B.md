@@ -34,8 +34,8 @@ When R3 removes `def:B-fd` and Pod 1's merge frees `lem:B-aux-ridge`, another 38
 | `lem:B-aux-ridge` | **kept, statement and proof verbatim** (cited by `A4_cor2g_part1.tex` 20, 82, 91); the section no longer uses it. Goes when Pod 1 is on main |
 | constants $C_{X,1},\dots,C_{X,8}$, $C_X$, $M_X$, $n_X$, `eq:B-aux-sandwich` | $H$, $C_X^\circ$, $C_{X,8}$, $M_X$, $C'_w$, $C_m$ (`eq:B-aux-CX`); $n_X$ by four conditions (`eq:B-aux-nX`); $C_X$ any number $\ge C_X^\circ$ |
 | `lem:B-aux-core`: hypotheses (E; $\mathsf B$), (C; $\mathsf B'$), (ND; $c_D,m_n(t)$) | hypotheses (E; $\mathsf B$), (F; $g_0,q$) with $s_0\le\min(q,K)$, $q\le C_wt$, ($q\ge p$ or $2^{-q}\le e^{-8t}$). **Conclusion, $\mathcal U_t$, $j_t$, range of $t$: unchanged** |
-| Step 1 (ridge sandwich), Step 2 ((G1)–(G3), (2a)–(2c)) | Step 1: data event $\mathcal G=\mathcal H_{2t}(\bar d)$ (`A0r:noise`); `A1:eq:WT`: $d_T\ge n/2$, $\lvert W_T-d_T\rvert\le10ud_T$ |
-| Step 3 (models above $m_n(t)$, mixture density) | Step 2: `A0r:test`(b); case (a), $\lvert S\rvert>q$, by prior mass $2^{-q}\le e^{-8t}$ |
+| Step 1 (ridge sandwich), Step 2 ((G1)–(G3), (2a)–(2c)) | Step 1: data event $\{y_c\in\mathcal G\}=\mathcal H_{2t}(\bar d)$ (`A0r:noise`); `A1:eq:WT`: $d_T\ge n/2$, $\lvert W_T-d_T\rvert\le10ud_T$ |
+| Step 3 (models above $m_n(t)$, mixture density) | Step 2: `A0r:test`(b); case (a), $\lvert S\rvert>q$, has zero mass for $q\ge p$ and prior weight at most $2^{-q}\le e^{-8t}$ for $q<p$ |
 | Step 4 (fractional moment, Jensen, (ND)) | Step 3 (c): Gaussian ball bound at the floor on $S$ |
 | Step 5 (models that lose signal), Step 6 (conditional laws) | Step 3 (b) variance test, (d) mean test |
 | Step 7 | Step 4: $\mathsf D_n\le e^{4t}$, Markov, $3e^{-2t}+5e^{-7t/2}\le2e^{-t/2}$ |
@@ -74,7 +74,7 @@ value of $C_\star$, $c_H$, $M_0$, $C_1$ printed; (d) no Lean statement touched.
 - **Statements.** The six locked headers (`thm_th_dist`, `thm_th_dist_window`, the two density forms; Theorem 2's two)
   stay byte-identical; their witnesses are existential.
 - **Entry points kept with their types.** `lemmaX` (`Dist/LemmaX.lean`) and `dist1_good` (`Dist/Dist1.lean`) are not
-  deleted, moved or re-signed. R1 adds **sibling lemmas** beside them and `ThmD/Proof.lean` calls the siblings:
+  deleted, moved or re-signed. The Lean implementation will add **sibling lemmas** beside them and switch `ThmD/Proof.lean` to the new entry point:
   1. `gamma_lower`: $\Gamma(\nu)\ge e^{-1/2}\nu^{\nu-1/2}e^{-\nu}$ (shared with R2);
   2. `evidence_lower` = `A0r:test`(a), for every contrast vector (shared with R2);
   3. `testing_ineq` = `A0r:test`(b): `P1.thmTa` and `P1.lemNum` with the indicator of a draw event inside the integral
@@ -92,7 +92,7 @@ value of $C_\star$, $c_H$, $M_0$, $C_1$ printed; (d) no Lean statement touched.
   any $C_X\ge C_X^\circ$, and $C_X^\circ\le210A+426$ is far below Lean's `Par.C`; $M_X$ only needs
   $\max\{16,(A+1)\bar s,\frac12\log C_{X,8}\}$); it **must re-derive `n0`** from the four conditions of `eq:B-aux-nX` at
   its own $C_w$ (`draft/CSTAR.md`).
-- **What Theorem 1 no longer calls:** `Dist/LemmaX/{Moment, Far, FarAux, Good, CondLaw, SizeTail, SizeAux}`, parts of
+- **Calls the new proof is intended to bypass:** `Dist/LemmaX/{Moment, Far, FarAux, Good, CondLaw, SizeTail, SizeAux}`, parts of
   `Core`, `Noise` (N3), `Constants`, the assembly in `LemmaX.lean`, and `NDAvg`/`ND_of_Edes`/`W_of_Edes`/`mcut` for this
   proof. Which of these are deletable and which must stay for Cor 2G, Cor 2, Theorem 3 or open `lean/*` branches is in
   `LEAN_DELTA_INV.md` (v2, in progress); this note deletes nothing. The paper still states (C), (ND), (W) in
