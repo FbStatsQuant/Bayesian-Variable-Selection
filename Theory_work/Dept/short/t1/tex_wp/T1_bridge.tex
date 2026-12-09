@@ -5,7 +5,8 @@
 \paragraph{Notation of the tools cited from Section~\ref{app:prelim}.} Lemmas~\ref{lem:B-score}, \ref{lem:B-post},
 \ref{lem:B-aux-det}, \ref{lem:B-aux-chi}, \ref{lem:B-aux-prior}, \ref{lem:B-aux-tail} and~\ref{lem:B-aux-mix}, and the
 conventions of Sections~\ref{sec:theory-setting} and~\ref{sec:B-notation}, are written in an older notation; this
-section cites them as they stand. Read them through Table~\ref{T1s:tab-bridge}; every other symbol has the same meaning
+section cites them as they stand. Read them through Table~\ref{T1s:tab-bridge}, where
+$C:=I_n-\one\one^\top/n$ is the centring matrix; every other symbol has the same meaning
 in both notations ($\mathsf M_S$, $P_{X_S}$, $G_S$, $z_S$, $H_S$, $\Om$, $K$, $w$, $\varpi$, $\upsilon_n$, $\bar a_n=a_0+n/2$,
 $s_y$, $\mu$, $\Xr$, $\yr$; $p$ stands for $\pret$ in both). The two notations \emph{exchange} the letters of the
 standardised and the response scale: there $\theta_S$, $v$ are standardised and $\vartheta_S$, $\sigma^2$ are on the
@@ -23,9 +24,9 @@ is a dummy. This paragraph is temporary: it goes when those tools are restated i
 there & here \\
 \midrule
 standardised draw $(S,\theta_S,v)$; response $y$ & $(S,\vartheta_S,\tau^2)$; $\tilde y$ \\
-response-scale draw $(S,\vartheta_S,\sigma^2)$, $\vartheta_S=s_y\theta_S$, $\sigma^2=s_y^2v$ & $(S,\theta_S,v)$, $\theta_S=s_y\vartheta_S$, $v=s_y^2\tau^2$ \\
+response-scale draw $(S,\vartheta_S,\sigma^2)=(S,s_y\theta_S,s_y^2v)$ & $(S,\theta_S,v)=(S,s_y\vartheta_S,s_y^2\tau^2)$ \\
 coded truth $\vartheta^*=\DX\bstar$; column s.d.\ $d_j$, $\DX=\operatorname{diag}(d_j)$ & $\theta^*=D_x\bstar$; $\hat s_j$, $D_x$ \\
-centring $P^\perp_{\one}$; proof domain $\mathcal P_n=\{\pret\ge2\}\cap\{P^\perp_{\one}\yr\ne0\}$ & $C:=I_n-\one\one^\top/n$; data sets with a defined posterior \\
+centring $P^\perp_{\one}$; proof domain $\mathcal P_n=\{\pret\ge2\}\cap\{P^\perp_{\one}\yr\ne0\}$ & $C$; data sets with a defined posterior \\
 $\SSq_S$; $\mathsf D_S$ & $Q_S$; $D_S$ \\
 data $\Dn$; $\Pin{S}=\pis{S}$; law of the data $\P^*$ & $D_n$; $\Pi(S\mid D_n)$; $\Ps$ \\
 \bottomrule
