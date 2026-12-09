@@ -1263,3 +1263,9 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - **Main targets:** A0i cited proofs (~1,100 lines; cite exactly, delete re-proofs), A0h, A0e, A0c, the A0d/A0i overlap.
   - **Staffing:** up to about 12 concurrent agents per team, in staged waves.
   - **Clean is a hard constraint:** clarity and rigour must be at least the current level. Astra checks both.
+- 2026-12-08. **Third shortening team: Corollary 2G (owner order, same specs as T1/T2).**
+  - **Target:** §A.5 pp 147–176 (~30 pp, the longest proof); working proof Theory_work/Dept/b1/COR2G.md. Frozen at proof-cor2g-original (5d8e95e9); branch dept/theory-c2g-short.
+  - **Staff:** orchestrator Fable plus a second Fable on CT; optional 1 Fable on CW; 3 Opus, 2 Neon, Astra reviewer; workers as needed in waves; ≤ high.
+  - **Method:** critical path first, then the tangent cut, then the redundancy audit. The statement is frozen, and §A.1 changes go through the Theory manager.
+  - **Also required:** close all open \todo markers, and make the Part I good events, the thresholds and (D1)–(D11) explicit.
+  - **Lean:** formalisation of the shortened Cor 2G by the Lean Dept after CP-B.
