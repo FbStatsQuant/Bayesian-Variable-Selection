@@ -32,7 +32,7 @@ assert sec12 in signed
 
 ab_all = read(os.path.join(W, 'PART_AB.md'))
 cd_all = read(os.path.join(W, 'PART_CD.md'))
-END = sys.argv[1] if len(sys.argv) > 1 else r'^## (Old|OLD|Deliverable|DELIVER|Appendix|\(i\))'
+END = sys.argv[1] if len(sys.argv) > 1 else r'^## Deliverable'
 ab = cut(ab_all, r'^## 3\. Organisation of the proof', END)
 cd = cut(cd_all, r'^### Part C', END)
 
