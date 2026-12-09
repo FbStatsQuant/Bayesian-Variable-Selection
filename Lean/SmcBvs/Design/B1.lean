@@ -16,7 +16,7 @@ sub-Gaussian bound `(SG₁)` is `SubG (zstd Px j) Px (K^2)` for every `j` (exten
 `E1x Px n` is `𝓔₁ = {½ ≤ ŝ_j²/Var(x_j) ≤ 2 ∀ j}`; `E1D Px n` is the same event on `D : Data n p`.
 Probabilities of data events are the (outer) measure of the sets `{X | …}`.
 
-* `B1a_one_le`, `B1a_col`, `B1a_prob`: (a) (`K ≥ 1`; one coordinate; `P(𝓔₁ᶜ) ≤ 4p exp(−c₁ n/K⁴)`, `c₁ = 1/576`, `n ≥ 3`).
+* `B1a_col`, `B1a_prob`: (a) (`K ≥ 1`; one coordinate; `P(𝓔₁ᶜ) ≤ 4p exp(−c₁ n/K⁴)`, `c₁ = 1/576`, `n ≥ 3`).
 * `B1b_*`: (b) (`p_ret = p`, `supp θ* = supp β*`, `𝓔₁ ⊆ 𝒟_n` for `p ≥ 2`; deterministic on `𝓔₁`).
 * (c) is not used at LOCK v1.1 (it needs the old `a:th-bs`, `b_j ≤ b̄`); its replacement on Theorem 1's chain is
   BRIDGE Lemma BR, `Design/BR.lean`. `muVec` (`μ = C Xʳ β*`) and `thetaVec` (`θ* = D_x β*`) stay here.
@@ -203,11 +203,6 @@ theorem B1a_prob (Px : Measure (Fin p → ℝ)) [IsProbabilityMeasure Px] {K : �
         have : (1 : ℝ) / 576 * n / K ^ 4 = n / (576 * K ^ 4) := by field_simp
         rw [this]; ring
 
-/-- **B1(a)**, `K ≥ 1` (`B1.md` l.13, via Lemma B1.1): needs one coordinate `j`. -/
-theorem B1a_one_le (Px : Measure (Fin p → ℝ)) [IsProbabilityMeasure Px] {K : ℝ} (hK : 0 < K)
-    (j : Fin p) (hv : 0 < colVar Px j) (hSG : SubG (zstd Px j) Px (K ^ 2)) : 1 ≤ K :=
-  one_le_of_subG_sq hK hSG (measurable_zstd Px j) (integral_zstd_sq Px j hv)
-
 
 /-- The sample set `𝓔₁` seen as a set of data sets `D : Data n p` (it depends only on the design part). -/
 def E1D (Px : Measure (Fin p → ℝ)) (n : ℕ) : Set (Data n p) := {D | (fun i => (D i).1) ∈ E1x Px n}
@@ -254,13 +249,6 @@ theorem B1b_theta_ne_zero_iff (Px : Measure (Fin p → ℝ)) {D : Data n p} (hD 
     (β : Fin p → ℝ) (j : Fin p) : dcol D j * β j ≠ 0 ↔ β j ≠ 0 := by
   have := dcol_ne_zero_of_E1 Px hD j
   simp [this]
-
-/-- **B1(b)**: `supp θ* = supp β*` (so `S₀ = supp β*` and `s₀ = |supp β*|`). -/
-theorem B1b_support (Px : Measure (Fin p → ℝ)) {D : Data n p} (hD : D ∈ E1D Px n)
-    (β : Fin p → ℝ) :
-    (Finset.univ.filter fun j => dcol D j * β j ≠ 0) = Finset.univ.filter fun j => β j ≠ 0 := by
-  ext j; simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-  exact B1b_theta_ne_zero_iff Px hD β j
 
 /-- **B1(b)**: if `p ≥ 2`, `𝓔₁ ⊆ 𝒟_n = {p_ret ≥ 2}`. -/
 theorem B1b_Dn (Px : Measure (Fin p → ℝ)) (hp : 2 ≤ p) {D : Data n p} (hD : D ∈ E1D Px n) :

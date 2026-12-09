@@ -17,8 +17,8 @@ ratio, `Var(xᵀβ*) ≤ κ̄ σ*²`) the energy bounds (E), (C) come from the *
 * (E) `BR_E`: on `𝓔₀`, under `v*² ≤ κ̄ σ*²`, `‖μ‖² ≤ 2(n−1) κ̄ σ*² ≤ n M_E σ*²`, `M_E = 2κ̄`.
 * (C) `BR_C_floor`: on `𝓔₁` with the floor `λ_min(G_T) ≥ g₀` for `1 ≤ |T| ≤ q` and `s₀ ≤ q`,
   `g₀ ‖θ*‖² ≤ ‖μ‖²`; hence `‖θ*‖² ≤ n M_C σ*²`, `M_C = M_E/g₀ = 16κ̄/c_ψ` at `g₀ = c_ψ/8`.
-* L-DES v1.1 assembly: `DesConclusions` (L-DES §3 (i)–(iii), (iv)′, (v)), `ldes_window` (per `n`) and
-  `ldes_truth`, which replace the v1.0 versions (old A6 and B1(c)).
+* L-DES v1.1 assembly: `DesConclusions` (L-DES §3 (i)–(iii), (iv)′, (v)), and `ldes_window` (per `n`), which
+  replace the v1.0 versions (old A6 and B1(c)).
 -/
 
 noncomputable section
@@ -400,8 +400,7 @@ def DesConclusions (tr : TruthSeq) (s : ℕ) (A cψ κbar M : ℝ) (n : ℕ) (D 
   (∀ (K : ℕ) (S₀ : Finset (Fin (tr.p n))) (t : ℝ), S₀.card ≤ s → t ≤ M * Real.log n →
     NDAvg n (Xmat D) S₀ (cD (cψ / 8)) (mcut n (tr.p n) S₀.card K t))
 
-/-- **(L4) L-DES v1.1 at `q = q_n(M)`, one sample size `n`** (`PROOF.md` v1.1 Step 4; the per-`n` core of
-`ldes_truth`). Everything is at the single `n`: the sub-Gaussian mgf bound `h1` and the no-near-collinearity
+/-- **(L4) L-DES v1.1 at `q = q_n(M)`, one sample size `n`** (`PROOF.md` v1.1 Step 4). Everything is at the single `n`: the sub-Gaussian mgf bound `h1` and the no-near-collinearity
 bound `h2` are the bodies of `SubGaussian.mgf_le`, `NoNearCollinearity.lmin_ge` at `(c, n)`, `c = C_q M + 1`;
 `hL2`, `hvar` are the first sentence of `a:th-subg`. For `n ≥ n_B(s,A,L)` with `M ≤ √n/log n`:
 `P_n(𝓔⁺_des(q_n(M))ᶜ) ≤ 5 p e^{−c₂ n/L⁴}`, and on `𝓔⁺_des(q_n(M))`, `DesConclusions` holds. -/
@@ -496,30 +495,6 @@ theorem ldes_window {P : ∀ n, Measure (Data n (tr.p n))} {L cψ A κbar M : �
     · intro K S₀ t hS₀ ht
       exact W_of_Edes (tr.mean n) (tr.sd n) _ D s K hn1' hn2'' hcψ hσ hΓ hA hM hp2 hpA hE hA5
         S₀ hS₀ ht
-
-/-- **(L4) L-DES v1.1 at `q = q_n(M)` for a `TruthSeq`** (`PROOF.md` v1.1 Step 4). Under `SubGaussian tr L`
-(`L ≥ 1`), `Dimension tr A`, `NoNearCollinearity tr cψ`, `Sparsity`, `BoundedSNR` and `GaussianLinearModel`,
-for a fixed `M ≥ 1` there is `n₀ ≥ 3` (the maximum of `n_B(s,A,L)` and the `n_c` of `a:th-subg`, `a:th-nec` at
-`c = C_q M + 1`) such that for every `n ≥ n₀` with `M ≤ √n/log n`: `P_n(𝓔⁺_des(q_n(M))ᶜ) ≤ 5 p e^{−c₂ n/L⁴}`
-(outer measure), and on `𝓔⁺_des(q_n(M))`, `DesConclusions` (L-DES v1.1 §3 (i)–(iii), (iv)′, (v)) holds. -/
-theorem ldes_truth {P : ∀ n, Measure (Data n (tr.p n))} {L cψ A κbar M : ℝ} {s : ℕ}
-    (hL : 1 ≤ L) (hA : 1 ≤ A) (hcψ : 0 < cψ) (hκ : 0 ≤ κbar) (hM : 1 ≤ M)
-    (hGL : GaussianLinearModel tr P) (hSG : SubGaussian tr L) (hDim : Dimension tr A)
-    (hNC : NoNearCollinearity tr cψ) (hSp : Sparsity tr s) (hSNR : BoundedSNR tr κbar) :
-    ∃ n₀ : ℕ, 3 ≤ n₀ ∧ ∀ n : ℕ, n₀ ≤ n → M ≤ Real.sqrt n / Real.log n →
-      P n {D | ¬ EdesPlus tr (qwin n (tr.p n) s A M) n D} ≤
-          ENNReal.ofReal (5 * (tr.p n : ℝ) * Real.exp (-(c2 * n / L ^ 4))) ∧
-      ∀ D : Data n (tr.p n), EdesPlus tr (qwin n (tr.p n) s A M) n D →
-        DesConclusions tr s A cψ κbar M n D := by
-  have hL0 : 0 < L := by linarith
-  have hC := Cq_pos s (by linarith : 0 ≤ A)
-  obtain ⟨nc1, h1⟩ := hSG.mgf_le (Cq s A * M + 1) (by positivity)
-  obtain ⟨nc2, h2⟩ := hNC.lmin_ge (Cq s A * M + 1) (by positivity)
-  obtain ⟨hnB3, hnBc⟩ := nB_spec s hA hL0
-  refine ⟨max (nB s A L) (max nc1 nc2), hnB3.trans (le_max_left _ _), fun n hn hMn => ?_⟩
-  exact ldes_window hL hA hcψ hκ hM hGL hDim hSp hSNR n (fun j => hSG.memLp_two n j)
-    (fun j => hSG.var_pos n j) (h1 n ((le_max_left _ _).trans ((le_max_right _ _).trans hn)))
-    (h2 n ((le_max_right _ _).trans ((le_max_right _ _).trans hn))) (le_max_left _ _ |>.trans hn) hMn
 
 end Corollary
 

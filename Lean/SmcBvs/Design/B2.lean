@@ -819,12 +819,6 @@ theorem W_of_Edes (m σ : Fin p → ℝ) (Γ : Matrix (Fin p) (Fin p) ℝ) (D : 
   ND_of_Edes m σ Γ _ D hn hcψ hσ hΓ hE hA5 S₀ _
     (window_min_le n p s S₀.card K A M t hn2 hA hM hp2 hpA hS₀ ht)
 
-/-- The population correlation matrix of a `TruthSeq`, as a real matrix (the `Γ` of `E2`), restricts
-to `corrMat` of `Assumptions/Basic.lean` (A5 is stated with this restriction). -/
-lemma corrMat_eq_submatrix (tr : TruthSeq) (k : ℕ) (T : Finset (Fin (tr.p k))) :
-    corrMat tr k T
-      = (Matrix.of (tr.corr k)).submatrix (Subtype.val : T → Fin (tr.p k)) Subtype.val := rfl
-
 end Assembly
 
 end SmcBvs
