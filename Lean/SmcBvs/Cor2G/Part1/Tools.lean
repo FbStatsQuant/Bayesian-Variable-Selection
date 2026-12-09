@@ -2078,8 +2078,14 @@ theorem lemSC_net_tail (hB : LemBHyp) (hN : SphereNetHyp) (hCP : CandidateProjec
     rw [← ENNReal.ofReal_mul (Real.exp_pos _).le, ← Real.exp_add]
     apply ENNReal.ofReal_le_ofReal
     apply Real.exp_le_exp.2
-    have hrem := div_le_div_of_nonneg_right
-      (mul_le_mul_of_nonneg_left hcub (by positivity : 0 ≤ 3 * bSC L K ^ 3)) (Real.sqrt_nonneg (n : ℝ))
+    have hrem : 3 * bSC L K ^ 3 * s ^ 3 / Real.sqrt n ≤
+        9 * bSC L K ^ 3 * x ^ (3 / 2 : ℝ) / Real.sqrt n := by
+      calc 3 * bSC L K ^ 3 * s ^ 3 / Real.sqrt n
+          ≤ 3 * bSC L K ^ 3 * (3 * x ^ (3 / 2 : ℝ)) / Real.sqrt n :=
+            div_le_div_of_nonneg_right
+              (mul_le_mul_of_nonneg_left hcub (by positivity : 0 ≤ 3 * bSC L K ^ 3))
+              (Real.sqrt_nonneg (n : ℝ))
+        _ = 9 * bSC L K ^ 3 * x ^ (3 / 2 : ℝ) / Real.sqrt n := by ring
     linarith only [hst, hrem]
   refine (measure_mono hsub).trans ((measure_biUnion_finset_le _ _).trans ((Finset.sum_le_sum hdir).trans ?_))
   rw [Finset.sum_const, nsmul_eq_mul, ← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul (Nat.cast_nonneg _)]

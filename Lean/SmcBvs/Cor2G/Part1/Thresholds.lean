@@ -620,7 +620,7 @@ theorem c0Sel_lt_cc {s s0 : ℕ} {A vk Cβ : ℝ} (hC : p1_CselKappa s A vk < C�
     (hs : s0 ≤ s) : p1_c0Sel s0 A vk < Cβ ^ 2 / 16 := by
   have h4 := p1_CselKappa_ge_c0Sel (A := A) (varkappa := vk) h1 hs
   have hlt : 4 * Real.sqrt (p1_c0Sel s0 A vk) < Cβ := lt_of_le_of_lt h4 hC
-  rcases le_or_lt 0 (p1_c0Sel s0 A vk) with hc | hc
+  rcases le_or_gt 0 (p1_c0Sel s0 A vk) with hc | hc
   · have hsq := Real.sq_sqrt hc
     have hs0 := Real.sqrt_nonneg (p1_c0Sel s0 A vk)
     have hpos : 0 < Cβ + 4 * Real.sqrt (p1_c0Sel s0 A vk) := by linarith
@@ -1147,7 +1147,7 @@ theorem ev_CondI : ∀ᶠ n : ℕ in atTop, Cor2G.CondI P n := by
     push_cast; rw [add_mul]; linarith
   -- `h_n ≤ 1/8`
   have hdd : P.dn n ^ 2 * Real.log n ^ 2 ≤ ζ := by
-    have : P.dn n ^ 2 ≤ P.dn n := by nlinarith
+    have : P.dn n ^ 2 ≤ P.dn n := by nlinarith only [hd0, hd8]
     calc P.dn n ^ 2 * Real.log n ^ 2 ≤ P.dn n * Real.log n ^ 2 :=
           mul_le_mul_of_nonneg_right this (sq_nonneg _)
       _ ≤ ζ := hdζ
@@ -1186,50 +1186,61 @@ theorem ev_CondI : ∀ᶠ n : ℕ in atTop, Cor2G.CondI P n := by
       rw [e]; exact hE3
     have h2 : 1.5 * P.CN * (P.cw + P.s + 1) * Real.log n ^ 2 / n * (M * Real.log n ^ 2) ≤ 1 / 16 := by
       rw [div_mul_eq_mul_div, div_le_iff₀ hn0]
-      linarith
+      have e2 : 1.5 * P.CN * (P.cw + P.s + 1) * Real.log n ^ 2 * (M * Real.log n ^ 2) =
+          (1 / 16) * (24 * P.CN * (P.cw + P.s + 1) * M * Real.log n ^ 4) := by ring
+      rw [e2]; linarith only [hF2]
     have hML : 0 ≤ M * Real.log n ^ 2 := by positivity
     have h3 := mul_le_mul_of_nonneg_right (P.eps2Star_le hn1') hML
-    nlinarith [h1, h2, h3]
-  have hl2 : 1 ≤ Real.log n ^ 2 := by nlinarith
+    rw [add_mul] at h3
+    linarith only [h1, h2, h3]
+  have hl2 : 1 ≤ Real.log n ^ 2 := by nlinarith only [hl3]
   have hR0 : 0 ≤ P.rhow + P.CR ^ 2 * Real.log n ^ 2 := by positivity
   have hRM : P.rhow + P.CR ^ 2 * Real.log n ^ 2 ≤ M * Real.log n ^ 2 := by
-    rw [hM]; nlinarith [mul_le_mul_of_nonneg_left hl2 hrw.le]
-  have h204 : 2.04 / ((n : ℝ) - 1) ≤ 1 / 4 := by rw [div_le_iff₀ hNpos]; linarith
+    rw [hM, add_mul]
+    linarith only [le_mul_of_one_le_right hrw.le hl2]
+  have h204 : 2.04 / ((n : ℝ) - 1) ≤ 1 / 4 := by rw [div_le_iff₀ hNpos]; linarith only [h256]
   have h204nn : 0 ≤ 2.04 / ((n : ℝ) - 1) := div_nonneg (by norm_num) hNpos.le
-  have hUnn : 0 ≤ 2.04 / ((n : ℝ) - 1) + 2 * P.eps2Star n := by linarith
+  have hUnn : 0 ≤ 2.04 / ((n : ℝ) - 1) + 2 * P.eps2Star n := by linarith only [h204nn, he2nn]
   have he3U : P.eps3Star n * (P.rhow + P.CR ^ 2 * Real.log n ^ 2) ≤ 1 / 2 := by
     have k1 := mul_le_mul_of_nonneg_right he3 hR0
     have k2 := mul_le_mul_of_nonneg_left hRM hUnn
-    nlinarith [hU1, hU2, k1, k2]
-  have he31 : P.eps3Star n ≤ 1 := by linarith
+    have hadd : (2.04 / ((n : ℝ) - 1) + 2 * P.eps2Star n) * (M * Real.log n ^ 2) =
+        2.04 / ((n : ℝ) - 1) * M * Real.log n ^ 2 + 2 * (P.eps2Star n * (M * Real.log n ^ 2)) := by
+      ring
+    linarith only [hU1, hU2, k1, k2, hadd]
+  have he31 : P.eps3Star n ≤ 1 := by linarith only [he3, he2s, h204]
   have hsign : P.sig n ≤ 3 / 8 := by
     have k3 : (1 + P.eps3Star n) * P.hn n ≤ 2 * (1 / 8) :=
-      mul_le_mul (by linarith) hhn8 hhn0 (by norm_num)
-    rw [P.sig_eq]
-    nlinarith [he3U, k3]
+      mul_le_mul (by linarith only [he31]) hhn8 hhn0 (by norm_num)
+    rw [P.sig_eq, mul_assoc, mul_assoc]
+    linarith only [he3U, k3]
   have hlog2 := Real.log_two_gt_d9
   exact
     { a_exp := h8
-      a_2s := by exact_mod_cast (show (2 * (P.s : ℝ)) ≤ n by linarith)
-      a_cw := by linarith
+      a_2s := by exact_mod_cast (show (2 * (P.s : ℝ)) ≤ n by linarith only [h2s])
+      a_cw := by linarith only [hscw]
       a_q1 := hq1
       a_sq := hsq
       b_d := hd8
       b_dK := hdK
-      b_640 := by linarith
-      c_rho := by rw [P.rho_eq, div_le_iff₀ hsqn]; linarith
+      b_640 := by linarith only [h640]
+      c_rho := by rw [P.rho_eq, div_le_iff₀ hsqn]; exact hρ
       d1 := by
         have : 3 * ((P.s : ℝ) + 1) * P.CN * (Real.log n) ^ 2 / ((n : ℝ) - 1) ≤ 1 / 4 := by
-          rw [div_le_iff₀ hNpos]; linarith
-        linarith
-      d2 := by linarith
-      d3 := by linarith
-      d4 := by linarith
+          rw [div_le_iff₀ hNpos]
+          have heq1 : 24 * ((P.s : ℝ) + 1) * P.CN * Real.log n ^ 2 =
+              8 * (3 * ((P.s : ℝ) + 1) * P.CN * (Real.log n) ^ 2) := by ring
+          linarith only [hd1, h256, heq1]
+        linarith only [he1s, this]
+      d2 := by linarith only [he2s]
+      d3 := by linarith only [hhn8]
+      d4 := by linarith only [hsign, hlog2]
       d5 := by
         have := mul_le_mul_of_nonneg_left he1s hNpos.le
-        linarith
-      d6_lam := by rw [le_div_iff₀ hLam]; linarith
-      d6_Cv := by linarith
+        rw [mul_add, mul_one]
+        linarith only [hnb, h256, this]
+      d6_lam := by rw [le_div_iff₀ hLam, mul_comm]; exact hΛ
+      d6_Cv := by linarith only [hCvn]
       e_q := by
         rw [← hC0]
         calc C0 * Real.log n ^ (1 / 2 : ℝ) ≤ C0 * (1 / C0 * (n : ℝ) ^ (3 * P.th / (4 * P.vk))) :=
