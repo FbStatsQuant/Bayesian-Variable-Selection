@@ -1,6 +1,6 @@
 # Theorem 2 + Corollary 1: final proof (THM2)
 
-**Status: Theorem 2 + Corollary 1, final proof; SIGNED by the owner 2026-12-06 (merged to main at c796ce64).** Phase 2 safe stop.
+**Status: Theorem 2 + Corollary 1, final proof; SIGNED by the owner 2026-12-06 (merged to main at c796ce64).** **Erratum (2026-12-09, HQ decision with Fable CP + Astra; pointer-only, L-M5):** note-4 proof pointer at l.102–104, l.810, l.877 and l.912–915 repointed from deleted `lem:B-aux-below` to Proposition `A5:SH` (stated as `prop:B-Cbeta`; `Dept/cor3/COR3.md`, Prop SH) and Cor 3's council record; no claim and no other wording changed. Phase 2 safe stop.
 
 Prover-F2, 2026-12-06. Records of the phase-2 round (the brief, the two provers' drafts, the merge, the three council
 reviews and the judge's rulings): `phase2/round1/`. Protocol: `Docs/HQ/THEORY_PROTOCOL.md`, "Phase 2". Signed statement and
@@ -99,9 +99,9 @@ vary with $n$, and a fixed raw effect with $\operatorname{sd}(x_j)\to0$ can be u
    $S_0$ and no lower bound is claimed.
 4. Some lower bound on $C_\beta$ is necessary for this posterior: with two independent standard normal predictors and
    one effect $C_\beta\sqrt{\log(2\sqrt n)/n}$, $C_\beta<\sqrt2$, the posterior probability of the true model tends to
-   0 in probability ([LS] Cor M1(ii)). This is a remark outside the theorem. Proof: the paper's Lemma
-   `lem:B-aux-below`; check record: `Dept/proofs_fix/COUNCIL_R1/FABLE.md:46`, `Dept/proofs_fix/COUNCIL_R1/NEON.md:19`,
-   `Dept/proofs_fix/COUNCIL_R2/FABLE.md:35`; later wording fixes in `Dept/proofs_fix2/PROOFS_FIXES_R2.md` G2, G5.
+   0 in probability ([LS] Cor M1(ii)). This is a remark outside the theorem. Proof: the paper's
+   Proposition `A5:SH` (stated as `prop:B-Cbeta`; `Dept/cor3/COR3.md`, Prop SH); check record: `Dept/cor3/phase2/round2/REVIEW_{CA,CF,CN}.md`,
+   `Dept/cor3/phase2/round2/JUDGE_RULINGS.md` (`COR3.md`, signed 2026-12-06 by HQ under owner delegation, advisers Fable AGREE / Astra AGREE).
 5. Free consequence, for the prover of Theorem 5 (not in the statement): for every data set with a defined posterior
    and every set $B$ of models, $|\Pi(B\mid D_n)-\mathbf 1\{S_0\in B\}|\le1-\Pi(S_0\mid D_n)$
    (`Dept/wave2/shared/L-POST.md` 1). So under (b) the rule "$\mathrm{PIP}_j>q$" returns $S_0$ with probability at least
@@ -807,7 +807,7 @@ lines of `INFRA/registry/claims.tsv`. `DEPS` = `Wave3/W3-T03ACC/DEPS.tsv`; LC-A,
 | C.7 $S$ against $S'$; C.8 signal; C.9 assembly | **proved in the file** | [P3] `cor:diff`, `lem:SvsSp`, `lem:signal`, `lem:signalgain`, `lem:assemble`, with [T03R] (C6)–(C8) (`DEPS` rows P3.under, C6–C8; LC-C) |
 | Theorem FD (fixed design, in expectation, at each $n$) | **proved in the file** | For $Z^{\rm(i)}$: Prop. ER case (i), [ER] (row 362). For $Z^{\rm(iv)}$: the in-probability, sequence form is [T03R] §6 (iv) = `Dept/wave2/shared/L-T03sharp.md` (iv) = W3-POST Theorem 1, item 5(b) (rows 477–481, 344; `Wave3/W3-T03ACC/CHECKPOINT_4.md`); the expectation form at each $n$ is new in this file, by the same steps |
 | Part D, Steps 1–8 (Theorem 2, Corollary 1, notes 3, 5, 7, 8) | **proved in the file** | [PF] Steps 0–6 (`LINECHECK_SOL.md`, `LINECHECK_SOL_DELTA.md`, `LINECHECK_SOL_NOTE7.md`; councils R1, N7-R1, N7-R2, [PF] §8); see §6.1 |
-| Note 4 (the $\sqrt2$ example) | **not a lemma of the proof**: a remark outside the theorem, as the signed text says; no step of §4 uses it | the paper's Lemma `lem:B-aux-below`, record as named in note 4 (before this protocol); §6.5 re-derives the limit from Lemma A.2 |
+| Note 4 (the $\sqrt2$ example) | **not a lemma of the proof**: a remark outside the theorem, as the signed text says; no step of §4 uses it | the paper's Proposition `A5:SH` (stated as `prop:B-Cbeta`; `Dept/cor3/COR3.md`, Prop SH), record as named in note 4; §6.5 re-derives the limit from Lemma A.2 |
 | L-RAND (U), the diagonal transfer | **not used** | `Dept/wave2/shared/L-RAND.md`; `Wave2/W2-APP/lemmas/L1_POST.md` step (5) (row 153) |
 
 On the older records: `Dept/wave1_plan/RECONCILIATION.md` T1–T3 separates the dependency spans checked in W3-T03ACC
@@ -874,7 +874,7 @@ lies outside the proof: note 4 (row above).
 
 ### 6.5 Note 4 (the $\sqrt2$ example), checked from the exact score
 
-Note 4 is a remark outside the theorem; its proof is the paper's Lemma `lem:B-aux-below`, with the check record named
+Note 4 is a remark outside the theorem; its proof is the paper's Proposition `A5:SH` (stated as `prop:B-Cbeta`; `Dept/cor3/COR3.md`, Prop SH), with the check record named
 in the note. The following check is from the closed form of Lemma A.2. Take unit noise, $p=2$ independent
 standard normal predictors, $S_0=\{1\}$ and the effect $b=C_\beta\sqrt{\log(2\sqrt n)/n}$ with $0<C_\beta<\sqrt2$. For
 $S=\{1\}$: $G_1=N$, $H_1=n^2$, $D_1=n$, and $Q_\emptyset-Q_1=z_1^2/n$ with $z_1=X_1^\top\tilde y$. Here
@@ -910,7 +910,7 @@ The two independent drafts of this proof were compared, constant by constant and
 - **P2-4 (elementary facts used without proof; ruled).** They are listed in §8. The judge ruled that none of them
   needs writing out (`phase2/round1/JUDGE_RULINGS.md`, N6).
 - **P2-5 (note 4; ruled).** The $\sqrt2$ example is a remark outside the theorem. §6.5 checks it by a limit
-  computation; the full proof stays in the paper's lemma with its earlier record. The judge ruled that note 4 is not
+  computation; the full proof stays in the paper's Proposition `A5:SH` (stated as `prop:B-Cbeta`; `Dept/cor3/COR3.md`, Prop SH) with Cor 3's record. The judge ruled that note 4 is not
   a lemma of the proof and did not require moving its proof into this file (`phase2/round1/JUDGE_RULINGS.md`, ruling
   on CF-1; §5).
 - Out of scope, untouched: sharpening $C_{\rm sel}$, the null model, O-2, O-3, O-9.

@@ -98,9 +98,9 @@ vary with $n$, and a fixed raw effect with $\operatorname{sd}(x_j)\to0$ can be u
    $S_0$ and no lower bound is claimed.
 4. Some lower bound on $C_\beta$ is necessary for this posterior: with two independent standard normal predictors and
    one effect $C_\beta\sqrt{\log(2\sqrt n)/n}$, $C_\beta<\sqrt2$, the posterior probability of the true model tends to
-   0 in probability ([LS] Cor M1(ii)). This is a remark outside the theorem. Proof: the paper's Lemma
-   `lem:B-aux-below`; check record: `Dept/proofs_fix/COUNCIL_R1/FABLE.md:46`, `Dept/proofs_fix/COUNCIL_R1/NEON.md:19`,
-   `Dept/proofs_fix/COUNCIL_R2/FABLE.md:35`; later wording fixes in `Dept/proofs_fix2/PROOFS_FIXES_R2.md` G2, G5.
+   0 in probability ([LS] Cor M1(ii)). This is a remark outside the theorem. Proof: the paper's
+   Proposition `A5:SH` (stated as `prop:B-Cbeta`; `Dept/cor3/COR3.md`, Prop SH); check record: `Dept/cor3/phase2/round2/REVIEW_{CA,CF,CN}.md`,
+   `Dept/cor3/phase2/round2/JUDGE_RULINGS.md` (`COR3.md`, signed 2026-12-06 by HQ under owner delegation, advisers Fable AGREE / Astra AGREE).
 5. Free consequence, for the prover of Theorem 5 (not in the statement): for every data set with a defined posterior
    and every set $B$ of models, $|\Pi(B\mid D_n)-\mathbf 1\{S_0\in B\}|\le1-\Pi(S_0\mid D_n)$
    (`Dept/wave2/shared/L-POST.md` 1). So under (b) the rule "$\mathrm{PIP}_j>q$" returns $S_0$ with probability at least
