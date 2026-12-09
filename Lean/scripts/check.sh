@@ -28,6 +28,8 @@ if ! command -v taskset > /dev/null 2>&1; then RUN=(nice -n 10); fi
 # NOTS (v3): inside a Slurm job the allocation's cgroup already caps the cores, and `taskset -c 0-7` may name CPUs
 # outside it; use the allocation as is.
 [[ -n "${SLURM_JOB_ID:-}" ]] && RUN=(nice -n 10)
+# Owls (2026-12-08): Lean/scripts/owls_build.sh sets SMC_LEAN_CPUSET to its fixed core range; nothing else sets it.
+[[ -n "${SMC_LEAN_CPUSET:-}" ]] && RUN=(nice -n 10 taskset -c "$SMC_LEAN_CPUSET")
 [[ "${OSTYPE:-}" == msys* || "${OSTYPE:-}" == cygwin* ]] && export LC_ALL=C.UTF-8
 FAIL=0
 fail() { echo "FAIL: $*"; FAIL=1; }
