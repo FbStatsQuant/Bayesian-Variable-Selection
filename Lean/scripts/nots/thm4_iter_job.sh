@@ -14,7 +14,9 @@
 # Mathlib would rebuild. The staging dir is deleted on exit.
 #
 # Submit (login node):
-#   /scratch/fb31/smc_lean/nots_submit.sh /scratch/fb31/smc_lean/thm4_iter_job.sh thm4 <sha> [idle_seconds]
+#   /scratch/fb31/smc_lean/nots_submit.sh /scratch/fb31/smc_lean/thm4_iter_job.sh thm4 <sha> [idle_seconds] [queue_dir_name]
+#   (queue_dir_name defaults to thm4_iter; a replacement job must use a fresh name, e.g. thm4_iter2, so two jobs
+#   never serve the same queue)
 # Request <name> (login node), files in $SMC_LEAN/thm4_iter/req/:
 #   <name>.tar   optional overlay, paths relative to Lean/: only SmcBvs/Thm4/<File>.lean and SmcBvs.lean
 #   <name>.req   written LAST; lines  SHA=<sha|empty>  and  TARGETS=<lake targets | CHECK [--allow-sorry]>
@@ -22,10 +24,11 @@
 #                $SMC_LEAN/<src> on the login node first). TARGETS empty = SmcBvs.
 # Result: $SMC_LEAN/thm4_iter/out/<name>.log, then $SMC_LEAN/thm4_iter/done/<name>.rc (exit code).
 # Stop: create $SMC_LEAN/thm4_iter/STOP, or let it idle out (default 2400 s without a request), or scancel.
-SRC_CO="${1:?usage}"; WANT="${2:?usage}"; IDLE_MAX="${3:-2400}"
+SRC_CO="${1:?usage}"; WANT="${2:?usage}"; IDLE_MAX="${3:-2400}"; QN="${4:-thm4_iter}"
+[[ "$QN" =~ ^thm4_iter[A-Za-z0-9_]*$ ]] || { echo "bad queue name $QN"; exit 2; }
 source /scratch/fb31/smc_lean/env.sh
 J=${SLURM_JOB_ID:-nojob}
-Q="$SMC_LEAN/thm4_iter"; mkdir -p "$Q/req" "$Q/out" "$Q/done"
+Q="$SMC_LEAN/$QN"; mkdir -p "$Q/req" "$Q/out" "$Q/done"
 LOG="$SMC_LEAN/logs/thm4-iter-$J.out"
 exec > "$LOG" 2>&1
 echo "thm4_iter_job: src $SRC_CO want $WANT idle_max $IDLE_MAX job $J host $(hostname) cpus $(nproc) start $(date -Is)"
