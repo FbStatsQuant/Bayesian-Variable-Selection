@@ -89,6 +89,8 @@ work. Handbook: `POLICIES.md`.
 **Machine split.** Desktop and Owls: quick iteration (single files, module targets, checkpoint builds). NOTS: full
 `check.sh` final runs (CP3 and every claim of a finished proof) and parallel per-module checks.
 
+**NOTS file policy (HQ, 2026-12-09): never bulk-`touch` existing /scratch files** (e.g. to dodge the scratch purge): an HPC-policy violation that can get the account flagged. Unpacking a fresh download with `tar -m` is fine. The toolchain is under `ELAN_HOME=/scratch/fb31/smc_lean/elan2` (`source env.sh`); never reference the old `/scratch/fb31/smc_lean/elan/` path.
+
 ### NOTS (full checks): `/scratch/fb31/smc_lean/`
 - **Every `sbatch` goes through `/scratch/fb31/smc_lean/nots_submit.sh <job-script> [args]`** (copy of record
   `Lean/scripts/nots_submit.sh`); never call `sbatch` directly. It counts all of fb31's tasks (BQTF included;

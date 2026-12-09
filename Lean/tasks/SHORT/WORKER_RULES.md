@@ -32,6 +32,8 @@ own branch, never force. End every commit message with `Co-Authored-By: Claude <
 
 **STANDING RULE (HQ + BQTF HQ, 2026-12-09): desktop Lean builds are SUSPENDED.** No SMC Lean build or single-file check (`desktop_build.sh`, `lake build`, `lake env lean`) restarts on the desktop without HQ's prior OK, requested through the Lean manager. Owls is off too. All compilation runs on NOTS via `nots_submit.sh` (the lead batches it; `Lean/scripts/nots/elab_batch_job.sh`).
 
+**NOTS file policy (HQ, 2026-12-09): never bulk-`touch` existing /scratch files** (e.g. to dodge the scratch purge): an HPC-policy violation that can get the account flagged. Unpacking a fresh download with `tar -m` is fine. The toolchain is under `ELAN_HOME=/scratch/fb31/smc_lean/elan2` (`source env.sh`); never reference the old `/scratch/fb31/smc_lean/elan/` path.
+
 **Builds (compute is shared and strictly guarded).**
 - Desktop (this machine): ONLY via `Lean/scripts/desktop_build.sh build <module targets>` or `... lean <file>` (Git
   Bash). It holds a shared lock (one build at a time for all agents), 6 cores, RAM guard. Never run a bare `lake`
