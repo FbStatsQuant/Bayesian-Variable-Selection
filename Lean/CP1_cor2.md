@@ -1,7 +1,6 @@
 # Checkpoint 1: Corollary 2 statement (Lean)
 
-**DRAFT for HQ fidelity review (not yet signed).** Worker W1-CP1 (`claude-opus-5-5`, high), task COR2, branch `lean/cor2`
-(worktree branch `t3/formalize-cor2-many`, baseline `eaae4674`).
+**DRAFT for HQ fidelity review (not yet signed).** Task COR2, branch `lean/cor2`, base `9ae4b5eb` (W1-CP1 `claude-opus-5-5`, high).
 
 Signed texts:
 - `Theory_work/Dept/t3/THM3.md` Part A §1.3 (Corollary 2, (i) and (ii), and the `O_P` paragraph), §1.1 (setting:
