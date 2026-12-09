@@ -113,6 +113,9 @@ work. Handbook: `POLICIES.md`.
   `nots_submit.sh`; the result always ends with one full `short_check_job.sh`.
 
 ### Owls (quick iteration): `~/Bayesian-Variable-Selection/_local/lean/`
+- **DISABLED (HQ order, 2026-12-08):** no SMC Lean work on Owls (a board hold there kills every `lake`/`lean`
+  process; never touch it or any BNP file). `owls_build.sh` refuses to start unless `SMC_OWLS_ENABLED=1`, to be
+  set only after HQ lifts the hold.
 - Owls is fragile (80 CPUs, 92 GB RAM, 3 GB swap; a memory crash takes it down). **Every SMC Lean build on Owls goes
   through `Lean/scripts/owls_build.sh`**, never a bare `lake build`: fixed CPUs 70-79 (10 in total for all SMC Lean
   work) + nice; systemd scope `MemoryMax=40G`, no swap; one build at a time across every team (flock queue on
