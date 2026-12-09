@@ -1615,3 +1615,14 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
 - **Cor 3 Lean CP1** (lean/cor3 @ 070efaa8b; 5 mains; deviations D-C3-1 to D-C3-10) is with the two HQ consultants (Fable CP, Astra) for a fidelity review.
 - **BQTF HQ agreed (17:15 CST; the owner confirmed it to them directly; recorded by BQTF under P11).** SMC Lean uses NOTS as needed until about 08:00 CST on 12-10, then gives NOTS back. BQTF has no submission planned tonight.
   - **HQ's obligation:** when the Lean work is done, or at 08:00, send BQTF HQ a short note that NOTS is free, giving the time and the jobs still running. Lean sends HQ the job list at 07:00 CST.
+
+## 2026-12-09 evening — Owner standing order: the freeze → compress → re-verify loop
+- **Owner:** "whatever theorem Lean proof is done needs to be sent to Theory so we start compressing it and then back to Lean."
+- **The loop is automatic, with no per-theorem HQ go-ahead:**
+  1. HQ freezes a result's original Lean proof and merges it to main.
+  2. The Lean manager sends Theory a hand-off within the hour.
+  3. Theory launches a Phase 1B pod at once. Zero-Lean commits merge to main after a non-author review PASS and a clean build; Lean-impacting commits are held.
+  4. A Lean P1B pod re-verifies (check.sh FINAL on the tree merged with main, plus a fresh non-author Fable verifier).
+  5. HQ merges paper + Lean together.
+- **Queue:** Thm 4 (Pod 4; planning starts now on the statement frozen at 8b11d70b, with an early hand-off draft from Lean), then Cor 3, then Thm 5 + Cor 4. Already in the loop: Thm 1/2, Cor 2G, Thm 3 + Cor 2.
+- **Cor 3 Lean CP1:** Astra says sign with one condition: (II-a) must name the paper's starting index n_1(M) = max{n_0(M), n_ε(M), n_m(M)} on Cor 2(i)'s witnesses. This has been sent to the lead to draft. The signature waits for the Fable consultant.
