@@ -1,0 +1,26 @@
+# Locked A5 spans (LaTeX source; matched after whitespace normalisation). Source: THEORY_LOCKS.md @ b38e2203b.
+# Thresholds / sixth main cor_coef_IIa_transfer (I05, K03, K05, K07, K12, K14) and (II-a) Steps 1-2 (I19, I20, K15)
+Fix $M\ge M_0$ and $n\ge n_1(M)$, where $n_1(M)$ is the largest of $n_0(M)$, the least $n$ from which
+$\epsilon_n\le1/(29L^2)$ (it exists: $\log n/n$ decreases for $n\ge3$), and the least $n$ with
+$m_M\le(C_qM+1)\log n$, $m_M=2s_{\Cc}+\lceil C_1M\rceil$.
+$n\ge n_0(M)$ implies $n\ge n_{C_qM+1}$, the onset of the candidate A4
+$\abs U\le2\abs{\SzC}+C_1M\le2s_{\Cc}+C_1M\le m_M$
+# Input of (II-a) and its constants (K11, K13, K01, K02)
+fixed $c_H>0$, $M_0\ge1$ and $C_1>0$, depending only on $(s_{\Cc},A,L,c_\psi,\bar\kappa)$, with $C_1$ depending on
+$(s_{\Cc},A,c_\psi,\bar\kappa)$ only, such that, for every fixed $M\ge M_0$ and all $n\ge n_0(M)$,
+$C_L=162L^2$ and the factor $8$ come from
+# (II-b) Step 2 (K22) and Step 3 (I24, K20, K25)
+Let $q_n(1)=\min\{\abs{\Cc},\lceil C_q\log n\rceil\}$ with $C_q$ computed at $s_{\Cc}$
+$\mathcal E:=\mathcal E^+_{\rm des}(q_n(1))$ be the design event of Lemma~\ref{lem:B-des} for the candidate problem.
+$n\ge\max\{5,2s_{\Cc},n_B(s_{\Cc},A,L),n_{C_q+1},4/\varphi^2\}$
+C_R:=\frac{(24+32\bar\kappa)s_{\Cc}+4\bar\kappa}{\varphi^2}
+$\Ps(R_n>K)\le C_R/K+5n^Ae^{-c_2n/L^4}$
+$\norm\delta_{\rm pr}\le\sqrt{s_{\Cc}}\norm\delta_{\rm st}$
+indices are those of the input and of Step 2
+On the other data sets (no defined posterior, or $\pi(T)=0$) put $R_n:=0$
+# Posterior conventions (L21)
+\paragraph{Convention.} On a data set without a defined posterior the posterior probability of every bad event is read
+# Black-box citations that must stay as cited (L48-L53, consumers A3:M0, A3:R, Cor 2(i))
+Lemma~\ref{lem:B-score}(a), (c), (g), (h)
+Lemma~\ref{lem:B-des}(P$^+$), (i), (ii), (iv)
+Corollary~\ref{cor:many}(i), display~\eqref{eq:cor2i}

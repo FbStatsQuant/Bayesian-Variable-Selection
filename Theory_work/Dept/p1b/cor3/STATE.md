@@ -1,0 +1,43 @@
+# Pod 5 (Cor 3 `cor:coef`) · STATE
+
+Branch `theory/p1b-cor3` from main 8701b940. Charter: `Theory_work/Dept/p1b/BRIEF.md` + Theory manager launch order (2026-12-09).
+- Manager: Opus 5.5 (CP, high). Orchestrates only.
+- Edits only `Manuscript/jrssb_draft/appendix/A5_cor3.tex` and this folder. Never `Lean/`. No shared §A.1 item without the Theory manager's OK.
+
+## Locks
+- Statement `sections/04_main_results.tex` l.354–423 (incl. the Thresholds paragraph) and all of `sections/`, `B_assumptions.tex`,
+  `B2_result_remarks.tex`, signed remarks: locked (out-of-scope file check).
+- Lock list: `Lean/tasks/COR3/THEORY_LOCKS.md` @ b38e2203b (origin/lean/cor3), written against A5 @ 0e292af7a; A5 is
+  unchanged from 0e292af7a to main 8701b940, so its line numbers hold.
+- Lean status: CP1 signed at 070efaa8b with conditions; proofs starting. NOT frozen. Lean lead's rule: a label-stable edit is
+  UNSAFE if it changes a hypothesis list, a §1.3 constant or the role of a §1.4 lemma; ask first.
+- Part 2 of the locks (R01–R20) = places where Lean already differs: commit-B candidates. U1–U8 are the Lean Dept's.
+- Consumers: A5 cites `A3:M0`, `A3:R` (Pod 3 zero-Lean A3 merged; its B pending), Cor 2(i) `eq:cor2i` as a premise.
+
+## Tools
+- `tools/build.sh` full build in a scratch copy (pdflatex → bibtex → pdflatex ×2); reports errors, undefined, multiply-defined, §A.5 page span.
+- `tools/lockcheck.sh` = scope check + `tools/stepstable.py` (labels; theorem-like env order and bodies; labelled displays;
+  skeleton of subsubsections/paragraphs/Step heads/item tags; `tools/lockspans.txt`). `STEPSTABLE=0` for commit B.
+  Tested 2026-12-09: catches a constant change inside A5:HL, a renamed step head, and a moved Thresholds span.
+
+## Commit rule
+- Commit A = zero-Lean, step- and label-stable. Gate: lock check PASS, clean build, non-author review PASS → SHA to the Theory manager; HQ merges.
+- Commit B = anything that changes a step, an intermediate statement, an event, a constant or the route. Drafted separately
+  (`commitB/`) with a Lean memo; held until the Cor 3 Lean freeze.
+
+## Staff
+| seat | provider / model | task id |
+|---|---|---|
+
+## Log
+- 2026-12-09: branch created from origin/main 8701b940; tools written and tested.
+
+## Step status
+1. PLAN: in progress
+2. Commit A: —
+3. Non-author review: —
+4. Commit B hand-off memo (after Lean freeze): —
+5. Delivery: —
+
+## Hard clocks
+- Astra stops about 06:34 CT 2026-12-10. Commit and push ALL Astra work in 06:10–06:25 CT. After that, gates = non-author Fable.
