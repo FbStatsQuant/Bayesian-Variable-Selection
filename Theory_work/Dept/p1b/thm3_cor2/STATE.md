@@ -23,10 +23,11 @@ only), `lean-cor2-original` (d9f6abcb); signed `Theory_work/Dept/t3/THM3.md`; us
 - 16:4x: WRITE WAVE step 1: Fable writes Thm 3 commit-A parts in A3 (l.1–568, 776–end); Astra A writes Cor 2 staging `tex/cor2_A.tex`, `tex/cor2_B.tex` (block l.569–775); manager splices.
 - HQ rulings: PRIORITISE commit A (send SHA after non-author Astra review → HQ merges at once); commit B after A is delivered, Lean at lower priority; signed note 2 deferred to Phase 2 (B2/B_assumptions untouched).
 - 15:4x: COMMIT A candidate a0f799ac: A3 904→611 lines; paper 188→182 pp (rebased base 188); §A.4 pp.81–92; build 0/0/0/0; lockcheck PASS. Thm 3 part saved −115 (below the −180 estimate; Astra C fixes needed text), complements −118, Cor 2 207→147. Cor 2 block reviewed (R_A_COR2_ASTRA PASS-WITH-FIXES, fixed). Thm 3 part under non-author review: Astra R2 (l.1–274), Astra R3 (l.275–453 + complements). Commit B held until A is delivered (HQ ruling).
+- 16:0x: Thm 3 reviews: R2 (l.1–274) PASS-WITH-FIXES (2 wording fixes), R3 (l.275–453 + complements) PASS (2 nits); all applied. Rebuild 182 pp 0/0/0/0, lockcheck PASS. COMMIT A = 0a024ccb (paper diff only A3_thm3.tex: 904→611). Sent to Theory manager.
 
 ## Step status
 1. Reduction plan: APPROVED
-2. Write (2 commits: zero-Lean, then route): IN PROGRESS (commit A)
+2. Write: commit A DONE (0a024ccb, reviewed); commit B pending
 3. Non-author review: —
 4. Hand-off memo: —
 5. Delivery: —
