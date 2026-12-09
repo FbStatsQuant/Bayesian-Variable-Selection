@@ -213,4 +213,29 @@ jointly Gaussian, unit variances, `Corr(x₁, x₃) = ρ = 1/2`, `x₂` independ
 - 2026-12-09, worktree `t3-4b085d27-…` at `eaae4674` + CP1 files: `bash Lean/scripts/statement_guard.sh --text-only`
   — **reported `STATEMENT GUARD FAILED`, for reasons predating this branch**: baseline `Lean/tasks/SHORT/guard/` is not on `9ae4b5eb` (it lives on `lean/short-cleanup` at `a6741f15`). Run with that baseline restored temporarily (untracked, removed afterwards): build pins `same`; `ThmD/Statement.lean` `same`; **all 6 signatures identical**; two FAILs, both pre-existing doc-comment edits already at `9ae4b5eb` (`ThmS/Statement.lean` l.6 `thm:th-select` → `thm:select`; `ThmD/Companion.lean` l.11 "Remark `rem:th-thresholds`" → "the display `eq:csel`"). `git diff --stat 9ae4b5eb` over every protected directory (`ThmD ThmS Cor2G Assumptions Model Posterior Hellinger Design LinAlg Probability Prior Scale Size`, build pins): empty.
   - **Manager ruling (2026-12-09):** `Lean/tasks/SHORT/guard/` reaches `main` when Thm 1/2 short merges; the temporary-copy check above (all 6 signatures identical; only pre-existing docstring diffs in `ThmS/Statement.lean` and `ThmD/Companion.lean`) is accepted for now.
+- **2026-12-09 — FINAL MODE PASS**, NOTS **`check.sh` (final mode)** + `#check`/`#print axioms` extra audit, Slurm job **`3164909`** (`smclean-cor2-final`, 16 cores on `bc12u15n1`, `--mem=64G`, staged to node-local `/tmp/smclean-cor2-final-3164909` on XFS with `ELAN_HOME=/scratch/fb31/smc_lean/elan2`, Lean-verified commit **`eb700e44`** = `eb700e44c15e74dd05b1e4c608e6839a3c136964`, log `/scratch/fb31/smc_lean/logs/cor2-final-3164909.out`, `check_build.log` at `/scratch/fb31/smc_lean/logs/cor2-final-3164909-check_build.log`): **COMPLETED (`ExitCode 0:0`, elapsed `00:16:48`, `MaxRSS 32752728K`, `staging dir removed: yes`)**:
+  - **Frozen HQ-signed CP1 (`a381c143`) byte-identity check (PASS):** `Lean/SmcBvs/Cor2/Statement.lean` lines 1–66 (through `CandGaussianResidual.res_law`) are byte-identical (`sha256=70d16826e740c70b`, LF-only) to `a381c143:Lean/SmcBvs/Cor2/Statement.lean`, and all three theorem headers (`theorem cor_many_dist` .. `:=`, `theorem cor_many_dist_window` .. `:=`, `theorem cor_many_select` .. `:=`, including the HQ-mandated `Integrable` conjunct) in `Lean/SmcBvs/Cor2/Proof.lean` are byte-identical (`sha256` prefixes `ed2779fcbc80d000`, `587b56e3f88ed111`, `e295625cf83c7ada`) to `a381c143:Lean/SmcBvs/Cor2/Statement.lean`.
+  - `lake build Mathlib --no-build`: up to date (`8555` Mathlib `.olean`s, `8536` `.lean`s; mode `staged`); `Lean (version 4.35.0-rc2, x86_64-unknown-linux-gnu, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)`.
+  - Protected files diff vs `9ae4b5eb`: `0` lines changed.
+  - `scripts/check.sh` (FINAL mode, `real 6m25.994s`, `check.sh exit 0`): `Build completed successfully (9054 jobs).`, `sorry: 0`, `admit: 0`, `native_decide: 0`, `axiom keyword: 0`, **`CHECK PASSED (final mode)`**.
+  - **Verbatim `#print axioms` output of all 17 `MAINS`** (plus 11 extra Cor 2 witnesses / counterexamples / Lemma `A3:R` theorems, `cor2_extra exit 0`):
+    - `'SmcBvs.thm_th_dist' depends on axioms: [propext, Classical.choice, Quot.sound]`
+    - `'SmcBvs.thm_th_dist_window' depends on axioms: [propext, Classical.choice, Quot.sound]`
+    - `'SmcBvs.thm_th_dist_density' depends on axioms: [propext, Classical.choice, Quot.sound]`
+    - `'SmcBvs.thm_th_dist_window_density' depends on axioms: [propext, Classical.choice, Quot.sound]`
+    - `'SmcBvs.thm_th_select' depends on axioms: [propext, Classical.choice, Quot.sound]`
+    - `'SmcBvs.cor_fixed_effects' depends on axioms: [propext, Classical.choice, Quot.sound]`
+    - `'SmcBvs.cor2g_part1_dist' depends on axioms: [propext, Classical.choice, Quot.sound]`
+    - `'SmcBvs.cor2g_part1_select' depends on axioms: [propext, Classical.choice, Quot.sound]`
+    - `'SmcBvs.cor2g_part2_dist_fg0' depends on axioms: [propext, Classical.choice, Quot.sound]`
+    - `'SmcBvs.cor2g_part2_dist_fgh' depends on axioms: [propext, Classical.choice, Quot.sound]`
+    - `'SmcBvs.cor2g_part2_dist_fj' depends on axioms: [propext, Classical.choice, Quot.sound]`
+    - `'SmcBvs.cor2g_part2_select_fg0' depends on axioms: [propext, Classical.choice, Quot.sound]`
+    - `'SmcBvs.cor2g_part2_select_fgh' depends on axioms: [propext, Classical.choice, Quot.sound]`
+    - `'SmcBvs.cor2g_part2_select_fj' depends on axioms: [propext, Classical.choice, Quot.sound]`
+    - `'SmcBvs.cor_many_dist' depends on axioms: [propext, Classical.choice, Quot.sound]`
+    - `'SmcBvs.cor_many_dist_window' depends on axioms: [propext, Classical.choice, Quot.sound]`
+    - `'SmcBvs.cor_many_select' depends on axioms: [propext, Classical.choice, Quot.sound]`
+    - `'SmcBvs.null_target_witness'`, `'SmcBvs.omitted_predictor_witness'`, `'SmcBvs.boundedSNR_OV'`, `'SmcBvs.cand_betaMin_not_implied'`, `'SmcBvs.cand_sparsity_not_implied'`, `'SmcBvs.CandGaussianResidual.blp_unique'`, `'SmcBvs.CandGaussianResidual.toGaussianLinearModel'`, `'SmcBvs.CandGaussianResidual.integrable_lossExact'`, `'SmcBvs.Cor2.full_to_cand_subGaussian'`, `'SmcBvs.Cor2.full_to_cand_noNearCollinearity'`, `'SmcBvs.Cor2.full_to_cand_boundedSNR'`: each depends only on `[propext, Classical.choice, Quot.sound]`.
+  - `SUMMARY cor2-final eb700e44c15e74dd05b1e4c608e6839a3c136964 check=PASS extra=PASS`; `SORRY_LIST = 0`.
 - Note on desktop lock: `C:/Users/felip/BVS-wt/.lean-desktop-lock` was held since `2026-12-09 00:15` by orphaned Cor 2G wrappers (`t3-ea84ded4`, `Cor2G.Part1.Dist`); cleared by the Manager at `12:30`. Desktop builds were avoided during CP1, which was verified on NOTS (`3164701`) plus independently in `W4-NonVacuity` (`229b3e21`).
