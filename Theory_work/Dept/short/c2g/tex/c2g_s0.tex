@@ -51,7 +51,7 @@ $c_w\log n\ge s$, which condition (a) of $\S\ref{A4:s2.2}$ gives for $n\ge n_{\r
 $\Om^w:=\{S:\abs S\le\min(\mbar,K_{\rm cap})\}$, conditioning on $\{\abs S\le\mbar\}$ gives
 $\pi^w(S)=\ell(S)/\sum_{\Om^w}\ell$ with the same laws of $(\theta,v)$ given $S$; it is the posterior of the method
 with cap $\min(\mbar,K_{\rm cap})$ (the prior's normalising constant cancels). If $\pret=p$ and $n\ge2s$, then
-$S_0\in\Om^w$ and
+$s_0\le\min(\mbar,K_{\rm cap})$ (as $s_0\le s\le\mbar$, $s_0\le p$, $s\le n/2$), so $S_0\in\Om^w$ and
 \begin{equation}\label{A4:eq0.2}\tag{0.2}
 \pi^w(S)\le\ell(S)/\ell(S_0)\qquad(S\in\Om^w).
 \end{equation}
@@ -67,7 +67,8 @@ $S\ne\emptyset$ and $\lmin(G_S)\ge g>0$ then $M_S\succeq\frac n{n+1}\big(1-\frac
 $M_S=h(X_{c,S}X_{c,S}^\top)$, $h(\lambda):=\frac{n\lambda}{(n+1)\lambda+1}=\frac n{n+1}\big(1-\frac1{(n+1)\lambda+1}\big)$,
 as $X_{c,S}H_S^{-1}=\{(n+1)X_{c,S}X_{c,S}^\top+I\}^{-1}X_{c,S}$; $h$ is increasing, $h(0)=0$, $h<\frac n{n+1}$;
 the nonzero eigenvalues of $X_{c,S}X_{c,S}^\top$ are those of $G_S$, with eigenvectors spanning
-$\operatorname{col}(X_{c,S})$. Monotonicity: Lemma~\ref{lem:B-aux-ridge}(b), $c=1$.
+$\operatorname{col}(X_{c,S})$; under the floor they are $\ge g$, and
+$h(g)\ge\frac n{n+1}\big(1-\frac1{(n+1)g}\big)$. Monotonicity: Lemma~\ref{lem:B-aux-ridge}(b), $c=1$.
 \item[\textup{(D2)}]\AfourLab{D2}{(D2)} $1\le D_S\le(n+1)^{\abs S}$; $D_T/D_S\le(n+1)^{\abs T-\abs S}$ for
 $S\subseteq T$ (Lemmas~\ref{lem:B-score}(b), \ref{lem:B-aux-det}(b); $D_\emptyset=1$).
 \item[\textup{(D3)}]\AfourLab{D3}{(D3)} $w(k)/w(k')\le(2p)^{k'-k}$ for $k<k'\le p$;

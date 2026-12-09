@@ -185,7 +185,7 @@ for a standard normal $\mathsf z$). \emph{Tails.} For $\mathsf G\sim\mathrm{Gamm
 \[\textup{(i)}\ \P(\mathsf G\ge\nu+\sqrt{2\nu x}+x)\le e^{-x};\quad\textup{(ii)}\ \P(\mathsf G\le\nu-\sqrt{2\nu x})\le e^{-x};\quad
 \textup{(iii)}\ \P(\chi^2_r\ge2d\log2+4x)\le e^{-x}.\]
 Indeed $\log\E e^{u(\mathsf G-\nu)}=-\nu\log(1-u)-\nu u$ for $u<1$. At $u=-\lambda<0$ this is at most
-$\nu\lambda^2/2$, and Chernoff's bound at $\lambda=\sqrt{2x/\nu}$ gives (ii). At $u=2\lambda_{\rm LM}$, Chernoff's
+$\nu\lambda^2/2$ ($\log(1+\lambda)\ge\lambda-\lambda^2/2$), and Chernoff's bound at $\lambda=\sqrt{2x/\nu}$ gives (ii). At $u=2\lambda_{\rm LM}$, Chernoff's
 bound for (i) is the left side of \eqref{A4:eqLM} at $d=2\nu$, where $\nu+\sqrt{2\nu x}+x=\frac12(d+2\sqrt{dx}+2x)$.
 (iii): $\E e^{\chi^2_r/4}=2^{r/2}\le2^{d/2}$, so by Markov's inequality the probability is at most
 $2^{d/2}e^{-(2d\log2+4x)/4}=e^{-x}$.
