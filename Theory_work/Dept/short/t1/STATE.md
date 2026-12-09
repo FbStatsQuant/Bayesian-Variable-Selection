@@ -83,6 +83,14 @@ Astra reviews the CP-A plan once the lead has merged the reports.
   correspondence table (alternatives reduced to an owner-options list). N1's rival route (`audit/N1_routes.md`) is
   kept as input to the owner-options list only. Z-B, Z-C, CIT-A, CIT-B, F3, N2 told to tag every cut by kind and to
   move route changes to owner options.
+- 2026-12-08: T2 accepted the §A.1 split. From T2's `TARGET_MAP.md` (dept/theory-t2-short cce77889): §A.3 cites no
+  §A.1 label, so §A.1 is off Thm 2's path; T2 targets the older selection branch of §A.1 for removal and audits the
+  misspecification branch (A0a part, A0h) for the LATER list only; `lem:B-red` stays T1's.
+- 2026-12-08: **HOLD.** No rewrite of any tool that §A.3 Parts A–B and §A.1.6/7/8/12 both prove until T2's
+  comparison and redirect table arrives (one-copy tools: T1 decides, T2 co-signs).
+- 2026-12-08: told T2 that Thm 1 needs from `def:B-fd` only (E), (C), (ND) and the cutoff $m_n(t)$ (A0d 67–72), which
+  the Thm 1 part will carry; `def:B-msharp`, `prop:B-cutoff`, (F_λ), (F_w), (BM), $J^{m samp}_n$ are T2's to remove.
+  `A1_thm1.tex` line 306 cites `def:B-msharp` for $m_n(t)$: a wrong pointer, to fix in the rewrite.
 
 ## Next
 1. Collect the eleven reports; lead writes `CPA_PLAN.md`: path graph, ON/OFF pages now, target map per subsection

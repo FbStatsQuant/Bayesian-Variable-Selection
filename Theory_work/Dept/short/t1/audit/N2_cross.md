@@ -1,5 +1,40 @@
 # N2 Cross-Theorem Duplicate Hunt (Thm 1 vs Thm 2 vs §A.1, Paper & Lean)
 
+## 0. Owner-Rule Revision & §9 Tagging (2026-12-08)
+
+Per `TEAM_BRIEF.md` §9 (**same mathematical proof, only shorter**; no new good events, decompositions, union-bound orders, or replacement proofs), every item `X01`–`X17` below is classified as **ALLOWED** (preserves both proofs' skeletons) or **WITHDRAWN → OWNER OPTION**:
+
+| Item | §9 Tag | Path label (§8) | Skeleton preserved? | Allowed saving (T1; T2; Lean) |
+|---|---|---|---|---|
+| **X01** | `DUPLICATE` + `BOOKKEEPING` | `OFF` (`A0f`) / `ON-T1` | **Yes** — `A0f` is the legacy pre-size copy of `A1` | **T1: ~310 L (~5.4 pp)**; T2: 0; Lean: 0 |
+| **X02** | `DUPLICATE` | `OFF` (legacy copy) / `ON-T2` | **Yes** — deletes one of two full copies of Thm 2 + Cor 1 | T1: 0; **T2: ~790 L (~14.0 pp)**; Lean: 0 |
+| **X03** | `DUPLICATE` | `SHARED` + `LATER` | **Yes** — merges `lem:B-score`/`aux-det`/`aux-ridge` & `A2` Part A | **T1: ~45 L (~0.8 pp)**; T2: in X02; Lean: 0 |
+| **X04** | `DUPLICATE` | `SHARED` | **Yes** — same $\mathsf q(S)$, subset ratio, concavity gap stated once | **T1: ~25 L (~0.4 pp)**; **T2: ~35 L (~0.6 pp)**; **Lean: ~85 L (T2)** |
+| **X05a** | `DUPLICATE` | `SHARED` | **Yes** — shared `mcB` envelope + Lean `cIG`/`cIGw` dedup only | T1: 0; **T2: ~10 L (~0.2 pp)**; **Lean: ~50 L (T2)** |
+| **X05b** | **WITHDRAWN → OWNER OPTION** | `SHARED` | **No** — Stirling bound replaces Thm 2's $F(v)/c_{\rm IG}/I/\{E'\le2N\}$ proof | *(Owner option only: ~15 L T1, ~20 L T2, ~390 L Lean)* |
+| **X06a** | `DUPLICATE` + `TANGENT` | `SHARED` + `LATER` | **Yes** — cuts `A2:scalar/chisq`; unifies `ChiSqMgf`/`GammaMgf` & dead Lean wrappers | T1: 0; T2: in X02; **Lean: ~80 L (T1) + ~120 L (T2)** |
+| **X06b** | **WITHDRAWN → OWNER OPTION** | `SHARED` | **No** — switching Lean Thm 1 `lem_chi_a` ($2d\log2+4x$) to $2d+3x$ shifts constants | *(Owner option only: ~30 L Lean T1)* |
+| **X07** | `DUPLICATE` | `SHARED` | **Yes** — same G1 + same $p^k$ projection union bound stated once (gen. $t$ vs $\log n$) | **T1: ~15 L (~0.3 pp)**; **T2: ~25 L (~0.4 pp)**; **Lean: ~60 L (T1) + ~80 L (T2)** |
+| **X08a** | `DUPLICATE` + `INLINE` | `SHARED` + `LATER` | **Yes** — merges `prop:B-conc`/`lem:B-des`; single-set Gram floor `B.1`; Lean `gram_floor_one` | **T1: ~65 L (~1.1 pp)**; **T2: ~85 L (~1.5 pp)**; **Lean: ~94 L (T2)** |
+| **X08b** | **WITHDRAWN → OWNER OPTION** | `ON-T2` | **No** — adopting $\mathcal E^+_{\rm des}(q_n)$ ($\mathcal E_0$) in paper Thm 2 changes its design event (drops `A2:snr`) | *(Owner option only: ~40 L T2 paper; already in Lean `ThmS/Design.lean`)* |
+| **X09** | `DUPLICATE` | `SHARED` + `LATER` | **Yes** — merges 4 copies of prior-weight inequalities & Lean `wPrior_pow_le` | **T1: ~20 L (~0.3 pp)**; **T2: ~25 L (~0.4 pp)**; **Lean: ~15 L (T1) + ~50 L (T2)** |
+| **X10a** | `DUPLICATE` | `ON-T2` (Lean) | **Yes** — Lean `ThmS/FD/Defs.lean` already sets `msharp := mcut ... 0`; cuts `msharp_add_le` | Paper: 0; **Lean: ~55 L (T2)** |
+| **X10b** | **WITHDRAWN → OWNER OPTION** | `ON-T2` (paper) | **No** — replacing paper Thm 2's implicit $m^\sharp_n$ with $m_n(0)$ changes cutoff definition | *(Owner option only: ~45 L T2 paper)* |
+| **X11** | `DUPLICATE` | `SHARED` + `LATER` | **Yes** — same unit-noise transfer, null-response, Fubini conditioning stated once | **T1: ~30 L (~0.5 pp)**; **T2: ~45 L (~0.8 pp)**; **Lean: ~35 L (T1) + ~60 L (T2)** |
+| **X12** | `DUPLICATE` + `TANGENT` | `ON-T2` + `LATER` | **Yes** — verbatim duplicate `lem:B-post`/`A2:summaries` & `prop:B-lb`/`A2:ratelb` | T1: 0; T2: in X02; Lean: 0 |
+| **X13** | `DUPLICATE` + `BOOKKEEPING` + `TANGENT` | `SHARED` / `OFF` (`rem:B-csel`) | **Yes** — shared onset $n_R$, drops `A0f` conventions & non-proof `rem:B-csel` | **T1: ~20 L (~0.3 pp)**; **T2: ~45 L (~0.8 pp)**; **Lean: ~15 L (T2)** |
+| **X14** | `DUPLICATE` | `SHARED` (Lean) | **Yes** — verbatim `exists_orthDiag`/`quad_orthDiag` duplicate in `GaussInt`/`Gaussian` | Paper: 0; **Lean: ~70 L (shared — T1 & T2)** |
+| **X15** | `BOOKKEEPING` | `SHARED` (Lean) | **Yes** — pure import-boundary split (`Posterior/Contrast.lean`, `Scale/Model.lean`); zero proof edits | Paper: 0; T1 Lean: 0; **Lean: ~3,900 L (T2)** |
+| **X16** | `DUPLICATE` + `EXACT-CITATION` | `SHARED` (Lean) | **Yes** — consolidates 15 micro-duplicates & replaces hand-proved Mathlib helpers | Paper: 0; **Lean: ~110 L (T1) + ~170 L (T2)** |
+| **X17** | `DUPLICATE` + `TANGENT` | `OFF` (commentary) | **Yes** — keeps A5/$C_\beta$ counterexamples once in `B_assumptions.tex` | **T1 comm.: ~133 L (~2.3 pp)**; `A0h`: ~75 L; Lean: 0 |
+
+**Revised §9-compliant totals (same mathematical proofs, non-overlapping):**
+- **Paper (allowed):** **Thm 1: ~530 L (~9.2 pp)** (+133 L / ~2.3 pp commentary `X17`); **Thm 2: ~1,060 L (~18.6 pp)** (~790 L wholesale duplicate `X02` + ~270 L incremental `DUPLICATE`/`BOOKKEEPING`/`TANGENT`).
+- **Lean (allowed):** **Thm 1: ~370 L**; **Thm 2: ~4,750 L** (~3,900 L import split `X15` + ~850 L direct deduplication).
+- **Withdrawn to Owner Options only (`X05b`, `X06b`, `X08b`, `X10b`):** ~15 L T1 + ~105 L T2 paper; ~420 L Lean.
+
+---
+
 Scope: cross-theorem redundancies (category R1, plus coupled R2–R4 cleanups) across §A.1 (`A0*.tex`), §A.2 (`A1_thm1.tex`, `THM1.md`), §A.3 (`A2_thm2.tex`, `THM2.md`), and Lean (`Lean/SmcBvs/`). Calibration from `BRIEF.md` §2: ~57–60 tex lines/page. All items touch shared §A.1 or shared Lean modules (`SHARED: yes`) and require manager coordination with Team T2.
 
 ## 1. Cross-Theorem Length Ledger
@@ -63,31 +98,26 @@ Non-overlapping accounting: `X02` counts deleting one complete duplicate copy of
 | **Lean** `Probability/Gaussian.lean:334–495` `lintegral_exp_quad`, `chiSqMgf_proj`, `chiSqMgf_dotProduct_self`, `chiSqMgfLe_of_le_proj`, `lintegral_exp_le_proj` | Quadratic-form Gaussian MGF $\prod(1-\lambda_i)^{-1/2}$ & projection $\chi^2$ MGF | Both Thm 1 (`Moment`, `Noise`, `NoiseAux`, `CondLaw`) & Thm 2 (`Chi`) | `chiSqMgfLe_of_le_proj` (L444) has **0 external uses** (`X06`). |
 | **Lean** `Probability/SubExp.lean:70–867` `SubG.*`, `pi_sq_*_tail_gen`, `B1_*`, `B2_*` | Sub-Gaussian tail/moments, `B1_lower/upper/mean_tail`, `B2_lower/upper_tail`, `B2_shifted_moments` | `Design/B1.lean`, `Design/BR.lean`, `Design/LDes.lean` (shared by Thm 1 & Thm 2) | `B1_*` and `B2_*` are instances of `pi_sq_*_tail_gen`; `B1_1_*` (L597–665) have 0 external uses. |
 
-## 4. Top Five Safe Cuts (Ranked by Non-Overlapping Saving)
+## 4. Top Five Safe Cuts (Ranked by §9-Compliant Non-Overlapping Saving)
 
-1. **`X02` — Delete the wholesale duplicate copy of Theorem 2 + Corollary 1** (~790 tex lines / ~14.0 pp for Thm 2): keep one canonical proof in `A2_thm2.tex` citing shared §A.1 tools; drop `A0g_proof_S.tex`, `A0i:815–1109`, `A0e:260–288`, `A0d:160–209`, `A0a:89–161`, and `A2`'s duplicated Parts A–B. Redirect 3 cross-references (`A4_cor2g`, `A0h`, `B_assumptions`).
-2. **`X15` — Split Lean transitive imports out of `ThmS/FD/Frame.lean` and `Scale/Basic.lean`** (~3,900 Lean lines off Thm 2 closure): move ~150 shared lines to `Posterior/Contrast.lean` and split `Scale/Model.lean` from `Scale/Hellinger.lean`. Zero mathematical change.
-3. **`X01` — Delete the wholesale duplicate copy of Theorem 1 (`A0f_proof_D.tex`) + `A1` restatements** (~310 tex lines / ~5.4 pp for Thm 1): `A1_thm1.tex` strictly strengthens `thm:th-dist` (joint density + size); nothing outside `A0h:538–546` cites `A0f` or `thm:th-dist`.
-4. **`X08` — Unify design events on $\mathcal E^+_{\rm des}(q_n(M))$ + single-set Gram floor `A2:eq:B.1`** (~65 L T1 + ~125 L T2 in paper, ~94 L Lean): collapse `prop:B-conc`/`lem:B-des` wrapper, adopt $\mathcal E^+_{\rm des}(q_n(1))$ for Thm 2 (already proved in Lean `ThmS/Design.lean`!), delete `lem:B-floor` and `A2:snr` ($M_E^{\rm sel}$), parameterise `Design/B2.lean:gram_floor` by one `T`.
-5. **`X05` — Replace both large-model tail proofs with one Stirling mixture-density lemma** (~15 L T1 + ~30 L T2 in paper, ~440 Lean lines across `DenAux.lean` + `SizeDen.lean`): eliminates $F(v)$, $c_{\rm IG}$, interval $I$, and $\{E'\le 2N\}$ completely.
+1. **`X02` (`DUPLICATE`) — Delete the wholesale duplicate copy of Theorem 2 + Corollary 1** (~790 tex lines / ~14.0 pp for Thm 2): keep one canonical proof in `A2_thm2.tex` citing shared §A.1 tools; drop `A0g_proof_S.tex`, `A0i:815–1109`, `A0e:260–288`, `A0d:160–209`, `A0a:89–161`, and `A2`'s duplicated Parts A–B. Redirect 3 cross-references (`A4_cor2g`, `A0h`, `B_assumptions`).
+2. **`X15` (`BOOKKEEPING`) — Split Lean transitive imports out of `ThmS/FD/Frame.lean` and `Scale/Basic.lean`** (~3,900 Lean lines off Thm 2 closure): move ~150 shared lines to `Posterior/Contrast.lean` and split `Scale/Model.lean` from `Scale/Hellinger.lean`. Zero mathematical change.
+3. **`X01` (`DUPLICATE`) — Delete the wholesale duplicate copy of Theorem 1 (`A0f_proof_D.tex`) + `A1` restatements** (~310 tex lines / ~5.4 pp for Thm 1): `A1_thm1.tex` strictly strengthens `thm:th-dist` (joint density + size); nothing outside `A0h:538–546` cites `A0f` or `thm:th-dist`.
+4. **`X08a` (`DUPLICATE` + `INLINE`) — Collapse `prop:B-conc`/`lem:B-des` wrapper & deduplicate single-set Gram floor `A2:eq:B.1` + Lean `gram_floor_one`** (~65 L T1 + ~85 L T2 in paper, ~94 L Lean): keeps Thm 1's $\mathcal E^+_{\rm des}(q_n(M))$ and Thm 2's $\mathcal E_{\rm des}(q_n)$ untouched while proving the Gram-floor Rayleigh step once.
+5. **`X11` (`DUPLICATE`) — Unify scale-transfer, null-response, and fixed-design Fubini conditioning** (~30 L T1 + ~45 L T2 in paper, ~95 L Lean): states the identical conditioning/null-response boilerplate once after `lem:B-scale` and in `Scale/Basic.lean`.
 
-## 5. Route Ideas (Unified §A.1 Architecture & Stirling Tail)
+## 5. Architecture Note (Same-Skeleton §A.1 Deduplication Only; Route Changes Withdrawn per §9)
 
-- **Unified §A.1 core (paper):** Structure §A.1 as **tools only** (~750–850 tex lines total instead of 3,438!), with NO legacy copies of Thm 1 (`A0f`) or Thm 2 (`A0g`, `A0i:815–1109`):
-  1. `A0b`: notation & conventions.
-  2. `A0c` (deterministic & conditioning tools): `lem:B-post` (`X12`), merged `lem:B-score` (`X03`), merged prior-weight lemma (`X09`), `lem:B-scale` + fixed-design conditioning/null-response lemma (`X11`), `lem:B-hell`, `lem:B-window` + onset $n_R$ (`X13`).
-  3. `A0d` (probabilistic & shared score tools): `lem:B-aux-subg`, `lem:B-aux-chi` (`X06`), merged design-event proposition on $\mathcal E^+_{\rm des}(q)$ with single-set Gram floor `A2:eq:B.1` and unified cutoff $m_n(t)$ (`X08`, `X10`), projection noise-event lemma (`X07`), score-ratio + Stirling large-model tail lemma (`X04`, `X05`).
-  4. Then §A.2 (`A1_thm1.tex`) proves Thm 1 + Cor 2(i) (containing Thm 1's fixed-design core + transfer, ~450–500 L), §A.3 (`A2_thm2.tex`) proves Thm 2 + Cor 1 (~280–330 L), and §A.4 (`A0h_proof_M.tex`) proves Thm 3 + Cor 2(ii).
-- **Rigour sketch for Stirling large-model tail (`X05`):** On $\{b_-\le\hat b\le b'_+\}$ with $\mathsf Q_{\Sz}\le\norm{\mathsf e}^2+\Delta$, let $\mathsf x:=b'_++(\norm{\mathsf e}^2+\Delta)/2>0$ and $a:=\bar a_n=a_0+n/2>0$. Using $\mathsf q(S)\le w(\abs S)\mathsf m_{b_-}(S;\mathsf y)/\mathsf C_n(b_-)$, $\mathsf q(\Sz)\ge w(\sz)\mathsf D_{\Sz}^{-1/2}(2\mathsf x)^{-a}$, and Stirling's bound $\Gamma(a+1)\ge\sqrt{2\pi a}(a/e)^a$ (Robbins 1955, *Amer. Math. Monthly* 62:26–29):
-  $$\frac{\mathsf x^a}{\Gamma(a)}=\frac{a\,\mathsf x^a}{\Gamma(a+1)}\le\sqrt{\frac{a}{2\pi}}\,e^a\Big(\frac{\mathsf x}{a}\Big)^a\le\sqrt{\frac{a}{2\pi}}\,e^{\mathsf x}\implies\frac{\mathsf x^a}{\Gamma(a)}\,e^{-\norm{\mathsf e}^2/2}\le\sqrt{\frac{\bar a_n}{2\pi}}\,e^{b'_++\Delta/2},$$
-  since $\log(\mathsf x/a)\le\mathsf x/a-1$ for all $\mathsf x,a>0$ and $\mathsf x-\norm{\mathsf e}^2/2=b'_++\Delta/2$. No upper bound on $\norm{\mathsf e}^2$ is needed! Dividing by $\mathsf f(\mathsf y)=(2\pi)^{-(n-1)/2}e^{-\norm{\mathsf e}^2/2}$ gives, pointwise on $\{b_-\le\hat b\le b'_+\}$,
-  $$\Pi(\abs S>m)\le\frac{\Gamma(a_0+\tfrac12)}{b_-^{a_0+1/2}}\sqrt{\frac{\bar a_n}{2\pi}}\,e^{b'_++\Delta/2}\,\mathsf D_{\Sz}^{1/2}\sum_{S\in\Om:\,\abs S>m}\frac{w(\abs S)}{w(\sz)}\frac{\mathsf m_{b_-}(S;\mathsf y)}{\mathsf f(\mathsf y)}.$$
-  Thm 1 applies Markov to the sum $\mathsf H_t$ (improving the factor $\bar a_n$ of `A0i:556` to $\sqrt{\bar a_n}$); Thm 2 takes $\E_e$ directly (since $\E_e[\mathsf m_{b_-}(S;\mathsf y)/\mathsf f(\mathsf y)]=1$) to obtain $C\sqrt n\,\mathsf D_{\Sz}^{1/2}R_m$. Constants stay valid; frozen statements are untouched.
+- **Same-skeleton §A.1 layout (allowed under §9):** Keep §A.1 strictly as shared tools (no legacy copies of Thm 1 `A0f` or Thm 2 `A0g`/`A0i:815–1109`), preserving every theorem's original events, cutoffs, and decomposition: `A0b` notation; `A0c` deterministic & conditioning tools (`lem:B-post`, merged `lem:B-score` `X03`, merged prior weights `X09`, `lem:B-scale` + conditioning/null-response `X11`, `lem:B-hell`, `lem:B-window` + onset $n_R$ `X13`); `A0d` probabilistic & shared score tools (`lem:B-aux-subg`, `lem:B-aux-chi` `X06a`, collapsed `prop:B-conc`/`lem:B-des` + single-set Gram floor `X08a`, shared projection-maxima lemma `X07`, shared score-ratio lemma `X04`). Then §A.2 (`A1_thm1.tex`) carries Thm 1 + Cor 2(i) and §A.3 (`A2_thm2.tex`) carries Thm 2 + Cor 1.
+- *Withdrawn from active plan per §9:* the Stirling large-model tail (`X05b`), adopting $\mathcal E^+_{\rm des}(q_n)$ in paper Thm 2 (`X08b`), and replacing paper $m^\sharp_n$ by $m_n(0)$ (`X10b`) are moved to **§6 Owner Options** below.
 
-## 6. Owner Options (Not Adopted — Require Statement/Editorial Decision)
+## 6. Owner Options (Withdrawn / Not Adopted under §9)
 
-- **O1 (Editorial, no statement change):** Confirm removing commentary `A1:prop:C` (`A1:548–680`) in favour of `B_assumptions.tex:prop:B-A5` (`X17`), and `A0h:lem:B-aux-below` in favour of `B_assumptions.tex:prop:B-Cbeta`.
-- **O2 (Constant tweak, requires statement check):** In `A1_thm1.tex` / `A0i:445`, Thm 1 uses $32t/\log n$ and $C'_{\rm ct}=33$; in `A4_cor2g_part1:156`, Cor 2G asks for $\chi^2$ bound $2d\log 2+4x$. Confirming whether Cor 2G may switch to $2d+3x$ lets Lean drop `lem_chi_a` completely without affecting Cor 2G.
+- **O1 (`X05b` — Replacement proof for large-model tail):** Using Stirling's bound $\Gamma(a+1)\ge\sqrt{2\pi a}(a/e)^a$ (Robbins 1955) in `lem:B-aux-mix` gives $\frac{\mathsf x^a}{\Gamma(a)}e^{-\norm{\mathsf e}^2/2}\le\sqrt{\frac{\bar a_n}{2\pi}}e^{b'_++\Delta/2}$ on $\{b_-\le\hat b\le b'_+\}$, eliminating Thm 2's $F(v)$, $c_{\rm IG}$, window $I$, and $\{E'\le2N\}$ event. *Est. saving:* ~15 L T1 + ~20 L T2 paper; ~390 L Lean (`DenAux.lean` + `SizeDen.lean`).
+- **O2 (`X08b` — Unified design event $\mathcal E^+_{\rm des}(q_n)$ in paper Thm 2):** Replacing paper Thm 2's $\mathcal E_{\rm des}(q_n)$ + `A2:snr` ($M_E^{\rm sel}=2s^2\bar\kappa/\varphi^2$) with Thm 1's $\mathcal E^+_{\rm des}(q_n)$ ($\mathcal E_0$, $M_E=2\bar\kappa$; already done in Lean `ThmS/Design.lean`). *Est. saving:* ~40 L T2 paper.
+- **O3 (`X10b` — Unified cutoff $m_n(0)$ in paper Thm 2):** Replacing paper Thm 2's implicit $m^\sharp_n$ with Thm 1's closed-form $m_n(0)$ (already done in Lean `ThmS/FD/Defs.lean:42`). *Est. saving:* ~45 L T2 paper.
+- **O4 (`X06b` — Lean Thm 1 $\chi^2$ constant alignment):** Switching Lean Thm 1's `lem_chi_a` ($2d\log 2+4x$) to $2d+3x$ (already used in paper `A0i:501`; check `A4_cor2g_part1:156`). *Est. saving:* ~30 L Lean T1.
+- **O5 (`X17` — Editorial commentary deduplication):** Confirm removing commentary `A1:prop:C` (`A1:548–680`) in favour of `B_assumptions.tex:prop:B-A5` (~133 L / ~2.3 pp), and `A0h:lem:B-aux-below` in favour of `B_assumptions.tex:prop:B-Cbeta` (~75 L).
 
 ## 7. Open Questions for the T1 Lead
 
