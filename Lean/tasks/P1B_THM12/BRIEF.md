@@ -2,7 +2,7 @@
 
 ## Pod Identity & Lineage
 - **Branch:** `lean/p1b-thm12` (work and push ONLY on `lean/p1b-thm12`; never touch `main`, never create/move tags, never edit other branches).
-- **Base commit:** `6207473ad5843e346ccac9a64af273a0cfd84e3b` (`main` `051224fe` + `main` repair restoring `wzs_eq`, `lem_IGint_lintegral`, `phi_nonneg`, `likG_nonneg`, and `Scale.Hellinger` import in `Cor2G/Part1/Bridge.lean`; 17 verified mains).
+- **Base commit & `main` merge:** Started from `6207473ad5843e346ccac9a64af273a0cfd84e3b`; merged `origin/main` @ `1e29223c9` (18 verified mains: `main` repair + Thm 3 `SmcBvs/ThmM/`, merge commit `de61d8ae8`). `ThmM` is a **live consumer** (protected in `LEAN_DELTA_INV.md` v2 (A)).
 - **Frozen statement baseline:**
   - `Lean/SmcBvs/ThmS/Statement.lean` (sha256 `e07496dfa11feae94e25b66ddfce1875fdb7fbc42264a1ec0d60ff5709976fee`, matching `lean-thm2-short`) and `Lean/SmcBvs/ThmD/Statement.lean` (sha256 `dc0ee0c8119205e930ccd373999c48cf5d25e447815031ab123399452005cb45`).
   - `Lean/tasks/SHORT/guard/headers.txt` (`thm_th_dist`, `thm_th_dist_window`, `thm_th_dist_density`, `thm_th_dist_window_density`, `thm_th_select`, `cor_fixed_effects`).

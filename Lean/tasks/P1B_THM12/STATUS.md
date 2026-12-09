@@ -1,10 +1,10 @@
 # Phase 1B Pod Status (`lean/p1b-thm12`)
 
 - **Branch:** `lean/p1b-thm12`
-- **Base commit:** `6207473ad5843e346ccac9a64af273a0cfd84e3b` (`W0` setup pushed at `c6c93bde7`)
+- **Base commit:** `6207473ad5843e346ccac9a64af273a0cfd84e3b` (`W0` setup pushed at `c6c93bde7`); **`origin/main` @ `1e29223c9` (18 mains incl. `ThmM`) merged** at `de61d8ae8`.
 - **Current stage:** Wave 1 running (`W1-Noise` done at `fb363a24`; `W1-B2Comp` and `W1-Test` in progress). Integrated R0+R2+R1 plan active (`SIGNATURES_R1.md` written).
 - **R1 hand-off:** Arrived (`theory/p1b-thm12-core` @ `28311bf8`, `W_C2B.md`); shared `Frame/{Noise,Test}` items 1/2/4 already in Wave 1; R1 Waves A–B queued to run in parallel with R2 Waves 2–4 after Wave 1 merges.
-- **Main merge (`ThmM`):** Pending Manager signal before first full NOTS build.
+- **Main merge (`ThmM`):** Complete (`de61d8ae8` ← `1e29223c9`, zero conflicts, `ThmM` protected under `LEAN_DELTA_INV.md` v2 (A)).
 
 ## Wave Tracker
 | Wave | Task | Module(s) | Model | Status | Commit |
