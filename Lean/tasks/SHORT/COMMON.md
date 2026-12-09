@@ -35,8 +35,10 @@ work. Handbook: `POLICIES.md`.
   manager confirms the map follows the handoff exactly (rule 0). No new statement text is ever introduced.
 - **Proof:** write the shortened Lean. Checkpoint builds may use `check.sh --allow-sorry`.
 - **CP3:** `statement_guard.sh` + `check.sh` final mode pass on NOTS (`short_check_job.sh`); independent audit by the
-  external auditors (section 5) of (a) statement identity, (b) clean build and axioms, (c) fidelity of the Lean
+  Codex/Neon CP3 auditors (section 5) of (a) statement identity, (b) clean build and axioms, (c) fidelity of the Lean
   proof to the handoff skeleton (same lemmas, same roles). HQ reruns the NOTS check.
+- **Final gate (THM1_SHORT / THM2_SHORT):** a FRESH Fable 5.2 verifier, launched by the manager, that has never
+  touched the code, must PASS before the freeze (section 5).
 - **Freeze:** tags `lean-thm1-short` / `lean-thm2-short` (and `lean-cor2g-…` later) + a `Lean/archive/<name>/`
   snapshot, excluded from the build. Final length: `Lean/scripts/lean_length.py --compare lean-thm2-original`,
   recorded in the task's STATUS and in `BASELINE.md`.
@@ -55,16 +57,26 @@ work. Handbook: `POLICIES.md`.
 - **Every Claude agent runs on `claudeAgent_claude_third`, effort high at most** (never xhigh/max/ultrathink):
   Opus 5.5 (`claude-opus-5-5`) for architecture and the hard lemmas; Sonnet 5.5 (`claude-sonnet-5-5`) for bulk
   (routine Mathlib plumbing, renames, inlining, deletions, audits).
-- **Ramp up in waves; at most ~15 Lean agents in the department in total**, leads included. Start with the lead
-  and one or two workers on the skeleton; add workers per file of the dependency graph once CP1 is through. Settle
-  finished children (`t3_thread_organize`). Two workers never edit the same file at once.
-- **External auditors at CP3:** Sol (`codex` / `gpt-6.2-sol`, reasoningEffort high), Astra (`codex` /
+- **Workers (owner order, 2026-12-08):** very ample Opus, Sonnet and Haiku (`claude-haiku-5-5`, chores: build
+  runs, audits, greps) on CT, effort high at most. Size by need, in waves; **no fixed agent cap** (the compute limits
+  of section 7 are unchanged). Start with the lead and a few workers on the skeleton; add workers per file of the
+  dependency graph once CP1 is through. Settle finished children (`t3_thread_organize`). Two workers never edit the
+  same file at once.
+- **Swarm control:** a few Neon agents (`antigravity` / `gemini-4-neon`, thought_level high), as few as necessary.
+  They assign modules to workers; stop duplicated work; enforce byte-identical statements (`statement_guard.sh`) and
+  the same-proof rule (rule 0); run the build queue within the section 7 limits; flag drift to the manager.
+- **Final gate (THM1_SHORT, THM2_SHORT):** a FRESH Fable 5.2 verifier (`claude-fable-5-2`) that has never touched the
+  code, launched by the manager, on CT (on a Fable usage limit: Claude Work, then Claude Personal; effort high). It
+  must PASS before the freeze tags `lean-thm1-short` / `lean-thm2-short`. It checks: the code compiles (its own
+  `check.sh` final-mode run); standard axioms only; no extra or hidden assumptions; constants and quantifiers match
+  the signed statements; the proof follows the CP-B shortest proof. The usual Codex CP3 auditors still run.
+- **CP3 auditors:** Sol (`codex` / `gpt-6.2-sol`, reasoningEffort high), Astra (`codex` /
   `gpt-6.2-astra`, reasoningEffort high), Neon (`antigravity` / `gemini-4-neon`, thought_level high). Their reviews
   are audits; the lead records each finding and its disposition.
 - **Usage limits (owner rule):**
-  - **Opus and Sonnet** that hit a usage limit on CT: report to the manager at once; never switch provider yourself
+  - **Opus, Sonnet and Haiku** that hit a usage limit on CT: report to the manager at once; never switch provider yourself
     (HQ decides).
-  - **Fable** (if ever used) on a limit: CT → Claude Work (`claudeAgent`) → Claude Personal (`claude-personal`),
+  - **Fable** (the final-gate verifier, or any other Fable) on a limit: CT → Claude Work (`claudeAgent`) → Claude Personal (`claude-personal`),
     effort high, switched when idle or by handoff, and logged to HQ.
 
 ## 6. Chain and reporting
