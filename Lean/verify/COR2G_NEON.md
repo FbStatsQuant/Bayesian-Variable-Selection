@@ -4,7 +4,7 @@
 - **Ground truth checked:**
   - Signed paper statement & assumptions: `Theory_work/Dept/b1/COR2G.md` (`origin/main`), `Manuscript/jrssb_draft/sections/04_main_results.tex` (l.257–319), `sections/03_assumptions.tex`, and appendix §A.5 (`A4_cor2g_part1.tex`, `A4_cor2g_part2.tex`).
   - HQ-signed Lean statement (CP1): commit `33887b1f`, `Lean/SmcBvs/Cor2G/Statement.lean`.
-  - Shortened proof (CP-B): `dept/theory-c2g-short` @ `05ec9c12` (`COR2G_SHORT.md`, `LEAN_HANDOFF.md`, `tex/c2g_*.tex`) and integrated appendix `dept/theory-a1-short` @ `beae3dc1` (`A4_cor2g_part1.tex`, `A4_cor2g_part2.tex` l.1–427).
+  - Shortened proof (CP-B, HQ-signed on `main`): `dept/theory-c2g-short` @ `835eeb66` (`Theory_work/Dept/short/c2g/LEAN_HANDOFF.md`, including §10 items 14–22; prior base `05ec9c12`, `COR2G_SHORT.md`, `tex/c2g_*.tex`) and integrated appendix `dept/theory-a1-short` @ `beae3dc1` (`A4_cor2g_part1.tex`, `A4_cor2g_part2.tex` l.1–427).
 - **Date:** 2026-12-09.
 - **Independence:** Conducted from files and a fresh NOTS clone only; no contact with authors, no reading of author threads, no reuse of authors' `.lake/build`.
 
@@ -113,7 +113,15 @@ CHECK PASSED (final mode)
 
 ## 3. Fidelity to the Shortened Proof (CP-B) — **PASS**
 
-Sampled and read proof implementations across every Part I core step and across Part II transfer + all three families (`FG-0`, `FG-H`, `FJ`), compared against `05ec9c12:Theory_work/Dept/short/c2g/{COR2G_SHORT.md,LEAN_HANDOFF.md}` and `beae3dc1:Manuscript/jrssb_draft/appendix/A4_cor2g_part{1,2}.tex` (l.1–427).
+Sampled and read proof implementations across every Part I core step and across Part II transfer + all three families (`FG-0`, `FG-H`, `FJ`), compared against `835eeb66:Theory_work/Dept/short/c2g/LEAN_HANDOFF.md` (including §10 items 14–22), `05ec9c12:Theory_work/Dept/short/c2g/COR2G_SHORT.md`, and `beae3dc1:Manuscript/jrssb_draft/appendix/A4_cor2g_part{1,2}.tex` (l.1–427).
+
+### Explicit Verification of CP-B Addendum (`LEAN_HANDOFF.md` @ `835eeb66`, §10 Items 14–22)
+- **Item 14 (`(D6)` general floor `g`):** Verified in `Part1/SelResid.lean:546–548`: `D6_of` is stated with a general floor `{g : ℝ} (hg0 : 0 ≤ g) (hmin : g ≤ lambdaMin (gram D (S ∪ tr.S0 n)))`, yielding `g * th2j D j ≤ DelF D S`. Its single use (`SelResid.lean:981–988`, feeding `Select.lean`'s `U3`) instantiates `g = P1Sel.NN n * P1Sel.φ0 pp ^ 2` (`= N φ₀²`, supplied by `(F_λ)`).
+- **Item 20 (Lemma E3(ii) and node 19 under `s₀ ≤ q`):** Verified in `Part1/Tools.lean:572–604`: `lemE3_ii`, `lemE3_subset_EdesPlus`, and `lemE3_ii_consequences` (node 19: `(WF), (DG), (E), (C)`) all carry `(hs0q : (tr.S0 n).card ≤ q)` as an explicit hypothesis; meanwhile `lemE3_ii_events` (`Tools.lean:407`) yields `E1` and `E2` unconditionally on `ℰ₃` and `E0` under `hs0q`, matching the two citations (`window` / `(F_λ)`) that do not require `s₀ ≤ q`.
+- **Item 21 (standing hypotheses explicit in each Lean lemma):**
+  - **§2 (`Part1/Dist.lean`):** Every §2 lemma (`lem2_1`, `lem2_2_tier1`, `lem2_2`, `step12`, `step3`, `step5`, `far_core`, `far`, `good_slice`, `propXw`) explicitly carries `(hABC : P.CondABC n)` (plus `(hDEF : P.CondDEF n t)` where needed, discharged by `exists_nI`) and `(I : P1DistInputs P n X)` (discharged for `n ≥ n_c` via `exists_nA` in `DistInst.lean:797`).
+  - **§3.2–§3.5 (`Part1/Select.lean`):** Every §3.2–§3.5 lemma (`lem3_1_prob`, `lem3_2`, `lem3_3a`, `lem3_3b`, `lem3_3c`, `U2`, `U3`, `lem3_5`, `lem3_5_tail`) explicitly carries `(hS : Stand pp n p S0 m)` (carrying `nII : NII pp n` from `exists_nII`) and `(I : P1SelAt ...)` (instantiated for `n ≥ max nI (max nA nII)` in `SelResid.lean:1027`), and every deterministic lemma on `𝒢_n` (`lem3_2`, `U3`, `lem3_5`) explicitly carries `(hD : D ∈ Gn I)` (`U2` carries the slightly weaker `(hE : D ∈ I.Ecal)` with `Gn I ⊆ I.Ecal`).
+- **Items 15–19, 22:** `(D7)` two claims verified in `CapPosterior.lean`; remark unit (item 19) out of scope; Part II thresholds and `H_n` measurability match verbatim.
 
 ### Part I Skeleton Verification
 - **§0.1–0.4 (reduction, capped posterior, deterministic facts):**
