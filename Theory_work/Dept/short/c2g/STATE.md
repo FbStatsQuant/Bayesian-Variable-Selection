@@ -230,3 +230,12 @@ Part I and the correspondence table; the second Fable checks Part II and the rem
   → `REVIEW_ASTRA.md` (all seven units; advisory).
 - Pending: the second Fable finishes `c2g_s2` (0.91, budget 0.88), then gets the independent check of Part II and
   the remark unit → `CHECK_F2_part2.md`.
+- 23:25 CST. Manager corrections: T1's transfer lemma STAYS (HQ withdrew that option for tonight; no effect on
+  Cor 2G, which never cited it); D0 CLOSED (HQ signed the paper tex as Thm 1's baseline; Cor 2G uses Thm 1's
+  constants only as symbols; no change). T1's notation switch: part 1 unaffected (one sentence of the new §0.2
+  to reword after T1's pass). CONFLICT flagged to the manager: a relay says T2 agrees to request 4 and that §3.4
+  should cite T2's Part C lemmas, against HQ's explicit rejection; I keep §3.4 in-house unless HQ's ruling is
+  confirmed changed, and even then only as a follow-up patch after CP-B (T2's labels are not fixed).
+- All seven units written with notes; full build 22 pages (31 before), 0 tex errors. Reviews running: third Fable
+  (Part I) → `CHECK_F3_part1.md`; second Fable (Part II, remark unit) → `CHECK_F2_part2.md`; Astra →
+  `REVIEW_ASTRA.md`. Controller → `CONTROL.md`. Sonnet → `LEDGER_AFTER.md`.

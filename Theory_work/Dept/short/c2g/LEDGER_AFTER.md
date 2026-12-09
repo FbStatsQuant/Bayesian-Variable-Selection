@@ -1,10 +1,10 @@
 # LEDGER_AFTER: old against new, shortened proof of Corollary 2G (W1-E, wave 2, task 2)
 
-Generated 2026-12-08 23:07 (local time) from the seven units `tex/c2g_*.tex` as they stand now, and from local builds `tex/_out/c2g_old.pdf` (frozen `A4_cor2g_part1/2.tex`) and `tex/_out/c2g_new.pdf` (units in the order of `units_new.txt`). File modification times of the units at generation: s0 22:59, s1 22:59, s2 23:06, s3 22:59, p2a 23:07, p2b 22:57, rem 22:59.
+Generated 2026-12-08 23:15 (local time) from the seven units `tex/c2g_*.tex` as they stand now, and from local builds `tex/_out/c2g_old.pdf` (frozen `A4_cor2g_part1/2.tex`) and `tex/_out/c2g_new.pdf` (units in the order of `units_new.txt`). File modification times of the units at generation: s0 22:59, s1 23:11, s2 23:06, s3 22:59, p2a 23:09, p2b 22:57, rem 22:59.
 
 **Counting rules.** "lines" = every line of the old range or of the new file (blank and comment lines included); "content" = non-blank, non-comment lines; "words" = whitespace tokens after removing comments and `\label{...}` (math included); "chars" = characters of the non-comment lines (the metric of `tex/count.py` and the budgets). Old line ranges per unit are those of `tex/count.py` (s0 = P1 11–136 and 157–171; s1 = P1 173–390; s2 = P1 392–631 and 137–156 (D8, D9 moved to §2); s3 = P1 633–961; p2a = P2 6–322; p2b = P2 325–427; rem = P2 429–731, which includes the two off-path paragraphs P2 429–480). Not assigned to any unit: P1 1–10 (macros), P1 172, 391, 632 and P2 1–5, 323–324, 428 (blank or separator lines, macro definitions). **Pages** = page-equivalents (pe): the same `pdftotext -layout` line-fraction method as `w1/E_ledger.md` (±0.1 page per boundary), but on the local builds, in which the proof starts on the first lines of page 1 after the heading "A. Proofs". For the old build a unit's pe is the sum over the old blocks of the block pe times the share of the block (by characters) lying in the unit's ranges.
 
-Build status: old build ? pages (LaTeX errors: 0, undefined references in the log: 57); new build ? pages (LaTeX errors: 0, undefined references in the log: 51). pe totals: old 30.80, new 21.94 (the full old proof in `main.pdf` is 30.17 pe, pp 147–177).
+Build status: old build 31 pages (LaTeX errors: 0, undefined references in the log: 57); new build 22 pages (LaTeX errors: 0, undefined references in the log: 50). pe totals: old 30.80, new 21.94 (the full old proof in `main.pdf` is 30.17 pe, pp 147–177).
 
 ## 1. Totals, old against new
 
@@ -13,21 +13,21 @@ Build status: old build ? pages (LaTeX errors: 0, undefined references in the lo
 | unit | old lines | new lines | Δ | content old/new | old words | new words | Δ | old chars | new chars | Δ | old pe | new pe | Δ | old pp | new pp |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | c2g_s0 | 141 | 102 | -27.7% | 130 / 101 | 1203 | 733 | -39.1% | 11676 | 8738 | -25.2% | 2.50 | 1.96 | -21.6% | 1–3 | 1–2 |
-| c2g_s1 | 218 | 174 | -20.2% | 198 / 159 | 1680 | 1275 | -24.1% | 17964 | 14367 | -20.0% | 3.61 | 2.73 | -24.3% | 4–7 | 2–5 |
-| c2g_s2 | 260 | 250 | -3.8% | 240 / 230 | 1929 | 1636 | -15.2% | 21904 | 19923 | -9.0% | 5.07 | 4.46 | -12.0% | 2–12 | 5–10 |
-| c2g_s3 | 329 | 268 | -18.5% | 292 / 238 | 2245 | 1597 | -28.9% | 26335 | 20537 | -22.0% | 5.78 | 4.56 | -21.1% | 12–17 | 10–14 |
-| c2g_p2a | 317 | 236 | -25.6% | 273 / 206 | 2397 | 1609 | -32.9% | 22476 | 16233 | -27.8% | 5.09 | 3.47 | -31.7% | 18–23 | 14–18 |
-| c2g_p2b | 103 | 82 | -20.4% | 89 / 73 | 1021 | 829 | -18.8% | 9291 | 8050 | -13.4% | 1.90 | 1.61 | -15.4% | 23–25 | 18–19 |
-| c2g_rem | 303 | 182 | -39.9% | 263 / 163 | 3119 | 1562 | -49.9% | 26434 | 14465 | -45.3% | 6.82 | 3.14 | -54.0% | 25–31 | 19–22 |
+| c2g_s1 | 218 | 174 | -20.2% | 198 / 159 | 1680 | 1276 | -24.0% | 17964 | 14368 | -20.0% | 3.61 | 2.73 | -24.3% | 4–7 | 2–5 |
+| c2g_s2 | 260 | 250 | -3.8% | 240 / 230 | 1929 | 1636 | -15.2% | 21904 | 19923 | -9.0% | 5.07 | 4.63 | -8.6% | 7–12 | 5–10 |
+| c2g_s3 | 329 | 268 | -18.5% | 292 / 238 | 2245 | 1597 | -28.9% | 26335 | 20537 | -22.0% | 5.78 | 4.64 | -19.7% | 12–17 | 10–14 |
+| c2g_p2a | 317 | 236 | -25.6% | 273 / 206 | 2397 | 1598 | -33.3% | 22476 | 16182 | -28.0% | 5.09 | 3.57 | -29.8% | 18–23 | 14–18 |
+| c2g_p2b | 103 | 82 | -20.4% | 89 / 73 | 1021 | 829 | -18.8% | 9291 | 8050 | -13.4% | 1.90 | 1.43 | -25.0% | 23–25 | 18–19 |
+| c2g_rem | 303 | 182 | -39.9% | 263 / 163 | 3119 | 1562 | -49.9% | 26434 | 14465 | -45.3% | 6.82 | 2.98 | -56.3% | 25–31 | 19–22 |
 
 ### 1.2 Per group and total
 
 | group | old lines | new lines | Δ | old content | new content | Δ | old words | new words | Δ | old chars | new chars | Δ | old pe | new pe | Δ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **Part I (s0-s3)** | 948 | 794 | -16.2% | 860 | 728 | -15.3% | 7057 | 5241 | -25.7% | 77879 | 63565 | -18.4% | 16.96 | 13.71 | -19.1% |
-| **Part II on the path (p2a, p2b)** | 420 | 318 | -24.3% | 362 | 279 | -22.9% | 3418 | 2438 | -28.7% | 31767 | 24283 | -23.6% | 6.99 | 5.08 | -27.3% |
-| **Remark unit (rem)** | 303 | 182 | -39.9% | 263 | 163 | -38.0% | 3119 | 1562 | -49.9% | 26434 | 14465 | -45.3% | 6.82 | 3.14 | -54.0% |
-| **Everything** | 1671 | 1294 | -22.6% | 1485 | 1170 | -21.2% | 13594 | 9241 | -32.0% | 136080 | 102313 | -24.8% | 30.77 | 21.94 | -28.7% |
+| **Part I (s0-s3)** | 948 | 794 | -16.2% | 860 | 728 | -15.3% | 7057 | 5242 | -25.7% | 77879 | 63566 | -18.4% | 16.96 | 13.96 | -17.7% |
+| **Part II on the path (p2a, p2b)** | 420 | 318 | -24.3% | 362 | 279 | -22.9% | 3418 | 2427 | -29.0% | 31767 | 24232 | -23.7% | 6.99 | 5.00 | -28.5% |
+| **Remark unit (rem)** | 303 | 182 | -39.9% | 263 | 163 | -38.0% | 3119 | 1562 | -49.9% | 26434 | 14465 | -45.3% | 6.82 | 2.98 | -56.3% |
+| **Everything** | 1671 | 1294 | -22.6% | 1485 | 1170 | -21.2% | 13594 | 9231 | -32.1% | 136080 | 102263 | -24.9% | 30.77 | 21.94 | -28.7% |
 
 Notes. (i) The "Everything" row compares the seven units with the old text assigned to them (1671 old lines of the 1692 lines of the two old files; the rest is macros and separator lines). Whole-file totals: old 961 + 731 = 1692 lines; new (7 units) 1294 lines. (ii) The measured old total in the local old build is 30.80 pe against 30.77 pe for the unit-sum above; the difference (0.03 pe) is the unassigned lines (macros, blanks) and the heading lines of the old A.5 subsection. (iii) Whole-document pe: old 30.80, new 21.94, change -28.8%.
 
@@ -36,10 +36,10 @@ Budget check against `tex/count.py` (characters, comment lines excluded):
 | unit | old chars | new chars | ratio | budget ratio | budget chars | status |
 |---|---|---|---|---|---|---|
 | c2g_s0 | 11676 | 8738 | 0.75 | 0.75 | 8757 | within |
-| c2g_s1 | 17964 | 14367 | 0.80 | 0.80 | 14371 | within |
+| c2g_s1 | 17964 | 14368 | 0.80 | 0.80 | 14371 | within |
 | c2g_s2 | 21904 | 19923 | 0.91 | 0.88 | 19275 | over by 648 |
 | c2g_s3 | 26335 | 20537 | 0.78 | 0.78 | 20541 | within |
-| c2g_p2a | 22476 | 16233 | 0.72 | 0.72 | 16182 | over by 51 |
+| c2g_p2a | 22476 | 16182 | 0.72 | 0.72 | 16182 | within |
 | c2g_p2b | 9291 | 8050 | 0.87 | 0.84 | 7804 | over by 246 |
 | c2g_rem | 26434 | 14465 | 0.55 | 0.55 | 14538 | within |
 
@@ -95,8 +95,8 @@ Labels defined more than once among the new units: none. LaTeX "multiply defined
 | `A4:D5` | p1:128 | c2g_s0:81 | kept |  |
 | `A4:D6` | p1:131 | c2g_s0:87 | kept |  |
 | `A4:D7` | p1:134 | c2g_s0:91 | kept |  |
-| `A4:D8` | p1:137 | c2g_s2:223 | kept |  |
-| `A4:D9` | p1:147 | c2g_s2:179 | kept |  |
+| `A4:D8` | p1:137 | c2g_s2:223 | kept | moved from old section 0.4 to its single use (W2_RULES 3.8) |
+| `A4:D9` | p1:147 | c2g_s2:179 | kept | moved from old section 0.4 to its single use (W2_RULES 3.8) |
 | `A4:D10` | p1:157 | c2g_s0:94 | kept |  |
 | `A4:D11` | p1:164 | c2g_s0:98 | kept |  |
 | `A4:s1` | p1:173 | c2g_s1:2 | kept |  |
@@ -274,9 +274,9 @@ Outside labels whose set of cited item letters differs between old and new: `lem
 
 ## 5. Undefined `A4:` references in the new build
 
-From `tex/_out/c2g_new.log` (the build of the units; the wrapper runs one pdflatex pass, I ran it twice so that forward references resolve): LaTeX reported 51 undefined references in all, of which **0 are `A4:`/`app:cor2g` labels**.
+From `tex/_out/c2g_new.log` (the build of the units; the wrapper runs one pdflatex pass, I ran it twice so that forward references resolve): LaTeX reported 50 undefined references in all, of which **0 are `A4:`/`app:cor2g` labels**.
 
-The other undefined references are the expected outside labels (22 distinct): `app:assumptions`, `app:prelim`, `app:rem-cor2g`, `cor:manyG`, `eq:thm1`, `lem:B-aux-chi`, `lem:B-aux-det`, `lem:B-aux-prior`, `lem:B-aux-ridge`, `lem:B-aux-subg`, `lem:B-aux-tail`, `lem:B-des`, `lem:B-hell`, `lem:B-post`, `lem:B-scale`, `lem:B-score`, `prop:B-R2`, `sec:asm-gen`, `sec:set-dens`, `sec:set-post`, `thm:dist`, `thm:select`.
+The other undefined references are the expected outside labels (21 distinct): `app:assumptions`, `app:prelim`, `app:rem-cor2g`, `cor:manyG`, `eq:thm1`, `lem:B-aux-chi`, `lem:B-aux-det`, `lem:B-aux-prior`, `lem:B-aux-ridge`, `lem:B-aux-tail`, `lem:B-des`, `lem:B-hell`, `lem:B-post`, `lem:B-scale`, `lem:B-score`, `prop:B-R2`, `sec:asm-gen`, `sec:set-dens`, `sec:set-post`, `thm:dist`, `thm:select`.
 
 Static check (all `\ref`, `\eqref`, `\Ar` of the units against the labels defined in the units and in the paper): references to `A4:`/`app:` labels not defined in any new unit: none; references to labels defined nowhere in the manuscript: none.
 
@@ -284,10 +284,10 @@ LaTeX errors in the new build: 0. LaTeX errors in the old build: 0.
 
 ## 6. Summary
 
-- Everything: lines 1671 → 1294 (-22.6%), words 13594 → 9241 (-32.0%), chars 136080 → 102313 (-24.8%), pe 30.77 → 21.94 (-28.7%); whole-document pe 30.80 → 21.94 (-28.8%).
-- Part I (s0-s3): lines 948 → 794 (-16.2%), words 7057 → 5241 (-25.7%), pe 16.96 → 13.71 (-19.1%).
-- Part II on the path (p2a, p2b): lines 420 → 318 (-24.3%), words 3418 → 2438 (-28.7%), pe 6.99 → 5.08 (-27.3%).
-- Remark unit (rem): lines 303 → 182 (-39.9%), words 3119 → 1562 (-49.9%), pe 6.82 → 3.14 (-54.0%).
+- Everything: lines 1671 → 1294 (-22.6%), words 13594 → 9231 (-32.1%), chars 136080 → 102263 (-24.9%), pe 30.77 → 21.94 (-28.7%); whole-document pe 30.80 → 21.94 (-28.8%).
+- Part I (s0-s3): lines 948 → 794 (-16.2%), words 7057 → 5242 (-25.7%), pe 16.96 → 13.96 (-17.7%).
+- Part II on the path (p2a, p2b): lines 420 → 318 (-24.3%), words 3418 → 2427 (-29.0%), pe 6.99 → 5.00 (-28.5%).
+- Remark unit (rem): lines 303 → 182 (-39.9%), words 3119 → 1562 (-49.9%), pe 6.82 → 2.98 (-56.3%).
 - Markers: `\todo` 0, `\Aimp` 0, `\AfourImp` 0.
 - Labels: 116 old, 111 defined in the new units, 5 removed (A4:remSC, A4:cor3.4, A4:U1, A4:Shyp, A4:lemHyp); outside references into the proof: A4:propCounter defined; app:cor2g defined.
 - Undefined `A4:` references in the new build: 0; LaTeX errors: 0.
