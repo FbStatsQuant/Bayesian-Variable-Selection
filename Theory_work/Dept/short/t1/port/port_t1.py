@@ -85,7 +85,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("units")
     ap.add_argument("--base", default="HEAD")
-    ap.add_argument("--anchor-appB", default=r"\paragraph{A6 (Bounded signal-to-noise ratio).}",
+    # lead's call (2026-12-09): end of app:B-model, so that no later paragraph reads as part of the moved unit
+    ap.add_argument("--anchor-appB", default=r"\subsection{Identifiability and signal: A7",
                     help="text before which the moved unit is inserted in B_assumptions.tex")
     a = ap.parse_args()
 
@@ -125,6 +126,10 @@ def main():
     mv = u["moved_to_appB"]
     if r"\ref{A1:lem:dep}" in mv:
         mv = mv.replace(r"By Lemma~\ref{A1:lem:dep} it depends", r"By Section~\ref{A1:sec:const} it depends")
+    mv = sub1(mv,  # lead's call (2026-12-09): the sentence no longer fits Appendix B
+              r"This section and the next prove commentary that accompanies Theorem~\ref{thm:dist}; nothing in the proof above depends on them.",
+              r"This section proves commentary on Theorem~\ref{thm:dist}; the proof in Section~\ref{app:thm1} does not depend on it.",
+              "moved unit: first sentence")
     if r"Fix $s\ge1$" not in mv:
         ERRORS.append("moved unit: qualifier 'Fix $s\\ge1$' missing")
     B = F["B_assumptions"]
@@ -194,7 +199,10 @@ def main():
         (r"$16\bar\kappa/c_\psi$ (Proposition~\ref{thm:th-dist})", r"$16\bar\kappa/c_\psi$ (Theorem~\ref{thm:dist})", "M_E row"),
         (r"the expectation under it & Sec.~\ref{sec:B-cited} \\", r"the expectation under it & Sec.~\ref{T1s:sec-core} \\", "e row"),
         (r"coded truth $\vartheta^*$ and noise $e$ & Sec.~\ref{sec:B-cited} \\", r"coded truth $\vartheta^*$ and noise $e$ & Sec.~\ref{T1s:sec-core} \\", "Pi_X row"),
-        (r"& Proposition~\ref{prop:B-contract}; Sec.~\ref{sec:B-proof-D} \\", r"& Proposition~\ref{prop:B-contract} \\", "E^if row"),
+        (r"$\mathcal E^{\rm if}_t$, $\mathcal E^{\rm tr}_t$, $\mathcal E^{\rm int}_t$, $\mathcal E^{\rm post}_t$, $\mathcal E^{\rm good}_t$ & events of the contraction result and their intersection & Proposition~\ref{prop:B-contract}; Sec.~\ref{sec:B-proof-D} \\",
+         r"$G_t$, $\mathcal T_{1,t}$, $\mathcal I_t$, $\mathcal H_t$, $\mathcal G$ & events of the contraction result and their intersection & Proposition~\ref{prop:B-contract} \\",
+         "events row (names of the unit; lead's call)"),
+        (r"$\kappa_0$, $c_{\rm ct}$, $C_{\rm ct}$,", r"$c_{\rm ct}$, $C_{\rm ct}$,", "kappa_0 dropped (statement has t<=sqrt n)"),
         (r"constants of the unit-noise problem & \eqref{eq:B-D-constants} \\", r"constants of the unit-noise problem & Sec.~\ref{A1:sec:const} \\", "C_star row"),
         (r"$\mathrm{Bad}_t$, $\mathcal F_n$, $\mathcal E^{\rm const}$ & bad set of draws; failure event of Proposition~\ref{thm:th-dist}; $\{\yr\text{ constant}\}$ & Sec.~\ref{sec:B-proof-D} \\" + "\n",
          "", "Bad_t row (deleted)"),
