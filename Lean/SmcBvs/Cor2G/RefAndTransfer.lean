@@ -96,7 +96,6 @@ lemma augRow_Ix {n p : ℕ} (D : Data n p) (i : Fin n) (j : Fin p) : augRow D i 
   unfold augRow
   rw [dif_neg h0, dif_pos h1]
   congr 1
-  exact Fin.ext (by show j.1 + 1 - 1 = j.1; omega)
 
 lemma augRow_Iy {n p : ℕ} (D : Data n p) (i : Fin n) : augRow D i (hIy p) = (D i).2 := by
   have h0 : ¬ (hIy p).1 = 0 := by show ¬ (p + 1 = 0); omega
@@ -273,9 +272,7 @@ lemma retainedH_gramHn {n p : ℕ} (hn : n ≠ 0) (D : Data n p) : retainedH n (
   rw [cenH_gramHn hn, augCol_Ix, isConstVec_iff_sum hn]
 
 lemma OmegaH_gramHn {n p : ℕ} (hn : n ≠ 0) (D : Data n p) : OmegaH n (gramHn D) = Omega D := by
-  ext S
-  simp only [OmegaH, omegaOf, Omega, pret, Finset.mem_filter, Finset.mem_powerset, retainedH_gramHn hn,
-    iff_self]
+  simp only [OmegaH, omegaOf, Omega, pret, retainedH_gramHn hn]
 
 lemma ne_zero_of_not_exc {n p : ℕ} (D : Data n p) (hD : ¬ Exceptional D) : n ≠ 0 := by
   rintro rfl
@@ -657,7 +654,8 @@ lemma measurable_PsiG (n : ℕ) {p : ℕ} (E' : HDrawEvent p)
     (hE : ∀ S : Finset (Fin p), MeasurableSet {x : (HMat p × ℝ) × (S → ℝ) | E' S x.1.1 x.2 x.1.2})
     {g : ℝ → ℝ} (hg : Measurable g) : Measurable (PsiG n E' g) := by
   have h1 := measurable_numH n E' hE
-  have h2 := measurable_numH n (fun _ _ _ _ => True) (fun _ => MeasurableSet.const True)
+  have h2 := measurable_numH (p := p) n (fun _ _ _ _ => True)
+    (fun _ => MeasurableSet.const True)
   have h3 : Measurable fun H : HMat p => numH n E' H / numH n (fun _ _ _ _ => True) H := by
     first
     | exact h1.div h2
@@ -844,7 +842,8 @@ lemma transfer_event {tr : TruthSeq} {P : ∀ n, Measure (Data n (tr.p n))} {CK 
           ENNReal.ofReal (CK * Real.exp (-(cK * (n : ℝ)))) := hKn n hn B hB
     _ ≤ ENNReal.ofReal CK * (ENNReal.ofReal ((ε / (2 * CK)) ^ (1 / γ))) ^ γ + ENNReal.ofReal (ε / 2) := by
         rw [Measure.map_apply measurable_gramHn hB]
-        exact add_le_add (mul_le_mul_left' (ENNReal.rpow_le_rpow hG hγ.le) _) (ENNReal.ofReal_le_ofReal hexp)
+        exact add_le_add (mul_le_mul' le_rfl (ENNReal.rpow_le_rpow hG hγ.le))
+          (ENNReal.ofReal_le_ofReal hexp)
     _ = ENNReal.ofReal ε := by
         rw [ENNReal.ofReal_rpow_of_nonneg (Real.rpow_pos_of_pos hq _).le hγ.le, h1, ← ENNReal.ofReal_mul hCK.le,
           h2, ← ENNReal.ofReal_add (half_pos hε).le (half_pos hε).le]
@@ -918,7 +917,7 @@ theorem transfer_part2_dist (sC : ℕ) (A L cψ κbar cHref M0 CK cK γ : ℝ) (
             ENNReal.ofReal (CK * Real.exp (-(cK * (n : ℝ)))) := hKn n hnK B hB
       _ ≤ ENNReal.ofReal CK * (ENNReal.ofReal ((n : ℝ) ^ (-(cHref * M)))) ^ γ +
             ENNReal.ofReal (CK * Real.exp (-(cK * (n : ℝ)))) :=
-          add_le_add_right (mul_le_mul_left' (ENNReal.rpow_le_rpow hG hγ.le) _) _
+          add_le_add (mul_le_mul' le_rfl (ENNReal.rpow_le_rpow hG hγ.le)) le_rfl
       _ = ENNReal.ofReal (CK * (n : ℝ) ^ (-(cHref * M * γ)) + CK * Real.exp (-(cK * (n : ℝ)))) := by
           rw [ENNReal.ofReal_rpow_of_nonneg (by positivity) hγ.le, hpow, ← ENNReal.ofReal_mul hCK.le,
             ← ENNReal.ofReal_add (mul_nonneg hCK.le (by positivity)) (mul_nonneg hCK.le (Real.exp_pos _).le)]
