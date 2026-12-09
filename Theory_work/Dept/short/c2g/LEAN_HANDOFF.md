@@ -193,7 +193,7 @@ Existing structures are in `Lean/SmcBvs/Assumptions/Basic.lean`, `ThmS/Statement
 | 7 | (D2) | P1:118–119 | $1\le D_S\le(n+1)^{\abs S}$; $D_T/D_S\le(n+1)^{\abs T-\abs S}$ | — | LA | S (exists) |
 | 8 | (D3) | P1:120–124 | $w(k)/w(k')\le(2p)^{k'-k}$; $\binom{p-s_0}j\frac{w(s_0+j)}{w(s_0)}\le2(j+1)^{s_0}2^{-j}$; $1/w(s_0)\le2(2p)^{s_0}$; $\sum_Sw(\abs S)=1$ | — | LA | S (exists) |
 | 9 | (D4) | P1:125–127 | $Q_S$ = ridge minimum; $Q_{S_0}\le\norm e^2+\rho'$ | — | LA | S (exists) |
-| 10 | (D6) | P1:131–133 | floor on $S\cup S_0$ ⇒ $\Delta_S\ge N\varphi_0^2\norm{\theta^*_{J(S)}}^2$ | — | LA | S (exists, ThmS) |
+| 10 | (D6) | P1:131–133 | **general floor** (corrected 2026-12-09): if $J(S)=S_0\setminus S\ne\emptyset$ and $\lambda_{\min}(G_{S\cup S_0})\ge g>0$, then $\Delta_S:=\norm{(I-P_S)\mu_c}^2\ge g\norm{\theta^*_{J(S)}}^2$. Single use: (U3), at $g=N\varphi_0^2$ from (F$_\lambda$) | — | LA | S (exists, ThmS) |
 | 11 | (D7) | P1:134–136 | PIP bound; $\pi(S_0)>\frac12\Rightarrow\HPM=\MPM=S_0$; valid for any probability on models | — | LA | S (generalise) |
 | 12 | (D11) | P1:164–170 | $\ell(S)/\ell(S\cup S_0)\le(2p)^{\abs{J(S)}}(n+1)^{\abs{J(S)}/2}$ | 5, 7, 8 | LA | S (exists, ThmS) |
 | 13 | (D8) (moves to §2.8) | P1:137–146 | $d_H^2\le(v-1)^2+\E_x\min\{1,\Delta^2/4\}$; in-sample identity $n^{-1}\sum\Delta(x_i)^2=\bar\varepsilon^2+\norm{\hat\mu-\mu}^2/n$ | `lem:B-hell`(a),(b) | LA | S (exists) |
@@ -201,7 +201,7 @@ Existing structures are in `Lean/SmcBvs/Assumptions/Basic.lean`, `ThmS/Statement
 | 15 | Lemma B `A4:lemB` (a),(b),(c) | P1:177–200 | (a) $Ee^{\lambda\mathsf x^2}\le(1-2\lambda c^2)^{-1/2}$; (b) $\P\{\abs{\frac1n\sum(\mathsf x_i^2-1)}\ge\tau\}\le2e^{-n\tau^2/(640c^4)}$, $\tau\le1$; (c) mean, $2e^{-n\tau^2/(2c^2)}$ | i.i.d. | PJ | M |
 | 16 | Nets | P1:202–208 | $\rho$-net with at most $(1+2/\rho)^d$ points; $\norm F\le2\max_{\mathcal N_{1/4}}\abs{a^\top Fa}$; $\norm m\le2\max_{\mathcal N_{1/2}}a^\top m$ | — | LA | S (partly exists) |
 | 17 | whitened blocks | P1:212–222 | $u_{\mathsf D}$, $u_{\mathsf D\mid\mathsf A}$, stacked block has identity covariance | A9$''$ | LA | S–M |
-| 18 | Lemma E3 `A4:lemE3` | P1:224–263 | $\P(\mathcal E_3(q,t)^c)\le e^{-t}$ when $\delta_n(q,t)\le\frac18$; (i) whitened-block bounds $\norm{\hat G-I}\le2\delta$; (ii) $\mathcal E_3\subseteq\mathcal E_0\cap\mathcal E_1\cap\mathcal E_2(q)$ | 15, 16, 17, A4 | PD | M–L |
+| 18 | Lemma E3 `A4:lemE3` | P1:224–263 | $\P(\mathcal E_3(q,t)^c)\le e^{-t}$ when $\delta_n(q,t)\le\frac18$; (i) whitened-block bounds $\norm{\hat G-I}\le2\delta$; (ii) (corrected 2026-12-09) on $\mathcal E_3(q,t)$ the events $\mathcal E_1$, $\mathcal E_2(q)$ hold, and $\mathcal E_0$ holds **if $s_0\le q$**; that is, $\mathcal E_3(q,t)\subseteq\mathcal E^+_{\rm des}(q)$ **when $s_0\le q$** (without it only $\mathcal E_3\subseteq\mathcal E_1\cap\mathcal E_2(q)$) | 15, 16, 17, A4 | PD | M–L |
 | 19 | (WF), (DG), (E), (C) | P1:265–279 | on $\mathcal E_3$: $\lambda_{\min}(G_T)\ge g_0=c_\psi/8$; $D_{S\cup J}/D_S\ge[c_D(n+1)]^{\abs J}$; $\norm\mu^2\le nM_E$; $\norm{\theta^*}^2\le nM_C$ | 18, `lem:B-des`(i),(iii),(iv),(v), A5, A6 | LA on PD event | M (mostly exists) |
 | 20 | Lemma SC (a) `A4:lemSC` | P1:288–316 | $\log Ee^{\theta^\top\mathsf W}\le\frac\varkappa2\norm\theta^2+3\mathsf b^3\norm\theta^3/\sqrt n$ for $\norm\theta\le\sqrt n/(4\mathsf b)$ | 15(a), (P0), R1, R2, A4 | PJ | M |
 | 21 | Lemma SC (c) | P1:296–298, 318–330 | $E[e^{\lambda\norm{\mathsf W}^2/2}\mathbf1\{\norm{\mathsf W}\le R_0\}]\le\{1-\lambda\varkappa(R_0)\}^{-d/2}+e^{-2R_0^2}$ | 20, Gaussian randomisation, Tonelli, chi-square Chernoff | PJ | M–L |
@@ -624,5 +624,30 @@ Ordered by cost, cheapest first. A–C are realistic tonight; D–F are multi-da
 The Lean NOTS cap is 4 jobs / 64 cores across all SMC Lean work, Cor 2G included; the Lean Dept's
 `nots_submit.sh` is authoritative; Owls is unavailable tonight. Team C2G runs no Lean builds.
 The final paper text is `Manuscript/jrssb_draft/appendix/A4_cor2g_part1.tex`, `A4_cor2g_part2.tex` on
-`dept/theory-a1-short` @ beae3dc1 (labels unchanged; three small additions since this note are listed in the
-CP-B ping to the Lean Dept and in `COR2G_SHORT.md` §3, items 14, 20, 21).
+`dept/theory-a1-short` @ beae3dc1, now on main (CP-B signed by HQ and merged, 2026-12-09). Labels are
+unchanged. What the final text changes beyond the header list of this note is in §10.
+
+## 10. Addendum after HQ's signature of CP-B (2026-12-09): `COR2G_SHORT.md` §3, items 14–22
+
+These are the points where the final text differs from the frozen proof beyond the thirteen of the header list.
+None changes an assumption, the statement, a constant or a rate. Line references are to the final
+`A4_cor2g_part1.tex` on main (written **F1:n**); the P1/P2 references elsewhere in this note are to the frozen
+files (tag `proof-cor2g-original`). Two rows of §3 stated the old forms and are corrected above (nodes 10 and 18).
+
+| CP-B item | What the final text says | For Lean |
+|---|---|---|
+| 14 | (D6) has a general floor $g$: $\lambda_{\min}(G_{S\cup S_0})\ge g>0\Rightarrow\Delta_S\ge g\norm{\theta^*_{J(S)}}^2$ (F1:99–102; was the floor $N\varphi_0^2$). Same proof (`lem:B-aux-det`(c) with $T=J(S)$). Its single use, (U3), takes $g=N\varphi_0^2$ from (F$_\lambda$) and is the old inequality | state node 10 with $g$ as a hypothesis; this is the "gen" already planned for `signal_lower` in §4.1 and §4.2 |
+| 15 | (D7) has two claims: the PIP bound, and $\pi(S_0)>\frac12\Rightarrow\HPM=\MPM=S_0$. The third claim, $1-\mathrm{PIP}_j\le\pi(S\not\supseteq J)$, is dropped; no step of Part I uses it | header item 4 already says so; nothing more |
+| 16 | (S1) and (S2) cite the whole items (E0), (E1$'$) at $t=\log n$, so they also carry (C) and the bound on $\bar\varepsilon$, which the old (S1), (S2) did not list. True and unused | either form may be the Lean statement; the extra conjuncts have no later use |
+| 17 | Commentary, restatement and provenance sentences are cut; none carries a step | none |
+| 18 | The proofs of (FG-0), (FG-H) use the names of the paper's definitions (`sections/03_assumptions.tex`); every range, variance and eigenvalue estimate is the same | none |
+| 19 | Lemma `A4:lemSZK` keeps its first claim only; its in-probability second claim is cut | none: the remark unit is out of scope for Lean (see "Out of scope" above) |
+| 20 | Lemma E3(ii): on $\mathcal E_3(q,t)$ the events $\mathcal E_1$, $\mathcal E_2(q)$ hold, and $\mathcal E_0$ if $s_0\le q$; that is, $\mathcal E_3(q,t)\subseteq\mathcal E^+_{\rm des}(q)$ **when $s_0\le q$** (F1:171–172). "What the design event gives" opens with "Let $s_0\le q$" (F1:194), so (WF), (DG), (E), (C) are under that hypothesis; the two citations of (ii) that need only $\mathcal E_1$, $\mathcal E_2(q)$ (the window inequality of §2.8, F1:525; (F$_\lambda$), F1:638) do not. Lemma PR: one closing clause in the proof, on the coefficient $\delta$ of the second display; statement unchanged | node 18(ii) and node 19 carry `s₀ ≤ q` as a hypothesis. In the corollary it holds: $s_0\le s$, and "$s\le q$" is in condition (a) of $n_{\rm I}$ (§5.6) |
+| 21 | The standing hypotheses are stated once and no longer repeated in the statements: "$n\ge\max\{n_{\rm I},n_c\}$" for §2 (Lemmas 2.1, 2.2, Proposition 2.7), and "$n\ge\max\{n_{\rm II},n_c\}$, on $\mathcal G_n$" for §3.3–§3.5 (Lemmas 3.1, 3.2, 3.3, 3.5 and §3.4) | **each Lean statement must still carry them explicitly**: read every lemma of §2 with $n\ge\max\{n_{\rm I},n_c\}$, and every lemma of §3.3–§3.5 with $n\ge\max\{n_{\rm II},n_c\}$ and on $\mathcal G_n$ |
+| 22 | Form only: four displays are inline (same bounds); the union of $\mathcal G_n^c$ and the two tail events of §3.5 is named $\mathcal B_\varepsilon$; (D4) no longer points to `lem:B-score`(f); local letters $\mathsf y$ (proof of Lemma E3), $\mathsf m$ (proof of (E2$'$)); Lemma Meas names the response-scale draw $(\vartheta_S,v_{\rm draw})$, $b_{\rm draw}$; the thresholds of Steps 2–5 in Part II are written $64(k+1)^2$, equal to the old maxima for every $k\ge0$ | none; the threshold values of §5 are unchanged |
+
+**Three points HQ has reserved for the owner** (Team C2G applied none of them, and the text on main is as described
+in this note): the wording of the sign-design remark (out of scope for Lean), the new proof of the size bound
+`A4:lemSZ` from Theorem 1's size clause (out of scope for Lean), and the weakly enlarged $n_{\rm I}$. The last is in
+scope: as I read it, it is header item 1 ($\delta_n$ with $\log(9n^A)$ in place of $\log(9p)$, which makes
+$n_{\rm I}$ no smaller); §5.3 and §5.6 give the form now on main. HQ will say if the owner changes it.

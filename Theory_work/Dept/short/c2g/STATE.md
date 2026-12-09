@@ -299,3 +299,26 @@ Part I and the correspondence table; the second Fable checks Part II and the rem
   proof) and the new label `A4:eqLM` are now rows of `COR2G_SHORT.md` §4; `lem:B-des` IS cited with its items
   ("its items (i), (iii), (iv), (v)", `c2g_s1.tex` l.79-80; the ledger's parser missed letters that do not follow
   the `\ref` directly). No unit changed. All children idle. Waiting for HQ's signature of CP-B.
+
+## FINAL: CP-B SIGNED AND MERGED; TEAM STOOD DOWN (2026-12-09, 08:15 CST)
+- HQ signed CP-B and merged it to main (HQ's own clean build: 223 pp, 0 undefined, 0 multiply defined, 0 errors;
+  both HQ consultants signed with conditions, nothing blocking). The proof on main is
+  `Manuscript/jrssb_draft/appendix/A4_cor2g_part1.tex`, `A4_cor2g_part2.tex` (from beae3dc1); the original is at
+  tag `proof-cor2g-original`.
+- The orchestrator was stopped by the Fable limit from about 00:30 to 08:05 CST; HQ's signature message and two
+  manager messages (T1's symbol dictionary; "T2 rebases with no placeholder") were read at 08:05.
+- HQ's two conditions, done in this commit:
+  1. `COR2G_SHORT.md` §5 (source `cpb_front.md`): the sign-design row is split. `B2_result_remarks.tex` l.159 says
+     "independent sign-valued candidates"; `B_assumptions.tex` l.557 says "i.i.d. sign designs with $p\ge2n$".
+     Both rows are marked OWNER ITEM, not applied.
+  2. `LEAN_HANDOFF.md`: node 10, (D6), now states the general floor $g$; node 18, Lemma E3(ii), now states
+     "when $s_0\le q$"; new §10 forwards CP-B §3 items 14–22, each with its consequence for Lean. Pointer sent to
+     the Lean Dept manager.
+- Also closed: the §0.2 sentence needs no rewording (T1's final dictionary keeps $\mathsf M_S$, $P_{X_S}$,
+  $\mathrm{SS}_S$); T2 removes `lem:B-floor` itself (manager's option 1), nothing needed from Team C2G.
+- OWNER ITEMS, NOT applied by Team C2G (HQ's instruction): the sign-design rewording; the new proof of
+  `A4:lemSZ` from Theorem 1's size clause; the weakly enlarged $n_{\rm I}$.
+- Workers: none running (checked in the T3 thread list at 08:11 CST); nothing to cancel.
+- Still available, not done: the conservative M1 merge and the single error sequence in §3 (about 15–25 lines);
+  Odlyzko's theorem was read through a later restatement only, not in the original paper.
+- The orchestrator stays available for owner questions.

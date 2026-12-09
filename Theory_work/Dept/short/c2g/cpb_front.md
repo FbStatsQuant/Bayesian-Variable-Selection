@@ -199,9 +199,10 @@ Per-unit detail: Appendix B, part (3) of each unit's notes. Label table (every o
 |---|---|---|
 | `appendix/B_assumptions.tex` 508 | "see Proposition `\ref{A4:propCounter}`" | "the proof is in Appendix `\ref{A4:propCounter}`" (the label is now on the proof's heading). DONE in beae3dc1 |
 | `refs.bib` | no `DLMF` entry | add the entry drafted in `CITATIONS.md` (the units cite `\citet[eq.~5.6.1]{DLMF}`). DONE in beae3dc1 |
-| `appendix/B2_result_remarks.tex` 159, `B_assumptions.tex` 557 | "independent sign-valued candidates" | "independent uniform signs" (the proof, old and new, is for uniform signs; found by Astra) |
+| `appendix/B2_result_remarks.tex` 159 | "independent sign-valued candidates" | OWNER ITEM, not applied. If reworded: "independent uniform sign-valued candidates" (the proof, old and new, is for uniform signs; found by Astra; see §0) |
+| `appendix/B_assumptions.tex` 557 | "i.i.d. sign designs with $p\ge2n$" (row corrected 2026-12-09 on HQ's signature: this line does not say "sign-valued candidates") | OWNER ITEM, not applied. If reworded: "i.i.d. uniform sign designs with $p\ge2n$" (same finding; see §0) |
 | `appendix/A1_thm1.tex` 454, `A3_thm3.tex` 894 | "Appendix A.5" for Corollary 3 material | stale: A.5 is this proof |
-| new `c2g_s0.tex`, §0.2, one sentence | names §A.1's $\mathsf M_S$, $P_{X_S}$, $\mathrm{SS}_S$ | reword to T1's final symbols after its notation pass |
+| new `c2g_s0.tex`, §0.2, one sentence | names §A.1's $\mathsf M_S$, $P_{X_S}$, $\mathrm{SS}_S$ | nothing to do: T1's final dictionary (`t1/SYMBOLS_FINAL.md`, dept/theory-t1-short) keeps all three names (checked 2026-12-09) |
 | new `c2g_s1.tex`, Lemma E3(ii) | "the events ... of Lemma `lem:B-des`" | correct once T1 merges `prop:B-conc` into `lem:B-des`; until then the events are defined in `sec:B-cited` |
 | Outside labels the units cite | `app:prelim`; `lem:B-post`(a),(b),(d); `lem:B-score`(a),(b),(d),(h); `lem:B-scale`(a)-(d),(f); `lem:B-hell`(a); `lem:B-des`(i)-(v); `lem:B-aux-det`(b),(c); `-prior`(a); `-tail`(b),(c); `-ridge`(a),(b); `-chi`(a); `thm:dist`, `thm:select`; `prop:B-R2`; `sec:set-post` | the list T1 keeps as aliases (sent to the manager and to the T1 orchestrator); full table with lines: `LEDGER_AFTER.md` §4 |
 | No longer cited | `lem:B-floor`; `lem:B-des`(P$^+$) at $q_n(1)$; "Step 1" of Theorem 1's proof; `lem:B-aux-tail`(a) | — |
