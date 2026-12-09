@@ -23,10 +23,10 @@ see the end of this file.
 | 80–84 constants and events | 44–48 | O1a | $d_{\rm tr}$, $\mathcal T_{1,t}$ and its bound removed; added: $\mathcal E_{\rm des}(q)$ is Borel ($\mathcal E_1$ closed conditions on $\hat s_j^2$; $\mathcal E_2(q)$ by `eq:B-aux-E2`); $j_t$, the bound on $\mathcal I_t^c$ verbatim |
 | 86–94 fixed design given the design | 50–58 | UNCHANGED | verbatim |
 | 96–107 measurability, Tonelli, Fubini | 60–71 | UNCHANGED | verbatim |
-| 109–126 pointwise bound (transfer) | 73–92 | O1a (replacement) | see §4; conclusion now without $\eta_n^2$ |
-| 128–133 bound on the good event | 94–100 | O1a (one clause) | $(C_X^2+1+C_X/2+C_T)t/n=C_{\rm ct}^2t/n$ → $(C_X^2+1+C_X/2)t/n\le C_{\rm ct}^2t/n$ "as $C_T\ge0$"; rest verbatim |
+| 109–126 pointwise bound (transfer) | 73–90 | O1a (replacement) | see §4; conclusion now without $\eta_n^2$ |
+| 128–133 bound on the good event | 92–98 | O1a (one clause) | $(C_X^2+1+C_X/2+C_T)t/n=C_{\rm ct}^2t/n$ → $(C_X^2+1+C_X/2)t/n\le C_{\rm ct}^2t/n$ "as $C_T\ge0$"; rest verbatim |
 | — | 107–114 remark `T1s:rem-sm` | NEW (HQ condition) | paper against Lean; see §6b |
-| 135–139 probability bound | 102–105 | O1a | union $G_t^c\cup\mathcal T_{1,t}^c\cup\mathcal I_t^c\cup(G_t\cap\mathcal H_t^c)$ → $G_t^c\cup\mathcal E_{\rm des}(q)^c\cup\mathcal I_t^c\cup(G_t\cap\mathcal H_t^c)$; $3e^{-t}+2e^{-t/2}$ → $2e^{-t}+2e^{-t/2}$, and $2e^{-t}\le e^{-t/2}$ for $t\ge16$; result $\le\Ps\{G_t^c\cup\mathcal E_{\rm des}(q)^c\}+3e^{-t/2}$ |
+| 135–139 probability bound | 100–105 | O1a | union $G_t^c\cup\mathcal T_{1,t}^c\cup\mathcal I_t^c\cup(G_t\cap\mathcal H_t^c)$ → $G_t^c\cup\mathcal E_{\rm des}(q)^c\cup\mathcal I_t^c\cup(G_t\cap\mathcal H_t^c)$; $3e^{-t}+2e^{-t/2}$ → $2e^{-t}+2e^{-t/2}$, and $2e^{-t}\le e^{-t/2}$ for $t\ge16$; result $\le\Ps\{G_t^c\cup\mathcal E_{\rm des}(q)^c\}+3e^{-t/2}$ |
 
 ### `T1_thm1.tex` (everything else is byte-identical; `diff` shows only these four hunks)
 | Old (`tex_wp/T1_thm1.tex`) | New (`O1a/T1_thm1.tex`) | What changed |
@@ -74,10 +74,10 @@ and $2e^{-t}\le e^{-t/2}$ iff $t\ge2\log2$, true for $t\ge16$; so $\le\Ps\{\cdot
 | the design-failure term in the remainder | counted once, inside $\Ps(\mathcal E^{+c})$ (Step 5, l.136: $\mathcal E_{\rm des}(q_n(M))^c\subseteq\mathcal E^{+c}$); Theorem 1 uses the four events, not the display |
 
 The statement, the proof and Theorem 1 say the same thing about $q$: an integer $q\ge1$ with
-$\min\{p,\sz+m_n(t)\}\le q$, $m_n(t)$ formed from $(n,p,\sz)$; the proof uses exactly this inequality (l.84–85);
+$\min\{p,\sz+m_n(t)\}\le q$, $m_n(t)$ formed from $(n,p,\sz)$; the proof uses exactly this inequality (l.81–82);
 Theorem 1 takes $q=q_n(M)$ and checks exactly this inequality (Step 2).
 
-## 4. The new pointwise paragraph (`O1a/T1_contraction.tex` 73–92), step by step
+## 4. The new pointwise paragraph (`O1a/T1_contraction.tex` 73–90), step by step
 1. On the good event, a draw $\notin\mathcal U_t$ has $\abs S\le s_0^{\rm ret}+j_t$ (definition of $\mathcal U_t$). Lemma B-hell(a) as before.
 2. On $\mathcal E_{\rm des}(q)$ every column is retained (`lem:B-des`(i): $\hat s_j^2\ge\Var(x_j)/2>0$), so $p_{\rm ret}=p$,
    $s_0^{\rm ret}=\sz$, and the retained cutoff is the full one.
@@ -99,11 +99,12 @@ Grep of `Manuscript/jrssb_draft` (all `.tex` and `.bib`) for the three keys:
 - `AnthonyShaweTaylor1993`: A0i l.10 (same intro sentence) and l.712 (transfer proof).
 - `BoucheronBousquetLugosi2005`: A0i l.706 and l.712 (transfer proof).
 - `refs.bib` l.717, 726, 736 (the entries).
-No other file of the draft (sections, other appendices, supplement) cites them; in `tex_wp/` only the old
-`T1_contraction.tex` and `T1_alt_E2.tex` do. So **all three keys leave the bibliography** once A0i's transfer lemma
-and the introduction sentence at A0i l.9–10 go. That sentence ("… and, in Lemma B-aux-transfer, Sauer's lemma and a
-deviation inequality of Vapnik–Chervonenkis type") is outside both of my files; whoever owns the A0i introduction must
-drop it. `lem:B-aux-transfer` is cited only in A0i and `A1_thm1.tex` (both replaced).
+Only the checked `tex_wp/T1_contraction.tex` cites these keys in the working-notation TeX files. For manuscript
+integration, replace the A0i contraction block beginning at line 402 and the old A1 theorem proof. Revise both A0i
+introductory passages at lines 8–10 and 14–16 and update the event list at `A0b_notation.tex` line 122. The three
+bibliography entries then have no remaining TeX citation. (Line numbers of the pre-port files. After the port of
+2026-12-09 the transfer lemma lives in `A1_thm1.tex`; the integration of O1a replaces it there and updates the
+contraction rows of `A0b_notation.tex`.)
 
 ## 6. Doubts
 1. **Event 2 without a probability bound.** The lead's interface keeps $\Ps\{\mathcal E_{\rm des}(q)^c\}$ in the remainder, so
@@ -114,9 +115,10 @@ drop it. `lem:B-aux-transfer` is cited only in A0i and `A1_thm1.tex` (both repla
    proof uses the hypothesis. A notation $m_n^{\rm full}(t)$ would avoid the double reading at the cost of a symbol.
 3. **Step 2 vs Step 4 of Theorem 1.** The new check in Step 2 is the inequality that `lem:B-des`(v)(W) also derives in
    Step 4. I left Step 4 unchanged (lead: nothing else changes); a later pass could have Step 4 cite Step 2 instead.
-4. **Lean.** Per Astra CPA finding 4: the Lean contraction lemma's hypotheses gain the finite-variance assumption and the
-   $q$-condition, its remainder gains $\mathcal E_{\rm des}(q)^c$, and its caller supplies $q=q_n(M)$; the transfer chain
-   leaves Theorem 1's import closure. Not sized here.
+4. **Lean.** At `9a4379c2`, `dist1_good` assumes finite coordinate second moments and the raw inequality on $G$ for
+   supports through $2s+j_t$. Its remainder charges designs outside $G$. The caller obtains the inequality from the
+   design window. See Section 6b for the paper's corresponding window. The direct transfer import in `Dist1.lean` at
+   this revision has been removed at `84d9bdd7`.
 5. `T1_alt_E2.tex` (in `tex/` and `tex_wp/`) is superseded by this unit.
 
 ## 6b. Paper against Lean (`9a4379c2`)
@@ -147,7 +149,8 @@ paragraph). Checked against the proof, all three points hold:
    moments, positive variances and $\mathcal E_2(q)$ in standardised coordinates give the raw inequality for
    $\abs{\supp u}\le q$). Clause 2 is where the paper's window meets Lean's `window_O1` (l.52:
    $2s+\lceil32t/\log n\rceil\le\lceil C_qM\log n\rceil$ for $0\le t\le M\log n$, $M\ge1$, $\log n\ge3$).
-   The remark also says the inequality itself needs only finite second moments (Lean's `MemLp … 2`).
+   Finite coordinate second moments (`MemLp … 2`) give integrability of the square. On the good design set,
+   `dist1_good` separately assumes the displayed empirical bound.
 
 **Where the design event sits.** In Lean the design set $G$ of `dist1_good` stays arbitrary, and
 $\mathcal E_1\cap\mathcal E_2(q_n(M))$ enters through Theorem 1's design event, which is shown to lie in $G$. The paper puts

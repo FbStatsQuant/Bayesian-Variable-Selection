@@ -21,7 +21,8 @@ $C_{\rm ct}:=(C_X^2+C_X/2+1+C_T)^{1/2}$ with $C_T:=4[34(A+7)+8]$, $M_{\rm ct}:=M
 $(\sz,A,\mathsf B,\mathsf B',c_D)$. Let $n\ge n_{\rm ct}$, take a law of this form at that $n$, a real $t$ with
 $M_{\rm ct}\log n\le t\le\sqrt n$, and an integer $q\ge1$ with $\min\{p,\sz+m_n(t)\}\le q$, where here $m_n(t)$
 is~\eqref{T1s:mn} formed from $(n,p,\sz)$, the full design. Put
-$G_t:=\{p_{\mathrm{ret}}\ge2\}\cap(\mathrm E;\mathsf B)\cap(\mathrm C;\mathsf B')\cap(\mathrm{ND};c_D,m_n(t))$. Then
+$G_t:=\{p_{\mathrm{ret}}\ge2\}\cap(\mathrm E;\mathsf B)\cap(\mathrm C;\mathsf B')\cap(\mathrm{ND};c_D,m_n(t))$, where (C),
+(ND) and this $m_n(t)$ are those of the retained design, as in the setting. Then
 \begin{equation}\label{eq:B-contract}
 \begin{split}
   &\Ps\Big[\Pi\big\{d_H(f,f^*)>C_{\rm ct}\sqrt{t/n}\ \text{ or }\ \abs S>\sz+C'_{\rm ct}t/\log n\ \big|\ D_n\big\}>e^{-c_{\rm ct}t}\Big]\\
@@ -74,8 +75,8 @@ $G_t$ give $\Ps\{G_t\cap(\mathcal H_t)^c\}\le2e^{-t/2}$.
 $G_t\cap\mathcal E_{\rm des}(q)\cap\mathcal I_t\cap\mathcal H_t$ take a draw
 $(S,\theta_S,v)\notin\mathcal U_t$, so $\abs S\le s_0^{\rm ret}+j_t$. Apply Lemma~\ref{lem:B-hell}(a) with $f^\dagger=f^*$, that
 is, $\mu^\dagger(x)=\alpha^*+x^\top\bstar$ and $\sigma_\dagger^2=1$: here $\Delta(x)=a+u^\top x$ with $a:=\hat\alpha-\alpha^*$ and
-$u:=\beta(\theta)-\bstar$, and $d_H^2(f,f^*)\le(v-1)^2+\E_x\min\{1,\Delta(x)^2/4\}$. On $\mathcal E_{\rm des}(q)$ every column is
-retained (Lemma~\ref{lem:B-des}(i)), so $p_{\mathrm{ret}}=p$, $s_0^{\rm ret}=\sz$, and the cutoff $m_n(t)$ is that of the full
+$u:=\beta(\theta)-\bstar$, and $d_H^2(f,f^*)\le(v-1)^2+\E_x\min\{1,\Delta(x)^2/4\}$. On $\mathcal E_1\supseteq\mathcal E_{\rm des}(q)$ every column is
+retained, because $\hat s_j^2\ge\Var(x_j)/2>0$ for every $j$; so $p_{\mathrm{ret}}=p$, $s_0^{\rm ret}=\sz$, and the cutoff $m_n(t)$ is that of the full
 design. As $S\in\Om$, $\abs S\le K$; and $32/\log n\le3/\log2$ because $\log n\ge8$, so $\sz+j_t$ is at most the second
 term of the minimum in~\eqref{T1s:mn}. Hence $\abs S\le m_n(t)$ (the first assertion of~(2c) in the proof of
 Lemma~\ref{lem:B-aux-core}, which uses no noise event). The vector $u$ is supported in $S\cup\supp\bstar$, so
@@ -108,7 +109,9 @@ statements on the four events.
 The proof uses $\mathcal E_2(q)$ only through $\E_x(a+u^\top x)^2\le\frac2n\sum_i(a+u^\top x_i)^2$, for the pairs
 $a=\hat\alpha-\alpha^*$, $u=\beta(\theta)-\bstar$ of a draw outside $\mathcal U_t$; $\mathcal E_2(q)$ gives it when
 $\abs{\supp u}\le q$, by the centring $a'=a+u^\top\E x$, $w_j=u_j\sd(x_j)$ of the pointwise bound. On $\mathcal E_1$ such a draw
-has $\abs S\le\min\{m_n(t),\sz+j_t\}$, so $\abs{\supp u}\le\min\{p,\sz+\abs S\}\le\min\{p,\sz+m_n(t),2\sz+j_t\}$. The
-inequality on supports of size at most $\min\{p,\sz+m_n(t)\}$, as here, or at most $2s+j_t\ge2\sz+j_t$, as the formal
-proof assumes, therefore covers every support the proof uses; the inequality itself needs only finite second moments.
+has $\abs S\le\min\{m_n(t),\sz+j_t\}$, so $\abs{\supp u}\le\min\{p,\sz+\abs S\}\le\min\{p,\sz+m_n(t),2\sz+j_t\}$. Thus
+the window $\min\{p,\sz+m_n(t)\}$ of the proposition covers every support used here. The formal proof takes $s\ge\sz$
+and assumes the same inequality on its good design set for supports of size at most $2s+j_t$,
+$j_t=\lceil32t/\log n\rceil$, which also covers every support used. Finite second moments of the coordinates make the
+population integral finite; positive variances enter only in deducing the inequality from $\mathcal E_2(q)$.
 \end{remarkA}
