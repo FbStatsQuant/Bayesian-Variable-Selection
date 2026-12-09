@@ -83,17 +83,19 @@ $b_-=b_0/2$, $b_+=3b_0(\mathsf B+1)$ and $\kappa$, $c_{\rm den}$ as in Lemma~\re
 \begin{equation}\label{eq:B-aux-CX}
 \begin{gathered}
   H:=35(3A+5)+6,\qquad C_X^\circ:=\big(\sqrt H+\sqrt{32}\big)^2,\qquad C_{X,8}:=2\cdot4^{\bar s}\kappa^2/c_{\rm den},\\
-  M_X:=\max\big\{16,\ (A+1)\bar s,\ \tfrac12\log C_{X,8}\big\},\qquad
+  M_X:=\max\big\{16,\ (A+1)\bar s,\ \tfrac12\log C_{X,8}\big\},\\
   C'_w:=(3A+6)(C_w+\bar s)+10,\qquad C_m:=2e(3A+6)/c_D ,
 \end{gathered}
 \end{equation}
 and let $C_X$ be any number with $C_X\ge C_X^\circ$; so $C_X\ge50$, because $H\ge286$. Let $n_X$ be the least integer
 $\ge\max\{10^8,2\bar s\}$ such that every $n\ge n_X$ satisfies
 \begin{equation}\label{eq:B-aux-nX}
-  (C_w+\bar s)\sqrt n\le\frac n2-1,\qquad 2C'_w\,n^{-1/4}\log n\le4,\qquad C_m\log n\le\sqrt n,\qquad
-  2\Big(\frac{2\sqrt n}{n-1}\Big)^{1/2}+\frac{(3A+5)\bar s\log n+10\sqrt n}{n-1}\le\frac12 ;
+\begin{gathered}
+  (C_w+\bar s)\sqrt n\le\frac n2-1,\qquad 2C'_w\,n^{-1/4}\log n\le4,\qquad C_m\log n\le\sqrt n,\\
+  2\Big(\frac{2\sqrt n}{n-1}\Big)^{1/2}+\frac{(3A+5)\bar s\log n+10\sqrt n}{n-1}\le\frac12 .
+\end{gathered}
 \end{equation}
-it is finite, because each left side divided by its right side tends to $0$. $C_X^\circ$ depends on $A$ only, $M_X$ on
+The integer $n_X$ is finite, because each left side divided by its right side tends to $0$. $C_X^\circ$ depends on $A$ only, $M_X$ on
 $(\bar s,A,\mathsf B,g_0)$, and $n_X$ on $(\bar s,A,g_0,C_w)$; $M_X$ and $n_X$ are nondecreasing in $\bar s$.
 
 \begin{lemma}[Fixed design with unit noise]\label{lem:B-aux-core}
@@ -202,8 +204,10 @@ Let $g_0:=c_\psi/8$ and $M_E:=2\bar\kappa$, as in Lemma~\ref{lem:B-des}. Let $C_
 Lemma~\ref{lem:B-aux-core} at $\bar s=s$ and $(\mathsf B,g_0)=(M_E,g_0)$; at $\bar s=s$ the lemma covers every true model of
 at most $s$ elements, so one set of constants serves every $s_0\le s$. Put
 \[
-  c_\star:=\tfrac12,\qquad C_\star:=\big(C_X^2+C_X/2+1\big)^{1/2},\qquad C'_\star:=33,\qquad M_{0\star}:=M_X,\qquad
-  C_w:=C_qC_\star^2+1,\qquad n_{0\star}:=n_X\ \text{ at this }C_w .
+\begin{gathered}
+  c_\star:=\tfrac12,\qquad C_\star:=\big(C_X^2+C_X/2+1\big)^{1/2},\qquad C'_\star:=33,\\
+  M_{0\star}:=M_X,\qquad C_w:=C_qC_\star^2+1,\qquad n_{0\star}:=n_X\ \text{ at this }C_w .
+\end{gathered}
 \]
 There is no circularity: $C_X$ is a function of $A$ alone, then $C_\star$, then $C_w$, then $n_X$. So $C_\star\ge1$ and
 $M_{0\star}\ge16$. The constants of the theorem are
