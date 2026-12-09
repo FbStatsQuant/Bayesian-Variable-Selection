@@ -1643,3 +1643,7 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
 - **Desktop builds stay suspended:** 8.6 GB free of 32 and CPU at 100% at 17:08.
 - **Owner on staffing: "make sure Fables are mainly planners, let them spawn as many Opus and other type of agents as needed."** Fable leads plan, decompose, review and integrate; execution goes to Opus/Sonnet/Haiku on CT/CP and Astra, with no fixed head-count. Still in force: effort high at most, no antigravity or CW, ramp in waves, one owner per unit. Fresh non-author Fables stay as the final-gate verifiers.
 - **Cor 3 CP1 delta:** the 6th main `cor_coef_IIa_transfer` (lean/cor3 @ 0e292af7a, not yet compiled) is with both consultants.
+- **BNP Lean HQ GRANTED Owls until 12-10 08:00 CST (17:20 CST).** Its hold now exempts processes in a systemd user unit named `smc-lean-*`.
+  - Terms: `systemd-run --user --unit=smc-lean-<name> --collect -p MemoryMax=40G taskset -c 70-79 env LEAN_NUM_THREADS=10 lake build`; taskset, not AllowedCPUs; one build at a time; SMC's tree only. A Lean process outside such a unit is killed within 5 s.
+  - HQ's OK for the `owls_build.sh` enable flag is given for this window only. The Lean manager holds the one-build lock, and stops a build if Owls's available memory drops below 15 GB.
+  - **HQ's obligation:** tell BNP Lean HQ when Owls is clear, by 08:00 CST on 12-10. The same hour, tell BQTF HQ that NOTS is free.
