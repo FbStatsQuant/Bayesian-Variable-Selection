@@ -16,7 +16,7 @@ Lead theorist: ONE Fable 5.2 CP high (fallback Claude Third Fable; tell the mana
 Fables, nothing above high. Gating review by a non-author.
 
 ## Phase
-1. Reduction plan: `PLAN.md` SENT to the Theory manager; awaiting OK. Package R1+R2+R3+P1–P6, about −4.7 pp (22.3 → ~17.6); fallback zero-Lean subset −2.0 pp; options O1–O6 not done.
+1. Reduction plan: `PLAN.md` APPROVED by the Theory manager. Package R1+R2+R3+P1–P6, about −4.7 pp (22.3 → ~17.6); fallback zero-Lean subset −2.0 pp; options O1–O6 not done.
 
 ## Agents
 | Id | Agent | Task | Output | Status |
@@ -25,7 +25,10 @@ Fables, nothing above high. Gating review by a non-author.
 | A-S1 | Astra 6.2 high | independent Part I route scout | `SCOUT_PART1.md` | DONE (task ...61573680) |
 | A-S2 | Astra 6.2 high | independent Part II route scout | `SCOUT_PART2.md` | DONE (task ...8678daa8) |
 | A-PC | Astra 6.2 high | independent pre-check of R1–R3 | `PRECHECK_R1R2R3.md` | running (task ...4bf6ffbe) |
-| A-BC | Astra 6.2 high | Bobkov–Chistyakov source verification (P3) | `CITE_BC2014.md` | running (task ...e75941f1) |
+| A-BC | Astra 6.2 high | Bobkov–Chistyakov source verification (P3) | `CITE_BC2014.md` | DONE: USABLE (task ...e75941f1) |
+| A-W1 | Astra 6.2 high | WRITE Part I zero-Lean P1, P2, P6 (owns part1.tex until commit A) | `W_PART1_ZEROLEAN.md` | running (task ...d0513205) |
+| A-W2 | Astra 6.2 high | WRITE Part II zero-Lean P4, P5, P6, then P3 (owns part2.tex) | `W_PART2_ZEROLEAN.md` | running (task ...7ef48caf) |
+| F-LEAD r2 | Fable 5.2 CP high | draft R1–R3 (`R_draft.tex`) + `LEAN_SKETCH_PART1.md`; integrate after commit A | | running |
 | A-LMAP | Astra 6.2 high | paper→Lean map, Lean-line estimates | `LEAN_MAP.md` | DONE (task ...bdfd93b1) |
 
 ## Log
@@ -33,3 +36,8 @@ Fables, nothing above high. Gating review by a non-author.
 - 2026-12-09 13:26 CT: wave 1 launched (F-LEAD, A-LMAP).
 - 13:3x CT: manager relays owner FULL-THROTTLE ASTRA (waves; hold cleanly on any Codex limit before ~16:25 CT and report). Added A-S1, A-S2 (independent scouts feeding PLAN.md).
 - Plan sent to the Theory manager (b39ff48b). Pre-checks A-PC, A-BC launched while waiting (no tex edits).
+- Plan APPROVED. Conditions: commit A = zero-Lean (P1–P6), commit B = R1–R3 (held if Lean Dept can't take Part I now);
+  P3 only if B–C verifies (it did: CITE_BC2014.md) else keep Teschl; empty diff of statement/assumptions/constants/remarks
+  checked by script (`lock_check.sh`, PASS at base); detailed step map + Lean sketch before hand-off. O1, O2 → HQ; O3 → Thm 2
+  pod; O4, O5 DECLINED.
+- Asked the Theory manager for OK to add one refs.bib entry (BobkovChistyakov2014). Pending.
