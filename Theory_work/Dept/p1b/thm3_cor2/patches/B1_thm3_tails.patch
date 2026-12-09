@@ -1,0 +1,120 @@
+diff --git a/Manuscript/jrssb_draft/appendix/A3_thm3.tex b/Manuscript/jrssb_draft/appendix/A3_thm3.tex
+index 24655fd..9f85ead 100644
+--- a/Manuscript/jrssb_draft/appendix/A3_thm3.tex
++++ b/Manuscript/jrssb_draft/appendix/A3_thm3.tex
+@@ -77,8 +77,8 @@ interlacing inequalities; continuity of the matrix inverse and of the smallest e
+ 
+ Items (I-1)--(I-4) are deterministic results of Section~\ref{app:prelim} about the working model; (I-5) and (I-6) are
+ classical theorems; (I-7) and (I-8) are Theorems~\ref{thm:dist} and~\ref{thm:select}, used for
+-Corollary~\ref{cor:many} only. The Hellinger bound, Lemma~\ref{lem:B-hell}(a), is cited where it is used
+-(Section~\ref{A3:sec-i}).
++Corollary~\ref{cor:many} only. Section~\ref{A3:sec-i} applies the Hellinger bound, Lemma~\ref{lem:B-hell}(a), and
++proves the two tail bounds used there.
+ 
+ \begin{itemize}[leftmargin=3.4em,labelwidth=2.9em,labelsep=0.5em,align=left]
+ \item[(I-1)] \emph{The posterior given a model (the completed square).} Lemma~\ref{A0t:condlaw}; used in
+@@ -111,16 +111,16 @@ Corollary~\ref{cor:many} only. The Hellinger bound, Lemma~\ref{lem:B-hell}(a), i
+ \begin{lemma}[Posterior given a model]\label{A3:P}
+ Take a data set with a defined posterior and a model $S\in\Omega$. Under the posterior, given $S$, on the response
+ scale: $v\sim\IG(\nu,B_S)$ with $B_S:=s_y^2(b_0+Q_S/2)>0$, where, as in Section~\ref{sec:model}, $\IG(a,B)$ has density
+-proportional to $v^{-a-1}e^{-B/v}$ on $(0,\infty)$; if $S\ne\emptyset$,
+-$\theta_S\mid v\sim\Normal(\bar\theta_S,\ nvH_S^{-1})$ with $\bar\theta_S:=nH_S^{-1}X_S^\top Y_c$, which does not depend
+-on $v$; and for $\nu>2$ (so for $n\ge4$), $\E[v\mid S]=B_S/(\nu-1)$ and $\Var[v\mid S]=B_S^2/\{(\nu-1)^2(\nu-2)\}$.
++proportional to $v^{-a-1}e^{-B/v}$ on $(0,\infty)$; so $B_S/v$ has the gamma law with shape $\nu$ and rate $1$. If
++$S\ne\emptyset$, $\theta_S\mid v\sim\Normal(\bar\theta_S,\ nvH_S^{-1})$ with $\bar\theta_S:=nH_S^{-1}X_S^\top Y_c$, which
++does not depend on $v$.
+ \end{lemma}
+ 
+ \begin{proof}
+ The two laws are Lemma~\ref{A0t:condlaw}(b), the response-scale form of its item~(a): the centred response $C\yr$ of
+ that lemma is $Y_c$ and the second parameter of its inverse-gamma law is $B_S$, which is positive because $b_0>0$,
+-$s_y>0$ and $Q_S\ge0$ (Lemma~\ref{A2:slab}). For the empty model only the inverse-gamma law is present. The moments: for
+-an $\IG(\nu,B)$ law, $\E v^r=B^r\Gamma(\nu-r)/\Gamma(\nu)$ for $r<\nu$; take $r=1,2$.
++$s_y>0$ and $Q_S\ge0$ (Lemma~\ref{A2:slab}). For the empty model only the inverse-gamma law is present. If $v$ has
++density proportional to $v^{-\nu-1}e^{-B/v}$, then $B/v$ has density proportional to $g^{\nu-1}e^{-g}$.
+ \end{proof}
+ 
+ \subsubsection{Lemma M0: the population}\label{A3:sec-M0}
+@@ -304,38 +304,56 @@ $\E_x\Delta^2=a_\Delta^2+\delta^\top\Sigma\delta$. With $\norm b^2\le2\norm{\bC}
+ $e_n$ and $\kappa_n$ depend on the data only; on $\Omega_0$, $e_n\to0$ and $\kappa_n\to\lambda_{\max}(\Sigma)$
+ by~\eqref{A3:lim}.
+ 
+-\emph{Step 2 (the variance).} By Lemma~\ref{A3:P}, $v\mid S\sim\IG(\nu,B_S)$, also for the empty model. On $\Omega_0$,
+-$B_S/n\to\tau_y^2(1-\rho^2_S)/2=\sigma^2_S/2=\sigC^2/2$ (Lemma~\ref{A3:F2}(b), \eqref{A3:lim}, Lemma~\ref{A3:M0}(c)) and
+-$\nu/n\to\tfrac12$. So $\E[v\mid S]=B_S/(\nu-1)\to\sigC^2$ and $\Var[v\mid S]=B_S^2/\{(\nu-1)^2(\nu-2)\}\to0$, hence
+-$\E[(v-\sigC^2)^2\mid S]=\Var[v\mid S]+(\E[v\mid S]-\sigC^2)^2\to0$.
+-
+-\emph{Step 3 (the coefficients).} If $S=\emptyset$, then $T=\emptyset$, $b=\bC=0$ and $\delta=0$. Let $S\ne\emptyset$. By
+-Lemma~\ref{A3:P}, $\theta_S\mid v,S\sim\Normal(\bar\theta_S,nvH_S^{-1})$, and $b_S=\hat D_S^{-1}\theta_S$, so
+-\begin{equation}\label{A3:cond}
+-  \E\big[\norm{b_S-\bC_S}^2\ \big|\ S\big]=\norm{\hat D_S^{-1}\bar\theta_S-\bC_S}^2+\E[v\mid S]\cdot n\,\mathrm{tr}\big(\hat D_S^{-1}H_S^{-1}\hat D_S^{-1}\big) .
+-\end{equation}
+-\emph{Mean.} By~\eqref{A3:std}, $\hat D_SH_S\hat D_S=(n+1)(n-1)\hat\Sigma_S+\hat D_S^2$ and
++\emph{Step 2 (two tail bounds).} Let $t>0$. (T1) If $\mathsf G$ has the gamma law with shape $\nu$ and rate $1$, then
++$\P(\mathsf G\ge\nu+\sqrt{2\nu t}+t)\le e^{-t}$ and $\P(\mathsf G\le\nu-\sqrt{2\nu t})\le e^{-t}$. (T2) If
++$\mathsf z\sim\Normal_n(0,I_n)$ and $P$ is an orthogonal projection of rank $q\le r$, then
++$\P(\norm{P\mathsf z}^2>2r\log2+4t)\le e^{-t}$. Proof of (T1): $\log\E e^{u(\mathsf G-\nu)}=-\nu\{\log(1-u)+u\}$ for
++$u<1$; this is at most $\nu u^2/\{2(1-u)\}$ for $0<u<1$ (expand the logarithm) and at most $\nu u^2/2$ for $u<0$.
++Markov's inequality for $e^{u(\mathsf G-\nu)}$ gives the first bound at $u=1-\{\nu/(\nu+2s)\}^{1/2}$,
++$s:=\sqrt{2\nu t}+t$, where $us-\nu u^2/\{2(1-u)\}=s+\nu-(\nu^2+2\nu s)^{1/2}=t$ because
++$\nu^2+2\nu s=(\nu+\sqrt{2\nu t})^2$; and the second at $u=-\sqrt{2t/\nu}$. Proof of (T2):
++$\norm{P\mathsf z}^2$ has the chi-square law with $q$ degrees of freedom, so
++$\E e^{\norm{P\mathsf z}^2/4}=2^{q/2}\le2^{r/2}$; apply Markov's inequality.
++
++\emph{Step 3 (the good draws of a model).} \emph{Variance.} By Lemma~\ref{A3:P}, given $S$, $B_S/v$ has the gamma law
++with shape $\nu$ and rate $1$, also for the empty model. Let
++$\mathcal V_t:=\{v>0:\ \nu-\sqrt{2\nu t}<B_S/v<\nu+\sqrt{2\nu t}+t\}$; by (T1),
++$\Pi\{v\notin\mathcal V_t\mid S\}\le2e^{-t}$. On $\Omega_0$, $B_S/n\to\tau_y^2(1-\rho^2_S)/2=\sigma^2_S/2=\sigC^2/2$
++(Lemma~\ref{A3:F2}(b), \eqref{A3:lim}, Lemma~\ref{A3:M0}(c)) and $\nu/n\to\tfrac12$. Once $\nu>2t$, the left end
++$\nu-\sqrt{2\nu t}$ is positive and every $v\in\mathcal V_t$ lies between $B_S/(\nu+\sqrt{2\nu t}+t)$ and
++$B_S/(\nu-\sqrt{2\nu t})$; both tend to $\sigC^2$, because $t$ is fixed. So
++$r_n(t):=\sup_{v\in\mathcal V_t}\abs{v-\sigC^2}\to0$.
++
++\emph{Coefficients.} If $S=\emptyset$, then $T=\emptyset$, $b=\bC=0$ and $\delta=0$. Let $S\ne\emptyset$ and
++$\bar b_S:=\hat D_S^{-1}\bar\theta_S$. By~\eqref{A3:std}, $\hat D_SH_S\hat D_S=(n+1)(n-1)\hat\Sigma_S+\hat D_S^2$ and
+ \[
+-  \hat D_S^{-1}\bar\theta_S=n(n-1)\big[(n+1)(n-1)\hat\Sigma_S+\hat D_S^2\big]^{-1}\hat c_{Sy}=\frac n{n+1}\Big[\hat\Sigma_S+\frac{\hat D_S^2}{(n+1)(n-1)}\Big]^{-1}\hat c_{Sy}\longrightarrow\beta^S=\bC_S
++  \bar b_S=n(n-1)\big[(n+1)(n-1)\hat\Sigma_S+\hat D_S^2\big]^{-1}\hat c_{Sy}=\frac n{n+1}\Big[\hat\Sigma_S+\frac{\hat D_S^2}{(n+1)(n-1)}\Big]^{-1}\hat c_{Sy}\longrightarrow\beta^S=\bC_S
+ \]
+-on $\Omega_0$, by Lemma~\ref{A3:F2}(c) with $E_n=\hat D_S^2/\{(n+1)(n-1)\}\to0$, and Lemma~\ref{A3:M0}(c).
+-
+-\emph{Spread.} $H_S\succeq(n+1)\lmin(G_S)I$, so by Lemma~\ref{A3:F2}(a) and interlacing, for $n\ge N_0(\omega)$,
++on $\Omega_0$, by Lemma~\ref{A3:F2}(c) with $E_n=\hat D_S^2/\{(n+1)(n-1)\}\to0$, and Lemma~\ref{A3:M0}(c). By
++Lemma~\ref{A3:P}, given $(S,v)$, $X_S(\theta_S-\bar\theta_S)\sim\Normal_n(0,v\mathsf M_S)$ with
++$\mathsf M_S=nX_SH_S^{-1}X_S^\top\preceq P_{X_S}$ (Lemma~\ref{A2:smoother}(b)); so $\norm{X_S(\theta_S-\bar\theta_S)}^2$ has
++the law of $v\,\mathsf z^\top\mathsf M_S\mathsf z\le v\norm{P_{X_S}\mathsf z}^2$, and by (T2) with $r=\abs S$, given $(S,v)$,
++$\norm{X_S(\theta_S-\bar\theta_S)}^2\le v\,(2\abs S\log2+4t)$ outside an event of conditional probability at most
++$e^{-t}$. Call a draw \emph{good} if $v\in\mathcal V_t$ and this inequality holds (for the empty model: if
++$v\in\mathcal V_t$). For a good draw and $n\ge N_0(\omega)$, since $b_S-\bar b_S=\hat D_S^{-1}(\theta_S-\bar\theta_S)$ and
++$\norm{X_Sw}^2\ge\lmin(G_S)\norm w^2$, Lemma~\ref{A3:F2}(a) and interlacing give
+ \[
+-  n\,\mathrm{tr}\big(\hat D_S^{-1}H_S^{-1}\hat D_S^{-1}\big)\le\frac{n\,\abs S}{(n+1)\lmin(G_S)\min_j\hat s_j^2}\le\frac{4\abs S}{(n-1)\lmin(R)\min_j\Sigma_{jj}}\longrightarrow0 ,
++  \norm{b_S-\bar b_S}^2\le\frac{\norm{X_S(\theta_S-\bar\theta_S)}^2}{\lmin(G_S)\min_j\hat s_j^2}\le s_n(t):=\frac{4\,\{\sigC^2+r_n(t)\}\,(2\abs S\log2+4t)}{(n-1)\lmin(R)\min_j\Sigma_{jj}}\longrightarrow0 .
+ \]
+-and $\E[v\mid S]\to\sigC^2$ (Step 2). So~\eqref{A3:cond} tends to 0.
+ 
+-\emph{Step 4 (the posterior mean of the squared distance).} Take the posterior mean of~\eqref{A3:draw} given $S$, with the
+-bound of Step 1 ($\nu>2$ for $n\ge4$):
+-\begin{equation}\label{A3:hellmean}
+-  \E\big[d_H^2(f,f_0)\ \big|\ S,\Dn\big]\le\frac{\Var[v\mid S]+(\E[v\mid S]-\sigC^2)^2}{\sigC^4}+\frac{e_n+\kappa_n\,\E[\norm{b_S-\bC_S}^2\mid S]}{4\sigC^2}\longrightarrow0\qquad\text{on }\Omega_0 ,
++\emph{Step 4 (assembly).} By~\eqref{A3:draw}, Step 1 and $\norm\delta^2\le2\norm{\bar b_S-\bC_S}^2+2\norm{b_S-\bar b_S}^2$,
++for this fixed $S$ and $t$ the same bound applies to every good draw:
++\begin{equation}\label{A3:good}
++  d_H^2(f,f_0)\le\Phi_n(t):=\frac{r_n(t)^2}{\sigC^4}+\frac{e_n+\kappa_n\{2\norm{\bar b_S-\bC_S}^2+2s_n(t)\}}{4\sigC^2}
+ \end{equation}
+-by Step 2 (the first term), Step 3 (the last expectation is 0 for the empty model and tends to 0 otherwise)
+-and~\eqref{A3:lim} ($e_n\to0$, $\kappa_n$ bounded). The bound does not involve $\epsilon$. By Markov's inequality,
+-$\Pi\{d_H>\epsilon\mid S,\Dn\}\le\epsilon^{-2}\E[d_H^2\mid S,\Dn]\to0$ for every $\epsilon>0$ and every $S\supseteq T$;
+-with~\eqref{A3:split} and Section~\ref{A3:sec-ii}, $\Pi\{d_H(f,f_0)>\epsilon\mid\Dn\}\to0$, for every $\omega\in\Omega_0$
+-and every $\epsilon>0$. This is (i). \qed
++(for the empty model the term multiplied by $\kappa_n$ is zero). $\Phi_n(t)$ depends on the data, on $S$ and on $t$,
++not on the draw, and $\Phi_n(t)\to0$ on $\Omega_0$, by Step 3 and~\eqref{A3:lim} ($e_n\to0$, $\kappa_n$ bounded). So there is $N(\omega,S,t,\epsilon)$ with
++$\Phi_n(t)\le\epsilon^2$ for $n\ge N$. From that index on, a draw with $d_H>\epsilon$ is not good, so
++$\Pi\{d_H>\epsilon\mid S,\Dn\}\le2e^{-t}+e^{-t}$: the first term bounds $\Pi\{v\notin\mathcal V_t\mid S\}$, and the
++second is the posterior mean, given $S$, of the conditional bound $e^{-t}$ (it is absent for the empty model). Hence
++$\limsup_n\Pi\{d_H>\epsilon\mid S,\Dn\}\le3e^{-t}$ for every $t>0$, so the limit is 0, for every $\epsilon>0$ and every
++$S\supseteq T$. With~\eqref{A3:split} and Section~\ref{A3:sec-ii}, $\Pi\{d_H(f,f_0)>\epsilon\mid\Dn\}\to0$, for every
++$\omega\in\Omega_0$ and every $\epsilon>0$: $\Omega_0$ was fixed before $S$, $t$ and $\epsilon$. This is (i). \qed
+ 
+ \subsubsection{Proof of Theorem~\ref{thm:mis}(iii): exact support}\label{A3:sec-iii}
+ 
