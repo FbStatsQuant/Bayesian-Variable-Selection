@@ -1,4 +1,7 @@
 import SmcBvs.Thm4.Statement
+import SmcBvs.Thm4.MainFixed
+import SmcBvs.Thm4.MainRandom
+import SmcBvs.Thm4.WorstCase
 
 /-!
 # Theorem 4 (`thm:smc`): Final / CP1 Main Statements
@@ -30,7 +33,7 @@ theorem thm_smc_part1 {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sample
         0 < Wpool D ss c (U ω) ∧ Wpool D ss c (U ω) ≤ Mn D ss) ∧
     (∀ᵐ ω ∂P, (∀ r, 0 < Wr D ss c (U ω) r ∧ Wr D ss c (U ω) r ≤ Mn D ss) ∧
         0 < Wpool D ss c (U ω) ∧ Wpool D ss c (U ω) ≤ Mn D ss) := by
-  sorry
+  exact Thm4.Wave4.part1_main D hD ss c hR P hP U hU
 
 /-- **Theorem 4, Part 2 (evidence error).** With `V = (M_n - 1){1 - (1 - 1/N)^T} ≤ (M_n - 1) min{1, T/N}`:
 `Var W_r ≤ V`, `Var W ≤ V` (`≤ V/R` for independent islands), three exponential tails for `W_r` (for `W` with `RN` in
@@ -59,7 +62,7 @@ theorem thm_smc_part2 {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sample
     (∀ a : ℝ, 0 < a → a < 1 →
       (∀ r, P {ω | Wr D ss c (U ω) r ≤ a} ≤ ENNReal.ofReal ((Mn D ss - 1) / (Mn D ss - a))) ∧
       P {ω | Wpool D ss c (U ω) ≤ a} ≤ ENNReal.ofReal ((Mn D ss - 1) / (Mn D ss - a))) := by
-  sorry
+  exact Thm4.Wave4.part2_main D hD ss c hR P hP U hU
 
 /-- **Theorem 4, Part 3 (all estimates at once).** With probability at least `1 - α` all island and pooled errors are
 at most `ε_*`; on this event `MPM̂ = MPM` if `ε_* < min_j |PIP_j - 1/2|`; mean-square error at most `E_2` and bias at
@@ -87,7 +90,7 @@ theorem thm_smc_part3 {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sample
     min (Real.sqrt (Vbound (Mn D ss) (calN c) (calT c)) / 2)
         (Real.sqrt (Vbound (Mn D ss) (calN c) (calT c) * E2bound (Mn D ss) (calT c) (calN c)))
       ≤ 3 * (calT c + 1) * Mn D ss / calN c := by
-  sorry
+  exact Thm4.Wave4.part3_main D hD ss c hR P hP U hU α hα0 hα1
 
 /-- **Theorem 4, Part 4 (best model).** `P(S not scored) ≤ {1 - π₀(S)}^{N_{π₀}}` (`^{R N_{π₀}} ≤ e^{-R N_{π₀} π(S)/M_n}`
 for independent islands); if the `HPM` is scored then `HPM̂ = HPM`; hence the same bounds for `P(HPM̂ ≠ HPM)`. -/
@@ -104,7 +107,7 @@ theorem thm_smc_part4 {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sample
     P {ω | HPMhat ω ≠ hpmPost D} ≤ ENNReal.ofReal ((1 - pi0 D ss (hpmPost D)) ^ Npi0 c) ∧
     (iIndepFun (fun r ω => U ω r) P →
       P {ω | HPMhat ω ≠ hpmPost D} ≤ ENNReal.ofReal ((1 - pi0 D ss (hpmPost D)) ^ (R * Npi0 c))) := by
-  sorry
+  exact Thm4.Wave4.part4_main D hD ss c hR P hP U hU Sc HPMhat hS5
 
 /-- **Theorem 4, Part 5 (consistency as `N → ∞`).** Fixed data, blocks, grid, `L`, `R`; the run with `N = k + 1`
 particles uses the streams `U k`, all on one probability space with any joint law. (a) Almost sure convergence of all
@@ -140,7 +143,7 @@ theorem thm_smc_part5 {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sample
     ((∀ k, iIndepFun (fun r ω => U k ω r) P) → ∀ F : EuclideanSpace ℝ (Fin (p + 1)) →ᵇ ℝ,
       Tendsto (fun k => ∫ ω, F (VtilPool D ss (calOf g k) (U k ω)) ∂P) atTop
         (𝓝 (∫ y, F y ∂(normalLaw (p + 1) ((1 / (R : ℝ)) • sigmaMat D ss g))))) := by
-  sorry
+  exact Thm4.Wave4.part5_main D hD ss g hR P hP U hU Sc HPMhat hS5
 
 /-- **Theorem 4, random calibration, Parts 1–4.** The calibration `C = (grid, L, N)` is random and independent of the
 final streams; Parts 1–4 hold conditionally on `C`, with `T, N, L` those of `C` (integrated form, §10). -/
@@ -210,7 +213,7 @@ theorem thm_smc_random_calib_fixedN {n p : ℕ} (D : Data n p) (hD : ValidData D
     CondProbLE P C {ω | HPMhat ω ≠ hpmPost D} (fun c => (1 - pi0 D ss (hpmPost D)) ^ Npi0 c) ∧
     (iIndepFun (fun r ω => U ω r) P →
       CondProbLE P C {ω | HPMhat ω ≠ hpmPost D} fun c => (1 - pi0 D ss (hpmPost D)) ^ (R * Npi0 c)) := by
-  sorry
+  exact Thm4.Wave4.random_fixedN_main D hD ss hR P hP C hC U hU hCU Sc HPMhat hS5
 
 /-- **Theorem 4, random calibration, Part 5.** `N = k + 1` is a deterministic index; the grid and `L` (`G`) are random,
 the same for every `N`, and independent of the final streams `U k` of each run. Then (a)–(c) hold almost surely, the
@@ -259,7 +262,7 @@ theorem thm_smc_random_calib_asymp {n p : ℕ} (D : Data n p) (hD : ValidData D)
       (∀ (g : GridL) (F : EuclideanSpace ℝ (Fin (p + 1)) →ᵇ ℝ),
         Tendsto (fun k => ∫ y, F y ∂(condLawPool D ss (P.map (U k)) (calOf g k))) atTop
           (𝓝 (∫ y, F y ∂(normalLaw (p + 1) ((1 / (R : ℝ)) • sigmaMat D ss g)))))) := by
-  sorry
+  exact Thm4.Wave4.random_asymp_main D hD ss hR P hP G hG U hU hGU Sc HPMhat hS5
 
 /-- **Theorem 4, guarded delivery.** With `C` the completion event of the guarded ideal call (S6): every error event at
 fixed `N`, defined from the delivered outputs (including the scored set `ScG`), has joint probability with `C` at most
@@ -296,7 +299,7 @@ theorem thm_smc_guarded {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Samp
     (iIndepFun (fun r ω => U ω r) P →
       ∫⁻ ω in Cev, ENNReal.ofReal (((∑ r, ZhatG ω r) / R / Zev D - 1) ^ 2) ∂P
         ≤ ENNReal.ofReal (Vbound (Mn D ss) (calN c) (calT c) / R)) := by
-  sorry
+  exact Thm4.Wave4.guarded_main D hD ss c hR P hP U hU Sc HPMhat hS5 Cev ZhatG pipG ScG hpmG hS6
 
 /-- **Theorem 4, worst case.** Over finite targets with arbitrary invariant moves (`WorstCaseInstance`): `E W = 1` and
 `Var W ≤ V` throughout the class, and `V` cannot be improved for given `M ≥ 1`, `N`, `T`; at `T = 1` there are positive
@@ -323,6 +326,6 @@ theorem thm_smc_worst_case :
       0 < α → α < 1 → 1 ≤ R → 0 < s → s ≤ 1 → 1 ≤ N →
       4 * (T + 1) * wcM inst * ellA R p α / s ^ 2 ≤ N →
       wcProbAbsGt inst N s ≤ α) := by
-  sorry
+  exact Thm4.WorstCase.thm_smc_worst_case_proof
 
 end SmcBvs
