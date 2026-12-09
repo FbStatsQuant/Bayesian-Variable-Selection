@@ -1391,3 +1391,9 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
 3. **ST-1 (C_sel = 2√c_0) PARKED** in T2 LATER.md. The constant is correct, but the change shortens nothing and reopens Thm 2's statement, Lean, Cor 1 and Cor 2G; it is adopted only if Thm 2 is reopened for another reason.
 4. **Cor 2G's weakly enlarged n_I ACCEPTED** (δ_n with log(9n^A)); no Lean change.
 - **Status:** T2's selection cut is on dept/theory-a1-short at 062cc396. The combined build is 209 pp (originally 243), with §A.1 at 56 → 29 pp. The T2 CP-B is due 10:30 CST and the T1 CP-B 11:00 CST.
+
+## 2026-12-09 — The owner is out of the process; lemSZ confirmed
+- **Owner:** "use your own advisors!!! I am clearly out of the process."
+- **Standing rule from now on:** HQ decides every theory and Lean item together with its two consultants (Fable CP + Astra). This includes items formerly marked owner-reserved: constants, route changes, wording, and confirmations. When both consultants concur, HQ decides and logs it. When they split, HQ resolves it with another round. The owner gets FYIs only.
+- **lemSZ (Cor 2G):** the merged proof via Thm 1's size clause STANDS. This is D2, signed with both consultants at CP-A and again at the Cor 2G CP-B. The records are to be closed.
+- Theory is to send one consolidated list of the remaining formerly-owner items, for a single consultant batch.
