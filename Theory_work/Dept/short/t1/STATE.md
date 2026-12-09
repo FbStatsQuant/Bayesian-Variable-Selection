@@ -68,6 +68,27 @@ Team context: `TEAM_BRIEF.md` (§8 = HQ orders of 2026-12-08).
     `A2:smoother`(b)–(e) verbatim YES; keep `lem:B-aux-tail`(a), (b) YES. C2G's constraints on surviving statements:
     `short/c2g/w1/E_ledger.md` §3 on `dept/theory-c2g-short`.
   - Independence rule (owner): only a Fable who wrote none of the text counts as the gating check. F3 qualifies.
+- **Staffing order (owner, via HQ and the manager, about 23:15 CST):** Claude workers (Opus, Sonnet, Haiku on Claude
+  Third) may be spawned as needed, in waves, effort high at most. Neon = swarm CONTROLLER only (tracking, rule
+  enforcement, completeness and consistency of each unit, drift flags): no maths, no review. **Independence = Fable:**
+  every gating independent check (CP-B correctness, correspondence table, sign-off support) is done by a Fable that did
+  not write the text under review; Astra stays as reviewer; a Neon's or a Claude worker's review never counts alone.
+- **Which Fable checks which text (gating checks for CP-B):**
+  | Text | Written by | Independent check by |
+  |---|---|---|
+  | `tex/T1_core.tex` (fixed-design lemma; K5–K11 ON THEIR MERITS and old against new: HQ's D0 condition) | W1 (Opus) | **F3** (third Fable, Claude Work; wrote no text) |
+  | `tex/T1_contraction.tex`, `tex/T1_alt_E2.tex` | W2 (Opus) | **F3** |
+  | `tex/T1_design.tex` | W3 (Opus) | **F3** |
+  | `tex/T1_scale_hell.tex` | W4 (Opus) | **F3** |
+  | `tex/T1_thm1.tex` (the proof of Theorem 1, notes, Cor 2(i)) | F2 (second Fable) | **F3**, and the lead reads it line by line as a second, non-gating reader |
+  | Misspecification-branch removal: twins `A3:M0`, `A3:R` and every redirect | D4X (Opus) | **F3** |
+  | `REDIRECTS.md`, `REMOVED_MERGED.md`, `SYMBOLS.md` | W5 (Sonnet) | F3 for the redirect targets; F2 for the dictionary (it wrote none of it) |
+  | The correspondence table of `THM1_SHORT.md` (assembled by the lead from the writers' notes) | lead | **F3** |
+  | The transliteration pass (if the notation is switched) | a worker | **F2** for the units it did not write; **F3** for `T1_thm1` |
+  Astra reviews correctness and clarity of the whole delivery. The lead (a Fable who wrote no proof text) reads every
+  unit, but its reading is not counted as the gating check.
+- **Controller:** NC (Neon, thread ...65bdfc1e...) runs mechanical checks on each unit (build, labels, lettering,
+  numbers, rule phrases, notes completeness, cross-unit consistency, JOINT_CELL §9) and writes `tex/CONTROL_REPORT.md`.
 - **After the writers report:** (1) lead reads each unit; (2) the non-author Fable (F3, thread ...8e22a959..., Claude
   Work) checks every unit against the frozen text and K5–K11 on their merits; (3) Astra reviews correctness and
   clarity; (4) compile all units with `tex/measure.py`, measure pages; (5) `THM1_SHORT.md`: statement verbatim,
