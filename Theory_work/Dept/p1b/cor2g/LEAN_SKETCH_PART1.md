@@ -1,6 +1,6 @@
 # Corollary 2G, Part I: Lean delta and Lean sketch for commit 2 (R1–R3)
 
-Lead theorist, 2026-12-09, **v3**. Paper text: `Manuscript/jrssb_draft/appendix/A4_cor2g_part1.tex` in the working
+Lead theorist, 2026-12-09, **v3.1** (v3 + the review response of §0). Paper text: `Manuscript/jrssb_draft/appendix/A4_cor2g_part1.tex` in the working
 tree (commit 2 = commit 1 + R1–R3 + the fixes of `REVIEW_C1_PART1.md` and `REVIEW_C2_LINECHECK.md`); `R_draft.tex`
 is the earlier unit form. Lean names and spans are those of `LEAN_MAP.md` (tree at tag `lean-cor2g-original`).
 This pod edits nothing under `Lean/`. Lean signatures are sketches in the style of the present files; they have
@@ -14,9 +14,27 @@ level-specific `deltaE3 … t` (Dist 1149); `ThetaEps`/`Keps` take `(ε s A ϰ)`
 order is Defs → {Tools, Thresholds, Dist, Select} → Bridge → {DistInst, SelInst} → {PostResid, SelResid}. The
 rest of that review's inventory (§8) is taken over as reported, not re-verified by me.
 
-Order: §1 LEAN-DELTA; §2 the new lemmas, as Lean should prove them; §3 the `n ≥ n_*` conditions; §4 layering and
-parallel work split; §5 what does not change; §6 existing lemmas that stay; §7 points to check; §8 inventory by
-frozen location; §9 budget and final verification.
+Order: §0 review response; §1 LEAN-DELTA; §2 the new lemmas, as Lean should prove them; §3 the `n ≥ n_*`
+conditions; §4 layering and parallel work split; §5 what does not change; §6 existing lemmas that stay; §7 points
+to check; §8 inventory by frozen location; §9 budget and final verification.
+
+## 0. Review response (`REVIEW_LEAN_SKETCH.md`, on v1 at `0ef12105`)
+
+Every blocking finding is resolved by a change of this note; none is dismissed as inapplicable. Nothing here has
+been compiled, so "resolved" means the note now states an interface that does not have the reported defect.
+
+| # | Finding | Status | Where, and what changed |
+|---|---|---|---|
+| 1 | BLOCKING. A core record cut at `sy2_eq` still needs posterior draws: `RedSetting` takes `Dr`, `des` returns `DesFacts` with `D8` over draws | Resolved | §2.2. The data and the proofs are both split: `RowSetting`/`RowDesFacts`/`P1CoreInputs` (no `Dr`, no `D8`) and a draw layer (`RedSetting`, `DesFacts` = row facts + `D8`, `P1DistInputs`). One concrete row constructor and one proof of its inputs; `inputs_mkRed` = that proof + `PostFacts`; `window` takes `D8` from the draw layer. |
+| 2 | BLOCKING. Import cycles in the split; no link from the core Bayes factors to `P1SelAt` | Resolved | §4: a Base layer below Core holds `P1Par`, `toP1Par`, the row definitions, `supJ`, the `Ksel` family, `sum_tail_le_Ksel`, one `rpow_sum_le`; a RowInst layer sits below DistInst and SelInst; the shared signatures are frozen first (track B). §2.5 "Interface": `P1SelAt` is rebuilt on the row setting, or an explicit adapter supplies the BF identity, equality of measures, the good event at `log n`, the same `UpsK` and the cap inclusion of `post_le`. |
+| 3 | BLOCKING. The selection witness changes arity (`exp ρ_w` needs `κbar`; `C_𝔮` needs `s`), and Bridge hard-codes the call | Resolved | §2.5 "Witnesses": new `ThetaEps (ε s A cψ κbar ϰ)`, `Keps (ε s A cψ κbar ϰ)`, one `Keps` for both clauses, chosen after `κbar` and before `c_w`; the declarations to update are listed (`tail_le_third`, `bad_prob`, `good_bound`, `cor2g_part1_select_reduced`, Bridge 397 and 431–505). §1.3, row "§3.5", is marked RESTATED for this reason. |
+| 4 | BLOCKING. Lemma U: `Jn` was free; `signal` must be instantiable and keep the missing coordinate | Resolved | §2.5: `Jn` is the explicit filter of `S0` (or the scalar inequality, as in the stated `lemU`); every field is `∀ D ∈ Gn I`; `(n : ℝ)/2`; both `S.card ≤ m` and `(S \ S0).card ≤ js …` are kept. "Proving `signal`" follows the reviewer's recipe (projection witness and coordinate identity of `D6_of`, explicit `w` and the `E₂(q)` step of `gramE2_of`, then `floor_of`); `ridge_up` from `D1_lower` with (WF), `Q_ge_RS` from `D1_upper`, `NS_le_Pe` from `proj_nested_pyth`; `under_bound`, `super_bound` reworked for the sum form; `BetaMinAt` identifies `Jn = S0`. |
+| 5 | BLOCKING. The good event must keep the level-specific design tolerance; quantifiers of Lemma 2.2 to be pinned | Resolved | §2.3: `good t` uses `deltaE3 … t` (the v1 text had `δ_n`; that was my error, the paper has $\mathcal E_3(q,t)$); (E3′) only for `S0 ⊆ S`, `S.card ≤ q`; ranges bound in (N2′), (E5′); the chain `Pe ≤ WT + h_n ≤ C_N(…)`; `0 < b`, `2b ≤ b̄`; empty sets; the consequence `nu/(2b+Q) ≤ (1+eps3Star)/2`; the density consumers to migrate; `propXw` inserts `V ≤ UpsK` and adds the two complements. |
+| 6 | BLOCKING. The optional two-family route gives `9e^{-t}`, `9/n`, `27/ε`, not the paper's bounds | Resolved | §6: the option is withdrawn. `lemSC_tail` may stay only as an unused theorem. |
+| 7 | Non-blocking. SC(c) from `lemSC_trunc_mgf` is valid | Taken | §2.1: binder `hvk : 1 ≤ ϰ`; `SphereNetHyp.half`; Route A helper `TS.chi_trunc`; hints for (1.1). Track T can start at once. |
+| 8 | Non-blocking. Complete the superset signatures and the threshold table | Taken | §2.4: common binders, `jbar`, count by `card_powersetCard`, exported measurability, nonnegativity and both moment forms, `C_𝔮 r ≤ 1` from (e). §3: `eps3Star`, the form of `NII`, radius from (c) and (a). |
+| 9 | Non-blocking. Declaration inventory and labels | Taken | §1 rows corrected (`lem3_1_prob` RESTATED, `lemSC_trunc_mgf` KEPT under Route B, qualified names); §8 reproduces the reviewer's inventory by frozen location. |
+| 10 | Non-blocking. Line budget and final verification | Taken | §9: relocation separated from new proof (about 1,700–2,400 new, 1,200–1,600 relocated); compare `Statement.lean` and `Proof.lean` with the tag directly; `check.sh` FINAL. |
 
 ## 1. LEAN-DELTA
 
