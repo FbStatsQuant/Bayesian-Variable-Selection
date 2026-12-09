@@ -1316,3 +1316,10 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
     - Lean: sizing first, then a full build on a branch before any transfer file is deleted;
     - the "improved constants" claim is withdrawn.
   - **D0 (numerical witness):** provisionally the tex values, pending the Fable addendum and C2G's consistency check.
+- 2026-12-08 (night). **T1 rulings updated after the Fable addendum on v1.1.**
+  - **O1a WITHDRAWN for tonight.** The Fable changed its verdict to NO: in Lean it is a signature change of the signed `dist1_good` and its caller, unsized and unbuilt; the BBL citation was verified anyway; and C_T would remain in C_⋆ with no role. With the consultants no longer agreeing, the transfer lemma stays.
+    - Hedge: the pointwise step is isolated in one paragraph, a 10-line alternate unit is drafted, and Lean sizes and builds the O1 branch without merging it.
+    - O1a/O1b go to the owner in the morning.
+  - **D0 SIGNED: the paper tex is the baseline.** Conditions: a non-author Fable checks K5–K11 on their merits; the A1 l.119 \todo is closed; three witnesses are recorded (tex C_X = 10,344; X.md 12,672; Lean). Cor 2G uses Thm 1's constants as symbols only.
+- 2026-12-08 (night). **T2 CP-A v2: partially signed** (Astra approves with conditions). §4.2, §4.3, D3, D4 (ten pointer edits, branch kept whole), D5 and D6 are approved. §4.1 (deleting the selection branch) is in prep, with the final go after the Fable verdict. All route options and ST-1 are deferred to the owner.
+- 2026-12-08 (night). **C2G CP-A: partially signed** (Astra approves with conditions). Gap fixes (a)–(c), D3, the Hoeffding (4.16)/(2.6) and DLMF 5.6.1 citations, and the same-proof cuts are approved. D1 and D2 are held for the Fable; Astra's condition on D2 is that the printed C_sz is kept. Priority 2 is deferred.
