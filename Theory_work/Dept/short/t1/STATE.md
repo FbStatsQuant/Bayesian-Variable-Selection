@@ -10,10 +10,17 @@ Team context: `TEAM_BRIEF.md` (§8 = HQ orders of 2026-12-08).
 - No agent above effort high. Agents are added in waves, sized by need (no burst).
 - Nothing on Thm 3, Cor 2(ii)/2G/3, Thm 4, Thm 5 is rewritten now; savings seen there go to `LATER.md`.
 - Lean: builds only through the Lean Dept (NOTS: at most 2 jobs / 32 cores for both teams).
-- Owls (owner order via the manager, 2026-12-08; amends BRIEF §3 rule 6): open for Lean prototype builds under a cap
-  for ALL of SMC of 10 cores and 40 GB RAM in total. Every Owls build is queued through the Lean Dept, which enforces
-  the cap with a memory guard (paces down below 25 GB free RAM; stops below 15 GB free or if swap is in use). No
-  independent heavy builds on Owls by the team, and no simulations.
+- **Owls (Lean Dept rules, owner limits, relayed by the manager 2026-12-08; binding; amends BRIEF §3 rule 6):**
+  - Until the Lean Dept says `Lean/scripts/owls_build.sh` is ready (it will land on `lean/thm{1,2}-short`; the manager
+    will say so), **no build on Owls at all.**
+  - After that, Owls builds go only through the Lean Dept or that script: one serial build queue for all of SMC;
+    10 cores (`taskset` + `nice 10`) and at most 40 GB RAM; no start below 30 GB MemAvailable; nothing new below
+    25 GB; below 15 GB or if swap is in use, kill our lake processes at once and tell the manager; no Mathlib
+    rebuilds (cache only). Owls has 92 GB RAM and 3 GB swap, and a memory crash takes it down.
+  - No independent heavy builds on Owls by the team, and no simulations.
+- **Build requests** go to the Lean Dept thread
+  `mcp:launch:a2b1bd3c5f64df3b995318a546e95f39047aed5512c82d19251e8d30900478fe` with the branch and commit, copying
+  the manager.
 
 ## Phase
 **CP-A in progress.** Method (HQ): critical path first, cut what is off it, rebuild straight along it; §A.1 is the
