@@ -273,7 +273,7 @@ theorem coef_IIa (sC : ℕ) (A cψ κbar : ℝ) (hA : 1 ≤ A) (hcψ : 0 < cψ) 
         atTop (nhds 0) := by
       simpa only [ENNReal.ofReal_zero] using ENNReal.tendsto_ofReal ht
     refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hu
-      (Eventually.of_forall fun _ => zero_le _) ?_
+      (Eventually.of_forall fun _ => zero_le) ?_
     filter_upwards [eventually_ge_atTop n0, ht.eventually (ge_mem_nhds hη)] with n hn hηn
     have hp := (hn0 n hn).2.1
     refine (measure_mono ?_).trans hp
