@@ -54,3 +54,15 @@ T1's "862 lines / 14.2 pp" is inside the estimate band; "≈ 14.5 pp" is the fai
 T2 supports it. T2's audit O5 found the older misspecification branch cited by no result (749 lines ≈ 12.1 pp with its
 statements in `A0a` and satellites; T1 counts 629 lines keeping `lem:B-pop`, `lem:B-red`). If HQ authorises it, T2's own
 decision D4 reduces to the citations of `thm:th-select` inside `lem:B-red`(d).
+
+## Addendum, 2026-12-08 about 23:10 CST: T1's decisions J1-J9 (`short/t1/JOINT_CELL.md` section 7, 0be4042e)
+**Co-signed: J1-J7 and J9 as written; J8 with a correction.**
+- J1: one Tools section in A.1; where a twin exists the surviving text is A.3's copy (Part A, B.1-B.3, C.1).
+- J2: one notation, that of A.2/A.3 and the working proofs. So no symbol bridge is needed (condition 4 above falls away).
+- J3: items T1 adds for Thm 1 and later results (conditional laws, corollary line (f'), `lem:B-aux-det`(a),(c), `lem:B-aux-tail`(a),(b), level M in n_B): T1 sends the wording; they get their own item letters after ours.
+- J4: stay T1's (general-c ridge; E_0, (ND), m_n(t), general M; `lem:B-scale`; `lem:B-hell`). J5: old labels as aliases with T1's crosswalk.
+- J6 (c_1 to 1/6912): NOT adopted; HQ ruled every value kept. J7 (Moore-Penrose step): stays.
+- **J8 corrected: B.1(iii) is KEPT** (HQ's ruling on T2's CP-A).
+- J9: T2 decides: A.6 moves into the Tools file with `lem:B-post` as alias; the cutoff stays in A.5(d); the rate lower bound stays in A.3's notes; B.4/B.5 stay in A.3; `lem:B-floor` goes with the cut.
+**Staffing changed at T1's proposal, accepted:** T2 writes the shared copies in tex (new file `Manuscript/jrssb_draft/appendix/A0t_tools.tex`; primary labels = the present `A2:*` labels with their item letters); T1 reviews them against Thm 1's core and writes the Thm-1-only tools and the J3 wording.
+**D5 per HQ:** a separate commit after both cuts, on `dept/theory-a1-short`, carrying the signed values of both THM1.md and THM2.md, both copies kept where neither dominates, checked against both signed proofs by a non-author Fable. If T1's part is not ready by about 03:00 CST, CP-B goes out with D5 pending.
