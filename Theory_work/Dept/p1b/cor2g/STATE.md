@@ -43,7 +43,7 @@ tex/bib only at commit 1 / commit 2, LF line endings (writers' files come back C
 | O-TIGHT | Opus 5.5 CT high | WRITE commit 3 tightening pass (REVIEW_C2_FINAL fixes + SCOUT_COMPRESS + §2.3–2.4); owns both tex files | `W_TIGHTEN.md` | DONE −26 lines (task ...1f82c24e) |
 | A-LS4 | Astra 6.2 high | re-check Lean sketch v4 @4b16f4f7 (FREEZE gate) | `REVIEW_LEAN_SKETCH_V4.md` | NOT READY: 3 blocking (reachability, Lem22 2nd N2′ export, mkRow_E0 hypotheses) → F-LEAD v5 |
 | A-LS5 | Astra 6.2 high | re-check Lean sketch v5 @17d0720a (FINAL freeze gate) | `REVIEW_LEAN_SKETCH_V5.md` | READY-WITH-NOTES → freeze sent |
-| A-RC3 | Astra 6.2 high | non-author review of COMMIT 3 | `REVIEW_C3.md` | running |
+| A-RC3 | Astra 6.2 high | non-author review of COMMIT 3 | `REVIEW_C3.md` | PASS-WITH-FIXES (2 non-blocking) → O-TIGHT |
 | A-LMAP | Astra 6.2 high | paper→Lean map, Lean-line estimates | `LEAN_MAP.md` | DONE (task ...bdfd93b1) |
 
 ## Log
