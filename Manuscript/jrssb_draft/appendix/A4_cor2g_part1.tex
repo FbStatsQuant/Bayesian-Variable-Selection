@@ -221,10 +221,11 @@ $\E\abs\xi^k\le k!\,\mathsf b^k\E e^{\abs\xi/\mathsf b}\le2\,k!\,\mathsf b^k$. F
 The rows are i.i.d.\ (A9$''$): with $a=\theta/\norm\theta$, $r=\norm\theta/\sqrt n$, $\E\exp(\theta^\top\mathsf W)=(\E e^{r\xi})^n$.
 
 (b) Let $\mathcal N$ be a $\frac12$-net of the unit sphere ($\le5^d$ points); as $\norm{\mathsf W}\le2\max_{a\in\mathcal N}a^\top\mathsf W$,
-$\norm{\mathsf W}^2>8\varkappa x$ forces $a^\top\mathsf W>\sqrt{2\varkappa x}$ for some $a\in\mathcal N$. For each such $a$, (a) at
+$\norm{\mathsf W}^2>8\varkappa x$ forces $a^\top\mathsf W>\sqrt{2\varkappa x}$ for some $a\in\mathcal N$. For each fixed $a\in\mathcal N$, (a) at
 $\theta=\sqrt{2x/\varkappa}\,a$ (allowed: $\norm\theta\le\sqrt{2x}$ as $\varkappa\ge1$) and Chernoff's bound at the level
 $\sqrt{2\varkappa x}$ ($\norm\theta\sqrt{2\varkappa x}=2x$, $\frac\varkappa2\norm\theta^2=x$, $3\cdot2^{3/2}\le9$) give
 $\P\{a^\top\mathsf W>\sqrt{2\varkappa x}\}\le\exp\{-2x+x+3\mathsf b^3(2x/\varkappa)^{3/2}/\sqrt n\}\le\exp\{-x+9\mathsf b^3x^{3/2}/\sqrt n\}$.
+Taking the union over the at most $5^d$ net points proves (b).
 
 (c) Let $\gamma_d$ be the standard normal law on $\R^d$ and $\norm w\le R$. Completing the square,
 $e^{g^\top w/\sqrt\varkappa-\norm g^2/2}=e^{\norm w^2/(2\varkappa)}e^{-\norm{g-w/\sqrt\varkappa}^2/2}$, so
@@ -368,18 +369,19 @@ $8\varkappa x_d\le12x_d\le C_R^2(\log n)^2$ ($\varkappa<\frac32$; proof of Lemma
 \eqref{A4:eq0.1} and \Ar{N1p}, $\abs{\norm{e}^2-N}\le25.3K^2\sqrt{nt}+2K^2t+1\le29K^2\sqrt{nt}$ ($t\le\sqrt{nt}$,
 $1\le1.7K^2\sqrt{nt}$), and $29n\le44N$.
 
-\emph{(N2$'$), (E5$'$).} For $J$ as in \Ar{E5p}, $(u_{S_0},u_{S_0\cup J\mid S_0})$ is a whitened block in $S_0\cup J$, a set
-of $s_0+j\le q$ candidates ($\S\ref{A4:s0.3}$), so by \eqref{A4:eqOrth} and \Ar{S},
-$\norm{\mathsf W_{J\mid S_0}}^2,\norm{\mathsf W_{S_0}}^2\le\norm{\mathsf W_{S_0\cup J}}^2\le8\varkappa x_{s_0+j}$. So every score
-norm below is at most $C_R\log n$ \Ar{E0}. By \Ar{N1p} and $t\le(\log n)^2$, $\sqrt n\abs{\bar\varepsilon}\le K\sqrt{2t}\le\frac32K\log n$;
-so the additive terms of Lemma~\ref{A4:lemPR}, $\delta_n\sqrt n\abs{\bar\varepsilon}$ (second display, $\mathsf D=T$) and
-$3\delta_n\norm{\mathsf W_{S_0}}+2\delta_n\sqrt n\abs{\bar\varepsilon}$ (first display, $(\mathsf A,\mathsf D)=(S_0,S_0\cup J)$), are at
-most $\Delta_n$. For reals $0\le\mathsf w\le C_R\log n$ and $0\le\mathsf a\le\Delta_n$, as $1+5\delta_n\le2$,
+\emph{(N2$'$), (E5$'$).} For every $T\subseteq[p]$ with $1\le\abs T=d\le q$, \Ar{E0} gives $\norm{\mathsf W_T}\le C_R\log n$.
+For every $J$ as in \Ar{E5p} (there is none if $p=s_0$), $(u_{S_0},u_{S_0\cup J\mid S_0})$ is a whitened block in $S_0\cup J$,
+a set of $s_0+j\le q$ candidates ($\S\ref{A4:s0.3}$), so by \eqref{A4:eqOrth} and \Ar{S},
+$\norm{\mathsf W_{J\mid S_0}}^2,\norm{\mathsf W_{S_0}}^2\le\norm{\mathsf W_{S_0\cup J}}^2\le8\varkappa x_{s_0+j}\le C_R^2(\log n)^2$
+\Ar{E0}. By \Ar{N1p} and $t\le(\log n)^2$, $\sqrt n\abs{\bar\varepsilon}\le K\sqrt{2t}\le\frac32K\log n$. So the additive error of
+Lemma~\ref{A4:lemPR} for this $T$, $\delta_n\sqrt n\abs{\bar\varepsilon}$ (second display, $\mathsf D=T$), and the one for each such
+$J$, $3\delta_n\norm{\mathsf W_{S_0}}+2\delta_n\sqrt n\abs{\bar\varepsilon}$ (first display, $(\mathsf A,\mathsf D)=(S_0,S_0\cup J)$),
+are at most $\Delta_n$. For reals $0\le\mathsf w\le C_R\log n$ and $0\le\mathsf a\le\Delta_n$, as $1+5\delta_n\le2$,
 \begin{equation}\label{A4:eq2.3}\tag{2.3}
 (1+5\delta_n)(\mathsf w+\mathsf a)^2\le\mathsf w^2+5\delta_nC_R^2(\log n)^2+2(2C_R\log n\,\Delta_n+\Delta_n^2)=\mathsf w^2+h_n .
 \end{equation}
-With $\mathsf w=\norm{\mathsf W_T}$, resp.\ $\norm{\mathsf W_{J\mid S_0}}$, this gives the first bound of \Ar{N2p} and the second
-of \Ar{E5p}. For the last bound of \Ar{N2p}: by \Ar{S}, $h_n\le1\le t$ (d), $\varkappa<\frac32$ and
+With $\mathsf w=\norm{\mathsf W_T}$, resp.\ $\norm{\mathsf W_{J\mid S_0}}$, this gives the first bound of \Ar{N2p} for every such $T$
+and the second bound of \Ar{E5p} for every such $J$. For the last bound of \Ar{N2p}: by \Ar{S}, $h_n\le1\le t$ (d), $\varkappa<\frac32$ and
 $\log(5p)+1\le A\log n+2.61\le(A+\frac13)\log n$, $8\varkappa x_d+h_n\le12d(A+\tfrac13)\log n+13t\le C_N(d\log n+t)$.
 
 \Ar{N3p}: $\mu_c\in\operatorname{col}(X_{c,S_0})$ and $M_S$ maps into $\operatorname{col}(X_{c,S})$, so

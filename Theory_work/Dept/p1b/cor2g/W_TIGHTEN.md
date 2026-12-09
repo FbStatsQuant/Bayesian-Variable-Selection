@@ -92,3 +92,22 @@ Part II:
 A script check confirms this: every `lemma` and `proposition` environment in both files, and every labelled `equation`
 except (A4.1), is identical to d4a8c039. The only changed `itemize` is the (WF)/(DG)/(E),(C) list (edit 4), where only the
 justifications changed.
+
+## Review fixes (REVIEW_C3.md, Astra, PASS-WITH-FIXES on 133f4bb1)
+
+Both fixes are in proof prose only. No lemma, proposition or labelled display changed.
+
+1. **SC(b), I 223–227.** "For each such $a$" now reads "For each fixed $a\in\mathcal N$". The proof ends with "Taking the union over the at most
+   $5^d$ net points proves (b)." (+1 line)
+2. **Lemma 2.2 proof, (N2′)/(E5′), I 371–383.** The paragraph now opens with "For every $T\subseteq[p]$ with $1\le|T|=d\le q$, (E0) gives
+   $\|\mathsf W_T\|\le C_R\log n$". The $J$ part follows separately as "For every $J$ as in (E5′) (there is none if $p=s_0$)". The two errors of Lemma PR
+   are named as the error for this $T$ and the error for each such $J$. The closing sentence says "for every such $T$" / "for every such $J$". So
+   the (N2′) bound is visibly independent of $J$ and covers $p=s_0$. (+1 line)
+
+Checks after the fixes:
+- `stmt_check.py d4a8c039`: only `eq:A4:comp` shows as CHANGED.
+- `build_check.sh`: 0 errors, 0 undefined, 0 multiply defined; only the pre-existing destination warnings; 187 pp.
+- Overfull boxes: the same 3 as before.
+- `lock_check.sh`: PASS.
+- LF endings.
+- §A.5: still 19.12 pp. Part I is now 706 lines (−21 vs d4a8c039). With Part II at −3, the total is −24, giving 1,133 lines.
