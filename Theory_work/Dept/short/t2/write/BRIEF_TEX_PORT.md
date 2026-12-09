@@ -32,12 +32,13 @@ the tex of ONE unit of the SHORT proof, so that §A.3 of the paper becomes the s
    hard-coded number. Lemma B.5 keeps its item letters (o)–(vii); item (v) no longer exists in the short proof (its
    content is the first sentence of (vi)): keep the letters of the other items as they are (use explicit item labels
    as the existing tex does), so that "(iii)", "(vi)" stay valid for outside readers.
-6. **Do not edit `A2_thm2.tex` or any existing file.** Write your unit as a NEW file,
-   `Manuscript/jrssb_draft/appendix/<the name given in your task>`. It must be a fragment that can be `\input` in place
-   of the corresponding part of `A2_thm2.tex` (no preamble, no `\begin{document}`).
+6. **Do not edit `A2_thm2.tex` or any existing file, and write nothing under `Manuscript/`** (rule of the manager: every
+   edit of the manuscript goes on the integration branch `dept/theory-a1-short`, which the lead handles). Write your
+   unit as a NEW file, `Theory_work/Dept/short/t2/tex/<the name given in your task>`. It must be a fragment that can be
+   `\input` in place of the corresponding part of `A2_thm2.tex` (no preamble, no `egin{document}`).
 7. **Check your unit compiles.** Build a test document OUTSIDE the repository (copy `Manuscript/jrssb_draft` to a
    scratch directory, e.g. under `C:/Users/felip/AppData/Local/Temp/claude/36cbf70cc6f958e8/43d35feb-a771-4656-8601-55936ea623fd/scratchpad/port_<unit>/`,
-   replace in the copy the corresponding lines of `appendix/A2_thm2.tex` by `\input{appendix/<your file>}`, run
+   copy your unit into the copy's `appendix/` folder, replace in the copy the corresponding lines of `appendix/A2_thm2.tex` by `\input{appendix/<your file>}`, run
    `pdflatex -interaction=nonstopmode main` twice). Required: 0 LaTeX errors in your unit. Undefined references to
    labels that live in OTHER units being ported are expected at this stage: list them. Never write build products into
    the repository and never touch the tracked `main.pdf`.
