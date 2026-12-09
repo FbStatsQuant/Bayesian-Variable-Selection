@@ -52,12 +52,14 @@ soon as the Theory C2G shortening team delivers its proof skeleton and CP-B hand
    (D1)–(D6), (D8)–(D11) not already exported in the exact signature needed (e.g., `(D5)` difference of smoothers,
    `(D10)` `Q_{S₀} - Q_S`, `(D11)` `ℓ(S)/ℓ(S')`, `∑_{S ⊆ [p]} w(|S|) = 1`).
 
-### Phase B — Proof-Route Modules (built to C2G CP-A/early skeleton `dept/theory-c2g-short` @ `fc8d246d`)
+### Phase B — Proof-Route Modules (built to C2G CP-A/CP-B skeleton `dept/theory-c2g-short` @ `c3843ce2`)
 - `SmcBvs/Cor2G/Part1/Defs.lean` — §2.1 & §3.1 constants, CP-A gap-fixed `δ_n` (`log(9n^A)`), whitened blocks, `EventE3`, `scoreSum`.
-- `SmcBvs/Cor2G/Part1/Tools.lean` — §1.2 Lemma E3 (`A4:lemE3`), §1.3 Lemma SC (`A4:lemSC` (a), (c), (b)), §1.4 Lemma PR (`A4:lemPR`).
+- `SmcBvs/Cor2G/Part1/Thresholds.lean` — positivity/algebra for §2.1 & §3.1 constants, `p1_delta` dominance/decay, `eventually_q_ge_s`, and all asymptotic `n₀` threshold bounds (`A_linecheck_part1.md` §2.2–§2.4 & §6, `LEAN_HANDOFF.md` §5).
+- `SmcBvs/Cor2G/Part1/Tools.lean` — §1.2 Lemma E3 (`A4:lemE3`; per HQ Astra CP-B correction at `LEAN_HANDOFF.md:204`, E3(ii) carries explicit `s₀ ≤ q` hypothesis discharged via `eventually_q_ge_s` at each call site), §1.3 Lemma SC (`A4:lemSC` (a), (c), (b)), §1.4 Lemma PR (`A4:lemPR`).
 - `SmcBvs/Cor2G/Part1/Dist.lean` — §2.1–§2.8: `ℰ_t`, Lemma 2.1, Lemma 2.2 (`E0`–`E5′`), §2.4 fractional moment, §2.5 far models, §2.6 good models (`D9`), Prop `X^w`, §2.8 window inequality (`D8` + `E_2(q)`) ⇒ Part I(i).
 - `SmcBvs/Cor2G/Part1/Select.lean` — §3.1–§3.5: `𝒢_n`, Lemma 3.1 (`S1`–`S6` with `(F_λ)` via `E_2(q)`), Lemma 3.2, Lemma 3.3, `(U2)`, `(U3)`, Lemma 3.5, §3.5 assembly ⇒ Part I(ii).
 - `SmcBvs/Cor2G/Part2/Defs.lean` — `gramHn`, `TransferIneqK` (`A4:K`), internal family `FamilyFG`.
+- `SmcBvs/Cor2G/Part2/ChiSquareDensity.lean` — explicit Lebesgue density `chiSqPdf` of `χ²_d` for `stdGaussPi`, orthogonal projection `‖P g‖² ~ χ²_d`, block independence, density ratio formula (feeds `lemDens`, `lemLow`, and `FJ` Step 2a).
 - `SmcBvs/Cor2G/Part2/FamilyFG.lean` — §5.1–§5.5 Prop 5.1(a): `A4:lemKernel`, `(A4.1)`, `A4:lemDens`, `A4:lemLow`, `A4:lemTail`, clip optimisation ⇒ `(FG) ⇒ (K)`.
 - `SmcBvs/Cor2G/Part2/FGReductions.lean` — §5.6 Prop 5.1(b)–(c): `(FG-0) ⇒ (FG)` and `(FG-H) ⇒ (FG)`.
 - `SmcBvs/Cor2G/Part2/FamilyFJ.lean` — §5.7 Prop 5.1(d): Step 1 Jacobian, Steps 2a–2e in-house Fourier bound, Step 3 `lemLow`, Step 4 Hoeffding tail, Step 5 clip optimisation ⇒ `(FJ) ⇒ (K)`.
