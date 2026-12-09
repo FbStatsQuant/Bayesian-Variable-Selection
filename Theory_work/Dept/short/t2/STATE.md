@@ -11,13 +11,13 @@ Manager thread: `mcp:launch:5dbc121f665e7cb72c39a48e09b2c4dd47f4bec1e90e1bfc6edf
 ## RESUME COLD (read this first if you take over as lead)
 - You are the T2 orchestrator Fable, on `dept/theory-t2-short` in the shared checkout. Read `TEAM_RULES.md`, then this file's directives 1–14, then `CP_A.md`.
 - **Where we are:** CP-A v1 was sent to the manager (commit 933bf637) and waits for HQ's signature. No proof text has been rewritten.
-- **Running:** (1) Astra's review of CP-A → `audit/ASTRA_CPA.md`. When it lands: answer each finding in `audit/ASTRA_CPA_RESPONSES.md`, fix `CP_A.md`, send the addendum to the manager. Known fix already owed: `rem:th-thresholds` is JOINT (T1), not T2-only (CP_A §4.1). (2) F2 writes `PRIORITY2_DOSSIER.md` (sketch level; owner option only). When it lands: read, send to the manager as an option; execute nothing.
-- **Open with the T1 lead** (thread in directive 6): yes/no on D2 (one-direction bound, $c_1$ → 1/6912) and on dropping B.1(iii); T1 will send the joint section of its CP-A for our co-signature.
+- **Done:** Astra's review of CP-A (`audit/ASTRA_CPA.md`, sound with fixes) answered in `audit/ASTRA_CPA_RESPONSES.md`; `CP_A.md` is v2 (target ≈ 495 lines ≈ 12.1 pp; D2 withdrawn, signed constants stay; union order as signed). **Running:** F2 writes `PRIORITY2_DOSSIER.md` (sketch level; owner option only). When it lands: read, send to the manager as an option; execute nothing.
+- **Open with the T1 lead** (thread in directive 6): dropping B.1(iii) from the shared copy (D2 is withdrawn); T1 will send the joint section of its CP-A for our co-signature.
 - **When HQ signs CP-A:** launch the waves of `WRITE_PLAN.md` (W1: F2 Parts C–D, F3 Parts A–B, lead integrates; W2: two Opus for `A1_EDIT_LIST.md` and `LEAN_HANDOFF.md`; W3: two Neon + one Opus line checks, Astra). Apply HQ's rulings on D1–D5 first. Then CP-B to the manager at once.
 - **Seats and how to reach them:** task ids below; a finished child thread can be re-tasked with `t3_thread_send` (mode auto) to `thread:delegated-task:command%3Amcp%3Ac385f22b-2c42-4ab9-98db-0a2a2e884106%3Adelegate-task%3A<id>`. F2 = `84bced3a-…` (Claude Third), F3 = `39ba47e0-…` (Claude Work).
 
 ## Phase
-**CP-A SENT to the manager (draft v1, 933bf637), waiting for HQ's signature. Astra's review of it is running; its findings and the lead's answers go as an addendum.** No bulk writing before HQ signs CP-A; `WRITE_PLAN.md` is ready for that moment.
+**CP-A v2 SENT to the manager (v1 at 933bf637; v2 with Astra's nine findings accepted), waiting for HQ's signature.** No bulk writing before HQ signs CP-A; `WRITE_PLAN.md` is ready for that moment.
 
 ## Team (CP-A phase)
 | seat | model | task | output |
@@ -91,3 +91,4 @@ m samp}_n$, `def:B-msharp` ($R_m$, $m^\sharp_n$) and `prop:B-cutoff` are T2's to
 - 2026-12-08: overnight mode (directive 13). CP-A v1 sent to the manager. F2 re-tasked: Priority-2 dossier at sketch level (`PRIORITY2_DOSSIER.md`; task `...thread-send%3Acb74dafb-a47e-422b-b0a7-a68ccb69bbf0`). `WRITE_PLAN.md` written for the CP-B waves. Astra task: `...delegate-task%3A53f4113f-4f23-4bb2-92b5-501527fb1488`.
 - 2026-12-08: Fable fallback rule recorded (directive 14); RESUME COLD section added. T1 lead closed the split: `rem:th-thresholds` is joint (to fix in CP_A §4.1 with the Astra addendum).
 - 2026-12-08: C2G via manager: the `lem:B-floor` redirect is CLEARED (Cor 2G cites (iii), (vi) as attribution only and writes both out). C2G's optional request ACCEPTED: (B.1) will be a displayed item for a general integer window $q\ge1$ on $\mathcal E_1\cap\mathcal E_2(q)$, same derivation; B.5 uses it at $q=q_n$. Final label/place is T1's (same content as `prop:B-conc`(e)).
+- 2026-12-08: Astra's review of CP-A v1 landed: SOUND WITH FIXES (0 blockers, 5 major, 4 minor); five re-derivations all correct; Laurent–Massart citation verified against the published paper. All nine findings accepted (`audit/ASTRA_CPA_RESPONSES.md`). CP-A v2: target 631 → ≈ 495 lines (≈ 12.1 pp); D2 withdrawn (signed $c_1$ stays); union over missing predictors keeps its signed order; redirect list complete (ten occurrences in the misspecification branch); owner options carry Astra's qualifications (RC-1 needs the square-root Gamma bound: audit N1's claim that Thm 1's step suffices was wrong). Addendum sent to the manager.

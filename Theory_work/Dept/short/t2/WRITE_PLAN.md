@@ -1,6 +1,6 @@
 # Team T2: writing plan for CP-B (starts when HQ signs CP-A; nothing below is started before)
 
-Product: `Theory_work/Dept/short/t2/THM2_SHORT.md`, the signed proof of Thm 2 + Cor 1 made shorter along CP_A §4.
+Product: `Theory_work/Dept/short/t2/THM2_SHORT.md`, the signed proof of Thm 2 + Cor 1 made shorter along CP_A v2 §4 (read `audit/ASTRA_CPA.md` and `audit/ASTRA_CPA_RESPONSES.md` first).
 The signed `Theory_work/Dept/t2/THM2.md` is never edited. The appendix tex is updated by the Writing Dept after the
 merge, from our edit lists. The Lean code is written by the Lean Dept from our handoff note.
 
@@ -10,9 +10,14 @@ merge, from our edit lists. The Lean code is written by the Lean Dept from our h
 - §1 (statement) and §2 (assumptions) are copied verbatim from THM2.md.
 - Every lemma keeps a number; numbering of Part A stays (THM3.md cites A.1, A.2, A.4, A.6 by number).
 - Each writer delivers, with the text, the old ↔ new table for its Part (signed lines → new lines, kind).
-- Items waiting on a ruling are written in BOTH forms, the default in the text and the alternative in a marked box:
-  D1 (scale event in C.2: default = signed form), D2 (one-direction bound: default = adopted if T1 and HQ agree,
-  alternative = signed B.1(iv)/B.2).
+- **Rulings already made (CP-A v2, after Astra):** the signed constants $c_1=1/576$, $c_2=10^{-5}$ stay and the
+  degenerate-direction step of B.3 stays; the Chernoff calculation may be written once with the two signed parameter
+  rows. The union over $j\in J^{m samp}$ of $\mathcal U_j$ keeps its signed order (the family bound is displayed once and
+  applied to each $\mathcal U_j$, and once to all underfits under BM). C.2 keeps its own scale event. The inlined C.7(b)
+  keeps the signed order Fit, Signal, Noise, Conclusion. The size restriction in (G4) stays. A.5(d) carries the bound
+  $s_0+m^\sharp_n\le C_m\log n$ once, for B.5(iv) and Part C. C.2's contrast density is taken from the A.1/A.2 integral.
+- Waiting on HQ: D6 (Laurent–Massart citation for C.1(a)): write C.1(a) in BOTH forms, the signed proof in the text
+  and the cited form in a marked box.
 
 - **(B.1) for a general window** (accepted request from Cor 2G, via the manager): state identity (B.1) as a displayed
   item for every integer $q\ge1$: on $\mathcal E_1\cap\mathcal E_2(q)$, $u^\top G_Tu\ge\frac n4\lambda_{\min}(\Gamma_T)\|u\|^2$ for
