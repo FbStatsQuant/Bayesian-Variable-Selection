@@ -1,6 +1,7 @@
 # Phase 1B Status: Corollary 2G Part I (`lean/p1b-cor2g`)
 
-- **Updated:** 2026-12-09 17:20 CT
+- **Updated:** 2026-12-09 17:10 CT
+- **NOTS access:** unreachable from the desktop since ~17:02 CT (private address, no VPN adapter up; manager escalating). Job `3166596` result unread. Caps lifted overnight to ~08:00 CST 12-10 (manager, owner order): ~10 concurrent 16-core Lean jobs department-wide, no duplicates, all jobs end before 08:00.
 - **Pod lead:** Fable 5.2 on Claude Personal (effort high) from 16:55 CT (owner order; no antigravity/Neon agents)
 - **Branch:** `lean/p1b-cor2g`
 - **Base commit:** `1e29223c9` merged (`051224fe` initial base; 18 MAINS incl. Thm 3, `wzs_eq`, `lem_IGint_lintegral`, `Bridge.lean` Hellinger import)
@@ -46,4 +47,4 @@
 
 ## Schedule & Reporting
 - **Codex Astra flush deadline:** 2026-12-10 06:10–06:25 CT (expires ~06:34 CT; zero Codex after flush).
-- **Next manager status report:** ~19:00 CT (2 h cadence after the 16:58 CT resume note), or sooner on Wave 6 completion.
+- **Next manager status report:** ~19:00 CT (2 h cadence after the 16:58 CT resume note), or sooner on Wave 6 completion. (The 16:58 CT resume note was sent; times in this file are desktop local time.)
