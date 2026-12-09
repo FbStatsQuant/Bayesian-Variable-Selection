@@ -73,3 +73,12 @@ Commit rule: zero-Lean changes land after the manager's OK. Lean-impacting chang
 - FLAG F1 sent to the Theory manager: release (G2), (G4) and Steps A–E of lemG/lemGauss from the lock (Lean dropped them, PD-T4-3, via Lévy continuity); about −70..−90 lines. Pending.
 - OWNER ORDER: around the clock; relaunch on a usage limit; end turns waiting on children.
 - Tool `tools/splice.py`: each worker writes `tex/U<k>.tex` for a disjoint base range listed in `tex/units.txt`, and the manager assembles A6 with CRLF preserved. Tested: identity when no unit is present.
+- HQ RULING on F1: APPROVED for commit A, on the condition that the Lean lead confirms in writing that no Lean declaration or comment map cites (G2), (G4) or Steps A–E.
+  - Keep the labels, the definition of ⇒ and (G3).
+  - Cite Lévy continuity with the exact Durrett 2019 theorem number.
+  - If no confirmation arrives by about 18:40 CT, F1 moves to commit B automatically.
+  - F1 is prepared as its OWN commit (A-F1) on top of A, so it is easy to drop.
+- Also approved for A: the PD-T4-2 wording fix and the Hoeffding citation, with statement and label kept and an exact number.
+- Citation verifier (Sonnet CP) launched → `plan/CITE_VERIFY_P1B.md`. Task node:delegated-task:command%3Amcp%3A3029615c-2494-4654-b21b-114ae8ac6895%3Adelegate-task%3A73cbad03-7a55-44f0-ac91-35ba033a3c16
+  - Our verified set has Durrett Thm 3.10.7 (the CLT in R^d) and Example 3.3.5, but not yet the continuity theorem's number.
+  - It also checks Hoeffding 1963 for the one-variable lemma.
