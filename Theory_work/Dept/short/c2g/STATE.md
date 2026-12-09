@@ -51,7 +51,7 @@ Orchestrator: Fable 5.2 (Claude Third), thread `short-c2g-lead-1208`. Manager th
 | W1-A | Fable 5.2 (CT) | Part I line check: (D1)-(D11), good events, thresholds, constants, 193.9; TODO closures | `w1/A_linecheck_part1.md` | launched |
 | W1-B | Opus 5.5 (CT) | §0-§2 audit; duplicates vs Thm 1 and §A.1 | `w1/B_audit_s0_s2.md` | launched |
 | W1-C | Opus 5.5 (CT) | §3 audit; duplicates vs Thm 2/Thm 3 and `lem:B-floor` | `w1/C_audit_s3.md` | launched |
-| W1-D | Opus 5.5 (CT) | Part II audit; exact citations; ON/OFF-PATH and who cites the remark proofs | `w1/D_audit_part2.md` | launched |
+| W1-D | Opus 5.5 (CT) | Part II audit; exact citations; ON/OFF-PATH and who cites the remark proofs | `w1/D_audit_part2.md` | DONE |
 | W1-E | Sonnet 5.5 (CT) | Length ledger, label usage, TODO inventory, md-to-tex map | `w1/E_ledger.md` | DONE |
 | W1-N1 | Neon | Independent audit of Part I: §2 vs §3 duplication, dead weight, notation | `w1/N1_part1_internal.md` | DONE |
 | W1-N2 | Neon | Independent step check and minimal form of Part II (lines 1-427) | `w1/N2_part2_math.md` | DONE |
@@ -95,3 +95,11 @@ Orchestrator's own graph and audit notes: `PATH_GRAPH.md` (v0).
   unchanged (8 intermediate sequences go; thresholds restated); (S2)-(S4) and part of (S1) of Lemma 3.1 are
   Lemma 2.2 at t = log n; dead weight about 60 lines (Lemma cor3.4 unused, (U3) variant, Remark SC (3)-(5),
   third item of (D7)). Floor for Part I: 961 -> about 736 (range 710-745).
+- W1-D in (Part II file, 731 lines): about 415 ON-PATH, 224 REMARK-PATH, 47 OFF-PATH, 36 duplicating Appendix B.
+  The counterexample's Law, Lemma Hyp and statement duplicate `prop:B-R2` (`B_assumptions.tex` 475-514): keep
+  only the proof (-48). Lemma SZ duplicates Thm 1's size clause and rests on a lemma never ported (marker 515):
+  4 lines from Thm 1 + Lemma Ref (-44; rule check at CP-A). The `	odo` at P2 708 is `lem:B-score`(d). Proof
+  remark numbering (1-5) follows COR2G.md, not the paper's B2 remarks (1-6). No mathematical error found.
+  Targets: ON-PATH 415 -> about 305; REMARK-PATH 224 -> about 142 (182 without the Lemma SZ dedup).
+  Citations: Hoeffding 1963 exact; DLMF 5.6.1 exact as a weakening; Robbins NOT exact (integers only);
+  Plancherel and R^2 inversion: different micro-argument / unverified number -> options only.
