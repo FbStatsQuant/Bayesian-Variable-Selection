@@ -59,3 +59,11 @@
 ## Pass 2 — clarity and verification
 
 The opening has one roadmap. The facts list and its pointer are gone, and the Laurent–Massart attribution remains. The edited proofs give the inequalities directly. The revision-specific lock check passed for all 26 protected labels, including the design lemma, and confirmed the frozen statements, assumptions, remarks and Lean files. Lean comparison was by source inspection.
+
+## Applied (S-FX1)
+
+1. A2_thm2.tex attribution: adapted (merged with PART1 #2), see PART1 "Applied" item 2.
+2. A2_thm2.tex roadmap (Part B): applied verbatim, plus the line-17 continuity edit ("under the sample beta-min condition of all wrong models"). Adapted in one place: the manager reported that lem:B-des(a)-(g) were dissolved by commit 1b, so the reference "Lemma~ef{lem:B-des}(d)" for the n_B threshold is written as "Lemma~ef{lem:B-des}(P)". `grep -rn "B-des}([a-g])" Manuscript/jrssb_draft` returns nothing. The line ~87 sentence citing lem:B-des(g) at M=1 was not touched (other writer).
+3. A2_thm2.tex size cutoff (C.0): applied verbatim as the single tagged `gathered` group; label A2:eq:cut and the tag C.0 are kept, and the "Indeed ..." proof that follows is unchanged.
+
+Gates: lock_check PASS; build_check 0 errors, 0 undefined, 0 multiply defined; LF endings. The build shows many "destination with the same identifier" pdfTeX warnings (equation.A.32 etc.); they are not errors, and I did not check them against the base.

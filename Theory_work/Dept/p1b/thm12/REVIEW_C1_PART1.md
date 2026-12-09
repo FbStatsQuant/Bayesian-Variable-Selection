@@ -43,3 +43,12 @@
 ## Pass 2 — clarity and shared definitions
 
 The proof defines both noise events before bounding them and keeps the affine centring adjacent to its use. The reduced tables retain the shared notation used in these arguments. The removed crosswalk has no live manuscript reference. Both row-lemma statements are byte-identical to base. The added generic upper tail in the sample-variance proof follows from the same scalar bound for each i.i.d. variable with the displayed MGF and unit second moment. The commit-specific lock check passed all 26 protected labels and all removed-reference checks. Verification consisted of source and proof comparison and the lock check.
+
+## Applied (S-FX1)
+
+1. A1_thm1.tex lines 16-19 (failure convention): applied verbatim. The sentence defining "has a defined posterior" is replaced by the pointer to Section~ef{sec:theory-setting}, as the review specified.
+2. A2_thm2.tex opening attribution: adapted (merged with PART2 #1). One sentence: "Lemma~ef{A2:chisq}(a) uses the two chi-square tail bounds of \citet{LaurentMassart2000}, and Lemma~ef{A2:isometry} uses the lower bound for sample covariance matrices of \citet[Theorem~4.1]{Oliveira2016}." It keeps the item-lettering sentence that follows.
+3. A0a_setting.tex "Accordingly ... arbitrary.": applied verbatim; the replacement text is on its own two lines after the window sentence.
+4. A0t_tools.tex D5 comment: applied verbatim.
+
+Gates: lock_check PASS; build_check 0 errors, 0 undefined, 0 multiply defined; LF endings.

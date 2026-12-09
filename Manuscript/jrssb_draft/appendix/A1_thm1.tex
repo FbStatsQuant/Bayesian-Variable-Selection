@@ -13,10 +13,9 @@ it; turns its conclusion into a Hellinger bound; and collects one union bound, w
 
 \subsubsection{Conventions and notation}\label{A1:sec:conv}
 
-Throughout, $n\ge3$, and $\pret$ is the number of predictors that are not constant in the sample. A data set
-\emph{has a defined posterior} if $y^{\mathrm r}$ is not constant and $\pret\ge2$; otherwise it counts as a failure
-(Section~\ref{sec:theory-setting}): every posterior probability in a display is read as $1$ on it. For a level $M$
-and the constants $c_H$, $C_1$ of Section~\ref{A1:sec:const}, the event of the theorem is built from
+Throughout, $n\ge3$, and $\pret$ counts the non-constant predictor columns. We use the proof domain and failure
+convention of Section~\ref{sec:theory-setting}. For a level $M$ and the constants $c_H$, $C_1$ of
+Section~\ref{A1:sec:const}, define
 \begin{align*}
   B_n&:=\big\{(S,\beta,\sigma^2):\ d_H(f,f^*)>\epsilon_n\ \ \text{or}\ \ \abs S>s_0+C_1M\big\},\\
   \AoneF_n&:=\big\{D_n\ \text{has no defined posterior}\big\}\cup\big\{\Pi(B_n\mid D_n)>n^{-c_HM}\big\},

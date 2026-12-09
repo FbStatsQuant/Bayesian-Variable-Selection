@@ -8,30 +8,40 @@ The statements are in Section~\ref{sec:res-select}, with the constants $j_0(k)$,
 
 \textbf{Plan.} Part A, the algebra of the posterior (Lemmas~\ref{A2:slab}--\ref{A2:summaries}, valid for every data set with a defined
 posterior), is in Section~\ref{sec:B-posttools}, with the standing notation, the chi-square facts (Lemma~\ref{A2:chisq}) and
-the concentration lemmas for the rows (Lemmas~\ref{A2:scalar}--\ref{A2:isometry}). Part B: on the design event
-$\mathcal A_n$ of Section~\ref{sec:B-design}, an event of the raw design alone of probability at least
-$1-5n^Ae^{-c_2n/L^4}$ (A1--A4), the standardised design has bounded energy (E) (by A6), a fixed floor on $S_0$ plus at most
-$j_0$ nulls (F$_\lambda$) (by A7$'$(a)), a floor $g_0$ on $S_0$ plus at most $m^\sharp_n$ nulls (F$_w$) (by A5) and, under A7$'$(b), the
-sample beta-min BM($c$).
+the concentration lemmas for the rows (Lemmas~\ref{A2:scalar}--\ref{A2:isometry}). Part B specialises the design event of Section~\ref{sec:B-design} to level
+$M=1$. For $n\ge\max\{3,2s,n_B,n_{C_q+1}\}$, where $n_B$ is the
+concentration threshold of Lemma~\ref{lem:B-des}(P), its failure probability
+is at most $5n^Ae^{-c_2n/L^4}$ by A1--A4. On this event, A6 bounds the
+signal energy, A7$'$(a) gives the strong Gram floor on the true support
+augmented by at most $j_0$ null predictors, and A5 gives the weak Gram floor
+up to the size cutoff defined below. Under A7$'$(b) the sample coefficients
+also satisfy the beta-min condition of Lemma~\ref{A2:design}(vi).
 Part C: for every such fixed design and independent unit Gaussian noise, the posterior mass of the models that miss a
-strong predictor, and under BM($c$) of all wrong models, is at most $C_{\rm FD}r_n$ in expectation at each $n\ge n_{\rm FD}$
+strong predictor, and under the sample beta-min condition of all wrong models, is at most $C_{\rm FD}r_n$ in expectation at each $n\ge n_{\rm FD}$
 (Proposition~\ref{A2:FD}). Part D: Step 1 removes $\alpha^*$, $\sigma_*$ (Lemma~\ref{A2:invariance}); the noise is independent of the
 design, so Fubini, Markov and Lemma~\ref{A2:summaries} give every clause of Theorem~\ref{thm:select} and Corollary~\ref{cor:fixed};
 four complements follow (the lower bound on the rate, the rule ``$\mathrm{PIP}_j>q$'', the in-probability form and the dependence of the constants).
 
-Every lemma is proved here or in Sections~\ref{sec:B-posttools} and~\ref{sec:B-design}, except the two tail bounds of
-Lemma~\ref{A2:chisq}(a), which are cited there \citep{LaurentMassart2000}. The only cited result is this pair of tail bounds; the other facts
-used without proof are elementary and standard. The items of
+Lemma~\ref{A2:chisq}(a) uses the two chi-square tail bounds of \citet{LaurentMassart2000}, and Lemma~\ref{A2:isometry} uses the
+lower bound for sample covariance matrices of \citet[Theorem~4.1]{Oliveira2016}. The items of
 Lemma~\ref{A2:design} are lettered (o), (i)--(iv), (vi), (vii): there is no item (v).
 
 \textbf{Notation.} The standing notation is that of Section~\ref{sec:B-posttools}. In Part C, $p$ stands for $p_{\rm ret}$; in Part D, on the design event,
 $p_{\rm ret}=p$. Throughout $n\ge3$.
 
-\textbf{The size cutoff.} For integers $1\le s_0\le K=\min(p,\lfloor n/2\rfloor)$ put
-\[m^\sharp_n:=m_n(0)=\min\Big\{K,\ s_0+\Big\lceil\frac{s_0\log(2p)+\frac{s_0+2}2\log(n+1)}{\log2}\Big\rceil\Big\},\tag{C.0}\label{A2:eq:cut}\]
-the cutoff~\eqref{eq:B-mnt} of the proof of Theorem~\ref{thm:dist} at $t=0$, a function of $(n,p,s_0)$ only. With
-$q_k=\binom pkw(k)$ and $R_m=\sum_{k=m+1}^Kq_k/w(s_0)$ as in Lemma~\ref{A2:weights}:
-\[s_0\le m^\sharp_n\le K,\qquad R_{m^\sharp_n}\le n^{-(s_0+2)/2},\qquad m^\sharp_n+s_0\le C_m\log n\ \text{ if }p\le n^A,\quad C_m:=3s_0+1+\frac{s_0(A+1)+2}{\log2}.\]
+\textbf{The size cutoff.} Let $1\le s_0\le K=\min(p,\lfloor n/2\rfloor)$
+and $q_k=\binom pkw(k)$ as in Lemma~\ref{A2:weights}. We use the cutoff
+of~\eqref{eq:B-mnt} at $t=0$, which depends only on $(n,p,s_0)$:
+\begin{equation}\tag{C.0}\label{A2:eq:cut}
+\begin{gathered}
+m^\sharp_n:=m_n(0)=\min\Big\{K,\ s_0+
+\Big\lceil\frac{s_0\log(2p)+\frac{s_0+2}{2}\log(n+1)}{\log 2}\Big\rceil\Big\},
+\qquad s_0\le m^\sharp_n\le K,\\
+R_m:=\sum_{k=m+1}^K q_k/w(s_0),\qquad R_{m^\sharp_n}\le n^{-(s_0+2)/2},\\
+m^\sharp_n+s_0\le C_m\log n\quad(p\le n^A),\qquad
+C_m:=3s_0+1+\frac{s_0(A+1)+2}{\log 2}.
+\end{gathered}
+\end{equation}
 Indeed, if $m^\sharp_n=K$ then $R_{m^\sharp_n}=0$. Otherwise $2^{-(m^\sharp_n-s_0)}\le(2p)^{-s_0}(n+1)^{-(s_0+2)/2}$; by
 Lemma~\ref{A2:weights}(b), $q_k/w(s_0)\le\binom p{s_0}2^{-(k-s_0)}$ for $k>s_0$, so $R_m\le\binom p{s_0}2^{-(m-s_0)}$ for $m\ge s_0$, and
 $R_{m^\sharp_n}\le p^{s_0}(2p)^{-s_0}(n+1)^{-(s_0+2)/2}\le n^{-(s_0+2)/2}$. The last bound: $\lceil u\rceil\le u+1$,
@@ -84,7 +94,7 @@ $\operatorname{supp}\theta^*=S_0$; also $s_0\le p$, and $s_0\le s\le\lfloor n/2\
 needs $\mathcal E_0$ and A6 only, gives $\|\mu\|^2\le2\bar\kappa(n-1)\le nM_E$ at $\sigma_*=1$: this is (ii).
 
 \emph{Size check for (iii) and (iv).} Put $h:=\log n/\log2$, so $h\ge\log n\ge1$ and $C_q\log n=(2sA+4s+8)h$. First,
-$s_0+j_0\le(2A+2)s_0+2\le2sA+2s+2\le C_q\log n$. Second, by Lemma~\ref{lem:B-des}(g) at $M=1$ (A2, A3; its $m_n$ is nondecreasing, and by (i) its $K$ is the present one):
+$s_0+j_0\le(2A+2)s_0+2\le2sA+2s+2\le C_q\log n$. Second, the cutoff is nondecreasing and satisfies~\eqref{eq:B-cutoff-window} at $M=1$ under A2 and A3, with the same $K$ by (i), so
 $s_0+m^\sharp_n=s_0+m_n(0)\le s+m_n(\log n)\le\lceil C_q\log n\rceil$. So $T=S_0\cup J\subseteq[p]$ has
 $1\le|T|\le\min\{p,\lceil C_q\log n\rceil\}=q_n$ whenever $|J|\le j_0$ or $|J|\le m^\sharp_n$.
 

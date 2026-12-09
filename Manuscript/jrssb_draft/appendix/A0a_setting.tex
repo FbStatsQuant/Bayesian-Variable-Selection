@@ -59,10 +59,9 @@ assumptions, A4 and~A5, are required on sparse sets in the following form: for e
 $c>0$ there is $n_c$ such that, for $n\ge n_c$, they hold for all sets of at most $c\log n$ predictors, with constants
 that do not depend on $c$. The index $n_c$ is a property of the sequence of laws, not of the constants; if the two
 assumptions have different onsets, $n_c$ is the larger one. Each result uses this form at one window $c$ only
-($c=C_qM+1$ for Theorem~\ref{thm:dist}, $c=C_q+1$ for Theorem~\ref{thm:select}). Accordingly, every ``for $n\ge n_0$''
-below is a threshold that may depend on the fixed constants \emph{and} on $n_c$ at the one window $c$ that the result
-uses. No threshold depends on the constants alone, since a sequence of laws may violate the sparse-set conditions for
-all $n<N$, with $N$ arbitrary.
+($c=C_qM+1$ for Theorem~\ref{thm:dist}, $c=C_q+1$ for Theorem~\ref{thm:select}).
+The threshold for a conclusion that uses A4 and A5 must include $n_c$ at its chosen window, since a sequence of
+laws may violate either assumption up to an arbitrarily large index.
 
 \paragraph{Exceptional data sets (the proof domain).} The proofs work on data sets with at least two non-constant
 columns and a non-constant response, that is, with a defined posterior (Section~\ref{sec:model-prior}). (The method
