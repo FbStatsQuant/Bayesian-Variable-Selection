@@ -194,25 +194,15 @@ Theorem~\ref{thm:dist} itself. \qed
 
 \subsubsection{Proof of Corollary~\ref{cor:many}(i)}\label{A1:sec:cor}
 
-Let $\Cc=\Cc_n$ be fixed before the data are seen, $2\le\abs\Cc\le n^A$. Assume A9$'$, A10 and the candidate forms of
-A4--A6. Put $p':=\abs\Cc$, $x':=x_\Cc$ and $(\alpha',\beta',\sigma'^2):=(\alpha_\Cc,\bC,\sigC^2)$.
-\begin{enumerate}
-  \item \emph{The target is well defined.} A9$'$ asks that $\Var(x_\Cc)$ be nonsingular. If $(\alpha,b)$ and $(\alpha'',b'')$
-    both minimise $\E(y-\alpha-x_\Cc^\top b)^2$, the two fitted values are the same projection of $y$, so
-    $x_\Cc^\top(b-b'')$ is almost surely constant, $(b-b'')^\top\Var(x_\Cc)(b-b'')=0$, hence $b=b''$ and then
-    $\alpha=\alpha''$. So $(\alpha_\Cc,\bC)$, $\SzC=\supp\bC$ and the centre $\abs{\SzC}$ of the size clause
-    of~\eqref{eq:cor2i} are well defined.
-  \item \emph{The candidate problem is an instance of the setting of Theorem~\ref{thm:dist}.}
-    (a) Under A9$'$ the pairs $(x'_i,y_i)$ are i.i.d.\ copies of $(x',y)$ with $y=\alpha'+x'^\top\beta'+\varepsilon'$,
-    $\varepsilon'=\epsC\sim\Normal(0,\sigma'^2)$ independent of $x'$ and $\sigma'^2>0$: this is A1 for $(x',y)$.
-    (b) Its true joint law is $f_0$ and its support is $\SzC$. (c) A10 is A2 for it with $s:=s_\Cc$, and
-    $2\le p'\le n^A$ is A3. (d) $\Pi(\cdot\mid\DnC)$ is, data set by data set, the posterior of Section~\ref{sec:model}
-    computed from $(x'_i,y_i)_{i\le n}$ ($p'$ for $p$; the same column-dropping rule and failure convention). Every posterior quantity in~\eqref{eq:cor2i} is a function of $\DnC$ alone, so the event
-    inside $\Ps[\cdot]$ in~\eqref{eq:cor2i} has the form $\{\DnC\in\mathcal B\}$. Its outer probability is at most that of
-    $\mathcal B$ under the law of the candidate data: a measurable set that contains $\mathcal B$ has a measurable
-    preimage that contains the event.
-  \item \emph{Apply Theorem~\ref{thm:dist}} to the candidate problem: A1--A3 hold by item~2 with $s_\Cc$ for $s$, and
-    A4--A6 are hypotheses. By item~2(b), (d), display~\eqref{eq:thm1} for it is display~\eqref{eq:cor2i}, with $c_H$,
-    $M_0$, $C_1$ of Section~\ref{A1:sec:const} and $C_q$ computed at $s_\Cc$, and $n_0(M)$ formed from the onset
-    $n_{C_qM+1}$ of the candidate A4 and A5; $C_1$ depends on $(s_\Cc,A,c_\psi,\bar\kappa)$ only. \qed
-\end{enumerate}
+Let $\Cc=\Cc_n$ be fixed before the data are seen, $2\le\abs\Cc\le n^A$, and assume A9$'$, A10 and the candidate forms of
+A4--A6. Put $p':=\abs\Cc$, $x':=x_\Cc$ and $(\alpha',\beta',\sigma'^2):=(\alpha_\Cc,\bC,\sigC^2)$. By
+Lemma~\ref{A3:R}(o) and~(a)--(d): $(\alpha_\Cc,\bC)$, $\SzC=\supp\bC$ and the centre $\abs{\SzC}$ of~\eqref{eq:cor2i}
+are well defined; $(x',y)$ satisfies A1--A3 with true joint law $f_0$, support $\SzC$ and $s:=s_\Cc$; and
+$\Pi(\cdot\mid\DnC)$ is, data set by data set, the posterior of Section~\ref{sec:model} computed from
+$(x'_i,y_i)_{i\le n}$ ($p'$ for $p$; same column-dropping rule and failure convention). Every posterior quantity
+in~\eqref{eq:cor2i} is a function of $\DnC$ alone, so the event inside $\Ps[\cdot]$ has the form $\{\DnC\in\mathcal B\}$,
+whose outer probability is at most that of $\mathcal B$ under the law of the candidate data: a measurable set that
+contains $\mathcal B$ has a measurable preimage that contains the event. Applying Theorem~\ref{thm:dist} to $(x',y)$
+(A1--A3 above; A4--A6 by hypothesis) gives~\eqref{eq:cor2i}, with $c_H$, $M_0$, $C_1$ of Section~\ref{A1:sec:const} and
+$C_q$ computed at $s_\Cc$, and $n_0(M)$ formed from the onset $n_{C_qM+1}$ of the candidate A4 and A5; $C_1$ depends on
+$(s_\Cc,A,c_\psi,\bar\kappa)$ only. \qed
