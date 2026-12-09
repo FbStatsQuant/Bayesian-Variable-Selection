@@ -68,6 +68,16 @@ if (( M == 0 || N < M )); then say "ABORT: Mathlib cache incomplete or missing; 
 # ---- queue
 waited=0
 until mkdir "$LOCK" 2> /dev/null; do
+  # A lock must be a DIRECTORY made by this script. A stray regular file (someone created it by hand)
+  # can never be recognised as stale and would block every waiter forever: remove it, but only while
+  # no lean.exe / lake.exe is running on this desktop (2026-12-09, HQ request).
+  if [[ -f "$LOCK" ]]; then
+    if powershell.exe -NoProfile -Command "if (Get-Process -Name lean,lake -ErrorAction SilentlyContinue) {exit 0} else {exit 1}" > /dev/null 2>&1; then
+      say "lock is a stray regular file and lean/lake is running: waiting (never create the lock by hand)"
+    else
+      say "lock is a stray regular file and no lean/lake is running: removing it"; rm -f "$LOCK"; continue
+    fi
+  fi
   owner=$(cat "$LOCK/owner" 2> /dev/null || true); opid=${owner%% *}
   if [[ -n "$opid" ]] && ! powershell.exe -NoProfile -Command "if (Get-Process -Id $opid -ErrorAction SilentlyContinue) {exit 0} else {exit 1}" > /dev/null 2>&1; then
     say "stale lock (owner '$owner' gone): removing"; rm -rf "$LOCK"; continue
