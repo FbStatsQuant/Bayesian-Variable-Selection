@@ -99,6 +99,16 @@ Astra reviews the CP-A plan once the lead has merged the reports.
   the Thm 1 part will carry; `def:B-msharp`, `prop:B-cutoff`, (F_λ), (F_w), (BM), $J^{
 m samp}_n$ are T2's to remove.
   `A1_thm1.tex` line 306 cites `def:B-msharp` for $m_n(t)$: a wrong pointer, to fix in the rewrite.
+- 2026-12-08: **joint cell agreed with the T2 orchestrator.** Working assumption for both CP-As: one copy of each
+  tool, located in §A.1, and §A.3 cites it. Conditions (lead's decision): the survivor carries every clause either
+  theorem or a later result consumes, at the pinned constants, so neither skeleton changes; the surviving text is
+  whichever copy is shorter and at least as clear; a pair that cannot serve both without changing an argument stays
+  as two copies and goes under owner options. T2 supplies the pairwise comparison and Thm 2's clause list
+  (`t2/audit/F3_partsAB_architecture.md`, `t2/audit/N1_cross.md` on dept/theory-t2-short); T1 owns the edit; a T2
+  reviewer reads each rewritten joint tool before CP-B. Pairs named by T2: `A2:slab/closedform/invariance/smoother`
+  ↔ `lem:B-score`, `-scale`, `-aux-det`, `-aux-ridge`, `-aux-mix`; `A2:weights` ↔ `lem:B-aux-prior`, `-aux-tail`
+  (+ T2's cutoff items); `A2:summaries` ↔ `lem:B-post`; `A2:scalar/sampvar/isometry` ↔ `lem:B-aux-subg`,
+  `prop:B-conc`(a),(c); `A2:snr/design` ↔ `lem:B-des`, `lem:B-floor`; `A2:chisq` ↔ `lem:B-aux-chi`.
 
 ## Next
 1. Collect the eleven reports; lead writes `CPA_PLAN.md`: path graph, ON/OFF pages now, target map per subsection
