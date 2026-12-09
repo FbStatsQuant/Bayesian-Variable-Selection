@@ -278,24 +278,23 @@ $t=T_n:=n^{-1/2}\sum_iU_i$ and, with $V_n:=n^{-1/2}\sum_i(U_i^2-1)$, $v=(\sqrt n
 $(T_n,V_n)\mapsto(t,v)$ is a bijection of $\R^2$ with Jacobian determinant $\sqrt{n/(2(n-1))}\ge1/\sqrt2$, so the density of $(t,v)$
 is at most $\sqrt2$ times the supremum of that of $(T_n,V_n)$.
 
-\emph{Step 2.} Let $\xi_i:=(U_i,U_i^2-1)$, $\phi(z):=\E e^{\mathrm iz\cdot\xi_1}$ ($z\in\R^2$), and $k_\epsilon$ the density of
-$\Normal_2(0,\epsilon I)$, so that $\int_{\R^2}e^{\mathrm iz\cdot x-\epsilon\norm z^2/2}dz=(2\pi)^2k_\epsilon(x)$ (the Gaussian integral).
+\emph{Step 2.} Let $\xi_i:=(U_i,U_i^2-1)$, $\phi(z):=\E e^{\mathrm iz\cdot\xi_1}$ ($z\in\R^2$), and
+$(\mathcal Fh)(z):=(2\pi)^{-1}\!\int_{\R^2}e^{-\mathrm iz\cdot x}h(x)\,dx$ \citep[eq.~(7.3)]{Teschl2014}, so a density $h$ with
+characteristic function $\psi$ has $(\mathcal Fh)(z)=(2\pi)^{-1}\psi(-z)$.
 \emph{(2a) The sum of three terms has a bounded density.} $(U_1,U_2,U_3)$ has a density bounded by $M_f^3$. In orthonormal
 coordinates $(x,z_1,z_2)$ with $x=(u_1+u_2+u_3)/\sqrt3$, and polar coordinates $(r,\omega)$ for $(z_1,z_2)$,
 $(\sum_iU_i,\sum_iU_i^2)=(\sqrt3x,\ x^2+r^2)=:(\mathsf s,\mathsf q)$, the volume element is $dx\,r\,dr\,d\omega$ and
 $d\mathsf s\,d\mathsf q=2\sqrt3\,r\,dx\,dr$. So $\P\{(\mathsf s,\mathsf q)\in E\}\le M_f^3\cdot2\pi\cdot\abs E/(2\sqrt3)$ for Borel $E$:
-$\xi_1+\xi_2+\xi_3$, a shift of $(\mathsf s,\mathsf q)$, has a density bounded by $M_3:=\pi M_f^3/\sqrt3$.
-\emph{(2b) $I_6:=\int\abs\phi^6\le(2\pi)^2M_3$.} For independent copies $Y,Y'$ of $\xi_1+\xi_2+\xi_3$, $Y-Y'$ has characteristic
-function $\abs\phi^6\ge0$ and a density $h\le M_3$ (a density bounded by $M_3$ convolved with a probability law). For $\epsilon>0$, by Fubini and the Gaussian integral,
-$\int e^{-\epsilon\norm z^2/2}\abs{\phi(z)}^6dz=\E\int e^{\mathrm iz\cdot(Y-Y')-\epsilon\norm z^2/2}dz=(2\pi)^2\E\,k_\epsilon(Y-Y')
-=(2\pi)^2\!\int k_\epsilon h\le(2\pi)^2M_3$; let $\epsilon\downarrow0$ (monotone convergence).
-\emph{(2c) $\rho_\delta:=\sup_{\norm z\ge\delta}\abs{\phi(z)}<1$ for every $\delta>0$.} $\norm\xi\le c_\xi:=c_U+c_U^2+1$, so
-$\abs{\phi(z)-\phi(z')}\le c_\xi\norm{z-z'}$. If $\abs{\phi(z_m)}\ge\eta>0$ with $\norm{z_m}\to\infty$, then $\abs\phi\ge\eta/2$ on
-the balls of radius $\eta/(2c_\xi)$ around the $z_m$, infinitely many of them disjoint, contradicting $I_6<\infty$; so $\phi\to0$ at
-infinity. If $\abs{\phi(z)}=1$ for some $z\ne0$, then $z_1U+z_2U^2$ lies a.s.\ in a countable set, whose preimage in $u$ is
-countable, of probability zero under a density. So the continuous $\abs\phi$ is $<1$ off the origin and attains its supremum over
-a compact annulus.
-\emph{(2d) Near the origin.} $\E\xi=0$, so $\abs{\phi(z)-1+\frac12z^\top\Sigma_\xi z}\le\E\abs{z\cdot\xi}^3/6\le c_\xi^3\norm z^3/6$.
+$\xi_1+\xi_2+\xi_3$, a shift of $(\mathsf s,\mathsf q)$, has a density $g_3\le M_3:=\pi M_f^3/\sqrt3$.
+\emph{(2b) $I_6:=\int\abs\phi^6\le(2\pi)^2M_3$.} As $0\le g_3\le M_3$ and $\int g_3=1$, $g_3\in L^1\cap L^2(\R^2)$ with
+$(\mathcal Fg_3)(z)=(2\pi)^{-1}\phi(-z)^3$; Plancherel \citep[Theorem~7.5 and Lemma~7.6]{Teschl2014} gives
+$(2\pi)^{-2}I_6=\int\abs{\mathcal Fg_3}^2=\int g_3^2\le M_3$.
+\emph{(2c) $\rho_\delta:=\sup_{\norm z\ge\delta}\abs{\phi(z)}<1$ for every $\delta>0$.} By Riemann--Lebesgue
+\citep[Lemma~7.7]{Teschl2014} on $g_3\in L^1(\R^2)$, $\phi(z)^3=2\pi(\mathcal Fg_3)(-z)\to0$, so $\phi(z)\to0$ as $\norm z\to\infty$.
+If $\abs{\phi(z)}=1$ for some $z\ne0$, then $z_1U+z_2U^2$ lies a.s.\ in a countable set, whose preimage in $u$ is countable, of
+probability zero under a density. So the continuous $\abs\phi$ is $<1$ off the origin and attains its supremum over a compact annulus.
+\emph{(2d) Near the origin.} $\norm\xi\le c_\xi:=c_U+c_U^2+1$ and $\E\xi=0$, so
+$\abs{\phi(z)-1+\frac12z^\top\Sigma_\xi z}\le\E\abs{z\cdot\xi}^3/6\le c_\xi^3\norm z^3/6$.
 Let $\lambda_-,\lambda_+$ be the extreme eigenvalues of $\Sigma_\xi$ and $\delta_0:=\min\{3\lambda_-/(2c_\xi^3),(2/\lambda_+)^{1/2}\}$.
 For $\norm z\le\delta_0$: $0\le1-\frac12z^\top\Sigma_\xi z$ and $c_\xi^3\norm z^3/6\le\frac14z^\top\Sigma_\xi z$, so
 $\abs{\phi(z)}\le1-\frac14z^\top\Sigma_\xi z\le e^{-\lambda_-\norm z^2/4}$.
@@ -305,13 +304,14 @@ $\rho:=\rho_{\delta_0}$,
   \int\abs{\phi_n(z)}dz\le\int e^{-\lambda_-\norm z^2/4}dz+n\int_{\norm w>\delta_0}\abs{\phi(w)}^ndw
   \le\frac{4\pi}{\lambda_-}+I_6\sup_{n\ge6}n\rho^{n-6}=:I_{\rm FJ}<\infty .
 \]
-Let $\mu_n$ be the law of $(T_n,V_n)$ and $\bar p:=I_{\rm FJ}/(2\pi)^2$. For $\epsilon>0$, $\mu_n*\Normal_2(0,\epsilon I)$ has the density
-$p_\epsilon(x)=\E\,k_\epsilon(x-(T_n,V_n))=(2\pi)^{-2}\int e^{\mathrm iz\cdot x}\phi_n(-z)e^{-\epsilon\norm z^2/2}dz\le\bar p$ (Gaussian
-integral, Fubini). For continuous $\psi\ge0$ with compact support, $\int\psi\,p_\epsilon=\E\,\psi((T_n,V_n)+\sqrt\epsilon\,\mathsf g)
-\to\int\psi\,d\mu_n$ as $\epsilon\downarrow0$ ($\mathsf g$ independent standard normal; $\psi$ bounded, uniformly continuous), so
-$\int\psi\,d\mu_n\le\bar p\int\psi$; increasing limits give $\mu_n(\mathsf O)\le\bar p\abs{\mathsf O}$ for open $\mathsf O$, hence for
-Borel sets (outer regularity): $\mu_n$ has a density bounded by $\bar p$. With Step~1, for $n\ge6$ the density of $(t,v)$ is at most
-$C_p^{\rm FJ}:=\sqrt2\,I_{\rm FJ}/(4\pi^2)$, which depends only on the law of $U$.
+For $n\ge6$, $(T_n,V_n)=n^{-1/2}\{(\xi_1+\xi_2+\xi_3)+\sum_{i=4}^n\xi_i\}$ has a density $p_n\le nM_3$ by~(2a) (convolving $g_3$
+with the law of $\sum_{i=4}^n\xi_i$ and scaling), so $p_n\in L^1\cap L^2(\R^2)$ and
+$\hat p_n:=\mathcal Fp_n=(2\pi)^{-1}\phi_n(-\cdot)\in L^1\cap L^2(\R^2)$ (above, $\abs{\phi_n}\le1$). Since $\mathcal F^2h(x)=h(-x)$
+on $\mathcal S(\R^2)$ and $\mathcal F$ is unitary on $L^2(\R^2)$ \citep[Theorems~7.4--7.5]{Teschl2014}, the identity extends to
+$L^2(\R^2)$ by density; with \citet[Lemma~7.6]{Teschl2014} for $\hat p_n$,
+$p_n(x)=(\mathcal F\hat p_n)(-x)=(2\pi)^{-2}\!\int_{\R^2}e^{-\mathrm iw\cdot x}\phi_n(w)\,dw$ a.e.; this continuous right-hand
+side equals $p_n\ge0$ a.e., hence is a version of the density of $(T_n,V_n)$ bounded everywhere by $\bar p:=I_{\rm FJ}/(2\pi)^2$.
+With Step~1, for $n\ge6$ the density of $(t,v)$ is at most $C_p^{\rm FJ}:=\sqrt2\,I_{\rm FJ}/(4\pi^2)$, which depends only on the law of $U$.
 
 \emph{Step 3.} Lemma~\ref{A4:lemLow} with $k=0$ (the reference is that of (FG) with $k=0$).
 
@@ -395,9 +395,10 @@ $\sum_ig_i\sim\Normal(0,n)$ and $G_n^H(B)=0$. (K) would give $1\le C_Ke^{-c_Kn}$
 fixed law, $\E U^4\in[0,\infty]\setminus\{3\}$.
 (1)~Two $n\times(p+2)$ matrices with the same Gram matrix differ by an orthogonal $Q$ acting on the left (the Gram
 matrix defines an isometry between the column spans; extend it).
-(2)~By Odlyzko's theorem \citep{Odlyzko1988}, for $n$ i.i.d.\ uniform sign vectors of length $p$ with
-$n\le p-10p/\log p$, the probability that their span contains a sign vector other than $\pm$ the $n$ vectors is
-$4\binom n3(3/4)^p+O((7/10)^p)$; with $p\ge2n$ the condition holds for large $n$ and the probability tends to $0$.
+(2)~By Odlyzko's theorem \citep[main theorem, (1.1)--(1.3)]{Odlyzko1988}, for $n$ i.i.d.\ uniform sign vectors of
+length $p$ with $n\le p-10p/\log p$, the probability that their span contains a sign vector other than $\pm$ the $n$
+vectors is $4\binom n3(3/4)^p+O((7/10)^p)$, uniformly in $n$; with $p\ge2n$ the condition holds for large $n$ and the
+probability tends to $0$.
 (3)~A $j$-dimensional subspace of $\R^p$ contains at most $2^j$ sign vectors (some $j$ coordinates determine a point
 of the subspace), so row $j+1$ lies in the span of the first $j$ with probability at most $2^{j-p}$, and the rows
 are dependent with probability at most $\sum_{j<n}2^{j-p}\le2^{n-p}$. So $\P(\mathcal O_n)\to1$, $\mathcal O_n$ the event
