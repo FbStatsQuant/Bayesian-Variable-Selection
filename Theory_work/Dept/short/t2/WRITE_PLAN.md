@@ -40,13 +40,15 @@ merge, from our edit lists. The Lean code is written by the Lean Dept from our h
 | Opus A | `A1_EDIT_LIST.md`: exact deletion list for the §A.1 selection branch (file, line range, item) and the redirect edits, in the order the Writing Dept should apply them; removed/merged lemma list with every user | `audit/O4_A1_selection_branch.md`, `audit/O1_ledger_usage.md` §2 |
 | Opus B | `LEAN_HANDOFF.md`: new paper skeleton ↔ Lean files; paper lemmas inlined/merged and the Lean lemmas that stay finer; Lean delta list (import pruning, dead code, duplicates) with file:line; what needs manager coordination (shared files) | `audit/O2_lean.md`, `CORRESPONDENCE.md` |
 
-## Wave W3 (checks; after W1)
-| seat | checks |
-|---|---|
-| Neon 1 | line check of `THM2_SHORT.md` Parts A–B against THM2.md: every inequality, every constant, every index |
-| Neon 2 | the same for Parts C–D |
-| Opus C | independent check of the correspondence table: every signed step has a row; nothing on the path was dropped; frozen constants and onsets traced end to end |
-| Astra | review of `THM2_SHORT.md` + `CORRESPONDENCE.md`; the Fables answer each point in writing |
+## Wave W3 (checks; after W1). Owner rule: the gating independent check is a FABLE that did not write the text
+| seat | does | counts as |
+|---|---|---|
+| F2 (wrote C, D) | line check of section 3, preamble, Parts A, B of `THM2_SHORT.md` against THM2.md: every inequality, constant, index; and of F3's old/new table -> `check/FABLE_CHECK_AB.md` | **the independent check** |
+| F3 (wrote A, B) | the same for Parts C, D and F2's old/new table -> `check/FABLE_CHECK_CD.md` | **the independent check** |
+| Lead (wrote neither) | `CORRESPONDENCE.md`: every signed step has a row, nothing on the path dropped; frozen constants and onsets traced end to end; cross-references between the two parts -> `check/LEAD_CHECK.md` | **the independent check** of the table |
+| Opus x2 | line-by-line maps (each signed sentence or display -> where it is in the short text, or why it was cut) for A-B and C-D -> `check/MAP_AB.md`, `check/MAP_CD.md` | support |
+| Neon x1 | CONTROLLER: completeness and consistency of every unit's output (numbering, cross-references, undefined symbols, deliverables present), owner-rule compliance, correspondence table kept, duplicated work; flags drift to the lead -> `check/CONTROL.md`. No maths review | control |
+| Astra | review of `THM2_SHORT.md` + `CORRESPONDENCE.md` -> `check/ASTRA_CPB.md`; the Fables answer each point in writing | reviewer |
 
 ## CP-B contents (BRIEF §6)
 `THM2_SHORT.md`; length ledger before/after (lines measured; pages estimated at 41 THM2.md lines per page and, for §A.1,
