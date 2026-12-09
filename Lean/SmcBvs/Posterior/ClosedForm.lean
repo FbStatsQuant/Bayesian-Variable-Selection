@@ -185,6 +185,9 @@ lemma lik_eq (D : Data n p) (S : Finset (Fin p)) (θ : S → ℝ) (v : ℝ) :
 lemma slabG_nonneg (n : ℕ) (A : Matrix ι κ ℝ) {v : ℝ} (hv : 0 < v) (θ : κ → ℝ) : 0 ≤ slabG n A v θ := by
   unfold slabG; positivity
 
+lemma likG_nonneg (A : Matrix ι κ ℝ) (Y : ι → ℝ) {v : ℝ} (hv : 0 < v) (θ : κ → ℝ) : 0 ≤ likG A Y v θ := by
+  unfold likG; positivity
+
 /-- **(C2)** For `n ≥ 1`, `v > 0`:
 `∫ slab(θ | S, v) · lik(y | S, θ, v) dθ = (2πv)^{-n/2} D_S^{-1/2} e^{-Q_S/(2v)}`.
 The normalising constant of `slabDens` is exactly that of `N_k(0, nv(G+I)⁻¹)`
