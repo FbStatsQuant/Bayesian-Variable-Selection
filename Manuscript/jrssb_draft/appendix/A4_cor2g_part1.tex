@@ -1,175 +1,119 @@
-% Appendix A4 (part 1): proof of Corollary 2G, Part I.  Part II is in A4_cor2g_part2.tex.
-% Local helpers (prefix \Afour): internal numbering of this proof (sections 0--3) is written \S0, ..., \S3.
+% Appendix A4 (part 1): proof of Corollary 2G, Part I (shortened proof, 2026-12-09; same proof as the original,
+% which is kept at tag proof-cor2g-original).  Part II is in A4_cor2g_part2.tex.
+% Source units: Theory_work/Dept/short/c2g/tex/c2g_s0..s3.tex (branch dept/theory-c2g-short).
+% Local helpers: internal numbering of this proof (sections 0--3) is written \S0, ..., \S3.
 \makeatletter
 \providecommand{\AfourLab}[2]{\phantomsection\protected@edef\@currentlabel{#2}\label{A4:#1}}
 \makeatother
-\providecommand{\Ar}[1]{\ref{A4:#1}}                   % reference to a named item of this proof, e.g. \Ar{D1} prints (D1)
-\providecommand{\Aimp}[1]{\todo{#1}}           % step still to be ported (visible mark)
+\providecommand{\Ar}[1]{\ref{A4:#1}}
 \providecommand{\AfourPart}[3]{\par\bigskip\Needspace{5\baselineskip}\noindent\AfourLab{s#1}{#1}\textbf{\S#1.\enspace #2}\par\nobreak\smallskip #3}
 \providecommand{\AfourSub}[2]{\par\medskip\Needspace{4\baselineskip}\noindent\AfourLab{s#1}{#1}\textbf{\S#1.\enspace #2}\par\nobreak\smallskip}
 
+% Cor 2G, shortened proof. Unit c2g_s0: opening of the proof and \S0.
 \subsection{Proof of Corollary~\ref{cor:manyG}}\label{app:cor2g}
-
-This subsection proves Part~I of Corollary~\ref{cor:manyG}; Part~II is proved in the next subsection. The
-statement and the assumptions (A3--A6, A7$'$, A7$'^{\varkappa}$, A9$''$, A10, (R1), (R2)) are those of
-Corollary~\ref{cor:manyG}; they are not repeated. The proof is organised in four sections numbered $\S0$--$\S3$ (numbers of this
-appendix subsection only): $\S0$ conventions, the reduction to unit residual variance and the deterministic facts
-used; $\S1$ four tools, namely a Bernstein bound for squares (Lemma~\ref{A4:lemB}), the sparse design event
-(Lemma~\ref{A4:lemE3}), a bound for score sums (Lemma~\ref{A4:lemSC}) and a sample-projection lemma
-(Lemma~\ref{A4:lemPR}); $\S2$ Part~I(i); $\S3$ Part~I(ii).
-
-\paragraph{Where the two assumptions on the residual enter.}
-Under A4 and (R1) the display of (R2) always holds with some
-$\varkappa\le CL^2K^2$; the assumption is the bound $\varkappa<1+1/(2A)$. In this proof the bound is used in
-exactly two places: the existence of a power $\lambda\in(\frac{2A}{2A+1},\frac1\varkappa)$ in $\S\ref{A4:s2.4}$, and
-the positivity of $\vartheta=\frac12-A(\varkappa-1)$ in $\S\ref{A4:s3.3}$--$\S\ref{A4:s3.5}$.
-
-\AfourPart{0}{Conventions, reduction, and the deterministic facts used}{}
-
-\paragraph{Results used as inputs.}
-We use the posterior identities and the deterministic facts of Appendix~\ref{app:prelim} (Lemmas~\ref{lem:B-post},
-\ref{lem:B-score}, \ref{lem:B-scale}, \ref{lem:B-hell} and the auxiliary Lemmas~\ref{lem:B-aux-det},
-\ref{lem:B-aux-prior}, \ref{lem:B-aux-tail}, \ref{lem:B-aux-ridge}). Each such item is used only if it is
-\emph{deterministic} (true for every data set) or is a statement about the \emph{conditional law of a posterior draw}, and each use is
-named at the point of use. Every step that uses the law of the data is proved in this appendix, under the residual
-assumptions of Part~I; an item is used only as stated and under its stated hypotheses. The theorems for Gaussian residuals are used, as
-stated, only for the Gaussian reference experiment, in Part~II.
-
-\paragraph{Symbols.}
-$K$ is the constant of (R1); the model-size cap $\min\{p,\lfloor n/2\rfloor\}$ is written $K_{\rm cap}$.
-$b=b_0s_y^2$ is the inverse-gamma rate; the constant of Lemma~\ref{A4:lemSC} is $\mathsf b:=4LK$. $L$ is the
-constant of A4; the lack of fit of a model is $\mathsf L_S:=\mu_c^\top(I-M_S)\mu_c$. Score sums are written
-$\mathsf W$; in Part~II, $W$ is a covariate. $N:=n-1$, $s:=s_{\Cc}$ and $s_0:=\abs{\SzC}\le s$.
-Five letters change meaning between parts of this appendix subsection, never inside one section: $v$ is the variance
-of a posterior draw in $\S0$--$\S3$, and a statistic or a variance ratio in Part~II; $t$ is the level in
-$\S2$--$\S3$ and a vector in Part~II; $q$ is the window in $\S0$--$\S3$ and a probability in Part~II; $e$ is the
-contrast noise vector $U^\top\varepsilon$ in $\S0$--$\S3$ (and $e_1,e_j$ are coordinate vectors); $U$ is the fixed
-$n\times N$ contrast matrix in $\S0$--$\S3$ and, in Part~II, the standardised residual $\epsC/\sigC$. The free level of the probability bounds of
-$\S3$ is $\Theta$, and the nested sets of Lemma~\ref{A4:lemPR} are $(\mathsf A,\mathsf D)$.
-
-\AfourSub{0.1}{Reduction to unit residual variance}
-Put $\tilde y_i:=(y_i-\alpha_{\Cc})/\sigC$. Items (a)--(d) and (f) of Lemma~\ref{lem:B-scale}, with the deterministic pair
-$(a_\circ,\sigma_\circ)=(\alpha_{\Cc},\sigC)$, hold for every data set in the proof domain (their proofs use no property of the
-law of the data): the posterior
-of the reduced data is the image of the posterior under $(S,\theta,v)\mapsto(S,\theta/\sigC,v/\sigC^2)$, the model
-marginal is unchanged, and $d_H(f,f_0)$ is preserved draw by draw when $f_0$ is replaced by
-$\tilde f_0=P_{x_{\Cc}}\otimes N(x^\top\beta,1)$, $\beta:=\bC/\sigC$. The map keeps $S$, so the same holds for $\Piw$.
-Item (e) of that lemma (which uses A1) is replaced by the following direct statement. The rows $(x_i,\tilde y_i)$ are
-i.i.d.\ (A9$''$) and
+We prove Part~I of Corollary~\ref{cor:manyG} under its assumptions (A3--A6, A7$'$, A7$'^{\varkappa}$, A9$''$, A10, (R1),
+(R2)); Part~II follows in the next subsection. $\S0$: reduction, deterministic facts; $\S1$: Lemmas~\ref{A4:lemB},
+\ref{A4:lemE3}, \ref{A4:lemSC}, \ref{A4:lemPR}; $\S2$: Part~I(i); $\S3$: Part~I(ii).
+\AfourPart{0}{Conventions, reduction, deterministic facts}{}
+\paragraph{Inputs.} Lemmas~\ref{lem:B-post}, \ref{lem:B-score}, \ref{lem:B-scale}, \ref{lem:B-hell},
+\ref{lem:B-aux-det}, \ref{lem:B-aux-prior}, \ref{lem:B-aux-tail}, \ref{lem:B-aux-ridge} of Appendix~\ref{app:prelim} are
+used as stated, only as deterministic facts or for the conditional law of a posterior draw; every step using the law
+of the data is proved here.
+\paragraph{Symbols.} $K\ge1$, $L$: the constants of (R1), A4; $\varkappa\ge1$ (R2).
+$K_{\rm cap}:=\min\{p,\lfloor n/2\rfloor\}$ (size cap); $b=b_0s_y^2$ (inverse-gamma rate); $\mathsf b:=4LK$
+(Lemma~\ref{A4:lemSC}); $\mathsf L_S:=\mu_c^\top(I-M_S)\mu_c$ (lack of fit); $\mathsf W$: score sums; $N:=n-1$,
+$s:=s_{\Cc}$, $s_0:=\abs{\SzC}\le s$. Part~II declares its own $v,t,q,e,U$.
+\AfourSub{0.1}{Reduction to unit variance}
+Put $\tilde y_i:=(y_i-\alpha_{\Cc})/\sigC$, $\beta:=\bC/\sigC$. Items (a)--(d), (f) of Lemma~\ref{lem:B-scale}, with the
+deterministic pair $(a_\circ,\sigma_\circ)=(\alpha_{\Cc},\sigC)$, use no property of the law of the data, so on the
+whole proof domain: the reduced posterior is the image of the posterior under
+$(S,\theta,v)\mapsto(S,\theta/\sigC,v/\sigC^2)$ (it keeps $S$, so also for $\Piw$), the model marginal is unchanged,
+and $d_H(f,f_0)$ is preserved draw by draw, $f_0$ becoming $\tilde f_0=P_{x_{\Cc}}\otimes N(x^\top\beta,1)$. In place
+of item (e) (which uses A1): the rows $(x_i,\tilde y_i)$ are i.i.d.\ (A9$''$) and
 \begin{equation}\label{A4:eqP0}\tag{P0}
 \tilde y=x^\top\beta+\varepsilon,\qquad\varepsilon:=\epsC/\sigC,\qquad
-\E\varepsilon=0,\quad\E\varepsilon^2=1,\quad\E[\zeta_j\varepsilon]=0\ \text{ for every }j\in\Cc .
+\E\varepsilon=0,\quad\E\varepsilon^2=1,\quad\E[\zeta_j\varepsilon]=0\ \text{ for every }j\in\Cc ,
 \end{equation}
-(P0) is the system of normal equations of the best linear predictor, which exists and is unique under A9$''$. The
-supports, the effects $b^{\Cc}_j=\abs{\beta_j}\operatorname{sd}(x_j)$ and the ratio of A6 are unchanged, and (R1),
-(R2) read $\E e^{t\varepsilon}\le e^{K^2t^2/2}$ and
-$\E[(w^\top\zeta)^2\varepsilon^2]\le\varkappa\operatorname{Var}(w^\top\zeta)$. \emph{From here on ($\S0$--$\S3$) the
-problem is the reduced one}: $\alpha_{\Cc}=0$, $\sigC=1$, $\SzC=\operatorname{supp}\beta$, and $y$ denotes $\tilde y$.
-We write $S_0$ for $\SzC$ from here on.
-
-\AfourSub{0.2}{The posterior in contrast coordinates}
-All of the following is algebra for a data set with $\pret=p$ and a non-constant response
-(Lemma~\ref{lem:B-score}(a),(b),(g)).
-Let $C=I-\mathbf 1\mathbf 1^\top/n$; $U$ a fixed $n\times N$ matrix with $U^\top U=I_N$, $UU^\top=C$; $X=C\Xr D_x^{-1}$;
-$y_c=U^\top\yr$; $X_c=U^\top X$; $G_S=X_S^\top X_S$; $H_S=(n+1)G_S+I$; $D_S=\det H_S/\det(G_S+I)$;
-$M_S=nX_{c,S}H_S^{-1}X_{c,S}^\top$; $P_S$ the orthogonal projection onto $\operatorname{col}(X_{c,S})$;
-$t_S=y_c^\top M_Sy_c$; $Q_S:=Q^c_S=\lVert y_c\rVert^2-t_S$; $b=b_0s_y^2$ with $\lVert y_c\rVert^2=Ns_y^2$;
-$\nu=0.01+n/2$; $w(k)=\frac12/\binom{2p-1}k$; and, for every $S\subseteq[p]$,
-$\ell(S):=w(\abs S)D_S^{-1/2}(2b+Q_S)^{-\nu}$. Then $\pi(S)=\ell(S)/\sum_{\Om}\ell$ on $\Om=\{\abs S\le K_{\rm cap}\}$,
-and given $(S,y)$: $v\sim\mathrm{IG}(\nu,b+Q_S/2)$, $\theta_S\mid v\sim N(nH_S^{-1}X_{c,S}^\top y_c,\ nvH_S^{-1})$.
-
-With $\theta^*:=D_x\beta$, $\mu_c:=X_c\theta^*$, $\mu:=X\theta^*$ and $e:=U^\top\varepsilon$ ($\varepsilon$ the vector of
-residuals):
+the normal equations of the best linear predictor (unique under A9$''$). The supports, the effects
+$b^{\Cc}_j=\abs{\beta_j}\operatorname{sd}(x_j)$ and the ratio of A6 are unchanged; (R1), (R2) read
+$\E e^{t\varepsilon}\le e^{K^2t^2/2}$, $\E[(w^\top\zeta)^2\varepsilon^2]\le\varkappa\operatorname{Var}(w^\top\zeta)$.
+\emph{From here on ($\S0$--$\S3$)}: $\alpha_{\Cc}=0$, $\sigC=1$, $y$ denotes $\tilde y$, and
+$S_0:=\SzC=\operatorname{supp}\beta$.
+\AfourSub{0.2}{Contrast coordinates}
+For data with $\pret=p$ and a non-constant response: $C=I-\mathbf 1\mathbf 1^\top/n$; $U$ a fixed $n\times N$ matrix
+with $U^\top U=I_N$, $UU^\top=C$; $X=C\Xr D_x^{-1}$; $y_c=U^\top\yr$; $X_c=U^\top X$; $G_S=X_S^\top X_S$;
+$H_S=(n+1)G_S+I$; $D_S=\det H_S/\det(G_S+I)$; $M_S=nX_{c,S}H_S^{-1}X_{c,S}^\top$; $P_S$ the orthogonal projection
+onto $\operatorname{col}(X_{c,S})$; $t_S=y_c^\top M_Sy_c$; $Q_S:=Q^c_S=\lVert y_c\rVert^2-t_S$; $b=b_0s_y^2$,
+$\lVert y_c\rVert^2=Ns_y^2$; $\nu=0.01+n/2$; $w(k)=\frac12/\binom{2p-1}k$;
+$\ell(S):=w(\abs S)D_S^{-1/2}(2b+Q_S)^{-\nu}$, $S\subseteq[p]$. By Lemma~\ref{lem:B-score}(a),(b),(h):
+$\pi(S)=\ell(S)/\sum_{\Om}\ell$ on $\Om=\{\abs S\le K_{\rm cap}\}$, and given $(S,y)$, $v\sim\mathrm{IG}(\nu,b+Q_S/2)$,
+$\theta_S\mid v\sim N(nH_S^{-1}X_{c,S}^\top y_c,\ nvH_S^{-1})$. The $\R^n$ lemmas of Appendix~\ref{app:prelim} pass to
+these coordinates by $M_S=U^\top\mathsf M_SU$, $P_S=U^\top P_{X_S}U$, $2b+Q_S=s_y^2(2b_0+\SSq_S)$, $G_S$ unchanged;
+$A\mapsto U^\top AU$ preserves the Loewner order. With $\theta^*:=D_x\beta$, $\mu_c:=X_c\theta^*$, $\mu:=X\theta^*$,
+$e:=U^\top\varepsilon$ ($\varepsilon\in\R^n$):
 \begin{equation}\label{A4:eq0.1}\tag{0.1}
 y_c=\mu_c+e,\qquad\mu_c\in\operatorname{col}(X_{c,S_0}),\qquad\lVert\mu_c\rVert=\lVert\mu\rVert,\qquad
-\lVert e\rVert^2=\sum_i\varepsilon_i^2-n\bar\varepsilon^2 .
+\lVert e\rVert^2=\sum_i\varepsilon_i^2-n\bar\varepsilon^2 ,
 \end{equation}
-These are written out. $U^\top\mathbf 1=0$, $U^\top C=U^\top$ and, on $\{\pret=p\}$, $C\Xr=XD_x$; so
-$y_c=U^\top(\Xr\beta+\varepsilon)=U^\top XD_x\beta+U^\top\varepsilon=X_c\theta^*+e$. Next
-$\lVert\mu_c\rVert^2=\theta^{*\top}X^\top UU^\top X\theta^*=\lVert X\theta^*\rVert^2$ because $CX=X$; and
-$\mu_c=X_{c,S_0}\theta^*_{S_0}$ because $\operatorname{supp}\theta^*=S_0$ ($D_x$ is diagonal with positive entries).
-Finally $\lVert U^\top\varepsilon\rVert^2=\varepsilon^\top C\varepsilon$. \emph{The law of $e$ is never used below.}
-
-\paragraph{The size-capped posterior.}
-The setting defines $\mbar$ (an integer with $s\le\mbar\le c_w\log n$) only for $n$ with $c_w\log n\ge s$; so $\Piw$ is
-defined only for such $n$. Condition (a) of $\S\ref{A4:s2.2}$ puts every $n\ge n_{\rm I}$ in this range.
-$\Om^w:=\{S:\abs S\le\min(\mbar,K_{\rm cap})\}$. Conditioning the posterior on $\{\abs S\le\mbar\}$ gives
-$\pi^w(S)=\ell(S)/\sum_{\Om^w}\ell$ with the same conditional laws of $(\theta,v)$ given $S$; this is also the
-posterior of the method run with the cap $\min(\mbar,K_{\rm cap})$, because the normalising constant of the prior
-cancels. If $\pret=p$ and $n\ge2s$ then $s_0\le\min(\mbar,K_{\rm cap})$ (the setting has $s\le\mbar$), so
-$S_0\in\Om^w$ and
+as $U^\top\Xr=U^\top C\Xr=X_cD_x$, $CX=X$, $\operatorname{supp}\theta^*=S_0$ ($D_x$ diagonal, positive) and
+$\lVert U^\top\varepsilon\rVert^2=\varepsilon^\top C\varepsilon$. The law of $e$ is never used.
+\paragraph{Size cap.} $\mbar$ (an integer, $s\le\mbar\le c_w\log n$), hence $\Piw$, is defined only for
+$c_w\log n\ge s$, which condition (a) of $\S\ref{A4:s2.2}$ gives for $n\ge n_{\rm I}$. With
+$\Om^w:=\{S:\abs S\le\min(\mbar,K_{\rm cap})\}$, conditioning on $\{\abs S\le\mbar\}$ gives
+$\pi^w(S)=\ell(S)/\sum_{\Om^w}\ell$ with the same laws of $(\theta,v)$ given $S$; it is the posterior of the method
+with cap $\min(\mbar,K_{\rm cap})$ (the prior's normalising constant cancels). If $\pret=p$ and $n\ge2s$, then
+$s_0\le\min(\mbar,K_{\rm cap})$ (as $s_0\le s\le\mbar$, $s_0\le p$, $s\le n/2$), so $S_0\in\Om^w$ and
 \begin{equation}\label{A4:eq0.2}\tag{0.2}
 \pi^w(S)\le\ell(S)/\ell(S_0)\qquad(S\in\Om^w).
 \end{equation}
-
 \AfourSub{0.3}{The window}
-$q:=\lfloor(c_w+s)\log n\rfloor$. Every union $S\cup S_0$ with $\abs S\le\mbar$ has at most $c_w\log n+s\le(c_w+s)\log n$
-elements (for $n\ge3$), hence at most $q$. A4, A5 and (R2) are used at the single window $c=c_w+s$, for $n\ge n_c$ (the
-larger of the three onsets). Every statement of $\S2$--$\S3$ is for $n\ge\max\{n_{\rm I},n_c\}$, with $n_{\rm I}$ of
-$\S\ref{A4:s2.2}$.
-
-\AfourSub{0.4}{Deterministic facts used}
-None of these uses the law of the data.
+$q:=\lfloor(c_w+s)\log n\rfloor$; for $n\ge3$ and $\abs S\le\mbar$, $\abs{S\cup S_0}\le c_w\log n+s$, hence $\le q$.
+A4, A5 and (R2) are used at the single window $c=c_w+s$, for $n\ge n_c$ (the largest of the three onsets). All of
+$\S2$--$\S3$ is for $n\ge\max\{n_{\rm I},n_c\}$.
+\AfourSub{0.4}{Deterministic facts}
+None uses the law of the data. $M_\emptyset=P_\emptyset=0$.
 \begin{itemize}[leftmargin=2.6em]
-\item[\textup{(D1)}]\AfourLab{D1}{(D1)} $0\preceq M_S\preceq\frac n{n+1}P_S$; $M_S\preceq M_T$ for $S\subseteq T$; if $S\ne\emptyset$ and
-  $\lmin(G_S)\ge g>0$ then $M_S\succeq\frac n{n+1}\big(1-\frac1{(n+1)g}\big)P_S$.
-  Lemma~\ref{lem:B-aux-ridge}(b) with $c=1$ gives $0\preceq M_S\preceq P_S$ and the monotonicity in $S$.
-  \todo{port: the factor $\frac n{n+1}$ in the upper bound $M_S\preceq\frac n{n+1}P_S$ and the lower bound on $M_S$ (Lemma~\ref{lem:B-score}(f) gives only $I-M_S\preceq(I-P_S)+\frac{1+1/g}{n+1}P_S$)}
-\item[\textup{(D2)}]\AfourLab{D2}{(D2)} $1\le D_S\le(n+1)^{\abs S}$, and $D_T/D_S\le(n+1)^{\abs T-\abs S}$ for $S\subseteq T$.
-  Lemma~\ref{lem:B-score}(b) and Lemma~\ref{lem:B-aux-det}(b), with $D_\emptyset=1$.
+\item[\textup{(D1)}]\AfourLab{D1}{(D1)} $0\preceq M_S\preceq\frac n{n+1}P_S$; $M_S\preceq M_T$ for $S\subseteq T$; if
+$S\ne\emptyset$ and $\lmin(G_S)\ge g>0$ then $M_S\succeq\frac n{n+1}\big(1-\frac1{(n+1)g}\big)P_S$. Indeed
+$M_S=h(X_{c,S}X_{c,S}^\top)$, $h(\lambda):=\frac{n\lambda}{(n+1)\lambda+1}=\frac n{n+1}\big(1-\frac1{(n+1)\lambda+1}\big)$,
+as $X_{c,S}H_S^{-1}=\{(n+1)X_{c,S}X_{c,S}^\top+I\}^{-1}X_{c,S}$; $h$ is increasing, $h(0)=0$, $h<\frac n{n+1}$;
+the nonzero eigenvalues of $X_{c,S}X_{c,S}^\top$ are those of $G_S$, with eigenvectors spanning
+$\operatorname{col}(X_{c,S})$; under the floor they are $\ge g$, and
+$h(g)\ge\frac n{n+1}\big(1-\frac1{(n+1)g}\big)$. Monotonicity: Lemma~\ref{lem:B-aux-ridge}(b), $c=1$.
+\item[\textup{(D2)}]\AfourLab{D2}{(D2)} $1\le D_S\le(n+1)^{\abs S}$; $D_T/D_S\le(n+1)^{\abs T-\abs S}$ for
+$S\subseteq T$ (Lemmas~\ref{lem:B-score}(b), \ref{lem:B-aux-det}(b); $D_\emptyset=1$).
 \item[\textup{(D3)}]\AfourLab{D3}{(D3)} $w(k)/w(k')\le(2p)^{k'-k}$ for $k<k'\le p$;
-  $\binom{p-s_0}j\frac{w(s_0+j)}{w(s_0)}\le2(j+1)^{s_0}2^{-j}$ for $j\ge1$, $s_0+j\le p$; $1/w(s_0)\le2(2p)^{s_0}$;
-  $\sum_{S\subseteq[p]}w(\abs S)=1$.
-  Lemma~\ref{lem:B-aux-prior}(a) and Lemma~\ref{lem:B-aux-tail}(b),(c) (for $p\ge2$).
-  \todo{port: $\sum_{S\subseteq[p]}w(\abs S)=1$ (Lemma~\ref{lem:B-aux-tail}(a) gives only $\sum_k\binom pkw(k)\le2$)}
-\item[\textup{(D4)}]\AfourLab{D4}{(D4)} $Q_S=\min_\phi\{\lVert y_c-X_{c,S}\phi\rVert^2+\phi^\top(G_S+I)\phi/n\}$. With $\phi=\theta^*_{S_0}$:
-  $Q_{S_0}\le\lVert e\rVert^2+\rho'$, $\rho':=(\lVert\mu\rVert^2+\lVert\theta^*\rVert^2)/n$.
-  Lemma~\ref{lem:B-aux-ridge}(a) with $c=1$, together with Lemma~\ref{lem:B-score}(f).
-\item[\textup{(D5)}]\AfourLab{D5}{(D5)} For $S\subseteq T$, $T\ne\emptyset$, $\lmin(G_T)\ge N\varphi_0^2$ and $\eta_n:=1/((n+1)N\varphi_0^2)$:
-  \[\tfrac n{n+1}\big[\lVert(P_T-P_S)u\rVert^2-\eta_n\lVert P_Tu\rVert^2\big]\le u^\top(M_T-M_S)u\le\tfrac n{n+1}\big[\lVert(P_T-P_S)u\rVert^2+\eta_n\lVert P_Su\rVert^2\big].\]
-  \todo{port: the difference-of-smoothers bound (D5)}
-\item[\textup{(D6)}]\AfourLab{D6}{(D6)} If $J(S)=S_0\setminus S\ne\emptyset$ and $\lmin(G_{S\cup S_0})\ge N\varphi_0^2$ then
-  $\Delta_S:=\lVert(I-P_S)\mu_c\rVert^2\ge N\varphi_0^2\lVert\theta^*_{J(S)}\rVert^2$.
-  Lemma~\ref{lem:B-aux-det}(c) with $T=J(S)$, since $S\cup J(S)=S\cup S_0$.
-\item[\textup{(D7)}]\AfourLab{D7}{(D7)} (The PIP bound; $\pi(S_0)>\frac12$ implies $\HPM=\MPM=S_0$;
-  $1-\PIP_j\le\pi(S\not\supseteq J)$ for $j\in J$.) They hold for any probability vector on models, so for $\pi^w$.
-  Lemma~\ref{lem:B-post}(a),(b),(d).
-\item[\textup{(D8)}]\AfourLab{D8}{(D8)} \emph{(Hellinger bound, general target form, with target mean $x^\top\beta$ and target variance $1$,
-  that is for the reduced $f_0$.)} For every data set and every draw,
-  $d_H^2(f_{S,\theta,v},f_0)\le(v-1)^2+\E_x\min\{1,\Delta(x)^2/4\}$, where
-  $\Delta(x):=(\hat a+x^\top b_{\rm draw})-x^\top\beta$, $b_{{\rm draw},j}=\theta_j/\hat s_j$ on $S$ and $0$ off $S$,
-  $\hat a=\bar y-\bar x^\top b_{\rm draw}$. (Lemma~\ref{lem:B-hell}(a) with $\mu^\dagger(x)=x^\top\beta$, $\sigma_\dagger=1$.)
-  \emph{In-sample identity, written out} (it is the in-sample identity of Lemma~\ref{lem:B-hell}(b), which is stated under A1 and
-  whose proof uses only the model equation): from $y_i=x_i^\top\beta+\varepsilon_i$, $\bar y=\bar x^\top\beta+\bar\varepsilon$,
-  so $\Delta(x_i)=\bar\varepsilon+(x_i-\bar x)^\top(b_{\rm draw}-\beta)=\bar\varepsilon+(\hat\mu-\mu)_i$ with
-  $\hat\mu=X_S\theta$ (as $X_{ij}=(x_{ij}-\bar x_j)/\hat s_j$ and $\theta^*_j=\hat s_j\beta_j$); and
-  $\mathbf 1^\top(\hat\mu-\mu)=0$, so $n^{-1}\sum_i\Delta(x_i)^2=\bar\varepsilon^2+\lVert\hat\mu-\mu\rVert^2/n$.
-\item[\textup{(D9)}]\AfourLab{D9}{(D9)} \emph{Conditional laws of a draw.} Given $(S,y)$, $(b+Q_S/2)/v\sim\mathrm{Gamma}(\nu,1)$; given $(v,S,y)$,
-  $\theta_S\sim N(\hat\theta_S,nvH_S^{-1})$ with $\hat\theta_S=nH_S^{-1}X_{c,S}^\top y_c$ and
-  $X_{c,S}\hat\theta_S=M_Sy_c$. (Lemma~\ref{lem:B-score}(g))
-  So $X_{c,S}(\theta-\hat\theta_S)/\sqrt v\sim N(0,M_S)$, and since $M_S\preceq P_S$ has rank at most $\abs S$,
-  $\lVert X_{c,S}(\theta-\hat\theta_S)\rVert^2/v$ is stochastically at most $\chi^2_{\abs S}$ (it has the law of
-  $\mathsf z^\top M_S\mathsf z\le\lVert P_S\mathsf z\rVert^2$ for a standard normal $\mathsf z$). These are laws under
-  the posterior, not under the data. Two tail facts are used with them, as stated in their sources: for
-  $\mathsf G\sim\mathrm{Gamma}(\nu,1)$ and $x>0$, $\P(\mathsf G\ge\nu+\sqrt{2\nu x}+x)\le e^{-x}$ and
-  $\P(\mathsf G\le\nu-\sqrt{2\nu x})\le e^{-x}$ \todo{port: the two Gamma tail bounds}; and
-  $\P(\chi^2_r\ge2d\log2+4x)\le e^{-x}$ for $r\le d$ \todo{port: this chi-square bound; Lemma~\ref{lem:B-aux-chi}(a) gives $\P(\chi^2_d>2d+3x)\le e^{-x}$ only, with different constants}.
-\item[\textup{(D10)}]\AfourLab{D10}{(D10)} \emph{(A consequence of \Ar{D1}, proved here.)} Let $S\supseteq S_0$, and let $s_0=0$ or
-  $\lmin(G_{S_0})\ge g>0$. Then
-  \[Q_{S_0}-Q_S=t_S-t_{S_0}\le\tfrac n{n+1}\Big[\lVert(P_S-P_{S_0})e\rVert^2+\frac{\lVert y_c\rVert^2}{(n+1)g}\Big]\]
-  (the last term is absent if $s_0=0$). \emph{Proof.} By \Ar{D1},
-  $M_S-M_{S_0}\preceq\frac n{n+1}(P_S-P_{S_0})+\frac n{n+1}\frac1{(n+1)g}P_{S_0}$. Apply this to $y_c$;
-  $(P_S-P_{S_0})y_c=(P_S-P_{S_0})e$ because both projections fix $\mu_c$ \eqref{A4:eq0.1}; and
-  $\lVert P_{S_0}y_c\rVert\le\lVert y_c\rVert$. $\square$
-\item[\textup{(D11)}]\AfourLab{D11}{(D11)} \emph{(Proved here.)} For every $S\subseteq[p]$, with $S'=S\cup S_0$ and $J(S)=S_0\setminus S$:
-  $\ell(S)/\ell(S')\le(2p)^{\abs{J(S)}}(n+1)^{\abs{J(S)}/2}\le(2p)^{s_0}(n+1)^{s_0/2}$.
-  \emph{Proof.} By $\S\ref{A4:s0.2}$,
-  $\frac{\ell(S)}{\ell(S')}=\frac{w(\abs S)}{w(\abs{S'})}\big(\frac{D_{S'}}{D_S}\big)^{1/2}\big(\frac{2b+Q_{S'}}{2b+Q_S}\big)^\nu$.
-  The first factor is at most $(2p)^{\abs{S'}-\abs S}$ \Ar{D3}, the second at most $(n+1)^{(\abs{S'}-\abs S)/2}$
-  \Ar{D2}, and the third at most $1$, because $M_S\preceq M_{S'}$ \Ar{D1} gives $Q_{S'}\le Q_S$. And
-  $\abs{S'}-\abs S=\abs{J(S)}\le s_0$. $\square$
+$\binom{p-s_0}j\frac{w(s_0+j)}{w(s_0)}\le2(j+1)^{s_0}2^{-j}$ for $j\ge1$, $s_0+j\le p$; $1/w(s_0)\le2(2p)^{s_0}$
+(Lemmas~\ref{lem:B-aux-prior}(a), \ref{lem:B-aux-tail}(b),(c), $p\ge2$); $\sum_{S\subseteq[p]}w(\abs S)=1$, as
+$w(k)=\int_0^1u^k(1-u)^{p-k}p(1-u)^{p-1}du$ (Section~\ref{sec:set-post}) gives
+$\sum_k\binom pkw(k)=\int_0^1p(1-u)^{p-1}du=1$.
+\item[\textup{(D4)}]\AfourLab{D4}{(D4)} $Q_S=\min_\phi\{\lVert y_c-X_{c,S}\phi\rVert^2+\phi^\top(G_S+I)\phi/n\}$
+(Lemma~\ref{lem:B-aux-ridge}(a), $c=1$). With $\phi=\theta^*_{S_0}$: $Q_{S_0}\le\lVert e\rVert^2+\rho'$,
+$\rho':=(\lVert\mu\rVert^2+\lVert\theta^*\rVert^2)/n$.
+\item[\textup{(D5)}]\AfourLab{D5}{(D5)} Let $S\subseteq T\subseteq[p]$, $g>0$, $\eta(g):=1/\{(n+1)g\}$ ($P_T-P_S$ is a
+projection). \emph{(upper)} If $S=\emptyset$ or $\lmin(G_S)\ge g$:
+$M_T-M_S\preceq\frac n{n+1}\big[(P_T-P_S)+\eta(g)P_S\big]$. \emph{(lower)} If $T\ne\emptyset$ and $\lmin(G_T)\ge g$:
+$M_T-M_S\succeq\frac n{n+1}\big[(P_T-P_S)-\eta(g)P_T\big]$. By \Ar{D1}: (upper)
+$M_T\preceq\frac n{n+1}P_T$, $M_S\succeq\frac n{n+1}(1-\eta(g))P_S$; (lower) $M_T\succeq\frac n{n+1}(1-\eta(g))P_T$,
+$M_S\preceq\frac n{n+1}P_S$.
+\item[\textup{(D6)}]\AfourLab{D6}{(D6)} If $J(S):=S_0\setminus S\ne\emptyset$ and $\lmin(G_{S\cup S_0})\ge g>0$, then
+$\Delta_S:=\lVert(I-P_S)\mu_c\rVert^2\ge g\lVert\theta^*_{J(S)}\rVert^2$:
+$(I-P_S)\mu_c=(I-P_S)X_{c,J(S)}\theta^*_{J(S)}$ \eqref{A4:eq0.1}; apply Lemma~\ref{lem:B-aux-det}(c) with $T=J(S)$, as
+$S\cup J(S)=S\cup S_0$.
+\item[\textup{(D7)}]\AfourLab{D7}{(D7)} For any probability on models, so for $\pi^w$:
+$\max_j\abs{\PIP_j-\mathbf 1\{j\in S_0\}}\le1-\pi(S_0)$ (the PIP bound); $\pi(S_0)>\frac12$ implies $\HPM=\MPM=S_0$
+(Lemma~\ref{lem:B-post}(a),(b)).
+\item[\textup{(D10)}]\AfourLab{D10}{(D10)} If $S\supseteq S_0$, and $s_0=0$ or $\lmin(G_{S_0})\ge g>0$:
+\[Q_{S_0}-Q_S=t_S-t_{S_0}\le\tfrac n{n+1}\Big[\lVert(P_S-P_{S_0})e\rVert^2+\frac{\lVert y_c\rVert^2}{(n+1)g}\Big]\]
+(no last term if $s_0=0$). Apply \Ar{D5}(upper) to $(S_0,S)$ and $y_c$; $(P_S-P_{S_0})y_c=(P_S-P_{S_0})e$, both
+projections fixing $\mu_c$ \eqref{A4:eq0.1}; $\lVert P_{S_0}y_c\rVert\le\lVert y_c\rVert$.
+\item[\textup{(D11)}]\AfourLab{D11}{(D11)} For $S\subseteq[p]$ and $S':=S\cup S_0$:
+$\ell(S)/\ell(S')\le(2p)^{\abs{J(S)}}(n+1)^{\abs{J(S)}/2}\le(2p)^{s_0}(n+1)^{s_0/2}$. By $\S\ref{A4:s0.2}$ the ratio
+is $\frac{w(\abs S)}{w(\abs{S'})}\le(2p)^{\abs{J(S)}}$ \Ar{D3} times $(D_{S'}/D_S)^{1/2}\le(n+1)^{\abs{J(S)}/2}$ \Ar{D2}
+times $\{(2b+Q_{S'})/(2b+Q_S)\}^\nu\le1$ ($M_S\preceq M_{S'}$ by \Ar{D1}), with $\abs{J(S)}=\abs{S'}-\abs S\le s_0$.
 \end{itemize}
 
+% Cor 2G, shortened: section 1 (four tools).  Old text: A4_cor2g_part1.tex 173--390.
 \AfourPart{1}{Four tools}{}
 
 \AfourSub{1.1}{Lemma B: squares and means of a sub-Gaussian variable}
@@ -185,41 +129,31 @@ Let $\mathsf x$ be real with $\E\mathsf x^2=1$ and $\E e^{t\mathsf x}\le e^{c^2t
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-(a) For a standard normal $g$ independent of $\mathsf x$, $e^{\lambda\mathsf x^2}=\E_ge^{\sqrt{2\lambda}g\mathsf x}$, so by
-Tonelli $\E e^{\lambda\mathsf x^2}=\E_g\E e^{\sqrt{2\lambda}g\mathsf x}\le\E_ge^{\lambda c^2g^2}=(1-2\lambda c^2)^{-1/2}$.
-
-(b) Put $Y=\mathsf x^2-1$, so $\E Y=0$. By (a) and $u^k/k!\le e^u$, $\E\mathsf x^{2k}\le\sqrt2\,k!\,(4c^2)^k$. By convexity,
-$\E\abs Y^k\le2^{k-1}(\E\mathsf x^{2k}+1)\le2^{k-1}(\sqrt2+1)k!(4c^2)^k\le1.21\,k!\,(8c^2)^k$ (using $c\ge1$). With
-$v:=160c^4$ and $\mathsf c:=8c^2$ this is $\E\abs Y^k\le\frac{k!}2v\,\mathsf c^{k-2}$ for $k\ge2$ ($1.21\cdot64\le80$).
-Hence for $\abs\lambda\le1/(2\mathsf c)$,
-$\E e^{\lambda Y}\le1+\sum_{k\ge2}\abs\lambda^k\E\abs Y^k/k!\le1+\frac{v\lambda^2}{2(1-\mathsf c\abs\lambda)}\le e^{v\lambda^2}$.
-Take $\lambda=\tau/(2v)$, which is at most $1/(2\mathsf c)$ because $\tau\le1\le v/\mathsf c$. Chernoff's bound gives
-$\P\{n^{-1}\sum Y_i\ge\tau\}\le\exp\{n(-\lambda\tau+v\lambda^2)\}=\exp\{-n\tau^2/(4v)\}$; the same holds for $-Y$.
-
-(c) Chernoff's bound with $\E e^{t\sum\mathsf x_i}\le e^{nc^2t^2/2}$ at $t=\tau/c^2$, for $\pm\mathsf x$.
+(a) With $g\sim N(0,1)$ independent, by Tonelli
+$\E e^{\lambda\mathsf x^2}=\E_g\E e^{\sqrt{2\lambda}g\mathsf x}\le\E_ge^{\lambda c^2g^2}=(1-2\lambda c^2)^{-1/2}$.
+(b) Let $Y=\mathsf x^2-1$, $v:=160c^4$, $\mathsf c:=8c^2$. By (a), $u^k/k!\le e^u$, convexity and $c\ge1$, for $k\ge2$:
+$\E\abs Y^k\le2^{k-1}(\E\mathsf x^{2k}+1)\le2^{k-1}(\sqrt2+1)k!(4c^2)^k\le1.21\,k!(8c^2)^k\le\frac{k!}2v\mathsf c^{k-2}$
+($1.21\cdot64\le80$). As $\E Y=0$, $\E e^{\lambda Y}\le1+\frac{v\lambda^2}{2(1-\mathsf c\abs\lambda)}\le e^{v\lambda^2}$ for
+$\abs\lambda\le1/(2\mathsf c)$, and Chernoff at $\lambda=\tau/(2v)\le1/(2\mathsf c)$ ($\tau\le1\le v/\mathsf c$) gives
+$\P\{n^{-1}\sum Y_i\ge\tau\}\le e^{-n\tau^2/(4v)}=e^{-n\tau^2/(640c^4)}$; the same for $-Y$.
+(c) Chernoff with $\E e^{t\sum\mathsf x_i}\le e^{nc^2t^2/2}$ at $t=\pm\tau/c^2$.
 \end{proof}
 
 \paragraph{Nets.}
-For $\rho\in(0,1)$ the unit sphere of $\R^d$ has a $\rho$-net of at most $(1+2/\rho)^d$ points (take a maximal
-$\rho$-separated set; the balls of radius $\rho/2$ around its points are disjoint and lie in the ball of radius
-$1+\rho/2$). For a symmetric $d\times d$ matrix $\mathsf F$ and a $\frac14$-net $\mathcal N$:
-$\lVert\mathsf F\rVert\le2\max_{a\in\mathcal N}\abs{a^\top\mathsf Fa}$ (if $a^*$ attains the norm and $a\in\mathcal N$ is
-within $\frac14$, then $\abs{a^{*\top}\mathsf Fa^*-a^\top\mathsf Fa}\le2\cdot\frac14\lVert\mathsf F\rVert$). For a vector $m$ and
-a $\frac12$-net: $\lVert m\rVert\le2\max_{a\in\mathcal N}a^\top m$.
+The unit sphere of $\R^d$ has a $\rho$-net of at most $(1+2/\rho)^d$ points, $\rho\in(0,1)$ (a maximal $\rho$-separated set:
+disjoint balls of radius $\rho/2$ inside radius $1+\rho/2$). For a $\frac14$-net $\mathcal N$ and symmetric $\mathsf F$,
+$\norm{\mathsf F}\le2\max_{\mathcal N}\abs{a^\top\mathsf Fa}$ (if $a^*$ attains the norm and $a\in\mathcal N$ is within $\frac14$, the forms
+differ by $\le\frac12\norm{\mathsf F}$); for a $\frac12$-net, $\norm m\le2\max_{\mathcal N}a^\top m$.
 
 \AfourSub{1.2}{Lemma E3: the sparse design event}
 
 \paragraph{Whitened blocks.}
-Under A9$''$, $\operatorname{Corr}(x_{\mathsf D})$ is nonsingular for every set $\mathsf D\subseteq\Cc$. A \emph{whitened
-block in $\mathsf D$} is a random vector $\mathsf v=\Lambda\zeta_{\mathsf D}\in\R^d$ ($\Lambda$ a fixed
-$d\times\abs{\mathsf D}$ matrix, $d\ge1$) with $\operatorname{Var}(\mathsf v)=I_d$. For a unit vector $a$,
-$a^\top\mathsf v=w^\top\zeta$ with $w$ supported on $\mathsf D$ and $\operatorname{Var}(w^\top\zeta)=1$. Two examples are
-used: $u_{\mathsf D}:=\operatorname{Corr}(x_{\mathsf D})^{-1/2}\zeta_{\mathsf D}$, and, for $\mathsf A\subset\mathsf D$ with
-$J=\mathsf D\setminus\mathsf A$,
-$u_{\mathsf D\mid\mathsf A}:=\Sigma_{J\cdot\mathsf A}^{-1/2}(\zeta_J-\Sigma_{J\mathsf A}\Sigma_{\mathsf A\mathsf A}^{-1}\zeta_{\mathsf A})$,
-the whitened population residual of $\zeta_J$ on $\zeta_{\mathsf A}$ ($\Sigma=\operatorname{Corr}(x_{\mathsf D})$;
-$u_{\mathsf D\mid\emptyset}=u_{\mathsf D}$). The stacked vector $(u_{\mathsf A},u_{\mathsf D\mid\mathsf A})$ is a whitened block in
-$\mathsf D$ of dimension $\abs{\mathsf D}$.
+$\Corr(x_{\mathsf D})$ is nonsingular for every $\mathsf D\subseteq\Cc$ (A9$''$). A \emph{whitened block in $\mathsf D$} is $\mathsf v=\Lambda\zeta_{\mathsf D}\in\R^d$
+($\Lambda$ fixed, $d\ge1$) with $\Var(\mathsf v)=I_d$; for unit $a$, $a^\top\mathsf v=w^\top\zeta$, $\supp w\subseteq\mathsf D$,
+$\Var(w^\top\zeta)=1$. We use $u_{\mathsf D}:=\Corr(x_{\mathsf D})^{-1/2}\zeta_{\mathsf D}$
+and, for $\mathsf A\subset\mathsf D$, $J=\mathsf D\setminus\mathsf A$, $\Sigma=\Corr(x_{\mathsf D})$, the population residual
+$u_{\mathsf D\mid\mathsf A}:=\Sigma_{J\cdot\mathsf A}^{-1/2}(\zeta_J-\Sigma_{J\mathsf A}\Sigma_{\mathsf A\mathsf A}^{-1}\zeta_{\mathsf A})$
+($u_{\mathsf D\mid\emptyset}=u_{\mathsf D}$); $(u_{\mathsf A},u_{\mathsf D\mid\mathsf A})$ is a whitened block in $\mathsf D$ of dimension $\abs{\mathsf D}$.
 
 \begin{lemma}[The sparse design event]\label{A4:lemE3}
 Let $n\ge3$, let $q\ge1$ be an integer, $t>0$, and let A4 hold at this $n$ for every $w$ supported on at most $q$
@@ -227,56 +161,47 @@ candidates. Put
 \[\delta_n(q,t):=51L^2\sqrt{\{q\log(9p)+t+3\}/n}\]
 and assume $\delta_n(q,t)\le\frac18$. Let $\mathcal E_3(q,t)$ be the event that, for every $w$ supported on at most $q$
 candidates, with $\delta=\delta_n(q,t)$,
-\[\Big\lvert n^{-1}\sum_i(w^\top\zeta_i)^2-\operatorname{Var}(w^\top\zeta)\Big\rvert\le\delta\operatorname{Var}(w^\top\zeta),\qquad
-\Big\lvert n^{-1}\sum_iw^\top\zeta_i\Big\rvert\le\delta\operatorname{sd}(w^\top\zeta).\]
+\[\Big\lvert n^{-1}\sum_i(w^\top\zeta_i)^2-\Var(w^\top\zeta)\Big\rvert\le\delta\Var(w^\top\zeta),\qquad
+\Big\lvert n^{-1}\sum_iw^\top\zeta_i\Big\rvert\le\delta\sd(w^\top\zeta).\]
 Then $\P(\mathcal E_3(q,t)^c)\le e^{-t}$. On $\mathcal E_3(q,t)$:
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item for every whitened block $\mathsf v$ in a set of at most $q$ candidates:
-  $\lVert n^{-1}\sum_i\mathsf v_i\mathsf v_i^\top-I\rVert\le\delta$, $\lVert\bar{\mathsf v}\rVert\le\delta$, and
-  $\widehat G:=n^{-1}\sum_i(\mathsf v_i-\bar{\mathsf v})(\mathsf v_i-\bar{\mathsf v})^\top$ has $\lVert\widehat G-I\rVert\le2\delta$;
-\item the events $\mathcal E_1$, $\mathcal E_2(q)$ of the design-event lemma hold, and so does $\mathcal E_0$ if $s_0\le q$;
-  that is, $\mathcal E_3(q,t)\subseteq\mathcal E^+_{\rm des}(q)$. (definitions of $\mathcal E_0,\mathcal E_1,\mathcal E_2(q),\mathcal E^+_{\rm des}(q)$ in Lemma~\ref{lem:B-des})
+  $\norm{n^{-1}\sum_i\mathsf v_i\mathsf v_i^\top-I}\le\delta$, $\norm{\bar{\mathsf v}}\le\delta$, and
+  $\widehat G:=n^{-1}\sum_i(\mathsf v_i-\bar{\mathsf v})(\mathsf v_i-\bar{\mathsf v})^\top$ has $\norm{\widehat G-I}\le2\delta$;
+\item the events $\mathcal E_1$, $\mathcal E_2(q)$ of Lemma~\ref{lem:B-des} hold, and so does $\mathcal E_0$
+  if $s_0\le q$; that is, $\mathcal E_3(q,t)\subseteq\mathcal E^+_{\rm des}(q)$ when $s_0\le q$.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-\emph{Probability.} Let $q'=\min(q,p)$. Every $w$ in question is supported in a set $T$ of exactly $q'$ candidates, and
-the two displays for all $w$ supported in $T$ are equivalent to $\lVert\mathsf F_T\rVert\le\delta$ and
-$\lVert\bar u_T\rVert\le\delta$, where $\mathsf F_T:=n^{-1}\sum_iu_{i,T}u_{i,T}^\top-I$ (substitute
-$w=\operatorname{Corr}(x_T)^{-1/2}a$). Fix $T$ and a unit $a$. By A4, $\mathsf x=a^\top u_T$ satisfies Lemma~\ref{A4:lemB}
-with $c=L$. By Lemma~\ref{A4:lemB}(b) with $\tau=\delta/2\le1$,
-$\P\{\abs{a^\top\mathsf F_Ta}\ge\delta/2\}\le2\exp\{-n\delta^2/(2560L^4)\}\le2\exp\{-(q\log(9p)+t+3)\}$, because
-$51^2/2560\ge1$. By Lemma~\ref{A4:lemB}(c) with $\tau=\delta/2$,
-$\P\{a^\top\bar u_T\ge\delta/2\}\le\exp\{-n\delta^2/(8L^2)\}\le\exp\{-(q\log(9p)+t+3)\}$. Use a $\frac14$-net ($9^{q'}$
-points) for $\mathsf F_T$ and a $\frac12$-net ($5^{q'}$ points) for $\bar u_T$, and at most $p^{q'}$ sets $T$:
-$\P(\mathcal E_3^c)\le p^{q'}(2\cdot9^{q'}+5^{q'})e^{-q\log(9p)-t-3}\le3e^{-3}e^{-t}\le e^{-t}$.
-
-\emph{(i).} For a unit $a$, $a^\top\mathsf v=w^\top\zeta$ with unit variance and sparse $w$; the two displays give
-$\abs{a^\top(n^{-1}\sum\mathsf v_i\mathsf v_i^\top-I)a}\le\delta$ and $\abs{a^\top\bar{\mathsf v}}\le\delta$. Take the
-supremum over $a$. Then $\widehat G=n^{-1}\sum\mathsf v_i\mathsf v_i^\top-\bar{\mathsf v}\bar{\mathsf v}^\top$ and $\delta^2\le\delta$.
-
-\emph{(ii).} $\mathcal E_1$: with $w=e_j$,
-$\hat s_j^2/\operatorname{Var}(x_j)=\frac n{n-1}(n^{-1}\sum_i\zeta_{ij}^2-\bar\zeta_j^2)\in[1-\delta-\delta^2,\frac32(1+\delta)]\subseteq[\frac12,2]$.
-$\mathcal E_2(q)$: $n^{-1}\sum_i(a+w^\top\zeta_i)^2\ge a^2-2\abs a\delta\operatorname{sd}+(1-\delta)\operatorname{Var}\ge(1-\delta)a^2+(1-2\delta)\operatorname{Var}\ge\frac12(a^2+\operatorname{Var})$,
-with $\operatorname{Var}=\operatorname{Var}(w^\top\zeta)$. $\mathcal E_0$: with $w_j=\beta_j\operatorname{sd}(x_j)$ on $S_0$,
-$\sum_i(x_i^\top\beta-\overline{x^\top\beta})^2\le n(1+\delta)\operatorname{Var}(x^\top\beta)\le2(n-1)\operatorname{Var}(x^\top\beta)$
-for $n\ge3$.
+\emph{Probability.} With $q'=\min(q,p)$, each $w$ is supported in some $T$, $\abs T=q'$, and the displays for all
+$\supp w\subseteq T$ say $\norm{\mathsf F_T}\le\delta$, $\norm{\bar u_T}\le\delta$, $\mathsf F_T:=n^{-1}\sum_iu_{i,T}u_{i,T}^\top-I$
+($w=\Corr(x_T)^{-1/2}a$). For fixed $T$ and unit $a$, $a^\top u_T$ satisfies Lemma~\ref{A4:lemB} with $c=L$ (A4), so by
+(b), (c) at $\tau=\delta/2$: $\P\{\abs{a^\top\mathsf F_Ta}\ge\frac\delta2\}\le2e^{-n\delta^2/(2560L^4)}$ and
+$\P\{a^\top\bar u_T\ge\frac\delta2\}\le e^{-n\delta^2/(8L^2)}$, at most $2e^{-\mathsf y}$, $e^{-\mathsf y}$ ($\mathsf y:=q\log(9p)+t+3$;
+$51^2/2560\ge1$). Nets of $9^{q'}$ ($\frac14$), $5^{q'}$ ($\frac12$) points and $p^{q'}$ sets $T$ give
+$\P(\mathcal E_3^c)\le p^{q'}(2\cdot9^{q'}+5^{q'})e^{-\mathsf y}\le3e^{-3}e^{-t}\le e^{-t}$.
+\emph{(i)} The displays at $a^\top\mathsf v=w^\top\zeta$ bound $\abs{a^\top(n^{-1}\sum\mathsf v_i\mathsf v_i^\top-I)a}$ and $\abs{a^\top\bar{\mathsf v}}$
+by $\delta$; take the sup over unit $a$; and $\widehat G=n^{-1}\sum\mathsf v_i\mathsf v_i^\top-\bar{\mathsf v}\bar{\mathsf v}^\top$, $\delta^2\le\delta$.
+\emph{(ii)} $\mathcal E_1$ ($w=e_j$):
+$\hat s_j^2/\Var(x_j)=\frac n{n-1}(n^{-1}\sum_i\zeta_{ij}^2-\bar\zeta_j^2)\in[1-\delta-\delta^2,\frac32(1+\delta)]\subseteq[\frac12,2]$.
+$\mathcal E_2(q)$: with $V=\Var(w^\top\zeta)$,
+$n^{-1}\sum_i(a+w^\top\zeta_i)^2\ge a^2-2\abs a\delta\sqrt V+(1-\delta)V\ge(1-\delta)a^2+(1-2\delta)V\ge\frac12(a^2+V)$.
+$\mathcal E_0$ ($w_j=\beta_j\sd(x_j)$ on $S_0$):
+$\sum_i(x_i^\top\beta-\overline{x^\top\beta})^2\le n(1+\delta)\Var(x^\top\beta)\le2(n-1)\Var(x^\top\beta)$, $n\ge3$.
 \end{proof}
 
-\paragraph{What the design event gives (deterministic on the event).}
-Let A5 hold at this $n$ for nonempty sets of at most $q$ candidates, and $s_0\le q$. On $\mathcal E_3(q,t)$, by the
-Lemma~\ref{lem:B-des}, items (i), (iii), (iv)$'$, (v) \todo{reconcile the constant there ($c_\psi/4\ge g_0$) with $g_0=c_\psi/8$ below}:
+\paragraph{What the design event gives.}
+Let $s_0\le q$ and A5 hold at this $n$ on sets of $1$ to $q$ candidates. Lemma~\ref{lem:B-des} concerns the
+design only; with $\beta^*:=\beta$, unit residual variance, A5 ((iii), (v), (C)) and A6 ((E)), its items (i), (iii)
+($\lmin(G_T)\ge c_\psi/4\ge g_0$), (iv), (v) give on $\mathcal E_3(q,t)\subseteq\mathcal E^+_{\rm des}(q)$:
+$\pret=p\ge2$, $\supp\theta^*=S_0$, $\frac12\le\hat s_j^2/\Var(x_j)\le2$, and
 \begin{itemize}
-\item $\pret=p\ge2$ and $\operatorname{supp}\theta^*=S_0$; $\frac12\le\hat s_j^2/\operatorname{Var}(x_j)\le2$;
 \item[\textup{(WF)}]\AfourLab{WF}{(WF)} $\lmin(G_T)\ge g_0:=c_\psi/8$ for $1\le\abs T\le q$;
 \item[\textup{(DG)}]\AfourLab{DG}{(DG)} $D_{S\cup J}/D_S\ge[c_D(n+1)]^{\abs J}$ for disjoint $S,J$ with $\abs{S\cup J}\le q$,
   $c_D:=g_0/(1+g_0)$;
-\item[\textup{(E), (C)}]\AfourLab{EC}{(E), (C)}\AfourLab{E}{(E)}\AfourLab{C}{(C)} under A6: $\lVert\mu\rVert^2\le nM_E$ and
-  $\lVert\theta^*\rVert^2\le nM_C$, $M_E:=2\bar\kappa$, $M_C:=16\bar\kappa/c_\psi$; so $\rho'\le B:=M_E+M_C$ in \Ar{D4}.
+\item[\textup{(E), (C)}]\AfourLab{EC}{(E), (C)}\AfourLab{E}{(E)}\AfourLab{C}{(C)} under A6: $\norm\mu^2\le nM_E$ and
+  $\norm{\theta^*}^2\le nM_C$, $M_E:=2\bar\kappa$, $M_C:=16\bar\kappa/c_\psi$; so $\rho'\le B:=M_E+M_C$ in \Ar{D4}.
 \end{itemize}
-The design-event lemma is stated for i.i.d.\ rows $x_i$ with $2\le p\le n^A$ and positive finite variances, and for a
-deterministic vector $\beta^*$; no law of the response appears in its statement. It is applied here with
-$\beta^*:=\beta$ and unit residual variance, under its stated hypotheses (A5 through $q$ for (iii), (v) and (C); A6
-for (E)).
 
 \AfourSub{1.3}{Lemma SC: score sums}
 
@@ -285,79 +210,58 @@ Let A4 and (R2) hold at this $n$ for every $w$ supported on at most $q$ candidat
 Let $\mathsf v$ be a whitened block of dimension $d$ in a set of at most $q$ candidates, and
 \[\mathsf W:=n^{-1/2}\sum_{i=1}^n\mathsf v_i\varepsilon_i\in\R^d,\qquad\mathsf b:=4LK.\]
 \begin{enumerate}[label=\textup{(\alph*)}]
-\item \emph{Cumulant bound.} For $\lVert\theta\rVert\le\sqrt n/(4\mathsf b)$:
-  \[\log\E\exp(\theta^\top\mathsf W)\le\frac\varkappa2\lVert\theta\rVert^2+\frac{3\mathsf b^3\lVert\theta\rVert^3}{\sqrt n}.\]
+\item \emph{Cumulant bound.} For $\norm\theta\le\sqrt n/(4\mathsf b)$:
+  $\log\E\exp(\theta^\top\mathsf W)\le\frac\varkappa2\norm\theta^2+3\mathsf b^3\norm\theta^3/\sqrt n$.
 \end{enumerate}
 For $R_0>0$ write $\varkappa(R_0):=\varkappa+24\mathsf b^3R_0/\sqrt n$.
 \begin{enumerate}[label=\textup{(\alph*)},start=2]
 \item \emph{Tail with the leading constant $\varkappa$.} Let $x>0$, $R_0^2:=16\varkappa(2d+x)$ and $R_0\le\sqrt n/(6\mathsf b^3)$.
-  Then
-  \[\P\big\{\lVert\mathsf W\rVert^2>\varkappa(R_0)\,(d+2\sqrt{dx}+2x)\big\}\le3e^{-x}.\]
+  Then $\P\{\norm{\mathsf W}^2>\varkappa(R_0)\,(d+2\sqrt{dx}+2x)\}\le3e^{-x}$.
 \item \emph{Truncated exponential moment.} Let $R_0^2\ge4d$, $R_0\le\sqrt n/(16\mathsf b)$, and $0<\lambda\le1$ with
   $\lambda\varkappa(R_0)<1$. Then
-  \[\E\big[e^{\lambda\lVert\mathsf W\rVert^2/2}\mathbf 1\{\lVert\mathsf W\rVert\le R_0\}\big]\le\{1-\lambda\varkappa(R_0)\}^{-d/2}+e^{-2R_0^2}.\]
+  $\E\big[e^{\lambda\norm{\mathsf W}^2/2}\mathbf 1\{\norm{\mathsf W}\le R_0\}\big]\le\{1-\lambda\varkappa(R_0)\}^{-d/2}+e^{-2R_0^2}$.
 \end{enumerate}
+In (b), $d+2\sqrt{dx}+2x\le2d+3x$ (so $\P\{\norm{\mathsf W}^2>\varkappa(R_0)(2d+3x)\}\le3e^{-x}$), and $R_0^2\le48(d+x)$
+because $\varkappa<1+1/(2A)\le\frac32$.
 \end{lemma}
-(Part (c) is proved before (b), which uses it.)
 
 \begin{proof}[Proof of \textup{(a)}]
-Fix a unit $a$ and put $\mathsf u=a^\top\mathsf v=w^\top\zeta$, $\xi=\mathsf u\varepsilon$.
-\emph{Mean and variance:} $\E\xi=\sum_jw_j\E[\zeta_j\varepsilon]=0$ by \eqref{A4:eqP0}, and $\E\xi^2\le\varkappa$ by (R2),
-because $\operatorname{Var}(w^\top\zeta)=1$.
-\emph{Exponential moment:} $\abs{\mathsf u\varepsilon}\le\frac K{2L}\mathsf u^2+\frac L{2K}\varepsilon^2$, so
-$\abs\xi/\mathsf b\le\mathsf u^2/(8L^2)+\varepsilon^2/(8K^2)$ and, by Cauchy--Schwarz and Lemma~\ref{A4:lemB}(a) (for $\mathsf u$
-with $c=L$, by A4; for $\varepsilon$ with $c=K$, by (R1)),
-$\E e^{\abs\xi/\mathsf b}\le\{\E e^{\mathsf u^2/(4L^2)}\}^{1/2}\{\E e^{\varepsilon^2/(4K^2)}\}^{1/2}\le\sqrt2$.
-\emph{Moments:} $\E\abs\xi^k\le k!\,\mathsf b^k\E e^{\abs\xi/\mathsf b}\le2\,k!\,\mathsf b^k$.
-\emph{Expansion:} for $\abs r\le1/(4\mathsf b)$,
-\[\E e^{r\xi}\le1+\frac{r^2}2\E\xi^2+\sum_{k\ge3}\frac{\abs r^k\E\abs\xi^k}{k!}\le1+\frac{\varkappa r^2}2+\frac{2(\abs r\mathsf b)^3}{1-\abs r\mathsf b}\le\exp\{\tfrac{\varkappa r^2}2+3\mathsf b^3\abs r^3\}.\]
-\emph{Sum:} the rows are i.i.d.\ (A9$''$); take $a=\theta/\lVert\theta\rVert$ and $r=\lVert\theta\rVert/\sqrt n$, so
-$\E\exp(\theta^\top\mathsf W)=(\E e^{r\xi})^n$.
+Fix a unit $a$; $\mathsf u=a^\top\mathsf v=w^\top\zeta$, $\xi=\mathsf u\varepsilon$. $\E\xi=\sum_jw_j\E[\zeta_j\varepsilon]=0$ by \eqref{A4:eqP0}, and
+$\E\xi^2\le\varkappa$ by (R2), as $\Var(w^\top\zeta)=1$. Since $\abs{\mathsf u\varepsilon}\le\frac K{2L}\mathsf u^2+\frac L{2K}\varepsilon^2$,
+$\abs\xi/\mathsf b\le\mathsf u^2/(8L^2)+\varepsilon^2/(8K^2)$, so Cauchy--Schwarz and Lemma~\ref{A4:lemB}(a) ($c=L$ by A4,
+$c=K$ by (R1)) give $\E e^{\abs\xi/\mathsf b}\le\{\E e^{\mathsf u^2/(4L^2)}\E e^{\varepsilon^2/(4K^2)}\}^{1/2}\le\sqrt2$, hence
+$\E\abs\xi^k\le k!\,\mathsf b^k\E e^{\abs\xi/\mathsf b}\le2\,k!\,\mathsf b^k$. For $\abs r\le1/(4\mathsf b)$,
+\[\E e^{r\xi}\le1+\frac{\varkappa r^2}2+\sum_{k\ge3}\frac{\abs r^k\E\abs\xi^k}{k!}\le1+\frac{\varkappa r^2}2+\frac{2(\abs r\mathsf b)^3}{1-\abs r\mathsf b}
+\le\exp\{\tfrac{\varkappa r^2}2+3\mathsf b^3\abs r^3\}.\]
+The rows are i.i.d.\ (A9$''$): with $a=\theta/\norm\theta$, $r=\norm\theta/\sqrt n$, $\E\exp(\theta^\top\mathsf W)=(\E e^{r\xi})^n$.
 \end{proof}
 
 \begin{proof}[Proof of \textup{(c)}]
-Let $g\sim N(0,I_d)$ be independent of the data and $R_1:=4R_0$. Since
-$e^{\lambda\lVert\mathsf W\rVert^2/2}=\E_ge^{\sqrt\lambda g^\top\mathsf W}$, Tonelli gives that the left side equals
-$\E_g\,\E[\mathbf 1\{\lVert\mathsf W\rVert\le R_0\}e^{\sqrt\lambda g^\top\mathsf W}]$.
-On $\{\lVert g\rVert\le R_1\}$: drop the indicator and apply (a) with $\theta=\sqrt\lambda g$
-($\lVert\theta\rVert\le R_1\le\sqrt n/(4\mathsf b)$). Since $\lambda^{3/2}\le\lambda$,
-\[\E e^{\sqrt\lambda g^\top\mathsf W}\le\exp\{\tfrac\lambda2\lVert g\rVert^2(\varkappa+6\mathsf b^3\lVert g\rVert/\sqrt n)\}\le\exp\{\tfrac{\lambda\varkappa(R_0)}2\lVert g\rVert^2\},\]
-and $\E_ge^{\lambda\varkappa(R_0)\lVert g\rVert^2/2}=\{1-\lambda\varkappa(R_0)\}^{-d/2}$.
-On $\{\lVert g\rVert>R_1\}$: the integrand is at most $e^{\lVert g\rVert R_0}\le e^{\lVert g\rVert^2/4}$, and
-$\E_g[e^{\lVert g\rVert^2/4};\lVert g\rVert>R_1]=2^{d/2}\P(\chi^2_d>R_1^2/2)\le2^{d/2}\cdot2^de^{-3R_0^2}\le e^{-2R_0^2}$:
-the equality is the substitution $g=\sqrt2g'$; the first inequality is Chernoff's bound with
-$\E e^{3\chi^2_d/8}=2^d$ and $R_1^2/2=8R_0^2$; the last uses $\frac32d\log2\le R_0^2$.
+Let $g\sim N(0,I_d)$ be independent, $R_1:=4R_0$. By $e^{\lambda\norm{\mathsf W}^2/2}=\E_ge^{\sqrt\lambda g^\top\mathsf W}$ and
+Tonelli, the left side is $\E_g\E[\mathbf 1\{\norm{\mathsf W}\le R_0\}e^{\sqrt\lambda g^\top\mathsf W}]$. On $\{\norm g\le R_1\}$ drop the
+indicator; (a) at $\theta=\sqrt\lambda g$ ($\norm\theta\le R_1\le\sqrt n/(4\mathsf b)$) and $\lambda^{3/2}\le\lambda$ give
+$\E e^{\sqrt\lambda g^\top\mathsf W}\le\exp\{\frac\lambda2\norm g^2(\varkappa+6\mathsf b^3\norm g/\sqrt n)\}\le e^{\lambda\varkappa(R_0)\norm g^2/2}$,
+and $\E_ge^{\lambda\varkappa(R_0)\norm g^2/2}=\{1-\lambda\varkappa(R_0)\}^{-d/2}$. On $\{\norm g>R_1\}$ the integrand is at most
+$e^{\norm gR_0}\le e^{\norm g^2/4}$, and $\E_g[e^{\norm g^2/4};\norm g>R_1]=2^{d/2}\P(\chi^2_d>R_1^2/2)\le2^{d/2}2^de^{-3R_0^2}\le e^{-2R_0^2}$
+($g=\sqrt2g'$; Chernoff with $\E e^{3\chi^2_d/8}=2^d$, $R_1^2/2=8R_0^2$; $\frac32d\log2\le R_0^2$).
 \end{proof}
 
 \begin{proof}[Proof of \textup{(b)}]
-\emph{Truncation.} Let $\mathcal N$ be a $\frac12$-net of the unit sphere, $\abs{\mathcal N}\le5^d$, and $\tau=R_0/2$. For
-$a\in\mathcal N$, by (a) at $\theta=(\tau/\varkappa)a$ (allowed: $\tau/\varkappa\le\sqrt n/(4\mathsf b)$),
-\[\P(a^\top\mathsf W>\tau)\le\exp\{-\tfrac{\tau^2}{2\varkappa}+\tfrac{3\mathsf b^3\tau^3}{\varkappa^3\sqrt n}\}\le\exp\{-\tfrac{\tau^2}{4\varkappa}\},\]
-because $3\mathsf b^3\tau/(\varkappa^2\sqrt n)\le\frac14$ when $\tau\le\sqrt n/(12\mathsf b^3)$. So
-$\P(\lVert\mathsf W\rVert>R_0)\le5^de^{-R_0^2/(16\varkappa)}=5^de^{-2d-x}\le e^{-x}$.
-
-\emph{On the truncation event.} $R_0^2\ge4d$ and $R_0\le\sqrt n/(16\mathsf b)$ (as $6\mathsf b^3\ge16\mathsf b$), so (c)
-applies. Let $\lambda_{\rm LM}:=\sqrt x/(\sqrt d+2\sqrt x)\in(0,\frac12)$ and $\lambda:=2\lambda_{\rm LM}/\varkappa(R_0)\in(0,1)$, and
-$u:=\varkappa(R_0)(d+2\sqrt{dx}+2x)$. By Markov's inequality and (c),
-\[\P\{\lVert\mathsf W\rVert^2>u,\ \lVert\mathsf W\rVert\le R_0\}\le e^{-\lambda u/2}\big[(1-2\lambda_{\rm LM})^{-d/2}+e^{-2R_0^2}\big].\]
-Here $e^{-\lambda u/2}(1-2\lambda_{\rm LM})^{-d/2}=e^{-\lambda_{\rm LM}(d+2\sqrt{dx}+2x)}(1-2\lambda_{\rm LM})^{-d/2}\le e^{-x}$:
-indeed, write $\mathsf a=\sqrt d$ and $\mathsf s=\sqrt x$, so that $\lambda_{\rm LM}=\mathsf s/(\mathsf a+2\mathsf s)$ and
-$1-2\lambda_{\rm LM}=\mathsf a/(\mathsf a+2\mathsf s)$. For $0<\lambda<\frac12$,
-$-\lambda d-\frac d2\log(1-2\lambda)\le d\lambda^2/(1-2\lambda)$ (from $-\log(1-\mathsf u)-\mathsf u\le\mathsf u^2/(2(1-\mathsf u))$ at
-$\mathsf u=2\lambda$). At $\lambda=\lambda_{\rm LM}$: $d\lambda^2/(1-2\lambda)=\mathsf a\mathsf s^2/(\mathsf a+2\mathsf s)$ and
-$\lambda(2\sqrt{dx}+2x)=2\mathsf s^2(\mathsf a+\mathsf s)/(\mathsf a+2\mathsf s)$, and the difference is $-\mathsf s^2=-x$ (this is the
-arithmetic of the chi-square tail bound, $\P(\chi^2_d\ge d+2\sqrt{dx}+2x)\le e^{-x}$, Lemma~\ref{lem:B-aux-chi}(a)). And
-$e^{-2R_0^2}\le e^{-x}$. Adding the three bounds (truncation, and the two terms above) gives $3e^{-x}$.
+\emph{Truncation.} Let $\mathcal N$ be a $\frac12$-net ($\le5^d$ points), $\tau=R_0/2$. For $a\in\mathcal N$, (a) at
+$\theta=(\tau/\varkappa)a$ (allowed: $\varkappa\ge1$ and $\tau\le\sqrt n/(12\mathsf b^3)\le\sqrt n/(4\mathsf b)$) gives
+$\P(a^\top\mathsf W>\tau)\le\exp\{-\frac{\tau^2}{2\varkappa}+\frac{3\mathsf b^3\tau^3}{\varkappa^3\sqrt n}\}\le e^{-\tau^2/(4\varkappa)}$, as
+$3\mathsf b^3\tau/(\varkappa^2\sqrt n)\le\frac14$. So $\P(\norm{\mathsf W}>R_0)\le5^de^{-R_0^2/(16\varkappa)}=5^de^{-2d-x}\le e^{-x}$.
+\emph{On the truncation event.} (c) applies ($R_0^2\ge4d$; $R_0\le\sqrt n/(16\mathsf b)$ as $6\mathsf b^3\ge16\mathsf b$). Let
+$\lambda_{\rm LM}:=\sqrt x/(\sqrt d+2\sqrt x)\in(0,\frac12)$, $\lambda:=2\lambda_{\rm LM}/\varkappa(R_0)\in(0,1)$ (as $\varkappa(R_0)\ge\varkappa\ge1$),
+$u:=\varkappa(R_0)(d+2\sqrt{dx}+2x)$. Markov and (c) give
+$\P\{\norm{\mathsf W}^2>u,\norm{\mathsf W}\le R_0\}\le e^{-\lambda u/2}[(1-2\lambda_{\rm LM})^{-d/2}+e^{-2R_0^2}]$, with $e^{-\lambda u/2-2R_0^2}\le e^{-x}$ and
+\begin{equation}\label{A4:eqLM}\tag{LM}
+e^{-\lambda_{\rm LM}(d+2\sqrt{dx}+2x)}(1-2\lambda_{\rm LM})^{-d/2}\le e^{-x}\qquad(\text{valid for every real }d,x>0):
+\end{equation}
+with $\mathsf a=\sqrt d$, $\mathsf s=\sqrt x$, $-\log(1-2\lambda)-2\lambda\le2\lambda^2/(1-2\lambda)$ bounds the log of the left side by
+$\frac{d\lambda_{\rm LM}^2}{1-2\lambda_{\rm LM}}-\lambda_{\rm LM}(2\sqrt{dx}+2x)=\frac{\mathsf a\mathsf s^2-2\mathsf s^2(\mathsf a+\mathsf s)}{\mathsf a+2\mathsf s}=-x$.
+The three bounds add to $3e^{-x}$.
 \end{proof}
-
-\begin{remark}\label{A4:remSC}
-(1) $d+2\sqrt{dx}+2x\le2d+3x$. (2) $\varkappa<\frac32$ gives $R_0^2\le48(d+x)$ in (b). (3) Without a range the statement is
-false (for $d=1$ and normal $\mathsf v,\varepsilon$ the moment generating function of $\mathsf W$ is infinite beyond $\sqrt n$).
-(4) Only (R1), (R2), A4, \eqref{A4:eqP0} and the i.i.d.\ rows are used. The residual may depend on the candidates.
-(5) Part (c) can also be stated with the fixed radius $R=(\log n)^2$, outer radius $8R$, correction $48\mathsf b^3R/\sqrt n$
-and remainder $e^{-R^2}$; it is the same computation with other numbers, and either form serves in $\S\ref{A4:s2.4}$
-and $\S\ref{A4:s3.3}$.
-\end{remark}
 
 \AfourSub{1.4}{Lemma PR: sample projections through population-whitened scores}
 
@@ -366,53 +270,46 @@ Let $\delta\le\frac18$ and let $\mathcal E_3$ hold with this $\delta$ at the win
 $\mathsf A\subset\mathsf D\subseteq[p]$, $\abs{\mathsf D}\le q$, $J:=\mathsf D\setminus\mathsf A\ne\emptyset$
 ($\mathsf A=\emptyset$ allowed). Let $\mathsf W_{\mathsf A}$, $\mathsf W_{\mathsf D\mid\mathsf A}$ be the score sums of
 Lemma~\ref{A4:lemSC} for the blocks $u_{\mathsf A}$ and $u_{\mathsf D\mid\mathsf A}$ ($\mathsf W_\emptyset:=0$). Then
-\[\lVert(P_{\mathsf D}-P_{\mathsf A})e\rVert^2\le(1+5\delta)\big(\lVert\mathsf W_{\mathsf D\mid\mathsf A}\rVert+3\delta\lVert\mathsf W_{\mathsf A}\rVert+2\delta\sqrt n\abs{\bar\varepsilon}\big)^2,\qquad
-\lVert P_{\mathsf D}e\rVert^2\le(1+5\delta)\big(\lVert\mathsf W_{\mathsf D}\rVert+\delta\sqrt n\abs{\bar\varepsilon}\big)^2 .\]
+\[\norm{(P_{\mathsf D}-P_{\mathsf A})e}^2\le(1+5\delta)\big(\norm{\mathsf W_{\mathsf D\mid\mathsf A}}+3\delta\norm{\mathsf W_{\mathsf A}}+2\delta\sqrt n\abs{\bar\varepsilon}\big)^2,
+\qquad\norm{P_{\mathsf D}e}^2\le(1+5\delta)\big(\norm{\mathsf W_{\mathsf D}}+\delta\sqrt n\abs{\bar\varepsilon}\big)^2 .\]
 \end{lemma}
 \begin{proof}
-Let $\mathsf v=(u_{\mathsf A},u_{\mathsf D\mid\mathsf A})$, a whitened block in $\mathsf D$ of dimension $\abs{\mathsf D}$, and $\mathsf V$ the
-$n\times\abs{\mathsf D}$ matrix with rows $\mathsf v_i^\top$. $\mathsf v$ is an invertible linear image of $\zeta_{\mathsf D}$, so
-$\operatorname{col}(C\mathsf V)=\operatorname{col}(X_{\mathsf D})$, and its first $\abs{\mathsf A}$ columns span
-$\operatorname{col}(X_{\mathsf A})$. Since $X=UX_c$ and $U$ is an isometry onto $\mathbf 1^\perp$, $\lVert P_{\mathsf D}e\rVert^2$ is the
-squared length of the projection of $C\varepsilon$ onto $\operatorname{col}(C\mathsf V)$. With
-$\widehat G=n^{-1}\mathsf V^\top C\mathsf V$ and
-$\mathsf s:=n^{-1/2}\mathsf V^\top C\varepsilon=\mathsf W-\sqrt n\,\bar{\mathsf v}\bar\varepsilon$,
-$\mathsf W=(\mathsf W_{\mathsf A},\mathsf W_{\mathsf D\mid\mathsf A})$:
-$\lVert P_{\mathsf D}e\rVert^2=\mathsf s^\top\widehat G^{-1}\mathsf s$ and
-$\lVert P_{\mathsf A}e\rVert^2=\mathsf s_{\mathsf A}^\top\widehat G_{\mathsf A\mathsf A}^{-1}\mathsf s_{\mathsf A}$. The block-inverse identity gives
-\[\lVert(P_{\mathsf D}-P_{\mathsf A})e\rVert^2=\rho^\top\widehat G_{JJ\cdot\mathsf A}^{-1}\rho,\qquad\rho:=\mathsf s_J-\widehat G_{J\mathsf A}\widehat G_{\mathsf A\mathsf A}^{-1}\mathsf s_{\mathsf A} .\]
-By Lemma~\ref{A4:lemE3}(i), $\lVert\widehat G-I\rVert\le2\delta$ and $\lVert\bar{\mathsf v}\rVert\le\delta$. Hence
-$\lVert\widehat G_{J\mathsf A}\rVert\le2\delta$, $\widehat G_{\mathsf A\mathsf A}\succeq(1-2\delta)I$, and
-$\widehat G_{JJ\cdot\mathsf A}\succeq\lmin(\widehat G)I\succeq(1-2\delta)I$ (a Schur complement). So
-$\lVert\rho\rVert\le\lVert\mathsf s_J\rVert+\frac{2\delta}{1-2\delta}\lVert\mathsf s_{\mathsf A}\rVert\le\lVert\mathsf W_{\mathsf D\mid\mathsf A}\rVert+3\delta\lVert\mathsf W_{\mathsf A}\rVert+(1+3\delta)\delta\sqrt n\abs{\bar\varepsilon}$,
-and $(1-2\delta)^{-1}\le1+5\delta$. The second display is the case $\mathsf A=\emptyset$ with the block $u_{\mathsf D}$.
+Let $\mathsf v=(u_{\mathsf A},u_{\mathsf D\mid\mathsf A})$ and $\mathsf V$ the $n\times\abs{\mathsf D}$ matrix with rows $\mathsf v_i^\top$. As $\mathsf v$ is an
+invertible linear image of $\zeta_{\mathsf D}$, $\operatorname{col}(C\mathsf V)=\operatorname{col}(X_{\mathsf D})$ (the first $\abs{\mathsf A}$ columns
+give $\operatorname{col}(X_{\mathsf A})$), and $\norm{P_{\mathsf D}e}$ is the length of the projection of $C\varepsilon$ onto it
+($X=UX_c$, $U$ an isometry onto $\mathbf 1^\perp$). With $\widehat G=n^{-1}\mathsf V^\top C\mathsf V$ and
+$\mathsf s:=n^{-1/2}\mathsf V^\top C\varepsilon=\mathsf W-\sqrt n\bar{\mathsf v}\bar\varepsilon$, $\mathsf W=(\mathsf W_{\mathsf A},\mathsf W_{\mathsf D\mid\mathsf A})$:
+$\norm{P_{\mathsf D}e}^2=\mathsf s^\top\widehat G^{-1}\mathsf s$, $\norm{P_{\mathsf A}e}^2=\mathsf s_{\mathsf A}^\top\widehat G_{\mathsf A\mathsf A}^{-1}\mathsf s_{\mathsf A}$, and by the
+block-inverse identity $\norm{(P_{\mathsf D}-P_{\mathsf A})e}^2=\rho^\top\widehat G_{JJ\cdot\mathsf A}^{-1}\rho$,
+$\rho:=\mathsf s_J-\widehat G_{J\mathsf A}\widehat G_{\mathsf A\mathsf A}^{-1}\mathsf s_{\mathsf A}$. By Lemma~\ref{A4:lemE3}(i), $\norm{\widehat G-I}\le2\delta$ and
+$\norm{\bar{\mathsf v}}\le\delta$; so $\norm{\widehat G_{J\mathsf A}}\le2\delta$ and $\widehat G_{\mathsf A\mathsf A},\widehat G_{JJ\cdot\mathsf A}\succeq(1-2\delta)I$
+(Schur complement); so
+$\norm\rho\le\norm{\mathsf s_J}+\frac{2\delta}{1-2\delta}\norm{\mathsf s_{\mathsf A}}\le\norm{\mathsf W_{\mathsf D\mid\mathsf A}}+3\delta\norm{\mathsf W_{\mathsf A}}+(1+3\delta)\delta\sqrt n\abs{\bar\varepsilon}$
+and $(1-2\delta)^{-1}\le1+5\delta$. The second display is $\mathsf A=\emptyset$, where
+$\rho=\mathsf s=\mathsf W_{\mathsf D}-\sqrt n\,\bar u_{\mathsf D}\bar\varepsilon$ and $\norm{\bar u_{\mathsf D}}\le\delta$ give the coefficient $\delta$.
 \end{proof}
-The second term of $\rho$ can be nonzero when $\mathsf s_J=0$; this is why $\mathcal E_3$ alone does not give the step.
 
+% Unit c2g_s2: proof of Corollary 2G, \S2 (Part I(i)).  It also holds (D8) (in \S2.8) and (D9) (in \S2.6).
 \AfourPart{2}{Part I(i): the fitted density under the size-capped posterior}{}
 
-This section re-runs the in-sample core of the Gaussian-residual argument (the fitted-density lemma, its Hellinger
-assembly, and the assembly of the distribution-consistency theorem) for $\Piw$, with every noise step replaced
-\Aimp{lemma X \S\S2--7, DIST-1 D.2--D.4, assembly of Thm D \S6: the structure is followed here, every step is written out}.
-Assumptions: A9$''$, A10, A3--A6 (candidate form), (R1), (R2). $s_0=0$ is allowed.
+Assumptions: A9$''$, A10, A3--A6 (candidate form), (R1), (R2). $s_0=0$ is allowed. Throughout, $n\ge\max\{n_{\rm I},n_c\}$
+($\S\ref{A4:s0.3}$), with $n_{\rm I}$ of $\S\ref{A4:s2.2}$.
 
 \AfourSub{2.1}{Constants}
-All constants below depend only on $(s,A,c_\psi,\bar\kappa,K,\varkappa)$, and none depends on $c_w$ or $L$.
 \begin{itemize}
-\item $M_E=2\bar\kappa$, $M_C=16\bar\kappa/c_\psi$, $B=M_E+M_C$, $g_0=c_\psi/8$, $c_D=g_0/(1+g_0)$, $\rho_w:=2(M_E+1)/g_0$.
+\item $M_E=2\bar\kappa$, $M_C=16\bar\kappa/c_\psi$, $B=M_E+M_C$, $g_0=c_\psi/8$, $c_D=g_0/(1+g_0)$,
+$\rho_w:=2(M_E+1)/g_0$.
 \item $\vartheta:=\frac12-A(\varkappa-1)>0$ by (R2); $\lambda:=\frac12\big(\frac{2A}{2A+1}+\frac1\varkappa\big)$;
-  $\Gamma:=(4A+2)/\vartheta$; $C_j:=16\varkappa/\vartheta$.
+$\Gamma:=(4A+2)/\vartheta$; $C_j:=16\varkappa/\vartheta$.
 \item $C_N:=34+21A$; $C_d:=C_j+2$; $C_P:=C_N(C_d+1)$; $C_x:=C_N(C_d+2)/2$;
-  $\Lambda:=\max\{32C_x,8C_P,8B,48/\log2\}$; $C_Q:=C_P+2\sqrt{2C_x\Lambda}+\Lambda$; $\bar b:=0.04(M_E+1)$;
-  $C_\beta':=\bar b+1+C_Q+29K^2$; $C_v:=2(C_\beta'+6)$; $C_X:=\max\{4(2C_d+4+C_P+\Lambda),C_v\}$.
-\item $C_\star:=(C_X^2+K^2+C_X/2)^{1/2}$; $C_5:=16\cdot4^se^{\rho_w}$; $M_{0\star}:=\max\{16,(A+1)s,\log C_5\}$.
-\item \emph{Theorem constants:} $c_H:=1/(4C_\star^2)$, $M_0:=\max\{1,C_\star^2M_{0\star}\}$.
+$\Lambda:=\max\{32C_x,8C_P,8B,48/\log2\}$; $C_Q:=C_P+2\sqrt{2C_x\Lambda}+\Lambda$; $\bar b:=0.04(M_E+1)$;
+$C_\beta':=\bar b+1+C_Q+29K^2$; $C_v:=2(C_\beta'+6)$; $C_X:=\max\{4(2C_d+4+C_P+\Lambda),C_v\}$.
+\item $C_\star:=(C_X^2+K^2+C_X/2)^{1/2}$; $C_5:=16\cdot4^se^{\rho_w}$; $M_{0\star}:=\max\{16,(A+1)s,\log C_5\}$;
+$c_H:=1/(4C_\star^2)$, $M_0:=\max\{1,C_\star^2M_{0\star}\}$.
 \end{itemize}
-\emph{Two identities for $\lambda$.} $1-\lambda\varkappa=\vartheta/(2A+1)$ and $\frac\lambda2-A(1-\lambda)=\vartheta/(2\varkappa)$.
-(Indeed $1-\lambda\varkappa=\frac12(1-\frac{2A\varkappa}{2A+1})=\frac{1-2A(\varkappa-1)}{2(2A+1)}$, and
-$\lambda(A+\frac12)-A=\frac{2A+1}{4\varkappa}-\frac A2=\frac{1-2A(\varkappa-1)}{4\varkappa}$.) So
-$\lambda\in(\frac{2A}{2A+1},\frac1\varkappa)$, and this interval is nonempty exactly when $\varkappa<1+\frac1{2A}$. At
-$\varkappa=1$: $\lambda=\frac{4A+1}{4A+2}$, $\Gamma=8A+4$, $C_j=32$.
+\emph{Two identities for $\lambda$.} $1-\lambda\varkappa=\frac12(1-\frac{2A\varkappa}{2A+1})=\frac\vartheta{2A+1}$
+and $\frac\lambda2-A(1-\lambda)=\frac{2A+1}{4\varkappa}-\frac A2=\frac\vartheta{2\varkappa}$, since
+$2A+1-2A\varkappa=2\vartheta$. Also $\lambda\le\lambda\varkappa<1$, as $\varkappa\ge1$.
 
 \AfourSub{2.2}{Level, small sequences, and the threshold $n_{\rm I}$}
 Throughout $\S2$, $t$ is a real number with
@@ -422,373 +319,375 @@ M_{0\star}\log n\le t\le(\log n)^2 .
 Then $t\ge16$, $\log n\le t$, $s\log n\le t$, $(s_0+1)\log n\le2t$ and $n^{(A+1)s_0}\le e^t$. Define
 \begin{itemize}
 \item $j_1:=\lceil C_jt/\log n\rceil$, $d_t:=s_0+j_1$;
-\item $\delta_n:=51L^2\sqrt{\{q\log(9p)+(\log n)^2+3\}/n}$ (so $\delta_n(q,t)\le\delta_n$ on \eqref{A4:eq2.1});
+\item $\delta_n:=51L^2\sqrt{\{q\log(9n^A)+(\log n)^2+3\}/n}$, so that $\delta_n(q,t)\le\delta_n$
+(Lemma~\ref{A4:lemE3}) for all $2\le p\le n^A$, $1\le t\le(\log n)^2$;
 \item $C_R:=\{48[(c_w+s)(A+2)+1]\}^{1/2}$ and $\bar\varkappa_n:=\varkappa+24\mathsf b^3C_R\log n/\sqrt n$;
 \item $\varepsilon_1:=44K^2\sqrt{t/n}$; $\varepsilon_2:=\varepsilon_1+1.5\,C_N(q\log n+t)/n$;
-  $1+\varepsilon_3:=(n+0.02)/(N(1-\varepsilon_2))$;
+$1+\varepsilon_3:=(n+0.02)/(N(1-\varepsilon_2))$;
 \item $\Delta_n:=\delta_n(3C_R+3K)\log n$; $\omega_n:=2(2C_R\log n\,\Delta_n+\Delta_n^2)$;
 \item $\lambda_2:=\lambda(1+\varepsilon_3)(1+5\delta_n)$.
 \end{itemize}
-With $p\le n^A$ and $q\le(c_w+s)\log n$, each of $\delta_n\log n$, $(\bar\varkappa_n-\varkappa)\log n$, $\varepsilon_2$ (at
-$t=(\log n)^2$), $\varepsilon_3$, $\Delta_n\log n$, $\omega_n$ tends to $0$, at a rate that depends on the constants of
-$\S\ref{A4:s2.1}$, on $L$ and on $c_w$. \textbf{$n_{\rm I}$} is the least integer such that the following hold.
-
-\emph{For every $n\ge n_{\rm I}$ (these three do not refer to \eqref{A4:eq2.1}):}
+\textbf{$n_{\rm I}$} is the least integer such that (a)--(c) hold for every $n\ge n_{\rm I}$, and (d)--(f) for every
+$n\ge n_{\rm I}$ and every $t$ in \eqref{A4:eq2.1}. Brackets: where each is used (E3, SC, PR: the lemmas of $\S1$).
 \begin{itemize}
-\item (a) $n\ge\max\{e^8,2s\}$; $c_w\log n\ge s$ (so that $\mbar$ of the setting, hence $\Piw$, is defined); $q\ge1$ and $s\le q$;
-\item (b) $\delta_n\le\frac18$, $\delta_nK\le1$, and $640K^4(\log n)^2\le n$;
-\item (c) $C_R\log n\le\sqrt n/(6\mathsf b^3)$ and $\bar\varkappa_n\le2$.
+\item (a) $n\ge\max\{e^8,2s\}$ [\Ar{E0}]; $c_w\log n\ge s$ [$\mbar$, $\Piw$ defined]; $q\ge1$ and $s\le q$ [E3;
+\Ar{E0}];
+\item (b) $\delta_n\le\frac18$ [E3; PR]; $\delta_nK\le1$ [\Ar{N2p}]; $640K^4(\log n)^2\le n$ [\Ar{N1p}];
+\item (c) $C_R\log n\le\sqrt n/(6\mathsf b^3)$ [radius in SC(b), (c)]; $\bar\varkappa_n\le2$ [\Ar{N2p}, \Ar{E5p}];
+\item (d) $\varepsilon_1+6C_Nt/N\le\frac12$ [\Ar{E2p}]; $\varepsilon_2\le\frac12$ [\Ar{E3p}]; $\bar b+B+N(1+\varepsilon_1)\le2N$,
+$t\le8n/\Lambda$ [\S2.5]; $C_v\sqrt{t/n}\le1$ [\S2.6];
+\item (e) $\lambda_2\le1$, $\lambda_2\bar\varkappa_n\le1-\vartheta/(4A+2)$, and
+$(1+\varepsilon_3)(\rho_w+\omega_n)\le2\rho_w$ [\S2.4, Step~2];
+\item (f) $e^s(\Gamma/c_D)^{1/2}\le n^{\vartheta/(4\varkappa)}$ and $n^{\vartheta/(4\varkappa)}\ge2$ [\S2.4,
+Step~3].
 \end{itemize}
-\emph{For every $n\ge n_{\rm I}$ and every $t$ in \eqref{A4:eq2.1}:}
-\begin{itemize}
-\item (d) $\varepsilon_1+6C_Nt/N\le\frac12$; $\varepsilon_2\le\frac12$; $\bar b+B+N(1+\varepsilon_1)\le2N$; $t\le8n/\Lambda$; $C_v\sqrt{t/n}\le1$;
-\item (e) $\lambda_2\le1$, $\lambda_2\bar\varkappa_n\le1-\vartheta/(4A+2)$, and $(1+\varepsilon_3)(\rho_w+\omega_n)\le2\rho_w$;
-\item (f) $e^s(\Gamma/c_D)^{1/2}\le n^{\vartheta/(4\varkappa)}$ and $n^{\vartheta/(4\varkappa)}\ge2$.
-\end{itemize}
-Conditions (a)--(c) are used at every $n\ge n_{\rm I}$ and for every $1\le t\le(\log n)^2$ (Lemma~\ref{A4:lem2.1}, and $\S3$ at
-$t=\log n$). For $\log n<M_{0\star}$ the interval \eqref{A4:eq2.1} is empty and (d)--(f) impose nothing at that $n$; they are
-used only with $t$ in \eqref{A4:eq2.1}. Each condition holds for all large $n$ ((e) because
-$\lambda\le\lambda\varkappa=1-\vartheta/(2A+1)<1$ and $\lambda_2\bar\varkappa_n\to\lambda\varkappa$). $n_{\rm I}$ depends on the
-constants of $\S\ref{A4:s2.1}$, on $L$ and on $c_w$; through (a), $n_{\rm I}\ge e^{s/c_w}$. In addition $n\ge n_c$ at
-$c=c_w+s$ is required ($\S\ref{A4:s0.3}$).
+$n_{\rm I}$ is finite: as $q\le(c_w+s)\log n$, each of $\delta_n\log n$, $(\bar\varkappa_n-\varkappa)\log n$,
+$\varepsilon_2$ (at $t=(\log n)^2$), $\varepsilon_3$, $\omega_n$ tends to $0$, and $\lambda\le\lambda\varkappa<1$.
+It depends on the constants of $\S\ref{A4:s2.1}$, $L$ and $c_w$; by (a), $n_{\rm I}\ge e^{s/c_w}$.
 
 \AfourSub{2.3}{The good event}
 For $1\le d\le q$ put $x_d:=d(\log p+1)+t$. Let $\mathcal E_t$ be the intersection of:
 \begin{itemize}
 \item[\textup{(D)}]\AfourLab{Dev}{(D)} $\mathcal E_3(q,t)$ of Lemma~\ref{A4:lemE3};
-\item[\textup{(N1$'$)}]\AfourLab{N1p}{(N1$'$)} $\abs{\sum_i\varepsilon_i^2-n}\le\sqrt{640K^4nt}$ and $n\bar\varepsilon^2\le2K^2t$;
-\item[\textup{(S)}]\AfourLab{S}{(S)} $\lVert\mathsf W_T\rVert^2\le\bar\varkappa_n(2d+3x_d)$ for every $T\subseteq[p]$ with $1\le\abs T=d\le q$; and
-  $\lVert\mathsf W_{S_0\cup J\mid S_0}\rVert^2\le\bar\varkappa_n(2j+3x_j)$ for every $J\subseteq[p]\setminus S_0$ with
-  $1\le\abs J=j\le\min(\mbar,p-s_0)$.
+\item[\textup{(N1$'$)}]\AfourLab{N1p}{(N1$'$)} $\abs{\sum_i\varepsilon_i^2-n}\le\sqrt{640K^4nt}$ and
+$n\bar\varepsilon^2\le2K^2t$;
+\item[\textup{(S)}]\AfourLab{S}{(S)} $\norm{\mathsf W_T}^2\le\bar\varkappa_n(2d+3x_d)$ for every $T\subseteq[p]$
+with $1\le\abs T=d\le q$; and $\norm{\mathsf W_{S_0\cup J\mid S_0}}^2\le\bar\varkappa_n(2j+3x_j)$ for every
+$J\subseteq[p]\setminus S_0$ with $1\le\abs J=j\le\min(\mbar,p-s_0)$.
 \end{itemize}
 
 \begin{lemma}\label{A4:lem2.1}
-For $n\ge\max\{n_{\rm I},n_c\}$ and $1\le t\le(\log n)^2$: $\P(\mathcal E_t^c)\le9e^{-t}$. (The lower end of
-\eqref{A4:eq2.1} is not used here: conditions (a)--(c) of $\S\ref{A4:s2.2}$ hold at every $n\ge n_{\rm I}$ and do not refer to
-\eqref{A4:eq2.1}. $\S3$ uses this lemma at $t=\log n$.)
+For $1\le t\le(\log n)^2$: $\P(\mathcal E_t^c)\le9e^{-t}$.
 \end{lemma}
 \begin{proof}
-(D): Lemma~\ref{A4:lemE3}, $e^{-t}$ (its hypothesis $\delta_n(q,t)\le\frac18$ is (b)). (N1$'$): Lemma~\ref{A4:lemB}(b) for
-$\varepsilon$ with $c=K$ and $\tau=\sqrt{640K^4t/n}\le1$, and Lemma~\ref{A4:lemB}(c) with $\tau=K\sqrt{2t/n}$: $4e^{-t}$.
-(S): fix a block of dimension $d\le q$ and apply Lemma~\ref{A4:lemSC}(b) with $x=x_d$. Its radius has
-$R_0^2\le48(d+x_d)\le48[q(A\log n+2)+(\log n)^2]\le C_R^2(\log n)^2$, so its hypothesis is (c), and
-$\varkappa(R_0)\le\bar\varkappa_n$. With Remark~\ref{A4:remSC}(1) the failure probability is at most $3e^{-x_d}$.
-There are at most $p^d$ sets of size $d$ in each family, so the union bound gives
+\Ar{Dev}: Lemma~\ref{A4:lemE3}, whose hypothesis $\delta_n(q,t)\le\frac18$ is (b): $e^{-t}$. \Ar{N1p}:
+Lemma~\ref{A4:lemB}(b) for $\varepsilon$ ($c=K$, by \eqref{A4:eqP0} and (R1)) with $\tau=\sqrt{640K^4t/n}\le1$ (b),
+and Lemma~\ref{A4:lemB}(c) with $\tau=K\sqrt{2t/n}$: $4e^{-t}$. \Ar{S}: a block of dimension $d$ of either family
+lies in a set of at most $q$ candidates ($\S\ref{A4:s0.3}$). Lemma~\ref{A4:lemSC}(b) with $x=x_d$ has, as
+$\varkappa<\frac32$ and $p\le n^A$, the radius
+\[R_0^2=16\varkappa(2d+x_d)\le48(d+x_d)\le48[q(A\log n+2)+(\log n)^2]\le C_R^2(\log n)^2,\]
+so its hypothesis is (c), and $\varkappa(R_0)\le\bar\varkappa_n$. As $d+2\sqrt{dx}+2x\le2d+3x$, the block fails with
+probability at most $3e^{-x_d}$. Each family has at most $p^d$ blocks of dimension $d$:
 $2\sum_{d\ge1}p^d\cdot3e^{-d\log p-d-t}\le\frac6{e-1}e^{-t}\le4e^{-t}$.
 \end{proof}
 
 \begin{lemma}[Consequences]\label{A4:lem2.2}
-Let $n\ge\max\{n_{\rm I},n_c\}$ and $t$ in \eqref{A4:eq2.1}. On $\mathcal E_t$ the following hold. Items \Ar{E0}, \Ar{E1p}, \Ar{N2p},
-\Ar{N3p} and \Ar{E5p} need only $1\le t\le(\log n)^2$.
+Let $t$ be in \eqref{A4:eq2.1}. On $\mathcal E_t$ the following hold; \Ar{E0}, \Ar{E1p}, \Ar{N2p}, \Ar{N3p},
+\Ar{E5p} and the first clause of \Ar{E3p} need only $1\le t\le(\log n)^2$.
 \begin{itemize}
-\item[\textup{(E0)}]\AfourLab{E0}{(E0)} $\pret=p\ge2$, $S_0\in\Om^w$, and \Ar{WF}, \Ar{DG}, \Ar{E}, \Ar{C} of $\S\ref{A4:s1.2}$ hold;
-\item[\textup{(E1$'$)}]\AfourLab{E1p}{(E1$'$)} $\abs{\lVert e\rVert^2-N}\le29K^2\sqrt{nt}\le N\varepsilon_1$, and $\bar\varepsilon^2\le2K^2t/n$;
-\item[\textup{(N2$'$)}]\AfourLab{N2p}{(N2$'$)} $\lVert P_Te\rVert^2\le C_N(\abs T\log n+t)$ for every $T$ with $1\le\abs T\le q$;
-\item[\textup{(N3$'$)}]\AfourLab{N3p}{(N3$'$)} $\abs{e^\top(I-M_S)\mu_c}\le\lVert P_{S\cup S_0}e\rVert\sqrt{\mathsf L_S}$ for every $S$ with
-  $\abs{S\cup S_0}\le q$;
-\item[\textup{(E2$'$)}]\AfourLab{E2p}{(E2$'$)} $\frac12\le s_y^2\le2(M_E+1)$; so $y$ is not constant and $0<2b\le\bar b$;
-\item[\textup{(E3$'$)}]\AfourLab{E3p}{(E3$'$)} $Q_S\ge N(1-\varepsilon_2)>0$ for every $S\supseteq S_0$ with $\abs S\le q$; hence
-  $\nu/Q_S\le(1+\varepsilon_3)/2$;
-\item[\textup{(E4$'$)}]\AfourLab{E4p}{(E4$'$)} for $S\in\Om^w$ with $\abs S\le d_t$: $\lVert P_Se\rVert^2\le C_Pt$ and
-  $\abs{e^\top(I-M_S)\mu_c}\le\sqrt{2C_xt\,\mathsf L_S}$;
-\item[\textup{(E5$'$)}]\AfourLab{E5p}{(E5$'$)} for every $J$ as in \Ar{S}, with $\chi^2_J:=\lVert(P_{S_0\cup J}-P_{S_0})e\rVert^2$:
-  $\chi^2_J\le(1+5\delta_n)\lVert\mathsf W_{S_0\cup J\mid S_0}\rVert^2+\omega_n$.
+\item[\textup{(E0)}]\AfourLab{E0}{(E0)} $\pret=p\ge2$, $S_0\in\Om^w$, and \Ar{WF}, \Ar{DG}, \Ar{E}, \Ar{C} of
+$\S\ref{A4:s1.2}$ hold;
+\item[\textup{(E1$'$)}]\AfourLab{E1p}{(E1$'$)} $\abs{\norm{e}^2-N}\le29K^2\sqrt{nt}\le N\varepsilon_1$, and
+$\bar\varepsilon^2\le2K^2t/n$;
+\item[\textup{(N2$'$)}]\AfourLab{N2p}{(N2$'$)} $\norm{P_Te}^2\le C_N(\abs T\log n+t)$ for every $T$ with $1\le\abs T\le q$;
+\item[\textup{(N3$'$)}]\AfourLab{N3p}{(N3$'$)} $\abs{e^\top(I-M_S)\mu_c}\le\norm{P_{S\cup S_0}e}\sqrt{\mathsf L_S}$
+for every $S$ with $\abs{S\cup S_0}\le q$;
+\item[\textup{(E2$'$)}]\AfourLab{E2p}{(E2$'$)} $\frac12\le s_y^2\le2(M_E+1)$; so $y$ is not constant and
+$0<2b\le\bar b$;
+\item[\textup{(E3$'$)}]\AfourLab{E3p}{(E3$'$)} $Q_S\ge N(1-\varepsilon_2)$ for every $S\supseteq S_0$ with $\abs S\le q$;
+for $t$ in \eqref{A4:eq2.1} this is positive, and $\nu/Q_S\le(1+\varepsilon_3)/2$;
+\item[\textup{(E4$'$)}]\AfourLab{E4p}{(E4$'$)} for $S\in\Om^w$ with $\abs S\le d_t$: $\norm{P_Se}^2\le C_Pt$ and
+$\abs{e^\top(I-M_S)\mu_c}\le\sqrt{2C_xt\,\mathsf L_S}$;
+\item[\textup{(E5$'$)}]\AfourLab{E5p}{(E5$'$)} for every $J$ as in \Ar{S}, with $\chi^2_J:=\norm{(P_{S_0\cup J}-P_{S_0})e}^2$:
+$\chi^2_J\le(1+5\delta_n)\norm{\mathsf W_{S_0\cup J\mid S_0}}^2+\omega_n$.
 \end{itemize}
 \end{lemma}
 \begin{proof}
-(E0): $\S\ref{A4:s1.2}$ with A5 at the window, and $\S\ref{A4:s0.2}$. (E1$'$): by \eqref{A4:eq0.1} and \Ar{N1p},
-$\abs{\lVert e\rVert^2-N}\le25.3K^2\sqrt{nt}+2K^2t+1\le29K^2\sqrt{nt}$ ($t\le\sqrt{nt}$), and $n/N\le1.5$.
-(N2$'$): Lemma~\ref{A4:lemPR}, \Ar{S} and \Ar{N1p}, with $\delta_n^2\cdot2K^2t\le2t$ by (b) and $\bar\varkappa_n\le2$:
-$\lVert P_Te\rVert^2\le1.7\cdot2\{\bar\varkappa_n(2d+3x_d)+2t\}\le3.4\{10d+6Ad\log n+8t\}\le C_N(d\log n+t)$.
-(N3$'$): $\mu_c\in\operatorname{col}(X_{c,S_0})$ and $M_S$ maps into $\operatorname{col}(X_{c,S})$, so
-$(I-M_S)\mu_c\in\operatorname{col}(X_{c,S\cup S_0})$ and $e^\top(I-M_S)\mu_c=(P_{S\cup S_0}e)^\top(I-M_S)\mu_c$; and
-$\lVert(I-M_S)\mu_c\rVert^2\le\mathsf L_S$ because $0\preceq I-M_S\preceq I$.
-(E2$'$): $Ns_y^2=\lVert\mu\rVert^2+2\mu_c^\top e+\lVert e\rVert^2$, and by \Ar{N3p} at $S=\emptyset$ and \Ar{N2p},
-$2\abs{\mu_c^\top e}\le2\lVert\mu\rVert\sqrt{C_N(s_0\log n+t)}\le2\lVert\mu\rVert\sqrt{2C_Nt}$ (zero if $s_0=0$).
-With $2\lVert\mu\rVert\sqrt{2C_Nt}\le\lVert\mu\rVert^2+2C_Nt$: $Ns_y^2\ge N(1-\varepsilon_1-2C_Nt/N)\ge N/2$. With
-$2\lVert\mu\rVert\sqrt{2C_Nt}\le\lVert\mu\rVert^2/3+6C_Nt$ and $\lVert\mu\rVert^2/N\le1.5M_E$:
-$s_y^2\le2M_E+1+\varepsilon_1+6C_Nt/N\le2M_E+2$. Both by (d).
-(E3$'$): by \Ar{D1}, $Q_S\ge\lVert(I-P_S)y_c\rVert^2=\lVert e\rVert^2-\lVert P_Se\rVert^2\ge N(1-\varepsilon_1)-C_N(q\log n+t)\ge N(1-\varepsilon_2)$.
-(E4$'$): $\abs S\log n\le(s_0+1)\log n+C_jt\le C_dt$ and $\abs{S\cup S_0}\log n\le(C_d+1)t$, with
-$\abs{S\cup S_0}\le\mbar+s_0\le q$; apply \Ar{N2p} and \Ar{N3p}.
-(E5$'$): Lemma~\ref{A4:lemPR} with $(\mathsf A,\mathsf D)=(S_0,S_0\cup J)$. By \Ar{S}, $\lVert\mathsf W_{S_0\cup J\mid S_0}\rVert\le C_R\log n$ and
-$\lVert\mathsf W_{S_0}\rVert\le C_R\log n$ (both squared radii are at most
-$2(2q+3q(A\log n+1)+3(\log n)^2)\le C_R^2(\log n)^2$); by \Ar{N1p}, $2\delta_n\sqrt n\abs{\bar\varepsilon}\le2\delta_nK\sqrt{2t}\le3\delta_nK\log n$.
-So the additive term of Lemma~\ref{A4:lemPR} is at most $\Delta_n$, and
-$(1+5\delta_n)(\lVert\mathsf W\rVert+\Delta_n)^2\le(1+5\delta_n)\lVert\mathsf W\rVert^2+2(2C_R\log n\,\Delta_n+\Delta_n^2)$.
+Lemma~\ref{A4:lemPR} is used with $\delta=\delta_n$: $\delta_n(q,t)\le\delta_n\le\frac18$ by (b). \Ar{E0}:
+$\S\ref{A4:s1.2}$, as $s_0\le q$ by (a); and $\S\ref{A4:s0.2}$, as $n\ge2s$ by (a). \Ar{E1p}: by \eqref{A4:eq0.1}
+and \Ar{N1p}, $\abs{\norm{e}^2-N}\le25.3K^2\sqrt{nt}+2K^2t+1\le29K^2\sqrt{nt}$ ($t\le\sqrt{nt}$,
+$1\le1.7K^2\sqrt{nt}$), and $29n\le44N$. \Ar{N2p}: Lemma~\ref{A4:lemPR} with $\mathsf D=T$, $\abs T=d$, then \Ar{S},
+\Ar{N1p}, $1+5\delta_n\le1.7$, $\delta_n^2\cdot2K^2t\le2t$ by (b), $\bar\varkappa_n\le2$ by (c), and $p\le n^A$:
+$\norm{P_Te}^2\le1.7\cdot2\{\bar\varkappa_n(2d+3x_d)+2t\}\le3.4\{10d+6Ad\log n+8t\}\le C_N(d\log n+t)$. \Ar{N3p}:
+$\mu_c\in\operatorname{col}(X_{c,S_0})$ and $M_S$ maps into $\operatorname{col}(X_{c,S})$, so
+$e^\top(I-M_S)\mu_c=(P_{S\cup S_0}e)^\top(I-M_S)\mu_c$; and $\norm{(I-M_S)\mu_c}^2\le\mathsf L_S$ because $0\preceq I-M_S\preceq I$
+\Ar{D1}. \Ar{E2p}: $Ns_y^2=\norm{\mu}^2+2\mu_c^\top e+\norm{e}^2$, and by \Ar{N3p} at $S=\emptyset$ and \Ar{N2p} at
+$T=S_0$, $2\abs{\mu_c^\top e}\le2\norm{\mu}\sqrt{C_N(s_0\log n+t)}\le\mathsf m:=2\norm{\mu}\sqrt{2C_Nt}$ (as
+$s_0\log n\le t$; zero if $s_0=0$). With $\mathsf m\le\norm{\mu}^2+2C_Nt$ and \Ar{E1p}: $Ns_y^2\ge N(1-\varepsilon_1-2C_Nt/N)\ge N/2$.
+With $\mathsf m\le\norm{\mu}^2/3+6C_Nt$ and $\norm{\mu}^2/N\le1.5M_E$ \Ar{E}:
+$s_y^2\le2M_E+1+\varepsilon_1+6C_Nt/N\le2M_E+2$. Both by (d); and $2b=0.02\,s_y^2$. \Ar{E3p}: by \Ar{D1},
+\eqref{A4:eq0.1}, \Ar{E1p} and \Ar{N2p}, $Q_S\ge\norm{(I-P_S)y_c}^2=\norm{e}^2-\norm{P_Se}^2\ge N(1-\varepsilon_1)-C_N(q\log n+t)\ge N(1-\varepsilon_2)$,
+as $n\le1.5N$; in \eqref{A4:eq2.1}, $\varepsilon_2\le\frac12$ by (d), and $2\nu=n+0.02$. \Ar{E4p}: $\abs S\log n\le(s_0+1)\log n+C_jt\le C_dt$
+and $\abs{S\cup S_0}\log n\le(C_d+1)t$, with $\abs{S\cup S_0}\le\mbar+s_0\le q$; apply \Ar{N2p} and \Ar{N3p}.
+\Ar{E5p}: Lemma~\ref{A4:lemPR} with $(\mathsf A,\mathsf D)=(S_0,S_0\cup J)$. By \Ar{S} and (c), $\norm{\mathsf W_{S_0\cup J\mid S_0}}^2$
+and $\norm{\mathsf W_{S_0}}^2$ are at most $2(2q+3q(A\log n+1)+3(\log n)^2)\le C_R^2(\log n)^2$; by \Ar{N1p},
+$2\delta_n\sqrt n\abs{\bar\varepsilon}\le2\delta_nK\sqrt{2t}\le3\delta_nK\log n$. So the additive term of
+Lemma~\ref{A4:lemPR} is at most $\Delta_n$, and $(1+5\delta_n)(\norm{\mathsf W}+\Delta_n)^2\le(1+5\delta_n)\norm{\mathsf W}^2+2(2C_R\log n\,\Delta_n+\Delta_n^2)$.
 \end{proof}
 
 \AfourSub{2.4}{Sizes in $(d_t,\mbar]$: a fractional moment without Gaussianity}
-For $J\subseteq[p]\setminus S_0$ with $1\le\abs J=j\le\min(\mbar,p-s_0)$ put $S_J:=S_0\cup J$,
-$\mathrm{BF}_J:=\ell(S_J)/\ell(S_0)$, and $\mathsf W_J:=\mathsf W_{S_J\mid S_0}\in\R^j$.
+For $J$ as in \Ar{S}, $\abs J=j$, put $S_J:=S_0\cup J$, $\mathrm{BF}_J:=\ell(S_J)/\ell(S_0)$, and $\mathsf W_J:=\mathsf W_{S_J\mid S_0}\in\R^j$;
+$\abs{S_J}\le q$ ($\S\ref{A4:s0.3}$).
 
-\emph{Step 1 (pointwise, on $\mathcal E_t$).} By $\S\ref{A4:s0.2}$,
+\emph{Step 1 (on $\mathcal E_t$).} By $\S\ref{A4:s0.2}$,
 $\mathrm{BF}_J=\frac{w(s_0+j)}{w(s_0)}(D_{S_0}/D_{S_J})^{1/2}\{(2b+Q_{S_0})/(2b+Q_{S_J})\}^\nu$. Since $Q_{S_0}\ge Q_{S_J}>0$
-(\Ar{D1}, \Ar{E3p}) and $b>0$, the last ratio is at most $Q_{S_0}/Q_{S_J}$; with $(1+\xi)^\nu\le e^{\nu\xi}$,
-\[\mathrm{BF}_J\le\frac{w(s_0+j)}{w(s_0)}\Big(\frac{D_{S_0}}{D_{S_J}}\Big)^{1/2}\exp\Big\{\frac{\nu}{Q_{S_J}}(Q_{S_0}-Q_{S_J})\Big\}.\]
-By \Ar{DG}, $(D_{S_0}/D_{S_J})^{1/2}\le[c_D(n+1)]^{-j/2}$. By \Ar{D10} with $g=g_0$ (\Ar{WF}) and \Ar{E2p},
+(\Ar{D1}, \Ar{E3p}) and $b>0$, the last ratio is at most $Q_{S_0}/Q_{S_J}$, and
+$(Q_{S_0}/Q_{S_J})^\nu\le\exp\{\frac\nu{Q_{S_J}}(Q_{S_0}-Q_{S_J})\}$. By \Ar{DG},
+$(D_{S_0}/D_{S_J})^{1/2}\le[c_D(n+1)]^{-j/2}$. By \Ar{D10} with $g=g_0$ (\Ar{WF}) and \Ar{E2p},
 $Q_{S_0}-Q_{S_J}\le\chi^2_J+\frac{n}{(n+1)^2g_0}\cdot2N(M_E+1)\le\chi^2_J+\rho_w$. By \Ar{E3p} and \Ar{E5p},
-\[\mathrm{BF}_J\le\frac{w(s_0+j)}{w(s_0)}[c_D(n+1)]^{-j/2}\exp\Big\{\frac{1+\varepsilon_3}2(\rho_w+\omega_n)\Big\}\exp\Big\{\frac{(1+\varepsilon_3)(1+5\delta_n)}2\lVert\mathsf W_J\rVert^2\Big\}.\]
-(The weak floor on $S_0$ gives the constant $\rho_w$ directly.)
+\[\mathrm{BF}_J\le\frac{w(s_0+j)}{w(s_0)}[c_D(n+1)]^{-j/2}\exp\Big\{\frac{1+\varepsilon_3}2(\rho_w+\omega_n)\Big\}\exp\Big\{\frac{(1+\varepsilon_3)(1+5\delta_n)}2\norm{\mathsf W_J}^2\Big\}.\]
 
-\emph{Step 2 ($\lambda$-th moment).} On $\mathcal E_t$, $\lVert\mathsf W_J\rVert\le R_{0,j}:=\{\bar\varkappa_n(2j+3x_j)\}^{1/2}\le C_R\log n$.
-Lemma~\ref{A4:lemSC}(c) applies with radius $R_{0,j}$ and power $\lambda_2$: $R_{0,j}^2\ge4j$; $R_{0,j}\le\sqrt n/(16\mathsf b)$ by (c);
-$\varkappa(R_{0,j})\le\bar\varkappa_n$; and $\lambda_2\le1$, $\lambda_2\bar\varkappa_n\le1-\vartheta/(4A+2)$ by (e). With
-$\lambda\le1$, (e) and $1-\lambda_2\bar\varkappa_n\ge1/\Gamma$:
+\emph{Step 2 ($\lambda$-th moment).} On $\mathcal E_t$, $\norm{\mathsf W_J}\le R_{0,j}:=\{\bar\varkappa_n(2j+3x_j)\}^{1/2}\le C_R\log n$.
+Lemma~\ref{A4:lemSC}(c) applies with radius $R_{0,j}$ and power $\lambda_2$: $R_{0,j}^2\ge4j$; $R_{0,j}\le\sqrt n/(16\mathsf b)$
+by (c); $\varkappa(R_{0,j})\le\bar\varkappa_n$; and $\lambda_2\le1$, $\lambda_2\bar\varkappa_n\le1-\vartheta/(4A+2)$
+by (e). With $\lambda\le1$, (e) and $1-\lambda_2\bar\varkappa_n\ge1/\Gamma$:
 \[\E\big[\mathbf 1_{\mathcal E_t}\mathrm{BF}_J^\lambda\big]\le\Big[\frac{w(s_0+j)}{w(s_0)}\Big]^\lambda[c_D(n+1)]^{-\lambda j/2}e^{\rho_w}\big(\Gamma^{j/2}+1\big)
 \le2e^{\rho_w}\Big[\frac{w(s_0+j)}{w(s_0)}\Big]^\lambda c_D^{-j/2}n^{-\lambda j/2}\Gamma^{j/2}.\]
-The expectation is over the joint law of the i.i.d.\ rows. Nothing is conditioned on, and the design-dependent factors
-were bounded pointwise first.
 
 \emph{Step 3 (sum over $\abs J=j$).} By \Ar{D3} and $p\le n^A$,
 $\binom{p-s_0}j[\frac{w(s_0+j)}{w(s_0)}]^\lambda=[\binom{p-s_0}j\frac{w(s_0+j)}{w(s_0)}]^\lambda\binom{p-s_0}j^{1-\lambda}\le2(j+1)^{s_0}n^{Aj(1-\lambda)}$.
-Hence, with the second identity of $\S\ref{A4:s2.1}$,
+By the second identity of $\S\ref{A4:s2.1}$,
 \[T_j:=\sum_{\abs J=j}\E\big[\mathbf 1_{\mathcal E_t}\mathrm{BF}_J^\lambda\big]\le4e^{\rho_w}(j+1)^{s_0}\tilde q^{\,j},\qquad
 \tilde q:=(\Gamma/c_D)^{1/2}n^{A(1-\lambda)-\lambda/2}=(\Gamma/c_D)^{1/2}n^{-\vartheta/(2\varkappa)} .\]
-By (f), $e^{s_0}\tilde q\le n^{-\vartheta/(4\varkappa)}\le\frac12$. For $j=j_1+1+i$ with $i\ge0$:
-$(j+1)^{s_0}\le\{(j_1+2)(1+i)\}^{s_0}\le e^{s_0(j_1+1)}e^{s_0i}$, so
-$(j+1)^{s_0}\tilde q^{\,j}\le(e^{s_0}\tilde q)^{j_1+1}(e^{s_0}\tilde q)^i$. Summing over $i$ with $e^{s_0}\tilde q\le\frac12$,
+By (f), $e^{s_0}\tilde q\le n^{-\vartheta/(4\varkappa)}\le\frac12$. For $j=j_1+1+i$, $i\ge0$:
+$(j+1)^{s_0}\le\{(j_1+2)(1+i)\}^{s_0}\le e^{s_0(j_1+1)}e^{s_0i}$, so $(j+1)^{s_0}\tilde q^{\,j}\le(e^{s_0}\tilde q)^{j_1+1}(e^{s_0}\tilde q)^i$,
+and
 \[\sum_{j>j_1}(j+1)^{s_0}\tilde q^{\,j}\le2(e^{s_0}\tilde q)^{j_1+1}\le2n^{-\vartheta(j_1+1)/(4\varkappa)}\le2e^{-4t},\]
 because $j_1+1\ge C_jt/\log n$ and $C_j\vartheta/(4\varkappa)=4$.
 
-\emph{Step 4 (non-supersets through $S\cup S_0$; deterministic).} Let $S\in\Om^w$ with $d_t<\abs S$ and $S\not\supseteq S_0$,
-$J'=S\setminus S_0$, $S'=S\cup S_0=S_{J'}$. Then $j_1<\abs{J'}\le\min(\mbar,p-s_0)$ and, by \Ar{D11},
-$\ell(S)/\ell(S')\le(2p)^{s_0}(n+1)^{s_0/2}$. Each $S'$ arises from fewer than $2^{s_0}$ such $S$. With \eqref{A4:eq0.2}, for every
-data set in the domain,
-\[\pi^w(\abs S>d_t)\le A_nV,\qquad V:=\sum_{J:\ j_1<\abs J\le\min(\mbar,p-s_0)}\mathrm{BF}_J,\qquad
+\emph{Step 4 (non-supersets).} Let $S\in\Om^w$ with $d_t<\abs S$ and $S\not\supseteq S_0$, $J'=S\setminus S_0$,
+$S'=S\cup S_0=S_{J'}$. Then $j_1<\abs{J'}\le\min(\mbar,p-s_0)$ and, by \Ar{D11},
+$\ell(S)/\ell(S')\le(2p)^{s_0}(n+1)^{s_0/2}$. Each $S'$ arises from fewer than $2^{s_0}$ such $S$. With
+\eqref{A4:eq0.2},
+\[\pi^w(\abs S>d_t)\le A_nV,\quad V:=\sum_{J:\ j_1<\abs J\le\min(\mbar,p-s_0)}\mathrm{BF}_J,\quad
 A_n:=1+2^{s_0}(2p)^{s_0}(n+1)^{s_0/2}\le2\cdot4^{s_0}e^t .\]
-(If $d_t\ge\mbar$ the left side is $0$.)
 
 \emph{Step 5 (Markov at power $\lambda$).} Let $\mathcal F_2:=\{A_nV\le e^{-t}\}$. By $(\sum a_i)^\lambda\le\sum a_i^\lambda$,
+and then $t\ge\log C_5$,
 \[\P(\mathcal E_t\cap\mathcal F_2^c)\le e^{\lambda t}A_n^\lambda\sum_{j>j_1}T_j\le e^t\cdot2\cdot4^{s_0}e^t\cdot4e^{\rho_w}\cdot2e^{-4t}\le C_5e^{-2t}\le e^{-t}.\]
 So on $\mathcal E_t\cap\mathcal F_2$: $\pi^w(\abs S>d_t)\le e^{-t}$.
 
 \AfourSub{2.5}{Small far models (deterministic on $\mathcal E_t$)}
-$\mathrm{Far}:=\{S\in\Om^w:\abs S\le d_t,\ \mathsf L_S>\Lambda t\}$; write $\mathsf L_S=\lambda_St$. On $\mathcal E_t$: by \Ar{E4p} and
-$M_S\preceq P_S$,
-$Q_S=\mathsf L_S+2e^\top(I-M_S)\mu_c+e^\top(I-M_S)e\ge\mathsf L_S-2\sqrt{2C_xt\mathsf L_S}+\lVert e\rVert^2-C_Pt$; by \Ar{D4} and \Ar{C},
-$Q_{S_0}\le\lVert e\rVert^2+B$. So
-$Q_S-Q_{S_0}\ge t[\lambda_S-2\sqrt{2C_x\lambda_S}-C_P-B]\ge t\lambda_S/4\ge\Lambda t/4$. By \Ar{E1p}, \Ar{E2p} and (d),
-$2b+Q_{S_0}\le2N$, and with $\log(1+u)\ge(\log2)\min(u,1)$, $\nu\ge n/2$:
-$\nu\log\big(1+\frac{Q_S-Q_{S_0}}{2b+Q_{S_0}}\big)\ge\min\{\tfrac n2\log2,\ (\log2)\Lambda t/16\}\ge3t$. With \eqref{A4:eq0.2},
-\Ar{D2}, \Ar{D3}:
+$\mathrm{Far}:=\{S\in\Om^w:\abs S\le d_t,\ \mathsf L_S>\Lambda t\}$; write $\mathsf L_S=\lambda_St$. On $\mathcal E_t$:
+by \Ar{E4p} and $M_S\preceq P_S$ \Ar{D1}, $Q_S=\mathsf L_S+2e^\top(I-M_S)\mu_c+e^\top(I-M_S)e\ge\mathsf L_S-2\sqrt{2C_xt\mathsf L_S}+\norm{e}^2-C_Pt$;
+by \Ar{D4} and \Ar{C}, $Q_{S_0}\le\norm{e}^2+B$. So $Q_S-Q_{S_0}\ge t[\lambda_S-2\sqrt{2C_x\lambda_S}-C_P-B]\ge t\lambda_S/4\ge\Lambda t/4$.
+By \Ar{E1p}, \Ar{E2p} and (d), $2b+Q_{S_0}\le2N$, and with $\log(1+u)\ge(\log2)\min(u,1)$, $\nu\ge n/2$ and (d):
+$\nu\log\big(1+\frac{Q_S-Q_{S_0}}{2b+Q_{S_0}}\big)\ge\min\{\tfrac n2\log2,\ (\log2)\Lambda t/16\}\ge3t$. With
+\eqref{A4:eq0.2}, \Ar{D2}, and $1/w(s_0)\le2(2p)^{s_0}$, $\sum_Sw(\abs S)=1$ from \Ar{D3}:
 \[\pi^w(\mathrm{Far})\le2(2p)^{s_0}(n+1)^{s_0/2}e^{-3t}\le2^{s_0+1}e^{-2t}\le e^{-t}.\]
 
 \AfourSub{2.6}{Good models (deterministic on $\mathcal E_t$, plus conditional laws of draws)}
-$\mathrm{Good}:=\{S\in\Om^w:\abs S\le d_t,\ \mathsf L_S\le\Lambda t\}$. On $\mathcal E_t$, for every good $S$:
+\noindent\textup{(D9)}\AfourLab{D9}{(D9)} \emph{Conditional laws of a draw} ($\S\ref{A4:s0.2}$;
+Lemma~\ref{lem:B-score}(h)). Given $(S,y)$, $(b+Q_S/2)/v\sim\mathrm{Gamma}(\nu,1)$; given $(v,S,y)$, $\theta_S\sim N(\hat\theta_S,nvH_S^{-1})$
+with $\hat\theta_S=nH_S^{-1}X_{c,S}^\top y_c$ and $X_{c,S}\hat\theta_S=M_Sy_c$. So
+$X_{c,S}(\theta-\hat\theta_S)/\sqrt v\sim N(0,M_S)$, and since $M_S\preceq P_S$ has rank at most $\abs S$,
+$\norm{X_{c,S}(\theta-\hat\theta_S)}^2/v$ is stochastically at most $\chi^2_{\abs S}$ (it has the law of $\mathsf z^\top M_S\mathsf z\le\norm{P_S\mathsf z}^2$
+for a standard normal $\mathsf z$). \emph{Tails.} For $\mathsf G\sim\mathrm{Gamma}(\nu,1)$, $x>0$ and $r\le d$:
+\[\textup{(i)}\ \P(\mathsf G\ge\nu+\sqrt{2\nu x}+x)\le e^{-x};\quad\textup{(ii)}\ \P(\mathsf G\le\nu-\sqrt{2\nu x})\le e^{-x};\quad
+\textup{(iii)}\ \P(\chi^2_r\ge2d\log2+4x)\le e^{-x}.\]
+Indeed $\log\E e^{u(\mathsf G-\nu)}=-\nu\log(1-u)-\nu u$ for $u<1$. At $u=-\lambda<0$ this is at most
+$\nu\lambda^2/2$ ($\log(1+\lambda)\ge\lambda-\lambda^2/2$), and Chernoff's bound at $\lambda=\sqrt{2x/\nu}$ gives (ii). At $u=2\lambda_{\rm LM}$, Chernoff's
+bound for (i) is the left side of \eqref{A4:eqLM} at $d=2\nu$, where $\nu+\sqrt{2\nu x}+x=\frac12(d+2\sqrt{dx}+2x)$.
+(iii): $\E e^{\chi^2_r/4}=2^{r/2}\le2^{d/2}$, so by Markov's inequality the probability is at most
+$2^{d/2}e^{-(2d\log2+4x)/4}=e^{-x}$.
+
+$\mathrm{Good}:=\{S\in\Om^w:\abs S\le d_t,\ \mathsf L_S\le\Lambda t\}$. On $\mathcal E_t$, for every good $S$, by
+\Ar{E4p}:
 \begin{itemize}
-\item \emph{Centre.} $\lVert M_Sy_c-\mu_c\rVert^2\le2\lVert P_Se\rVert^2+2\mathsf L_S\le2(C_P+\Lambda)t$.
-\item \emph{Scale.} $\abs{Q_S-\lVert e\rVert^2}\le\lVert P_Se\rVert^2+2\abs{e^\top(I-M_S)\mu_c}+\mathsf L_S\le C_Qt$. With
-  $\beta_S:=b+Q_S/2$, \Ar{E1p}, \Ar{E2p}: $\abs{2\beta_S/n-1}\le[\bar b+1+C_Qt+29K^2\sqrt{nt}]/n\le C_\beta'\sqrt{t/n}$.
-\item \emph{$v$.} By \Ar{D9}, $\mathsf G:=\beta_S/v\sim\mathrm{Gamma}(\nu,1)$ given $(S,y)$, and by its two tail bounds, with
-  conditional probability at least $1-2e^{-t}$: $\abs{\mathsf G-\nu}\le\sqrt{2\nu t}+t$, hence (as $2\nu=n+0.02$ and $t\le n$)
-  $\abs{2\mathsf G-n}\le0.02+2\sqrt{(n+0.02)t}+2t\le6\sqrt{nt}$. Then
-  $v=\frac{2\beta_S/n}{2\mathsf G/n}=\frac{1+\mathsf a}{1+\mathsf g}$ with $\abs{\mathsf a}\le C_\beta'\sqrt{t/n}$ and
-  $\abs{\mathsf g}\le6\sqrt{t/n}\le\frac12$ (by (d)), so
-  $\abs{v-1}\le2(\abs{\mathsf a}+\abs{\mathsf g})\le C_v\sqrt{t/n}$ and $v\le2$.
-\item \emph{$\theta$.} By \Ar{D9} and its chi-square bound, with conditional probability at least $1-e^{-t}$,
-  $\lVert X_{c,S}(\theta-\hat\theta_S)\rVert^2/v\le2\abs S\log2+4t\le(2C_d+4)t$.
+\item \emph{Centre.} $\norm{M_Sy_c-\mu_c}^2\le2\norm{P_Se}^2+2\mathsf L_S\le2(C_P+\Lambda)t$.
+\item \emph{Scale.} $\abs{Q_S-\norm{e}^2}\le\norm{P_Se}^2+2\abs{e^\top(I-M_S)\mu_c}+\mathsf L_S\le C_Qt$. With
+$\beta_S:=b+Q_S/2$, \Ar{E1p}, \Ar{E2p}: $\abs{2\beta_S/n-1}\le[\bar b+1+C_Qt+29K^2\sqrt{nt}]/n\le C_\beta'\sqrt{t/n}$.
+\item \emph{$v$.} By \Ar{D9}, $\mathsf G:=\beta_S/v\sim\mathrm{Gamma}(\nu,1)$ given $(S,y)$, and by (i), (ii), with
+conditional probability at least $1-2e^{-t}$: $\abs{\mathsf G-\nu}\le\sqrt{2\nu t}+t$, hence (as $2\nu=n+0.02$ and
+$t\le n$) $\abs{2\mathsf G-n}\le0.02+2\sqrt{(n+0.02)t}+2t\le6\sqrt{nt}$. Then $v=\frac{2\beta_S/n}{2\mathsf G/n}=\frac{1+\mathsf a}{1+\mathsf g}$
+with $\abs{\mathsf a}\le C_\beta'\sqrt{t/n}$ and $\abs{\mathsf g}\le6\sqrt{t/n}\le\frac12$ (by (d)), so
+$\abs{v-1}\le2(\abs{\mathsf a}+\abs{\mathsf g})\le C_v\sqrt{t/n}$ and $v\le2$.
+\item \emph{$\theta$.} By \Ar{D9} and (iii), with conditional probability at least $1-e^{-t}$,
+$\norm{X_{c,S}(\theta-\hat\theta_S)}^2/v\le2\abs S\log2+4t\le(2C_d+4)t$.
 \end{itemize}
-So, with $\hat\mu=X_S\theta$ and
-$\mathrm{Bad}_X:=\{\lVert\hat\mu-\mu\rVert^2>C_Xt\}\cup\{\abs{v-1}>C_X\sqrt{t/n}\}\cup\{\abs S>d_t\}$:
-\[\sup_{S\in\mathrm{Good}}\Piw(\lVert\hat\mu-\mu\rVert^2>C_Xt\ \text{or}\ \abs{v-1}>C_X\sqrt{t/n}\mid S,y)\le3e^{-t}.\]
+On these two events, with $\hat\mu:=X_S\theta$ (so $\norm{\hat\mu-\mu}=\norm{X_{c,S}\theta-\mu_c}$) and $v\le2$:
+$\norm{\hat\mu-\mu}^2\le2\norm{X_{c,S}(\theta-\hat\theta_S)}^2+2\norm{M_Sy_c-\mu_c}^2\le4(2C_d+4)t+4(C_P+\Lambda)t\le C_Xt$.
+So, as $C_v\le C_X$, with $\mathrm{Bad}_X:=\{\norm{\hat\mu-\mu}^2>C_Xt\}\cup\{\abs{v-1}>C_X\sqrt{t/n}\}\cup\{\abs S>d_t\}$:
+$\Piw(\mathrm{Bad}_X\mid S,y)\le3e^{-t}$ for every good $S$.
 
 \AfourSub{2.7}{Proposition: the in-sample core for the size-capped posterior}
-
 \begin{proposition}[In-sample core]\label{A4:propXw}
-For $n\ge\max\{n_{\rm I},n_c\}$ and $t$ in \eqref{A4:eq2.1}: on $\mathcal E_t\cap\mathcal F_2$ the posterior is defined and
-$\Piw(\mathrm{Bad}_X\mid D_n)\le5e^{-t}$; and $\P\{(\mathcal E_t\cap\mathcal F_2)^c\}\le10e^{-t}$.
+For $t$ in \eqref{A4:eq2.1}: on $\mathcal E_t\cap\mathcal F_2$ the posterior is defined and $\Piw(\mathrm{Bad}_X\mid D_n)\le5e^{-t}$;
+and $\P\{(\mathcal E_t\cap\mathcal F_2)^c\}\le10e^{-t}$.
 \end{proposition}
 \begin{proof}
-Every $S\in\Om^w$ has $\abs S>d_t$, or is far, or is good; add $\S\ref{A4:s2.4}$, $\S\ref{A4:s2.5}$, $\S\ref{A4:s2.6}$, and Lemma~\ref{A4:lem2.1} with
-Step~5 of $\S\ref{A4:s2.4}$.
+The posterior is defined by \Ar{E0} and \Ar{E2p}. Every $S\in\Om^w$ has $\abs S>d_t$, or is far, or is good; add
+$\S\ref{A4:s2.4}$, $\S\ref{A4:s2.5}$, $\S\ref{A4:s2.6}$, and Lemma~\ref{A4:lem2.1} with Step~5 of $\S\ref{A4:s2.4}$.
 \end{proof}
-No model above $\mbar$ is present, so the identity $\E[m_b(S)/f_0]=1$ that is used for the uncapped posterior is not needed here. This is the only reason the result is about $\Piw$ and not about $\Pi$.
 
 \AfourSub{2.8}{From the sample to the Hellinger distance, and the proof of Part I(i)}
-\paragraph{The window inequality.}
-For a draw $(S,\theta,v)$ with $S\in\Om^w$, let $\Delta(x)$ be the difference between the fitted mean (with its plug-in
-intercept) and the target mean $x^\top\beta$, in the reduced units. $\Delta$ is affine in $x$ and its slope vector is
-supported on $S\cup S_0$, a set of at most $q$ candidates ($\S\ref{A4:s0.3}$); write $\Delta(x)=a'+w^\top\zeta$. On
-$\mathcal E_3(q,t)\subseteq\mathcal E_2(q)$ (Lemma~\ref{A4:lemE3}(ii)), for $x$ drawn from $P_{x_{\Cc}}$ independently of the data,
-\[\E_x\Delta(x)^2=a'^2+\operatorname{Var}(w^\top\zeta)\le2\,n^{-1}\sum_i\Delta(x_i)^2 .\]
-With \Ar{D8} and \Ar{E1p}, for a draw outside $\mathrm{Bad}_X$ on $\mathcal E_t$:
-\[d_H^2(f,f_0)\le(v-1)^2+\tfrac14\E_x\Delta(x)^2\le(v-1)^2+\frac{\bar\varepsilon^2+\lVert\hat\mu-\mu\rVert^2/n}2\le C_X^2\frac tn+\frac{2K^2t/n+C_Xt/n}2=C_\star^2\frac tn.\]
-So on $\mathcal E_t$: $\{d_H(f,f_0)>C_\star\sqrt{t/n}\}\subseteq\mathrm{Bad}_X$.
+\noindent\textup{(D8)}\AfourLab{D8}{(D8)} \emph{Hellinger bound for the reduced $f_0$} (Lemma~\ref{lem:B-hell}(a)
+with $\mu^\dagger(x)=x^\top\beta$, $\sigma_\dagger=1$). For every data set and every draw,
+\[d_H^2(f_{S,\theta,v},f_0)\le(v-1)^2+\E_x\min\{1,\Delta(x)^2/4\},\qquad\Delta(x):=(\hat a+x^\top b_{\rm draw})-x^\top\beta,\]
+where $b_{{\rm draw},j}=\theta_j/\hat s_j$ on $S$ and $0$ off $S$, $\hat a=\bar y-\bar x^\top b_{\rm draw}$, and
+$x\sim P_{x_{\Cc}}$ is independent of the data. \emph{In-sample identity.} From $y_i=x_i^\top\beta+\varepsilon_i$,
+$\bar y=\bar x^\top\beta+\bar\varepsilon$, so $\Delta(x_i)=\bar\varepsilon+(x_i-\bar x)^\top(b_{\rm draw}-\beta)=\bar\varepsilon+(\hat\mu-\mu)_i$
+with $\hat\mu=X_S\theta$ (as $X_{ij}=(x_{ij}-\bar x_j)/\hat s_j$ and $\theta^*_j=\hat s_j\beta_j$); and $\mathbf 1^\top(\hat\mu-\mu)=0$,
+so $n^{-1}\sum_i\Delta(x_i)^2=\bar\varepsilon^2+\norm{\hat\mu-\mu}^2/n$.
 
-(For the uncapped posterior, whose draws are not confined to the window, a further transfer lemma would be needed; for
-$\Piw$ the design event already compares the population and the sample second moments of every function that occurs.)
+\paragraph{The window inequality.}
+For a draw with $S\in\Om^w$, $\Delta(x)=a'+w^\top\zeta$ with $w$ supported on $S\cup S_0$, a set of at most $q$
+candidates ($\S\ref{A4:s0.3}$). On $\mathcal E_3(q,t)\subseteq\mathcal E_2(q)$ (Lemma~\ref{A4:lemE3}(ii)),
+$\E_x\Delta(x)^2=a'^2+\operatorname{Var}(w^\top\zeta)\le2\,n^{-1}\sum_i\Delta(x_i)^2$. With \Ar{D8} and \Ar{E1p},
+for a draw outside $\mathrm{Bad}_X$ on $\mathcal E_t$:
+\[d_H^2(f,f_0)\le(v-1)^2+\tfrac14\E_x\Delta(x)^2\le(v-1)^2+\frac{\bar\varepsilon^2+\norm{\hat\mu-\mu}^2/n}2\le C_X^2\frac tn+\frac{2K^2t/n+C_Xt/n}2=C_\star^2\frac tn.\]
+So on $\mathcal E_t$: $\{d_H(f,f_0)>C_\star\sqrt{t/n}\}\subseteq\mathrm{Bad}_X$.
 
 \paragraph{Proof of Part I(i).}
 Fix $M\ge M_0$ and let
 \[n\ge n_0(M):=\max\{n_{\rm I},\ n_{c_w+s},\ \lceil e^{M/C_\star^2}\rceil,\ \lceil10^{1/(3c_H)}\rceil\}.\]
-Put $t:=M\log n/C_\star^2$. Then $t\ge M_{0\star}\log n$ and $t\le(\log n)^2$, so \eqref{A4:eq2.1} holds, and
-$C_\star\sqrt{t/n}=\epsilon_n$. On $\mathcal E_t\cap\mathcal F_2$ the data set is in the proof domain (\Ar{E0}, \Ar{E2p}), so the
-failure convention is not invoked, and by Proposition~\ref{A4:propXw}
+Put $t:=M\log n/C_\star^2$. Then \eqref{A4:eq2.1} holds ($M\ge C_\star^2M_{0\star}$; $\log n\ge M/C_\star^2$) and
+$C_\star\sqrt{t/n}=\epsilon_n$. By Proposition~\ref{A4:propXw}, on $\mathcal E_t\cap\mathcal F_2$ the posterior is
+defined (the failure convention is not invoked) and
 \[\Piw\{d_H(f,f_0)>\epsilon_n\mid\DnC\}\le\Piw(\mathrm{Bad}_X\mid D_n)\le5e^{-t}=5n^{-4c_HM}\le n^{-c_HM}.\]
-The complement has probability at most $10e^{-t}=10n^{-4c_HM}\le n^{-c_HM}$, since $n^{3c_HM}\ge10$. By $\S\ref{A4:s0.1}$ the same
-holds in the original units. $c_H$ and $M_0$ depend only on $(s,A,c_\psi,\bar\kappa,K,\varkappa)$; $n_0(M)$ depends in addition on
-$L$, on $c_w$ and on the onset $n_c$ at $c=c_w+s$; through condition (a), $n_0(M)\ge e^{s/c_w}$. This proves Part~I(i). $\blacksquare$
+The complement has probability at most $10e^{-t}=10n^{-4c_HM}\le n^{-c_HM}$, since $n^{3c_HM}\ge10$. By
+$\S\ref{A4:s0.1}$ the same holds in the original units. $c_H$ and $M_0$ depend only on
+$(s,A,c_\psi,\bar\kappa,K,\varkappa)$ ($\S\ref{A4:s2.1}$); $n_0(M)$ depends in addition on $L$, $c_w$ and the onset
+$n_{c_w+s}$. This proves Part~I(i). $\blacksquare$
 
+% Unit c2g_s3: proof of Corollary 2G, Part I(ii) (section 3 of the internal numbering). Shortened from
+% A4_cor2g_part1.tex lines 633-960 (same proof; labels kept).
 \AfourPart{3}{Part I(ii): selection under the size-capped posterior}{}
-
-This section re-runs the selection argument for a random design (the sharp superset and underfitting bounds) and the
-assembly of the selection theorem for $\pi^w$
-\Aimp{T03 sharp-bound argument, [T03R] \S6 with [P3] \S\S4--7; selection assembly, [S] Steps 0--4 with the floor lemma: the structure is followed here, every step is written out}.
-Assumptions: those of $\S2$, $1\le s_0\le s$, and A7$'^\varkappa$(a) for the candidate problem; A7$'$(b) for (b). The size tail
-above the cutoff is not needed, because $\Om^w$ has no such model. Nothing is conditioned on the design.
+Assumptions: those of $\S2$, $1\le s_0\le s$, and A7$'^\varkappa$(a) for the candidate problem; A7$'$(b) for (b). Nothing is
+conditioned on the design.
 
 \AfourSub{3.1}{Constants and notation}
 \begin{itemize}
-\item $\vartheta=\frac12-A(\varkappa-1)$; $j_*:=\jzk=\lceil(A+\frac12)s_0/\vartheta\rceil+1$ (the integer of A7$'^\varkappa$(a), since
-  $(2A+1)s_0/\{1-2A(\varkappa-1)\}=(A+\frac12)s_0/\vartheta$).
+\item $\vartheta=\frac12-A(\varkappa-1)$; $j_*:=\jzk=\lceil(A+\frac12)s_0/\vartheta\rceil+1$ (the integer of A7$'^\varkappa$(a),
+since $(2A+1)s_0/\{1-2A(\varkappa-1)\}=(A+\frac12)s_0/\vartheta$).
 \item $C_A:=8+3A$, $\tau_j:=C_Aj\log n$; $C_*:=C_*(s_0,A,j_*)=2s_0+3[Aj_*+s_0+\log(j_*+1)+1]$.
 \item $c_0^\varkappa(s_0,A):=\max\{4\varkappa C_*,\ 32[s_0(A+1)+2]\}$, so
-  $\Csel(s,A,\varkappa)=4\{\max_{1\le s_0\le s}c_0^\varkappa(s_0,A)\}^{1/2}$ (the constant of the statement). Fix
-  $C_\beta>\Csel(s,A,\varkappa)$ and put $c:=C_\beta^2/16$ and
-  $c':=\frac12(c+\max_{s_0\le s}c_0^\varkappa(s_0,A))$. Then $c>c'>c_0^\varkappa(s_0,A)$ for every $s_0\le s$.
+$\Csel(s,A,\varkappa)=4\{\max_{1\le s_0\le s}c_0^\varkappa(s_0,A)\}^{1/2}$. Fix
+$C_\beta>\Csel(s,A,\varkappa)$ and put $c:=C_\beta^2/16$ and
+$c':=\frac12(c+\max_{s_0\le s}c_0^\varkappa(s_0,A))$. Then $c>c'>c_0^\varkappa(s_0,A)$ for every $s_0\le s$.
 \item $\varphi_0:=\varphi/2$; $\eta_n:=1/((n+1)N\varphi_0^2)$; $\rho_n:=8(M_E+1)/(N\varphi_0^2)$.
 \item $J_n=\{j\in S_0:\varphi b^{\Cc}_j\ge C_\beta\sqrt{\log(p\sqrt n)/n}\}$;
-  $J^{\rm samp}_n:=\{j\in S_0:\theta^{*2}_j\ge c\log n/(n\varphi_0^2)\}$.
+$J^{\rm samp}_n:=\{j\in S_0:\theta^{*2}_j\ge c\log n/(n\varphi_0^2)\}$.
 \item For a model $S$: $J(S)=S_0\setminus S$, $J'(S)=S\setminus S_0$, $S'=S\cup S_0$; $S$ is \emph{underfitting} if
-  $J(S)\ne\emptyset$. $V_S:=\lVert(P_{S'}-P_S)y_c\rVert^2$, $N_S:=\lVert(P_{S'}-P_S)e\rVert^2$,
-  $\Delta_S:=\lVert(I-P_S)\mu_c\rVert^2$. For $J\subseteq[p]\setminus S_0$: $S_J$, $\mathrm{BF}_J$, $\chi^2_J$, $\mathsf W_J$ as in
-  $\S\ref{A4:s2.4}$; $\Xi_j:=\sum_{\abs J=j}\mathrm{BF}_J$; $\bar\jmath:=\min(\mbar,p-s_0)$.
+$J(S)\ne\emptyset$. $V_S:=\norm{(P_{S'}-P_S)y_c}^2$, $N_S:=\norm{(P_{S'}-P_S)e}^2$,
+$\Delta_S:=\norm{(I-P_S)\mu_c}^2$. For $J\subseteq[p]\setminus S_0$: $S_J$, $\mathrm{BF}_J$, $\mathsf W_J$ as in
+$\S\ref{A4:s2.4}$, $\chi^2_J$ of \Ar{E5p}; $\Xi_j:=\sum_{\abs J=j}\mathrm{BF}_J$; $\bar\jmath:=\min(\mbar,p-s_0)$.
 \item $K_{s_0,j_1}:=\sum_{i\ge0}(j_1+2+i)^{s_0}2^{-i}$.
 \end{itemize}
-The level is $t=\log n$. $\delta_n$, $C_R$, $\bar\varkappa_n$ are those of $\S\ref{A4:s2.2}$ (they dominate the sequences at
-$t=\log n$). Further sequences (each tends to $0$, except $\upsilon_n$, which tends to $1$):
+At $\varkappa=1$, $s_0=5$, $A=2$: $j_*=26$ and $C_*=10+3(52+5+\log27+1)=184+3\log27=193.887\ldots$.
+
+Level $t=\log n$; $\delta_n$, $C_R$, $\bar\varkappa_n$ as in $\S\ref{A4:s2.2}$, $C_N$ of $\S\ref{A4:s2.1}$. Sequences:
 \begin{itemize}
-\item $\tilde\delta_n:=44K^2\sqrt{\log n/n}+1.5\,C_N(q+1)\log n/n$;
-  $\delta''_n:=44K^2\sqrt{\log n/n}+(12b_0+8)(M_E+1)/N$;
+\item $\tilde\delta_n:=\varepsilon_2$ at $t=\log n$, that is $44K^2\sqrt{\log n/n}+1.5\,C_N(q+1)\log n/n$;
+$\delta''_n:=44K^2\sqrt{\log n/n}+(12b_0+8)(M_E+1)/N$;
 \item $\upsilon_n:=\{1+(0.02n+1)/(n^2-1)\}/(1-\tilde\delta_n)$;
 \item $\Delta_n^{\rm s}:=\delta_n\{3\sqrt{2C_Aq\log n}+3K\sqrt{\log n}\}$;
-  $\omega_n^{\rm s}:=2(2\sqrt{2C_A\log n}\,\Delta_n^{\rm s}+(\Delta_n^{\rm s})^2)$;
+$\omega_n^{\rm s}:=2(2\sqrt{2C_A\log n}\,\Delta_n^{\rm s}+(\Delta_n^{\rm s})^2)$;
 \item $1+\varepsilon'_n:=\upsilon_n(1+5\delta_n)$;
-  $\varepsilon^\flat_n:=\varepsilon'_n\bar\varkappa_nC_A\log n/2+\upsilon_n\omega^{\rm s}_n/2$;
+$\varepsilon^\flat_n:=\varepsilon'_n\bar\varkappa_nC_A\log n/2+\upsilon_n\omega^{\rm s}_n/2$;
 \item $1+\iota_n:=(1+5\delta_n)(\bar\varkappa_n/\varkappa)\{1+\Delta^{\rm s}_n/\sqrt{C_*\log n}\}^2$.
 \end{itemize}
-Indeed $\delta_n$ is of order $\log n/\sqrt n$ and $q$ of order $\log n$, so $\Delta^{\rm s}_n$ is of order
-$(\log n)^2/\sqrt n$, and $\tilde\delta_n\log n$, $\delta_n\log n$, $\omega^{\rm s}_n$, $\varepsilon^\flat_n$, $\iota_n$,
-$(\bar\varkappa_n/\varkappa-1)\log n$ all tend to $0$.
+As $\delta_n\asymp\log n/\sqrt n$ and $q\asymp\log n$: $\upsilon_n\to1$, and $\tilde\delta_n\log n$, $\delta_n\log n$, $\omega^{\rm s}_n$,
+$\varepsilon^\flat_n$, $\iota_n$, $(\bar\varkappa_n/\varkappa-1)\log n\to0$.
 
 \paragraph{The power.}
 $\lambda_n:=(1-1/\log n)/\bar\varkappa_n$, and
 \[\mathfrak q_n:=2^{-\lambda_n}p^{1-\lambda_n}[c_D(n+1)]^{-\lambda_n/2}e^{\lambda_n\varepsilon^\flat_n}(\log n)^{1/2}.\]
 
 \paragraph{Threshold.}
-$n_{\rm II}$ is the least integer such that, for every $1\le s_0\le s$ (with $j_*=j_*(s_0)$, $C_*=C_*(s_0)$,
-$\iota_n=\iota_n(s_0)$) and for all $n\ge n_{\rm II}$: $n\ge n_{\rm I}$ (so conditions (a)--(c) of $\S\ref{A4:s2.2}$ hold at $n$;
-(d)--(f) are not used in $\S3$); $s+j_*\le q$ and $(Aj_*+j_*+2s+2)\log n\le(\log n)^2$; $\tilde\delta_n\le\frac12$,
-$\delta''_n\le1$, $N\varphi_0^2\ge1$, $\rho_n\le1$, $n\ge5$, $n/5\ge(c'/32)\log n$; $(\bar\varkappa_n/\varkappa-1)\log n\le1$,
-$\log n\ge2$, $\lambda_n\ge\frac12$, $\varepsilon^\flat_n\le0.1$;
-$\max_{1\le s_0\le s}\{(1+\iota_n(s_0))\,4\varkappa\,C_*(s_0)\}\le c'$ and $(1-\frac1n)c\ge c'$;
-$C_{\mathfrak q}n^{-\vartheta}(\log n)^{\varkappa/2}\le\frac14$ and
-$2^{1.5s}C_{\mathfrak q}^{\,j_*+1}(\log n)^{\varkappa j_*/2}n^{-\vartheta}\le1$, with $C_{\mathfrak q}:=c_D^{-1/2}e^{4A\varkappa+1}$.
-It depends on $(s,A,L,c_\psi,\bar\kappa,K,\varkappa,\varphi,C_\beta)$ and on $c_w$; through $n_{\rm I}$,
-$n_{\rm II}\ge e^{s/c_w}$.
+$n_{\rm II}$ is the least integer such that for all $n\ge n_{\rm II}$ and every $1\le s_0\le s$ (with $j_*$, $C_*$, $\iota_n$
+at $s_0$), with $C_{\mathfrak q}:=c_D^{-1/2}e^{4A\varkappa+1}$ [uses in brackets]:
+$n\ge n_{\rm I}$, so (a)--(c) of $\S\ref{A4:s2.2}$ and $\log n\ge8$ hold [throughout; (d)--(f) are not used];
+$s+j_*\le q$ [(G4$'$), (F$_\lambda$)]; $(Aj_*+j_*+2s+2)\log n\le(\log n)^2$ [radius in (G4$'$)];
+$\tilde\delta_n\le\frac12$ [(S2), (S3), (U2)]; $\delta''_n\le1$, $N\varphi_0^2\ge1$ [(U2)];
+$\rho_n\le1$ [Lemma~\ref{A4:lem3.3}(a), $\S\ref{A4:s3.5}$]; $n/5\ge(c'/32)\log n$,
+$\max_{1\le s_0\le s}\{(1+\iota_n(s_0))4\varkappa C_*(s_0)\}\le c'$, $(1-\frac1n)c\ge c'$ [(U3)];
+$(\bar\varkappa_n/\varkappa-1)\log n\le1$, $\lambda_n\ge\frac12$, $\varepsilon^\flat_n\le0.1$,
+$C_{\mathfrak q}n^{-\vartheta}(\log n)^{\varkappa/2}\le\frac14$ [Lemma~\ref{A4:lem3.3}(b),(c); the last also $\S\ref{A4:s3.5}$];
+$2^{1.5s}C_{\mathfrak q}^{\,j_*+1}(\log n)^{\varkappa j_*/2}n^{-\vartheta}\le1$ [Lemma~\ref{A4:lem3.5}]. $n_{\rm II}$ depends on
+$(s,A,L,c_\psi,\bar\kappa,K,\varkappa,\varphi,C_\beta)$ and on $c_w$; through $n_{\rm I}$, $n_{\rm II}\ge e^{s/c_w}$.
 
 \AfourSub{3.2}{The good event}
-Let $x_G:=j_*\log p+s_0\log2+\log(j_*+1)+\log n$. $\mathcal G_n$ is the intersection of
+From here on $n\ge\max\{n_{\rm II},n_c\}$ ($n_c$ at $c=c_w+s$). Let $x_G:=j_*\log p+s_0\log2+\log(j_*+1)+\log n$.
+$\mathcal G_n$ is the intersection of \Ar{Dev}, \Ar{N1p}, \Ar{S} of $\S\ref{A4:s2.3}$ at $t=\log n$ and
 \begin{itemize}
-\item \Ar{Dev}, \Ar{N1p}, \Ar{S} of $\S\ref{A4:s2.3}$ at $t=\log n$; and
-\item[\textup{(G4$'$)}]\AfourLab{G4p}{(G4$'$)} $\lVert\mathsf W_{S'\mid S}\rVert^2\le\bar\varkappa_n(2s_0+3x_G)$ for every underfitting $S\subseteq[p]$ with
-  $\abs{J'(S)}\le j_*$.
+\item[\textup{(G4$'$)}]\AfourLab{G4p}{(G4$'$)} $\norm{\mathsf W_{S'\mid S}}^2\le\bar\varkappa_n(2s_0+3x_G)$ for every underfitting
+$S\subseteq[p]$ with $\abs{J'(S)}\le j_*$.
 \end{itemize}
 
 \begin{lemma}\label{A4:lem3.1}
-For $n\ge\max\{n_{\rm II},n_c\}$: $\P(\mathcal G_n^c)\le12/n$. On $\mathcal G_n$:
+$\P(\mathcal G_n^c)\le12/n$. On $\mathcal G_n$:
 \begin{itemize}
-\item[\textup{(S1)}]\AfourLab{S1}{(S1)} $\pret=p$, $S_0\in\Om^w$, \Ar{WF}, \Ar{DG}, \Ar{E} hold; $\theta^{*2}_j\ge(b^{\Cc}_j)^2/2$ for all $j$; and
-  \textbf{(F$_\lambda$)}\AfourLab{Flam}{(F$_\lambda$)} $\lmin(G_{S_0\cup J})\ge N\varphi_0^2$ for every $J\subseteq[p]\setminus S_0$ with
-  $\abs J\le j_*$; the same floor holds for every nonempty subset of such a union;
-\item[\textup{(S2)}]\AfourLab{S2}{(S2)} $\abs{\lVert e\rVert^2-N}\le29K^2\sqrt{n\log n}$; $\lVert P_Te\rVert^2\le C_N(\abs T+1)\log n$ for
-  $1\le\abs T\le q$; $\lVert y_c\rVert^2\le4n(M_E+1)$ and $b\le6b_0(M_E+1)$;
-\item[\textup{(S3)}]\AfourLab{S3}{(S3)} $Q_S\ge N(1-\tilde\delta_n)$ for every $S\supseteq S_0$ with $\abs S\le q$; and $s_y^2\ge\frac12$, so
-  the response is not constant and $b>0$;
-\item[\textup{(S4)}]\AfourLab{S4}{(S4)} for $1\le\abs J=j\le\bar\jmath$: $\lVert\mathsf W_J\rVert^2\le\bar\varkappa_n\tau_j$ and
-  $\chi^2_J\le(1+5\delta_n)\lVert\mathsf W_J\rVert^2+j\,\omega^{\rm s}_n$;
+\item[\textup{(S1)}]\AfourLab{S1}{(S1)} \Ar{E0} holds; $\theta^{*2}_j\ge(b^{\Cc}_j)^2/2$ for all $j$; and
+\textbf{(F$_\lambda$)}\AfourLab{Flam}{(F$_\lambda$)} $\lmin(G_{S_0\cup J})\ge N\varphi_0^2$ for every $J\subseteq[p]\setminus S_0$
+with $\abs J\le j_*$, and for every nonempty subset of such a union;
+\item[\textup{(S2)}]\AfourLab{S2}{(S2)} \Ar{E1p}, \Ar{N2p} hold at $t=\log n$; $\norm{ y_c}^2\le4n(M_E+1)$, $b\le6b_0(M_E+1)$; and
+\begin{equation}\label{A4:eq3.1}\tag{3.1}
+\nu\frac n{n+1}\frac{\eta_n\norm{ y_c}^2}{N/2}\le\frac{8n^3(M_E+1)}{(n+1)^2N^2\varphi_0^2}\le\frac{8(M_E+1)}{N\varphi_0^2}=\rho_n;
+\end{equation}
+\item[\textup{(S3)}]\AfourLab{S3}{(S3)} $Q_S\ge N(1-\tilde\delta_n)$ for every $S\supseteq S_0$ with $\abs S\le q$; and $s_y^2\ge\frac12$,
+so the response is not constant and $b>0$;
+\item[\textup{(S4)}]\AfourLab{S4}{(S4)} for $1\le\abs J=j\le\bar\jmath$: $\norm{\mathsf W_J}^2\le\bar\varkappa_n\tau_j$ and
+$\chi^2_J\le(1+5\delta_n)\norm{\mathsf W_J}^2+j\,\omega^{\rm s}_n$;
 \item[\textup{(S5)}]\AfourLab{S5}{(S5)} $N_S\le\varkappa(1+\iota_n)C_*\log n$ for every underfitting $S$ with $\abs{J'(S)}\le j_*$;
 \item[\textup{(S6)}]\AfourLab{S6}{(S6)} $J_n\subseteq J^{\rm samp}_n$; and $J_n=S_0$ if A7$'$(b) holds at $n$.
 \end{itemize}
 \end{lemma}
 \begin{proof}
-\emph{Probability.} Lemma~\ref{A4:lem2.1} at $t=\log n$ gives $9/n$ (conditions (a)--(c) hold at every $n\ge n_{\rm I}$). \Ar{G4p}:
-$S'=S\sqcup J(S)$ has $\abs{S'}\le s_0+j_*\le q$, and $u_{S'\mid S}$ is a whitened block of dimension $\abs{J(S)}\le s_0$.
-Lemma~\ref{A4:lemSC}(b) with $x=x_G$ (its radius satisfies $R_0^2\le48(s_0+x_G)\le C_R^2(\log n)^2$) and
-Remark~\ref{A4:remSC}(1) give failure probability at most $3e^{-x_G}$ for each $S$. An underfitting $S$ with
-$\abs{J'(S)}\le j_*$ is determined by $J'(S)$ (at most $(j_*+1)p^{j_*}$ choices) and $J(S)$ (fewer than $2^{s_0}$), so the
-union bound gives $3/n$.
+\emph{Probability.} Lemma~\ref{A4:lem2.1} at $t=\log n$: $9/n$. \Ar{G4p}: $\abs{S'}\le s_0+j_*\le q$ and $u_{S'\mid S}$ is a
+whitened block of dimension $d=\abs{J(S)}\le s_0$. In Lemma~\ref{A4:lemSC}(b) with $x=x_G$,
+$R_0^2=16\varkappa(2d+x_G)\le48(s_0+x_G)$ ($\varkappa<\frac32$), and $s_0+x_G\le(Aj_*+j_*+2s+1)\log n\le(\log n)^2$ by $n_{\rm II}$ (as
+$\log p\le A\log n$, $\log2\le1\le\log n$, $\log(j_*+1)\le j_*$); so $R_0\le C_R\log n$, (c) is its hypothesis, and
+$\varkappa(R_0)\le\bar\varkappa_n$. With $d+2\sqrt{dx}+2x\le2d+3x$ the failure probability is at most $3e^{-x_G}$ per $S$.
+Such $S$ is fixed by $J'(S)$ (at most $(j_*+1)p^{j_*}$ choices) and $J(S)$ (fewer than $2^{s_0}$): total $3/n$.
 
-\emph{(S1).} $\S\ref{A4:s1.2}$ with A5 at the window, and $\S\ref{A4:s0.2}$. $\theta^*_j=\hat s_j\beta_j$ and $\hat s_j^2\ge\operatorname{Var}(x_j)/2$
-give $\theta^{*2}_j\ge(b^{\Cc}_j)^2/2$.
-\emph{(F$_\lambda$), written out} (the computation of the two-floors lemma, Step~3, with $j_0^\varkappa$ in place of $j_0$
-Lemma~\ref{lem:B-floor}(iii)). Let
-$J\subseteq[p]\setminus S_0$ with $\abs J\le j_*$ and $T=S_0\cup J$; $T\ne\emptyset$ because $s_0\ge1$, and
-$\abs T\le s+j_*\le q$ by the choice of $n_{\rm II}$. The standardised column is $X_j=Cx^{\mathrm r}_j/\hat s_j$, and
-$x_{ij}-\bar x_j=\operatorname{sd}(x_j)(\zeta_{ij}-\bar\zeta_j)$. So for $c\in\R^T$ (this $c$ is a vector, not the constant
-$c$ above), with $w_j:=c_j\operatorname{sd}(x_j)/\hat s_j$ (supported on $T$),
-\[c^\top G_Tc=\Big\lVert\sum_{j\in T}c_jX_j\Big\rVert^2=\sum_i(w^\top\zeta_i-w^\top\bar\zeta)^2=n\Big[n^{-1}\sum_i(w^\top\zeta_i)^2-(w^\top\bar\zeta)^2\Big]\ge n(1-\delta_n-\delta_n^2)\operatorname{Var}(w^\top\zeta)\]
-by Lemma~\ref{A4:lemE3}. Now $1-\delta_n-\delta_n^2\ge\frac34$; $\operatorname{Var}(w^\top\zeta)=w^\top\operatorname{Corr}(x_T)w\ge\varphi^2\lVert w\rVert^2$
-by A7$'^\varkappa$(a) (the set $J$ has at most $j_0^\varkappa$ elements outside $S_0$); and
-$\lVert w\rVert^2\ge\frac12\lVert c\rVert^2$ because $\hat s_j^2\le2\operatorname{Var}(x_j)$. Hence
-$c^\top G_Tc\ge\frac{3n}8\varphi^2\lVert c\rVert^2\ge N\frac{\varphi^2}4\lVert c\rVert^2=N\varphi_0^2\lVert c\rVert^2$. For a nonempty
-$T'\subseteq T$, $G_{T'}$ is a principal submatrix of $G_T$, so $\lmin(G_{T'})\ge\lmin(G_T)$.
-(An alternative form of the same step: $c^\top G_Tc=n\min_an^{-1}\sum_i(a+w^\top\zeta_i)^2\ge\frac n2\operatorname{Var}(w^\top\zeta)$ by
-$\mathcal E_2(q)$, which gives $\frac n4\varphi^2\lVert c\rVert^2\ge N\varphi_0^2\lVert c\rVert^2$.)
+\emph{(S1).} \Ar{E0}: Lemma~\ref{A4:lem2.2}. $\theta^*_j=\hat s_j\beta_j$ and $\hat s_j^2\ge\operatorname{Var}(x_j)/2$.
+\emph{(F$_\lambda$).} Let $\abs J\le j_*$, $T=S_0\cup J$; $T\ne\emptyset$, $\abs T\le s+j_*\le q$. For $a\in\R^T$ put
+$w_j:=a_j\operatorname{sd}(x_j)/\hat s_j$ on $T$. As $X_j=Cx^{\mathrm r}_j/\hat s_j$ and $x_{ij}-\bar x_j=\operatorname{sd}(x_j)(\zeta_{ij}-\bar\zeta_j)$,
+$a^\top G_Ta=\sum_i(w^\top\zeta_i-w^\top\bar\zeta)^2=n\min_{a'\in\R}n^{-1}\sum_i(a'+w^\top\zeta_i)^2\ge\frac n2\operatorname{Var}(w^\top\zeta)$ on
+$\mathcal E_3(q,\log n)\subseteq\mathcal E_2(q)$ (Lemma~\ref{A4:lemE3}(ii)). By A7$'^\varkappa$(a) ($\abs J\le j_0^\varkappa$),
+$\operatorname{Var}(w^\top\zeta)=w^\top\operatorname{Corr}(x_T)w\ge\varphi^2\norm{ w}^2$, and $\norm{ w}^2\ge\frac12\norm{ a}^2$ as
+$\hat s_j^2\le2\operatorname{Var}(x_j)$. So $a^\top G_Ta\ge\frac n4\varphi^2\norm{ a}^2\ge N\varphi_0^2\norm{ a}^2$; and
+$\lmin(G_{T'})\ge\lmin(G_T)$ for a principal submatrix $G_{T'}$.
 
-\emph{(S2).} Lemma~\ref{A4:lem2.2}, \Ar{E1p}, \Ar{N2p} at $t=\log n$. Then
-$\lVert y_c\rVert^2\le2\lVert\mu\rVert^2+2\lVert e\rVert^2\le2nM_E+2N(1+\tilde\delta_n)\le4n(M_E+1)$ and
-$b=b_0\lVert y_c\rVert^2/N\le6b_0(M_E+1)$.
+\emph{(S2).} Lemma~\ref{A4:lem2.2}; by \Ar{E1p}, $\abs{\norm{ e}^2-N}\le N\varepsilon_1\le N\tilde\delta_n$, so with \Ar{E},
+$\norm{ y_c}^2\le2\norm{\mu}^2+2\norm{ e}^2\le2nM_E+2N(1+\tilde\delta_n)\le4n(M_E+1)$ and
+$b=b_0\norm{ y_c}^2/N\le6b_0(M_E+1)$. In \eqref{A4:eq3.1}: $\nu\le n$, this bound, and $n^3\le(n+1)^2(n-1)$.
 
-\emph{(S3).} By \Ar{D1} and \eqref{A4:eq0.1}, for $S\supseteq S_0$:
-$Q_S\ge\lVert(I-P_S)y_c\rVert^2=\lVert e\rVert^2-\lVert P_Se\rVert^2\ge N-29K^2\sqrt{n\log n}-C_N(q+1)\log n\ge N(1-\tilde\delta_n)$.
-By \Ar{D1}, $t_{S_0}\ge0$, so $\lVert y_c\rVert^2\ge Q_{S_0}\ge N(1-\tilde\delta_n)\ge N/2$. Hence $s_y^2\ge\frac12$, the response
-is not constant, and $b=b_0s_y^2>0$.
+\emph{(S3).} \Ar{E3p} at $t=\log n$ ($\varepsilon_2=\tilde\delta_n\le\frac12$). By \Ar{D1}, $t_{S_0}\ge0$, so
+$\norm{ y_c}^2\ge Q_{S_0}\ge N/2$: $s_y^2\ge\frac12$ and $b=b_0s_y^2>0$.
 
-\emph{(S4).} $2j+3x_j=5j+3j\log p+3\log n\le C_Aj\log n$. Lemma~\ref{A4:lemPR} with $(\mathsf A,\mathsf D)=(S_0,S_J)$; by \Ar{S},
-$\lVert\mathsf W_{S_0}\rVert^2\le\bar\varkappa_nC_As_0\log n\le2C_Aq\log n$, and
-$2\delta_n\sqrt n\abs{\bar\varepsilon}\le2\delta_nK\sqrt{2\log n}$. So the additive term is at most $\Delta^{\rm s}_n$, and
-$(1+5\delta_n)(\lVert\mathsf W_J\rVert+\Delta^{\rm s}_n)^2\le(1+5\delta_n)\lVert\mathsf W_J\rVert^2+2(2\sqrt{2C_Aj\log n}\,\Delta^{\rm s}_n+(\Delta^{\rm s}_n)^2)$.
+\emph{(S4).} $2j+3x_j=5j+3j\log p+3\log n\le C_Aj\log n$, and \Ar{S}. Lemma~\ref{A4:lemPR} with
+$(\mathsf A,\mathsf D)=(S_0,S_J)$: by \Ar{S}, $\norm{\mathsf W_{S_0}}^2\le\bar\varkappa_nC_As_0\log n\le2C_Aq\log n$, and by \Ar{N1p}
+$2\delta_n\sqrt n\abs{\bar\varepsilon}\le2\delta_nK\sqrt{2\log n}$; so the additive term is at most $\Delta^{\rm s}_n$, and
+expanding $(1+5\delta_n)(\norm{\mathsf W_J}+\Delta^{\rm s}_n)^2$ with $\norm{\mathsf W_J}^2\le2C_Aj\log n$, $1+5\delta_n\le2$
+bounds the cross terms by $j\omega^{\rm s}_n$.
 
-\emph{(S5).} Since $\log p\le A\log n$ and $1,\log2\le\log n$:
-$x_G=j_*\log p+s_0\log2+\log(j_*+1)+\log n\le\{Aj_*+s_0+\log(j_*+1)+1\}\log n$, so
-$2s_0+3x_G\le\{2s_0+3[Aj_*+s_0+\log(j_*+1)+1]\}\log n=C_*\log n$. Lemma~\ref{A4:lemPR} with $(\mathsf A,\mathsf D)=(S,S')$:
-$\lVert\mathsf W_S\rVert^2\le2C_Aq\log n$ by \Ar{S} (if $S\ne\emptyset$), so by \Ar{G4p}
+\emph{(S5).} As $\log p\le A\log n$ and $1,\log2\le\log n$: $2s_0+3x_G\le C_*\log n$. Lemma~\ref{A4:lemPR} with
+$(\mathsf A,\mathsf D)=(S,S')$, $\norm{\mathsf W_S}^2\le2C_Aq\log n$ by \Ar{S} (if $S\ne\emptyset$), and \Ar{G4p}:
 $N_S\le(1+5\delta_n)(\sqrt{\bar\varkappa_nC_*\log n}+\Delta^{\rm s}_n)^2\le\varkappa(1+\iota_n)C_*\log n$.
 
-\emph{(S6), written out} (the computation of the two-floors lemma, Step~5 Lemma~\ref{lem:B-floor}(vi)). Let
-$j\in J_n$, that is $\varphi^2(b^{\Cc}_j)^2\ge C_\beta^2\log(p\sqrt n)/n$. Three facts: $\theta^{*2}_j\ge(b^{\Cc}_j)^2/2$ \Ar{S1};
-$\varphi_0^2=\varphi^2/4$; and $\log(p\sqrt n)\ge\frac12\log n$. So
-\[\theta^{*2}_j\,\frac{n\varphi_0^2}{\log n}\ge\frac{(b^{\Cc}_j)^2}2\cdot\frac{\varphi^2}4\cdot\frac n{\log n}\ge\frac{C_\beta^2}8\cdot\frac{\log(p\sqrt n)}{\log n}\ge\frac{C_\beta^2}{16}=c,\]
-that is $j\in J^{\rm samp}_n$. If A7$'$(b) holds at $n$, then $\varphi b^{\Cc}_j\ge\varphi\bbmin\ge C_\beta\sqrt{\log(p\sqrt n)/n}$
-for every $j\in S_0$, so $J_n=S_0$.
+\emph{(S6).} Let $j\in J_n$: $\varphi^2(b^{\Cc}_j)^2\ge C_\beta^2\log(p\sqrt n)/n$. By (S1), $\varphi_0^2=\varphi^2/4$ and
+$\log(p\sqrt n)\ge\frac12\log n$,
+\[\theta^{*2}_j\,\frac{n\varphi_0^2}{\log n}\ge\frac{(b^{\Cc}_j)^2}2\cdot\frac{\varphi^2}4\cdot\frac n{\log n}
+\ge\frac{C_\beta^2}8\cdot\frac{\log(p\sqrt n)}{\log n}\ge\frac{C_\beta^2}{16}=c.\]
+Under A7$'$(b) at $n$, $\varphi b^{\Cc}_j\ge\varphi\bbmin\ge C_\beta\sqrt{\log(p\sqrt n)/n}$ for every $j\in S_0$.
 \end{proof}
 
 \AfourSub{3.3}{Supersets}
+In $\S\S\ref{A4:s3.3}$--\ref{A4:s3.4}, every bound on $\mathrm{BF}_J$, $\Xi_j$ or $\ell(S)$ is on $\mathcal G_n$.
 
 \begin{lemma}[One superset]\label{A4:lem3.2}
-On $\mathcal G_n$, $n\ge\max\{n_{\rm II},n_c\}$, for $1\le\abs J=j\le\bar\jmath$:
-\[\mathrm{BF}_J\le a_j\,e^{\lVert\mathsf W_J\rVert^2/2}\,\mathbf 1\{\lVert\mathsf W_J\rVert^2\le\bar\varkappa_n\tau_j\},\qquad
+For $1\le\abs J=j\le\bar\jmath$:
+\[\mathrm{BF}_J\le a_j\,e^{\norm{\mathsf W_J}^2/2}\,\mathbf 1\{\norm{\mathsf W_J}^2\le\bar\varkappa_n\tau_j\},\qquad
 a_j:=\frac{w(s_0+j)}{w(s_0)}[c_D(n+1)]^{-j/2}e^{\rho_n+j\varepsilon^\flat_n}.\]
 \end{lemma}
 \begin{proof}
-Exactly, $\mathrm{BF}_J=\frac{w(s_0+j)}{w(s_0)}(D_{S_0}/D_{S_J})^{1/2}\big(1+\frac{t_{S_J}-t_{S_0}}{2b+Q_{S_J}}\big)^\nu$.
-The determinant factor is at most $[c_D(n+1)]^{-j/2}$ \Ar{DG}. By \Ar{D10} with $g=N\varphi_0^2$ (\Ar{Flam} at
-$J=\emptyset$), $t_{S_J}-t_{S_0}\le\frac n{n+1}[\chi^2_J+\eta_n\lVert y_c\rVert^2]$. By \Ar{S3},
-$2b+Q_{S_J}\ge N(1-\tilde\delta_n)$. With $\log(1+x)\le x$, $\frac{\nu n}{(n+1)N}=\frac12(1+\frac{0.02n+1}{n^2-1})$, and
-$\nu\frac n{n+1}\frac{\eta_n\lVert y_c\rVert^2}{N/2}\le\rho_n$ by \eqref{A4:eq3.1} of $\S\ref{A4:s3.4}$, which uses only $\nu\le n$ and \Ar{S2}:
+$\mathrm{BF}_J=\frac{w(s_0+j)}{w(s_0)}(D_{S_0}/D_{S_J})^{1/2}\big(1+\frac{t_{S_J}-t_{S_0}}{2b+Q_{S_J}}\big)^\nu$. The determinant factor
+is at most $[c_D(n+1)]^{-j/2}$ \Ar{DG}. By \Ar{D10} with $g=N\varphi_0^2$ (\Ar{Flam} at $J=\emptyset$),
+$t_{S_J}-t_{S_0}\le\frac n{n+1}[\chi^2_J+\eta_n\norm{ y_c}^2]$; by \Ar{S3}, $2b+Q_{S_J}\ge N(1-\tilde\delta_n)\ge N/2$. With
+$\log(1+x)\le x$, $\frac{\nu n}{(n+1)N}=\frac12(1+\frac{0.02n+1}{n^2-1})$ and \eqref{A4:eq3.1}:
 $\nu\log(1+\cdot)\le\frac{\upsilon_n}2\chi^2_J+\rho_n$. By \Ar{S4},
-$\frac{\upsilon_n}2\chi^2_J\le\frac{1+\varepsilon'_n}2\lVert\mathsf W_J\rVert^2+\frac{j\upsilon_n\omega^{\rm s}_n}2$, and on
-$\{\lVert\mathsf W_J\rVert^2\le\bar\varkappa_n\tau_j\}$,
-$\frac{\varepsilon'_n}2\lVert\mathsf W_J\rVert^2\le j\varepsilon'_n\bar\varkappa_nC_A\log n/2$.
+$\frac{\upsilon_n}2\chi^2_J\le\frac{1+\varepsilon'_n}2\norm{\mathsf W_J}^2+\frac{j\upsilon_n\omega^{\rm s}_n}2$, the indicator is $1$, and
+$\frac{\varepsilon'_n}2\norm{\mathsf W_J}^2\le j\varepsilon'_n\bar\varkappa_nC_A\log n/2$.
 \end{proof}
 
-Let $\Upsilon_n^{>j_1}:=\sum_{j=j_1+1}^{\bar\jmath}\sum_{\abs J=j}a_je^{\lVert\mathsf W_J\rVert^2/2}\mathbf 1\{\lVert\mathsf W_J\rVert^2\le\bar\varkappa_n\tau_j\}$.
-By Lemma~\ref{A4:lem3.2}, on $\mathcal G_n$: $\sum_{j>j_1}\Xi_j\le\Upsilon_n^{>j_1}$ for every integer $j_1\ge0$.
+Let $\Upsilon_n^{>j_1}:=\sum_{j=j_1+1}^{\bar\jmath}\sum_{\abs J=j}a_je^{\norm{\mathsf W_J}^2/2}
+\mathbf 1\{\norm{\mathsf W_J}^2\le\bar\varkappa_n\tau_j\}$. By Lemma~\ref{A4:lem3.2}: $\sum_{j>j_1}\Xi_j\le\Upsilon_n^{>j_1}$ for every
+integer $j_1\ge0$.
 
 \begin{lemma}[Superset sums at the power $\lambda_n$]\label{A4:lem3.3}
-For $n\ge\max\{n_{\rm II},n_c\}$ and every integer $j_1\ge0$:
+For every integer $j_1\ge0$:
 \begin{enumerate}[label=\textup{(\alph*)}]
 \item $\E[(\Upsilon_n^{>j_1})^{\lambda_n}]\le4e\,K_{s_0,j_1}\mathfrak q_n^{\,j_1+1}$;
 \item $\mathfrak q_n^{1/\lambda_n}\le C_{\mathfrak q}\,\rnk$ and $\mathfrak q_n\le\frac12$;
@@ -798,164 +697,114 @@ For $n\ge\max\{n_{\rm II},n_c\}$ and every integer $j_1\ge0$:
 \begin{proof}
 (b) $1/\lambda_n=\varkappa(1+\varsigma_n)$ with
 $\varsigma_n=\frac{\bar\varkappa_n/\varkappa}{1-1/\log n}-1\le2(\bar\varkappa_n/\varkappa-1+1/\log n)\le4/\log n$. So
-$p^{1/\lambda_n-1}=p^{\varkappa-1}p^{\varkappa\varsigma_n}\le p^{\varkappa-1}e^{4A\varkappa}$ (as $p\le n^A$) and
+$p^{1/\lambda_n-1}\le p^{\varkappa-1}e^{4A\varkappa}$ ($p\le n^A$) and
 $(\log n)^{1/(2\lambda_n)}\le(\log n)^{\varkappa/2}e^{2\varkappa\log\log n/\log n}\le(\log n)^{\varkappa/2}e^{1.2}$. Hence
 \[\mathfrak q_n^{1/\lambda_n}=\tfrac12p^{1/\lambda_n-1}[c_D(n+1)]^{-1/2}e^{\varepsilon^\flat_n}(\log n)^{1/(2\lambda_n)}
 \le\tfrac12e^{1.3}c_D^{-1/2}e^{4A\varkappa}\,p^{\varkappa-1}(\log n)^{\varkappa/2}n^{-1/2}\le C_{\mathfrak q}\rnk.\]
-Also $\rnk\le n^{-\vartheta}(\log n)^{\varkappa/2}$ and $\lambda_n\ge\frac12$, so
-$\mathfrak q_n\le(C_{\mathfrak q}\rnk)^{\lambda_n}\le(\frac14)^{1/2}$.
+As $\rnk\le n^{-\vartheta}(\log n)^{\varkappa/2}$ and $\lambda_n\ge\frac12$: $\mathfrak q_n\le(C_{\mathfrak q}\rnk)^{\lambda_n}\le(\frac14)^{1/2}$.
 
-(a) By $(\sum a_i)^\lambda\le\sum a_i^\lambda$ and Lemma~\ref{A4:lemSC}(c) with radius $(\bar\varkappa_n\tau_j)^{1/2}$ and power
-$\lambda_n$ ($\bar\varkappa_n\tau_j\ge4j$; the radius is at most $C_R\log n$; $\lambda_n\le1$;
-$\lambda_n\varkappa(R_0)\le\lambda_n\bar\varkappa_n=1-1/\log n$):
+(a) Use $(\sum a_i)^\lambda\le\sum a_i^\lambda$ and Lemma~\ref{A4:lemSC}(c) with radius $(\bar\varkappa_n\tau_j)^{1/2}$ and power $\lambda_n$:
+$\bar\varkappa_n\tau_j\ge4j$; as $j\le\mbar\le q$, $\bar\varkappa_n\tau_j\le2(8+3A)(c_w+s)(\log n)^2\le C_R^2(\log n)^2$, so the radius
+is at most $C_R\log n\le\sqrt n/(16\mathsf b)$ by (c) and $\varkappa(R_0)\le\bar\varkappa_n$; $\lambda_n\le1$ as
+$\bar\varkappa_n\ge\varkappa\ge1$; $\lambda_n\varkappa(R_0)\le1-1/\log n$. So
 \[\E[(\Upsilon_n^{>j_1})^{\lambda_n}]\le\sum_{j>j_1}\binom{p-s_0}ja_j^{\lambda_n}\big[(\log n)^{j/2}+1\big].\]
-By \Ar{D3}, $\binom{p-s_0}j[\frac{w(s_0+j)}{w(s_0)}]^{\lambda_n}\le[2(j+1)^{s_0}2^{-j}]^{\lambda_n}p^{j(1-\lambda_n)}\le2(j+1)^{s_0}(2^{-\lambda_n}p^{1-\lambda_n})^j$.
-So the sum is at most $4e^{\rho_n}\sum_{j>j_1}(j+1)^{s_0}\mathfrak q_n^{\,j}\le4e\,K_{s_0,j_1}\mathfrak q_n^{\,j_1+1}$, because
-$\sum_{j>j_1}(j+1)^{s_0}\mathfrak q_n^{\,j}=\mathfrak q_n^{\,j_1+1}\sum_{i\ge0}(j_1+2+i)^{s_0}\mathfrak q_n^{\,i}\le K_{s_0,j_1}\mathfrak q_n^{\,j_1+1}$
-for $\mathfrak q_n\le\frac12$, and $e^{\rho_n}\le e$.
+By \Ar{D3}, $\binom{p-s_0}j[\frac{w(s_0+j)}{w(s_0)}]^{\lambda_n}\le[2(j+1)^{s_0}2^{-j}]^{\lambda_n}p^{j(1-\lambda_n)}
+\le2(j+1)^{s_0}(2^{-\lambda_n}p^{1-\lambda_n})^j$. So the sum is at most
+$4e^{\rho_n}\sum_{j>j_1}(j+1)^{s_0}\mathfrak q_n^{\,j}\le4e\,K_{s_0,j_1}\mathfrak q_n^{\,j_1+1}$, as $\mathfrak q_n\le\frac12$
+(so $\sum_{i\ge0}(j_1+2+i)^{s_0}\mathfrak q_n^{\,i}\le K_{s_0,j_1}$) and $e^{\rho_n}\le e$.
 
 (c) Markov's inequality at the power $\lambda_n\ge\frac12$.
 \end{proof}
 
-\emph{Where the rate comes from.} A fixed gap $1-\lambda\varkappa$ would lose a power of $n$. The gap $1/\log n$ costs the
-factor $(\log n)^{j/2}$ per model and gives $p^{\varkappa-1}(\log n)^{\varkappa/2}n^{-1/2}$ per added candidate. At
-$\varkappa=1$ this is $C\,r_n$.
-
-\begin{lemma}[Superset mass, summed]\label{A4:cor3.4}
-$\P\{\mathcal G_n\cap\{\sum_{j=1}^{\bar\jmath}\Xi_j>\Theta\,C_{\mathfrak q}\rnk\}\}\le4e\,K_{s_0,0}\Theta^{-1/2}$ for $\Theta\ge1$.
-\end{lemma}
-(This is Lemma~\ref{A4:lem3.3}(b), (c) at $j_1=0$ together with the display after Lemma~\ref{A4:lem3.2}.)
-
 \AfourSub{3.4}{Underfitting models}
-All statements are on $\mathcal G_n$, $n\ge\max\{n_{\rm II},n_c\}$, for an underfitting $S$ with $\abs S\le\mbar$.
+Let $S$ be underfitting with $\abs S\le\mbar$; the crude bound \Ar{D11} holds for every data set.
 \begin{itemize}
-\item[\textup{(U1)}]\AfourLab{U1}{(U1)} \emph{Crude bound, every such $S$.} $\ell(S)/\ell(S')\le(2p)^{\abs{J(S)}}(n+1)^{\abs{J(S)}/2}\le(2p)^{s_0}(n+1)^{s_0/2}$.
-  This is \Ar{D11}, for every data set in the domain.
-\item[\textup{(U2)}]\AfourLab{U2}{(U2)} \emph{Sharp bound when $\abs{J'(S)}\le j_*$} (written out
-  \Aimp{lemma ``ongood''(c) and lemma ``SvsSp'' of the sharp-bound argument [P3]}).
-  Let $E_n:=2b+\lVert e\rVert^2+\frac2{n+1}\lVert y_c\rVert^2$. Then
-  \textbf{(i)} $2b+Q_S\le E_n+V_S$; \textbf{(ii)} $N(1-\tilde\delta_n)\le E_n\le N(1+\delta''_n)$; \textbf{(iii)}
-  \[\frac{\ell(S)}{\ell(S')}\le(2p)^{\abs{J(S)}}(n+1)^{\abs{J(S)}/2}\exp\Big\{-\min\Big(\frac{V_S}8,\frac n5\Big)+\rho_n\Big\}.\]
-  \emph{Proof.} $S'=S_0\cup J'(S)$ with $\abs{J'(S)}\le j_*$, so by \Ar{Flam}, $\lmin(G_{S'})\ge N\varphi_0^2$,
-  and $\lmin(G_S)\ge N\varphi_0^2$ if $S\ne\emptyset$; and $N\varphi_0^2\ge1$.
+\item[\textup{(U2)}]\AfourLab{U2}{(U2)} \emph{Sharp bound when $\abs{J'(S)}\le j_*$.}
+Let $E_n:=2b+\norm{ e}^2+\frac2{n+1}\norm{ y_c}^2$. Then
+\textbf{(i)} $2b+Q_S\le E_n+V_S$; \textbf{(ii)} $N(1-\tilde\delta_n)\le E_n\le N(1+\delta''_n)$; \textbf{(iii)}
+\[\frac{\ell(S)}{\ell(S')}\le(2p)^{\abs{J(S)}}(n+1)^{\abs{J(S)}/2}\exp\Big\{-\min\Big(\frac{V_S}8,\frac n5\Big)+\rho_n\Big\}.\]
+\emph{Proof.} By \Ar{Flam}, $\lmin(G_{S'})\ge N\varphi_0^2\ge1$, and $\lmin(G_S)\ge N\varphi_0^2$ if $S\ne\emptyset$.
+(i) If $S\ne\emptyset$, \Ar{D1} with $g=N\varphi_0^2$ gives $M_S\succeq\frac n{n+1}(1-\frac1{n+1})P_S$, so
+$I-M_S\preceq(I-P_S)+\frac{2n+1}{(n+1)^2}P_S\preceq(I-P_S)+\frac2{n+1}P_S$; for $S=\emptyset$, $Q_\emptyset=\norm{ y_c}^2$. So
+$Q_S\le\norm{(I-P_S)y_c}^2+\frac2{n+1}\norm{ y_c}^2$, and
+$\norm{(I-P_S)y_c}^2=\norm{(I-P_{S'})e}^2+V_S\le\norm{ e}^2+V_S$, as $\operatorname{col}(X_{c,S})\subseteq\operatorname{col}(X_{c,S'})$ and
+$P_{S'}$ fixes $\mu_c$ \eqref{A4:eq0.1}.
+(ii) By \Ar{S2}: $E_n\ge\norm{ e}^2\ge N(1-\tilde\delta_n)$ and
+$E_n\le12b_0(M_E+1)+N+29K^2\sqrt{n\log n}+8(M_E+1)\le N(1+\delta''_n)$.
+(iii) By $\S\ref{A4:s0.2}$, $\frac{\ell(S)}{\ell(S')}=\frac{w(\abs S)}{w(\abs{S'})}\big(\frac{D_{S'}}{D_S}\big)^{1/2}(1-\mathsf x)^\nu$,
+$\mathsf x:=\frac{t_{S'}-t_S}{2b+Q_S}\in[0,1)$ by \Ar{D1} and $2b+Q_{S'}>0$. The first two factors are at most
+$(2p)^{\abs{J(S)}}$ \Ar{D3} and $(n+1)^{\abs{J(S)}/2}$ \Ar{D2}; $(1-\mathsf x)^\nu\le e^{-\nu\mathsf x}$. By \Ar{D5} (lower half, pair
+$S\subseteq S'$, $g=N\varphi_0^2$, $u=y_c$), $t_{S'}-t_S\ge\frac n{n+1}[V_S-\eta_n\norm{ y_c}^2]$. With (i),
+\[\nu\mathsf x\ \ge\ \nu\frac n{n+1}\frac{V_S-\eta_n\norm{ y_c}^2}{E_n+V_S}\ \ge\ \nu\frac n{n+1}\frac{V_S}{E_n+V_S}
+-\nu\frac n{n+1}\frac{\eta_n\norm{ y_c}^2}{E_n}\]
+(if $V_S\ge\eta_n\norm{ y_c}^2$, a larger denominator decreases the quotient; otherwise the middle term is negative
+and $\nu\mathsf x\ge0$); the last term is at most $\rho_n$ by \eqref{A4:eq3.1}, as $E_n\ge N/2$. Finally
+$\frac V{E_n+V}\ge\min(\frac V{2E_n},\frac12)$, $\nu\ge n/2$ and $E_n\le2N$ ($\delta''_n\le1$) give
+$\nu\frac n{n+1}\frac{V_S}{2E_n}\ge\frac{n^2V_S}{8(n^2-1)}\ge\frac{V_S}8$ and $\nu\frac n{n+1}\cdot\frac12\ge\frac{n^2}{4(n+1)}\ge\frac n5$.
+$\square$
+\item[\textup{(U3)}]\AfourLab{U3}{(U3)} \emph{Signal.} If $\abs{J'(S)}\le j_*$ and $J(S)$ contains some
+$j\in J^{\rm samp}_n$, then $\ell(S)/\ell(S')\le e^{\rho_n}n^{-2}$.
 
-  (i) If $S=\emptyset$, $Q_\emptyset=\lVert y_c\rVert^2=\lVert(I-P_\emptyset)y_c\rVert^2$. If $S\ne\emptyset$, \Ar{D1} with
-  $g=N\varphi_0^2\ge1$ gives $M_S\succeq\frac n{n+1}(1-\frac1{n+1})P_S$, so
-  $I-M_S\preceq(I-P_S)+\frac{2n+1}{(n+1)^2}P_S\preceq(I-P_S)+\frac2{n+1}P_S$. In both cases
-  $Q_S=y_c^\top(I-M_S)y_c\le\lVert(I-P_S)y_c\rVert^2+\frac2{n+1}\lVert y_c\rVert^2$. Since
-  $\operatorname{col}(X_{c,S})\subseteq\operatorname{col}(X_{c,S'})$,
-  $\lVert(I-P_S)y_c\rVert^2=\lVert(I-P_{S'})y_c\rVert^2+V_S$, and $(I-P_{S'})y_c=(I-P_{S'})e$ because $S'\supseteq S_0$ \eqref{A4:eq0.1};
-  so $\lVert(I-P_S)y_c\rVert^2\le\lVert e\rVert^2+V_S$. Add $2b$.
-
-  (ii) $E_n\ge\lVert e\rVert^2\ge N(1-\tilde\delta_n)$, and
-  $E_n\le12b_0(M_E+1)+N+29K^2\sqrt{n\log n}+8(M_E+1)\le N(1+\delta''_n)$, both by \Ar{S2}.
-
-  (iii) By $\S\ref{A4:s0.2}$, $\frac{\ell(S)}{\ell(S')}=\frac{w(\abs S)}{w(\abs{S'})}\big(\frac{D_{S'}}{D_S}\big)^{1/2}(1-\mathsf x)^\nu$ with
-  $\mathsf x:=\frac{t_{S'}-t_S}{2b+Q_S}$; $\mathsf x\ge0$ by \Ar{D1}, and $\mathsf x<1$ because $2b+Q_{S'}>0$. The prior
-  factor is at most $(2p)^{\abs{J(S)}}$ \Ar{D3}, the determinant factor at most $(n+1)^{\abs{J(S)}/2}$ \Ar{D2}, and
-  $(1-\mathsf x)^\nu\le e^{-\nu\mathsf x}$. By \Ar{D5} for the pair $S\subseteq S'$ with $u=y_c$, and
-  $\lVert P_{S'}y_c\rVert\le\lVert y_c\rVert$: $t_{S'}-t_S\ge\frac n{n+1}[V_S-\eta_n\lVert y_c\rVert^2]$. With (i),
-  \[\nu\mathsf x\ \ge\ \nu\frac n{n+1}\frac{V_S-\eta_n\lVert y_c\rVert^2}{E_n+V_S}\ \ge\ \nu\frac n{n+1}\frac{V_S}{E_n+V_S}-\nu\frac n{n+1}\frac{\eta_n\lVert y_c\rVert^2}{E_n}.\]
-  (First step: if $V_S\ge\eta_n\lVert y_c\rVert^2$, enlarging the denominator from $2b+Q_S$ to $E_n+V_S$ decreases the
-  quotient; otherwise the middle expression is negative and $\nu\mathsf x\ge0$. Second step: $E_n+V_S\ge E_n>0$.) The
-  last term is at most $\rho_n$: with $\nu\le n$, $\lVert y_c\rVert^2\le4n(M_E+1)$ and $E_n\ge N/2$,
-  \begin{equation}\label{A4:eq3.1}\tag{3.1}
-  \nu\frac n{n+1}\frac{\eta_n\lVert y_c\rVert^2}{N/2}\le\frac{8n^3(M_E+1)}{(n+1)^2N^2\varphi_0^2}\le\frac{8(M_E+1)}{N\varphi_0^2}=\rho_n,\qquad\text{because }n^3\le(n+1)^2(n-1).
-  \end{equation}
-  For the main term, $\frac V{E_n+V}\ge\min(\frac V{2E_n},\frac12)$; with $\nu\ge n/2$ and $E_n\le2N$ (as
-  $\delta''_n\le1$): $\nu\frac n{n+1}\frac{V_S}{2E_n}\ge\frac{n^2}{8(n^2-1)}V_S\ge\frac{V_S}8$, and
-  $\nu\frac n{n+1}\cdot\frac12\ge\frac{n^2}{4(n+1)}\ge\frac n5$ for $n\ge4$. $\square$
-\item[\textup{(U3)}]\AfourLab{U3}{(U3)} \emph{Signal} \Aimp{signal lemma and signal-gain lemma of the sharp-bound argument [P3]}. If $\abs{J'(S)}\le j_*$ and $J(S)$ contains some
-  $j\in J^{\rm samp}_n$, then $\ell(S)/\ell(S')\le e^{\rho_n}n^{-2}$.
-
-  \emph{Proof.} By \Ar{D6} and \Ar{Flam}, $\Delta_S\ge N\varphi_0^2\theta^{*2}_j\ge(1-\frac1n)c\log n\ge c'\log n$. By \Ar{S5}
-  and the choice of $n_{\rm II}$, $N_S\le\varkappa(1+\iota_n)C_*\log n\le\frac{c'}4\log n\le\frac14\Delta_S$. Since
-  $(P_{S'}-P_S)y_c=(I-P_S)\mu_c+(P_{S'}-P_S)e$, $\sqrt{V_S}\ge\sqrt{\Delta_S}-\sqrt{N_S}\ge\frac12\sqrt{\Delta_S}$, so
-  $V_S/8\ge c'\log n/32$. By \Ar{U2}, $p\le n^A$, $\abs{J(S)}\le s_0$ and $\log2+\frac12\log(n+1)\le\log n$:
-  $\ell(S)/\ell(S')\le\exp\{s_0(A+1)\log n+\rho_n-\min(c'\log n/32,\ n/5)\}\le e^{\rho_n}n^{-2}$, because
-  $c'/32>s_0(A+1)+2$. $\square$
-
-  This is where $\Csel$ enters: $4\varkappa C_*<c'$ is the first entry of $c_0^\varkappa$, and
-  $32[s_0(A+1)+2]<c'$ the second. The factor $\varkappa$ in front of $C_*$ is the leading constant of Lemma~\ref{A4:lemSC}(b);
-  the strict inequality $C_\beta>\Csel$ absorbs $1+\iota_n$.
-
-  \emph{Variant (a cross-check, not used by the proof).} \Ar{S5} can be had without the sharp tail of Lemma~\ref{A4:lemSC}(b).
-  Bound $N_S\le\lVert P_{S'}e\rVert^2$, and by Lemma~\ref{A4:lemPR} and \Ar{S}, $\lVert P_{S'}e\rVert^2\le\lVert\mathsf W_{S'}\rVert^2+o(1)$
-  uniformly (the block $u_{S'}$ has dimension at most $s+j_*$). By Markov's inequality and Lemma~\ref{A4:lemSC}(c) at the power
-  $\lambda_n$, for each such $S'$,
-  $\P\{\lVert\mathsf W_{S'}\rVert^2>\varkappa C_*\log n-1,\ \lVert\mathsf W_{S'}\rVert\le C_R\log n\}\le2(\log n)^{(s+j_*)/2}e^{-\lambda_n(\varkappa C_*\log n-1)/2}\le C(\log n)^{(s+j_*)/2}n^{-C_*/2}$,
-  because $\lambda_n\varkappa\log n\ge\log n-O(1)$. There are at most $(j_*+1)p^{j_*}\le(j_*+1)n^{Aj_*}$ unions, and
-  $C_*/2-Aj_*\ge s_0+\frac32>0$, so with probability tending to one $N_S\le\varkappa C_*\log n$ for all of them, with no
-  factor $1+\iota_n$. In the same spirit the ridge corrections can be bounded with the weak floor alone: by the spectral
-  lemma \Aimp{spectral lemma [P1] (c)}, $0\le Q_T-\lVert(I-P_T)y_c\rVert^2\le(1+1/g_0)\lVert y_c\rVert^2/(n+1)$ for $\abs T\le q$, a bounded
-  constant on the event; then $Q_S-Q_{S'}\ge V_S-D$ and \Ar{Flam} is needed only for the signal bound \Ar{D6}. Both
-  routes give the same $\Csel$ and the same rate.
+\emph{Proof.} By \Ar{D6} and \Ar{Flam}, $\Delta_S\ge N\varphi_0^2\theta^{*2}_j\ge(1-\frac1n)c\log n\ge c'\log n$. By \Ar{S5}
+and $n_{\rm II}$, $N_S\le\frac{c'}4\log n\le\frac14\Delta_S$. As $(P_{S'}-P_S)y_c=(I-P_S)\mu_c+(P_{S'}-P_S)e$,
+$\sqrt{V_S}\ge\sqrt{\Delta_S}-\sqrt{N_S}\ge\frac12\sqrt{\Delta_S}$, so $V_S/8\ge c'\log n/32$. By \Ar{U2}, $p\le n^A$,
+$\abs{J(S)}\le s_0$ and $\log2+\frac12\log(n+1)\le\log n$:
+$\ell(S)/\ell(S')\le\exp\{s_0(A+1)\log n+\rho_n-\min(c'\log n/32,\ n/5)\}\le e^{\rho_n}n^{-2}$, as
+$n/5\ge c'\log n/32$ and $c'/32>s_0(A+1)+2$. $\square$
 \end{itemize}
 
 \begin{lemma}[Assembling]\label{A4:lem3.5}
-Let $\mathcal U$ be a set of underfitting models in $\Om^w$ such that $\ell(S)/\ell(S')\le\kappa_n$ for every $S\in\mathcal U$
-with $\abs{J'(S)}\le j_*$. On $\mathcal G_n$,
+Let $\mathcal U$ be a set of underfitting models in $\Om^w$ with $\ell(S)/\ell(S')\le\kappa_n$ for every $S\in\mathcal U$
+with $\abs{J'(S)}\le j_*$:
 \[\sum_{S\in\mathcal U}\frac{\ell(S)}{\ell(S_0)}\le2^{s_0}\kappa_n\big(1+\Upsilon_n^{>0}\big)+2^{s_0}Z_n,\qquad
 Z_n:=(2p)^{s_0}(n+1)^{s_0/2}\,\Upsilon_n^{>j_*},\]
 and for every $\Theta\ge1$: $\P\{Z_n>\Theta\,\rnk\}\le4e\,K_{s_0,j_*}\Theta^{-1/2}$.
 \end{lemma}
 \begin{proof}
 $\frac{\ell(S)}{\ell(S_0)}=\frac{\ell(S)}{\ell(S')}\frac{\ell(S')}{\ell(S_0)}$, and $S'=S_0\cup J'(S)$ with
-$\abs{J'(S)}\le\bar\jmath$ arises from fewer than $2^{s_0}$ models $S$. For $\abs{J'}\le j_*$ use $\kappa_n$,
-and $1+\sum_{j\ge1}\Xi_j\le1+\Upsilon_n^{>0}$ for the second factor. For $\abs{J'}>j_*$ use \Ar{U1} and
-$\sum_{j>j_*}\Xi_j\le\Upsilon_n^{>j_*}$.
+$\abs{J'(S)}\le\bar\jmath$ arises from fewer than $2^{s_0}$ models $S$. For $\abs{J'}\le j_*$ use $\kappa_n$ and
+$1+\sum_{j\ge1}\Xi_j\le1+\Upsilon_n^{>0}$; for $\abs{J'}>j_*$ use \Ar{D11} and $\sum_{j>j_*}\Xi_j\le\Upsilon_n^{>j_*}$.
 
-For the tail, by Lemma~\ref{A4:lem3.3}(c) it is enough to show
-$(2p)^{s_0}(n+1)^{s_0/2}\mathfrak q_n^{(j_*+1)/\lambda_n}\le\rnk$. By Lemma~\ref{A4:lem3.3}(b) the left side is at most
+Tail: by Lemma~\ref{A4:lem3.3}(c) it is enough that $(2p)^{s_0}(n+1)^{s_0/2}\mathfrak q_n^{(j_*+1)/\lambda_n}\le\rnk$. By
+Lemma~\ref{A4:lem3.3}(b) the left side is at most
 \[C_{\mathfrak q}\rnk\cdot2^{1.5s_0}C_{\mathfrak q}^{\,j_*}(\log n)^{\varkappa j_*/2}\cdot p^{s_0}n^{s_0/2}\big(p^{\varkappa-1}n^{-1/2}\big)^{j_*}.\]
-Write $p=n^a$ with $0<a\le A$. The exponent of $n$ in the last factor is
-$\mathsf e(a)=(a+\frac12)s_0-j_*\{\frac12-a(\varkappa-1)\}$. Now $\frac12-a(\varkappa-1)\ge\vartheta$, and
+Write $p=n^a$, $0<a\le A$. The exponent of $n$ in the last factor is
+$\mathsf e(a)=(a+\frac12)s_0-j_*\{\frac12-a(\varkappa-1)\}$. Now $\frac12-a(\varkappa-1)\ge\vartheta$ and
 \[(A+\tfrac12)\{\tfrac12-a(\varkappa-1)\}-(a+\tfrac12)\vartheta=\tfrac{\varkappa}2(A-a)\ge0,\]
-so $\frac{(A+\frac12)s_0}{\vartheta}\{\frac12-a(\varkappa-1)\}\ge(a+\frac12)s_0$. Since
-$j_*\ge(A+\frac12)s_0/\vartheta+1$, $\mathsf e(a)\le-\{\frac12-a(\varkappa-1)\}\le-\vartheta$. The claim follows from the
-last condition in the definition of $n_{\rm II}$.
+so, as $j_*\ge(A+\frac12)s_0/\vartheta+1$, $\mathsf e(a)\le-\{\frac12-a(\varkappa-1)\}\le-\vartheta$. Conclude by the last
+condition of $n_{\rm II}$.
 \end{proof}
 
-\emph{This is where the enlarged floor is needed.} Beyond the floor window only the crude bound \Ar{U1} is available, and it
-costs $(2p)^{s_0}(n+1)^{s_0/2}$. Each extra candidate gains only $p^{\varkappa-1}n^{-1/2}$ (not $n^{-1/2}$), so the
-window must have $j_*\vartheta>(A+\frac12)s_0$. The computation keeps $p$ and does not replace it by $n^A$: the rate
-$\rnk$ depends on $p$, and the comparison has to hold for every $p$ between $2$ and $n^A$.
-
 \AfourSub{3.5}{Proof of Part I(ii)}
-Fix $\varepsilon\in(0,1)$. Let $\Theta_\varepsilon\ge1$ be such that
-$4e\max_{s_0\le s}\max\{K_{s_0,0},K_{s_0,j_*}\}\Theta_\varepsilon^{-1/2}\le\varepsilon/3$, and let
-$n\ge n_\varepsilon:=\max\{n_{\rm II},n_c,\lceil36/\varepsilon\rceil\}$, so $\P(\mathcal G_n^c)\le\varepsilon/3$. On
-$\mathcal G_n$ the data set is in the proof domain (by \Ar{S1} and $s_y^2\ge\frac12$, Lemma~\ref{A4:lem3.1}), so the failure
-convention is not invoked.
+Fix $\varepsilon\in(0,1)$, $\Theta_\varepsilon\ge1$ with
+$4e\max_{s_0\le s}\max\{K_{s_0,0},K_{s_0,j_*}\}\Theta_\varepsilon^{-1/2}\le\varepsilon/3$, and
+$n\ge n_\varepsilon:=\max\{n_{\rm II},n_c,\lceil36/\varepsilon\rceil\}$, so $\P(\mathcal G_n^c)\le\varepsilon/3$. On $\mathcal G_n$ the
+data set is in the proof domain (\Ar{S1}, \Ar{S3}), so the failure convention is not invoked. Let $\mathcal B_\varepsilon$ be
+the union of $\mathcal G_n^c$ and the events of Lemma~\ref{A4:lem3.3}(c) ($j_1=0$) and Lemma~\ref{A4:lem3.5} at
+$\Theta=\Theta_\varepsilon$: $\P(\mathcal B_\varepsilon)\le\varepsilon$, and off $\mathcal B_\varepsilon$, by Lemma~\ref{A4:lem3.3}(b),
+$\Upsilon_n^{>0}\le\Theta_\varepsilon C_{\mathfrak q}\rnk$ and $Z_n\le\Theta_\varepsilon\rnk$.
 
 \paragraph{(a).}
-Every $S\in\Om^w$ with $S\not\supseteq J_n$ misses some $j\in J_n\subseteq J^{\rm samp}_n$ \Ar{S6}, so it is
-underfitting and $j\in J(S)$. Let $\mathcal U$ be the set of these models. By \Ar{U3}, Lemma~\ref{A4:lem3.5} applies with
-$\kappa_n=e^{\rho_n}n^{-2}$. With \eqref{A4:eq0.2}, on $\mathcal G_n$:
+Every $S\in\Om^w$ with $S\not\supseteq J_n$ misses some $j\in J_n\subseteq J^{\rm samp}_n$ \Ar{S6}: it is underfitting with
+$j\in J(S)$. By \Ar{U3}, Lemma~\ref{A4:lem3.5} applies to these models with $\kappa_n=e^{\rho_n}n^{-2}$; with \eqref{A4:eq0.2},
+on $\mathcal G_n$,
 \[\Piw(S\not\supseteq J_n\mid D_n)\le2^{s_0}e^{\rho_n}n^{-2}(1+\Upsilon_n^{>0})+2^{s_0}Z_n .\]
-By Lemma~\ref{A4:lem3.3}(b), (c) at $j_1=0$ and Lemma~\ref{A4:lem3.5}, outside an event of probability at most $\varepsilon$ (the
-union of $\mathcal G_n^c$ and the two tail events): $\Upsilon_n^{>0}\le\Theta_\varepsilon C_{\mathfrak q}\rnk$ and
-$Z_n\le\Theta_\varepsilon\rnk$, hence (using $n^{-2}\le\rnk$ and $\rnk\le1$)
+Off $\mathcal B_\varepsilon$ (using $n^{-2}\le\rnk\le1$ and $\rho_n\le1$)
 \[1-\Piw(S\supseteq J_n\mid\DnC)\le K_\varepsilon\,\rnk,\qquad K_\varepsilon:=2^se(1+\Theta_\varepsilon C_{\mathfrak q})+2^s\Theta_\varepsilon .\]
-This is $\Piw(S\supseteq J_n\mid\DnC)=1-\OP(\rnk)$. ($J_n$ may be empty; then the left side is $0$.)
+This is $\Piw(S\supseteq J_n\mid\DnC)=1-\OP(\rnk)$ (trivially if $J_n=\emptyset$).
 
 \paragraph{(b).}
-Let A7$'$(b) hold for $n\ge n_\beta$ and let $n\ge\max\{n_\varepsilon,n_\beta\}$. Then $J_n=S_0$ \Ar{S6}. Every
-$S\in\Om^w\setminus\{S_0\}$ is a superset $S_J$ with $1\le\abs J\le\bar\jmath$, or is underfitting, in which
-case $J(S)$ contains an element of $J_n$. By \eqref{A4:eq0.2}, on $\mathcal G_n$:
+Let A7$'$(b) hold for $n\ge n_\beta$, and $n\ge\max\{n_\varepsilon,n_\beta\}$. Then $J_n=S_0$ \Ar{S6}, and every
+$S\in\Om^w\setminus\{S_0\}$ is a superset $S_J$ with $1\le\abs J\le\bar\jmath$, or is underfitting with an element of $J_n$
+in $J(S)$. By \eqref{A4:eq0.2}, on $\mathcal G_n$,
 \[1-\Piw(S_0\mid D_n)\le\Upsilon_n^{>0}+2^{s_0}e^{\rho_n}n^{-2}(1+\Upsilon_n^{>0})+2^{s_0}Z_n,\]
-so outside an event of probability at most $\varepsilon$,
-$1-\Piw(S_0\mid\DnC)\le(K_\varepsilon+\Theta_\varepsilon C_{\mathfrak q})\rnk$. This is
-$1-\Piw(\SzC\mid\DnC)=\OP(\rnk)$.
+so off $\mathcal B_\varepsilon$, $1-\Piw(\SzC\mid\DnC)\le(K_\varepsilon+\Theta_\varepsilon C_{\mathfrak q})\rnk$: this is $\OP(\rnk)$.
 
 \emph{PIP bound.} \Ar{D7} (first item) for $\pi^w$: $\max_j\abs{\PIP^w_j-\mathbf 1\{j\in S_0\}}\le1-\Piw(S_0\mid D_n)$ for
 every data set in the domain.
 
-\emph{HPM, MPM.} For $n$ so large that also $(K_\varepsilon+\Theta_\varepsilon C_{\mathfrak q})\rnk<\frac12$ (possible:
-$\rnk\le n^{-\vartheta}(\log n)^{\varkappa/2}\to0$), $\Piw(S_0\mid D_n)>\frac12$ with probability at least
-$1-\varepsilon$, and then $\HPM^w=\MPM^w=S_0$ by \Ar{D7} (second item). As $\varepsilon$ is arbitrary,
-$\Ps(\HPM^w=\MPM^w=\SzC)\to1$.
+\emph{HPM, MPM.} Once also $(K_\varepsilon+\Theta_\varepsilon C_{\mathfrak q})\rnk<\frac12$ ($\rnk\le n^{-\vartheta}(\log n)^{\varkappa/2}\to0$),
+$\Piw(S_0\mid D_n)>\frac12$ with probability at least $1-\varepsilon$, and then $\HPM^w=\MPM^w=S_0$ by \Ar{D7} (second item).
+As $\varepsilon$ is arbitrary, $\Ps(\HPM^w=\MPM^w=\SzC)\to1$.
 
-The constant $\Csel(s,A,\varkappa)$ does not depend on $c_w$. The onsets do, through $n_{\rm II}$ and $n_c$ at
-$c=c_w+s$; (b) also uses $n_\beta$. This proves Part~I(ii). $\blacksquare$
-
+This proves Part~I(ii) (the onsets depend on $c_w$, $\Csel$ does not). $\blacksquare$
