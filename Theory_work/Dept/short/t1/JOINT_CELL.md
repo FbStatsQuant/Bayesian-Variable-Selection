@@ -95,3 +95,28 @@ about 12 pp (v1.1: 13.5); §A.3 loses about 4.3 pp (T2's count).
 **Unverified, to check at writing:** that Theorem 1's core needs from the tools only the items T2's grep lists (T1's
 core audit agrees, at the level of lettered parts); that A.4(e) implies `lem:B-score`(b), (d) and `lem:B-aux-det`(b) in
 the forms the core uses (A0i l.544, 569, 628); the published statements T2 has not verified (its risks 1–3).
+
+## 8. Trace of $c_1$ through every consumer (owed before any yes to T2's item 1; manager's instruction, 2026-12-08)
+
+Method: grep for `576`, `6912` and for $e^{-c_1\cdots}$ over the appendix, the main text, the signed working proofs and
+Lean (commands in the lead's log); the hits were read.
+
+| Consumer | Where $c_1$ appears | Does it reach a signed constant or rate? |
+|---|---|---|
+| Design tool, §A.1 | `A0d_cited.tex` l.87 (definition); proof of `prop:B-conc`(a), (b): `A0i_cited_proofs.tex` l.221–231, 248 | – |
+| Design tool, §A.3 twin | `A2_thm2.tex` l.208, 241–244 (B.1/B.2) | – |
+| **Theorem 1** | `A1_thm1.tex` l.69 (restatement); through `lem:B-des`(P), (P$^+$): $(4p+1)e^{-c_1n/L^4}+e^{-c_2n/L^4}\le5p\,e^{-c_2n/L^4}$, which needs only $c_1\ge c_2$ ($1/6912\approx1.4\times10^{-4}\ge10^{-5}$) | **No.** $n_B$, $n_R$ and so $n_0^{\rm A}$ depend on $c_2$ only; $c_H$, $M_0$, $C_1$ do not involve $c_1$ |
+| **Corollary 2(i)** | through Theorem 1 only | No |
+| **Theorem 2 / Corollary 1** | through $P(\mathcal A_n^c)\le5n^Ae^{-c_2n/L^4}$ and the existence constants $C_E$, $n_E$ (T2 orchestrator's statement) | No (T2's statement; not re-derived by T1) |
+| **Corollary 2G** | no hit for `576` or $e^{-c_1\cdots}$ in `A4_cor2g_part1.tex`, `A4_cor2g_part2.tex`, `COR2G.md`. Its signed constant $193.9=C_*(5,2,26)$ comes from the chi-square form and the prior weights, not from $c_1$. It has its own concentration lemma (`A4:lemB`) | No, by the search; **the C2G orchestrator is asked to confirm** |
+| **Theorem 3, Corollary 3** | no hit in `A3_thm3.tex`, `A5_cor3.tex`, `THM3.md`, `COR3.md`; Cor 3 uses `lem:B-des` only through its conclusions | No, by the search |
+| **Theorem 4, Theorem 5** | no hit in `A6_thm4.tex`, `A7_thm5.tex`, `THM4.md`, `THM5.md` (Theorem 5 has its own design lemma) | No |
+| **Lean** | `Design/B1.lean` (l.19, 133–203) and `Design/BR.lean` (l.13, 175–267) state the bounds with $1/576$; both modules are shared by `ThmD` and `ThmS`. The six signed Lean mains do not expose $c_1$ | No signed statement is reached, but the paper and Lean would then differ in this internal constant |
+
+**Conclusion.** $c_1$ reaches no signed constant or rate, so the owner rule does not forbid T2's item 1. It would still
+move an internal constant of the paper's present witness and leave Lean on the old value. Decision J6 stands: **not
+now; yes only if HQ rules (CP-A D0/Q1) that internal constants may move**, and then with a line in the Lean handoff
+note. The saving is 8 lines.
+
+**T2's item 2 (degenerate directions).** Acceptable only if every consumer already verifies $\Gamma_T\succ0$ on the
+window verbatim. Theorem 1 and Theorem 2 do (A5); Cor 2G and Cor 3 are unchecked. Decision J7 stands: **no**.

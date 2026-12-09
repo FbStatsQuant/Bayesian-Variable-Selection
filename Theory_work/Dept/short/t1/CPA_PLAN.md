@@ -362,3 +362,10 @@ in `JOINT_CELL.md` §7 (J1–J9), sent to T2 for co-signature. In short:
 - §5's rows K1–K3, K12, K14 are read accordingly: K3's proofs of $\mathcal E_1$, $\mathcal E_2$ and the scalar facts, K12's
   prior, determinant and chi-square lemmas and the closed form in K14's neighbourhood are §A.3's text, not a rewrite
   of §A.1's.
+- **Trace of $c_1$ (recorded at the manager's request; full table in `JOINT_CELL.md` §8).** $c_1$ appears only in the
+  design tool (both copies), in Theorem 1's restatement and, through $(4p+1)e^{-c_1n/L^4}+e^{-c_2n/L^4}\le5p\,e^{-c_2n/L^4}$,
+  in bounds that need only $c_1\ge c_2$. No hit in Cor 2G, Theorem 3, Cor 3, Theorems 4 and 5 or their working proofs;
+  Cor 2G's signed $193.9$ does not involve it. Lean states the design bounds with $1/576$ in two shared modules. So
+  $c_1$ reaches no signed constant or rate; moving it stays "not now", pending D0/Q1, because it changes the paper's
+  present witness and would leave Lean on the old value. The degenerate-direction cut stays "no": Cor 2G and Cor 3 do
+  not verify its hypothesis verbatim.
