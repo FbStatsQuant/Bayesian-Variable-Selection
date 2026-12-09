@@ -120,3 +120,35 @@ note. The saving is 8 lines.
 
 **T2's item 2 (degenerate directions).** Acceptable only if every consumer already verifies $\Gamma_T\succ0$ on the
 window verbatim. Theorem 1 and Theorem 2 do (A5); Cor 2G and Cor 3 are unchecked. Decision J7 stands: **no**.
+
+## 9. Constraints from the Cor 2G team on the surviving statements (relayed by the manager, 2026-12-08 night; binding on the joint cell)
+
+Full table: `Theory_work/Dept/short/c2g/w1/E_ledger.md` §3 on `dept/theory-c2g-short`. Cor 2G is not edited in this
+campaign's joint work, so each item below must survive with its label, its lettering and its present generality.
+
+| Item | What must survive |
+|---|---|
+| `lem:B-post` | label and lettering; Cor 2G cites (a), (b), (d) at five places |
+| `lem:B-scale` | the general deterministic pair $(a_\circ,\sigma_\circ)$; letters (a)–(f), with (e) the only item under A1; Cor 2G uses it under a non-Gaussian law. Theorem 1's unit-noise restriction (R3) does not reach this lemma |
+| `lem:B-hell`(a) | the general-target form: any $P_x$, Borel $\mu^\dagger$, $\sigma_\dagger^2$, "for every data set" |
+| `lem:B-score` | (a), (b), (f), (g) as algebra for every data set with $p_{\rm ret}=p$ and a non-constant response; letters kept |
+| `lem:B-des` | a general integer window $q\ge1$; the events $\mathcal E_0$, $\mathcal E_1$, $\mathcal E_2(q)$, $\mathcal E^+_{\rm des}(q)$ by name, for a deterministic $\beta^*$, with no response law in the statement; items (i), (iii), (iv), (v)(DG) lettered as now; (P$^+$) at $q_n(1)$ with $n_B$, $c_2$; the values $g_0=c_\psi/8$, $c_D=g_0/(1+g_0)$, $M_E=2\bar\kappa$, $M_C=16\bar\kappa/c_\psi$; the remark "M = 1 is always admissible" |
+| `lem:B-aux-det` | (b), (c) |
+| `lem:B-aux-prior` | (a) |
+| `lem:B-aux-tail` | (a), (b), (c), with $s_0=0$ allowed in (c) |
+| `lem:B-aux-ridge` | (a), (b) at $c=1$ |
+| `lem:B-aux-chi` | (a), both tails, in the form $2d+3x$ |
+| Theorem 1 | the explicit-constant form ($M_0$, $c_H$, $n_0(M)$); the size clause inside the same event as the density clause; "Step 1"; the proof's design events at level 1 |
+| `rem:th-thresholds` | not used by Cor 2G |
+
+If lemmas are merged in the one-copy step (D5), either both labels are kept with these letters, or a letter map is
+published with the merge. Cor 2G will not cite the fixed-design lemma (its Part I noise is not Gaussian), so ruling R3
+(unit noise, $\kappa_0=\frac12$ in `lem:B-aux-core` and `prop:B-contract`) stands.
+
+Requests from the Cor 2G team, answered by the T1 orchestrator under HQ's rule (no generalisation that serves another
+result only): keep `lem:B-aux-subg`(iv): yes; state `lem:B-hell`(b) for an arbitrary residual vector: no; the surviving
+smoother keeps `A2:smoother`(b)–(e) verbatim with $\frac n{n+1}$ and the lower bound: yes; keep `lem:B-aux-tail`(a),
+(b): yes.
+
+Note on `lem:B-aux-ridge`: Theorem 1's writing wave places it next to the fixed-design lemma (general $c$, used at
+$c=\frac12,2$). Cor 2G cites (a), (b) at $c=1$, so the label and letters stay wherever it sits.
