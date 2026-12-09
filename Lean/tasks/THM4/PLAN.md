@@ -63,6 +63,9 @@ Total estimated in-house code: **~3,800–4,800 LOC** across 13 modules.
 | 1.5 | `Thm4/AbstractCltCore.lean` | Standalone SMC martingale CF CLT engine (`A6:e-Sigma`, Steps 1–5, pooled CLT, `LevyConvergence`) | Wave 1.5 (Astra 2C) |
 | 2A | `Thm4/WorstCaseCore.lean` | Standalone §A.7.14 worst-case 2-state family, coalescence `(1-1/N)^T`, sharpness & `T=1` lower bound | Wave 2A (CP Opus 2D) |
 | 2A | `Thm4/ReversibilityCore.lean` | Standalone `Lemma 0` (backward sampler) + `Lemma 3` (reversibility) + `Lemma 4` (stationary recording) | Wave 2A (CP Opus 2E) |
+| 2B | `Thm4/RandomCalibCore.lean` | Standalone §A.7.12 disintegration & conditional law kernel, Part 5(a)–(c) fixed/random Borel–Cantelli, §A.7.13 guarded delivery | Wave 2B (Astra 2F) |
+| 2B | `Thm4/PosteriorOrderCore.lean` | Standalone §A.7.2 Lemma P bridge (`SmcBvs.Posterior.ClosedForm`) + `lexLT`/`modelGt` strict total order & `IsSuccMax` | Wave 2B (Astra 2G) |
+| 2B | `Thm4/ListCatCore.lean` | Standalone `List`-based `catIndex`/`catDraw`/`seqMap`/`drawOrder` uniform `1/m!` bijection law & joint Borel measurability | Wave 2B (Astra 2H) |
 | 2 | `Thm4/Positive.lean` | §A.7.2 `Lemma P`, §A.7.3 `Lemma 0` (backward sampler) | Planned |
 | 2 | `Thm4/StreamMachine.lean` | §A.7.1 `(M1)–(M3)`, §A.7.4 `Lemma 1(c)`, §A.7.12 `Lemma 12` measurability | Planned |
 | 2 | `Thm4/Structure.lean` | §A.7.5 `Lemma 2` (`P1`, `P2`, `P3`) | Planned |
