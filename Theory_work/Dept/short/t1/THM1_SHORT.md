@@ -68,10 +68,14 @@ Whole paper (pages; clean three-pass builds):
 | frozen original (2026-12-07 build) | 243 | 56 (pp. 47–102) | 12 (pp. 103–114) |
 | after the misspecification removal `a3d846e9` (Team T1) | 231 | 45 | 13 |
 | after the new Corollary 2G `beae3dc1` | 223 | | |
-| after Team T2's selection cut `062cc396` | @@P_T2@@ | @@A1_T2@@ | @@A2_T2@@ |
-| **after the port of Theorem 1 `@@PORT_SHA@@`** | **@@P_PORT@@** | **@@A1_PORT@@** | **@@A2_PORT@@** |
+| after Team T2's selection cut `062cc396` | 209 (Team T2's build) | 29 (manager's figure) | 13 |
+| after Team T2's §A.3 port with the shared tools file, and a Cor 2G remark (`c5bb1840`; the port's base) | 208 | 35 (pp. 47–81; the tools file is its last subsection) | 13 (pp. 81–93) |
+| **after the port of Theorem 1 `@@PORT_SHA@@`** | **195** | **21** (pp. 47–67) | **12** (pp. 67–78) |
 
-§A.2 grows in pages because the lemmas only Theorem 1 uses moved into it from §A.1 (decision D2).
+The port takes 13 pages off the paper. §A.2 stays at 12 pages although the fixed-design lemma, the transfer lemma and
+the contraction bound moved into it from §A.1 (decision D2); it no longer holds Propositions S and C. Against the
+frozen original, §A.1 and §A.2 together go from 68 pages to 33, of which Team T1's part is the misspecification
+removal (12 pages off the paper) and this port (13 pages).
 
 ### 2.2 Lean
 
@@ -233,7 +237,7 @@ restated agrees with §A.1 (third Fable, B2).
 | **R6, one design statement** | not done | HQ: do it with D5, or accept two statements |
 | **Astra's further cuts (46–76 lines)** | not done | follow-up with D5 |
 | **Data-set symbol** | the appendix prints $D_n$, Section 4 prints $\mathcal D_n$ | Writing Dept, one choice for the whole appendix |
-| **Combined-tree build before D5 (HQ's condition)** | the port's build on top of `062cc396` is that record: `@@PORT_SHA@@`, @@P_PORT@@ pages, 0 undefined references | – |
+| **Combined-tree build before D5 (HQ's condition)** | done twice: Team T2's build at `062cc396` (209 pages, 0 undefined references) and the port's build, `@@PORT_SHA@@` (195 pages, 0 undefined references, 0 multiply defined labels) | – |
 
 Not checked by anyone: the Lean code was not rebuilt by Team T1 (the Lean Dept's job 3157557 is the record).
 
