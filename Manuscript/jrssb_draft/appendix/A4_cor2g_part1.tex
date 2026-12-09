@@ -16,8 +16,8 @@ We prove Part~I of Corollary~\ref{cor:manyG} under its assumptions (A3--A6, A7$'
 \ref{A4:lemE3}, \ref{A4:lemSC}, \ref{A4:lemPR}; $\S2$: Part~I(i); $\S3$: Part~I(ii).
 \AfourPart{0}{Conventions, reduction, deterministic facts}{}
 \paragraph{Inputs.} Lemmas~\ref{lem:B-post}, \ref{lem:B-score}, \ref{lem:B-scale}, \ref{lem:B-hell},
-\ref{lem:B-aux-det}, \ref{lem:B-aux-prior}, \ref{lem:B-aux-tail}, \ref{lem:B-aux-ridge} of Appendix~\ref{app:prelim} are
-used as stated, only as deterministic facts or for the conditional law of a posterior draw; every step using the law
+\ref{lem:B-aux-det}, \ref{lem:B-aux-prior}, \ref{lem:B-aux-tail} of Section~\ref{app:prelim} and
+Lemma~\ref{lem:B-aux-ridge} of Section~\ref{app:thm1} are used as stated, only as deterministic facts or for the conditional law of a posterior draw; every step using the law
 of the data is proved here.
 \paragraph{Symbols.} $K\ge1$, $L$: the constants of (R1), A4; $\varkappa\ge1$ (R2).
 $K_{\rm cap}:=\min\{p,\lfloor n/2\rfloor\}$ (size cap); $b=b_0s_y^2$ (inverse-gamma rate); $\mathsf b:=4LK$
@@ -48,7 +48,7 @@ $\lVert y_c\rVert^2=Ns_y^2$; $\nu=0.01+n/2$; $w(k)=\frac12/\binom{2p-1}k$;
 $\ell(S):=w(\abs S)D_S^{-1/2}(2b+Q_S)^{-\nu}$, $S\subseteq[p]$. By Lemma~\ref{lem:B-score}(a),(b),(h):
 $\pi(S)=\ell(S)/\sum_{\Om}\ell$ on $\Om=\{\abs S\le K_{\rm cap}\}$, and given $(S,y)$, $v\sim\mathrm{IG}(\nu,b+Q_S/2)$,
 $\theta_S\mid v\sim N(nH_S^{-1}X_{c,S}^\top y_c,\ nvH_S^{-1})$. The $\R^n$ lemmas of Appendix~\ref{app:prelim} pass to
-these coordinates by $M_S=U^\top\mathsf M_SU$, $P_S=U^\top P_{X_S}U$, $2b+Q_S=s_y^2(2b_0+\SSq_S)$, $G_S$ unchanged;
+these coordinates by $M_S=U^\top\mathsf M_SU$, $P_S=U^\top P_{X_S}U$, $2b+Q_S=s_y^2(2b_0+Q^\circ_S)$ with $Q^\circ_S$ the $Q_S$ of~\eqref{eq:HS}, $G_S$ unchanged;
 $A\mapsto U^\top AU$ preserves the Loewner order. With $\theta^*:=D_x\beta$, $\mu_c:=X_c\theta^*$, $\mu:=X\theta^*$,
 $e:=U^\top\varepsilon$ ($\varepsilon\in\R^n$):
 \begin{equation}\label{A4:eq0.1}\tag{0.1}

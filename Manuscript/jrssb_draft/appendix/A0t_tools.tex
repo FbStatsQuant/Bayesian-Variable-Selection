@@ -1,11 +1,12 @@
 % A0t_tools.tex -- tools for the exact posterior and for the design rows: one copy, shared by the proofs of the
 % results of Section 4. Written by Team T2 from the short proof of Theorem 2 (THM2_SHORT.md v1.1): standing notation,
 % Lemmas A.1--A.6 (algebra of the posterior), Lemma C.1 (chi-square facts), Lemmas B.1--B.3 (concentration of the rows).
-% Labels A2:*; item letters as cited by the other proofs.
+% Labels A2:*; item letters as cited by the other proofs. D5 (Team T1, 2026-12-09): the items that Theorem 1 and later
+% results need and Theorem 2 does not (labels A0t:*) were added; the earlier copies in A0c/A0i are crosswalks now.
 \subsubsection{Tools for the exact posterior and for the design rows}\label{sec:B-posttools}
 
-This section is self-contained. Its notation is fixed in the next paragraph and is the notation of
-Section~\ref{app:thm2}; it does not use the notation of Sections~\ref{sec:B-notation}--\ref{sec:B-cited-proofs}.
+This section gives, once, the tools that the proofs of Theorems~\ref{thm:dist} and~\ref{thm:select} and of the later
+results share. Its notation is that of Section~\ref{sec:B-notation}; the next paragraph recalls the objects it uses.
 
 \textbf{Standing notation.} $C:=I_n-\mathbf 1\mathbf 1^\top/n$. For a data set $(X^r,y^r)$ with a defined posterior: $p_{\rm ret}$
 is the number of predictors that are not constant in the sample; $\hat s_j^2:=\|Cx^r_j\|^2/(n-1)$;
@@ -108,6 +109,103 @@ which is at least 1, and at least $f(g)^j$ under the floor; and $f(g)\ge(n+1)g/(
 
 \end{proof}
 
+% D5 additions (Team T1, from J3_additions.tex): setting, conditional laws, ridge fit, determinants, mixture density.
+\paragraph{Setting of Lemmas~\ref{A0t:condlaw}--\ref{A0t:mix}.} A data set with a defined posterior, in the standing notation ($p$ stands for
+$p_{\rm ret}$). For a model $S$ let $\mathsf M_S:=nX_SH_S^{-1}X_S^\top$ (the matrix $\mathsf M$ of
+Lemma~\ref{A2:smoother} with $\mathsf A=X_S$), and let $P_{X_S}$ be the orthogonal projection onto the column space of $X_S$.
+
+% D5 (from lem:B-score(g), (h); the old label is a crosswalk in A0c_tools.tex)
+\begin{lemma}[conditional posterior given the model]\label{A0t:condlaw}
+In the setting above, with $z_S=X_S^\top\tilde y$ of~\eqref{eq:HS}:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item[(a)] \emph{(Standardised scale.)} $S\mapsto\Pi(S\mid D_n)$ is the exact model marginal of the working
+    model $\tilde y\mid S,\vartheta_S,\tau^2\sim\Normal_n(X_S\vartheta_S,\tau^2I_n)$, $\vartheta_S\mid S,\tau^2\sim\Normal(0,n\tau^2(G_S+I)^{-1})$,
+    $\tau^2\sim\IG(a_0,b_0)$, $S\sim\varpi(\abs S)$ (Lemma~\ref{A2:closedform}). Given $S$,
+    $\vartheta_S\mid\tau^2,S,\tilde y\sim\Normal(nH_S^{-1}z_S,\ n\tau^2H_S^{-1})$ and $\tau^2\mid S,\tilde y\sim\IG(a_0+n/2,\ b_0+Q_S/2)$.
+\item[(b)] \emph{(Response scale.)} With $\theta_S:=s_y\vartheta_S$ and $v:=s_y^2\tau^2$,
+    $\theta_S\mid v,S\sim\Normal(nH_S^{-1}X_S^\top C\yr,\ nvH_S^{-1})$ and
+    $v\mid S\sim\IG(a_0+n/2,\ b_0s_y^2+s_y^2Q_S/2)$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) The model marginal is Lemma~\ref{A2:closedform}, whose proof integrates this working model. Given $S$ and $\tau^2$, the
+joint density of $(\tilde y,\vartheta_S)$ is the integrand of Lemma~\ref{A2:slab} with $a=n$, $\mathsf A=X_S$, $Y=\tilde y$,
+$v=\tau^2$. Its proof completes the square: the exponent is
+$-\{(\vartheta_S-m)^\top\frac{H_S}n(\vartheta_S-m)+Q_S\}/(2\tau^2)$ with $m=nH_S^{-1}z_S$, so
+$\vartheta_S\mid\tau^2,S,\tilde y\sim\Normal(nH_S^{-1}z_S,n\tau^2H_S^{-1})$; and the integral over $\vartheta_S$ is
+$(2\pi\tau^2)^{-n/2}D_S^{-1/2}e^{-Q_S/(2\tau^2)}$. Times the $\IG(a_0,b_0)$ density, this is proportional in $\tau^2$ to
+$(\tau^2)^{-(a_0+n/2)-1}e^{-(b_0+Q_S/2)/\tau^2}$, so $\tau^2\mid S,\tilde y\sim\IG(a_0+n/2,b_0+Q_S/2)$.
+\par(b) Apply the map $(\vartheta_S,\tau^2)\mapsto(s_y\vartheta_S,s_y^2\tau^2)$ to~(a). Here $X_S^\top C\yr=s_yz_S$, and
+an $\IG(a,b)$ variable times $s_y^2$ is $\IG(a,s_y^2b)$.
+\end{proof}
+
+% D5 (from lem:B-score(f); proof from Lemma A2:smoother)
+\begin{lemma}[ridge fit]\label{A0t:ridgefit}
+In the setting above, $Q_S=\tilde y^\top(I-\mathsf M_S)\tilde y$ and $Q_S\ge\norm{(I-P_{X_S})\tilde y}^2$. If $S\ne\emptyset$
+and $\lmin(G_S)\ge g>0$, then $I-\mathsf M_S\preceq(I-P_{X_S})+\mathsf r_gP_{X_S}$ with $\mathsf r_g:=(1+1/g)/(n+1)$.
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{A2:smoother} with $\mathsf A=X_S$, $Y=\tilde y$. The identity is~(a). By~(b), $\mathsf M_S\preceq P_{X_S}$, so
+$I-\mathsf M_S\succeq I-P_{X_S}$: the lower bound. By~(c),
+$I-\mathsf M_S\preceq I-\frac n{n+1}\big(1-\frac1{(n+1)g}\big)P_{X_S}=(I-P_{X_S})+\big(\frac1{n+1}+\frac n{(n+1)^2g}\big)P_{X_S}$,
+and $\frac n{(n+1)^2g}\le\frac1{(n+1)g}$.
+\end{proof}
+
+% D5 (from lem:B-aux-det(a), (c); the old label is a crosswalk in A0i_cited_proofs.tex)
+\begin{lemma}[determinants and projections]\label{A0t:det}
+In the setting above, let $S\subseteq\set p$.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item[(a)] $I-\mathsf M_S=\{I+nX_S(G_S+I)^{-1}X_S^\top\}^{-1}$. This matrix is symmetric and positive definite,
+    $(I-\mathsf M_S)\one=\one$, and $\det(I-\mathsf M_S)=1/D_S$.
+\item[(b)] For nonempty $T\subseteq\set p$ disjoint from $S$ and $u\in\R^{\abs T}$:
+    $\norm{(I-P_{X_S})X_Tu}^2\ge\lmin(G_{S\cup T})\norm u^2$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) As $H_S=(G_S+I)+nG_S$,
+\[
+  \{I+nX_S(G_S+I)^{-1}X_S^\top\}(I-nX_SH_S^{-1}X_S^\top)=I+nX_S(G_S+I)^{-1}\{H_S-(G_S+I)-nG_S\}H_S^{-1}X_S^\top=I .
+\]
+So $I-\mathsf M_S$ is the inverse of a symmetric matrix that is $\succeq I$. Since $X^\top\one=0$, $\mathsf M_S\one=0$.
+By the identity $\det(I-UV)=\det(I-VU)$,
+$\det(I-\mathsf M_S)=\det(I-nH_S^{-1}G_S)=\det(H_S-nG_S)/\det H_S=\det(G_S+I)/\det H_S$.
+
+(b) $\norm{(I-P_{X_S})X_Tu}^2=\min_v\norm{X_Tu-X_Sv}^2$, and $\norm{X_Tu-X_Sv}^2$ is the quadratic form of
+$G_{S\cup T}$ at the vector with blocks $u$ and $-v$, whose squared norm is at least $\norm u^2$.
+\end{proof}
+
+% D5 (from lem:B-aux-mix; the old label is a crosswalk in A0i_cited_proofs.tex)
+\begin{lemma}[a probability density]\label{A0t:mix}
+In the setting above, let $\bar a_n:=a_0+\frac n2$. Identify the hyperplane $\one^\perp\subset\R^n$ with $\R^{n-1}$ through an
+orthonormal basis, and let $du$ be the Lebesgue measure on it. For $c>0$, $S\subseteq\set p$ and $u\in\one^\perp$ let
+\[
+  \mathsf m_c(S;u):=\mathsf C_n(c)\,D_S^{-1/2}\,\{2c+u^\top(I-\mathsf M_S)u\}^{-\bar a_n},\qquad
+  \mathsf C_n(c):=\frac{2^{\bar a_n}\,\Gamma(\bar a_n)\,c^{a_0+1/2}}{(2\pi)^{(n-1)/2}\,\Gamma(a_0+\frac12)} .
+\]
+Then
+\[
+  \mathsf m_c(S;u)=\int_0^\infty\mathsf n_{S,v}(u)\,\mathrm{ig}_c(v)\,dv,\qquad
+  \mathsf n_{S,v}(u):=(2\pi v)^{-(n-1)/2}\,D_S^{-1/2}\exp\Big\{-\frac{u^\top(I-\mathsf M_S)u}{2v}\Big\},
+\]
+where $\mathrm{ig}_c$ is the density of $\IG(a_0+\frac12,c)$, and $\int_{\one^\perp}\mathsf m_c(S;u)\,du=1$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{A0t:det}(a), $I-\mathsf M_S$ maps $\one^\perp$ to itself, and its restriction to $\one^\perp$ is
+positive definite with determinant $1/D_S$, since its eigenvalue on $\one$ is $1$. So $\mathsf n_{S,v}$ is the
+density on $\one^\perp$ of the centred Gaussian law with covariance $v(I-\mathsf M_S)^{-1}$, and the mixture
+$\int_0^\infty\mathsf n_{S,v}\,\mathrm{ig}_c(v)\,dv$ is a probability density. With
+$\mathrm{ig}_c(v)=c^{a_0+1/2}v^{-a_0-3/2}e^{-c/v}/\Gamma(a_0+\frac12)$ and $Q:=u^\top(I-\mathsf M_S)u$, the mixture equals
+\[
+  \frac{c^{a_0+1/2}\,D_S^{-1/2}}{(2\pi)^{(n-1)/2}\Gamma(a_0+\frac12)}\int_0^\infty v^{-\bar a_n-1}e^{-(c+Q/2)/v}\,dv
+  =\frac{c^{a_0+1/2}\,D_S^{-1/2}\,\Gamma(\bar a_n)}{(2\pi)^{(n-1)/2}\Gamma(a_0+\frac12)}\Big(c+\frac Q2\Big)^{-\bar a_n},
+\]
+which is $\mathsf m_c(S;u)$.
+\end{proof}
+
 \begin{lemma}[prior weights and the size cutoff]\label{A2:weights}
 Let $p\ge2$. For $0\le k\le p-1$, $w(k+1)/w(k)=(k+1)/(2p-1-k)$. Hence:
 \begin{itemize}[leftmargin=*,itemsep=2pt]
@@ -135,6 +233,23 @@ $\tilde m:=s_0+\big\lceil\big(\log\binom p{s_0}+\frac{s_0+2}2\log n\big)/\log2\b
 $2^{-(\tilde m-s_0)}\le\binom p{s_0}^{-1}n^{-(s_0+2)/2}$, so $R_{\tilde m}\le n^{-(s_0+2)/2}$; if $\tilde m>K$, use $R_K=0$. Last claim:
 $\lceil u\rceil\le u+1$, $\log\binom p{s_0}\le s_0A\log n$ and $1\le\log n$ give $m^\sharp_n+s_0\le2s_0+1+(C_m-2s_0-1)\log n\le C_m\log n$.
 
+\end{proof}
+
+% D5 (from lem:B-aux-tail(a), (b); the old label is a crosswalk in A0i_cited_proofs.tex)
+\begin{lemma}[prior weights: sums and tails]\label{A0t:weights}
+Let $p\ge2$ and let $w$ be the weight of~\eqref{eq:score}.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item[(a)] $\binom pkw(k)\le\frac23\,2^{-k}$ for $1\le k\le p$. Hence $\sum_{k>m}\binom pkw(k)\le2^{-m}$ for every integer
+    $m\ge0$, and $\sum_{k=0}^p\binom pkw(k)\le2$.
+\item[(b)] $1/w(k)\le2(2p)^k$ for $0\le k\le p$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:score}, $w(0)=\frac12$ and $w(k+1)/w(k)=(k+1)/(2p-1-k)$. (a) The ratio of $\binom p{k+1}w(k+1)$ to
+$\binom pkw(k)$ is $(p-k)/(2p-1-k)$. It equals $p/(2p-1)\le\frac23$ at $k=0$ and is at most $\frac12$ for $k\ge1$. So
+$\binom pkw(k)\le\frac12\cdot\frac23\cdot2^{-(k-1)}$ for $k\ge1$; sum the geometric series, and add $w(0)=\frac12$ for the
+last claim. (b) For $k\ge1$ it is Lemma~\ref{A2:weights}(a) with $(0,k)$ in place of $(k,k')$, since $w(0)=\frac12$; and $1/w(0)=2$.
 \end{proof}
 
 \begin{lemma}[posterior summaries]\label{A2:summaries}

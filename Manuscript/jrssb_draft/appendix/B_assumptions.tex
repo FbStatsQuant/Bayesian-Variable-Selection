@@ -222,7 +222,7 @@ $\abs{S_\circ}=k_\circ$, and $j\ge1$ with $k_\circ+j\le K=\min(p,\lfloor n/2\rfl
 \end{lemma}
 \begin{proof}
 Notation of Lemma~\ref{lem:B-score}: $\Omega$ is the set of models, $w(k)$ the prior weight of a model of size $k$, $D_S$ the
-determinant factor, $Q_S$ the ridge residual (written $\mathsf D_S$, $\varpi$, $\SSq_S$ there), $\nu=a_0+n/2$. $S_\circ\in\Omega$,
+determinant factor, $Q_S$ the ridge residual, $\nu=a_0+n/2$. $S_\circ\in\Omega$,
 and for every $J\subseteq[p]\setminus S_\circ$ with $\abs J=j$, $T:=S_\circ\cup J\in\Omega$ (no column is dropped and
 $\abs T\le K$). By Lemma~\ref{lem:B-score}(a),
 \[
@@ -231,7 +231,7 @@ $\abs T\le K$). By Lemma~\ref{lem:B-score}(a),
 \]
 because $D_T/D_{S_\circ}\le(n+1)^{j}$ (Lemma~\ref{lem:B-aux-det}(b)) and $Q_T\le Q_{S_\circ}$ (Lemma~\ref{lem:B-score}(c)). The
 $\binom{p-k_\circ}j$ models $T$ are distinct and have size $k_\circ+j$. By the ratio $w(k+1)/w(k)=(k+1)/(2p-1-k)$, valid
-for $k\le p-1$ (proof of Lemma~\ref{lem:B-aux-prior}),
+for $k\le p-1$ (proof of Lemma~\ref{A0t:weights}),
 \[
   \binom{p-k_\circ}j\frac{w(k_\circ+j)}{w(k_\circ)}=\prod_{i=0}^{j-1}\frac{p-k_\circ-i}{i+1}\cdot\frac{k_\circ+i+1}{2p-1-k_\circ-i}
   \ \ge\ \prod_{i=0}^{j-1}\frac{p-k_\circ-i}{2p-1-k_\circ-i}\ \ge\ 3^{-j}.
