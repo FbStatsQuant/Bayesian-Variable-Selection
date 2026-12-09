@@ -6,8 +6,8 @@
 \providecommand{\AoneF}{\mathfrak F}
 
 % Phase 1B, commit 2b (R1): the fixed-design lemma lem:B-aux-core is proved by three tests of a posterior draw, on
-% the frame of A0r_frame.tex; same conclusion, hypotheses (E) and (F; g_0,q). Kept until R3 / Pod 1: def:B-fd
-% (with eq:B-mnt), lem:B-aux-ridge.
+% the frame of A0r_frame.tex; same conclusion, hypotheses (E) and (F; g_0,q). Commit 2c (R3): def:B-fd, reduced to
+% (E), (C), moved to A0e_design.tex; eq:B-mnt removed. Kept until Pod 1 is on main: lem:B-aux-ridge.
 \subsection{Proof of Theorem~\ref{thm:dist} and Corollary~\ref{cor:many}(i)}\label{app:thm1}
 
 After reduction to unit noise, the proof conditions on one design event, $\mathcal E^+_{\rm des}(q_n(M))$ of
@@ -35,26 +35,8 @@ Section~\ref{sec:B-design} at this window.
 The setting is that of Section~\ref{A0r:sec}: a fixed design $(X,\theta^*)$ with $2\le p\le n^A$ and unit Gaussian noise
 $e$, the posterior $\Pi=\Pi_{X,\theta^*,e}$ of a draw $(S,\theta_S,v)$ on the response scale, the contrast coordinates
 $y_c=\mu_c+e_c$, and the conditions \textup{(E; $\mathsf B$)} and \textup{(F; $g_0,q$)}, the latter with $\sz\le\min(q,K)$.
-Lemma~\ref{lem:B-aux-core} uses these two conditions only. Two items of this section are kept for other results and
-are not used in it: Definition~\ref{def:B-fd} records, for a fixed design, the conditions (C) and (ND) and the cutoff
-$m_n(t)$ that Lemma~\ref{lem:B-des}(iv), (v) names; Lemma~\ref{lem:B-aux-ridge} is cited in Section~\ref{app:cor2g}.
-
-\begin{definition}[Conditions on a fixed design]\label{def:B-fd}
-Let $(X,\theta^*)$ be a fixed design. For constants $\mathsf B,\mathsf B'\ge0$, $c_D>0$ and an integer $m\ge0$:
-\begin{itemize}[leftmargin=6.2em,labelwidth=5.7em,labelsep=0.5em,align=left]
-  \item[(E; $\mathsf B$)] \emph{energy}: $\norm{\mu}^2\le n\mathsf B$;
-  \item[(C; $\mathsf B'$)] \emph{coefficient size}: $\norm{\theta^*}^2\le n\mathsf B'$;
-  \item[(ND; $c_D,m$)] \emph{no degeneracy on average}: for $1\le j\le\min(m,p-\sz)$,
-    \[
-      \binom{p-\sz}{j}^{-1}\sum_{J\subseteq\set p\setminus\Sz,\ \abs J=j}\Big(\frac{D_{\Sz}}{D_{\Sz\cup J}}\Big)^{1/2}
-      \le\{c_D(n+1)\}^{-j/2}.
-    \]
-\end{itemize}
-The \emph{size cutoff} is
-\begin{equation}\label{eq:B-mnt}
-  m_n(t):=\min\Big\{K,\ \sz+\Big\lceil\frac{\sz\log(2p)+\frac{\sz+2}2\log(n+1)+3t}{\log2}\Big\rceil\Big\}\qquad(t\in\R).
-\end{equation}
-\end{definition}
+Lemma~\ref{lem:B-aux-core} uses these two conditions only. The next lemma is not used in this section; it is kept
+because Section~\ref{app:cor2g} cites it.
 
 \begin{lemma}[Ridge quadratic forms]\label{lem:B-aux-ridge}
 Let $X\in\R^{n\times p}$ have centred columns. For $T\subseteq\set p$ and $c>0$ put
