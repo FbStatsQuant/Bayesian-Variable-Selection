@@ -4,7 +4,7 @@ Branch `dept/theory-t1-short` (paper), `lean/thm1-short` (Lean prototypes, unuse
 Team context: `TEAM_BRIEF.md` (§8 = HQ orders of 2026-12-08).
 
 ## Cold resume (read this first if you take over this thread)
-- **Where things stand (2026-12-08 night):** CP-A **v1.1** is sent (`CPA_PLAN.md`, 989ef351; amended after Astra's
+- **Where things stand (2026-12-08 night):** CP-A **v1.2** is sent (`CPA_PLAN.md`, 836c2c6a; v1.1 989ef351 was amended after Astra's
   review, responses in its §14) and waits for HQ's signature, with decisions D0–D4, Q1, Q5 and option O1. No
   proof text has been rewritten. All eleven audit agents are done (reports in `audit/`). Astra's review of the plan is
   in (`audit/ASTRA_CPA_review.md`: AGREE WITH CHANGES; every point taken). The joint section (plan §9) waits for T2's co-signature and
@@ -161,6 +161,11 @@ m samp}_n$ inside `def:B-fd`. Joint: (E), (C),
 - 2026-12-08: Astra's review of CP-A taken in full (plan §14). Baseline witness = the paper's tex (decision D0, for
   HQ). O1 corrected (support chain; restated proposition; variants O1a/O1b; Lean impact to be sized by the Lean Dept).
   Writing requirement recorded: two support symbols $r\le k\le s$ in the contraction bound and the proof.
+- 2026-12-08: T2's comparison of the twin tools read (t2 `audit/F3_partsAB_architecture.md` Part II, ef228d9e).
+  Joint-cell decisions J1–J9 in `JOINT_CELL.md` §7, sent to T2 for co-signature: one Tools section in §A.1; §A.3's
+  text survives for the twins; one notation (the working proofs'; Q5 reversed); T2's two extra cuts not taken now.
+  Proposed to T2 that T2 produces the shared copies and T1 reviews them. CP-A is v1.2 (targets ≈ 15 pp for
+  Theorem 1, ≈ 12 pp for §A.1). The hold is lifted for planning; writing waits for HQ's signature.
 
 ## Next
 1. HQ signature of CP-A; rulings D1–D4, Q1, Q5; the owner's decision on option O1 (transfer lemma).
