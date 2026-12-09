@@ -808,29 +808,27 @@ in probability.
 
 \begin{proof}
 (i) Work on $\mathcal O_0\cap\mathcal O_{\rm inc}$ (Lemma~\ref{A5:SL}; $\mathcal O_{\rm inc}$ is the probability-one event of
-Theorem~\ref{thm:mis}(ii), Section~\ref{A5:Ib}), $n\ge N_0$. Let $S\supseteq T$ (so $S\ne\emptyset$) and $j\in S$. By
-(P2), given $(v,S,\Dn)$, $\beta_j$ is normal with variance $v\,\varsigma_n^2$,
-$\varsigma_n^2=n[\hat D_S^{-1}H_S^{-1}\hat D_S^{-1}]_{jj}$, and $n\varsigma_n^2\to[\Sigma_S^{-1}]_{jj}\ge1/\Sigma_{jj}$
-(Lemma~\ref{A5:SL}(e); Cauchy--Schwarz: $1=(e_j^\top\Sigma_S^{1/2}\Sigma_S^{-1/2}e_j)^2\le\Sigma_{jj}[\Sigma_S^{-1}]_{jj}$).
-A normal law gives a symmetric interval about any point at most the mass it gives the interval about its mean, so
-$\Pi(\norm{\beta_S-\bC_S}_2>M/\sqrt n\mid v,S,\Dn)\ge\Pi(\abs{\beta_j-\bC_j}>M/\sqrt n\mid v,S,\Dn)
-\ge2\bar\Phi(M/\{\sqrt{nv}\,\varsigma_n\})$. By Lemma~\ref{A5:SL}(d) and Chebyshev, $\Pi(v<\sigC^2/2\mid S,\Dn)\to0$.
-Hence $\liminf_n\Pi(\norm{\beta_S-\bC_S}_2>M/\sqrt n\mid S,\Dn)\ge2\bar\Phi(M\sqrt{2\Sigma_{jj}}/\sigC)$, and the claim
-follows by summing over $S\supseteq T$ with the weights $\pi(S)$, whose total tends to one.
+Theorem~\ref{thm:mis}(ii), Section~\ref{A5:Ib}), $n\ge N_0$. Let $S\supseteq T$ and $j\in S$. By (P2), given
+$(v,S,\Dn)$, $\beta_j$ is normal with variance $v\,\varsigma_n^2$, $\varsigma_n^2=n[\hat D_S^{-1}H_S^{-1}\hat D_S^{-1}]_{jj}$,
+and $n\varsigma_n^2\to[\Sigma_S^{-1}]_{jj}\ge1/\Sigma_{jj}$ (Lemma~\ref{A5:SL}(e); Cauchy--Schwarz:
+$1=(e_j^\top\Sigma_S^{1/2}\Sigma_S^{-1/2}e_j)^2\le\Sigma_{jj}[\Sigma_S^{-1}]_{jj}$). A normal law gives a symmetric
+interval about any point at most the mass it gives the interval about its mean, and $\norm{\beta_S-\bC_S}_2\ge\abs{\beta_j-\bC_j}$,
+so $\Pi(\norm{\beta_S-\bC_S}_2>M/\sqrt n\mid v,S,\Dn)\ge2\bar\Phi(M/\{\sqrt{nv}\,\varsigma_n\})$. By Lemma~\ref{A5:SL}(d) and
+Chebyshev, $\Pi(v<\sigC^2/2\mid S,\Dn)\to0$. Hence $\liminf_n\Pi(\norm{\beta_S-\bC_S}_2>M/\sqrt n\mid S,\Dn)\ge
+2\bar\Phi(M\sqrt{2\Sigma_{jj}}/\sigC)$, and the claim follows by summing over $S\supseteq T$ with the weights $\pi(S)$,
+whose total tends to one.
 
 (ii) On the event $\mathcal E$ of Section~\ref{A5:IIb}, given $(v,T,\Dn)$, $\theta_j$ is normal with variance
-$vn[H_T^{-1}]_{jj}\ge vn/\{(n+1)\lambda_{\max}(G_T)+1\}\ge v/(ns_{\Cc})$ (as
-$\lambda_{\max}(G_T)\le\operatorname{tr}G_T=(n-1)\abs T$), and $\sd(x_j)^2/\hat s_j^2\ge\tfrac12$.
-$\E[v\mid T,\Dn]\ge\AfiveRSS_T/\{2(\nu-1)\}$ (Lemma~\ref{A5:Q}), and $\AfiveRSS_T/\sigC^2$ is $\chi^2_{n-1-\abs T}$ given the
-design (A9$'$, \eqref{A5:exact}), so $\E[v\mid T,\Dn]\ge\sigC^2/2$ with probability tending to one, and
-$\Pi(v<\tfrac12\E[v\mid T,\Dn]\mid T,\Dn)\le4/(\nu-2)$. On these events
-$\Pi(\norm\delta_{\rm st}>M\sigC/\sqrt n\mid v,T,\Dn)\ge2\bar\Phi(2M\sqrt{2s_{\Cc}})$ for $v\ge\sigC^2/4$; multiply by
-$\pi(T)=1-\delta_n$.
+$vn[H_T^{-1}]_{jj}\ge vn/\{(n+1)\lambda_{\max}(G_T)+1\}\ge v/(ns_{\Cc})$ (as $\lambda_{\max}(G_T)\le\operatorname{tr}G_T=(n-1)\abs T$), and
+$\sd(x_j)^2/\hat s_j^2\ge\tfrac12$. $\E[v\mid T,\Dn]\ge\AfiveRSS_T/\{2(\nu-1)\}$ (Lemma~\ref{A5:Q}), and $\AfiveRSS_T/\sigC^2$ is
+$\chi^2_{n-1-\abs T}$ given the design (A9$'$, \eqref{A5:exact}), so $\E[v\mid T,\Dn]\ge\sigC^2/2$ with probability tending to one,
+and $\Pi(v<\tfrac12\E[v\mid T,\Dn]\mid T,\Dn)\le4/(\nu-2)$. On these events
+$\Pi(\norm\delta_{\rm st}>M\sigC/\sqrt n\mid v,T,\Dn)\ge2\bar\Phi(2M\sqrt{2s_{\Cc}})$ for $v\ge\sigC^2/4$; multiply by $\pi(T)=1-\delta_n$.
 \end{proof}
-So a fixed multiplier cannot give convergence to $0$ when the target is not empty. On A8(a): Step~3 of
-Section~\ref{A5:Ib} is the only place where A8(b) is used, and under A8(a) alone $(x_S-m_S)u$ is integrable but need not
-be square-integrable, so the argument gives only $\hat c_{Su}\to0$ (Lemma~\ref{A5:SL}(b)), with no rate. No impossibility
-is claimed in the statement, and none is proved here.
+So a fixed multiplier cannot give convergence to $0$ when the target is not empty. Step~3 of Section~\ref{A5:Ib} is the
+only use of A8(b); under A8(a) alone the argument gives only $\hat c_{Su}\to0$ (Lemma~\ref{A5:SL}(b)), with no rate.
+If $T=\emptyset$, A8(a), A8(b) and Theorem~\ref{thm:mis}(iii) give $\Pin{\emptyset}\to1$ almost surely, and $\beta=0=\bC$ on the empty
+model, so $\Pi\{\norm{\beta-\bC}_2>t\mid\Dn\}\le1-\Pin{\emptyset}\to0$ for every $t\ge0$. Unlike the corollary's proof, this uses part~(iii).
 
 \paragraph{Remark 7 (calibration is not claimed).}
 
@@ -863,22 +861,12 @@ $n^{-1}\sum_i\tilde x_{iS}u_i$ is $\Xi_S/n$ (i.i.d., mean $0$ by~\eqref{A5:norma
 (d) If $\E(u^2\mid x)=\sigC^2$ then $\Xi_S=\E[\tilde x_S\tilde x_S^\top\E(u^2\mid x)]=\sigC^2\Sigma_S$. Not necessary: let
 $x_1,x_2,x_3$ be independent Rademacher variables, $\xi\sim\Normal(0,1)$ independent of them, and
 $y=x_1+x_2+x_3+\sqrt{1+\tfrac12x_1x_2x_3}\;\xi$ ($1+\tfrac12x_1x_2x_3\in\{\tfrac12,\tfrac32\}$). Then
-$\E(y\mid x)=x_1+x_2+x_3$, so $\alpha_{\Cc}=0$, $\bC=(1,1,1)$, $\SzC=\Cc$ (the only model containing the target is $\Cc$
-itself), $u=\sqrt{1+\tfrac12x_1x_2x_3}\;\xi$, $\sigC^2=1$, $m=0$, $\Sigma=I_3$; A8(a) and A8(b) hold;
-$\E(u^2\mid x)=1+\tfrac12x_1x_2x_3$ is not constant; and
-$\E[x_jx_l(1+\tfrac12x_1x_2x_3)]=\ind{j=l}+\tfrac12\E[x_jx_lx_1x_2x_3]=\ind{j=l}$, because $x_jx_lx_1x_2x_3$ is
-$x_1x_2x_3$ when $j=l$ and a single $x_r$ when $j\ne l$, each of mean $0$. So $\Xi_{\Cc}=I_3=\sigC^2\Sigma$.
+$\E(y\mid x)=x_1+x_2+x_3$, so $\bC=(1,1,1)$, $\SzC=\Cc$, $u=\sqrt{1+\tfrac12x_1x_2x_3}\;\xi$, $\sigC^2=1$, $m=0$,
+$\Sigma=I_3$, A8(a) and A8(b) hold, and $\E(u^2\mid x)=1+\tfrac12x_1x_2x_3$ is not constant. Yet $\E[x_jx_l(1+\tfrac12x_1x_2x_3)]=\ind{j=l}$,
+because $x_jx_lx_1x_2x_3$ is $x_1x_2x_3$ for $j=l$ and a single $x_r$ for $j\ne l$, each of mean $0$; so $\Xi_{\Cc}=\sigC^2\Sigma$.
 (e) $[\Xi_{\Cc}]_{jj}=\E[(x_j-m_j)^2u^2]$, and $\tfrac12x_j^2-m_j^2\le(x_j-m_j)^2\le2x_j^2+2m_j^2$ with $\E u^2<\infty$, so
 the diagonal is finite if and only if $\E(x_j^2u^2)<\infty$ for all $j$; the off-diagonal entries are then finite by the
-Cauchy--Schwarz inequality. Example with A8(a) and without A8(b): $x_1$ Student with $3$ degrees of freedom,
-$x_2\sim\Normal(0,1)$, $\varsigma$ Rademacher, independent, and $y=\varsigma\abs{x_1}$. Then $\E y^2=\E x_1^2=3$,
-$\Cov(x,y)=0$, so $\bC=0$, $u=y$, $\sigC^2=3>0$, $\Sigma=\operatorname{diag}(3,1)$: A8(a) holds, and
-$\E(x_1^2u^2)=\E x_1^4=\infty$.
+Cauchy--Schwarz inequality; the same argument on $S$ gives $\Xi_S$ finite if and only if $\E(x_j^2u^2)<\infty$ for
+$j\in S$. Proposition~\ref{prop:B-A8b}(1), (2) with $\gamma=3$ is a law with A8(a) and without A8(b).
 \end{proof}
-``Location and rate, not coverage'' is the statement of what is proved: (I-a), (I-b) and nothing on credible sets.
-(Under A8(b), by the classical central limit theorem for i.i.d.\ vectors with finite covariance and (b),
-$\sqrt n(\hat D_S^{-1}\bar\theta_S-\bC_S)\Rightarrow\Normal(0,\Sigma_S^{-1}\Xi_S\Sigma_S^{-1})$: the comparison of the
-remark is between the posterior covariance and the covariance of this limit law, and it does not need convergence of
-finite-sample moments of inverse Gram matrices. Lemma~\ref{A5:N5}(b) gives the same matrix without the limit theorem.)
-The remark's parenthesis on $\SzC=\emptyset$ in (II-b) needs no proof: the case is outside the hypotheses of (II-b) and
-is covered by (II-a).
+``Location and rate, not coverage'' states what is proved, (I-a) and (I-b), and nothing on credible sets.
