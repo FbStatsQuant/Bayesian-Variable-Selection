@@ -3,7 +3,7 @@ import SmcBvs.Design.B2
 import SmcBvs.Posterior.Basic
 
 /-!
-# Theorem 2 (`thm:th-select`, selection consistency) and Corollary 1: the Lean statement (CP1)
+# Theorem 2 (`thm:select`, selection consistency) and Corollary 1: the Lean statement (CP1)
 
 Signed text: `Theory_work/Dept/t2/THM2.md` §1–§2 (verbatim from `phase1/PROPOSAL_FINAL.md` §1.1–§1.4 and ledger
 rows L-01 … L-07), signed by the owner 2026-12-06. Line-by-line map: `Lean/CP1_thm2.md`.
