@@ -64,6 +64,12 @@ Astra reviews the CP-A plan once the lead has merged the reports.
 - 2026-12-08: HQ orders adopted (TEAM_BRIEF §8). Wave 2 added: critical-path graph (F3), citation audits, overlap audit.
 - 2026-12-08: coordination note sent to the manager: T1 covers A0a–A0f, A0i to line ~815, labels of A0h; T2 is left
   A0g, A0i from ~815, B-lb, B-floor, B-unif.
+- 2026-12-08: manager's §A.1 usage map (Opus worker, branch `dept/theory-short-a1map`, classes T1-ONLY / T2-ONLY /
+  JOINT / LATER-ALSO / LATER-ONLY / UNUSED) is citation bookkeeping; the ON/OFF-path calls are the lead's. The
+  critical-path graph (F3) does not wait for it; reconcile when it lands. LATER-ONLY items are not touched.
+- 2026-12-08: joint §A.1 cell: proposal sent to the T2 orchestrator (thread `...short-t2-lead-1208`): T1 staffs the
+  cell (audit now, rewrite after CP-A); T2 supplies what Thm 2 consumes from each JOINT item and its findings, and
+  co-signs the joint section of CP-A and reviews each rewritten JOINT item before CP-B. Awaiting T2's reply.
 
 ## Next
 1. Collect the eleven reports; lead writes `CPA_PLAN.md`: path graph, ON/OFF pages now, target map per subsection
