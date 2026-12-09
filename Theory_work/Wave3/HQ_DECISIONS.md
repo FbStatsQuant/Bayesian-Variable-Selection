@@ -1417,3 +1417,18 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - T2 LATER L-M5/L-M6: check whether a rate became unstated after the A0h removal;
   - c2g/CP_A.md:271 is stale.
 - **T2 CP-B:** Astra signs with conditions. The tag pre-cut-t2-selection-integrated is pushed on beae3dc1 as Astra's condition. Still awaiting the Fable consultant and the non-author Fable read of the correspondence table.
+
+## 2026-12-09 — T2 CP-B (Theorem 2 + Corollary 1) SIGNED and MERGED
+- Both consultants say sign with conditions: Astra, and Fable CP.
+- **Merged:**
+  - dept/theory-a1-short @ a601de04 (merge 219e5d0a): the §A.1 selection branch is removed (062cc396), and the shortened §A.3 plus A0t_tools.tex (ab7a4a37, a601de04) are in;
+  - dept/theory-t2-short @ 52de7bfd: the CP-B record.
+- **HQ's clean 3-pass build of main:** 208 pp (243 before the campaign); 0 undefined refs, 0 multiply-defined labels, 0 errors.
+- **Length:**
+  - the Thm 2 proof is 631 → 586 lines. The ≈495 target was missed; both consultants judge this acceptable, as no further same-proof cut is worth reopening.
+  - §A.1 is 56 → 29.5 pp, plus 4.5 pp of shared tools.
+- **Conditions:**
+  - (a) Astra's tag condition is met: pre-cut-t2-selection-integrated @ beae3dc1.
+  - (b) D5 gate item: the temporary anchor def:B-msharp cited as "Definition" at A1_thm1.tex:306 must become \eqref{eq:B-mnt} or a proper anchor.
+  - (c) The non-author Fable read of the 113-row correspondence table, still running, must PASS. Any mismatch is fixed forward.
+- No statement, constant, event or Lean statement changed.
