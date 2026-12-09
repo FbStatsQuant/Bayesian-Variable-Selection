@@ -28,6 +28,15 @@ Team context: `TEAM_BRIEF.md` (§8 = HQ orders of 2026-12-08).
   `mcp:launch:a2b1bd3c5f64df3b995318a546e95f39047aed5512c82d19251e8d30900478fe` with the branch and commit, copying
   the manager.
 
+## OWNER RULE (2026-12-08, via HQ; overrides everything earlier)
+The assumptions do not change, and it must be the SAME mathematical proof, only shorter: same strategy, skeleton, key
+ideas and main lemmas in the same roles. Shorten only by cutting tangents, removing duplicated steps and estimates,
+inlining single-use lemmas, compressing bookkeeping, tighter writing. Withdrawn: rival routes, a different good event
+or decomposition, a different union-bound order, replacement proofs. A citation only if the published result states
+EXACTLY a step the proof already does (each listed at CP-A). Route changes: listed at CP-A as owner options only.
+An old ↔ new correspondence table for every main step is kept (Astra and HQ check it at CP-B). Full text:
+`TEAM_BRIEF.md` §9.
+
 ## Phase
 **CP-A in progress.** Method (HQ): critical path first, cut what is off it, rebuild straight along it; §A.1 is the
 main target; clean is a hard constraint. Nothing is rewritten before HQ signs CP-A.
@@ -70,6 +79,10 @@ Astra reviews the CP-A plan once the lead has merged the reports.
 - 2026-12-08: joint §A.1 cell: proposal sent to the T2 orchestrator (thread `...short-t2-lead-1208`): T1 staffs the
   cell (audit now, rewrite after CP-A); T2 supplies what Thm 2 consumes from each JOINT item and its findings, and
   co-signs the joint section of CP-A and reviews each rewritten JOINT item before CP-B. Awaiting T2's reply.
+- 2026-12-08: owner rule adopted. F2 retasked from rival architectures to the same-proof shortest form with a
+  correspondence table (alternatives reduced to an owner-options list). N1's rival route (`audit/N1_routes.md`) is
+  kept as input to the owner-options list only. Z-B, Z-C, CIT-A, CIT-B, F3, N2 told to tag every cut by kind and to
+  move route changes to owner options.
 
 ## Next
 1. Collect the eleven reports; lead writes `CPA_PLAN.md`: path graph, ON/OFF pages now, target map per subsection
