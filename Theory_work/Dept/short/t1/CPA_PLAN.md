@@ -1,4 +1,4 @@
-# CP-A: plan for shortening Theorem 1 + Corollary 2(i) (Team T1), v1.1
+# CP-A: plan for shortening Theorem 1 + Corollary 2(i) (Team T1), v1.2
 
 Signed by the T1 orchestrator (Fable 5.2), 2026-12-08. Branch `dept/theory-t1-short`. Charter: `../BRIEF.md`; orders in
 force: `TEAM_BRIEF.md` §8–§10 (critical path first; §A.1 main target; clean; **same proof, only shorter**; new routes
@@ -202,9 +202,11 @@ Details: `CITA_probability_design.md`, `CITB_posterior_contraction.md`.
   team's path and the manager has ruled "LATER list only". It is the largest single block left in §A.1. The lead
   recommends authorising its removal now (four redirects in `A5_cor3.tex`), since no later proof is touched.
 - **Q1 (constants).** Beyond D0: may constants be coarsened (F2's B2(b), ≈ 13 lines)? The plan does not do it.
-- **Q5 (notation).** §A.1 and §A.2 use two notations for every object ($(\theta,v)$ and $\vartheta$ swapped; $d_j$ /
-  $\hat s_j$; event names). The rewrite needs one. Cor 2G and Cor 3 read §A.1's symbols. The lead proposes: keep §A.1's
-  notation for the surviving tools and write §A.2 in it, so no later result is touched.
+- **Q5 (notation), revised in v1.2.** §A.1 and §A.2 use two notations for every object. The rewrite needs one. A
+  count of symbols shows that §A.2, §A.3, §A.4, Cor 2G part 2 and Cor 3 use the notation of the signed working proofs
+  ($\hat s_j$, $D_S$, $Q_S$); only A0c and A0i use the legacy one. **The single notation is the working proofs'**; the
+  legacy tools are transliterated when they are rewritten or replaced by §A.3's copies (§15). Old labels stay as
+  aliases, so no later proof is edited.
 
 ## 9. Joint cell, redirects, LATER
 
@@ -343,3 +345,20 @@ transfer lemma against the published text.
 | T2 removes the older selection branch | `lem:B-floor` is cited by Cor 2G (`A4_cor2g_part1.tex` l.726, 760) | T2 co-signs either a surviving `lem:B-floor` with its prerequisites (A0e l.94, 102–109, 133–141, 179, 192, 207), priced, or a redirect to `A2:design`; the §4 figure "0" for that block is T2's to confirm |
 
 The plan's §4 budgets the second D4 outcome (two lemmas stay, 1.6 pp); the third would save 1.6 pp more.
+
+## 15. Joint-cell decision (v1.2, after T2's comparison of the twin tools)
+
+T2's clause-by-clause comparison arrived (`short/t2/audit/F3_partsAB_architecture.md` Part II). The lead's decisions are
+in `JOINT_CELL.md` §7 (J1–J9), sent to T2 for co-signature. In short:
+- **One Tools section in §A.1; where a twin exists the surviving text is §A.3's copy**, because it is identical in
+  statement or strictly stronger (smoother and determinant bounds), complete where §A.1's proofs are sketched, and
+  shorter; the items Theorem 1 and the later results need are added to it. Theorem 2's Parts C–D and Theorem 1's core
+  then change references only. This is duplicate removal on both sides.
+- **One notation: the working proofs'** (Q5 revised above).
+- Two further cuts proposed by T2 on the shared copies are **not** taken now: one moves an internal constant ($c_1$;
+  it waits on Q1), the other adds a hypothesis to a shared lemma.
+- **Targets move:** Theorem 1's counted length ≈ 15 pp (v1.1: 16.5); §A.1 ≈ 12 pp (v1.1: 13.5); §A.3 about −4.3 pp
+  (T2's count). Estimates, as before.
+- §5's rows K1–K3, K12, K14 are read accordingly: K3's proofs of $\mathcal E_1$, $\mathcal E_2$ and the scalar facts, K12's
+  prior, determinant and chi-square lemmas and the closed form in K14's neighbourhood are §A.3's text, not a rewrite
+  of §A.1's.

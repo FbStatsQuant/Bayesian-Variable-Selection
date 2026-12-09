@@ -67,3 +67,31 @@ In the paper as it stands, §A.3 (`A2_thm2.tex`, Theorem 2) cites nothing in §A
   `rem:th-thresholds`.
 - **Misspecification branch (A0a l.161–245, A0h):** T2 audits for the LATER list only (`short/t2/audit/O5_A1_misspec_branch.md`);
   `lem:B-red` stays T1's. T1's CP-A asks HQ (decision D4) whether it may be removed now.
+
+## 7. Decisions of the joint cell (T1 orchestrator, 2026-12-08 night; for T2's co-signature)
+
+Basis: T2's comparison `short/t2/audit/F3_partsAB_architecture.md` Part II (dept/theory-t2-short ef228d9e; one Fable's
+work, read by the T2 orchestrator, not re-derived; its claims about `lem:B-aux-core` rest on a grep), checked against
+T1's audits (`ZB_core.md`, `ZC_design_transfer.md`, `CITA`, `CITB`, `F3_critical_path.md`). The hold on the joint tools
+is lifted for planning; writing still waits for HQ's signature of CP-A.
+
+| # | Decision | Reason |
+|---|---|---|
+| J1 | **One "Tools" section in §A.1, each tool once. Where a twin exists, the surviving text is §A.3's copy** (Part A: A.1–A.5; B.1–B.3; C.1), with the items other consumers need added to it | the statements are identical (closed form, invariance, prior weights (a), (c), chi-square, scalar facts, $\mathcal E_1$, $\mathcal E_2(q)$) or §A.3's is strictly stronger (smoother A.4(b), (c); determinant A.4(e)), so Theorem 2's Parts C–D go through unchanged; §A.3's text is also shorter ($\mathcal E_2$: 47 lines against 84) and complete where §A.1's proofs are sketched |
+| J2 | **One notation: that of §A.2, §A.3 and the signed working proofs** ($\hat s_j$, $D_S$, $Q_S$, $\theta$ on the response scale). The legacy notation of A0c/A0i ($d_j$, $\mathsf D_S$, $\mathrm{SS}_S$, $\vartheta$) goes | a count of symbols shows A1, A2, A3, A4 part 2 and A5 all use the new notation; only A0c and A0i use the old one. This reverses the lead's proposal Q5 in CP-A v1.1. Theorem 1's core is rewritten anyway and is transliterated in the same pass |
+| J3 | Items added to the kept copies for Theorem 1 and later results: the conditional laws (`lem:B-score`(g), (h)); the corollary line (f′) $I-\mathsf M\preceq(I-P)+\frac{1+1/g}{n+1}P$; `lem:B-aux-det`(a), (c); `lem:B-aux-tail`(a), (b) and the $s_0\ge1$ form of the prior bound; A.5(c) stated for $s_0\ge0$; level $M$ in $n_B$ | Theorem 1's core, Cor 2G and Cor 3 consume them; no consumer's argument changes |
+| J4 | Stay Theorem 1's own, next to its core: `lem:B-aux-ridge` with general $c$ (the core uses $c=\frac12,2$); $\mathcal E_0$, (ND), $m_n(t)$, general $M$ (`prop:B-conc`(b), (f), (g), `lem:B-des`, `lem:B-window`); `lem:B-scale` (it cites the invariance tool); `lem:B-hell` | one copy cannot serve both theorems there, or Theorem 2 does not use them |
+| J5 | Old labels (`lem:B-score`, `lem:B-aux-det`, `-prior`, `-tail`, `-chi`, `-subg`, `prop:B-conc`, `lem:B-post`) are kept as aliases on the surviving items, with a letter-by-letter crosswalk in the redirect list | Cor 2G and Cor 3 cite them by letter at about 45 places and are not edited in this campaign |
+| J6 | **T2's item 1 (one Chernoff bound for B.1(iv), B.2 and B.3; $c_1$ from $1/576$ to $1/6912$; −8 lines): not now.** Theorem 1's signed statement does not pin $c_1$, and the design bound $5p\,e^{-c_2n/L^4}$ is unchanged since $c_1\ge c_2$ still holds. But it moves an internal constant of the paper's present witness; the same question is before HQ for Theorem 1's core (CP-A Q1). If HQ allows internal constants to move, adopt it | consistency with ruling R5 (values kept) until Q1 is answered |
+| J7 | **T2's item 2 (drop the Moore–Penrose step for degenerate directions): no** | it adds a hypothesis ($\Gamma_T\succ0$) to a shared lemma; Cor 3's use is unchecked; T1 declined the same cut (ZC-9) |
+| J8 | B.1(iii), which only re-derives $L\ge1$: goes from the shared copy; proofs cite A4 for $L\ge1$ | a restatement |
+| J9 | `lem:B-post`/A.6, the cutoff $m^\sharp_n$, the rate lower bound, B.4/B.5 and `lem:B-floor`: T2 decides (Theorem 1 uses none) | ownership split of §6 |
+
+**Effect on the targets (estimates).** T2's figures: about 525 duplicate lines leave §A.1 and the single copies are
+about 286 lines. Against CP-A v1.1's own shortening of the §A.1 copies, the tools on Theorem 1's path fall from about
+540 to about 450 lines, so Theorem 1's counted length is about 900 lines, **≈ 15 pp** (v1.1: 16.5); §A.1 as a whole
+about 12 pp (v1.1: 13.5); §A.3 loses about 4.3 pp (T2's count).
+
+**Unverified, to check at writing:** that Theorem 1's core needs from the tools only the items T2's grep lists (T1's
+core audit agrees, at the level of lettered parts); that A.4(e) implies `lem:B-score`(b), (d) and `lem:B-aux-det`(b) in
+the forms the core uses (A0i l.544, 569, 628); the published statements T2 has not verified (its risks 1–3).
