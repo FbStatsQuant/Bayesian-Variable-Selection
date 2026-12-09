@@ -1,0 +1,197 @@
+% R1_core.tex -- DRAFT for commit 2 (PLAN.md R1). Theorem 1's fixed-design lemma proved by three tests of a draw.
+% Base: A1_thm1.tex at f84be884 (commit 1). Uses the frame draft/R0_frame_tight.tex by label only:
+%   A0r:sec (setting, contrast coordinates, (E; B), (F; g_0,q), s_0 <= min(q,K)), A0r:noise ((N1), (N2), H_x(d),
+%   the bounds b_- <= b <= b_+), A0r:test ((b), kappa, c_den, the bound on D_n).
+% Status: full R1 is GO (Lean Dept); the fallback is NOT used. Notes: draft/R1_NOTES.md (step map, thresholds, Lean
+% sketch), draft/CSTAR.md (constants). Private build f84be884 + tight frame + these blocks: 0 errors.
+%
+% SWAP POINT. The interface is Lemma lem:B-aux-core: its CONCLUSION, the set U_t, j_t = ceil(32t/log n), the range
+% M_X log n <= t <= sqrt n, n >= n_X, and the names C_X, M_X, n_X are the same in this draft, in the text of
+% f84be884 and in the fallback (draft/R1_fallback.tex). Only the HYPOTHESES on the fixed design differ:
+%   this draft:  (E; B), (F; g_0,q) with s_0 <= min(q,K), q <= C_w t, and (q >= p or 2^{-q} <= e^{-8t});
+%   f84be884 and fallback:  (E; B), (C; B'), (ND; c_D, m_n(t)).
+% So the draft is four blocks; to fall back, apply NONE of them and apply draft/R1_fallback.tex to f84be884 instead.
+%   BLOCK A  replaces A1_thm1.tex 31-328  (subsubsection T1s:sec-core: setting, def:B-fd, lem:B-aux-ridge, constants,
+%            lem:B-aux-core and its proof);
+%   BLOCK B  replaces 332-341 (first paragraph of A1:sec:const, up to "The constants of the theorem are") and the
+%            "Dependence" paragraph 353-358;
+%   BLOCK C  replaces, in Step 0 (373-379), its last two sentences, and in Step 2 the items (D2), (D3) and the
+%            sentence after the list (405-414);
+%   BLOCK D  replaces the paragraph "Support." of Step 4 (469-475).
+% Nothing else in A1_thm1.tex changes: the boxed display A1:eq:consts, A1:eq:arith, Steps 1, 3, 5, the complements.
+%
+% Removed by BLOCK A: (C; B'), (ND; c_D,m), m_n(t) = eq:B-mnt, lem:B-aux-ridge, eq:B-aux-CX, eq:B-aux-nX,
+% eq:B-aux-sandwich, the constants C_{X,1},...,C_{X,7}, the events (G3), L_1, L_2, the classes M_1..M_4.
+% Conditions before BLOCK A can land (PLAN section 4): (1) lem:B-aux-ridge is cited by main's A4_cor2g_part1.tex
+% (20, 82, 91): remove only after Pod 1's citation pass, else redirect there; (2) lem:B-des(g), (v)(W) and A2's (C.0)
+% still name m_n(t): keep the one display eq:B-mnt (moved to the setting of A0e) until R2/R3 remove those uses;
+% (3) A0b's table rows for (C), (ND), m_n(t), M^{(c)}_T, C_T go.
+%
+% Constants: C_X is a clean parameter (any number >= C_X^circ(A) works; the paper takes C_X := C_X^circ). See
+% draft/CSTAR.md: the old C_X, hence the old C_star, c_H, C_1, and the old M_X, hence M_0, can also be kept as slack.
+
+% ============================================================ BLOCK A ====================================================
+\subsubsection{The fixed-design lemma}\label{T1s:sec-core}
+
+The setting is that of Section~\ref{A0r:sec}: a fixed design $(X,\theta^*)$ with $2\le p\le n^A$ and unit Gaussian noise
+$e$, the posterior $\Pi=\Pi_{X,\theta^*,e}$ of a draw $(S,\theta_S,v)$ on the response scale, the contrast coordinates
+$y_c=\mu_c+e_c$, and the conditions \textup{(E; $\mathsf B$)} and \textup{(F; $g_0,q$)}, the latter with $\sz\le\min(q,K)$.
+
+\paragraph{Constants.} Fix an integer $\bar s\ge0$, $A\ge1$, $\mathsf B\ge0$, $g_0>0$ and $C_w\ge1$. With $c_D=g_0/(1+g_0)$,
+$b_-=b_0/2$, $b_+=3b_0(\mathsf B+1)$ and $\kappa$, $c_{\rm den}$ as in Lemma~\ref{A0r:test}, put
+\begin{equation}\label{eq:B-aux-CX}
+\begin{gathered}
+  H:=35(3A+5)+6,\qquad C_X^\circ:=\big(\sqrt H+\sqrt{32}\big)^2,\qquad C_{X,8}:=2\cdot4^{\bar s}\kappa^2/c_{\rm den},\\
+  M_X:=\max\big\{16,\ (A+1)\bar s,\ \tfrac12\log C_{X,8}\big\},\qquad
+  C'_w:=(3A+6)(C_w+\bar s)+10,\qquad C_m:=2e(3A+6)/c_D ,
+\end{gathered}
+\end{equation}
+and let $C_X$ be any number with $C_X\ge C_X^\circ$; so $C_X\ge50$, because $H\ge286$. Let $n_X$ be the least integer
+$\ge\max\{10^8,2\bar s\}$ such that every $n\ge n_X$ satisfies
+\begin{equation}\label{eq:B-aux-nX}
+  (C_w+\bar s)\sqrt n\le\frac n2-1,\qquad 2C'_w\,n^{-1/4}\log n\le4,\qquad C_m\log n\le\sqrt n,\qquad
+  2\Big(\frac{2\sqrt n}{n-1}\Big)^{1/2}+\frac{(3A+5)\bar s\log n+10\sqrt n}{n-1}\le\frac12 ;
+\end{equation}
+it is finite, because each left side divided by its right side tends to $0$. $C_X^\circ$ depends on $A$ only, $M_X$ on
+$(\bar s,A,\mathsf B,g_0)$, and $n_X$ on $(\bar s,A,g_0,C_w)$; $M_X$ and $n_X$ are nondecreasing in $\bar s$.
+
+\begin{lemma}[Fixed design with unit noise]\label{lem:B-aux-core}
+Let the constants be as above. Let $n\ge n_X$ and $M_X\log n\le t\le\sqrt n$. Let $(X,\theta^*)$ be a fixed design with
+$2\le p\le n^A$ and $\sz\le\bar s$ that satisfies \textup{(E; $\mathsf B$)} and \textup{(F; $g_0,q$)}, with $\sz\le\min(q,K)$, for
+an integer $q\ge1$ such that $q\le C_wt$ and either $q\ge p$ or $2^{-q}\le e^{-8t}$. Put $j_t:=\lceil32t/\log n\rceil$, and
+let $\mathcal U_t$ be the set of the draws $(S,\theta_S,v)$ with $\norm{X_S\theta_S-\mu}^2>C_Xt$, or
+$\abs{v-1}>C_X\sqrt{t/n}$, or $\abs S>\sz+j_t$. Then, for the posterior $\Pi=\Pi_{X,\theta^*,e}$ of $(S,\theta_S,v)$ on the
+response scale (Lemma~\ref{A0t:condlaw}(b)),
+\[
+  \P_e\big[\Pi(\mathcal U_t)>e^{-t/2}\big]\le2e^{-t/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+It is enough to take $C_X=C_X^\circ$: the set $\mathcal U_t$ decreases when $C_X$ increases. Put $u:=\sqrt{t/n}$, so
+$u\le n^{-1/4}\le\frac1{100}$; $\bar d:=\min(p,q+\bar s)$; and note $t\ge16\log n\ge16$, $\bar s\log n\le t$ and
+$(2\bar s+1)\log n\le3t$, because $M_X\ge\max\{16,2\bar s\}$.
+
+\emph{Step 1 (the data event).} Let $\mathcal G$ be the set of the $x\in\R^N$ such that $\mathsf e:=x-\mu_c$ satisfies (N1)
+and (N2) of Lemma~\ref{A0r:noise} at the level $2t$ and with this $\bar d$:
+\[
+  \big|\norm{\mathsf e}^2-N\big|\le2\sqrt{2Nt}+4t,\qquad
+  \norm{P_T\mathsf e}^2\le(3A+5)\abs T\log n+6t\quad(T\subseteq\set p,\ 1\le\abs T\le\bar d).
+\]
+It is closed, and $\{y_c\in\mathcal G\}=\mathcal H_{2t}(\bar d)$. By Lemma~\ref{A0r:noise}, $\P_e(y_c\notin\mathcal G)\le3e^{-2t}$, and
+$b_-\le b_0\norm x^2/N\le b_+$ for $x\in\mathcal G$: its condition holds at $x=2t\le2\sqrt n$ by the last inequality
+of~\eqref{eq:B-aux-nX}, and $\sz\le\bar d$. For $x\in\mathcal G$ and $T\subseteq\set p$ with $\abs T\le\bar d$ put
+$d_T:=N-\operatorname{rank}P_T$ and $W_T:=\norm{(I-P_T)\mathsf e}^2=\norm{\mathsf e}^2-\norm{P_T\mathsf e}^2$. Then
+\begin{equation}\label{A1:eq:WT}
+  d_T\ge\frac n2\qquad\text{and}\qquad\abs{W_T-d_T}\le10\,u\,d_T .
+\end{equation}
+Indeed $\abs T\le q+\bar s\le(C_w+\bar s)\sqrt n$, so $d_T\ge n-1-(C_w+\bar s)\sqrt n\ge n/2$; and
+$\abs{W_T-d_T}\le\big|\norm{\mathsf e}^2-N\big|+\norm{P_T\mathsf e}^2+\abs T\le2\sqrt{2nt}+10t+(3A+6)(C_wt+\bar s)\log n
+\le2\sqrt{2nt}+C'_w\,t\log n$, which is $nu\,(2\sqrt2+C'_w\,u\log n)\le d_T\,u\,(4\sqrt2+2C'_wn^{-1/4}\log n)\le10\,u\,d_T$
+by~\eqref{eq:B-aux-nX}.
+
+\emph{Step 2 (reduction to tests).} By Lemma~\ref{A0r:test}(b) with this $\mathcal G$ and $\mathcal U=\mathcal U_t$, which is
+defined through $(X,\theta^*)$ and $t$ only,
+\[
+  \E_e\big[\mathbf 1\{y_c\in\mathcal G\}\,\Pi(\mathcal U_t)\big]\le\mathsf D_n\sum_{S\in\Om}w(\abs S)\,\mathsf I_S,\qquad
+  \mathsf I_S:=\int\mathbf 1_{\mathcal U_t}(S,\theta,v)\,Q_{S,\theta,v}(\mathcal G)\,K_{b_-,S}(d\theta,dv)\ \le1 .
+\]
+We show that $\mathsf I_S\le2e^{-8t}$ whenever $\abs S\le q$. With Lemma~\ref{A0t:weights}(a) this gives
+\[
+  \sum_{S\in\Om}w(\abs S)\,\mathsf I_S\le\sum_{k>q}\binom pkw(k)+2e^{-8t}\sum_{k\le p}\binom pkw(k)\le e^{-8t}+4e^{-8t} :
+\]
+the first sum is empty if $q\ge p$ and at most $2^{-q}\le e^{-8t}$ otherwise.
+
+\emph{Step 3 (the three tests).} Fix $S$ with $k:=\abs S\le q$, and put $T:=S\cup\Sz$, so $\abs T\le\bar d$. Under
+$Q_{S,\theta,v}$ the data vector is $x=X_{c,S}\theta+\sqrt v\,g$ with $g\sim\Normal_N(0,I_N)$. The draws of $\mathcal U_t$ with
+this $S$ are covered, in this order, by (b), then (c) or (d).
+
+(b) \emph{Variance: draws with $\abs{v-1}>50u$.} As $X_{c,S}\theta$ and $\mu_c$ lie in the column space of $X_{c,T}$,
+$(I-P_T)x=\sqrt v\,(I-P_T)g=(I-P_T)(x-\mu_c)$. So $\norm{(I-P_T)x}^2=v\chi$ with $\chi\sim\chi^2_{d_T}$, and on
+$\{x\in\mathcal G\}$ it equals $W_T\in d_T[1-10u,1+10u]$ by~\eqref{A1:eq:WT}. If $v>1+50u$, this forces
+$\chi\le d_T(1+10u)/(1+50u)\le d_T(1-20u)$, as $50u\le1$; and $d_T-2\sqrt{8t\,d_T}\ge d_T(1-20u)$, because
+$8t\le100u^2d_T$. If $v<1-50u$, it forces $\chi\ge d_T(1-10u)/(1-50u)\ge d_T(1+40u)$; and
+$d_T+2\sqrt{8t\,d_T}+16t\le d_T(1+40u)$, because $t=u^2n\le2u^2d_T$ gives $2\sqrt{8t\,d_T}+16t\le8ud_T+32u^2d_T$. In both
+cases $Q_{S,\theta,v}(\mathcal G)\le e^{-8t}$ by Lemma~\ref{A2:chisq}(a) with $x=8t$ (if $d_T=N$ and $T=\emptyset$ the argument
+is the same with $P_T=0$).
+
+For the other draws $\abs{v-1}\le50u\le\frac12$, so $\frac12\le v\le\frac32$; and, as $C_X\ge50$, such a draw of $\mathcal U_t$
+has $k>\sz+j_t$ or $\norm{X_S\theta-\mu}^2>C_Xt$.
+
+(c) \emph{Size: $k>\sz+j_t$.} Here every $(\theta,v)$ with $\frac12\le v\le\frac32$ is allowed, and we integrate $\theta$ out.
+For fixed $v$, the mixture of the laws $Q_{S,\theta,v}$ over $\theta\sim\Normal(0,nv(G_S+I)^{-1})$ is
+$\Normal_N\big(0,\,v\{I+nX_{c,S}(G_S+I)^{-1}X_{c,S}^\top\}\big)$. By (F; $g_0,q$) the eigenvalues $\lambda_i$ of $G_S$ are at
+least $g_0$, so the column space of $X_{c,S}$ has dimension $k$ and, in an orthonormal basis of it that diagonalises
+$X_{c,S}X_{c,S}^\top$, the coordinates of $P_Sx$ are independent centred normal variables with variances
+$v\{1+n\lambda_i/(1+\lambda_i)\}\ge\frac12c_Dn$: the density of $P_Sx$ on this space is at most $(\pi c_Dn)^{-k/2}$. On
+$\{x\in\mathcal G\}$, $P_Sx$ lies in the ball of centre $P_S\mu_c$ and squared radius
+$\mathsf R^2:=(3A+5)k\log n+6t\le(3A+6)k\log n$, because $k>32t/\log n$. A ball of radius $\mathsf R$ in dimension $k$ has
+volume $\pi^{k/2}\mathsf R^k/\Gamma(\frac k2+1)$, and $\Gamma(z+1)\ge z^ze^{-z}$. Hence
+\[
+  \int\mathbf 1\{\tfrac12\le v\le\tfrac32\}\,Q_{S,\theta,v}(\mathcal G)\,K_{b_-,S}(d\theta,dv)
+  \le\Big(\frac{2e\,\mathsf R^2}{k\,c_Dn}\Big)^{k/2}\le\Big(\frac{C_m\log n}n\Big)^{k/2}\le n^{-k/4}<e^{-8t},
+\]
+by~\eqref{eq:B-aux-nX} and $k\log n>32t$.
+
+(d) \emph{Mean: $k\le\sz+j_t$, $v\le\frac32$ and $\norm{X_S\theta-\mu}^2>C_Xt$.} Now $\abs T\le2\bar s+j_t$, so
+$\abs T\log n\le(2\bar s+1)\log n+32t\le35t$, and $\norm{P_T(x-\mu_c)}^2\le(3A+5)\cdot35t+6t=Ht$ for $x\in\mathcal G$. The
+vector $\mathsf z:=X_{c,S}\theta-\mu_c$ lies in the column space of $X_{c,T}$ and has
+$\norm{\mathsf z}=\norm{X_S\theta-\mu}>(\sqrt H+\sqrt{32})\sqrt t$ (so $T\ne\emptyset$). Under $Q_{S,\theta,v}$,
+$\langle\mathsf z/\norm{\mathsf z},x-\mu_c\rangle=\norm{\mathsf z}+\sqrt v\,g_1$ with $g_1$ standard normal, and on
+$\{x\in\mathcal G\}$ it is at most $\norm{P_T(x-\mu_c)}\le\sqrt{Ht}$. So
+$Q_{S,\theta,v}(\mathcal G)\le\P\{\sqrt v\,g_1\le-\sqrt{32t}\}\le e^{-32t/(2v)}\le e^{-8t}$.
+
+By (b) and (c), or (b) and (d), $\mathsf I_S\le2e^{-8t}$.
+
+\emph{Step 4 (conclusion).} By Lemma~\ref{A0r:test} and $p\le n^A$,
+$\mathsf D_n\le\frac{2\kappa^2}{c_{\rm den}}\sqrt n\,(2p)^{\sz}(n+1)^{\sz/2}\le C_{X,8}\,n^{1/2+(A+1)\bar s}\le e^{4t}$: indeed
+$(2p)^{\sz}(n+1)^{\sz/2}\le4^{\bar s}n^{(A+1)\bar s}$, $\log C_{X,8}\le2M_X\le2t$, $\frac12\log n\le t$ and
+$(A+1)\bar s\log n\le t$. With Step~2, $\E_e[\mathbf 1\{y_c\in\mathcal G\}\Pi(\mathcal U_t)]\le5e^{-4t}$, and by Markov's
+inequality and Step~1,
+\[
+  \P_e\big[\Pi(\mathcal U_t)>e^{-t/2}\big]\le\P_e(y_c\notin\mathcal G)+e^{t/2}\cdot5e^{-4t}\le3e^{-2t}+5e^{-7t/2}\le2e^{-t/2},
+\]
+because $t\ge16$. The null event $\{C\yr=0\}$ is outside $\{y_c\in\mathcal G\}$, as $b_->0$ there.
+\end{proof}
+
+% ============================================================ BLOCK B ====================================================
+% (first paragraph of A1:sec:const)
+Let $g_0:=c_\psi/8$ and $M_E:=2\bar\kappa$, as in Lemma~\ref{lem:B-des}. Let $C_X:=C_X^\circ$ and $M_X$ be the constants of
+Lemma~\ref{lem:B-aux-core} at $\bar s=s$ and $(\mathsf B,g_0)=(M_E,g_0)$; at $\bar s=s$ the lemma covers every true model of
+at most $s$ elements, so one set of constants serves every $s_0\le s$. Put
+\[
+  c_\star:=\tfrac12,\qquad C_\star:=\big(C_X^2+C_X/2+1\big)^{1/2},\qquad C'_\star:=33,\qquad M_{0\star}:=M_X,\qquad
+  C_w:=C_qC_\star^2+1,\qquad n_{0\star}:=n_X\ \text{ at this }C_w .
+\]
+There is no circularity: $C_X$ is a function of $A$ alone, then $C_\star$, then $C_w$, then $n_X$. So $C_\star\ge1$ and
+$M_{0\star}\ge16$. The constants of the theorem are
+% [boxed display A1:eq:consts and the threshold display: unchanged]
+
+% ("Dependence" paragraph)
+\emph{Dependence.} $C_X$ depends on $A$ only, $M_X$ on $(s,A,\mathsf B,g_0)$ and $n_X$ on $(s,A,g_0,C_w)$
+(Section~\ref{T1s:sec-core}); and $M_E$, $g_0$ are functions of $(c_\psi,\bar\kappa)$, $C_q$ of $(s,A)$. So $c_H$, $M_0$ and
+$C_1$ are functions of $(s,A,c_\psi,\bar\kappa)$ only. $L$ enters only $n_B$ and $n_R$: $n_0^{\rm A}$ is a function of
+$(s,A,L,c_\psi,\bar\kappa)$, and $n_0(M)$ depends, beyond these, on $M$ and on the sequence of laws through $n_{C_qM+1}$
+only.
+
+% ============================================================ BLOCK C ====================================================
+% (Step 0, replacing its last two sentences "So $(n,t)$ is in the range ... $n_X\ge e^8$.")
+So $(n,t)$ is in the range of Lemma~\ref{lem:B-aux-core} with the constants of Section~\ref{A1:sec:const}. \emph{The
+window:} $q_n(M)\le\lceil C_qM\log n\rceil\le C_qC_\star^2\,t+1\le C_wt$; and if $q_n(M)<p$, then
+$q_n(M)\ge C_qM\log n\ge C_qt$, so $2^{-q_n(M)}\le e^{-C_q(\log2)t}\le e^{-8t}$, because $C_q\log2=2\{s(A+2)+4\}\ge8$.
+
+% (Step 2, items (D2), (D3) and the sentence after the list)
+  \item[(D2)] by~(iv), \textup{(E; $M_E$)} holds (A6; this needs $\mathcal E_0$ only);
+  \item[(D3)] by~(iii), with A5 on sets of at most $q_n(M)$ predictors, $\lmin(G_T)\ge c_\psi/4\ge g_0$ for every $T$ with
+    $1\le\abs T\le q_n(M)$: this is \textup{(F; $g_0,q_n(M)$)}; and $s_0\le\min\{q_n(M),K\}$, because $s_0\le q_n(M)$ (above),
+    $s_0\le p$ and $s_0\le s\le\lfloor n/2\rfloor$ (Step~0);
+% [(D4) unchanged]
+By (D1)--(D3) and Step~0, every design in $\mathcal E^+$ satisfies the hypotheses of Lemma~\ref{lem:B-aux-core} at
+this $(n,t)$, with $q=q_n(M)$.
+
+% ============================================================ BLOCK D ====================================================
+% (Step 4, paragraph "Support.")
+\emph{Support.} The vector $u:=\beta(\theta)-\bstar$ is supported in $S\cup\supp\bstar$, so
+$\abs{\supp u}\le\min\{p,s_0+\abs S\}\le\min\{p,2s+j_t\}$. If $q_n(M)=p$, this is at most $q_n(M)$. Otherwise
+$q_n(M)\ge C_qM\log n\ge C_qM$, and $2s+j_t\le2s+33t/\log n=2s+33M/C_\star^2\le(2s+1)M\le C_qM$, because $M\ge1$,
+$C_\star^2\ge33$ and $C_q\ge2s+1$. So $\abs{\supp u}\le q_n(M)$ in both cases.
