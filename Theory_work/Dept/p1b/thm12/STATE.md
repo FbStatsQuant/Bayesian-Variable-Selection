@@ -30,7 +30,7 @@ commit and the route commit; LF endings. Astra work committed and pushed 06:10�
 | A-T0 | Astra 6.2 high | tighten R0 (3 pp → ~1.2) keeping labels | `draft/R0_frame_tight.tex` | DONE: 169→78 lines, 2.66→1.30 pp, labels kept (task ...4a24387f) |
 | A-W1B | Astra 6.2 high | commit 1b: dissolve lem:B-des (a)–(g) (item-level lock) — owns A0e (+ A2 l.87 sentence) | `W_C1B_DES.md` | DONE: (a)–(g) dissolved, −46 lines; lock 2c PASS; build 188 pp 0/0/0 (task ...e8198e38) |
 | S-FX1 | Sonnet 5.5 CT high | apply commit-1 review fixes (A1, A2, A0a, A0t) | Applied sections in REVIEW_C1_PART{1,2}.md | DONE: 7 findings applied; lem:B-des(P) for n_B (task ...96224ba8) |
-| A-LD | Astra 6.2 high | Lean-delta inventory: bypassed-but-used vs genuinely unused (main + all lean/* + Pod 1) | `LEAN_DELTA_INV.md` | running (task ...eb446b0c) |
+| A-LD | Astra 6.2 high | Lean-delta inventory: bypassed-but-used vs genuinely unused (main + all lean/* + Pod 1) | `LEAN_DELTA_INV.md` | DONE: 1,231 decls; A keep 329 decls / 6,307 lines (incl. all 27 Prior/Lemmas); B unused 0; locks preserved (task ...eb446b0c) |
 | A-RV3 | Astra 6.2 high | gating review R0 (tight) + R2 drafts | `REVIEW_R0R2.md` | DONE: both PASS-WITH-FIXES (6 fixes, 1 nit); constants verbatim; 10 removed labels unreferenced (task ...48f57e2a) |
 | A-RV4 | Astra 6.2 high | gating review commit 1b | `REVIEW_C1B.md` | PASS (one optional nit, not taken) (task ...ba48d91c) |
 | A-RV5 | Astra 6.2 high | gating review R1 | `REVIEW_R1.md` | PASS-WITH-FIXES (fix ranges; keep defs used by lem:B-des); routed to F-LEAD (task ...85a7314e) |
@@ -62,3 +62,4 @@ commit and the route commit; LF endings. Astra work committed and pushed 06:10�
 - HQ: commits 2a/2b stay on this branch until lean/p1b-thm12 passes check.sh FINAL + fresh Fable verification; then HQ merges paper + Lean together. Lean note must keep shared Prior/Lemmas.lean declarations used elsewhere (A-LD told). Send R2's Lean note as soon as 2a is reviewed.
 - R1 fixes applied in drafts (00f4e868); BLOCK A keeps def:B-fd/eq:B-mnt until R3; lem:B-aux-ridge kept (lines 58–78) until Pod 1 lands (Pod 1 tip 7e1dbf97 cites none of ridge/prior/tail).
 - Commit 2a integration started (F-R2).
+- A-LD: NO Lean declaration becomes deletable (B = 0): every bypassed old-route declaration has a caller on main, a lean/* branch, Pod 1 or Pod 3. Hence R1/R2 Lean = new sibling lemmas, old ones kept: total Lean lines GROW; the gain is in Thm 1/Thm 2's own proof closure. Reported to the Theory manager.

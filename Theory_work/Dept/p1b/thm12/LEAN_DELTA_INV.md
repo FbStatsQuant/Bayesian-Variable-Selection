@@ -1,0 +1,1309 @@
+# Lean declaration inventory for R1, R2 and R3
+
+**Decision. Keep the existing shared declarations and signatures.** Every proposed bypass in the A ledger has a named caller on a fetched Lean branch. The size-cutoff specialization can leave both new proofs. Several of its ingredients are also needed by the replacement window proof. The theorem statements and their companions stay locked.
+
+| Disposition | Declarations / code lines / physical lines |
+|---|---:|
+| A · protected old-route declarations, including the requested prior library | 329 / 6,307 / 6,397 |
+| B · candidate with no user on any audited ref after the two route changes | 0 / 0 / 0 |
+| Within A · reachable from independent Cor 2G, Cor 2, Thm 3 or Thm 4 code with the six public theorem bodies cut | 50 / 411 / 411 |
+| Within A · remaining entries with a branch caller | 279 / 5,896 / 5,986 |
+| Within A · additional retained prior declarations reported at the manager’s request | 26 / 288 / 288 |
+
+These counts measure existing declaration bodies. They are neither predicted savings nor an instruction to remove a module. The hard branch condition is literal. An unchanged caller on a frozen verification or shortening branch counts, including when that caller is itself part of the old proof. The independent-client subtotal answers a different question by stopping at the public theorem interfaces.
+
+## Decisions for the Lean hand-off
+
+- **Theorem 3.** In the frozen `ThmM/PostP:ThmM.theta_lintegral_le` proof, completing the conditional Gaussian square calls `LX.slabG_mul_likG_eq` from `Dist/LemmaX/CondLaw`. Keep that theorem at its existing path and type. The same module’s conditional tail proof and the conditional Gaussian identity have different users. Theorem 3 also uses `LX.modelMass` and `LX.postNum_eq_sum`. These names live in `Dist/LemmaX/ModelMass` on main and in `Dist/LemmaX/CondLaw` on older branches. The ledger follows the public names across that relocation.
+
+- **Cor 2G.** `Cor2G/DetFacts:D1_upper` calls `dot_McSmooth_le` and `McSmooth_one`. `Cor2G/Part1/DistInst:Cor2G.P1Inst.eMeF_nonneg` calls `dot_McSmooth_nonneg` and `McSmooth_one`. Both specialize the penalty to one. The paper removes the comparison between penalties one-half and two. The ordinary Lean score API still reaches general-penalty code, for example `Qscore_antitone_cols → QcScore_antitone_cols` and `Msmooth_ge_proj_of_gram → QcScore_le_split`. Keep that implementation chain. `Cor2G/Part1/Tools:Cor2G.lemE3_ii_consequences` also uses `BR_C_floor`.
+
+- **Design.** `Design/BR:DesConclusions` includes the averaged determinant at the cutoff. `Design/BR:ldes_window` constructs it through `ND_of_Edes` and `W_of_Edes`. The latter reaches `window_min_le`, `window_arith` and `mcut_mono`. Merely ignoring the old components at a call site leaves these dependencies in the existing proof term. Give the new mains a window-only design result if they need a smaller dependency closure. Preserve the bundled result and its users. The new Gram inequality can be exported beside `gram_floor_one` with its current interface intact.
+
+- **Cor 2.** `Cor2/Proof:Cor2.cor_many_dist_uncond, Cor2.cor_many_dist_window_uncond, Cor2.cor_many_select_uncond` consume the public theorem interfaces. `Cor2/LemmaR:Cor2.measurable_lossExact` directly uses `TS.PD.meas_exceptional` and `TS.PD.meas_postProb_model`. `Cor2/LemmaR:Cor2.lossExact_le_one` uses `TS.PD.lossExact_le_one`. Preserve these integration helpers even when rebuilding `TS.PD.FDConclusion`.
+
+- **A2:weights(d).** The old specialization runs through `TS.msharp → mcut`, `TS.prior_tail_msharp`, `TS.sizeTail_msharp` and `TS.msharp_add_le`. The new model set is `|S ∪ S₀| > q`. Its prior bound still uses `lem_prior_c_tail` at the shifted cutoff. The generic prior API also has independent users. Examples are `Cor2G/Part1/DistInst:Cor2G.P1Inst.wF_D3c → wPrior_ge`, `Cor2G/DetFacts:wPrior_le_pow_mul → wPrior_ratio_le` and `ThmM/ScoreF1:ThmM.postModel_eq_ratio → varpi_eq, WK`. All 27 declarations in `Prior/Lemmas.lean` are indexed with their branch callers. A · prior retained denotes a protected ingredient of the prior library. That label does not claim its mathematics disappears from the new proof.
+
+- **Rebuilt interfaces.** Keep the old entry points required by open branches. In particular `lemmaX`, `dist1_good`, `TS.FDClass`, `TS.NCond`, `TS.FDHyp`, `TS.Ziv` and `TS.PD.FDConclusion` have callers in the ledger. Introduce siblings for the window, target set and signal hypothesis where the proposed type differs. The R1 fallback would reactivate much of Moment, Far and Good. The counts here assume the primary R1 route.
+
+## Snapshot and evidence
+
+The counting baseline is `origin/main@611a1545ef5a`. The two root imports cover 66 and 74 modules respectively, with 91 in their union. All 1231 authored declarations in those modules are indexed below, including the declarations in the unaffected parts of `Design/B2` and `LinAlg/SpectralCore`. This superset covers helpers brought in transitively, even when a tactic or a generated projection obscures the source-level edge.
+
+Fetched origin and enumerated 27 remote `lean/*` refs. For each pinned Git tree the check used `git grep -I -l -w -F -f - <commit> -- Lean/` with the declaration names, then inspected the actual Lean blobs, direct imports and transitive import visibility. The caller index resolves qualified and open-namespace names, private names by file, common receiver notation and record-field owners. It also uses matching pre-existing Lean `.ilean` declaration-reference records where available. A grep match in an archive, doc comment, string, binder, unrelated namespace or import alone is insufficient. Archives have their own frozen source trees. All live project `.lean` files in each pinned `Lean/` tree were searched. BVSCert has a separate namespace. Pod 1’s and Pod 3’s theory tips are separate entries even when they share Lean blobs with another ref.
+
+This is a read-only source audit of the old programs against a proposed implementation. No new fixed-design proof has been elaborated. The root column is positive source reachability, supplemented by compiled references where available. It can miss tactic synthesis, implicit coercions and field resolution on unbuilt variants. The import-inclusive scope covers those potential dependencies conservatively. The repository’s own `Lean/scripts/lean_length.py` declaration counter matched all 1,231 source locations and all A code-line budgets. The follow-up token check caught references to the cutoff inside `TS.g2_bad_le` and `TS.onGood_b`. A positive named branch caller suffices for each A decision. A missing root mark or direct caller supplies no deletion clearance.
+
+**Pod 1’s prospective uses.** `Theory_work/Dept/p1b/cor2g/LEAN_SKETCH_PART1.md` on `origin/theory/p1b-cor2g@7e1dbf979d6b` reserves `SmcBvs.TS.chi_trunc` for Route A of its truncated-exponential bound (§2.1, lines 42 and 173). Its row setting uses the window floor `FW` (lines 55, 273, 278 and 435) and names `EdesPlus`, `pret` and `Xmat` in the design conjunction. The sketch’s `Jsamp`, `An_le`, `eps1/eps2/eps3` and `Qscore_smul` refer to Cor 2G’s own selection, density or transport code. Preserve the frozen callers until Pod 1 lands its changes. Pod 3’s `plan/CONTEXT.md` points to `lean-thm3-original` for the `ThmM` source. Its theory tip carries Cor 2 on main, while the Thm 3 source and verification tips supply the actual `ThmM` callers.
+
+| Ref ID | Remote ref | Audited commit | Active Lean sources | Root import closure D / S |
+|---:|---|---|---:|---:|
+| 0 | `origin/main` | `611a1545ef5a` | 124 | 66 / 74 |
+| 1 | `origin/theory/p1b-cor2g` | `7e1dbf979d6b` | 118 | 65 / 75 |
+| 2 | `origin/lean/BVSCert` | `39a758c0d3c5` | 2 | 0 / 0 |
+| 3 | `origin/lean/cand-thm3` | `ef59a9e9d81a` | 135 | 66 / 74 |
+| 4 | `origin/lean/cor2` | `d9f6abcb5b3e` | 123 | 65 / 75 |
+| 5 | `origin/lean/cor2-verify` | `bae6da0a8469` | 123 | 65 / 75 |
+| 6 | `origin/lean/cor2g` | `b15a0370095c` | 118 | 65 / 75 |
+| 7 | `origin/lean/cor2g-verify-fable` | `bac99916bfaf` | 118 | 65 / 75 |
+| 8 | `origin/lean/cor2g-verify-neon` | `4cb0b974e61c` | 118 | 65 / 75 |
+| 9 | `origin/lean/fix-main-cor2g` | `67beff6df908` | 124 | 66 / 74 |
+| 10 | `origin/lean/p1b-cor2g` | `58ff4bc87e44` | 126 | 66 / 74 |
+| 11 | `origin/lean/short-cleanup` | `75ff912376f2` | 100 | 71 / 74 |
+| 12 | `origin/lean/short-cleanup-c1` | `30edd219bcbf` | 100 | 69 / 74 |
+| 13 | `origin/lean/short-cleanup-c2` | `610cd95fa43a` | 94 | 65 / 75 |
+| 14 | `origin/lean/short-cleanup-c3` | `96a478ea0d45` | 94 | 65 / 75 |
+| 15 | `origin/lean/short-cleanup-w2a` | `c2b39a8d2e93` | 99 | 71 / 74 |
+| 16 | `origin/lean/short-docs-map` | `e3c47b53564d` | 95 | 66 / 74 |
+| 17 | `origin/lean/thm1` | `0b4a62d7ef0a` | 69 | 65 / 0 |
+| 18 | `origin/lean/thm1-short` | `6537ab44bbc8` | 95 | 66 / 74 |
+| 19 | `origin/lean/thm1-short-o1` | `84d9bdd73b0d` | 89 | 60 / 75 |
+| 20 | `origin/lean/thm1-short-o1m` | `6537ab44bbc8` | 95 | 66 / 74 |
+| 21 | `origin/lean/thm1-short-verify` | `021ce10960a1` | 95 | 66 / 74 |
+| 22 | `origin/lean/thm2` | `888a416aef80` | 94 | 65 / 75 |
+| 23 | `origin/lean/thm2-short` | `6537ab44bbc8` | 95 | 66 / 74 |
+| 24 | `origin/lean/thm2-short-verify` | `5133dadf83c0` | 95 | 66 / 74 |
+| 25 | `origin/lean/thm3` | `afd0e99a6841` | 129 | 65 / 75 |
+| 26 | `origin/lean/thm3-verify` | `267e7dc2d79b` | 129 | 65 / 75 |
+| 27 | `origin/lean/thm4` | `c3cf430baa2d` | 129 | 65 / 75 |
+| 28 | `origin/lean/tools-desktop` | `1f844f2a770d` | 118 | 65 / 75 |
+| 29 | `origin/theory/p1b-thm3-cor2` | `0b66d91e0c61` | 124 | 66 / 74 |
+
+## Reading the ledger
+
+A means a bypassed old component with a surviving caller, including the prior-library retention requested above. “Shared” marks reachability from independent downstream source after cutting the public theorem boundaries. “Branch” records a branch caller. B requires absence of a surviving user across every audited ref. C protects signed files or public headers. R marks an obligation carried forward with a rebuilt implementation or interface. K retains an API, helper, or imported declaration for which the route sketches do not establish a bypass. Only A and B enter the disposition totals. A · prior retained is a subset of A.
+
+Counts are declarations / nonblank, noncomment code lines / physical lines from the authored declaration header through its last code line. Nested comments, blank separators, imports and standalone namespace commands are excluded from code counts. Physical spans include internal blank lines and comments. A structure and its authored fields count once. Generated constructors, recursors and projections have no separate source-line budget. Public theorem C applies to the header even when its proof body is in a counted module.
+
+The root column uses 1 for `thm_th_dist` and 2 for `thm_th_select`. “import” means the module is visible but the declaration was not reached in the source walk. Names omit the common `SmcBvs.` prefix. File keys omit `Lean/SmcBvs/` and `.lean`. Within a caller cell, `file:a, b` identifies two declarations in that same file. Source line numbers and budgets use origin/main. The branch mask applies to the caller, even if that branch stored the public callee in an older module. Repeated masks expand in the final table.
+
+## Per-module A and B budgets
+
+| Module | A declarations / code / physical | B declarations / code / physical |
+|---|---:|---:|
+| [Design/B2.lean](../../../../Lean/SmcBvs/Design/B2.lean) | 9 / 181 / 185 | 0 / 0 / 0 |
+| [Design/BR.lean](../../../../Lean/SmcBvs/Design/BR.lean) | 2 / 34 / 34 | 0 / 0 / 0 |
+| [Dist/Dist1.lean](../../../../Lean/SmcBvs/Dist/Dist1.lean) | 0 / 0 / 0 | 0 / 0 / 0 |
+| [Dist/LemmaX.lean](../../../../Lean/SmcBvs/Dist/LemmaX.lean) | 7 / 168 / 169 | 0 / 0 / 0 |
+| [Dist/LemmaX/Asymp.lean](../../../../Lean/SmcBvs/Dist/LemmaX/Asymp.lean) | 6 / 29 / 29 | 0 / 0 / 0 |
+| [Dist/LemmaX/CondLaw.lean](../../../../Lean/SmcBvs/Dist/LemmaX/CondLaw.lean) | 6 / 276 / 279 | 0 / 0 / 0 |
+| [Dist/LemmaX/Constants.lean](../../../../Lean/SmcBvs/Dist/LemmaX/Constants.lean) | 26 / 184 / 184 | 0 / 0 / 0 |
+| [Dist/LemmaX/Contrast.lean](../../../../Lean/SmcBvs/Dist/LemmaX/Contrast.lean) | 0 / 0 / 0 | 0 / 0 / 0 |
+| [Dist/LemmaX/ContrastMarg.lean](../../../../Lean/SmcBvs/Dist/LemmaX/ContrastMarg.lean) | 0 / 0 / 0 | 0 / 0 / 0 |
+| [Dist/LemmaX/Core.lean](../../../../Lean/SmcBvs/Dist/LemmaX/Core.lean) | 38 / 494 / 500 | 0 / 0 / 0 |
+| [Dist/LemmaX/Defs.lean](../../../../Lean/SmcBvs/Dist/LemmaX/Defs.lean) | 0 / 0 / 0 | 0 / 0 / 0 |
+| [Dist/LemmaX/DenAux.lean](../../../../Lean/SmcBvs/Dist/LemmaX/DenAux.lean) | 1 / 59 / 59 | 0 / 0 / 0 |
+| [Dist/LemmaX/Ell.lean](../../../../Lean/SmcBvs/Dist/LemmaX/Ell.lean) | 0 / 0 / 0 | 0 / 0 / 0 |
+| [Dist/LemmaX/Far.lean](../../../../Lean/SmcBvs/Dist/LemmaX/Far.lean) | 1 / 186 / 195 | 0 / 0 / 0 |
+| [Dist/LemmaX/FarAux.lean](../../../../Lean/SmcBvs/Dist/LemmaX/FarAux.lean) | 13 / 235 / 235 | 0 / 0 / 0 |
+| [Dist/LemmaX/GaussDens.lean](../../../../Lean/SmcBvs/Dist/LemmaX/GaussDens.lean) | 0 / 0 / 0 | 0 / 0 / 0 |
+| [Dist/LemmaX/Good.lean](../../../../Lean/SmcBvs/Dist/LemmaX/Good.lean) | 27 / 529 / 533 | 0 / 0 / 0 |
+| [Dist/LemmaX/ModelMass.lean](../../../../Lean/SmcBvs/Dist/LemmaX/ModelMass.lean) | 0 / 0 / 0 | 0 / 0 / 0 |
+| [Dist/LemmaX/Moment.lean](../../../../Lean/SmcBvs/Dist/LemmaX/Moment.lean) | 48 / 1,189 / 1,216 | 0 / 0 / 0 |
+| [Dist/LemmaX/Noise.lean](../../../../Lean/SmcBvs/Dist/LemmaX/Noise.lean) | 10 / 365 / 371 | 0 / 0 / 0 |
+| [Dist/LemmaX/NoiseAux.lean](../../../../Lean/SmcBvs/Dist/LemmaX/NoiseAux.lean) | 0 / 0 / 0 | 0 / 0 / 0 |
+| [Dist/LemmaX/NoiseAux2.lean](../../../../Lean/SmcBvs/Dist/LemmaX/NoiseAux2.lean) | 0 / 0 / 0 | 0 / 0 / 0 |
+| [Dist/LemmaX/NumAux.lean](../../../../Lean/SmcBvs/Dist/LemmaX/NumAux.lean) | 0 / 0 / 0 | 0 / 0 / 0 |
+| [Dist/LemmaX/P1.lean](../../../../Lean/SmcBvs/Dist/LemmaX/P1.lean) | 1 / 41 / 41 | 0 / 0 / 0 |
+| [Dist/LemmaX/P1Aux.lean](../../../../Lean/SmcBvs/Dist/LemmaX/P1Aux.lean) | 1 / 28 / 28 | 0 / 0 / 0 |
+| [Dist/LemmaX/Retained.lean](../../../../Lean/SmcBvs/Dist/LemmaX/Retained.lean) | 1 / 8 / 8 | 0 / 0 / 0 |
+| [Dist/LemmaX/SizeAux.lean](../../../../Lean/SmcBvs/Dist/LemmaX/SizeAux.lean) | 4 / 153 / 153 | 0 / 0 / 0 |
+| [Dist/LemmaX/SizeTail.lean](../../../../Lean/SmcBvs/Dist/LemmaX/SizeTail.lean) | 3 / 193 / 204 | 0 / 0 / 0 |
+| [LinAlg/Proj.lean](../../../../Lean/SmcBvs/LinAlg/Proj.lean) | 1 / 4 / 4 | 0 / 0 / 0 |
+| [LinAlg/SpectralCore.lean](../../../../Lean/SmcBvs/LinAlg/SpectralCore.lean) | 28 / 145 / 145 | 0 / 0 / 0 |
+| [Prior/Lemmas.lean](../../../../Lean/SmcBvs/Prior/Lemmas.lean) | 27 / 306 / 306 | 0 / 0 / 0 |
+| [Probability/ChiSquare.lean](../../../../Lean/SmcBvs/Probability/ChiSquare.lean) | 10 / 95 / 95 | 0 / 0 / 0 |
+| [ThmS/Design.lean](../../../../Lean/SmcBvs/ThmS/Design.lean) | 0 / 0 / 0 | 0 / 0 / 0 |
+| [ThmS/FD/Assembly.lean](../../../../Lean/SmcBvs/ThmS/FD/Assembly.lean) | 3 / 100 / 100 | 0 / 0 / 0 |
+| [ThmS/FD/Chi.lean](../../../../Lean/SmcBvs/ThmS/FD/Chi.lean) | 0 / 0 / 0 | 0 / 0 / 0 |
+| [ThmS/FD/Defs.lean](../../../../Lean/SmcBvs/ThmS/FD/Defs.lean) | 3 / 5 / 5 | 0 / 0 / 0 |
+| [ThmS/FD/Frame.lean](../../../../Lean/SmcBvs/ThmS/FD/Frame.lean) | 7 / 63 / 63 | 0 / 0 / 0 |
+| [ThmS/FD/Good.lean](../../../../Lean/SmcBvs/ThmS/FD/Good.lean) | 0 / 0 / 0 | 0 / 0 / 0 |
+| [ThmS/FD/GoodDefs.lean](../../../../Lean/SmcBvs/ThmS/FD/GoodDefs.lean) | 2 / 6 / 6 | 0 / 0 / 0 |
+| [ThmS/FD/GoodG12.lean](../../../../Lean/SmcBvs/ThmS/FD/GoodG12.lean) | 0 / 0 / 0 | 0 / 0 / 0 |
+| [ThmS/FD/GoodG34.lean](../../../../Lean/SmcBvs/ThmS/FD/GoodG34.lean) | 4 / 153 / 157 | 0 / 0 / 0 |
+| [ThmS/FD/Main.lean](../../../../Lean/SmcBvs/ThmS/FD/Main.lean) | 0 / 0 / 0 | 0 / 0 / 0 |
+| [ThmS/FD/OnGood.lean](../../../../Lean/SmcBvs/ThmS/FD/OnGood.lean) | 6 / 139 / 141 | 0 / 0 / 0 |
+| [ThmS/FD/SizeDen.lean](../../../../Lean/SmcBvs/ThmS/FD/SizeDen.lean) | 14 / 282 / 283 | 0 / 0 / 0 |
+| [ThmS/FD/SizeScale.lean](../../../../Lean/SmcBvs/ThmS/FD/SizeScale.lean) | 5 / 135 / 140 | 0 / 0 / 0 |
+| [ThmS/FD/SizeTail.lean](../../../../Lean/SmcBvs/ThmS/FD/SizeTail.lean) | 5 / 281 / 284 | 0 / 0 / 0 |
+| [ThmS/FD/Super.lean](../../../../Lean/SmcBvs/ThmS/FD/Super.lean) | 2 / 27 / 27 | 0 / 0 / 0 |
+| [ThmS/FD/SuperExp.lean](../../../../Lean/SmcBvs/ThmS/FD/SuperExp.lean) | 0 / 0 / 0 | 0 / 0 / 0 |
+| [ThmS/FD/Threshold.lean](../../../../Lean/SmcBvs/ThmS/FD/Threshold.lean) | 5 / 46 / 46 | 0 / 0 / 0 |
+| [ThmS/FD/Under.lean](../../../../Lean/SmcBvs/ThmS/FD/Under.lean) | 3 / 168 / 172 | 0 / 0 / 0 |
+| [ThmS/FD/UnderMass.lean](../../../../Lean/SmcBvs/ThmS/FD/UnderMass.lean) | 0 / 0 / 0 | 0 / 0 / 0 |
+| [ThmS/Integrate.lean](../../../../Lean/SmcBvs/ThmS/Integrate.lean) | 0 / 0 / 0 | 0 / 0 / 0 |
+| **Total** | **329 / 6,307 / 6,397** | **0 / 0 / 0** |
+
+All other modules in the import union have zero A and B lines. R and K retain their current code budget outside the two columns.
+
+## Statement locks and branch-only statements
+
+The strict files for this hand-off are `ThmD/Statement.lean` (imports and prose, zero authored declarations) and `ThmS/Statement.lean`. The six headers in `Lean/tasks/SHORT/guard/headers.txt` are protected at their proof locations. Their declaration bodies can change behind the same interfaces. The guarded definitions named by `Lean/tasks/SHORT/guard/files.sha256` also retain their elaborated meaning. The archive and the signed tags are reference material for the Lean pod’s statement check.
+
+| Entire locked file | Present on refs | Authored declarations across these refs |
+|---|---|---|
+| `Cor2/Statement.lean` | g1 | `CandGaussianResidual`, `candProjectData` |
+| `Cor2G/Statement.lean` | g2 | `BoundedScoreVar`, `CandidateProjection`, `FamilyFG0`, `FamilyFGH`, `FamilyFJ`, `IsFJResidualLaw`, `IsHPMCap`, `IsThm1DistConst`, `SmallSetFloorKappa`, `SubGaussianResidual`, `candRes`, `covMat`, `covUU2`, `fg0CellLaw`, `fg0Code`, `j0kappa`, `mpmCap`, `pipCap`, `postModelCap`, `postProbCap`, `rNKappa`, `stdRes`, `thetaKappa` |
+| `Thm4/Statement.lean` | g3 | `AllErrLE`, `AnyErrGt`, `BlockPartition`, `BlockPartition.block`, `Calib`, `CondAbsMeanLE`, `CondMeanEq`, `CondMeanLE`, `CondProbLE`, `D0Table`, `E2bound`, `FTable`, `GammaOp`, `GammaOpT`, `Gbar`, `GridL`, `GridSpace`, `GuardedSpec`, `Hback`, `IsIIDUniformStream`, `IsSuccMax`, `IslandOut`, `IslandState`, `KTker`, `Kc`, `Kker`, `Mn`, `Npi0`, `Qop`, `QopT`, `Rker`, `RoundRecord`, `SamplerSettings`, `ScoredSpec`, `StepLabel`, `StreamInUnit`, `SymGraph`, `TerminalRecord`, `ValidData`, `Vbound`, `Vtil`, `VtilPool`, `WCHist`, `WorstCaseInstance`, `Wpool`, `Wr`, `Z0bar`, `Zev`, `ZhatPool`, `blockN`, `calL`, `calN`, `calOf`, `calT`, `catDraw`, `catIndex`, `condLawIsland`, `condLawPool`, `covFin`, `dFunc`, `dMax`, `dfltLabel`, `dfltRec`, `drawBackward`, `drawBlockSizes`, `drawOrder`, `drawRound`, `drawStep`, `drawSubsets`, `eBlock`, `ellA`, `endState`, `enterState`, `epsB`, `epsH`, `epsStar`, `fVec`, `gamma0`, `gammaPhi`, `gibbsPos`, `glGrid`, `glL`, `glT`, `gridAt`, `hRec`, `hpmPost`, `islandRun`, `iterBack`, `labelOf`, `lexLT`, `mStar`, `modelGt`, `mpmHat`, `mpmPost`, `muT`, `normalLaw`, `oProb`, `pi0`, `piBar`, `piPost`, `pipHatPool`, `pipHatR`, `pipPost`, `prevEnd`, `qPhi`, `rRatio`, `runSteps`, `seqMap`, `sigmaMat`, `stageStep`, `stepProb`, `termStep`, `wcG`, `wcM`, `wcMean`, `wcPmf`, `wcPop`, `wcProbAbsGt`, `wcProbLE`, `wcVar`, `wcW`, `wcq`, `zetaT` |
+| `ThmD/Statement.lean` | g4 | No authored declarations. |
+| `ThmM/Statement.lean` | g5 | `FixedCandA8a`, `FixedCandA8b`, `IsUniqueLogScoreMax`, `S0C`, `alphaC`, `betaC`, `dH_mis`, `epsC`, `expectedLogScore`, `gaussLinearLaw`, `popCovX`, `popCovXY`, `popMeanX`, `popMeanY`, `popRisk`, `popRiskInf`, `popVarY`, `prefixData`, `sigma2C` |
+| `ThmS/Statement.lean` | g6 | `BetaMinAt`, `Csel`, `Cstar`, `IsHPM`, `Jsel`, `OuterExpLE`, `SelAssumptions`, `SmallSetFloor`, `c0sel`, `j0sel`, `lossExact`, `mpm`, `nStar`, `nWindow`, `pip`, `postModel`, `rN`, `tNp` |
+
+## Direct imports of the affected modules
+
+An importer must keep a resolvable module path even when it calls no declaration in that module. Each row gives the immediate source importers of the existing path. The declaration ledger below supplies the stronger evidence for signature compatibility.
+
+| Imported module | Direct importers by branch group |
+|---|---|
+| `Design/B2` | **g4** `Design/LDes`, `Lean/SmcBvs.lean`, `ThmD/Companion`, `ThmD/Numeric`<br>**g6** `ThmS/Statement` |
+| `Design/BR` | **g4** `Design/Basic`, `Lean/SmcBvs.lean`, `ThmD/Proof`<br>**g6** `ThmS/Design`<br>**g2** `Cor2G/Part1/Tools` |
+| `Dist/Dist1` | **g4** `Lean/SmcBvs.lean`, `ThmD/Proof` |
+| `Dist/LemmaX` | **g4** `Dist/Dist1`, `Lean/SmcBvs.lean` |
+| `Dist/LemmaX/Asymp` | **g4** `Dist/LemmaX/Constants` |
+| `Dist/LemmaX/CondLaw` | **g7** `Dist/LemmaX/P1`, `Dist/LemmaX/P1Aux`<br>**g8** `Dist/LemmaX/Good`<br>**g5** `ThmM/PostP` |
+| `Dist/LemmaX/Constants` | **g4** `Dist/LemmaX/Contrast`, `Dist/LemmaX/DenAux` |
+| `Dist/LemmaX/Contrast` | **g4** `Dist/LemmaX/NoiseAux` |
+| `Dist/LemmaX/ContrastMarg` | **g4** `Dist/LemmaX/DenAux`, `Dist/LemmaX/NumAux` |
+| `Dist/LemmaX/Core` | **g8** `Dist/LemmaX/Noise` |
+| `Dist/LemmaX/Defs` | **g4** `Dist/Dist1/Meas`, `Dist/Dist1/Noise`, `Dist/Dist1/Numeric`, `Dist/Dist1/Prod`, `Dist/LemmaX`, `Dist/LemmaX/Asymp`, `Dist/LemmaX/Constants`<br>**g6** `ThmS/FD/Defs`<br>**g8** `Dist/LemmaX/Retained` |
+| `Dist/LemmaX/DenAux` | **g4** `Dist/LemmaX/P1` |
+| `Dist/LemmaX/Ell` | **g8** `Dist/LemmaX/Moment`, `ThmS/FD/Frame` |
+| `Dist/LemmaX/Far` | **g4** `Dist/LemmaX/Good` |
+| `Dist/LemmaX/FarAux` | **g4** `Dist/LemmaX/Far` |
+| `Dist/LemmaX/GaussDens` | **g4** `Dist/LemmaX/NumAux`<br>**g2** `Cor2G/Part2/FGStepRep` |
+| `Dist/LemmaX/Good` | **g4** `Dist/LemmaX` |
+| `Dist/LemmaX/ModelMass` | **g8** `Dist/LemmaX/CondLaw`, `Dist/LemmaX/P1` |
+| `Dist/LemmaX/Moment` | **g4** `Dist/LemmaX/SizeTail`<br>**g9** `ThmS/FD/Frame` |
+| `Dist/LemmaX/Noise` | **g4** `Dist/LemmaX/CondLaw`, `Dist/LemmaX/SizeAux`<br>**g8** `Dist/LemmaX/Moment` |
+| `Dist/LemmaX/NoiseAux` | **g4** `Dist/LemmaX/NoiseAux2`<br>**g9** `ThmS/FD/Frame` |
+| `Dist/LemmaX/NoiseAux2` | **g4** `Dist/LemmaX/NumAux`<br>**g6** `ThmS/FD/Frame`<br>**g7** `Dist/LemmaX/Noise`<br>**g8** `Dist/LemmaX/P1Aux` |
+| `Dist/LemmaX/NumAux` | **g4** `Dist/LemmaX/P1` |
+| `Dist/LemmaX/P1` | **g4** `Dist/LemmaX/SizeAux`<br>**g7** `Dist/LemmaX/Moment`<br>**g8** `Dist/LemmaX/Core`, `Dist/LemmaX/Ell`, `ThmS/FD/Frame`<br>**g9** `ThmS/FD/Defs` |
+| `Dist/LemmaX/P1Aux` | **g4** `Dist/LemmaX/P1` |
+| `Dist/LemmaX/Retained` | **g8** `Dist/LemmaX/SizeAux`, `ThmS/FD/Frame` |
+| `Dist/LemmaX/SizeAux` | **g4** `Dist/LemmaX/FarAux`, `Dist/LemmaX/SizeTail`<br>**g9** `ThmS/FD/Frame` |
+| `Dist/LemmaX/SizeTail` | **g4** `Dist/LemmaX/Far` |
+| `LinAlg/Proj` | **g4** `LinAlg/SpectralCore` |
+| `LinAlg/SpectralCore` | **g4** `LinAlg/Spectral`, `LinAlg/SpectralDet` |
+| `Prior/Lemmas` | **g4** `Dist/LemmaX/SizeAux`, `Lean/SmcBvs.lean`, `Posterior/ClosedForm`<br>**g6** `ThmS/FD/Frame`<br>**g2** `Cor2G/DetFacts`<br>**g8** `Dist/LemmaX/P1Aux`<br>**g5** `ThmM/ScoreF1` |
+| `Probability/ChiSquare` | **g4** `Lean/SmcBvs.lean`, `Probability/Gaussian` |
+| `ThmS/Design` | **g6** `ThmS/Integrate` |
+| `ThmS/FD/Assembly` | **g6** `ThmS/FD/Main` |
+| `ThmS/FD/Chi` | **g6** `ThmS/FD/GoodDefs` |
+| `ThmS/FD/Defs` | **g6** `ThmS/Consts`, `ThmS/Design`, `ThmS/FD/Frame`, `ThmS/Summaries` |
+| `ThmS/FD/Frame` | **g6** `ThmS/FD/Chi`, `ThmS/FD/SizeDen`, `ThmS/FD/SizeScale`, `ThmS/FD/Threshold` |
+| `ThmS/FD/Good` | **g6** `ThmS/FD/Assembly` |
+| `ThmS/FD/GoodDefs` | **g6** `ThmS/FD/GoodG12`, `ThmS/FD/OnGood` |
+| `ThmS/FD/GoodG12` | **g6** `ThmS/FD/Good`, `ThmS/FD/GoodG34` |
+| `ThmS/FD/GoodG34` | **g6** `ThmS/FD/Good` |
+| `ThmS/FD/Main` | **g6** `ThmS/Proof` |
+| `ThmS/FD/OnGood` | **g6** `ThmS/FD/Super` |
+| `ThmS/FD/SizeDen` | **g6** `ThmS/FD/SizeTail` |
+| `ThmS/FD/SizeScale` | **g6** `ThmS/FD/SizeTail` |
+| `ThmS/FD/SizeTail` | **g6** `ThmS/FD/Assembly` |
+| `ThmS/FD/Super` | **g6** `ThmS/FD/SuperExp`, `ThmS/FD/Under` |
+| `ThmS/FD/SuperExp` | **g6** `ThmS/FD/UnderMass` |
+| `ThmS/FD/Threshold` | **g6** `ThmS/FD/Main` |
+| `ThmS/FD/Under` | **g6** `ThmS/FD/UnderMass` |
+| `ThmS/FD/UnderMass` | **g6** `ThmS/FD/Assembly` |
+| `ThmS/Integrate` | **g6** `ThmS/Proof` |
+
+## Declaration ledger
+
+The detailed tables cover every declaration of the requested modules, plus protected, changed and locked declarations outside them. For records, the indented field list in the declaration cell belongs to the same protected type. A reference through a known generated projection is charged to that type. Use the compact index at the end for other declarations visible to either main.
+
+### Prior/Lemmas.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `qPrior` | 23 | 1 | 1, 2 | A · prior retained | **g4** `Dist/LemmaX/FarAux:LX.sum_modelPrior_Omega` · `Dist/LemmaX/SizeAux:LX.prior_tail_le` · `Posterior/ClosedForm:WK_pos` · `Prior/Lemmas:WK, lem_prior_a_WK, lem_prior_a_sum, lem_prior_c_tail, qPrior_le_pow, qPrior_nonneg, qPrior_partial, qPrior_succ_mul, qPrior_zero`<br>**g6** `ThmS/FD/SizeTail:TS.prior_tail_gen`<br>**g2** `Cor2G/DetFacts:sum_wPrior_subsets_eq_one`<br>**g10** `Prior/Lemmas:lem_prior_c` |
+| `WK` | 26 | 1 | 1, 2 | A · prior retained | **g4** `Dist/LemmaX/FarAux:LX.sum_modelPrior_Omega` · `Dist/LemmaX/SizeAux:LX.prior_tail_le` · `Posterior/ClosedForm:WK_pos` · `Prior/Lemmas:lem_prior_a_WK, lem_prior_d, varpi_eq`<br>**g6** `ThmS/FD/Frame:TS.modelPrior_noiseData` · `ThmS/FD/SizeTail:TS.prior_tail_gen`<br>**g2** `Cor2G/Part1/PostResid:Cor2G.P1PostResid.ell_eq, Cor2G.P1PostResid.kappaF` · `Cor2G/Part1/SelInst:Cor2G.P1SelInst.D11_of, Cor2G.P1SelInst.ellr_eq, Cor2G.P1SelInst.ellr_ratio`<br>**g10** `Prior/Lemmas:lem_prior_c`<br>**g5** `ThmM/ScoreF1:ThmM.postModel_eq_ratio` |
+| `varpi_eq` | 28 | 1 | 1, 2 | A · prior retained | **g4** `Dist/LemmaX/FarAux:LX.sum_modelPrior_Omega` · `Dist/LemmaX/Moment:LX.BF_pointwise` · `Dist/LemmaX/P1Aux:LX.modelPrior_pos_of_mem` · `Dist/LemmaX/SizeAux:LX.prior_tail_le` · `Posterior/ClosedForm:modelPrior_empty_pos, modelPrior_nonneg` · `Prior/Lemmas:lem_prior_d`<br>**g6** `ThmS/FD/Frame:TS.modelPrior_noiseData` · `ThmS/FD/SizeTail:TS.prior_tail_gen`<br>**g2** `Cor2G/CapPosterior:CapAux.modelPrior_pos` · `Cor2G/DetFacts:D11` · `Cor2G/Part1/PostResid:Cor2G.P1PostResid.ell_eq` · `Cor2G/Part1/SelInst:Cor2G.P1SelInst.D11_of, Cor2G.P1SelInst.ellr_eq`<br>**g10** `Prior/Lemmas:lem_prior_c`<br>**g5** `ThmM/ScoreF1:ThmM.postModel_eq_ratio`<br>**g3** `Thm4/PosteriorOrderCore:Thm4.PosOrderCore.modelPrior_pos_of_mem_Omega` |
+| `wPrior_pos` | 30 | 3 | 1, 2 | A · prior retained | **g4** `Dist/LemmaX/P1Aux:LX.modelPrior_pos_of_mem` · `Dist/LemmaX/SizeAux:LX.prior_tail_le` · `Prior/Lemmas:lem_prior_d, wPrior_ne_zero, wPrior_ratio_le`<br>**g6** `ThmS/FD/Frame:TS.wPrior_card_pos` · `ThmS/FD/Under:TS.u_pd_le`<br>**g2** `Cor2G/CapPosterior:CapAux.modelPrior_pos` · `Cor2G/DetFacts:D11, wPrior_div_le_pow` · `Cor2G/Part1/DistInst:Cor2G.P1Inst.wF_pos` · `Cor2G/Part1/SelInst:Cor2G.P1SelInst.wtp_pos`<br>**g5** `ThmM/PartII:ThmM.wPrior_card_pos`<br>**g3** `Thm4/PosteriorOrderCore:Thm4.PosOrderCore.modelPrior_pos_of_mem_Omega` |
+| `wPrior_nonneg` | 34 | 2 | 1, 2 | A · prior retained | **g4** `Dist/LemmaX/Moment:LX.BF_pointwise, LX.ell_le_of_subset, LX.kap_nonneg, LX.layer_sum, LX.prior_part` · `Posterior/ClosedForm:modelPrior_nonneg` · `Prior/Lemmas:qPrior_nonneg, wPrior_ratio_le` |
+| `qPrior_nonneg` | 37 | 2 | 1, 2 | A · prior retained | **g4** `Dist/LemmaX/SizeAux:LX.prior_tail_le` · `Posterior/ClosedForm:WK_pos` · `Prior/Lemmas:lem_prior_a_WK, qPrior_le_pow`<br>**g6** `ThmS/FD/SizeTail:TS.prior_tail_gen`<br>**g10** `Prior/Lemmas:lem_prior_c` |
+| `wPrior_zero` | 40 | 2 | 1, 2 | A · prior retained | **g4** `Posterior/ClosedForm:modelPrior_empty_pos` · `Prior/Lemmas:lem_prior_a_WK, qPrior_zero` |
+| `qPrior_zero` | 43 | 2 | 1, 2 | A · prior retained | **g4** `Posterior/ClosedForm:WK_pos` · `Prior/Lemmas:lem_prior_a_WK, qPrior_le_pow, qPrior_partial` |
+| `wPrior_ne_zero` | 46 | 2 | 1, 2 | A · prior retained | **g4** `Prior/Lemmas:RPrior_succ, RPrior_zero` |
+| `wPrior_succ_mul` | 50 | 19 | 1, 2 | A · prior retained | **g4** `Prior/Lemmas:RPrior_succ, qPrior_succ_mul, wPrior_ratio_le`<br>**g10** `Prior/Lemmas:lem_prior_b` |
+| `qPrior_succ_mul` | 70 | 17 | 1, 2 | A · prior retained | **g4** `Prior/Lemmas:qPrior_le_pow, qPrior_partial` |
+| `capK_le` | 88 | 1 | 1, 2 | A · prior retained | **g4** `Prior/Lemmas:lem_prior_a_WK, lem_prior_d`<br>**g2** `Cor2G/CapPosterior:CapAux.modelPrior_pos` · `Cor2G/DetFacts:D11`<br>**g10** `Prior/Lemmas:lem_prior_c`<br>**g3** `Thm4/PosteriorOrderCore:Thm4.PosOrderCore.modelPrior_pos_of_mem_Omega` |
+| `qPrior_partial` | 90 | 12 | 1, 2 | A · prior retained | **g4** `Prior/Lemmas:lem_prior_a_sum` |
+| `qPrior_le_pow` | 103 | 29 | 1, 2 | A · prior retained | **g4** `Prior/Lemmas:lem_prior_c_tail` |
+| `geo_Ico` | 133 | 12 | 1, 2 | A · prior retained | **g4** `Prior/Lemmas:lem_prior_c_tail` |
+| `lem_prior_a_sum` | 147 | 8 | 1, 2 | A · prior retained | **g4** `Prior/Lemmas:lem_prior_a_WK`<br>**g2** `Cor2G/DetFacts:sum_wPrior_subsets_eq_one` |
+| `lem_prior_a_WK` | 157 | 11 | 1, 2 | A · prior retained | **g4** `Dist/LemmaX/FarAux:LX.sum_modelPrior_Omega` · `Dist/LemmaX/SizeAux:LX.prior_tail_le` · `Prior/Lemmas:lem_prior_d`<br>**g6** `ThmS/FD/SizeTail:TS.prior_tail_gen`<br>**g10** `Prior/Lemmas:lem_prior_c` |
+| `lem_prior_c_tail` | 170 | 15 | 1, 2 | A · prior retained | **g4** `Dist/LemmaX/SizeAux:LX.prior_tail_le`<br>**g6** `ThmS/FD/SizeTail:TS.prior_tail_gen`<br>**g10** `Prior/Lemmas:lem_prior_c` |
+| `wPrior_ge` | 187 | 11 | 1, 2 | A · prior retained | **g4** `Dist/LemmaX/SizeAux:LX.prior_tail_le`<br>**g6** `ThmS/FD/SizeTail:TS.prior_tail_gen`<br>**g2** `Cor2G/Part1/DistInst:Cor2G.P1Inst.wF_D3c` |
+| `lem_prior_d` | 200 | 18 | 1 | A · branch | **g4** `Dist/LemmaX/Far:LX.far_det` |
+| `RPrior` | 220 | 1 | 1, 2 | A · prior retained | **g4** `Prior/Lemmas:RPrior_le, RPrior_succ, RPrior_zero, lem_prior_e` |
+| `RPrior_zero` | 222 | 3 | 1, 2 | A · prior retained | **g4** `Prior/Lemmas:RPrior_le` |
+| `RPrior_succ` | 226 | 27 | 1, 2 | A · prior retained | **g4** `Prior/Lemmas:RPrior_le` |
+| `RPrior_le` | 254 | 62 | 1, 2 | A · prior retained | **g4** `Prior/Lemmas:lem_prior_e` |
+| `choose_add_le_pow` | 317 | 19 | 1, 2 | A · prior retained | **g4** `Prior/Lemmas:lem_prior_e` |
+| `lem_prior_e` | 339 | 15 | 1, 2 | A · prior retained | **g4** `Dist/LemmaX/Moment:LX.prior_part`<br>**g6** `ThmS/FD/SuperExp:TS.fd_prior_count`<br>**g2** `Cor2G/Part1/DistInst:Cor2G.P1Inst.wF_D3b` · `Cor2G/Part1/SelInst:Cor2G.P1SelInst.p1SelAtOfResid` |
+| `wPrior_ratio_le` | 356 | 10 | 1, 2 | A · prior retained | **g4** `Dist/LemmaX/Moment:LX.wPrior_pow_le`<br>**g6** `ThmS/FD/Under:TS.u_wPrior_iter`<br>**g2** `Cor2G/DetFacts:wPrior_le_pow_mul` |
+
+### Design/B2.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `log_ge_one` | 21 | 6 | 1, 2 | K | **g4** `Design/BR:card_le_qwin` · `Design/LDes:qwin_le_log` · `Dist/Dist1:dist1_good` · `ThmD/Proof:thm_th_dist_window`<br>**g6** `ThmS/Integrate:TS.PD.exists_onset_rN`<br>**g11** `Dist/Dist1/Numeric:D1.etaSq_le`<br>**g12** `ThmS/FD/GoodG12:TS.chi_thr_le, TS.g1_bad_le, TS.g2_bad_le` · `ThmS/FD/GoodG34:TS.g3_bad_le, TS.g4_bad_le, TS.g4_thr_le` · `ThmS/FD/Main:TS.m_inv_sqrt_le_rN, TS.m_logtail` · `ThmS/FD/SuperExp:TS.ups_expect` · `ThmS/FD/Threshold:TS.m_eps_le, TS.m_ev_q`<br>**g13** `ThmD/E2Raw:supSize_le_qwin_O1` |
+| `Cq` | 33 | 1 | 1, 2 | K | **g4** `Design/B2:Cq_pos, NBcond, exists_nB, qwin, window_arith, window_entropy_le, window_min_le` · `Design/BR:card_le_qwin, ldes_window` · `Design/LDes:qwin_le_log` · `ThmD/Proof:thm_th_dist, thm_th_dist_window, thm_th_dist_window_density`<br>**g6** `ThmS/Design:TS.PD.card_union_le_qwin, TS.PD.window_of_le` · `ThmS/Statement:nWindow`<br>**g14** `Design/BR:ldes_truth`<br>**g13** `ThmD/E2Raw:window_O1`<br>**g1** `Cor2/Proof:Cor2.cor_many_dist_window_uncond, cor_many_dist_window` |
+| `qwin` | 36 | 1 | 1, 2 | K | **g4** `Design/B2:W_of_Edes, window_entropy_le, window_min_le` · `Design/BR:DesConclusions, card_le_qwin, ldes_window` · `Design/LDes:qwin_le_log, qwin_one_le` · `ThmD/Proof:thm_th_dist_window`<br>**g6** `ThmS/Design:TS.PD.Agood, TS.PD.card_union_le_qwin, TS.PD.design_step`<br>**g14** `Design/BR:ldes_truth`<br>**g13** `ThmD/E2Raw:supSize_le_qwin_O1` |
+| `mcut` | 40 | 3 | 1, 2 | A · branch | **g4** `Design/B2:W_of_Edes, mcut_mono, window_arith, window_min_le` · `Design/BR:DesConclusions` · `Dist/Dist1:dist1_good` · `Dist/LemmaX:lemmaX` · `Dist/LemmaX/SizeTail:LX.sizeTail_det` · `ThmD/Proof:thm_th_dist_window`<br>**g6** `ThmS/FD/Defs:TS.msharp` · `ThmS/FD/Frame:TS.msharp_add_le` · `ThmS/FD/SizeTail:TS.prior_tail_msharp`<br>**g7** `Dist/LemmaX/Constants:LX.mn`<br>**g8** `Dist/LemmaX/Core:LX.mn` |
+| `mcut_mono` | 44 | 5 | 1, 2 | A · branch | **g4** `Design/B2:window_min_le` |
+| `window_arith` | 53 | 88 | 1, 2 | A · branch | **g4** `Design/B2:window_min_le` |
+| `window_min_le` | 148 | 15 | 1, 2 | A · branch | **g4** `Design/B2:W_of_Edes`<br>**g6** `ThmS/Design:TS.PD.design_step` |
+| `cD` | 173 | 1 | 1, 2 | K | **g4** `Design/B2:DG, DG_of_Edes, ND, ND_of_Edes, W_of_Edes, cD_mul_eq` · `Design/BR:DesConclusions` |
+| `FW` | 177 | 2 | 1, 2 | K | **g4** `Design/B2:DG, FW_of_Edes, ND` · `Design/BR:BR_C_floor, DesConclusions, ldes_window`<br>**g2** `Cor2G/Part1/DistInst:Cor2G.P1Inst.D10F` · `Cor2G/Part1/Tools:Cor2G.lemE3_ii_consequences`<br>**Pod 1 sketch** L55, 273, 278, 435 |
+| `cD_mul_eq` | 180 | 3 | 1, 2 | K | **g4** `Design/B2:DG` |
+| `DG` | 187 | 13 | 1, 2 | K | **g4** `Design/B2:DG_of_Edes, ND`<br>**g2** `Cor2G/Part1/Dist:Cor2G.DesFacts` · `Cor2G/Part1/DistInst:Cor2G.P1Inst.inputs_mkRed` · `Cor2G/Part1/SelInst:Cor2G.P1SelInst.SelResid, Cor2G.P1SelInst.p1SelAtOfResid` · `Cor2G/Part1/SelResid:Cor2G.P1SelResid.selResid_at` · `Cor2G/Part1/Select:Cor2G.P1Sel.P1SelAt` |
+| `NDAvg` | 204 | 6 | 1, 2 | A · branch | **g4** `Design/B2:ND, ND_of_Edes, W_of_Edes` · `Design/BR:DesConclusions` · `Dist/Dist1:dist1_good` · `Dist/LemmaX:lemmaX` · `ThmD/Proof:thm_th_dist_window`<br>**g7** `Dist/LemmaX/Constants:LX.Setting`<br>**g8** `Dist/LemmaX/Core:LX.Setting` |
+| `sqrt_inv_pow` | 211 | 5 | 1, 2 | A · branch | **g4** `Design/B2:ND` |
+| `ND` | 219 | 40 | 1, 2 | A · branch | **g4** `Design/B2:ND_of_Edes` |
+| `Xmat` | 269 | 1 | 1, 2 | K | **g4** `Design/B2:DG_of_Edes, FW_of_Edes, ND_of_Edes, W_of_Edes, gram_floor` · `Design/BR:BR_C_floor, DesConclusions, Xmat_mulVec_theta, ldes_window` · `Dist/Dist1:dist1_good` · `Dist/LemmaX:lemmaX` · `Dist/LemmaX/Moment:LX.BF_pointwise, LX.Hfun, LX.Hfun_measurable, LX.Hfun_rpow, LX.ell_le_of_subset, LX.kap, LX.layer_sum, LX.layer_total, LX.lintegral_Hfun` · `ThmD/Proof:thm_th_dist_window`<br>**g6** `ThmS/Design:TS.PD.design_step` · `ThmS/FD/Chi:TS.NS_eq, TS.chiJ_eq` · `ThmS/FD/Defs:TS.gramT` · `ThmS/FD/Frame:TS.XT` · `ThmS/FD/GoodG34:TS.g3_bad_le, TS.g4_bad_le` · `ThmS/FD/OnGood:TS.lambdaMin_sub` · `ThmS/FD/Super:TS.fd_projdiff_sq, TS.superset_ratio` · `ThmS/FD/SuperExp:TS.ups_expect` · `ThmS/FD/Under:TS.signal_lower, TS.u_Qc_anti, TS.u_mu_eq, TS.u_pd_le`<br>**g2** `Cor2G/DetFacts:Aof_eq_colSub, DS_eq_Dfac_colSub, QS_antitone, QS_eq_Qscore_colSub, mS_le_pow_mul` · `Cor2G/Part1/DistInst:Cor2G.P1Inst.D10F, Cor2G.P1Inst.D4F, Cor2G.P1Inst.DdF, Cor2G.P1Inst.DdF_le_pow, Cor2G.P1Inst.DdF_ratio, Cor2G.P1Inst.N3F, Cor2G.P1Inst.PeF, Cor2G.P1Inst.PeF_empty, Cor2G.P1Inst.QF, Cor2G.P1Inst.QF_decomp, Cor2G.P1Inst.QF_mono, Cor2G.P1Inst.QF_sup, Cor2G.P1Inst.chi2F, Cor2G.P1Inst.eMeF, Cor2G.P1Inst.eMeF_le, Cor2G.P1Inst.eMeF_nonneg, Cor2G.P1Inst.muc_eq, Cor2G.P1Inst.penQ, Cor2G.P1Inst.rV` · `Cor2G/Part1/PostResid:Cor2G.P1PostResid.colSub_Xmat` · `Cor2G/Part1/SelInst:Cor2G.P1SelInst.D1Q_of, Cor2G.P1SelInst.D5_of, Cor2G.P1SelInst.PS, Cor2G.P1SelInst.VSr_nonneg, Cor2G.P1SelInst.p1SelAtOfResid, Cor2G.P1SelInst.resid_dot` · `Cor2G/Part1/SelResid:Cor2G.P1SelResid.D10_of, Cor2G.P1SelResid.D6_of, Cor2G.P1SelResid.DelF, Cor2G.P1SelResid.NSF, Cor2G.P1SelResid.RS_le_of, Cor2G.P1SelResid.RSr_eq, Cor2G.P1SelResid.VSr_eq, Cor2G.P1SelResid.gramE2_of, Cor2G.P1SelResid.selResid_at, Cor2G.P1SelResid.sqrtV_of` · `Cor2G/Part1/Tools:Cor2G.X_eq_blockB_mul, Cor2G.blockB_eq_X, Cor2G.lemE3_ii_consequences, Cor2G.lemPR, Cor2G.lemPR_full, Cor2G.zeta_sub_mean`<br>**g7** `Dist/LemmaX/Constants:LX.Setting`<br>**g8** `Dist/LemmaX/Core:LX.Setting`<br>**g12** `Design/B2:gram_floor_one`<br>**g15** `ThmS/Design:TS.PD.gram_floor_one`<br>**Pod 1 sketch** L273 |
+| `zrow` | 273 | 2 | 1, 2 | K | **g4** `Design/B2:E2, E2_of_net, zrow_sub_mean` · `Design/LDes:Edes_prob_sample, Qemp_DX, hbd_prob, hnull_ae, tail_dir`<br>**g2** `Cor2G/Part1/SelResid:Cor2G.P1SelResid.gramE2_of` · `Cor2G/Part1/Tools:Cor2G.lemE3_ii_events`<br>**g14** `Design/B2:gram_floor` · `Design/LDes:zrow_DX`<br>**g12** `Design/B2:gram_floor_one`<br>**g15** `ThmS/Design:TS.PD.gram_floor_one`<br>**g13** `ThmD/E2Raw:E2_raw` |
+| `supSize` | 277 | 1 | 1, 2 | K | **g4** `Design/B2:E2, E2_of_net` · `Design/BR:BR_C_floor, E0_prob_sample, EdesPlus_prob_sample, EdesPlus_prob_sample5, ldes_window, supSize_wSig_le` · `Design/LDes:SGq, SGq_of_mgf, supSize_eq_card, supSize_pad_le, supSize_single` · `Dist/Dist1:D1.not_size_of_not_badX, D1.supSize_eq_S0_card, dist1_good` · `Dist/Dist1/Pointwise:D1.dH_sq_good` · `Dist/LemmaX:LX.lemmaX_setting, LX.postProb_bad_le, LX.supSize_eq_card, lemmaX` · `Dist/LemmaX/Far:LX.far_det` · `Dist/LemmaX/Good:LX.card_le_five, LX.good_Qc_sub, LX.good_center, LX.good_cond, LX.good_notbad, LX.good_scale, LX.good_v` · `Dist/LemmaX/Moment:LX.BF_pointwise, LX.F2ev` · `Dist/LemmaX/Noise:LX.NoiseCons, LX.NoiseEv, LX.noise_E3, LX.noise_E4, LX.noise_prob` · `Dist/LemmaX/SizeTail:LX.sizeTail_det`<br>**g2** `Cor2G/Part1/SelResid:Cor2G.P1SelResid.gramE2_of` · `Cor2G/Part1/Tools:Cor2G.lemE3_ii_consequences, Cor2G.lemE3_ii_events`<br>**g14** `Design/B2:gram_floor`<br>**g7** `Dist/LemmaX/Constants:LX.Setting, LX.mn` · `Dist/LemmaX/NoiseAux2:LX.Zw_nonneg, LX.le_mn, LX.mn_add_le, LX.mn_eq`<br>**g8** `Dist/LemmaX/Core:LX.Setting, LX.Zw_nonneg, LX.mn, LX.mn_eq`<br>**g12** `Design/B2:gram_floor_one`<br>**g15** `ThmS/Design:TS.PD.gram_floor_one`<br>**g13** `ThmD/E2Raw:E2_raw, supSize_le_qwin_O1` · `ThmD/Proof:thm_th_dist_window` |
+| `E1` | 281 | 2 | 1, 2 | K | **g4** `Design/B2:Edes, gram_floor` · `Design/BR:ldes_window` · `Design/LDes:E1_of_E1x, mem_E1D_of_E1`<br>**g6** `ThmS/Design:TS.PD.design_step`<br>**g2** `Cor2G/Part1/SelInst:Cor2G.P1SelInst.SelResid, Cor2G.P1SelInst.p1SelAtOfResid` · `Cor2G/Part1/SelResid:Cor2G.P1SelResid.selResid_at` · `Cor2G/Part1/Select:Cor2G.P1Sel.P1SelAt` · `Cor2G/Part1/Tools:Cor2G.lemE3_ii, Cor2G.lemE3_ii_events` · `Cor2G/Part2/FGStepRep:Cor2G.FGS.tail_bound`<br>**g12** `Design/B2:gram_floor_one`<br>**g15** `ThmS/Design:TS.PD.gram_floor_one` |
+| `E2` | 287 | 4 | 1, 2 | K | **g4** `Design/B2:E2_of_net, Edes, gram_floor` · `Design/BR:DesConclusions`<br>**g2** `Cor2G/Part1/Tools:Cor2G.lemE3_ii, Cor2G.lemE3_ii_events` · `Cor2G/Part2/FGStepRep:Cor2G.FGS.tail_bound`<br>**g12** `Design/B2:gram_floor_one`<br>**g15** `ThmS/Design:TS.PD.gram_floor_one`<br>**g13** `ThmD/E2Raw:E2_raw` |
+| `Edes` | 293 | 2 | 1, 2 | K | **g4** `Design/B2:DG_of_Edes, FW_of_Edes, ND_of_Edes, W_of_Edes` · `Design/BR:EdesPlus` · `Design/LDes:EdesX`<br>**g2** `Cor2G/Part1/Tools:Cor2G.lemE3_ii_consequences`<br>**g14** `Design/LDes:Edes_prob_data, Edes_truth_iff` |
+| `pad_quad` | 296 | 9 | 1, 2 | K | **g4** `Design/B2:E2_of_net, rayleigh_supp` · `Design/LDes:Qpop_eq`<br>**g2** `Cor2G/Part1/SelInst:Cor2G.P1SelInst.floor_of` · `Cor2G/Part1/Tools:Cor2G.variance_wOf` |
+| `rayleigh_supp` | 307 | 18 | 1, 2 | K | **g14** `Design/B2:gram_floor`<br>**g12** `Design/B2:gram_floor_one`<br>**g15** `ThmS/Design:TS.PD.gram_floor_one` |
+| `zrow_sub_mean` | 327 | 9 | 1, 2 | K | **g2** `Cor2G/Part1/SelResid:Cor2G.P1SelResid.gramE2_of`<br>**g14** `Design/B2:gram_floor`<br>**g12** `Design/B2:gram_floor_one`<br>**g15** `ThmS/Design:TS.PD.gram_floor_one` |
+| `gram_floor_one` | 342 | 93 | 1, 2 | K | **g12** `Design/B2:gram_floor` · `ThmS/Design:TS.PD.design_step` |
+| `gram_floor` | 439 | 8 | 1, 2 | K | **g4** `Design/B2:FW_of_Edes` |
+| `exists_factor` | 458 | 9 | 1, 2 | K | **g4** `Design/B2:Qemp_lower_of_net, exists_netQ` · `Design/LDes:null_ae` |
+| `Fmap` | 469 | 7 | 1, 2 | K | **g4** `Design/B2:Qemp_lower_of_net, Qpop_nonneg_of_factor, exists_netQ, norm_Fmap_sq` · `Design/LDes:null_ae` |
+| `norm_Fmap_sq` | 477 | 5 | 1, 2 | K | **g4** `Design/B2:Qpop_nonneg_of_factor` |
+| `Qpop` | 484 | 2 | 1, 2 | K | **g4** `Design/B2:E2_of_net, Qemp_lower_of_net, Qpop_nonneg_of_factor, exists_netQ, netQ_cover, netQ_sphere` · `Design/LDes:Edes_prob_sample, Qpop_eq, hnull_ae, null_ae, tail_dir, zero_ae_of_Qpop` |
+| `Qemp` | 488 | 2 | 1, 2 | K | **g4** `Design/B2:E2_of_net, Qemp_lower_of_net, norm_Amap_sq` · `Design/LDes:Edes_prob_sample, Qemp_DX, hbd_prob, hnull_ae, tail_dir` |
+| `Qpop_nonneg_of_factor` | 491 | 4 | 1, 2 | K | **g4** `Design/B2:Qemp_lower_of_net, exists_netQ` · `Design/LDes:null_ae` |
+| `Amap` | 497 | 9 | 1, 2 | K | **g4** `Design/B2:Qemp_lower_of_net, norm_Amap_sq` |
+| `norm_Amap_sq` | 507 | 5 | 1, 2 | K | **g4** `Design/B2:Qemp_lower_of_net` |
+| `exists_netQ` | 513 | 28 | 1, 2 | K | **g4** `Design/B2:netQ, netQ_card, netQ_cover, netQ_sphere` |
+| `Qemp_lower_of_net` | 545 | 32 | 1, 2 | K | **g4** `Design/B2:E2_of_net` |
+| `netQ` | 579 | 2 | 1, 2 | K | **g4** `Design/B2:E2_of_net, netQ_card, netQ_cover, netQ_sphere` · `Design/LDes:Edes_prob_sample, hbd_prob` |
+| `netQ_card` | 582 | 3 | 1, 2 | K | **g4** `Design/LDes:hbd_prob` |
+| `netQ_sphere` | 586 | 3 | 1, 2 | K | **g4** `Design/LDes:hbd_prob` |
+| `netQ_cover` | 590 | 3 | 1, 2 | K | **g4** `Design/B2:E2_of_net` |
+| `E2_of_net` | 598 | 39 | 1, 2 | K | **g4** `Design/LDes:Edes_prob_sample` |
+| `c2` | 645 | 1 | 1, 2 | K | **g4** `Design/B2:NBcond, exists_nB, window_entropy_le` · `Design/BR:EdesPlus_prob_sample, EdesPlus_prob_sample5, ldes_window` · `Design/LDes:Edes_prob_sample, numeric_union` · `ThmD/Numeric:exists_onset_design` · `ThmD/Proof:thm_th_dist_window`<br>**g6** `ThmS/Design:TS.PD.design_step` · `ThmS/Integrate:TS.PD.exists_onset_rN`<br>**g2** `Cor2G/Part1/Dist:Cor2G.P1Par.exists_nI`<br>**g14** `Design/BR:ldes_truth` · `Design/LDes:Edes_prob_sample5`<br>**g16** `Cor2G/Part1/P1BThresholds:Cor2G.P1B.P1BPar.ev_CondI` |
+| `Cq_pos` | 647 | 4 | 1, 2 | K | **g4** `Design/B2:exists_nB, window_entropy_le` · `Design/LDes:qwin_le_log, qwin_one_le` · `ThmD/Proof:thm_th_dist`<br>**g6** `ThmS/Design:TS.PD.window_of_le`<br>**g14** `Design/BR:ldes_truth`<br>**g13** `ThmD/E2Raw:window_O1` |
+| `NBcond` | 654 | 2 | 1, 2 | K | **g4** `Design/B2:exists_nB, nB, nB_spec, window_entropy_le` |
+| `exists_nB` | 658 | 46 | 1, 2 | K | **g4** `Design/B2:nB_spec` |
+| `nB` | 708 | 2 | 1, 2 | K | **g4** `Design/B2:nB_spec, window_entropy_le` · `Design/BR:ldes_window` · `ThmD/Proof:thm_th_dist_window`<br>**g6** `ThmS/Design:TS.PD.design_step` · `ThmS/Integrate:TS.PD.expectation_bound`<br>**g14** `Design/BR:ldes_truth` |
+| `nB_spec` | 711 | 9 | 1, 2 | K | **g4** `Design/B2:window_entropy_le` · `Design/BR:ldes_window` · `ThmD/Proof:thm_th_dist_window`<br>**g6** `ThmS/Design:TS.PD.design_step`<br>**g14** `Design/BR:ldes_truth` |
+| `window_entropy_le` | 724 | 48 | 1, 2 | K | **g4** `Design/BR:ldes_window` |
+| `FW_of_Edes` | 783 | 9 | 1, 2 | K | **g4** `Design/B2:DG_of_Edes, ND_of_Edes` · `Design/BR:ldes_window`<br>**g2** `Cor2G/Part1/Tools:Cor2G.lemE3_ii_consequences` |
+| `DG_of_Edes` | 795 | 9 | 1, 2 | K | **g4** `Design/BR:ldes_window`<br>**g2** `Cor2G/Part1/Tools:Cor2G.lemE3_ii_consequences` |
+| `ND_of_Edes` | 807 | 9 | 1, 2 | A · branch | **g4** `Design/B2:W_of_Edes` · `Design/BR:ldes_window` |
+| `W_of_Edes` | 819 | 10 | 1, 2 | A · branch | **g4** `Design/BR:ldes_window` |
+
+### Design/BR.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `Xmat_mulVec_theta` | 77 | 8 | 1, 2 | A · shared | **g4** `Design/BR:BR_C_floor` |
+| `BR_C_floor` | 89 | 26 | 1, 2 | A · shared | **g4** `Design/BR:ldes_window`<br>**g2** `Cor2G/Part1/Tools:Cor2G.lemE3_ii_consequences` |
+| `DesConclusions` | 377 | 18 | 1, 2 | R | **g4** `Design/BR:ldes_window`<br>**g14** `Design/BR:ldes_truth` |
+| `ldes_window` | 407 | 89 | 1, 2 | R | **g4** `ThmD/Proof:thm_th_dist_window`<br>**g6** `ThmS/Design:TS.PD.design_step`<br>**g14** `Design/BR:ldes_truth` |
+
+### Dist/Dist1.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `dist1_good` | 79 | 179 | 1 | R | **g4** `ThmD/Proof:thm_th_dist_window` |
+
+### Dist/LemmaX.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `LX.modelMass_mono` | 48 | 8 | 1 | A · branch | **g4** `Dist/LemmaX:LX.postNum_le_univ, LX.postProb_bad_le` |
+| `LX.modelMass_model_event` | 58 | 4 | 1 | A · branch | **g4** `Dist/LemmaX:LX.postProb_bad_le` |
+| `LX.postNum_le_univ` | 63 | 4 | 1 | A · branch | **g4** `Dist/LemmaX:LX.postProb_le_of_slices` |
+| `LX.postProb_le_of_slices` | 69 | 28 | 1 | A · branch | **g4** `Dist/LemmaX:LX.postProb_bad_le` |
+| `LX.supSize_eq_card` | 98 | 1 | 1 | A · branch | **g4** `Dist/LemmaX:LX.postProb_bad_le` |
+| `LX.postProb_bad_le` | 101 | 54 | 1 | A · branch | **g4** `Dist/LemmaX:LX.lemmaX_setting` |
+| `LX.lemmaX_setting` | 157 | 69 | 1 | A · branch | **g4** `Dist/LemmaX:lemmaX` |
+| `lemmaX` | 235 | 15 | 1 | R | **g4** `Dist/Dist1:dist1_good` |
+
+### Dist/LemmaX/Asymp.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `LX.tendsto_sqrt_nat` | 12 | 2 | 1 | A · branch | **g4** `Dist/LemmaX/Asymp:LX.tendsto_inv_sqrt_nat` · `Dist/LemmaX/Constants:LX.exists_n0` |
+| `LX.tendsto_inv_sqrt_nat` | 15 | 2 | 1 | A · branch | **g4** `Dist/LemmaX/Constants:LX.exists_n0` |
+| `LX.tendsto_log_div_sqrt_nat` | 18 | 6 | 1 | A · branch | **g4** `Dist/LemmaX/Constants:LX.exists_n0` |
+| `LX.tendsto_rpow_nat` | 25 | 3 | 1 | A · branch | **g4** `Dist/LemmaX/Constants:LX.exists_n0` |
+| `LX.tendsto_rpow_neg_nat` | 29 | 3 | 1 | A · branch | **g4** `Dist/LemmaX/Constants:LX.exists_n0` |
+| `LX.t_div_N_le` | 34 | 13 | 1 | A · branch | **g4** `Dist/LemmaX/Constants:LX.eps1_le, LX.eps2_le, LX.exists_n0` |
+
+### Dist/LemmaX/CondLaw.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `LX.ig_gamma_pt` | 27 | 20 | 1 | A · branch | **g4** `Dist/LemmaX/CondLaw:LX.igMeasure_tail` |
+| `LX.igMeasure_tail` | 51 | 65 | 1 | A · branch | **g4** `Dist/LemmaX/Good:LX.good_cond` |
+| `LX.slabG_mul_likG_eq` | 123 | 35 | 1 | A · shared | **g4** `Dist/LemmaX/CondLaw:LX.gauss_tail_generic`<br>**g5** `ThmM/PostP:ThmM.theta_lintegral_le` |
+| `LX.quad_H_ge` | 159 | 12 | 1 | A · branch | **g4** `Dist/LemmaX/CondLaw:LX.gauss_tail_generic` |
+| `LX.gauss_tail_generic` | 175 | 108 | 1 | A · branch | **g4** `Dist/LemmaX/CondLaw:LX.cond_theta` |
+| `LX.cond_theta` | 292 | 36 | 1 | A · branch | **g4** `Dist/LemmaX/Good:LX.good_cond` |
+
+### Dist/LemmaX/Constants.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `LX.Par`<br>Fields `s`, `A`, `M`, `M'`, `cD`, `hA`, `hM`, `hM'`, `hcD` | 19 | 10 | 1 | A · branch | **g4** `Dist/LemmaX:LX.lemmaX_setting, LX.postProb_bad_le, lemmaX` · `Dist/LemmaX/Constants:LX.N0Cond, LX.Par.B, LX.Par.CAp, LX.Par.CAp_pos, LX.Par.Cm, LX.Par.Cm_nonneg, LX.Par.Cx, LX.Par.Lam_pos, LX.Par.bbar, LX.Par.n0, LX.eps2, LX.eps2_le, LX.eps3, LX.exists_n0` · `Dist/LemmaX/Far:LX.far_det` · `Dist/LemmaX/FarAux:LX.Setting.far_cond1, LX.Setting.far_cond2, LX.Setting.supp_M0, LX.sum_modelPrior_Omega` · `Dist/LemmaX/Good:LX.Cv_ge, LX.Cv_sigma_le, LX.Par.CP_pos', LX.Par.CQ_nonneg, LX.Par.Cx_pos', LX.card_le_five, LX.good_center, LX.good_cond, LX.good_scale` · `Dist/LemmaX/Moment:LX.An_le, LX.BF_nonneg, LX.BF_pointwise, LX.B_nonneg, LX.Hfun, LX.Hfun_measurable, LX.Hfun_nonneg, LX.Hfun_rpow, LX.const_le, LX.final_bound, LX.l_bounds, LX.lam_le_one, LX.lam_pos, LX.layer_exp_identity, LX.layer_sum, LX.layer_total, LX.lintegral_Hfun, LX.mid_prob, LX.one_add_eps3_pos, LX.rho_le, LX.tau_sum` · `Dist/LemmaX/Noise:LX.NoiseCons, LX.NoiseEv, LX.Setting.nbounds, LX.noise_E2, LX.noise_E4, LX.noise_consequences, LX.noise_prob` · `Dist/LemmaX/SizeAux:LX.prior_tail_le` · `Dist/LemmaX/SizeTail:LX.F1_prob, LX.sizeTail_det`<br>**g7** `Dist/LemmaX/Constants:LX.Par.C5, LX.Par.C_pos, LX.Par.M0, LX.Par.M0_ge, LX.Par.lam, LX.Par.n0_spec, LX.Setting, LX.Setting.suppF_mem_Omega` · `Dist/LemmaX/Moment:LX.one_sub_lam` · `Dist/LemmaX/NoiseAux:LX.Setting.log_p_le` · `Dist/LemmaX/NoiseAux2:LX.mn_add_le`<br>**g8** `Dist/LemmaX/Core:LX.Par.C5, LX.Par.C_pos, LX.Par.M0, LX.Par.M0_ge, LX.Par.lam, LX.Par.n0_spec, LX.Setting, LX.Setting.exp8_le, LX.Setting.log_ge, LX.Setting.log_p_le, LX.Setting.nine_le, LX.Setting.omega_card, LX.Setting.pret_eq, LX.Setting.retained_eq, LX.Setting.suppF_mem_Omega, LX.Setting.t_ge, LX.Setting.t_ge_log, LX.Zw_nonneg, LX.le_mn, LX.mn_add_le` |
+| `LX.Cd` | 31 | 1 | 1 | A · branch | **g4** `Dist/LemmaX/Constants:LX.Par.C, LX.Par.CP, LX.Par.Cx` · `Dist/LemmaX/Far:LX.far_det` · `Dist/LemmaX/Good:LX.Par.CP_pos', LX.Par.Cx_pos', LX.good_notbad` · `Dist/LemmaX/Noise:LX.noise_E4`<br>**g7** `Dist/LemmaX/Constants:LX.Par.C_pos`<br>**g8** `Dist/LemmaX/Core:LX.Par.C_pos` |
+| `LX.bminus` | 34 | 1 | 1, 2 | K | **g4** `Dist/LemmaX/Constants:LX.kappa` · `Dist/LemmaX/P1:LX.Bev, LX.Nm, LX.Nm_measurable, LX.lemNum, LX.thmTa` · `Dist/LemmaX/SizeTail:LX.sizeTail_det`<br>**g6** `ThmS/FD/SizeScale:TS.SG_imp` · `ThmS/FD/SizeTail:TS.sizeTail_general` |
+| `LX.bplus` | 37 | 1 | 1, 2 | K | **g4** `Dist/LemmaX/Constants:LX.bplus_pos, LX.cIG, LX.kappa` · `Dist/LemmaX/P1:LX.Bev, LX.thmTa` · `Dist/LemmaX/SizeTail:LX.sizeTail_det`<br>**g6** `ThmS/FD/SizeDen:TS.cIGw, TS.cIGw_isLeast, TS.cIGw_le, TS.den_sign, TS.den_win, TS.igDens_contW` · `ThmS/FD/SizeScale:TS.SG_imp` · `ThmS/FD/SizeTail:TS.sizeTail_general`<br>**g7** `Dist/LemmaX/Constants:LX.cIG_isLeast, LX.cIG_le, LX.igDens_cont` · `Dist/LemmaX/DenAux:LX.den_analytic` · `Dist/LemmaX/P1:LX.lemDenRho`<br>**g8** `Dist/LemmaX/Core:LX.cIG_isLeast, LX.cIG_le, LX.den_analytic, LX.igDens_cont, LX.lemDenRho` |
+| `LX.kappa` | 40 | 1 | 1, 2 | K | **g4** `Dist/LemmaX/Constants:LX.csharp` · `Dist/LemmaX/P1:LX.thmTa` · `Dist/LemmaX/SizeTail:LX.sizeTail_det`<br>**g6** `ThmS/FD/SizeTail:TS.CT, TS.sizeTail_general, TS.sizeTail_msharp` |
+| `LX.cIG` | 43 | 1 | 1 | A · branch | **g4** `Dist/LemmaX/Constants:LX.csharp` · `Dist/LemmaX/SizeTail:LX.sizeTail_det`<br>**g7** `Dist/LemmaX/Constants:LX.cIG_isLeast, LX.cIG_le, LX.cIG_pos` · `Dist/LemmaX/DenAux:LX.den_analytic` · `Dist/LemmaX/P1:LX.lemDenRho`<br>**g8** `Dist/LemmaX/Core:LX.cIG_isLeast, LX.cIG_le, LX.cIG_pos, LX.den_analytic, LX.lemDenRho` |
+| `LX.csharp` | 46 | 1 | 1 | A · branch | **g4** `Dist/LemmaX/Constants:LX.N0Cond, LX.exists_n0` |
+| `LX.bplus_pos` | 48 | 2 | 1, 2 | K | **g4** `Dist/LemmaX/SizeTail:LX.sizeTail_det`<br>**g6** `ThmS/FD/SizeDen:TS.cIGw_pos, TS.den_win` · `ThmS/FD/SizeTail:TS.sizeTail_general`<br>**g7** `Dist/LemmaX/Constants:LX.cIG_pos` · `Dist/LemmaX/DenAux:LX.den_analytic`<br>**g8** `Dist/LemmaX/Core:LX.cIG_pos, LX.den_analytic` |
+| `LX.Par.B` | 55 | 1 | 1 | A · branch | **g4** `Dist/LemmaX/Constants:LX.N0Cond, LX.Par.Lam, LX.exists_n0` · `Dist/LemmaX/Far:LX.far_det` · `Dist/LemmaX/Moment:LX.BF_pointwise, LX.B_nonneg, LX.Hfun, LX.Hfun_measurable, LX.Hfun_rpow, LX.const_le, LX.final_bound, LX.layer_total, LX.lintegral_Hfun, LX.mid_prob, LX.rho_le, LX.tau_sum` · `Dist/LemmaX/Noise:LX.Setting.nbounds` · `Dist/LemmaX/SizeTail:LX.sizeTail_det`<br>**g7** `Dist/LemmaX/Constants:LX.Par.C5`<br>**g8** `Dist/LemmaX/Core:LX.Par.C5` |
+| `LX.Par.CAp` | 57 | 1 | 1 | A · branch | **g4** `Dist/LemmaX/Constants:LX.Par.CAp_pos, LX.Par.CP, LX.eps2, LX.eps2_le, LX.exists_n0` · `Dist/LemmaX/Noise:LX.NoiseEv, LX.noise_E3, LX.noise_E4, LX.noise_prob`<br>**g7** `Dist/LemmaX/Constants:LX.Par.C_pos`<br>**g8** `Dist/LemmaX/Core:LX.Par.C_pos` |
+| `LX.Par.Cm` | 59 | 1 | 1 | A · branch | **g4** `Dist/LemmaX/Constants:LX.Par.Cm_nonneg, LX.eps2, LX.eps2_le, LX.exists_n0` · `Dist/LemmaX/Noise:LX.noise_E3`<br>**g7** `Dist/LemmaX/NoiseAux2:LX.mn_add_le`<br>**g8** `Dist/LemmaX/Core:LX.mn_add_le` |
+| `LX.Par.Cx` | 61 | 1 | 1 | A · branch | **g4** `Dist/LemmaX/Constants:LX.Par.CQ, LX.Par.Lam` · `Dist/LemmaX/Far:LX.far_det` · `Dist/LemmaX/Good:LX.Par.Cx_pos', LX.good_Qc_sub` · `Dist/LemmaX/Noise:LX.NoiseCons, LX.noise_E4` |
+| `LX.Par.CP` | 63 | 1 | 1 | A · branch | **g4** `Dist/LemmaX/Constants:LX.Par.C, LX.Par.CQ, LX.Par.Lam` · `Dist/LemmaX/Far:LX.far_det` · `Dist/LemmaX/Good:LX.Par.CP_pos', LX.good_Qc_sub, LX.good_center, LX.good_notbad` · `Dist/LemmaX/Noise:LX.NoiseCons, LX.noise_E4`<br>**g7** `Dist/LemmaX/Constants:LX.Par.C_pos`<br>**g8** `Dist/LemmaX/Core:LX.Par.C_pos` |
+| `LX.Par.Lam` | 65 | 1 | 1 | A · branch | **g4** `Dist/LemmaX:LX.postProb_bad_le` · `Dist/LemmaX/Constants:LX.N0Cond, LX.Par.C, LX.Par.CQ, LX.Par.Lam_pos, LX.exists_n0` · `Dist/LemmaX/Far:LX.far_det` · `Dist/LemmaX/Good:LX.good_Qc_sub, LX.good_center, LX.good_cond, LX.good_notbad, LX.good_scale, LX.good_v` · `Dist/LemmaX/Noise:LX.Setting.nbounds`<br>**g7** `Dist/LemmaX/Constants:LX.Par.C_pos`<br>**g8** `Dist/LemmaX/Core:LX.Par.C_pos` |
+| `LX.Par.CQ` | 67 | 1 | 1 | A · branch | **g4** `Dist/LemmaX/Constants:LX.Par.Cbeta` · `Dist/LemmaX/Good:LX.Par.CQ_nonneg, LX.good_Qc_sub, LX.good_scale` |
+| `LX.Par.bbar` | 69 | 1 | 1 | A · branch | **g4** `Dist/LemmaX/Constants:LX.N0Cond, LX.Par.Cbeta, LX.exists_n0` · `Dist/LemmaX/Far:LX.far_det` · `Dist/LemmaX/Good:LX.Cv_ge, LX.Cv_sigma_le, LX.good_scale` · `Dist/LemmaX/Noise:LX.Setting.nbounds` |
+| `LX.Par.Cbeta` | 71 | 1 | 1 | A · branch | **g4** `Dist/LemmaX/Constants:LX.Par.Cv` · `Dist/LemmaX/Good:LX.Cv_ge, LX.Cv_sigma_le, LX.good_scale, LX.good_v` |
+| `LX.Par.Cv` | 73 | 1 | 1 | A · branch | **g4** `Dist/LemmaX/Constants:LX.N0Cond, LX.Par.C, LX.exists_n0` · `Dist/LemmaX/Good:LX.Cv_ge, LX.Cv_sigma_le, LX.good_notbad, LX.good_v` |
+| `LX.Par.C` | 75 | 1 | 1 | A · branch | **g4** `Dist/LemmaX:LX.lemmaX_setting, LX.postProb_bad_le, lemmaX` · `Dist/LemmaX/Good:LX.good_cond, LX.good_notbad`<br>**g7** `Dist/LemmaX/Constants:LX.Par.C_pos`<br>**g8** `Dist/LemmaX/Core:LX.Par.C_pos` |
+| `LX.eps1` | 79 | 1 | 1 | A · branch | **g4** `Dist/LemmaX/Constants:LX.N0Cond, LX.eps1_le, LX.eps2, LX.exists_n0` · `Dist/LemmaX/Far:LX.far_det` · `Dist/LemmaX/Noise:LX.NoiseCons, LX.Setting.nbounds, LX.noise_E1, LX.noise_E2, LX.noise_E3` · `Dist/LemmaX/SizeTail:LX.sizeTail_det` |
+| `LX.eps2` | 82 | 2 | 1 | A · branch | **g4** `Dist/LemmaX/Constants:LX.N0Cond, LX.eps2_le, LX.eps3, LX.exists_n0` · `Dist/LemmaX/Moment:LX.one_add_eps3_pos` · `Dist/LemmaX/Noise:LX.Setting.nbounds, LX.noise_E3` |
+| `LX.eps3` | 86 | 2 | 1 | A · branch | **g4** `Dist/LemmaX/Constants:LX.N0Cond, LX.exists_n0` · `Dist/LemmaX/Moment:LX.BF_pointwise, LX.Hfun, LX.Hfun_measurable, LX.Hfun_rpow, LX.l_bounds, LX.lintegral_Hfun, LX.one_add_eps3_pos` · `Dist/LemmaX/Noise:LX.NoiseCons, LX.Setting.nbounds, LX.noise_E3` |
+| `LX.N0Cond` | 92 | 10 | 1 | A · branch | **g4** `Dist/LemmaX/Constants:LX.exists_n0`<br>**g7** `Dist/LemmaX/Constants:LX.Par.n0_spec`<br>**g8** `Dist/LemmaX/Core:LX.Par.n0_spec` |
+| `LX.Par.CAp_pos` | 103 | 1 | 1 | A · branch | **g4** `Dist/LemmaX/Constants:LX.eps2_le, LX.exists_n0` · `Dist/LemmaX/Good:LX.Par.CP_pos'` · `Dist/LemmaX/Noise:LX.noise_E3, LX.noise_E4` |
+| `LX.Par.Cm_nonneg` | 105 | 6 | 1 | A · branch | **g4** `Dist/LemmaX/Constants:LX.eps2_le, LX.exists_n0` · `Dist/LemmaX/Noise:LX.noise_E3` |
+| `LX.Par.Lam_pos` | 112 | 5 | 1 | A · branch | **g4** `Dist/LemmaX/Constants:LX.exists_n0` · `Dist/LemmaX/Far:LX.far_det` · `Dist/LemmaX/Good:LX.Par.CQ_nonneg, LX.good_Qc_sub, LX.good_notbad` |
+| `LX.eps1_le` | 118 | 9 | 1 | A · branch | **g4** `Dist/LemmaX/Constants:LX.eps2_le, LX.exists_n0` |
+| `LX.eps2_le` | 128 | 18 | 1 | A · branch | **g4** `Dist/LemmaX/Constants:LX.exists_n0` |
+| `LX.exists_n0` | 149 | 105 | 1 | A · branch | **g4** `Dist/LemmaX/Constants:LX.Par.n0`<br>**g7** `Dist/LemmaX/Constants:LX.Par.n0_spec`<br>**g8** `Dist/LemmaX/Core:LX.Par.n0_spec` |
+| `LX.Par.n0` | 256 | 1 | 1 | A · branch | **g4** `Dist/LemmaX:lemmaX`<br>**g7** `Dist/LemmaX/Constants:LX.Par.n0_spec, LX.Setting`<br>**g8** `Dist/LemmaX/Core:LX.Par.n0_spec, LX.Setting` |
+
+### Dist/LemmaX/Contrast.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `LX.ycen` | 25 | 1 | 1, 2 | K | **g4** `Dist/LemmaX/Contrast:LX.Qc_eq_Qscore, LX.sy_sq_eq, LX.ycen_eq_zero_of_sy, LX.ycen_noise` · `Dist/LemmaX/FarAux:LX.Qc_ge_far` · `Dist/LemmaX/Good:LX.fit_eq, LX.good_Qc_sub, LX.good_center, LX.ystd_eq` · `Dist/LemmaX/Moment:LX.BF_pointwise` · `Dist/LemmaX/Noise:LX.noise_E2, LX.noise_E3` · `Dist/LemmaX/NumAux:LX.lintegral_num_model` · `Dist/LemmaX/P1Aux:LX.Qc_le_den`<br>**g6** `ThmS/FD/Frame:TS.yc` · `ThmS/FD/SizeScale:TS.sy_sq_eq` |
+| `LX.eC` | 28 | 1 | 1, 2 | K | **g4** `Dist/LemmaX/Contrast:LX.f0, LX.ycen_noise` · `Dist/LemmaX/Far:LX.far_det` · `Dist/LemmaX/FarAux:LX.Qc_ge_far, LX.eC_dot_oneSub` · `Dist/LemmaX/Good:LX.eC_dot_centred, LX.good_Qc_sub, LX.good_center` · `Dist/LemmaX/Moment:LX.BF_pointwise, LX.quad_eC_Mc` · `Dist/LemmaX/Noise:LX.NoiseCons, LX.NoiseEv, LX.noise_E1, LX.noise_E2, LX.noise_E3, LX.noise_prob` · `Dist/LemmaX/NoiseAux:LX.eC_dot_eq, LX.tail_N1` · `Dist/LemmaX/NoiseAux2:LX.colProj_eC` · `Dist/LemmaX/NumAux:LX.eC_eq_U` · `Dist/LemmaX/P1Aux:LX.Qc_le_den` · `Dist/LemmaX/SizeTail:LX.sizeTail_det`<br>**g6** `ThmS/FD/Chi:TS.PT_eC, TS.sqPT_eq` · `ThmS/FD/Frame:TS.En, TS.NS, TS.chiJ, TS.yc_eq` · `ThmS/FD/GoodDefs:TS.G1, TS.G2, TS.measurableSet_good` · `ThmS/FD/GoodG12:TS.g1_bad_le` · `ThmS/FD/OnGood:TS.g1_bounds, TS.onGood_a, TS.onGood_b, TS.onGood_c, TS.resid_eq` · `ThmS/FD/SizeDen:TS.den_sign` · `ThmS/FD/SizeScale:TS.SG, TS.SG_bad_le, TS.SG_imp, TS.sy_sq_eq` · `ThmS/FD/Super:TS.fd_chiJ_continuous, TS.fd_projdiff_yc` · `ThmS/FD/Under:TS.under_ratio_signal`<br>**g7** `Dist/LemmaX/NoiseAux2:LX.projSq_eC` · `Dist/LemmaX/P1:LX.lemDenRho`<br>**g8** `Dist/LemmaX/Core:LX.lemDenRho, LX.projSq_eC`<br>**g12** `ThmS/FD/OnGood:TS.fd_yc_add`<br>**g15** `ThmS/FD/OnGood:TS.yc_add` · `ThmS/FD/Super:TS.fd_yc_add` |
+| `LX.Qc` | 31 | 1 | 1, 2 | K | **g4** `Dist/LemmaX/Contrast:LX.Qc_eq_Qscore` · `Dist/LemmaX/Far:LX.far_det` · `Dist/LemmaX/FarAux:LX.Qc_ge_far` · `Dist/LemmaX/Good:LX.good_Qc_sub, LX.good_scale, LX.good_v` · `Dist/LemmaX/Moment:LX.BF_pointwise, LX.ell_le_of_subset, LX.mid_det` · `Dist/LemmaX/Noise:LX.NoiseCons, LX.noise_E3` · `Dist/LemmaX/P1:LX.Nm_measurable, LX.ell, LX.lemNum, LX.mcB, LX.post_model_eq, LX.thmTa` · `Dist/LemmaX/P1Aux:LX.Qc_le_den, LX.rpow_scale, LX.twoB_Qc`<br>**g6** `ThmS/FD/Frame:TS.Qc_eq_sub, TS.lr_eq, TS.twob_add_Qc_pos` · `ThmS/FD/OnGood:TS.onGood_b, TS.onGood_c` · `ThmS/FD/SizeDen:TS.den_sign` · `ThmS/FD/SizeTail:TS.sizeTail_general` · `ThmS/FD/Super:TS.fd_Qc_nonneg, TS.superset_ratio` · `ThmS/FD/Under:TS.u_Qc_anti, TS.under_ratio_crude, TS.under_ratio_good`<br>**g7** `Dist/LemmaX/Moment:LX.ell_nonneg, LX.ell_ratio_eq` · `Dist/LemmaX/P1:LX.lemDenRho`<br>**g8** `Dist/LemmaX/Core:LX.lemDenRho` · `Dist/LemmaX/Ell:LX.ell_nonneg, LX.ell_ratio_eq`<br>**g12** `ThmS/FD/OnGood:TS.fd_Qc_eq`<br>**g15** `ThmS/FD/OnGood:TS.Qc_eq` · `ThmS/FD/Super:TS.fd_Qc_eq` |
+| `LX.f0` | 35 | 2 | 1, 2 | K | **g4** `Dist/LemmaX/NumAux:LX.lintegral_num_model` · `Dist/LemmaX/P1:LX.Nm, LX.Nm_measurable, LX.lemNum` · `Dist/LemmaX/SizeTail:LX.sizeTail_det`<br>**g6** `ThmS/FD/SizeDen:TS.den_sign` · `ThmS/FD/SizeTail:TS.sizeTail_general`<br>**g7** `Dist/LemmaX/P1:LX.lemDenRho`<br>**g8** `Dist/LemmaX/Core:LX.lemDenRho` |
+| `LX.ycen_noise` | 39 | 19 | 1, 2 | K | **g4** `Dist/LemmaX/FarAux:LX.Qc_ge_far` · `Dist/LemmaX/Good:LX.good_Qc_sub, LX.good_center` · `Dist/LemmaX/Moment:LX.BF_pointwise` · `Dist/LemmaX/Noise:LX.noise_E2, LX.noise_E3` · `Dist/LemmaX/NumAux:LX.lintegral_num_model` · `Dist/LemmaX/P1Aux:LX.Qc_le_den`<br>**g6** `ThmS/FD/Frame:TS.yc_eq` · `ThmS/FD/SizeScale:TS.sy_sq_eq` |
+| `LX.Qscore_smul` | 60 | 7 | 1, 2 | K | **g4** `Dist/LemmaX/Contrast:LX.Qc_eq_Qscore` |
+| `LX.sy_sq_eq` | 69 | 9 | 1, 2 | K | **g4** `Dist/LemmaX/Noise:LX.noise_E2`<br>**g6** `ThmS/FD/OnGood:TS.onGood_a`<br>**g12** `ThmS/FD/SizeScale:TS.sy_sq_eq` |
+| `LX.ycen_eq_zero_of_sy` | 80 | 22 | 1, 2 | K | **g4** `Dist/LemmaX/Contrast:LX.Qc_eq_Qscore` |
+| `LX.Qc_eq_Qscore` | 105 | 16 | 1, 2 | K | **g4** `Dist/LemmaX/FarAux:LX.Qc_ge_far` · `Dist/LemmaX/Good:LX.good_Qc_sub` · `Dist/LemmaX/Moment:LX.BF_pointwise` · `Dist/LemmaX/Noise:LX.noise_E3` · `Dist/LemmaX/P1:LX.Nm_measurable, LX.lemNum` · `Dist/LemmaX/P1Aux:LX.Qc_le_den`<br>**g6** `ThmS/FD/Frame:TS.Qc_eq_sub`<br>**g12** `ThmS/FD/OnGood:TS.fd_Qc_eq`<br>**g15** `ThmS/FD/OnGood:TS.Qc_eq` · `ThmS/FD/Super:TS.fd_Qc_eq` |
+| `LX.exists_contrastBasis` | 125 | 54 | 1, 2 | K | **g4** `Dist/LemmaX/NoiseAux:LX.tail_N1` · `Dist/LemmaX/NumAux:LX.lintegral_num_model` |
+
+### Dist/LemmaX/ContrastMarg.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `LX.mgen` | 22 | 3 | 1, 2 | K | **g4** `Dist/LemmaX/ContrastMarg:LX.inner_gen, LX.lintegral_mgen` · `Dist/LemmaX/NumAux:LX.lintegral_num_model, LX.measurable_mgen` |
+| `LX.lintegral_likG` | 27 | 35 | 1, 2 | K | **g4** `Dist/LemmaX/ContrastMarg:LX.lintegral_mgen` |
+| `LX.lintegral_slabG` | 64 | 31 | 1, 2 | K | **g4** `Dist/LemmaX/ContrastMarg:LX.lintegral_mgen` |
+| `LX.inner_gen` | 97 | 67 | 1, 2 | K | **g4** `Dist/LemmaX/ContrastMarg:LX.lintegral_mgen` |
+| `LX.measurable_integrand` | 165 | 14 | 1, 2 | K | **g4** `Dist/LemmaX/ContrastMarg:LX.lintegral_mgen` |
+| `LX.lintegral_mgen` | 181 | 39 | 1, 2 | K | **g4** `Dist/LemmaX/NumAux:LX.lintegral_num_model` |
+
+### Dist/LemmaX/Core.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `LX.igDens_cont` (private) | 21 | 13 | 1 | A · branch | **g8** `Dist/LemmaX/Core:LX.cIG_isLeast` |
+| `LX.cIG_isLeast` | 36 | 9 | 1 | A · branch | **g7** `Dist/LemmaX/Constants:LX.cIG_le, LX.cIG_pos`<br>**g8** `Dist/LemmaX/Core:LX.cIG_le, LX.cIG_pos` |
+| `LX.cIG_le` | 47 | 3 | 1 | A · branch | **g7** `Dist/LemmaX/DenAux:LX.den_analytic`<br>**g8** `Dist/LemmaX/Core:LX.den_analytic` |
+| `LX.cIG_pos` | 52 | 9 | 1 | A · branch | **g4** `Dist/LemmaX/SizeTail:LX.sizeTail_det`<br>**g7** `Dist/LemmaX/DenAux:LX.den_analytic`<br>**g8** `Dist/LemmaX/Core:LX.den_analytic` |
+| `LX.Par.lam` | 66 | 1 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.Hfun_rpow, LX.l_bounds, LX.lam_le_one, LX.lam_pos, LX.layer_exp_identity, LX.layer_sum, LX.layer_total, LX.lintegral_Hfun, LX.mid_prob`<br>**g7** `Dist/LemmaX/Moment:LX.one_sub_lam` |
+| `LX.Par.C5` | 69 | 1 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.const_le`<br>**g7** `Dist/LemmaX/Constants:LX.Par.M0`<br>**g8** `Dist/LemmaX/Core:LX.Par.M0` |
+| `LX.Par.M0` | 72 | 1 | 1 | A · branch | **g4** `Dist/LemmaX:lemmaX` · `Dist/LemmaX/FarAux:LX.Setting.far_cond2, LX.Setting.supp_M0` · `Dist/LemmaX/Good:LX.card_le_five` · `Dist/LemmaX/Moment:LX.An_le, LX.const_le` · `Dist/LemmaX/Noise:LX.noise_E4`<br>**g7** `Dist/LemmaX/Constants:LX.Par.M0_ge, LX.Setting`<br>**g8** `Dist/LemmaX/Core:LX.Par.M0_ge, LX.Setting` |
+| `LX.Par.n0_spec` | 76 | 2 | 1 | A · branch | **g4** `Dist/LemmaX:LX.lemmaX_setting, LX.postProb_bad_le` · `Dist/LemmaX/Good:LX.Cv_sigma_le` · `Dist/LemmaX/Moment:LX.tau_sum` · `Dist/LemmaX/Noise:LX.Setting.nbounds` · `Dist/LemmaX/SizeTail:LX.sizeTail_det`<br>**g7** `Dist/LemmaX/Constants:LX.Setting.suppF_mem_Omega` · `Dist/LemmaX/NoiseAux:LX.Setting.exp8_le`<br>**g8** `Dist/LemmaX/Core:LX.Setting.exp8_le, LX.Setting.suppF_mem_Omega` |
+| `LX.Par.C_pos` | 79 | 12 | 1 | A · branch | **g4** `Dist/LemmaX:lemmaX` · `Dist/LemmaX/Good:LX.good_notbad` |
+| `LX.Par.M0_ge` | 92 | 2 | 1 | A · branch | **g4** `Dist/LemmaX:LX.lemmaX_setting, lemmaX` · `Dist/LemmaX/FarAux:LX.Setting.far_cond2` · `Dist/LemmaX/Good:LX.card_le_five` · `Dist/LemmaX/Noise:LX.noise_E4`<br>**g7** `Dist/LemmaX/NoiseAux:LX.Setting.t_ge_log`<br>**g8** `Dist/LemmaX/Core:LX.Setting.t_ge_log` |
+| `LX.dt` | 96 | 1 | 1 | K | **g4** `Dist/LemmaX:LX.postProb_bad_le` · `Dist/LemmaX/Far:LX.far_det` · `Dist/LemmaX/Good:LX.card_le_five, LX.good_Qc_sub, LX.good_center, LX.good_cond, LX.good_notbad, LX.good_scale, LX.good_v` · `Dist/LemmaX/Noise:LX.NoiseCons, LX.noise_E4`<br>**g7** `Dist/LemmaX/NoiseAux2:LX.le_mn`<br>**g8** `Dist/LemmaX/Core:LX.le_mn` |
+| `LX.mn` | 99 | 1 | 1 | A · branch | **g4** `Dist/LemmaX:LX.postProb_bad_le` · `Dist/LemmaX/Far:LX.far_det` · `Dist/LemmaX/Moment:LX.BF_pointwise, LX.F2ev, LX.layer_sum, LX.layer_total, LX.mid_prob` · `Dist/LemmaX/Noise:LX.NoiseCons, LX.NoiseEv, LX.noise_E3, LX.noise_E4, LX.noise_prob` · `Dist/LemmaX/SizeTail:LX.F1_prob, LX.F1ev, LX.sizeTail_det`<br>**g7** `Dist/LemmaX/Constants:LX.Setting` · `Dist/LemmaX/NoiseAux2:LX.le_mn, LX.mn_add_le, LX.mn_eq`<br>**g8** `Dist/LemmaX/Core:LX.Setting, LX.le_mn, LX.mn_add_le, LX.mn_eq` |
+| `LX.Setting`<br>Fields `n0_le`, `t_lo`, `t_hi`, `two_le_p`, `p_le`, `supp_le`, `nonconst`, `mu_le`, `theta_le`, `nd` | 103 | 11 | 1 | A · branch | **g4** `Dist/LemmaX:LX.lemmaX_setting, LX.postProb_bad_le` · `Dist/LemmaX/Far:LX.far_det` · `Dist/LemmaX/FarAux:LX.Setting.far_cond1, LX.Setting.far_cond2, LX.Setting.supp_M0, LX.sum_modelPrior_Omega` · `Dist/LemmaX/Good:LX.Cv_sigma_le, LX.card_le_five, LX.good_Qc_sub, LX.good_center, LX.good_cond, LX.good_notbad, LX.good_scale, LX.good_v, LX.sy_pos_of` · `Dist/LemmaX/Moment:LX.An_le, LX.BF_nonneg, LX.BF_pointwise, LX.const_le, LX.final_bound, LX.l_bounds, LX.layer_sum, LX.layer_total, LX.lintegral_Hfun, LX.mid_prob, LX.one_add_eps3_pos, LX.rho_le, LX.tau_sum` · `Dist/LemmaX/Noise:LX.Setting.nbounds, LX.noise_E1, LX.noise_E2, LX.noise_E3, LX.noise_E4, LX.noise_consequences, LX.noise_prob` · `Dist/LemmaX/SizeAux:LX.prior_tail_le` · `Dist/LemmaX/SizeTail:LX.F1_prob, LX.sizeTail_det`<br>**g7** `Dist/LemmaX/Constants:LX.Setting.suppF_mem_Omega` · `Dist/LemmaX/NoiseAux:LX.Setting.exp8_le, LX.Setting.log_ge, LX.Setting.log_p_le, LX.Setting.nine_le, LX.Setting.t_ge, LX.Setting.t_ge_log` · `Dist/LemmaX/NoiseAux2:LX.Setting.omega_card, LX.Setting.pret_eq, LX.Setting.retained_eq, LX.Zw_nonneg, LX.le_mn, LX.mn_add_le`<br>**g8** `Dist/LemmaX/Core:LX.Setting.exp8_le, LX.Setting.log_ge, LX.Setting.log_p_le, LX.Setting.nine_le, LX.Setting.omega_card, LX.Setting.pret_eq, LX.Setting.retained_eq, LX.Setting.suppF_mem_Omega, LX.Setting.t_ge, LX.Setting.t_ge_log, LX.Zw_nonneg, LX.le_mn, LX.mn_add_le` |
+| `LX.Setting.suppF_mem_Omega` | 118 | 48 | 1 | A · branch | **g4** `Dist/LemmaX:LX.postProb_bad_le` · `Dist/LemmaX/Far:LX.far_det` · `Dist/LemmaX/Moment:LX.BF_pointwise` · `Dist/LemmaX/SizeAux:LX.prior_tail_le` · `Dist/LemmaX/SizeTail:LX.sizeTail_det` |
+| `LX.projSq` | 178 | 2 | 1 | K | **g4** `Dist/LemmaX/Far:LX.far_det` · `Dist/LemmaX/FarAux:LX.Qc_ge_far` · `Dist/LemmaX/Good:LX.good_Qc_sub, LX.good_center` · `Dist/LemmaX/Noise:LX.NoiseCons, LX.NoiseEv, LX.noise_E3, LX.noise_E4, LX.noise_prob`<br>**g7** `Dist/LemmaX/NoiseAux:LX.projSq_eq, LX.projSq_tail` · `Dist/LemmaX/NoiseAux2:LX.projSq_eC, LX.projSq_isEmpty`<br>**g8** `Dist/LemmaX/Core:LX.projSq_eC, LX.projSq_eq, LX.projSq_isEmpty, LX.projSq_tail` |
+| `LX.Lpop` | 182 | 2 | 1 | A · branch | **g4** `Dist/LemmaX:LX.postProb_bad_le` · `Dist/LemmaX/Far:LX.far_det` · `Dist/LemmaX/FarAux:LX.Qc_ge_far` · `Dist/LemmaX/Good:LX.Lpop_nonneg, LX.good_Qc_sub, LX.good_center, LX.good_cond, LX.good_notbad, LX.good_scale, LX.good_v` · `Dist/LemmaX/Noise:LX.NoiseEv, LX.noise_E2, LX.noise_prob` |
+| `LX.xk` | 186 | 1 | 1 | A · branch | **g4** `Dist/LemmaX/Far:LX.far_det` · `Dist/LemmaX/Good:LX.good_Qc_sub` · `Dist/LemmaX/Noise:LX.NoiseCons, LX.NoiseEv, LX.noise_E2, LX.noise_E4, LX.noise_prob` |
+| `LX.projSq_eq` | 188 | 16 | 1 | K | **g4** `Dist/LemmaX/FarAux:LX.Qc_ge_far` · `Dist/LemmaX/Good:LX.good_Qc_sub, LX.good_center` · `Dist/LemmaX/Noise:LX.noise_E3`<br>**g7** `Dist/LemmaX/NoiseAux:LX.projSq_tail` · `Dist/LemmaX/NoiseAux2:LX.projSq_eC, LX.projSq_isEmpty`<br>**g8** `Dist/LemmaX/Core:LX.projSq_eC, LX.projSq_isEmpty, LX.projSq_tail` |
+| `LX.projSq_tail` | 206 | 9 | 1 | K | **g4** `Dist/LemmaX/Noise:LX.noise_prob` |
+| `LX.oneSub_apply` | 219 | 5 | 1 | A · branch | **g4** `Dist/LemmaX/Good:LX.Msmooth_mulVec_eq, LX.good_Qc_sub`<br>**g7** `Dist/LemmaX/NoiseAux:LX.oneSub_sq_le`<br>**g8** `Dist/LemmaX/Core:LX.oneSub_sq_le` |
+| `LX.oneSub_sq_le` | 226 | 9 | 1 | A · branch | **g4** `Dist/LemmaX/Good:LX.Lpop_nonneg, LX.Msmooth_sq_le, LX.good_center`<br>**g7** `Dist/LemmaX/NoiseAux:LX.tail_N3`<br>**g8** `Dist/LemmaX/Core:LX.tail_N3` |
+| `LX.tail_N3` | 237 | 30 | 1 | A · branch | **g4** `Dist/LemmaX/Noise:LX.noise_prob` |
+| `LX.Setting.exp8_le` | 272 | 1 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.tau_sum`<br>**g7** `Dist/LemmaX/NoiseAux:LX.Setting.log_ge, LX.Setting.nine_le`<br>**g8** `Dist/LemmaX/Core:LX.Setting.log_ge, LX.Setting.nine_le` |
+| `LX.Setting.nine_le` | 274 | 4 | 1 | A · branch | **g4** `Dist/LemmaX/Far:LX.far_det` · `Dist/LemmaX/Good:LX.Cv_sigma_le, LX.good_Qc_sub, LX.good_center, LX.good_cond, LX.good_notbad, LX.good_scale, LX.good_v` · `Dist/LemmaX/Moment:LX.An_le, LX.BF_nonneg, LX.BF_pointwise, LX.layer_sum, LX.lintegral_Hfun, LX.mid_prob, LX.one_add_eps3_pos, LX.rho_le, LX.tau_sum` · `Dist/LemmaX/Noise:LX.noise_E1, LX.noise_E2, LX.noise_E3, LX.noise_prob` · `Dist/LemmaX/SizeTail:LX.F1_prob, LX.sizeTail_det`<br>**g7** `Dist/LemmaX/NoiseAux:LX.Setting.log_ge, LX.Setting.log_p_le` · `Dist/LemmaX/NoiseAux2:LX.le_mn, LX.mn_add_le`<br>**g8** `Dist/LemmaX/Core:LX.Setting.log_ge, LX.Setting.log_p_le, LX.le_mn, LX.mn_add_le` |
+| `LX.Setting.log_ge` | 279 | 4 | 1 | A · branch | **g4** `Dist/LemmaX/FarAux:LX.Setting.far_cond1, LX.Setting.far_cond2` · `Dist/LemmaX/Good:LX.card_le_five` · `Dist/LemmaX/Moment:LX.An_le, LX.const_le, LX.tau_sum` · `Dist/LemmaX/Noise:LX.noise_E3, LX.noise_E4, LX.noise_prob`<br>**g7** `Dist/LemmaX/NoiseAux:LX.Setting.t_ge, LX.Setting.t_ge_log` · `Dist/LemmaX/NoiseAux2:LX.le_mn, LX.mn_add_le`<br>**g8** `Dist/LemmaX/Core:LX.Setting.t_ge, LX.Setting.t_ge_log, LX.le_mn, LX.mn_add_le` |
+| `LX.Setting.t_ge_log` | 284 | 4 | 1 | A · branch | **g7** `Dist/LemmaX/NoiseAux:LX.Setting.t_ge` · `Dist/LemmaX/NoiseAux2:LX.mn_add_le`<br>**g8** `Dist/LemmaX/Core:LX.Setting.t_ge, LX.mn_add_le` |
+| `LX.Setting.t_ge` | 289 | 4 | 1 | A · branch | **g4** `Dist/LemmaX/Far:LX.far_det` · `Dist/LemmaX/Good:LX.Cv_sigma_le, LX.card_le_five, LX.good_Qc_sub, LX.good_cond, LX.good_notbad, LX.good_scale, LX.good_v` · `Dist/LemmaX/Moment:LX.mid_prob` · `Dist/LemmaX/Noise:LX.Setting.nbounds, LX.noise_E1, LX.noise_E2, LX.noise_E3, LX.noise_E4, LX.noise_prob` · `Dist/LemmaX/SizeTail:LX.sizeTail_det`<br>**g7** `Dist/LemmaX/NoiseAux2:LX.Zw_nonneg, LX.le_mn, LX.mn_add_le`<br>**g8** `Dist/LemmaX/Core:LX.Zw_nonneg, LX.le_mn, LX.mn_add_le` |
+| `LX.Setting.log_p_le` | 294 | 5 | 1 | A · branch | **g4** `Dist/LemmaX/Far:LX.far_det` · `Dist/LemmaX/Noise:LX.noise_E4, LX.noise_prob`<br>**g7** `Dist/LemmaX/NoiseAux2:LX.mn_add_le`<br>**g8** `Dist/LemmaX/Core:LX.mn_add_le` |
+| `LX.projSq_eC` | 311 | 4 | 1 | K | **g4** `Dist/LemmaX/FarAux:LX.Qc_ge_far` · `Dist/LemmaX/Good:LX.good_Qc_sub, LX.good_center` · `Dist/LemmaX/Noise:LX.noise_E3` |
+| `LX.Msmooth_isEmpty` | 317 | 5 | 1 | A · branch | **g4** `Dist/LemmaX/Noise:LX.noise_E2`<br>**g7** `Dist/LemmaX/NoiseAux2:LX.Qscore_isEmpty`<br>**g8** `Dist/LemmaX/Core:LX.Qscore_isEmpty` |
+| `LX.Qscore_isEmpty` | 323 | 3 | 1 | A · branch | **g4** `Dist/LemmaX/Noise:LX.noise_E2` |
+| `LX.projSq_isEmpty` | 327 | 7 | 1 | A · branch | **g4** `Dist/LemmaX/Noise:LX.noise_E4` |
+| `LX.Setting.retained_eq` | 338 | 5 | 1 | A · branch | **g7** `Dist/LemmaX/NoiseAux2:LX.Setting.pret_eq`<br>**g8** `Dist/LemmaX/Core:LX.Setting.pret_eq` |
+| `LX.Setting.pret_eq` | 344 | 2 | 1 | A · branch | **g4** `Dist/LemmaX/Far:LX.far_det` · `Dist/LemmaX/Moment:LX.BF_pointwise`<br>**g7** `Dist/LemmaX/NoiseAux2:LX.Setting.omega_card`<br>**g8** `Dist/LemmaX/Core:LX.Setting.omega_card` |
+| `LX.Setting.omega_card` | 347 | 5 | 1 | A · branch | **g4** `Dist/LemmaX/Far:LX.far_det` · `Dist/LemmaX/Good:LX.good_Qc_sub` · `Dist/LemmaX/Noise:LX.noise_E4` |
+| `LX.Zw` | 356 | 2 | 1 | A · branch | **g7** `Dist/LemmaX/NoiseAux2:LX.Zw_nonneg, LX.le_mn, LX.mn_add_le, LX.mn_eq`<br>**g8** `Dist/LemmaX/Core:LX.Zw_nonneg, LX.le_mn, LX.mn_add_le, LX.mn_eq` |
+| `LX.mn_eq` | 359 | 2 | 1 | A · branch | **g7** `Dist/LemmaX/NoiseAux2:LX.le_mn, LX.mn_add_le`<br>**g8** `Dist/LemmaX/Core:LX.le_mn, LX.mn_add_le` |
+| `LX.Zw_nonneg` | 365 | 13 | 1 | A · branch | **g7** `Dist/LemmaX/NoiseAux2:LX.mn_add_le`<br>**g8** `Dist/LemmaX/Core:LX.mn_add_le` |
+| `LX.mn_add_le` | 380 | 58 | 1 | A · branch | **g4** `Dist/LemmaX/Noise:LX.noise_E3` |
+| `LX.le_mn` | 440 | 30 | 1 | A · branch | **g4** `Dist/LemmaX/Far:LX.far_det` · `Dist/LemmaX/Good:LX.good_Qc_sub` · `Dist/LemmaX/Noise:LX.noise_E4` |
+| `LX.window_ineq` | 482 | 56 | 1 | A · branch | **g7** `Dist/LemmaX/DenAux:LX.den_analytic`<br>**g8** `Dist/LemmaX/Core:LX.den_analytic` |
+| `LX.den_analytic` | 542 | 83 | 1 | A · branch | **g7** `Dist/LemmaX/P1:LX.lemDenRho`<br>**g8** `Dist/LemmaX/Core:LX.lemDenRho` |
+| `LX.lemDenRho` | 642 | 41 | 1 | A · branch | **g4** `Dist/LemmaX/SizeTail:LX.sizeTail_det` |
+
+### Dist/LemmaX/Defs.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `noiseData` | 23 | 2 | 1, 2 | K | **g4** `Dist/Dist1:dist1_good` · `Dist/Dist1/Noise:D1.const_y_null` · `Dist/Dist1/Pointwise:D1.dH_sq_good` · `Dist/Dist1/Prod:D1.iidLaw_eq_map, D1.noiseEquiv, D1.noiseEquiv_apply` · `Dist/LemmaX:LX.lemmaX_setting, LX.postProb_bad_le, lemmaX` · `Dist/LemmaX/Contrast:LX.ycen_noise` · `Dist/LemmaX/Far:LX.far_det` · `Dist/LemmaX/FarAux:LX.Qc_ge_far, LX.sum_Omega_card, LX.sum_modelPrior_Omega` · `Dist/LemmaX/Good:LX.good_Qc_sub, LX.good_center, LX.good_cond, LX.good_notbad, LX.good_scale, LX.good_v, LX.sy_pos_of` · `Dist/LemmaX/Moment:LX.BF_nonneg, LX.BF_pointwise, LX.F2ev, LX.mid_prob` · `Dist/LemmaX/Noise:LX.NoiseCons, LX.noise_E2, LX.noise_E3, LX.noise_E4` · `Dist/LemmaX/NoiseAux2:LX.Aof_noiseData` · `Dist/LemmaX/NumAux:LX.lintegral_num_model` · `Dist/LemmaX/P1:LX.Nm_measurable, LX.lemNum` · `Dist/LemmaX/P1Aux:LX.Qc_le_den` · `Dist/LemmaX/SizeAux:LX.prior_tail_le` · `Dist/LemmaX/SizeTail:LX.F1_prob, LX.F1ev, LX.sizeTail_det`<br>**g6** `ThmS/FD/Assembly:TS.Zi_pointwise, TS.Ziv_pointwise, TS.a_sum_Jsamp, TS.a_superset_le, TS.a_under_le, TS.signal_kappa` · `ThmS/FD/Defs:TS.Zi, TS.Ziv` · `ThmS/FD/Frame:TS.Aof_noiseData, TS.Omega_noiseData, TS.Qc_eq_sub, TS.bsc, TS.ell_pos, TS.lr, TS.lr_eq, TS.modelPrior_noiseData, TS.one_sub_postModel, TS.postProb_le_sum_lr, TS.postProb_mono, TS.postProb_union_le, TS.yc` · `ThmS/FD/Main:TS.m_ae_nonconst` · `ThmS/FD/OnGood:TS.onGood_a, TS.onGood_b, TS.onGood_c` · `ThmS/FD/SizeDen:TS.den_sign` · `ThmS/FD/SizeScale:TS.SG_imp, TS.sy_sq_eq` · `ThmS/FD/SizeTail:TS.S0_mem_Omega, TS.prior_tail_gen, TS.sizeTail_general, TS.sizeTail_msharp` · `ThmS/FD/Super:TS.fd_Qc_nonneg, TS.fd_bsc_pos, TS.fd_lr_mul, TS.fd_lr_nonneg, TS.fd_lr_self, TS.superset_ratio, TS.superset_sum_le` · `ThmS/FD/Under:TS.u_Qc_anti, TS.under_ratio_crude, TS.under_ratio_crude', TS.under_ratio_good, TS.under_ratio_signal` · `ThmS/FD/UnderMass:TS.under_mass_le` · `ThmS/Integrate:TS.PD.exceptional_noiseData_iff, TS.PD.expectation_bound, TS.PD.lintegral_le_good, TS.PD.lossExact_le_Zi, TS.PD.lossIncl_le_Ziv`<br>**g17** `ThmS/FD/Main:TS.Zi_expect, TS.Ziv_expect`<br>**g7** `Dist/LemmaX/Constants:LX.Setting.suppF_mem_Omega` · `Dist/LemmaX/NoiseAux2:LX.Setting.omega_card, LX.Setting.pret_eq, LX.Setting.retained_eq` · `Dist/LemmaX/P1:LX.lemDenRho` · `Dist/LemmaX/SizeAux:LX.card_le_capK_of_mem, LX.pret_eq_of_nonconst, LX.retained_eq_univ_of_nonconst, LX.sum_Omega_filter_card`<br>**g8** `Dist/LemmaX/Core:LX.Setting.omega_card, LX.Setting.pret_eq, LX.Setting.retained_eq, LX.Setting.suppF_mem_Omega, LX.lemDenRho` · `Dist/LemmaX/Retained:LX.card_le_capK_of_mem, LX.pret_eq_of_nonconst, LX.retained_eq_univ_of_nonconst, LX.sum_Omega_filter_card`<br>**g12** `ThmS/FD/Assembly:TS.postProb_split_msharp` · `ThmS/FD/OnGood:TS.fd_Qc_eq`<br>**g15** `ThmS/FD/OnGood:TS.Qc_eq` · `ThmS/FD/Super:TS.fd_Qc_eq`<br>**g18** `ThmS/FD/Main:TS.Z_expect` |
+| `suppF` | 27 | 1 | 1, 2 | K | **g4** `Dist/LemmaX:LX.postProb_bad_le, LX.supSize_eq_card, lemmaX` · `Dist/LemmaX/Far:LX.far_det` · `Dist/LemmaX/FarAux:LX.Setting.far_cond1, LX.Setting.far_cond2, LX.Setting.supp_M0` · `Dist/LemmaX/Moment:LX.An_le, LX.BF_nonneg, LX.BF_pointwise, LX.F2ev, LX.Hfun, LX.Hfun_measurable, LX.Hfun_rpow, LX.const_le, LX.final_bound, LX.kap, LX.layer_sum, LX.layer_total, LX.lintegral_Hfun, LX.mid_prob, LX.rho_le, LX.tau_sum` · `Dist/LemmaX/Noise:LX.NoiseCons, LX.noise_E3` · `Dist/LemmaX/NoiseAux2:LX.muVec_mem` · `Dist/LemmaX/P1Aux:LX.Qc_le_den, LX.muVec_eq_theta` · `Dist/LemmaX/SizeAux:LX.prior_tail_le` · `Dist/LemmaX/SizeTail:LX.sizeTail_det`<br>**g6** `ThmS/Design:TS.PD.S0_eq_suppF` · `ThmS/FD/Assembly:TS.Zi_pointwise, TS.a_sum_Jsamp, TS.a_superset_le, TS.a_under_le, TS.signal_kappa` · `ThmS/FD/Chi:TS.NS_eq, TS.chiJ_eq` · `ThmS/FD/Defs:TS.BM, TS.FDClass, TS.Jsamp, TS.Zi` · `ThmS/FD/Frame:TS.NS, TS.VS, TS.chiJ` · `ThmS/FD/Good:TS.good_bad_le` · `ThmS/FD/GoodDefs:TS.G3, TS.G4` · `ThmS/FD/GoodG34:TS.g3_bad_le, TS.g4_bad_le` · `ThmS/FD/OnGood:TS.onGood_b, TS.onGood_c, TS.resid_eq` · `ThmS/FD/SizeDen:TS.den_sign` · `ThmS/FD/SizeTail:TS.S0_mem_Omega, TS.prior_tail_gen, TS.prior_tail_msharp, TS.sizeTail_general, TS.sizeTail_msharp` · `ThmS/FD/Super:TS.fd_projdiff_yc, TS.superset_ratio, TS.superset_sum_le, TS.ups` · `ThmS/FD/SuperExp:TS.ups_expect` · `ThmS/FD/Under:TS.signal_lower, TS.u_pd_le, TS.under_ratio_crude, TS.under_ratio_crude', TS.under_ratio_good, TS.under_ratio_signal` · `ThmS/FD/UnderMass:TS.under_mass_le`<br>**g7** `Dist/LemmaX/Constants:LX.Setting, LX.Setting.suppF_mem_Omega` · `Dist/LemmaX/P1:LX.lemDenRho`<br>**g8** `Dist/LemmaX/Core:LX.Setting, LX.Setting.suppF_mem_Omega, LX.lemDenRho`<br>**g12** `ThmS/FD/Assembly:TS.postProb_split_msharp` · `ThmS/FD/OnGood:TS.fd_proj_mu`<br>**g15** `ThmS/FD/Assembly:TS.Ziv_pointwise` · `ThmS/FD/OnGood:TS.proj_mu` · `ThmS/FD/Super:TS.fd_proj_mu` |
+| `badX` | 31 | 4 | 1 | K | **g4** `Dist/Dist1:D1.not_size_of_not_badX, dist1_good` · `Dist/Dist1/Meas:D1.meas_badX, D1.meas_postProb_badX` · `Dist/Dist1/Pointwise:D1.dH_sq_good` · `Dist/LemmaX:LX.lemmaX_setting, LX.postProb_bad_le, lemmaX` · `Dist/LemmaX/Good:LX.good_cond, LX.good_notbad` |
+
+### Dist/LemmaX/DenAux.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `LX.lintegral_ig_gauss` | 22 | 59 | 1, 2 | A · branch | **g6** `ThmS/FD/SizeDen:TS.den_win`<br>**g7** `Dist/LemmaX/DenAux:LX.den_analytic`<br>**g8** `Dist/LemmaX/Core:LX.den_analytic` |
+
+### Dist/LemmaX/Ell.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `LX.ell_nonneg` | 18 | 9 | 1, 2 | K | **g4** `Dist/LemmaX/Moment:LX.BF_nonneg, LX.mid_det`<br>**g6** `ThmS/FD/Frame:TS.postProb_le_sum_lr, TS.postProb_mono, TS.postProb_union_le, TS.sum_ell_pos` |
+| `LX.ell_ratio_eq` | 29 | 24 | 1, 2 | K | **g4** `Dist/LemmaX/Moment:LX.BF_pointwise`<br>**g6** `ThmS/FD/Frame:TS.lr_eq` |
+
+### Dist/LemmaX/Far.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `LX.far_det` | 22 | 186 | 1 | A · branch | **g4** `Dist/LemmaX:LX.postProb_bad_le` |
+
+### Dist/LemmaX/FarAux.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `LX.Msmooth_mulVec_one` | 18 | 9 | 1 | A · branch | **g4** `Dist/LemmaX/FarAux:LX.eC_dot_oneSub` |
+| `LX.sym_dot` | 28 | 3 | 1 | A · branch | **g4** `Dist/LemmaX/FarAux:LX.Qc_ge_far, LX.eC_dot_oneSub` |
+| `LX.eC_dot_oneSub` | 33 | 14 | 1 | A · branch | **g4** `Dist/LemmaX/FarAux:LX.Qc_ge_far` |
+| `LX.Qc_ge_far` | 49 | 32 | 1 | A · branch | **g4** `Dist/LemmaX/Far:LX.far_det` |
+| `LX.far_gap` | 84 | 28 | 1 | A · branch | **g4** `Dist/LemmaX/Far:LX.far_det` |
+| `LX.log_one_add_ge` | 114 | 7 | 1 | A · branch | **g4** `Dist/LemmaX/FarAux:LX.gain_arith` |
+| `LX.gain_arith` | 123 | 40 | 1 | A · branch | **g4** `Dist/LemmaX/Far:LX.far_det` |
+| `LX.sum_Omega_card` | 166 | 28 | 1 | A · branch | **g4** `Dist/LemmaX/FarAux:LX.sum_modelPrior_Omega` |
+| `LX.sum_modelPrior_Omega` | 196 | 16 | 1 | A · branch | **g4** `Dist/LemmaX/Far:LX.far_det` |
+| `LX.far_arith` | 214 | 27 | 1 | A · branch | **g4** `Dist/LemmaX/Far:LX.far_det` |
+| `LX.Setting.supp_M0` | 246 | 5 | 1 | A · branch | **g4** `Dist/LemmaX/FarAux:LX.Setting.far_cond1` |
+| `LX.Setting.far_cond1` | 252 | 7 | 1 | A · branch | **g4** `Dist/LemmaX/Far:LX.far_det` |
+| `LX.Setting.far_cond2` | 260 | 19 | 1 | A · branch | **g4** `Dist/LemmaX/Far:LX.far_det` |
+
+### Dist/LemmaX/GaussDens.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `LX.stdGaussPi_eq_withDensity` | 15 | 37 | 1, 2 | K | **g4** `Dist/LemmaX/GaussDens:LX.lintegral_stdGaussPi`<br>**g2** `Cor2G/Part2/FGStepRep:Cor2G.FGS.gauss_shift_le, Cor2G.FGS.refLaw_eq` |
+| `LX.prod_gaussPDF` | 53 | 21 | 1, 2 | K | **g4** `Dist/LemmaX/GaussDens:LX.lintegral_stdGaussPi`<br>**g2** `Cor2G/Part2/FGStepRep:Cor2G.FGS.gauss_shift_le, Cor2G.FGS.refLaw_eq` |
+| `LX.lintegral_stdGaussPi` | 76 | 8 | 1, 2 | K | **g4** `Dist/LemmaX/NumAux:LX.lintegral_num_model` |
+
+### Dist/LemmaX/Good.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `LX.Msmooth_mulVec_eq` | 32 | 5 | 1 | A · branch | **g4** `Dist/LemmaX/Good:LX.fit_eq` |
+| `LX.Msmooth_sq_le` | 39 | 7 | 1 | A · branch | **g4** `Dist/LemmaX/Good:LX.good_center` |
+| `LX.Msmooth_dot_le_proj` | 48 | 5 | 1 | A · branch | **g4** `Dist/LemmaX/Good:LX.good_Qc_sub, LX.good_center` |
+| `LX.dot_sub_le` | 54 | 7 | 1 | A · branch | **g4** `Dist/LemmaX/Good:LX.dot_add_le, LX.good_center` |
+| `LX.sy_nonneg'` | 68 | 1 | 1 | A · branch | **g4** `Dist/LemmaX/Good:LX.sy_pos_of` |
+| `LX.sy_pos_of` | 70 | 7 | 1 | A · branch | **g4** `Dist/LemmaX/Good:LX.good_center` |
+| `LX.ystd_eq` | 78 | 4 | 1 | A · branch | **g4** `Dist/LemmaX/Good:LX.fit_eq` |
+| `LX.fit_eq` | 83 | 6 | 1 | A · branch | **g4** `Dist/LemmaX/Good:LX.good_center` |
+| `LX.good_center` | 91 | 41 | 1 | A · branch | **g4** `Dist/LemmaX/Good:LX.good_notbad` |
+| `LX.dot_M_comm` | 135 | 7 | 1 | A · branch | **g4** `Dist/LemmaX/Good:LX.Qscore_add` |
+| `LX.Qscore_add` | 144 | 7 | 1 | A · branch | **g4** `Dist/LemmaX/Good:LX.good_Qc_sub` |
+| `LX.sum_mulVec_centred` | 152 | 6 | 1 | A · branch | **g4** `Dist/LemmaX/Good:LX.good_Qc_sub` |
+| `LX.eC_dot_centred` | 159 | 5 | 1 | A · branch | **g4** `Dist/LemmaX/Good:LX.good_Qc_sub` |
+| `LX.Par.CP_pos'` | 165 | 2 | 1 | A · branch | **g4** `Dist/LemmaX/Good:LX.Par.CQ_nonneg, LX.good_notbad` |
+| `LX.Par.Cx_pos'` | 168 | 2 | 1 | A · branch | **g4** `Dist/LemmaX/Good:LX.good_Qc_sub` |
+| `LX.Par.CQ_nonneg` | 171 | 4 | 1 | A · branch | **g4** `Dist/LemmaX/Good:LX.Cv_ge, LX.Cv_sigma_le, LX.good_scale` |
+| `LX.Lpop_nonneg` | 177 | 3 | 1 | A · branch | **g4** `Dist/LemmaX/Good:LX.good_Qc_sub` |
+| `LX.good_Qc_sub` | 182 | 52 | 1 | A · branch | **g4** `Dist/LemmaX/Good:LX.good_scale` |
+| `LX.good_scale` | 238 | 50 | 1 | A · branch | **g4** `Dist/LemmaX/Good:LX.good_v` |
+| `LX.Cv_sigma_le` | 291 | 26 | 1 | A · branch | **g4** `Dist/LemmaX/Good:LX.good_v` |
+| `LX.Cv_ge` | 318 | 5 | 1 | A · branch | **g4** `Dist/LemmaX/Good:LX.good_v` |
+| `LX.good_v` | 325 | 92 | 1 | A · branch | **g4** `Dist/LemmaX/Good:LX.good_notbad` |
+| `LX.dot_add_le` | 419 | 4 | 1 | A · branch | **g4** `Dist/LemmaX/Good:LX.good_notbad` |
+| `LX.card_le_five` | 425 | 23 | 1 | A · branch | **g4** `Dist/LemmaX/Good:LX.good_notbad` |
+| `LX.good_notbad` | 450 | 72 | 1 | A · branch | **g4** `Dist/LemmaX/Good:LX.good_cond` |
+| `LX.meas_igDens'` | 523 | 7 | 1 | A · branch | **g4** `Dist/LemmaX/Good:LX.good_cond` |
+| `LX.good_cond` | 534 | 79 | 1 | A · branch | **g4** `Dist/LemmaX:LX.postProb_bad_le` |
+
+### Dist/LemmaX/ModelMass.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `LX.modelMass` | 22 | 2 | 1, 2 | K | **g4** `Dist/LemmaX:LX.modelMass_model_event, LX.modelMass_mono, LX.postProb_bad_le, LX.postProb_le_of_slices` · `Dist/LemmaX/Good:LX.good_cond` · `Dist/LemmaX/P1:LX.post_model_eq`<br>**g7** `Dist/LemmaX/CondLaw:LX.postNum_eq_sum`<br>**g8** `Dist/LemmaX/ModelMass:LX.postNum_eq_sum`<br>**g5** `ThmM/PartI:ThmM.postProb_hellinger_le_split` · `ThmM/PostP:ThmM.postProb_slice_hellinger_le` |
+| `LX.postNum_eq_sum` | 25 | 2 | 1, 2 | K | **g4** `Dist/LemmaX:LX.postNum_le_univ, LX.postProb_le_of_slices` · `Dist/LemmaX/P1:LX.post_model_eq`<br>**g5** `ThmM/PartI:ThmM.postProb_hellinger_le_split` · `ThmM/PostP:ThmM.postProb_slice_hellinger_le` |
+
+### Dist/LemmaX/Moment.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `LX.An` | 22 | 1 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.An_le, LX.F2ev, LX.final_bound, LX.mid_det, LX.mid_prob` |
+| `LX.Vsum` | 25 | 3 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.F2ev, LX.Vsum_eq, LX.mid_det, LX.mid_prob` |
+| `LX.F2ev` | 30 | 3 | 1 | A · branch | **g4** `Dist/LemmaX:LX.lemmaX_setting, LX.postProb_bad_le` · `Dist/LemmaX/Moment:LX.mid_prob` |
+| `LX.wPrior_pow_le` | 34 | 14 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.ell_le_of_subset` |
+| `LX.ell_le_of_subset` | 50 | 68 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.mid_det` |
+| `LX.Vsum_eq` | 124 | 13 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.mid_det` |
+| `LX.mid_det` | 142 | 125 | 1 | A · branch | **g4** `Dist/LemmaX:LX.postProb_bad_le` |
+| `LX.dot2_add_le` | 271 | 7 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.lemV_upper` |
+| `LX.dot2_add_ge` | 279 | 7 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.lemV_upper` |
+| `LX.lemV_upper` | 289 | 59 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.BF_pointwise` |
+| `LX.Dp` | 355 | 2 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.BF_pointwise, LX.Dp_psd, LX.Dp_symm, LX.Hfun, LX.Hfun_measurable, LX.Hfun_rpow, LX.dot_Dp, LX.lintegral_Hfun, LX.lintegral_exp_Dp, LX.proj_sub_Dp_psd` |
+| `LX.Dp_symm` | 358 | 4 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.Dp_psd` |
+| `LX.dot_Dp` | 363 | 4 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.BF_pointwise, LX.Dp_psd` |
+| `LX.Dp_psd` | 368 | 9 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.lintegral_exp_Dp` |
+| `LX.proj_sub_Dp_psd` | 378 | 9 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.lintegral_exp_Dp` |
+| `LX.lintegral_exp_Dp` | 389 | 13 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.lintegral_Hfun` |
+| `LX.McSmooth_one_vec` | 404 | 6 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.quad_eC_Mc` |
+| `LX.quad_eC_Mc` | 411 | 13 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.BF_pointwise` |
+| `LX.rho_le` | 427 | 22 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.BF_pointwise` |
+| `LX.BF_pointwise` | 453 | 96 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.mid_prob` |
+| `LX.real_rpow_add_le` | 554 | 5 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.rpow_sum_le_sum_rpow'` |
+| `LX.rpow_sum_le_sum_rpow'` | 561 | 15 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.mid_prob` |
+| `LX.sum_rpow_le_card_mul` | 579 | 31 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.layer_sum` |
+| `LX.rpow_pow_eq` | 612 | 2 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.An_le, LX.layer_sum, LX.layer_total, LX.tau_sum` |
+| `LX.prior_part` | 616 | 28 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.layer_sum` |
+| `LX.lam_pos` | 645 | 2 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.l_bounds, LX.layer_sum, LX.mid_prob` |
+| `LX.lam_le_one` | 648 | 3 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.layer_sum, LX.mid_prob` |
+| `LX.layer_exp_identity` | 652 | 3 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.layer_sum` |
+| `LX.layer_sum` | 657 | 107 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.layer_total` |
+| `LX.kap` | 772 | 3 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.Hfun, LX.Hfun_measurable, LX.Hfun_rpow, LX.kap_nonneg, LX.layer_total, LX.lintegral_Hfun, LX.mid_prob` |
+| `LX.kap_nonneg` | 776 | 2 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.Hfun_nonneg, LX.Hfun_rpow, LX.lintegral_Hfun, LX.mid_prob` |
+| `LX.Hfun` | 780 | 4 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.Hfun_measurable, LX.Hfun_nonneg, LX.Hfun_rpow, LX.lintegral_Hfun, LX.mid_prob` |
+| `LX.Hfun_nonneg` | 785 | 3 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.mid_prob` |
+| `LX.one_add_eps3_pos` | 789 | 10 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.l_bounds` |
+| `LX.l_bounds` | 801 | 14 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.lintegral_Hfun` |
+| `LX.Hfun_rpow` | 816 | 12 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.lintegral_Hfun` |
+| `LX.B_nonneg` | 830 | 1 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.lintegral_Hfun` |
+| `LX.lintegral_Hfun` | 832 | 47 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.mid_prob` |
+| `LX.layer_total` | 882 | 45 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.mid_prob` |
+| `LX.geom_tail` | 928 | 11 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.tau_sum` |
+| `LX.tau_sum` | 941 | 97 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.mid_prob` |
+| `LX.An_le` | 1043 | 48 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.final_bound` |
+| `LX.const_le` | 1093 | 32 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.final_bound` |
+| `LX.final_bound` | 1126 | 22 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.mid_prob` |
+| `LX.Hfun_measurable` | 1149 | 7 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.mid_prob` |
+| `LX.sy_nonneg_M` | 1157 | 1 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.BF_nonneg` |
+| `LX.BF_nonneg` | 1159 | 12 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.mid_prob` |
+| `LX.mid_prob` | 1176 | 144 | 1 | A · branch | **g4** `Dist/LemmaX:LX.lemmaX_setting` |
+
+### Dist/LemmaX/Noise.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `LX.NoiseEv`<br>Fields `N1`, `N2`, `N3` | 26 | 8 | 1 | A · branch | **g4** `Dist/LemmaX:LX.lemmaX_setting, LX.postProb_bad_le` · `Dist/LemmaX/Far:LX.far_det` · `Dist/LemmaX/Good:LX.good_Qc_sub, LX.good_center, LX.good_cond, LX.good_notbad, LX.good_scale, LX.good_v` · `Dist/LemmaX/Moment:LX.BF_nonneg, LX.BF_pointwise, LX.mid_prob` · `Dist/LemmaX/Noise:LX.noise_E1, LX.noise_E2, LX.noise_E3, LX.noise_E4, LX.noise_consequences, LX.noise_prob` · `Dist/LemmaX/SizeTail:LX.sizeTail_det` |
+| `LX.noise_prob` | 38 | 114 | 1 | A · branch | **g4** `Dist/LemmaX:LX.lemmaX_setting` |
+| `LX.NoiseCons`<br>Fields `E1`, `E2`, `E3`, `E4` | 162 | 10 | 1 | A · branch | **g4** `Dist/LemmaX:LX.postProb_bad_le` · `Dist/LemmaX/Far:LX.far_det` · `Dist/LemmaX/Good:LX.good_Qc_sub, LX.good_center, LX.good_cond, LX.good_notbad, LX.good_scale, LX.good_v, LX.sy_pos_of` · `Dist/LemmaX/Moment:LX.BF_nonneg, LX.BF_pointwise` · `Dist/LemmaX/Noise:LX.noise_consequences` · `Dist/LemmaX/SizeTail:LX.sizeTail_det` |
+| `LX.Setting.nbounds` | 178 | 4 | 1 | A · branch | **g4** `Dist/LemmaX/Far:LX.far_det` · `Dist/LemmaX/Moment:LX.l_bounds, LX.one_add_eps3_pos` · `Dist/LemmaX/Noise:LX.noise_E2, LX.noise_E3` · `Dist/LemmaX/SizeTail:LX.sizeTail_det` |
+| `LX.abs_div_sub_one_le` | 183 | 12 | 1 | A · branch | **g4** `Dist/LemmaX/Noise:LX.noise_E1` |
+| `LX.noise_E1` | 196 | 7 | 1 | A · branch | **g4** `Dist/LemmaX/Noise:LX.noise_E2, LX.noise_E3, LX.noise_consequences` |
+| `LX.noise_E2` | 205 | 83 | 1 | A · branch | **g4** `Dist/LemmaX/Noise:LX.noise_consequences` |
+| `LX.noise_E3` | 293 | 67 | 1 | A · branch | **g4** `Dist/LemmaX/Noise:LX.noise_consequences` |
+| `LX.noise_E4` | 362 | 56 | 1 | A · branch | **g4** `Dist/LemmaX/Noise:LX.noise_consequences` |
+| `LX.noise_consequences` | 423 | 4 | 1 | A · branch | **g4** `Dist/LemmaX:LX.lemmaX_setting` · `Dist/LemmaX/Moment:LX.BF_nonneg, LX.BF_pointwise` |
+
+### Dist/LemmaX/NoiseAux.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `LX.eC_dot_eq` | 22 | 11 | 1, 2 | K | **g4** `Dist/LemmaX/NoiseAux:LX.tail_N1` · `Dist/LemmaX/NumAux:LX.lintegral_num_model` |
+| `LX.tail_N1` | 35 | 34 | 1, 2 | K | **g4** `Dist/LemmaX/Noise:LX.noise_prob`<br>**g6** `ThmS/FD/GoodG12:TS.g1_bad_le` · `ThmS/FD/SizeScale:TS.SG_bad_le` |
+| `LX.choose_mul_exp_le` | 71 | 11 | 1, 2 | K | **g4** `Dist/LemmaX/NoiseAux:LX.sum_card_le` |
+| `LX.sum_card_le` | 83 | 32 | 1, 2 | K | **g4** `Dist/LemmaX/Noise:LX.noise_prob`<br>**g6** `ThmS/FD/GoodG12:TS.union_chi_le` |
+
+### Dist/LemmaX/NoiseAux2.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `LX.Aof_noiseData` | 19 | 2 | 1, 2 | K | **g4** `Dist/LemmaX/FarAux:LX.Qc_ge_far` · `Dist/LemmaX/Good:LX.good_Qc_sub` · `Dist/LemmaX/Noise:LX.noise_E3`<br>**g6** `ThmS/FD/SizeDen:TS.den_sign` · `ThmS/FD/SizeTail:TS.sizeTail_general` |
+| `LX.ssd_pos_of_nonconst` | 23 | 12 | 1, 2 | K | **g4** `Dist/LemmaX/NoiseAux2:LX.muVec_mem` · `Dist/LemmaX/P1Aux:LX.muVec_eq_theta`<br>**g6** `ThmS/FD/Frame:TS.ell_pos, TS.lr_eq, TS.one_sub_postModel, TS.postProb_le_sum_lr, TS.postProb_mono, TS.postProb_union_le` · `ThmS/FD/Super:TS.fd_bsc_pos` · `ThmS/FD/Under:TS.u_mu_eq` |
+| `LX.sum_Xstd` | 37 | 8 | 1, 2 | K | **g4** `Dist/LemmaX/NoiseAux2:LX.Aof_col_sum`<br>**g6** `ThmS/FD/Chi:TS.PT_eC` |
+| `LX.colProj_one` | 47 | 12 | 1, 2 | K | **g4** `Dist/LemmaX/NoiseAux2:LX.colProj_eC` |
+| `LX.colProj_eC` | 61 | 5 | 1, 2 | K | **g6** `ThmS/FD/Chi:TS.PT_eC`<br>**g7** `Dist/LemmaX/NoiseAux2:LX.projSq_eC`<br>**g8** `Dist/LemmaX/Core:LX.projSq_eC` |
+| `LX.Aof_col_sum` | 68 | 2 | 1, 2 | K | **g4** `Dist/LemmaX/FarAux:LX.Qc_ge_far, LX.eC_dot_oneSub` · `Dist/LemmaX/Good:LX.good_Qc_sub, LX.good_center` · `Dist/LemmaX/Moment:LX.BF_pointwise` · `Dist/LemmaX/Noise:LX.noise_E3` · `Dist/LemmaX/NumAux:LX.lintegral_num_model` |
+| `LX.muVec_sum` | 72 | 14 | 1, 2 | K | **g4** `Dist/LemmaX/FarAux:LX.eC_dot_oneSub` · `Dist/LemmaX/Good:LX.good_Qc_sub` · `Dist/LemmaX/Noise:LX.noise_E2` · `Dist/LemmaX/NumAux:LX.lintegral_num_model`<br>**g6** `ThmS/FD/SizeScale:TS.sy_sq_eq` |
+| `LX.muVec_mem` | 88 | 21 | 1, 2 | K | **g4** `Dist/LemmaX/Noise:LX.noise_E3`<br>**g12** `ThmS/FD/OnGood:TS.fd_proj_mu`<br>**g15** `ThmS/FD/OnGood:TS.proj_mu` · `ThmS/FD/Super:TS.fd_proj_mu` |
+
+### Dist/LemmaX/NumAux.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `LX.U_vec` | 26 | 8 | 1, 2 | K | **g4** `Dist/LemmaX/NumAux:LX.lintegral_num_model` |
+| `LX.U_mat` | 35 | 11 | 1, 2 | K | **g4** `Dist/LemmaX/NumAux:LX.lintegral_num_model` |
+| `LX.gram_contrast` | 47 | 5 | 1, 2 | K | **g4** `Dist/LemmaX/NumAux:LX.Qscore_contrast, LX.lintegral_num_model` |
+| `LX.Qscore_contrast` | 53 | 9 | 1, 2 | K | **g4** `Dist/LemmaX/NumAux:LX.lintegral_num_model` |
+| `LX.eC_eq_U` | 65 | 9 | 1, 2 | K | **g4** `Dist/LemmaX/NumAux:LX.lintegral_num_model` |
+| `LX.measurable_mgen` | 75 | 5 | 1, 2 | K | **g4** `Dist/LemmaX/NumAux:LX.lintegral_num_model` |
+| `LX.lintegral_num_model` | 82 | 66 | 1, 2 | K | **g4** `Dist/LemmaX/P1:LX.Nm_measurable, LX.lemNum` |
+
+### Dist/LemmaX/P1.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `LX.ell` | 28 | 3 | 1, 2 | K | **g4** `Dist/LemmaX/Far:LX.far_det` · `Dist/LemmaX/Moment:LX.BF_nonneg, LX.BF_pointwise, LX.Vsum, LX.Vsum_eq, LX.ell_le_of_subset, LX.mid_det, LX.mid_prob` · `Dist/LemmaX/P1:LX.post_model_eq, LX.thmTa`<br>**g6** `ThmS/FD/Frame:TS.ell_pos, TS.ell_pos_of_mem, TS.lr, TS.postProb_le_sum_lr, TS.sum_ell_pos`<br>**g7** `Dist/LemmaX/Moment:LX.ell_nonneg, LX.ell_ratio_eq`<br>**g8** `Dist/LemmaX/Ell:LX.ell_nonneg, LX.ell_ratio_eq` |
+| `LX.cmarg` | 33 | 3 | 1, 2 | K | **g4** `Dist/LemmaX/P1:LX.Nm_measurable, LX.lemNum, LX.mcB, LX.thmTa`<br>**g6** `ThmS/FD/SizeDen:TS.den_sign, TS.den_win` · `ThmS/FD/SizeTail:TS.sizeTail_general`<br>**g7** `Dist/LemmaX/P1:LX.lemDenRho`<br>**g8** `Dist/LemmaX/Core:LX.lemDenRho` |
+| `LX.mcB` | 38 | 2 | 1, 2 | K | **g4** `Dist/LemmaX/P1:LX.Nm, LX.Nm_measurable, LX.lemNum, LX.thmTa` · `Dist/LemmaX/SizeTail:LX.sizeTail_det`<br>**g6** `ThmS/FD/SizeDen:TS.den_sign` · `ThmS/FD/SizeTail:TS.sizeTail_general`<br>**g7** `Dist/LemmaX/P1:LX.lemDenRho`<br>**g8** `Dist/LemmaX/Core:LX.lemDenRho` |
+| `LX.Bev` | 42 | 1 | 1, 2 | K | **g4** `Dist/LemmaX/P1:LX.thmTa` · `Dist/LemmaX/SizeTail:LX.sizeTail_det`<br>**g6** `ThmS/FD/SizeScale:TS.SG_imp` |
+| `LX.post_model_eq` | 48 | 56 | 1, 2 | K | **g4** `Dist/LemmaX/Far:LX.far_det` · `Dist/LemmaX/Moment:LX.mid_det` · `Dist/LemmaX/P1:LX.thmTa`<br>**g6** `ThmS/FD/Frame:TS.one_sub_postModel, TS.postProb_le_sum_lr, TS.postProb_mono, TS.postProb_union_le` |
+| `LX.thmTa` | 109 | 94 | 1, 2 | K | **g4** `Dist/LemmaX/SizeTail:LX.sizeTail_det`<br>**g6** `ThmS/FD/SizeTail:TS.sizeTail_general` |
+| `LX.Nm` | 209 | 2 | 1, 2 | K | **g4** `Dist/LemmaX/P1:LX.Nm_measurable, LX.lemNum` · `Dist/LemmaX/SizeTail:LX.F1_prob, LX.F1ev, LX.sizeTail_det`<br>**g6** `ThmS/FD/SizeTail:TS.sizeTail_general` |
+| `LX.lemNum` | 216 | 44 | 1, 2 | K | **g4** `Dist/LemmaX/SizeTail:LX.F1_prob`<br>**g6** `ThmS/FD/SizeTail:TS.sizeTail_general` |
+| `LX.Nm_measurable` | 263 | 41 | 1, 2 | A · branch | **g4** `Dist/LemmaX/SizeTail:LX.F1_prob`<br>**g6** `ThmS/FD/SizeTail:TS.sizeTail_general` |
+
+### Dist/LemmaX/P1Aux.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `LX.twoB_Qc` | 16 | 3 | 1, 2 | K | **g4** `Dist/LemmaX/P1Aux:LX.rpow_scale` |
+| `LX.rpow_scale` | 21 | 9 | 1, 2 | K | **g4** `Dist/LemmaX/P1:LX.post_model_eq` |
+| `LX.card_le_pret_of_mem` | 32 | 5 | 1, 2 | K | **g4** `Dist/LemmaX/P1Aux:LX.modelPrior_pos_of_mem` |
+| `LX.modelPrior_pos_of_mem` | 39 | 6 | 1, 2 | K | **g4** `Dist/LemmaX/Far:LX.far_det` · `Dist/LemmaX/Moment:LX.BF_pointwise, LX.mid_det` · `Dist/LemmaX/P1:LX.thmTa` · `Dist/LemmaX/SizeTail:LX.sizeTail_det`<br>**g6** `ThmS/FD/Frame:TS.ell_pos_of_mem` · `ThmS/FD/SizeTail:TS.sizeTail_general, TS.sizeTail_msharp` |
+| `LX.muVec_eq_theta` | 47 | 21 | 1, 2 | K | **g4** `Dist/LemmaX/Moment:LX.BF_pointwise, LX.rho_le` · `Dist/LemmaX/P1Aux:LX.Qc_le_den`<br>**g6** `ThmS/FD/SizeDen:TS.den_sign` |
+| `LX.Qc_le_den` | 70 | 28 | 1, 2 | A · branch | **g4** `Dist/LemmaX/Far:LX.far_det`<br>**g6** `ThmS/FD/SizeDen:TS.den_sign`<br>**g7** `Dist/LemmaX/P1:LX.lemDenRho`<br>**g8** `Dist/LemmaX/Core:LX.lemDenRho` |
+
+### Dist/LemmaX/Retained.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `LX.retained_eq_univ_of_nonconst` | 18 | 6 | 1, 2 | K | **g4** `Dist/LemmaX/FarAux:LX.sum_Omega_card`<br>**g6** `ThmS/FD/SizeTail:TS.S0_mem_Omega`<br>**g7** `Dist/LemmaX/SizeAux:LX.pret_eq_of_nonconst, LX.sum_Omega_filter_card`<br>**g8** `Dist/LemmaX/Retained:LX.pret_eq_of_nonconst, LX.sum_Omega_filter_card` |
+| `LX.pret_eq_of_nonconst` | 25 | 3 | 1, 2 | K | **g4** `Dist/LemmaX/FarAux:LX.sum_Omega_card, LX.sum_modelPrior_Omega` · `Dist/LemmaX/SizeAux:LX.prior_tail_le`<br>**g6** `ThmS/FD/Frame:TS.modelPrior_noiseData` · `ThmS/FD/SizeTail:TS.S0_mem_Omega, TS.prior_tail_gen`<br>**g7** `Dist/LemmaX/SizeAux:LX.card_le_capK_of_mem, LX.sum_Omega_filter_card`<br>**g8** `Dist/LemmaX/Retained:LX.card_le_capK_of_mem, LX.sum_Omega_filter_card` |
+| `LX.card_le_capK_of_mem` | 29 | 8 | 1, 2 | A · branch | **g4** `Dist/LemmaX/SizeTail:LX.sizeTail_det`<br>**g6** `ThmS/FD/SizeTail:TS.prior_tail_msharp` |
+| `LX.sum_Omega_filter_card` | 39 | 30 | 1, 2 | K | **g4** `Dist/LemmaX/SizeAux:LX.prior_tail_le`<br>**g6** `ThmS/FD/SizeTail:TS.prior_tail_gen` |
+
+### Dist/LemmaX/SizeAux.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `LX.prior_tail_le` | 23 | 44 | 1 | A · branch | **g4** `Dist/LemmaX/SizeTail:LX.sizeTail_det` |
+| `LX.DS_le_pow` | 69 | 3 | 1 | A · branch | **g4** `Dist/LemmaX/Far:LX.far_det` · `Dist/LemmaX/SizeTail:LX.sizeTail_det` |
+| `LX.lam_bound` | 75 | 28 | 1 | A · branch | **g4** `Dist/LemmaX/SizeTail:LX.sizeTail_det` |
+| `LX.tail_arith` | 108 | 78 | 1 | A · branch | **g4** `Dist/LemmaX/SizeTail:LX.sizeTail_det` |
+
+### Dist/LemmaX/SizeTail.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `LX.F1ev` | 23 | 4 | 1 | A · branch | **g4** `Dist/LemmaX:LX.lemmaX_setting, LX.postProb_bad_le` · `Dist/LemmaX/SizeTail:LX.F1_prob, LX.sizeTail_det` |
+| `LX.F1_prob` | 30 | 42 | 1 | A · branch | **g4** `Dist/LemmaX:LX.lemmaX_setting` |
+| `LX.sizeTail_det` | 75 | 147 | 1 | A · branch | **g4** `Dist/LemmaX:LX.postProb_bad_le` |
+
+### LinAlg/Proj.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `colProj_colSub_trace` | 180 | 4 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.lintegral_exp_Dp` |
+
+### LinAlg/SpectralCore.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `Hmat` | 34 | 1 | 1, 2 | K | **g4** `Dist/LemmaX/CondLaw:LX.gauss_tail_generic, LX.quad_H_ge, LX.slabG_mul_likG_eq` · `Dist/LemmaX/NumAux:LX.Qscore_contrast, LX.lintegral_num_model` · `LinAlg/SpectralCore:Dfac, Hmat_inv_eq, J_eq_Qscore_add, K_one_eq, Msmooth, Qscore, posDef_Hmat, slabMean` · `LinAlg/SpectralDet:Dfac_eq_prod, det_Hmat_eq` · `Posterior/ClosedForm:lem_slab_lintegral`<br>**g2** `Cor2G/Part1/PostResid:Cor2G.P1PostResid.Hmat_quad, Cor2G.P1PostResid.chi_weight, Cor2G.P1PostResid.qF`<br>**g10** `LinAlg/SpectralCore:Msmooth_eq_resolvent` · `LinAlg/SpectralDet:Dfac_empty`<br>**g5** `ThmM/PostP:ThmM.Hmat_mulVec_slabMean, ThmM.KS_det_ne_zero, ThmM.KS_mulVec_div, ThmM.quad_Hmat_ge, ThmM.theta_lintegral_le` |
+| `Dfac` | 37 | 1 | 1, 2 | K | **g4** `Design/B2:DG, DG_of_Edes, ND, NDAvg` · `Design/BR:DesConclusions` · `Dist/LemmaX/ContrastMarg:LX.inner_gen, LX.mgen` · `Dist/LemmaX/Moment:LX.BF_pointwise, LX.kap, LX.layer_sum, LX.layer_total` · `Dist/LemmaX/NumAux:LX.lintegral_num_model` · `LinAlg/SpectralDet:Dfac_eq_DW, Dfac_eq_prod, Dfac_ge_of_subset, Dfac_le_of_subset, Dfac_le_pow_card, Dfac_ratio_ge, Dfac_ratio_ge', Dfac_ratio_ge_lambdaMin, Dfac_ratio_le, Dset_insert_ge, Dset_insert_le, one_le_Dfac` · `Posterior/ClosedForm:DS, lem_slab_lintegral`<br>**g6** `ThmS/FD/Frame:TS.lr_eq` · `ThmS/FD/SizeDen:TS.den_sign` · `ThmS/FD/SizeTail:TS.sizeTail_general, TS.sizeTail_msharp` · `ThmS/FD/Super:TS.superset_ratio` · `ThmS/FD/Under:TS.u_pd_le`<br>**g2** `Cor2G/DetFacts:D2_det_ratio_ge, D2_det_ratio_le, DS_eq_Dfac_colSub` · `Cor2G/Part1/DistInst:Cor2G.P1Inst.DdF` · `Cor2G/Part1/Tools:Cor2G.lemE3_ii_consequences`<br>**g10** `LinAlg/SpectralDet:Dfac_empty, Dfac_ge_one_sub` |
+| `Qscore` | 40 | 2 | 1, 2 | K | **g4** `Dist/LemmaX/CondLaw:LX.gauss_tail_generic, LX.slabG_mul_likG_eq` · `Dist/LemmaX/Contrast:LX.Qc_eq_Qscore, LX.Qscore_smul` · `Dist/LemmaX/ContrastMarg:LX.inner_gen, LX.mgen` · `Dist/LemmaX/Good:LX.Qscore_add, LX.good_Qc_sub, LX.good_center` · `Dist/LemmaX/NumAux:LX.Qscore_contrast, LX.lintegral_num_model, LX.measurable_mgen` · `Dist/LemmaX/P1Aux:LX.Qc_le_den` · `LinAlg/SpectralCore:J_eq_Qscore_add, Qscore_antitone_cols, Qscore_eq_J_at_min, Qscore_eq_QcScore_one, Qscore_eq_dot, Qscore_ge_proj, Qscore_le_J, Qscore_nonneg` · `Posterior/ClosedForm:QS, lem_slab_lintegral`<br>**g2** `Cor2G/DetFacts:D10, QS_eq_Qscore_colSub` · `Cor2G/Part1/DistInst:Cor2G.P1Inst.QF` · `Cor2G/Part1/PostResid:Cor2G.P1PostResid.Qscore_smul, Cor2G.P1PostResid.chi_weight` · `Cor2G/Part1/SelResid:Cor2G.P1SelResid.Qscore_smul`<br>**g10** `LinAlg/SpectralCore:Qscore_ge_norm`<br>**g7** `Dist/LemmaX/NoiseAux:LX.Lpop, LX.oneSub_sq_le, LX.tail_N3` · `Dist/LemmaX/NoiseAux2:LX.Qscore_isEmpty`<br>**g8** `Dist/LemmaX/Core:LX.Lpop, LX.Qscore_isEmpty, LX.oneSub_sq_le, LX.tail_N3`<br>**g12** `ThmS/FD/OnGood:TS.fd_Qc_eq`<br>**g15** `ThmS/FD/OnGood:TS.Qc_eq` · `ThmS/FD/Super:TS.fd_Qc_eq` |
+| `Msmooth` | 44 | 1 | 1, 2 | K | **g4** `Dist/LemmaX/Far:LX.far_det` · `Dist/LemmaX/FarAux:LX.Msmooth_mulVec_one, LX.Qc_ge_far, LX.eC_dot_oneSub` · `Dist/LemmaX/Good:LX.Msmooth_dot_le_proj, LX.Msmooth_mulVec_eq, LX.Msmooth_sq_le, LX.Qscore_add, LX.dot_M_comm, LX.fit_eq, LX.good_Qc_sub, LX.good_center` · `Dist/LemmaX/Noise:LX.NoiseEv, LX.noise_prob` · `LinAlg/SpectralCore:McSmooth_one, Msmooth_ge_proj_of_gram, Msmooth_ge_proj_of_lambdaMin, Msmooth_le_proj, Msmooth_le_scaled_proj, Msmooth_posSemidef, Msmooth_symm, Qscore_eq_dot, one_sub_Msmooth_le_of_gram, one_sub_Msmooth_le_of_lambdaMin`<br>**g6** `ThmS/FD/Frame:TS.tS` · `ThmS/FD/Super:TS.fd_M_ge, TS.fd_M_le, TS.fd_tdiff` · `ThmS/FD/Under:TS.under_ratio_good`<br>**g2** `Cor2G/DetFacts:D10, D1_lower, D1_lower_loewner, D1_lower_of_gram, D1_upper, D1_upper_loewner, D5_lower, D5_upper, D5_upper_of_gram` · `Cor2G/Part1/DistInst:Cor2G.P1Inst.Msmooth_emptyCols, Cor2G.P1Inst.eMeF` · `Cor2G/Part1/SelInst:Cor2G.P1SelInst.D1Q_of, Cor2G.P1SelInst.D5_of`<br>**g10** `LinAlg/SpectralCore:Msmooth_eq_resolvent, Msmooth_mono_cols, one_sub_Msmooth_ge_inv, one_sub_Msmooth_ge_one_sub_proj`<br>**g7** `Dist/LemmaX/NoiseAux:LX.oneSub_apply, LX.oneSub_sq_le, LX.tail_N3` · `Dist/LemmaX/NoiseAux2:LX.Msmooth_isEmpty`<br>**g8** `Dist/LemmaX/Core:LX.Msmooth_isEmpty, LX.oneSub_apply, LX.oneSub_sq_le, LX.tail_N3` |
+| `penaltyC` | 47 | 1 | 1, 2 | A · shared | **g4** `LinAlg/SpectralCore:Hmat_inv_eq, Jc, Jc_eq, Jc_eq_QcScore_add, K_one_eq, McMin, McSmooth, posDef_K, posDef_penaltyC`<br>**g10** `LinAlg/SpectralCore:McSmooth_eq_ridge` |
+| `McSmooth` | 50 | 2 | 1, 2 | A · shared | **g4** `Dist/LemmaX/Moment:LX.Dp, LX.McSmooth_one_vec, LX.proj_sub_Dp_psd, LX.quad_eC_Mc` · `LinAlg/SpectralCore:McSmooth_le_proj, McSmooth_le_scaled_proj, McSmooth_one, McSmooth_posSemidef, McSmooth_symm, QcScore, dot_McSmooth, dot_McSmooth_le, dot_McSmooth_nonneg`<br>**g10** `LinAlg/SpectralCore:McSmooth_anti_c, McSmooth_eigenvalues, McSmooth_eq_ridge, McSmooth_mono_cols, McSmooth_mono_submatrix, one_sub_McSmooth_ge` |
+| `QcScore` | 54 | 2 | 1, 2 | A · shared | **g4** `Dist/LemmaX/Moment:LX.BF_pointwise, LX.dot_Dp, LX.lemV_upper` · `LinAlg/SpectralCore:Jc_eq_QcScore_add, QcScore_antitone_cols, QcScore_eq_Jc_min, QcScore_ge_proj, QcScore_ge_scaled, QcScore_le_Jc, QcScore_le_split, QcScore_le_submatrix, QcScore_mono_c, QcScore_nonneg, Qscore_eq_QcScore_one, dot_McSmooth, one_sub_Msmooth_le_of_gram` |
+| `Jc` | 58 | 2 | 1, 2 | A · shared | **g4** `Dist/LemmaX/Moment:LX.lemV_upper` · `LinAlg/SpectralCore:Jc_eq, Jc_eq_QcScore_add, Jc_nonneg, Jc_pad, QcScore_eq_Jc_min, QcScore_le_Jc` |
+| `Jc_eq` | 61 | 5 | 1, 2 | A · shared | **g4** `Dist/LemmaX/Moment:LX.lemV_upper` · `LinAlg/SpectralCore:J_eq_Qscore_add, Jc_nonneg, Jc_pad, QcScore_ge_scaled, QcScore_le_split, QcScore_mono_c, Qscore_eq_J_at_min, Qscore_le_J` |
+| `posDef_penaltyC` | 67 | 4 | 1, 2 | A · shared | **g4** `LinAlg/SpectralCore:posDef_K` |
+| `posDef_K` | 72 | 3 | 1, 2 | A · shared | **g4** `LinAlg/SpectralCore:Jc_eq_QcScore_add, McSmooth_symm, QcScore_eq_Jc_min, QcScore_le_Jc, dot_McSmooth_nonneg` |
+| `posDef_Hmat` | 76 | 5 | 1, 2 | K | **g4** `Dist/LemmaX/CondLaw:LX.gauss_tail_generic` · `Dist/LemmaX/ContrastMarg:LX.inner_gen` · `LinAlg/SpectralCore:Hmat_inv_eq` · `Posterior/ClosedForm:DS_pos, lem_slab_lintegral`<br>**g2** `Cor2G/Part1/PostResid:Cor2G.P1PostResid.chi_weight`<br>**g10** `LinAlg/SpectralCore:Msmooth_eq_resolvent`<br>**g5** `ThmM/PostP:ThmM.Hmat_mulVec_slabMean, ThmM.KS_det_ne_zero, ThmM.theta_lintegral_le` |
+| `Jc_nonneg` | 82 | 10 | 1, 2 | A · shared | **g4** `LinAlg/SpectralCore:QcScore_nonneg` |
+| `McMin` | 103 | 2 | 1, 2 | A · shared | **g4** `Dist/LemmaX/Moment:LX.lemV_upper` · `LinAlg/SpectralCore:Jc_eq_QcScore_add, McMin_one, QcScore_eq_Jc_min, QcScore_ge_scaled, QcScore_mono_c` |
+| `QcScore_eq_Jc_min` | 107 | 3 | 1, 2 | A · shared | **g4** `Dist/LemmaX/Moment:LX.lemV_upper` · `LinAlg/SpectralCore:QcScore_ge_scaled, QcScore_le_submatrix, QcScore_mono_c, QcScore_nonneg, Qscore_eq_J_at_min` |
+| `QcScore_le_Jc` | 112 | 3 | 1, 2 | A · shared | **g4** `Dist/LemmaX/Moment:LX.lemV_upper` · `LinAlg/SpectralCore:QcScore_le_split, QcScore_le_submatrix, QcScore_mono_c, Qscore_le_J` |
+| `QcScore_nonneg` | 117 | 3 | 1, 2 | A · shared | **g4** `LinAlg/SpectralCore:Qscore_nonneg` |
+| `Jc_eq_QcScore_add` | 122 | 4 | 1, 2 | K | **g4** `LinAlg/SpectralCore:J_eq_Qscore_add` |
+| `K_one_eq` | 127 | 7 | 1, 2 | K | **g4** `LinAlg/SpectralCore:Hmat_inv_eq, J_eq_Qscore_add` |
+| `Hmat_inv_eq` | 135 | 9 | 1, 2 | K | **g4** `LinAlg/SpectralCore:McMin_one, McSmooth_one` |
+| `McSmooth_one` | 146 | 3 | 1, 2 | A · shared | **g4** `LinAlg/SpectralCore:Msmooth_ge_proj_of_gram, Msmooth_le_proj, Msmooth_le_scaled_proj, Msmooth_posSemidef, Msmooth_symm, Qscore_eq_QcScore_one, one_sub_Msmooth_le_of_gram`<br>**g2** `Cor2G/DetFacts:D1_upper` · `Cor2G/Part1/DistInst:Cor2G.P1Inst.eMeF_nonneg`<br>**g10** `LinAlg/SpectralCore:Msmooth_mono_cols, one_sub_Msmooth_ge_inv` |
+| `Qscore_eq_dot` | 151 | 4 | 1, 2 | K | **g4** `Dist/LemmaX/FarAux:LX.Qc_ge_far` · `Dist/LemmaX/Good:LX.Msmooth_sq_le, LX.Qscore_add, LX.good_Qc_sub` · `LinAlg/SpectralCore:Qscore_eq_QcScore_one`<br>**g6** `ThmS/FD/Frame:TS.Qc_eq_sub` · `ThmS/FD/OnGood:TS.onGood_c`<br>**g2** `Cor2G/DetFacts:D10` · `Cor2G/Part1/SelInst:Cor2G.P1SelInst.D1Q_of, Cor2G.P1SelInst.D5_of` · `Cor2G/Part1/SelResid:Cor2G.P1SelResid.Qscore_smul`<br>**g7** `Dist/LemmaX/NoiseAux2:LX.Qscore_isEmpty`<br>**g8** `Dist/LemmaX/Core:LX.Qscore_isEmpty`<br>**g5** `ThmM/ScoreF1:ThmM.lemma_F1_iii` |
+| `Qscore_eq_QcScore_one` | 156 | 3 | 1, 2 | A · shared | **g4** `Dist/LemmaX/Moment:LX.BF_pointwise` · `LinAlg/SpectralCore:J_eq_Qscore_add, Qscore_antitone_cols, Qscore_eq_J_at_min, Qscore_ge_proj, Qscore_le_J, Qscore_nonneg`<br>**g10** `LinAlg/SpectralCore:Qscore_ge_norm` |
+| `slabMean` | 161 | 2 | 1, 2 | K | **g4** `Dist/LemmaX/CondLaw:LX.cond_theta, LX.gauss_tail_generic, LX.slabG_mul_likG_eq` · `Dist/LemmaX/Good:LX.Msmooth_mulVec_eq, LX.fit_eq, LX.good_center, LX.good_cond, LX.good_notbad` · `LinAlg/SpectralCore:J_eq_Qscore_add, McMin_one, Qscore_eq_J_at_min` · `Posterior/ClosedForm:lem_slab_lintegral`<br>**g2** `Cor2G/Part1/DistInst:Cor2G.P1Inst.QF_decomp, Cor2G.P1Inst.penQ, Cor2G.P1Inst.rV` · `Cor2G/Part1/PostResid:Cor2G.P1PostResid.chi_weight, Cor2G.P1PostResid.mstd, Cor2G.P1PostResid.slabMean_smul`<br>**g7** `Dist/LemmaX/Good:LX.slabMean_smul` · `Dist/LemmaX/NoiseAux:LX.oneSub_apply, LX.oneSub_sq_le`<br>**g8** `Dist/LemmaX/Core:LX.oneSub_apply, LX.oneSub_sq_le`<br>**g5** `ThmM/PostP:ThmM.Hmat_mulVec_slabMean, ThmM.KS_mulVec_betaBar, ThmM.betaBar, ThmM.betaBar_eq_betaOrig, ThmM.delta_sq_le, ThmM.draw_hell_sq_le, ThmM.postProb_slice_hellinger_le, ThmM.theta_lintegral_le` |
+| `McMin_one` | 164 | 3 | 1, 2 | K | **g4** `LinAlg/SpectralCore:J_eq_Qscore_add, Qscore_eq_J_at_min` |
+| `Qscore_eq_J_at_min` | 170 | 6 | 1 | K | **g2** `Cor2G/Part1/DistInst:Cor2G.P1Inst.QF_decomp`<br>**g7** `Dist/LemmaX/NoiseAux:LX.oneSub_sq_le`<br>**g8** `Dist/LemmaX/Core:LX.oneSub_sq_le` |
+| `Qscore_le_J` | 179 | 6 | 1, 2 | K | **g4** `Dist/LemmaX/P1Aux:LX.Qc_le_den`<br>**g6** `ThmS/FD/OnGood:TS.onGood_c`<br>**g2** `Cor2G/Part1/DistInst:Cor2G.P1Inst.D4F` · `Cor2G/Part1/SelInst:Cor2G.P1SelInst.D1Q_of` · `Cor2G/Part1/SelResid:Cor2G.P1SelResid.selResid_at` |
+| `Qscore_nonneg` | 187 | 2 | 1, 2 | K | **g4** `Dist/LemmaX/ContrastMarg:LX.inner_gen` · `Posterior/ClosedForm:QS_nonneg`<br>**g6** `ThmS/FD/Super:TS.fd_Qc_nonneg`<br>**g2** `Cor2G/Part1/DistInst:Cor2G.P1Inst.QF_nonneg` |
+| `J_eq_Qscore_add` | 191 | 9 | 1, 2 | K | **g4** `Dist/LemmaX/CondLaw:LX.slabG_mul_likG_eq` · `Posterior/ClosedForm:lem_slab_lintegral`<br>**g2** `Cor2G/Part1/PostResid:Cor2G.P1PostResid.chi_weight` |
+| `McSmooth_symm` | 210 | 3 | 1, 2 | A · shared | **g4** `Dist/LemmaX/Moment:LX.Dp_symm, LX.quad_eC_Mc` · `LinAlg/SpectralCore:McSmooth_le_proj, McSmooth_le_scaled_proj, McSmooth_posSemidef, Msmooth_symm`<br>**g10** `LinAlg/SpectralCore:McSmooth_anti_c, McSmooth_mono_submatrix, one_sub_McSmooth_ge` |
+| `Msmooth_symm` | 214 | 2 | 1, 2 | K | **g4** `Dist/LemmaX/FarAux:LX.Qc_ge_far, LX.eC_dot_oneSub` · `Dist/LemmaX/Good:LX.dot_M_comm` · `LinAlg/SpectralCore:Msmooth_ge_proj_of_gram, one_sub_Msmooth_le_of_gram`<br>**g10** `LinAlg/SpectralCore:one_sub_Msmooth_ge_inv` |
+| `dot_McSmooth_nonneg` | 217 | 3 | 1 | A · shared | **g4** `LinAlg/SpectralCore:McSmooth_posSemidef`<br>**g2** `Cor2G/Part1/DistInst:Cor2G.P1Inst.eMeF_nonneg`<br>**g10** `LinAlg/SpectralCore:McSmooth_eigenvalues` |
+| `dot_McSmooth` | 221 | 3 | 1, 2 | A · shared | **g4** `Dist/LemmaX/Moment:LX.dot_Dp` · `LinAlg/SpectralCore:Msmooth_ge_proj_of_gram, dot_McSmooth_le`<br>**g10** `LinAlg/SpectralCore:McSmooth_anti_c, McSmooth_mono_submatrix` |
+| `real_aux` (private) | 225 | 9 | 1, 2 | A · shared | **g4** `LinAlg/SpectralCore:QcScore_ge_scaled` |
+| `QcScore_ge_scaled` | 237 | 21 | 1, 2 | A · shared | **g4** `LinAlg/SpectralCore:QcScore_ge_proj, dot_McSmooth_le`<br>**g10** `LinAlg/SpectralCore:Qscore_ge_norm` |
+| `QcScore_ge_proj` | 260 | 8 | 1, 2 | A · shared | **g4** `LinAlg/SpectralCore:Qscore_ge_proj` |
+| `dot_McSmooth_le` | 270 | 10 | 1, 2 | A · shared | **g4** `LinAlg/SpectralCore:McSmooth_le_proj, McSmooth_le_scaled_proj`<br>**g2** `Cor2G/DetFacts:D1_upper`<br>**g10** `LinAlg/SpectralCore:McSmooth_eigenvalues, one_sub_McSmooth_ge, one_sub_Msmooth_ge_inv` |
+| `McSmooth_posSemidef` | 282 | 5 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.proj_sub_Dp_psd` · `LinAlg/SpectralCore:Msmooth_posSemidef` |
+| `McSmooth_le_scaled_proj` | 289 | 5 | 2 | A · shared | **g4** `LinAlg/SpectralCore:Msmooth_le_scaled_proj` |
+| `McSmooth_le_proj` | 295 | 8 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.proj_sub_Dp_psd` · `LinAlg/SpectralCore:Msmooth_le_proj` |
+| `Msmooth_posSemidef` | 307 | 2 | 1 | K | **g4** `Dist/LemmaX/Good:LX.good_Qc_sub` |
+| `Msmooth_le_scaled_proj` | 311 | 3 | 2 | K | **g6** `ThmS/FD/Super:TS.fd_M_le`<br>**g2** `Cor2G/DetFacts:D1_upper_loewner` |
+| `Msmooth_le_proj` | 316 | 3 | 1 | K | **g4** `Dist/LemmaX/Good:LX.Msmooth_dot_le_proj`<br>**g10** `LinAlg/SpectralCore:one_sub_Msmooth_ge_one_sub_proj` |
+| `Qscore_ge_proj` | 321 | 3 | 1, 2 | K | **g4** `Dist/LemmaX/FarAux:LX.Qc_ge_far` · `Dist/LemmaX/Noise:LX.noise_E3`<br>**g6** `ThmS/FD/OnGood:TS.onGood_b`<br>**g2** `Cor2G/Part1/DistInst:Cor2G.P1Inst.QF_sup`<br>**g5** `ThmM/ScoreF1:ThmM.lemma_F1_iii` |
+| `Jc_pad` | 335 | 4 | 1, 2 | A · shared | **g4** `LinAlg/SpectralCore:QcScore_le_submatrix` |
+| `QcScore_le_submatrix` | 342 | 5 | 1, 2 | A · shared | **g4** `LinAlg/SpectralCore:QcScore_antitone_cols`<br>**g10** `LinAlg/SpectralCore:McSmooth_mono_submatrix` |
+| `QcScore_mono_c` | 349 | 11 | 1 | A · branch | **g4** `Dist/LemmaX/Moment:LX.Dp_psd`<br>**g10** `LinAlg/SpectralCore:McSmooth_anti_c` |
+| `inclSub` | 368 | 1 | 1, 2 | K | **g4** `Dist/LemmaX/Moment:LX.BF_pointwise` · `LinAlg/SpectralCore:colSub_eq_submatrix, inclSub_injective`<br>**g2** `Cor2G/DetFacts:colSub_mulVec_eq_pad, proj_nested_pyth` · `Cor2G/Part1/SelResid:Cor2G.P1SelResid.D6_of` · `Cor2G/Part1/Tools:Cor2G.condRows_eq, Cor2G.corr_mulVec_condRows, Cor2G.corr_mulVec_uCond_zero, Cor2G.lemPR, Cor2G.prMt_stack_col, Cor2G.stackBlock, Cor2G.stackBlock_left, Cor2G.stackBlock_right, Cor2G.stackBlock_whitened`<br>**g5** `ThmM/PartI:ThmM.gram_quad_of_univ` · `ThmM/ScoreF1:ThmM.gram_rayleigh, ThmM.rssRaw_antitone, ThmM.rssRaw_sub_le_proj_Zmat` |
+| `inclSub_injective` | 370 | 2 | 1, 2 | K | **g4** `Dist/LemmaX/Moment:LX.BF_pointwise` · `LinAlg/SpectralCore:QcScore_antitone_cols`<br>**g2** `Cor2G/DetFacts:colSub_mulVec_eq_pad` · `Cor2G/Part1/SelResid:Cor2G.P1SelResid.D6_of` · `Cor2G/Part1/Tools:Cor2G.condRows_eq, Cor2G.corr_mulVec_condRows, Cor2G.eval_stack_left, Cor2G.lemPR, Cor2G.prMt_stack_col, Cor2G.stackBlock_whitened`<br>**g10** `LinAlg/SpectralCore:McSmooth_mono_cols`<br>**g5** `ThmM/PartI:ThmM.gram_quad_of_univ` · `ThmM/ScoreF1:ThmM.gram_rayleigh, ThmM.rssRaw_antitone, ThmM.rssRaw_sub_le_proj_Zmat` |
+| `colSub_eq_submatrix` | 373 | 2 | 1, 2 | K | **g4** `Dist/LemmaX/Moment:LX.BF_pointwise` · `LinAlg/SpectralCore:QcScore_antitone_cols`<br>**g10** `LinAlg/SpectralCore:McSmooth_mono_cols` |
+| `QcScore_antitone_cols` | 378 | 4 | 1, 2 | A · shared | **g4** `Dist/LemmaX/Moment:LX.Dp_psd` · `LinAlg/SpectralCore:Qscore_antitone_cols` |
+| `Qscore_antitone_cols` | 384 | 4 | 1, 2 | K | **g4** `Dist/LemmaX/Moment:LX.BF_pointwise, LX.ell_le_of_subset`<br>**g6** `ThmS/FD/Under:TS.u_Qc_anti`<br>**g2** `Cor2G/DetFacts:QS_antitone` · `Cor2G/Part1/DistInst:Cor2G.P1Inst.QF_mono` |
+| `split_arith` (private) | 397 | 7 | 2 | K | **g4** `LinAlg/SpectralCore:QcScore_le_split` |
+| `QcScore_le_split` | 407 | 41 | 2 | K | **g4** `LinAlg/SpectralCore:Msmooth_ge_proj_of_gram, one_sub_Msmooth_le_of_gram` |
+| `isHermitian_gram` | 449 | 3 | 1, 2 | K | **g4** `LinAlg/SpectralCore:Msmooth_ge_proj_of_lambdaMin, one_sub_Msmooth_le_of_lambdaMin` · `LinAlg/SpectralDet:Dfac_eq_prod, Dfac_le_pow_card, eig_gram_nonneg, gapSupp_of_lambdaMin`<br>**g6** `ThmS/FD/OnGood:TS.lambdaMin_sub`<br>**g2** `Cor2G/DetFacts:D10, D1_lower` · `Cor2G/Part1/SelResid:Cor2G.P1SelResid.D6_of`<br>**g14** `Design/B2:gram_floor`<br>**g12** `Design/B2:gram_floor_one`<br>**g15** `ThmS/Design:TS.PD.gram_floor_one`<br>**g5** `ThmM/PartI:ThmM.gram_quad_of_univ` · `ThmM/PostP:ThmM.gram_quad_of_le_lambdaMin` · `ThmM/ScoreF1:ThmM.gram_rayleigh, ThmM.lemma_F1_i, ThmM.lemma_F1_ii_lower` |
+| `c1_arith` (private) | 453 | 8 | 2 | K | **g4** `LinAlg/SpectralCore:Msmooth_ge_proj_of_gram` |
+| `Msmooth_ge_proj_of_gram` | 464 | 27 | 2 | K | **g4** `LinAlg/SpectralCore:Msmooth_ge_proj_of_lambdaMin`<br>**g2** `Cor2G/DetFacts:D1_lower_of_gram` |
+| `one_sub_Msmooth_le_of_gram` | 494 | 26 | 2 | K | **g4** `LinAlg/SpectralCore:one_sub_Msmooth_le_of_lambdaMin`<br>**g5** `ThmM/ScoreF1:ThmM.lemma_F1_iii` |
+| `Msmooth_ge_proj_of_lambdaMin` | 522 | 4 | 2 | K | **g6** `ThmS/FD/Super:TS.fd_M_ge`<br>**g2** `Cor2G/DetFacts:D1_lower_loewner` |
+| `one_sub_Msmooth_le_of_lambdaMin` | 528 | 5 | 2 | K | **g6** `ThmS/FD/OnGood:TS.onGood_c` |
+
+### Probability/ChiSquare.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `ChiSqMgf.integrable` | 182 | 7 | 1, 2 | A · branch | **g4** `Probability/ChiSquare:ChiSqMgf.toLe, laurentMassart_lower, laurentMassart_upper` · `Probability/Gaussian:chiSqMgfLe_of_le_proj`<br>**g6** `ThmS/FD/Chi:TS.chi_upper` |
+| `GammaMgf` | 287 | 2 | 1 | A · branch | **g4** `Probability/ChiSquare:GammaMgf.integrable, gamma_lower, gamma_upper`<br>**g10** `Probability/ChiSquare:GammaMgf.of_map` |
+| `mgf_gammaMeasure` | 291 | 33 | 1 | A · branch | **g4** `Probability/ChiSquare:gammaMeasure_lower, gammaMeasure_upper`<br>**g10** `Probability/ChiSquare:GammaMgf.of_map` |
+| `GammaMgf.integrable` | 325 | 7 | 1 | A · branch | **g4** `Probability/ChiSquare:gamma_lower, gamma_upper` |
+| `gamma_mgf_bound_right` | 333 | 10 | 1 | A · branch | **g4** `Probability/ChiSquare:gamma_upper` |
+| `gamma_mgf_bound_left` | 344 | 13 | 1 | A · branch | **g4** `Probability/ChiSquare:gamma_lower` |
+| `gamma_upper` | 361 | 8 | 1 | A · branch | **g4** `Probability/ChiSquare:gammaMeasure_upper` |
+| `gamma_lower` | 371 | 7 | 1 | A · branch | **g4** `Probability/ChiSquare:gammaMeasure_lower` |
+| `gammaMeasure_upper` | 380 | 4 | 1 | A · branch | **g4** `Dist/LemmaX/CondLaw:LX.igMeasure_tail` |
+| `gammaMeasure_lower` | 386 | 4 | 1 | A · branch | **g4** `Dist/LemmaX/CondLaw:LX.igMeasure_tail` |
+
+### ThmD/Proof.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `thm_th_dist_window` | 45 | 209 | 1 | C | **g4** `ThmD/Proof:thm_th_dist, thm_th_dist_window_density`<br>**g1** `Cor2/Proof:Cor2.cor_many_dist_window_uncond` |
+| `thm_th_dist` | 269 | 28 | 1 | C | **g4** `ThmD/Proof:thm_th_dist_density`<br>**g1** `Cor2/Proof:Cor2.cor_many_dist_uncond` |
+| `thm_th_dist_window_density` | 310 | 17 | import | C | No direct source caller found. |
+| `thm_th_dist_density` | 330 | 15 | import | C | **g2** `Cor2G/RefAndTransfer:exists_isThm1DistConst` |
+
+### ThmS/Design.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `TS.PD.S0_eq_suppF` | 31 | 4 | 2 | K | **g6** `ThmS/Design:TS.PD.design_step` · `ThmS/Integrate:TS.PD.lossExact_le_Zi` |
+| `TS.PD.log_le_sqrt_self` | 37 | 12 | 2 | K | **g6** `ThmS/Design:TS.PD.design_step` · `ThmS/Integrate:TS.PD.exists_onset_rN` |
+| `TS.PD.card_union_le_qwin` | 51 | 28 | 2 | K | **g6** `ThmS/Design:TS.PD.design_step` |
+| `TS.PD.window_of_le` | 81 | 10 | 2 | K | **g6** `ThmS/Design:TS.PD.design_step` |
+| `TS.PD.Agood` | 93 | 2 | 2 | K | **g6** `ThmS/Design:TS.PD.design_step` · `ThmS/Integrate:TS.PD.expectation_bound` |
+| `TS.PD.design_step` | 97 | 118 | 2 | R | **g6** `ThmS/Integrate:TS.PD.expectation_bound` |
+
+### ThmS/FD/Assembly.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `TS.signal_kappa` | 26 | 44 | 2 | A · branch | **g6** `ThmS/FD/Assembly:TS.a_under_le` |
+| `TS.underTerm` | 72 | 4 | 2 | R | **g6** `ThmS/FD/Assembly:TS.Zi_pointwise, TS.Ziv_pointwise, TS.a_sum_Jsamp, TS.a_underTerm_nonneg, TS.a_under_le` · `ThmS/FD/Main:TS.m_H_expect, TS.m_H_measurable`<br>**g17** `ThmS/FD/Main:TS.Zi_expect, TS.Ziv_expect`<br>**g18** `ThmS/FD/Main:TS.Z_expect` |
+| `TS.a_underTerm_nonneg` | 78 | 7 | 2 | R | **g6** `ThmS/FD/Assembly:TS.Zi_pointwise, TS.Ziv_pointwise, TS.a_sum_Jsamp`<br>**g17** `ThmS/FD/Main:TS.Zi_expect, TS.Ziv_expect`<br>**g18** `ThmS/FD/Main:TS.Z_expect` |
+| `TS.a_under_le` | 88 | 38 | 2 | R | **g6** `ThmS/FD/Assembly:TS.Zi_pointwise, TS.a_sum_Jsamp` |
+| `TS.a_sum_Jsamp` | 128 | 33 | 2 | A · branch | **g6** `ThmS/FD/Assembly:TS.Ziv_pointwise` |
+| `TS.a_superset_le` | 163 | 33 | 2 | R | **g6** `ThmS/FD/Assembly:TS.Zi_pointwise` |
+| `TS.postProb_split_msharp` | 200 | 23 | 2 | A · branch | **g12** `ThmS/FD/Assembly:TS.Zi_pointwise, TS.Ziv_pointwise` |
+| `TS.Ziv_pointwise` | 226 | 19 | 2 | R | **g17** `ThmS/FD/Main:TS.Ziv_expect`<br>**g18** `ThmS/FD/Main:TS.thmFD` |
+| `TS.Zi_pointwise` | 248 | 36 | 2 | R | **g17** `ThmS/FD/Main:TS.Zi_expect`<br>**g18** `ThmS/FD/Main:TS.thmFD` |
+
+### ThmS/FD/Chi.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `TS.quad_eq_dot_proj` | 30 | 8 | 2 | K | **g6** `ThmS/FD/Chi:TS.chi_trunc, TS.sq_proj_eq` |
+| `TS.log_three_le` | 40 | 10 | 2 | K | **g6** `ThmS/FD/Chi:TS.chi_upper` |
+| `TS.chi_upper` | 53 | 18 | 2 | K | **g6** `ThmS/FD/GoodG12:TS.union_chi_le` · `ThmS/FD/GoodG34:TS.g4_bad_le` |
+| `TS.chi_trunc` | 74 | 55 | 2 | K | **g6** `ThmS/FD/SuperExp:TS.ups_expect`<br>**Pod 1 sketch** L42, 173 |
+| `TS.colSub_mulVec_apply` | 137 | 4 | 2 | K | **g6** `ThmS/FD/Chi:TS.colSub_mulVec_split, TS.colSub_mulVec_subset` · `ThmS/FD/Under:TS.u_colSub_mulVec` |
+| `TS.extZ` | 143 | 1 | 2 | K | **g6** `ThmS/FD/Chi:TS.colSub_mulVec_extZ, TS.colSub_mulVec_split, TS.colSub_mulVec_subset, TS.projDiff_trace` · `ThmS/FD/Under:TS.signal_lower, TS.u_colSub_mulVec` |
+| `TS.colSub_mulVec_extZ` | 145 | 3 | 2 | K | **g6** `ThmS/FD/Chi:TS.colSub_mulVec_split, TS.colSub_mulVec_subset` · `ThmS/FD/Under:TS.u_colSub_mulVec` |
+| `TS.colSub_mulVec_subset` | 150 | 8 | 2 | K | **g6** `ThmS/FD/Chi:TS.colProj_mul_of_subset` |
+| `TS.colSub_mulVec_split` | 160 | 7 | 2 | K | **g6** `ThmS/FD/Chi:TS.projDiff_trace` |
+| `TS.colProj_mul_of_subset` | 169 | 7 | 2 | K | **g6** `ThmS/FD/Chi:TS.colProj_mul_of_subset', TS.projDiff_idem`<br>**g12** `ThmS/FD/OnGood:TS.PT_PT_of_subset` |
+| `TS.colProj_mul_of_subset'` | 178 | 4 | 2 | K | **g6** `ThmS/FD/Chi:TS.projDiff_idem, TS.projDiff_trace` |
+| `TS.projDiff_isHermitian` | 184 | 3 | 2 | K | **g6** `ThmS/FD/Chi:TS.NS_eq, TS.chiJ_eq` · `ThmS/FD/GoodG34:TS.g3_bad_le, TS.g4_bad_le` · `ThmS/FD/Super:TS.fd_projdiff_sq` · `ThmS/FD/SuperExp:TS.ups_expect` |
+| `TS.projDiff_idem` | 189 | 6 | 2 | K | **g6** `ThmS/FD/Chi:TS.NS_eq, TS.chiJ_eq, TS.projDiff_trace` · `ThmS/FD/GoodG34:TS.g3_bad_le, TS.g4_bad_le` · `ThmS/FD/Super:TS.fd_projdiff_sq` · `ThmS/FD/SuperExp:TS.ups_expect` |
+| `TS.projDiff_trace` | 197 | 33 | 2 | K | **g6** `ThmS/FD/GoodG34:TS.g3_bad_le, TS.g4_bad_le` · `ThmS/FD/SuperExp:TS.ups_expect` |
+| `TS.sq_proj_eq` | 234 | 4 | 2 | K | **g6** `ThmS/FD/Chi:TS.NS_eq, TS.chiJ_eq, TS.sqPT_eq` · `ThmS/FD/Super:TS.fd_projdiff_sq` |
+| `TS.PT_eC` | 240 | 5 | 2 | K | **g6** `ThmS/FD/Chi:TS.NS_eq, TS.chiJ_eq, TS.sqPT_eq` |
+| `TS.chiJ_eq` | 247 | 5 | 2 | K | **g6** `ThmS/FD/GoodG34:TS.g3_bad_le` · `ThmS/FD/SuperExp:TS.ups_expect` |
+| `TS.NS_eq` | 254 | 5 | 2 | K | **g6** `ThmS/FD/GoodG34:TS.g4_bad_le` |
+| `TS.sqPT_eq` | 261 | 4 | 2 | K | **g6** `ThmS/FD/GoodG12:TS.g2_bad_le` |
+
+### ThmS/FD/Defs.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `TS.gramT` | 34 | 2 | 2 | K | **g6** `ThmS/FD/Defs:TS.FDClass` · `ThmS/FD/OnGood:TS.lambdaMin_sub` · `ThmS/FD/SizeDen:TS.den_sign` · `ThmS/FD/SizeTail:TS.sizeTail_general, TS.sizeTail_msharp` · `ThmS/FD/Super:TS.fd_M_ge, TS.fd_tdiff, TS.superset_ratio` · `ThmS/FD/Under:TS.under_ratio_good` |
+| `TS.Lstar` | 38 | 1 | 2 | K | **g6** `ThmS/Consts:TS.Lstar_le_c0sel` · `ThmS/FD/Assembly:TS.signal_kappa` · `ThmS/FD/Frame:TS.FDHyp, TS.NCond` · `ThmS/FD/Main:TS.exists_n0FD, TS.thmFD` · `ThmS/FD/Threshold:TS.m_Lstar_pos, TS.m_ev_NCond, TS.m_ev_sig` · `ThmS/Integrate:TS.PD.expectation_bound` · `ThmS/Proof:thm_th_select`<br>**g17** `ThmS/FD/Main:TS.Zi_expect, TS.Ziv_expect` |
+| `TS.msharp` | 41 | 1 | 2 | A · branch | **g6** `ThmS/Design:TS.PD.design_step` · `ThmS/FD/Assembly:TS.Zi_pointwise, TS.Ziv_pointwise, TS.a_sum_Jsamp, TS.a_superset_le, TS.a_under_le, TS.signal_kappa` · `ThmS/FD/Defs:TS.FDClass` · `ThmS/FD/Frame:TS.msharp_add_le` · `ThmS/FD/GoodDefs:TS.G2, TS.G3, TS.G4` · `ThmS/FD/GoodG12:TS.g2_bad_le` · `ThmS/FD/OnGood:TS.onGood_b, TS.onGood_c` · `ThmS/FD/SizeTail:TS.prior_tail_msharp, TS.sizeTail_msharp` · `ThmS/FD/Super:TS.superset_ratio, TS.superset_sum_le, TS.ups` · `ThmS/FD/SuperExp:TS.ups_expect` · `ThmS/FD/Under:TS.under_ratio_good, TS.under_ratio_signal` · `ThmS/FD/UnderMass:TS.under_mass_le`<br>**g17** `ThmS/FD/Main:TS.Zi_expect, TS.Ziv_expect`<br>**g12** `ThmS/FD/Assembly:TS.postProb_split_msharp`<br>**g18** `ThmS/FD/Main:TS.Z_expect` |
+| `TS.FDClass`<br>Fields `nonconst`, `card_S0`, `S0_le_K`, `energy`, `floor_lam`, `floor_w` | 46 | 9 | 2 | R | **g6** `ThmS/Design:TS.PD.design_step` · `ThmS/FD/Assembly:TS.a_sum_Jsamp, TS.a_superset_le` · `ThmS/FD/Frame:TS.FDHyp` · `ThmS/FD/Main:TS.m_bad_le, TS.thmFD` · `ThmS/FD/SizeTail:TS.sizeTail_msharp` · `ThmS/FD/Super:TS.superset_ratio` · `ThmS/FD/Under:TS.signal_lower, TS.under_ratio_good, TS.under_ratio_signal` · `ThmS/FD/UnderMass:TS.under_mass_le` · `ThmS/Integrate:TS.PD.FDConclusion, TS.PD.expectation_bound`<br>**g15** `ThmS/FD/Assembly:TS.Zi_pointwise, TS.Ziv_pointwise` · `ThmS/FD/OnGood:TS.onGood_a, TS.onGood_b, TS.onGood_c` |
+| `TS.Jsamp` | 60 | 2 | 2 | A · branch | **g6** `ThmS/Design:TS.PD.design_step` · `ThmS/FD/Assembly:TS.Zi_pointwise, TS.Ziv_pointwise, TS.a_sum_Jsamp, TS.a_under_le, TS.signal_kappa` · `ThmS/FD/Defs:TS.Ziv` · `ThmS/Integrate:TS.PD.lossIncl_le_Ziv` |
+| `TS.BM` | 64 | 2 | 2 | A · branch | **g6** `ThmS/Design:TS.PD.design_step` · `ThmS/FD/Assembly:TS.Zi_pointwise` · `ThmS/FD/Main:TS.thmFD` · `ThmS/Integrate:TS.PD.FDConclusion, TS.PD.expectation_bound`<br>**g17** `ThmS/FD/Main:TS.Zi_expect` |
+| `TS.Ziv` | 68 | 3 | 2 | R | **g6** `ThmS/FD/Assembly:TS.Ziv_pointwise` · `ThmS/FD/Main:TS.thmFD` · `ThmS/Integrate:TS.PD.FDConclusion, TS.PD.expectation_bound, TS.PD.lossIncl_le_Ziv`<br>**g17** `ThmS/FD/Main:TS.Ziv_expect` |
+| `TS.Zi` | 73 | 3 | 2 | K | **g6** `ThmS/FD/Assembly:TS.Zi_pointwise` · `ThmS/FD/Main:TS.thmFD` · `ThmS/Integrate:TS.PD.FDConclusion, TS.PD.expectation_bound, TS.PD.lossExact_le_Zi`<br>**g17** `ThmS/FD/Main:TS.Zi_expect` |
+
+### ThmS/FD/Frame.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `TS.sq` | 46 | 1 | 2 | K | **g6** `ThmS/FD/Chi:TS.sqPT_eq, TS.sq_proj_eq` · `ThmS/FD/Frame:TS.DeltaS, TS.En, TS.NS, TS.Qc_eq_sub, TS.VS, TS.chiJ` · `ThmS/FD/GoodDefs:TS.G1, TS.G2, TS.measurableSet_good` · `ThmS/FD/GoodG12:TS.g1_bad_le` · `ThmS/FD/OnGood:TS.g1_bounds, TS.onGood_En, TS.onGood_a, TS.onGood_b, TS.onGood_c, TS.onGood_d, TS.pyth_sub, TS.resid_le, TS.sq_add_le` · `ThmS/FD/SizeDen:TS.den_sign` · `ThmS/FD/SizeScale:TS.SG, TS.SG_imp, TS.sy_sq_eq` · `ThmS/FD/Super:TS.fd_chiJ_continuous, TS.fd_projdiff_sq, TS.fd_quad_le, TS.fd_tdiff, TS.superset_ratio` · `ThmS/FD/Under:TS.signal_lower, TS.u_sq_add_ge, TS.under_ratio_good`<br>**g12** `ThmS/FD/OnGood:TS.fd_sq_nonneg`<br>**g15** `ThmS/FD/OnGood:TS.sq_nn` · `ThmS/FD/Super:TS.fd_sq_nonneg` |
+| `TS.XT` | 49 | 1 | 2 | K | **g6** `ThmS/FD/Chi:TS.PT_eC` · `ThmS/FD/Frame:TS.Aof_noiseData, TS.PT, TS.lr_eq, TS.tS` · `ThmS/FD/GoodG12:TS.g2_bad_le` · `ThmS/FD/OnGood:TS.PT_PT_of_subset, TS.PT_empty_mulVec, TS.onGood_b, TS.onGood_c, TS.pyth_sub, TS.resid_le` · `ThmS/FD/SizeDen:TS.Aof_DX_eq, TS.den_sign` · `ThmS/FD/SizeTail:TS.sizeTail_general, TS.sizeTail_msharp` · `ThmS/FD/Super:TS.fd_M_ge, TS.fd_M_le, TS.fd_quad_le, TS.fd_tdiff, TS.superset_ratio` · `ThmS/FD/Under:TS.signal_lower, TS.u_pd_le, TS.under_ratio_good`<br>**g12** `ThmS/FD/OnGood:TS.fd_Qc_eq, TS.fd_proj_mu`<br>**g15** `ThmS/FD/OnGood:TS.Qc_eq, TS.proj_mu` · `ThmS/FD/Super:TS.fd_Qc_eq, TS.fd_proj_mu` |
+| `TS.PT` | 52 | 1 | 2 | K | **g6** `ThmS/FD/Chi:TS.NS_eq, TS.PT_eC, TS.chiJ_eq, TS.sqPT_eq` · `ThmS/FD/Frame:TS.DeltaS, TS.NS, TS.VS, TS.chiJ` · `ThmS/FD/GoodDefs:TS.G2` · `ThmS/FD/GoodG12:TS.g2_bad_le` · `ThmS/FD/GoodG34:TS.g3_bad_le, TS.g4_bad_le` · `ThmS/FD/OnGood:TS.PT_PT_of_subset, TS.PT_empty_mulVec, TS.onGood_b, TS.onGood_c, TS.pyth_sub, TS.resid_eq, TS.resid_le` · `ThmS/FD/Super:TS.fd_M_ge, TS.fd_M_le, TS.fd_projdiff_sq, TS.fd_projdiff_yc, TS.fd_quad_le, TS.fd_tdiff, TS.superset_ratio` · `ThmS/FD/Under:TS.signal_lower, TS.under_ratio_good, TS.under_ratio_signal`<br>**g12** `ThmS/FD/OnGood:TS.fd_proj_mu`<br>**g15** `ThmS/FD/OnGood:TS.proj_mu` · `ThmS/FD/Super:TS.fd_proj_mu` |
+| `TS.yc` | 55 | 1 | 2 | K | **g6** `ThmS/FD/Frame:TS.En, TS.Qc_eq_sub, TS.VS, TS.tS, TS.yc_eq` · `ThmS/FD/OnGood:TS.onGood_En, TS.onGood_a, TS.onGood_b, TS.onGood_c, TS.onGood_d, TS.resid_eq` · `ThmS/FD/Super:TS.fd_projdiff_yc, TS.superset_ratio` · `ThmS/FD/Under:TS.under_ratio_good, TS.under_ratio_signal`<br>**g12** `ThmS/FD/OnGood:TS.fd_Qc_eq, TS.fd_yc_add`<br>**g15** `ThmS/FD/OnGood:TS.Qc_eq, TS.yc_add` · `ThmS/FD/Super:TS.fd_Qc_eq, TS.fd_yc_add` |
+| `TS.bsc` | 58 | 1 | 2 | K | **g6** `ThmS/FD/Frame:TS.En, TS.lr_eq` · `ThmS/FD/OnGood:TS.onGood_En, TS.onGood_a, TS.onGood_c` · `ThmS/FD/Super:TS.fd_bsc_pos, TS.superset_ratio` · `ThmS/FD/Under:TS.under_ratio_crude, TS.under_ratio_good` |
+| `TS.tS` | 61 | 2 | 2 | K | **g6** `ThmS/FD/Frame:TS.Qc_eq_sub` · `ThmS/FD/Super:TS.superset_ratio` · `ThmS/FD/Under:TS.under_ratio_good` |
+| `TS.lr` | 65 | 2 | 2 | K | **g6** `ThmS/FD/Assembly:TS.Zi_pointwise, TS.a_sum_Jsamp, TS.a_superset_le, TS.a_under_le, TS.signal_kappa` · `ThmS/FD/Frame:TS.lr_eq, TS.postProb_le_sum_lr` · `ThmS/FD/Super:TS.fd_lr_mul, TS.fd_lr_nonneg, TS.fd_lr_self, TS.superset_ratio, TS.superset_sum_le` · `ThmS/FD/Under:TS.under_ratio_crude, TS.under_ratio_crude', TS.under_ratio_good, TS.under_ratio_signal` · `ThmS/FD/UnderMass:TS.under_mass_le`<br>**g12** `ThmS/FD/Assembly:TS.postProb_split_msharp` |
+| `TS.chiJ` | 69 | 2 | 2 | K | **g6** `ThmS/FD/Chi:TS.chiJ_eq` · `ThmS/FD/GoodDefs:TS.G3, TS.measurableSet_good` · `ThmS/FD/Super:TS.fd_chiJ_continuous, TS.fd_trunc_measurable, TS.superset_ratio, TS.superset_sum_le, TS.ups, TS.ups_nonneg` · `ThmS/FD/SuperExp:TS.ups_expect` |
+| `TS.NS` | 73 | 2 | 2 | K | **g6** `ThmS/FD/Chi:TS.NS_eq` · `ThmS/FD/GoodDefs:TS.G4, TS.measurableSet_good` · `ThmS/FD/Under:TS.under_ratio_signal` |
+| `TS.VS` | 77 | 2 | 2 | K | **g6** `ThmS/FD/OnGood:TS.onGood_c` · `ThmS/FD/Under:TS.under_ratio_good, TS.under_ratio_signal` |
+| `TS.DeltaS` | 81 | 2 | 2 | K | **g6** `ThmS/FD/Assembly:TS.signal_kappa` · `ThmS/FD/Under:TS.signal_lower, TS.under_ratio_signal` |
+| `TS.En` | 85 | 2 | 2 | A · branch | **g6** `ThmS/FD/OnGood:TS.onGood_En, TS.onGood_c` · `ThmS/FD/Under:TS.under_ratio_good` |
+| `TS.CAF` | 91 | 1 | 2 | A · branch | **g6** `ThmS/FD/Frame:TS.cqF, TS.deltaN, TS.epsN, TS.qN, TS.tauJ` · `ThmS/FD/GoodDefs:TS.G2` · `ThmS/FD/GoodG12:TS.chi_thr_le, TS.g2_bad_le` · `ThmS/FD/OnGood:TS.CAF_pos, TS.N_one_sub_delta, TS.onGood_En, TS.onGood_b` · `ThmS/FD/Super:TS.fd_upsN_ge_one` · `ThmS/FD/SuperExp:TS.qN_le_rN, TS.ups_expect` · `ThmS/FD/Threshold:TS.m_CA_pos, TS.m_eps_le, TS.m_ev_delta, TS.m_ev_eps, TS.m_ev_q` |
+| `TS.tauJ` | 94 | 1 | 2 | R | **g6** `ThmS/FD/GoodDefs:TS.G3` · `ThmS/FD/GoodG34:TS.g3_bad_le` · `ThmS/FD/Super:TS.superset_sum_le, TS.ups, TS.ups_nonneg` · `ThmS/FD/SuperExp:TS.ups_expect` |
+| `TS.CmF` | 97 | 1 | 2 | A · branch | **g6** `ThmS/FD/Frame:TS.deltaN, TS.msharp_add_le` · `ThmS/FD/OnGood:TS.CmF_nonneg, TS.N_one_sub_delta, TS.onGood_En, TS.onGood_b` · `ThmS/FD/Super:TS.fd_upsN_ge_one` · `ThmS/FD/Threshold:TS.m_Cm_pos, TS.m_eps_le, TS.m_ev_delta, TS.m_ev_eps` |
+| `TS.etaN` | 100 | 1 | 2 | A · branch | **g6** `ThmS/FD/OnGood:TS.onGood_d` · `ThmS/FD/Super:TS.fd_M_ge, TS.fd_tdiff, TS.superset_ratio` · `ThmS/FD/Under:TS.under_ratio_good` |
+| `TS.deltaN` | 103 | 2 | 2 | R | **g6** `ThmS/FD/Frame:TS.NCond, TS.upsN` · `ThmS/FD/OnGood:TS.N_one_sub_delta, TS.onGood_En, TS.onGood_b, TS.onGood_d` · `ThmS/FD/Super:TS.fd_upsN_ge_one, TS.superset_ratio` · `ThmS/FD/Threshold:TS.m_eps_le, TS.m_ev_delta` · `ThmS/FD/Under:TS.under_ratio_good` |
+| `TS.delta2N` | 107 | 2 | 2 | A · branch | **g6** `ThmS/FD/Frame:TS.NCond` · `ThmS/FD/OnGood:TS.onGood_En` · `ThmS/FD/Threshold:TS.m_ev_delta2` · `ThmS/FD/Under:TS.under_ratio_good` |
+| `TS.rhoN` | 111 | 1 | 2 | A · branch | **g6** `ThmS/FD/Assembly:TS.a_superset_le, TS.a_under_le, TS.signal_kappa` · `ThmS/FD/Frame:TS.NCond` · `ThmS/FD/OnGood:TS.onGood_d` · `ThmS/FD/Super:TS.superset_ratio, TS.superset_sum_le` · `ThmS/FD/Threshold:TS.m_ev_rho` · `ThmS/FD/Under:TS.under_ratio_good, TS.under_ratio_signal` · `ThmS/FD/UnderMass:TS.under_mass_le` |
+| `TS.upsN` | 114 | 2 | 2 | R | **g6** `ThmS/FD/Frame:TS.epsN` · `ThmS/FD/Super:TS.fd_upsN_ge_one, TS.superset_ratio, TS.superset_sum_le` · `ThmS/FD/Threshold:TS.m_eps_le` |
+| `TS.epsN` | 118 | 1 | 2 | R | **g6** `ThmS/FD/Frame:TS.NCond, TS.qN` · `ThmS/FD/Super:TS.fd_upsN_ge_one, TS.superset_sum_le, TS.ups` · `ThmS/FD/SuperExp:TS.ups_expect` · `ThmS/FD/Threshold:TS.m_eps_le, TS.m_ev_eps, TS.m_ev_q` |
+| `TS.qN` | 121 | 3 | 2 | R | **g6** `ThmS/FD/Frame:TS.NCond` · `ThmS/FD/Main:TS.m_H_expect` · `ThmS/FD/SuperExp:TS.qN_le_rN, TS.ups_expect` · `ThmS/FD/Threshold:TS.m_ev_q` · `ThmS/FD/UnderMass:TS.under_tail_expect` |
+| `TS.cqF` | 126 | 1 | 2 | K | **g6** `ThmS/FD/Main:TS.KH, TS.m_H_expect, TS.m_KH_nonneg, TS.m_cq_nonneg` · `ThmS/FD/SuperExp:TS.qN_le_rN` · `ThmS/FD/UnderMass:TS.under_tail_expect` |
+| `TS.NCond`<br>Fields `n16`, `logN`, `sqrtLog`, `delta`, `floor1`, `delta2`, `rho`, `eps`, `q`, `sig`, `prior` | 132 | 12 | 2 | R | **g6** `ThmS/FD/Assembly:TS.a_sum_Jsamp, TS.a_superset_le, TS.a_under_le, TS.signal_kappa` · `ThmS/FD/Frame:TS.FDHyp` · `ThmS/FD/Main:TS.exists_n0FD, TS.m_H_expect, TS.m_bad_le` · `ThmS/FD/OnGood:TS.n_ge` · `ThmS/FD/Super:TS.fd_upsN_ge_one, TS.superset_ratio` · `ThmS/FD/SuperExp:TS.qN_le_rN` · `ThmS/FD/Threshold:TS.m_ev_NCond` · `ThmS/FD/Under:TS.u_pd_exp, TS.under_ratio_good, TS.under_ratio_signal` · `ThmS/FD/UnderMass:TS.u_C_le, TS.under_mass_le, TS.under_tail_expect`<br>**g17** `ThmS/FD/Main:TS.Zi_expect, TS.Ziv_expect`<br>**g15** `ThmS/FD/Assembly:TS.Zi_pointwise, TS.Ziv_pointwise` · `ThmS/FD/OnGood:TS.onGood_a, TS.onGood_b, TS.onGood_c, TS.onGood_d` |
+| `TS.FDHyp`<br>Fields `hs0`, `hA`, `hM`, `hφ0`, `hφ1`, `hg0`, `hc`, `nc`, `hp`, `hpA`, `cl` | 149 | 12 | 2 | R | **g6** `ThmS/FD/Assembly:TS.Zi_pointwise, TS.Ziv_pointwise, TS.a_sum_Jsamp, TS.a_superset_le, TS.a_under_le, TS.signal_kappa` · `ThmS/FD/Main:TS.m_H_expect, TS.m_bad_le, TS.thmFD` · `ThmS/FD/OnGood:TS.g1_bounds, TS.n_ge, TS.onGood_En, TS.onGood_a, TS.onGood_b, TS.onGood_c, TS.onGood_d` · `ThmS/FD/Super:TS.superset_ratio, TS.superset_sum_le` · `ThmS/FD/SuperExp:TS.ups_expect` · `ThmS/FD/Under:TS.u_pd_exp, TS.under_ratio_good, TS.under_ratio_signal` · `ThmS/FD/UnderMass:TS.u_C_le, TS.under_mass_le, TS.under_tail_expect`<br>**g17** `ThmS/FD/Main:TS.Zi_expect, TS.Ziv_expect`<br>**g12** `ThmS/FD/Assembly:TS.postProb_split_msharp`<br>**g18** `ThmS/FD/Main:TS.Z_expect` |
+| `TS.Aof_noiseData` | 165 | 3 | 2 | K | **g12** `ThmS/FD/OnGood:TS.fd_Qc_eq`<br>**g15** `ThmS/FD/OnGood:TS.Qc_eq` · `ThmS/FD/Super:TS.fd_Qc_eq` |
+| `TS.Omega_noiseData` | 170 | 4 | 2 | K | **g6** `ThmS/FD/Frame:TS.postProb_le_sum_lr, TS.postProb_mono` |
+| `TS.msharp_add_le` | 176 | 55 | 2 | A · branch | **g6** `ThmS/FD/OnGood:TS.onGood_b` |
+| `TS.yc_eq` | 233 | 3 | 2 | K | **g12** `ThmS/FD/OnGood:TS.fd_yc_add`<br>**g15** `ThmS/FD/OnGood:TS.yc_add` · `ThmS/FD/Super:TS.fd_yc_add` |
+| `TS.Qc_eq_sub` | 238 | 5 | 2 | K | **g6** `ThmS/FD/Super:TS.superset_ratio` · `ThmS/FD/Under:TS.under_ratio_good` |
+| `TS.twob_add_Qc_pos` | 245 | 7 | 2 | K | **g6** `ThmS/FD/Frame:TS.ell_pos, TS.ell_pos_of_mem, TS.lr_eq` |
+| `TS.ell_pos_of_mem` | 254 | 7 | 2 | K | **g6** `ThmS/FD/Frame:TS.postProb_le_sum_lr, TS.sum_ell_pos` |
+| `TS.sum_ell_pos` | 263 | 4 | 2 | K | **g6** `ThmS/FD/Frame:TS.one_sub_postModel` |
+| `TS.modelPrior_noiseData` | 269 | 4 | 2 | K | **g6** `ThmS/FD/Frame:TS.ell_pos, TS.lr_eq` |
+| `TS.wPrior_card_pos` | 274 | 5 | 2 | K | **g6** `ThmS/FD/Frame:TS.ell_pos, TS.lr_eq` |
+| `TS.lr_eq` | 282 | 14 | 2 | K | **g6** `ThmS/FD/Super:TS.superset_ratio` · `ThmS/FD/Under:TS.under_ratio_crude, TS.under_ratio_good` |
+| `TS.ell_pos` | 298 | 11 | 2 | K | **g6** `ThmS/FD/Super:TS.fd_lr_mul, TS.fd_lr_nonneg, TS.fd_lr_self` |
+| `TS.postProb_le_sum_lr` | 311 | 19 | 2 | K | **g12** `ThmS/FD/Assembly:TS.postProb_split_msharp`<br>**g15** `ThmS/FD/Assembly:TS.Zi_pointwise, TS.Ziv_pointwise` |
+| `TS.one_sub_postModel` | 332 | 12 | 2 | K | **g6** `ThmS/FD/Assembly:TS.Zi_pointwise` |
+| `TS.postProb_mono` | 346 | 15 | 2 | K | **g12** `ThmS/FD/Assembly:TS.postProb_split_msharp`<br>**g15** `ThmS/FD/Assembly:TS.Zi_pointwise, TS.Ziv_pointwise` |
+| `TS.postProb_union_le` | 363 | 12 | 2 | K | **g12** `ThmS/FD/Assembly:TS.postProb_split_msharp`<br>**g15** `ThmS/FD/Assembly:TS.Zi_pointwise, TS.Ziv_pointwise` |
+
+### ThmS/FD/Good.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `TS.good_bad_le` | 21 | 34 | 2 | R | **g6** `ThmS/FD/Main:TS.m_bad_le` |
+
+### ThmS/FD/GoodDefs.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `TS.G1` | 25 | 2 | 2 | K | **g6** `ThmS/FD/Good:TS.good_bad_le` · `ThmS/FD/GoodDefs:TS.Good, TS.measurableSet_good` · `ThmS/FD/GoodG12:TS.g1_bad_le` · `ThmS/FD/OnGood:TS.g1_bounds, TS.onGood_a` |
+| `TS.G2` | 29 | 3 | 2 | R | **g6** `ThmS/FD/Good:TS.good_bad_le` · `ThmS/FD/GoodDefs:TS.Good, TS.measurableSet_good` · `ThmS/FD/GoodG12:TS.g2_bad_le` |
+| `TS.G3` | 34 | 3 | 2 | A · branch | **g6** `ThmS/FD/Good:TS.good_bad_le` · `ThmS/FD/GoodDefs:TS.Good, TS.measurableSet_good` · `ThmS/FD/GoodG34:TS.g3_bad_le` |
+| `TS.G4` | 39 | 3 | 2 | A · branch | **g6** `ThmS/FD/Good:TS.good_bad_le` · `ThmS/FD/GoodDefs:TS.Good, TS.measurableSet_good` · `ThmS/FD/GoodG34:TS.g4_bad_le` |
+| `TS.Good`<br>Fields `g1`, `g2`, `g3`, `g4` | 44 | 5 | 2 | R | **g6** `ThmS/FD/Assembly:TS.Zi_pointwise, TS.Ziv_pointwise, TS.a_sum_Jsamp, TS.a_superset_le, TS.a_under_le, TS.signal_kappa` · `ThmS/FD/Good:TS.good_bad_le` · `ThmS/FD/GoodDefs:TS.measurableSet_good` · `ThmS/FD/Main:TS.m_bad_le` · `ThmS/FD/OnGood:TS.onGood_En, TS.onGood_b, TS.onGood_c, TS.onGood_d` · `ThmS/FD/Super:TS.superset_ratio, TS.superset_sum_le` · `ThmS/FD/Under:TS.under_ratio_good, TS.under_ratio_signal` · `ThmS/FD/UnderMass:TS.under_mass_le`<br>**g17** `ThmS/FD/Main:TS.Zi_expect, TS.Ziv_expect`<br>**g18** `ThmS/FD/Main:TS.Z_expect` |
+| `TS.measurableSet_good` | 51 | 36 | 2 | R | **g6** `ThmS/FD/Main:TS.m_bad_le`<br>**g17** `ThmS/FD/Main:TS.Zi_expect, TS.Ziv_expect`<br>**g18** `ThmS/FD/Main:TS.Z_expect` |
+
+### ThmS/FD/GoodG12.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `TS.log_le_A_log` | 29 | 6 | 2 | K | **g6** `ThmS/FD/GoodG12:TS.chi_thr_le` · `ThmS/FD/GoodG34:TS.g4_thr_le` |
+| `TS.chi_thr_le` | 37 | 10 | 2 | R | **g6** `ThmS/FD/GoodG12:TS.g2_bad_le` · `ThmS/FD/GoodG34:TS.g3_bad_le` |
+| `TS.union_chi_le` | 53 | 66 | 2 | R | **g6** `ThmS/FD/GoodG12:TS.g2_bad_le` · `ThmS/FD/GoodG34:TS.g3_bad_le` |
+| `TS.g1_bad_le` | 124 | 22 | 2 | R | **g6** `ThmS/FD/Good:TS.good_bad_le` |
+| `TS.g2_bad_le` | 148 | 28 | 2 | R | **g6** `ThmS/FD/Good:TS.good_bad_le` |
+
+### ThmS/FD/GoodG34.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `TS.g3_bad_le` | 26 | 30 | 2 | A · branch | **g6** `ThmS/FD/Good:TS.good_bad_le` |
+| `TS.card_sdiff_le_filter` | 61 | 31 | 2 | A · branch | **g6** `ThmS/FD/GoodG34:TS.g4_bad_le` |
+| `TS.g4_thr_le` | 95 | 17 | 2 | A · branch | **g6** `ThmS/FD/GoodG34:TS.g4_bad_le` |
+| `TS.g4_bad_le` | 114 | 75 | 2 | A · branch | **g6** `ThmS/FD/Good:TS.good_bad_le` |
+
+### ThmS/FD/Main.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `TS.m_inv_sqrt_le_rN` | 30 | 7 | 2 | K | **g6** `ThmS/FD/Main:TS.m_inv_le_rN`<br>**g17** `ThmS/FD/Main:TS.Zi_expect, TS.Ziv_expect`<br>**g18** `ThmS/FD/Main:TS.Z_expect` |
+| `TS.m_inv_le_rN` | 38 | 4 | 2 | K | **g6** `ThmS/FD/Main:TS.m_inv_sq_le_rN`<br>**g17** `ThmS/FD/Main:TS.Zi_expect, TS.Ziv_expect`<br>**g18** `ThmS/FD/Main:TS.Z_expect` |
+| `TS.m_inv_sq_le_rN` | 43 | 3 | 2 | K | **g6** `ThmS/FD/Main:TS.m_H_expect` |
+| `TS.m_logtail` | 48 | 32 | 2 | K | **g6** `ThmS/FD/Main:TS.m_H_expect` |
+| `TS.m_ae_nonconst` | 82 | 4 | 2 | K | **g17** `ThmS/FD/Main:TS.Zi_expect, TS.Ziv_expect`<br>**g18** `ThmS/FD/Main:TS.thmFD` |
+| `TS.m_bad_le` | 89 | 11 | 2 | R | **g17** `ThmS/FD/Main:TS.Zi_expect, TS.Ziv_expect`<br>**g18** `ThmS/FD/Main:TS.Z_expect` |
+| `TS.m_lin3` | 102 | 15 | 2 | R | **g6** `ThmS/FD/Main:TS.m_H_expect` |
+| `TS.m_assemble` | 119 | 21 | 2 | R | **g17** `ThmS/FD/Main:TS.Zi_expect, TS.Ziv_expect`<br>**g18** `ThmS/FD/Main:TS.Z_expect` |
+| `TS.KH` | 142 | 4 | 2 | R | **g6** `ThmS/FD/Main:TS.m_H_expect, TS.m_KH_nonneg`<br>**g17** `ThmS/FD/Main:TS.Zi_expect, TS.Ziv_expect`<br>**g18** `ThmS/FD/Main:TS.Z_expect, TS.thmFD` |
+| `TS.m_cq_nonneg` | 147 | 1 | 2 | K | **g6** `ThmS/FD/Main:TS.m_H_expect, TS.m_KH_nonneg` |
+| `TS.m_KH_nonneg` | 149 | 11 | 2 | R | **g17** `ThmS/FD/Main:TS.Zi_expect, TS.Ziv_expect`<br>**g18** `ThmS/FD/Main:TS.Z_expect` |
+| `TS.m_H_measurable` | 161 | 6 | 2 | R | **g17** `ThmS/FD/Main:TS.Zi_expect, TS.Ziv_expect`<br>**g18** `ThmS/FD/Main:TS.Z_expect` |
+| `TS.m_H_expect` | 169 | 87 | 2 | R | **g17** `ThmS/FD/Main:TS.Zi_expect, TS.Ziv_expect`<br>**g18** `ThmS/FD/Main:TS.Z_expect` |
+| `TS.exists_n0FD` | 260 | 5 | 2 | R | **g6** `ThmS/FD/Main:TS.thmFD` |
+| `TS.Ziv_expect` | 267 | 40 | 2 | R | **g17** `ThmS/FD/Main:TS.thmFD` |
+| `TS.Zi_expect` | 309 | 41 | 2 | R | **g17** `ThmS/FD/Main:TS.thmFD` |
+| `TS.thmFD` | 354 | 17 | 2 | R | **g6** `ThmS/Proof:thm_th_select` |
+
+### ThmS/FD/OnGood.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `TS.fd_sq_nonneg` | 26 | 2 | 2 | K | **g6** `ThmS/FD/Super:TS.superset_ratio, TS.superset_sum_le` · `ThmS/FD/Under:TS.signal_lower, TS.u_sq_add_ge, TS.under_ratio_good`<br>**g12** `ThmS/FD/OnGood:TS.onGood_En, TS.onGood_c, TS.onGood_d` |
+| `TS.mul_div_self'` (private) | 29 | 2 | 2 | K | **g6** `ThmS/FD/OnGood:TS.N_one_sub_delta, TS.onGood_En` |
+| `TS.three_sqrt_eq` (private) | 33 | 5 | 2 | K | **g6** `ThmS/FD/OnGood:TS.g1_bounds` |
+| `TS.n_ge` (private) | 39 | 2 | 2 | R | **g6** `ThmS/FD/OnGood:TS.g1_bounds, TS.onGood_En, TS.onGood_a, TS.onGood_b, TS.onGood_c, TS.onGood_d` |
+| `TS.g1_bounds` (private) | 43 | 9 | 2 | R | **g6** `ThmS/FD/OnGood:TS.onGood_En, TS.onGood_a, TS.onGood_b` |
+| `TS.sq_add_le` (private) | 53 | 6 | 2 | K | **g6** `ThmS/FD/OnGood:TS.onGood_a` |
+| `TS.fd_yc_add` | 60 | 3 | 2 | K | **g6** `ThmS/FD/Super:TS.fd_projdiff_yc` · `ThmS/FD/Under:TS.under_ratio_signal`<br>**g12** `ThmS/FD/OnGood:TS.onGood_a, TS.resid_eq` |
+| `TS.fd_Qc_eq` | 64 | 4 | 2 | K | **g6** `ThmS/FD/Super:TS.fd_Qc_nonneg` · `ThmS/FD/Under:TS.u_Qc_anti`<br>**g12** `ThmS/FD/OnGood:TS.onGood_b, TS.onGood_c` |
+| `TS.fd_proj_mu` | 70 | 5 | 2 | K | **g6** `ThmS/FD/Super:TS.fd_projdiff_yc` · `ThmS/FD/Under:TS.under_ratio_signal`<br>**g12** `ThmS/FD/OnGood:TS.resid_eq` |
+| `TS.resid_eq` (private) | 77 | 4 | 2 | K | **g6** `ThmS/FD/OnGood:TS.onGood_b, TS.onGood_c` |
+| `TS.resid_le` (private) | 83 | 5 | 2 | K | **g6** `ThmS/FD/OnGood:TS.onGood_c` |
+| `TS.PT_empty_mulVec` (private) | 90 | 4 | 2 | K | **g6** `ThmS/FD/OnGood:TS.onGood_c` |
+| `TS.lambdaMin_sub` (private) | 96 | 16 | 2 | A · branch | **g6** `ThmS/FD/OnGood:TS.onGood_c` |
+| `TS.PT_PT_of_subset` (private) | 114 | 4 | 2 | K | **g6** `ThmS/FD/OnGood:TS.pyth_sub` |
+| `TS.pyth_sub` (private) | 120 | 16 | 2 | K | **g6** `ThmS/FD/OnGood:TS.onGood_c` |
+| `TS.CmF_nonneg` (private) | 137 | 7 | 2 | A · branch | **g6** `ThmS/FD/OnGood:TS.onGood_En` |
+| `TS.CAF_pos` (private) | 145 | 1 | 2 | A · branch | **g6** `ThmS/FD/OnGood:TS.onGood_En, TS.onGood_b` |
+| `TS.N_one_sub_delta` (private) | 148 | 7 | 2 | K | **g6** `ThmS/FD/OnGood:TS.onGood_En, TS.onGood_b` |
+| `TS.onGood_a` | 157 | 30 | 2 | R | **g6** `ThmS/FD/OnGood:TS.onGood_En, TS.onGood_d` |
+| `TS.onGood_b` | 190 | 31 | 2 | R | **g6** `ThmS/FD/Super:TS.superset_ratio` |
+| `TS.onGood_c` | 225 | 53 | 2 | A · branch | **g6** `ThmS/FD/Under:TS.under_ratio_good` |
+| `TS.onGood_En` | 282 | 23 | 2 | A · branch | **g6** `ThmS/FD/Under:TS.under_ratio_good` |
+| `TS.onGood_d` | 307 | 39 | 2 | A · branch | **g6** `ThmS/FD/Super:TS.superset_ratio` · `ThmS/FD/Under:TS.under_ratio_good` |
+
+### ThmS/FD/SizeDen.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `TS.cIGw` | 29 | 1 | 2 | A · branch | **g6** `ThmS/FD/SizeDen:TS.cIGw_isLeast, TS.cIGw_le, TS.cIGw_pos, TS.cden, TS.den_sign, TS.den_win` |
+| `TS.rhoBar` | 32 | 1 | 2 | A · branch | **g6** `ThmS/FD/SizeDen:TS.cden, TS.den_sign` |
+| `TS.cden` | 35 | 1 | 2 | A · branch | **g6** `ThmS/FD/SizeDen:TS.cden_pos, TS.den_sign` · `ThmS/FD/SizeTail:TS.CT, TS.sizeTail_general, TS.sizeTail_msharp` |
+| `TS.igDens_contW` (private) | 37 | 13 | 2 | A · branch | **g6** `ThmS/FD/SizeDen:TS.cIGw_isLeast` |
+| `TS.cIGw_isLeast` | 52 | 9 | 2 | A · branch | **g6** `ThmS/FD/SizeDen:TS.cIGw_le, TS.cIGw_pos` |
+| `TS.cIGw_le` | 63 | 3 | 2 | A · branch | **g6** `ThmS/FD/SizeDen:TS.den_win` |
+| `TS.cIGw_pos` | 67 | 9 | 2 | A · branch | **g6** `ThmS/FD/SizeDen:TS.cden_pos, TS.den_win` |
+| `TS.cden_pos` | 77 | 3 | 2 | A · branch | **g6** `ThmS/FD/SizeTail:TS.sizeTail_general, TS.sizeTail_msharp` |
+| `TS.winLo` | 84 | 1 | 2 | A · branch | **g6** `ThmS/FD/SizeDen:TS.den_win, TS.win_pt` |
+| `TS.win_pt` | 89 | 79 | 2 | A · branch | **g6** `ThmS/FD/SizeDen:TS.den_win` |
+| `TS.den_win` | 172 | 81 | 2 | A · branch | **g6** `ThmS/FD/SizeDen:TS.den_sign` |
+| `TS.lambdaMin_gram_mul_le` | 255 | 22 | 2 | A · branch | **g6** `ThmS/FD/SizeDen:TS.den_sign` |
+| `TS.Aof_DX_eq` | 279 | 2 | 2 | A · branch | **g6** `ThmS/FD/SizeDen:TS.den_sign` · `ThmS/FD/SizeTail:TS.sizeTail_general` |
+| `TS.den_sign` | 284 | 57 | 2 | A · branch | **g6** `ThmS/FD/SizeTail:TS.sizeTail_general` |
+
+### ThmS/FD/SizeScale.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `TS.SG` | 28 | 2 | 2 | A · branch | **g6** `ThmS/FD/SizeScale:TS.SG_bad_le, TS.SG_imp` · `ThmS/FD/SizeTail:TS.sizeTail_general` |
+| `TS.CB` | 32 | 1 | 2 | A · branch | **g6** `ThmS/FD/SizeScale:TS.SG_bad_le` · `ThmS/FD/SizeTail:TS.CT, TS.sizeTail_general, TS.sizeTail_msharp` |
+| `TS.sy_sq_eq` | 35 | 18 | 2 | A · branch | **g6** `ThmS/FD/SizeScale:TS.SG_imp` |
+| `TS.SG_imp` | 55 | 23 | 2 | A · branch | **g6** `ThmS/FD/SizeTail:TS.sizeTail_general` |
+| `TS.SG_bad_le` | 80 | 91 | 2 | A · branch | **g6** `ThmS/FD/SizeTail:TS.sizeTail_general` |
+
+### ThmS/FD/SizeTail.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `TS.CT` | 31 | 1 | 2 | A · branch | **g6** `ThmS/FD/SizeTail:TS.sizeTail_msharp`<br>**g17** `ThmS/FD/Main:TS.Zi_expect, TS.Ziv_expect`<br>**g18** `ThmS/FD/Main:TS.Z_expect, TS.thmFD` |
+| `TS.S0_mem_Omega` | 34 | 8 | 2 | K | **g6** `ThmS/FD/SizeTail:TS.sizeTail_general, TS.sizeTail_msharp`<br>**g12** `ThmS/FD/Assembly:TS.postProb_split_msharp`<br>**g15** `ThmS/FD/Assembly:TS.Zi_pointwise, TS.Ziv_pointwise` |
+| `TS.postProb_le_one'` | 44 | 10 | 2 | K | **g6** `ThmS/FD/Assembly:TS.Zi_pointwise, TS.Ziv_pointwise` · `ThmS/FD/SizeTail:TS.sizeTail_general` |
+| `TS.prior_tail_gen` | 57 | 38 | 2 | A · branch | **g6** `ThmS/FD/SizeTail:TS.prior_tail_msharp` |
+| `TS.prior_tail_msharp` | 98 | 51 | 2 | A · branch | **g6** `ThmS/FD/SizeTail:TS.sizeTail_msharp` |
+| `TS.sizeTail_general` | 154 | 125 | 2 | A · branch | **g6** `ThmS/FD/SizeTail:TS.sizeTail_msharp` |
+| `TS.sizeTail_msharp` | 282 | 66 | 2 | A · branch | **g17** `ThmS/FD/Main:TS.Zi_expect, TS.Ziv_expect`<br>**g18** `ThmS/FD/Main:TS.Z_expect` |
+
+### ThmS/FD/Super.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `TS.ups` | 28 | 5 | 2 | R | **g6** `ThmS/FD/Assembly:TS.Zi_pointwise, TS.a_superset_le, TS.a_underTerm_nonneg, TS.a_under_le, TS.underTerm` · `ThmS/FD/Main:TS.m_H_expect, TS.m_H_measurable` · `ThmS/FD/Super:TS.superset_sum_le, TS.ups_measurable, TS.ups_nonneg` · `ThmS/FD/SuperExp:TS.ups_expect` · `ThmS/FD/UnderMass:TS.under_mass_le, TS.under_tail_expect`<br>**g17** `ThmS/FD/Main:TS.Zi_expect, TS.Ziv_expect`<br>**g18** `ThmS/FD/Main:TS.Z_expect` |
+| `TS.fd_wP_nonneg` | 36 | 1 | 2 | K | **g6** `ThmS/FD/Super:TS.superset_ratio, TS.superset_sum_le, TS.ups_nonneg` · `ThmS/FD/SuperExp:TS.ups_expect` |
+| `TS.fd_Qc_nonneg` | 38 | 3 | 2 | K | **g6** `ThmS/FD/Super:TS.superset_ratio` · `ThmS/FD/Under:TS.under_ratio_crude, TS.under_ratio_good` |
+| `TS.fd_bsc_pos` | 42 | 5 | 2 | K | **g6** `ThmS/FD/Super:TS.superset_ratio` · `ThmS/FD/Under:TS.under_ratio_crude, TS.under_ratio_good` |
+| `TS.fd_quad_le` | 49 | 8 | 2 | K | **g6** `ThmS/FD/Super:TS.fd_tdiff` · `ThmS/FD/Under:TS.under_ratio_good` |
+| `TS.fd_M_le` | 59 | 5 | 2 | K | **g6** `ThmS/FD/Super:TS.fd_tdiff` · `ThmS/FD/Under:TS.under_ratio_good` |
+| `TS.fd_M_ge` | 66 | 11 | 2 | A · branch | **g6** `ThmS/FD/Super:TS.fd_tdiff` · `ThmS/FD/Under:TS.under_ratio_good` |
+| `TS.fd_projdiff_sq` | 79 | 5 | 2 | K | **g6** `ThmS/FD/Super:TS.superset_ratio` · `ThmS/FD/Under:TS.under_ratio_good` |
+| `TS.fd_projdiff_yc` | 86 | 6 | 2 | K | **g6** `ThmS/FD/Super:TS.superset_ratio` |
+| `TS.fd_lr_mul` | 94 | 7 | 2 | K | **g6** `ThmS/FD/UnderMass:TS.under_mass_le` |
+| `TS.fd_lr_nonneg` | 102 | 3 | 2 | K | **g6** `ThmS/FD/Assembly:TS.a_sum_Jsamp, TS.a_superset_le` · `ThmS/FD/UnderMass:TS.under_mass_le` |
+| `TS.fd_lr_self` | 106 | 3 | 2 | K | **g6** `ThmS/FD/UnderMass:TS.under_mass_le` |
+| `TS.fd_rpow_half_sq` | 111 | 3 | 2 | K | **g6** `ThmS/FD/Super:TS.fd_det_part` · `ThmS/FD/Under:TS.u_pd_le` |
+| `TS.fd_sq_rpow_half` | 116 | 3 | 2 | K | **g6** `ThmS/FD/SuperExp:TS.fd_weight_eq` · `ThmS/FD/Under:TS.u_pd_exp` · `ThmS/FD/UnderMass:TS.under_tail_expect` |
+| `TS.fd_upsN_ge_one` | 121 | 29 | 2 | R | **g6** `ThmS/FD/Super:TS.superset_sum_le` |
+| `TS.ups_nonneg` | 151 | 11 | 2 | K | **g6** `ThmS/FD/Assembly:TS.Zi_pointwise, TS.a_superset_le, TS.a_underTerm_nonneg, TS.a_under_le` · `ThmS/FD/Main:TS.m_H_expect`<br>**g17** `ThmS/FD/Main:TS.Zi_expect`<br>**g18** `ThmS/FD/Main:TS.Z_expect` |
+| `TS.fd_chiJ_continuous` | 163 | 4 | 2 | K | **g6** `ThmS/FD/Super:TS.fd_trunc_measurable` |
+| `TS.fd_trunc_measurable` | 169 | 6 | 2 | K | **g6** `ThmS/FD/Super:TS.ups_measurable` · `ThmS/FD/SuperExp:TS.ups_expect` |
+| `TS.ups_measurable` | 177 | 4 | 2 | K | **g6** `ThmS/FD/Main:TS.m_H_expect, TS.m_H_measurable` · `ThmS/FD/UnderMass:TS.under_tail_expect` |
+| `TS.fd_coef` | 183 | 12 | 2 | K | **g6** `ThmS/FD/Super:TS.superset_ratio` |
+| `TS.fd_det_part` | 197 | 22 | 2 | K | **g6** `ThmS/FD/Super:TS.superset_ratio` |
+| `TS.fd_score_part` | 221 | 22 | 2 | R | **g6** `ThmS/FD/Super:TS.superset_ratio` |
+| `TS.fd_tdiff` | 245 | 16 | 2 | A · branch | **g6** `ThmS/FD/Super:TS.superset_ratio` |
+| `TS.superset_ratio` | 264 | 68 | 2 | R | **g6** `ThmS/FD/Super:TS.superset_sum_le` |
+| `TS.superset_sum_le` | 339 | 36 | 2 | R | **g6** `ThmS/FD/Assembly:TS.a_superset_le` · `ThmS/FD/UnderMass:TS.under_mass_le` |
+
+### ThmS/FD/SuperExp.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `TS.KS` | 23 | 1 | 2 | R | **g6** `ThmS/FD/Main:TS.KH, TS.m_H_expect, TS.m_KH_nonneg` · `ThmS/FD/SuperExp:TS.KS_nonneg, TS.fd_prior_count, TS.ups_expect` · `ThmS/FD/UnderMass:TS.under_tail_expect` |
+| `TS.KS_summable` | 25 | 14 | 2 | K | **g6** `ThmS/FD/SuperExp:TS.fd_prior_count` |
+| `TS.KS_nonneg` | 40 | 2 | 2 | K | **g6** `ThmS/FD/Main:TS.m_H_expect, TS.m_KH_nonneg` · `ThmS/FD/UnderMass:TS.under_tail_expect` |
+| `TS.qN_le_rN` | 44 | 21 | 2 | R | **g6** `ThmS/FD/Main:TS.m_H_expect` · `ThmS/FD/UnderMass:TS.under_tail_expect` |
+| `TS.fd_weight_eq` | 67 | 14 | 2 | K | **g6** `ThmS/FD/SuperExp:TS.ups_expect` |
+| `TS.fd_prior_count` | 85 | 70 | 2 | K | **g6** `ThmS/FD/SuperExp:TS.ups_expect` |
+| `TS.ups_expect` | 157 | 88 | 2 | R | **g6** `ThmS/FD/Main:TS.m_H_expect` · `ThmS/FD/UnderMass:TS.under_tail_expect` |
+
+### ThmS/FD/Threshold.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `TS.m_ev_pow` | 20 | 13 | 2 | K | **g6** `ThmS/FD/Threshold:TS.m_ev_NCond, TS.m_ev_delta, TS.m_ev_delta2, TS.m_ev_eps, TS.m_ev_floor, TS.m_ev_logN, TS.m_ev_prior, TS.m_ev_q, TS.m_ev_rho, TS.m_ev_sig, TS.m_ev_sqrt` |
+| `TS.m_ev_sqrt` | 35 | 12 | 2 | K | **g6** `ThmS/FD/Threshold:TS.m_ev_NCond, TS.m_ev_delta, TS.m_ev_delta2` |
+| `TS.m_CA_pos` | 48 | 1 | 2 | A · branch | **g6** `ThmS/FD/Threshold:TS.m_eps_le, TS.m_ev_delta, TS.m_ev_eps, TS.m_ev_q` |
+| `TS.m_Cm_pos` | 50 | 6 | 2 | A · branch | **g6** `ThmS/FD/Threshold:TS.m_eps_le, TS.m_ev_delta, TS.m_ev_eps` |
+| `TS.m_ev_logN` | 57 | 5 | 2 | K | **g6** `ThmS/FD/Threshold:TS.m_ev_NCond` |
+| `TS.m_ev_delta` | 63 | 19 | 2 | R | **g6** `ThmS/FD/Threshold:TS.m_ev_NCond, TS.m_ev_eps` |
+| `TS.m_ev_floor` | 83 | 5 | 2 | A · branch | **g6** `ThmS/FD/Threshold:TS.m_ev_NCond` |
+| `TS.m_ev_delta2` | 89 | 20 | 2 | A · branch | **g6** `ThmS/FD/Threshold:TS.m_ev_NCond` |
+| `TS.m_ev_rho` | 110 | 14 | 2 | A · branch | **g6** `ThmS/FD/Threshold:TS.m_ev_NCond` |
+| `TS.m_Lstar_pos` | 125 | 6 | 2 | K | **g6** `ThmS/FD/Threshold:TS.m_ev_sig` |
+| `TS.m_ev_sig` | 132 | 19 | 2 | K | **g6** `ThmS/FD/Threshold:TS.m_ev_NCond` |
+| `TS.m_ev_prior` | 152 | 14 | 2 | K | **g6** `ThmS/FD/Threshold:TS.m_ev_NCond` |
+| `TS.m_eps_le` | 168 | 70 | 2 | K | **g6** `ThmS/FD/Threshold:TS.m_ev_eps` |
+| `TS.m_ev_eps` | 242 | 11 | 2 | R | **g6** `ThmS/FD/Threshold:TS.m_ev_NCond, TS.m_ev_q` |
+| `TS.m_q_alg` | 255 | 8 | 2 | R | **g6** `ThmS/FD/Threshold:TS.m_ev_q` |
+| `TS.m_ev_q` | 264 | 20 | 2 | R | **g6** `ThmS/FD/Threshold:TS.m_ev_NCond` |
+| `TS.m_ev_NCond` | 286 | 6 | 2 | R | **g6** `ThmS/FD/Main:TS.exists_n0FD` |
+
+### ThmS/FD/Under.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `TS.u_wPrior_iter` | 29 | 12 | 2 | K | **g6** `ThmS/FD/Under:TS.u_pd_le` |
+| `TS.u_card_union` | 43 | 2 | 2 | K | **g6** `ThmS/FD/Under:TS.u_pd_le` |
+| `TS.u_pd_le` | 47 | 18 | 2 | K | **g6** `ThmS/FD/Under:TS.under_ratio_crude, TS.under_ratio_good` |
+| `TS.u_Qc_anti` | 67 | 4 | 2 | K | **g6** `ThmS/FD/Under:TS.under_ratio_crude, TS.under_ratio_good` |
+| `TS.u_score` | 73 | 46 | 2 | A · branch | **g6** `ThmS/FD/Under:TS.under_ratio_good` |
+| `TS.u_mu_eq` | 124 | 9 | 2 | K | **g6** `ThmS/FD/Under:TS.signal_lower` |
+| `TS.u_colSub_mulVec` | 135 | 7 | 2 | K | **g6** `ThmS/FD/Under:TS.signal_lower` |
+| `TS.u_sq_add_ge` | 144 | 6 | 2 | K | **g6** `ThmS/FD/Under:TS.under_ratio_signal` |
+| `TS.u_pd_exp` | 152 | 26 | 2 | R | **g6** `ThmS/FD/Under:TS.under_ratio_signal` |
+| `TS.under_ratio_crude` | 183 | 19 | 2 | K | **g6** `ThmS/FD/Under:TS.under_ratio_crude'` |
+| `TS.under_ratio_crude'` | 204 | 18 | 2 | K | **g6** `ThmS/FD/UnderMass:TS.under_mass_le` |
+| `TS.under_ratio_good` | 225 | 81 | 2 | A · branch | **g6** `ThmS/FD/Under:TS.under_ratio_signal` |
+| `TS.signal_lower` | 311 | 41 | 2 | A · branch | **g6** `ThmS/FD/Assembly:TS.signal_kappa` |
+| `TS.under_ratio_signal` | 355 | 37 | 2 | R | **g6** `ThmS/FD/Assembly:TS.signal_kappa` |
+
+### ThmS/FD/UnderMass.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `TS.u_inter_union_sdiff` | 27 | 4 | 2 | K | **g6** `ThmS/FD/UnderMass:TS.u_fibre_card` |
+| `TS.u_fibre_card` | 33 | 13 | 2 | K | **g6** `ThmS/FD/UnderMass:TS.under_mass_le` |
+| `TS.under_mass_le` | 52 | 93 | 2 | R | **g6** `ThmS/FD/Assembly:TS.a_under_le` |
+| `TS.u_C_le` | 149 | 21 | 2 | R | **g6** `ThmS/FD/UnderMass:TS.under_tail_expect` |
+| `TS.under_tail_expect` | 173 | 54 | 2 | R | **g6** `ThmS/FD/Main:TS.m_H_expect` |
+
+### ThmS/Integrate.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `TS.PD.lossIncl` | 37 | 2 | 2 | K | **g6** `ThmS/Integrate:TS.PD.expectation_bound, TS.PD.lossIncl_le_Ziv, TS.PD.lossIncl_le_one, TS.PD.meas_lossIncl` · `ThmS/Proof:thm_th_select` |
+| `TS.PD.FDConclusion` | 41 | 6 | 2 | R | **g6** `ThmS/Integrate:TS.PD.expectation_bound` · `ThmS/Proof:thm_th_select` |
+| `TS.PD.postProb_model_add_compl` | 52 | 17 | 2 | K | **g6** `ThmS/Integrate:TS.PD.lossIncl_le_Ziv` |
+| `TS.PD.meas_exceptional` | 70 | 8 | 2 | K | **g6** `ThmS/Integrate:TS.PD.meas_lossExact, TS.PD.meas_lossIncl`<br>**g1** `Cor2/LemmaR:Cor2.measurable_lossExact` |
+| `TS.PD.meas_postProb_model` | 79 | 8 | 2 | K | **g6** `ThmS/Integrate:TS.PD.meas_lossExact, TS.PD.meas_lossIncl`<br>**g1** `Cor2/LemmaR:Cor2.measurable_lossExact` |
+| `TS.PD.meas_lossIncl` | 88 | 6 | 2 | K | **g6** `ThmS/Integrate:TS.PD.expectation_bound` |
+| `TS.PD.meas_lossExact` | 95 | 6 | 2 | K | **g6** `ThmS/Integrate:TS.PD.expectation_bound` |
+| `TS.PD.lossIncl_le_one` | 102 | 8 | 2 | K | **g6** `ThmS/Integrate:TS.PD.expectation_bound, TS.PD.lossIncl_le_Ziv` |
+| `TS.PD.lossExact_le_one` | 111 | 8 | 2 | K | **g6** `ThmS/Integrate:TS.PD.expectation_bound, TS.PD.lossExact_le_Zi`<br>**g1** `Cor2/LemmaR:Cor2.lossExact_le_one` |
+| `TS.PD.exceptional_noiseData_iff` | 122 | 14 | 2 | K | **g6** `ThmS/Integrate:TS.PD.lossExact_le_Zi, TS.PD.lossIncl_le_Ziv` |
+| `TS.PD.lossIncl_le_Ziv` | 138 | 18 | 2 | R | **g6** `ThmS/Integrate:TS.PD.expectation_bound` |
+| `TS.PD.lossExact_le_Zi` | 158 | 10 | 2 | K | **g6** `ThmS/Integrate:TS.PD.expectation_bound` |
+| `TS.PD.lintegral_le_good` | 173 | 37 | 2 | K | **g6** `ThmS/Integrate:TS.PD.expectation_bound` |
+| `TS.PD.exists_onset_rN` | 214 | 23 | 2 | K | **g6** `ThmS/Integrate:TS.PD.expectation_bound` |
+| `TS.PD.expectation_bound` | 240 | 109 | 2 | R | **g6** `ThmS/Proof:thm_th_select` |
+
+### ThmS/Proof.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `thm_th_select` | 64 | 111 | 2 | C | **g6** `ThmS/Proof:cor_fixed_effects`<br>**g2** `Cor2G/RefAndTransfer:transfer_part2_select`<br>**g1** `Cor2/Proof:Cor2.cor_many_select_uncond` |
+| `cor_fixed_effects` | 189 | 30 | import | C | No direct source caller found. |
+
+### ThmS/Statement.lean
+
+| Declaration on main | Line | Code lines | Roots | Class | Direct callers and refs |
+|---|---:|---:|---|---|---|
+| `j0sel` | 33 | 1 | 2 | C | **g6** `ThmS/Design:TS.PD.card_union_le_qwin` · `ThmS/FD/Assembly:TS.a_underTerm_nonneg, TS.a_under_le, TS.signal_kappa, TS.underTerm` · `ThmS/FD/Defs:TS.FDClass` · `ThmS/FD/GoodDefs:TS.G4` · `ThmS/FD/Main:TS.KH, TS.m_H_expect, TS.m_H_measurable, TS.m_KH_nonneg` · `ThmS/FD/OnGood:TS.onGood_c` · `ThmS/FD/Under:TS.signal_lower, TS.under_ratio_good, TS.under_ratio_signal` · `ThmS/FD/UnderMass:TS.under_mass_le, TS.under_tail_expect` · `ThmS/Statement:Cstar, SmallSetFloor`<br>**g2** `Cor2G/Part1/Thresholds:Cor2G.j0kappa_at_one` |
+| `Cstar` | 36 | 2 | 2 | C | **g6** `ThmS/FD/Assembly:TS.signal_kappa` · `ThmS/FD/Defs:TS.Lstar` · `ThmS/FD/GoodDefs:TS.G4` · `ThmS/FD/GoodG34:TS.g4_bad_le` · `ThmS/FD/Under:TS.under_ratio_signal` · `ThmS/Statement:c0sel` |
+| `c0sel` | 41 | 2 | 2 | C | **g6** `ThmS/Consts:TS.Lstar_le_c0sel, TS.c0sel_lt_of_Csel_lt, TS.c0sel_nonneg` · `ThmS/Statement:Csel` |
+| `Csel` | 45 | 1 | 2 | C | **g6** `ThmS/Consts:TS.c0sel_lt_of_Csel_lt, TS.cor_item1` · `ThmS/Integrate:TS.PD.expectation_bound` · `ThmS/Proof:cor_fixed_effects, thm_th_select` · `ThmS/Statement:nStar`<br>**g2** `Cor2G/Part2/Bridge:Cor2G.P2Bridge.cor2g_part2_select_fg0_uncond, Cor2G.P2Bridge.cor2g_part2_select_fgh_uncond, Cor2G.P2Bridge.cor2g_part2_select_fj_uncond` · `Cor2G/Proof:cor2g_part2_select_fg0, cor2g_part2_select_fgh, cor2g_part2_select_fj` · `Cor2G/RefAndTransfer:transfer_part2_select`<br>**g1** `Cor2/Proof:Cor2.cor_many_select_uncond, cor_many_select` |
+| `rN` | 48 | 1 | 2 | C | **g6** `ThmS/Consts:TS.cor_item1, TS.rN_pos, TS.tendsto_rN` · `ThmS/FD/Main:TS.m_H_expect, TS.m_inv_le_rN, TS.m_inv_sq_le_rN, TS.m_inv_sqrt_le_rN, TS.m_logtail, TS.thmFD` · `ThmS/FD/SuperExp:TS.qN_le_rN` · `ThmS/FD/UnderMass:TS.under_tail_expect` · `ThmS/Integrate:TS.PD.FDConclusion, TS.PD.exists_onset_rN, TS.PD.expectation_bound` · `ThmS/Proof:TS.PD.exists_rate_index, cor_fixed_effects, thm_th_select`<br>**g17** `ThmS/FD/Main:TS.Zi_expect, TS.Ziv_expect`<br>**g2** `Cor2G/Part1/Thresholds:Cor2G.rNKappa_eq_rN_at_one` · `Cor2G/Part2/Bridge:Cor2G.P2Bridge.cor2g_part2_select_fg0_uncond, Cor2G.P2Bridge.cor2g_part2_select_fgh_uncond, Cor2G.P2Bridge.cor2g_part2_select_fj_uncond` · `Cor2G/Proof:cor2g_part2_select_fg0, cor2g_part2_select_fgh, cor2g_part2_select_fj` · `Cor2G/RefAndTransfer:transfer_part2_select`<br>**g15** `ThmS/Consts:TS.rN_antitone`<br>**g1** `Cor2/Proof:Cor2.cor_many_select_uncond, cor_many_select`<br>**g18** `ThmS/FD/Main:TS.Z_expect` |
+| `tNp` | 51 | 1 | 2 | C | **g6** `ThmS/Consts:TS.cor_item1` · `ThmS/Design:TS.PD.design_step` · `ThmS/Reduce:TS.PD.mem_Jsel` · `ThmS/Statement:BetaMinAt, Jsel`<br>**g2** `Cor2G/CapPosterior:Cor2G.Jsel_red` · `Cor2G/Part1/Select:Cor2G.P1Sel.S6`<br>**g1** `Cor2/Counterexamples:Cor2CE.ce1_cand_not_betaMin, Cor2CE.ce1_full_betaMin, Cor2CE.ce2_full_betaMin, Cor2CE.tNp_le, Cor2CE.tNp_two_sq_ge` · `Cor2/NonVacuity:Cor2NV.tNp_two_small` |
+| `nWindow` | 57 | 3 | 2 | C | **g6** `ThmS/Design:TS.PD.design_step, TS.PD.window_of_le` · `ThmS/Integrate:TS.PD.expectation_bound` · `ThmS/Proof:cor_fixed_effects, thm_th_select`<br>**g2** `Cor2G/Part2/Bridge:Cor2G.P2Bridge.cor2g_part2_select_fg0_uncond, Cor2G.P2Bridge.cor2g_part2_select_fgh_uncond, Cor2G.P2Bridge.cor2g_part2_select_fj_uncond` · `Cor2G/Proof:cor2g_part2_select_fg0, cor2g_part2_select_fgh, cor2g_part2_select_fj` · `Cor2G/RefAndTransfer:transfer_part2_select`<br>**g15** `ThmS/Reduce:TS.PD.red_nWindow`<br>**g1** `Cor2/Proof:Cor2.cor_many_select_uncond, cor_many_select` |
+| `SmallSetFloor`<br>Fields `floor` | 66 | 3 | 2 | C | **g6** `ThmS/Reduce:TS.PD.selAssumptions_red` · `ThmS/Statement:SelAssumptions`<br>**g2** `Cor2G/CapPosterior:Cor2G.smallSetFloor_red` · `Cor2G/Part2/Bridge:Cor2G.P2Bridge.cor2g_part2_select_fg0_uncond, Cor2G.P2Bridge.cor2g_part2_select_fgh_uncond, Cor2G.P2Bridge.cor2g_part2_select_fj_uncond` · `Cor2G/Proof:cor2g_part2_select_fg0, cor2g_part2_select_fgh, cor2g_part2_select_fj` · `Cor2G/RefAndTransfer:CandidateProjection.toRefSel, transfer_part2_select`<br>**g15** `ThmS/Design:TS.PD.design_step`<br>**g1** `Cor2/Counterexamples:Cor2CE._root_.SmcBvs.cand_betaMin_not_implied, Cor2CE._root_.SmcBvs.cand_sparsity_not_implied, Cor2CE.ce1_full_assumptions, Cor2CE.ce2_full_assumptions` · `Cor2/LemmaR:CandGaussianResidual.toSelAssumptions` · `Cor2/NonVacuity:Cor2NV.smallSetFloor_gen, omitted_predictor_witness` · `Cor2/Proof:Cor2.cor_many_select_uncond, cor_many_select` |
+| `BetaMinAt` | 72 | 2 | 2 | C | **g6** `ThmS/Consts:TS.cor_item1` · `ThmS/Design:TS.PD.design_step` · `ThmS/Integrate:TS.PD.expectation_bound` · `ThmS/Proof:cor_fixed_effects, thm_th_select` · `ThmS/Reduce:TS.PD.red_betaMin`<br>**g2** `Cor2G/CapPosterior:Cor2G.betaMinAt_red` · `Cor2G/Part1/Bridge:Cor2G.P1Bridge.cor2g_part1_select_impl_of_inst` · `Cor2G/Part1/SelResid:Cor2G.P1SelResid.cor2g_part1_select_uncond` · `Cor2G/Part1/Select:Cor2G.P1Sel.cor2g_part1_select_reduced` · `Cor2G/Part2/Bridge:Cor2G.P2Bridge.cor2g_part2_select_fg0_uncond, Cor2G.P2Bridge.cor2g_part2_select_fgh_uncond, Cor2G.P2Bridge.cor2g_part2_select_fj_uncond` · `Cor2G/Proof:cor2g_part1_select, cor2g_part2_select_fg0, cor2g_part2_select_fgh, cor2g_part2_select_fj` · `Cor2G/RefAndTransfer:transfer_part2_select`<br>**g1** `Cor2/Counterexamples:Cor2CE._root_.SmcBvs.cand_betaMin_not_implied, Cor2CE._root_.SmcBvs.cand_sparsity_not_implied, Cor2CE.ce1_cand_not_betaMin, Cor2CE.ce1_full_betaMin, Cor2CE.ce2_full_betaMin` · `Cor2/NonVacuity:Cor2NV.betaMinAt_gen, omitted_predictor_witness` · `Cor2/Proof:Cor2.cor_many_select_uncond, cor_many_select` |
+| `Jsel` | 76 | 2 | 2 | C | **g6** `ThmS/Design:TS.PD.design_step` · `ThmS/Integrate:TS.PD.expectation_bound, TS.PD.lossIncl, TS.PD.lossIncl_le_Ziv, TS.PD.lossIncl_le_one` · `ThmS/Proof:thm_th_select` · `ThmS/Reduce:TS.PD.mem_Jsel, TS.PD.red_Jsel` · `ThmS/Summaries:TS.thm_item2`<br>**g2** `Cor2G/CapPosterior:Cor2G.Jsel_red` · `Cor2G/Part1/Bridge:Cor2G.P1Bridge.cor2g_part1_select_impl_of_inst` · `Cor2G/Part1/SelResid:Cor2G.P1SelResid.cor2g_part1_select_uncond` · `Cor2G/Part1/Select:Cor2G.P1Sel.cor2g_part1_select_reduced` · `Cor2G/Part2/Bridge:Cor2G.P2Bridge.cor2g_part2_select_fg0_uncond, Cor2G.P2Bridge.cor2g_part2_select_fgh_uncond, Cor2G.P2Bridge.cor2g_part2_select_fj_uncond` · `Cor2G/Proof:cor2g_part1_select, cor2g_part2_select_fg0, cor2g_part2_select_fgh, cor2g_part2_select_fj` · `Cor2G/RefAndTransfer:Psi2, Psi2_event, Psi2_gramHn, measurable_Psi2, transfer_part2_select`<br>**g1** `Cor2/Proof:Cor2.cor_many_select_uncond, cor_many_select` |
+| `postModel` | 84 | 1 | 2 | C | **g6** `ThmS/FD/Defs:TS.Zi` · `ThmS/FD/Frame:TS.one_sub_postModel` · `ThmS/Integrate:TS.PD.lossExact_le_one` · `ThmS/Proof:cor_fixed_effects, thm_th_select` · `ThmS/Reduce:TS.PD.lossExact_red, TS.PD.postModel_scaleY` · `ThmS/Statement:IsHPM, lossExact` · `ThmS/Summaries:TS.hpm_mpm_of_half, TS.postProb_model_sub_le, TS.thm_item3`<br>**g2** `Cor2G/Part2/Bridge:Cor2G.P2Bridge.cor2g_part2_select_fg0_uncond, Cor2G.P2Bridge.cor2g_part2_select_fgh_uncond, Cor2G.P2Bridge.cor2g_part2_select_fj_uncond` · `Cor2G/Proof:cor2g_part2_select_fg0, cor2g_part2_select_fgh, cor2g_part2_select_fj` · `Cor2G/RefAndTransfer:Psi3_event, Psi3_gramHn, transfer_part2_select`<br>**g1** `Cor2/LemmaR:CandGaussianResidual.hpm_mpm_of_outerExpLE, Cor2.lossExact_nonneg` · `Cor2/Proof:Cor2.cor_many_select_uncond, cor_many_select`<br>**g5** `ThmM/PartII:ThmM.postModel_le_exp, ThmM.postProb_model_eq_sum, ThmM.tendsto_postModel_zero_of_not_superset, ThmM.thm_mis_partII` · `ThmM/PartIII:ThmM.tendsto_postModel_zero_of_ssuperset, ThmM.thm_mis_partIII` · `ThmM/Proof:thm_mis` · `ThmM/ScoreF1:ThmM.lemma_F1_o, ThmM.postModel_eq_general, ThmM.postModel_eq_ratio` |
+| `pip` | 87 | 1 | 2 | C | **g6** `ThmS/Proof:cor_fixed_effects, thm_th_select` · `ThmS/Statement:mpm` · `ThmS/Summaries:TS.hpm_mpm_of_half, TS.one_sub_pip_le, TS.thm_item3`<br>**g2** `Cor2G/Part2/Bridge:Cor2G.P2Bridge.cor2g_part2_select_fg0_uncond, Cor2G.P2Bridge.cor2g_part2_select_fgh_uncond, Cor2G.P2Bridge.cor2g_part2_select_fj_uncond` · `Cor2G/Proof:cor2g_part2_select_fg0, cor2g_part2_select_fgh, cor2g_part2_select_fj` · `Cor2G/RefAndTransfer:transfer_part2_select`<br>**g15** `ThmS/Reduce:TS.PD.pip_scaleY`<br>**g1** `Cor2/Proof:Cor2.cor_many_select_uncond, cor_many_select` |
+| `mpm` | 90 | 2 | 2 | C | **g6** `ThmS/Proof:cor_fixed_effects, thm_th_select` · `ThmS/Summaries:TS.hpm_mpm_of_half`<br>**g2** `Cor2G/Part2/Bridge:Cor2G.P2Bridge.cor2g_part2_select_fg0_uncond, Cor2G.P2Bridge.cor2g_part2_select_fgh_uncond, Cor2G.P2Bridge.cor2g_part2_select_fj_uncond` · `Cor2G/Proof:cor2g_part2_select_fg0, cor2g_part2_select_fgh, cor2g_part2_select_fj` · `Cor2G/RefAndTransfer:transfer_part2_select`<br>**g15** `ThmS/Reduce:TS.PD.mpm_scaleY`<br>**g1** `Cor2/LemmaR:CandGaussianResidual.hpm_mpm_of_outerExpLE` · `Cor2/Proof:Cor2.cor_many_select_uncond, cor_many_select`<br>**g5** `ThmM/PartIII:ThmM.thm_mis_partIII` · `ThmM/Proof:thm_mis` |
+| `IsHPM` | 95 | 1 | 2 | C | **g6** `ThmS/Proof:cor_fixed_effects, thm_th_select` · `ThmS/Summaries:TS.hpm_mpm_of_half`<br>**g2** `Cor2G/Part2/Bridge:Cor2G.P2Bridge.cor2g_part2_select_fg0_uncond, Cor2G.P2Bridge.cor2g_part2_select_fgh_uncond, Cor2G.P2Bridge.cor2g_part2_select_fj_uncond` · `Cor2G/Proof:cor2g_part2_select_fg0, cor2g_part2_select_fgh, cor2g_part2_select_fj` · `Cor2G/RefAndTransfer:transfer_part2_select`<br>**g1** `Cor2/LemmaR:CandGaussianResidual.hpm_mpm_of_outerExpLE` · `Cor2/Proof:Cor2.cor_many_select_uncond, cor_many_select`<br>**g5** `ThmM/PartIII:ThmM.thm_mis_partIII` · `ThmM/Proof:thm_mis` |
+| `OuterExpLE` | 98 | 2 | 2 | C | **g6** `ThmS/Integrate:TS.PD.expectation_bound` · `ThmS/Proof:TS.PD.markov_real, cor_fixed_effects, thm_th_select` · `ThmS/Reduce:TS.PD.outerExpLE_of_red` · `ThmS/Summaries:TS.outer_markov`<br>**g1** `Cor2/LemmaR:CandGaussianResidual.hpm_mpm_of_outerExpLE, CandGaussianResidual.integral_lossExact_le_of_outerExpLE, CandGaussianResidual.outerExpLE_comp` · `Cor2/Proof:Cor2.cor_many_select_uncond, cor_many_select` |
+| `lossExact` | 102 | 2 | 2 | C | **g6** `ThmS/Integrate:TS.PD.expectation_bound, TS.PD.lossExact_le_Zi, TS.PD.lossExact_le_one, TS.PD.meas_lossExact` · `ThmS/Proof:cor_fixed_effects, thm_th_select` · `ThmS/Reduce:TS.PD.lossExact_red`<br>**g1** `Cor2/LemmaR:CandGaussianResidual.hpm_mpm_of_outerExpLE, CandGaussianResidual.integrable_lossExact, CandGaussianResidual.integral_lossExact_le_of_outerExpLE, Cor2.lossExact_le_one, Cor2.lossExact_nonneg, Cor2.measurable_lossExact` · `Cor2/Proof:Cor2.cor_many_select_uncond, cor_many_select` |
+| `SelAssumptions`<br>Fields `gl`, `sparse`, `s0_pos`, `dim`, `subg`, `nec`, `snr`, `floor` | 108 | 10 | 2 | C | **g6** `ThmS/Design:TS.PD.design_step, TS.PD.window_of_le` · `ThmS/Integrate:TS.PD.expectation_bound` · `ThmS/Proof:cor_fixed_effects, thm_th_select` · `ThmS/Reduce:TS.PD.selAssumptions_red`<br>**g2** `Cor2G/RefAndTransfer:CandidateProjection.toRefSel`<br>**g1** `Cor2/LemmaR:CandGaussianResidual.toSelAssumptions` |
+| `nStar` | 133 | 2 | import | C | **g6** `ThmS/Consts:TS.cor_item1` · `ThmS/Proof:cor_fixed_effects` |
+
+## Other declarations in the two import closures
+
+Every entry here is K. The integer after each name is its baseline declaration line. Grouping by module and old proof reachability makes the remainder of the 91-module import union searchable without assigning untouched library code to the delta.
+
+| Module | Roots | Declaration and line |
+|---|---|---|
+| `Assumptions/Basic` | 1, 2 | `GaussianLinearModel` 24, `Sparsity` 29, `Dimension` 34, `SubGaussian` 41, `corrMat` 50, `NoNearCollinearity` 56, `TruthSeq.signal` 61, `BoundedSNR` 66 |
+| `Design/B1` | 1, 2 | `colVar` 36, `colMean` 39, `zstd` 42, `measurable_zstd` 45, `integral_zstd_sq` 49, `sratio` 62, `ssd_sq_eq` 65, `sum_sq_centered` 72, `E1x` 94, `ratio_bounds` 99, `sratio_eq` 115, `B1a_col` 134, `B1a_prob` 188, `E1D` 213, `dcol_sq_div` 215, `ssd_const` 218, `dcol_ne_zero_of_E1` 232, `B1b_retained` 241, `B1b_pret` 249, `B1b_theta_ne_zero_iff` 253, `B1b_Dn` 259, `muVec` 265, `thetaVec` 269 |
+| `Design/B1` | import | `B1a_one_le` 207 |
+| `Design/BR` | 1, 2 | `sigU` 37, `E0` 41, `muVec_eq_sigU` 45, `sum_muVec_sq` 56, `BR_E` 62, `E0x` 125, `wSig` 129, `signal_eq_wzs` 133, `supSize_wSig_le` 143, `variance_signal` 152, `sum_sigU_centered_le` 164, `E0_prob_sample` 176, `EdesPlus_prob_sample` 250, `EdesPlus_prob_sample5` 277, `sigVar` 311, `EdesPlus` 314, `EdesPlus_prob_data` 318, `sigVar_le` 331, `card_le_qwin` 352 |
+| `Design/LDes` | 1, 2 | `Gam` 24, `wzs` 29, `memLp_zstd` 33, `integrable_coord` 40, `integral_zstd` 44, `zstd_mul` 50, `integral_zstd_mul` 56, `Gam_diag` 61, `Gam_symm` 66, `integrable_zstd_mul` 69, `integrable_zstd` 73, `integral_wzs` 76, `wzs_sq` 83, `integral_wzs_sq` 89, `Gam_posSemidef` 101, `variance_wzs` 110, `SGq` 127, `supSize_single` 130, `SGq.single` 137, `integrable_wzs` 147, `integrable_wzs_sq` 151, `integral_shift_sq` 157, `integrable_shift_sq` 169, `Zv` 177, `Zv_eq` 180, `Qpop_eq` 186, `Zv_add` 191, `Zv_smul` 195, `zero_ae_of_Qpop` 200, `null_ae` 213, `DX` 260, `EdesX` 264, `Qemp_DX` 267, `supSize_pad_le` 275, `tail_dir` 286, `choose_le_exp` 349, `log_ep_ge_one` 365, `numeric_union` 378, `hbd_prob` 427, `hnull_ae` 475, `E1_of_E1x` 490, `Edes_prob_sample` 506, `TruthSeq.trueMean_measurable` 548, `TruthSeq.rowLaw_map_fst` 553, `TruthSeq.iidLaw_map_proj` 568, `TruthSeq.measurable_proj` 578, `qwin_one_le` 589, `qwin_le_log` 600, `Gam_eq` 611, `supSize_eq_card` 613, `SGq_of_mgf` 620, `mem_E1D_of_E1` 642 |
+| `Design/LDes` | import | `TruthSeq.rowLaw_prob` 563 |
+| `Dist/Dist1` | 1 | `D1.supSize_eq_S0_card` 52, `D1.not_size_of_not_badX` 59 |
+| `Dist/Dist1/Meas` | 1 | `D1.meas_badX` 228, `D1.meas_postProb_badX` 261 |
+| `Dist/Dist1/Meas` | 1, 2 | `D1.meas_xcol` 24, `D1.meas_yraw` 27, `D1.meas_xbar` 30, `D1.meas_ybar` 34, `D1.meas_dcol` 38, `D1.meas_sy` 44, `D1.meas_Xstd` 50, `D1.meas_ystd` 54, `D1.meas_isConstVec` 58, `D1.meas_pret` 64, `D1.meas_mem_Omega` 76, `D1.meas_det` 96, `D1.meas_XSθ` 110, `D1.meas_gram` 118, `D1.meas_gram1` 123, `D1.meas_modelPrior` 129, `D1.meas_slabDens` 133, `D1.meas_igDens` 163, `D1.meas_lik` 171, `D1.meas_joint` 191, `D1.meas_postNum` 203 |
+| `Dist/Dist1/Noise` | 1 | `D1.noise_mean_tail` 22 |
+| `Dist/Dist1/Noise` | 1, 2 | `D1.meas_dot` 17, `D1.const_y_null` 65 |
+| `Dist/Dist1/Numeric` | 1 | `D1.ssd_pos_of_not_const` 19, `D1.postNum_mono` 32, `D1.postProb_mono` 42 |
+| `Dist/Dist1/Pointwise` | 1 | `D1.muVec_eq_centMean` 21, `D1.diff_eq` 27, `D1.supp_card_le` 43, `D1.dH_sq_good` 60 |
+| `Dist/Dist1/Prod` | 1, 2 | `D1.noiseEquiv` 22, `D1.noiseEquiv_apply` 48, `D1.iidLaw_eq_map` 52, `D1.iidLaw_apply` 83 |
+| `Hellinger/Basic` | 1 | `phi` 19, `hellinger` 22, `dH` 28, `epsN` 32 |
+| `Hellinger/FitCent` | 1 | `centMean` 19, `fitCent` 22 |
+| `Hellinger/Reduction` | 1 | `phi_eq` 27, `phi_of_nonpos` 33, `sqrt_phi_mul_phi` 39, `affA` 86, `affB` 89, `two_sqrt_le` 91, `affA_pos` 95, `affA_le_one` 100, `affB_pos` 106, `affB_le_one` 108, `lintegral_sqrt_phi_mul` 116, `pointwise_bound` 137, `measurable_phi_comp` 179, `hellAff` 187, `hellinger_eq` 192, `lintegral_aff_eq` 197, `hellAff_eq_integral` 210, `hellAff_mem_Icc` 221, `hellinger_sq` 244, `integrable_of_unit_bound` 249, `hellinger_sq_le` 258, `fitCent_eq` 288, `sum_cent_eq_zero` 298, `ybar_model` 313, `H_id` 329, `measurable_fittedMean` 367, `measurable_trueMean` 372, `dH_sq_le` 380 |
+| `LinAlg/LambdaMin` | 1, 2 | `lambdaMin` 18 |
+| `LinAlg/LambdaMinEig` | 1, 2 | `dot_self_pos'` 22, `exists_eigenvector` 28, `rayleigh_eigenvalue` 39, `le_eigenvalue_of_rayleigh` 45, `rayleigh_ge_of_eigenvalues` 53, `lambdaMin_eq_min_eigenvalues` 84, `le_lambdaMin_iff` 106 |
+| `LinAlg/Net` | 1, 2 | `card_separated_le` 29, `exists_net` 82, `net_lower` 131, `quad_lower_of_net` 186, `exists_net_linear` 246 |
+| `LinAlg/Proj` | 1 | `colProj_least_squares` 139 |
+| `LinAlg/Proj` | 1, 2 | `colSub` 26, `exists_proj` 28, `colProj` 64, `colProj_dot_symm` 66, `colProj_mulVec_mem` 71, `colProj_orth` 75, `dot_self_nonneg'` 79, `dot_self_eq_zero_iff'` 82, `colProj_mulVec_col` 85, `colProj_mul_self` 94, `colProj_symm` 100, `dot_colProj` 107, `dot_self_split` 115, `dot_sub_col_eq` 124, `colProj_isHermitian` 147, `colProj_idem` 151, `colProj_trace_eq_rank` 157 |
+| `LinAlg/Ridge` | 1 | `ridgeSmoother_quad_nonneg` 113 |
+| `LinAlg/Ridge` | 2 | `forms_of_loewner` 164 |
+| `LinAlg/Ridge` | 1, 2 | `dot_mulVec_transpose` 24, `dot_mulVec_eq_transpose` 28, `dot_mulVec_comm` 32, `ridgeObj` 38, `ridgeSmoother` 42, `ridgeMin` 46, `ridgeObj_expand` 49, `ridgeK_symm` 64, `ridgeK_mul_inv` 67, `ridgeK_inv_symm` 70, `ridgeK_mulVec_min` 73, `ridgeSmoother_form` 78, `ridgeObj_eq` 86, `ridgeObj_min` 95, `ridgeObj_ge` 100, `ridgeSmoother_symm` 107, `dot_ASAt` 125, `quad_G1` 129, `quad_G` 133, `dot_self_nonneg''` 137, `posDef_ridge_of_posDef` 140, `posDef_G1` 147, `loewner_of_forms` 154, `padVec` 177, `padVec_apply` 179, `padVec_apply_of_notMem` 182, `sum_pad` 188, `pad_mulVec` 198, `pad_dot` 204 |
+| `LinAlg/Spectral` | import | No authored declaration. |
+| `LinAlg/SpectralDet` | 2 | `Dfac_ratio_le` 458 |
+| `LinAlg/SpectralDet` | 1, 2 | `DW` 31, `det_Hmat_eq` 34, `det_G1_eq` 40, `Dfac_eq_DW` 43, `det_add_vecMulVec` 48, `isUnit_det_of_posDef` 61, `posDef_smul_add_one` 64, `uVal` 69, `DW_pos` 71, `DW_step` 77, `posDef_ridge_scalar` 100, `inv_eq_one_sub_smoother` 104, `ridgeObj_scalar` 128, `uVal_eq_ridge` 134, `uVal_le` 139, `uVal_exists` 145, `uVal_nonneg` 150, `posSemidef_gram'` 165, `DW_step_le` 170, `DW_step_ge` 195, `colVecM` 233, `gram_colSub` 235, `gram_colSub_insert` 242, `GapSupp` 248, `gap_step` 251, `Dset_insert_le` 279, `Dset_insert_ge` 284, `Dfac_le_of_subset` 291, `Dfac_ge_of_subset` 317, `det_smul_add_one_eq_prod` 355, `Dfac_eq_prod` 383, `eig_gram_nonneg` 403, `one_le_f` 409, `f_le` 414, `one_le_Dfac` 419, `Dfac_le_pow_card` 424, `gapSupp_of_lambdaMin` 438, `Dfac_ratio_ge` 466, `Dfac_ratio_ge'` 474, `Dfac_ratio_ge_lambdaMin` 487 |
+| `Model/Data` | 1, 2 | `Data` 23, `xcol` 28, `yraw` 31, `smean` 34, `ssd` 37, `IsConstVec` 40, `retained` 45, `pret` 48, `Exceptional` 52, `xbar` 55, `ybar` 58, `dcol` 61, `sy` 64, `Xstd` 67, `ystd` 70 |
+| `Model/Truth` | 2 | `TruthSeq.beff` 63 |
+| `Model/Truth` | 1, 2 | `TruthSeq` 20, `TruthSeq.S0` 41, `TruthSeq.mean` 44, `TruthSeq.var` 47, `TruthSeq.sd` 50, `TruthSeq.zeta` 53, `TruthSeq.wz` 56, `TruthSeq.corr` 59, `TruthSeq.trueMean` 66, `TruthSeq.rowLaw` 70, `TruthSeq.iidLaw` 74 |
+| `Posterior/Basic` | 1 | `betaOrig` 53, `sigma2Orig` 57, `fittedMean` 60 |
+| `Posterior/Basic` | 1, 2 | `XSθ` 29, `lik` 32, `joint` 36, `DrawEvent` 40, `postNum` 44, `postProb` 49 |
+| `Posterior/ClosedForm` | 2 | `postProb_mem_Icc` 421 |
+| `Posterior/ClosedForm` | 1, 2 | `slabG` 36, `likG` 42, `slab_const` 47, `lem_slab_lintegral` 72, `Aof` 154, `DS` 157, `QS` 160, `gram_eq_Aof` 162, `XSθ_eq` 165, `slabDens_eq` 169, `lik_eq` 175, `slabG_nonneg` 185, `slab_lik_lintegral` 192, `a0_pos` 210, `b0_pos` 211, `nuPost` 214, `nuPost_pos` 216, `bPost` 220, `mS` 223, `DS_pos` 227, `QS_nonneg` 230, `bPost_pos` 233, `mS_pos` 236, `m_const` 247, `mS_eq` 269, `igDens_nonneg` 277, `uInt` 284, `joint_eq` 287, `inner_u` 292, `igMeasure` 338, `igMeasure_Ioi` 340, `WK_pos` 349, `modelPrior_nonneg` 356, `modelPrior_empty_pos` 360, `cond_law_integral` 368, `joint_lintegral` 385, `postNum_univ_eq` 396, `empty_mem_Omega` 403, `postNum_univ_pos_lt_top` 410 |
+| `Posterior/Conjugacy` | 1, 2 | `lem_IGint` 23, `igDens_integral` 45 |
+| `Posterior/GaussInt` | 1, 2 | `exists_orthDiag'` 25, `quad_orthDiag'` 42, `lintegral_exp_neg_diag` 50, `lintegral_exp_neg_orthDiag` 76, `lintegral_exp_neg_quad` 105, `lintegral_exp_neg_quad_shift` 147 |
+| `Prior/ModelPrior` | 1, 2 | `wPrior` 20, `capK` 23, `varpi` 26, `Omega` 34, `modelPrior` 38 |
+| `Prior/Slab` | 1, 2 | `a0` 24, `b0` 26, `gram` 29, `slabDens` 33, `igDens` 39 |
+| `Probability/ChiSquare` | 1 | `lem_chi_a` 200 |
+| `Probability/ChiSquare` | 1, 2 | `neg_log_one_sub_le` 26, `log_one_add_ge` 51, `measure_le_ofReal_of_real` 87, `subGamma_exp_ineq` 92, `subGamma_right` 109, `subGamma_left` 130, `subGamma_right_ennreal` 153, `subGamma_left_ennreal` 159, `ChiSqMgf` 172, `ChiSqMgfLe` 177, `chiSq_mgf_bound_right` 222, `chiSq_mgf_bound_left` 239, `sqrt_two_mul_two_mul` 254, `laurentMassart_upper` 261, `laurentMassart_lower` 272 |
+| `Probability/ChiSquare` | import | `ChiSqMgf.toLe` 191 |
+| `Probability/Gaussian` | 1, 2 | `stdGaussPi` 24, `dotProduct_self_nonneg'` 30, `stdGaussPi_eq_map` 33, `dotProduct_mulVec_mulVec_self` 40, `orthLM` 45, `orthLM_apply` 51, `orthEquiv` 54, `stdGaussPi_map_orth` 69, `stdGaussPi_map_dotProduct` 84, `gaussianReal_abs_ge_le` 122, `gaussianReal_abs_ge_le_sigma` 154, `gaussianReal_abs_gt_le_sigma` 168, `integral_gauss_exp_sq` 177, `gauss_exp_sq_lintegral` 197, `quad_orthDiag` 227, `integrable_gauss_exp_sq` 233, `integral_gauss_exp_sq'` 239, `lintegral_exp_diag` 245, `lintegral_exp_orthDiag` 261, `exists_orthDiag` 282, `mulTranspose_eq_one` 300, `orthDiag_idem` 311, `continuous_quad` 337, `chiSqMgf_proj` 344, `chiSqMgf_dotProduct_self` 375, `chiSqMgfLe_of_le_proj` 381, `lintegral_exp_le_proj` 410, `gaussianReal_abs_gt_le_sigma_of_nonneg` 434, `stdGaussPi_map_mulVec_of_mul_transpose` 452 |
+| `Probability/Gaussian` | import | `anonymous@26` 26 |
+| `Probability/SubExp` | 1, 2 | `two_add_sq_le_exp_add_exp_neg` 33, `SubG` 70, `chernoff_ge` 74, `pi_lintegral_exp_sum` 103, `pi_chernoff_ge` 125, `pi_chernoff_le` 134, `gauss_pow_integrand_eq` 147, `integrableOn_gauss_pow` 158, `integral_gauss_pow` 168, `SubG.neg` 188, `SubG.mono` 193, `SubG.tail_ge` 200, `SubG.tail_abs` 214, `lintegral_pow_le_of_tail` 239, `SubG.lintegral_pow_le_pos` 290, `SubG.lintegral_pow_le` 297, `SubG.lintegral_sq_le` 313, `lintegral_exp_mul_sq_eq` 386, `lintegral_exp_sq_le` 409, `exp_neg_le_quad` 471, `lintegral_exp_neg_sq_le` 488, `pi_sq_lower_tail_gen` 533, `pi_sq_upper_tail_gen` 548, `lintegral_sq_eq_one_of_integral` 571, `one_le_of_subG_sq` 580, `subG_moment_hyp` 588, `B1_1_upper` 597, `B1_1_lower` 613, `B1_lower_tail` 639, `B1_upper_tail` 655, `pi_sum_subG` 672, `B1_mean_tail` 684, `B2_lower_tail` 707, `B2_upper_tail` 723, `B2_shifted_moments` 747 |
+| `Scale/Basic` | 1 | `xbar_affineY` 60, `dcol_affineY` 61 |
+| `Scale/Basic` | 2 | `beff_affine` 164 |
+| `Scale/Basic` | 1, 2 | `affineY` 38, `yraw_affineY` 41, `smean_affine` 44, `ssd_affine` 52, `pret_affineY` 65, `ybar_affineY` 67, `sy_affineY` 70, `ystd_affineY` 75, `isConstVec_affineY` 83, `exceptional_affineY` 89, `lik_affineY` 99, `joint_affineY` 104, `postNum_affineY` 109, `postProb_affineY` 119, `trueMean_affine` 138, `scaleY` 149, `affineY_scaleY` 151, `S0_affine` 158, `gaussianReal_map_inv_mul` 170, `rowLaw_affine` 182, `rowLaw_isProb` 211, `iidLaw_affine` 219 |
+| `Scale/Basic` | import | `xcol_affineY` 40, `Xstd_affineY` 62, `retained_affineY` 64, `_root_.SmcBvs.TruthSeq.affine` 130 |
+| `Scale/Hellinger` | 1 | `phi_affine` 21, `map_volume_affine` 34, `hellinger_affine` 43, `betaOrig_affineY` 86, `sigma2Orig_affineY` 92, `fittedMean_affineY` 99, `dH_affine` 117 |
+| `ThmD/Companion` | 1, 2 | `SubGaussianAt` 34, `NoNearCollinearityAt` 40 |
+| `ThmD/E2Raw` | 1 | `E2_raw` 20, `window_O1` 52, `supSize_le_qwin_O1` 78 |
+| `ThmD/Numeric` | 1 | `log_le_four_rpow` 19, `exists_window_onset` 25, `exists_onset_six` 56 |
+| `ThmD/Numeric` | 1, 2 | `exists_onset_design` 77 |
+| `ThmD/Proof` | import | `density_failure_subset` 300 |
+| `ThmD/Statement` | import | No authored declaration. |
+| `ThmS/Consts` | 2 | `TS.Lstar_le_c0sel` 18, `TS.c0sel_nonneg` 25, `TS.c0sel_lt_of_Csel_lt` 32, `TS.half_log_le_log_p_sqrt` 55, `TS.rN_pos` 75, `TS.tendsto_logdiv` 81, `TS.tendsto_rN` 85 |
+| `ThmS/Consts` | import | `TS.log_p_sqrt_le` 43, `TS.logdiv_antitone` 65, `TS.cor_item1` 90 |
+| `ThmS/Proof` | 2 | `TS.PD.markov_real` 29, `TS.PD.exists_rate_index` 38 |
+| `ThmS/Reduce` | 2 | `TS.PD.red` 26, `TS.PD.red_α` 28, `TS.PD.red_σ` 32, `TS.PD.red_S0` 36, `TS.PD.red_beff` 39, `TS.PD.mem_Jsel` 43, `TS.PD.red_Jsel` 49, `TS.PD.red_betaMin` 65, `TS.PD.selAssumptions_red` 78, `TS.PD.postProb_scaleY` 111, `TS.PD.exceptional_scaleY` 117, `TS.PD.postModel_scaleY` 123, `TS.PD.lossExact_red` 127, `TS.PD.measurable_scaleY` 139, `TS.PD.iidLaw_red_eq` 142, `TS.PD.outerExpLE_of_red` 147 |
+| `ThmS/Summaries` | 2 | `TS.one_le_of_not_exceptional` 27, `TS.postNum_model` 34, `TS.div_le_one_aux` 44, `TS.postProb_model_mono` 48, `TS.postProb_model_add_le` 68, `TS.postProb_model_sub_le` 90, `TS.thm_item3` 106, `TS.thm_item2` 112, `TS.hpm_mpm_of_half` 129, `TS.one_sub_pip_le` 155, `TS.outer_markov` 164 |
+
+## Additional names on older branch versions
+
+These names occur in the requested modules on other refs and have no matching public declaration (or same-file private declaration) on the counting baseline. Their budget on main is zero. An A entry here remains protected at its branch location. A branch-only declaration with no located caller is already absent from main and supplies no deletion candidate there. In particular the older `lem_prior_b` and `lem_prior_c` are distinct from `lem_prior_c_tail`.
+
+| Branch file and declaration | Presence | Disposition at that location | Direct callers |
+|---|---|---|---|
+| `Design/B2:corrMat_eq_submatrix` | g14 | Branch-only, no named caller found | No named caller in live source located. |
+| `Dist/LemmaX/Constants:LX.igDens_cont` | g7 | A · branch | **g7** `Dist/LemmaX/Constants:LX.cIG_isLeast` |
+| `Dist/LemmaX/Good:LX.slabMean_smul` | g7 | Branch-only, no named caller found | No named caller in live source located. |
+| `Dist/LemmaX/Moment:LX.continuous_quad` | g7 | A · branch | **g7** `Dist/LemmaX/Moment:LX.Hfun_measurable` |
+| `Dist/LemmaX/Moment:LX.one_sub_lam` | g7 | Branch-only, no named caller found | No named caller in live source located. |
+| `LinAlg/SpectralCore:McSmooth_anti_c` | g10 | Branch-only, no named caller found | No named caller in live source located. |
+| `LinAlg/SpectralCore:McSmooth_eigenvalues` | g10 | Branch-only, no named caller found | No named caller in live source located. |
+| `LinAlg/SpectralCore:McSmooth_eq_ridge` | g10 | Branch-only, no named caller found | No named caller in live source located. |
+| `LinAlg/SpectralCore:McSmooth_mono_cols` | g10 | A · branch | **g10** `LinAlg/SpectralCore:Msmooth_mono_cols` |
+| `LinAlg/SpectralCore:McSmooth_mono_submatrix` | g10 | A · branch | **g10** `LinAlg/SpectralCore:McSmooth_mono_cols` |
+| `LinAlg/SpectralCore:Msmooth_eq_resolvent` | g10 | Branch-only, no named caller found | No named caller in live source located. |
+| `LinAlg/SpectralCore:Msmooth_mono_cols` | g10 | Branch-only, no named caller found | No named caller in live source located. |
+| `LinAlg/SpectralCore:Qscore_ge_norm` | g10 | Branch-only, no named caller found | No named caller in live source located. |
+| `LinAlg/SpectralCore:one_sub_McSmooth_ge` | g10 | Branch-only, no named caller found | No named caller in live source located. |
+| `LinAlg/SpectralCore:one_sub_Msmooth_ge_inv` | g10 | Branch-only, no named caller found | No named caller in live source located. |
+| `LinAlg/SpectralCore:one_sub_Msmooth_ge_one_sub_proj` | g10 | Branch-only, no named caller found | No named caller in live source located. |
+| `LinAlg/SpectralCore:posDef_resolvent` | g10 | A · branch | **g10** `LinAlg/SpectralCore:Msmooth_eq_resolvent` |
+| `Prior/Lemmas:lem_prior_b` | g10 | Branch-only, no named caller found | No named caller in live source located. |
+| `Prior/Lemmas:lem_prior_c` | g10 | Branch-only, no named caller found | No named caller in live source located. |
+| `ThmS/Design:TS.PD.gram_floor_one` | g15 | A · branch | **g15** `ThmS/Design:TS.PD.design_step` |
+| `ThmS/FD/Chi:TS.lm_le_two_three` | g15 | Branch-only, no named caller found | No named caller in live source located. |
+| `ThmS/FD/Frame:TS.mem_Omega_iff` | g9 | Branch-only, no named caller found | No named caller in live source located. |
+| `ThmS/FD/GoodG12:TS.one_le_log_of_three_le` | g15 | A · branch | **g15** `ThmS/FD/GoodG12:TS.chi_thr_le, TS.g1_bad_le, TS.g2_bad_le` · `ThmS/FD/GoodG34:TS.g3_bad_le, TS.g4_bad_le, TS.g4_thr_le` |
+| `ThmS/FD/Main:TS.Z_expect` | g18 | A · branch | **g18** `ThmS/FD/Main:TS.thmFD` |
+| `ThmS/FD/OnGood:TS.Qc_eq` | g15 | A · branch | **g15** `ThmS/FD/OnGood:TS.onGood_b, TS.onGood_c` |
+| `ThmS/FD/OnGood:TS.proj_mu` | g15 | A · branch | **g15** `ThmS/FD/OnGood:TS.resid_eq` |
+| `ThmS/FD/OnGood:TS.sq_nn` | g15 | A · branch | **g15** `ThmS/FD/OnGood:TS.onGood_En, TS.onGood_c, TS.onGood_d` |
+| `ThmS/FD/OnGood:TS.yc_add` | g15 | A · branch | **g15** `ThmS/FD/OnGood:TS.onGood_a, TS.resid_eq` |
+| `ThmS/FD/Super:TS.fd_one_le_log` | g15 | A · branch | **g15** `ThmS/FD/Main:TS.m_inv_sqrt_le_rN, TS.m_logtail` · `ThmS/FD/SuperExp:TS.ups_expect` |
+| `ThmS/FD/Threshold:TS.m_one_le_log` | g15 | A · branch | **g15** `ThmS/FD/Threshold:TS.m_eps_le, TS.m_ev_q` |
+
+## Branch groups used in the tables
+
+The numbers below are the ref IDs in the snapshot table. A range includes both endpoints. Each group identifies every ref on which that specific caller or import was found.
+
+| Group | Ref IDs |
+|---|---|
+| g1 | 0, 3–5, 9–10, 29 |
+| g2 | 0–1, 3–10, 25–29 |
+| g3 | 27 |
+| g4 | 0–1, 3–29 |
+| g5 | 3, 25–26 |
+| g6 | 0–1, 3–16, 18–29 |
+| g7 | 1, 4–8, 13–14, 17, 19, 22, 25–28 |
+| g8 | 0, 3, 9–12, 15–16, 18, 20–21, 23–24, 29 |
+| g9 | 1, 4–8, 13–14, 19, 22, 25–28 |
+| g10 | 1, 4–8, 12–13, 17, 19, 22, 25–28 |
+| g11 | 1, 4–8, 11–15, 17, 22, 25–28 |
+| g12 | 0, 3, 9–11, 13, 15–16, 18, 20–21, 23–24, 29 |
+| g13 | 0, 3, 9–10, 16, 18–21, 23–24, 29 |
+| g14 | 1, 4–8, 12, 14, 17, 19, 22, 25–28 |
+| g15 | 1, 4–8, 12, 14, 19, 22, 25–28 |
+| g16 | 10 |
+| g17 | 0–1, 3–12, 14, 16, 18–29 |
+| g18 | 13, 15 |
