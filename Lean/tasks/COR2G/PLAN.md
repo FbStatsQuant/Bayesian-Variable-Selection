@@ -52,16 +52,32 @@ soon as the Theory C2G shortening team delivers its proof skeleton and CP-B hand
    (D1)–(D6), (D8)–(D11) not already exported in the exact signature needed (e.g., `(D5)` difference of smoothers,
    `(D10)` `Q_{S₀} - Q_S`, `(D11)` `ℓ(S)/ℓ(S')`, `∑_{S ⊆ [p]} w(|S|) = 1`).
 
-### Phase B — Proof-Route Modules (built ONLY after C2G skeleton / CP-B handoff)
-*To be populated verbatim from `dept/theory-c2g-short`'s CP-B skeleton as soon as it arrives:*
-- Part I proof modules (`SmcBvs/Cor2G/Part1/*`): design event, score sums, sample projections, Part I(i) density
-  contraction, Part I(ii) selection.
-- Part II proof modules (`SmcBvs/Cor2G/Part2/*`): common kernel, density upper/lower bounds, tail bounds, `(FG)` /
-  `(FG-0)` / `(FG-H)` / `(FJ)` ⇒ `(K)`, assembling `cor2g_part2_*`.
-- `SmcBvs/Cor2G/Proof.lean`: final theorem proofs (moving the 8 main declarations verbatim from `Statement.lean` or
-  keeping them in `Statement.lean` / `Proof.lean` per repo convention; `Statement.lean` guarded by `statement_guard.sh`).
+### Phase B — Proof-Route Modules (built to C2G CP-A/early skeleton `dept/theory-c2g-short` @ `fc8d246d`)
+- `SmcBvs/Cor2G/Part1/Defs.lean` — §2.1 & §3.1 constants, CP-A gap-fixed `δ_n` (`log(9n^A)`), whitened blocks, `EventE3`, `scoreSum`.
+- `SmcBvs/Cor2G/Part1/Tools.lean` — §1.2 Lemma E3 (`A4:lemE3`), §1.3 Lemma SC (`A4:lemSC` (a), (c), (b)), §1.4 Lemma PR (`A4:lemPR`).
+- `SmcBvs/Cor2G/Part1/Dist.lean` — §2.1–§2.8: `ℰ_t`, Lemma 2.1, Lemma 2.2 (`E0`–`E5′`), §2.4 fractional moment, §2.5 far models, §2.6 good models (`D9`), Prop `X^w`, §2.8 window inequality (`D8` + `E_2(q)`) ⇒ Part I(i).
+- `SmcBvs/Cor2G/Part1/Select.lean` — §3.1–§3.5: `𝒢_n`, Lemma 3.1 (`S1`–`S6` with `(F_λ)` via `E_2(q)`), Lemma 3.2, Lemma 3.3, `(U2)`, `(U3)`, Lemma 3.5, §3.5 assembly ⇒ Part I(ii).
+- `SmcBvs/Cor2G/Part2/Defs.lean` — `gramHn`, `TransferIneqK` (`A4:K`), internal family `FamilyFG`.
+- `SmcBvs/Cor2G/Part2/FamilyFG.lean` — §5.1–§5.5 Prop 5.1(a): `A4:lemKernel`, `(A4.1)`, `A4:lemDens`, `A4:lemLow`, `A4:lemTail`, clip optimisation ⇒ `(FG) ⇒ (K)`.
+- `SmcBvs/Cor2G/Part2/FGReductions.lean` — §5.6 Prop 5.1(b)–(c): `(FG-0) ⇒ (FG)` and `(FG-H) ⇒ (FG)`.
+- `SmcBvs/Cor2G/Part2/FamilyFJ.lean` — §5.7 Prop 5.1(d): Step 1 Jacobian, Steps 2a–2e in-house Fourier bound, Step 3 `lemLow`, Step 4 Hoeffding tail, Step 5 clip optimisation ⇒ `(FJ) ⇒ (K)`.
+- `SmcBvs/Cor2G/Proof.lean` — final assembly of all 8 main declarations.
 
-## 3. Skeleton ↔ C2G CP-B proof steps (crosswalk)
+## 3. Skeleton ↔ C2G CP-B proof steps (crosswalk, synced to `fc8d246d`)
 
-*Placeholder — will be filled in line-by-line immediately upon receiving the Theory C2G shortening team's skeleton and
-CP-B handoff note, so the independent Neon and Fable verifiers can audit 1-to-1 correspondence.*
+| C2G skeleton item (`PATH_GRAPH.md` / `W2_RULES.md`) | Lean module | Key declarations |
+|---|---|---|
+| §0.1 Reduction to unit variance (`lem:B-scale`, `(P0)`) | `Cor2G/CapPosterior.lean` | `postProbCap_affineY`, `CandidateProjection.reduce` |
+| §0.2 Contrast coords, `Π^w`, (0.1)–(0.2) | `Cor2G/CapPosterior.lean` | `postModelCap_le_ratio`, `postProbCap_eq_div` |
+| §0.4 Deterministic facts (D1)–(D7), (D10)–(D11) | `Cor2G/DetFacts.lean`, `Cor2G/CapPosterior.lean` | `(D1)`, `(D3)` sum=1, `(D5)` two halves, `(D7)` for `Π^w`, `(D10)`, `(D11)` |
+| §1.1 Lemma B (`A4:lemB`) & spherical nets | `Cor2G/GenericProb.lean` | `subg_sq_mgf`, `subg_sq_mean_tail`, `subg_mean_tail`, `exists_sphere_net` |
+| §1.2–§1.4 Lemmas E3, SC, PR (`A4:lemE3/SC/PR`) | `Cor2G/Part1/Tools.lean` | `lemE3`, `lemSC_cumulant`, `lemSC_trunc_mgf`, `lemSC_tail`, `lemPR` |
+| §2.1–§2.8 Core I(i) (`A4:lem2.1/2.2`, `A4:propXw`, `D8`, `D9`) | `Cor2G/Part1/Dist.lean` | `lem2_1`, `lem2_2`, `propXw`, `cor2g_part1_dist_reduced` |
+| §3.1–§3.5 Core I(ii) (`A4:lem3.1/3.2/3.3/3.5`, `F_λ` via `E_2(q)`, `U2`, `U3`) | `Cor2G/Part1/Select.lean` | `lem3_1`, `lem3_2`, `lem3_3`, `lem3_5`, `cor2g_part1_select_reduced` |
+| §4 Transfer (`A4:lemRef`, `A4:lemMeas`, `A4:K`, `A4:propTransfer`) | `Cor2G/RefAndTransfer.lean` | `toRefGL`, `measurable_psi1/2/3`, `transfer_part2_dist`, `transfer_part2_select` |
+| §5.1–§5.5 Prop 5.1(a) `(FG) ⇒ (K)` (`lemKernel/Dens/Low/Tail`, `A4.2`, `lemHoef`) | `Cor2G/GenericProb.lean`, `Cor2G/Part2/FamilyFG.lean` | `gamma_bounds`, `hoeffding_*`, `householderMat`, `prop_family_fg` |
+| §5.6 Prop 5.1(b)–(c) `(FG-0), (FG-H) ⇒ (FG)` | `Cor2G/Part2/FGReductions.lean` | `fg0_implies_fg`, `fgh_implies_fg` |
+| §5.7 Prop 5.1(d) `(FJ) ⇒ (K)` (Fourier Steps 2a–2e) | `Cor2G/Part2/FamilyFJ.lean` | `prop_family_fj` |
+| Final 8 mains (`cor2g_part1_*`, `cor2g_part2_*`) | `Cor2G/Proof.lean` | All 8 `SmcBvs.cor2g_*` mains |
+
+*Note: `δ_n := 51 L² √({q log(9 n^A) + (log n)² + 3} / n)` (`W2_RULES.md` §3.4) is strictly internal to `Part1/Defs.lean` and does not appear in `Statement.lean` or the signed Cor 2G statement. Part 2 l.429–731 (remark proofs & counterexample) are out of Lean scope.*
