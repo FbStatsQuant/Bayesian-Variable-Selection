@@ -14,7 +14,7 @@ Branch `theory/p1b-cor2g` from main `aedc6e2a`. HQ merges. Lean side: the Lean P
 Fallback if commit 1 must land without commit 2: apply `C1_PART1_FIXES.patch` (the 4 non-blocking Part I review fixes,
 `git apply --check` clean on `b38933d3`, builds clean). Branch history also contains pod-note commits and two
 intermediate commits (`8266157e`, `4af78b45`) where a WIP of `A4_cor2g_part2.tex` was swept in and then backed out
-`89c2…`/next commit (net zero at every commit-1/2/3 boundary; history not rewritten because SHAs are cited by the Lean pod).
+`bc91dd01` (net zero at every commit-1/2/3 boundary; history not rewritten because SHAs are cited by the Lean pod).
 
 ## 2. Size
 
