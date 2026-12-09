@@ -1284,3 +1284,4 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - **Sign-off:** HQ signs CP-A, CP-B and the Lean checkpoints overnight. For every important decision HQ spawns consultants: Astra 6.2 (codex) and Fable 5.2 on Claude Personal (an owner exception to all-CT).
   - **Merge and Lean:** each signed CP-B merges at once, and Lean starts.
   - **Route changes:** only with agreement from both consultants on a full dossier; otherwise they wait for the owner.
+- 2026-12-08 (night). **Fable usage-limit fallback (owner):** Claude Third, then Claude Work, then Claude Personal (effort high). Switch when idle or relaunch from a handoff; every switch is logged to HQ. Non-Fable agents at their limit are escalated to HQ.
