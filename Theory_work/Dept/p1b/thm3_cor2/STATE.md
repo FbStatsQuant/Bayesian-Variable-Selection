@@ -21,6 +21,7 @@ only), `lean-cor2-original` (d9f6abcb); signed `Theory_work/Dept/t3/THM3.md`; us
 - 16:xx: PLAN.md sent to Theory manager; WAITING for OK.
 - Theory manager APPROVED plan (A + B1,B2,B3; App. B copies become only copies; options declined/sent to HQ). Rebased on main 611a1545; 7 §A.1 deps unchanged.
 - 16:4x: WRITE WAVE step 1: Fable writes Thm 3 commit-A parts in A3 (l.1–568, 776–end); Astra A writes Cor 2 staging `tex/cor2_A.tex`, `tex/cor2_B.tex` (block l.569–775); manager splices.
+- HQ rulings: PRIORITISE commit A (send SHA after non-author Astra review → HQ merges at once); commit B after A is delivered, Lean at lower priority; signed note 2 deferred to Phase 2 (B2/B_assumptions untouched).
 
 ## Step status
 1. Reduction plan: APPROVED
