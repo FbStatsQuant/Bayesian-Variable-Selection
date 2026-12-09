@@ -125,3 +125,7 @@ Orchestrator's own graph and audit notes: `PATH_GRAPH.md` (v0).
 - Scaffolding (no proof text): `tex/build.sh old|new` compiles the frozen A4 files or the units listed in
   `tex/units_new.txt` with the paper's preamble (one pdflatex pass, output in `tex/_out/`, git-ignored).
   Baseline check: the frozen proof builds standalone at 31 pages (ledger: 30.2 page-equivalents).
+- All seven wave-1 tasks completed and integrated; children idle. LATER item added after CP-A was sent (for CP-B):
+  stale pointers `A1_thm1.tex` 454 and `A3_thm3.tex` 894 say "Appendix A.5" for Corollary 3 material, but A.5 is
+  now this proof (W1-E item 9). Also from W1-D: `A4:propBridge` uses Part I's internal bound 5n^{-4c_H M}
+  (P1 628), so the rewrite of §2.8 must keep that bound displayed.
