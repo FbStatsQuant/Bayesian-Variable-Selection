@@ -1626,3 +1626,13 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   5. HQ merges paper + Lean together.
 - **Queue:** Thm 4 (Pod 4; planning starts now on the statement frozen at 8b11d70b, with an early hand-off draft from Lean), then Cor 3, then Thm 5 + Cor 4. Already in the loop: Thm 1/2, Cor 2G, Thm 3 + Cor 2.
 - **Cor 3 Lean CP1:** Astra says sign with one condition: (II-a) must name the paper's starting index n_1(M) = max{n_0(M), n_ε(M), n_m(M)} on Cor 2(i)'s witnesses. This has been sent to the lead to draft. The signature waits for the Fable consultant.
+
+## 2026-12-09 evening — Cor 3 Lean CP1 SIGNED WITH CONDITIONS; paper pods 4–6 launched (owner)
+- **Cor 3 Lean CP1** is signed at lean/cor3 @ 070efaa8b (Statement.lean blob c79db2bf), with both consultants.
+  - The 5 mains are frozen as written: cor_coef_Ia, cor_coef_Ib, cor_coef_IIa, cor_coef_IIa_window, cor_coef_IIb. D-C3-1 to D-C3-10 are accepted; on D-C3-9 both verified that Step 2 never uses A7′(b).
+  - **The one split, (II-a):** the Fable says no change is needed; Astra says the paper's starting index must be encoded. **Ruling: add, do not change.** A 6th main, the transfer theorem on Cor 2(i)'s witnesses from n_1(M) = max{n_0(M), n_ε(M), n_m(M)}, is added, and the two signed (II-a) mains are proved from it. Its header comes to HQ as a CP1 delta for both consultants.
+  - Record-keeping conditions: D-C3-11 in map row 19; rows 21, 28 and 35 corrected; non-claims rows 8 and 15 added; `#print axioms` for the four witnesses in the next build.
+- **Owner: "Send to Theory whatever we have ready to go."** Theory launches Pod 4 (Thm 4), Pod 5 (Cor 3) and Pod 6 (Thm 5 + Cor 4) now, staggered.
+  - Before each result's Lean freeze: the PLAN and zero-Lean, step-stable, label-stable commits only. These merge after a non-author review PASS, a lock-check against the Lean lead's list of cited labels, and a clean build.
+  - Route or step changes are drafted as a separate commit B and held until that result's Lean freeze.
+  - Each Lean lead sends Theory its lock list and heavy-step list within the hour.
