@@ -44,3 +44,9 @@ The active manuscript has no remaining citation to `Teschl2014`. The bibliograph
 A fresh copy of the full manuscript was built outside the repository with pdfLaTeX, BibTeX and two more pdfLaTeX passes. One additional pdfLaTeX pass settled the cross-references. The final log has zero errors, undefined references, undefined citations or multiply-defined labels. All auxiliary label keys are unique. The PDF has **189 pages**. The §A.5 heading is on **page 100**, and its proof ends on **page 121**, before §A.6 on that same page. Pagination includes the concurrent Part I snapshot with SHA-256 prefix 9ad4289b3d0ed6f5.
 
 The final log also reports duplicate PDF destinations for `equation.A.29`, `equation.A.49` and `equation.A.53`. These are hyperref destination warnings. The private build directory is `C:/Users/felip/AppData/Local/Temp/cor2g-p3-final-mghm92zg`.
+
+## Review fixes
+
+The fourth-moment argument now proves the fixed-radius limit for every sequence of measurable Gram events before applying it to density failure. In B-R2 the projection identity holds on the design event, the Gaussian maximum is computed conditional only on the row sigma-field, and a final union bound combines the two events. FJ Step 2 now uses $s$ for the remainder in $n=3m+s$. These edits add five lines to the reviewed 425-line proof and preserve LF line endings.
+
+The lock check passed. The private build produced 189 pages (§A.5 on pp. 100–121), with zero errors, undefined references or citations, multiply-defined labels, or BibTeX warnings. A final pdfLaTeX pass settled the references. The three previously recorded duplicate PDF destination names persist.

@@ -247,12 +247,12 @@ coordinates $(x,z_1,z_2)$ with $x=(u_1+u_2+u_3)/\sqrt3$, and polar coordinates $
 $(\sum_iU_i,\sum_iU_i^2)=(\sqrt3x,\ x^2+r^2)=:(\mathsf s,\mathsf q)$, the volume element is $dx\,r\,dr\,d\omega$ and
 $d\mathsf s\,d\mathsf q=2\sqrt3\,r\,dx\,dr$. So $\P\{(\mathsf s,\mathsf q)\in E\}\le M_f^3\cdot2\pi\cdot\abs E/(2\sqrt3)$ for Borel $E$:
 $\xi_1+\xi_2+\xi_3$, a shift of $(\mathsf s,\mathsf q)$, has a density $g_3\le M_3:=\pi M_f^3/\sqrt3$.
-\emph{(2b) The normalized sum.} Write $n=3m+r$, $0\le r\le2$. The disjoint triples
+\emph{(2b) The normalized sum.} Write $n=3m+s$, $s\in\{0,1,2\}$. The disjoint triples
 $Y_j=\sum_{i=3j-2}^{3j}\xi_i$, $1\le j\le m$, are independent, each with density bounded by $M_3$ by (2a).
 Apply \citet[Corollary~2, eq.~(4), p.~100]{BobkovChistyakov2014} in dimension two with all weights $m^{-1/2}$:
 $m^{-1/2}\sum_jY_j$ has density bounded by $eM_3$. Scaling by $\sqrt{m/n}$ multiplies its density supremum by
-$n/m=3+r/m\le4$ for $n\ge6$, since $m\ge2$. Choose a density $h\le4eM_3$ for the scaled sum.
-With $R_n=n^{-1/2}\sum_{i=3m+1}^n\xi_i$ the independent remainder (zero if $r=0$), the density of $(T_n,V_n)$
+$n/m=3+s/m\le4$ for $n\ge6$, since $m\ge2$. Choose a density $h\le4eM_3$ for the scaled sum.
+With $R_n=n^{-1/2}\sum_{i=3m+1}^n\xi_i$ the independent remainder (zero if $s=0$), the density of $(T_n,V_n)$
 is $x\mapsto\E[h(x-R_n)]\le4eM_3$. By Step~1 the density of $(t,v)$ is bounded by $C_p^{\rm FJ}:=4\sqrt2\,eM_3$.
 
 \emph{Step 3.} The reference calculation in Lemma~\ref{A4:lemRatio} at $k=0$ gives $g_W\ge c_ge^{-5R^2}$ on $\mathsf R$.
@@ -350,8 +350,9 @@ $v=V$): apply Propositions~\ref{A4:propFamily}(a) and~\ref{A4:propTransfer}. \em
 C_0$ by $\sup_n\E U^4\le C_4$. Steps~1--3 and the bound on $\P(\mathcal W^c)$ still apply. The projection bound
 and Chebyshev give $\P\{\norm t>R,\mathcal W\}\le 2\E\norm{wU}^2/(c_0R^2)\le2(1+C_0^2)/(c_0R^2)$ and
 $\P\{\abs{\sum_i(U_i^2-1)}>\tfrac34R\sqrt n\}\le16C_4/(9R^2)$. Thus for $1\le R\le\sqrt n/8$,
-$P_n^H(B)\le Ce^{5R^2}G_n^H(B)+C/R^2+Ce^{-cn}$. For the density failure event $B_n$ in the transfer proof,
-$G_n^H(B_n)\to0$, so at each fixed $R\ge1$, $\limsup_n P_n^H(B_n)\le C/R^2$. Sending $R$ to infinity proves
+$P_n^H(B)\le Ce^{5R^2}G_n^H(B)+C/R^2+Ce^{-cn}$. Let $B_n$ be any measurable Gram events with $G_n^H(B_n)\to0$.
+Each fixed $R\ge1$ lies in the stated range eventually, so $\limsup_n P_n^H(B_n)\le C/R^2$.
+Letting $R\to\infty$ gives $P_n^H(B_n)\to0$. Applying this to the density failure event of the transfer proof gives
 $\Ps[\Pi\{d_H>\epsilon_n\mid\DnC\}>n^{-c_H^{\rm ref}M}]\to0$. For selection, fix $R$ with $C/R^2\le\varepsilon/3$,
 then choose $\varepsilon'$ with $Ce^{5R^2}\varepsilon'\le\varepsilon/3$. For the events $E_i$ of that proof,
 $G_n^H(E_i)\le\varepsilon'$ eventually, and $Ce^{-cn}\le\varepsilon/3$ eventually. Thus $P_n^H(E_i)\le\varepsilon$,
@@ -397,12 +398,16 @@ $b=b_0s_y^2=\OP(1)$ and $w(2)/w(1)=1/(p-1)$. Thus for every $2\le j\le p$,
 \end{equation}
 
 \emph{(4) The maximal gain.} On the event of (2), projection of $u$ onto $(I-\widetilde P_1)x_j$ gives
-$\chi^2_j:=\norm{(P_{S_j}-P_{S_0})e}^2=(r^\top x_j)^2/\norm{(I-\widetilde P_1)x_j}^2$. Given $\mathcal F$ the $r^\top x_j=q^{-1/2}\sum_iB_ir_iZ_{ij}$ are i.i.d.\
-$\Normal(0,n\mathsf s_n^2)$. Fix $\delta\in(0,1)$. A union bound gives $\P\{\max_j(r^\top x_j)^2>(2+\delta)n\mathsf
+$\chi^2_j:=\norm{(P_{S_j}-P_{S_0})e}^2=(r^\top x_j)^2/\norm{(I-\widetilde P_1)x_j}^2$.
+
+Conditioning only on $\mathcal F$, the numerators $r^\top x_j=q^{-1/2}\sum_iB_ir_iZ_{ij}$ are independent
+$\Normal(0,n\mathsf s_n^2)$ variables. Fix $\delta\in(0,1)$. A union bound gives $\P\{\max_j(r^\top x_j)^2>(2+\delta)n\mathsf
 s_n^2\log p\mid\mathcal F\}\le2p\cdot p^{-1-\delta/2}\to0$. For standard normal $g$, $\P(g\ge x)\ge\phi(x)x/(1+x^2)$
 (the difference tends to $0$ at infinity and has derivative $-2\phi(x)/(1+x^2)^2<0$); at $x^2=(2-\delta)\log p$,
 $\P(g^2\ge x^2)\ge c\,p^{-1+\delta/2}/\sqrt{\log p}$, so $\P\{\max_j(r^\top x_j)^2<(2-\delta)n\mathsf s_n^2\log p\mid
-\mathcal F\}\le\exp\{-(p-1)c\,p^{-1+\delta/2}/\sqrt{\log p}\}\to0$. With (1), (2) and $\log p=A\log n+o(1)$:
+\mathcal F\}\le\exp\{-(p-1)c\,p^{-1+\delta/2}/\sqrt{\log p}\}\to0$. Averaging over $\mathcal F$ and taking a union bound
+with the failure event in (2), the maximum bounds and the uniform denominator estimate hold jointly with probability
+tending to one. Since $\delta$ is arbitrary, (1) and $\log p=A\log n+o(1)$ give
 \begin{equation}\label{A4:chimaxj}
   \max_j\chi^2_j=\{2vA+\oP(1)\}\log n .\tag{A4.6}
 \end{equation}
