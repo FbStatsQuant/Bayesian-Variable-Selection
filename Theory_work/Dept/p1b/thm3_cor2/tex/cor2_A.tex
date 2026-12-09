@@ -29,9 +29,9 @@ In Lemma~\ref{A3:R}(d), a reported mode uses a Borel rule on the candidate data.
 \end{lemma}
 
 \begin{proof}
-(o) At each $n$, $x'$ has finite covariance and $y=\alpha'+x'^\top\beta'+\varepsilon'$ is square integrable by A9$'$.
-For a slope $b$ the optimal intercept is $\E y-(\E x')^\top b$. The remaining quadratic has positive-definite
-Hessian $2\Var(x')$, so its unique minimiser is $\Var(x')^{-1}\Cov(x',y)$.
+(o) At each $n$, A9$'$ gives finite second moments for $x'$ and $y$. Its centred residual is independent of $x'$,
+so the excess squared-error risk at $(a,b)$ over that at $(\alpha',\beta')$ is $\E[(\alpha'-a+x'^\top(\beta'-b))^2]$.
+For this to vanish, nonsingularity of $\Var(x')$ forces $b=\beta'$, and then $a=\alpha'$.
 (a)--(c) A9$'$ gives the i.i.d.\ rows and their conditional Gaussian law, hence their joint law $f_0$.
 The support and effects are those of $\beta'$, and A10 and the dimension bound give A2 and A3.
 (d) Section~\ref{sec:model} constructs the same posterior on the candidate data, with the same standardisation,
@@ -72,6 +72,8 @@ $\abs{\SzC}$ and the candidate onset $n_{C_qM+1}$. The inner probability in~\eqr
 \subsubsection{The statement of Theorem~\ref{thm:select}, as applied}\label{A3:sec-T2}
 
 Use Theorem~\ref{thm:select}, including its uniform $O_P$ bounds, with $s=s_\Cc$ in $\Csel$, $C_q$ and the constants.
+For each $\varepsilon>0$, the same $K_\varepsilon,n'_\varepsilon$ serve both parts. Every exceptional candidate data set
+counts as a failure regardless of the loss threshold, and its loss is one in the expectation bound.
 The index $n_{C_q+1}$ is the onset of candidate A4 and A5 on sets of at most $(C_q+1)\log n$ candidates.
 
 \subsubsection{Proof of Corollary~\ref{cor:many}(ii)}\label{A3:sec-cor2ii}
@@ -127,10 +129,8 @@ The $O_P$ bounds use the uniform constants of Section~\ref{A3:sec-T2} with the c
 \subsubsection{The plain-English description of Corollary~\ref{cor:many} and the remarks that follow it}\label{A3:sec-notes}
 
 \begin{itemize}
-\item \emph{First two sentences of the plain-English description.} Lemma~\ref{A3:R}(a), (b), and
-  Sections~\ref{A3:sec-cor2i} and~\ref{A3:sec-cor2ii}. In item (i), the two clauses of the event in display~\eqref{eq:cor2i}. In items
-  (ii)(a) and (ii)(b), Steps 3 and 4 of Section~\ref{A3:sec-cor2ii}: ``in probability and on average'' is the $O_P$ bound and
-  the bound on $\Es$; ``except on data sets of total probability $O(\sqrt{\log n/n})$'' is $1-2C_Er_n$.
+\item \emph{Plain-English description.} See Lemma~\ref{A3:R}(a),(b) and the proofs in
+  Sections~\ref{A3:sec-cor2i} and~\ref{A3:sec-cor2ii}.
 \item \emph{What the target is.} Assume also the full-model A1 with second moments. Then
   $y=\alpha^*+x_{\Cc}^\top\beta^*_{\Cc}+h+\varepsilon$, where $h$ is the left-out signal. The linear projection on the span of
   $1$ and the candidates is linear in $y$; the projection of $\varepsilon$ is 0 (it is centred and independent of $x$), and the
@@ -141,8 +141,7 @@ The $O_P$ bounds use the uniform constants of Section~\ref{A3:sec-T2} with the c
   $\PIP_j\le1-\Pi(\SzC\mid\DnC)=O_P(r_n)$.
 \item \emph{One-paragraph proof.} Apply Theorems~\ref{thm:dist} and~\ref{thm:select} using Lemma~\ref{A3:R}(a)--(d).
 \item \emph{Hypotheses that follow from the full model.} Lemma~\ref{A3:R}(e).
-\item \emph{The constant.} $\Csel(s_{\Cc},A)$ is the constant of Theorem~\ref{thm:select}, computed at $s_{\Cc}$
-  (Section~\ref{A3:sec-T2}). That it is a sufficient proof constant, not sharp, and that the inequality is strict, is the
-  remark on that constant after Theorem~\ref{thm:select}.
+\item \emph{The constant.} Theorem~\ref{thm:select} requires the strict inequality $C_\beta>\Csel(s_\Cc,A)$
+  after the substitution in Section~\ref{A3:sec-T2}. Appendix~\ref{app:rem-thm2}, item~1, identifies $\Csel$ as a sufficient proof constant.
 \end{itemize}
 

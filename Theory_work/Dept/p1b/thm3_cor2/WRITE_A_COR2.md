@@ -40,3 +40,14 @@ A has zero Lean delta. B changes the route inside `CandGaussianResidual.hpm_mpm_
 3. Exceptional outcomes have loss one. On defined data, a loss below half gives target mass above half. Use `TS.one_le_of_not_exceptional` and `TS.hpm_mpm_of_half` at `ThmS/Summaries.lean:129–130` to contradict either type of model failure. The conclusion is the original bound after simplifying division by one half.
 
 The frozen data-space use of Markov and the half-mass lemma at `ThmS/Proof.lean:162–180` supports an estimated 17–25 replacement lines, saving 14–22. This estimate awaits Lean implementation and compilation. Keep the integrability, ordinary integral, outer bound and common nonnegative witness in `Cor2/Proof.lean:164–184`.
+
+## Review fixes
+
+1. Removed the misattributed rate gloss from the plain-English note. The note now points to R(a),(b) and the proofs of (i) and (ii).
+2. Cited Theorem 2 for the strict selection threshold and Appendix `app:rem-thm2`, item 1, for its interpretation as a sufficient proof constant.
+3. Replaced the profiled quadratic in R(o) with the excess squared-error risk over the named candidate pair. Independence and centring eliminate the cross term. Nonsingular covariance identifies the slope, then the intercept, as in `CandGaussianResidual.blp_unique`.
+4. Made the common uniform constants for parts (a) and (b) explicit. Exceptional candidate data count as failures at every loss threshold and contribute loss one to the expectation.
+
+After review, A has **147 lines** (previously 148) and B has **121 lines** (previously 122), saving 60 and 86 lines against the original 207. The two staging files still differ only in Step 4.
+
+Fresh scratch splices into the same 904-line control built to **187 pages (A)** and **186 pages (B)**. Both completed BibTeX and four pdfLaTeX passes with stable references, zero LaTeX errors, zero undefined references, zero undefined citations and zero multiply-defined labels. The new appendix reference resolved in both builds.
