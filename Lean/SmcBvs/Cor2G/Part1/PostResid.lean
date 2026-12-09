@@ -2,13 +2,12 @@ import SmcBvs.Cor2G.Part1.DistInst
 import SmcBvs.Posterior.GaussInt
 
 /-!
-# Corollary 2G, Part I(i): the posterior residual `P1DistPostResidual` (W18-P1PostResid)
-
-**Status (W18-P1PostResid, 2026-12-09): DRAFT, NOT YET COMPILED.** Authoring-only worker (no builds).
-0 `sorry` / `admit` / `axiom` / `native_decide`.
+# Corollary 2G, Part I(i): the posterior residual `P1DistPostResidual`
 
 This file proves `P1Inst.P1DistPostResidual` and hence the unconditional Part I(i)
-(`cor2g_part1_dist_uncond`, exact signed type of `SmcBvs.cor2g_part1_dist`).
+(`cor2g_part1_dist_uncond`, exact signed type of `SmcBvs.cor2g_part1_dist`). The draw space below is attached to
+the row setting `P1Inst.mkRow` through `P1Inst.mkRed` (`LEAN_SKETCH_PART1.md` v5 §2.2); the row quantities
+(`QF`, `DdF`, `sy2F`, `wF`, `ctrF`, `rV`, `excF`, …) are those of `Part1/RowInst.lean`.
 
 ## Construction
 * **Draw space** `DrT p = Σ S : Finset (Fin p), ℝ × (S → ℝ)`: a model `S`, the raw-scale variance `V = s_y² v`
@@ -359,7 +358,7 @@ def rho (D : Data n p) (S : Finset (Fin p)) : Measure (ℝ × (S → ℝ)) :=
 def postF (D : Data n p) (m : ℕ) : Measure (DrT p) :=
   (Zc D m)⁻¹ • ∑ S ∈ Fcap D m, (rho D S).map (emb D S)
 
-/-- `Ω^w` as in `RedSetting.Omw`. -/
+/-- `Ω^w` as in `RowSetting.Omw`. -/
 def OmwF (n p m : ℕ) : Finset (Finset (Fin p)) :=
   (Finset.univ : Finset (Finset (Fin p))).filter fun S => S.card ≤ min m (capK n p)
 
@@ -1246,15 +1245,21 @@ theorem postFacts_holds (P : P1Par) {tr : TruthSeq} {n mbar : ℕ} (μ : Measure
     chiD_nn := fun ω d => chiDF_nonneg ω d
     dH_nn := fun ω d => dHdF_nonneg P ω d
     D8 := fun δ ω hδ hE d hd => ?_ }
-  · exact postF_out hn1 (hret_of hω) mbar
-  · exact postF_model hn (hret_of hω) (sy_pos_of hn hω) mbar hS
-  · have hSF : S ∈ Fcap ω mbar := by rw [Fcap_eq (hret_of hω) mbar]; exact hS
-    exact Gup_aux hn (sy_pos_of hn hω) mbar hSF hl1
-  · have hSF : S ∈ Fcap ω mbar := by rw [Fcap_eq (hret_of hω) mbar]; exact hS
-    exact Glo_aux hn (sy_pos_of hn hω) mbar hSF hl0
-  · have hSF : S ∈ Fcap ω mbar := by rw [Fcap_eq (hret_of hω) mbar]; exact hS
-    exact chiM_aux hn (sy_pos_of hn hω) mbar hSF
-  · have hE' : EventE3 tr n (P.q n) (1 / 8) ω := P1Inst.E3_mono hδ hE
+  · have hω' : ¬ P1Inst.excF (tr := tr) ω := hω
+    exact postF_out hn1 (hret_of hω') mbar
+  · have hω' : ¬ P1Inst.excF (tr := tr) ω := hω
+    exact postF_model hn (hret_of hω') (sy_pos_of hn hω') mbar hS
+  · have hω' : ¬ P1Inst.excF (tr := tr) ω := hω
+    have hSF : S ∈ Fcap ω mbar := by rw [Fcap_eq (hret_of hω') mbar]; exact hS
+    exact Gup_aux hn (sy_pos_of hn hω') mbar hSF hl1
+  · have hω' : ¬ P1Inst.excF (tr := tr) ω := hω
+    have hSF : S ∈ Fcap ω mbar := by rw [Fcap_eq (hret_of hω') mbar]; exact hS
+    exact Glo_aux hn (sy_pos_of hn hω') mbar hSF hl0
+  · have hω' : ¬ P1Inst.excF (tr := tr) ω := hω
+    have hSF : S ∈ Fcap ω mbar := by rw [Fcap_eq (hret_of hω') mbar]; exact hS
+    exact chiM_aux hn (sy_pos_of hn hω') mbar hSF
+  · have hE0 : EventE3 tr n (P.q n) δ ω := hE
+    have hE' : EventE3 tr n (P.q n) (1 / 8) ω := P1Inst.E3_mono hδ hE0
     exact (dHdF_sq P hE' d).le
 
 /-- **The posterior residual of Part I(i) holds.** -/
