@@ -34,6 +34,11 @@ Team T2's scope is **Thm 2 + Cor 1 only**. Savings spotted in Thm 3, the Corolla
 through shared §A.1 tools) are NOT acted on and NOT developed: put them in a section headed "LATER" of your output file,
 one line each, with location and estimated saving. The lead collects them in `LATER.md`.
 
+## PRIORITIES (owner refinement via HQ, 2026-12-08)
+Priority 1, the main work: make the SAME proof as efficient as humanly possible. Priority 2 (a new strategy under the
+same assumptions and statement) is not open yet: it starts only after the same-proof floor is known at CP-A, only if
+that floor is still long, at sketch level, and nothing is executed without the owner's go.
+
 ## Hard rules
 1. **Frozen:** the statement of Thm 2 / Cor 1, assumptions A1–A7′, and the constants $j_0$, $C_*$, $c_0$,
    $C_{\rm sel}$, $C_q$ (THM2.md §1–§2). A route that needs a stronger assumption, a weaker conclusion or worse
