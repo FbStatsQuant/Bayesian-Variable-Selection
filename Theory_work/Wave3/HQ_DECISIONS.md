@@ -1531,3 +1531,13 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
     3. Directory/branch isolation (`lean/p1b-<result>` touching only its own namespace unless explicitly assigned shared-core unification).
 - **Immediate Astra boost on Lean Wave 1 & Wave 2:** Authorize active Wave 1 Neon leads (`Thm 3`, `Cor 2`, `Thm 4`) right now — and Wave 2 (`Cor 3`, `Thm 5 + Cor 4`) upon launch — to spawn **Astra** + **Opus CP/CT** workers (no Sol) to accelerate reaching 10/10 inside the Codex window.
 - **NOTS 4/64 compute priority:** Keep **3 of 4** NOTS slots prioritized for original formalizations (reaching 10/10) and **1 slot + any idle slots** for Phase 1B Lean-reduction builds (serialized local `lake env lean` checks on Desktop; no `touch` on `/scratch`; Owls BNP hold untouched).
+
+## 2026-12-09 — 13:02 CT Theory gate wave MERGED (C2G P2-E/M1 + D5 + O1a; 195 → 190 pp; Pod 1 GO)
+- **Merged onto `main`:**
+  - `dept/theory-a1-short @ 9c2f734c` (fast-forward on `b48e030e`):
+    1. **C2G (`c22b6766`):** P2-E Fourier citations pinned to Teschl (2014, AMS GSM 157, 2nd ed.) with exact `(2π)^{-2}` normalization and a.e. → pointwise density version, conservative M1 display (2.2), and Odlyzko (1988) unnumbered main theorem `(1.1)–(1.3)` wording — CT Fable gate PASS (`CHECK_CT_P2E_M1.md`).
+    2. **D5 (`3d21d004`):** Shared tools deduplicated to one copy, R6 unified as one design lemma (`lem:B-des` / `prop:B-conc`), 17 Astra + 3 optional cuts, bridge removed, `def:B-msharp` eliminated (`eq:B-mnt` prints `(A.10)`, clearing T2 CP-B Condition (b)), `A4_cor2g_part1:18–20` updated, all 10 `A2:*` blocks byte-identical, `A2_thm2.tex` untouched — CT Fable PASS WITH FIXES (`CHECK_D5_FABLE.md`, 4 textual fixes applied).
+    3. **O1a (`9c2f734c`):** Design event replaces the transfer lemma in Thm 1's contraction bound (0 hits remaining for transfer lemma, Sauer, BBL, Anthony–Shawe-Taylor, `def:B-msharp`) — CT Fable PASS WITH FIXES against Lean `e65714b7` (`CHECK_O1a_FABLE.md`, R1+O3 applied).
+  - Records merged: `dept/theory-c2g-short @ bf4f3221` and `dept/theory-t1-short @ e2362e3c` (including Fable CP Condition 2 record fix `d5f9ef50` and `CORRESPONDENCE_INDEX.md` fix `b63a194b`).
+- **HQ's clean 4-pass LaTeX build of `main`:** **190 pp** (down from 243 pp at campaign start; 195 pp prior); 0 errors, 0 undefined refs/cites, 0 multiply-defined labels; `Manuscript/jrssb_draft/sections/` and `Lean/` untouched (`0` diff).
+- **Next:** **Pod 1 (Cor 2G Phase 1B deep reduction)** cleared to launch immediately (`theory/p1b-cor2g` off `main`, Opus CP + Fable CP + Astras). **Pod 2 (Thm 1 + Thm 2 + shared core)** launches once the 13:03 CT Lean short verifiers clear.
