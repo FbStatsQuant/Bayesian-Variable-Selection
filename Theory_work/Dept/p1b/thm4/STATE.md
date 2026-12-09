@@ -89,3 +89,16 @@ Commit rule: zero-Lean changes land after the manager's OK. Lean-impacting chang
   - `tools/stepstable_exceptions.txt` lets the lemG body change.
 - PLAN.md written and sent to the Theory manager. Headline: §A.6 ≈19.7 → ≈16.2 pp after A + A-F1 (zero-Lean); ≈15.7 after B.
 - Write wave 1 (drafts into `tex/`, no A6 edits until the OK): U1 Sonnet, U3 Opus, U6 Opus, U9-F1 Opus.
+- 18:xx: PLAN APPROVED by the Theory manager.
+  - A, and A-F1 as its own commit: each needs lockcheck, a clean build and a non-author **Fable CP** review PASS. A-F1 also needs the VERIFIED Durrett number.
+  - (M1)–(M3) word for word: confirmed.
+  - B (R1–R4): drafted with Lean memos and held.
+  - F4 → HQ at the freeze; F3 deferred.
+- Write wave 1 launched; each worker writes `tex/U<k>.tex`, and the manager splices with `tex/units.txt`.
+  | unit | base lines | model | task id |
+  |---|---|---|---|
+  | U1 | 1–146 | Sonnet CP | node:delegated-task:command%3Amcp%3A3029615c-2494-4654-b21b-114ae8ac6895%3Adelegate-task%3Ab23c2102-05b7-4763-bbec-1269361ac476 |
+  | U3 | 195–295 | Opus CP | node:delegated-task:command%3Amcp%3A3029615c-2494-4654-b21b-114ae8ac6895%3Adelegate-task%3A18704c4d-d1e1-40fc-be87-c21c39c6cb9f |
+  | U6 | 459–582 | Opus CP | node:delegated-task:command%3Amcp%3A3029615c-2494-4654-b21b-114ae8ac6895%3Adelegate-task%3A56248c14-f280-4839-b536-08f0fae21268 |
+  | U9-F1 | 765–862 | Opus CP | node:delegated-task:command%3Amcp%3A3029615c-2494-4654-b21b-114ae8ac6895%3Adelegate-task%3Af329bd18-39e3-411e-8404-879e0e91e9ad |
+- Wave 2, pending: U2, U4, U5 and U11 on Sonnet; U7, U8 and U10 on Opus.
