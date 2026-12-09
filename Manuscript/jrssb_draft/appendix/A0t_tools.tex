@@ -47,7 +47,7 @@ posterior of $S$ in the working model of Section~\ref{sec:model} is
 
 \begin{proof}
 The marginal likelihood of $S$ is
-\[m(S)=\iint N_n(\tilde y;X_S\beta,\sigma^2I_n)N(\beta;0,n\sigma^2(G_S+I)^{-1})\,\mathrm{IG}(\sigma^2;a_0,b_0)\,d\beta\,d\sigma^2\]. By Tonelli and
+\[m(S)=\iint N_n(\tilde y;X_S\beta,\sigma^2I_n)N(\beta;0,n\sigma^2(G_S+I)^{-1})\,\mathrm{IG}(\sigma^2;a_0,b_0)\,d\beta\,d\sigma^2.\] By Tonelli and
 Lemma~\ref{A2:slab} ($a=n$, $\mathsf A=X_S$, $Y=\tilde y$, $v=\sigma^2$) the inner integral is
 $(2\pi\sigma^2)^{-n/2}D_S^{-1/2}e^{-Q_S/(2\sigma^2)}$. Since $\int_0^\infty v^{-\mathfrak a-1}e^{-\mathfrak b/v}dv=\Gamma(\mathfrak a)\mathfrak b^{-\mathfrak a}$
 (substitute $t=\mathfrak b/v$), with $\mathfrak a=a_0+n/2=\nu$ and $\mathfrak b=b_0+Q_S/2>0$,
@@ -234,7 +234,7 @@ of closed conditions on the sample; this is the measurability. Let $R$ be the ra
 $r\in[1,1+q']$, and $\mathcal N$ its kernel. For $v\in\mathcal N$, $E(v^\top w)^2=0$, so almost surely $v^\top w_i=0$ for all $i$
 and all $v$ in a basis of $\mathcal N$, hence $\hat Wv=0$ on $\mathcal N$. On that almost sure event, writing
 $v=v_R+v_{\mathcal N}$ and $\xi:=(\Gamma^w)^{1/2}v_R\in R$: $v^\top\hat Wv=\xi^\top B\xi$ and $v^\top\Gamma^wv=\|\xi\|^2$, where
-$B:=(\Gamma^w)^{+1/2}\hat W(\Gamma^w)^{+1/2}$ (Moore–Penrose root). So it suffices that $\xi^\top B\xi\ge\frac12$ for all unit
+$B:=(\Gamma^w)^{+1/2}\hat W(\Gamma^w)^{+1/2}$ (Moore--Penrose root). So it suffices that $\xi^\top B\xi\ge\frac12$ for all unit
 $\xi\in R$.
 
 \emph{One direction.} Let $\xi_0\in R$ be a unit vector and $v_0:=(\Gamma^w)^{+1/2}\xi_0=(a,u_T^\top)^\top$. Then
