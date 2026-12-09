@@ -35,13 +35,14 @@ $\mathsf F$ and each $\Psi_i$ are the same in the two experiments.
 \end{lemma}
 
 \begin{proof}
-The first row of $H_n$ gives $\bar x,\bar y$, hence the centred cross-products, the standard deviations $\hat s_j$, the
-retained set $\mathsf R_{\rm ret}=\{j:\hat s_j>0\}$ and $\mathsf F$. On each cell $\{\mathsf R_{\rm ret}=R\}$ off $\mathsf F$ the
-method (Section~\ref{sec:set-post}) uses $G_S$, $X_{c,S}^\top y_c$, $\norm{y_c}^2$ ($S\subseteq R$), continuous in $H_n$; by
-Lemma~\ref{lem:B-score}(a),(h) so are $\pi(S)$ and the response-scale conditional law of $(\vartheta_S,\sigma^2)$, and
-$\Psi_2,\Psi_3$ are finite sums of $\pi(S)$. The fitted law has mean $\bar y+(x-\bar x)^\top\beta$ and variance $\sigma^2$
-(Section~\ref{sec:set-dens}, Lemma~\ref{lem:B-scale}(f)), so $d_H(f,f_0)$ is measurable in the draw and $H_n$, and
-Tonelli gives $\Psi_1$. Only $(P_{x_{\Cc}},\alpha,\beta,\sigma)$ (fixing $f_0$, $\SzC$) and $J_n$ enter, common to both
+The first row of $H_n$ (the means $\bar x,\bar y$) and its other blocks (the raw cross-products) give the centred
+cross-products, hence the standard deviations $\hat s_j$, the retained set $\mathsf R_{\rm ret}=\{j:\hat s_j>0\}$ and $\mathsf F$.
+On each cell $\{\mathsf R_{\rm ret}=R\}$ off $\mathsf F$ the method (Section~\ref{sec:set-post}) uses $G_S$, $X_{c,S}^\top y_c$,
+$\norm{y_c}^2$ ($S\subseteq R$), continuous in $H_n$; by Lemma~\ref{lem:B-score}(a),(h) so are $\pi(S)$ and the conditional law of
+the response-scale draw $(\vartheta_S,v_{\rm draw})$, and $\Psi_2,\Psi_3$ are finite sums of $\pi(S)$. With
+$b_{{\rm draw},j}:=\vartheta_j/\hat s_j$ on $S$ and $0$ elsewhere, the fitted law has mean $\bar y+(x-\bar x)^\top b_{\rm draw}$ and
+variance $v_{\rm draw}$ (Section~\ref{sec:set-dens}, Lemma~\ref{lem:B-scale}(f)), so $d_H(f,f_0)$ is measurable in the draw and
+$H_n$, and Tonelli gives $\Psi_1$. Only $(P_{x_{\Cc}},\alpha,\beta,\sigma)$ (fixing $f_0$, $\SzC$) and $J_n$ enter, common to both
 experiments.
 \end{proof}
 
@@ -68,8 +69,9 @@ $n$; and $\{\Psi_1>n^{-c_HM}\}\subseteq B_n$ as $\chi'<1$.
 (ii) Let $E_i:=\mathsf F\cup\{\Psi_i>K_{\varepsilon'}r_n\}$, a set of values of $H_n$. By Lemma~\ref{A4:lemRef} and
 Theorem~\ref{thm:select}, $G_n^H(E_2)\le\varepsilon'$ for $n\ge\max\{n_{C_q+1},n'_{\varepsilon'}\}$ and, under A7$'$(b),
 $G_n^H(E_3)\le\varepsilon'$ for $n\ge\max\{n_{C_q+1},n_\beta,n'_{\varepsilon'}\}$. By (K),
-$P_n^H(E_i)\le C_K\varepsilon'^\chi+C_Ke^{-c_Kn}\le\varepsilon$: the two $\OP(r_n)$ claims. The rest is Lemma~\ref{lem:B-post}(d),
-(a), and (b) off $E_3$, as $K_{\varepsilon'}r_n<\tfrac12$ for large $n$.
+$P_n^H(E_i)\le C_K\varepsilon'^\chi+C_Ke^{-c_Kn}\le\varepsilon$: the two $\OP(r_n)$ claims. Lemma~\ref{lem:B-post}(d)
+gives $\max_{j\in J_n}(1-\PIP_j)\le1-\Pi(S\supseteq J_n\mid\DnC)$ off $E_2$; (a) is the PIP bound on every data set off
+$\mathsf F$; and (b) gives $\HPM=\MPM=\SzC$ off $E_3$ once $K_{\varepsilon'}r_n<\tfrac12$.
 \end{proof}
 
 %--------------------------------------------------------------------------------------------------

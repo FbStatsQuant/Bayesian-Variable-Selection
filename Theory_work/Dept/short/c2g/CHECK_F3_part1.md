@@ -1,27 +1,49 @@
 # CHECK_F3_part1: independent check of the shortened Cor 2G, Part I (units s0, s1, s2, s3)
 
-Checker: third Fable of Team C2G. I wrote none of the text under review. Date: 2026-12-08, 23:17 CST.
+Checker: third Fable of Team C2G. I wrote none of the text under review. Date: 2026-12-08, 23:24 CST (round 2).
 Frozen reference: `Manuscript/jrssb_draft/appendix/A4_cor2g_part1.tex` (**P1:line**). New text, in
-`Theory_work/Dept/short/c2g/tex/`: `c2g_s0.tex` (102 lines, last change 22:59), `c2g_s1.tex` (174, 23:11),
-`c2g_s2.tex` (250, 23:06), `c2g_s3.tex` (268, 22:59); 794 lines against 961. Notes: `tex/notes/c2g_s{0,1,2,3}_corr.md`.
-**This is the final version of the check.** It is valid for the four files as dated above; if a unit changes again,
+`Theory_work/Dept/short/c2g/tex/`, **as committed in `eab8942d`**: `c2g_s0.tex` (103 lines, last change 23:18),
+`c2g_s1.tex` (174, 23:17), `c2g_s2.tex` (250, 23:17), `c2g_s3.tex` (268, 23:17); 795 lines against 961. Notes:
+`tex/notes/c2g_s{0,1,2,3}_corr.md`.
+**This is the signed record for CP-B.** It is valid for the four files of commit `eab8942d`; if a unit changes again,
 the changed passages must be re-checked.
+
+**Round 2 (23:24).** After round 1 (files of 22:59–23:11) the orchestrator applied nine wording edits (should-fix
+2–4 and three minor items). A word-level diff of each unit against the version I had signed shows exactly these
+nine edits and nothing else. Each was re-checked as mathematics and is correct (list below). The four units were
+rebuilt together: 0 tex errors, 0 undefined `A4:` references, 0 multiply defined labels, 0 overfull boxes, 14 pages.
+Line numbers in this file refer to the round-1 files; in `c2g_s0.tex` every line after 54 moved down by one.
 
 ## Status
 
 | Unit | Finished | A math | B same proof | C constants, statements | D cross-unit | E complete | F clarity |
 |---|---|---|---|---|---|---|---|
-| `c2g_s0` | yes | OK | yes | identical; permitted changes exact; (D6) generalised (decision 1) | OK | OK | 2 minor |
-| `c2g_s1` | yes | OK | yes | identical | OK | n/a | 1 should-fix (done 23:11), 1 minor |
-| `c2g_s2` | yes | OK | yes | identical; permitted changes exact | OK | Part I(i) proved | 1 minor |
-| `c2g_s3` | yes | OK | yes | identical; permitted changes exact | OK | Part I(ii) proved | 2 should-fix |
+| `c2g_s0` | yes | OK | yes | identical; permitted changes exact; (D6) generalised (decision 1, adopted) | OK | OK | fixed in round 2 |
+| `c2g_s1` | yes | OK | yes | identical | OK | n/a | fixed in round 2 |
+| `c2g_s2` | yes | OK | yes | identical; permitted changes exact | OK | Part I(i) proved | fixed in round 2 |
+| `c2g_s3` | yes | OK | yes | identical; permitted changes exact | OK | Part I(ii) proved | fixed in round 2 |
+
+## Round 2: the nine edits of `eab8942d`, re-checked
+
+| # | Where (file of `eab8942d`) | Edit | Check |
+|---|---|---|---|
+| 1 | `c2g_s0.tex:70` (D1) | "under the floor they are $\ge g$, and $h(g)\ge\frac n{n+1}\big(1-\frac1{(n+1)g}\big)$" | OK: $h$ is increasing and $h(g)=\frac n{n+1}\big(1-\frac1{(n+1)g+1}\big)$ |
+| 2 | `c2g_s0.tex:53–54` size cap | "$s_0\le\min(\bar m_n,K_{\rm cap})$ (as $s_0\le s\le\bar m_n$, $s_0\le p$, $s\le n/2$), so $S_0\in\Om^w$" | OK ($s$ is an integer, so $s\le\lfloor n/2\rfloor$); same as P1:99 |
+| 3 | `c2g_s1.tex:36` | "nonsingular for every $\mathsf D\subseteq\Cc$ (A9$''$)" | OK; restores P1:213 |
+| 4 | `c2g_s2.tex:188` (D9)(ii) | "($\log(1+\lambda)\ge\lambda-\lambda^2/2$)" | OK; it is the inequality that gives $\nu\lambda^2/2$ |
+| 5 | `c2g_s3.tex:21–22` | "$\mathsf W_J$ as in §2.4, $\chi^2_J$ of (E5$'$)" | OK; (E5$'$) is where $\chi^2_J$ is defined (`c2g_s2.tex:98`) |
+| 6 | `c2g_s3.tex:27` | "$\bar\varkappa_n$ as in §2.2, $C_N$ of §2.1" | OK |
+| 7–9 | `c2g_s3.tex:51, 54, 55` | the three tags read "Lemma~\ref{…}"; "(Bare numbers: lemmas.)" removed | OK; references resolve in the build |
+
+No statement, constant, event or step is touched by these edits. The round-1 should-fix list is therefore closed;
+of the round-1 minor items, the three that were applied are closed and the others need no action.
 
 ## Blocking for CP-B (errors, same-proof violations)
 
 **None.** No mathematical error, no gap in a step, no changed event, decomposition, union bound, estimate or
 constant was found in any of the four units.
 
-## Should fix (wording only; none touches a statement or a constant)
+## Should fix (round 1; wording only; ALL APPLIED and re-checked in round 2)
 
 1. **DONE in the 23:11 version of `c2g_s1.tex` (re-checked: lines 65–67 now use $\mathsf y$; the other six edits of
    that version are wording only).** `c2g_s1.tex:65–67` (proof of Lemma E3, old P1:247–251). The shorthand
@@ -36,7 +58,7 @@ constant was found in any of the four units.
    than anything in the old list. Fix: "Lemma~\ref{…}" in the three tags (about +60 characters; the writer's notes,
    §4 item 5, offer it).
 
-## Decisions for the orchestrator (not errors)
+## Decisions for the orchestrator (not errors; all three adopted by the orchestrator, 23:19)
 
 1. **(D6) is stated with a general floor $g$** (`c2g_s0.tex:87–90`; old P1:131–133 had the floor $N\varphi_0^2$).
    `W2_RULES.md` §3 does not list this change; the s0 notes record it ("brief's choice"). Same proof
@@ -52,7 +74,7 @@ constant was found in any of the four units.
    Section `sec:B-cited` (`A0d_cited.tex`:75–96) and used by `lem:B-des`. The wording is right only after T1's
    planned merge (s1 notes, §4 item 3). Integration item.
 
-## Minor
+## Minor (round 1; the first three were applied and re-checked in round 2)
 
 - `c2g_s1.tex:36`: "$\Corr(x_{\mathsf D})$ is nonsingular (A9$''$)" lost "for every $\mathsf D\subseteq\Cc$" (P1:213).
 - `c2g_s0.tex:53–54`: "If $\pret=p$ and $n\ge2s$, then $S_0\in\Om^w$" lost its reason (P1:99:
@@ -203,10 +225,11 @@ the remark unit (second Fable's scope).
 | `c2g_s2` | yes | yes |
 | `c2g_s3` | yes | yes |
 
-The should-fix items are wording; none is needed for correctness.
+The verdict is for the four files of commit `eab8942d` (round 2). The round-1 should-fix items were wording; all
+are applied and re-checked.
 
-**Summary (15 lines).**
-1. All four Part I units are finished and were checked in their final form (794 lines against 961).
+**Summary (15 lines; lines 10–14 describe round 1, now closed as stated in "Round 2").**
+1. All four Part I units are finished and were checked in their final form (795 lines against 961).
 2. Blocking for CP-B: nothing. No error, no gap, no same-proof violation.
 3. Every display and numeric step was recomputed; every cited lemma's hypotheses were checked at the point of use.
 4. Same proof: all 22 steps K0–K21 map to the new text with the same events, model classes, union bounds and counts ($9e^{-t}$, $12/n$, $5e^{-t}$, $10e^{-t}$).
@@ -220,4 +243,4 @@ The should-fix items are wording; none is needed for correctness.
 12. Should fix 3–4: `c2g_s3.tex:21–22, 27` ("$C_N$ of §2.1", "$\chi^2_J$ of (E5$'$)"); `c2g_s3.tex:51–55`, write "Lemma" in the tags instead of "(Bare numbers: lemmas.)".
 13. Decision 1: (D6) is now stated with a general floor $g$; harmless and recorded in the notes, but not on the list of `W2_RULES.md` §3; accept it explicitly in the CP-B record.
 14. Decision 2–3: a few commentary sentences were cut beyond the CP-A tangent list (no step lost); Lemma E3(ii) says "events of Lemma B-des", right only after T1's merge.
-15. Verdict for each of `c2g_s0`, `c2g_s1`, `c2g_s2`, `c2g_s3`: same proof yes; correct yes. Signed, third Fable, 2026-12-08 23:17 CST.
+15. Verdict for each of `c2g_s0`, `c2g_s1`, `c2g_s2`, `c2g_s3`: same proof yes; correct yes. Signed, third Fable, 2026-12-08 23:17 CST; re-signed for commit `eab8942d` after round 2, 23:24 CST.
