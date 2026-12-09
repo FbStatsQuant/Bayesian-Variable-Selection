@@ -71,3 +71,7 @@ Total estimated in-house code: **~3,800–4,800 LOC** across 13 modules.
 | 3 | `Thm4/Part5.lean` | §A.7.12 Part 5(a)–(c) + Part 5(d) CLT Steps 1–5 & pooled | Planned |
 | 3 | `Thm4/RandomGuardWorst.lean` | §A.7.12 Random calibration, §A.7.13 Guarded delivery, §A.7.14 Worst case | Planned |
 | 4 | `Thm4/Proof.lean` | Final assembly of all 9 byte-identical CP1 mains (no `sorry`) | Planned |
+
+## 4. Paper Delta / Proof-Prose Fixes (to carry into `Lean/CP1_thm4.md`)
+
+- **`PD-T4-1` (Part 3 case split at `A6_thm4.tex` l.633, spotted by Astra 2A):** `04_main_results.tex` l.472–473 defines $\varepsilon_* := \min\{\varepsilon_H, \varepsilon_B\}$ if $\varepsilon_B \le 1$, and $\varepsilon_* := \varepsilon_H$ otherwise. In `A6_thm4.tex` l.633, the proof writes "If $\varepsilon_* = \varepsilon_B$, then $\varepsilon_B \le 1$ by the definition of $\varepsilon_*$", which fails when $M_n = 8$ and $\varepsilon_H = \varepsilon_B > 1$ (e.g., $\pi_0 = (1/16, 15/16)$, $e^d = (1, 1/15)$, $T = N = R = p = 1$, $\alpha = 1/2$, giving $M_n = 8$ and $\varepsilon_H = \varepsilon_B = 8\sqrt{\log 8} > 1$, where the definition picks the "otherwise" branch $\varepsilon_* = \varepsilon_H$, which numerically equals $\varepsilon_B$). The Part 3 statement is unaffected: splitting instead on `if ε_B ≤ 1 ∧ ε_B ≤ ε_H` (giving `ε_* = ε_B ≤ 1`, apply Lemma 10(B)) vs `else` (giving `ε_* = ε_H`, apply Lemma 10(H)) proves the exact statement via the same route.
