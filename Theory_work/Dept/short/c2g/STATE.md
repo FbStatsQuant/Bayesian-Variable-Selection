@@ -129,3 +129,9 @@ Orchestrator's own graph and audit notes: `PATH_GRAPH.md` (v0).
   stale pointers `A1_thm1.tex` 454 and `A3_thm3.tex` 894 say "Appendix A.5" for Corollary 3 material, but A.5 is
   now this proof (W1-E item 9). Also from W1-D: `A4:propBridge` uses Part I's internal bound 5n^{-4c_H M}
   (P1 628), so the rewrite of §2.8 must keep that bound displayed.
+- 12-08 night, manager: T2 says YES to the (B.1) request. The short Thm 2 proof states, for a general integer
+  window q ≥ 1: on E_1 ∩ E_2(q), u^T G_T u ≥ (n/4) λ_min(Γ_T) ‖u‖² for every T with 1 ≤ |T| ≤ q. Same content as
+  `prop:B-conc`(e), so the final label and place come from T1's joint section (the manager relays it). In the
+  rewrite, (F_λ) is written as: size check, A7'^ϰ(a), this item, principal submatrix (3 lines); the label is a
+  placeholder `\ref{TBD:gramfloor}` until relayed. Fallback if the label never lands: the signed 2-line
+  alternative form through E_2(q) (P1 737-738), which is the same computation.
