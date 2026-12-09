@@ -37,7 +37,7 @@ Branch `theory/p1b-cor3` from main 8701b940. Charter: `Theory_work/Dept/p1b/BRIE
 - Wave 1 (planning): Fable lead -> `plan/FABLE_PLAN.md`; Astra independent scout -> `plan/ASTRA_SCOUT.md`. Baseline build running.
 - Baseline build at 8701b940: 182 pp; 0 errors, 0 undefined refs/cites, 0 multiply-defined. §A.5 (`app:cor3`) pp.114–128 (~14 pp): conv 114, norms 115, hell 116, post 118, Ia/Ib 119, IIa 120, IIb 121, rem 123 (N2/SH 125, N4/N5 127), app:thm4 128.
 - Astra scout failed (Codex usage limit until 2026-12-16). Relaunched on Opus CT -> `plan/SCOUT.md`. No Astra for this pod: gates = non-author Fable. Reported to the Theory manager.
-- Scout (Opus CT) done: `plan/SCOUT.md`. Headline ≈2 pp (14 → ≈12): ≈85 lines zero-Lean, ≈35 formal-only (checker exemption or B), ≈22 Lean-impacting. Flags: a printed 	odo at l.623–625; U3 pointer; B2 Remark 5 empty-target claim unproved in A5/COR3; stale reading-in-words quotes.
+- Scout (Opus CT) done: `plan/SCOUT.md`. Headline ≈2 pp (14 → ≈12): ≈85 lines zero-Lean, ≈35 formal-only (checker exemption or B), ≈22 Lean-impacting. Flags: a printed `\todo` at l.623–625; U3 pointer; B2 Remark 5 empty-target claim unproved in A5/COR3; stale reading-in-words quotes.
 - stepstable.py hardened after the scout's audit: heads matched without line-start dependence (reflow-safe); (II-b) Step 2 item letters (a)–(f) and every `\emph{...}` head now locked (69 skeleton marks). Tested: catches an item-head rename and an item-letter change; passes a paragraph reflow.
 - Theory manager order: work runs around the clock; relaunch children at once on usage limits and report.
 
