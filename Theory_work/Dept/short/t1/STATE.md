@@ -1,29 +1,55 @@
 # Team T1 state (Theorem 1 + Corollary 2(i) shortening)
 
 Branch `dept/theory-t1-short` (paper), `lean/thm1-short` (Lean prototypes, unused so far). Charter: `../BRIEF.md`.
-Team context: `TEAM_BRIEF.md`.
+Team context: `TEAM_BRIEF.md` (§8 = HQ orders of 2026-12-08).
+
+## Roles (owner direction via HQ, 2026-12-08)
+- The lead Fable is the orchestrator: does the maths, owns the plan, integrates, signs CP-A and CP-B.
+- The lead is the decision owner of the joint §A.1 cell (items both Thm 1 and Thm 2 use); the T2 lead co-signs.
+- Second Fable (F2) and third Fable (F3, Claude Work, owner-authorised) work under the lead.
+- No agent above effort high. Agents are added in waves, sized by need (no burst).
+- Nothing on Thm 3, Cor 2(ii)/2G/3, Thm 4, Thm 5 is rewritten now; savings seen there go to `LATER.md`.
+- Lean: builds only through the Lean Dept; no Owls builds for now.
 
 ## Phase
-**CP-A in progress (audit wave launched 2026-12-08).** Nothing is rewritten before HQ signs CP-A.
+**CP-A in progress.** Method (HQ): critical path first, cut what is off it, rebuild straight along it; §A.1 is the
+main target; clean is a hard constraint. Nothing is rewritten before HQ signs CP-A.
 
-## Audit wave (reports in `audit/`)
+## Audit waves (reports in `audit/`)
 | Agent | Model | Assignment | Report | Status |
 |---|---|---|---|---|
-| Z-A | Opus 5.5 | Assembly: §A.2, A0f, [PD]; Cor 2(i); commentary; Lean ThmD | `audit/ZA_assembly.md` | running |
-| Z-B | Opus 5.5 | Fixed-design core (Lemma X) + auxiliary lemmas; Lean Dist/Posterior/Prior/Probability | `audit/ZB_core.md` | running |
-| Z-C | Opus 5.5 | Design event, transfer, Hellinger reduction, scale; Lean Design/LinAlg/Hellinger/Scale | `audit/ZC_design_transfer.md` | running |
-| F2 | Fable 5.2 | Blank-page shorter architecture for the whole chain; freedom map | `audit/F2_routes.md` | running |
-| N1 | Neon | Independent rival route proposal | `audit/N1_routes.md` | running |
-| N2 | Neon | Cross-theorem duplicates (Thm 1 vs Thm 2 vs §A.1) | `audit/N2_cross.md` | running |
-| U | Sonnet 5.5 | Usage map (rule 2), page ledger, Lean import closure | `audit/U_usage_ledger.md` | running |
+| Z-A | Opus 5.5 (CT) | Assembly: §A.2, A0f, [PD]; Cor 2(i); commentary; Lean ThmD | `ZA_assembly.md` | running |
+| Z-B | Opus 5.5 (CT) | Fixed-design core (Lemma B-aux-core) + auxiliary lemmas; Lean Dist/Posterior/Prior/Probability | `ZB_core.md` | running |
+| Z-C | Opus 5.5 (CT) | Design event, transfer, Hellinger, scale; Lean Design/LinAlg/Hellinger/Scale | `ZC_design_transfer.md` | running |
+| F2 | Fable 5.2 (CT) | From-scratch architecture for the whole chain; freedom map | `F2_routes.md` | running |
+| N1 | Neon | Independent rival route | `N1_routes.md` | running |
+| N2 | Neon | Cross-theorem duplicates (Thm 1 vs Thm 2 vs §A.1), paper and Lean | `N2_cross.md` | running |
+| U | Sonnet 5.5 (CT) | Usage map (rule 2), page ledger, Lean import closure | `U_usage_ledger.md`, `U_usage.tsv` | running |
+| F3 | Fable 5.2 (CW) | Item-level critical-path graph, ON/OFF pages, straight path, redirect list | `F3_critical_path.md` | running (wave 2) |
+| CIT-A | Opus 5.5 (CT) | Exact citations: probability, design concentration, transfer | `CITA_probability_design.md` | running (wave 2) |
+| CIT-B | Opus 5.5 (CT) | Exact citations: posterior tools, contraction theorems | `CITB_posterior_contraction.md` | running (wave 2) |
+| NOT | Sonnet 5.5 (CT) | Notation vs main text; A0d↔A0i overlap; labels of A0g, A0h | `NOT_overlap.md` | running (wave 2) |
 
 Astra reviews the CP-A plan once the lead has merged the reports.
 
+## Facts established so far (lead's reading)
+- §A.1 states and proves older Propositions (th-dist in A0f, th-select in A0g, th-mis and cor th-many in A0h) through
+  in-house "cited" results (A0d statements, A0i proofs). §A.2 then re-runs the th-dist assembly with the size clause.
+- A0i takes from the literature only Laurent–Massart, Sauer's lemma and a VC relative-deviation inequality: its
+  propositions are not re-proofs of published ones. The citation agents check what exact citations can still replace.
+- Thm 1's path through §A.1: A0a/A0b (part), A0c (score, scale, Hellinger, window), A0d (B-cutoff, B-conc, B-contract),
+  A0e (B-des), A0f, A0i lines 1–815 (auxiliary lemmas, B-conc proof ≈200 lines, B-aux-core ≈240 lines, transfer, assembly),
+  A0h Lemma B-red only (Cor 2(i)).
+
 ## Decisions
-- 2026-12-08: CP-A audit split by proof block (assembly / core / design+transfer), with two independent route
-  proposals (Fable, Neon) and a cross-theorem duplicate hunt. Shared checkout; only the lead commits.
+- 2026-12-08: CP-A audit split by proof block, with two independent route proposals and a cross-theorem duplicate hunt.
+  Shared checkout; only the lead commits.
+- 2026-12-08: HQ orders adopted (TEAM_BRIEF §8). Wave 2 added: critical-path graph (F3), citation audits, overlap audit.
+- 2026-12-08: coordination note sent to the manager: T1 covers A0a–A0f, A0i to line ~815, labels of A0h; T2 is left
+  A0g, A0i from ~815, B-lb, B-floor, B-unif.
 
 ## Next
-1. Collect the seven reports; merge into `CPA_PLAN.md` (ledger, audit table, routes, owner options).
-2. Astra review of the plan; respond.
+1. Collect the eleven reports; lead writes `CPA_PLAN.md`: path graph, ON/OFF pages now, target map per subsection
+   (current pages, target pages, owner), audit table, route chosen, redirect list, owner options, `LATER.md`.
+2. Astra review of the plan (correctness and clarity); respond.
 3. Send CP-A to the manager; wait for HQ's signature.
