@@ -28,10 +28,10 @@ commit and the route commit; LF endings. Astra work committed and pushed 06:10�
 | A-RV1 | Astra 6.2 high | gating review commit 1, Thm 1 side + §A.1 | `REVIEW_C1_PART1.md` | PASS-WITH-FIXES (2 fixes, 2 nits; Thm 1 sound, Oliveira 0.309<1/2) (task ...0b1f96e8) |
 | A-RV2 | Astra 6.2 high | gating review commit 1, design + Thm 2 side | `REVIEW_C1_PART2.md` | PASS-WITH-FIXES (2 fixes, 1 nit; matches Lean) (task ...a0dfdc3c) |
 | A-T0 | Astra 6.2 high | tighten R0 (3 pp → ~1.2) keeping labels | `draft/R0_frame_tight.tex` | DONE: 169→78 lines, 2.66→1.30 pp, labels kept (task ...4a24387f) |
-| A-W1B | Astra 6.2 high | commit 1b: dissolve lem:B-des (a)–(g) (item-level lock) — owns A0e (+ A2 l.87 sentence) | `W_C1B_DES.md` | running (task ...e8198e38) |
+| A-W1B | Astra 6.2 high | commit 1b: dissolve lem:B-des (a)–(g) (item-level lock) — owns A0e (+ A2 l.87 sentence) | `W_C1B_DES.md` | DONE: (a)–(g) dissolved, −46 lines; lock 2c PASS; build 188 pp 0/0/0 (task ...e8198e38) |
 | S-FX1 | Sonnet 5.5 CT high | apply commit-1 review fixes (A1, A2, A0a, A0t) | Applied sections in REVIEW_C1_PART{1,2}.md | running (task ...96224ba8) |
 | A-LD | Astra 6.2 high | Lean-delta inventory: bypassed-but-used vs genuinely unused (main + all lean/* + Pod 1) | `LEAN_DELTA_INV.md` | running (task ...eb446b0c) |
-| A-RV3 | Astra 6.2 high | gating review R0 (tight) + R2 drafts | `REVIEW_R0R2.md` | running |
+| A-RV3 | Astra 6.2 high | gating review R0 (tight) + R2 drafts | `REVIEW_R0R2.md` | running (task ...48f57e2a) |
 | A-S2 | Astra 6.2 high | independent Thm 2 route scout (incl. O3) | `SCOUT_T2.md` | DONE: −190–255 lines, Lean −750–1450 est.; O3 transfers (task ...bbfe56a6) |
 
 ## Log
@@ -53,3 +53,4 @@ commit and the route commit; LF endings. Astra work committed and pushed 06:10�
 - HQ APPROVES C_E·e^{3h̄} (existence constant, no number printed, B2:37) under: h̄ depends only on (s,A,L,c_ψ,κ̄,φ,C_β) [R2 draft: h̄=3(2κ̄+1)(1+8/c_ψ) ✓]; Lean thm_th_select byte-identical (lock check 1). Both go in the hand-off; reviewer of commit 2 to confirm h̄'s dependence.
 - Lean Dept confirmed capacity: FULL R1 + R2 GO, fallback NOT used. Lean order: R2 first (hand off its Lean note as soon as R2 passes review), then R1. HARD: R1 bypasses Dist/LemmaX without deleting/moving/re-signing any shared LX.* used by Cor 2G, Cor 2, Thm 3 or open lean/* branches; Lean-delta note lists bypassed-but-used SEPARATELY from unused (A-LD). Commit 1 (+1b) stays separate and merges first; send 1b SHA after reviews.
 - R0 margin reported: R0+R2 alone ≈ −1.1 pp net; with R1 ≈ −4.4 to −4.9 pp beyond commit 1.
+- Theory manager: no objection, R0 commits with R2.
