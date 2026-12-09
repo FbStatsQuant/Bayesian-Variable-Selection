@@ -1,7 +1,7 @@
 #!/bin/bash
 # t5_neutral_split.sbatch -- fallback for the p = 1e4 output-neutrality hedge: case main_n200_p1e4_r42 (grid task 192
 # seeds) split into one fit per array task (1=ref, 2=ref2, 3=off, 4=on), each with the grid footprint
-# (cpus-per-task=1 -> AllocCPUS 2, 12G). Comparator afterwards on the login node:
+# (cpus-per-task=1 -> AllocCPUS 2), 16G (manager 12-09: OOM margin). Comparator afterwards on the login node:
 #   Rscript code_hedge/t5_neutral_compare.R neutral/main_n200_p1e4_r42_split main_n200_p1e4_r42
 # Submit: sbatch --array=1-4 t5_neutral_split.sbatch   (from code_hedge/slurm)
 #SBATCH --job-name=t5neutralS
@@ -9,7 +9,7 @@
 #SBATCH --partition=commons
 #SBATCH --cpus-per-task=1
 #SBATCH --ntasks=1
-#SBATCH --mem=12G
+#SBATCH --mem=16G
 #SBATCH --time=1-00:00:00
 #SBATCH --output=/scratch/fb31/t5_exp/logs/t5neutralS_%A_%a.out
 set -euo pipefail
