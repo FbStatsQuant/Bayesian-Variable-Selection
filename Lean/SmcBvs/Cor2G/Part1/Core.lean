@@ -1436,6 +1436,7 @@ theorem lemSup_a (hI : CondI P n) (I : P1CoreInputs P n X) (k : ℕ) {t : ℝ} (
     have hg0 := P.g0_pos
     have hsy := T.E2b
     have hsy0 : 0 ≤ X.sy2 ω := by linarith [T.E2a]
+    have hn1 : (1 : ℝ) ≤ n := Nat.one_le_cast.mpr (Nat.cast_pos.mp hn0)
     have hfrac : (n : ℝ) / ((n : ℝ) + 1) ≤ 1 := by rw [div_le_one (by linarith)]; linarith
     have h2 : ((n : ℝ) - 1) * X.sy2 ω / (((n : ℝ) + 1) * P.g0) ≤ P.rhow := by
       rw [P.rhow_eq, div_le_div_iff₀ (mul_pos (by positivity) hg0) hg0]
