@@ -18,7 +18,7 @@ which is superseded by this commit.
 | §A.1 `app:prelim` | pp. 47–81 | **pp. 47–67** |
 | §A.2 `app:thm1` | pp. 81–93 (incl. Props S and C) | **pp. 67–78** |
 | §A.3 starts | p. 93 | p. 78 |
-| Appendix B `app:assumptions` | starts p. 190 | starts p. 175; moved unit = B.1.1, p. 178 |
+| Appendix B `app:assumptions` | starts p. 190 | starts p. 175; moved unit = B.1.1, p. 179 (B.2 starts p. 180) |
 | undefined references / undefined citations | 0 / 0 | **0 / 0** |
 | multiply-defined labels | 0 | **0** |
 | LaTeX errors | 0 | **0** |
@@ -49,7 +49,7 @@ and similar. None is printed by hand. The only hits are citations into external 
 | `T1_thm1` from Constants to the end | placed | l.518–705 |
 | `T1_design` | `A0e_design.tex` under the kept heading `\subsubsection{Random design}\label{sec:B-design}` (FIXLIST 16) | `A0e` l.5–333 |
 | `T1_scale_hell` | `A0c_tools.tex` | l.128–266 |
-| `T1_moved_to_appB` (verbatim; its `A1:lem:dep` pointer was already fixed in the unit) | `B_assumptions.tex`, after `prop:B-A5`, its proof and its commentary, before `\paragraph{A6 …}` | l.177–268 |
+| `T1_moved_to_appB` (verbatim; its `A1:lem:dep` pointer was already fixed in the unit) | `B_assumptions.tex`, at the end of `app:B-model`, before `\subsection{Identifiability …}` (lead's call; first sentence reworded, §4) | l.204–295 |
 | old `A1_thm1.tex` (680 lines) | replaced. l.456–547 moved to B. Prop C (`A1:prop:C`, `A1:sec:A5`) deleted: it is `prop:B-A5` | — |
 | `A0f_proof_D.tex` (216) | deleted, with its `\input` | — |
 | `A0d_cited.tex` (126) | **deleted**, with its `\input` (instruction 2). After T2's cut it held only material the units carry: Fixed designs, `def:B-fd`, the `eq:B-mnt` display with `def:B-msharp` (→ `T1_core`); Design events and `prop:B-conc` (→ `T1_design`); `prop:B-contract` (→ `T1_contraction`). Its label `sec:B-cited` goes; every pointer to it is redirected (§2) | — |
@@ -92,7 +92,7 @@ Every label is defined exactly once, and no reference is undefined.
 | `sec:B-cited` | `A0b`:85, 86, 87 | → Sec. `sec:B-design` (design events; $\bar\zeta,\hat\Sigma^\zeta,\Theta_T$; $c_1,c_2,n_B,g_0$) |
 | `thm:th-dist` | `A0b`:89 | → Theorem `thm:dist` |
 | `sec:B-cited` | `A0b`:91, 92 | → Sec. `T1s:sec-core` ($e,\P_e,\E_e$; $\Pi_{X,\vartheta^*,e}$: defined in Fixed designs, now in `T1_core`) |
-| `sec:B-proof-D` | `A0b`:110 | "; Sec. B-proof-D" dropped |
+| `sec:B-proof-D` | `A0b`:110 | "; Sec. B-proof-D" dropped; events renamed $G_t,\mathcal T_{1,t},\mathcal I_t,\mathcal H_t$ ($\mathcal G$ the intersection); l.111: $\kappa_0$ dropped (lead's calls, §4) |
 | `eq:B-D-constants` | `A0b`:113 | → Sec. `A1:sec:const` |
 | `thm:th-dist`, `sec:B-proof-D` | `A0b` old l.115 | row $\mathrm{Bad}_t,\mathcal F_n,\mathcal E^{\rm const}$ deleted (only meaning was A0f) |
 | (moved content) | `A0b`:115, 118 | "Sec. `sec:B-cited-proofs`" → Sec. `T1s:sec-core` ($\mathsf e,\mathsf y,\hat b,\mathsf Q_S,\mathsf q(S)$; $\mathsf f$: defined in the core's proof) |
@@ -129,20 +129,22 @@ The script reads every target file from `--base` with `git show`, so it is idemp
 and an anchor or edit that does not match exactly once aborts the run with nothing written. It renames
 `T1s:mn` → `eq:B-mnt` inside the units on the fly.
 
-## 4. Open points (not resolved by the port)
+## 4. Open points — closed by the lead (2026-12-09), applied in the follow-up commit through the script
 
-1. **Placement of the moved unit in Appendix B.** It is a `\subsubsection` (B.1.1) placed before `\paragraph{A6 …}`,
-   so the A6, "A3–A6 for the candidate problem" and "Thresholds" paragraphs now read as part of B.1.1. There are two
-   alternatives:
-   - insert it at the end of `app:B-model`: `--anchor-appB "\subsection{Identifiability"`;
-   - demote its heading to `\paragraph`.
-2. **The moved unit's first sentence is kept verbatim.** It reads "This section and the next prove commentary …;
-   nothing in the proof above depends on them". "The next" was the deleted Prop C, and "the proof above" is no longer
-   above. Suggested wording: "This section proves commentary on Theorem~\ref{thm:dist}; the proof in
-   Section~\ref{app:thm1} does not depend on it."
-3. **Event names differ between the units.** `T1_thm1` names the four events of `prop:B-contract`
-   $G_t,\mathcal T_{1,t},\mathcal I_t,\mathcal H_t$; `T1_contraction` and `A0b`:110 name them
-   $\mathcal E^{\rm if}_t,\dots$. `A0b`:111 still lists $\kappa_0$, which the unit's statement no longer has. These are
-   table rows only, but they need the writers' or lead's call.
-4. **Wording of the new `A0i` intro.** "Used by the proofs of Section `app:thm1` and of later sections" is my
-   wording. It is checked by grep: §A.2 and `A4_cor2g_*` cite these lemmas.
+1. **Placement in Appendix B.** The moved unit is now inserted at the end of `app:B-model`, before
+   `\subsection{Identifiability …}` (the script's new default `--anchor-appB`). B.1.1 is on p. 179, and B.2
+   (`app:B-id`) starts on p. 180, so no later paragraph reads as part of the moved unit. The `B2_result_remarks.tex`
+   pointer (l.24, `A1:prop:S` in `app:assumptions`) still resolves.
+2. **First sentence of the moved unit**, replaced by the script: "This section proves commentary on
+   Theorem~\ref{thm:dist}; the proof in Section~\ref{app:thm1} does not depend on it." Every other line of the unit
+   is verbatim.
+3. **`A0b_notation.tex` contraction rows** (l.110–111).
+   - Events: $G_t$, $\mathcal T_{1,t}$, $\mathcal I_t$, $\mathcal H_t$, as `T1_contraction` (tex_wp) and `T1_thm1` name
+     them. The row also keeps "their intersection", written $\mathcal G$ as in Step 5 of the proof.
+   - $\kappa_0$ dropped from the constants row.
+   - Nothing else in the table changed.
+   - Correction to the earlier version of this point: in the tex_wp units both `T1_thm1` and `T1_contraction`
+     already use $G_t,\dots$; only `A0b` used the old names.
+4. **`A0i` intro:** wording stands.
+
+No open points remain from the port.

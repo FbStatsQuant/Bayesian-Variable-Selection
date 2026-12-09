@@ -174,10 +174,37 @@ stays above $c_\psi/n$, are Assumption~2 of \citet{BickelRitovTsybakov2009} (a s
 bounded largest eigenvalues) and Condition~3 of \citet{SongLiang2015}; the latter belongs to their selection
 theorem, and their density theorems assume no eigenvalue floor.
 
+\paragraph{A6 (Bounded signal-to-noise ratio).}
+\emph{Role.} A6 bounds the energy $\norm{\mu}^2/n$ of the true regression function and the norm of the standardised
+coefficients of the reference model, the two costs of the reference model in the proof of
+Theorem~\ref{thm:dist}; on the standardised scale, where the prior is fixed, it keeps the noise variance at or
+above $1/(1+\bar\kappa)$. Theorem~\ref{thm:mis} does not use it.
+\emph{Reading.} The population $R^2=\Var(x^\top\bstar)/\Var(y)$ is at most $\bar\kappa/(1+\bar\kappa)<1$; $\sigs$
+itself may tend to zero, and no lower bound is placed on any effect. Under A2, a bound $b_j\le\bar b$ on every
+standardised effect implies A6 with $\bar\kappa=s^2\bar b^2$; conversely, when $\sz\ge1$ and A7$'$(a) holds, A6 gives
+$b_j\le\sqrt{\bar\kappa}/\varphi$ for every $j$.
+\emph{Literature.} After rescaling to unit noise, A6 has the form and strength of Condition~3 of \citet{FanLv2008}
+($\Var(Y)=O(1)$, with normal noise of fixed variance and unit-variance predictors). It is implied by condition~(3) of
+\citet{SongLiang2015} with bounded predictors and a fixed noise variance, and Assumption~A, (7a), of
+\citet{YangWainwrightJordan2016} is of the same type; \citet{YangWainwrightJordan2016} note that some upper bound on
+the signal, in terms of $g$, is needed for selection consistency under the $g$-prior.
+
+\paragraph{A3--A6 for the candidate problem.} Corollaries~\ref{cor:many}, \ref{cor:manyG} and~\ref{cor:coef}
+(Part~II) use A3--A6 for the candidate data. When the full design satisfies A4 and A5, the candidate design satisfies
+them with the same $L$, $c_\psi$ and $n_c$; when the full model satisfies A1 and A6, the candidate problem satisfies
+A6 with the same $\bar\kappa$, since then $\Var(x_\Cc^\top\bC)\le\Var(x^\top\bstar)$ and $\sigC^2\ge\sigs^2$. The
+candidate A7$'$ and A10 do not follow from the full model (Sections~\ref{app:B-id} and~\ref{app:B-mis}).
+
+\paragraph{Thresholds.} A4 and A5 are asked on sparse sets from an index $n_c$ on, and each result uses one window.
+Every threshold ``for $n\ge n_0$'' may therefore depend on $n_c$ at that window, and, where A7$'$(b) is assumed, on
+$n_\beta$: no threshold can depend on the constants alone, since a sequence of laws may violate A4 or A5 for all
+$n<N$ with $N$ arbitrary.
+
+% ======================================================================================================
 % Moved from Section A.2 (old A1_thm1.tex: A1:sec:slack, A1:lem:super, A1:prop:S) by port_t1.py.
 \subsubsection{The constants, and a slack of order $M$ that cannot be avoided}\label{A1:sec:slack}
 
-This section and the next prove commentary that accompanies Theorem~\ref{thm:dist}; nothing in the proof above depends on them.
+This section proves commentary on Theorem~\ref{thm:dist}; the proof in Section~\ref{app:thm1} does not depend on it.
 
 \paragraph{The values of the constants.} By~\eqref{A1:eq:consts}, $C_1=33/C_\star^2$ and $c_H=1/(4C_\star^2)$, so
 $C_1=132\,c_H$, and $C_1\le33$ because $C_\star\ge1$. By Section~\ref{A1:sec:const} it depends on $(s,A,c_\psi,\bar\kappa)$ only
@@ -266,33 +293,6 @@ $c_HM>\tfrac12$.
 
 The constants of the proof have $C_1/c_H=132$; the necessary ratio is $2$; the sharp value is not known.
 
-\paragraph{A6 (Bounded signal-to-noise ratio).}
-\emph{Role.} A6 bounds the energy $\norm{\mu}^2/n$ of the true regression function and the norm of the standardised
-coefficients of the reference model, the two costs of the reference model in the proof of
-Theorem~\ref{thm:dist}; on the standardised scale, where the prior is fixed, it keeps the noise variance at or
-above $1/(1+\bar\kappa)$. Theorem~\ref{thm:mis} does not use it.
-\emph{Reading.} The population $R^2=\Var(x^\top\bstar)/\Var(y)$ is at most $\bar\kappa/(1+\bar\kappa)<1$; $\sigs$
-itself may tend to zero, and no lower bound is placed on any effect. Under A2, a bound $b_j\le\bar b$ on every
-standardised effect implies A6 with $\bar\kappa=s^2\bar b^2$; conversely, when $\sz\ge1$ and A7$'$(a) holds, A6 gives
-$b_j\le\sqrt{\bar\kappa}/\varphi$ for every $j$.
-\emph{Literature.} After rescaling to unit noise, A6 has the form and strength of Condition~3 of \citet{FanLv2008}
-($\Var(Y)=O(1)$, with normal noise of fixed variance and unit-variance predictors). It is implied by condition~(3) of
-\citet{SongLiang2015} with bounded predictors and a fixed noise variance, and Assumption~A, (7a), of
-\citet{YangWainwrightJordan2016} is of the same type; \citet{YangWainwrightJordan2016} note that some upper bound on
-the signal, in terms of $g$, is needed for selection consistency under the $g$-prior.
-
-\paragraph{A3--A6 for the candidate problem.} Corollaries~\ref{cor:many}, \ref{cor:manyG} and~\ref{cor:coef}
-(Part~II) use A3--A6 for the candidate data. When the full design satisfies A4 and A5, the candidate design satisfies
-them with the same $L$, $c_\psi$ and $n_c$; when the full model satisfies A1 and A6, the candidate problem satisfies
-A6 with the same $\bar\kappa$, since then $\Var(x_\Cc^\top\bC)\le\Var(x^\top\bstar)$ and $\sigC^2\ge\sigs^2$. The
-candidate A7$'$ and A10 do not follow from the full model (Sections~\ref{app:B-id} and~\ref{app:B-mis}).
-
-\paragraph{Thresholds.} A4 and A5 are asked on sparse sets from an index $n_c$ on, and each result uses one window.
-Every threshold ``for $n\ge n_0$'' may therefore depend on $n_c$ at that window, and, where A7$'$(b) is assumed, on
-$n_\beta$: no threshold can depend on the constants alone, since a sequence of laws may violate A4 or A5 for all
-$n<N$ with $N$ arbitrary.
-
-% ======================================================================================================
 \subsection{Identifiability and signal: A7\texorpdfstring{$'$}{'}}\label{app:B-id}
 
 \emph{Role.} Theorem~\ref{thm:select}(a) uses the floor~(a) and the threshold of~(b) predictor by predictor, to
