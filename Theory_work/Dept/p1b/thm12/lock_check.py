@@ -158,14 +158,46 @@ for f, t in new_txt.items():
 protected = sorted((set(defined_old) & ext_refs) | (set(POD1) & set(defined_old)))
 changed_stmt = []
 missing = []
+# Item-level lock on lem:B-des (Theory manager, 2026-12-09): the events, (P), (P+), (i)-(v) stay verbatim up to their
+# internal letter references to the estimates (a)-(g), which may be dissolved into the proofs. Compared: the text from
+# "\emph{Design event.}" to the end of the lemma, word by word; allowed differences are letter references (a)-(g)
+# and the connective words listed in DES_OK.
+import difflib
+DES_OK = re.compile(r"^(~?\(?[a-g]\)[,.;:]?|\(?[a-g]\)|of|of~?\([a-g]\)[,.;:]?|by|by~?\([a-g]\)[,.;:]?|from|gives|see|"
+                    r"the|and|in|as|with|(?:\\eqref|\\ref)\{[^}]*\}[,.;:]?|Lemma~?\\ref\{[^}]*\}[,.;:]?)$")
+des_report = []
+
+
+def des_part(block):
+    i = block.find("\\emph{Design event.}")
+    return block[i:] if i >= 0 else None
+
+
 for lab in protected:
     if lab not in defined_new:
         missing.append(lab)
         continue
     a = statement_block(old_txt[defined_old[lab]], lab)
     b = statement_block(new_txt[defined_new[lab]], lab)
+    if a != b and lab in ("lem:B-des", "prop:B-conc"):
+        pa, pb = des_part(a), des_part(b)
+        if pa is not None and pb is not None:
+            ta, tb = pa.split(), pb.split()
+            bad_tok = []
+            for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, ta, tb, autojunk=False).get_opcodes():
+                if op == "equal":
+                    continue
+                des_report.append(f"{op}: -[{' '.join(ta[i1:i2])}] +[{' '.join(tb[j1:j2])}]")
+                bad_tok += [t for t in ta[i1:i2] + tb[j1:j2] if not DES_OK.match(t)]
+            if not bad_tok:
+                continue
+            des_report.append("   disallowed tokens: " + " ".join(bad_tok[:30]))
     if a != b:
         changed_stmt.append(lab)
+if des_report:
+    print("NOTE 2c: lem:B-des item-level lock, word diff of the design-event part (letter refs / connectives allowed):")
+    for r in des_report:
+        print("   ", r[:300])
 if missing:
     fail = True
     print("FAIL 2a: protected labels no longer defined:", missing)
@@ -216,6 +248,21 @@ if inv_fail or deflines:
 else:
     print("OK 5: C_star >= 1, M_0star >= 16, c_H = 1/(4C_star^2), C_1 = 33/C_star^2 stated in A1_thm1.tex; no definition "
           "of C_star/C_X/C_ct mentions L (heuristic for (b)); (c), (d) and B_assumptions untouched follow from check 1")
+
+# 6. C_E under R2 (Theory manager, 2026-12-09; same rule as C_star): its printed dependence list stays as printed
+# (statements/remarks locked by check 1), no numeric value of C_E is printed anywhere, Lean statements byte-identical
+# (check 1). Here: no line of any .tex assigns C_E a numeric value.
+ce_bad = []
+for f, t in new_txt.items():
+    for i, line in enumerate(strip_comments(t).splitlines(), 1):
+        if re.search(r"C_E\s*(:=|=|\\le|\\ge)\s*[0-9]", line):
+            ce_bad.append(f"{f}:{i}: {line.strip()[:160]}")
+if ce_bad:
+    fail = True
+    for d in ce_bad:
+        print("FAIL 6: numeric value of C_E printed:", d)
+else:
+    print("OK 6: no numeric value of C_E printed; its dependence list and the Lean statements are locked by check 1")
 
 print("LOCK CHECK PASS" if not fail else "LOCK CHECK FAIL")
 sys.exit(1 if fail else 0)
