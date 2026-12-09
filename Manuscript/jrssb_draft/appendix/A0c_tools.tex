@@ -125,36 +125,33 @@ $(\lambda+1)/\{(n+1)\lambda+1\}\le(\lambda+1)/\{(n+1)\lambda\}=(1+1/\lambda)/(n+
 On the orthogonal complement $I-\mathsf M_S$ acts as the identity, proving the upper bound.
 \end{proof}
 
-\paragraph{Setting of the next lemma.} Fix $n\ge3$ and a raw design $\Xr\in\R^{n\times p}$ with $p_{\mathrm{ret}}\ge2$. Let $a_\circ\in\R$ and $\sigma_\circ>0$ be
-deterministic: they may depend on $n$, but not on the data. For a non-constant $\yr\in\R^n$ put
-$\tilde y^{\mathrm r}:=(\yr-a_\circ\one)/\sigma_\circ$ and
+\paragraph{Setting of the next lemma.} Fix $n\ge3$ and a raw design $\Xr\in\R^{n\times p}$ with $p_{\mathrm{ret}}\ge2$.
+Let $a_\circ\in\R$ and $\sigma_\circ>0$ be deterministic: they may depend on $n$, but not on the data. For a
+non-constant $\yr\in\R^n$ put $\tilde y^{\mathrm r}:=(\yr-a_\circ\one)/\sigma_\circ$ and
 $\mathsf T(S,\vartheta,\sigma^2):=(S,\sigma_\circ\vartheta,\sigma_\circ^2\sigma^2)$. For a response-scale draw
 $(S,\vartheta,\sigma^2)$ let $\beta(\vartheta)$ have coordinates $\vartheta_j/d_j$ on $S$ and $0$ elsewhere, let
 $\hat\alpha(\vartheta;\yr):=\bar y^{\mathrm r}-\bar x^{\mathrm r\top}\beta(\vartheta)$ be the plug-in intercept, and let
 $f^{\yr}_{S,\vartheta,\sigma^2}(x,y):=\phi\{y;\hat\alpha(\vartheta;\yr)+x^\top\beta(\vartheta),\sigma^2\}$ be the fitted
 density. Let $f^*(x,y)=\phi(y;\alpha^*+x^\top\bstar,\sigs^2)$, as in~\eqref{eq:th-dens}, and
-$\tilde f^*(x,y):=\phi(y;\tilde\alpha+x^\top\tilde\beta,\tilde\sigma^2)$, all three densities with respect to $\Px(dx)\,dy$, with
-$(\tilde\alpha,\tilde\beta,\tilde\sigma^2):=((\alpha^*-a_\circ)/\sigma_\circ,\ \bstar/\sigma_\circ,\ \sigs^2/\sigma_\circ^2)$.
-Write $\Pi(\cdot\mid\Xr,\yr)$ for the posterior of $(S,\vartheta_S,\sigma^2)$ and $\Pi(S\mid\Xr,\yr)$ for its model
-marginal.
+$\tilde f^*(x,y):=\phi(y;\tilde\alpha+x^\top\tilde\beta,\tilde\sigma^2)$, all three densities with respect to
+$\Px(dx)\,dy$, with $(\tilde\alpha,\tilde\beta,\tilde\sigma^2):=((\alpha^*-a_\circ)/\sigma_\circ,\ \bstar/\sigma_\circ,\ \sigs^2/\sigma_\circ^2)$.
+Write $\Pi(\cdot\mid\Xr,\yr)$ for the posterior of $(S,\vartheta_S,\sigma^2)$ and $\Pi(S\mid\Xr,\yr)$ for its model marginal.
 
 \begin{lemma}[Scale reduction]\label{lem:B-scale}
 In this setting:
 \begin{enumerate}[label=(\alph*)]
   \item \emph{(Posterior.)} $\tilde y^{\mathrm r}$ is non-constant, $\Pi(\cdot\mid\Xr,\yr)$ is the image of
-    $\Pi(\cdot\mid\Xr,\tilde y^{\mathrm r})$ under $\mathsf T$, and
-    $\Pi(S\mid\Xr,\yr)=\Pi(S\mid\Xr,\tilde y^{\mathrm r})$ for every $S$.
+    $\Pi(\cdot\mid\Xr,\tilde y^{\mathrm r})$ under $\mathsf T$, and $\Pi(S\mid\Xr,\yr)=\Pi(S\mid\Xr,\tilde y^{\mathrm r})$ for every $S$.
   \item \emph{(Intercept.)} $\beta(\sigma_\circ\vartheta)=\sigma_\circ\beta(\vartheta)$ and
     $\hat\alpha(\sigma_\circ\vartheta;\yr)=a_\circ+\sigma_\circ\hat\alpha(\vartheta;\tilde y^{\mathrm r})$.
   \item \emph{(Distance.)} For every draw with $\sigma^2>0$:
     $d_H\big(f^{\yr}_{\mathsf T(S,\vartheta,\sigma^2)},f^*\big)=d_H\big(f^{\tilde y^{\mathrm r}}_{S,\vartheta,\sigma^2},\tilde f^*\big)$.
   \item \emph{(Events.)} For every Borel $\mathsf E\subseteq[0,1]$ and every set $\mathcal S$ of models,
     $\Pi\{d_H(f,f^*)\in\mathsf E,\ S\in\mathcal S\mid\Xr,\yr\}=\Pi\{d_H(f,\tilde f^*)\in\mathsf E,\ S\in\mathcal S\mid\Xr,\tilde y^{\mathrm r}\}$.
-  \item \emph{(Truth.)} Under Assumption~A1 with $(\alpha^*,\bstar,\sigs^2)$, the rows
-    $(x_i,\tilde y^{\mathrm r}_i)$ are i.i.d.\ from Assumption~A1 with $(\tilde\alpha,\tilde\beta,\tilde\sigma^2)$, the
-    same $\Px$ and $\supp\tilde\beta=\supp\bstar$. The standardised effects $b_j$ and the ratio $\Var(x^\top\bstar)/\sigs^2$ are unchanged, so
-    Assumptions~A2--A6 and~A7$'$ hold with the same constants for the transformed
-    problem.
+  \item \emph{(Truth.)} Under Assumption~A1 with $(\alpha^*,\bstar,\sigs^2)$, the rows $(x_i,\tilde y^{\mathrm r}_i)$ are
+    i.i.d.\ from Assumption~A1 with $(\tilde\alpha,\tilde\beta,\tilde\sigma^2)$, the same $\Px$ and
+    $\supp\tilde\beta=\supp\bstar$. The standardised effects $b_j$ and the ratio $\Var(x^\top\bstar)/\sigs^2$ are
+    unchanged, so Assumptions~A2--A6 and~A7$'$ hold with the same constants for the transformed problem.
   \item \emph{(Original units.)} Items~(a)--(d) hold verbatim for the posterior $\Pin{\cdot}$ of $(S,\beta,\sigma^2)$ in
     the original units and for the fitted density $f$ of~\eqref{eq:th-dens}.
 \end{enumerate}
@@ -163,60 +160,48 @@ $\tilde\sigma=1$ and $\tilde\beta=\bstar/\sigs$.
 \end{lemma}
 
 \begin{proof}
-(a) Since $P^\perp_{\one}\tilde y^{\mathrm r}=P^\perp_{\one}\yr/\sigma_\circ\ne0$,
-the transformed response has sample standard deviation $s_y/\sigma_\circ>0$ and the same
-standardised vector $y$. Hence the joint posterior of $(S,\theta_S,v)$ is identical for both data sets
-by Lemma~\ref{lem:B-score}(a) and~(g). For the same standardised draw, the response-scale draw is
-$(S,s_y\theta_S,s_y^2v)$ for $\yr$ and $(S,(s_y/\sigma_\circ)\theta_S,(s_y/\sigma_\circ)^2v)$
-for $\tilde y^{\mathrm r}$ by Lemma~\ref{lem:B-score}(h).
-The first draw is $\mathsf T$ applied to the second, which proves the image identity and equality of model marginals.
-\par(b) The $d_j$ and the set of retained columns depend on $\Xr$ only, so
-$\beta(\sigma_\circ\vartheta)=\sigma_\circ\beta(\vartheta)$. Also $\bar y^{\mathrm r}=a_\circ+\sigma_\circ\bar{\tilde y}^{\mathrm r}$, so
-$\hat\alpha(\sigma_\circ\vartheta;\yr)=a_\circ+\sigma_\circ\{\bar{\tilde y}^{\mathrm r}-\bar x^{\mathrm r\top}\beta(\vartheta)\}
-=a_\circ+\sigma_\circ\hat\alpha(\vartheta;\tilde y^{\mathrm r})$.
-\par(c) For two Lebesgue densities $\mathsf p_1,\mathsf p_2$ on $\R$, the substitution $y=a_\circ+\sigma_\circ u$
-preserves the affinity $\int\sqrt{\mathsf p_1\mathsf p_2}$, and the map $u\mapsto a_\circ+\sigma_\circ u$ sends $\Normal(m,w)$ to $\Normal(a_\circ+\sigma_\circ m,\sigma_\circ^2w)$.
-Hence
-\begin{equation}\label{eq:B-hell-affine}
-  d_H^2\big(\Normal(a_\circ+\sigma_\circ m_1,\sigma_\circ^2w_1),\Normal(a_\circ+\sigma_\circ m_2,\sigma_\circ^2w_2)\big)
-  =d_H^2\big(\Normal(m_1,w_1),\Normal(m_2,w_2)\big),
-\end{equation}
-where $d_H^2(\mathsf p_1,\mathsf p_2)=1-\int\sqrt{\mathsf p_1\mathsf p_2}$. By~(b), the draw $\mathsf T(S,\vartheta,\sigma^2)$ built from
-$(\Xr,\yr)$ has conditional law $\Normal\{a_\circ+\sigma_\circ(\tilde a+x^\top\tilde b),\sigma_\circ^2\sigma^2\}$ with
-$\tilde a=\hat\alpha(\vartheta;\tilde y^{\mathrm r})$ and $\tilde b=\beta(\vartheta)$. The truth has conditional law
+(a) Since $P^\perp_{\one}\tilde y^{\mathrm r}=P^\perp_{\one}\yr/\sigma_\circ\ne0$, the transformed response has sample
+standard deviation $s_y/\sigma_\circ>0$ and the same standardised vector $y$, so the posterior of $(S,\theta_S,v)$ is
+the same for both data sets (Lemma~\ref{lem:B-score}(a), (g)). By Lemma~\ref{lem:B-score}(h), one standardised draw
+gives the response-scale draw $(S,s_y\theta_S,s_y^2v)$ for $\yr$ and $(S,(s_y/\sigma_\circ)\theta_S,(s_y/\sigma_\circ)^2v)$
+for $\tilde y^{\mathrm r}$; the first is $\mathsf T$ of the second. As $\mathsf T$ keeps $S$, the model marginals agree.
+\par(b) The $d_j$ and the retained set depend on $\Xr$ only, so $\beta(\sigma_\circ\vartheta)=\sigma_\circ\beta(\vartheta)$.
+With $\bar y^{\mathrm r}=a_\circ+\sigma_\circ\bar{\tilde y}^{\mathrm r}$, $\hat\alpha(\sigma_\circ\vartheta;\yr)
+=a_\circ+\sigma_\circ\{\bar{\tilde y}^{\mathrm r}-\bar x^{\mathrm r\top}\beta(\vartheta)\}=a_\circ+\sigma_\circ\hat\alpha(\vartheta;\tilde y^{\mathrm r})$.
+\par(c) Write $d_H^2(\mathsf p_1,\mathsf p_2)=1-\int\sqrt{\mathsf p_1\mathsf p_2}$. The substitution $y=a_\circ+\sigma_\circ u$
+preserves this affinity of two Lebesgue densities on $\R$ and sends $\Normal(m,w)$ to
+$\Normal(a_\circ+\sigma_\circ m,\sigma_\circ^2w)$, so $d_H$ between two normal laws on $\R$ is unchanged when both are
+pushed forward by $u\mapsto a_\circ+\sigma_\circ u$.
+By~(b), given $x$ the draw $\mathsf T(S,\vartheta,\sigma^2)$ built from $(\Xr,\yr)$ has law
+$\Normal\{a_\circ+\sigma_\circ(\tilde a+x^\top\tilde b),\sigma_\circ^2\sigma^2\}$, with
+$\tilde a=\hat\alpha(\vartheta;\tilde y^{\mathrm r})$ and $\tilde b=\beta(\vartheta)$, and the truth has law
 $\Normal(\alpha^*+x^\top\bstar,\sigs^2)=\Normal\{a_\circ+\sigma_\circ(\tilde\alpha+x^\top\tilde\beta),\sigma_\circ^2\tilde\sigma^2\}$.
-Both joint densities have the $x$-marginal $\Px$. By Tonelli's theorem and~\eqref{eq:B-hell-affine} applied for each
-$x$,
+Both joint densities have $x$-marginal $\Px$, so by Tonelli's theorem and this invariance for each $x$,
 \[
   1-d_H^2\big(f^{\yr}_{\mathsf T(S,\vartheta,\sigma^2)},f^*\big)
   =\int\Px(dx)\,\big[1-d_H^2\{\Normal(\tilde a+x^\top\tilde b,\sigma^2),\Normal(\tilde\alpha+x^\top\tilde\beta,\tilde\sigma^2)\}\big]
   =1-d_H^2\big(f^{\tilde y^{\mathrm r}}_{S,\vartheta,\sigma^2},\tilde f^*\big).
 \]
 \par(d) Let $F:=\ind{d_H(f^{\yr}_{S,\vartheta,\sigma^2},f^*)\in\mathsf E,\ S\in\mathcal S}$ and define $\tilde F$ in the same way
-from $(\tilde y^{\mathrm r},\tilde f^*)$. By~(c), $F\circ\mathsf T=\tilde F$. By~(a) and the change-of-variables formula
+from $(\tilde y^{\mathrm r},\tilde f^*)$. By~(c), $F\circ\mathsf T=\tilde F$; by~(a) and the change-of-variables formula
 for image measures, $\int F\,d\Pi(\cdot\mid\Xr,\yr)=\int\tilde F\,d\Pi(\cdot\mid\Xr,\tilde y^{\mathrm r})$.
-\par(e) $\tilde y^{\mathrm r}_i=(\yr_i-a_\circ)/\sigma_\circ=\tilde\alpha+x_i^\top\tilde\beta+\varepsilon_i/\sigma_\circ$, and
-$\varepsilon_i/\sigma_\circ\sim\Normal(0,\tilde\sigma^2)$ is independent of $x_i$. The map is fixed and acts row by row, so
-the rows stay i.i.d. Also $\abs{\tilde\beta_j}\sd(x_j)/\tilde\sigma=\abs{\beta^*_j}\sd(x_j)/\sigs$, and
+\par(e) $\tilde y^{\mathrm r}_i=\tilde\alpha+x_i^\top\tilde\beta+\varepsilon_i/\sigma_\circ$, and
+$\varepsilon_i/\sigma_\circ\sim\Normal(0,\tilde\sigma^2)$ is independent of $x_i$; the map is fixed and acts row by row,
+so the rows stay i.i.d. Also $\abs{\tilde\beta_j}\sd(x_j)/\tilde\sigma=\abs{\beta^*_j}\sd(x_j)/\sigs$, and
 Assumptions~A2--A5 and~A7$'$(a) involve only $x$ and $\supp\bstar$.
-\par(f) The map $(S,\vartheta,\sigma^2)\mapsto(S,\beta(\vartheta),\sigma^2)$ is a bijection that depends on $\Xr$ only,
-and it commutes with $\mathsf T$. The mean of~\eqref{eq:th-dens} is
-$\bar y^{\mathrm r}+(x-\bar x^{\mathrm r})^\top\beta=\hat\alpha+x^\top\beta$.
+\par(f) The map $(S,\vartheta,\sigma^2)\mapsto(S,\beta(\vartheta),\sigma^2)$ is a bijection that depends on $\Xr$ only
+and commutes with $\mathsf T$, and the mean of~\eqref{eq:th-dens} is $\bar y^{\mathrm r}+(x-\bar x^{\mathrm r})^\top\beta=\hat\alpha+x^\top\beta$.
 \end{proof}
-
-Only deterministic $(a_\circ,\sigma_\circ)$ are allowed. The standardisation by $s_y$ inside the method is part of
-the definition of the posterior, not a reduction step, and Lemma~\ref{lem:B-scale} is never applied with
-$(a_\circ,\sigma_\circ)=(\bar y^{\mathrm r},s_y)$. The design $\Xr$, its standardisation $X$ and the column scales $d_j$ are unchanged.
-The transformed coefficients are $\bstar/\sigma_\circ$, so the coded truth and centred signal
-become $\vartheta^*/\sigma_\circ$ and $\mu/\sigma_\circ$, respectively.
+The design $\Xr$, $X$ and the $d_j$ do not change; as $\tilde\beta=\bstar/\sigma_\circ$, the coded truth and the centred
+signal of the transformed problem are $\vartheta^*/\sigma_\circ$ and $\mu/\sigma_\circ$.
 
 \begin{lemma}[Hellinger bound]\label{lem:B-hell}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
   \item \emph{(General target.)} Let $\Px$ be any law on $\R^p$, let $\mu^\dagger:\R^p\to\R$ be Borel, let
-    $\sigma_\dagger^2>0$, and let $f^\dagger(x,y):=\phi(y;\mu^\dagger(x),\sigma_\dagger^2)$, a density with respect to $\Px(dx)\,dy$. For every data set, every
-    set $S$ of retained columns, every $\vartheta\in\R^S$ and every $\sigma^2>0$, put
-    $\Delta(x):=\{\hat\alpha+x^\top\beta(\vartheta)\}-\mu^\dagger(x)$, with the plug-in intercept $\hat\alpha$ of
+    $\sigma_\dagger^2>0$, and let $f^\dagger(x,y):=\phi(y;\mu^\dagger(x),\sigma_\dagger^2)$, a density with respect to
+    $\Px(dx)\,dy$. For every data set, every set $S$ of retained columns, every $\vartheta\in\R^S$ and every $\sigma^2>0$,
+    put $\Delta(x):=\{\hat\alpha+x^\top\beta(\vartheta)\}-\mu^\dagger(x)$, with the plug-in intercept $\hat\alpha$ of
     Lemma~\ref{lem:B-scale}, and write $f_{S,\vartheta,\sigma^2}$ for the fitted density $f^{\yr}_{S,\vartheta,\sigma^2}$. Then
     \[
       d_H^2(f_{S,\vartheta,\sigma^2},f^\dagger)\le(\sigma^2/\sigma_\dagger^2-1)^2+\E_x\min\{1,\Delta(x)^2/(4\sigma_\dagger^2)\},
@@ -231,85 +216,49 @@ become $\vartheta^*/\sigma_\circ$ and $\mu/\sigma_\circ$, respectively.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-(a) Both densities have the $x$-marginal $\Px$ and Gaussian conditional laws with Borel means; $\Delta$ is Borel because
+(a) Both densities have $x$-marginal $\Px$ and Gaussian conditional laws with Borel means; $\Delta$ is Borel because
 $\mu^\dagger$ is Borel and $x\mapsto\hat\alpha+x^\top\beta(\vartheta)$ is affine for fixed data.
-
 \emph{Affinity of two normal laws.} For $m_1,m_2\in\R$ and $w_1,w_2>0$,
 \[
   \frac{(y-m_1)^2}{4w_1}+\frac{(y-m_2)^2}{4w_2}=\frac{(y-\bar m)^2}{2\bar w}+\frac{(m_1-m_2)^2}{4(w_1+w_2)},\qquad
   \bar w:=\frac{2w_1w_2}{w_1+w_2},\quad \bar m:=\frac{w_2m_1+w_1m_2}{w_1+w_2},
 \]
-because both sides are quadratic in $y$ with the same leading coefficient $(w_1+w_2)/(4w_1w_2)$, the same minimiser
-$\bar m$, and the same minimum. Hence
+since both sides are quadratic in $y$ with leading coefficient $(w_1+w_2)/(4w_1w_2)$, minimiser $\bar m$ and the same
+minimum. Hence
 \begin{align*}
   \int\sqrt{\phi(y;m_1,w_1)\phi(y;m_2,w_2)}\,dy
   &=\frac{(2\pi\bar w)^{1/2}}{(2\pi)^{1/2}(w_1w_2)^{1/4}}\exp\Big\{-\frac{(m_1-m_2)^2}{4(w_1+w_2)}\Big\}\\
   &=\Big(\frac{2\sqrt{w_1w_2}}{w_1+w_2}\Big)^{1/2}\exp\Big\{-\frac{(m_1-m_2)^2}{4(w_1+w_2)}\Big\}.
 \end{align*}
-Apply this for each $x$ with $(m_1,w_1)=(\hat\alpha+x^\top\beta(\vartheta),\sigma^2)$ and
-$(m_2,w_2)=(\mu^\dagger(x),\sigma_\dagger^2)$, and integrate over $\Px$ (Tonelli's theorem):
+With $(m_1,w_1)=(\hat\alpha+x^\top\beta(\vartheta),\sigma^2)$ and $(m_2,w_2)=(\mu^\dagger(x),\sigma_\dagger^2)$ for each
+$x$, Tonelli's theorem gives
 \[
   d_H^2(f_{S,\vartheta,\sigma^2},f^\dagger)=\E_x\{1-\mathsf a_\sigma\,\mathsf a_\mu(x)\},\qquad
   \mathsf a_\sigma=\Big(\frac{2\sqrt{\sigma^2\sigma_\dagger^2}}{\sigma^2+\sigma_\dagger^2}\Big)^{1/2},\quad
   \mathsf a_\mu(x)=\exp\Big\{-\frac{\Delta(x)^2}{4(\sigma^2+\sigma_\dagger^2)}\Big\}.
 \]
-
 \emph{Pointwise bound.} Both factors lie in $(0,1]$, so
 $1-\mathsf a_\sigma\mathsf a_\mu(x)=(1-\mathsf a_\sigma)+\mathsf a_\sigma\{1-\mathsf a_\mu(x)\}\le(1-\mathsf a_\sigma)+\{1-\mathsf a_\mu(x)\}$.
-Put $\mathsf q:=\sigma^2/\sigma_\dagger^2$. Since $0<\mathsf a_\sigma\le1$, we have $\mathsf a_\sigma\ge\mathsf a_\sigma^4=4\mathsf q/(1+\mathsf q)^2$, so
+With $\mathsf q:=\sigma^2/\sigma_\dagger^2$, $\mathsf a_\sigma\ge\mathsf a_\sigma^4=4\mathsf q/(1+\mathsf q)^2$ because
+$0<\mathsf a_\sigma\le1$; and $1-e^{-u}\le\min\{1,u\}$ for $u\ge0$. Hence
 \[
-  1-\mathsf a_\sigma\le1-\frac{4\mathsf q}{(1+\mathsf q)^2}=\frac{(\mathsf q-1)^2}{(\mathsf q+1)^2}\le(\mathsf q-1)^2 .
-\]
-Since $1-e^{-u}\le\min\{1,u\}$ for $u\ge0$ and $\sigma^2+\sigma_\dagger^2\ge\sigma_\dagger^2$,
-\[
+  1-\mathsf a_\sigma\le\frac{(\mathsf q-1)^2}{(\mathsf q+1)^2}\le(\mathsf q-1)^2,\qquad
   1-\mathsf a_\mu(x)\le\min\Big\{1,\frac{\Delta(x)^2}{4(\sigma^2+\sigma_\dagger^2)}\Big\}\le\min\Big\{1,\frac{\Delta(x)^2}{4\sigma_\dagger^2}\Big\}.
 \]
-Adding the two bounds and integrating over $\Px$ gives the claim. The argument uses neither the linearity of
-$\mu^\dagger$ nor the model equation.
-
-\par(b) The set $S$ consists of retained columns, and $X_j=P^\perp_{\one}\Xr_j/d_j$ for every retained column $j$,
-by~\eqref{eq:standardise}. The $i$-th coordinate of $P^\perp_{\one}\Xr b$ is $(x_i-\bar x^{\mathrm r})^\top b$ for every
-$b\in\R^p$. Since $\beta(\vartheta)$ has coordinates $\vartheta_j/d_j$ on $S$ and $0$ elsewhere,
+Adding and integrating over $\Px$ gives the claim. The argument uses neither the linearity of $\mu^\dagger$, nor the
+model equation, nor any moment of $\Px$ ($\E_x\Delta(x)^2$ may be infinite).
+\par(b) For every retained column $j$, $X_j=P^\perp_{\one}\Xr_j/d_j$ by~\eqref{eq:standardise}, and the $i$-th coordinate
+of $P^\perp_{\one}\Xr b$ is $(x_i-\bar x^{\mathrm r})^\top b$ for every $b\in\R^p$. As $S$ consists of retained columns and
+$\beta(\vartheta)$ has coordinates $\vartheta_j/d_j$ on $S$ and $0$ elsewhere,
+$P^\perp_{\one}\Xr\beta(\vartheta)=\sum_{j\in S}(\vartheta_j/d_j)\,P^\perp_{\one}\Xr_j=X_S\vartheta=\hat\mu$.
+The model equation enters only through $\bar y^{\mathrm r}=\alpha^*+\bar x^{\mathrm r\top}\bstar+\bar\varepsilon$. With
+$\hat\alpha=\bar y^{\mathrm r}-\bar x^{\mathrm r\top}\beta(\vartheta)$, for every $i$,
 \[
-  P^\perp_{\one}\Xr\beta(\vartheta)=\sum_{j\in S}(\vartheta_j/d_j)\,P^\perp_{\one}\Xr_j=X_S\vartheta=\hat\mu .
+  \Delta_i=\hat\alpha+x_i^\top\beta(\vartheta)-\alpha^*-x_i^\top\bstar=\bar\varepsilon+(x_i-\bar x^{\mathrm r})^\top\{\beta(\vartheta)-\bstar\},
 \]
-The model equation gives $\bar y^{\mathrm r}=\alpha^*+\bar x^{\mathrm r\top}\bstar+\bar\varepsilon$; this is the one place where it
-enters. With $\hat\alpha=\bar y^{\mathrm r}-\bar x^{\mathrm r\top}\beta(\vartheta)$, for every $i$,
-\[
-  \Delta_i=\hat\alpha+x_i^\top\beta(\vartheta)-\alpha^*-x_i^\top\bstar
-  =\bar\varepsilon+(x_i-\bar x^{\mathrm r})^\top\{\beta(\vartheta)-\bstar\},
-\]
-that is, $\Delta=\bar\varepsilon\one+P^\perp_{\one}\Xr\beta(\vartheta)-P^\perp_{\one}\Xr\bstar=\bar\varepsilon\one+(\hat\mu-\mu)$. Both $\hat\mu$
-and $\mu$ lie in the range of $P^\perp_{\one}$, so $\one^\top(\hat\mu-\mu)=0$, and
-$\norm{\Delta}^2=n\bar\varepsilon^2+\norm{\hat\mu-\mu}^2$ by Pythagoras' theorem. Here $\mu=P^\perp_{\one}\Xr\bstar$ is formed from
-the raw design with all $p$ columns, and no step uses that the columns of $\supp\bstar$ are retained; so the identities hold whether or
+that is, $\Delta=\bar\varepsilon\one+P^\perp_{\one}\Xr\beta(\vartheta)-P^\perp_{\one}\Xr\bstar=\bar\varepsilon\one+(\hat\mu-\mu)$.
+Both $\hat\mu$ and $\mu$ lie in the range of $P^\perp_{\one}$, so $\one^\top(\hat\mu-\mu)=0$ and
+$\norm{\Delta}^2=n\bar\varepsilon^2+\norm{\hat\mu-\mu}^2$ by Pythagoras' theorem. Here $\mu$ is formed from the raw design
+with all $p$ columns and no step uses that the columns of $\supp\bstar$ are retained, so the identities hold whether or
 not columns of $\supp\bstar$ have been removed.
 \end{proof}
-
-Part~(b) is used only with $f^\dagger=f^*$, in the proof of Proposition~\ref{thm:th-dist}; the proof of Corollary~\ref{cor:coef}
-(Appendix~\ref{app:cor3}) uses part~(a) with a target that is not the truth. $\E_x\Delta(x)^2$ may be infinite; part~(a) needs no condition on $\Px$.
-
-\begin{lemma}[Window]\label{lem:B-window}
-\leavevmode
-\begin{enumerate}[label=(\alph*)]
-  \item Let $M\ge1$, $n\ge3$ and $q_n(M):=\min\{p,\lceil C_qM\log n\rceil\}$, with $C_q$ as in
-    Remark~\ref{rem:th-thresholds}. Then $q_n(M)\le(C_qM+1)\log n$. Hence, when Assumptions~A4 and~A5 are in force, for
-    $n\ge n_{C_qM+1}$ (their onset at the window $c=C_qM+1$), Assumption~A4 holds for every $w$
-    supported on at most $q_n(M)$ predictors, and in particular for every $w$ with a single nonzero coordinate; and
-    Assumption~A5 holds for every $T$ with $1\le\abs T\le q_n(M)$.
-  \item For $M\ge1$ put $n_M:=\min\{N\ge8:\sqrt N/\log N\ge M\}$. Then $\sqrt n/\log n\ge M$ for every $n\ge n_M$.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-(a) $\lceil u\rceil\le u+1$ and $1<\log3\le\log n$, so $\lceil C_qM\log n\rceil\le C_qM\log n+\log n=(C_qM+1)\log n$.
-Every $w$ with at most $q_n(M)$ nonzero entries is therefore supported on a sparse set at the window $c=C_qM+1$, and
-every $T$ with $\abs T\le q_n(M)$ is such a set; apply Assumptions~A4 and~A5 at this window
-for $n\ge n_c$. For a single predictor, $1\le c\log n$ because $c\ge1$ and $n\ge3$.
-\par(b) The function $u\mapsto\sqrt u/\log u$ has derivative $(\log u-2)/(2\sqrt u\log^2u)>0$ for $u>e^2$, and $e^2<8$. So it is
-increasing on $[8,\infty)$ and tends to infinity, which makes $n_M$ finite. For $n\ge n_M$,
-$\sqrt n/\log n\ge\sqrt{n_M}/\log n_M\ge M$.
-\end{proof}
-
-With $M=1$, part~(a) gives the window $q_n:=q_n(1)$ used in the proof of Proposition~\ref{thm:th-select}: for $n\ge
-n_{C_q+1}$, Assumptions~A4--A5 hold on every set of at most $q_n$ predictors.

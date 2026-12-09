@@ -6,10 +6,10 @@
 
 \subsubsection{Setting and the auxiliary propositions}\label{sec:theory-setting}
 
-The proofs of the results of Section~\ref{sec:results} use three auxiliary results on the exact posterior: the consistency
-of the fitted density, and the selection of the true model and its corollary for fixed effects. They are stated as
-Propositions~\ref{thm:th-dist}--\ref{cor:th-fixed} below, with their proofs in
-Sections~\ref{sec:B-proof-D} and~\ref{sec:B-proof-S}. This subsection fixes the setting and notation that they share.
+The proofs of the results of Section~\ref{sec:results} use two auxiliary results on the exact posterior: the selection
+of the true model and its corollary for fixed effects. They are stated as
+Propositions~\ref{thm:th-select} and~\ref{cor:th-fixed} below, with their proofs in
+Section~\ref{sec:B-proof-S}. This subsection fixes the setting and notation that they share.
 
 Throughout, $(x,\yr)$ is a generic observation in the original units: $x\in\R^p$ is a row of the design,
 written as a column vector, with coordinates $x_j$, and $\yr$ is the matching response. Here $p$ is the
@@ -68,22 +68,6 @@ $n<N$, with $N$ arbitrary.
 \paragraph{Exceptional data sets.} The proofs work on data sets with at least two non-constant columns and a
 non-constant response. (The method also runs with a single retained column, Section~\ref{sec:model-data}; that case is
 outside the results below.) Every probability statement counts the other data sets as failures.
-
-\subsubsection{Density consistency and selection: auxiliary propositions}\label{sec:theory-density}
-
-\begin{proposition}[Consistency of the fitted density]\label{thm:th-dist}
-Assume A1--A6. There are fixed constants $c_H>0$ and $M_0$, depending only on
-$s,A,L,c_\psi,\bar\kappa$ (with $a_0=b_0=0.01$ fixed), such that, for every fixed $M\ge M_0$ and all $n\ge n_0(M)$,
-\[
-  \P^*\big[\,\Pi\{d_H(f,f^*)>\epsilon_n\mid\Dn\}>n^{-c_HM}\,\big]\le n^{-c_HM},\qquad
-  \epsilon_n=\sqrt{M\log n/n}.
-\]
-\end{proposition}
-
-The level $M$ is fixed first, and the threshold $n_0(M)$ may depend on it: $n_0(M)$ depends on $M$, the fixed
-constants and the threshold of Assumptions~A4--A5 at the window $c=C_qM+1$, with $C_q$ as in
-Remark~\ref{rem:th-thresholds}, and it also ensures $n\ge3$ and $\sqrt n/\log n\ge M$. The proof is in
-Section~\ref{sec:B-proof-D}.
 
 \subsubsection{Selection of the true model: auxiliary propositions}\label{sec:theory-selection}
 

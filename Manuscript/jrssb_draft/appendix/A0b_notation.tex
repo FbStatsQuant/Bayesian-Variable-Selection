@@ -65,7 +65,7 @@ $s$, $A$, $L$, $c_\psi$, $\bar\kappa$ & constants of Assumptions~A2, A3, A4, A5,
 $\varphi$, $C_\beta$, $n_\beta$, $j_0$ & square root of the eigenvalue floor $\varphi^2$, beta-min constant and its onset, window size $\lceil(2A+1)\sz\rceil+1$ & Sec.~\ref{sec:theory-selection}, Assumption~A7$'$ \\
 $C_q$ & $2\{s(A+2)+4\}/\log2$ & Remark~\ref{rem:th-thresholds} \\
 $q_n(M)$, $q_n$ & window $\min\{p,\lceil C_qM\log n\rceil\}$; $q_n=q_n(1)$, used in Sections~\ref{sec:B-design} and~\ref{sec:B-proof-S} & Lemma~\ref{lem:B-window} \\
-$c_H$, $M_0$, $n_0(M)$ & constants and threshold of Proposition~\ref{thm:th-dist} & \eqref{eq:B-D-constants}, Sec.~\ref{sec:B-proof-D} \\
+$c_H$, $M_0$, $n_0(M)$ & constants and threshold of Theorem~\ref{thm:dist} & \eqref{A1:eq:consts}, Sec.~\ref{A1:sec:const} \\
 $C_{\rm fd}(k,A)$, $c_0(k,A)$, $C_{\rm sel}(s,A)$ & $C_{\rm fd}(k,A)=2k+3[Aj_0(k)+k+\log\{j_0(k)+1\}+1]$ with $j_0(k)=\lceil(2A+1)k\rceil+1$; $c_0(k,A)=\max\{4C_{\rm fd}(k,A),32[k(A+1)+2]\}$; $C_{\rm sel}(s,A)=4\sqrt{c_0(s,A)}$ & \eqref{eq:B-csel} \\
 $J_n$ & true predictors whose effect clears the threshold & Proposition~\ref{thm:th-select}(a) \\
 $K_\varepsilon$, $n'_\varepsilon$ & constants of the statement $\OP(r_n)$ & Remark~\ref{rem:th-thresholds} \\
@@ -83,12 +83,12 @@ Symbol & Meaning & Defined in \\
 \midrule
 $\mathcal P_n$ & proof domain $\{p_{\mathrm{ret}}\ge2,\ P^\perp_{\one}\yr\ne0\}$ & Sec.~\ref{sec:B-notation} \\
 $\vartheta^*$, $\mu$ & coded true coefficients $\DX\bstar$ and signal $X\vartheta^*$ (unit noise) & Sec.~\ref{sec:B-notation} \\
-$\mathcal E_1$, $\mathcal E_2(q)$, $\mathcal E_{\rm des}(q)$, $\mathcal E_0$, $\mathcal E^+_{\rm des}(q)$, $q'$ & design events at a window $q$; signal event $\mathcal E_0$ and $\mathcal E^+_{\rm des}(q)=\mathcal E_{\rm des}(q)\cap\mathcal E_0$; $q'=\min(q,p)$ & Sec.~\ref{sec:B-cited} \\
-$\mathcal E_{\rm des}$, $\mathcal E^M_{\rm des}$ & $\mathcal E_{\rm des}(q_n)$ in Sections~\ref{sec:B-design} and~\ref{sec:B-proof-S}; $\mathcal E^+_{\rm des}(q_n(M))$ in Section~\ref{sec:B-proof-D} & Lemma~\ref{lem:B-floor}; Sec.~\ref{sec:B-proof-D} \\
-$\bar\zeta$, $\hat\Sigma^\zeta$, $\Theta_T$ & mean and covariance (divisor $n$) of the standardised rows; $\operatorname{diag}\{\sd(x_j)/d_j\}_{j\in T}$ & Sec.~\ref{sec:B-cited} \\
-$c_1$, $c_2$, $n_B$, $g_0$ & constants of the design events & Sec.~\ref{sec:B-cited} \\
+$\mathcal E_1$, $\mathcal E_2(q)$, $\mathcal E_{\rm des}(q)$, $\mathcal E_0$, $\mathcal E^+_{\rm des}(q)$, $q'$ & design events at a window $q$; signal event $\mathcal E_0$ and $\mathcal E^+_{\rm des}(q)=\mathcal E_{\rm des}(q)\cap\mathcal E_0$; $q'=\min(q,p)$ & Sec.~\ref{sec:B-design} \\
+$\mathcal E_{\rm des}$ & $\mathcal E_{\rm des}(q_n)$ in Sections~\ref{sec:B-design} and~\ref{sec:B-proof-S} & Lemma~\ref{lem:B-floor} \\
+$\bar\zeta$, $\hat\Sigma^\zeta$, $\Theta_T$ & mean and covariance (divisor $n$) of the standardised rows; $\operatorname{diag}\{\sd(x_j)/d_j\}_{j\in T}$ & Sec.~\ref{sec:B-design} \\
+$c_1$, $c_2$, $n_B$, $g_0$ & constants of the design events & Sec.~\ref{sec:B-design} \\
 $c_D$ & positive parameter of (ND); $c_D=g_0/(1+g_0)$ in Proposition~\ref{prop:B-conc}(f) & Definition~\ref{def:B-fd}; Proposition~\ref{prop:B-conc} \\
-$M_E$, $M_C$, $M^{\rm sel}_E$ & $2\bar\kappa$, $16\bar\kappa/c_\psi$ (Proposition~\ref{thm:th-dist}); $2s^2\bar\kappa/\varphi^2$ (Proposition~\ref{thm:th-select}) & Sec.~\ref{sec:B-design} \\
+$M_E$, $M_C$, $M^{\rm sel}_E$ & $2\bar\kappa$, $16\bar\kappa/c_\psi$ (Theorem~\ref{thm:dist}); $2s^2\bar\kappa/\varphi^2$ (Proposition~\ref{thm:th-select}) & Sec.~\ref{sec:B-design} \\
 $\varphi_0$, $c_\beta$ & from Lemma~\ref{lem:B-floor} on: $\varphi/2$; $C_\beta^2/16$ & Lemma~\ref{lem:B-floor} \\
 $J^{\rm samp}_n(c_{\rm bm})$, $m_n(t)$ & true predictors with $\vartheta^{*2}_j\ge c_{\rm bm}\log n/(n\varphi_0^2)$; size bound of the contraction result & Sec.~\ref{sec:B-cited} \\
 $e$, $\P_e$, $\E_e$ & unit Gaussian noise vector, its law $\Normal_n(0,I_n)$ and the expectation under it & Sec.~\ref{sec:B-cited} \\
@@ -111,13 +111,12 @@ $\mu^\dagger$, $\sigma_\dagger^2$, $f^\dagger$, $\Delta(x)$, $\E_x$ & general ta
 $\bar\varepsilon$, $n_M$ & mean of the sample noise, $n^{-1}\one^\top\varepsilon$; $\min\{N\ge8:\sqrt N/\log N\ge M\}$ & Lemmas~\ref{lem:B-hell}, \ref{lem:B-window} \\
 (E; $\mathsf B$), (C; $\mathsf B'$), (ND; $c_D,m$), (F$_\lambda$; $\varphi_0$), (F$_w$; $g_0$), (BM; $c_{\rm bm}$) & conditions on a fixed design: energy, coefficients, non-degeneracy, two floors, beta-min & Definition~\ref{def:B-fd} \\
 $R_m$, $m^\sharp_n(\varrho)$, $m^\sharp_n$ & prior tail ratio; data-free size cutoff at level $\varrho$; $m^\sharp_n=m^\sharp_n(\tfrac12\log n)$ & Definition~\ref{def:B-msharp} \\
-$\mathcal E^{\rm if}_t$, $\mathcal E^{\rm tr}_t$, $\mathcal E^{\rm int}_t$, $\mathcal E^{\rm post}_t$, $\mathcal E^{\rm good}_t$ & events of the contraction result and their intersection & Proposition~\ref{prop:B-contract}; Sec.~\ref{sec:B-proof-D} \\
+$\mathcal E^{\rm if}_t$, $\mathcal E^{\rm tr}_t$, $\mathcal E^{\rm int}_t$, $\mathcal E^{\rm post}_t$, $\mathcal E^{\rm good}_t$ & events of the contraction result and their intersection & Proposition~\ref{prop:B-contract} \\
 $\kappa_0$, $c_{\rm ct}$, $C_{\rm ct}$, $C'_{\rm ct}$, $M_{\rm ct}$, $n_{\rm ct}$ & constants of the contraction result & Proposition~\ref{prop:B-contract} \\
 (P), (DG), (W); (H$_n$) & conclusions of Lemma~\ref{lem:B-des}; hypothesis of Lemma~\ref{lem:B-floor} & Sec.~\ref{sec:B-design} \\
 $\mathcal X_n$, $\mathcal X^{\rm BM}_n$, $\mathbf c$ & classes of fixed designs and their constants $(\mathsf B,\varphi_0,g_0,c_{\rm bm})$ & Lemma~\ref{lem:B-unif} \\
 $\delta^{\rm inc}$, $\delta^{\rm ex}$; $K_\eta$, $N_\eta$ & fixed-design losses for inclusion and exact selection; common multiplier and onset at level $\eta$ & Lemma~\ref{lem:B-unif}; Proposition~\ref{prop:B-fd} \\
-$C_\star$, $C'_\star$, $c_\star$, $M_{0\star}$, $n_{0\star}$ & constants of the unit-noise problem & \eqref{eq:B-D-constants} \\
-$\mathrm{Bad}_t$, $\mathcal F_n$, $\mathcal E^{\rm const}$ & bad set of draws; failure event of Proposition~\ref{thm:th-dist}; $\{\yr\text{ constant}\}$ & Sec.~\ref{sec:B-proof-D} \\
+$C_\star$, $C'_\star$, $c_\star$, $M_{0\star}$, $n_{0\star}$ & constants of the unit-noise problem & Sec.~\ref{A1:sec:const} \\
 $\delta^{(a)}_n$, $\delta^{(b)}_n$ & $1-\Pi(S\supseteq J_n\mid\Dn)$; $1-\Pin{\Sz}$ & Sec.~\ref{sec:B-proof-S} \\
 $n_{\rm E}$, $C_{\rm E}$ & constants of Proposition~\ref{prop:B-fd-exp}: $n_{\rm E}=n_{\rm fd}$, and $C_{\rm E}$ of Lemma~\ref{lem:B-aux-fd} & Proposition~\ref{prop:B-fd-exp}; Lemma~\ref{lem:B-aux-fd} \\
 $n_{\rm s}$; $n_{\rm fd}$ & first index of a sequence of fixed designs; onset of Lemma~\ref{lem:B-aux-fd} & Proposition~\ref{prop:B-fd}; \eqref{eq:B-fd-nfd} \\
@@ -162,5 +161,5 @@ probability of a bad set is read as $1$, and a posterior probability of a good s
 \paragraph{Thresholds.} Assumptions~A4 and~A5 are used on sparse sets in the form of
 Section~\ref{sec:theory-setting}: at a window $c$ they hold from the index $n_c$ on, a property of the sequence of
 laws. If the two assumptions have different onsets, $n_c$ is the larger one. An onset is never a constant of a bound.
-Each proof uses one window only: $c=C_qM+1$ for Proposition~\ref{thm:th-dist} and $c=C_q+1$ for
+Each proof uses one window only: $c=C_qM+1$ for Theorem~\ref{thm:dist} and $c=C_q+1$ for
 Proposition~\ref{thm:th-select}.
