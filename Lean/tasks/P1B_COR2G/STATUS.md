@@ -1,0 +1,21 @@
+# Phase 1B Status: Corollary 2G Part I (`lean/p1b-cor2g`)
+
+- **Updated:** 2026-12-09 14:30 CT
+- **Branch:** `lean/p1b-cor2g`
+- **Base commit:** `051224fe9830b27ac6b982c2cbde5cd2e9d45d6c`
+- **Frozen statement check:** `Statement.lean` (`ec25595fce70dc5b695651ae826190a602bf1f3e`) and `Proof.lean` (`4e0aec1b620f6a9dc11d3eaddddae00eed43a2c9`) verified byte-identical to `lean-cor2g-original`.
+- **NOTS queue (`smclean-p1bc2g-*`):** Idle (0 Phase 1B jobs).
+
+## Active Holds
+1. **Build/rebase hold:** Waiting for Lean Manager's fixed `main` SHA restoring `wzs_eq` (`Design/LDes.lean`) and `lem_IGint_lintegral` (`Posterior/Conjugacy.lean`) before running any desktop or NOTS Lean builds.
+2. **Full-split hold:** Waiting for Theory Pod 1's `LEAN_SKETCH_PART1.md` v4 interface freeze (resolving B1–B4 and N1–N3, non-author re-checked) before releasing Waves 2–6.
+
+## Wave 1 Tasks (Narrow Start, Authoring-Only)
+| Task | Track | Target File(s) | Model | Task ID | Status |
+|---|---|---|---|---|---|
+| W1-T | Track T | `Lean/SmcBvs/Cor2G/Part1/Tools.lean` | Astra (`codex` / `gpt-6.2-astra`, high) | pending launch | Launching |
+| W1-B | Track B (low-level) | `Lean/SmcBvs/Cor2G/Part1/P1BThresholds.lean` | Opus (`claude-personal` / `claude-opus-5-5`, high) | pending launch | Launching |
+
+## Schedule & Reporting
+- **Codex Astra flush deadline:** 2026-12-10 06:10–06:25 CT (expires ~06:34 CT; zero Codex after flush).
+- **Next manager status report:** ~16:30 CT (2 h cadence), or sooner upon Wave 1 completion / main fix / v4 freeze.
