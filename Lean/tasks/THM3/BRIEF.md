@@ -24,7 +24,8 @@ Branch: `lean/thm3` (seeded from `origin/lean/thm3` at `9ae4b5eb`, containing al
 3. **Handoff:** Push `lean/thm3`, report to manager with branch + SHA, `check.sh` log, axioms, and `SORRY_LIST = 0`, then STOP. Do NOT tag or archive.
 
 ## Staffing & Compute Limits
-- **Workers:** `delegate_task` via `claudeAgent_claude_third`, models `claude-opus-5-5` (CP1, LIL, hard lemmas), `claude-sonnet-5-5` (bulk), `claude-haiku-5-5` (audits/chores), `options: { effort: "high" }` (NEVER above `high`, NO `claudeAgent`, NO Fable). Ramp up in waves; editing workers get `isolation: "worktree"` on a dedicated `work/thm3-*` branch from `origin/lean/thm3`.
+- **Workers:** `delegate_task` via `claudeAgent_claude_third`, models `claude-opus-5-5` (CP1, LIL, hard lemmas), `claude-sonnet-5-5` (bulk), `claude-haiku-5-5` (audits/chores), `options: { effort: "high" }` (NEVER above `high`, NO `claudeAgent`, NO Fable for regular proof workers). Ramp up in waves; editing workers get `isolation: "worktree"` on a dedicated `work/thm3-*` branch from `origin/lean/thm3`.
+- **Reviewer/account rule (Manager relay, 2026-12-09 12:22 CT):** From `2026-12-10 00:00 CT`, spawn **NO Codex agents at all** (no `gpt-6.2-astra`, no `gpt-6.2-sol`, no Codex reviewer/auditor). Any review needed from then on uses CT Fable (`claudeAgent_claude_third` / `claude-fable-5-2`, effort `high`), never Claude Work (`claudeAgent`). Regular CT Opus/Sonnet/Haiku workers are unaffected.
 - **Compute:** **NOTS ONLY** (`ssh nots`, `/scratch/fb31/smc_lean/`). Never use Owls.
   - Submit ONLY via `/scratch/fb31/smc_lean/nots_submit.sh` with job names `smclean-thm3-*` (never `smclean-w*`). Only lead submits.
   - **Cap (updated 2026-12-09 12:12 CT):** ≤ 1 job (16 cores) until ~13:45 CT; after ~13:45 CT, with Thm 4 (`lean/thm4`) starting, the default split is ≤ 1 job per team (a 2nd job only if `squeue -u fb31 -h -o %j | grep -c smclean` ≤ 2 at submission and never blocking another team's single slot).
