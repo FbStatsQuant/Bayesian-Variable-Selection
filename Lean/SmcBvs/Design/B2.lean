@@ -17,6 +17,14 @@ open Matrix Finset
 
 namespace SmcBvs
 
+/-- `1 ≤ log n` for `n ≥ 3` (the one copy, used by Thm 1 and Thm 2). -/
+lemma log_ge_one {n : ℕ} (hn : 3 ≤ n) : 1 ≤ Real.log n := by
+  have h3 : (3 : ℝ) ≤ n := by exact_mod_cast hn
+  have : 1 < Real.log 3 := by
+    rw [Real.lt_log_iff_exp_lt (by norm_num)]
+    have := Real.exp_one_lt_d9; linarith
+  linarith [Real.log_le_log (by norm_num) h3]
+
 /-! ## The window `q_n` and the cutoff `m_n` -/
 
 section Window

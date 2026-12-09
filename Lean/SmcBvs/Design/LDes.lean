@@ -596,13 +596,6 @@ lemma qwin_one_le (n p s : ℕ) {A M : ℝ} (hA : 0 ≤ A) (hM : 1 ≤ M) (hp : 
   rw [Ne, Nat.ceil_eq_zero, not_le]
   positivity
 
-lemma log_ge_one {n : ℕ} (hn : 3 ≤ n) : 1 ≤ Real.log n := by
-  have h3 : (3 : ℝ) ≤ n := by exact_mod_cast hn
-  have : 1 < Real.log 3 := by
-    rw [Real.lt_log_iff_exp_lt (by norm_num)]
-    have := Real.exp_one_lt_d9; linarith
-  linarith [Real.log_le_log (by norm_num) h3]
-
 /-- **D-1.1** (`L-DES.md` §2, T-23): for `n ≥ 3`, `q_n(M) ≤ (C_q M + 1) log n`. -/
 lemma qwin_le_log (n p s : ℕ) {A M : ℝ} (hA : 0 ≤ A) (hM : 1 ≤ M) (hn : 3 ≤ n) :
     (qwin n p s A M : ℝ) ≤ (Cq s A * M + 1) * Real.log n := by
