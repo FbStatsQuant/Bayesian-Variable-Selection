@@ -7,7 +7,11 @@ part is finished. Status line per part at its head.
 |---|---|---|
 | A | tex core `A0i_cited_proofs.tex` l.402–683 on its merits, at $\kappa_0=\frac12$ | **CORRECT** (no error, no gap that affects the result; one cosmetic remark) |
 | C | removal of the older misspecification branch, commit `a3d846e9` | **PASS** (one optional wording fix, C-F1; nothing blocks a rebase on it) |
-| B | `T1_core`, `T1_contraction` (+ `T1_alt_E2`), `T1_design`, `T1_scale_hell`, `T1_thm1` | pending |
+| B1 | `tex/T1_core.tex` against A0d l.18–25, 48–73 and A0i l.141–160, 402–683 | **PASS WITH FIXES** (1 small required fix, 1 optional, notes stale on one label; a port condition) |
+| B2 | `tex/T1_thm1.tex` | pending |
+| B3 | `tex/T1_contraction.tex` (+ `T1_alt_E2.tex`) | pending |
+| B4 | `tex/T1_design.tex` | pending |
+| B5 | `tex/T1_scale_hell.tex` | pending |
 
 ---
 
@@ -288,3 +292,72 @@ PASS. The two twins carry every clause of the removed lemmas under the same lett
 two §A.2 consumers get exactly what they used; no removed label or removed fact is used by surviving text; every
 redirect is true. One optional wording fix (C-F1). I did not rebuild the PDF; the report's build figures (0 undefined
 references, 243 → 231 pages) are the agent's.
+
+---
+
+## Part B. The new units against their sources
+
+Method for every unit: the new file read line by line with the source beside it; each statement compared clause by
+clause; each proof step matched to its source step; every constant and number compared; the notes' table checked row
+by row. Line numbers are those of the files in `tex/` as I read them.
+
+### B1. `T1_core.tex` (301 lines): **PASS WITH FIXES**
+
+Sources: `A0d_cited.tex` l.18–25, 48–56, 67–72; `A0i_cited_proofs.tex` l.141–160, 402–683 (checked on its merits in
+Part A).
+
+**(i) Statements.**
+- Fixed designs (l.3–9): the source's paragraph; $K$ is now defined here (same value). Same.
+- Definition (l.11–26): (E; $\mathsf B$), (C; $\mathsf B'$), (ND; $c_D,m$) and $m_n(t)$ are the source's, symbol for
+  symbol. (F$_\lambda$), (F$_w$), (BM), $j_0$, $J^{\rm samp}_n$ are not taken (older Theorem 2 only). Allowed cut.
+- `lem:B-aux-ridge` (l.28–39): verbatim, (a), (b), general $c$.
+- Constants (l.50–78): $C_{X,1},\dots,C_{X,8}$, $C_X$, $M_X$, $b_\pm$, $\mathsf c_A$, $\eta_1$, $\eta_2$,
+  $\mathsf u_{n,t}$, the floor $\max\{e^8,2\bar s,4(\bar{\mathsf B}+1)\}$ and the three conditions of
+  `eq:B-aux-nX`: every value equal to the source's. The only change is $\kappa_0=\frac12$ (R3 lifted):
+  $n^{\kappa_0}\ge C_{X,7}^2$ is $\sqrt n\ge C_{X,7}^2$; "at $t=n^{1-\kappa_0}$" is "at $t=\sqrt n$";
+  $t/n\le n^{-1/2}$. `eq:B-aux-sandwich`: the same four inequalities, the same five reasons.
+- `lem:B-aux-core` (l.80–90): same hypotheses ($n\ge n_X$, $2\le p\le n^A$, $\sz\le\bar s$, (E), (C),
+  (ND; $c_D,m_n(t)$)), range $M_X\log n\le t\le\sqrt n$, same $j_t$, same three clauses of $\mathcal U_t$ with $C_X$,
+  same conclusion.
+
+**(ii) Proof, step by step.** Notation, Steps 1–7, (G1)–(G3), (2a)–(2c), $\mathcal M_1$–$\mathcal M_4$,
+$\mathcal H_1$, $\mathcal H_2$: all present, in the source's order, with the source's events, classes, constants and
+counts ($4e^{-t}$; $0.59$, $1.17$; $7e^{-t}\le e^{-t/2}$; $6e^{-t}\le2e^{-t/2}$; $c_\sharp<52$; $71t$; $34t$).
+Nothing is replaced. Three places differ from the source in wording:
+- l.103–104 (the sentence on $e$ and $\mathsf e$): the source gives the vector identities $P_S\mathsf e=P_Se$,
+  $\mathsf M^{(c)}_S\mathsf e=\mathsf M^{(c)}_Se$ and then the three invariant quantities; the new text keeps only the
+  three quantities. The vector identity is used at l.265 ($\mathsf M_S\mathsf y-\mu=\mathsf M_Se-(I-\mathsf M_S)\mu$).
+  **Fix B1-F1.**
+- l.135 (G3): "the union over sizes" does not name the count of sets; the source did not either. Optional fix B1-F2.
+- l.236–242 (Step 5): the source's two displays are one chain; the term $\bar{\mathsf B}\le\mathsf d_S\bar{\mathsf B}/C_{X,5}$
+  is now justified by "$\mathsf d_S>C_{X,5}t\ge C_{X,5}$". Correct (Part A, §A.7), and clearer than the source.
+
+**(iii) Cuts.** Roadmap (A0i l.402–406): tangent. $\kappa_0$: R3. Selection-only conditions: not this unit's. Displays
+turned into inline text: no bound lost (checked each: $\eta$'s, $\mathcal U_t$, the $\mathsf W_J$ bound, the (2b)
+chain, the $\mathcal H_2$ claim, the Scale bound). Nothing downstream breaks: the contraction bound uses the lemma's
+conclusion and $j_t$; Cor 2G cites `lem:B-aux-ridge`(a), (b), which are verbatim.
+
+**(iv) Notes' correspondence table (22 rows).** True row by row, with two corrections to make in the notes:
+- Row "Conditions" and section (d) say the definition is labelled `T1s:def-fd` and that `def:B-fd` is "not carried".
+  The file now has `\label{def:B-fd}` at l.11 (the lead's pointer edit). The notes are stale on this point.
+- Row "Notation": "same three invariant quantities listed" is true; it should add that the vector identities were
+  dropped (or B1-F1 restores them).
+
+**(v) Clarity.** At least that of the source; Step 5 is clearer.
+
+**Fixes.**
+- **B1-F1 (required, small).** `T1_core.tex` l.103–104. Replace
+  "All column spaces and $\mu$ lie in $\one^\perp$, so $\norm{P_Se}^2$, $e^\top\mathsf M^{(c)}_Se$ ($c>0$) and
+  $e^\top(I-\mathsf M_S)\mu$ are unchanged when $e$ is replaced by $\mathsf e$."
+  by
+  "All column spaces and $\mu$ lie in $\one^\perp$, so $P_S\mathsf e=P_Se$ and
+  $\mathsf M^{(c)}_S\mathsf e=\mathsf M^{(c)}_Se$ for every $c>0$; hence $\norm{P_Se}^2$, $e^\top\mathsf M^{(c)}_Se$ and
+  $e^\top(I-\mathsf M_S)\mu$ are unchanged when $e$ is replaced by $\mathsf e$."
+- **B1-F2 (optional).** l.135. Replace "the union over sizes gives" by "the union over the at most $p^k$ sets of each
+  size $k\le m$, at level $x=x_k$, gives".
+- **B1-N1 (notes).** `T1_core.notes.md` section (d) and the row "Conditions (E), (C), (ND)": the label is now
+  `def:B-fd`.
+- **Port condition (not a defect of the unit).** `def:B-fd` is now defined both here (l.11) and in
+  `A0d_cited.tex` l.48, whose longer definition is still used by the selection branch (`lem:B-floor`, `prop:B-fd`,
+  `lem:B-unif`, A0g) until the Theorem 2 team's deletion lands. The port must either land after that deletion, or keep
+  one definition (the three conditions first, the selection conditions after) so that the label is defined once.

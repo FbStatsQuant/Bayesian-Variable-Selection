@@ -1,5 +1,5 @@
 % J3_additions.tex (agent J3, Team T1, 2026-12-08/09). Items for the Tools file A0t_tools.tex, to be placed after
-% Theorem 2's items (A2:slab ... A2:chisq). Text taken from A0c_tools.tex l.47-126 and A0i_cited_proofs.tex l.49-189;
+% Theorem 2's items (A2:slab ... A2:chisq). Text taken from A0c_tools.tex l.35-125 and A0i_cited_proofs.tex l.49-188;
 % symbols changed by SYMBOLS_FINAL.md only. New labels: A0t:* (proposed; rename freely). Notes: J3.notes.md.
 % Old labels (lem:B-score, lem:B-aux-det, -prior, -tail, -mix, ...) live in J3_crosswalk.tex; lem:B-aux-ridge keeps
 % its own label (item 5 below; J4: it stays Theorem 1's own).
@@ -8,7 +8,7 @@
 $p_{\rm ret}$). For a model $S$ let $\mathsf M_S:=nX_SH_S^{-1}X_S^\top$ (the matrix $\mathsf M$ of
 Lemma~\ref{A2:smoother} with $\mathsf A=X_S$), and let $P_{X_S}$ be the orthogonal projection onto the column space of $X_S$.
 
-% ---- Item 1: lem:B-score(g), (h). Source A0c l.75-81 (statement), l.89-101 and l.104-105 (proof).
+% ---- Item 1: lem:B-score(g), (h). Source A0c l.35-46 (setting), l.63-70 (statement), l.79-91 (proof).
 \begin{lemma}[Conditional posterior given the model]\label{A0t:condlaw}
 In the setting above, with $z_S=X_S^\top\tilde y$ of~\eqref{eq:HS}:
 \begin{itemize}[leftmargin=*,itemsep=2pt]
@@ -37,8 +37,8 @@ $\det\{I_n+nX_S(G_S+I)^{-1}X_S^\top\}=\det\{I+n(G_S+I)^{-1}G_S\}=\det\{(G_S+I)^{
 an $\IG(a,b)$ variable times $s_y^2$ is $\IG(a,s_y^2b)$.
 \end{proof}
 
-% ---- Item 2: the corollary line (f'), = lem:B-score(f). Statement: A0c l.73-74. Proof: new two-line derivation
-% from A2:smoother(a)-(c) (replaces A0c l.120-126).
+% ---- Item 2: the corollary line (f'), = lem:B-score(f). Statement: A0c l.61-62. Proof: new two-line derivation
+% from A2:smoother(a)-(c) (replaces A0c l.118-125).
 \begin{lemma}[Ridge fit]\label{A0t:ridgefit}
 In the setting above, $Q_S=\tilde y^\top(I-\mathsf M_S)\tilde y$ and $Q_S\ge\norm{(I-P_{X_S})\tilde y}^2$. If $S\ne\emptyset$
 and $\lmin(G_S)\ge g>0$, then $I-\mathsf M_S\preceq(I-P_{X_S})+\mathsf r_gP_{X_S}$ with $\mathsf r_g:=(1+1/g)/(n+1)$.
@@ -51,7 +51,7 @@ $I-\mathsf M_S\preceq I-\frac n{n+1}\big(1-\frac1{(n+1)g}\big)P_{X_S}=(I-P_{X_S}
 and $\frac n{(n+1)^2g}\le\frac1{(n+1)g}$.
 \end{proof}
 
-% ---- Item 3: lem:B-aux-det(a), (c). Source A0i l.49-59 (statement), l.62-77 and l.87-88 (proof).
+% ---- Item 3: lem:B-aux-det(a), (c). Source A0i l.49-60 (statement), l.65-71 and l.83-84 (proof).
 \begin{lemma}[Determinants and projections]\label{A0t:det}
 In the setting above, let $S\subseteq\set p$.
 \begin{itemize}[leftmargin=*,itemsep=2pt]
@@ -75,8 +75,8 @@ $\det(I-\mathsf M_S)=\det(I-nH_S^{-1}G_S)=\det(H_S-nG_S)/\det H_S=\det(G_S+I)/\d
 $G_{S\cup T}$ at the vector with blocks $u$ and $-v$, whose squared norm is at least $\norm u^2$.
 \end{proof}
 
-% ---- Item 4: lem:B-aux-tail(a), (b) and the s_0>=1 form lem:B-aux-prior(b). Source A0i l.110-111, 116-128
-% (prior(b)), l.131-149 (tail(a), (b)).
+% ---- Item 4: lem:B-aux-tail(a), (b) and the s_0>=1 form lem:B-aux-prior(b). Source A0i l.122-127, 130-137
+% (tail(a), (b)); l.107, 115-119 (prior(b)).
 \begin{lemma}[Prior weights: sums, tails and the form for $s_0\ge1$]\label{A0t:weights}
 Let $p\ge2$ and let $w$ be the weight of~\eqref{eq:score}.
 \begin{itemize}[leftmargin=*,itemsep=2pt]
@@ -100,7 +100,7 @@ and each factor of the last product is at most $\tfrac12$, because $s_0+i\ge1$. 
 $\binom{s_0+j}{j}=\prod_{i=1}^{s_0}(j+i)/i\le(j+1)^{s_0}$.
 \end{proof}
 
-% ---- Item 6: lem:B-aux-mix. Source A0i l.168-189. (Item 5, the ridge lemma, is at the end of this file.)
+% ---- Item 6: lem:B-aux-mix. Source A0i l.162-188. (Item 5, the ridge lemma, is at the end of this file.)
 \begin{lemma}[A probability density]\label{A0t:mix}
 In the setting above, let $\bar a_n:=a_0+\frac n2$. Identify the hyperplane $\one^\perp\subset\R^n$ with $\R^{n-1}$ through an
 orthonormal basis, and let $du$ be the Lebesgue measure on it. For $c>0$, $S\subseteq\set p$ and $u\in\one^\perp$ let
@@ -129,7 +129,7 @@ $\mathrm{ig}_c(v)=c^{a_0+1/2}v^{-a_0-3/2}e^{-c/v}/\Gamma(a_0+\frac12)$ and $Q:=u
 which is $\mathsf m_c(S;u)$.
 \end{proof}
 
-% ---- Item 5: lem:B-aux-ridge, general c. Source A0i l.151-166. No symbol of it changes under SYMBOLS_FINAL.
+% ---- Item 5: lem:B-aux-ridge, general c. Source A0i l.141-160. No symbol of it changes under SYMBOLS_FINAL.
 % PLACEMENT (J4): it stays Theorem 1's own, next to the fixed-design lemma. tex_wp/T1_core.tex l.28-51 ALREADY
 % carries it with the same label (its proof is the writing wave's slightly reworded version). Place ONE copy only.
 \begin{lemma}[Ridge quadratic forms]\label{lem:B-aux-ridge}

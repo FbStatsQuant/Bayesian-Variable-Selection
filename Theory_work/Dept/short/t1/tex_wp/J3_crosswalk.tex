@@ -1,0 +1,44 @@
+% J3_crosswalk.tex (agent J3, Team T1). Thin lemmas that keep the old §A.1 labels and item letters alive after the
+% one-copy merge (D5). No proofs. Targets: A2:* = Theorem 2 team's items in A0t_tools.tex; A0t:* = J3_additions.tex.
+% Every lettered citation of these labels outside A0c/A0i is listed in J3.notes.md §3; each cited letter is below.
+
+\begin{lemma}[Posterior summaries]\label{lem:B-post}
+Items (a), (b) and (d) are items 1, 2 and 3 of Lemma~\ref{A2:summaries}, for any probability $\Pi$ on the subsets of
+$\set p$ (for example $\Pi(\cdot\mid D_n)$ extended by zero) and any $S_0\subseteq\set p$; in~(b), $\mathrm{HPM}=S_0$ for every
+rule for ties, since $S_0$ is the unique maximiser.
+\end{lemma}
+
+\begin{lemma}[Score and conditional posterior]\label{lem:B-score}
+For a data set with a defined posterior, in the notation of Lemma~\ref{A2:smoother} with $\mathsf A=X_S$, $Y=\tilde y$:
+(a) is Lemma~\ref{A2:closedform} (the prior $\varpi(\abs S)$ is proportional to $w(\abs S)$ on $\Omega$).
+(b) is Lemma~\ref{A2:smoother}(e), $D_S=\prod_lf(\lambda_l(G_S))$ and $1\le D_S\le(n+1)^{\abs S}$, with
+$\upsilon_n:=f$; $f(\lambda)=n+1-n/(\lambda+1)$ is increasing, $f(0)=1$, $\sup f=n+1$.
+(c) is Lemma~\ref{A2:smoother}(d): $S\subseteq S'$ implies $Q_{S'}\le Q_S$.
+(d) is Lemma~\ref{A2:smoother}(e) with $j=1$ and $g=\lambda$ if $\lambda>0$; if $\lambda=0$ it is the bound
+$D_{S\cup\{j\}}/D_S\ge1$ stated after Lemma~\ref{A2:smoother}.
+(e) is Lemma~\ref{A2:invariance}(i), (ii), with $(a,\sigma)=(a_\circ,\sigma_\circ)$ deterministic.
+(f) is Lemma~\ref{A0t:ridgefit}. (g) and (h) are Lemma~\ref{A0t:condlaw}(a) and~(b).
+\end{lemma}
+
+\begin{lemma}[Determinants and projections]\label{lem:B-aux-det}
+(a) is Lemma~\ref{A0t:det}(a). (b) For $S\subseteq S'\subseteq\set p$: $1\le D_{S'}/D_S\le(n+1)^{\abs{S'\setminus S}}$, as stated
+after Lemma~\ref{A2:smoother} (the upper bound is Lemma~\ref{A2:smoother}(e)); $S'=S\cup\{j\}$ gives the first claim of~(b).
+(c) is Lemma~\ref{A0t:det}(b).
+\end{lemma}
+
+\begin{lemma}[Chi-square bounds]\label{lem:B-aux-chi}
+(a) and (b) are Lemma~\ref{A2:chisq}(a) and~(b); in particular $\P(\chi^2_d>2d+3x)\le\P(\chi^2_d\ge d+2\sqrt{dx}+2x)\le e^{-x}$.
+\end{lemma}
+
+\begin{lemma}[Prior weights]\label{lem:B-aux-prior}
+(a) is Lemma~\ref{A2:weights}(a) (for $k=k'$ both sides equal $1$). (b) is Lemma~\ref{A0t:weights}(c).
+\end{lemma}
+
+\begin{lemma}[Sums and tails of the prior weights]\label{lem:B-aux-tail}
+(a) and (b) are Lemma~\ref{A0t:weights}(a) and~(b). (c) is Lemma~\ref{A2:weights}(c), which allows $s_0=0$ (for $j=0$
+the left side equals $1$).
+\end{lemma}
+
+\begin{lemma}[A probability density]\label{lem:B-aux-mix}
+This is Lemma~\ref{A0t:mix}, with the same $\bar a_n$, $\mathsf m_c$, $\mathsf C_n(c)$, $\mathsf n_{S,v}$ and $\mathrm{ig}_c$.
+\end{lemma}
