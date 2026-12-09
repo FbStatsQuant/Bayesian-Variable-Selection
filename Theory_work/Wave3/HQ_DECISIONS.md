@@ -1242,3 +1242,8 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - Why they would fail: 3 d is the account's maximum wall time on NOTS; the originals already ran on `long` at 3 d (2 CPUs, 12G each); the engine has no checkpoint/resume; a same-seed rerun would time out again (~860 core-hours wasted).
   - The cell ships censored under D11, with "runtime > 72 h" and the run-time distribution.
   - A real long run would need a longer QOS from CRC or checkpoint/resume; both are out of T5 scope.
+- 2026-12-08. **Proof-shortening campaign for Theorems 1 and 2 (owner order).** Run by the Theory Dept as two teams.
+  - **Staff per theorem:** 2 Fable, 3 Opus and 2 Neon, all Claude agents on Claude Third. Astra reviews, but the Fables have full autonomy to take or leave the review. The Fables may also use further workers; no swarming, about 8 or fewer concurrent per team.
+  - **Originals frozen:** proof-thm1-original and proof-thm2-original (main b8f17549).
+  - **Rules:** statements, assumptions, constants and rates are frozen (any trade-off goes to the owner); dependents (Thm 3, Cors, Thms 4–5, Lean) must not break; rigour first; branches dept/theory-t1-short and t2-short; Lean untouched (delta list only); no NOTS.
+  - **Gates:** CP-A (plan, HQ signs) → CP-B (delivery, HQ + Fable + Astra sign) → merge → Writing updates the appendix.
