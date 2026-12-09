@@ -1,6 +1,5 @@
 import SmcBvs.ThmS.Statement
 import SmcBvs.Dist.LemmaX.Defs
-import SmcBvs.Dist.LemmaX.P1
 
 /-!
 # Theorem FD (`THM2.md` §4 Part C): lead-fixed definitions and statement

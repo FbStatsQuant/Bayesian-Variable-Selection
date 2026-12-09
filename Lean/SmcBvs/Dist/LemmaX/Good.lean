@@ -1,4 +1,5 @@
 import SmcBvs.Dist.LemmaX.Far
+import SmcBvs.Dist.LemmaX.CondLaw
 
 /-!
 # Lemma X §6 (X2): good models
@@ -73,11 +74,6 @@ theorem sy_pos_of (h : Setting P n p X β t) (hC : NoiseCons P n p X β t ε) :
   rcases h0.lt_or_eq with h2 | h2
   · exact h2
   · rw [← h2] at h1; norm_num at h1
-
-theorem slabMean_smul {κ : Type*} [Fintype κ] [DecidableEq κ] (A : Matrix (Fin n) κ ℝ) (c : ℝ)
-    (Y : Fin n → ℝ) : slabMean n A (c • Y) = c • slabMean n A Y := by
-  unfold slabMean
-  rw [Matrix.mulVec_smul, Matrix.mulVec_smul, smul_comm]
 
 theorem ystd_eq (D : Data n p) (hs : 0 < sy D) : ycen D = sy D • ystd D := by
   funext i
