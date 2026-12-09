@@ -146,3 +146,14 @@
 - 2026-12-07 — Provider switch: W1/W6/W9 settled on CP after their current items; Part C remainder on CT (W10 Under/UnderMass, W11 Assembly/Main/Threshold). False unused skeleton header `upsN_ge_one` removed (T2-8). **Full proof complete in source** (0 sorry/admit/native_decide/axiom in `ThmS/**`). Desktop sequential rebuild of all 25 THM2 modules (one file at a time, under lock): all rc=0, no errors; `#print axioms` of `SmcBvs.thm_th_select` and `SmcBvs.cor_fixed_effects` = [propext, Classical.choice, Quot.sound]. NOTS `check.sh` final pending the READY marker.
 - 2026-12-07 — **CP3 (THM2) at 70b61d4b:** Sol-2 PASS-WITH-NOTES 9.7, Astra PASS-WITH-NOTES 9.5, 0 blocking; both re-ran `#print axioms` (standard three). Notes fixed in 48f84d38 (Cor 1 "signed" wording, (iii) no onset; new `STATUS_thm2.md`, `PAPER_DELTA_thm2.md`), comments/records only. Freeze waits for NOTS `check.sh` final (READY absent) and the joint merge with `lean-thm1-original`.
 - 2026-12-07 — THM2: merged `origin/lean/thm1` @ 0b4a62d7 (tag `lean-thm1-original` = 92625225) into `lean/thm2` (1675f24c; MAINS = 6 mains, records both sides, manager-approved). Delta re-check 70b61d4b→1675f24c: Sol-2 9.8, Astra 9.8, 0 blocking; docstring/records fix cbcc3a41 confirmed by both (record wording fixed in 04f3c599). **NOTS `check.sh` final PASSED on the combined tree at cbcc3a41** (Slurm 3143486, 16 cores, 1 h 42 min; `/scratch/fb31/smc_lean/logs/thm2-3143486.out`): build 9025 jobs OK; 0 sorry/admit/native_decide/axiom; `#print axioms` of all six mains = [propext, Classical.choice, Quot.sound]. **Freeze:** tag `lean-thm2-original` on cbcc3a41; snapshot `archive/thm2-original/` (identical to `SmcBvs/` at cbcc3a41).
+
+## SHORT (2026-12-08/09)
+- 12-08 22:45 Wave 1 launched: C1 (import pruning + core cleanup, Opus), C2 (ThmS + Design, Sonnet), C3 (foundations
+  dead code, Sonnet), Step 3 sizing (Opus, read-only), O1a hedge (Opus), Neon coordinator.
+- 12-08 23:30 Step 3 sized (≈ −50…−90 net, not −350); HQ approved option (ii).
+- 12-09 00:00 Desktop builds suspended (HQ); all compilation moved to NOTS. Guard baseline copied from job 3157557.
+- 12-09 00:13 Job 3157713 (cleanup 9c210fc0): FAIL, 3 errors in ThmS/FD/Main.lean (LN-6). 08:18 fix 33674e75 (revert).
+- 12-09 08:19 NOTS toolchain purged (scratch purge); manager reinstalled at elan2; jobs resubmitted.
+- 12-09 09:58 Switched to node-local staging (`short_stage_job.sh`). Jobs 3164098 (33674e75) PASS; 3164101 (O1a
+  phase (a) ee1c5b26) check PASS; 3164335 (merged tip e65714b7) guard PASS + check FINAL PASS, axioms clean.
+- 12-09 10:30 Both short branches moved to the e65714b7 tree (+ docs). No tags (verifier first).

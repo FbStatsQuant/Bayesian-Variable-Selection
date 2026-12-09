@@ -29,3 +29,14 @@ counterexample rule), *constant* (a changed or newly explicit constant), *scope*
 - 2026-12-07 — THM1_SIZE (signed Theorem 1 with the size clause, `THM1.md` L-Δ1…L-Δ10; `CP1_thm1_size.md`): no new
   row. The Lean statement follows the signed text with no deviation; `C1` is bound before `L` (the signed "C₁ can be
   taken to depend on (s,A,c_ψ,κ̄) only"). D1–D3, S1, G1, G2, V1 stand.
+
+## SHORT (proof-shortening campaign, 2026-12-08/09; Lean tip e65714b7)
+
+| # | Kind | Paper (short proof) | Lean | What differs | Status |
+|---|---|---|---|---|---|
+| SH-O1a | interface | T1 short proof, contraction proposition `prop:B-contract` under O1a: window q with min{p, s₀+m_n(t)} ≤ q, event E₁∩E₂(q) in place of the transfer event, finite positive variances | `Dist/Dist1.lean` `dist1_good`; `Dist/Dist1/Pointwise.lean` `D1.dH_sq_good`; `ThmD/E2Raw.lean` `E2_raw`, `window_O1`, `supSize_le_qwin_O1`; `Dist/Transfer*` deleted | Lean's `dist1_good` assumes the raw second-moment inequality E(a+uᵀx)² ≤ (2/n)Σ(a+uᵀxᵢ)² for supports ≤ 2s+⌈32t/log n⌉ (Lean's size clause, C′=32) plus `MemLp 2` (= finite variance, already a Thm 1 hypothesis); the caller derives it from E₂(q_n(M)) (window check t ≤ M log n in the caller). C_T kept in C_⋆ as slack (O1a). Six mains byte-identical | approved by HQ/owner (O1a; O1b not approved); gate "tactic-level OK", NOTS job 3164335. Exact statements: `Lean/tasks/SHORT/O1/O1_REPORT.md` |
+| SH-S3 | route detail | T1 core Step 3 (models larger than m; A0i l.532–563): denominator via Γ(a+1) ≥ (a/e)^a | `Dist/LemmaX/SizeTail.lean` `F1ev`, `F1_prob`, `sizeTail_det`; denominator `LX.lemDenRho`, `DenAux.den_analytic`, `window_ineq` | same event H₁, Markov bound, envelope `thmTa` and role; only the true-model denominator sub-lemma uses the [P1] `lem:den` window instead of the Γ inequality | HQ-approved option (ii), documented: `Lean/tasks/SHORT/STEP3_NOTE.md`; aligning = optional follow-up (≈ −50…−90 lines) |
+| SH-Z | granularity | T2 Theorem FD: Z^(i) bound via Z^(iv)'s (merged) | `ThmS/FD/Main.lean` `Ziv_expect`, `Zi_expect` (two proofs), `ThmS/FD/Assembly.lean` `postProb_split_msharp` (shared split) | Lean keeps two expectation proofs (the merge `Z_expect` did not elaborate: Decidable instance in the statement; reverted) | Lean finer than the paper; allowed (T2 handoff: Lean lemmas may stay finer) |
+| SH-C | constants | C_X (tex 10,344; X.md 12,672), C_T (tex 4[34(A+7)+8]) | `Dist/LemmaX/Constants.lean:116` `LX.Par.C` (= 12,672 at A=1), `Dist/Dist1.lean` C_T = 4(34(A+9)+2) | numerical witnesses differ | accepted (existential statements); `Lean/tasks/SHORT/LEDGER.md` |
+
+- 2026-12-09 — SHORT rows SH-O1a, SH-S3, SH-Z, SH-C added (lead, SHORT Thm 1/Thm 2).
