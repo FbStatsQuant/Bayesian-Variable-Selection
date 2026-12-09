@@ -28,7 +28,7 @@ tex/bib only at commit 1 / commit 2, LF line endings (writers' files come back C
 | F-LEAD | Fable 5.2 CP high | reduction analysis | `PLAN.md` | DONE (task ...32c78ae9; thread kept for writing) |
 | A-S1 | Astra 6.2 high | independent Part I route scout | `SCOUT_PART1.md` | DONE (task ...61573680) |
 | A-S2 | Astra 6.2 high | independent Part II route scout | `SCOUT_PART2.md` | DONE (task ...8678daa8) |
-| A-PC | Astra 6.2 high | independent pre-check of R1–R3 | `PRECHECK_R1R2R3.md` | running (task ...4bf6ffbe) |
+| A-PC | Astra 6.2 high | independent pre-check of R1–R3 | `PRECHECK_R1R2R3.md` | DONE: R1 SOUND-WITH-FIXES, R2 SOUND, R3 SOUND-WITH-FIXES; forwarded to F-LEAD (task ...4bf6ffbe) |
 | A-BC | Astra 6.2 high | Bobkov–Chistyakov source verification (P3) | `CITE_BC2014.md` | DONE: USABLE (task ...e75941f1) |
 | A-W1 | Astra 6.2 high | WRITE Part I zero-Lean P1, P2, P6 (owns part1.tex until commit A) | `W_PART1_ZEROLEAN.md` | running (task ...d0513205) |
 | A-W2 | Astra 6.2 high | WRITE Part II zero-Lean P4, P5, P6, then P3 (owns part2.tex) | `W_PART2_ZEROLEAN.md` | running (task ...7ef48caf) |
