@@ -1,2 +1,5 @@
 cell_id	rep	attempt	reason
 main_n0200_p10000_snr2	11	1	Slurm OUT_OF_MEMORY kill at 38.7 h (job 3113732_161, request 12 GB, sampled MaxRSS 3.2 GB); no engine status returned; rerun once with identical inputs and seeds, 32 GB (job 3129797)
+main_n0200_p10000_snr2	9	1	class=timeout: Slurm TIMEOUT at 72.0 h (259222 s; job 3113732_159; long, 2 CPUs, 12G, MaxRSS 3.50 GB); no engine stage logged (attempt dir has STARTED only); no rerun (same seed is bit-identical, 3 d is the account max wall time); right-censored "runtime > 72 h" under D11
+main_n0200_p10000_snr2	45	1	class=timeout: Slurm TIMEOUT at 72.0 h (259217 s; job 3113732_195; long, 2 CPUs, 12G, MaxRSS 3.43 GB); no engine stage logged (attempt dir has STARTED only); no rerun (same seed is bit-identical, 3 d is the account max wall time); right-censored "runtime > 72 h" under D11
+main_n0200_p10000_snr2	47	1	class=timeout: Slurm TIMEOUT at 72.0 h (259217 s; job 3113732_197; long, 2 CPUs, 12G, MaxRSS 3.40 GB); no engine stage logged (attempt dir has STARTED only); no rerun (same seed is bit-identical, 3 d is the account max wall time); right-censored "runtime > 72 h" under D11
