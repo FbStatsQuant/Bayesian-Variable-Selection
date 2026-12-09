@@ -3,6 +3,34 @@
 Branch `dept/theory-t1-short` (paper), `lean/thm1-short` (Lean prototypes, unused so far). Charter: `../BRIEF.md`.
 Team context: `TEAM_BRIEF.md` (§8 = HQ orders of 2026-12-08).
 
+## Cold resume (read this first if you take over this thread)
+- **Where things stand (2026-12-08 night):** CP-A is sent (`CPA_PLAN.md`, 3f8ce6df) and waits for HQ's signature. No
+  proof text has been rewritten. All eleven audit agents are done (reports in `audit/`). Astra is reviewing the plan
+  (`audit/ASTRA_CPA_review.md` when it lands; advice). The joint section (plan §9) waits for T2's co-signature and
+  T2's clause-by-clause comparison; `JOINT_CELL.md` is the working contract; **hold** on joint tools.
+- **Read in this order:** `../BRIEF.md` (charter) → `TEAM_BRIEF.md` §8–§10 (orders in force) → `CPA_PLAN.md` →
+  `JOINT_CELL.md` → `LATER.md` → this file's Decisions and Next.
+- **Threads:** manager `mcp:launch:5dbc121f665e7cb72c39a48e09b2c4dd47f4bec1e90e1bfc6edf0b89a7aa718a`; T2 orchestrator
+  `thread:delegated-task:command%3Amcp%3A81abb555-76c7-4e00-9838-8b58f28f7b5f%3Adelegate-task%3Ashort-t2-lead-1208`;
+  Lean Dept `mcp:launch:a2b1bd3c5f64df3b995318a546e95f39047aed5512c82d19251e8d30900478fe`; HQ `mcp:4f1a2e12-7ac4-4619-9128-1469ea92eb2e`
+  (all in env `1fde6176-4453-43b0-82cc-70fda5110037`). Report to the manager only, at checkpoints and on blockers.
+- **When HQ signs:** run plan §13 (Wave A on Theorem-1-only units at once; Wave B on joint tools after T2 co-signs;
+  Wave C: compile with `tex/measure.py`, correspondence table, redirects, Astra, Lean handoff note, CP-B). New tex
+  units go under `tex/`; `THM1_SHORT.md` is the index. Frozen files are never edited.
+- **Children:** launched with `delegate_task`, shared checkout, only the lead commits. Claude agents on Claude Third at
+  effort high (third Fable on Claude Work); Neon `antigravity`/`gemini-4-neon` high; Astra `codex`/`gpt-6.2-astra` high.
+
+## Fable fallback rule (owner, via the manager, 2026-12-08; overnight; FABLES ONLY)
+1. A Fable on Claude Third that hits its limit moves to Claude Work (`claudeAgent`, claude-fable-5-2, high); if Claude
+   Work also runs out, to Claude Personal (`claude-personal`, claude-fable-5-2, high).
+2. How: wait until the thread is idle, then `t3_thread_configure`; resume it from its own notes and branch. If it cannot
+   be switched, launch a replacement on the next account with a handoff from its files and cancel the dead one.
+3. The lead switches its own Fables; the manager switches the lead.
+4. A non-Fable Claude agent that hits a limit: tell the manager, who escalates to HQ.
+5. Every switch is logged below (thread id, from → to, time) and sent to the manager in one line.
+
+**Switch log:** none so far.
+
 ## Roles (owner direction via HQ and the manager, 2026-12-08)
 - The lead Fable is Team T1's **orchestrator**. It does the maths itself (it is not just a dispatcher); it owns the
   plan and decides how to use the second Fable, the 3 Opus, the 2 Neon, Astra's review and any extra workers; it
