@@ -16,16 +16,9 @@ merge, from our edit lists. The Lean code is written by the Lean Dept from our h
   applied to each $\mathcal U_j$, and once to all underfits under BM). C.2 keeps its own scale event. The inlined C.7(b)
   keeps the signed order Fit, Signal, Noise, Conclusion. The size restriction in (G4) stays. A.5(d) carries the bound
   $s_0+m^\sharp_n\le C_m\log n$ once, for B.5(iv) and Part C. C.2's contrast density is taken from the A.1/A.2 integral.
-- **Cor 2G's request 4, accepted (2026-12-08):** Lemmas C.5 and C.8 are NOT inlined; C.7 keeps (a), (b); C.9 stays a
-  lemma. C.4(c), C.4(d), C.5, C.7(b), C.8(b), C.9 state their inputs as explicit deterministic hypotheses (same
-  proofs), then one paragraph says the hypotheses hold on the good event in the class. This supersedes the inlining
-  rows of CP_A 4.3 for C.5, C.7(b), C.8.
-- Waiting on HQ: D6 (Laurent–Massart citation for C.1(a)): write C.1(a) in BOTH forms, the signed proof in the text
-  and the cited form in a marked box.
-
-- **(B.1) for a general window** (accepted request from Cor 2G, via the manager): state identity (B.1) as a displayed
-  item for every integer $q\ge1$: on $\mathcal E_1\cap\mathcal E_2(q)$, $u^\top G_Tu\ge\frac n4\lambda_{\min}(\Gamma_T)\|u\|^2$ for
-  $1\le|T|\le q$. Derivation as signed (THM2.md l.398–403) with $q$ for $q_n$; Lemma B.5 uses it at $q=q_n$.
+- **HQ-signed (12-08 night): Cor 2G's request 4 is REJECTED and (B.1) stays as signed; B.1(iii) is KEPT; D6 adopted**
+  (C.1(a) by the Laurent-Massart citation in the main text). Part C lemmas are written as signed, with the inlining of
+  CP_A 4.3 (C.5 into C.6; C.7(b) + C.8 one lemma, signed order; C.9 a family bound applied as signed).
 
 ## Wave W1 (writing; 3 seats)
 | seat | writes | from |
@@ -43,9 +36,9 @@ merge, from our edit lists. The Lean code is written by the Lean Dept from our h
 ## Wave W3 (checks; after W1). Owner rule: the gating independent check is a FABLE that did not write the text
 | seat | does | counts as |
 |---|---|---|
-| F2 (wrote C, D) | line check of section 3, preamble, Parts A, B of `THM2_SHORT.md` against THM2.md: every inequality, constant, index; and of F3's old/new table -> `check/FABLE_CHECK_AB.md` | **the independent check** |
-| F3 (wrote A, B) | the same for Parts C, D and F2's old/new table -> `check/FABLE_CHECK_CD.md` | **the independent check** |
-| Lead (wrote neither) | `CORRESPONDENCE.md`: every signed step has a row, nothing on the path dropped; frozen constants and onsets traced end to end; cross-references between the two parts -> `check/LEAD_CHECK.md` | **the independent check** of the table |
+| F4 (fresh Fable; wrote nothing) | line check of section 3, preamble, Parts A, B of `THM2_SHORT.md` against THM2.md: every inequality, constant, index; and of F3's old/new table; reads the A.1 redirect list against the tex -> `check/FABLE_CHECK_AB.md` | **the independent check** |
+| F5 (fresh Fable; wrote nothing) | the same for Parts C, D and F2's old/new table; traces the frozen constants and onsets end to end -> `check/FABLE_CHECK_CD.md` | **the independent check** |
+| Lead | assembles `THM2_SHORT.md` and `CORRESPONDENCE.md`; cross-references between the two parts | support (HQ: the lead's check does not count as the gate) |
 | Opus x2 | line-by-line maps (each signed sentence or display -> where it is in the short text, or why it was cut) for A-B and C-D -> `check/MAP_AB.md`, `check/MAP_CD.md` | support |
 | Neon x1 | CONTROLLER: completeness and consistency of every unit's output (numbering, cross-references, undefined symbols, deliverables present), owner-rule compliance, correspondence table kept, duplicated work; flags drift to the lead -> `check/CONTROL.md`. No maths review | control |
 | Astra | review of `THM2_SHORT.md` + `CORRESPONDENCE.md` -> `check/ASTRA_CPB.md`; the Fables answer each point in writing | reviewer |
