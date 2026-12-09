@@ -1,0 +1,301 @@
+% T1_core.tex (W1, T1 shortening wave): A0d l.18-25, 48-56, 67-72; A0i l.141-160, 402-683. Table: T1_core.notes.md.
+
+\paragraph{Fixed designs.} A \emph{fixed design} is a pair $(X,\vartheta^*)$ with $X\in\R^{n\times p}$,
+$P^\perp_{\one}X=X$, $\norm{X_j}^2=n-1$ for every $j$, and $\vartheta^*\in\R^p$. Put $\Sz:=\supp\vartheta^*$,
+$\sz:=\abs\Sz$, $\mu:=X\vartheta^*$, $G_T:=X_T^\top X_T$ and $K:=\min(p,\lfloor n/2\rfloor)$. The data are $(X,\yr)$ with
+$\yr=\alpha^*\one+X\vartheta^*+e$, where $e\sim\P_e:=\Normal_n(0,I_n)$ (unit Gaussian noise), with expectation $\E_e$, and
+$\Pi_{X,\vartheta^*,e}$ denotes the posterior of Section~\ref{sec:model} computed from these data, with the
+convention that it is the point mass at $\emptyset$ when $P^\perp_{\one}\yr=0$, a null event. By
+Lemma~\ref{lem:B-score}(e), $\alpha^*$ does not affect the model marginal.
+
+\begin{definition}[Conditions on a fixed design]\label{T1s:def-fd}
+Let $(X,\vartheta^*)$ be a fixed design. For constants $\mathsf B,\mathsf B'\ge0$, $c_D>0$ and an integer $m\ge0$:
+\begin{itemize}[leftmargin=6.2em,labelwidth=5.7em,labelsep=0.5em,align=left]
+  \item[(E; $\mathsf B$)] \emph{energy}: $\norm{\mu}^2\le n\mathsf B$;
+  \item[(C; $\mathsf B'$)] \emph{coefficient size}: $\norm{\vartheta^*}^2\le n\mathsf B'$;
+  \item[(ND; $c_D,m$)] \emph{no degeneracy on average}: for $1\le j\le\min(m,p-\sz)$,
+    \[
+      \binom{p-\sz}{j}^{-1}\sum_{J\subseteq\set p\setminus\Sz,\ \abs J=j}\Big(\frac{\mathsf D_{\Sz}}{\mathsf D_{\Sz\cup J}}\Big)^{1/2}
+      \le\{c_D(n+1)\}^{-j/2}.
+    \]
+\end{itemize}
+The \emph{size cutoff} of the fixed-design lemma is
+\begin{equation}\label{T1s:mn}
+  m_n(t):=\min\Big\{K,\ \sz+\Big\lceil\frac{\sz\log(2p)+\frac{\sz+2}2\log(n+1)+3t}{\log2}\Big\rceil\Big\}\qquad(t\in\R).
+\end{equation}
+\end{definition}
+
+\begin{lemma}[Ridge quadratic forms]\label{lem:B-aux-ridge}
+Let $X\in\R^{n\times p}$ have centred columns. For $T\subseteq\set p$ and $c>0$ put
+$\mathsf M^{(c)}_T:=X_T\{G_T+(c/n)(G_T+I)\}^{-1}X_T^\top$ ($\mathsf M^{(c)}_\emptyset=0$), and let $P_T$ be the
+orthogonal projection onto the column space of $X_T$ ($P_\emptyset=0$). Then $\mathsf M^{(1)}_T=\mathsf M_T$, and:
+\begin{enumerate}[label=(\alph*)]
+  \item for every $u\in\R^n$,
+    $u^\top(I-\mathsf M^{(c)}_T)u=\min_{\phi\in\R^T}\big\{\norm{u-X_T\phi}^2+(c/n)(\norm{X_T\phi}^2+\norm\phi^2)\big\}$;
+  \item $0\preceq\mathsf M^{(c)}_T\preceq P_T$; the range of $\mathsf M^{(c)}_T$ lies in the column space of $X_T$, which lies
+    in $\one^\perp$; $\mathsf M^{(c')}_T\preceq\mathsf M^{(c)}_T$ for $c\le c'$; and
+    $\mathsf M^{(c)}_T\preceq\mathsf M^{(c)}_{T'}$ for $T\subseteq T'$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+$G_T+(G_T+I)/n=H_T/n$, so $\mathsf M^{(1)}_T=\mathsf M_T$. (a) The function in braces is a quadratic in $\phi$ with Hessian
+$2\{G_T+(c/n)(G_T+I)\}\succ0$, minimiser $\hat\phi=\{G_T+(c/n)(G_T+I)\}^{-1}X_T^\top u$ and minimum
+$\norm u^2-u^\top X_T\hat\phi$. (b) By~(a), $u^\top(I-\mathsf M^{(c)}_T)u$ is at most $\norm u^2$ (take $\phi=0$) and at
+least $\min_\phi\norm{u-X_T\phi}^2=u^\top(I-P_T)u$. The function in braces is nondecreasing in $c$, and for $T\subseteq T'$
+a vector $\phi\in\R^T$ extended by zeros gives the same value for $T'$. By its definition, $\mathsf M^{(c)}_T$ has range in
+the column space of $X_T$, which lies in $\one^\perp$ because the columns are centred.
+\end{proof}
+
+\paragraph{Constants.} Fix an integer $\bar s\ge0$, $A\ge1$, $\mathsf B,\mathsf B'\ge0$ and $0<c_D\le1$. Put $\bar{\mathsf B}:=\mathsf B+\mathsf B'$, $b_-:=b_0/2$, $b_+:=3b_0(\mathsf B+1)$,
+$\bar a_n:=a_0+n/2$, $\mathsf c_A:=(4A+1)/(4A+2)$, and
+\begin{equation}\label{eq:B-aux-CX}
+\begin{gathered}
+  C_{X,1}:=3A+5,\qquad C_{X,2}:=2\bar s+1+\frac{\bar s(A+2)+5}{\log2},\qquad
+  C_{X,3}:=34\,C_{X,1}+3,\qquad C_{X,4}:=34(A+1)+2,\\
+  C_{X,5}:=\max\Big\{32\,C_{X,4},\ 8\,C_{X,3},\ 8\bar{\mathsf B},\ \frac{48}{\log2}\Big\},\qquad
+  C_{X,6}:=C_{X,3}+2\sqrt{2\,C_{X,4}C_{X,5}}+C_{X,5},\\
+  C_{X,7}:=2(2b_++C_{X,6}+11),\qquad C_X:=\max\{4(71+C_{X,3}+C_{X,5}),\ C_{X,7}\},\\
+  C_{X,8}:=4^{\bar s+1}(8A+4)^{\bar s/2}e^{3\bar{\mathsf B}/2},\qquad
+  M_X:=\max\{16,\ (A+1)\bar s,\ \log C_{X,8},\ 5+\bar{\mathsf B}\}.
+\end{gathered}
+\end{equation}
+For $n\ge3$ and $t>0$ put $\eta_1:=2\sqrt{t/(n-1)}+2t/(n-1)$, $\eta_2:=\eta_1+(C_{X,1}C_{X,2}+4)\,t\log n/(n-1)$ and,
+if $\eta_2<1$, $\mathsf u_{n,t}:=(n+2a_0)/\{(n-1)(1-\eta_2)\}$. Let $n_X$ be the least integer
+$\ge\max\{e^8,\,2\bar s,\,4(\bar{\mathsf B}+1)\}$ such that every $n\ge n_X$ satisfies
+\begin{equation}\label{eq:B-aux-nX}
+  n^{1/8}\ge e^{\bar s}(8A+4)^{1/2}c_D^{-1/2},\qquad \sqrt n\ge C_{X,7}^2,\qquad
+  \eta_2<1\ \text{ and }\ \mathsf u_{n,t}\le1+\frac1{8A+2}\ \text{ at }t=\sqrt n;
+\end{equation}
+it is finite because $\eta_2\to0$ at $t=\sqrt n$. $C_X$ and $M_X$ depend only on $(\bar s,A,\mathsf B,\mathsf B')$,
+and $n_X$ only on $(\bar s,A,\mathsf B,\mathsf B',c_D)$. Since $\eta_1$, $\eta_2$ and $\mathsf u_{n,t}$ increase
+with $t$, for $n\ge n_X$ and $1\le t\le\sqrt n$,
+\begin{equation}\label{eq:B-aux-sandwich}
+  \eta_1+\frac{4t}{n-1}\le\eta_2\le\frac1{11},\qquad \mathsf c_A\,\mathsf u_{n,t}\le1-\frac1{8A+4},\qquad
+  \sqrt{t/n}\le\frac1{C_{X,7}}\le\frac1{22},\qquad \frac{C_{X,5}\,t}{8n}\le1 ,
+\end{equation}
+because $(C_{X,1}C_{X,2}+4)\log n\ge4$; $1/(1-\eta_2)\le\mathsf u_{n,t}\le\frac{11}{10}$;
+$\mathsf c_A\{1+1/(8A+2)\}=(8A+3)/(8A+4)$; $t/n\le n^{-1/2}\le C_{X,7}^{-2}$; and $C_{X,7}\ge2C_{X,6}\ge2C_{X,5}\ge22$.
+
+\begin{lemma}[Fixed design with unit noise]\label{lem:B-aux-core}
+Let the constants be as above. Let $n\ge n_X$, let $(X,\vartheta^*)$ be a fixed design with $2\le p\le n^A$ and
+$\sz\le\bar s$ that satisfies \textup{(E; $\mathsf B$)}, \textup{(C; $\mathsf B'$)} and \textup{(ND; $c_D,m_n(t)$)}, where
+$M_X\log n\le t\le\sqrt n$. Put $j_t:=\lceil32t/\log n\rceil$, and let $\mathcal U_t$ be the set of the draws
+$(S,\vartheta_S,\sigma^2)$ with $\norm{X_S\vartheta_S-\mu}^2>C_Xt$, or $\abs{\sigma^2-1}>C_X\sqrt{t/n}$, or $\abs S>\sz+j_t$.
+Then, for the posterior $\Pi=\Pi_{X,\vartheta^*,e}$ of $(S,\vartheta_S,\sigma^2)$ on the response scale
+(Lemma~\ref{lem:B-score}(h)),
+\[
+  \P_e\big[\Pi(\mathcal U_t)>e^{-t/2}\big]\le2e^{-t/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Notation.} Write $m:=m_n(t)$, $P_S:=P_{X_S}$, $s_y^2:=\norm{\mathsf y}^2/(n-1)$ and
+\[
+  \mathsf e:=P^\perp_{\one}e,\qquad \mathsf y:=P^\perp_{\one}\yr=\mu+\mathsf e,\qquad \hat b:=b_0s_y^2,\qquad
+  \mathsf Q_S:=\mathsf y^\top(I-\mathsf M_S)\mathsf y,\qquad \mathsf d_S:=\mu^\top(I-\mathsf M_S)\mu .
+\]
+The design is standardised, so $y=\mathsf y/s_y$ and $\mathsf Q_S=s_y^2\SSq_S$ by Lemma~\ref{lem:B-score}(f). For every
+$S\subseteq\set p$ (not only $S\in\Om$) put $\mathsf q(S):=w(\abs S)\,\mathsf D_S^{-1/2}(2\hat b+\mathsf Q_S)^{-\bar a_n}$.
+As $n\ge2\bar s$ and $\sz\le p$, $\Sz\in\Om$. As $\varpi$ is proportional to $w$ and $2b_0+\SSq_S=(2\hat b+\mathsf Q_S)/s_y^2$,
+Lemma~\ref{lem:B-score}(a) gives $\Pi(S)\le\mathsf q(S)/\mathsf q(\Sz)$ for $S\in\Om$. The null event $\{\mathsf y=0\}$ is
+left out; off it, the posterior probabilities below are continuous functions of $e$, hence measurable. Note that
+$t\ge M_X\log n\ge\max\{16,\log n\}$ and $\log n\ge8$. All column spaces and $\mu$ lie in $\one^\perp$, so $\norm{P_Se}^2$,
+$e^\top\mathsf M^{(c)}_Se$ ($c>0$) and $e^\top(I-\mathsf M_S)\mu$ are unchanged when $e$ is replaced by $\mathsf e$.
+
+\emph{Step 1 (signal and noise).} Let $\Sz\subseteq S\subseteq\set p$. Then $X_S\vartheta^*_S=\mu$, and by (E) and~(C)
+the penalty $\mathsf z(\phi):=\norm{X_S\phi}^2+\norm\phi^2$ of Lemma~\ref{lem:B-aux-ridge}(a) satisfies
+$\mathsf z(\vartheta^*_S)=\norm\mu^2+\norm{\vartheta^*}^2\le n\bar{\mathsf B}$. In Lemma~\ref{lem:B-aux-ridge}(a) with
+$u=\mathsf y$ and $c=1$, substitute $\phi=\vartheta^*_S+\phi'$, so that $\mathsf y-X_S\phi=\mathsf e-X_S\phi'$. As $\mathsf z$
+is a squared norm, $\frac12\mathsf z(\phi')-\mathsf z(\vartheta^*_S)\le\mathsf z(\vartheta^*_S+\phi')\le2\mathsf z(\phi')+2\mathsf z(\vartheta^*_S)$.
+Hence, by Lemma~\ref{lem:B-aux-ridge}(a) again, and with $\phi=\vartheta^*_{\Sz}$ for the last bound,
+\[
+  \mathsf e^\top\big(I-\mathsf M^{(1/2)}_S\big)\mathsf e-\bar{\mathsf B}\ \le\ \mathsf Q_S\ \le\
+  \mathsf e^\top\big(I-\mathsf M^{(2)}_S\big)\mathsf e+2\bar{\mathsf B},\qquad
+  \mathsf Q_{\Sz}\le\norm{\mathsf e}^2+\bar{\mathsf B}.
+\]
+For $J\subseteq\set p\setminus\Sz$ put $\mathsf W_J:=\mathsf M^{(1/2)}_{\Sz\cup J}-\mathsf M^{(2)}_{\Sz}$. By
+Lemma~\ref{lem:B-aux-ridge}(b), $0\preceq\mathsf W_J\preceq P_{\Sz\cup J}$, so $\mathsf W_J$ has eigenvalues in $[0,1]$
+and rank at most $\sz+\abs J$; and, as $\mathsf M_{\Sz}\preceq\mathsf M_{\Sz\cup J}$,
+$0\le\mathsf Q_{\Sz}-\mathsf Q_{\Sz\cup J}\le e^\top\mathsf W_Je+3\bar{\mathsf B}$.
+
+\emph{Step 2 (the noise event).} Let $x_k:=k(\log p+1)+t+1$, and let $\mathcal G_t$ be the event on which
+\begin{itemize}[leftmargin=3.2em,labelwidth=2.6em,labelsep=0.5em,align=left]
+  \item[(G1)] $\abs{\norm{\mathsf e}^2-(n-1)}\le(n-1)\eta_1$;
+  \item[(G2)] $\norm{P_Te}^2\le C_{X,1}\abs T\log n+3t$ for every $T\subseteq\set p$ with $1\le\abs T\le\min\{p,m+\sz\}$;
+  \item[(G3)] $\abs{e^\top(I-\mathsf M_S)\mu}\le(2x_{\abs S}\,\mathsf d_S)^{1/2}$ for every $S\subseteq\set p$ with
+    $\abs S\le m$.
+\end{itemize}
+Then $\P_e(\mathcal G_t^c)\le4e^{-t}$. (G1): $\norm{\mathsf e}^2\sim\chi^2_{n-1}$, and Lemma~\ref{lem:B-aux-chi}(a) with
+$x=t$ bounds the failure probability by $2e^{-t}$. (G2): for $\abs T=k$, $\norm{P_Te}^2$ is chi-square with at most $k$
+degrees of freedom; by Lemma~\ref{lem:B-aux-chi}(a) with $x=k(\log p+1)+t$ it exceeds $2k+3x\le(3A+5)k\log n+3t$ with
+probability at most $e^{-x}$, and a union over the at most $p^k$ sets of size $k$ gives
+$e^{-t}\sum_{k\ge1}e^{-k}\le0.59\,e^{-t}$. (G3): $e^\top(I-\mathsf M_S)\mu$ is centred normal with variance
+$\norm{(I-\mathsf M_S)\mu}^2\le\mathsf d_S$, because $0\preceq I-\mathsf M_S\preceq I$, and a standard normal variable
+exceeds $\sqrt{2x}$ in absolute value with probability at most $2e^{-x}$; the union over sizes gives
+$2e^{-t-1}\sum_{k\ge0}e^{-k}\le1.17\,e^{-t}$.
+
+On $\mathcal G_t$ the following hold, by~\eqref{eq:B-aux-sandwich}.
+\begin{enumerate}[label=(2\alph*)]
+  \item $\norm{\mathsf e}^2\le\frac{12}{11}(n-1)$, $\frac12\le s_y^2\le3(\mathsf B+1)$, and hence $\mathsf y\ne0$ and
+    $b_-\le\hat b\le b_+$. Indeed, (G3) at $S=\emptyset$ gives
+    $2\abs{e^\top\mu}\le2\{2(t+1)\}^{1/2}\norm\mu\le2(t+1)+\norm\mu^2$, so
+    $\norm{\mathsf y}^2\ge\norm{\mathsf e}^2-2(t+1)\ge(n-1)\{1-\eta_1-4t/(n-1)\}$; and
+    $\norm{\mathsf y}^2\le2\norm\mu^2+2\norm{\mathsf e}^2\le2n\mathsf B+\frac{24}{11}(n-1)\le3(\mathsf B+1)(n-1)$.
+  \item For $J\subseteq\set p\setminus\Sz$ with $1\le\abs J\le\min\{m,p-\sz\}$ and $S=\Sz\cup J$:
+    $\mathsf Q_S\ge(n-1)(1-\eta_2)$, and hence $\bar a_n/\mathsf Q_S\le\mathsf u_{n,t}/2$. Indeed,
+    $\log(2p)\le\log2+A\log n$, $\log(n+1)\le2\log n$ and $\log n\le t$ give $\abs S\le m+\sz\le C_{X,2}\,t$; by Step~1,
+    Lemma~\ref{lem:B-aux-ridge}(b), (G1) and~(G2),
+    $\mathsf Q_S\ge\norm{\mathsf e}^2-\norm{P_Se}^2-\bar{\mathsf B}\ge(n-1)(1-\eta_1)-C_{X,1}C_{X,2}\,t\log n-3t-\bar{\mathsf B}$,
+    and $3t+\bar{\mathsf B}\le4t\le4t\log n$.
+  \item For $S\in\Om$ with $\abs S\le\sz+j_t$: $\abs S\le m$; $\abs S\log n\le34t$; $\norm{P_Se}^2\le C_{X,3}\,t$; and
+    $x_{\abs S}\le C_{X,4}\,t$. Indeed, $32/\log n\le3/\log2$ because $\log n\ge8$, so $\sz+j_t$ is at most the second
+    term of the minimum that defines $m$, and $\abs S\le K$. Next, $\abs S\log n\le(\sz+1)\log n+32t\le34t$, because
+    $(\bar s+1)\log n\le2t$. The last two bounds follow from (G2), $\log p\le A\log n$ and $1\le\log n\le t$.
+\end{enumerate}
+Let $\mathcal M_1:=\{S\in\Om:\abs S>m\}$, $\mathcal M_2:=\{S\in\Om:\sz+j_t<\abs S\le m\}$,
+$\mathcal M_3:=\{S\in\Om:\abs S\le\sz+j_t,\ \mathsf d_S>C_{X,5}\,t\}$ and
+$\mathcal M_4:=\{S\in\Om:\abs S\le\sz+j_t,\ \mathsf d_S\le C_{X,5}\,t\}$. By~(2c) these four sets cover $\Om$.
+
+\emph{Step 3 (models larger than $m$).} If $m=K$, then $\mathcal M_1=\emptyset$. Otherwise the definition of $m_n(t)$
+gives $2^{-m}\le2^{-\sz}(2p)^{-\sz}(n+1)^{-(\sz+2)/2}e^{-3t}$. Let
+$\mathsf f(u):=(2\pi)^{-(n-1)/2}\exp\{-\norm{u-\mu}^2/2\}$, the density of $\mathsf y$ on $\one^\perp$, and, with
+$\mathsf m_c$ and $\mathsf C_n(c)$ of Lemma~\ref{lem:B-aux-mix},
+\[
+  \mathsf H_t:=\sum_{S\in\mathcal M_1}w(\abs S)\,\frac{\mathsf m_{b_-}(S;\mathsf y)}{\mathsf f(\mathsf y)},\qquad
+  \mathcal H_1:=\{\mathsf H_t\le e^t2^{-m}\}.
+\]
+Each $\mathsf m_{b_-}(S;\cdot)$ is a probability density on $\one^\perp$, so $\E_e\mathsf H_t\le\sum_{k>m}\binom pkw(k)\le2^{-m}$
+by Lemma~\ref{lem:B-aux-tail}(a), and $\P_e(\mathcal H_1^c)\le e^{-t}$ by Markov's inequality. On $\mathcal G_t$, by~(2a),
+$\mathsf q(S)\le w(\abs S)\mathsf D_S^{-1/2}(2b_-+\mathsf Q_S)^{-\bar a_n}=w(\abs S)\,\mathsf m_{b_-}(S;\mathsf y)/\mathsf C_n(b_-)$
+for every $S$; by Step~1, (2a) and Lemma~\ref{lem:B-score}(b),
+$\mathsf q(\Sz)\ge w(\sz)(n+1)^{-\sz/2}(2\mathsf x)^{-\bar a_n}$ with $\mathsf x:=b_++(\norm{\mathsf e}^2+\bar{\mathsf B})/2$.
+As $\mathsf f(\mathsf y)=(2\pi)^{-(n-1)/2}e^{-\norm{\mathsf e}^2/2}$,
+\[
+  \Pi(\mathcal M_1)\le\frac{\sum_{S\in\mathcal M_1}\mathsf q(S)}{\mathsf q(\Sz)}
+  \le\frac{\Gamma(a_0+\frac12)}{b_-^{\,a_0+1/2}}\cdot\frac{\mathsf x^{\bar a_n}}{\Gamma(\bar a_n)}\,e^{-\norm{\mathsf e}^2/2}\cdot
+  \frac{(n+1)^{\sz/2}}{w(\sz)}\,\mathsf H_t .
+\]
+For $a>0$, $\Gamma(a+1)\ge\int_a^\infty u^ae^{-u}\,du\ge(a/e)^a$, so
+$\mathsf x^a/\Gamma(a)=a\,\mathsf x^a/\Gamma(a+1)\le a\,e^a(\mathsf x/a)^a\le a\,e^{\mathsf x}$, because $\log(\mathsf x/a)\le\mathsf x/a-1$;
+with $a=\bar a_n$ the factor $e^{\norm{\mathsf e}^2/2}$ cancels. On $\mathcal G_t\cap\mathcal H_1$, by
+Lemma~\ref{lem:B-aux-tail}(b) and the bound on $2^{-m}$, $(n+1)^{\sz/2}\mathsf H_t/w(\sz)\le2(n+1)^{-1}e^{-2t}$. As
+$\bar a_n\le n+1$,
+\[
+  \Pi(\mathcal M_1)\le c_\sharp\,e^{b_++\bar{\mathsf B}/2}\,e^{-2t}\le e^{-t},\qquad
+  c_\sharp:=2\,\Gamma(a_0+\tfrac12)\,b_-^{-(a_0+1/2)}<52\quad(a_0=b_0=0.01),
+\]
+because $t\ge5+\bar{\mathsf B}\ge\log52+b_++\bar{\mathsf B}/2$.
+
+\emph{Step 4 (models of size between $\sz+j_t$ and $m$).} Let
+\begin{gather*}
+  \mathsf Y_t:=\sum_{J\subseteq\set p\setminus\Sz:\ j_t<\abs J\le\min\{m,\,p-\sz\}}\frac{\mathsf q(\Sz\cup J)}{\mathsf q(\Sz)},\\
+  \mathsf A_n:=2^{\sz}(2p)^{\sz}(n+1)^{\sz/2},\qquad \mathcal H_2:=\{\mathsf A_n\mathsf Y_t\le e^{-t}\}.
+\end{gather*}
+For $S\in\mathcal M_2$ put $S^+:=S\cup\Sz$ and $J:=S\setminus\Sz$, so that $S^+=\Sz\cup J$ and
+$j_t<\abs S-\sz\le\abs J\le\min\{m,p-\sz\}$. By Lemmas~\ref{lem:B-aux-prior}(a), \ref{lem:B-aux-det}(b)
+and~\ref{lem:B-aux-ridge}(b) (the last gives $\mathsf Q_{S^+}\le\mathsf Q_S$),
+$\mathsf q(S)\le(2p)^{\sz}(n+1)^{\sz/2}\mathsf q(S^+)$ for every data set, and each $\Sz\cup J$ is $S^+$ for at most $2^{\sz}$
+sets $S$. Hence $\Pi(\mathcal M_2)\le\mathsf A_n\mathsf Y_t\le e^{-t}$ on $\mathcal H_2$. We show that
+$\P_e(\mathcal G_t\cap\mathcal H_2^c)\le C_{X,8}\,e^{-2t}\le e^{-t}$.
+Let $J$ be as in the sum, $j:=\abs J$ and $S:=\Sz\cup J$. On $\mathcal G_t$, by Step~1 and~(2b),
+\[
+  \Big(\frac{2\hat b+\mathsf Q_{\Sz}}{2\hat b+\mathsf Q_S}\Big)^{\bar a_n}
+  \le\exp\Big\{\bar a_n\,\frac{\mathsf Q_{\Sz}-\mathsf Q_S}{\mathsf Q_S}\Big\}
+  \le\exp\Big\{\frac{\mathsf u_{n,t}}2\big(e^\top\mathsf W_Je+3\bar{\mathsf B}\big)\Big\}.
+\]
+For a symmetric matrix $\mathsf W$ with eigenvalues $\lambda_i<1$, $\E_e\exp(e^\top\mathsf We/2)=\prod_i(1-\lambda_i)^{-1/2}$.
+By Step~1 and~\eqref{eq:B-aux-sandwich}, $\mathsf c_A\mathsf u_{n,t}\mathsf W_J$ has at most $\sz+j$ nonzero eigenvalues,
+all in $[0,1-1/(8A+4)]$, and $\mathsf c_A\mathsf u_{n,t}\le1$. So
+\[
+  \E_e\Big[\mathbf 1_{\mathcal G_t}\Big\{\frac{\mathsf q(S)}{\mathsf q(\Sz)}\Big\}^{\mathsf c_A}\Big]
+  \le\Big\{\frac{w(\sz+j)}{w(\sz)}\Big\}^{\mathsf c_A}\Big(\frac{\mathsf D_{\Sz}}{\mathsf D_S}\Big)^{\mathsf c_A/2}
+  e^{3\bar{\mathsf B}/2}\,(8A+4)^{(\sz+j)/2}.
+\]
+Sum over the $\binom{p-\sz}{j}$ sets $J$ of size $j$. By Jensen's inequality for the concave function
+$x\mapsto x^{\mathsf c_A}$ and (ND; $c_D,m$), the sum of $(\mathsf D_{\Sz}/\mathsf D_S)^{\mathsf c_A/2}$ is at most
+$\binom{p-\sz}{j}\{c_D(n+1)\}^{-\mathsf c_Aj/2}$. By Lemma~\ref{lem:B-aux-tail}(c) and $p\le n^A$,
+\[
+  \binom{p-\sz}{j}\Big\{\frac{w(\sz+j)}{w(\sz)}\Big\}^{\mathsf c_A}
+  =\binom{p-\sz}{j}^{1-\mathsf c_A}\Big\{\binom{p-\sz}{j}\frac{w(\sz+j)}{w(\sz)}\Big\}^{\mathsf c_A}
+  \le2\,n^{A(1-\mathsf c_A)j}(j+1)^{\sz}.
+\]
+As $c_D\le1$ and $A(1-\mathsf c_A)-\mathsf c_A/2=-\frac14$, the sum over the sets of size $j$ is at most
+$2e^{3\bar{\mathsf B}/2}(8A+4)^{\sz/2}(j+1)^{\sz}\mathsf v_n^{\,j}$, where
+$\mathsf v_n:=(8A+4)^{1/2}c_D^{-1/2}n^{-1/4}\le e^{-\bar s}n^{-1/8}$ by~\eqref{eq:B-aux-nX}. Now $(j+1)^{\sz}\le e^{\bar sj}$ and
+$n^{-1/8}\le\frac12$, so $\sum_{j>j_t}(j+1)^{\sz}\mathsf v_n^{\,j}\le2n^{-(j_t+1)/8}\le2e^{-4t}$. As
+$(\sum_ia_i)^{\mathsf c_A}\le\sum_ia_i^{\mathsf c_A}$ for $a_i\ge0$,
+$\E_e[\mathbf 1_{\mathcal G_t}\mathsf Y_t^{\mathsf c_A}]\le4e^{3\bar{\mathsf B}/2}(8A+4)^{\bar s/2}e^{-4t}$. Finally
+$1\le\mathsf A_n\le4^{\sz}n^{(A+1)\sz}\le4^{\bar s}e^t$, because $t\ge(A+1)\bar s\log n$; so, by Markov's inequality,
+\[
+  \P_e(\mathcal G_t\cap\mathcal H_2^c)\le(\mathsf A_ne^t)^{\mathsf c_A}\,\E_e[\mathbf 1_{\mathcal G_t}\mathsf Y_t^{\mathsf c_A}]
+  \le4^{\bar s}e^{2t}\cdot4e^{3\bar{\mathsf B}/2}(8A+4)^{\bar s/2}e^{-4t}=C_{X,8}\,e^{-2t},
+\]
+and $C_{X,8}e^{-2t}\le e^{-t}$ because $t\ge\log C_{X,8}$.
+
+\emph{Step 5 (small models that lose signal).} Let $S\in\mathcal M_3$, and expand
+$\mathsf Q_S=\mathsf d_S+2e^\top(I-\mathsf M_S)\mu+\mathsf e^\top(I-\mathsf M_S)\mathsf e$. On $\mathcal G_t$, by
+Lemma~\ref{lem:B-aux-ridge}(b), (G3), (2c), $\mathsf Q_{\Sz}\le\norm{\mathsf e}^2+\bar{\mathsf B}$ (Step~1),
+$\mathsf d_S>C_{X,5}\,t\ge C_{X,5}$ and the definition of $C_{X,5}$,
+\[
+  \mathsf Q_S-\mathsf Q_{\Sz}\ge\mathsf d_S-2(2C_{X,4}\,t\,\mathsf d_S)^{1/2}-C_{X,3}\,t-\bar{\mathsf B}\ge\mathsf d_S\Big\{1-2\Big(\frac{2C_{X,4}}{C_{X,5}}\Big)^{1/2}-\frac{C_{X,3}}{C_{X,5}}-\frac{\bar{\mathsf B}}{C_{X,5}}\Big\}
+  \ge\frac{\mathsf d_S}4>\frac{C_{X,5}\,t}4 .
+\]
+By~(2a) and $n\ge4(\bar{\mathsf B}+1)$, $2\hat b+\mathsf Q_{\Sz}\le2b_++\bar{\mathsf B}+\frac{12}{11}(n-1)\le2n$. As
+$\log(1+x)\ge x\log2$ for $0\le x\le1$, \eqref{eq:B-aux-sandwich} and $\bar a_n\ge n/2$ give
+\[
+  \Big(\frac{2\hat b+\mathsf Q_{\Sz}}{2\hat b+\mathsf Q_S}\Big)^{\bar a_n}\le\Big(1+\frac{C_{X,5}\,t}{8n}\Big)^{-\bar a_n}
+  \le\exp\Big\{-\frac{(\log2)\,C_{X,5}\,t}{16}\Big\}\le e^{-3t}.
+\]
+Also $\mathsf D_{\Sz}/\mathsf D_S\le(n+1)^{\sz}$ by Lemma~\ref{lem:B-score}(b). So, by Lemma~\ref{lem:B-aux-tail}(a), (b),
+on $\mathcal G_t$,
+\[
+  \Pi(\mathcal M_3)\le\sum_{S\in\mathcal M_3}\frac{w(\abs S)}{w(\sz)}(n+1)^{\sz/2}e^{-3t}\le4(2p)^{\sz}(n+1)^{\sz/2}e^{-3t}
+  \le4\cdot2^{\bar s}e^{-2t}\le e^{-t},
+\]
+because $(2p)^{\sz}(n+1)^{\sz/2}\le2^{\bar s}n^{(A+1)\bar s}\le2^{\bar s}e^t$ and $4\cdot2^{\bar s}\le C_{X,8}\le e^t$.
+
+\emph{Step 6 (the remaining models).} Let $S\in\mathcal M_4$; we work on $\mathcal G_t$. By
+Lemma~\ref{lem:B-score}(h), given $S$,
+\[
+  \sigma^2\sim\IG\big(\bar a_n,\ \hat b+\mathsf Q_S/2\big),\qquad
+  X_S\vartheta_S\mid\sigma^2\sim\Normal_n\big(\mathsf M_S\mathsf y,\ \sigma^2\mathsf M_S\big)
+  \qquad(X_\emptyset\vartheta_\emptyset:=0).
+\]
+\emph{Centre.} $\mathsf M_S\mathsf y-\mu=\mathsf M_Se-(I-\mathsf M_S)\mu$, with $\norm{\mathsf M_Se}\le\norm{P_Se}$ and
+$\norm{(I-\mathsf M_S)\mu}^2\le\mathsf d_S$ by Lemma~\ref{lem:B-aux-ridge}(b); by~(2c),
+$\norm{\mathsf M_S\mathsf y-\mu}^2\le2(C_{X,3}+C_{X,5})\,t$.
+
+\emph{Scale.} By the expansion of $\mathsf Q_S$ in Step~5, (G3) and~(2c),
+$\abs{\mathsf Q_S-\norm{\mathsf e}^2}\le\mathsf d_S+2(2C_{X,4}\,t\,\mathsf d_S)^{1/2}+\norm{P_Se}^2\le C_{X,6}\,t$. With (G1),
+(2a) and $1\le t\le n$,
+$\abs{2\hat b+\mathsf Q_S-n}\le2b_++1+C_{X,6}\,t+2\sqrt{(n-1)t}+2t\le(2b_++C_{X,6}+5)\sqrt{nt}$.
+
+\emph{Variance.} Given $S$, $\sigma^2=(\hat b+\mathsf Q_S/2)/\mathsf G$ with $\mathsf G=\mathsf G_1+\mathsf G_2$, where
+$2\mathsf G_1\sim\chi^2_n$ and $\mathsf G_2\ge0$ is an independent gamma variable with shape $a_0\le1$ and unit rate,
+stochastically smaller than a unit exponential variable. By Lemma~\ref{lem:B-aux-chi}(a), with conditional
+probability at least $1-3e^{-t}$, $n-2\sqrt{nt}\le2\mathsf G\le n+2\sqrt{nt}+4t$, so
+$\abs{2\mathsf G/n-1}\le6\sqrt{t/n}\le\frac12$ by~\eqref{eq:B-aux-sandwich}. Then
+\[
+  \abs{\sigma^2-1}=\frac{\abs{(2\hat b+\mathsf Q_S-n)-(2\mathsf G-n)}}{2\mathsf G}\le2(2b_++C_{X,6}+11)\sqrt{t/n}
+  =C_{X,7}\sqrt{t/n}\le1 ,
+\]
+and in particular $\sigma^2\le2$.
+
+\emph{Coefficients.} Given $(S,\sigma^2)$, $\norm{X_S\vartheta_S-\mathsf M_S\mathsf y}^2/\sigma^2$ has the law of
+$e'^\top\mathsf M_Se'\le\norm{P_Se'}^2$ with $e'\sim\Normal_n(0,I_n)$. So, by Lemma~\ref{lem:B-aux-chi}(a) and~(2c), with
+conditional probability at least $1-e^{-t}$ it is at most $2\abs S+3t\le71t$.
+
+On the intersection of the last two events,
+$\norm{X_S\vartheta_S-\mu}^2\le2\cdot2\cdot71t+4(C_{X,3}+C_{X,5})\,t\le C_Xt$ and
+$\abs{\sigma^2-1}\le C_X\sqrt{t/n}$. Hence, on $\mathcal G_t$, for every $S\in\mathcal M_4$,
+\[
+  \Pi\big\{\norm{X_S\vartheta_S-\mu}^2>C_Xt\ \text{ or }\ \abs{\sigma^2-1}>C_X\sqrt{t/n}\ \big|\ S\big\}\le4e^{-t}.
+\]
+
+\emph{Step 7 (conclusion).} On $\mathcal G_t\cap\mathcal H_1\cap\mathcal H_2$, Steps~3--6 give
+$\Pi(\mathcal U_t)\le\Pi(\mathcal M_1)+\Pi(\mathcal M_2)+\Pi(\mathcal M_3)+4e^{-t}\le7e^{-t}\le e^{-t/2}$, because
+$t\ge16$. By Steps~2--4,
+$\P_e\{(\mathcal G_t\cap\mathcal H_1\cap\mathcal H_2)^c\}\le\P_e(\mathcal G_t^c)+\P_e(\mathcal H_1^c)+\P_e(\mathcal G_t\cap\mathcal H_2^c)
+\le6e^{-t}\le2e^{-t/2}$.
+\end{proof}

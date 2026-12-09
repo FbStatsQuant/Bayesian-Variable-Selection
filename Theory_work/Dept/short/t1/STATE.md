@@ -89,6 +89,32 @@ Team context: `TEAM_BRIEF.md` (§8 = HQ orders of 2026-12-08).
   unit, but its reading is not counted as the gating check.
 - **Controller:** NC (Neon, thread ...65bdfc1e...) runs mechanical checks on each unit (build, labels, lettering,
   numbers, rule phrases, notes completeness, cross-unit consistency, JOINT_CELL §9) and writes `tex/CONTROL_REPORT.md`.
+- **STATUS at 23:20 CST:**
+  - **Units written (in `tex/`, each with notes):** `T1_core` 329 -> 301 lines (W1); `T1_contraction` + `T1_alt_E2`
+    167 -> 138 (W2); `T1_design` 388 -> 327 (W3); `T1_scale_hell` 164 -> 137 (W4); `T1_thm1` 685 -> 278 (F2, first
+    delivery; F2 is tightening it and fixing the centre of the bad set to the population size; it stays in A1's notation).
+    The writers stopped above the plan's targets where further cuts would touch a statement, a constant or a letter.
+  - **Misspecification branch REMOVED:** commit `a3d846e9` on `dept/theory-a1-short` (pushed; tag
+    `pre-cut-misspec-branch` on 586524ea). 771 tex lines out, 26 in; paper 243 -> 231 pages; 0 undefined references.
+    Report `D4_REMOVAL_REPORT.md` in that commit. SHA sent to the manager; T2 told to rebase. NOT yet merged into
+    `dept/theory-t1-short` (merge after the checks, so source line numbers stay stable for the checker).
+  - **NOTATION, FINAL (HQ's conditional approval, condition confirmed by the Cor 2G team via the manager): the working
+    proofs' notation** (that of `A1_thm1.tex` / `A2_thm2.tex` / THM1.md). Names that must survive or be aliased: the
+    events E_0, E_1, E_2(q), E+_des(q); g_0, c_D, M_E, M_C; (DG); p_ret. Send the manager the dictionary when fixed.
+    Process: the four §A.1-notation units are gate-checked against their sources as written (F3), then transliterated
+    into `tex_wp/` by TR1 (binding dictionary `SYMBOLS_FINAL.md`, then core + contraction) and TR2 (design +
+    scale/Hellinger); the transliteration is checked by F2 (wrote none of those units). `T1_thm1` is already in the
+    final notation and is copied to `tex_wp/` when final. CP-B ships both sets with their check status.
+  - **Checks running:** F3 (Part A: the tex core on its merits; Part C: the removal's twins and redirects; Part B: the
+    units, order core, contraction, design, scale/Hellinger, then thm1) -> `CHECK_F3.md`. NC (Neon controller; first
+    launch failed to open a provider session, relaunched) -> `tex/CONTROL_REPORT.md`. W5 (redirects, removed/merged
+    list, dictionary draft, moved unit) still running.
+  - **Lean:** handoff note v0.9 sent to the Lean Dept (`LEAN_HANDOFF.md`), with requests: re-run `check.sh` final mode,
+    Lean's exact constants, sizing of O1a, cleanup choices.
+  - **Honest length outlook (to be measured at CP-B):** about 31 pp (printed proof, explicit closure) -> about 22–23 pp
+    tonight, about 20–21 pp after the one-copy merge (D5); the CP-A estimate was 16.5 (15 with D5). The gap comes from
+    the proof of Theorem 1 carrying all of the old exceptional-set lemma, statements kept at full generality for
+    Cor 2G, constants kept without absorbing, the transfer lemma kept, and twins not yet merged.
 - **After the writers report:** (1) lead reads each unit; (2) the non-author Fable (F3, thread ...8e22a959..., Claude
   Work) checks every unit against the frozen text and K5–K11 on their merits; (3) Astra reviews correctness and
   clarity; (4) compile all units with `tex/measure.py`, measure pages; (5) `THM1_SHORT.md`: statement verbatim,

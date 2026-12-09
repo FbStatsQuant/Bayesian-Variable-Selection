@@ -1,0 +1,95 @@
+% T1_moved_to_appB.tex -- MOVED VERBATIM from Manuscript/jrssb_draft/appendix/A1_thm1.tex l.456--547 (A1:sec:slack: values of the constants, A1:lem:super, A1:prop:S with proof, closing sentence l.546); no word changed.
+% HQ ruled (CP-A, D3) that it leaves Section A.2 and moves to Appendix B, next to prop:B-A5 (B_assumptions.tex l.88); the qualifier $s\ge1$ of A1:prop:S is kept. It supports B2_result_remarks.tex l.21--23 (remark 4 on Theorem 1: $C_1\ge2c_H$).
+% Labels unchanged (A1:sec:slack, A1:lem:super, A1:prop:S). Open pointers inside it: A1:lem:dep (l.462 of the source) and A1:eq:consts (l.461) must be redirected at assembly; see short/t1/REDIRECTS.md, section 'The moved unit'.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{The constants, and a slack of order $M$ that cannot be avoided}\label{A1:sec:slack}
+
+This section and the next prove commentary that accompanies Theorem~\ref{thm:dist}; nothing in the proof above depends on them.
+
+\paragraph{The values of the constants.} By~\eqref{A1:eq:consts}, $C_1=33/C_\star^2$ and $c_H=1/(4C_\star^2)$, so
+$C_1=132\,c_H$, and $C_1\le33$ because $C_\star\ge1$. By Lemma~\ref{A1:lem:dep} it depends on $(s,A,c_\psi,\bar\kappa)$ only
+(in Corollary~\ref{cor:many}(i), with $s_\Cc$ for $s$). $M_{0\star}\ge16$ gives $M_0\ge16C_\star^2$, so
+$C_1M\ge C_1M_0\ge33\cdot16=528$ and $c_HM\ge c_HM_0\ge4$ at every admissible level. These are proof constants and are not
+sharp; what the size clause says is that the excess over the true size is bounded by a number that does not grow with $n$
+or $p$.
+
+\begin{lemma}[Mass of the supersets of a model]\label{A1:lem:super}
+Take a data set with a defined posterior and no predictor dropped ($\pret=p$). Let $S_\circ\subseteq[p]$ with
+$\abs{S_\circ}=k_\circ$, and $j\ge1$ with $k_\circ+j\le K=\min(p,\lfloor n/2\rfloor)$ and $p\ge2k_\circ+2j-3$. Then
+\[
+  \Pi\big(\abs S\ge k_\circ+j\mid D_n\big)\ \ge\ 3^{-j}\,(n+1)^{-j/2}\ \Pi(S_\circ\mid D_n).
+\]
+\end{lemma}
+\begin{proof}
+Notation of Lemma~\ref{lem:B-score}: $\Omega$ is the set of models, $w(k)$ the prior weight of a model of size $k$, $D_S$ the
+determinant factor, $Q_S$ the ridge residual (written $\mathsf D_S$, $\varpi$, $\SSq_S$ there), $\nu=a_0+n/2$. $S_\circ\in\Omega$,
+and for every $J\subseteq[p]\setminus S_\circ$ with $\abs J=j$, $T:=S_\circ\cup J\in\Omega$ (no column is dropped and
+$\abs T\le K$). By Lemma~\ref{lem:B-score}(a),
+\[
+  \frac{\Pi(T\mid D_n)}{\Pi(S_\circ\mid D_n)}=\frac{w(k_\circ+j)}{w(k_\circ)}\Big(\frac{D_{S_\circ}}{D_T}\Big)^{1/2}
+  \Big(\frac{2b_0+Q_{S_\circ}}{2b_0+Q_T}\Big)^{\nu}\ \ge\ \frac{w(k_\circ+j)}{w(k_\circ)}\,(n+1)^{-j/2},
+\]
+because $D_T/D_{S_\circ}\le(n+1)^{j}$ (Lemma~\ref{lem:B-aux-det}(b)) and $Q_T\le Q_{S_\circ}$ (Lemma~\ref{lem:B-score}(c)). The
+$\binom{p-k_\circ}j$ models $T$ are distinct and have size $k_\circ+j$. By the ratio $w(k+1)/w(k)=(k+1)/(2p-1-k)$, valid
+for $k\le p-1$ (proof of Lemma~\ref{lem:B-aux-prior}),
+\[
+  \binom{p-k_\circ}j\frac{w(k_\circ+j)}{w(k_\circ)}=\prod_{i=0}^{j-1}\frac{p-k_\circ-i}{i+1}\cdot\frac{k_\circ+i+1}{2p-1-k_\circ-i}
+  \ \ge\ \prod_{i=0}^{j-1}\frac{p-k_\circ-i}{2p-1-k_\circ-i}\ \ge\ 3^{-j}.
+\]
+The first inequality uses $(k_\circ+i+1)/(i+1)\ge1$. The second: $3(p-k_\circ-i)\ge2p-1-k_\circ-i$ iff $p\ge2k_\circ+2i-1$, which
+holds for $i\le j-1$ because $p\ge2k_\circ+2j-3$; and every numerator is at least $1$ because $k_\circ+j\le p$. Summing
+over $J$ gives the claim.
+\end{proof}
+
+\begin{proposition}[A slack of order $M$ is necessary]\label{A1:prop:S}
+Fix $s\ge1$, $A\ge1$, $L\ge1$, $c_\psi>0$, $\bar\kappa>0$. Let $c_H>0$, $M_0\ge1$ and $C_1>0$ be numbers such that
+display~\eqref{eq:thm1} holds, for every fixed $M\ge M_0$ and all large $n$, for every sequence of laws that satisfies A1--A6
+with these constants. Then $C_1\ge2c_H$. More precisely, there is one sequence of laws, satisfying A1--A6 and the hypotheses of
+Theorem~\ref{thm:select}(b), with $p\to\infty$, such that for every $M\ge M_0$ with $\lfloor C_1M\rfloor+1<2c_HM$,
+\[
+  \Ps\Big[\Pi\big\{\abs S>s_0+C_1M\mid D_n\big\}>n^{-c_HM}\Big]\longrightarrow1 .
+\]
+In particular, if $C_1<2c_H$, then for every $M>\max\{M_0,1/(2c_H-C_1)\}$ display~\eqref{eq:thm1} fails on this sequence for all
+large $n$; and with ``$\abs S>s_0$'' in place of the size clause the display fails at every level with $c_HM>\tfrac12$.
+\end{proposition}
+\begin{proof}
+\emph{The sequence.} $p=n$; $x\sim\Normal_p(0,I_p)$; $\alpha^*=0$, $\sigs=1$, $\bstar=b\,e_1$ with
+$b:=\min\{1,\sqrt{\bar\kappa}\}$. Then: A1 holds; $s_0=1\le s$ (A2); $2\le p\le n^A$ for $n\ge2$ (A3); $w^\top\zeta\sim\Normal(0,\norm w^2)$,
+so the inequality of A4 holds with equality for $L=1$, hence for the given $L\ge1$, for every $w$ and every $n$;
+$\Corr(x_T)=I$, so $n\lmin=n\ge c_\psi$ for $n\ge c_\psi$ (A5); $\Var(x^\top\bstar)=b^2\le\bar\kappa$ (A6). Also A7$'$(a)
+holds with $\varphi=1$, and $b_{\min}=b$ is a fixed positive number. So Corollary~\ref{cor:fixed} applies (through the
+expectation bound of Theorem~\ref{thm:select}(b)): there are $C_E$ and $n_E'$ with
+\[
+  \Es\{1-\Pi(S_0\mid D_n)\}\le C_E\,r_n\qquad\text{for all }n\ge n_E',
+\]
+the loss being $1$ on data sets with no defined posterior. By Markov's inequality the event
+$\mathcal A_n:=\{\text{the posterior is defined and }\Pi(S_0\mid D_n)\ge\tfrac12\}$ has $\Ps(\mathcal A_n^c)\le2C_Er_n\to0$.
+Almost surely no column is constant in the sample (each is a sample of $n\ge2$ independent normal variables), so $\pret=p$.
+
+\emph{The bound.} Fix $M\ge M_0$ and put $j:=\lfloor C_1M\rfloor+1\ge1$. Since $\abs S$ is an integer,
+$\{\abs S>s_0+C_1M\}=\{\abs S\ge s_0+j\}$. For $n\ge2j+2$: $s_0+j=1+j\le\lfloor n/2\rfloor=K$ and $p=n\ge2+2j-3$. So
+Lemma~\ref{A1:lem:super} (with $S_\circ=S_0$) gives, on $\mathcal A_n$ and almost surely,
+\[
+  \Pi\big(\abs S>s_0+C_1M\mid D_n\big)\ \ge\ \tfrac12\,3^{-j}\,(n+1)^{-j/2}.
+\]
+If $j<2c_HM$, put $\eta:=c_HM-j/2>0$. Then
+$n^{c_HM}\cdot\tfrac12\,3^{-j}(n+1)^{-j/2}=\tfrac12\,3^{-j}\big(\tfrac n{n+1}\big)^{j/2}n^{\eta}\to\infty$, so for all large $n$
+the right side exceeds $n^{-c_HM}$. Hence for all large $n$
+\[
+  \Ps\Big[\Pi\big\{\abs S>s_0+C_1M\mid D_n\big\}>n^{-c_HM}\Big]\ \ge\ \Ps(\mathcal A_n)\ \longrightarrow1 .
+\]
+This is the displayed limit. The event of display~\eqref{eq:thm1} contains the size event, so the left side of~\eqref{eq:thm1}
+also tends to one, while its right side $n^{-c_HM}$ tends to zero: \eqref{eq:thm1} fails for all large $n$ at this level.
+
+\emph{The constant.} If~\eqref{eq:thm1} holds on this sequence at every fixed $M\ge M_0$ for all large $n$, then by the last
+paragraph $\lfloor C_1M\rfloor+1\ge2c_HM$ for every $M\ge M_0$. So $C_1M+1\ge2c_HM$, that is $C_1\ge2c_H-1/M$, for every
+$M\ge M_0$; letting $M\to\infty$, $C_1\ge2c_H$.
+
+\emph{The two consequences.} (i) If $C_1<2c_H$, then for every $M>\max\{M_0,1/(2c_H-C_1)\}$ we have
+$\lfloor C_1M\rfloor+1\le C_1M+1<2c_HM$, so on the sequence above~\eqref{eq:thm1} fails for every large enough level and all
+large $n$. (ii) With ``$\abs S>s_0$'' in place of the size clause, $j=1$, and the argument gives failure at every level with
+$c_HM>\tfrac12$.
+\end{proof}
+
+The constants of the proof have $C_1/c_H=132$; the necessary ratio is $2$; the sharp value is not known.
+

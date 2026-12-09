@@ -1,0 +1,31 @@
+% T1_alt_E2.tex -- ALTERNATE pointwise paragraph (option O1a of CPA_PLAN.md s.11; uncounted hedge, owner decides).
+% It replaces the paragraph "The pointwise bound." in the proof of prop:B-contract (T1_contraction.tex) and uses the
+% design event E_des(q_n(M)) = E_1 cap E_2(q_n(M)) of prop:B-conc instead of lem:B-aux-transfer. If adopted, ALSO:
+%  (1) prop:B-contract is no longer distribution-free: it gains Assumption A2 (sz <= s), A4 at the window of
+%      q_n(M), a level M >= M_ct with the range M_ct log n <= t <= min{sqrt n, M log n}, and its constants and onset
+%      may then depend on (s, L, M) through prop:B-conc(c),(d);
+%  (2) the event E^tr_t := E^tr(d_tr, e^{-t}) is replaced by E_des(q_n(M)) (Theorem 1 already works on the smaller
+%      E^+_des(q_n(M))), and the bound P*{(E^tr_t)^c} <= e^{-t} by P{E_des(q_n(M))^c} <= 4p e^{-c_1 n/L^4}+e^{-c_2 n/L^4}
+%      (prop:B-conc(a),(c),(d)); the remainder of eq:B-contract, "3e^{-c_ct t}", becomes
+%      "2e^{-t}+2e^{-t/2}+P{E_des(q_n(M))^c}", and the second item of the four-event list changes accordingly;
+%  (3) d_tr, eta_n^2, lem:B-aux-transfer and its two citations leave the proof; C_T stays in C_ct as slack (O1a);
+%  (4) the proof of Theorem 1, which consumes the four events, counts E_des^c once (inside its E^+_des bound)
+%      instead of E^tr_t, and must check t <= M log n where it applies the proposition.
+\emph{The pointwise bound.} On the good event
+$\mathcal E^{\rm if}_t\cap\mathcal E_{\rm des}(q_n(M))\cap\mathcal E^{\rm int}_t\cap\mathcal E^{\rm post}_t$ take a draw
+$(S,\vartheta_S,\sigma^2)\notin\mathcal U_t$, so $\abs S\le r+j_t$. Apply Lemma~\ref{lem:B-hell}(a) with $f^\dagger=f^*$, that
+is, $\mu^\dagger(x)=\alpha^*+x^\top\bstar$ and $\sigma_\dagger^2=1$: here $\Delta(x)=a+u^\top x$ with $a:=\hat\alpha-\alpha^*$ and
+$u:=\beta(\vartheta)-\bstar$, and $d_H^2(f,f^*)\le(\sigma^2-1)^2+\E_x\min\{1,\Delta(x)^2/4\}$. On $\mathcal E_1$ every column is
+retained, since $d_j^2\ge\Var(x_j)/2>0$; so $r=\sz$, and $\abs S\le m_n(t)$ by step~(2c) of the proof of
+Lemma~\ref{lem:B-aux-core}, as $S\in\Om$. For $t\le M\log n$, Assumption~A2 and Proposition~\ref{prop:B-conc}(g) give
+$\abs{\supp u}\le\min\{p,\sz+\abs S\}\le\min\{p,s+m_n(M\log n)\}\le\min\{p,\lceil C_qM\log n\rceil\}=q_n(M)$. Put
+$a':=a+u^\top\E x$ and $w_j:=u_j\sd(x_j)$, so that $\Delta(x)=a'+w^\top\zeta$ with $\supp w=\supp u$. By Assumption~A4 every
+$\Var(x_j)$ is positive and finite, so $\E\zeta=0$ and $\E_x\Delta(x)^2=a'^2+\Var(w^\top\zeta)$, which on
+$\mathcal E_2(q_n(M))$ is at most $\frac2n\sum_i(a'+w^\top\zeta_i)^2=\frac2n\sum_i\Delta(x_i)^2$. With $\min\{1,z\}\le z$ and
+Lemma~\ref{lem:B-hell}(b),
+\[
+  \E_x\min\Big\{1,\frac{\Delta(x)^2}4\Big\}\le\frac{\E_x\Delta(x)^2}4\le\frac1{2n}\sum_{i=1}^n\Delta(x_i)^2
+  =\frac{\bar\varepsilon^2}2+\frac{\norm{X_S\vartheta_S-\mu}^2}{2n}.
+\]
+Hence $d_H^2(f,f^*)\le(\sigma^2-1)^2+\bar\varepsilon^2/2+\norm{X_S\vartheta_S-\mu}^2/(2n)+C_Tt/n$: the conclusion of the
+paragraph it replaces, with $\eta_n^2(d_{\rm tr},e^{-t})$ replaced by $0\le C_Tt/n$ (the term $C_T$ stays in $C_{\rm ct}$ as slack).
