@@ -29,6 +29,11 @@ The assumptions do NOT change, and it must be the **SAME mathematical proof, onl
   tangent). Astra and HQ check it at CP-B.
 Every audit item carries a class: SAME-PROOF (which of the five kinds) / CITATION-EXACT / ROUTE-CHANGE (owner option).
 
+## SCOPE (owner direction via the manager, 2026-12-08)
+Team T2's scope is **Thm 2 + Cor 1 only**. Savings spotted in Thm 3, the Corollaries, Thm 4 or Thm 5 (for example
+through shared §A.1 tools) are NOT acted on and NOT developed: put them in a section headed "LATER" of your output file,
+one line each, with location and estimated saving. The lead collects them in `LATER.md`.
+
 ## Hard rules
 1. **Frozen:** the statement of Thm 2 / Cor 1, assumptions A1–A7′, and the constants $j_0$, $C_*$, $c_0$,
    $C_{\rm sel}$, $C_q$ (THM2.md §1–§2). A route that needs a stronger assumption, a weaker conclusion or worse

@@ -31,6 +31,7 @@ O4 `93469327-5501-48ab-b326-282d3484699e` · O5 `77787aa5-740c-44ab-ab86-d1f4ae9
 2. Critical-path method: path graph; ON-PATH / later-only / OFF-PATH; cut off-path; rebuild along the path. CP-A shows the graph, pages on/off path, what is cut, §A.1 before/after per subsection, and the §A.3 target.
 3. One extra Fable on Claude Work authorised (launched: F3). No agent above HIGH on any provider. Team size is the lead's call; ramp in waves, never one burst.
 4. **OWNER RULE (overrides anything earlier, incl. HQ's own suggestions):** same assumptions, SAME mathematical proof, only shorter. Fixed: strategy, skeleton, key ideas, main lemmas in the same role. Allowed: cut tangents, remove duplicated steps/estimates, inline single-use lemmas, compress bookkeeping, tighten writing. Withdrawn: rival routes, different good event/decomposition, different union-bound order, new replacement proofs. Citations only where a published result states exactly a step the proof already does (list at CP-A). Route changes: owner options at CP-A only, not carried out. Old ↔ new correspondence table for every main step (checked by Astra and HQ at CP-B). Full text in `TEAM_RULES.md`.
+5. **Scope (owner direction via the manager):** T2's scope stays Thm 2 + Cor 1 only. Savings spotted in Thm 3, the Cors, Thm 4 or Thm 5 are not acted on; they go in `LATER.md` (location, estimated saving), which is included in CP-A and CP-B.
 
 ## Compute rules in force
 - Lean builds only through the Lean Dept (NOTS: Slurm, commons, max 2 jobs / 32 cores across both teams; BRIEF §3.6).
@@ -51,3 +52,5 @@ O4 `93469327-5501-48ab-b326-282d3484699e` · O5 `77787aa5-740c-44ab-ab86-d1f4ae9
 - 2026-12-08: manager relayed the owner's Owls order (see Compute rules in force). Nothing else changes.
 - 2026-12-08: OWNER RULE received from HQ (directive 4). F2, F3, N2, O3 steered: deliverables re-sorted into same-proof shortenings / exact citations / route changes (owner options). Lead notes L1 (Stirling step in Lemma C.2), L1.4 (scale event merged into the good event) and L2 ((G2) dropped) reclassified as owner options; `TARGET_MAP.md` §3 targets are withdrawn until the same-proof audits land.
 - 2026-12-08: manager relayed the Lean Dept's binding Owls rules (Compute rules in force). No Owls builds until `owls_build.sh` is announced ready.
+- 2026-12-08: N1 (cross-theorem duplicates) delivered `audit/N1_cross.md` (not yet line-checked by the lead).
+- 2026-12-08: manager relayed the owner's scope direction (directive 5); `LATER.md` created; O4, O5, F3 told to put out-of-scope savings in a LATER section.
