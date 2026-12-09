@@ -138,9 +138,9 @@ class Library:
             pat = re.compile(r"^\s*(?:(?:private|protected|nonrec)\s+)*theorem\s+(?:SmcBvs\.)?" + re.escape(name)
                              + r"(?:\s|$)", re.M)
             hits = [m for m, t in self.text.items() if pat.search(t)]
-            if len(hits) != 1:
+            if len(hits) > 1:
                 sys.exit(f"lean_length: main {name}: expected one defining module, found {hits}")
-            self.main_mod[name] = hits[0]
+            self.main_mod[name] = hits[0] if hits else None   # absent at this ref (e.g. Thm 2 at lean-thm1-original)
 
     def closure(self, mod):
         seen, todo = set(), [mod]
@@ -153,7 +153,7 @@ class Library:
         return seen
 
     def main_closure(self, name):
-        return self.closure(self.main_mod[name])
+        return self.closure(self.main_mod[name]) if self.main_mod[name] else set()
 
     def total(self, mods):
         return sum(self.lines[m] for m in mods), sum(self.code[m] for m in mods)
@@ -162,6 +162,10 @@ class Library:
 # ---------------------------------------------------------------- declarations
 DECL_RE = re.compile(r"^(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable|nonrec|unsafe|partial|scoped)\s+)*"
                      r"(theorem|lemma|def|abbrev|structure|class|instance|inductive|opaque|example)\b\s*([^\s:({\[]*)")
+# paper references quoted in a declaration's doc comment (THM1.md / THM2.md labels, PROOF.md / X.md sections, ...)
+REF_RE = re.compile(r"(?:THM[12]\.md|PROOF\.md|X\.md|BRIDGE|LOCK|W3-DIST|COR2G\.md)(?:\s*(?:v[0-9.]+)?\s*(?:§\s*[0-9A-Z][\w.]*"
+                    r"(?:[–-][0-9][\w.]*)?|[A-Z]\.[0-9]+(?:\.[0-9]+)*|L-[\wΔ′]+|Step\s*[0-9]+|Lemma\s+[\w.]+))?"
+                    r"|L-[A-ZΔ][\wΔ′()]*|Lemma\s+[A-Z][\w.′]*|§A\.[0-9.]+|[a-z]{1,3}:[a-z][\w-]+")
 BOUNDARY_RE = re.compile(r"^(namespace|end|section|open|variable|universe|set_option|#|noncomputable section|"
                          r"attribute|local notation|notation|scoped|macro|syntax|elab)\b")
 
@@ -207,7 +211,8 @@ def decls(lib):
                 end -= 1
             n_all = end - ds
             n_code = sum(mask[ds:end])
-            rows.append((m, i + 1, kind, full, n_all, n_code))
+            refs = sorted(set(r.strip(" .,;:") for r in REF_RE.findall(chr(10).join(lines[ds:i + 1]))))
+            rows.append((m, i + 1, kind, full, n_all, n_code, "; ".join(refs)))
     return rows
 
 
@@ -218,7 +223,7 @@ def ledger(lib, label):
     for name in MAINS:
         c = lib.main_closure(name)
         t, k = lib.total(c)
-        out.append(f"| `{name}` | `{lib.main_mod[name]}` | {len(c)} | {t} | {k} |")
+        out.append(f"| `{name}` | `{lib.main_mod[name] or '(absent)'}` | {len(c)} | {t} | {k} |")
     out += ["", "| theorem (union of its mains' closures) | modules | lines | code lines |", "|---|---:|---:|---:|"]
     clos = {}
     for th, ms in THEOREMS.items():
@@ -244,10 +249,12 @@ def modules_table(lib):
             users[m].append(name)
     tag = lambda u: ("T1+T2" if any(x in MAINS[:4] for x in u) and any(x in MAINS[4:] for x in u)
                      else "T1" if any(x in MAINS[:4] for x in u) else "T2" if u else "-")
-    out = ["module\tlines\tcode\tused_by\tn_mains\timports(SmcBvs)"]
+    rev = {m: sorted(k for k in lib.text if m in lib.imports[k]) for m in lib.text}
+    short = lambda xs: " ".join(x.replace("SmcBvs.", "") for x in xs)
+    out = ["module\tlines\tcode\tused_by\tn_mains\timports(SmcBvs)\timported_by"]
     for m in sorted(lib.text):
         out.append(f"{m}\t{lib.lines[m]}\t{lib.code[m]}\t{tag(users[m])}\t{len(users[m])}\t"
-                   + " ".join(x.replace("SmcBvs.", "") for x in lib.imports[m]))
+                   f"{short(lib.imports[m])}\t{short(rev[m])}")
     return "\n".join(out)
 
 
