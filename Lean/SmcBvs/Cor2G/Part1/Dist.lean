@@ -167,9 +167,10 @@ lemma inv_Gam : 1 / P.Gam = P.th / (4 * P.A + 2) := by
 
 /-- `C_j ϑ / (4ϰ) = 4`. -/
 lemma Cj_th : P.Cj * P.th / (4 * P.vk) = 4 := by
+  have h1 := P.th_pos; have h2 := P.vk_pos
   unfold Cj p1_Cj
-  have := P.th_pos; have := P.vk_pos
-  field_simp
+  have hth : thetaKappa P.A P.vk = P.th := rfl
+  rw [hth, div_mul_cancel₀ _ h1.ne', div_eq_iff (by positivity)]
   ring
 
 lemma Cj_pos : 0 < P.Cj := by
@@ -468,6 +469,7 @@ lemma sqrt_t_le (n : ℕ) (hn : 1 ≤ n) {t : ℝ} (ht : t ≤ Real.log n ^ 2) (
 
 /-- **Existence of the threshold `n_I`** (§2.2): there is `n_I` such that (a)–(c) hold for every `n ≥ n_I`, and
 (d)–(f) hold for every `n ≥ n_I` and every `t` in (2.1), `M_{0⋆} log n ≤ t ≤ (log n)²`. -/
+set_option maxHeartbeats 1600000 in
 theorem exists_nI : ∃ nI : ℕ, ∀ n : ℕ, nI ≤ n → P.CondABC n ∧
     ∀ t : ℝ, P.M0s * Real.log n ≤ t → t ≤ Real.log n ^ 2 → P.CondDEF n t := by
   have hA := P.A_pos; have hK := P.K_pos; have hcw := P.hcw; have hCN := P.CN_pos
@@ -542,10 +544,10 @@ theorem exists_nI : ∃ nI : ℕ, ∀ n : ℕ, nI ≤ n → P.CondABC n ∧
   have hsl : 0 ≤ (P.s : ℝ) * Real.log n := mul_nonneg hs0 hlp
   have hsq : P.s ≤ P.q n := by
     unfold q p1_q; apply Nat.le_floor
-    nlinarith
+    rw [add_mul]; linarith
   have hq1 : 1 ≤ P.q n := by
     unfold q p1_q; apply Nat.le_floor
-    push_cast; nlinarith
+    push_cast; rw [add_mul]; linarith
   have hvkn2 : P.vkn n - P.vk ≤ min (1 / 2) η := by
     rw [vkn_eq]
     have : 24 * P.bS ^ 3 * P.CR * Real.log n / Real.sqrt n ≤ min (1 / 2) η := by
@@ -626,7 +628,7 @@ theorem exists_nI : ∃ nI : ℕ, ∀ n : ℕ, nI ≤ n → P.CondABC n ∧
       calc P.lam * (η * (3 * P.vk + 4)) = P.lam * (3 * P.vk + 4) * η := by ring
         _ ≤ P.lam * (3 * P.vk + 4) * (P.th / ((4 * P.A + 2) * P.lam * (3 * P.vk + 4))) := this
         _ = P.th / (4 * P.A + 2) := by field_simp
-    have h2A : P.th / (2 * P.A + 1) = 2 * (P.th / (4 * P.A + 2)) := by field_simp; ring
+    have h2A : P.th / (2 * P.A + 1) = 2 * (P.th / (4 * P.A + 2)) := by field_simp <;> ring
     calc P.lam * (1 + P.eps3 n t) * (1 + 5 * P.dn n) * P.vkn n
         = P.lam * ((1 + P.eps3 n t) * (1 + 5 * P.dn n) * P.vkn n) := by ring
       _ ≤ P.lam * (P.vk + η * (3 * P.vk + 4)) :=
@@ -732,14 +734,14 @@ lemma chernoff_on {α : Type*} [MeasurableSpace α] (ν : Measure α) {s : Set �
     rw [Measure.restrict_apply' hs, Set.inter_comm]
     exact measure_mono (Set.inter_subset_inter_left _ hsub)
   have h3 : ENNReal.ofReal (Real.exp (l * c)) * ν (s ∩ {a | c ≤ f a}) ≤ ENNReal.ofReal B :=
-    le_trans (mul_le_mul_left' h2 _) (h1.trans hI)
+    le_trans (mul_le_mul' le_rfl h2) (h1.trans hI)
   rw [ENNReal.ofReal_mul (Real.exp_pos _).le]
   calc ν (s ∩ {a | c ≤ f a})
       = ENNReal.ofReal (Real.exp (-(l * c))) *
           (ENNReal.ofReal (Real.exp (l * c)) * ν (s ∩ {a | c ≤ f a})) := by
         rw [← mul_assoc, ← ENNReal.ofReal_mul (Real.exp_pos _).le, ← Real.exp_add]
         simp
-    _ ≤ ENNReal.ofReal (Real.exp (-(l * c))) * ENNReal.ofReal B := mul_le_mul_left' h3 _
+    _ ≤ ENNReal.ofReal (Real.exp (-(l * c))) * ENNReal.ofReal B := mul_le_mul' le_rfl h3
 
 /-- Nonnegativity from a nonnegative derivative on `[a, ∞)` and `f a = 0`. -/
 lemma nonneg_of_deriv {f f' : ℝ → ℝ} {a : ℝ} (hd : ∀ x, a ≤ x → HasDerivAt f (f' x) x)
@@ -753,7 +755,7 @@ lemma nonneg_of_deriv {f f' : ℝ → ℝ} {a : ℝ} (hd : ∀ x, a ≤ x → Ha
     · intro y hy
       rw [interior_Ici] at hy
       rw [(hd y (Set.mem_Ioi.mp hy).le).deriv]; exact h0 y (Set.mem_Ioi.mp hy)
-  have := hmono Set.left_mem_Ici hx hx
+  have := hmono (Set.mem_Ici.mpr le_rfl) hx hx
   rwa [ha] at this
 
 /-- `log x ≤ (x - 1/x)/2` for `x ≥ 1`. -/
@@ -917,11 +919,9 @@ lemma rpow_sum_le {ι : Type*} (S : Finset ι) (f : ι → ℝ) (hf : ∀ i ∈ 
     rw [Finset.sum_insert hi, Finset.sum_insert hi]
     have hfi : 0 ≤ f i := hf i (Finset.mem_insert_self _ _)
     have hS : 0 ≤ ∑ j ∈ S, f j := Finset.sum_nonneg fun j hj => hf j (Finset.mem_insert_of_mem hj)
-    have h1 := NNReal.rpow_add_le_add_rpow ⟨f i, hfi⟩ ⟨∑ j ∈ S, f j, hS⟩ hl0 hl1
-    have h1' : (f i + ∑ j ∈ S, f j) ^ l ≤ f i ^ l + (∑ j ∈ S, f j) ^ l := by
-      have := NNReal.coe_le_coe.mpr h1
-      simpa only [NNReal.coe_rpow, NNReal.coe_add, NNReal.coe_mk] using this
-    exact h1'.trans (add_le_add_left (ih fun j hj => hf j (Finset.mem_insert_of_mem hj)) _)
+    have h1' : (f i + ∑ j ∈ S, f j) ^ l ≤ f i ^ l + (∑ j ∈ S, f j) ^ l :=
+      Real.rpow_add_le_add_rpow hfi hS hl0 hl1
+    exact h1'.trans (add_le_add le_rfl (ih fun j hj => hf j (Finset.mem_insert_of_mem hj)))
 
 end P1D
 
@@ -998,6 +998,7 @@ variable (X : RedSetting P n Ω Dr)
 def s0 : ℕ := X.S0.card
 /-- The inverse-gamma rate `b = b₀ s_y²`. -/
 def b (ω : Ω) : ℝ := b0 * X.sy2 ω
+include X in
 /-- `ν = a₀ + n/2`. -/
 def nu : ℝ := nuPost n
 /-- The posterior weight `ℓ(S) = w(|S|) D_S^{-1/2} (2b + Q_S)^{-ν}` (§0.2). -/
@@ -1297,12 +1298,15 @@ lemma P1D.geom_S {p : ℕ} (hp : 2 ≤ p) (D : ℕ) (t : ℝ) :
       _ = 3 * Real.exp (-t + d * -1) := by congr 2; ring
       _ = 3 * Real.exp (-t) * Real.exp (-1) ^ d := by rw [Real.exp_add, he1]; ring
   rw [Finset.sum_congr rfl hterm, ← Finset.mul_sum]
-  have he : Real.exp (-1) < 1 := by rw [Real.exp_lt_one]; norm_num
+  have he : Real.exp (-1) < 1 := Real.exp_lt_one_iff.mpr (by norm_num)
   have he0 : 0 ≤ Real.exp (-1) := (Real.exp_pos _).le
   have hgeom : ∑ d ∈ Finset.Icc 1 D, Real.exp (-1) ^ d ≤ Real.exp (-1) / (1 - Real.exp (-1)) := by
-    rw [← Nat.Ico_succ_right]
-    have := geom_sum_Ico_le_of_lt_one (m := 1) (n := D + 1) he0 he
-    simpa using this
+    have hI : Finset.Icc 1 D = Finset.Ico 1 (D + 1) := by
+      ext d; simp only [Finset.mem_Icc, Finset.mem_Ico]; omega
+    rw [hI]
+    calc ∑ d ∈ Finset.Ico 1 (D + 1), Real.exp (-1) ^ d
+        ≤ Real.exp (-1) ^ 1 / (1 - Real.exp (-1)) := geom_sum_Ico_le_of_lt_one he0 he
+      _ = Real.exp (-1) / (1 - Real.exp (-1)) := by rw [pow_one]
   have hval : Real.exp (-1) / (1 - Real.exp (-1)) ≤ 2 / 3 := by
     have : Real.exp (-1) ≤ 2 / 5 := by
       have e : Real.exp (-1) = (Real.exp 1)⁻¹ := by rw [Real.exp_neg]
@@ -1396,7 +1400,7 @@ theorem lem2_1 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ} (ht1 : 1 
       rw [hτ2sq] at hsq
       have : (n : ℝ) * X.eb ω ^ 2 ≤ n * (P.K ^ 2 * (2 * t / n)) :=
         mul_le_mul_of_nonneg_left hsq.le hn0.le
-      have e : (n : ℝ) * (P.K ^ 2 * (2 * t / n)) = 2 * P.K ^ 2 * t := by field_simp; ring
+      have e : (n : ℝ) * (P.K ^ 2 * (2 * t / n)) = 2 * P.K ^ 2 * t := by field_simp
       linarith
     · intro T hT1 hTq
       by_contra hlt
@@ -1736,6 +1740,7 @@ theorem lem2_2_tier1 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ} (ht
       have := hABC.a_2s; have := X.hS0; omega
   exact ⟨hE3, hdes, hS0, hE1a, hE1b, hE1c, hN2, I.N3 ω, hE3a, hE5⟩
 
+include X in
 /-- Consequences of (2.1): `t ≥ 16 log n`, `s log n ≤ t`, `(s + 1) log n ≤ 2t`. -/
 lemma t_facts (hABC : P.CondABC n) {t : ℝ} (ht0 : P.M0s * Real.log n ≤ t) :
     16 * Real.log n ≤ t ∧ (P.s : ℝ) * Real.log n ≤ t ∧ ((P.s : ℝ) + 1) * Real.log n ≤ 2 * t ∧
@@ -2035,7 +2040,7 @@ theorem step12 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
     have hl := Real.log_le_sub_one_of_pos (div_pos hpos0 hpos1)
     have he : (2 * X.b ω + X.Q ω X.S0) / (2 * X.b ω + X.Q ω (X.S0 ∪ J)) - 1 =
         (X.Q ω X.S0 - X.Q ω (X.S0 ∪ J)) / (2 * X.b ω + X.Q ω (X.S0 ∪ J)) := by
-      field_simp; ring
+      field_simp <;> ring
     have hd0 : 0 ≤ X.Q ω X.S0 - X.Q ω (X.S0 ∪ J) := by linarith
     have hfr : (X.Q ω X.S0 - X.Q ω (X.S0 ∪ J)) / (2 * X.b ω + X.Q ω (X.S0 ∪ J)) ≤
         (X.Q ω X.S0 - X.Q ω (X.S0 ∪ J)) / X.Q ω (X.S0 ∪ J) :=
@@ -2126,7 +2131,7 @@ lemma lr_le (hABC : P.CondABC n) {t : ℝ} (hDEF : P.CondDEF n t) :
     rwa [Real.log_rpow hn0] at this
   have hs0 : (X.s0 : ℝ) ≤ P.s := by exact_mod_cast X.hS0
   have e : P.th / (2 * P.vk) * Real.log n = 2 * (P.th / (4 * P.vk) * Real.log n) := by
-    have := P.vk_pos; field_simp; ring
+    have := P.vk_pos; field_simp <;> ring
   unfold lr
   constructor <;> linarith
 
@@ -2582,7 +2587,7 @@ theorem step5 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
             exact (((hW.const_mul l2).div_const 2).exp.mul (Measurable.ite
               (measurableSet_le hW measurable_const) measurable_const measurable_const)).ennreal_ofReal
         _ ≤ ENNReal.ofReal (X.Kj j) * ENNReal.ofReal (2 * Real.exp ((j : ℝ) / 2 * Real.log P.Gam)) :=
-            mul_le_mul_left' (hSC.trans (ENNReal.ofReal_le_ofReal hval)) _
+            mul_le_mul' le_rfl (hSC.trans (ENNReal.ofReal_le_ofReal hval))
         _ = ENNReal.ofReal (2 * X.Kj j * Real.exp ((j : ℝ) / 2 * Real.log P.Gam)) := by
             rw [← ENNReal.ofReal_mul hKj]; ring_nf
     calc ∑ J ∈ X.Jbig (P.j1 n t), ∫⁻ ω, ENNReal.ofReal (h J ω) ∂X.μ
@@ -2698,7 +2703,7 @@ theorem far_core (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
   -- the ratio
   obtain ⟨u0, hu0⟩ : ∃ u0, u0 = P.Lam * t / (8 * ((n : ℝ) - 1)) := ⟨_, rfl⟩
   have hu00 : 0 ≤ u0 := by rw [hu0]; positivity
-  have hu2 : u0 * (2 * ((n : ℝ) - 1)) = P.Lam * t / 4 := by rw [hu0]; field_simp; ring
+  have hu2 : u0 * (2 * ((n : ℝ) - 1)) = P.Lam * t / 4 := by rw [hu0]; field_simp <;> ring
   have hratio : 1 + u0 ≤ (2 * X.b ω + X.Q ω S) / (2 * X.b ω + X.Q ω X.S0) := by
     rw [le_div_iff₀ hden0]
     have := mul_le_mul_of_nonneg_left hden hu00
@@ -2733,7 +2738,7 @@ theorem far_core (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
       norm_num at this; linarith
     have h1 : u0 * Real.log 2 ≤ Real.log (1 + u0) := by
       rw [← Real.log_rpow (by norm_num)]; exact Real.log_le_log (by positivity) h2u
-    have hnuu : ((n : ℝ) - 1) / 2 * u0 = P.Lam * t / 16 := by rw [hu0]; field_simp; ring
+    have hnuu : ((n : ℝ) - 1) / 2 * u0 = P.Lam * t / 16 := by rw [hu0]; field_simp <;> ring
     have h3 : 3 * t ≤ ((n : ℝ) - 1) / 2 * u0 * Real.log 2 := by
       rw [hnuu]
       have k2 := mul_le_mul_of_nonneg_left hL48' (by linarith : (0 : ℝ) ≤ t)
@@ -2919,7 +2924,7 @@ theorem good_slice (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
     -- `(v - 1)(2𝖦/n) = (2β/n - 1) - (2𝖦/n - 1)`
     have hkey : (X.vD d - 1) * (2 * X.GS ω S d / n) =
         (2 * β / n - 1) - (2 * X.GS ω S d / n - 1) := by
-      rw [← hGeq]; field_simp; ring
+      rw [← hGeq]; field_simp <;> ring
     have hgpos : 1 / 2 ≤ 2 * X.GS ω S d / n := by
       have := (abs_le.mp hg).1; linarith
     have habs : |X.vD d - 1| * (2 * X.GS ω S d / n) ≤ (P.Cb + 6) * y := by
@@ -3167,7 +3172,8 @@ theorem cor2g_part1_dist_reduced (P : P1Par) :
     have := mul_le_mul_of_nonneg_right h1 (by linarith : (0 : ℝ) ≤ Real.log n)
     nlinarith
   have ht2 : t ≤ Real.log n ^ 2 := by
-    rw [ht, show M * Real.log n / P.Cst ^ 2 = M / P.Cst ^ 2 * Real.log n by ring, sq]
+    rw [ht, show M * Real.log n / P.Cst ^ 2 = M / P.Cst ^ 2 * Real.log n by ring,
+      show Real.log n ^ 2 = Real.log n * Real.log n by ring]
     exact mul_le_mul_of_nonneg_right hlogM (by linarith)
   have hDEF := hDEFall t ht0 ht2
   obtain ⟨hprop, hμ⟩ := X.propXw hABC I ht0 ht2 hDEF
@@ -3175,7 +3181,7 @@ theorem cor2g_part1_dist_reduced (P : P1Par) :
   -- `e^{-t} = n^{-4 c_H M}` and `10 n^{-4c_H M} ≤ n^{-c_H M}`
   have hexpt : Real.exp (-t) = (n : ℝ) ^ (-(4 * P.cH * M)) := by
     rw [Real.rpow_def_of_pos hn0, ht, P.cH_eq]
-    congr 1; field_simp; ring
+    congr 1; field_simp <;> ring
   have hlog10 : Real.log 10 ≤ 3 * P.cH * M * Real.log n := by
     have h1 : (10 : ℝ) ^ (1 / (3 * P.cH)) ≤ n := le_trans (Nat.le_ceil _) (by exact_mod_cast hn3)
     have h2 := Real.log_le_log (by positivity) h1
