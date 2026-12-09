@@ -11,9 +11,7 @@ $\set{p}=\{1,\dots,p\}$, and $\log$ the natural logarithm. A displayed set of mo
 such as $\{S\supseteq J\}$ is the set of models $S$ with that property. The index $i$ runs over observations and $j$
 over coordinates of the row, that is, over columns of the design. $\P^*$ is the law of the data; $\P$ without a star is
 the law of the row $x$ or of the variables named with it, and $\P_e$ is the law of the unit Gaussian noise vector.
-Densities of $(x,\yr)$ are taken with respect to $\Px(dx)\,dy$. In Section~\ref{sec:B-proof-M} the design is the
-candidate design: $x$ stands for $x_{\mathcal C}$, $\Px$ for $P_{x_{\mathcal C}}$, $p$ is replaced by
-$p_{\mathcal C}=\abs{\mathcal C}$, and $\pis{S}$ is the model marginal of $\Pi(\cdot\mid\Dn^{\mathcal C})$.
+Densities of $(x,\yr)$ are taken with respect to $\Px(dx)\,dy$.
 
 \begin{table}[tbp]
 \centering\small
@@ -78,17 +76,11 @@ $\underline b$ & fixed lower bound on $\bbmin$ & Proposition~\ref{cor:th-fixed} 
 
 \begin{table}[tbp]
 \centering\small
-\caption{Notation, part 3: misspecification, and the design objects of the proofs.}\label{tab:B-not-3}
+\caption{Notation, part 3: the design objects of the proofs.}\label{tab:B-not-3}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.56\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}@{}}
 \toprule
 Symbol & Meaning & Defined in \\
 \midrule
-$\mathcal C$, $p_{\mathcal C}$, $\Dn^{\mathcal C}$ & candidate set; its size $\abs{\mathcal C}$, written $p_{\mathcal C}$ in this appendix; candidate data & Sec.~\ref{sec:theory-mis}, \ref{sec:B-notation} \\
-$\Pi(\cdot\mid\Dn^{\mathcal C})$ & posterior computed from $(\yr,\Xr_{\mathcal C})$ & Sec.~\ref{sec:theory-mis} \\
-$\alpha_{\mathcal C},\beta^{\mathcal C},\varepsilon_{\mathcal C},\sigma^2_{\mathcal C}$ & pseudo-true intercept, coefficients, residual and variance & \eqref{eq:th-pseudo} \\
-$\Sz^{\mathcal C}$, $f_0$, $P_{x_{\mathcal C}}$ & pseudo-true model, pseudo-true density, law of $x_{\mathcal C}$ & \eqref{eq:th-pseudo} \\
-$s_{\mathcal C}$, $b^{\mathcal C}_j$ & bound on $\abs{\Sz^{\mathcal C}}$; effect in units of $\sigma_{\mathcal C}$ & Assumption~A10, Proposition~\ref{cor:th-many} \\
-$O$, $\gamma$, $\alpha_O$, $\varepsilon_O$, $\tau^2$ & omitted true predictors $\Sz\setminus\mathcal C$; slopes, intercept and residual of the linear form of $x_O^\top\bstar_O$ in $x_{\mathcal C}$; residual variance & Sec.~\ref{sec:theory-mis} \\
 $\mathcal P_n$ & proof domain $\{p_{\mathrm{ret}}\ge2,\ P^\perp_{\one}\yr\ne0\}$ & Sec.~\ref{sec:B-notation} \\
 $\vartheta^*$, $\mu$ & coded true coefficients $\DX\bstar$ and signal $X\vartheta^*$ (unit noise) & Sec.~\ref{sec:B-notation} \\
 $\mathcal E_1$, $\mathcal E_2(q)$, $\mathcal E_{\rm des}(q)$, $\mathcal E_0$, $\mathcal E^+_{\rm des}(q)$, $q'$ & design events at a window $q$; signal event $\mathcal E_0$ and $\mathcal E^+_{\rm des}(q)=\mathcal E_{\rm des}(q)\cap\mathcal E_0$; $q'=\min(q,p)$ & Sec.~\ref{sec:B-cited} \\
@@ -134,9 +126,6 @@ $\bar a_n$; $\mathsf e$, $\mathsf y$, $\hat b$, $\mathsf Q_S$, $\mathsf q(S)$ & 
 $\mathsf M^{(c)}_T$ & ridge matrix $X_T\{G_T+(c/n)(G_T+I)\}^{-1}X_T^\top$; $\mathsf M^{(1)}_T=\mathsf M_T$ & Lemma~\ref{lem:B-aux-ridge} \\
 $\mathsf m_c(S;u)$, $\mathsf C_n(c)$; $\mathsf n_{S,v}$, $\mathrm{ig}_c$ & a probability density on $\one^\perp$ and its normalising constant; its Gaussian component and the $\IG(a_0+\frac12,c)$ density & Lemma~\ref{lem:B-aux-mix} \\
 $\mathsf f$ & for a fixed design, the density $(2\pi)^{-(n-1)/2}\exp\{-\norm{u-\mu}^2/2\}$ of $\mathsf y$ on $\one^\perp$ & Sec.~\ref{sec:B-cited-proofs} \\
-$\mu_x$, $\Sigma$, $c_{xy}$, $\sigma_y^2$, $\Upsilon$, $\sigma^2_S$, $\rho^2_S$ & population moments and least-squares risks of the candidate problem & Sec.~\ref{sec:B-proof-M} \\
-$\hat\Sigma$, $\hat c_{xy}$, $Y_c$, $\mathrm{RSS}_S$, $\check X_S$ & sample moments (divisor $n-1$), centred response, residual sum of squares, $[\one,\Xr_S]$ & Sec.~\ref{sec:B-proof-M} \\
-$u$, $u_i$, $U$; $\mathcal B_0$, $\mathcal B_1$; $\mathsf V$ & pseudo-true residual, its copies and their vector; probability-one events; $\E\norm{\check xu}^2$ & Sec.~\ref{sec:B-proof-M} \\
 \bottomrule
 \end{tabular}
 \end{table}
