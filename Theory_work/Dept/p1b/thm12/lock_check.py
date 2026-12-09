@@ -190,6 +190,14 @@ for lab in protected:
             print("NOTE 2d: A2:weights item (d) removed as approved; label, opening and (a)-(c) verbatim")
             continue
     if a != b and lab in ("lem:B-des", "prop:B-conc"):
+        # R3 (approved coordination with Pod 1, 2026-12-09): item (v) is cut to its first clause, (DG) only; the (ND)
+        # clause and the sub-item (W) go. Nothing else may change.
+        a_r3 = re.sub(r"(\\abs\{S\\cup J\}\\le q'\$); \(ND\) is the condition.*?\\end\{itemize\}", r"\1.", a, count=1)
+        if a_r3 != a and a_r3 == b:
+            print("NOTE 2f: lem:B-des(v) cut to (DG) only as approved (R3); rest of the statement verbatim")
+            continue
+        if a_r3 != a:
+            a = a_r3
         pa, pb = des_part(a), des_part(b)
         if pa is not None and pb is not None:
             ta, tb = pa.split(), pb.split()
