@@ -1353,3 +1353,6 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - **Deadline extended for D–F only:** work continues in parallel waves at once, with an ETA to HQ.
   - **Priority:** Thm 1/2 short Lean comes first if resources conflict.
   - **Lean Step 3 (Thm 1):** option (ii) approved. Lean keeps its denominator sub-lemma (same event, bounds and role), with a note for the verifier. Aligning it with the paper is an optional follow-up for the owner (≈ −50–90 lines).
+- 2026-12-09 (night). **Cor 2G Lean CP1 SIGNED by HQ** (lean/cor2g 33887b1f, 8 mains). Reviews: Astra fidelity read (9/10, 0 blocking) and the HQ Fable consultant (sign with conditions; statement faithful, no change).
+  - Conditions, documentation only: reword M1 and M2 as planned work; add the Part II(ii) strengthening to D-G5; record the result of NOTS job 3157493.
+- 2026-12-09 (night). **T2 §A.3 shortfall:** the faithful text is ≈575–580 of 631 lines (−8%, ≈14.4 pp), against the CP-A target of 495. Option 1 (freeze faithful, independent Fable check) is chosen. A wording squeeze (option 2) and the route options (option 3) go to the owner. Overall, Thm 2 material in the appendix: ≈30 → ≈14.4 pp.
