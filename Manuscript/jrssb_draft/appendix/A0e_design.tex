@@ -49,10 +49,9 @@ $\sqrt n/\log n\ge\sqrt{n_M}/\log n_M\ge M$ for $n\ge n_M$.
 In the setting of the design events, let $q\ge1$ be an integer and $q'=\min(q,p)$. On $\mathcal E_{\rm des}(q)$ every
 column is retained, and for every $T\subseteq\set p$ with $1\le\abs T\le q'$ and every $u\in\R^T$,
 \begin{equation}\label{eq:B-aux-centred}
-  u^\top G_Tu\ \ge\ \tfrac n4\,\lmin\{\Corr(x_T)\}\,\norm u^2 ,\qquad\text{that is,}\qquad
-  \lmin(G_T)\ge\tfrac n4\,\lmin\{\Corr(x_T)\}.
+  u^\top G_Tu\ \ge\ \tfrac n2\,(\Theta_Tu)^\top\Corr(x_T)\,(\Theta_Tu)\ \ge\ \tfrac n4\,\lmin\{\Corr(x_T)\}\,\norm u^2 .
 \end{equation}
-This holds on the event; no probabilistic hypothesis is used.
+In particular $\lmin(G_T)\ge\tfrac n4\,\lmin\{\Corr(x_T)\}$. This holds on the event; no probabilistic hypothesis is used.
 \end{lemma}
 
 \begin{proof}
@@ -65,10 +64,11 @@ that is $X_T=C\mathsf Z_T\Theta_T$; since $\mathsf Z^\top C\mathsf Z=\sum_i(\zet
 $G_T=n\Theta_T\hat\Sigma^\zeta_T\Theta_T$. Let $w\in\R^p$ equal $\Theta_Tu$ on $T$ and $0$ elsewhere, so $\abs{\supp w}\le q$,
 and put $a:=-w^\top\bar\zeta$. The variances are positive and finite, so $\E\zeta=0$ and
 $\Var(w^\top\zeta)=w_T^\top\Corr(x_T)w_T$. On $\mathcal E_2(q)$,
-\[
-  u^\top G_Tu=n\,w^\top\hat\Sigma^\zeta w=\sum_i(a+w^\top\zeta_i)^2\ge\tfrac n2\big\{a^2+\Var(w^\top\zeta)\big\}
-  \ge\tfrac n2\,w_T^\top\Corr(x_T)w_T\ge\tfrac n2\,\lmin\{\Corr(x_T)\}\norm w^2 ,
-\]
+\begin{align*}
+  u^\top G_Tu=n\,w^\top\hat\Sigma^\zeta w=\sum_i(a+w^\top\zeta_i)^2&\ge\tfrac n2\big\{a^2+\Var(w^\top\zeta)\big\}\\
+  &\ge\tfrac n2\,w_T^\top\Corr(x_T)w_T\ge\tfrac n2\,\lmin\{\Corr(x_T)\}\norm w^2 ,
+\end{align*}
+which contains the first inequality of~\eqref{eq:B-aux-centred}, as $w_T=\Theta_Tu$;
 and $\norm w^2=\sum_{j\in T}\{\Var(x_j)/\hat s_j^2\}u_j^2\ge\tfrac12\norm u^2$, because $\hat s_j^2\le2\Var(x_j)$ on $\mathcal E_1$.
 \end{proof}
 
