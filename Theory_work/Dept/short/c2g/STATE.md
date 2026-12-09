@@ -157,3 +157,36 @@ Orchestrator's own graph and audit notes: `PATH_GRAPH.md` (v0).
 | Correspondence table, constants ledger, redirect list | orchestrator | Fable 3 | Neon controller for completeness |
 Fable 3 is the optional Claude Work Fable of the charter; it is launched at wave 3 (its thread id goes to the
 manager). One Neon controller runs through waves 2-3. Sonnet: compile, ledger, labels, citation desk.
+
+## OWNER DEADLINE (12-08 night): CP-B due 06:00 CST 12-09. Lean handoff note goes to the Lean Dept EARLY.
+
+## CP-A SIGNED by HQ (12-08 night; both consultants; record in HQ_DECISIONS on main). Rulings:
+- GO: same-proof plan; gap fixes; D3 (remark unit separate); citations: Hoeffding (1963) Theorem 2 + eq. (4.16)
+  (equation number of Thm 2 uncertain, (2.3) vs (2.6): cite by theorem number; check in the paper); DLMF 5.6.1 in
+  the paper, but the Lean handoff keeps the 7-line in-house proof of (A4.2).
+- D1 GO (thresholds may be restated; keep the onset n_{c_w+s} and, for selection (b), n_β).
+- D2 GO: (SZ) from Thm 1's size clause ONLY for the Gaussian reference G_n, with M = max{M_0^ref, M'/c_H^ref};
+  KEEP the printed C_sz, only n_sz(M') grows; record that COR2G.md names C_sz and (SZ-P) while the paper does not.
+- M1: conservative form only (share the common algebra; keep BOTH power choices; do not redefine q_n, do not
+  remove λ_2). Tonight: M1 and tier 2 are NOT done (time and risk); reported as available later.
+- Port the §6.1 closures from the existing proofs where they exist; a non-author Fable line-checks them at CP-B.
+- REJECTED: request 4 to T2 (no citation of `A2:ongood/superset/sagainst/signal/assemble`; §3.4 stays in-house).
+- (B.1) will NOT be displayed for a general window in §A.3: Cor 2G keeps its own copy for (F_λ).
+- Redirects in the Cor 2G file from T2's deletions (old l.637/726/760) are ours: the new text drops those pointers.
+- For the owner, not tonight: lemSZ and lemSZK might merge if the size clause transfers under (K).
+- Kept for us: the M = 1 remark (A0e 86-88); Thm 1's size clause and constants.
+
+## Wave 2 (writing; launched 22:40-22:55 CST; rules in `W2_RULES.md`; units in `tex/`, notes in `tex/notes/`)
+| Unit | Writer | Thread (child) | Status |
+|---|---|---|---|
+| `c2g_s0` intro, §0 | Opus (new) | ...delegate-task%3A8d1266ce-ba86-4f1d-a9c0-4534bb6cefd1 | running |
+| `c2g_s1` §1 | Opus (W1-B thread) | ...delegate-task%3A1e44bd28-ce39-4ca5-ba44-0d995eec7c18 | running |
+| `c2g_s2` §2 (+D8, D9) | second Fable (W1-A thread) | ...delegate-task%3Adee03967-f8ed-4118-a76d-d52d855a7b3f | running |
+| `c2g_s3` §3 | Opus (W1-C thread) | ...delegate-task%3Ae85739c8-0a05-4c48-a67a-bdfed1c0cd03 | running |
+| `c2g_p2a` transfer, (FG), Steps 1-5 | Opus (W1-D thread) | ...delegate-task%3A6384e97e-bf0a-4ee2-8307-b0541fec6982 | running |
+| `c2g_p2b` (FG-0), (FG-H), (FJ) | Opus (new) | ...delegate-task%3Ae2f5d24d-dca6-48f1-b487-09968dd492c4 | running |
+| `c2g_rem` remark unit, counterexample proof | Opus (new) | ...delegate-task%3A55963bca-7aae-4d3e-bfcd-78103793f093 | running |
+| `LEAN_HANDOFF.md` | Opus (new) | ...delegate-task%3A894a504f-6bd6-4660-a1d7-268106e26b89 | running |
+| `CONTROL.md` swarm controller | Neon | ...delegate-task%3A8ca08a6a-abb9-4f05-a76f-2fca49d488af | running |
+Check matrix update: the second Fable writes §2, so Fable 3 (Claude Work, launched at wave 3) checks all of
+Part I and the correspondence table; the second Fable checks Part II and the remark unit.

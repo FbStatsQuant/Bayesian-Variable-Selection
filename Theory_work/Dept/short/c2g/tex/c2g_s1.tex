@@ -1,0 +1,198 @@
+% Cor 2G, shortened: section 1 (four tools).  Old text: A4_cor2g_part1.tex 173--390.
+\AfourPart{1}{Four tools}{}
+
+\AfourSub{1.1}{Lemma B: squares and means of a sub-Gaussian variable}
+
+\begin{lemma}[Squares and means of a sub-Gaussian variable]\label{A4:lemB}
+Let $\mathsf x$ be real with $\E\mathsf x^2=1$ and $\E e^{t\mathsf x}\le e^{c^2t^2/2}$ for all $t$, where $c\ge1$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\E e^{\lambda\mathsf x^2}\le(1-2\lambda c^2)^{-1/2}$ for $0\le\lambda<1/(2c^2)$; in particular
+  $\E e^{\mathsf x^2/(4c^2)}\le\sqrt2$.
+\item For i.i.d.\ copies and $0<\tau\le1$:
+  $\P\{\abs{n^{-1}\sum_i(\mathsf x_i^2-1)}\ge\tau\}\le2\exp\{-n\tau^2/(640c^4)\}$.
+\item For $\tau>0$: $\P\{\abs{n^{-1}\sum_i\mathsf x_i}\ge\tau\}\le2\exp\{-n\tau^2/(2c^2)\}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) With $g\sim N(0,1)$ independent of $\mathsf x$, $e^{\lambda\mathsf x^2}=\E_ge^{\sqrt{2\lambda}g\mathsf x}$, so by Tonelli
+$\E e^{\lambda\mathsf x^2}\le\E_ge^{\lambda c^2g^2}=(1-2\lambda c^2)^{-1/2}$.
+(b) Put $Y=\mathsf x^2-1$. By (a) and $u^k/k!\le e^u$, $\E\mathsf x^{2k}\le\sqrt2\,k!\,(4c^2)^k$; by convexity and $c\ge1$,
+$\E\abs Y^k\le2^{k-1}(\E\mathsf x^{2k}+1)\le1.21\,k!\,(8c^2)^k\le\frac{k!}2v\,\mathsf c^{k-2}$ for $k\ge2$, with $v:=160c^4$,
+$\mathsf c:=8c^2$ ($1.21\cdot64\le80$). Hence
+$\E e^{\lambda Y}\le1+\frac{v\lambda^2}{2(1-\mathsf c\abs\lambda)}\le e^{v\lambda^2}$ for $\abs\lambda\le1/(2\mathsf c)$. At
+$\lambda=\tau/(2v)\le1/(2\mathsf c)$ ($\tau\le1\le v/\mathsf c$), Chernoff's bound gives
+$\P\{n^{-1}\sum Y_i\ge\tau\}\le e^{-n\tau^2/(4v)}$; the same for $-Y$.
+(c) Chernoff's bound with $\E e^{t\sum\mathsf x_i}\le e^{nc^2t^2/2}$ at $t=\tau/c^2$, for $\pm\mathsf x$.
+\end{proof}
+
+\paragraph{Nets.}
+For $\rho\in(0,1)$ the unit sphere of $\R^d$ has a $\rho$-net of at most $(1+2/\rho)^d$ points (a maximal $\rho$-separated
+set: the balls of radius $\rho/2$ around its points are disjoint and lie in the ball of radius $1+\rho/2$). For a
+symmetric $d\times d$ matrix $\mathsf F$ and a $\frac14$-net $\mathcal N$, $\lVert\mathsf F\rVert\le2\max_{a\in\mathcal N}\abs{a^\top\mathsf Fa}$
+(if $a^*$ attains the norm and $a\in\mathcal N$ is within $\frac14$ of it,
+$\abs{a^{*\top}\mathsf Fa^*-a^\top\mathsf Fa}\le\frac12\lVert\mathsf F\rVert$). For $m\in\R^d$ and a $\frac12$-net,
+$\lVert m\rVert\le2\max_{a\in\mathcal N}a^\top m$.
+
+\AfourSub{1.2}{Lemma E3: the sparse design event}
+
+\paragraph{Whitened blocks.}
+Under A9$''$, $\operatorname{Corr}(x_{\mathsf D})$ is nonsingular for every $\mathsf D\subseteq\Cc$. A \emph{whitened block in
+$\mathsf D$} is a random vector $\mathsf v=\Lambda\zeta_{\mathsf D}\in\R^d$ ($\Lambda$ a fixed $d\times\abs{\mathsf D}$ matrix,
+$d\ge1$) with $\operatorname{Var}(\mathsf v)=I_d$; for a unit $a$, $a^\top\mathsf v=w^\top\zeta$ with $w$ supported on $\mathsf D$ and
+$\operatorname{Var}(w^\top\zeta)=1$. Two are used: $u_{\mathsf D}:=\operatorname{Corr}(x_{\mathsf D})^{-1/2}\zeta_{\mathsf D}$ and, for
+$\mathsf A\subset\mathsf D$, $J=\mathsf D\setminus\mathsf A$ and $\Sigma=\operatorname{Corr}(x_{\mathsf D})$,
+$u_{\mathsf D\mid\mathsf A}:=\Sigma_{J\cdot\mathsf A}^{-1/2}(\zeta_J-\Sigma_{J\mathsf A}\Sigma_{\mathsf A\mathsf A}^{-1}\zeta_{\mathsf A})$, the whitened
+population residual of $\zeta_J$ on $\zeta_{\mathsf A}$ ($u_{\mathsf D\mid\emptyset}=u_{\mathsf D}$). The stacked vector
+$(u_{\mathsf A},u_{\mathsf D\mid\mathsf A})$ is a whitened block in $\mathsf D$ of dimension $\abs{\mathsf D}$.
+
+\begin{lemma}[The sparse design event]\label{A4:lemE3}
+Let $n\ge3$, let $q\ge1$ be an integer, $t>0$, and let A4 hold at this $n$ for every $w$ supported on at most $q$
+candidates. Put
+\[\delta_n(q,t):=51L^2\sqrt{\{q\log(9p)+t+3\}/n}\]
+and assume $\delta_n(q,t)\le\frac18$. Let $\mathcal E_3(q,t)$ be the event that, for every $w$ supported on at most $q$
+candidates, with $\delta=\delta_n(q,t)$,
+\[\Big\lvert n^{-1}\sum_i(w^\top\zeta_i)^2-\operatorname{Var}(w^\top\zeta)\Big\rvert\le\delta\operatorname{Var}(w^\top\zeta),\qquad
+\Big\lvert n^{-1}\sum_iw^\top\zeta_i\Big\rvert\le\delta\operatorname{sd}(w^\top\zeta).\]
+Then $\P(\mathcal E_3(q,t)^c)\le e^{-t}$. On $\mathcal E_3(q,t)$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item for every whitened block $\mathsf v$ in a set of at most $q$ candidates:
+  $\lVert n^{-1}\sum_i\mathsf v_i\mathsf v_i^\top-I\rVert\le\delta$, $\lVert\bar{\mathsf v}\rVert\le\delta$, and
+  $\widehat G:=n^{-1}\sum_i(\mathsf v_i-\bar{\mathsf v})(\mathsf v_i-\bar{\mathsf v})^\top$ has $\lVert\widehat G-I\rVert\le2\delta$;
+\item the events $\mathcal E_1$, $\mathcal E_2(q)$ of Lemma~\ref{lem:B-des} hold, and so does $\mathcal E_0$ if $s_0\le q$;
+  that is, $\mathcal E_3(q,t)\subseteq\mathcal E^+_{\rm des}(q)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{Probability.} Let $q'=\min(q,p)$. Every $w$ in question is supported in a set $T$ of exactly $q'$ candidates, and
+the two displays for all $w$ supported in $T$ are equivalent to $\lVert\mathsf F_T\rVert\le\delta$ and
+$\lVert\bar u_T\rVert\le\delta$, with $\mathsf F_T:=n^{-1}\sum_iu_{i,T}u_{i,T}^\top-I$ (substitute
+$w=\operatorname{Corr}(x_T)^{-1/2}a$). Fix $T$ and a unit $a$. By A4, $\mathsf x=a^\top u_T$ satisfies Lemma~\ref{A4:lemB}
+with $c=L$. By Lemma~\ref{A4:lemB}(b) at $\tau=\delta/2\le1$,
+$\P\{\abs{a^\top\mathsf F_Ta}\ge\delta/2\}\le2\exp\{-n\delta^2/(2560L^4)\}\le2\exp\{-(q\log(9p)+t+3)\}$, as
+$51^2/2560\ge1$; by Lemma~\ref{A4:lemB}(c) at $\tau=\delta/2$,
+$\P\{a^\top\bar u_T\ge\delta/2\}\le\exp\{-n\delta^2/(8L^2)\}\le\exp\{-(q\log(9p)+t+3)\}$. With a $\frac14$-net ($9^{q'}$
+points) for $\mathsf F_T$, a $\frac12$-net ($5^{q'}$ points) for $\bar u_T$, and at most $p^{q'}$ sets $T$:
+$\P(\mathcal E_3^c)\le p^{q'}(2\cdot9^{q'}+5^{q'})e^{-q\log(9p)-t-3}\le3e^{-3}e^{-t}\le e^{-t}$.
+
+\emph{(i).} For a unit $a$, $a^\top\mathsf v=w^\top\zeta$ with unit variance and sparse $w$, so the two displays give
+$\abs{a^\top(n^{-1}\sum\mathsf v_i\mathsf v_i^\top-I)a}\le\delta$ and $\abs{a^\top\bar{\mathsf v}}\le\delta$; take the supremum over $a$.
+Then $\widehat G=n^{-1}\sum\mathsf v_i\mathsf v_i^\top-\bar{\mathsf v}\bar{\mathsf v}^\top$ and $\delta^2\le\delta$.
+
+\emph{(ii).} $\mathcal E_1$: with $w=e_j$,
+$\hat s_j^2/\operatorname{Var}(x_j)=\frac n{n-1}(n^{-1}\sum_i\zeta_{ij}^2-\bar\zeta_j^2)\in[1-\delta-\delta^2,\frac32(1+\delta)]\subseteq[\frac12,2]$.
+$\mathcal E_2(q)$: with $\operatorname{Var}=\operatorname{Var}(w^\top\zeta)$,
+$n^{-1}\sum_i(a+w^\top\zeta_i)^2\ge a^2-2\abs a\delta\operatorname{sd}+(1-\delta)\operatorname{Var}\ge(1-\delta)a^2+(1-2\delta)\operatorname{Var}\ge\frac12(a^2+\operatorname{Var})$.
+$\mathcal E_0$: with $w_j=\beta_j\operatorname{sd}(x_j)$ on $S_0$,
+$\sum_i(x_i^\top\beta-\overline{x^\top\beta})^2\le n(1+\delta)\operatorname{Var}(x^\top\beta)\le2(n-1)\operatorname{Var}(x^\top\beta)$ for $n\ge3$.
+\end{proof}
+
+\paragraph{What the design event gives (deterministic on the event).}
+Let A5 hold at this $n$ for nonempty sets of at most $q$ candidates, and $s_0\le q$. Lemma~\ref{lem:B-des} concerns the
+design only (i.i.d.\ rows, $2\le p\le n^A$, positive finite variances, a deterministic $\beta^*$); it is applied with
+$\beta^*:=\beta$ and unit residual variance, with A5 through $q$ for (iii), (v) and (C), and A6 for (E). On
+$\mathcal E_3(q,t)\subseteq\mathcal E^+_{\rm des}(q)$, its items (i), (iii) (which gives $\lmin(G_T)\ge c_\psi/4\ge g_0$), (iv), (v) give:
+\begin{itemize}
+\item $\pret=p\ge2$ and $\operatorname{supp}\theta^*=S_0$; $\frac12\le\hat s_j^2/\operatorname{Var}(x_j)\le2$;
+\item[\textup{(WF)}]\AfourLab{WF}{(WF)} $\lmin(G_T)\ge g_0:=c_\psi/8$ for $1\le\abs T\le q$;
+\item[\textup{(DG)}]\AfourLab{DG}{(DG)} $D_{S\cup J}/D_S\ge[c_D(n+1)]^{\abs J}$ for disjoint $S,J$ with $\abs{S\cup J}\le q$,
+  $c_D:=g_0/(1+g_0)$;
+\item[\textup{(E), (C)}]\AfourLab{EC}{(E), (C)}\AfourLab{E}{(E)}\AfourLab{C}{(C)} under A6: $\lVert\mu\rVert^2\le nM_E$ and
+  $\lVert\theta^*\rVert^2\le nM_C$, $M_E:=2\bar\kappa$, $M_C:=16\bar\kappa/c_\psi$; so $\rho'\le B:=M_E+M_C$ in \Ar{D4}.
+\end{itemize}
+
+\AfourSub{1.3}{Lemma SC: score sums}
+
+\begin{lemma}[Score sums]\label{A4:lemSC}
+Let A4 and (R2) hold at this $n$ for every $w$ supported on at most $q$ candidates, and assume (R1) and \eqref{A4:eqP0}.
+Let $\mathsf v$ be a whitened block of dimension $d$ in a set of at most $q$ candidates, and
+\[\mathsf W:=n^{-1/2}\sum_{i=1}^n\mathsf v_i\varepsilon_i\in\R^d,\qquad\mathsf b:=4LK.\]
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{Cumulant bound.} For $\lVert\theta\rVert\le\sqrt n/(4\mathsf b)$:
+  $\log\E\exp(\theta^\top\mathsf W)\le\frac\varkappa2\lVert\theta\rVert^2+3\mathsf b^3\lVert\theta\rVert^3/\sqrt n$.
+\end{enumerate}
+For $R_0>0$ write $\varkappa(R_0):=\varkappa+24\mathsf b^3R_0/\sqrt n$.
+\begin{enumerate}[label=\textup{(\alph*)},start=2]
+\item \emph{Tail with the leading constant $\varkappa$.} Let $x>0$, $R_0^2:=16\varkappa(2d+x)$ and $R_0\le\sqrt n/(6\mathsf b^3)$.
+  Then $\P\{\lVert\mathsf W\rVert^2>\varkappa(R_0)\,(d+2\sqrt{dx}+2x)\}\le3e^{-x}$.
+\item \emph{Truncated exponential moment.} Let $R_0^2\ge4d$, $R_0\le\sqrt n/(16\mathsf b)$, and $0<\lambda\le1$ with
+  $\lambda\varkappa(R_0)<1$. Then
+  $\E\big[e^{\lambda\lVert\mathsf W\rVert^2/2}\mathbf 1\{\lVert\mathsf W\rVert\le R_0\}\big]\le\{1-\lambda\varkappa(R_0)\}^{-d/2}+e^{-2R_0^2}$.
+\end{enumerate}
+In (b), $d+2\sqrt{dx}+2x\le2d+3x$, so $\P\{\lVert\mathsf W\rVert^2>\varkappa(R_0)(2d+3x)\}\le3e^{-x}$; and, since
+$\varkappa<1+1/(2A)\le\frac32$, $R_0^2\le48(d+x)$.
+\end{lemma}
+The proofs run in the order (a), (c), (b).
+
+\begin{proof}[Proof of \textup{(a)}]
+Fix a unit $a$ and put $\mathsf u=a^\top\mathsf v=w^\top\zeta$, $\xi=\mathsf u\varepsilon$. \emph{Mean and variance:}
+$\E\xi=\sum_jw_j\E[\zeta_j\varepsilon]=0$ by \eqref{A4:eqP0}, and $\E\xi^2\le\varkappa$ by (R2), as $\operatorname{Var}(w^\top\zeta)=1$.
+\emph{Exponential moment:} $\abs{\mathsf u\varepsilon}\le\frac K{2L}\mathsf u^2+\frac L{2K}\varepsilon^2$, so
+$\abs\xi/\mathsf b\le\mathsf u^2/(8L^2)+\varepsilon^2/(8K^2)$ and, by Cauchy--Schwarz and Lemma~\ref{A4:lemB}(a) (for $\mathsf u$ with
+$c=L$, by A4; for $\varepsilon$ with $c=K$, by (R1)),
+$\E e^{\abs\xi/\mathsf b}\le\{\E e^{\mathsf u^2/(4L^2)}\}^{1/2}\{\E e^{\varepsilon^2/(4K^2)}\}^{1/2}\le\sqrt2$.
+\emph{Moments:} $\E\abs\xi^k\le k!\,\mathsf b^k\E e^{\abs\xi/\mathsf b}\le2\,k!\,\mathsf b^k$. \emph{Expansion:} for $\abs r\le1/(4\mathsf b)$,
+\[\E e^{r\xi}\le1+\frac{r^2}2\E\xi^2+\sum_{k\ge3}\frac{\abs r^k\E\abs\xi^k}{k!}\le1+\frac{\varkappa r^2}2+\frac{2(\abs r\mathsf b)^3}{1-\abs r\mathsf b}\le\exp\{\tfrac{\varkappa r^2}2+3\mathsf b^3\abs r^3\}.\]
+\emph{Sum:} the rows are i.i.d.\ (A9$''$); with $a=\theta/\lVert\theta\rVert$ and $r=\lVert\theta\rVert/\sqrt n$,
+$\E\exp(\theta^\top\mathsf W)=(\E e^{r\xi})^n$.
+\end{proof}
+
+\begin{proof}[Proof of \textup{(c)}]
+Let $g\sim N(0,I_d)$ be independent of the data and $R_1:=4R_0$. Since
+$e^{\lambda\lVert\mathsf W\rVert^2/2}=\E_ge^{\sqrt\lambda g^\top\mathsf W}$, by Tonelli the left side is
+$\E_g\,\E[\mathbf 1\{\lVert\mathsf W\rVert\le R_0\}e^{\sqrt\lambda g^\top\mathsf W}]$.
+On $\{\lVert g\rVert\le R_1\}$ drop the indicator and apply (a) at $\theta=\sqrt\lambda g$ ($\lVert\theta\rVert\le R_1\le\sqrt n/(4\mathsf b)$);
+as $\lambda^{3/2}\le\lambda$,
+$\E e^{\sqrt\lambda g^\top\mathsf W}\le\exp\{\tfrac\lambda2\lVert g\rVert^2(\varkappa+6\mathsf b^3\lVert g\rVert/\sqrt n)\}\le\exp\{\tfrac{\lambda\varkappa(R_0)}2\lVert g\rVert^2\}$,
+and $\E_ge^{\lambda\varkappa(R_0)\lVert g\rVert^2/2}=\{1-\lambda\varkappa(R_0)\}^{-d/2}$.
+On $\{\lVert g\rVert>R_1\}$ the integrand is at most $e^{\lVert g\rVert R_0}\le e^{\lVert g\rVert^2/4}$, and
+$\E_g[e^{\lVert g\rVert^2/4};\lVert g\rVert>R_1]=2^{d/2}\P(\chi^2_d>R_1^2/2)\le2^{d/2}\cdot2^de^{-3R_0^2}\le e^{-2R_0^2}$
+(substitution $g=\sqrt2g'$; Chernoff's bound with $\E e^{3\chi^2_d/8}=2^d$ and $R_1^2/2=8R_0^2$; $\frac32d\log2\le R_0^2$).
+\end{proof}
+
+\begin{proof}[Proof of \textup{(b)}]
+\emph{Truncation.} Let $\mathcal N$ be a $\frac12$-net of the unit sphere, $\abs{\mathcal N}\le5^d$, and $\tau=R_0/2$. For
+$a\in\mathcal N$, by (a) at $\theta=(\tau/\varkappa)a$ (allowed, as $\varkappa\ge1$: $\tau/\varkappa\le\tau\le\sqrt n/(12\mathsf b^3)\le\sqrt n/(4\mathsf b)$),
+\[\P(a^\top\mathsf W>\tau)\le\exp\{-\tfrac{\tau^2}{2\varkappa}+\tfrac{3\mathsf b^3\tau^3}{\varkappa^3\sqrt n}\}\le\exp\{-\tfrac{\tau^2}{4\varkappa}\},\]
+because $3\mathsf b^3\tau/(\varkappa^2\sqrt n)\le\frac14$ for $\tau\le\sqrt n/(12\mathsf b^3)$ and $\varkappa\ge1$. So
+$\P(\lVert\mathsf W\rVert>R_0)\le5^de^{-R_0^2/(16\varkappa)}=5^de^{-2d-x}\le e^{-x}$.
+
+\emph{On the truncation event.} $R_0^2\ge4d$ and $R_0\le\sqrt n/(16\mathsf b)$ (as $6\mathsf b^3\ge16\mathsf b$), so (c)
+applies. Let $\lambda_{\rm LM}:=\sqrt x/(\sqrt d+2\sqrt x)\in(0,\frac12)$, $\lambda:=2\lambda_{\rm LM}/\varkappa(R_0)$, which lies in
+$(0,1)$ because $\varkappa(R_0)\ge\varkappa\ge1$, and $u:=\varkappa(R_0)(d+2\sqrt{dx}+2x)$. By Markov's inequality and (c),
+$\P\{\lVert\mathsf W\rVert^2>u,\ \lVert\mathsf W\rVert\le R_0\}\le e^{-\lambda u/2}\big[(1-2\lambda_{\rm LM})^{-d/2}+e^{-2R_0^2}\big]$, and
+\begin{equation}\label{A4:eqLM}\tag{LM}
+e^{-\lambda_{\rm LM}(d+2\sqrt{dx}+2x)}(1-2\lambda_{\rm LM})^{-d/2}\le e^{-x}\qquad\text{for all real }d>0,\ x>0 .
+\end{equation}
+Indeed, with $\mathsf a=\sqrt d$, $\mathsf s=\sqrt x$: $\lambda_{\rm LM}=\mathsf s/(\mathsf a+2\mathsf s)$ and $1-2\lambda_{\rm LM}=\mathsf a/(\mathsf a+2\mathsf s)$.
+For $0<\lambda<\frac12$, $-\lambda d-\frac d2\log(1-2\lambda)\le d\lambda^2/(1-2\lambda)$ (from
+$-\log(1-\mathsf u)-\mathsf u\le\mathsf u^2/(2(1-\mathsf u))$ at $\mathsf u=2\lambda$). At $\lambda=\lambda_{\rm LM}$,
+$d\lambda^2/(1-2\lambda)=\mathsf a\mathsf s^2/(\mathsf a+2\mathsf s)$ and $\lambda(2\sqrt{dx}+2x)=2\mathsf s^2(\mathsf a+\mathsf s)/(\mathsf a+2\mathsf s)$,
+whose difference is $-\mathsf s^2=-x$. Also $e^{-\lambda u/2}e^{-2R_0^2}\le e^{-x}$. Adding the three bounds gives $3e^{-x}$.
+\end{proof}
+
+\AfourSub{1.4}{Lemma PR: sample projections through population-whitened scores}
+
+\begin{lemma}[Sample projections]\label{A4:lemPR}
+Let $\delta\le\frac18$ and let $\mathcal E_3$ hold with this $\delta$ at the window $q$. Let
+$\mathsf A\subset\mathsf D\subseteq[p]$, $\abs{\mathsf D}\le q$, $J:=\mathsf D\setminus\mathsf A\ne\emptyset$
+($\mathsf A=\emptyset$ allowed). Let $\mathsf W_{\mathsf A}$, $\mathsf W_{\mathsf D\mid\mathsf A}$ be the score sums of
+Lemma~\ref{A4:lemSC} for the blocks $u_{\mathsf A}$ and $u_{\mathsf D\mid\mathsf A}$ ($\mathsf W_\emptyset:=0$). Then
+\[\lVert(P_{\mathsf D}-P_{\mathsf A})e\rVert^2\le(1+5\delta)\big(\lVert\mathsf W_{\mathsf D\mid\mathsf A}\rVert+3\delta\lVert\mathsf W_{\mathsf A}\rVert+2\delta\sqrt n\abs{\bar\varepsilon}\big)^2,\qquad
+\lVert P_{\mathsf D}e\rVert^2\le(1+5\delta)\big(\lVert\mathsf W_{\mathsf D}\rVert+\delta\sqrt n\abs{\bar\varepsilon}\big)^2 .\]
+\end{lemma}
+\begin{proof}
+Let $\mathsf v=(u_{\mathsf A},u_{\mathsf D\mid\mathsf A})$, a whitened block in $\mathsf D$ of dimension $\abs{\mathsf D}$, and $\mathsf V$ the
+$n\times\abs{\mathsf D}$ matrix with rows $\mathsf v_i^\top$. As $\mathsf v$ is an invertible linear image of $\zeta_{\mathsf D}$,
+$\operatorname{col}(C\mathsf V)=\operatorname{col}(X_{\mathsf D})$, and its first $\abs{\mathsf A}$ columns span $\operatorname{col}(X_{\mathsf A})$.
+Since $X=UX_c$ and $U$ is an isometry onto $\mathbf 1^\perp$, $\lVert P_{\mathsf D}e\rVert^2$ is the squared length of the
+projection of $C\varepsilon$ onto $\operatorname{col}(C\mathsf V)$. With $\widehat G=n^{-1}\mathsf V^\top C\mathsf V$,
+$\mathsf s:=n^{-1/2}\mathsf V^\top C\varepsilon=\mathsf W-\sqrt n\,\bar{\mathsf v}\bar\varepsilon$ and
+$\mathsf W=(\mathsf W_{\mathsf A},\mathsf W_{\mathsf D\mid\mathsf A})$: $\lVert P_{\mathsf D}e\rVert^2=\mathsf s^\top\widehat G^{-1}\mathsf s$ and
+$\lVert P_{\mathsf A}e\rVert^2=\mathsf s_{\mathsf A}^\top\widehat G_{\mathsf A\mathsf A}^{-1}\mathsf s_{\mathsf A}$, so by the block-inverse identity
+\[\lVert(P_{\mathsf D}-P_{\mathsf A})e\rVert^2=\rho^\top\widehat G_{JJ\cdot\mathsf A}^{-1}\rho,\qquad\rho:=\mathsf s_J-\widehat G_{J\mathsf A}\widehat G_{\mathsf A\mathsf A}^{-1}\mathsf s_{\mathsf A} .\]
+By Lemma~\ref{A4:lemE3}(i), $\lVert\widehat G-I\rVert\le2\delta$ and $\lVert\bar{\mathsf v}\rVert\le\delta$. Hence
+$\lVert\widehat G_{J\mathsf A}\rVert\le2\delta$, $\widehat G_{\mathsf A\mathsf A}\succeq(1-2\delta)I$, and
+$\widehat G_{JJ\cdot\mathsf A}\succeq\lmin(\widehat G)I\succeq(1-2\delta)I$ (a Schur complement). So
+$\lVert\rho\rVert\le\lVert\mathsf s_J\rVert+\frac{2\delta}{1-2\delta}\lVert\mathsf s_{\mathsf A}\rVert\le\lVert\mathsf W_{\mathsf D\mid\mathsf A}\rVert+3\delta\lVert\mathsf W_{\mathsf A}\rVert+(1+3\delta)\delta\sqrt n\abs{\bar\varepsilon}$,
+and $(1-2\delta)^{-1}\le1+5\delta$. The second display is the case $\mathsf A=\emptyset$ with the block $u_{\mathsf D}$.
+\end{proof}
