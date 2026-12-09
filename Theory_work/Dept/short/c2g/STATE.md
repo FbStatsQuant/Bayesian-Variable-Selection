@@ -294,3 +294,8 @@ Part I and the correspondence table; the second Fable checks Part II and the rem
   `lem:B-floor` reference in the new text (T2's placeholder can go); part 2 no longer cites `lem:B-des`.
   §A.1 usage map final on main (4bdff20d), agrees with our ledger. Lean NOTS cap 4 jobs / 64 cores, Owls
   unavailable tonight (added to `LEAN_HANDOFF.md` §9). Waiting for HQ's signature of CP-B.
+- 00:15 CST 12-09. Last completion notices read (second Fable, third Fable, Sonnet ledger, controller): all agree
+  with what CP-B says. Two ledger remarks settled: the fifth removed label `A4:Shyp` (display of the old size-lemma
+  proof) and the new label `A4:eqLM` are now rows of `COR2G_SHORT.md` §4; `lem:B-des` IS cited with its items
+  ("its items (i), (iii), (iv), (v)", `c2g_s1.tex` l.79-80; the ledger's parser missed letters that do not follow
+  the `\ref` directly). No unit changed. All children idle. Waiting for HQ's signature of CP-B.

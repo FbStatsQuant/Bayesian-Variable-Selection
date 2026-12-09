@@ -168,6 +168,8 @@ $C_*(5,2,26)=10+3(52+5+\log27+1)=184+3\log27=193.887\ldots$ is printed as one li
 | Old proof of `A4:lemSZ` (fixed-design size tail), "registered form", "second derivation", the $p=\bar m_n=2$ example, "(c) What is known", "Reading" | removed | nothing in the paper |
 | Law and statement of the counterexample | removed (they are `prop:B-R2`) | `B_assumptions.tex` 508 |
 | Eq. (3.1) | moved from inside (U2) into Lemma 3.1 | Lemma 3.2, (U2)(iii) |
+| Display (S-hyp), label `A4:Shyp` | removed with the old proof of `A4:lemSZ` (it was the hypothesis of the unported fixed-design size-tail lemma) | only that old proof |
+| New label `A4:eqLM` (display (LM)) | the Chernoff arithmetic in the proof of Lemma SC(b), now a labelled display valid for real $d,x>0$ | proof of Lemma SC(b); upper Gamma tail in (D9) |
 | The rest of the CP-A tangent list: part 1 l.390, 414-415, 532, 540-541, 606, 619-620 | removed | nothing |
 
 Per-unit detail: Appendix B, part (3) of each unit's notes. Label table (every old `A4:` label → its unit, or
