@@ -1,48 +1,64 @@
 # Phase 1B Plan: Corollary 2G Part I (`lean/p1b-cor2g`)
 
-## Active Holds
-1. **Narrow start hold (Pod 1 v4 freeze):** Full parallel split waits for Theory Pod 1's `LEAN_SKETCH_PART1.md` v4 resolving blockers B1 (standing row bounds `hpA`, `hS0`, `hmbar1`, `hmbar2`), B2 (event-conditional `D8` in density inputs), B3 (acyclic imports & Bridge adapters), B4 (single selection-record representation + `notExc` + posterior domination family), plus N1–N3, after non-author re-check.
-2. **Build/rebase hold (`main` fix pending):** `main` (`051224fe`) currently fails to build because Thm 1/2 short cleanup deleted two shared lemmas used by Cor 2G (`wzs_eq` in `Design/LDes.lean` and `lem_IGint_lintegral` in `Posterior/Conjugacy.lean`). No `desktop_build.sh`, `lake`, `lean`, or NOTS builds until Manager supplies the fixed `main` SHA to cherry-pick.
+## Active Holds & Freeze Status
+- **Interface Freeze CLEARED:** Theory Pod 1's `LEAN_SKETCH_PART1.md` **v5 (`17d0720a`)** + non-author Astra freeze-gate review `REVIEW_LEAN_SKETCH_V5.md` (`9e4d55de`, **READY-WITH-NOTES**, B1–B4 resolved, acyclic import graph verified). Release order §4.2 is now active.
+- **Build/rebase hold STILL ACTIVE (`main` fix pending):** `main` (`051224fe`) fails to build until HQ fast-forwards `lean/fix-main-cor2g` (restoring `wzs_eq`, `lem_IGint_lintegral`, and adding `import SmcBvs.Scale.Hellinger` in `Bridge.lean`). No `desktop_build.sh`, `lake`, `lean`, or NOTS builds until Manager sends the fixed `main` SHA to merge/cherry-pick.
 
-## Wave Schedule
+## v5 §4.1 Acyclic Module Graph & Import Lists
+Topological order (15 modules under `SmcBvs.Cor2G` + `Part1/`):
+`Defs, Base, Thresholds, Tools, Adapters, Core, RowInst, Dist, Select, Bridge, DistInst, SelInst, PostResid, SelResid, Proof`
 
-### Wave 1 — Narrow Start (ACTIVE, Authoring-Only)
-- **W1-T (Track T — Astra high):** `Lean/SmcBvs/Cor2G/Part1/Tools.lean` (additive):
-  - `lemSC_net_tail`: half-net tail bound `P(‖W‖² > 8ϰx) ≤ 5^d exp(-x + 9b³x^{3/2}/√n)` for `1 ≤ d`, `1 ≤ ϰ`, `0 < x`, `√(2x) ≤ √n/(4b)`.
-  - `lemSC_crit_mgf` (Route B from `lemSC_trunc_mgf` at `λ = (1 - d/R²)/vkR`): power `1/ϰ` truncated moment `≤ 2 exp(24b³R³/√n) (4eR²/d)^{d/2}`; single `hvk : 1 ≤ varkappa` binder (per N2).
-  - Paper `(1.1)` (`section OrthScore`): `scoreSum_orth_eq` (orthogonal invariance via `O = Λ' Corr(x_D) Λᵀ`, no inverse needed, empty-safe), `scoreSum_sq_eq_add_cond` (`‖W_D‖² = ‖W_A‖² + ‖W_{D|A}‖²`), `scoreSum_union_sq_eq`, and `scoreSum_cond_sq_le_union` (`‖W_{S₀∪J|S₀}‖² ≤ ‖W_{S₀∪J}‖²`).
-- **W1-B (Track B low-level — Opus CP high):** NEW standalone additive module `Lean/SmcBvs/Cor2G/Part1/P1BThresholds.lean` (importing only `SmcBvs.Cor2G.Part1.Thresholds`):
-  - §1 New/changed constants (`p1b_CW`, `p1b_CR`, `p1b_Cq`, `p1b_rhou`) and positivity/lower-bound lemmas.
-  - §2 `P1BPar` and projections for surviving §2.1 & §3.1 constants (dropping `lam`, `Gam`, `CA`, `vkn`, `om`, `lam2`).
-  - §3 Reduced §2.2 sequences (`q`, `dn`, `j1`, `rhon`, `eps1`, `eps2`, `eps1Star`, `eps2Star`, `eps3Star`, `Dn`, `hnSeq`, `sign`, `qSup`) and endpoint monotonicity.
-  - §4 `CondI` (conditions (a)–(e)), `ev_CondI`, `exists_nI`, scalar `(2.3)` `sq_add_le_add_hn`, Lemma 2.1 radius `xd_le_CR_sq`, Sup(b) scalar facts (`qSup_rpow_vk_le`, `exp_s_mul_qSup_le`, `Cq_mul_rNKappa_le_one`, `rNKappa_le_one`, `inv_sq_le_rNKappa`, `log_rNKappa`).
-  - §5 `CondII` (conditions (II-1), (II-2)), `ev_CondII`, `exists_nII`, N3 direct-to-`cc` margins (no `ccp`), Lemma U scalar noise/rate bounds.
-  - §6 `Ksel` family + `sum_tail_le_Ksel` + `KselMax` + `rpow_sum_le`, and NEW-arity common selection witnesses `ThetaEps`, `Keps` (memo §3: taking `ε s A cψ κbar varkappa`, independent of `cw`) + `tail_le_third` (`16 exp(ρ_w) K Θ^{-2/3} ≤ ε/3`).
+| Module | Exact `Part1` / Cor2G / External Imports |
+|---|---|
+| `Defs` | `Statement` |
+| **`Base`** | `Defs` |
+| `Thresholds` | `Base` |
+| `Tools` | `Defs`, `Probability.Gaussian`, `Design.LDes`, `Design.BR` |
+| **`Adapters`** | `Tools`, `GenericProb`, `DetFacts` |
+| **`Core`** | `Base`, `Thresholds`, `Posterior.ClosedForm` |
+| **`RowInst`** | `Core`, `Adapters`, `Tools`, `DetFacts`, `LinAlg.Spectral` |
+| `Dist` | `Core`, `Hellinger.Reduction`, `Posterior.ClosedForm` |
+| `Select` | `Core`, `Posterior.ClosedForm` |
+| `Bridge` | `Adapters`, `Thresholds`, `Dist`, `Select`, `CapPosterior`, `DetFacts`, `GenericProb`, **`Scale.Hellinger`** *(from `lean/fix-main-cor2g`)* |
+| `DistInst` | `Bridge`, `RowInst` |
+| `SelInst` | `Bridge`, `RowInst` |
+| `PostResid` | `DistInst`, `Posterior.GaussInt` |
+| `SelResid` | `SelInst` |
+| `Proof` | `Statement`, `PostResid`, `SelResid`, `Part2.Bridge` |
 
-### Hold Gate A — Main Fix Cherry-Pick & Wave 1 Compile Verification
-- Cherry-pick Manager's fix commit for `wzs_eq` / `lem_IGint_lintegral` onto `lean/p1b-cor2g`.
-- Compile-verify `Part1/Tools.lean` and `Part1/P1BThresholds.lean` (desktop single-file `desktop_build.sh lean` or NOTS `smclean-p1bc2g-*`).
+## Non-Blocking Notes from `REVIEW_LEAN_SKETCH_V5.md` (`9e4d55de`)
+1. **(i) `SmcBvs.ThmS.FD.Chi` in `Tools.lean`:** Only needed if SC(c) took Route A. Track T used **Route B** (`27e40280`), so this extra import is **not needed**.
+2. **(ii) Private proof ownership:** Move `candRes_mgf`, `candRes_sq_int`, `E3_mono`, and `noexc_of` with their row callers into `RowInst.lean`; move `P1D.ev_log_ge` into `Thresholds.lean`.
+3. **(iii) Window spelling in `ridge_up`:** Spell `qw pp n` as `(toP1Par pp hv).q n`.
 
-### Hold Gate B — Pod 1 v4 Interface Freeze
-- Receive `LEAN_SKETCH_PART1.md` v4 (B1–B4, N1–N3 resolved + non-author re-check passed).
-- Reconcile exact module layering (`Base` / `Core` / `RowInst` / adapter placement) with v4 before releasing Wave 2.
+## Wave Schedule (v5 §4.2 Release Order)
 
-### Wave 2 — Track B Interface Freeze (`Base` + `Core` Signatures)
-- Freeze `Base` and `Core` signatures (`RowSetting` with restored standing bounds B1, `RowDesFacts`, `P1CoreInputs`, `P1SelAt` interface per B4, adapter extraction per B3), integrating `P1BThresholds.lean` cleanly.
+### Wave 1 / Track T & Track B (ACTIVE, Authoring-Only)
+1. **Track T (`W1-T`, Astra high) — AUTHORED & CHERRY-PICKED (`27e40280`):**
+   - `Part1/Tools.lean` (additive): `lemSC_crit_mgf` (Route B, single `1 ≤ varkappa` binder), `lemSC_net_tail`, and `(1.1)` (`scoreSum_orth_eq`, `scoreSum_sq_eq_add_cond`, `scoreSum_union_sq_eq`, `scoreSum_cond_sq_le_union`). Compile-check pending fixed `main`.
+2. **Track B:**
+   - **W1-B (Opus CP high, running):** standalone `Part1/P1BThresholds.lean` (new constants, `P1BPar`, reduced §2.2 sequences, `CondI`/`CondII` + `exists_nI`/`exists_nII`, scalar `(2.3)`/Sup(b)/Lemma U bounds, `Ksel` family, new-arity `ThetaEps`/`Keps`).
+   - **W2-Ad (Astra high, launching now):** NEW `Part1/Adapters.lean` extracting `WaveOne` (`lemBHyp_holds`, `dot_comp_equiv`, `submatrix_mulVec_comp`, `quad_reindex`, `comp_symm_comp`, `sphereNetHyp_holds`, `corrPosDefHyp_of_cp`) from `Bridge.lean` 46–192.
+   - **W2-B (next after W1-B completes):** Consolidate W1-B into `Defs.lean`, `Base.lean`, `Thresholds.lean` (including `P1D.ev_log_ge` per note (ii)), and publish frozen `Core.lean` & `RowInst.lean` signatures (`RowSetting`, `DesFacts`, `P1CoreInputs`, `Lem22`, `mkRow`, `mkRow_E0`).
+   - **Early §7 Elaboration Check (as soon as `main` fix lands):** Elaborate `X.S0 : Finset (Fin X.p)`, `I.X.μ`, and both `RowSetting` and `RedSetting` constructors before releasing `C`, `D`, `S`, `R` compile claims (authoring of `C` starts after B publishes the corrected `Lem22`, row inputs, and constructor signatures).
 
-### Wave 3 — Parallel: Track C (`Core`) + Track R (`RowInst`)
-- **Track C:** `good`, `lem2_1` (`7e^{-t}`), `lem2_2` (`E0`–`E3'`, `E4'`, `E5'`), `lemSup_a/b/c`.
-- **Track R:** Concrete row setting, `P1CoreInputs` (`SCnetT`, `SCcritJ`, `WJ_le_WT`), concrete `E0` projections (`N1`), split `inputs_mkRed`.
+### Wave 3 — Track C (`Core.lean`)
+- After B publishes the corrected `Lem22`, `P1CoreInputs`, and constructor signatures: `good`, `lem2_1` (`7e^{-t}`), `lem2_2`, `lem2_2_E4`, shared `K11`/`ell_pos`/`log_ell`/`nu_eq`/`BF_pos`/`D11` (ratio form), `aSup`, `UpsK`, `UpsK_nonneg`, `UpsK_measurable`, `lemSup_a/b/b'/b''/c`.
 
-### Wave 4 — Parallel: Track D (`Dist` / `PostResid`) + Track S (`Select` / `Bridge`)
-- **Track D:** Draw layer (`RedSetting`, event-conditional `D8` per B2), new `step5`, `propXw` (`7+1 ≤ 10`), `window` migration, remove Steps 2–3.
-- **Track S:** `P1SelAt`, `NII`, `lemU`, `lem3_5`, `under_bound`/`super_bound`, new-arity `ThetaEps`/`Keps` in `Select.lean` & `Bridge.lean`.
+### Wave 4 — Parallel: Track D (`Dist.lean`), Track S (`Select.lean`), Track R (`RowInst.lean`)
+- **Track D:** Draw layer (`RedSetting`, event-conditional `D8` per B2), `piw`, `GS`, `step4`, `An_le`, new `step5`, `far*`, `good_slice`, `propXw` (`7+1 ≤ 10`), `window` migration.
+- **Track S:** `P1SelAt` over `RowSetting` (`notExc`, size-only `post_le`, `signal`, `Q_ge_RS`, `ridge_up` using `(toP1Par pp hv).q n`, `pyth`, `sqrtV`, `NS_le_Pe`), `NII` + `exists_nII`, `Stand`, `lemU`, `under_bound`, `super_bound`, `lem3_5_tail` (keeping `log_rN`), new-arity `ThetaEps`/`Keps`, `cor2g_part1_select_reduced`.
+- **Track R:** Concrete row quantities + lemmas (`candRes_mgf`, `candRes_sq_int`, `E3_mono`, `noexc_of` per note (ii)), `mkRow`, `WTF`/`WJF` corollary of `(1.1)`, `coreInputs_mkRow`, `mkRow_E0`.
 
-### Wave 5 — Track I (`SelInst` / `SelResid`)
-- Implement `signal` (from `D6_of`/`gramE2_of`/`floor_of` with `SmallSetFloorKappa`), `ridge_up`, `NS_le_Pe`; remove `CoreIn`, `good_compl_le`, `tier1_part`, `WGF`, `SCbG_of` duplication.
+### Wave 5 — Bridge Integration (Density + Selection Splits)
+- Merge D's density edits (`mkP1Par`, `P1DistInstantiation`, `cor2g_part1_dist_impl_of_inst`) and S's selection edits (`mkSelPar`, `P1SelInstantiation`, `selInputsOf`, `ThetaEps`/`Keps` arities, `cor2g_part1_select_impl_of_inst`) into `Bridge.lean` (removing `WaveOne` now in `Adapters.lean`, keeping `import SmcBvs.Scale.Hellinger`).
 
-### Wave 6 — Track F (Final Verification Gate)
-- Verify `Statement.lean` and `Proof.lean` byte-identical to `lean-cor2g-original`.
+### Wave 6 — Parallel: Track D′ (`DistInst.lean`, `PostResid.lean`) + Track I (`SelInst.lean`, `SelResid.lean`)
+- **Track D′:** `mkRed` extending `mkRow`, `PostFacts`, `P1DistPostResidual`, `inputs_mkRed`, `p1DistInstantiation_of_residual`, `PostResid` closure.
+- **Track I:** Move `NSF`, `DelF`, `ycV_eq_smul`, `Qscore_smul`, `QSr_eq_QF`, `RSr_eq`, `sqrtV_of`, coordinate/`E₂` args from `SelResid` to `SelInst`; `post_le` transport to `X.ell`; constructors of `signal` (with `SmallSetFloorKappa`), `ridge_up`, `NS_le_Pe`; remove `CoreIn`/`good_compl_le`/`tier1_part`/`WGF`/`SCbG_of` and `DistInst` import from `SelResid`.
+
+### Wave 7 — Track F (Final Gate)
+- Verify `Statement.lean` (`ec25595fce70dc5b695651ae826190a602bf1f3e`) and `Proof.lean` (`4e0aec1b620f6a9dc11d3eaddddae00eed43a2c9`) byte-identical to `lean-cor2g-original`.
 - Update `LEDGER.md` via `Lean/scripts/lean_length.py`.
-- Run `Lean/scripts/check.sh` in FINAL mode on NOTS (`smclean-p1bc2g-final`, staged `/tmp`, `--mem=64G`).
+- Run `Lean/scripts/check.sh` FINAL mode on NOTS (`smclean-p1bc2g-final`, staged `/tmp`, `--mem=64G`).
 - Push `lean/p1b-cor2g`, report branch + SHA + log + line ledger, and STOP (no tags).

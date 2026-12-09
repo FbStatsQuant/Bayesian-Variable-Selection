@@ -4,12 +4,12 @@
 - **Branch:** `lean/p1b-cor2g` (work and push ONLY on `lean/p1b-cor2g`; never touch `main`, never create or move tags, never edit other branches).
 - **Base commit:** `051224fe9830b27ac6b982c2cbde5cd2e9d45d6c` (`main`, containing 17 verified mains including shortened Thm 1/2 and original Cor 2G).
 - **Frozen statement baseline:** tag `lean-cor2g-original` (`b15a0370095c0245cb7432db1897044e4a9194ba` / `5fcdf3d9`).
-- **Theory Pod 1 handoff (`theory/p1b-cor2g` @ `a036c905` / `cc28548e`, under `Theory_work/Dept/p1b/cor2g/`):**
+- **Theory Pod 1 handoff (`theory/p1b-cor2g` @ `a036c905` / `cc28548e` / `9e4d55de`, under `Theory_work/Dept/p1b/cor2g/`):**
   - `HANDOFF.md` (memo, Track T early release)
-  - `LEAN_SKETCH_PART1.md` v3.1 (`4308c8df`; v4 interface freeze in preparation)
+  - `LEAN_SKETCH_PART1.md` **v5 (`17d0720a`)** — frozen interface (resolves B1–B4, N1–N3, and v4 findings)
   - `LEAN_MAP.md`
-  - `REVIEW_LEAN_SKETCH_V3.md` (independent Astra re-check identifying blockers B1–B4 and non-blocking notes N1–N3)
-  - Paper commits: `b38933d3` + `dec0a492` (P1–P6, zero-Lean) and `d4a8c039` (R1–R3, Part I route rewrite)
+  - `REVIEW_LEAN_SKETCH_V3.md` and `REVIEW_LEAN_SKETCH_V5.md` (`9e4d55de`, non-author Astra re-check: **READY-WITH-NOTES**)
+  - Paper commits: `b38933d3` + `dec0a492` (P1–P6, zero-Lean) and `d4a8c039` (R1–R3, Part I route rewrite; tightening commit 3 will not touch statements/displays)
 
 ## Contacts
 - **Lean Dept Manager:** thread `mcp:launch:a2b1bd3c5f64df3b995318a546e95f39047aed5512c82d19251e8d30900478fe`, env `1fde6176-4453-43b0-82cc-70fda5110037`
@@ -22,6 +22,7 @@
 - **Target reduction:** approximately **−1,200 to −1,900 net code lines** out of Cor 2G's ~14.8k raw / 12,558 code lines in `Part1/`.
 - **Out of scope:** Part II (`Lean/SmcBvs/Cor2G/Part2/**`, Lean keeps its own constants) and the remarks.
 - **Internal `K_ε` change (memo §3):** One common witness `K_ε = 2^s(1 + Θ_ε C_q + Θ_ε) + Θ_ε C_q` independent of `c_w`; arities of `ThetaEps` / `Keps` change to take `κbar` (through `ρ_w`) and `cψ` (and `C_q` takes `s`); `Bridge.lean` binds both before `K_ε` and binds `c_w` after `K_ε`.
+- **Fixed `main` `Bridge.lean` rule:** Fixed `main` (`lean/fix-main-cor2g`, restoring `wzs_eq` and `lem_IGint_lintegral`) adds `import SmcBvs.Scale.Hellinger` to `Lean/SmcBvs/Cor2G/Part1/Bridge.lean`. **Keep `import SmcBvs.Scale.Hellinger`** whenever editing `Bridge.lean`.
 
 ## Hard Invariants (The Gate)
 1. **Statement lock:** The 8 Cor 2G mains (`SmcBvs.cor2g_part1_dist`, `cor2g_part1_select`, `cor2g_part2_dist_{fg0,fgh,fj}`, `cor2g_part2_select_{fg0,fgh,fj}`) stay **BYTE-IDENTICAL** to `lean-cor2g-original` (`b15a0370`), including `Cor2G/Statement.lean` (blob `ec25595fce70dc5b695651ae826190a602bf1f3e`), `Cor2G/Proof.lean` (blob `4e0aec1b620f6a9dc11d3eaddddae00eed43a2c9`), and everything they unfold to. If a reduction would require touching them, STOP and ask HQ.
