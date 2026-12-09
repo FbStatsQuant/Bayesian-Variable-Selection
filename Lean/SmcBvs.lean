@@ -49,3 +49,5 @@ import SmcBvs.ThmM.PartII
 import SmcBvs.ThmM.PartI
 import SmcBvs.ThmM.PartIII
 import SmcBvs.ThmM.Proof
+import SmcBvs.Cor3.Statement
+import SmcBvs.Cor3.NonVacuity
