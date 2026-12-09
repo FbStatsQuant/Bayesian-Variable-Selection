@@ -297,34 +297,6 @@ for large $n$, this needs $p\le c_w\log n$. In general, for every event $E$ of m
 with $\Ps[\Pi\{\abs S>CM'\log n\mid\DnC\}>n^{-M'}]\le n^{-M'}$ for $n\ge n_{\rm sz}(M')$} (data sets without a defined
 posterior count as failures).
 
-\begin{lemma}[The reference satisfies (SZ)]\label{A4:lemSZ}
-Assume A9$''$, A10 and the candidate A3--A6. Then (SZ; $C_{\rm sz}$) holds for $G_n$ with
-$C_{\rm sz}:=\{s(A+2)+9\}/\log2+1$, $s=s_{\Cc}$. In particular (SZ) holds under A9$'$.
-\end{lemma}
-\begin{proof}
-By Lemma~\ref{A4:lemRef}, $G_n$ satisfies A1--A6 with $s=s_{\Cc}$, $S_0=\SzC$, so $s_0\le s_{\Cc}$. Let
-$c_H^{\rm ref}$, $M_0^{\rm ref}$, $C_1^{\rm ref}$, $n_0^{\rm ref}(\cdot)$ be those of Theorem~\ref{thm:dist} for
-$(s_{\Cc},A,L,c_\psi,\bar\kappa)$ and $G_n$. Fix $M'\ge1$, put $M:=\max\{M_0^{\rm ref},M'/c_H^{\rm ref}\}$ (so
-$n^{-c_H^{\rm ref}M}\le n^{-M'}$), and let $n_{\rm sz}(M')\ge n_0^{\rm ref}(M)$ be such that
-$s_{\Cc}+C_1^{\rm ref}M\le C_{\rm sz}M'\log n$ for $n\ge n_{\rm sz}(M')$. Then $\{\abs S>C_{\rm sz}M'\log n\}\subseteq
-\{\abs S>s_0+C_1^{\rm ref}M\}$, so the event of (SZ; $C_{\rm sz}$) at level $M'$ lies in the event of~\eqref{eq:thm1}
-at level $M$ (both include the data sets without a defined posterior), of probability at most
-$n^{-c_H^{\rm ref}M}\le n^{-M'}$. Under A9$'$ the data have the law of $G_n$.
-\end{proof}
-
-\begin{lemma}[(SZ) under (K)]\label{A4:lemSZK}
-Under the hypotheses of Lemma~\ref{A4:lemSZ} and (K), (SZ; $C_{\rm sz}/\chi'$) holds for the data for every fixed
-$\chi'\in(0,\chi)$.
-\end{lemma}
-\begin{proof}
-$\Pi\{\abs S>c\mid\DnC\}$, read as $1$ on the failure set $\mathsf F$, is a function of $H_n$, the same in the two
-experiments (as $\Psi_2$ in Lemma~\ref{A4:lemMeas}); so $B$ below contains $\mathsf F$. Let $M'':=M'/\chi'\ge M'$
-($C_{\rm sz}/\chi'\ge1$). By Lemma~\ref{A4:lemSZ} at level $M''$,
-$B:=\{\Pi(\abs S>C_{\rm sz}M''\log n\mid\DnC)>n^{-M''}\}$ has $G_n^H(B)\le n^{-M''}$; by (K),
-$P_n^H(B)\le C_Kn^{-\chi M'/\chi'}+C_Ke^{-c_Kn}\le n^{-M'}$ for large $n$. As $n^{-M'}\ge n^{-M''}$, $B$ contains the
-event of (SZ; $C_{\rm sz}/\chi'$) at level $M'$.
-\end{proof}
-
 \begin{proposition}[The bridge, with its exact levels]\label{A4:propBridge}
 Let the hypotheses of Part~I hold and (SZ; $C$) hold for the law of the data; $M_0$, $c_H$ are those of Part~I(i).
 (i) If $M\ge M_0$, $M'\ge1$, $M'>c_HM$ and $\mbar\ge CM'\log n$ (so $c_w\ge CM'$), then
@@ -332,10 +304,20 @@ $\Ps[\Pi\{d_H(f,f_0)>\epsilon_n\mid\DnC\}>n^{-c_HM}]\le n^{-c_HM}$ for all large
 conclusions of Part~I(ii)(a),(b) hold for $\Pi$, $\PIP_j$, $\HPM$ and $\MPM$, with the rate $\rnk$.
 \end{proposition}
 \begin{proof}
-(i) Take $E=\{d_H(f,f_0)>\epsilon_n\}$ in~(\ref{A4:bridge}); $\Pi(\abs S>\mbar)\le\Pi(\abs S>CM'\log n)$. By the
-proof of Part~I(i) (\S\ref{A4:s2.8}), $\Piw(E)\le5n^{-4c_HM}$ off an event of probability at most $10n^{-4c_HM}$; by
-(SZ; $C$), the second term is at most $n^{-M'}$ off an event of probability at most $n^{-M'}$. As $M'>c_HM$,
-$5n^{-4c_HM}+n^{-M'}$ and $10n^{-4c_HM}+n^{-M'}$ are at most $n^{-c_HM}$ for large $n$.
+First verify the two instances of (SZ) in remark~1. Under A9$''$, A10 and candidate A3--A6, let
+$C_{\rm sz}=\{s(A+2)+9\}/\log2+1$, $s=s_{\Cc}$. At any fixed level $h\ge1$, take
+$M=\max\{M_0^{\rm ref},h/c_H^{\rm ref}\}$. Eventually $s_0+C_1^{\rm ref}M\le C_{\rm sz}h\log n$ and
+$n^{-c_H^{\rm ref}M}\le n^{-h}$. Thus Lemma~\ref{A4:lemRef} and~\eqref{eq:thm1} give $G_n^H(B_h)\le n^{-h}$ for
+$B_h:=\mathsf F\cup\{\Pi(\abs S>C_{\rm sz}h\log n\mid\DnC)>n^{-h}\}$, a Gram event by the finite model sum
+(Lemma~\ref{A4:lemMeas}). This proves (SZ; $C_{\rm sz}$) for the reference, hence under A9$'$.
+Under (K), fix $0<\chi'<\chi$ and set $h=M'/\chi'$. The failure event for (SZ; $C_{\rm sz}/\chi'$) at $M'$
+lies in $B_h$, since $n^{-M'}\ge n^{-h}$. Its probability is at most
+$C_Kn^{-\chi M'/\chi'}+C_Ke^{-c_Kn}\le n^{-M'}$ eventually.
+
+(i) Set $E=\{d_H(f,f_0)>\epsilon_n\}$. Proposition~\ref{A4:propXw} at $t=4c_HM\log n$
+(\S\ref{A4:s2.8}) gives $\Piw(E)\le5e^{-t}$ outside a set of probability at most $10e^{-t}$.
+By (SZ; $C$) and $\mbar\ge CM'\log n$, the tail in~\eqref{A4:bridge} is at most $n^{-M'}$ except with
+probability $n^{-M'}$ or less. Both $5e^{-t}+n^{-M'}$ and $10e^{-t}+n^{-M'}$ are eventually at most $n^{-c_HM}$.
 (ii) By~(\ref{A4:bridge}), $\Pi(S\not\supseteq J_n)\le\Piw(S\not\supseteq J_n)+\Pi(\abs S>C\log n)$ and
 $1-\Pi(\SzC)\le1-\Piw(\SzC)+\Pi(\abs S>C\log n)$; by (SZ; $C$) at $M'=1$ the last term is at most $n^{-1}\le\rnk$ with
 probability at least $1-n^{-1}$. Add the bounds of Part~I(ii); then apply Lemma~\ref{lem:B-post}(a),(b),(d) to $\Pi$.
@@ -381,84 +363,73 @@ against $G_n$ is $\Lambda=\prod_i[1+n^{-1/2}h(x_i,g_i)]$, and $\E_G\Lambda^2=\pr
 e^{1/4}$ (the cross term vanishes). By Cauchy--Schwarz, $\P(B)=\E_G[\Lambda\ind B]\le e^{1/8}G(B)^{1/2}$: (K) holds with
 $\chi=\frac12$, $C_K=e^{1/8}$, on any admissible design. \emph{The wider family} of remark~4 is (FG) ($\omega=W$,
 $v=V$): apply Propositions~\ref{A4:propFamily}(a) and~\ref{A4:propTransfer}. \emph{Fourth moment:} replace $\abs V\le
-C_0$ by $\sup_n\E U^4\le C_4$. Steps~1--3 do not use the bound on $V$; in Lemma~\ref{A4:lemTail}, (1) is unchanged, in
-(2) Chebyshev gives $\P\{\norm t>R,\mathcal W\}\le\frac2{c_0R^2}\E\norm{wU}^2\le\frac{2(1+C_0^2)}{c_0R^2}$, and in (3)
-$\P\{\abs{\sum_i(U_i^2-1)}>\frac34R\sqrt n\}\le16C_4/(9R^2)$. So $P_n^H(B)\le Ce^{5R^2}G_n^H(B)+C/R^2+Ce^{-cn}$ for
-$1\le R\le\sqrt n/8$. If $G_n^H(B_n)\to0$, take $R_n\to\infty$ with $e^{5R_n^2}G_n^H(B_n)\to0$: then $P_n^H(B_n)\to0$.
-This transfers Part~II(ii) (take $R$ with $C/R^2\le\varepsilon/3$, then $\varepsilon'$ with
-$Ce^{5R^2}\varepsilon'\le\varepsilon/3$) and Part~II(i) in the form
-$\Ps[\Pi\{d_H>\epsilon_n\mid\DnC\}>n^{-c_H^{\rm ref}M}]\to0$.
+C_0$ by $\sup_n\E U^4\le C_4$. Steps~1--3 and the bound on $\P(\mathcal W^c)$ still apply. The projection bound
+and Chebyshev give $\P\{\norm t>R,\mathcal W\}\le 2\E\norm{wU}^2/(c_0R^2)\le2(1+C_0^2)/(c_0R^2)$ and
+$\P\{\abs{\sum_i(U_i^2-1)}>\tfrac34R\sqrt n\}\le16C_4/(9R^2)$. Thus for $1\le R\le\sqrt n/8$,
+$P_n^H(B)\le Ce^{5R^2}G_n^H(B)+C/R^2+Ce^{-cn}$. For the density failure event $B_n$ in the transfer proof,
+$G_n^H(B_n)\to0$, so at each fixed $R\ge1$, $\limsup_n P_n^H(B_n)\le C/R^2$. Sending $R$ to infinity proves
+$\Ps[\Pi\{d_H>\epsilon_n\mid\DnC\}>n^{-c_H^{\rm ref}M}]\to0$. For selection, fix $R$ with $C/R^2\le\varepsilon/3$,
+then choose $\varepsilon'$ with $Ce^{5R^2}\varepsilon'\le\varepsilon/3$. For the events $E_i$ of that proof,
+$G_n^H(E_i)\le\varepsilon'$ eventually, and $Ce^{-cn}\le\varepsilon/3$ eventually. Thus $P_n^H(E_i)\le\varepsilon$,
+giving both $\OP(r_n)$ bounds under their respective hypotheses and the same deterministic selection implications.
 
 \paragraph{Thresholds and constants of Part~II (remark~5).} Proposition~\ref{A4:propTransfer}(ii), with the
 constants of Proposition~\ref{A4:propFamily}.
 
-\paragraph{A bounded density is not enough.} Let $U=\mathsf T/\sqrt3$, $\mathsf T$ Student-$t_3$, independent of
-$x_{\Cc}$; $U$ has a bounded density. The density of $\mathsf T$ is
-$\frac2{\pi\sqrt3}(1+\mathsf t^2/3)^{-2}\ge\frac9{2\pi\sqrt3}\mathsf t^{-4}$ for $\mathsf t^2\ge3$, so
-$\P(\abs{\mathsf T}>\mathsf y)\ge\frac{\sqrt3}\pi\mathsf y^{-3}$ for $\mathsf y\ge\sqrt3$ and
-$\P(U^2>x)\ge x^{-3/2}/(3\pi)$ for $x\ge1$. With $\pi_n:=\P(U^2>2n)\le\frac1{2n}$ (Markov),
-\[
-  \P\Big\{\sum_iU_i^2>2n\Big\}\ge\P\Big\{\max_iU_i^2>2n\Big\}=1-(1-\pi_n)^n\ge\tfrac12n\pi_n\ge c\,n^{-1/2},\qquad
-  c:=\frac1{6\pi\,2^{3/2}} .
-\]
-$\sum_iU_i^2=\sigma^{-2}\norm{y-\alpha\one-X\beta}^2$ is a function of $H_n$, and $\chi^2_n$ under $G_n$, with
-$\P(\chi^2_n>2n)\le e^{-n/8}$ (Lemma~\ref{lem:B-aux-chi}(a), $x=n/8$, $n+2n/\sqrt8+n/4\le2n$). (K) would give
-$c\,n^{-1/2}\le C_Ke^{-\chi n/8}+C_Ke^{-c_Kn}$.
+\paragraph{A bounded density is not enough.} For $U=\mathsf T/\sqrt3$, $\mathsf T$ Student-$t_3$, independent of $x_{\Cc}$,
+the density is $2/[\pi(1+u^2)^2]$. For $x\ge1$, $\P(U^2>x)\ge\pi^{-1}\int_{\sqrt x}^\infty u^{-4}\,du=x^{-3/2}/(3\pi)$.
+With $\pi_n=\P(U^2>2n)\le1/(2n)$ by Markov, independence gives
+$\P(\sum_iU_i^2>2n)\ge1-(1-\pi_n)^n\ge n\pi_n/2\ge c\,n^{-1/2}$, $c=1/(6\pi\,2^{3/2})$.
+But $\sum_iU_i^2=\sigma^{-2}\norm{y-\alpha\one-X\beta}^2$ is Gram-measurable and $\chi_n^2$ under $G_n$.
+Lemma~\ref{lem:B-aux-chi}(a) at $x=n/8$ gives $\P(\chi_n^2>2n)\le e^{-n/8}$, contradicting (K) for large $n$.
 
 %==================================================================================================
 \subsubsection{Proof of Proposition~\ref{prop:B-R2}(b),(c): the bound in (R2) cannot be dropped}\label{A4:counter}
 \label{A4:propCounter}
 The law is that of Proposition~\ref{prop:B-R2}; by its part~(a), $S_0=\SzC=\{1\}$, $\bC=e_1$, $\alpha_{\Cc}=0$,
-$\sigC=1$, $\epsC=u$, so we use the notation of \S\ref{A4:s0.2} with $\varepsilon=u$. Also $u$ is independent of
-$x_1$, $u^2\le v$ ($h(0)^2<1<v$) and $\E[Bu^2]/q=v$. Raw columns are $x_j\in\R^n$; $\widetilde P_1$ projects onto
-$\operatorname{span}\{\one,x_1\}$; $r:=(I-\widetilde P_1)u$; $N_B:=\sum_iB_i$; $\mathcal F:=\sigma(B_i,\mathsf{sg}_i,
-x_{i1}:i\le n)$; given $\mathcal F$ the $x_j=B\circ Z_j/\sqrt q$, $j\ge2$, are i.i.d.\
-$\Normal(0,q^{-1}\operatorname{diag}(B))$. $S_j:=\{1,j\}$, $\chi^2_j:=\norm{(P_{S_j}-P_{S_0})e}^2$,
-$\mathsf L_n:=(A+1)\log n$; ``uniformly'' means in $2\le j\le p$.
+$\sigC=1$ and $\epsC=u$. Write $x_j\in\R^n$ for the raw columns, $\widetilde P_1$ for projection onto
+$\operatorname{span}\{\one,x_1\}$, $r=(I-\widetilde P_1)u$, and $\mathcal F=\sigma(B_i,\mathsf{sg}_i,x_{i1}:i\le n)$.
 
-\emph{(1) Score ratio.} $w(2)/w(1)=1/(p-1)$, so
+\emph{(1) Rows.} Since $y_i=x_{i1}+u_i$ with $x_{i1}$ standard normal independent of $u_i$, $y$ is nonconstant
+almost surely for $n\ge2$. By the row law of large numbers, $\norm u^2/n\to1$, $s_y^2\to2$, and
+$(nq)^{-1}\sum_iB_iu_i^2\to\E[Bu^2]/q=v$ in probability. Since $u$ is independent of $x_1$ with covariance $I_n$,
+$\E[\norm{\widetilde P_1u}^2\mid x_1]=2$ almost surely. Hence $\norm r^2/n\to1$ and
+$\mathsf s_n^2=(nq)^{-1}\sum_i B_ir_i^2\to v$, since
+$\abs{\norm{B\circ r}-\norm{B\circ u}}\le\norm{\widetilde P_1u}=\OP(1)$.
+
+\emph{(2) Columns.} Part~(a) gives A4 and identity covariance. Apply Lemma~\ref{A4:lemE3}(i) at sparsity $2$,
+$t=\log n$, $\delta=\delta_n(2,t)=O(\sqrt{\log n/n})$. With probability at least $1-1/n$, every centred raw pair
+covariance on $\{1,j\}$ (divisor $n$) differs from $I_2$ by at most $2\delta$ in operator norm.
+Its diagonal entries are $1+O(\delta)$, so every column is retained, and its off-diagonal is $O(\delta)$, so
+$\hat\rho_{1j}=O(\delta)$ uniformly. The Schur complement gives
+$n^{-1}\norm{(I-\widetilde P_1)x_j}^2=n^{-1}\norm{x_j-\bar x_j\one}^2(1-\hat\rho_{1j}^2)=1+O(\delta)$.
+
+\emph{(3) Score ratio.} On this event use the contrasts of \S\ref{A4:s0.2} with $\varepsilon=u$ and $S_j=\{1,j\}$.
+Then $\lmin(G_{S_j})=N(1-\abs{\hat\rho_{1j}})\ge N/2$ for all large $n$, $\norm{y_c}^2=Ns_y^2=\OP(n)$,
+$b=b_0s_y^2=\OP(1)$ and $w(2)/w(1)=1/(p-1)$. Thus for every $2\le j\le p$,
 \begin{equation}\label{A4:score}
   \log\frac{\ell(S_j)}{\ell(S_0)}=-\log(p-1)-\frac12\log\frac{D_{S_j}}{D_{S_0}}
   +\nu\log\Big(1+\frac{Q_{S_0}-Q_{S_j}}{2b+Q_{S_j}}\Big).\tag{A4.5}
 \end{equation}
 
-\emph{(2) Rows.} By Chebyshev, $\sum_iu_i^2/n\to1$, $\hat s_1^2\to1$, $s_y^2\to2$, $\norm{Cx_1}^2/n\to1$, $N_B/n\to q$
-in probability; so $b=\OP(1)$, $\norm{y_c}^2=Ns_y^2=\OP(n)$. $\norm{\widetilde P_1u}^2=n\bar u^2+\{(Cx_1)^\top
-u\}^2/\norm{Cx_1}^2$ has mean $2$ ($u$ is independent of $x_1$), so $\norm r^2=\norm u^2-\norm{\widetilde P_1u}^2=
-n(1+\oP(1))$; and $\mathsf s_n^2:=(nq)^{-1}\sum_iB_ir_i^2\to v$, as $\abs{(\sum_iB_ir_i^2)^{1/2}-(\sum_iB_iu_i^2)^{1/2}}
-\le\norm{\widetilde P_1u}$ and $(nq)^{-1}\sum_iB_iu_i^2\to\E[Bu^2]/q=v$.
-
-\emph{(3) Columns.} Given $\mathcal F$, $\norm{x_j}^2\sim\chi^2_{N_B}/q$, $n\bar x_j^2\sim\{N_B/(nq)\}\chi^2_1$, and
-$(Cx_1)^\top x_j$ is centred normal with variance at most $\norm{Cx_1}^2/q$. By Lemma~\ref{lem:B-aux-chi}(a) at
-$x=\mathsf L_n$, $\P(\abs g>\sqrt{2\mathsf L_n})\le2e^{-\mathsf L_n}$ and a union bound over $p\le n^A$ columns, with
-conditional probability at least $1-6/n$, for every $j\ge2$:
-\[
-  \abs{q\norm{x_j}^2-N_B}\le2\sqrt{N_B\mathsf L_n}+2\mathsf L_n,\qquad n\bar x_j^2\le2\mathsf L_n/q,\qquad
-  \abs{(Cx_1)^\top x_j}\le\norm{Cx_1}\sqrt{2\mathsf L_n/q}.
-\]
-With (2), uniformly, $\norm{x_j}^2$, $\norm{Cx_j}^2=\norm{x_j}^2-n\bar x_j^2$ and $\norm{(I-\widetilde P_1)x_j}^2=
-\norm{Cx_j}^2-\{(Cx_1)^\top x_j\}^2/\norm{Cx_1}^2$ are $n(1+\oP(1))$, and $\abs{\hat\rho_{1j}}\le\sqrt{2\mathsf L_n/q}/
-\norm{Cx_j}=\OP(\sqrt{\log n/n})$. So with probability tending to one every column is retained and
-$\lmin(G_{S_j})=N(1-\abs{\hat\rho_{1j}})\ge N/2$ for every $j$.
-
-\emph{(4) The maximal gain.} $\chi^2_j=(r^\top x_j)^2/\norm{(I-\widetilde P_1)x_j}^2$ (projection of $u$ onto
-$(I-\widetilde P_1)x_j$), and given $\mathcal F$ the $r^\top x_j=q^{-1/2}\sum_iB_ir_iZ_{ij}$ are i.i.d.\
+\emph{(4) The maximal gain.} On the event of (2), $\chi^2_j:=\norm{(P_{S_j}-P_{S_0})e}^2=(r^\top x_j)^2/\norm{(I-\widetilde P_1)x_j}^2$ (projection of $u$ onto
+$(I-\widetilde P_1)x_j$). Given $\mathcal F$ the $r^\top x_j=q^{-1/2}\sum_iB_ir_iZ_{ij}$ are i.i.d.\
 $\Normal(0,n\mathsf s_n^2)$. Fix $\delta\in(0,1)$. A union bound gives $\P\{\max_j(r^\top x_j)^2>(2+\delta)n\mathsf
 s_n^2\log p\mid\mathcal F\}\le2p\cdot p^{-1-\delta/2}\to0$. For standard normal $g$, $\P(g\ge x)\ge\phi(x)x/(1+x^2)$
 (the difference tends to $0$ at infinity and has derivative $-2\phi(x)/(1+x^2)^2<0$); at $x^2=(2-\delta)\log p$,
 $\P(g^2\ge x^2)\ge c\,p^{-1+\delta/2}/\sqrt{\log p}$, so $\P\{\max_j(r^\top x_j)^2<(2-\delta)n\mathsf s_n^2\log p\mid
-\mathcal F\}\le\exp\{-(p-1)c\,p^{-1+\delta/2}/\sqrt{\log p}\}\to0$. With (2), (3) and $\log p=A\log n+o(1)$:
+\mathcal F\}\le\exp\{-(p-1)c\,p^{-1+\delta/2}/\sqrt{\log p}\}\to0$. With (1), (2) and $\log p=A\log n+o(1)$:
 \begin{equation}\label{A4:chimaxj}
   \max_j\chi^2_j=\{2vA+\oP(1)\}\log n .\tag{A4.6}
 \end{equation}
 
-\emph{(5) Uniformly, on the event of (3).} \Ar{D2} and Lemma~\ref{lem:B-score}(d),(b) at the floor $N/2$ give
+\emph{(5) Uniformly, on the event of (2).} \Ar{D2} and Lemma~\ref{lem:B-score}(d),(b) at the floor $N/2$ give
 $n+1\ge D_{S_j}/D_{S_0}\ge\frac{(n+1)N/2+1}{N/2+1}\ge(n+1)(1+2/N)^{-1}$.
 Next $Q_{S_0}-Q_{S_j}=y_c^\top(M_{S_j}-M_{S_0})y_c$ and
 $(P_{S_j}-P_{S_0})y_c=(P_{S_j}-P_{S_0})e$ by~\eqref{A4:eq0.1}, so \Ar{D5} at $g=N/2$ ($\lmin(G_{S_0})=N$,
 $\lmin(G_{S_j})\ge N/2$, $\eta(N/2)=2/((n+1)N)$) gives $\abs{Q_{S_0}-Q_{S_j}-\frac n{n+1}\chi^2_j}\le
 \eta(N/2)\norm{y_c}^2=\OP(1/n)$. By \Ar{D1}, $Q_{S_j}\ge\norm{(I-P_{S_j})e}^2=\norm r^2-\chi^2_j=n(1+\oP(1))$
-(by (2),~\eqref{A4:chimaxj}); by \Ar{D1}, \Ar{D4} ($\rho'=\hat s_1^2$), $Q_{S_j}\le Q_{S_0}\le\norm e^2+\hat
+(by (1),~\eqref{A4:chimaxj}); by \Ar{D1}, \Ar{D4} ($\rho'=\hat s_1^2$), $Q_{S_j}\le Q_{S_0}\le\norm e^2+\hat
 s_1^2\le n(1+\oP(1))$. With $b=\OP(1)$, $\mathsf x_j:=(Q_{S_0}-Q_{S_j})/(2b+Q_{S_j})=\{\chi^2_j+\OP(1/n)\}
 (1+\oP(1))/n\ge0$, so $\max_j\mathsf x_j=\OP(\log n/n)$, and by
 $\mathsf x-\mathsf x^2/2\le\log(1+\mathsf x)\le\mathsf x$ and $\nu=n/2+0.01$,
