@@ -1466,3 +1466,11 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - Merged `lean/cor2g @ b15a0370` into `main` (`b00763d3`; `Lean/scripts/check.sh` 1-line comment conflict resolved keeping `thm:select` alongside all 14 `MAINS`).
   - `0 sorry/admit/native_decide/axiom`; all 14 audited mains on `[propext, Classical.choice, Quot.sound]`; `Manuscript/` and `Theory_work/` untouched by the Lean merges.
 - **Theory unlocked:** C2G's parked conservative **M1** patch (superset half, paper-only) is cleared for the 13:02 CST non-author CT Fable gate alongside P2-E. Cor 2G Lean stream closed and stood down.
+
+## 2026-12-09 — Owner order: launch parallel Lean teams for Theorem 3 (NOTS) and Corollary 2 (Owls ≤10 cores)
+- **Branches (base `main` @ `9ae4b5eb`):** `lean/thm3` (`SmcBvs/ThmM/`, `thm:mis` parts (i)–(iii)) and `lean/cor2` (`SmcBvs/Cor2/`, `cor:many` parts (i)–(ii)). Existing 14 verified mains untouched.
+- **Staffing:** Each team led by `antigravity / gemini-pro-orchestrator-neon` (Orchestrator Neon) orchestrating `claudeAgent_claude_third` Opus/Sonnet/Haiku workers (`effort` ≤ `high`; no Claude Work Fables).
+- **Compute split:**
+  - **Theorem 3 → NOTS** (4/64 Slurm cap with XFS staging; reserve 2 slots briefly at 13:00 CT for the Thm 1/2 short verifiers; Desktop limited to quick single-file checks only).
+  - **Corollary 2 → Owls (≤10 cores)** via `Lean/scripts/owls_build.sh` (`OWLS_CPUSET=70-79`, `MemoryMax=40G`, offline Mathlib cache), **subject to pre-flight check** on any BNP/IT hold and why `~/.elan/bin/elan` exits 137 (`Killed`) while direct `v4.35.0-rc2/bin/{lean,lake}` works cleanly; fallback cleanly to NOTS if Owls is restricted.
+- **Gates:** CP1 (`Statement.lean`) fidelity lock via HQ advisers while helpers scaffold in parallel → zero-error `check.sh` FINAL push to `lean/thm3` & `lean/cor2` → independent verification → freeze tags & merge to `main`.
