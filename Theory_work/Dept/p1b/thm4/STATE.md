@@ -67,3 +67,6 @@ Commit rule: zero-Lean changes land after the manager's OK. Lean-impacting chang
   - one owned unit (a file region or a step) per worker;
   - gating reads stay with a non-author Fable or Astra.
   - Write phase: the A6 work is split into disjoint line-range units, each owned by one worker and spliced by the manager.
+- Lean EARLY HAND-OFF DRAFT received: `origin/lean/thm4:Lean/tasks/THM4/THEORY_HANDOFF.md` @ be52dff4e, copied to `plan/THEORY_HANDOFF_be52dff4.md`.
+  - Its §1 LOCK LIST is merged into `tools/lean_cited.txt` (54 names, stricter than the grep list). stepstable PASS on the base.
+  - Consequence: the (G1)–(G4) items of `A6:lemG` and Steps A–E of `A6:lemGauss` are on the lock list, although lemG is not formalised (PD-T4-3). Citing Lévy continuity in their place therefore moves listed items. → FLAG to the Theory manager before any commit.
