@@ -773,9 +773,11 @@ lemma fgA0_le (C0 τ σ : ℝ) (hτ : 0 < τ) (hσ : 0 < σ) (h : σ ^ 2 ≤ τ 
 
 lemma measurableSet_fgBound (k : ℕ) (C0 : ℝ) :
     MeasurableSet {p : (Fin k → ℝ) × ℝ | (∑ j : Fin k, p.1 j ^ 2) ≤ C0 ^ 2 ∧ |p.2| ≤ C0} := by
-  refine (measurableSet_le ?_ measurable_const).inter (measurableSet_le ?_ measurable_const)
-  · exact Finset.measurable_sum _ (fun j _ => ((measurable_pi_apply j).comp measurable_fst).pow_const 2)
-  · exact (continuous_abs.comp continuous_snd).measurable
+  have h1 : Measurable (fun p : (Fin k → ℝ) × ℝ => ∑ j : Fin k, p.1 j ^ 2) :=
+    Finset.measurable_sum _ (fun j _ => ((measurable_pi_apply j).comp measurable_fst).pow_const 2)
+  have h2 : Measurable (fun p : (Fin k → ℝ) × ℝ => |p.2|) :=
+    (continuous_abs.comp continuous_snd).measurable
+  exact (measurableSet_le h1 measurable_const).inter (measurableSet_le h2 measurable_const)
 
 lemma lambdaMin_one_ge (M : Matrix (Fin (0 + 1)) (Fin (0 + 1)) ℝ) (hM : M 0 0 = 1) :
     1 ≤ lambdaMin M := by
