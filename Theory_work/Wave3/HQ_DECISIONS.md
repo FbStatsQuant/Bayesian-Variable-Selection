@@ -1252,3 +1252,4 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - **Target:** the proofs reduced AS MUCH AS POSSIBLE; statements frozen.
   - **Direction:** either way (Lean ↔ paper).
   - **Pipeline:** the Theory teams own the shortened maths; after CP-B, the Lean Dept writes working Lean code (lean/thm{1,2}-short, check.sh final, CP3, freeze tags lean-thm{1,2}-short). Lean staffing: as many Opus/Sonnet CT agents as needed (owner), ramped in waves. NOTS stays at ≤2 jobs / 32 cores while BQTF has priority.
+- 2026-12-08. **Shortening scope (owner):** all theorems, theorem by theorem; Thms 1–2 first. Later theorems wait for the owner's go. Owls is open for SMC Lean builds at ≤10 cores and ≤40 GB, with a RAM guard (no new build below 30 GB available, pace down below 25 GB, stop below 15 GB or on swap).
