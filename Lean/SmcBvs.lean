@@ -44,3 +44,4 @@ import SmcBvs.Thm4.WorstCaseCore
 import SmcBvs.Thm4.Positive
 import SmcBvs.Thm4.AbstractStreamCore
 import SmcBvs.Thm4.AbstractFeynmanKac
+import SmcBvs.Thm4.ReversibilityCore
