@@ -1,12 +1,12 @@
 # Checkpoint 1: Corollary 2G statement (Lean)
 
-**SIGNED by HQ (owner delegation), 2026-12-08, at `33887b1f`** (Codex Astra 9/10 MATCH-WITH-LISTED-DEVIATIONS + HQ Fable consultant SIGN WITH CONDITIONS; zero statement changes; `D-G1`–`D-G5`, M1, M2 approved; documentation conditions 1–2 applied below, condition 3 pending NOTS job `3157493` completion).
+**SIGNED by HQ (owner delegation), 2026-12-08, at `33887b1f`** (Codex Astra 9/10 MATCH-WITH-LISTED-DEVIATIONS + HQ Fable consultant SIGN WITH CONDITIONS; zero statement changes; `D-G1`–`D-G5`, M1, M2 approved; all three documentation conditions satisfied below).
 
 Task COR2G (owner order 2026-12-08). Task lead: Gemini 4 Neon (high). Branch `lean/cor2g`.
 Signed text: `Theory_work/Dept/b1/COR2G.md` §A–§B (verbatim `phase1/PROPOSAL_FINAL.md` §3; ledger rows
 L-03 … L-07, L-10, L-28 … L-33, L-43, and Notes 3, 5, 6, 7), SIGNED 2026-12-06 by HQ under owner delegation.
 Manuscript statement: `Manuscript/jrssb_draft/sections/04_main_results.tex` (`\label{cor:manyG}`),
-`sections/03_assumptions.tex`, and appendix `appendix/A4_cor2g_part1.tex` + `A4_cor2g_part2.tex` (`\label{app:cor2g}`).
+`sections/03_assumptions.tex`, and appendix **§A.5 (`A4_cor2g_part{1,2}.tex`)** (`\label{app:cor2g}`, rendered `main.pdf` pp. 147–176).
 Lean file: `Lean/SmcBvs/Cor2G/Statement.lean` (8 main declarations; proofs `sorry` at CP1).
 
 **Appendix numbering check (per brief):** HQ's order referred to "§A.5". Verified against
@@ -112,4 +112,7 @@ manuscript §3–§4 and §A.5 (`A4_cor2g_part1/2.tex`, `main.pdf`), and the Lea
 ## 5. Build record
 
 - 2026-12-08, Lean 4.35.0-rc2 single-file elaboration check of `Lean/SmcBvs/Cor2G/Statement.lean` against cached oleans (during Astra read at `8b49ac44`): **PASS**, zero errors, exactly 8 `declaration uses 'sorry'` warnings (the 8 main theorems).
-- NOTS warm-seed + `check.sh --allow-sorry` job `3157493` (`smclean-cor2g-cp1`, 16 cores, `/scratch/fb31/smc_lean/cor2g/`) submitted via `nots_submit.sh`.
+- 2026-12-09, NOTS warm-seed + `check.sh --allow-sorry` job **`3157493`** (`smclean-cor2g-cp1`, 16 cores on `bb2u18c1`, `/scratch/fb31/smc_lean/cor2g/`, commit `8b49ac44`, log `/scratch/fb31/smc_lean/logs/cor2g-cp1-3157493.out`): **COMPLETED (exit 0, elapsed `01:59:14`, finished `2026-12-09T00:54:18-06:00`)**:
+  - Single-file `lake env lean SmcBvs/Cor2G/Statement.lean`: exit 0, zero errors, 8 `sorry` warnings (one per Cor 2G main).
+  - `check.sh --allow-sorry`: `Build completed successfully (9026 jobs)`, `sorry: 8` (`SmcBvs/Cor2G/Statement.lean` only), `admit: 0`, `native_decide: 0`, `axiom: 0`, `CHECK PASSED (checkpoint mode: sorries reported above)`.
+  - `#print axioms`: all 6 existing mains (`thm_th_dist*`, `thm_th_select`, `cor_fixed_effects`) depend only on `[propext, Classical.choice, Quot.sound]`; all 8 Cor 2G mains (`cor2g_part1_{dist,select}`, `cor2g_part2_{dist,select}_{fg0,fgh,fj}`) depend only on `[propext, sorryAx, Classical.choice, Quot.sound]`.
