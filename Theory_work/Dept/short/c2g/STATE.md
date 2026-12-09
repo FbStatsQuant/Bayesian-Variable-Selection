@@ -252,3 +252,12 @@ Part I and the correspondence table; the second Fable checks Part II and the rem
 - Coordination item from F2 (S6): Cor 2G now cites `lem:B-score`(d) and (h) (not (f), (g)); the T1 orchestrator
   has the corrected list (sent directly 23:15); to be repeated to the manager in CP-B.
 - CP-B document: `cpb_front.md` + `mk_cpb.py` → `COR2G_SHORT.md` (ledger and review sections filled at the end).
+- 23:40 CST. Misspecification branch of §A.1 removed by owner decision (T1 executes): Cor 2G cites nothing in it
+  (grep on old files and new units: zero matches; `rem:th-thresholds` is NOT cited). `origin/dept/theory-a1-short`
+  @ a3d846e9 merged into our branch (93d77223); units compile against it. Merge again before the CP-B build if it
+  moved. T2 formally withdrew request 4 and the general-window (B.1): nothing changes for the units.
+- FINAL TEXT at commit 54df4e4e: all review fixes in (one corrupted macro repaired in `c2g_rem.tex` l.38). Build 23
+  pages, 0 tex errors; chars ratio 0.76. FINAL ROUND launched: second Fable re-checks p2a, p2b, rem at 54df4e4e;
+  third Fable re-checks s1 and checks the correspondence record for Part I; controller final pass; Sonnet reruns
+  `LEDGER_AFTER.md`. Then: fill @@LEDGER@@ and @@REVIEWS@@ in `cpb_front.md`, run `mk_cpb.py` → `COR2G_SHORT.md`,
+  send CP-B to the manager (and tell the Lean Dept the units are final).
