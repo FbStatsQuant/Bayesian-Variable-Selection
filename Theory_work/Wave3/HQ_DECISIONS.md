@@ -1276,3 +1276,7 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - **Citations:** only where the cited result states exactly a step the proof already does.
   - **Route changes:** listed at CP-A only, as options for the owner.
   - **Check:** an old ↔ new correspondence table, checked at CP-B.
+- 2026-12-08. **Owner refinement: new proof strategies are allowed, with a high bar.**
+  - **Priority 1, first and main:** the same proof, made as efficient as possible.
+  - **Priority 2:** a new strategy under the SAME assumptions and statement, only if the same-proof floor is still long. Scouting starts only after the floor is known, is limited to sketch level, and is written up as a dossier: length vs floor, error risk, Lean impact, verification plan, confidence.
+  - **Decision:** HQ forwards only large-saving, controlled-risk dossiers. Nothing is executed without the owner's go.
