@@ -90,7 +90,7 @@ echo "--- error counts per Cor3 file:"; grep -oE "^error: SmcBvs/Cor3/[A-Za-z0-9
 
 echo "################ extra #check & NonVacuity axiom audit"
 cat > "$STAGE/check_extra.lean" << 'EOF'
-import SmcBvs.Cor3.Statement
+import SmcBvs.Cor3.Proof
 import SmcBvs.Cor3.NonVacuity
 #check @SmcBvs.cor_coef_Ia
 #check @SmcBvs.cor_coef_Ib

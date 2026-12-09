@@ -56,3 +56,4 @@ import SmcBvs.Cor3.Hellinger
 import SmcBvs.Cor3.PostCond
 import SmcBvs.Cor3.PartIa
 import SmcBvs.Cor3.PartIIa
+import SmcBvs.Cor3.Proof

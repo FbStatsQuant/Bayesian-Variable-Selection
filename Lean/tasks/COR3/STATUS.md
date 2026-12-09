@@ -2,33 +2,35 @@
 
 Branch: `lean/cor3`. Base: main `1e29223c` (18 verified mains); `origin/main` is now `daa0cf7f` (protected diff = 0).
 Lead: Fable 5.2 on Claude Personal (effort high) since 2026-12-09 ~16:55 CT (was Neon; antigravity quota exhausted).
-Updated: 2026-12-09 ~17:50 CT.
+Updated: 2026-12-09 17:52 CST.
 
 ## Milestones
 
 | Phase | Item | Status | Notes |
 |---|---|---|---|
-| Setup | Checkout, NOTS checkout `/scratch/fb31/smc_lean/cor3`, `cor3_stage_job.sh`, task docs | **DONE** | `970d2209b` |
-| Wave 1 (CP1) | `Cor3/Statement.lean` (5 mains, `sorry`), `Cor3/NonVacuity.lean` (0 `sorry`), `Lean/CP1_cor3.md` | **SIGNED WITH CONDITIONS (HQ, 12-09)** | Signed at `070efaa8b`, `Statement.lean` blob `c79db2bf`; the 5 headers are FROZEN. NOTS job 3165929 PASS (checkpoint mode). |
-| CP1 delta | 6th main `cor_coef_IIa_transfer` (HQ ruling on D-C3-5: add, do not change) | **SENT to HQ, pending freeze** | `0e292af7a`; `CP1_cor3.md` §1.2, row 36, D-C3-11, D-C3-12; conditions 1–4 recorded. Not yet compiled (NOTS down). |
-| Wave 2 (Helpers) | `Cor3/Norms.lean` (Sonnet), `Cor3/Hellinger.lean` (Astra), `Cor3/PostCond.lean` (Opus) | **AUTHORED, compile loop** | 0 `sorry`, never compiled. NOTS job 3166383 (`w2a`, at `74ba86d23`) was running when NOTS became unreachable (~17:15 CT). |
-| Wave 3 (Parts) | `PartIa.lean` (Astra), `PartIb.lean` (Opus CT), `PartIIa.lean` (Astra; transfer + both signed II-a mains), `PartIIb.lean` (Opus CT) | **AUTHORING** | Launched ~17:45 CT in worktrees from `0e292af7a`; each proves `Cor3.coef_*` with the verbatim main statement. |
-| Theory locks | `Lean/tasks/COR3/THEORY_LOCKS.md` for Theory Pod 5 (manager order) | **IN PROGRESS** | Sonnet chore; due to the Theory manager within the hour. |
-| Wave 4 (Assembly & Final Gate) | `Cor3/Proof.lean`, `cor3_transfer_witness`, merge `origin/main`, NOTS `check.sh` FINAL | **PENDING** | Every job must end before 08:00 CST 12-10. Then report to the manager and STOP. |
+| Setup | NOTS checkout, stage job, task docs | **DONE** | `970d2209b` |
+| Wave 1 (CP1) | 5 mains + witnesses + `CP1_cor3.md` | **SIGNED WITH CONDITIONS (HQ, 12-09)** | Signed at `070efaa8b` (`Statement.lean` blob `c79db2bf`); 5 headers FROZEN. Cold job 3165929 PASS (checkpoint mode). |
+| CP1 delta | 6th main `cor_coef_IIa_transfer` | **FROZEN by HQ (12-09, at `0e292af7a`, header only)** | Conditions 1–4 and the comment-only fix recorded in `CP1_cor3.md`. |
+| Wave 2 (Helpers) | `Norms`, `Hellinger`, `PostCond` | **COMPILE (warm job)** | 9 errors on first compile, one fix round each (FIX-Norms Sonnet, FIX-Hellinger Opus, PostCond author Opus). 0 `sorry`. |
+| Wave 3 (Parts) | `PartIa` (Astra), `PartIIa` (Astra) | **COMPILE (warm job), 0 `sorry`** | `PartIa` first try; `PartIIa` one one-token fix by the lead (`zero_le _` → `zero_le`). |
+| Wave 3 (Parts) | `PartIb` (Opus CT), `PartIIb` (Opus CT) | **AUTHORING** | Launched ~17:10 CST from `0e292af7a`. |
+| Wave 4 (Assembly) | `Cor3/Proof.lean`: 6 mains, CP1 headers byte for byte (checked by script against `070efaa8b` / `0e292af7a`) | **4 of 6 PROVED** | Warm job r07, `check.sh --allow-sorry`: `cor_coef_Ia`, `cor_coef_IIa_transfer`, `cor_coef_IIa`, `cor_coef_IIa_window` = 3 standard axioms; `cor_coef_Ib`, `cor_coef_IIb` still `sorry`. `Statement.lean` keeps the definitions only. |
+| Final gate | `cor3_transfer_witness`, merge `origin/main`, cold NOTS `check.sh` FINAL | **PENDING** | Every job must end before 08:00 CST 12-10. Then report to the manager and STOP. |
+| Theory locks | `Lean/tasks/COR3/THEORY_LOCKS.md` | **DONE, sent** | `b38e2203b`; Theory Pod 5 briefed with it. Tell the Theory manager at the Cor 3 Lean freeze. |
 
 ## NOTS
 
-- **Unreachable from the desktop since ~17:15 CT** (ssh timeout); the manager is escalating.
-- Overnight guideline (manager, until ~08:00 CST 12-10): ~10 concurrent 16-core Lean jobs department-wide; one job per
-  independent module group; no duplicates; clean up build trees.
-- `Lean/scripts/nots/cor3_iter_job.sh` (warm iteration job: stage once, serve queued compile requests) is on the
-  branch; not yet installed or submitted.
+- Reach NOTS as `ssh -J owls nots` (desktop port 22 times out). Astra/Codex is OUT until 12-16: Opus/Sonnet only.
+- Warm iteration job `smclean-cor3-iter` 3167567 (4 h walltime from 17:18 CST, 40 min idle exit): compile round trip
+  about 30 s via `Lean/scripts/nots/cor3_iter_req.sh`. Usage: `Lean/scripts/nots/ITER_JOB_USAGE.md`.
 
 | Job | SHA | Label | Result |
 |---|---|---|---|
-| 3165885 | `3592e930c` | cp1 | FAIL (`NonVacuity.lean` numerals in `Fin (trOV.p n)`) |
-| 3165929 | `070efaa8b` | cp1 | PASS (checkpoint mode) |
-| 3166383 | `74ba86d23` | w2a (helpers, first compile) | unknown (NOTS unreachable) |
+| 3165885 | `3592e930c` | cp1 (cold) | FAIL (`NonVacuity.lean` numerals) |
+| 3165929 | `070efaa8b` | cp1 (cold) | PASS (checkpoint mode) |
+| 3166383 | `74ba86d23` | w2a (cold) | CANCELLED after 32 min in the build step; superseded by the warm job |
+| 3167786 | n/a | clean | 1-core cleanup of `/tmp/smclean-cor3-3166383` on `bc12u33n3` |
+| 3167567 | `dda43efae` + overlays | iter (warm) | r01–r07 served; r07 = full build + `check.sh --allow-sorry` PASS with 2 `sorry` |
 
 ## Open items carried by Wave 2 (from the worker reports)
 

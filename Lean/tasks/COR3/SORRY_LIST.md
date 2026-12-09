@@ -1,14 +1,16 @@
 # Corollary 3 (`cor:coef`) `sorry` Ledger (`Lean/tasks/COR3/SORRY_LIST.md`)
 
-Updated: `2026-12-09 17:05 CT` (branch `lean/cor3`, CP1 commit `070efaa8b`, NOTS job 3165929).
+Updated: `2026-12-09 17:52 CST` (branch `lean/cor3`; warm NOTS job 3167567, request `r07-proof`, `check.sh --allow-sorry`).
 
-## Remaining `sorry`s: **6** (the five signed CP1 mains and the transfer main `cor_coef_IIa_transfer`; helpers `Norms`, `Hellinger`, `PostCond`, `NonVacuity` have 0)
+## Remaining `sorry`s: **2** (both in `Lean/SmcBvs/Cor3/Proof.lean`; every other `Cor3/` file has 0)
 
-| # | Main declaration (`SmcBvs`) | File | Paper label | Status |
+| # | Main declaration (`SmcBvs`) | Paper label | Status | Axioms (warm job, r07) |
 |---|---|---|---|---|
-| 1 | `SmcBvs.cor_coef_Ia` | `Lean/SmcBvs/Cor3/Statement.lean` | Cor 3 Part (I-a) | OPEN (statement at CP1; proof in Waves 3-4) |
-| 2 | `SmcBvs.cor_coef_Ib` | `Lean/SmcBvs/Cor3/Statement.lean` | Cor 3 Part (I-b) | OPEN (statement at CP1; proof in Waves 3-4) |
-| 3 | `SmcBvs.cor_coef_IIa` | `Lean/SmcBvs/Cor3/Statement.lean` | Cor 3 Part (II-a) | OPEN (statement at CP1; proof in Waves 3-4) |
-| 4 | `SmcBvs.cor_coef_IIa_window` | `Lean/SmcBvs/Cor3/Statement.lean` | Cor 3 Part (II-a) `n₁(M)` | OPEN (statement at CP1; proof in Waves 3-4) |
-| 5 | `SmcBvs.cor_coef_IIb` | `Lean/SmcBvs/Cor3/Statement.lean` | Cor 3 Part (II-b) | OPEN (statement at CP1; proof in Waves 3-4) |
-| 6 | `SmcBvs.cor_coef_IIa_transfer` | `Lean/SmcBvs/Cor3/Statement.lean` | Cor 3 Part (II-a) transfer / Thresholds | OPEN (CP1 delta pending HQ freeze; proof W3-IIa) |
+| 1 | `cor_coef_Ia` | Cor 3 Part (I-a) | **PROVED** (`Cor3.coef_Ia`, `PartIa.lean`) | propext, Classical.choice, Quot.sound |
+| 2 | `cor_coef_Ib` | Cor 3 Part (I-b) | **OPEN** (`sorry`; W3-Ib writing `PartIb.lean`) | + sorryAx |
+| 3 | `cor_coef_IIa_transfer` | Cor 3 Part (II-a) transfer / Thresholds | **PROVED** (`Cor3.coef_IIa_transfer`, `PartIIa.lean`) | propext, Classical.choice, Quot.sound |
+| 4 | `cor_coef_IIa` | Cor 3 Part (II-a) | **PROVED** (`Cor3.coef_IIa`, from the window main) | propext, Classical.choice, Quot.sound |
+| 5 | `cor_coef_IIa_window` | Cor 3 Part (II-a) `n₁(M)` | **PROVED** (`Cor3.coef_IIa_window`, from the transfer main) | propext, Classical.choice, Quot.sound |
+| 6 | `cor_coef_IIb` | Cor 3 Part (II-b) | **OPEN** (`sorry`; W3-IIb writing `PartIIb.lean`) | + sorryAx |
+
+Evidence so far is from the warm iteration job (development). CP/FINAL evidence comes only from the cold stage job.
