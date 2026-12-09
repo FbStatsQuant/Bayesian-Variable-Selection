@@ -9,12 +9,12 @@ Never `git commit -a`; commit pod notes with `git commit -- Theory_work/Dept/p1b
 commit and the route commit; LF endings. Astra work committed and pushed 06:10–06:25 CT 2026-12-10 at the latest.
 
 ## Phase
-1. Reduction plan: in preparation.
+1. Reduction plan: `PLAN.md` (F-LEAD) sent to the Theory manager; awaiting OK. Package Z1,Z3–Z6 (zero-Lean, −4.2 to −5.6 pp) + R0,R1,R2,R3 (route, −5.5 to −7.1 pp); 37.3 → ~26 pp.
 
 ## Agents
 | Id | Agent | Task | Output | Status |
 |---|---|---|---|---|
-| F-LEAD | Fable 5.2 CP high | primary reduction analysis | `PLAN.md` | running (task ...0ab215be) |
+| F-LEAD | Fable 5.2 CP high | primary reduction analysis | `PLAN.md` | PLAN DONE (task ...0ab215be; thread kept for writing) |
 | A-MAP | Astra 6.2 high | refreshed §A.1 usage map + paper→Lean map | `USAGE_MAP_NOW.md`, `LEAN_MAP.md` | DONE: §A.1 16.7 pp, §A.2 10.0, §A.3 10.6; Lean T1-only 5,981, T2-only 6,080, shared 10,047 (task ...fe3a7dad) |
 | A-S1 | Astra 6.2 high | independent Thm 1 route scout | `SCOUT_T1.md` | DONE: −265–370 lines best case; no gap (task ...ef5b92c2) |
 | A-S2 | Astra 6.2 high | independent Thm 2 route scout (incl. O3) | `SCOUT_T2.md` | DONE: −190–255 lines, Lean −750–1450 est.; O3 transfers (task ...bbfe56a6) |
