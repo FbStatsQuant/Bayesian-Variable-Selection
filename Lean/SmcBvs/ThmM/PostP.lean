@@ -43,11 +43,9 @@ namespace SmcBvs.ThmM
 
 lemma measurable_igDens (a b : ℝ) : Measurable (igDens a b) := by
   unfold igDens
-  first
-  | exact Measurable.ite measurableSet_Ioi
-      ((measurable_const.mul (measurable_id.pow_const _)).mul
-        (Real.measurable_exp.comp (measurable_const.div measurable_id))) measurable_const
-  | exact Measurable.ite measurableSet_Ioi (by fun_prop) measurable_const
+  exact Measurable.ite measurableSet_Ioi
+    ((measurable_const.mul (measurable_id.pow_const _)).mul
+      (Real.measurable_exp.comp (measurable_const.div measurable_id))) measurable_const
 
 lemma igMeasure_Iic {ν B : ℝ} : igMeasure ν B (Set.Iic 0) = 0 := by
   unfold igMeasure
@@ -116,7 +114,9 @@ theorem ig_moment_one {ν B : ℝ} (hν : 2 < ν) (hB : 0 < B) :
   have hBB : B ^ ν * B ^ (-(ν - 1)) = B := by
     rw [← Real.rpow_add hB, show ν + -(ν - 1) = 1 by ring, Real.rpow_one]
   calc B ^ ν / ((ν - 1) * Real.Gamma (ν - 1)) * (Real.Gamma (ν - 1) * B ^ (-(ν - 1)))
-      = (B ^ ν * B ^ (-(ν - 1))) / (ν - 1) * (Real.Gamma (ν - 1) / Real.Gamma (ν - 1)) := by ring
+      = (B ^ ν * B ^ (-(ν - 1))) / (ν - 1) * (Real.Gamma (ν - 1) / Real.Gamma (ν - 1)) := by
+        have hν1 : ν - 1 ≠ 0 := by linarith
+        field_simp
     _ = B / (ν - 1) := by rw [hBB, div_self hG0, mul_one]
 
 /-- **`A3:P` item 3, second moment**: `E v² = B²/((ν-1)(ν-2))` for `v ∼ IG(ν, B)`. -/
@@ -146,7 +146,10 @@ theorem ig_moment_two {ν B : ℝ} (hν : 2 < ν) (hB : 0 < B) :
     rw [← Real.rpow_add hB, show ν + -(ν - 2) = ((2 : ℕ) : ℝ) by push_cast; ring, Real.rpow_natCast]
   calc B ^ ν / ((ν - 1) * ((ν - 2) * Real.Gamma (ν - 2))) * (Real.Gamma (ν - 2) * B ^ (-(ν - 2)))
       = (B ^ ν * B ^ (-(ν - 2))) / ((ν - 1) * (ν - 2))
-          * (Real.Gamma (ν - 2) / Real.Gamma (ν - 2)) := by ring
+          * (Real.Gamma (ν - 2) / Real.Gamma (ν - 2)) := by
+        have hν1 : ν - 1 ≠ 0 := by linarith
+        have hν2 : ν - 2 ≠ 0 := by linarith
+        field_simp
     _ = B ^ 2 / ((ν - 1) * (ν - 2)) := by rw [hBB, div_self hG0, mul_one]
 
 lemma ig_integrable_id {ν B : ℝ} (hν : 2 < ν) (hB : 0 < B) :
@@ -166,7 +169,7 @@ lemma ig_integrable_sq {ν B : ℝ} (hν : 2 < ν) (hB : 0 < B) :
 /-- **`A3:P` item 3, variance**: `Var v = B²/((ν-1)²(ν-2))` for `v ∼ IG(ν, B)`. -/
 theorem ig_variance {ν B : ℝ} (hν : 2 < ν) (hB : 0 < B) :
     ∫ v, (v - B / (ν - 1)) ^ 2 ∂(igMeasure ν B) = B ^ 2 / ((ν - 1) ^ 2 * (ν - 2)) := by
-  haveI := igMeasure_isProb (ν := ν) (B := B) (by linarith) hB
+  have := igMeasure_isProb (ν := ν) (B := B) (by linarith) hB
   have hi1 := ig_integrable_id hν hB
   have hi2 := ig_integrable_sq hν hB
   set M := B / (ν - 1) with hM
@@ -195,7 +198,7 @@ lemma lemma_H {k : ℕ} (Px : Measure (Fin k → ℝ)) (hPx : IsProbabilityMeasu
     (hint : Integrable (fun x => (m₁ x - m₂ x) ^ 2) Px) :
     hellinger Px m₁ v₁ m₂ v₂ ^ 2 ≤
       (v₁ / v₂ - 1) ^ 2 + (∫ x, (m₁ x - m₂ x) ^ 2 ∂Px) / (4 * v₂) := by
-  haveI := hPx
+  have := hPx
   refine (hellinger_sq_le Px hm₁ hm₂ hv₁ hv₂).trans (add_le_add (le_refl _) ?_)
   have hminm : Measurable fun x => min 1 ((m₁ x - m₂ x) ^ 2 / (4 * v₂)) := by fun_prop
   have hmini : Integrable (fun x => min 1 ((m₁ x - m₂ x) ^ 2 / (4 * v₂))) Px :=
@@ -362,7 +365,7 @@ theorem lintegral_sqnorm_gauss_le {κ : Type*} [Fintype κ] [DecidableEq κ] {B 
         rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
     _ ≤ ENNReal.ofReal (1 / lam) * ENNReal.ofReal ((Fintype.card κ : ℝ) *
           ((2 * Real.pi) ^ ((Fintype.card κ : ℝ) / 2) * B.det ^ (-(1 : ℝ) / 2))) :=
-        mul_le_mul_left' (lintegral_quad_gauss_le hB m) _
+        mul_le_mul_right (lintegral_quad_gauss_le hB m) _
     _ = _ := by
         rw [← ENNReal.ofReal_mul hl]
         congr 1
@@ -504,7 +507,7 @@ theorem theta_lintegral_le {n k : ℕ} (hn : 1 ≤ n) (D : Data n k) (S : Finset
             Real.exp (-((θ - m) ⬝ᵥ Bm *ᵥ (θ - m) / 2)))
       ≤ ENNReal.ofReal (K * P) * ENNReal.ofReal Ir
         + ENNReal.ofReal (K * R) * ENNReal.ofReal ((S.card : ℝ) * ((n : ℝ) * v) / (((n : ℝ) + 1) * g)
-            * Ir) := add_le_add (le_refl _) (mul_le_mul_left' hgauss _)
+            * Ir) := add_le_add (le_refl _) (mul_le_mul_right hgauss _)
     _ = ENNReal.ofReal (P + R * ((S.card : ℝ) * ((n : ℝ) * v) / (((n : ℝ) + 1) * g)))
           * ENNReal.ofReal (K * Ir) := by
         rw [← ENNReal.ofReal_mul (mul_nonneg hK0 hP), ← ENNReal.ofReal_mul (mul_nonneg hK0 hR),
@@ -544,7 +547,7 @@ lemma kappaN_nonneg {n k : ℕ} (D : Data n k) (meanX : Fin k → ℝ) {Lc : ℝ
 
 lemma meanErr_nonneg {n k : ℕ} (D : Data n k) (S : Finset (Fin k)) (β : Fin k → ℝ) :
     0 ≤ meanErr D S β :=
-  Finset.sum_nonneg fun j _ => sq_nonneg _
+  Finset.sum_nonneg fun _ _ => sq_nonneg _
 
 /-- **Step 1** (`A3:sec-i`): with `Δ(x) = (ȳ + (x - x̄)ᵀb) - (α + xᵀβ) = a_Δ + (x - m)ᵀδ`, `δ = b - β`,
 `E_xΔ² = a_Δ² + E_x((x-m)ᵀδ)² ≤ e_n + κ_n ‖δ‖²`; `Δ²` is `Px`-integrable. -/
@@ -557,7 +560,7 @@ theorem ex_delta_sq_le {n k : ℕ} (D : Data n k) (S : Finset (Fin k)) (θ : S �
     Integrable (fun x => (fittedMean D S θ x - (α + ∑ j, x j * β j)) ^ 2) Px ∧
       ∫ x, (fittedMean D S θ x - (α + ∑ j, x j * β j)) ^ 2 ∂Px
         ≤ eN D meanX α β + kappaN D meanX Lc * ∑ j, (betaOrig D S θ j - β j) ^ 2 := by
-  haveI := hPx
+  have := hPx
   obtain ⟨δ, hδ⟩ : ∃ δ : Fin k → ℝ, δ = fun j => betaOrig D S θ j - β j := ⟨_, rfl⟩
   obtain ⟨a, ha⟩ : ∃ a : ℝ, a = (ybar D - α - ∑ j, meanX j * β j)
       - ∑ j, (xbar D j - meanX j) * betaOrig D S θ j := ⟨_, rfl⟩
@@ -740,7 +743,7 @@ lemma integrable_PsiV {n k : ℕ} (hn : 4 ≤ n) (D : Data n k) (S : Finset (Fin
     Integrable (fun v => PsiV D S g dm Lc σ2 meanX α β v) (igMeasure (nuPost n) (bPost D S)) := by
   have hν := nuPost_gt_two hn
   have hb := bPost_pos (by omega) D S
-  haveI := igMeasure_isProb (ν := nuPost n) (B := bPost D S) (by linarith) hb
+  have := igMeasure_isProb (ν := nuPost n) (B := bPost D S) (by linarith) hb
   have hi1 := ig_integrable_id hν hb
   have hi2 := ig_integrable_sq hν hb
   have hA : Integrable (fun v : ℝ => (sy D ^ 2 / σ2) ^ 2 * v ^ 2) (igMeasure (nuPost n) (bPost D S)) :=
@@ -774,7 +777,7 @@ theorem integral_PsiV {n k : ℕ} (hn : 4 ≤ n) (D : Data n k) (S : Finset (Fin
       = hellMeanBound D S g dm Lc σ2 meanX α β := by
   have hν := nuPost_gt_two hn
   have hb := bPost_pos (by omega) D S
-  haveI := igMeasure_isProb (ν := nuPost n) (B := bPost D S) (by linarith) hb
+  have := igMeasure_isProb (ν := nuPost n) (B := bPost D S) (by linarith) hb
   have hi1 := ig_integrable_id hν hb
   have hi2 := ig_integrable_sq hν hb
   have hA : Integrable (fun v : ℝ => (sy D ^ 2 / σ2) ^ 2 * v ^ 2) (igMeasure (nuPost n) (bPost D S)) :=
@@ -929,7 +932,7 @@ theorem postProb_slice_hellinger_le {n k : ℕ} (hn : 4 ≤ n) (D : Data n k) (h
       _ ≤ ENNReal.ofReal (1 / ε ^ 2) * (ENNReal.ofReal (PsiV D S g dm Lc σ2 meanX α β v)
             * (ENNReal.ofReal (modelPrior D S * mS D S)
               * ENNReal.ofReal (igDens (nuPost n) (bPost D S) v))) :=
-          mul_le_mul_left' (theta_lintegral_le hn1 D S hv hg hG hP hR) _
+          mul_le_mul_right (theta_lintegral_le hn1 D S hv hg hG hP hR) _
       _ = _ := by
           rw [ENNReal.ofReal_mul hε2]
           ring
@@ -954,7 +957,7 @@ theorem postProb_slice_hellinger_le {n k : ℕ} (hn : 4 ≤ n) (D : Data n k) (h
       _ ≤ ENNReal.ofReal (1 / ε ^ 2 * (modelPrior D S * mS D S))
             * ∫⁻ v, ENNReal.ofReal (igDens (nuPost n) (bPost D S) v)
               * ENNReal.ofReal (PsiV D S g dm Lc σ2 meanX α β v) :=
-          mul_le_mul_left' (setLIntegral_le_lintegral _ _) _
+          mul_le_mul_right (setLIntegral_le_lintegral _ _) _
       _ = _ := by
           rw [lintegral_ig_PsiV hn D S hg hdm hLc hσ2 meanX α β,
             integral_PsiV hn D S hg hdm hσ2 Lc meanX α β,
@@ -975,7 +978,7 @@ theorem postProb_slice_hellinger_le {n k : ℕ} (hn : 4 ≤ n) (D : Data n k) (h
         unfold SmcBvs.LX.modelMass
         simp [hne]
       rw [Finset.sum_eq_single_of_mem S hS hzero]
-      refine hslice.trans (mul_le_mul_left' ?_ _)
+      refine hslice.trans (mul_le_mul_right ?_ _)
       rw [postNum_univ_eq hn1 D]
       exact Finset.single_le_sum (f := fun S => ENNReal.ofReal (modelPrior D S * mS D S))
         (fun _ _ => bot_le) hS
@@ -998,15 +1001,13 @@ theorem postProb_slice_hellinger_le {n k : ℕ} (hn : 4 ≤ n) (D : Data n k) (h
 lemma gram_quad_empty {n k : ℕ} (D : Data n k) (g : ℝ) :
     ∀ u : (∅ : Finset (Fin k)) → ℝ, g * (u ⬝ᵥ u) ≤ u ⬝ᵥ gram D ∅ *ᵥ u := by
   intro u
-  have h1 : u ⬝ᵥ u = 0 := Finset.sum_eq_zero fun i _ => absurd i.2 (Finset.notMem_empty _)
-  have h2 : u ⬝ᵥ gram D ∅ *ᵥ u = 0 := Finset.sum_eq_zero fun i _ => absurd i.2 (Finset.notMem_empty _)
-  simp [h1, h2]
+  simp
 
 /-- For `S ≠ ∅`, `0 < g ≤ λ_min(G_S)` gives `G_S ⪰ g I`. -/
 lemma gram_quad_of_le_lambdaMin {n k : ℕ} (D : Data n k) (S : Finset (Fin k)) (hS : S.Nonempty)
     {g : ℝ} (hgl : g ≤ lambdaMin (gram D S)) :
     ∀ u : S → ℝ, g * (u ⬝ᵥ u) ≤ u ⬝ᵥ gram D S *ᵥ u := by
-  haveI : Nonempty S := hS.to_subtype
+  have : Nonempty S := hS.to_subtype
   rw [gram_eq_Aof] at hgl ⊢
   exact (le_lambdaMin_iff (isHermitian_gram _) g).mp hgl
 
@@ -1043,13 +1044,12 @@ lemma KS_mulVec_div {n k : ℕ} (hn : 2 ≤ n) (D : Data n k) (S : Finset (Fin k
     rw [Finset.sum_div, Finset.sum_mul, Finset.sum_mul, Finset.mul_sum, Finset.mul_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
     field_simp
-    ring
   · field_simp
-    ring
 
 lemma Hmat_mulVec_slabMean {n : ℕ} {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ]
     (A : Matrix ι κ ℝ) (Y : ι → ℝ) :
     Hmat n A *ᵥ slabMean n A Y = (n : ℝ) • (Aᵀ *ᵥ Y) := by
+  classical
   unfold slabMean
   rw [Matrix.mulVec_smul, Matrix.mulVec_mulVec,
     Matrix.mul_nonsing_inv _ ((Matrix.isUnit_iff_isUnit_det _).mp (posDef_Hmat n A).isUnit),
@@ -1075,7 +1075,6 @@ theorem KS_mulVec_betaBar {n k : ℕ} (hn : 4 ≤ n) (D : Data n k) (hsy : 0 < s
   rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, Finset.sum_div, Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
   field_simp
-  ring
 
 /-- `Σ̂_S + D̂_S²/((n+1)(n-1))` is invertible (it equals `D̂_S H_S D̂_S/((n+1)(n-1))`, `H_S ≻ 0`). -/
 theorem KS_det_ne_zero {n k : ℕ} (hn : 2 ≤ n) (D : Data n k) (S : Finset (Fin k))
@@ -1085,22 +1084,22 @@ theorem KS_det_ne_zero {n k : ℕ} (hn : 2 ≤ n) (D : Data n k) (S : Finset (Fi
   have hn2 : (n : ℝ) + 1 ≠ 0 := by linarith
   intro h0
   obtain ⟨z, hz0, hz⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr h0
-  have hzw : z = fun l => dcol D l * z l / dcol D l := by
+  have hzw : z = fun l : S => dcol D l * z l / dcol D l := by
     funext l
     rw [eq_div_iff (hd l l.2).ne']
     ring
-  have hHw : Hmat n (Aof D S) *ᵥ (fun l => dcol D l * z l) = 0 := by
+  have hHw : Hmat n (Aof D S) *ᵥ (fun l : S => dcol D l * z l) = 0 := by
     funext j
-    have h1 : (KS D S *ᵥ fun l => dcol D l * z l / dcol D l) j
+    have h1 : (KS D S *ᵥ fun l : S => dcol D l * z l / dcol D l) j
         = 1 / (((n : ℝ) + 1) * ((n : ℝ) - 1)) * dcol D j
-          * (Hmat n (Aof D S) *ᵥ fun l => dcol D l * z l) j :=
-      KS_mulVec_div hn D S hd (fun l => dcol D l * z l) j
+          * (Hmat n (Aof D S) *ᵥ fun l : S => dcol D l * z l) j :=
+      KS_mulVec_div hn D S hd (fun l : S => dcol D l * z l) j
     rw [← hzw, hz] at h1
     have hc : 1 / (((n : ℝ) + 1) * ((n : ℝ) - 1)) * dcol D j ≠ 0 :=
       mul_ne_zero (one_div_ne_zero (mul_ne_zero hn2 hn1)) (hd j j.2).ne'
     simp only [Pi.zero_apply] at h1 ⊢
     exact (mul_eq_zero.mp h1.symm).resolve_left hc
-  have hw0 : (fun l => dcol D l * z l) = 0 := by
+  have hw0 : (fun l : S => dcol D l * z l) = 0 := by
     by_contra hne
     have hpos := (posDef_Hmat n (Aof D S)).dotProduct_mulVec_pos hne
     rw [star_trivial, hHw, dotProduct_zero] at hpos
