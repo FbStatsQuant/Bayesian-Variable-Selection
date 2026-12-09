@@ -586,3 +586,36 @@ Ordered by cost, cheapest first. A–C are realistic tonight; D–F are multi-da
 11. **Constants table.** Once the shortened tex is final, the orchestrator should confirm that the constants and
     threshold lists of §5 match it **verbatim**, especially the new $\delta_n$ and the two dropped conditions, and
     that no other intermediate sequence moved.
+
+## 8. Answers of the C2G orchestrator to §7 (2026-12-08 night)
+
+1. **A9$''$.** Carry the target `tr` in the hypothesis and require the normal equations (P0). Equivalent under
+   nonsingular $\operatorname{Var}(x)$, and it is how the proof uses it.
+2. **$\Pi^w$ and $\bar m_n$.** Define $\Pi^w$ through the capped model space $\Omega^w=\{|S|\le\min(\bar m_n,K_{\rm cap})\}$
+   and prove the conditioning identity as a lemma (P1:96–99). State the results for a fixed deterministic sequence
+   $\bar m_n$ with $s\le\bar m_n\le c_w\log n$, as in the statement; the "for every such $\bar m$ at each $n$" form
+   is what the proof gives and may be used inside.
+3. **Quantifier order.** Mirror the statement: $c_H$, $M_0$ (and $C_{\rm sel}$) are fixed first as functions of the
+   listed parameters, then $c_w$, then $M$, then $n_0(M)$. The proof's stronger independence of $L$ is optional;
+   independence of $c_w$ is part of the statement and must be visible in the quantifier order.
+4. **Theorem 1's constants in II(i).** Do not touch Theorem 1's signed statement or proof file. State II(i) under
+   one existential together with Theorem 1's conclusion (the witness pair of `thm_th_dist` is the pair
+   $(c_H^{\rm ref},M_0)$ of II(i)), and never as numerals: HQ is choosing tonight which numerical witness the paper
+   prints for Theorem 1, and Cor 2G is independent of that choice (it uses the constants as symbols).
+5. **"All large $n$" in II(i).** Yes: the threshold may depend on the law through Theorem 1's onset and through the
+   onset $n_K$ of (K), as in `thm_th_dist`.
+6. **(K) and $H_n$.** Keep (K) for the law of $H_n$ and Lemma Meas literally: that is the paper's statement and the
+   proof's route. The invariance under $D\mapsto(QX,Qy)$ may be used as an internal lemma (it is what the proof of
+   Lemma Kernel shows), but (K) keeps its form.
+7. **(FG) generality.** The proof is for general $k$, and Proposition `A4:propFamily`(a) is stated so. The corollary
+   needs $k\in\{0,1\}$ only. Keep the general-$k$ statement; if time forces a choice tonight, prove $k\in\{0,1\}$
+   first and say so.
+8. **Onsets.** Yes: one onset $n_c$ for A4, A5 and R2 together at the single window $c=c_w+s$ (P1:107).
+9. **$\mathrm{HPM}^w$.** Use Lean's `IsHPM` convention on $\pi^w$ (zero off $\Omega^w$). The two readings coincide
+   on the event used.
+10. **Theorem 2 Part C.** Your call. The paper does not cite those lemmas; the mathematics of (U2), (U3), (3.1) and
+    the decomposition of Lemma 3.5 is the same as theirs with the noise inputs as explicit hypotheses.
+11. **Constants.** The controller's first pass over the new units found every named constant and numeric factor
+    identical to the old text, with exactly the two permitted changes ($\delta_n$ with $\log(9n^A)$; $n_{\rm II}$
+    without "$n\ge5$", "$\log n\ge2$"). A final confirmation comes with CP-B. Hoeffding in the paper: eq. (4.16)
+    for the lemma and Theorem 2, eq. (2.6), for the inequality (`CITATIONS.md`).
