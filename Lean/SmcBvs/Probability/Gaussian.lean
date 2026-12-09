@@ -9,10 +9,7 @@ Planned: Gaussian affinity; `E exp(zᵀAz/2) = det(I - A)^{-1/2}` for symmetric 
 a proper affine subspace is Lebesgue-null (Lemma D-3.1(b)).
 
 Status: complete for Theorem 1. Proved: `stdGaussPi N := Measure.pi (gaussianReal 0 1)`; rotation invariance
-`stdGaussPi_map_orth` (`Oᵀ O = 1`); linear functionals `stdGaussPi_map_dotProduct` (`aᵀz ~ N(0, a⬝a)`); scaling
-`stdGaussPi_map_smul` (`σ z ~ N(0,σ²)^{⊗N}`); (F3) `gaussianReal_one_abs_ge_le` (non-strict, stronger) /
-`gaussianReal_one_abs_gt_le`, and the `N(0,s²)` versions `gaussianReal_abs_ge_le_sigma`; (F4)
-`lintegral_exp_quad` (`E exp(zᵀAz/2) = det(1-A)^{-1/2}`, via `exists_orthDiag`, `lintegral_exp_orthDiag`);
+`stdGaussPi_map_orth` (`Oᵀ O = 1`); linear functionals `stdGaussPi_map_dotProduct` (`aᵀz ~ N(0, a⬝a)`); (F3) the `N(0,s²)` tail bounds `gaussianReal_abs_ge_le_sigma`;
 χ² instances `chiSqMgf_proj` (`P` symmetric idempotent, `tr P = r`), `chiSqMgf_dotProduct_self`,
 `chiSqMgfLe_of_le_proj` (`0 ⪯ B ⪯ P`), `lintegral_exp_le_proj` (X.md §3 Step 2 mgf bound). Lemma D-3.1(b) is
 `D1.const_y_null` (`Dist/Dist1/Noise.lean`). Not needed on the Theorem 1 chain (not proved): Cochran, Gaussian affinity.
@@ -83,18 +80,6 @@ theorem stdGaussPi_map_orth {O : Matrix (Fin N) (Fin N) ℝ} (hO : Oᵀ * O = 1)
   exact stdGaussPi_eq_map.symm
 
 
-/-- **Item 6.** Scaling: `σ z` has law `N(0, σ²)^{⊗N}`. -/
-theorem stdGaussPi_map_smul (σ : ℝ) :
-    (stdGaussPi N).map (fun z => σ • z)
-      = Measure.pi (fun _ : Fin N => gaussianReal 0 (NNReal.mk (σ ^ 2) (sq_nonneg σ))) := by
-  have h := Measure.pi_map_pi (μ := fun _ : Fin N => gaussianReal 0 1) (f := fun _ x => σ * x)
-    (fun _ => (measurable_const_mul σ).aemeasurable)
-  have e : (fun z : Fin N → ℝ => σ • z) = fun z i => σ * z i := by funext z i; rfl
-  rw [e, stdGaussPi, h]
-  congr 1; funext i
-  rw [gaussianReal_map_const_mul]
-  simp
-
 /-- **Item 2.** Linear functionals of a standard Gaussian vector are `N(0, ‖a‖²)`. -/
 theorem stdGaussPi_map_dotProduct (a : Fin N → ℝ) :
     (stdGaussPi N).map (fun z => a ⬝ᵥ z) = gaussianReal 0 (NNReal.mk (a ⬝ᵥ a) (dotProduct_self_nonneg' a)) := by
@@ -164,20 +149,6 @@ theorem gaussianReal_abs_ge_le {v : NNReal} (hv : v ≠ 0) {τ : ℝ} (hτ : 0 �
         · rw [← ofReal_measureReal]; exact ENNReal.ofReal_le_ofReal hL
     _ = ENNReal.ofReal (2 * Real.exp (-(τ ^ 2) / (2 * v))) := by
         rw [← two_mul, ENNReal.ofReal_mul (by norm_num)]; simp
-
-/-- **Item 3 (F3).** `P(√(2 x₀) ≤ |X|) ≤ 2 e^{-x₀}` for `X ~ N(0,1)`, `x₀ ≥ 0` (non-strict inequality inside:
-this is stronger than the strict version `gaussianReal_one_abs_gt_le`). -/
-theorem gaussianReal_one_abs_ge_le {x0 : ℝ} (hx0 : 0 ≤ x0) :
-    gaussianReal 0 1 {x | Real.sqrt (2 * x0) ≤ |x|} ≤ ENNReal.ofReal (2 * Real.exp (-x0)) := by
-  have := gaussianReal_abs_ge_le (v := 1) one_ne_zero (Real.sqrt_nonneg (2 * x0))
-  rw [Real.sq_sqrt (by positivity)] at this
-  convert this using 4
-  simp; ring
-
-theorem gaussianReal_one_abs_gt_le {x0 : ℝ} (hx0 : 0 ≤ x0) :
-    gaussianReal 0 1 {x | Real.sqrt (2 * x0) < |x|} ≤ ENNReal.ofReal (2 * Real.exp (-x0)) :=
-  (measure_mono (fun x (hx : Real.sqrt (2 * x0) < |x|) => (le_of_lt hx : Real.sqrt (2 * x0) ≤ |x|))).trans
-    (gaussianReal_one_abs_ge_le hx0)
 
 /-- `N(0, s²)` version: `P(s √(2 x₀) ≤ |X|) ≤ 2 e^{-x₀}`, `s > 0`. -/
 theorem gaussianReal_abs_ge_le_sigma {s : ℝ} (hs : 0 < s) {x0 : ℝ} (hx0 : 0 ≤ x0) :
@@ -328,40 +299,6 @@ lemma exists_orthDiag {A : Matrix (Fin N) (Fin N) ℝ} (hA : A.IsHermitian) :
 
 lemma mulTranspose_eq_one {U : Matrix (Fin N) (Fin N) ℝ} (hU : Uᵀ * U = 1) : U * Uᵀ = 1 := by
   exact mul_eq_one_comm.mp hU
-
-/-- **Item 4 (F4).** For `A` symmetric with `1 - A` positive definite,
-`E exp(zᵀAz/2) = det(1 - A)^{-1/2}` for `z ~ N(0, I_N)`. -/
-theorem lintegral_exp_quad {A : Matrix (Fin N) (Fin N) ℝ} (hA : A.IsHermitian) (hpd : (1 - A).PosDef) :
-    ∫⁻ z, ENNReal.ofReal (Real.exp (z ⬝ᵥ A *ᵥ z / 2)) ∂(stdGaussPi N)
-      = ENNReal.ofReal ((1 - A).det ^ (-(1 : ℝ) / 2)) := by
-  obtain ⟨U, d, hU, hAeq⟩ := exists_orthDiag hA
-  have hU' := mulTranspose_eq_one hU
-  have hd : ∀ i, d i < 1 := by
-    intro i
-    set z : Fin N → ℝ := Uᵀ *ᵥ Pi.single i 1 with hz
-    have hUz : U *ᵥ z = Pi.single i 1 := by
-      rw [hz, Matrix.mulVec_mulVec, hU', Matrix.one_mulVec]
-    have hz0 : z ≠ 0 := by
-      intro h0
-      have : (Pi.single i (1 : ℝ) : Fin N → ℝ) = 0 := by rw [← hUz, h0, Matrix.mulVec_zero]
-      have := congrFun this i
-      simp at this
-    have hpos := hpd.dotProduct_mulVec_pos hz0
-    rw [star_trivial, Matrix.sub_mulVec, dotProduct_sub, Matrix.one_mulVec, hAeq, quad_orthDiag, hUz] at hpos
-    have h2 : z ⬝ᵥ z = (U *ᵥ z) ⬝ᵥ (U *ᵥ z) := (dotProduct_mulVec_mulVec_self hU z).symm
-    rw [h2, hUz] at hpos
-    simpa [dotProduct, Pi.single_apply] using hpos
-  have hdet : (1 - A).det = ∏ i, (1 - d i) := by
-    have : 1 - A = Uᵀ * diagonal (fun i => 1 - d i) * U := by
-      rw [hAeq]
-      have : diagonal (fun i => 1 - d i) = (1 : Matrix (Fin N) (Fin N) ℝ) - diagonal d := by
-        ext i j; by_cases h : i = j <;> simp [h]
-      rw [this, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_one, hU]
-    rw [this, Matrix.det_mul, Matrix.det_mul, Matrix.det_diagonal, mul_right_comm, ← Matrix.det_mul, hU,
-      Matrix.det_one, one_mul]
-  rw [hdet, ← Real.finsetProd_rpow _ _ (fun i _ => by linarith [hd i])]
-  rw [hAeq]
-  exact lintegral_exp_orthDiag hU hd
 
 end Spectral
 

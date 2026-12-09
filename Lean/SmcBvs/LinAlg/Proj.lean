@@ -9,7 +9,7 @@ import Mathlib
 * `colProj A : Matrix ι ι ℝ` is the orthogonal projection `P_A` onto the column span of `A`
   (`P_A = 0` if `A` has no columns).  It is defined by choice from the existence theorem
   `exists_proj` (proved with Mathlib's `Submodule.starProjection` on `EuclideanSpace`); its
-  characterisation is `colProj_mulVec_mem`, `colProj_orth` (+ `colProj_unique`), and everything
+  characterisation is `colProj_mulVec_mem`, `colProj_orth`, and everything
   used later (symmetry, idempotence, `P A = A`, least squares, Pythagoras) is derived from them.
 -/
 
@@ -81,25 +81,6 @@ lemma dot_self_nonneg' {κ : Type*} [Fintype κ] (v : κ → ℝ) : 0 ≤ v ⬝�
 
 lemma dot_self_eq_zero_iff' {v : ι → ℝ} : v ⬝ᵥ v = 0 ↔ v = 0 := dotProduct_self_eq_zero
 
-/-- Uniqueness: the two properties `colProj_mulVec_mem` and `colProj_orth` fix `P_A`. -/
-lemma colProj_unique (A : Matrix ι κ ℝ) (P : Matrix ι ι ℝ) (h1 : ∀ y, ∃ θ, P *ᵥ y = A *ᵥ θ)
-    (h2 : ∀ y θ, (y - P *ᵥ y) ⬝ᵥ (A *ᵥ θ) = 0) : P = colProj A := by
-  rw [Matrix.ext_iff_mulVec]
-  intro y
-  obtain ⟨θ₁, h₁⟩ := h1 y
-  obtain ⟨θ₂, h₂⟩ := colProj_mulVec_mem A y
-  have e1 := h2 y (θ₁ - θ₂)
-  have e2 := colProj_orth A y (θ₁ - θ₂)
-  have hd : P *ᵥ y - colProj A *ᵥ y = A *ᵥ (θ₁ - θ₂) := by
-    rw [h₁, h₂, mulVec_sub]
-  have : (P *ᵥ y - colProj A *ᵥ y) ⬝ᵥ (P *ᵥ y - colProj A *ᵥ y) = 0 := by
-    have := sub_dotProduct (y - colProj A *ᵥ y) (y - P *ᵥ y) (A *ᵥ (θ₁ - θ₂))
-    rw [e1, e2, sub_zero] at this
-    have h3 : (y - colProj A *ᵥ y) - (y - P *ᵥ y) = P *ᵥ y - colProj A *ᵥ y := by abel
-    rw [h3, hd] at this
-    rw [hd]; exact this
-  exact sub_eq_zero.mp (dot_self_eq_zero_iff'.mp this)
-
 /-- `P_A (A θ) = A θ`. -/
 lemma colProj_mulVec_col (A : Matrix ι κ ℝ) (θ : κ → ℝ) : colProj A *ᵥ (A *ᵥ θ) = A *ᵥ θ := by
   obtain ⟨θ₂, h₂⟩ := colProj_mulVec_mem A (A *ᵥ θ)
@@ -115,11 +96,6 @@ lemma colProj_mul_self (A : Matrix ι κ ℝ) : colProj A * colProj A = colProj 
   intro y
   obtain ⟨θ, hθ⟩ := colProj_mulVec_mem A y
   rw [← mulVec_mulVec, hθ, colProj_mulVec_col]
-
-lemma colProj_mul_A (A : Matrix ι κ ℝ) : colProj A * A = A := by
-  rw [Matrix.ext_iff_mulVec]
-  intro θ
-  rw [← mulVec_mulVec, colProj_mulVec_col]
 
 lemma colProj_symm (A : Matrix ι κ ℝ) : (colProj A)ᵀ = colProj A := by
   classical
@@ -165,14 +141,6 @@ lemma colProj_least_squares (A : Matrix ι κ ℝ) (y : ι → ℝ) (θ : κ →
   rw [dot_sub_col_eq A y θ]
   have := dot_self_nonneg' (colProj A *ᵥ y - A *ᵥ θ)
   linarith
-
-lemma colProj_posSemidef (A : Matrix ι κ ℝ) : (colProj A).PosSemidef := by
-  refine PosSemidef.of_dotProduct_mulVec_nonneg ?_ ?_
-  · exact Matrix.isHermitian_iff_isSymm.mpr (colProj_symm A)
-  · intro y
-    simp only [star_trivial]
-    rw [dot_colProj]
-    exact dot_self_nonneg' _
 
 /-- `P_A` is Hermitian, in the exact form `P.IsHermitian` used by `chiSqMgf_proj` etc.
 (`Probability/Gaussian.lean`). -/

@@ -7,7 +7,7 @@ For a real symmetric matrix `C` on a nonempty index type:
 * `lambdaMin_eq_min_eigenvalues`: `lambdaMin C = min_i λ_i(C)` (`Matrix.IsHermitian.eigenvalues`);
 * `le_lambdaMin_iff`: `g ≤ lambdaMin C ↔ ∀ w, g * (w ⬝ᵥ w) ≤ w ⬝ᵥ C *ᵥ w` (the Rayleigh form used
   by `lem:spec(c)`).
-Also the Rayleigh bounds for each eigenvalue (`eigenvalue_le_of_rayleigh`, `le_eigenvalue_of_rayleigh`).
+Also the Rayleigh bound for each eigenvalue (`le_eigenvalue_of_rayleigh`).
 -/
 
 set_option linter.unusedSectionVars false
@@ -40,14 +40,6 @@ lemma rayleigh_eigenvalue {C : Matrix ι ι ℝ} (hC : C.IsHermitian) (i : ι) :
     ∃ v : ι → ℝ, v ≠ 0 ∧ v ⬝ᵥ C *ᵥ v = hC.eigenvalues i * (v ⬝ᵥ v) := by
   obtain ⟨v, hv, h⟩ := exists_eigenvector hC i
   exact ⟨v, hv, by rw [h, dotProduct_smul, smul_eq_mul]⟩
-
-/-- If `wᵀCw ≤ b wᵀw` for all `w`, every eigenvalue is `≤ b`. -/
-lemma eigenvalue_le_of_rayleigh {C : Matrix ι ι ℝ} (hC : C.IsHermitian) {b : ℝ}
-    (h : ∀ w : ι → ℝ, w ⬝ᵥ C *ᵥ w ≤ b * (w ⬝ᵥ w)) (i : ι) : hC.eigenvalues i ≤ b := by
-  obtain ⟨v, hv, hr⟩ := rayleigh_eigenvalue hC i
-  have := h v
-  rw [hr] at this
-  exact le_of_mul_le_mul_right this (dot_self_pos' hv)
 
 /-- If `b wᵀw ≤ wᵀCw` for all `w`, every eigenvalue is `≥ b`. -/
 lemma le_eigenvalue_of_rayleigh {C : Matrix ι ι ℝ} (hC : C.IsHermitian) {b : ℝ}

@@ -248,10 +248,6 @@ lemma gram_colSub_insert (A : Matrix ι κ ℝ) {S : Finset κ} {x : κ} (hx : x
 def GapSupp (A : Matrix ι κ ℝ) (T : Finset κ) (g : ℝ) : Prop :=
   ∀ w : κ → ℝ, (∀ j, j ∉ T → w j = 0) → g * (w ⬝ᵥ w) ≤ (A *ᵥ w) ⬝ᵥ (A *ᵥ w)
 
-lemma gapSupp_zero (A : Matrix ι κ ℝ) (T : Finset κ) : GapSupp A T 0 := by
-  intro w _
-  rw [zero_mul]; exact dot_self_nonneg'' _
-
 lemma gap_step (A : Matrix ι κ ℝ) {S T : Finset κ} {x : κ} {g : ℝ} (hx : x ∉ S)
     (hT : insert x S ⊆ T) (hg : GapSupp A T g) (θ : S → ℝ) :
     g * (1 + θ ⬝ᵥ θ) ≤ (colVecM A x - colSub A S *ᵥ θ) ⬝ᵥ (colVecM A x - colSub A S *ᵥ θ) := by
@@ -290,11 +286,6 @@ lemma Dset_insert_ge (n : ℕ) (A : Matrix ι κ ℝ) {S T : Finset κ} {x : κ}
     (((n : ℝ) + 1) * g + 1) / (g + 1) * Dfac n (colSub A S) ≤ Dfac n (colSub A (insert x S)) := by
   rw [Dfac_eq_DW, Dfac_eq_DW, gram_colSub_insert A hx]
   exact DW_step_ge n _ _ hg0 (gap_step A hx hT hg)
-
-lemma Dfac_empty (n : ℕ) (A : Matrix ι κ ℝ) : Dfac n (colSub A ∅) = 1 := by
-  unfold Dfac Hmat
-  have : IsEmpty (({} : Finset κ) : Set κ) := by simp
-  simp [Matrix.det_isEmpty]
 
 /-- Upper bound for adding columns: `D_T ≤ (n+1)^{|T|-|S|} D_S`. -/
 lemma Dfac_le_of_subset (n : ℕ) (A : Matrix ι κ ℝ) {S T : Finset κ} (hST : S ⊆ T) :
@@ -462,9 +453,6 @@ lemma gapSupp_of_lambdaMin (A : Matrix ι κ ℝ) {T : Finset κ} (hT : T.Nonemp
   rw [quad_G] at h
   rw [hdot, hmv]
   exact h
-
-lemma Dfac_ge_one_sub (n : ℕ) (A : Matrix ι κ ℝ) (S : Finset κ) : 1 ≤ Dfac n (colSub A S) :=
-  one_le_Dfac n _
 
 /-- [P1] lem:spec(e), growth upper bound: `D_T / D_S ≤ (n+1)^{|T|-|S|}` for `S ⊆ T`. -/
 theorem Dfac_ratio_le (n : ℕ) (A : Matrix ι κ ℝ) {S T : Finset κ} (hST : S ⊆ T) :
