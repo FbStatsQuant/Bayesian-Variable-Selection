@@ -38,6 +38,36 @@ Team context: `TEAM_BRIEF.md` (§8 = HQ orders of 2026-12-08).
   | W4 | Opus CT | `lem:B-scale`, `lem:B-hell` | `T1_scale_hell.tex` |
   | F2 | Fable CT (thread ...54738a58...) | the proof of Theorem 1, constants, notes 3/5/8, Cor 2(i) | `T1_thm1.tex` |
   | W5 | Sonnet CT | `REDIRECTS.md`, `REMOVED_MERGED.md`, `SYMBOLS.md`, `tex/T1_moved_to_appB.tex` | – |
+- **UPDATES after the wave was launched (manager's state sync and HQ's later messages, about 23:00 CST):**
+  - **R3 hold LIFTED**: W1 and W2 told to narrow the fixed-design lemma and the contraction bound to unit noise and
+    kappa_0 = 1/2; the general-noise paragraph goes; every value unchanged.
+  - **CP-A v1.2 signed.** Joint cell approved (one Tools section; §A.3's copy survives where identical or stronger).
+    **D5** (the one-copy merge) is a separate commit AFTER T2's selection-branch deletion and the misspec removal;
+    the surviving text must carry the signed values of BOTH THM1.md and THM2.md; where neither copy dominates keep
+    both; a non-author Fable checks it against both signed proofs. Who writes the shared copies: proposed to T2 that
+    T2 does, T1 reviews; awaiting T2's answer.
+  - **Q5 reversal approved by HQ, conditionally** (message "v1.2 is signed" in the manager's thread, 22:37 CST):
+    the working proofs' notation, if (a) the Cor 2G team confirms Cor 2G part 1 is unaffected or lists the symbols to
+    alias, (b) old labels stay as aliases, (c) the dictionary is in THM1_SHORT.md. The manager's sync said "not yet
+    answered"; asked the manager to resolve and to get C2G's (a). **Hedge in force:** W1–W4 write in §A.1's notation
+    (their sources'); F2 writes the proof of Theorem 1 in the working proofs' notation (its source's); ONE
+    transliteration pass with `SYMBOLS.md` then brings all units to the notation that stands.
+  - **c_1 stays 1/576 for good** (HQ). `lem:B-aux-subg`(iii) is kept (HQ). The remark "M = 1 is always admissible"
+    (A0e l.86–88) is kept (Cor 2G and Cor 3 use `lem:B-des` at q_n(1)). Theorem 1's size clause and constants are kept
+    exactly (Cor 2G will cite the size clause for its Gaussian reference).
+  - **OWNER DECISION: D4 APPROVED. The older misspecification branch GOES tonight; T1 executes.** Scope: all of
+    `A0h_proof_M.tex` and `A0a_setting.tex` l.161–245; `lem:B-pop` -> `A3:M0`, `lem:B-red` -> `A3:R`. Conditions:
+    every redirect in ONE commit; grep jrssb_draft and the Lean comments; zero undefined references; tag
+    `pre-cut-misspec-branch`; a non-author Fable checks the twins and redirects at CP-B; ledger as a dead-duplicate
+    cleanup, apart from Theorem 1's savings. **Agent D4X (Opus CT, own worktree) is executing it** on the
+    integration branch; report `D4_REMOVAL_REPORT.md` in that commit. Send the manager the SHA.
+  - **Integration branch `dept/theory-a1-short`** (from main 586524ea): ALL structural §A.1 tex cuts go there (T2's
+    selection-branch deletion; the misspec removal; then D5 last). Fetch and `pull --rebase` before each push; never
+    force-push; each commit compiles with zero undefined references. Merge it into `dept/theory-t1-short`.
+  - **C2G's requests answered:** keep `lem:B-aux-subg`(iv) YES; generalise `lem:B-hell`(b) NO; smoother keeps
+    `A2:smoother`(b)–(e) verbatim YES; keep `lem:B-aux-tail`(a), (b) YES. C2G's constraints on surviving statements:
+    `short/c2g/w1/E_ledger.md` §3 on `dept/theory-c2g-short`.
+  - Independence rule (owner): only a Fable who wrote none of the text counts as the gating check. F3 qualifies.
 - **After the writers report:** (1) lead reads each unit; (2) the non-author Fable (F3, thread ...8e22a959..., Claude
   Work) checks every unit against the frozen text and K5–K11 on their merits; (3) Astra reviews correctness and
   clarity; (4) compile all units with `tex/measure.py`, measure pages; (5) `THM1_SHORT.md`: statement verbatim,
