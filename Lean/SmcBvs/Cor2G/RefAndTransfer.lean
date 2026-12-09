@@ -275,7 +275,6 @@ lemma OmegaH_gramHn {n p : ℕ} (hn : n ≠ 0) (D : Data n p) : OmegaH n (gramHn
   ext S
   unfold OmegaH omegaOf Omega pret
   rw [retainedH_gramHn hn]
-  simp only [Finset.mem_filter]
 
 lemma ne_zero_of_not_exc {n p : ℕ} (D : Data n p) (hD : ¬ Exceptional D) : n ≠ 0 := by
   rintro rfl
