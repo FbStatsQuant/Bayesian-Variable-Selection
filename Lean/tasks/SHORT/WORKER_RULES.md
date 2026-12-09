@@ -30,6 +30,8 @@ need another file, stop and say so in your report, do not edit it).
 delta from `python Lean/scripts/lean_length.py --compare lean-thm2-original` (Thm 1 and Thm 2 rows). Push only your
 own branch, never force. End every commit message with `Co-Authored-By: Claude <model> <noreply@anthropic.com>`.
 
+**STANDING RULE (HQ + BQTF HQ, 2026-12-09): desktop Lean builds are SUSPENDED.** No SMC Lean build or single-file check (`desktop_build.sh`, `lake build`, `lake env lean`) restarts on the desktop without HQ's prior OK, requested through the Lean manager. Owls is off too. All compilation runs on NOTS via `nots_submit.sh` (the lead batches it; `Lean/scripts/nots/elab_batch_job.sh`).
+
 **Builds (compute is shared and strictly guarded).**
 - Desktop (this machine): ONLY via `Lean/scripts/desktop_build.sh build <module targets>` or `... lean <file>` (Git
   Bash). It holds a shared lock (one build at a time for all agents), 6 cores, RAM guard. Never run a bare `lake`

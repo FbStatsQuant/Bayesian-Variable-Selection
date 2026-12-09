@@ -126,6 +126,8 @@ work. Handbook: `POLICIES.md`.
 - Single-file checks on Owls also go through the queue: `flock
   ~/Bayesian-Variable-Selection/_local/lean/owls_build.lock nice -n 10 taskset -c 70-79 lake env lean F.lean`.
 
+**STANDING RULE (HQ + BQTF HQ, 2026-12-09): desktop Lean builds are SUSPENDED.** No SMC Lean build or single-file check (`desktop_build.sh`, `lake build`, `lake env lean`) restarts on the desktop without HQ's prior OK, requested through the Lean manager. Owls is off too. All compilation runs on NOTS via `nots_submit.sh` (the lead batches it; `Lean/scripts/nots/elab_batch_job.sh`).
+
 ### Desktop (quick iteration): DESKTOP-955G53S, 8 logical CPUs, 32 GB
 - **SUSPENDED (HQ order, 2026-12-08 night):** `desktop_build.sh` refuses to start unless `SMC_DESKTOP_ENABLED=1`,
   to be set only when HQ allows desktop builds again.
