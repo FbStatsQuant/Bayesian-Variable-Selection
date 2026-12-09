@@ -14,6 +14,9 @@ only), `lean-cor2-original` (d9f6abcb); signed `Theory_work/Dept/t3/THM3.md`; us
 - 15:2x CT: baseline build 190 pp, 0 err/undef/multi; §A.4 = pp.84–100 (Thm 3 84–94, Cor 2 94–97, notes/complements 97–100).
   Tools: `tools/build.sh`, `tools/lockcheck.sh` (lockspans.txt pending).
 - Astra A DONE: `plan/ASTRA_COR2_RECHECK.md` — all 4 scout cuts adopted (1,3 confirmed; 2,4 with fix): −81..−98 TeX lines, −14..−22 Lean (cut 2 only).
+- Astra B DONE: `plan/ASTRA_THM3_SCOUT.md` — route R1 (i) via two conditional tails claimed −30..−48 TeX, −480..−680 Lean.
+- Fable DONE: `plan/FABLE_THM3.md` — zero-Lean Z1–Z8: Thm 3 −180..−226 TeX (+ complements Z1 −113..−116), no route changes.
+- 15:5x: Fable adjudicating Astra routes (§9 of FABLE_THM3); Astra C non-author check of Z1–Z8 → `plan/ASTRA_CHECK_FABLE_THM3.md`.
 
 ## Step status
 1. Reduction plan: IN PROGRESS
