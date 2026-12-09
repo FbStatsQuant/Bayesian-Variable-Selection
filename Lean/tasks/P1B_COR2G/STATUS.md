@@ -13,8 +13,8 @@
 ## Wave 1 Tasks (Narrow Start, Authoring-Only)
 | Task | Track | Target File(s) | Model | Task ID | Status |
 |---|---|---|---|---|---|
-| W1-T | Track T | `Lean/SmcBvs/Cor2G/Part1/Tools.lean` | Astra (`codex` / `gpt-6.2-astra`, high) | pending launch | Launching |
-| W1-B | Track B (low-level) | `Lean/SmcBvs/Cor2G/Part1/P1BThresholds.lean` | Opus (`claude-personal` / `claude-opus-5-5`, high) | pending launch | Launching |
+| W1-T | Track T | `Lean/SmcBvs/Cor2G/Part1/Tools.lean` | Astra (`codex` / `gpt-6.2-astra`, high) | `node:delegated-task:command%3Amcp%3Addb1d16e-4426-405a-ad18-27e5b36c6459%3Adelegate-task%3A45b935e3-28c7-44a7-88df-0add84627b8d` | Running (worktree, authoring-only) |
+| W1-B | Track B (low-level) | `Lean/SmcBvs/Cor2G/Part1/P1BThresholds.lean` | Opus (`claude-personal` / `claude-opus-5-5`, high) | `node:delegated-task:command%3Amcp%3Addb1d16e-4426-405a-ad18-27e5b36c6459%3Adelegate-task%3A23a27877-25c0-4c05-80f9-fa9bfc7351b7` | Running (worktree, authoring-only) |
 
 ## Schedule & Reporting
 - **Codex Astra flush deadline:** 2026-12-10 06:10–06:25 CT (expires ~06:34 CT; zero Codex after flush).
