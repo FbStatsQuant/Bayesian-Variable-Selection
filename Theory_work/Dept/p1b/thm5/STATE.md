@@ -1,0 +1,15 @@
+# Pod 6 (Thm 5 `thm:bridge` + Cor 4 `cor:visit`): STATE
+
+Branch `theory/p1b-thm5`, based on main 8701b940. Manager: Opus 5.5 CP. Scope: `appendix/A7_thm5.tex` (793 lines) and this folder.
+Lock list: v0, `Lean/tasks/THM5/THEORY_LOCKS.md` on origin/lean/thm5 (v1 pending the CP1 map). The Lean is NOT frozen.
+
+## Status (2026-12-09)
+- [x] Branch created and pushed
+- [ ] PLAN (Fable lead) → Theory manager for OK
+- [ ] tools/lockcheck.sh + stepstable.py (Sonnet worker)
+- [ ] Commit A (zero-Lean), clean build, lock check, non-author Fable review PASS → SHA to manager
+- [ ] Commit B drafted plus Lean memo (HELD until the Thm 5 Lean freeze)
+- [ ] Hand-off memo for B → manager
+- [ ] Delivery
+
+## Staff log
