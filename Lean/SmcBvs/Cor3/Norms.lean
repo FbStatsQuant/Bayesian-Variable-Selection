@@ -47,9 +47,7 @@ theorem stdNorm_nonneg (tr : TruthSeq) (n : ℕ) (δ : Fin (tr.p n) → ℝ) : 0
 
 /-- Every population variance is nonnegative. -/
 theorem var_nonneg (tr : TruthSeq) (n : ℕ) (j : Fin (tr.p n)) : 0 ≤ tr.var n j := by
-  first
-  | exact variance_nonneg _ _
-  | (unfold TruthSeq.var; exact variance_nonneg _ _)
+  exact variance_nonneg _ _
 
 /-- Under `x_j ∈ L²(P_x)`, the quadratic form `δᵀ Var(x_𝒞) δ` is nonnegative. -/
 theorem covMat_quad_nonneg (tr : TruthSeq) (n : ℕ)
@@ -185,9 +183,7 @@ theorem dot_mulVec_eq_sum_support {p : ℕ} (A : Matrix (Fin p) (Fin p) ℝ) (U 
     intro j
     have h : ∑ k, A j k * δ k = ∑ k ∈ U, A j k * δ k :=
       sum_eq_sum_support U (fun k => A j k * δ k) (fun k hk => by simp [hsupp k hk])
-    first
-    | simpa only [Matrix.mulVec, dotProduct] using h
-    | exact h
+    simpa only [Matrix.mulVec, dotProduct] using h
   have h3 : δ ⬝ᵥ A *ᵥ δ = ∑ j ∈ U, δ j * (A *ᵥ δ) j :=
     sum_eq_sum_support U (fun j => δ j * (A *ᵥ δ) j) (fun j hj => by simp [hsupp j hj])
   rw [h3]
@@ -216,8 +212,8 @@ theorem lambdaMin_corrMat_mul_stdNorm_sq_le_predNorm_sq (tr : TruthSeq) (n : ℕ
     (hvar : ∀ j, 0 < tr.var n j) (U : Finset (Fin (tr.p n))) (hU : U.Nonempty)
     (δ : Fin (tr.p n) → ℝ) (hsupp : ∀ j, j ∉ U → δ j = 0) :
     lambdaMin (corrMat tr n U) * stdNorm tr n δ ^ 2 ≤ predNorm tr n δ ^ 2 := by
-  haveI : Nonempty U := hU.to_subtype
-  obtain ⟨w, hw⟩ : ∃ w : U → ℝ, w = fun j => tr.sd n j * δ j := ⟨_, rfl⟩
+  have : Nonempty U := hU.to_subtype
+  obtain ⟨w, hw⟩ : ∃ w : U → ℝ, w = fun j : U => tr.sd n j * δ j := ⟨_, rfl⟩
   have hwj : ∀ j : U, w j = tr.sd n j * δ j := fun j => congrFun hw j
   have hsd : ∀ j, 0 < tr.sd n j := fun j => Real.sqrt_pos.mpr (hvar j)
   have hray := (le_lambdaMin_iff (corrMat_isHermitian tr n U)
@@ -319,7 +315,7 @@ theorem integral_sq_centered_eq_popCovX_diag {k : ℕ} (Q : Measure ((Fin k → 
 theorem pop_euclidNorm_sq_le_pred {k : ℕ} (Q : Measure ((Fin k → ℝ) × ℝ)) (hk : 0 < k)
     (δ : Fin k → ℝ) :
     lambdaMin (popCovX Q) * euclidNorm δ ^ 2 ≤ δ ⬝ᵥ popCovX Q *ᵥ δ := by
-  haveI : Nonempty (Fin k) := ⟨⟨0, hk⟩⟩
+  have : Nonempty (Fin k) := ⟨⟨0, hk⟩⟩
   rw [euclidNorm_sq_eq_dot]
   exact (le_lambdaMin_iff (ThmM.popCovX_symm Q) (lambdaMin (popCovX Q))).mp le_rfl δ
 
@@ -357,7 +353,7 @@ theorem pop_euclid_equiv_pred {k : ℕ} (Q : Measure ((Fin k → ℝ) × ℝ)) (
     ∃ c₁ c₂ : ℝ, 0 < c₁ ∧ 0 < c₂ ∧ ∀ δ : Fin k → ℝ,
       c₁ * euclidNorm δ ^ 2 ≤ δ ⬝ᵥ popCovX Q *ᵥ δ ∧
         δ ⬝ᵥ popCovX Q *ᵥ δ ≤ c₂ * euclidNorm δ ^ 2 := by
-  haveI : Nonempty (Fin k) := ⟨⟨0, hk⟩⟩
+  have : Nonempty (Fin k) := ⟨⟨0, hk⟩⟩
   refine ⟨lambdaMin (popCovX Q), ∑ j, popCovX Q j j, pop_lambdaMin_pos Q hPop hk, ?_,
     fun δ => ⟨pop_euclidNorm_sq_le_pred Q hk δ, pop_pred_sq_le_euclid Q hPop δ⟩⟩
   exact Finset.sum_pos (fun j _ => pop_diag_pos Q hPop j) Finset.univ_nonempty
@@ -370,7 +366,7 @@ theorem pop_diag_euclid_equiv {k : ℕ} (Q : Measure ((Fin k → ℝ) × ℝ)) (
     ∃ c₁ c₂ : ℝ, 0 < c₁ ∧ 0 < c₂ ∧ ∀ δ : Fin k → ℝ,
       c₁ * euclidNorm δ ^ 2 ≤ ∑ j, popCovX Q j j * δ j ^ 2 ∧
         ∑ j, popCovX Q j j * δ j ^ 2 ≤ c₂ * euclidNorm δ ^ 2 := by
-  haveI : Nonempty (Fin k) := ⟨⟨0, hk⟩⟩
+  have : Nonempty (Fin k) := ⟨⟨0, hk⟩⟩
   have hpos : ∀ j, 0 < popCovX Q j j := fun j => pop_diag_pos Q hPop j
   refine ⟨Finset.univ.inf' Finset.univ_nonempty (fun j => popCovX Q j j),
     ∑ j, popCovX Q j j, ?_, ?_, ?_⟩
@@ -392,9 +388,8 @@ theorem pop_diag_euclid_equiv {k : ℕ} (Q : Measure ((Fin k → ℝ) × ℝ)) (
 /-- Membership in the family `{U : S₀^𝒞 ⊆ U, 1 ≤ |U| ≤ m}`. -/
 theorem mem_phiFamily (tr : TruthSeq) (n m : ℕ) (U : Finset (Fin (tr.p n))) :
     U ∈ phiFamily tr n m ↔ tr.S0 n ⊆ U ∧ 1 ≤ U.card ∧ U.card ≤ m := by
-  first
-  | (unfold phiFamily; simp only [Finset.mem_filter, Finset.mem_univ, true_and])
-  | simp [phiFamily]
+  unfold phiFamily
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
 
 /-- The family `{U : S₀^𝒞 ⊆ U, 1 ≤ |U| ≤ m}` is nonempty as soon as `|S₀^𝒞| ≤ m`, `1 ≤ m`, `1 ≤ p`
 (take `U = S₀^𝒞` if it is nonempty and a singleton otherwise). -/
@@ -440,7 +435,7 @@ theorem phiN_pos_of_posDef (tr : TruthSeq) (n m : ℕ)
   rw [dif_pos hne]
   refine (Finset.lt_inf'_iff _).mpr fun U hU => ?_
   have hU1 : 1 ≤ U.card := ((mem_phiFamily tr n m U).mp hU).2.1
-  haveI : Nonempty U :=
+  have : Nonempty U :=
     (Finset.card_pos.mp (Nat.lt_of_lt_of_le Nat.zero_lt_one hU1)).to_subtype
   exact ThmM.lambdaMin_pos_of_posDef (hpd U)
 
