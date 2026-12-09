@@ -24,6 +24,7 @@ case_data <- function(case) {
     equi_n500      = mk("equi_n0500_p00500", 61),
     main_n200_p1e4 = mk("main_n0200_p10000_snr2", 61),
     main_n1000_p1e4 = mk("main_n1000_p10000_snr2", 61),
+    main_n200_p1e4_r42 = mk("main_n0200_p10000_snr2", 42),  # hedge case (protocol deviation: grid seed = task 192)
     exact_tiny = { d <- gen_equi(30, 8, 777001); d$seed <- 777002; d$alloc <- list(mem_gb = 8, hours = 1e6); d },
     preflight_stop = { d <- mk("main_n0200_p01000_snr2", 62); d$alloc <- list(mem_gb = 0.01, hours = 1e6); d },
     stop("unknown case ", case))
