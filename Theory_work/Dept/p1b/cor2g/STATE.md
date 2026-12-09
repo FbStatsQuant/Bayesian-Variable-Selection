@@ -81,3 +81,4 @@ tex/bib only at commit 1 / commit 2, LF line endings (writers' files come back C
   interface freeze after Lean sketch v4 (B1–B4, N1–N3) + non-author re-check. Then the paper tightening commit.
 - 14:21 CT: CODEX USAGE LIMIT hit (A-CMP failed: "try again at Dec 10 6:34 AM"). HOLD all Astra work; no retry; Theory
   manager told at once. Owner's Codex reset expected ~16:25 CT. SCOUT_COMPRESS.md was complete enough to use (committed).
+- Theory manager: hold Astra until reset confirmed; gating reviews may use a non-author Fable (CP or CT) if waiting would block. Reported: only A-CMP failed (output complete). Plan: v4 re-check → non-author CT Fable if before reset.
