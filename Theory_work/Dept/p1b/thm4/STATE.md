@@ -82,3 +82,10 @@ Commit rule: zero-Lean changes land after the manager's OK. Lean-impacting chang
 - Citation verifier (Sonnet CP) launched → `plan/CITE_VERIFY_P1B.md`. Task node:delegated-task:command%3Amcp%3A3029615c-2494-4654-b21b-114ae8ac6895%3Adelegate-task%3A73cbad03-7a55-44f0-ac91-35ba033a3c16
   - Our verified set has Durrett Thm 3.10.7 (the CLT in R^d) and Example 3.3.5, but not yet the continuity theorem's number.
   - It also checks Hoeffding 1963 for the one-variable lemma.
+- Lead DONE: `plan/FABLE_THM4.md`. Lock spans (L1–L3, 62) → `tools/lockspans.txt`; lockcheck PASS on the base.
+- F1 CONFIRMED by the Lean lead → F1 goes in A, as its own commit A-F1.
+  - Keep: the lemG/lemGauss labels, the ⇒ and N_d definitions, (G1), the first identity of (G3), and the lemGauss statement.
+  - The lemGauss unused hypotheses go to B (R4).
+  - `tools/stepstable_exceptions.txt` lets the lemG body change.
+- PLAN.md written and sent to the Theory manager. Headline: §A.6 ≈19.7 → ≈16.2 pp after A + A-F1 (zero-Lean); ≈15.7 after B.
+- Write wave 1 (drafts into `tex/`, no A6 edits until the OK): U1 Sonnet, U3 Opus, U6 Opus, U9-F1 Opus.

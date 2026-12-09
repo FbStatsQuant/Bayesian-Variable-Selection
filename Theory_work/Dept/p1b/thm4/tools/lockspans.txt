@@ -1,0 +1,65 @@
+# --- (L1) signed reading (M1)-(M3) of the assumptions (THM4.md section 2.2), A6 l.91-118, verbatim
+\item \textbf{(M1) Streams.} On a probability space, island $r$ has a stream $U^r=(U^r_1,U^r_2,\dots)$ of iid $U[0,1)$ variables (I2).
+Nothing is assumed about the joint law of the $R$ streams unless ``independent islands'' is stated; then the $R$ streams are independent.
+\item \textbf{(M2) Operations and draws.} With the calibration $\mathfrak c$ fixed (I4), island $r$ performs the operations of
+Definition~\ref{A6:def-island} in the stated order and skips none (I5). Each operation is a sequence of \textbf{elementary draws}, of the
+following kinds.
+\begin{itemize}[nosep]
+\item A call of the backward sampler (I3) makes at most $1+2J$ draws: the size draw, the block-size draws and the subset draws of Lemma~\ref{A6:lem0}.
+\item An ancestor draw (S1).
+\item The order of a round is drawn by $m_\ast-1$ draws, each uniform among the labels not yet placed (S3).
+\item An elementary step (S3): one draw for a Gibbs step; for a swap, the draw of $j$, the draw of $l$ and the acceptance draw; for the
+independence step, a call of the backward sampler and the acceptance draw. A step that stays without a choice (S3 (ii), (iii)) makes no
+further draw.
+\end{itemize}
+A draw has a kind and an input $x$. Both are functions of the results of the earlier draws of the same island, and so is the decision
+which draw comes next. The kind and the input fix a finite list of outcomes, taken in a fixed order $y=1,\dots,m$, and their stated
+probabilities $p_y(x,\mathfrak c)$ (Lemma~\ref{A6:lem0}, (S1), (S3)), with cumulative sums $C_y(x,\mathfrak c):=p_1(x,\mathfrak c)+\dots+p_y(x,\mathfrak c)$,
+$C_0=0$, $C_m=1$. Every elementary draw is categorical. It reads one entry $u$ of $U^r$, the first unread one, and returns the outcome $y$
+with $C_{y-1}(x,\mathfrak c)\le u<C_y(x,\mathfrak c)$ (I1, I2; ``fresh variates of its island's stream'': I3, S2). A draw with one possible outcome
+reads no entry. The list is fixed by the kind and the input; it may contain outcomes whose probability is zero at some calibrations, and it
+does not change with the calibration. So:
+\begin{itemize}[nosep]
+\item[(i)] the number of entries a draw reads, one or none, is a function of its kind and its input only, not of the calibration or of the
+values read; it is fixed before the draw, also where a probability reaches zero or one as the grid varies;
+\item[(ii)] the result is obtained by comparing the entry read with the cumulative sums of the stated probabilities.
+\end{itemize}
+\item \textbf{(M3) Nothing else enters.} The results of the draws of island $r$ depend on nothing but $U^r$, the data and the calibration:
+not on other islands, the scored set or a clock (S2: the kernel ``depends only on that slot's own state and on the frozen settings''; S6).
+\end{itemize}
+# --- (L2) quotations of statement or assumption text
+Nothing is assumed about the joint law of the $R$ streams unless ``independent islands'' is stated; then the $R$ streams are independent.
+The implication ``if the $\mathrm{HPM}$ is scored then $\widehat{\mathrm{HPM}}=\mathrm{HPM}$'' holds on every outcome
+\paragraph{Claim 1: for given $M>1$, $N$, $T$, the supremum of $\Var(W)$ over the class is $V$.}
+\paragraph{Claim 2: at $T=1$ there are positive weights with the given $M>1$ for which $\P(W\le a)\ge1-N(1-a)/(M-a)$.}
+The sentence ``$M_n$ can be very large and the run does not supply it'' is a comment and is not used.
+# --- (L3) statement constants and estimators as the proof prints them
+\hat Z_r=m(\emptyset)\bar Z_0\prod_{t=1}^T\frac1N\sum_{i=1}^NG_t(X_{t-1}^i),\qquad
+\widehat{\mathrm{PIP}}_{r,j}=\frac1N\sum_{i=1}^Nh_j(X_T^i).
+The island makes $D=N(T+L+5)$ draws from $\pi_0$: the $N$ start draws and the proposal of each of its $N(T+L+4)$ rounds.
+\frac{\pi(S)}{\pi_0(S)}=\frac{e^{d(S)}}{\pi_0(e^d)},\qquad M_n=\frac{e^{b}}{\pi_0(e^d)},\qquad b:=\max_\Omega d .
+W_r=\frac{\hat Z_r}{Z}=\frac{e^bz_T}{\pi_0(e^d)}=M\,z_T=\frac{z_T}{c}.
+$\P(a\hat Z>Z)=\P(W>1/a)\le a\,\E W=a$
+\Var(W_r)\le(M-1)\{1-(1-1/N)^T\}=V,
+$1-(1-1/N)^T=N^{-1}\sum_{t=0}^{T-1}(1-1/N)^t\le\min\{1,T/N\}$
+which gives $\P(\lvert W_r-1\rvert\ge Mv)\le2e^{-2Nv^2/T}$.
+$\P(\lvert W-1\rvert\ge Mv)\le2e^{-2RNv^2/T}$.
+$\sigma(1+\delta)-\sigma/(1-\sigma)=(1-1/\beta)(\beta^2-\beta)=(\beta-1)^2$
+$v/(1+Tv)-va=v\sqrt a(1-\sqrt a)=(1-\sqrt a)^2/T$
+$\P(W_\ast\le a)\le(M-1)/(M-a)$
+\item[(H)] Each has probability at most $\exp\{-2Ns^2/(M^2(T+1))\}$.
+\item[(B)] The two inclusion events have probability at most $\exp\{-Ns^2/(4(T+1)M)\}$. If $s\le1$ the two evidence events do too.
+$\beta:=\alpha/\{2R(p+1)\}=e^{-\ell}$
+$2N\varepsilon_H^2/(M^2(T+1))=\ell$
+$N\varepsilon_B^2/(4(T+1)M)=\ell$
+\E\delta^2\le\min\Big\{\frac{M^2(T+1)}{N},\ \frac{8(T+1)M}{N}\Big\}=E_2 .
+$\lvert\E\delta\rvert\le\sqrt{\Var(W_r)\,\E\delta^2}\le\sqrt{VE_2}$
+so $\lvert\E\delta\rvert\le\frac12\sqrt V$
+\sqrt{VE_2}\le\frac{\sqrt{8T(T+1)M(M-1)}}{N}\le\frac{\sqrt8\,(T+1)M}{N}\le\frac{3(T+1)M}{N}.
+\P(S\notin\Sc)\le\prod_{r=1}^R\{1-\pi_0(S)\}^{D}=\{1-\pi_0(S)\}^{RD}\le e^{-RD\pi_0(S)}\le\exp\{-RD\,\pi(S)/M\},
+\P(\mathcal A_N>s)\le2R(p+1)\,e^{-2Ns^2/(M^2(T+1))},\qquad
+\P(\mathcal A_N>s)\le2R(p+1)\,e^{-Ns^2/(4(T+1)M)}\ \ \text{if }s\le1 .
+\Sigma_{kl}:=M^2\sum_{t=0}^T\zeta_t^2\,\Cov_{\mu_t}\big(H_t^k,H_t^l\big),\qquad k,l\in\{0,\dots,p\},
+\E[\mathbf 1_CW_\ast]\le\E W_\ast=1,\qquad \E[\mathbf 1_CW_r\widehat{\mathrm{PIP}}_{r,j}]\le\PIP_j,\qquad \E[\mathbf 1_C(W_\ast-1)^2]\le\Var(W_\ast)\le V,
+\lim_{\epsilon\downarrow0}\Var(W_\epsilon)=\{\pi_0(w^2)-1\}\{1-(1-1/N)^T\}=(M-1)(1-a)\{1-(1-1/N)^T\}.
+probability $q^N\ge1-N(1-q)=1-N(1-a)/(M-a)$
