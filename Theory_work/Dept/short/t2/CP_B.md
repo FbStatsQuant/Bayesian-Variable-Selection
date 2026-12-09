@@ -1,6 +1,6 @@
 # CP-B: Theorem 2 with Corollary 1 (Team T2, proof-shortening campaign)
 
-Lead: T2 orchestrator (Fable 5.2). 2026-12-09, 08:45 CST. Sent late: the lead was stopped by a usage limit from 00:15 to 08:10 CST.
+Lead: T2 orchestrator (Fable 5.2). 2026-12-09, 08:25 CST. Sent late: the lead was stopped by a usage limit from 00:15 to 08:10 CST.
 Statements, assumptions and constants are frozen and unchanged. Signed proof: `Theory_work/Dept/t2/THM2.md`.
 
 ## 1. Result in five lines
