@@ -42,6 +42,7 @@ tex/bib only at commit 1 / commit 2, LF line endings (writers' files come back C
 | A-CMP | Astra 6.2 high | §A.5 compression scout @d4a8c039 | `SCOUT_COMPRESS.md` | report written (90–129 lines ranked, ~1.3–1.8 pp) then run FAILED on Codex usage limit (task ...b9d0d83b) |
 | O-TIGHT | Opus 5.5 CT high | WRITE commit 3 tightening pass (REVIEW_C2_FINAL fixes + SCOUT_COMPRESS + §2.3–2.4); owns both tex files | `W_TIGHTEN.md` | running (task ...1f82c24e) |
 | A-LS4 | Astra 6.2 high | re-check Lean sketch v4 @4b16f4f7 (FREEZE gate) | `REVIEW_LEAN_SKETCH_V4.md` | NOT READY: 3 blocking (reachability, Lem22 2nd N2′ export, mkRow_E0 hypotheses) → F-LEAD v5 |
+| A-LS5 | Astra 6.2 high | re-check Lean sketch v5 @17d0720a (FINAL freeze gate) | `REVIEW_LEAN_SKETCH_V5.md` | running |
 | A-LMAP | Astra 6.2 high | paper→Lean map, Lean-line estimates | `LEAN_MAP.md` | DONE (task ...bdfd93b1) |
 
 ## Log
@@ -89,3 +90,4 @@ tex/bib only at commit 1 / commit 2, LF line endings (writers' files come back C
 - Lean P1B-COR2G pod RUNNING (lean/p1b-cor2g; thread …194c9977-622b-4838-9b98-f032c8796d24): Track T + low-level B only; rest waits for the v4 interface freeze (re-checked v4 → Theory manager relays). Lean pod may send paper questions directly (cc Theory manager + Lean Dept): answer promptly.
 - CODEX BACK (owner reset 14:26 CT). Astra resumes for workers + gating reviews (non-author Fable still valid). 06:10–06:25 CT flush stands.
 - Lean sketch v4 = 4b16f4f7 (F-LEAD; B1–B4, N1–N3 resolved on paper; RowSetting parameterisation to confirm at Track B's first compile). Freeze-gate re-check A-LS4 (Astra) launched.
+- Lean sketch v5 = 17d0720a (F-LEAD; v4 blockers 1–3 + release order). A-LS5 freeze-gate re-check launched.
