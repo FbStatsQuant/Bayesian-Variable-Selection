@@ -1,0 +1,101 @@
+% Base: a504edfa, Manuscript/jrssb_draft/appendix/A1_thm1.tex.
+% Each OLD range is inclusive. Replace it with the TeX below NEW up to END.
+% All line numbers refer to the base. Gaps between ranges retain their text.
+% OLD 94-96 -> NEW
+  C_{X,3}:=34\,C_{X,1}+3,\qquad
+  C_{X,5}:=\max\Big\{16\,C_{X,3},\ 8\bar{\mathsf B},\ \frac{48}{\log2}\Big\},\\
+  C_{X,6}:=C_{X,3}+2\sqrt{C_{X,3}C_{X,5}}+C_{X,5},\\
+% END
+% OLD 98-98 -> NEW
+  C_{X,8}:=4^{\bar s+1}(8A+4)^{\bar s/2}e^{\bar{\mathsf B}/2},\qquad
+% END
+% OLD 142-195 -> NEW
+$t\ge M_X\log n\ge\max\{16,\log n\}$ and $\log n\ge8$. Write $N:=n-1$.
+All column spaces lie in $\one^\perp$, so $P_T\mathsf e=P_Te$ and $\mathsf M_T\mathsf e=\mathsf M_Te$.
+
+\emph{Step 1 (signal and noise).} Put $\rho:=(\norm\mu^2+\norm{\theta^*}^2)/n\le\bar{\mathsf B}$ by (E) and (C).
+Evaluating the minimum in Lemma~\ref{A2:slab} at $\theta^*_{\Sz}$ gives $\mathsf Q_{\Sz}\le\norm{\mathsf e}^2+\rho$.
+For $T\supseteq\Sz$, dropping the penalty gives
+$\mathsf Q_T\ge\norm{(I-P_T)\mathsf y}^2=\norm{\mathsf e}^2-\norm{P_Te}^2$, since $P_T\mu=\mu$.
+By nesting (Lemma~\ref{A2:smoother}(d)), $0\le\mathsf Q_{\Sz}-\mathsf Q_T\le\rho+\norm{P_Te}^2$.
+
+\emph{Step 2 (the noise event).} Let $\mathcal Z_t$ be the intersection of the following two events:
+\begin{align*}
+  &\big|\norm{\mathsf e}^2-N\big|\le N\eta_1, &&\text{(G1)}\\
+  &\norm{P_Te}^2\le C_{X,1}\abs T\log n+3t\quad(1\le\abs T\le\min\{p,m+\sz\}), &&\text{(G2)}
+\end{align*}
+The first failure has probability at most $2e^{-t}$ by Lemma~\ref{A2:chisq}(a), since $\norm{\mathsf e}^2\sim\chi^2_N$.
+For $\abs T=k$, $\norm{P_Te}^2\sim\chi^2_{\operatorname{rank}P_T}$ with rank at most $k$ (zero means a point mass).
+At $x=k(\log p+1)+t$ the same lemma gives an upper tail of $e^{-x}$ above $2k+3x\le C_{X,1}k\log n+3t$.
+Summing over at most $p^k$ sets per size costs $e^{-t}\sum_{k\ge1}e^{-k}<e^{-t}$. Thus $\P_e(\mathcal Z_t^c)\le3e^{-t}$.
+
+On $\mathcal Z_t$, $\log(2p)\le(A+1)\log n$, $\log(n+1)\le2\log n$ and $\log n\le t$ give
+$m+\sz\le C_{X,2}t$ by~\eqref{eq:B-mnt}. Hence for every $T$ in this window, including $T=\emptyset$,
+$\norm{(I-P_T)\mathsf e}^2\ge N(1-\eta_1)-C_{X,1}C_{X,2}t\log n-3t\ge N(1-\eta_2)$.
+\begin{enumerate}[label=(2\alph*)]
+  \item Since $\mu\in\operatorname{col}(X_{\Sz})$, $\norm{\mathsf y}^2\ge\norm{(I-P_{\Sz})\mathsf e}^2\ge N(1-\eta_2)\ge N/2$.
+    By (G1), $\norm{\mathsf e}^2\le12N/11$, so $\norm{\mathsf y}^2\le2n\mathsf B+24N/11\le3N(\mathsf B+1)$.
+    Thus $\mathsf y\ne0$, $\frac12\le s_y^2\le3(\mathsf B+1)$ and $b_-\le\hat b\le b_+$.
+  \item For $S=\Sz\cup J$ with $J\subseteq\set p\setminus\Sz$ and $\abs J\le m$, Step~1 gives
+    $\mathsf Q_S\ge N(1-\eta_2)>0$ and hence $\bar a_n/\mathsf Q_S\le\mathsf u_{n,t}/2$.
+  \item For $S\in\Om$ with $\abs S\le\sz+j_t$, $\abs S\le m$ by $\abs S\le K$ and $32/\log n\le3/\log2$.
+    Put $U=S\cup\Sz$. Then $\abs U\le m+\sz$ and $\abs S\log n\le\abs U\log n\le32t+(2\sz+1)\log n\le34t$,
+    since $M_X\ge\max\{1,(A+1)\bar s\}$ and $A\ge1$. Thus $\norm{P_Se}^2\le\norm{P_Ue}^2\le C_{X,3}t$ by (G2).
+    The vector $z=(I-\mathsf M_S)\mu$ lies in $\operatorname{col}(X_U)$ and $\norm z^2\le\mathsf d_S$ since $0\preceq I-\mathsf M_S\preceq I$.
+    Hence $\abs{e^\top z}=\abs{(P_Ue)^\top z}\le\sqrt{C_{X,3}t\,\mathsf d_S}$.
+\end{enumerate}
+% END
+% OLD 228-271 -> NEW
+\emph{Step 4 (models of size between $\sz+j_t$ and $m$).} Write $\mathsf Y_t$ for the sum of
+$\mathsf q(\Sz\cup J)/\mathsf q(\Sz)$ over $J\subseteq\set p\setminus\Sz$ with $j_t<\abs J\le m$. Put
+$\mathsf A_n:=2^{\sz}(2p)^{\sz}(n+1)^{\sz/2}$ and $\mathcal L_2:=\{\mathsf A_n\mathsf Y_t\le e^{-t}\}$.
+For $S\in\mathcal M_2$, $J=S\setminus\Sz$ occurs in this sum since $\abs S-\sz\le\abs J\le\abs S$.
+Lemmas~\ref{A2:weights}(a) and~\ref{A2:smoother}(d),(e) give
+$\mathsf q(S)\le(2p)^{\sz}(n+1)^{\sz/2}\mathsf q(\Sz\cup J)$, and each $J$ has at most $2^\sz$ preimages.
+Thus $\Pi(\mathcal M_2)\le\mathsf A_n\mathsf Y_t$. For each $J$ in the sum put $T=\Sz\cup J$, $j=\abs J$.
+By $\log(1+x)\le x$, Step~1 and (2b), on $\mathcal Z_t$,
+\[
+  \bar a_n\log\frac{2\hat b+\mathsf Q_{\Sz}}{2\hat b+\mathsf Q_T}
+  \le\frac{\bar a_n}{\mathsf Q_T}(\mathsf Q_{\Sz}-\mathsf Q_T)
+  \le\frac{\mathsf u_{n,t}}2(\rho+\norm{P_Te}^2).
+\]
+Write $\lambda:=\mathsf c_A$. By~\eqref{eq:B-aux-sandwich}, $0\le h:=\lambda\mathsf u_{n,t}\le1-1/(8A+4)$.
+The chi-square moment $\E_e e^{h\norm{P_Te}^2/2}=(1-h)^{-\operatorname{rank}(P_T)/2}$ is at most $(8A+4)^{(\sz+j)/2}$. Hence
+\[
+  \E_e\!\left[\mathbf1_{\mathcal Z_t}\{\mathsf q(T)/\mathsf q(\Sz)\}^{\lambda}\right]
+  \le \{w(\sz+j)/w(\sz)\}^{\lambda}(D_{\Sz}/D_T)^{\lambda/2}e^{\bar{\mathsf B}/2}(8A+4)^{(\sz+j)/2}.
+\]
+At fixed $j$, concavity of $x^\lambda$ and (ND) bound the average determinant factor by $\{c_D(n+1)\}^{-\lambda j/2}$.
+With $H_j=\binom{p-\sz}{j}$, Lemma~\ref{A2:weights}(c) gives
+$H_j\{w(\sz+j)/w(\sz)\}^{\lambda}=H_j^{1-\lambda}\{H_jw(\sz+j)/w(\sz)\}^{\lambda}\le2n^{A(1-\lambda)j}(j+1)^{\sz}$.
+As $A(1-\lambda)-\lambda/2=-1/4$ and $c_D\le1$, the sum at size $j$ is at most
+$2e^{\bar{\mathsf B}/2}(8A+4)^{\sz/2}(j+1)^{\sz}\mathsf v_n^j$, where
+$\mathsf v_n=(8A+4)^{1/2}c_D^{-1/2}n^{-1/4}\le e^{-\bar s}n^{-1/8}$ by~\eqref{eq:B-aux-nX}.
+Now $(j+1)^{\sz}\le e^{\bar sj}$ and $n^{-1/8}\le1/2$. Summing the geometric tail costs at most $2n^{-(j_t+1)/8}\le2e^{-4t}$.
+Since $(\sum_i a_i)^\lambda\le\sum_i a_i^\lambda$ for $a_i\ge0$, we get
+$\E_e[\mathbf1_{\mathcal Z_t}\mathsf Y_t^\lambda]\le4e^{\bar{\mathsf B}/2}(8A+4)^{\bar s/2}e^{-4t}$.
+Finally $1\le\mathsf A_n\le4^{\bar s}n^{(A+1)\bar s}\le4^{\bar s}e^t$. Markov's inequality at $(e^{-t}/\mathsf A_n)^\lambda$
+gives $\P_e(\mathcal Z_t\cap\mathcal L_2^c)\le C_{X,8}e^{-2t}\le e^{-t}$, since $t\ge\log C_{X,8}$.
+% END
+% OLD 273-281 -> NEW
+\emph{Step 5 (small models that lose signal).} For $\abs S\le\sz+j_t$, $S\in\Om$, expanding the quadratic gives
+$\mathsf Q_S-\norm{\mathsf e}^2=\mathsf d_S+2e^\top(I-\mathsf M_S)\mu-e^\top\mathsf M_Se$.
+Since $0\le e^\top\mathsf M_Se\le\norm{P_Se}^2$, for $S\in\mathcal M_3$ on $\mathcal Z_t$, (2c) and Step~1 give
+\[
+  \mathsf Q_S-\mathsf Q_{\Sz}\ge\mathsf d_S-2\sqrt{C_{X,3}t\,\mathsf d_S}-C_{X,3}t-\rho
+  \ge\mathsf d_S/4>C_{X,5}t/4 .
+\]
+Indeed, $C_{X,5}\ge16C_{X,3}$ makes the square-root term at most $\mathsf d_S/2$, and
+$C_{X,3}t,\rho\le\mathsf d_S/8$ since $C_{X,5}\ge8\bar{\mathsf B}$ and $t\ge1$.
+% END
+% OLD 303-308 -> NEW
+\emph{Centre.} By Lemma~\ref{A2:smoother}(a),(b), $\norm{\mathsf M_Se}\le\norm{P_Se}$ and
+$\norm{(I-\mathsf M_S)\mu}^2\le\mathsf d_S$. Since $\mathsf M_S\mathsf y-\mu=\mathsf M_Se-(I-\mathsf M_S)\mu$,
+(2c) gives $\norm{\mathsf M_S\mathsf y-\mu}^2\le2(C_{X,3}+C_{X,5})t$.
+
+\emph{Scale.} By the expansion in Step~5 and (2c),
+$\abs{\mathsf Q_S-\norm{\mathsf e}^2}\le\mathsf d_S+2\sqrt{C_{X,3}t\,\mathsf d_S}+C_{X,3}t\le C_{X,6}t$. With (G1),
+% END
+% OLD 335-335 -> NEW
+\le5e^{-t}\le2e^{-t/2}$.
+% END

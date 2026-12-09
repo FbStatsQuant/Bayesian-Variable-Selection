@@ -24,7 +24,7 @@ commit and the route commit; LF endings. Astra work committed and pushed 06:10�
 | S-W2 | Sonnet 5.5 CT high | WRITE Z6 housekeeping — owns A0_prelim, A0a, A0b, A0c, A0i, A0t | `W_ZEROLEAN_A1HOUSE.md` | DONE: Z6 in A0a/A0b/A0i/A0t, −18 lines + table rows; lock PASS, build 0/0/0 (task ...13941deb) |
 | F-R2 | Fable 5.2 CT high | DRAFT R2 (Thm 2 Part C on the frame) | `draft/R2_partC.tex`, `draft/R2_NOTES.md` | running (task ...85875288) |
 | A-OL | Astra 6.2 high | O-1: verify Oliveira Thm 3.1 in the primary source | `CITE_OLIVEIRA.md` | USABLE (journal Thm 4.1 p.1183, K=9; c_2=10^{-5} kept); now APPLYING in A0t (A2:isometry proof) + refs.bib +1 entry (task ...c927edab) |
-| A-FB | Astra 6.2 high | draft the R1 fallback (ordinary projections, same interface) | `draft/R1_fallback.tex`, `draft/R1_FALLBACK_NOTES.md` | running (task ...d7c31eaa) |
+| A-FB | Astra 6.2 high | draft the R1 fallback (ordinary projections, same interface) | `draft/R1_fallback.tex`, `draft/R1_FALLBACK_NOTES.md` | DONE: −34 lines, interface unchanged; reserve if Lean refuses R1 (task ...d7c31eaa) |
 | A-S2 | Astra 6.2 high | independent Thm 2 route scout (incl. O3) | `SCOUT_T2.md` | DONE: −190–255 lines, Lean −750–1450 est.; O3 transfers (task ...bbfe56a6) |
 
 ## Log
