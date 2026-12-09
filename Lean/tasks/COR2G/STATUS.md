@@ -15,7 +15,7 @@ Owner overnight deadline: 2026-12-08 → 2026-12-09 morning (compile cleanly wit
 | CP1 | `Lean/SmcBvs/Cor2G/Statement.lean` (8 mains, `sorry`) | DONE | Elaborates cleanly (Lean 4.35.0-rc2; 0 errors, 8 `sorry` warnings) |
 | CP1 | `Lean/CP1_cor2g.md` (fidelity map + Note 7 non-claims + §A.5 check) | DONE | Updated with Astra 9/10 MATCH-WITH-LISTED-DEVIATIONS read |
 | CP1 | Independent fidelity read (Codex Astra `gpt-6.2-astra` high) | DONE | **MATCH-WITH-LISTED-DEVIATIONS 9/10**, 0 blocking (M1, M2) |
-| CP1 | Push `lean/cor2g` + send CP1 to HQ (copy manager) | IN PROGRESS | Sending now |
-| Wave 1 | `CapPosterior`, `RefAndTransfer`, `GenericProb`, `DetFacts` (W1–W4) | RUNNING | 4 CT high workers |
+| CP1 | Push `lean/cor2g` + HQ signature | **SIGNED** | HQ signed at `33887b1f` (Astra 9/10 + Fable; doc conditions 1–2 applied, #3 pending job `3157493`) |
+| Wave 1 | `CapPosterior` (W1), `RefAndTransfer` (W2), `GenericProb` (W3), `DetFacts` (W4) | 1/4 MERGED | W4 (`DetFacts.lean`, 760 lines, 0 sorry) merged at `6da0c616`; W1–W3 running |
 | Wave 2 | `Part1/{Tools,Dist,Select}`, `Part2/{FamilyFG,FGReductions,FamilyFJ}` (W5–W10) | RUNNING | 6 CT high workers on `fc8d246d` CP-A skeleton (total 10 concurrent) |
 | Gate | NOTS `check.sh` final + CP3 (Sol + Astra) + report to manager | PENDING | No freeze; fresh Neon + Fable verifiers gate |
