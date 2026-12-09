@@ -1911,7 +1911,7 @@ theorem lem2_2 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
           mul_le_mul_of_nonneg_right (Real.sqrt_le_sqrt hPe) (Real.sqrt_nonneg _)
       _ = Real.sqrt (2 * P.Cx * t * X.Lk ω S) :=
           (Real.sqrt_mul (mul_nonneg (mul_nonneg zero_le_two P.Cx_pos.le)
-            (le_trans (mul_nonneg (by linarith only [P.M0s_ge_16]) (by linarith only [hl])) ht0)) _).symm
+            (le_trans (mul_nonneg (by linarith only [P.M0s_ge.1]) (by linarith only [hl])) ht0)) _).symm
   exact ⟨hE2a, hE2b, hE2c, hE2d, hE3b, hE4a, hE4b⟩
 
 /-! ## §2.4 Sizes in `(d_t, m̄]`: a fractional moment without Gaussianity -/
