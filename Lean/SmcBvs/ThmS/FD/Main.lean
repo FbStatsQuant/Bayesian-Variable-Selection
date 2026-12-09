@@ -263,22 +263,22 @@ theorem exists_n0FD (s0 : ℕ) (hs0 : 1 ≤ s0) {A M φ0 g0 c : ℝ} (hA : 1 ≤
   obtain ⟨n0, hn0⟩ := Filter.eventually_atTop.1 (m_ev_NCond hs0 hA hM hφ0 hg0 hc)
   exact ⟨n0, hn0⟩
 
-/-- **`E_e Z^(iv) ≤ C r_n`** uniformly over `FDHyp` (constant depending only on `(s₀, A, M, φ₀, g₀, c)`). -/
-theorem Ziv_expect (s0 : ℕ) (hs0 : 1 ≤ s0) {A M φ0 g0 c : ℝ} (hA : 1 ≤ A) (hM : 0 ≤ M) (hφ0 : 0 < φ0)
-    (hφ1 : φ0 ≤ 1) (hg0 : 0 < g0) (hc : Lstar s0 A < c) :
-    ∃ C : ℝ, ∀ (n p : ℕ) (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ), FDHyp s0 A M φ0 g0 c n p X β →
-      ∫⁻ ε, ENNReal.ofReal (Ziv n c φ0 X β ε) ∂(stdGaussPi n) ≤ ENNReal.ofReal (C * rN n) := by
+/-- **`E_e Z ≤ (|C_T| + 5 + KH(a, b)) r_n`** for any `Z` bounded a.e. by `P + 1_{𝒢ᶜ} + a·underTerm + b·Υ_n`
+(`P` the posterior mass of `{|S| > m♯}`): the common core of the bounds for `Z^(iv)` (`a = s₀`, `b = 0`) and
+`Z^(i)` (`a = 1`, `b = e`). -/
+theorem Z_expect (s0 : ℕ) (hs0 : 1 ≤ s0) {A M φ0 g0 c : ℝ} (hM : 0 ≤ M) (hφ0 : 0 < φ0) {a b : ℝ}
+    (ha : 0 ≤ a) (hb : 0 ≤ b) {n p : ℕ} {X : Fin n → Fin p → ℝ} {β : Fin p → ℝ}
+    (h : FDHyp s0 A M φ0 g0 c n p X β) {Z : (Fin n → ℝ) → ℝ}
+    (hZ : ∀ᵐ ε ∂(stdGaussPi n), Z ε ≤
+      postProb (noiseData X β ε) (fun S _ _ => msharp n p s0 < S.card) +
+        (if Good s0 A X β ε then 0 else 1) +
+        (a * underTerm s0 A g0 X β ε + b * ups s0 A g0 X β ε 0)) :
+    ∫⁻ ε, ENNReal.ofReal (Z ε) ∂(stdGaussPi n) ≤
+      ENNReal.ofReal ((|CT s0 M φ0| + 5 + KH s0 A g0 a b) * rN n) := by
   classical
-  refine ⟨|CT s0 M φ0| + 5 + KH s0 A g0 s0 0, fun n p X β h => ?_⟩
   have hn16 := h.nc.n16
   have hn3 : 3 ≤ n := by omega
   have hr0 : 0 ≤ rN n := Real.sqrt_nonneg _
-  have hZ : ∀ᵐ ε ∂(stdGaussPi n), Ziv n c φ0 X β ε ≤
-      postProb (noiseData X β ε) (fun S _ _ => msharp n p s0 < S.card) +
-        (if Good s0 A X β ε then 0 else 1) +
-        ((s0 : ℝ) * underTerm s0 A g0 X β ε + 0 * ups s0 A g0 X β ε 0) :=
-    (m_ae_nonconst (by omega) X β).mono fun ε hy => by
-      have := Ziv_pointwise h hy; linarith
   have hx : ∫⁻ ε, ENNReal.ofReal (postProb (noiseData X β ε) (fun S _ _ => msharp n p s0 < S.card))
       ∂(stdGaussPi n) ≤ ENNReal.ofReal (|CT s0 M φ0| * rN n) := by
     refine (sizeTail_msharp hn16 h.hp hs0 hM hφ0 h.cl).trans (ENNReal.ofReal_le_ofReal ?_)
@@ -289,62 +289,19 @@ theorem Ziv_expect (s0 : ℕ) (hs0 : 1 ≤ s0) {A M φ0 g0 c : ℝ} (hA : 1 ≤ 
     refine (m_bad_le h).trans (ENNReal.ofReal_le_ofReal ?_)
     rw [div_eq_mul_one_div]
     exact mul_le_mul_of_nonneg_left (m_inv_le_rN hn3) (by norm_num)
-  have hz := m_H_expect h (a := (s0 : ℝ)) (b := 0) (Nat.cast_nonneg _) le_rfl
-  have hmain := m_assemble (Z := fun ε => Ziv n c φ0 X β ε)
+  have hz := m_H_expect h ha hb
+  have hmain := m_assemble (Z := Z)
     (P := fun ε => postProb (noiseData X β ε) (fun S _ _ => msharp n p s0 < S.card))
     (G := fun ε => if Good s0 A X β ε then 0 else 1)
-    (H := fun ε => (s0 : ℝ) * underTerm s0 A g0 X β ε + 0 * ups s0 A g0 X β ε 0) hZ
+    (H := fun ε => a * underTerm s0 A g0 X β ε + b * ups s0 A g0 X β ε 0) hZ
     (fun ε => ENNReal.toReal_nonneg)
     (fun ε => show (0 : ℝ) ≤ (if Good s0 A X β ε then 0 else 1) by split_ifs <;> norm_num)
-    (fun ε => add_nonneg (mul_nonneg (Nat.cast_nonneg _) (a_underTerm_nonneg h.hg0 ε))
-      (le_of_eq (zero_mul _).symm))
+    (fun ε => add_nonneg (mul_nonneg ha (a_underTerm_nonneg h.hg0 ε))
+      (mul_nonneg hb (ups_nonneg h.hg0 0 ε)))
     (Measurable.ite (measurableSet_good s0 A X β) measurable_const measurable_const)
     (m_H_measurable _ _)
     (mul_nonneg (abs_nonneg _) hr0) (by positivity)
-    (mul_nonneg (m_KH_nonneg (Nat.cast_nonneg _) le_rfl) hr0) hx hy hz
-  refine hmain.trans (ENNReal.ofReal_le_ofReal (le_of_eq ?_))
-  ring
-
-/-- **`E_e Z^(i) ≤ C r_n` under BM(c)** uniformly over `FDHyp`. -/
-theorem Zi_expect (s0 : ℕ) (hs0 : 1 ≤ s0) {A M φ0 g0 c : ℝ} (hA : 1 ≤ A) (hM : 0 ≤ M) (hφ0 : 0 < φ0)
-    (hφ1 : φ0 ≤ 1) (hg0 : 0 < g0) (hc : Lstar s0 A < c) :
-    ∃ C : ℝ, ∀ (n p : ℕ) (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ), FDHyp s0 A M φ0 g0 c n p X β →
-      BM n c φ0 X β →
-      ∫⁻ ε, ENNReal.ofReal (Zi X β ε) ∂(stdGaussPi n) ≤ ENNReal.ofReal (C * rN n) := by
-  classical
-  refine ⟨|CT s0 M φ0| + 5 + KH s0 A g0 1 (Real.exp 1), fun n p X β h hBM => ?_⟩
-  have hn16 := h.nc.n16
-  have hn3 : 3 ≤ n := by omega
-  have hr0 : 0 ≤ rN n := Real.sqrt_nonneg _
-  have hZ : ∀ᵐ ε ∂(stdGaussPi n), Zi X β ε ≤
-      postProb (noiseData X β ε) (fun S _ _ => msharp n p s0 < S.card) +
-        (if Good s0 A X β ε then 0 else 1) +
-        (1 * underTerm s0 A g0 X β ε + Real.exp 1 * ups s0 A g0 X β ε 0) :=
-    (m_ae_nonconst (by omega) X β).mono fun ε hy => by
-      have := Zi_pointwise h hBM hy; linarith
-  have hx : ∫⁻ ε, ENNReal.ofReal (postProb (noiseData X β ε) (fun S _ _ => msharp n p s0 < S.card))
-      ∂(stdGaussPi n) ≤ ENNReal.ofReal (|CT s0 M φ0| * rN n) := by
-    refine (sizeTail_msharp hn16 h.hp hs0 hM hφ0 h.cl).trans (ENNReal.ofReal_le_ofReal ?_)
-    rw [div_eq_mul_one_div]
-    exact mul_le_mul (le_abs_self _) (m_inv_sqrt_le_rN hn3) (by positivity) (abs_nonneg _)
-  have hy : ∫⁻ ε, ENNReal.ofReal (if Good s0 A X β ε then 0 else 1) ∂(stdGaussPi n) ≤
-      ENNReal.ofReal (5 * rN n) := by
-    refine (m_bad_le h).trans (ENNReal.ofReal_le_ofReal ?_)
-    rw [div_eq_mul_one_div]
-    exact mul_le_mul_of_nonneg_left (m_inv_le_rN hn3) (by norm_num)
-  have hz := m_H_expect h (a := 1) (b := Real.exp 1) zero_le_one (Real.exp_pos 1).le
-  have hmain := m_assemble (Z := fun ε => Zi X β ε)
-    (P := fun ε => postProb (noiseData X β ε) (fun S _ _ => msharp n p s0 < S.card))
-    (G := fun ε => if Good s0 A X β ε then 0 else 1)
-    (H := fun ε => 1 * underTerm s0 A g0 X β ε + Real.exp 1 * ups s0 A g0 X β ε 0) hZ
-    (fun ε => ENNReal.toReal_nonneg)
-    (fun ε => show (0 : ℝ) ≤ (if Good s0 A X β ε then 0 else 1) by split_ifs <;> norm_num)
-    (fun ε => add_nonneg (mul_nonneg zero_le_one (a_underTerm_nonneg h.hg0 ε))
-        (mul_nonneg (Real.exp_pos 1).le (ups_nonneg h.hg0 0 ε)))
-    (Measurable.ite (measurableSet_good s0 A X β) measurable_const measurable_const)
-    (m_H_measurable _ _)
-    (mul_nonneg (abs_nonneg _) hr0) (by positivity)
-    (mul_nonneg (m_KH_nonneg zero_le_one (Real.exp_pos 1).le) hr0) hx hy hz
+    (mul_nonneg (m_KH_nonneg ha hb) hr0) hx hy hz
   refine hmain.trans (ENNReal.ofReal_le_ofReal (le_of_eq ?_))
   ring
 
@@ -359,15 +316,24 @@ theorem thmFD (s0 : ℕ) (hs0 : 1 ≤ s0) {A M φ0 g0 c : ℝ} (hA : 1 ≤ A) (h
         (BM n c φ0 X β →
           ∫⁻ ε, ENNReal.ofReal (Zi X β ε) ∂(stdGaussPi n) ≤ ENNReal.ofReal (CFD * rN n)) := by
   obtain ⟨n0, hn0⟩ := exists_n0FD s0 hs0 hA hM hφ0 hg0 hc
-  obtain ⟨C1, h1⟩ := Ziv_expect s0 hs0 hA hM hφ0 hφ1 hg0 hc
-  obtain ⟨C2, h2⟩ := Zi_expect s0 hs0 hA hM hφ0 hφ1 hg0 hc
-  refine ⟨max C1 C2, n0, fun n hn p hp hpA X β hcl => ?_⟩
+  refine ⟨max (|CT s0 M φ0| + 5 + KH s0 A g0 s0 0) (|CT s0 M φ0| + 5 + KH s0 A g0 1 (Real.exp 1)),
+    n0, fun n hn p hp hpA X β hcl => ?_⟩
   have hH : FDHyp s0 A M φ0 g0 c n p X β :=
     ⟨hs0, hA, hM, hφ0, hφ1, hg0, hc, hn0 n hn, hp, hpA, hcl⟩
   have hr : 0 ≤ rN n := Real.sqrt_nonneg _
-  refine ⟨(h1 n p X β hH).trans ?_, fun hBM => (h2 n p X β hH hBM).trans ?_⟩
+  have hn2 : 2 ≤ n := by have := hH.nc.n16; omega
+  have hae := m_ae_nonconst hn2 X β
+  have h1 : ∫⁻ ε, ENNReal.ofReal (Ziv n c φ0 X β ε) ∂(stdGaussPi n) ≤
+      ENNReal.ofReal ((|CT s0 M φ0| + 5 + KH s0 A g0 s0 0) * rN n) :=
+    Z_expect s0 hs0 hM hφ0 (a := (s0 : ℝ)) (b := 0) (Nat.cast_nonneg _) le_rfl hH
+      (hae.mono fun ε hy => by have := Ziv_pointwise hH hy; linarith)
+  refine ⟨h1.trans ?_, fun hBM => ?_⟩
   · exact ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right (le_max_left _ _) hr)
-  · exact ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right (le_max_right _ _) hr)
+  · have h2 : ∫⁻ ε, ENNReal.ofReal (Zi X β ε) ∂(stdGaussPi n) ≤
+        ENNReal.ofReal ((|CT s0 M φ0| + 5 + KH s0 A g0 1 (Real.exp 1)) * rN n) :=
+      Z_expect s0 hs0 hM hφ0 (a := 1) (b := Real.exp 1) zero_le_one (Real.exp_pos 1).le hH
+        (hae.mono fun ε hy => by have := Zi_pointwise hH hBM hy; linarith)
+    exact h2.trans (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right (le_max_right _ _) hr))
 
 end TS
 end SmcBvs

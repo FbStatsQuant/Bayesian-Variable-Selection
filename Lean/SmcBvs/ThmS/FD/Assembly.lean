@@ -195,15 +195,39 @@ theorem a_superset_le (h : FDHyp s0 A M φ0 g0 c n p X β) {ε : Fin n → ℝ}
         mul_le_mul_of_nonneg_right (Real.exp_le_exp.2 h.nc.rho) (ups_nonneg h.hg0 0 ε)
 
 open Classical in
+/-- **Split at `m♯`**: `π(B) ≤ π(|S| > m♯) + R` whenever the likelihood ratios of every family of models of size
+`≤ m♯` satisfying `B` sum to at most `R` (`postProb_mono`, `postProb_union_le`, `postProb_le_sum_lr`). -/
+theorem postProb_split_msharp (h : FDHyp s0 A M φ0 g0 c n p X β) {ε : Fin n → ℝ}
+    (hy : ¬ IsConstVec (yraw (noiseData X β ε))) (B : Finset (Fin p) → Prop) {R : ℝ}
+    (hB : ∀ F : Finset (Finset (Fin p)), (∀ S ∈ F, S.card ≤ msharp n p s0 ∧ B S) →
+      ∑ S ∈ F, lr X β ε S (suppF β) ≤ R) :
+    postProb (noiseData X β ε) (fun S _ _ => B S) ≤
+      postProb (noiseData X β ε) (fun S _ _ => msharp n p s0 < S.card) + R := by
+  have hn3 : 3 ≤ n := by have := h.nc.n16; omega
+  have hnc := h.cl.nonconst
+  have hS0Ω : suppF β ∈ Omega (DX X) := S0_mem_Omega hnc (h.cl.card_S0 ▸ h.cl.S0_le_K)
+  have h1 : postProb (noiseData X β ε) (fun S _ _ => B S) ≤
+      postProb (noiseData X β ε) (fun S _ _ => msharp n p s0 < S.card ∨
+        (S.card ≤ msharp n p s0 ∧ B S)) :=
+    postProb_mono hn3 X β ε hy B (fun S => msharp n p s0 < S.card ∨ (S.card ≤ msharp n p s0 ∧ B S))
+      fun S _ hS => by
+        by_cases hc : msharp n p s0 < S.card
+        · exact Or.inl hc
+        · exact Or.inr ⟨le_of_not_gt hc, hS⟩
+  have h2 := postProb_union_le hn3 X β ε hy (fun S => msharp n p s0 < S.card)
+    (fun S => S.card ≤ msharp n p s0 ∧ B S)
+  have h3 := postProb_le_sum_lr hn3 hnc β ε hy hS0Ω (fun S => S.card ≤ msharp n p s0 ∧ B S)
+  have h4 := hB ((Omega (DX X)).filter (fun S => S.card ≤ msharp n p s0 ∧ B S))
+    fun S hS => (Finset.mem_filter.1 hS).2
+  linarith
+
+open Classical in
 /-- **Pointwise bound for `Z^(iv)`**: `Z^(iv) ≤ π(|S| > m♯) + 1_{𝒢ᶜ} + s₀·underTerm`. -/
 theorem Ziv_pointwise (h : FDHyp s0 A M φ0 g0 c n p X β) {ε : Fin n → ℝ}
     (hy : ¬ IsConstVec (yraw (noiseData X β ε))) :
     Ziv n c φ0 X β ε ≤
       postProb (noiseData X β ε) (fun S _ _ => msharp n p s0 < S.card) +
         (if Good s0 A X β ε then 0 else 1) + s0 * underTerm s0 A g0 X β ε := by
-  have hn3 : 3 ≤ n := by have := h.nc.n16; omega
-  have hnc := h.cl.nonconst
-  have hS0Ω : suppF β ∈ Omega (DX X) := S0_mem_Omega hnc (h.cl.card_S0 ▸ h.cl.S0_le_K)
   have hZ : Ziv n c φ0 X β ε = postProb (noiseData X β ε) fun S _ _ => ¬ Jsamp n c φ0 X β ⊆ S := by
     unfold Ziv; rw [if_neg hy]
   rw [hZ]
@@ -213,27 +237,8 @@ theorem Ziv_pointwise (h : FDHyp s0 A M φ0 g0 c n p X β) {ε : Fin n → ℝ}
     ENNReal.toReal_nonneg
   by_cases hG : Good s0 A X β ε
   · rw [if_pos hG, add_zero]
-    have h1 : postProb (noiseData X β ε) (fun S _ _ => ¬ Jsamp n c φ0 X β ⊆ S) ≤
-        postProb (noiseData X β ε) (fun S _ _ => msharp n p s0 < S.card ∨
-          (S.card ≤ msharp n p s0 ∧ ¬ Jsamp n c φ0 X β ⊆ S)) :=
-      postProb_mono hn3 X β ε hy (fun S => ¬ Jsamp n c φ0 X β ⊆ S)
-        (fun S => msharp n p s0 < S.card ∨ (S.card ≤ msharp n p s0 ∧ ¬ Jsamp n c φ0 X β ⊆ S))
-        fun S _ hS => by
-          by_cases hc : msharp n p s0 < S.card
-          · exact Or.inl hc
-          · exact Or.inr ⟨le_of_not_gt hc, hS⟩
-    have h2 : postProb (noiseData X β ε) (fun S _ _ => msharp n p s0 < S.card ∨
-          (S.card ≤ msharp n p s0 ∧ ¬ Jsamp n c φ0 X β ⊆ S)) ≤
-        postProb (noiseData X β ε) (fun S _ _ => msharp n p s0 < S.card) +
-          postProb (noiseData X β ε) (fun S _ _ => S.card ≤ msharp n p s0 ∧ ¬ Jsamp n c φ0 X β ⊆ S) :=
-      postProb_union_le hn3 X β ε hy (fun S => msharp n p s0 < S.card)
-        (fun S => S.card ≤ msharp n p s0 ∧ ¬ Jsamp n c φ0 X β ⊆ S)
-    have h3 := postProb_le_sum_lr hn3 hnc β ε hy hS0Ω
-      (fun S => S.card ≤ msharp n p s0 ∧ ¬ Jsamp n c φ0 X β ⊆ S)
-    have h4 := a_sum_Jsamp h hy hG
-      ((Omega (DX X)).filter (fun S => S.card ≤ msharp n p s0 ∧ ¬ Jsamp n c φ0 X β ⊆ S))
-      fun S hS => (Finset.mem_filter.1 hS).2
-    linarith
+    exact postProb_split_msharp h hy (fun S => ¬ Jsamp n c φ0 X β ⊆ S)
+      fun F hF => a_sum_Jsamp h hy hG F hF
   · rw [if_neg hG]
     have := postProb_le_one' (noiseData X β ε) (fun S _ _ => ¬ Jsamp n c φ0 X β ⊆ S)
     linarith
@@ -247,8 +252,6 @@ theorem Zi_pointwise (h : FDHyp s0 A M φ0 g0 c n p X β) (hBM : BM n c φ0 X β
         (if Good s0 A X β ε then 0 else 1) + Real.exp 1 * ups s0 A g0 X β ε 0 +
         underTerm s0 A g0 X β ε := by
   have hn3 : 3 ≤ n := by have := h.nc.n16; omega
-  have hnc := h.cl.nonconst
-  have hS0Ω : suppF β ∈ Omega (DX X) := S0_mem_Omega hnc (h.cl.card_S0 ▸ h.cl.S0_le_K)
   have hT0 := a_underTerm_nonneg (s0 := s0) (A := A) (X := X) (β := β) h.hg0 ε
   have hU0 : 0 ≤ Real.exp 1 * ups s0 A g0 X β ε 0 :=
     mul_nonneg (Real.exp_pos 1).le (ups_nonneg h.hg0 0 ε)
@@ -259,34 +262,21 @@ theorem Zi_pointwise (h : FDHyp s0 A M φ0 g0 c n p X β) (hBM : BM n c φ0 X β
   rw [hZ]
   by_cases hG : Good s0 A X β ε
   · rw [if_pos hG, add_zero]
-    have h1 : postProb (noiseData X β ε) (fun S _ _ => S ≠ suppF β) ≤
-        postProb (noiseData X β ε) (fun S _ _ => msharp n p s0 < S.card ∨
-          (S.card ≤ msharp n p s0 ∧ S ≠ suppF β)) :=
-      postProb_mono hn3 X β ε hy (fun S => S ≠ suppF β)
-        (fun S => msharp n p s0 < S.card ∨ (S.card ≤ msharp n p s0 ∧ S ≠ suppF β))
-        fun S _ hS => by
-          by_cases hc : msharp n p s0 < S.card
-          · exact Or.inl hc
-          · exact Or.inr ⟨le_of_not_gt hc, hS⟩
-    have h2 : postProb (noiseData X β ε) (fun S _ _ => msharp n p s0 < S.card ∨
-          (S.card ≤ msharp n p s0 ∧ S ≠ suppF β)) ≤
+    have hmain : postProb (noiseData X β ε) (fun S _ _ => S ≠ suppF β) ≤
         postProb (noiseData X β ε) (fun S _ _ => msharp n p s0 < S.card) +
-          postProb (noiseData X β ε) (fun S _ _ => S.card ≤ msharp n p s0 ∧ S ≠ suppF β) :=
-      postProb_union_le hn3 X β ε hy (fun S => msharp n p s0 < S.card)
-        (fun S => S.card ≤ msharp n p s0 ∧ S ≠ suppF β)
-    have h3 := postProb_le_sum_lr hn3 hnc β ε hy hS0Ω
-      (fun S => S.card ≤ msharp n p s0 ∧ S ≠ suppF β)
-    set F := (Omega (DX X)).filter (fun S => S.card ≤ msharp n p s0 ∧ S ≠ suppF β)
-    have hsplit := (Finset.sum_filter_add_sum_filter_not F (fun S => suppF β ⊆ S)
-      (fun S => lr X β ε S (suppF β))).symm
-    have h4 := a_superset_le h hy hG (F.filter fun S => suppF β ⊆ S) fun S hS => by
-      have h' := Finset.mem_filter.1 hS
-      exact ⟨(Finset.mem_filter.1 h'.1).2.1, (Finset.mem_filter.1 h'.1).2.2, h'.2⟩
-    have h5 := a_under_le h hy hG (F.filter fun S => ¬ suppF β ⊆ S) fun S hS => by
-      have h' := Finset.mem_filter.1 hS
-      obtain ⟨j, hj, hjS⟩ := Finset.not_subset.1 h'.2
-      refine ⟨(Finset.mem_filter.1 h'.1).2.1, j, ?_, hjS⟩
-      unfold Jsamp; exact Finset.mem_filter.2 ⟨hj, hBM j hj⟩
+          (Real.exp 1 * ups s0 A g0 X β ε 0 + underTerm s0 A g0 X β ε) :=
+      postProb_split_msharp h hy (fun S => S ≠ suppF β) fun F hF => by
+        have hsplit := (Finset.sum_filter_add_sum_filter_not F (fun S => suppF β ⊆ S)
+          (fun S => lr X β ε S (suppF β))).symm
+        have h4 := a_superset_le h hy hG (F.filter fun S => suppF β ⊆ S) fun S hS => by
+          have h' := Finset.mem_filter.1 hS
+          exact ⟨(hF S h'.1).1, (hF S h'.1).2, h'.2⟩
+        have h5 := a_under_le h hy hG (F.filter fun S => ¬ suppF β ⊆ S) fun S hS => by
+          have h' := Finset.mem_filter.1 hS
+          obtain ⟨j, hj, hjS⟩ := Finset.not_subset.1 h'.2
+          refine ⟨(hF S h'.1).1, j, ?_, hjS⟩
+          unfold Jsamp; exact Finset.mem_filter.2 ⟨hj, hBM j hj⟩
+        linarith
     linarith
   · rw [if_neg hG]
     have := postProb_le_one' (noiseData X β ε) (fun S _ _ => S ≠ suppF β)
