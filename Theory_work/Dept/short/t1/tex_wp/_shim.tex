@@ -1,0 +1,11 @@
+\makeatletter
+\@ifundefined{definition}{\theoremstyle{definition}\newtheorem{definition}[lemma]{Definition}}{}
+\@ifundefined{remarkA}{\theoremstyle{definition}\newtheorem{remarkA}[lemma]{Remark}}{}
+\makeatother
+% macros of the previous appendix that main.tex / macros.tex may not define
+\providecommand{\Px}{P_x}
+\providecommand{\Pin}[1]{\Pi(#1\mid\Dn)}
+\providecommand{\pis}[1]{\pi(#1\mid y)}
+\providecommand{\SSq}{\mathrm{SS}}
+\providecommand{\lmin}{\lambda_{\min}}
+\providecommand{\rn}{\sqrt{\log n/n}}

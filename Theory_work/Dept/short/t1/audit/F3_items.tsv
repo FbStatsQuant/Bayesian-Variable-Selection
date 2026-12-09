@@ -1,0 +1,98 @@
+file	lines	n	item	label	on_path_lines	rest_label	kind_of_cut	consumers_twins	reason
+A0_preliminaries.tex	1-18	18	file header, macros	OFF			-		not printed
+A0_preliminaries.tex	19-35	17	roadmap of A.1	OFF			TANGENT		roadmap of the old propositions
+A0_preliminaries.tex	36-45	10	inputs	OFF			-		not printed
+A0a_setting.tex	1-13	13	opening: five auxiliary propositions announced	OFF			TANGENT		roadmap
+A0a_setting.tex	14-31	18	data, truth, standardised effects (eq:th-truth, eq:th-beff)	OFF			DUPLICATE	dup of main Sec 2.1	setting is that of Section 2; A.2 says statements are not reprinted
+A0a_setting.tex	32-57	26	posterior, summaries, fitted density, d_H, rates (eq:th-dens, eq:th-hell, eq:th-rates)	OFF			DUPLICATE	dup of main Sec 2.2-2.3; eq:th-dens cited by A0c, A0h, A0i	restates Section 2
+A0a_setting.tex	58-67	10	sparse sets and thresholds	OFF			DUPLICATE	dup of A4/A5 statements (Sec 3); again in A0b 172-177 and lem:B-window	same convention stated three times
+A0a_setting.tex	68-72	5	exceptional data sets	OFF			DUPLICATE	dup of Sec 2 convention and A1:sec:conv	restated
+A0a_setting.tex	73-88	16	Prop thm:th-dist (density only) + comment	OFF			DUPLICATE	= Theorem 1 without the size clause = signed note 3; cited only inside A.1	superseded by Theorem 1
+A0a_setting.tex	89-160	72	j_0, rem:th-floor, Prop thm:th-select, rem:th-thresholds, lower-bound para, Prop cor:th-fixed	OFF (T2 duplicate)				= Thm 2 / Cor 1 of Sec 4.2, proved in A.3	old statement of Theorem 2; A.3 does not cite it
+A0a_setting.tex	161-203	43	pseudo-true objects, A8, Prop thm:th-mis	OFF			DUPLICATE	= Thm 3, proved in A.4 (self-contained)	old statement of Theorem 3
+A0a_setting.tex	204-245	42	A9prime/A10, Prop cor:th-many, inheritance and C_beta comments	OFF			DUPLICATE	= Cor 2, proved in A.2 (i) and A.4 (ii)	old statement of Corollary 2
+A0b_notation.tex	1-16	16	general conventions	ON-T1	5	OFF	WRITING		generic symbols; the rest points to old sections
+A0b_notation.tex	17-142	126	notation tables 1-4	OFF			TANGENT		index of symbols, about 60% of them of the old propositions; no mathematical content
+A0b_notation.tex	143-163	21	coded quantities, three scales	ON-T1	14	OFF	WRITING		defines vartheta*=D_X beta*, mu, the scales of a draw
+A0b_notation.tex	164-171	8	proof domain P_n	ON-T1	4	OFF	DUPLICATE	same as "defined posterior" of A1:sec:conv	convention
+A0b_notation.tex	172-177	6	thresholds	OFF			DUPLICATE		third statement of the n_c convention
+A0c_tools.tex	1-34	34	lem:B-post (posterior summaries) + proof	LATER				Thm 3 (A3:109: (a),(b)); Cor 2G (A4p1:136, A4p2:105,107,584); twin A2:summaries	PIP/HPM/MPM; Theorem 1 has no such clause
+A0c_tools.tex	35-126	92	lem:B-score (a)-(h) + proof	ON-T1	66	LATER		T1 uses (a),(b),(d),(e),(f) first identity,(g),(h). Cor 3 uses (c); Cor 2G uses (f) bounds. twin A2:slab, A2:closedform, A2:invariance, A2:smoother	closed form, invariance, conditional posterior
+A0c_tools.tex	127-211	85	lem:B-scale + proof + remark	ON-T1	77	OFF	WRITING	Cor 2G (A4p1:51, A4p2:508); used at (alpha*, sigma*) only	reduction to unit noise
+A0c_tools.tex	212-291	80	lem:B-hell (a),(b) + proof + remark	ON-T1	72	OFF	WRITING	(a) at f-dagger=f* for T1; general target for Cor 2G (A4p1:141), Cor 3 (A5:135); twin A3:H	Hellinger bound and in-sample identity
+A0c_tools.tex	292-315	24	lem:B-window + remark	ON-T1	20	OFF	INLINE	remark (M=1) is old Thm 2	q_n(M) <= (C_q M+1) log n; n_M
+A0d_cited.tex	1-17	17	intro: how the results are used	OFF			TANGENT		roadmap for the old propositions
+A0d_cited.tex	18-25	8	fixed designs, Pi_{X,vartheta*,e}	ON-T1	7	OFF			definition used by the core
+A0d_cited.tex	26-47	22	def:B-msharp, prop:B-cutoff	OFF (T2 duplicate)				twin A2:weights(d); A1:306 cites def:B-msharp for m_n(t) by mistake	cutoff m-sharp of the selection proof
+A0d_cited.tex	48-74	27	def:B-fd, J^samp, m_n(t)	ON-T1	14	T2DUP		T1: (E),(C),(ND), m_n(t). (F_lambda),(F_w),(BM), J^samp: old Thm 2	conditions on a fixed design
+A0d_cited.tex	75-96	22	design events E_1, E_2(q), E_0, E^+_des	ON-T1	21	OFF		Cor 2G, Cor 3 through lem:B-des; twin A2:design preamble	the design event
+A0d_cited.tex	97-122	26	prop:B-conc statement (a)-(g)	ON-T1	25	OFF		restated as lem:B-des and again as A1 (I-3)	all seven parts consumed
+A0d_cited.tex	123-159	37	contraction setting, prop:B-contract statement, remark	ON-T1	20	OFF	TANGENT	only A.1.9 uses display (eq:B-contract); A.2 uses the four events at sigma*=1, kappa_0=1/2	general sigma*^2, kappa_0 and the constants c_ct..n_ct are beyond the signed statement
+A0d_cited.tex	160-209	50	C_sel constants, prop:B-fd, prop:B-fd-exp, prop:B-lb	OFF (T2 duplicate)				twin A2:FD, A2:ratelb	fixed-design selection of old Thm 2
+A0e_design.tex	1-17	17	intro, M_E, M_C, M_E^sel	ON-T1	6	OFF	WRITING		constants of the design event
+A0e_design.tex	18-89	72	lem:B-des + proof + three remarks	ON-T1	22	OFF	DUPLICATE	Cor 2G (A4p1:238,267; A4p2:510), Cor 3 (A5:517-521). Restates prop:B-conc: new are (P+), s_0<=q, units in (iv), (W)	interface layer between prop:B-conc and the assembly
+A0e_design.tex	90-220	131	lem:B-floor (two floors) + proof + rem:B-floor-scope	OFF (T2 duplicate)				twin A2:snr, A2:design; Cor 2G cites (iii),(vi) in parentheses (A4p1:726,760) and writes them out	floors of old Thm 2
+A0e_design.tex	221-259	39	rem:B-csel	OFF (T2 duplicate)					remark on C_sel
+A0e_design.tex	260-288	29	classes of fixed designs, lem:B-unif	OFF (T2 duplicate)					uniform transfer of old Thm 2
+A0f_proof_D.tex	1-10	10	intro of the proof of Prop thm:th-dist	OFF			DUPLICATE		assembly re-run in A.2
+A0f_proof_D.tex	11-27	17	reading conventions (R-a)-(R-d)	OFF			DUPLICATE		interface conventions for prop:B-contract; A.2 does not use them
+A0f_proof_D.tex	28-46	19	constants	OFF			DUPLICATE	= A1:sec:const	same constants defined twice
+A0f_proof_D.tex	47-64	18	exceptional data sets	OFF			DUPLICATE	= A1 Step 5 inclusion	re-run in A.2
+A0f_proof_D.tex	65-80	16	setting of lem:B-D-exc	OFF			DUPLICATE		re-run in A.2
+A0f_proof_D.tex	81-130	50	lem:B-D-exc + proof	ON-T1	5	OFF	DUPLICATE	(b) P(y constant)=0 is on the path; (a) = lem:B-des(i); (c2),(c3) are "cross-checks only" in A.2	only (b) is consumed
+A0f_proof_D.tex	131-208	78	prop:B-D-explicit + proof (Steps 0-5)	OFF			DUPLICATE	= A1:sec:proof Steps 0-5 with the size clause dropped	the assembly, proved a first time
+A0f_proof_D.tex	209-216	8	rem:B-D-as (almost sure)	OFF			DUPLICATE	= A1 almost-sure form	stated twice
+A0g_proof_S.tex	1-15	15	intro	OFF (T2 duplicate)					old proof of Thm 2
+A0g_proof_S.tex	16-136	121	proof of Prop thm:th-select	OFF (T2 duplicate)				twin A.3 Part D	old proof of Thm 2
+A0g_proof_S.tex	137-148	12	proof of Prop cor:th-fixed	OFF (T2 duplicate)				twin A.3 Step 7	old proof of Cor 1
+A0g_proof_S.tex	149-191	43	prop:B-S-exp + proof	OFF (T2 duplicate)				twin A2:eq:D.1	"not used elsewhere"
+A0h_proof_M.tex	1-20	20	intro	OFF			DUPLICATE		old proof of Thm 3 / Cor 2; A.4 is self-contained
+A0h_proof_M.tex	21-101	81	setting and notation under A8	OFF			DUPLICATE		old proof of Thm 3
+A0h_proof_M.tex	102-148	47	lem:B-pop	LATER				Cor 3 (A5:21,32: (a),(b)); twin A3:M0	population least squares
+A0h_proof_M.tex	149-177	29	lem:B-F1	OFF			DUPLICATE	twin A3:F1	old proof of Thm 3
+A0h_proof_M.tex	178-230	53	lem:B-F2 + rem:B-F2-event	OFF			DUPLICATE	twin A3:F2	old proof of Thm 3
+A0h_proof_M.tex	231-260	30	lem:B-lil + rem:B-lil-raw	OFF			DUPLICATE		old proof of Thm 3
+A0h_proof_M.tex	261-299	39	proof of thm:th-mis(ii)	OFF			DUPLICATE		old proof of Thm 3
+A0h_proof_M.tex	300-411	112	proof of thm:th-mis(i) + rem:B-F2-all	OFF			DUPLICATE		old proof of Thm 3
+A0h_proof_M.tex	412-485	74	proof of thm:th-mis(iii) + rem:B-M-moment	OFF			DUPLICATE		old proof of Thm 3
+A0h_proof_M.tex	486-537	52	lem:B-red (candidate problem)	LATER				A1:150,435 (parts (a)-(d), each re-justified in A1:sec:cor items 1-2); Cor 3 (A5:21,607: (a)); twin A3:R (o),(a)-(e)	(a)-(d) are "A9prime verbatim / definitions"; written out again in A.2 and A.4
+A0h_proof_M.tex	538-561	24	proof of Prop cor:th-many	OFF			DUPLICATE	(i) = A1:sec:cor; (ii) = A.4	old proof of Cor 2
+A0h_proof_M.tex	562-643	82	lem:B-aux-below (signal below the threshold)	OFF			TANGENT	prop:B-Cbeta (App. B) cites A5:SH instead	example for old Cor 2 remark; no consumer
+A0i_cited_proofs.tex	1-17	17	intro	ON-T1	3	OFF	TANGENT		roadmap; keeps the list of outside citations
+A0i_cited_proofs.tex	18-48	31	lem:B-aux-subg (i)-(iv)	ON-T1	30	OFF		twin A2:scalar	used in prop:B-conc (a),(b),(c)
+A0i_cited_proofs.tex	49-86	38	lem:B-aux-det (a),(b),(c)	ON-T1	28	LATER		T1: (a) via lem:B-aux-mix, (b) core Step 4. (c): Cor 2G (A4p1:133). twin A2:smoother(e)	determinant ratio
+A0i_cited_proofs.tex	87-102	16	lem:B-aux-chi (a),(b)	ON-T1	9	T2DUP		T1: (a) only. Cor 2G cites (a). (b): old Thm 2. twin A2:chisq	Laurent-Massart bounds
+A0i_cited_proofs.tex	103-121	19	lem:B-aux-prior	ON-T1	18	OFF		Cor 2G; twin A2:weights(a),(b)	prior ratios, core Step 4
+A0i_cited_proofs.tex	122-140	19	lem:B-aux-tail	ON-T1	18	OFF		Cor 2G; twin A2:weights(c)	prior sums, core Steps 3-5
+A0i_cited_proofs.tex	141-161	21	lem:B-aux-ridge	ON-T1	20	OFF		Cor 2G (A4p1:116,127)	ridge forms, core Steps 1,4,5,6
+A0i_cited_proofs.tex	162-189	28	lem:B-aux-mix	ON-T1	27	OFF			mixture density, core Step 3
+A0i_cited_proofs.tex	190-202	13	proof of prop:B-cutoff	OFF (T2 duplicate)				twin A2:weights(d)	cutoff of old Thm 2
+A0i_cited_proofs.tex	203-401	199	proof of prop:B-conc (a)-(g)	ON-T1	198	OFF		(a) twin A2:sampvar; (c) twin A2:isometry (46 lines there, 84 here); (e) twin A2:eq:B.1	design concentration
+A0i_cited_proofs.tex	402-407	6	roadmap of the proof of prop:B-contract	OFF			TANGENT		roadmap
+A0i_cited_proofs.tex	408-441	34	constants C_X1..C_X8, M_X, n_X, sandwich	ON-T1	33	OFF			constants of the core
+A0i_cited_proofs.tex	442-456	15	lem:B-aux-core statement	ON-T1	14	OFF			the fixed-design core
+A0i_cited_proofs.tex	457-683	227	proof of lem:B-aux-core (Steps 1-7)	ON-T1	226	OFF			all three parts of the bad set are consumed
+A0i_cited_proofs.tex	684-731	48	lem:B-aux-transfer + proof	ON-T1	47	OFF			sample to population, at d=d_tr, delta=e^-t, c=4
+A0i_cited_proofs.tex	732-814	83	proof of prop:B-contract	ON-T1	54	OFF	DUPLICATE	ON: events, conditioning + measurability + Fubini, pointwise bound, eta<=C_T t/n. OFF: conclusion on the good event (= A1:lem:joint), probability bound (= A1 Step 5), general noise variance	half of it is proved again in A.2
+A0i_cited_proofs.tex	815-861	47	fixed-design selection: intro, notation, constants	OFF (T2 duplicate)					old Thm 2
+A0i_cited_proofs.tex	862-1065	204	lem:B-aux-fd + proof	OFF (T2 duplicate)				twin A2:FD and A2:sizetail..A2:assemble	old Thm 2
+A0i_cited_proofs.tex	1066-1086	21	proofs of prop:B-fd, prop:B-fd-exp	OFF (T2 duplicate)					old Thm 2
+A0i_cited_proofs.tex	1087-1109	23	proof of prop:B-lb	OFF (T2 duplicate)				twin A2:ratelb	old Thm 2
+A1_thm1.tex	1-20	20	intro + todo	ON-T1	4	OFF	WRITING		roadmap
+A1_thm1.tex	21-46	26	A1:sec:conv conventions	ON-T1	18	OFF	WRITING		partly a translation between the notation of A.1 and that of A.2
+A1_thm1.tex	47-151	105	A1:sec:inputs "Results used" (I-1)-(I-7)	OFF			DUPLICATE	restates lem:B-scale, lem:B-window, prop:B-conc/lem:B-des, prop:B-contract, lem:B-aux-core, lem:B-aux-transfer, lem:B-hell, lem:B-D-exc	restatement inside the proof; (I-5)(c2),(c3) are declared cross-checks; (I-6) repeats Step 4
+A1_thm1.tex	152-197	46	A1:sec:const constants, A1:lem:dep, arithmetic	ON-T1	30	OFF	BOOKKEEPING		maxima over k<=s and the "admissible choice" paragraph are bookkeeping
+A1_thm1.tex	198-221	24	A1:lem:support + consequence	ON-T1	8	OFF	INLINE		one inclusion is needed (S_0^ret subset of S_0); the equality case is not
+A1_thm1.tex	222-257	36	A1:lem:joint + remark	ON-T1	30	OFF	WRITING		the joint bound with the size clause kept
+A1_thm1.tex	258-355	98	A1:sec:proof Steps 0-5	ON-T1	70	OFF	DUPLICATE		Step 4 verifies again what lem:B-des states; F_n^+ digression; cross-check sentences
+A1_thm1.tex	356-358	3	uniformity remark	OFF			TANGENT		"not claimed in the statement"
+A1_thm1.tex	359-377	19	where each assumption is used (table)	OFF			TANGENT		summary; no step
+A1_thm1.tex	378-384	7	complement: the two parts separately	ON-T1 (signed note)				signed note 3	signed note, not on the path to (1)
+A1_thm1.tex	385-411	27	complement: A1:lem:uniq + remark	ON-T1 (signed note)				signed note 5	signed note; "the proof never uses uniqueness"
+A1_thm1.tex	412-424	13	complement: almost-sure form	ON-T1 (signed note)				signed note 8	signed note
+A1_thm1.tex	425-455	31	A1:sec:cor proof of Corollary 2(i) + todo	ON-T1	26	OFF	WRITING		display (2)
+A1_thm1.tex	456-467	12	values of the constants	OFF			TANGENT	note 4 (commentary)	not part of the signed statement
+A1_thm1.tex	468-495	28	A1:lem:super	OFF			TANGENT	serves A1:prop:S only	commentary
+A1_thm1.tex	496-547	52	A1:prop:S (slack of order M) + proof	OFF			TANGENT	App. B2 remark 4 on Thm 1 states C_1>=2c_H (B2:21-23, no ref)	note 6 (commentary)
+A1_thm1.tex	548-664	117	A1:prop:C (A5 cannot be dropped) + proof	OFF			DUPLICATE	= prop:B-A5 with its own proof, B_assumptions:88-159	same proposition proved twice
+A1_thm1.tex	665-680	16	reading, and what is not claimed	OFF			TANGENT		commentary
