@@ -16,7 +16,8 @@ Measured with `python Lean/scripts/lean_length.py --compare lean-thm2-original` 
 
 | step | branch @ SHA | Thm 1 code | Thm 2 code | all six | NOTS check |
 |---|---|---:|---:|---:|---|
-| (pending) | | | | | |
+| before-cleanup reference | `lean/thm2-short` @ 1f0895ef (Lean = `lean-thm2-original`) | 14298 | 16104 | 19393 | NOTS job 3157557 (prep lead): guard PASS, check.sh FINAL PASS (9025 jobs), axioms of all six = [propext, Classical.choice, Quot.sound]; log `logs/t2short-3157557.out` |
+| wave-1 cleanup C1+C2+C3 (grep-verified) | `lean/short-cleanup` @ 9c210fc0 | 14002 | 12571 | 18870 | NOTS job 3157713 (running) |
 
 Removed / merged / moved declarations with usage evidence: `Lean/tasks/SHORT/cleanup/{C1,C2,C3}.md`.
 
