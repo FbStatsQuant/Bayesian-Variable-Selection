@@ -335,3 +335,6 @@ Part I and the correspondence table; the second Fable checks Part II and the rem
   ERRATUM paragraph directly under the Status paragraph. Other mentions in that file (heading of (L2) in §5.8,
   the lemma-status row) are left as they were, per "change nothing else"; the text of (L2) already says uniform.
 - `COR2G_SHORT.md` §0 and §5 record the decision. Remaining owner item not applied: the new proof of `A4:lemSZ`.
+- 08:40 CST, on HQ's yes (asked by Astra; within the owner's decision): in `b1/COR2G.md` the heading of (L2) in
+  §5.8 and the (L2) row of the lemma-status table (§8) now say "independent uniform signs" too, and the 12-09
+  erratum lists both spots. Nothing else changed.
