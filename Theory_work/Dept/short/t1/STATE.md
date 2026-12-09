@@ -172,6 +172,12 @@ m samp}_n$ inside `def:B-fd`. Joint: (E), (C),
   done (`JOINT_CELL.md` §8): it reaches no signed constant or rate; still "not now" (paper witness, Lean mismatch),
   pending D0/Q1. Degenerate-direction cut: no. Cor 2G orchestrator copied on the planned joint-tool change and asked
   for the clauses Cor 2G consumes.
+- 2026-12-08: manager: CP-A received and sent to HQ (D0–D4, Q1, Q5, O1 as framed). **HOLD on ruling R3:** do not
+  narrow the statements of the fixed-design core (`lem:B-aux-core`) and of the contraction bound (`prop:B-contract`)
+  to $\sigma_*^2=1$, $\kappa_0=rac12$ until the manager relays the Cor 2G team's answer (Cor 2G re-runs that lemma
+  and may prefer to cite it at another generality). Everything else in Wave A may start once HQ signs: the proof of
+  Theorem 1 (K16–K17), notes, Cor 2(i), the transfer lemma, and the *proofs* of the core and of the contraction bound
+  written so that the generality of the statement can be set last.
 
 ## Next
 1. HQ signature of CP-A; rulings D1–D4, Q1, Q5; the owner's decision on option O1 (transfer lemma).
