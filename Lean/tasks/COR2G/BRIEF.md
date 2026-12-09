@@ -31,16 +31,21 @@ Branch: `lean/cor2g` (seeded from `origin/lean/cor2g` at `9d65963a`). Never touc
    - Full proof in waves matching the signed CP-B skeleton, then CP3 audit by 2 independent Codex auditors (`codex`/`gpt-6.2-sol` high + `codex`/`gpt-6.2-astra` high, plus optional Neon).
    - **DO NOT FREEZE.** Do NOT create tag `lean-cor2g-original` or `Lean/archive/cor2g-original/`.
    - When `check.sh` final passes, axioms are clean, and CP3 auditors are done, send the final report to the manager and STOP.
-   - **Final gate:** the manager launches a fresh independent **Neon** verifier AND a fresh independent **Fable** verifier (no team context, only the files) to independently confirm:
+   - **Final gate (owner staffing order, 2026-12-08):** TWO fresh independent verifiers must BOTH PASS before HQ freezes:
+     - a fresh independent **Neon** verifier;
+     - a fresh independent **Fable 5.2** verifier (the owner's independent verifier).
+     The manager launches both. Neither may have touched the code, so **do NOT consult any Fable on Cor 2G yourself**. They independently confirm:
      1. compile (`check.sh` final, 0 sorry/admit/native_decide/axiom, clean axioms on every Cor 2G main);
      2. no extra/hidden assumptions, nothing weakened via definitions, constants and quantifier order matching clause by clause against signed `COR2G.md` and appendix;
      3. proof tracks the shortened C2G CP-B proof.
-   - Freeze happens ONLY on the verifiers' PASS, and **HQ** performs the freeze.
+   - Freeze happens ONLY on both verifiers' PASS, and **HQ** performs the freeze.
    - **Stranger-auditable repo:** `Lean/CP1_cor2g.md` (clause-by-clause map), `Lean/tasks/COR2G/PLAN.md` (skeleton ↔ CP-B proof steps), Cor 2G mains in `check.sh` `MAINS`, and NO assumption hidden in `variable` blocks or instances.
 
 ## Staffing & Compute Rules
-- **CT agents:** `claudeAgent_claude_third` (`claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`), `options: {effort: "high"}`. NO agent above `high`, ever. Ramp in waves, ≤~10 concurrent agents. Editing children use `isolation: "worktree"` and checkout `lean/cor2g`; serialize pushes. Report any CT usage limit to manager immediately; never switch providers.
-- **NOTS** (`/scratch/fb31/smc_lean/` only): Slurm only (`commons` partition), via `nots_submit.sh`, ≤2 jobs / 32 cores (department cap 4/64), `squeue -u fb31 -h -r | wc -l` + submission ≤ 500, `source /scratch/fb31/smc_lean/env.sh`, offline only (never `lake exe cache get`/`lake update`), one ssh connection at a time, poll ≤ every 5 min. Never touch BQTF (`t5*`), `$HOME`, `~/.ssh`, `~/.codex`, `~/.t3`, `~/.claude*`.
-- **Owls:** ≤10 cores / ≤40 GB, only via `owls_build.sh`. Never `~/lean`.
-- **Desktop:** only via `desktop_build.sh` (≤6 cores, low priority, ≥8 GB free RAM to start, kill <4 GB).
+- **CT agents (UPDATED by owner staffing order, 2026-12-08):** The ≤~10 concurrent agent cap is **LIFTED** (very ample budget for Opus, Sonnet, and Haiku on CT, `claudeAgent_claude_third`, models `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`, `options: {effort: "high"}`). NO agent above `high`, ever. Spawn as many as the work needs in **waves** (never one burst of dozens). Editing children use `isolation: "worktree"` and checkout `lean/cor2g`; serialize pushes. Report any CT usage limit to manager immediately; never switch providers.
+- **Swarm controller role:** Lead assigns modules, prevents duplicated work, enforces the byte-identical signed CP1 statement and the "same proof" rule vs CP-B, runs the build queue within compute limits, and flags drift to the manager.
+- **Compute limits (UNCHANGED):**
+  - **NOTS** (`/scratch/fb31/smc_lean/` only): Slurm only (`commons` partition), via `nots_submit.sh`, ≤2 jobs / 32 cores (department cap 4/64), `squeue -u fb31 -h -r | wc -l` + submission ≤ 500, `source /scratch/fb31/smc_lean/env.sh`, offline only (never `lake exe cache get`/`lake update`), one ssh connection at a time, poll ≤ every 5 min. Never touch BQTF (`t5*`), `$HOME`, `~/.ssh`, `~/.codex`, `~/.t3`, `~/.claude*`.
+  - **Owls:** ≤10 cores / ≤40 GB, only via `owls_build.sh`, single serial build queue. Never `~/lean`.
+  - **Desktop:** only via `desktop_build.sh` (≤6 cores, low priority, ≥8 GB free RAM to start, kill <4 GB, single serial build queue).
 - **STOP rule:** report immediately to HQ (copy manager) if the signed statement looks false/unformalisable, if a Thm 1/2 Lean result mismatches what Cor 2G needs, or if the C2G handoff demands a route change. Never silently patch a statement.
