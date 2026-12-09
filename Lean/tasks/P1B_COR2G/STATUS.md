@@ -23,7 +23,7 @@
 ## Wave 3 Tasks
 | Task | Track | Target File(s) | Model | Task ID | Status |
 |---|---|---|---|---|---|
-| W3-C | Track C | `Lean/SmcBvs/Cor2G/Part1/Core.lean` | Opus (`claude-personal` / `claude-opus-5-5`, high) | `node:delegated-task:command%3Amcp%3Ac9391923-a4ce-4270-af6f-67a97579f633%3Adelegate-task%3A89502869-6ca8-44fe-9451-33d04e44e35b` | Running (worktree, authoring-only) |
+| W3-C | Track C | `Lean/SmcBvs/Cor2G/Part1/Core.lean` | Opus (`claude-personal` / `claude-opus-5-5`, high) | `node:delegated-task:command%3Amcp%3Ac9391923-a4ce-4270-af6f-67a97579f633%3Adelegate-task%3A89502869-6ca8-44fe-9451-33d04e44e35b` | Cherry-picked (`04db3325a`, 21/21 Track C proofs, 1,821 lines); NOTS `w3c` submitting |
 | W3-R | Track R | `Lean/SmcBvs/Cor2G/Part1/RowInst.lean` | Astra (`codex` / `gpt-6.2-astra`, high) | `node:delegated-task:command%3Amcp%3Ac9391923-a4ce-4270-af6f-67a97579f633%3Adelegate-task%3A618837ca-2652-4f02-9e73-bf9eefc7e0aa` | Cherry-picked (`3474788ec`), **NOTS PASS** (`3165847`) |
 
 ## Wave 4 Tasks (Authoring-Only, Parallel)
