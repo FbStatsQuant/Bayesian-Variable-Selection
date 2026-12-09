@@ -14,7 +14,7 @@ Let $\mathsf x$ be real with $\E\mathsf x^2=1$ and $\E e^{t\mathsf x}\le e^{c^2t
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-(a) With $g\sim N(0,1)$ independent of $\mathsf x$, by Tonelli
+(a) With $g\sim N(0,1)$ independent, by Tonelli
 $\E e^{\lambda\mathsf x^2}=\E_g\E e^{\sqrt{2\lambda}g\mathsf x}\le\E_ge^{\lambda c^2g^2}=(1-2\lambda c^2)^{-1/2}$.
 (b) Let $Y=\mathsf x^2-1$, $v:=160c^4$, $\mathsf c:=8c^2$. By (a), $u^k/k!\le e^u$, convexity and $c\ge1$, for $k\ge2$:
 $\E\abs Y^k\le2^{k-1}(\E\mathsf x^{2k}+1)\le2^{k-1}(\sqrt2+1)k!(4c^2)^k\le1.21\,k!(8c^2)^k\le\frac{k!}2v\mathsf c^{k-2}$
@@ -36,7 +36,7 @@ differ by $\le\frac12\norm{\mathsf F}$); for a $\frac12$-net, $\norm m\le2\max_{
 $\Corr(x_{\mathsf D})$ is nonsingular (A9$''$). A \emph{whitened block in $\mathsf D$} is $\mathsf v=\Lambda\zeta_{\mathsf D}\in\R^d$
 ($\Lambda$ fixed, $d\ge1$) with $\Var(\mathsf v)=I_d$; for unit $a$, $a^\top\mathsf v=w^\top\zeta$, $\supp w\subseteq\mathsf D$,
 $\Var(w^\top\zeta)=1$. We use $u_{\mathsf D}:=\Corr(x_{\mathsf D})^{-1/2}\zeta_{\mathsf D}$
-and, for $\mathsf A\subset\mathsf D$, $J=\mathsf D\setminus\mathsf A$, $\Sigma=\Corr(x_{\mathsf D})$, the whitened population residual
+and, for $\mathsf A\subset\mathsf D$, $J=\mathsf D\setminus\mathsf A$, $\Sigma=\Corr(x_{\mathsf D})$, the population residual
 $u_{\mathsf D\mid\mathsf A}:=\Sigma_{J\cdot\mathsf A}^{-1/2}(\zeta_J-\Sigma_{J\mathsf A}\Sigma_{\mathsf A\mathsf A}^{-1}\zeta_{\mathsf A})$
 ($u_{\mathsf D\mid\emptyset}=u_{\mathsf D}$); $(u_{\mathsf A},u_{\mathsf D\mid\mathsf A})$ is a whitened block in $\mathsf D$ of dimension $\abs{\mathsf D}$.
 
@@ -62,9 +62,9 @@ Then $\P(\mathcal E_3(q,t)^c)\le e^{-t}$. On $\mathcal E_3(q,t)$:
 $\supp w\subseteq T$ say $\norm{\mathsf F_T}\le\delta$, $\norm{\bar u_T}\le\delta$, $\mathsf F_T:=n^{-1}\sum_iu_{i,T}u_{i,T}^\top-I$
 ($w=\Corr(x_T)^{-1/2}a$). For fixed $T$ and unit $a$, $a^\top u_T$ satisfies Lemma~\ref{A4:lemB} with $c=L$ (A4), so by
 (b), (c) at $\tau=\delta/2$: $\P\{\abs{a^\top\mathsf F_Ta}\ge\frac\delta2\}\le2e^{-n\delta^2/(2560L^4)}$ and
-$\P\{a^\top\bar u_T\ge\frac\delta2\}\le e^{-n\delta^2/(8L^2)}$, at most $2e^{-x_q}$, $e^{-x_q}$ ($x_q:=q\log(9p)+t+3$;
+$\P\{a^\top\bar u_T\ge\frac\delta2\}\le e^{-n\delta^2/(8L^2)}$, at most $2e^{-\mathsf y}$, $e^{-\mathsf y}$ ($\mathsf y:=q\log(9p)+t+3$;
 $51^2/2560\ge1$). Nets of $9^{q'}$ ($\frac14$), $5^{q'}$ ($\frac12$) points and $p^{q'}$ sets $T$ give
-$\P(\mathcal E_3^c)\le p^{q'}(2\cdot9^{q'}+5^{q'})e^{-x_q}\le3e^{-3}e^{-t}\le e^{-t}$.
+$\P(\mathcal E_3^c)\le p^{q'}(2\cdot9^{q'}+5^{q'})e^{-\mathsf y}\le3e^{-3}e^{-t}\le e^{-t}$.
 \emph{(i)} The displays at $a^\top\mathsf v=w^\top\zeta$ bound $\abs{a^\top(n^{-1}\sum\mathsf v_i\mathsf v_i^\top-I)a}$ and $\abs{a^\top\bar{\mathsf v}}$
 by $\delta$; take the sup over unit $a$; and $\widehat G=n^{-1}\sum\mathsf v_i\mathsf v_i^\top-\bar{\mathsf v}\bar{\mathsf v}^\top$, $\delta^2\le\delta$.
 \emph{(ii)} $\mathcal E_1$ ($w=e_j$):
@@ -76,7 +76,7 @@ $\sum_i(x_i^\top\beta-\overline{x^\top\beta})^2\le n(1+\delta)\Var(x^\top\beta)\
 \end{proof}
 
 \paragraph{What the design event gives.}
-Let $s_0\le q$ and A5 hold at this $n$ for nonempty sets of at most $q$ candidates. Lemma~\ref{lem:B-des} concerns the
+Let $s_0\le q$ and A5 hold at this $n$ on sets of $1$ to $q$ candidates. Lemma~\ref{lem:B-des} concerns the
 design only; with $\beta^*:=\beta$, unit residual variance, A5 ((iii), (v), (C)) and A6 ((E)), its items (i), (iii)
 ($\lmin(G_T)\ge c_\psi/4\ge g_0$), (iv), (v) give on $\mathcal E_3(q,t)\subseteq\mathcal E^+_{\rm des}(q)$:
 $\pret=p\ge2$, $\supp\theta^*=S_0$, $\frac12\le\hat s_j^2/\Var(x_j)\le2$, and
@@ -141,7 +141,7 @@ $\lambda_{\rm LM}:=\sqrt x/(\sqrt d+2\sqrt x)\in(0,\frac12)$, $\lambda:=2\lambda
 $u:=\varkappa(R_0)(d+2\sqrt{dx}+2x)$. Markov and (c) give
 $\P\{\norm{\mathsf W}^2>u,\norm{\mathsf W}\le R_0\}\le e^{-\lambda u/2}[(1-2\lambda_{\rm LM})^{-d/2}+e^{-2R_0^2}]$, with $e^{-\lambda u/2-2R_0^2}\le e^{-x}$ and
 \begin{equation}\label{A4:eqLM}\tag{LM}
-e^{-\lambda_{\rm LM}(d+2\sqrt{dx}+2x)}(1-2\lambda_{\rm LM})^{-d/2}\le e^{-x}\qquad(\text{all real }d,x>0):
+e^{-\lambda_{\rm LM}(d+2\sqrt{dx}+2x)}(1-2\lambda_{\rm LM})^{-d/2}\le e^{-x}\qquad(\text{valid for every real }d,x>0):
 \end{equation}
 with $\mathsf a=\sqrt d$, $\mathsf s=\sqrt x$, $-\log(1-2\lambda)-2\lambda\le2\lambda^2/(1-2\lambda)$ bounds the log of the left side by
 $\frac{d\lambda_{\rm LM}^2}{1-2\lambda_{\rm LM}}-\lambda_{\rm LM}(2\sqrt{dx}+2x)=\frac{\mathsf a\mathsf s^2-2\mathsf s^2(\mathsf a+\mathsf s)}{\mathsf a+2\mathsf s}=-x$.

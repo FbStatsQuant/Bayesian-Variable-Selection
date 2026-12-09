@@ -1,4 +1,4 @@
-# c2g_p2a — correspondence notes (version 2, within the length budget)
+# c2g_p2a — correspondence notes (version 3: citation wording of the citation desk, controller fixes)
 
 Unit: `tex/c2g_p2a.tex`, Part II, from the transfer lemma through Step 5 of the family proposition. Writer: W1-D Opus 5.5
 (effort high).
@@ -29,16 +29,16 @@ Kinds of change:
 | (cut) | 111 | — | T | "The size tail is inherited". |
 | K25 (FG) | 114-129 | 76-89 | T, W | Provenance sentence 116 cut; line 128 is folded into the item name "Projection residual". Definition otherwise verbatim. Label `A4:fam` kept. |
 | K25 Prop Family | 131-136 | 91-96 | W | Verbatim, $\gamma\to\chi$. |
-| K25 roadmap | 138-139 | 98-99 | X | Adds that the $\chi$ of the statement is the exponent of (K) found here. Refs to `A4:fgfam`, `A4:fj` (unit p2b). |
+| K25 roadmap | 138-139 | 98-99 | X, W | Adds that the $\chi$ of the statement is the exponent of (K) found here. The pointers `\S\ref{A4:fgfam}` and `\S\ref{A4:fj}` pointed to paragraph labels and printed the same number. They are replaced by "(b), (c) and (d) are proved after Step 5" (controller). |
 | K26 Step 1 | 141-152 | 101-109 | W | Same content, tightened. Label `A4:step1`. |
 | K26 Lemma Kernel | 154-177 | 111-126 | W | Statement verbatim except "No condition on $p/n$ is used" (cut). Householder in one sentence: $R_\tau$ is the Householder reflection with $R_\tau\tau=\sqrt\ell e_1$ ($I$ if $\tau=\sqrt\ell e_1$), measurable in $\tau$. $\gamma_{n\times m}\to\mathsf N_{n\times m}$. |
 | K26 (A4.1) | 179-185 | 128-137 | W | Same display (label `A4:comp`), split in two rows; the old 51pt overfull box is gone. |
-| K27 (A4.2) | 187-198 | 139-144 | C | Display verbatim with $e^{-1/2}$ and $8$ (label `A4:gam`). The in-house proof is replaced by `\citet[eq.~5.6.1]{DLMF}` plus the two numeric checks (W2 rule 11). |
+| K27 (A4.2) | 187-198 | 139-145 | C | Display verbatim with $e^{-1/2}$ and $8$ (label `A4:gam`). The in-house proof is replaced by the citation desk's wording: `\citet[eq.~5.6.1]{DLMF}`, $1<(2\pi)^{-1/2}x^{1/2-x}e^x\Gamma(x)<e^{1/(12x)}$ for real $x>0$. Through $\Gamma(z+1)=z\Gamma(z)$ this gives $\sqrt{2\pi z}\,z^ze^{-z}<\Gamma(z+1)<\sqrt{2\pi z}\,e^{1/(12z)}z^ze^{-z}$, and the numeric checks $e^{-1/2}\le\sqrt{2\pi}$, $\sqrt{2\pi}e^{1/12}\le8$ finish it. |
 | K27 (A4.3) + Lemma Dens | 200-223 | 146-162 | I, W | Lemma statement verbatim. (A4.3) is inlined in the proof, keeping its tag via `\AfourLab{chimax}{(A4.3)}`; same formula, same $m\ge4$, $z\ge1$; used here only. |
 | (cut) | 225 | — | T | "This step uses ..." |
 | K28 Lemma Low | 227-249 | 164-183 | W | Statement verbatim (label `A4:step3` kept). Proof the same; the last display is run into the text. |
-| K29 Lemma Hoef | 251-269 | 185-192 | C | Statement verbatim. The proof is replaced by Hoeffding (1963), (4.16) and Theorem 2. |
-| K29 Lemma Tail | 271-305 | 194-224 | T, C, W, B | Statement threshold written $n\ge64(k+1)^2$, identical to the old $\max\{2(k+1),64(k+1)^2\}$ for every $k\ge0$ (orchestrator's instruction). "This uses" lines 285, 294, 302 cut. In (2), "$a_n\le1$ from $\E U^2=\E V^2+a_n^2$" is stated where it is used (X), and the tail step cites `lem:B-aux-subg`(i) (same constant). Steps (1), (2), (3) keep their numbering; unit p2b cites step (3). |
+| K29 Lemma Hoef | 251-269 | 186-195 | C | Statement verbatim. The proof is replaced by the citation desk's wording. (a) is `\citet[eq.~(4.16)]{Hoeffding1963}`, stated there for $X_i-\mu_i$ with $a_i\le X_i\le b_i$; here $\mu_i=0$. (b) is `\citet[Theorem~2, eq.~(2.6)]{Hoeffding1963}`, an upper tail, applied to $\pm(Y_i-\E Y_i)$ at $t=\tau/n$. |
+| K29 Lemma Tail | 271-305 | 194-224 | T, C, W, B | Statement threshold written $n\ge64(k+1)^2$, identical to the old $\max\{2(k+1),64(k+1)^2\}$ for every $k\ge0$ (orchestrator's instruction). "This uses" lines 285, 294, 302 cut. In (2), "$a_n\le1$ from $\E U^2=\E V^2+a_n^2$" is stated where it is used (X), and the tail step is Chernoff's bound for $\pm\sum_i\xi_i$, as in old lines 290-291. There is no outside citation there. `lem:B-aux-subg`(i) was removed on the controller's instruction, and `A4:lemB`(c) is not used either, since its hypothesis $\E\mathsf x^2=1$ fails for $\xi$. Steps (1), (2), (3) keep their numbering; unit p2b cites step (3). |
 | (cut) | 307-308 | — | T | Floor remark with an `\AfourImp` marker. |
 | K30 Step 5 | 310-322 | 226-234 | B, W | N2's two-case form (§2(d)); case "no clip"/"upper clip" merged by $R^2:=\min\{\log(1/g)/(5+c_t),n/64\}$ and $e^{-c_tR^2}=\max\{g^\chi,e^{-c_tn/64}\}$. Same $C_K$, $c_K$, $\chi$. $n_K$ is written $64(k+1)^2$, which equals the old $\max\{k+6,24,64(k+1)^2\}$ for $k\ge0$. |
 
@@ -85,6 +85,6 @@ Kinds of change:
 | | Lines | Words | Characters | Pages |
 |---|---|---|---|---|
 | Old, P2 6-322 | 317 | 2,397 | 22,476 | 6 (built alone with the same preamble) |
-| New, `c2g_p2a.tex` (`count.py`) | 234 | 1,600 | 16,060 | 4 (5 for version 1) |
+| New, `c2g_p2a.tex` (`count.py`) | 236 | 1,598 | 16,182 | 4 (5 for version 1) |
 
-Ratio 0.71 (budget 0.72 = 16,182 characters). The unit build has tex errors: 0 and 0 overfull boxes.
+Ratio 0.72, exactly at the budget of 16,182 characters. The unit build has tex errors: 0 and 0 overfull boxes.

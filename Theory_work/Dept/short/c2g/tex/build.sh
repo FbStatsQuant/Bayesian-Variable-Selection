@@ -6,7 +6,7 @@
 # Output: scratch dir given by $C2G_OUT (default: Theory_work/Dept/short/c2g/tex/_out, git-ignored).
 set -euo pipefail
 which=${1:-new}
-root=$(pwd)
+root=$(pwd -W 2>/dev/null || pwd)   # Windows path for MiKTeX when run from Git Bash
 jr="$root/Manuscript/jrssb_draft"
 here="$root/Theory_work/Dept/short/c2g/tex"
 out=${C2G_OUT:-$here/_out}
