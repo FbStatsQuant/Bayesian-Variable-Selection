@@ -134,14 +134,11 @@ $\mathcal K(H_W,t,\ell;\cdot):=\mathsf N_{n\times m}\{Z':\Psi(H_W,Z',t,\ell)\in\
 \end{proof}
 
 $W$ has the same law in both experiments. Let $p_W$, $g_W$ be the conditional densities of $(t,v)$ given $W$ under the
-data and under $G_n$ (Lemma~\ref{A4:lemRatio}) and $\mathsf R:=\{\norm t\vee\abs v\le R\}$. Since
-$0\le\mathcal K\le1$, for every measurable $B$
+data and under $G_n$ (Lemma~\ref{A4:lemRatio}) and $\mathsf R:=\{\norm t\vee\abs v\le R\}$. For measurable $B$,
+$P_n^H(B)=\E\int\mathcal K(H_W,t,\ell;B)\,p_W$. Split the inner integral on $\mathsf R$: there $p_W\le(\sup_{\mathsf R}p_W/g_W)g_W$,
+and off $\mathsf R$ use $0\le\mathcal K\le1$. Averaging over the common law of $W$,
 \begin{equation}\label{A4:comp}
-\begin{split}
-  P_n^H(B)=\E\!\int\!\mathcal K(H_W,t,\ell;B)\,p_W
-  &\le\E\Big[\sup_{\mathsf R}\frac{p_W}{g_W}\int_{\mathsf R}\mathcal K\,g_W\Big]+\P\{(t,v)\notin\mathsf R\}\\
-  &\le\Big(\sup_W\sup_{\mathsf R}\frac{p_W}{g_W}\Big)G_n^H(B)+\P\{(t,v)\notin\mathsf R\}.
-\end{split}\tag{A4.1}
+  P_n^H(B)\le\Big(\sup_W\sup_{\mathsf R}\frac{p_W}{g_W}\Big)G_n^H(B)+\P\{(t,v)\notin\mathsf R\}.\tag{A4.1}
 \end{equation}
 
 \paragraph{Steps 2--3: the conditional density ratio.}\label{A4:step2}
@@ -402,9 +399,9 @@ $\chi^2_j:=\norm{(P_{S_j}-P_{S_0})e}^2=(r^\top x_j)^2/\norm{(I-\widetilde P_1)x_
 
 Conditioning only on $\mathcal F$, the numerators $r^\top x_j=q^{-1/2}\sum_iB_ir_iZ_{ij}$ are independent
 $\Normal(0,n\mathsf s_n^2)$ variables. Fix $\delta\in(0,1)$. A union bound gives $\P\{\max_j(r^\top x_j)^2>(2+\delta)n\mathsf
-s_n^2\log p\mid\mathcal F\}\le2p\cdot p^{-1-\delta/2}\to0$. For standard normal $g$, $\P(g\ge x)\ge\phi(x)x/(1+x^2)$
-(the difference tends to $0$ at infinity and has derivative $-2\phi(x)/(1+x^2)^2<0$); at $x^2=(2-\delta)\log p$,
-$\P(g^2\ge x^2)\ge c\,p^{-1+\delta/2}/\sqrt{\log p}$, so $\P\{\max_j(r^\top x_j)^2<(2-\delta)n\mathsf s_n^2\log p\mid
+s_n^2\log p\mid\mathcal F\}\le2p\cdot p^{-1-\delta/2}\to0$. For standard normal $g$ and $x\ge1$, $\P(g\ge x)\ge
+x^{-1}\min_{[x,x+1/x]}\phi\ge e^{-3/2}\phi(x)/x$; at $x^2=(2-\delta)\log p$,
+$\P(g^2\ge x^2)\ge c\,p^{-1+\delta/2}/\sqrt{\log p}$, so, by $(1-u)^{p-1}\le e^{-(p-1)u}$, $\P\{\max_j(r^\top x_j)^2<(2-\delta)n\mathsf s_n^2\log p\mid
 \mathcal F\}\le\exp\{-(p-1)c\,p^{-1+\delta/2}/\sqrt{\log p}\}\to0$. Averaging over $\mathcal F$ and taking a union bound
 with the failure event in (2), the maximum bounds and the uniform denominator estimate hold jointly with probability
 tending to one. Since $\delta$ is arbitrary, (1) and $\log p=A\log n+o(1)$ give
