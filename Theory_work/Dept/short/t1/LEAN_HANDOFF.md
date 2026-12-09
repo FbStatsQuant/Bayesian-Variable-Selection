@@ -1,10 +1,11 @@
 # Lean handoff note: shortened proof of Theorem 1 + Corollary 2(i) (Team T1)
 
-Version 0.9, 2026-12-08 night, sent early by order (the final version goes inside CP-B). From the T1 orchestrator to
-the Lean Dept. Nothing in this note has been built: every Lean figure is from reading the files as text (import
-closure exact; declaration-level counts by name matching). The audits behind it are in
-`Theory_work/Dept/short/t1/audit/` (`ZA_assembly.md` §1d, `ZB_core.md` §1c and §4, `ZC_design_transfer.md` §1c,
-`U_usage_ledger.md` §4, `U_usage.tsv`, `ASTRA_CPA_review.md` findings 1 and 4).
+Version 1.0, 2026-12-09 (final, inside CP-B; `THM1_SHORT.md` section 7). From the T1 orchestrator to the Lean Dept.
+Team T1 built nothing in Lean: every Lean figure of sections 2 to 4 is from reading the files as text (import closure
+exact; declaration-level counts by name matching); the built figures are the Lean Dept's (section 10). The audits behind
+the note are in `Theory_work/Dept/short/t1/audit/` (`ZA_assembly.md` 1d, `ZB_core.md` 1c and 4,
+`ZC_design_transfer.md` 1c, `U_usage_ledger.md` 4, `U_usage.tsv`, `ASTRA_CPA_review.md` findings 1 and 4).
+**What changed since version 0.9: section 10 (final state), and section 5 is settled by the owner's decision.**
 
 ## 1. The one thing to know
 **The shortened paper proof is the same proof, and the existing Lean proof already has its shape.** HQ signed a
@@ -191,3 +192,29 @@ numbers to follow; full text `Lean/tasks/SHORT/O1/SIZING.md` on `origin/lean/thm
   transport is about 25 lines, not the 100–200 guessed. The second-moment hypothesis (from A4) is a separate argument.
   `Dist1` l.94–98 and `ThmD/Proof` l.61 do not change under O1a; `Dist1` l.116–127, 175–179, 239, 253–283 and
   `Pointwise` l.59–62, 96–109 do (the budget $3e^{-t}$ becomes $2e^{-t}$, final bound unchanged).
+
+## 10. Final state at CP-B (2026-12-09)
+- **Paper units, final:** `Theory_work/Dept/short/t1/tex_wp/` (working proofs' notation), ported to
+  `Manuscript/jrssb_draft/appendix/` on `dept/theory-a1-short`. The skeleton of section 2 stands as written. Labels:
+  the definition of (E), (C), (ND) keeps `def:B-fd`; the cutoff display is `eq:B-mnt`; the density consequence is
+  `T1s:density`; the null constant-response fact is `T1s:null`.
+- **Fresh green check:** NOTS job 3157557 (2 h 05 min), `check.sh` final mode PASSED on `lean/thm2-short` @ `1f0895ef`,
+  whose `Lean/SmcBvs/` is byte-identical to `main`'s; statement guard passed (15 files, 6 signatures, 110 elaborated
+  constants); 9,025 jobs, 0 sorry/admit/native_decide/axiom; the six mains on [propext, Classical.choice, Quot.sound].
+  Log `/scratch/fb31/smc_lean/logs/t2short-3157557.out`.
+- **Baseline length** (`Lean/tasks/SHORT/BASELINE.md`): Theorem 1 + Corollary 2(i) 14,298 code lines (17,694 raw),
+  65 modules; shared with Theorem 2: 11,009 code lines, 50 modules.
+- **Checks of the paper text that bear on Lean:** the paper's fixed-design lemma was verified on its merits by a Fable
+  who wrote none of it (`CHECK_F3.md` Part A; table A.11 has both witnesses side by side). Section 3.1 stands: two
+  witnesses for $C_X$ (paper 10,344; working proof and Lean 12,672 at $A=c_\psi=\bar\kappa=1$) and two for $C_T$
+  (paper 1,120; Lean 1,368 at $A=1$).
+- **Section 5 is settled: the owner approved O1a on 2026-12-09** (drop the transfer lemma; every constant kept, $C_T$
+  stays in $C_\star$ as slack; O1b not approved). Condition: if the Lean build of O1 needs more than tactic-level
+  fixes, O1a is withdrawn and the lemma stays. The paper's O1a unit is being written in `tex_wp/O1a/` and is gated by a
+  non-author Fable and Astra. **Interface of the paper's proposition under O1a:** `prop:B-contract` takes an integer
+  window $q$ with $\min\{p,\,s_0+m_n(t)\}\le q$; the design event $\mathcal E_1\cap\mathcal E_2(q)$ replaces the
+  transfer event among the four events; its failure probability stays in the remainder; the setting adds finite
+  positive variances. Lean's chain is $2s+\lceil32t/\log n\rceil\le q_n(M)$ with a second-moment hypothesis on
+  `dist1_good`: the same idea with different arithmetic. Both are fine for the signed statements, which do not change.
+- **Until O1a's gate and build are through, the paper on the integration branch has the transfer lemma.**
+

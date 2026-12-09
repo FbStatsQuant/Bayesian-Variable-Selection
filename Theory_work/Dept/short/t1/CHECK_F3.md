@@ -13,6 +13,8 @@ part is finished. Status line per part at its head.
 | B4 | `tex/T1_design.tex` against A0d l.75–122, A0i l.18–48, 203–401, A0c l.292–315, A0e l.1–89 | **PASS WITH FIXES** (1 required fix: a false inequality sign at l.98; 1 optional) |
 | B5 | `tex/T1_scale_hell.tex` against A0c l.128–291 | **PASS** (1 recommended one-clause addition) |
 
+| Fix-check | fixes at `298f244f`; `tex_wp/T1_bridge.tex`; `tex_wp/postfix_cpb.py` | **PASS** on all three (section at the end); nothing to replace |
+
 No unit fails. Required fixes, all one line each: B1-F1 (`T1_core.tex` l.103–104), B2-F1 (`T1_thm1.tex` l.96–97),
 B4-F1 (`T1_design.tex` l.98). Everything else is optional or a note for the port.
 
@@ -614,3 +616,95 @@ contraction bound read with the population size, as A0d states it). No rival arg
 
 Not checked here: the transliterated copies in `tex_wp/`; the build of the assembled appendix; `REDIRECTS.md`,
 `REMOVED_MERGED.md`, `SYMBOLS.md`, `T1_moved_to_appB.tex` (not released to me yet).
+
+---
+
+## Fix-check (branch `dept/theory-t1-short` @ `298f244f`)
+
+**Status: done, 2026-12-09. Verdict: all three items PASS; nothing to replace.** Read: the whole of
+`git diff c0c60397 298f244f -- Theory_work/Dept/short/t1/tex/` (five tex files), `tex_wp/T1_bridge.tex` with its notes
+and `bridge_check.out`, `tex_wp/postfix_cpb.py` and the lines it changes.
+
+### FC-1. The fixes in `tex/`: PASS
+
+No change alters the content of a statement, a constant or an item letter. Hunk by hunk:
+
+| File | Change | Verdict |
+|---|---|---|
+| `T1_core.tex` l.4–5 | the centring matrix $P^\perp_{\one}:=I_n-\one\one^\top/n$ is defined | right |
+| `T1_core.tex` l.55 | line break in `eq:B-aux-CX`; every value as before | right |
+| `T1_core.tex` l.104–106 | B1-F1 as prescribed | right |
+| `T1_core.tex` l.137 | B1-F2 as prescribed | right |
+| `T1_design.tex` l.91–93 | B4-F2 as prescribed | right |
+| `T1_design.tex` l.99 | B4-F1: "$\tfrac12=\tfrac34-\tfrac14<\dots$" | right |
+| `T1_design.tex` l.216–221 | display `eq:B-aux-centred` split over two lines; same chain | right |
+| `T1_scale_hell.tex` l.49 | "the fitted density of the draw … is that of $\Normal\{\dots\}$" | right, and more exact than "the draw has law" |
+| `T1_scale_hell.tex` l.64–65 | B5-F1 as prescribed | right |
+| `T1_thm1.tex` l.79–115 | $q_n$ written out as $q_n(M)$ in seven places | right |
+| `T1_thm1.tex` l.96–99 | B2-F1 as prescribed | right |
+| `T1_thm1.tex` l.157–160 | the two displays of `T1s:density` on two lines; same statement | right |
+
+The three that were not prescribed word for word:
+
+- **`T1_contraction.tex` l.46–53 (setting).** Every clause is true.
+  - "$\vartheta^*:=(d_j\beta^*_j)_{j\in R}$ … a removed column is constant in the sample, so $\mu=X\vartheta^*$":
+    for a removed $j$, $P^\perp_{\one}\Xr_j=0$; for a retained $j$, $P^\perp_{\one}\Xr_j=d_jX_j$; so
+    $P^\perp_{\one}\Xr\bstar=\sum_{j\in R}d_j\beta^*_jX_j$. This is the identity the proof uses at l.87–88.
+  - "the true model is $\supp\vartheta^*$, its size is $r$": the source's sentence.
+  - "$p$, $K$ there are $p_{\mathrm{ret}}$ and $\min(p_{\mathrm{ret}},\lfloor n/2\rfloor)$, as in the prior": agrees
+    with Section 2, `eq:space` ($K:=\min(p_{\rm ret},\lfloor n/2\rfloor)$) and `eq:score`
+    ($w(k)=\{2\binom{2p_{\rm ret}-1}{k}\}^{-1}$), and with what the proof does (the fixed-design lemma is applied to
+    the retained design, l.84–86). (C) is in the list although it involves neither $p$ nor $K$: harmless.
+  - "$A\ge1$": the standing range of $A$; the fixed-design lemma needs it.
+- **`T1_scale_hell.tex` l.26–28, item (e).** "each of Assumptions A2–A6 and A7$'$ that holds for the original problem
+  holds with the same constants for the transformed problem" is true, and it is what the proof of (e) shows. It does
+  not weaken the item for its consumers: each applies (e) under assumptions it has (Theorem 1: A2–A6; Cor 2G:
+  `lem:B-scale`(a), (e) for the model marginal). The letter and the rest of the item are unchanged.
+- **`T1_thm1.tex`.**
+  - Uniqueness lemma, l.177–183: "If $T\ne\emptyset$, then with $w_j:=\sd(x_j)\delta_j$, $0=\dots\ge\lmin\{\Corr(x_T)\}\norm w^2$,
+    which forces $w=0$ … a contradiction. So $T=\emptyset$." Correct, and better than before: $\Corr(x_T)$ is now
+    written only for a nonempty $T$, where the hypothesis $\lmin>0$ applies ($1\le\abs T\le2s$).
+  - Step 1, l.87: "on a data set with a defined posterior" is the domain of `lem:B-scale`; the next sentence covers
+    the other data sets. Correct.
+  - Step 5, l.139–141: "on $\mathcal E_1$ every column has positive sample variance, so it is retained". Correct
+    ($d_j^2\ge\Var(x_j)/2>0$), and it no longer leans on item (i) of the design lemma for the contrapositive.
+
+### FC-2. `tex_wp/T1_bridge.tex`: PASS
+
+- **Every row of the table is true.** Checked against `A0c_tools.tex` (`lem:B-score`(g), (h): $(\theta_S,v)$
+  standardised, $\vartheta_S=s_y\theta_S$, $\sigma^2=s_y^2v$), `A0b_notation.tex` l.143–171 (coded truth
+  $\vartheta^*=\DX\bstar$, $d_j$, the proof domain $\mathcal P_n$), `macros.tex` ($\SSq$ prints $\mathrm{SS}$, `\Dn`
+  prints $\mathcal D_n$, `\pis{S}` prints $\pi(S\mid y)$) and the transliterated units ($\vartheta_S$, $\tau^2$,
+  $\tilde y$ standardised; $\theta_S$, $v$ on the response scale; $\theta^*=D_x\bstar$, $\hat s_j$, $C$, $Q_S$, $D_S$,
+  $D_n$).
+- **The statement on the exchanged scales is right**, including its two consequences: `lem:B-score`(g) is about
+  $(S,\vartheta_S,\tau^2)$ and (h) about $(S,\theta_S,v)$ with $\theta_S=s_y\vartheta_S$, $v=s_y^2\tau^2$. The
+  sentence on the main text is true ($\theta_S\mid S,v,\tilde y$ at `sections/02_model_method.tex` l.119).
+- **Completeness.** For each item the units cite (`lem:B-score` (a), (b), (d)–(h); `lem:B-aux-det`(b); `-chi`(a);
+  `-prior`(a); `-tail`(a)–(c); `-mix`) every symbol of the statement and of its setting is either in a row, in the
+  "same meaning" list, or defined inside the cited statement ($\mathsf r_g$, $\mathsf m_c$, $\mathsf C_n$,
+  $\mathsf n_{S,v}$, $\mathrm{ig}_c$). I read the statements myself and found no symbol outside these three groups;
+  this agrees with `bridge_check.out` (0 gaps).
+- Two remarks, neither a fix that gates:
+  1. The opening list names `lem:B-post`, which no unit of this section cites. Optional: delete
+     "`\ref{lem:B-post},`" from l.5–6 so that "this section cites them" is exact.
+  2. In the transliterated core, $\mathsf Q_S$ (sans serif, response scale, $=s_y^2Q_S$) stands next to $Q_S$. It is
+     defined where it is used (`tex_wp/T1_core.tex` l.97–98), as $\mathsf Q_S$ against $\mathrm{SS}_S$ was before; a
+     reader has what is needed, but the two letters are close.
+
+### FC-3. `tex_wp/postfix_cpb.py` and its effect: PASS
+
+- `tex_wp/T1_contraction.tex` l.14–41: the threshold of the transfer lemma is $r$ in all its occurrences (sets
+  $W_{a,u,r}$, rationals $r_k\in[r+\epsilon_k,r+\epsilon_k+1/k]$, $\abs{a+u^\top x_i}>r_k-\epsilon_k\ge r$,
+  $r_k\to r$). No clash: in this notation the retained size is $s_0^{\rm ret}$ (l.49) and $\tau^2$ is the standardised
+  variance. The script asserts 17 tokens and touches nothing outside l.14–41.
+- `tex_wp/T1_scale_hell.tex` (f), l.67: "$(S,\theta,v)\mapsto(S,\beta(\theta),\sigma^2)$, $\sigma^2=v$, is a
+  bijection": correct (the original-units draw keeps $\sigma^2$).
+- `tex_wp/T1_scale_hell.tex` l.38: "the same standardised vector $\tilde y=C\yr/s_y$": correct, and equal for the two
+  responses ($C\tilde y^{\mathrm r}/(s_y/\sigma_\circ)=C\yr/s_y$).
+
+### Not applied, noted
+
+Agreed on both: Astra's major 3 is a cut that ruling R6 defers; and the set identity of Step 5,
+$\mathcal G^c\cup\mathcal E^{+c}=\mathcal E^{+c}\cup\mathcal T_{1,t}^c\cup\mathcal I_t^c\cup(G_t\cap\mathcal H_t^c)$,
+uses only $G_t^c\subseteq\mathcal E^{+c}$, so it holds whatever $\mathcal H_t$ is taken to be off $G_t$.

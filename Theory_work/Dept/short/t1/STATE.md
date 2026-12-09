@@ -4,6 +4,29 @@ Branch `dept/theory-t1-short` (paper). No Lean prototype; `lean/thm1-short` belo
 Team context: `TEAM_BRIEF.md` (§8 = HQ orders of 2026-12-08).
 
 ## Cold resume (read this first if you take over this thread)
+- **MORNING OF 2026-12-09 (newest; overrides the older bullets below where they differ).**
+  - The lead stalled on the Claude Third Fable limit from about 00:05 to 08:10 CST; HQ moved it to Claude Work. CP-B was
+    due 05:00; new ETA given to the manager: 11:00 CST.
+  - All three gating reports are in: `CHECK_F3.md` (five units: no fail; 3 required one-line fixes),
+    `CHECK_F2_translit.md` (PASS with fixes F1–F6), `audit/ASTRA_CPB_review.md` (AGREE WITH CHANGES, no blocker).
+  - Fixes applied to `tex/` by `tex/fixes_cpb.py`; `tex_wp/` regenerated (`tr1_apply.py`, `tr2_apply.py tex tex_wp`,
+    then `postfix_cpb.py`, then copy `T1_thm1.tex`). 19 pages, 0 errors, 0 overfull boxes. Commits `c7688bf3`, `298f244f`.
+  - **Fix-check by the third Fable: PASS on every item** (section "Fix-check" of `CHECK_F3.md`), bridge paragraph included.
+  - T2's selection cut landed: `062cc396` on `dept/theory-a1-short`. **Port phase 2** (PORT agent, thread
+    ...75d0cc4e..., its own worktree, branch `port/t1-thm1-p2` from `062cc396`, units from `tex_wp/` @ `298f244f`):
+    running; it does not push. The lead pushes `port/t1-thm1-p2` to `origin dept/theory-a1-short` (fast-forward only)
+    after reading its report, then sends the SHA to the manager.
+  - **OWNER DECISION (about 09:00): O1a APPROVED** (drop the transfer lemma; constants kept; O1b not approved).
+    Follow-up unit after CP-B, gate = non-author Fable + Astra; withdrawn if the Lean O1 build needs more than
+    tactic-level fixes. W2 (Opus, thread ...3da592af...) is writing `tex_wp/O1a/` (`T1_contraction.tex`, `T1_thm1.tex`,
+    `O1a.notes.md`). Interface chosen by the lead: integer window q with min{p, s_0 + m_n(t)} <= q; E_1 ∩ E_2(q)
+    replaces the transfer event; its failure stays in the remainder.
+  - W6 (Sonnet, thread ...1986f75b...) is updating the five notes files, `REMOVED_MERGED.md` and writing
+    `CORRESPONDENCE_INDEX.md`.
+  - **CP-B document: `THM1_SHORT.md`** (drafted; the `@@…@@` placeholders take the port's SHA and page figures and the
+    verbatim statements). `LEAN_HANDOFF.md` is v1.0.
+  - Still to do after CP-B: O1a gate; D5 (after T2's Tools file); R6 consolidation of the design statements (Astra
+    major 3, deferred); Astra's further cuts (46–76 lines).
 - **Where things stand (2026-12-08, about 22:45 CST):** **HQ SIGNED CP-A** (v1.1; rulings below). **Writing wave
   running. CP-B is due at 05:00 CST on 2026-12-09.**
 - **HQ's rulings (from the manager's thread; full text in HQ_DECISIONS on main):**
