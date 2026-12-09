@@ -171,9 +171,9 @@ theorem selection_input_tail (s : ℕ) (A L cψ κbar φ Cβ : ℝ) (hA : 1 ≤ 
 
 /-! ## 4. (E7): capped integration -/
 
-/-- Elementary inequality `E[min{1, X}; L] ≤ ε μ(L) + μ(L ∩ {X > ε})` for measurable `X` and `L`. -/
+/-- Elementary inequality `E[min{1, X}; L] ≤ ε μ(L) + μ(L ∩ {X > ε})` for measurable `X` and an arbitrary set `L`. -/
 theorem setLIntegral_ofReal_min_one_le {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {L : Set Ω}
-    (hL : MeasurableSet L) {X : Ω → ℝ} (hX : Measurable X) (ε : ℝ) :
+    {X : Ω → ℝ} (hX : Measurable X) (ε : ℝ) :
     ∫⁻ ω in L, ENNReal.ofReal (min 1 (X ω)) ∂μ ≤
       ENNReal.ofReal ε * μ L + μ (L ∩ {ω | ε < X ω}) := by
   have hS : MeasurableSet {ω | ε < X ω} := measurableSet_lt measurable_const hX
@@ -195,16 +195,16 @@ theorem setLIntegral_ofReal_min_one_le {Ω : Type*} [MeasurableSpace Ω] {μ : M
           lintegral_indicator hS, setLIntegral_const, Measure.restrict_apply hS]
         simp [Set.inter_comm]
 
-/-- Capped bound with a scale: for `c ≥ 0`, measurable `δ`, measurable `L` and a probability measure,
+/-- Capped bound with a scale: for `c ≥ 0`, measurable `δ`, an arbitrary set `L` and a probability measure,
 `∫_L min{1, c δ} ≤ ofReal (c ε) + μ(L ∩ {δ > ε})`. -/
 theorem setLIntegral_cap_le {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
-    {L : Set Ω} (hL : MeasurableSet L) {δ : Ω → ℝ} (hδ : Measurable δ) {c : ℝ} (hc : 0 ≤ c) (ε : ℝ) :
+    {L : Set Ω} {δ : Ω → ℝ} (hδ : Measurable δ) {c : ℝ} (hc : 0 ≤ c) (ε : ℝ) :
     ∫⁻ ω in L, ENNReal.ofReal (min 1 (c * δ ω)) ∂μ ≤
       ENNReal.ofReal (c * ε) + μ (L ∩ {ω | ε < δ ω}) := by
-  refine (setLIntegral_ofReal_min_one_le hL (hδ.const_mul c) (c * ε)).trans ?_
+  refine (setLIntegral_ofReal_min_one_le (hδ.const_mul c) (c * ε)).trans ?_
   refine add_le_add ?_ (measure_mono ?_)
   · calc ENNReal.ofReal (c * ε) * μ L ≤ ENNReal.ofReal (c * ε) * 1 :=
-        mul_le_mul_left' prob_le_one _
+        mul_le_mul' le_rfl prob_le_one
       _ = ENNReal.ofReal (c * ε) := mul_one _
   · intro ω hω
     refine ⟨hω.1, ?_⟩
@@ -213,11 +213,11 @@ theorem setLIntegral_cap_le {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} 
     by_contra hcon
     exact absurd h (not_lt.2 (mul_le_mul_of_nonneg_left (not_lt.1 hcon) hc))
 
-/-- **(E7), capped integration.** If `Ps n (Ln n ∩ {δ n > ε}) → 0` for every `ε > 0` (`δ n` measurable, `Ln n`
-measurable, `Ps n` probability measures) then, for every constant `c ≥ 0`,
+/-- **(E7), capped integration.** If `Ps n (Ln n ∩ {δ n > ε}) → 0` for every `ε > 0` (`δ n` measurable, `Ln n` arbitrary sets,
+`Ps n` probability measures) then, for every constant `c ≥ 0`,
 `∫_{Ln n} min{1, c δ n} dPs n → 0`. -/
 theorem tendsto_setLIntegral_cap {Ω : ℕ → Type*} [∀ n, MeasurableSpace (Ω n)] {Ps : ∀ n, Measure (Ω n)}
-    [∀ n, IsProbabilityMeasure (Ps n)] {Ln : ∀ n, Set (Ω n)} (hL : ∀ n, MeasurableSet (Ln n))
+    [∀ n, IsProbabilityMeasure (Ps n)] {Ln : ∀ n, Set (Ω n)}
     {δ : ∀ n, Ω n → ℝ} (hδ : ∀ n, Measurable (δ n))
     (htail : ∀ ε : ℝ, 0 < ε → Tendsto (fun n => Ps n (Ln n ∩ {ω | ε < δ n ω})) atTop (𝓝 0))
     {c : ℝ} (hc : 0 ≤ c) :
@@ -237,7 +237,7 @@ theorem tendsto_setLIntegral_cap {Ω : ℕ → Type*} [∀ n, MeasurableSpace (�
     nlinarith
   have hev := ENNReal.tendsto_nhds_zero.1 (htail ε hε) (ENNReal.ofReal a) (ENNReal.ofReal_pos.2 ha)
   filter_upwards [hev] with n hn
-  refine (setLIntegral_cap_le (hL n) (hδ n) hc ε).trans ?_
+  refine (setLIntegral_cap_le (hδ n) hc ε).trans ?_
   calc ENNReal.ofReal (c * ε) + Ps n (Ln n ∩ {ω | ε < δ n ω})
       ≤ ENNReal.ofReal a + ENNReal.ofReal a := add_le_add (ENNReal.ofReal_le_ofReal hcε) hn
     _ = ENNReal.ofReal (a + a) := (ENNReal.ofReal_add ha.le ha.le).symm
@@ -247,14 +247,14 @@ theorem tendsto_setLIntegral_cap {Ω : ℕ → Type*} [∀ n, MeasurableSpace (�
 /-- **(E7), event form.** If events `F n` (arbitrary sets) satisfy `Ps n (F n) ≤ ∫_{Ln n} min{1, c δ n} dPs n`, with the
 hypotheses of `tendsto_setLIntegral_cap`, then `Ps n (F n) → 0`. -/
 theorem tendsto_measure_of_le_cap {Ω : ℕ → Type*} [∀ n, MeasurableSpace (Ω n)] {Ps : ∀ n, Measure (Ω n)}
-    [∀ n, IsProbabilityMeasure (Ps n)] {Ln : ∀ n, Set (Ω n)} (hL : ∀ n, MeasurableSet (Ln n))
+    [∀ n, IsProbabilityMeasure (Ps n)] {Ln : ∀ n, Set (Ω n)}
     {δ : ∀ n, Ω n → ℝ} (hδ : ∀ n, Measurable (δ n))
     (htail : ∀ ε : ℝ, 0 < ε → Tendsto (fun n => Ps n (Ln n ∩ {ω | ε < δ n ω})) atTop (𝓝 0))
     {c : ℝ} (hc : 0 ≤ c) {F : ∀ n, Set (Ω n)}
     (hF : ∀ n, Ps n (F n) ≤ ∫⁻ ω in Ln n, ENNReal.ofReal (min 1 (c * δ n ω)) ∂(Ps n)) :
     Tendsto (fun n => Ps n (F n)) atTop (𝓝 0) :=
   tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
-    (tendsto_setLIntegral_cap hL hδ htail hc) (fun _ => zero_le _) hF
+    (tendsto_setLIntegral_cap hδ htail hc) (fun _ => zero_le) hF
 
 end T5
 end SmcBvs
