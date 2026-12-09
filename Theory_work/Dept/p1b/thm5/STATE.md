@@ -14,3 +14,4 @@ Lock list: v0, `Lean/tasks/THM5/THEORY_LOCKS.md` on origin/lean/thm5 (v1 pending
 
 ## Staff log
 - 2026-12-09: Fable 5.2 CP lead (PLAN), task node:…e8d003ee; Sonnet 5.5 CP worker (lockcheck tooling), task node:…733f644e.
+- 2026-12-09 (owner order via manager): Codex at 0%. Ex-Astra roles go to Opus 5.5 on CP (not CT). Workers and reviewers prefer CP. Gating stays with a non-author Fable CP.
