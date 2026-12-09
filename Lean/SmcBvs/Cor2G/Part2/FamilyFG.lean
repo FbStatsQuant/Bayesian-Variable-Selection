@@ -48,7 +48,7 @@ namespace Cor2G
 /-- `log(1 + u) - u ≥ -u²` for `|u| ≤ 1/2` (`A4:lemLow`). -/
 theorem log_one_add_sub_ge_neg_sq {u : ℝ} (hu : |u| ≤ 1 / 2) : -u ^ 2 ≤ Real.log (1 + u) - u := by
   have hu' := abs_le.mp hu
-  rcases le_or_lt 0 u with h | h
+  rcases le_or_gt 0 u with h | h
   · have := log_one_add_ge h
     nlinarith [sq_nonneg u]
   · have hy0 : 0 ≤ -u := by linarith
@@ -328,7 +328,7 @@ theorem lemLow_core (hG : GammaA42) {k d : ℕ} (hd : 12 ≤ d) {R : ℝ} (hR0 :
     rw [chiSqPDFReal, hx, show (d : ℝ) / 2 = z + 1 by rw [hz_def]; ring]
   have hzu : z * u ^ 2 ≤ 4 * v ^ 2 + 1 := by
     have e : z * u ^ 2 = (s * v + 2) ^ 2 / (2 * (d - 2)) := by
-      rw [hu_def, hz_def]; field_simp; ring
+      rw [hu_def, hz_def]; field_simp
     rw [e, div_le_iff₀ (by linarith)]
     have hsv : (s * v) ^ 2 = 2 * d * v ^ 2 := by rw [mul_pow, hs2]
     nlinarith [sq_nonneg (s * v - 2), mul_nonneg (by linarith : (0 : ℝ) ≤ d - 4) (sq_nonneg v)]
@@ -368,8 +368,7 @@ theorem lemLow_core (hG : GammaA42) {k d : ℕ} (hd : 12 ≤ d) {R : ℝ} (hR0 :
       = (2 * π) ^ (-((k : ℝ) + 1) / 2) / 8 * Real.exp (-2 + -(5 * R ^ 2)) := by
         unfold fgcg; rw [Real.exp_add]; ring
     _ ≤ (2 * π) ^ (-((k : ℝ) + 1) / 2) / 8 * Real.exp (-(R ^ 2) / 2 + (-1 + -(4 * R ^ 2))) := by
-        gcongr
-        nlinarith [sq_nonneg R]
+        exact mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (by nlinarith [sq_nonneg R])) (by positivity)
     _ = ((2 * π) ^ (-((k : ℝ) + 1) / 2) * Real.exp (-(R ^ 2) / 2)) *
           (Real.exp (-1) / 8 * Real.exp (-(4 * R ^ 2))) := by
         rw [Real.exp_add, Real.exp_add]; ring
@@ -413,7 +412,7 @@ theorem comparison_A41 {Ω Y : Type*} [MeasurableSpace Ω] [MeasurableSpace Y]
         exact hdom w _ (hA.inter hS) Set.inter_subset_right
       calc ∫⁻ y in S, F w y ∂(p w) ≤ ∫⁻ y, F w y ∂(M • (g w).restrict S) := lintegral_mono' hle le_rfl
         _ = M * ∫⁻ y in S, F w y ∂(g w) := by rw [lintegral_smul_measure, smul_eq_mul]
-        _ ≤ M * ∫⁻ y, F w y ∂(g w) := by gcongr; exact setLIntegral_le_lintegral _ _
+        _ ≤ M * ∫⁻ y, F w y ∂(g w) := mul_le_mul' le_rfl (setLIntegral_le_lintegral _ _)
     · calc ∫⁻ y in Sᶜ, F w y ∂(p w) ≤ ∫⁻ _ in Sᶜ, 1 ∂(p w) := lintegral_mono fun y => hF w y
         _ = p w Sᶜ := by rw [setLIntegral_const, one_mul]
   calc ∫⁻ w, ∫⁻ y, F w y ∂(p w) ∂μ ≤ ∫⁻ w, (M * ∫⁻ y, F w y ∂(g w) + p w Sᶜ) ∂μ := lintegral_mono hpt
@@ -492,7 +491,7 @@ theorem step5_clip {M Ct ct CW cW nr p g : ℝ} (hM : 0 ≤ M) (hCt : 0 ≤ Ct) 
     have hgγ : g ^ (ct / (5 + ct)) = Real.exp (-(ct * s)) := by
       rw [Real.rpow_def_of_pos hg, hs, hLdef]; congr 1; ring
     have hexpg : g = Real.exp (-L) := by rw [hLdef, neg_neg, Real.exp_log hg]
-    rcases lt_or_le s 1 with hs1 | hs1
+    rcases lt_or_ge s 1 with hs1 | hs1
     · -- lower clip: `p ≤ 1 ≤ e^{c_t} g^γ`
       have h1 : 1 ≤ Real.exp ct * g ^ (ct / (5 + ct)) := by
         rw [hgγ, ← Real.exp_add]; exact Real.one_le_exp (by nlinarith)
@@ -500,7 +499,7 @@ theorem step5_clip {M Ct ct CW cW nr p g : ℝ} (hM : 0 ≤ M) (hCt : 0 ≤ Ct) 
         _ ≤ Real.exp ct * g ^ (ct / (5 + ct)) := h1
         _ ≤ CK * g ^ (ct / (5 + ct)) := mul_le_mul_of_nonneg_right hCK2 hgγ0
         _ ≤ _ := le_add_of_nonneg_right (mul_nonneg hCK0 hE0)
-    rcases le_or_lt s (nr / 64) with hs2 | hs2
+    rcases le_or_gt s (nr / 64) with hs2 | hs2
     · -- no clip: `R = √s`
       have hR1 : 1 ≤ Real.sqrt s := by
         rw [show (1 : ℝ) = Real.sqrt 1 by simp]; exact Real.sqrt_le_sqrt hs1
@@ -647,7 +646,7 @@ theorem prop_family_fg_implies_K_of_steps (tr : TruthSeq) (Q : ∀ n, Measure ((
       (fun w y => rep.K_le_one w y B) (measurableSet_boxR (k + 1) R) ENNReal.ofReal_ne_top hdom
     beta_reduce at h1
     rw [← rep.repr_P B hB, ← rep.repr_G B hB, ← hpB, ← hgB] at h1
-    have h2 := h1.trans (add_le_add_left (rep.tail R hR1 hR2) _)
+    have h2 := h1.trans (add_le_add le_rfl (rep.tail R hR1 hR2))
     have hM : fgCp k a0 / (fgcg k * Real.exp (-(5 * R ^ 2))) = fgCp k a0 / fgcg k * Real.exp (5 * R ^ 2) := by
       rw [Real.exp_neg]; field_simp
     have hMnn : 0 ≤ fgCp k a0 / fgcg k * Real.exp (5 * R ^ 2) :=
