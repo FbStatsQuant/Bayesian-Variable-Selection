@@ -83,7 +83,7 @@ lemma gp_log_one_add_ge_of_nonneg {u : ℝ} (hu : 0 ≤ u) :
 /-- For `-1 < u ≤ 1`: `log (1 + u) ≤ u - u²/4`. -/
 lemma gp_log_one_add_le_quarter {u : ℝ} (hu1 : -1 < u) (hu : u ≤ 1) :
     Real.log (1 + u) ≤ u - u ^ 2 / 4 := by
-  rcases le_or_lt u 0 with h0 | h0
+  rcases le_or_gt u 0 with h0 | h0
   · have := gp_log_one_add_le_of_nonpos hu1 h0
     nlinarith [sq_nonneg u]
   · -- `φ s = log (1+s) - s + s²/4` is antitone on `[0,1]`
@@ -163,7 +163,7 @@ theorem log_one_add_sub_ge {u : ℝ} (hu : |u| ≤ 1 / 2) : -u ^ 2 ≤ Real.log 
       |>.add (hasDerivAt_pow 2 s)
     refine HasDerivAt.congr_deriv this ?_
     (try simp only [id]) <;> (try norm_num) <;> (try field_simp) <;> ring
-  rcases le_or_lt 0 u with h0 | h0
+  rcases le_or_gt 0 u with h0 | h0
   · have hmono : MonotoneOn (fun s : ℝ => Real.log (1 + s) - s + s ^ 2) (Icc 0 (1 / 2)) := by
       apply monotoneOn_of_deriv_nonneg (convex_Icc 0 (1 / 2))
       · intro s hs
@@ -202,7 +202,7 @@ theorem log_one_add_sub_ge {u : ℝ} (hu : |u| ≤ 1 / 2) : -u ^ 2 ≤ Real.log 
 
 /-- `e^u ≤ 1 + u + u² e^{|u|}` for every real `u`. -/
 lemma gp_exp_le_quad (u : ℝ) : Real.exp u ≤ 1 + u + u ^ 2 * Real.exp |u| := by
-  rcases le_or_lt 0 u with hu | hu
+  rcases le_or_gt 0 u with hu | hu
   · rw [abs_of_nonneg hu]
     have hneg := Real.add_one_le_exp (-u)
     have e : Real.exp (-u) * Real.exp u = 1 := by rw [← Real.exp_add]; simp
@@ -213,7 +213,7 @@ lemma gp_exp_le_quad (u : ℝ) : Real.exp u ≤ 1 + u + u ^ 2 * Real.exp |u| := 
     nlinarith
   · rw [abs_of_neg hu]
     have h2 : Real.exp u ≤ 1 + u + u ^ 2 := by
-      rcases le_or_lt (-1) u with h | h
+      rcases le_or_gt (-1) u with h | h
       · have := Real.abs_exp_sub_one_sub_id_le (x := u) (by rw [abs_le]; constructor <;> linarith)
         linarith [le_abs_self (Real.exp u - 1 - u)]
       · have : Real.exp u ≤ 1 := Real.exp_le_one_iff.mpr hu.le
@@ -562,8 +562,13 @@ theorem subg_sq_mean_tail {μ : Measure Ω} [IsProbabilityMeasure μ] {X : Ω �
           integral_mono hei hgi hpt
       _ = 1 + lam * ∫ x, (X x ^ 2 - 1) ∂μ +
             lam ^ 2 * (102 * c ^ 4) * ∫ x, Real.exp (X x ^ 2 / (4 * c ^ 2)) ∂μ := by
-          rw [integral_add ((integrable_const _).add (hYi.const_mul lam)) (hGi.const_mul _),
-            integral_add (integrable_const _) (hYi.const_mul lam), integral_const_mul,
+          have hA : Integrable (fun x => (1 : ℝ) + lam * (X x ^ 2 - 1)) μ :=
+            (integrable_const _).add (hYi.const_mul lam)
+          have hB : Integrable (fun x =>
+              lam ^ 2 * (102 * c ^ 4) * Real.exp (X x ^ 2 / (4 * c ^ 2))) μ :=
+            hGi.const_mul _
+          have hC : Integrable (fun x => lam * (X x ^ 2 - 1)) μ := hYi.const_mul lam
+          rw [integral_add hA hB, integral_add (integrable_const (1 : ℝ)) hC, integral_const_mul,
             integral_const_mul]
           simp
       _ ≤ 1 + 160 * c ^ 4 * lam ^ 2 := by
@@ -639,7 +644,7 @@ theorem hoeffding_iid_tail {μ : Measure Ω} [IsProbabilityMeasure μ] {Y : Ω �
         Set.mem_empty_iff_false, iff_false, not_le]
       exact hτ
     rw [this, measure_empty]
-    exact zero_le _
+    exact zero_le
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn
   have hl : 0 < b - a := by linarith
   set s := 4 * τ / (n * (b - a) ^ 2) with hs_def
@@ -742,6 +747,7 @@ lemma gp_card_separated_le {ε : ℝ} (hε : 0 < ε) (S : Finset E) (hS : ∀ x 
     rw [← div_pow]
     congr 1
     field_simp
+    ring
   rw [← this, le_div_iff₀ hpos]
   exact hreal
 
@@ -976,7 +982,9 @@ theorem vec_norm_le_of_half_net {d : ℕ} (N : Finset (Fin d → ℝ))
     have h1 : (u - a) ⬝ᵥ u ≤ 1 / 2 := by
       refine hw.trans ?_
       rw [huu, div_le_iff₀ (by norm_num)]
-      norm_num at hua
+      have hua' : (u - a) ⬝ᵥ (u - a) ≤ 1 / 4 := by
+        have h4 : ((1 : ℝ) / 2) ^ 2 = 1 / 4 := by norm_num
+        rw [h4] at hua; exact hua
       linarith
     have hdiff : (u - a) ⬝ᵥ m = r * ((u - a) ⬝ᵥ u) := by
       conv_lhs => rw [hmr]
@@ -1013,9 +1021,9 @@ lemma gp_gamma_lower {z : ℝ} (hz : 1 ≤ z) :
     set u := (x - z) / z with hu
     have hu0 : 0 ≤ u := div_nonneg (by linarith [hx.1]) hz0.le
     have hzu : z * u = x - z := by rw [hu]; field_simp
-    have hx : z * (1 + u) = x := by rw [mul_add, mul_one, hzu]; ring
+    have hxe : z * (1 + u) = x := by rw [mul_add, mul_one, hzu]; ring
     have hlog : Real.log x = Real.log z + Real.log (1 + u) := by
-      rw [← hx, Real.log_mul hz0.ne' (ne_of_gt (by linarith))]
+      rw [← hxe, Real.log_mul hz0.ne' (ne_of_gt (by linarith))]
     have hxz2 : (x - z) ^ 2 ≤ z := by
       have h1 : x - z ≤ Real.sqrt z := by linarith [hx.2]
       have h2 : 0 ≤ x - z := by linarith [hx.1]
@@ -1131,8 +1139,8 @@ lemma gp_gamma_upper {z : ℝ} (hz : 1 ≤ z) :
     _ ≤ (∫ x : ℝ, z ^ z * Real.exp (-z) * Real.exp (-(1 / (4 * z)) * (x - z) ^ 2)) +
         z ^ z * Real.exp (-z) * (Real.exp (z / 4) * (4 * Real.exp (-(z / 2)))) := by
         rw [h2val]
-        gcongr
-        exact setIntegral_le_integral hg (Filter.Eventually.of_forall fun x => by positivity)
+        exact add_le_add
+          (setIntegral_le_integral hg (Filter.Eventually.of_forall fun x => by positivity)) le_rfl
     _ = z ^ z * Real.exp (-z) * Real.sqrt (π / (1 / (4 * z))) +
         z ^ z * Real.exp (-z) * (Real.exp (z / 4) * (4 * Real.exp (-(z / 2)))) := by rw [hgval]
     _ ≤ z ^ z * Real.exp (-z) * (4 * Real.sqrt z) + z ^ z * Real.exp (-z) * (4 * Real.sqrt z) :=
@@ -1184,15 +1192,15 @@ theorem householderMat_orth (τ : Fin d → ℝ) : (householderMat τ)ᵀ * hous
     have hPP : vecMulVec u u * vecMulVec u u = (u ⬝ᵥ u) • vecMulVec u u := by
       rw [vecMulVec_mul_vecMulVec]
       ext i j
-      simp only [vecMulVec_apply, Pi.smul_apply, smul_apply, smul_eq_mul]
+      simp only [vecMulVec_apply, Matrix.smul_apply, smul_eq_mul]
       ring
     rw [transpose_sub, transpose_one, transpose_smul, transpose_vecMulVec]
     simp only [sub_mul, mul_sub, one_mul, mul_one, Matrix.smul_mul, Matrix.mul_smul, hPP,
       smul_smul]
+    have hc2 : 2 / (u ⬝ᵥ u) * (u ⬝ᵥ u) = 2 := div_mul_cancel₀ 2 hq
     ext i j
-    simp only [sub_apply, smul_apply, smul_eq_mul]
-    field_simp
-    try ring
+    simp only [Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul]
+    linear_combination (2 / (u ⬝ᵥ u) * vecMulVec u u i j) * hc2
 
 /-- `R_τ τ = √(τ ⬝ τ) e₀`. -/
 theorem householderMat_mulVec (τ : Fin d → ℝ) :
@@ -1239,8 +1247,8 @@ theorem measurable_householderMat :
   refine Measurable.ite hset measurable_const ?_
   apply Measurable.of_eval_matrix
   intro i j
-  simp only [sub_apply, smul_apply, vecMulVec_apply, smul_eq_mul, householderVec, dotProduct,
-    Pi.sub_apply, Pi.smul_apply]
+  simp only [Matrix.sub_apply, Matrix.smul_apply, vecMulVec_apply, smul_eq_mul, householderVec,
+    dotProduct, Pi.sub_apply, Pi.smul_apply]
   fun_prop
 
 end Householder
