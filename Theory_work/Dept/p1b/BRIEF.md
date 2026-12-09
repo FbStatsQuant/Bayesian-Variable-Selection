@@ -1,5 +1,7 @@
 # Phase 1B reduction pods: charter (owner sprint, HQ_DECISIONS @ ff3c3e13, 2026-12-09)
 
+HQ confirmed the invariant in §0 on 2026-12-09, and ruled that pods do not edit `Lean/` (§2, steps 3 and 5).
+
 One pod per result. It is launched by the Theory Dept manager the moment that result's Lean formalisation is frozen and
 merged. Branch: `theory/p1b-<result>` (from main). This file is the pod's charter; where it is silent, the pod's
 manager decides.
@@ -30,11 +32,12 @@ manager decides.
 2. **Reduction plan** (short, to the Theory manager): where the length is, candidate reductions with estimated savings
    (paper pages and Lean lines), and risks. The Theory manager approves it, consulting HQ where a shared item or another
    result is touched.
-3. **Write:** paper (`Manuscript/jrssb_draft/`) and Lean (`Lean/`) on the pod branch, one result at a time. Shared
+3. **Write:** the pod edits ONLY `Manuscript/jrssb_draft/` and `Theory_work/Dept/p1b/<result>/` on its branch. **It never edits `Lean/`.** It writes a concise old → new step map and a Lean-proof sketch for the hand-off. Shared
    §A.1 items are changed only with the Theory manager's coordination; the other results must stay valid.
 4. **Astra review** (correctness, then clarity) and fixes.
-5. **Hand-off to the Lean Dept's per-result Neon verifier pod:** compile, statement guard, `check.sh` FINAL, axioms.
-   The Lean Dept runs the builds; NOTS cap 4 jobs / 64 cores for all SMC Lean; no Owls.
+5. **Hand-off to the Lean Dept's per-result Orchestrator Neon pod** (`lean/p1b-<result>`): the branch plus a hand-off memo,
+   routed through the Theory manager with HQ copied. The Lean pod OWNS all `Lean/` changes and compilation (statement guard,
+   `check.sh` FINAL, axioms). NOTS cap 4 jobs / 64 cores for all SMC Lean; no Owls.
 6. **Delivery** to the Theory manager, then HQ: the paper diff and page count, the Lean diff and line count, the
    verifier verdict, the review record, and an old → new map of main steps. HQ merges.
 
