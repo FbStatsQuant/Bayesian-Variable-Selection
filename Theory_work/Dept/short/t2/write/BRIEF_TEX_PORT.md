@@ -35,7 +35,7 @@ the tex of ONE unit of the SHORT proof, so that §A.3 of the paper becomes the s
 6. **Do not edit `A2_thm2.tex` or any existing file, and write nothing under `Manuscript/`** (rule of the manager: every
    edit of the manuscript goes on the integration branch `dept/theory-a1-short`, which the lead handles). Write your
    unit as a NEW file, `Theory_work/Dept/short/t2/tex/<the name given in your task>`. It must be a fragment that can be
-   `\input` in place of the corresponding part of `A2_thm2.tex` (no preamble, no `egin{document}`).
+   `\input` in place of the corresponding part of `A2_thm2.tex` (no preamble, no `\begin{document}`).
 7. **Check your unit compiles.** Build a test document OUTSIDE the repository (copy `Manuscript/jrssb_draft` to a
    scratch directory, e.g. under `C:/Users/felip/AppData/Local/Temp/claude/36cbf70cc6f958e8/43d35feb-a771-4656-8601-55936ea623fd/scratchpad/port_<unit>/`,
    copy your unit into the copy's `appendix/` folder, replace in the copy the corresponding lines of `appendix/A2_thm2.tex` by `\input{appendix/<your file>}`, run
