@@ -3,7 +3,7 @@ import SmcBvs.ThmD.Numeric
 import SmcBvs.Dist.Dist1
 import SmcBvs.Design.LDes
 import SmcBvs.Design.BR
-import SmcBvs.Scale.Basic
+import SmcBvs.Scale.Hellinger
 
 /-!
 # Proof of Theorem 1 (`PROOF.md` §3–§6; signed `THM1.md` C.4) and of its `n₀(M)` companion

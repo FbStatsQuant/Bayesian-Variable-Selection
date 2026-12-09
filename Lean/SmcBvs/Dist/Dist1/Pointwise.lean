@@ -1,4 +1,5 @@
 import SmcBvs.Dist.Dist1.Numeric
+import SmcBvs.Hellinger.Reduction
 
 /-!
 # DIST-1, step 4: the pointwise bound (DIST12.md §D.3)

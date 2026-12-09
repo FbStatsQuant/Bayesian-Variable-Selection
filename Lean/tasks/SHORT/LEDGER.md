@@ -34,3 +34,13 @@ with its own numerical witnesses, which need not equal the paper's. Recorded so 
 
 Each witness is admissible because the statement only asserts existence; the proof structure (which lemma plays which
 role) is what the same-proof rule fixes, not the witness values.
+
+## Statement guard notes (for the verifier)
+- Baseline `Lean/tasks/SHORT/guard/` copied verbatim from the prep lead's NOTS run (job 3157557, ref
+  `lean-thm2-original`, script @ 1f0895ef), not regenerated; manager-approved 2026-12-09.
+- `statement_guard.sh --text-only` reports FAIL on `SmcBvs/Design/B2.lean` (a "defhost" file: it hosts definitions the
+  mains unfold to). Cause: C2's `gram_floor_one`/`gram_floor` dedup and the deletion of the dead lemma
+  `corrMat_eq_submatrix`, `log_ge_one` moved in; no `def`/`structure`/`abbrev` in B2 changed
+  (`git diff 854013f3 -- Lean/SmcBvs/Design/B2.lean | grep -E '^[-+].*\b(def|structure|abbrev)\b'` is empty).
+  The elaborated guard (mode 3, run on NOTS inside `short_check_job.sh`) is authoritative for defhost files and only
+  WARNs on them; its PASS is what counts (manager ruling 2026-12-09).
