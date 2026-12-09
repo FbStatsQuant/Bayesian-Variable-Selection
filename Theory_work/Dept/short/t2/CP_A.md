@@ -74,7 +74,7 @@ joint-cell moves (§4.4) and the LATER list are not in it.
 |---|---|---|---|---|
 | A.1.1 setting | 1.0 | 0.1 | 0.9 | roadmap clauses, the "five propositions" count, the $n_\beta$ clause |
 | A.1.2 density aux. proposition | 0.3 | 0 | 0.3 | (heading no longer names selection) |
-| A.1.3 selection aux. propositions | 1.1 | **1.1** | 0 | `thm:th-select`, `cor:th-fixed`, `rem:th-floor`, the rate sentence; `rem:th-thresholds` (joint: T1 consents once $C_q$ is redirected) |
+| A.1.3 selection aux. propositions | 1.1 | **0.9** | 0.2 | `thm:th-select`, `cor:th-fixed`, `rem:th-floor`, the rate sentence. `rem:th-thresholds` (17 lines) **stays**: T1's call, Cor 2G cites it; T1 trims it to $C_q$, $n_{C_q+1}$ and a pointer to Theorem 2 |
 | A.1.4 misspecification aux. propositions | 1.3 | 0 | 1.3 | (LATER; redirects only) |
 | A.1.5 notation tables | ≈ 3 | ≈ 0.3 | ≈ 2.7 | rows for selection-only symbols |
 | A.1.6 tools | 6.0 | 0.03 | 6.0 | one sentence |
@@ -84,7 +84,12 @@ joint-cell moves (§4.4) and the LATER list are not in it.
 | A.1.10 proof of the selection propositions | 3.2 | **3.2** | 0 | `A0g_proof_S.tex` whole, incl. `prop:B-S-exp`, and its `\input` |
 | A.1.11 proof of the misspecification propositions | 10.4 | 0 | 10.4 | (LATER; redirects only) |
 | A.1.12 proofs of cited results | 17.5 | **5.2** | 12.3 | proof of `prop:B-cutoff`; `A0i` l.815–1109: `lem:B-aux-fd`, proofs of `prop:B-fd`, `-fd-exp`, `-lb` |
-| **total** | **≈ 56** | **≈ 14.7 (≈ 885 tex lines)** | **≈ 41.3** | |
+| **total** | **≈ 56** | **≈ 14.5 (≈ 868 tex lines)** | **≈ 41.5** | |
+
+(Update after T1's CP-A, 2026-12-08: `rem:th-thresholds` stays, so the cut is ≈ 868 lines ≈ 14.5 pp, not 885 / 14.7;
+redirect 1 below is then not needed, and of the ten occurrences in redirect 4 the two that point at that remark stay
+live. T1's CP-A asks HQ (its D4) to remove the older misspecification branch now; if granted, redirect 4 reduces to the
+citations inside `lem:B-red`(d). The joint cell is co-signed: `JOINT_COSIGN.md`.)
 
 - **Why it is safe.** O4 compared each item with its §A.3 counterpart, and Astra re-checked the main ones by reading the
   tex: Theorem 2 implies `thm:th-select`; Corollary 1 implies `cor:th-fixed`; `lem:B-floor` and Lemma B.5 have the same
