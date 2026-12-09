@@ -61,3 +61,17 @@ Source: `audit/O5_A1_misspec_branch.md` (item-level audit, citing passages read)
 
 ## For the Writing Dept (not a shortening)
 - `A2_thm2.tex:690` and `:699` use Markdown asterisks, which print literally in the PDF (O1).
+
+## Parked by the owner (2026-12-09, via the manager): ST-1, $C_{\rm sel}=2\sqrt{c_0}$ in place of $4\sqrt{c_0}$
+**Status: PARKED. No change now. Adopted only if Theorem 2 is reopened for another reason.** It changes the statement (a better constant), so it is not a shortening.
+
+The argument, in one display. On the design event, for a model $S$ with $|S\setminus S_0|\le j_0$ that misses $j\in J_n$, with $S'=S\cup S_0$ and $J=S_0\setminus S$:
+$$\Delta_S=\|(I-P_S)\mu\|^2=\min_\gamma\big\|X_{S'}(\theta^*_J,-\gamma)\big\|^2\ \ge\ \frac n2\,\varphi^2\,b_j^2\ \ge\ \frac{C_\beta^2}4\log n .$$
+The middle step is the lower isometry of Lemma B.3 applied to the rescaled vector $\tilde u$, whose $j$-th entry is $\theta^*_j\operatorname{sd}(x_j)/\hat s_j=\beta^*_j\operatorname{sd}(x_j)$ exactly, so $|\tilde u_j|=b_j$ and the sample-variance factor cancels. The signed proof loses a factor 4 here: it goes through $\Delta_S\ge N\varphi_0^2\theta^{*2}_j$ with $\varphi_0^2=\varphi^2/4$ and $\theta^{*2}_j\ge b_j^2/2$, which gives $c=C_\beta^2/16$ and hence $C_{\rm sel}=4\sqrt{c_0}$. With the display, $c=C_\beta^2/4$ and $C_{\rm sel}=2\sqrt{c_0}$.
+
+What adopting it would touch (not a change of one numeral):
+- the class of the fixed-design proposition, now stated through $J^{\rm samp}(c)$: the threshold on $\theta^*_j$ becomes a hypothesis on the lost signal $\|(I-P_S)\mu\|^2\ge c\log n$; Lemma B.5(vi) and Step 2 change with it;
+- the statements: $C_{\rm sel}$ in Theorem 2, Corollary 1's $n^*$, and Cor 2G, which repeats $c=C_\beta^2/16$;
+- Lean: `Jsamp`, `BM`, `Ziv` in `ThmS/FD/Defs.lean`, hence `FDConclusion`; `Csel` in `ThmS/Consts.lean`; both signed main statements need a new signature.
+
+Checked: the display (F3, the lead, Astra). Not checked: anything beyond it. Sources: `CP_A.md` §6 row ST-1, `PRIORITY2_DOSSIER.md` §3.
