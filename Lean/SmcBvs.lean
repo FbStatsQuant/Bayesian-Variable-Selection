@@ -54,3 +54,4 @@ import SmcBvs.Cor3.NonVacuity
 import SmcBvs.Cor3.Norms
 import SmcBvs.Cor3.Hellinger
 import SmcBvs.Cor3.PostCond
+import SmcBvs.Cor3.PartIa
