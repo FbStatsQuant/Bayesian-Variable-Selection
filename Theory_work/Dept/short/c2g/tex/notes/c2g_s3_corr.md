@@ -134,3 +134,8 @@ Kinds: T tangent, D duplicate, I inline, B bookkeeping, W writing, C citation, X
 Three wording edits were made at commit eab8942d on the third Fable's advice and re-checked by it: "$\chi^2_J$ of
 (E5$'$)"; "$C_N$ of §2.1"; the three tags of $n_{\rm II}$ now read "Lemma~\ref{...}" and the note "(Bare numbers:
 lemmas.)" is gone (§4 item 5 above describes the earlier form). Final size: 20,564 characters.
+
+## Conservative M1 edit (2026-12-09, unlocked after Cor 2G Lean freeze; PASSED CT Fable gate `CHECK_CT_P2E_M1.md`)
+- Proof of Lemma 3.2 (`A4:lem3.2`, lines 134–138): now instantiates the parameterised display `\eqref{A4:eq2.2}` at
+  $g=N\varphi_0^2$ (`\Ar{Flam}` at $J=\emptyset$). No sequence, threshold, power ($\lambda_n$), or $\mathfrak q_n$
+  changed; Lean untouched (`lean-cor2g-original` frozen).

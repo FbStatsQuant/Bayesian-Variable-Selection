@@ -136,3 +136,8 @@ Target of the brief: about 215 lines; budget of the orchestrator: 19,275 charact
 ## Addendum by the orchestrator (2026-12-08, 23:55 CST)
 One clause was added at commit eab8942d on the third Fable's advice and re-checked by it: in (D9)(ii),
 "($\log(1+\lambda)\ge\lambda-\lambda^2/2$)". Final size: 19,965 characters.
+
+## Conservative M1 edit (2026-12-09, unlocked after Cor 2G Lean freeze; PASSED CT Fable gate `CHECK_CT_P2E_M1.md`, R4 applied)
+- §2.4 intro + Step 1 (lines 128–141): extracted the parameterised superset-BF bound `\eqref{A4:eq2.2}` (tag `(2.2)`,
+  floor $g$ as parameter) and deduced Step 1 from it at $g=g_0$. No sequence, threshold, power ($\lambda$), or
+  $\lambda_2$ changed; Lean untouched (`lean-cor2g-original` frozen).

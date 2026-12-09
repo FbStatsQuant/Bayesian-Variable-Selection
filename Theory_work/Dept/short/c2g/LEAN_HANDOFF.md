@@ -345,7 +345,7 @@ Dept's own records (`Lean/CP1.md` rows 8 and 10; `DECISIONS.md` L-1: Mathlib rev
 | $\chi^2_d$ **law and density** (nodes 48, 49) | The Thm 1 tree avoided the $\chi^2$ law (L-8: mgf only), and `gammaMeasure` exists. Needed: the law of $\norm{O_\perp^\top g}^2$ is Gamma$(d/2,\frac12)$ with its explicit density. **Main gap**: prove it via polar coordinates, or via mgf uniqueness, or by induction on $d$ with Gamma convolution |
 | Markov kernels (node 45) | `ProbabilityTheory.Kernel` exists, but a kernel object is not needed. Fix $W$. $\Pr(H_n\in B\mid W,U)=\kappa(t,\ell):=\mathsf N_{n\times m}\{Z':\Psi(H_W,Z',t,\ell)\in B\}$ follows from `stdGaussPi_map_orth` (`Probability/Gaussian`) pointwise in $U$, then Tonelli. **No measurable choice of $Q$, $R_\tau$ or $O(H_W)$ is needed**: $O$ is chosen per fixed $W$, and the inner integral is measurable by Tonelli on $\mathbf1_B(H(Z,U))$ |
 | "density bounded by $C$" / "below by $c$ on $\mathsf R$" | Use measure inequalities `μ ≤ C • volume` and `c • volume.restrict R ≤ ν`; no Radon–Nikodym. (A4.1) becomes $\int_{\mathsf R}\kappa\,d\mu_W\le(C_p/c_g)e^{5R^2}\int_{\mathsf R}\kappa\,d\nu_W$ |
-| characteristic functions and inversion in $\R^2$ (node 56) | Mathlib has `charFun`, Fourier inversion on inner product spaces, and the Gaussian Fourier transform (names to check at this rev). The in-house route (P2:369–415) needs only Fubini, the Gaussian integral $\int e^{\mathrm iz\cdot x-\epsilon\norm z^2/2}dz=(2\pi)^2k_\epsilon(x)$, monotone convergence and outer regularity. **Keep it**: it is Lean-friendlier than citing an $\R^2$ inversion theorem |
+| characteristic functions and inversion in $\R^2$ (node 56) | Mathlib has `charFun`, Fourier inversion on inner product spaces, and the Gaussian Fourier transform (names to check at this rev). **HQ ruling (2026-12-09, P2-E):** the paper replaces the in-house Gaussian-mollifier arguments in (2b), (2c), (2e) by citations to Teschl (2014, Theorems 7.4–7.5, Lemmas 7.6–7.7), keeping identical constants ($M_3, I_6, c_\xi, \delta_0, I_{\rm FJ}, C_p^{\rm FJ}$). **Lean keeps the in-house route** (P2:369–415 / `beae3dc1` A4 part 2 l.281–314: Fubini, Gaussian integral, monotone convergence, outer regularity) as the alternate derivation |
 | polar and orthogonal change of variables (2a) | `polarCoord`, `integral_comp_polarCoord_symm`, `LinearIsometryEquiv.measurePreserving`: M work |
 | Householder | not in Mathlib; explicit matrix algebra (S), only needed pointwise |
 | Gram–Schmidt $O(H_W)$ | `gramSchmidtOrthonormalBasis`; pointwise only (see Markov kernels) |
@@ -653,3 +653,16 @@ files (tag `proof-cor2g-original`). Two rows of §3 stated the old forms and are
   signed by HQ with both consultants). Out of scope for Lean.
 - The sign-design limit of Part II is narrowed to "independent uniform signs" in the paper's two remarks and in
   `b1/COR2G.md` (erratum of 2026-12-09). Out of scope for Lean; no statement of Parts I and II changes.
+
+## 11. HQ rulings on `OPEN_DECISIONS.md` §C (2026-12-09)
+
+- **P2-E (Fourier citations in (FJ) Step 2, `A4_cor2g_part2.tex` l.281–314): APPROVED & APPLIED** (PASSED Claude Third
+  Fable gate `CHECK_CT_P2E_M1.md` on all 3 HQ points). The paper cites Teschl (2014, eq. (7.3), Theorems 7.4–7.5,
+  Lemmas 7.6–7.7) for Plancherel (2b), Riemann–Lebesgue on $\phi^3$ (2c), and 2-D $L^2$/$L^1\cap L^2$ inversion (2e),
+  keeping the strict $|\phi|<1$ step and all constants ($M_3, I_6, c_\xi, \delta_0, I_{\rm FJ}, \bar p, C_p^{\rm FJ}$)
+  identical. **For Lean:** no change; Lean keeps its in-house Gaussian-mollifier proof as the alternate derivation.
+- **Conservative M1 (one parameterised superset-BF display `\eqref{A4:eq2.2}` for §2.4 Step 1 and Lemma 3.2):
+  APPROVED, UNLOCKED & APPLIED** on 2026-12-09 (Cor 2G Lean `lean/cor2g @ b15a0370` passed both verifiers, frozen as tag
+  `lean-cor2g-original`, merged to main `7d86b4a4`; PASSED Claude Third Fable gate `CHECK_CT_P2E_M1.md` on all 5 HQ
+  conditions). Paper-only; Lean is untouched.
+- **Rejected (status quo):** P2-A, B, C, D, F, error-sequence merge, SZ-MERGE. Nothing changes for Lean.

@@ -344,4 +344,51 @@ Part I and the correspondence table; the second Fable checks Part II and the rem
   text since CP-B (`COR2G_SHORT.md` §3 item 12); my earlier "not applied" wording was wrong and is corrected above.
 - Standing rule (owner, 12-09): the owner is out of the process; every formerly owner-reserved item is decided by
   HQ with Fable CP and Astra. Team C2G's open options are in `Theory_work/Dept/short/OPEN_DECISIONS.md` §C on main
-  (P2-A to P2-G, SZ-MERGE, C2G-M). None is started.
+  (P2-A to P2-G, SZ-MERGE, C2G-M).
+
+## HQ RULINGS FOLLOW-UP: PREPARED, HELD FOR CT FABLE CHECK AFTER 13:00 CST (2026-12-09, 09:05 CST)
+- Orchestrator moved to Gemini 4 Neon (High) after Claude Work Fable hit its limit in run 43. No new agents launched on
+  Claude Work. Per HQ's ruling, Neon performs mechanical pre-checks only; the gating non-author Fable check of P2-E is
+  HELD for a Claude Third Fable after 13:00 CST, and nothing is committed until that check passes.
+- **Citation desk (`CITATIONS_P2E.md`, Sonnet CW, completed):**
+  - **Odlyzko (1988):** read in the author's own copy (`random.vectors.pdf` on UMN page; page images). The theorem is
+    unnumbered ("Theorem.", displays (1.1)–(1.3)); our (L2)(2) follows exactly after swapping $(p,n)\to(n,p)$ and adding
+    (1.1)+(1.2), uniformly in $n$. Printed JCTA page/label unverified (Elsevier 403). Cite as
+    `\citep[main theorem, (1.1)--(1.3)]{Odlyzko1988}` (not "Theorem 1.1", which is Irmatov's numbering).
+  - **Fourier facts on $\R^2$ (P2-E):** Folland (1999), Stein–Weiss, Bhattacharya–Rao are lending-only and were not
+    opened. **Teschl (2014)** (*Mathematical Methods in Quantum Mechanics*, 2nd ed., AMS GSM 157, DOI `10.1090/gsm/157`)
+    was verified directly from the author's PDF (`schroe2.pdf` pp. 187–191): eq. (7.3), Theorem 7.4, Theorem 7.5
+    (Plancherel), Lemma 7.6 ($L^1\cap L^2$ integral formula), Lemma 7.7 (Riemann–Lebesgue). Using $p_n\le nM_3$ from (2a),
+    both $p_n$ and $\hat p_n$ lie in $L^1\cap L^2(\R^2)$, so 2-D inversion follows rigorously from Theorems 7.4–7.5 +
+    Lemma 7.6 without using Teschl's weak p. 191 remark and without citing unverified Folland theorem numbers.
+- **Four tasks — all prepared (uncommitted in working tree):**
+  1. **P2-E (`tex/c2g_p2b.tex`, Step 2):** cites `Teschl2014` for Plancherel (2b), Riemann–Lebesgue on $g_3$ / $\phi^3$
+     (2c), and 2-D $L^2$/$L^1\cap L^2$ inversion (2e); keeps the strict $|\phi|<1$ step and all constants
+     ($M_3, I_6, c_\xi, \delta_0, I_{\rm FJ}, \bar p, C_p^{\rm FJ}$). `LEAN_HANDOFF.md` (§4.4, §11) records that Lean
+     keeps its in-house Gaussian-mollifier proof as the alternate derivation.
+  2. **Odlyzko (`tex/c2g_rem.tex`, (L2)(2)):** updated to `\citep[main theorem, (1.1)--(1.3)]{Odlyzko1988}` with
+     "uniformly in $n$". `refs.bib` commit (when made on `dept/theory-a1-short`) will add `Teschl2014` and remove the
+     stale Odlyzko title comment at l.858.
+  3. **`CP_A.md:271`:** corrected stale "There is no Lean for Cor 2G" note.
+  4. **Conservative M1 (superset-lemma half only, UNLOCKED 10:19 CST after `lean-cor2g-original` freeze on main
+     `7d86b4a4`):** applied in `tex/c2g_s2.tex` (§2.4 intro + Step 1, new display `\eqref{A4:eq2.2}` with floor $g$ as
+     parameter) and `tex/c2g_s3.tex` (Lemma 3.2 proof); paper-only, joining the 13:02 CST non-author CT Fable gate with
+     P2-E. Zero sequence, threshold, power, $\lambda_2$, $\mathfrak q_n$, or Lean changes.
+- **Rejected (status quo):** P2-A, B, C, D, F, error-sequence merge, SZ-MERGE.
+- **`T1s:null` check:** constant-response mention in shortened Part II is at `A4_cor2g_part2.tex:30` (`c2g_p2a.tex`),
+  untouched by items 1–4.
+- **Standing account rule (owner, 2026-12-09):** Codex (Astra, Sol) is available only through 2026-12-09; from
+  2026-12-10 00:00 CT, spawn NO Codex agent (reviews go to Fable CT or CP only, never CW).
+- **CT Fable gate PASSED & COMMITTED (2026-12-09, 13:15 CST):**
+  - Independent non-author Claude Third Fable (`CHECK_CT_P2E_M1.md`, effort high) **PASSED** P2-E (all 3 HQ points:
+    edition pin, $(2\pi)^{-2}$ normalisation, a.e. $\to$ pointwise continuous version), conservative M1 (all 5 HQ
+    conditions), and Odlyzko wording with zero blocking issues. Adopted non-blocking polish remarks R1 (`Teschl2014`
+    in `refs.bib`, Odlyzko stale comment cleared), R2 (`c2g_p2b.tex` l.66–68), R3 (`CITATIONS_P2E.md` edition-pin
+    facts), and R4 (`c2g_s2.tex` l.129).
+  - **Manuscript commit:** `dept/theory-a1-short` @ `c22b6766` (rebased onto `origin/main` tip `b48e030e`, pushed
+    fast-forward): `A4_cor2g_part1.tex`, `A4_cor2g_part2.tex`, `refs.bib`. Clean 3-pass `pdflatex` + `bibtex` build:
+    195 pages, 0 LaTeX errors, 0 BibTeX warnings, 0 undefined references, 0 undefined citations, 0 multiply defined
+    labels (`Teschl2014` and `Odlyzko1988` verified in `main.bbl`).
+  - **Branch commit:** this commit on `dept/theory-c2g-short` (units, `CHECK_CT_P2E_M1.md`, `CITATIONS_P2E.md`,
+    `CITATIONS.md`, `CP_A.md:271`, `LEAN_HANDOFF.md`, `cpb_front.md`, `COR2G_SHORT.md`, unit notes, `STATE.md`).
+  - All children idle; Team C2G stands down again, available for follow-up questions.
