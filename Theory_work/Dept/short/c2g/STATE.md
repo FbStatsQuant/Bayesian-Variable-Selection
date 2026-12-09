@@ -70,3 +70,18 @@ Orchestrator's own graph and audit notes: `PATH_GRAPH.md` (v0).
   both computations are written out in Cor 2G; `A2:design`(iii),(vi) are the same statements. No step breaks.
   Optional request passed on: state identity (B.1) of `A2:design` for a general window q (saves about 12 lines
   in (F_λ)).
+- 12-08 answer to the manager on T1's CP-A (`short/t1/CPA_PLAN.md` @ 3f8ce6df, R3 and §9): Cor 2G will NOT cite
+  the fixed-design lemma `lem:B-aux-core` (Gaussian noise independent of a fixed design; Cor 2G's residual is
+  neither). Only the shape of core Steps 5-6 matches §2.5-§2.6, with different numbers that define the signed
+  c_H, M_0; an abstract shared lemma would save about 15 lines and risk the constants. So audit item O7 of
+  `PATH_GRAPH.md` is DROPPED (also O8 by the same reasoning unless W1-C finds an identical deterministic statement).
+  Generality Cor 2G needs to survive in §A.1 (sent): `lem:B-post` (a),(b),(d) [missing from T1's list];
+  `lem:B-scale` with a general deterministic pair and letters (a)-(f); `lem:B-hell`(a) general target;
+  `lem:B-score` (a),(b),(f),(g); `lem:B-des` with a general window q, events by name, items (i),(iii),(iv),(v)(DG),
+  (P+), constants g_0, c_D, M_E, M_C; `lem:B-aux-det`(b),(c), `-prior`(a), `-tail`(a),(b),(c), `-ridge`(a),(b),
+  `-chi`(a); Thm 1 explicit-constant form with the size clause in the same event, "Step 1", design events.
+- Noted for CP-A: Thm 1 (v1.2) now carries the size clause, so Lemma SZ (remark proof, P2 500-536, with an
+  unresolved import "L-SIZE-S") is a duplicate of it: (SZ) for the reference follows from Thm 1's size clause in
+  about 3 lines, with a different constant C (no statement names C_sz). To be listed with a rule check.
+- W1-E ledger in: 1692 tex lines, pp 147-177 (30.2 page-equivalents); Part I 951 lines / 17.0 pp; Part II files
+  726 lines / 13.2 pp; 27 TODO markers (7 `\todo`, 5 `\Aimp`, 15 `\AfourImp`).
