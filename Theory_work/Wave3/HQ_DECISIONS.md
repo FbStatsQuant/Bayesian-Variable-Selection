@@ -1600,3 +1600,16 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - `A3_thm3.tex` cut `904 → 611` lines (`§A.4` `~16.35 → ~11 pp`): Thm 3 proof `568 → 453`, duplicate Prop N + notes copy `129 → 11` (pointers to untouched App. B), Cor 2 block `207 → 147` (citing Thm 2 by statement only); `(I-6)` aligned to upper Hartman–Wintner LIL per verifier note N3; `A3:M0` and `A3:R` labels preserved for Cor 3; removed labels had zero external consumers.
   - Non-author Astra reviews PASS across all three parts (all fixes applied); HQ verified `0` `Lean/` diffs, ONLY `Manuscript/jrssb_draft/appendix/A3_thm3.tex` modified in `Manuscript/` (`sections/`, `B_assumptions.tex`, `B2_result_remarks.tex`, `A0*`, `A1`, `A2`, `A4`, `A5` untouched), and clean 4-pass LaTeX build at **182 pp** (`0` errors, `0` undefined refs/cites, `0` multiply-defined labels). Main remains 100% Lean-verified (18 `MAINS`).
   - Signed note 2 ("upper bound in the LIL") and moving notes 3–5 proofs to App. B deferred to Phase 2; Commit B (`B1–B3`, Lean-impacting) drafting separately on `theory/p1b-thm3-cor2` at lower Lean priority.
+
+## 2026-12-09 17:10 CST — Owner: NOTS cap lifted for Lean overnight; Fable CP stays; Cor 3 Lean CP1 under review
+- **Owner:** "Use as many as needed and send a memo to BQTF to let us work through the night."
+  - The SMC Lean cap of 4 jobs / 64 cores on commons, and the per-pod caps, are lifted until about 08:00 CST on 12-10. Guideline: about 10 concurrent 16-core jobs.
+  - Unchanged: /scratch/fb31/smc_lean only, no $HOME writes, no desktop or Owls builds, SMC simulations on hold.
+  - Memo sent to BQTF HQ. BQTF keeps priority: SMC cancels its newest jobs first if a BQTF submission needs room. At the time of the order, fb31 showed only SMC jobs (4 jobs, 38 cores).
+- **Owner:** the Fable budget on Claude Personal is good, so the Lean leads, the Theory pods and the HQ Fable consultant stay on Fable CP.
+- **Orders to Lean:**
+  - compile every landed wave at once, with builds split by module group;
+  - P1B-THM12's seven unbuilt waves go to NOTS first;
+  - Thm 5 + Cor 4 starts now at the statement stage, on Thm 4's frozen statement 8b11d70b;
+  - final checks run in parallel.
+- **Cor 3 Lean CP1** (lean/cor3 @ 070efaa8b; 5 mains; deviations D-C3-1 to D-C3-10) is with the two HQ consultants (Fable CP, Astra) for a fidelity review.
