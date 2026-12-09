@@ -1432,3 +1432,16 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - (b) D5 gate item: the temporary anchor def:B-msharp cited as "Definition" at A1_thm1.tex:306 must become \eqref{eq:B-mnt} or a proper anchor.
   - (c) The non-author Fable read of the 113-row correspondence table, still running, must PASS. Any mismatch is fixed forward.
 - No statement, constant, event or Lean statement changed.
+
+## 2026-12-09 — T1 CP-B (Theorem 1 + Corollary 2(i)) SIGNED and MERGED
+- Both consultants concur: Astra (`SIGN`), and Fable CP (`SIGN WITH CONDITIONS`, record-level only, no `.tex` change).
+- **Merged:**
+  - `dept/theory-a1-short @ c1ee9f97` (merge `17f09813`): shortened §A.2 (Theorem 1 + Corollary 2(i)), Proposition S moved to Appendix B (`app:B-model`), Proposition C deleted as duplicate of `prop:B-A5`, `A0f_proof_D.tex` and `A0d_cited.tex` removed;
+  - `dept/theory-t1-short @ ec0b3dc2` (merge `9eaae08f`): T1 CP-B record (`THM1_SHORT.md` and supporting audits/notes; unchecked D5 commits beyond `ec0b3dc2` excluded).
+- **HQ's clean 4-pass build of `main`:** 195 pp (243 pp before the campaign; 208 pp after T2); 0 undefined refs/cites, 0 multiply-defined labels, 0 errors (§A.1 pp. 47–66, §A.2–§A.3 pp. 67–88).
+- **Length:** Thm 1 proof ≈31.3 → ≈22.5 pp (−28%, vs 16.5 pp CP-A estimate; accepted by both consultants given R1, Q1, D0, and preserved item letters; D5 + O1a follow).
+- **Conditions resolved / routed:**
+  - **(1) Q5 explicitly logged as REVERSED** (Fable CP Condition 1 cleared): working proofs' notation (`SYMBOLS_FINAL.md`, 17 rules) adopted for §A.2/§A.1; condition (a) confirmed by Cor 2G via Theory Manager (`t1/STATE.md`) and verified by clean combined build; condition (b) old labels kept/aliased; condition (c) dictionary recorded in `THM1_SHORT.md`.
+  - **(2) Record cleanup routed to Theory (`dept/theory-t1-short`)** (Fable CP Condition 2): update the two stale rows in `THM1_SHORT.md` §5 (`A4_cor2g_part2.tex` l.533 and l.542–550 are moot after the Cor 2G rewrite; keep `A5_cor3.tex:529–530`) and move `A1:eq:C5` from row 12 to row 14 in `CORRESPONDENCE_INDEX.md`.
+- **D5 carryover notes from consultants:** settle the $(\theta_S, v)$ response-vs-standardised scale exchange (`A1_thm1.tex:43–48`) when removing the bridge; update prose pointer `A4_cor2g_part1.tex:18–20` ("§A.1" → "§A.2"); optional same-proof cuts in D5: cite `A3:R`(o),(a)–(d) in Cor 2(i) items 1–2 (`A1_thm1.tex:685–699`, ~12 lines, keeping the outer-probability sentence), trim repeated roadmap (`A1_thm1.tex:70–71`), and close `A5_cor3.tex:529–530` `\todo` with `T1s:null`.
+- No statement, constant, event, or Lean file changed (`sections/` and `Lean/` untouched).
