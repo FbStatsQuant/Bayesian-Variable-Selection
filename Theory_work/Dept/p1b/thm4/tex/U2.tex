@@ -1,0 +1,49 @@
+\subsubsection{Positive weights}\label{A6:pos}
+
+\begin{lemma}[Positive weights]\label{A6:lemP}
+For every $S\in\Omega$: $I+G_S$ and $H_S$ are positive definite, $Q_S\ge0$, and $0<m(S)<\infty$. Also $\varpi>0$, $\gamma_0>0$ and
+$\pi_0>0$ on $\Omega$, $\Omega$ is finite, and $1\le M_n<\infty$, with $M_n=1$ only if $\pi=\pi_0$.
+\end{lemma}
+
+\begin{proof}
+$G_S$ is positive semidefinite, so $I+G_S$ and $H_S=I+(n+1)G_S$ are positive definite, also when $X_S$ is rank deficient. For
+$v\in\mathbb R^{\lvert S\rvert}$,
+\[
+\lVert y-X_Sv\rVert^2+\frac{\lVert X_Sv\rVert^2+\lVert v\rVert^2}{n}=y^\top y-2v^\top z_S+\frac1n\,v^\top H_Sv ,
+\]
+because $v^\top G_Sv+(v^\top G_Sv+v^\top v)/n=v^\top\{(n+1)G_S+I\}v/n$. The right side is minimal at $v=nH_S^{-1}z_S$, where it equals
+$y^\top y-n\,z_S^\top H_S^{-1}z_S=Q_S$. The left side is nonnegative, so $Q_S\ge0$ and $2b_0+Q_S>0$. The determinants are positive and
+finite, so $0<m(S)<\infty$ (the formulas are well defined by (D)). $w(k)>0$ gives $\varpi>0$, and $r(U)=m(U)/m(\emptyset)>0$ gives
+$\gamma_0>0$ and $\pi_0>0$. $\Omega\subseteq2^{[p]}$ is finite, so $M_n<\infty$; $M_n\ge1$ because $\pi$ and $\pi_0$ both sum to one,
+with equality only if they coincide.
+\end{proof}
+
+The identities of the setting follow. Since $\gamma_0e^{d}=\varpi\,r$ and $\varpi m=m(\emptyset)\varpi r$, we have $\pi=m(\emptyset)\gamma_0e^d/Z$
+(so $q_1=\pi$) and $Z=m(\emptyset)\sum_\Omega\gamma_0e^d=m(\emptyset)\bar Z_0\pi_0(e^d)$. Dividing by $\pi_0=\gamma_0/\bar Z_0$, and using
+$M_n=\max_\Omega\pi/\pi_0$,
+\begin{equation}\label{A6:e-pos}
+\frac{\pi(S)}{\pi_0(S)}=\frac{e^{d(S)}}{\pi_0(e^d)},\qquad M_n=\frac{e^{b}}{\pi_0(e^d)},\qquad b:=\max_\Omega d .
+\end{equation}
+
+% ===================================================================================================================
+\subsubsection{Proof of Lemma~\ref{A6:lem0}}\label{A6:pf-lem0}
+
+\begin{proof}[Proof of Lemma~\ref{A6:lem0}]
+By induction on $b$, $F_b(k)$ is the sum of $\prod_{b'\le b}r(U_{b'})$ over all choices $U_{b'}\subseteq C_{b'}$, $b'\le b$, of total
+size $k$: split on the size $j$ of the last block, which gives $e_b(j)F_{b-1}(k-j)$. Each such subset has size at most $k\le K$. So
+$F_J(k)=\sum_{\lvert S\rvert=k}\prod_br(S\cap C_b)$ and
+\[
+D_0=\sum_{S\in\Omega}w(\lvert S\rvert)\prod_br(S\cap C_b)=\bar Z_0\sum_{k\le K}\binom pkw(k).
+\]
+All $r>0$ (Lemma~\ref{A6:lemP}). So $D_0>0$; $e_b(j)>0$ for $0\le j\le\min(\lvert C_b\rvert,K)$; and $F_b(s_b)>0$ at every value $s_b$ that
+the sampler reaches with positive probability, because a value drawn with positive probability has a positive numerator $w(k)F_J(k)$ or
+$e_{b+1}(j)F_b(s_b)$. The probability of the outcome $(k,(j_b),(U_b))$ is
+\[
+\frac{w(k)F_J(k)}{D_0}\prod_{b=1}^J\frac{e_b(j_b)F_{b-1}(s_{b-1})}{F_b(s_b)}\prod_{b=1}^J\frac{r(U_b)}{e_b(j_b)}=\frac{w(k)\,F_0(s_0)\prod_br(U_b)}{D_0},
+\]
+because the $F_b$ telescope ($s_J=k$) and the $e_b$ cancel. $F_0(s_0)=\mathbf 1\{s_0=0\}$ forces $\sum_bj_b=k$. Each $s\in\Omega$ arises from
+exactly one outcome, namely $k=\lvert s\rvert$, $U_b=s\cap C_b$, $j_b=\lvert U_b\rvert$; for it the probability is
+$w(\lvert s\rvert)\prod_br(s\cap C_b)/D_0=\gamma_0(s)/\bar Z_0=\pi_0(s)$.
+\end{proof}
+
+% ===================================================================================================================

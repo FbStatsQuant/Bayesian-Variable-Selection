@@ -108,3 +108,10 @@ Commit rule: zero-Lean changes land after the manager's OK. Lean-impacting chang
 - Wave 2a launched:
   - U5 Sonnet: node:delegated-task:command%3Amcp%3A3029615c-2494-4654-b21b-114ae8ac6895%3Adelegate-task%3A3fa8aa11-ae6e-4645-9f65-efdae70c40d8
   - U2 Sonnet: node:delegated-task:command%3Amcp%3A3029615c-2494-4654-b21b-114ae8ac6895%3Adelegate-task%3Ad955bc1d-6f1e-402e-80f5-fa79ca96808b
+- U6 DONE: 124 → 110 (−14). Hoeffding proof = `\citep[eq.~(4.16), p.~22]{Hoeffding1963}` + the −Y clause; accepted, since the verifier's note is covered.
+- U9-F1 DONE: 98 → 34 (−64; the target assumed lemG deleted, but lemG stays with (G1), (G3)).
+  - Durrett cited as `\citep[Theorem~3.10.5]{Durrett2019}` (open-copy page dropped by the manager).
+  - TODO at splice: the A6 l.13–17 intro sentence (self-containment and citation list) must be updated for Hoeffding (4.16) and Durrett 3.10.5, in commit A and A-F1 respectively.
+- Wave 2b launched:
+  - U7 Opus: node:delegated-task:command%3Amcp%3A3029615c-2494-4654-b21b-114ae8ac6895%3Adelegate-task%3A6926924a-95fe-42a8-ad4e-dfadb3b395e3
+  - U8 Opus: node:delegated-task:command%3Amcp%3A3029615c-2494-4654-b21b-114ae8ac6895%3Adelegate-task%3A96ccbabd-3522-42c7-8324-79d914195d78
