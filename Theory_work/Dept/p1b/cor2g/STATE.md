@@ -15,6 +15,10 @@ Lead theorist: ONE Fable 5.2 CP high (fallback Claude Third Fable; tell the mana
 (codex, high) in waves. Astra ends ~06:34 CT 2026-12-10; commit+push all Astra work 06:10–06:25 CT. No Sol, no CW
 Fables, nothing above high. Gating review by a non-author.
 
+## Commit rule (manager)
+NEVER `git commit -a` in this shared checkout: commit pod notes with `git commit -- Theory_work/Dept/p1b/cor2g`;
+tex/bib only at commit 1 / commit 2, LF line endings (writers' files come back CRLF: normalise before committing).
+
 ## Phase
 1. Reduction plan: `PLAN.md` APPROVED by the Theory manager. Package R1+R2+R3+P1–P6, about −4.7 pp (22.3 → ~17.6); fallback zero-Lean subset −2.0 pp; options O1–O6 not done.
 
@@ -46,3 +50,8 @@ Fables, nothing above high. Gating review by a non-author.
   the refs.bib addition is read as covered by this ruling and is flagged at delivery); O1, O2 DECLINED (Phase 2);
   O3 → Pod 2; O4, O5 declined.
 - Lean Dept CONFIRMS capacity for the full package (P1–P6 + R1–R3); lean/p1b-cor2g Neon pod launches on hand-off. Hand-off (Lean-delta note: REMOVED/MERGED/RESTATED per Part I lemma with module area) goes as soon as commit 2 passes Astra review. Forwarded to F-LEAD.
+- Incident: commit 8266157e (`-a`) swept the Part II writer's in-progress part2.tex (CRLF) into the branch; 4af78b45
+  re-committed it by mistake; the following commit backs it out (HEAD part2.tex = base again; draft kept in the
+  working tree). Net zero; the branch may be rebuilt into clean notes + commit 1 + commit 2 before HQ merges.
+- Theory manager OK: one refs.bib entry BobkovChistyakov2014 (addition only; added, uncommitted until commit 1).
+  Keep Teschl2014's entry; say in the delivery note if Teschl becomes uncited. Run lock_check.sh on both commits.
