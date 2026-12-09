@@ -934,8 +934,9 @@ theorem lemE3_prob (hB : LemBHyp) (hN : SphereNetHyp) (hPD : CorrPosDefHyp tr)
       refine (Finset.sum_le_sum (hB1 T hT)).trans ?_
       rw [Finset.sum_const, nsmul_eq_mul, ENNReal.ofReal_mul (by positivity : (0 : ℝ) ≤ 9 ^ q')]
       gcongr
-      have := hN9card T
-      rw [Fintype.card_fin, hcardT T hT] at this
+      have h0 := hN9card T
+      rw [Fintype.card_fin] at h0
+      have this : (N9 T).card ≤ 9 ^ q' := h0.trans (le_of_eq (by rw [hcardT T hT]))
       rw [← ENNReal.ofReal_natCast]
       exact ENNReal.ofReal_le_ofReal (by exact_mod_cast this)
     have h5 : P n (⋃ a ∈ N5 T, B2 T a) ≤ ENNReal.ofReal ((5 : ℝ) ^ q' * c) := by
@@ -943,8 +944,9 @@ theorem lemE3_prob (hB : LemBHyp) (hN : SphereNetHyp) (hPD : CorrPosDefHyp tr)
       refine (Finset.sum_le_sum (hB2 T hT)).trans ?_
       rw [Finset.sum_const, nsmul_eq_mul, ENNReal.ofReal_mul (by positivity : (0 : ℝ) ≤ 5 ^ q')]
       gcongr
-      have := hN5card T
-      rw [Fintype.card_fin, hcardT T hT] at this
+      have h0 := hN5card T
+      rw [Fintype.card_fin] at h0
+      have this : (N5 T).card ≤ 5 ^ q' := h0.trans (le_of_eq (by rw [hcardT T hT]))
       rw [← ENNReal.ofReal_natCast]
       exact ENNReal.ofReal_le_ofReal (by exact_mod_cast this)
     refine (add_le_add h9 h5).trans (le_of_eq ?_)
@@ -1694,6 +1696,7 @@ lemma lm_arith {d : ℕ} (hd : 1 ≤ d) {x : ℝ} (hx : 0 < x) :
         field_simp
         ring
 
+set_option maxHeartbeats 1600000 in
 /-- **Lemma SC (b)** (`A4:lemSC`, tail with the leading constant `ϰ`): for `d ≥ 1`, `ϰ ≥ 1`, `x > 0`,
 `R₀ := √(16ϰ(2d + x))` and `R₀ ≤ √n/(6b³)`: `P{‖W‖² > ϰ(R₀)(d + 2√(dx) + 2x)} ≤ 3e^{-x}` (via a `1/2`-net
 truncation, Markov with (c), and the Laurent–Massart arithmetic). -/
@@ -1887,7 +1890,9 @@ theorem lemSC_tail (hB : LemBHyp) (hN : SphereNetHyp) (hCP : CandidateProjection
       rw [← Real.exp_add]
       apply Real.exp_le_exp.2
       have : 0 ≤ lLM * ((d : ℝ) + 2 * Real.sqrt (d * x) + 2 * x) := by positivity
-      rw [hR02]; nlinarith
+      have hk1 : 0 ≤ (varkappa - 1) * (2 * (d : ℝ) + x) :=
+        mul_nonneg (by linarith) (by linarith)
+      rw [hR02]; linarith [hk1, hd0, hx, this]
     have e : -(lLM * ((d : ℝ) + 2 * Real.sqrt (d * x) + 2 * x)) =
         -(Ssx / (A + 2 * Ssx)) * ((d : ℝ) + 2 * Real.sqrt (d * x) + 2 * x) := by rw [hlLM]; ring
     rw [e] at h2 ⊢
@@ -2712,9 +2717,17 @@ theorem lemPR (hPD : CorrPosDefHyp tr) {q : ℕ} {δ : ℝ} {D : Data n (tr.p n)
   set WA := scoreSum tr n _ Aset (uBlock tr n Aset) D with hWA
   set WDA := scoreSum tr n _ Dset (uCondBlock tr n Aset Dset) D with hWDA
   have hWl : ∀ i, Wst (Fin.castAdd b i) = WA i := by
-    intro i; simp only [hWst, hWA, scoreSum, hΛdef, eval_stack_left]
+    intro i
+    simp only [hWst, hWA, scoreSum, hΛdef]
+    congr 1
+    refine Finset.sum_congr rfl fun k _ => ?_
+    exact congrArg (fun z => z * candRes tr n (D k)) (eval_stack_left hAD (D k).1 i)
   have hWr : ∀ j, Wst (Fin.natAdd a j) = WDA j := by
-    intro j; simp only [hWst, hWDA, scoreSum, hΛdef, eval_stack_right]
+    intro j
+    simp only [hWst, hWDA, scoreSum, hΛdef]
+    congr 1
+    refine Finset.sum_congr rfl fun k _ => ?_
+    exact congrArg (fun z => z * candRes tr n (D k)) (eval_stack_right hAD (D k).1 j)
   have hnA : restrictP p Wst ⬝ᵥ restrictP p Wst = WA ⬝ᵥ WA := by
     simp only [dotProduct, restrictP, hp]
     rw [Fin.sum_univ_add, Finset.sum_eq_zero (s := Finset.univ) (f := fun j : Fin b =>
