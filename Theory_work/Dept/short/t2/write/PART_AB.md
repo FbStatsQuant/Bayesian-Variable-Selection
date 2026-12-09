@@ -10,7 +10,7 @@ $1-5n^Ae^{-c_2n/L^4}$, the standardised design has bounded energy (E), a fixed f
 strong predictor, and under BM($c$) of all wrong models, is at most $C_{\rm FD}r_n$ in expectation at each $n\ge n_{\rm FD}$
 (Theorem FD, Part C). The noise is independent of the design: Fubini, Markov and Lemma A.6 give every clause (Part D).
 
-Where each assumption enters: A1 in Lemmas B.2, B.3 (i.i.d. rows), Steps 1, 3, 4 and Part C (normal, independent
+Where each assumption enters: A1 in Lemmas B.2, B.3 (i.i.d. rows), Steps 1–4 and Part C (normal, independent
 noise); A2 in Lemma B.5 and Step 4; A3 in Lemma B.5 (o), (i), (iv) (through Lemma A.5(d)), (vi), Part C (union bounds,
 Lemma A.5(d)) and Step 7; A4 in Lemmas B.2, B.3 (probability of $\mathcal A_n$) and, first clause, in the
 definitions; A5 in Lemma B.5(iv); A6 in Lemma B.5(ii); A7′(a) in Lemma B.5(ii), (iii), (vi); A7′(b) in Lemma B.5(vi) and
@@ -19,9 +19,11 @@ Step 6, and through its threshold in $J_n$ for (a).
 ## 4. Proof
 
 **Plan.** Part A: algebra of the posterior, valid for every data set with a defined posterior. Part B: the design event.
-Part C: the fixed-design core. Part D: Theorem 2, Corollary 1 and notes 3, 5, 7, 8. Every lemma is proved here. The only
-facts used without proof are elementary and are listed in §5. Numbers of the signed proof: Lemma A.7 is in Step 8;
-Lemma B.4 is inlined in the proof of Lemma B.5(ii); Lemma B.5 has no item (v).
+Part C: the fixed-design core. Part D: Theorem 2, Corollary 1 and notes 3, 5, 7, 8. Every lemma is proved here, except
+the two tail bounds of Lemma C.1(a), which are cited there (Laurent and Massart 2000). The other facts used without proof
+are elementary and are listed in §5. Numbers of the signed proof: Lemma A.7 is in Step 8; Lemma B.4 is inlined in the
+proof of Lemma B.5(ii); Lemma B.5 has no item (v); there is no Lemma C.5, C.8 or C.9 (C.5 is step (a) of the proof of
+Lemma C.6; C.8 is in Lemma C.7(b); C.9 is the first paragraph of the proof of Theorem FD, displays (C.6), (C.7)).
 
 **Standing notation.** $C:=I_n-\mathbf 1\mathbf 1^\top/n$. For a data set $(X^r,y^r)$ with a defined posterior: $p_{\rm ret}$
 is the number of predictors that are not constant in the sample; $\hat s_j^2:=\|Cx^r_j\|^2/(n-1)$;
@@ -82,6 +84,7 @@ projection onto the column space of $\mathsf A$.
 - (e) $D=\prod_{i\le k}f(\lambda_i(G))$, so $1\le D\le(n+1)^k$. If $\mathsf A'$ is $\mathsf A$ with $j\ge1$ columns adjoined, with determinant
   ratio $D'$: $1\le D'/D\le(n+1)^j$; and if $\lambda_{\min}(\mathsf A'^\top\mathsf A')\ge g>0$, then $D'/D\ge f(g)^j\ge\big[(n+1)(1+1/g)^{-1}\big]^j$.
 - For $\mathsf A=X_S$, $Y=\tilde y$: $Q_S=\tilde y^\top(I-\mathsf M_S)\tilde y\ge0$; (d), (e) apply to $S\subseteq T$ ($\mathsf A'=X_T$, $j=|T|-|S|$).
+  For $S\subseteq T$: $Q_T\le Q_S$ and $1\le D_T/D_S\le(n+1)^{|T|-|S|}$ (with equality when $T=S$).
 
 *Proof.* (a) $\mathsf A((n+1)\mathsf A^\top\mathsf A+I)=((n+1)\mathsf A\mathsf A^\top+I)\mathsf A$, so
 $\mathsf AH^{-1}=((n+1)\mathsf A\mathsf A^\top+I)^{-1}\mathsf A$ and $\mathsf M=n((n+1)\mathsf A\mathsf A^\top+I)^{-1}\mathsf A\mathsf A^\top=h(\mathsf A\mathsf A^\top)$.
@@ -241,7 +244,7 @@ $\|\mu\|\le\sqrt{2(n-1)}\sum_{j\in S_0}b_j\le\sqrt{2(n-1)}\,s\sqrt{\bar\kappa}/\
 *An identity.* $Cx^r_j=\operatorname{sd}(x_j)\,C\zeta_{\cdot j}$, so $x_j=(\operatorname{sd}(x_j)/\hat s_j)\,C\zeta_{\cdot j}$. For
 $T\subseteq[p]$ and $u\in\mathbb R^T$ put $\tilde u_j:=u_j\operatorname{sd}(x_j)/\hat s_j$ (padded by zeros). Then
 $u^\top G_Tu=\|X_Tu\|^2=\sum_i(\tilde u^\top\zeta_i-\overline{\tilde u^\top\zeta})^2=\min_a\sum_i(a+\tilde u^\top\zeta_i)^2$. If
-$|T|\le q_n$, then on $\mathcal E_2(q_n)$ this is at least $\frac n2\tilde u^\top\Gamma_T\tilde u$, and on $\mathcal E_1$,
+$|T|\le q_n$, then on $\mathcal E_2(q_n)$ this is at least $\frac n2\tilde u_T^\top\Gamma_T\tilde u_T$, and on $\mathcal E_1$,
 $\|\tilde u\|^2\ge\frac12\|u\|^2$. So, on $\mathcal A_n$, for every $T$ with $1\le|T|\le q_n$:
 $$u^\top G_Tu\ \ge\ \tfrac n4\,\lambda_{\min}(\Gamma_T)\,\|u\|^2 .\tag{B.1}$$
 
@@ -266,6 +269,11 @@ Under A7′(b) at $n$, every $j\in S_0$ is in $J_n$.
 $\{p_{\rm ret}=p\}$, $X$ and $\theta^*$ are continuous in $X^r$, and $j\in J^{\rm samp}_n(c)$ is a Borel condition on $\theta^*$. $J_n$ depends only on the law and $(n,p)$. ∎
 
 ## Deliverables
+
+**Fixes after the checks (F4, Astra; 2026-12-09 00:00), applied to the frozen text:** l.13; the Plan, now l.21–26 (was
+21–24); the A.4 application, now l.86–87 (was 84); the identity before (B.1), l.247 (was 244); the B.4 row of table (i).
+The line numbers in the tables below are those of the frozen text: add 2 to every number from 25 to 84, and 3 to every
+number from 85 on. Raw counts now: §3 15, preamble 19, Part A 97, Part B 136.
 
 F3, Team T2, 2026-12-08, final pass (text frozen). Everything above this heading (from "## 3." on) is text for
 `THM2_SHORT.md`. "Signed" = `Theory_work/Dept/t2/THM2.md`; "new" = line numbers of this file. Rulings applied: the lead's
@@ -307,7 +315,7 @@ were re-inserted from the signed file by script and are word for word.
 | B.3 proof: One direction | 331–340 | same | 182–191 | kept | |
 | B.3 proof: Net | 342–347 | same | 193–198 | kept | |
 | B.3 proof: Union bound | 349–352 | same | 200–203 | kept | |
-| B.4 SNR and floor on $S_0$ | 354–360 | proof of B.5(ii), first two sentences | 234–236 | inlined, at unit noise ($\sigma_*=1$); mention in the Plan (l.24) | |
+| B.4 SNR and floor on $S_0$ | 354–360 | proof of B.5(ii), first two sentences | 234–236 | inlined, at unit noise ($\sigma_*=1$); the sum bound $\sum_{j\in S_0}b_j^2\le\bar\kappa/\varphi^2$ is derived in the line, not displayed; mention in the Plan (l.24) | |
 | B.5 statement: constants, $n_B$, the fixed $n$ | 362–368 | same | 205–211 | kept | |
 | B.5 (o) | 369 | (o) | 212 | kept | |
 | B.5 (i)–(iv) | 371–377 | (i)–(iv) | 214–220 | kept | |
