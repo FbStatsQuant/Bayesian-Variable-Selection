@@ -17,6 +17,18 @@ and logic-chain audit** (BRIEF §5, §6). No bulk rewriting before HQ signs CP-A
   `Lean/STATUS_thm2.md`, `Lean/PAPER_DELTA_thm2.md`, `Lean/scripts/check.sh`.
 - Frozen originals: tags `proof-thm2-original`, `lean-thm2-original`.
 
+## OWNER RULE (2026-12-08, relayed by HQ; overrides anything earlier)
+The assumptions do NOT change, and it must be the **SAME mathematical proof, only shorter**.
+- **Fixed:** the strategy and the skeleton; the key ideas; the main lemmas, each in the same role.
+- **Allowed ways to shorten (the five kinds):** cut tangents; remove duplicated steps or estimates; inline lemmas used
+  only once; compress bookkeeping; tighten the writing.
+- **Withdrawn:** rival routes; a different good event or decomposition; a different union-bound order; new replacement proofs.
+- **Citations:** only where a published result states EXACTLY a step the proof already does, skeleton unchanged. Each is listed at CP-A.
+- **Route changes:** listed at CP-A as options for the owner only. Not carried out.
+- **Correspondence table:** an old ↔ new table for every main step (kept / kept, compressed / inlined into X / cut as
+  tangent). Astra and HQ check it at CP-B.
+Every audit item carries a class: SAME-PROOF (which of the five kinds) / CITATION-EXACT / ROUTE-CHANGE (owner option).
+
 ## Hard rules
 1. **Frozen:** the statement of Thm 2 / Cor 1, assumptions A1–A7′, and the constants $j_0$, $C_*$, $c_0$,
    $C_{\rm sel}$, $C_q$ (THM2.md §1–§2). A route that needs a stronger assumption, a weaker conclusion or worse

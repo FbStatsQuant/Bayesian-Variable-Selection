@@ -34,6 +34,11 @@ with their proof §A.1.10 and their cited results), which nothing outside §A.1 
 
 ## 3. §A.3 (the path itself): pages now and provisional target
 
+**Superseded in part (OWNER RULE, 2026-12-08: same proof, only shorter).** The targets and levers below were written
+before the rule and include route changes (the Stirling step in Lemma C.2, the merged scale event, one concentration
+statement, one union-bound template). Those are now owner options only. The same-proof target for §A.3 will be set at
+CP-A from the audits; expect it to be above the ≈8 pp shown here.
+
 | Part | pages now | provisional target (self-contained) | main levers |
 |---|---|---|---|
 | A. algebra of the posterior | 116–119 (≈3) | ≈1.5 | on-path items only; one copy of tools (shared with §A.1.6) |

@@ -30,6 +30,7 @@ O4 `93469327-5501-48ab-b326-282d3484699e` · O5 `77787aa5-740c-44ab-ab86-d1f4ae9
 1. Massive, well-directed attack; reduce especially §A.1 (56 pp). T2 owns §A.1 items only Thm 2 uses; co-signs the joint cell (T1 decides).
 2. Critical-path method: path graph; ON-PATH / later-only / OFF-PATH; cut off-path; rebuild along the path. CP-A shows the graph, pages on/off path, what is cut, §A.1 before/after per subsection, and the §A.3 target.
 3. One extra Fable on Claude Work authorised (launched: F3). No agent above HIGH on any provider. Team size is the lead's call; ramp in waves, never one burst.
+4. **OWNER RULE (overrides anything earlier, incl. HQ's own suggestions):** same assumptions, SAME mathematical proof, only shorter. Fixed: strategy, skeleton, key ideas, main lemmas in the same role. Allowed: cut tangents, remove duplicated steps/estimates, inline single-use lemmas, compress bookkeeping, tighten writing. Withdrawn: rival routes, different good event/decomposition, different union-bound order, new replacement proofs. Citations only where a published result states exactly a step the proof already does (list at CP-A). Route changes: owner options at CP-A only, not carried out. Old ↔ new correspondence table for every main step (checked by Astra and HQ at CP-B). Full text in `TEAM_RULES.md`.
 
 ## Compute rules in force
 - Lean builds only through the Lean Dept (NOTS: Slurm, commons, max 2 jobs / 32 cores across both teams; BRIEF §3.6).
@@ -39,3 +40,4 @@ O4 `93469327-5501-48ab-b326-282d3484699e` · O5 `77787aa5-740c-44ab-ab86-d1f4ae9
 - 2026-12-08: lead on `dept/theory-t2-short` at c1b1d016; read BRIEF and THM2.md; team rules written; CP-A audit team launched (wave 1: F2, O1, O2, O3, N1, N2).
 - 2026-12-08: HQ directives (above). Label graph built (`audit/A1_itemgraph_auto.md`): §A.3 references no §A.1 label; §A.1 holds an older parallel proof of the selection result. Wave 2 launched (O4, O5, F3). `TARGET_MAP.md` (preliminary) sent to the manager. `LEAD_NOTES.md`: Lemma C.2 collapse (Stirling), (G2) redundant.
 - 2026-12-08: manager relayed the owner's Owls order (see Compute rules in force). Nothing else changes.
+- 2026-12-08: OWNER RULE received from HQ (directive 4). F2, F3, N2, O3 steered: deliverables re-sorted into same-proof shortenings / exact citations / route changes (owner options). Lead notes L1 (Stirling step in Lemma C.2), L1.4 (scale event merged into the good event) and L2 ((G2) dropped) reclassified as owner options; `TARGET_MAP.md` §3 targets are withdrawn until the same-proof audits land.

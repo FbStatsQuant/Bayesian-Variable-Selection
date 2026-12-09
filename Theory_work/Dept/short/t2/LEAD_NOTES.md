@@ -1,5 +1,9 @@
 # Lead notes (T2): own shortening ideas, to be checked independently
 
+**Classification under the OWNER RULE of 2026-12-08 (same proof, only shorter):** L1 steps 1–3 replace the Laplace step
+of Lemma C.2 by a different argument (a replacement proof of a step), L1 step 4 and L2 change the good event. All three
+are therefore **ROUTE CHANGES: owner options at CP-A only; not to be carried out** unless the owner picks them.
+
 ## L1. Lemma C.2 (size tail) collapses  [status: derived by the lead; to be line-checked by a second seat]
 Current proof: contrast marginals, envelope ($\kappa^2$), scale event by Chebyshev, numerator, denominator by a
 Taylor/Laplace argument on $\{E'\le2N\}$ with $I=[1,1\pm n^{-1/2}]$, assembly (THM2.md 485–525, ≈40 lines).
