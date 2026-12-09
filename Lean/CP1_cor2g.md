@@ -98,8 +98,16 @@ Every declaration is non-vacuous with a genuine non-Gaussian residual:
 
 ## 4. Independent fidelity read (Codex Astra)
 
-*Pending — launching `codex` / `gpt-6.2-astra` (`reasoningEffort: high`) immediately after single-file compile check.*
+Astra 6.2 (`codex`, `gpt-6.2-astra`, `reasoningEffort: high`), given only `COR2G.md` §A–§B, `LEDGER.md` Note 7,
+manuscript §3–§4 and §A.5 (`A4_cor2g_part1/2.tex`, `main.pdf`), and the Lean source files (not this map), at commit `8b49ac44`.
+
+- **Verdict: MATCH-WITH-LISTED-DEVIATIONS — 9/10.**
+- **Blocking findings:** None. All 8 declarations elaborate cleanly under Lean 4.35.0-rc2 (zero errors; 8 `sorry` warnings, one per main). All 12 clause groups and all Note 7 non-claims marked **Match**. Non-vacuity confirmed across all 8 declarations with explicit non-Gaussian witnesses. Rendered appendix numbering confirmed as **§A.5** (`A.5. Proof of Corollary 2G`; Part II is §A.5.1–§A.5.2; `A4_cor2g_part1.tex` l.13 "next subsection" is imprecise).
+- **Minor findings (lead resolution):**
+  - **M1 (existential `CselKappa`):** Frozen §A states "There is a constant $C_{\rm sel}(s_{\mathcal C}, A, \varkappa)$, not sharp and not depending on $c_w$" without printing a formula; the existential binder matches §A literally, and our proof (`Part1/Defs.lean` `p1_CselKappa`, `Part1/Select.lean`) witnesses it with the exact appendix §3.1 formula. Kept as-is (HQ may request pinning the formula explicitly at CP1 sign-off if desired).
+  - **M2 (Remark 4 transfer formula / Part I window `c = c_w + s_𝒞`):** Remarks 3–4 are remarks rather than main clauses of §A (matching Thm 2 CP1 scope S1). Kept as-is; `RefAndTransfer.lean` proves the exact Remark 4 transfer internally.
 
 ## 5. Build record
 
-*Pending single-file compile check + NOTS `check.sh --allow-sorry` run.*
+- 2026-12-08, Lean 4.35.0-rc2 single-file elaboration check of `Lean/SmcBvs/Cor2G/Statement.lean` against cached oleans (during Astra read at `8b49ac44`): **PASS**, zero errors, exactly 8 `declaration uses 'sorry'` warnings (the 8 main theorems).
+- NOTS warm-seed + `check.sh --allow-sorry` job `3157493` (`smclean-cor2g-cp1`, 16 cores, `/scratch/fb31/smc_lean/cor2g/`) submitted via `nots_submit.sh`.
