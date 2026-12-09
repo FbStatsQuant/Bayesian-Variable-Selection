@@ -44,12 +44,15 @@ Branch `theory/p1b-cor3` from main 8701b940. Charter: `Theory_work/Dept/p1b/BRIE
 - The removal of the red `	odo` and the deletion of the wrong TV sentence in (II-b) Step 3 are OK in A. The wrong
   sentence goes in the review packet.
 
+- OWNER ORDER (via the Theory manager): every former Astra seat becomes Opus 5.5 on Claude Personal (high), not CT. The scout (Opus CT) had already finished, so it was left as is. New Opus seats (A3, A2, B) go on CP.
+
 ## Staff
 | seat | provider / model | task id |
 |---|---|---|
 | Lead (Fable, planner) | claude-personal claude-fable-5-2 high | node:delegated-task:command%3Amcp%3Adc1d2547-e3db-4e71-bed3-b6951fba36c8%3Adelegate-task%3A98d01380-83b8-4924-ad87-3f886ae5df0a |
 | ~~Astra scout~~ (FAILED: Codex usage limit until 12-16) | codex gpt-6.2-astra high | node:delegated-task:command%3Amcp%3Adc1d2547-e3db-4e71-bed3-b6951fba36c8%3Adelegate-task%3Ae4f5b725-b152-4a95-8ac2-4541233ffcb5 |
-| Scout (relaunch) | claudeAgent_claude_third claude-opus-5-5 high | node:delegated-task:command%3Amcp%3Adc1d2547-e3db-4e71-bed3-b6951fba36c8%3Adelegate-task%3A5632147a-8713-476f-9df2-ea3e66362747 |
+| Scout (relaunch; DONE) | claudeAgent_claude_third claude-opus-5-5 high | node:delegated-task:command%3Amcp%3Adc1d2547-e3db-4e71-bed3-b6951fba36c8%3Adelegate-task%3A5632147a-8713-476f-9df2-ea3e66362747 |
+| Card A4 (draft) | claude-personal claude-sonnet-5-5 high | node:delegated-task:command%3Amcp%3A278e2e75-c8ef-4cb6-8001-0bf2d15f3443%3Adelegate-task%3A9cf7d039-5f33-4eaf-b4f8-d47499477a92 |
 
 ## Log
 - 2026-12-09: branch created from origin/main 8701b940; tools written and tested; pushed 5431a44b.
