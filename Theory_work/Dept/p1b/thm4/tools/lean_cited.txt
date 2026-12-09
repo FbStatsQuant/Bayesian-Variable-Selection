@@ -66,3 +66,5 @@ This definition covers a singular $\Gamma$.
 \item[(G1)] For real $t$: $\int_{\mathbb R}e^{itx}\phi_1(x)\,dx=e^{-t^2/2}$.
 \item[(G3)] $\chi(t):=\int e^{it\cdot\Gamma^{1/2}g}\phi_d(g)\,dg=e^{-t^\top\Gamma t/2}$
 # The A6:lemGauss statement stays environment-locked in A; dropping its unused hypotheses is commit B.
+# Cross-pod lock (Pod 6 / Thm 5 cites it): the guarded-delivery subsection stays one statement under this label
+\label{A6:guard}

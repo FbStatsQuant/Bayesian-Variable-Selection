@@ -118,3 +118,4 @@ Commit rule: zero-Lean changes land after the manager's OK. Lean-impacting chang
 - U5 DONE: 107 → 100 (−7); confirm the $av$ case-split wording at review. Wave 2c: U10 Opus launched.
 - U3 DONE: 101 → 94 (−7; stepstable PASS by a simulated splice). U2 DONE: 48 → 45 (−3; it now derives Z and M_n in full). Wave 2d: U4 Sonnet and U11 Sonnet launched. Remaining in flight: U7, U8, U10 (Opus), U4, U11 (Sonnet).
 - OWNER ORDER: any former Astra seat becomes Opus 5.5 CP (not CT). Nothing to switch, since all workers already run on CP. U11 DONE: 63 → 59 (−4).
+- Cross-pod lock: `A6:guard` added to the keep list (Pod 6 may cite it). U11 keeps the label and the single guarded-delivery argument; only audit sentences were cut. U4, U7 and U8 DONE (55, 84, 80). Trial splice without U10: 1003 → 935; lockcheck PASS.
