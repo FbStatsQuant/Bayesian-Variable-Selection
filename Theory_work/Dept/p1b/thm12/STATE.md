@@ -30,6 +30,7 @@ commit and the route commit; LF endings. Astra work committed and pushed 06:10�
 | A-T0 | Astra 6.2 high | tighten R0 (3 pp → ~1.2) keeping labels | `draft/R0_frame_tight.tex` | running (task ...4a24387f) |
 | A-W1B | Astra 6.2 high | commit 1b: dissolve lem:B-des (a)–(g) (item-level lock) — owns A0e (+ A2 l.87 sentence) | `W_C1B_DES.md` | running (task ...e8198e38) |
 | S-FX1 | Sonnet 5.5 CT high | apply commit-1 review fixes (A1, A2, A0a, A0t) | Applied sections in REVIEW_C1_PART{1,2}.md | running (task ...96224ba8) |
+| A-LD | Astra 6.2 high | Lean-delta inventory: bypassed-but-used vs genuinely unused (main + all lean/* + Pod 1) | `LEAN_DELTA_INV.md` | running (task ...eb446b0c) |
 | A-S2 | Astra 6.2 high | independent Thm 2 route scout (incl. O3) | `SCOUT_T2.md` | DONE: −190–255 lines, Lean −750–1450 est.; O3 transfers (task ...bbfe56a6) |
 
 ## Log
@@ -49,3 +50,4 @@ commit and the route commit; LF endings. Astra work committed and pushed 06:10�
 - COMMIT 1 f84be884 reported to the Theory manager (≈−2 pp vs −4.2–5.6 planned; reasons given) with an option: item-level lock on lem:B-des to dissolve (a)–(g) (−0.45 pp).
 - Theory manager: item-level lock on lem:B-des APPROVED (grep: no external consumer cites (a)–(g); only our A2 l.87 (g) → repointed) → commit 1b (A-W1B). C_E rule (dependence list as printed, no numeric C_E, Lean byte-identical) = lock check 6 + hand-off. Z2 to be listed in the delivery as a correctness fix. Before committing R0: report R0+R2 margin vs Z-only.
 - HQ APPROVES C_E·e^{3h̄} (existence constant, no number printed, B2:37) under: h̄ depends only on (s,A,L,c_ψ,κ̄,φ,C_β) [R2 draft: h̄=3(2κ̄+1)(1+8/c_ψ) ✓]; Lean thm_th_select byte-identical (lock check 1). Both go in the hand-off; reviewer of commit 2 to confirm h̄'s dependence.
+- Lean Dept confirmed capacity: FULL R1 + R2 GO, fallback NOT used. Lean order: R2 first (hand off its Lean note as soon as R2 passes review), then R1. HARD: R1 bypasses Dist/LemmaX without deleting/moving/re-signing any shared LX.* used by Cor 2G, Cor 2, Thm 3 or open lean/* branches; Lean-delta note lists bypassed-but-used SEPARATELY from unused (A-LD). Commit 1 (+1b) stays separate and merges first; send 1b SHA after reviews.
