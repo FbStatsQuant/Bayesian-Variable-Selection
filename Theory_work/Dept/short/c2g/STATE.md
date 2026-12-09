@@ -48,7 +48,7 @@ Orchestrator: Fable 5.2 (Claude Third), thread `short-c2g-lead-1208`. Manager th
 ## Wave 1 (analysis for CP-A; outputs in `w1/`)
 | Id | Agent | Task | Output | Status |
 |---|---|---|---|---|
-| W1-A | Fable 5.2 (CT) | Part I line check: (D1)-(D11), good events, thresholds, constants, 193.9; TODO closures | `w1/A_linecheck_part1.md` | launched |
+| W1-A | Fable 5.2 (CT) | Part I line check: (D1)-(D11), good events, thresholds, constants, 193.9; TODO closures | `w1/A_linecheck_part1.md` | DONE |
 | W1-B | Opus 5.5 (CT) | §0-§2 audit; duplicates vs Thm 1 and §A.1 | `w1/B_audit_s0_s2.md` | launched |
 | W1-C | Opus 5.5 (CT) | §3 audit; duplicates vs Thm 2/Thm 3 and `lem:B-floor` | `w1/C_audit_s3.md` | launched |
 | W1-D | Opus 5.5 (CT) | Part II audit; exact citations; ON/OFF-PATH and who cites the remark proofs | `w1/D_audit_part2.md` | DONE |
@@ -103,3 +103,12 @@ Orchestrator's own graph and audit notes: `PATH_GRAPH.md` (v0).
   Targets: ON-PATH 415 -> about 305; REMARK-PATH 224 -> about 142 (182 without the Lemma SZ dedup).
   Citations: Hoeffding 1963 exact; DLMF 5.6.1 exact as a weakening; Robbins NOT exact (integers only);
   Plancherel and R^2 inversion: different micro-argument / unverified number -> options only.
+- W1-A in (second Fable, formal line check of Part I, all 961 lines recomputed): NO mathematical error; all
+  numeric steps close; probabilities 9e^{-t} and 12/n confirmed; 193.8875 confirmed (with 626, 4716, 240.4 at
+  ϰ = 1.24; 8-line script in its §6). 11 open markers in P1, all closable in-route (closures written in its
+  §1.3). One gap of substance (G1): n_I, n_II depend on the sequence p_n through δ_n; fix: log(9 n^A) in δ_n,
+  no named constant moves. Gaps G2-G9 are explicitness only (missing line for C_X at P1 592; two radius
+  arithmetics; ϰ ≥ 1 silent; `lem:B-score`(h) cited as (g); forward reference to (3.1)). (D5)/(D10) merge is
+  valid only with the floor on the SMALLER set in the upper half. (S2) clause 3 and (S3) clause 2 are NOT (E2');
+  single good-event lemma: tier 1 (no change at all, 7-9 lines), tier 2 (drops two sequences, value of n_II
+  changes, 6-8 lines).

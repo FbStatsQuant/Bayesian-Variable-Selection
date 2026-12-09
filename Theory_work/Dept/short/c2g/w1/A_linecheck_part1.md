@@ -115,7 +115,8 @@ $\P(\mathsf G\ge\nu+\sqrt{2\nu x}+x)\le e^{-x}$ and $\P(\mathsf G\le\nu-\sqrt{2\
   are exactly the two bounds, for every real $\nu>0$. **Status of this citation:** the section and the tail
   inequality were confirmed by a web search (the table of contents lists "2.4 Sub-gamma random variables", p. 27);
   the Gamma example is quoted from memory and the search did not surface it. It must be read in the book by the
-  citation desk before it is used. Laurent and Massart (2000), Lemma 1, does **not** cover it: it is for chi-square
+  citation desk before it is used. (Search hits used: <https://www.hse.ru/data/2016/11/24/1113029206/Concentration%20inequalities.pdf>,
+  <https://arxiv.org/pdf/2011.02258>.) Laurent and Massart (2000), Lemma 1, does **not** cover it: it is for chi-square
   variables, and $\nu=0.01+n/2$ is not a half-integer.
 - *Cleaner closure (recommended): three lines, and the first is already in the proof.*
   Upper: $\P(\mathsf G\ge\nu+\sqrt{2\nu x}+x)=\P(2\mathsf G\ge d+2\sqrt{dx}+2x)$ with $d:=2\nu$, and
@@ -364,8 +365,8 @@ $$C_*(5,2,26)=10+3\,[\,52+5+\log27+1\,]=184+3\log27=184+9.887511=193.887511 .$$
 | $C_{\rm sel}(1,1)=32\sqrt2\approx45.25$, $C_{\rm sel}(10,1)\approx106.1$ | S4:57 | $45.2548$, $106.132$ | yes |
 
 Note for the rewrite: at $\varkappa=1.24$ the ratio is an exact integer ($625$), so the ceiling must be evaluated in
-exact arithmetic (in floating point $\vartheta=0.020000000000000018$). The auditable script is nine lines; the
-exact-ratio form is $j_*=\lceil(2A+1)s_0/\{1-2A(\varkappa-1)\}\rceil+1$ with rational inputs.
+exact arithmetic (in floating point $\vartheta=0.020000000000000018$). The auditable script is in §6 (eight lines,
+run here; output as in its comments); the exact-ratio form is $j_*=\lceil(2A+1)s_0/\{1-2A(\varkappa-1)\}\rceil+1$ with rational inputs.
 
 ---
 
@@ -460,7 +461,7 @@ print(1.24*Cstar(5,2,26), 4*math.sqrt(4*Cstar(5,2,26)))  # 240.42...  111.394796
 | R3 | P1:832–833 | (U1) restates (D11) | 2 |
 | R4 | P1:737–738 | "(An alternative form of the same step…)" | 2 |
 | R5 | P1:353–359 | Remark SC, items (3), (4), (5): not used by any step ((1), (2) are used) | 4 |
-| R6 | P1:390, 606, 619–620, 820–822, 878–880, 919–922 | commentary inside proofs (charter §3.1 lists it as off-path) | about 13 |
+| R6 | P1:390, 606, 619–620, 820–822, 878–880, 919–922 | commentary inside proofs (charter §3.1 lists it as off-path) | about 14 |
 | R7 | P1:187–198 | Lemma B(b) at its stated constant $640$ follows in two lines from `lem:B-aux-subg`(iv) (I:25–27): Chernoff at $\lambda=\tau/(32c^4)\le1/(4c^2)$ gives $e^{-n\tau^2/(64c^4)}$. **Shared item**: only through the manager, and only if T1 keeps that lemma. Lemma B(a) stays (it is used at P1:310). List as an option | about 5 |
 | R8 | P1:396, 637, 835, 868 | four "port" markers that point to nothing missing: every step they name is written out and was checked here | markers only |
 | R9 | P1:725–726, 760 | pointers to `lem:B-floor`(iii),(vi): the two computations are written out in full, so the planned redirect of `lem:B-floor` (charter §2.2) does **not** break a Cor 2G step; the pointers can go | 2 |
@@ -489,7 +490,7 @@ the merged (D5) of §1.3(c) serves at $g=N/2$.
 1. **Errors:** none found in §0–§3. Every display of (D1)–(D11), Lemmas B, E3, SC, PR, 2.1, 2.2, 3.1–3.5 and §2.4–§2.8, §3.5 was recomputed.
 2. **Probabilities:** Lemma 2.1 gives $9e^{-t}$ ($1+4+6/(e-1)$) and Lemma 3.1 gives $12/n$; all hypotheses of Lemmas SC(b),(c), E3, PR hold at each use (radii, $\delta_n\le\frac18$, windows $\le q$, counts).
 3. **Numeric steps:** all close ($25.3+2+1.7=29$; $3.4\{10d+6Ad\log n+8t\}\le(34+21A)(d\log n+t)$; $C_5e^{-2t}\le e^{-t}$ from $M_{0\star}\ge\log C_5$; the chain to $C_\star$; the 17 conditions of $n_{\rm II}$).
-4. **Constant:** $C_*(5,2,26)=184+3\log27=193.8875$; agrees with `A0e_design.tex`:238 and `B2_result_remarks.tex`:155; $\jzk=626$, $4716$ and $240.4$ at $\varkappa=1.24$ also agree. A 9-line script is in §6.
+4. **Constant:** $C_*(5,2,26)=184+3\log27=193.8875$; agrees with `A0e_design.tex`:238 and `B2_result_remarks.tex`:155; $\jzk=626$, $4716$ and $240.4$ at $\varkappa=1.24$ also agree. An 8-line script is in §6.
 5. **TODO closures (§1.3):** (D1) two lines by eigenvalues (the stated form of `lem:B-score`(f) is too weak for eq. (3.1), so the exact form must stay); $\sum_Sw=1$ one line from the Beta integral of S2:131; (D5) two lines from (D1); chi-square bound one line (Chernoff at $\frac14$); lower Gamma tail one line.
 6. **Upper Gamma tail:** it is the display of P1:343–348 at $d=2\nu$ (that arithmetic holds for real $d$), so it costs no new proof. A published form exists (Boucheron–Lugosi–Massart 2013, §2.4), but its Gamma example was not read in the book; the in-house lines are the safer closure.
 7. **Marker P1:267:** nothing to reconcile, $g_0=c_\psi/8$ is the same constant in C:87 and `lem:B-des`(iii) gives $c_\psi/4\ge g_0$; "(iv)$'$" must read "(iv)".
@@ -499,5 +500,5 @@ the merged (D5) of §1.3(c) serves at $g=N/2$.
 11. **Gaps G2–G9:** one missing line for $C_X$ (P1:592), two radius arithmetics not written (P1:718, 809), $\varkappa\ge1$ used silently, `lem:B-score`(h) cited as (g), a forward reference to (3.1).
 12. **Overlap of the good events:** (S2) clauses 1–2 and (S3) clause 1 are exactly (E1$'$), (N2$'$), (E3$'$) at $t=\log n$, with $\tilde\delta_n=\varepsilon_2(\log n)$; (S4) clause 2 is (E5$'$) with another error sequence; (S2) clause 3 and (S3) clause 2 are **not** (E2$'$).
 13. **Single level-$t$ lemma (§5.2):** tier 1 changes nothing and saves 7–9 lines; tier 2 drops $\Delta^{\rm s}_n$, $\omega^{\rm s}_n$, changes $\varepsilon^\flat_n$, $\iota_n$ and the value of $n_{\rm II}$ only, and saves 6–8 more. No named constant changes in either.
-14. **Other savings found:** about 36 lines of off-path or duplicated text in §1–§3 (R1–R6, R9), about 4 from merging (D5)/(D10), and an optional 5 from proving Lemma B(b) from `lem:B-aux-subg`(iv) (shared item, manager first).
+14. **Other savings found:** about 39 lines of off-path or duplicated text in §1–§3 (R1–R6, R9), about 4 from merging (D5)/(D10), and an optional 5 from proving Lemma B(b) from `lem:B-aux-subg`(iv) (shared item, manager first).
 15. **Redirect check:** the planned redirect of `lem:B-floor` does not break Part I; both of its computations are written out in §3.2.
