@@ -122,6 +122,7 @@ theorem post_le_of (hn : 2 ≤ n) {D : Data n p} (hret : pret D = p) (hsy : 0 < 
       (∑ S ∈ Omega D, if S.card ≤ m ∧ E S then modelPrior D S * mS D S else 0) /
         (∑ S ∈ Omega D, if S.card ≤ m then modelPrior D S * mS D S else 0) := by
     rw [postProbCap, ENNReal.toReal_div, hsum (fun S => S.card ≤ m ∧ E S), hsum (fun S => S.card ≤ m)]
+    congr 1 <;> exact Finset.sum_congr rfl fun S _ => by split_ifs <;> rfl
   -- the complementary numerator
   have hsplit : (∑ S ∈ Omega D, if S.card ≤ m ∧ E S then modelPrior D S * mS D S else 0) +
       (∑ S ∈ Omega D, if S.card ≤ m ∧ ¬ E S then modelPrior D S * mS D S else 0) =
@@ -394,7 +395,7 @@ theorem Q_ge_RS_of (hn : 1 ≤ n) {D : Data n (tr.p n)} (hsy : sy D ≠ 0) (S : 
   have hc : (n : ℝ) / (n + 1) ≤ 1 := (div_le_one (by positivity)).mpr (by linarith)
   have hP := mul_le_mul_of_nonneg_right hc (dotSelfNN (colProj (colSub (Xmat D) S) *ᵥ ycV D))
   have hs := dot_self_split (colSub (Xmat D) S) (ycV D)
-  rw [RSr_eq hsy, QF, Qscore_eq_dot, Matrix.sub_mulVec, Matrix.one_mulVec, dotProduct_sub]
+  rw [RSr_eq hsy, QF, Qscore_eq_dot, Matrix.sub_mulVec, Matrix.one_mulVec, dotProduct_sub (ycV D)]
   linarith only [hs, h.trans hP]
 
 /-- On the weak Gram floor the ridge surcharge is bounded by the total centred response energy. -/
@@ -418,7 +419,14 @@ theorem ridge_up_of (hn : 2 ≤ n) {D : Data n (tr.p n)} (hsy : sy D ≠ 0)
   have hlo := (mul_le_mul_of_nonneg_right hc (dotSelfNN v)).trans h
   have herr := mul_le_mul_of_nonneg_left hv
     (by positivity : 0 ≤ (1 + 1 / g) / ((n : ℝ) + 1))
-  rw [RSr_eq hsy, sy2F, ← ycV_dot hn D, QF, Qscore_eq_dot, Matrix.sub_mulVec, Matrix.one_mulVec, dotProduct_sub]
+  rw [RSr_eq hsy, sy2F, ← ycV_dot hn D, QF, Qscore_eq_dot, Matrix.sub_mulVec, Matrix.one_mulVec,
+    dotProduct_sub (ycV D)]
+  have hk : (1 + 1 / g) * (ycV D ⬝ᵥ ycV D) / ((n : ℝ) + 1) =
+      (1 + 1 / g) / ((n : ℝ) + 1) * (ycV D ⬝ᵥ ycV D) := by ring
+  have hvv : v ⬝ᵥ v =
+      colProj (colSub (Xmat D) T) *ᵥ ycV D ⬝ᵥ colProj (colSub (Xmat D) T) *ᵥ ycV D := rfl
+  rw [hvv] at hlo herr
+  rw [hk]
   linarith only [hs, hlo, herr]
 
 theorem NS_le_Pe_of (D : Data n (tr.p n)) (S : Finset (Fin (tr.p n))) :
