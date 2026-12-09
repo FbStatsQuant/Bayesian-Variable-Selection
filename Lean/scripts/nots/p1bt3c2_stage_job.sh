@@ -24,6 +24,7 @@ echo "p1bt3c2_stage_job: src $SRC_CO want $WANT label $LABEL main $MAINSHA job $
 echo "ELAN_HOME=$ELAN_HOME"
 [[ "$SRC_CO" =~ ^[A-Za-z0-9_-]+$ && -d "$SMC_LEAN/$SRC_CO/.git" ]] || { echo "ABORT: no checkout $SRC_CO"; exit 2; }
 STAGE=/tmp/smclean-p1bt3c2-$J
+trap 'exit 143' TERM INT   # manager 12-09: make scancel run the EXIT cleanup
 trap 'cd /; rm -rf "$STAGE"; echo "staging dir removed: $([[ -e $STAGE ]] && echo NO || echo yes)"' EXIT
 mkdir -p "$STAGE"
 git clone -q --no-hardlinks "$SMC_LEAN/$SRC_CO" "$STAGE/clone" || { echo "ABORT: clone failed"; exit 2; }
