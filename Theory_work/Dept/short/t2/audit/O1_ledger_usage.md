@@ -404,7 +404,7 @@ Also checked, nothing found.
 - **C.4(b), C.4(d) → C.5 → C.6(a) → {C.9, FD proof}.** C.5 + C.6: md 25 lines; pdf 0.77.
 - **C.7(b) → C.8(b) → (C.5) → FD proof.** C.7 + C.8: md 26 lines; pdf 0.72.
 - **B.4 → B.5(ii).** md 6 lines; Lean already bypasses it (R1: $M_E=2\bar\kappa$ from Thm 1's event; a constant
-  change: $M_E$ is an internal proof constant, not among the frozen $j_0,C_*,c_0,C_{m sel},C_q$, and it feeds only
+  change: $M_E$ is an internal proof constant, not among the frozen $j_0,C_*,c_0,C_{\rm sel},C_q$, and it feeds only
   the existence constants $C_E,n_E$; whether that counts as a free shortening is the lead's call).
 
 **Lean-side precedents for shorter routes** (`Lean/PAPER_DELTA_thm2.md:11–18`). Listed for O2 and F2, not O1's to
