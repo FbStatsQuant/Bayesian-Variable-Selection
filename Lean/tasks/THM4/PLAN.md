@@ -56,7 +56,7 @@ Total estimated in-house code: **~4,000–4,500 LOC** (Option A) across the modu
 | 1 | `Thm4/GaussianLimit.lean` | `normalLaw = multivariateGaussian 0 Γ`, `A6:lemGauss` (Option A via `LevyConvergence`), CLT Taylor bounds (imports `Statement.lean` at integration, single `normalLaw`) | Wave 1 (Worker 1B) |
 | 1 | `Thm4/AnalyticHelpers.lean` | `A6:lemHoeff`, `Lem 9` triangle/iterates, `Part 2/Lem 10(B)` algebra, `Part 3` layer-cake, `Lem 1(a)–(b)` | Integrated (`df86f2c5`, 614 LOC) |
 | 1.5 | `Thm4/AbstractFeynmanKac.lean` | Standalone abstract finite-state FK engine (`Lem 5`, `Lem 6`, `Part 1`, `Part 2`, `Lem 8–10`, `Part 3`, designed at `WorstCaseInstance` class generality from the start) | Wave 1.5 (Astra 2A-r2) |
-| 1.5 | `Thm4/AbstractStreamCore.lean` | Standalone adaptive categorical stream machine (`(M1)–(M3)`, `Lem 1(a)–(c)`, `Lem 12` Borel measurability) | Wave 1.5 (Astra 2B-r2) |
+| 1.5 | `Thm4/AbstractStreamCore.lean` | Standalone adaptive categorical stream machine (`(M1)–(M3)`, `Lem 1(a)–(c)`, `Lem 12` Borel measurability) | Integrated (`053685bd`, 616 LOC) |
 | 1.5 | `Thm4/AbstractCltCore.lean` | Standalone SMC martingale CF CLT engine (`A6:e-Sigma`, Steps 1–5, pooled CLT, `LevyConvergence`) | Integrated (`2051ec5b`, 1,242 LOC) |
 | 2A | `Thm4/WorstCaseCore.lean` | Standalone §A.7.14 worst-case 2-state family, coalescence `(1-1/N)^T`, sharpness & `T=1` lower bound | Integrated (`224fa08c`, 1,063 LOC) |
 | 2A | `Thm4/ReversibilityCore.lean` | Standalone `Lemma 0` (backward sampler) + `Lemma 3` (reversibility) + `Lemma 4` (stationary recording) | Wave 2A (CP Opus 2E) |
