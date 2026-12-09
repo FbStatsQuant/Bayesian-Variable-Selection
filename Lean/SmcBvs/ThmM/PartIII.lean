@@ -32,7 +32,7 @@ Lemma `A3:M0`(c) and `ν ≤ 2(n - 1)` (this is `ν ≤ n` together with `n/(n-1
 `Π(S ∣ Dₙ^𝒞) → 0` (Section `A3:sec-ii` for `S ⊉ T`, eq. `A3:odds` for `S ⊋ T`) and applies `(I-4)` item 2
 (`TS.hpm_mpm_of_half`).
 
-All hypotheses are explicit binders; no `variable` blocks; the only instance binder is `[MeasurableSpace Ω]`.
+All hypotheses are explicit binders; no `variable` blocks; no probability/`Fact` instance binders (only `[MeasurableSpace Ω]` and standard algebraic `[Fintype]` on helpers).
 -/
 
 noncomputable section

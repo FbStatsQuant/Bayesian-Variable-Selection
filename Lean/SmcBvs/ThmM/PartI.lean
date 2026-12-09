@@ -413,10 +413,7 @@ theorem tendsto_spread {k : ℕ} {Ω : Type*} [MeasurableSpace Ω] (Q : Measure 
   rw [show (S.card : ℝ) * sigma2C Q * 1 * 0 * (2 / (lambdaMin (popCorrX Q) * dmC Q)) = 0 by ring] at h
   refine h.congr fun n => ?_
   unfold gN
-  have e : ((n : ℝ) + 1) * (((n : ℝ) - 1) * lambdaMin (popCorrX Q) / 2) * dmC Q
-      = ((n : ℝ) + 1) * ((n : ℝ) - 1) * (lambdaMin (popCorrX Q) * dmC Q) / 2 := by ring
-  rw [e, div_div_eq_mul_div, ← mul_div_assoc, div_mul_div_comm, div_mul_div_comm]
-  congr 1
+  simp only [div_eq_mul_inv, mul_inv, inv_inv]
   ring
 
 /-! ## 5. Step 4: eq. `A3:hellmean` and Markov on each slice -/

@@ -21,13 +21,13 @@ Branch: `lean/thm3` (seeded at `9ae4b5eb`).
 | Layer | Module | Paper section (`A3_thm3.tex`) | Key declarations |
 |---|---|---|---|
 | Statement | `ThmM/Statement.lean` | `04_main_results.tex` l.133–157, A8(a)–(b) | `prefixData`, `popMeanX`, `popMeanY`, `popCovX`, `popCovXY`, `popVarY`, `popRisk`, `popRiskInf`, `betaC`, `alphaC`, `sigma2C`, `epsC`, `S0C`, `expectedLogScore`, `gaussLinearLaw`, `IsUniqueLogScoreMax`, `dH_mis`, `FixedCandA8a`, `FixedCandA8b`; `thm_mis` (`sorry` at CP1) |
-| 0 | `ThmM/LILCore.lean` | Input `(I-6)` (~800–1500 lines) | `kronecker_lemma`, `exp_taylor_upper`, `doob_exp_maximal`, `hartman_wintner_upper_lil`, `hartman_wintner_eventually` |
+| 0 | `ThmM/LILCore.lean` | Input `(I-6)` (~800–1500 lines) | `kronecker_nonneg`, `exp_taylor_upper`, `doob_exp_maximal`, `hartman_wintner_upper_lil`, `hartman_wintner_upper_eventually` |
 | 0 | `ThmM/ScoreF1.lean` | Lemma `A3:F1` (l.203–236) & eq. `A3:rss` | `IsRegular`, `rssRaw`, `rssStd`, `rssRaw_eq_sy_sq_mul_rssStd`, `lemma_F1_o/i/ii/iii` |
-| 0 | `ThmM/PostP.lean` | Lemma `A3:P` (l.123–151) & `A3:H` (l.331–354) | `ig_mean`, `ig_var`, `post_cond_v_moments`, `post_cond_beta_sq_mean`, `lemma_H`, `post_cond_dH_sq_le` |
+| 0 | `ThmM/PostP.lean` | Lemma `A3:P` (l.123–151) & `A3:H` (l.331–354) | `ig_moment_one`, `ig_moment_two`, `ig_variance`, `lemma_H`, `postProb_slice_hellinger_le`, `betaBar_eq` |
 | 1 | `ThmM/PopM0.lean` | Lemma `A3:M0` (l.153–201) | `popCovX_posDef`, `popGamma_posDef`, `lemma_M0_a/b/c/d/e` (`IsUniqueLogScoreMax`) |
 | 2 | `ThmM/LIL.lean` | Lemma `A3:L` (l.433–457) | `lemma_L` (`Ω₁`, `P Ω₁ = 1`, `‖Z_Sᵀ u‖² ≤ 2 (V + 1) n log log n`) |
 | 2 | `ThmM/LimitsF2.lean` | Lemma `A3:F2` (l.246–295) | `Omega0`, `lemma_F2_lim`, `lemma_F2_a/b/c` |
-| 3 | `ThmM/PartII.lean` | §`A3:sec-ii` (l.297–320) | `thm_mis_part_ii` (on `Ω₀`: `Π(S ⊇ S₀^𝒞 | D_n) → 1`) |
-| 3 | `ThmM/PartI.lean` | §`A3:sec-i` (l.329–429) | `thm_mis_part_i` (on `Ω₀`, one null set for all `ε > 0`: `Π(d_H > ε | D_n) → 0`) |
-| 3 | `ThmM/PartIII.lean` | §`A3:sec-iii` (l.459–509) | `thm_mis_part_iii` (on `Ω₀ ∩ Ω₁`: `Π(S₀^𝒞 | D_n) → 1`, eventually `MPM = S₀^𝒞`, unique `HPM = S₀^𝒞`) |
+| 3 | `ThmM/PartII.lean` | §`A3:sec-ii` (l.297–320) | `thm_mis_partII` (on `Ω₀`: `Π(S ⊇ S₀^𝒞 | D_n) → 1`) |
+| 3 | `ThmM/PartI.lean` | §`A3:sec-i` (l.329–429) | `thm_mis_partI_of_partII` (on `Ω₀`, one null set for all `ε > 0`: `Π(d_H > ε | D_n) → 0`) |
+| 3 | `ThmM/PartIII.lean` | §`A3:sec-iii` (l.459–509) | `thm_mis_partIII` (on `Ω₀ ∩ Ω₁`: `Π(S₀^𝒞 | D_n) → 1`, eventually `MPM = S₀^𝒞`, unique `HPM = S₀^𝒞`) |
 | Final | `ThmM/Proof.lean` | Final assembly | `SmcBvs.thm_mis` (signature byte-identical to signed CP1 `Statement.lean`) |

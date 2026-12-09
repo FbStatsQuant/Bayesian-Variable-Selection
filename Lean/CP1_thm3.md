@@ -32,13 +32,13 @@ theorem thm_mis (k : ℕ) {Ω : Type*} [MeasurableSpace Ω] (Q : Measure ((Fin k
 Supporting declarations (all new, all in `namespace SmcBvs`, `St` = `ThmM/Statement.lean`):
 `prefixData` (l.49), `popMeanX`, `popMeanY`, `popCovX`, `popCovXY`, `popVarY`, `popRisk`, `popRiskInf` (l.55–77),
 `betaC`, `alphaC`, `sigma2C`, `epsC`, `S0C` (l.82–97), `expectedLogScore`, `gaussLinearLaw`, `IsUniqueLogScoreMax`
-(l.102–131), `dH_mis` (l.137), `FixedCandA8a` (l.147), `FixedCandA8b` (l.171), `thm_mis` (l.183).
+(l.102–131), `dH_mis` (l.137), `FixedCandA8a` (l.147), `FixedCandA8b` (l.171), `thm_mis` (CP1 stub at `Statement.lean:183`; moved verbatim to `ThmM/Proof.lean:34` once proved).
 
 Reused (unchanged) from the verified baseline: `Data`, `Exceptional` (`Model/Data.lean:23,52`); `postProb`,
 `DrawEvent`, `fittedMean`, `sigma2Orig` (`Posterior/Basic.lean:40,49,57,60`); `phi`, `hellinger`
 (`Hellinger/Basic.lean:19,22`); `postModel`, `mpm`, `IsHPM` (`ThmS/Statement.lean:84,90,95`).
 
-Wired into `Lean/scripts/check.sh` `MAINS` (`"SmcBvs.thm_mis"`) and `Lean/SmcBvs.lean` (`import SmcBvs.ThmM.Statement`, later `ThmM.Proof`).
+Wired into `Lean/scripts/check.sh` `MAINS` (`"SmcBvs.thm_mis"`) and `Lean/SmcBvs.lean` (`import SmcBvs.ThmM.Statement`, `SmcBvs.ThmM.Proof`, and supporting `ThmM.*` modules).
 
 ## 1. Clause-by-clause fidelity map
 
@@ -172,7 +172,7 @@ Then `P_prob` holds, `Z_meas` holds (evaluations are measurable), `Z_indep` is M
    inclusion `(ii)` (`Π(S ⊇ ∅ ∣ D_n) = 1` on every data set with a defined posterior) is automatic, whereas conclusion
    `(iii)` (`Π(∅ ∣ D_n) → 1`, `MPM = ∅`, and `∅` is the unique HPM eventually, almost surely) is substantive.
 
-Neither witness makes a hypothesis contradictory or a conclusion trivially true: `postProb` is a genuine probability
+Neither witness makes a hypothesis contradictory, nor renders the theorem vacuous as a whole (at `S₀^𝒞 = ∅`, inclusion `(ii)` is automatic while `(0)`, `(i)`, and exact selection `(iii)` are substantive): `postProb` is a genuine probability
 on non-exceptional data sets (`postNum_univ_pos_lt_top`, `Posterior/ClosedForm.lean`), and `hellinger` takes values
 in `[0, 1]`.
 
