@@ -268,7 +268,7 @@ local. No dossier has been written; one Fable can prepare dossiers for P2-A-C on
   serve with the same $(2C_d+4)$.
 
 ## 11. Lean
-There is no Lean for Cor 2G. The handoff note in CP-B will give: the skeleton of the shortened proof (the graph of
+*(Updated 2026-12-09: at CP-A there was no Lean for Cor 2G; Cor 2G formalisation is now active in the Lean Department on branch `lean/cor2g`, using `LEAN_HANDOFF.md`.)* The handoff note in CP-B will give: the skeleton of the shortened proof (the graph of
 §2 with the new labels); the lemmas used from Theorem 1, Theorem 2 and §A.1 with their lettered items (the list
 sent to the manager; 16 outside labels, 57 uses); the deterministic items (D1)-(D11) with their proofs; the
 threshold tables; the constants script; and which steps are reusable from the Thm 1 and Thm 2 Lean trees (the

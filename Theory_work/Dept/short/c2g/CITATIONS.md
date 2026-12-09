@@ -112,3 +112,18 @@ Existing entry `Odlyzko1988` (refs.bib line 881): author "Odlyzko, Andrew M.", t
 | `Odlyzko1988` entry | title, journal, volume, issue, pages, year, DOI correct | high |
 | Odlyzko theorem as quoted in the tex | matches the published statement (via Irmatov's restatement) | medium-high |
 | `DLMF` bib entry | provided above (not added to refs.bib) | n/a |
+
+## 5. Follow-up verification (2026-12-09): `CITATIONS_P2E.md`
+
+Full record in `Theory_work/Dept/short/c2g/CITATIONS_P2E.md`:
+- **Odlyzko (1988), original paper (author's copy):** read on page images of `random.vectors.pdf` (author's UMN page).
+  The theorem is unnumbered ("Theorem.", displays (1.1)–(1.3)); our (L2) step (2) follows from (1.1)+(1.2) on the range
+  (1.3) after relabelling $(p,n)\to(n,p)$, uniformly in $n$. Cite as `\citep[main theorem, (1.1)--(1.3)]{Odlyzko1988}`
+  (not "Theorem 1.1", which is Irmatov's numbering). The stale comment in `refs.bib` l.858 ("title supplied from memory")
+  can be removed. Printed journal pagination/label in JCTA remains unverified (Elsevier 403).
+- **Fourier facts on $\mathbb R^2$ (P2-E):** Folland (1999), Stein–Weiss and Bhattacharya–Rao are lending-only and were
+  not opened. Verified directly from the author's PDF of **Teschl (2014)** (*Mathematical Methods in Quantum Mechanics*,
+  2nd ed., AMS GSM 157, DOI `10.1090/gsm/157`): eq. (7.3) (p. 187), Theorem 7.4 (p. 189), Theorem 7.5 (Plancherel, p. 190),
+  Lemma 7.6 ($L^1\cap L^2$ integral representation, p. 190), and Lemma 7.7 (Riemann–Lebesgue, p. 191). Using
+  $p_n\in L^1\cap L^2(\mathbb R^2)$ from (2a), all three P2-E steps follow from these verified numbered results without
+  relying on Teschl's remark on p. 191 or unverified Folland numbers. BibTeX entry `Teschl2014` is in `CITATIONS_P2E.md`.

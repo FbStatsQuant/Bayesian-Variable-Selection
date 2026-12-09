@@ -175,3 +175,8 @@ Labels kept: `A4:rems`, `A4:bridge`, `A4:lemSZ`, `A4:lemSZK`, `A4:propBridge`, `
    claimed nowhere in the paper, although `b1/COR2G.md` registers (SZ-P). The paper's fourth-moment conclusions
    (B2:180-182) keep their direct proof in this unit (fourth-moment variant, under remark 4).
 6. $C_1^{\rm ref}$ (not $C_1$) for Theorem 1's constant in `A4:lemSZ` (lead's notation order).
+
+## 8. Addendum (2026-12-09): Odlyzko (1988) verified in author's copy
+- Line 72–75, (L2) step (2): `\citep{Odlyzko1988}` updated to `\citep[main theorem, (1.1)--(1.3)]{Odlyzko1988}`, and
+  "uniformly in $n$" added to reflect the uniformity clause (1.3) in Odlyzko's unnumbered Theorem (`CITATIONS_P2E.md`
+  Part B). No mathematical change; constants and proof unchanged.
