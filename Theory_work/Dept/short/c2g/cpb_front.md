@@ -150,8 +150,10 @@ Part II), including the in-house proofs of (A4.2) and of Hoeffding, which are th
 and both threshold lists as "condition → used at"; the constants script; a staging by cost; and the orchestrator's
 answers to its eleven open points (§8). Labels are unchanged, so its line references to the frozen files and the
 labels of the new units both apply. Points for the Lean Dept that came after the note: Theorem 1's constants enter
-Cor 2G as symbols only (HQ's ruling on Theorem 1's numerical baseline does not touch it); T2 keeps its Part C
-lemmas separate and on explicit hypotheses, which helps reuse.
+Cor 2G as symbols only (HQ's ruling on Theorem 1's numerical baseline does not touch it); Theorem 2's Part C
+lemmas stay as signed in the paper (on Theorem 2's good event; two of them are inlined by T2), so reuse of the
+`ThmS/FD` declarations for Cor 2G's (U2), (U3), (3.1), Lemma 3.5 is by copy or generalisation on the Lean side
+(correction sent to the Lean Dept at 23:35 CST).
 **Assessment passed to the manager for HQ at 23:10 CST:** statements, the deterministic layer and the assembly on
 abstract events are realistic in one night; the non-Gaussian probability core (Lemmas B, E3, SC, the two
 fractional-moment steps) and Part II's measure theory (kernel, densities, Fourier) look multi-day.
@@ -159,9 +161,9 @@ fractional-moment steps) and Part II's measure theory (kernel, densities, Fourie
 ## 8. Open items and what was not done
 
 - The two optional merges of CP-A (M1 in HQ's conservative form; the single error sequence in §3) were not done.
-- The citation of Theorem 2's Part C lemmas in §3.4: HQ rejected it; a later relay says T2 is willing and keeps
-  those lemmas on explicit hypotheses. If HQ allows it, it is a follow-up patch of about −45 lines once T2's
-  labels are fixed, with its own non-author Fable check. Asked of the manager; no answer yet.
+- The citation of Theorem 2's Part C lemmas in §3.4: rejected by HQ, confirmed by the manager at 23:35 CST. §3.4
+  stays in place. The shared-core idea (P2-A of CP-A §9, about −45 lines here from §3.4 alone) is with the owner
+  as an option.
 - Priority 2 (new routes): nothing scouted; the options are listed in `CP_A.md` §9. For the owner: `A4:lemSZ` and
   `A4:lemSZK` might merge if Theorem 1's size clause transfers under (K) (HQ's note).
 - LATER list (other results; not acted on): `A6_thm4.tex` 460-468 re-proves Hoeffding's lemma (cite (4.16));

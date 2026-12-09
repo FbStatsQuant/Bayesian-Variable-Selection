@@ -22,7 +22,7 @@ place of `\lVert..\rVert`, `\operatorname{Var}` etc. The printed text is the sam
 | 202–208 Nets | 27–31 | W | same three facts and justifications, tighter |
 | 210 §1.2 heading | 33 | – | same |
 | 212–222 Whitened blocks | 35–41 | W | same definitions ($u_{\mathsf D}$, $u_{\mathsf D\mid\mathsf A}$, stacked block of dimension $\abs{\mathsf D}$) |
-| 224–240 Lemma E3 statement | 43–59 | W | verbatim, incl. $\delta_n(q,t)=51L^2\sqrt{\{q\log(9p)+t+3\}/n}$, $\delta\le\frac18$; the parenthetical pointer at 238 is dropped (it pointed to the wrong place: the events are defined at `A0d:75–96`; "the events … of Lemma B-des" is right after T1's planned merge of `prop:B-conc` into `lem:B-des`) |
+| 224–240 Lemma E3 statement | 43–59 | W, X | (ii) now ends "…$\subseteq\mathcal E^+_{\rm des}(q)$ when $s_0\le q$" (Astra; the old P1:237–238 attached "if $s_0\le q$" to $\mathcal E_0$ only); otherwise verbatim, incl. $\delta_n(q,t)=51L^2\sqrt{\{q\log(9p)+t+3\}/n}$, $\delta\le\frac18$; the parenthetical pointer at 238 is dropped (it pointed to the wrong place: the events are defined at `A0d:75–96`; "the events … of Lemma B-des" is right after T1's planned merge of `prop:B-conc` into `lem:B-des`) |
 | 241–251 E3, probability | 60–67 | W | same computation; the exponent $q\log(9p)+t+3$ is named $\mathsf y$ (local; not $x_q$, which would collide with $x_d$ of §2.3) |
 | 253–255 E3 (i) | 68–69 | W | same |
 | 257–262 E3 (ii) | 70–75 | W | same three derivations ($\operatorname{sd}=\sqrt V$ written) |
@@ -38,7 +38,7 @@ place of `\lVert..\rVert`, `\operatorname{Var}` etc. The printed text is the sam
 | 339–350 proof of (b), main step | 139–148 | X, W | same; "$\lambda\in(0,1)$ as $\varkappa(R_0)\ge\varkappa\ge1$" (G6). The Chernoff inequality at $\lambda_{\rm LM}$ is a labelled display **(LM)**, `\label{A4:eqLM}`, carrying the clause "(valid for every real $d,x>0$)" (the arithmetic never used integrality), proved in 2 lines. Rule 3.7: unit `c2g_s2` proves the Gamma upper tail "by the Chernoff arithmetic of the proof of Lemma SC(b) at $d=2\nu$" and can cite `\eqref{A4:eqLM}`. The provenance pointer to `lem:B-aux-chi`(a) is dropped |
 | 362 §1.4 heading | 151 | – | same |
 | 364–371 Lemma PR statement | 153–160 | – | verbatim |
-| 372–389 proof of PR | 161–174 | W | same steps and constants |
+| 372–389 proof of PR | 161–175 | W, X | same steps and constants; last clause (Astra): at $\mathsf A=\emptyset$, $\rho=\mathsf s=\mathsf W_{\mathsf D}-\sqrt n\,\bar u_{\mathsf D}\bar\varepsilon$ and $\norm{\bar u_{\mathsf D}}\le\delta$ give the coefficient $\delta$ of the second display (old P1:379, 384, 388: same facts, left implicit) |
 | 390 comment after PR | – | T | cut (rule) |
 
 ## 2. Named constants and numeric factors (all identical to the old text)
@@ -76,7 +76,10 @@ No constant changed, added or removed.
    $\mathsf x$" → "independent" (line 17), "whitened population residual" → "population residual" (line 39; the
    formula shows the whitening $\Sigma_{J\cdot\mathsf A}^{-1/2}$), "for nonempty sets of at most $q$" → "on sets of $1$
    to $q$" (line 79).
-1. **`build.sh unit` still fails on this Windows host** (re-run after the fixes, exit 1): "File `c2g_macros.tex' not
+0b. **Astra fixes (`REVIEW_ASTRA.md`, "would improve" 1):** E3(ii) line 57, "when $s_0\le q$" on the inclusion;
+   PR proof lines 173–174, why the second display has $\delta$. The orchestrator's clause at line 36 ("nonsingular
+   for every $\mathsf D\subseteq\Cc$", 23:18) is kept.
+1. **`build.sh unit` still fails on this Windows host** (re-run after the Astra fixes too, exit 1): "File `c2g_macros.tex' not
    found". `TEXINPUTS` receives the MSYS path `/c/Users/...` from `pwd`, which MiKTeX cannot read. I did not edit
    `build.sh`. I ran the same steps by hand with Windows paths (`pwd -W`), two pdflatex passes: **tex errors 0, 0
    undefined control sequences, no overfull boxes, 3 pages** (page 3 holds 37 of ≈58 text lines, so ≈2.6 pp of
@@ -91,5 +94,6 @@ No constant changed, added or removed.
 ## 5. Line and size counts (`tex/count.py`)
 
 Old P1:173–390: 218 lines, 1,680 words, 17,964 characters (≈3.6 pp).
-New `c2g_s1.tex` (final, after the check fixes): 174 lines, 1,276 words, **14,368 characters (ratio 0.80; budget
-14,371)**, ≈2.6 pp (3 pages in the unit build). Line numbers in §1–§2 above are final (the fixes changed no line count).
+New `c2g_s1.tex` (final, after the Fable-check and Astra fixes): 175 lines, 1,299 words, **14,578 characters (ratio
+0.81; raised cap 14,600)**, ≈2.6 pp (3 pages in the unit build; tex errors 0, 0 undefined control sequences, 0
+overfull). Line numbers in §1–§2 above are final; only the PR proof gained a line (161–175).

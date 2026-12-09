@@ -239,3 +239,16 @@ Part I and the correspondence table; the second Fable checks Part II and the rem
 - All seven units written with notes; full build 22 pages (31 before), 0 tex errors. Reviews running: third Fable
   (Part I) → `CHECK_F3_part1.md`; second Fable (Part II, remark unit) → `CHECK_F2_part2.md`; Astra →
   `REVIEW_ASTRA.md`. Controller → `CONTROL.md`. Sonnet → `LEDGER_AFTER.md`.
+- 23:35 CST. REVIEWS IN: third Fable signs Part I at eab8942d (no blocking issue; nine wording edits re-checked);
+  second Fable signs Part II and the remark unit (`CHECK_F2_part2.md`: no blocking issue; S1-S5 wording); Astra:
+  all seven units correct and the same proof, five must-fix wordings (`REVIEW_ASTRA.md`). Fixes: p2a (Lemma Meas
+  draw notation; transfer (ii) uses of `lem:B-post`) and rem (density of T; uniform signs; υ_n(N/2) written out;
+  2^j reason) and s1 (E3(ii) "when s_0 ≤ q"; PR coefficient) are with their writers; p2b's writer stalled and was
+  cancelled, the orchestrator applied the p2b fixes (M_f := ‖f‖_∞; Σ_ξ as a matrix; Step 4 on {|T_n| ≤ R}; Lemma
+  Kernel's proof uses only the design part; reason restored in (2b)), recorded in `tex/notes/c2g_p2b_corr.md`.
+  After the last edits: re-check of the changed passages by the non-author Fables (F3: s1; F2: p2a, p2b, rem).
+- Manager 23:35: HQ's rejection of request 4 STANDS; T2 writes its Part C lemmas as signed and inlines two of
+  them. Correction sent to the Lean Dept (no paper-side change will make them directly applicable to Cor 2G).
+- Coordination item from F2 (S6): Cor 2G now cites `lem:B-score`(d) and (h) (not (f), (g)); the T1 orchestrator
+  has the corrected list (sent directly 23:15); to be repeated to the manager in CP-B.
+- CP-B document: `cpb_front.md` + `mk_cpb.py` → `COR2G_SHORT.md` (ledger and review sections filled at the end).

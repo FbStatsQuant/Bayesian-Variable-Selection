@@ -30,7 +30,7 @@ $a_n\ge a_0:=(1+C_0^2/4)^{-1/2}$. Neither the level probabilities nor the number
 \emph{Proof of (d).} Assume (FJ) (Section~\ref{sec:asm-gen}), so $x_{\Cc}=m_n+\Sigma_n^{1/2}z$ and $U=\tres$; let $f$ be the density
 of $U$, $M_f:=\norm f_\infty$, $[-c_U,c_U]$ contain its support, and $\Sigma_\xi:=\operatorname{Var}\big((U,U^2)^\top\big)$ (a $2\times2$ matrix).
 
-\emph{Step 1.} The proof of Lemma~\ref{A4:lemKernel} with $k=0$, $H_W=\one$, $O=\one/\sqrt n$, $r=1$, $d=n-1$ ($Z$ is independent of $U$) gives
+\emph{Step 1.} The proof of Lemma~\ref{A4:lemKernel} uses only the design part of (FG) and the independence of $Z$ and $(W,U)$; so with $k=0$, $H_W=\one$, $O=\one/\sqrt n$, $r=1$, $d=n-1$ ($Z$ is independent of $U$) it gives
 $t=T_n:=n^{-1/2}\sum_iU_i$ and, with $V_n:=n^{-1/2}\sum_i(U_i^2-1)$, $v=(\sqrt n\,V_n+1-T_n^2)/\sqrt{2(n-1)}$. The map
 $(T_n,V_n)\mapsto(t,v)$ is a bijection of $\R^2$ with Jacobian determinant $\sqrt{n/(2(n-1))}\ge1/\sqrt2$, so the density of $(t,v)$
 is at most $\sqrt2$ times the supremum of that of $(T_n,V_n)$.
@@ -43,7 +43,7 @@ $(\sum_iU_i,\sum_iU_i^2)=(\sqrt3x,\ x^2+r^2)=:(\mathsf s,\mathsf q)$, the volume
 $d\mathsf s\,d\mathsf q=2\sqrt3\,r\,dx\,dr$. So $\P\{(\mathsf s,\mathsf q)\in E\}\le M_f^3\cdot2\pi\cdot\abs E/(2\sqrt3)$ for Borel $E$:
 $\xi_1+\xi_2+\xi_3$, a shift of $(\mathsf s,\mathsf q)$, has a density bounded by $M_3:=\pi M_f^3/\sqrt3$.
 \emph{(2b) $I_6:=\int\abs\phi^6\le(2\pi)^2M_3$.} For independent copies $Y,Y'$ of $\xi_1+\xi_2+\xi_3$, $Y-Y'$ has characteristic
-function $\abs\phi^6\ge0$ and a density $h\le M_3$. For $\epsilon>0$, by Fubini and the Gaussian integral,
+function $\abs\phi^6\ge0$ and a density $h\le M_3$ (a density bounded by $M_3$ convolved with a probability law). For $\epsilon>0$, by Fubini and the Gaussian integral,
 $\int e^{-\epsilon\norm z^2/2}\abs{\phi(z)}^6dz=\E\int e^{\mathrm iz\cdot(Y-Y')-\epsilon\norm z^2/2}dz=(2\pi)^2\E\,k_\epsilon(Y-Y')
 =(2\pi)^2\!\int k_\epsilon h\le(2\pi)^2M_3$; let $\epsilon\downarrow0$ (monotone convergence).
 \emph{(2c) $\rho_\delta:=\sup_{\norm z\ge\delta}\abs{\phi(z)}<1$ for every $\delta>0$.} $\norm\xi\le c_\xi:=c_U+c_U^2+1$, so

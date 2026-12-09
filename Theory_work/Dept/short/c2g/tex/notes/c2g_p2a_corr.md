@@ -1,4 +1,4 @@
-# c2g_p2a — correspondence notes (version 3: citation wording of the citation desk, controller fixes)
+# c2g_p2a — correspondence notes (version 4: citation desk wording, controller fixes, Astra review fixes)
 
 Unit: `tex/c2g_p2a.tex`, Part II, from the transfer lemma through Step 5 of the family proposition. Writer: W1-D Opus 5.5
 (effort high).
@@ -22,14 +22,14 @@ Kinds of change:
 | K22 heading | 6 | 2 | — | Label `A4:part2` kept. |
 | K22 setup | 8-20 | 4-11 | W | Units, $U$, $G_n$, $H_n$ and (K) form one paragraph; the three `\paragraph` headings are dropped. (K) keeps label `A4:K`. $\gamma\to\chi$ (W2 rule 2). Content unchanged. |
 | K22 Lemma Ref | 22-34 | 13-23 | W | Statement verbatim. Proof: the same item list, written as one sentence. |
-| K23 Lemma Meas | 36-79 | 25-46 | D, B, X | Statement: stray "$c$" deleted (N2); failure set named $\mathsf F$, stated as a Borel set of values of $H_n$ on which $\Psi_i:=1$. Proof: N2's four sentences; the re-explanation of the method on the retained columns is cut (it is Section 2's definition, `sec:set-post`). Markers closed: `[P1] thm:T01i` → Section 2 + `lem:B-score`(a),(h); `L-SCALE` → `sec:set-dens` + `lem:B-scale`(f). Response-scale notation follows `lem:B-score`(h). |
+| K23 Lemma Meas | 36-79 | 25-48 | D, B, X | Statement: stray "$c$" deleted (N2); failure set named $\mathsf F$, stated as a Borel set of values of $H_n$ on which $\Psi_i:=1$. Proof: N2's four sentences; the re-explanation of the method on the retained columns is cut (it is Section 2's definition, `sec:set-post`). Markers closed: `[P1] thm:T01i` → Section 2 + `lem:B-score`(a),(h); `L-SCALE` → `sec:set-dens` + `lem:B-scale`(f). **Astra finding 1:** the draw is named $(\vartheta_S,v_{\rm draw})$, with $b_{{\rm draw},j}:=\vartheta_j/\hat s_j$ on $S$ and $0$ elsewhere, and the fitted law has mean $\bar y+(x-\bar x)^\top b_{\rm draw}$ and variance $v_{\rm draw}$. This is as in old P2:68-70, and keeps the draw apart from the projection parameters $(\alpha,\beta,\sigma)$ and from Step 1's $t,v$. The centred cross-products come from the first row (the means) together with the other blocks of $H_n$ (the raw cross-products), as in old P2:49-50. |
 | K24 Prop Transfer, statement | 81-94 | 48-61 | W | Verbatim except $\eta<\gamma\to\chi'<\chi$, $c_H=\chi'c_H^{\rm ref}$, $\varepsilon'=(\varepsilon/2C_K)^{1/\chi}$. |
 | K24 Prop Transfer, proof (i) | 96-100 | 63-66 | W | Same argument. The inclusion $\{\Psi_1>n^{-c_HM}\}\subseteq B_n$ is justified by "$\chi'<1$". |
-| K24 Prop Transfer, proof (ii) | 102-108 | 67-72 | X | **Gap fix (W2 rule 11; N2 Block 1).** (K) is applied to $E_i=\mathsf F\cup\{\Psi_i>K_{\varepsilon'}r_n\}$. The undefined $n^{(a)}_{\varepsilon'},n^{(b)}_{\varepsilon'}$ are replaced by Theorem 2's indices $\max\{n_{C_q+1},n'_{\varepsilon'}\}$ and $\max\{n_{C_q+1},n_\beta,n'_{\varepsilon'}\}$. The closing uses of `lem:B-post` are condensed to one sentence: (d) for the PIPs on $J_n$, (a) for the PIP bound, and (b) off $E_3$ with $K_{\varepsilon'}r_n<\tfrac12$. "No expectation rate is claimed" is cut. |
+| K24 Prop Transfer, proof (ii) | 102-108 | 69-75 | X, W | **Gap fix (W2 rule 11; N2 Block 1).** (K) is applied to $E_i=\mathsf F\cup\{\Psi_i>K_{\varepsilon'}r_n\}$. The undefined $n^{(a)}_{\varepsilon'},n^{(b)}_{\varepsilon'}$ are replaced by Theorem 2's indices $\max\{n_{C_q+1},n'_{\varepsilon'}\}$ and $\max\{n_{C_q+1},n_\beta,n'_{\varepsilon'}\}$. **Astra improvement 2:** the three uses of `lem:B-post` now have one clause each. (d) gives $\max_{j\in J_n}(1-\PIP_j)\le1-\Pi(S\supseteq J_n\mid\DnC)$ off $E_2$; (a) is the PIP bound on every data set off $\mathsf F$; (b) gives $\HPM=\MPM=\SzC$ off $E_3$ once $K_{\varepsilon'}r_n<\tfrac12$ (as in old P2:105-108). "No expectation rate is claimed" is cut. |
 | (cut) | 111 | — | T | "The size tail is inherited". |
 | K25 (FG) | 114-129 | 76-89 | T, W | Provenance sentence 116 cut; line 128 is folded into the item name "Projection residual". Definition otherwise verbatim. Label `A4:fam` kept. |
 | K25 Prop Family | 131-136 | 91-96 | W | Verbatim, $\gamma\to\chi$. |
-| K25 roadmap | 138-139 | 98-99 | X, W | Adds that the $\chi$ of the statement is the exponent of (K) found here. The pointers `\S\ref{A4:fgfam}` and `\S\ref{A4:fj}` pointed to paragraph labels and printed the same number. They are replaced by "(b), (c) and (d) are proved after Step 5" (controller). |
+| K25 roadmap | 138-139 | 100-101 | X, W | Adds that the $\chi$ of the statement is the exponent of (K) found here. The pointers `\S\ref{A4:fgfam}` and `\S\ref{A4:fj}` pointed to paragraph labels and printed the same number. They are replaced by "(b)--(d) are proved after Step 5" (controller). |
 | K26 Step 1 | 141-152 | 101-109 | W | Same content, tightened. Label `A4:step1`. |
 | K26 Lemma Kernel | 154-177 | 111-126 | W | Statement verbatim except "No condition on $p/n$ is used" (cut). Householder in one sentence: $R_\tau$ is the Householder reflection with $R_\tau\tau=\sqrt\ell e_1$ ($I$ if $\tau=\sqrt\ell e_1$), measurable in $\tau$. $\gamma_{n\times m}\to\mathsf N_{n\times m}$. |
 | K26 (A4.1) | 179-185 | 128-137 | W | Same display (label `A4:comp`), split in two rows; the old 51pt overfull box is gone. |
@@ -85,6 +85,6 @@ Kinds of change:
 | | Lines | Words | Characters | Pages |
 |---|---|---|---|---|
 | Old, P2 6-322 | 317 | 2,397 | 22,476 | 6 (built alone with the same preamble) |
-| New, `c2g_p2a.tex` (`count.py`) | 236 | 1,598 | 16,182 | 4 (5 for version 1) |
+| New, `c2g_p2a.tex` (`count.py`) | 238 | 1,627 | 16,428 | 4 (5 for version 1) |
 
-Ratio 0.72, exactly at the budget of 16,182 characters. The unit build has tex errors: 0 and 0 overfull boxes.
+Ratio 0.73. The orchestrator allowed about 16,400 characters for the Astra fixes; the unit is 16,428. The unit build has tex errors: 0 and 0 overfull boxes.

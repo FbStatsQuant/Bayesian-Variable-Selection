@@ -95,3 +95,7 @@ text (8,050 characters, ratio 0.87; the 0.84 budget was not reached) plus these 
    (step (3) of Lemma `A4:lemTail` with $r=1$), and the first bound covers $\{|T_n|>R\}$"); the factor 4 and
    $c_t^{\rm FJ}$ are unchanged.
 These edits are checked by the second Fable (`CHECK_F2_part2.md`), which wrote none of the unit.
+4. After the second Fable's check (`CHECK_F2_part2.md`, S5 and a minor item), 23:32 CST: (FJ) Step 1 now says "The
+   proof of Lemma `A4:lemKernel` uses only the design part of (FG) and the independence of $Z$ and $(W,U)$; so with
+   $k=0$, ... it gives" ((FJ) is not an instance of (FG)); in (2b) the reason "(a density bounded by $M_3$
+   convolved with a probability law)" is restored from P2:381.
