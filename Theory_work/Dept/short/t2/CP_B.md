@@ -76,7 +76,7 @@ Not done, by HQ's rulings: every numerical value is kept ($c_1=1/576$, $c_2=10^{
 | `THM2_SHORT.md` §3, Plan, Parts A–B | F4, a Fable who wrote none of it | v1: pass with fixes; **v1.1: PASS** |
 | `THM2_SHORT.md` Parts C–D, constants and onsets end to end | F5, a Fable who wrote none of it | v1: pass with fixes; **v1.1: PASS**; the $n_0$ list is the signed one or exactly equivalent, condition by condition |
 | whole short proof (v1) | Astra | **sound with fixes**: 0 false or unproved steps; 2 major and 9 minor wording points, all applied in v1.1 |
-| correspondence table | its author by script (every "kept verbatim" row word for word; all 147 Lean name and line pairs) | consistent; **not yet read by a Fable**; HQ and Astra check it at CP-B |
+| correspondence table | its author by script; **F7, an independent non-author Fable** (`check/CORRESPONDENCE_CHECK.md`) | **PASS WITH FIXES** (0 RULE, 0 WRONG, 2 GAP, 10 MINOR; all fixes to the table, none to `THM2_SHORT.md`; all 12 findings F1–F12 applied in `CORRESPONDENCE.md`, F6 confirmed by lead as bookkeeping within the rule) |
 | §A.1 cut | full build; grep for every removed label | 0 undefined references; no reader of a removed label is left |
 | tex port against v1.1 | lead, by script: every formula, in order | **identical** (apart from two typesetting changes and the pointer sentences of the tool move) |
 | tex port, prose and cross-references | F6, a fresh Fable | **PASS WITH FIXES** (`check/PORT_CHECK.md`): no sentence missing or changed in meaning, every cross-reference and item letter right, all lemma hypotheses identical; 7 minor findings, none of content; the 5 that asked for an edit are applied in `a601de04` |
@@ -85,7 +85,7 @@ Not done: the Neon controller pass (dropped for time; the checks above cover its
 
 ## 6. Correspondence, old ↔ new
 
-113 rows: kept verbatim 48, kept and compressed 36, inlined 13, moved 6, cut as tangent 9, proved by citation 1. Each row gives the line ranges in both texts, the Lean declaration, and what changed. Events: none changed. Thresholds: none changed (four exact rewordings, for example $\rho_n\le1$ written as $8(M+1)\le N\varphi_0^2$). Constants: none changed. Line numbers are those of v1.1.
+113 rows: kept verbatim 47, kept and compressed 40, inlined 8, moved 8, cut as tangent 9, proved by citation 1 (counts updated per F7's check). Each row gives the line ranges in both texts, the Lean declaration, and what changed. Events: none changed. Thresholds: none changed (three exact rewordings, for example $\rho_n\le1$ written as $8(M+1)\le N\varphi_0^2$; #7 same threshold $n\ge3$, re-derived arithmetic). Frozen constants: none changed (intermediate $e^{\rho_n}$, $+\rho_n$ read $e$, $+1$, same threshold $\rho_n\le1$ applied earlier). Line numbers are those of v1.1.
 
 ## 7. §A.1
 
@@ -110,4 +110,4 @@ Not done: the Neon controller pass (dropped for time; the checks above cover its
 
 ## 10. Open
 
-1. D5 (T1). 2. The anchor `def:B-msharp` (T1's port). 3. A Fable read of the correspondence table, if HQ wants one beyond its own check.
+1. D5 (T1). 2. ~~The anchor `def:B-msharp`~~ (closed by T1's port `c1ee9f97`). 3. ~~A Fable read of the correspondence table~~ (closed: F7 PASS WITH FIXES, all 12 table fixes applied). **CP-B SIGNED and MERGED to `main` (`219e5d0a`).** L-M5 pointer erratum applied (`e543146d`).

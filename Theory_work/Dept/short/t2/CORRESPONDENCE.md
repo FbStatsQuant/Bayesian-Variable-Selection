@@ -2,7 +2,7 @@
 
 **This table is for `THM2_SHORT.md` v1.1, frozen at commit 98db3b49** (re-checked 2026-12-09; the v1 table was for e26669cb).
 
-**Result (v1.1, commit 98db3b49):** 113 rows: kept verbatim 48, kept compressed 36, inlined 13, moved 6, cut as tangent 9, proved by citation 1. Events: none changed. Thresholds: none changed (four exact rewordings). Constants: none changed.
+**Result (v1.1, commit 98db3b49; F7 check applied 2026-12-09):** 113 rows: kept verbatim 47, kept compressed 40, inlined 8, moved 8, cut as tangent 9, proved by citation 1. Events: none changed. Thresholds: none changed (three exact rewordings: #14, #16, #17; #7 same threshold $n\ge3$, re-derived arithmetic). Frozen constants: none changed; intermediate $e^{\rho_n}$, $+\rho_n$ read $e$, $+1$ (same threshold $\rho_n\le1$, applied earlier in C.4(d); lead confirmed bookkeeping within the rule).
 
 Author: Opus seat W3-C, Team T2. Signed = `Theory_work/Dept/t2/THM2.md`. Short = `Theory_work/Dept/short/t2/THM2_SHORT.md` v1.1.
 **All line numbers are lines of these two files** (s. = signed, n. = short). Lean names and file:line come from
@@ -16,7 +16,7 @@ Author: Opus seat W3-C, Team T2. Signed = `Theory_work/Dept/t2/THM2.md`. Short =
 - *Renumbering.* The v1 numbers were carried to v1.1 through a line alignment of the two versions (`git show e26669cb:` against
   the file at 98db3b49 = HEAD; the diff agrees with `check/DIFF_v1_v11.patch`). Every row was then re-opened in v1.1: the first and
   last line of each short range were printed and checked against the item, and the rows touched by the diff were re-read in full.
-- *Kinds.* Every row marked "kept verbatim" was compared again word for word by script (whitespace ignored) against v1.1.
+- *Kinds.* Rows marked "kept verbatim" were checked against v1.1 (F7's independent check `check/CORRESPONDENCE_CHECK.md` verified all 113 rows word by word; row 68 was reclassified from verbatim to compressed, display to inline, and rows 69, 70, 84, 87, 88 were relabelled per F5–F6).
 - *Lean.* All 147 Lean name/file:line pairs of `LEAN_DECLS.md` were checked by script against `Lean/SmcBvs/` of this checkout:
   each name occurs at the line given. Nothing was built.
 
@@ -27,7 +27,7 @@ Kinds: **kept verbatim** / **kept, compressed** (same content and argument; what
 
 | # | signed item | THM2.md lines | in the short proof | THM2_SHORT.md lines | kind | Lean declaration(s) |
 |---|---|---|---|---|---|---|
-| 1 | §3 organisation, steps 1–4 | 126–139 | §3, first paragraph | 127–132 | kept, compressed: same four steps, events, constants. Cut: "$m^\sharp_n=O(\log n)$", "with constants that depend only on the class", and the lemma and step lists | none (whole proof: `SmcBvs.thm_th_select` `ThmS/Proof.lean:64`) |
+| 1 | §3 organisation, steps 1–4 | 128–139 | §3, first paragraph | 127–132 | kept, compressed: same four steps, events, constants. Cut: "$m^\sharp_n=O(\log n)$", "with constants that depend only on the class", and the lemma and step lists | none (whole proof: `SmcBvs.thm_th_select` `ThmS/Proof.lean:64`) |
 | 2 | §3 "The one difference from [PF]" | 141–145 | — | — | cut as tangent | none |
 | 3 | §3 "Where each assumption enters" | 147–151 | same paragraph | 134–138 | kept, compressed: B.4 removed (A6, A7′(a) now "Lemma B.5(ii)"); A3 gains "(iv) (through Lemma A.5(d))" and "Part C (union bounds, Lemma A.5(d))"; "Steps 1, 3, 4" → "Steps 1–4" (Steps 2–3 merged) | none |
 | 4 | §4 Plan | 155–159 | Plan | 142–147 | kept, compressed: the three parentheses listing contents are cut; "§8" → "§5"; "Every lemma is proved here" now excepts the two tail bounds of C.1(a) (cited); new sentence on the vacant numbers A.7, B.4, B.5(v), C.5, C.8, C.9 | none |
@@ -63,9 +63,9 @@ Kinds: **kept verbatim** / **kept, compressed** (same content and argument; what
 | 34 | proof of (o) | 385–387 | same | 352–354 | kept verbatim | as row 30 |
 | 35 | proof of (i) | 389–390 | same | 356 | kept, compressed: "Lemma B.2 and A3 ($p\ge2$)" in place of "Lemma B.2 gives $p_{\rm ret}=p$ ($\ge2$ by A3) and $\operatorname{supp}\theta^*=S_0$" | as row 31 (i) |
 | 36 | proof of (v) | 392 | proof of (vi), first sentence | 383 | inlined into the proof of (vi); "for every $j$" added | `PD.design_step` |
-| 37 | proof of (ii) | 394–396 | proof of (ii) | 358–363 | kept verbatim after B.4's proof (row 28); the citation "Lemma B.4" removed | `BR_E` `Design/BR.lean:62` |
+| 37 | proof of (ii) | 394–396 | proof of (ii) | 360–363 | kept verbatim after B.4's proof (row 28); the citation "Lemma B.4" removed, "Now" added | `BR_E` `Design/BR.lean:62` |
 | 38 | *An identity*, (B.1) | 398–403 | same | 365–370 | kept verbatim except $\tilde u_T^\top\Gamma_T\tilde u_T$ for $\tilde u^\top\Gamma_T\tilde u$ (n.368, subscripts only); display (B.1) as signed | inside `gram_floor` `Design/B2.lean:334` and `PD.gram_floor_one` `ThmS/Design.lean:29` |
-| 39 | proof of (iii): size of $T$ | 405–407 | *Size check for (iii) and (iv)*, first claim | 372–375 | kept, compressed: one check for (iii) and (iv) with new arithmetic ($h:=\log n/\log2$); re-derived, correct (§6, item 9) | inside the declarations of row 31 (iii) (no separate row in LEAN_DECLS) |
+| 39 | proof of (iii): size of $T$ | 405–407 | *Size check for (iii) and (iv)*, first claim | 372–375 | kept, compressed: one check for (iii) and (iv) with new arithmetic ($h:=\log n/\log2$); re-derived, correct (§6.4, fourth bullet) | inside the declarations of row 31 (iii) (no separate row in LEAN_DECLS) |
 | 40 | proof of (iii): floor | 408–409 | (iii) | 377–378 | kept verbatim | `PD.gram_floor_one` |
 | 41 | proof of (iv): size of $T$ | 411–415 | *Size check*, second claim (with A.5(d), row 16) | 372–375 | kept, compressed (as row 39); "the difference … is positive" cut | `msharp_add_le` `ThmS/FD/Frame.lean:187`; `gram_floor` |
 | 42 | proof of (iv): floor | 415–416 | (iv) | 380–381 | kept verbatim | `gram_floor` via `ND_of_Edes` |
@@ -77,7 +77,7 @@ Kinds: **kept verbatim** / **kept, compressed** (same content and argument; what
 | 48 | $\mathcal X^{\rm BM}_n$; data; posterior; noise; null event | 443–447 | same | 403–407 | kept, compressed (wording); the null-event sentences of s.464–465 and s.657 folded in here | `BM` `ThmS/FD/Defs.lean:65` |
 | 49 | $J^{\rm samp}$, $Z^{\rm(iv)}$, $Z^{\rm(i)}$; Borel remark | 448–450 | same | 408–410 | kept verbatim | `Jsamp` `ThmS/FD/Defs.lean:61`, `Ziv` :69, `Zi` :74 |
 | 50 | **Theorem FD** (statement; both loss bounds) | 452–454 | Theorem FD | 412–414 | kept verbatim | `thmFD` `ThmS/FD/Main.lean:354`; `PD.FDConclusion` `ThmS/Integrate.lean:41` |
-| 51 | convention "for $n\ge n_0$", "$n_0\ge16$" | 456–457 | same paragraph | 416–418 | kept, compressed: "$n_0\ge16$" moved into the list of $n_0$ (n.590) | none |
+| 51 | convention "for $n\ge n_0$", "$n_0\ge16$" | 456–457 | same paragraph | 416–418 | kept, compressed: duplicate "$n_0\ge16$" dropped (already in the signed $n_0$ list, s.652); "$n_0$ is enlarged finitely many times" replaced by "the conditions that define $n_0$ are listed once, before the proof of Theorem FD" (n.417–418) | none |
 | 52 | Contrast coordinates | 459–466 | same | 420–426 | kept, compressed: "Throughout Part C we work off the null event, so $s_y>0$ and $b>0$" folded into the Setting and "$b:=b_0s_y^2>0$" | frame `ThmS/FD/Frame.lean:46–126` |
 | 53 | score ratio (C.1), also outside $\Omega$ | 466–467 | (C.1) | 426–427 | kept verbatim | `lr_eq` `ThmS/FD/Frame.lean:293`, `postProb_le_sum_lr` :322; `LX.ell_ratio_eq` `Dist/LemmaX/Moment.lean:460` |
 | 54 | $J(S)$, $J'(S)$, $S'$, superset, underfitting, $\eta_n$, $C_A$, $\tau_j$ | 468–470 | same | 428–430 | kept verbatim | frame `ThmS/FD/Frame.lean:46–126` |
@@ -94,27 +94,27 @@ Kinds: **kept verbatim** / **kept, compressed** (same content and argument; what
 | 65 | The good event: $\chi^2_J$, $N_S$, $V_S$, (G1)–(G4) | 527–535 | same | 486–494 | kept verbatim | `G1`, `G2`, `G3`, `G4`, `Good` `ThmS/FD/GoodDefs.lean:25,29,34,39,44`; `measurableSet_good` :51 |
 | 66 | Lemma C.3 and proof | 537–547 | Lemma C.3 | 496–506 | kept verbatim | `good_bad_le` `ThmS/FD/Good.lean:21`; `g1_bad_le` `ThmS/FD/GoodG12.lean:131`, `g2_bad_le` :155, `union_chi_le` :60; `g3_bad_le` `ThmS/FD/GoodG34.lean:26`, `g4_bad_le` :114 |
 | 67 | remark "(G4) is where $C_*$ comes from" | 549 | — | — | cut as tangent | none |
-| 68 | sequence $\delta_n$ | 552 | paragraph after C.3 | 508 | kept verbatim | none in LEAN_DECLS (Lean `deltaN` `ThmS/FD/Frame.lean:103` is the $p$-free form, i.e. $\bar\delta_n$) |
-| 69 | sequence $\delta''_n$ | 552 | not named; its bound is $n_0$ condition 6 (n.590), used in C.4(c) (n.526) | 526, 590 | inlined into C.4(c) and $n_0$ | none in LEAN_DECLS (Lean `delta2N` `ThmS/FD/Frame.lean:107`) |
-| 70 | sequence $\rho_n$ | 552 | not named; $\frac{8(M+1)}{N\varphi_0^2}$ in C.4(d); "$e$" and "$+1$" where the signed text has $e^{\rho_n}$, $+\rho_n$ | 516, 528, 591 | inlined into C.4(d) and $n_0$ | none in LEAN_DECLS (Lean `rhoN` `ThmS/FD/Frame.lean:111`) |
-| 71 | $C_m$; "bounded by sequences that tend to 0 …" | 553–555 | $\bar\delta_n$ and its limit | 508–509 | kept, compressed: $C_m$ moved to A.5(d) (row 16); $\bar\delta_n$ named; $\delta''_n$, $\rho_n$ not named | `msharp_add_le` `ThmS/FD/Frame.lean:187` |
-| 72 | Lemma C.4(a) | 558, 564–565 | C.4(a) | 512, 518–519 | kept verbatim except "(when $Cy^r\ne0$)" dropped (covered by the Setting, n.406–407) | `onGood_a` `ThmS/FD/OnGood.lean:163` |
+| 68 | sequence $\delta_n$ | 551–552 | paragraph after C.3 | 508 | kept, compressed (display to inline; same formula) | none in LEAN_DECLS (Lean `deltaN` `ThmS/FD/Frame.lean:103` is the $p$-free form, i.e. $\bar\delta_n$) |
+| 69 | sequence $\delta''_n$ | 552 | not named; its bound is $n_0$ condition 6 (n.590), used in C.4(c) (n.526) | 526, 590 | kept, compressed (name removed; its $n_0$ condition applied in C.4(c)) | none in LEAN_DECLS (Lean `delta2N` `ThmS/FD/Frame.lean:107`) |
+| 70 | sequence $\rho_n$ | 552 | not named; $\frac{8(M+1)}{N\varphi_0^2}$ in C.4(d); "$e$" and "$+1$" where the signed text has $e^{\rho_n}$, $+\rho_n$ | 516, 528, 591 | kept, compressed (name removed; its $n_0$ condition applied in C.4(d)) | none in LEAN_DECLS (Lean `rhoN` `ThmS/FD/Frame.lean:111`) |
+| 71 | $C_m$; "bounded by sequences that tend to 0 …" | 553–555 | $\bar\delta_n$ and its limit | 508–509 | kept, compressed: $C_m$ moved to A.5(d) (row 16); $\bar\delta_n$ named; $\delta''_n$, $\rho_n$ not named; cut: that $\delta''_n$, $\rho_n$ are bounded by sequences tending to 0 depending only on $(s_0,A,M,\varphi_0)$, and "thresholds such as … are put in $n_0$" (read off n.590–591; nothing later needs them) | `msharp_add_le` `ThmS/FD/Frame.lean:187` |
+| 72 | Lemma C.4(a) | 557–558, 564–565 | C.4(a) | 511–512, 518–519 | kept verbatim except "(when $Cy^r\ne0$)" dropped (covered by the Setting, n.406–407) | `onGood_a` `ThmS/FD/OnGood.lean:163` |
 | 73 | Lemma C.4(b) | 559, 565–566 | C.4(b) | 513, 519–520 | kept verbatim; proof adds "$\delta_n\le\bar\delta_n\le\frac12$" | `onGood_b` :196 |
 | 74 | Lemma C.4(c) | 560–561, 566–572 | C.4(c) | 514–515, 520–526 | kept, compressed: "$N/2\le E_n\le2N$" for "$N(1-\delta_n)\le E_n\le N(1+\delta''_n)$"; same proof | `onGood_c` :231, `onGood_En` :288 |
 | 75 | Lemma C.4(d) | 562, 572–573 | C.4(d) | 516, 526–528 | kept, compressed: hypothesis "$B\ge N/2$" for "$B\ge N(1-\delta_n)$" (the signed proof uses only $B\ge N/2$); conclusion "$\le\frac{8(M+1)}{N\varphi_0^2}\le1$" for "$\le\rho_n$" | `onGood_d` :313 |
-| 76 | Lemma C.5 (one superset), statement | 575–577 | display in the proof of C.6(a); $\upsilon_n$ in the paragraph before C.6 | 530; 550 | inlined into the proof of C.6(a): the bound for one superset is its display (n.550), "$+1$" for "$+\rho_n$"; $\upsilon_n$ defined before C.6 | `superset_ratio` `ThmS/FD/Super.lean:288` |
+| 76 | Lemma C.5 (one superset), statement | 575–577 | display in the proof of C.6(a); $\upsilon_n$ in the paragraph before C.6 | 530; 541; 550 | inlined into the proof of C.6(a): quantifiers at n.541, the bound for one superset at n.550, "$+1$" for "$+\rho_n$"; $\upsilon_n$ defined before C.6 | `superset_ratio` `ThmS/FD/Super.lean:288` |
 | 77 | Lemma C.5, proof (determinant, numerator, denominator) | 578–585 | proof of C.6(a), first part (determinant, numerator, denominator) | 541–550 | inlined into the proof of C.6(a), same proof; "$\ge N/2$" added to the denominator bound; "$+1$" for "$+\rho_n$" | `superset_ratio` :288, `fd_det_part` :221, `fd_score_part` :245, `fd_tdiff` :269 |
 | 78 | $\epsilon_n$, bound on $\upsilon_n-1$ | 587–588 | paragraph before Lemma C.6 | 530–532 | kept, compressed: signed text kept; the definition of $\upsilon_n$ (from the statement of C.5) moved in front, "for $n$ with $\bar\delta_n\le\frac12$" | none in LEAN_DECLS (Lean `epsN` `ThmS/FD/Frame.lean:118`) |
-| 79 | Lemma C.6, statement | 590–595 | Lemma C.6 (superset sums) | 534–539 | kept, compressed: signed $\Upsilon_n$, $q_n$, $c_q$, $K_{s_0,j_1}$, $\Xi_j$; "$e$" for "$e^{\rho_n}$" in (a); one clause added: this $q_n$ is not the window of Lemma B.5 | (a) `superset_sum_le` `ThmS/FD/Super.lean:363`; (b) `ups_expect` `ThmS/FD/SuperExp.lean:157`, `qN_le_rN` :44, `fd_prior_count` :85; `qN` `ThmS/FD/Frame.lean:121` (**signed** $q_n$, §6 item 4) |
+| 79 | Lemma C.6, statement | 590–595 | Lemma C.6 (superset sums) | 534–539 | kept, compressed: signed $\Upsilon_n$, $q_n$, $c_q$, $K_{s_0,j_1}$, $\Xi_j$; "$e$" for "$e^{\rho_n}$" in (a); one clause added: this $q_n$ is not the window of Lemma B.5 | (a) `superset_sum_le` `ThmS/FD/Super.lean:363`; (b) `ups_expect` `ThmS/FD/SuperExp.lean:157`, `qN_le_rN` :44, `fd_prior_count` :85; `qN` `ThmS/FD/Frame.lean:121` (**signed** $q_n$, §6.1 D1) |
 | 80 | Lemma C.6(a), proof | 597–598 | proof of C.6(a), last part | 551–553 | kept, compressed: "Insert this into the display" for "Insert into Lemma C.5" | `superset_sum_le` :363 |
 | 81 | Lemma C.6(b), proof | 599–602 | proof of C.6(b) | 554–557 | kept verbatim | `ups_expect`, `qN_le_rN`, `fd_prior_count` |
-| 82 | Lemma C.7(a) | 605, 608–610 | C.7(a) | 560, 563–565 | kept verbatim | `under_ratio_crude` `ThmS/FD/Under.lean:183`, `under_ratio_crude'` :204 |
-| 83 | Lemma C.7(b), statement | 606–607 | display in the proof of C.7(b) (end of *Fit*) | 576 | inlined into the proof of C.7(b); "$+1$" for "$+\rho_n$" | `under_ratio_good` `ThmS/FD/Under.lean:225` |
-| 84 | Lemma C.7(b), proof | 610–618 | proof of C.7(b), *Fit* | 567–576 | inlined into the proof of C.7(b); both sign cases kept; "$E_n\le2N$" from C.4(c) | `under_ratio_good` :225, `u_score` :73 |
+| 82 | Lemma C.7(a) | 604–605, 608–610 | C.7(a) | 559–560, 563–565 | kept verbatim | `under_ratio_crude` `ThmS/FD/Under.lean:183`, `under_ratio_crude'` :204 |
+| 83 | Lemma C.7(b), statement | 606–607 | display in the proof of C.7(b) (end of *Fit*) | 565–566; 576 | inlined into the proof of C.7(b); "$+1$" for "$+\rho_n$" | `under_ratio_good` `ThmS/FD/Under.lean:225` |
+| 84 | Lemma C.7(b), proof | 610–618 | proof of C.7(b), *Fit* | 567–576 | kept, compressed (now the *Fit* stage of C.7(b)); both sign cases kept; "$E_n\le2N$" from C.4(c) | `under_ratio_good` :225, `u_score` :73 |
 | 85 | Lemma C.8(a) (signal), statement and proof | 620–622, 626–628 | proof of C.7(b), *Signal* | 577–580 | inlined into the proof of C.7(b) | `signal_lower` `ThmS/FD/Under.lean:311` |
 | 86 | Lemma C.8(b), statement and proof | 623–624, 628–631 | proof of C.7(b), *Noise* and *Conclusion* | 582–586 | inlined into the proof of C.7(b), at $L=L_*$ only | `under_ratio_signal` `ThmS/FD/Under.lean:355` |
-| 87 | Lemma C.9 (assembling the underfitting mass), statement | 633–637 | proof of Theorem FD, *Assembling the underfitting mass*, displays (C.6), (C.7) | 596–599 | inlined into the proof of Theorem FD; $e$ for $e^{\rho_n}$; new display tags (C.6), (C.7); "On $\mathcal G_n$, (C.6) holds; unconditionally, (C.7) holds" | `under_mass_le` `ThmS/FD/UnderMass.lean:52`, `under_tail_expect` :173 |
-| 88 | Lemma C.9, proof | 639–645 | same paragraph | 600–605 | inlined into the proof of Theorem FD, same proof; "the distinct completions $S'$ contribute at most $1+\sum_j\Xi_j\le1+e\,\Upsilon_n$" for "is 1 … plus terms of" | as row 87 |
+| 87 | Lemma C.9 (assembling the underfitting mass), statement | 633–637 | proof of Theorem FD, *Assembling the underfitting mass*, displays (C.6), (C.7) | 596–599 | moved to the proof of Theorem FD (its only user; statement kept as (C.6), (C.7)); $e$ for $e^{\rho_n}$; new display tags (C.6), (C.7); "On $\mathcal G_n$, (C.6) holds; unconditionally, (C.7) holds" | `under_mass_le` `ThmS/FD/UnderMass.lean:52`, `under_tail_expect` :173 |
+| 88 | Lemma C.9, proof | 639–645 | same paragraph | 600–605 | moved to the proof of Theorem FD (its only user), same proof; "the distinct completions $S'$ contribute at most $1+\sum_j\Xi_j\le1+e\,\Upsilon_n$" for "is 1 … plus terms of" | as row 87 |
 | 89 | remark "This is where $j_0$ comes from" | 647–648 | — | — | cut as tangent | none |
 | 90 | **The threshold $n_0$** | 650–654 | The threshold $n_0$ | 588–592 | kept, compressed: same 11 conditions in one list; (4) as $\bar\delta_n\le\frac12$, (6), (7) multiplied out (equivalent); (8), (9) word for word as signed (Table 3) | `NCond` `ThmS/FD/Frame.lean:132`, `FDHyp` :149; `ThmS/FD/Threshold.lean` (`m_ev_NCond` :291); `exists_n0FD` `ThmS/FD/Main.lean:260` |
 | 91 | proof of FD, opening: repeat of two $n_0$ conditions; null event | 656–657 | "Let $n\ge n_0$." | 594 | kept, compressed: the duplicate conditions and the null-event sentence (now in the Setting) cut | none |
@@ -136,12 +136,14 @@ Kinds: **kept verbatim** / **kept, compressed** (same content and argument; what
 | 107 | Step 5, two closing remarks (excluded data sets; strict inequalities and tie rules) | 745–747 | — | — | cut as tangent (the first is (M); "for every tie rule" stays in Step 6, n.690) | none |
 | 108 | Step 6 (part (b)): expectation, in probability, PIP, HPM/MPM | 749–760 | Step 6 | 681–691 | kept, compressed: *In probability* cites (M); "and it is note 7" moved to note 7 | inside `thm_th_select` `ThmS/Proof.lean:64`; `hpm_mpm_of_half` :129, `thm_item2` `ThmS/Summaries.lean:112`, `thm_item3` :106; `Lstar_le_c0sel` `ThmS/Consts.lean:18` |
 | 109 | Step 7 (Corollary 1) | 762–766 | Step 7 | 693–697 | kept verbatim | `cor_fixed_effects` `ThmS/Proof.lean:189`; `cor_item1` `ThmS/Consts.lean:95`, `log_p_sqrt_le` :43, `logdiv_antitone` :65 |
-| 110 | Step 8, note 3 | 769–774 | *Note 3* (after Lemma A.7) | 710–716 | kept, compressed: "(Step 3)" → "(Steps 2–3)"; "With (D.1)" → "Under (b), for $n\ge\max\{n_{C_q+1},n_\beta,n_E\}$, (D.1) also gives the upper bound $C_Er_n$" | none |
+| 110 | Step 8, note 3 | 768–774 | *Note 3* (after Lemma A.7) | 699, 710–716 | kept, compressed: "(Step 3)" → "(Steps 2–3)"; "With (D.1)" → "Under (b), for $n\ge\max\{n_{C_q+1},n_\beta,n_E\}$, (D.1) also gives the upper bound $C_Er_n$" | none |
 | 111 | Step 8, note 5 | 775–778 | *Note 5* | 717–720 | kept, compressed: "By Markov" → "Under (b), for these $n$, by Markov" | none |
 | 112 | Step 8, note 7 | 779–780 | *Note 7* | 721–722 | kept, compressed: "Proved in Step 6" → "It is (M) as used in Step 6" | none separately (item 1 of `thm_th_select`; `PD.exists_rate_index`) |
 | 113 | Step 8, note 8 | 781–782 | *Note 8* | 723–724 | kept verbatim | none separately (quantifier order of `cor_fixed_effects`) |
 
-**Counts of rows by kind (113 rows, one kind each, by script):** kept verbatim 48; kept, compressed 36; inlined 13 (rows 28, 32, 36, 69, 70, 76, 77, 83, 84, 85, 86, 87, 88); moved 6 (rows 13, 16, 18, 19, 92, 105); cut as tangent 9 (rows 2, 43, 46, 67, 89, 93, 96, 104, 107); proved by citation 1 (row 56). Rows 12, 38, 44, 63, 72, 106 are verbatim but for one named phrase or subscript; rows 14, 15, 17 gain one added sentence or parenthesis.
+**Counts of rows by kind (113 rows, one kind each, verified by F7):** kept verbatim 47; kept, compressed 40; inlined 8 (rows 28, 32, 36, 76, 77, 83, 85, 86); moved 8 (rows 13, 16, 18, 19, 87, 88, 92, 105); cut as tangent 9 (rows 2, 43, 46, 67, 89, 93, 96, 104, 107); proved by citation 1 (row 56). Rows 12, 37, 38, 44, 63, 72 are verbatim but for one named phrase or subscript; rows 14, 15, 17, 73 gain one added sentence or parenthesis; row 106 has two named changes (opening sentence replaced and empty-maximum sentence added).
+
+*Headings and overlaps.* Section and part headings (s.126, 153, 171, 281, 432, 689; n.125, 140, 159, 256, 392, 624) sit outside the rows. "One kind each" holds per row, not per line: s.411–412 is in rows 16 and 41, and five short ranges (n.345, 358–360, 372–375, 508, 576) are shared by two rows.
 
 ## Table 2. Exceptional events
 
@@ -181,7 +183,7 @@ Kinds: **kept verbatim** / **kept, compressed** (same content and argument; what
 | 4 | $n\ge2s$ | 366, 390; 706, 726, 732, 773 | 333, 356; 641, 658, 664, 714 | same |
 | 5 | $n_B(s,A,L)$: least integer $\ge3$ with $(C_q\sqrt n+1)(1+A\log n)\le c_2n/L^4$ for all $n\ge n_B$ | 365; used 386, 706, 726, 732, 773 | 332; used 353, 641, 658, 664, 714 | same |
 | 6 | $n_{C_q+1}$ (§1) and $\lceil C_q\log n\rceil\le(C_q+1)\log n$ for $n\ge3$ | 49; 367; 706, 726, 734, 739, 751–752, 759, 773, 775, 782 | 48; 334; 641, 658, 666, 675, 683–684, 690, 714, 717, 724 | same |
-| 7 | $n\ge3$ in the size of $T$ (B.5(iii), (iv)) | 406–407 ($\frac{\log3}{\log2}$, 3.16), 413 ($\log n/\log2\ge1$) | 372–374 ($h=\log n/\log2\ge\log n\ge1$) | reworded (equivalent: both use only $n\ge3$, i.e. $\log n\ge1$) |
+| 7 | $n\ge3$ in the size of $T$ (B.5(iii), (iv)) | 406–407 ($\frac{\log3}{\log2}$, 3.16), 413 ($\log n/\log2\ge1$) | 372–374 ($h=\log n/\log2\ge\log n\ge1$) | same ($n\ge3$); arithmetic re-derived, rows 39, 41 |
 | 8 | $n\ge3$, $p\le n^A$ in $m^\sharp_n+s_0\le C_m\log n$ | 411–412, 553 | 231–232, 242–243 | same (moved to A.5(d)) |
 | 9 | C.2: $n\ge16$ ($I\subseteq[\frac34,\frac54]$) | 485, 515–516 | 443, 473–474 | same |
 | 10 | C.2: $n/N\le\frac32$, $\frac1{n-1}\le\frac3{2\sqrt n}$, $e^{-N/8}\le\frac8{\sqrt n}$ | 504, 525 | 462, 484 | same |
@@ -202,14 +204,14 @@ Kinds: **kept verbatim** / **kept, compressed** (same content and argument; what
 | 25 | $n_{A,L}$: least integer $\ge3$ with $5n^Ae^{-c_2n/L^4}\le r_n$ for all $n\ge n_{A,L}$ | 731 | 663 | same |
 | 26 | $n_E:=\max\{3,2s,n_B,n^\circ,n_{A,L}\}$ | 732; used 734, 737, 751, 759, 775, 782 | 664; used 666, 669, 683, 690, 717, 724 | same |
 | 27 | $n'_\varepsilon$: least $n\ge n_E$ with $C_Er_n<\varepsilon$ ($r_n$ decreasing for $n\ge3$) | 737–738; used 739, 752 | 668–669; used 675, 684 | same |
-| 28 | $n_\beta$ | 124 (§2); used 734, 749, 751–752, 759, 775 | 123 (§2); used 666, 681, 683–684, 690, 717 | same |
+| 28 | $n_\beta$ | 124 (§2); used 734, 749, 751–752, 759, 775 | 123 (§2); used 666, 681, 683–684, 690, 714, 717 | same |
 | 29 | $n^*$: least $n\ge3$ with $(C_{\rm sel}+1)\sqrt{(A+\frac12)\log n/n}\le\varphi\underline b$ | 763–765; used 782 | 694–696; used 724 | same |
-| 30 | (D.1) ranges $n\ge\max\{n_{C_q+1},n_E\}$, $n\ge\max\{n_{C_q+1},n_\beta,n_E\}$ | 734 | 666 | same |
+| 30 | (D.1) ranges $n\ge\max\{n_{C_q+1},n_E\}$, $n\ge\max\{n_{C_q+1},n_\beta,n_E\}$ | 734 | 666, 714 | same |
 | 31 | Step 5 / Step 6 / note 3 / note 5 / note 8 ranges | 739; 751, 752, 759; 773; 775; 782 | 675; 683, 684, 690; 714; 717; 724 | same |
 | 32 | Chernoff parameter ranges: $0\le\lambda\le1/(4K^2)$; $\lambda=1/(96L^4)\le1/(4L^2)$; $0\le\lambda\le1/(16L^2)$ | 290; 307; 337 | 265; 282; 312 | same |
 
-**None changed.** Every threshold is "same" or "reworded (equivalent)"; the four rewordings (#7, #14, #16, #17) are exact
-equivalences. $n_0$ is the signed $n_0$, and Lean's `NCond` (`ThmS/FD/Frame.lean:132–144`) encodes the same eleven conditions.
+**None changed.** Every threshold is "same" or "reworded (equivalent)"; the three rewordings (#14, #16, #17) are exact
+equivalences, and #7 is the same threshold ($n\ge3$) with re-derived arithmetic. $n_0$ is the signed $n_0$, and Lean's `NCond` (`ThmS/FD/Frame.lean:132–144`) encodes the same eleven conditions.
 
 ## Table 4. Frozen constants and internal values
 
@@ -237,8 +239,9 @@ equivalences. $n_0$ is the signed $n_0$, and Lean's `NCond` (`ThmS/FD/Frame.lean
 | signal step: $\frac n5$ | 607, 618, 624, 654 | 575–576, 585, 591 | same |
 | signal step: $\frac1{32}$ ($\frac{L\log n}{32}$, $L_*/32$) | 624, 661 | 585 | same |
 | $q_n$ (C.6), weights of $\Upsilon_n$, $c_q$, $K_{s_0,j_1}$ | 591–593 | 535–537 | same (v1.1 restored the signed forms) |
+| intermediate factor $e^{\rho_n}$, term $+\rho_n$ | 552, 562, 573, 577, 584, 594, 607, 617, 624, 636, 641, 643, 662, 669, 677 | 516, 528, 538, 550, 576, 586, 598, 602, 604, 610, 618 | $e$, $+1$ in intermediate bounds (same threshold $\rho_n\le1$ applied in C.4(d); final displays s.670 = n.611, s.679 = n.620 identical; lead confirmed bookkeeping within the rule) |
 
-All constants HQ ordered kept are the same.
+All frozen constants HQ ordered kept are the same.
 
 ## 5. Line ledger (v1.1; raw lines include headings and blanks)
 
@@ -315,14 +318,17 @@ displays (n.597, 600, 603, 610, 612, 619), and the Plan names the displays. Unam
 
 - n.8–17 (head): the description of the file, the citation and the keys [LS], [FL] (outside the proof).
 - n.143–147: the Plan's exception for C.1(a) and the sentence on the vacant numbers A.7, B.4, B.5(v), C.5, C.8, C.9.
+- n.205–206, 221–222: "$1\le D'/D$" and "which is at least 1" in A.4(e) (explicit step for s.236; rows 11, 12).
 - n.208: the conclusion of A.4 for $S\subseteq T$ written out, "with equality when $T=S$" (the signed s.235–236 has it without the equality clause).
 - n.372–375: the arithmetic of the size check (re-derived by me and by F4, Astra: correct).
 - n.231–232, 242–243: the $C_m$ sentence of A.5(d) and its two-line proof (source s.411–412, 553; the proof is new text).
+- n.417–418: "the conditions that define $n_0$ are listed once, before the proof of Theorem FD" (pointer; row 51).
 - n.437–439: the Laurent–Massart citation (D6), "with $D=d$"; n.432–434 "integer $d$".
-- n.509: the name $\bar\delta_n$ (the expression is s.652).
+- n.445, 451–452, 455, 478–479: pointers "$R_m$ as in Lemma A.5(d)", parameters of A.1 and the gamma integral, and $w$ for $\varpi$ (rows 58, 59, 64).
+- n.509: the name $\bar\delta_n$ (the expression is s.652); n.519, 525–528: "$\delta_n\le\bar\delta_n\le\frac12$" and explicit $n_0$ conditions (4), (6), (7) in C.4(b)–(d) (rows 73–75).
 - n.530: "For $n$ with $\bar\delta_n\le\frac12$" before the definition of $\upsilon_n$; n.536–537: the clause separating C.6's $q_n$
-  from the window of Lemma B.5.
-- n.585: "$V_S/8\ge\frac{L_*}{32}\log n$", the explicit link that the signed text leaves to C.8(b).
+  from the window of Lemma B.5; n.547, 552–553: "$\ge N/2$" and "sum over the $J$ with $j_1<\lvert J\rvert\le m^\sharp_n$" (rows 77, 80).
+- n.565–566, 575, 581, 583, 585: C.7(b) stage hypotheses (source s.606; row 83), "With (a),", "as $n\ge c/(c-L_*)$" (source s.656), "and $L_*\ge4C_*$" (row 86), and "$V_S/8\ge\frac{L_*}{32}\log n$", the explicit link that the signed text leaves to C.8(b).
 - n.597: "On $\mathcal G_n$, (C.6) holds; unconditionally, (C.7) holds"; n.602: "at most $1+\sum_j\Xi_j$".
 - n.598–599: display tags (C.6), (C.7) (6.3).
 - n.668–673: the block (M) (source s.737–742, stated for a generic loss $Z$).
