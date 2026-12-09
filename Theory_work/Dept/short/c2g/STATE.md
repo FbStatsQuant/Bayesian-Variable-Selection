@@ -29,6 +29,10 @@ Orchestrator: Fable 5.2 (Claude Third), thread `short-c2g-lead-1208`. Manager th
 | W1-C | Opus 5.5 (CT) | §3 audit; duplicates vs Thm 2/Thm 3 and `lem:B-floor` | `w1/C_audit_s3.md` | launched |
 | W1-D | Opus 5.5 (CT) | Part II audit; exact citations; ON/OFF-PATH and who cites the remark proofs | `w1/D_audit_part2.md` | launched |
 | W1-E | Sonnet 5.5 (CT) | Length ledger, label usage, TODO inventory, md-to-tex map | `w1/E_ledger.md` | launched |
+| W1-N1 | Neon | Independent audit of Part I: §2 vs §3 duplication, dead weight, notation | `w1/N1_part1_internal.md` | launched |
+| W1-N2 | Neon | Independent step check and minimal form of Part II (lines 1-427) | `w1/N2_part2_math.md` | launched |
+
+Orchestrator's own graph and audit notes: `PATH_GRAPH.md` (v0).
 
 ## Next
 - Orchestrator: critical-path graph, own audit, integrate wave 1, CP-A draft.
