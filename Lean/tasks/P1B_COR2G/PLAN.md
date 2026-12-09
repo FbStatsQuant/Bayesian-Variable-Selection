@@ -1,8 +1,8 @@
 # Phase 1B Plan: Corollary 2G Part I (`lean/p1b-cor2g`)
 
 ## Active Holds & Freeze Status
-- **Interface Freeze CLEARED:** Theory Pod 1's `LEAN_SKETCH_PART1.md` **v5 (`17d0720a`)** + non-author Astra freeze-gate review `REVIEW_LEAN_SKETCH_V5.md` (`9e4d55de`, **READY-WITH-NOTES**, B1–B4 resolved, acyclic import graph verified). Release order §4.2 is now active.
-- **Build/rebase hold STILL ACTIVE (`main` fix pending):** `main` (`051224fe`) fails to build until HQ fast-forwards `lean/fix-main-cor2g` (restoring `wzs_eq`, `lem_IGint_lintegral`, and adding `import SmcBvs.Scale.Hellinger` in `Bridge.lean`). No `desktop_build.sh`, `lake`, `lean`, or NOTS builds until Manager sends the fixed `main` SHA to merge/cherry-pick.
+- **Interface Freeze CLEARED:** Theory Pod 1's `LEAN_SKETCH_PART1.md` **v5 (`17d0720a`)** + non-author Astra freeze-gate review `REVIEW_LEAN_SKETCH_V5.md` (`9e4d55de`, **READY-WITH-NOTES**, B1–B4 resolved, acyclic import graph verified). Release order §4.2 is active.
+- **Build/rebase hold CLEARED:** Fixed `origin/main` (`1e29223c`, 18 MAINS) merged into `lean/p1b-cor2g`. Bottom-up NOTS verification (`smclean-p1bc2g-b7`: `Defs`, `Base`, `Thresholds`, `Tools`, `Adapters`, `Core`, `RowInst`, including B's §7 `ElabCheck`) runs now.
 
 ## v5 §4.1 Acyclic Module Graph & Import Lists
 Topological order (15 modules under `SmcBvs.Cor2G` + `Part1/`):
@@ -40,7 +40,7 @@ Topological order (15 modules under `SmcBvs.Cor2G` + `Part1/`):
    - **W1-B (Opus CP high, running):** standalone `Part1/P1BThresholds.lean` (new constants, `P1BPar`, reduced §2.2 sequences, `CondI`/`CondII` + `exists_nI`/`exists_nII`, scalar `(2.3)`/Sup(b)/Lemma U bounds, `Ksel` family, new-arity `ThetaEps`/`Keps`).
    - **W2-Ad (Astra high, launching now):** NEW `Part1/Adapters.lean` extracting `WaveOne` (`lemBHyp_holds`, `dot_comp_equiv`, `submatrix_mulVec_comp`, `quad_reindex`, `comp_symm_comp`, `sphereNetHyp_holds`, `corrPosDefHyp_of_cp`) from `Bridge.lean` 46–192.
    - **W2-B (next after W1-B completes):** Consolidate W1-B into `Defs.lean`, `Base.lean`, `Thresholds.lean` (including `P1D.ev_log_ge` per note (ii)), and publish frozen `Core.lean` & `RowInst.lean` signatures (`RowSetting`, `DesFacts`, `P1CoreInputs`, `Lem22`, `mkRow`, `mkRow_E0`).
-   - **Early §7 Elaboration Check (as soon as `main` fix lands):** Elaborate `X.S0 : Finset (Fin X.p)`, `I.X.μ`, and both `RowSetting` and `RedSetting` constructors before releasing `C`, `D`, `S`, `R` compile claims (authoring of `C` starts after B publishes the corrected `Lem22`, row inputs, and constructor signatures).
+   - **Early §7 Elaboration Check (running now on NOTS `smclean-p1bc2g-b7`):** Elaborating `Core.lean` (`ElabCheck`: `X.S0 : Finset (Fin X.p)`, `I.X.μ`, `RowSetting` and `RedSetting` constructors) plus `Defs`, `Base`, `Thresholds`, `Tools`, `Adapters`, and `RowInst` before releasing `D`, `S`, `D′`, `I`, `F` builds.
 
 ### Wave 3 — Track C (`Core.lean`)
 - After B publishes the corrected `Lem22`, `P1CoreInputs`, and constructor signatures: `good`, `lem2_1` (`7e^{-t}`), `lem2_2`, `lem2_2_E4`, shared `K11`/`ell_pos`/`log_ell`/`nu_eq`/`BF_pos`/`D11` (ratio form), `aSup`, `UpsK`, `UpsK_nonneg`, `UpsK_measurable`, `lemSup_a/b/b'/b''/c`.

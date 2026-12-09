@@ -1,14 +1,14 @@
 # Phase 1B Status: Corollary 2G Part I (`lean/p1b-cor2g`)
 
-- **Updated:** 2026-12-09 15:38 CT
+- **Updated:** 2026-12-09 15:42 CT
 - **Branch:** `lean/p1b-cor2g`
-- **Base commit:** `051224fe9830b27ac6b982c2cbde5cd2e9d45d6c`
+- **Base commit:** `1e29223c9` merged (`051224fe` initial base; 18 MAINS incl. Thm 3, `wzs_eq`, `lem_IGint_lintegral`, `Bridge.lean` Hellinger import)
 - **Frozen statement check:** `Statement.lean` (`ec25595fce70dc5b695651ae826190a602bf1f3e`) and `Proof.lean` (`4e0aec1b620f6a9dc11d3eaddddae00eed43a2c9`) verified byte-identical to `lean-cor2g-original`.
-- **NOTS queue (`smclean-p1bc2g-*`):** Idle (0 Phase 1B jobs).
+- **NOTS queue (`smclean-p1bc2g-*`):** Submitting `smclean-p1bc2g-b7` (B's §7 `ElabCheck` + `Defs Base Thresholds Tools Adapters Core RowInst`).
 
 ## Active Holds & Freeze Status
 1. **Interface freeze:** **CLEARED** (`LEAN_SKETCH_PART1.md` v5 @ `17d0720a`; `REVIEW_LEAN_SKETCH_V5.md` @ `9e4d55de` **READY-WITH-NOTES**). Release order §4.2 active.
-2. **Build/rebase hold:** **ACTIVE** — waiting for Lean Manager's fast-forwarded fixed `main` SHA (`lean/fix-main-cor2g`: `wzs_eq`, `lem_IGint_lintegral`, and `import SmcBvs.Scale.Hellinger` in `Bridge.lean`) before running any desktop or NOTS Lean builds.
+2. **Build/rebase hold:** **CLEARED** (`origin/main` `1e29223c9` merged cleanly; `Bridge.lean` `import SmcBvs.Scale.Hellinger` and `Statement.lean`/`Proof.lean` byte-lock verified).
 
 ## Wave 1–2 Tasks (Authoring-Only)
 | Task | Track | Target File(s) | Model | Task ID | Status |

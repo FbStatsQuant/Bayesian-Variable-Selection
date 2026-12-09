@@ -22,14 +22,14 @@
 - **Target reduction:** approximately **−1,200 to −1,900 net code lines** out of Cor 2G's ~14.8k raw / 12,558 code lines in `Part1/`.
 - **Out of scope:** Part II (`Lean/SmcBvs/Cor2G/Part2/**`, Lean keeps its own constants) and the remarks.
 - **Internal `K_ε` change (memo §3):** One common witness `K_ε = 2^s(1 + Θ_ε C_q + Θ_ε) + Θ_ε C_q` independent of `c_w`; arities of `ThetaEps` / `Keps` change to take `κbar` (through `ρ_w`) and `cψ` (and `C_q` takes `s`); `Bridge.lean` binds both before `K_ε` and binds `c_w` after `K_ε`.
-- **Fixed `main` `Bridge.lean` rule:** Fixed `main` (`lean/fix-main-cor2g`, restoring `wzs_eq` and `lem_IGint_lintegral`) adds `import SmcBvs.Scale.Hellinger` to `Lean/SmcBvs/Cor2G/Part1/Bridge.lean`. **Keep `import SmcBvs.Scale.Hellinger`** whenever editing `Bridge.lean`.
+- **Fixed `main` `Bridge.lean` & shared-core rules (`1e29223c` merged):** Fixed `main` (`1e29223c`, 18 MAINS incl. Thm 3; restores `wzs_eq` and `lem_IGint_lintegral`) adds `import SmcBvs.Scale.Hellinger` to `Lean/SmcBvs/Cor2G/Part1/Bridge.lean`. **Keep `import SmcBvs.Scale.Hellinger`** whenever editing `Bridge.lean`, and keep every shared core declaration used by other results (`Theory_work/Dept/p1b/thm12/LEAN_DELTA_INV.md` (A) on `theory/p1b-thm12-core`, including `TS.chi_trunc`).
 
 ## Hard Invariants (The Gate)
 1. **Statement lock:** The 8 Cor 2G mains (`SmcBvs.cor2g_part1_dist`, `cor2g_part1_select`, `cor2g_part2_dist_{fg0,fgh,fj}`, `cor2g_part2_select_{fg0,fgh,fj}`) stay **BYTE-IDENTICAL** to `lean-cor2g-original` (`b15a0370`), including `Cor2G/Statement.lean` (blob `ec25595fce70dc5b695651ae826190a602bf1f3e`), `Cor2G/Proof.lean` (blob `4e0aec1b620f6a9dc11d3eaddddae00eed43a2c9`), and everything they unfold to. If a reduction would require touching them, STOP and ask HQ.
-2. **Untouched mains:** The 9 other mains (Thm 1/2 shortened, Cor 1, Cor 2) live outside `Cor2G/` and must NOT be modified.
+2. **Untouched mains:** The 10 other mains (Thm 1/2 shortened, Thm 3, Cor 1, Cor 2) live outside `Cor2G/` and must NOT be modified.
 3. **Final gate:** `Lean/scripts/check.sh` in FINAL mode on NOTS passes with:
    - `0` occurrences of `sorry`, `admit`, `native_decide`, or `axiom`;
-   - all 17 mains depending ONLY on `[propext, Classical.choice, Quot.sound]`.
+   - all 18 mains depending ONLY on `[propext, Classical.choice, Quot.sound]`.
    Then push `lean/p1b-cor2g`, report branch + SHA + log + line ledger (`Lean/scripts/lean_length.py`), and STOP (no tags; Manager launches fresh Fable verifier; HQ freezes).
 4. **Proof fidelity:** Follow Pod 1's R1–R3 route verbatim, with each Lean lemma serving the role given by the reduced paper text.
 
@@ -45,5 +45,5 @@
   - Stage to node-local `/tmp` with `--mem=64G` and `trap` cleanup (template: `/scratch/fb31/smc_lean/short_stage_job.sh`).
   - Partial clones on NOTS: run `git checkout` of target commit on login node BEFORE submitting so all file contents are fetched.
   - NEVER `touch` `/scratch` files; never write to `$HOME` / `~/.ssh` / `~/.codex` / `~/.t3` / `~/.claude*`; never touch other jobs.
-- **Desktop:** SINGLE-FILE checks ONLY via `Lean/scripts/desktop_build.sh lean <file>` with `SMC_DESKTOP_ENABLED=1` (never create `.lean-desktop-lock` by hand; never run bare `lean` or `lake`; files over ~10 min go to NOTS). Currently **HELD** until `main` build fix (`wzs_eq` / `lem_IGint_lintegral`) is cherry-picked.
+- **Desktop:** SINGLE-FILE checks ONLY via `Lean/scripts/desktop_build.sh lean <file>` with `SMC_DESKTOP_ENABLED=1` (never create `.lean-desktop-lock` by hand; never run bare `lean` or `lake`; files over ~10 min go to NOTS). **UNBLOCKED** (`1e29223c` merged).
 - **Owls:** OFF (BNP hold).
