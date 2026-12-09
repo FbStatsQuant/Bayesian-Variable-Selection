@@ -1253,3 +1253,13 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - **Direction:** either way (Lean ↔ paper).
   - **Pipeline:** the Theory teams own the shortened maths; after CP-B, the Lean Dept writes working Lean code (lean/thm{1,2}-short, check.sh final, CP3, freeze tags lean-thm{1,2}-short). Lean staffing: as many Opus/Sonnet CT agents as needed (owner), ramped in waves. NOTS stays at ≤2 jobs / 32 cores while BQTF has priority.
 - 2026-12-08. **Shortening scope (owner):** all theorems, theorem by theorem; Thms 1–2 first. Later theorems wait for the owner's go. Owls is open for SMC Lean builds at ≤10 cores and ≤40 GB, with a RAM guard (no new build below 30 GB available, pace down below 25 GB, stop below 15 GB or on swap).
+- 2026-12-08. **Shortening: massive, directed attack; §A.1 is the main target (owner).**
+  - **Roles:** one orchestrator Fable per theorem (it does maths and orchestrates).
+  - **§A.1 workstream:**
+    - The Theory manager builds a usage map of every item.
+    - Items used by one theorem belong to that theorem's orchestrator.
+    - Joint items: the T1 orchestrator decides and the T2 orchestrator co-signs.
+    - Items also used by later theorems are rewritten but kept valid, with a redirect list.
+  - **Main targets:** A0i cited proofs (~1,100 lines; cite exactly, delete re-proofs), A0h, A0e, A0c, the A0d/A0i overlap.
+  - **Staffing:** up to about 12 concurrent agents per team, in staged waves.
+  - **Clean is a hard constraint:** clarity and rigour must be at least the current level. Astra checks both.
