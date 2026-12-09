@@ -140,7 +140,7 @@ def tau (j n : ℕ) : ℝ := CA pp * j * lg n
 def xG (s0 p n : ℕ) : ℝ :=
   (js pp s0 : ℝ) * Real.log p + s0 * Real.log 2 + Real.log ((js pp s0 : ℝ) + 1) + lg n
 /-- `x_d := d (log p + 1) + t` at `t = log n` (§2.3). -/
-def xd (d p n : ℕ) : ℝ := d * (Real.log p + 1) + lg n
+def xd (_pp : SelPar) (d p n : ℕ) : ℝ := d * (Real.log p + 1) + lg n
 /-- `a_j := w(s₀+j)/w(s₀) [c_D(n+1)]^{-j/2} e^{ρ_n + j ε^♭_n}` (Lemma 3.2). -/
 def aj (wt : ℕ → ℝ) (s0 j n : ℕ) : ℝ :=
   wt (s0 + j) / wt s0 * (cD pp * ((n : ℝ) + 1)) ^ (-(j : ℝ) / 2) * Real.exp (rho pp n + j * efl pp n)
@@ -159,7 +159,7 @@ lemma Ksel_term_le (s0 j1 i : ℕ) :
   have hj : (0 : ℝ) ≤ j1 := Nat.cast_nonneg j1
   have h1 : (j1 + 2 + i : ℝ) ≤ ((j1 : ℝ) + 2) * (1 + i) := by nlinarith
   have h2 : ((1 + (i : ℝ)) / 2) ^ s0 / s0.factorial ≤ Real.exp ((1 + i) / 2) :=
-    Real.pow_div_factorial_le_exp (by positivity) s0
+    Real.pow_div_factorial_le_exp _ (by positivity) s0
   have hf : (0 : ℝ) < s0.factorial := by exact_mod_cast Nat.factorial_pos s0
   have h3 : (1 + (i : ℝ)) ^ s0 ≤ 2 ^ s0 * s0.factorial * Real.exp ((1 + i) / 2) := by
     rw [div_le_iff₀ hf, div_pow] at h2
@@ -236,7 +236,7 @@ lemma sum_tail_le_Ksel (s0 j1 : ℕ) (T : Finset ℕ) (hT : ∀ j ∈ T, j1 < j)
       rw [zpow_neg, zpow_natCast, ← inv_pow]
       exact pow_le_pow_left₀ hx0 (by rw [show (2 : ℝ)⁻¹ = 1 / 2 by norm_num]; exact hx) _
     simp only [f]
-    rw [hcast, show x ^ j = x ^ (j1 + 1) * x ^ (j - (j1 + 1)) by rw [← pow_add]; congr 1; omega]
+    rw [hcast, show x ^ j = x ^ (j1 + 1) * x ^ (j - (j1 + 1)) by rw [← pow_add, ← hj']]
     have : 0 ≤ (j1 + 2 + ((j - (j1 + 1) : ℕ) : ℝ)) ^ s0 := by positivity
     have : 0 ≤ x ^ (j1 + 1) := by positivity
     calc (j1 + 2 + ((j - (j1 + 1) : ℕ) : ℝ)) ^ s0 * (x ^ (j1 + 1) * x ^ (j - (j1 + 1)))
@@ -251,47 +251,51 @@ lemma sum_tail_le_Ksel (s0 j1 : ℕ) (T : Finset ℕ) (hT : ∀ j ∈ T, j1 < j)
         exact (Ksel_summable s0 j1).sum_le_tsum _ (fun i _ => Ksel_term_nonneg s0 j1 i)
     _ = _ := by ring
 
-namespace P1Sel
+/-! ### Elementary facts on the constants
+
+Stated in the namespace `SelPar.Valid` (so that `hv.A_pos` etc. resolve by dot notation on `hv : pp.Valid`), with
+the historical names `P1Sel.Valid.*` kept as aliases below. -/
+
+namespace SelPar.Valid
 
 variable {pp : SelPar}
+open P1Sel
 
-/-! ### Elementary facts on the constants -/
+lemma A_pos (hv : pp.Valid) : 0 < pp.A := by linarith [hv.one_le_A]
 
-lemma Valid.A_pos (hv : pp.Valid) : 0 < pp.A := by linarith [hv.one_le_A]
-
-lemma Valid.vk_le (hv : pp.Valid) : pp.vk ≤ 3 / 2 := by
+lemma vk_le (hv : pp.Valid) : pp.vk ≤ 3 / 2 := by
   have hA := hv.one_le_A
   have : 1 / (2 * pp.A) ≤ 1 / 2 := by
     rw [div_le_div_iff₀ (by linarith) (by norm_num)]; linarith
   linarith [hv.vk_lt]
 
-lemma Valid.th_pos (hv : pp.Valid) : 0 < th pp := by
+lemma th_pos (hv : pp.Valid) : 0 < th pp := by
   have hA := hv.A_pos
   have h := hv.vk_lt
   have h2 : pp.A * (pp.vk - 1) < 1 / 2 := by
     have : pp.vk - 1 < 1 / (2 * pp.A) := by linarith
     calc pp.A * (pp.vk - 1) < pp.A * (1 / (2 * pp.A)) := by gcongr
-      _ = 1 / 2 := by field_simp
+      _ = 1 / 2 := by field_simp <;> ring
   unfold th thetaKappa; linarith
 
-lemma Valid.th_le (hv : pp.Valid) : th pp ≤ 1 / 2 := by
+lemma th_le (hv : pp.Valid) : th pp ≤ 1 / 2 := by
   have := hv.one_le_vk; have := hv.A_pos
   unfold th thetaKappa; nlinarith
 
-lemma Valid.cD_pos (hv : pp.Valid) : 0 < cD pp := by
+lemma cD_pos (hv : pp.Valid) : 0 < cD pp := by
   have := hv.cψ_pos; unfold cD p1_cD p1_g0; positivity
 
-lemma Valid.cD_lt_one (hv : pp.Valid) : cD pp < 1 := by
+lemma cD_lt_one (hv : pp.Valid) : cD pp < 1 := by
   have := hv.cψ_pos; unfold cD p1_cD p1_g0
   rw [div_lt_one (by positivity)]; linarith
 
-lemma Valid.ME_nonneg (hv : pp.Valid) : 0 ≤ ME pp := by
+lemma ME_nonneg (hv : pp.Valid) : 0 ≤ ME pp := by
   have := hv.κbar_pos; unfold ME p1_ME; linarith
 
-lemma Valid.CA_pos (hv : pp.Valid) : 0 < CA pp := by
+lemma CA_pos (hv : pp.Valid) : 0 < CA pp := by
   have := hv.one_le_A; unfold CA p1_CA; linarith
 
-lemma Valid.Cq_ge_one (hv : pp.Valid) : 1 ≤ Cq pp := by
+lemma Cq_ge_one (hv : pp.Valid) : 1 ≤ Cq pp := by
   have hcD := hv.cD_pos; have hcD1 := hv.cD_lt_one
   unfold Cq p1_CqSel
   have h1 : 1 ≤ (p1_cD pp.cψ) ^ (-(1 : ℝ) / 2) := by
@@ -300,31 +304,55 @@ lemma Valid.Cq_ge_one (hv : pp.Valid) : 1 ≤ Cq pp := by
     apply Real.one_le_exp; have := hv.A_pos; have := hv.one_le_vk; positivity
   nlinarith
 
-lemma Valid.Cq_pos (hv : pp.Valid) : 0 < Cq pp := lt_of_lt_of_le one_pos hv.Cq_ge_one
+lemma Cq_pos (hv : pp.Valid) : 0 < Cq pp := lt_of_lt_of_le one_pos hv.Cq_ge_one
 
-lemma Valid.bsc_ge (hv : pp.Valid) : 4 ≤ bsc pp := by
+lemma bsc_ge (hv : pp.Valid) : 4 ≤ bsc pp := by
   have := hv.one_le_L; have := hv.one_le_K; unfold bsc bSC; nlinarith
 
-lemma Valid.CR_pos (hv : pp.Valid) : 0 < CR pp := by
+lemma CR_pos (hv : pp.Valid) : 0 < CR pp := by
   have := hv.cw_pos; have := hv.one_le_A
   unfold CR p1_CR; apply Real.sqrt_pos.mpr; positivity
+
+
+end SelPar.Valid
+
+namespace P1Sel
+
+variable {pp : SelPar}
+
+lemma Valid.A_pos (hv : pp.Valid) : 0 < pp.A := hv.A_pos
+lemma Valid.vk_le (hv : pp.Valid) : pp.vk ≤ 3 / 2 := hv.vk_le
+lemma Valid.th_pos (hv : pp.Valid) : 0 < th pp := hv.th_pos
+lemma Valid.th_le (hv : pp.Valid) : th pp ≤ 1 / 2 := hv.th_le
+lemma Valid.cD_pos (hv : pp.Valid) : 0 < cD pp := hv.cD_pos
+lemma Valid.cD_lt_one (hv : pp.Valid) : cD pp < 1 := hv.cD_lt_one
+lemma Valid.ME_nonneg (hv : pp.Valid) : 0 ≤ ME pp := hv.ME_nonneg
+lemma Valid.CA_pos (hv : pp.Valid) : 0 < CA pp := hv.CA_pos
+lemma Valid.Cq_ge_one (hv : pp.Valid) : 1 ≤ Cq pp := hv.Cq_ge_one
+lemma Valid.Cq_pos (hv : pp.Valid) : 0 < Cq pp := hv.Cq_pos
+lemma Valid.bsc_ge (hv : pp.Valid) : 4 ≤ bsc pp := hv.bsc_ge
+lemma Valid.CR_pos (hv : pp.Valid) : 0 < CR pp := hv.CR_pos
 
 lemma js_ge (hv : pp.Valid) (s0 : ℕ) :
     (pp.A + 1 / 2) * s0 / th pp + 1 ≤ (js pp s0 : ℝ) := by
   have hth := hv.th_pos
   unfold js j0kappa
   have he : (2 * pp.A + 1) * (s0 : ℝ) / (1 - 2 * pp.A * (pp.vk - 1)) = (pp.A + 1 / 2) * s0 / th pp := by
+    have hth' : (1 / 2 - pp.A * (pp.vk - 1)) ≠ 0 := by
+      have := hth; unfold th thetaKappa at this; exact this.ne'
     unfold th thetaKappa
     have : (1 - 2 * pp.A * (pp.vk - 1)) = 2 * (1 / 2 - pp.A * (pp.vk - 1)) := by ring
-    rw [this]; field_simp; ring
+    rw [this, div_eq_div_iff (mul_ne_zero two_ne_zero hth') hth']; ring
   push_cast
   rw [he] at *
   linarith [Nat.le_ceil ((pp.A + 1 / 2) * s0 / th pp)]
 
 lemma Cst_pos (hv : pp.Valid) (s0 : ℕ) : 0 < Cst pp s0 := by
   have hA := hv.A_pos
-  unfold Cst p1_CstarSel
-  have : 0 ≤ Real.log ((j0kappa pp.A pp.vk s0 : ℝ) + 1) := Real.log_nonneg (by linarith [(Nat.cast_nonneg _ : (0:ℝ) ≤ (j0kappa pp.A pp.vk s0 : ℝ))])
+  have hj : (0 : ℝ) ≤ (j0kappa pp.A pp.vk s0 : ℝ) := Nat.cast_nonneg _
+  have : 0 ≤ Real.log ((j0kappa pp.A pp.vk s0 : ℝ) + 1) := Real.log_nonneg (by linarith)
+  show 0 < 2 * (s0 : ℝ) + 3 * (pp.A * (j0kappa pp.A pp.vk s0 : ℝ) + (s0 : ℝ)
+    + Real.log ((j0kappa pp.A pp.vk s0 : ℝ) + 1) + 1)
   positivity
 
 lemma c0_le_c0max (s0 : ℕ) (h1 : 1 ≤ s0) (hs : s0 ≤ pp.s) : p1_c0Sel s0 pp.A pp.vk ≤ c0max pp := by
@@ -393,7 +421,7 @@ lemma ev_nat_ge (c : ℝ) : ∀ᶠ n : ℕ in atTop, c ≤ (n : ℝ) :=
 /-- `(log n)^a ≤ c n^b` eventually (`b > 0`, `c > 0`). -/
 lemma ev_lg_rpow_le (a b c : ℝ) (hb : 0 < b) (hc : 0 < c) :
     ∀ᶠ n : ℕ in atTop, lg n ^ a ≤ c * (n : ℝ) ^ b := by
-  have h := (Real.isLittleO_log_rpow_rpow_atTop a hb).bound hc
+  have h := (isLittleO_log_rpow_rpow_atTop a hb).bound hc
   have h2 : ∀ᶠ x : ℝ in atTop, Real.log x ^ a ≤ c * x ^ b := by
     filter_upwards [h, eventually_ge_atTop (1 : ℝ)] with x hx hx1
     have hl : 0 ≤ Real.log x := Real.log_nonneg hx1
@@ -409,7 +437,7 @@ lemma ev_lg_pow_le_sqrt (k : ℕ) (c : ℝ) (hc : 0 < c) :
 /-- `C (log n)^k / √n ≤ ε` eventually. -/
 lemma ev_env_le (k : ℕ) (C ε : ℝ) (hε : 0 < ε) :
     ∀ᶠ n : ℕ in atTop, C * (lg n ^ k / Real.sqrt n) ≤ ε := by
-  rcases le_or_lt C 0 with hC | hC
+  rcases le_or_gt C 0 with hC | hC
   · filter_upwards [ev_lg_ge 0] with n h0
     have : 0 ≤ lg n ^ k / Real.sqrt n := by positivity
     nlinarith
@@ -417,7 +445,7 @@ lemma ev_env_le (k : ℕ) (C ε : ℝ) (hε : 0 < ε) :
     have hs : 0 < Real.sqrt n := Real.sqrt_pos.mpr (by linarith)
     calc C * (lg n ^ k / Real.sqrt n) ≤ C * (ε / C * Real.sqrt n / Real.sqrt n) := by
           gcongr
-      _ = ε := by field_simp
+      _ = ε := by field_simp <;> ring
 
 lemma sqrt_le_self_of_one_le {x : ℝ} (hx : 1 ≤ x) : Real.sqrt x ≤ x := by
   have h0 : 0 ≤ Real.sqrt x := Real.sqrt_nonneg x
@@ -446,7 +474,7 @@ lemma le_qw (hv : pp.Valid) {n : ℕ} (k : ℕ) (hk : (k : ℝ) ≤ (pp.cw + pp.
   unfold qw p1_q; exact Nat.le_floor (by unfold lg at hk; exact hk)
 
 /-- `δ_n ≤ C_δ log n / √n`. -/
-def Cdel : ℝ := 51 * pp.L ^ 2 * Real.sqrt ((pp.cw + pp.s) * (8 + pp.A) + 4)
+def Cdel (pp : SelPar) : ℝ := 51 * pp.L ^ 2 * Real.sqrt ((pp.cw + pp.s) * (8 + pp.A) + 4)
 
 lemma del_le_env (hv : pp.Valid) {n : ℕ} (hl : 1 ≤ lg n) (hn : 1 ≤ (n : ℝ)) :
     del pp n ≤ Cdel pp * (lg n / Real.sqrt n) := by
@@ -471,30 +499,31 @@ lemma del_le_env (hv : pp.Valid) {n : ℕ} (hl : 1 ≤ lg n) (hn : 1 ≤ (n : �
     have hl2 : lg n ≤ lg n ^ 2 := by nlinarith
     change _ + lg n ^ 2 + 3 ≤ _
     have hcs : 0 ≤ (pp.cw + pp.s) := by positivity
-    nlinarith [mul_le_mul_of_nonneg_left hl2 hcs]
+    have hl2' : 1 ≤ lg n ^ 2 := by nlinarith
+    have hcl := mul_le_mul_of_nonneg_left hl2 hcs
+    rw [hc]
+    nlinarith
   unfold del p1_delta Cdel
   have hsn : 0 < Real.sqrt n := Real.sqrt_pos.mpr (by linarith)
   have hL : 0 ≤ 51 * pp.L ^ 2 := by positivity
   rw [← hc]
   have hkey : Real.sqrt (((qw pp n : ℝ) * Real.log (9 * (n : ℝ) ^ pp.A) + (Real.log n) ^ 2 + 3) / n)
       ≤ Real.sqrt c * (lg n / Real.sqrt n) := by
-    have hcpos : 0 ≤ c := by positivity
+    have hcpos : 0 ≤ c := by rw [hc]; positivity
     calc Real.sqrt (((qw pp n : ℝ) * Real.log (9 * (n : ℝ) ^ pp.A) + (Real.log n) ^ 2 + 3) / n)
         ≤ Real.sqrt (c * lg n ^ 2 / n) := by
           apply Real.sqrt_le_sqrt; gcongr
       _ = Real.sqrt c * (lg n / Real.sqrt n) := by
           rw [Real.sqrt_div' _ (by linarith : (0:ℝ) ≤ n), Real.sqrt_mul hcpos, Real.sqrt_sq (by linarith)]
           ring
-  unfold p1_q at hkey
-  calc 51 * pp.L ^ 2 * Real.sqrt (((⌊(pp.cw + (pp.s : ℝ)) * Real.log n⌋₊ : ℝ) * Real.log (9 * (n : ℝ) ^ pp.A)
-        + Real.log n ^ 2 + 3) / n) ≤ 51 * pp.L ^ 2 * (Real.sqrt c * (lg n / Real.sqrt n)) := by
-        gcongr; exact hkey
+  calc 51 * pp.L ^ 2 * Real.sqrt (((qw pp n : ℝ) * Real.log (9 * (n : ℝ) ^ pp.A) + (Real.log n) ^ 2 + 3) / n)
+      ≤ 51 * pp.L ^ 2 * (Real.sqrt c * (lg n / Real.sqrt n)) := mul_le_mul_of_nonneg_left hkey hL
     _ = _ := by ring
 
 lemma del_nonneg (n : ℕ) : 0 ≤ del pp n := by unfold del p1_delta; positivity
 
 /-- `δ̃_n ≤ C_t (log n)² / √n`. -/
-def Cdt : ℝ := 44 * pp.K ^ 2 + 1.5 * CN pp * (pp.cw + pp.s + 1)
+def Cdt (pp : SelPar) : ℝ := 44 * pp.K ^ 2 + 1.5 * CN pp * (pp.cw + pp.s + 1)
 
 lemma eps1_le_env {n : ℕ} (hl : 1 ≤ lg n) (hn : 1 ≤ (n : ℝ)) :
     eps1 pp n ≤ 44 * pp.K ^ 2 * (lg n ^ 2 / Real.sqrt n) := by
@@ -517,7 +546,8 @@ lemma dtil_le_env (hv : pp.Valid) {n : ℕ} (hl : 1 ≤ lg n) (hn : 1 ≤ (n : �
   have hcw := hv.cw_pos
   have h2 : 1.5 * CN pp * ((qw pp n : ℝ) + 1) * lg n / n ≤
       1.5 * CN pp * (pp.cw + pp.s + 1) * (lg n ^ 2 / Real.sqrt n) := by
-    have hq1 : ((qw pp n : ℝ) + 1) * lg n ≤ (pp.cw + pp.s + 1) * lg n ^ 2 := by nlinarith
+    have hq1 : ((qw pp n : ℝ) + 1) * lg n ≤ (pp.cw + pp.s + 1) * lg n ^ 2 := by
+      nlinarith [mul_le_mul_of_nonneg_right hq (by linarith : (0:ℝ) ≤ lg n)]
     calc 1.5 * CN pp * ((qw pp n : ℝ) + 1) * lg n / n = 1.5 * CN pp * (((qw pp n : ℝ) + 1) * lg n) / n := by ring
       _ ≤ 1.5 * CN pp * ((pp.cw + pp.s + 1) * lg n ^ 2) / n := by gcongr
       _ ≤ 1.5 * CN pp * ((pp.cw + pp.s + 1) * lg n ^ 2) / Real.sqrt n := by
@@ -535,7 +565,7 @@ lemma dtil_nonneg (hv : pp.Valid) (n : ℕ) : 0 ≤ dtil pp n := by
     positivity
 
 /-- `Δ^s_n ≤ C_Δ (log n)² / √n`. -/
-def CDs : ℝ := Cdel pp * (3 * Real.sqrt (2 * CA pp * (pp.cw + pp.s)) + 3 * pp.K)
+def CDs (pp : SelPar) : ℝ := Cdel pp * (3 * Real.sqrt (2 * CA pp * (pp.cw + pp.s)) + 3 * pp.K)
 
 lemma Dels_nonneg (hv : pp.Valid) (n : ℕ) : 0 ≤ Dels pp n := by
   have := del_nonneg (pp := pp) n; have := hv.one_le_K
@@ -551,12 +581,17 @@ lemma Dels_le_env (hv : pp.Valid) {n : ℕ} (hl : 1 ≤ lg n) (hn : 1 ≤ (n : �
   have hd0 := del_nonneg (pp := pp) n
   have hsl : Real.sqrt (lg n) ≤ lg n := sqrt_le_self_of_one_le hl
   have h1 : Real.sqrt (2 * CA pp * qw pp n * lg n) ≤ Real.sqrt (2 * CA pp * (pp.cw + pp.s)) * lg n := by
-    rw [← Real.sqrt_sq (by linarith : 0 ≤ lg n), ← Real.sqrt_mul (by positivity)]
-    apply Real.sqrt_le_sqrt
-    have : (qw pp n : ℝ) * lg n ≤ (pp.cw + pp.s) * lg n * lg n := by gcongr
-    nlinarith
+    have hl0 : 0 ≤ lg n := by linarith
+    calc Real.sqrt (2 * CA pp * qw pp n * lg n) ≤ Real.sqrt (2 * CA pp * (pp.cw + pp.s) * lg n ^ 2) := by
+          apply Real.sqrt_le_sqrt
+          have h' : (qw pp n : ℝ) * lg n ≤ (pp.cw + pp.s) * lg n * lg n := mul_le_mul_of_nonneg_right hq hl0
+          have h'' := mul_le_mul_of_nonneg_left h' (by positivity : (0:ℝ) ≤ 2 * CA pp)
+          nlinarith
+      _ = Real.sqrt (2 * CA pp * (pp.cw + pp.s)) * lg n := by
+          rw [Real.sqrt_mul (by positivity), Real.sqrt_sq hl0]
   have hB : 3 * Real.sqrt (2 * CA pp * qw pp n * lg n) + 3 * pp.K * Real.sqrt (lg n) ≤
-      (3 * Real.sqrt (2 * CA pp * (pp.cw + pp.s)) + 3 * pp.K) * lg n := by nlinarith
+      (3 * Real.sqrt (2 * CA pp * (pp.cw + pp.s)) + 3 * pp.K) * lg n := by
+    nlinarith [mul_le_mul_of_nonneg_left hsl (by linarith : (0:ℝ) ≤ pp.K)]
   have hsn : 0 < Real.sqrt n := Real.sqrt_pos.mpr (by linarith)
   have hB0 : 0 ≤ 3 * Real.sqrt (2 * CA pp * qw pp n * lg n) + 3 * pp.K * Real.sqrt (lg n) := by positivity
   unfold Dels CDs
@@ -566,7 +601,7 @@ lemma Dels_le_env (hv : pp.Valid) {n : ℕ} (hl : 1 ≤ lg n) (hn : 1 ≤ (n : �
     _ = _ := by ring
 
 /-- `ω^s_n ≤ C_ω (log n)⁴ / √n`. -/
-def Coms : ℝ := 2 * (2 * Real.sqrt (2 * CA pp) * CDs pp + CDs pp ^ 2)
+def Coms (pp : SelPar) : ℝ := 2 * (2 * Real.sqrt (2 * CA pp) * CDs pp + CDs pp ^ 2)
 
 lemma oms_nonneg (hv : pp.Valid) (n : ℕ) : 0 ≤ oms pp n := by
   have := Dels_nonneg hv n; unfold oms; positivity
@@ -583,7 +618,7 @@ lemma oms_le_env (hv : pp.Valid) {n : ℕ} (hl : 1 ≤ lg n) (hn : 1 ≤ (n : �
   have e1 : Real.sqrt (2 * CA pp * lg n) ≤ Real.sqrt (2 * CA pp) * lg n := by
     rw [Real.sqrt_mul (by positivity)]; gcongr
   set E := lg n ^ 2 / Real.sqrt n with hE
-  have hE0 : 0 ≤ E := by positivity
+  have hE0 : 0 ≤ E := by rw [hE]; positivity
   have hEsq : E ^ 2 ≤ lg n ^ 4 / Real.sqrt n := by
     rw [hE, div_pow, Real.sq_sqrt (by linarith)]
     rw [← pow_mul]
@@ -650,7 +685,7 @@ lemma epr_bounds (hv : pp.Valid) {n : ℕ} (hn : 2 ≤ (n : ℝ)) (hd : dtil pp 
   · nlinarith
 
 /-- `ε^♭_n ≤ C_♭ (log n)⁴ / √n`. -/
-def Cfl : ℝ := CA pp * (1 + 4 * Cdt pp + 20 * Cdel pp) + 2 * Coms pp
+def Cfl (pp : SelPar) : ℝ := CA pp * (1 + 4 * Cdt pp + 20 * Cdel pp) + 2 * Coms pp
 
 lemma efl_le_env (hv : pp.Valid) {n : ℕ} (hl : 1 ≤ lg n) (hn : 2 ≤ (n : ℝ)) (hd : dtil pp n ≤ 1 / 2)
     (hδ : del pp n ≤ 1 / 8) (hvk : vkb pp n ≤ 2) :
@@ -667,7 +702,8 @@ lemma efl_le_env (hv : pp.Valid) {n : ℕ} (hl : 1 ≤ lg n) (hn : 2 ≤ (n : �
   have hl0 : 0 ≤ lg n := by linarith
   have hp2 : lg n ^ 2 ≤ lg n ^ 4 := pow_le_pow_right₀ hl (by norm_num)
   have hp3 : lg n ^ 3 ≤ lg n ^ 4 := pow_le_pow_right₀ hl (by norm_num)
-  have hp1 : lg n ≤ lg n ^ 4 := by simpa using pow_le_pow_right₀ hl (show 1 ≤ 4 by norm_num)
+  have hp1 : lg n ≤ lg n ^ 4 := by
+    have := pow_le_pow_right₀ hl (show 1 ≤ 4 by norm_num); rwa [pow_one] at this
   -- `ε'_n log n ≤ (1 + 4 C_t + 20 C_δ) E`
   have hA : lg n / n ≤ E := by
     rw [hE]; calc lg n / n ≤ lg n ^ 4 / n := by gcongr
@@ -690,6 +726,7 @@ lemma efl_le_env (hv : pp.Valid) {n : ℕ} (hl : 1 ≤ lg n) (hn : 2 ≤ (n : �
     have : (1 / (n : ℝ)) * lg n = lg n / n := by ring
     nlinarith
   have hom := oms_le_env hv hl hn1
+  rw [← hE] at hom
   have hom0 := oms_nonneg hv n
   have hups4 : ups pp n ≤ 4 := by
     have : 1 / (n : ℝ) ≤ 1 / 2 := by gcongr
@@ -757,7 +794,7 @@ lemma ev_NII (hv : pp.Valid) : ∀ᶠ n : ℕ in atTop, NII pp n := by
   have hcc : ccp pp < cc pp := ccp_lt_cc hv
   have hs0 : (0 : ℝ) ≤ pp.s := Nat.cast_nonneg _
   -- basic eventualities
-  have eL1 := ev_lg_ge (pp := pp) 8
+  have eL1 := ev_lg_ge 8
   have eN := ev_nat_ge (Real.exp 8)
   have eN2 := ev_nat_ge 2
   have eDel := ev_env_le 1 (Cdel pp) (1 / 8) (by norm_num)
@@ -767,7 +804,7 @@ lemma ev_NII (hv : pp.Valid) : ∀ᶠ n : ℕ in atTop, NII pp n := by
   have eE1 := ev_env_le 2 (44 * pp.K ^ 2) (1 / 2) (by norm_num)
   have eFl := ev_env_le 4 (Cfl pp) 0.1 (by norm_num)
   have eCR := ev_lg_pow_le_sqrt 1 (1 / (6 * bsc pp ^ 3 * CR pp)) (by positivity)
-  have eLcw := ev_lg_ge (pp := pp) (pp.s / pp.cw)
+  have eLcw := ev_lg_ge (pp.s / pp.cw)
   have eN5 := ev_lg_rpow_le 1 1 (32 / (5 * ccp pp)) one_pos (by positivity)
   have eNd := ev_nat_ge (1 + 2 * ((12 * b0 + 8) * (ME pp + 1)))
   have eNφ := ev_nat_ge (1 + 1 / φ0 pp ^ 2 + 8 * (ME pp + 1) / φ0 pp ^ 2)
@@ -776,7 +813,7 @@ lemma ev_NII (hv : pp.Valid) : ∀ᶠ n : ℕ in atTop, NII pp n := by
   have eSj : ∀ᶠ n : ℕ in atTop, ∀ s0 ∈ Finset.Icc 1 pp.s, pp.s + js pp s0 ≤ qw pp n := by
     rw [Filter.eventually_all_finset]
     intro s0 _
-    filter_upwards [ev_lg_ge (pp := pp) ((pp.s + js pp s0 : ℝ) / (pp.cw + pp.s))] with n h
+    filter_upwards [ev_lg_ge ((pp.s + js pp s0 : ℝ) / (pp.cw + pp.s))] with n h
     apply le_qw hv
     rw [div_le_iff₀ (by positivity)] at h
     push_cast; linarith
@@ -784,7 +821,7 @@ lemma ev_NII (hv : pp.Valid) : ∀ᶠ n : ℕ in atTop, NII pp n := by
       (pp.A * js pp s0 + js pp s0 + 2 * pp.s + 2) * lg n ≤ lg n ^ 2 := by
     rw [Filter.eventually_all_finset]
     intro s0 _
-    filter_upwards [ev_lg_ge (pp := pp) (pp.A * js pp s0 + js pp s0 + 2 * pp.s + 2), ev_lg_ge (pp := pp) 0]
+    filter_upwards [ev_lg_ge (pp.A * js pp s0 + js pp s0 + 2 * pp.s + 2), ev_lg_ge 0]
       with n h h0
     nlinarith
   have eCq2 : ∀ᶠ n : ℕ in atTop, ∀ s0 ∈ Finset.Icc 1 pp.s,
@@ -834,14 +871,17 @@ lemma ev_NII (hv : pp.Valid) : ∀ᶠ n : ℕ in atTop, NII pp n := by
       have hδ0 : 0 ≤ 5 * del pp n := by have := del_nonneg (pp := pp) n; linarith
       calc (1 + 5 * del pp n) * (vkb pp n / pp.vk) * (1 + Dels pp n / Real.sqrt (Cst pp s0 * lg n)) ^ 2
           ≤ (1 + g) * (1 + g) * (1 + g) := by gcongr
-        _ ≤ 1 + 7 * g := by nlinarith
+        _ ≤ 1 + 7 * g := by
+            have h2 : g * g ≤ g / 7 := by nlinarith
+            have h3 : g * g * g ≤ g / 49 := by nlinarith
+            nlinarith
         _ ≤ 1 + γ := by linarith
     unfold iota
     have h4 : 0 < 4 * pp.vk * Cst pp s0 := by positivity
     calc (1 + ((1 + 5 * del pp n) * (vkb pp n / pp.vk) * (1 + Dels pp n / Real.sqrt (Cst pp s0 * lg n)) ^ 2 - 1))
           * (4 * pp.vk * Cst pp s0)
         ≤ (1 + γ) * (4 * pp.vk * Cst pp s0) := by gcongr; linarith
-      _ = ccp pp := by rw [hγ]; field_simp; ring
+      _ = ccp pp := by rw [hγ]; field_simp <;> ring
   filter_upwards [eL1, eN, eN2, eDel, eDt, eVk, eVkl, eE1, eFl, eCR, eLcw, eN5, eNd, eNφ, eNc, eCq1, eSj,
     eRad, eCq2, eIota] with n hl hN hn2 hDel hDt hVk hVkl hE1 hFl hCR' hLcw hN5 hNd hNφ hNc hCq1 hSj hRad hCq2 hIo
   have hl1 : 1 ≤ lg n := by linarith
@@ -856,8 +896,8 @@ lemma ev_NII (hv : pp.Valid) : ∀ᶠ n : ℕ in atTop, NII pp n := by
   · rw [div_le_iff₀ hcw] at hLcw; linarith
   · rw [le_div_iff₀ (by positivity)]
     have : 1 / (6 * bsc pp ^ 3 * CR pp) * Real.sqrt n * (6 * bsc pp ^ 3 * CR pp) = Real.sqrt n := by
-      field_simp
-    nlinarith
+      field_simp <;> ring
+    nlinarith [mul_le_mul_of_nonneg_right hCR' (by positivity : (0:ℝ) ≤ 6 * bsc pp ^ 3 * CR pp)]
   · unfold dpp
     have h1 := le_trans (eps1_le_env (pp := pp) hl1 hn1) hE1
     have h2 : (12 * b0 + 8) * (ME pp + 1) / NN n ≤ 1 / 2 := by
@@ -877,10 +917,10 @@ lemma ev_NII (hv : pp.Valid) : ∀ᶠ n : ℕ in atTop, NII pp n := by
   · rw [Real.rpow_one, Real.rpow_one] at hN5
     have : ccp pp / 32 * lg n ≤ ccp pp / 32 * (32 / (5 * ccp pp) * n) := by gcongr
     calc ccp pp / 32 * lg n ≤ ccp pp / 32 * (32 / (5 * ccp pp) * n) := this
-      _ = n / 5 := by field_simp; ring
+      _ = n / 5 := by field_simp <;> ring
   · have hs := vkb_sub (pp := pp) n
     have h0 : 0 ≤ vkb pp n - pp.vk := by have := vk_le_vkb hv n; linarith
-    have : (vkb pp n / pp.vk - 1) * lg n = (vkb pp n - pp.vk) * lg n / pp.vk := by field_simp
+    have : (vkb pp n / pp.vk - 1) * lg n = (vkb pp n - pp.vk) * lg n / pp.vk := by field_simp <;> ring
     rw [this, div_le_iff₀ (by linarith)]
     have : (vkb pp n - pp.vk) * lg n = 24 * bsc pp ^ 3 * CR pp * (lg n ^ 2 / Real.sqrt n) := by
       rw [hs]; ring
@@ -891,7 +931,7 @@ lemma ev_NII (hv : pp.Valid) : ∀ᶠ n : ℕ in atTop, NII pp n := by
       rw [div_le_div_iff₀ (by linarith) hcpos]
       rw [div_le_iff₀ (by linarith)] at hNc; linarith
     have : (1 - 1 / (n : ℝ)) * cc pp ≥ (1 - (cc pp - ccp pp) / cc pp) * cc pp := by gcongr
-    have e : (1 - (cc pp - ccp pp) / cc pp) * cc pp = ccp pp := by field_simp; ring
+    have e : (1 - (cc pp - ccp pp) / cc pp) * cc pp = ccp pp := by field_simp <;> ring
     linarith
 
 lemma exists_nII (hv : pp.Valid) : ∃ nII : ℕ, ∀ n, nII ≤ n → NII pp n :=
@@ -1231,7 +1271,9 @@ lemma Stand.G4_radius : 48 * ((S0.card : ℝ) + xG pp S0.card p n) ≤ (CR pp * 
   have hA := hv.A_pos
   have hcw := hv.cw_pos
   have h1 : (S0.card : ℝ) + xG pp S0.card p n ≤ (pp.A * js pp S0.card + js pp S0.card + 2 * pp.s + 2) * lg n := by
-    have : (S0.card : ℝ) ≤ pp.s * lg n := by nlinarith
+    have : (S0.card : ℝ) ≤ pp.s * lg n := by
+      have hsn : (0 : ℝ) ≤ pp.s := Nat.cast_nonneg _
+      nlinarith [mul_le_mul_of_nonneg_left hl hsn]
     have : (pp.A * js pp S0.card + S0.card + Real.log ((js pp S0.card : ℝ) + 1) + 1) * lg n ≤
         (pp.A * js pp S0.card + pp.s + js pp S0.card + 1) * lg n := by gcongr
     nlinarith
@@ -1241,7 +1283,7 @@ lemma Stand.G4_radius : 48 * ((S0.card : ℝ) + xG pp S0.card p n) ≤ (CR pp * 
   have hk : 1 ≤ (pp.cw + pp.s) * (pp.A + 2) + 1 := by
     have : (0:ℝ) ≤ pp.s := Nat.cast_nonneg _; nlinarith
   have hl2 : 0 ≤ lg n ^ 2 := by positivity
-  nlinarith
+  nlinarith [mul_le_mul_of_nonneg_right hk hl2]
 
 end StandFacts
 
@@ -1263,6 +1305,7 @@ lemma lem3_1_prob (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S
     have hvk := hv.one_le_vk
     have hvk32 := hv.vk_le
     have hrad := hS.G4_radius hv
+    rw [← hx] at hrad
     have hCRle := hS.nII.CR_le
     have hb := hv.bsc_ge
     have hsn : 0 < Real.sqrt n := Real.sqrt_pos.mpr (by linarith)
@@ -1350,7 +1393,8 @@ lemma Flam {D : Data n p} (hD : D ∈ I.Ecal) {J : Finset (Fin p)} (hJd : Disjoi
   have hcc : 0 < c ⬝ᵥ c := by
     rw [hdot]
     obtain ⟨i, hi⟩ := Function.ne_iff.mp hc
-    have : 0 < c i ^ 2 := by positivity
+    have hi' : c i ≠ 0 := hi
+    have : 0 < c i ^ 2 := lt_of_le_of_ne (sq_nonneg _) (Ne.symm (pow_ne_zero 2 hi'))
     exact lt_of_lt_of_le this (Finset.single_le_sum (f := fun i => c i ^ 2) (fun j _ => sq_nonneg _) (mem_univ i))
   rw [le_div_iff₀ hcc]
   obtain ⟨w, hw0, hwc, hvar⟩ := I.gram_E2 D hD T hTq c
@@ -1381,9 +1425,11 @@ lemma Flam_union {D : Data n p} (hD : D ∈ I.Ecal) {S : Finset (Fin p)} (hS' : 
     {T : Finset (Fin p)} (hT : T ⊆ S ∪ S0) (hTne : T.Nonempty) : NN n * φ0 pp ^ 2 ≤ lambdaMin (gram D T) := by
   refine Flam hv hS I hD (J := S \ S0) sdiff_disjoint hS' ?_ hTne
   intro x hx
-  have := hT hx
-  simp only [mem_union, mem_sdiff] at this ⊢
-  tauto
+  rcases mem_union.mp (hT hx) with h | h
+  · by_cases h0 : x ∈ S0
+    · exact mem_union_left _ h0
+    · exact mem_union_right _ (mem_sdiff.mpr ⟨h, h0⟩)
+  · exact mem_union_left _ h
 
 lemma eps1_le_NN : 29 * pp.K ^ 2 * Real.sqrt (n * lg n) ≤ NN n * eps1 pp n := by
   have hn9 := hS.nII.n_ge hv
@@ -1426,7 +1472,8 @@ lemma S2c {D : Data n p} (hD : D ∈ I.Ecal) :
   have hb0 : (0 : ℝ) < b0 := b0_pos
   have : b0 * I.yc2 D ≤ b0 * (4 * n * (ME pp + 1)) := by gcongr
   unfold NN at hNN ⊢
-  nlinarith
+  have hk : 0 ≤ b0 * (ME pp + 1) := by positivity
+  nlinarith [mul_le_mul_of_nonneg_left (show (4 : ℝ) * n ≤ 6 * ((n : ℝ) - 1) by linarith) hk]
 
 /-- **Eq. (3.1)**: `ν (n/(n+1)) η_n ‖y_c‖² / (N/2) ≤ ρ_n`, from `ν ≤ n` and `(S2)`. -/
 lemma eq3_1 {D : Data n p} (hD : D ∈ I.Ecal) :
@@ -1442,7 +1489,7 @@ lemma eq3_1 {D : Data n p} (hD : D ∈ I.Ecal) :
   have hn0 : (0 : ℝ) < n := by linarith
   have key : nuPost n * ((n : ℝ) / (n + 1)) * (eta pp n * I.yc2 D) / (NN n / 2) =
       2 * nuPost n * n * I.yc2 D / (((n : ℝ) + 1) ^ 2 * NN n ^ 2 * φ0 pp ^ 2) := by
-    unfold eta; field_simp; ring
+    unfold eta; field_simp <;> ring
   rw [key]
   have hden : 0 < ((n : ℝ) + 1) ^ 2 * NN n ^ 2 * φ0 pp ^ 2 := by positivity
   calc 2 * nuPost n * n * I.yc2 D / (((n : ℝ) + 1) ^ 2 * NN n ^ 2 * φ0 pp ^ 2)
@@ -1467,7 +1514,9 @@ lemma two_xd_le (d : ℕ) (hd : 1 ≤ d) : 2 * (d : ℝ) + 3 * xd pp d p n ≤ C
   have hlp := hS.logp_le hv
   have hd1 : (1 : ℝ) ≤ d := by exact_mod_cast hd
   unfold xd CA p1_CA
-  nlinarith
+  nlinarith [mul_le_mul_of_nonneg_left hlp (by linarith : (0:ℝ) ≤ d),
+    mul_le_mul_of_nonneg_left hl (by linarith : (0:ℝ) ≤ d),
+    mul_le_mul_of_nonneg_right hd1 (by linarith : (0:ℝ) ≤ lg n)]
 
 /-- The additive term of Lemma PR: `3δ‖W_T‖ + 2δ√n|ε̄| ≤ Δ^s_n` for `T = ∅` or `1 ≤ |T| ≤ q`. -/
 lemma PR_add_le {D : Data n p} (hD : D ∈ I.Ecal) (T : Finset (Fin p)) (hT : T.card ≤ qw pp n) :
@@ -1500,7 +1549,8 @@ lemma PR_add_le {D : Data n p} (hD : D ∈ I.Ecal) (T : Finset (Fin p)) (hT : T.
   unfold Dels
   have hsl : 0 ≤ Real.sqrt (lg n) := Real.sqrt_nonneg _
   have : 2 * del pp n * Real.sqrt (I.nebar2 D) ≤ del pp n * (3 * pp.K * Real.sqrt (lg n)) := by
-    have : 2 * Real.sqrt (I.nebar2 D) ≤ 3 * pp.K * Real.sqrt (lg n) := by nlinarith
+    have : 2 * Real.sqrt (I.nebar2 D) ≤ 3 * pp.K * Real.sqrt (lg n) := by
+      nlinarith [mul_le_mul_of_nonneg_right hs2 (by positivity : (0:ℝ) ≤ pp.K * Real.sqrt (lg n))]
     nlinarith
   have : 3 * del pp n * Real.sqrt (I.WT D T) ≤ del pp n * (3 * Real.sqrt (2 * CA pp * qw pp n * lg n)) := by
     nlinarith
@@ -1527,35 +1577,38 @@ lemma S4 {D : Data n p} (hD : D ∈ I.Ecal) {J : Finset (Fin p)} (hJ : J ∈ sup
   have hS0q : S0.card ≤ qw pp n := le_trans (Nat.le_add_right _ _) (hS.s_js_le_q hv)
   have hadd := PR_add_le hv hS I hD S0 hS0q
   have hPR := I.PR_J D hD J hJ
-  set a := Real.sqrt (I.WJ D J)
-  set Δ := Dels pp n
+  set a := Real.sqrt (I.WJ D J) with ha_def
+  set Δ := Dels pp n with hΔd
   have ha0 : 0 ≤ a := Real.sqrt_nonneg _
   have hΔ0 := Dels_nonneg hv n
+  have hΔ0' : 0 ≤ Δ := hΔ0
   have hsum0 : 0 ≤ a + 3 * del pp n * Real.sqrt (I.WT D S0) + 2 * del pp n * Real.sqrt (I.nebar2 D) := by
     positivity
   have h1 : I.chi2 D J ≤ (1 + 5 * del pp n) * (a + Δ) ^ 2 := by
     refine le_trans hPR ?_
-    gcongr
-    linarith
+    have hle : a + 3 * del pp n * Real.sqrt (I.WT D S0) + 2 * del pp n * Real.sqrt (I.nebar2 D) ≤ a + Δ := by
+      linarith
+    exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hsum0 hle 2) (by linarith)
   have hasq : a ^ 2 = I.WJ D J := Real.sq_sqrt hWJ0
   have hj1 : (1 : ℝ) ≤ J.card := by exact_mod_cast hJ1
   have haj : a ≤ Real.sqrt (J.card : ℝ) * Real.sqrt (2 * CA pp * lg n) := by
-    rw [← Real.sqrt_mul (by positivity)]
+    rw [ha_def, ← Real.sqrt_mul (by positivity)]
     apply Real.sqrt_le_sqrt
     unfold tau at ha
-    nlinarith
+    nlinarith [mul_le_mul_of_nonneg_right hvk2 (by positivity : (0:ℝ) ≤ CA pp * J.card * lg n)]
   have hsj : Real.sqrt (J.card : ℝ) ≤ J.card := sqrt_le_self_of_one_le hj1
   have hsq0 : 0 ≤ Real.sqrt (2 * CA pp * lg n) := Real.sqrt_nonneg _
   have haj' : a ≤ J.card * Real.sqrt (2 * CA pp * lg n) :=
     le_trans haj (mul_le_mul_of_nonneg_right hsj hsq0)
   unfold oms
+  rw [← hΔd]
   have h5 : 1 + 5 * del pp n ≤ 2 := by linarith
   have : (1 + 5 * del pp n) * (a + Δ) ^ 2 = (1 + 5 * del pp n) * a ^ 2 + (1 + 5 * del pp n) * (2 * a * Δ + Δ ^ 2) := by ring
   have h2 : (1 + 5 * del pp n) * (2 * a * Δ + Δ ^ 2) ≤ 2 * (2 * a * Δ + Δ ^ 2) := by
     have : 0 ≤ 2 * a * Δ + Δ ^ 2 := by positivity
     nlinarith
   have h3 : 2 * (2 * a * Δ + Δ ^ 2) ≤ J.card * (2 * (2 * Real.sqrt (2 * CA pp * lg n) * Δ + Δ ^ 2)) := by
-    have : a * Δ ≤ J.card * Real.sqrt (2 * CA pp * lg n) * Δ := mul_le_mul_of_nonneg_right haj' hΔ0
+    have : a * Δ ≤ J.card * Real.sqrt (2 * CA pp * lg n) * Δ := mul_le_mul_of_nonneg_right haj' hΔ0'
     have : Δ ^ 2 ≤ J.card * Δ ^ 2 := by nlinarith [sq_nonneg Δ]
     nlinarith
   rw [hasq] at this
@@ -1596,8 +1649,11 @@ lemma S5 {D : Data n p} (hD : D ∈ Gn I) {S : Finset (Fin p)} (hSu : S ∈ undJ
     refine le_trans hPR ?_
     have h0 : 0 ≤ Real.sqrt (I.WG D S) + 3 * del pp n * Real.sqrt (I.WT D S) + 2 * del pp n * Real.sqrt (I.nebar2 D) := by
       positivity
-    gcongr
-    nlinarith
+    have hΔ0' : 0 ≤ Δ := hΔ0
+    have hΔv : Δ ≤ v * Δ := le_mul_of_one_le_left hΔ0' hv1
+    have hle : Real.sqrt (I.WG D S) + 3 * del pp n * Real.sqrt (I.WT D S) + 2 * del pp n * Real.sqrt (I.nebar2 D)
+        ≤ v * u + v * Δ := by linarith
+    exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ h0 hle 2) (by linarith)
   have hv2 : v ^ 2 = vkb pp n := Real.sq_sqrt (by linarith)
   have hu2 : u ^ 2 = Cst pp S0.card * lg n := Real.sq_sqrt (by positivity)
   have hu0' : u ≠ 0 := hu0.ne'
@@ -1605,7 +1661,7 @@ lemma S5 {D : Data n p} (hD : D ∈ Gn I) {S : Finset (Fin p)} (hSu : S ∈ undJ
   have hfin : (1 + 5 * del pp n) * (v * u + v * Δ) ^ 2 = pp.vk * (1 + iota pp S0.card n) * Cst pp S0.card * lg n := by
     unfold iota
     rw [← hu]
-    have : (v * u + v * Δ) ^ 2 = v ^ 2 * u ^ 2 * (1 + Δ / u) ^ 2 := by field_simp; ring
+    have : (v * u + v * Δ) ^ 2 = v ^ 2 * u ^ 2 * (1 + Δ / u) ^ 2 := by field_simp
     rw [this, hv2, hu2]
     field_simp
     ring
@@ -1636,7 +1692,8 @@ lemma S6 (hn : 3 ≤ n) (hp : 1 ≤ p) {D : Data n p} (hD : D ∈ I.Ecal) {Jn : 
     rw [Real.log_mul (by positivity) (by positivity), Real.log_sqrt (by linarith)]
     have := Real.log_nonneg hp'; unfold lg; linarith
   have ht : tNp n p ^ 2 = Real.log ((p : ℝ) * Real.sqrt n) / n := by
-    unfold tNp; rw [Real.sq_sqrt]; have := hl; positivity
+    unfold tNp
+    rw [Real.sq_sqrt (div_nonneg (by linarith : (0:ℝ) ≤ Real.log ((p : ℝ) * Real.sqrt n)) (Nat.cast_nonneg n))]
   have ht0 : 0 ≤ tNp n p := Real.sqrt_nonneg _
   have hsq : pp.Cβ ^ 2 * tNp n p ^ 2 ≤ pp.φ ^ 2 * bj j ^ 2 := by
     have h0 : 0 ≤ pp.Cβ * tNp n p := by positivity
@@ -1652,6 +1709,7 @@ lemma S6 (hn : 3 ≤ n) (hp : 1 ≤ p) {D : Data n p} (hD : D ∈ I.Ecal) {Jn : 
           rw [mul_div_assoc]; gcongr
       _ ≤ _ := hsq
   rw [div_le_iff₀ hn0'] at h1
+  have hm := mul_le_mul_of_nonneg_right hth (by positivity : (0:ℝ) ≤ (n : ℝ) * (pp.φ / 2) ^ 2)
   nlinarith
 
 end Consequences
@@ -1719,21 +1777,22 @@ lemma lem3_2 (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S0 m �
     rw [hj]; linarith
   -- the residual factor: `ν log(Y/X) ≤ ‖W_J‖²/2 + ρ_n + j ε^♭_n`
   have hg : 0 < NN n * φ0 pp ^ 2 := by have := hv.φ_pos; unfold φ0; positivity
+  have hφ0 : 0 < φ0 pp := by unfold φ0; linarith [hv.φ_pos]
   have hD10 := I.D10 D hE J hJ (NN n * φ0 pp ^ 2) hg (Flam_S0 hv hS I hE)
   have hchi0 := I.chi2_nonneg D hE J
   have hyc0 := I.yc2_nonneg D hE
   have heta : I.yc2 D / (((n : ℝ) + 1) * (NN n * φ0 pp ^ 2)) = eta pp n * I.yc2 D := by
-    unfold eta; field_simp
+    unfold eta; field_simp <;> ring
   rw [heta] at hD10
   set M := (n : ℝ) / (n + 1) * (I.chi2 D J + eta pp n * I.yc2 D) with hM
   have hη0 : 0 ≤ eta pp n := by unfold eta; positivity
-  have hM0 : 0 ≤ M := by positivity
+  have hM0 : 0 ≤ M := by rw [hM]; positivity
   have hν0 := nuPost_pos n
   have hlogYX : Real.log Y - Real.log X ≤ M / (NN n * (1 - dtil pp n)) := by
     rw [← Real.log_div hY0.ne' hX0.ne']
     have h1 := Real.log_le_sub_one_of_pos (div_pos hY0 hX0)
     have h2 : Y / X - 1 = (I.QS D S0 - I.QS D (S0 ∪ J)) / X := by
-      rw [hYd, hXd]; field_simp; ring
+      rw [div_sub_one hX0.ne', hYd, hXd]; ring
     have h3 : (I.QS D S0 - I.QS D (S0 ∪ J)) / X ≤ M / X := by
       apply div_le_div_of_nonneg_right _ hX0.le; rw [hM]; exact hD10
     have h4 : M / X ≤ M / (NN n * (1 - dtil pp n)) := by
@@ -1744,7 +1803,7 @@ lemma lem3_2 (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S0 m �
     have : (n : ℝ) ^ 2 - 1 ≠ 0 := by nlinarith
     have : (n : ℝ) - 1 ≠ 0 := by linarith
     have : 1 - dtil pp n ≠ 0 := by linarith
-    field_simp; ring
+    field_simp <;> ring
   have hρ := eq3_1 hv hS I hE
   have hrest : nuPost n * ((n : ℝ) / (n + 1)) * (eta pp n * I.yc2 D) / (NN n * (1 - dtil pp n)) ≤ rho pp n := by
     refine le_trans ?_ hρ
@@ -1754,7 +1813,7 @@ lemma lem3_2 (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S0 m �
       ups pp n / 2 * I.chi2 D J + nuPost n * ((n : ℝ) / (n + 1)) * (eta pp n * I.yc2 D) / (NN n * (1 - dtil pp n)) := by
     rw [← hυ, hM]
     have : 1 - dtil pp n ≠ 0 := by linarith
-    field_simp; ring
+    field_simp <;> ring
   obtain ⟨hu1, _⟩ := ups_bounds hv (by linarith) hdt
   obtain ⟨he0, _⟩ := epr_bounds hv (by linarith) hdt hS.nII.del_le
   have hW0 := I.WJ_nonneg D hE J
@@ -1762,6 +1821,7 @@ lemma lem3_2 (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S0 m �
     have h1 : ups pp n / 2 * I.chi2 D J ≤ ups pp n / 2 * ((1 + 5 * del pp n) * I.WJ D J + j * oms pp n) := by
       gcongr
     have h2 : ups pp n * (1 + 5 * del pp n) = 1 + epr pp n := by unfold epr; ring
+    have h2' : ups pp n * (1 + 5 * del pp n) * I.WJ D J = (1 + epr pp n) * I.WJ D J := by rw [h2]
     have h3 : epr pp n * I.WJ D J ≤ epr pp n * (vkb pp n * (CA pp * j * lg n)) := by
       gcongr; unfold tau at hS4a; rw [hj]; exact hS4a
     unfold efl
@@ -1787,7 +1847,7 @@ lemma lem3_2 (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S0 m �
       = I.wt (S0.card + J.card) * Real.exp (Real.log (cD pp * ((n : ℝ) + 1)) * (-(J.card : ℝ) / 2)
           + (rho pp n + J.card * efl pp n) + I.WJ D J / 2 + Real.log (I.DS D S0) * -(1 / 2)
           + Real.log Y * -nuPost n) := by
-    simp only [Real.exp_add]; field_simp
+    simp only [Real.exp_add]; field_simp <;> ring
   rw [hL, hR]
   apply mul_le_mul_of_nonneg_left _ hw1.le
   apply Real.exp_le_exp.mpr
@@ -1797,10 +1857,8 @@ lemma lem3_2 (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S0 m �
 /-! ## §3.3 Lemma 3.3 -/
 
 lemma rpow_add_le_add_rpow' {a b l : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (h0 : 0 ≤ l) (h1 : l ≤ 1) :
-    (a + b) ^ l ≤ a ^ l + b ^ l := by
-  have h := NNReal.rpow_add_le_add_rpow (⟨a, ha⟩ : NNReal) ⟨b, hb⟩ h0 h1
-  rw [← NNReal.coe_le_coe] at h
-  simpa only [NNReal.coe_rpow, NNReal.coe_add, NNReal.coe_mk] using h
+    (a + b) ^ l ≤ a ^ l + b ^ l :=
+  Real.rpow_add_le_add_rpow ha hb h0 h1
 
 /-- `(∑ a_i)^λ ≤ ∑ a_i^λ` for `0 < λ ≤ 1`, `a_i ≥ 0`. -/
 lemma rpow_sum_le {ι : Type*} (s : Finset ι) (f : ι → ℝ) (hf : ∀ i ∈ s, 0 ≤ f i) {l : ℝ} (h0 : 0 < l)
@@ -1885,7 +1943,7 @@ lemma log_rN {n p : ℕ} (vk : ℝ) (hn : 1 < lg n) (hp : 1 ≤ p) :
     have : 0 < Real.log n := hl0
     positivity
   rw [Real.log_mul (by positivity) (Real.sqrt_pos.mpr hx).ne', Real.log_rpow hp0, Real.log_sqrt hx.le,
-    Real.log_div (by positivity) hn0.ne', Real.log_rpow hl0]
+    Real.log_div (by positivity) hn0.ne', Real.log_rpow (show (0 : ℝ) < Real.log n from hl0)]
   unfold lg; ring
 
 lemma rN_pos {n p : ℕ} (vk : ℝ) (hn : 1 < lg n) (hp : 1 ≤ p) : 0 < rNKappa n p vk := by
@@ -1955,7 +2013,8 @@ lemma log_CqrN_le : Real.log (Cq pp * rNKappa n p pp.vk) ≤ Real.log (1 / 4) :=
   have : (pp.vk - 1) * Real.log p ≤ (pp.vk - 1) * (pp.A * lg n) := mul_le_mul_of_nonneg_left hlp (by linarith)
   unfold th thetaKappa at h2
   change Real.log (Cq pp) + (-(1 / 2 - pp.A * (pp.vk - 1)) * Real.log n) + pp.vk / 2 * Real.log (lg n) ≤ _ at h2
-  have : Real.log n = lg n := rfl
+  have hln : Real.log n = lg n := rfl
+  rw [hln] at h2
   nlinarith
 
 /-- **Lemma 3.3(b).** `q_n^{1/λ_n} ≤ C_q r_{n,ϰ}` and `q_n ≤ 1/2` (keeping `p` general, `2 ≤ p ≤ n^A`). -/
@@ -1966,9 +2025,9 @@ lemma lem3_3b : qn pp p n ^ (1 / lam pp n) ≤ Cq pp * rNKappa n p pp.vk ∧ qn 
   have hrN := rN_pos pp.vk (by linarith) hp1
   have hCq := hv.Cq_pos
   have hq := qn_pos hv hS
-  have hλ0 := hN.lam_pos hv
-  have hλ1 := hN.lam_le_one hv
-  have hλh := hN.lam_ge_half hv
+  have hlam0 := hN.lam_pos hv
+  have hlam1 := hN.lam_le_one hv
+  have hlamh := hN.lam_ge_half hv
   have hvk := hv.one_le_vk
   have hvk32 := hv.vk_le
   have hvkb := vk_le_vkb hv n
@@ -1983,7 +2042,7 @@ lemma lem3_3b : qn pp p n ^ (1 / lam pp n) ≤ Cq pp * rNKappa n p pp.vk ∧ qn 
     unfold lam; have : 1 - 1 / lg n ≠ 0 := by
       have : 1 / lg n ≤ 1 / 8 := by gcongr
       linarith
-    field_simp
+    field_simp <;> ring
   have hy : 1 / lg n ≤ 1 / 8 := by gcongr
   have hy0 : 0 < 1 / lg n := by positivity
   have hσ0 : 0 ≤ σ := by
@@ -1997,12 +2056,14 @@ lemma lem3_3b : qn pp p n ^ (1 / lam pp n) ≤ Cq pp * rNKappa n p pp.vk ∧ qn 
       rw [div_sub_one (by linarith), div_le_iff₀ (by linarith)] at this
       nlinarith
     have : vkb pp n / (1 - 1 / lg n) ≤ pp.vk * (1 + 4 * (1 / lg n)) := by
-      rw [div_le_iff₀ (by linarith)]; nlinarith
+      rw [div_le_iff₀ (by linarith)]
+      have hy2 : 4 * (1 / lg n) ^ 2 ≤ 2 * (1 / lg n) := by nlinarith
+      nlinarith [mul_le_mul_of_nonneg_left hy2 (by linarith : (0:ℝ) ≤ pp.vk)]
     rw [hσ, hinv]
     have : (vkb pp n / (1 - 1 / lg n) - pp.vk) * lg n ≤ pp.vk * (4 * (1 / lg n)) * lg n := by
       gcongr; linarith
     calc (vkb pp n / (1 - 1 / lg n) - pp.vk) * lg n ≤ pp.vk * (4 * (1 / lg n)) * lg n := this
-      _ = 4 * pp.vk := by field_simp
+      _ = 4 * pp.vk := by field_simp <;> ring
   -- the exponent of `q_n^{1/λ_n}`
   have hlq := log_qn hv hS
   have hlogcDn : Real.log (cD pp * ((n : ℝ) + 1)) ≥ Real.log (cD pp) + lg n := by
@@ -2012,7 +2073,7 @@ lemma lem3_3b : qn pp p n ^ (1 / lam pp n) ≤ Cq pp * rNKappa n p pp.vk ∧ qn 
   have hlogq1 : 1 / lam pp n * Real.log (qn pp p n) =
       -Real.log 2 + (1 / lam pp n - 1) * Real.log p - (1 / 2) * Real.log (cD pp * ((n : ℝ) + 1)) + efl pp n
         + (1 / lam pp n) * (Real.log (lg n) / 2) := by
-    rw [hlq]; field_simp; ring
+    rw [hlq]; field_simp <;> ring
   have hloglog : σ * Real.log (lg n) ≤ 1.2 * 2 := by
     have h1 := log_le_div_e (show 0 < lg n by linarith)
     have he := Real.exp_one_gt_d9
@@ -2042,13 +2103,13 @@ lemma lem3_3b : qn pp p n ^ (1 / lam pp n) ≤ Cq pp * rNKappa n p pp.vk ∧ qn 
     rw [one_div, Real.log_inv, show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow]; norm_num
   have hlq2 : Real.log (qn pp p n) ≤ Real.log (1 / 2) := by
     rw [one_div, Real.log_inv]
-    have hb2 : Real.log (qn pp p n) = lam pp n * (1 / lam pp n * Real.log (qn pp p n)) := by field_simp
+    have hb2 : Real.log (qn pp p n) = lam pp n * (1 / lam pp n * Real.log (qn pp p n)) := by field_simp <;> ring
     rw [hb2]
     have : lam pp n * (1 / lam pp n * Real.log (qn pp p n)) ≤ lam pp n * Real.log (Cq pp * rNKappa n p pp.vk) :=
-      mul_le_mul_of_nonneg_left hb1 hλ0.le
+      mul_le_mul_of_nonneg_left hb1 hlam0.le
     rw [hlog4] at hc4
     have : lam pp n * Real.log (Cq pp * rNKappa n p pp.vk) ≤ lam pp n * (-2 * Real.log 2) :=
-      mul_le_mul_of_nonneg_left hc4 hλ0.le
+      mul_le_mul_of_nonneg_left hc4 hlam0.le
     nlinarith
   exact (Real.log_le_log_iff hq (by norm_num)).mp hlq2
 
@@ -2096,36 +2157,36 @@ lemma lem3_3a (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S0 m 
       ENNReal.ofReal (4 * Real.exp 1 * Ksel S0.card j1 * qn pp p n ^ (j1 + 1)) := by
   have hN := hS.nII
   have hl := hN.lg_ge hv
-  have hλ0 := hN.lam_pos hv
-  have hλ1 := hN.lam_le_one hv
+  have hlam0 := hN.lam_pos hv
+  have hlam1 := hN.lam_le_one hv
   have hvk1 := one_le_vkb hv n
   have hCA := hv.CA_pos
   have hb := hv.bsc_ge
   have hCR := hv.CR_pos
   have hn0 : (0 : ℝ) < n := by have := hN.n_ge hv; linarith
   have hsn : 0 < Real.sqrt n := Real.sqrt_pos.mpr hn0
-  set λn := lam pp n with hλn
+  set lamn := lam pp n with hlamn
   -- the per-`J` function after the power
   set g : Finset (Fin p) → Data n p → ℝ := fun J D =>
-    aj pp I.wt S0.card J.card n ^ λn *
-      (if I.WJ D J ≤ vkb pp n * tau pp J.card n then Real.exp (λn * I.WJ D J / 2) else 0) with hg
-  have hpow : ∀ D J, upsTerm I D J ^ λn = g J D := by
+    aj pp I.wt S0.card J.card n ^ lamn *
+      (if I.WJ D J ≤ vkb pp n * tau pp J.card n then Real.exp (lamn * I.WJ D J / 2) else 0) with hg
+  have hpow : ∀ D J, upsTerm I D J ^ lamn = g J D := by
     intro D J
     simp only [hg, upsTerm]
     split_ifs
     · rw [Real.mul_rpow (aj_nonneg I hv _) (Real.exp_pos _).le, ← Real.exp_mul]; congr 2; ring
-    · rw [Real.zero_rpow hλ0.ne', mul_zero]
+    · rw [Real.zero_rpow hlam0.ne', mul_zero]
   have hg0 : ∀ J D, 0 ≤ g J D := by
     intro J D; simp only [hg]
     have := aj_nonneg I hv (n := n) J.card
     split_ifs <;> positivity
   -- pointwise: `Υ^λ ≤ ∑_J g_J`
-  have hpt : ∀ D, ENNReal.ofReal (Ups I j1 D ^ λn) ≤ ∑ J ∈ supJ p S0 m j1, ENNReal.ofReal (g J D) := by
+  have hpt : ∀ D, ENNReal.ofReal (Ups I j1 D ^ lamn) ≤ ∑ J ∈ supJ p S0 m j1, ENNReal.ofReal (g J D) := by
     intro D
     rw [← ENNReal.ofReal_sum_of_nonneg (fun J _ => hg0 J D)]
     apply ENNReal.ofReal_le_ofReal
     unfold Ups
-    refine le_trans (rpow_sum_le _ _ (fun J _ => upsTerm_nonneg I hv D J) hλ0 hλ1) (le_of_eq ?_)
+    refine le_trans (rpow_sum_le _ _ (fun J _ => upsTerm_nonneg I hv D J) hlam0 hlam1) (le_of_eq ?_)
     exact sum_congr rfl fun J _ => hpow D J
   have hmeas : ∀ J ∈ supJ p S0 m j1, AEMeasurable (fun D => ENNReal.ofReal (g J D)) μ := by
     intro J _
@@ -2136,7 +2197,7 @@ lemma lem3_3a (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S0 m 
       ((measurable_const.mul (I.WJ_meas J)).div_const 2).exp measurable_const)
   -- each `J`: Lemma SC(c) with radius `(ϰ̄_n τ_j)^{1/2}` and power `λ_n`
   have hJ : ∀ J ∈ supJ p S0 m j1, ∫⁻ D, ENNReal.ofReal (g J D) ∂μ ≤
-      ENNReal.ofReal (aj pp I.wt S0.card J.card n ^ λn * (lg n ^ ((J.card : ℝ) / 2) + 1)) := by
+      ENNReal.ofReal (aj pp I.wt S0.card J.card n ^ lamn * (lg n ^ ((J.card : ℝ) / 2) + 1)) := by
     intro J hJm
     obtain ⟨hJd, hJ1, hJmm⟩ := mem_supJ.mp hJm
     have hJ0 : J ∈ supJ p S0 m 0 := mem_supJ.mpr ⟨hJd, by omega, hJmm⟩
@@ -2148,8 +2209,12 @@ lemma lem3_3a (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S0 m 
     have hR0sq : R0 ^ 2 = R2 := Real.sq_sqrt hR2pos.le
     have h4 : 4 * (J.card : ℝ) ≤ R0 ^ 2 := by
       rw [hR0sq, hR2]; unfold tau CA p1_CA
-      have := hv.one_le_A
-      nlinarith
+      have hA := hv.one_le_A
+      have h8 : (4 : ℝ) ≤ (8 + 3 * pp.A) * lg n := by nlinarith
+      have h1 : (4 : ℝ) * J.card ≤ (8 + 3 * pp.A) * J.card * lg n := by
+        nlinarith [mul_le_mul_of_nonneg_right h8 (by linarith : (0:ℝ) ≤ J.card)]
+      calc 4 * (J.card : ℝ) ≤ (8 + 3 * pp.A) * J.card * lg n := h1
+        _ ≤ vkb pp n * ((8 + 3 * pp.A) * J.card * lg n) := le_mul_of_one_le_left (by positivity) hvk1
     -- radius `≤ C_R log n ≤ √n/(6𝖻³) ≤ √n/(16𝖻)`
     have hR2le : R2 ≤ (CR pp * lg n) ^ 2 := by
       have hm : (J.card : ℝ) ≤ pp.cw * lg n := le_trans (by exact_mod_cast hJmm) hS.m_le
@@ -2165,7 +2230,8 @@ lemma lem3_3a (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S0 m 
         have : 0 ≤ (8 + 3 * pp.A) * J.card * lg n := by positivity
         nlinarith
       have h2 : 2 * ((8 + 3 * pp.A) * (pp.cw * lg n) * lg n) ≤ 48 * ((pp.cw + pp.s) * (pp.A + 2) + 1) * lg n ^ 2 := by
-        have : 0 ≤ lg n ^ 2 := by positivity
+        have hk : 2 * (8 + 3 * pp.A) * pp.cw ≤ 48 * ((pp.cw + pp.s) * (pp.A + 2) + 1) := by nlinarith
+        have := mul_le_mul_of_nonneg_right hk (by positivity : (0:ℝ) ≤ lg n ^ 2)
         nlinarith
       linarith
     have hR0le : R0 ≤ CR pp * lg n := by
@@ -2173,57 +2239,60 @@ lemma lem3_3a (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S0 m 
     have hR0n : R0 ≤ Real.sqrt n / (16 * bsc pp) := by
       have h := hN.CR_le
       have : Real.sqrt n / (6 * bsc pp ^ 3) ≤ Real.sqrt n / (16 * bsc pp) := by
-        apply div_le_div_of_nonneg_left hsn.le (by positivity); nlinarith
+        apply div_le_div_of_nonneg_left hsn.le (by positivity)
+        have h16 : (16 : ℝ) ≤ 6 * bsc pp ^ 2 := by nlinarith
+        nlinarith [mul_le_mul_of_nonneg_left h16 (by linarith : (0:ℝ) ≤ bsc pp)]
       linarith
     have hκ : pp.vk + 24 * bsc pp ^ 3 * R0 / Real.sqrt n ≤ vkb pp n := by
       have := vkb_sub (pp := pp) n
       have : 24 * bsc pp ^ 3 * R0 / Real.sqrt n ≤ 24 * bsc pp ^ 3 * CR pp * (lg n / Real.sqrt n) := by
         rw [mul_div_assoc', div_le_div_iff_of_pos_right hsn]; nlinarith [pow_pos (by linarith : (0:ℝ) < bsc pp) 3]
       linarith
-    have hλκ : λn * (pp.vk + 24 * bsc pp ^ 3 * R0 / Real.sqrt n) ≤ 1 - 1 / lg n := by
-      rw [← hN.lam_vkb hv]; exact mul_le_mul_of_nonneg_left hκ hλ0.le
-    have hλκ1 : λn * (pp.vk + 24 * bsc pp ^ 3 * R0 / Real.sqrt n) < 1 := by
+    have hlamκ : lamn * (pp.vk + 24 * bsc pp ^ 3 * R0 / Real.sqrt n) ≤ 1 - 1 / lg n := by
+      rw [← hN.lam_vkb hv]; exact mul_le_mul_of_nonneg_left hκ hlam0.le
+    have hlamκ1 : lamn * (pp.vk + 24 * bsc pp ^ 3 * R0 / Real.sqrt n) < 1 := by
       have : 0 < 1 / lg n := by positivity
       linarith
-    have hSC := I.SCc J hJ0 R0 λn hR0pos h4 hR0n hλ0 hλ1 hλκ1
+    have hSC := I.SCc J hJ0 R0 lamn hR0pos h4 hR0n hlam0 hlam1 hlamκ1
     rw [hR0sq] at hSC
     -- `(1 - λκ)^{-j/2} ≤ (log n)^{j/2}` and `e^{-2R₀²} ≤ 1`
-    have hb1 : (1 - λn * (pp.vk + 24 * bsc pp ^ 3 * R0 / Real.sqrt n)) ^ (-(J.card : ℝ) / 2)
+    have hb1 : (1 - lamn * (pp.vk + 24 * bsc pp ^ 3 * R0 / Real.sqrt n)) ^ (-(J.card : ℝ) / 2)
         + Real.exp (-2 * R2) ≤ lg n ^ ((J.card : ℝ) / 2) + 1 := by
-      have hy : 1 / lg n ≤ 1 - λn * (pp.vk + 24 * bsc pp ^ 3 * R0 / Real.sqrt n) := by linarith
+      have hy : 1 / lg n ≤ 1 - lamn * (pp.vk + 24 * bsc pp ^ 3 * R0 / Real.sqrt n) := by linarith
       have hy0 : 0 < 1 / lg n := by positivity
-      have e1 : (1 - λn * (pp.vk + 24 * bsc pp ^ 3 * R0 / Real.sqrt n)) ^ (-(J.card : ℝ) / 2) ≤
+      have e1 : (1 - lamn * (pp.vk + 24 * bsc pp ^ 3 * R0 / Real.sqrt n)) ^ (-(J.card : ℝ) / 2) ≤
           lg n ^ ((J.card : ℝ) / 2) := by
         rw [show -(J.card : ℝ) / 2 = -((J.card : ℝ) / 2) by ring, Real.rpow_neg (by linarith)]
         have : (1 / lg n) ^ ((J.card : ℝ) / 2) ≤
-            (1 - λn * (pp.vk + 24 * bsc pp ^ 3 * R0 / Real.sqrt n)) ^ ((J.card : ℝ) / 2) :=
+            (1 - lamn * (pp.vk + 24 * bsc pp ^ 3 * R0 / Real.sqrt n)) ^ ((J.card : ℝ) / 2) :=
           Real.rpow_le_rpow hy0.le hy (by positivity)
         rw [one_div, Real.inv_rpow (by linarith)] at this
         have hp : 0 < lg n ^ ((J.card : ℝ) / 2) := Real.rpow_pos_of_pos (by linarith) _
-        calc ((1 - λn * (pp.vk + 24 * bsc pp ^ 3 * R0 / Real.sqrt n)) ^ ((J.card : ℝ) / 2))⁻¹
+        calc ((1 - lamn * (pp.vk + 24 * bsc pp ^ 3 * R0 / Real.sqrt n)) ^ ((J.card : ℝ) / 2))⁻¹
             ≤ ((lg n ^ ((J.card : ℝ) / 2))⁻¹)⁻¹ := inv_anti₀ (by positivity) this
           _ = _ := inv_inv _
       have e2 : Real.exp (-2 * R2) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith)
       linarith
-    have hmul : ∀ D, ENNReal.ofReal (g J D) = ENNReal.ofReal (aj pp I.wt S0.card J.card n ^ λn) *
-        ENNReal.ofReal (if I.WJ D J ≤ R2 then Real.exp (λn * I.WJ D J / 2) else 0) := by
+    have hmul : ∀ D, ENNReal.ofReal (g J D) = ENNReal.ofReal (aj pp I.wt S0.card J.card n ^ lamn) *
+        ENNReal.ofReal (if I.WJ D J ≤ R2 then Real.exp (lamn * I.WJ D J / 2) else 0) := by
       intro D
+      simp only [hg, hR2]
       rw [← ENNReal.ofReal_mul (by have := aj_nonneg I hv (n := n) J.card; positivity)]
     simp_rw [hmul]
     rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
-    calc ENNReal.ofReal (aj pp I.wt S0.card J.card n ^ λn) *
-          ∫⁻ D, ENNReal.ofReal (if I.WJ D J ≤ R2 then Real.exp (λn * I.WJ D J / 2) else 0) ∂μ
-        ≤ ENNReal.ofReal (aj pp I.wt S0.card J.card n ^ λn) * ENNReal.ofReal (lg n ^ ((J.card : ℝ) / 2) + 1) := by
+    calc ENNReal.ofReal (aj pp I.wt S0.card J.card n ^ lamn) *
+          ∫⁻ D, ENNReal.ofReal (if I.WJ D J ≤ R2 then Real.exp (lamn * I.WJ D J / 2) else 0) ∂μ
+        ≤ ENNReal.ofReal (aj pp I.wt S0.card J.card n ^ lamn) * ENNReal.ofReal (lg n ^ ((J.card : ℝ) / 2) + 1) := by
           gcongr
           exact le_trans hSC (ENNReal.ofReal_le_ofReal hb1)
       _ = _ := by rw [← ENNReal.ofReal_mul (by have := aj_nonneg I hv (n := n) J.card; positivity)]
   -- sum over `J`, grouped by size
-  have hlint : ∫⁻ D, ENNReal.ofReal (Ups I j1 D ^ λn) ∂μ ≤
-      ENNReal.ofReal (∑ J ∈ supJ p S0 m j1, aj pp I.wt S0.card J.card n ^ λn * (lg n ^ ((J.card : ℝ) / 2) + 1)) := by
-    calc ∫⁻ D, ENNReal.ofReal (Ups I j1 D ^ λn) ∂μ ≤ ∫⁻ D, ∑ J ∈ supJ p S0 m j1, ENNReal.ofReal (g J D) ∂μ :=
+  have hlint : ∫⁻ D, ENNReal.ofReal (Ups I j1 D ^ lamn) ∂μ ≤
+      ENNReal.ofReal (∑ J ∈ supJ p S0 m j1, aj pp I.wt S0.card J.card n ^ lamn * (lg n ^ ((J.card : ℝ) / 2) + 1)) := by
+    calc ∫⁻ D, ENNReal.ofReal (Ups I j1 D ^ lamn) ∂μ ≤ ∫⁻ D, ∑ J ∈ supJ p S0 m j1, ENNReal.ofReal (g J D) ∂μ :=
           lintegral_mono hpt
       _ = ∑ J ∈ supJ p S0 m j1, ∫⁻ D, ENNReal.ofReal (g J D) ∂μ := lintegral_finsetSum' _ hmeas
-      _ ≤ ∑ J ∈ supJ p S0 m j1, ENNReal.ofReal (aj pp I.wt S0.card J.card n ^ λn * (lg n ^ ((J.card : ℝ) / 2) + 1)) :=
+      _ ≤ ∑ J ∈ supJ p S0 m j1, ENNReal.ofReal (aj pp I.wt S0.card J.card n ^ lamn * (lg n ^ ((J.card : ℝ) / 2) + 1)) :=
           sum_le_sum hJ
       _ = _ := by
           rw [ENNReal.ofReal_sum_of_nonneg]
@@ -2232,10 +2301,10 @@ lemma lem3_3a (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S0 m 
           positivity
   refine le_trans hlint (ENNReal.ofReal_le_ofReal ?_)
   -- the real sum
-  set F : ℕ → ℝ := fun j => aj pp I.wt S0.card j n ^ λn * (lg n ^ ((j : ℝ) / 2) + 1) with hF
+  set F : ℕ → ℝ := fun j => aj pp I.wt S0.card j n ^ lamn * (lg n ^ ((j : ℝ) / 2) + 1) with hF
   set M := (univ \ S0).card with hM
   have hMp : M = p - S0.card := by
-    rw [hM, card_sdiff (subset_univ _), card_univ, Fintype.card_fin]
+    rw [hM, card_sdiff_of_subset (subset_univ _), card_univ, Fintype.card_fin]
   have hsum1 : ∑ J ∈ supJ p S0 m j1, F J.card =
       ∑ j ∈ range (M + 1), (M.choose j : ℝ) * (if j1 < j ∧ j ≤ m then F j else 0) := by
     unfold supJ
@@ -2247,7 +2316,7 @@ lemma lem3_3a (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S0 m 
   have hq0 := qn_pos hv hS
   set q := qn pp p n with hqd
   have hterm : ∀ j ∈ range (M + 1), (M.choose j : ℝ) * (if j1 < j ∧ j ≤ m then F j else 0) ≤
-      (if j1 < j then 4 * Real.exp (λn * rho pp n) * ((j : ℝ) + 1) ^ S0.card * q ^ j else 0) := by
+      (if j1 < j then 4 * Real.exp (lamn * rho pp n) * ((j : ℝ) + 1) ^ S0.card * q ^ j else 0) := by
     intro j hj
     have hjM : j ≤ M := by simp at hj; omega
     split_ifs with h1 h2 h2
@@ -2266,21 +2335,21 @@ lemma lem3_3a (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S0 m 
       rw [← hMp] at hD3
       have hr : 0 < I.wt (S0.card + j) / I.wt S0.card := div_pos (I.wt_pos _) (I.wt_pos _)
       have hT := term_bound (X := (M.choose j : ℝ)) (r := I.wt (S0.card + j) / I.wt S0.card)
-        (c := cD pp * ((n : ℝ) + 1)) (lg := lg n) (P := p) (ρ := rho pp n) (ε := efl pp n) (l := λn) (s0 := S0.card)
+        (c := cD pp * ((n : ℝ) + 1)) (lg := lg n) (P := p) (ρ := rho pp n) (ε := efl pp n) (l := lamn) (s0 := S0.card)
         hX1 hXP (by exact_mod_cast (le_trans one_le_two hS.p_ge)) hr hD3 (by have := hv.cD_pos; positivity)
-        (by linarith) hλ0 hλ1
+        (by linarith) hlam0 hlam1
       simp only [hF]
       unfold aj
       exact le_trans (le_of_eq (by ring)) hT
     · exact absurd h1.1 h2
     · rw [mul_zero]; positivity
     · rw [mul_zero]
-  have hsum2 : ∑ j ∈ range (M + 1), (if j1 < j then 4 * Real.exp (λn * rho pp n) * ((j : ℝ) + 1) ^ S0.card * q ^ j else 0)
-      = 4 * Real.exp (λn * rho pp n) * ∑ j ∈ (range (M + 1)).filter (fun j => j1 < j), ((j : ℝ) + 1) ^ S0.card * q ^ j := by
+  have hsum2 : ∑ j ∈ range (M + 1), (if j1 < j then 4 * Real.exp (lamn * rho pp n) * ((j : ℝ) + 1) ^ S0.card * q ^ j else 0)
+      = 4 * Real.exp (lamn * rho pp n) * ∑ j ∈ (range (M + 1)).filter (fun j => j1 < j), ((j : ℝ) + 1) ^ S0.card * q ^ j := by
     rw [← sum_filter, mul_sum]; apply sum_congr rfl; intro j _; ring
   have htail := sum_tail_le_Ksel S0.card j1 ((range (M + 1)).filter (fun j => j1 < j))
     (fun j hj => (mem_filter.mp hj).2) hq0.le hq.2
-  have hρ : Real.exp (λn * rho pp n) ≤ Real.exp 1 := by
+  have hρ : Real.exp (lamn * rho pp n) ≤ Real.exp 1 := by
     apply Real.exp_le_exp.mpr
     have := hN.rho_le
     have hρ0 : 0 ≤ rho pp n := by
@@ -2288,12 +2357,12 @@ lemma lem3_3a (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S0 m 
       unfold rho φ0; positivity
     nlinarith
   have hK0 : 0 ≤ Ksel S0.card j1 * q ^ (j1 + 1) := by have := Ksel_pos S0.card j1; positivity
-  calc ∑ J ∈ supJ p S0 m j1, aj pp I.wt S0.card J.card n ^ λn * (lg n ^ ((J.card : ℝ) / 2) + 1)
+  calc ∑ J ∈ supJ p S0 m j1, aj pp I.wt S0.card J.card n ^ lamn * (lg n ^ ((J.card : ℝ) / 2) + 1)
       = ∑ J ∈ supJ p S0 m j1, F J.card := rfl
     _ = _ := hsum1
     _ ≤ _ := sum_le_sum hterm
     _ = _ := hsum2
-    _ ≤ 4 * Real.exp (λn * rho pp n) * (Ksel S0.card j1 * q ^ (j1 + 1)) := by gcongr
+    _ ≤ 4 * Real.exp (lamn * rho pp n) * (Ksel S0.card j1 * q ^ (j1 + 1)) := by gcongr
     _ ≤ 4 * Real.exp 1 * (Ksel S0.card j1 * q ^ (j1 + 1)) := by gcongr
     _ = _ := by ring
 
@@ -2304,38 +2373,38 @@ lemma lem3_3c (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S0 m 
     μ {D | Θ * qn pp p n ^ (((j1 : ℝ) + 1) / lam pp n) < Ups I j1 D} ≤
       ENNReal.ofReal (4 * Real.exp 1 * Ksel S0.card j1 * Θ ^ (-(1 / 2 : ℝ))) := by
   have hN := hS.nII
-  have hλ0 := hN.lam_pos hv
-  have hλh := hN.lam_ge_half hv
+  have hlam0 := hN.lam_pos hv
+  have hlamh := hN.lam_ge_half hv
   have hq0 := qn_pos hv hS
-  set λn := lam pp n
-  set c := Θ ^ λn * qn pp p n ^ (j1 + 1) with hc
-  have hc0 : 0 < c := by positivity
-  have hsub : {D | Θ * qn pp p n ^ (((j1 : ℝ) + 1) / λn) < Ups I j1 D} ⊆
-      {D | ENNReal.ofReal c ≤ ENNReal.ofReal (Ups I j1 D ^ λn)} := by
+  set lamn := lam pp n
+  set c := Θ ^ lamn * qn pp p n ^ (j1 + 1) with hc
+  have hc0 : 0 < c := by rw [hc]; positivity
+  have hsub : {D | Θ * qn pp p n ^ (((j1 : ℝ) + 1) / lamn) < Ups I j1 D} ⊆
+      {D | ENNReal.ofReal c ≤ ENNReal.ofReal (Ups I j1 D ^ lamn)} := by
     intro D hD
     simp only [Set.mem_setOf_eq] at hD ⊢
     apply ENNReal.ofReal_le_ofReal
-    have h0 : 0 ≤ Θ * qn pp p n ^ (((j1 : ℝ) + 1) / λn) := by positivity
-    have := Real.rpow_le_rpow h0 hD.le hλ0.le
+    have h0 : 0 ≤ Θ * qn pp p n ^ (((j1 : ℝ) + 1) / lamn) := by positivity
+    have := Real.rpow_le_rpow h0 hD.le hlam0.le
     rw [Real.mul_rpow (by linarith) (by positivity), ← Real.rpow_mul hq0.le,
-      div_mul_cancel₀ _ hλ0.ne', show ((j1 : ℝ) + 1) = ((j1 + 1 : ℕ) : ℝ) by push_cast; ring,
+      div_mul_cancel₀ _ hlam0.ne', show ((j1 : ℝ) + 1) = ((j1 + 1 : ℕ) : ℝ) by norm_num,
       Real.rpow_natCast] at this
     exact this
-  have hmeas : AEMeasurable (fun D => ENNReal.ofReal (Ups I j1 D ^ λn)) μ :=
-    (ENNReal.measurable_ofReal.comp ((Ups_measurable I j1).pow_const λn)).aemeasurable
+  have hmeas : AEMeasurable (fun D => ENNReal.ofReal (Ups I j1 D ^ lamn)) μ :=
+    (ENNReal.measurable_ofReal.comp ((Ups_measurable I j1).pow_const lamn)).aemeasurable
   refine le_trans (measure_mono hsub) (le_trans (meas_ge_le_lintegral_div hmeas
     (by simpa using hc0) ENNReal.ofReal_ne_top) ?_)
   refine le_trans (ENNReal.div_le_div_right (lem3_3a hv hS I j1) _) ?_
   rw [← ENNReal.ofReal_div_of_pos hc0]
   apply ENNReal.ofReal_le_ofReal
   have hK := Ksel_pos S0.card j1
-  have hΘl : (Θ ^ λn)⁻¹ ≤ Θ ^ (-(1 / 2 : ℝ)) := by
+  have hΘl : (Θ ^ lamn)⁻¹ ≤ Θ ^ (-(1 / 2 : ℝ)) := by
     rw [← Real.rpow_neg (by linarith)]; exact Real.rpow_le_rpow_of_exponent_le hΘ (by linarith)
-  have hΘp : 0 < Θ ^ λn := by positivity
+  have hΘp : 0 < Θ ^ lamn := by positivity
   have hqp : 0 < qn pp p n ^ (j1 + 1) := by positivity
   have : 4 * Real.exp 1 * Ksel S0.card j1 * qn pp p n ^ (j1 + 1) / c =
-      4 * Real.exp 1 * Ksel S0.card j1 * (Θ ^ λn)⁻¹ := by
-    rw [hc]; field_simp
+      4 * Real.exp 1 * Ksel S0.card j1 * (Θ ^ lamn)⁻¹ := by
+    rw [hc]; field_simp <;> ring
   rw [this]
   gcongr
 
@@ -2344,6 +2413,7 @@ lemma lem3_3c (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S0 m 
 lemma card_union_sdiff (S S0 : Finset (Fin p)) : (S ∪ S0).card = S.card + (S0 \ S).card := by
   rw [← union_sdiff_self_eq_union, card_union_of_disjoint disjoint_sdiff]
 
+set_option maxHeartbeats 400000 in
 /-- **(U2)** (sharp bound when `|J'(S)| ≤ j_*`), on `ℰ`, `n ≥ n_II`:
 `ℓ(S)/ℓ(S') ≤ (2p)^{|J(S)|} (n+1)^{|J(S)|/2} exp{-min(V_S/8, n/5) + ρ_n}`. -/
 lemma U2 (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S0 m μ bj varw)
@@ -2358,7 +2428,7 @@ lemma U2 (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S0 m μ bj
   have hNφ := hN.Nφ_ge
   set d := (S0 \ S).card with hd
   have hd1 : 1 ≤ d := Finset.card_pos.mpr hJne
-  have hcardS' := card_union_sdiff S S0
+  have hcardS' : (S ∪ S0).card = S.card + d := card_union_sdiff S S0
   -- `(F_λ)` on `S'` and on `S`
   have hS0ne : S0.Nonempty := Finset.card_pos.mp (by have := hS.s0_ge; omega)
   have hS'ne : (S ∪ S0).Nonempty := hS0ne.mono subset_union_right
@@ -2394,7 +2464,7 @@ lemma U2 (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S0 m μ bj
     have h2y : 2 / ((n : ℝ) + 1) * I.yc2 D ≤ 8 * (ME pp + 1) := by
       rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity)]; nlinarith
     have : NN n * (1 + dpp pp n) = NN n + NN n * eps1 pp n + (12 * b0 + 8) * (ME pp + 1) := by
-      unfold dpp; field_simp; ring
+      unfold dpp; field_simp <;> ring
     rw [this, hEn]; nlinarith
   have hEn_lo : NN n / 2 ≤ En := by nlinarith
   have hEn_hi : En ≤ 2 * NN n := by nlinarith
@@ -2420,7 +2490,7 @@ lemma U2 (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S0 m μ bj
   have hνn : nuPost n ≤ n := by unfold nuPost a0; linarith
   have hνn2 : (n : ℝ) / 2 ≤ nuPost n := by unfold nuPost a0; linarith
   set α := nuPost n * ((n : ℝ) / (n + 1)) with hα
-  have hα0 : 0 < α := by positivity
+  have hα0 : 0 < α := by rw [hα]; positivity
   have hD5 := I.D5 D hE S hS'ne hFS'
   -- `ν x ≥ min(V/8, n/5) - ρ`
   have hνx : min (I.VS D S / 8) (n / 5) - rho pp n ≤ nuPost n * ((I.QS D S - I.QS D (S ∪ S0)) / Z) := by
@@ -2430,7 +2500,7 @@ lemma U2 (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S0 m μ bj
       have hx0 : 0 ≤ (I.QS D S - I.QS D (S ∪ S0)) / Z := div_nonneg (by linarith) hZ0.le
       by_cases hc : eta pp n * I.yc2 D ≤ I.VS D S
       · have : α * (I.VS D S - eta pp n * I.yc2 D) / (En + I.VS D S) ≤ α * (I.VS D S - eta pp n * I.yc2 D) / Z :=
-          div_le_div_of_nonneg_left (by nlinarith) hZ0 hi
+          div_le_div_of_nonneg_left (mul_nonneg hα0.le (by linarith)) hZ0 hi
         have : α * (I.VS D S - eta pp n * I.yc2 D) / Z ≤ nuPost n * ((I.QS D S - I.QS D (S ∪ S0)) / Z) := by
           rw [mul_div_assoc']
           apply div_le_div_of_nonneg_right _ hZ0.le
@@ -2438,16 +2508,16 @@ lemma U2 (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S0 m μ bj
         linarith
       · push_neg at hc
         have : α * (I.VS D S - eta pp n * I.yc2 D) / (En + I.VS D S) ≤ 0 :=
-          div_nonpos_of_nonpos_of_nonneg (by nlinarith) (by linarith)
+          div_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonneg_of_nonpos hα0.le (by linarith)) (by linarith)
         have : 0 ≤ nuPost n * ((I.QS D S - I.QS D (S ∪ S0)) / Z) := mul_nonneg hν.le hx0
         linarith
     have step2 : α * (eta pp n * I.yc2 D) / (En + I.VS D S) ≤ rho pp n := by
       have h31 := eq3_1 hv hS I hE
       have : α * (eta pp n * I.yc2 D) / (En + I.VS D S) ≤ α * (eta pp n * I.yc2 D) / (NN n / 2) := by
         apply div_le_div_of_nonneg_left (by positivity) (by positivity); linarith
-      rw [hα] at this; linarith
+      rw [hα] at this ⊢; linarith
     have step3 : min (I.VS D S / 8) (n / 5) ≤ α * I.VS D S / (En + I.VS D S) := by
-      rcases le_or_lt (I.VS D S) En with hc | hc
+      rcases le_or_gt (I.VS D S) En with hc | hc
       · have : I.VS D S / 8 ≤ α * I.VS D S / (En + I.VS D S) := by
           rw [le_div_iff₀ (by linarith)]
           have hαE : En + I.VS D S ≤ 4 * NN n := by linarith
@@ -2456,7 +2526,10 @@ lemma U2 (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S0 m μ bj
             have h2 : NN n / 2 ≤ (n : ℝ) / 2 * ((n : ℝ) / (n + 1)) := by
               unfold NN; rw [div_mul_div_comm, le_div_iff₀ (by positivity)]; nlinarith
             linarith
-          nlinarith
+          calc I.VS D S / 8 * (En + I.VS D S) ≤ I.VS D S / 8 * (4 * NN n) :=
+                mul_le_mul_of_nonneg_left hαE (by linarith)
+            _ = NN n / 2 * I.VS D S := by ring
+            _ ≤ α * I.VS D S := mul_le_mul_of_nonneg_right hα8 hV0
         exact le_trans (min_le_left _ _) this
       · have : (n : ℝ) / 5 ≤ α * I.VS D S / (En + I.VS D S) := by
           rw [le_div_iff₀ (by linarith)]
@@ -2466,11 +2539,14 @@ lemma U2 (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S0 m μ bj
             have : (n : ℝ) / 5 * 2 ≤ (n : ℝ) / 2 * ((n : ℝ) / (n + 1)) := by
               rw [div_mul_div_comm, le_div_iff₀ (by positivity)]; nlinarith
             linarith
-          nlinarith
+          calc (n : ℝ) / 5 * (En + I.VS D S) ≤ (n : ℝ) / 5 * (2 * I.VS D S) :=
+                mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+            _ = (n : ℝ) / 5 * 2 * I.VS D S := by ring
+            _ ≤ α * I.VS D S := mul_le_mul_of_nonneg_right hα5 hV0
         exact le_trans (min_le_right _ _) this
     have : α * (I.VS D S - eta pp n * I.yc2 D) / (En + I.VS D S) =
         α * I.VS D S / (En + I.VS D S) - α * (eta pp n * I.yc2 D) / (En + I.VS D S) := by
-      field_simp; ring
+      rw [mul_sub, sub_div]
     linarith
   -- assemble via logarithms
   have hell := I.ell_pos D hE (S ∪ S0)
@@ -2485,7 +2561,8 @@ lemma U2 (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S0 m μ bj
   have hlogZ : nuPost n * (Real.log Z' - Real.log Z) ≤ -(nuPost n * ((I.QS D S - I.QS D (S ∪ S0)) / Z)) := by
     rw [← Real.log_div hZ'0.ne' hZ0.ne']
     have h := Real.log_le_sub_one_of_pos (div_pos hZ'0 hZ0)
-    have : Z' / Z - 1 = -((I.QS D S - I.QS D (S ∪ S0)) / Z) := by rw [hZ, hZ']; field_simp; ring
+    have : Z' / Z - 1 = -((I.QS D S - I.QS D (S ∪ S0)) / Z) := by
+      rw [div_sub_one hZ0.ne', hZ, hZ']; ring
     rw [this] at h
     have := mul_le_mul_of_nonneg_left h hν.le
     linarith
@@ -2503,7 +2580,7 @@ lemma U2 (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S0 m μ bj
   rw [hR, hL]
   apply mul_le_mul hwq _ (Real.exp_pos _).le (by positivity)
   apply Real.exp_le_exp.mpr
-  nlinarith
+  linarith
 
 /-- **(U3)** (signal): if `|J'(S)| ≤ j_*` and `J(S)` meets `J^samp_n`, then `ℓ(S)/ℓ(S') ≤ e^{ρ_n} n^{-2}` on `𝒢_n`. -/
 lemma U3 (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S0 m μ bj varw)
@@ -2542,7 +2619,7 @@ lemma U3 (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S0 m μ bj
     have : pp.vk * (1 + iota pp S0.card n) * Cst pp S0.card * lg n ≤ ccp pp / 4 * lg n := by
       have : pp.vk * (1 + iota pp S0.card n) * Cst pp S0.card = (1 + iota pp S0.card n) * (4 * pp.vk * Cst pp S0.card) / 4 := by
         ring
-      rw [this]; gcongr; linarith
+      rw [this]; gcongr
     linarith
   -- `V_S / 8 ≥ c' log n / 32`
   have hV0 := I.VS_nonneg D hE S
@@ -2587,8 +2664,8 @@ lemma U3 (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S0 m μ bj
     have : (d : ℝ) * (Real.log 2 + Real.log p) + d / 2 * Real.log ((n : ℝ) + 1) ≤ d * ((pp.A + 1) * lg n) := by
       have : Real.log 2 + Real.log p + Real.log ((n : ℝ) + 1) / 2 ≤ (pp.A + 1) * lg n := by linarith
       nlinarith
-    have : (d : ℝ) * ((pp.A + 1) * lg n) ≤ S0.card * ((pp.A + 1) * lg n) := by
-      gcongr; have := hS.lg_pos hv; positivity
+    have : (d : ℝ) * ((pp.A + 1) * lg n) ≤ S0.card * ((pp.A + 1) * lg n) :=
+      mul_le_mul_of_nonneg_right hdS (by have := hS.lg_pos hv; positivity)
     nlinarith
   calc I.ell D S / I.ell D (S ∪ S0) ≤ (2 * (p : ℝ)) ^ d * ((n : ℝ) + 1) ^ ((d : ℝ) / 2)
         * Real.exp (-min (I.VS D S / 8) (n / 5) + rho pp n) := hU2
@@ -2665,7 +2742,7 @@ lemma lem3_5 (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S0 m �
           exact mul_le_mul_of_nonneg_right (by exact_mod_cast hfib J) (hh0 J)
       _ = 2 ^ S0.card * ∑ J ∈ U.image (fun S => S \ S0), h J := by rw [mul_sum]
       _ ≤ 2 ^ S0.card * ∑ J ∈ A, h J := by
-          gcongr; exact sum_le_sum_of_subset_of_nonneg himg (fun J _ _ => hh0 J)
+          exact mul_le_mul_of_nonneg_left (sum_le_sum_of_subset_of_nonneg himg (fun J _ _ => hh0 J)) (by positivity)
   -- split `A` by `|J| ≤ j_*`
   have hsplit : ∑ J ∈ A, h J = κ * ∑ J ∈ A.filter (fun J => J.card ≤ js pp S0.card), BF I D J
       + D11c n p S0.card * ∑ J ∈ A.filter (fun J => ¬ J.card ≤ js pp S0.card), BF I D J := by
@@ -2735,9 +2812,9 @@ lemma lem3_5_tail (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S
   have hp0 : (0 : ℝ) < p := by exact_mod_cast (lt_of_lt_of_le two_pos hS.p_ge)
   have hrN := rN_pos pp.vk (by linarith) hp1
   have hq0 := qn_pos hv hS
-  have hλ0 := hN.lam_pos hv
+  have hlam0 := hN.lam_pos hv
   have hCq := hv.Cq_pos
-  set js0 := js pp S0.card
+  set js0 := js pp S0.card with hjs0
   have hD11c : 0 < D11c n p S0.card := by unfold D11c; positivity
   -- `(2p)^{s₀}(n+1)^{s₀/2} q_n^{(j_*+1)/λ_n} ≤ r_{n,ϰ}`
   have hkey : D11c n p S0.card * qn pp p n ^ (((js0 : ℝ) + 1) / lam pp n) ≤ rNKappa n p pp.vk := by
@@ -2753,9 +2830,9 @@ lemma lem3_5_tail (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S
     have hlp0 := (hS.logp_pos hv).le
     have hvk := hv.one_le_vk
     have hth := hv.th_pos
-    have hjs := js_ge hv S0.card
+    have hjs : (pp.A + 1 / 2) * S0.card / th pp + 1 ≤ (js0 : ℝ) := js_ge hv S0.card
     have hs0 : (0 : ℝ) ≤ S0.card := Nat.cast_nonneg _
-    set L := Real.log p
+    set L := Real.log p with hL
     set u := lg n / 2 - (pp.vk - 1) * L with hu
     have hu1 : th pp * lg n ≤ u := by
       have : (pp.vk - 1) * L ≤ (pp.vk - 1) * (pp.A * lg n) := mul_le_mul_of_nonneg_left hlp (by linarith)
@@ -2766,7 +2843,8 @@ lemma lem3_5_tail (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S
         rw [hu]; unfold th thetaKappa; ring
       have : 0 ≤ pp.vk * (pp.A * lg n - L) / 2 := by
         apply div_nonneg _ (by norm_num); apply mul_nonneg (by linarith); linarith
-      nlinarith
+      have h3 : 0 ≤ (pp.A + 1 / 2) * u - th pp * (L + lg n / 2) := by linarith
+      nlinarith [mul_nonneg hs0 h3]
     have hexp : (S0.card : ℝ) * (L + lg n / 2) + th pp * lg n ≤ js0 * u := by
       have h1 : ((pp.A + 1 / 2) * S0.card / th pp + 1) * u ≤ js0 * u := mul_le_mul_of_nonneg_right hjs hu0.le
       have h2 : (S0.card : ℝ) * (L + lg n / 2) ≤ (pp.A + 1 / 2) * S0.card / th pp * u := by
@@ -2784,23 +2862,27 @@ lemma lem3_5_tail (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S
     have hD11log : Real.log (D11c n p S0.card) ≤ 1.5 * S0.card * Real.log 2 + S0.card * L + S0.card / 2 * lg n := by
       unfold D11c
       rw [Real.log_mul (by positivity) (by positivity), Real.log_pow, Real.log_rpow (by positivity),
-        Real.log_mul (by norm_num) hp0.ne']
+        Real.log_mul (by norm_num) hp0.ne', ← hL]
       have : Real.log ((n : ℝ) + 1) ≤ Real.log 2 + lg n := by
+        unfold lg
         rw [← Real.log_mul (by norm_num) hn0.ne']
-        exact Real.log_le_log (by positivity) (by linarith)
-      nlinarith
+        exact Real.log_le_log (by positivity) (by have := hN.n_ge hv; linarith)
+      nlinarith [mul_le_mul_of_nonneg_left this hs0]
     have hs : (S0.card : ℝ) ≤ pp.s := by exact_mod_cast hS.s0_le
     have hl2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
-    rw [log_rN pp.vk (by linarith) hp1]
+    rw [log_rN pp.vk (by linarith) hp1, ← hL]
     have : 1.5 * (S0.card : ℝ) * Real.log 2 ≤ 1.5 * (pp.s : ℝ) * Real.log 2 := by gcongr
     change _ ≤ _ at hlc2
     have hll : Real.log n = lg n := rfl
     rw [hll] at hlc2
-    nlinarith
+    have hju : (js0 : ℝ) * u = js0 * (lg n / 2 - (pp.vk - 1) * L) := by rw [hu]
+    push_cast at hlc2 ⊢
+    linarith
   have hsub : {D | Θ * rNKappa n p pp.vk < Zn I D} ⊆
       {D | Θ * qn pp p n ^ (((js0 : ℝ) + 1) / lam pp n) < Ups I js0 D} := by
     intro D hD
     simp only [Set.mem_setOf_eq, Zn] at hD ⊢
+    rw [← hjs0] at hD
     have : Θ * (D11c n p S0.card * qn pp p n ^ (((js0 : ℝ) + 1) / lam pp n)) ≤ Θ * rNKappa n p pp.vk :=
       mul_le_mul_of_nonneg_left hkey (by linarith)
     by_contra hc; push_neg at hc
@@ -2892,14 +2974,14 @@ lemma bad_prob (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S0 m
   have e3 := tail_le_third hε (Ksel_pos _ _) hKj hΘ2 hΘ1
   calc μ ((Gn I)ᶜ ∪ tailEv I Θ)
       ≤ μ (Gn I)ᶜ + (μ {D | Θ * qn pp p n ^ ((((0 : ℕ) : ℝ) + 1) / lam pp n) < Ups I 0 D}
-          + μ {D | Θ * rNKappa n p pp.vk < Zn I D}) := by
-        refine le_trans (measure_union_le _ _) ?_
-        gcongr; exact measure_union_le _ _
+          + μ {D | Θ * rNKappa n p pp.vk < Zn I D}) :=
+        le_trans (measure_union_le _ _) (add_le_add_left (measure_union_le _ _) _)
     _ ≤ ENNReal.ofReal (12 / n) + (ENNReal.ofReal (4 * Real.exp 1 * Ksel S0.card 0 * Θ ^ (-(1 / 2 : ℝ)))
-          + ENNReal.ofReal (4 * Real.exp 1 * Ksel S0.card (js pp S0.card) * Θ ^ (-(1 / 2 : ℝ)))) := by
-        gcongr
-    _ ≤ ENNReal.ofReal (ε / 3) + (ENNReal.ofReal (ε / 3) + ENNReal.ofReal (ε / 3)) := by
-        gcongr <;> exact ENNReal.ofReal_le_ofReal (by assumption)
+          + ENNReal.ofReal (4 * Real.exp 1 * Ksel S0.card (js pp S0.card) * Θ ^ (-(1 / 2 : ℝ)))) :=
+        add_le_add h1 (add_le_add h2 h3)
+    _ ≤ ENNReal.ofReal (ε / 3) + (ENNReal.ofReal (ε / 3) + ENNReal.ofReal (ε / 3)) :=
+        add_le_add (ENNReal.ofReal_le_ofReal e1)
+          (add_le_add (ENNReal.ofReal_le_ofReal e2) (ENNReal.ofReal_le_ofReal e3))
     _ = ENNReal.ofReal ε := by
         rw [← ENNReal.ofReal_add (by positivity) (by positivity), ← ENNReal.ofReal_add (by positivity) (by positivity)]
         congr 1; ring
@@ -3107,10 +3189,9 @@ theorem cor2g_part1_select_reduced (pp : SelPar) (hv : pp.Valid) (tr : TruthSeq)
         by_cases h : tr.S0 n ⊆ S
         · exact mem_union_left _ (mem_filter.mpr ⟨hS', h, hne⟩)
         · exact mem_union_right _ (mem_filter.mpr ⟨hS', h⟩))
-      have hdisj : Disjoint Us Uu := by
-        rw [Finset.disjoint_filter]; intro S _ h1 h2; exact h2 h1.1
+      have hdisj : Disjoint Us Uu := Finset.disjoint_filter.mpr fun S _ h1 h2 => h2 h1.1
       rw [sum_union hdisj] at hpost
-      have hsup := super_bound hv hS In hG
+      have hsup : ∑ S ∈ Us, In.ell D S / In.ell D (tr.S0 n) ≤ Ups In 0 D := super_bound hv hS In hG
       have hund := under_bound hv hS In hG Uu (fun S hS' => (mem_filter.mp hS').1) (by
         intro S hS'
         have hns := (mem_filter.mp hS').2
