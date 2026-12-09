@@ -1,0 +1,16 @@
+\begin{lemma}[chi-square facts]\label{A2:chisq}
+Let $\chi^2_d$ be chi-square with $d\ge1$ degrees of freedom.
+\par (a) For $x>0$: $P(\chi^2_d\ge d+2\sqrt{dx}+2x)\le e^{-x}$, $P(\chi^2_d\le d-2\sqrt{dx})\le e^{-x}$, and
+$d+2\sqrt{dx}+2x\le2d+3x$; if $d\le d'$ then $P(\chi^2_d\ge t)\le P(\chi^2_{d'}\ge t)$.
+\par (b) For $\tau>0$: $E[e^{\chi^2_d/2}\mathbf 1\{\chi^2_d\le\tau\}]=\frac{(\tau/2)^{d/2}}{\Gamma(d/2+1)}\le(e\tau/d)^{d/2}$.
+
+\end{lemma}
+
+\begin{proof}
+(a) $\chi^2_d$ is the sum of the squares of $d$ independent standard normal variables, so the two tail bounds
+are inequalities (4.3) and (4.4) of \citet[\S4.1, p.~1325]{LaurentMassart2000}, with $D=d$ and unit
+weights. $2\sqrt{dx}\le d+x$. $\chi^2_{d'}$ is $\chi^2_d$ plus an independent nonnegative variable. (b) The density is
+$x^{d/2-1}e^{-x/2}/(2^{d/2}\Gamma(d/2))$, so the truncated moment is $\tau^{d/2}/(2^{d/2}\frac d2\Gamma(\frac d2))$; and
+$\Gamma(z+1)\ge\int_z^\infty t^ze^{-t}dt\ge z^ze^{-z}$.
+
+\end{proof}

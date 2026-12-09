@@ -1,0 +1,139 @@
+% A2s_0_partA: Part A of the short proof of Theorem~\ref{thm:select} (port of THM2_SHORT.md Part A, Lemmas A.1--A.6)
+\subsubsection{Part A. Algebra of the posterior}\label{A2:partA}
+
+\begin{lemma}[slab integral]\label{A2:slab}
+Let $a\ge1$, $k\ge0$, $\mathsf A\in\mathbb R^{a\times k}$, $Y\in\mathbb R^a$, $v>0$, and put
+$G=\mathsf A^\top\mathsf A$, $H=(n+1)G+I_k$, $D=\det H/\det(G+I_k)$, $Q=Y^\top Y-n\,Y^\top\mathsf AH^{-1}\mathsf A^\top Y$. Then
+\[\begin{gathered}\int_{\mathbb R^k}N_a(Y;\mathsf A\theta,vI_a)\,N_k\big(\theta;0,nv(G+I)^{-1}\big)\,d\theta=(2\pi v)^{-a/2}D^{-1/2}e^{-Q/(2v)},\\
+Q=\min_\theta\Big\{\|Y-\mathsf A\theta\|^2+\tfrac1n\theta^\top(G+I)\theta\Big\}\ge0 .\end{gathered}\]
+(For $k=0$: the integral is the first factor, $D=1$, $Q=Y^\top Y$.)
+
+\end{lemma}
+
+\begin{proof}
+Let $k\ge1$. The exponent of the integrand is $-J(\theta)/(2v)$ with
+$J(\theta)=\|Y-\mathsf A\theta\|^2+\tfrac1n\theta^\top(G+I)\theta=Y^\top Y-2\theta^\top\mathsf A^\top Y+\tfrac1n\theta^\top H\theta$, because
+$G+\tfrac1n(G+I)=\tfrac1nH$. With $m:=nH^{-1}\mathsf A^\top Y$, completing the square gives
+$J(\theta)=(\theta-m)^\top\tfrac Hn(\theta-m)+Y^\top Y-m^\top\tfrac Hnm=(\theta-m)^\top\tfrac Hn(\theta-m)+Q$. This is the minimum
+formula. The constant in front of $e^{-J/(2v)}$ is $(2\pi v)^{-a/2}(2\pi)^{-k/2}\det(nv(G+I)^{-1})^{-1/2}$, and
+$\int e^{-(\theta-m)^\top H(\theta-m)/(2nv)}d\theta=(2\pi)^{k/2}\det(nvH^{-1})^{1/2}$. The determinants multiply to
+$\{(nv)^{-k}\det(G+I)\}^{1/2}\{(nv)^k/\det H\}^{1/2}=D^{-1/2}$.
+
+\end{proof}
+
+\begin{lemma}[closed form of the posterior]\label{A2:closedform}
+For every data set with a defined posterior, the marginal
+posterior of $S$ in the working model of Section~\ref{sec:model} is
+\[\Pi(S\mid D_n)=\frac{\ell_0(S)}{\sum_{T\in\Omega}\ell_0(T)},\qquad\ell_0(S):=w(|S|)\,D_S^{-1/2}\,(2b_0+Q_S)^{-\nu}\qquad(S\in\Omega).\]
+
+\end{lemma}
+
+\begin{proof}
+The marginal likelihood of $S$ is
+\[m(S)=\iint N_n(\tilde y;X_S\beta,\sigma^2I_n)N(\beta;0,n\sigma^2(G_S+I)^{-1})\,\mathrm{IG}(\sigma^2;a_0,b_0)\,d\beta\,d\sigma^2\]. By Tonelli and
+Lemma~\ref{A2:slab} ($a=n$, $\mathsf A=X_S$, $Y=\tilde y$, $v=\sigma^2$) the inner integral is
+$(2\pi\sigma^2)^{-n/2}D_S^{-1/2}e^{-Q_S/(2\sigma^2)}$. Since $\int_0^\infty v^{-\mathfrak a-1}e^{-\mathfrak b/v}dv=\Gamma(\mathfrak a)\mathfrak b^{-\mathfrak a}$
+(substitute $t=\mathfrak b/v$), with $\mathfrak a=a_0+n/2=\nu$ and $\mathfrak b=b_0+Q_S/2>0$,
+$m(S)=(2\pi)^{-n/2}\frac{b_0^{a_0}}{\Gamma(a_0)}\Gamma(\nu)D_S^{-1/2}(b_0+Q_S/2)^{-\nu}$, which is a factor free of $S$ times
+$D_S^{-1/2}(2b_0+Q_S)^{-\nu}$. The prior of Section~\ref{sec:model} is proportional to $1/\binom{2p_{\rm ret}-1}{|S|}=2w(|S|)$ on $\Omega$. Bayes'
+formula gives the claim.
+
+\end{proof}
+
+The two descriptions of the prior in Section~\ref{sec:model} agree:
+$\int_0^1\theta^k(1-\theta)^{p-k}\,p(1-\theta)^{p-1}d\theta=p\,\frac{k!\,(2p-k-1)!}{(2p)!}=\tfrac12\big/\binom{2p-1}{k}$.
+
+\begin{lemma}[invariance]\label{A2:invariance}
+$\Pi(\cdot\mid D_n)$ depends on the data only through $(X,\tilde y)$. It is unchanged (i) when
+$y^r$ is replaced by $(y^r-a\mathbf 1)/\sigma$, $a\in\mathbb R$, $\sigma>0$; (ii) when $X^r$ is replaced by any raw design with the
+same standardised retained matrix, for example by $X$ itself.
+
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{A2:closedform} only $X$, $\tilde y$, $n$ and $p_{\rm ret}$ enter. (i) $C(y^r-a\mathbf 1)/\sigma=Cy^r/\sigma$ and the sample
+standard deviation becomes $s_y/\sigma$, so $\tilde y$ is unchanged. (ii) $X$ is centred with $\|x_j\|^2=n-1$, so $CX=X$ and
+its sample standard deviations are 1: standardising $X$ returns $X$.
+
+\end{proof}
+
+\begin{lemma}[smoother and determinant]\label{A2:smoother}
+In the setting of Lemma~\ref{A2:slab} let $h(\lambda):=\frac{n\lambda}{(n+1)\lambda+1}$,
+$f(\lambda):=\frac{(n+1)\lambda+1}{\lambda+1}$, $\mathsf M:=n\mathsf AH^{-1}\mathsf A^\top$, and let $P_{\mathsf A}$ be the orthogonal
+projection onto the column space of $\mathsf A$.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item[(a)] $\mathsf M=h(\mathsf A\mathsf A^\top)$ and $Q=Y^\top(I-\mathsf M)Y$.
+\item[(b)] $0\preceq\mathsf M\preceq\frac n{n+1}P_{\mathsf A}$.
+\item[(c)] If $k\ge1$ and $\lambda_{\min}(G)\ge g>0$, then $\mathsf M\succeq\frac n{n+1}\big(1-\frac1{(n+1)g}\big)P_{\mathsf A}$.
+\item[(d)] If $\mathsf A'$ is $\mathsf A$ with columns adjoined, then $\mathsf M_{\mathsf A}\preceq\mathsf M_{\mathsf A'}$, hence $Q_{\mathsf A'}\le Q_{\mathsf A}$.
+\item[(e)] $D=\prod_{i\le k}f(\lambda_i(G))$, so $1\le D\le(n+1)^k$. If $\mathsf A'$ is $\mathsf A$ with $j\ge1$ columns adjoined, with determinant
+ratio $D'$: $1\le D'/D\le(n+1)^j$; and if $\lambda_{\min}(\mathsf A'^\top\mathsf A')\ge g>0$, then $D'/D\ge f(g)^j\ge\big[(n+1)(1+1/g)^{-1}\big]^j$.
+\item[] For $\mathsf A=X_S$, $Y=\tilde y$: $Q_S=\tilde y^\top(I-\mathsf M_S)\tilde y\ge0$; (d), (e) apply to $S\subseteq T$ ($\mathsf A'=X_T$, $j=|T|-|S|$).
+\end{itemize}
+
+\end{lemma}
+
+\begin{proof}
+(a) $\mathsf A((n+1)\mathsf A^\top\mathsf A+I)=((n+1)\mathsf A\mathsf A^\top+I)\mathsf A$, so
+$\mathsf AH^{-1}=((n+1)\mathsf A\mathsf A^\top+I)^{-1}\mathsf A$ and $\mathsf M=n((n+1)\mathsf A\mathsf A^\top+I)^{-1}\mathsf A\mathsf A^\top=h(\mathsf A\mathsf A^\top)$.
+\par (b) $h$ is increasing, $h(0)=0$, $h<\frac n{n+1}$; the eigenvectors of $\mathsf A\mathsf A^\top$ with nonzero eigenvalue span the
+column space, and $\mathsf M$ vanishes on its orthogonal complement. (c) The nonzero eigenvalues of $\mathsf A\mathsf A^\top$ are
+those of $G$, all $\ge g$, and $h(\lambda)=\frac n{n+1}\big(1-\frac1{(n+1)\lambda+1}\big)\ge\frac n{n+1}\big(1-\frac1{(n+1)g}\big)$ for
+$\lambda\ge g$. (d) $h(B)=\frac n{n+1}(I-((n+1)B+I)^{-1})$, and inversion reverses the Loewner order, so $0\preceq B_1\preceq B_2$
+gives $h(B_1)\preceq h(B_2)$; apply it to $\mathsf A\mathsf A^\top\preceq\mathsf A'\mathsf A'^\top$ and use (a). (e) $H$ and $G+I$ are
+polynomials in $G$, so $D=\prod_if(\lambda_i(G))$; $f$ is increasing with $f(0)=1$ and $f<n+1$. Order eigenvalues
+increasingly and write $G'=\mathsf A'^\top\mathsf A'$. $G$ is a principal submatrix of $G'$, so by Cauchy interlacing
+$\lambda_i(G')\le\lambda_i(G)\le\lambda_{i+j}(G')$ for $i\le k$. Hence
+$\prod_{i\le k}f(\lambda_i(G'))\le D\le\prod_{i\le k}f(\lambda_{i+j}(G'))$. Dividing $D'=\prod_{i\le k+j}f(\lambda_i(G'))$ by the lower
+bound gives $D'/D\le\prod_{i>k}f(\lambda_i(G'))\le(n+1)^j$; dividing by the upper bound gives $D'/D\ge\prod_{i\le j}f(\lambda_i(G'))$,
+which is at least 1, and at least $f(g)^j$ under the floor; and $f(g)\ge(n+1)g/(g+1)$.
+
+\end{proof}
+
+\begin{lemma}[prior weights and the size cutoff]\label{A2:weights}
+Let $p\ge2$. For $0\le k\le p-1$, $w(k+1)/w(k)=(k+1)/(2p-1-k)$. Hence:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item[(a)] $w(k)/w(k')\le(2p)^{k'-k}$ for $0\le k<k'\le p$.
+\item[(b)] With $q_k:=\binom pkw(k)$: $q_{k+1}/q_k=\frac{p-k}{2p-1-k}\le\frac12$ for $1\le k\le p-1$.
+\item[(c)] For $s_0\ge0$, $j\ge1$, $s_0+j\le p$: $\binom{p-s_0}j\frac{w(s_0+j)}{w(s_0)}\le2\binom{s_0+j}j2^{-j}\le2(j+1)^{s_0}2^{-j}$.
+\item[(d)] Let $1\le s_0\le K=\min(p,\lfloor n/2\rfloor)$, $R_m:=\sum_{k=m+1}^Kq_k/w(s_0)$ (empty sum $=0$) and
+$m^\sharp_n:=\min\{m\ge s_0:\ R_m\le n^{-(s_0+2)/2}\}$. Then
+\[s_0\le m^\sharp_n\le\min\Big\{K,\ s_0+\Big\lceil\frac{\log\binom p{s_0}+\frac{s_0+2}2\log n}{\log2}\Big\rceil\Big\}.\]
+$m^\sharp_n$ is a function of $(n,p,s_0)$ only. If moreover $p\le n^A$ with $A\ge1$, then
+$m^\sharp_n+s_0\le C_m\log n$, where $C_m:=2s_0+1+\frac{s_0A+(s_0+2)/2}{\log2}$.
+\end{itemize}
+
+\end{lemma}
+
+\begin{proof}
+$w(k)=\frac12k!(2p-1-k)!/(2p-1)!$ gives the ratio. (a) $w(k)/w(k+1)=(2p-1-k)/(k+1)\le2p$. (b) multiply the ratio by
+$\binom p{k+1}/\binom pk=(p-k)/(k+1)$; $2(p-k)\le2p-1-k$ iff $k\ge1$. (c) Both factors are products over $i=0,\dots,j-1$:
+$\binom{p-s_0}j\frac{w(s_0+j)}{w(s_0)}=\prod_i\frac{p-s_0-i}{i+1}\cdot\frac{s_0+i+1}{2p-s_0-i-1}=\binom{s_0+j}j\prod_i\frac{p-s_0-i}{2p-s_0-i-1}$.
+Each factor of the last product is $\le\frac12$ when $s_0+i\ge1$; the only other case is $s_0=i=0$, where it is
+$p/(2p-1)\le1$. And $\binom{s_0+j}j=\prod_{i=1}^{s_0}\frac{j+i}i\le(j+1)^{s_0}$. (d) $R_K=0$, so $m^\sharp_n\le K$. For
+$m\ge s_0$, (b) and $q_{s_0}/w(s_0)=\binom p{s_0}$ give $q_k/w(s_0)\le\binom p{s_0}2^{-(k-s_0)}$ for $k>s_0$, so
+$R_m\le\binom p{s_0}2^{-(m-s_0)}$. Let
+$\tilde m:=s_0+\big\lceil\big(\log\binom p{s_0}+\frac{s_0+2}2\log n\big)/\log2\big\rceil$ (not clipped at $K$). If $\tilde m\le K$, then
+$2^{-(\tilde m-s_0)}\le\binom p{s_0}^{-1}n^{-(s_0+2)/2}$, so $R_{\tilde m}\le n^{-(s_0+2)/2}$; if $\tilde m>K$, use $R_K=0$. Last claim:
+$\lceil u\rceil\le u+1$, $\log\binom p{s_0}\le s_0A\log n$ and $1\le\log n$ give $m^\sharp_n+s_0\le2s_0+1+(C_m-2s_0-1)\log n\le C_m\log n$.
+
+\end{proof}
+
+\begin{lemma}[posterior summaries]\label{A2:summaries}
+Let $\pi$ be a probability on $2^{[p]}$, $S_0\subseteq[p]$, $\delta:=1-\pi(S_0)$,
+$\mathrm{PIP}_j:=\pi(\{S:j\in S\})$, $\mathrm{MPM}:=\{j:\mathrm{PIP}_j>\frac12\}$, and HPM any maximiser of $\pi$. (For a data set with a defined
+posterior it applies to $\Pi(\cdot\mid D_n)$ extended by zero to $2^{[p]}$ (raw $p$): no mass on sets with a dropped predictor or larger than $K$.)
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item $|\pi(B)-\mathbf 1\{S_0\in B\}|\le\delta$ for every $B\subseteq2^{[p]}$; in particular $\max_{j\le p}|\mathrm{PIP}_j-\mathbf 1\{j\in S_0\}|\le\delta$.
+\item If $\pi(S_0)>\frac12$, then $S_0$ is the unique maximiser of $\pi$ and $\mathrm{MPM}=S_0$.
+\item For $J\subseteq S_0$ and $j\in J$: $1-\mathrm{PIP}_j\le\pi(\{S:S\not\supseteq J\})$.
+\end{enumerate}
+
+\end{lemma}
+
+\begin{proof}
+1. $\pi(B)-\mathbf 1\{S_0\in B\}=\sum_{S\ne S_0}\pi(S)(\mathbf 1\{S\in B\}-\mathbf 1\{S_0\in B\})$ and each bracket is in $[-1,1]$;
+take $B=\{S:j\in S\}$. 2. For $S\ne S_0$, $\pi(S)\le\delta<\frac12<\pi(S_0)$; by 1, $\mathrm{PIP}_j\ge1-\delta>\frac12$ for
+$j\in S_0$ and $\mathrm{PIP}_j\le\delta<\frac12$ for $j\notin S_0$. 3. $\{S:j\notin S\}\subseteq\{S:S\not\supseteq J\}$.
+
+\end{proof}

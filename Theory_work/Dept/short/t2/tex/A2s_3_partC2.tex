@@ -1,0 +1,108 @@
+\begin{lemma}[supersets]\label{A2:supersums}
+For $J\subseteq[p]\setminus S_0$ with $1\le|J|=j\le m^\sharp_n$ put
+$a_J:=\frac{w(s_0+j)}{w(s_0)}\big[\frac{4(1+1/g_0)}{n+1}\big]^{j/2}$; for $j\ge1$ let
+$\Xi_j:=\sum_{J\subseteq[p]\setminus S_0,|J|=j}\ell(S_0\cup J)/\ell(S_0)$; and define
+\[\Upsilon_n:=\sum_{j=1}^{m^\sharp_n}\sum_{|J|=j}a_J\,e^{\chi^2_J/2}\mathbf 1\{\chi^2_J\le\tau_j\},\qquad q_n:=\Big[\frac{eC_A\log n}{n+1}\Big(1+\frac1{g_0}\Big)\Big]^{1/2},\]
+with $\Upsilon_n^{>j_1}$ the part with $j>j_1$, and $K_{s_0,j_1}:=\sum_{i\ge0}(j_1+2+i)^{s_0}2^{-i}$,
+$c_q:=\sqrt{eC_A(1+1/g_0)}$. For $n\ge n_0$ and every integer $j_1\ge0$:
+\par (a) on $\mathcal G_n$, $\ell(S_0\cup J)/\ell(S_0)\le e\,a_J\,e^{\chi^2_J/2}$ for every such $J$ ($S_0\cup J$ inside $\Omega$ or not);
+hence $\sum_{j=j_1+1}^{m^\sharp_n}\Xi_j\le e\,\Upsilon_n^{>j_1}$;
+\par (b) $q_n\le\min\{\frac12,c_qr_n\}$ and $E_e\Upsilon_n^{>j_1}\le2K_{s_0,j_1}q_n^{j_1+1}$.
+
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{A2:superset}(a) Let $S=S_0\cup J$. By (\ref{A2:eq:C.1}), $\frac{\ell(S)}{\ell(S_0)}=\frac{w(s_0+j)}{w(s_0)}\big(\frac{D_{S_0}}{D_S}\big)^{1/2}\big(1+\frac{t_S-t_{S_0}}{2b+Q^c_S}\big)^\nu$.
+\emph{Determinant:} (F$_w$) and Lemma~\ref{A2:smoother}(e) give $(D_{S_0}/D_S)^{1/2}\le(n+1)^{-j/2}(1+1/g_0)^{j/2}$. \emph{Numerator:} by
+Lemma~\ref{A2:smoother}(b) for $S$ and Lemma~\ref{A2:smoother}(c) for $S_0$ (with $g=N\varphi_0^2$, from (F$_\lambda$) at $J=\emptyset$),
+$\mathsf M_S-\mathsf M_{S_0}\preceq\frac n{n+1}\big[(P_S-P_{S_0})+\eta_nP_{S_0}\big]$; and $(P_S-P_{S_0})y_c=(P_S-P_{S_0})e_c$ because both
+projections fix $\mu_c$. So $0\le t_S-t_{S_0}\le\frac n{n+1}[\chi^2_J+\eta_n\|y_c\|^2]$ (the left inequality is Lemma~\ref{A2:smoother}(d)).
+\emph{Denominator:} $2b+Q^c_S\ge N(1-\delta_n)\ge N/2$ (Lemma~\ref{A2:ongood}(b)). With $\log(1+x)\le x$ and Lemma~\ref{A2:ongood}(d),
+\[\nu\log\Big(1+\frac{t_S-t_{S_0}}{2b+Q^c_S}\Big)\le\frac{\nu n}{(n+1)N(1-\delta_n)}\chi^2_J+1=\frac{\upsilon_n}2\chi^2_J+1,\qquad\upsilon_n:=\frac{1+(0.02n+1)/(n^2-1)}{1-\delta_n}\ge1,\]
+because $\frac{\nu n}{(n+1)N}=\frac12\big(1+\frac{0.02n+1}{n^2-1}\big)$. \emph{Truncation:} since $\delta_n\le\frac12$,
+$\upsilon_n-1\le2\big(\delta_n+\frac{0.02n+1}{n^2-1}\big)$, so $(\upsilon_n-1)C_A\log n\le2\log2$ for $n\ge n_0$. By (G3),
+$\chi^2_J\le\tau_j=C_Aj\log n$, hence $\frac{\upsilon_n-1}2\chi^2_J\le j\log2$. Together:
+$\frac{\ell(S)}{\ell(S_0)}\le\frac{w(s_0+j)}{w(s_0)}(n+1)^{-j/2}(1+\frac1{g_0})^{j/2}\,2^j\,e\,e^{\chi^2_J/2}=e\,a_J\,e^{\chi^2_J/2}$. On $\mathcal G_n$ every
+indicator in $\Upsilon_n$ equals 1 by (G3); sum over $J$ with $j_1<|J|\le m^\sharp_n$.
+\par (b) $q_n^2=c_q^2r_n^2\cdot\frac n{n+1}\le c_q^2r_n^2$, and $q_n\le\frac12$ for $n\ge n_0$. The weights $a_J$ are deterministic and
+each $\chi^2_J$ is exactly $\chi^2_j$, so by Lemma~\ref{A2:chisq}(b) each term has expectation at most $a_J(e\tau_j/j)^{j/2}=a_J(eC_A\log n)^{j/2}$.
+By Lemma~\ref{A2:weights}(c), $\sum_{|J|=j}a_J(eC_A\log n)^{j/2}\le2(j+1)^{s_0}2^{-j}\big[\frac{4(1+1/g_0)}{n+1}eC_A\log n\big]^{j/2}=2(j+1)^{s_0}q_n^j$. Hence
+$E_e\Upsilon_n^{>j_1}\le\sum_{j>j_1}2(j+1)^{s_0}q_n^j=2q_n^{j_1+1}\sum_{i\ge0}(j_1+2+i)^{s_0}q_n^i\le2K_{s_0,j_1}q_n^{j_1+1}$.
+
+\end{proof}
+
+\begin{lemma}[$S$ against $S'$]\label{A2:sagainst}
+Let $S$ be underfitting, $J=J(S)$.
+\par (a) For every data set with $Cy^r\ne0$: $\ell(S)/\ell(S')\le(2p)^{|J|}(n+1)^{|J|/2}\le(2p)^{s_0}(n+1)^{s_0/2}$.
+\par (b) For $n\ge n_0$, on $\mathcal G_n$, if $|S|\le m^\sharp_n$, $|J'(S)|\le j_0$ and $J\cap J^{\rm samp}\ne\emptyset$:
+\[\ell(S)/\ell(S')\le e\,n^{-2}.\tag{C.5}\label{A2:eq:C.5}\]
+
+\end{lemma}
+
+\begin{proof}
+By (\ref{A2:eq:C.1}), $\frac{\ell(S)}{\ell(S')}=\frac{w(|S|)}{w(|S'|)}\big(\frac{D_{S'}}{D_S}\big)^{1/2}\big(\frac{2b+Q^c_{S'}}{2b+Q^c_S}\big)^\nu$. The
+prior factor is $\le(2p)^{|J|}$ (Lemma~\ref{A2:weights}(a)); the determinant factor is $\le(n+1)^{|J|/2}$ (Lemma~\ref{A2:smoother}(e)); the last
+factor is $\le1$ (Lemma~\ref{A2:smoother}(d)). This is (a). For (b), let $n\ge n_0$, work on $\mathcal G_n$, and let $|S|\le m^\sharp_n$,
+$|J'(S)|\le j_0$.
+\emph{Fit.} The last factor is $(1-x)^\nu\le e^{-\nu x}$ with $x:=\frac{t_{S'}-t_S}{2b+Q^c_S}\in[0,1)$. By (F$_\lambda$),
+$\lambda_{\min}(G_{S'})\ge N\varphi_0^2$, so Lemma~\ref{A2:smoother}(c) for $S'$ and Lemma~\ref{A2:smoother}(b) for $S$ give
+$\mathsf M_{S'}-\mathsf M_S\succeq\frac n{n+1}[(P_{S'}-P_S)-\eta_nP_{S'}]$, hence $t_{S'}-t_S\ge\frac n{n+1}[V_S-\eta_n\|y_c\|^2]$. By
+Lemma~\ref{A2:ongood}(c), $0<2b+Q^c_S\le E_n+V_S$. Therefore
+\[\nu x\ \ge\ \nu\frac n{n+1}\frac{V_S-\eta_n\|y_c\|^2}{E_n+V_S}\ \ge\ \nu\frac n{n+1}\frac{V_S}{E_n+V_S}-\nu\frac n{n+1}\frac{\eta_n\|y_c\|^2}{E_n}\ \ge\ \nu\frac n{n+1}\frac{V_S}{E_n+V_S}-1 .\]
+(First step: if $V_S-\eta_n\|y_c\|^2\ge0$, enlarging the denominator decreases the quotient; otherwise the right side is
+negative and $\nu x\ge0$. Third: Lemma~\ref{A2:ongood}(c), (d) with $B=E_n$.) Finally $\frac V{E_n+V}\ge\min(\frac V{2E_n},\frac12)$; with
+$\nu\ge n/2$ and $E_n\le2N$: $\nu\frac n{n+1}\frac{V_S}{2E_n}\ge\frac{n^2}{n^2-1}\frac{V_S}8\ge\frac{V_S}8$, and
+$\nu\frac n{n+1}\cdot\frac12\ge\frac{n^2}{4(n+1)}\ge\frac n5$. With (a),
+\[\frac{\ell(S)}{\ell(S')}\le(2p)^{|J|}(n+1)^{|J|/2}\exp\Big\{-\min\Big(\frac{V_S}8,\frac n5\Big)+1\Big\}.\]
+\phantomsection\label{A2:signal}\emph{Signal.} Put $\Delta_S:=\|(I-P_S)\mu_c\|^2$. $\mu_c=X_{c,S_0\cap S}\theta^*_{S_0\cap S}+X_{c,J}\theta^*_J$ and
+$(I-P_S)X_{c,S_0\cap S}=0$, so $\Delta_S=\min_\gamma\|X_{c,J}\theta^*_J-X_{c,S}\gamma\|^2$. Each such vector is $X_{c,S'}\vartheta$ with
+$\vartheta=(\theta^*_J,-\gamma)$, and $\|X_{c,S'}\vartheta\|^2\ge\lambda_{\min}(G_{S'})\|\vartheta\|^2\ge N\varphi_0^2\|\theta^*_J\|^2$ by (F$_\lambda$). So
+$\Delta_S\ge N\varphi_0^2\|\theta^*_J\|^2$. If $j\in J\cap J^{\rm samp}$, then
+$\Delta_S\ge N\varphi_0^2\theta^{*2}_j\ge(1-\frac1n)c\log n\ge L_*\log n$, as $n\ge c/(c-L_*)$.
+\emph{Noise.} $P_{S'}\mu_c=\mu_c$, so $(P_{S'}-P_S)y_c=(I-P_S)\mu_c+(P_{S'}-P_S)e_c$ and $\sqrt{V_S}\ge\sqrt{\Delta_S}-\sqrt{N_S}$. By (G4)
+and $L_*\ge4C_*$, $N_S\le C_*\log n\le\frac{C_*}{L_*}\Delta_S\le\frac14\Delta_S$, so $V_S\ge\frac14\Delta_S\ge\frac{L_*}4\log n$.
+\emph{Conclusion.} $|J|\le s_0$, $p\le n^A$ and $\log2+\frac12\log(n+1)\le\log n$ give $(2p)^{|J|}(n+1)^{|J|/2}\le e^{s_0(A+1)\log n}$.
+Since $V_S/8\ge\frac{L_*}{32}\log n\ge(s_0(A+1)+2)\log n$ and $n/5\ge(s_0(A+1)+2)\log n$, the bound of \emph{Fit} gives
+$\ell(S)/\ell(S')\le\exp\{s_0(A+1)\log n+1-(s_0(A+1)+2)\log n\}=e\,n^{-2}$.
+
+\end{proof}
+
+\textbf{The threshold $n_0$.} It is defined by the following conditions, required for all $n\ge n_0$; each depends only on
+$(s_0,A,M,\varphi_0,g_0,c)$:
+\[\begin{gathered}n\ge16;\qquad N\ge4\log n\ \text{ and }\ 3\sqrt{\log n/N}\le1;\\\bar\delta_n\le\tfrac12;\qquad N\varphi_0^2\ge1;\qquad(12b_0+8)(M+1)+3\sqrt{N\log n}\le N;\\
+8(M+1)\le N\varphi_0^2;\qquad\Big(\bar\delta_n+\frac{0.02n+1}{n^2-1}\Big)C_A\log n\le\log2\ \text{ and }\ q_n\le\tfrac12;\\
+n\ge c/(c-L_*);\qquad n/5\ge(s_0(A+1)+2)\log n .\end{gathered}\]
+
+\begin{proof}[Proof of Proposition~\ref{A2:FD}]
+Let $n\ge n_0$.
+
+\phantomsection\label{A2:assemble}\emph{Assembling the underfitting mass.} Let $\mathcal U$ be a collection of underfitting models in $\Omega$ with $|S|\le m^\sharp_n$,
+and $\kappa_n(\mathcal U):=\max\{\ell(S)/\ell(S'):S\in\mathcal U,\ |J'(S)|\le j_0\}$ ($\max\emptyset:=0$). Then, on $\mathcal G_n$,
+\[\pi(\mathcal U)\le\sum_{S\in\mathcal U}\frac{\ell(S)}{\ell(S_0)}\le2^{s_0}\kappa_n(\mathcal U)\big(1+e\,\Upsilon_n\big)+2^{s_0}(2p)^{s_0}(n+1)^{s_0/2}e\,\Upsilon_n^{>j_0},\tag{C.6}\label{A2:eq:C.6}\]
+\[E_e\big[(2p)^{s_0}(n+1)^{s_0/2}\Upsilon_n^{>j_0}\big]\le2K_{s_0,j_0}2^{3s_0/2}c_q^{j_0+1}(\log n)^{(j_0+1)/2}/n .\tag{C.7}\label{A2:eq:C.7}\]
+For (\ref{A2:eq:C.6}) write $\frac{\ell(S)}{\ell(S_0)}=\frac{\ell(S)}{\ell(S')}\cdot\frac{\ell(S')}{\ell(S_0)}$. A given $S'=S_0\cup J'$ arises from at most
+$2^{s_0}-1$ underfitting $S$, and $|J'|\le|S|\le m^\sharp_n$. For $|J'|\le j_0$ bound the first factor by $\kappa_n(\mathcal U)$;
+the second, summed over the distinct $S'$, is 1 (for $J'=\emptyset$) plus terms of $\sum_{j\le m^\sharp_n}\Xi_j\le e\,\Upsilon_n$
+(Lemma~\ref{A2:supersums}(a)). For $|J'|>j_0$ bound the first factor by Lemma~\ref{A2:sagainst}(a), which needs no eigenvalue condition, and the sum
+of the second by $e\,\Upsilon_n^{>j_0}$. For (\ref{A2:eq:C.7}), Lemma~\ref{A2:supersums}(b) gives $E_e\Upsilon_n^{>j_0}\le2K_{s_0,j_0}(c_q^2\log n/n)^{(j_0+1)/2}$;
+$(2p)^{s_0}\le2^{s_0}n^{As_0}$; and $\frac{j_0+1}2\ge s_0(A+\frac12)+1$ gives $n^{As_0}(n+1)^{s_0/2}n^{-(j_0+1)/2}\le2^{s_0/2}n^{-1}$.
+
+\emph{Bound for $Z^{\rm(iv)}$.} If $J^{\rm samp}=\emptyset$ then $Z^{\rm(iv)}=0$. Otherwise, for $j\in J^{\rm samp}$ let
+$\mathcal U_j:=\{S\in\Omega:|S|\le m^\sharp_n,\ j\notin S\}$; its members are underfitting, and
+$\{S\in\Omega:S\not\supseteq J^{\rm samp}\}\subseteq\{|S|>m^\sharp_n\}\cup\bigcup_{j\in J^{\rm samp}}\mathcal U_j$. By (\ref{A2:eq:C.5}),
+$\kappa_n(\mathcal U_j)\le e\,n^{-2}$ on $\mathcal G_n$. So, by (\ref{A2:eq:C.6}) for each $\mathcal U_j$, $|J^{\rm samp}|\le s_0$ and $Z^{\rm(iv)}\le1$,
+\[Z^{\rm(iv)}\le\pi(|S|>m^\sharp_n)+\mathbf 1_{\mathcal G_n^c}+s_0\Big[2^{s_0}e\,n^{-2}(1+e\Upsilon_n)+2^{s_0}e\,(2p)^{s_0}(n+1)^{s_0/2}\Upsilon_n^{>j_0}\Big].\]
+Take expectations: Lemma~\ref{A2:sizetail}, Lemma~\ref{A2:goodprob}, Lemma~\ref{A2:supersums}(b) with $j_1=0$ ($E_e\Upsilon_n\le2K_{s_0,0}c_qr_n$) and (\ref{A2:eq:C.7}). With
+$(\log n)^{j_0/2}n^{-1/2}\le(j_0/e)^{j_0/2}$, every term is at most a constant times $r_n$, the constant depending only on
+$(s_0,A,M,\varphi_0,g_0)$.
+
+\emph{Bound for $Z^{\rm(i)}$ under BM($c$).} Now $J^{\rm samp}=S_0$. Every $S\in\Omega\setminus\{S_0\}$ has $|S|>m^\sharp_n$, or is a
+superset with $|S|\le m^\sharp_n$, or lies in $\mathcal U:=\{S\in\Omega:|S|\le m^\sharp_n,\ S\text{ underfitting}\}$. Each $S\in\mathcal U$
+misses some $j\in S_0=J^{\rm samp}$, so $\kappa_n(\mathcal U)\le e\,n^{-2}$ on $\mathcal G_n$ by (\ref{A2:eq:C.5}). By (\ref{A2:eq:C.1}), Lemma~\ref{A2:supersums}(a)
+and (\ref{A2:eq:C.6}) for $\mathcal U$,
+\[Z^{\rm(i)}\le\pi(|S|>m^\sharp_n)+\mathbf 1_{\mathcal G_n^c}+e\Upsilon_n+2^{s_0}e\,n^{-2}(1+e\Upsilon_n)+2^{s_0}e\,(2p)^{s_0}(n+1)^{s_0/2}\Upsilon_n^{>j_0},\]
+and the expectations are bounded as before. The superset term $e\,E_e\Upsilon_n\le2eK_{s_0,0}c_qr_n$ is the only one of
+order $r_n$; the others are $O(n^{-1/2})$. Let $C_{\rm FD}$ be the larger of the two constants and $n_{\rm FD}:=n_0$.
+
+\end{proof}
+

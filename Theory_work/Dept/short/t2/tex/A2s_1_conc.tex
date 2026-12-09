@@ -1,0 +1,91 @@
+% Part B, concentration tools (short proof of Theorem 2, THM2_SHORT.md @ e26669cb, Lemmas B.1--B.3).
+% Word for word the signed text: lines 206--293 of A2_thm2.tex.
+
+In this part the rows $x_1,\dots,x_n$ are i.i.d. copies of $x\in\mathbb R^p$ with $\operatorname{Var}(x_j)\in(0,\infty)$ for every
+$j$ (first clause of A4), $\zeta_j=(x_j-Ex_j)/\operatorname{sd}(x_j)$, $\zeta_i$ is the standardised $i$-th row,
+$\Gamma:=\operatorname{Corr}(x)=E\zeta\zeta^\top$, and $\Gamma_T$ is its block on $T$. Constants: $c_1:=1/576$, $c_2:=10^{-5}$.
+
+\begin{lemma}[scalar facts]\label{A2:scalar}
+Let $Y$ be real with $Ee^{\lambda Y}\le e^{\kappa^2\lambda^2/2}$ for all $\lambda\in\mathbb R$ ($\kappa>0$).
+\par (i) $P(|Y|>t)\le2e^{-t^2/(2\kappa^2)}$ for $t\ge0$. (ii) $EY^{2k}\le2\,k!\,(2\kappa^2)^k$ for every integer $k\ge1$.
+\par (iii) $EY^2\le\kappa^2$. (iv) If moreover $EZ^2=1$ and $Ee^{\lambda Z}\le e^{K^2\lambda^2/2}$ for all $\lambda$, then $K\ge1$,
+$Ee^{\lambda(Z^2-1)}\le e^{16\lambda^2K^4}$ for $0\le\lambda\le1/(4K^2)$, and $Ee^{-\mu(Z^2-1)}\le e^{8\mu^2K^4}$ for $\mu\ge0$.
+
+\end{lemma}
+
+\begin{proof}
+(i) $P(Y>t)\le e^{-\lambda t+\kappa^2\lambda^2/2}$ for $\lambda>0$; take $\lambda=t/\kappa^2$; the same for $-Y$.
+\par (ii) By Tonelli and (i), $EY^{2k}=\int_0^\infty2kt^{2k-1}P(|Y|>t)dt\le4k\int_0^\infty t^{2k-1}e^{-t^2/(2\kappa^2)}dt=4k\cdot\tfrac12(2\kappa^2)^k\Gamma(k)=2\,k!\,(2\kappa^2)^k$.
+\par (iii) $\cosh u\ge1+u^2/2$, so $1+\lambda^2EY^2/2\le E\cosh(\lambda Y)\le e^{\kappa^2\lambda^2/2}$; divide by $\lambda^2$ and let
+$\lambda\to0$. (iv) $K\ge1$ by (iii). By monotone convergence and (ii), for $2\lambda K^2\le\frac12$:
+$Ee^{\lambda Z^2}=1+\lambda+\sum_{k\ge2}\lambda^kEZ^{2k}/k!\le1+\lambda+2\sum_{k\ge2}(2\lambda K^2)^k\le1+\lambda+16\lambda^2K^4\le e^{\lambda+16\lambda^2K^4}$.
+For the other side, $e^{-u}\le1-u+u^2/2$ for $u\ge0$ and $EZ^4\le16K^4$ by (ii), so
+$Ee^{-\mu Z^2}\le1-\mu+8\mu^2K^4\le e^{-\mu+8\mu^2K^4}$. 
+
+\end{proof}
+
+\begin{lemma}[sample variances]\label{A2:sampvar}
+Suppose $Ee^{\lambda\zeta_j}\le e^{L^2\lambda^2/2}$ for every $j\le p$ and $\lambda\in\mathbb R$
+(A4 on single predictors). Let $\mathcal E_1:=\{\tfrac12\le\hat s_j^2/\operatorname{Var}(x_j)\le2\ \text{for every }j\le p\}$. Then
+$L\ge1$ and, for $n\ge3$, $P(\mathcal E_1^c)\le4p\,e^{-c_1n/L^4}$. On $\mathcal E_1$ no predictor is constant in the sample, so
+$p_{\rm ret}=p$, and $\hat s_j\beta^*_j\ne0$ iff $\beta^*_j\ne0$.
+
+\end{lemma}
+
+\begin{proof}
+Fix $j$, write $Z_i:=\zeta_{ij}$ (i.i.d., $EZ^2=1$), $W:=n^{-1}\sum_iZ_i^2$, $\bar Z:=n^{-1}\sum_iZ_i$. Then
+$\hat s_j^2/\operatorname{Var}(x_j)=\frac n{n-1}(W-\bar Z^2)$. By Lemma~\ref{A2:scalar}(iv) and Chernoff's bound: with $\mu=1/(64L^4)$,
+$P(W\le\tfrac34)\le\exp(-\mu n/4+8n\mu^2L^4)=e^{-n/(512L^4)}$; with $\lambda=1/(96L^4)\le1/(4L^2)$,
+$P(W\ge\tfrac43)\le\exp(-\lambda n/3+16n\lambda^2L^4)=e^{-n/(576L^4)}$. Also $Ee^{\lambda\bar Z}\le e^{L^2\lambda^2/(2n)}$, so by
+Lemma~\ref{A2:scalar}(i), $P(|\bar Z|\ge\tfrac12)\le2e^{-n/(8L^2)}\le2e^{-n/(8L^4)}$. Off these three events,
+$n(W-\bar Z^2)\ge n(\tfrac34-\tfrac14)\ge(n-1)/2$ and $n(W-\bar Z^2)\le\tfrac43n\le2(n-1)$ (as $n\ge3$). So the two-sided bound for
+$j$ fails with probability at most $4e^{-n/(576L^4)}$; sum over $j$. On $\mathcal E_1$, $\hat s_j>0$ for all $j$. 
+
+\end{proof}
+
+\begin{lemma}[lower isometry on sparse directions]\label{A2:isometry}
+Let $q\ge1$ be an integer, $q':=\min(q,p)$, and suppose
+$Ee^{\lambda u^\top\zeta}\le\exp\{L^2\lambda^2\operatorname{Var}(u^\top\zeta)/2\}$ for every $\lambda$ and every $u\in\mathbb R^p$ with at most
+$q$ nonzero entries (A4 on sets of at most $q$ predictors). Let
+\[\mathcal E_2(q):=\Big\{n^{-1}\sum_i(a+u^\top\zeta_i)^2\ge\tfrac12\big(a^2+\operatorname{Var}(u^\top\zeta)\big)\ \ \forall a\in\mathbb R,\ \forall u\text{ with at most }q\text{ nonzero entries}\Big\}.\]
+If $q'\log(ep/q')\le c_2n/L^4$, then $P(\mathcal E_2(q)^c)\le e^{-c_2n/L^4}$. $\mathcal E_2(q)$ is measurable.
+
+\end{lemma}
+
+\begin{proof}
+\emph{Reduction.} $L\ge1$ (Lemma~\ref{A2:scalar}(iii) with $Y=\zeta_1$). Every admissible $u$ has support inside some $T$ with
+$|T|=q'$. Fix $T$; put $w:=(1,\zeta_T^\top)^\top$, $w_i:=(1,\zeta_{i,T}^\top)^\top$, $v:=(a,u_T^\top)^\top$. Then
+$a+u^\top\zeta=v^\top w$, $E(v^\top w)^2=a^2+\operatorname{Var}(u^\top\zeta)=v^\top\Gamma^wv$ with
+$\Gamma^w:=Eww^\top=\operatorname{diag}(1,\Gamma_T)$, and $n^{-1}\sum_i(a+u^\top\zeta_i)^2=v^\top\hat Wv$ with
+$\hat W:=n^{-1}\sum_iw_iw_i^\top$. So $\mathcal E_2(q)=\bigcap_{|T|=q'}\{\hat W_T-\tfrac12\Gamma^w_T\succeq0\}$, a finite intersection
+of closed conditions on the sample; this is the measurability. Let $R$ be the range of $\Gamma^w$, of dimension
+$r\in[1,1+q']$, and $\mathcal N$ its kernel. For $v\in\mathcal N$, $E(v^\top w)^2=0$, so almost surely $v^\top w_i=0$ for all $i$
+and all $v$ in a basis of $\mathcal N$, hence $\hat Wv=0$ on $\mathcal N$. On that almost sure event, writing
+$v=v_R+v_{\mathcal N}$ and $\xi:=(\Gamma^w)^{1/2}v_R\in R$: $v^\top\hat Wv=\xi^\top B\xi$ and $v^\top\Gamma^wv=\|\xi\|^2$, where
+$B:=(\Gamma^w)^{+1/2}\hat W(\Gamma^w)^{+1/2}$ (Moore–Penrose root). So it suffices that $\xi^\top B\xi\ge\frac12$ for all unit
+$\xi\in R$.
+
+\emph{One direction.} Let $\xi_0\in R$ be a unit vector and $v_0:=(\Gamma^w)^{+1/2}\xi_0=(a,u_T^\top)^\top$. Then
+$a^2+\sigma^2=1$ with $\sigma^2:=\operatorname{Var}(u_T^\top\zeta_T)$, and $\xi_0^\top B\xi_0=n^{-1}\sum_iX_i^2$ with
+$X_i:=a+Y_i$, $Y_i:=u_T^\top\zeta_{i,T}$ i.i.d., $EY=0$, $EX^2=1$. By the hypothesis and Lemma~\ref{A2:scalar}(ii) (with
+$\kappa^2=L^2\sigma^2$; $Y=0$ a.s. if $\sigma=0$), $EY^{2k}\le2\,k!\,(2L^2\sigma^2)^k$. With
+$(a+y)^{2k}\le2^{2k-1}(a^{2k}+y^{2k})$, $a^4+16L^4\sigma^4\le16L^4(a^2+\sigma^2)=16L^4$: $EX^4\le128L^4$, and
+$EX^{2k}/k!\le\frac32(8L^2)^k$ for $k\ge2$. Lower tail: $Ee^{-\mu X^2}\le1-\mu+64\mu^2L^4\le e^{-\mu+64\mu^2L^4}$; Chernoff with
+$\mu=1/(640L^4)$ gives $P(n^{-1}\sum X_i^2\le\tfrac45)\le e^{-n/(6400L^4)}$. Upper tail: for $0\le\lambda\le1/(16L^2)$,
+$Ee^{\lambda X^2}\le1+\lambda+\frac32\frac{(8\lambda L^2)^2}{1-8\lambda L^2}\le e^{\lambda+192\lambda^2L^4}$; Chernoff with
+$\lambda=1/(384L^4)$ gives $P(n^{-1}\sum X_i^2\ge2)\le e^{-n/(768L^4)}$. So
+$P(\xi_0^\top B\xi_0\notin[\tfrac45,2])\le2e^{-n/(6400L^4)}$.
+
+\emph{Net.} Let $\mathcal N_T$ be a maximal set of unit vectors of $R$ at pairwise distance $>\frac1{10}$. The balls of radius
+$\frac1{20}$ around its points are disjoint and lie in the ball of radius $\frac{21}{20}$ of $R$, so
+$|\mathcal N_T|\le21^r\le21^{1+q'}$, and every unit $\xi\in R$ is within $\frac1{10}$ of $\mathcal N_T$. Suppose
+$\xi_0^\top B\xi_0\in[\frac45,2]$ for all $\xi_0\in\mathcal N_T$. With the seminorm $\|\xi\|_B:=(\xi^\top B\xi)^{1/2}$ and
+$\beta:=\sup\{\|\xi\|_B:\xi\in R,\|\xi\|=1\}$: $\beta\le\sqrt2+\beta/10$, so $\beta\le\sqrt2/0.9$; and
+$\|\xi\|_B\ge\sqrt{4/5}-\beta/10\ge0.8944-0.1572>0.737$, so $\xi^\top B\xi\ge0.543\ge\frac12$.
+
+\emph{Union bound.} The number of pairs $(T,\xi_0)$ is at most $\binom p{q'}21^{1+q'}\le(ep/q')^{q'}21^{1+q'}$. Put
+$\Lambda:=q'\log(ep/q')\ge q'\ge1$. The logarithm of the count is at most $(1+2\log21)\Lambda$. Hence
+$P(\mathcal E_2(q)^c)\le\exp\{\log2+(1+2\log21)\Lambda-n/(6400L^4)\}\le\exp\{(\log2+1+2\log21)c_2n/L^4-n/(6400L^4)\}\le e^{-c_2n/L^4}$,
+because $(\log2+2+2\log21)\,c_2<8.79\times10^{-5}\le1/6400$, as $c_2n/L^4\ge\Lambda\ge1$. 
+
+\end{proof}

@@ -1,0 +1,124 @@
+% A2s_4_partD: Part D of the short proof of Theorem~\ref{thm:select} (port of THM2_SHORT.md Part D and the list of
+% elementary facts of its section 5; replaces A2_thm2.tex Part D and the rate lower bound of Part A).
+\subsubsection{Part D. Proof of Theorem~\ref{thm:select}, Corollary~\ref{cor:fixed} and complements}\label{A2:partD}
+
+Assume A1–A6 with $1\le s_0\le s$, A7$'$(a), and fix $C_\beta>C_{\rm sel}(s,A)$.
+
+\paragraph{Step 1 (reduction to unit noise).}
+$D_n=(X^r,y^r)$ with $y^r=\alpha^*\mathbf 1+X^r\beta^*+\varepsilon$,
+$\varepsilon\sim N_n(0,\sigma_*^2I_n)$ independent of $X^r$ (A1). Put $e:=\varepsilon/\sigma_*\sim N_n(0,I_n)$, independent of $X^r$, and
+$\tilde y^r:=(y^r-\alpha^*\mathbf 1)/\sigma_*=X^r(\beta^*/\sigma_*)+e$. As $\alpha^*$, $\sigma_*$ are deterministic, Lemma~\ref{A2:invariance}(i) gives
+$\Pi(S\mid X^r,y^r)=\Pi(S\mid X^r,\tilde y^r)$ for every $S$ on every data set with a defined posterior, and the two data sets
+have a defined posterior together. The new problem has $\alpha^*=0$, $\sigma_*=1$, coefficient $\beta^*/\sigma_*$, and the same
+$S_0$, $b_j$, $J_n$, $n_\beta$; A1–A7$'$ hold for it with the same constants, being statements about the law of $x$, the $b_j$,
+$S_0$, the noise law and $\operatorname{Var}(x^\top\beta^*)/\sigma_*^2$. \textbf{From now on $\alpha^*=0$, $\sigma_*=1$}, and $\beta^*$ is the rescaled coefficient.
+
+\emph{Losses.} Put $Z^{(a)}_n:=1-\Pi(S\supseteq J_n\mid D_n)$ and $Z^{(b)}_n:=1-\Pi(S_0\mid D_n)$ on data sets with a defined
+posterior, and $Z^{(a)}_n=Z^{(b)}_n:=1$ on the others (the convention of Section~\ref{sec:set-post}). Both are in $[0,1]$.
+
+\paragraph{Steps 2--3 (the design event; on it the posterior is a fixed-design posterior).}
+Let $\mathcal A_n$, $q_n$, $n_B$ and $(M_E,\varphi_0,g_0,c)$ be as in Lemma~\ref{A2:design}, and let
+$n\ge\max\{3,2s,n_B,n_{C_q+1}\}$, so that A4 and A5 hold at $n$ on every set of at most $q_n$ predictors and Lemma~\ref{A2:design} gives
+(o)–(vii). On $\mathcal A_n$, with $s_0=s_0(n)$ the support size at this $n$ and the class of Part C built with
+the constants $(s_0,A,M_E,\varphi_0,g_0,c)$:
+\[(X,\theta^*)\in\mathcal X_n(p),\qquad\text{and}\qquad(X,\theta^*)\in\mathcal X^{\rm BM}_n(p)\ \text{ if A7'(b) holds at }n .\]
+Indeed $X$ is centred with $\|x_j\|^2=n-1$, $2\le p\le n^A$ (A3), $|\operatorname{supp}\theta^*|=s_0\le K$ by (i), (E), (F$_\lambda$),
+(F$_w$) are (ii), (iii), (iv), BM($c$) is (vi), and $c>c_0(s,A)\ge L_*(s_0,A)$ by (vi). Also on $\mathcal A_n$, $p_{\rm ret}=p$
+and $Cy^r=CX^r\beta^*+Ce=X\theta^*+Ce=C(X\theta^*+e)$: the fixed-design data $(X,\ X\theta^*+e)$ of Part C have the same centred
+response and the same standardised design ($X$, Lemma~\ref{A2:invariance}(ii)). So by Lemma~\ref{A2:invariance}, on $\mathcal A_n\cap\{Cy^r\ne0\}$,
+$\Pi(S\mid D_n)=\pi_{X,\theta^*,e}(S)$ for every $S$; and $\{Cy^r=0\}$ is null. Hence, almost surely on $\mathcal A_n$, the data set
+has a defined posterior and
+\[Z^{(b)}_n=Z^{\rm(i)}(X,\theta^*,e),\qquad Z^{(a)}_n=\pi_{X,\theta^*,e}(S\not\supseteq J_n)\le Z^{\rm(iv)}(X,\theta^*,e),\]
+the inequality because $J_n\subseteq J^{\rm samp}_n(c)$ (Lemma~\ref{A2:design}(vi)). By A1, $e$ is independent of $X^r$, hence of
+$\mathcal A_n$, $(X,\theta^*)$ and $J^{\rm samp}_n(c)$, which are functions of $X^r$ (Lemma~\ref{A2:design}(vii)).
+
+\paragraph{Step 4 (integration over the design).}
+For $s_0'\in\{1,\dots,s\}$ let $C_{\rm FD}(s_0')$, $n_{\rm FD}(s_0')$ be the constants
+of Proposition~\ref{A2:FD} for $(s_0',A,M_E,\varphi_0,g_0,c)$ (admissible since $c>c_0(s,A)\ge L_*(s_0',A)$), and put
+\[C^\circ:=\max_{s_0'\le s}C_{\rm FD}(s_0'),\qquad n^\circ:=\max_{s_0'\le s}n_{\rm FD}(s_0').\]
+They depend only on $(s,A,\bar\kappa,\varphi,c_\psi,C_\beta)$. Let $n\ge\max\{3,2s,n_B,n_{C_q+1},n^\circ\}$. For a raw design
+$\xi\in\mathcal A_n$ set $g_n(\xi,e):=Z^{\rm(iv)}(X(\xi),\theta^*(\xi),e)$, and $g_n(\xi,e):=0$ for $\xi\notin\mathcal A_n$ (so $(X,\theta^*)$ is
+never evaluated off $\mathcal A_n$); $g_n$ is jointly Borel and $[0,1]$-valued. By Steps~2--3, independence and Fubini,
+\[\begin{gathered}E^*Z^{(a)}_n\le P(\mathcal A_n^c)+E[g_n(X^r,e)]=P(\mathcal A_n^c)+E[\Psi_n(X^r)],\\\Psi_n(\xi):=\int g_n(\xi,e)\,dP_e(e)\le C^\circ r_n\mathbf 1_{\mathcal A_n}(\xi),\end{gathered}\]
+by Proposition~\ref{A2:FD} at the support size $s_0(n)$; the same holds for $Z^{(b)}_n$ with $Z^{\rm(i)}$ at every such $n$ at
+which A7$'$(b) holds. Let $n_{A,L}$ be the least integer at least 3 such that $5n^Ae^{-c_2n/L^4}\le r_n$ for all $n\ge n_{A,L}$, and put
+\[C_E:=C^\circ+1,\qquad n_E:=\max\{3,\ 2s,\ n_B(s,A,L),\ n^\circ,\ n_{A,L}\},\]
+which depend only on $(s,A,L,c_\psi,\bar\kappa,\varphi,C_\beta)$. With Lemma~\ref{A2:design}(o):
+\[\begin{gathered}E^*Z^{(a)}_n\le C_E\,r_n\quad\text{for }n\ge\max\{n_{C_q+1},n_E\};\\ E^*Z^{(b)}_n\le C_E\,r_n\quad\text{for }n\ge\max\{n_{C_q+1},n_\beta,n_E\}\text{ under A7'(b)}.\end{gathered}\tag{D.1}\label{A2:eq:D.1}\]
+
+\paragraph{(M) (from the expectation to $O_P$).}\phantomsection\expandafter\def\csname @currentlabel\endcsname{M}\label{A2:M}%
+Let $\varepsilon>0$. Put $K_\varepsilon:=C_E/\varepsilon$ and let $n'_\varepsilon$ be the least integer
+$n\ge n_E$ with $C_Er_n<\varepsilon$; since $r_n$ decreases for $n\ge3$, $K_\varepsilon r_n<1$ for every $n\ge n'_\varepsilon$. Both depend only on
+$\varepsilon$ and $(s,A,L,c_\psi,\bar\kappa,\varphi,C_\beta)$. Let $n\ge n'_\varepsilon$ and let $Z\in[0,1]$ be a loss that equals 1 on excluded
+data sets, with $E^*Z\le C_Er_n$. A failure is an excluded data set or a loss above $K_\varepsilon r_n$. On an excluded data set
+$Z=1>K_\varepsilon r_n$, so the failure event is $\{Z>K_\varepsilon r_n\}$, and by Markov's inequality its probability is at most
+$C_Er_n/(K_\varepsilon r_n)=\varepsilon$.
+
+\paragraph{Step 5 (part (a)).}
+For $n\ge\max\{n_{C_q+1},n'_\varepsilon\}$, (\ref{A2:M}) with $Z=Z^{(a)}_n$ and (\ref{A2:eq:D.1}) gives
+$\Pi(S\supseteq J_n\mid D_n)=1-O_P(r_n)$ in the sense defined in the statement; $n_\beta$ is not used. For $j\in J_n$,
+$1-\mathrm{PIP}_j\le\Pi(S\not\supseteq J_n\mid D_n)$ on every data set with a defined posterior (Lemma~\ref{A2:summaries}(3)), so
+$\max_{j\in J_n}(1-\mathrm{PIP}_j)=O_P(r_n)$. If $J_n=\emptyset$, every model contains $J_n$, so $\Pi(S\supseteq J_n\mid D_n)=1$ on
+every data set with a defined posterior. This proves part~(a).
+
+\paragraph{Step 6 (part (b)).}
+Assume A7$'$(b) with this $C_\beta$ from $n_\beta$ on; then $J_n=S_0$ for $n\ge n_\beta$.
+\emph{Expectation.} (\ref{A2:eq:D.1}) is the first displayed inequality of (b): $E^*\{1-\Pi(S_0\mid D_n)\}\le C_Er_n$ for every
+$n\ge\max\{n_{C_q+1},n_\beta,n_E\}$, with the loss 1 on excluded data sets.
+\emph{In probability.} For $n\ge\max\{n_{C_q+1},n_\beta,n'_\varepsilon\}$, (\ref{A2:M}) with $Z=Z^{(b)}_n$ and (\ref{A2:eq:D.1}) gives
+$1-\Pi(S_0\mid D_n)=O_P(r_n)$ along $n\ge n_\beta$.
+\emph{Inclusion probabilities.} On every data set with a defined posterior, Lemma~\ref{A2:summaries}(1), applied to $\Pi(\cdot\mid D_n)$
+extended by zero, gives $\max_{1\le j\le p}|\mathrm{PIP}_j-\mathbf 1\{j\in S_0\}|\le1-\Pi(S_0\mid D_n)$. (A dropped predictor has
+$\mathrm{PIP}_j=0$; if $S_0$ contains a dropped predictor or $s_0>K$, then $\Pi(S_0\mid D_n)=0$ and the bound is trivial.)
+\emph{HPM and MPM.} On $\{Z^{(b)}_n<\tfrac12\}$ the data set has a defined posterior and $\Pi(S_0\mid D_n)>\tfrac12$, so by
+Lemma~\ref{A2:summaries}(2), $\mathrm{HPM}=S_0$ for every tie rule and $\mathrm{MPM}=S_0$. Hence, for $n\ge\max\{n_{C_q+1},n_\beta,n_E\}$,
+$P^*(\mathrm{HPM}=\mathrm{MPM}=S_0)\ge1-P^*(Z^{(b)}_n\ge\tfrac12)\ge1-2E^*Z^{(b)}_n\ge1-2C_Er_n$. This proves part~(b).
+
+\paragraph{Step 7 (Corollary~\ref{cor:fixed}).}
+Take $C_\beta:=C_{\rm sel}(s,A)+1$. For $n\ge3$ and $p\le n^A$,
+$\log(p\sqrt n)\le(A+\tfrac12)\log n$. If $b_{\min}\ge\underline b$ and $(C_{\rm sel}+1)\sqrt{(A+\tfrac12)\log n/n}\le\varphi\,\underline b$,
+then $\varphi\,b_j\ge C_\beta\sqrt{\log(p\sqrt n)/n}$ for every $j\in S_0$: A7$'$(b) holds at $n$. Since $\log n/n$ decreases on
+$n\ge3$ and tends to 0, the condition holds at every $n\ge n^*$, the least $n\ge3$ at which it holds. So $n_\beta\le n^*$,
+and Step 6 applies. This proves Corollary~\ref{cor:fixed}.
+
+\paragraph{Step 8 (complements to the statement: the lower bound on the rate, the rule ``$\mathrm{PIP}_j>q$'', the in-probability form, the constants).}
+
+\emph{Lower bound on the rate.}
+
+\begin{lemma}[rate lower bound]\label{A2:ratelb}
+Take a data set with a defined posterior and no predictor dropped, and
+$S_0\subseteq[p]$ with $1\le s_0<p$ and $s_0+1\le K$. Then $1-\Pi(S_0\mid D_n)\ge1/(1+\sqrt{n+1})$.
+
+\end{lemma}
+
+\begin{proof}
+For $j\notin S_0$, $S:=S_0\cup\{j\}\in\Omega$, and by Lemma~\ref{A2:closedform}
+$\Pi(S\mid D_n)/\Pi(S_0\mid D_n)=\frac{w(s_0+1)}{w(s_0)}\big(\frac{D_{S_0}}{D_S}\big)^{1/2}\big(\frac{2b_0+Q_{S_0}}{2b_0+Q_S}\big)^\nu$.
+The first factor is $(s_0+1)/(2p-1-s_0)$ (Lemma~\ref{A2:weights}); the second is $\ge(n+1)^{-1/2}$ (Lemma~\ref{A2:smoother}(e)); the third is $\ge1$
+(Lemma~\ref{A2:smoother}(d)). The $p-s_0$ models $S_0\cup\{j\}$ are distinct and differ from $S_0$, so with $\delta:=1-\Pi(S_0\mid D_n)$,
+$\delta\ge(1-\delta)\frac{(p-s_0)(s_0+1)}{(2p-1-s_0)\sqrt{n+1}}$. Now
+$(p-s_0)(s_0+1)-(2p-1-s_0)=(s_0-1)(p-s_0-1)\ge0$. So $\delta\ge(1-\delta)/\sqrt{n+1}$, that is $\delta\ge1/(1+\sqrt{n+1})$.
+
+\end{proof}
+
+Take a row with $s_0<p$ and $s_0+1\le\min(p,\lfloor n/2\rfloor)$. On a data set with a non-constant response and no
+predictor dropped, $K=\min(p,\lfloor n/2\rfloor)$, and Lemma~\ref{A2:ratelb} gives $1-\Pi(S_0\mid D_n)\ge1/(1+\sqrt{n+1})$. On $\mathcal A_n$ no
+predictor is dropped, and the response is non-constant almost surely (Steps~2--3), so
+$E^*\{1-\Pi(S_0\mid D_n)\}\ge P^*(\mathcal A_n)/(1+\sqrt{n+1})$; and $P^*(\mathcal A_n)\ge1-5n^Ae^{-c_2n/L^4}\to1$ along
+$n\ge\max\{3,2s,n_B,n_{C_q+1}\}$ (Lemma~\ref{A2:design}(o)). With (\ref{A2:eq:D.1}) the expectation is between the orders $n^{-1/2}$ and
+$\sqrt{\log n/n}$. If $s_0=p$ or $s_0=K$, no model of $\Omega$ strictly contains $S_0$ and Lemma~\ref{A2:ratelb} does not apply.
+
+\emph{The rule $\mathrm{PIP}_j>q$.} For every data set with a defined posterior and every set $B$ of models, $|\Pi(B\mid D_n)-\mathbf 1\{S_0\in B\}|\le1-\Pi(S_0\mid D_n)$: this is Lemma~\ref{A2:summaries}(1). Under (b), the rule ``$\mathrm{PIP}_j>q$'' returns $S_0$ with probability at least $1-C_Er_n/\min(q,1-q)$ for any fixed $q\in(0,1)$ and every $n\ge\max\{n_{C_q+1},n_\beta,n_E\}$. For the second claim let $q\in(0,1)$ and $n\ge\max\{n_{C_q+1},n_\beta,n_E\}$. On
+$\{Z^{(b)}_n<\min(q,1-q)\}$ the posterior is defined, $\mathrm{PIP}_j\ge1-Z^{(b)}_n>q$ for $j\in S_0$ and
+$\mathrm{PIP}_j\le Z^{(b)}_n<q$ for $j\notin S_0$, so $\{j:\mathrm{PIP}_j>q\}=S_0$. By Markov's inequality and (\ref{A2:eq:D.1}) the
+complement has probability at most $C_Er_n/\min(q,1-q)$.
+
+\emph{In-probability form.} It is (\ref{A2:M}) as used in Step 6 (``In probability''). $C_E=C^\circ+1$, and $C^\circ$ is an existence constant: Proposition~\ref{A2:FD} gives no
+formula for it.
+
+\emph{Constants in Corollary~\ref{cor:fixed}.} In Corollary~\ref{cor:fixed}, $C_\beta=C_{\rm sel}(s,A)+1$ is a function of $(s,A)$, so $C_E$ and $n_E$ depend only on
+$(s,A,L,c_\psi,\bar\kappa,\varphi)$, and both displayed inequalities of (b) hold for $n\ge\max\{n_{C_q+1},n^*,n_E\}$.
+
+\paragraph{Facts used without proof.}
+They are elementary: Tonelli's and Fubini's theorems; Markov's, Chebyshev's and Chernoff's inequalities; the moment generating function and the density of a chi-square variable; Gaussian integrals and the change-of-variables formula; the spectral theorem and functional calculus for symmetric matrices; the Moore--Penrose inverse; Courant--Fischer and Cauchy interlacing for principal submatrices; that inversion reverses the Loewner order; Taylor's formula with second-order remainder; that an orthogonal projection of rank $d$ applied to a standard normal vector has squared norm $\chi^2_d$; that a linear image of a normal vector is normal; the bound $\binom p{q'}\le(ep/q')^{q'}$; the mean and variance of $\chi^2_N$; and the monotone convergence theorem.
+The volume bound for a $\tfrac1{10}$-separated subset of a unit sphere is proved in the text (Lemma~\ref{A2:isometry}).

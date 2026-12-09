@@ -1,0 +1,77 @@
+% Part B, the design event (short proof of Theorem 2, THM2_SHORT.md @ e26669cb): heading, Lemmas B.1--B.3 by \input, Lemma B.5.
+\subsubsection{Part B. The design event}\label{A2:partB}
+
+\input{appendix/A2s_1_conc}
+
+\begin{lemma}[the design event and the floors]\label{A2:design}
+Consider the unit-noise problem ($\alpha^*=0$, $\sigma_*=1$, so
+$b_j=|\beta^*_j|\operatorname{sd}(x_j)$) under A2 with $1\le s_0\le s$, A3, A6 and A7$'$(a). Put
+\[\begin{gathered}q_n:=\min\{p,\lceil C_q\log n\rceil\},\qquad\mathcal A_n:=\mathcal E_1\cap\mathcal E_2(q_n),\\ M_E:=\frac{2s^2\bar\kappa}{\varphi^2},\quad\varphi_0:=\frac\varphi2,\quad g_0:=\frac{c_\psi}8,\quad c:=\frac{C_\beta^2}{16},\end{gathered}\]
+and let $n_B(s,A,L)$ be the least integer $\ge3$ with $(C_q\sqrt n+1)(1+A\log n)\le c_2n/L^4$ for all $n\ge n_B$. Fix
+$n\ge\max\{3,2s,n_B\}$ at which A4 and A5 hold on every set of at most $q_n$ predictors; this is the case for every
+$n\ge\max\{3,2s,n_B,n_{C_q+1}\}$, because $\lceil C_q\log n\rceil\le(C_q+1)\log n$ for $n\ge3$. On $\{p_{\rm ret}=p\}$ write
+$\theta^*:=D_x\beta^*$, $\mu:=CX^r\beta^*=X\theta^*$. Then:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item[(o)] $P(\mathcal A_n^c)\le4p\,e^{-c_1n/L^4}+e^{-c_2n/L^4}\le5n^Ae^{-c_2n/L^4}$.
+\end{itemize}
+
+On $\mathcal A_n$:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item[(i)] $p_{\rm ret}=p\ge2$, $\operatorname{supp}\theta^*=S_0$, and $s_0\le K$.
+\item[(ii)] (E) $\|\mu\|^2\le nM_E$.
+\item[(iii)] (F$_\lambda$) $\lambda_{\min}(G_{S_0\cup J})\ge(n-1)\varphi_0^2$ for every $J\subseteq[p]\setminus S_0$ with $|J|\le j_0$
+($J=\emptyset$ included), where $j_0=\lceil(2A+1)s_0\rceil+1$; and $0<\varphi_0\le\frac12$.
+\item[(iv)] (F$_w$) $\lambda_{\min}(G_{S_0\cup J})\ge g_0$ for every $J\subseteq[p]\setminus S_0$ with $|J|\le m^\sharp_n$, where
+$m^\sharp_n$ is the cutoff of Lemma~\ref{A2:weights}(d) for $(n,p,s_0)$.
+\item[(vi)] $\theta^{*2}_j\ge b_j^2/2$ for every $j$. If $C_\beta>C_{\rm sel}(s,A)$, then
+$c>c_0(s,A)\ge\max\{4C_*(s_0,A),32[s_0(A+1)+2]\}$, and
+$J_n\subseteq J^{\rm samp}_n(c):=\{j\in S_0:\theta^{*2}_j\ge c\log n/(n\varphi_0^2)\}$. If A7$'$(b) holds at this $n$ with this
+$C_\beta$, then $J_n=S_0=J^{\rm samp}_n(c)$, that is, \textbf{BM($c$)}: $\min_{j\in S_0}\theta^{*2}_j\ge c\log n/(n\varphi_0^2)$.
+\item[(vii)] $\mathcal A_n\in\sigma(X^r)$; on $\{p_{\rm ret}=p\}$, $(X,\theta^*)$ and $J^{\rm samp}_n(c)$ are Borel functions of $X^r$;
+$J_n$ is deterministic.
+\end{itemize}
+
+\end{lemma}
+
+\begin{proof}
+(o) $q_n\le C_q\log n+1\le C_q\sqrt n+1$ and $\log(ep/q_n)\le1+A\log n$ (A3), so
+$q_n\log(ep/q_n)\le c_2n/L^4$ for $n\ge n_B$. Lemmas~\ref{A2:sampvar} and \ref{A2:isometry} (with $q=q_n=q'$), $c_2\le c_1$ and $p\le n^A$ give the
+bound.
+
+(i) Lemma~\ref{A2:sampvar} and A3 ($p\ge2$); $s_0\le p$, and $s_0\le s\le\lfloor n/2\rfloor$ since $n\ge2s$.
+
+\phantomsection\label{A2:snr}(ii) With $w:=(\beta^*_j\operatorname{sd}(x_j))_{j\in S_0}$:
+$\operatorname{Var}(x^\top\beta^*)=w^\top\operatorname{Corr}(x_{S_0})w\ge\varphi^2\|w\|^2=\varphi^2\sum_{j\in S_0}b_j^2$
+(A7$'$(a) at $J=\emptyset$), and the left side is at most $\bar\kappa$ by A6. So $b_j\le\sqrt{\bar\kappa}/\varphi$ for every $j$.
+Now $\mu=\sum_{j\in S_0}\theta^*_jx_j$ with $\|x_j\|=\sqrt{n-1}$ and $|\theta^*_j|=\hat s_j|\beta^*_j|\le\sqrt2\,b_j$ on
+$\mathcal E_1$. By the triangle inequality and $|S_0|\le s$:
+$\|\mu\|\le\sqrt{2(n-1)}\sum_{j\in S_0}b_j\le\sqrt{2(n-1)}\,s\sqrt{\bar\kappa}/\varphi$, so $\|\mu\|^2\le nM_E$.
+
+\emph{An identity.} $Cx^r_j=\operatorname{sd}(x_j)\,C\zeta_{\cdot j}$, so $x_j=(\operatorname{sd}(x_j)/\hat s_j)\,C\zeta_{\cdot j}$. For
+$T\subseteq[p]$ and $u\in\mathbb R^T$ put $\tilde u_j:=u_j\operatorname{sd}(x_j)/\hat s_j$ (padded by zeros). Then
+$u^\top G_Tu=\|X_Tu\|^2=\sum_i(\tilde u^\top\zeta_i-\overline{\tilde u^\top\zeta})^2=\min_a\sum_i(a+\tilde u^\top\zeta_i)^2$. If
+$|T|\le q_n$, then on $\mathcal E_2(q_n)$ this is at least $\frac n2\tilde u^\top\Gamma_T\tilde u$, and on $\mathcal E_1$,
+$\|\tilde u\|^2\ge\frac12\|u\|^2$. So, on $\mathcal A_n$, for every $T$ with $1\le|T|\le q_n$:
+\[u^\top G_Tu\ \ge\ \tfrac n4\,\lambda_{\min}(\Gamma_T)\,\|u\|^2 .\tag{B.1}\label{A2:eq:B.1}\]
+
+\emph{Size check for (iii) and (iv).} Put $h:=\log n/\log2$, so $h\ge\log n\ge1$ and $C_q\log n=(2sA+4s+8)h$. First,
+$s_0+j_0\le(2A+2)s_0+2\le2sA+2s+2\le C_q\log n$. Second, by (i), A3 and Lemma~\ref{A2:weights}(d), whose $C_m$ increases with $s_0\le s$:
+$s_0+m^\sharp_n\le\big(2s+1+\frac{sA+s/2+1}{\log2}\big)\log n\le(sA+\tfrac52s+2)h\le C_q\log n$. So $T=S_0\cup J$ has
+$1\le|T|\le\min\{p,\lceil C_q\log n\rceil\}=q_n$ whenever $|J|\le j_0$ or $|J|\le m^\sharp_n$.
+
+(iii) Let $|J|\le j_0$, $T=S_0\cup J$. By A7$'$(a), $\lambda_{\min}(\Gamma_T)\ge\varphi^2$, and (\ref{A2:eq:B.1}) gives
+$\lambda_{\min}(G_T)\ge\frac n4\varphi^2\ge(n-1)\varphi_0^2$. $\varphi\in(0,1]$ gives $0<\varphi_0\le\frac12$.
+
+(iv) Let $|J|\le m^\sharp_n$, $T=S_0\cup J$. By A5 at this $n$, $\lambda_{\min}(\Gamma_T)\ge c_\psi/n$, and (\ref{A2:eq:B.1}) gives
+$\lambda_{\min}(G_T)\ge c_\psi/4\ge g_0$.
+
+(vi) On $\mathcal E_1$, $\theta^{*2}_j=\hat s_j^2\beta^{*2}_j\ge\tfrac12\operatorname{Var}(x_j)\beta^{*2}_j=b_j^2/2$ for every $j$.
+$C_\beta>4\sqrt{c_0(s,A)}$ is $c>c_0(s,A)$, and $c_0(s,A)$ is a maximum over $1\le k\le s$ that includes $k=s_0$.
+Let $j\in J_n$, so $\varphi^2b_j^2\ge C_\beta^2\log(p\sqrt n)/n$. Then, as $\varphi_0^2=\varphi^2/4$ and $\log(p\sqrt n)\ge\frac12\log n$:
+$\theta^{*2}_j\,\frac{n\varphi_0^2}{\log n}\ge\frac{b_j^2}2\cdot\frac{\varphi^2}4\cdot\frac n{\log n}\ge\frac{C_\beta^2}8\cdot\frac{\log(p\sqrt n)}{\log n}\ge\frac{C_\beta^2}{16}=c$.
+Under A7$'$(b) at $n$, every $j\in S_0$ is in $J_n$.
+
+(vii) $\mathcal E_1$ is given by finitely many continuous functions of $X^r$; $\mathcal E_2(q_n)$ is measurable (Lemma~\ref{A2:isometry}). On
+$\{p_{\rm ret}=p\}$, $X$ and $\theta^*$ are continuous in $X^r$, and $j\in J^{\rm samp}_n(c)$ is a Borel condition on $\theta^*$. $J_n$ depends only on the law and $(n,p)$.
+
+\end{proof}

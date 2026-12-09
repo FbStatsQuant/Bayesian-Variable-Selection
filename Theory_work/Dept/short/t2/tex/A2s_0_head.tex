@@ -1,0 +1,33 @@
+% A2s_0_head: head of the short proof of Theorem~\ref{thm:select} and Corollary~\ref{cor:fixed} (port of THM2_SHORT.md §3, §4 Plan, standing notation)
+\subsection{Proof of Theorem~\ref{thm:select} and Corollary~\ref{cor:fixed}}\label{app:thm2}
+
+The statements are in Section~\ref{sec:res-select}; the working model, the constants $j_0(k)$, $C_*(k,A)$, $c_0(s,A)$, $\Csel(s,A)$, $C_q$ and the indices $n_{C_q+1}$, $n_\beta$ are those defined there. The proof is organised as follows.
+
+Step 1 removes $\alpha^*$, $\sigma_*$ (Lemma~\ref{A2:invariance}). On an event $\mathcal A_n$ of the raw design alone, of probability at least
+$1-5n^Ae^{-c_2n/L^4}$, the standardised design has bounded energy (E), a fixed floor on $S_0$ plus at most $j_0$ nulls
+(F$_\lambda$), a floor $g_0$ on $S_0$ plus at most $m^\sharp_n$ nulls (F$_w$) and, under A7$'$(b), the sample beta-min BM($c$)
+(Part B). For every such fixed design and independent unit Gaussian noise, the posterior mass of the models that miss a
+strong predictor, and under BM($c$) of all wrong models, is at most $C_{\rm FD}r_n$ in expectation at each $n\ge n_{\rm FD}$
+(Proposition~\ref{A2:FD}, Part C). The noise is independent of the design: Fubini, Markov and Lemma~\ref{A2:summaries} give every clause (Part D).
+
+Where each assumption enters: A1 in Lemmas~\ref{A2:sampvar}, \ref{A2:isometry} (i.i.d. rows), Steps 1, 3, 4 and Part C (normal, independent
+noise); A2 in Lemma~\ref{A2:design} and Step 4; A3 in Lemma~\ref{A2:design} (o), (i), (iv) (through Lemma~\ref{A2:weights}(d)), (vi), Part C (union bounds,
+Lemma~\ref{A2:weights}(d)) and Step 7; A4 in Lemmas~\ref{A2:sampvar}, \ref{A2:isometry} (probability of $\mathcal A_n$) and, first clause, in the
+definitions; A5 in Lemma~\ref{A2:design}(iv); A6 in Lemma~\ref{A2:design}(ii); A7$'$(a) in Lemma~\ref{A2:design}(ii), (iii), (vi); A7$'$(b) in Lemma~\ref{A2:design}(vi) and
+Step 6, and through its threshold in $J_n$ for (a).
+
+\textbf{Plan.} Part A: algebra of the posterior, valid for every data set with a defined posterior. Part B: the design event.
+Part C: the fixed-design core. Part D: Theorem~\ref{thm:select}, Corollary~\ref{cor:fixed} and four complements (the lower bound on the rate, the rule ``$\mathrm{PIP}_j>q$'', the in-probability form and the dependence of the constants).
+Every lemma is proved here. The only facts used without proof are elementary and standard; they are listed at the end of
+this section. Lemma~\ref{A2:ratelb} is in Step 8; the signal-to-noise bound (\ref{A2:snr}) is inlined in the proof of
+Lemma~\ref{A2:design}(ii); Lemma~\ref{A2:design} has no item (v).
+
+\textbf{Standing notation.} $C:=I_n-\mathbf 1\mathbf 1^\top/n$. For a data set $(X^r,y^r)$ with a defined posterior: $p_{\rm ret}$
+is the number of predictors that are not constant in the sample; $\hat s_j^2:=\|Cx^r_j\|^2/(n-1)$;
+$D_x:=\operatorname{diag}(\hat s_j)$ over the retained predictors; $X:=CX^rD_x^{-1}$ (retained columns; centred,
+$\|x_j\|^2=n-1$); $s_y^2:=\|Cy^r\|^2/(n-1)>0$; $\tilde y:=Cy^r/s_y$. $K:=\min(p_{\rm ret},\lfloor n/2\rfloor)$,
+$\Omega:=\{S\subseteq[p_{\rm ret}]:|S|\le K\}$. For $S\subseteq[p_{\rm ret}]$: $G_S:=X_S^\top X_S$, $H_S:=(n+1)G_S+I$,
+$D_S:=\det H_S/\det(G_S+I)$ ($D_\emptyset:=1$), $Q_S:=\tilde y^\top\tilde y-n\,\tilde y^\top X_SH_S^{-1}X_S^\top\tilde y$
+($Q_\emptyset:=\tilde y^\top\tilde y$). $a_0=b_0=0.01$, $\nu:=a_0+n/2$. $w(k):=\tfrac12\big/\binom{2p_{\rm ret}-1}{k}$ for
+$0\le k\le p_{\rm ret}$. $N:=n-1$. In Parts A and C, $p$ stands for $p_{\rm ret}$; in Part D, on the design event,
+$p_{\rm ret}=p$. Throughout $n\ge3$.

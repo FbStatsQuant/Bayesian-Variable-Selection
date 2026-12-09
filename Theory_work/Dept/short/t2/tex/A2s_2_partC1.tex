@@ -1,0 +1,156 @@
+\subsubsection{Part C. The fixed-design core}\label{A2:partC}
+
+\textbf{Setting of Part C.} Fix an integer $s_0\ge1$, $A\ge1$, $M\ge0$, $\varphi_0\in(0,1]$, $g_0>0$ and
+\[\begin{gathered}c>L_*:=\max\{4C_*,\ 32[s_0(A+1)+2]\},\\ C_*:=C_*(s_0,A)=2s_0+3\big[Aj_0+s_0+\log(j_0+1)+1\big],\quad j_0:=\lceil(2A+1)s_0\rceil+1 .\end{gathered}\]
+For $n\ge3$ and $2\le p\le n^A$, the \textbf{class} $\mathcal X_n(p)$ is the set of pairs $(X,\theta^*)$ with $X\in\mathbb R^{n\times p}$
+centred, $\|x_j\|^2=N=n-1$ for all $j$, $\theta^*\in\mathbb R^p$, $S_0:=\operatorname{supp}\theta^*$ of size $s_0\le K=\min(p,\lfloor n/2\rfloor)$,
+and, with $\mu:=X\theta^*$, $G_T:=X_T^\top X_T$ and $m^\sharp_n$ the cutoff of Lemma~\ref{A2:weights}(d):
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item (E) $\|\mu\|^2\le nM$;
+\item (F$_\lambda$) $\lambda_{\min}(G_{S_0\cup J})\ge N\varphi_0^2$ for every $J\subseteq[p]\setminus S_0$ with $|J|\le j_0$ ($J=\emptyset$ included);
+\item (F$_w$) $\lambda_{\min}(G_{S_0\cup J})\ge g_0$ for every $J\subseteq[p]\setminus S_0$ with $|J|\le m^\sharp_n$.
+\end{itemize}
+
+$\mathcal X^{\rm BM}_n(p)$ adds \textbf{BM($c$)}: $\min_{j\in S_0}\theta^{*2}_j\ge c\log n/(n\varphi_0^2)$. For $(X,\theta^*)$ in the class and
+$e\in\mathbb R^n$, the data are $(X,\ y^r:=X\theta^*+e)$ and $\pi=\pi_{X,\theta^*,e}$ is their posterior (Lemma~\ref{A2:closedform}; the standardised
+design of $X$ is $X$ and all $p$ columns are retained), defined when $Cy^r\ne0$. The noise is $e\sim N_n(0,I_n)$, with $P_e$,
+$E_e$. $\{Cy^r=0\}$ is $P_e$-null, as $Ce$ has a non-degenerate Gaussian law on $\mathbf 1^\perp$; all bounds of Part C are
+for $Cy^r\ne0$ (so $s_y>0$), and the null event does not affect expectations. Put
+\[J^{\rm samp}:=\{j\in S_0:\theta^{*2}_j\ge c\log n/(n\varphi_0^2)\},\qquad Z^{\rm(iv)}:=\pi(S\not\supseteq J^{\rm samp}),\qquad Z^{\rm(i)}:=1-\pi(S_0),\]
+both set to 1 on $\{Cy^r=0\}$. They are Borel functions of $(X,\theta^*,e)$: finite sums and ratios of continuous
+functions on $\{Cy^r\ne0\}$, with $S_0$ and $J^{\rm samp}$ given by finitely many Borel conditions on $\theta^*$.
+
+\begin{proposition}[fixed-design bound]\label{A2:FD}
+There are $C_{\rm FD}$ and $n_{\rm FD}$, depending only on $(s_0,A,M,\varphi_0,g_0,c)$, such that for every
+$n\ge n_{\rm FD}$ and every $p$ with $2\le p\le n^A$:
+\[\sup_{(X,\theta^*)\in\mathcal X_n(p)}E_e\,Z^{\rm(iv)}\le C_{\rm FD}\,r_n,\qquad\sup_{(X,\theta^*)\in\mathcal X^{\rm BM}_n(p)}E_e\,Z^{\rm(i)}\le C_{\rm FD}\,r_n .\]
+
+\end{proposition}
+
+The rest of Part C proves it. Fix $n$, $p$ and $(X,\theta^*)\in\mathcal X_n(p)$. ``For $n\ge n_0$'' means: for all $n$ beyond a
+threshold that depends only on $(s_0,A,M,\varphi_0,g_0,c)$; the conditions that define $n_0$ are listed once, before the
+proof of Proposition~\ref{A2:FD}.
+
+\textbf{Contrast coordinates.} Let $U\in\mathbb R^{n\times N}$ be a fixed matrix with $U^\top U=I_N$, $UU^\top=C$; then $U^\top\mathbf 1=0$
+and $U^\top C=U^\top$. Put $X_c:=U^\top X$, $y_c:=U^\top y^r$, $e_c:=U^\top e\sim N_N(0,I_N)$, $\mu_c:=X_c\theta^*$. Since $CX=X$:
+$X_{c,S}^\top X_{c,S}=G_S$, $y_c=\mu_c+e_c$, $\|\mu_c\|=\|\mu\|$, $\|y_c\|^2=Ns_y^2$, and $\mu_c\in\operatorname{col}(X_{c,S_0})$. For
+$S\subseteq[p]$ let $P_S$ be the orthogonal projection of $\mathbb R^N$ onto $\operatorname{col}(X_{c,S})$ ($P_\emptyset=0$),
+$\mathsf M_S:=nX_{c,S}H_S^{-1}X_{c,S}^\top$, $t_S:=y_c^\top\mathsf M_Sy_c$, $Q^c_S:=\|y_c\|^2-t_S$, and $b:=b_0s_y^2>0$. Then
+$X_{c,S}^\top y_c=s_yX_S^\top\tilde y$, so $Q^c_S=s_y^2Q_S$, and Lemma~\ref{A2:smoother} applies with $\mathsf A=X_{c,S}$, $Y=y_c$. Since
+$2b_0+Q_S=s_y^{-2}(2b+Q^c_S)$, Lemma~\ref{A2:closedform} gives, for all $S,T\subseteq[p]$ (inside $\Omega$ or not),
+\[\begin{gathered}\ell(S):=w(|S|)D_S^{-1/2}(2b+Q^c_S)^{-\nu},\\\frac{\ell(S)}{\ell(T)}=\frac{w(|S|)}{w(|T|)}\Big(\frac{D_T}{D_S}\Big)^{1/2}\Big(\frac{2b+Q^c_T}{2b+Q^c_S}\Big)^\nu,\\\pi(S)=\frac{\ell(S)}{\sum_\Omega\ell}\le\frac{\ell(S)}{\ell(S_0)}\ \ (S\in\Omega).\end{gathered}\tag{C.1}\label{A2:eq:C.1}\]
+For a model $S$: $J(S):=S_0\setminus S$, $J'(S):=S\setminus S_0$, $S':=S\cup S_0$. $S$ is a \textbf{superset} if
+$J(S)=\emptyset\ne J'(S)$ and \textbf{underfitting} if $J(S)\ne\emptyset$. Put $\eta_n:=\frac1{(n+1)N\varphi_0^2}$,
+$C_A:=8+3A$, $\tau_j:=C_Aj\log n$.
+
+\input{appendix/A2s_2_chisq}
+
+\begin{lemma}[size tail in expectation]\label{A2:sizetail}
+Assume (E), $\lambda_{\min}(G_{S_0})\ge N\varphi_0^2$, $s_0\le K$ and $n\ge16$. Put
+$b_-:=b_0/2$, $b_+:=b_0(2(1+M)+1)$, $\kappa:=(b_+/b_-)^{0.51}$, $\bar\rho:=M+M/(2\varphi_0^2)$,
+$c'_{\rm IG}:=\min_{v\in[1/2,2]}\mathrm{IG}(v;0.51,b_+)>0$, $c_{\rm den}:=c'_{\rm IG}e^{-3-\bar\rho}$. Then, with $R_m$ as in Lemma~\ref{A2:weights}(d),
+\[\begin{gathered}E_e\,\pi(|S|>m^\sharp_n)\le\frac{\kappa^2}{c_{\rm den}}R_{m^\sharp_n}\sqrt{D_{S_0}}\sqrt n+\frac{8+24M}{n-1}+e^{-N/8}\le C_Tn^{-1/2},\\
+C_T:=2^{s_0/2}\kappa^2/c_{\rm den}+12+36M+8,\end{gathered}\]
+and $C_T$ depends only on $(s_0,M,\varphi_0)$.
+
+\end{lemma}
+
+\begin{proof}
+\emph{Contrast marginals.} For $b'>0$ and $S\in\Omega$ put, for $x\in\mathbb R^N$,
+$m^c_{b'}(S)(x):=\iint N_N(x;X_{c,S}\theta,vI)\,N(\theta;0,nv(G_S+I)^{-1})\,\mathrm{IG}(v;0.51,b')\,d\theta\,dv$, a probability density in $x$
+(Tonelli: a joint density under a proper prior). This is the integral of Lemmas~\ref{A2:slab} and~\ref{A2:closedform} at dimension $a=N$,
+with $\mathsf A=X_{c,S}$, $Y=x$, prior shape $0.51$ and rate $b'$, and $0.51+N/2=\nu$; so, with $Q^c_S(x):=x^\top(I-\mathsf M_S)x$,
+\[\begin{gathered}m^c_{b'}(S)(x)=\int_0^\infty(2\pi v)^{-N/2}D_S^{-1/2}e^{-Q^c_S(x)/(2v)}\,\mathrm{IG}(v;0.51,b')\,dv\\{}=(2\pi)^{-N/2}\frac{b'^{0.51}\Gamma(\nu)}{\Gamma(0.51)}D_S^{-1/2}\big(b'+Q^c_S(x)/2\big)^{-\nu}.\end{gathered}\tag{C.2}\label{A2:eq:C.2}\]
+So $\ell(S)$ is a factor free of $S$ times $w(|S|)\,m^c_b(S)(y_c)$ at $b=b_0s_y^2$, and
+$\pi(S)=w(|S|)m^c_b(S)(y_c)/\sum_{T\in\Omega}w(|T|)m^c_b(T)(y_c)$.
+\emph{Envelope.} For $0<b_1\le b'\le b_2$, $\mathrm{IG}(v;0.51,b')/\mathrm{IG}(v;0.51,b_1)=(b'/b_1)^{0.51}e^{-(b'-b_1)/v}\le(b_2/b_1)^{0.51}$, and
+likewise $\mathrm{IG}(v;0.51,b')/\mathrm{IG}(v;0.51,b_2)\ge(b_1/b_2)^{0.51}$. So $\kappa^{-1}m^c_{b_+}\le m^c_{b'}\le\kappa\,m^c_{b_-}$
+pointwise for $b'\in[b_-,b_+]$. Hence, on $\mathcal B_n:=\{b_-\le b_0s_y^2\le b_+\}$, for every $\mathcal E\subseteq\Omega$,
+\[\pi(\mathcal E)\le\kappa^2\frac{\sum_{S\in\mathcal E}w(|S|)\,m^c_{b_-}(S)(y_c)}{w(s_0)\,m^c_{b_+}(S_0)(y_c)}.\tag{C.3}\label{A2:eq:C.3}\]
+\emph{Scale event.} $(n-1)s_y^2=\|\mu\|^2+2\mu^\top e+\|e_c\|^2$ (as $C\mu=\mu$), and $E':=\|e_c\|^2\sim\chi^2_N$. With
+$\Delta:=s_y^2-(1+\|\mu\|^2/N)=(E'/N-1)+2\mu^\top e/N$: $E\Delta=0$, the cross moment vanishes ($e\mapsto-e$), and
+$E\Delta^2=\frac2N+\frac{4\|\mu\|^2}{N^2}\le\frac{2+6M}{N}$ (by (E), $n/N\le\frac32$). $\mathcal B_n^c\subseteq\{|\Delta|>\frac12\}$:
+if $s_y^2<\frac12$ then $\Delta<-\frac12$; if $s_y^2>2(1+M)+1$ then $\Delta>\frac12$, as $\|\mu\|^2/N\le\frac32M$. By Chebyshev,
+$P_e(\mathcal B_n^c)\le(8+24M)/(n-1)$.
+\emph{Numerator.} $y_c\sim N_N(\mu_c,I)$ has density $f_0>0$. Since $b_-$ does not depend on the data and $m^c_{b_-}(S)$ is a
+density, $E_e[m^c_{b_-}(S)(y_c)/f_0(y_c)]=1$. So, for $\mathcal E\subseteq\Omega$,
+$\mathsf N_{\mathcal E}:=\sum_{S\in\mathcal E}w(|S|)\,m^c_{b_-}(S)(y_c)/f_0(y_c)\ge0$ has $E_e\mathsf N_{\mathcal E}=\sum_{S\in\mathcal E}w(|S|)$.
+\emph{Denominator.} By Lemma~\ref{A2:slab} with $\theta=\theta^*_{S_0}$: $Q^c_{S_0}\le\|y_c-\mu_c\|^2+\theta^{*\top}(G_{S_0}+I)\theta^*/n=E'+\rho$,
+$\rho:=(\|\mu\|^2+\|\theta^*\|^2)/n$. And $\|\theta^*\|^2\le\|\mu\|^2/\lambda_{\min}(G_{S_0})\le nM/(N\varphi_0^2)\le\frac32M/\varphi_0^2$, so
+$0\le\rho\le M+\frac{3M}{2n\varphi_0^2}\le\bar\rho$. By (\ref{A2:eq:C.2}) and $f_0(y_c)=(2\pi)^{-N/2}e^{-E'/2}$,
+\[\frac{m^c_{b_+}(S_0)(y_c)}{f_0(y_c)}=D_{S_0}^{-1/2}\int_0^\infty\exp\Big\{-\frac N2\log v+\frac{E'}2-\frac{Q^c_{S_0}}{2v}\Big\}\mathrm{IG}(v;0.51,b_+)\,dv .\]
+The exponent is at least $F(v)-\rho/(2v)$, $F(v):=-\frac N2\log v+\frac{E'}2(1-\frac1v)$. $F(1)=0$, $F'(1)=(E'-N)/2$,
+$F''(v)=\frac N{2v^2}-\frac{E'}{v^3}$. Let $I:=[1,1+n^{-1/2}]$ if $E'\ge N$ and $I:=[1-n^{-1/2},1]$ otherwise; $I\subseteq[\frac34,\frac54]$ as
+$n\ge16$. On $\{E'\le2N\}$ and $v\in I$: $|F''(v)|\le\frac N{2(3/4)^2}+\frac{2N}{(3/4)^3}\le6N$ and $F'(1)(v-1)\ge0$, so by Taylor's
+formula $F(v)\ge-3N(v-1)^2\ge-3$; also $\rho/(2v)\le\bar\rho$. Restricting the integral to $I$ (length $n^{-1/2}$, inside
+$[\frac12,2]$): on $\{E'\le2N\}$,
+\[m^c_{b_+}(S_0)(y_c)/f_0(y_c)\ \ge\ c_{\rm den}\,D_{S_0}^{-1/2}\,n^{-1/2}.\tag{C.4}\label{A2:eq:C.4}\]
+\emph{Assembly.} Let $\mathcal E:=\{S\in\Omega:|S|>m^\sharp_n\}$, so that $\sum_{S\in\mathcal E}w(|S|)=w(s_0)R_{m^\sharp_n}$ in the notation of
+Lemma~\ref{A2:weights}(d) (if $R_{m^\sharp_n}=0$, $\mathcal E$ is empty). On $\mathcal B_n\cap\{E'\le2N\}$, by (\ref{A2:eq:C.3}) and (\ref{A2:eq:C.4}),
+$\pi(\mathcal E)\le\frac{\kappa^2}{c_{\rm den}}\sqrt{D_{S_0}}\sqrt n\,\mathsf N_{\mathcal E}/w(s_0)$, whose expectation is
+$\frac{\kappa^2}{c_{\rm den}}\sqrt{D_{S_0}}\sqrt n\,R_{m^\sharp_n}$. Now $R_{m^\sharp_n}\le n^{-(s_0+2)/2}$ and $D_{S_0}\le(n+1)^{s_0}$
+(Lemma~\ref{A2:smoother}(e)), so this is at most $\frac{\kappa^2}{c_{\rm den}}(1+\frac1n)^{s_0/2}n^{-1/2}$. Off the event use $\pi\le1$:
+$P_e(\mathcal B_n^c)\le(8+24M)/(n-1)$ and $P_e(E'>2N)\le e^{-N/8}$ (Lemma~\ref{A2:chisq}(a) with $x=N/8$: $N+2N/\sqrt8+N/4\le2N$); and
+$\frac1{n-1}\le\frac{3}{2\sqrt n}$, $e^{-N/8}\le\frac8{N}\le\frac8{\sqrt n}$.
+
+\end{proof}
+
+\textbf{The good event.} For $J\subseteq[p]\setminus S_0$ with $1\le|J|\le m^\sharp_n$ put
+$\chi^2_J:=\|(P_{S_0\cup J}-P_{S_0})e_c\|^2$. By (F$_w$), $X_{c,S_0\cup J}$ has full column rank, so $P_{S_0\cup J}-P_{S_0}$ is an
+orthogonal projection of rank $|J|$ and $\chi^2_J\sim\chi^2_{|J|}$ exactly. For an underfitting $S$ put
+$N_S:=\|(P_{S'}-P_S)e_c\|^2$ and $V_S:=\|(P_{S'}-P_S)y_c\|^2$; $P_{S'}-P_S$ is an orthogonal projection of rank at most
+$|J(S)|\le s_0$. Let $\mathcal G_n$ be the intersection of:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item (G1) $\big|\|e_c\|^2-N\big|\le3\sqrt{N\log n}$;
+\item (G2) $\|P_Te_c\|^2\le C_A(m^\sharp_n+s_0)\log n$ for every $T\subseteq[p]$ with $1\le|T|\le m^\sharp_n+s_0$;
+\item (G3) $\chi^2_J\le\tau_{|J|}$ for every $J\subseteq[p]\setminus S_0$ with $1\le|J|\le m^\sharp_n$;
+\item (G4) $N_S\le C_*\log n$ for every underfitting $S$ with $|S|\le m^\sharp_n$ and $|J'(S)|\le j_0$.
+\end{itemize}
+
+\begin{lemma}\label{A2:goodprob}
+$P_e(\mathcal G_n^c)\le5/n$ for $n\ge n_0$.
+
+\end{lemma}
+
+\begin{proof}
+(G1) Lemma~\ref{A2:chisq}(a) with $d=N$, $x=\log n$: outside probability $2/n$,
+$N-2\sqrt{N\log n}\le\|e_c\|^2\le N+2\sqrt{N\log n}+2\log n$, and $2\log n\le\sqrt{N\log n}$ once $N\ge4\log n$. (G2) For
+$|T|=k$, $\|P_Te_c\|^2$ is chi-square with at most $k$ degrees of freedom, and there are at most $p^k$ such $T$. With
+$x_k:=k(\log p+1)+\log n$, the union bound gives exceptional probability $\le\sum_kp^ke^{-x_k}=\sum_ke^{-k}/n\le1/n$; off it,
+$\|P_Te_c\|^2\le2k+3x_k\le(5+3A+3)k\log n=C_Ak\log n$ (using $\log p\le A\log n$, $\log n\ge1$). (G3) The same computation
+for the at most $p^j$ variables $\chi^2_J$, $|J|=j$: probability $\le1/n$, threshold $C_Aj\log n=\tau_j$. (G4) An underfitting
+$S$ with $|J'(S)|\le j_0$ is determined by $J'(S)$ (at most $(j_0+1)p^{j_0}$ choices) and $J(S)$ (fewer than $2^{s_0}$
+choices). With $x:=j_0\log p+s_0\log2+\log(j_0+1)+\log n$, the union bound gives probability $\le1/n$, and off it
+$N_S\le2s_0+3x\le\big(2s_0+3[Aj_0+s_0+\log(j_0+1)+1]\big)\log n=C_*\log n$.
+
+\end{proof}
+
+Put $\delta_n:=3\sqrt{\log n/N}+C_A(m^\sharp_n+s_0)\log n/N$. By Lemma~\ref{A2:weights}(d), $m^\sharp_n+s_0\le C_m\log n$, so
+$\delta_n\le\bar\delta_n:=3\sqrt{\log n/N}+C_AC_m(\log n)^2/N$, and $\bar\delta_n\log n$ tends to 0 and depends only on $(s_0,A)$ and $n$.
+
+\begin{lemma}[on $\mathcal G_n$]\label{A2:ongood}
+For $n\ge n_0$, on $\mathcal G_n$:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item[(a)] $\|y_c\|^2\le4n(M+1)$ and $0<b\le6b_0(M+1)$.
+\item[(b)] $\delta_n\le\frac12$, and $Q^c_S\ge N(1-\delta_n)$ for every $S\supseteq S_0$ with $|S|\le m^\sharp_n+s_0$.
+\item[(c)] For every underfitting $S$ with $|S|\le m^\sharp_n$ and $|J'(S)|\le j_0$: $2b+Q^c_S\le E_n+V_S$, where
+$E_n:=2b+\|e_c\|^2+\frac2{n+1}\|y_c\|^2$ satisfies $N/2\le E_n\le2N$.
+\item[(d)] If $B\ge N/2$, then $\nu\frac n{n+1}\frac{\eta_n\|y_c\|^2}B\le\frac{8(M+1)}{N\varphi_0^2}\le1$.
+\end{itemize}
+
+\end{lemma}
+
+\begin{proof}
+(a) $\|y_c\|^2\le2\|\mu_c\|^2+2\|e_c\|^2\le2nM+2N(1+3\sqrt{\log n/N})\le4n(M+1)$ once $3\sqrt{\log n/N}\le1$, by (E) and
+(G1); $b=b_0\|y_c\|^2/N\le6b_0(M+1)$. (b) $\delta_n\le\bar\delta_n\le\frac12$. By Lemma~\ref{A2:smoother}(b),
+$Q^c_S\ge y_c^\top(I-P_S)y_c=\|e_c\|^2-\|P_Se_c\|^2$, as $(I-P_S)\mu_c=0$ for $S\supseteq S_0$; use (G1), (G2). (c) $S'=S_0\cup J'(S)$,
+so (F$_\lambda$) gives $\lambda_{\min}(G_{S'})\ge N\varphi_0^2$, and by interlacing $\lambda_{\min}(G_S)\ge N\varphi_0^2$ if $S\ne\emptyset$. By
+Lemma~\ref{A2:smoother}(c), $I-\mathsf M_S\preceq(I-P_S)+\frac{1+n\eta_n}{n+1}P_S\preceq(I-P_S)+\frac2{n+1}P_S$ once $N\varphi_0^2\ge1$ (trivially for
+$S=\emptyset$). So $Q^c_S\le\|(I-P_S)y_c\|^2+\frac2{n+1}\|y_c\|^2$, and
+$\|(I-P_S)y_c\|^2=\|(I-P_{S'})y_c\|^2+V_S=\|(I-P_{S'})e_c\|^2+V_S\le\|e_c\|^2+V_S$. Bounds on $E_n$:
+$E_n\ge\|e_c\|^2\ge N(1-3\sqrt{\log n/N})\ge N(1-\delta_n)\ge N/2$ by (G1) and (b); by (a) and (G1),
+$E_n\le12b_0(M+1)+N+3\sqrt{N\log n}+8(M+1)\le2N$ once $(12b_0+8)(M+1)+3\sqrt{N\log n}\le N$. (d) $\nu\le n$,
+$\eta_n\|y_c\|^2\le4n(M+1)/((n+1)N\varphi_0^2)$ by (a), $B\ge N/2$, and $n^3\le(n+1)^2(n-1)$ give the first inequality; the
+second is $8(M+1)\le N\varphi_0^2$.
+
+\end{proof}
