@@ -10,7 +10,7 @@ Updated: `2026-12-09 12:14 CST`
 | Setup | Checkout `lean/thm3` @ `9ae4b5eb`, NOTS setup (`/scratch/fb31/smc_lean/thm3`), `THM3/{BRIEF,PLAN,STATUS,SORRY_LIST}.md` | DONE | `squeue` checked; ≤1 job cap now, ≤1/team after ~13:45 CT (Thm 4 starting; 2nd only if total `smclean` ≤ 2) |
 | CP1 | `ThmM/Statement.lean` + `Lean/CP1_thm3.md` + NOTS `check.sh --allow-sorry` | **SUBMITTED TO HQ** | NOTS job `3164662` (`090b465d`) `check.sh --allow-sorry` PASSED (9050 jobs, 0 errors, 1 sorry); sent to HQ (copying Manager) for Fable CP + Astra fidelity review |
 | Wave 1 | `Statement.lean` (DONE), `ScoreF1.lean` (DONE, 551 lines, 0 sorry), `LILCore.lean`, `PostP.lean` | IN PROGRESS | `ScoreF1.lean` integrated (`7fd643b8`); 2 Wave 1 workers running (`W1-LIL`, `W1-P`) |
-| Wave 2 | `PopM0.lean`, `LIL.lean`, `LimitsF2.lean` | IN PROGRESS | Launching `W2-M0` (`PopM0.lean`) |
+| Wave 2 | `PopM0.lean` (DONE, 1123 lines, 0 sorry), `LIL.lean`, `LimitsF2.lean` | IN PROGRESS | `PopM0.lean` integrated (`76ee9e60`); launching `W2-F2` (`LimitsF2.lean`) |
 | Wave 3 | `PartII.lean`, `PartI.lean`, `PartIII.lean`, `Proof.lean`, CP3 self-audit | PENDING | Depends on Wave 2 + CP1 sign-off |
 | Final `check.sh` | NOTS staged FINAL-mode `check.sh` + `statement_guard.sh` | PENDING | Target: 0 sorry/admit/native_decide/axiom; all 15 `MAINS` clean |
 | Freeze | Handed to Manager | NOT DONE | Lead stops at final report; Manager launches fresh Fable verifier, HQ freezes |
