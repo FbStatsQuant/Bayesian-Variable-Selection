@@ -1,0 +1,34 @@
+\paragraph{Weak convergence and normal laws.}
+For random vectors in $\mathbb R^{d}$, $Y_N\Rightarrow Y$ means $\E\,F(Y_N)\to\E\,F(Y)$ for every bounded continuous $F:\mathbb R^d\to\mathbb R$. Let
+$\phi_d(x):=(2\pi)^{-d/2}e^{-\lvert x\rvert^2/2}$, the density of a vector $G$ of $d$ independent standard normal variables. For a symmetric positive
+semidefinite $d\times d$ matrix $\Gamma$, with $\Gamma^{1/2}$ its symmetric positive semidefinite square root, $\mathcal N_d(0,\Gamma)$ is the law of $\Gamma^{1/2}G$: for
+$Y\sim\mathcal N_d(0,\Gamma)$ and a bounded Borel $F$, $\E\,F(Y)=\int F(\Gamma^{1/2}g)\phi_d(g)\,dg$. This definition covers a singular $\Gamma$.
+
+\begin{lemma}[Normal laws]\label{A6:lemG}
+Let $\Gamma$ be symmetric positive semidefinite.
+\begin{itemize}[nosep]
+\item[(G1)] For real $t$: $\int_{\mathbb R}e^{itx}\phi_1(x)\,dx=e^{-t^2/2}$.
+\item[(G3)] $\chi(t):=\int e^{it\cdot\Gamma^{1/2}g}\phi_d(g)\,dg=e^{-t^\top\Gamma t/2}$ for every $t\in\mathbb R^d$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(G1) is the characteristic function of the standard normal law \citep[Example~3.3.5]{Durrett2019}.
+(G3) Let $s:=\Gamma^{1/2}t$, so $t\cdot\Gamma^{1/2}g=s\cdot g$ because $\Gamma^{1/2}$ is symmetric. The integrand $\prod_ke^{is_kg_k}\phi_1(g_k)$ is a product of
+integrable functions of the single coordinates, so by Fubini's theorem \citep[Theorem~1.7.2]{Durrett2019} and (G1) the integral is
+$\prod_ke^{-s_k^2/2}=e^{-\lvert s\rvert^2/2}=e^{-t^\top\Gamma t/2}$.
+\end{proof}
+
+\begin{lemma}[Gaussian limit from characteristic functions]\label{A6:lemGauss}
+Let $\Gamma$ be a symmetric positive semidefinite $d\times d$ matrix and $Y\sim\mathcal N_d(0,\Gamma)$. Let $Y_N$, $N\ge1$, be random vectors in
+$\mathbb R^d$, each with finitely many values, with $\sup_N\E\lvert Y_N\rvert^2\le C_2<\infty$ and
+$\chi_N(t):=\E\,e^{it\cdot Y_N}\to\chi(t)=e^{-t^\top\Gamma t/2}$ for every $t\in\mathbb R^d$. Then $Y_N\Rightarrow Y$.
+\end{lemma}
+
+\begin{proof}
+The definition of $\mathcal N_d(0,\Gamma)$, applied to the real and imaginary parts of $y\mapsto e^{it\cdot y}$, and (G3) of Lemma~\ref{A6:lemG} give
+$\E\,e^{it\cdot Y}=\chi(t)$, so the limit $\chi$ is the characteristic function of $Y$. L\'evy's continuity theorem in $\mathbb R^d$
+\citep[Theorem~3.10.5, p.~200]{Durrett2019}, whose weak convergence is the convergence $\Rightarrow$ defined above, gives $Y_N\Rightarrow Y$.
+\end{proof}
+
+% ===================================================================================================================

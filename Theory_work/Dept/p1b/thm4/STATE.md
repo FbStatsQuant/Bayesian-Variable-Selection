@@ -104,3 +104,7 @@ Commit rule: zero-Lean changes land after the manager's OK. Lean-impacting chang
 - Wave 2, pending: U2, U4, U5 and U11 on Sonnet; U7, U8 and U10 on Opus.
 - Citation verifier DONE: Lévy = Durrett 2019 Theorem 3.10.5 (p.200, VERIFIED); Hoeffding = Hoeffding 1963 eq. (4.16) p.22 (VERIFIED-WITH-NOTE: it is a step in the proof of Thm 2, from Lemma 1, eq. (4.2)).
 - CODEX OUT (Theory manager): no Astra from now on. Astra A and B had already COMPLETED and been committed, so no seat needed replacing. Gating = a non-author Fable 5.2 CP; workers = Opus/Sonnet/Haiku on CP or CT.
+- U1 DONE: 146 → 132 (−14); l.40–83 and l.91–118 byte-identical.
+- Wave 2a launched:
+  - U5 Sonnet: node:delegated-task:command%3Amcp%3A3029615c-2494-4654-b21b-114ae8ac6895%3Adelegate-task%3A3fa8aa11-ae6e-4645-9f65-efdae70c40d8
+  - U2 Sonnet: node:delegated-task:command%3Amcp%3A3029615c-2494-4654-b21b-114ae8ac6895%3Adelegate-task%3Ad955bc1d-6f1e-402e-80f5-fa79ca96808b

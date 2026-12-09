@@ -1,0 +1,132 @@
+% A6_thm4.tex -- Proof of Theorem~\ref{thm:smc} (Monte Carlo error of the SMC-BVS sampler).
+% Ported from sources/THM4.md, Section 3 (proof), with the notation and the reading of the assumptions that the proof uses. Label prefix A6:.
+\providecommand{\AsixT}{\mathsf K}   % kernel of a stage (script K in the source)
+\newtheorem{AsixDef}[lemma]{Definition}
+
+\subsection{Proof of Theorem~\ref{thm:smc}}\label{app:thm4}
+
+The proof is self-contained: it uses Markov's and the Cauchy--Schwarz inequality, the union bound, Taylor's formula,
+convexity of the exponential, the definition of conditional expectation, and from \citet{Durrett2019} only the product
+measure (Theorem~1.7.1), Fubini's theorem (Theorem~1.7.2) and the characteristic function of the standard normal law
+(Example~3.3.5). Hoeffding's lemma \citep{Hoeffding1963} and a Gaussian limit criterion from characteristic functions
+are proved here (Lemmas~\ref{A6:lemHoeff} and~\ref{A6:lemGauss}).
+
+% ===================================================================================================================
+\subsubsection{Setting, notation and the reading of the assumptions}\label{A6:setting}
+
+\paragraph{Objects of the statement.}
+They are those of Section~\ref{sec:model}: $G_S$, $z_S$, $H_S$, $Q_S$ of~\eqref{eq:HS}; $a_0=b_0=0.01$, $m$, $\varpi$, $w$ of~\eqref{eq:score};
+$Z$, $\PIP_j$ of~\eqref{eq:posterior}; $\mathrm{HPM}$, $\mathrm{MPM}$, $\succ$ of~\eqref{eq:summaries}; $r$, $\gamma_0$, $\bar Z_0$, $\pi_0$, $d$ of~\eqref{eq:start};
+$M_n$ of~\eqref{eq:Mn}; $e_b$ and the backward sampler of~\eqref{eq:recursion}, where Lemma~\ref{A6:lem0} writes $F_b$, $k$, $j$ for $\Phi_b$, $a$, $u$.
+Here $p$ stands for $\pret$ and $y$ for $\ty$ (the standardised response), so $K=\min(p,\lfloor n/2\rfloor)$ and
+$\Omega=\{S\subseteq[p]:\lvert S\rvert\le K\}$; $J$ is the number of blocks. A temperature is written $\varphi\in[0,1]$ (the $\xi$ of~\eqref{eq:start}):
+$\gamma_\varphi=\gamma_0e^{\varphi d}$ on $\Omega$, $\gamma_\varphi=0$ outside, $q_\varphi\propto\gamma_\varphi$, so $q_0=\pi_0$ and $q_1=\pi$.
+The blocks partition $[p]$; the neighbourhoods $N(\cdot)$ form a symmetric graph ($l\in N(j)$ iff $j\in N(l)$, $j\notin N(j)$); $B\ge0$ is an
+integer; all three depend on the data only, and the proof allows any $B$, any partition and any symmetric graph.
+
+\begin{lemma}[Backward sampler]\label{A6:lem0}
+For each block let $e_b(j):=\sum_{U\subseteq C_b,\lvert U\rvert=j}r(U)$ for $0\le j\le\min(\lvert C_b\rvert,K)$ and $e_b(j):=0$
+otherwise. Let $F_0(k):=\mathbf 1\{k=0\}$ and $F_b(k):=\sum_je_b(j)F_{b-1}(k-j)$ for $b=1,\dots,J$ and $0\le k\le K$, with entries out
+of range equal to zero. The \emph{backward sampler}
+\begin{enumerate}[label=(\roman*),nosep]
+\item draws a size $k\in\{0,\dots,K\}$ with probability $w(k)F_J(k)/D_0$, where $D_0:=\sum_{k\le K}w(k)F_J(k)$;
+\item sets $s_J=k$ and, for $b=J,\dots,1$, draws $j_b$ with probability $e_b(j_b)F_{b-1}(s_b-j_b)/F_b(s_b)$ and sets $s_{b-1}=s_b-j_b$;
+\item for each $b$ draws $U_b\subseteq C_b$ of size $j_b$ with probability $r(U_b)/e_b(j_b)$;
+\end{enumerate}
+and returns $S=\bigcup_bU_b$. Then every probability used has a positive denominator,
+$D_0/\sum_{k\le K}\binom pkw(k)=\bar Z_0$, and $\P(S=s)=\pi_0(s)$ for every $s\in\Omega$.
+\end{lemma}
+
+\paragraph{Rounds and records.}
+The $m_\ast:=p+B+2$ steps of a round (the steps (i)--(iv) of the moves in (S3): Gibbs $j$ for $j\in[p]$, the uniform swap,
+the neighbour swap $B$ times, the independence proposal) carry the labels Gibbs $1,\dots,$ Gibbs $p$, uniform swap, neighbour
+swap $1,\dots,B$, independence. A round at temperature $\varphi$ from $x\in\Omega$ draws an order $\sigma$, a bijection from
+positions $1,\dots,m_\ast$ to labels, uniformly among the $m_\ast!$ orders whatever $x$ is; sets $x_0=x$; and for $k=1,\dots,m_\ast$
+draws $x_k$ from the kernel of step $\sigma(k)$ at $x_{k-1}$. Its \emph{record} is $\rho=(\sigma,x_0,\dots,x_{m_\ast},\xi)$, where $\xi$
+is the model proposed by its independence step. $\mathbf R_\varphi(x,\cdot)$ is the law of the record and $K_\varphi(x,\cdot)$ the law
+of the end state $x_{m_\ast}$.
+
+\begin{AsixDef}[Island]\label{A6:def-island}
+With the calibration fixed (grid $0=\xi_0<\dots<\xi_T=1$, $N$, $L$; $G_t=e^{(\xi_t-\xi_{t-1})d}$), the island performs the following
+operations in this order.
+\begin{enumerate}[label=\arabic*.,nosep]
+\item \emph{Start.} For $i=1,\dots,N$: draw $X_0^i$ from $\pi_0$.
+\item \emph{Stage $t=1,\dots,T$.} (a) Evidence factor $N^{-1}\sum_lG_t(X_{t-1}^l)$. (b) For $i=1,\dots,N$: draw the ancestor $A_t^i$, equal
+to $k$ with probability $G_t(X_{t-1}^k)/\sum_lG_t(X_{t-1}^l)$. (c) For $i=1,\dots,N$: a round at $\xi_t$ from $X_{t-1}^{A_t^i}$, with record
+$\rho_t^i$. For $t<T$, $X_t^i$ is the end state of $\rho_t^i$.
+\item \emph{Terminal rounds.} For $s=1,\dots,L+4$, and within each $s$ for $i=1,\dots,N$: a round at temperature one from the end state of
+particle $i$'s previous round, with record $\rho_{T+s}^i$. Rounds $s\le L$ are burn-in; rounds $s=L+u$, $u=1,\dots,4$, are measured.
+\end{enumerate}
+The \emph{terminal record} of particle $i$ is $X_T^i:=(\rho_T^i,\rho_{T+1}^i,\dots,\rho_{T+L+4}^i)$, an element of a finite set $\mathfrak P$.
+$\mathbf K_T(x,\cdot)$ is the law on $\mathfrak P$ of the records of $L+5$ successive rounds at temperature one started at $x$. For a
+terminal record, $y_{u,j}$ is the state that enters the Gibbs-$j$ step of measured round $u$ (the entry at position
+$\sigma^{-1}(\text{Gibbs }j)-1$ of that round's path), and $h_j:=\frac14\sum_{u=1}^4o_j(y_{u,j},1)$, $h_j:\mathfrak P\to[0,1]$. Then
+\[
+\hat Z_r=m(\emptyset)\bar Z_0\prod_{t=1}^T\frac1N\sum_{i=1}^NG_t(X_{t-1}^i),\qquad
+\widehat{\mathrm{PIP}}_{r,j}=\frac1N\sum_{i=1}^Nh_j(X_T^i).
+\]
+The island makes $D=N(T+L+5)$ draws from $\pi_0$: the $N$ start draws and the proposal of each of its $N(T+L+4)$ rounds. The
+\emph{scored set} $\Sc$ of the run is the set of models offered to its best-model record.
+\end{AsixDef}
+
+\paragraph{Reading of the assumptions.}
+A proof needs the assumptions as mathematical statements. The reading below adds no condition on the data, on the laws of the
+algorithm or on the randomness. (M1) and (M3) restate the assumptions. (M2) fixes how a draw with stated probabilities is made from
+the stream, in the terms of (I1) (cumulative sums and comparisons) and (I2) (the stream); the assumptions leave this implicit, and the
+paragraph on random calibration presupposes it.
+\begin{itemize}[nosep]
+\item \textbf{(M1) Streams.} On a probability space, island $r$ has a stream $U^r=(U^r_1,U^r_2,\dots)$ of iid $U[0,1)$ variables (I2).
+Nothing is assumed about the joint law of the $R$ streams unless ``independent islands'' is stated; then the $R$ streams are independent.
+\item \textbf{(M2) Operations and draws.} With the calibration $\mathfrak c$ fixed (I4), island $r$ performs the operations of
+Definition~\ref{A6:def-island} in the stated order and skips none (I5). Each operation is a sequence of \textbf{elementary draws}, of the
+following kinds.
+\begin{itemize}[nosep]
+\item A call of the backward sampler (I3) makes at most $1+2J$ draws: the size draw, the block-size draws and the subset draws of Lemma~\ref{A6:lem0}.
+\item An ancestor draw (S1).
+\item The order of a round is drawn by $m_\ast-1$ draws, each uniform among the labels not yet placed (S3).
+\item An elementary step (S3): one draw for a Gibbs step; for a swap, the draw of $j$, the draw of $l$ and the acceptance draw; for the
+independence step, a call of the backward sampler and the acceptance draw. A step that stays without a choice (S3 (ii), (iii)) makes no
+further draw.
+\end{itemize}
+A draw has a kind and an input $x$. Both are functions of the results of the earlier draws of the same island, and so is the decision
+which draw comes next. The kind and the input fix a finite list of outcomes, taken in a fixed order $y=1,\dots,m$, and their stated
+probabilities $p_y(x,\mathfrak c)$ (Lemma~\ref{A6:lem0}, (S1), (S3)), with cumulative sums $C_y(x,\mathfrak c):=p_1(x,\mathfrak c)+\dots+p_y(x,\mathfrak c)$,
+$C_0=0$, $C_m=1$. Every elementary draw is categorical. It reads one entry $u$ of $U^r$, the first unread one, and returns the outcome $y$
+with $C_{y-1}(x,\mathfrak c)\le u<C_y(x,\mathfrak c)$ (I1, I2; ``fresh variates of its island's stream'': I3, S2). A draw with one possible outcome
+reads no entry. The list is fixed by the kind and the input; it may contain outcomes whose probability is zero at some calibrations, and it
+does not change with the calibration. So:
+\begin{itemize}[nosep]
+\item[(i)] the number of entries a draw reads, one or none, is a function of its kind and its input only, not of the calibration or of the
+values read; it is fixed before the draw, also where a probability reaches zero or one as the grid varies;
+\item[(ii)] the result is obtained by comparing the entry read with the cumulative sums of the stated probabilities.
+\end{itemize}
+\item \textbf{(M3) Nothing else enters.} The results of the draws of island $r$ depend on nothing but $U^r$, the data and the calibration:
+not on other islands, the scored set or a clock (S2: the kernel ``depends only on that slot's own state and on the frozen settings''; S6).
+\end{itemize}
+
+\paragraph{Consequences of (M2).} These are derived, not read.
+\begin{itemize}[nosep]
+\item \textbf{(C1) Law.} If $u$ is $U[0,1)$, the draw returns $y$ with probability $C_y-C_{y-1}=p_y(x,\mathfrak c)$, the stated probability.
+\item \textbf{(C2) Fixed calibration.} For a fixed kind, input and calibration, the result is constant on each interval $[C_{y-1},C_y)$ of
+values of the entry read, so it is a Borel function of that entry.
+\item \textbf{(C3) Dependence on the grid.} Fix the number of stages $T$, a kind and an input $x$, and let the grid $\xi$ vary in $\mathsf G_T$ (Section~\ref{A6:random}).
+Each $C_y(x,\xi)$ is continuous in $\xi$: the probabilities of (S1) are $e^{\Delta_td(x_k)}/\sum_le^{\Delta_td(x_l)}$, with a positive denominator;
+those of (S3) are $o_j(S,\xi_t)$ and acceptance probabilities $1\wedge(\text{ratio})$ of the positive continuous functions $\varphi\mapsto\gamma_\varphi(S)$
+on $\Omega$; those of Lemma~\ref{A6:lem0} and of the order of a round do not depend on the grid. Hence
+$\{(\xi,u):C_{y-1}(x,\xi)\le u<C_y(x,\xi)\}$ is a Borel subset of $\mathsf G_T\times[0,1)$ and the result is a Borel function of $(\xi,u)$;
+this is used only in Section~\ref{A6:random}.
+\item \textbf{(C4) A bound on the number of draws.} For fixed $(T,N,L)$ the island makes at most $\bar\kappa=\bar\kappa(T,N,L)$ draws: at most
+$1+2J$ per call of the backward sampler, $N$ ancestor draws per stage, and at most $(m_\ast-1)+p+3+3B+(2+2J)$ per round, for $N$ start draws
+and $N(T+L+4)$ rounds. So it reads at most $\bar\kappa$ entries of its stream.
+\end{itemize}
+The compulsory scoring of the start draws and the independence proposals (S5) is a deterministic function of the results, and so is the
+recording (S4). The time guard (S6) is used only in Section~\ref{A6:guard}.
+
+\paragraph{Conventions.}
+$M:=M_n$ and $c:=1/M$. Until Section~\ref{A6:random} the data and the calibration are fixed. For a probability $\mu$ on a finite set, a
+function $g$ and a kernel $P$: $\mu(g)=\sum_x\mu(x)g(x)$, $Pg(x)=\sum_yP(x,y)g(y)$, $\mu P(y)=\sum_x\mu(x)P(x,y)$ and $\lVert g\rVert_\infty=\max\lvert g\rvert$.
+All results of one island at a fixed calibration take values in finite sets, so conditional expectations given their history are finite sums.
+The elementary inequalities used without comment are Markov's, $\P(Y\ge a)\le\E Y/a$ for $Y\ge0$, $a>0$ (from $a\mathbf 1\{Y\ge a\}\le Y$);
+Cauchy--Schwarz; the union bound; $1+w\le e^w$; and $(1-x)^D\le e^{-Dx}$ for $x\in[0,1]$.
+
+% ===================================================================================================================
