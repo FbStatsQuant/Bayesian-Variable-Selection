@@ -73,16 +73,11 @@ theorem thm_th_dist_window (s : ℕ) (A cψ κbar : ℝ) (hA : 1 ≤ A) (hcψ : 
   refine ⟨cH, hcH0, max 1 (Cs ^ 2 * M0s), le_max_left _ _,
     fun M => max n0s (max (nB s A L) (max N6 (max NR (NM M)))), ?_⟩
   intro tr P hGL hSp hDim hL2 hvar hSNR M hM n hn hSG hNC
-  have hM1 : 1 ≤ M := le_trans (le_max_left _ _) hM
-  have hMCs : Cs ^ 2 * M0s ≤ M := le_trans (le_max_right _ _) hM
-  have hn0s : n0s ≤ n := le_trans (le_max_left _ _) hn
-  have hnB : nB s A L ≤ n := le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hn
-  have hn6 : N6 ≤ n := le_trans (le_trans (le_max_left _ _)
-    (le_trans (le_max_right _ _) (le_max_right _ _))) hn
-  have hnR : NR ≤ n := le_trans (le_trans (le_max_left _ _)
-    (le_trans (le_max_right _ _) (le_trans (le_max_right _ _) (le_max_right _ _)))) hn
-  have hnM : NM M ≤ n := le_trans (le_trans (le_max_right _ _)
-    (le_trans (le_max_right _ _) (le_trans (le_max_right _ _) (le_max_right _ _)))) hn
+  obtain ⟨hM1, hMCs⟩ := max_le_iff.1 hM
+  obtain ⟨hn0s, hnr⟩ := max_le_iff.1 hn
+  obtain ⟨hnB, hnr⟩ := max_le_iff.1 hnr
+  obtain ⟨hn6, hnr⟩ := max_le_iff.1 hnr
+  obtain ⟨hnR, hnM⟩ := max_le_iff.1 hnr
   have hn3 : 3 ≤ n := le_trans (hNM M).1 hnM
   have hnR0 : (0 : ℝ) < n := by exact_mod_cast (by omega : 0 < n)
   have hlog1 : 1 ≤ Real.log n := log_ge_one hn3
