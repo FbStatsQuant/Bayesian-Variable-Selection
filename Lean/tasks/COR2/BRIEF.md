@@ -27,8 +27,14 @@
 3. **Final report:** Push `lean/cor2`, report to manager with branch + SHA, `check.sh` log, axioms, and `SORRY_LIST = 0`, and STOP. Do NOT tag or archive.
 
 ## Staffing & Compute Rules
-- **Workers:** `delegate_task` with `providerInstanceId: "claudeAgent_claude_third"`, models `claude-opus-5-5` (architecture/hard lemmas), `claude-sonnet-5-5` (bulk), `claude-haiku-5-5` (chores/audits), `options: {effort: "high"}` (NEVER above high). NO Claude Work (`claudeAgent`), NO Fable for worker tasks. Ramp up in waves; editing workers use `isolation: "worktree"` and checkout `lean/cor2`; lead serialises pushes. Report any CT usage limit to HQ + manager without switching providers.
-- **Review/Account Rule (owner via HQ, relayed by Manager 2026-12-09):** From `2026-12-10 00:00 CT`, spawn **NO Codex agents at all** (no `gpt-6.2-astra`, no `gpt-6.2-sol`, no Codex reviewer or auditor). Any review needed from then on uses CT Fable (`claudeAgent_claude_third` / `claude-fable-5-2`, `options: {effort: "high"}`), never Claude Work (`claudeAgent`). CT Opus/Sonnet/Haiku workers are unaffected.
+- **Workers (OWNER SPRINT update, 2026-12-09 13:08 CT via HQ/Manager — SUPERSEDES the midnight no-Codex rule below):**
+  - **CT:** `providerInstanceId: "claudeAgent_claude_third"`, models `claude-opus-5-5` (architecture/hard lemmas), `claude-sonnet-5-5` (bulk), `claude-haiku-5-5` (chores/audits), `options: {effort: "high"}` (NEVER above high).
+  - **CP Opus authorised alongside CT:** `providerInstanceId: "claude-personal"`, `claude-opus-5-5`, `options: {effort: "high"}` (no 5-hour session limit).
+  - **Astra authorised NOW:** `providerInstanceId: "codex"`, `gpt-6.2-astra`, `options: {reasoningEffort: "high"}` for hard proofs. Astra EXPIRES ~`2026-12-10 06:34 CT`; mandatory commit/push handoff window is `06:10–06:25 CT` (every Astra worker commits and pushes by `06:25 CT`, and after ~`06:34 CT` there is ZERO Codex/Astra).
+  - **Still banned:** Sol (`gpt-6.2-sol`), Claude Work (`claudeAgent`), and Fable for worker tasks.
+  - Ramp up in waves; editing workers use `isolation: "worktree"` and checkout `lean/cor2`; lead serialises pushes. Report any CT usage limit to HQ + manager without switching providers.
+  - **Unchanged:** same statement (+ HQ's pre-approved `Integrable` line at `a381c143`), same route, NOTS ≤1 job (≤2 only if ≤2 `smclean` jobs running), `check.sh` FINAL as the gate.
+- *(Superseded rule retained for log)* Review/Account Rule (owner via HQ, relayed by Manager 2026-12-09): pre-sprint midnight no-Codex ban; superseded on `2026-12-09 13:08 CT` by the OWNER SPRINT window above (zero Codex/Astra after ~`2026-12-10 06:34 CT`).
 - **Compute (NOTS ONLY):** `/scratch/fb31/smc_lean/`. Never use Owls (active board hold kills lean/lake within 5s).
   - Submit ONLY via `/scratch/fb31/smc_lean/nots_submit.sh`, job names `smclean-cor2-*` (never `smclean-w*` or `smclean-cor2g*`).
   - **Cap (updated 2026-12-09 by Manager):** <= 1 job (16 cores) until ~13:45 CT; after ~13:45 CT (a third team, Thm 4 `lean/thm4`, is starting), default split stays **<= 1 job per team** (a 2nd job is allowed ONLY if `squeue -u fb31 -h -o %j | grep -c smclean` shows <= 2 at submission, and never in a way that blocks another team's single slot). Only the lead submits; workers never call `sbatch`.
