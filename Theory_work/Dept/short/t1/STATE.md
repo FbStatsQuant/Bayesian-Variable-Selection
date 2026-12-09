@@ -4,24 +4,55 @@ Branch `dept/theory-t1-short` (paper), `lean/thm1-short` (Lean prototypes, unuse
 Team context: `TEAM_BRIEF.md` (§8 = HQ orders of 2026-12-08).
 
 ## Cold resume (read this first if you take over this thread)
-- **Where things stand (2026-12-08 night):** CP-A **v1.2** is sent (`CPA_PLAN.md`, 836c2c6a; v1.1 989ef351 was amended after Astra's
-  review, responses in its §14) and waits for HQ's signature, with decisions D0–D4, Q1, Q5 and option O1. No
-  proof text has been rewritten. All eleven audit agents are done (reports in `audit/`). Astra's review of the plan is
-  in (`audit/ASTRA_CPA_review.md`: AGREE WITH CHANGES; every point taken). The joint section (plan §9) waits for T2's co-signature and
-  T2's clause-by-clause comparison; `JOINT_CELL.md` is the working contract; **hold** on joint tools.
-- **Read in this order:** `../BRIEF.md` (charter) → `TEAM_BRIEF.md` §8–§10 (orders in force) → `CPA_PLAN.md` →
-  `JOINT_CELL.md` → `LATER.md` → this file's Decisions and Next.
+- **Where things stand (2026-12-08, about 22:45 CST):** **HQ SIGNED CP-A** (v1.1; rulings below). **Writing wave
+  running. CP-B is due at 05:00 CST on 2026-12-09.**
+- **HQ's rulings (from the manager's thread; full text in HQ_DECISIONS on main):**
+  - D1/R1 GO: Theorem 1 proved once. Carry ALL of `lem:B-D-exc` into the single proof (exceptional-set convention,
+    constant-response null event, three-term union bound, partially retained designs charged to design failure).
+    Redirect A0h l.541. Correctness before the 50-line wish.
+  - D2 GO: Theorem-1-only lemmas move to §A.2; keep (E) available to the selection proof; coordinate `def:B-fd` with T2.
+  - D3 GO: Proposition S to Appendix B, keeping the qualifier $s\ge1$.
+  - R2–R8 GO. R3: **HOLD** on narrowing the statements of `lem:B-aux-core` and `prop:B-contract` until the manager
+    relays the Cor 2G team's answer. R6: keep the separate hypotheses, the lettering, the measurability clause and both
+    Gram-floor values.
+  - Q1: keep every value, including $C_X$. **D0 SIGNED: the paper tex is the baseline.** Conditions: at CP-B the
+    non-author Fable checks K5–K11 (tex core: constants, onset $n_X$, Step 3) on their merits; close the `\todo` at
+    `A1_thm1.tex` l.119; record the three witnesses in the Lean handoff note (tex $C_X=10{,}344$; X.md/THM1.md
+    $12{,}672$; Lean's own).
+  - Q5: **§A.1 notation**, plus a symbol dictionary. (The lead's v1.2 proposal to reverse it is not ruled; the
+    writing uses §A.1's notation.)
+  - D4 NOT approved: the misspecification branch stays whole (label `thm:th-dist` kept on the density consequence).
+  - O1a: approved, then **WITHDRAWN for tonight**: the transfer lemma STAYS. Hedge: the pointwise step is one isolated
+    paragraph; the $\mathcal E_2$ replacement is drafted as an uncounted alternate unit (`tex/T1_alt_E2.tex`). The owner
+    decides O1a/O1b in the morning with the Lean Dept's sizing (requested from the Lean Dept, 22:45 CST).
+  - T2 co-signed the joint cell (`t2/JOINT_COSIGN.md`, 3107bc47) with four conditions (stronger copy survives; three
+    more twin pairs; `rem:th-thresholds` at T1's call; a symbol bridge for §A.3 if the tools keep §A.1's notation).
+    T2's one-copy merge is HELD on T2's side tonight, so the twin tools (`lem:B-score`, `-aux-det`, `-prior`, `-tail`,
+    `-chi`, `-mix`) are NOT rewritten by T1 tonight: Theorem 1 cites them by their present labels.
+- **Writing wave (rules: `tex/WRITER_RULES.md`; each writer delivers `<unit>.tex` + `<unit>.notes.md` in `tex/`):**
+  | Writer | Model | Unit | File |
+  |---|---|---|---|
+  | W1 | Opus CT | fixed-design lemma, ridge lemma, (E)/(C)/(ND), $m_n(t)$ | `T1_core.tex` |
+  | W2 | Opus CT | transfer lemma; contraction bound; alternate $\mathcal E_2$ paragraph | `T1_contraction.tex`, `T1_alt_E2.tex` |
+  | W3 | Opus CT | design events, `lem:B-aux-subg`, `prop:B-conc`, `lem:B-window`, `lem:B-des` | `T1_design.tex` |
+  | W4 | Opus CT | `lem:B-scale`, `lem:B-hell` | `T1_scale_hell.tex` |
+  | F2 | Fable CT (thread ...54738a58...) | the proof of Theorem 1, constants, notes 3/5/8, Cor 2(i) | `T1_thm1.tex` |
+  | W5 | Sonnet CT | `REDIRECTS.md`, `REMOVED_MERGED.md`, `SYMBOLS.md`, `tex/T1_moved_to_appB.tex` | – |
+- **After the writers report:** (1) lead reads each unit; (2) the non-author Fable (F3, thread ...8e22a959..., Claude
+  Work) checks every unit against the frozen text and K5–K11 on their merits; (3) Astra reviews correctness and
+  clarity; (4) compile all units with `tex/measure.py`, measure pages; (5) `THM1_SHORT.md`: statement verbatim,
+  correspondence table, removed/merged list, redirect list, length ledger before/after, Astra's review and responses,
+  Lean handoff note (three witnesses; O1 hedge; cleanup list from the audits), LATER list; (6) send CP-B to the manager.
+- **Read in this order:** `../BRIEF.md` -> `TEAM_BRIEF.md` §8–§10 -> `CPA_PLAN.md` (v1.2) -> `JOINT_CELL.md` ->
+  `tex/WRITER_RULES.md` -> `LATER.md` -> this file.
 - **Threads:** manager `mcp:launch:5dbc121f665e7cb72c39a48e09b2c4dd47f4bec1e90e1bfc6edf0b89a7aa718a`; T2 orchestrator
   `thread:delegated-task:command%3Amcp%3A81abb555-76c7-4e00-9838-8b58f28f7b5f%3Adelegate-task%3Ashort-t2-lead-1208`;
-  Lean Dept `mcp:launch:a2b1bd3c5f64df3b995318a546e95f39047aed5512c82d19251e8d30900478fe`;
-  Cor 2G orchestrator `thread:delegated-task:command%3Amcp%3A1a224531-6db0-4d93-aebf-fae7121a67d2%3Adelegate-task%3Ashort-c2g-lead-1208`
-  (copy it on any joint-tool change that touches what Cor 2G cites); HQ `mcp:4f1a2e12-7ac4-4619-9128-1469ea92eb2e`
+  Cor 2G orchestrator `thread:delegated-task:command%3Amcp%3A1a224531-6db0-4d93-aebf-fae7121a67d2%3Adelegate-task%3Ashort-c2g-lead-1208`;
+  Lean Dept `mcp:launch:a2b1bd3c5f64df3b995318a546e95f39047aed5512c82d19251e8d30900478fe`; HQ `mcp:4f1a2e12-7ac4-4619-9128-1469ea92eb2e`
   (all in env `1fde6176-4453-43b0-82cc-70fda5110037`). Report to the manager only, at checkpoints and on blockers.
-- **When HQ signs:** run plan §13 (Wave A on Theorem-1-only units at once; Wave B on joint tools after T2 co-signs;
-  Wave C: compile with `tex/measure.py`, correspondence table, redirects, Astra, Lean handoff note, CP-B). New tex
-  units go under `tex/`; `THM1_SHORT.md` is the index. Frozen files are never edited.
-- **Children:** launched with `delegate_task`, shared checkout, only the lead commits. Claude agents on Claude Third at
-  effort high (third Fable on Claude Work); Neon `antigravity`/`gemini-4-neon` high; Astra `codex`/`gpt-6.2-astra` high.
+  Relays from the manager can be queued behind the lead's own turns: if something seems missing, read the manager's thread.
+- **Children:** `delegate_task`, shared checkout, only the lead commits. Claude agents on Claude Third at effort high
+  (third Fable on Claude Work); Astra `codex`/`gpt-6.2-astra` high.
 
 ## Fable fallback rule (owner, via the manager, 2026-12-08; overnight; FABLES ONLY)
 1. A Fable on Claude Third that hits its limit moves to Claude Work (`claudeAgent`, claude-fable-5-2, high); if Claude
@@ -83,9 +114,7 @@ a full dossier and only if both consultants agree it is clearly worth it; otherw
 Standing rules hold. Blockers: report at once, do not idle; work around or escalate.
 
 ## Phase
-**CP-A written and sent (2026-12-08 night): `CPA_PLAN.md`.** Waiting for HQ's signature before the bulk of the
-writing. Same-proof floor: Theorem 1 + Cor 2(i) ≈ 30–34 pp → ≈ 16.5 pp; §A.1 55.9 pp → ≈ 13.5 pp (with T2's branch and
-decision D4). Joint section sent to the T2 orchestrator for co-signature. Astra review of the plan launched (advice).
+**Writing wave (after HQ's signature of CP-A). CP-B due 05:00 CST, 2026-12-09.** See the cold-resume block.
 
 ## Audit waves (reports in `audit/`)
 | Agent | Model | Assignment | Report | Status |
@@ -180,8 +209,4 @@ m samp}_n$ inside `def:B-fd`. Joint: (E), (C),
   written so that the generality of the statement can be set last.
 
 ## Next
-1. HQ signature of CP-A; rulings D1–D4, Q1, Q5; the owner's decision on option O1 (transfer lemma).
-2. T2's pairwise comparison of the twin tools and co-signature of the joint section (hold on joint tools until then).
-3. After signature: Wave A (Theorem-1-only units: proof of Theorem 1, constants, notes, corollary, contraction bound,
-   core, transfer), Wave B (joint tools), Wave C (compile, correspondence table, redirects, Astra, Lean handoff, CP-B).
-   New tex units under `short/t1/tex/`; `THM1_SHORT.md` as the index.
+See "After the writers report" in the cold-resume block.
