@@ -1,5 +1,7 @@
 # Phase 1B Pod Plan: Theorem 3 + Corollary 2 (`lean/p1b-thm3-cor2`)
 
+> **SCOPE CUT (HQ via Manager, 2026-12-09): B3 ONLY** (workstreams 2 and 3 below are void). B3 body follows the memo at `a95c7515`: `TS.PD.markov_real` applied to `h.outerExpLE_comp n hE` at 1/2 with the failure set of the statement. Then NOTS `check.sh` FINAL, report, STOP.
+
 ## Workstreams (in strict order)
 
 ### 0. Setup & Locks (`W0`)

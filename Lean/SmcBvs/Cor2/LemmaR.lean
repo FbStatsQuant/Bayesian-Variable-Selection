@@ -2,6 +2,7 @@ import SmcBvs.Cor2.Statement
 import SmcBvs.Cor2G.DetFacts
 import SmcBvs.Cor2G.RefAndTransfer
 import SmcBvs.ThmS.Summaries
+import SmcBvs.ThmS.Proof
 
 /-!
 # Corollary 2 (`cor:many`): Lemma `A3:R` — the candidate problem (W2-LemmaR)
@@ -432,23 +433,19 @@ theorem CandGaussianResidual.hpm_mpm_of_outerExpLE {tr : TruthSeq}
     (hhpm : ∀ ω, ¬ Exceptional (DnC n ω) → IsHPM (DnC n ω) (hpm ω)) :
     Pstar n {ω | Exceptional (DnC n ω) ∨ hpm ω ≠ tr.S0 n ∨ mpm (DnC n ω) ≠ tr.S0 n}
       ≤ ENNReal.ofReal (2 * b) := by
-  have hsub : {ω | Exceptional (DnC n ω) ∨ hpm ω ≠ tr.S0 n ∨ mpm (DnC n ω) ≠ tr.S0 n}
-      ⊆ {ω | ENNReal.ofReal (1 / 2) ≤ ENNReal.ofReal (lossExact tr n (DnC n ω))} := by
-    intro ω hω
-    change Exceptional (DnC n ω) ∨ hpm ω ≠ tr.S0 n ∨ mpm (DnC n ω) ≠ tr.S0 n at hω
-    show ENNReal.ofReal (1 / 2) ≤ ENNReal.ofReal (lossExact tr n (DnC n ω))
-    apply ENNReal.ofReal_le_ofReal
-    by_contra hlt
+  have hM := TS.PD.markov_real (h.outerExpLE_comp n hE) (by norm_num : (0 : ℝ) < 1 / 2)
+    {ω | Exceptional (DnC n ω) ∨ hpm ω ≠ tr.S0 n ∨ mpm (DnC n ω) ≠ tr.S0 n} (fun ω hω => ?_)
+  · refine hM.trans (le_of_eq ?_)
+    congr 1
+    ring
+  · by_contra hlt
     rw [not_le] at hlt
     have hnE : ¬ Exceptional (DnC n ω) := fun hEx => by
-      have h1 : lossExact tr n (DnC n ω) = 1 := by
-        unfold lossExact
-        rw [if_pos hEx]
+      have h1 : lossExact tr n (DnC n ω) = 1 := by unfold lossExact; rw [if_pos hEx]
       linarith
     have hpost : 1 / 2 < postModel (DnC n ω) (tr.S0 n) := by
       have h1 : lossExact tr n (DnC n ω) = 1 - postModel (DnC n ω) (tr.S0 n) := by
-        unfold lossExact
-        rw [if_neg hnE]
+        unfold lossExact; rw [if_neg hnE]
       linarith
     obtain ⟨h1, h2⟩ := TS.hpm_mpm_of_half (TS.one_le_of_not_exceptional (DnC n ω) hnE)
       (DnC n ω) hnE (tr.S0 n) hpost
@@ -456,12 +453,6 @@ theorem CandGaussianResidual.hpm_mpm_of_outerExpLE {tr : TruthSeq}
     · exact hnE hEx
     · exact hH (h1 _ (hhpm ω hnE))
     · exact hM h2
-  refine (measure_mono hsub).trans ((TS.outer_markov (h.outerExpLE_comp n hE)
-    (ENNReal.ofReal_pos.mpr (by norm_num : (0 : ℝ) < 1 / 2)).ne' ENNReal.ofReal_ne_top).trans
-    (le_of_eq ?_))
-  rw [← ENNReal.ofReal_div_of_pos (by norm_num : (0 : ℝ) < 1 / 2)]
-  congr 1
-  ring
 
 /-! ## Lemma `A3:R`(e), positive half: candidate A4, A5, A6 from the full model -/
 

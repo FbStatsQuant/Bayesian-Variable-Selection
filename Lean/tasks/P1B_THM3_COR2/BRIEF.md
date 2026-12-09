@@ -1,5 +1,7 @@
 # Phase 1B Pod Brief: Theorem 3 + Corollary 2 (`lean/p1b-thm3-cor2`)
 
+> **SCOPE CUT (HQ via Manager, 2026-12-09): B3 ONLY.** B1 is dropped and B2 is zero-Lean (no optional simplification). Paper reference = Theory FINAL commit B `a95c7515`. The B1/B2 items below are kept for the record only.
+
 ## Pod Identity & Priority
 - **Branch:** `lean/p1b-thm3-cor2` (work and push ONLY on `lean/p1b-thm3-cor2`; never touch `main`, never create/move tags, never touch other branches).
 - **Priority:** **LOWER priority** than the other active Lean pods (`lean/p1b-cor2g`, `lean/p1b-thm12`, etc.).

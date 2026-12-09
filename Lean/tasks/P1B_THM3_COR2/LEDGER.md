@@ -49,3 +49,4 @@ Note: `SmcBvs.ThmM.*` and `SmcBvs.Cor2.*` are imported by `Lean/SmcBvs.lean` (no
 |---|---|---:|---:|---:|---|
 | Baseline (`W0`) | `a9e014e34` | 3131 / 2416 | 6561 / 5299 | 58473 / 47730 | Frozen tags on `main` (`daa0cf7f`) |
 | `B3` (`Cor2/LemmaR`) | `8ae2ade37` | 3122 / 2407 (−9 / −9) | 6561 / 5299 | 58464 / 47721 (−9 / −9) | Authored (`hpm_mpm_of_outerExpLE` body), awaiting NOTS check |
+| `B3` v2 (`Cor2/LemmaR`) | (this commit) | 3113 / 2398 (−18 / −18) | 6561 / 5299 | 58455 / 47712 (−18 / −18) | Body via `TS.PD.markov_real` (39 → 20 body lines, +1 import line); FINAL scope = B3 only (B1 dropped, B2 zero-Lean) |
