@@ -1,4 +1,5 @@
 import SmcBvs.Cor2G.Part2.Defs
+import SmcBvs.Cor2G.DetFacts
 import SmcBvs.Probability.Gaussian
 
 /-!
@@ -241,7 +242,10 @@ lemma schur_law {p : ℕ} (L : Matrix (Fin p) (Fin p) ℝ) (hL : L.det ≠ 0) (j
 
 /-! ## C. Uniqueness of the best linear predictor -/
 
-set_option maxHeartbeats 4000000 in
+/-- Uniqueness of the best linear predictor from the normal equations.  The proof reuses the
+route-independent facts of `DetFacts` (`memLp_lin`, `integral_mul_lin`, `lin_sq_integral_eq_zero`):
+with `δ = (c - α) + ∑ z.1 j * (b j - β j)`, both residuals are orthogonal to `δ`, and
+`candRes = (residual of (c,b)) + δ`, so `E δ² = 0`. -/
 lemma blp_unique (tr : TruthSeq) (Q : ∀ n, Measure ((Fin (tr.p n) → ℝ) × ℝ))
     (P : ∀ n, Measure (Data n (tr.p n))) (hCP : CandidateProjection tr Q P) (n : ℕ)
     (c : ℝ) (b : Fin (tr.p n) → ℝ)
@@ -250,135 +254,64 @@ lemma blp_unique (tr : TruthSeq) (Q : ∀ n, Measure ((Fin (tr.p n) → ℝ) × 
     tr.α n = c ∧ tr.β n = b := by
   haveI := hCP.Q_prob n
   have hx2 := hCP.x_memLp n
-  have hy2 := hCP.y_memLp n
-  have hxint : ∀ j, Integrable (fun z : (Fin (tr.p n) → ℝ) × ℝ => z.1 j) (Q n) :=
-    fun j => (hx2 j).integrable (by norm_num)
-  have hmulint : ∀ (f g : (Fin (tr.p n) → ℝ) × ℝ → ℝ), MemLp f 2 (Q n) → MemLp g 2 (Q n) →
-      Integrable (fun z => f z * g z) (Q n) := fun f g hf hg => hf.integrable_mul hg
-  have memLin : ∀ bb : Fin (tr.p n) → ℝ,
-      MemLp (fun z : (Fin (tr.p n) → ℝ) × ℝ => ∑ j, z.1 j * bb j) 2 (Q n) := fun bb => by
-    have := memLp_finset_sum (Finset.univ : Finset (Fin (tr.p n)))
-      (fun j _ => (hx2 j).mul_const (bb j)) (p := 2) (μ := Q n)
-    simpa using this
-  have memRes : ∀ (c0 : ℝ) (bb : Fin (tr.p n) → ℝ),
-      MemLp (fun z : (Fin (tr.p n) → ℝ) × ℝ => z.2 - c0 - ∑ j, z.1 j * bb j) 2 (Q n) :=
-    fun c0 bb => (hy2.sub (memLp_const c0)).sub (memLin bb)
-  -- the candidate residual written in the same form
-  have hres : ∀ z : (Fin (tr.p n) → ℝ) × ℝ,
-      candRes tr n z = z.2 - tr.α n - ∑ j, z.1 j * tr.β n j := by
-    intro z; simp [candRes, TruthSeq.trueMean, sub_sub]
-  have hm1 : ∫ z, (z.2 - tr.α n - ∑ j, z.1 j * tr.β n j) ∂(Q n) = 0 := by
-    simpa [hres] using hCP.res_mean_zero n
-  have hm2 : ∀ j, ∫ z, z.1 j * (z.2 - tr.α n - ∑ i, z.1 i * tr.β n i) ∂(Q n) = 0 := by
-    intro j; simpa [hres] using hCP.res_orth n j
-  -- difference
-  set d : Fin (tr.p n) → ℝ := fun j => b j - tr.β n j with hd
-  have hδ : ∀ z : (Fin (tr.p n) → ℝ) × ℝ,
-      (z.2 - tr.α n - ∑ j, z.1 j * tr.β n j) - (z.2 - c - ∑ j, z.1 j * b j)
-        = (c - tr.α n) + ∑ j, z.1 j * d j := by
+  have hε : MemLp (candRes tr n) 2 (Q n) := hCP.memLp_candRes n
+  have hε' : MemLp (fun z : (Fin (tr.p n) → ℝ) × ℝ => z.2 - c - ∑ j, z.1 j * b j) 2 (Q n) := by
+    have hfun : (fun z : (Fin (tr.p n) → ℝ) × ℝ => z.2 - c - ∑ j, z.1 j * b j)
+        = fun z => z.2 - (c + ∑ j, z.1 j * b j) :=
+      funext fun z => sub_sub _ _ _
+    rw [hfun]
+    exact (hCP.y_memLp n).sub
+      (memLp_lin (fun j (z : (Fin (tr.p n) → ℝ) × ℝ) => z.1 j) hx2 c b)
+  -- the difference of the two linear predictors
+  obtain ⟨u, hu⟩ : ∃ u : Fin (tr.p n) → ℝ, u = fun j => b j - tr.β n j := ⟨_, rfl⟩
+  have hδmem : MemLp (fun z : (Fin (tr.p n) → ℝ) × ℝ => (c - tr.α n) + ∑ j, z.1 j * u j) 2 (Q n) :=
+    memLp_lin (fun j (z : (Fin (tr.p n) → ℝ) × ℝ) => z.1 j) hx2 (c - tr.α n) u
+  have hεδ : ∀ z : (Fin (tr.p n) → ℝ) × ℝ, candRes tr n z
+      = (z.2 - c - ∑ j, z.1 j * b j) + ((c - tr.α n) + ∑ j, z.1 j * u j) := by
     intro z
-    simp only [hd, mul_sub, Finset.sum_sub_distrib]; ring
-  have hδmem : MemLp (fun z : (Fin (tr.p n) → ℝ) × ℝ => (c - tr.α n) + ∑ j, z.1 j * d j) 2 (Q n) :=
-    (memLp_const _).add (memLin d)
-  have hδint : Integrable (fun z : (Fin (tr.p n) → ℝ) × ℝ => (c - tr.α n) + ∑ j, z.1 j * d j) (Q n) :=
-    hδmem.integrable (by norm_num)
-  have hint0 : ∫ z, ((c - tr.α n) + ∑ j, z.1 j * d j) ∂(Q n) = 0 := by
-    simp_rw [← hδ]
-    rw [integral_sub ((memRes _ _).integrable (by norm_num)) ((memRes _ _).integrable (by norm_num)),
-      hm1, h0]; simp
-  have hintj : ∀ j, ∫ z, z.1 j * ((c - tr.α n) + ∑ i, z.1 i * d i) ∂(Q n) = 0 := by
-    intro j
-    simp_rw [← hδ, mul_sub]
-    rw [integral_sub (hmulint _ _ (hx2 j) (memRes _ _)) (hmulint _ _ (hx2 j) (memRes _ _)), hm2 j, h1 j]; simp
-  -- δ = 0 almost surely
-  have hsq0 : ∫ z, ((c - tr.α n) + ∑ j, z.1 j * d j) ^ 2 ∂(Q n) = 0 := by
-    have hexp : ∀ z : (Fin (tr.p n) → ℝ) × ℝ,
-        ((c - tr.α n) + ∑ j, z.1 j * d j) ^ 2
-          = (c - tr.α n) * ((c - tr.α n) + ∑ j, z.1 j * d j)
-            + ∑ j, d j * (z.1 j * ((c - tr.α n) + ∑ i, z.1 i * d i)) := by
-      intro z
-      rw [sq]
-      have : ∑ j, d j * (z.1 j * ((c - tr.α n) + ∑ i, z.1 i * d i))
-          = (∑ j, z.1 j * d j) * ((c - tr.α n) + ∑ i, z.1 i * d i) := by
-        rw [Finset.sum_mul]; refine Finset.sum_congr rfl fun j _ => by ring
-      rw [this]; ring
-    simp_rw [hexp]
-    have hI1 : Integrable (fun z : (Fin (tr.p n) → ℝ) × ℝ =>
-        (c - tr.α n) * ((c - tr.α n) + ∑ j, z.1 j * d j)) (Q n) := hδint.const_mul _
-    have hI2 : ∀ j ∈ (Finset.univ : Finset (Fin (tr.p n))), Integrable (fun z : (Fin (tr.p n) → ℝ) × ℝ =>
-        d j * (z.1 j * ((c - tr.α n) + ∑ i, z.1 i * d i))) (Q n) := by
-      intro j _
-      exact (hmulint _ _ (hx2 j) hδmem).const_mul _
-    rw [integral_add hI1 (integrable_finset_sum _ hI2), integral_const_mul, hint0,
-      integral_finset_sum _ hI2]
-    simp [integral_const_mul, hintj]
-  have hae : ∀ᵐ z ∂(Q n), (c - tr.α n) + ∑ j, z.1 j * d j = 0 := by
-    have hnn : 0 ≤ᵐ[Q n] fun z : (Fin (tr.p n) → ℝ) × ℝ => ((c - tr.α n) + ∑ j, z.1 j * d j) ^ 2 :=
-      Filter.Eventually.of_forall fun z => sq_nonneg _
-    have := (integral_eq_zero_iff_of_nonneg_ae hnn hδmem.integrable_sq).mp hsq0
-    filter_upwards [this] with z hz
-    simpa using hz
-  -- centred sums vanish a.e.
-  have hmean : ∀ j, tr.mean n j = ∫ z, z.1 j ∂(Q n) := by
-    intro j
-    unfold TruthSeq.mean
-    rw [← hCP.Px_eq n, integral_map measurable_fst.aemeasurable
-      ((by fun_prop : Continuous fun x : Fin (tr.p n) → ℝ => x j).aestronglyMeasurable)]
-  have hcov : ∀ j k, covMat tr n j k
-      = ∫ z, (z.1 j - tr.mean n j) * (z.1 k - tr.mean n k) ∂(Q n) := by
-    intro j k
-    unfold covMat
-    simp only [Matrix.of_apply]
-    rw [← hCP.Px_eq n, integral_map measurable_fst.aemeasurable
-      ((by fun_prop : Continuous fun x : Fin (tr.p n) → ℝ =>
-        (x j - tr.mean n j) * (x k - tr.mean n k)).aestronglyMeasurable)]
-  have hsumd : ∑ j, tr.mean n j * d j = tr.α n - c := by
-    have hi : ∫ z, (∑ j, z.1 j * d j) ∂(Q n) = ∑ j, (∫ z, z.1 j ∂(Q n)) * d j := by
-      rw [integral_finset_sum _ (fun j _ => (hxint j).mul_const (d j))]
-      simp [integral_mul_const]
-    have hi2 : ∫ z, (∑ j, z.1 j * d j) ∂(Q n) = tr.α n - c := by
-      have : ∀ᵐ z ∂(Q n), ∑ j, z.1 j * d j = tr.α n - c := by
-        filter_upwards [hae] with z hz; linarith
-      rw [integral_congr_ae this]; simp
-    rw [← hi2, hi]
-    exact Finset.sum_congr rfl fun j _ => by rw [hmean j]
-  have hcen : ∀ᵐ z ∂(Q n), ∑ k, (z.1 k - tr.mean n k) * d k = 0 := by
-    filter_upwards [hae] with z hz
-    have : ∑ k, (z.1 k - tr.mean n k) * d k = (∑ k, z.1 k * d k) - ∑ k, tr.mean n k * d k := by
-      rw [← Finset.sum_sub_distrib]; exact Finset.sum_congr rfl fun k _ => by ring
-    rw [this, hsumd]; linarith
-  have hcovd : covMat tr n *ᵥ d = 0 := by
-    funext j
-    have hint : ∀ k ∈ (Finset.univ : Finset (Fin (tr.p n))),
-        Integrable (fun z : (Fin (tr.p n) → ℝ) × ℝ =>
-          (z.1 j - tr.mean n j) * ((z.1 k - tr.mean n k) * d k)) (Q n) := by
-      intro k _
-      have h1 : MemLp (fun z : (Fin (tr.p n) → ℝ) × ℝ => z.1 j - tr.mean n j) 2 (Q n) :=
-        (hx2 j).sub (memLp_const _)
-      have h2 : MemLp (fun z : (Fin (tr.p n) → ℝ) × ℝ => (z.1 k - tr.mean n k) * d k) 2 (Q n) :=
-        ((hx2 k).sub (memLp_const _)).mul_const _
-      exact hmulint _ _ h1 h2
-    have : (covMat tr n *ᵥ d) j = ∫ z, (z.1 j - tr.mean n j) * ∑ k, (z.1 k - tr.mean n k) * d k ∂(Q n) := by
-      simp_rw [Finset.mul_sum]
-      rw [integral_finset_sum _ hint]
-      simp only [Matrix.mulVec, dotProduct, hcov]
-      refine Finset.sum_congr rfl fun k _ => ?_
-      rw [← integral_mul_const]
-      exact integral_congr_ae (Filter.Eventually.of_forall fun z => by ring)
-    rw [this, Pi.zero_apply]
-    have : (fun z : (Fin (tr.p n) → ℝ) × ℝ => (z.1 j - tr.mean n j) * ∑ k, (z.1 k - tr.mean n k) * d k)
-        =ᵐ[Q n] fun _ => 0 := by
-      filter_upwards [hcen] with z hz; simp [hz]
-    rw [integral_congr_ae this]; simp
-  have hd0 : d = 0 := Matrix.eq_zero_of_mulVec_eq_zero (hCP.cov_nonsing n) hcovd
-  refine ⟨?_, ?_⟩
-  · obtain ⟨z, hz⟩ := hae.exists
-    have : ∑ j, z.1 j * d j = 0 := by simp [hd0]
-    rw [this] at hz; linarith
-  · funext j
-    have := congr_fun hd0 j
-    simp only [hd, Pi.zero_apply] at this
-    linarith
+    have e : ∑ j, z.1 j * u j = ∑ j, z.1 j * b j - ∑ j, z.1 j * tr.β n j := by
+      rw [← Finset.sum_sub_distrib]
+      exact Finset.sum_congr rfl fun j _ => by simp only [hu]; ring
+    simp only [candRes, TruthSeq.trueMean]
+    rw [e]
+    ring
+  -- orthogonality of the true residual to `δ`
+  have horth' : ∀ i, ∫ z, candRes tr n z * z.1 i ∂(Q n) = 0 := fun i => by
+    calc ∫ z, candRes tr n z * z.1 i ∂(Q n) = ∫ z, z.1 i * candRes tr n z ∂(Q n) :=
+          integral_congr_pt fun z => mul_comm _ _
+      _ = 0 := hCP.res_orth n i
+  have hεδ0 : ∫ z, candRes tr n z * ((c - tr.α n) + ∑ j, z.1 j * u j) ∂(Q n) = 0 := by
+    rw [integral_mul_lin (candRes tr n) (fun j (z : (Fin (tr.p n) → ℝ) × ℝ) => z.1 j)
+      (c - tr.α n) u hε hx2]
+    simp only [horth', hCP.res_mean_zero n, mul_zero, Finset.sum_const_zero, add_zero]
+  -- orthogonality of the residual of `(c, b)` to `δ`
+  have horth'' : ∀ i, ∫ z, (z.2 - c - ∑ j, z.1 j * b j) * z.1 i ∂(Q n) = 0 := fun i => by
+    calc ∫ z, (z.2 - c - ∑ j, z.1 j * b j) * z.1 i ∂(Q n)
+        = ∫ z, z.1 i * (z.2 - c - ∑ j, z.1 j * b j) ∂(Q n) :=
+          integral_congr_pt fun z => mul_comm _ _
+      _ = 0 := h1 i
+  have hε'δ0 : ∫ z, (z.2 - c - ∑ j, z.1 j * b j) * ((c - tr.α n) + ∑ j, z.1 j * u j) ∂(Q n) = 0 := by
+    rw [integral_mul_lin (fun z : (Fin (tr.p n) → ℝ) × ℝ => z.2 - c - ∑ j, z.1 j * b j)
+      (fun j (z : (Fin (tr.p n) → ℝ) × ℝ) => z.1 j) (c - tr.α n) u hε' hx2]
+    simp only [horth'', h0, mul_zero, Finset.sum_const_zero, add_zero]
+  -- `E δ² = 0`
+  have hI1 : Integrable (fun z : (Fin (tr.p n) → ℝ) × ℝ =>
+      candRes tr n z * ((c - tr.α n) + ∑ j, z.1 j * u j)) (Q n) := hε.integrable_mul hδmem
+  have hI2 : Integrable (fun z : (Fin (tr.p n) → ℝ) × ℝ =>
+      (z.2 - c - ∑ j, z.1 j * b j) * ((c - tr.α n) + ∑ j, z.1 j * u j)) (Q n) :=
+    hε'.integrable_mul hδmem
+  have hsq0 : ∫ z, ((c - tr.α n) + ∑ j, z.1 j * u j) ^ 2 ∂(Q n) = 0 := by
+    calc ∫ z, ((c - tr.α n) + ∑ j, z.1 j * u j) ^ 2 ∂(Q n)
+        = ∫ z, (candRes tr n z * ((c - tr.α n) + ∑ j, z.1 j * u j)
+            - (z.2 - c - ∑ j, z.1 j * b j) * ((c - tr.α n) + ∑ j, z.1 j * u j)) ∂(Q n) :=
+          integral_congr_pt fun z => by rw [hεδ z]; ring
+      _ = 0 := by rw [integral_sub hI1 hI2, hεδ0, hε'δ0, sub_zero]
+  obtain ⟨ha, hu0⟩ := hCP.lin_sq_integral_eq_zero n (c - tr.α n) u hsq0
+  refine ⟨by linarith, ?_⟩
+  funext j
+  have hj := congrFun hu0 j
+  simp only [hu, Pi.zero_apply] at hj
+  linarith
 
 
 
@@ -445,7 +378,7 @@ lemma int_cross {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
         + τ * (ξ q.1 * ((1 : ℝ) * q.2.2))) (μ.prod (ν.prod κ)) := I12.add I3
   rw [integral_add I123 I4, integral_add I12 I3, integral_add i1 i2,
     integral_const_mul, integral_const_mul, e1, e2, e3, e4]
-  simp only [integral_const, smul_eq_mul, measureReal_univ_eq_one, one_mul, mul_one]
+  simp only [integral_const, smul_eq_mul, probReal_univ, one_mul, mul_one]
   ring
 
 /-- `E[(h(s) + τ e)²]` over the product. -/
@@ -476,7 +409,7 @@ lemma int_sq_resid {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
       h q.1 ^ 2 * ((1 : ℝ) * (1 : ℝ)) + (2 * τ) * (h q.1 * ((1 : ℝ) * q.2.2)))
       (μ.prod (ν.prod κ)) := i1.add I2'
   rw [integral_add I12 I3', integral_add i1 I2', integral_const_mul, integral_const_mul, e1, e2, e3]
-  simp only [integral_const, smul_eq_mul, measureReal_univ_eq_one, one_mul, mul_one, he0, he1]
+  simp only [integral_const, smul_eq_mul, probReal_univ, one_mul, mul_one, he0, he1]
   ring
 
 
@@ -556,7 +489,7 @@ theorem core_reduction (tr : TruthSeq) (Q : ∀ n, Measure ((Fin (tr.p n) → �
       simp only [Matrix.mulVec, dotProduct, Matrix.transpose_apply, Finset.sum_mul]
       exact Finset.sum_congr rfl fun a _ => by ring
     simp_rw [this]
-    rw [integral_finset_sum _ (fun a _ => Integrable.of_finite)]
+    rw [integral_finsetSum _ (fun a _ => Integrable.of_finite)]
     simp [integral_const_mul, horth]
   have hh0 : ∫ s, h s ∂μ = 0 := by
     have := horth 0
@@ -842,7 +775,7 @@ lemma measurableSet_fgBound (k : ℕ) (C0 : ℝ) :
     MeasurableSet {p : (Fin k → ℝ) × ℝ | (∑ j : Fin k, p.1 j ^ 2) ≤ C0 ^ 2 ∧ |p.2| ≤ C0} := by
   refine (measurableSet_le ?_ measurable_const).inter (measurableSet_le ?_ measurable_const)
   · exact Finset.measurable_sum _ (fun j _ => ((measurable_pi_apply j).comp measurable_fst).pow_const 2)
-  · exact (continuous_abs.measurable : Measurable (fun x : ℝ => |x|)).comp measurable_snd
+  · exact (continuous_abs.comp continuous_snd).measurable
 
 lemma lambdaMin_one_ge (M : Matrix (Fin (0 + 1)) (Fin (0 + 1)) ℝ) (hM : M 0 0 = 1) :
     1 ≤ lambdaMin M := by
@@ -1213,9 +1146,11 @@ theorem fg0_implies_fg {πm1 π0 π1 C0 : ℝ} (h1 : 0 < πm1) (h2 : 0 < π0) (h
       = ∫ s, fgWVec (Wf s) a * fgWVec (Wf s) b ∂(fg0CellLaw πm1 π0 π1) := by
     intro a b
     simp only [fgWWMat, Matrix.of_apply]
-    rw [hμWV, integral_map hGm.aemeasurable
-      (((measurable_pi_apply a).comp (measurable_fgWVec.comp measurable_fst)).mul
-        ((measurable_pi_apply b).comp (measurable_fgWVec.comp measurable_fst))).aestronglyMeasurable]
+    have hmeas : Measurable (fun p : (Fin 1 → ℝ) × ℝ => fgWVec p.1 a * fgWVec p.1 b) :=
+      ((measurable_pi_apply a).comp (measurable_fgWVec.comp measurable_fst)).mul
+        ((measurable_pi_apply b).comp (measurable_fgWVec.comp measurable_fst))
+    rw [hμWV]
+    exact integral_map hGm.aemeasurable hmeas.aestronglyMeasurable
   have hM00 : fgWWMat μWV 0 0 = 1 := by
     rw [hent]; simp [hw0]
   have hM01 : fgWWMat μWV 0 1 = π1 - πm1 := by
