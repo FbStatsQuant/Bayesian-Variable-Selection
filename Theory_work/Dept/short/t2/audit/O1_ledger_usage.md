@@ -21,7 +21,7 @@ Author: O1 (Opus 5.5, Team T2). Date: 2026-12-08. Checkout: branch `dept/theory-
 |---|---|---|---|---|---|---|
 | THM2.md §4, raw lines (153–783) | **631** | 110 (171–280) | 151 (281–431) | 257 (432–688) | 95 (689–783) | 18 (153–170) |
 | THM2.md §4, non-blank lines | **542** | 93 | 126 | 224 | 84 | 15 |
-| THM2.md §4, characters | **58,366** | 9,868 (16.9%) | 12,989 (22.3%) | 24,826 (42.5%) | 9,197 (15.8%) | 1,522 (2.6%) |
+| THM2.md §4, characters | **58,366** | 9,832 (16.8%) | 12,989 (22.3%) | 24,826 (42.5%) | 9,197 (15.8%) | 1,522 (2.6%) |
 | `A2_thm2.tex`, raw lines (1–820) | **820** | 161 (43–203) | 185 (204–388) | 326 (389–714) | 106 (715–820) | 42 (1–42) |
 | `A2_thm2.tex`, non-blank lines | **677** | 129 | 150 | 271 | 91 | 36 |
 | PDF pages (§A.3) | **15.35** (p115.36 → p130.71) | 2.60 | 2.94 | 6.19 | 2.58 | 1.04 |
@@ -57,7 +57,7 @@ THM2.md non-blank lines (characters in brackets); tex non-blank lines; PDF pages
 | B (B.1–B.5) | md 37; tex 51; pdf 0.83 | md 83; tex 93; pdf 2.03 | md 2 (B.5); tex 2 | header + setting md 4; tex 4; pdf 0.08 | md 126; tex 150; pdf 2.94 |
 | C (C.1–C.9, Thm FD) | C.1–C.9: md 40, tex 60, pdf 1.14; FD: md 5, tex 6, pdf 0.18 | C.1–C.9: md 98, tex 116, pdf 2.80; proof of FD: md 23, tex 25, pdf 0.51 | md 5 (C.3, C.5, C.9); tex 5 | setting, contrast coordinates, good event, sequences, $n_0$: md 48, tex 54, pdf 1.43; "use of class hypotheses": md 5, tex 5, pdf 0.13 | md 224; tex 271; pdf 6.19 |
 | D (Steps 1–8) | — | Steps 1–8: md 82, tex 89, pdf 2.52 | — | header md 2; tex 2; pdf 0.06 | md 84; tex 91; pdf 2.58 |
-| **All** | md 118 | md 252 + Part D 82 | md 14 | md 76 | **md 542; tex 677; pdf 15.35** |
+| **All** | md 118 | md 253 + Part D 82 | md 14 | md 75 | **md 542; tex 677; pdf 15.35** |
 
 **Why the tex preamble is longer** (36 tex lines against md 15): `A2_thm2.tex` 1–42 adds three things.
 - The outline of THM2.md §3 (tex 6–19).
@@ -209,7 +209,7 @@ contrast coordinates (2.5%).
 - §6.2 of THM2.md also uses the Plan (md 155–159), so keep it in some form.
 - **tex only:** "Where each assumption enters" (tex 21–25) and the elementary-facts list (tex 31).
 
-Total about 18 md lines (≈1,700 characters, ≈3%) plus about 0.35 pp tex.
+Total about 13 md lines (≈1,300 characters, ≈2%) plus about 0.35 pp tex.
 
 ### 1.5 Side observations (outside O1's remit; for the lead or the Writing Dept)
 - **Rendering bug.** `A2_thm2.tex:690` and `:699` use Markdown emphasis `*Bound for $Z^{\rm(iv)}$.*` and
@@ -243,7 +243,7 @@ Search terms: tex labels; "[T2]", "THM2", "Dept/t2"; "Lemma A./B./C.x"; "Theorem
 | item | THM2.md outside §4 (own bookkeeping) | other working proofs | paper tex | Lean | kind |
 |---|---|---|---|---|---|
 | **A.1** slab integral (incl. the identity and the min-formula) | §5:794 | THM3 (I-1) **358–364**, used at THM3:397 (Lemma P), listed 1039, 1147, 1163, 1204, 1245 → **R** (the completed-square identity of its proof). THM1:601, 892 → **M** (Prover-A's inline argument) | `A3_thm3.tex:89` `\todo{import: THM2 Part A, Lemma A.1, the identity in its proof}` → M (A3 restates the identity in place) | not named | R (THM3) |
-| **A.2** closed form | §3:—; §5:794; §6.2:838; §6.5:878 | THM1 **548, 666** (Lemma D.2, D.3), 599, 612, 757–758, 891, 906 → **R-c** (THM1 Part D commentary: note 6 / Prop. S, Prop. C). THM3 (I-2) **365**, used at THM3:459, 948; listed 1040, 1047, 1065 → **R** | **`B_assumptions.tex:14` `\ref{A2:closedform}`** → R (notation for the proofs of Appendix B, `eq:B-closed`). `A3_thm3.tex:98` `\todo` → M | ThmS: not named in .lean. `Lean/CP1_thm2.md:98` → M | **R** (THM3, App. B), R-c (THM1) |
+| **A.2** closed form | §5:794; §6.2:838; §6.5:878 | THM1 **548, 666** (Lemma D.2, D.3), 599, 612, 757–758, 891, 906 → **R-c** (THM1 Part D commentary: note 6 / Prop. S, Prop. C). THM3 (I-2) **365**, used at THM3:459, 948; listed 1040, 1047, 1065 → **R** | **`B_assumptions.tex:14` `\ref{A2:closedform}`** → R (notation for the proofs of Appendix B, `eq:B-closed`). `A3_thm3.tex:98` `\todo` → M | ThmS: not named in .lean. `Lean/CP1_thm2.md:98` → M | **R** (THM3, App. B), R-c (THM1) |
 | A.2 remark "two descriptions of the prior agree" (199–200) | §6.2:838 (Δ0 clause, "both descriptions") | — | tex 84–85 | — | supports the signed Δ0 clause; no other user |
 | **A.3** invariance (i), (ii) | §3:129 | — (THM3 uses its own Lemma R(d)) | — | Reduce.lean (Step 1, not named) | none outside |
 | **A.4(a)** $\mathsf M=h(\mathsf A\mathsf A^\top)$, $Q=Y^\top(I-\mathsf M)Y$ | §5:795 | THM1 **656–659** (D.3, Prop. C) → R-c; THM3 (I-3)(a) **465–466** → R (Lemma F1(iii)); THM3:471 → M ("a cross-check, not used") | `A3_thm3.tex:103` `\todo` → M | `ThmS/FD/Frame.lean:248` → M | R (THM3), R-c (THM1) |
@@ -404,8 +404,8 @@ Also checked, nothing found.
 - **C.4(b), C.4(d) → C.5 → C.6(a) → {C.9, FD proof}.** C.5 + C.6: md 25 lines; pdf 0.77.
 - **C.7(b) → C.8(b) → (C.5) → FD proof.** C.7 + C.8: md 26 lines; pdf 0.72.
 - **B.4 → B.5(ii).** md 6 lines; Lean already bypasses it (R1: $M_E=2\bar\kappa$ from Thm 1's event; a constant
-  change, so it is an **owner option**, not a free shortening, because $M_E$ enters only existence constants. Check:
-  $M_E$ is not a signed constant, so the T2 lead decides whether it counts as frozen).
+  change: $M_E$ is an internal proof constant, not among the frozen $j_0,C_*,c_0,C_{m sel},C_q$, and it feeds only
+  the existence constants $C_E,n_E$; whether that counts as a free shortening is the lead's call).
 
 **Lean-side precedents for shorter routes** (`Lean/PAPER_DELTA_thm2.md:11–18`). Listed for O2 and F2, not O1's to
 judge:
