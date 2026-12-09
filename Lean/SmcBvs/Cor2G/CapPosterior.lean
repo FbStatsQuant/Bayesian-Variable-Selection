@@ -482,16 +482,17 @@ theorem Pdred_preimage_le (h : CandidateProjection tr Q P) (n : ℕ) (S : Set (D
 theorem candidateProjection_red (h : CandidateProjection tr Q P) :
     CandidateProjection (trRed tr) (Qred tr Q) (Pdred tr Q) where
   Q_prob := fun n => by
-    haveI := h.Q_prob n
-    unfold Qred
-    infer_instance
+    have h0 : IsProbabilityMeasure (Qred tr Q n) := by
+      haveI := h.Q_prob n
+      unfold Qred
+      infer_instance
+    exact h0
   law := fun n => rfl
   Px_eq := fun n => by
     have hm := CapAux.measurable_redRow tr n
     have h1 : (Qred tr Q n).map Prod.fst = (Q n).map Prod.fst :=
       Eq.trans (Measure.map_map measurable_fst hm) rfl
-    rw [h1]
-    exact h.Px_eq n
+    exact h1.trans (h.Px_eq n)
   y_memLp := fun n => by
     haveI := h.Q_prob n
     have hs0 : tr.σ n ≠ 0 := (h.σ_pos n).ne'
@@ -529,7 +530,9 @@ theorem candidateProjection_red (h : CandidateProjection tr Q P) :
     have key : ∫ x, candRes (trRed tr) n (x.1, (x.2 - tr.α n) / tr.σ n) ∂(Q n)
         = ∫ x, candRes tr n x / tr.σ n ∂(Q n) :=
       integral_congr_ae (ae_of_all _ fun x => candRes_trRed tr n hs x)
-    rw [hI, key, integral_div, h.res_mean_zero n, zero_div]
+    have h5 : ∫ x, candRes tr n x / tr.σ n ∂(Q n) = 0 := by
+      rw [integral_div, h.res_mean_zero n, zero_div]
+    exact hI.trans (key.trans h5)
   res_orth := fun n j => by
     have hs := h.σ_pos n
     have hm := CapAux.measurable_redRow tr n
@@ -541,9 +544,11 @@ theorem candidateProjection_red (h : CandidateProjection tr Q P) :
       integral_map hm.aemeasurable hf.aestronglyMeasurable
     have key : ∫ x, x.1 j * candRes (trRed tr) n (x.1, (x.2 - tr.α n) / tr.σ n) ∂(Q n)
         = ∫ x, (x.1 j * candRes tr n x) / tr.σ n ∂(Q n) :=
-      integral_congr_ae (ae_of_all _ fun x => by
-        rw [candRes_trRed tr n hs x, mul_div_assoc])
-    rw [hI, key, integral_div, h.res_orth n j, zero_div]
+      integral_congr_ae (ae_of_all _ fun x =>
+        (congrArg (fun t : ℝ => x.1 j * t) (candRes_trRed tr n hs x)).trans (mul_div_assoc' _ _ _))
+    have h5 : ∫ x, (x.1 j * candRes tr n x) / tr.σ n ∂(Q n) = 0 := by
+      rw [integral_div, h.res_orth n j, zero_div]
+    exact hI.trans (key.trans h5)
   res_var_eq := fun n => by
     have hs := h.σ_pos n
     have hm := CapAux.measurable_redRow tr n
@@ -555,10 +560,12 @@ theorem candidateProjection_red (h : CandidateProjection tr Q P) :
       integral_map hm.aemeasurable hf.aestronglyMeasurable
     have key : ∫ x, candRes (trRed tr) n (x.1, (x.2 - tr.α n) / tr.σ n) ^ 2 ∂(Q n)
         = ∫ x, candRes tr n x ^ 2 / tr.σ n ^ 2 ∂(Q n) :=
-      integral_congr_ae (ae_of_all _ fun x => by
-        rw [candRes_trRed tr n hs x, div_pow])
-    rw [hI, key, integral_div, h.res_var_eq n]
-    exact (div_pow (tr.σ n) (tr.σ n) 2).symm
+      integral_congr_ae (ae_of_all _ fun x =>
+        (congrArg (fun t : ℝ => t ^ 2) (candRes_trRed tr n hs x)).trans (div_pow _ _ _))
+    have h5 : ∫ x, candRes tr n x ^ 2 / tr.σ n ^ 2 ∂(Q n) = (tr.σ n / tr.σ n) ^ 2 := by
+      rw [integral_div, h.res_var_eq n]
+      exact (div_pow (tr.σ n) (tr.σ n) 2).symm
+    exact hI.trans (key.trans h5)
 
 /-! ### Transfer of the assumptions -/
 
@@ -590,18 +597,24 @@ theorem boundedSNR_red {κbar : ℝ} (h : BoundedSNR tr κbar) (hσ : ∀ n, 0 <
     show ∑ j, x j * (tr.β n j / tr.σ n) = (tr.σ n)⁻¹ * ∑ j, x j * tr.β n j
     rw [Finset.mul_sum]
     exact Finset.sum_congr rfl fun j _ => by ring
-  rw [hsig, ProbabilityTheory.evariance_mul]
-  calc ENNReal.ofReal ((tr.σ n)⁻¹ ^ 2) * evariance (tr.signal n) (tr.Px n)
-      ≤ ENNReal.ofReal ((tr.σ n)⁻¹ ^ 2) * ENNReal.ofReal (κbar * tr.σ n ^ 2) := by
+  have hinv : (tr.σ n)⁻¹ ^ 2 * tr.σ n ^ 2 = 1 := by
+    rw [← mul_pow, inv_mul_cancel₀ hs0, one_pow]
+  have hpos : (0 : ℝ) ≤ (tr.σ n)⁻¹ ^ 2 := by positivity
+  calc evariance ((trRed tr).signal n) ((trRed tr).Px n)
+      = evariance (fun x => (tr.σ n)⁻¹ * tr.signal n x) (tr.Px n) :=
+        congrArg (fun f : (Fin (tr.p n) → ℝ) → ℝ => evariance f (tr.Px n)) hsig
+    _ = ENNReal.ofReal ((tr.σ n)⁻¹ ^ 2) * evariance (tr.signal n) (tr.Px n) :=
+        ProbabilityTheory.evariance_mul _ _ _
+    _ ≤ ENNReal.ofReal ((tr.σ n)⁻¹ ^ 2) * ENNReal.ofReal (κbar * tr.σ n ^ 2) := by
         first
           | exact mul_le_mul_left' (h.var_le n) _
           | (gcongr; exact h.var_le n)
     _ = ENNReal.ofReal (κbar * (trRed tr).σ n ^ 2) := by
-        rw [trRed_σ tr n hs, ← ENNReal.ofReal_mul (show (0 : ℝ) ≤ (tr.σ n)⁻¹ ^ 2 by positivity)]
+        rw [trRed_σ tr n hs, ← ENNReal.ofReal_mul hpos]
         congr 1
-        first
-          | (field_simp; done)
-          | (field_simp; ring)
+        calc (tr.σ n)⁻¹ ^ 2 * (κbar * tr.σ n ^ 2)
+            = κbar * ((tr.σ n)⁻¹ ^ 2 * tr.σ n ^ 2) := by ring
+          _ = κbar * 1 ^ 2 := by rw [hinv, one_pow]
 
 theorem subGaussianResidual_red {K : ℝ} (h : SubGaussianResidual tr Q K) (hσ : ∀ n, 0 < tr.σ n) :
     SubGaussianResidual (trRed tr) (Qred tr Q) K := by
@@ -616,7 +629,7 @@ theorem subGaussianResidual_red {K : ℝ} (h : SubGaussianResidual tr Q K) (hσ 
       = ∫⁻ z, ENNReal.ofReal (Real.exp (t * stdRes tr n z)) ∂(Q n) := by
     rw [Qred_def tr Q n, lintegral_map hf hm]
     refine lintegral_congr fun z => ?_
-    rw [stdRes_trRed tr n hs z]
+    exact congrArg (fun r : ℝ => ENNReal.ofReal (Real.exp (t * r))) (stdRes_trRed tr n hs z)
   exact key.le.trans (h.mgf_le n t)
 
 theorem boundedScoreVar_red {vk : ℝ} (h : BoundedScoreVar tr Q vk) (hσ : ∀ n, 0 < tr.σ n) :
@@ -638,11 +651,13 @@ theorem boundedScoreVar_red {vk : ℝ} (h : BoundedScoreVar tr Q vk) (hσ : ∀ 
           ENNReal.ofReal ((tr.wz n w z.1) ^ 2 * (candRes tr n z) ^ 2) ∂(Q n) := by
     rw [Qred_def tr Q n, lintegral_map hf hm]
     refine lintegral_congr fun z => ?_
-    rw [← ENNReal.ofReal_mul (show (0 : ℝ) ≤ (tr.σ n)⁻¹ ^ 2 by positivity),
-      candRes_trRed tr n hs z]
+    rw [← ENNReal.ofReal_mul (show (0 : ℝ) ≤ (tr.σ n)⁻¹ ^ 2 by positivity)]
     congr 1
-    show (tr.wz n w z.1) ^ 2 * (candRes tr n z / tr.σ n) ^ 2
-      = (tr.σ n)⁻¹ ^ 2 * ((tr.wz n w z.1) ^ 2 * (candRes tr n z) ^ 2)
+    have e' : ((trRed tr).wz n w (z.1, (z.2 - tr.α n) / tr.σ n).1) ^ 2
+          * (candRes (trRed tr) n (z.1, (z.2 - tr.α n) / tr.σ n)) ^ 2
+        = (tr.wz n w z.1) ^ 2 * (candRes tr n z / tr.σ n) ^ 2 :=
+      congrArg (fun r : ℝ => (tr.wz n w z.1) ^ 2 * r ^ 2) (candRes_trRed tr n hs z)
+    refine e'.trans ?_
     ring
   calc ∫⁻ w', ENNReal.ofReal (((trRed tr).wz n w w'.1) ^ 2 * (candRes (trRed tr) n w') ^ 2)
         ∂(Qred tr Q n)
@@ -657,11 +672,14 @@ theorem boundedScoreVar_red {vk : ℝ} (h : BoundedScoreVar tr Q vk) (hσ : ∀ 
           | exact mul_le_mul_left' (hnc n hn w hw) _
           | (gcongr; exact hnc n hn w hw)
     _ = ENNReal.ofReal (vk * (tr.σ n / tr.σ n) ^ 2 * variance (tr.wz n w) (tr.Px n)) := by
+        have hinv : (tr.σ n)⁻¹ ^ 2 * tr.σ n ^ 2 = 1 := by
+          rw [← mul_pow, inv_mul_cancel₀ hs0, one_pow]
         rw [← ENNReal.ofReal_mul (show (0 : ℝ) ≤ (tr.σ n)⁻¹ ^ 2 by positivity)]
         congr 1
-        first
-          | (field_simp; done)
-          | (field_simp; ring)
+        rw [div_self hs0]
+        calc (tr.σ n)⁻¹ ^ 2 * (vk * tr.σ n ^ 2 * variance (tr.wz n w) (tr.Px n))
+            = ((tr.σ n)⁻¹ ^ 2 * tr.σ n ^ 2) * (vk * variance (tr.wz n w) (tr.Px n)) := by ring
+          _ = vk * 1 ^ 2 * variance (tr.wz n w) (tr.Px n) := by rw [hinv]; ring
 
 theorem smallSetFloorKappa_red {A vk φ : ℝ} (h : SmallSetFloorKappa tr A vk φ)
     (hσ : ∀ n, 0 < tr.σ n) : SmallSetFloorKappa (trRed tr) A vk φ := by
@@ -688,11 +706,19 @@ theorem betaMinAt_red {φ Cβ : ℝ} {n : ℕ} (h : BetaMinAt tr φ Cβ n) (hs :
 theorem Jsel_red {φ Cβ : ℝ} (n : ℕ) (hs : 0 < tr.σ n) :
     Jsel (trRed tr) φ Cβ n = Jsel tr φ Cβ n := by
   have h1 : (trRed tr).S0 n = tr.S0 n := trRed_S0 tr n hs
-  ext j
-  unfold Jsel
-  simp only [Finset.mem_filter]
-  rw [h1, trRed_beff tr n hs j]
-  all_goals exact Iff.rfl
+  refine Finset.ext fun j => ?_
+  have hL : j ∈ Jsel (trRed tr) φ Cβ n ↔
+      j ∈ (trRed tr).S0 n ∧ Cβ * tNp n (tr.p n) ≤ φ * (trRed tr).beff n j := by
+    unfold Jsel
+    exact Finset.mem_filter
+  have hR : j ∈ Jsel tr φ Cβ n ↔ j ∈ tr.S0 n ∧ Cβ * tNp n (tr.p n) ≤ φ * tr.beff n j := by
+    unfold Jsel
+    exact Finset.mem_filter
+  have hM : (j ∈ (trRed tr).S0 n ∧ Cβ * tNp n (tr.p n) ≤ φ * (trRed tr).beff n j) ↔
+      (j ∈ tr.S0 n ∧ Cβ * tNp n (tr.p n) ≤ φ * tr.beff n j) :=
+    and_congr (Iff.of_eq (congrArg (fun s : Finset (Fin ((trRed tr).p n)) => j ∈ s) h1))
+      (by rw [trRed_beff tr n hs j])
+  exact hL.trans (hM.trans hR.symm)
 
 end Cor2G
 
