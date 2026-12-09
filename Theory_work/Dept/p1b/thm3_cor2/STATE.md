@@ -17,9 +17,11 @@ only), `lean-cor2-original` (d9f6abcb); signed `Theory_work/Dept/t3/THM3.md`; us
 - Astra B DONE: `plan/ASTRA_THM3_SCOUT.md` — route R1 (i) via two conditional tails claimed −30..−48 TeX, −480..−680 Lean.
 - Fable DONE: `plan/FABLE_THM3.md` — zero-Lean Z1–Z8: Thm 3 −180..−226 TeX (+ complements Z1 −113..−116), no route changes.
 - 15:5x: Fable adjudicating Astra routes (§9 of FABLE_THM3); Astra C non-author check of Z1–Z8 → `plan/ASTRA_CHECK_FABLE_THM3.md`.
+- Fable §9: adopt Astra R1 (tails for (i)) and R2 (log-odds); Astra C: Z1–Z8 confirmed (Z1–Z6 with fixes).
+- 16:xx: PLAN.md sent to Theory manager; WAITING for OK.
 
 ## Step status
-1. Reduction plan: IN PROGRESS
+1. Reduction plan: SENT (PLAN.md), awaiting OK
 2. Write (2 commits: zero-Lean, then route): —
 3. Non-author review: —
 4. Hand-off memo: —
