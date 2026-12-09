@@ -4,13 +4,13 @@
 
 ### Module Graph (R0 + R2)
 - `SmcBvs/Design/B2.lean`: export `gram_quad_one` from step `hS` inside `gram_floor_one`; keep `gram_floor_one` statement unchanged.
-- `SmcBvs/Frame/` (mutually independent, ZERO `ThmS` imports so R1 reuses cleanly):
+- `SmcBvs/Frame/` (mutually independent except `Qlaw` -> `TestDraw`, strictly ZERO `SmcBvs.ThmS.*` imports so R1 and potentially Cor 3 / Thm 4 reuse cleanly):
   - `Frame/Comp.lean`: `cD`, `hRem`, `hBar`, `rhoBar`, `comp_a`..`comp_e` (`A0r:comp`).
   - `Frame/Noise.lean`: `N1`, `N2`, `NoiseEvent`, `measurableSet_noiseEvent`, `noiseEvent_bad_le`, `noiseEvent_scale` (`A0r:noise`).
   - `Frame/Test.lean`: `bplusF`, `kappaF`, `cdenF`, `Dn`, `gamma_lower`, `evidence_lower`, `Dn_le`, `testing_model_set`, `prior_tail_window` (`A0r:test`(a),(c) + Lemma 5).
 - `SmcBvs/ThmS/FD/`:
   - **Kept untouched:** `FD/Chi.lean` (Pod 1 reservation `TS.chi_trunc`).
-  - **Deleted (after multi-branch consumer grep):** `FD/{GoodG34,GoodDefs,GoodG12,SizeScale,SizeDen,SizeTail}.lean`.
+  - **Deleted (after `git fetch` + re-grepping CURRENT tips of `origin/main`, `origin/lean/cor3`, `origin/lean/thm4`, `origin/lean/p1b-cor2g` right before the Wave 2 deletion commit):** `FD/{GoodG34,GoodDefs,GoodG12,SizeScale,SizeDen,SizeTail}.lean`.
   - **Rewritten/Reworked:**
     - `FD/Defs.lean`: `FDClass` with window `q`, (W), (E), (F; g0, q), `J ⊆ S0`, (SIG); new `Ziv`; keep `gramT`, `Lstar`, `Zi`.
     - `FD/Frame.lean`: reduced `NCond` (5 conditions), `FDHyp`, new sequences (`BA`, `tauJ`, `cDF`, `hBar`, `deltaN`, `upsN`, `epsN`, `rhoN`, `cRho`); keeps `sq`, `XT`, `PT`, `yc`, `bsc`, `lr`, `lr_eq`, `postProb_le_sum_lr`, `chiJ`, `NS`, `VS`, `DeltaS`.
@@ -66,5 +66,5 @@ R1 runs in parallel with R2 Waves 2–4 on 100% disjoint files (`SIGNATURES_R1.m
   - Follow `LEAN_DELTA_INV.md` v2 (`origin/theory/p1b-thm12-core` @ `702a60ae1`):
     - Binding keep-list (A): 60 declarations / 556 code lines (including `wzs_eq`, `lem_IGint_lintegral`, `phi_nonneg`, `likG_nonneg`, `dH_affine`, `TS.chi_trunc`, `LX.slabG_mul_likG_eq`).
     - Also keep `lemmaX` and `dist1_good` (`W_C2B.md` §6) and `(C)`/`(ND)`/`(W)` until R3.
-    - Deletable after R1/R2/R3 (B): 275 declarations / 5,833 code lines in the documented 24-wave leaves-first order, re-grepping `main` and active `lean/*` branches right before each deletion wave.
+    - Deletable after R1/R2/R3 (B): 275 declarations / 5,833 code lines in the documented 24-wave leaves-first order, running `git fetch origin` and re-grepping CURRENT tips of `origin/main`, `origin/lean/cor3`, `origin/lean/thm4`, and `origin/lean/p1b-cor2g` right before each deletion wave.
     - Signed statements/headers (C): 24 declarations/headers untouched.

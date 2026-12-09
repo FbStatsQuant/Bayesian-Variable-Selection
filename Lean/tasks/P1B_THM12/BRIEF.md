@@ -13,7 +13,7 @@
   - `Theory_work/Dept/p1b/thm12/LEAN_MAP.md`, `USAGE_MAP_NOW.md`, `LEAN_DELTA_INV.md` v2 (`702a60ae1`, binding HQ keep/delete audit: **A = 60 kept decls / 556 code lines**, **B = 275 deletable decls / 5,833 code lines** in 24 leaves-first waves after R1/R2/R3, **C = 24 signed decls/headers**), `REVIEW_R0R2.md`, `REVIEW_C2A.md`.
 - **Theory Pod 2 R1 hand-off (`theory/p1b-thm12-core` @ `28311bf8`):**
   - `Theory_work/Dept/p1b/thm12/W_C2B.md` (§§3–6; commit 2b `faa5fbc0` + layout fix `28311bf8`), `Manuscript/jrssb_draft/appendix/A1_thm1.tex`, `draft/CSTAR.md`, `REVIEW_C2B.md`.
-  - **Shared with R2 (built ONCE in `SmcBvs/Frame/`):** items 1 (`gamma_lower`), 2 (`evidence_lower` = `A0r:test`(a)), and 4 (`NoiseEvent` = `A0r:noise`, at level `2t` for R1 and `log n` for R2).
+  - **Shared with R2 & downstream (`SmcBvs/Frame/*`):** ALL `Frame/{Comp,Noise,Test,Qlaw,TestDraw}.lean` modules MUST remain strictly free of `SmcBvs.ThmS.*` imports (shared with R1 and potentially Cor 3 / Thm 4 later). Items 1 (`gamma_lower`), 2 (`evidence_lower` = `A0r:test`(a)), and 4 (`NoiseEvent` = `A0r:noise`, at level `2t` for R1 and `log n` for R2) are built ONCE in `SmcBvs/Frame/`.
   - **R1 sibling policy:** Do NOT delete, move, or re-sign `lemmaX` (`Dist/LemmaX.lean`) or `dist1_good` (`Dist/Dist1.lean`); add siblings (`lemmaX_tests`, `dist1_good_tests`) and switch `ThmD/Proof.lean` (`thm_th_dist_window` body only). Use clean `C_X°(A)` (no `L`, `C⋆ ≥ 1`, `M_0⋆ ≥ 16`, `C_1 = 33/C_⋆²`) and derive `n_0` from `eq:B-aux-nX` at `C_w`.
   - **Pre-R3 constraint:** Keep `(C)`, `(ND)`, `(W)` proved in `Design/` until R3 (`commit 2c`) is relayed.
 - **Execution order:** **R2 first** (report as soon as R2 passes), with **R1 Waves A–B running in parallel on disjoint files** (`Frame/{Qlaw,TestDraw}`, `Dist/Tests/*`, `Dist/Dist1Tests`, `ThmD/Proof`). Merge `origin/main` (Thm 3 `SmcBvs/ThmM/`) when the Manager signals, before the first full build. Post-R1/R2/R3 deletions follow `LEAN_DELTA_INV.md` v2 once R1, R2, and R3 are complete.
@@ -38,7 +38,7 @@
    - `Dist/LemmaX/CondLaw.lean`: `LX.slabG_mul_likG_eq`
    - `ThmS/FD/Chi.lean`: **`TS.chi_trunc`** — keep `ThmS/FD/Chi.lean` untouched!
    - `Prior/Lemmas.lean`: keep all declarations (including `lem_prior_c_tail`, `lem_prior_d`, `wPrior_ge`, `lem_prior_a_sum`, `lem_prior_a_WK`).
-   - Grep `main` AND open `lean/*` branches (`lean/thm4`, `lean/p1b-cor2g`, `lean/thm3`) before deleting any declaration.
+   - `git fetch origin` and grep CURRENT tips of `origin/main` AND ALL open `lean/*` branches (`origin/lean/cor3`, `origin/lean/thm4`, `origin/lean/p1b-cor2g`) right before the Wave 2 6-file FD deletion commit AND right before every post-R1/R2/R3 deletion wave.
 3. **Final gate:** `Lean/scripts/check.sh` in FINAL mode on NOTS on `lean/p1b-thm12` merged with current `main`: 0 `sorry`/`admit`/`native_decide`/`axiom`, all mains (17 now, 18 with Thm 3) on `[propext, Classical.choice, Quot.sound]`, `statement_guard.sh` guards 2 and 3 PASS.
 4. **Proof fidelity:** Follow Pod 2's R0/R2 route faithfully.
 

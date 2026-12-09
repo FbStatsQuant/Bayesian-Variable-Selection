@@ -334,19 +334,17 @@ lemma zrow_sub_mean (m σ : Fin p → ℝ) (D : Data n p) (hn : 1 ≤ n) (j : Fi
   field_simp
   ring
 
-/-- **B2(a), the Gram floor for one set `T`** (`B2.md` l.45–52, `L-DES.md` §4 (iii)): on `E₁ ∩ E₂(q)`,
-with A5 on `T` of size `≤ q` (`λ_min(Corr(x_T)) ≥ c_ψ/n`), `λ_min(G_T) ≥ c_ψ/4` for `1 ≤ |T| ≤ q`, where
-`G_T = X_Tᵀ X_T` for the standardised design `X = Xmat D`.  The proof follows the source:
-`X_T u = Σ_j ũ_j(ζ_j − ζ̄_j)` with `ũ_j = (σ_j/ŝ_j) u_j`, then `E₂` with `a = −wᵀζ̄`, then A5, then
-`ŝ_j² ≤ 2σ_j²`. -/
-theorem gram_floor_one (m σ : Fin p → ℝ) (Γ : Matrix (Fin p) (Fin p) ℝ) (q : ℕ) (D : Data n p)
-    {cψ : ℝ} (hn : 1 ≤ n) (hcψ : 0 < cψ) (hσ : ∀ j, 0 < σ j) (hΓ : Γ.IsHermitian)
-    (hE1 : E1 σ D) (hE2 : E2 m σ Γ q D) (T : Finset (Fin p)) (hT : T.Nonempty) (hTq : T.card ≤ q)
-    (hA5 : cψ / n ≤ lambdaMin (Γ.submatrix (Subtype.val : T → Fin p) Subtype.val)) :
-    cψ / 4 ≤ lambdaMin ((colSub (Xmat D) T)ᵀ * colSub (Xmat D) T) := by
-  have : Nonempty T := hT.to_subtype
-  rw [le_lambdaMin_iff (isHermitian_gram _)]
-  intro u
+/-- **B2(a), the quadratic-form lower bound** (Lemma 1 of `W_C2A.md` §6; `B2.md` l.45–52): on
+`E₁ ∩ E₂(q)`, for `|T| ≤ q` and every `u`, `(n/2) ũᵀ Γ ũ ≤ uᵀ G_T u` with `ũ` the zero-padding of
+`(σ_k/ŝ_k) u_k`, where `G_T = X_Tᵀ X_T` for the standardised design `X = Xmat D`.  The proof follows
+the source: `X_T u = Σ_j ũ_j(ζ_j − ζ̄_j)`, then `E₂` with `a = −wᵀζ̄` and `a² ≥ 0`. -/
+theorem gram_quad_one (m σ : Fin p → ℝ) (Γ : Matrix (Fin p) (Fin p) ℝ) (q : ℕ) (D : Data n p)
+    (hn : 1 ≤ n) (hσ : ∀ j, 0 < σ j) (hE1 : E1 σ D) (hE2 : E2 m σ Γ q D)
+    (T : Finset (Fin p)) (hTq : T.card ≤ q) (u : T → ℝ) :
+    (n : ℝ) / 2 *
+      (padVec (Subtype.val : T → Fin p) (fun k => σ k / dcol D k * u k) ⬝ᵥ
+        Γ *ᵥ padVec (Subtype.val : T → Fin p) (fun k => σ k / dcol D k * u k))
+    ≤ u ⬝ᵥ ((colSub (Xmat D) T)ᵀ * colSub (Xmat D) T) *ᵥ u := by
   rw [quad_G]
   have hnpos : (0 : ℝ) < n := by exact_mod_cast hn
   have hd0 : ∀ j, 0 < dcol D j := by
@@ -402,6 +400,43 @@ theorem gram_floor_one (m σ : Fin p → ℝ) (Γ : Matrix (Fin p) (Fin p) ℝ) 
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [hrow, sq]
   rw [hsq]
+  have hmul : (n : ℝ)⁻¹ * (∑ i, (a + ∑ j, w j * zrow m σ D i j) ^ 2) ≥
+      (1 / 2) * (a ^ 2 + w ⬝ᵥ Γ *ᵥ w) := hE
+  have hS : (n : ℝ) / 2 * (a ^ 2 + w ⬝ᵥ Γ *ᵥ w)
+      ≤ ∑ i, (a + ∑ j, w j * zrow m σ D i j) ^ 2 := by
+    have := mul_le_mul_of_nonneg_left hmul hnpos.le
+    rw [mul_inv_cancel_left₀ hnpos.ne'] at this
+    linarith
+  have ha2 : 0 ≤ (n : ℝ) / 2 * a ^ 2 := by positivity
+  nlinarith [hS, ha2]
+
+/-- **B2(a), the Gram floor for one set `T`** (`B2.md` l.45–52, `L-DES.md` §4 (iii)): on `E₁ ∩ E₂(q)`,
+with A5 on `T` of size `≤ q` (`λ_min(Corr(x_T)) ≥ c_ψ/n`), `λ_min(G_T) ≥ c_ψ/4` for `1 ≤ |T| ≤ q`, where
+`G_T = X_Tᵀ X_T` for the standardised design `X = Xmat D`.  Via `gram_quad_one`, A5, and
+`ŝ_j² ≤ 2σ_j²`. -/
+theorem gram_floor_one (m σ : Fin p → ℝ) (Γ : Matrix (Fin p) (Fin p) ℝ) (q : ℕ) (D : Data n p)
+    {cψ : ℝ} (hn : 1 ≤ n) (hcψ : 0 < cψ) (hσ : ∀ j, 0 < σ j) (hΓ : Γ.IsHermitian)
+    (hE1 : E1 σ D) (hE2 : E2 m σ Γ q D) (T : Finset (Fin p)) (hT : T.Nonempty) (hTq : T.card ≤ q)
+    (hA5 : cψ / n ≤ lambdaMin (Γ.submatrix (Subtype.val : T → Fin p) Subtype.val)) :
+    cψ / 4 ≤ lambdaMin ((colSub (Xmat D) T)ᵀ * colSub (Xmat D) T) := by
+  have : Nonempty T := hT.to_subtype
+  rw [le_lambdaMin_iff (isHermitian_gram _)]
+  intro u
+  have hQ := gram_quad_one m σ Γ q D hn hσ hE1 hE2 T hTq u
+  have hnpos : (0 : ℝ) < n := by exact_mod_cast hn
+  have hd0 : ∀ j, 0 < dcol D j := by
+    intro j
+    have h1 : 0 ≤ dcol D j := Real.sqrt_nonneg _
+    have h2 := (hE1 j).1
+    have h3 : 0 < σ j ^ 2 := by have := hσ j; positivity
+    rcases h1.eq_or_lt with h | h
+    · rw [← h] at h2; nlinarith
+    · exact h
+  set ũ : T → ℝ := fun j => σ j / dcol D j * u j with hũ
+  set w : Fin p → ℝ := padVec (Subtype.val : T → Fin p) ũ with hw
+  have hinj : Function.Injective (Subtype.val : T → Fin p) := Subtype.val_injective
+  have hwT : ∀ j, j ∉ T → w j = 0 := fun j hj =>
+    padVec_apply_of_notMem ũ (by rintro ⟨i, hi⟩; exact hj (by rw [← hi]; exact i.2))
   -- A5 and the ratio
   have hA := rayleigh_supp Γ hΓ hT hA5 w hwT
   have hww : w ⬝ᵥ w = ũ ⬝ᵥ ũ := pad_dot hinj ũ
@@ -418,22 +453,14 @@ theorem gram_floor_one (m σ : Fin p → ℝ) (Γ : Matrix (Fin p) (Fin p) ℝ) 
       rw [div_pow, le_div_iff₀ (by positivity)]
       linarith
     nlinarith [mul_self_nonneg (u k)]
-  have hmul : (n : ℝ)⁻¹ * (∑ i, (a + ∑ j, w j * zrow m σ D i j) ^ 2) ≥
-      (1 / 2) * (a ^ 2 + w ⬝ᵥ Γ *ᵥ w) := hE
-  have hS : (n : ℝ) / 2 * (a ^ 2 + w ⬝ᵥ Γ *ᵥ w)
-      ≤ ∑ i, (a + ∑ j, w j * zrow m σ D i j) ^ 2 := by
-    have := mul_le_mul_of_nonneg_left hmul hnpos.le
-    rw [mul_inv_cancel_left₀ hnpos.ne'] at this
-    linarith
   have hwq : cψ / n * (w ⬝ᵥ w) ≤ w ⬝ᵥ Γ *ᵥ w := hA
-  have ha2 : 0 ≤ a ^ 2 := sq_nonneg a
   have h5 : (n : ℝ) / 2 * (cψ / n * (w ⬝ᵥ w)) = cψ / 2 * (w ⬝ᵥ w) := by field_simp
   have h6 : cψ / 2 * (w ⬝ᵥ w) ≤ (n : ℝ) / 2 * (w ⬝ᵥ Γ *ᵥ w) := by
     rw [← h5]; exact mul_le_mul_of_nonneg_left hwq (by positivity)
   have h7 : cψ / 2 * ((1 / 2) * (u ⬝ᵥ u)) ≤ cψ / 2 * (ũ ⬝ᵥ ũ) :=
     mul_le_mul_of_nonneg_left hratio (by positivity)
   rw [hww] at h6
-  nlinarith [h6, h7, hS, ha2, hnpos]
+  nlinarith [h6, h7, hQ, hnpos]
 
 /-- **B2(a), the Gram floor**: `gram_floor_one` for every `T` with `1 ≤ |T| ≤ q`. -/
 theorem gram_floor (m σ : Fin p → ℝ) (Γ : Matrix (Fin p) (Fin p) ℝ) (q : ℕ) (D : Data n p)
