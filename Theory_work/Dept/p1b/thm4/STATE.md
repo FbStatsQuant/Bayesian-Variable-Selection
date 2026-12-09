@@ -54,3 +54,16 @@ Commit rule: zero-Lean changes land after the manager's OK. Lean-impacting chang
   - 182 pp; 0 errors, 0 undefined refs/cites, 0 multiply-defined labels;
   - §A.6 (`app:thm4`, A.7) runs pp.128–148, about 20 pp; Part 1 and Part 2 start at p.136, Part 3 at p.139, Part 4 at p.140, Part 5 at p.141, random calibration at p.145, guarded delivery at p.146, worst case at p.147, and `app:thm5` at p.148;
   - the full build takes about 12 min on this machine.
+- OWNER ORDER (staffing, via the Theory manager):
+  - the Fable lead is a PLANNER: it plans, decomposes, assigns, reviews and integrates, and does not write the bulk text;
+  - execution goes to workers:
+    - Opus 5.5 for hard rewrites;
+    - Sonnet 5.5 for bulk work and tables;
+    - Haiku 5.5 for chores;
+    - Astra until 06:34 CT;
+  - workers run on CP or CT;
+  - the manager or the lead may spawn;
+  - waves of a few at a time;
+  - one owned unit (a file region or a step) per worker;
+  - gating reads stay with a non-author Fable or Astra.
+  - Write phase: the A6 work is split into disjoint line-range units, each owned by one worker and spliced by the manager.
