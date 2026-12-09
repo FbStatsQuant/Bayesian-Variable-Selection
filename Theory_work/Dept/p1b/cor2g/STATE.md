@@ -20,6 +20,8 @@ NEVER `git commit -a` in this shared checkout: commit pod notes with `git commit
 tex/bib only at commit 1 / commit 2, LF line endings (writers' files come back CRLF: normalise before committing).
 
 ## Phase
+**DELIVERED (paper side) — `DELIVERY.md`.** Commits: 1 = b38933d3+dec0a492, 2 = d4a8c039, 3 = 133f4bb1+877ee3ee. Lean side with the Lean P1B-COR2G pod.
+
 1. Reduction plan: `PLAN.md` APPROVED by the Theory manager. Package R1+R2+R3+P1–P6, about −4.7 pp (22.3 → ~17.6); fallback zero-Lean subset −2.0 pp; options O1–O6 not done.
 
 ## Agents
@@ -97,3 +99,4 @@ tex/bib only at commit 1 / commit 2, LF line endings (writers' files come back C
   d4a8c039: no statement/labelled display changed except intermediate lines of (A4.1) moved to prose (final bound,
   label, tag kept). Big scout cuts skipped because they would change statements the Lean note / Part II Lean cite.
   Review A-RC3 launched. Interface freeze (v5) sent to the Theory manager for relay.
+- Commit-3 review fixes = 877ee3ee. STEP_MAP.md (Sonnet CT). DELIVERY.md written and sent. Final: 187 pp, §A.5 ≈19.1 pp (−3.2), 1,133 lines.
