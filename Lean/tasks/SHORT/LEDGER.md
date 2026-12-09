@@ -1,0 +1,36 @@
+# SHORT length ledger, Thm 1 / Thm 2 (lead's record for the final verifier)
+
+Measured with `python Lean/scripts/lean_length.py --compare lean-thm2-original` (import-closure metric; definitions in
+`BASELINE.md`). Code lines = comments and blanks removed.
+
+## Before (854013f3 = both short branches at start = `lean-thm2-original` Lean)
+
+| theorem (union of its mains' closures) | modules | lines | code lines |
+|---|---:|---:|---:|
+| Thm 1 (+ Cor 2(i)), 4 mains | 65 | 17694 | 14298 |
+| Thm 2 (+ Cor 1), 2 mains | 75 | 20122 | 16104 |
+| all six mains | 90 | 23986 | 19393 |
+| whole library | 94 | 24360 | 19657 |
+
+## After (filled per merge)
+
+| step | branch @ SHA | Thm 1 code | Thm 2 code | all six | NOTS check |
+|---|---|---:|---:|---:|---|
+| (pending) | | | | | |
+
+Removed / merged / moved declarations with usage evidence: `Lean/tasks/SHORT/cleanup/{C1,C2,C3}.md`.
+
+## Accepted differences between the paper and the Lean (not defects; statements are existential)
+
+The signed statements of the six mains are existential in their constants (`∃ C …`, `∃ n0 …`). The Lean proves them
+with its own numerical witnesses, which need not equal the paper's. Recorded so the verifier does not flag them
+(manager's instruction, 2026-12-08):
+
+| constant | paper tex | working proof X.md | Lean | where in Lean |
+|---|---|---|---|---|
+| C_X (core constant) | 10,344 | 12,672 | `LX.Par.C = max (4·(2·C_d + 4 + C_P + Λ)) C_v` with C_d = 34, C_P = C_A′·C_d + 4, Λ = max{32 C_x, 8 C_P, 8B, 48/log 2}, C_v = 2(C_β + 6) (parameter-dependent, X.md l.39) | `SmcBvs/Dist/LemmaX/Constants.lean:116` (via `lemmaX`, `SmcBvs/Dist/LemmaX.lean:235`) |
+| C_T (transfer constant) | 4[34(A+7)+8] | — | 4(34(A+9)+2) | `SmcBvs/Dist/Dist1.lean:94` |
+| C_⋆ and the other numeric witnesses (onsets n₀, M₀, …) | as in the tex | as in X.md | Lean's own (e.g. `C_⋆² = C_X² + C_X/2 + 1 + C_T`, `Dist1.lean:96`) | `Dist/LemmaX/Constants.lean`, `ThmD/Numeric.lean` |
+
+Each witness is admissible because the statement only asserts existence; the proof structure (which lemma plays which
+role) is what the same-proof rule fixes, not the witness values.
