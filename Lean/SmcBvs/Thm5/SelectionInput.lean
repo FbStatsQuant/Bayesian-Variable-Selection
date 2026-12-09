@@ -72,9 +72,8 @@ theorem half_le_lossExact_of_exceptional (tr : TruthSeq) (n : ℕ) {D : Data n (
     (hx : Exceptional D) : 1 / 2 ≤ lossExact tr n D := by
   rw [lossExact_of_exceptional tr n hx]; norm_num
 
-/-- If `Π(S₀ ∣ D)` is not above `1/2` (in particular if `D` is excluded, whatever `postModel` then is — no, see
-`half_le_lossExact_of_not_lt` for the exact statement) then the loss is at least `1/2`. Here: no exclusion
-hypothesis is needed, because the loss is `1` on excluded data. -/
+/-- If `Π(S₀ ∣ D)` is not above `1/2` then the loss is at least `1/2`. No exclusion hypothesis is needed: the loss is
+`1` on excluded data, and otherwise it is `1 - Π(S₀ ∣ D) ≥ 1/2`. -/
 theorem half_le_lossExact_of_not_lt (tr : TruthSeq) (n : ℕ) {D : Data n (tr.p n)}
     (h : ¬ (1 / 2 < postModel D (tr.S0 n))) : 1 / 2 ≤ lossExact tr n D := by
   by_cases hx : Exceptional D
@@ -193,8 +192,8 @@ theorem setLIntegral_ofReal_min_one_le {Ω : Type*} [MeasurableSpace Ω] {μ : M
         lintegral_mono hpt
     _ = ENNReal.ofReal ε * μ L + μ (L ∩ {ω | ε < X ω}) := by
         rw [lintegral_add_right _ (measurable_const.indicator hS), setLIntegral_const,
-          lintegral_indicator hS, setLIntegral_const, Measure.restrict_apply hS, Set.inter_comm]
-        simp
+          lintegral_indicator hS, setLIntegral_const, Measure.restrict_apply hS]
+        simp [Set.inter_comm]
 
 /-- Capped bound with a scale: for `c ≥ 0`, measurable `δ`, measurable `L` and a probability measure,
 `∫_L min{1, c δ} ≤ ofReal (c ε) + μ(L ∩ {δ > ε})`. -/
@@ -203,14 +202,16 @@ theorem setLIntegral_cap_le {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} 
     ∫⁻ ω in L, ENNReal.ofReal (min 1 (c * δ ω)) ∂μ ≤
       ENNReal.ofReal (c * ε) + μ (L ∩ {ω | ε < δ ω}) := by
   refine (setLIntegral_ofReal_min_one_le hL (hδ.const_mul c) (c * ε)).trans ?_
-  gcongr
+  refine add_le_add ?_ (measure_mono ?_)
   · calc ENNReal.ofReal (c * ε) * μ L ≤ ENNReal.ofReal (c * ε) * 1 :=
         mul_le_mul_left' prob_le_one _
       _ = ENNReal.ofReal (c * ε) := mul_one _
   · intro ω hω
-    simp only [Set.mem_setOf_eq] at hω ⊢
-    by_contra h
-    exact absurd hω (not_lt.2 (mul_le_mul_of_nonneg_left (not_lt.1 h) hc))
+    refine ⟨hω.1, ?_⟩
+    have h := hω.2
+    simp only [Set.mem_setOf_eq] at h ⊢
+    by_contra hcon
+    exact absurd h (not_lt.2 (mul_le_mul_of_nonneg_left (not_lt.1 hcon) hc))
 
 /-- **(E7), capped integration.** If `Ps n (Ln n ∩ {δ n > ε}) → 0` for every `ε > 0` (`δ n` measurable, `Ln n`
 measurable, `Ps n` probability measures) then, for every constant `c ≥ 0`,
