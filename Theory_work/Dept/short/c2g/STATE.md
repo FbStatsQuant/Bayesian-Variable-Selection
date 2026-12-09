@@ -20,6 +20,24 @@ Orchestrator: Fable 5.2 (Claude Third), thread `short-c2g-lead-1208`. Manager th
   is approved tonight only on a full dossier and only if both consultants agree; otherwise it waits for the
   morning. Standing rules hold. Blockers: report at once, do not idle; work around or escalate.
 
+- **Fable fallback (owner rule via the manager, overnight; FABLES ONLY).** A Fable on Claude Third that hits its
+  usage limit moves to Claude Work (`claudeAgent`, claude-fable-5-2, high), then to Claude Personal
+  (`claude-personal`, claude-fable-5-2, high). Switch: wait until the thread is idle, `t3_thread_configure`, resume
+  from its notes and branch; if it cannot be switched, launch a replacement on the next account with a handoff
+  from its files and cancel the dead one. The orchestrator switches its own Fables; the manager switches the
+  orchestrator. Non-Fable Claude agents that hit a limit: tell the manager. Log every switch here (thread id,
+  from → to, time) and send the manager one line each.
+
+## Cold-resume notes (for a replacement orchestrator)
+1. Read `../C2G_BRIEF.md`, then this file, then `PATH_GRAPH.md` (graph, tiers, audit items O1-O15, TODO closures).
+2. Wave-1 reports land in `w1/` (one file per task in the table below); integrate them into `CP_A.md` (contents:
+   brief §6) and send CP-A to the manager by `t3_thread_send`, mode queue. No bulk writing before HQ signs CP-A.
+3. Task ids of the wave-1 children are in the T3 task list of thread `short-c2g-lead-1208`; the W1-A Fable thread
+   is `thread:delegated-task:command%3Amcp%3A5d21979b-85ef-453c-8b92-2a0154d79d92%3Adelegate-task%3Adee03967-f8ed-4118-a76d-d52d855a7b3f`.
+
+## Switch log
+(none)
+
 ## Phase
 **Phase A (toward CP-A).** Started 2026-12-08.
 
