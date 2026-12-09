@@ -1613,3 +1613,5 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - Thm 5 + Cor 4 starts now at the statement stage, on Thm 4's frozen statement 8b11d70b;
   - final checks run in parallel.
 - **Cor 3 Lean CP1** (lean/cor3 @ 070efaa8b; 5 mains; deviations D-C3-1 to D-C3-10) is with the two HQ consultants (Fable CP, Astra) for a fidelity review.
+- **BQTF HQ agreed (17:15 CST; the owner confirmed it to them directly; recorded by BQTF under P11).** SMC Lean uses NOTS as needed until about 08:00 CST on 12-10, then gives NOTS back. BQTF has no submission planned tonight.
+  - **HQ's obligation:** when the Lean work is done, or at 08:00, send BQTF HQ a short note that NOTS is free, giving the time and the jobs still running. Lean sends HQ the job list at 07:00 CST.
