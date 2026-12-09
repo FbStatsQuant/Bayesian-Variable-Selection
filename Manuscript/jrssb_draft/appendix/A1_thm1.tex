@@ -1,6 +1,7 @@
 % A1_thm1.tex -- Section A.2: the proof of Theorem 1 and Corollary 2(i), with the lemmas that only Theorem 1 uses
-% (fixed-design lemma; transfer lemma and contraction bound). Assembled in D5 (structure of port/port_t1.py)
+% (fixed-design lemma; contraction bound). Assembled in D5 (structure of port/port_t1.py)
 % from the units T1_thm1 (opening, conventions; constants to the end), T1_core, T1_contraction (a820422c);
+% option O1a: T1_contraction and the O1a passages of T1_thm1 from tex_wp/O1a (a6112f36);
 % citations by port/d5_cites.py. The bridge paragraph
 % (unit T1_bridge, table T1s:tab-bridge) was removed in D5: the appendix has one notation (Section A.1.2).
 
@@ -29,9 +30,10 @@ event (Lemma~\ref{lem:B-des}) supplies its conditions, and one union bound gives
   \item \emph{The two supports.} $s_0=\abs{\supp\bstar}$ is the population size; it is the centre of the size clause of
     the theorem and of display~\eqref{eq:B-contract}. The size $s_0^{\rm ret}\le s_0\le s$ of the true model on the
     retained columns enters only the proof of Proposition~\ref{prop:B-contract}.
-  \item \emph{Events.} $G_t$, $\mathcal T_{1,t}$, $\mathcal I_t$, $\mathcal H_t$ are the four events of
-    Proposition~\ref{prop:B-contract} at the level $t$, in its order; $\mathcal N:=\{y^{\mathrm r}\text{ is constant}\}$;
-    $\mathcal E^+:=\mathcal E^+_{\rm des}(q_n(M))$, with the window $q_n(M)=\min\{p,\lceil C_qM\log n\rceil\}$.
+  \item \emph{Events.} $G_t$, $\mathcal E_{\rm des}(q_n(M))$, $\mathcal I_t$, $\mathcal H_t$ are the four events of
+    Proposition~\ref{prop:B-contract} at the level $t$ and $q=q_n(M)$, in its order; $\mathcal N:=\{y^{\mathrm r}\text{ is constant}\}$;
+    $\mathcal E^+:=\mathcal E^+_{\rm des}(q_n(M))=\mathcal E_{\rm des}(q_n(M))\cap\mathcal E_0$, with the window
+    $q_n(M)=\min\{p,\lceil C_qM\log n\rceil\}$.
 \end{itemize}
 
 \subsubsection{The fixed-design lemma}\label{T1s:sec-core}
@@ -333,54 +335,13 @@ $\P_e\{(\mathcal Z_t\cap\mathcal L_1\cap\mathcal L_2)^c\}\le\P_e(\mathcal Z_t^c)
 \le6e^{-t}\le2e^{-t/2}$.
 \end{proof}
 
-\subsubsection{From the sample to the population, and the contraction bound}\label{T1s:sec-contract}
-
-\begin{lemma}[From the sample to the population]\label{lem:B-aux-transfer}
-Let $x_1,\dots,x_n$ be i.i.d.\ with an arbitrary law $\Px$ on $\R^p$, $p\ge1$. Let $1\le d\le p$ be an integer,
-$\delta\in(0,1)$, and
-\[
-  \eta_n^2(d,\delta):=\frac4n\Big\{d\log p+2(d+1)\log(2n+1)+\log\frac4\delta\Big\}.
-\]
-There is an event $\mathcal E^{\rm tr}(d,\delta)$, a function of $x_1,\dots,x_n$ only, with probability at least
-$1-\delta$, on which, for all $a\in\R$, all $u\in\R^p$ with $\abs{\supp u}\le d$ and all $c>0$,
-\[
-  \E_x\min\Big\{1,\frac{(a+u^\top x)^2}c\Big\}\le\frac2n\sum_{i=1}^n\min\Big\{1,\frac{(a+u^\top x_i)^2}c\Big\}+\eta_n^2(d,\delta),
-\]
-where $\E_x$ integrates $x\sim\Px$ with the sample fixed.
-\end{lemma}
-
-\begin{proof}
-Let $\mathcal W$ be the class of the sets $W_{a,u,r}:=\{x\in\R^p:\abs{a+u^\top x}>r\}$ with $a\in\R$,
-$\abs{\supp u}\le d$ and $r\ge0$, and $\mathcal W_0$ its countable subclass with rational $a$, $u$, $r$. Write
-$\Px(W)$ for the probability of $W$ and $\hat\Px(W):=n^{-1}\sum_i\ind{x_i\in W}$ for its sample frequency.
-
-\emph{Number of traces.} For a fixed $T\subseteq\set p$ with $\abs T=d$, the functions $x\mapsto a+u^\top x$ with
-$\supp u\subseteq T$ form a vector space of dimension at most $d+1$. So the sets $\{a+u^\top x\ge0\}$ form a class of
-Vapnik--Chervonenkis dimension at most $d+1$, which by Sauer's lemma \citep{Sauer1972} has at most $(N+1)^{d+1}$ distinct
-traces on any $N$ points \citep[Section~3]{BoucheronBousquetLugosi2005}; so has the class of the complements
-$\{a+u^\top x>0\}$. Since $W_{a,u,r}=\{a-r+u^\top x>0\}\cup\{-a-r-u^\top x>0\}$ and every $u$ with $\abs{\supp u}\le d$
-is supported in one of the $\binom pd\le p^d$ sets $T$, $\mathcal W$ has at most $p^d(N+1)^{2(d+1)}$ traces on $N$ points.
-
-\emph{Relative deviations.} By the relative deviation inequality of Vapnik and Chervonenkis in the form of
-\citet{AnthonyShaweTaylor1993} \citep[see][Theorem~5.1]{BoucheronBousquetLugosi2005}, applied to $\mathcal W_0$ with
-$N=2n$, there is an event $\mathcal E^{\rm tr}(d,\delta)$ of probability at least $1-\delta$ on which
-$\Px(W)-\hat\Px(W)\le\eta_n(d,\delta)\sqrt{\Px(W)}$ for every $W\in\mathcal W_0$. With
-$\eta\sqrt{\Px(W)}\le\frac12\Px(W)+\frac12\eta^2$ this gives $\Px(W)\le2\hat\Px(W)+\eta_n^2(d,\delta)$ for $W\in\mathcal W_0$.
-
-\emph{All real parameters.} Fix the sample in $\mathcal E^{\rm tr}(d,\delta)$ and $W=W_{a,u,r}\in\mathcal W$. Choose
-rational $(a_k,u_k)\to(a,u)$ with $\supp u_k\subseteq\supp u$, put $\epsilon_k:=\abs{a_k-a}+\norm{u_k-u}\max_i\norm{x_i}$,
-choose rational $r_k\in[r+\epsilon_k,r+\epsilon_k+1/k]$, and let $W_k:=W_{a_k,u_k,r_k}\in\mathcal W_0$. If
-$x_i\in W_k$, then $\abs{a+u^\top x_i}>r_k-\epsilon_k\ge r$; so $\hat\Px(W_k)\le\hat\Px(W)$. If $x\in W$, then
-$x\in W_k$ for all large $k$, since $\abs{a_k+u_k^\top x}\to\abs{a+u^\top x}>r$ and $r_k\to r$; so
-$\Px(W)\le\liminf_k\Px(W_k)$ by Fatou's lemma. Hence $\Px(W)\le2\hat\Px(W)+\eta_n^2(d,\delta)$ for every $W\in\mathcal W$.
-
-\emph{Integration.} For $g(x):=\min\{1,(a+u^\top x)^2/c\}$ and $0\le\rho<1$, $\{g>\rho\}=W_{a,u,\sqrt{c\rho}}$. Integrate the
-last inequality over $\rho\in[0,1)$: $\E_xg=\int_0^1\Px\{g>\rho\}\,d\rho$, and the same formula holds for the sample mean.
-\end{proof}
+\subsubsection{The contraction bound}\label{T1s:sec-contract}
 
 \paragraph{Posterior contraction for a random design.} At a given $n$, let the rows $(x_i,\yr_i)$ be i.i.d., with
-$x_i\sim\Px$ an arbitrary law on $\R^p$, $\yr_i=\alpha^*+x_i^\top\bstar+\varepsilon_i$ and $\varepsilon_i\sim\Normal(0,1)$
-independent of the design (unit noise), $\sz=\abs{\supp\bstar}$ and $p\le n^A$, $A\ge1$. On $\{p_{\mathrm{ret}}\ge2\}$, with
+$x_i\sim\Px$ a law on $\R^p$ under which every $\Var(x_j)$ is positive and finite, $\yr_i=\alpha^*+x_i^\top\bstar+\varepsilon_i$
+and $\varepsilon_i\sim\Normal(0,1)$ independent of the design (unit noise), $\sz=\abs{\supp\bstar}$ and $p\le n^A$, $A\ge1$.
+The standardised rows $\zeta_i$ and the design event $\mathcal E_{\rm des}(q)=\mathcal E_1\cap\mathcal E_2(q)$, $q\ge1$, are those
+defined before Lemma~\ref{lem:B-des}. On $\{p_{\mathrm{ret}}\ge2\}$, with
 $R$ the set of retained columns, put $\theta^*:=(\hat s_j\beta^*_j)_{j\in R}$ and $\mu:=C\Xr\bstar$; a removed
 column is constant in the sample, so $\mu=X\theta^*$. Two support
 sizes enter: the population size $\sz$, and the retained size $s_0^{\rm ret}:=\abs{\supp\theta^*}=\abs{R\cap\supp\bstar}\le\sz$,
@@ -393,32 +354,36 @@ of the design.
 Fix constants $\mathsf B,\mathsf B'\ge0$ and $c_D>0$. Let $C_X$, $M_X$, $n_X$ be the constants of Lemma~\ref{lem:B-aux-core} at
 $\bar s=\sz$ and $(A,\mathsf B,\mathsf B',\min\{c_D,1\})$, and put $c_{\rm ct}:=\frac12$, $C'_{\rm ct}:=33$,
 $C_{\rm ct}:=(C_X^2+C_X/2+1+C_T)^{1/2}$ with $C_T:=4[34(A+7)+8]$, $M_{\rm ct}:=M_X$ and $n_{\rm ct}:=n_X$; they depend only on
-$(\sz,A,\mathsf B,\mathsf B',c_D)$. For every $n\ge n_{\rm ct}$, every law of this form at that $n$, and every real $t$ with
-$M_{\rm ct}\log n\le t\le\sqrt n$,
+$(\sz,A,\mathsf B,\mathsf B',c_D)$. Let $n\ge n_{\rm ct}$, take a law of this form at that $n$, a real $t$ with
+$M_{\rm ct}\log n\le t\le\sqrt n$, and an integer $q\ge1$ with $\min\{p,\sz+m_n(t)\}\le q$, where here $m_n(t)$
+is~\eqref{eq:B-mnt} formed from $(n,p,\sz)$, the full design. Put
+$G_t:=\{p_{\mathrm{ret}}\ge2\}\cap(\mathrm E;\mathsf B)\cap(\mathrm C;\mathsf B')\cap(\mathrm{ND};c_D,m_n(t))$, where (C),
+(ND) and this $m_n(t)$ are those of the retained design, as in the setting. Then
 \begin{equation}\label{eq:B-contract}
 \begin{split}
   &\Ps\Big[\Pi\big\{d_H(f,f^*)>C_{\rm ct}\sqrt{t/n}\ \text{ or }\ \abs S>\sz+C'_{\rm ct}t/\log n\ \big|\ D_n\big\}>e^{-c_{\rm ct}t}\Big]\\
-  &\qquad\le3e^{-c_{\rm ct}t}+\Ps\big(\{p_{\mathrm{ret}}\ge2\}^c\cup(\mathrm E;\mathsf B)^c\cup(\mathrm C;\mathsf B')^c\cup(\mathrm{ND};c_D,m_n(t))^c\big).
+  &\qquad\le3e^{-c_{\rm ct}t}+\Ps\big\{G_t^c\cup\mathcal E_{\rm des}(q)^c\big\}.
 \end{split}
 \end{equation}
 The bound comes through a good event made of four events:
 \begin{itemize}
-  \item $G_t:=\{p_{\mathrm{ret}}\ge2\}\cap(\mathrm E;\mathsf B)\cap(\mathrm C;\mathsf B')\cap(\mathrm{ND};c_D,m_n(t))$;
-  \item an event $\mathcal T_{1,t}$ that depends on the design only, with $\Ps\{(\mathcal T_{1,t})^c\}\le e^{-t}$;
+  \item $G_t$;
+  \item the design event $\mathcal E_{\rm des}(q)$, which depends on the design only;
   \item $\mathcal I_t:=\{\bar\varepsilon^2\le2t/n\}$, with $\Ps\{(\mathcal I_t)^c\}\le2e^{-t}$, where
     $\bar\varepsilon=n^{-1}\sum_i\varepsilon_i$;
   \item an event $\mathcal H_t$ with $\Ps\{G_t\cap(\mathcal H_t)^c\}\le2e^{-t/2}$.
 \end{itemize}
-On $G_t\cap\mathcal T_{1,t}\cap\mathcal I_t\cap\mathcal H_t$, whenever the posterior is
+On $G_t\cap\mathcal E_{\rm des}(q)\cap\mathcal I_t\cap\mathcal H_t$, whenever the posterior is
 defined, it gives the set in the display mass at most $e^{-t/2}$. On the range of $t$, $t\ge16$.
 \end{proposition}
 
 \begin{proof}
-\emph{Constants and events.} Replacing $c_D$ by $\min\{c_D,1\}$ only weakens (ND; $c_D,m$). Let $n$ and $t$ be as in the
-statement (so $t\ge M_X\log n\ge16$). Put $j_t:=\lceil32t/\log n\rceil$, $d_{\rm tr}:=\min\{p,2\sz+j_t\}$ and
-$\mathcal T_{1,t}:=\mathcal E^{\rm tr}(d_{\rm tr},e^{-t})$. By Lemma~\ref{lem:B-aux-transfer}, $\mathcal T_{1,t}$ depends on
-the design only and $\Ps\{(\mathcal T_{1,t})^c\}\le e^{-t}$; since $\sqrt n\,\bar\varepsilon\sim\Normal(0,1)$,
-$\Ps\{(\mathcal I_t)^c\}\le2e^{-t}$.
+\emph{Constants and events.} Replacing $c_D$ by $\min\{c_D,1\}$ only weakens (ND; $c_D,m$). Let $n$, $t$ and $q$ be as in
+the statement (so $t\ge M_X\log n\ge16$). Put $j_t:=\lceil32t/\log n\rceil$. The event
+$\mathcal E_{\rm des}(q)$ is a Borel event of the design: $\mathcal E_1$ is a finite set of closed conditions on the
+$\hat s_j^2$, and $\mathcal E_2(q)$ is a finite intersection of closed conditions on the sample (proof of
+Lemma~\ref{A2:isometry}). Since
+$\sqrt n\,\bar\varepsilon\sim\Normal(0,1)$, $\Ps\{(\mathcal I_t)^c\}\le2e^{-t}$.
 
 \emph{The fixed design given the design.} On $G_t$ the standardised matrix $X$ of the retained columns
 and $\theta^*$ form a fixed design with $2\le p_{\mathrm{ret}}\le p\le n^A$ columns, whose true model $\supp\theta^*$ has
@@ -444,35 +409,49 @@ $\varepsilon$ is independent of $\Xr$, Fubini's theorem and Lemma~\ref{lem:B-aux
 $G_t$ give $\Ps\{G_t\cap(\mathcal H_t)^c\}\le2e^{-t/2}$.
 
 \emph{The pointwise bound.} On the good event
-$G_t\cap\mathcal T_{1,t}\cap\mathcal I_t\cap\mathcal H_t$ take a draw
+$G_t\cap\mathcal E_{\rm des}(q)\cap\mathcal I_t\cap\mathcal H_t$ take a draw
 $(S,\theta_S,v)\notin\mathcal U_t$, so $\abs S\le s_0^{\rm ret}+j_t$. Apply Lemma~\ref{lem:B-hell}(a) with $f^\dagger=f^*$, that
 is, $\mu^\dagger(x)=\alpha^*+x^\top\bstar$ and $\sigma_\dagger^2=1$: here $\Delta(x)=a+u^\top x$ with $a:=\hat\alpha-\alpha^*$ and
-$u:=\beta(\theta)-\bstar$. The vector $u$ is supported in
-$S\cup\supp\bstar$, so $\abs{\supp u}\le\min\{p,\abs S+\sz\}\le\min\{p,s_0^{\rm ret}+j_t+\sz\}\le d_{\rm tr}$. By
-Lemma~\ref{lem:B-hell}(a), Lemma~\ref{lem:B-aux-transfer} with $c=4$ on $\mathcal T_{1,t}$, $\min\{1,z\}\le z$ and
-Lemma~\ref{lem:B-hell}(b),
+$u:=\beta(\theta)-\bstar$, and $d_H^2(f,f^*)\le(v-1)^2+\E_x\min\{1,\Delta(x)^2/4\}$. On $\mathcal E_1\supseteq\mathcal E_{\rm des}(q)$ every column is
+retained, because $\hat s_j^2\ge\Var(x_j)/2>0$ for every $j$; so $p_{\mathrm{ret}}=p$, $s_0^{\rm ret}=\sz$, and the cutoff $m_n(t)$ is that of the full
+design. As $S\in\Om$, $\abs S\le K$; and $32/\log n\le3/\log2$ because $\log n\ge8$, so $\sz+j_t$ is at most the second
+term of the minimum in~\eqref{eq:B-mnt}. Hence $\abs S\le m_n(t)$ (the first assertion of~(2c) in the proof of
+Lemma~\ref{lem:B-aux-core}, which uses no noise event). The vector $u$ is supported in $S\cup\supp\bstar$, so
+$\abs{\supp u}\le\min\{p,\sz+\abs S\}\le\min\{p,\sz+m_n(t)\}\le q$. Put $a':=a+u^\top\E x$ and $w_j:=u_j\sd(x_j)$; then
+$\Delta(x)=a'+w^\top\zeta$ with $\supp w=\supp u$. The variances are positive and finite, so $\E\zeta=0$ and
+$\E_x\Delta(x)^2=a'^2+\Var(w^\top\zeta)$, which on $\mathcal E_2(q)$ is at most
+$\frac2n\sum_i(a'+w^\top\zeta_i)^2=\frac2n\sum_i\Delta(x_i)^2$. With $\min\{1,z\}\le z$ and Lemma~\ref{lem:B-hell}(b),
 \[
-  d_H^2(f,f^*)\le(v-1)^2+\E_x\min\Big\{1,\frac{\Delta(x)^2}4\Big\}
-  \le(v-1)^2+\frac{\bar\varepsilon^2}2+\frac{\norm{X_S\theta_S-\mu}^2}{2n}+\eta_n^2(d_{\rm tr},e^{-t}).
+  \E_x\min\Big\{1,\frac{\Delta(x)^2}4\Big\}\le\frac{\E_x\Delta(x)^2}4\le\frac1{2n}\sum_{i=1}^n\Delta(x_i)^2
+  =\frac{\bar\varepsilon^2}2+\frac{\norm{X_S\theta_S-\mu}^2}{2n}.
 \]
-Since $d_{\rm tr}\log n\le(2\sz+1)\log n+32t\le34t$, $\log p\le A\log n$, $\log(2n+1)\le2\log n$, $4\log n\le t$ and
-$\log4\le t$,
-\[
-  \eta_n^2(d_{\rm tr},e^{-t})\le\frac4n\big\{(A+4)\,d_{\rm tr}\log n+4\log n+2t\big\}\le\frac{C_T\,t}n.
-\]
+Hence $d_H^2(f,f^*)\le(v-1)^2+\bar\varepsilon^2/2+\norm{X_S\theta_S-\mu}^2/(2n)$.
 
 \emph{The bound on the good event.} For such a draw, $\abs S\le s_0^{\rm ret}+j_t\le\sz+33t/\log n$, because $s_0^{\rm ret}\le\sz$ and
 $j_t\le32t/\log n+1\le33t/\log n$ as $t/\log n\ge1$. Also $(v-1)^2\le C_X^2t/n$ and $\norm{X_S\theta_S-\mu}^2\le C_Xt$,
-and $\bar\varepsilon^2\le2t/n$; so the pointwise bound gives $d_H^2(f,f^*)\le(C_X^2+1+C_X/2+C_T)\,t/n=C_{\rm ct}^2t/n$. Hence,
+and $\bar\varepsilon^2\le2t/n$; so the pointwise bound gives $d_H^2(f,f^*)\le(C_X^2+1+C_X/2)\,t/n\le C_{\rm ct}^2t/n$, as
+$C_T\ge0$. Hence,
 as $C'_{\rm ct}=33$, the set in~\eqref{eq:B-contract} is contained in $\mathcal U_t$ and has posterior mass at most $e^{-t/2}$
 on the good event. Here the posterior of $(S,\beta,\sigma^2)$ and the fitted density~\eqref{eq:th-dens} are the images of
 the draw under the bijection of Lemma~\ref{lem:B-scale}(f).
 
 \emph{The probability bound.} The event in~\eqref{eq:B-contract} is contained in
-$(G_t)^c\cup(\mathcal T_{1,t})^c\cup(\mathcal I_t)^c\cup\{G_t\cap(\mathcal H_t)^c\}$,
-of probability at most $\Ps\{(G_t)^c\}+3e^{-t}+2e^{-t/2}\le\Ps\{(G_t)^c\}+3e^{-t/2}$, because
-$3e^{-t}\le e^{-t/2}$ for $t\ge16$.
+$G_t^c\cup\mathcal E_{\rm des}(q)^c\cup(\mathcal I_t)^c\cup\{G_t\cap(\mathcal H_t)^c\}$,
+of probability at most $\Ps\{G_t^c\cup\mathcal E_{\rm des}(q)^c\}+2e^{-t}+2e^{-t/2}\le\Ps\{G_t^c\cup\mathcal E_{\rm des}(q)^c\}+3e^{-t/2}$,
+because $2e^{-t}\le e^{-t/2}$ for $t\ge16$.
 \end{proof}
+
+\begin{remarkA}[The second-moment inequality]\label{T1s:rem-sm}
+The proof uses $\mathcal E_2(q)$ only through $\E_x(a+u^\top x)^2\le\frac2n\sum_i(a+u^\top x_i)^2$, for the pairs
+$a=\hat\alpha-\alpha^*$, $u=\beta(\theta)-\bstar$ of a draw outside $\mathcal U_t$; $\mathcal E_2(q)$ gives it when
+$\abs{\supp u}\le q$, by the centring $a'=a+u^\top\E x$, $w_j=u_j\sd(x_j)$ of the pointwise bound. On $\mathcal E_1$ such a draw
+has $\abs S\le\min\{m_n(t),\sz+j_t\}$, so $\abs{\supp u}\le\min\{p,\sz+\abs S\}\le\min\{p,\sz+m_n(t),2\sz+j_t\}$. Thus
+the window $\min\{p,\sz+m_n(t)\}$ of the proposition covers every support used here. The same proof holds if, for some
+$s\ge\sz$, the inequality is assumed directly, on a set of designs that replaces $\mathcal E_2(q)$, for supports of size
+at most $2s+j_t$, $j_t=\lceil32t/\log n\rceil$: this also covers every support used. Finite second moments of the coordinates make the
+population integral finite; positive variances enter only in deducing the inequality from $\mathcal E_2(q)$ and retention
+from $\mathcal E_1$.
+\end{remarkA}
 
 \subsubsection{Constants and what they depend on}\label{A1:sec:const}
 
@@ -534,13 +513,15 @@ noise and A2--A6 with the same constants and onsets, and the event $\mathcal E_0
 
 \medskip\noindent\textbf{Step 2 (the level).} $t\ge M_{0\star}\log n$, because $M\ge M_0\ge C_\star^2M_{0\star}$; so $t\ge16$.
 $t\le M\log n\le\sqrt n$, because $C_\star\ge1$ and by Step~0. And $n\ge n_0^{\rm A}\ge n_{0\star}$. By
-A1--A3 the unit-noise law is of the form of Proposition~\ref{prop:B-contract} (i.i.d.\ rows, normal noise independent of
-the design, $p\le n^A$), with $s_0\le s$. So the proposition applies at $(n,t)$ with the constants of
-Section~\ref{A1:sec:const}.
+A1--A3 and the first sentence of A4 the unit-noise law is of the form of Proposition~\ref{prop:B-contract} (i.i.d.\ rows,
+every predictor with positive finite variance, normal noise independent of the design, $p\le n^A$), with $s_0\le s$.
+Since $t\le M\log n$ and $M\ge1$, A2 and Lemma~\ref{lem:B-des}(g) give
+$s_0+m_n(t)\le s+m_n(M\log n)\le\lceil C_qM\log n\rceil$, so $\min\{p,s_0+m_n(t)\}\le q_n(M)$. So the proposition applies
+at $(n,t)$ and $q=q_n(M)$ with the constants of Section~\ref{A1:sec:const}.
 
 \medskip\noindent\textbf{Step 3 (the event).} By~\eqref{A1:eq:arith}, $B_n$ is the set of display~\eqref{eq:B-contract} at these
-constants, with both clauses and with the same centre $s_0$; a design that has lost columns is dealt with inside the proposition
-($\abs S>s_0+x$ implies $\abs S>s_0^{\rm ret}+x$).
+constants, with both clauses and with the same centre $s_0$. Any design that loses a column belongs to
+$\mathcal E_1^c\subseteq\mathcal E_{\rm des}(q_n(M))^c$ and is covered by the remainder.
 
 \medskip\noindent\textbf{Step 4 (design event).} Lemma~\ref{lem:B-des} applies at this $n$ with $q=q_n(M)$: i.i.d.\ rows (A1);
 $2\le p\le n^A$ (A3); positive finite variances and the inequalities of A4 and A5 on sets of at most $q_n(M)$ predictors
@@ -554,8 +535,8 @@ for the unit-noise problem (Lemma~\ref{lem:B-des}(iv); A6, and A5 on $q_n(M)$ fo
 because $0\le t\le M\log n$ (Lemma~\ref{lem:B-des}(v)(W); A5 on $q_n(M)$). These are the four conditions of $G_t$. Hence
 $\mathcal E^+\subseteq G_t$.
 
-\medskip\noindent\textbf{Step 5 (collect).} Let $\mathcal G:=G_t\cap\mathcal T_{1,t}\cap\mathcal I_t\cap\mathcal H_t$ be the
-good event of Proposition~\ref{prop:B-contract} at this $(n,t)$. By the proposition, $\Ps(\mathcal T_{1,t}^c)\le e^{-t}$,
+\medskip\noindent\textbf{Step 5 (collect).} Let $\mathcal G:=G_t\cap\mathcal E_{\rm des}(q_n(M))\cap\mathcal I_t\cap\mathcal H_t$ be
+the good event of Proposition~\ref{prop:B-contract} at this $(n,t)$ and $q=q_n(M)$. By the proposition,
 $\Ps(\mathcal I_t^c)\le2e^{-t}$, $\Ps(G_t\cap\mathcal H_t^c)\le2e^{-t/2}$, and on $\mathcal G$, whenever the posterior is
 defined, $\Pi(B_n\mid D_n)\le e^{-t/2}$ (Step~3). Under A1,
 \begin{equation}\label{T1s:null}
@@ -569,13 +550,13 @@ the design, so Fubini's theorem gives~\eqref{T1s:null}.
 Take a data set in $(\mathcal G\cap\mathcal E^+)\setminus\mathcal N$. Its posterior is defined, because $\pret=p\ge2$ on
 $\mathcal E^+$ and the response is not constant off $\mathcal N$; and
 $\Pi(B_n\mid D_n)\le e^{-t/2}=n^{-2c_HM}\le n^{-c_HM}$ by~\eqref{A1:eq:arith}. So it is not in $\AoneF_n$. With $G_t^c\subseteq\mathcal E^{+c}$
-(Step~4), this gives
+(Step~4) and $\mathcal E_{\rm des}(q_n(M))^c\subseteq\mathcal E^{+c}$, this gives
 \begin{gather*}
   \AoneF_n\ \subseteq\ \mathcal G^c\cup\mathcal E^{+c}\cup\mathcal N
-  =\mathcal E^{+c}\cup\mathcal T_{1,t}^c\cup\mathcal I_t^c\cup(G_t\cap\mathcal H_t^c)\cup\mathcal N,\\
-  \Ps(\AoneF_n)\le\Ps(\mathcal E^{+c})+e^{-t}+2e^{-t}+2e^{-t/2}+0\le5n^Ae^{-c_2n/L^4}+3n^{-2c_HM},
+  =\mathcal E^{+c}\cup\mathcal I_t^c\cup(G_t\cap\mathcal H_t^c)\cup\mathcal N,\\
+  \Ps(\AoneF_n)\le\Ps(\mathcal E^{+c})+2e^{-t}+2e^{-t/2}+0\le5n^Ae^{-c_2n/L^4}+3n^{-2c_HM},
 \end{gather*}
-because $3e^{-t}\le e^{-t/2}$ for $t\ge16$. No independence between the events is used. A data
+because $2e^{-t}\le e^{-t/2}$ for $t\ge16$. No independence between the events is used. A data
 set with $\pret<p$ lies in $\mathcal E_1^c\subseteq\mathcal E^{+c}$ (on $\mathcal E_1$ every column has positive sample
 variance, so it is retained), whether or not its posterior
 is defined: the data sets with $2\le\pret<p$ are charged to the failure of the design event, which enters the bound
