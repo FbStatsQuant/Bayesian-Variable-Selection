@@ -29,12 +29,14 @@ Branch `theory/p1b-cor3` from main 8701b940. Charter: `Theory_work/Dept/p1b/BRIE
 | seat | provider / model | task id |
 |---|---|---|
 | Lead (Fable, planner) | claude-personal claude-fable-5-2 high | node:delegated-task:command%3Amcp%3Adc1d2547-e3db-4e71-bed3-b6951fba36c8%3Adelegate-task%3A98d01380-83b8-4924-ad87-3f886ae5df0a |
-| Astra scout | codex gpt-6.2-astra high | node:delegated-task:command%3Amcp%3Adc1d2547-e3db-4e71-bed3-b6951fba36c8%3Adelegate-task%3Ae4f5b725-b152-4a95-8ac2-4541233ffcb5 |
+| ~~Astra scout~~ (FAILED: Codex usage limit until 12-16) | codex gpt-6.2-astra high | node:delegated-task:command%3Amcp%3Adc1d2547-e3db-4e71-bed3-b6951fba36c8%3Adelegate-task%3Ae4f5b725-b152-4a95-8ac2-4541233ffcb5 |
+| Scout (relaunch) | claudeAgent_claude_third claude-opus-5-5 high | node:delegated-task:command%3Amcp%3Adc1d2547-e3db-4e71-bed3-b6951fba36c8%3Adelegate-task%3A5632147a-8713-476f-9df2-ea3e66362747 |
 
 ## Log
 - 2026-12-09: branch created from origin/main 8701b940; tools written and tested; pushed 5431a44b.
 - Wave 1 (planning): Fable lead -> `plan/FABLE_PLAN.md`; Astra independent scout -> `plan/ASTRA_SCOUT.md`. Baseline build running.
 - Baseline build at 8701b940: 182 pp; 0 errors, 0 undefined refs/cites, 0 multiply-defined. §A.5 (`app:cor3`) pp.114–128 (~14 pp): conv 114, norms 115, hell 116, post 118, Ia/Ib 119, IIa 120, IIb 121, rem 123 (N2/SH 125, N4/N5 127), app:thm4 128.
+- Astra scout failed (Codex usage limit until 2026-12-16). Relaunched on Opus CT -> `plan/SCOUT.md`. No Astra for this pod: gates = non-author Fable. Reported to the Theory manager.
 - Theory manager order: work runs around the clock; relaunch children at once on usage limits and report.
 
 ## Step status
@@ -45,4 +47,4 @@ Branch `theory/p1b-cor3` from main 8701b940. Charter: `Theory_work/Dept/p1b/BRIE
 5. Delivery: —
 
 ## Hard clocks
-- Astra stops about 06:34 CT 2026-12-10. Commit and push ALL Astra work in 06:10–06:25 CT. After that, gates = non-author Fable.
+- Codex/Astra unavailable since 2026-12-09 evening (limit until 12-16). Gates = non-author Fable.
