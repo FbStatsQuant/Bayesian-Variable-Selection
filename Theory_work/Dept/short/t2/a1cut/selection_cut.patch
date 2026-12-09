@@ -1,0 +1,1160 @@
+diff --git a/Lean/SmcBvs/ThmS/Proof.lean b/Lean/SmcBvs/ThmS/Proof.lean
+index 4e7a5030..a51c5eef 100644
+--- a/Lean/SmcBvs/ThmS/Proof.lean
++++ b/Lean/SmcBvs/ThmS/Proof.lean
+@@ -47,7 +47,7 @@ lemma exists_rate_index {CE ε : ℝ} (hCE : 0 < CE) (hε : 0 < ε) :
+ end PD
+ end TS
+ 
+-/-- **Theorem 2 (`thm:th-select`, selection consistency).** `THM2.md` §1.2, signed 2026-12-06. Fixed constants
++/-- **Theorem 2 (`thm:select`, selection consistency).** `THM2.md` §1.2, signed 2026-12-06. Fixed constants
+ `s, A ≥ 1, L ≥ 1, c_ψ > 0, κ̄ > 0, φ ∈ (0,1]` and `C_β > C_sel(s,A)`.
+ 
+ 1. **(a), `O_P` form, and (b), `O_P` form** ("Meaning of `O_P`"): for every `ε > 0` there are `K_ε`, `n'_ε` (chosen
+diff --git a/Lean/SmcBvs/ThmS/Statement.lean b/Lean/SmcBvs/ThmS/Statement.lean
+index ed1f05fd..6c3445d4 100644
+--- a/Lean/SmcBvs/ThmS/Statement.lean
++++ b/Lean/SmcBvs/ThmS/Statement.lean
+@@ -3,7 +3,7 @@ import SmcBvs.Design.B2
+ import SmcBvs.Posterior.Basic
+ 
+ /-!
+-# Theorem 2 (`thm:th-select`, selection consistency) and Corollary 1: the Lean statement (CP1)
++# Theorem 2 (`thm:select`, selection consistency) and Corollary 1: the Lean statement (CP1)
+ 
+ Signed text: `Theory_work/Dept/t2/THM2.md` §1–§2 (verbatim from `phase1/PROPOSAL_FINAL.md` §1.1–§1.4 and ledger
+ rows L-01 … L-07), signed by the owner 2026-12-06. Line-by-line map: `Lean/CP1_thm2.md`.
+diff --git a/Lean/scripts/check.sh b/Lean/scripts/check.sh
+index e036ae63..fdecb02f 100755
+--- a/Lean/scripts/check.sh
++++ b/Lean/scripts/check.sh
+@@ -18,7 +18,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ cd "$ROOT"
+ # Theorems whose axioms are audited: Thm 1 at the signed statement (size clause) and its n0(M) companion, the
+ # density-only forms kept by THM1_SIZE (THM1.md L-Δ3; the statements of tag lean-thm1-v1-presize), and Thm 2
+-# (`thm:th-select`) with Corollary 1 (THM2, CP1 signed at 6d60bb7c).
++# (`thm:select`) with Corollary 1 (THM2, CP1 signed at 6d60bb7c).
+ MAINS=("SmcBvs.thm_th_dist" "SmcBvs.thm_th_dist_window" "SmcBvs.thm_th_dist_density" "SmcBvs.thm_th_dist_window_density" "SmcBvs.thm_th_select" "SmcBvs.cor_fixed_effects")
+ ALLOWED="Classical.choice Quot.sound propext"
+ NCPU="$(nproc)"; MAXCPU=$(( NCPU < 8 ? NCPU - 1 : 7 ))
+diff --git a/Manuscript/jrssb_draft/appendix/A0_preliminaries.tex b/Manuscript/jrssb_draft/appendix/A0_preliminaries.tex
+index 5083f300..92bbaeab 100644
+--- a/Manuscript/jrssb_draft/appendix/A0_preliminaries.tex
++++ b/Manuscript/jrssb_draft/appendix/A0_preliminaries.tex
+@@ -19,17 +19,17 @@
+ \subsection{Notation, tools and auxiliary results}\label{app:prelim}
+ 
+ This subsection collects what the proofs of Section~\ref{sec:results} share. Section~\ref{sec:theory-setting} fixes the
+-setting and states, as Propositions~\ref{thm:th-dist}--\ref{cor:th-many}, the results on density consistency, on the
+-selection of the true model and on misspecification that the proofs of the results of Section~\ref{sec:results} cite;
++setting and states, as Propositions~\ref{thm:th-dist}--\ref{cor:th-many}, the results on density consistency and on
++misspecification that the proofs of the results of Section~\ref{sec:results} cite;
+ the proofs of these propositions are kept here. Section~\ref{sec:B-notation} lists the notation and the conventions that
+ all proofs share. Section~\ref{sec:B-tools} gives deterministic tools,
+-Section~\ref{sec:B-cited} states the results on which the proofs of Propositions~\ref{thm:th-dist}
+-and~\ref{thm:th-select} rest, and Section~\ref{sec:B-design} gives the lemmas on the random design.
+-Sections~\ref{sec:B-proof-D}, \ref{sec:B-proof-S} and~\ref{sec:B-proof-M} prove
+-Proposition~\ref{thm:th-dist}, Propositions~\ref{thm:th-select} and~\ref{cor:th-fixed}, and
++Section~\ref{sec:B-cited} states the results on which the proof of Proposition~\ref{thm:th-dist}
++rests, and Section~\ref{sec:B-design} gives the lemmas on the random design.
++Sections~\ref{sec:B-proof-D} and~\ref{sec:B-proof-M} prove
++Proposition~\ref{thm:th-dist}, and
+ Propositions~\ref{thm:th-mis} and~\ref{cor:th-many}. The proof of Proposition~\ref{thm:th-mis} uses only
+ Sections~\ref{sec:B-notation} and~\ref{sec:B-tools}; Proposition~\ref{cor:th-many} also uses
+-Propositions~\ref{thm:th-dist} and~\ref{thm:th-select}. Section~\ref{sec:B-proof-M} ends with the example behind the
++Proposition~\ref{thm:th-dist} and Theorem~\ref{thm:select}. Section~\ref{sec:B-proof-M} ends with the example behind the
+ sentence that follows Proposition~\ref{cor:th-many} (Lemma~\ref{lem:B-aux-below}).
+ Section~\ref{sec:B-cited-proofs} proves the results of Section~\ref{sec:B-cited},
+ using only Sections~\ref{sec:B-notation}--\ref{sec:B-cited} and auxiliary lemmas of its own.
+@@ -40,6 +40,5 @@ using only Sections~\ref{sec:B-notation}--\ref{sec:B-cited} and auxiliary lemmas
+ \input{appendix/A0d_cited}
+ \input{appendix/A0e_design}
+ \input{appendix/A0f_proof_D}
+-\input{appendix/A0g_proof_S}
+ \input{appendix/A0h_proof_M}
+ \input{appendix/A0i_cited_proofs}
+diff --git a/Manuscript/jrssb_draft/appendix/A0a_setting.tex b/Manuscript/jrssb_draft/appendix/A0a_setting.tex
+index b4588a89..a61846d4 100644
+--- a/Manuscript/jrssb_draft/appendix/A0a_setting.tex
++++ b/Manuscript/jrssb_draft/appendix/A0a_setting.tex
+@@ -6,8 +6,8 @@
+ 
+ \subsubsection{Setting and the auxiliary propositions}\label{sec:theory-setting}
+ 
+-The proofs of the results of Section~\ref{sec:results} use five auxiliary results on the exact posterior: the consistency
+-of the fitted density, the selection of the true model and its corollary for fixed effects, and two results under
++The proofs of the results of Section~\ref{sec:results} use three auxiliary results on the exact posterior: the consistency
++of the fitted density and two results under
+ misspecification, for a fixed set of candidates and for many candidates. They are stated as
+ Propositions~\ref{thm:th-dist}--\ref{cor:th-many} below, with their proofs in
+ Sections~\ref{sec:B-proof-D}--\ref{sec:B-proof-M}. This subsection fixes the setting and notation that they share.
+@@ -70,7 +70,7 @@ $n<N$, with $N$ arbitrary.
+ non-constant response. (The method also runs with a single retained column, Section~\ref{sec:model-data}; that case is
+ outside the results below.) Every probability statement counts the other data sets as failures.
+ 
+-\subsubsection{Density consistency and selection: auxiliary propositions}\label{sec:theory-density}
++\subsubsection{Density consistency: auxiliary proposition}\label{sec:theory-density}
+ 
+ \begin{proposition}[Consistency of the fitted density]\label{thm:th-dist}
+ Assume A1--A6. There are fixed constants $c_H>0$ and $M_0$, depending only on
+@@ -86,46 +86,6 @@ constants and the threshold of Assumptions~A4--A5 at the window $c=C_qM+1$, with
+ Remark~\ref{rem:th-thresholds}, and it also ensures $n\ge3$ and $\sqrt n/\log n\ge M$. The proof is in
+ Section~\ref{sec:B-proof-D}.
+ 
+-\subsubsection{Selection of the true model: auxiliary propositions}\label{sec:theory-selection}
+-
+-Let
+-\[
+-  j_0:=\lceil(2A+1)\sz\rceil+1 .
+-\]
+-Assumption~A7$'$ of Section~\ref{sec:asm} has two parts: (a), a floor $\lmin\{\Corr(x_{\Sz\cup J})\}\ge\varphi^2$,
+-for a fixed $\varphi\in(0,1]$, for every set $J$ of at most $j_0$ predictors outside $\Sz$; and (b), the beta-min
+-condition $\varphi\,\bbmin\ge C_\beta\sqrt{\log(p\sqrt n)/n}$ for a fixed constant $C_\beta$, which may hold only from
+-some index on; $n_\beta$ is the least integer such that~(b) holds at every $n\ge n_\beta$ ($n_\beta=1$ if it holds at
+-every $n$).
+-
+-\begin{remark}[A checkable form of the floor]\label{rem:th-floor}
+-Assumption~A7$'$(a) holds if $\lmin\{\Corr(x_T)\}\ge\varphi^2$ for every set $T$ of at most $(2A+2)s+2$
+-predictors, since $\sz+j_0\le(2A+2)s+2$. The anchored form is strictly weaker: it says nothing about how the null
+-predictors relate to one another beyond the window around $\Sz$. It still gives the floor on every set of at most
+-$j_0$ predictors, so it excludes duplicated columns.
+-\end{remark}
+-
+-\begin{proposition}[Selection consistency]\label{thm:th-select}
+-Assume A1--A6 with $1\le\sz\le s$, and Assumption~A7$'$(a). There is a constant
+-$C_{\rm sel}(s,A)$, given in~\eqref{eq:B-csel} and not sharp, such that the following holds for every fixed
+-$C_\beta>C_{\rm sel}(s,A)$.
+-\begin{enumerate}[label=(\alph*)]
+-  \item \emph{Inclusion of strong predictors, with no lower bound on the other effects.} Let
+-    \[
+-      J_n:=\Big\{j\in\Sz:\ \varphi\,b_j\ge C_\beta\sqrt{\log(p\sqrt n)/n}\Big\},
+-    \]
+-    a deterministic set. Then $\Pi(S\supseteq J_n\mid\Dn)=1-\OP(r_n)$. Hence $\max_{j\in J_n}(1-\PIP_j)=\OP(r_n)$
+-    (vacuous if $J_n=\emptyset$).
+-  \item \emph{Exact selection.} If also Assumption~A7$'$(b) holds with this $C_\beta$ (from its index
+-    $n_\beta$ on), so that $J_n=\Sz$ for $n\ge n_\beta$, then
+-    \[
+-      1-\Pin{\Sz}=\OP(r_n),\qquad
+-      \max_{1\le j\le p}\big\lvert\PIP_j-\ind{j\in\Sz}\big\rvert\le1-\Pin{\Sz},
+-    \]
+-    and $\P^*(\HPM=\MPM=\Sz)\to1$.
+-\end{enumerate}
+-\end{proposition}
+-
+ \begin{remark}[Thresholds and the meaning of $\OP$]\label{rem:th-thresholds}
+ The inequality $C_\beta>C_{\rm sel}$ is strict. Let $C_q:=2\{s(A+2)+4\}/\log2$, let $n_{C_q+1}$ be the threshold of
+ Assumptions~A4--A5 at the window $c=C_q+1$, and let $n_\beta$ be the index from which
+@@ -144,21 +104,6 @@ below the threshold, (b) claims nothing, and (a) still applies to $J_n\subsetneq
+ $\P^*(\HPM=\MPM=\Sz)\to1$ is along $n\ge n_\beta$. The empty true model, $\sz=0$, is not covered.
+ \end{remark}
+ 
+-The rate in~(b) is close to the best possible for this posterior. When $1\le\sz<p$ and $\sz+1\le K$, every data set in
+-the proof domain has $1-\Pin{\Sz}\ge1/(1+\sqrt{n+1})$ (Proposition~\ref{prop:B-lb}), so the rate $r_n$ cannot be improved by more than a factor
+-$\sqrt{\log n}$. (For $\sz=p$ or $\sz=K$ there is no superset of $\Sz$ in the model space and this bound does not
+-apply.) The proof is in Section~\ref{sec:B-proof-S}.
+-
+-\begin{proposition}[Fixed effects]\label{cor:th-fixed}
+-Assume A1--A6 with $1\le\sz\le s$, and Assumption~A7$'$(a). If $\bbmin\ge\underline b$
+-for a fixed $\underline b>0$, the conclusions of Proposition~\ref{thm:th-select}(b) hold.
+-\end{proposition}
+-
+-The proposition follows from Proposition~\ref{thm:th-select}(b) with $C_\beta:=C_{\rm sel}+1$:
+-since $\log(p\sqrt n)\le(A+\tfrac12)\log n$, Assumption~A7$'$(b) then holds at every $n\ge3$ with
+-$C_\beta\sqrt{(A+\tfrac12)\log n/n}\le\varphi\,\underline b$, so here $n_\beta$ is bounded by a threshold that depends
+-only on $(\underline b,\varphi,A,s)$.
+-
+ \subsubsection{Misspecified models: auxiliary propositions}\label{sec:theory-mis}
+ 
+ Suppose that the method is run on the response and a set $\mathcal C\subseteq\{1,\dots,p\}$ of
+diff --git a/Manuscript/jrssb_draft/appendix/A0b_notation.tex b/Manuscript/jrssb_draft/appendix/A0b_notation.tex
+index ea79ac07..64bea53f 100644
+--- a/Manuscript/jrssb_draft/appendix/A0b_notation.tex
++++ b/Manuscript/jrssb_draft/appendix/A0b_notation.tex
+@@ -64,14 +64,13 @@ Symbol & Meaning & Defined in \\
+ $r_n$, $\epsilon_n$, $M$ & $\rn$; $\sqrt{M\log n/n}$; the level $M\ge1$ & \eqref{eq:th-rates} \\
+ $c$, $n_c$ & window of a sparse set (at most $c\log n$ predictors); onset of Assumptions~A4--A5 at that window & Sec.~\ref{sec:theory-setting} \\
+ $s$, $A$, $L$, $c_\psi$, $\bar\kappa$ & constants of Assumptions~A2, A3, A4, A5, A6 & Sec.~\ref{sec:asm} \\
+-$\varphi$, $C_\beta$, $n_\beta$, $j_0$ & square root of the eigenvalue floor $\varphi^2$, beta-min constant and its onset, window size $\lceil(2A+1)\sz\rceil+1$ & Sec.~\ref{sec:theory-selection}, Assumption~A7$'$ \\
++$\varphi$, $C_\beta$, $n_\beta$, $j_0$ & square root of the eigenvalue floor $\varphi^2$, beta-min constant and its onset, window size $\lceil(2A+1)\sz\rceil+1$ & Assumption~A7$'$; Remark~\ref{rem:th-thresholds} \\
+ $C_q$ & $2\{s(A+2)+4\}/\log2$ & Remark~\ref{rem:th-thresholds} \\
+-$q_n(M)$, $q_n$ & window $\min\{p,\lceil C_qM\log n\rceil\}$; $q_n=q_n(1)$, used in Sections~\ref{sec:B-design} and~\ref{sec:B-proof-S} & Lemma~\ref{lem:B-window} \\
++$q_n(M)$, $q_n$ & window $\min\{p,\lceil C_qM\log n\rceil\}$; $q_n=q_n(1)$, used in Section~\ref{sec:B-design} & Lemma~\ref{lem:B-window} \\
+ $c_H$, $M_0$, $n_0(M)$ & constants and threshold of Proposition~\ref{thm:th-dist} & \eqref{eq:B-D-constants}, Sec.~\ref{sec:B-proof-D} \\
+-$C_{\rm fd}(k,A)$, $c_0(k,A)$, $C_{\rm sel}(s,A)$ & $C_{\rm fd}(k,A)=2k+3[Aj_0(k)+k+\log\{j_0(k)+1\}+1]$ with $j_0(k)=\lceil(2A+1)k\rceil+1$; $c_0(k,A)=\max\{4C_{\rm fd}(k,A),32[k(A+1)+2]\}$; $C_{\rm sel}(s,A)=4\sqrt{c_0(s,A)}$ & \eqref{eq:B-csel} \\
+-$J_n$ & true predictors whose effect clears the threshold & Proposition~\ref{thm:th-select}(a) \\
++$C_{\rm sel}(s,A)$ & selection constant $4\sqrt{c_0(s,A)}$ & \eqref{eq:csel} \\
++$J_n$ & true predictors whose effect clears the threshold & Theorem~\ref{thm:select}(a) \\
+ $K_\varepsilon$, $n'_\varepsilon$ & constants of the statement $\OP(r_n)$ & Remark~\ref{rem:th-thresholds} \\
+-$\underline b$ & fixed lower bound on $\bbmin$ & Proposition~\ref{cor:th-fixed} \\
+ \bottomrule
+ \end{tabular}
+ \end{table}
+@@ -92,13 +91,12 @@ $O$, $\gamma$, $\alpha_O$, $\varepsilon_O$, $\tau^2$ & omitted true predictors $
+ $\mathcal P_n$ & proof domain $\{p_{\mathrm{ret}}\ge2,\ P^\perp_{\one}\yr\ne0\}$ & Sec.~\ref{sec:B-notation} \\
+ $\vartheta^*$, $\mu$ & coded true coefficients $\DX\bstar$ and signal $X\vartheta^*$ (unit noise) & Sec.~\ref{sec:B-notation} \\
+ $\mathcal E_1$, $\mathcal E_2(q)$, $\mathcal E_{\rm des}(q)$, $\mathcal E_0$, $\mathcal E^+_{\rm des}(q)$, $q'$ & design events at a window $q$; signal event $\mathcal E_0$ and $\mathcal E^+_{\rm des}(q)=\mathcal E_{\rm des}(q)\cap\mathcal E_0$; $q'=\min(q,p)$ & Sec.~\ref{sec:B-cited} \\
+-$\mathcal E_{\rm des}$, $\mathcal E^M_{\rm des}$ & $\mathcal E_{\rm des}(q_n)$ in Sections~\ref{sec:B-design} and~\ref{sec:B-proof-S}; $\mathcal E^+_{\rm des}(q_n(M))$ in Section~\ref{sec:B-proof-D} & Lemma~\ref{lem:B-floor}; Sec.~\ref{sec:B-proof-D} \\
++$\mathcal E^M_{\rm des}$ & $\mathcal E^+_{\rm des}(q_n(M))$ in Section~\ref{sec:B-proof-D} & Sec.~\ref{sec:B-proof-D} \\
+ $\bar\zeta$, $\hat\Sigma^\zeta$, $\Theta_T$ & mean and covariance (divisor $n$) of the standardised rows; $\operatorname{diag}\{\sd(x_j)/d_j\}_{j\in T}$ & Sec.~\ref{sec:B-cited} \\
+ $c_1$, $c_2$, $n_B$, $g_0$ & constants of the design events & Sec.~\ref{sec:B-cited} \\
+ $c_D$ & positive parameter of (ND); $c_D=g_0/(1+g_0)$ in Proposition~\ref{prop:B-conc}(f) & Definition~\ref{def:B-fd}; Proposition~\ref{prop:B-conc} \\
+-$M_E$, $M_C$, $M^{\rm sel}_E$ & $2\bar\kappa$, $16\bar\kappa/c_\psi$ (Proposition~\ref{thm:th-dist}); $2s^2\bar\kappa/\varphi^2$ (Proposition~\ref{thm:th-select}) & Sec.~\ref{sec:B-design} \\
+-$\varphi_0$, $c_\beta$ & from Lemma~\ref{lem:B-floor} on: $\varphi/2$; $C_\beta^2/16$ & Lemma~\ref{lem:B-floor} \\
+-$J^{\rm samp}_n(c_{\rm bm})$, $m_n(t)$ & true predictors with $\vartheta^{*2}_j\ge c_{\rm bm}\log n/(n\varphi_0^2)$; size bound of the contraction result & Sec.~\ref{sec:B-cited} \\
++$M_E$, $M_C$ & $2\bar\kappa$, $16\bar\kappa/c_\psi$ (Proposition~\ref{thm:th-dist}) & Sec.~\ref{sec:B-design} \\
++$m_n(t)$ & size bound of the contraction result & \eqref{eq:B-mnt} \\
+ $e$, $\P_e$, $\E_e$ & unit Gaussian noise vector, its law $\Normal_n(0,I_n)$ and the expectation under it & Sec.~\ref{sec:B-cited} \\
+ $\Pi_{X,\vartheta^*,e}$ & posterior computed from a fixed design $X$, coded truth $\vartheta^*$ and noise $e$ & Sec.~\ref{sec:B-cited} \\
+ \bottomrule
+@@ -117,18 +115,12 @@ $a_\circ$, $\sigma_\circ$, $\tilde y^{\mathrm r}$, $\mathsf T$ & shift and scale
+ $f^{\yr}_{S,\vartheta,\sigma^2}$, $\tilde f^*$, $(\tilde\alpha,\tilde\beta,\tilde\sigma^2)$ & fitted density as a function of the draw and the response; truth of the transformed problem and its parameters & Lemma~\ref{lem:B-scale} \\
+ $\mu^\dagger$, $\sigma_\dagger^2$, $f^\dagger$, $\Delta(x)$, $\E_x$ & general target mean, variance and density; mean error at $x$; expectation over a fresh $x\sim\Px$ & Lemma~\ref{lem:B-hell} \\
+ $\bar\varepsilon$, $n_M$ & mean of the sample noise, $n^{-1}\one^\top\varepsilon$; $\min\{N\ge8:\sqrt N/\log N\ge M\}$ & Lemmas~\ref{lem:B-hell}, \ref{lem:B-window} \\
+-(E; $\mathsf B$), (C; $\mathsf B'$), (ND; $c_D,m$), (F$_\lambda$; $\varphi_0$), (F$_w$; $g_0$), (BM; $c_{\rm bm}$) & conditions on a fixed design: energy, coefficients, non-degeneracy, two floors, beta-min & Definition~\ref{def:B-fd} \\
+-$R_m$, $m^\sharp_n(\varrho)$, $m^\sharp_n$ & prior tail ratio; data-free size cutoff at level $\varrho$; $m^\sharp_n=m^\sharp_n(\tfrac12\log n)$ & Definition~\ref{def:B-msharp} \\
++(E; $\mathsf B$), (C; $\mathsf B'$), (ND; $c_D,m$) & conditions on a fixed design: energy, coefficients, non-degeneracy & Definition~\ref{def:B-fd} \\
+ $\mathcal E^{\rm if}_t$, $\mathcal E^{\rm tr}_t$, $\mathcal E^{\rm int}_t$, $\mathcal E^{\rm post}_t$, $\mathcal E^{\rm good}_t$ & events of the contraction result and their intersection & Proposition~\ref{prop:B-contract}; Sec.~\ref{sec:B-proof-D} \\
+ $\kappa_0$, $c_{\rm ct}$, $C_{\rm ct}$, $C'_{\rm ct}$, $M_{\rm ct}$, $n_{\rm ct}$ & constants of the contraction result & Proposition~\ref{prop:B-contract} \\
+-(P), (DG), (W); (H$_n$) & conclusions of Lemma~\ref{lem:B-des}; hypothesis of Lemma~\ref{lem:B-floor} & Sec.~\ref{sec:B-design} \\
+-$\mathcal X_n$, $\mathcal X^{\rm BM}_n$, $\mathbf c$ & classes of fixed designs and their constants $(\mathsf B,\varphi_0,g_0,c_{\rm bm})$ & Lemma~\ref{lem:B-unif} \\
+-$\delta^{\rm inc}$, $\delta^{\rm ex}$; $K_\eta$, $N_\eta$ & fixed-design losses for inclusion and exact selection; common multiplier and onset at level $\eta$ & Lemma~\ref{lem:B-unif}; Proposition~\ref{prop:B-fd} \\
++(P), (DG), (W) & conclusions of Lemma~\ref{lem:B-des} & Sec.~\ref{sec:B-design} \\
+ $C_\star$, $C'_\star$, $c_\star$, $M_{0\star}$, $n_{0\star}$ & constants of the unit-noise problem & \eqref{eq:B-D-constants} \\
+ $\mathrm{Bad}_t$, $\mathcal F_n$, $\mathcal E^{\rm const}$ & bad set of draws; failure event of Proposition~\ref{thm:th-dist}; $\{\yr\text{ constant}\}$ & Sec.~\ref{sec:B-proof-D} \\
+-$\delta^{(a)}_n$, $\delta^{(b)}_n$ & $1-\Pi(S\supseteq J_n\mid\Dn)$; $1-\Pin{\Sz}$ & Sec.~\ref{sec:B-proof-S} \\
+-$n_{\rm E}$, $C_{\rm E}$ & constants of Proposition~\ref{prop:B-fd-exp}: $n_{\rm E}=n_{\rm fd}$, and $C_{\rm E}$ of Lemma~\ref{lem:B-aux-fd} & Proposition~\ref{prop:B-fd-exp}; Lemma~\ref{lem:B-aux-fd} \\
+-$n_{\rm s}$; $n_{\rm fd}$ & first index of a sequence of fixed designs; onset of Lemma~\ref{lem:B-aux-fd} & Proposition~\ref{prop:B-fd}; \eqref{eq:B-fd-nfd} \\
+ $\bar s$; $C_X$, $M_X$, $n_X$; $C_T$ & bound on $\sz$ in Lemma~\ref{lem:B-aux-core}; its constants; $C_T=4[34(A+7)+8]$ & \eqref{eq:B-aux-CX}, \eqref{eq:B-aux-nX}; Proposition~\ref{prop:B-contract} \\
+ $\bar a_n$; $\mathsf e$, $\mathsf y$, $\hat b$, $\mathsf Q_S$, $\mathsf q(S)$ & $a_0+n/2$; for a fixed design, $P^\perp_{\one}e$, $P^\perp_{\one}\yr=\mu+\mathsf e$, $b_0s_y^2$, $\mathsf y^\top(I-\mathsf M_S)\mathsf y$, $w(\abs S)\mathsf D_S^{-1/2}(2\hat b+\mathsf Q_S)^{-\bar a_n}$ & Lemma~\ref{lem:B-aux-mix}; Sec.~\ref{sec:B-cited-proofs} \\
+ $\mathsf M^{(c)}_T$ & ridge matrix $X_T\{G_T+(c/n)(G_T+I)\}^{-1}X_T^\top$; $\mathsf M^{(1)}_T=\mathsf M_T$ & Lemma~\ref{lem:B-aux-ridge} \\
+@@ -174,4 +166,4 @@ probability of a bad set is read as $1$, and a posterior probability of a good s
+ Section~\ref{sec:theory-setting}: at a window $c$ they hold from the index $n_c$ on, a property of the sequence of
+ laws. If the two assumptions have different onsets, $n_c$ is the larger one. An onset is never a constant of a bound.
+ Each proof uses one window only: $c=C_qM+1$ for Proposition~\ref{thm:th-dist} and $c=C_q+1$ for
+-Proposition~\ref{thm:th-select}.
++Theorem~\ref{thm:select}.
+diff --git a/Manuscript/jrssb_draft/appendix/A0c_tools.tex b/Manuscript/jrssb_draft/appendix/A0c_tools.tex
+index c88409e5..5cd6c8fa 100644
+--- a/Manuscript/jrssb_draft/appendix/A0c_tools.tex
++++ b/Manuscript/jrssb_draft/appendix/A0c_tools.tex
+@@ -311,5 +311,5 @@ increasing on $[8,\infty)$ and tends to infinity, which makes $n_M$ finite. For
+ $\sqrt n/\log n\ge\sqrt{n_M}/\log n_M\ge M$.
+ \end{proof}
+ 
+-With $M=1$, part~(a) gives the window $q_n:=q_n(1)$ used in the proof of Proposition~\ref{thm:th-select}: for $n\ge
++With $M=1$, part~(a) gives the window $q_n:=q_n(1)$: for $n\ge
+ n_{C_q+1}$, Assumptions~A4--A5 hold on every set of at most $q_n$ predictors.
+diff --git a/Manuscript/jrssb_draft/appendix/A0d_cited.tex b/Manuscript/jrssb_draft/appendix/A0d_cited.tex
+index 8ac6e2b2..303813cf 100644
+--- a/Manuscript/jrssb_draft/appendix/A0d_cited.tex
++++ b/Manuscript/jrssb_draft/appendix/A0d_cited.tex
+@@ -1,19 +1,16 @@
+ % sections/05c_cited.tex -- Appendix B.3: definitions and results used by the assemblies (proved in 05h_cited_proofs).
+ 
+-\subsubsection{Results used in the proofs of Propositions~\ref{thm:th-dist} and~\ref{thm:th-select}}\label{sec:B-cited}
++\subsubsection{Results used in the proof of Proposition~\ref{thm:th-dist}}\label{sec:B-cited}
+ 
+-The proofs of Propositions~\ref{thm:th-dist} and~\ref{thm:th-select} combine the results stated in this section with the
+-design lemmas of Section~\ref{sec:B-design}. The statements come first so that Sections~\ref{sec:B-design}--\ref{sec:B-proof-S} can be read without
++The proof of Proposition~\ref{thm:th-dist} combines the results stated in this section with the
++design lemmas of Section~\ref{sec:B-design}. The statements come first so that Sections~\ref{sec:B-design}--\ref{sec:B-proof-D} can be read without
+ interruption; the proofs, which use none of those sections, are in Section~\ref{sec:B-cited-proofs}. The proof of Proposition~\ref{thm:th-mis} uses, besides
+ Section~\ref{sec:B-tools}, only the strong law of large numbers \citep{Kolmogorov1933} and the law of the iterated
+ logarithm of \citet{HartmanWintner1941}.
+ 
+-The results are used as follows. Propositions~\ref{prop:B-cutoff} and~\ref{prop:B-conc} serve the design lemmas of
++The results are used as follows. Proposition~\ref{prop:B-conc} serves the design lemmas of
+ Section~\ref{sec:B-design}. Proposition~\ref{prop:B-contract} serves Proposition~\ref{thm:th-dist}
+-(Section~\ref{sec:B-proof-D}). Proposition~\ref{prop:B-fd} serves Proposition~\ref{thm:th-select}, and
+-Proposition~\ref{prop:B-fd-exp} the bound on the expected posterior loss, Proposition~\ref{prop:B-S-exp}
+-(Section~\ref{sec:B-proof-S}). Proposition~\ref{prop:B-lb} is the
+-lower bound quoted in Section~\ref{sec:results}; no proof uses it.
++(Section~\ref{sec:B-proof-D}).
+ 
+ \paragraph{Fixed designs.} A \emph{fixed design} is a pair $(X,\vartheta^*)$ with $X\in\R^{n\times p}$,
+ $P^\perp_{\one}X=X$, $\norm{X_j}^2=n-1$ for every $j$, and $\vartheta^*\in\R^p$. Put $\Sz:=\supp\vartheta^*$,
+@@ -23,31 +20,9 @@ $\Pi_{X,\vartheta^*,e}$ denotes the posterior of Section~\ref{sec:model} compute
+ convention that it is the point mass at $\emptyset$ when $P^\perp_{\one}\yr=0$, a null event. By
+ Lemma~\ref{lem:B-score}(e), $\alpha^*$ does not affect the model marginal.
+ 
+-\begin{definition}[Data-free size cutoff]\label{def:B-msharp}
+-Let $p\ge2$ and $\sz\le K=\min(p,\lfloor n/2\rfloor)$. With $w$ of~\eqref{eq:score}, put, for every integer $m$,
+-\[
+-  R_m:=\sum_{k=\max\{0,m+1\}}^{K}\binom pk\frac{w(k)}{w(\sz)}\qquad(\text{an empty sum is }0),
+-\]
+-the prior mass of the models of size larger than $m$ relative to that of $\Sz$. For real $\varrho$ let
+-\[
+-  m^\sharp_n(\varrho):=\min\big\{m\in\mathbb Z:\ m\ge\sz,\ R_m\le n^{-(\sz+1)/2}e^{-\varrho}\big\},\qquad
+-  m^\sharp_n:=m^\sharp_n(\tfrac12\log n).
+-\]
+-\end{definition}
+-
+-$R_m$ depends on $(p,\sz,K,m)$ only, and $R_K=0$; so the minimum exists and $m^\sharp_n(\varrho)\le K$. The cutoff
+-depends on the unknown $\sz$, so it is not computed from the data; it is a fixed number at each $n$.
+-
+-\begin{proposition}[Location of the cutoff]\label{prop:B-cutoff}
+-If $p\ge2$, $1\le\sz\le K$ and $\varrho\ge0$, then
+-\[
+-  m^\sharp_n(\varrho)\le\min\Big\{K,\ \sz+\Big\lceil\frac{\log\binom p{\sz}+\frac{\sz+1}2\log n+\varrho}{\log2}\Big\rceil\Big\}.
+-\]
+-\end{proposition}
+-
+ \begin{definition}[Conditions on a fixed design]\label{def:B-fd}
+-Let $(X,\vartheta^*)$ be a fixed design, let $K=\min(p,\lfloor n/2\rfloor)$, and let $j_0=\lceil(2A+1)\sz\rceil+1$.
+-For constants $\mathsf B,\mathsf B'\ge0$, $c_D>0$, $0<\varphi_0\le1$, $g_0>0$ and $c_{\rm bm}>0$, and an integer $m\ge0$:
++Let $(X,\vartheta^*)$ be a fixed design and let $K=\min(p,\lfloor n/2\rfloor)$.
++For constants $\mathsf B,\mathsf B'\ge0$ and $c_D>0$, and an integer $m\ge0$:
+ \begin{itemize}[leftmargin=6.2em,labelwidth=5.7em,labelsep=0.5em,align=left]
+   \item[(E; $\mathsf B$)] \emph{energy}: $\norm{\mu}^2\le n\mathsf B$;
+   \item[(C; $\mathsf B'$)] \emph{coefficient size}: $\norm{\vartheta^*}^2\le n\mathsf B'$;
+@@ -56,21 +31,16 @@ For constants $\mathsf B,\mathsf B'\ge0$, $c_D>0$, $0<\varphi_0\le1$, $g_0>0$ an
+       \binom{p-\sz}{j}^{-1}\sum_{J\subseteq\set p\setminus\Sz,\ \abs J=j}\Big(\frac{\mathsf D_{\Sz}}{\mathsf D_{\Sz\cup J}}\Big)^{1/2}
+       \le\{c_D(n+1)\}^{-j/2};
+     \]
+-  \item[(F$_\lambda$; $\varphi_0$)] \emph{floor on the window}: $\lmin\{G_{\Sz\cup J}/(n-1)\}\ge\varphi_0^2$ for every
+-    $J\subseteq\set p\setminus\Sz$ with $\abs J\le j_0$, $J=\emptyset$ included;
+-  \item[(F$_w$; $g_0$)] \emph{rank on larger sets}: $\lmin(G_{\Sz\cup J})\ge g_0$ for every $J\subseteq\set p\setminus\Sz$
+-    with $\abs J\le m^\sharp_n$, the cutoff of Definition~\ref{def:B-msharp} formed from $(n,p,\sz)$;
+-  \item[(BM; $c_{\rm bm}$)] \emph{beta-min}: $\min_{j\in\Sz}\vartheta^{*2}_j\ge c_{\rm bm}\log n/(n\varphi_0^2)$.
+ \end{itemize}
+ \end{definition}
+ 
+-\noindent Two further objects of a fixed design are used with these conditions. For $c_{\rm bm}>0$ and $0<\varphi_0\le1$, the
+-\emph{sample signal set} and the \emph{size cutoff} of the contraction bound are
+-\begin{gather*}
+-  J^{\rm samp}_n(c_{\rm bm}):=\Big\{j\in\Sz:\vartheta^{*2}_j\ge\frac{c_{\rm bm}\log n}{n\varphi_0^2}\Big\},\\
++\noindent A further object of a fixed design is used with these conditions: the \emph{size cutoff} of the contraction
++bound,
++\begin{equation}\label{eq:B-mnt}
+   m_n(t):=\min\Big\{K,\ \sz+\Big\lceil\frac{\sz\log(2p)+\frac{\sz+2}2\log(n+1)+3t}{\log2}\Big\rceil\Big\}\quad(t\in\R).
+-\end{gather*}
+-The set $J^{\rm samp}_n(c_{\rm bm})$ is determined by the design.
++\end{equation}
++% Temporary anchor (T2 cut 2026-12-08): A1_thm1.tex cites def:B-msharp for m_n(t); remove once T1 points it to eq:B-mnt.
++\label{def:B-msharp}%
+ 
+ \paragraph{Design events.} Let the rows $x_1,\dots,x_n$ be i.i.d.\ copies of $x\in\R^p$, with $2\le p\le n^A$,
+ $\Var(x_j)\in(0,\infty)$ for every $j$, and $n\ge3$. For an integer $q\ge1$ put $q':=\min(q,p)$, and let
+@@ -156,54 +126,3 @@ $t\ge16$.
+ The event $\mathcal E^{\rm int}_t$ controls
+ the sample mean of the noise, which enters the fitted density through the plug-in intercept
+ (Lemma~\ref{lem:B-hell}(b)).
+-
+-\paragraph{Fixed-design selection.} Consider a sequence of fixed designs $(X_n,\vartheta^*_n)_{n\ge n_{\rm s}}$ with
+-unit noise, $\sz\ge1$ fixed, $2\le p=p_n\le n^A$ for a fixed $A\ge1$ ($p\gg n$ allowed), and $\sz\le K$ eventually.
+-Let $r_n=\rn$ and, for $k=1,2,\dots$, let $j_0(k):=\lceil(2A+1)k\rceil+1$, so that $j_0(\sz)$ is the $j_0$ of
+-Definition~\ref{def:B-fd}. Put
+-\begin{equation}\label{eq:B-csel}
+-\begin{gathered}
+-  C_{\rm fd}(k,A):=2k+3\big[A\,j_0(k)+k+\log\{j_0(k)+1\}+1\big],\\
+-  c_0(k,A):=\max\{4C_{\rm fd}(k,A),\ 32[k(A+1)+2]\},\\
+-  C_{\rm sel}(s,A):=4\sqrt{c_0(s,A)},\qquad c_0(s,A)=\max_{1\le s'_0\le s}c_0(s'_0,A).
+-\end{gathered}
+-\end{equation}
+-Both terms of the maximum are nondecreasing in $k$, since $j_0(k)$ is; so $c_0(k,A)$ is nondecreasing in $k$. This gives
+-the last equality, and in particular $c_0(\sz,A)\le c_0(s,A)$ when $\sz\le s$. In the proof of
+-Proposition~\ref{prop:B-fd} (Section~\ref{sec:B-cited-proofs}), $C_{\rm fd}(\sz,A)\log n$ bounds the noise in the
+-directions lost by a model that omits a true predictor, and the second term makes the gain from a true predictor
+-exceed its prior and Occam costs. Remark~\ref{rem:B-csel} gives numerical values and shows how $C_{\rm sel}$ enters
+-Proposition~\ref{thm:th-select}.
+-
+-\begin{proposition}[Fixed-design selection: the two conclusions used below]\label{prop:B-fd}
+-Fix constants $0<\varphi_0\le1$, $0<g_0<\infty$ and $0\le\mathsf B<\infty$, and suppose that $(X_n,\vartheta^*_n)$ satisfies (E;
+-$\mathsf B$), (F$_\lambda$; $\varphi_0$) and (F$_w$; $g_0$) at every $n\ge n_{\rm s}$. The probability is over $e$ only.
+-\begin{enumerate}[label=(\alph*)]
+-  \item For every fixed $c_{\rm bm}>c_0(\sz,A)$: $\Pi_{X,\vartheta^*,e}\{S\not\supseteq J^{\rm samp}_n(c_{\rm bm})\}=\OP(r_n)$.
+-  \item If also (BM; $c_{\rm bm}$) holds at every $n\ge n_{\rm s}$ for a fixed $c_{\rm bm}>c_0(\sz,A)$: $1-\Pi_{X,\vartheta^*,e}(\Sz)=\OP(r_n)$.
+-\end{enumerate}
+-For each $\eta>0$, both tail bounds hold with a common multiplier $K_\eta$ and onset $N_\eta$:
+-the probability that the respective loss exceeds $K_\eta r_n$ is at most $\eta$ for each
+-$n\ge N_\eta$ and each fixed design satisfying the respective hypotheses at that $n$.
+-These constants depend only on $(\eta,\sz,A,\varphi_0,\mathsf B,g_0,c_{\rm bm})$ and on the fixed prior constants $a_0,b_0$,
+-with $N_\eta\ge c_{\rm bm}/\{c_{\rm bm}-c_0(\sz,A)\}$.
+-\end{proposition}
+-
+-\begin{proposition}[Fixed-design expectation bound]\label{prop:B-fd-exp}
+-Let $c_{\rm bm}>c_0(\sz,A)$ and fix $(\mathsf B,\varphi_0,g_0)$ as above. There are $n_{\rm E}$ and $C_{\rm E}$, depending only on
+-$(\sz,A,\mathsf B,\varphi_0,c_{\rm bm},g_0)$ and on the fixed prior constants $a_0,b_0$, such that for every $n\ge n_{\rm E}$ and every fixed design that satisfies, at that $n$,
+-$\sz\le K$, $2\le p\le n^A$, (E; $\mathsf B$), (F$_\lambda$; $\varphi_0$), (F$_w$; $g_0$) and (BM; $c_{\rm bm}$), with unit Gaussian
+-noise,
+-\[
+-  \int\{1-\Pi_{X,\vartheta^*,e}(\Sz)\}\,d\P_e(e)\le C_{\rm E}\,r_n .
+-\]
+-\end{proposition}
+-
+-The condition (F$_\lambda$; $\varphi_0$) includes the case $J=\emptyset$, that is, the floor
+-$\lmin\{G_{\Sz}/(n-1)\}\ge\varphi_0^2$ on the true model itself.
+-
+-\begin{proposition}[Rate lower bound]\label{prop:B-lb}
+-For every data set in the proof domain, if $1\le\sz<p$ and $\sz+1\le K$, then $1-\Pin{\Sz}\ge1/(1+\sqrt{n+1})$.
+-\end{proposition}
+-
+-Proposition~\ref{prop:B-lb} is the bound stated after Remark~\ref{rem:th-thresholds}; it is not used in the proofs.
+diff --git a/Manuscript/jrssb_draft/appendix/A0e_design.tex b/Manuscript/jrssb_draft/appendix/A0e_design.tex
+index 2373d1b0..e5e99640 100644
+--- a/Manuscript/jrssb_draft/appendix/A0e_design.tex
++++ b/Manuscript/jrssb_draft/appendix/A0e_design.tex
+@@ -7,13 +7,10 @@ Definition~\ref{def:B-fd}, on events that depend on the design alone. The design
+ $\mathcal E_2(q)$, $\mathcal E_{\rm des}(q)$, $\mathcal E_0$, $\mathcal E^+_{\rm des}(q)$ and the constants $c_1$, $c_2$, $g_0$ are those of
+ Section~\ref{sec:B-cited}. Put
+ \[
+-  M_E:=2\bar\kappa,\qquad M_C:=\frac{M_E}{g_0}=\frac{16\bar\kappa}{c_\psi},\qquad
+-  M^{\rm sel}_E:=\frac{2s^2\bar\kappa}{\varphi^2},
++  M_E:=2\bar\kappa,\qquad M_C:=\frac{M_E}{g_0}=\frac{16\bar\kappa}{c_\psi},
+ \]
+ and $c_D=g_0/(1+g_0)$ as in Proposition~\ref{prop:B-conc}(f); recall from Section~\ref{sec:B-notation} that $\vartheta^*=\DX\bstar$ on $\{p_{\mathrm{ret}}=p\}$.
+-The constants $M_E$ and $M_C$ serve Proposition~\ref{thm:th-dist}, through Lemma~\ref{lem:B-des}. The constant
+-$M^{\rm sel}_E$ serves Proposition~\ref{thm:th-select}, through Lemma~\ref{lem:B-floor}; there $\varphi$ is the constant of
+-Assumption~A7$'$(a).
++The constants $M_E$ and $M_C$ serve Proposition~\ref{thm:th-dist}, through Lemma~\ref{lem:B-des}.
+ 
+ \begin{lemma}[Design events]\label{lem:B-des}
+ Let the rows $x_1,\dots,x_n$ be i.i.d.\ copies of $x\in\R^p$, with $2\le p\le n^A$, $\Var(x_j)\in(0,\infty)$ for every
+@@ -87,202 +84,6 @@ noise enters. The non-constant response is not part of the event; under Assumpti
+ $\P^*$-almost surely. Third, $\sqrt n/\log n\ge e/2>1$ for every $n\ge2$, so $M=1$ is always admissible; then
+ $q=q_n(1)$, and Assumptions~A4--A5 are used at the window $c=C_q+1$.
+ 
+-\paragraph{Setting of the next lemma.} Work in the unit-noise problem: $\alpha^*=0$, $\sigs=1$,
+-$\yr=x^\top\bstar+\varepsilon$ with $\varepsilon\sim\Normal(0,1)$ independent of $x$, so $b_j=\abs{\beta^*_j}\sd(x_j)$. The raw
+-design $\Xr$ has i.i.d.\ rows. On $\{p_{\mathrm{ret}}=p\}$, $X=P^\perp_{\one}\Xr\DX^{-1}$, $\vartheta^*=\DX\bstar$ and
+-$\mu=P^\perp_{\one}\Xr\bstar=X\vartheta^*$. Let $q_n:=q_n(1)=\min\{p,\lceil C_q\log n\rceil\}$, $\varphi_0:=\varphi/2$,
+-$c_\beta:=C_\beta^2/16$, $j_0=\lceil(2A+1)\sz\rceil+1$, let $m^\sharp_n$ be the cutoff of Definition~\ref{def:B-msharp}
+-formed from $(n,p,\sz)$, and let
+-\[
+-  J_n:=\big\{j\in\Sz:\varphi\,b_j\ge C_\beta\sqrt{\log(p\sqrt n)/n}\big\},\qquad
+-  J^{\rm samp}_n(c_\beta)=\big\{j\in\Sz:\vartheta^{*2}_j\ge c_\beta\log n/(n\varphi_0^2)\big\},
+-\]
+-the first defined by the population, the second by the design. Write $\mathcal E_{\rm des}:=\mathcal E_{\rm des}(q_n)$.
+-
+-\begin{lemma}[Two floors]\label{lem:B-floor}
+-Suppose that Assumption~A1 holds with unit noise, Assumption~A2 with $1\le\sz\le s$,
+-Assumptions~A3 and~A6, and Assumption~A7$'$(a). Fix $n$ with
+-\begin{itemize}
+-  \item[(H$_n$)] $n\ge\max\{3,\ 2s,\ n_B(s,A,L)\}$, and Assumptions~A4 and~A5 hold at this $n$ on
+-    every set of at most $q_n$ predictors.
+-\end{itemize}
+-By Lemma~\ref{lem:B-window}(a), (H$_n$) holds for every $n\ge\max\{3,2s,n_B,n_{C_q+1}\}$. Then:
+-\begin{itemize}
+-  \item[(o)] $\P(\mathcal E_{\rm des}^c)\le4p\,e^{-c_1n/L^4}+e^{-c_2n/L^4}\le5n^Ae^{-c_2n/L^4}$.
+-\end{itemize}
+-On $\mathcal E_{\rm des}$:
+-\begin{enumerate}[label=(\roman*)]
+-  \item $p_{\mathrm{ret}}=p\ge2$; $\supp\vartheta^*=\Sz$, $\abs{\supp\vartheta^*}=\sz$, and $\sz\le K$.
+-  \item (E; $M^{\rm sel}_E$): $\norm\mu^2\le nM^{\rm sel}_E$.
+-  \item (F$_\lambda$; $\varphi_0$): $\lmin\{G_{\Sz\cup J}/(n-1)\}\ge\varphi_0^2$ for every $J\subseteq\set p\setminus\Sz$ with
+-    $\abs J\le j_0$, $J=\emptyset$ included; and $0<\varphi_0\le\tfrac12$.
+-  \item (F$_w$; $g_0$): $\lmin(G_{\Sz\cup J})\ge g_0$ for every $J\subseteq\set p\setminus\Sz$ with $\abs J\le m^\sharp_n$; the
+-    sets used satisfy $\abs{\Sz\cup J}\le\min\{p,\sz+m^\sharp_n\}\le q_n$.
+-  \item $\vartheta^{*2}_j\ge b_j^2/2$ for every $j\le p$.
+-  \item \emph{(Fixed beta-min constant.)} If $C_\beta>C_{\rm sel}(s,A)$, then $c_\beta>c_0(s,A)\ge c_0(\sz,A)$ and
+-    $J_n\subseteq J^{\rm samp}_n(c_\beta)$. If moreover Assumption~A7$'$(b) holds at this $n$ with this $C_\beta$, then
+-    $J_n=\Sz$ and (BM; $c_\beta$) holds: $\min_{j\in\Sz}\vartheta^{*2}_j\ge c_\beta\log n/(n\varphi_0^2)$.
+-  \item \emph{(Measurability.)} $\mathcal E_{\rm des}$ is a measurable function of $\Xr$; on $\{p_{\mathrm{ret}}=p\}$,
+-    $(X,\vartheta^*)$ is a Borel function of $\Xr$, and so is $J^{\rm samp}_n(c_\beta)$; $J_n$ is deterministic.
+-\end{enumerate}
+-The constants $(M^{\rm sel}_E,\varphi_0,g_0,c_\beta)$ depend only on $(s,\bar\kappa,\varphi,c_\psi,C_\beta)$; they are common to all
+-$n$, all $p\in[2,n^A]$ and all $\sz\in\{1,\dots,s\}$.
+-\end{lemma}
+-
+-\begin{proof}
+-\emph{Step 0 (window and onset).} By Lemma~\ref{lem:B-window}(a) with $M=1$, every set of at most $q_n$ predictors
+-is a sparse set at the window $c=C_q+1$, so the window clause of (H$_n$) holds for $n\ge\max\{3,n_{C_q+1}\}$. Thus
+-(H$_n$) holds for $n\ge\max\{3,2s,n_B,n_{C_q+1}\}$. Assumption~A4 gives $\Var(x_j)\in(0,\infty)$; on sets of at most $q_n$
+-predictors, including single predictors, it gives the hypotheses of Proposition~\ref{prop:B-conc}(a) and~(c), with
+-$\Var(w^\top\zeta)=w^\top\Corr(x)w$. Assumption~A5 on these sets is $\lmin\{\Corr(x_T)\}\ge c_\psi/n$ for
+-$1\le\abs T\le q_n$.
+-\par\emph{Step 1 ((o)).} $q_n\le p$, so $q'=\min(q_n,p)=q_n$. Since $n\ge n_B$ and $M=1$ is allowed
+-($\sqrt n\ge\log n$ for every $n\ge1$), Proposition~\ref{prop:B-conc}(d) gives $q_n\log(ep/q_n)\le c_2n/L^4$.
+-Proposition~\ref{prop:B-conc}(a) and~(c) give
+-$\P(\mathcal E_{\rm des}^c)\le\P(\mathcal E_1^c)+\P\{\mathcal E_2(q_n)^c\}\le4p\,e^{-c_1n/L^4}+e^{-c_2n/L^4}$, and since $c_2\le c_1$
+-and $p\le n^A$ (Assumption~A3), this is at most $(4p+1)e^{-c_2n/L^4}\le5n^Ae^{-c_2n/L^4}$.
+-\par\emph{Step 2 ((i), (ii), (v)).} On $\mathcal E_1$, $d_j>0$ for every $j$, so $p_{\mathrm{ret}}=p$, which is at least $2$ by
+-Assumption~A3, and $\supp\vartheta^*=\supp\bstar=\Sz$. Also $\sz\le p$ because $\Sz\subseteq\set p$, and
+-$\sz\le s\le\lfloor n/2\rfloor$ because $n\ge2s$; so $\sz\le K$. For (ii), Assumptions~A6
+-and~A7$'$(a) together bound every standardised effect. With unit noise and $w:=(\beta^*_j\sd(x_j))_{j\in\Sz}$,
+-$\Var(x^\top\bstar)=w^\top\Corr(x_{\Sz})w\ge\varphi^2\norm w^2=\varphi^2\sum_{j\in\Sz}b_j^2$, by
+-Assumption~A7$'$(a) at $J=\emptyset$. So $\sum_{j\in\Sz}b_j^2\le\bar\kappa/\varphi^2$, and
+-$b_j\le\bar b:=\sqrt{\bar\kappa}/\varphi$ for every $j$. On $\mathcal E_1$,
+-$\mu=\sum_{j\in\Sz}\vartheta^*_jX_j$ with $\norm{X_j}=\sqrt{n-1}$ and
+-$\abs{\vartheta^*_j}=d_j\abs{\beta^*_j}\le\sqrt2\,\sd(x_j)\abs{\beta^*_j}=\sqrt2\,b_j$. By the triangle inequality,
+-$\norm\mu\le\sqrt{2(n-1)}\sum_{j\in\Sz}b_j\le\sqrt{2(n-1)}\,s\bar b$, by Assumption~A2 ($\abs\Sz\le s$);
+-hence $\norm\mu^2\le2s^2\bar\kappa(n-1)/\varphi^2\le nM^{\rm sel}_E$. Only the event $\mathcal E_1$ is
+-used here; neither a sub-Gaussian hypothesis nor the event $\mathcal E_0$ enters. For (v), on $\mathcal E_1$,
+-$\vartheta^{*2}_j=d_j^2\beta^{*2}_j\ge\tfrac12\Var(x_j)\beta^{*2}_j=\tfrac12b_j^2$. Note that $b_j$ uses the population
+-standard deviation and $\vartheta^*_j$ the sample one.
+-\par\emph{Step 3 ((iii)).} Let $J\subseteq\set p\setminus\Sz$ with $\abs J\le j_0$, and $T=\Sz\cup J$; $T\ne\emptyset$ since
+-$\sz\ge1$. \emph{Size.} $\abs T\le p$, and, using $\lceil u\rceil\le u+1$,
+-$\abs T\le\sz+j_0\le\sz+(2A+1)\sz+2=(2A+2)\sz+2\le(2A+2)s+2$. For $n\ge3$,
+-\[
+-  C_q\log n\ge C_q\log3=2(sA+2s+4)\frac{\log3}{\log2}\ge3.16(sA+2s+4)\ge2sA+2s+2,
+-\]
+-coefficient by coefficient ($3.16\ge2$, $6.32\ge2$, $12.6\ge2$). Hence $\abs T\le\min\{p,\lceil C_q\log n\rceil\}=q_n$.
+-\emph{Floor.} On $\{p_{\mathrm{ret}}=p\}$, $G_T=n\Theta_T\hat\Sigma^\zeta_T\Theta_T$ with
+-$\Theta_T=\operatorname{diag}\{\sd(x_j)/d_j\}_{j\in T}$ (Section~\ref{sec:B-cited}). For $w\in\R^T$ put $\tilde w:=\Theta_Tw\in\R^T$;
+-padded by zeros to a vector of $\R^p$, it has at most $\abs T\le q_n$ nonzero entries. On $\mathcal E_2(q_n)$, and by
+-Assumption~A7$'$(a) on $T=\Sz\cup J$ with $\abs J\le j_0$,
+-\[
+-  w^\top G_Tw=n\,\tilde w^\top\hat\Sigma^\zeta_T\tilde w\ \ge\ \tfrac n2\,\tilde w^\top\Corr(x_T)\tilde w\ \ge\
+-  \tfrac n2\,\varphi^2\norm{\tilde w}^2\ \ge\ \tfrac n4\,\varphi^2\norm w^2,
+-\]
+-the last step because $\norm{\tilde w}^2=\sum_{j\in T}\{\Var(x_j)/d_j^2\}w_j^2\ge\tfrac12\norm w^2$ on $\mathcal E_1$. So
+-$\lmin\{G_T/(n-1)\}\ge\tfrac n{4(n-1)}\varphi^2\ge\varphi^2/4=\varphi_0^2$. Finally $\varphi\in(0,1]$ by
+-Assumption~A7$'$(a), so $0<\varphi_0\le\tfrac12$. The two floors are kept apart:
+-Assumption~A7$'$(a) is used only here, on the bounded window $\min\{p,\sz+j_0\}$, and
+-Assumption~A5 only in Step~4.
+-\par\emph{Step 4 ((iv)).} Let $J\subseteq\set p\setminus\Sz$ with $\abs J\le m^\sharp_n$, and $T=\Sz\cup J$. The cutoff
+-$m^\sharp_n$ is formed from $(n,p,\sz)$ with $\sz\le K$ (Step~2), so Proposition~\ref{prop:B-cutoff} applies with
+-$\varrho=\tfrac12\log n\ge0$ and $\sz\ge1$. With $\lceil u\rceil\le u+1$, $\log\binom p{\sz}\le\sz\log p\le\sz A\log n$
+-(Assumption~A3) and $\sz\le s$,
+-\[
+-  \sz+m^\sharp_n\le2\sz+1+\frac{\sz A+\frac{\sz+2}2}{\log2}\log n\le2s+1+\frac{sA+\frac s2+1}{\log2}\log n .
+-\]
+-Since $C_q\log n=\frac{2sA+4s+8}{\log2}\log n$ and $\frac{\log n}{\log2}\ge1$,
+-\[
+-  C_q\log n-\Big(2s+1+\frac{sA+s/2+1}{\log2}\log n\Big)=\frac{sA+\frac72s+7}{\log2}\log n-(2s+1)\ge sA+\tfrac32s+6>0 .
+-\]
+-So $\sz+m^\sharp_n\le\lceil C_q\log n\rceil$, and $\abs T\le\min\{p,\sz+m^\sharp_n\}\le\min\{p,\lceil C_q\log n\rceil\}=q_n$.
+-The inequality without the minimum with $p$, $\sz+m^\sharp_n\le q_n$, can fail when $q_n=p$: for $p=2$, $\sz=1$ and
+-$n=100$, $m^\sharp_n=2$ and $q_n=2$. Only the clipped form is used. Since $T\ne\emptyset$ and $1\le\abs T\le q_n$,
+-Proposition~\ref{prop:B-conc}(e) on $\mathcal E_1\cap\mathcal E_2(q_n)$ gives $\lmin(G_T)\ge c_\psi/4\ge g_0$; it uses only the
+-event and the floor of Assumption~A5 at this $n$.
+-\par\emph{Step 5 ((vi)).} Let $j\in J_n$, so $\varphi^2b_j^2\ge C_\beta^2\log(p\sqrt n)/n$. By (v) and
+-$\varphi_0^2=\varphi^2/4$,
+-\[
+-  \vartheta^{*2}_j\,\frac{n\varphi_0^2}{\log n}\ \ge\ \frac{b_j^2}2\cdot\frac{\varphi^2}4\cdot\frac n{\log n}\ \ge\
+-  \frac{C_\beta^2}8\cdot\frac{\log(p\sqrt n)}{\log n}\ \ge\ \frac{C_\beta^2}{16}=c_\beta,
+-\]
+-because $\log(p\sqrt n)=\log p+\frac12\log n\ge\frac12\log n$ for $p\ge2$. So $j\in J^{\rm samp}_n(c_\beta)$; $J_n\subseteq\Sz$
+-by definition. The inequality $C_\beta>C_{\rm sel}=4\sqrt{c_0(s,A)}$ is equivalent to $c_\beta=C_\beta^2/16>c_0(s,A)$,
+-strictly, and $c_0(s,A)=\max_{1\le s'_0\le s}c_0(s'_0,A)\ge c_0(\sz,A)$ by~\eqref{eq:B-csel}. The constant $c_\beta$ does
+-not depend on $n$, $p$ or $\sz$. If Assumption~A7$'$(b) holds at $n$ with this $C_\beta$, every $j\in\Sz$ has
+-$\varphi b_j\ge\varphi\bbmin\ge C_\beta\sqrt{\log(p\sqrt n)/n}$, so $J_n=\Sz\subseteq J^{\rm samp}_n(c_\beta)\subseteq\Sz$,
+-which is (BM; $c_\beta$) with $\sigs=1$.
+-\par\emph{Step 6 ((vii)).} $\mathcal E_1$ is defined by finitely many continuous functions of $\Xr$, and $\mathcal E_2(q_n)$
+-is measurable (Proposition~\ref{prop:B-conc}(c)). On $\{p_{\mathrm{ret}}=p\}$, $X=P^\perp_{\one}\Xr\DX^{-1}$ and
+-$\vartheta^*=\DX\bstar$ are continuous in $\Xr$, since $d_j>0$ there, and $\bstar$ is deterministic; for each $j\in\Sz$ the
+-condition $\vartheta^{*2}_j\ge c_\beta\log n/(n\varphi_0^2)$ is Borel, so $J^{\rm samp}_n(c_\beta)$ is Borel as a map into the
+-subsets of $\set p$. $J_n$ depends only on $(\bstar,\sd(x_j),\varphi,C_\beta,n,p)$. No quantity computed from the
+-response enters.
+-\end{proof}
+-
+-\begin{remarkA}[Scope of Lemma~\ref{lem:B-floor}]\label{rem:B-floor-scope}
+-Items (i)--(vii) hold on $\mathcal E_{\rm des}$ already for $n\ge\max\{3,2s\}$, under the unit-noise setting,
+-Assumption~A2 with $1\le\sz\le s$, Assumptions~A3, A6 and~A7$'$(a),
+-positive finite variances, and Assumption~A5 on every set of at most $q_n$ predictors at this $n$.
+-Assumption~A4 and $n_B$ enter only the probability bound~(o). In general response units, (v) reads
+-$(d_j\beta^*_j)^2\ge\sigs^2b_j^2/2$ for every $j$.
+-\end{remarkA}
+-
+-\begin{remarkA}[The constant $C_{\rm sel}$]\label{rem:B-csel}
+-\emph{How it enters.} Proposition~\ref{thm:th-select} assumes $C_\beta>C_{\rm sel}(s,A)$, where $C_\beta$ multiplies
+-$\sqrt{\log(p\sqrt n)/n}$ in the lower bound on $\varphi\,b_j$ (Assumption~A7$'$(b) and the set $J_n$).
+-Propositions~\ref{prop:B-fd} and~\ref{prop:B-fd-exp} need a constant $c_{\rm bm}>c_0(\sz,A)$ in the fixed-design
+-condition $\vartheta^{*2}_j\ge c_{\rm bm}\log n/(n\varphi_0^2)$. Step~5 of the proof of Lemma~\ref{lem:B-floor} passes
+-from the first condition to the second with $c_{\rm bm}=c_\beta=C_\beta^2/16$. The factor $16$ is a product of three
+-losses: $2$, because $\vartheta^{*2}_j\ge b_j^2/2$ on $\mathcal E_1$; $4$, because $\varphi_0=\varphi/2$; and $2$, because
+-$\log(p\sqrt n)\ge\tfrac12\log n$. Hence
+-\[
+-  C_\beta>C_{\rm sel}(s,A)=4\sqrt{c_0(s,A)}\iff c_\beta>c_0(s,A),\qquad\text{and}\quad c_0(s,A)\ge c_0(\sz,A)\ \text{ for }\sz\le s .
+-\]
+-So $C_\beta>C_{\rm sel}(s,A)$ is sufficient for Proposition~\ref{thm:th-select}, for every $2\le p\le n^A$ and every
+-$\sz\in\{1,\dots,s\}$. It is not necessary and $C_{\rm sel}$ is not sharp: each step of the argument is conservative.
+-In the other direction, Lemma~\ref{lem:B-aux-below} shows that a constant below $\sqrt2$ is not sufficient.
+-
+-\emph{Values.} For $s=5$ and $A=2$: $j_0(5)=26$ and
+-$C_{\rm fd}(5,2)=10+3\,(52+5+\log27+1)=184+3\log27=193.887\ldots$, so $4C_{\rm fd}(5,2)=736+12\log27=775.5500\ldots$,
+-which exceeds $32\,(5\cdot3+2)=544$. Hence $c_0(5,2)=736+12\log27\approx775.55$ and
+-$C_{\rm sel}(5,2)=4\sqrt{c_0(5,2)}=111.394\ldots$. Proposition~\ref{thm:th-select} assumes the strict inequality
+-$C_\beta>C_{\rm sel}(5,2)$, so $C_\beta\ge111.4$ suffices. The second term of the maximum is the larger one for small
+-$k$ and $A$: $c_0(1,1)=128>4C_{\rm fd}(1,1)=80+12\log5\approx99.3$.
+-
+-\emph{When $p$ is a power of $n$.} The third loss is needed only when $p$ is small. If $p\ge n^{a}$ at the $n$
+-considered, for a fixed $a\in[0,A]$, then $\log(p\sqrt n)\ge(a+\tfrac12)\log n$, and the display in Step~5 gives
+-$J_n\subseteq J^{\rm samp}_n(c)$ with $c=(2a+1)C_\beta^2/16$. The proof of Proposition~\ref{thm:th-select} (Section~\ref{sec:B-proof-S}) uses $c_\beta$ only
+-through $c_\beta>c_0(s,A)$, this inclusion and (BM; $c_\beta$). So, for such $p$, it goes through with $c$ in place of
+-$c_\beta$ whenever
+-\[
+-  C_\beta>\frac{C_{\rm sel}(s,A)}{\sqrt{2a+1}}=\sqrt{\frac{8\,c_0(s,A)}{a+1/2}} .
+-\]
+-For $p=n^2$ (so $a=A=2$) and $s=5$ this is $C_\beta>C_{\rm sel}(5,2)/\sqrt5=\sqrt{8\,c_0(5,2)/2.5}=49.817\ldots$; the
+-inequality is strict, so $C_\beta\ge49.82$ suffices (the cutoff is approximately $49.8$). Both cutoffs are in the units
+-of Assumption~A7$'$(b), as multipliers of $\sqrt{\log(p\sqrt n)/n}$ in a lower bound on $\varphi\,\bbmin$, and
+-both come from the same conservative argument: $C_\beta\ge111.4$ is sufficient for every $2\le p\le n^2$, and
+-$C_\beta\ge49.82$ is shown to be sufficient only when $p=n^2$. Proposition~\ref{thm:th-select} is stated and proved with
+-$C_{\rm sel}(s,A)$; the smaller value is not used.
++\begin{remarkA}\label{lem:B-floor}
++The floors formerly stated here are Lemma~\ref{A2:design}, items (iii), (iv) and~(vi).
+ \end{remarkA}
+-
+-\paragraph{Classes of fixed designs.} Fix an integer $\sz\ge1$, $A\ge1$ and constants
+-$\mathbf c=(\mathsf B,\varphi_0,g_0,c_{\rm bm})$ with $\mathsf B>0$, $0<\varphi_0\le1$, $g_0>0$ and $c_{\rm bm}>c_0(\sz,A)$. For $n\ge3$ and $2\le p\le n^A$
+-let $\mathcal X_n(p)$ be the set of fixed designs $(X,\vartheta^*)$ with $X\in\R^{n\times p}$ and
+-$\abs{\supp\vartheta^*}=\sz\le K=\min(p,\lfloor n/2\rfloor)$ that satisfy (E; $\mathsf B$), (F$_\lambda$; $\varphi_0$) and (F$_w$;
+-$g_0$); let $\mathcal X^{\rm BM}_n(p)\subseteq\mathcal X_n(p)$ add (BM; $c_{\rm bm}$). Put
+-$\mathcal X_n=\bigcup_{2\le p\le n^A}\mathcal X_n(p)$ and $\mathcal X^{\rm BM}_n=\bigcup_p\mathcal X^{\rm BM}_n(p)$. For a fixed
+-design and $e\in\R^n$, let $\Pi_{X,\vartheta^*,e}$ be the posterior for the data $(X,\ \yr=X\vartheta^*+e)$, as in
+-Section~\ref{sec:B-cited}, and put
+-\[
+-  \delta^{\rm inc}(X,\vartheta^*,e):=\Pi_{X,\vartheta^*,e}\{S\not\supseteq J^{\rm samp}_n(c_{\rm bm})\},\qquad
+-  \delta^{\rm ex}(X,\vartheta^*,e):=1-\Pi_{X,\vartheta^*,e}(\Sz).
+-\]
+-Both are Borel functions of $(X,\vartheta^*,e)$: on $\{P^\perp_{\one}\yr\ne0\}$ they are finite sums and ratios of
+-continuous functions, and $J^{\rm samp}_n(c_{\rm bm})$ and $\Sz$ are given by finitely many Borel conditions on $\vartheta^*$.
+-
+-\begin{lemma}[Uniform fixed-design bound]\label{lem:B-unif}
+-For every $\eta>0$ there are $K_\eta<\infty$ and $N_\eta$, depending only on $(\eta,\sz,A,\mathbf c)$ and on the fixed prior constants $a_0,b_0$, such that for
+-every $n\ge N_\eta$
+-\[
+-  \sup_{(X,\vartheta^*)\in\mathcal X_n}\P_e\{\delta^{\rm inc}>K_\eta r_n\}\le\eta,\qquad
+-  \sup_{(X,\vartheta^*)\in\mathcal X^{\rm BM}_n}\P_e\{\delta^{\rm ex}>K_\eta r_n\}\le\eta .
+-\]
+-\end{lemma}
+-
+-\begin{proof}
+-Apply Proposition~\ref{prop:B-fd}(a) and~(b) at level $\eta$ with its common $K_\eta$ and $N_\eta$, which depend only on $(\eta,\sz,A,\mathbf c)$ and on the fixed prior constants $a_0,b_0$.
+-For $n\ge N_\eta$, each member of $\mathcal X_n$ satisfies the hypotheses of~(a), and each member of $\mathcal X_n^{\rm BM}$ those of~(b).
+-Taking the supremum of the respective tail probabilities over each class proves the bounds.
+-\end{proof}
+diff --git a/Manuscript/jrssb_draft/appendix/A0g_proof_S.tex b/Manuscript/jrssb_draft/appendix/A0g_proof_S.tex
+deleted file mode 100644
+index c8ec95ca..00000000
+--- a/Manuscript/jrssb_draft/appendix/A0g_proof_S.tex
++++ /dev/null
+@@ -1,191 +0,0 @@
+-% sections/05f_proof_S.tex -- Appendix B.6: proof of Theorem 3.3, Corollary 3.5 and the expectation form of Theorem 3.3(b).
+-
+-\subsubsection{Proof of Proposition~\ref{thm:th-select} and Proposition~\ref{cor:th-fixed}}\label{sec:B-proof-S}
+-
+-Every conclusion concerns the model marginal, which does not change under a deterministic shift and scaling of the
+-response, so we take unit noise. On an event that depends on the design alone, the standardised design satisfies the
+-conditions of the fixed-design result with constants free of $n$, $p$ and $\sz$. The noise is independent of the
+-design, so a tail bound uniform over all admissible designs integrates over the design. The statements on inclusion
+-probabilities and point estimates are deterministic consequences.
+-
+-We prove Proposition~\ref{thm:th-select} in the form of Remark~\ref{rem:th-thresholds}, which implies the $\OP$
+-statements, with $C_{\rm sel}(s,A)=4\sqrt{c_0(s,A)}$ of~\eqref{eq:B-csel}. Throughout,
+-Assumptions~A1--A6 hold with $1\le\sz\le s$, Assumption~A7$'$(a) holds, and
+-$C_\beta>C_{\rm sel}(s,A)$ is fixed.
+-
+-\begin{proof}[Proof of Proposition~\ref{thm:th-select}]
+-\emph{Step 0 (reduction).} Let $\Dn=(\Xr,\yr)$ with $\yr=\alpha^*\one+\Xr\bstar+\varepsilon$,
+-$\varepsilon\sim\Normal_n(0,\sigs^2I_n)$ independent of $\Xr$ (Assumption~A1, i.i.d.\ rows). Put
+-$\tilde y^{\mathrm r}:=(\yr-\alpha^*\one)/\sigs=\Xr(\bstar/\sigs)+e$ with $e:=\varepsilon/\sigs\sim\Normal_n(0,I_n)$,
+-independent of $\Xr$; $\alpha^*$ and $\sigs$ are deterministic. On the proof domain, Lemma~\ref{lem:B-score}(e) leaves
+-the model marginal unchanged: $\Pi(S\mid\Xr,\yr)=\Pi(S\mid\Xr,\tilde y^{\mathrm r})$ for every $S$. The map to the original
+-units acts on $(\beta,\sigma^2)$ only, so it does not change the model marginal, and $\PIP_j$, $\HPM$ and $\MPM$ are
+-functions of the model marginal. The new problem has $\alpha^*=0$, $\sigs=1$, coefficients $\bstar/\sigs$, the same
+-support $\Sz$, the same standardised effects $b_j=\abs{\beta^*_j}\sd(x_j)/\sigs$ and the same ratio
+-$\Var(x^\top\bstar)/\sigs^2$; the assumptions are statements about $x$, the $b_j$, this ratio, $\Sz$ and the noise law, so
+-they hold for it with the same constants. From now on $\alpha^*=0$,
+-$\sigs=1$, and $\bstar$ denotes the rescaled coefficient $\bstar/\sigs$; this is the setting of Lemma~\ref{lem:B-floor}.
+-\par\emph{Proof domain.} Data sets outside $\mathcal P_n$ count as failures: put
+-$\delta^{(a)}_n:=1-\Pi(S\supseteq J_n\mid\Dn)$ and $\delta^{(b)}_n:=1-\Pin{\Sz}$ on $\mathcal P_n$, and
+-$\delta^{(a)}_n=\delta^{(b)}_n:=1$ off it. Both lie in $[0,1]$. Since $1\le\sz\le s$, the statements are about a nonempty
+-$\Sz$; $\sz=0$ is not claimed.
+-\par\emph{Step 1 (design event; Lemma~\ref{lem:B-floor}).} Let $q_n=\min\{p,\lceil C_q\log n\rceil\}$,
+-$\mathcal E_{\rm des}=\mathcal E_1\cap\mathcal E_2(q_n)$, and
+-\[
+-  \mathbf c:=(M^{\rm sel}_E,\varphi_0,g_0,c_\beta)=(2s^2\bar\kappa/\varphi^2,\ \varphi/2,\ c_\psi/8,\ C_\beta^2/16),
+-\]
+-which depends only on $(s,\bar\kappa,\varphi,c_\psi,C_\beta)$. Let $n\ge\max\{3,2s,n_B(s,A,L),n_{C_q+1}\}$. By
+-Lemma~\ref{lem:B-window}(a) with $M=1$ and Assumptions~A4--A5 at the window $c=C_q+1$,
+-(H$_n$) holds. Lemma~\ref{lem:B-floor} gives:~(o) $\P(\mathcal E_{\rm des}^c)\le5n^Ae^{-c_2n/L^4}$; and, on
+-$\mathcal E_{\rm des}$: (i) $p_{\mathrm{ret}}=p\ge2$, $\supp\vartheta^*=\Sz$, $\sz\le K$; (ii) (E; $M^{\rm sel}_E$); (iii)
+-(F$_\lambda$; $\varphi_0$) on $\Sz\cup J$, $\abs J\le j_0$, with $0<\varphi_0\le\tfrac12$; (iv) (F$_w$; $g_0$) on $\Sz\cup J$,
+-$\abs J\le m^\sharp_n$, sizes clipped at $p$; (v) $\vartheta^{*2}_j\ge b_j^2/2$; (vi) $c_\beta>c_0(s,A)\ge c_0(\sz,A)$ and
+-$J_n\subseteq J^{\rm samp}_n(c_\beta)$, with $J_n=\Sz$ and (BM; $c_\beta$) if Assumption~A7$'$(b) holds at $n$;
+-(vii) $\mathcal E_{\rm des}$ is a measurable function of $\Xr$, and on $\{p_{\mathrm{ret}}=p\}$ the pair $(X,\vartheta^*)$ and
+-$J^{\rm samp}_n(c_\beta)$ are Borel functions of $\Xr$; $J_n$ is deterministic. Here $X=P^\perp_{\one}\Xr\DX^{-1}$ and
+-$\vartheta^*=\DX\bstar$.
+-\par Consequently, with the classes of Section~\ref{sec:B-design} at the support size $\sz=\sz(n)$ and with the
+-constants $\mathbf c$, so that $\mathsf B=M^{\rm sel}_E$ and $c_{\rm bm}=c_\beta>c_0(\sz,A)$ as those classes require: \emph{on
+-$\mathcal E_{\rm des}$, $(X,\vartheta^*)\in\mathcal X_n$; if Assumption~A7$'$(b) holds at $n$,
+-$(X,\vartheta^*)\in\mathcal X^{\rm BM}_n$.} Indeed $X$ is centred with $\norm{X_j}^2=n-1$ (definition of the
+-standardisation, $p_{\mathrm{ret}}=p$), $2\le p\le n^A$ (Assumption~A3), $\abs{\supp\vartheta^*}=\sz\le K$
+-by~(i), and (E), (F$_\lambda$), (F$_w$) and (BM) are (ii), (iii), (iv) and (vi). The condition (F$_w$) of
+-Definition~\ref{def:B-fd} quantifies over $\abs J\le m^\sharp_n$ with $m^\sharp_n$ formed from $(n,p,\sz)$, exactly as
+-in~(iv).
+-\par\emph{Step 2 (on $\mathcal E_{\rm des}$ the posterior is the fixed-design posterior).} On $\mathcal E_{\rm des}$, so
+-that $p_{\mathrm{ret}}=p$: $P^\perp_{\one}\yr=P^\perp_{\one}\Xr\bstar+P^\perp_{\one}e=X\DX\bstar+P^\perp_{\one}e=X\vartheta^*+P^\perp_{\one}e$.
+-The fixed-design data $(X,\ X\vartheta^*+e)$ of Section~\ref{sec:B-cited} have the same centred response,
+-$P^\perp_{\one}(X\vartheta^*+e)=X\vartheta^*+P^\perp_{\one}e$ because $P^\perp_{\one}X=X$, so the same $y$; and the same
+-$X$ (Lemma~\ref{lem:B-score}(e), replacing $\Xr$ by $X$). Hence, for every $S$,
+-\[
+-  \Pin{S}=\Pi_{X,\vartheta^*,e}(S)\qquad\text{on }\mathcal E_{\rm des}\cap\{P^\perp_{\one}\yr\ne0\}.
+-\]
+-On $\{P^\perp_{\one}\yr=0\}$ the data set is outside the proof domain and $\delta^{(a)}_n=\delta^{(b)}_n=1$ (Step~0); the
+-event is null, so the convention for $\Pi_{X,\vartheta^*,e}$ there plays no role. It is null because $P^\perp_{\one}e$ has a
+-nondegenerate Gaussian law on the $(n-1)$-dimensional space $\{v:\one^\top v=0\}$ and is independent of $\Xr$. Off this null
+-event, on $\mathcal E_{\rm des}$, $\Dn$ is in the proof domain, so $\delta^{(a)}_n=\Pi_{X,\vartheta^*,e}(S\not\supseteq J_n)$
+-and $\delta^{(b)}_n=\delta^{\rm ex}(X,\vartheta^*,e)$ there. By~(vi) and monotonicity, since $J_n\subseteq J^{\rm samp}_n(c_\beta)$
+-implies $\{S\not\supseteq J_n\}\subseteq\{S\not\supseteq J^{\rm samp}_n(c_\beta)\}$,
+-\[
+-  \delta^{(a)}_n\le\delta^{\rm inc}(X,\vartheta^*,e)\qquad\text{almost surely on }\mathcal E_{\rm des}.
+-\]
+-Independence: $e$ is independent of $\Xr$, hence of $\mathcal E_{\rm des}$ and of the Borel functions $(X,\vartheta^*)$
+-and $J^{\rm samp}_n(c_\beta)$ of $\Xr$ (Lemma~\ref{lem:B-floor}(vii)). No quantity computed from the response enters
+-$\mathcal E_{\rm des}$, $X$, $\vartheta^*$ or $J^{\rm samp}_n(c_\beta)$; $s_y$ enters only through $y$, inside the
+-posterior, after conditioning.
+-\par\emph{Step 3 (uniform transfer; Lemma~\ref{lem:B-unif}).} For $s'_0\in\{1,\dots,s\}$ and $\eta>0$ let
+-$K_\eta(s'_0)$ and $N_\eta(s'_0)$ be the constants of Lemma~\ref{lem:B-unif} for the classes with support size $s'_0$
+-and constants $\mathbf c$, valid since $c_\beta>c_0(s,A)\ge c_0(s'_0,A)$. Put
+-$K^\circ_\eta:=\max_{s'_0\le s}K_\eta(s'_0)$ and $N^\circ_\eta:=\max_{s'_0\le s}N_\eta(s'_0)$; they depend only on
+-$(\eta,s,A,\mathbf c)$, that is, on $(\eta,s,A,\bar\kappa,\varphi,c_\psi,C_\beta)$. The support size $\sz=\sz(n)$ may vary with
+-$n$. Let $n\ge\max\{3,2s,n_B,n_{C_q+1},N^\circ_\eta\}$ and $\sz=\sz(n)$. For a raw design $\mathsf X\in\mathcal E_{\rm des}$
+-set $\mathsf h_n(\mathsf X,e):=\ind{\delta^{\rm inc}(X(\mathsf X),\vartheta^*(\mathsf X),e)>K^\circ_\eta r_n}$, and set $\mathsf h_n(\mathsf X,e):=0$ for
+-$\mathsf X\notin\mathcal E_{\rm des}$; so $(X,\vartheta^*)$, which is defined only on
+-$\{p_{\mathrm{ret}}=p\}\supseteq\mathcal E_{\rm des}$, is never evaluated off $\mathcal E_{\rm des}$. This function is jointly
+-Borel by Step~1 (Lemma~\ref{lem:B-floor}(vii)) and the measurability of $\delta^{\rm inc}$ (Section~\ref{sec:B-design}).
+-By the independence of Step~2 and Fubini's theorem,
+-\begin{gather*}
+-  \P\big[\mathcal E_{\rm des}\cap\{\delta^{\rm inc}(X,\vartheta^*,e)>K^\circ_\eta r_n\}\big]=\E\{\mathsf h_n(\Xr,e)\}=\E\{\Phi_n(\Xr)\},\\
+-  \Phi_n(\mathsf X):=\int \mathsf h_n(\mathsf X,e)\,d\P_e(e)\le\eta\,\mathbf 1_{\mathcal E_{\rm des}}(\mathsf X),
+-\end{gather*}
+-by Lemma~\ref{lem:B-unif} at the actual support size $\sz$, since $(X,\vartheta^*)\in\mathcal X_n$ on
+-$\mathcal E_{\rm des}$ (Step~1). Thus the fixed-design upper-tail event, restricted to $\mathcal E_{\rm des}$, has
+-probability at most $\eta$. The same argument holds with $\delta^{\rm ex}$ and $\mathcal X^{\rm BM}_n$ at every such $n$ at
+-which Assumption~A7$'$(b) holds.
+-\par\emph{Step 4 (assembly of (a) and (b)).} Fix $\varepsilon\in(0,1)$. Let $n_P(\varepsilon,A,L)$ be the least integer
+-$\ge3$ with $5n^Ae^{-c_2n/L^4}\le\varepsilon/2$ for every $n\ge n_P$; it exists because the left side tends to $0$ and is
+-decreasing once $n\ge AL^4/c_2$. Put
+-\[
+-  K_\varepsilon:=K^\circ_{\varepsilon/2},\qquad
+-  n'_\varepsilon:=\max\big\{3,\ 2s,\ n_B(s,A,L),\ n_P(\varepsilon,A,L),\ N^\circ_{\varepsilon/2},\ \lceil c_\beta/\{c_\beta-c_0(s,A)\}\rceil\big\},
+-\]
+-which depend only on $\varepsilon$ and $(s,A,L,c_\psi,\bar\kappa,\varphi,C_\beta)$. The last term is the onset
+-$n\ge c_{\rm bm}/\{c_{\rm bm}-c_0(\sz,A)\}$ of Proposition~\ref{prop:B-fd} at $c_{\rm bm}=c_\beta$. Since $c_{\rm bm}/(c_{\rm bm}-c_0)$
+-is increasing in $c_0<c_{\rm bm}$ and $c_0(s,A)\ge c_0(\sz,A)$, it covers $c_\beta/\{c_\beta-c_0(\sz,A)\}$ for every $\sz\le s$; it
+-depends on $(s,A,C_\beta)$ only. The bound of Step~3 holds for $n\ge N^\circ_{\varepsilon/2}$, and a larger threshold keeps
+-it. The constants $K^\circ_{\varepsilon/2}$ and $N^\circ_{\varepsilon/2}$ are, as in Step~3, the
+-maxima over $1\le s'_0\le s$ of the multipliers and onsets of Lemma~\ref{lem:B-unif} at level $\varepsilon/2$.
+-\par(a) Let $n\ge\max\{n_{C_q+1},n'_\varepsilon\}$. By Steps~2 and~3, the failure event
+-$\mathcal P_n^c\cup\big[\mathcal P_n\cap\{1-\Pi(S\supseteq J_n\mid\Dn)>K_\varepsilon r_n\}\big]$ is contained, up to a null event,
+-in $\mathcal E_{\rm des}^c$ together with the fixed-design upper-tail event $\{\delta^{\rm inc}>K_\varepsilon r_n\}$
+-restricted to $\mathcal E_{\rm des}$: on $\mathcal E_{\rm des}\cap\{P^\perp_{\one}\yr\ne0\}$ the data set is in $\mathcal P_n$
+-and $\delta^{(a)}_n\le\delta^{\rm inc}$. By Lemma~\ref{lem:B-floor}(o) and Step~3, its probability is at most
+-$\P(\mathcal E_{\rm des}^c)+\varepsilon/2\le\varepsilon$. So $\P^*\{1-\Pi(S\supseteq J_n\mid\Dn)\le K_\varepsilon r_n\}\ge1-\varepsilon$,
+-with every data set outside $\mathcal P_n$ counted as a failure, whatever the size of $K_\varepsilon r_n$. $n_\beta$ is not
+-used: $J_n$ is defined at each $n$ and may be empty, and then $\delta^{(a)}_n=0$ on the domain. This is the form of
+-Remark~\ref{rem:th-thresholds}(a), and it implies $\Pi(S\supseteq J_n\mid\Dn)=1-\OP(r_n)$. By
+-Lemma~\ref{lem:B-post}(d) with $J=J_n$, for every $j\in J_n$, $1-\PIP_j\le\Pi(S\not\supseteq J_n\mid\Dn)$, so
+-$\max_{j\in J_n}(1-\PIP_j)=\OP(r_n)$, vacuous if $J_n=\emptyset$.
+-\par(b) Suppose that Assumption~A7$'$(b) holds with this $C_\beta$ for $n\ge n_\beta$, and let
+-$n\ge\max\{n_{C_q+1},n_\beta,n'_\varepsilon\}$. By Lemma~\ref{lem:B-floor}(vi) at this $n$, $J_n=\Sz$ and (BM; $c_\beta$)
+-holds on $\mathcal E_{\rm des}$, so $(X,\vartheta^*)\in\mathcal X^{\rm BM}_n$ there (Step~1), and on $\mathcal E_{\rm des}$,
+-$\delta^{(b)}_n=\delta^{\rm ex}(X,\vartheta^*,e)$ almost surely (Step~2). As in~(a), the failure event
+-$\mathcal P_n^c\cup\big[\mathcal P_n\cap\{1-\Pin{\Sz}>K_\varepsilon r_n\}\big]$ is contained, up to a null event, in
+-$\mathcal E_{\rm des}^c$ together with the fixed-design upper-tail event for $\delta^{\rm ex}$ restricted to
+-$\mathcal E_{\rm des}$; its probability is at most $\P(\mathcal E_{\rm des}^c)+\varepsilon/2\le\varepsilon$. Hence
+-$1-\Pin{\Sz}=\OP(r_n)$.
+-\par\emph{Inclusion probabilities.} Lemma~\ref{lem:B-post}(a) with $\Pi=\Pin{\cdot}$, extended by $0$ off $\Om$, gives,
+-for every data set in the domain, $\max_{j\le p}\abs{\PIP_j-\ind{j\in\Sz}}\le1-\Pin{\Sz}$. This is deterministic and holds
+-on the whole domain: a removed column has $\PIP_j=0$, and $\Pin{\Sz}=0$ when $\Sz$ contains a removed column or
+-$\sz>K$, so Lemma~\ref{lem:B-post}(a) applies with the zero extension.
+-\par\emph{Point estimates.} Let $\varepsilon\in(0,1)$ and $n\ge\max\{n_{C_q+1},n_\beta,n'_\varepsilon\}$ with in addition
+-$K_\varepsilon r_n<\tfrac12$, which holds for all large $n$ since $r_n\to0$. On $\{\delta^{(b)}_n\le K_\varepsilon r_n\}$ the
+-data set is in the domain and $\Pin{\Sz}>\tfrac12$, so by Lemma~\ref{lem:B-post}(b), $\HPM=\MPM=\Sz$ for every rule for
+-ties. Hence $\P^*(\HPM=\MPM=\Sz)\ge1-\varepsilon$ for all large $n$; as $\varepsilon$ is arbitrary,
+-$\P^*(\HPM=\MPM=\Sz)\to1$ along $n\ge n_\beta$.
+-\end{proof}
+-
+-\begin{proof}[Proof of Proposition~\ref{cor:th-fixed}]
+-Take $C_\beta:=C_{\rm sel}(s,A)+1>C_{\rm sel}$. For $n\ge3$ and $p\le n^A$, $\log(p\sqrt n)\le(A+\tfrac12)\log n$. If
+-$\bbmin\ge\underline b$, then $\varphi b_j\ge\varphi\underline b$ for every $j\in\Sz$, and
+-$\varphi\underline b\ge C_\beta\sqrt{(A+\tfrac12)\log n/n}$ implies $\varphi b_j\ge C_\beta\sqrt{\log(p\sqrt n)/n}$, which is
+-Assumption~A7$'$(b) at $n$. Since $\log n/n$ is decreasing on $n\ge3$, the condition
+-$C_\beta^2(A+\tfrac12)\log n/n\le\varphi^2\underline b^2$ holds for every $n\ge n^*$, where
+-$n^*=n^*(\underline b,\varphi,A,s)$ is the least integer $\ge3$ at which it holds; it exists because $\log n/n\to0$, and
+-$C_\beta$ depends on $(s,A)$ only. So $n_\beta\le n^*$, and Proposition~\ref{thm:th-select}(b) applies from
+-$\max\{n_{C_q+1},n^*,n'_\varepsilon\}$ on.
+-\end{proof}
+-
+-\paragraph{Expected posterior loss under Proposition~\ref{thm:th-select}(b).} The same conditioning, with the fixed-design
+-expectation bound in place of the tail bound, controls the mean of the loss; off the design event the loss is at most
+-one. This form is not used elsewhere, and nothing of the kind is claimed for part~(a).
+-
+-\begin{proposition}[Expectation bound]\label{prop:B-S-exp}
+-Under the hypotheses of Proposition~\ref{thm:th-select}(b) there are $C^\circ$ and $n''$, depending only on
+-$(s,A,L,c_\psi,\bar\kappa,\varphi,C_\beta)$, such that for every $n\ge\max\{n_{C_q+1},\,n_\beta,\,n''\}$
+-\[
+-  \E^*\{1-\Pin{\Sz}\}\le\E^*\delta^{(b)}_n\le C^\circ r_n+\P(\mathcal E_{\rm des}^c)\le C^\circ r_n+5n^Ae^{-c_2n/L^4}.
+-\]
+-Hence $\E^*\{1-\Pin{\Sz}\}=O(r_n)$ along $n\ge n_\beta$.
+-\end{proposition}
+-
+-Here $\delta^{(b)}_n$ is the loss of Step~0, equal to $1$ off the proof domain, so the first inequality holds for any
+-measurable $[0,1]$-valued convention off the domain. Nothing uniform over laws is claimed: the display is a bound at
+-each $n$, and its onset involves $n_{C_q+1}$ and $n_\beta$, which are properties of the sequence of laws, as in
+-Remark~\ref{rem:th-thresholds}.
+-
+-\begin{proof}
+-(1) \emph{Fixed-design bound.} Fix $s'_0\in\{1,\dots,s\}$ and let $n_{\rm E}(s'_0)$ and $C_{\rm E}(s'_0)$ be the constants of
+-Proposition~\ref{prop:B-fd-exp} for $\sz=s'_0$, $\mathsf B=M^{\rm sel}_E$, $\varphi_0$, $c_{\rm bm}=c_\beta$ and $g_0$, the constants $\mathbf c$
+-of Step~1, valid since $c_\beta>c_0(s,A)\ge c_0(s'_0,A)$. Every $(X,\vartheta^*)\in\mathcal X^{\rm BM}_n$ with support size
+-$s'_0$ satisfies its hypotheses at $n$: the size conditions $s'_0\le K$ and $2\le p\le n^A$, and (E), (F$_\lambda$),
+-(F$_w$; $g_0$) and (BM; $c_\beta$), are the defining conditions of $\mathcal X^{\rm BM}_n$; and the noise $e\sim\Normal_n(0,I_n)$
+-is unit Gaussian. So for $n\ge n_{\rm E}(s'_0)$, $\int\delta^{\rm ex}(X,\vartheta^*,e)\,d\P_e(e)\le C_{\rm E}(s'_0)r_n$ for every
+-such pair. Put $C^\circ:=\max_{s'_0\le s}C_{\rm E}(s'_0)$ and $n^\circ_{\rm E}:=\max_{s'_0\le s}n_{\rm E}(s'_0)$; they depend only
+-on $(s,A,\mathbf c)$, that is, on $(s,A,\bar\kappa,\varphi,c_\psi,C_\beta)$.
+-\par(2) \emph{Design event.} Let $n'':=\max\{3,2s,n_B(s,A,L),n^\circ_{\rm E}\}$ and $n\ge\max\{n_{C_q+1},n_\beta,n''\}$. By
+-Step~1 and Lemma~\ref{lem:B-floor}(vi), on $\mathcal E_{\rm des}$, $(X,\vartheta^*)\in\mathcal X^{\rm BM}_n$ at the actual
+-support size $\sz=\sz(n)$, and by Step~2, $\delta^{(b)}_n=\delta^{\rm ex}(X,\vartheta^*,e)$ almost surely on
+-$\mathcal E_{\rm des}$.
+-\par(3) \emph{Integration.} As in Step~3, set $\mathsf g_n(\mathsf X,e):=\delta^{\rm ex}(X(\mathsf X),\vartheta^*(\mathsf X),e)$ for
+-$\mathsf X\in\mathcal E_{\rm des}$ and $\mathsf g_n(\mathsf X,e):=0$ otherwise; it is jointly Borel and $[0,1]$-valued
+-(Lemma~\ref{lem:B-floor}(vii); Section~\ref{sec:B-design}). Since $0\le\delta^{(b)}_n\le1$, by Step~2, independence and
+-Fubini's theorem,
+-\begin{gather*}
+-  \E^*\delta^{(b)}_n\le\E\{\mathsf g_n(\Xr,e)\}+\P(\mathcal E_{\rm des}^c)=\E\{\Psi_n(\Xr)\}+\P(\mathcal E_{\rm des}^c),\\
+-  \Psi_n(\mathsf X):=\int \mathsf g_n(\mathsf X,e)\,d\P_e(e)\le C^\circ r_n\mathbf 1_{\mathcal E_{\rm des}}(\mathsf X),
+-\end{gather*}
+-by~(1) at $\sz$. Lemma~\ref{lem:B-floor}(o) bounds $\P(\mathcal E_{\rm des}^c)$. Since $5n^Ae^{-c_2n/L^4}/r_n\to0$, there
+-is an $n_{\rm r}(A,L)$, depending only on $(A,L)$, such that $5n^Ae^{-c_2n/L^4}\le r_n$ for every $n\ge n_{\rm r}(A,L)$. Thus
+-$\E^*\delta^{(b)}_n\le(C^\circ+1)r_n$ for every $n\ge\max\{n_{C_q+1},n_\beta,n'',n_{\rm r}(A,L)\}$, which gives the $O(r_n)$ bound.
+-\end{proof}
+diff --git a/Manuscript/jrssb_draft/appendix/A0i_cited_proofs.tex b/Manuscript/jrssb_draft/appendix/A0i_cited_proofs.tex
+index 7e8fe8ac..16cab606 100644
+--- a/Manuscript/jrssb_draft/appendix/A0i_cited_proofs.tex
++++ b/Manuscript/jrssb_draft/appendix/A0i_cited_proofs.tex
+@@ -2,8 +2,7 @@
+ 
+ \subsubsection{Proofs of the results of Section~\ref{sec:B-cited}}\label{sec:B-cited-proofs}
+ 
+-This section proves Propositions~\ref{prop:B-cutoff}, \ref{prop:B-conc}, \ref{prop:B-contract}, \ref{prop:B-fd},
+-\ref{prop:B-fd-exp} and~\ref{prop:B-lb}, in this order. The proofs use Sections~\ref{sec:B-notation}--\ref{sec:B-cited}
++This section proves Propositions~\ref{prop:B-conc} and~\ref{prop:B-contract}, in this order. The proofs use Sections~\ref{sec:B-notation}--\ref{sec:B-cited}
+ and the auxiliary lemmas below, and no result of Sections~\ref{sec:B-design}--\ref{sec:B-proof-M}. Besides elementary
+ facts, they take from the literature only the chi-square bounds of \citet{LaurentMassart2000}
+ (Lemma~\ref{lem:B-aux-chi}) and, in Lemma~\ref{lem:B-aux-transfer}, Sauer's lemma \citep{Sauer1972} and a relative
+@@ -11,9 +10,8 @@ deviation inequality of Vapnik--Chervonenkis type \citep{AnthonyShaweTaylor1993}
+ 
+ \paragraph{Auxiliary lemmas.} Lemmas~\ref{lem:B-aux-subg}--\ref{lem:B-aux-mix} collect facts on sub-Gaussian
+ variables, determinants, chi-square laws, the prior weights, ridge quadratic forms and a probability density that the
+-proofs below use. Three further lemmas are stated inside the proofs they serve: Lemmas~\ref{lem:B-aux-core}
+-and~\ref{lem:B-aux-transfer} in that of Proposition~\ref{prop:B-contract}, and Lemma~\ref{lem:B-aux-fd} in that of
+-Propositions~\ref{prop:B-fd} and~\ref{prop:B-fd-exp}.
++proofs below use. Two further lemmas are stated inside the proof they serve: Lemmas~\ref{lem:B-aux-core}
++and~\ref{lem:B-aux-transfer}, in that of Proposition~\ref{prop:B-contract}.
+ 
+ \begin{lemma}[Scalar sub-Gaussian facts]\label{lem:B-aux-subg}
+ Let $Y$ be a real random variable and $\mathsf c>0$ with $\E\exp(\lambda Y)\le\exp(\mathsf c^2\lambda^2/2)$ for every
+@@ -187,19 +185,6 @@ $\mathrm{ig}_c(v)=c^{a_0+1/2}v^{-a_0-3/2}e^{-c/v}/\Gamma(a_0+\frac12)$ and $Q:=u
+ which is $\mathsf m_c(S;u)$.
+ \end{proof}
+ 
+-\begin{proof}[Proof of Proposition~\ref{prop:B-cutoff}]
+-Put $\mathsf h_k:=\binom pk w(k)$. By~\eqref{eq:score},
+-$\mathsf h_{k+1}/\mathsf h_k=(p-k)/(2p-1-k)\le1/2$ for $1\le k<p$.
+-Since $\sz\ge1$, for every integer $m\ge\sz$,
+-\[
+- R_m\le\frac{\mathsf h_{\sz}}{w(\sz)}\sum_{k=m+1}^{\infty}2^{-(k-\sz)}
+-     =\binom p{\sz}2^{-(m-\sz)}.
+-\]
+-Take $m=\sz+\lceil(\log\binom p{\sz}+\tfrac{\sz+1}2\log n+\varrho)/\log2\rceil$.
+-Then $m\ge\sz$ and $R_m\le n^{-(\sz+1)/2}e^{-\varrho}$.
+-Both $m$ and $K$ qualify in Definition~\ref{def:B-msharp}, since $R_K=0$.
+-\end{proof}
+-
+ \begin{proof}[Proof of Proposition~\ref{prop:B-conc}]
+ Throughout, $\zeta_{ij}=(x_{ij}-\E x_j)/\sd(x_j)$ is coordinate $j$ of the standardised row $\zeta_i$, and $\mathsf Z$ is the
+ $n\times p$ matrix with rows $\zeta_i^\top$. Since $\Xr_j=(\E x_j)\one+\sd(x_j)\mathsf Z_j$,
+@@ -811,299 +796,3 @@ posterior probability of the set in~\eqref{eq:B-contract} is the same for the tw
+ holds with the constants of the unit-noise case at $(\mathsf B/\sigs^2,\mathsf B'/\sigs^2)$ in place of
+ $(\mathsf B,\mathsf B')$. They depend on $\sigs^2$ only through these two ratios.
+ \end{proof}
+-
+-\paragraph{Propositions~\ref{prop:B-fd} and~\ref{prop:B-fd-exp}: the bound at each $n$.}
+-Both conclusions of Proposition~\ref{prop:B-fd} follow from one bound on an expectation that holds at each $n$
+-(Lemma~\ref{lem:B-aux-fd}); the same lemma gives Proposition~\ref{prop:B-fd-exp}. Its proof uses
+-Lemmas~\ref{lem:B-aux-det}, \ref{lem:B-aux-chi}, \ref{lem:B-aux-prior} and~\ref{lem:B-aux-mix} and
+-Proposition~\ref{prop:B-cutoff}.
+-
+-\paragraph{Notation of the proof.} Fix $n\ge3$ and a fixed design $(X,\vartheta^*)$ with $2\le p\le n^A$ and
+-$1\le\sz\le K$. Write $\Pi:=\Pi_{X,\vartheta^*,e}$, $P_S:=P_{X_S}$ ($P_\emptyset=0$), and
+-\begin{gather*}
+-  \bar a_n:=a_0+\frac n2,\qquad \mathsf e:=P^\perp_{\one}e,\qquad \mathsf y:=P^\perp_{\one}\yr=\mu+\mathsf e,\\
+-  \hat b:=b_0s_y^2,\qquad \mathsf Q_S:=\mathsf y^\top(I-\mathsf M_S)\mathsf y ,
+-\end{gather*}
+-where $s_y^2=\norm{\mathsf y}^2/(n-1)$. The event $\{\mathsf y=0\}$ is null and is left out. Off this event $\Pi$ is a
+-continuous function of $e$, so every set below is measurable. The design is already standardised, so the standardised
+-response is $y=\mathsf y/s_y$, and $\mathsf Q_S=s_y^2\SSq_S$. For every $S\subseteq\set p$ (not only $S\in\Om$) put
+-\[
+-  \mathsf q(S):=w(\abs S)\,\mathsf D_S^{-1/2}\,(2\hat b+\mathsf Q_S)^{-\bar a_n}.
+-\]
+-Since $\varpi$ is proportional to $w$ and $2b_0+\SSq_S=(2\hat b+\mathsf Q_S)/s_y^2$, Lemma~\ref{lem:B-score}(a) gives
+-\begin{equation}\label{eq:B-fd-ratio}
+-  \Pi(S)=\frac{\mathsf q(S)}{\sum_{T\in\Om}\mathsf q(T)}\le\frac{\mathsf q(S)}{\mathsf q(\Sz)}\qquad(S\in\Om),
+-\end{equation}
+-because $\Sz\in\Om$. Lemma~\ref{lem:B-score}(b), (c), (d), (f) and Lemma~\ref{lem:B-aux-det} hold for every subset of
+-$\set p$, and in~(c) and~(f) the response may be any vector; we use them for $\mathsf y$ and $\mathsf Q_S$. The prior
+-constants are $a_0=b_0=0.01$; the proof uses only $0<a_0\le1$ and $b_0>0$, and its constants may depend on them.
+-
+-\paragraph{Constants.} Let $j_0=\lceil(2A+1)\sz\rceil+1$ and let $C_{\rm fd}=C_{\rm fd}(\sz,A)$ and $c_0=c_0(\sz,A)$ be as
+-in~\eqref{eq:B-csel}. For constants $\mathsf B\ge0$, $0<\varphi_0\le1$, $g_0>0$ and $c_{\rm bm}>c_0$ put
+-\begin{gather*}
+-  C_A:=8+3A,\qquad C_m:=2\sz+1+\frac{\sz A+\sz/2+1}{\log2},\qquad \bar\rho:=16(\mathsf B+1),\\
+-  C_t:=\{e\,C_A(1+1/g_0)\}^{1/2},\qquad \mathsf t_n:=C_t\,r_n,\qquad
+-  \mathsf k_j:=\sum_{i\ge0}(i+j+2)^{\sz}2^{-i}\quad(j=0,1,\dots),\\
+-  \bar\delta_n:=3\sqrt{\frac{\log n}{n-1}}+\frac{C_AC_m\log^2n}{n-1},\qquad
+-  \mathsf u_n:=\frac{2a_0+n}{(n-1)(1-\bar\delta_n)} .
+-\end{gather*}
+-Let $n_{\rm fd}$ be the least integer $\ge16$ such that every $n\ge n_{\rm fd}$ satisfies
+-\begin{equation}\label{eq:B-fd-nfd}
+-\begin{gathered}
+-  n\ge2\sz,\qquad n\ge\frac{c_{\rm bm}}{c_{\rm bm}-c_0},\qquad n-1\ge9\log n,\qquad (n-1)\varphi_0^2\ge1,\qquad
+-  \bar\delta_n\le\tfrac12,\\
+-  (\mathsf u_n-1)\,C_A\log n\le2\log2,\qquad \mathsf t_n\le\tfrac12,\qquad n\ge5\{\sz(A+1)+2\}\log n,\\
+-  16b_0(\mathsf B+1)+3\sqrt{(n-1)\log n}\le n+1 .
+-\end{gathered}
+-\end{equation}
+-Each condition holds for all large $n$ (for the sixth, $\bar\delta_n\log n\to0$), so $n_{\rm fd}$ is finite. It depends
+-only on $(\sz,A,\mathsf B,\varphi_0,g_0,c_{\rm bm},a_0,b_0)$.
+-
+-\begin{lemma}[Fixed-design bound at each $n$]\label{lem:B-aux-fd}
+-Fix $\sz\ge1$, $A\ge1$, $\mathsf B\ge0$, $0<\varphi_0\le1$, $g_0>0$ and $c_{\rm bm}>c_0(\sz,A)$. There is a constant
+-$C_{\rm E}$, depending only on $(\sz,A,\mathsf B,g_0,a_0,b_0)$, such that, for every $n\ge n_{\rm fd}$ and every fixed
+-design with $\abs{\supp\vartheta^*}=\sz$ that satisfies $2\le p\le n^A$, (E; $\mathsf B$), (F$_\lambda$; $\varphi_0$) and
+-(F$_w$; $g_0$) at that $n$, with unit Gaussian noise:
+-\begin{enumerate}[label=(\roman*)]
+-  \item $\int\Pi_{X,\vartheta^*,e}\{S\not\supseteq J^{\rm samp}_n(c_{\rm bm})\}\,d\P_e(e)\le C_{\rm E}\,r_n$;
+-  \item if (BM; $c_{\rm bm}$) also holds at that $n$, then $\int\{1-\Pi_{X,\vartheta^*,e}(\Sz)\}\,d\P_e(e)\le C_{\rm E}\,r_n$.
+-\end{enumerate}
+-\end{lemma}
+-
+-\begin{proof}
+-Let $n\ge n_{\rm fd}$ and let the design be as stated. Then $\log n\ge1$, and $\sz\le K$ because $n\ge2\sz$ and
+-$\sz\le p$. By (F$_\lambda$; $\varphi_0$) and (F$_w$; $g_0$), $X_{\Sz\cup J}$ has full column rank for every
+-$J\subseteq\set p\setminus\Sz$ with $\abs J\le\max\{j_0,m^\sharp_n\}$. For such $J$ put
+-$\mathsf c_J:=\norm{(P_{\Sz\cup J}-P_{\Sz})\mathsf e}^2$ ($\mathsf c_\emptyset=0$). A model $S$ is \emph{underfitted} if
+-$\Sz\not\subseteq S$; for such $S$ put $S^+:=S\cup\Sz$. All column spaces lie in $\one^\perp$, so $P_S\mathsf e=P_Se$,
+-and $\mu\in\operatorname{col}(X_{\Sz})$.
+-
+-\emph{Step 1 (the good event).} Let $\mathcal G$ be the event on which
+-\begin{itemize}[leftmargin=3.2em,labelwidth=2.6em,labelsep=0.5em,align=left]
+-  \item[(G1)] $\abs{\norm{\mathsf e}^2-(n-1)}\le3\sqrt{(n-1)\log n}$;
+-  \item[(G2)] $\norm{P_{\Sz}\mathsf e}^2\le C_A\sz\log n$;
+-  \item[(G3)] $\mathsf c_J\le C_A\abs J\log n$ for every $J\subseteq\set p\setminus\Sz$ with $1\le\abs J\le m^\sharp_n$;
+-  \item[(G4)] $\norm{(P_{S^+}-P_S)\mathsf e}^2\le C_{\rm fd}\log n$ for every underfitted $S$ with
+-    $\abs{S\setminus\Sz}\le j_0$.
+-\end{itemize}
+-Then $\P_e(\mathcal G^c)\le5/n$. Indeed, $\norm{\mathsf e}^2\sim\chi^2_{n-1}$, and for an orthogonal projection $P$ of
+-rank $d$ with range in $\one^\perp$, $\norm{P\mathsf e}^2\sim\chi^2_d$. We use Lemma~\ref{lem:B-aux-chi}(a).
+-(G1): take $x=\log n$; since $n-1\ge4\log n$, $2\sqrt{(n-1)x}+2x\le3\sqrt{(n-1)\log n}$; the failure probability is at
+-most $2/n$.
+-(G2): $d=\sz$ and $x=\log n$ give the bound $2\sz+3\log n\le C_A\sz\log n$, with failure probability at most $1/n$.
+-(G3): $P_{\Sz\cup J}-P_{\Sz}$ is a projection of rank $j:=\abs J$. Take $x_j:=j\log(2p)+\log n$. There are at most $p^j$
+-sets $J$ of size $j$, so the failure probability is at most $\sum_{j\ge1}p^je^{-x_j}\le1/n$, and
+-$2j+3x_j\le j\{2+3\log2+3A+3\}\log n\le C_Aj\log n$.
+-(G4): $P_{S^+}-P_S$ is a projection of rank at most $\sz$, and there are at most $(j_0+1)p^{j_0}2^{\sz}$ such $S$ (choose
+-$S\setminus\Sz$ and $S\cap\Sz$). Take $x:=j_0\log p+\sz\log2+\log(j_0+1)+\log n$; then the failure probability is at
+-most $1/n$, and $2\sz+3x\le\{2\sz+3[Aj_0+\sz+\log(j_0+1)+1]\}\log n=C_{\rm fd}\log n$.
+-
+-\emph{Step 2 (consequences on $\mathcal G$).} For $J\subseteq\set p\setminus\Sz$ with $\abs J\le m^\sharp_n$ put
+-$\mathsf a_J:=2\hat b+\norm{(I-P_{\Sz\cup J})\mathsf y}^2$; note that $(I-P_{\Sz\cup J})\mathsf y=(I-P_{\Sz\cup J})\mathsf e$.
+-Let $\mathsf r:=\mathsf r_g$ at $g=(n-1)\varphi_0^2$; since $g\ge1$, $\mathsf r\le2/(n+1)$. On $\mathcal G$:
+-\begin{enumerate}[label=(2\alph*)]
+-  \item $\norm{\mathsf e}^2\le2(n-1)$, $\norm{\mathsf y}^2\le4n(\mathsf B+1)$ and $\mathsf r\norm{\mathsf y}^2\le8(\mathsf B+1)$;
+-  \item $(n-1)(1-\bar\delta_n)\le\mathsf a_J\le2n$, and hence $\bar a_n/\mathsf a_J\le\mathsf u_n/2\le2$;
+-  \item $b_0/2\le\hat b\le8b_0(\mathsf B+1)$.
+-\end{enumerate}
+-(2a): by (G1) and $9\log n\le n-1$; then $\norm{\mathsf y}^2\le2\norm\mu^2+2\norm{\mathsf e}^2\le2n\mathsf B+4(n-1)$ by
+-(E; $\mathsf B$). (2b): by Proposition~\ref{prop:B-cutoff} with $\varrho=\frac12\log n$ and $\binom p{\sz}\le n^{A\sz}$,
+-$\sz+m^\sharp_n\le C_m\log n$. So, by (G1)--(G3),
+-\[
+-  \norm{(I-P_{\Sz\cup J})\mathsf e}^2=\norm{\mathsf e}^2-\norm{P_{\Sz}\mathsf e}^2-\mathsf c_J
+-  \ge(n-1)-3\sqrt{(n-1)\log n}-C_A(\sz+\abs J)\log n\ge(n-1)(1-\bar\delta_n).
+-\]
+-The upper bound is $\mathsf a_J\le2\hat b+\norm{\mathsf e}^2\le2n$, by (2c), (G1) and the last condition
+-of~\eqref{eq:B-fd-nfd}. Since $\bar\delta_n\le\frac12$ and $a_0\le1$, $\mathsf u_n\le2(2a_0+n)/(n-1)\le4$. (2c): the upper
+-bound is (2a) with $n/(n-1)\le2$; the lower bound is
+-$\norm{\mathsf y}^2\ge\norm{(I-P_{\Sz})\mathsf e}^2\ge(n-1)/2$, the case $J=\emptyset$ of the display in~(2b), which does not use~(2c).
+-
+-\emph{Step 3 (models larger than the cutoff).} We show that
+-\begin{equation*}
+-  \E_e\big[\mathbf 1_{\mathcal G}\,\Pi\{\abs S>m^\sharp_n\}\big]\le C_1n^{-1/2},\qquad
+-  C_1:=2^{\sz/2}\{16(\mathsf B+1)\}^{a_0+1/2}\,e^{3+\bar\rho/3}/c_{\rm IG},
+-\end{equation*}
+-where $b_-:=b_0/2$, $b'_+:=8b_0(\mathsf B+1)$ and $c_{\rm IG}:=\min_{3/4\le v\le5/4}\mathrm{ig}_{b'_+}(v)>0$. The function
+-$c\mapsto(2c+Q)^{-\bar a_n}$ is decreasing. So, by (2c) and Lemma~\ref{lem:B-aux-mix}, on $\mathcal G$, for every
+-$S\subseteq\set p$,
+-\[
+-  \frac{\mathsf q(S)}{\mathsf q(\Sz)}\le\frac{w(\abs S)}{w(\sz)}\cdot
+-  \frac{\mathsf D_S^{-1/2}(2b_-+\mathsf Q_S)^{-\bar a_n}}{\mathsf D_{\Sz}^{-1/2}(2b'_++\mathsf Q_{\Sz})^{-\bar a_n}}
+-  =\Big(\frac{b'_+}{b_-}\Big)^{a_0+1/2}\frac{w(\abs S)}{w(\sz)}\cdot\frac{\mathsf m_{b_-}(S;\mathsf y)}{\mathsf m_{b'_+}(\Sz;\mathsf y)} .
+-\]
+-Let $\mathsf f(u):=(2\pi)^{-(n-1)/2}\exp\{-\norm{u-\mu}^2/2\}$, the density of $\mathsf y$ on $\one^\perp$. We claim that, on
+-$\mathcal G$,
+-\begin{equation*}
+-  \mathsf m_{b'_+}(\Sz;\mathsf y)\ge c_{\rm IG}\,e^{-3-\bar\rho/3}\,\mathsf D_{\Sz}^{-1/2}\,n^{-1/2}\,\mathsf f(\mathsf y).
+-\end{equation*}
+-By Lemma~\ref{lem:B-score}(f) with $g=(n-1)\varphi_0^2$, which (F$_\lambda$; $\varphi_0$) allows for $\Sz$, and by (2a),
+-$\mathsf Q_{\Sz}\le\norm{(I-P_{\Sz})\mathsf e}^2+\mathsf r\norm{\mathsf y}^2\le\norm{\mathsf e}^2+\bar\rho/2$. Hence, for $v\ge\frac34$,
+-\begin{gather*}
+-  \frac{\mathsf n_{\Sz,v}(\mathsf y)}{\mathsf f(\mathsf y)}
+-  =\mathsf D_{\Sz}^{-1/2}v^{-(n-1)/2}\exp\Big\{\frac{\norm{\mathsf e}^2}2-\frac{\mathsf Q_{\Sz}}{2v}\Big\}
+-  \ge\mathsf D_{\Sz}^{-1/2}e^{-\bar\rho/3}\,e^{F(v)},\\
+-  F(v):=-\frac{n-1}2\log v+\frac{\norm{\mathsf e}^2}2\Big(1-\frac1v\Big).
+-\end{gather*}
+-Here $F(1)=0$, $F'(1)=\{\norm{\mathsf e}^2-(n-1)\}/2$, and, for $\frac34\le v\le\frac54$ and $\norm{\mathsf e}^2\le2(n-1)$,
+-$\abs{F''(v)}\le\frac{n-1}{2v^2}+\frac{\norm{\mathsf e}^2}{v^3}\le6(n-1)$. Let $I$ be the interval $[1,1+n^{-1/2}]$ if
+-$\norm{\mathsf e}^2\ge n-1$ and $[1-n^{-1/2},1]$ otherwise; $I\subseteq[\frac34,\frac54]$ since $n\ge16$. On $I$,
+-$F'(1)(v-1)\ge0$, so $F(v)\ge-3(n-1)(v-1)^2\ge-3$. Therefore
+-$\mathsf m_{b'_+}(\Sz;\mathsf y)\ge c_{\rm IG}\int_I\mathsf n_{\Sz,v}(\mathsf y)\,dv
+-\ge c_{\rm IG}\,n^{-1/2}\mathsf D_{\Sz}^{-1/2}e^{-\bar\rho/3-3}\mathsf f(\mathsf y)$, which is the claim.
+-
+-By~\eqref{eq:B-fd-ratio}, the two displays, $\mathsf D_{\Sz}\le(n+1)^{\sz}$ (Lemma~\ref{lem:B-score}(b)) and
+-$\E_e\{\mathsf m_{b_-}(S;\mathsf y)/\mathsf f(\mathsf y)\}=\int_{\one^\perp}\mathsf m_{b_-}(S;u)\,du=1$, for every integer $m$,
+-\[
+-  \E_e\big[\mathbf 1_{\mathcal G}\,\Pi\{\abs S>m\}\big]
+-  \le2^{-\sz/2}C_1\,(n+1)^{\sz/2}n^{1/2}\sum_{S\in\Om:\,\abs S>m}\frac{w(\abs S)}{w(\sz)}
+-  =2^{-\sz/2}C_1\,(n+1)^{\sz/2}n^{1/2}R_m .
+-\]
+-At $m=m^\sharp_n$, $R_m\le n^{-(\sz+2)/2}$ by Definition~\ref{def:B-msharp}, and $(1+1/n)^{\sz/2}\le2^{\sz/2}$.
+-
+-\emph{Step 4 (supersets of the true model).} For an integer $j_1\ge0$ let
+-\[
+-  \mathsf L_{j_1}:=\sum_{J\subseteq\set p\setminus\Sz:\ j_1<\abs J\le m^\sharp_n}\frac{\mathsf q(\Sz\cup J)}{\mathsf q(\Sz)} .
+-\]
+-We show that $\E_e[\mathbf 1_{\mathcal G}\mathsf L_{j_1}]\le e^{\bar\rho}\,\mathsf k_{j_1}\,\mathsf t_n^{\,j_1+1}$. Let
+-$J\subseteq\set p\setminus\Sz$ with $j:=\abs J\in[1,m^\sharp_n]$. Add the elements of $J$ to $\Sz$ one at a time. By
+-Lemma~\ref{lem:B-score}(d) and (F$_w$; $g_0$), each step multiplies $\mathsf D$ by at least
+-$\upsilon_n(g_0)\ge(n+1)/(1+1/g_0)$, so $(\mathsf D_{\Sz}/\mathsf D_{\Sz\cup J})^{1/2}\le\{(1+1/g_0)/(n+1)\}^{j/2}$. By
+-Lemma~\ref{lem:B-score}(f), $\mathsf Q_{\Sz\cup J}\ge\norm{(I-P_{\Sz\cup J})\mathsf y}^2$ and
+-$\mathsf Q_{\Sz}\le\norm{(I-P_{\Sz})\mathsf y}^2+\mathsf r\norm{\mathsf y}^2
+-=\norm{(I-P_{\Sz\cup J})\mathsf y}^2+\mathsf c_J+\mathsf r\norm{\mathsf y}^2$. So, on $\mathcal G$, by (2a), (2b) and (G3),
+-\[
+-  \Big(\frac{2\hat b+\mathsf Q_{\Sz}}{2\hat b+\mathsf Q_{\Sz\cup J}}\Big)^{\bar a_n}
+-  \le\Big(1+\frac{\mathsf c_J+\mathsf r\norm{\mathsf y}^2}{\mathsf a_J}\Big)^{\bar a_n}
+-  \le\exp\Big\{\frac{\mathsf u_n}2\,\mathsf c_J+\bar\rho\Big\}
+-  \le e^{\bar\rho}\,n^{(\mathsf u_n-1)C_Aj/2}\,e^{\mathsf c_J/2}\,\ind{\mathsf c_J\le C_Aj\log n} .
+-\]
+-Since $\mathsf c_J\sim\chi^2_j$, Lemma~\ref{lem:B-aux-chi}(b) with $\tau=C_Aj\log n$ and the sixth condition
+-of~\eqref{eq:B-fd-nfd}, $n^{(\mathsf u_n-1)C_A/2}\le2$, give
+-\[
+-  \E_e\Big[\mathbf 1_{\mathcal G}\frac{\mathsf q(\Sz\cup J)}{\mathsf q(\Sz)}\Big]
+-  \le\frac{w(\sz+j)}{w(\sz)}\,e^{\bar\rho}\,2^j\Big\{\frac{e\,C_A(1+1/g_0)\log n}{n+1}\Big\}^{j/2}
+-  \le\frac{w(\sz+j)}{w(\sz)}\,e^{\bar\rho}\,(2\mathsf t_n)^j .
+-\]
+-There are $\binom{p-\sz}{j}$ sets $J$ of size $j$, so, by Lemma~\ref{lem:B-aux-prior}(b) and $\mathsf t_n\le\frac12$,
+-\[
+-  \E_e[\mathbf 1_{\mathcal G}\mathsf L_{j_1}]\le e^{\bar\rho}\sum_{j>j_1}(j+1)^{\sz}\mathsf t_n^{\,j}
+-  \le e^{\bar\rho}\,\mathsf t_n^{\,j_1+1}\sum_{i\ge0}(i+j_1+2)^{\sz}2^{-i}=e^{\bar\rho}\,\mathsf k_{j_1}\,\mathsf t_n^{\,j_1+1}.
+-\]
+-
+-\emph{Step 5 (underfitted models).} Let $S$ be underfitted, $J:=S\setminus\Sz$, so that $S^+=\Sz\cup J$, and
+-$d:=\abs{\Sz\setminus S}\in[1,\sz]$. By Lemma~\ref{lem:B-aux-prior}(a), Lemma~\ref{lem:B-aux-det}(b) and
+-Lemma~\ref{lem:B-score}(c),
+-\begin{equation*}
+-  \frac{\mathsf q(S)}{\mathsf q(S^+)}
+-  =\frac{w(\abs S)}{w(\abs{S^+})}\Big(\frac{\mathsf D_{S^+}}{\mathsf D_S}\Big)^{1/2}
+-   \Big(\frac{2\hat b+\mathsf Q_{S^+}}{2\hat b+\mathsf Q_S}\Big)^{\bar a_n}
+-  \le(2p)^d(n+1)^{d/2}\Big(\frac{2\hat b+\mathsf Q_{S^+}}{2\hat b+\mathsf Q_S}\Big)^{\bar a_n}
+-  \le(2p)^{\sz}(n+1)^{\sz/2}
+-\end{equation*}
+-for every data set. We sharpen this when $\abs J\le\min\{j_0,m^\sharp_n\}$ and the lost signal
+-$\mathsf d_S:=\norm{(I-P_S)\mu}^2$ (formed here with $P_S$, not with $\mathsf M_S$ as in the proof of Lemma~\ref{lem:B-aux-core}) satisfies $\mathsf d_S\ge c_0\log n$: then, on $\mathcal G$,
+-\begin{equation*}
+-  \frac{\mathsf q(S)}{\mathsf q(S^+)}\le2^{\sz}e^{\bar\rho}\,n^{-2}.
+-\end{equation*}
+-Put $\mathsf w_S:=\norm{(P_{S^+}-P_S)\mathsf y}^2$. Since $(P_{S^+}-P_S)\mu=(I-P_S)\mu$, (G4) and $c_0\ge4C_{\rm fd}$ give
+-$\mathsf w_S^{1/2}\ge\mathsf d_S^{1/2}-(C_{\rm fd}\log n)^{1/2}\ge\mathsf d_S^{1/2}/2$, so
+-$\mathsf w_S\ge\mathsf d_S/4\ge(c_0/4)\log n$. By Lemma~\ref{lem:B-score}(f),
+-$2\hat b+\mathsf Q_S\ge2\hat b+\norm{(I-P_S)\mathsf y}^2=\mathsf a_J+\mathsf w_S$; and, since
+-$\lmin(G_{S^+})\ge(n-1)\varphi_0^2$ by (F$_\lambda$; $\varphi_0$), $2\hat b+\mathsf Q_{S^+}\le\mathsf a_J+\mathsf r\norm{\mathsf y}^2$.
+-By (2a) and (2b), $\bar a_n\,\mathsf r\norm{\mathsf y}^2/\mathsf a_J\le\bar\rho$, so
+-\[
+-  \Big(\frac{2\hat b+\mathsf Q_{S^+}}{2\hat b+\mathsf Q_S}\Big)^{\bar a_n}
+-  \le e^{\bar\rho}\Big(1+\frac{\mathsf w_S}{\mathsf a_J}\Big)^{-\bar a_n}
+-  \le e^{\bar\rho}\exp\Big\{-\min\Big(\frac{\mathsf w_S}8,\frac n5\Big)\Big\}.
+-\]
+-The last step uses $\bar a_n\ge n/2$ and $\mathsf a_J\le2n$: if $\mathsf w_S\le\mathsf a_J$, then
+-$\log(1+\mathsf w_S/\mathsf a_J)\ge(\log2)\,\mathsf w_S/\mathsf a_J$ by concavity, and $\frac n2\cdot\frac{\log2}{2n}\ge\frac18$;
+-otherwise $\bar a_n\log2\ge n/5$. Now $\mathsf w_S/8\ge(c_0/32)\log n\ge\{\sz(A+1)+2\}\log n$, by the definition of $c_0$,
+-and $n/5\ge\{\sz(A+1)+2\}\log n$ by~\eqref{eq:B-fd-nfd}. With $(2p)^{\sz}(n+1)^{\sz/2}\le2^{\sz}n^{\sz(A+1)}$ this gives the
+-sharpened bound.
+-
+-Finally, if $\abs J\le j_0$ and $S\not\supseteq J^{\rm samp}_n(c_{\rm bm})$, then $\mathsf d_S\ge c_0\log n$. Indeed
+-$(I-P_S)\mu=(I-P_S)X_{\Sz\setminus S}\vartheta^*_{\Sz\setminus S}$, so, by Lemma~\ref{lem:B-aux-det}(c),
+-(F$_\lambda$; $\varphi_0$) and the definition of $J^{\rm samp}_n(c_{\rm bm})$, for some $j\in J^{\rm samp}_n(c_{\rm bm})\setminus S$,
+-\[
+-  \mathsf d_S\ge\lmin(G_{S^+})\,\vartheta^{*2}_j\ge(n-1)\varphi_0^2\cdot\frac{c_{\rm bm}\log n}{n\varphi_0^2}
+-  =\Big(1-\frac1n\Big)c_{\rm bm}\log n\ge c_0\log n,
+-\]
+-the last step being the condition $n\ge c_{\rm bm}/(c_{\rm bm}-c_0)$.
+-
+-\emph{Step 6 (assembly).} Let $\mathcal U:=\{S\in\Om:\abs S\le m^\sharp_n,\ S\not\supseteq J^{\rm samp}_n(c_{\rm bm})\}$. Every
+-$S\in\mathcal U$ is underfitted, $J=S\setminus\Sz$ has $\abs J\le m^\sharp_n$, and at most $2^{\sz}$ models $S$ share the
+-same $J$. Write $\mathsf q(S)/\mathsf q(\Sz)=\{\mathsf q(S)/\mathsf q(S^+)\}\{\mathsf q(S^+)/\mathsf q(\Sz)\}$ and use the sharpened
+-bound of Step~5 when $\abs J\le j_0$ and the first bound otherwise. On $\mathcal G$,
+-\[
+-  \sum_{S\in\mathcal U}\frac{\mathsf q(S)}{\mathsf q(\Sz)}
+-  \le4^{\sz}e^{\bar\rho}\,n^{-2}\,(1+\mathsf L_0)+2^{\sz}(2p)^{\sz}(n+1)^{\sz/2}\,\mathsf L_{j_0},
+-\]
+-where the term $1$ is for $J=\emptyset$. By Step~4, $p\le n^A$, $n+1\le2n$ and $j_0+1\ge(2A+1)\sz+2$,
+-\begin{align*}
+-  2^{\sz}(2p)^{\sz}(n+1)^{\sz/2}\,\E_e[\mathbf 1_{\mathcal G}\mathsf L_{j_0}]
+-  &\le2^{5\sz/2}e^{\bar\rho}\,\mathsf k_{j_0}C_t^{\,j_0+1}\,n^{\sz(A+1/2)}\Big(\frac{\log n}n\Big)^{(j_0+1)/2}\\
+-  &\le2^{5\sz/2}e^{\bar\rho}\,\mathsf k_{j_0}C_t^{\,j_0+1}\Big(\frac{j_0}e\Big)^{j_0/2}r_n ,
+-\end{align*}
+-because $(\log n)^{(j_0+1)/2}n^{-1}=r_n(\log n)^{j_0/2}n^{-1/2}$ and $\sup_{x>1}(\log x)^{j_0/2}x^{-1/2}=(j_0/e)^{j_0/2}$.
+-By~\eqref{eq:B-fd-ratio},
+-\begin{equation}\label{eq:B-fd-split}
+-  \Pi\{S\not\supseteq J^{\rm samp}_n(c_{\rm bm})\}
+-  \le\mathbf 1_{\mathcal G^c}+\mathbf 1_{\mathcal G}\,\Pi\{\abs S>m^\sharp_n\}+\mathbf 1_{\mathcal G}\sum_{S\in\mathcal U}\frac{\mathsf q(S)}{\mathsf q(\Sz)} .
+-\end{equation}
+-Take expectations and use Steps~1, 3 and~4, $\mathsf t_n\le\frac12$ and $n^{-2}\le n^{-1}\le n^{-1/2}\le r_n$. This
+-gives~(i) with
+-\[
+-  C_{\rm E}:=5+C_1+4^{\sz}e^{\bar\rho}(1+e^{\bar\rho}\mathsf k_0)
+-  +2^{5\sz/2}e^{\bar\rho}\,\mathsf k_{j_0}C_t^{\,j_0+1}(j_0/e)^{j_0/2}+e^{\bar\rho}\,\mathsf k_0C_t .
+-\]
+-For~(ii), (BM; $c_{\rm bm}$) says that $J^{\rm samp}_n(c_{\rm bm})=\Sz$. A model $S\in\Om$ with $S\ne\Sz$ then has
+-$\abs S>m^\sharp_n$, or lies in $\mathcal U$, or is $\Sz\cup J$ with $1\le\abs J\le m^\sharp_n$. So $1-\Pi(\Sz)$ is at most
+-the right side of~\eqref{eq:B-fd-split} plus $\mathbf 1_{\mathcal G}\mathsf L_0$, and
+-$\E_e[\mathbf 1_{\mathcal G}\mathsf L_0]\le e^{\bar\rho}\mathsf k_0C_t\,r_n$ by Step~4. This is~(ii) with the same $C_{\rm E}$.
+-\end{proof}
+-
+-\begin{proof}[Proof of Proposition~\ref{prop:B-fd}]
+-Let the sequence be as in the statement, let $n_{\rm fd}$ and $C_{\rm E}$ be those of Lemma~\ref{lem:B-aux-fd} for
+-$(\sz,A,\mathsf B,\varphi_0,g_0,c_{\rm bm})$, and let $n\ge\max\{n_{\rm s},n_{\rm fd}\}$. Then $\sz\le K$, and
+-Lemma~\ref{lem:B-aux-fd} applies to $(X_n,\vartheta^*_n)$. By Markov's inequality, for every $\varepsilon>0$,
+-\[
+-  \P_e\Big[\Pi_{X,\vartheta^*,e}\{S\not\supseteq J^{\rm samp}_n(c_{\rm bm})\}>\frac{C_{\rm E}}\varepsilon\,r_n\Big]\le\varepsilon ,
+-\]
+-and, under (BM; $c_{\rm bm}$), the same holds for $1-\Pi_{X,\vartheta^*,e}(\Sz)$. These are~(a) and~(b), in the sense of
+-Remark~\ref{rem:th-thresholds}, with the multiplier $K_\varepsilon=C_{\rm E}/\varepsilon$ and the threshold
+-$\max\{n_{\rm s},n_{\rm fd}\}$. Here $C_{\rm E}$ depends only on $(\sz,A,\mathsf B,g_0,a_0,b_0)$, and $n_{\rm fd}$ depends only on these constants, $\varphi_0$ and $c_{\rm bm}$.
+-By~\eqref{eq:B-fd-nfd}, $n_{\rm fd}\ge c_{\rm bm}/\{c_{\rm bm}-c_0(\sz,A)\}$. Neither $C_{\rm E}$ nor $n_{\rm fd}$ depends on the sequence:
+-at each $n\ge n_{\rm fd}$ the two bounds hold for every fixed design that satisfies the hypotheses at that $n$.
+-Thus for each $\eta>0$ take $K_\eta=C_{\rm E}/\eta$ and $N_\eta=n_{\rm fd}$, so the bounds apply along the stated sequence from $\max\{n_{\rm s},N_\eta\}$.
+-\end{proof}
+-
+-\begin{proof}[Proof of Proposition~\ref{prop:B-fd-exp}]
+-Take $n_{\rm E}:=n_{\rm fd}$ of~\eqref{eq:B-fd-nfd} and $C_{\rm E}$ of Lemma~\ref{lem:B-aux-fd}, both for
+-$(\sz,A,\mathsf B,\allowbreak\varphi_0,g_0,c_{\rm bm})$. A fixed design as in the statement, at an $n\ge n_{\rm E}$, satisfies the
+-hypotheses of Lemma~\ref{lem:B-aux-fd}(ii), which is the bound claimed.
+-\end{proof}
+-
+-\begin{proof}[Proof of Proposition~\ref{prop:B-lb}]
+-Take a data set in the proof domain. If a column of $\Sz$ is constant in the sample, the method removes it, no model
+-of the posterior equals $\Sz$, and $\Pin{\Sz}=0$. Otherwise $\Sz$ is a set of retained columns, and we use the setting
+-of Lemma~\ref{lem:B-score}, in which $p$ is the number of retained columns; $\sz+1\le K$ gives $\sz<p$ there. Let
+-$j\notin\Sz$ and $S:=\Sz\cup\{j\}$. Then $S\in\Om$, and, by Lemma~\ref{lem:B-score}(a),
+-\[
+-  \frac{\Pin{S}}{\Pin{\Sz}}
+-  =\frac{w(\sz+1)}{w(\sz)}\Big(\frac{\mathsf D_{\Sz}}{\mathsf D_S}\Big)^{1/2}
+-   \Big(\frac{2b_0+\SSq_{\Sz}}{2b_0+\SSq_S}\Big)^{a_0+n/2}
+-  \ge\frac{\sz+1}{2p-1-\sz}\cdot\frac1{\sqrt{n+1}} .
+-\]
+-The inequality uses $w(\sz+1)/w(\sz)=(\sz+1)/(2p-1-\sz)$ from~\eqref{eq:score}, $\mathsf D_S/\mathsf D_{\Sz}\le n+1$
+-(Lemma~\ref{lem:B-aux-det}(b)) and $\SSq_S\le\SSq_{\Sz}$ (Lemma~\ref{lem:B-score}(c)). There are $p-\sz$ such models,
+-and
+-\[
+-  (\sz+1)(p-\sz)-(2p-1-\sz)=(\sz-1)(p-\sz-1)\ge0
+-\]
+-because $1\le\sz<p$. Summing over $j$,
+-\[
+-  1-\Pin{\Sz}\ \ge\sum_{j\notin\Sz}\Pin{\Sz\cup\{j\}}\ \ge\ \frac{\Pin{\Sz}}{\sqrt{n+1}} ,
+-\]
+-so $\Pin{\Sz}\le\sqrt{n+1}/(1+\sqrt{n+1})$, which is the claim.
+-\end{proof}
