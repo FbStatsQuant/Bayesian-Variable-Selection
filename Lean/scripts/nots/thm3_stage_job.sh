@@ -62,6 +62,9 @@ echo "Mathlib up to date (no rebuild); mode=$MODE"
 lean --version
 lean --version | grep -q "version 4.35.0-rc2.*commit 11acb17ec6b07a8f9e9173e6845197929540936b" || { echo "ABORT: wrong toolchain"; exit 2; }
 
+echo "################ check.sh $ALLOW_FLAG"
+time bash scripts/check.sh $ALLOW_FLAG; C=$?
+echo "check.sh exit $C"
 echo "################ statement_guard.sh"
 if [[ ! -f tasks/SHORT/guard/files.sha256 ]]; then
   echo "info: extracting SHORT guard baseline a6741f15 into staged /tmp copy only"
@@ -72,9 +75,6 @@ if [[ ! -f tasks/SHORT/guard/files.sha256 ]]; then
 fi
 time bash scripts/statement_guard.sh --no-build; G=$?
 echo "statement_guard.sh exit $G"
-echo "################ check.sh $ALLOW_FLAG"
-time bash scripts/check.sh $ALLOW_FLAG; C=$?
-echo "check.sh exit $C"
 if (( G == 0 )) || [[ ! -s tasks/SHORT/guard/files.sha256 ]]; then :; fi
 cp .lake/check_build.log "$SMC_LEAN/logs/thm3-$LABEL-$J-check_build.log" 2>/dev/null
 echo "--- errors in the build log:"; grep -E "^error" .lake/check_build.log | head -40
