@@ -8,7 +8,7 @@ Paper `03_theory.tex` (954a81f1) l.84–92 ("Sparse sets and thresholds") and l.
 
 > The level `M` is fixed first, and the threshold `n₀(M)` may depend on it: `n₀(M)` depends on `M`, the fixed
 > constants and the threshold of Assumptions `a:th-subg`–`a:th-nec` at the window `c = C_q M + 1`, with `C_q` as in
-> Remark `rem:th-thresholds`, and it also ensures `n ≥ 3` and `√n / log n ≥ M`.
+> the display `eq:csel` of the main text, and it also ensures `n ≥ 3` and `√n / log n ≥ M`.
 
 `thm_th_dist` leaves `n₀` existential (it matches the displayed theorem). This companion states the remark (signed
 Theorem 1, `THM1.md` §1.2 last sentence and note 2: "The size clause does not move `n₀(M)`"):

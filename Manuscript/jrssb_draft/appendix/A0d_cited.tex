@@ -1,17 +1,14 @@
 % sections/05c_cited.tex -- Appendix B.3: definitions and results used by the assemblies (proved in 05h_cited_proofs).
 
-\subsubsection{Results used in the proofs of Propositions~\ref{thm:th-dist} and~\ref{thm:th-select}}\label{sec:B-cited}
+\subsubsection{Results used in the proof of Proposition~\ref{thm:th-dist}}\label{sec:B-cited}
 
-The proofs of Propositions~\ref{thm:th-dist} and~\ref{thm:th-select} combine the results stated in this section with the
-design lemmas of Section~\ref{sec:B-design}. The statements come first so that Sections~\ref{sec:B-design}--\ref{sec:B-proof-S} can be read without
+The proof of Proposition~\ref{thm:th-dist} combines the results stated in this section with the
+design lemmas of Section~\ref{sec:B-design}. The statements come first so that Sections~\ref{sec:B-design}--\ref{sec:B-proof-D} can be read without
 interruption; the proofs, which use none of those sections, are in Section~\ref{sec:B-cited-proofs}.
 
-The results are used as follows. Propositions~\ref{prop:B-cutoff} and~\ref{prop:B-conc} serve the design lemmas of
+The results are used as follows. Proposition~\ref{prop:B-conc} serves the design lemmas of
 Section~\ref{sec:B-design}. Proposition~\ref{prop:B-contract} serves Proposition~\ref{thm:th-dist}
-(Section~\ref{sec:B-proof-D}). Proposition~\ref{prop:B-fd} serves Proposition~\ref{thm:th-select}, and
-Proposition~\ref{prop:B-fd-exp} the bound on the expected posterior loss, Proposition~\ref{prop:B-S-exp}
-(Section~\ref{sec:B-proof-S}). Proposition~\ref{prop:B-lb} is the
-lower bound quoted in Section~\ref{sec:results}; no proof uses it.
+(Section~\ref{sec:B-proof-D}).
 
 \paragraph{Fixed designs.} A \emph{fixed design} is a pair $(X,\vartheta^*)$ with $X\in\R^{n\times p}$,
 $P^\perp_{\one}X=X$, $\norm{X_j}^2=n-1$ for every $j$, and $\vartheta^*\in\R^p$. Put $\Sz:=\supp\vartheta^*$,
@@ -21,31 +18,9 @@ $\Pi_{X,\vartheta^*,e}$ denotes the posterior of Section~\ref{sec:model} compute
 convention that it is the point mass at $\emptyset$ when $P^\perp_{\one}\yr=0$, a null event. By
 Lemma~\ref{lem:B-score}(e), $\alpha^*$ does not affect the model marginal.
 
-\begin{definition}[Data-free size cutoff]\label{def:B-msharp}
-Let $p\ge2$ and $\sz\le K=\min(p,\lfloor n/2\rfloor)$. With $w$ of~\eqref{eq:score}, put, for every integer $m$,
-\[
-  R_m:=\sum_{k=\max\{0,m+1\}}^{K}\binom pk\frac{w(k)}{w(\sz)}\qquad(\text{an empty sum is }0),
-\]
-the prior mass of the models of size larger than $m$ relative to that of $\Sz$. For real $\varrho$ let
-\[
-  m^\sharp_n(\varrho):=\min\big\{m\in\mathbb Z:\ m\ge\sz,\ R_m\le n^{-(\sz+1)/2}e^{-\varrho}\big\},\qquad
-  m^\sharp_n:=m^\sharp_n(\tfrac12\log n).
-\]
-\end{definition}
-
-$R_m$ depends on $(p,\sz,K,m)$ only, and $R_K=0$; so the minimum exists and $m^\sharp_n(\varrho)\le K$. The cutoff
-depends on the unknown $\sz$, so it is not computed from the data; it is a fixed number at each $n$.
-
-\begin{proposition}[Location of the cutoff]\label{prop:B-cutoff}
-If $p\ge2$, $1\le\sz\le K$ and $\varrho\ge0$, then
-\[
-  m^\sharp_n(\varrho)\le\min\Big\{K,\ \sz+\Big\lceil\frac{\log\binom p{\sz}+\frac{\sz+1}2\log n+\varrho}{\log2}\Big\rceil\Big\}.
-\]
-\end{proposition}
-
 \begin{definition}[Conditions on a fixed design]\label{def:B-fd}
-Let $(X,\vartheta^*)$ be a fixed design, let $K=\min(p,\lfloor n/2\rfloor)$, and let $j_0=\lceil(2A+1)\sz\rceil+1$.
-For constants $\mathsf B,\mathsf B'\ge0$, $c_D>0$, $0<\varphi_0\le1$, $g_0>0$ and $c_{\rm bm}>0$, and an integer $m\ge0$:
+Let $(X,\vartheta^*)$ be a fixed design and let $K=\min(p,\lfloor n/2\rfloor)$.
+For constants $\mathsf B,\mathsf B'\ge0$ and $c_D>0$, and an integer $m\ge0$:
 \begin{itemize}[leftmargin=6.2em,labelwidth=5.7em,labelsep=0.5em,align=left]
   \item[(E; $\mathsf B$)] \emph{energy}: $\norm{\mu}^2\le n\mathsf B$;
   \item[(C; $\mathsf B'$)] \emph{coefficient size}: $\norm{\vartheta^*}^2\le n\mathsf B'$;
@@ -54,21 +29,16 @@ For constants $\mathsf B,\mathsf B'\ge0$, $c_D>0$, $0<\varphi_0\le1$, $g_0>0$ an
       \binom{p-\sz}{j}^{-1}\sum_{J\subseteq\set p\setminus\Sz,\ \abs J=j}\Big(\frac{\mathsf D_{\Sz}}{\mathsf D_{\Sz\cup J}}\Big)^{1/2}
       \le\{c_D(n+1)\}^{-j/2};
     \]
-  \item[(F$_\lambda$; $\varphi_0$)] \emph{floor on the window}: $\lmin\{G_{\Sz\cup J}/(n-1)\}\ge\varphi_0^2$ for every
-    $J\subseteq\set p\setminus\Sz$ with $\abs J\le j_0$, $J=\emptyset$ included;
-  \item[(F$_w$; $g_0$)] \emph{rank on larger sets}: $\lmin(G_{\Sz\cup J})\ge g_0$ for every $J\subseteq\set p\setminus\Sz$
-    with $\abs J\le m^\sharp_n$, the cutoff of Definition~\ref{def:B-msharp} formed from $(n,p,\sz)$;
-  \item[(BM; $c_{\rm bm}$)] \emph{beta-min}: $\min_{j\in\Sz}\vartheta^{*2}_j\ge c_{\rm bm}\log n/(n\varphi_0^2)$.
 \end{itemize}
 \end{definition}
 
-\noindent Two further objects of a fixed design are used with these conditions. For $c_{\rm bm}>0$ and $0<\varphi_0\le1$, the
-\emph{sample signal set} and the \emph{size cutoff} of the contraction bound are
-\begin{gather*}
-  J^{\rm samp}_n(c_{\rm bm}):=\Big\{j\in\Sz:\vartheta^{*2}_j\ge\frac{c_{\rm bm}\log n}{n\varphi_0^2}\Big\},\\
+\noindent A further object of a fixed design is used with these conditions: the \emph{size cutoff} of the contraction
+bound,
+\begin{equation}\label{eq:B-mnt}
   m_n(t):=\min\Big\{K,\ \sz+\Big\lceil\frac{\sz\log(2p)+\frac{\sz+2}2\log(n+1)+3t}{\log2}\Big\rceil\Big\}\quad(t\in\R).
-\end{gather*}
-The set $J^{\rm samp}_n(c_{\rm bm})$ is determined by the design.
+\end{equation}
+% Temporary anchor (T2 cut 2026-12-08): A1_thm1.tex cites def:B-msharp for m_n(t); remove once T1 points it to eq:B-mnt.
+\label{def:B-msharp}%
 
 \paragraph{Design events.} Let the rows $x_1,\dots,x_n$ be i.i.d.\ copies of $x\in\R^p$, with $2\le p\le n^A$,
 $\Var(x_j)\in(0,\infty)$ for every $j$, and $n\ge3$. For an integer $q\ge1$ put $q':=\min(q,p)$, and let
@@ -154,54 +124,3 @@ $t\ge16$.
 The event $\mathcal E^{\rm int}_t$ controls
 the sample mean of the noise, which enters the fitted density through the plug-in intercept
 (Lemma~\ref{lem:B-hell}(b)).
-
-\paragraph{Fixed-design selection.} Consider a sequence of fixed designs $(X_n,\vartheta^*_n)_{n\ge n_{\rm s}}$ with
-unit noise, $\sz\ge1$ fixed, $2\le p=p_n\le n^A$ for a fixed $A\ge1$ ($p\gg n$ allowed), and $\sz\le K$ eventually.
-Let $r_n=\rn$ and, for $k=1,2,\dots$, let $j_0(k):=\lceil(2A+1)k\rceil+1$, so that $j_0(\sz)$ is the $j_0$ of
-Definition~\ref{def:B-fd}. Put
-\begin{equation}\label{eq:B-csel}
-\begin{gathered}
-  C_{\rm fd}(k,A):=2k+3\big[A\,j_0(k)+k+\log\{j_0(k)+1\}+1\big],\\
-  c_0(k,A):=\max\{4C_{\rm fd}(k,A),\ 32[k(A+1)+2]\},\\
-  C_{\rm sel}(s,A):=4\sqrt{c_0(s,A)},\qquad c_0(s,A)=\max_{1\le s'_0\le s}c_0(s'_0,A).
-\end{gathered}
-\end{equation}
-Both terms of the maximum are nondecreasing in $k$, since $j_0(k)$ is; so $c_0(k,A)$ is nondecreasing in $k$. This gives
-the last equality, and in particular $c_0(\sz,A)\le c_0(s,A)$ when $\sz\le s$. In the proof of
-Proposition~\ref{prop:B-fd} (Section~\ref{sec:B-cited-proofs}), $C_{\rm fd}(\sz,A)\log n$ bounds the noise in the
-directions lost by a model that omits a true predictor, and the second term makes the gain from a true predictor
-exceed its prior and Occam costs. Remark~\ref{rem:B-csel} gives numerical values and shows how $C_{\rm sel}$ enters
-Proposition~\ref{thm:th-select}.
-
-\begin{proposition}[Fixed-design selection: the two conclusions used below]\label{prop:B-fd}
-Fix constants $0<\varphi_0\le1$, $0<g_0<\infty$ and $0\le\mathsf B<\infty$, and suppose that $(X_n,\vartheta^*_n)$ satisfies (E;
-$\mathsf B$), (F$_\lambda$; $\varphi_0$) and (F$_w$; $g_0$) at every $n\ge n_{\rm s}$. The probability is over $e$ only.
-\begin{enumerate}[label=(\alph*)]
-  \item For every fixed $c_{\rm bm}>c_0(\sz,A)$: $\Pi_{X,\vartheta^*,e}\{S\not\supseteq J^{\rm samp}_n(c_{\rm bm})\}=\OP(r_n)$.
-  \item If also (BM; $c_{\rm bm}$) holds at every $n\ge n_{\rm s}$ for a fixed $c_{\rm bm}>c_0(\sz,A)$: $1-\Pi_{X,\vartheta^*,e}(\Sz)=\OP(r_n)$.
-\end{enumerate}
-For each $\eta>0$, both tail bounds hold with a common multiplier $K_\eta$ and onset $N_\eta$:
-the probability that the respective loss exceeds $K_\eta r_n$ is at most $\eta$ for each
-$n\ge N_\eta$ and each fixed design satisfying the respective hypotheses at that $n$.
-These constants depend only on $(\eta,\sz,A,\varphi_0,\mathsf B,g_0,c_{\rm bm})$ and on the fixed prior constants $a_0,b_0$,
-with $N_\eta\ge c_{\rm bm}/\{c_{\rm bm}-c_0(\sz,A)\}$.
-\end{proposition}
-
-\begin{proposition}[Fixed-design expectation bound]\label{prop:B-fd-exp}
-Let $c_{\rm bm}>c_0(\sz,A)$ and fix $(\mathsf B,\varphi_0,g_0)$ as above. There are $n_{\rm E}$ and $C_{\rm E}$, depending only on
-$(\sz,A,\mathsf B,\varphi_0,c_{\rm bm},g_0)$ and on the fixed prior constants $a_0,b_0$, such that for every $n\ge n_{\rm E}$ and every fixed design that satisfies, at that $n$,
-$\sz\le K$, $2\le p\le n^A$, (E; $\mathsf B$), (F$_\lambda$; $\varphi_0$), (F$_w$; $g_0$) and (BM; $c_{\rm bm}$), with unit Gaussian
-noise,
-\[
-  \int\{1-\Pi_{X,\vartheta^*,e}(\Sz)\}\,d\P_e(e)\le C_{\rm E}\,r_n .
-\]
-\end{proposition}
-
-The condition (F$_\lambda$; $\varphi_0$) includes the case $J=\emptyset$, that is, the floor
-$\lmin\{G_{\Sz}/(n-1)\}\ge\varphi_0^2$ on the true model itself.
-
-\begin{proposition}[Rate lower bound]\label{prop:B-lb}
-For every data set in the proof domain, if $1\le\sz<p$ and $\sz+1\le K$, then $1-\Pin{\Sz}\ge1/(1+\sqrt{n+1})$.
-\end{proposition}
-
-Proposition~\ref{prop:B-lb} is the bound stated after Remark~\ref{rem:th-thresholds}; it is not used in the proofs.
