@@ -129,7 +129,7 @@ theorem lilV_eq {k : ℕ} {Ω : Type*} [MeasurableSpace Ω] (Q : Measure ((Fin k
     (P : Measure Ω) (Z : ℕ → Ω → (Fin k → ℝ) × ℝ) (hA8a : FixedCandA8a k Q P Z)
     (o : Option (Fin k)) : lilV Q P Z o = ∫ z, (popZ z.1 o * epsC Q z) ^ 2 ∂Q := by
   have hg : Measurable fun z : (Fin k → ℝ) × ℝ => (lilG Q o z) ^ 2 := (measurable_lilG Q o).pow_const 2
-  have h := integral_map (hA8a.Z_meas 0).aemeasurable hg.aestronglyMeasurable
+  have h := integral_map (μ := P) (hA8a.Z_meas 0).aemeasurable hg.aestronglyMeasurable
   rw [hA8a.Z_law 0] at h
   exact h.symm
 
@@ -173,12 +173,13 @@ theorem lilSet_ae {k : ℕ} {Ω : Type*} [MeasurableSpace Ω] (Q : Measure ((Fin
         rw [hA8a.Z_law i, hA8a.Z_law 0]⟩
     exact h0.comp hg
   have hmean : ∫ ω, lilW Q Z o 0 ω ∂P = 0 := by
-    have h := integral_map (hA8a.Z_meas 0).aemeasurable hg.aestronglyMeasurable
+    have h := integral_map (μ := P) (hA8a.Z_meas 0).aemeasurable hg.aestronglyMeasurable
     rw [hA8a.Z_law 0] at h
     exact h.symm.trans (integral_lilG Q hQ o)
   have hL2 : MemLp (lilW Q Z o 0) 2 P := by
-    have h := memLp_lilG Q hA8b hQ.toPopMoments o
-    rw [← hA8a.Z_law 0] at h
+    have h : MemLp (lilG Q o) 2 (P.map (Z 0)) := by
+      rw [hA8a.Z_law 0]
+      exact memLp_lilG Q hA8b hQ.toPopMoments o
     exact (memLp_map_measure_iff hg.aestronglyMeasurable (hA8a.Z_meas 0).aemeasurable).mp h
   have hev := hartman_wintner_upper_eventually P hP (lilW Q Z o)
     (measurable_lilW Q Z hA8a.Z_meas o) hindep hident hmean hL2 _ hδ
@@ -299,7 +300,8 @@ theorem lemma_L {k : ℕ} {Ω : Type*} [MeasurableSpace Ω] (Q : Measure ((Fin k
         simp only [dotProduct, Zmat_tmulVec_uVec_apply, sq]
     _ = ∑ x ∈ (Finset.univ : Finset (Option S)).image (Option.map Subtype.val),
           (∑ i ∈ Finset.range n, lilW Q Z x i ω) ^ 2 :=
-        (Finset.sum_image fun _ _ _ _ h => hinj h).symm
+        (Finset.sum_image (f := fun x => (∑ i ∈ Finset.range n, lilW Q Z x i ω) ^ 2)
+          fun _ _ _ _ h => hinj h).symm
     _ ≤ ∑ o : Option (Fin k), (∑ i ∈ Finset.range n, lilW Q Z o i ω) ^ 2 :=
         Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) fun _ _ _ => sq_nonneg _
     _ ≤ 2 * (scoreV Q + 1) * (n : ℝ) * L := hsum

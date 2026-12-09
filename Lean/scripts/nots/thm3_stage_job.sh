@@ -65,7 +65,22 @@ lean --version | grep -q "version 4.35.0-rc2.*commit 11acb17ec6b07a8f9e9173e6845
 echo "################ check.sh $ALLOW_FLAG"
 time bash scripts/check.sh $ALLOW_FLAG; C=$?
 echo "check.sh exit $C"
-echo "################ statement_guard.sh"
+echo "################ baseline immutability vs 9ae4b5eb"
+BASE_DIFF=$(git -C "$STAGE/clone" diff 9ae4b5eb HEAD -- \
+  Lean/lean-toolchain Lean/lakefile.toml Lean/lake-manifest.json \
+  Lean/SmcBvs/Model Lean/SmcBvs/Prior Lean/SmcBvs/Posterior Lean/SmcBvs/Hellinger \
+  Lean/SmcBvs/LinAlg Lean/SmcBvs/Assumptions Lean/SmcBvs/Design Lean/SmcBvs/Dist \
+  Lean/SmcBvs/Probability Lean/SmcBvs/Scale Lean/SmcBvs/Size \
+  Lean/SmcBvs/ThmD Lean/SmcBvs/ThmS Lean/SmcBvs/Cor2G)
+if [[ -z "$BASE_DIFF" ]]; then
+  echo "BASE9AE PASS: zero diffs on all 14 verified mains & dependencies vs 9ae4b5eb"
+  B=0
+else
+  echo "BASE9AE FAIL: unexpected diffs vs 9ae4b5eb"
+  echo "$BASE_DIFF" | head -40
+  B=1
+fi
+echo "################ statement_guard.sh (diagnostic vs a6741f15)"
 if [[ ! -f tasks/SHORT/guard/files.sha256 ]]; then
   echo "info: extracting SHORT guard baseline a6741f15 into staged /tmp copy only"
   mkdir -p tasks/SHORT/guard
@@ -75,9 +90,8 @@ if [[ ! -f tasks/SHORT/guard/files.sha256 ]]; then
 fi
 time bash scripts/statement_guard.sh --no-build; G=$?
 echo "statement_guard.sh exit $G"
-if (( G == 0 )) || [[ ! -s tasks/SHORT/guard/files.sha256 ]]; then :; fi
 cp .lake/check_build.log "$SMC_LEAN/logs/thm3-$LABEL-$J-check_build.log" 2>/dev/null
 echo "--- errors in the build log:"; grep -E "^error" .lake/check_build.log | head -40
-echo "SUMMARY $LABEL $HEAD guard=$([[ $G == 0 ]] && echo PASS || echo FAIL) check=$([[ $C == 0 ]] && echo PASS || echo FAIL)"
+echo "SUMMARY $LABEL $HEAD base9ae=$([[ $B == 0 ]] && echo PASS || echo FAIL) guard_a6741=$([[ $G == 0 ]] && echo PASS || echo FAIL) check=$([[ $C == 0 ]] && echo PASS || echo FAIL)"
 echo "end $(date -Is)"
-(( G == 0 && C == 0 ))
+(( C == 0 && B == 0 ))

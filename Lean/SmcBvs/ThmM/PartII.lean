@@ -319,7 +319,7 @@ theorem thm_mis_partII {k : ℕ} {Ω : Type*} [MeasurableSpace Ω]
     exact postProb_univ_eq_one hn1 _
   have e3 := Finset.sum_filter_add_sum_filter_not (Finset.univ : Finset (Finset (Fin k)))
     (fun S => S0C Q ⊆ S) (fun S => postModel (prefixData Z n ω) S)
-  simp only [Finset.filter_True] at e2
+  simp only [Finset.filter_true] at e2
   show 1 - _ = _
   linarith
 

@@ -168,9 +168,10 @@ theorem isProb_Px {k : ℕ} (Q : Measure ((Fin k → ℝ) × ℝ)) (hQ : PopMome
   (Measure.isProbabilityMeasure_map_iff measurable_fst.aemeasurable).mpr hQ.prob
 
 theorem memLp_Px {k : ℕ} (Q : Measure ((Fin k → ℝ) × ℝ)) (hQ : PopMoments Q) (j : Fin k) :
-    MemLp (fun x : Fin k → ℝ => x j) 2 (Q.map Prod.fst) := by
-  rw [memLp_map_measure_iff (measurable_pi_apply j).aestronglyMeasurable measurable_fst.aemeasurable]
-  exact hQ.x_memLp j
+    MemLp (fun x : Fin k → ℝ => x j) 2 (Q.map Prod.fst) :=
+  (memLp_map_measure_iff
+    (continuous_apply j : Continuous fun x : Fin k → ℝ => x j).aestronglyMeasurable
+    measurable_fst.aemeasurable).mpr (hQ.x_memLp j)
 
 theorem integral_Px {k : ℕ} (Q : Measure ((Fin k → ℝ) × ℝ)) (f : (Fin k → ℝ) → ℝ) (hf : Continuous f) :
     ∫ x, f x ∂(Q.map Prod.fst) = ∫ z, f z.1 ∂Q :=
@@ -186,7 +187,7 @@ theorem LcC_nonneg {k : ℕ} (Q : Measure ((Fin k → ℝ) × ℝ)) (hQ : PopA8 
 /-- **Step 1, the `λ_max` bound** (with `tr Σ`): `E_x((x - m)ᵀu)² ≤ tr Σ ‖u‖²` (Cauchy–Schwarz, pointwise). -/
 theorem Px_quad_le {k : ℕ} (Q : Measure ((Fin k → ℝ) × ℝ)) (hQ : PopMoments Q) (u : Fin k → ℝ) :
     ∫ x, (∑ j, (x j - popMeanX Q j) * u j) ^ 2 ∂(Q.map Prod.fst) ≤ LcC Q * ∑ j, u j ^ 2 := by
-  haveI := isProb_Px Q hQ
+  have := isProb_Px Q hQ
   have hsq : ∀ j, Integrable (fun x : Fin k → ℝ => (x j - popMeanX Q j) ^ 2) (Q.map Prod.fst) :=
     fun j => ((memLp_Px Q hQ j).sub (memLp_const (popMeanX Q j))).integrable_sq
   have hint : Integrable (fun x : Fin k → ℝ => (∑ j, (x j - popMeanX Q j) ^ 2) * ∑ j, u j ^ 2)
@@ -206,7 +207,7 @@ theorem Px_quad_le {k : ℕ} (Q : Measure ((Fin k → ℝ) × ℝ)) (hQ : PopMom
         simp only [popCovX, Matrix.of_apply, sq]
 
 theorem dmC_pos {k : ℕ} (Q : Measure ((Fin k → ℝ) × ℝ)) (hQ : PopA8 Q) (hk : 0 < k) : 0 < dmC Q := by
-  haveI : Nonempty (Fin k) := ⟨⟨0, hk⟩⟩
+  have : Nonempty (Fin k) := ⟨⟨0, hk⟩⟩
   obtain ⟨j, -, hj⟩ := Finset.exists_min_image Finset.univ (fun j : Fin k => popCovX Q j j)
     Finset.univ_nonempty
   have hle : popCovX Q j j ≤ ⨅ l : Fin k, popCovX Q l l :=
@@ -291,7 +292,7 @@ theorem tendsto_condVarV {k : ℕ} {Ω : Type*} [MeasurableSpace Ω] (Q : Measur
   rw [mul_zero] at h
   refine h.congr fun n => ?_
   unfold condVarV condMeanV
-  ring
+  rw [div_pow, mul_one_div, div_div]
 
 theorem tendsto_sumsq_xbar {k : ℕ} {Ω : Type*} [MeasurableSpace Ω] (Q : Measure ((Fin k → ℝ) × ℝ))
     (P : Measure Ω) (Z : ℕ → Ω → (Fin k → ℝ) × ℝ) (hA8a : FixedCandA8a k Q P Z) {ω : Ω}
@@ -352,7 +353,7 @@ theorem tendsto_betaBar_S {k : ℕ} {Ω : Type*} [MeasurableSpace Ω] (Q : Measu
       have h := (tendsto_dcol Q P Z hA8a hω j.1).pow 2
       rwa [Real.sq_sqrt (popCovX_diag_pos Q hQ j.1).le] at h
     exact ((continuous_id.matrix_diagonal).tendsto _).comp hv
-  have hE : Tendsto (fun n => (1 / (((n : ℝ) + 1) * ((n : ℝ) - 1)))
+  have hE : Tendsto (fun n : ℕ => (1 / (((n : ℝ) + 1) * ((n : ℝ) - 1)))
       • Matrix.diagonal (fun j : S => dcol (prefixData Z n ω) j ^ 2)) atTop (𝓝 0) := by
     have h := hc.smul hd
     rwa [zero_smul] at h
@@ -412,6 +413,10 @@ theorem tendsto_spread {k : ℕ} {Ω : Type*} [MeasurableSpace Ω] (Q : Measure 
   rw [show (S.card : ℝ) * sigma2C Q * 1 * 0 * (2 / (lambdaMin (popCorrX Q) * dmC Q)) = 0 by ring] at h
   refine h.congr fun n => ?_
   unfold gN
+  have e : ((n : ℝ) + 1) * (((n : ℝ) - 1) * lambdaMin (popCorrX Q) / 2) * dmC Q
+      = ((n : ℝ) + 1) * ((n : ℝ) - 1) * (lambdaMin (popCorrX Q) * dmC Q) / 2 := by ring
+  rw [e, div_div_eq_mul_div, ← mul_div_assoc, div_mul_div_comm, div_mul_div_comm]
+  congr 1
   ring
 
 /-! ## 5. Step 4: eq. `A3:hellmean` and Markov on each slice -/
