@@ -247,7 +247,44 @@ misspecification branch) were executed by owner decision. The largest remaining:
 
 `Manuscript/jrssb_draft/sections/04_main_results.tex`, unchanged since tag `proof-thm1-original`.
 
-@@STATEMENTS@@
+**Theorem 1** (l.23-34):
+
+```latex
+\begin{theorem}[Consistency of the fitted density, with the model size]\label{thm:dist}
+Assume A1--A6. There are fixed constants $c_H>0$, $M_0\ge1$ and $C_1>0$, depending only on
+$(s,A,L,c_\psi,\bar\kappa)$ (with $a_0=b_0=0.01$ fixed), such that, for every fixed $M\ge M_0$ and all $n\ge n_0(M)$,
+with $\epsilon_n=\sqrt{M\log n/n}$,
+\begin{equation}\label{eq:thm1}
+  \Ps\Big[\,\Pi\big\{d_H(f,f^*)>\epsilon_n\ \text{ or }\ \abs S>\sz+C_1M\ \big|\ \Dn\big\}>n^{-c_HM}\,\Big]
+  \le n^{-c_HM}.
+\end{equation}
+The constant $C_1$ can be taken to depend on $(s,A,c_\psi,\bar\kappa)$ only. Here $n_0(M)$ depends only on $M$, on
+the constants, and on the index $n_{C_qM+1}$ from which A4 and A5 hold on sets of at most $(C_qM+1)\log n$
+predictors, where $C_q:=2\{s(A+2)+4\}/\log2$.
+\end{theorem}
+```
+
+**Corollary 2, opening and part (i)** (l.167-183):
+
+```latex
+\begin{corollary}[Many candidates: omitted predictors, high dimension]\label{cor:many}
+Let $\Cc=\Cc_n$ be fixed before the data are seen, with $2\le\abs{\Cc}\le n^A$ for a fixed $A\ge1$. Assume A9$'$ and
+A10, and A4--A6 for the candidate problem, that is, with $(x_{\Cc},\bC,\sigC^2)$ in place of
+$(x,\bstar,\sigs^2)$.
+
+\smallskip\noindent\textbf{(i) Density and model size.} Then the conclusion of Theorem~\ref{thm:dist} holds for
+$\Pi(\cdot\mid\DnC)$ with $f_0$ in place of $f^*$, $\SzC$ in place of $\Sz$, and $s_{\Cc}$ in place of $s$ in the
+constants. In full: there are fixed $c_H>0$, $M_0\ge1$ and $C_1>0$, depending only on
+$(s_{\Cc},A,L,c_\psi,\bar\kappa)$, such that, for every fixed $M\ge M_0$ and all $n\ge n_0(M)$,
+\begin{equation}\label{eq:cor2i}
+  \Ps\Big[\,\Pi\big\{d_H(f,f_0)>\epsilon_n\ \text{ or }\ \abs S>\abs{\SzC}+C_1M\ \big|\ \DnC\big\}>n^{-c_HM}\,\Big]
+  \le n^{-c_HM}.
+\end{equation}
+The constant $C_1$ can be taken to depend on $(s_{\Cc},A,c_\psi,\bar\kappa)$ only. The threshold $n_0(M)$ is that of
+Theorem~\ref{thm:dist} with the candidate problem's index $n_{C_qM+1}$, $C_q$ computed at $s_{\Cc}$. The size
+threshold is centred at the actual size of the target support (it may be $0$); the bound $s_{\Cc}$ enters only the
+constants.
+```
 
 ## Appendix B. Correspondence, old ↔ new
 
