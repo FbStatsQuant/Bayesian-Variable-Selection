@@ -34,10 +34,20 @@ O4 `93469327-5501-48ab-b326-282d3484699e` · O5 `77787aa5-740c-44ab-ab86-d1f4ae9
 
 ## Compute rules in force
 - Lean builds only through the Lean Dept (NOTS: Slurm, commons, max 2 jobs / 32 cores across both teams; BRIEF §3.6).
-- **Owls (owner order via manager, 2026-12-08; amends BRIEF §3 rule 6):** open for Lean prototype builds under a cap covering ALL of SMC: at most 10 cores and 40 GB RAM in total. Any Owls build is queued through the Lean Dept, as with NOTS; it enforces the cap with a memory guard (paces down below 25 GB free RAM; stops below 15 GB free or if swap is in use). No independent heavy builds on Owls by this team, and no simulations.
+- **Owls (owner order via manager, 2026-12-08; amends BRIEF §3 rule 6; Lean Dept rules, binding):**
+  - **Until the Lean Dept says `Lean/scripts/owls_build.sh` is ready, NO builds on Owls at all.** The script will land on `lean/thm{1,2}-short`; the manager will tell us. **Status: NOT READY (no Owls builds).**
+  - After that: Owls builds only through the Lean Dept or that script. One serial build queue for all of SMC.
+  - Cap for all of SMC: 10 cores (`taskset` + `nice 10`) and at most 40 GB RAM.
+  - No start below 30 GB MemAvailable; nothing new below 25 GB.
+  - Below 15 GB, or if swap is in use: kill our lake processes at once and tell the manager.
+  - No Mathlib rebuilds (cache only). Owls has 92 GB RAM and 3 GB swap; a memory crash takes it down.
+  - No independent heavy builds on Owls by this team, and no simulations.
+- **NOTS unchanged:** through the Lean Dept, at most 2 jobs / 32 cores shared by both teams.
+- **Build requests:** to the Lean Dept thread `mcp:launch:a2b1bd3c5f64df3b995318a546e95f39047aed5512c82d19251e8d30900478fe` (env 1fde6176-4453-43b0-82cc-70fda5110037), naming branch and commit, copying the manager.
 
 ## Log
 - 2026-12-08: lead on `dept/theory-t2-short` at c1b1d016; read BRIEF and THM2.md; team rules written; CP-A audit team launched (wave 1: F2, O1, O2, O3, N1, N2).
 - 2026-12-08: HQ directives (above). Label graph built (`audit/A1_itemgraph_auto.md`): §A.3 references no §A.1 label; §A.1 holds an older parallel proof of the selection result. Wave 2 launched (O4, O5, F3). `TARGET_MAP.md` (preliminary) sent to the manager. `LEAD_NOTES.md`: Lemma C.2 collapse (Stirling), (G2) redundant.
 - 2026-12-08: manager relayed the owner's Owls order (see Compute rules in force). Nothing else changes.
 - 2026-12-08: OWNER RULE received from HQ (directive 4). F2, F3, N2, O3 steered: deliverables re-sorted into same-proof shortenings / exact citations / route changes (owner options). Lead notes L1 (Stirling step in Lemma C.2), L1.4 (scale event merged into the good event) and L2 ((G2) dropped) reclassified as owner options; `TARGET_MAP.md` §3 targets are withdrawn until the same-proof audits land.
+- 2026-12-08: manager relayed the Lean Dept's binding Owls rules (Compute rules in force). No Owls builds until `owls_build.sh` is announced ready.
