@@ -34,7 +34,7 @@ is unchanged. Unit codes: **co** = T1_core, **ct** = T1_contraction, **E2** = T1
 | C13 | law of the data | `\P^*` $\mathbb P^*$ (LEG l.13) | `\Ps` $P^*$ (WP-T1 passim; main.tex l.72) | ct | `\P` (row law) and `\P_e` unchanged. |
 | C14 | the four events of the contraction bound | `\mathcal E^{\rm if}_t`, `\mathcal E^{\rm tr}_t`, `\mathcal E^{\rm int}_t`, `\mathcal E^{\rm post}_t` (ct l.65–71, 78–79, 92) | `G_t`, `\mathcal T_{1,t}`, `\mathcal I_t`, `\mathcal H_t` (WP-T1 l.31–32; WP-A1 l.100–112) | ct, E2 | in this order. $(\cdot)^c$ forms: `(\mathcal E^{\rm tr}_t)^c`→`\mathcal T_{1,t}^c` etc. (braces kept where the tex has them). **clash** $G_t$ (event) vs Gram $G_T$, $G_S$: kept as in WP-T1/WP-A1/WP-A2 (level $t$ vs set index); no unit uses both in one display. `\mathcal E^{\rm tr}(d,\delta)` (the transfer lemma's own event) is **kept**. |
 | C15 | retained true-model size | `r` (ct l.48) | `s_0^{\rm ret}` (WP-T1 l.28; WP-A1 l.32) | ct, E2 | **clash** $s_0$/`\sz`/$r$: `\sz` renders $s_0$ = population size (= WP-T1); $r\to s_0^{\rm ret}$. `\supp\vartheta^*`→`\supp\theta^*` (= $S_0^{\rm ret}$, not given a new name: the tex never names it). |
-| C16 | noise event of the core proof (local) | `\mathcal G_t` (co l.122) | `\mathcal Z_t` (new, local) | co | **clash**: WP-T1 l.122 uses $\mathcal G$ for the good event at level $t$; `\mathcal Z` is unused in the appendix. Item labels (G1)–(G3) are kept. |
+| C16 | noise event of the core proof (local) | `\mathcal G_t` (co l.122) | `\mathcal Z_t` (new, local) | co | **clash**: WP-T1 l.116 uses $\mathcal G$ for the good event at level $t$; `\mathcal Z` is unused in the appendix. Item labels (G1)–(G3) are kept. |
 | C17 | Markov events of the core proof (local) | `\mathcal H_1`, `\mathcal H_2` (co l.166, 193) | `\mathcal L_1`, `\mathcal L_2` (new, local) | co | **clash**: $\mathcal H_t$ is now the fourth contraction event (C14), and $\mathcal H_1$ would read as $\mathcal H_t$ at $t=1$. `\mathcal L` occurs only in A0h/A3 (other theorems). |
 
 ## 2. Symbols KEPT (no change)
@@ -55,7 +55,7 @@ Kept because the working notation has the same symbol (✓ = same rendering) or 
 | Gram, $H$ | $G_T$, $H_T$ | WP-A2 l.38 ✓ | co | |
 | smoother; ridge smoother | `\mathsf M_S`, `\mathsf M^{(c)}_T` | WP-A2 l.137 ($\mathsf M$) ✓; ridge internal | co, ct | **clash check** vs level $M$ (italic), $M_X$, $M_{\rm ct}$, $M_E$, $M_C$, $\mathcal M_1..\mathcal M_4$: distinct fonts/subscripts. |
 | projection | $P_T$, $P_S$, $P_{X_S}$ | WP-A2 ($P_{\mathsf A}$) | co | |
-| prior weight; normalised mass | $w(k)$; `\varpi` | WP-A2 l.39 ✓; $\varpi$ internal | co | $w_j$ (E2: $u_j\sd(x_j)$) is a vector coordinate, as in WP-T1 l.181. |
+| prior weight; normalised mass | $w(k)$; `\varpi` | WP-A2 l.39 ✓; $\varpi$ internal | co | $w_j$ (E2: $u_j\sd(x_j)$) is a vector coordinate, as in WP-T1 l.177. |
 | prior constants | $a_0$, $b_0$ | WP-A2 ✓ | co | |
 | IG shape $a_0+n/2$ | `\bar a_n` | brief: KEEP | co | WP-A2 l.39 / WP-A1 l.477 call it $\nu$; kept per brief (§4 item 2). |
 | interface constants | `\mathsf B`, `\mathsf B'`, `\bar{\mathsf B}` | brief: keep (THM1.md $M,M'$ not used) | co, ct | **clash** with level $M$ avoided by keeping $\mathsf B$. |
@@ -71,7 +71,7 @@ Kept because the working notation has the same symbol (✓ = same rendering) or 
 | design-event objects | $\mathcal E_0$, $\mathcal E_1$, $\mathcal E_2(q)$, $\mathcal E_{\rm des}(q)$, $\mathcal E^+_{\rm des}(q)$, $q'$, $\zeta$, $\bar\zeta$, $\Theta_T$, $\Gamma$, `\mathsf Z_j`, `\mathsf w_j`, `\upsilon_n` | must survive (brief); WP-A2 Part B ($\zeta$, $\Gamma$) | de, E2 | `\upsilon_n` kept: WP-A2's $f(\lambda)$ would clash with the density $f$. |
 | design constants | $g_0$, $c_D$, $M_E$, $M_C$, $c_1$, $c_2$, $n_B$, $L$, $c_\psi$, $\bar\kappa$, $A$, $s$, $C_q$, $q_n(M)$ | must survive; WP-T1 ✓ | de, E2 | |
 | item names | (P), (P$^+$), (DG), (ND), (W), (E), (C), (G1)–(G3), (2a)–(2c), every `\label`, every item letter | brief | all | unchanged. |
-| T1_thm1 events (for reference) | $\mathcal N$, $\mathcal E^+$, $\mathcal G$ | WP-T1 l.31–32, 122 | — | not in the four units; $\mathcal G$ motivates C16. |
+| T1_thm1 events (for reference) | $\mathcal N$, $\mathcal E^+$, $\mathcal G$ | WP-T1 l.31–32, 116 | — | not in the four units; $\mathcal G$ motivates C16. |
 
 ## 3. The θ / ϑ / v / σ² / τ² clash (the two notations swap)
 
@@ -95,3 +95,8 @@ In co/ct/E2 only the response scale occurs (C2–C4); the standardised scale occ
 2. **`\bar a_n` vs $\nu$.** WP-A2/WP-A1 name the IG shape $\nu$; the brief lists `\bar a_n` as kept. Kept. A one-token
    switch if HQ prefers $\nu$ (no clash in co: $\nu$ does not occur there).
 3. **$D_n$ next to $D_S$, $D_x$.** All three are WP-A2's own; no unit uses an index that could be both.
+4. **Retained/population sizes vs `tex/WRITER_RULES.md` rule 7** ($r$ retained, $k$ population) and the draft
+   `SYMBOLS.md` F9. This dictionary follows the brief and WP-T1 instead: population $s_0$ (`\sz`), retained
+   $s_0^{\rm ret}$; $r\to s_0^{\rm ret}$ (C15); $k$ is not introduced. The draft `SYMBOLS.md` (another worker, read after
+   this file was first written) agrees with §3 (its F7) and with the $\mathcal H_t$ / $\mathcal H_1,\mathcal H_2$ clash (its
+   F14); it proposed no resolution for F14, C17 is ours.

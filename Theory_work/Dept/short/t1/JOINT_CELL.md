@@ -200,3 +200,35 @@ T2 co-signed J1–J7 and J9 as written, and J8 corrected (B.1(iii) is KEPT: HQ).
   by about 02:00 CST; if late, T1 adds the items in its D5 commit.
 - A Fable who wrote none of it checks the merged text against THM1.md and THM2.md (HQ's condition).
 - If D5 is not in by 05:00 CST, both CP-Bs mark it pending.
+
+## 12. The Cor 2G orchestrator's own answers (2026-12-08 night; they refine §8 and §9)
+
+Source: message to the T1 orchestrator; full table `Theory_work/Dept/short/c2g/w1/E_ledger.md` §3 on
+`dept/theory-c2g-short`. "Aliases with a letter-by-letter crosswalk are all Cor 2G needs."
+
+| Label | Items Cor 2G's shortened units use | Form relied on |
+|---|---|---|
+| `lem:B-post` | (a), (b), (d) | for any probability vector on models |
+| `lem:B-score` | (a), (b), (h); (d) in the remark unit | algebra for every data set with $p_{\rm ret}=p$ and a non-constant response; (h): the conditional laws on the response scale; (d) at the floor $N/2$ |
+| `lem:B-scale` | (a)–(d), (f) | a general deterministic pair; no use of the law of the data ((e) not used) |
+| `lem:B-hell` | (a) | general target, for every data set |
+| `lem:B-des` | (i), (ii), (iii), (iv), (v)(DG) | general integer window $q\ge1$; the four events by name, deterministic $\beta^*$, no law of the response; (iii) as $\lambda_{\min}(G_T)\ge c_\psi/4\ge g_0$ |
+| `lem:B-aux-det` | (b), (c) | as now |
+| `lem:B-aux-prior` | (a) | as now |
+| `lem:B-aux-tail` | (b), (c) | (c) with $s_0=0$ allowed; (a) no longer needed by Cor 2G (Theorem 1's core still uses it) |
+| `lem:B-aux-ridge` | (a), (b) | at $c=1$ only |
+| `lem:B-aux-chi` | (a) | both tails, the $2d+3x$ form |
+| `thm:dist`, `thm:select` | statements | constants as symbols; the size clause in the same event as the density clause |
+
+Numerical forms Cor 2G's signed constants depend on: $g_0=c_\psi/8$, $c_D=g_0/(1+g_0)$, $M_E=2\bar\kappa$,
+$M_C=16\bar\kappa/c_\psi$; $w(k)/w(k')\le(2p)^{k'-k}$; $\binom{p-s_0}j\frac{w(s_0+j)}{w(s_0)}\le2(j+1)^{s_0}2^{-j}$;
+$1/w(s_0)\le2(2p)^{s_0}$; $1\le D_T/D_S\le(n+1)^{\lvert T\rvert-\lvert S\rvert}$; (DG) with $[c_D(n+1)]^{\lvert J\rvert}$; the band
+$[\frac12,2]$; the factor $\frac12$ in $\mathcal E_2(q)$. Its $193.9=C_*(5,2,26)$ has no §A.1 input.
+
+Confirmed by C2G: Cor 2G does not depend on $c_1$ or $c_2$ (this closes the "by search" row of §8); it never uses
+$\mathcal E_2$ on a set with a singular population correlation matrix; it no longer leans on the proof of
+`lem:B-score`(f), on `lem:B-floor`, on "Step 1" of Theorem 1's proof or on `lem:B-des`(P$^+$); its notation is the
+working proofs' and the notation switch does not touch it (its Part 1 uses a sans-serif D for a set, not for the
+determinant); it will reword one sentence of its §0.2 to T1's final symbols for $\mathsf M_S$, $P_{X_S}$. Cor 2G's own
+Hellinger step takes the sample-to-population comparison from $\mathcal E_2(q)$ directly, with no transfer lemma: if
+the owner approves option O1 for Theorem 1, the two proofs share that step.
