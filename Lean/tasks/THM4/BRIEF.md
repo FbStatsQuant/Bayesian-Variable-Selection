@@ -21,7 +21,12 @@
    - **Done:** `Lean/scripts/check.sh` passes in FINAL mode on NOTS (`0` sorry/admit/native_decide/axiom; `#print axioms` of ALL mains = `[propext, Classical.choice, Quot.sound]`). Then push `lean/thm4`, send final report to Manager, and STOP (do NOT tag or archive).
 
 ## Staffing & Compute
-- **Workers:** `delegate_task` via `claudeAgent_claude_third`, models `claude-opus-5-5` (architecture/CP1/CLT/kernel), `claude-sonnet-5-5` (bulk/analytic), `claude-haiku-5-5` (audits/chores), `options: {effort: "high"}` (NEVER above high; NO `claudeAgent`; NO Fable for workers). Editing workers get `isolation: "worktree"`. Ramp up in waves.
-- **No Codex / Review Rule (2026-12-09 Manager order from owner via HQ):** Starting `2026-12-10 00:00 CT`, spawn NO Codex agents at all (`gpt-6.2-astra`, `gpt-6.2-sol`, or any Codex reviewer/auditor). Any review needed from then on uses CT Fable (`claudeAgent_claude_third` / `claude-fable-5-2`, `effort: "high"`), never Claude Work (`claudeAgent`). CT Opus/Sonnet/Haiku workers are unaffected.
-- **NOTS ONLY for full builds:** NO NOTS jobs before Manager confirms the 13:00 Thm 1/2 verifiers are done (~13:45 CT). After clearance: ≤ 1 job (`smclean-thm4-*`, 16 cores) via `/scratch/fb31/smc_lean/nots_submit.sh`, `source /scratch/fb31/smc_lean/env.sh`, offline, node-local `/tmp` staged build (`short_stage_job.sh` template, `--mem=64G`).
+- **Owner Sprint (2026-12-09 12:52 CT; SUPERSEDES the earlier midnight no-Codex rule):**
+  - **Astra authorised NOW:** `codex` / `gpt-6.2-astra`, `reasoningEffort: "high"`, used heavily on the hardest parts (characteristic-function / CLT and SMC kernel / stream / Feynman–Kac lemmas).
+  - **Astra hard expiry & handoff:** Astra expires ~`2026-12-10 06:34 CT`. Mandatory commit/push handoff window: `06:10–06:25 CT` on `2026-12-10`. Every Astra worker commits and pushes (serialised through the THM4 lead) by `06:25 CT`, and after ~`06:34 CT` there is ZERO Codex/Astra. Astra workers edit in isolated worktrees and serialise pushes through the THM4 lead.
+  - **CP Opus authorised alongside CT:** `claude-personal` / `claude-opus-5-5`, `effort: "high"` (CP has no 5-hour session limit).
+  - **CT workers:** `claudeAgent_claude_third`, models `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`, `options: {effort: "high"}` (NEVER above high).
+  - **Still banned:** Sol (`gpt-6.2-sol`) and Claude Work (`claudeAgent`). Editing workers get `isolation: "worktree"`. Ramp up in waves.
+- **Unchanged:** same statement, same proof route (`A6_thm4.tex`); `Lean/scripts/check.sh` FINAL is the gate.
+- **NOTS ONLY for full builds:** NO NOTS jobs before Manager confirms the 13:00 Thm 1/2 verifiers are done (~13:45 CT). After clearance: ≤ 1 job (`smclean-thm4-*`, 16 cores; ≤ 2 only if ≤ 2 Lean jobs are running) via `/scratch/fb31/smc_lean/nots_submit.sh`, `source /scratch/fb31/smc_lean/env.sh`, offline, node-local `/tmp` staged build (`short_stage_job.sh` template, `--mem=64G`).
 - **Desktop:** single-file checks ONLY via `SMC_DESKTOP_ENABLED=1 bash Lean/scripts/desktop_build.sh lean <file>` (one at a time, ≥ 8 GB free RAM). Never full builds on desktop; never use Owls.
