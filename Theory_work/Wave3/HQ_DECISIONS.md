@@ -1269,3 +1269,10 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - **Method:** critical path first, then the tangent cut, then the redundancy audit. The statement is frozen, and §A.1 changes go through the Theory manager.
   - **Also required:** close all open \todo markers, and make the Part I good events, the thresholds and (D1)–(D11) explicit.
   - **Lean:** formalisation of the shortened Cor 2G by the Lean Dept after CP-B.
+- 2026-12-08. **OWNER RULE for all shortening (Thm 1, Thm 2, Cor 2G, Lean): assumptions do not change; it must be the SAME mathematical proof, only shorter.**
+  - **Kept:** the same strategy, skeleton, key ideas and main lemmas in the same roles.
+  - **Allowed cuts:** tangents, duplicates, single-use lemmas, bookkeeping, wording.
+  - **Withdrawn:** rival routes, a new good event or decomposition, and replacement proofs.
+  - **Citations:** only where the cited result states exactly a step the proof already does.
+  - **Route changes:** listed at CP-A only, as options for the owner.
+  - **Check:** an old ↔ new correspondence table, checked at CP-B.
