@@ -18,7 +18,7 @@ proved elsewhere.
     used for (II-b).
   \item Checked lemmas on the posterior, on the Hellinger affinity of Gaussian laws, on the design event and on
     population least squares, cited where they are used (Lemmas~\ref{lem:B-score}, \ref{lem:B-hell},
-    \ref{lem:B-des}, \ref{lem:B-pop} and~\ref{lem:B-red}).
+    \ref{lem:B-des}, \ref{A3:M0} and~\ref{A3:R}).
 \end{itemize}
 Nothing inside the proofs of these results is used.
 
@@ -29,7 +29,7 @@ $D_\sigma=\operatorname{diag}\{\sd(x_j)\}$, $R=\Corr(x)=D_\sigma^{-1}\Sigma D_\s
 $\zeta=D_\sigma^{-1}(x-m)$, $Z=(1,x^\top)^\top$ and $\Gamma=\E ZZ^\top$. For $S\subseteq\Cc$, $x_S$, $m_S$, $\Sigma_S$
 and $R_S$ are the sub-vectors and principal submatrices. $(\alpha_{\Cc},\bC)$ minimises $\E(y-a-x^\top b)^2$,
 $u:=\epsC=y-\alpha_{\Cc}-x^\top\bC$, $\sigC^2=\E u^2$ and $T:=\SzC$. In both parts $\Sigma$ is nonsingular (A8(a);
-A9$'$), so by Lemma~\ref{lem:B-pop}(a),(b) the minimiser is unique and
+A9$'$), so by Lemma~\ref{A3:M0}(a),(b) the minimiser is unique and
 \begin{equation}\label{A5:normal}
   \E u=0,\qquad \E(x_ju)=0\ \ (j\in\Cc),\qquad \E u^2=\sigC^2>0 .
 \end{equation}
@@ -604,7 +604,7 @@ the same posterior event. This is remark~8. In the setting of Lemma~\ref{A5:ID},
 $\E x_{\Cc}$ is within $C_L\sigC\epsilon_n$ of its target, on the same events.
 
 \emph{Scope.} Under A9$'$, $y=\alpha_{\Cc}+x_{\Cc}^\top\bC+\epsC$ with $\epsC\sim\Normal(0,\sigC^2)$ independent of
-$x_{\Cc}$: the Gaussian linear model holds for the candidates (Lemma~\ref{lem:B-red}(a)). Part~I assumes A8 only.
+$x_{\Cc}$: the Gaussian linear model holds for the candidates (Lemma~\ref{A3:R}(a)). Part~I assumes A8 only.
 
 \emph{Part I.} ``Settles on'' is (I-a); ``within any slowly growing multiple of $1/\sqrt n$'' is (I-b), and the
 finiteness of the variance of the products $x_j\epsC$ is A8(b).
