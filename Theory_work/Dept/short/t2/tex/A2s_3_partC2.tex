@@ -1,32 +1,35 @@
-\begin{lemma}[supersets]\label{A2:supersums}
-For $J\subseteq[p]\setminus S_0$ with $1\le|J|=j\le m^\sharp_n$ put
-$a_J:=\frac{w(s_0+j)}{w(s_0)}\big[\frac{4(1+1/g_0)}{n+1}\big]^{j/2}$; for $j\ge1$ let
-$\Xi_j:=\sum_{J\subseteq[p]\setminus S_0,|J|=j}\ell(S_0\cup J)/\ell(S_0)$; and define
-\[\Upsilon_n:=\sum_{j=1}^{m^\sharp_n}\sum_{|J|=j}a_J\,e^{\chi^2_J/2}\mathbf 1\{\chi^2_J\le\tau_j\},\qquad q_n:=\Big[\frac{eC_A\log n}{n+1}\Big(1+\frac1{g_0}\Big)\Big]^{1/2},\]
-with $\Upsilon_n^{>j_1}$ the part with $j>j_1$, and $K_{s_0,j_1}:=\sum_{i\ge0}(j_1+2+i)^{s_0}2^{-i}$,
-$c_q:=\sqrt{eC_A(1+1/g_0)}$. For $n\ge n_0$ and every integer $j_1\ge0$:
-\par (a) on $\mathcal G_n$, $\ell(S_0\cup J)/\ell(S_0)\le e\,a_J\,e^{\chi^2_J/2}$ for every such $J$ ($S_0\cup J$ inside $\Omega$ or not);
-hence $\sum_{j=j_1+1}^{m^\sharp_n}\Xi_j\le e\,\Upsilon_n^{>j_1}$;
+For $n$ with $\bar\delta_n\le\frac12$ put $\upsilon_n:=\frac{1+(0.02n+1)/(n^2-1)}{1-\delta_n}\ge1$ and $\epsilon_n:=(\upsilon_n-1)C_A\log n/2$. Since
+$\upsilon_n-1\le2(\delta_n+\frac{0.02n+1}{n^2-1})$ and $\delta_n\log n\to0$ uniformly, $\epsilon_n$ is bounded by a sequence tending to 0 that
+depends only on $(s_0,A)$ and $n$.
+
+\begin{lemma}[superset sums]\label{A2:supersums}
+For $j\ge1$ let $\Xi_j:=\sum_{J\subseteq[p]\setminus S_0,|J|=j}\ell(S_0\cup J)/\ell(S_0)$, and define
+\[\begin{gathered}\Upsilon_n:=\sum_{j=1}^{m^\sharp_n}\sum_{|J|=j}\frac{w(s_0+j)}{w(s_0)}(n+1)^{-j/2}\Big(1+\frac1{g_0}\Big)^{j/2}e^{j\epsilon_n}e^{\chi^2_J/2}\mathbf 1\{\chi^2_J\le\tau_j\},\\
+q_n:=\Big[\frac{eC_A\log n}{4(n+1)}\Big(1+\frac1{g_0}\Big)e^{2\epsilon_n}\Big]^{1/2},\end{gathered}\]
+with $\Upsilon_n^{>j_1}$ the part with $j>j_1$ (here and to the end of Part C, $q_n$ denotes this quantity, not the window of
+Lemma~\ref{A2:design}), $K_{s_0,j_1}:=\sum_{i\ge0}(j_1+2+i)^{s_0}2^{-i}$ and $c_q:=\sqrt{eC_A(1+1/g_0)}$. For $n\ge n_0$ and every integer $j_1\ge0$:
+\par (a) on $\mathcal G_n$, $\sum_{j=j_1+1}^{m^\sharp_n}\Xi_j\le e\,\Upsilon_n^{>j_1}$;
 \par (b) $q_n\le\min\{\frac12,c_qr_n\}$ and $E_e\Upsilon_n^{>j_1}\le2K_{s_0,j_1}q_n^{j_1+1}$.
 
 \end{lemma}
 
 \begin{proof}
-\phantomsection\expandafter\def\csname @currentlabel\endcsname{\ref*{A2:supersums}}\label{A2:superset}(a) Let $S=S_0\cup J$. By (\ref{A2:eq:C.1}), $\frac{\ell(S)}{\ell(S_0)}=\frac{w(s_0+j)}{w(s_0)}\big(\frac{D_{S_0}}{D_S}\big)^{1/2}\big(1+\frac{t_S-t_{S_0}}{2b+Q^c_S}\big)^\nu$.
+\phantomsection\expandafter\def\csname @currentlabel\endcsname{\ref*{A2:supersums}}\label{A2:superset}(a) Let $J\subseteq[p]\setminus S_0$ with $1\le|J|=j\le m^\sharp_n$ and $S=S_0\cup J$ (inside $\Omega$ or not). By (\ref{A2:eq:C.1}),
+$\frac{\ell(S)}{\ell(S_0)}=\frac{w(s_0+j)}{w(s_0)}\big(\frac{D_{S_0}}{D_S}\big)^{1/2}\big(1+\frac{t_S-t_{S_0}}{2b+Q^c_S}\big)^\nu$.
 \emph{Determinant:} (F$_w$) and Lemma~\ref{A2:smoother}(e) give $(D_{S_0}/D_S)^{1/2}\le(n+1)^{-j/2}(1+1/g_0)^{j/2}$. \emph{Numerator:} by
 Lemma~\ref{A2:smoother}(b) for $S$ and Lemma~\ref{A2:smoother}(c) for $S_0$ (with $g=N\varphi_0^2$, from (F$_\lambda$) at $J=\emptyset$),
 $\mathsf M_S-\mathsf M_{S_0}\preceq\frac n{n+1}\big[(P_S-P_{S_0})+\eta_nP_{S_0}\big]$; and $(P_S-P_{S_0})y_c=(P_S-P_{S_0})e_c$ because both
 projections fix $\mu_c$. So $0\le t_S-t_{S_0}\le\frac n{n+1}[\chi^2_J+\eta_n\|y_c\|^2]$ (the left inequality is Lemma~\ref{A2:smoother}(d)).
 \emph{Denominator:} $2b+Q^c_S\ge N(1-\delta_n)\ge N/2$ (Lemma~\ref{A2:ongood}(b)). With $\log(1+x)\le x$ and Lemma~\ref{A2:ongood}(d),
-\[\nu\log\Big(1+\frac{t_S-t_{S_0}}{2b+Q^c_S}\Big)\le\frac{\nu n}{(n+1)N(1-\delta_n)}\chi^2_J+1=\frac{\upsilon_n}2\chi^2_J+1,\qquad\upsilon_n:=\frac{1+(0.02n+1)/(n^2-1)}{1-\delta_n}\ge1,\]
-because $\frac{\nu n}{(n+1)N}=\frac12\big(1+\frac{0.02n+1}{n^2-1}\big)$. \emph{Truncation:} since $\delta_n\le\frac12$,
-$\upsilon_n-1\le2\big(\delta_n+\frac{0.02n+1}{n^2-1}\big)$, so $(\upsilon_n-1)C_A\log n\le2\log2$ for $n\ge n_0$. By (G3),
-$\chi^2_J\le\tau_j=C_Aj\log n$, hence $\frac{\upsilon_n-1}2\chi^2_J\le j\log2$. Together:
-$\frac{\ell(S)}{\ell(S_0)}\le\frac{w(s_0+j)}{w(s_0)}(n+1)^{-j/2}(1+\frac1{g_0})^{j/2}\,2^j\,e\,e^{\chi^2_J/2}=e\,a_J\,e^{\chi^2_J/2}$. On $\mathcal G_n$ every
-indicator in $\Upsilon_n$ equals 1 by (G3); sum over $J$ with $j_1<|J|\le m^\sharp_n$.
-\par (b) $q_n^2=c_q^2r_n^2\cdot\frac n{n+1}\le c_q^2r_n^2$, and $q_n\le\frac12$ for $n\ge n_0$. The weights $a_J$ are deterministic and
-each $\chi^2_J$ is exactly $\chi^2_j$, so by Lemma~\ref{A2:chisq}(b) each term has expectation at most $a_J(e\tau_j/j)^{j/2}=a_J(eC_A\log n)^{j/2}$.
-By Lemma~\ref{A2:weights}(c), $\sum_{|J|=j}a_J(eC_A\log n)^{j/2}\le2(j+1)^{s_0}2^{-j}\big[\frac{4(1+1/g_0)}{n+1}eC_A\log n\big]^{j/2}=2(j+1)^{s_0}q_n^j$. Hence
+$\nu\log\big(1+\frac{t_S-t_{S_0}}{2b+Q^c_S}\big)\le\frac{\nu n}{(n+1)N(1-\delta_n)}\chi^2_J+1$, and
+$\frac{\nu n}{(n+1)N}=\frac12\big(1+\frac{0.02n+1}{n^2-1}\big)$. Hence
+\[\frac{\ell(S)}{\ell(S_0)}\le\frac{w(s_0+j)}{w(s_0)}(n+1)^{-j/2}\Big(1+\frac1{g_0}\Big)^{j/2}\exp\Big\{\frac{\upsilon_n}2\chi^2_J+1\Big\}.\]
+On $\mathcal G_n$, (G3) makes every indicator equal to 1, and for $\chi^2_J\le\tau_j$,
+$e^{\upsilon_n\chi^2_J/2}\le e^{\chi^2_J/2}e^{(\upsilon_n-1)\tau_j/2}=e^{\chi^2_J/2}e^{j\epsilon_n}$. Insert this into the display and sum over the $J$ with
+$j_1<|J|\le m^\sharp_n$.
+\par (b) $q_n^2=c_q^2r_n^2\cdot\frac n{n+1}\cdot\frac{e^{2\epsilon_n}}4\le c_q^2r_n^2$ once $e^{2\epsilon_n}\le4$, and $q_n\le\frac12$ for $n\ge n_0$. The
+weights are deterministic and each $\chi^2_J$ is exactly $\chi^2_j$, so by Lemma~\ref{A2:chisq}(b) each term has expectation at most
+its weight times $(e\tau_j/j)^{j/2}=(eC_A\log n)^{j/2}$. By Lemma~\ref{A2:weights}(c),
 $E_e\Upsilon_n^{>j_1}\le\sum_{j>j_1}2(j+1)^{s_0}q_n^j=2q_n^{j_1+1}\sum_{i\ge0}(j_1+2+i)^{s_0}q_n^i\le2K_{s_0,j_1}q_n^{j_1+1}$.
 
 \end{proof}
@@ -70,20 +73,20 @@ $\ell(S)/\ell(S')\le\exp\{s_0(A+1)\log n+1-(s_0(A+1)+2)\log n\}=e\,n^{-2}$.
 \textbf{The threshold $n_0$.} It is defined by the following conditions, required for all $n\ge n_0$; each depends only on
 $(s_0,A,M,\varphi_0,g_0,c)$:
 \[\begin{gathered}n\ge16;\qquad N\ge4\log n\ \text{ and }\ 3\sqrt{\log n/N}\le1;\\\bar\delta_n\le\tfrac12;\qquad N\varphi_0^2\ge1;\qquad(12b_0+8)(M+1)+3\sqrt{N\log n}\le N;\\
-8(M+1)\le N\varphi_0^2;\qquad\Big(\bar\delta_n+\frac{0.02n+1}{n^2-1}\Big)C_A\log n\le\log2\ \text{ and }\ q_n\le\tfrac12;\\
+8(M+1)\le N\varphi_0^2;\qquad e^{2\epsilon_n}\le4\ \text{ and }\ q_n\le\tfrac12\ \text{ (with }\epsilon_n\text{ replaced by its bound in }(s_0,A)\text{ and }n);\\
 n\ge c/(c-L_*);\qquad n/5\ge(s_0(A+1)+2)\log n .\end{gathered}\]
 
 \begin{proof}[Proof of Proposition~\ref{A2:FD}]
 Let $n\ge n_0$.
 
 \phantomsection\expandafter\def\csname @currentlabel\endcsname{\ref*{A2:FD}}\label{A2:assemble}\emph{Assembling the underfitting mass.} Let $\mathcal U$ be a collection of underfitting models in $\Omega$ with $|S|\le m^\sharp_n$,
-and $\kappa_n(\mathcal U):=\max\{\ell(S)/\ell(S'):S\in\mathcal U,\ |J'(S)|\le j_0\}$ ($\max\emptyset:=0$). Then, on $\mathcal G_n$,
+and $\kappa_n(\mathcal U):=\max\{\ell(S)/\ell(S'):S\in\mathcal U,\ |J'(S)|\le j_0\}$ ($\max\emptyset:=0$). On $\mathcal G_n$, (\ref{A2:eq:C.6}) holds; unconditionally, (\ref{A2:eq:C.7}) holds:
 \[\pi(\mathcal U)\le\sum_{S\in\mathcal U}\frac{\ell(S)}{\ell(S_0)}\le2^{s_0}\kappa_n(\mathcal U)\big(1+e\,\Upsilon_n\big)+2^{s_0}(2p)^{s_0}(n+1)^{s_0/2}e\,\Upsilon_n^{>j_0},\tag{C.6}\label{A2:eq:C.6}\]
 \[E_e\big[(2p)^{s_0}(n+1)^{s_0/2}\Upsilon_n^{>j_0}\big]\le2K_{s_0,j_0}2^{3s_0/2}c_q^{j_0+1}(\log n)^{(j_0+1)/2}/n .\tag{C.7}\label{A2:eq:C.7}\]
 For (\ref{A2:eq:C.6}) write $\frac{\ell(S)}{\ell(S_0)}=\frac{\ell(S)}{\ell(S')}\cdot\frac{\ell(S')}{\ell(S_0)}$. A given $S'=S_0\cup J'$ arises from at most
 $2^{s_0}-1$ underfitting $S$, and $|J'|\le|S|\le m^\sharp_n$. For $|J'|\le j_0$ bound the first factor by $\kappa_n(\mathcal U)$;
-the second, summed over the distinct $S'$, is 1 (for $J'=\emptyset$) plus terms of $\sum_{j\le m^\sharp_n}\Xi_j\le e\,\Upsilon_n$
-(Lemma~\ref{A2:supersums}(a)). For $|J'|>j_0$ bound the first factor by Lemma~\ref{A2:sagainst}(a), which needs no eigenvalue condition, and the sum
+for the second, the distinct completions $S'$ contribute at most $1+\sum_{j=1}^{m^\sharp_n}\Xi_j\le1+e\,\Upsilon_n$ (the 1 is for $J'=\emptyset$;
+Lemma~\ref{A2:supersums}(a)). For $|J'|>j_0$ bound the first factor by Lemma~\ref{A2:sagainst}(a), which needs no eigenvalue condition, and the sum
 of the second by $e\,\Upsilon_n^{>j_0}$. For (\ref{A2:eq:C.7}), Lemma~\ref{A2:supersums}(b) gives $E_e\Upsilon_n^{>j_0}\le2K_{s_0,j_0}(c_q^2\log n/n)^{(j_0+1)/2}$;
 $(2p)^{s_0}\le2^{s_0}n^{As_0}$; and $\frac{j_0+1}2\ge s_0(A+\frac12)+1$ gives $n^{As_0}(n+1)^{s_0/2}n^{-(j_0+1)/2}\le2^{s_0/2}n^{-1}$.
 

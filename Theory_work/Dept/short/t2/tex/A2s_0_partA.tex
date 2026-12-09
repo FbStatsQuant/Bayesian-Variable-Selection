@@ -1,5 +1,4 @@
-% A2s_0_partA: Part A of the short proof of Theorem~\ref{thm:select} (port of THM2_SHORT.md Part A, Lemmas A.1--A.6)
-\subsubsection{Part A. Algebra of the posterior}\label{A2:partA}
+\paragraph{Algebra of the posterior.}\label{A2:partA}
 
 \begin{lemma}[slab integral]\label{A2:slab}
 Let $a\ge1$, $k\ge0$, $\mathsf A\in\mathbb R^{a\times k}$, $Y\in\mathbb R^a$, $v>0$, and put
@@ -69,6 +68,7 @@ projection onto the column space of $\mathsf A$.
 \item[(e)] $D=\prod_{i\le k}f(\lambda_i(G))$, so $1\le D\le(n+1)^k$. If $\mathsf A'$ is $\mathsf A$ with $j\ge1$ columns adjoined, with determinant
 ratio $D'$: $1\le D'/D\le(n+1)^j$; and if $\lambda_{\min}(\mathsf A'^\top\mathsf A')\ge g>0$, then $D'/D\ge f(g)^j\ge\big[(n+1)(1+1/g)^{-1}\big]^j$.
 \item[] For $\mathsf A=X_S$, $Y=\tilde y$: $Q_S=\tilde y^\top(I-\mathsf M_S)\tilde y\ge0$; (d), (e) apply to $S\subseteq T$ ($\mathsf A'=X_T$, $j=|T|-|S|$).
+For $S\subseteq T$: $Q_T\le Q_S$ and $1\le D_T/D_S\le(n+1)^{|T|-|S|}$ (with equality when $T=S$).
 \end{itemize}
 
 \end{lemma}

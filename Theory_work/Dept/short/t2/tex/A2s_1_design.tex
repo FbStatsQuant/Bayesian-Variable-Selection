@@ -1,7 +1,7 @@
-% Part B, the design event (short proof of Theorem 2, THM2_SHORT.md @ e26669cb): heading, Lemmas B.1--B.3 by \input, Lemma B.5.
 \subsubsection{Part B. The design event}\label{A2:partB}
 
-\input{appendix/A2s_1_conc}
+The rows $x_1,\dots,x_n$, $\zeta$, $\Gamma$, $\Gamma_T$, the constants $c_1$, $c_2$ and the events $\mathcal E_1$, $\mathcal E_2(q)$ are those of
+Lemmas~\ref{A2:sampvar} and~\ref{A2:isometry} (Section~\ref{sec:B-posttools}).
 
 \begin{lemma}[the design event and the floors]\label{A2:design}
 Consider the unit-noise problem ($\alpha^*=0$, $\sigma_*=1$, so
@@ -40,7 +40,7 @@ bound.
 
 (i) Lemma~\ref{A2:sampvar} and A3 ($p\ge2$); $s_0\le p$, and $s_0\le s\le\lfloor n/2\rfloor$ since $n\ge2s$.
 
-\phantomsection\label{A2:snr}(ii) With $w:=(\beta^*_j\operatorname{sd}(x_j))_{j\in S_0}$:
+\phantomsection\expandafter\def\csname @currentlabel\endcsname{\ref*{A2:design}}\label{A2:snr}(ii) With $w:=(\beta^*_j\operatorname{sd}(x_j))_{j\in S_0}$:
 $\operatorname{Var}(x^\top\beta^*)=w^\top\operatorname{Corr}(x_{S_0})w\ge\varphi^2\|w\|^2=\varphi^2\sum_{j\in S_0}b_j^2$
 (A7$'$(a) at $J=\emptyset$), and the left side is at most $\bar\kappa$ by A6. So $b_j\le\sqrt{\bar\kappa}/\varphi$ for every $j$.
 Now $\mu=\sum_{j\in S_0}\theta^*_jx_j$ with $\|x_j\|=\sqrt{n-1}$ and $|\theta^*_j|=\hat s_j|\beta^*_j|\le\sqrt2\,b_j$ on
@@ -50,7 +50,7 @@ $\|\mu\|\le\sqrt{2(n-1)}\sum_{j\in S_0}b_j\le\sqrt{2(n-1)}\,s\sqrt{\bar\kappa}/\
 \emph{An identity.} $Cx^r_j=\operatorname{sd}(x_j)\,C\zeta_{\cdot j}$, so $x_j=(\operatorname{sd}(x_j)/\hat s_j)\,C\zeta_{\cdot j}$. For
 $T\subseteq[p]$ and $u\in\mathbb R^T$ put $\tilde u_j:=u_j\operatorname{sd}(x_j)/\hat s_j$ (padded by zeros). Then
 $u^\top G_Tu=\|X_Tu\|^2=\sum_i(\tilde u^\top\zeta_i-\overline{\tilde u^\top\zeta})^2=\min_a\sum_i(a+\tilde u^\top\zeta_i)^2$. If
-$|T|\le q_n$, then on $\mathcal E_2(q_n)$ this is at least $\frac n2\tilde u^\top\Gamma_T\tilde u$, and on $\mathcal E_1$,
+$|T|\le q_n$, then on $\mathcal E_2(q_n)$ this is at least $\frac n2\tilde u_T^\top\Gamma_T\tilde u_T$, and on $\mathcal E_1$,
 $\|\tilde u\|^2\ge\frac12\|u\|^2$. So, on $\mathcal A_n$, for every $T$ with $1\le|T|\le q_n$:
 \[u^\top G_Tu\ \ge\ \tfrac n4\,\lambda_{\min}(\Gamma_T)\,\|u\|^2 .\tag{B.1}\label{A2:eq:B.1}\]
 
