@@ -78,6 +78,8 @@ m samp}_n$, `def:B-msharp` ($R_m$, $m^\sharp_n$) and `prop:B-cutoff` are T2's to
    - **Order proposed to the T1 lead:** T1's misspecification commit first (with `rem:th-thresholds` no longer citing `thm:th-select`), ours rebased on it; if T1's is not on the branch by about 01:30 CST we go first with a one-commit anchor for `thm:th-select`.
 20. **Owner deadline (manager): overnight.** By morning: paper proofs significantly shorter than the originals AND Lean that compiles and matches. CP-B by 05:00 CST, sent the moment it is ready. Parallelise hard (many CT Opus/Sonnet/Haiku writers, one Neon controller, non-author Fable checks, effort high max). Write everything no open decision affects. **Send the Lean handoff note to the Lean Dept (thread `mcp:launch:a2b1bd3c5f64df3b995318a546e95f39047aed5512c82d19251e8d30900478fe`, copy the manager) as soon as the skeleton is stable; do not hold it until CP-B.** "Significantly shorter" = the CP-A floor: A.3 from about 15.4 to about 11.7 pp, the 14.7-pp duplicate branch removed, plus the A.1 tool merges.
 
+21. **Owner asleep (manager, about 23:00 CST 12-08).** Anything we would have asked him (blockers, rule questions, trade-offs) goes to HQ, awake all night, deciding with its Astra and Fable consultants: via the manager as usual, or to HQ directly (thread `mcp:4f1a2e12-7ac4-4619-9128-1469ea92eb2e`) if urgent, copying the manager. Do not stop for the owner.
+
 ### Which Fable checks which text (CP-B gate; HQ: a non-author Fable)
 | text | written by | independent Fable check (gate) | support (does not count as the gate) |
 |---|---|---|---|
