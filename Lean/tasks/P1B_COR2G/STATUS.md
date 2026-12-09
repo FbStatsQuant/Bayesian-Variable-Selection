@@ -1,12 +1,12 @@
 # Phase 1B Status: Corollary 2G Part I (`lean/p1b-cor2g`)
 
-- **Updated:** 2026-12-09 16:10 CT
+- **Updated:** 2026-12-09 16:29 CT
 - **Branch:** `lean/p1b-cor2g`
 - **Base commit:** `1e29223c9` merged (`051224fe` initial base; 18 MAINS incl. Thm 3, `wzs_eq`, `lem_IGint_lintegral`, `Bridge.lean` Hellinger import)
 - **Frozen statement check:** `Statement.lean` (`ec25595fce70dc5b695651ae826190a602bf1f3e`) and `Proof.lean` (`4e0aec1b620f6a9dc11d3eaddddae00eed43a2c9`) verified byte-identical to `lean-cor2g-original`.
-- **NOTS queue (`smclean-p1bc2g-*`):**
-  - Prior job `3165768` (`b7` on `1c81e9951`): `Defs` & `Base` passed; 3 local errors in `Tools` (`lemSC_net_tail`:2083) and `Thresholds` (`le_or_lt` -> `le_or_gt`, `ev_CondI` `nlinarith` timeout), fixed in `338fb1835`.
-  - Active job `3165847` (`b7r2`, SLURM `smclean-p1bc2g-b7`, commit `338fb1835`): building `Defs Base Thresholds Tools Adapters Core RowInst` (incl. B's §7 `ElabCheck`); log `/scratch/fb31/smc_lean/logs/p1bc2g-b7r2-3165847.out`.
+- **NOTS queue (`smclean-p1bc2g-*`):** Idle (`0` Phase 1B jobs running).
+  - Job `3165768` (`b7` on `1c81e9951`): failed on 3 local errors (`Tools.lemSC_net_tail`:2083, `Thresholds.le_or_lt` & `ev_CondI`), fixed in `338fb1835`.
+  - Job `3165847` (`b7r2`, SLURM `smclean-p1bc2g-b7`, commit `338fb1835`): **PASS** (`lake build` exit `0` in `1m29s`, `STATEMENT_LOCK PASS`, `0` sorry/axiom/native_decide) across all 7 bottom modules: `Defs`, `Base`, `Thresholds`, `Tools`, `Adapters`, `Core` (incl. B's §7 `ElabCheck`), and `RowInst` (log `/scratch/fb31/smc_lean/logs/p1bc2g-b7r2-3165847.out`).
 
 ## Active Holds & Freeze Status
 1. **Interface freeze:** **CLEARED** (`LEAN_SKETCH_PART1.md` v5 @ `17d0720a`; `REVIEW_LEAN_SKETCH_V5.md` @ `9e4d55de` **READY-WITH-NOTES**). Release order §4.2 active.
