@@ -40,9 +40,10 @@ tex/bib only at commit 1 / commit 2, LF line endings (writers' files come back C
 | A-RC2 | Astra 6.2 high | non-author review of COMMIT 2 integrated file (gate for hand-off) | `REVIEW_C2_FINAL.md` | PASS-WITH-FIXES, 0 blocking (2 wording fixes, 3 optional cuts ~9 lines) → with tightening pass (task ...dc0f8025) |
 | A-LS3 | Astra 6.2 high | re-check Lean sketch v3 | `REVIEW_LEAN_SKETCH_V3.md` | NOT READY: B1–B4 blocking (4 earlier partly) → F-LEAD v4; Track T released (task ...6d30d818) |
 | A-CMP | Astra 6.2 high | §A.5 compression scout @d4a8c039 | `SCOUT_COMPRESS.md` | report written (90–129 lines ranked, ~1.3–1.8 pp) then run FAILED on Codex usage limit (task ...b9d0d83b) |
-| O-TIGHT | Opus 5.5 CT high | WRITE commit 3 tightening pass (REVIEW_C2_FINAL fixes + SCOUT_COMPRESS + §2.3–2.4); owns both tex files | `W_TIGHTEN.md` | running (task ...1f82c24e) |
+| O-TIGHT | Opus 5.5 CT high | WRITE commit 3 tightening pass (REVIEW_C2_FINAL fixes + SCOUT_COMPRESS + §2.3–2.4); owns both tex files | `W_TIGHTEN.md` | DONE −26 lines (task ...1f82c24e) |
 | A-LS4 | Astra 6.2 high | re-check Lean sketch v4 @4b16f4f7 (FREEZE gate) | `REVIEW_LEAN_SKETCH_V4.md` | NOT READY: 3 blocking (reachability, Lem22 2nd N2′ export, mkRow_E0 hypotheses) → F-LEAD v5 |
 | A-LS5 | Astra 6.2 high | re-check Lean sketch v5 @17d0720a (FINAL freeze gate) | `REVIEW_LEAN_SKETCH_V5.md` | READY-WITH-NOTES → freeze sent |
+| A-RC3 | Astra 6.2 high | non-author review of COMMIT 3 | `REVIEW_C3.md` | running |
 | A-LMAP | Astra 6.2 high | paper→Lean map, Lean-line estimates | `LEAN_MAP.md` | DONE (task ...bdfd93b1) |
 
 ## Log
@@ -92,3 +93,7 @@ tex/bib only at commit 1 / commit 2, LF line endings (writers' files come back C
 - Lean sketch v4 = 4b16f4f7 (F-LEAD; B1–B4, N1–N3 resolved on paper; RowSetting parameterisation to confirm at Track B's first compile). Freeze-gate re-check A-LS4 (Astra) launched.
 - Lean sketch v5 = 17d0720a (F-LEAD; v4 blockers 1–3 + release order). A-LS5 freeze-gate re-check launched.
 - v5 freeze gate PASSED (READY-WITH-NOTES). Interface freeze sent to the Theory manager for relay to the Lean pod.
+- COMMIT 3 = 133f4bb1 (paper-only tightening, Opus CT): −26 lines; 187 pp; §A.5 ≈19.1 pp; lock PASS; stmt_check.py vs
+  d4a8c039: no statement/labelled display changed except intermediate lines of (A4.1) moved to prose (final bound,
+  label, tag kept). Big scout cuts skipped because they would change statements the Lean note / Part II Lean cite.
+  Review A-RC3 launched. Interface freeze (v5) sent to the Theory manager for relay.
