@@ -32,3 +32,4 @@ import SmcBvs.Probability.SubExp
 import SmcBvs.LinAlg.Spectral
 import SmcBvs.ThmD.Proof
 import SmcBvs.ThmS.Proof
+import SmcBvs.Cor2G.Statement

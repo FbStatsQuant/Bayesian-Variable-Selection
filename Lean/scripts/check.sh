@@ -17,9 +17,9 @@ ALLOW_SORRY=0
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 # Theorems whose axioms are audited: Thm 1 at the signed statement (size clause) and its n0(M) companion, the
-# density-only forms kept by THM1_SIZE (THM1.md L-Δ3; the statements of tag lean-thm1-v1-presize), and Thm 2
-# (`thm:th-select`) with Corollary 1 (THM2, CP1 signed at 6d60bb7c).
-MAINS=("SmcBvs.thm_th_dist" "SmcBvs.thm_th_dist_window" "SmcBvs.thm_th_dist_density" "SmcBvs.thm_th_dist_window_density" "SmcBvs.thm_th_select" "SmcBvs.cor_fixed_effects")
+# density-only forms kept by THM1_SIZE (THM1.md L-Δ3; the statements of tag lean-thm1-v1-presize), Thm 2
+# (`thm:th-select`) with Corollary 1 (THM2, CP1 signed at 6d60bb7c), and Corollary 2G (`cor:manyG`, 8 mains).
+MAINS=("SmcBvs.thm_th_dist" "SmcBvs.thm_th_dist_window" "SmcBvs.thm_th_dist_density" "SmcBvs.thm_th_dist_window_density" "SmcBvs.thm_th_select" "SmcBvs.cor_fixed_effects" "SmcBvs.cor2g_part1_dist" "SmcBvs.cor2g_part1_select" "SmcBvs.cor2g_part2_dist_fg0" "SmcBvs.cor2g_part2_dist_fgh" "SmcBvs.cor2g_part2_dist_fj" "SmcBvs.cor2g_part2_select_fg0" "SmcBvs.cor2g_part2_select_fgh" "SmcBvs.cor2g_part2_select_fj")
 ALLOWED="Classical.choice Quot.sound propext"
 NCPU="$(nproc)"; MAXCPU=$(( NCPU < 8 ? NCPU - 1 : 7 ))
 RUN=(nice -n 10 taskset -c "0-${MAXCPU}")
@@ -28,6 +28,8 @@ if ! command -v taskset > /dev/null 2>&1; then RUN=(nice -n 10); fi
 # NOTS (v3): inside a Slurm job the allocation's cgroup already caps the cores, and `taskset -c 0-7` may name CPUs
 # outside it; use the allocation as is.
 [[ -n "${SLURM_JOB_ID:-}" ]] && RUN=(nice -n 10)
+# Owls (2026-12-08): Lean/scripts/owls_build.sh sets SMC_LEAN_CPUSET to its fixed core range; nothing else sets it.
+[[ -n "${SMC_LEAN_CPUSET:-}" ]] && RUN=(nice -n 10 taskset -c "$SMC_LEAN_CPUSET")
 [[ "${OSTYPE:-}" == msys* || "${OSTYPE:-}" == cygwin* ]] && export LC_ALL=C.UTF-8
 FAIL=0
 fail() { echo "FAIL: $*"; FAIL=1; }
