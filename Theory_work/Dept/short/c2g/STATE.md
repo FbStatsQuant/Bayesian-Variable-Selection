@@ -205,3 +205,17 @@ Part I and the correspondence table; the second Fable checks Part II and the rem
   proper −21%. Rule given: cut prose, not steps; if the budget cannot be met cleanly, stop and report.
 - Manager: the owner is asleep; questions go to HQ (via the manager, or thread mcp:4f1a2e12-... if urgent, copy
   the manager). Do not stop for the owner.
+- 23:05 CST. Answers sent to the manager: D0 (nothing in Cor 2G depends on the numerical witness of Thm 1's
+  constants; Part II and the remark unit use them as symbols; remark unit writes C_1^ref); redirects (new units
+  carry no pointer to `lem:B-floor`; l.637 note cut); T1's dropped transfer lemma and removed propositions: Cor 2G
+  cites none; T1's notation switch: Part 1 unaffected (names to keep or alias: E_0, E_1, E_2(q), E^+_des(q), g_0,
+  c_D, M_E, M_C, (DG), p_ret); nothing cited from the misspecification branch. After T1's notation pass, reword
+  the one sentence of the new §0.2 on the passage from §A.1's R^n objects to contrast coordinates.
+- Citation desk (`CITATIONS.md`): Hoeffding (1963) eq. (4.16) confirmed for the lemma; Theorem 2 is eq. (2.6)
+  (NOT (2.3)); DLMF 5.6.1 confirmed (real x > 0); bib entry `DLMF` drafted for the Writing Dept.
+- Controller (`CONTROL.md`, pass 1): build of the seven drafts = 26 pages, 0 tex errors, 0 undefined A4 refs;
+  labels, constants and permitted changes pass. Findings acted on: F1 new outside citation `lem:B-aux-subg`(i) in
+  p2a → removed (Chernoff in place, as old text); F3 s2 to cite `\eqref{A4:eqLM}` of s1; F5 redirect list:
+  `B_assumptions.tex` 508 "Proposition \ref{A4:propCounter}" → "Appendix \ref{A4:propCounter}" (Writing Dept).
+- Sizes 23:02 (chars, new/old): s0 0.75, s1 0.80, s2 0.91 (budget 0.88, still tightening), s3 0.78, p2a 0.71,
+  p2b 0.87 (budget 0.84, pass queued), rem 0.55; total 0.75.

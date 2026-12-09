@@ -1,27 +1,27 @@
 # Team C2G — Swarm Controller Board (`CONTROL.md`)
 
-Updated: 2026-12-08 22:51 CST (Pass 1 — all 7 `.tex` units present; 1/7 `*_corr.md` notes present; polling for remaining notes and updates).
+Updated: 2026-12-08 23:01 CST (Pass 3 — post-budget compression; all 7 `.tex` units compiled cleanly at **22 pages, 0 tex errors**; 3/7 `*_corr.md` present, 1/7 synced to latest `.tex`; polling for remaining/updated notes).
 Controller: Neon (checks A–G only; no math judgement, no rewrites, no commits).
 
 ## Status board
 
-| Unit | `.tex` exists? | Lines (old → new) | Chars (old → new) | `*_corr.md`? | A (Labels) | B (Forb.) | C (Const.) | D (Interf.) | E (Tang.) | F (Notes) |
+| Unit | `.tex`? | Lines (old → new) | `count.py` chars vs budget | `*_corr.md`? | A (Labels) | B (Forb.) | C (Const.) | D (Interf.) | E (Tang.) | F (Notes) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `c2g_s0` | YES | 141 → 114 (−19%) | 11,479 → 9,895 (−14%) | **MISSING** | PASS | PASS* | PASS | PASS | PASS | **PENDING** |
-| `c2g_s1` | YES | 218 → 198 (−9%) | 17,722 → 16,608 (−6%) | **MISSING** | WARN (F3) | PASS* | PASS | WARN (F3) | PASS | **PENDING** |
-| `c2g_s2` | YES | 260 → 304 (+17%) | 21,574 → 23,453 (+9%) | **MISSING** | PASS | PASS* | PASS | WARN (F3,F4) | PASS | **PENDING** |
-| `c2g_s3` | YES | 328 → 296 (−10%) | 25,868 → 23,077 (−11%) | **MISSING** | PASS | PASS* | PASS | PASS | PASS | **PENDING** |
-| `c2g_p2a` | YES | 317 → 266 (−16%) | 22,078 → 18,107 (−18%) | **MISSING** | WARN (F6) | PASS* | PASS | **FLAG** (F1,F2) | PASS | **PENDING** |
-| `c2g_p2b` | YES | 103 → 84 (−18%) | 9,121 → 8,244 (−10%) | YES (84L) | PASS | PASS* | PASS | PASS | PASS | WARN (F7) |
-| `c2g_rem` | YES | 303 → 217 (−28%) | 25,892 → 16,337 (−37%) | **MISSING** | WARN (F5) | PASS* | PASS | WARN (F5,F8) | PASS | **PENDING** |
-| **Total** | **7/7** | **1,670 → 1,479 (−11.4%)** | **133,734 → 115,721 (−13.5%)** | **1/7** | — | — | — | — | — | — |
+| `c2g_s0` | YES | 141 → 102 (−28%) | 8,738 / 8,757 (0.75, OK) | **MISSING** | PASS | PASS | PASS | PASS | PASS | **PENDING** |
+| `c2g_s1` | YES | 218 → 174 (−20%) | 14,368 / 14,371 (0.80, OK) | YES (stale: 198L vs 174L) | PASS | PASS* | PASS | PASS | PASS | **STALE (F6)** |
+| `c2g_s2` | YES | 260 → 251 (−3%) | ~20,000 / 19,275 (~0.91, +~730c) | **MISSING** | PASS | PASS* | PASS | PASS | PASS | **PENDING** |
+| `c2g_s3` | YES | 328 → 268 (−18%) | 20,526 / 20,541 (0.78, OK) | **MISSING** | PASS | PASS* | PASS | PASS | PASS | **PENDING** |
+| `c2g_p2a` | YES | 317 → 234 (−26%) | 16,060 / 16,182 (0.71, OK) | YES (v2, 234L, 100% tiled) | WARN (F4) | PASS* | PASS | **FLAG** (F1,F2) | PASS | **PASS** |
+| `c2g_p2b` | YES | 103 → 82 (−20%) | 8,050 / 7,804 (0.87, +246c) | YES (stale: 84L vs 82L) | PASS | PASS* | PASS | PASS | PASS | **STALE (F6)** |
+| `c2g_rem` | YES | 303 → 182 (−40%) | 14,464 / 14,538 (0.55, OK) | **MISSING** | WARN (F3) | PASS | PASS | WARN (F3,F5) | PASS | **PENDING** |
+| **Total** | **7/7** | **1,670 → 1,293 (−22.6%)** | **~102,200 / 101,500 (0.75)** | **3/7 (1 synced)** | — | — | — | — | — | — |
 
-\* Check B: 0 forbidden macros/phrases across all 7 units; minor line-length notes (>120 chars) listed under Low (F9).
+\* Check B: 0 forbidden macros/phrases across all 7 units; minor line-length notes (>120 chars) listed under Low (F8).
 
 ## Build status (Check G)
 
 - Command (2 passes via Git Bash with `pwd -W` for MiKTeX): `bash Theory_work/Dept/short/c2g/tex/build.sh new`
-- Output: **26 pages** (659,986 bytes), **`tex errors: 0`** (vs. 31 pages for `build.sh old`; CP-A estimate was ~20.7 pp).
+- Output: **22 pages** (627,706 bytes), **`tex errors: 0`** (down from **31 pages** old and **26 pages** in Pass 1; CP-A estimate was ~20.7 pp).
 - Undefined `A4:` / `app:cor2g` references in `tex/_out/c2g_new.log`: **0**.
 - Multiply defined labels in `tex/_out/c2g_new.log`: **0**.
 - Undefined outside references in `tex/_out/c2g_new.log`: **22** (all 22 verified to exist in `Manuscript/jrssb_draft/`).
@@ -31,59 +31,55 @@ Controller: Neon (checks A–G only; no math judgement, no rewrites, no commits)
 
 ## Findings (most severe first)
 
+### Resolved since Pass 1
+- ~~Pass 1 F3 (`A4:eqLM` unreferenced)~~: **RESOLVED.** `c2g_s2.tex:191` now cites `\eqref{A4:eqLM}` (defined at `c2g_s1.tex:143`).
+- ~~Pass 1 F4 (`c2g_s2` growth + 26 pp build)~~: **LARGELY RESOLVED.** Full build dropped from 26 pp → **22 pp**; 5/7 units are now under their `count.py` character budgets (only `c2g_s2` and `c2g_p2b` remain slightly over; see F7).
+- ~~Pass 1 F7 (`c2g_p2b_corr.md` P2:328,347)~~: **RESOLVED** (P2:328 and P2:347 are `\begin{enumerate}` / `\end{enumerate}`; all substantive lines are tiled 100%).
+
 ### Medium / Needs orchestrator decision
 
-- **F1 — Unregistered outside dependency `lem:B-aux-subg`(i) (`tex/c2g_p2a.tex:240`).**
+- **F1 — Unregistered outside dependency `lem:B-aux-subg`(i) (`tex/c2g_p2a.tex:213`).**
   - *Rule:* `W2_RULES.md` §1 / `STATE.md` shared-items list ("must survive" list sent to T1).
-  - *Detail:* `c2g_p2a.tex:240` cites `Lemma~\ref{lem:B-aux-subg}(i)` for the sub-Gaussian sum tail in Step 4 `(2)`. That label currently exists in frozen `appendix/A0i_cited_proofs.tex:18`, but `lem:B-aux-subg` was **not** on the Cor 2G must-survive list sent to T1 (`STATE.md:79–83`; `CP_A.md` §8 only made an optional request for item `(iv)`). Meanwhile `c2g_p2a.tex:247` already cites our in-house `Lemma~\ref{A4:lemB}(b)`, and `Lemma~\ref{A4:lemB}(c)` (`c2g_s1.tex:13`) states the exact same sub-Gaussian sum tail (in-house, zero T1 dependency).
-  - *Decision:* Confirm T1 keeps `lem:B-aux-subg`(i), or switch `c2g_p2a.tex:240` to `Lemma~\ref{A4:lemB}(c)` (same step, no T1 dependency).
+  - *Detail:* `c2g_p2a.tex:213` cites `Lemma~\ref{lem:B-aux-subg}(i)` for the sub-Gaussian sum tail in Step 4 `(2)` (confirmed in `c2g_p2a_corr.md` §4 item 4). That label currently exists in frozen `appendix/A0i_cited_proofs.tex:18`, but `lem:B-aux-subg` was **not** on the Cor 2G must-survive list sent to T1 (`STATE.md:79–83`; `CP_A.md` §8 only made an optional request for item `(iv)`). Note `A4:lemB`(c) requires $\E\mathsf x^2=1$ whereas `lem:B-aux-subg`(i) does not; alternatively a 2-word Chernoff justification removes the dependency.
+  - *Decision:* Confirm T1 keeps `lem:B-aux-subg`(i), or replace the citation with a direct Chernoff remark (as old P2:290–291).
 
-- **F2 — Missing bibliography entry `DLMF` (`tex/c2g_p2a.tex:162`).**
+- **F2 — Missing bibliography entry `DLMF` (`tex/c2g_p2a.tex:143`).**
   - *Rule:* `W2_RULES.md` §3.11 / `CP_A.md` §7.
-  - *Detail:* `c2g_p2a.tex:162` cites `\citet[eq.~5.6.1]{DLMF}`, which is not yet in `Manuscript/jrssb_draft/refs.bib`. Expected per `CP_A.md` §7 ("New bib entry"); logged so the citation desk adds it before integration.
+  - *Detail:* `c2g_p2a.tex:143` cites `\citet[eq.~5.6.1]{DLMF}`, which is not yet in `Manuscript/jrssb_draft/refs.bib`. Expected per `CP_A.md` §7 ("New bib entry"); logged so the citation desk adds it before integration.
 
-- **F3 — Unreferenced new label `A4:eqLM` (`tex/c2g_s1.tex:163` vs. `tex/c2g_s2.tex:233–234`).**
-  - *Rule:* `W2_RULES.md` §3.1 (label hygiene) / Check D (cross-unit interface).
-  - *Detail:* `c2g_s1.tex:163` introduces a new displayed equation label `\label{A4:eqLM}\tag{LM}` for the Chernoff arithmetic in the proof of `Lemma~\ref{A4:lemSC}(b)`. Its intended consumer `c2g_s2.tex:233–234` (proof of `(D9)`(i)) does not cite `\eqref{A4:eqLM}` and instead writes "by the arithmetic in the proof of Lemma~\ref{A4:lemSC}(b), which holds for every real $\mathsf d>0$". Note `c2g_s1.tex` was updated at 22:50 (re-checking in next pass).
-  - *Decision:* Either have `c2g_s2.tex:233` cite `\eqref{A4:eqLM}` or drop the unused `\label{A4:eqLM}\tag{LM}` in `c2g_s1.tex:163`.
-
-- **F4 — Length growth in `c2g_s2.tex` and overall page count (`tex/c2g_s2.tex:1–304`, full build = 26 pp).**
-  - *Rule:* `CP_A.md` §0 / §4 targets (Part I target ~720 lines, total ~1,155 lines / ~20.7 pp).
-  - *Detail:* `c2g_s2.tex` grew from 260 old lines (P1 392–631 + 137–156) to **304 lines** (+16.9% lines, +8.7% chars, +6.7% words), driven by the in-house `(D9)` tail closures, bracketed `n_{\rm I}` use annotations, explicit `C_X` line, and tighter wrapping. Total across all 7 units is 1,479 lines (**26 pages**, down 5 pp from 31 pp old, vs. ~20.7 pp CP-A target). Flagged for orchestrator visibility.
-
-- **F5 — Outside caller mismatch on `A4:propCounter` (`tex/c2g_rem.tex:147–148`).**
+- **F3 — Outside caller mismatch on `A4:propCounter` (`tex/c2g_rem.tex:121–122`).**
   - *Rule:* `W2_RULES.md` §3.12 / `CP_A.md` §12 (redirect list).
-  - *Detail:* `c2g_rem.tex:147–148` places `\label{A4:propCounter}` on `\subsubsection{Proof of Proposition~\ref{prop:B-R2}(b),(c)...}` (exact compliance with `W2_RULES.md` §3.12). However, the outside caller `Manuscript/jrssb_draft/appendix/B_assumptions.tex:508` writes `see Proposition~\ref{A4:propCounter}`, which will render as `Proposition A.5.x` unless updated on the redirect list (e.g. `Appendix~\ref{A4:propCounter}`).
+  - *Detail:* `c2g_rem.tex:121–122` places `\label{A4:propCounter}` on `\subsubsection{Proof of Proposition~\ref{prop:B-R2}(b),(c)...}` (exact compliance with `W2_RULES.md` §3.12). However, the sole outside caller `Manuscript/jrssb_draft/appendix/B_assumptions.tex:508` writes `see Proposition~\ref{A4:propCounter}`, which will render as `Proposition A.5.x` unless updated on the redirect list (e.g. `Appendix~\ref{A4:propCounter}`).
 
-### Low / Minor
+### Low / Minor / In-progress
 
-- **F6 — `\S\ref{A4:fgfam}` and `\S\ref{A4:fj}` point to `\paragraph` labels (`tex/c2g_p2a.tex:111`).**
+- **F4 — `\S\ref{A4:fgfam}` and `\S\ref{A4:fj}` point to `\paragraph` labels (`tex/c2g_p2a.tex:99`).**
   - *Rule:* Check A/D (cross-unit reference rendering).
-  - *Detail:* `c2g_p2a.tex:111` writes `(b), (c) in \S\ref{A4:fgfam}; (d) in \S\ref{A4:fj}`. Both labels sit on `\paragraph{...}` (`c2g_p2b.tex:3,30`), so LaTeX renders both as the same enclosing subsubsection number (`A.5.2`) — same behavior as old P2:139, but `c2g_p2b_corr.md` item 2 avoided `\ref{A4:step1}`/`\ref{A4:step5}` for this reason.
+  - *Detail:* `c2g_p2a.tex:99` writes `(b), (c) in \S\ref{A4:fgfam}; (d) in \S\ref{A4:fj}`. Both labels sit on `\paragraph{...}` (`c2g_p2b.tex:3,29`), so LaTeX renders both as the same enclosing subsubsection number (`A.5.2`), matching old P2:139.
 
-- **F7 — Two old lines missing from `c2g_p2b_corr.md` tiling (`tex/notes/c2g_p2b_corr.md:13–19`).**
-  - *Rule:* `W2_RULES.md` §4 / Check F (old-line ranges tile old text with no gap).
-  - *Detail:* `c2g_p2b_corr.md` has all 5 required sections and accurate line counts (84L = 84L), but P2 lines `328` and `347` are not listed in the correspondence table (will verify if blank/nonblank in next pass; `327` jumps to `329–333` and `342–346` jumps to `348`).
+- **F5 — Failure set `\mathsf F` in `A4:lemSZK` proof (`tex/c2g_rem.tex:37`).**
+  - *Rule:* Check D (consistency with `c2g_p2a.tex:70` and `c2g_rem.tex:14–15,27`).
+  - *Detail:* `c2g_rem.tex:37` writes `B:=\{\Pi(\abs S>C_{\rm sz}M''\log n\mid\DnC)>n^{-M''}\}` (verbatim from old P2:562) without explicitly unioning `\mathsf F` as `c2g_p2a.tex:70` (`E_i:=\mathsf F\cup\dots`) and `c2g_rem.tex:27` do. Minor consistency note for Fable review.
 
-- **F8 — Failure set `\mathsf F` in `A4:lemSZK` proof (`tex/c2g_rem.tex:45`).**
-  - *Rule:* Check D (consistency with `c2g_p2a.tex:77` and `c2g_rem.tex:17–18,32`).
-  - *Detail:* `c2g_rem.tex:45` writes `B:=\{\Pi(\abs S>C_{\rm sz}M''\log n\mid\DnC)>n^{-M''}\}` (verbatim from old P2:562) without explicitly unioning `\mathsf F` as `c2g_p2a.tex:77` (`E_i:=\mathsf F\cup\dots`) and `c2g_rem.tex:32` ("no defined posterior, or...") do. Minor consistency note for Fable review.
+- **F6 — Correspondence notes missing or stale after budget compression (Check F).**
+  - *Rule:* `W2_RULES.md` §4 / Check F.
+  - *Detail:*
+    - **PASS:** `c2g_p2a_corr.md` (v2, 234L matches actual 234L, 222/222 substantive old lines tiled, all 5 sections present).
+    - **STALE:** `c2g_s1_corr.md` (reports 198L; `c2g_s1.tex` is now 174L; tiling 164/164 = 100%) and `c2g_p2b_corr.md` (reports 84L; `c2g_p2b.tex` is now 82L; tiling 83/83 = 100%).
+    - **MISSING (4):** `c2g_s0_corr.md`, `c2g_s2_corr.md`, `c2g_s3_corr.md`, `c2g_rem_corr.md`.
 
-- **F9 — Line lengths exceed 120 chars (`W2_RULES.md` §4).**
-  - *Detail:* `c2g_s1.tex` 51 lines >120 (max 240); `c2g_s3.tex` 68 (max 192); `c2g_p2a.tex` 56 (max 145); `c2g_p2b.tex` 45 (max 141); `c2g_rem.tex` 46 (max 133); `c2g_s2.tex` 31 (max 129); `c2g_s0.tex` 18 (max 137).
+- **F7 — Two units slightly above `count.py` character budget (`STATE.md:203–204`).**
+  - *Detail:* `c2g_s2.tex` is ~20,000 c vs 19,275 c budget (edited at 22:58:58, still compressing); `c2g_p2b.tex` is 8,050 c vs 7,804 c budget (+246 c). All other 5 units are under budget (`c2g_s0`, `c2g_s1`, `c2g_s3`, `c2g_p2a`, `c2g_rem`); total is ~102.2k / 101.5k (0.75).
 
-- **F10 — Six `*_corr.md` notes files not yet present (Check F pending).**
-  - *Detail:* Waiting for `c2g_s0_corr.md`, `c2g_s1_corr.md`, `c2g_s2_corr.md`, `c2g_s3_corr.md`, `c2g_p2a_corr.md`, `c2g_rem_corr.md`.
+- **F8 — Line lengths exceed 120 chars (`W2_RULES.md` §4).**
+  - *Detail:* `c2g_s1.tex` 46 lines >120 (max 212); `c2g_s2.tex` 56 (max 191); `c2g_s3.tex` 57 (max 154); `c2g_p2a.tex` 50 (max 156); `c2g_p2b.tex` 41 (max 141); `c2g_rem.tex` 5 (max 129); `c2g_s0.tex` 1 (max 123).
 
 ---
 
 ## Check summaries (verified PASS items)
 
-- **Check A (Labels):** 0 duplicates, 0 missing required old labels, 0 wrong-unit labels, 0 unresolved `A4:` references. All 4 allowed removals (`A4:cor3.4`, `A4:remSC`, `A4:U1`, `A4:lemHyp`) are absent. Unreferenced old equation `A4:Shyp` (P2:518, inside the replaced `A4:lemSZ` proof) is absent as expected under `W2_RULES.md` §3.12. Item letters preserved for `A4:lemB` (a)-(c), `A4:lemSC` (a)-(c), `A4:lem3.3` (a)-(c), `A4:lemHoef` (a)-(b). `(D8)` and `(D9)` moved to `c2g_s2.tex:273,218` and absent from `c2g_s0.tex`. `A4:eq3.1` moved into `A4:lem3.1` (`c2g_s3.tex:81`).
+- **Check A (Labels):** 0 duplicates, 0 missing required old labels, 0 wrong-unit labels, 0 unresolved `A4:` references across all 7 units. All 4 allowed removals (`A4:cor3.4`, `A4:remSC`, `A4:U1`, `A4:lemHyp`) are absent; unreferenced old equation `A4:Shyp` (P2:518, inside the replaced `A4:lemSZ` proof) is absent as expected. New label `A4:eqLM` (`c2g_s1.tex:143`) is now cited by `c2g_s2.tex:191`. Item letters preserved for `A4:lemB` (a)-(c), `A4:lemSC` (a)-(c), `A4:lem3.3` (a)-(c), `A4:lemHoef` (a)-(b).
 - **Check B (Forbidden):** 0 occurrences of `\todo`, `\Aimp`, `\AfourImp`, `TBD:`, `lem:B-floor`, macro redefinitions (`\AfourLab`, `\Ar`, `\AfourPart`, `\AfourSub`), `"it can be shown"`, `"one can check"`, `"similarly"`, `"reconcile"`, `L-SIZE-S`, or `[P1]/[P3]/[T03]/[DIST]`.
-- **Check C (Constants & permitted changes):** Every named constant and numeric factor in `W2_RULES.md` §3.3 matches its old defining formula. Permitted changes verified exact:
-  1. `\delta_n:=51L^2\sqrt{\{q\log(9n^A)+(\log n)^2+3\}/n}` (`c2g_s2.tex:34`); `\delta_n(q,t)` in `A4:lemE3` retains `\log(9p)` (`c2g_s1.tex:51`).
-  2. `n_{\rm II}` (`c2g_s3.tex:49–63`) drops only `$n\ge5$` and `$\log n\ge2$`; keeps `$(Aj_*+j_*+2s+2)\log n\le(\log n)^2$` and names it `[radius of (G4$'$)]` (used at `c2g_s3.tex:97`).
-  3. Notation updates verified: `a\in\R^T` in `(F_\lambda)` (`c2g_s3.tex:105`); `\chi,\chi'` across Part II (`c2g_p2a`, `c2g_p2b`, `c2g_rem`); `\mathsf N_{n\times m}` (`c2g_p2a.tex:142–143`).
-- **Check D (Cross-unit interface):** `(D5)` stated in two halves with general floor `g` (`c2g_s0.tex:96–100`), `(D10)` as its upper-half consequence (`c2g_s0.tex:107–111`), matching all consumers (`c2g_s2:165`, `c2g_s3:149,218`, `c2g_rem:199`); `(E3')` first clause listed for $1\le t\le(\log n)^2$ (`c2g_s2.tex:100,111`), matching `\tilde\delta_n:=\varepsilon_2` at $t=\log n$ (`c2g_s3.tex:32,119`); `5e^{-t}=5n^{-4c_HM}` displayed in `c2g_s2.tex:300`, matching `c2g_rem.tex:63`; `lem:B-score`(h) used consistently (`c2g_s0.tex:47`, `c2g_s2.tex:219`, `c2g_p2a.tex:47`); explicitness fixes (`\varkappa\ge1, K\ge1`, contrast-coordinates sentence, missing `C_X` line, both radius arithmetics, failure-set union in `A4:propTransfer`(ii), `n_K=64(k+1)^2`, `(SZ)` from Thm 1 keeping printed `C_{\rm sz}`) all present.
-- **Check E (Tangents):** Every cut block of `CP_A.md` §3 is absent; every kept lemma, proposition, labeled display and `\AfourLab` item is mapped to its new unit.
+- **Check C (Constants & permitted changes):** Every named constant and numeric factor in `W2_RULES.md` §3.3 matches its old defining formula. Permitted changes verified exact: `\delta_n` uses `\log(9n^A)` (`c2g_s2.tex:31`) while `\delta_n(q,t)` retains `\log(9p)` (`c2g_s1.tex:46`); `n_{\rm II}` (`c2g_s3.tex:46–56`) drops only `$n\ge5$` and `$\log n\ge2$` and keeps/names `$(Aj_*+j_*+2s+2)\log n\le(\log n)^2$`. Notation changes (`a\in\R^T`, `\chi,\chi'`, `\mathsf N_{n\times m}`) verified across all units.
+- **Check D (Cross-unit interface):** `(D5)` two halves + `(D10)` consequence match all consumers (`c2g_s2`, `c2g_s3`, `c2g_rem`); `(D8)`, `(D9)` in `c2g_s2` and absent from `c2g_s0`; `(E3')` first clause + `\tilde\delta_n` match between `c2g_s2` and `c2g_s3`; `A4:eq3.1` in `A4:lem3.1` (`c2g_s3:73`) matches `A4:lem3.2`; `A4:eqLM` matches between `c2g_s1` and `c2g_s2`; `5e^{-t}=5n^{-4c_HM}` displayed in `c2g_s2:248` matches `c2g_rem:50`; `lem:B-score`(h) consistent across `c2g_s0`, `c2g_s2`, `c2g_p2a`; all explicitness fixes present.
+- **Check E (Tangents):** Every cut block of `CP_A.md` §3 is absent; every kept lemma, proposition, labeled display and `\AfourLab` item is mapped to its new location.
