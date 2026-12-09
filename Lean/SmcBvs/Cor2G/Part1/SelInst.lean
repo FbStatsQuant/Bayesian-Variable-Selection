@@ -109,7 +109,7 @@ lemma NN_pos (hn : 2 ≤ n) : 0 < P1Sel.NN n := by
 lemma retained_eq_univ {D : Data n p} (h : ∀ j, ¬ IsConstVec (xcol D j)) : retained D = Finset.univ := by
   ext j
   simp only [retained, Finset.mem_filter, Finset.mem_univ, true_and]
-  exact h j
+  exact iff_true_intro (h j)
 
 lemma pret_eq_of_allRet {D : Data n p} (h : ∀ j, ¬ IsConstVec (xcol D j)) : pret D = p := by
   unfold pret
