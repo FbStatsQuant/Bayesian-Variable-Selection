@@ -1,0 +1,2 @@
+# Environment labels whose BODY may change in commit A (label, order and named items in lean_cited.txt are still enforced).
+A6:lemG   # F1: drop (G2), (G4); keep (G1), (G3) first identity

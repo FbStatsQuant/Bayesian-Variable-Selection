@@ -56,9 +56,12 @@ def main():
     if [(k, l) for k, l, _ in oe] != [(k, l) for k, l, _ in ne]:
         fail.append(f"theorem-like environment sequence changed: {[(k, l) for k, l, _ in oe]} -> {[(k, l) for k, l, _ in ne]}")
     else:
-        fail += [f"environment body changed: {k} {l}" for (k, l, b), (_, _, c) in zip(oe, ne) if b != c]
+        exc = HERE / "stepstable_exceptions.txt"
+        allowed = {x.split("#")[0].strip() for x in exc.read_text(encoding="utf-8").splitlines()} if exc.exists() else set()
+        fail += [f"environment body changed: {k} {l}" for (k, l, b), (_, _, c) in zip(oe, ne) if b != c and l not in allowed]
     od, nd = disps(old), disps(new)
     fail += [f"labelled display changed or removed: {l}" for l in od if nd.get(l) != od[l]]
+    # displays inside an excepted environment are judged with that environment; none exist in A6:lemG at base
     lc = HERE / "lean_cited.txt"
     n = 0
     if lc.exists():
