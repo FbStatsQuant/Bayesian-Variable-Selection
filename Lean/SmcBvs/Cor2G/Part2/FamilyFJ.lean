@@ -645,7 +645,7 @@ lemma lintegral_radial (h : ℝ → ℝ≥0∞) (hh : Measurable h) :
   -- substitution `t = r²`
   have himg : (fun r : ℝ => r ^ 2) '' Ioi 0 = Ioi 0 := by
     ext t; constructor
-    · rintro ⟨r, hr, rfl⟩; exact pow_pos hr 2
+    · rintro ⟨r, hr, rfl⟩; exact pow_pos (show (0 : ℝ) < r from hr) 2
     · intro ht; exact ⟨√t, Real.sqrt_pos.2 ht, Real.sq_sqrt (le_of_lt ht)⟩
   have hsub := lintegral_image_eq_lintegral_abs_deriv_mul (s := Ioi (0 : ℝ)) (f := fun r => r ^ 2)
     (f' := fun r => 2 * r) measurableSet_Ioi
@@ -680,7 +680,8 @@ lemma lintegral_quad_le (h : ℝ → ℝ≥0∞) (hh : Measurable h) :
     calc ∫⁻ a, h (2 * a ^ 2 + 2 * a * b + 2 * b ^ 2)
         = ∫⁻ a, (fun a => h (2 * a ^ 2 + 3 / 2 * b ^ 2)) (a + b / 2) := by
           congr 1; ext a; congr 1; ring
-      _ = ∫⁻ a, h (2 * a ^ 2 + 3 / 2 * b ^ 2) := lintegral_add_right_eq_self _ _
+      _ = ∫⁻ a, h (2 * a ^ 2 + 3 / 2 * b ^ 2) :=
+          lintegral_add_right_eq_self (fun a => h (2 * a ^ 2 + 3 / 2 * b ^ 2)) (b / 2)
       _ = ∫⁻ a, (fun x => h (x ^ 2 + 3 / 2 * b ^ 2)) (√2 * a) := by
           congr 1; ext a; congr 1; rw [mul_pow, Real.sq_sqrt (by norm_num)]
       _ = _ := lintegral_comp_mul_left' (fun x => h (x ^ 2 + 3 / 2 * b ^ 2)) (c := √2)
@@ -731,7 +732,8 @@ lemma lintegral_Y3_volume_le (g : ℝ × ℝ → ℝ≥0∞) (hg : Measurable g)
           show g (x + yz.1 + yz.2, (x ^ 2 - 1) + (yz.1 ^ 2 - 1) + (yz.2 ^ 2 - 1)) = _
           simp only
           congr 1; rw [Prod.mk.injEq]; constructor <;> ring
-      _ = _ := lintegral_add_right_eq_self _ _
+      _ = _ := lintegral_add_right_eq_self
+          (fun s => g (s, (s - yz.1 - yz.2) ^ 2 + yz.1 ^ 2 + yz.2 ^ 2 - 3)) (yz.1 + yz.2)
   simp_rw [step1]
   have hm : Measurable fun q : (ℝ × ℝ) × ℝ =>
       g (q.2, (q.2 - q.1.1 - q.1.2) ^ 2 + q.1.1 ^ 2 + q.1.2 ^ 2 - 3) :=
@@ -749,7 +751,9 @@ lemma lintegral_Y3_volume_le (g : ℝ × ℝ → ℝ≥0∞) (hg : Measurable g)
             (yz + (-(s / 3), -(s / 3))) := by
           congr 1; ext yz; simp only [Prod.fst_add, Prod.snd_add]; congr 2; ring
       _ = ∫⁻ p : ℝ × ℝ, g (s, s ^ 2 / 3 - 3 + (2 * p.1 ^ 2 + 2 * p.1 * p.2 + 2 * p.2 ^ 2)) :=
-          lintegral_add_right_eq_self _ _
+          lintegral_add_right_eq_self
+            (fun p : ℝ × ℝ => g (s, s ^ 2 / 3 - 3 + (2 * p.1 ^ 2 + 2 * p.1 * p.2 + 2 * p.2 ^ 2)))
+            (-(s / 3), -(s / 3))
       _ ≤ ENNReal.ofReal (π / √3) * ∫⁻ r, g (s, s ^ 2 / 3 - 3 + r) :=
           lintegral_quad_le (fun r => g (s, s ^ 2 / 3 - 3 + r)) (hg.comp (by fun_prop))
       _ = ENNReal.ofReal (π / √3) * ∫⁻ q, g (s, q) := by
@@ -1160,7 +1164,7 @@ lemma charXi_tail_small (μU : Measure ℝ) [IsProbabilityMeasure μU] {cU : ℝ
   have hlow : ENNReal.ofReal ((1 / 4) ^ 6) * volume (Metric.ball (0 : ℝ × ℝ) r) ≤ ν (A k) := by
     calc ENNReal.ofReal ((1 / 4) ^ 6) * volume (Metric.ball (0 : ℝ × ℝ) r)
         = ENNReal.ofReal ((1 / 4) ^ 6) * volume (Metric.ball z0 r) := by
-          rw [Measure.addHaar_ball_center]
+          rw [Measure.addHaar_ball_center volume z0 r]
       _ = ∫⁻ _w in Metric.ball z0 r, ENNReal.ofReal ((1 / 4) ^ 6) := (setLIntegral_const _ _).symm
       _ ≤ ∫⁻ w in Metric.ball z0 r, ‖charXi μU w‖ₑ ^ 6 := by
           refine setLIntegral_mono hmeas6 fun w hw => ?_
