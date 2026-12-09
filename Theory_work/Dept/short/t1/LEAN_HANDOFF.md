@@ -153,9 +153,26 @@ through the Lean Dept's queue and script).
 
 **Third answer (about 00:20 CST), the Lean Dept's SHORT lead: sizing of option O1a, from reading the code** (built
 numbers to follow; full text `Lean/tasks/SHORT/O1/SIZING.md` on `origin/lean/thm1-short-o1`):
-- **Third witness, exact:** Lean's $C_X=7776+4896A$, i.e. **12,672 at $A=1$**: the value of the signed working proof
-  (`X.md`), not the paper tex's 10,344. So the witnesses are two, not three, for $C_X$: paper tex 10,344; working
-  proof and Lean 12,672. ($C_T$: Lean's own form, to be quoted from the SHORT lead's ledger.)
+- **Third witness, exact** (SHORT lead's fourth answer, about 00:30 CST; also in `Lean/tasks/SHORT/LEDGER.md` on
+  `lean/short-cleanup`): Lean's $C_X$ = `LX.Par.C` $=\max\{4(2C_d+4+C_P+\Lambda),C_v\}$ (`Dist/LemmaX/Constants.lean` l.116),
+  with $C_d=34$, $C_x=34(A+1)+2$, $C_{A'}=4A+6$, $C_P=34C_{A'}+4=136A+208$, $\Lambda=\max\{32C_x,8C_P,8(M+M'),48/\log2\}$,
+  $C_v=2(\bar b+5+C_Q+6)$, $C_Q=C_P+2\sqrt{2C_x\Lambda}+\Lambda$, $\bar b=0.04(M+1)$. When $8(M+M')\le8C_P$:
+  $\Lambda=8C_P$ and $C_X=7776+4896A$, i.e. **12,672 at $A=1$** (it needs $M+M'\le C_P=344$ at $A=1$; here $M$, $M'$ are
+  Lean's bounds on $\sum\mu^2/n$ and $\sum\theta^2/n$). This is the value of the signed working proof (`X.md`), not the
+  paper tex's 10,344. So for $C_X$ the witnesses are two: paper tex 10,344; working proof and Lean 12,672.
+  **$C_T$ in Lean** $=4(34(A+9)+2)$ (`Dist/Dist1.lean` l.94; the same in `Dist1/Numeric.etaSq_le`), 1,368 at $A=1$; the
+  paper has $4[34(A+7)+8]=1{,}120$. $C_\star^2=C_X^2+C_X/2+1+C_T$ in both. All accepted differences: the statements are
+  existential.
+- **Cleanup (§4):** the Lean Dept takes every item that verifies (grep, build, `check.sh` final): C1/C12 split by file
+  among three workers (the first commit removes 297 code lines); C2–C6 in a second wave (`Size/Tail.lean` deleted;
+  `ThmD/Statement.lean`'s doc folded only if the statement guard allows; `NonVacuity` kept, outside the closure);
+  C7–C11 in the second wave; plus Team T2's items (import pruning, about 3.6k lines off Theorem 2's closure).
+- **Step 3 (§3.2): decided by HQ: Lean keeps its Step 3**, with a verifier-visible note
+  `Lean/tasks/SHORT/STEP3_NOTE.md`. Only the true-model denominator sub-lemma differs (Lean's `lemDenRho` with a window,
+  against the paper's $\Gamma$ lower bound, A0i l.532–563); the event $\mathcal H_1$, the Markov bound, the envelope and
+  the role are the same. Correction to §3.2 and to the table of §2: the paper's Step 3 is in `LemmaX/SizeTail`, and
+  `LemmaX/Moment.lean` is the paper's Step 4, done identically. Aligning would save about 50–90 net lines; it is on the
+  owner's list as an optional item after the pass.
 - **New and changed lines:** about +58 new (a transport lemma from `E2` to a raw affine draw, about 25, small because
   `integral_shift_sq` already exists in `Design/LDes.lean` l.157; a window lemma, about 18; hypothesis pass-through,
   about 11). About −117 removed outside Transfer (`Dist1/Numeric`: `etaSq_le`, `d_succ_le`, about 95; the transfer
