@@ -13,6 +13,12 @@ Orchestrator: Fable 5.2 (Claude Third), thread `short-c2g-lead-1208`. Manager th
   confidence); owner decides; nothing executed without his go.
 - No agent above HIGH. No NOTS, nothing heavy on Owls. Waves, no swarming (about 8 concurrent at most).
 - Shared items (§A.1, Thm 1, Thm 2) are not ours: requests go through the manager.
+- **OVERNIGHT MODE (2026-12-08 night; manager, relayed from HQ; owner offline).** Goal: proofs as short as possible,
+  with working Lean code, same assumptions. Do not wait for the owner: CP-A and CP-B go to the manager the moment
+  each is ready; HQ signs at night (Astra 6.2 and Fable 5.2 consulting). When HQ signs CP-B it merges at once and
+  the Lean Dept starts the Cor 2G Lean code; the Lean handoff note must be inside CP-B. A Priority-2 route change
+  is approved tonight only on a full dossier and only if both consultants agree; otherwise it waits for the
+  morning. Standing rules hold. Blockers: report at once, do not idle; work around or escalate.
 
 ## Phase
 **Phase A (toward CP-A).** Started 2026-12-08.
