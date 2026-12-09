@@ -35,6 +35,8 @@ tex/bib only at commit 1 / commit 2, LF line endings (writers' files come back C
 | F-LEAD r2 | Fable 5.2 CP high | R1–R3 into part1.tex (owns it now) + `LEAN_SKETCH_PART1.md` | `R_draft.tex` | running |
 | A-R1 | Astra 6.2 high | non-author review commit 1 Part I (correctness, clarity) | `REVIEW_C1_PART1.md` | PASS-WITH-FIXES, 4 non-blocking → F-LEAD folds into commit 2; A-W1 makes fallback `C1_PART1_FIXES.patch` vs b38933d3 (task ...e7751227) |
 | A-R2 | Astra 6.2 high | non-author review commit 1 Part II | `REVIEW_C1_PART2.md` | PASS, 0 blocking, 3 clarity fixes → sent to A-W2 (task ...b78cefce) |
+| A-LC2 | Astra 6.2 high | non-author correctness line check of R_draft.tex @0ef12105 (gates hand-off) | `REVIEW_C2_LINECHECK.md` | running (task ...0d638807) |
+| A-LS | Astra 6.2 high | check LEAN_SKETCH_PART1.md vs frozen Lean | `REVIEW_LEAN_SKETCH.md` | running (task ...8339b834) |
 | A-LMAP | Astra 6.2 high | paper→Lean map, Lean-line estimates | `LEAN_MAP.md` | DONE (task ...bdfd93b1) |
 
 ## Log
@@ -61,3 +63,7 @@ tex/bib only at commit 1 / commit 2, LF line endings (writers' files come back C
   0 errors/undefined/multiply-defined; destination warnings equation.A.29/49/53 pre-exist at base. lock_check PASS
   (6 removed labels, none referenced). Teschl2014 now uncited in the paper (only an archived source) — for the
   delivery note. Scripts: build_check.sh, lock_check.sh. Reviews A-R1, A-R2 launched; F-LEAD integrating R1–R3.
+- Commit-1 fix dec0a492 (Part II review edits). F-LEAD delivered R_draft.tex + LEAN_SKETCH_PART1.md (0ef12105): R1–R3
+  save ~120 lines (~2.1 pp, below plan's 135–190); n_II 17 → 5 conditions; P(E_t^c) ≤ 7e^{-t}; all printed/density
+  constants kept; K_ε value changes (no c_w). Integration into part1.tex queued to F-LEAD. Line check + Lean-sketch check
+  launched on the committed draft in parallel.
