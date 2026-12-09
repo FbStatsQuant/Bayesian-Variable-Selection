@@ -1,7 +1,7 @@
 import SmcBvs.ThmS.FD.Defs
-import SmcBvs.Dist.LemmaX.Moment
-import SmcBvs.Dist.LemmaX.SizeAux
-import SmcBvs.Dist.LemmaX.NoiseAux
+import SmcBvs.Dist.LemmaX.P1
+import SmcBvs.Dist.LemmaX.Ell
+import SmcBvs.Dist.LemmaX.Retained
 import SmcBvs.Dist.LemmaX.NoiseAux2
 import SmcBvs.LinAlg.SpectralDet
 import SmcBvs.Prior.Lemmas

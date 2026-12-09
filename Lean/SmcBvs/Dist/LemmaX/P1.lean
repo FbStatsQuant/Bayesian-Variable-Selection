@@ -1,4 +1,4 @@
-import SmcBvs.Dist.LemmaX.CondLaw
+import SmcBvs.Dist.LemmaX.ModelMass
 import SmcBvs.Dist.LemmaX.P1Aux
 import SmcBvs.Dist.LemmaX.NumAux
 import SmcBvs.Dist.LemmaX.DenAux

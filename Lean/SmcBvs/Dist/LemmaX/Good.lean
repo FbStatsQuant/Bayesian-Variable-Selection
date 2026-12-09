@@ -1,4 +1,5 @@
 import SmcBvs.Dist.LemmaX.Far
+import SmcBvs.Dist.LemmaX.CondLaw
 
 /-!
 # Lemma X §6 (X2): good models
