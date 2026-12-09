@@ -13,3 +13,4 @@ Lock list: v0, `Lean/tasks/THM5/THEORY_LOCKS.md` on origin/lean/thm5 (v1 pending
 - [ ] Delivery
 
 ## Staff log
+- 2026-12-09: Fable 5.2 CP lead (PLAN), task node:…e8d003ee; Sonnet 5.5 CP worker (lockcheck tooling), task node:…733f644e.
