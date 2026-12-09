@@ -467,9 +467,9 @@ lemma sqrt_t_le (n : ℕ) (hn : 1 ≤ n) {t : ℝ} (ht : t ≤ Real.log n ^ 2) (
   apply div_le_div_of_nonneg_right _ (Real.sqrt_nonneg _)
   exact sqrt_le_of_le_sq hl ht
 
+set_option maxHeartbeats 1600000 in
 /-- **Existence of the threshold `n_I`** (§2.2): there is `n_I` such that (a)–(c) hold for every `n ≥ n_I`, and
 (d)–(f) hold for every `n ≥ n_I` and every `t` in (2.1), `M_{0⋆} log n ≤ t ≤ (log n)²`. -/
-set_option maxHeartbeats 1600000 in
 theorem exists_nI : ∃ nI : ℕ, ∀ n : ℕ, nI ≤ n → P.CondABC n ∧
     ∀ t : ℝ, P.M0s * Real.log n ≤ t → t ≤ Real.log n ^ 2 → P.CondDEF n t := by
   have hA := P.A_pos; have hK := P.K_pos; have hcw := P.hcw; have hCN := P.CN_pos
@@ -563,7 +563,7 @@ theorem exists_nI : ∃ nI : ℕ, ∀ n : ℕ, nI ≤ n → P.CondABC n ∧
   intro t ht0 ht1
   have hM0s := P.M0s_ge
   have ht0' : 0 ≤ t := le_trans (mul_nonneg (by linarith [hM0s.1]) hlp) ht0
-  have hst := P.sqrt_t_le n hn1' ht1 hlp
+  have hst := sqrt_t_le n hn1' ht1 hlp
   have he1' : P.eps1 n t ≤ η / 8 := by
     unfold eps1
     calc 44 * P.K ^ 2 * Real.sqrt (t / n) ≤ 44 * P.K ^ 2 * (Real.log n / Real.sqrt n) :=
@@ -998,9 +998,8 @@ variable (X : RedSetting P n Ω Dr)
 def s0 : ℕ := X.S0.card
 /-- The inverse-gamma rate `b = b₀ s_y²`. -/
 def b (ω : Ω) : ℝ := b0 * X.sy2 ω
-include X in
-/-- `ν = a₀ + n/2`. -/
-def nu : ℝ := nuPost n
+/-- `ν = a₀ + n/2` (takes the setting explicitly so that `X.nu` works). -/
+def nu (_X : RedSetting P n Ω Dr) : ℝ := nuPost n
 /-- The posterior weight `ℓ(S) = w(|S|) D_S^{-1/2} (2b + Q_S)^{-ν}` (§0.2). -/
 def ell (ω : Ω) (S : Finset (Fin X.p)) : ℝ :=
   X.w S.card * X.Dd ω S ^ (-(1 / 2 : ℝ)) * (2 * X.b ω + X.Q ω S) ^ (-X.nu)
@@ -2538,6 +2537,9 @@ theorem step5 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
       have hb6 : Real.sqrt n / (6 * P.bS ^ 3) ≤ Real.sqrt n / (16 * P.bS) := by
         have hb := P.bS_ge
         apply div_le_div_of_nonneg_left (Real.sqrt_nonneg _) (by positivity)
+        have h16 : (4 : ℝ) * 4 ≤ P.bS * P.bS := mul_le_mul hb hb (by norm_num) (by linarith)
+        have h96 : 6 * P.bS * (4 * 4) ≤ 6 * P.bS * (P.bS * P.bS) :=
+          mul_le_mul_of_nonneg_left h16 (by linarith)
         nlinarith
       have hR16 : X.R0j j t ≤ Real.sqrt n / (16 * P.bS) := (hRCR.trans hABC.c_R).trans hb6
       have hsqn : 0 < Real.sqrt n := Real.sqrt_pos.mpr hn0
