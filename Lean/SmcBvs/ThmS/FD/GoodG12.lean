@@ -25,13 +25,6 @@ variable {n p : ℕ}
 
 /-! ## Arithmetic helpers -/
 
-/-- `1 ≤ log n` for `n ≥ 3`. -/
-theorem one_le_log_of_three_le (hn : 3 ≤ n) : 1 ≤ Real.log n := by
-  have hn0 : (0 : ℝ) < n := by exact_mod_cast (by omega : 0 < n)
-  rw [Real.le_log_iff_exp_le hn0]
-  have h3 : (3 : ℝ) ≤ n := by exact_mod_cast hn
-  linarith [Real.exp_one_lt_d9]
-
 /-- `log p ≤ A log n` from `1 ≤ p ≤ n^A`. -/
 theorem log_le_A_log (hn : 3 ≤ n) {A : ℝ} (hp : 1 ≤ p) (hpA : (p : ℝ) ≤ (n : ℝ) ^ A) :
     Real.log p ≤ A * Real.log n := by
@@ -43,7 +36,7 @@ theorem log_le_A_log (hn : 3 ≤ n) {A : ℝ} (hp : 1 ≤ p) (hpA : (p : ℝ) �
 /-- `2k + 3(k(log p + 1) + log n) ≤ C_A k log n` for `k ≥ 1` (THM2 (G2): `≤ (5 + 3A + 3) k log n`). -/
 theorem chi_thr_le (hn : 3 ≤ n) {A : ℝ} (hp : 1 ≤ p) (hpA : (p : ℝ) ≤ (n : ℝ) ^ A) {k : ℕ} (hk : 1 ≤ k) :
     2 * (k : ℝ) + 3 * ((k : ℝ) * (Real.log p + 1) + Real.log n) ≤ CAF A * k * Real.log n := by
-  have hL := one_le_log_of_three_le hn
+  have hL := log_ge_one hn
   have hlp := log_le_A_log hn hp hpA
   have hk' : (1 : ℝ) ≤ k := by exact_mod_cast hk
   have h1 : (k : ℝ) * 1 ≤ k * Real.log n := mul_le_mul_of_nonneg_left hL (by linarith)
@@ -131,7 +124,7 @@ theorem union_chi_le {N : ℕ} (hp : 1 ≤ p) (Q : Finset (Fin p) → Matrix (Fi
 theorem g1_bad_le (hn : 3 ≤ n) (hN : 4 * Real.log n ≤ (n : ℝ) - 1) :
     stdGaussPi n {ε | ¬ G1 n ε} ≤ ENNReal.ofReal (2 / n) := by
   have hn0 : (0 : ℝ) < n := by exact_mod_cast (by omega : 0 < n)
-  have hL := one_le_log_of_three_le hn
+  have hL := log_ge_one hn
   have ht : 0 < Real.log n := by linarith
   have hsq : 2 * Real.log n ≤ Real.sqrt (((n : ℝ) - 1) * Real.log n) := by
     have h4 := mul_le_mul_of_nonneg_right hN ht.le
@@ -156,7 +149,7 @@ theorem g2_bad_le (hn : 3 ≤ n) {A : ℝ} (hA : 1 ≤ A) (hp : 1 ≤ p) (hpA : 
     (s0 : ℕ) (X : Fin n → Fin p → ℝ) :
     stdGaussPi n {ε | ¬ G2 s0 A X ε} ≤ ENNReal.ofReal (1 / n) := by
   have hn0 : (0 : ℝ) < n := by exact_mod_cast (by omega : 0 < n)
-  have hL := one_le_log_of_three_le hn
+  have hL := log_ge_one hn
   have ht : 0 < Real.log n := by linarith
   have hsub : {ε : Fin n → ℝ | ¬ G2 s0 A X ε} ⊆ ⋃ T : Finset (Fin p), {z | 1 ≤ T.card ∧
       2 * (T.card : ℝ) + 3 * ((T.card : ℝ) * (Real.log p + 1) + Real.log n) ≤ z ⬝ᵥ PT X T *ᵥ z} := by

@@ -29,7 +29,7 @@ variable {n p : ℕ} {s0 : ℕ} {A M φ0 g0 c : ℝ} {X : Fin n → Fin p → �
 
 theorem m_inv_sqrt_le_rN (hn : 3 ≤ n) : 1 / Real.sqrt n ≤ rN n := by
   have hn0 : (0 : ℝ) < n := by exact_mod_cast (by omega : 0 < n)
-  have hl := fd_one_le_log hn
+  have hl := log_ge_one hn
   unfold rN
   calc 1 / Real.sqrt n = Real.sqrt ((n : ℝ)⁻¹) := by rw [Real.sqrt_inv, one_div]
     _ ≤ Real.sqrt (Real.log n / n) :=
@@ -48,7 +48,7 @@ theorem m_inv_sq_le_rN (hn : 3 ≤ n) : 1 / (n : ℝ) ^ 2 ≤ rN n := by
 theorem m_logtail (hn : 3 ≤ n) {j : ℕ} (hj : 1 ≤ j) :
     Real.log n ^ (((j : ℝ) + 1) / 2) / n ≤ (j : ℝ) ^ ((j : ℝ) / 2) * rN n := by
   have hn0 : (0 : ℝ) < n := by exact_mod_cast (by omega : 0 < n)
-  have hL0 : 0 < Real.log n := lt_of_lt_of_le one_pos (fd_one_le_log hn)
+  have hL0 : 0 < Real.log n := lt_of_lt_of_le one_pos (log_ge_one hn)
   have hj0 : (0 : ℝ) < j := by exact_mod_cast hj
   have hjne : (j : ℝ) ≠ 0 := hj0.ne'
   have hlog : Real.log n ≤ j * (n : ℝ) ^ (1 / (j : ℝ)) := by

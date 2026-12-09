@@ -35,23 +35,6 @@ def ups (s0 : ℕ) (A g0 : ℝ) (X : Fin n → Fin p → ℝ) (β : Fin p → �
 
 theorem fd_wP_nonneg (p k : ℕ) : 0 ≤ wPrior p k := by unfold wPrior; positivity
 
-theorem fd_sq_nonneg (v : Fin n → ℝ) : 0 ≤ sq v := by unfold sq; exact dot_self_nonneg' v
-
-theorem fd_one_le_log (hn : 3 ≤ n) : 1 ≤ Real.log n := by
-  have hn0 : (0 : ℝ) < n := by exact_mod_cast (by omega : 0 < n)
-  rw [Real.le_log_iff_exp_le hn0]
-  have h3 : (3 : ℝ) ≤ n := by exact_mod_cast hn
-  linarith [Real.exp_one_lt_d9]
-
-theorem fd_yc_add (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ) (ε : Fin n → ℝ) :
-    yc X β ε = muVec (DX X) β + eC ε := by
-  rw [yc_eq]; rfl
-
-theorem fd_Qc_eq (hn : 1 ≤ n) (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ) (ε : Fin n → ℝ)
-    (S : Finset (Fin p)) : Qc (noiseData X β ε) S = Qscore n (XT X S) (yc X β ε) := by
-  unfold yc
-  rw [LX.Qc_eq_Qscore hn, Aof_noiseData]
-
 theorem fd_Qc_nonneg (hn : 1 ≤ n) (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ) (ε : Fin n → ℝ)
     (S : Finset (Fin p)) : 0 ≤ Qc (noiseData X β ε) S := by
   rw [fd_Qc_eq hn]; exact Qscore_nonneg hn _ _
@@ -61,13 +44,6 @@ theorem fd_bsc_pos (hn : 2 ≤ n) {X : Fin n → Fin p → ℝ} {β : Fin p → 
   have := LX.ssd_pos_of_nonconst hn hy
   unfold bsc sy
   exact mul_pos b0_pos (pow_pos this 2)
-
-/-- `P_T μ = μ` for `T ⊇ S₀`. -/
-theorem fd_proj_mu (hn : 2 ≤ n) (hnc : ∀ j, ¬ IsConstVec (xcol (DX X) j)) {T : Finset (Fin p)}
-    (hT : suppF β ⊆ T) : PT X T *ᵥ muVec (DX X) β = muVec (DX X) β := by
-  obtain ⟨θ, hθ⟩ := LX.muVec_mem hn hnc hT
-  rw [hθ]
-  exact colProj_mulVec_col (XT X T) θ
 
 /-- `0 ≤ yᵀP_Ty ≤ ‖y‖²`. -/
 theorem fd_quad_le (X : Fin n → Fin p → ℝ) (T : Finset (Fin p)) (y : Fin n → ℝ) :

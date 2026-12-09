@@ -161,7 +161,7 @@ theorem ups_expect (h : FDHyp s0 A M φ0 g0 c n p X β) (j1 : ℕ) :
   have hn16 := h.nc.n16
   have hn3 : 3 ≤ n := by omega
   have hnR : (16 : ℝ) ≤ n := by exact_mod_cast hn16
-  have hlog1 := fd_one_le_log hn3
+  have hlog1 := log_ge_one hn3
   have hCA : 11 ≤ CAF A := by unfold CAF; linarith [h.hA]
   have hg : 0 ≤ 1 + 1 / g0 := add_nonneg zero_le_one (one_div_pos.mpr h.hg0).le
   have ha0 : 0 ≤ Real.exp 1 * CAF A * Real.log n :=
