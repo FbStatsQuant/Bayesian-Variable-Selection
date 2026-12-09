@@ -42,6 +42,18 @@ theorem lem_IGint {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
   rw [h, h2, Real.rpow_neg hb.le, one_div, Real.inv_rpow hb.le]
   ring
 
+theorem lem_IGint_lintegral {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
+    ∫⁻ v in Set.Ioi (0 : ℝ), ENNReal.ofReal (v ^ (-a - 1) * Real.exp (-b / v))
+      = ENNReal.ofReal (Real.Gamma a * b ^ (-a)) := by
+  have hpos : 0 < Real.Gamma a * b ^ (-a) := mul_pos (Real.Gamma_pos_of_pos ha) (Real.rpow_pos_of_pos hb _)
+  have hint : Integrable (fun v : ℝ => v ^ (-a - 1) * Real.exp (-b / v)) (volume.restrict (Ioi (0 : ℝ))) := by
+    apply Integrable.of_integral_ne_zero
+    rw [lem_IGint ha hb]; exact hpos.ne'
+  rw [← ofReal_integral_eq_lintegral_ofReal hint, lem_IGint ha hb]
+  filter_upwards [ae_restrict_mem measurableSet_Ioi] with v hv
+  have hv0 : 0 < v := hv
+  positivity
+
 theorem igDens_integral {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
     ∫ v in Set.Ioi (0 : ℝ), igDens a b v = 1 := by
   have e : ∀ v ∈ Set.Ioi (0 : ℝ), igDens a b v

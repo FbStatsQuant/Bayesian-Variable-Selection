@@ -608,6 +608,8 @@ lemma qwin_le_log (n p s : ℕ) {A M : ℝ} (hA : 0 ≤ A) (hM : 1 ≤ M) (hn : 
 
 variable {tr : TruthSeq} {L : ℝ}
 
+lemma wzs_eq (n : ℕ) (w : Fin (tr.p n) → ℝ) : wzs (tr.Px n) w = tr.wz n w := rfl
+
 lemma Gam_eq (n : ℕ) : Gam (tr.Px n) = Matrix.of (tr.corr n) := rfl
 
 lemma supSize_eq_card (n : ℕ) (w : Fin (tr.p n) → ℝ) :
