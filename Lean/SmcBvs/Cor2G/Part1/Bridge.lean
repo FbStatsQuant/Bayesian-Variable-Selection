@@ -5,6 +5,7 @@ import SmcBvs.Cor2G.Part1.Thresholds
 import SmcBvs.Cor2G.Part1.Tools
 import SmcBvs.Cor2G.Part1.Dist
 import SmcBvs.Cor2G.Part1.Select
+import SmcBvs.Scale.Hellinger
 
 /-!
 # Corollary 2G, Part I: the bridge from the reduced cores to the signed statements (W14-P1Bridge)
