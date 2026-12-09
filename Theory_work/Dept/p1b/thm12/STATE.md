@@ -17,9 +17,11 @@ commit and the route commit; LF endings. Astra work committed and pushed 06:10�
 | F-LEAD | Fable 5.2 CP high | primary reduction analysis | `PLAN.md` | PLAN DONE (task ...0ab215be; thread kept for writing) |
 | A-MAP | Astra 6.2 high | refreshed §A.1 usage map + paper→Lean map | `USAGE_MAP_NOW.md`, `LEAN_MAP.md` | DONE: §A.1 16.7 pp, §A.2 10.0, §A.3 10.6; Lean T1-only 5,981, T2-only 6,080, shared 10,047 (task ...fe3a7dad) |
 | A-S1 | Astra 6.2 high | independent Thm 1 route scout | `SCOUT_T1.md` | DONE: −265–370 lines best case; no gap (task ...ef5b92c2) |
+| A-PC | Astra 6.2 high | independent pre-check of R0–R2, Z1(vi), Z3 | `PRECHECK.md` | running (task ...7428350e) |
 | A-S2 | Astra 6.2 high | independent Thm 2 route scout (incl. O3) | `SCOUT_T2.md` | DONE: −190–255 lines, Lean −750–1450 est.; O3 transfers (task ...bbfe56a6) |
 
 ## Log
 - 2026-12-09 13:58 CT: branch created and pushed (a504edfa).
 - 14:1x CT: wave 1 launched (F-LEAD, A-MAP, A-S1, A-S2). `lock_check.py` (scope + 26 protected labels' statement
   text + dangling labels) PASS at base; `build_check.sh` base: 0 errors, 0 undefined, 0 multiply defined, 190 pp.
+- Plan sent to the Theory manager (5e3d07e2): asks OK for Z1,Z3–Z6 + R0–R3, Lean capacity for R1, ruling on C_⋆ value (forms of c_H, C_1 verbatim), O-1, O-3. A-PC pre-check launched while waiting; no .tex edits before the OK.
