@@ -1,6 +1,6 @@
 # Phase 1B Status: Corollary 2G Part I (`lean/p1b-cor2g`)
 
-- **Updated:** 2026-12-09 17:30 CT
+- **Updated:** 2026-12-09 17:35 CT
 - **NOTS access:** direct ssh from the desktop fails since ~17:02 CT; use `ssh -J owls nots` (manager, 17:20 CT). Overnight caps to ~08:00 CST 12-10: `LEAN_JOBS_MAX=10`, `LEAN_CORES_MAX=160`, no duplicates, all jobs end before 08:00; Owls only when the manager allocates it.
 - **Pod lead:** Fable 5.2 on Claude Personal (effort high) from 16:55 CT (owner order; no antigravity/Neon agents)
 - **Branch:** `lean/p1b-cor2g`
@@ -12,6 +12,7 @@
   - Job `3165959` (`w3c`, commit `5b3e29bdf`): `Core` (21 Track C proofs) failed on 2 `linarith` calls in one proof (missing `1 ≤ n`, lines 1443/1449); fixed in `c4a138c7c`.
   - Job `3166596` (`w45`, commit `c4a138c7c`): `Core` **PASS**, `Dist` **PASS** (first compile), `RowInst` PASS; `Select` 6 errors (`add_le_add_left/right` argument convention ×4, one cast, one set-membership `apply`), fixed in `cd828a271`.
   - Active job `3167752` (`w6d`, commit `cd828a271`): target `PostResid` (chain `Core, Dist, Select, Bridge, DistInst, PostResid`); log `/scratch/fb31/smc_lean/logs/p1bc2g-w6d-3167752.out`.
+  - Active job `3167754` (`w6i`, commit `fb9e70a4d`): target `SelResid` (chain `Core, Dist, Select, Bridge, SelInst, SelResid`); log `/scratch/fb31/smc_lean/logs/p1bc2g-w6i-3167754.out`.
 
 ## Active Holds & Freeze Status
 1. **Interface freeze:** **CLEARED** (`LEAN_SKETCH_PART1.md` v5 @ `17d0720a`; `REVIEW_LEAN_SKETCH_V5.md` @ `9e4d55de` **READY-WITH-NOTES**). Release order §4.2 active.
@@ -44,7 +45,7 @@
 | Task | Track | Target File(s) | Model | Task ID | Status |
 |---|---|---|---|---|---|
 | W6-D′ | Track D′ | `DistInst.lean`, `PostResid.lean` | Opus (`claudeAgent_claude_third` / `claude-opus-5-5`, high) | `node:delegated-task:command%3Amcp%3A860c88f2-9217-4eeb-a95a-3ee5212b1611%3Adelegate-task%3A354e832f-b53f-4edd-9f7c-d18f94a9559b` | Cherry-picked (`990c10d24` from `8f5ffd471`): `DistInst` 1,011 → 182 raw, `PostResid` 1,305 → 1,310 raw; compile pending NOTS access |
-| W6-I | Track I | `SelInst.lean`, `SelResid.lean` | Astra (`codex` / `gpt-6.2-astra`, high) | `node:delegated-task:command%3Amcp%3A860c88f2-9217-4eeb-a95a-3ee5212b1611%3Adelegate-task%3A0a3b1ebf-393c-444f-971f-cbfadce96a18` | Running |
+| W6-I | Track I | `SelInst.lean`, `SelResid.lean` | Astra (`codex` / `gpt-6.2-astra`, high) | `node:delegated-task:command%3Amcp%3A860c88f2-9217-4eeb-a95a-3ee5212b1611%3Adelegate-task%3A0a3b1ebf-393c-444f-971f-cbfadce96a18` | Cherry-picked (`fb9e70a4d` from `296aac785`): `SelInst` 794 → 431 raw, `SelResid` 1,085 → 135 raw; compile job `3167754` |
 
 ## Schedule & Reporting
 - **Codex Astra flush deadline:** 2026-12-10 06:10–06:25 CT (expires ~06:34 CT; zero Codex after flush).
