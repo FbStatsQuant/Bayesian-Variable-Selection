@@ -62,3 +62,4 @@ import SmcBvs.Thm4.AbstractStreamCore
 import SmcBvs.Thm4.AbstractFeynmanKac
 import SmcBvs.Thm4.ReversibilityCore
 import SmcBvs.Thm4.ListCatCore
+import SmcBvs.Thm4.Invariance
