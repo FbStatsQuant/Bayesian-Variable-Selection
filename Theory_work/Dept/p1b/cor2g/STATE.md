@@ -38,7 +38,7 @@ tex/bib only at commit 1 / commit 2, LF line endings (writers' files come back C
 | A-LC2 | Astra 6.2 high | non-author correctness line check of R_draft.tex @0ef12105 (gates hand-off) | `REVIEW_C2_LINECHECK.md` | PASS-WITH-FIXES, 0 blocking, 5 non-blocking → F-LEAD (task ...0d638807) |
 | A-LS | Astra 6.2 high | check LEAN_SKETCH_PART1.md vs frozen Lean | `REVIEW_LEAN_SKETCH.md` | REVISE: 6 blocking + 4 non-blocking → F-LEAD revises sketch before hand-off (task ...8339b834) |
 | A-RC2 | Astra 6.2 high | non-author review of COMMIT 2 integrated file (gate for hand-off) | `REVIEW_C2_FINAL.md` | PASS-WITH-FIXES, 0 blocking (2 wording fixes, 3 optional cuts ~9 lines) → with tightening pass (task ...dc0f8025) |
-| A-LS3 | Astra 6.2 high | re-check Lean sketch v3 | `REVIEW_LEAN_SKETCH_V3.md` | running (task ...6d30d818) |
+| A-LS3 | Astra 6.2 high | re-check Lean sketch v3 | `REVIEW_LEAN_SKETCH_V3.md` | NOT READY: B1–B4 blocking (4 earlier partly) → F-LEAD v4; Track T released (task ...6d30d818) |
 | A-CMP | Astra 6.2 high | §A.5 compression scout @d4a8c039 | `SCOUT_COMPRESS.md` | running (task ...b9d0d83b) |
 | A-LMAP | Astra 6.2 high | paper→Lean map, Lean-line estimates | `LEAN_MAP.md` | DONE (task ...bdfd93b1) |
 
@@ -77,3 +77,5 @@ tex/bib only at commit 1 / commit 2, LF line endings (writers' files come back C
 - COMMIT 2 = d4a8c039 (R1–R3 + 4 C1-Part-I fixes + 5 line-check fixes). part1 727 lines; 188 pp; §A.5 19.96 pp; build clean,
   lock_check PASS (10 internal labels removed). Lean sketch v3 = b835c6a6 (answers REVIEW_LEAN_SKETCH; budget now ~1,700–2,400
   new + 1,200–1,600 relocated). Gates for hand-off: A-RC2 + A-LS3. A-CMP scouting further compression.
+- 14:3x CT: EARLY HAND-OFF sent to the Theory manager (HANDOFF.md @a036c905): commit 2 review passed; Track T released;
+  interface freeze after Lean sketch v4 (B1–B4, N1–N3) + non-author re-check. Then the paper tightening commit.
