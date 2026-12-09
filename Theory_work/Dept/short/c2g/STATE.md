@@ -289,3 +289,8 @@ Part I and the correspondence table; the second Fable checks Part II and the rem
   (rebased, fast-forward only; do not commit `main.pdf`).
 - Still available, not done: the conservative M1 merge and the single error sequence in §3 (about 15-25 lines);
   Priority-2 dossiers (CP_A §9) on HQ's word.
+- 00:05 CST 12-09. After CP-B: confirmed to the manager (a) no import note became a citation, none of T1's
+  narrowed items is cited, "L-SIZE"/"[DIST]" markers are gone; (b) against T2's `C2G_REDIRECTS.md`: no
+  `lem:B-floor` reference in the new text (T2's placeholder can go); part 2 no longer cites `lem:B-des`.
+  §A.1 usage map final on main (4bdff20d), agrees with our ledger. Lean NOTS cap 4 jobs / 64 cores, Owls
+  unavailable tonight (added to `LEAN_HANDOFF.md` §9). Waiting for HQ's signature of CP-B.

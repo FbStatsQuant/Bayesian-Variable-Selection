@@ -619,3 +619,10 @@ Ordered by cost, cheapest first. A–C are realistic tonight; D–F are multi-da
     identical to the old text, with exactly the two permitted changes ($\delta_n$ with $\log(9n^A)$; $n_{\rm II}$
     without "$n\ge5$", "$\log n\ge2$"). A final confirmation comes with CP-B. Hoeffding in the paper: eq. (4.16)
     for the lemma and Theorem 2, eq. (2.6), for the inequality (`CITATIONS.md`).
+
+## 9. Compute note (manager, 2026-12-09; `Theory_work/Dept/short/BRIEF_AMENDMENTS.md` on main d94acbde)
+The Lean NOTS cap is 4 jobs / 64 cores across all SMC Lean work, Cor 2G included; the Lean Dept's
+`nots_submit.sh` is authoritative; Owls is unavailable tonight. Team C2G runs no Lean builds.
+The final paper text is `Manuscript/jrssb_draft/appendix/A4_cor2g_part1.tex`, `A4_cor2g_part2.tex` on
+`dept/theory-a1-short` @ beae3dc1 (labels unchanged; three small additions since this note are listed in the
+CP-B ping to the Lean Dept and in `COR2G_SHORT.md` §3, items 14, 20, 21).
