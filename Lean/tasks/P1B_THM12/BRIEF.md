@@ -10,8 +10,13 @@
   - `Theory_work/Dept/p1b/thm12/W_C2A.md` (§2 old→new step map, §3 labels & consumers, §5 constants & thresholds, §6 module-by-module Lean note)
   - `Manuscript/jrssb_draft/appendix/A0r_frame.tex` (§A.1.6, Lemmas `A0r:joint`, `A0r:comp`(a)–(e), `A0r:noise`, `A0r:test`(a)–(c))
   - `Manuscript/jrssb_draft/appendix/A2_thm2.tex` (Parts B–D)
-  - `Theory_work/Dept/p1b/thm12/LEAN_MAP.md`, `USAGE_MAP_NOW.md`, `LEAN_DELTA_INV.md` (v2), `REVIEW_R0R2.md`, `REVIEW_C2A.md`.
-- **Execution order:** **R2 first** (shared R0 frame + Thm 2 core), **then R1** (Thm 1 core, after hand-off). Merge `origin/main` (Thm 3 `SmcBvs/ThmM/`) when the Manager signals, before the first full build.
+  - `Theory_work/Dept/p1b/thm12/LEAN_MAP.md`, `USAGE_MAP_NOW.md`, `LEAN_DELTA_INV.md` v2 (`702a60ae1`, binding HQ keep/delete audit: **A = 60 kept decls / 556 code lines**, **B = 275 deletable decls / 5,833 code lines** in 24 leaves-first waves after R1/R2/R3, **C = 24 signed decls/headers**), `REVIEW_R0R2.md`, `REVIEW_C2A.md`.
+- **Theory Pod 2 R1 hand-off (`theory/p1b-thm12-core` @ `28311bf8`):**
+  - `Theory_work/Dept/p1b/thm12/W_C2B.md` (§§3–6; commit 2b `faa5fbc0` + layout fix `28311bf8`), `Manuscript/jrssb_draft/appendix/A1_thm1.tex`, `draft/CSTAR.md`, `REVIEW_C2B.md`.
+  - **Shared with R2 (built ONCE in `SmcBvs/Frame/`):** items 1 (`gamma_lower`), 2 (`evidence_lower` = `A0r:test`(a)), and 4 (`NoiseEvent` = `A0r:noise`, at level `2t` for R1 and `log n` for R2).
+  - **R1 sibling policy:** Do NOT delete, move, or re-sign `lemmaX` (`Dist/LemmaX.lean`) or `dist1_good` (`Dist/Dist1.lean`); add siblings (`lemmaX_tests`, `dist1_good_tests`) and switch `ThmD/Proof.lean` (`thm_th_dist_window` body only). Use clean `C_X°(A)` (no `L`, `C⋆ ≥ 1`, `M_0⋆ ≥ 16`, `C_1 = 33/C_⋆²`) and derive `n_0` from `eq:B-aux-nX` at `C_w`.
+  - **Pre-R3 constraint:** Keep `(C)`, `(ND)`, `(W)` proved in `Design/` until R3 (`commit 2c`) is relayed.
+- **Execution order:** **R2 first** (report as soon as R2 passes), with **R1 Waves A–B running in parallel on disjoint files** (`Frame/{Qlaw,TestDraw}`, `Dist/Tests/*`, `Dist/Dist1Tests`, `ThmD/Proof`). Merge `origin/main` (Thm 3 `SmcBvs/ThmM/`) when the Manager signals, before the first full build. Post-R1/R2/R3 deletions follow `LEAN_DELTA_INV.md` v2 once R1, R2, and R3 are complete.
 
 ## Contacts
 - **Manager:** thread `mcp:launch:a2b1bd3c5f64df3b995318a546e95f39047aed5512c82d19251e8d30900478fe`, env `1fde6176-4453-43b0-82cc-70fda5110037`

@@ -41,5 +41,30 @@
   - `W4-Integrate` (Opus/Astra): `ThmS/Integrate.lean` + `ThmS/Proof.lean` (body lines 95–98 only).
 - **Gate (Lead):** Text audits (`statement_guard.sh --text-only`, zero sorry/axiom, live-consumer check), merge `origin/main` if Manager signals Thm 3 ready, idle-slot NOTS `check.sh` FINAL + `statement_guard.sh`, report R2 result.
 
-## Phase 2: R1 (Pending R1 Hand-off from Manager)
-- Awaits Theory Pod 2's R1 hand-off after R2 completion.
+## Phase 2: R1 Core (`theory/p1b-thm12-core` @ `28311bf8`) & Cleanup
+R1 runs in parallel with R2 Waves 2–4 on 100% disjoint files (`SIGNATURES_R1.md`); R2 still reports first upon gate pass.
+
+### Module Graph (R1)
+- **Reused from R0 `SmcBvs/Frame/` (built ONCE):** `Frame.gamma_lower`, `Frame.evidence_lower`, `Frame.NoiseEvent` (at level `2 * t`), `Frame.comp_e`, `Frame.cD`.
+- `SmcBvs/Frame/Qlaw.lean`: `Qlaw` (conditional response draw measure) & `Qlaw_le_one`.
+- `SmcBvs/Frame/TestDraw.lean`: `testing_draw_set` (`A0r:test`(b) via rescaling + contrast basis + Tonelli + `evidence_lower`).
+- `SmcBvs/Dist/Tests/Size.lean`: `gamma_add_one_ge`, `test_size_ball` (`A1` Step 3(c) density × Euclidean ball volume).
+- `SmcBvs/Dist/Tests/VarMean.lean`: `P1perp`, `QT`, `resid_window` (`A1:eq:WT`), `test_var` (Step 3(b)), `test_mean` (Step 3(d)).
+- `SmcBvs/Dist/Tests/Main.lean`: `CX0`, `lemmaX_tests` (clean `C_X°(A)`, `M_X`, `n_X(C_w)` from `eq:B-aux-nX`).
+- `SmcBvs/Dist/Dist1Tests.lean`: `dist1_good_tests` (quantifying `Cs, M0s` before `Cw`).
+- `SmcBvs/ThmD/Proof.lean`: switch `thm_th_dist_window` body to `dist1_good_tests` at `Cw := Cq s A * Cs ^ 2 + 1` with `FW` from `ldes_window`; keep all 4 `thm_th_dist*` headers byte-identical.
+- **Kept untouched:** `Dist/LemmaX.lean` (`lemmaX`), `Dist/Dist1.lean` (`dist1_good`), `ThmD/Statement.lean`, and `(C)`/`(ND)`/`(W)` in `Design/` (until R3).
+
+### R1 Waves (Parallel with R2 Waves 2–4 after Wave 1 merges)
+- **R1 Wave A (Parallel, 3 workers):**
+  - `W1R-TestDraw` (Opus): `Frame/TestDraw.lean`.
+  - `W1R-Size` (Opus): `Dist/Tests/Size.lean`.
+  - `W1R-VarMean` (Astra / Opus): `Dist/Tests/VarMean.lean`.
+- **R1 Wave B (1 worker):** `W2R-Assembly` (Opus): `Dist/Tests/Main.lean`, `Dist/Dist1Tests.lean`, `ThmD/Proof.lean` body.
+- **R1 Gate & Post-R1/R2/R3 Cleanup:**
+  - Verify R1 + R2 on NOTS (`check.sh` FINAL + `statement_guard.sh` guards 2 & 3).
+  - Follow `LEAN_DELTA_INV.md` v2 (`origin/theory/p1b-thm12-core` @ `702a60ae1`):
+    - Binding keep-list (A): 60 declarations / 556 code lines (including `wzs_eq`, `lem_IGint_lintegral`, `phi_nonneg`, `likG_nonneg`, `dH_affine`, `TS.chi_trunc`, `LX.slabG_mul_likG_eq`).
+    - Also keep `lemmaX` and `dist1_good` (`W_C2B.md` §6) and `(C)`/`(ND)`/`(W)` until R3.
+    - Deletable after R1/R2/R3 (B): 275 declarations / 5,833 code lines in the documented 24-wave leaves-first order, re-grepping `main` and active `lean/*` branches right before each deletion wave.
+    - Signed statements/headers (C): 24 declarations/headers untouched.
