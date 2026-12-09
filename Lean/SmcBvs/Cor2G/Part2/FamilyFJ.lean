@@ -144,7 +144,7 @@ lemma bind_le_of_box {β : Type*} [MeasurableSpace β] (ν ρ : Measure (ℝ × 
       exact hνρ _ (hs.inter hS) inter_subset_right
     calc ∫⁻ x in S, κ x B ∂ν ≤ ∫⁻ x, κ x B ∂(c • ρ.restrict S) := lintegral_mono' hle le_rfl
       _ = c * ∫⁻ x in S, κ x B ∂ρ := lintegral_smul_measure _ _
-      _ ≤ c * ∫⁻ x, κ x B ∂ρ := by gcongr; exact setLIntegral_le_lintegral _ _
+      _ ≤ c * ∫⁻ x, κ x B ∂ρ := by gcongr; exact Measure.restrict_le_self
   · calc ∫⁻ x in Sᶜ, κ x B ∂ν ≤ ∫⁻ _ in Sᶜ, 1 ∂ν := lintegral_mono fun x => prob_le_one
       _ = ν Sᶜ := by rw [setLIntegral_one]
 
@@ -201,7 +201,7 @@ lemma volume_preimage_tvOfTV_le (n : ℕ) (hn : 2 ≤ n) {E : Set (ℝ × ℝ)} 
     simp only [mem_preimage]
     rw [key]
   rw [hsec, Real.volume_preimage_mul_left hc0, measure_preimage_add_right]
-  exact mul_le_mul_of_nonneg_right (ENNReal.ofReal_le_ofReal hcinv) (zero_le _)
+  exact mul_le_mul_of_nonneg_right (ENNReal.ofReal_le_ofReal hcinv) zero_le
 
 /-- **Step 1 (Jacobian):** if `(T_n, V_n)` has density `≤ C`, then `(t, v)` has density `≤ √2 C`. -/
 lemma tvLaw_densLe_of_TV (ν : Measure ℝ) (n : ℕ) (hn : 2 ≤ n) {C : ℝ} (hC : 0 ≤ C)
@@ -414,7 +414,7 @@ lemma clip_opt {A ct : ℝ} (hA : 0 ≤ A) (hct : 0 < ct) {n : ℝ} (hn : 64 ≤
   rw [← hγ]
   have hγ0 : 0 < γ := by rw [hγ]; exact div_pos hct ha0
   have hγ' : γ = 1 - 5 / a := by
-    rw [hγ, eq_sub_iff_add_eq, div_add_div_same, show ct + 5 = a by rw [ha]; ring, div_self ha0.ne']
+    rw [hγ, eq_sub_iff_add_eq, ← add_div, show ct + 5 = a by rw [ha]; ring, div_self ha0.ne']
   have hsn : √n / 8 = √(n / 64) := by
     rw [Real.sqrt_div' _ (by norm_num : (0 : ℝ) ≤ 64), show (64 : ℝ) = 8 ^ 2 by norm_num,
       Real.sqrt_sq (by norm_num)]
@@ -443,7 +443,7 @@ lemma clip_opt {A ct : ℝ} (hA : 0 ≤ A) (hct : 0 < ct) {n : ℝ} (hn : 64 ≤
         rw [hgγ, ← Real.exp_add]
         apply Real.one_le_exp
         have : γ * L ≤ γ * a := mul_le_mul_of_nonneg_left hlow.le hγ0.le
-        rw [hγ, div_mul_cancel₀ _ ha0.ne'] at this
+        have hγa : γ * a = ct := by rw [hγ, div_mul_cancel₀ _ ha0.ne']
         linarith
       have := mul_le_mul_of_nonneg_right hCK2 hgpow0
       have : 0 ≤ 4 * exp (-(ct / 64 * n)) := by positivity
@@ -638,7 +638,8 @@ lemma lintegral_radial (h : ℝ → ℝ≥0∞) (hh : Measurable h) :
   have hm : Measurable fun r : ℝ => ENNReal.ofReal r * h (r ^ 2) :=
     ENNReal.measurable_ofReal.mul (hh.comp (measurable_id.pow_const 2))
   rw [Measure.volume_eq_prod, ← Measure.prod_restrict,
-    lintegral_prod _ (hm.comp measurable_fst).aemeasurable]
+    lintegral_prod (fun p : ℝ × ℝ => ENNReal.ofReal p.1 * h (p.1 ^ 2))
+      (hm.comp measurable_fst).aemeasurable]
   simp only [lintegral_const, Measure.restrict_apply MeasurableSet.univ, univ_inter, Real.volume_Ioo]
   rw [lintegral_mul_const _ hm]
   -- substitution `t = r²`
@@ -650,7 +651,10 @@ lemma lintegral_radial (h : ℝ → ℝ≥0∞) (hh : Measurable h) :
     (f' := fun r => 2 * r) measurableSet_Ioi
     (fun r _ => by simpa using (hasDerivAt_pow 2 r).hasDerivWithinAt)
     (fun a ha b hb hab => by
-      simp only at hab; have ha' : (0 : ℝ) < a := ha; have hb' : (0 : ℝ) < b := hb; nlinarith) h
+      have hab' : a ^ 2 = b ^ 2 := hab
+      have ha' : (0 : ℝ) < a := ha
+      have hb' : (0 : ℝ) < b := hb
+      nlinarith) h
   rw [himg] at hsub
   have h2 : ∫⁻ x in Ioi (0 : ℝ), ENNReal.ofReal |2 * x| * h (x ^ 2) =
       2 * ∫⁻ x in Ioi (0 : ℝ), ENNReal.ofReal x * h (x ^ 2) := by
@@ -679,7 +683,8 @@ lemma lintegral_quad_le (h : ℝ → ℝ≥0∞) (hh : Measurable h) :
       _ = ∫⁻ a, h (2 * a ^ 2 + 3 / 2 * b ^ 2) := lintegral_add_right_eq_self _ _
       _ = ∫⁻ a, (fun x => h (x ^ 2 + 3 / 2 * b ^ 2)) (√2 * a) := by
           congr 1; ext a; congr 1; rw [mul_pow, Real.sq_sqrt (by norm_num)]
-      _ = _ := lintegral_comp_mul_left' _ (by positivity)
+      _ = _ := lintegral_comp_mul_left' (fun x => h (x ^ 2 + 3 / 2 * b ^ 2)) (c := √2)
+          (Real.sqrt_pos.2 (by norm_num)).ne'
   simp_rw [inner]
   have hm2 : Measurable fun q : ℝ × ℝ => h (q.1 ^ 2 + 3 / 2 * q.2 ^ 2) := hh.comp (by fun_prop)
   rw [lintegral_const_mul _ hm2.lintegral_prod_left']
@@ -690,7 +695,8 @@ lemma lintegral_quad_le (h : ℝ → ℝ≥0∞) (hh : Measurable h) :
     intro x
     calc ∫⁻ b, h (x ^ 2 + 3 / 2 * b ^ 2) = ∫⁻ b, (fun y => h (x ^ 2 + y ^ 2)) (√(3 / 2) * b) := by
           congr 1; ext b; congr 1; rw [mul_pow, Real.sq_sqrt (by norm_num)]
-      _ = _ := lintegral_comp_mul_left' _ (by positivity)
+      _ = _ := lintegral_comp_mul_left' (fun y => h (x ^ 2 + y ^ 2)) (c := √(3 / 2))
+          (Real.sqrt_pos.2 (by norm_num)).ne'
   simp_rw [inner2]
   have hm3 : Measurable fun q : ℝ × ℝ => h (q.1 ^ 2 + q.2 ^ 2) := hh.comp (by fun_prop)
   rw [lintegral_const_mul _ hm3.lintegral_prod_right', ← lintegral_prod _ hm3.aemeasurable,
@@ -704,7 +710,7 @@ lemma lintegral_quad_le (h : ℝ → ℝ≥0∞) (hh : Measurable h) :
     ring
   rw [hc]
   gcongr
-  exact setLIntegral_le_lintegral _ _
+  exact Measure.restrict_le_self
 
 /-- `Y₃ = ξ(x) + ξ(y) + ξ(z)`. -/
 def Y3 (w : ℝ × (ℝ × ℝ)) : ℝ × ℝ :=
@@ -715,7 +721,7 @@ lemma measurable_Y3 : Measurable Y3 := by unfold Y3; fun_prop
 /-- Lebesgue version of (2a): `∫⁻ g(Y₃) d(Leb³) ≤ (π/√3) ∫⁻ g`. -/
 lemma lintegral_Y3_volume_le (g : ℝ × ℝ → ℝ≥0∞) (hg : Measurable g) :
     ∫⁻ w : ℝ × (ℝ × ℝ), g (Y3 w) ≤ ENNReal.ofReal (π / √3) * ∫⁻ y, g y := by
-  rw [Measure.volume_eq_prod, lintegral_prod_symm' _ (hg.comp measurable_Y3)]
+  rw [Measure.volume_eq_prod, lintegral_prod_symm' (fun w => g (Y3 w)) (hg.comp measurable_Y3)]
   have step1 : ∀ yz : ℝ × ℝ, ∫⁻ x, g (Y3 (x, yz)) =
       ∫⁻ s, g (s, (s - yz.1 - yz.2) ^ 2 + yz.1 ^ 2 + yz.2 ^ 2 - 3) := by
     intro yz
@@ -727,9 +733,12 @@ lemma lintegral_Y3_volume_le (g : ℝ × ℝ → ℝ≥0∞) (hg : Measurable g)
           congr 1; rw [Prod.mk.injEq]; constructor <;> ring
       _ = _ := lintegral_add_right_eq_self _ _
   simp_rw [step1]
-  have hm : Measurable fun q : ℝ × ℝ × ℝ => g (q.2, (q.2 - q.1.1 - q.1.2) ^ 2 + q.1.1 ^ 2 + q.1.2 ^ 2 - 3) :=
+  have hm : Measurable fun q : (ℝ × ℝ) × ℝ =>
+      g (q.2, (q.2 - q.1.1 - q.1.2) ^ 2 + q.1.1 ^ 2 + q.1.2 ^ 2 - 3) :=
     hg.comp (by fun_prop)
-  rw [lintegral_lintegral_swap hm.aemeasurable]
+  rw [lintegral_lintegral_swap
+    (f := fun (yz : ℝ × ℝ) (s : ℝ) => g (s, (s - yz.1 - yz.2) ^ 2 + yz.1 ^ 2 + yz.2 ^ 2 - 3))
+    hm.aemeasurable]
   have step2 : ∀ s : ℝ, ∫⁻ yz : ℝ × ℝ, g (s, (s - yz.1 - yz.2) ^ 2 + yz.1 ^ 2 + yz.2 ^ 2 - 3) ≤
       ENNReal.ofReal (π / √3) * ∫⁻ q, g (s, q) := by
     intro s
@@ -773,11 +782,11 @@ lemma lintegral_Y3_le (μU : Measure ℝ) {Mf : ℝ} (hle : μU ≤ ENNReal.ofRe
     _ = ENNReal.ofReal (π * Mf ^ 3 / √3) * ∫⁻ y, g y := by
         rw [← mul_assoc]
         congr 1
-        rcases le_or_lt 0 Mf with hM | hM
+        rcases le_or_gt 0 Mf with hM | hM
         · rw [← ENNReal.ofReal_mul hM, ← ENNReal.ofReal_mul hM, ← ENNReal.ofReal_mul (by positivity)]
           congr 1; ring
         · rw [ENNReal.ofReal_of_nonpos hM.le, zero_mul, zero_mul, ENNReal.ofReal_of_nonpos]
-          have : Mf ^ 3 < 0 := Odd.pow_neg (by decide) hM
+          have : Mf ^ 3 < 0 := by nlinarith [pow_pos (neg_pos.2 hM) 3]
           have : π * Mf ^ 3 < 0 := mul_neg_of_pos_of_neg pi_pos this
           exact (div_neg_of_neg_of_pos this (by positivity)).le
 
@@ -903,7 +912,7 @@ lemma integral_eI_diff {α : Type*} [MeasurableSpace α] (m : Measure α) [IsPro
 /-- `K_ε` integrates to `(2π)²` against Lebesgue measure, at any centre. -/
 lemma Kgauss_eq_pdf {ε : ℝ} (hε : 0 < ε) (y c : ℝ × ℝ) :
     Kgauss ε (y - c) = (2 * π) ^ 2 *
-      (gaussianPDFReal c.1 ⟨ε, hε.le⟩ y.1 * gaussianPDFReal c.2 ⟨ε, hε.le⟩ y.2) := by
+      (gaussianPDFReal c.1 (NNReal.mk ε hε.le) y.1 * gaussianPDFReal c.2 (NNReal.mk ε hε.le) y.2) := by
   simp only [Kgauss, nsq, gaussianPDFReal, Prod.fst_sub, Prod.snd_sub, NNReal.coe_mk]
   have hs : (√(2 * π * ε))⁻¹ * (√(2 * π * ε))⁻¹ = (2 * π * ε)⁻¹ := by
     rw [← mul_inv, Real.mul_self_sqrt (by positivity)]
@@ -915,22 +924,25 @@ lemma Kgauss_eq_pdf {ε : ℝ} (hε : 0 < ε) (y c : ℝ × ℝ) :
       (2 * π) ^ 2 * ((√(2 * π * ε))⁻¹ * (√(2 * π * ε))⁻¹) *
         (rexp (-(y.1 - c.1) ^ 2 / (2 * ε)) * rexp (-(y.2 - c.2) ^ 2 / (2 * ε))) by ring, hs]
   congr 1
-  field_simp
-  ring
+  have h2π : (2 * π) ≠ 0 := by positivity
+  rw [mul_inv, ← mul_assoc, sq, mul_assoc (2 * π) (2 * π) (2 * π)⁻¹, mul_inv_cancel₀ h2π, mul_one,
+    div_eq_mul_inv]
 
 lemma lintegral_Kgauss_shift {ε : ℝ} (hε : 0 < ε) (c : ℝ × ℝ) :
     ∫⁻ y : ℝ × ℝ, ENNReal.ofReal (Kgauss ε (y - c)) = ENNReal.ofReal ((2 * π) ^ 2) := by
-  have hv0 : (⟨ε, hε.le⟩ : ℝ≥0) ≠ 0 := by
-    intro h; have := congrArg (fun x : ℝ≥0 => (x : ℝ)) h; simp at this; linarith
+  have hv0 : NNReal.mk ε hε.le ≠ 0 := by
+    rw [ne_eq, ← NNReal.coe_eq_zero, NNReal.coe_mk]; exact hε.ne'
   have e : ∀ y : ℝ × ℝ, ENNReal.ofReal (Kgauss ε (y - c)) =
       ENNReal.ofReal ((2 * π) ^ 2) *
-        (gaussianPDF c.1 ⟨ε, hε.le⟩ y.1 * gaussianPDF c.2 ⟨ε, hε.le⟩ y.2) := by
+        (gaussianPDF c.1 (NNReal.mk ε hε.le) y.1 * gaussianPDF c.2 (NNReal.mk ε hε.le) y.2) := by
     intro y
     rw [Kgauss_eq_pdf hε, gaussianPDF, gaussianPDF, ENNReal.ofReal_mul (by positivity),
       ENNReal.ofReal_mul (gaussianPDFReal_nonneg _ _ _)]
   simp_rw [e]
-  rw [lintegral_const_mul _ (((measurable_gaussianPDF _ _).comp measurable_fst).mul
-      ((measurable_gaussianPDF _ _).comp measurable_snd)), Measure.volume_eq_prod,
+  rw [lintegral_const_mul _ (f := fun y : ℝ × ℝ =>
+        gaussianPDF c.1 (NNReal.mk ε hε.le) y.1 * gaussianPDF c.2 (NNReal.mk ε hε.le) y.2)
+      (((measurable_gaussianPDF c.1 (NNReal.mk ε hε.le)).comp measurable_fst).mul
+        ((measurable_gaussianPDF c.2 (NNReal.mk ε hε.le)).comp measurable_snd)), Measure.volume_eq_prod,
     lintegral_prod_mul (measurable_gaussianPDF _ _).aemeasurable (measurable_gaussianPDF _ _).aemeasurable,
     lintegral_gaussianPDF_eq_one _ hv0, lintegral_gaussianPDF_eq_one _ hv0, mul_one, mul_one]
 
@@ -970,7 +982,7 @@ lemma lintegral_charXi_six_le (μU : Measure ℝ) [IsProbabilityMeasure μU] {cU
       rw [integral_eI_diff (μU.prod (μU.prod μU)) Y3 z, integral_eI_Y3, norm_pow]
       congr 1; ring
     simp_rw [hin, ← Complex.ofReal_mul] at hGF
-    rw [integral_ofReal, integral_ofReal] at hGF
+    rw [integral_complex_ofReal, integral_complex_ofReal] at hGF
     have hreal := Complex.ofReal_injective hGF
     have hint : Integrable (fun z : ℝ × ℝ => rexp (-(ε / 2) * nsq z) * ‖charXi μU z‖ ^ 6) := by
       refine (integrable_gauss2 hε).mono'
@@ -989,7 +1001,8 @@ lemma lintegral_charXi_six_le (μU : Measure ℝ) [IsProbabilityMeasure μU] {cU
           congr 1; ext z
           rw [ENNReal.ofReal_mul (exp_pos _).le, ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm]
       _ = ENNReal.ofReal (∫ z, rexp (-(ε / 2) * nsq z) * ‖charXi μU z‖ ^ 6) :=
-          (ofReal_integral_eq_lintegral_ofReal hint (ae_of_all _ fun z => by positivity)).symm
+          (ofReal_integral_eq_lintegral_ofReal hint (ae_of_all _ fun z =>
+            mul_nonneg (exp_pos _).le (pow_nonneg (norm_nonneg _) _))).symm
       _ = ENNReal.ofReal (∫ p, Kgauss ε (Y3 p.1 - Y3 p.2)
             ∂((μU.prod (μU.prod μU)).prod (μU.prod (μU.prod μU)))) := by rw [hreal]
       _ = ∫⁻ p, ENNReal.ofReal (Kgauss ε (Y3 p.1 - Y3 p.2))
@@ -997,7 +1010,8 @@ lemma lintegral_charXi_six_le (μU : Measure ℝ) [IsProbabilityMeasure μU] {cU
           ofReal_integral_eq_lintegral_ofReal hKint (ae_of_all _ fun p => Kgauss_nonneg hε _)
       _ = ∫⁻ w', ∫⁻ w, ENNReal.ofReal (Kgauss ε (Y3 w - Y3 w')) ∂(μU.prod (μU.prod μU))
             ∂(μU.prod (μU.prod μU)) :=
-          lintegral_prod_symm _ (ENNReal.measurable_ofReal.comp ((measurable_Kgauss ε).comp hD)).aemeasurable
+          lintegral_prod_symm (fun p => ENNReal.ofReal (Kgauss ε (Y3 p.1 - Y3 p.2)))
+            (ENNReal.measurable_ofReal.comp ((measurable_Kgauss ε).comp hD)).aemeasurable
       _ ≤ ∫⁻ _w', ENNReal.ofReal (π * Mf ^ 3 / √3) * ENNReal.ofReal ((2 * π) ^ 2)
             ∂(μU.prod (μU.prod μU)) := by
           refine lintegral_mono fun w' => ?_
@@ -1006,7 +1020,8 @@ lemma lintegral_charXi_six_le (μU : Measure ℝ) [IsProbabilityMeasure μU] {cU
               (measurable_id.sub measurable_const)))).trans_eq ?_
           rw [lintegral_Kgauss_shift hε]
       _ = ENNReal.ofReal ((2 * π) ^ 2 * (π * Mf ^ 3 / √3)) := by
-          rw [lintegral_const, measure_univ, mul_one, ← ENNReal.ofReal_mul hM3, mul_comm (π * _)]
+          rw [lintegral_const, measure_univ, mul_one, ← ENNReal.ofReal_mul hM3,
+            mul_comm (π * Mf ^ 3 / √3)]
   have hmeas : ∀ k : ℕ, Measurable fun z : ℝ × ℝ =>
       ENNReal.ofReal (rexp (-(1 / ((k : ℝ) + 1) / 2) * nsq z)) * ‖charXi μU z‖ₑ ^ 6 := fun k =>
     (ENNReal.measurable_ofReal.comp (by have := measurable_nsq; fun_prop)).mul
@@ -1014,7 +1029,7 @@ lemma lintegral_charXi_six_le (μU : Measure ℝ) [IsProbabilityMeasure μU] {cU
   have hmono : Monotone fun (k : ℕ) (z : ℝ × ℝ) =>
       ENNReal.ofReal (rexp (-(1 / ((k : ℝ) + 1) / 2) * nsq z)) * ‖charXi μU z‖ₑ ^ 6 := by
     intro i j hij z
-    refine mul_le_mul_right' (ENNReal.ofReal_le_ofReal (Real.exp_le_exp.2 ?_)) _
+    refine mul_le_mul_left (ENNReal.ofReal_le_ofReal (Real.exp_le_exp.2 ?_)) _
     have : 1 / ((j : ℝ) + 1) ≤ 1 / ((i : ℝ) + 1) :=
       one_div_le_one_div_of_le (by positivity) (by exact_mod_cast Nat.add_le_add_right hij 1)
     nlinarith [nsq_nonneg z]
@@ -1052,7 +1067,10 @@ lemma norm_charXi_lt_one (μU : Measure ℝ) [IsProbabilityMeasure μU] (hac : �
       rw [eI, ← Complex.exp_add, show Complex.I * ((dot2 z (xi u) : ℝ) : ℂ) + -((c : ℂ) * Complex.I) =
         ((dot2 z (xi u) - c : ℝ) : ℂ) * Complex.I by push_cast; ring, Complex.exp_ofReal_mul_I_re]
     simp_rw [e]
-    rw [integral_re ((integrable_eI_comp μU hθ).mul_const _), integral_mul_const]
+    have hre' : ∫ u, (eI (dot2 z (xi u)) * Complex.exp (-(c * Complex.I))).re ∂μU =
+        (∫ u, eI (dot2 z (xi u)) * Complex.exp (-(c * Complex.I)) ∂μU).re :=
+      integral_re ((integrable_eI_comp μU hθ).mul_const _)
+    rw [hre', integral_mul_const]
     change (charXi μU z * Complex.exp (-(c * Complex.I))).re = 1
     rw [hφ, ← Complex.exp_add, add_neg_cancel, Complex.exp_zero, Complex.one_re]
   have hzero : ∫ u, (1 - Real.cos (dot2 z (xi u) - c)) ∂μU = 0 := by
@@ -1108,7 +1126,8 @@ lemma charXi_tail_small (μU : Measure ℝ) [IsProbabilityMeasure μU] {cU : ℝ
   have hAm : ∀ k, MeasurableSet (A k) := fun k => measurableSet_lt measurable_const measurable_norm
   have hA : Tendsto (ν ∘ A) atTop (𝓝 (ν (⋂ k, A k))) :=
     tendsto_measure_iInter_atTop (fun k => (hAm k).nullMeasurableSet)
-      (fun i j hij w hw => lt_of_le_of_lt (by exact_mod_cast hij) hw)
+      (fun i j hij w hw => show (i : ℝ) < ‖w‖ from
+        lt_of_le_of_lt (Nat.cast_le.2 hij) (show (j : ℝ) < ‖w‖ from hw))
       ⟨0, ne_top_of_le_ne_top hνfin (measure_mono (subset_univ _))⟩
   have hInter : (⋂ k, A k) = ∅ := by
     ext w
@@ -1205,8 +1224,11 @@ lemma integral_theta_sq (μU : Measure ℝ) [IsProbabilityMeasure μU] {cU : ℝ
   have i1 := integrable_of_bdd μU hsupp (f := fun u => u ^ 2) (by fun_prop)
   have i2 := integrable_of_bdd μU hsupp (f := fun u => u * (u ^ 2 - 1)) (by fun_prop)
   have i3 := integrable_of_bdd μU hsupp (f := fun u => (u ^ 2 - 1) ^ 2) (by fun_prop)
-  rw [integral_add ((i1.const_mul _).add (i2.const_mul _)) (i3.const_mul _),
-    integral_add (i1.const_mul _) (i2.const_mul _), integral_const_mul, integral_const_mul,
+  have j1 : Integrable (fun u => z.1 ^ 2 * u ^ 2) μU := i1.const_mul _
+  have j2 : Integrable (fun u => (2 * z.1 * z.2) * (u * (u ^ 2 - 1))) μU := i2.const_mul _
+  have j3 : Integrable (fun u => z.2 ^ 2 * (u ^ 2 - 1) ^ 2) μU := i3.const_mul _
+  have j12 : Integrable (fun u => z.1 ^ 2 * u ^ 2 + (2 * z.1 * z.2) * (u * (u ^ 2 - 1))) μU := j1.add j2
+  rw [integral_add j12 j3, integral_add j1 j2, integral_const_mul, integral_const_mul,
     integral_const_mul, hvar]
   unfold qf; ring
 
@@ -1239,8 +1261,10 @@ lemma norm_eI_taylor_le_of_nonneg {x : ℝ} (hx : 0 ≤ x) :
   have hd1 : ∀ t : ℝ, HasDerivAt (fun s : ℝ => eI s - 1 - Complex.I * s) (Complex.I * (eI t - 1)) t := by
     intro t
     have := ((hasDerivAt_eI t).sub_const 1).sub (((hasDerivAt_id t).ofReal_comp).const_mul Complex.I)
-    convert this using 1
-    push_cast; ring
+    have e2 : Complex.I * (eI t - 1) = Complex.I * eI t - Complex.I * ((1 : ℝ) : ℂ) := by
+      push_cast; ring
+    rw [e2]
+    exact this
   have h2 : ∀ t ∈ Icc (0 : ℝ) x, ‖eI t - 1 - Complex.I * t‖ ≤ t ^ 2 / 2 := by
     refine image_norm_le_of_norm_deriv_right_le_deriv_boundary (f := fun s : ℝ => eI s - 1 - Complex.I * s)
       (f' := fun t => Complex.I * (eI t - 1)) (B := fun t => t ^ 2 / 2) (B' := fun t => t)
@@ -1305,11 +1329,14 @@ lemma charXi_near_origin (μU : Measure ℝ) [IsProbabilityMeasure μU] (hmean :
     (integrable_of_bdd μU hsupp (by fun_prop : Continuous fun u => dot2 z (xi u) ^ 2 / 2)).ofReal
   have hint : ∫ u, (eI (dot2 z (xi u)) - 1 - Complex.I * (dot2 z (xi u) : ℂ) +
       (((dot2 z (xi u)) ^ 2 / 2 : ℝ) : ℂ)) ∂μU = charXi μU z - ((1 - Q / 2 : ℝ) : ℂ) := by
-    rw [integral_add ((i_e.sub (integrable_const _)).sub (i_t.const_mul _)) i_t2,
-      integral_sub (i_e.sub (integrable_const _)) (i_t.const_mul _),
-      integral_sub i_e (integrable_const _), integral_const, integral_const_mul, integral_ofReal,
-      integral_ofReal, integral_div, integral_theta μU hsupp hmean hvar z,
-      integral_theta_sq μU hsupp hvar z]
+    have j1 : Integrable (fun u => eI (dot2 z (xi u)) - 1) μU := i_e.sub (integrable_const _)
+    have j2 : Integrable (fun u => Complex.I * ((dot2 z (xi u) : ℝ) : ℂ)) μU := i_t.const_mul _
+    have j3 : Integrable (fun u => eI (dot2 z (xi u)) - 1 - Complex.I * ((dot2 z (xi u) : ℝ) : ℂ)) μU :=
+      j1.sub j2
+    rw [integral_add j3 i_t2, integral_sub j1 j2, integral_sub i_e (integrable_const _),
+      integral_const, integral_const_mul, integral_complex_ofReal,
+      integral_complex_ofReal, integral_div, integral_theta μU hsupp hmean hvar z,
+      integral_theta_sq μU hsupp hvar z, ← hQ]
     simp only [probReal_univ, one_smul, Complex.ofReal_zero, mul_zero, sub_zero]
     unfold charXi
     push_cast; ring
@@ -1432,7 +1459,7 @@ lemma lintegral_charXi_pow_le (μU : Measure ℝ) [IsProbabilityMeasure μU] (hc
   calc ∫⁻ z, ‖charXi μU ((√(n : ℝ))⁻¹ • z)‖ₑ ^ n
       ≤ ∫⁻ z, (ENNReal.ofReal (rexp (-(lm / 4) * nsq z)) +
           ENNReal.ofReal (ρ ^ (n - 6)) * ‖charXi μU ((√(n : ℝ))⁻¹ • z)‖ₑ ^ 6) := lintegral_mono hpt
-    _ = ∫⁻ z, ENNReal.ofReal (rexp (-(lm / 4) * nsq z)) +
+    _ = (∫⁻ z, ENNReal.ofReal (rexp (-(lm / 4) * nsq z))) +
           ENNReal.ofReal (ρ ^ (n - 6)) * ∫⁻ z, ‖charXi μU ((√(n : ℝ))⁻¹ • z)‖ₑ ^ 6 := by
         rw [lintegral_add_left hm1, lintegral_const_mul _ hm2]
     _ = ENNReal.ofReal (4 * π / lm) + ENNReal.ofReal (n * ρ ^ (n - 6)) * ∫⁻ z, ‖charXi μU z‖ₑ ^ 6 := by
@@ -1440,10 +1467,12 @@ lemma lintegral_charXi_pow_le (μU : Measure ℝ) [IsProbabilityMeasure μU] (hc
           ← ENNReal.ofReal_mul (by positivity), mul_comm (ρ ^ (n - 6))]
         congr 1
         rw [← ofReal_integral_eq_lintegral_ofReal]
-        · rw [show -(lm / 4) = -(lm / 4) from rfl, integral_exp_neg_nsq (by positivity)]
-          congr 1; field_simp
-        · have := integrable_gauss2 (ε := lm / 2) (by positivity)
-          convert this using 3; ring
+        · rw [integral_exp_neg_nsq (by positivity : (0 : ℝ) < lm / 4)]
+          congr 1
+          rw [div_div_eq_mul_div]
+          ring
+        · rw [show lm / 4 = lm / 2 / 2 by ring]
+          exact integrable_gauss2 (ε := lm / 2) (by positivity)
         · exact ae_of_all _ fun z => (exp_pos _).le
 
 lemma Kgauss_sub_comm (ε : ℝ) (a b : ℝ × ℝ) : Kgauss ε (a - b) = Kgauss ε (b - a) := by
@@ -1461,7 +1490,7 @@ lemma lintegral_Kgauss_TV_le (μU : Measure ℝ) [IsProbabilityMeasure μU] (hco
       (ae_of_all _ fun U => by
         rw [Real.norm_eq_abs, abs_of_nonneg (Kgauss_nonneg hε _)]; exact Kgauss_le hε _)
   have hGF := integral_gauss_charfun P hX hε
-  rw [integral_ofReal] at hGF
+  rw [integral_complex_ofReal] at hGF
   -- `|E e^{i z·(S - x)}| = |φ(z/√n)|ⁿ`
   have hnorm : ∀ z : ℝ × ℝ, ‖∫ U, eI (dot2 z (TVStat n U - x)) ∂P‖ = ‖charXi μU ((√(n : ℝ))⁻¹ • z)‖ ^ n := by
     intro z
@@ -1492,7 +1521,8 @@ lemma lintegral_Kgauss_TV_le (μU : Measure ℝ) [IsProbabilityMeasure μU] (hco
     _ ≤ ENNReal.ofReal (∫ z : ℝ × ℝ, rexp (-(ε / 2) * nsq z) * ‖charXi μU ((√(n : ℝ))⁻¹ • z)‖ ^ n) :=
         ENNReal.ofReal_le_ofReal hbound
     _ = ∫⁻ z : ℝ × ℝ, ENNReal.ofReal (rexp (-(ε / 2) * nsq z) * ‖charXi μU ((√(n : ℝ))⁻¹ • z)‖ ^ n) :=
-        ofReal_integral_eq_lintegral_ofReal hint (ae_of_all _ fun z => by positivity)
+        ofReal_integral_eq_lintegral_ofReal hint (ae_of_all _ fun z =>
+          mul_nonneg (exp_pos _).le (pow_nonneg (norm_nonneg _) _))
     _ ≤ ∫⁻ z, ‖charXi μU ((√(n : ℝ))⁻¹ • z)‖ₑ ^ n := by
         refine lintegral_mono fun z => ?_
         rw [← ofReal_norm, ← ENNReal.ofReal_pow (norm_nonneg _)]
@@ -1504,21 +1534,22 @@ lemma lintegral_Kgauss_TV_le (μU : Measure ℝ) [IsProbabilityMeasure μU] (hco
 /-- Mass of a Gaussian in a centred window: `N(c, ε)(c - δ, c + δ) ≥ 1 - 2e^{-δ²/(2ε)}`. -/
 lemma gaussianReal_Ioo_ge {ε : ℝ} (hε : 0 < ε) (c : ℝ) {δ : ℝ} (hδ : 0 < δ) :
     ENNReal.ofReal (1 - 2 * rexp (-(δ ^ 2) / (2 * ε))) ≤
-      ∫⁻ t in Ioo (c - δ) (c + δ), gaussianPDF c ⟨ε, hε.le⟩ t := by
-  have hv0 : (⟨ε, hε.le⟩ : ℝ≥0) ≠ 0 := by
-    intro h; have := congrArg (fun x : ℝ≥0 => (x : ℝ)) h; simp at this; linarith
-  rw [← gaussianReal_apply c hv0, show gaussianReal c ⟨ε, hε.le⟩ = (gaussianReal 0 ⟨ε, hε.le⟩).map (· + c) by
+      ∫⁻ t in Ioo (c - δ) (c + δ), gaussianPDF c (NNReal.mk ε hε.le) t := by
+  have hv0 : NNReal.mk ε hε.le ≠ 0 := by
+    rw [ne_eq, ← NNReal.coe_eq_zero, NNReal.coe_mk]; exact hε.ne'
+  rw [← gaussianReal_apply c hv0, show gaussianReal c (NNReal.mk ε hε.le) = (gaussianReal 0 (NNReal.mk ε hε.le)).map (· + c) by
       rw [gaussianReal_map_add_const, zero_add],
     Measure.map_apply (measurable_add_const c) measurableSet_Ioo, preimage_add_const_Ioo,
     show c - δ - c = -δ by ring, show c + δ - c = δ by ring]
   have htail := gaussianReal_abs_ge_le hv0 hδ.le
   have hcompl : (Ioo (-δ) δ)ᶜ = {x : ℝ | δ ≤ |x|} := by
-    ext x; simp only [mem_compl_iff, mem_Ioo, not_and_or, not_lt, mem_setOf_eq, le_abs]; tauto
+    ext x; simp only [mem_compl_iff, mem_Ioo, not_and_or, not_lt, mem_setOf_eq, le_abs]
+    constructor <;> rintro (h | h) <;> first | (left; linarith) | (right; linarith)
   rw [← compl_compl (Ioo (-δ) δ), prob_compl_eq_one_sub (measurableSet_Ioo.compl), hcompl]
   calc ENNReal.ofReal (1 - 2 * rexp (-(δ ^ 2) / (2 * ε)))
       = 1 - ENNReal.ofReal (2 * rexp (-(δ ^ 2) / (2 * ε))) := by
         rw [ENNReal.ofReal_sub _ (by positivity), ENNReal.ofReal_one]
-    _ ≤ 1 - gaussianReal 0 ⟨ε, hε.le⟩ {x : ℝ | δ ≤ |x|} := by gcongr
+    _ ≤ 1 - gaussianReal 0 (NNReal.mk ε hε.le) {x : ℝ | δ ≤ |x|} := tsub_le_tsub_left htail 1
 
 
 /-- **(2e), second half (Gaussian smoothing and outer/inner regularity).** If `∫ |φ(z/√n)|ⁿ dz ≤ I_FJ`, then
@@ -1556,25 +1587,31 @@ lemma TVStat_densLe (μU : Measure ℝ) [IsProbabilityMeasure μU] (hcont : Cont
           simp only [mem_prod, mem_Ioo] at hx
           exact max_le (abs_le.2 ⟨by linarith, by linarith⟩) (abs_le.2 ⟨by linarith, by linarith⟩)
         calc ENNReal.ofReal ((2 * π) ^ 2) * g * g
-            ≤ ENNReal.ofReal ((2 * π) ^ 2) * (∫⁻ t in Ioo (c.1 - δ) (c.1 + δ), gaussianPDF c.1 ⟨ε, hε.le⟩ t) *
-                (∫⁻ t in Ioo (c.2 - δ) (c.2 + δ), gaussianPDF c.2 ⟨ε, hε.le⟩ t) := by
+            ≤ ENNReal.ofReal ((2 * π) ^ 2) * (∫⁻ t in Ioo (c.1 - δ) (c.1 + δ), gaussianPDF c.1 (NNReal.mk ε hε.le) t) *
+                (∫⁻ t in Ioo (c.2 - δ) (c.2 + δ), gaussianPDF c.2 (NNReal.mk ε hε.le) t) := by
               gcongr
               · exact gaussianReal_Ioo_ge hε c.1 hδ
               · exact gaussianReal_Ioo_ge hε c.2 hδ
           _ = ∫⁻ x in Ioo (c.1 - δ) (c.1 + δ) ×ˢ Ioo (c.2 - δ) (c.2 + δ),
                 ENNReal.ofReal (Kgauss ε (c - x)) := by
               rw [Measure.volume_eq_prod, ← Measure.prod_restrict]
-              simp_rw [Kgauss_sub_comm ε c, Kgauss_eq_pdf hε,
-                ENNReal.ofReal_mul (by positivity : (0 : ℝ) ≤ (2 * π) ^ 2),
-                ENNReal.ofReal_mul (gaussianPDFReal_nonneg _ _ _)]
-              rw [lintegral_const_mul _ (((measurable_gaussianPDF _ _).comp measurable_fst).mul
-                  ((measurable_gaussianPDF _ _).comp measurable_snd)),
+              have e : ∀ x : ℝ × ℝ, ENNReal.ofReal (Kgauss ε (c - x)) =
+                  ENNReal.ofReal ((2 * π) ^ 2) *
+                    (gaussianPDF c.1 (NNReal.mk ε hε.le) x.1 * gaussianPDF c.2 (NNReal.mk ε hε.le) x.2) := by
+                intro x
+                rw [Kgauss_sub_comm, Kgauss_eq_pdf hε, gaussianPDF, gaussianPDF,
+                  ENNReal.ofReal_mul (by positivity : (0 : ℝ) ≤ (2 * π) ^ 2),
+                  ENNReal.ofReal_mul (gaussianPDFReal_nonneg _ _ _)]
+              simp_rw [e]
+              rw [lintegral_const_mul _ (f := fun x : ℝ × ℝ =>
+                    gaussianPDF c.1 (NNReal.mk ε hε.le) x.1 * gaussianPDF c.2 (NNReal.mk ε hε.le) x.2)
+                  (((measurable_gaussianPDF c.1 (NNReal.mk ε hε.le)).comp measurable_fst).mul
+                    ((measurable_gaussianPDF c.2 (NNReal.mk ε hε.le)).comp measurable_snd)),
                 lintegral_prod_mul (measurable_gaussianPDF _ _).aemeasurable
                   (measurable_gaussianPDF _ _).aemeasurable, mul_assoc]
-              rfl
           _ ≤ ∫⁻ x in Metric.cthickening δ K, ENNReal.ofReal (Kgauss ε (c - x)) :=
               lintegral_mono_set hbox
-      · rw [indicator_of_notMem hU]; exact zero_le _
+      · rw [indicator_of_notMem hU]; exact zero_le
     have hcomb : ENNReal.ofReal ((2 * π) ^ 2) * (g * g * (Measure.pi fun _ : Fin n => μU).map (TVStat n) K) ≤
         ENNReal.ofReal ((2 * π) ^ 2) * (ENNReal.ofReal (IFJ / (2 * π) ^ 2) * volume (Metric.cthickening δ K)) := by
       calc ENNReal.ofReal ((2 * π) ^ 2) * (g * g * (Measure.pi fun _ : Fin n => μU).map (TVStat n) K)
@@ -1582,17 +1619,19 @@ lemma TVStat_densLe (μU : Measure ℝ) [IsProbabilityMeasure μU] (hcont : Cont
               ∂(Measure.pi fun _ : Fin n => μU) := by
             rw [lintegral_indicator_const_comp (measurable_TVStat n) hKm, Measure.map_apply (measurable_TVStat n) hKm]
             ring
-        _ ≤ ∫⁻ U, ∫⁻ x in Metric.cthickening δ K, ENNReal.ofReal (Kgauss ε (TVStat n U - x))
+        _ ≤ ∫⁻ U, (∫⁻ x in Metric.cthickening δ K, ENNReal.ofReal (Kgauss ε (TVStat n U - x)))
               ∂(Measure.pi fun _ : Fin n => μU) := lintegral_mono hlow
         _ = ∫⁻ x in Metric.cthickening δ K, ∫⁻ U, ENNReal.ofReal (Kgauss ε (TVStat n U - x))
-              ∂(Measure.pi fun _ : Fin n => μU) := lintegral_lintegral_swap hmF.aemeasurable
+              ∂(Measure.pi fun _ : Fin n => μU) :=
+            lintegral_lintegral_swap
+              (f := fun (U : Fin n → ℝ) (x : ℝ × ℝ) => ENNReal.ofReal (Kgauss ε (TVStat n U - x)))
+              hmF.aemeasurable
         _ ≤ ∫⁻ _x in Metric.cthickening δ K, ENNReal.ofReal IFJ :=
             lintegral_mono fun x => lintegral_Kgauss_TV_le μU hcont n hchar hε x
         _ = ENNReal.ofReal ((2 * π) ^ 2) *
               (ENNReal.ofReal (IFJ / (2 * π) ^ 2) * volume (Metric.cthickening δ K)) := by
             rw [setLIntegral_const, hC, mul_assoc]
-    rw [← mul_assoc g] at hcomb ⊢
-    exact (ENNReal.mul_le_mul_left (by simp [hpi]) ENNReal.ofReal_ne_top).1 hcomb
+    exact (ENNReal.mul_le_mul_iff_right (ENNReal.ofReal_pos.2 hpi).ne' ENNReal.ofReal_ne_top).1 hcomb
   -- Step B: `ε ↓ 0`
   have hB : ∀ K : Set (ℝ × ℝ), IsCompact K → ∀ δ : ℝ, 0 < δ →
       (Measure.pi fun _ : Fin n => μU).map (TVStat n) K ≤
@@ -1608,9 +1647,10 @@ lemma TVStat_densLe (μU : Measure ℝ) [IsProbabilityMeasure μU] (hcont : Cont
       simpa using (tendsto_const_nhds (x := (1 : ℝ))).sub h3
     have hg : Tendsto (fun ε : ℝ => ENNReal.ofReal (1 - 2 * rexp (-(δ ^ 2) / (2 * ε)))) (𝓝[>] 0) (𝓝 1) := by
       simpa using ENNReal.tendsto_ofReal hlim
-    have hgg := ((ENNReal.Tendsto.mul hg (Or.inl one_ne_zero) hg (Or.inl one_ne_zero)).mul_const
-      (a := 1 * 1) (b := (Measure.pi fun _ : Fin n => μU).map (TVStat n) K) (Or.inr (measure_ne_top _ _)))
-    rw [one_mul, one_mul] at hgg
+    have hgg := ENNReal.Tendsto.mul_const
+      (ENNReal.Tendsto.mul hg (Or.inl one_ne_zero) hg (Or.inl one_ne_zero))
+      (Or.inr (measure_ne_top ((Measure.pi fun _ : Fin n => μU).map (TVStat n)) K))
+    rw [mul_one, one_mul] at hgg
     exact le_of_tendsto hgg (eventually_nhdsWithin_of_forall fun ε hε => hA K hK δ hδ ε hε)
   -- Step C: `δ ↓ 0`
   have hCK : ∀ K : Set (ℝ × ℝ), IsCompact K →
@@ -1683,7 +1723,7 @@ theorem prop_family_fj_implies_K_of_dens (μU : Measure ℝ) (hμU : IsFJResidua
               (ENNReal.ofReal (cgK0 * exp (-(5 * R ^ 2))) * volume E) := by
             rw [← mul_assoc, ← ENNReal.ofReal_mul (mul_nonneg hA (exp_pos _).le), ← hreal]
         _ ≤ ENNReal.ofReal (A * exp (5 * R ^ 2)) * tvLaw (gaussianReal 0 1) n E :=
-            mul_le_mul_left' hlow _
+            mul_le_mul_right hlow _
     have h1 := bind_le_of_box (tvLaw μU n) (tvLaw (gaussianReal 0 1) n) κ (measurableSet_tvBox R) _ hbox hB
     have h2 := tvLaw_box_compl_le μU hμU.mean_zero hμU.var_one hcU hsupp n hn hR1 hRn
     rw [← hct_def] at h2
@@ -1691,7 +1731,7 @@ theorem prop_family_fj_implies_K_of_dens (μU : Measure ℝ) (hμU : IsFJResidua
         ((tvLaw (gaussianReal 0 1) n).bind κ B).toReal + 4 * exp (-(ct * R ^ 2))) := by
       rw [ENNReal.ofReal_add (mul_nonneg (mul_nonneg hA (exp_pos _).le) ENNReal.toReal_nonneg)
           (by positivity), ENNReal.ofReal_mul (mul_nonneg hA (exp_pos _).le), ENNReal.ofReal_toReal hgne]
-      exact h1.trans (add_le_add_left h2 _)
+      exact h1.trans (add_le_add_right h2 _)
     exact ENNReal.toReal_le_of_le_ofReal (by positivity) h3
   have hmain := clip_opt hA hct hn' ENNReal.toReal_nonneg
     (ENNReal.toReal_le_of_le_ofReal zero_le_one (by simpa using hg1))
@@ -1733,7 +1773,6 @@ theorem TV_densLe (μU : Measure ℝ) (hμU : IsFJResidualLaw μU) :
   have hdet : A22 - A12 ^ 2 ≠ 0 := by
     have h := hμU.cov_nonsing
     simp only [covUU2, hμU.mean_zero, hμU.var_one, sub_zero, Matrix.det_fin_two_of] at h
-    rw [hμU.var_one, one_mul] at h
     intro h'; apply h; rw [← hA12, ← hA22]; linear_combination h'
   have hA22nn : 0 ≤ A22 := integral_nonneg fun u => sq_nonneg _
   have hqnn : ∀ z, 0 ≤ qf A12 A22 z := fun z => by
@@ -1789,9 +1828,9 @@ theorem TV_densLe (μU : Measure ℝ) (hμU : IsFJResidualLaw μU) :
   refine ⟨IFJ / (2 * π) ^ 2, by positivity, fun n hn => ?_⟩
   have hchar : ∫⁻ z, ‖charXi μU ((√(n : ℝ))⁻¹ • z)‖ₑ ^ n ≤ ENNReal.ofReal IFJ := by
     refine (lintegral_charXi_pow_le μU hcont hlm hρ0 hnear hfar n hn).trans ?_
-    rw [hIFJ, ENNReal.ofReal_add (by positivity) (by positivity), ENNReal.ofReal_mul (by positivity)]
-    gcongr
-    · exact ENNReal.ofReal_le_ofReal (hnρ n hn)
+    rw [hIFJ, ENNReal.ofReal_add (by positivity) (by positivity),
+      ENNReal.ofReal_mul (by linarith : (0 : ℝ) ≤ B + 6)]
+    exact add_le_add_right (mul_le_mul' (ENNReal.ofReal_le_ofReal (hnρ n hn)) hI6) _
   exact TVStat_densLe μU hcont n hIFJ0 hchar
 
 /-! ## Proposition 5.1(d): `(FJ) ⇒ (K)` -/
