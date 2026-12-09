@@ -135,3 +135,25 @@ Orchestrator's own graph and audit notes: `PATH_GRAPH.md` (v0).
   rewrite, (F_λ) is written as: size check, A7'^ϰ(a), this item, principal submatrix (3 lines); the label is a
   placeholder `\ref{TBD:gramfloor}` until relayed. Fallback if the label never lands: the signed 2-line
   alternative form through E_2(q) (P1 737-738), which is the same computation.
+
+## Staffing order (owner via HQ and the manager, 12-08 night)
+1. Opus / Sonnet / Haiku on Claude Third: budget very ample; as many as needed, in waves, effort high max.
+2. Neon = swarm CONTROLLER only (about one per team): tracks who does what, stops duplicated work, enforces the
+   owner rules (same proof, same assumptions, correspondence table kept), checks each unit's output for
+   completeness and consistency, flags drift. No maths, no review.
+3. Independence = FABLE. Every gating check (CP-B correctness, correspondence table, sign-off support) is done by
+   a Fable that did not write the text under review. Astra stays as reviewer. A Neon or Claude worker's review
+   never counts as the independent check.
+
+## Planned check matrix for CP-B (who writes, which Fable checks; updated as wave 2 runs)
+| Unit | Writer | Independent Fable check | Other |
+|---|---|---|---|
+| §0, §1 (K0-K8) | Opus, directed and integrated by the orchestrator | Fable 3 (Claude Work; writes nothing) | Astra |
+| §2 (K9-K16) | second Fable | Fable 3 | Astra |
+| §3 (K17-K21) | Opus, with the second Fable's line-check file as guide | Fable 3 | Astra |
+| Part II transfer, Steps 1-5 (K22-K30) | Opus | second Fable | Astra |
+| (FG-0), (FG-H), (FJ) (K31-K32) | Opus | second Fable | Astra |
+| Remark unit and counterexample proof (K33-K35) | Opus | second Fable | Astra |
+| Correspondence table, constants ledger, redirect list | orchestrator | Fable 3 | Neon controller for completeness |
+Fable 3 is the optional Claude Work Fable of the charter; it is launched at wave 3 (its thread id goes to the
+manager). One Neon controller runs through waves 2-3. Sonnet: compile, ledger, labels, citation desk.
