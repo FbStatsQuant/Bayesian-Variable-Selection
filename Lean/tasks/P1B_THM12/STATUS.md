@@ -3,9 +3,9 @@
 - **Branch:** `lean/p1b-thm12`
 - **Base commit:** `6207473ad5843e346ccac9a64af273a0cfd84e3b` (`W0` setup pushed at `c6c93bde7`); **`origin/main` @ `1e29223c9` (18 mains incl. `ThmM`) merged** at `de61d8ae8`.
 - **Lead:** Fable 5.2 on Claude Personal (effort high) since 2026-12-09 16:55 CT (owner order; no antigravity/Neon agents).
-- **Current stage (12-09 17:50 CT):** landed, UNCOMPILED except `Design/B2.lean` (desktop single-file check exit 0): W1, W2-FDCore, W3-Design, W3-Super, W4-Integrate, W1R-VarMean, W1R-Size, W2R-Assembly. Running: `W1R-TestDraw` (Opus CP), `W34-UnderAssembly` (Opus CT; `FD/{Under,UnderMass,Assembly,Main}`).
-- **NOTS:** unreachable from the desktop since ~17:15 CT. Checkout `/scratch/fb31/smc_lean/p1b_thm12` and `p1bt12_stage_job.sh` are installed; a watcher submits the first build (label `b1-*`, split in 4 jobs if the cap allows, else one) when ssh returns. Overnight order (owner via HQ): parallel jobs allowed until ~08:00 CST 12-10, every job must end by then, no duplicates, cancel newest first if BQTF needs room.
-- **Live-consumer scan (12-09 17:20 CT):** the 6 deleted FD files have 0 importers outside `ThmS/FD` on `origin/main` and all 30 `origin/lean/*` tips; outside `ThmS`, consumers use only `ThmS.{Proof,Statement,Summaries}` and 12 `TS.*` names, all intact.
+- **Current stage (12-09 17:50 CT):** ALL R2 and R1 modules are written and on the branch (tip `acd97df4b` + docs); compiled so far only `Design/B2.lean`. No writer is running. Next: fix rounds on the warm NOTS job (errors split by module across parallel Opus/Sonnet fixers), then cold FINAL, then the B-deletion waves.
+- **NOTS:** reach it with `ssh -J owls nots` (direct ssh from the desktop times out; HQ-approved). Warm job `smclean-p1bt12-iter` 3167777 (script `Lean/scripts/nots/p1bt12_iter_job.sh`; queue `/scratch/fb31/smc_lean/p1bt12_iter/{req,out,done}`; idle exit 60 min; 4 h walltime). Request `r01-full` = `ThmS.Proof` + `ThmD.Proof` + leaves at `acd97df4b`. Overnight cap 10 Lean jobs / 160 cores until 08:00 CST 12-10; every job ends before then. Codex/Astra is OUT until 12-16: Opus/Sonnet only.
+- **Live-consumer scan (12-09 ~17:00 CT):** the 6 deleted FD files have 0 importers outside `ThmS/FD` on `origin/main` and all 30 `origin/lean/*` tips; outside `ThmS`, consumers use only `ThmS.{Proof,Statement,Summaries}` and 12 `TS.*` names, all intact.
 - **R1 hand-off:** Arrived (`theory/p1b-thm12-core` @ `28311bf8`, `W_C2B.md`); `W1R-VarMean` (`535fe4219`) and `W1R-Size` done; `W1R-TestDraw` running.
 - **Main merge (`ThmM`):** Complete (`de61d8ae8` ← `1e29223c9`, zero conflicts, `ThmM` protected under `LEAN_DELTA_INV.md` v2 (A)).
 
@@ -20,7 +20,7 @@
 | W2 | `W2-FDCore` | `ThmS/FD/{Defs,Frame,Good,Threshold}` + delete 6 dead FD files | Opus (`claudeAgent_claude_third`, high) | Done | `ae410e84a` |
 | W3 | `W3-Super` | `ThmS/FD/{OnGood,Super,SuperExp}` | Opus (`claudeAgent_claude_third`, high) | Done (uncompiled) | `57b587aa0` |
 | W3 | `W3-Design` | `ThmS/Design.lean` | Astra (`codex` / `gpt-6.2-astra`, high) | Done | `113d9ad3b` |
-| W3+W4 | `W34-UnderAssembly` | `ThmS/FD/{Under,UnderMass,Assembly,Main}` | Opus (`claudeAgent_claude_third`, high) | Running | — |
+| W3+W4 | `W34-UnderAssembly` | `ThmS/FD/{Under,UnderMass,Assembly,Main}` | Opus (`claudeAgent_claude_third`, high) | Done (uncompiled) | `32c493f3a` |
 | W4 | `W4-Integrate` | `ThmS/{Integrate,Proof}` | Astra (`codex` / `gpt-6.2-astra`, high) | Done | `704f36a84` |
 | W1R | `W1R-TestDraw` | `Frame/TestDraw.lean` | Opus (`claude-personal`, high) | Done (uncompiled) | `f9d63bb9d` |
 | W1R | `W1R-Size` | `Dist/Tests/Size.lean` | Opus (`claudeAgent_claude_third`, high) | Done (uncompiled) | `9c4d71986` |
