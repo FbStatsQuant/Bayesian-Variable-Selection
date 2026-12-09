@@ -3,7 +3,7 @@
 **SIGNED WITH CONDITIONS by HQ, 2026-12-09** (Fable CP consultant + Astra), at commit `070efaa8b`, `Statement.lean` blob
 `c79db2bf`: the five headers `cor_coef_Ia`, `cor_coef_Ib`, `cor_coef_IIa`, `cor_coef_IIa_window`, `cor_coef_IIb` are
 **FROZEN**. HQ ruling on (II-a) / D-C3-5: add a sixth main, the transfer theorem `cor_coef_IIa_transfer` (§1.2, **CP1
-delta, pending HQ freeze**), and prove the two signed (II-a) mains from it. Conditions 1–4 of the ruling are recorded
+delta, FROZEN by HQ 2026-12-09 at `0e292af7a`**), and prove the two signed (II-a) mains from it. Conditions 1–4 of the ruling are recorded
 in rows 19, 21, 28, 35, 36, D-C3-11, §2 and §5. Compiled on NOTS (job 3165929, checkpoint mode): build record §5.
 The helper files `Cor3/Norms.lean`, `Cor3/Hellinger.lean`, `Cor3/PostCond.lean` on the branch are **not** part of the
 signed CP1; they count once compiled.
@@ -196,7 +196,13 @@ New for Corollary 3 (none weakens the signed text):
   (`M ≥ M₀ ≥ 1` in the paper); A5 and A6 are not premises (they enter only through Corollary 2(i), A5 "Where the
   hypotheses enter").
 
-### 1.2 CP1 delta: the sixth main (pending HQ freeze)
+### 1.2 CP1 delta: the sixth main (FROZEN by HQ 2026-12-09 at `0e292af7a`, header only)
+
+HQ freeze note: premise (d), the window A4 at `n`, stays as written; dropping A5, A6 and `M ≥ M₀` is accepted.
+Starting index for arbitrary witnesses `C1, cH, M, n₀(M)` of the display of Corollary 2(i): both bounds hold from
+`max{n₀(M), n_{C_q M + 1}, n_ε(M), n_m(M)}` on, with `n_{C_q M + 1}` the onset of the candidate A4 on the window
+`c = C_q M + 1`; for Corollary 2(i)'s own witnesses `n₀(M) ≥ n_{C_q M + 1}`, which gives the paper's
+`n₁(M) = max{n₀(M), n_ε(M), n_m(M)}` (comment-only fix asked by the Fable consultant; also in the docstring).
 
 ```lean
 theorem cor_coef_IIa_transfer (sC : ℕ) (A L C1 cH M : ℝ) (hL : 1 ≤ L) (hC1 : 0 < C1) (hM : 0 < M) :

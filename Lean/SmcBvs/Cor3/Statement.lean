@@ -124,8 +124,10 @@ Fix any constants `C₁ > 0`, `c_H`, `M > 0` and any `n`. Under A9′, A10 and c
 * the display of Corollary 2(i) holds with these `C₁`, `c_H`, `M` (true from `n₀(M)` on for the constants of
   Corollary 2(i)),
 then `φ_n(M) > 0` and both displays of (II-a) hold at this `n` with the same `C₁`, `c_H`, `M` and `C_L = 162 L²`.
-So for the witnesses `C₁`, `c_H`, `M₀`, `n₀(M)` of Corollary 2(i) both coefficient bounds hold from
-`n₁(M) = max{n₀(M), n_ε(M), n_m(M)}` on. -/
+So for arbitrary witnesses `C₁`, `c_H`, `M`, `n₀(M)` of the display of Corollary 2(i), both coefficient bounds hold
+from `max{n₀(M), n_{C_q M + 1}, n_ε(M), n_m(M)}` on, where `n_{C_q M + 1}` is the onset of the candidate A4 on the window
+`c = C_q M + 1`. For the witnesses of Corollary 2(i) itself, `n₀(M) ≥ n_{C_q M + 1}` (it is the threshold of Theorem 1
+for the candidate problem), so this is the paper's `n₁(M) = max{n₀(M), n_ε(M), n_m(M)}`. -/
 theorem cor_coef_IIa_transfer (sC : ℕ) (A L C1 cH M : ℝ) (hL : 1 ≤ L) (hC1 : 0 < C1) (hM : 0 < M) :
     ∀ (tr : TruthSeq) (Q : ∀ n, Measure ((Fin (tr.p n) → ℝ) × ℝ))
       (Ω : ℕ → Type) [∀ n, MeasurableSpace (Ω n)]
