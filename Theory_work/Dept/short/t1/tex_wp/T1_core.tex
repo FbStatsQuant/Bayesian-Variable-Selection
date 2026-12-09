@@ -178,16 +178,14 @@ As $\mathsf f(\mathsf y)=(2\pi)^{-(n-1)/2}e^{-\norm{\mathsf e}^2/2}$,
   \le\frac{\Gamma(a_0+\frac12)}{b_-^{\,a_0+1/2}}\cdot\frac{\mathsf x^{\bar a_n}}{\Gamma(\bar a_n)}\,e^{-\norm{\mathsf e}^2/2}\cdot
   \frac{(n+1)^{\sz/2}}{w(\sz)}\,\mathsf H_t .
 \]
-For $a>0$, $\Gamma(a+1)\ge\int_a^\infty u^ae^{-u}\,du\ge(a/e)^a$, so
-$\mathsf x^a/\Gamma(a)=a\,\mathsf x^a/\Gamma(a+1)\le a\,e^a(\mathsf x/a)^a\le a\,e^{\mathsf x}$, because $\log(\mathsf x/a)\le\mathsf x/a-1$;
-with $a=\bar a_n$ the factor $e^{\norm{\mathsf e}^2/2}$ cancels. On $\mathcal Z_t\cap\mathcal L_1$, by
-Lemma~\ref{lem:B-aux-tail}(b) and the bound on $2^{-m}$, $(n+1)^{\sz/2}\mathsf H_t/w(\sz)\le2(n+1)^{-1}e^{-2t}$. As
-$\bar a_n\le n+1$,
+For $a>0$, $\Gamma(a+1)\ge\int_a^\infty u^ae^{-u}\,du\ge(a/e)^a$ and $\log(\mathsf x/a)\le\mathsf x/a-1$, so
+$\mathsf x^a/\Gamma(a)=a\,\mathsf x^a/\Gamma(a+1)\le a\,e^a(\mathsf x/a)^a\le a\,e^{\mathsf x}$; with $a=\bar a_n\le n+1$ the factor
+$e^{\norm{\mathsf e}^2/2}$ cancels. On $\mathcal Z_t\cap\mathcal L_1$, Lemma~\ref{lem:B-aux-tail}(b) and the bound on $2^{-m}$
+give $(n+1)^{\sz/2}\mathsf H_t/w(\sz)\le2(n+1)^{-1}e^{-2t}$. With $c_\sharp:=2\,\Gamma(a_0+\tfrac12)\,b_-^{-(a_0+1/2)}<52$
+($a_0=b_0=0.01$) and $t\ge5+\bar{\mathsf B}\ge\log52+b_++\bar{\mathsf B}/2$, therefore
 \[
-  \Pi(\mathcal M_1)\le c_\sharp\,e^{b_++\bar{\mathsf B}/2}\,e^{-2t}\le e^{-t},\qquad
-  c_\sharp:=2\,\Gamma(a_0+\tfrac12)\,b_-^{-(a_0+1/2)}<52\quad(a_0=b_0=0.01),
+  \Pi(\mathcal M_1)\le c_\sharp\,e^{b_++\bar{\mathsf B}/2}\,e^{-2t}\le e^{-t}.
 \]
-because $t\ge5+\bar{\mathsf B}\ge\log52+b_++\bar{\mathsf B}/2$.
 
 \emph{Step 4 (models of size between $\sz+j_t$ and $m$).} Let
 \begin{gather*}
@@ -195,12 +193,11 @@ because $t\ge5+\bar{\mathsf B}\ge\log52+b_++\bar{\mathsf B}/2$.
   \mathsf A_n:=2^{\sz}(2p)^{\sz}(n+1)^{\sz/2},\qquad \mathcal L_2:=\{\mathsf A_n\mathsf Y_t\le e^{-t}\}.
 \end{gather*}
 For $S\in\mathcal M_2$ put $S^+:=S\cup\Sz$ and $J:=S\setminus\Sz$, so that $S^+=\Sz\cup J$ and
-$j_t<\abs S-\sz\le\abs J\le\min\{m,p-\sz\}$. By Lemmas~\ref{lem:B-aux-prior}(a), \ref{lem:B-aux-det}(b)
+$j_t<\abs S-\sz\le\abs J\le\min\{m,p-\sz\}$. By Lemmas~\ref{lem:B-aux-prior}(a) (trivial if $S=S^+$), \ref{lem:B-aux-det}(b)
 and~\ref{lem:B-aux-ridge}(b) (the last gives $\mathsf Q_{S^+}\le\mathsf Q_S$),
 $\mathsf q(S)\le(2p)^{\sz}(n+1)^{\sz/2}\mathsf q(S^+)$ for every data set, and each $\Sz\cup J$ is $S^+$ for at most $2^{\sz}$
-sets $S$. Hence $\Pi(\mathcal M_2)\le\mathsf A_n\mathsf Y_t\le e^{-t}$ on $\mathcal L_2$. We show that
-$\P_e(\mathcal Z_t\cap\mathcal L_2^c)\le C_{X,8}\,e^{-2t}\le e^{-t}$.
-Let $J$ be as in the sum, $j:=\abs J$ and $S:=\Sz\cup J$. On $\mathcal Z_t$, by Step~1 and~(2b),
+sets $S$. Hence $\Pi(\mathcal M_2)\le\mathsf A_n\mathsf Y_t\le e^{-t}$ on $\mathcal L_2$. Next, let $J$ be as in the sum,
+$j:=\abs J$ and $S:=\Sz\cup J$. On $\mathcal Z_t$, by Step~1 and~(2b),
 \[
   \Big(\frac{2\hat b+\mathsf Q_{\Sz}}{2\hat b+\mathsf Q_S}\Big)^{\bar a_n}
   \le\exp\Big\{\bar a_n\,\frac{\mathsf Q_{\Sz}-\mathsf Q_S}{\mathsf Q_S}\Big\}
@@ -239,10 +236,11 @@ and $C_{X,8}e^{-2t}\le e^{-t}$ because $t\ge\log C_{X,8}$.
 $\mathsf Q_S=\mathsf d_S+2e^\top(I-\mathsf M_S)\mu+\mathsf e^\top(I-\mathsf M_S)\mathsf e$. On $\mathcal Z_t$, by
 Lemma~\ref{lem:B-aux-ridge}(b), (G3), (2c), $\mathsf Q_{\Sz}\le\norm{\mathsf e}^2+\bar{\mathsf B}$ (Step~1),
 $\mathsf d_S>C_{X,5}\,t\ge C_{X,5}$ and the definition of $C_{X,5}$,
-\[
-  \mathsf Q_S-\mathsf Q_{\Sz}\ge\mathsf d_S-2(2C_{X,4}\,t\,\mathsf d_S)^{1/2}-C_{X,3}\,t-\bar{\mathsf B}\ge\mathsf d_S\Big\{1-2\Big(\frac{2C_{X,4}}{C_{X,5}}\Big)^{1/2}-\frac{C_{X,3}}{C_{X,5}}-\frac{\bar{\mathsf B}}{C_{X,5}}\Big\}
+\begin{align*}
+  \mathsf Q_S-\mathsf Q_{\Sz}&\ge\mathsf d_S-2(2C_{X,4}\,t\,\mathsf d_S)^{1/2}-C_{X,3}\,t-\bar{\mathsf B}\\
+  &\ge\mathsf d_S\Big\{1-2\Big(\frac{2C_{X,4}}{C_{X,5}}\Big)^{1/2}-\frac{C_{X,3}}{C_{X,5}}-\frac{\bar{\mathsf B}}{C_{X,5}}\Big\}
   \ge\frac{\mathsf d_S}4>\frac{C_{X,5}\,t}4 .
-\]
+\end{align*}
 By~(2a) and $n\ge4(\bar{\mathsf B}+1)$, $2\hat b+\mathsf Q_{\Sz}\le2b_++\bar{\mathsf B}+\frac{12}{11}(n-1)\le2n$. As
 $\log(1+x)\ge x\log2$ for $0\le x\le1$, \eqref{eq:B-aux-sandwich} and $\bar a_n\ge n/2$ give
 \[
@@ -280,17 +278,14 @@ probability at least $1-3e^{-t}$, $n-2\sqrt{nt}\le2\mathsf G\le n+2\sqrt{nt}+4t$
 $\abs{2\mathsf G/n-1}\le6\sqrt{t/n}\le\frac12$ by~\eqref{eq:B-aux-sandwich}. Then
 \[
   \abs{v-1}=\frac{\abs{(2\hat b+\mathsf Q_S-n)-(2\mathsf G-n)}}{2\mathsf G}\le2(2b_++C_{X,6}+11)\sqrt{t/n}
-  =C_{X,7}\sqrt{t/n}\le1 ,
+  =C_{X,7}\sqrt{t/n}\le1 .
 \]
-and in particular $v\le2$.
 
 \emph{Coefficients.} Given $(S,v)$, $\norm{X_S\theta_S-\mathsf M_S\mathsf y}^2/v$ has the law of
 $e'^\top\mathsf M_Se'\le\norm{P_Se'}^2$ with $e'\sim\Normal_n(0,I_n)$. So, by Lemma~\ref{lem:B-aux-chi}(a) and~(2c), with
-conditional probability at least $1-e^{-t}$ it is at most $2\abs S+3t\le71t$.
-
-On the intersection of the last two events,
-$\norm{X_S\theta_S-\mu}^2\le2\cdot2\cdot71t+4(C_{X,3}+C_{X,5})\,t\le C_Xt$ and
-$\abs{v-1}\le C_X\sqrt{t/n}$. Hence, on $\mathcal Z_t$, for every $S\in\mathcal M_4$,
+conditional probability at least $1-e^{-t}$ it is at most $2\abs S+3t\le71t$. On this event and that of the variance
+bound, $v\le2$ (as $\abs{v-1}\le1$) and the centre bound give $\norm{X_S\theta_S-\mu}^2\le2\cdot2\cdot71t+4(C_{X,3}+C_{X,5})\,t\le C_Xt$, and
+$\abs{v-1}\le C_{X,7}\sqrt{t/n}\le C_X\sqrt{t/n}$. Hence, on $\mathcal Z_t$, for every $S\in\mathcal M_4$,
 \[
   \Pi\big\{\norm{X_S\theta_S-\mu}^2>C_Xt\ \text{ or }\ \abs{v-1}>C_X\sqrt{t/n}\ \big|\ S\big\}\le4e^{-t}.
 \]
