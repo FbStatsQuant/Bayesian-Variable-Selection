@@ -42,20 +42,15 @@ for $\tilde y^{\mathrm r}$; the first is $\mathsf T$ of the second. As $\mathsf 
 \par(b) The $\hat s_j$ and the retained set depend on $\Xr$ only, so $\beta(\sigma_\circ\theta)=\sigma_\circ\beta(\theta)$.
 With $\bar y^{\mathrm r}=a_\circ+\sigma_\circ\bar{\tilde y}^{\mathrm r}$, $\hat\alpha(\sigma_\circ\theta;\yr)
 =a_\circ+\sigma_\circ\{\bar{\tilde y}^{\mathrm r}-\bar x^{\mathrm r\top}\beta(\theta)\}=a_\circ+\sigma_\circ\hat\alpha(\theta;\tilde y^{\mathrm r})$.
-\par(c) Write $d_H^2(\mathsf p_1,\mathsf p_2)=1-\int\sqrt{\mathsf p_1\mathsf p_2}$. The substitution $y=a_\circ+\sigma_\circ u$
-preserves this affinity of two Lebesgue densities on $\R$ and sends $\Normal(m,w)$ to
-$\Normal(a_\circ+\sigma_\circ m,\sigma_\circ^2w)$, so $d_H$ between two normal laws on $\R$ is unchanged when both are
-pushed forward by $u\mapsto a_\circ+\sigma_\circ u$.
-By~(b), given $x$ the fitted density of the draw $\mathsf T(S,\theta,v)$ built from $(\Xr,\yr)$ is that of
-$\Normal\{a_\circ+\sigma_\circ(\tilde a+x^\top\tilde b),\sigma_\circ^2v\}$, with
-$\tilde a=\hat\alpha(\theta;\tilde y^{\mathrm r})$ and $\tilde b=\beta(\theta)$, and the truth has law
+\par(c) Write $d_H^2(\mathsf p_1,\mathsf p_2)=1-\int\sqrt{\mathsf p_1\mathsf p_2}$; the substitution $y=a_\circ+\sigma_\circ u$
+preserves this affinity of two Lebesgue densities on $\R$. Fix $x$, and put $\tilde a=\hat\alpha(\theta;\tilde y^{\mathrm r})$,
+$\tilde b=\beta(\theta)$. By~(b), under the fitted density of the draw $\mathsf T(S,\theta,v)$ built from $(\Xr,\yr)$ a
+new response has law $\Normal\{a_\circ+\sigma_\circ(\tilde a+x^\top\tilde b),\sigma_\circ^2v\}$, and under $f^*$ it has law
 $\Normal(\alpha^*+x^\top\bstar,\sigs^2)=\Normal\{a_\circ+\sigma_\circ(\tilde\alpha+x^\top\tilde\beta),\sigma_\circ^2\tilde\sigma^2\}$.
-Both joint densities have $x$-marginal $\Px$, so by Tonelli's theorem and this invariance for each $x$,
-\[
-  1-d_H^2\big(f^{\yr}_{\mathsf T(S,\theta,v)},f^*\big)
-  =\int\Px(dx)\,\big[1-d_H^2\{\Normal(\tilde a+x^\top\tilde b,v),\Normal(\tilde\alpha+x^\top\tilde\beta,\tilde\sigma^2)\}\big]
-  =1-d_H^2\big(f^{\tilde y^{\mathrm r}}_{S,\theta,v},\tilde f^*\big).
-\]
+These are the pushforwards under $u\mapsto a_\circ+\sigma_\circ u$ of the conditional laws
+$\Normal(\tilde a+x^\top\tilde b,v)$ and $\Normal(\tilde\alpha+x^\top\tilde\beta,\tilde\sigma^2)$ of
+$f^{\tilde y^{\mathrm r}}_{S,\theta,v}$ and $\tilde f^*$, so the two conditional affinities agree. All four joint densities
+have $x$-marginal $\Px$, and integrating once over $\Px$ (Tonelli's theorem) gives~(c).
 \par(d) Let $F:=\ind{d_H(f^{\yr}_{S,\theta,v},f^*)\in\mathsf E,\ S\in\mathcal S}$ and define $\tilde F$ in the same way
 from $(\tilde y^{\mathrm r},\tilde f^*)$. By~(c), $F\circ\mathsf T=\tilde F$; by~(a) and the change-of-variables formula
 for image measures, $\int F\,d\Pi(\cdot\mid\Xr,\yr)=\int\tilde F\,d\Pi(\cdot\mid\Xr,\tilde y^{\mathrm r})$.
@@ -99,19 +94,15 @@ $\mu^\dagger$ is Borel and $x\mapsto\hat\alpha+x^\top\beta(\theta)$ is affine fo
   \bar w:=\frac{2w_1w_2}{w_1+w_2},\quad \bar m:=\frac{w_2m_1+w_1m_2}{w_1+w_2},
 \]
 since both sides are quadratic in $y$ with leading coefficient $(w_1+w_2)/(4w_1w_2)$, minimiser $\bar m$ and the same
-minimum. Hence
-\begin{align*}
-  \int\sqrt{\phi(y;m_1,w_1)\phi(y;m_2,w_2)}\,dy
-  &=\frac{(2\pi\bar w)^{1/2}}{(2\pi)^{1/2}(w_1w_2)^{1/4}}\exp\Big\{-\frac{(m_1-m_2)^2}{4(w_1+w_2)}\Big\}\\
-  &=\Big(\frac{2\sqrt{w_1w_2}}{w_1+w_2}\Big)^{1/2}\exp\Big\{-\frac{(m_1-m_2)^2}{4(w_1+w_2)}\Big\}.
-\end{align*}
-With $(m_1,w_1)=(\hat\alpha+x^\top\beta(\theta),v)$ and $(m_2,w_2)=(\mu^\dagger(x),\sigma_\dagger^2)$ for each
-$x$, Tonelli's theorem gives
+minimum. Hence, as $\int e^{-(y-\bar m)^2/(2\bar w)}dy=(2\pi\bar w)^{1/2}$ and $\bar w^{1/2}(w_1w_2)^{-1/4}=\{2\sqrt{w_1w_2}/(w_1+w_2)\}^{1/2}$,
 \[
-  d_H^2(f_{S,\theta,v},f^\dagger)=\E_x\{1-\mathsf a_\sigma\,\mathsf a_\mu(x)\},\qquad
-  \mathsf a_\sigma=\Big(\frac{2\sqrt{v\sigma_\dagger^2}}{v+\sigma_\dagger^2}\Big)^{1/2},\quad
-  \mathsf a_\mu(x)=\exp\Big\{-\frac{\Delta(x)^2}{4(v+\sigma_\dagger^2)}\Big\}.
+  \int\sqrt{\phi(y;m_1,w_1)\phi(y;m_2,w_2)}\,dy
+  =\Big(\frac{2\sqrt{w_1w_2}}{w_1+w_2}\Big)^{1/2}\exp\Big\{-\frac{(m_1-m_2)^2}{4(w_1+w_2)}\Big\}.
 \]
+With $(m_1,w_1)=(\hat\alpha+x^\top\beta(\theta),v)$ and $(m_2,w_2)=(\mu^\dagger(x),\sigma_\dagger^2)$ for each $x$,
+Tonelli's theorem gives $d_H^2(f_{S,\theta,v},f^\dagger)=\E_x\{1-\mathsf a_\sigma\,\mathsf a_\mu(x)\}$, with
+$\mathsf a_\sigma:=\{2\sqrt{v\sigma_\dagger^2}/(v+\sigma_\dagger^2)\}^{1/2}$ and
+$\mathsf a_\mu(x):=\exp\{-\Delta(x)^2/(4(v+\sigma_\dagger^2))\}$.
 \emph{Pointwise bound.} Both factors lie in $(0,1]$, so
 $1-\mathsf a_\sigma\mathsf a_\mu(x)=(1-\mathsf a_\sigma)+\mathsf a_\sigma\{1-\mathsf a_\mu(x)\}\le(1-\mathsf a_\sigma)+\{1-\mathsf a_\mu(x)\}$.
 With $\mathsf q:=v/\sigma_\dagger^2$, $\mathsf a_\sigma\ge\mathsf a_\sigma^4=4\mathsf q/(1+\mathsf q)^2$ because
@@ -122,18 +113,14 @@ $0<\mathsf a_\sigma\le1$; and $1-e^{-u}\le\min\{1,u\}$ for $u\ge0$. Hence
 \]
 Adding and integrating over $\Px$ gives the claim. The argument uses neither the linearity of $\mu^\dagger$, nor the
 model equation, nor any moment of $\Px$ ($\E_x\Delta(x)^2$ may be infinite).
-\par(b) For every retained column $j$, $X_j=C\Xr_j/\hat s_j$ by~\eqref{eq:standardise}, and the $i$-th coordinate
-of $C\Xr b$ is $(x_i-\bar x^{\mathrm r})^\top b$ for every $b\in\R^p$. As $S$ consists of retained columns and
-$\beta(\theta)$ has coordinates $\theta_j/\hat s_j$ on $S$ and $0$ elsewhere,
-$C\Xr\beta(\theta)=\sum_{j\in S}(\theta_j/\hat s_j)\,C\Xr_j=X_S\theta=\hat\mu$.
-The model equation enters only through $\bar y^{\mathrm r}=\alpha^*+\bar x^{\mathrm r\top}\bstar+\bar\varepsilon$. With
-$\hat\alpha=\bar y^{\mathrm r}-\bar x^{\mathrm r\top}\beta(\theta)$, for every $i$,
-\[
-  \Delta_i=\hat\alpha+x_i^\top\beta(\theta)-\alpha^*-x_i^\top\bstar=\bar\varepsilon+(x_i-\bar x^{\mathrm r})^\top\{\beta(\theta)-\bstar\},
-\]
-that is, $\Delta=\bar\varepsilon\one+C\Xr\beta(\theta)-C\Xr\bstar=\bar\varepsilon\one+(\hat\mu-\mu)$.
-Both $\hat\mu$ and $\mu$ lie in the range of $C$, so $\one^\top(\hat\mu-\mu)=0$ and
-$\norm{\Delta}^2=n\bar\varepsilon^2+\norm{\hat\mu-\mu}^2$ by Pythagoras' theorem. Here $\mu$ is formed from the raw design
-with all $p$ columns and no step uses that the columns of $\supp\bstar$ are retained, so the identities hold whether or
-not columns of $\supp\bstar$ have been removed.
+\par(b) For every retained column $j$, $X_j=C\Xr_j/\hat s_j$ by~\eqref{eq:standardise}; as $S$ consists of retained
+columns, $C\Xr\beta(\theta)=\sum_{j\in S}(\theta_j/\hat s_j)\,C\Xr_j=X_S\theta=\hat\mu$. The model equation enters only
+through $\bar y^{\mathrm r}=\alpha^*+\bar x^{\mathrm r\top}\bstar+\bar\varepsilon$; with
+$\hat\alpha=\bar y^{\mathrm r}-\bar x^{\mathrm r\top}\beta(\theta)$ it gives, for every $i$,
+$\Delta_i=\hat\alpha+x_i^\top\beta(\theta)-\alpha^*-x_i^\top\bstar=\bar\varepsilon+(x_i-\bar x^{\mathrm r})^\top\{\beta(\theta)-\bstar\}$.
+As $(x_i-\bar x^{\mathrm r})^\top b$ is the $i$-th coordinate of $C\Xr b$ for every $b\in\R^p$,
+$\Delta=\bar\varepsilon\one+C\Xr\{\beta(\theta)-\bstar\}=\bar\varepsilon\one+(\hat\mu-\mu)$. Since $\hat\mu-\mu$ lies in
+the range of $C$, it is orthogonal to $\one$, and $\norm{\Delta}^2=n\bar\varepsilon^2+\norm{\hat\mu-\mu}^2$ by Pythagoras'
+theorem. Here $\mu$ is formed from the raw design with all $p$ columns and no step uses that the columns of
+$\supp\bstar$ are retained, so the identities hold whether or not columns of $\supp\bstar$ have been removed.
 \end{proof}
