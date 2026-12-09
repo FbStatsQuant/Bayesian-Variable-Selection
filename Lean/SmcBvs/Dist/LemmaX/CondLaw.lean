@@ -1,4 +1,5 @@
 import SmcBvs.Dist.LemmaX.Noise
+import SmcBvs.Dist.LemmaX.ModelMass
 
 /-!
 # Lemma X: conditional laws of the posterior (X.md §6 inputs; Neon CP2b M1)
@@ -19,15 +20,6 @@ open MeasureTheory Matrix
 namespace SmcBvs.LX
 
 variable {n p : ℕ}
-
-open Classical in
-/-- The slice of the posterior numerator at the model `S`: `∫_{v>0}∫_θ 1_E · joint` (so that
-`postNum D E = ∑_{S ∈ Ω} modelMass D S E`, by `rfl`). -/
-def modelMass (D : Data n p) (S : Finset (Fin p)) (E : DrawEvent p) : ℝ≥0∞ :=
-  ∫⁻ v in Set.Ioi (0 : ℝ), ∫⁻ θ : S → ℝ, if E S θ v then ENNReal.ofReal (joint D S θ v) else 0
-
-theorem postNum_eq_sum (D : Data n p) (E : DrawEvent p) :
-    postNum D E = ∑ S ∈ Omega D, modelMass D S E := rfl
 
 section IGTail
 open ProbabilityTheory

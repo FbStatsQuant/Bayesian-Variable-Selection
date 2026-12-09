@@ -9,7 +9,7 @@ degrees of freedom" (so no exact-rank or full-rank argument is needed: the χ² 
 `zᵀPz` with `tr P ≤ d`).
 
 * `chi_upper`: C.1(a), upper tail in the signed form `P(χ² ≥ 2d + 3x) ≤ e^{−x}` (from `laurentMassart_upper` and
-  `d + 2√(dx) + 2x ≤ 2d + 3x`, `lm_le_two_three`; the case `r = 0` is trivial).
+  `d + 2√(dx) + 2x ≤ 2d + 3x`; the case `r = 0` is trivial).
 * `chi_trunc`: C.1(b), `E[e^{χ²/2} 1{χ² ≤ τ}] ≤ (eτ/d)^{d/2}` for `1 ≤ d ≤ τ` (route: `e^{x/2}1{x≤τ} ≤ e^{lx/2}e^{(1−l)τ/2}`
   with `1 − l = d/τ` and `lintegral_exp_le_proj` (B = P), then `(1−l)^{−r/2} ≤ (1−l)^{−d/2}`; THM2 computes the
   truncated moment from the χ² density instead, which the repo does not have).
@@ -25,15 +25,6 @@ namespace SmcBvs
 namespace TS
 
 /-! ## Lemma C.1 -/
-
-/-- `d + 2√(dx) + 2x ≤ 2d + 3x` (`2√(dx) ≤ d + x`). -/
-theorem lm_le_two_three {d x : ℝ} (hd : 0 ≤ d) (hx : 0 ≤ x) :
-    d + 2 * Real.sqrt (d * x) + 2 * x ≤ 2 * d + 3 * x := by
-  have h : Real.sqrt (d * x) ≤ (d + x) / 2 :=
-    calc Real.sqrt (d * x) ≤ Real.sqrt (((d + x) / 2) ^ 2) :=
-          Real.sqrt_le_sqrt (by nlinarith [sq_nonneg (d - x)])
-      _ = (d + x) / 2 := Real.sqrt_sq (by linarith)
-  linarith
 
 /-- For `P` symmetric idempotent, `zᵀPz = ‖Pz‖²`. -/
 theorem quad_eq_dot_proj {N : ℕ} {P : Matrix (Fin N) (Fin N) ℝ} (hs : P.IsHermitian) (hP : P * P = P)

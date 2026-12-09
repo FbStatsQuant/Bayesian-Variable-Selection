@@ -23,7 +23,7 @@ variable {n p : ℕ} {s0 : ℕ} {A M φ0 g0 c : ℝ} {X : Fin n → Fin p → �
 
 /-! ## Helpers (W8) -/
 
-private lemma sq_nn (v : Fin n → ℝ) : 0 ≤ sq v := by
+lemma fd_sq_nonneg (v : Fin n → ℝ) : 0 ≤ sq v := by
   unfold sq; exact dot_self_nonneg' v
 
 private lemma mul_div_self' {N K : ℝ} (hN : N ≠ 0) : N * (K / N) = K := by
@@ -57,17 +57,17 @@ private lemma sq_add_le (u v : Fin n → ℝ) : sq (u + v) ≤ 2 * sq u + 2 * sq
   rw [dotProduct_comm v u] at h0 ⊢
   linarith
 
-private lemma yc_add (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ) (ε : Fin n → ℝ) :
+lemma fd_yc_add (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ) (ε : Fin n → ℝ) :
     yc X β ε = muVec (DX X) β + eC ε := by
   rw [yc_eq]; rfl
 
-private lemma Qc_eq (h1 : 1 ≤ n) (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ) (ε : Fin n → ℝ)
+lemma fd_Qc_eq (h1 : 1 ≤ n) (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ) (ε : Fin n → ℝ)
     (S : Finset (Fin p)) : Qc (noiseData X β ε) S = Qscore n (XT X S) (yc X β ε) := by
   unfold yc
   rw [LX.Qc_eq_Qscore h1, Aof_noiseData]
 
 /-- `P_T μ = μ` for `T ⊇ S₀` (`μ ∈ col X_T`). -/
-private lemma proj_mu (h2 : 2 ≤ n) (hnc : ∀ j, ¬ IsConstVec (xcol (DX X) j)) {T : Finset (Fin p)}
+lemma fd_proj_mu (h2 : 2 ≤ n) (hnc : ∀ j, ¬ IsConstVec (xcol (DX X) j)) {T : Finset (Fin p)}
     (hT : suppF β ⊆ T) : PT X T *ᵥ muVec (DX X) β = muVec (DX X) β := by
   obtain ⟨θ, hθ⟩ := LX.muVec_mem h2 hnc hT
   rw [hθ]
@@ -77,7 +77,7 @@ private lemma proj_mu (h2 : 2 ≤ n) (hnc : ∀ j, ¬ IsConstVec (xcol (DX X) j)
 private lemma resid_eq (h2 : 2 ≤ n) (hnc : ∀ j, ¬ IsConstVec (xcol (DX X) j)) {T : Finset (Fin p)}
     (hT : suppF β ⊆ T) (ε : Fin n → ℝ) :
     yc X β ε - PT X T *ᵥ yc X β ε = eC ε - PT X T *ᵥ eC ε := by
-  rw [yc_add, mulVec_add, proj_mu h2 hnc hT]; abel
+  rw [fd_yc_add, mulVec_add, fd_proj_mu h2 hnc hT]; abel
 
 /-- `‖(I − P_T) e_c‖² ≤ ‖e_c‖²`. -/
 private lemma resid_le (X : Fin n → Fin p → ℝ) (T : Finset (Fin p)) (e : Fin n → ℝ) :
@@ -113,14 +113,8 @@ private lemma lambdaMin_sub {S T : Finset (Fin p)} (hST : S ⊆ T) (hS : S.Nonem
 /-- `P_{S'} P_S = P_S` (as operators) for `S ⊆ S'`. -/
 private lemma PT_PT_of_subset {S T : Finset (Fin p)} (hST : S ⊆ T) (z : Fin n → ℝ) :
     PT X T *ᵥ (PT X S *ᵥ z) = PT X S *ᵥ z := by
-  obtain ⟨θ, hθ⟩ := colProj_mulVec_mem (XT X S) z
-  let e : S → T := fun j => ⟨j.1, hST j.2⟩
-  have he : Function.Injective e := fun a b hab => by
-    have h' := congrArg Subtype.val hab
-    exact Subtype.ext h'
-  have hcol : XT X S *ᵥ θ = XT X T *ᵥ padVec e θ := (pad_mulVec he (XT X T) θ).symm
-  unfold PT
-  rw [hθ, hcol, colProj_mulVec_col]
+  unfold PT XT
+  rw [Matrix.mulVec_mulVec, colProj_mul_of_subset _ hST]
 
 /-- Pythagoras for `S ⊆ S'`: `‖(I−P_S)y‖² = ‖(I−P_{S'})y‖² + ‖(P_{S'}−P_S)y‖²`. -/
 private lemma pyth_sub {S T : Finset (Fin p)} (hST : S ⊆ T) (y : Fin n → ℝ) :
@@ -175,7 +169,7 @@ theorem onGood_a (h : FDHyp s0 A M φ0 g0 c n p X β) {ε : Fin n → ℝ} (hG1 
     mul_le_of_le_one_right hN.le hs1
   have hnM : 0 ≤ (n : ℝ) * M := mul_nonneg (by linarith) hM
   have hY : sq (yc X β ε) ≤ 4 * n * (M + 1) := by
-    rw [yc_add]
+    rw [fd_yc_add]
     have := sq_add_le (muVec (DX X) β) (eC ε)
     nlinarith
   refine ⟨hY, ?_⟩
@@ -208,7 +202,7 @@ theorem onGood_b (h : FDHyp s0 A M φ0 g0 c n p X β) {ε : Fin n → ℝ} (hG :
   have hs := dot_self_split (XT X S) (eC ε)
   rw [show colProj (XT X S) = PT X S from rfl] at hs
   have hQ : sq (eC ε) - sq (PT X S *ᵥ eC ε) ≤ Qc (noiseData X β ε) S := by
-    rw [Qc_eq h1]; unfold sq; linarith
+    rw [fd_Qc_eq h1]; unfold sq; linarith
   have hcardS : 1 ≤ S.card := by
     have := Finset.card_le_card hS
     rw [h.cl.card_S0] at this
@@ -236,12 +230,12 @@ theorem onGood_c (h : FDHyp s0 A M φ0 g0 c n p X β) {ε : Fin n → ℝ} (hG :
   have hN : (0 : ℝ) < (n : ℝ) - 1 := by linarith
   have h1 : 1 ≤ n := by have := h.nc.n16; omega
   have h2 : 2 ≤ n := by have := h.nc.n16; omega
-  have hY0 := sq_nn (yc X β ε)
+  have hY0 := fd_sq_nonneg (yc X β ε)
   have hc0 : 0 ≤ 2 / ((n : ℝ) + 1) * sq (yc X β ε) := mul_nonneg (by positivity) hY0
   -- Step 1: `Q^c_S ≤ ‖(I − P_S) y_c‖² + (2/(n+1)) ‖y_c‖²`
   have hQ : Qc (noiseData X β ε) S ≤
       sq (yc X β ε - PT X S *ᵥ yc X β ε) + 2 / ((n : ℝ) + 1) * sq (yc X β ε) := by
-    rw [Qc_eq h1]
+    rw [fd_Qc_eq h1]
     rcases S.eq_empty_or_nonempty with h0 | hne
     · have hq := Qscore_le_J h1 (XT X S) (yc X β ε) 0
       simp only [mulVec_zero, sub_zero, zero_dotProduct, zero_div, add_zero] at hq
@@ -291,7 +285,7 @@ theorem onGood_En (h : FDHyp s0 A M φ0 g0 c n p X β) {ε : Fin n → ℝ} (hG 
   have hN : (0 : ℝ) < (n : ℝ) - 1 := by linarith
   obtain ⟨he_lo, he_up⟩ := g1_bounds h hG.g1
   obtain ⟨hy, hb⟩ := onGood_a h hG.g1
-  have hy0 := sq_nn (yc X β ε)
+  have hy0 := fd_sq_nonneg (yc X β ε)
   have hb0 : 0 ≤ bsc X β ε := by unfold bsc; exact mul_nonneg b0_pos.le (sq_nonneg _)
   have hlog : 0 ≤ Real.log n := Real.log_nonneg (by linarith)
   have hM := h.hM
@@ -316,7 +310,7 @@ theorem onGood_d (h : FDHyp s0 A M φ0 g0 c n p X β) {ε : Fin n → ℝ} (hG :
   have hn16 := n_ge h
   have hN : (0 : ℝ) < (n : ℝ) - 1 := by linarith
   obtain ⟨hy, -⟩ := onGood_a h hG.g1
-  have hy0 := sq_nn (yc X β ε)
+  have hy0 := fd_sq_nonneg (yc X β ε)
   have hφ : 0 < φ0 ^ 2 := by have := h.hφ0; positivity
   have hM := h.hM
   have hδ : deltaN s0 A n ≤ 1 / 2 := h.nc.delta

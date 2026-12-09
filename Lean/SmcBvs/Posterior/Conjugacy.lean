@@ -8,8 +8,7 @@ Planned: `postNum_univ_pos`, `postNum_univ_lt_top` (the posterior is well define
 the marginal likelihood `m(S)` and the conditional laws `v | S, y ∼ IG(a₀ + n/2, b₀ + SSq_S/2)`,
 `θ_S | S, v, y ∼ N(n H_S⁻¹ z_S, n v H_S⁻¹)`; the contrast identity T01(i).
 
-Status: complete for Theorem 1. Proved here: `lem_IGint` ([P1] `lem:IGint`, Bochner form), `lem_IGint_lintegral` (the same in `lintegral`
-form), `igDens_integral` (`IG(a, b)` density integrates to `1`). The rest of the list above is proved elsewhere:
+Status: complete for Theorem 1. Proved here: `lem_IGint` ([P1] `lem:IGint`, Bochner form), `igDens_integral` (`IG(a, b)` density integrates to `1`). The rest of the list above is proved elsewhere:
 `postNum_univ_pos_lt_top`, the slab integral, `m(S)`, the `v`-conditional law and the guard
 lemma `G-a` are in `Posterior/ClosedForm.lean` (Gaussian integral in `Posterior/GaussInt.lean`); the conditional laws as used
 by Lemma X and the contrast identity are in `Dist/LemmaX/{CondLaw,Contrast}.lean`.
@@ -42,18 +41,6 @@ theorem lem_IGint {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
   rw [setIntegral_congr_fun measurableSet_Ioi e] at h
   rw [h, h2, Real.rpow_neg hb.le, one_div, Real.inv_rpow hb.le]
   ring
-
-theorem lem_IGint_lintegral {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
-    ∫⁻ v in Set.Ioi (0 : ℝ), ENNReal.ofReal (v ^ (-a - 1) * Real.exp (-b / v))
-      = ENNReal.ofReal (Real.Gamma a * b ^ (-a)) := by
-  have hpos : 0 < Real.Gamma a * b ^ (-a) := mul_pos (Real.Gamma_pos_of_pos ha) (Real.rpow_pos_of_pos hb _)
-  have hint : Integrable (fun v : ℝ => v ^ (-a - 1) * Real.exp (-b / v)) (volume.restrict (Ioi (0 : ℝ))) := by
-    apply Integrable.of_integral_ne_zero
-    rw [lem_IGint ha hb]; exact hpos.ne'
-  rw [← ofReal_integral_eq_lintegral_ofReal hint, lem_IGint ha hb]
-  filter_upwards [ae_restrict_mem measurableSet_Ioi] with v hv
-  have hv0 : 0 < v := hv
-  positivity
 
 theorem igDens_integral {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
     ∫ v in Set.Ioi (0 : ℝ), igDens a b v = 1 := by

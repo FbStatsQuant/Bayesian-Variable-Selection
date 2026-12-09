@@ -19,6 +19,13 @@
 # usable, 5 no memory headroom (gave up waiting), 6 paced down (rerun later), 7 killed by the memory watchdog.
 set -uo pipefail
 
+# HQ order 2026-12-08: Owls is disabled for SMC Lean (a board hold on Owls kills every lake/lean process). The
+# wrapper refuses to start unless HQ re-enables Owls and the caller sets SMC_OWLS_ENABLED=1.
+if [[ "${SMC_OWLS_ENABLED:-0}" != 1 ]]; then
+  echo "owls_build: Owls disabled for SMC (HQ order); not starting. Set SMC_OWLS_ENABLED=1 only after HQ lifts it."
+  exit 8
+fi
+
 OWLS_LEAN="${OWLS_LEAN:-$HOME/Bayesian-Variable-Selection/_local/lean}"   # SMC Lean area on Owls
 OWLS_CPUSET="70-79"          # fixed; do not change per run (10 CPUs total for SMC Lean on Owls)
 OWLS_LOCK="$HOME/Bayesian-Variable-Selection/_local/lean/owls_build.lock"  # fixed: one queue for every team

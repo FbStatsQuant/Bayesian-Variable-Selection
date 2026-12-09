@@ -330,13 +330,6 @@ lemma GammaMgf.integrable {Ω : Type*} [MeasurableSpace Ω] {X : Ω → ℝ} {μ
   unfold mgf at h'
   rw [h']; exact this.ne'
 
-/-- If `X` has law `Gamma(ν, 1)` under `μ` then `X` has the `Gamma(ν,1)` mgf. -/
-lemma GammaMgf.of_map {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {X : Ω → ℝ} {ν : ℝ} (hν : 0 < ν)
-    (hX : AEMeasurable X μ) (h : μ.map X = gammaMeasure ν 1) : GammaMgf X μ ν := by
-  intro u hu
-  rw [← mgf_id_map hX, h]
-  exact mgf_gammaMeasure hν hu
-
 lemma gamma_mgf_bound_right {ν u : ℝ} (hu0 : 0 < u) (hu : u < 1) (hν : 0 < ν) :
     (1 - u) ^ (-ν) ≤ Real.exp (u * ν + ν * u ^ 2 / (2 * (1 - u))) := by
   have hpos : 0 < 1 - u := by linarith

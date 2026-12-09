@@ -30,3 +30,17 @@ Task lead: Opus 5.5 (Claude Personal, high). Manager rulings and HQ approvals ar
 | T2-8 | 2026-12-07 | W6 (Frame/Chi/GoodDefs, 0 sorry, 1ef1e092): C.1(a) `chi_upper` by one Chernoff bound at u = 1/3 (covers r = 0, no exact rank; 2d+3x via log 3 ≤ 4/3); C.1(b) `chi_trunc` via `lintegral_exp_le_proj` (B = P, 1 − l = d/τ); `projDiff_trace` via trace = finrank of an idempotent's range ⊆ range((I − P_S)A_{T∖S}). W1 (Super/SuperExp, 0 sorry, 05ff60a1): C.5 split into `fd_coef`/`fd_det_part`/`fd_score_part`/`fd_tdiff` (heartbeats). Skeleton header `upsN_ge_one` (assumed only `NCond`) was FALSE (A very negative ⇒ C_A < 0 ⇒ υ_n < 1); unused; removed by the lead; `fd_upsN_ge_one` (with `1 ≤ A`, = `FDHyp.hA`) is used. Internal lemma only; no signed item touched. Provider switch (owner via HQ): W1/W6/W9 settled on CP; remaining Part C relaunched on CT: W10 (Under, UnderMass), W11 (Assembly, Main). | Internal only. | lead |
 | T2-9 | 2026-12-07 | W9 (SizeDen/SizeScale/SizeTail, 0 sorry, 98a9fbce): (C.4) window by elementary bounds on F (`log v ≤ v − 1`): F ≥ −1 on [1, 1+n^{−1/2}], F ≥ −2 on [1−n^{−1/2}, 1] (THM2's F ≥ −3 kept); M′ = M/(Nφ₀²) ≤ M/(2φ₀²); R2 thresholds t = N/100 for ‖e_c‖², x₀ = N/(256(M+1)) for μᵀε, then e^{−x} ≤ 1/x, N ≥ n/2; `prior_tail_gen` (copy of `LX.prior_tail_le` without `Setting`); on SG s_y² ≥ 1/2 so `D1.const_y_null` not needed, off SG π ≤ 1. Headers unchanged. | Existence constants only. | lead |
 | T2-10 | 2026-12-07 | Part C complete in source (CT workers). W10 (Under/UnderMass, 440d884e): `Under` imports `Super` (shared `fd_*`); C.8(a) by the Rayleigh bound (`GapSupp`) on S₀ ∪ J′(S) applied to ϑ − ext₀(γ), no interlacing (R3); C.8(b) via ‖a+b‖² ≥ ‖a‖²/2 − ‖b‖² ≥ ‖a‖²/4; C.9 fibres of S ↦ S∖S₀ with ≤ 2^{s₀} models (paper 2^{s₀}−1; bound still holds). W11 (Assembly/Main + new `Threshold.lean`, 27598eb2, a7ecdb8c): NCond fields eventually via (log n)^k/(n−1) → 0; E Υ_n via q_n ≤ ½; log tail via log n ≤ j n^{1/j} (constant j₀^{j₀/2}); Z^(i) under BM(c) takes one underTerm; final C = |C_T| + 5 + KH(s₀,0) resp. KH(1,e). Headers unchanged. | Existence constants only. | lead |
+
+## SHORT (Thm 1 / Thm 2 proof shortening, 2026-12-08/09; lead Opus 5.5 on CT)
+- **Same proof, cleanup only** for both theorems: dead code, import pruning, file splits (T2 handoff item 17, HQ-approved
+  as a Lean-internal refactor), duplicate merges. No statement, witness, onset or interface of a main changed
+  (`statement_guard.sh` PASS on every merged tip). Evidence: `Lean/tasks/SHORT/cleanup/`, `LEDGER.md`.
+- **Step 3 (T1 core): option (ii)** — keep Lean's [P1] window denominator, documented in `tasks/SHORT/STEP3_NOTE.md`
+  (HQ 2026-12-08). Option (i) is an optional follow-up.
+- **O1a (Thm 1): transfer lemma removed**, E₂ does its work (HQ + owner approval conditional on a tactic-level gate;
+  O1b not approved). Gate passed: NOTS job 3164335 on e65714b7 (first build, zero fixes). Both short branches carry it
+  (one tree for the six mains). Interface: PAPER_DELTA SH-O1a.
+- **LN-6 (Z^(i)/Z^(iv) merge) reverted** after it failed to build (job 3157713); **LN-14 (explicit c'_IG) denied**
+  by HQ (same-proof rule); **`B1a_one_le` kept** (paper B.1(iii)).
+- **Compute:** desktop builds suspended by HQ (standing rule), Owls off; all builds on NOTS, final checks with
+  `Lean/scripts/nots/short_stage_job.sh` (cold build staged to node-local /tmp).

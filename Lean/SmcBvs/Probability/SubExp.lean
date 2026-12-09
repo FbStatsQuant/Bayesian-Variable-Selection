@@ -14,7 +14,7 @@ probability statement is an inequality for the (outer) measure of a set `{ω | �
 Contents (sources `Theory_work/Wave3/W3-DIST/work/E_bridges/B1.md`, `B2core.md`).
 * `chernoff_ge`, `pi_lintegral_exp_sum`, `pi_chernoff_ge/le`: Chernoff for i.i.d. sums.
 * `SubG.tail_abs` = B1.0 (i); `SubG.lintegral_pow_le` = B1.0 (ii); `SubG.lintegral_sq_le` = B1.0 (iii).
-* `lintegral_exp_sq_le` (series step) / `lintegral_exp_neg_sq_le`; `B1_1_upper/lower(_centered)` = B1.1
+* `lintegral_exp_sq_le` (series step) / `lintegral_exp_neg_sq_le`; `B1_1_upper/lower` = B1.1
   (`one_le_of_subG_sq` is its claim `K ≥ 1`).
 * `B1_lower_tail`, `B1_upper_tail`, `B1_mean_tail` = the three tail bounds in the proof of B1(a).
 * `B2_shifted_moments` = B2core (4),(5); `B2_lower_tail`, `B2_upper_tail` = B2core Step 2 tails.
@@ -593,7 +593,7 @@ lemma subG_moment_hyp {Z : Ω → ℝ} {K : ℝ} (hZ : SubG Z μ (K ^ 2)) (hZm :
   congr 1; ring
 
 /-- **B1.1 upper side** (`B1.md` Lemma B1.1): `E exp(λ Z²) ≤ exp(λ + 16 λ² K⁴)` for `0 ≤ λ ≤ 1/(4K²)`;
-equivalently `E exp(λ(Z²-1)) ≤ exp(16 λ² K⁴)` (see `B1_1_upper_centered`). -/
+equivalently `E exp(λ(Z²-1)) ≤ exp(16 λ² K⁴)`. -/
 theorem B1_1_upper {Z : Ω → ℝ} {K : ℝ} (hK : 0 < K) (hZ : SubG Z μ (K ^ 2)) (hZm : Measurable Z)
     (h2 : ∫ ω, Z ω ^ 2 ∂μ = 1) {l : ℝ} (hl : 0 ≤ l) (hlK : l ≤ 1 / (4 * K ^ 2)) :
     ∫⁻ ω, ENNReal.ofReal (Real.exp (l * Z ω ^ 2)) ∂μ ≤
@@ -624,35 +624,6 @@ theorem B1_1_lower {Z : Ω → ℝ} {K : ℝ} (hK : 0 < K) (hZ : SubG Z μ (K ^ 
     (by positivity) h4 hs
   refine this.trans (le_of_eq ?_)
   congr 2; ring
-
-/-- **B1.1 upper side, centred form**: `E exp(λ(Z²-1)) ≤ exp(16 λ² K⁴)` for `0 ≤ λ ≤ 1/(4K²)`. -/
-theorem B1_1_upper_centered {Z : Ω → ℝ} {K : ℝ} (hK : 0 < K) (hZ : SubG Z μ (K ^ 2))
-    (hZm : Measurable Z) (h2 : ∫ ω, Z ω ^ 2 ∂μ = 1) {l : ℝ} (hl : 0 ≤ l)
-    (hlK : l ≤ 1 / (4 * K ^ 2)) :
-    ∫⁻ ω, ENNReal.ofReal (Real.exp (l * (Z ω ^ 2 - 1))) ∂μ ≤
-      ENNReal.ofReal (Real.exp (16 * K ^ 4 * l ^ 2)) := by
-  have hpt : ∀ ω, ENNReal.ofReal (Real.exp (l * (Z ω ^ 2 - 1))) =
-      ENNReal.ofReal (Real.exp (l * Z ω ^ 2)) * ENNReal.ofReal (Real.exp (-l)) := by
-    intro ω
-    rw [← ENNReal.ofReal_mul (Real.exp_pos _).le, ← Real.exp_add]; congr 2; ring
-  simp_rw [hpt]
-  rw [lintegral_mul_const' _ _ ENNReal.ofReal_ne_top]
-  refine (mul_le_mul' (B1_1_upper hK hZ hZm h2 hl hlK) le_rfl).trans (le_of_eq ?_)
-  rw [← ENNReal.ofReal_mul (Real.exp_pos _).le, ← Real.exp_add]; congr 2; ring
-
-/-- **B1.1 lower side, centred form**: `E exp(-μ(Z²-1)) ≤ exp(8 μ² K⁴)` for `μ ≥ 0`. -/
-theorem B1_1_lower_centered {Z : Ω → ℝ} {K : ℝ} (hK : 0 < K) (hZ : SubG Z μ (K ^ 2))
-    (hZm : Measurable Z) (h2 : ∫ ω, Z ω ^ 2 ∂μ = 1) {s : ℝ} (hs : 0 ≤ s) :
-    ∫⁻ ω, ENNReal.ofReal (Real.exp (-s * (Z ω ^ 2 - 1))) ∂μ ≤
-      ENNReal.ofReal (Real.exp (8 * K ^ 4 * s ^ 2)) := by
-  have hpt : ∀ ω, ENNReal.ofReal (Real.exp (-s * (Z ω ^ 2 - 1))) =
-      ENNReal.ofReal (Real.exp (-s * Z ω ^ 2)) * ENNReal.ofReal (Real.exp s) := by
-    intro ω
-    rw [← ENNReal.ofReal_mul (Real.exp_pos _).le, ← Real.exp_add]; congr 2; ring
-  simp_rw [hpt]
-  rw [lintegral_mul_const' _ _ ENNReal.ofReal_ne_top]
-  refine (mul_le_mul' (B1_1_lower hK hZ hZm h2 hs) le_rfl).trans (le_of_eq ?_)
-  rw [← ENNReal.ofReal_mul (Real.exp_pos _).le, ← Real.exp_add]; congr 2; ring
 
 end B1Lemmas
 

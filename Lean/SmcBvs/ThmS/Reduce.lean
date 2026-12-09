@@ -9,7 +9,7 @@ the same `S₀`, the same standardised effects `b_j`, hence the same `J_n`, the 
 `n_{C_q+1}` (A4, A5 and A7′ are statements about `Pₓ`, which is unchanged). `SelAssumptions` transfers with the same
 constants (`selAssumptions_red`). The data map `D ↦ scaleY α σ D` (`ỹ = (y − α)/σ`) carries the data law to the reduced
 data law (`iidLaw_affine`), keeps exceptional data sets and every posterior probability (`postProb_affineY`); so
-failure probabilities (`prob_le_red`) and outer expectations (`outerExpLE_of_red`) transfer.
+failure probabilities and outer expectations (`outerExpLE_of_red`) transfer.
 -/
 
 noncomputable section
@@ -39,9 +39,6 @@ lemma red_S0 (tr : TruthSeq) {n : ℕ} (hσ : 0 < tr.σ n) : (red tr).S0 n = tr.
 lemma red_beff (tr : TruthSeq) {n : ℕ} (hσ : 0 < tr.σ n) (j : Fin (tr.p n)) :
     (red tr).beff n j = tr.beff n j :=
   beff_affine tr tr.α tr.σ n hσ j
-
-lemma red_nWindow (tr : TruthSeq) (s : ℕ) (A L cψ : ℝ) :
-    nWindow (red tr) s A L cψ = nWindow tr s A L cψ := rfl
 
 lemma mem_Jsel {tr : TruthSeq} {φ Cβ : ℝ} {n : ℕ} {j : Fin (tr.p n)} :
     j ∈ Jsel tr φ Cβ n ↔ j ∈ tr.S0 n ∧ Cβ * tNp n (tr.p n) ≤ φ * tr.beff n j := by
@@ -127,18 +124,6 @@ lemma postModel_scaleY (hn : n ≠ 0) {c : ℝ} (hc : 0 < c) (a : ℝ) (D : Data
     postModel (scaleY a c D) S = postModel D S :=
   postProb_scaleY hn hc a D _
 
-lemma pip_scaleY (hn : n ≠ 0) {c : ℝ} (hc : 0 < c) (a : ℝ) (D : Data n p) (j : Fin p) :
-    pip (scaleY a c D) j = pip D j :=
-  postProb_scaleY hn hc a D _
-
-lemma mpm_scaleY (hn : n ≠ 0) {c : ℝ} (hc : 0 < c) (a : ℝ) (D : Data n p) :
-    mpm (scaleY a c D) = mpm D := by
-  classical
-  unfold mpm
-  ext j
-  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-  rw [pip_scaleY hn hc]
-
 lemma lossExact_red (tr : TruthSeq) {n : ℕ} (hn : n ≠ 0) (hσ : 0 < tr.σ n) (D : Data n (tr.p n)) :
     lossExact (red tr) n (scaleY (tr.α n) (tr.σ n) D) = lossExact tr n D := by
   have hE := exceptional_scaleY hσ (tr.α n) D
@@ -157,16 +142,6 @@ lemma measurable_scaleY (a c : ℝ) : Measurable (scaleY (n := n) (p := p) a c) 
 lemma iidLaw_red_eq (tr : TruthSeq) {n : ℕ} (hσ : 0 < tr.σ n) :
     (tr.iidLaw n).map (scaleY (tr.α n) (tr.σ n)) = (red tr).iidLaw n :=
   iidLaw_affine tr tr.α tr.σ n hσ
-
-/-- **Probabilities transfer** (outer measure): if every data set of `E` is mapped into `E'`, then
-`P*(E) ≤ P̃*(E')`. -/
-theorem prob_le_red {tr : TruthSeq} {P : ∀ n, Measure (Data n (tr.p n))} (hGL : GaussianLinearModel tr P)
-    (n : ℕ) (E : Set (Data n (tr.p n))) (E' : Set (Data n ((red tr).p n)))
-    (hE : ∀ D ∈ E, scaleY (tr.α n) (tr.σ n) D ∈ E') :
-    P n E ≤ (red tr).iidLaw n E' := by
-  rw [hGL.law n, ← iidLaw_red_eq tr (hGL.σ_pos n)]
-  calc tr.iidLaw n E ≤ tr.iidLaw n (scaleY (tr.α n) (tr.σ n) ⁻¹' E') := measure_mono hE
-    _ ≤ _ := Measure.le_map_apply (measurable_scaleY _ _).aemeasurable _
 
 /-- **Outer expectations transfer**: a measurable majorant for the reduced loss pulls back. -/
 theorem outerExpLE_of_red {tr : TruthSeq} {P : ∀ n, Measure (Data n (tr.p n))}

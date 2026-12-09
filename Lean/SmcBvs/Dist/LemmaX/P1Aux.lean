@@ -1,4 +1,5 @@
-import SmcBvs.Dist.LemmaX.CondLaw
+import SmcBvs.Dist.LemmaX.NoiseAux2
+import SmcBvs.Prior.Lemmas
 
 /-!
 # Lemma X, helpers for `P1`: scaling `(2b₀ + Q_S)` versus `(2 b₀ s_y² + Q^c_S)`.

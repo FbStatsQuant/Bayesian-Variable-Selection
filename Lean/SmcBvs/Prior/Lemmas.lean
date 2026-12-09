@@ -166,11 +166,6 @@ theorem lem_prior_a_WK {p : ℕ} (n : ℕ) (hp : 1 ≤ p) : wPrior p 0 = 1 / 2 �
     · intro k hk; simp only [mem_range] at hk ⊢; have := capK_le n p; omega
     · intro k _ _; exact qPrior_nonneg p k
 
-/-- `lem:prior`(b): `w(k+1)/w(k) = (k+1)/(2p-k-1)` for `0 ≤ k ≤ p-1`, written without division. -/
-theorem lem_prior_b {p k : ℕ} (hp : 1 ≤ p) (hk : k ≤ p - 1) :
-    wPrior p (k + 1) * (2 * (p : ℝ) - k - 1) = wPrior p k * ((k : ℝ) + 1) := by
-  exact wPrior_succ_mul (by omega)
-
 /-- The line in the proof of `lem:prior`(c) used by `X.md` §4: `∑_{k > m} q_k ≤ 2^{-m}` for every `m ≥ 0`. -/
 theorem lem_prior_c_tail {p : ℕ} (hp : 1 ≤ p) (m : ℕ) :
     ∑ k ∈ (range (p + 1)).filter (fun k => m < k), qPrior p k ≤ (2 : ℝ)⁻¹ ^ m := by
@@ -187,26 +182,6 @@ theorem lem_prior_c_tail {p : ℕ} (hp : 1 ≤ p) (m : ℕ) :
               · intro k hk; simp only [mem_filter, mem_range, mem_Ico] at hk ⊢; omega
               · intro k _ _; positivity
     _ ≤ (2 : ℝ)⁻¹ ^ m := geo_Ico m p
-
-/-- `lem:prior`(c): `ϖ({S ∈ Ω : |S| > m}) ≤ 2^{1-m}` for every integer `m ≥ 0` (for `m < 0` the bound exceeds 1).
-The mass of the models of size `k` in `Ω` is `C(p,k) ϖ(k)`. -/
-theorem lem_prior_c {p : ℕ} (n : ℕ) (hp : 1 ≤ p) (m : ℕ) :
-    ∑ k ∈ (range (capK n p + 1)).filter (fun k => m < k), (Nat.choose p k : ℝ) * varpi n p k
-      ≤ 2 * (2 : ℝ)⁻¹ ^ m := by
-  obtain ⟨-, hW1, -⟩ := lem_prior_a_WK (p := p) n hp
-  have hWpos : 0 < WK n p := by linarith
-  have h1 : ∀ k, (Nat.choose p k : ℝ) * varpi n p k = qPrior p k / WK n p := by
-    intro k; rw [varpi_eq]; unfold qPrior; ring
-  simp_rw [h1]
-  rw [← sum_div, div_le_iff₀ hWpos]
-  have h2 : ∑ k ∈ (range (capK n p + 1)).filter (fun k => m < k), qPrior p k
-      ≤ ∑ k ∈ (range (p + 1)).filter (fun k => m < k), qPrior p k := by
-    apply sum_le_sum_of_subset_of_nonneg
-    · intro k hk; simp only [mem_filter, mem_range] at hk ⊢; have := capK_le n p; omega
-    · intro k _ _; exact qPrior_nonneg p k
-  have h3 := lem_prior_c_tail hp m
-  have h4 : 0 ≤ (2 : ℝ)⁻¹ ^ m := by positivity
-  nlinarith
 
 /-- Lower bound on the size weight: `w(s₀) ≥ ½ (2p)^{-s₀}` for `s₀ ≤ 2p-1`. -/
 theorem wPrior_ge {p s0 : ℕ} (hp : 1 ≤ p) (hs : s0 ≤ 2 * p - 1) :
