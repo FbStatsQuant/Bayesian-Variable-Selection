@@ -6,19 +6,19 @@ Statements, assumptions and constants are frozen and unchanged. Signed proof: `T
 ## 1. Result in five lines
 
 1. **The older duplicate proof of the selection result is removed from §A.1** (commit `062cc396` on `dept/theory-a1-short`): about 14 pages. §A.1 goes from 56 to 29.5 pages (with T1's removal of the misspecification branch).
-2. **The proof of Theorem 2 and Corollary 1 is the same proof, 7% shorter in lines and 2% shorter in pages** (commit `ab7a4a37`). Markdown: 631 → 586 lines. Tex: 820 → 763 lines. Pages: 15.35 → 15.0.
+2. **The proof of Theorem 2 and Corollary 1 is the same proof, 7% shorter in lines and 2% shorter in pages** (commit `ab7a4a37`; typesetting fixes from the port check in `a601de04`). Markdown: 631 → 586 lines. Tex: 820 → 763 lines. Pages: 15.35 → 15.0.
 3. **Its tools now stand once, as Section A.1.9** (`A0t_tools.tex`, 4.5 pages), so §A.3 itself is 10.5 pages. The tool merge with Theorem 1's copies (decision D5) is **pending**: T1 makes that commit. Until then the §A.1 twins are still printed and the notation seam is open.
 4. **No event, probability bound, threshold or constant differs from the signed proof.** Two non-author Fables: PASS. Astra: sound with fixes, all applied.
 5. **The CP-A target for §A.3 (about 495 lines, 11.7 pages before the tool move) was missed.** HQ was told at 23:25 CST and ruled "the faithful text". Reasons in §4.
 
-The whole paper builds at **208 pages** on `dept/theory-a1-short` (243 before the campaign), with 0 undefined references, 0 multiply defined labels and 0 LaTeX errors.
+The whole paper builds at **208 pages** on `dept/theory-a1-short` (at `a601de04`) (243 before the campaign), with 0 undefined references, 0 multiply defined labels and 0 LaTeX errors.
 
 ## 2. Where everything is
 
 | item | location |
 |---|---|
 | shortened proof, working text (frozen v1.1, commit 98db3b49) | `THM2_SHORT.md` (§4 is the proof) |
-| shortened proof, paper | `Manuscript/jrssb_draft/appendix/A2_thm2.tex` and `A0t_tools.tex` on `dept/theory-a1-short` at `ab7a4a37` (merged into `dept/theory-t2-short`) |
+| shortened proof, paper | `Manuscript/jrssb_draft/appendix/A2_thm2.tex` and `A0t_tools.tex` on `dept/theory-a1-short` at `a601de04` (merged into `dept/theory-t2-short`) |
 | tex units and the script that assembles the two files | `tex/` (`assemble.sh`) |
 | old ↔ new correspondence, 113 rows | `CORRESPONDENCE.md` |
 | removed / merged lemma list, with users | `REMOVED_MERGED.md`; edit list of the §A.1 cut: `A1_EDIT_LIST.md`; integration: `a1cut/INTEGRATION_REPORT.md` |
@@ -79,7 +79,7 @@ Not done, by HQ's rulings: every numerical value is kept ($c_1=1/576$, $c_2=10^{
 | correspondence table | its author by script (every "kept verbatim" row word for word; all 147 Lean name and line pairs) | consistent; **not yet read by a Fable**; HQ and Astra check it at CP-B |
 | §A.1 cut | full build; grep for every removed label | 0 undefined references; no reader of a removed label is left |
 | tex port against v1.1 | lead, by script: every formula, in order | **identical** (apart from two typesetting changes and the pointer sentences of the tool move) |
-| tex port, prose and cross-references | F6, a fresh Fable | **running**; report in `check/PORT_CHECK.md`; I forward the verdict when it lands |
+| tex port, prose and cross-references | F6, a fresh Fable | **PASS WITH FIXES** (`check/PORT_CHECK.md`): no sentence missing or changed in meaning, every cross-reference and item letter right, all lemma hypotheses identical; 7 minor findings, none of content; the 5 that asked for an edit are applied in `a601de04` |
 
 Not done: the Neon controller pass (dropped for time; the checks above cover its list).
 
@@ -105,9 +105,9 @@ Not done: the Neon controller pass (dropped for time; the checks above cover its
 
 ## 9. Owner options and LATER
 
-- **Route changes (not carried out):** RC-1 to RC-11 and ST-1 in `CP_A.md` §6, with line savings. The two developed in `PRIORITY2_DOSSIER.md`: P1, Part C by the §A.1-style core, about −33 lines (−0.8 page), with about a third of the Lean fixed-design module rewritten; P2, one concentration statement shared with Cor 2G, about −8 lines for Theorem 2 alone. The team's recommendation stands: neither is clearly worth it.
+- **Route changes (not carried out):** RC-1 to RC-11 and ST-1 in `CP_A.md` §6, with line savings. **ST-1 ($C_{m sel}=2\sqrt{c_0}$) is parked by the owner (12-09):** recorded in `LATER.md` with its one-display argument; adopted only if Theorem 2 is reopened for another reason. The two developed in `PRIORITY2_DOSSIER.md`: P1, Part C by the §A.1-style core, about −33 lines (−0.8 page), with about a third of the Lean fixed-design module rewritten; P2, one concentration statement shared with Cor 2G, about −8 lines for Theorem 2 alone. The team's recommendation stands: neither is clearly worth it.
 - **Outside our scope:** `LATER.md` (Theorem 3, Cor 2G, Cor 3, Theorems 4 and 5, and notes for the Writing Dept).
 
 ## 10. Open
 
-1. D5 (T1). 2. F6's verdict on the tex port. 3. The anchor `def:B-msharp` (T1's port). 4. A Fable read of the correspondence table, if HQ wants one beyond its own check.
+1. D5 (T1). 2. The anchor `def:B-msharp` (T1's port). 3. A Fable read of the correspondence table, if HQ wants one beyond its own check.
