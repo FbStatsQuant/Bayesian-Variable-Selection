@@ -1,15 +1,16 @@
 # Theorem 4 `sorry` Ledger (`Lean/tasks/THM4/SORRY_LIST.md`)
 
-Updated: 2026-12-09 14:02 CT (branch `lean/thm4`)
+Updated: 2026-12-09 14:13 CT (branch `lean/thm4`)
 
 ## Summary
-- **Sorry-free files (0 `sorry`, 0 `admit`, 0 `native_decide`, 0 `axiom`; 3,544 LOC across 5 cores):**
+- **Sorry-free files (0 `sorry`, 0 `admit`, 0 `native_decide`, 0 `axiom`; 3,880 LOC across 6 modules):**
   - `Lean/SmcBvs/Thm4/Statement.lean` (`desktop_build-20261209-134109.log`: `Built SmcBvs.Thm4.Statement`, exit 0, 0 errors, 0 warnings)
   - `Lean/SmcBvs/Thm4/AnalyticHelpers.lean` (`df86f2c5`, 614 LOC)
   - `Lean/SmcBvs/Thm4/AbstractCltCore.lean` (`2051ec5b`, 1,242 LOC)
   - `Lean/SmcBvs/Thm4/RandomCalibCore.lean` (`2be7852e`, 256 LOC)
   - `Lean/SmcBvs/Thm4/PosteriorOrderCore.lean` (`4384daa9`, 369 LOC)
   - `Lean/SmcBvs/Thm4/WorstCaseCore.lean` (`224fa08c`, 1,063 LOC)
+  - `Lean/SmcBvs/Thm4/Positive.lean` (`02dc650c`, 336 LOC, 68 theorems)
 - **Remaining `sorry`s: 9** (strictly the 9 main theorem stubs in `Lean/SmcBvs/Thm4/Proof.lean`; `desktop_build-20261209-134109.log`: exit 0, 0 errors).
 
 | # | Main declaration (`SmcBvs.Thm4.Proof`) | Line | Paper reference | Status |

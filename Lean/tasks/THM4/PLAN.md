@@ -63,7 +63,7 @@ Total estimated in-house code: **~4,000–4,500 LOC** (Option A) across the modu
 | 2B | `Thm4/RandomCalibCore.lean` | Standalone §A.7.12 disintegration & conditional law kernel, Part 5(a)–(c) fixed/random Borel–Cantelli, §A.7.13 guarded delivery | Integrated (`2be7852e`, 256 LOC) |
 | 2B | `Thm4/PosteriorOrderCore.lean` | Standalone §A.7.2 Lemma P bridge (`SmcBvs.Posterior.ClosedForm`) + `lexLT`/`modelGt` strict total order & `IsSuccMax` | Integrated (`4384daa9`, 369 LOC) |
 | 2B | `Thm4/ListCatCore.lean` | Standalone `List`-based `catIndex`/`catDraw`/`seqMap`/`drawOrder` uniform `1/m!` bijection law & joint Borel measurability | Wave 2B (Astra 2H) |
-| 3A | `Thm4/Positive.lean` | §A.7.2 `Lemma P`, `hpmPost`, `Gbar`/`muT`/`GridSpace` bridge to `Statement.lean` | Wave 3A (Astra 3A) |
+| 3A | `Thm4/Positive.lean` | §A.7.2 `Lemma P`, `hpmPost`, `Gbar`/`muT`/`GridSpace` bridge to `Statement.lean` | Integrated (`02dc650c`, 336 LOC, 68 theorems) |
 | 3A | `Thm4/NormalBridge.lean` | Option A `normalLaw = multivariateGaussian`, `A6:lemGauss`, `sigmaMat = AbstractCLT.sigma`, pooled CLT bridge | Wave 3A (Astra 3B) |
 | 3A | `Thm4/RandomGuardBridge.lean` | Complete `thm_smc_guarded`, `Part 5(a)–(c)`, `thm_smc_random_calib_fixedN`, and `thm_smc_random_calib_asymp` reductions | Wave 3A (Astra 3C) |
 | 2 | `Thm4/StreamMachine.lean` | §A.7.1 `(M1)–(M3)`, §A.7.4 `Lemma 1(c)`, §A.7.12 `Lemma 12` measurability | Planned |
