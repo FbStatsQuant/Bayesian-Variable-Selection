@@ -16,6 +16,10 @@ merge, from our edit lists. The Lean code is written by the Lean Dept from our h
   applied to each $\mathcal U_j$, and once to all underfits under BM). C.2 keeps its own scale event. The inlined C.7(b)
   keeps the signed order Fit, Signal, Noise, Conclusion. The size restriction in (G4) stays. A.5(d) carries the bound
   $s_0+m^\sharp_n\le C_m\log n$ once, for B.5(iv) and Part C. C.2's contrast density is taken from the A.1/A.2 integral.
+- **Cor 2G's request 4, accepted (2026-12-08):** Lemmas C.5 and C.8 are NOT inlined; C.7 keeps (a), (b); C.9 stays a
+  lemma. C.4(c), C.4(d), C.5, C.7(b), C.8(b), C.9 state their inputs as explicit deterministic hypotheses (same
+  proofs), then one paragraph says the hypotheses hold on the good event in the class. This supersedes the inlining
+  rows of CP_A 4.3 for C.5, C.7(b), C.8.
 - Waiting on HQ: D6 (Laurent–Massart citation for C.1(a)): write C.1(a) in BOTH forms, the signed proof in the text
   and the cited form in a marked box.
 
