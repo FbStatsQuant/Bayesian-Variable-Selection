@@ -107,3 +107,5 @@ Sources re-checked at 23:47 CST: md5 unchanged, so no re-application was needed.
 7. **Lemma B-hell** (in `T1_scale_hell.tex`, not mine) is stated with $\sigma^2$ of $f_{S,\vartheta,\sigma^2}$; under the
    dictionary it becomes $f_{S,\theta,v}$ and $(v/\sigma_\dagger^2-1)^2$, which matches the $(v-1)^2$ now used in the
    contraction and alt_E2. Whoever transliterates `T1_scale_hell.tex` must apply C4 there in the same way.
+8. **`tex/WRITER_RULES.md` rule 7** asks for $r$ (retained) and $k$ (population). Per the brief and `T1_thm1.tex` the
+   target is $s_0^{\rm ret}$ and $s_0$; so $r\to s_0^{\rm ret}$ and no $k$ appears (SYMBOLS_FINAL §4.4).
