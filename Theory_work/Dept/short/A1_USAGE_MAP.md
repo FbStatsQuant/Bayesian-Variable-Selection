@@ -1777,3 +1777,137 @@ By design, each proposition of A0d is followed by its own "Proof of Proposition 
 - **Named events.** $\mathcal E_0,\mathcal E_1,\mathcal E_2,\mathcal E^+_{\rm des}$ are defined in A0d:75-95 and `lem:B-des`; $\mathcal P_n$ (proof domain) in A0b:165-171; $\mathcal B_0$ in `rem:B-F2-event`; $m^\sharp_n$ in `def:B-msharp`. A2_thm2.tex and the main text use the same symbols with their own definitions (A2:231-262, 04:49-57), so symbol use is not counted as a citation.
 - **Untitled blocks** were not followed for dependencies; most are commentary after an item, but A0d:67-73 ("Two further objects of a fixed design …") defines objects used with `def:B-fd`, and A0a:84-87 states how $n_0(M)$ is read in Prop A.1.
 
+## 12. Cross-check against Team T1's ledger
+
+Ledger: `Theory_work/Dept/short/t1/audit/U_usage.tsv` and `U_usage_ledger.md` on `origin/dept/theory-t1-short`, last changed in `3f8ce6df` (Team T1, agent U). Compared row by row with this map, by label for labelled items and by largest line overlap for prose units. Class names: the ledger's T1-only → T1-ONLY, T1+later → LATER-ALSO, later-only → LATER-ONLY, DEAD-CHAIN / UNREF / ROADMAP-ONLY → UNUSED. The two were built independently.
+
+**Where they agree.**
+- Direct `\ref` users: for every A0 label, the per-group occurrence counts (A1, A2, A3, A4, A5, A6, A7, main + B files) are equal in both: 0 disagreements.
+- Both find that Thm 2 (`A2_thm2.tex`) cites no §A.1 label, so there is no T2-ONLY or JOINT material; that A6 and A7 cite nothing; that A3 cites only `lem:B-post`.
+- Class: the two maps agree on 38 of 53 labelled items (equations and sections excluded; "Proof of" blocks are merged into their proposition in the ledger).
+
+**Reason codes.** MAP-POSITIONAL = this map's rule "an item depends on the setting text above it in its subsection" decides it. MAP-SECTION-REF = this map follows "Section~\ref{…}" into the section's titled paragraphs; the ledger drops all section refs. LEDGER-FOLLOWS-PARAGRAPH = the ledger follows refs from a titled setting paragraph of A0a-A0e (here the paragraph that holds `eq:B-csel`, A0d:160-177) to lemmas and propositions, which this map records as `mention` and does not follow. LEDGER-PROSE = the ledger classes prose units only by the labels they contain. EXTENT = the units are cut differently. Neither rule is "right": they are the judged edges §6 lists.
+
+### 12.1 Class disagreements, labelled items (15)
+
+| label | printed | map (RAW) | ledger (consumers) | reason |
+|---|---|---|---|---|
+| `thm:th-select` | Proposition A.2 | UNUSED (LATER-ALSO) | later-only (A4) | LEDGER-FOLLOWS-PARAGRAPH: ledger: A0d:176 in the paragraph of `eq:B-csel` (reached from `lem:B-floor`, Cor 2G) cites `thm:th-select`. Map: that ref is a `mention`, and refs to Props A.1-A.5 from outside their proofs are `backref` → UNUSED (RAW: LATER-ALSO). |
+| `tab:B-not-1` | Table 9 | LATER-ALSO (LATER-ALSO) | UNREF (-) | MAP-SECTION-REF: map: refs to "Section~\ref{sec:B-notation}" (e.g. A0f:49) reach the "Notation." paragraph, which cites the tables (A0b:5, range Tables 9–12). Ledger drops all 208 section-label refs (NAV) and puts the tables inside its prose unit A0b:5-143 → UNREF. |
+| `tab:B-not-2` | Table 10 | LATER-ALSO (LATER-ALSO) | UNREF (-) | MAP-SECTION-REF: map: refs to "Section~\ref{sec:B-notation}" (e.g. A0f:49) reach the "Notation." paragraph, which cites the tables (A0b:5, range Tables 9–12). Ledger drops all 208 section-label refs (NAV) and puts the tables inside its prose unit A0b:5-143 → UNREF. |
+| `tab:B-not-3` | Table 11 | LATER-ALSO (LATER-ALSO) | UNREF (-) | MAP-SECTION-REF: map: refs to "Section~\ref{sec:B-notation}" (e.g. A0f:49) reach the "Notation." paragraph, which cites the tables (A0b:5, range Tables 9–12). Ledger drops all 208 section-label refs (NAV) and puts the tables inside its prose unit A0b:5-143 → UNREF. |
+| `tab:B-not-4` | Table 12 | LATER-ALSO (LATER-ALSO) | UNREF (-) | MAP-SECTION-REF: map: refs to "Section~\ref{sec:B-notation}" (e.g. A0f:49) reach the "Notation." paragraph, which cites the tables (A0b:5, range Tables 9–12). Ledger drops all 208 section-label refs (NAV) and puts the tables inside its prose unit A0b:5-143 → UNREF. |
+| `prop:B-fd` | Proposition A.16 | UNUSED (LATER-ALSO) | later-only (A4) | LEDGER-FOLLOWS-PARAGRAPH: ledger: via A0d:173 (same paragraph) and the proof of `thm:th-select` (A0g:103). Map: both edges sit behind the `mention`/`backref` rules → UNUSED. |
+| `rem:B-csel` | Remark A.22 | UNUSED (LATER-ALSO) | later-only (A4) | LEDGER-FOLLOWS-PARAGRAPH: ledger: cited at A0d:175 in the paragraph of `eq:B-csel`. Map: `mention` → UNUSED. |
+| `lem:B-unif` | Lemma A.23 | UNUSED (LATER-ALSO) | later-only (A4) | LEDGER-FOLLOWS-PARAGRAPH: ledger: cited by the proof of `thm:th-select` (A0g:76, 77, 91, 107), which its Cor 2G chain reaches. Map: that proof is unreached → UNUSED. |
+| `prop:B-D-explicit` | Proposition A.25 | T1-ONLY (LATER-ALSO) | DEAD-CHAIN (-) | EXTENT: map counts the "Setting of the next lemma" paragraph A0f:65-80 as part of `lem:B-D-exc`; it contains the forward pointer A0f:71 "Step~1 of the proof of Proposition~\ref{prop:B-D-explicit}". Ledger keeps A0f:65-80 as a separate prose unit (outside its closure), so nothing used cites `prop:B-D-explicit` → DEAD-CHAIN. |
+| `lem:B-pop` | Lemma A.28 | LATER-ALSO (LATER-ALSO) | later-only (A5) | MAP-POSITIONAL: same chain (`lem:B-F2` cites `lem:B-pop` at A0h:210) adds T1 to Cor 3's direct use (A5_cor3.tex:21, 32). Ledger: later-only (A5). |
+| `lem:B-F1` | Lemma A.29 | LATER-ALSO (LATER-ALSO) | DEAD-CHAIN (-) | MAP-POSITIONAL: map follows `lem:B-red` → A8 setting paragraph A0h:21-101 (positional rule) → `lem:B-F2` (cited at A0h:97) → `lem:B-F1` (A0h:195). Ledger has no positional edge; its only users are the Prop A.4 proofs (dead) → DEAD-CHAIN. |
+| `lem:B-F2` | Lemma A.30 | LATER-ALSO (LATER-ALSO) | DEAD-CHAIN (-) | MAP-POSITIONAL: as for `lem:B-F1`; the deciding sentence is A0h:97 ("By Lemma~\ref{lem:B-F2}(a), almost surely only finitely many $n$ …") inside the A8 setting paragraph above `lem:B-red`. |
+| `lem:B-aux-mix` | Lemma A.44 | T1-ONLY (LATER-ALSO) | T1+later (A1core,A4) | LEDGER-FOLLOWS-PARAGRAPH: same Cor 2G chain as `lem:B-aux-core` (then `lem:B-aux-core` → `lem:B-aux-mix`). |
+| `lem:B-aux-core` | Lemma A.45 | T1-ONLY (LATER-ALSO) | T1+later (A1core,A4) | LEDGER-FOLLOWS-PARAGRAPH: ledger reaches it from Cor 2G: `lem:B-floor` (A0e:202) → `eq:B-csel` → its paragraph "Fixed-design selection." A0d:160-177 → `thm:th-select` (A0d:176) → proof A0g → `prop:B-fd` (A0g:103) → `lem:B-aux-fd` → `lem:B-aux-core` (A0i:1004). The map does not follow refs to lemmas/propositions from titled paragraphs of A0a-A0e (rule `mention`), so Cor 2G stops at A0d:160-177 → T1-ONLY. |
+| `lem:B-aux-fd` | Lemma A.47 | UNUSED (LATER-ALSO) | later-only (A4) | LEDGER-FOLLOWS-PARAGRAPH: ledger: via `prop:B-fd`'s proof (A0i:1067). Map: unreached → UNUSED. |
+
+Net effect on the split: the ledger moves `lem:B-aux-core` and `lem:B-aux-mix` (≈4.8 pp) from T1-ONLY to "shared with Cor 2G", and puts the selection chain (`thm:th-select` + proof, `prop:B-fd`, `lem:B-unif`, `rem:B-csel`, `lem:B-aux-fd`; ≈9 pp) under Cor 2G instead of UNUSED. This map puts `lem:B-F1`, `lem:B-F2`, `lem:B-pop` and `prop:B-D-explicit` on the Thm 1 side, where the ledger has them dead or later-only. Each case turns on one sentence: A0d:173-176 (ledger) or A0h:97 and A0f:71 (map).
+
+### 12.2 Direct-user disagreements (0)
+
+None: every A0 label has the same number of `\ref`/`\eqref` occurrences from each consumer group in both.
+
+### 12.3 Prose units with different classes (30)
+
+| map unit | lines | map class (RAW) | ledger unit | ledger class | reason |
+|---|---|---|---|---|---|
+| `INTRO:app:prelim` | A0:19-45 | LATER-ONLY | — | — | not in the ledger (A0_preliminaries is outside its file set) |
+| `INTRO:sec:theory-setting` | A0a:7-31 | LATER-ALSO | U001 A0a:7-32 | DEAD-CHAIN | LEDGER-PROSE: ledger classes prose units only by `\ref`s to labels they contain (none here); it counts this unit as Thm 1 "background" (its §2), outside the classes. Map reaches it through section refs / the positional rule. |
+| `INTRO:sec:theory-selection` | A0a:89-99 | LATER-ALSO | U007 A0a:89-100 | UNREF | LEDGER-PROSE: ledger classes prose units only by `\ref`s to labels they contain; map reaches it through a section ref or the positional rule (setting text above an item that is reached). |
+| `U:A0a_setting:59-67` | A0a:59-67 | LATER-ALSO | U003 A0a:59-68 | UNREF | LEDGER-PROSE: ledger classes prose units only by `\ref`s to labels they contain (none here); it counts this unit as Thm 1 "background" (its §2), outside the classes. Map reaches it through section refs / the positional rule. |
+| `U:A0a_setting:69-71` | A0a:69-71 | LATER-ALSO | U004 A0a:69-72 | UNREF | LEDGER-PROSE: ledger classes prose units only by `\ref`s to labels they contain (none here); it counts this unit as Thm 1 "background" (its §2), outside the classes. Map reaches it through section refs / the positional rule. |
+| `INTRO:sec:B-notation` | A0b:3-3 | LATER-ALSO | U016 A0b:3-4 | ROADMAP-ONLY | LEDGER-PROSE: ledger classes prose units only by `\ref`s to labels they contain (none here); it counts this unit as Thm 1 "background" (its §2), outside the classes. Map reaches it through section refs / the positional rule. |
+| `U:A0b_notation:5-16` | A0b:5-16 | LATER-ALSO | U017 A0b:5-143 | UNREF | LEDGER-PROSE: ledger classes prose units only by `\ref`s to labels they contain (none here); it counts this unit as Thm 1 "background" (its §2), outside the classes. Map reaches it through section refs / the positional rule. |
+| `U:A0b_notation:144-163` | A0b:144-163 | LATER-ALSO | U018 A0b:144-164 | UNREF | LEDGER-PROSE: ledger classes prose units only by `\ref`s to labels they contain (none here); it counts this unit as Thm 1 "background" (its §2), outside the classes. Map reaches it through section refs / the positional rule. |
+| `U:A0b_notation:165-171` | A0b:165-171 | LATER-ALSO | U019 A0b:165-172 | UNREF | LEDGER-PROSE: ledger classes prose units only by `\ref`s to labels they contain (none here); it counts this unit as Thm 1 "background" (its §2), outside the classes. Map reaches it through section refs / the positional rule. |
+| `U:A0b_notation:173-177` | A0b:173-177 | LATER-ALSO | U020 A0b:173-177 | UNREF | LEDGER-PROSE: ledger classes prose units only by `\ref`s to labels they contain (none here); it counts this unit as Thm 1 "background" (its §2), outside the classes. Map reaches it through section refs / the positional rule. |
+| `INTRO:sec:B-tools` | A0c:3-5 | LATER-ALSO | U022 A0c:3-6 | ROADMAP-ONLY | LEDGER-PROSE: ledger classes prose units only by `\ref`s to labels they contain; map reaches it through a section ref or the positional rule (setting text above an item that is reached). |
+| `INTRO:sec:B-cited` | A0d:3-16 | LATER-ALSO | U031 A0d:3-17 | ROADMAP-ONLY | LEDGER-PROSE: ledger classes prose units only by `\ref`s to labels they contain; map reaches it through a section ref or the positional rule (setting text above an item that is reached). |
+| `U:A0d_cited:18-24` | A0d:18-24 | LATER-ALSO | U032 A0d:18-25 | UNREF | LEDGER-PROSE: ledger classes prose units only by `\ref`s to labels they contain; map reaches it through a section ref or the positional rule (setting text above an item that is reached). |
+| `U:A0d_cited:75-95` | A0d:75-95 | LATER-ALSO | U036 A0d:75-96 | UNREF | LEDGER-PROSE: ledger classes prose units only by `\ref`s to labels they contain; map reaches it through a section ref or the positional rule (setting text above an item that is reached). |
+| `U:A0d_cited:123-128` | A0d:123-128 | LATER-ALSO | U038 A0d:123-129 | UNREF | LEDGER-PROSE: ledger classes prose units only by `\ref`s to labels they contain; map reaches it through a section ref or the positional rule (setting text above an item that is reached). |
+| `U:A0d_cited:160-176` | A0d:160-176 | LATER-ALSO | U040 A0d:160-177 | later-only | LEDGER-FOLLOWS-PARAGRAPH: same as `thm:th-select` (ledger: later-only via Cor 2G; map: also reached by T1 through "Section~\ref{sec:B-cited}", A0f:65). |
+| `INTRO:sec:B-design` | A0e:3-16 | LATER-ALSO | U045 A0e:3-17 | ROADMAP-ONLY | LEDGER-PROSE: ledger classes prose units only by `\ref`s to labels they contain; map reaches it through a section ref or the positional rule (setting text above an item that is reached). |
+| `U:A0e_design:260-273` | A0e:260-273 | LATER-ALSO | U051 A0e:260-274 | UNREF | LEDGER-PROSE: ledger classes prose units only by `\ref`s to labels they contain; map reaches it through a section ref or the positional rule (setting text above an item that is reached). |
+| `INTRO:sec:B-proof-D` | A0f:3-9 | T1-ONLY (LATER-ALSO) | U054 A0f:3-10 | ROADMAP-ONLY | MAP-POSITIONAL: map: setting text of A0f above `lem:B-D-exc` (cited by A1_thm1) → T1-ONLY. Ledger: prose unit of the proof of Prop A.1, which nothing uses. |
+| `U:A0f_proof_D:11-26` | A0f:11-26 | T1-ONLY (LATER-ALSO) | U055 A0f:11-27 | UNREF | MAP-POSITIONAL: map: setting text of A0f above `lem:B-D-exc` (cited by A1_thm1) → T1-ONLY. Ledger: prose unit of the proof of Prop A.1, which nothing uses. |
+| `U:A0f_proof_D:28-45` | A0f:28-45 | T1-ONLY (LATER-ALSO) | U056 A0f:28-46 | DEAD-CHAIN | MAP-POSITIONAL: map: setting text of A0f above `lem:B-D-exc` (cited by A1_thm1) → T1-ONLY. Ledger: prose unit of the proof of Prop A.1, which nothing uses. |
+| `U:A0f_proof_D:47-63` | A0f:47-63 | T1-ONLY (LATER-ALSO) | U057 A0f:47-64 | UNREF | MAP-POSITIONAL: map: setting text of A0f above `lem:B-D-exc` (cited by A1_thm1) → T1-ONLY. Ledger: prose unit of the proof of Prop A.1, which nothing uses. |
+| `INTRO:sec:B-proof-M` | A0h:3-19 | LATER-ALSO | U068 A0h:3-20 | ROADMAP-ONLY | LEDGER-PROSE: ledger classes prose units only by `\ref`s to labels they contain; map reaches it through a section ref or the positional rule (setting text above an item that is reached). |
+| `U:A0h_proof_M:21-101` | A0h:21-101 | LATER-ALSO | U069 A0h:21-101 | DEAD-CHAIN | MAP-POSITIONAL: map: setting paragraph above `lem:B-red` (cited by A1_thm1 and A5) → LATER-ALSO. Ledger: used only by the dead Prop A.4/A.5 proofs → DEAD-CHAIN. |
+| `U:A0h_proof_M:175-176` | A0h:175-176 | LATER-ALSO | U071 A0h:149-177 | DEAD-CHAIN | EXTENT: untitled commentary inside the ledger's unit of its host; class follows the host (see the host's row). |
+| `INTRO:sec:B-cited-proofs` | A0i:3-10 | LATER-ALSO | U082 A0i:3-11 | ROADMAP-ONLY | LEDGER-PROSE: ledger classes prose units only by `\ref`s to labels they contain; map reaches it through a section ref or the positional rule (setting text above an item that is reached). |
+| `U:A0i_cited_proofs:402-406` | A0i:402-406 | T1-ONLY (LATER-ALSO) | U091 A0i:402-407 | UNREF | LEDGER-PROSE: heading paragraph of the `prop:B-contract` proof group (no label); map attaches it to `prop:B-contract` (T1-ONLY). |
+| `U:A0i_cited_proofs:408-440` | A0i:408-440 | T1-ONLY (LATER-ALSO) | U092 A0i:408-441 | T1+later | LEDGER-FOLLOWS-PARAGRAPH: holds `eq:B-aux-CX`; ledger adds Cor 2G through `lem:B-aux-core` (chain above). Map: T1-ONLY. |
+| `U:A0i_cited_proofs:821-839` | A0i:821-839 | UNUSED (LATER-ALSO) | U096 A0i:821-840 | later-only | LEDGER-FOLLOWS-PARAGRAPH: A0i paragraphs of the `prop:B-fd` proof group; reached in the ledger through the Cor 2G chain above; unreached in the map. |
+| `U:A0i_cited_proofs:841-860` | A0i:841-860 | UNUSED (LATER-ALSO) | U097 A0i:841-861 | later-only | LEDGER-FOLLOWS-PARAGRAPH: A0i paragraphs of the `prop:B-fd` proof group; reached in the ledger through the Cor 2G chain above; unreached in the map. |
+
+### 12.4 Line-range differences, labelled items (51)
+
+Codes: E1 the ledger counts one trailing blank/comment line; E2 the ledger joins the proof that sits in another file (or stray lines) to the statement, the map keeps a separate `PF:` row; E3 the map includes the "Setting of the next lemma." (or "Explicit form.", "A signal below the threshold.", "Expected posterior loss …") paragraph before the item; E4 the ledger includes the commentary after the item, which the map lists as an untitled block (§7); E5 tables. Sizes in this map's §4 are therefore not comparable one to one with the ledger's.
+
+| label | file | map lines | ledger segments | map n | ledger n | why |
+|---|---|---|---|---|---|---|
+| `thm:th-dist` | A0a | 75-82 | A0a:75-88 | 8 | 14 | E4 ledger includes the text after the item l.83-88 (map: separate untitled block) |
+| `rem:th-floor` | A0a | 101-106 | A0a:101-107 | 6 | 7 | E1 ledger counts the trailing blank/comment line |
+| `thm:th-select` | A0a | 108-127 | A0a:108-128;A0g:16-136 | 20 | 142 | E2 ledger adds the remote proof/pieces (A0g:16-136); the map keeps them as separate `PF:` rows; E1 ledger counts the trailing blank/comment line |
+| `rem:th-thresholds` | A0a | 129-145 | A0a:129-151 | 17 | 23 | E4 ledger includes the text after the item l.146-151 (map: separate untitled block) |
+| `cor:th-fixed` | A0a | 152-155 | A0a:152-161;A0g:138-147 | 4 | 20 | E2 ledger adds the remote proof/pieces (A0g:138-147); the map keeps them as separate `PF:` rows; E4 ledger includes the text after the item l.156-161 (map: separate untitled block) |
+| `thm:th-mis` | A0a | 190-198 | A0a:190-212;A0h:261-298;A0h:300-398;A0h:412-477 | 9 | 226 | E2 ledger adds the remote proof/pieces (A0h:261-298;A0h:300-398;A0h:412-477); the map keeps them as separate `PF:` rows; E4 ledger includes the text after the item l.199-212 (map: separate untitled block) |
+| `cor:th-many` | A0a | 213-233 | A0a:213-245;A0h:538-560 | 21 | 56 | E2 ledger adds the remote proof/pieces (A0h:538-560); the map keeps them as separate `PF:` rows; E4 ledger includes the text after the item l.234-245 (map: separate untitled block) |
+| `tab:B-not-1` | A0b | 18-55 | A0b:5-143 | 38 | 139 | E5 ledger has no table units; the tables sit inside its prose unit A0b:5-143; E4 ledger includes the text after the item l.56-143 (map: separate untitled block) |
+| `tab:B-not-2` | A0b | 57-77 | A0b:5-143 | 21 | 139 | E5 ledger has no table units; the tables sit inside its prose unit A0b:5-143; E4 ledger includes the text after the item l.78-143 (map: separate untitled block) |
+| `tab:B-not-3` | A0b | 79-106 | A0b:5-143 | 28 | 139 | E5 ledger has no table units; the tables sit inside its prose unit A0b:5-143; E4 ledger includes the text after the item l.107-143 (map: separate untitled block) |
+| `tab:B-not-4` | A0b | 108-142 | A0b:5-143 | 35 | 139 | E5 ledger has no table units; the tables sit inside its prose unit A0b:5-143; E1 ledger counts the trailing blank/comment line |
+| `lem:B-post` | A0c | 7-31 | A0c:7-34 | 25 | 28 | E4 ledger includes the text after the item l.32-34 (map: separate untitled block) |
+| `lem:B-score` | A0c | 35-126 | A0c:48-127 | 92 | 80 | E3 map includes the preceding setting paragraph l.35-47; E1 ledger counts the trailing blank/comment line |
+| `lem:B-scale` | A0c | 128-205 | A0c:141-212 | 78 | 72 | E3 map includes the preceding setting paragraph l.128-140; E4 ledger includes the text after the item l.206-212 (map: separate untitled block) |
+| `lem:B-hell` | A0c | 213-287 | A0c:213-291 | 75 | 79 | E4 ledger includes the text after the item l.288-291 (map: separate untitled block) |
+| `lem:B-window` | A0c | 292-312 | A0c:292-315 | 21 | 24 | E4 ledger includes the text after the item l.313-315 (map: separate untitled block) |
+| `def:B-msharp` | A0d | 26-36 | A0d:26-40 | 11 | 15 | E4 ledger includes the text after the item l.37-40 (map: separate untitled block) |
+| `prop:B-cutoff` | A0d | 41-46 | A0d:41-47;A0i:190-201 | 6 | 19 | E2 ledger adds the remote proof/pieces (A0i:190-201); the map keeps them as separate `PF:` rows; E1 ledger counts the trailing blank/comment line |
+| `def:B-fd` | A0d | 48-65 | A0d:48-74 | 18 | 27 | E4 ledger includes the text after the item l.66-74 (map: separate untitled block) |
+| `prop:B-conc` | A0d | 97-121 | A0d:97-122;A0i:203-400 | 25 | 224 | E2 ledger adds the remote proof/pieces (A0i:203-400); the map keeps them as separate `PF:` rows; E1 ledger counts the trailing blank/comment line |
+| `prop:B-contract` | A0d | 130-154 | A0d:130-159;A0i:732-813 | 25 | 112 | E2 ledger adds the remote proof/pieces (A0i:732-813); the map keeps them as separate `PF:` rows; E4 ledger includes the text after the item l.155-159 (map: separate untitled block) |
+| `prop:B-fd` | A0d | 178-190 | A0d:178-191;A0i:1066-1079 | 13 | 28 | E2 ledger adds the remote proof/pieces (A0i:1066-1079); the map keeps them as separate `PF:` rows; E1 ledger counts the trailing blank/comment line |
+| `prop:B-fd-exp` | A0d | 192-200 | A0d:192-204;A0i:1081-1085 | 9 | 18 | E2 ledger adds the remote proof/pieces (A0i:1081-1085); the map keeps them as separate `PF:` rows; E4 ledger includes the text after the item l.201-204 (map: separate untitled block) |
+| `prop:B-lb` | A0d | 205-207 | A0d:205-209;A0i:1087-1109 | 3 | 28 | E2 ledger adds the remote proof/pieces (A0i:1087-1109); the map keeps them as separate `PF:` rows; E4 ledger includes the text after the item l.208-209 (map: separate untitled block) |
+| `lem:B-des` | A0e | 18-80 | A0e:18-89 | 63 | 72 | E4 ledger includes the text after the item l.81-89 (map: separate untitled block) |
+| `lem:B-floor` | A0e | 90-212 | A0e:102-213 | 123 | 112 | E3 map includes the preceding setting paragraph l.90-101; E1 ledger counts the trailing blank/comment line |
+| `rem:B-floor-scope` | A0e | 214-220 | A0e:214-221 | 7 | 8 | E1 ledger counts the trailing blank/comment line |
+| `rem:B-csel` | A0e | 222-258 | A0e:222-259 | 37 | 38 | E1 ledger counts the trailing blank/comment line |
+| `lem:B-D-exc` | A0f | 65-129 | A0f:81-130 | 65 | 50 | E3 map includes the preceding setting paragraph l.65-80; E1 ledger counts the trailing blank/comment line |
+| `prop:B-D-explicit` | A0f | 131-207 | A0f:133-208 | 77 | 76 | E3 map includes the preceding setting paragraph l.131-132; E1 ledger counts the trailing blank/comment line |
+| `prop:B-S-exp` | A0g | 149-191 | A0g:153-191 | 43 | 39 | E3 map includes the preceding setting paragraph l.149-152 |
+| `lem:B-pop` | A0h | 102-147 | A0h:102-148 | 46 | 47 | E1 ledger counts the trailing blank/comment line |
+| `lem:B-F1` | A0h | 149-173 | A0h:149-177 | 25 | 29 | E4 ledger includes the text after the item l.174-177 (map: separate untitled block) |
+| `lem:B-F2` | A0h | 178-223 | A0h:178-224 | 46 | 47 | E1 ledger counts the trailing blank/comment line |
+| `rem:B-F2-event` | A0h | 225-229 | A0h:225-230 | 5 | 6 | E1 ledger counts the trailing blank/comment line |
+| `lem:B-lil` | A0h | 231-252 | A0h:231-253 | 22 | 23 | E1 ledger counts the trailing blank/comment line |
+| `rem:B-lil-raw` | A0h | 254-259 | A0h:254-260;A0h:299-299;A0h:399-399 | 6 | 9 | E2 ledger adds the remote proof/pieces (A0h:299-299;A0h:399-399); the map keeps them as separate `PF:` rows; E1 ledger counts the trailing blank/comment line |
+| `rem:B-F2-all` | A0h | 400-410 | A0h:400-411;A0h:478-478 | 11 | 13 | E2 ledger adds the remote proof/pieces (A0h:478-478); the map keeps them as separate `PF:` rows; E1 ledger counts the trailing blank/comment line |
+| `rem:B-M-moment` | A0h | 479-484 | A0h:479-485 | 6 | 7 | E1 ledger counts the trailing blank/comment line |
+| `lem:B-red` | A0h | 486-536 | A0h:486-537;A0h:561-561 | 51 | 53 | E2 ledger adds the remote proof/pieces (A0h:561-561); the map keeps them as separate `PF:` rows; E1 ledger counts the trailing blank/comment line |
+| `lem:B-aux-below` | A0h | 562-643 | A0h:567-643 | 82 | 77 | E3 map includes the preceding setting paragraph l.562-566 |
+| `lem:B-aux-subg` | A0i | 18-47 | A0i:18-48 | 30 | 31 | E1 ledger counts the trailing blank/comment line |
+| `lem:B-aux-det` | A0i | 49-85 | A0i:49-86 | 37 | 38 | E1 ledger counts the trailing blank/comment line |
+| `lem:B-aux-chi` | A0i | 87-101 | A0i:87-102 | 15 | 16 | E1 ledger counts the trailing blank/comment line |
+| `lem:B-aux-prior` | A0i | 103-120 | A0i:103-121 | 18 | 19 | E1 ledger counts the trailing blank/comment line |
+| `lem:B-aux-tail` | A0i | 122-139 | A0i:122-140 | 18 | 19 | E1 ledger counts the trailing blank/comment line |
+| `lem:B-aux-ridge` | A0i | 141-160 | A0i:141-161 | 20 | 21 | E1 ledger counts the trailing blank/comment line |
+| `lem:B-aux-mix` | A0i | 162-188 | A0i:162-189;A0i:202-202;A0i:401-401 | 27 | 30 | E2 ledger adds the remote proof/pieces (A0i:202-202;A0i:401-401); the map keeps them as separate `PF:` rows; E1 ledger counts the trailing blank/comment line |
+| `lem:B-aux-core` | A0i | 442-682 | A0i:442-683 | 241 | 242 | E1 ledger counts the trailing blank/comment line |
+| `lem:B-aux-transfer` | A0i | 684-730 | A0i:684-731;A0i:814-814 | 47 | 49 | E2 ledger adds the remote proof/pieces (A0i:814-814); the map keeps them as separate `PF:` rows; E1 ledger counts the trailing blank/comment line |
+| `lem:B-aux-fd` | A0i | 862-1064 | A0i:862-1065;A0i:1080-1080;A0i:1086-1086 | 203 | 206 | E2 ledger adds the remote proof/pieces (A0i:1080-1080;A0i:1086-1086); the map keeps them as separate `PF:` rows; E1 ledger counts the trailing blank/comment line |
+
+### 12.5 Ledger content this map does not cover
+
+The ledger also has: §A.2 (`A1_thm1.tex`) per unit, a THM1.md section ledger, who cites the Theorem 1 statements, and the Lean import closures with per-declaration zero-reference candidates (Theorem 1 closure 65 files / 17694 lines, 13830 shared with Theorem 2). This map's Lean column instead matches docstring/comment names to paper items (§5, §8); the two Lean views do not conflict: the ledger also finds no Lean declaration named after `lem:B-D-exc` or `lem:B-red`, and both note that `ThmD`/`ThmS` carry the old labels.
+
