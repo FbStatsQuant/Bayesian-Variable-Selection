@@ -467,7 +467,7 @@ lemma sqrt_t_le (n : ℕ) (hn : 1 ≤ n) {t : ℝ} (ht : t ≤ Real.log n ^ 2) (
   apply div_le_div_of_nonneg_right _ (Real.sqrt_nonneg _)
   exact sqrt_le_of_le_sq hl ht
 
-set_option maxHeartbeats 1600000 in
+set_option maxHeartbeats 3200000 in
 /-- **Existence of the threshold `n_I`** (§2.2): there is `n_I` such that (a)–(c) hold for every `n ≥ n_I`, and
 (d)–(f) hold for every `n ≥ n_I` and every `t` in (2.1), `M_{0⋆} log n ≤ t ≤ (log n)²`. -/
 theorem exists_nI : ∃ nI : ℕ, ∀ n : ℕ, nI ≤ n → P.CondABC n ∧
@@ -571,7 +571,7 @@ theorem exists_nI : ∃ nI : ℕ, ∀ n : ℕ, nI ≤ n → P.CondABC n ∧
       _ ≤ η / 8 := by rw [mul_div_assoc', div_le_iff₀ hsqn]; linarith
   have hε1nn : 0 ≤ P.eps1 n t := by unfold eps1; positivity
   have hqlt : (P.q n : ℝ) * Real.log n + t ≤ (P.cw + P.s + 1) * Real.log n ^ 2 := by
-    have := mul_le_mul_of_nonneg_right hq hlp; nlinarith
+    have hqL := mul_le_mul_of_nonneg_right hq hlp; linarith only [hqL, ht1]
   have hqt : 0 ≤ (P.q n : ℝ) * Real.log n + t := add_nonneg (mul_nonneg (Nat.cast_nonneg _) hlp) ht0'
   have he2' : P.eps2 n t ≤ η / 4 := by
     unfold eps2
@@ -595,9 +595,9 @@ theorem exists_nI : ∃ nI : ℕ, ∀ n : ℕ, nI ≤ n → P.CondABC n ∧
     rw [div_le_iff₀ hη0] at hnb'
     have k1 := mul_le_mul_of_nonneg_left he2' (by positivity : (0 : ℝ) ≤ (1 + η) * ((n : ℝ) - 1))
     have k2 : η * η * ((n : ℝ) - 1) ≤ η * ((n : ℝ) - 1) / 2 := by
-      have := mul_le_mul_of_nonneg_right hη1 (by positivity : (0 : ℝ) ≤ η * ((n : ℝ) - 1))
-      nlinarith
-    nlinarith
+      have hk := mul_le_mul_of_nonneg_right hη1 (by positivity : (0 : ℝ) ≤ η * ((n : ℝ) - 1))
+      linarith only [hk]
+    linarith only [k1, k2, hnb', hη0]
   have he3nn : -1 < P.eps3 n t := by
     unfold eps3
     have : 0 < ((n : ℝ) + 0.02) / (((n : ℝ) - 1) * (1 - P.eps2 n t)) :=
@@ -614,10 +614,14 @@ theorem exists_nI : ∃ nI : ℕ, ∀ n : ℕ, nI ≤ n → P.CondABC n ∧
       mul_le_mul (mul_le_mul hb1 hb2 (by linarith) (by linarith)) hvk' (by linarith)
         (by positivity)
     have hpoly : (1 + η) * (1 + η) * (P.vk + η) ≤ P.vk + η * (3 * P.vk + 4) := by
-      have q1 : η * η ≤ η := by nlinarith
-      have q2 : η * η * η ≤ η := by nlinarith
+      have q1 : η * η ≤ η := by
+        have hq := mul_le_mul_of_nonneg_left hη1 hη0.le
+        linarith only [hq, hη0]
+      have q2 : η * η * η ≤ η := by
+        have hq := mul_le_mul_of_nonneg_right q1 hη0.le
+        linarith only [hq, q1]
       have q3 : η * η * P.vk ≤ η * P.vk := mul_le_mul_of_nonneg_right q1 hvk.le
-      nlinarith
+      linarith only [q1, q2, q3]
     have hlid := P.lam_id1
     have hl0 : P.lam ≠ 0 := hlam.ne'
     have hv0 : (3 * P.vk + 4) ≠ 0 := by positivity
@@ -627,8 +631,10 @@ theorem exists_nI : ∃ nI : ℕ, ∀ n : ℕ, nI ≤ n → P.CondABC n ∧
       have := mul_le_mul_of_nonneg_left hη2 (by positivity : (0 : ℝ) ≤ P.lam * (3 * P.vk + 4))
       calc P.lam * (η * (3 * P.vk + 4)) = P.lam * (3 * P.vk + 4) * η := by ring
         _ ≤ P.lam * (3 * P.vk + 4) * (P.th / ((4 * P.A + 2) * P.lam * (3 * P.vk + 4))) := this
-        _ = P.th / (4 * P.A + 2) := by field_simp
-    have h2A : P.th / (2 * P.A + 1) = 2 * (P.th / (4 * P.A + 2)) := by field_simp <;> ring
+        _ = P.th / (4 * P.A + 2) := by
+          rw [mul_div_assoc', div_eq_div_iff (by positivity) ha0]; ring
+    have h2A : P.th / (2 * P.A + 1) = 2 * (P.th / (4 * P.A + 2)) := by
+      rw [eq_comm, mul_div_assoc', div_eq_div_iff ha0 ha1]; ring
     calc P.lam * (1 + P.eps3 n t) * (1 + 5 * P.dn n) * P.vkn n
         = P.lam * ((1 + P.eps3 n t) * (1 + 5 * P.dn n) * P.vkn n) := by ring
       _ ≤ P.lam * (P.vk + η * (3 * P.vk + 4)) :=
@@ -642,15 +648,16 @@ theorem exists_nI : ∃ nI : ℕ, ∀ n : ℕ, nI ≤ n → P.CondABC n ∧
   · -- (d1)
     have : 6 * P.CN * t / ((n : ℝ) - 1) ≤ 1 / 4 := by
       rw [div_le_iff₀ hNpos]
-      have := mul_le_mul_of_nonneg_left ht1 (by positivity : (0 : ℝ) ≤ 6 * P.CN)
-      nlinarith
+      have h6 := mul_le_mul_of_nonneg_left ht1 (by positivity : (0 : ℝ) ≤ 6 * P.CN)
+      linarith only [h6, h48, h2s, hs0]
     linarith
   · -- (d3)
-    have : P.bbar + P.B ≤ ((n : ℝ) - 1) / 2 := by
-      have : 0 < 5 / η := by positivity
-      linarith
-    have := mul_le_mul_of_nonneg_left he1' hNpos.le
-    nlinarith
+    have hbB : P.bbar + P.B ≤ ((n : ℝ) - 1) / 2 := by
+      have h5 : 0 < 5 / η := by positivity
+      linarith only [hnb, h5]
+    have hε := mul_le_mul_of_nonneg_left he1' hNpos.le
+    have hηn := mul_le_mul_of_nonneg_left hη1 hNpos.le
+    linarith only [hbB, hε, hηn, hNpos]
   · -- (d4)
     rw [le_div_iff₀ hLam]
     have := mul_le_mul_of_nonneg_left ht1 hLam.le
@@ -666,7 +673,9 @@ theorem exists_nI : ∃ nI : ℕ, ∀ n : ℕ, nI ≤ n → P.CondABC n ∧
     linarith
   · -- (e3)
     have hdd : P.dn n ^ 2 * Real.log n ^ 2 ≤ ζ := by
-      have : P.dn n ^ 2 ≤ P.dn n := by nlinarith
+      have : P.dn n ^ 2 ≤ P.dn n := by
+        have hq := mul_le_mul_of_nonneg_left hd8 hdn0
+        linarith only [hq, hdn0]
       calc P.dn n ^ 2 * Real.log n ^ 2 ≤ P.dn n * Real.log n ^ 2 :=
             mul_le_mul_of_nonneg_right this (sq_nonneg _)
         _ ≤ ζ := hdζ
@@ -683,8 +692,8 @@ theorem exists_nI : ∃ nI : ℕ, ∀ n : ℕ, nI ≤ n → P.CondABC n ∧
       have h2 := mul_le_mul_of_nonneg_left hdd (by positivity : (0 : ℝ) ≤ c2 ^ 2)
       have hz : 2 * (2 * P.CR * c2 + c2 ^ 2) * ζ ≤ P.rhow / 3 := by
         rw [hζ, mul_div_assoc', div_le_div_iff₀ (by positivity) (by norm_num)]
-        nlinarith
-      nlinarith
+        linarith only [hrw]
+      linarith only [h1, h2, hz]
     have h32 : (1 + P.eps3 n t) ≤ 3 / 2 := by linarith
     calc (1 + P.eps3 n t) * (P.rhow + P.om n) ≤ 3 / 2 * (P.rhow + P.om n) :=
           mul_le_mul_of_nonneg_right h32 (by linarith)
@@ -1554,6 +1563,7 @@ lemma Wbound_le (hABC : P.CondABC n) {d : ℕ} (hd : d ≤ P.q n) {t : ℝ} (ht1
     nlinarith
   linarith
 
+set_option maxHeartbeats 1600000 in
 /-- Proof of Lemma 2.2, tier 1. -/
 theorem lem2_2_tier1 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ} (ht1 : 1 ≤ t)
     (ht2 : t ≤ Real.log n ^ 2) {ω : Ω} (hg : X.good t ω) : X.Lem22T1 t ω := by
@@ -1573,25 +1583,34 @@ theorem lem2_2_tier1 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ} (ht
   -- (E1′)
   set r := Real.sqrt (n * t) with hr
   have hr2 : r ^ 2 = n * t := Real.sq_sqrt (by positivity)
+  have ht0 : (0 : ℝ) ≤ t := by linarith only [ht1]
   have hr1 : 1 ≤ r := by
-    rw [hr]; apply P1D.le_sqrt_of_sq_le zero_le_one; nlinarith
+    rw [hr]; apply P1D.le_sqrt_of_sq_le zero_le_one
+    have hnt := mul_le_mul hn100 ht1 zero_le_one (by linarith only [hn100])
+    linarith only [hnt]
   have htr : t ≤ r := by
-    rw [hr]; apply P1D.le_sqrt_of_sq_le (by linarith); nlinarith
+    rw [hr]; apply P1D.le_sqrt_of_sq_le ht0
+    have htt := mul_le_mul_of_nonneg_right htn ht0
+    linarith only [htt]
   have hE1a : |X.e2 ω - ((n : ℝ) - 1)| ≤ 29 * P.K ^ 2 * r := by
     have hs : Real.sqrt (640 * P.K ^ 4 * n * t) ≤ 25.3 * P.K ^ 2 * r := by
       apply P1D.sqrt_le_of_le_sq (by positivity)
       rw [mul_pow, mul_pow, hr2]
-      have : (0 : ℝ) ≤ P.K ^ 4 * (n * t) := by positivity
-      nlinarith
+      have hK4 : (0 : ℝ) ≤ P.K ^ 4 * (n * t) := by positivity
+      linarith only [hK4]
     have he2 := I.e2_eq ω
-    have hK2 : 1 ≤ P.K ^ 2 := by nlinarith
+    have hK2 : 1 ≤ P.K ^ 2 := one_le_pow₀ hK
     have e : X.e2 ω - ((n : ℝ) - 1) = (X.sE ω - n) - n * X.eb ω ^ 2 + 1 := by rw [he2]; ring
     rw [e]
     have hnb : 0 ≤ (n : ℝ) * X.eb ω ^ 2 := by positivity
-    have h1 : 2 * P.K ^ 2 * t ≤ 2 * P.K ^ 2 * r := by nlinarith
-    have h2 : 1 ≤ P.K ^ 2 * r := by nlinarith
+    have h1 : 2 * P.K ^ 2 * t ≤ 2 * P.K ^ 2 * r :=
+      mul_le_mul_of_nonneg_left htr (by positivity)
+    have h2 : 1 ≤ P.K ^ 2 * r := by
+      have hKr := mul_le_mul hK2 hr1 zero_le_one (by positivity)
+      linarith only [hKr]
     rw [abs_le]
-    constructor <;> linarith [neg_abs_le (X.sE ω - n), le_abs_self (X.sE ω - n)]
+    constructor <;> linarith only [neg_abs_le (X.sE ω - n), le_abs_self (X.sE ω - n), hN1a, hs,
+      hnb, hN1b, h1, h2]
   have hsq : Real.sqrt (t / n) * n = r := by
     rw [mul_comm, P1D.mul_sqrt_div hn0 (by linarith), hr, mul_comm]
   have hE1b : 29 * P.K ^ 2 * r ≤ ((n : ℝ) - 1) * P.eps1 n t := by
@@ -1599,13 +1618,14 @@ theorem lem2_2_tier1 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ} (ht
     have hst : 0 ≤ Real.sqrt (t / n) := Real.sqrt_nonneg _
     have hK2 : 0 ≤ P.K ^ 2 := by positivity
     have h44 : 44 * Real.sqrt (t / n) ≤ 15 * r := by
-      rw [← hsq]; nlinarith [mul_le_mul_of_nonneg_left (show (44 : ℝ) ≤ 15 * n by linarith) hst]
+      rw [← hsq]
+      have h4 := mul_le_mul_of_nonneg_left (show (44 : ℝ) ≤ 15 * n by linarith only [hn100]) hst
+      linarith only [h4]
     have h1 := mul_le_mul_of_nonneg_left h44 hK2
-    have e := congrArg (fun z => 44 * P.K ^ 2 * z) hsq
-    simp only at e
-    nlinarith
+    have e : 44 * P.K ^ 2 * (Real.sqrt (t / n) * n) = 44 * P.K ^ 2 * r := by rw [hsq]
+    linarith only [h1, e]
   have hE1c : X.eb ω ^ 2 ≤ 2 * P.K ^ 2 * t / n := by
-    rw [le_div_iff₀ hn0]; linarith
+    rw [le_div_iff₀ hn0]; linarith only [hN1b]
   -- (N2′)
   have hN2 : ∀ T : Finset (Fin X.p), 1 ≤ T.card → T.card ≤ P.q n →
       X.Pe ω T ≤ P.CN * (T.card * Real.log n + t) := by
@@ -1621,10 +1641,14 @@ theorem lem2_2_tier1 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ} (ht
       rw [hbb, mul_pow, mul_pow, Real.sq_sqrt hn0.le, sq_abs]; ring
     have hb2' : bb ^ 2 ≤ 2 * t := by
       rw [hb2]
-      have : P.dn n ^ 2 * P.K ^ 2 ≤ 1 := by nlinarith
+      have hdK2 : P.dn n ^ 2 * P.K ^ 2 ≤ 1 := by
+        rw [← mul_pow]
+        exact pow_le_one₀ (mul_nonneg hδ0 (zero_le_one.trans hK)) hδK
       have h := mul_le_mul_of_nonneg_left hN1b (sq_nonneg (P.dn n))
-      nlinarith
-    have hab : (a + bb) ^ 2 ≤ 2 * X.WT ω T + 2 * bb ^ 2 := by nlinarith [sq_nonneg (a - bb)]
+      have h' := mul_le_mul_of_nonneg_right hdK2 ht0
+      linarith only [h, h']
+    have hab : (a + bb) ^ 2 ≤ 2 * X.WT ω T + 2 * bb ^ 2 := by
+      linarith only [sq_nonneg (a - bb), ha2]
     have hvk2 := hABC.c_vk
     have hlp := X.log_p_le hn1
     have hlp0 := X.log_p_pos
@@ -1638,11 +1662,11 @@ theorem lem2_2_tier1 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ} (ht
       hPR.trans (mul_le_mul h15 hab (sq_nonneg _) (by norm_num))
     have hu : (T.card : ℝ) ≤ T.card * Real.log n := le_mul_of_one_le_right hd0 (by linarith)
     have hv : (T.card : ℝ) * Real.log X.p ≤ P.A * (T.card * Real.log n) := by
-      have := mul_le_mul_of_nonneg_left hlp hd0; linarith
+      have hc := mul_le_mul_of_nonneg_left hlp hd0; linarith only [hc]
     have hAu : 0 ≤ P.A * (T.card * Real.log n) := by have := P.A_pos; positivity
     have hAt : 0 ≤ P.A * t := by have := P.A_pos; positivity
     unfold P1Par.CN p1_CN
-    linarith
+    linarith only [hP, hW2, hb2', hu, hv, hAu, hAt, hd0, ht1]
   -- (E3′), clause 1
   have hE3a : ∀ S : Finset (Fin X.p), X.S0 ⊆ S → S.card ≤ P.q n →
       ((n : ℝ) - 1) * (1 - P.eps2 n t) ≤ X.Q ω S := by
@@ -1654,16 +1678,17 @@ theorem lem2_2_tier1 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ} (ht
       rcases Nat.eq_zero_or_pos S.card with h0 | h0
       · rw [Finset.card_eq_zero.mp h0, I.Pe_empty]; exact hqt
       · refine (hN2 S h0 hSq).trans (mul_le_mul_of_nonneg_left ?_ P.CN_pos.le)
-        have : (S.card : ℝ) ≤ P.q n := by exact_mod_cast hSq
-        nlinarith [mul_le_mul_of_nonneg_right this (by linarith : (0 : ℝ) ≤ Real.log n)]
+        have hSq' : (S.card : ℝ) ≤ P.q n := by exact_mod_cast hSq
+        have hSL := mul_le_mul_of_nonneg_right hSq' (by linarith only [hl] : (0 : ℝ) ≤ Real.log n)
+        linarith only [hSL]
     have he : ((n : ℝ) - 1) - 29 * P.K ^ 2 * r ≤ X.e2 ω := by
-      have := (abs_le.mp hE1a).1; linarith
+      have hlo := (abs_le.mp hE1a).1; linarith only [hlo]
     unfold P1Par.eps2
     have h15 : P.CN * ((P.q n : ℝ) * Real.log n + t) ≤
         ((n : ℝ) - 1) * (1.5 * P.CN * ((P.q n : ℝ) * Real.log n + t) / n) := by
       rw [mul_div_assoc', le_div_iff₀ hn0]
-      nlinarith [mul_nonneg hqt (show (0 : ℝ) ≤ 0.5 * n - 1.5 by linarith)]
-    linarith
+      linarith only [mul_nonneg hqt (show (0 : ℝ) ≤ 0.5 * n - 1.5 by linarith only [hn100])]
+    linarith only [hQ, hPe, he, hE1b, h15]
   -- (E5′)
   have hE5 : ∀ J : Finset (Fin X.p), Disjoint J X.S0 → 1 ≤ J.card → J.card ≤ X.mbar →
       X.chi2 ω J ≤ (1 + 5 * P.dn n) * X.WJ ω J + P.om n := by
@@ -1691,15 +1716,16 @@ theorem lem2_2_tier1 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ} (ht
           Real.sqrt_sq (by linarith)]
       rw [h1, ← h2]; exact Real.sqrt_le_sqrt hN1b
     have h2t : Real.sqrt (2 * t) ≤ 1.5 * Real.log n := by
-      apply P1D.sqrt_le_of_le_sq (by linarith); nlinarith
+      apply P1D.sqrt_le_of_le_sq (by linarith only [hl])
+      linarith only [ht2, sq_nonneg (Real.log n)]
     have hext : 3 * P.dn n * Real.sqrt (X.WT ω X.S0) + 2 * P.dn n * Real.sqrt n * |X.eb ω| ≤ P.Dn n := by
       unfold P1Par.Dn
       have h1 := mul_le_mul_of_nonneg_left hS0W (by positivity : (0 : ℝ) ≤ 3 * P.dn n)
       have h2 : 2 * P.dn n * Real.sqrt n * |X.eb ω| ≤ 2 * P.dn n * (P.K * (1.5 * Real.log n)) := by
         have := mul_le_mul_of_nonneg_left (heb.trans (mul_le_mul_of_nonneg_left h2t P.K_pos.le))
           (by positivity : (0 : ℝ) ≤ 2 * P.dn n)
-        linarith
-      nlinarith
+        linarith only [this]
+      linarith only [h1, h2]
     obtain ⟨a, ha⟩ : ∃ a, a = Real.sqrt (X.WJ ω J) := ⟨_, rfl⟩
     obtain ⟨D, hD⟩ : ∃ D, D = P.Dn n := ⟨_, rfl⟩
     rw [← ha] at hPR
@@ -1710,7 +1736,7 @@ theorem lem2_2_tier1 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ} (ht
       rw [hD]; unfold P1Par.Dn; have := P.CR_pos; have := P.K_pos
       exact mul_nonneg (mul_nonneg hδ0 (by positivity)) (by linarith)
     have hsum : (a + 3 * P.dn n * Real.sqrt (X.WT ω X.S0) + 2 * P.dn n * Real.sqrt n * |X.eb ω|) ≤
-        a + D := by linarith
+        a + D := by linarith only [hext]
     have hnn : 0 ≤ a + 3 * P.dn n * Real.sqrt (X.WT ω X.S0) + 2 * P.dn n * Real.sqrt n * |X.eb ω| := by
       positivity
     have hsq' : (a + 3 * P.dn n * Real.sqrt (X.WT ω X.S0) + 2 * P.dn n * Real.sqrt n * |X.eb ω|) ^ 2 ≤
@@ -1727,7 +1753,7 @@ theorem lem2_2_tier1 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ} (ht
       _ ≤ (1 + 5 * P.dn n) * (a + D) ^ 2 := mul_le_mul_of_nonneg_left hsq' h150
       _ = (1 + 5 * P.dn n) * X.WJ ω J + (1 + 5 * P.dn n) * (2 * a * D + D ^ 2) := by
           rw [← ha2]; ring
-      _ ≤ (1 + 5 * P.dn n) * X.WJ ω J + P.om n := by rw [hom]; nlinarith
+      _ ≤ (1 + 5 * P.dn n) * X.WJ ω J + P.om n := by rw [hom]; linarith only [h1, h2]
   have hS0 : X.S0 ∈ X.Omw := by
     rw [X.mem_Omw]
     refine le_min (le_trans X.hS0 X.hmbar1) ?_
@@ -1771,6 +1797,7 @@ lemma card_log_le (hABC : P.CondABC n) {t : ℝ} (ht0 : P.M0s * Real.log n ≤ t
   have := mul_le_mul_of_nonneg_right hS' (by linarith : (0 : ℝ) ≤ Real.log n)
   nlinarith
 
+set_option maxHeartbeats 1600000 in
 /-- Proof of Lemma 2.2, remaining items, for `t` in (2.1). -/
 theorem lem2_2 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
     (ht0 : P.M0s * Real.log n ≤ t) (ht2 : t ≤ Real.log n ^ 2) (hDEF : P.CondDEF n t) {ω : Ω}
@@ -1807,8 +1834,8 @@ theorem lem2_2 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
   rw [Finset.empty_union, I.Lk_empty] at hcr0
   have hPS0 : X.Pe ω X.S0 ≤ 2 * P.CN * t := by
     have h := hN2' X.S0 (le_trans X.hS0 (le_trans X.hmbar1 hmq))
-    have : (X.S0.card : ℝ) * Real.log n ≤ t := hs0l
-    nlinarith [mul_le_mul_of_nonneg_left this hCN.le]
+    have hcL : (X.S0.card : ℝ) * Real.log n ≤ t := hs0l
+    linarith only [h, mul_le_mul_of_nonneg_left hcL hCN.le]
   obtain ⟨m, hm⟩ : ∃ m, m = Real.sqrt (X.mu2 ω) := ⟨_, rfl⟩
   obtain ⟨r, hr⟩ : ∃ r, r = Real.sqrt (X.Pe ω X.S0) := ⟨_, rfl⟩
   rw [← hm, ← hr] at hcr0
@@ -1823,16 +1850,19 @@ theorem lem2_2 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
   have hcrl := (abs_le.mp hcr0)
   have hE2a : 1 / 2 ≤ X.sy2 ω := by
     have h1 : ((n : ℝ) - 1) / 2 ≤ ((n : ℝ) - 1) * X.sy2 ω := by
-      rw [hsy]; nlinarith [sq_nonneg (m - r)]
+      rw [hsy]
+      linarith only [sq_nonneg (m - r), hcrl.1, hm2, hr2, hPS0, he2lo, hd1,
+        mul_nonneg hCN.le (by linarith only [ht1] : (0 : ℝ) ≤ t)]
     exact le_of_mul_le_mul_left (by linarith : ((n : ℝ) - 1) * (1 / 2) ≤ ((n : ℝ) - 1) * X.sy2 ω) hN
   have hE2b : X.sy2 ω ≤ 2 * (P.ME + 1) := by
     have hME := P.ME_pos
     have h1 : ((n : ℝ) - 1) * X.sy2 ω ≤ ((n : ℝ) - 1) * (2 * (P.ME + 1)) := by
       rw [hsy]
-      have h2 : 2 * (r * m) ≤ m ^ 2 / 3 + 3 * r ^ 2 := by nlinarith [sq_nonneg (m / 3 - r)]
+      have h2 : 2 * (r * m) ≤ m ^ 2 / 3 + 3 * r ^ 2 := by
+        linarith only [sq_nonneg (m - 3 * r)]
       have h3 : (4 / 3) * (n * P.ME) ≤ 2 * P.ME * ((n : ℝ) - 1) := by
-        nlinarith [mul_nonneg hME.le (show (0 : ℝ) ≤ 2 / 3 * n - 2 by linarith)]
-      nlinarith
+        linarith only [mul_nonneg hME.le (show (0 : ℝ) ≤ 2 / 3 * n - 2 by linarith only [hn100])]
+      linarith only [hcrl.2, h2, hm2, hr2, hPS0, hE, he2hi, hd1, h3, hN]
     exact le_of_mul_le_mul_left h1 hN
   have hb0 : (b0 : ℝ) = 0.01 := rfl
   have hE2c : 0 < X.b ω := by
@@ -1861,7 +1891,7 @@ theorem lem2_2 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
     have hc := X.card_log_le hABC ht0 hSd
     have h := hN2' S (le_trans (X.card_le_mbar hS) hmq)
     rw [P.CP_eq]
-    nlinarith [mul_le_mul_of_nonneg_left hc hCN.le]
+    linarith only [h, mul_le_mul_of_nonneg_left hc hCN.le]
   have hE4b : ∀ S ∈ X.Omw, S.card ≤ X.s0 + P.j1 n t →
       |X.cr ω S| ≤ Real.sqrt (2 * P.Cx * t * X.Lk ω S) := by
     intro S hS hSd
@@ -1870,10 +1900,12 @@ theorem lem2_2 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
     have h := hN2' (S ∪ X.S0) hU
     have hcu : ((S ∪ X.S0).card : ℝ) ≤ S.card + X.s0 := by exact_mod_cast Finset.card_union_le _ _
     have hPe : X.Pe ω (S ∪ X.S0) ≤ 2 * P.Cx * t := by
-      rw [P.Cx_eq]
-      have := mul_le_mul_of_nonneg_right hcu (by linarith : (0 : ℝ) ≤ Real.log n)
-      have h4 : ((S ∪ X.S0).card : ℝ) * Real.log n ≤ P.Cd * t + t := by nlinarith
-      nlinarith [mul_le_mul_of_nonneg_left h4 hCN.le]
+      have e : 2 * P.Cx * t = P.CN * P.Cd * t + 2 * P.CN * t := by rw [P.Cx_eq]; ring
+      rw [e]
+      have hcu' := mul_le_mul_of_nonneg_right hcu (by linarith only [hl] : (0 : ℝ) ≤ Real.log n)
+      have h4 : ((S ∪ X.S0).card : ℝ) * Real.log n ≤ P.Cd * t + t := by
+        linarith only [hcu', hc, hs0l]
+      linarith only [h, mul_le_mul_of_nonneg_left h4 hCN.le]
     calc |X.cr ω S| ≤ Real.sqrt (X.Pe ω (S ∪ X.S0)) * Real.sqrt (X.Lk ω S) := T1.N3 S
       _ ≤ Real.sqrt (2 * P.Cx * t) * Real.sqrt (X.Lk ω S) :=
           mul_le_mul_of_nonneg_right (Real.sqrt_le_sqrt hPe) (Real.sqrt_nonneg _)
@@ -1964,6 +1996,7 @@ theorem D11 (I : P1DistInputs P n X) {ω : Ω} (hb : 0 < X.b ω) (S : Finset (Fi
 lemma BF_pos (I : P1DistInputs P n X) {ω : Ω} (hb : 0 < X.b ω) (J : Finset (Fin X.p)) :
     0 < X.BF ω J := div_pos (X.ell_pos I hb _) (X.ell_pos I hb _)
 
+set_option maxHeartbeats 1600000 in
 /-- **§2.4, Steps 1–2 (pointwise, on `ℰ_t`)**, in logarithmic form:
 `λ log BF_J ≤ λ log(w(s₀+j)/w(s₀)) - (j/2) log c_D - λ(j/2) log n + ρ_w + λ₂‖𝖶_J‖²/2`. -/
 theorem step12 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
@@ -2016,9 +2049,9 @@ theorem step12 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
     have h2 : ((n : ℝ) - 1) * X.sy2 ω / (((n : ℝ) + 1) * P.g0) ≤ P.rhow := by
       rw [P.rhow_eq, div_le_div_iff₀ (by positivity) hg0]
       have : ((n : ℝ) - 1) * X.sy2 ω ≤ ((n : ℝ) + 1) * (2 * (P.ME + 1)) := by
-        have := mul_le_mul_of_nonneg_left hsy (by linarith : (0 : ℝ) ≤ (n : ℝ) - 1)
-        nlinarith [P.ME_pos]
-      nlinarith [mul_le_mul_of_nonneg_right this hg0.le]
+        have hs1 := mul_le_mul_of_nonneg_left hsy (by linarith only [hn100] : (0 : ℝ) ≤ (n : ℝ) - 1)
+        linarith only [hs1, P.ME_pos]
+      linarith only [mul_le_mul_of_nonneg_right this hg0.le]
     have h3 : 0 ≤ X.chi2 ω J + ((n : ℝ) - 1) * X.sy2 ω / (((n : ℝ) + 1) * P.g0) := by
       have : 0 ≤ ((n : ℝ) - 1) * X.sy2 ω / (((n : ℝ) + 1) * P.g0) := by
         apply div_nonneg (mul_nonneg (by linarith) hsy0) (by positivity)
@@ -2073,7 +2106,10 @@ theorem step12 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
     have hX0 : 0 ≤ (1 + P.eps3 n t) / 2 * (P.om n + P.rhow) := by
       have := P.rhow_pos; positivity
     have h1 := mul_le_of_le_one_left hX0 hlam1
-    nlinarith
+    have hX1 : (1 + P.eps3 n t) / 2 * (P.om n + P.rhow) ≤ P.rhow := by
+      rw [div_mul_eq_mul_div, div_le_iff₀ (by norm_num : (0 : ℝ) < 2)]
+      linarith only [he3]
+    exact h1.trans hX1
   have hlam2 : P.lam * ((1 + P.eps3 n t) / 2 * ((1 + 5 * P.dn n) * X.WJ ω J)) =
       P.lam2 n t * X.WJ ω J / 2 := by unfold P1Par.lam2; ring
   have hDj : P.lam * (-(1 / 2) * (Real.log (X.Dd ω (X.S0 ∪ J)) - Real.log (X.Dd ω X.S0))) ≤
@@ -2083,7 +2119,7 @@ theorem step12 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
     have h0 : ((j : ℝ) / 2) * Real.log P.cD ≤ 0 :=
       mul_nonpos_of_nonneg_of_nonpos (by positivity) hcD1.le
     have h2 : ((j : ℝ) / 2) * Real.log P.cD ≤ P.lam * (((j : ℝ) / 2) * Real.log P.cD) := by
-      nlinarith [mul_nonneg (sub_nonneg.mpr hlam1) (neg_nonneg.mpr h0)]
+      linarith only [mul_nonneg (sub_nonneg.mpr hlam1) (neg_nonneg.mpr h0)]
     have h3 : P.lam * ((j : ℝ) / 2) * Real.log n ≤ P.lam * ((j : ℝ) / 2) * Real.log ((n : ℝ) + 1) :=
       mul_le_mul_of_nonneg_left hlogn1 (by positivity)
     linarith
@@ -2134,6 +2170,7 @@ lemma lr_le (hABC : P.CondABC n) {t : ℝ} (hDEF : P.CondDEF n t) :
   unfold lr
   constructor <;> linarith
 
+set_option maxHeartbeats 1600000 in
 /-- **Step 3 (sum over `|J| = j`, and over `j > j₁`):**
 `∑_{J : j₁ < |J| ≤ m̄} 2 K_j Γ^{j/2} ≤ 8 e^{ρ_w} e^{-4t}`. -/
 theorem step3 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
@@ -2194,7 +2231,7 @@ theorem step3 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
         have h1' : (N.choose m : ℝ) * (X.w (X.s0 + m) / X.w X.s0) ≤ 2 * ((m : ℝ) + 1) ^ X.s0 := by
           have : (1 / 2 : ℝ) ^ m ≤ 1 := pow_le_one₀ (by norm_num) (by norm_num)
           have hpos : 0 ≤ 2 * ((m : ℝ) + 1) ^ X.s0 := by positivity
-          nlinarith
+          exact hD3.trans (mul_le_of_le_one_right hpos this)
         have h2' : Real.log (2 * ((m : ℝ) + 1) ^ X.s0) ≤ Real.log 2 + X.s0 * m := by
           rw [Real.log_mul (by norm_num) (by positivity), Real.log_pow]
           have : Real.log ((m : ℝ) + 1) ≤ m := by
@@ -2212,8 +2249,8 @@ theorem step3 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
         have h2' := Real.log_le_log hCpos h1'
         rw [Real.log_pow] at h2'
         have h3 := X.log_p_le hn1
-        have := mul_le_mul_of_nonneg_left h3 (Nat.cast_nonneg (α := ℝ) m)
-        linarith
+        have h4 := mul_le_mul_of_nonneg_left h3 (Nat.cast_nonneg (α := ℝ) m)
+        linarith only [h2', h4]
       have hsplit : Real.log ((N.choose m : ℝ) * (X.w (X.s0 + m) / X.w X.s0)) =
           Real.log (N.choose m : ℝ) + Real.log (X.w (X.s0 + m) / X.w X.s0) :=
         Real.log_mul hCpos.ne' hwr0.ne'
@@ -2222,8 +2259,8 @@ theorem step3 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
         have hl2 : 0 ≤ Real.log 2 + X.s0 * m := by
           have := Real.log_nonneg (by norm_num : (1 : ℝ) ≤ 2); positivity
         rcases le_or_gt 0 (Real.log ((N.choose m : ℝ) * (X.w (X.s0 + m) / X.w X.s0))) with h | h
-        · nlinarith [mul_le_mul_of_nonneg_right hlam1 h]
-        · nlinarith [mul_nonpos_of_nonneg_of_nonpos hlam.le h.le]
+        · linarith only [mul_le_mul_of_nonneg_right hlam1 h, hCw]
+        · linarith only [mul_nonpos_of_nonneg_of_nonpos hlam.le h.le, hl2]
       rw [hsplit] at hlamCw
       have hth : P.th / (2 * P.vk) = P.lam / 2 - P.A * (1 - P.lam) := P.lam_id2.symm
       have hexp : (N.choose m : ℝ) * (2 * X.Kj m * Real.exp ((m : ℝ) / 2 * Real.log P.Gam)) =
@@ -2239,8 +2276,8 @@ theorem step3 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
       unfold lr
       rw [hth]
       have h1l : (1 - P.lam) * Real.log (N.choose m : ℝ) ≤ (1 - P.lam) * (P.A * m * Real.log n) :=
-        mul_le_mul_of_nonneg_left hClog (by linarith)
-      nlinarith
+        mul_le_mul_of_nonneg_left hClog (by linarith only [hlam1])
+      linarith only [hlamCw, h1l]
     · rw [if_neg hA, mul_zero]
       split_ifs
       · positivity
@@ -2252,7 +2289,8 @@ theorem step3 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
     intro m hm
     simp only [Finset.mem_filter, Finset.mem_range] at hm
     exact Finset.mem_Ico.mpr ⟨hm.2, hm.1⟩
-  have hgeom := geom_sum_Ico_le_of_lt_one (m := P.j1 n t + 1) (n := N + 1) hr0 (by linarith)
+  have hgeom := geom_sum_Ico_le_of_lt_one (m := P.j1 n t + 1) (n := N + 1) hr0
+    (by linarith only [hr2])
   have h4 : 0 ≤ 4 * Real.exp P.rhow := by positivity
   have hrj : r ^ (P.j1 n t + 1) ≤ Real.exp (-(4 * t)) := by
     rw [hr, ← Real.exp_nat_mul]
@@ -2270,7 +2308,7 @@ theorem step3 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
     have h3 : P.Cj * t * (P.th / (4 * P.vk)) = 4 * t := by
       calc P.Cj * t * (P.th / (4 * P.vk)) = P.Cj * P.th / (4 * P.vk) * t := by ring
         _ = 4 * t := by rw [P.Cj_th]
-    nlinarith
+    linarith only [h1, h2, h3, hθl]
   calc ∑ m ∈ (Finset.range (N + 1)).filter (fun m => P.j1 n t < m), 4 * Real.exp P.rhow * r ^ m
       ≤ ∑ m ∈ Finset.Ico (P.j1 n t + 1) (N + 1), 4 * Real.exp P.rhow * r ^ m :=
         Finset.sum_le_sum_of_subset_of_nonneg hsub (fun _ _ _ => by positivity)
@@ -2279,11 +2317,11 @@ theorem step3 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
     _ ≤ 4 * Real.exp P.rhow * (r ^ (P.j1 n t + 1) / (1 - r)) := mul_le_mul_of_nonneg_left hgeom h4
     _ ≤ 4 * Real.exp P.rhow * (2 * r ^ (P.j1 n t + 1)) := by
         apply mul_le_mul_of_nonneg_left _ h4
-        rw [div_le_iff₀ (by linarith)]
+        rw [div_le_iff₀ (by linarith only [hr2])]
         have : 0 ≤ r ^ (P.j1 n t + 1) := pow_nonneg hr0 _
-        nlinarith
+        linarith only [mul_nonneg this (by linarith only [hr2] : (0 : ℝ) ≤ 1 / 2 - r)]
     _ ≤ 8 * Real.exp P.rhow * Real.exp (-(4 * t)) := by
-        nlinarith [mul_le_mul_of_nonneg_left hrj (Real.exp_pos P.rhow).le]
+        linarith only [mul_le_mul_of_nonneg_left hrj (Real.exp_pos P.rhow).le]
 
 /-- `π^w(S) = ℓ(S)/∑_{Ω^w} ℓ` off the failure set (§0.2). -/
 lemma piw_eq (I : P1DistInputs P n X) {ω : Ω} (hexc : ¬ X.exc ω) (hb : 0 < X.b ω) {S : Finset (Fin X.p)}
@@ -2426,6 +2464,7 @@ def F2 (t : ℝ) (ω : Ω) : Prop := X.An * X.V ω (P.j1 n t) ≤ Real.exp (-t)
 /-- The radius `R_{0,j} = {ϰ̄_n(2j + 3x_j)}^{1/2}` of Step 2. -/
 def R0j (j : ℕ) (t : ℝ) : ℝ := Real.sqrt (P.vkn n * (2 * j + 3 * X.xd j t))
 
+set_option maxHeartbeats 1600000 in
 /-- **§2.4, Step 5 (Markov at power `λ`):** `P(ℰ_t ∩ 𝓕₂ᶜ) ≤ e^{-t}`. -/
 theorem step5 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
     (ht0 : P.M0s * Real.log n ≤ t) (ht2 : t ≤ Real.log n ^ 2) (hDEF : P.CondDEF n t) :
@@ -2523,14 +2562,16 @@ theorem step5 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
       have hvkn1 : 1 ≤ P.vkn n := by
         rw [P.vkn_eq]; have := P.bS_pos; have := P.CR_pos
         have : 0 ≤ 24 * P.bS ^ 3 * P.CR * Real.log n / Real.sqrt n := by positivity
-        linarith [P.hvk1]
+        linarith only [this, P.hvk1]
       have hR2 : X.R0j j t ^ 2 = P.vkn n * (2 * j + 3 * X.xd j t) := by
         unfold R0j; rw [Real.sq_sqrt (by positivity)]
       have hR4 : 4 * (j : ℝ) ≤ X.R0j j t ^ 2 := by
         rw [hR2]
-        have : (j : ℝ) ≤ X.xd j t := by
-          unfold xd; have := X.log_p_pos; nlinarith
-        nlinarith
+        have hjx : (j : ℝ) ≤ X.xd j t := by
+          unfold xd; have hlp := X.log_p_pos
+          linarith only [mul_nonneg hj0 hlp.le, ht1]
+        have hY : (0 : ℝ) ≤ 2 * (j : ℝ) + 3 * X.xd j t := by linarith only [hj0, hx]
+        linarith only [mul_le_mul_of_nonneg_right hvkn1 hY, hjx, hj0]
       have hR0 : 0 ≤ X.R0j j t := Real.sqrt_nonneg _
       have hRCR : X.R0j j t ≤ P.CR * Real.log n :=
         P1D.sqrt_le_of_le_sq (by have := P.CR_pos; positivity) (X.Wbound_le hABC hjq ht1 ht2)
@@ -2540,16 +2581,16 @@ theorem step5 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
         have h16 : (4 : ℝ) * 4 ≤ P.bS * P.bS := mul_le_mul hb hb (by norm_num) (by linarith)
         have h96 : 6 * P.bS * (4 * 4) ≤ 6 * P.bS * (P.bS * P.bS) :=
           mul_le_mul_of_nonneg_left h16 (by linarith)
-        nlinarith
+        linarith only [h96, hb]
       have hR16 : X.R0j j t ≤ Real.sqrt n / (16 * P.bS) := (hRCR.trans hABC.c_R).trans hb6
       have hsqn : 0 < Real.sqrt n := Real.sqrt_pos.mpr hn0
       have hkR : P.vk + 24 * P.bS ^ 3 * X.R0j j t / Real.sqrt n ≤ P.vkn n := by
         rw [P.vkn_eq]
         have : 24 * P.bS ^ 3 * X.R0j j t / Real.sqrt n ≤ 24 * P.bS ^ 3 * P.CR * Real.log n / Real.sqrt n := by
           apply div_le_div_of_nonneg_right _ hsqn.le
-          have := mul_le_mul_of_nonneg_left hRCR (by have := P.bS_pos; positivity : (0 : ℝ) ≤ 24 * P.bS ^ 3)
-          linarith
-        linarith
+          have h24 := mul_le_mul_of_nonneg_left hRCR (by have := P.bS_pos; positivity : (0 : ℝ) ≤ 24 * P.bS ^ 3)
+          linarith only [h24]
+        linarith only [this]
       have he2 := hDEF.e2
       have hth := P.th_pos
       have hthA : 0 < P.th / (4 * P.A + 2) := by have := P.A_pos; positivity
@@ -2562,8 +2603,9 @@ theorem step5 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
         have hG1 := P.Gam_ge_one
         have hlG : 0 ≤ Real.log P.Gam := Real.log_nonneg hG1
         have hbase : P.th / (4 * P.A + 2) ≤ 1 - l2 * (P.vk + 24 * P.bS ^ 3 * X.R0j j t / Real.sqrt n) := by
-          linarith
-        have hbpos : 0 < 1 - l2 * (P.vk + 24 * P.bS ^ 3 * X.R0j j t / Real.sqrt n) := by linarith
+          linarith only [hlk]
+        have hbpos : 0 < 1 - l2 * (P.vk + 24 * P.bS ^ 3 * X.R0j j t / Real.sqrt n) := by
+          linarith only [hbase, hthA]
         have h1 : (1 - l2 * (P.vk + 24 * P.bS ^ 3 * X.R0j j t / Real.sqrt n)) ^ (-((j : ℝ) / 2)) ≤
             Real.exp ((j : ℝ) / 2 * Real.log P.Gam) := by
           rw [Real.rpow_def_of_pos hbpos]
@@ -2572,11 +2614,11 @@ theorem step5 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
             have : Real.log (P.th / (4 * P.A + 2)) = -Real.log P.Gam := by
               rw [← P.inv_Gam, one_div, Real.log_inv]
             rw [← this]; exact Real.log_le_log hthA hbase
-          nlinarith [mul_nonneg hj0 (by linarith : (0 : ℝ) ≤
+          linarith only [mul_nonneg hj0 (by linarith only [hlb] : (0 : ℝ) ≤
             Real.log (1 - l2 * (P.vk + 24 * P.bS ^ 3 * X.R0j j t / Real.sqrt n)) + Real.log P.Gam)]
         have h2 : Real.exp (-(2 * X.R0j j t ^ 2)) ≤ Real.exp ((j : ℝ) / 2 * Real.log P.Gam) :=
-          Real.exp_le_exp.mpr (by nlinarith [sq_nonneg (X.R0j j t), mul_nonneg hj0 hlG])
-        linarith
+          Real.exp_le_exp.mpr (by linarith only [sq_nonneg (X.R0j j t), mul_nonneg hj0 hlG])
+        linarith only [h1, h2]
       calc ∫⁻ ω, ENNReal.ofReal (h J ω) ∂X.μ
           = ∫⁻ ω, ENNReal.ofReal (X.Kj j) * ENNReal.ofReal (Real.exp (l2 * X.WJ ω J / 2) *
               (if X.WJ ω J ≤ X.R0j j t ^ 2 then 1 else 0)) ∂X.μ := by
@@ -2624,8 +2666,10 @@ theorem step5 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
           have hC5pos : 0 < P.C5 := by rw [P.C5_eq]; positivity
           rw [← Real.exp_log hC5pos]
           apply Real.exp_le_exp.mpr
-          have := P.M0s_ge.2.2
-          nlinarith [P.M0s_ge.1]
+          have hC5M := P.M0s_ge.2.2
+          have hM1 := mul_le_mul_of_nonneg_left (show (1 : ℝ) ≤ Real.log n by linarith only [hl])
+            (by linarith only [P.M0s_ge.1] : (0 : ℝ) ≤ P.M0s)
+          linarith only [hC5M, hM1, ht0]
         -- `8 e^{ρ} e^{-4t} A^λ ≤ e^{-t} e^{-λt}`
         have ht' : Real.exp (-t) * Real.exp (-(P.lam * t)) = Real.exp (-t - P.lam * t) := by
           rw [← Real.exp_add]; ring_nf
@@ -2638,12 +2682,13 @@ theorem step5 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
           have e2 : Real.exp (-(4 * t)) * Real.exp t = Real.exp (-t - t) * Real.exp (-t) := by
             rw [← Real.exp_add, ← Real.exp_add]; ring_nf
           have e3 : Real.exp (-t - t) ≤ Real.exp (-t - P.lam * t) :=
-            Real.exp_le_exp.mpr (by nlinarith)
+            Real.exp_le_exp.mpr (by
+              linarith only [mul_le_mul_of_nonneg_right hlam1 (by linarith only [ht1] : (0 : ℝ) ≤ t)])
           have e4 : 16 * (4 : ℝ) ^ X.s0 * Real.exp P.rhow * Real.exp (-t) ≤ 1 := by
             have := mul_le_mul_of_nonneg_right
               (show 16 * (4 : ℝ) ^ X.s0 * Real.exp P.rhow ≤ Real.exp t by
-                nlinarith [mul_le_mul_of_nonneg_right hs04
-                  (by positivity : (0 : ℝ) ≤ 16 * Real.exp P.rhow)]) (Real.exp_pos (-t)).le
+                linarith only [mul_le_mul_of_nonneg_right hs04
+                  (by positivity : (0 : ℝ) ≤ 16 * Real.exp P.rhow), hC5]) (Real.exp_pos (-t)).le
             rwa [← Real.exp_add, add_neg_cancel, Real.exp_zero] at this
           calc 8 * Real.exp P.rhow * Real.exp (-(4 * t)) * (2 * 4 ^ X.s0 * Real.exp t)
               = (16 * 4 ^ X.s0 * Real.exp P.rhow * Real.exp (-t)) * Real.exp (-t - t) := by
@@ -2651,10 +2696,11 @@ theorem step5 (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
                   16 * 4 ^ X.s0 * Real.exp P.rhow * (Real.exp (-(4 * t)) * Real.exp t) by ring, e2]; ring
             _ ≤ 1 * Real.exp (-t - t) := mul_le_mul_of_nonneg_right e4 (Real.exp_pos _).le
             _ ≤ Real.exp (-t - P.lam * t) := by rw [one_mul]; exact e3
-        linarith
+        linarith only [key, key2]
 
 /-! ## §2.5 Small far models (deterministic on `ℰ_t`) -/
 
+set_option maxHeartbeats 1600000 in
 /-- The core of §2.5: `ν log((2b + Q_S)/(2b + Q_{S₀})) ≥ 3t` for far `S`. -/
 theorem far_core (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
     (ht0 : P.M0s * Real.log n ≤ t) (ht2 : t ≤ Real.log n ^ 2) (hDEF : P.CondDEF n t) {ω : Ω}
@@ -2675,10 +2721,11 @@ theorem far_core (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
   have hcr := T2.E4b S hS hSd
   have hPe := T2.E4a S hS hSd
   have hsq : Real.sqrt (2 * P.Cx * t * X.Lk ω S) ≤ X.Lk ω S / 4 := by
-    apply P1D.sqrt_le_of_le_sq (by linarith)
-    have h32 : 32 * P.Cx * t ≤ X.Lk ω S := by nlinarith
-    have := mul_le_mul_of_nonneg_left h32 hL0
-    nlinarith
+    apply P1D.sqrt_le_of_le_sq (by linarith only [hL0])
+    have h32 : 32 * P.Cx * t ≤ X.Lk ω S := by
+      linarith only [mul_le_mul_of_nonneg_right hL32 (by linarith only [ht1] : (0 : ℝ) ≤ t), hL]
+    have h32' := mul_le_mul_of_nonneg_left h32 hL0
+    linarith only [h32']
   have hQS : X.Lk ω S - 2 * (X.Lk ω S / 4) + X.e2 ω - P.CP * t ≤ X.Q ω S := by
     rw [I.Qdecomp ω S]
     have := (abs_le.mp (hcr.trans hsq)).1
@@ -2688,18 +2735,20 @@ theorem far_core (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
     have h := I.D4 ω
     have hE := T1.E0_des.E; have hC := T1.E0_des.C
     have hmt : (X.mu2 ω + X.th2 ω) / n ≤ P.B := by
-      rw [div_le_iff₀ (by linarith), P.B_eq]; nlinarith
+      rw [div_le_iff₀ (by linarith), P.B_eq]; linarith only [hE, hC]
     linarith
   have hD : P.Lam * t / 4 ≤ X.Q ω S - X.Q ω X.S0 := by
-    have h1 : P.CP * t ≤ X.Lk ω S / 8 := by nlinarith
-    have h2 : P.B ≤ X.Lk ω S / 8 := by nlinarith
-    nlinarith
+    have h1 : P.CP * t ≤ X.Lk ω S / 8 := by
+      linarith only [mul_le_mul_of_nonneg_right hL8P (by linarith only [ht1] : (0 : ℝ) ≤ t), hL]
+    have h2 : P.B ≤ X.Lk ω S / 8 := by
+      linarith only [hL8B, mul_le_mul_of_nonneg_left ht1 hLam.le, hL]
+    linarith only [hQS, hQ0, h1, h2, hL]
   -- `0 < 2b + Q_{S₀} ≤ 2N`
   have hb := T2.E2c
   have hQ0nn := I.Q_nn ω X.S0
   have hden0 : 0 < 2 * X.b ω + X.Q ω X.S0 := by linarith
   have he2 : X.e2 ω ≤ ((n : ℝ) - 1) * (1 + P.eps1 n t) := by
-    have := (abs_le.mp T1.E1a).2; have := T1.E1b; nlinarith
+    have he1 := (abs_le.mp T1.E1a).2; have he2 := T1.E1b; linarith only [he1, he2]
   have hden : 2 * X.b ω + X.Q ω X.S0 ≤ 2 * ((n : ℝ) - 1) := by
     have := T2.E2d; have := hDEF.d3; linarith
   -- the ratio
@@ -2708,8 +2757,8 @@ theorem far_core (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
   have hu2 : u0 * (2 * ((n : ℝ) - 1)) = P.Lam * t / 4 := by rw [hu0]; field_simp <;> ring
   have hratio : 1 + u0 ≤ (2 * X.b ω + X.Q ω S) / (2 * X.b ω + X.Q ω X.S0) := by
     rw [le_div_iff₀ hden0]
-    have := mul_le_mul_of_nonneg_left hden hu00
-    nlinarith
+    have hu := mul_le_mul_of_nonneg_left hden hu00
+    linarith only [hu, hu2, hD]
   have hQSpos : 0 < 2 * X.b ω + X.Q ω S := by linarith [I.Q_nn ω S]
   have hlog : Real.log (1 + u0) ≤
       Real.log (2 * X.b ω + X.Q ω S) - Real.log (2 * X.b ω + X.Q ω X.S0) := by
@@ -2730,13 +2779,13 @@ theorem far_core (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
     have h6 : 3 * t ≤ (n : ℝ) / 2 * Real.log 2 := by
       have k1 := mul_le_mul_of_nonneg_right hd4 hl2.le
       have k2 := mul_le_mul_of_nonneg_left hL48' (by linarith : (0 : ℝ) ≤ t)
-      nlinarith
+      linarith only [k1, k2]
     calc 3 * t ≤ (n : ℝ) / 2 * Real.log 2 := h6
       _ ≤ X.nu * Real.log (1 + u0) := mul_le_mul hnu1 h1 hl2.le hnu0
       _ ≤ _ := mul_le_mul_of_nonneg_left hlog hnu0
   · -- `u₀ < 1`: `log(1 + u₀) ≥ u₀ log 2`
     have h2u : (2 : ℝ) ^ u0 ≤ 1 + u0 := by
-      have := Real.rpow_one_add_le_one_add_mul_self (s := 1) (by norm_num) hu00 hu.le
+      have := rpow_one_add_le_one_add_mul_self (s := 1) (by norm_num) hu00 hu.le
       norm_num at this; linarith
     have h1 : u0 * Real.log 2 ≤ Real.log (1 + u0) := by
       rw [← Real.log_rpow (by norm_num)]; exact Real.log_le_log (by positivity) h2u
@@ -2744,7 +2793,7 @@ theorem far_core (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
     have h3 : 3 * t ≤ ((n : ℝ) - 1) / 2 * u0 * Real.log 2 := by
       rw [hnuu]
       have k2 := mul_le_mul_of_nonneg_left hL48' (by linarith : (0 : ℝ) ≤ t)
-      nlinarith
+      linarith only [k2]
     calc 3 * t ≤ ((n : ℝ) - 1) / 2 * u0 * Real.log 2 := h3
       _ = ((n : ℝ) - 1) / 2 * (u0 * Real.log 2) := by ring
       _ ≤ X.nu * Real.log (1 + u0) := mul_le_mul hnu2 h1 (by positivity) hnu0
@@ -2812,8 +2861,9 @@ theorem far (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
             have hl := P.log_ge_8 hABC
             have := mul_le_mul_of_nonneg_left hl (Nat.cast_nonneg (α := ℝ) P.s)
             linarith
-          have := mul_le_mul_of_nonneg_left hl2 (by positivity : (0 : ℝ) ≤ X.s0 + 1)
-          nlinarith
+          have h2s := mul_le_mul_of_nonneg_left hl2 (by positivity : (0 : ℝ) ≤ X.s0 + 1)
+          have hl8 := P.log_ge_8 hABC
+          linarith only [h2s, hs0, hs8, h16, hl8]
   calc _ ≤ ∑ S ∈ X.Omw.filter (fun S => S.card ≤ X.s0 + P.j1 n t ∧ P.Lam * t < X.Lk ω S),
         X.w S.card / X.w X.s0 * E := Finset.sum_le_sum hterm
     _ = (∑ S ∈ X.Omw.filter (fun S => S.card ≤ X.s0 + P.j1 n t ∧ P.Lam * t < X.Lk ω S),
@@ -2825,6 +2875,7 @@ theorem far (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
 
 /-! ## §2.6 Good models (deterministic on `ℰ_t`, plus conditional laws of draws) -/
 
+set_option maxHeartbeats 1600000 in
 /-- **§2.6:** for every good `S` (`|S| ≤ d_t`, `𝖫_S ≤ Λt`), on `ℰ_t`,
 `Π^w(‖μ̂ - μ‖² > C_X t or |v - 1| > C_X √(t/n), S ∣ y) ≤ 3e^{-t} π^w(S)`. -/
 theorem good_slice (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
@@ -2868,14 +2919,20 @@ theorem good_slice (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
   have hy0 : 0 ≤ y := by rw [hy]; exact Real.sqrt_nonneg _
   obtain ⟨r, hr⟩ : ∃ r, r = Real.sqrt (n * t) := ⟨_, rfl⟩
   have hr2 : r ^ 2 = n * t := by rw [hr]; exact Real.sq_sqrt (by positivity)
-  have hr1 : 1 ≤ r := by rw [hr]; apply P1D.le_sqrt_of_sq_le zero_le_one; nlinarith
-  have htr : t ≤ r := by rw [hr]; apply P1D.le_sqrt_of_sq_le (by linarith); nlinarith
+  have hr1 : 1 ≤ r := by
+    rw [hr]; apply P1D.le_sqrt_of_sq_le zero_le_one
+    have hnt := mul_le_mul hn100 ht1 zero_le_one (by linarith only [hn100])
+    linarith only [hnt]
+  have htr : t ≤ r := by
+    rw [hr]; apply P1D.le_sqrt_of_sq_le (by linarith only [ht1])
+    linarith only [mul_le_mul_of_nonneg_right htn (by linarith only [ht1] : (0 : ℝ) ≤ t)]
   have hyr : y * n = r := by
     rw [hy, hr, mul_comm, P1D.mul_sqrt_div hn0 (by linarith), mul_comm]
   have hCv := hDEF.d5
   rw [← hy] at hCv
   have hCv12 := P.Cv_ge
-  have hy6 : 6 * y ≤ 1 / 2 := by nlinarith
+  have hy6 : 6 * y ≤ 1 / 2 := by
+    linarith only [mul_le_mul_of_nonneg_right hCv12 hy0, hCv]
   -- scale: `|2β/n - 1| ≤ C_β' √(t/n)`
   have hL0 := I.Lk_nn ω S
   have hcr := T2.E4b S hS hSd
@@ -2885,13 +2942,13 @@ theorem good_slice (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
     have hLam := P.Lam_pos
     apply P1D.sqrt_le_of_le_sq (by positivity)
     rw [mul_pow, Real.sq_sqrt (by positivity)]
-    have := mul_le_mul_of_nonneg_left hL (by positivity : (0 : ℝ) ≤ 2 * P.Cx * t)
-    nlinarith
+    have hcl := mul_le_mul_of_nonneg_left hL (by positivity : (0 : ℝ) ≤ 2 * P.Cx * t)
+    linarith only [hcl]
   have hQe : |X.Q ω S - X.e2 ω| ≤ P.CQ * t := by
     rw [I.Qdecomp ω S, P.CQ_eq]
     have h1 := abs_le.mp (hcr.trans hsqrt)
     have h2 := I.eMe_nn ω S; have h3 := I.eMe_le ω S
-    rw [abs_le]; constructor <;> nlinarith
+    rw [abs_le]; constructor <;> linarith only [h1.1, h1.2, h2, h3, hPe, hL0, hL]
   have hE1 := abs_le.mp T1.E1a
   rw [← hr] at hE1
   have h2b := T2.E2d
@@ -2904,7 +2961,8 @@ theorem good_slice (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
     have hbb := P.bbar_pos
     have k1 := mul_le_mul_of_nonneg_left htr hCQ.le
     have k2 := mul_le_mul_of_nonneg_left hr1 hbb.le
-    rw [hβ, abs_le]; constructor <;> nlinarith
+    rw [hβ, abs_le]
+    constructor <;> linarith only [hQe'.1, hQe'.2, hE1.1, hE1.2, h2b, hb, k1, k2, hr1, hbb]
   -- the window for `v`, from the two Gamma tails
   have hvwin : ∀ d, X.mdl d = S → d ∉ A1 → d ∉ A2 → |X.vD d - 1| ≤ P.Cv * y := by
     intro d hd h1 h2
@@ -2914,27 +2972,28 @@ theorem good_slice (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
     have hG2 : X.nu - Real.sqrt (2 * X.nu * t) < X.GS ω S d := by
       by_contra hc; apply h2; rw [hA2]; exact ⟨hd, not_lt.mp hc⟩
     have hGeq : X.GS ω S d * X.vD d = β := by
-      unfold GS; rw [← hβ]; field_simp
+      unfold GS; rw [← hβ]; exact div_mul_cancel₀ β hv.ne'
     have hs2 : Real.sqrt (2 * X.nu * t) ≤ 1.5 * r := by
-      apply P1D.sqrt_le_of_le_sq (by linarith)
-      rw [mul_pow, hr2, X.nu_eq]; nlinarith
+      apply P1D.sqrt_le_of_le_sq (by linarith only [hr1])
+      rw [mul_pow, hr2, X.nu_eq]
+      linarith only [mul_le_mul_of_nonneg_right hn100 (by linarith only [ht1] : (0 : ℝ) ≤ t), ht1]
     have h2nu : 2 * X.nu = n + 0.02 := by rw [X.nu_eq]; ring
     have hg : |2 * X.GS ω S d / n - 1| ≤ 6 * y := by
       rw [show 2 * X.GS ω S d / n - 1 = (2 * X.GS ω S d - n) / n by field_simp, abs_div,
         abs_of_pos hn0, div_le_iff₀ hn0, mul_assoc, hyr]
-      rw [abs_le]; constructor <;> nlinarith
+      rw [abs_le]; constructor <;> linarith only [hG1, hG2, hs2, h2nu, htr, hr1]
     -- `(v - 1)(2𝖦/n) = (2β/n - 1) - (2𝖦/n - 1)`
     have hkey : (X.vD d - 1) * (2 * X.GS ω S d / n) =
         (2 * β / n - 1) - (2 * X.GS ω S d / n - 1) := by
-      rw [← hGeq]; field_simp <;> ring
+      rw [← hGeq]; ring
     have hgpos : 1 / 2 ≤ 2 * X.GS ω S d / n := by
-      have := (abs_le.mp hg).1; linarith
+      have hg1 := (abs_le.mp hg).1; linarith only [hg1, hy6]
     have habs : |X.vD d - 1| * (2 * X.GS ω S d / n) ≤ (P.Cb + 6) * y := by
       rw [← abs_of_pos (by linarith : (0 : ℝ) < 2 * X.GS ω S d / n), ← abs_mul, hkey]
-      have := abs_le.mp ha; have := abs_le.mp hg
-      rw [abs_le]; constructor <;> nlinarith
+      have ha' := abs_le.mp ha; have hg' := abs_le.mp hg
+      rw [abs_le]; constructor <;> linarith only [ha'.1, ha'.2, hg'.1, hg'.2]
     rw [P.Cv_eq]
-    nlinarith [mul_le_mul_of_nonneg_left hgpos (abs_nonneg (X.vD d - 1))]
+    linarith only [mul_le_mul_of_nonneg_left hgpos (abs_nonneg (X.vD d - 1)), habs]
   -- inclusion
   have hsub : {d | X.mdl d = S} ∩
       {d | P.CX * t < X.muErr ω d ∨ P.CX * Real.sqrt (t / n) < |X.vD d - 1|} ⊆ A1 ∪ A2 ∪ A3 := by
@@ -2948,15 +3007,15 @@ theorem good_slice (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
     have hvle : |X.vD d - 1| ≤ P.CX * y :=
       hvw.trans (mul_le_mul_of_nonneg_right P.CX_ge.2 hy0)
     have hv2 : X.vD d ≤ 2 := by
-      have := (abs_le.mp hvw).2; linarith
+      have hv1 := (abs_le.mp hvw).2; linarith only [hv1, hCv]
     have hchi : X.chiD ω d < 2 * (S.card : ℝ) * Real.log 2 + 4 * t := by
       by_contra hc; apply h3; rw [hA3]; exact ⟨hd, not_lt.mp hc⟩
     have hcard := X.card_log_le hABC ht0 hSd
     have hl2 : Real.log 2 ≤ Real.log n := Real.log_le_log (by norm_num) (by linarith)
     have hchi' : X.chiD ω d ≤ (2 * P.Cd + 4) * t := by
-      have : (S.card : ℝ) * Real.log 2 ≤ (S.card : ℝ) * Real.log n :=
+      have hcl : (S.card : ℝ) * Real.log 2 ≤ (S.card : ℝ) * Real.log n :=
         mul_le_mul_of_nonneg_left hl2 (Nat.cast_nonneg _)
-      nlinarith
+      linarith only [hchi, hcl, hcard]
     have hmu := I.muErr_le ω d
     rw [hd] at hmu
     have hctr := I.ctr_le ω S
@@ -2964,11 +3023,11 @@ theorem good_slice (hABC : P.CondABC n) (I : P1DistInputs P n X) {t : ℝ}
     have hvc : X.vD d * X.chiD ω d ≤ 2 * ((2 * P.Cd + 4) * t) :=
       mul_le_mul hv2 hchi' hchi0 (by norm_num)
     have hmuX : X.muErr ω d ≤ P.CX * t := by
-      have := mul_le_mul_of_nonneg_right P.CX_ge.1 (by linarith : (0 : ℝ) ≤ t)
-      nlinarith
+      have hcx := mul_le_mul_of_nonneg_right P.CX_ge.1 (by linarith only [ht1] : (0 : ℝ) ≤ t)
+      linarith only [hcx, hmu, hvc, hctr, hPe, hL]
     rcases hbad with hb1 | hb2
-    · linarith
-    · rw [← hy] at hb2; linarith
+    · linarith only [hb1, hmuX]
+    · rw [← hy] at hb2; linarith only [hb2, hvle]
   calc X.post ω ({d | X.mdl d = S} ∩
         {d | P.CX * t < X.muErr ω d ∨ P.CX * Real.sqrt (t / n) < |X.vD d - 1|})
       ≤ X.post ω (A1 ∪ A2 ∪ A3) := measure_mono hsub
