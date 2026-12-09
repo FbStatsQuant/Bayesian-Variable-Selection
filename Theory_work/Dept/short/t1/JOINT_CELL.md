@@ -152,3 +152,30 @@ smoother keeps `A2:smoother`(b)–(e) verbatim with $\frac n{n+1}$ and the lower
 
 Note on `lem:B-aux-ridge`: Theorem 1's writing wave places it next to the fixed-design lemma (general $c$, used at
 $c=\frac12,2$). Cor 2G cites (a), (b) at $c=1$, so the label and letters stay wherever it sits.
+
+## 10. T2's co-signature (2026-12-08 night) and its conditions
+
+The T2 orchestrator co-signed the joint section of T1's CP-A. Record: `Theory_work/Dept/short/t2/JOINT_COSIGN.md` on
+`dept/theory-t2-short` (3107bc47), with the clause list per item. Conditions, as they bind the one-copy merge (D5):
+
+1. **The stronger statement survives, in two places.**
+   - *Smoother and determinant.* Theorem 2's Part C uses: $0\preceq\mathsf M\preceq\frac n{n+1}P$; under
+     $\lambda_{\min}(G)\ge g$, $\mathsf M\succeq\frac n{n+1}\big(1-\frac1{(n+1)g}\big)P$; monotone in the column set; for $j$
+     adjoined columns $1\le D'/D\le(n+1)^j$ unconditionally and $D'/D\ge[(n+1)/(1+1/g)]^j$ under a floor on the larger set
+     only. The merged lemma carries these (`lem:B-score`(f) is then a corollary), or the pair stays as two copies.
+   - *Chi-square.* `lem:B-aux-chi` lacks "if $d\le d'$ then $P(\chi^2_d\ge t)\le P(\chi^2_{d'}\ge t)$", which Theorem 2 uses.
+     One line to add to the surviving copy.
+2. **Twin list, additions:** `A2:slab` ↔ the sketch inside `lem:B-score`(g) and `lem:B-aux-ridge`(a); `A2:smoother`(d) ↔
+   `lem:B-score`(c); `A2:smoother`(e) ↔ `lem:B-score`(b), (d), `lem:B-aux-det`(b). Outside the cell: the cutoff and the
+   rate lower bound are T2-only; `A2:summaries` ↔ `lem:B-post` is LATER (A.6 stays in §A.3 until then).
+3. **`rem:th-thresholds`.** Superseded by later rulings: HQ had T2's stub deleted, and T1 consented that T2's deletion
+   commit redirects the three density-side pointers to $C_q$ (`A0a` l.85–86, `A0b` l.68, `A0c` l.295–299) to `eq:csel`.
+4. **Notation.** Superseded: the final notation is the working proofs' (HQ, condition confirmed), so §A.3 needs no
+   bridge; the §A.1-sourced units are transliterated instead.
+5. **Design lemma, what Theorem 2 needs:** (a) the band $[\frac12,2]$ for all $j\le p$ with $c_1=1/576$; (c) the lower
+   isometry with factor $\frac12$ for $(a,u)$ on at most $q$ nonzeros, $c_2=10^{-5}$, with measurability; (e); the
+   sub-Gaussian facts (i), (ii) and (iv) with its coefficients 16 and 8. T1's new unit `tex/T1_design.tex` keeps all of
+   these unchanged. (T2 also asked for (e) in the general form $u^\top G_Tu\ge\frac n4\lambda_{\min}(\Gamma_T)\lVert u\rVert^2$;
+   HQ later ruled that this general display is not added for Cor 2G's sake. (e) keeps its present statement, and the
+   general inequality stays a line of its proof.)
+6. Figure for T2's selection branch: about 868 lines, 14.5 pp.
