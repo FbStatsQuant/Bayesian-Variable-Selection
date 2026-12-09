@@ -1361,3 +1361,15 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - **Purpose:** 3122874 (rep 61) has an ≈40% risk of timing out at 19:30 CST.
   - **Conditions:** the fb31 cap check keeps BQTF's reserve free; cancel at once if BQTF is blocked; cancel if 3122874 passes first.
 - 2026-12-09 (night). **NOTS Lean cap confirmed at 4/64** for all SMC Lean work (Theory's brief updated from 2/32). Owls Lean is unavailable (BNP hold), so there are no Owls builds tonight.
+- 2026-12-09 (night). **Cor 2G CP-B SIGNED by HQ** with consultants Astra 6.2 and Fable 5.2 CP (both: sign with conditions; nothing blocking).
+  - **Merged to main:** dept/theory-a1-short beae3dc1 (misspec branch removed + shortened Cor 2G) and dept/theory-c2g-short 05ec9c12 (CP-B record).
+  - **HQ build check:** clean 3-pass build of main: 223 pp, 0 undefined refs/cites, 0 multiply-defined, 0 errors.
+  - **Result:** the Cor 2G proof goes 30 → 22 pp (−27%); 27 TODOs closed; the paper goes 243 → 223 pp.
+  - **Same proof:** assumptions, statement, constants, rates, events and lemma roles are unchanged. About 20 steps were sampled, line-matched to the constant.
+  - **Conditions:**
+    - correct the misquote of B_assumptions l.557 in CP-B §5;
+    - forward CP-B §3 items 14–22 to the Lean Dept (E3(ii) needs s_0 ≤ q; (D6) has a general floor).
+  - **Owner items:**
+    - **(a) Sign-design wording.** B2 l.159, B_assumptions l.557 and the signed COR2G.md §A claim the failure for sign designs in general; the proof covers i.i.d. UNIFORM signs only. The fix is to reword to "independent uniform signs" (pre-existing defect); extending the proof would be new maths.
+    - **(b) Not literally the same text:** A4:lemSZ has a new proof via Thm 1 (the old one rested on an unported lemma), and (F_λ) uses the original's alternative form with the same constant.
+    - **(c) Threshold:** the new δ_n weakly enlarges the unprinted threshold n_I.
