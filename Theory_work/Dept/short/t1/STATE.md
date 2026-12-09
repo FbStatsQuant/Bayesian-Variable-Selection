@@ -27,6 +27,25 @@ Team context: `TEAM_BRIEF.md` (§8 = HQ orders of 2026-12-08).
     verbatim statements). `LEAN_HANDOFF.md` is v1.0.
   - Still to do after CP-B: O1a gate; D5 (after T2's Tools file); R6 consolidation of the design statements (Astra
     major 3, deferred); Astra's further cuts (46–76 lines).
+- **CP-B SENT (2026-12-09, about 08:35 CST).** Port pushed: `dept/theory-a1-short` tip **`c1ee9f97`** (`d1c09008` the
+  port + `c1ee9f97` four placement/wording points), on T2's `a601de04`. The PORT agent built on `c5bb1840`
+  (`9d1e5c92`, `eb7178df`, local branch `port/t1-thm1-p2`); T2's typesetting commit landed under it, so the lead
+  replayed both commits by cherry-pick on `a601de04` (local branch `port/t1-thm1-p3`, scratch worktree) and rebuilt:
+  195 pages, 0 undefined references, 0 undefined citations, 0 multiply defined labels, 0 errors. Document:
+  `THM1_SHORT.md` @ `777e5ea5`. Waiting for HQ's signature.
+- **O1a after its gate:** third Fable PASS WITH FIXES (section "O1a" of `CHECK_F3.md`), Astra AGREE WITH CHANGES
+  (`audit/ASTRA_O1a_review.md`), all fixes applied by `tex_wp/O1a/fixes_gate.py` (commit `cbc46619`); the third Fable is
+  re-reading the two passages the lead worded. With O1a the units measure 18 pages (bridge not included), 0 errors,
+  0 overfull boxes; contraction unit 140 → 117 lines. **Not in the paper.** It goes in as its own commit on
+  `dept/theory-a1-short` after (1) the manager sends the Lean SHA that passes the O1 build and the third Fable re-reads
+  the Lean statements against it (lines listed in its report), and (2) the port: replace the contraction block and the
+  four passages of the proof in `A1_thm1.tex`, rename `T1s:mn` → `eq:B-mnt`, drop the transfer rows of `A0b_notation`
+  and the three bibliography keys if unused. Withdrawn if the Lean build needs more than tactic-level fixes.
+- **D5 can start once both CP-Bs are signed:** T2's tools file `A0t_tools.tex` is on the branch (`ab7a4a37`). Inputs:
+  `tex_wp/J3_additions.tex`, `J3_crosswalk.tex`, `J3.notes.md`, `JOINT_CELL.md` §7, §10. The bridge paragraph goes
+  with it. Gate: a Fable who wrote neither copy, against both signed proofs.
+- W6 (notes line ranges, `REMOVED_MERGED.md`, `CORRESPONDENCE_INDEX.md`) still running; its edits to
+  `tex/*.notes.md` are uncommitted until it reports.
 - **Where things stand (2026-12-08, about 22:45 CST):** **HQ SIGNED CP-A** (v1.1; rulings below). **Writing wave
   running. CP-B is due at 05:00 CST on 2026-12-09.**
 - **HQ's rulings (from the manager's thread; full text in HQ_DECISIONS on main):**
