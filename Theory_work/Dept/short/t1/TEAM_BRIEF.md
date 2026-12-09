@@ -111,3 +111,12 @@ Write one Markdown file at the path given in your task. Keep it under about 300 
 Consequences for the reports: every proposed cut is tagged with its kind (TANGENT / DUPLICATE / INLINE / BOOKKEEPING /
 WRITING / EXACT-CITATION). Anything that changes an event, a decomposition, a union-bound order or replaces a proof goes
 under "Owner options" only, in a few lines, with its estimated saving.
+
+## 10. Owner refinement, 2026-12-08 (relayed by HQ; refines §9)
+- **Priority 1 (main, first):** the same proof, made as efficient as humanly possible (§9 applies in full).
+- **Priority 2 (door open, high bar):** a NEW strategy under the SAME assumptions and statement.
+  - Only once the same-proof floor is known (the CP-A estimate), and only if that floor is still long.
+  - Scouting is limited to one Fable plus helpers, at sketch level only.
+  - Dossier per candidate route: the sketch; estimated length against the floor; error risk; Lean impact (the existing
+    Theorem 1 Lean code would be rewritten); verification plan; confidence.
+  - The owner decides. Nothing is carried out without his go.

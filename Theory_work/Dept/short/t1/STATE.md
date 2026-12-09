@@ -37,6 +37,13 @@ EXACTLY a step the proof already does (each listed at CP-A). Route changes: list
 An old ↔ new correspondence table for every main step is kept (Astra and HQ check it at CP-B). Full text:
 `TEAM_BRIEF.md` §9.
 
+**Owner refinement (2026-12-08, via HQ; `TEAM_BRIEF.md` §10).** Priority 1: the same proof, as efficient as humanly
+possible. Priority 2 (high bar): a new strategy under the same assumptions and statement, scouted only after the
+same-proof floor is known at CP-A and only if that floor is still long; one Fable plus helpers, sketch level; a
+dossier per route (sketch, length vs floor, error risk, Lean impact, verification plan, confidence); the owner
+decides, nothing is carried out without his go. Inputs already in hand for that scouting: `audit/N1_routes.md` and
+the owner-options sections of the other reports. No scouting has started.
+
 ## Phase
 **CP-A in progress.** Method (HQ): critical path first, cut what is off it, rebuild straight along it; §A.1 is the
 main target; clean is a hard constraint. Nothing is rewritten before HQ signs CP-A.
@@ -89,7 +96,8 @@ Astra reviews the CP-A plan once the lead has merged the reports.
 - 2026-12-08: **HOLD.** No rewrite of any tool that §A.3 Parts A–B and §A.1.6/7/8/12 both prove until T2's
   comparison and redirect table arrives (one-copy tools: T1 decides, T2 co-signs).
 - 2026-12-08: told T2 that Thm 1 needs from `def:B-fd` only (E), (C), (ND) and the cutoff $m_n(t)$ (A0d 67–72), which
-  the Thm 1 part will carry; `def:B-msharp`, `prop:B-cutoff`, (F_λ), (F_w), (BM), $J^{m samp}_n$ are T2's to remove.
+  the Thm 1 part will carry; `def:B-msharp`, `prop:B-cutoff`, (F_λ), (F_w), (BM), $J^{
+m samp}_n$ are T2's to remove.
   `A1_thm1.tex` line 306 cites `def:B-msharp` for $m_n(t)$: a wrong pointer, to fix in the rewrite.
 
 ## Next

@@ -88,7 +88,7 @@ Not used in A1 (cited in A1 but explicitly "cross-checks only, not premises"): `
 | 97–121 `prop:B-conc` (a)–(g) | 203–401 proof (199 lines) | no repeat inside; but A0e:18–56 restates the whole statement (above) | yes, ≈ 60 lines via folding `B-des` |
 | 123–128 setting of the contraction bound | 733–748 "The case of unit noise" (re-states $\sigs^2=1$, $j_t$, $d_{\rm tr}$, the four events, $\mathcal E^{\rm if}_t$ …) | ≈ 12 lines | yes, ≈ 12 lines |
 | 130–154 `prop:B-contract` incl. 144–153 bullets (four events) | 732–814 proof re-defines each event and re-derives $C_T$, $C_{\rm ct}$, $C'_{\rm ct}=33$ | the 10-line bullet list and 3 constant lines are repeated | yes, ≈ 15 lines |
-| 156–158 remark on $\mathcal E^{\rm int}_t$ | 735–738 | repeated | yes, 3 lines |
+| 156–158 remark on $\mathcal E^{\rm int}_t$ | 736–739 | repeated | yes, 3 lines |
 | 160–176 setting of fixed-design selection, eq `B-csel` | 821–843 "Notation of the proof", "Constants" ($j_0$, $C_{\rm fd}$, $c_0$ "as in eq `B-csel`") | ≈ 10 lines | yes, ≈ 10 lines (**but dead, §4**) |
 | 178–190 `prop:B-fd` (a),(b) + $K_\eta,N_\eta$ | 862–872 `lem:B-aux-fd`(i),(ii) = same claims at each $n$; 1066–1080 proof of `prop:B-fd` (Markov; 15 lines) | `B-fd` ≡ `B-aux-fd` + Markov | yes ≈ 30 lines (state the lemma once) (**dead, §4**) |
 | 192–200 `prop:B-fd-exp` | 1081–1086 proof = "take $n_{\rm E}:=n_{\rm fd}$ … is (ii)" | 6-line proof of a restatement | yes (**dead**) |
@@ -127,7 +127,7 @@ Outside the file: **no** reference from A1–A7, B, B2, main text. The inputs th
 | 261–299 | proof `th-mis`(ii) | `thm:th-mis`: A0-int. | OFF | A3:297–328 (`A3:sec-ii`; PDF A.4.7) |
 | 300–411 | proof `th-mis`(i), `rem:B-F2-all` (no refs) | — | OFF | A3:329–432 (`A3:sec-i`; A.4.8) |
 | 412–478 | proof `th-mis`(iii) | — | OFF | A3:433–513 (`A3:sec-iii`; A.4.9) |
-| 479–485 | `rem:B-M-moment` (no refs) | — | OFF | A3:514–568 (`A3:sec-setting`) and A3:776–  (`A3:sec-comm`) |
+| 479–485 | `rem:B-M-moment` (no refs) | — | OFF | A3:514–568 (`A3:sec-setting`) and A3:776–904 (`A3:sec-comm`) |
 | 486–537 | **`lem:B-red`** (candidate problem) + proof | **A1_thm1:150, 435; A5_cor3:21, 607**; A0a:240; A0h:16,539 | see (a) | A3:569–658 `A3:R` ((o),(a)–(f)), A1:430–443 |
 | 538–561 | proof `cor:th-many` | `cor:th-many`: A0-int. | OFF | A1:425–451 and A3:659–668, 687–751 |
 | 562–643 | `lem:B-aux-below` (two candidates, $C_\beta<\sqrt2$) | A0_prelim:33; A0a:245; A0e:235; A0h:18 | OFF | A5:715–735+ `A5:SH` (stronger: also the $\sqrt{\log n/n}$ rate), B_assumptions:242–254 `prop:B-Cbeta` (its proof is "see A5:SH") |
