@@ -118,12 +118,19 @@ set_option format.width 160 in
     let mod := match env.getModuleIdxFor? n with
       | some i => (env.header.moduleNames[i.toNat]?.map toString).getD "?"
       | none => "?"
-    let ty ← liftTermElabM (ppExpr ci.type)
+    -- Bodies are never pretty-printed (a definition body is a DAG; printing it as a tree can blow up memory):
+    -- their structural hash plus the SmcBvs constants they use. Auxiliary declarations (proof_N, match_N, _-names)
+    -- get hashes only.
+    let last := match n with | .str _ s => s | _ => ""
+    let aux := n.isInternal || last.startsWith "proof_" || last.startsWith "match_" || last.startsWith "eq_"
+    let ty ← if aux then pure "(auxiliary: hash only)" else do
+      let f ← liftTermElabM (ppExpr ci.type); pure (toString f)
     out := out ++ s!"\n### {n} [{kindOf ci}]\nmodule: {mod}\ntype-hash: {ci.type.hash}\ntype: {ty}\n"
     match ci with
     | .defnInfo d =>
-      let v ← liftTermElabM (ppExpr d.value)
-      out := out ++ s!"value-hash: {d.value.hash}\nvalue: {v}\n"
+      let cs := (d.value.getUsedConstants.filter (fun c => (\`SmcBvs).isPrefixOf c)).map toString
+      let cs := (cs.toList.eraseDups.toArray.qsort (· < ·)).toList
+      out := out ++ s!"value-hash: {d.value.hash}\nvalue-uses: {cs}\n"
     | _ => pure ()
   IO.FS.writeFile "$1" out
 EOF
