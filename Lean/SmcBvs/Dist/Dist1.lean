@@ -1,5 +1,4 @@
 import SmcBvs.Dist.LemmaX
-import SmcBvs.Dist.Transfer
 import SmcBvs.Dist.Dist1.Prod
 import SmcBvs.Dist.Dist1.Meas
 import SmcBvs.Dist.Dist1.Noise
