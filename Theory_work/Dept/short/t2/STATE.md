@@ -31,6 +31,11 @@ O4 `93469327-5501-48ab-b326-282d3484699e` · O5 `77787aa5-740c-44ab-ab86-d1f4ae9
 2. Critical-path method: path graph; ON-PATH / later-only / OFF-PATH; cut off-path; rebuild along the path. CP-A shows the graph, pages on/off path, what is cut, §A.1 before/after per subsection, and the §A.3 target.
 3. One extra Fable on Claude Work authorised (launched: F3). No agent above HIGH on any provider. Team size is the lead's call; ramp in waves, never one burst.
 
+## Compute rules in force
+- Lean builds only through the Lean Dept (NOTS: Slurm, commons, max 2 jobs / 32 cores across both teams; BRIEF §3.6).
+- **Owls (owner order via manager, 2026-12-08; amends BRIEF §3 rule 6):** open for Lean prototype builds under a cap covering ALL of SMC: at most 10 cores and 40 GB RAM in total. Any Owls build is queued through the Lean Dept, as with NOTS; it enforces the cap with a memory guard (paces down below 25 GB free RAM; stops below 15 GB free or if swap is in use). No independent heavy builds on Owls by this team, and no simulations.
+
 ## Log
 - 2026-12-08: lead on `dept/theory-t2-short` at c1b1d016; read BRIEF and THM2.md; team rules written; CP-A audit team launched (wave 1: F2, O1, O2, O3, N1, N2).
 - 2026-12-08: HQ directives (above). Label graph built (`audit/A1_itemgraph_auto.md`): §A.3 references no §A.1 label; §A.1 holds an older parallel proof of the selection result. Wave 2 launched (O4, O5, F3). `TARGET_MAP.md` (preliminary) sent to the manager. `LEAD_NOTES.md`: Lemma C.2 collapse (Stirling), (G2) redundant.
+- 2026-12-08: manager relayed the owner's Owls order (see Compute rules in force). Nothing else changes.
