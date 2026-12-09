@@ -93,6 +93,7 @@ import SmcBvs.Cor3.Statement
 import SmcBvs.Cor3.NonVacuity
 #check @SmcBvs.cor_coef_Ia
 #check @SmcBvs.cor_coef_Ib
+#check @SmcBvs.cor_coef_IIa_transfer
 #check @SmcBvs.cor_coef_IIa
 #check @SmcBvs.cor_coef_IIa_window
 #check @SmcBvs.cor_coef_IIb

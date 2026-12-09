@@ -1,7 +1,12 @@
 # Checkpoint 1: Corollary 3 statement (Lean)
 
-**For HQ fidelity review** (task COR3, branch `lean/cor3`, CP1 commit `070efaa8b`; W1-CP1 `claude-opus-5-5`, high).
-Compiled on NOTS (job 3165929, checkpoint mode): see the build record (§5).
+**SIGNED WITH CONDITIONS by HQ, 2026-12-09** (Fable CP consultant + Astra), at commit `070efaa8b`, `Statement.lean` blob
+`c79db2bf`: the five headers `cor_coef_Ia`, `cor_coef_Ib`, `cor_coef_IIa`, `cor_coef_IIa_window`, `cor_coef_IIb` are
+**FROZEN**. HQ ruling on (II-a) / D-C3-5: add a sixth main, the transfer theorem `cor_coef_IIa_transfer` (§1.2, **CP1
+delta, pending HQ freeze**), and prove the two signed (II-a) mains from it. Conditions 1–4 of the ruling are recorded
+in rows 19, 21, 28, 35, 36, D-C3-11, §2 and §5. Compiled on NOTS (job 3165929, checkpoint mode): build record §5.
+The helper files `Cor3/Norms.lean`, `Cor3/Hellinger.lean`, `Cor3/PostCond.lean` on the branch are **not** part of the
+signed CP1; they count once compiled.
 
 Signed text:
 - `Theory_work/Dept/cor3/COR3.md` Part A §1.1–§1.3 (l.55–120), §1.5 notes 1–9 (l.143–), Part B (assumption table and
@@ -43,6 +48,10 @@ Main theorems (all in namespace `SmcBvs`):
 4. `SmcBvs.cor_coef_IIa_window` (`St:162`) — (II-a) thresholds, in the form of `cor_many_dist_window`: law-free
    `N1 : ℝ → ℕ`; `∀ M ≥ M0, ∀ n ≥ N1 M`, `SubGaussianAt tr L (Cq sC A * M + 1) n → NoNearCollinearityAt tr cψ (…) n →
    0 < φ_n(M) ∧ [prediction-norm display] ∧ [standardised display]`.
+6. `SmcBvs.cor_coef_IIa_transfer` — (II-a) transfer from Corollary 2(i), added at HQ's CP1 ruling (§1.2, row 36): pointwise
+   in `n`; premises = A9′, A10, A3, the window A4 at `n`, the two explicit cutoffs at `n` and the display of
+   Corollary 2(i) at `(C1, cH, M, n)`; conclusion = `0 < φ_n(M)` and the two (II-a) displays at `n`. (Listed last; in
+   the file it precedes `cor_coef_IIa`. Line numbers `St:…` in this document refer to the signed blob `c79db2bf`.)
 5. `SmcBvs.cor_coef_IIb` (`St:200`) — (II-b), binders those of `cor_many_select`; four conjuncts: (1) TV line,
    (2) `1 - Π(S₀^𝒞 ∣ D) = O_P(r_n)`, (3) `R_n` (Markov remainder) with its pointwise bound and `R_n = O_P(1)`,
    (4) convergence in `P*`-probability for every deterministic `a_n → ∞`, both norms.
@@ -55,8 +64,8 @@ family, as in `cor_many_*`). Universe levels: the Part I mains are universe-poly
 spec-mandated `{Ω : Type*}` (one auto-bound level, as `thm_mis`); the Part II mains have `levels []`
 (`Ω : ℕ → Type`).
 
-`Lean/scripts/check.sh` `MAINS` gains `"SmcBvs.cor_coef_Ia" "SmcBvs.cor_coef_Ib" "SmcBvs.cor_coef_IIa"
-"SmcBvs.cor_coef_IIa_window" "SmcBvs.cor_coef_IIb"` (23 mains); no other line changes. `Lean/SmcBvs.lean` gains
+`Lean/scripts/check.sh` `MAINS` gains `"SmcBvs.cor_coef_Ia" "SmcBvs.cor_coef_Ib" "SmcBvs.cor_coef_IIa_transfer" "SmcBvs.cor_coef_IIa"
+"SmcBvs.cor_coef_IIa_window" "SmcBvs.cor_coef_IIb"` (24 mains with the transfer main); no other line changes. `Lean/SmcBvs.lean` gains
 `import SmcBvs.Cor3.Statement` and `import SmcBvs.Cor3.NonVacuity`. (Planned, as for Cor 2: at proof time the five
 theorems move to `Cor3/Proof.lean` with byte-identical headers; `Statement.lean` keeps the definitions.)
 
@@ -84,23 +93,24 @@ theorems move to `Cor3/Proof.lean` with byte-identical headers; `Statement.lean`
 | 16 | C3 l.93, M l.371: "Let $\Cc=\Cc_n$ be fixed before the data are seen" | `tr`, `Q` deterministic in `n`; `DnC n : Ω n → Data n (tr.p n)` with law `Q n ^ n` (`CandGaussianResidual.law`) | `D-C1` (inherited) |
 | 17 | C3 l.93, M l.371–372: $2\le\abs\Cc\le n^A$, $A\ge1$ fixed | `Dimension tr A` (`Assumptions/Basic.lean:34`), `(hA : 1 ≤ A)` | `D1` (inherited) |
 | 18 | C3 l.93–94, M l.372–373: "Assume A9′ and A10, and A4–A6 for the candidate problem (the hypotheses of Corollary 2(i))" | `CandGaussianResidual tr Q Ω Pstar DnC → Sparsity tr sC → Dimension tr A → SubGaussian tr L → NoNearCollinearity tr cψ → BoundedSNR tr κbar →` (`St:130–131`), exactly the premises of `cor_many_dist`; `(hcψ : 0 < cψ) (hκ : 0 < κbar)`, `1 ≤ L` | `D-C2`, `D2` (inherited) |
-| 19 | C3 l.96, M l.375–377: "$c_H$, $M_0$, $C_1$ the constants of Corollary 2(i), with $C_1$ … depending only on $(s_\Cc,A,c_\psi,\bar\kappa)$" | `∃ C1 : ℝ, 0 < C1 ∧ ∀ L : ℝ, 1 ≤ L → ∃ cH : ℝ, 0 < cH ∧ ∃ M0 : ℝ, 1 ≤ M0 ∧ ∀ (tr) …` (`St:125–127`): the quantifier shape of `cor_many_dist`; `C1` bound before `L` and before the law, `cH`, `M0` before the law | none (that these are Corollary 2(i)'s constants is the proof route, §4) |
+| 19 | C3 l.96, M l.375–377: "$c_H$, $M_0$, $C_1$ the constants of Corollary 2(i), with $C_1$ … depending only on $(s_\Cc,A,c_\psi,\bar\kappa)$" | `∃ C1 : ℝ, 0 < C1 ∧ ∀ L : ℝ, 1 ≤ L → ∃ cH : ℝ, 0 < cH ∧ ∃ M0 : ℝ, 1 ≤ M0 ∧ ∀ (tr) …` (`St:125–127`): the quantifier shape of `cor_many_dist`; `C1` bound before `L` and before the law, `cH`, `M0` before the law | **D-C3-11** |
 | 20 | C3 l.96–97, M l.377–378: "There is a constant $C_L$, depending only on $L$ (one may take $C_L=162L^2$)" | `CL L = 162 * L ^ 2` (`St:60`) used directly | **D-C3-4** |
-| 21 | C3 l.97, M l.378: "for every fixed $M\ge M_0$ and all $n\ge n_1(M)$" | `∀ M : ℝ, M0 ≤ M → ∃ n1 : ℕ, ∀ n : ℕ, n1 ≤ n →` (`St:132`), `n1` after the law (law-dependent through `n_c`, M l.421–422) | **D-C3-5** |
+| 21 | C3 l.97, M l.378: "for every fixed $M\ge M_0$ and all $n\ge n_1(M)$" | `∀ M : ℝ, M0 ≤ M → ∃ n1 : ℕ, ∀ n : ℕ, n1 ≤ n →` (`St:132`), `n1` after the law (law-dependent through `n_c`, M l.421–422). The value of the starting index, `n₁(M) = max{n₀(M), n_ε(M), n_m(M)}`, is the transfer main `cor_coef_IIa_transfer` (row 36) | **D-C3-5**, **D-C3-11** |
 | 22 | C3 l.98, M l.380–384: $\Ps[\Pi\{\norm{\beta-\bC}_{\rm pr}>C_L\sigC\epsilon_n\text{ or }\abs{\sigma^2/\sigC^2-1}>8\epsilon_n\text{ or }\abs S>\abs\SzC+C_1M\mid\DnC\}>n^{-c_HM}]\le n^{-c_HM}$ | `Pstar n {ω \| Exceptional (DnC n ω) ∨ (n:ℝ)^(-(cH*M)) < postProb (DnC n ω) (fun S θ v => CL L * tr.σ n * epsN M n < predNorm tr n (…) ∨ 8 * epsN M n < \|sigma2Orig (DnC n ω) v / tr.σ n ^ 2 - 1\| ∨ ((tr.S0 n).card:ℝ) + C1 * M < (S.card:ℝ))} ≤ ENNReal.ofReal ((n:ℝ)^(-(cH*M)))` (`St:134–140`) | `D-S1` (inherited) |
 | 23 | C3 l.99–100, M l.385–389: "In particular, with $C:=C_L\sqrt{M_0}$, $\Pi\{\norm{\beta-\bC}_{\rm pr}>C\sigC\sqrt{\log n/n}\mid\DnC\}\to0$ in $\Ps$-probability" | second conjunct (`St:148–154`): `∀ η > 0, Tendsto (fun n => Pstar n {ω \| Exceptional (DnC n ω) ∨ η < postProb (DnC n ω) (fun S θ _ => CL L * √M0 * tr.σ n * rN n < predNorm tr n (…))}) atTop (nhds 0)` | **D-C3-3** |
 | 24 | C3 l.101, M l.390–391: "$m_M:=2s_\Cc+\lceil C_1M\rceil$" | `mM sC C1 M = 2 * sC + ⌈C1 * M⌉₊` (`St:63`); `C1 M > 0`, so `⌈·⌉₊` is the ceiling | none |
 | 25 | C3 l.102, M l.392–394: $\phi_n(M):=\min\{\lmin\Corr(x_U):\SzC\subseteq U\subseteq\Cc,\ 1\le\abs U\le m_M\}$ | `phiN tr n (mM sC C1 M)` (`St:66–76`): `Finset.inf'` of `lambdaMin (corrMat tr n U)` over `phiFamily`; `lambdaMin` is the Rayleigh infimum | **D-C3-6**, `D2` (inherited) |
 | 26 | C3 l.103–104, M l.395–396: "The first display holds with its first clause replaced by $\norm{\beta-\bC}_{\rm st}>C_L\sigC\epsilon_n/\sqrt{\phi_n(M)}$" | third conjunct of the `∀ M` block (`St:141–147`): the same event with `CL L * tr.σ n * epsN M n / √(phiN tr n (mM sC C1 M)) < stdNorm tr n (…)` as its first clause; the same `n1`, `cH`, `C1` | none |
 | 27 | A5 C.6 "Standardised coefficients": "$\phi_n(M)>0$ because $\Var(x_\Cc)$ is nonsingular (A9′)" (the display divides by $\sqrt{\phi_n(M)}$) | conclusion `0 < phiN tr n (mM sC C1 M)` (`St:133`) | **D-C3-6** |
-| 28 | C3 l.117–120, M l.418–422 (Thresholds): $n_1(M)$ = max of $n_0(M)$, the least $n$ with $\epsilon_n\le1/(29L^2)$, the least $n$ with $m_M\le(C_qM+1)\log n$ ($C_q$ at $s_\Cc$); depends on $M$, the fixed constants and the $n_c$ of A4–A5 | `cor_coef_IIa_window` (`St:162–185`): `∃ N1 : ℝ → ℕ` law-free, before the law; `∀ M ≥ M0, ∀ n ≥ N1 M, SubGaussianAt tr L (Cq sC A * M + 1) n → NoNearCollinearityAt tr cψ (Cq sC A * M + 1) n →` the three conclusions. So `n₁(M) = max{N1 M, n_{C_q M+1}}` | **D-C3-5** |
+| 28 | C3 l.117–120, M l.418–422 (Thresholds): $n_1(M)$ = max of $n_0(M)$, the least $n$ with $\epsilon_n\le1/(29L^2)$, the least $n$ with $m_M\le(C_qM+1)\log n$ ($C_q$ at $s_\Cc$); depends on $M$, the fixed constants and the $n_c$ of A4–A5 | `cor_coef_IIa_window` (`St:162–185`): `∃ N1 : ℝ → ℕ` law-free, before the law; `∀ M ≥ M0, ∀ n ≥ N1 M, SubGaussianAt tr L (Cq sC A * M + 1) n → NoNearCollinearityAt tr cψ (Cq sC A * M + 1) n →` the three conclusions. So `n₁(M) = max{N1 M, n_{C_q M+1}}`. That `n₁(M)` is the largest of `n₀(M)` and the two explicit least cutoffs is the transfer main `cor_coef_IIa_transfer` (row 36), from which this main is proved | **D-C3-5**, **D-C3-11** |
 | 29 | C3 l.105–106, M l.397–399: (II-b) "Suppose also $\abs\SzC\ge1$ and A7′(a), A7′(b) for the candidate problem with a fixed $C_\beta>\Csel(s_\Cc,A)$ (the hypotheses of Corollary 2(ii)(b))" | binders `(sC) (A L cψ κbar φ Cβ) (hA) (hL) (hcψ) (hκ) (hφ0 : 0 < φ) (hφ1 : φ ≤ 1) (hCβ : Csel sC A < Cβ)` (`St:200–201`) as `cor_many_select`; inside items 2–4: `(∀ n, 1 ≤ (tr.S0 n).card)`, `SmallSetFloor tr A φ`, `∀ nβ, (∀ n ≥ nβ, BetaMinAt tr φ Cβ n) →` (items 2, 4) | none (as Cor 2(ii)) |
 | 30 | C3 l.109–111, M l.404–408: "on every data set with a defined posterior that gives $\SzC$ positive probability, $\sup_B\abs{\Pi(\beta\in B\mid\DnC)-\Pi(\beta\in B\mid S=\SzC,\DnC)}\le1-\Pi(\SzC\mid\DnC)$" | item 1 (`St:203–207`): `∀ tr n (D : Data n (tr.p n)), ¬ Exceptional D → 0 < postModel D (tr.S0 n) → ∀ B : Set (Fin (tr.p n) → ℝ), \|postProb D (β ∈ B) - postProbCond D (tr.S0 n) (β ∈ B)\| ≤ 1 - postModel D (tr.S0 n)` | **D-C3-7** |
 | 31 | C3 l.111, l.114–115, M l.408, l.415–416: "$1-\Pi(\SzC\mid\DnC)=\OP(r_n)$", read as Thm S note 5 with the candidate $n_c$, $n_\beta$ | item 2 (`St:209–219`): `∀ ε > 0, ∃ Kε nε, ∀` law, hypotheses → `∀ nβ, (∀ n ≥ nβ, BetaMinAt) → ∀ n, max (nWindow tr sC A L cψ) (max nβ nε) ≤ n → Pstar n {Exc ∨ Kε * rN n < 1 - postModel (DnC n ω) (tr.S0 n)} ≤ ε` — verbatim item 1(b) of `cor_many_select` | **D-C3-8** |
 | 32 | C3 l.112–114, M l.410–414: "there is $R_n=\OP(1)$ with $\Pi\{\norm{\beta-\bC}_{\rm st}>M\sigC/\sqrt n\mid\DnC\}\le\{1-\Pi(\SzC\mid\DnC)\}+R_n/M^2$ for every $M>0$" | item 3 (`St:221–236`): `∃ R : ∀ tr n, Data n (tr.p n) → ℝ`, `R ≥ 0`, the inequality on every data set with `¬ Exceptional D` and `0 < tr.σ n`, for every `M > 0`; and `∀ ε > 0, ∃ KR nR`, law family, hypotheses → `∀ n, max (nWindow …) nR ≤ n → Pstar n {Exc ∨ KR < R tr n (DnC n ω)} ≤ ε` | **D-C3-9** |
 | 33 | C3 l.107–109, M l.399–404: "for every deterministic $a_n\to\infty$, $\Pi\{\norm{\beta-\bC}_{\rm st}>a_n\sigC/\sqrt n\mid\DnC\}\to0$ in $\Ps$-probability, and the same holds for $\norm\cdot_{\rm pr}$" | item 4 (`St:238–255`): `∀ a, Tendsto a atTop atTop → ∀ η > 0, ∀ ε > 0, ∃ n0`, law family, hypotheses → `∀ nβ, … → ∀ n, max (nWindow …) (max nβ n0) ≤ n → Pstar n {Exc ∨ η < Π{a n σ_𝒞/√n < ‖·‖_st}} ≤ ε ∧ Pstar n {Exc ∨ η < Π{a n σ_𝒞/√n < ‖·‖_pr}} ≤ ε` | **D-C3-10** |
 | 34 | C3 l.122–141, M l.425–434 (plain English, `\inwords`) | not encoded (commentary) | scope |
-| 35 | C3 §1.1–§1.3 = M l.330–423 clause by clause (checked: setting, norms, Part I, Part II hypotheses, (II-a), standardised, (II-b), Thresholds); the only textual difference is the sequence name ($M_n$ in C3, $a_n$ in M) | rows 1–33 (`a`) | none |
+| 35 | C3 §1.1–§1.3 = M l.330–423 clause by clause (checked: setting, norms, Part I, Part II hypotheses, (II-a), standardised, (II-b), Thresholds); the only textual difference is the sequence name ($M_n$ in C3, $a_n$ in M) | rows 1–33 (`a`); the starting index of (II-a) (M l.418–422) is row 36 | none |
+| 36 | M l.418–422 (Thresholds), A5 §"Proof of (II-a)" (l.443–445 and Steps 1–3, "Standardised coefficients"): $n_1(M)$ is the largest of $n_0(M)$ of Corollary 2(i), the least $n$ from which $\epsilon_n\le1/(29L^2)$, and the least $n$ with $m_M\le(C_qM+1)\log n$; for $n\ge n_1(M)$ the bad set of (II-a) is inside the bad set of Corollary 2(i) | **sixth main** `cor_coef_IIa_transfer` (§1.2): for any `C1 > 0`, `cH`, `M > 0`, any law with A9′, A10, candidate A3, and any `n`: window A4 at `c = Cq sC A * M + 1` at `n` → `epsN M n ≤ 1/(29 L²)` → `(mM sC C1 M : ℝ) ≤ (Cq sC A * M + 1) * log n` → [display of Corollary 2(i) at `(C1, cH, M, n)`] → `0 < φ_n(M)` ∧ [prediction-norm display] ∧ [standardised display], same `C1`, `cH`, `M`, `C_L = 162 L²` | **D-C3-12** |
 
 ### 1.1 Deviations, complete list
 
@@ -170,10 +180,78 @@ New for Corollary 3 (none weakens the signed text):
   `Tendsto … (nhds 0)`; the uniform starting index is what the paper's "starting indices are read as in Theorem 2"
   asserts (A5 C.7 Step 3: "the starting indices are those of the input and of Step 2").
 
+- **D-C3-11 (constants quantified afresh; HQ condition 1).** In `cor_coef_IIa` and `cor_coef_IIa_window`, `C1`, `cH`,
+  `M0` (and `N1`) are quantified afresh, not identified with those of `cor_many_dist`; common constants follow by
+  monotonicity. (The paper's "the constants of Corollary 2(i)" is carried by the transfer main, row 36: it holds for
+  *any* constants for which the display of Corollary 2(i) holds, in particular for Corollary 2(i)'s own.)
+- **D-C3-12 (the transfer main, pointwise in `n`).** The Thresholds sentence "`n₁(M)` is the largest of `n₀(M)`, the
+  least `n` from which `ε_n ≤ 1/(29 L²)`, and the least `n` with `m_M ≤ (C_q M + 1) log n`" is stated pointwise: at
+  every `n` at which (a) the display of Corollary 2(i) holds for the given `C1`, `cH`, `M`, (b) `ε_n ≤ 1/(29 L²)`,
+  (c) `m_M ≤ (C_q M + 1) log n`, and (d) the candidate A4 holds on the window `c = C_q M + 1`. For witnesses
+  `C1`, `cH`, `M0`, `n₀(M)` of Corollary 2(i): (a) holds for `n ≥ n₀(M)`; (b) for `n ≥ n_ε(M)` ("from which"); (c) for
+  `n ≥ n_m(M)` (`log` is increasing); so both bounds hold for `n ≥ max{n₀(M), n_ε(M), n_m(M)}`. Premise (d) is the
+  paper's Step 1 ("`n ≥ n₀(M)` implies `n ≥ n_{C_q M + 1}`", a property of the threshold of Theorem 1): for arbitrary
+  witnesses it cannot be derived from (a), so it is an explicit premise (it is exactly the window premise of
+  `cor_many_dist_window`). The pointwise form implies the "for all `n ≥ n₁(M)`" form and is stronger. `M > 0` suffices
+  (`M ≥ M₀ ≥ 1` in the paper); A5 and A6 are not premises (they enter only through Corollary 2(i), A5 "Where the
+  hypotheses enter").
+
+### 1.2 CP1 delta: the sixth main (pending HQ freeze)
+
+```lean
+theorem cor_coef_IIa_transfer (sC : ℕ) (A L C1 cH M : ℝ) (hL : 1 ≤ L) (hC1 : 0 < C1) (hM : 0 < M) :
+    ∀ (tr : TruthSeq) (Q : ∀ n, Measure ((Fin (tr.p n) → ℝ) × ℝ))
+      (Ω : ℕ → Type) [∀ n, MeasurableSpace (Ω n)]
+      (Pstar : ∀ n, Measure (Ω n)) (DnC : ∀ n, Ω n → Data n (tr.p n)),
+      CandGaussianResidual tr Q Ω Pstar DnC → Sparsity tr sC → Dimension tr A →
+      ∀ n : ℕ, SubGaussianAt tr L (Cq sC A * M + 1) n →
+        epsN M n ≤ 1 / (29 * L ^ 2) →
+        (mM sC C1 M : ℝ) ≤ (Cq sC A * M + 1) * Real.log n →
+        Pstar n {ω | Exceptional (DnC n ω) ∨
+            (n : ℝ) ^ (-(cH * M)) < postProb (DnC n ω) (fun S θ v => epsN M n < dH tr n (DnC n ω) S θ v ∨
+              ((tr.S0 n).card : ℝ) + C1 * M < (S.card : ℝ))}
+          ≤ ENNReal.ofReal ((n : ℝ) ^ (-(cH * M))) →
+        0 < phiN tr n (mM sC C1 M) ∧
+        Pstar n {ω | Exceptional (DnC n ω) ∨
+            (n : ℝ) ^ (-(cH * M)) < postProb (DnC n ω) (fun S θ v =>
+              CL L * tr.σ n * epsN M n <
+                  predNorm tr n (fun j => betaOrig (DnC n ω) S θ j - tr.β n j) ∨
+                8 * epsN M n < |sigma2Orig (DnC n ω) v / tr.σ n ^ 2 - 1| ∨
+                ((tr.S0 n).card : ℝ) + C1 * M < (S.card : ℝ))}
+          ≤ ENNReal.ofReal ((n : ℝ) ^ (-(cH * M))) ∧
+        Pstar n {ω | Exceptional (DnC n ω) ∨
+            (n : ℝ) ^ (-(cH * M)) < postProb (DnC n ω) (fun S θ v =>
+              CL L * tr.σ n * epsN M n / Real.sqrt (phiN tr n (mM sC C1 M)) <
+                  stdNorm tr n (fun j => betaOrig (DnC n ω) S θ j - tr.β n j) ∨
+                8 * epsN M n < |sigma2Orig (DnC n ω) v / tr.σ n ^ 2 - 1| ∨
+                ((tr.S0 n).card : ℝ) + C1 * M < (S.card : ℝ))}
+          ≤ ENNReal.ofReal ((n : ℝ) ^ (-(cH * M)))
+```
+
+- **Shape.** Outer binders explicit (`sC A L C1 cH M` and three order hypotheses); the law family is quantified inside,
+  as in the signed Part II mains; the fourth premise is the display of `cor_many_dist` / `cor_many_dist_window`
+  character for character (`Cor2/Proof.lean:207–210`, `227–230`); the three conclusions are the three conclusions of
+  the signed `cor_coef_IIa_window` character for character. No `variable`, hidden instance or `[Fact …]`.
+- **Map.** Row 36; deviation D-C3-12. It is A5 §"Proof of (II-a)" Steps 1–3 and "Standardised coefficients" stated as
+  a theorem: the display of Corollary 2(i) "is used as a conclusion; nothing inside its proof is used".
+- **Use.** `cor_coef_IIa_window` := the witnesses `C1, cH, M0, N` of `cor_many_dist_window`, with
+  `N1 M := max{N M, n_ε(M), n_m(M)}`, then the transfer main. `cor_coef_IIa` := `cor_coef_IIa_window` at
+  `n1 := max{N1 M, n_{C_q M + 1}}` (the A4, A5 onsets of `SubGaussian`, `NoNearCollinearity`), and the headline at
+  `M = M0`.
+- **Witness note.** The premises are jointly satisfiable, for the constants of Corollary 2(i) itself: for the
+  omitted-predictor law `trOV` (`cor3_ov_witness`: A9′, A10 with `s_𝒞 = 1`, candidate A3) take `C1, cH, M0` from
+  `cor_many_dist` and `M = M0`; the display of Corollary 2(i) holds from its `n0` on, the window A4 holds from some
+  index on (`cor3_window_of_global`), and `ε_n ≤ 1/(29 L²)`, `m_M ≤ (C_q M + 1) log n` hold for all large `n`; any `n`
+  beyond the four indices satisfies every premise. The same holds for the null law `trNull` (`s_𝒞 = 0`). A formal
+  lemma `cor3_transfer_witness` (`∃ C1 cH M n`, all premises for `trOV`) is added to `Cor3/NonVacuity.lean` in the
+  proof stage.
+
 ## 2. Scope and non-claims checklist (C3 §1.5 notes 1–9)
 
 | Note / item | Source | Lean status |
 |---|---|---|
+| Map row 8: eq. `normrel` (1.1), `λ_min(R_U) ‖δ‖_st² ≤ ‖δ‖_pr² ≤ \|U\| ‖δ‖_st²` and `sd(x_j)\|δ_j\| ≤ ‖δ‖_st`, and the invariance remarks | M l.342–351 | Not a clause of any main. It is Lemma `A5:N`(a),(b), a helper (`Cor3/Norms.lean`: `normrel`, `sd_mul_abs_le_stdNorm`), used in the proofs of (II-a) and (II-b); not claimed at CP1. |
+| Map row 15: for a fixed law the three norms are equivalent | M l.368–369 | Not a clause of any main. Lemma `A5:N`(c), a helper (`Cor3/Norms.lean`: `pop_euclid_equiv_pred`, `pop_diag_euclid_equiv`); Part I is stated in `euclidNorm` only, and no Part I main in `predNorm` / `stdNorm` is claimed. |
 | Note 1: why not raw units in Part II (`x₁ = z₁/√n` example) | C3 l.145–151 | No Part II main uses `euclidNorm`; Part II is stated in `predNorm` / `stdNorm` only. Part I (fixed law) uses `euclidNorm`. |
 | Note 2: individual standardised coefficients in (II-a), `sd(x_j)\|β_j - β^𝒞_j\| ≤ C_L σ_𝒞 ε_n/√φ_n(M)` on the same event | C3 l.152–157 | Not a separate clause: a consequence of the standardised display via (1.1) (`sd(x_j)\|δ_j\| ≤ ‖δ‖_st`, Lemma `A5:N`, planned `Cor3/Norms.lean`). No floor on `φ_n(M)` is assumed: `phiN` may tend to `0`. |
 | Note 3: the rate of (II-a) cannot be improved without a signal condition (Proposition SH) | C3 l.158–164 | Outside the statement ("Outside the statement"); not encoded. No lower bound and no minimax claim. |
@@ -259,4 +337,7 @@ NOTS job **3165929** (`smclean-cor3-chk`, 16 cores, staged cold build), commit
   `trOV.p n` is not a literal); fixed in `070efaa8b` with explicit `Fin` indices. `Statement.lean` is unchanged since
   `3592e930c`.
 - `#print axioms` of the witnesses (`cor3_w_p1_nonnull`, `cor3_w_p1_null`, `cor3_ov_witness`, `cor3_null_witness`,
-  `cor3_window_of_global`) is added to the stage job from the next run on.
+  `cor3_window_of_global`) is added to the stage job from the next run on (HQ condition 3); the result is recorded
+  here when that run lands.
+- The sixth main `cor_coef_IIa_transfer` (§1.2) was added after job 3165929; its first compile is recorded here when
+  it lands.

@@ -15,8 +15,8 @@ Line-by-line fidelity map, deviations `D-C3-…`, non-claims and non-vacuity: `L
 * **Part I** (`cor_coef_Ia`, `cor_coef_Ib`) is in the setting of Theorem 3 (`ThmM/Statement.lean`): one i.i.d.
   sequence `Z` of candidate rows with the fixed law `Q` on `(Ω, P)`, A8(a) = `FixedCandA8a`, A8(b) = `FixedCandA8b`,
   the target `(alphaC Q, betaC Q, sigma2C Q)`, candidate data `prefixData Z n ω`.
-* **Part II** (`cor_coef_IIa`, `cor_coef_IIa_window`, `cor_coef_IIb`) is in the setting of Corollary 2
-  (`Cor2/Statement.lean`): the candidate problem is a `tr : TruthSeq` with `(tr.α n, tr.β n, tr.σ n) = (α_𝒞, β^𝒞, σ_𝒞)`,
+* **Part II** (`cor_coef_IIa`, `cor_coef_IIa_window`, `cor_coef_IIb`, and the transfer main `cor_coef_IIa_transfer`)
+  is in the setting of Corollary 2 (`Cor2/Statement.lean`): the candidate problem is a `tr : TruthSeq` with `(tr.α n, tr.β n, tr.σ n) = (α_𝒞, β^𝒞, σ_𝒞)`,
   `tr.Px n = P_{x_𝒞}`, `tr.S0 n = S₀^𝒞`; the sample spaces `Ω n`, laws `Pstar n` and candidate data
   `DnC n : Ω n → Data n (tr.p n)` are explicit; A9′ = `CandGaussianResidual`, A10 = `Sparsity tr sC`, candidate A3–A6 =
   `Dimension`, `SubGaussian`, `NoNearCollinearity`, `BoundedSNR`; candidate A7′(a), A7′(b) = `SmallSetFloor`,
@@ -114,6 +114,46 @@ theorem cor_coef_Ib (k : ℕ) {Ω : Type*} [MeasurableSpace Ω] (Q : Measure ((F
   sorry
 
 /-! ## Part II: many candidates -/
+
+/-- **Corollary 3 (II-a), transfer from Corollary 2(i)** (sixth main, added at HQ's CP1 ruling; A5 §"Proof of (II-a)",
+Steps 1–3 and "Standardised coefficients"; the Thresholds paragraph of `cor:coef`, `04_main_results.tex` l.418–422).
+Fix any constants `C₁ > 0`, `c_H`, `M > 0` and any `n`. Under A9′, A10 and candidate A3, if at this `n`
+* the candidate A4 holds on the window `c = C_q(s_𝒞, A) M + 1` (true from `n_{C_q M + 1}` on, hence from `n₀(M)` on),
+* `ε_n ≤ 1/(29 L²)` (true from the paper's cutoff `n_ε(M)` on),
+* `m_M ≤ (C_q M + 1) log n` (true from the paper's cutoff `n_m(M)` on), and
+* the display of Corollary 2(i) holds with these `C₁`, `c_H`, `M` (true from `n₀(M)` on for the constants of
+  Corollary 2(i)),
+then `φ_n(M) > 0` and both displays of (II-a) hold at this `n` with the same `C₁`, `c_H`, `M` and `C_L = 162 L²`.
+So for the witnesses `C₁`, `c_H`, `M₀`, `n₀(M)` of Corollary 2(i) both coefficient bounds hold from
+`n₁(M) = max{n₀(M), n_ε(M), n_m(M)}` on. -/
+theorem cor_coef_IIa_transfer (sC : ℕ) (A L C1 cH M : ℝ) (hL : 1 ≤ L) (hC1 : 0 < C1) (hM : 0 < M) :
+    ∀ (tr : TruthSeq) (Q : ∀ n, Measure ((Fin (tr.p n) → ℝ) × ℝ))
+      (Ω : ℕ → Type) [∀ n, MeasurableSpace (Ω n)]
+      (Pstar : ∀ n, Measure (Ω n)) (DnC : ∀ n, Ω n → Data n (tr.p n)),
+      CandGaussianResidual tr Q Ω Pstar DnC → Sparsity tr sC → Dimension tr A →
+      ∀ n : ℕ, SubGaussianAt tr L (Cq sC A * M + 1) n →
+        epsN M n ≤ 1 / (29 * L ^ 2) →
+        (mM sC C1 M : ℝ) ≤ (Cq sC A * M + 1) * Real.log n →
+        Pstar n {ω | Exceptional (DnC n ω) ∨
+            (n : ℝ) ^ (-(cH * M)) < postProb (DnC n ω) (fun S θ v => epsN M n < dH tr n (DnC n ω) S θ v ∨
+              ((tr.S0 n).card : ℝ) + C1 * M < (S.card : ℝ))}
+          ≤ ENNReal.ofReal ((n : ℝ) ^ (-(cH * M))) →
+        0 < phiN tr n (mM sC C1 M) ∧
+        Pstar n {ω | Exceptional (DnC n ω) ∨
+            (n : ℝ) ^ (-(cH * M)) < postProb (DnC n ω) (fun S θ v =>
+              CL L * tr.σ n * epsN M n <
+                  predNorm tr n (fun j => betaOrig (DnC n ω) S θ j - tr.β n j) ∨
+                8 * epsN M n < |sigma2Orig (DnC n ω) v / tr.σ n ^ 2 - 1| ∨
+                ((tr.S0 n).card : ℝ) + C1 * M < (S.card : ℝ))}
+          ≤ ENNReal.ofReal ((n : ℝ) ^ (-(cH * M))) ∧
+        Pstar n {ω | Exceptional (DnC n ω) ∨
+            (n : ℝ) ^ (-(cH * M)) < postProb (DnC n ω) (fun S θ v =>
+              CL L * tr.σ n * epsN M n / Real.sqrt (phiN tr n (mM sC C1 M)) <
+                  stdNorm tr n (fun j => betaOrig (DnC n ω) S θ j - tr.β n j) ∨
+                8 * epsN M n < |sigma2Orig (DnC n ω) v / tr.σ n ^ 2 - 1| ∨
+                ((tr.S0 n).card : ℝ) + C1 * M < (S.card : ℝ))}
+          ≤ ENNReal.ofReal ((n : ℝ) ^ (-(cH * M))) := by
+  sorry
 
 /-- **Corollary 3 (II-a), no signal condition.** Assume A9′, A10 and candidate A3–A6 (the hypotheses of Corollary 2(i)).
 With `C₁` (bound before `L`, depending only on `(s_𝒞, A, c_ψ, κ̄)`), `c_H`, `M₀` the constants of Corollary 2(i) and
