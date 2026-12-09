@@ -41,8 +41,8 @@ method (Section~\ref{sec:set-post}) uses $G_S$, $X_{c,S}^\top y_c$, $\norm{y_c}^
 Lemma~\ref{lem:B-score}(a),(h) so are $\pi(S)$ and the response-scale conditional law of $(\vartheta_S,\sigma^2)$, and
 $\Psi_2,\Psi_3$ are finite sums of $\pi(S)$. The fitted law has mean $\bar y+(x-\bar x)^\top\beta$ and variance $\sigma^2$
 (Section~\ref{sec:set-dens}, Lemma~\ref{lem:B-scale}(f)), so $d_H(f,f_0)$ is measurable in the draw and $H_n$, and
-Tonelli gives $\Psi_1$. Only $(P_{x_{\Cc}},\alpha,\beta,\sigma)$, which fixes $f_0$ and $\SzC$, and $J_n$ enter, and they are
-common to both experiments.
+Tonelli gives $\Psi_1$. Only $(P_{x_{\Cc}},\alpha,\beta,\sigma)$ (fixing $f_0$, $\SzC$) and $J_n$ enter, common to both
+experiments.
 \end{proof}
 
 \begin{proposition}[Transfer]\label{A4:propTransfer}
@@ -95,12 +95,12 @@ The joint law of $(W,V)$ may change with $n$ within these bounds.
 (d) (FJ) implies (K), with constants that depend only on the law of $U$.
 \end{proposition}
 
-With Proposition~\ref{A4:propTransfer}, (a)--(d) prove Part~II, its $\chi$ being the exponent of (K) found here. (a) is
-Steps~1--5; (b), (c) are in \S\ref{A4:fgfam}; (d) is in \S\ref{A4:fj}.
+With Proposition~\ref{A4:propTransfer}, (a)--(d) prove Part~II, with $\chi$ the exponent of (K) found here. (a) is
+Steps~1--5; (b), (c) and (d) are proved after Step~5.
 
 \paragraph{Step 1: a common kernel.}\label{A4:step1} Assume (FG). $H_W$ is $n\times(k+1)$ with rows $w_i^\top$, $Z$ is $n\times m$
-with rows $z_i^\top$ ($m$ the length of $z_i$), $X=H_WB_n+ZL_n$, $y=\alpha\one+X\beta+\sigma U$. Under the data $U=V+a_ne$ and $Z$, with i.i.d.\
-$\Normal(0,1)$ entries, is independent of $(W,V,e)$, hence of $(W,U)$; $G_n$ is the same with $g\sim\Normal(0,I_n)$, independent
+with rows $z_i^\top\in\R^m$, $X=H_WB_n+ZL_n$, $y=\alpha\one+X\beta+\sigma U$. Under the data $U=V+a_ne$ and $Z$, with
+i.i.d.\ $\Normal(0,1)$ entries, is independent of $(W,V,e)$, hence of $(W,U)$; $G_n$ is the same with $g\sim\Normal(0,I_n)$, independent
 of $(W,Z)$, in place of $U$. Let $O=O(H_W)$ ($n\times r$, $r=\operatorname{rank}H_W\le k+1$) have orthonormal columns spanning
 $\operatorname{col}(H_W)$ and $O_\perp=O_\perp(H_W)$ ($n\times d$, $d=n-r$) complete it to an orthonormal basis, both measurable
 in $H_W$ (Gram--Schmidt), and
@@ -118,14 +118,14 @@ $(H_W,O^\top g,\norm{O_\perp^\top g}^2)$ under $G_n$.
 $H_n=\Phi([\one,X]^\top[\one,X],[\one,X]^\top U,\norm U^2)$ for a fixed measurable $\Phi$. Write $\tau:=O_\perp^\top U$
 ($\norm\tau^2=\ell$) and let $R_\tau$ be the Householder reflection of $\R^d$ with $R_\tau\tau=\sqrt\ell\,e_1$ ($R_\tau=I$ if
 $\tau=\sqrt\ell\,e_1$), measurable in $\tau$. Then $Q:=OO^\top+O_\perp R_\tau O_\perp^\top$ is orthogonal, $QH_W=H_W$ (so $Q\one=\one$)
-and $QU=Ot+\sqrt\ell\,O_\perp e_1=:\tilde U(H_W,t,\ell)$. With $\tilde Z:=QZ$, $\tilde X:=QX=H_WB_n+\tilde ZL_n$, the Gram matrices
-are unchanged: $[\one,X]^\top[\one,X]=[\one,\tilde X]^\top[\one,\tilde X]$, $[\one,X]^\top U=[\one,\tilde X]^\top\tilde U$,
+and $QU=Ot+\sqrt\ell\,O_\perp e_1=:\tilde U(H_W,t,\ell)$. With $\tilde Z:=QZ$, $\tilde X:=QX=H_WB_n+\tilde ZL_n$, Gram matrices are
+unchanged: $[\one,X]^\top[\one,X]=[\one,\tilde X]^\top[\one,\tilde X]$, $[\one,X]^\top U=[\one,\tilde X]^\top\tilde U$,
 $\norm U^2=\norm t^2+\ell$; so $H_n=\Psi(H_W,\tilde Z,t,\ell)$ for a fixed measurable $\Psi$. Given $(W,U)$, $Q$ is fixed and
 orthogonal, so $\tilde Z$ has the law $\mathsf N_{n\times m}$ of $Z$, and
 $\mathcal K(H_W,t,\ell;\cdot):=\mathsf N_{n\times m}\{Z':\Psi(H_W,Z',t,\ell)\in\cdot\}$. The same holds with $g$ in place of $U$.
 \end{proof}
 
-The law of $W$ is the same in the two experiments. Let $p_W$, $g_W$ be the conditional densities of $(t,v)$ given $W$ under the
+$W$ has the same law in both experiments. Let $p_W$, $g_W$ be the conditional densities of $(t,v)$ given $W$ under the
 data and under $G_n$ (Lemmas~\ref{A4:lemDens}, \ref{A4:lemLow}) and $\mathsf R:=\{\norm t\vee\abs v\le R\}$. Since
 $0\le\mathcal K\le1$, for every measurable $B$
 \begin{equation}\label{A4:comp}
@@ -191,7 +191,7 @@ e^{r^2c^2/2}$ if $\abs Y\le c$. (b) For i.i.d.\ $Y_i$ with values in an interval
 $\P\{\abs{\sum_{i\le n}(Y_i-\E Y_i)}\ge\tau\}\le2\exp\{-2\tau^2/(n\ell_Y^2)\}$.
 \end{lemma}
 (a) is \citet[eq.~(4.16)]{Hoeffding1963} (stated for $X_i-\mu_i$, $a_i\le X_i\le b_i$; here $\mu_i=0$); (b) is
-\citet[Theorem~2, eq.~(2.6)]{Hoeffding1963}, an upper tail, applied to $\pm(Y_i-\E Y_i)$ at $t=\tau/n$.
+\citet[Theorem~2, eq.~(2.6)]{Hoeffding1963}, an upper tail, applied to $\pm(Y_i-\E Y_i)$, $t=\tau/n$.
 
 \begin{lemma}[Gaussian-type tails of $(t,v)$]\label{A4:lemTail}
 Assume (FG), and let $C_1:=\max\{1,C_0\}$, $n\ge64(k+1)^2$, $1\le R\le\sqrt n/8$. Then
@@ -205,14 +205,14 @@ $c_{\mathcal W}:=c_0^2/\{8(k+1)^2(1+C_0^2)^2\}$.
 \begin{proof}
 \emph{(1) $\mathcal W:=\{\lmin(H_W^\top H_W/n)\ge c_0/2\}$.} The entries of $w_iw_i^\top$ lie in $[-(1+C_0^2),1+C_0^2]$, so by
 Lemma~\ref{A4:lemHoef}(b) each of the $(k+1)^2$ entries of $n^{-1}\sum_iw_iw_i^\top-\E[ww^\top]$ exceeds $\tau_0:=c_0/(2(k+1))$ in
-absolute value with probability at most $2\exp\{-n\tau_0^2/(2(1+C_0^2)^2)\}$; otherwise the operator norm of the difference is at
+absolute value with probability at most $2\exp\{-n\tau_0^2/(2(1+C_0^2)^2)\}$; else the difference has operator norm at
 most $(k+1)\tau_0=c_0/2$, while $\lmin\E[ww^\top]\ge c_0$. So $\P(\mathcal W^c)\le C_{\mathcal W}e^{-c_{\mathcal W}n}$.
 
 \emph{(2) $t$.} On $\mathcal W$, $r=k+1$ and $\norm t^2=U^\top H_W(H_W^\top H_W)^{-1}H_W^\top U\le\frac2{c_0n}\norm{\sum_iw_iU_i}^2$. For
 a coordinate $a$ let $\xi_i=w_{ia}U_i=w_{ia}V_i+a_nw_{ia}e_i$. As $\E[w_aU]=\E[w_ae]=0$, $\E[w_aV]=0$; $\abs{w_aV}\le C_1C_0$; and
 $a_n\le1$ ($\E U^2=\E V^2+a_n^2$). Conditioning on $(W,V)$ and Lemma~\ref{A4:lemHoef}(a) give
-$\E e^{r\xi}=\E[e^{rw_aV}e^{r^2a_n^2w_a^2/2}]\le e^{r^2C_1^2/2}e^{r^2C_1^2C_0^2/2}$, so
-$\P\{\abs{n^{-1/2}\sum_i\xi_i}>\tau\}\le2\exp\{-\tau^2/(2C_1^2(1+C_0^2))\}$ (Lemma~\ref{lem:B-aux-subg}(i)). As
+$\E e^{r\xi}=\E[e^{rw_aV}e^{r^2a_n^2w_a^2/2}]\le e^{r^2C_1^2/2}e^{r^2C_1^2C_0^2/2}$, and Chernoff's bound for
+$\pm\sum_i\xi_i$ gives $\P\{\abs{n^{-1/2}\sum_i\xi_i}>\tau\}\le2\exp\{-\tau^2/(2C_1^2(1+C_0^2))\}$. As
 $\norm t^2\le\frac{2(k+1)}{c_0}\max_a(n^{-1/2}\sum_i\xi_{ia})^2$ on $\mathcal W$,
 $\P\{\norm t>R,\ \mathcal W\}\le2(k+1)\exp\{-c_0R^2/(4(k+1)C_1^2(1+C_0^2))\}$.
 

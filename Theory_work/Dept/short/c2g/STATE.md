@@ -219,3 +219,14 @@ Part I and the correspondence table; the second Fable checks Part II and the rem
   `B_assumptions.tex` 508 "Proposition \ref{A4:propCounter}" → "Appendix \ref{A4:propCounter}" (Writing Dept).
 - Sizes 23:02 (chars, new/old): s0 0.75, s1 0.80, s2 0.91 (budget 0.88, still tightening), s3 0.78, p2a 0.71,
   p2b 0.87 (budget 0.84, pass queued), rem 0.55; total 0.75.
+- 23:12 CST. `LEAN_HANDOFF.md` v1 (588 lines + the orchestrator's answers §8) SENT to the Lean Dept, manager
+  told. Flag sent to the manager for HQ: full Lean for Cor 2G in one night looks unrealistic (statements,
+  deterministic layer and assembly on abstract events are realistic; the non-Gaussian probability core and
+  Part II's measure theory look multi-day).
+- Third Fable's check file is live (`CHECK_F3_part1.md`, v0 on drafts): no blocking issue; fixes sent to the s1
+  writer (`\suppw` typo; x_q clash; (LM) valid for real d). (D6) with a general floor g is a deliberate change
+  (it matches the new (D5); its one use takes g = Nφ_0²): to be recorded in the correspondence table.
+- Astra review launched (codex / gpt-6.2-astra, high): thread ...delegate-task%3A06587475-e6da-484f-af58-2e834a9f8036
+  → `REVIEW_ASTRA.md` (all seven units; advisory).
+- Pending: the second Fable finishes `c2g_s2` (0.91, budget 0.88), then gets the independent check of Part II and
+  the remark unit → `CHECK_F2_part2.md`.
