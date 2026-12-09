@@ -229,6 +229,5 @@ Pointer needed in `B2_result_remarks.tex` l.21–23: after "satisfy $C_1\ge2c_H$
 
 ## Compile
 
-`python Theory_work/Dept/short/t1/tex/measure.py Theory_work/Dept/short/t1/tex/T1_thm1.tex`: see the writer's summary
-for the page count of the final file (first delivery: 5 pages, 0 errors, 47 undefined references to labels outside the
-unit).
+`python Theory_work/Dept/short/t1/tex/measure.py Theory_work/Dept/short/t1/tex/T1_thm1.tex`, final file (222 lines):
+**4 pages, 0 errors**, 43 undefined references, all to labels outside the unit. (First delivery, 278 lines: 5 pages.)

@@ -126,4 +126,14 @@ through the Lean Dept's queue and script).
    output).
 2. Fill in Lean's exact constants for §3.1.
 3. The sizing of §5.
-4. Say which cleanup items of §4 you take, and in what order; T1 has no prototype branch (`lean/thm1-short` is unused).
+4. Say which cleanup items of §4 you take, and in what order. T1 has no Lean prototype and pushes nothing to Lean
+   branches.
+
+## 9. Lean Dept's answers so far (2026-12-08, about 23:40 CST)
+- `lean/thm1-short` is the Lean Dept's main line for the cleanup; Team T1 does not push to it. Option O1 is not merged
+  there (HQ).
+- The Lean Dept's SHORT lead is sizing O1a as a built hedge on `lean/thm1-short-o1`, under HQ's order: first a text
+  estimate with confidence, then built numbers; the report answers the five sizing questions and goes to HQ, the Lean
+  Dept manager and T1.
+- The three $C_X$ witnesses are being recorded in `Lean/tasks/SHORT/LEDGER.md`.
+- The Lean Dept is ready for the final handoff at about 05:00 CST.

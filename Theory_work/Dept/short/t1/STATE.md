@@ -1,6 +1,6 @@
 # Team T1 state (Theorem 1 + Corollary 2(i) shortening)
 
-Branch `dept/theory-t1-short` (paper), `lean/thm1-short` (Lean prototypes, unused so far). Charter: `../BRIEF.md`.
+Branch `dept/theory-t1-short` (paper). No Lean prototype; `lean/thm1-short` belongs to the Lean Dept (do not push). Charter: `../BRIEF.md`.
 Team context: `TEAM_BRIEF.md` (§8 = HQ orders of 2026-12-08).
 
 ## Cold resume (read this first if you take over this thread)
@@ -115,6 +115,11 @@ Team context: `TEAM_BRIEF.md` (§8 = HQ orders of 2026-12-08).
     tonight, about 20–21 pp after the one-copy merge (D5); the CP-A estimate was 16.5 (15 with D5). The gap comes from
     the proof of Theorem 1 carrying all of the old exceptional-set lemma, statements kept at full generality for
     Cor 2G, constants kept without absorbing, the transfer lemma kept, and twins not yet merged.
+- **Lean Dept (about 23:40 CST):** its SHORT lead (thread ...9fd36f1a-f364-4054-9823-f283e2de2965) is sizing O1a as a
+  built hedge on `lean/thm1-short-o1` (text estimate, then built numbers; report to HQ, the Lean manager and T1).
+  **`lean/thm1-short` is the Lean Dept's cleanup line: T1 does not push to it** (this corrects the top of this file,
+  which called it T1's prototype branch). The three C_X witnesses go into `Lean/tasks/SHORT/LEDGER.md`. The Lean Dept
+  expects T1's final handoff at about 05:00 CST.
 - **After the writers report:** (1) lead reads each unit; (2) the non-author Fable (F3, thread ...8e22a959..., Claude
   Work) checks every unit against the frozen text and K5–K11 on their merits; (3) Astra reviews correctness and
   clarity; (4) compile all units with `tex/measure.py`, measure pages; (5) `THM1_SHORT.md`: statement verbatim,

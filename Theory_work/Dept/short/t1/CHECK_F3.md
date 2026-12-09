@@ -6,7 +6,7 @@ part is finished. Status line per part at its head.
 | Part | Object | Verdict |
 |---|---|---|
 | A | tex core `A0i_cited_proofs.tex` l.402–683 on its merits, at $\kappa_0=\frac12$ | **CORRECT** (no error, no gap that affects the result; one cosmetic remark) |
-| C | removal of the older misspecification branch, commit `a3d846e9` | pending |
+| C | removal of the older misspecification branch, commit `a3d846e9` | **PASS** (one optional wording fix, C-F1; nothing blocks a rebase on it) |
 | B | `T1_core`, `T1_contraction` (+ `T1_alt_E2`), `T1_design`, `T1_scale_hell`, `T1_thm1` | pending |
 
 ---
@@ -195,3 +195,96 @@ chi-square bound $2d+3x$ against $2d\log2+4x$), hence in every later constant, a
   proved at l.759–769); (2) l.619, $\bar{\mathsf B}\le\mathsf d_S\bar{\mathsf B}/C_{X,5}$ uses $t\ge1$ silently; (3)
   $c_\sharp<52$ holds with a margin of 0.3% and only for $a_0=b_0=0.01$; (4) $C_{X,2}$ is larger than the argument
   needs ($A+2$ for $A+1$): harmless.
+
+---
+
+## Part C. Removal of the older misspecification branch (commit `a3d846e9` on `origin/dept/theory-a1-short`)
+
+**Status: done, 2026-12-09. Verdict: PASS.** Read: the whole diff (`git show a3d846e9`), the report in the commit, the
+twins in the post-commit tree, the three consumers. The pre-cut text of `lem:B-pop` and `lem:B-red` is the one I read
+for the critical-path audit (`A0h_proof_M.tex` l.102–147, 486–536 at `pre-cut-misspec-branch`).
+
+### C.1 Nothing deleted is used by a surviving proof: TRUE
+
+- `git grep` over `Manuscript/jrssb_draft` at `a3d846e9` for all 27 removed labels (`lem:B-pop`, `-F1`, `-F2`, `-lil`,
+  `-red`, `-aux-below`, the four remarks, `eq:B-M*`, `sec:B-proof-M`, `sec:theory-mis`, `eq:th-pseudo`, `thm:th-mis`,
+  `cor:th-many`) and for `A0h_proof_M`: **no hit**. The only trace is the unused entry `Kolmogorov1933` in `refs.bib`
+  (harmless).
+- Prose check: no surviving `A0*.tex` file mentions a candidate set, a pseudo-true object, A8–A10 or the removed
+  proofs outside comments. The nine deleted rows of the notation tables served the removed text only.
+- The redirect targets exist in the post-commit tree: `A3:M0` (A3 l.155), `A3:R` (A3 l.574), `prop:B-Cbeta`
+  (`B_assumptions.tex` l.242), `cor:coef`, `app:cor3`.
+- `Lean/`: one hit, `Lean/LOG.md` l.85, a dated log line. No `.lean` file. Agreed that it stays.
+
+### C.2 Twin `lem:B-pop` against `A3:M0`: same statement, clause by clause
+
+| Clause | `lem:B-pop` (removed) | `A3:M0` (survives) | Same? |
+|---|---|---|---|
+| hypothesis | A8(a) | A8(a) | yes |
+| (a) | unique minimiser for every $S\subseteq\mathcal C$; $\beta^S=\Sigma_S^{-1}c_{Sy}$; $\alpha_S=\E y-\mu_{x,S}^\top\beta^S$; $\sigma^2_S=\sigma_y^2-c_{Sy}^\top\Sigma_S^{-1}c_{Sy}$; $(\alpha_{\mathcal C},\beta^{\mathcal C})$ unique; $\sigma^2_{\mathcal C}\le\sigma^2_S\le\sigma_y^2$; $1-\rho^2_S\ge1-\rho^2_{\mathcal C}>0$ | the same, with $m_S$ for $\mu_{x,S}$ and $\tau_y^2$ for $\sigma_y^2$ (defined at A3 l.24–28); adds $\Gamma\succ0$ | yes (A3 is slightly stronger) |
+| (b) | $\E u=0$, $\E(x_ju)=0$, i.e. $\E(\check xu)=0$; $\E u^2=\sigma^2_{\mathcal C}$ | the same, $Z$ for $\check x$ | yes |
+| (c) | $S\supseteq\Sz^{\mathcal C}$: $(\alpha_S,\beta^S)=(\alpha_{\mathcal C},\beta^{\mathcal C}_S)$, $\sigma^2_S=\sigma^2_{\mathcal C}$ | the same, $T=\Sz^{\mathcal C}$ (A3 l.20) | yes |
+| (d) | risk gap | the same | yes |
+| (e) | log score, uniqueness of $f_0$ | the same | yes |
+
+Consumer `A5_cor3.tex` l.32 (now `A3:M0`(a),(b)): it takes the uniqueness of the minimiser, from (a), and the display
+`A5:normal` ($\E u=0$, $\E(x_ju)=0$, $\E u^2=\sigma^2_{\mathcal C}>0$), from (b) and (a). It gets exactly what it used.
+Consumer l.21 is a list entry.
+
+Recorded, not caused by the commit: A5 l.31–32 applies the lemma "in both parts (A8(a); A9$'$)", while the lemma, old
+and new, is stated under A8(a). For Part II the uniqueness under A9$'$ is `A3:R`(o), and A5 adds in the next line that
+the normal equations are immediate under A9$'$. The old pointer had the same looseness; the redirect neither creates
+nor repairs it.
+
+### C.3 Twin `lem:B-red` against `A3:R`: same statement, same letters
+
+`A3:R` is typeset with `\item[(o)]` first, which does not advance the counter, so its remaining items are (a)–(e).
+A3 l.663 itself refers to "the statements (o) and (a)–(d) of Lemma `A3:R`".
+
+| Clause | `lem:B-red` | `A3:R` | Same? |
+|---|---|---|---|
+| setting | deterministic $\mathcal C_n$, $2\le\lvert\mathcal C\rvert\le n^A$, A9$'$ | the same, stated in the two lines before the lemma (A3 l.570–571) | yes |
+| (o) | not present (uniqueness was in A0a's text and in `lem:B-pop`) | the target is well defined under A9$'$ | extra, harmless |
+| (a) | i.i.d. pairs; Gaussian linear model for the candidates; A1 for the candidate problem, law may depend on $n$ | the same | yes |
+| (b) | true density $f_0$, support $\Sz^{\mathcal C}$, effects $b^{\mathcal C}_j$ | the same | yes |
+| (c) | A10 is A2 with $s=s_{\mathcal C}$; $2\le p_{\mathcal C}\le n^A$ is A3 | the same | yes |
+| (d) | the posterior is the method's posterior on the candidate data; same proof domain and failure convention; every sampling event is $\{\Dn^{\mathcal C}\in\mathsf E\}$ and its probability is that under the law of the candidate data | the same, phrased for Theorems 1, 2 and Corollary 2 of the main text; adds the law $P'_n$ and bounded Borel losses | yes |
+| (e) | A4, A5 inherited (same $L$, $c_\psi$, $n_c$); A6 inherited under the full-model A1, A6; A7$'$ not | the same; adds that A10 does not follow | yes |
+
+Consumers. `A5_cor3.tex` l.607 uses (a), "the Gaussian linear model holds for the candidates": `A3:R`(a), "A9$'$, word
+for word". `A1_thm1.tex` l.435–443 writes out its own items (a)–(d) with their one-line reasons; the pointer is a
+parenthesis and the letters agree with `A3:R`(a)–(d). `A1_thm1.tex` l.150 names the lemma as a whole. Each gets what it
+used.
+
+Recorded: §A.2 now points forward to a lemma of §A.4. There is no circle: the proof of `A3:R` uses A9$'$, Section 2
+and `A3:M0`(a), and nothing from Theorem 1 or Corollary 2(i). `T1_thm1.tex` should keep its items self-justified, as
+`A1_thm1.tex` does, so that the pointer stays a convenience.
+
+### C.4 The other redirects and rewordings
+
+| Hunk | Check | Verdict |
+|---|---|---|
+| `A0e_design.tex` l.235: `lem:B-aux-below` → `prop:B-Cbeta` | Same example ($p=2$, $x\sim\Normal_2(0,I)$, one effect $C_\beta\sqrt{\log(2\sqrt n)/n}$, $C_\beta<\sqrt2$) and the same conclusion (the posterior probability of the true model tends to $0$ in probability). The sentence says "a constant below $\sqrt2$ is not sufficient"; `prop:B-Cbeta` states exactly that, for Theorem 2(b), whose hypotheses are those of the older proposition | TRUE |
+| `A0c_tools.tex` l.289–290: remark after `lem:B-hell` | At A5 l.135 the proof of Corollary 3 cites "`lem:B-hell`(a), the identity for the affinity of two normal laws", with target $f_0$, which is not the truth under A8. So the new sentence is true in substance. It is loose in one respect: what A5 uses is the affinity identity inside the proof of (a), not the inequality that (a) states. The statement of (a) with a target that is not the truth is used at `A4_cor2g_part1.tex` l.141 (Corollary 2G) | TRUE; optional fix C-F1 |
+| `A0i_cited_proofs.tex` l.7: range `sec:B-design`–`sec:B-proof-S` | the proofs of A0i use no result of A0e, A0f, A0g | TRUE |
+| `A0d_cited.tex` l.7–9: sentence on the proof of `thm:th-mis` deleted | it described the removed proof only | fine |
+| `A0_preliminaries.tex`, `A0a_setting.tex` roadmaps | three surviving propositions, two surviving proof sections; the range `thm:th-dist`–`cor:th-fixed` exists | TRUE |
+| `A0b_notation.tex`: one sentence, nine rows, caption | rows of removed objects only | fine |
+| `A0a_setting.tex` l.161–245 cut | the file now ends with the paragraph after `cor:th-fixed`; `rem:th-thresholds` (still cited) is untouched | fine |
+| `A5_cor3.tex` l.21, 32, 607; `A1_thm1.tex` l.150, 435 | §C.2, §C.3 | TRUE |
+
+**C-F1 (optional, wording; `A0c_tools.tex` l.289–290 on `dept/theory-a1-short`).** Replace
+"the proof of Corollary~\ref{cor:coef} (Appendix~\ref{app:cor3}) uses part~(a) with a target that is not the truth"
+by
+"the proofs of Corollary~\ref{cor:manyG} (Appendix~\ref{app:cor2g}) and of Corollary~\ref{cor:coef}
+(Appendix~\ref{app:cor3}) use part~(a), the second through the affinity identity in its proof, with a target that is
+not the truth".
+The first clause of the same remark ("Part (b) is used only with $f^\dagger=f^*$, in the proof of
+Proposition `thm:th-dist`") predates the commit and is replaced by `T1_scale_hell.tex`.
+
+### C.5 Summary of Part C
+
+PASS. The two twins carry every clause of the removed lemmas under the same letters; the three Cor 3 consumers and the
+two §A.2 consumers get exactly what they used; no removed label or removed fact is used by surviving text; every
+redirect is true. One optional wording fix (C-F1). I did not rebuild the PDF; the report's build figures (0 undefined
+references, 243 → 231 pages) are the agent's.
