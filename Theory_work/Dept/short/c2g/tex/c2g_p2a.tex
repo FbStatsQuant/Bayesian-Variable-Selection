@@ -30,8 +30,8 @@ There are a Borel set $\mathsf F$ of values of $H_n$, the data sets with $\pret<
 functions $\Psi_1,\Psi_2,\Psi_3$ of $H_n$ (depending on $n$, $M$, $J_n$ and on the fixed $(P_{x_{\Cc}},\alpha,\beta,\sigma)$),
 equal to $1$ on $\mathsf F$, such that off $\mathsf F$
 \[
-  \Psi_1(H_n)=\Pi\{d_H(f,f_0)>\epsilon_n\mid\Dn\},\qquad
-  \Psi_2(H_n)=1-\Pi(S\supseteq J_n\mid\Dn),\qquad
+  \Psi_1(H_n)=\Pi\{d_H(f,f_0)>\epsilon_n\mid\Dn\},\quad
+  \Psi_2(H_n)=1-\Pi(S\supseteq J_n\mid\Dn),\quad
   \Psi_3(H_n)=1-\Pi(\SzC\mid\Dn).
 \]
 $\mathsf F$ and each $\Psi_i$ are the same in the two experiments.
@@ -63,7 +63,8 @@ Theorem~\ref{thm:dist} for $(s_{\Cc},A,L,c_\psi,\bar\kappa)$.
     candidate A7$'$(b), $1-\Pi(\SzC\mid\DnC)=\OP(r_n)$,
     $\max_j\abs{\PIP_j-\ind{j\in\SzC}}\le1-\Pi(\SzC\mid\DnC)$ and $\Ps(\HPM=\MPM=\SzC)\to1$. For every $\varepsilon>0$ the
     constants $K_{\varepsilon'}$, $n'_{\varepsilon'}$ of Theorem~\ref{thm:select} (paragraph ``Meaning of $O_P$, with every starting
-    index shown'') serve with $\varepsilon'=(\varepsilon/2C_K)^{1/\chi}$, for $n$ also beyond $n_K$ and beyond $\log(2C_K/\varepsilon)/c_K$.
+    index shown'') serve with $\varepsilon'=(\varepsilon/2C_K)^{1/\chi}$, for $n$ also beyond $n_K$ and beyond
+    $\log(2C_K/\varepsilon)/c_K$.
 \end{enumerate}
 \end{proposition}
 
@@ -134,7 +135,8 @@ since $2\mathsf u^\top\tau=\norm{\mathsf u}^2$, $R_\tau\tau=\sqrt\ell\,e_1$, and
 $Q:=OO^\top+O_\perp R_\tau O_\perp^\top$ is orthogonal, a function of $(W,U)$, with $QH_W=H_W$ (so $Q\one=\one$) and
 $QU=Ot+\sqrt\ell\,O_\perp e_1=:\tilde U(H_W,t,\ell)$. With $\tilde Z:=QZ$ and $\tilde X:=QX=H_WB_n+\tilde ZL_n$,
 \[
-  [\one,X]^\top[\one,X]=[\one,\tilde X]^\top[\one,\tilde X],\qquad[\one,X]^\top U=[\one,\tilde X]^\top\tilde U,\qquad\norm U^2=\norm t^2+\ell ,
+  [\one,X]^\top[\one,X]=[\one,\tilde X]^\top[\one,\tilde X],\qquad[\one,X]^\top U=[\one,\tilde X]^\top\tilde U,\qquad
+  \norm U^2=\norm t^2+\ell ,
 \]
 so $H_n=\Psi(H_W,\tilde Z,t,\ell)$ for a fixed measurable $\Psi$. Given $(W,U)$ the columns of $Z$ are i.i.d.\ $\Normal(0,I_n)$
 and $Q$ is fixed and orthogonal, so $\tilde Z$ has the law $\mathsf N_{n\times m}$ of $Z$. Put
@@ -146,8 +148,11 @@ The law of $W$ is the same in the two experiments. Let $p_W$ and $g_W$ be the co
 the data and under $G_n$ (they exist by Lemmas~\ref{A4:lemDens} and~\ref{A4:lemLow}). For $R>0$ let
 $\mathsf R:=\{\norm t\vee\abs v\le R\}$. For every measurable $B$, since $0\le\mathcal K\le1$,
 \begin{equation}\label{A4:comp}
-  P_n^H(B)=\E\!\int\!\mathcal K(H_W,t,\ell;B)\,p_W\le\E\Big[\sup_{\mathsf R}\frac{p_W}{g_W}\int_{\mathsf R}\mathcal K\,g_W\Big]+\P\{(t,v)\notin\mathsf R\}
-  \le\Big(\sup_W\sup_{\mathsf R}\frac{p_W}{g_W}\Big)G_n^H(B)+\P\{(t,v)\notin\mathsf R\}.\tag{A4.1}
+\begin{split}
+  P_n^H(B)=\E\!\int\!\mathcal K(H_W,t,\ell;B)\,p_W
+  &\le\E\Big[\sup_{\mathsf R}\frac{p_W}{g_W}\int_{\mathsf R}\mathcal K\,g_W\Big]+\P\{(t,v)\notin\mathsf R\}\
+  &\le\Big(\sup_W\sup_{\mathsf R}\frac{p_W}{g_W}\Big)G_n^H(B)+\P\{(t,v)\notin\mathsf R\}.
+\end{split}\tag{A4.1}
 \end{equation}
 
 \paragraph{Step 2: the actual density of $(t,v)$ is bounded.}\label{A4:step2} For $z\ge1$,
@@ -170,8 +175,8 @@ The same bound holds for the density $p_W$ given $W$.
 \end{lemma}
 
 \begin{proof}
-Given $(W,V)$, $t=O^\top V+a_nO^\top e\sim\Normal(O^\top V,a_n^2I_r)$ and $\tau=O_\perp^\top V+a_nO_\perp^\top e\sim\Normal(O_\perp^\top V,a_n^2I_d)$
-are independent. The density of $t$ is at most $(2\pi a_n^2)^{-r/2}\le\max\{1,(2\pi a_0^2)^{-(k+1)/2}\}$, as $a_n\ge a_0$ and $r\le k+1$.
+Given $(W,V)$, $t=O^\top V+a_nO^\top e\sim\Normal(O^\top V,a_n^2I_r)$ and
+$\tau=O_\perp^\top V+a_nO_\perp^\top e\sim\Normal(O_\perp^\top V,a_n^2I_d)$ are independent. The density of $t$ is at most $(2\pi a_n^2)^{-r/2}\le\max\{1,(2\pi a_0^2)^{-(k+1)/2}\}$, as $a_n\ge a_0$ and $r\le k+1$.
 After a rotation of $\R^d$ that sends the mean of $\tau/a_n$ to $\mathsf m\,e_1$, $\ell/a_n^2=(g_1+\mathsf m)^2+\chi^2_{d-1}$ with
 $g_1\sim\Normal(0,1)$ independent of $\chi^2_{d-1}$, so the density of $\ell/a_n^2$ is
 $\E[f_{d-1}(\cdot-(g_1+\mathsf m)^2)]\le e^{1/2}/\sqrt{d-1}$ by (\ref{A4:chimax}) ($d-1\ge n-k-2\ge4$). Hence the density of
@@ -191,7 +196,7 @@ Given $W$, $t=O^\top g\sim\Normal(0,I_r)$ and $\ell=\norm{O_\perp^\top g}^2\sim\
 $g_W(t,v)=\phi_r(t)\sqrt{2d}\,f_d(d+\sqrt{2d}\,v)$, and $\phi_r(t)\ge(2\pi)^{-(k+1)/2}e^{-R^2/2}$ on $\norm t\le R$. Let $z=d/2-1$ and
 $x=d+\sqrt{2d}\,v$. By (\ref{A4:gam}),
 \[
-  f_d(x)=\frac{x^ze^{-x/2}}{2^{z+1}\Gamma(z+1)}\ge\frac1{16\sqrt z}\exp\{z[\log(1+u')-u']\},\qquad u':=\frac{x-2z}{2z}=\frac{\sqrt{2d}\,v+2}{d-2}.
+  f_d(x)=\frac{x^ze^{-x/2}}{2^{z+1}\Gamma(z+1)}\ge\frac1{16\sqrt z}\exp\{z[\log(1+u')-u']\},\quad u':=\frac{x-2z}{2z}=\frac{\sqrt{2d}\,v+2}{d-2}.
 \]
 Here $d\ge n-k-1\ge n/2\ge12$, and $\abs v\le R\le\sqrt n/8\le\sqrt{d/32}$ gives $\sqrt{2d}R\le d/4\le d/2-3$, so $\abs{u'}\le\tfrac12$.
 On $\abs u\le\tfrac12$, $\log(1+u)-u\ge-u^2$ (the difference vanishes at $0$ and has derivative $u(1+2u)/(1+u)$), and
@@ -226,8 +231,8 @@ Lemma~\ref{A4:lemHoef}(b) each of the $(k+1)^2$ entries of $n^{-1}\sum_iw_iw_i^\
 absolute value with probability at most $2\exp\{-n\tau_0^2/(2(1+C_0^2)^2)\}$. Off these events the operator norm of the difference
 is at most $(k+1)\tau_0=c_0/2$, and $\lmin\E[ww^\top]\ge c_0$. So $\P(\mathcal W^c)\le C_{\mathcal W}e^{-c_{\mathcal W}n}$.
 
-\emph{(2) $t$.} On $\mathcal W$ (where $r=k+1$), $\norm t^2=U^\top H_W(H_W^\top H_W)^{-1}H_W^\top U\le\frac2{c_0n}\norm{H_W^\top U}^2$, and
-$H_W^\top U=\sum_iw_iU_i$. Fix a coordinate $a$ and put $\xi_i=w_{ia}U_i=w_{ia}V_i+a_nw_{ia}e_i$. Since $\E[w_aU]=0$ and $\E[w_ae]=0$,
+\emph{(2) $t$.} On $\mathcal W$ (where $r=k+1$),
+$\norm t^2=U^\top H_W(H_W^\top H_W)^{-1}H_W^\top U\le\frac2{c_0n}\norm{H_W^\top U}^2$, and $H_W^\top U=\sum_iw_iU_i$. Fix a coordinate $a$ and put $\xi_i=w_{ia}U_i=w_{ia}V_i+a_nw_{ia}e_i$. Since $\E[w_aU]=0$ and $\E[w_ae]=0$,
 $\E[w_aV]=0$, and $\abs{w_aV}\le C_1C_0$; also $a_n\le1$ ($\E U^2=\E V^2+a_n^2=1$). Conditioning on $(W,V)$ and
 Lemma~\ref{A4:lemHoef}(a) give $\E e^{r\xi}=\E[e^{rw_aV}e^{r^2a_n^2w_a^2/2}]\le e^{r^2C_1^2/2}e^{r^2C_1^2C_0^2/2}$, so
 $\P\{\abs{n^{-1/2}\sum_i\xi_i}>\tau\}\le2\exp\{-\tau^2/(2C_1^2(1+C_0^2))\}$ (Lemma~\ref{lem:B-aux-subg}(i)). On $\mathcal W$,

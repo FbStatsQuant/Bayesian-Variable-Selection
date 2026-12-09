@@ -190,3 +190,11 @@ manager). One Neon controller runs through waves 2-3. Sonnet: compile, ledger, l
 | `CONTROL.md` swarm controller | Neon | ...delegate-task%3A8ca08a6a-abb9-4f05-a76f-2fca49d488af | running |
 Check matrix update: the second Fable writes §2, so Fable 3 (Claude Work, launched at wave 3) checks all of
 Part I and the correspondence table; the second Fable checks Part II and the remark unit.
+| `CITATIONS.md`, `LEDGER_AFTER.md` | Sonnet (W1-E thread) | ...delegate-task%3A94f4181d-ec51-4e68-b644-97f458b19221 | running |
+| `CHECK_F3_part1.md` independent check of Part I | THIRD FABLE, Claude Work (`claudeAgent`) | thread:delegated-task:command%3Amcp%3A92a73c8b-2515-4feb-876d-8f55c4d843a3%3Adelegate-task%3A885bfc95-3572-47ff-902c-3090aebae7a5 | running (launched 23:05 CST; thread id sent to the manager) |
+- 23:00 CST: early Lean skeleton (v0) sent to the Lean Dept thread; status sent to the manager.
+- Next for the orchestrator: on each unit's completion, read it, integrate, commit; when `LEAN_HANDOFF.md` lands,
+  review and send to the Lean Dept (copy manager); when Part II units land, ask the second Fable (after it
+  finishes §2) for the independent check of `c2g_p2a`, `c2g_p2b`, `c2g_rem` → `CHECK_F2_part2.md`; then Astra
+  review of all units; then `COR2G_SHORT.md` (statement verbatim, correspondence table from the notes files,
+  removed/merged list, redirect list, ledger, reviews and responses, Lean handoff) and CP-B to the manager.
