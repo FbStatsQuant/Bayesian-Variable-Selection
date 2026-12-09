@@ -186,5 +186,36 @@ if dangling or undefined_any:
 else:
     print(f"OK 3: removed labels ({len(removed)}) are referenced nowhere:", " ".join(removed) or "none")
 
+# 5. HQ's C_star invariants (ruling 2026-12-09) for R1: (a) C_star>=1, M_{0star}>=16 stated, printed forms
+# C_1=33/C_star^2, c_H=1/(4C_star^2), C_1/c_H=132 exact, B_assumptions.tex untouched; (b) C_1 depends only on
+# (s,A,c_psi,kappa-bar), not on L; (c) no numeric value of C_star, c_H, M_0, C_1 in a printed statement or remark;
+# (d) Lean statements byte-identical. (c), (d) and the B_assumptions part of (a) are implied by check 1.
+a1 = new_txt.get(D + "appendix/A1_thm1.tex", "")
+a1n = " ".join(strip_comments(a1).split())
+inv_fail = []
+for pat, name in [(r"C_\\star\s*\\ge\s*1", "C_star >= 1"), (r"M_\{0\\star\}\s*\\ge\s*16", "M_{0star} >= 16"),
+                  (r"\\frac\{?1\}?\{4C_\\star\^2\}", "c_H = 1/(4C_star^2)"),
+                  (r"\\frac\{33\}\{C_\\star\^2\}", "C_1 = 33/C_star^2")]:
+    if not re.search(pat, a1n):
+        inv_fail.append(name)
+# (b) heuristic: every defining line of C_star / C_X / C_ct / C'_star in the pod files must not contain the symbol L
+Lsym = re.compile(r"(?<![A-Za-z\\{])L(?![A-Za-z])")
+deflines = []
+for f, t in new_txt.items():
+    if not POD_TEX.match(f):
+        continue
+    for i, line in enumerate(strip_comments(t).splitlines(), 1):
+        if re.search(r"(C_\\star|C_X|C_\{\\rm ct\}|C'_\\star)\s*(:=|=)", line) and Lsym.search(line):
+            deflines.append(f"{f}:{i}: {line.strip()[:160]}")
+if inv_fail or deflines:
+    fail = True
+    if inv_fail:
+        print("FAIL 5a: A1_thm1.tex no longer states:", inv_fail)
+    for d in deflines:
+        print("FAIL 5b: a definition of C_star/C_X mentions L (C_1 must not depend on L):", d)
+else:
+    print("OK 5: C_star >= 1, M_0star >= 16, c_H = 1/(4C_star^2), C_1 = 33/C_star^2 stated in A1_thm1.tex; no definition "
+          "of C_star/C_X/C_ct mentions L (heuristic for (b)); (c), (d) and B_assumptions untouched follow from check 1")
+
 print("LOCK CHECK PASS" if not fail else "LOCK CHECK FAIL")
 sys.exit(1 if fail else 0)
