@@ -1,0 +1,7 @@
+% Local helpers of the Cor 2G proof (same as in the frozen A4_cor2g_part1.tex; no TODO macros).
+\makeatletter
+\providecommand{\AfourLab}[2]{\phantomsection\protected@edef\@currentlabel{#2}\label{A4:#1}}
+\makeatother
+\providecommand{\Ar}[1]{\ref{A4:#1}}
+\providecommand{\AfourPart}[3]{\par\bigskip\Needspace{5\baselineskip}\noindent\AfourLab{s#1}{#1}\textbf{\S#1.\enspace #2}\par\nobreak\smallskip #3}
+\providecommand{\AfourSub}[2]{\par\medskip\Needspace{4\baselineskip}\noindent\AfourLab{s#1}{#1}\textbf{\S#1.\enspace #2}\par\nobreak\smallskip}

@@ -1,0 +1,103 @@
+% Cor 2G, shortened proof. Unit c2g_s0: opening of the proof and \S0.
+\subsection{Proof of Corollary~\ref{cor:manyG}}\label{app:cor2g}
+We prove Part~I of Corollary~\ref{cor:manyG} under its assumptions (A3--A6, A7$'$, A7$'^{\varkappa}$, A9$''$, A10, (R1),
+(R2)); Part~II follows in the next subsection. $\S0$: reduction, deterministic facts; $\S1$: Lemmas~\ref{A4:lemB},
+\ref{A4:lemE3}, \ref{A4:lemSC}, \ref{A4:lemPR}; $\S2$: Part~I(i); $\S3$: Part~I(ii).
+\AfourPart{0}{Conventions, reduction, deterministic facts}{}
+\paragraph{Inputs.} Lemmas~\ref{lem:B-post}, \ref{lem:B-score}, \ref{lem:B-scale}, \ref{lem:B-hell},
+\ref{lem:B-aux-det}, \ref{lem:B-aux-prior}, \ref{lem:B-aux-tail}, \ref{lem:B-aux-ridge} of Appendix~\ref{app:prelim} are
+used as stated, only as deterministic facts or for the conditional law of a posterior draw; every step using the law
+of the data is proved here.
+\paragraph{Symbols.} $K\ge1$, $L$: the constants of (R1), A4; $\varkappa\ge1$ (R2).
+$K_{\rm cap}:=\min\{p,\lfloor n/2\rfloor\}$ (size cap); $b=b_0s_y^2$ (inverse-gamma rate); $\mathsf b:=4LK$
+(Lemma~\ref{A4:lemSC}); $\mathsf L_S:=\mu_c^\top(I-M_S)\mu_c$ (lack of fit); $\mathsf W$: score sums; $N:=n-1$,
+$s:=s_{\Cc}$, $s_0:=\abs{\SzC}\le s$. Part~II declares its own $v,t,q,e,U$.
+\AfourSub{0.1}{Reduction to unit variance}
+Put $\tilde y_i:=(y_i-\alpha_{\Cc})/\sigC$, $\beta:=\bC/\sigC$. Items (a)--(d), (f) of Lemma~\ref{lem:B-scale}, with the
+deterministic pair $(a_\circ,\sigma_\circ)=(\alpha_{\Cc},\sigC)$, use no property of the law of the data, so on the
+whole proof domain: the reduced posterior is the image of the posterior under
+$(S,\theta,v)\mapsto(S,\theta/\sigC,v/\sigC^2)$ (it keeps $S$, so also for $\Piw$), the model marginal is unchanged,
+and $d_H(f,f_0)$ is preserved draw by draw, $f_0$ becoming $\tilde f_0=P_{x_{\Cc}}\otimes N(x^\top\beta,1)$. In place
+of item (e) (which uses A1): the rows $(x_i,\tilde y_i)$ are i.i.d.\ (A9$''$) and
+\begin{equation}\label{A4:eqP0}\tag{P0}
+\tilde y=x^\top\beta+\varepsilon,\qquad\varepsilon:=\epsC/\sigC,\qquad
+\E\varepsilon=0,\quad\E\varepsilon^2=1,\quad\E[\zeta_j\varepsilon]=0\ \text{ for every }j\in\Cc ,
+\end{equation}
+the normal equations of the best linear predictor (unique under A9$''$). The supports, the effects
+$b^{\Cc}_j=\abs{\beta_j}\operatorname{sd}(x_j)$ and the ratio of A6 are unchanged; (R1), (R2) read
+$\E e^{t\varepsilon}\le e^{K^2t^2/2}$, $\E[(w^\top\zeta)^2\varepsilon^2]\le\varkappa\operatorname{Var}(w^\top\zeta)$.
+\emph{From here on ($\S0$--$\S3$)}: $\alpha_{\Cc}=0$, $\sigC=1$, $y$ denotes $\tilde y$, and
+$S_0:=\SzC=\operatorname{supp}\beta$.
+\AfourSub{0.2}{Contrast coordinates}
+For data with $\pret=p$ and a non-constant response: $C=I-\mathbf 1\mathbf 1^\top/n$; $U$ a fixed $n\times N$ matrix
+with $U^\top U=I_N$, $UU^\top=C$; $X=C\Xr D_x^{-1}$; $y_c=U^\top\yr$; $X_c=U^\top X$; $G_S=X_S^\top X_S$;
+$H_S=(n+1)G_S+I$; $D_S=\det H_S/\det(G_S+I)$; $M_S=nX_{c,S}H_S^{-1}X_{c,S}^\top$; $P_S$ the orthogonal projection
+onto $\operatorname{col}(X_{c,S})$; $t_S=y_c^\top M_Sy_c$; $Q_S:=Q^c_S=\lVert y_c\rVert^2-t_S$; $b=b_0s_y^2$,
+$\lVert y_c\rVert^2=Ns_y^2$; $\nu=0.01+n/2$; $w(k)=\frac12/\binom{2p-1}k$;
+$\ell(S):=w(\abs S)D_S^{-1/2}(2b+Q_S)^{-\nu}$, $S\subseteq[p]$. By Lemma~\ref{lem:B-score}(a),(b),(h):
+$\pi(S)=\ell(S)/\sum_{\Om}\ell$ on $\Om=\{\abs S\le K_{\rm cap}\}$, and given $(S,y)$, $v\sim\mathrm{IG}(\nu,b+Q_S/2)$,
+$\theta_S\mid v\sim N(nH_S^{-1}X_{c,S}^\top y_c,\ nvH_S^{-1})$. The $\R^n$ lemmas of Appendix~\ref{app:prelim} pass to
+these coordinates by $M_S=U^\top\mathsf M_SU$, $P_S=U^\top P_{X_S}U$, $2b+Q_S=s_y^2(2b_0+\SSq_S)$, $G_S$ unchanged;
+$A\mapsto U^\top AU$ preserves the Loewner order. With $\theta^*:=D_x\beta$, $\mu_c:=X_c\theta^*$, $\mu:=X\theta^*$,
+$e:=U^\top\varepsilon$ ($\varepsilon\in\R^n$):
+\begin{equation}\label{A4:eq0.1}\tag{0.1}
+y_c=\mu_c+e,\qquad\mu_c\in\operatorname{col}(X_{c,S_0}),\qquad\lVert\mu_c\rVert=\lVert\mu\rVert,\qquad
+\lVert e\rVert^2=\sum_i\varepsilon_i^2-n\bar\varepsilon^2 ,
+\end{equation}
+as $U^\top\Xr=U^\top C\Xr=X_cD_x$, $CX=X$, $\operatorname{supp}\theta^*=S_0$ ($D_x$ diagonal, positive) and
+$\lVert U^\top\varepsilon\rVert^2=\varepsilon^\top C\varepsilon$. The law of $e$ is never used.
+\paragraph{Size cap.} $\mbar$ (an integer, $s\le\mbar\le c_w\log n$), hence $\Piw$, is defined only for
+$c_w\log n\ge s$, which condition (a) of $\S\ref{A4:s2.2}$ gives for $n\ge n_{\rm I}$. With
+$\Om^w:=\{S:\abs S\le\min(\mbar,K_{\rm cap})\}$, conditioning on $\{\abs S\le\mbar\}$ gives
+$\pi^w(S)=\ell(S)/\sum_{\Om^w}\ell$ with the same laws of $(\theta,v)$ given $S$; it is the posterior of the method
+with cap $\min(\mbar,K_{\rm cap})$ (the prior's normalising constant cancels). If $\pret=p$ and $n\ge2s$, then
+$s_0\le\min(\mbar,K_{\rm cap})$ (as $s_0\le s\le\mbar$, $s_0\le p$, $s\le n/2$), so $S_0\in\Om^w$ and
+\begin{equation}\label{A4:eq0.2}\tag{0.2}
+\pi^w(S)\le\ell(S)/\ell(S_0)\qquad(S\in\Om^w).
+\end{equation}
+\AfourSub{0.3}{The window}
+$q:=\lfloor(c_w+s)\log n\rfloor$; for $n\ge3$ and $\abs S\le\mbar$, $\abs{S\cup S_0}\le c_w\log n+s$, hence $\le q$.
+A4, A5 and (R2) are used at the single window $c=c_w+s$, for $n\ge n_c$ (the largest of the three onsets). All of
+$\S2$--$\S3$ is for $n\ge\max\{n_{\rm I},n_c\}$.
+\AfourSub{0.4}{Deterministic facts}
+None uses the law of the data. $M_\emptyset=P_\emptyset=0$.
+\begin{itemize}[leftmargin=2.6em]
+\item[\textup{(D1)}]\AfourLab{D1}{(D1)} $0\preceq M_S\preceq\frac n{n+1}P_S$; $M_S\preceq M_T$ for $S\subseteq T$; if
+$S\ne\emptyset$ and $\lmin(G_S)\ge g>0$ then $M_S\succeq\frac n{n+1}\big(1-\frac1{(n+1)g}\big)P_S$. Indeed
+$M_S=h(X_{c,S}X_{c,S}^\top)$, $h(\lambda):=\frac{n\lambda}{(n+1)\lambda+1}=\frac n{n+1}\big(1-\frac1{(n+1)\lambda+1}\big)$,
+as $X_{c,S}H_S^{-1}=\{(n+1)X_{c,S}X_{c,S}^\top+I\}^{-1}X_{c,S}$; $h$ is increasing, $h(0)=0$, $h<\frac n{n+1}$;
+the nonzero eigenvalues of $X_{c,S}X_{c,S}^\top$ are those of $G_S$, with eigenvectors spanning
+$\operatorname{col}(X_{c,S})$; under the floor they are $\ge g$, and
+$h(g)\ge\frac n{n+1}\big(1-\frac1{(n+1)g}\big)$. Monotonicity: Lemma~\ref{lem:B-aux-ridge}(b), $c=1$.
+\item[\textup{(D2)}]\AfourLab{D2}{(D2)} $1\le D_S\le(n+1)^{\abs S}$; $D_T/D_S\le(n+1)^{\abs T-\abs S}$ for
+$S\subseteq T$ (Lemmas~\ref{lem:B-score}(b), \ref{lem:B-aux-det}(b); $D_\emptyset=1$).
+\item[\textup{(D3)}]\AfourLab{D3}{(D3)} $w(k)/w(k')\le(2p)^{k'-k}$ for $k<k'\le p$;
+$\binom{p-s_0}j\frac{w(s_0+j)}{w(s_0)}\le2(j+1)^{s_0}2^{-j}$ for $j\ge1$, $s_0+j\le p$; $1/w(s_0)\le2(2p)^{s_0}$
+(Lemmas~\ref{lem:B-aux-prior}(a), \ref{lem:B-aux-tail}(b),(c), $p\ge2$); $\sum_{S\subseteq[p]}w(\abs S)=1$, as
+$w(k)=\int_0^1u^k(1-u)^{p-k}p(1-u)^{p-1}du$ (Section~\ref{sec:set-post}) gives
+$\sum_k\binom pkw(k)=\int_0^1p(1-u)^{p-1}du=1$.
+\item[\textup{(D4)}]\AfourLab{D4}{(D4)} $Q_S=\min_\phi\{\lVert y_c-X_{c,S}\phi\rVert^2+\phi^\top(G_S+I)\phi/n\}$
+(Lemma~\ref{lem:B-aux-ridge}(a), $c=1$). With $\phi=\theta^*_{S_0}$: $Q_{S_0}\le\lVert e\rVert^2+\rho'$,
+$\rho':=(\lVert\mu\rVert^2+\lVert\theta^*\rVert^2)/n$.
+\item[\textup{(D5)}]\AfourLab{D5}{(D5)} Let $S\subseteq T\subseteq[p]$, $g>0$, $\eta(g):=1/\{(n+1)g\}$ ($P_T-P_S$ is a
+projection). \emph{(upper)} If $S=\emptyset$ or $\lmin(G_S)\ge g$:
+$M_T-M_S\preceq\frac n{n+1}\big[(P_T-P_S)+\eta(g)P_S\big]$. \emph{(lower)} If $T\ne\emptyset$ and $\lmin(G_T)\ge g$:
+$M_T-M_S\succeq\frac n{n+1}\big[(P_T-P_S)-\eta(g)P_T\big]$. By \Ar{D1}: (upper)
+$M_T\preceq\frac n{n+1}P_T$, $M_S\succeq\frac n{n+1}(1-\eta(g))P_S$; (lower) $M_T\succeq\frac n{n+1}(1-\eta(g))P_T$,
+$M_S\preceq\frac n{n+1}P_S$.
+\item[\textup{(D6)}]\AfourLab{D6}{(D6)} If $J(S):=S_0\setminus S\ne\emptyset$ and $\lmin(G_{S\cup S_0})\ge g>0$, then
+$\Delta_S:=\lVert(I-P_S)\mu_c\rVert^2\ge g\lVert\theta^*_{J(S)}\rVert^2$:
+$(I-P_S)\mu_c=(I-P_S)X_{c,J(S)}\theta^*_{J(S)}$ \eqref{A4:eq0.1}; apply Lemma~\ref{lem:B-aux-det}(c) with $T=J(S)$, as
+$S\cup J(S)=S\cup S_0$.
+\item[\textup{(D7)}]\AfourLab{D7}{(D7)} For any probability on models, so for $\pi^w$:
+$\max_j\abs{\PIP_j-\mathbf 1\{j\in S_0\}}\le1-\pi(S_0)$ (the PIP bound); $\pi(S_0)>\frac12$ implies $\HPM=\MPM=S_0$
+(Lemma~\ref{lem:B-post}(a),(b)).
+\item[\textup{(D10)}]\AfourLab{D10}{(D10)} If $S\supseteq S_0$, and $s_0=0$ or $\lmin(G_{S_0})\ge g>0$:
+\[Q_{S_0}-Q_S=t_S-t_{S_0}\le\tfrac n{n+1}\Big[\lVert(P_S-P_{S_0})e\rVert^2+\frac{\lVert y_c\rVert^2}{(n+1)g}\Big]\]
+(no last term if $s_0=0$). Apply \Ar{D5}(upper) to $(S_0,S)$ and $y_c$; $(P_S-P_{S_0})y_c=(P_S-P_{S_0})e$, both
+projections fixing $\mu_c$ \eqref{A4:eq0.1}; $\lVert P_{S_0}y_c\rVert\le\lVert y_c\rVert$.
+\item[\textup{(D11)}]\AfourLab{D11}{(D11)} For $S\subseteq[p]$ and $S':=S\cup S_0$:
+$\ell(S)/\ell(S')\le(2p)^{\abs{J(S)}}(n+1)^{\abs{J(S)}/2}\le(2p)^{s_0}(n+1)^{s_0/2}$. By $\S\ref{A4:s0.2}$ the ratio
+is $\frac{w(\abs S)}{w(\abs{S'})}\le(2p)^{\abs{J(S)}}$ \Ar{D3} times $(D_{S'}/D_S)^{1/2}\le(n+1)^{\abs{J(S)}/2}$ \Ar{D2}
+times $\{(2b+Q_{S'})/(2b+Q_S)\}^\nu\le1$ ($M_S\preceq M_{S'}$ by \Ar{D1}), with $\abs{J(S)}=\abs{S'}-\abs S\le s_0$.
+\end{itemize}

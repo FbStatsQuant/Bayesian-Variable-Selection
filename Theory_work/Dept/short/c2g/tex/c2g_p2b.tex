@@ -1,0 +1,82 @@
+% Cor 2G, shortened: Part II, (FG-0) and (FG-H) are instances of (FG); (FJ) implies (K).
+% Old text: A4_cor2g_part2.tex 325--427.
+\paragraph{(FG-0) and (FG-H) are instances of (FG).}\label{A4:fgfam}
+\emph{Proof of Proposition~\ref{A4:propFamily}(b), (FG-0).} Let $\pi_u:=\P(x_1=u)>0$ ($u\in\{-1,0,1\}$), $\pi_{\min}:=\min_u\pi_u$,
+and $\Sigma_{GG},\sigma_{Gy},\sigma_{yy}$ the blocks of the common covariance of $(x_{-1},y)$ given $x_1$. Then
+$x_{-1}=\mu_0+\mu_1x_1+L_Gz$ with $L_GL_G^\top=\Sigma_{GG}$ and $z$ standard normal; given $(x_1,x_{-1})$, $y$ is normal with mean
+$g(x_1)+d^\top(x_{-1}-\mu_0-\mu_1x_1)$, $d=\Sigma_{GG}^{-1}\sigma_{Gy}$, and variance
+$\tau^2=\sigma_{yy}-\sigma_{yG}\Sigma_{GG}^{-1}\sigma_{Gy}>0$. Put $e:=\{y-g(x_1)-d^\top L_Gz\}/\tau$. Given $x_1$, $(z,e)$ is
+standard normal in every cell, so $(z,e)$ is independent of $x_1$ and $e$ of $(x_1,z)$. (FG) holds with $k=1$, $W:=x_1$
+($\abs W\le1$), $w=(1,W)^\top$ and $x_{\Cc}=(x_1,x_{-1})=B_n^\top w+L_n^\top z$. Let $h:=g-\operatorname{proj}g$ (projection in
+$L^2(P_{x_1})$ onto the affine functions). Then $\E h(x_1)=\E[x_1h(x_1)]=0$, $\E[x_{-1}h(x_1)]=\E[(\mu_0+\mu_1x_1)h(x_1)]+L_G\E[z]\E h=0$,
+and $e$ is centred and independent of $(x_1,x_{-1})$. In $y=\{\operatorname{proj}g(x_1)+d^\top(x_{-1}-\mu_0-\mu_1x_1)\}+h(x_1)+\tau e$
+the bracket is affine in the candidates and $h(x_1)+\tau e$ is uncorrelated with $1$ and every candidate, so uniqueness of the
+best linear predictor (A9$''$) gives $\epsC=h(x_1)+\tau e$, $\sigC^2=\E h^2+\tau^2$: $U=V+a_ne$ with $V=h(x_1)/\sigC$,
+$a_n=\tau/\sigC$, $e$ independent of $(W,V,z)$, $\E[wU]=0$, $\E U^2=1$. The competitor $\frac12(\max g+\min g)$ gives
+$\E h^2\le(\max g-\min g)^2/4\le C_0^2\tau^2/4$, so $a_n\ge a_0:=(1+C_0^2/4)^{-1/2}$; and $\pi_{\min}\max_uh(u)^2\le\E h^2$ gives
+$\abs V\le C_0\tau/(2\sqrt{\pi_{\min}}\sigC)\le C_0/(2\sqrt{\pi_{\min}})$: the bound of (FG) on $\norm W$ and $\abs V$ is
+$\max\{1,C_0/(2\sqrt{\pi_{\min}})\}$. $\E[ww^\top]$ has determinant $\operatorname{Var}(W)>0$ and trace at most $2$, so
+$\lmin\E[ww^\top]\ge c_0:=\operatorname{Var}(W)/2$. These depend only on $(\pi_u)_u$ and $C_0$; $\mu_0,\mu_1$, the covariance and $g$
+may change with $n$.
+
+\emph{Proof of (c), (FG-H).} Write $y=g(F)+x_{\Cc}^\top\vartheta+\tau e$ with $e\sim\Normal(0,1)$ independent of $(F,x_{\Cc})$ and $F$
+independent of $x_{\Cc}$. Then $h(F):=g(F)-\E g(F)$ and $e$ are centred and independent of the candidates, so $\epsC=h(F)+\tau e$,
+$\sigC^2=\operatorname{Var}g(F)+\tau^2$. This is (FG) with $k=0$: $w\equiv1$, $\E[ww^\top]=1$, $c_0=1$; $x_{\Cc}=m_n+\Sigma_n^{1/2}z$
+($m_n,\Sigma_n$ its mean and covariance); $V=h(F)/\sigC$, $a_n=\tau/\sigC$; $z$ independent of $(V,e)$; $\E U=0$, $\E U^2=1$. With
+$R_g:=\max g-\min g\le C_0\tau$: $\abs h\le R_g$, so $\abs V\le C_0$; $\operatorname{Var}g(F)\le R_g^2/4$, so
+$a_n\ge a_0:=(1+C_0^2/4)^{-1/2}$. Neither the level probabilities nor the number of levels is used, only the range bound. \qed
+
+\paragraph{(FJ) implies (K): the Fourier bound.}\label{A4:fj}
+\emph{Proof of (d).} Assume (FJ) (Section~\ref{sec:asm-gen}), so $x_{\Cc}=m_n+\Sigma_n^{1/2}z$ and $U=\tres$; let $f$ be the density
+of $U$, $M_f:=\norm f_\infty$, $[-c_U,c_U]$ contain its support, and $\Sigma_\xi:=\operatorname{Var}\big((U,U^2)^\top\big)$ (a $2\times2$ matrix).
+
+\emph{Step 1.} The proof of Lemma~\ref{A4:lemKernel} uses only the design part of (FG) and the independence of $Z$ and $(W,U)$; so with $k=0$, $H_W=\one$, $O=\one/\sqrt n$, $r=1$, $d=n-1$ ($Z$ is independent of $U$) it gives
+$t=T_n:=n^{-1/2}\sum_iU_i$ and, with $V_n:=n^{-1/2}\sum_i(U_i^2-1)$, $v=(\sqrt n\,V_n+1-T_n^2)/\sqrt{2(n-1)}$. The map
+$(T_n,V_n)\mapsto(t,v)$ is a bijection of $\R^2$ with Jacobian determinant $\sqrt{n/(2(n-1))}\ge1/\sqrt2$, so the density of $(t,v)$
+is at most $\sqrt2$ times the supremum of that of $(T_n,V_n)$.
+
+\emph{Step 2.} Let $\xi_i:=(U_i,U_i^2-1)$, $\phi(z):=\E e^{\mathrm iz\cdot\xi_1}$ ($z\in\R^2$), and $k_\epsilon$ the density of
+$\Normal_2(0,\epsilon I)$, so that $\int_{\R^2}e^{\mathrm iz\cdot x-\epsilon\norm z^2/2}dz=(2\pi)^2k_\epsilon(x)$ (the Gaussian integral).
+\emph{(2a) The sum of three terms has a bounded density.} $(U_1,U_2,U_3)$ has a density bounded by $M_f^3$. In orthonormal
+coordinates $(x,z_1,z_2)$ with $x=(u_1+u_2+u_3)/\sqrt3$, and polar coordinates $(r,\omega)$ for $(z_1,z_2)$,
+$(\sum_iU_i,\sum_iU_i^2)=(\sqrt3x,\ x^2+r^2)=:(\mathsf s,\mathsf q)$, the volume element is $dx\,r\,dr\,d\omega$ and
+$d\mathsf s\,d\mathsf q=2\sqrt3\,r\,dx\,dr$. So $\P\{(\mathsf s,\mathsf q)\in E\}\le M_f^3\cdot2\pi\cdot\abs E/(2\sqrt3)$ for Borel $E$:
+$\xi_1+\xi_2+\xi_3$, a shift of $(\mathsf s,\mathsf q)$, has a density bounded by $M_3:=\pi M_f^3/\sqrt3$.
+\emph{(2b) $I_6:=\int\abs\phi^6\le(2\pi)^2M_3$.} For independent copies $Y,Y'$ of $\xi_1+\xi_2+\xi_3$, $Y-Y'$ has characteristic
+function $\abs\phi^6\ge0$ and a density $h\le M_3$ (a density bounded by $M_3$ convolved with a probability law). For $\epsilon>0$, by Fubini and the Gaussian integral,
+$\int e^{-\epsilon\norm z^2/2}\abs{\phi(z)}^6dz=\E\int e^{\mathrm iz\cdot(Y-Y')-\epsilon\norm z^2/2}dz=(2\pi)^2\E\,k_\epsilon(Y-Y')
+=(2\pi)^2\!\int k_\epsilon h\le(2\pi)^2M_3$; let $\epsilon\downarrow0$ (monotone convergence).
+\emph{(2c) $\rho_\delta:=\sup_{\norm z\ge\delta}\abs{\phi(z)}<1$ for every $\delta>0$.} $\norm\xi\le c_\xi:=c_U+c_U^2+1$, so
+$\abs{\phi(z)-\phi(z')}\le c_\xi\norm{z-z'}$. If $\abs{\phi(z_m)}\ge\eta>0$ with $\norm{z_m}\to\infty$, then $\abs\phi\ge\eta/2$ on
+the balls of radius $\eta/(2c_\xi)$ around the $z_m$, infinitely many of them disjoint, contradicting $I_6<\infty$; so $\phi\to0$ at
+infinity. If $\abs{\phi(z)}=1$ for some $z\ne0$, then $z_1U+z_2U^2$ lies a.s.\ in a countable set, whose preimage in $u$ is
+countable, of probability zero under a density. So the continuous $\abs\phi$ is $<1$ off the origin and attains its supremum over
+a compact annulus.
+\emph{(2d) Near the origin.} $\E\xi=0$, so $\abs{\phi(z)-1+\frac12z^\top\Sigma_\xi z}\le\E\abs{z\cdot\xi}^3/6\le c_\xi^3\norm z^3/6$.
+Let $\lambda_-,\lambda_+$ be the extreme eigenvalues of $\Sigma_\xi$ and $\delta_0:=\min\{3\lambda_-/(2c_\xi^3),(2/\lambda_+)^{1/2}\}$.
+For $\norm z\le\delta_0$: $0\le1-\frac12z^\top\Sigma_\xi z$ and $c_\xi^3\norm z^3/6\le\frac14z^\top\Sigma_\xi z$, so
+$\abs{\phi(z)}\le1-\frac14z^\top\Sigma_\xi z\le e^{-\lambda_-\norm z^2/4}$.
+\emph{(2e) The density of $(T_n,V_n)$.} Its characteristic function is $\phi_n(z):=\phi(z/\sqrt n)^n$. For $n\ge6$, with
+$\rho:=\rho_{\delta_0}$,
+\[
+  \int\abs{\phi_n(z)}dz\le\int e^{-\lambda_-\norm z^2/4}dz+n\int_{\norm w>\delta_0}\abs{\phi(w)}^ndw
+  \le\frac{4\pi}{\lambda_-}+I_6\sup_{n\ge6}n\rho^{n-6}=:I_{\rm FJ}<\infty .
+\]
+Let $\mu_n$ be the law of $(T_n,V_n)$ and $\bar p:=I_{\rm FJ}/(2\pi)^2$. For $\epsilon>0$, $\mu_n*\Normal_2(0,\epsilon I)$ has the density
+$p_\epsilon(x)=\E\,k_\epsilon(x-(T_n,V_n))=(2\pi)^{-2}\int e^{\mathrm iz\cdot x}\phi_n(-z)e^{-\epsilon\norm z^2/2}dz\le\bar p$ (Gaussian
+integral, Fubini). For continuous $\psi\ge0$ with compact support, $\int\psi\,p_\epsilon=\E\,\psi((T_n,V_n)+\sqrt\epsilon\,\mathsf g)
+\to\int\psi\,d\mu_n$ as $\epsilon\downarrow0$ ($\mathsf g$ independent standard normal; $\psi$ bounded, uniformly continuous), so
+$\int\psi\,d\mu_n\le\bar p\int\psi$; increasing limits give $\mu_n(\mathsf O)\le\bar p\abs{\mathsf O}$ for open $\mathsf O$, hence for
+Borel sets (outer regularity): $\mu_n$ has a density bounded by $\bar p$. With Step~1, for $n\ge6$ the density of $(t,v)$ is at most
+$C_p^{\rm FJ}:=\sqrt2\,I_{\rm FJ}/(4\pi^2)$, which depends only on the law of $U$.
+
+\emph{Step 3.} Lemma~\ref{A4:lemLow} with $k=0$ (the reference is that of (FG) with $k=0$).
+
+\emph{Step 4.} $\abs U\le c_U$ and $U^2-1\in[-1,c_U^2-1]$. By Lemma~\ref{A4:lemHoef}(b), $\P\{\abs{T_n}>R\}\le2e^{-R^2/(2c_U^2)}$ and
+$\P\{\abs{\sum_i(U_i^2-1)}>\frac34R\sqrt n\}\le2e^{-9R^2/(8c_U^4)}$; on $\{\abs{T_n}\le R\}$, $\abs v>R$ forces the second event (step~(3)
+of Lemma~\ref{A4:lemTail} with $r=1$), and the first bound covers $\{\abs{T_n}>R\}$. So $\P\{(t,v)\notin\mathsf R\}\le4e^{-c_t^{\rm FJ}R^2}$, $c_t^{\rm FJ}:=\min\{1/(2c_U^2),9/(8c_U^4)\}$,
+for $1\le R\le\sqrt n/8$, $n\ge64$.
+
+\emph{Step 5.} As Step~5 of the (FG) proof, with $(C_p^{\rm FJ},c_t^{\rm FJ},C_t=4)$ and no $\mathcal W$-term: (K) holds with
+$\chi=c_t^{\rm FJ}/(5+c_t^{\rm FJ})$ and constants that depend only on the law of $U$. This proves
+Proposition~\ref{A4:propFamily}(d). \qed

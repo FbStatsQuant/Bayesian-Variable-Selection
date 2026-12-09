@@ -1,0 +1,238 @@
+% c2g_p2a.tex -- Proof of Corollary 2G, Part II: the transfer lemma and the family proposition (Steps 1-5).
+\subsubsection{Part II: the transfer lemma}\label{A4:part2}
+
+The data are in original units; $(\alpha,\beta,\sigma):=(\alpha_{\Cc},\bC,\sigC)$, $U:=\epsC/\sigC$, so
+$y_i=\alpha+x_i^\top\beta+\sigma U_i$ with $x_i=x_{\Cc,i}$. The \emph{reference} $G_n$ has the same i.i.d.\ rows
+$x_i\sim P_{x_{\Cc}}$ and $y^G_i=\alpha+x_i^\top\beta+\sigma g_i$, $g_i$ i.i.d.\ $\Normal(0,1)$ independent of the $x_i$. Let
+$H_n:=n^{-1}[\one,X,y]^\top[\one,X,y]$ ($X$ the raw candidate matrix), with laws $P_n^H$ under the data and $G_n^H$
+under $G_n$. \emph{Inequality (K)}: there are fixed $C_K,c_K>0$, $\chi\in(0,1]$ and $n_K$ such that
+\begin{equation}\label{A4:K}
+  P_n^H(B)\le C_K\,G_n^H(B)^{\chi}+C_Ke^{-c_Kn}\qquad\text{for every measurable }B\text{ and every }n\ge n_K.\tag{K}
+\end{equation}
+
+\begin{lemma}[The reference satisfies the hypotheses of Theorems~\ref{thm:dist} and~\ref{thm:select}]\label{A4:lemRef}
+Assume A9$''$, A10 and the candidate versions of A3--A6. Then $G_n$ satisfies A1--A6 with
+$(\alpha^*,\beta^*,\sigma_*)=(\alpha,\beta,\sigma)$, $P_x=P_{x_{\Cc}}$, $s=s_{\Cc}$ and the same constants
+$(A,L,c_\psi,\bar\kappa)$ and onsets; its $f^*$ is $f_0$, its $S_0$ is $\SzC$ and its $b_j$ is $b^{\Cc}_j$. If the candidate
+A7$'$ holds, then A7$'$ holds for $G_n$ with the same $\varphi$, $C_\beta$, $n_\beta$.
+\end{lemma}
+
+\begin{proof}
+A1 holds by construction (A9$''$); A2 is A10; A3--A5 and A7$'$(a) concern only $P_{x_{\Cc}}$ and $\SzC$; A6 and A7$'$(b)
+for $G_n$ are the candidate A6 and A7$'$(b); and $f^*=P_{x_{\Cc}}\otimes\Normal(\alpha+x^\top\beta,\sigma^2)=f_0$.
+\end{proof}
+
+\begin{lemma}[Measurability in $H_n$]\label{A4:lemMeas}
+There are a Borel set $\mathsf F$ of values of $H_n$ (data sets with $\pret<2$ or a constant response) and measurable
+functions $\Psi_1,\Psi_2,\Psi_3$ of $H_n$ (depending on $n$, $M$, $J_n$ and the fixed $(P_{x_{\Cc}},\alpha,\beta,\sigma)$), equal
+to $1$ on $\mathsf F$, such that off $\mathsf F$
+\[
+  \Psi_1(H_n)=\Pi\{d_H(f,f_0)>\epsilon_n\mid\Dn\},\quad
+  \Psi_2(H_n)=1-\Pi(S\supseteq J_n\mid\Dn),\quad
+  \Psi_3(H_n)=1-\Pi(\SzC\mid\Dn).
+\]
+$\mathsf F$ and each $\Psi_i$ are the same in the two experiments.
+\end{lemma}
+
+\begin{proof}
+The first row of $H_n$ (the means) and its other blocks (the raw cross-products) give the centred
+cross-products, hence the standard deviations $\hat s_j$, the retained set $\mathsf R_{\rm ret}=\{j:\hat s_j>0\}$ and $\mathsf F$.
+On each cell $\{\mathsf R_{\rm ret}=R\}$ off $\mathsf F$ the method (Section~\ref{sec:set-post}) uses $G_S$, $X_{c,S}^\top y_c$,
+$\norm{y_c}^2$ ($S\subseteq R$), continuous in $H_n$; by Lemma~\ref{lem:B-score}(a),(h) so are $\pi(S)$ and the conditional law of
+the response-scale draw $(\vartheta_S,v_{\rm draw})$, and $\Psi_2,\Psi_3$ are finite sums of $\pi(S)$. With
+$b_{{\rm draw},j}:=\vartheta_j/\hat s_j$ on $S$ and $0$ elsewhere, the fitted law has mean $\bar y+(x-\bar x)^\top b_{\rm draw}$ and
+variance $v_{\rm draw}$ (Section~\ref{sec:set-dens}, Lemma~\ref{lem:B-scale}(f)), so $d_H(f,f_0)$ is measurable in the draw and
+$H_n$, and Tonelli gives $\Psi_1$. Only $(P_{x_{\Cc}},\alpha,\beta,\sigma)$ (fixing $f_0$, $\SzC$) and $J_n$ enter, common to both
+experiments.
+\end{proof}
+
+\begin{proposition}[Transfer]\label{A4:propTransfer}
+Assume A9$''$, A10, the candidate A3--A6 and (K). Let $M_0$, $c_H^{\rm ref}$ be the constants of
+Theorem~\ref{thm:dist} for $(s_{\Cc},A,L,c_\psi,\bar\kappa)$.
+\begin{enumerate}[label=(\roman*)]
+  \item For every fixed $\chi'<\chi$, every fixed $M\ge M_0$ and all large $n$:
+    $\Ps[\Pi\{d_H(f,f_0)>\epsilon_n\mid\DnC\}>n^{-c_HM}]\le n^{-c_HM}$ with $c_H=\chi'\,c_H^{\rm ref}$.
+  \item Suppose $\abs{\SzC}\ge1$, the candidate A7$'$(a), and $C_\beta>\Csel(s_{\Cc},A)$. Then
+    $\Pi(S\supseteq J_n\mid\DnC)=1-\OP(r_n)$, hence $\max_{j\in J_n}(1-\PIP_j)=\OP(r_n)$ (vacuous if $J_n=\emptyset$); and
+    under the candidate A7$'$(b), $1-\Pi(\SzC\mid\DnC)=\OP(r_n)$,
+    $\max_j\abs{\PIP_j-\ind{j\in\SzC}}\le1-\Pi(\SzC\mid\DnC)$ and $\Ps(\HPM=\MPM=\SzC)\to1$. For every $\varepsilon>0$ the
+    constants $K_{\varepsilon'}$, $n'_{\varepsilon'}$ of Theorem~\ref{thm:select} (paragraph ``Meaning of $O_P$, with every
+    starting index shown'') serve with $\varepsilon'=(\varepsilon/2C_K)^{1/\chi}$, for $n$ also beyond $n_K$ and beyond
+    $\log(2C_K/\varepsilon)/c_K$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) $B_n:=\{\Psi_1>n^{-c_H^{\rm ref}M}\}$ has $G_n^H(B_n)\le n^{-c_H^{\rm ref}M}$ for $n\ge n_0^{\rm ref}(M)$ (Lemma~\ref{A4:lemRef},
+Theorem~\ref{thm:dist}), so by (K) $P_n^H(B_n)\le C_Kn^{-\chi c_H^{\rm ref}M}+C_Ke^{-c_Kn}\le n^{-\chi'c_H^{\rm ref}M}$ for large
+$n$; and $\{\Psi_1>n^{-c_HM}\}\subseteq B_n$ as $\chi'<1$.
+(ii) Let $E_i:=\mathsf F\cup\{\Psi_i>K_{\varepsilon'}r_n\}$, a set of $H_n$-values. By Lemma~\ref{A4:lemRef} and
+Theorem~\ref{thm:select}, $G_n^H(E_2)\le\varepsilon'$ for $n\ge\max\{n_{C_q+1},n'_{\varepsilon'}\}$ and, under A7$'$(b),
+$G_n^H(E_3)\le\varepsilon'$ for $n\ge\max\{n_{C_q+1},n_\beta,n'_{\varepsilon'}\}$. By (K),
+$P_n^H(E_i)\le C_K\varepsilon'^\chi+C_Ke^{-c_Kn}\le\varepsilon$: the two $\OP(r_n)$ claims. Lemma~\ref{lem:B-post}(d)
+gives $\max_{j\in J_n}(1-\PIP_j)\le1-\Pi(S\supseteq J_n\mid\DnC)$ off $E_2$; (a) is the PIP bound on every data set off
+$\mathsf F$; and (b) gives $\HPM=\MPM=\SzC$ off $E_3$ once $K_{\varepsilon'}r_n<\tfrac12$.
+\end{proof}
+
+%--------------------------------------------------------------------------------------------------
+\subsubsection{Part II: the family proposition}\label{A4:fam}
+
+\medskip\noindent\textbf{(FG) Gaussian-innovation candidates with a Gaussian-smoothed residual.}
+There are a fixed integer $k\ge0$ and fixed constants $C_0<\infty$, $c_0>0$, $a_0\in(0,1]$, none depending on $n$, such that
+for every $n$ the rows $(W_i,V_i,z_i,e_i)$, $i\le n$, are i.i.d.\ and:
+\begin{itemize}
+  \item \emph{Design.} $x_{\Cc,i}=B_n^\top w_i+L_n^\top z_i$, where $w_i=(1,W_i^\top)^\top$, $W_i\in\R^k$ with $\norm{W_i}\le C_0$
+    and $\lmin\E[ww^\top]\ge c_0$; $z_i$ has i.i.d.\ $\Normal(0,1)$ entries and is independent of $(W_i,V_i,e_i)$; $B_n$,
+    $L_n$ are deterministic matrices.
+  \item \emph{Projection residual.} $U_i=V_i+a_n\,e_i$, where $\abs{V_i}\le C_0$ and $V_i$ may depend on $W_i$;
+    $e_i\sim\Normal(0,1)$ is independent of $(W_i,V_i,z_i)$; $a_n\ge a_0$; $\E[wU]=0$ and $\E U^2=1$.
+\end{itemize}
+The joint law of $(W,V)$ may change with $n$ within these bounds.
+\medskip
+
+\begin{proposition}[The families imply (K)]\label{A4:propFamily}
+(a) (FG) implies (K), with $(C_K,c_K,\chi,n_K)$ depending only on $(k,C_0,c_0,a_0)$.
+(b) (FG-0) implies (FG) with $k=1$ and constants that depend only on the three cell probabilities and $C_0$.
+(c) (FG-H) implies (FG) with $k=0$ and constants that depend only on $C_0$.
+(d) (FJ) implies (K), with constants that depend only on the law of $U$.
+\end{proposition}
+
+With Proposition~\ref{A4:propTransfer}, (a)--(d) prove Part~II, with $\chi$ the exponent of (K) found here. (a) is
+Steps~1--5; (b)--(d) are proved after Step~5.
+
+\paragraph{Step 1: a common kernel.}\label{A4:step1} Assume (FG). $H_W$ is $n\times(k+1)$ with rows $w_i^\top$, $Z$ is $n\times m$
+with rows $z_i^\top\in\R^m$, $X=H_WB_n+ZL_n$, $y=\alpha\one+X\beta+\sigma U$. Under the data $U=V+a_ne$ and $Z$, with
+i.i.d.\ $\Normal(0,1)$ entries, is independent of $(W,V,e)$, hence of $(W,U)$; $G_n$ is the same with $g\sim\Normal(0,I_n)$, independent
+of $(W,Z)$, in place of $U$. Let $O=O(H_W)$ ($n\times r$, $r=\operatorname{rank}H_W\le k+1$) have orthonormal columns spanning
+$\operatorname{col}(H_W)$ and $O_\perp=O_\perp(H_W)$ ($n\times d$, $d=n-r$) complete it to an orthonormal basis, both measurable
+in $H_W$ (Gram--Schmidt), and
+\[
+  t:=O^\top U\in\R^r,\qquad\ell:=\norm{O_\perp^\top U}^2,\qquad v:=(\ell-d)/\sqrt{2d}.
+\]
+
+\begin{lemma}[A common kernel]\label{A4:lemKernel}
+There is a Markov kernel $\mathcal K$ such that the conditional law of $H_n$ given $(W,U)$ is $\mathcal K(H_W,t,\ell;\cdot)$ under
+the data, and the conditional law of $H_n$ given $(W,g)$ is the same kernel evaluated at
+$(H_W,O^\top g,\norm{O_\perp^\top g}^2)$ under $G_n$.
+\end{lemma}
+
+\begin{proof}
+$H_n=\Phi([\one,X]^\top[\one,X],[\one,X]^\top U,\norm U^2)$ for a fixed measurable $\Phi$. Write $\tau:=O_\perp^\top U$
+($\norm\tau^2=\ell$) and let $R_\tau$ be the Householder reflection of $\R^d$ with $R_\tau\tau=\sqrt\ell\,e_1$ ($R_\tau=I$ if
+$\tau=\sqrt\ell\,e_1$), measurable in $\tau$. Then $Q:=OO^\top+O_\perp R_\tau O_\perp^\top$ is orthogonal, $QH_W=H_W$ (so $Q\one=\one$)
+and $QU=Ot+\sqrt\ell\,O_\perp e_1=:\tilde U(H_W,t,\ell)$. With $\tilde Z:=QZ$, $\tilde X:=QX=H_WB_n+\tilde ZL_n$, Gram matrices are
+unchanged: $[\one,X]^\top[\one,X]=[\one,\tilde X]^\top[\one,\tilde X]$, $[\one,X]^\top U=[\one,\tilde X]^\top\tilde U$,
+$\norm U^2=\norm t^2+\ell$; so $H_n=\Psi(H_W,\tilde Z,t,\ell)$ for a fixed measurable $\Psi$. Given $(W,U)$, $Q$ is fixed and
+orthogonal, so $\tilde Z$ has the law $\mathsf N_{n\times m}$ of $Z$, and
+$\mathcal K(H_W,t,\ell;\cdot):=\mathsf N_{n\times m}\{Z':\Psi(H_W,Z',t,\ell)\in\cdot\}$. The same holds with $g$ in place of $U$.
+\end{proof}
+
+$W$ has the same law in both experiments. Let $p_W$, $g_W$ be the conditional densities of $(t,v)$ given $W$ under the
+data and under $G_n$ (Lemmas~\ref{A4:lemDens}, \ref{A4:lemLow}) and $\mathsf R:=\{\norm t\vee\abs v\le R\}$. Since
+$0\le\mathcal K\le1$, for every measurable $B$
+\begin{equation}\label{A4:comp}
+\begin{split}
+  P_n^H(B)=\E\!\int\!\mathcal K(H_W,t,\ell;B)\,p_W
+  &\le\E\Big[\sup_{\mathsf R}\frac{p_W}{g_W}\int_{\mathsf R}\mathcal K\,g_W\Big]+\P\{(t,v)\notin\mathsf R\}\\
+  &\le\Big(\sup_W\sup_{\mathsf R}\frac{p_W}{g_W}\Big)G_n^H(B)+\P\{(t,v)\notin\mathsf R\}.
+\end{split}\tag{A4.1}
+\end{equation}
+
+\paragraph{Step 2: the actual density of $(t,v)$ is bounded.}\label{A4:step2} For $z\ge1$,
+\begin{equation}\label{A4:gam}
+  e^{-1/2}\sqrt z\,z^ze^{-z}\le\Gamma(z+1)\le8\sqrt z\,z^ze^{-z},\tag{A4.2}
+\end{equation}
+since \citet[eq.~5.6.1]{DLMF}, $1<(2\pi)^{-1/2}x^{1/2-x}e^x\Gamma(x)<e^{1/(12x)}$ for real $x>0$, gives through
+$\Gamma(z+1)=z\Gamma(z)$: $\sqrt{2\pi z}\,z^ze^{-z}<\Gamma(z+1)<\sqrt{2\pi z}\,e^{1/(12z)}z^ze^{-z}$, and $e^{-1/2}\le\sqrt{2\pi}$,
+$\sqrt{2\pi}e^{1/12}\le8$. Let $f_m$ be the density of $\chi^2_m$.
+
+\begin{lemma}[Bounded actual density]\label{A4:lemDens}
+Assume (FG) and $n\ge k+6$. Given $(W,V)$, the pair $(t,v)$ has a density bounded by
+\[
+  C_p:=2e^{1/2}a_0^{-2}\max\{1,(2\pi a_0^2)^{-(k+1)/2}\}.
+\]
+The same bound holds for the density $p_W$ given $W$.
+\end{lemma}
+
+\begin{proof}
+Given $(W,V)$, $t\sim\Normal(O^\top V,a_n^2I_r)$ and $\tau\sim\Normal(O_\perp^\top V,a_n^2I_d)$ are independent, and the density
+of $t$ is at most $(2\pi a_n^2)^{-r/2}\le\max\{1,(2\pi a_0^2)^{-(k+1)/2}\}$ ($a_n\ge a_0$, $r\le k+1$). Rotating the mean of $\tau/a_n$ to $\mathsf m\,e_1$,
+$\ell/a_n^2=(g_1+\mathsf m)^2+\chi^2_{d-1}$ with $g_1\sim\Normal(0,1)$ independent, so its density is at most $\sup f_{d-1}$.
+For $m\ge4$ and $z=m/2-1\ge1$, $f_m$ is maximal at $m-2$ and by (\ref{A4:gam})
+\AfourLab{chimax}{(A4.3)}$\sup f_m=z^ze^{-z}/(2\Gamma(z+1))\le e^{1/2}/(2\sqrt z)\le e^{1/2}/\sqrt m$ (A4.3); here $m=d-1\ge
+n-k-2\ge4$. So $v=(\ell-d)/\sqrt{2d}$ has density at most $\sqrt{2d}\,a_n^{-2}e^{1/2}/\sqrt{d-1}\le2e^{1/2}a_0^{-2}$. Multiply,
+and integrate over $V$ given $W$.
+\end{proof}
+
+\paragraph{Step 3: the reference density of $(t,v)$ is bounded below on $\mathsf R$.}\label{A4:step3}
+
+\begin{lemma}[Reference density bounded below]\label{A4:lemLow}
+Let $n\ge\max\{2(k+1),24\}$ and $1\le R\le\sqrt n/8$. Under $G_n$, given $W$, the density of $(t,v)$ satisfies
+$g_W\ge c_ge^{-5R^2}$ on $\mathsf R$, with $c_g:=(2\pi)^{-(k+1)/2}e^{-2}/8$.
+\end{lemma}
+
+\begin{proof}
+Given $W$, $t\sim\Normal(0,I_r)$ and $\ell\sim\chi^2_d$ are independent, so $g_W(t,v)=\phi_r(t)\sqrt{2d}\,f_d(d+\sqrt{2d}\,v)$, and
+$\phi_r(t)\ge(2\pi)^{-(k+1)/2}e^{-R^2/2}$ on $\norm t\le R$. With $z=d/2-1$, $x=d+\sqrt{2d}\,v$ and (\ref{A4:gam}),
+\[
+  f_d(x)=\frac{x^ze^{-x/2}}{2^{z+1}\Gamma(z+1)}\ge\frac{\exp\{z[\log(1+u')-u']\}}{16\sqrt z},\quad
+  u':=\frac{x-2z}{2z}=\frac{\sqrt{2d}\,v+2}{d-2}.
+\]
+As $d\ge n-k-1\ge n/2\ge12$ and $\abs v\le R\le\sqrt n/8\le\sqrt{d/32}$, $\sqrt{2d}R\le d/4\le d/2-3$, so $\abs{u'}\le\tfrac12$. On
+$\abs u\le\tfrac12$, $\log(1+u)-u\ge-u^2$ (equality at $0$; the difference has derivative $u(1+2u)/(1+u)$), and
+$zu'^2=(\sqrt{2d}\,v+2)^2/(2(d-2))\le(4dv^2+8)/d\le4v^2+1$. Hence
+$\sqrt{2d}\,f_d(d+\sqrt{2d}\,v)\ge\frac{\sqrt{2d}}{16\sqrt{d/2}}e^{-4v^2-1}=\frac{e^{-1}}8e^{-4v^2}\ge\frac{e^{-2}}8e^{-4R^2}$, and
+$g_W\ge(2\pi)^{-(k+1)/2}e^{-R^2/2}\frac{e^{-2}}8e^{-4R^2}\ge c_ge^{-5R^2}$ on $\mathsf R$.
+\end{proof}
+
+\paragraph{Step 4: the actual law of $(t,v)$ has Gaussian-type tails.}\label{A4:step4}
+
+\begin{lemma}[Hoeffding's lemma and inequality]\label{A4:lemHoef}
+(a) If $\E Y=0$ and $a\le Y\le b$, then $\E e^{rY}\le e^{r^2(b-a)^2/8}$ for every real $r$; in particular $\E e^{rY}\le
+e^{r^2c^2/2}$ if $\abs Y\le c$. (b) For i.i.d.\ $Y_i$ with values in an interval of length $\ell_Y$ and $\tau>0$,
+$\P\{\abs{\sum_{i\le n}(Y_i-\E Y_i)}\ge\tau\}\le2\exp\{-2\tau^2/(n\ell_Y^2)\}$.
+\end{lemma}
+(a) is \citet[eq.~(4.16)]{Hoeffding1963} (stated for $X_i-\mu_i$, $a_i\le X_i\le b_i$; here $\mu_i=0$); (b) is
+\citet[Theorem~2, eq.~(2.6)]{Hoeffding1963}, an upper tail, applied to $\pm(Y_i-\E Y_i)$, $t=\tau/n$.
+
+\begin{lemma}[Gaussian-type tails of $(t,v)$]\label{A4:lemTail}
+Assume (FG), and let $C_1:=\max\{1,C_0\}$, $n\ge64(k+1)^2$, $1\le R\le\sqrt n/8$. Then
+\[
+  \P\{(t,v)\notin\mathsf R\}\le C_te^{-c_tR^2}+C_{\mathcal W}e^{-c_{\mathcal W}n},
+\]
+with $c_t:=\min\{\frac{c_0}{4(k+1)C_1^2(1+C_0^2)},\frac1{1138(1+C_0^2)^2}\}$, $C_t:=2(k+1)+2$, $C_{\mathcal W}:=2(k+1)^2$,
+$c_{\mathcal W}:=c_0^2/\{8(k+1)^2(1+C_0^2)^2\}$.
+\end{lemma}
+
+\begin{proof}
+\emph{(1) $\mathcal W:=\{\lmin(H_W^\top H_W/n)\ge c_0/2\}$.} The entries of $w_iw_i^\top$ lie in $[-(1+C_0^2),1+C_0^2]$, so by
+Lemma~\ref{A4:lemHoef}(b) each of the $(k+1)^2$ entries of $n^{-1}\sum_iw_iw_i^\top-\E[ww^\top]$ exceeds $\tau_0:=c_0/(2(k+1))$ in
+absolute value with probability at most $2\exp\{-n\tau_0^2/(2(1+C_0^2)^2)\}$; else the difference has operator norm at
+most $(k+1)\tau_0=c_0/2$, while $\lmin\E[ww^\top]\ge c_0$. So $\P(\mathcal W^c)\le C_{\mathcal W}e^{-c_{\mathcal W}n}$.
+
+\emph{(2) $t$.} On $\mathcal W$, $r=k+1$ and $\norm t^2=U^\top H_W(H_W^\top H_W)^{-1}H_W^\top U\le\frac2{c_0n}\norm{\sum_iw_iU_i}^2$. For
+a coordinate $a$ let $\xi_i=w_{ia}U_i=w_{ia}V_i+a_nw_{ia}e_i$. As $\E[w_aU]=\E[w_ae]=0$, $\E[w_aV]=0$; $\abs{w_aV}\le C_1C_0$; and
+$a_n\le1$ ($\E U^2=\E V^2+a_n^2$). Conditioning on $(W,V)$ and Lemma~\ref{A4:lemHoef}(a) give
+$\E e^{r\xi}=\E[e^{rw_aV}e^{r^2a_n^2w_a^2/2}]\le e^{r^2C_1^2/2}e^{r^2C_1^2C_0^2/2}$, and Chernoff's bound for
+$\pm\sum_i\xi_i$ gives $\P\{\abs{n^{-1/2}\sum_i\xi_i}>\tau\}\le2\exp\{-\tau^2/(2C_1^2(1+C_0^2))\}$. As
+$\norm t^2\le\frac{2(k+1)}{c_0}\max_a(n^{-1/2}\sum_i\xi_{ia})^2$ on $\mathcal W$,
+$\P\{\norm t>R,\ \mathcal W\}\le2(k+1)\exp\{-c_0R^2/(4(k+1)C_1^2(1+C_0^2))\}$.
+
+\emph{(3) $v$.} $\sqrt{2d}\,v=\sum_i(U_i^2-1)+r-\norm t^2$ and $d\ge n/2$. On $\{\norm t\le R\}$,
+$\norm t^2/\sqrt{2d}\le R^2/\sqrt n\le R/8$ and $r/\sqrt{2d}\le(k+1)/\sqrt n\le R/8$, so $\abs v>R$ forces
+$\abs{\sum_i(U_i^2-1)}>\frac34R\sqrt n$. Now $\E U=0$ (as $\E[wU]=0$), $\E U^2=1$ and, by Lemma~\ref{A4:lemHoef}(a) for $V$ ($\E V=0$,
+$\abs V\le C_0$), $\E e^{rU}=\E e^{rV}e^{r^2a_n^2/2}\le e^{r^2(1+C_0^2)/2}$. Lemma~\ref{A4:lemB}(b) with $c^2=1+C_0^2$ and
+$\tau=3R/(4\sqrt n)\le1$ gives
+$\P\{\abs{\sum_i(U_i^2-1)}\ge\frac34R\sqrt n\}\le2\exp\{-9R^2/(16\cdot640(1+C_0^2)^2)\}\le2\exp\{-R^2/(1138(1+C_0^2)^2)\}$.
+Add (1)--(3).
+\end{proof}
+
+\paragraph{Step 5: the comparison, with $R$ optimised.}\label{A4:step5}
+Let $n\ge n_K:=64(k+1)^2$, $g:=G_n^H(B)$ and $\chi:=c_t/(5+c_t)\in(0,1)$. By (\ref{A4:comp}) and
+Lemmas~\ref{A4:lemDens}--\ref{A4:lemTail}, for $1\le R\le\sqrt n/8$,
+$P_n^H(B)\le\frac{C_p}{c_g}e^{5R^2}g+C_te^{-c_tR^2}+C_{\mathcal W}e^{-c_{\mathcal W}n}$. If $\log(1/g)<5+c_t$, then $g^\chi>e^{-c_t}$
+and $P_n^H(B)\le1<e^{c_t}g^\chi$. Else take $R^2:=\min\{\log(1/g)/(5+c_t),n/64\}\in[1,n/64]$ ($n/64$ if $g=0$): then
+$e^{5R^2}g\le g^{1-5/(5+c_t)}=g^\chi$ and $e^{-c_tR^2}=\max\{g^\chi,e^{-c_tn/64}\}$, so
+$P_n^H(B)\le(C_p/c_g+C_t)g^\chi+(C_t+C_{\mathcal W})e^{-c_Kn}$. So (K) holds with
+$C_K:=\max\{C_p/c_g+C_t,\ e^{c_t},\ C_t+C_{\mathcal W}\}$, $c_K:=\min\{c_{\mathcal W},c_t/64\}$ and this $\chi$, all depending only on
+$(k,C_0,c_0,a_0)$. This proves Proposition~\ref{A4:propFamily}(a). \qed
