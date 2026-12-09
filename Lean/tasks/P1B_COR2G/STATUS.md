@@ -1,7 +1,7 @@
 # Phase 1B Status: Corollary 2G Part I (`lean/p1b-cor2g`)
 
-- **Updated:** 2026-12-09 17:25 CT
-- **NOTS access:** unreachable from the desktop since ~17:02 CT (private address, no VPN adapter up; manager escalating). Job `3166596` result unread. Caps lifted overnight to ~08:00 CST 12-10 (manager, owner order): ~10 concurrent 16-core Lean jobs department-wide, no duplicates, all jobs end before 08:00.
+- **Updated:** 2026-12-09 17:30 CT
+- **NOTS access:** direct ssh from the desktop fails since ~17:02 CT; use `ssh -J owls nots` (manager, 17:20 CT). Overnight caps to ~08:00 CST 12-10: `LEAN_JOBS_MAX=10`, `LEAN_CORES_MAX=160`, no duplicates, all jobs end before 08:00; Owls only when the manager allocates it.
 - **Pod lead:** Fable 5.2 on Claude Personal (effort high) from 16:55 CT (owner order; no antigravity/Neon agents)
 - **Branch:** `lean/p1b-cor2g`
 - **Base commit:** `1e29223c9` merged (`051224fe` initial base; 18 MAINS incl. Thm 3, `wzs_eq`, `lem_IGint_lintegral`, `Bridge.lean` Hellinger import)
@@ -10,7 +10,8 @@
   - Job `3165768` (`b7` on `1c81e9951`): failed on 3 local errors (`Tools.lemSC_net_tail`:2083, `Thresholds.le_or_lt` & `ev_CondI`), fixed in `338fb1835`.
   - Job `3165847` (`b7r2`, SLURM `smclean-p1bc2g-b7`, commit `338fb1835`): **PASS** (`lake build` exit `0` in `1m29s`, `STATEMENT_LOCK PASS`, `0` sorry/axiom/native_decide) across all 7 bottom modules: `Defs`, `Base`, `Thresholds`, `Tools`, `Adapters`, `Core` (incl. B's §7 `ElabCheck`), and `RowInst` (log `/scratch/fb31/smc_lean/logs/p1bc2g-b7r2-3165847.out`).
   - Job `3165959` (`w3c`, commit `5b3e29bdf`): `Core` (21 Track C proofs) failed on 2 `linarith` calls in one proof (missing `1 ≤ n`, lines 1443/1449); fixed in `c4a138c7c`.
-  - Active job `3166596` (`w45`, SLURM `smclean-p1bc2g-b7`, commit `c4a138c7c`): `Bridge` + `RowInst` (so `Core`, `Dist`, `Select`, `Bridge`); log `/scratch/fb31/smc_lean/logs/p1bc2g-w45-3166596.out`.
+  - Job `3166596` (`w45`, commit `c4a138c7c`): `Core` **PASS**, `Dist` **PASS** (first compile), `RowInst` PASS; `Select` 6 errors (`add_le_add_left/right` argument convention ×4, one cast, one set-membership `apply`), fixed in `cd828a271`.
+  - Active job `3167752` (`w6d`, commit `cd828a271`): target `PostResid` (chain `Core, Dist, Select, Bridge, DistInst, PostResid`); log `/scratch/fb31/smc_lean/logs/p1bc2g-w6d-3167752.out`.
 
 ## Active Holds & Freeze Status
 1. **Interface freeze:** **CLEARED** (`LEAN_SKETCH_PART1.md` v5 @ `17d0720a`; `REVIEW_LEAN_SKETCH_V5.md` @ `9e4d55de` **READY-WITH-NOTES**). Release order §4.2 active.
