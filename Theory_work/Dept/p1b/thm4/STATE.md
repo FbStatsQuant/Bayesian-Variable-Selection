@@ -117,3 +117,4 @@ Commit rule: zero-Lean changes land after the manager's OK. Lean-impacting chang
   - U8 Opus: node:delegated-task:command%3Amcp%3A3029615c-2494-4654-b21b-114ae8ac6895%3Adelegate-task%3A96ccbabd-3522-42c7-8324-79d914195d78
 - U5 DONE: 107 → 100 (−7); confirm the $av$ case-split wording at review. Wave 2c: U10 Opus launched.
 - U3 DONE: 101 → 94 (−7; stepstable PASS by a simulated splice). U2 DONE: 48 → 45 (−3; it now derives Z and M_n in full). Wave 2d: U4 Sonnet and U11 Sonnet launched. Remaining in flight: U7, U8, U10 (Opus), U4, U11 (Sonnet).
+- OWNER ORDER: any former Astra seat becomes Opus 5.5 CP (not CT). Nothing to switch, since all workers already run on CP. U11 DONE: 63 → 59 (−4).
