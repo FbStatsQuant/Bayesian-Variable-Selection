@@ -21,8 +21,10 @@ commit and the route commit; LF endings. Astra work committed and pushed 06:10�
 | A-PC | Astra 6.2 high | independent pre-check of R0–R2, Z1(vi), Z3 | `PRECHECK.md` | FAILED at start: Codex usage limit until 12-10 06:34 (task ...7428350e); HELD |
 | F-PC | Fable 5.2 CT high (non-author) | pre-check of R0–R2, Z1(vi), Z3 (replaces A-PC) | `PRECHECK.md` | running (task ...0011b2ae) |
 | F-W1 | Fable 5.2 CT high | WRITE Z3+Z4 — owns A1_thm1.tex | `W_ZEROLEAN_T1.md` | running (task ...7b2bca4d) |
-| S-W2 | Sonnet 5.5 CT high | WRITE Z6 housekeeping — owns A0_prelim, A0a, A0b, A0c, A0i, A0t | `W_ZEROLEAN_A1HOUSE.md` | running (task ...13941deb) |
+| S-W2 | Sonnet 5.5 CT high | WRITE Z6 housekeeping — owns A0_prelim, A0a, A0b, A0c, A0i, A0t | `W_ZEROLEAN_A1HOUSE.md` | DONE: Z6 in A0a/A0b/A0i/A0t, −18 lines + table rows; lock PASS, build 0/0/0 (task ...13941deb) |
 | F-R2 | Fable 5.2 CT high | DRAFT R2 (Thm 2 Part C on the frame) | `draft/R2_partC.tex`, `draft/R2_NOTES.md` | running (task ...85875288) |
+| A-OL | Astra 6.2 high | O-1: verify Oliveira Thm 3.1 in the primary source | `CITE_OLIVEIRA.md` | running (task ...c927edab) |
+| A-FB | Astra 6.2 high | draft the R1 fallback (ordinary projections, same interface) | `draft/R1_fallback.tex`, `draft/R1_FALLBACK_NOTES.md` | running (task ...d7c31eaa) |
 | A-S2 | Astra 6.2 high | independent Thm 2 route scout (incl. O3) | `SCOUT_T2.md` | DONE: −190–255 lines, Lean −750–1450 est.; O3 transfers (task ...bbfe56a6) |
 
 ## Log
@@ -34,3 +36,5 @@ commit and the route commit; LF endings. Astra work committed and pushed 06:10�
 - Theory manager: Codex out until reset (~16:25 CT expected); hold Astra, no retries; gating reviews by a non-author Fable or after the reset; CT Opus/Sonnet for chores. Told it only A-PC failed. F-PC (CT Fable) launched for the pre-check.
 - HQ via Theory manager: FULL SPEED, gating reviews by non-author Fable until Codex is back. Commit 1 (zero-Lean, in the plan) started at ~14:35 CT with 3 writers on disjoint files; R0–R3 wait for the plan OK; O-3 deletions held for a ruling.
 - HQ rulings: full plan, 2-commit split; C_⋆ value change APPROVED under invariants (a) C_⋆≥1, M_0⋆≥16, printed forms C_1=33/C_⋆², c_H=1/(4C_⋆²), C_1/c_H=132, B_assumptions untouched; (b) C_1 depends only on (s,A,c_ψ,κ̄), not L; (c) no numeric value printed; (d) Lean statements byte-identical — added to lock_check.py (check 5) and to be stated in the hand-off. O-3: rule = signed note 5 → KEPT; facts list proof-only → may go (Laurent–Massart sentence kept). O-1 only if source-verified, no printed constant change.
+- 14:26 CT: Codex reset applied by the owner; Astra back (full throttle, waves). Launched A-OL, A-FB.
+- S-W2 follow-ups for commit 2 (R1/R3): A0b rows `(E;B),(C;B'),(ND)` and `m_n(t)` cite def:B-fd / eq:B-mnt — delete with them; A0b row `e,P_e,E_e` cites T1s:sec-core — repoint if that label goes; stale comment at A0t ~180 names lem:B-aux-mix.
