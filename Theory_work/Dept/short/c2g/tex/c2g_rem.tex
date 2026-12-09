@@ -33,8 +33,9 @@ Under the hypotheses of Lemma~\ref{A4:lemSZ} and (K), (SZ; $C_{\rm sz}/\chi'$) h
 $\chi'\in(0,\chi)$.
 \end{lemma}
 \begin{proof}
-$\Pi\{\abs S>c\mid\DnC\}$ is a function of $H_n$, the same in the two experiments (as $\Psi_2$ in
-Lemma~\ref{A4:lemMeas}). Let $M'':=M'/\chi'\ge M'$ ($C_{\rm sz}/\chi'\ge1$). By Lemma~\ref{A4:lemSZ} at level $M''$,
+$\Pi\{\abs S>c\mid\DnC\}$, read as $1$ on the failure set $\mathsf F$, is a function of $H_n$, the same in the two
+experiments (as $\Psi_2$ in Lemma~\ref{A4:lemMeas}); so $B$ below contains $\mathsf F$. Let $M'':=M'/\chi'\ge M'$
+($C_{m sz}/\chi'\ge1$). By Lemma~\ref{A4:lemSZ} at level $M''$,
 $B:=\{\Pi(\abs S>C_{\rm sz}M''\log n\mid\DnC)>n^{-M''}\}$ has $G_n^H(B)\le n^{-M''}$; by (K),
 $P_n^H(B)\le C_Kn^{-\chi M'/\chi'}+C_Ke^{-c_Kn}\le n^{-M'}$ for large $n$. As $n^{-M'}\ge n^{-M''}$, $B$ contains the
 event of (SZ; $C_{\rm sz}/\chi'$) at level $M'$.
@@ -71,9 +72,9 @@ matrix defines an isometry between the column spans; extend it).
 (2)~By Odlyzko's theorem \citep{Odlyzko1988}, for $n$ i.i.d.\ uniform sign vectors of length $p$ with
 $n\le p-10p/\log p$, the probability that their span contains a sign vector other than $\pm$ the $n$ vectors is
 $4\binom n3(3/4)^p+O((7/10)^p)$; with $p\ge2n$ the condition holds for large $n$ and the probability tends to $0$.
-(3)~A $j$-dimensional subspace of $\R^p$ contains at most $2^j$ sign vectors, so row $j+1$ lies in the span of the first
-$j$ with probability at most $2^{j-p}$, and the rows are dependent with probability at most
-$\sum_{j<n}2^{j-p}\le2^{n-p}$. So $\P(\mathcal O_n)\to1$, $\mathcal O_n$ the event that the rows of $X$ are
+(3)~A $j$-dimensional subspace of $\R^p$ contains at most $2^j$ sign vectors (some $j$ coordinates determine a point
+of the subspace), so row $j+1$ lies in the span of the first $j$ with probability at most $2^{j-p}$, and the rows
+are dependent with probability at most $\sum_{j<n}2^{j-p}\le2^{n-p}$. So $\P(\mathcal O_n)\to1$, $\mathcal O_n$ the event that the rows of $X$ are
 independent and the only sign vectors in their span are $\pm$ the rows.
 (4)~On $\mathcal O_n$ let $[\one,X',y']$ have Gram matrix $nH_n$, with $X'$ a sign matrix. By~(1),
 $[\one,X',y']=Q[\one,X,y]$; each row of $X'=QX$ is a sign vector in the row space of $X$, hence $\pm$ a row of $X$,
@@ -109,7 +110,8 @@ constants of Proposition~\ref{A4:propFamily}.
 \paragraph{A bounded density is not enough.} Let $U=\mathsf T/\sqrt3$, $\mathsf T$ Student-$t_3$, independent of
 $x_{\Cc}$; $U$ has a bounded density. The density of $\mathsf T$ is
 $\frac2{\pi\sqrt3}(1+\mathsf t^2/3)^{-2}\ge\frac9{2\pi\sqrt3}\mathsf t^{-4}$ for $\mathsf t^2\ge3$, so
-$\P(\abs{\mathsf T}>\mathsf y)\ge\frac{\sqrt3}\pi\mathsf y^{-3}$ for $\mathsf y\ge\sqrt3$ and $\P(U^2>x)\ge x^{-3/2}/(3\pi)$ for $x\ge1$. With $\pi_n:=\P(U^2>2n)\le\frac1{2n}$ (Markov),
+$\P(\abs{\mathsf T}>\mathsf y)\ge\frac{\sqrt3}\pi\mathsf y^{-3}$ for $\mathsf y\ge\sqrt3$ and
+$\P(U^2>x)\ge x^{-3/2}/(3\pi)$ for $x\ge1$. With $\pi_n:=\P(U^2>2n)\le\frac1{2n}$ (Markov),
 \[
   \P\Big\{\sum_iU_i^2>2n\Big\}\ge\P\Big\{\max_iU_i^2>2n\Big\}=1-(1-\pi_n)^n\ge\tfrac12n\pi_n\ge c\,n^{-1/2},\qquad
   c:=\frac1{6\pi\,2^{3/2}} .
@@ -166,7 +168,8 @@ $\P(g^2\ge x^2)\ge c\,p^{-1+\delta/2}/\sqrt{\log p}$, so $\P\{\max_j(r^\top x_j)
 \end{equation}
 
 \emph{(5) Uniformly, on the event of (3).} \Ar{D2} and Lemma~\ref{lem:B-score}(d),(b) at the floor $N/2$ give
-$n+1\ge D_{S_j}/D_{S_0}\ge\upsilon_n(N/2)\ge(n+1)(1+2/N)^{-1}$. Next $Q_{S_0}-Q_{S_j}=y_c^\top(M_{S_j}-M_{S_0})y_c$ and
+$n+1\ge D_{S_j}/D_{S_0}\ge\frac{(n+1)N/2+1}{N/2+1}\ge(n+1)(1+2/N)^{-1}$.
+Next $Q_{S_0}-Q_{S_j}=y_c^\top(M_{S_j}-M_{S_0})y_c$ and
 $(P_{S_j}-P_{S_0})y_c=(P_{S_j}-P_{S_0})e$ by~\eqref{A4:eq0.1}, so \Ar{D5} at $g=N/2$ ($\lmin(G_{S_0})=N$,
 $\lmin(G_{S_j})\ge N/2$, $\eta(N/2)=2/((n+1)N)$) gives $\abs{Q_{S_0}-Q_{S_j}-\frac n{n+1}\chi^2_j}\le
 \eta(N/2)\norm{y_c}^2=\OP(1/n)$. By \Ar{D1}, $Q_{S_j}\ge\norm{(I-P_{S_j})e}^2=\norm r^2-\chi^2_j=n(1+\oP(1))$
