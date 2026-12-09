@@ -1,0 +1,25 @@
+# Pod 2 (Thm 1 + Cor 2(i), Thm 2 + Cor 1, shared core), Phase 1B reduction: STATE
+
+Charter `../BRIEF.md`; agent context `CONTEXT.md`. Branch `theory/p1b-thm12-core` from main a504edfa. HQ merges.
+Manager: Opus 5.5 (CP, high). Reports to the Theory manager thread
+`mcp:launch:5dbc121f665e7cb72c39a48e09b2c4dd47f4bec1e90e1bfc6edf0b89a7aa718a` (env 1fde6176-...), mode queue.
+
+## Commit rule (manager)
+Never `git commit -a`; commit pod notes with `git commit -- Theory_work/Dept/p1b/thm12`; tex only at the zero-Lean
+commit and the route commit; LF endings. Astra work committed and pushed 06:10–06:25 CT 2026-12-10 at the latest.
+
+## Phase
+1. Reduction plan: in preparation.
+
+## Agents
+| Id | Agent | Task | Output | Status |
+|---|---|---|---|---|
+| F-LEAD | Fable 5.2 CP high | primary reduction analysis | `PLAN.md` | running (task ...0ab215be) |
+| A-MAP | Astra 6.2 high | refreshed §A.1 usage map + paper→Lean map | `USAGE_MAP_NOW.md`, `LEAN_MAP.md` | running (task ...fe3a7dad) |
+| A-S1 | Astra 6.2 high | independent Thm 1 route scout | `SCOUT_T1.md` | running (task ...ef5b92c2) |
+| A-S2 | Astra 6.2 high | independent Thm 2 route scout (incl. O3) | `SCOUT_T2.md` | running (task ...bbfe56a6) |
+
+## Log
+- 2026-12-09 13:58 CT: branch created and pushed (a504edfa).
+- 14:1x CT: wave 1 launched (F-LEAD, A-MAP, A-S1, A-S2). `lock_check.py` (scope + 26 protected labels' statement
+  text + dangling labels) PASS at base; `build_check.sh` base: 0 errors, 0 undefined, 0 multiply defined, 190 pp.
