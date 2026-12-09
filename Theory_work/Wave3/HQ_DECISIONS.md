@@ -1348,3 +1348,8 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - **How:** all or nothing. lem:B-pop and lem:B-red go too, with the references redirected to their exact twins A3:M0 and A3:R (A5 l.21, 32, 607; A1 l.150, 435). T2's D4 stub becomes moot.
   - **Conditions:** redirects in the same commit; grep over everything; zero undefined references; pre-cut tag; a non-author Fable check. It is recorded as dead-duplicate cleanup.
   - **Target:** §A.1 ≈ 12–13.5 pp.
+- 2026-12-09 (night). **Cor 2G Lean: no full proof by morning (multi-day stages D–F).**
+  - **Morning deliverable:** a compiling tree with stages A–C proved, the D–F lemmas as explicit listed sorrys with paper references, and `check.sh --allow-sorry` passing. It is reported as a checkable skeleton, not done.
+  - **Deadline extended for D–F only:** work continues in parallel waves at once, with an ETA to HQ.
+  - **Priority:** Thm 1/2 short Lean comes first if resources conflict.
+  - **Lean Step 3 (Thm 1):** option (ii) approved. Lean keeps its denominator sub-lemma (same event, bounds and role), with a note for the verifier. Aligning it with the paper is an optional follow-up for the owner (≈ −50–90 lines).
