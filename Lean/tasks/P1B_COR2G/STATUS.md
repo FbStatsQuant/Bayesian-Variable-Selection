@@ -1,6 +1,6 @@
 # Phase 1B Status: Corollary 2G Part I (`lean/p1b-cor2g`)
 
-- **Updated:** 2026-12-09 16:58 CT
+- **Updated:** 2026-12-09 17:20 CT
 - **Pod lead:** Fable 5.2 on Claude Personal (effort high) from 16:55 CT (owner order; no antigravity/Neon agents)
 - **Branch:** `lean/p1b-cor2g`
 - **Base commit:** `1e29223c9` merged (`051224fe` initial base; 18 MAINS incl. Thm 3, `wzs_eq`, `lem_IGint_lintegral`, `Bridge.lean` Hellinger import)
@@ -8,7 +8,8 @@
 - **NOTS queue (`smclean-p1bc2g-*`):**
   - Job `3165768` (`b7` on `1c81e9951`): failed on 3 local errors (`Tools.lemSC_net_tail`:2083, `Thresholds.le_or_lt` & `ev_CondI`), fixed in `338fb1835`.
   - Job `3165847` (`b7r2`, SLURM `smclean-p1bc2g-b7`, commit `338fb1835`): **PASS** (`lake build` exit `0` in `1m29s`, `STATEMENT_LOCK PASS`, `0` sorry/axiom/native_decide) across all 7 bottom modules: `Defs`, `Base`, `Thresholds`, `Tools`, `Adapters`, `Core` (incl. B's §7 `ElabCheck`), and `RowInst` (log `/scratch/fb31/smc_lean/logs/p1bc2g-b7r2-3165847.out`).
-  - Active job `3165959` (`w3c`, SLURM `smclean-p1bc2g-b7`, commit `5b3e29bdf`): building `Core` (with 21 Track C proofs) + `RowInst`; log `/scratch/fb31/smc_lean/logs/p1bc2g-w3c-3165959.out`.
+  - Job `3165959` (`w3c`, commit `5b3e29bdf`): `Core` (21 Track C proofs) failed on 2 `linarith` calls in one proof (missing `1 ≤ n`, lines 1443/1449); fixed in `c4a138c7c`.
+  - Active job `3166596` (`w45`, SLURM `smclean-p1bc2g-b7`, commit `c4a138c7c`): `Bridge` + `RowInst` (so `Core`, `Dist`, `Select`, `Bridge`); log `/scratch/fb31/smc_lean/logs/p1bc2g-w45-3166596.out`.
 
 ## Active Holds & Freeze Status
 1. **Interface freeze:** **CLEARED** (`LEAN_SKETCH_PART1.md` v5 @ `17d0720a`; `REVIEW_LEAN_SKETCH_V5.md` @ `9e4d55de` **READY-WITH-NOTES**). Release order §4.2 active.
@@ -34,6 +35,15 @@
 | W4-D | Track D | `Lean/SmcBvs/Cor2G/Part1/Dist.lean` | Opus (`claude-personal` / `claude-opus-5-5`, high) | `node:delegated-task:command%3Amcp%3Ae133e2d3-ba01-46eb-b396-e0b93b210c9b%3Adelegate-task%3Afff45361-1aac-43d1-b67b-d9153864ab19` | Cherry-picked (`fcb642510` from `f5e79b3b4`, 1,385 raw / 1,203 code lines, was 3,306 / 2,911); compile pending next NOTS slot after `3165959` |
 | W4-S | Track S | `Lean/SmcBvs/Cor2G/Part1/Select.lean` | Astra (`codex` / `gpt-6.2-astra`, high) | `node:delegated-task:command%3Amcp%3Ae133e2d3-ba01-46eb-b396-e0b93b210c9b%3Adelegate-task%3A468b575a-1253-4ff8-a2ac-a1a885214d94` | Cherry-picked (`729f5d7e1`, 822 raw / 741 code lines); compile pending next NOTS slot after `3165959` |
 
+## Wave 5 (Bridge) — done by the pod lead
+- `Bridge.lean` on the v5 interfaces at `c4a138c7c`: `WaveOne` removed (now `Adapters`), `P1DistInstantiation` on the indexed `RedSetting` (no measure equality), `P1SelInstantiation`/`selInputsOf` with `hv`, `Keps` with `κbar` (538 → 382 raw lines). Compile: job `3166596`.
+
+## Wave 6 Tasks (Authoring-Only, Parallel, from `c4a138c7c`)
+| Task | Track | Target File(s) | Model | Task ID | Status |
+|---|---|---|---|---|---|
+| W6-D′ | Track D′ | `DistInst.lean`, `PostResid.lean` | Opus (`claudeAgent_claude_third` / `claude-opus-5-5`, high) | `node:delegated-task:command%3Amcp%3A860c88f2-9217-4eeb-a95a-3ee5212b1611%3Adelegate-task%3A354e832f-b53f-4edd-9f7c-d18f94a9559b` | Running |
+| W6-I | Track I | `SelInst.lean`, `SelResid.lean` | Astra (`codex` / `gpt-6.2-astra`, high) | `node:delegated-task:command%3Amcp%3A860c88f2-9217-4eeb-a95a-3ee5212b1611%3Adelegate-task%3A0a3b1ebf-393c-444f-971f-cbfadce96a18` | Running |
+
 ## Schedule & Reporting
 - **Codex Astra flush deadline:** 2026-12-10 06:10–06:25 CT (expires ~06:34 CT; zero Codex after flush).
-- **Next manager status report:** ~17:48 CT (2 h cadence after 15:48 CT pulse), or sooner on Wave 3–4 completion.
+- **Next manager status report:** ~19:00 CT (2 h cadence after the 16:58 CT resume note), or sooner on Wave 6 completion.
