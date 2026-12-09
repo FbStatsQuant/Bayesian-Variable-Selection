@@ -67,3 +67,7 @@ tex/bib only at commit 1 / commit 2, LF line endings (writers' files come back C
   save ~120 lines (~2.1 pp, below plan's 135–190); n_II 17 → 5 conditions; P(E_t^c) ≤ 7e^{-t}; all printed/density
   constants kept; K_ε value changes (no c_w). Integration into part1.tex queued to F-LEAD. Line check + Lean-sketch check
   launched on the committed draft in parallel.
+- F-LEAD integrated R1–R3 into part1.tex (working tree): 188 pp, §A.5 19.96 pp (base 22.33) → package −2.4 pp, not −4.7
+  (superset lemma + Lemma 2.2 grew §2.3–2.4 by ~50 lines). Commit-1 review fixes folded in. Line-check fixes being
+  applied (queued). Theory manager told the corrected estimate. Next: commit 2 → hand-off; then prose tightening of
+  §2.3–2.4 and an Astra compression scout.
