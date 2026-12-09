@@ -40,6 +40,7 @@ tex/bib only at commit 1 / commit 2, LF line endings (writers' files come back C
 | A-RC2 | Astra 6.2 high | non-author review of COMMIT 2 integrated file (gate for hand-off) | `REVIEW_C2_FINAL.md` | PASS-WITH-FIXES, 0 blocking (2 wording fixes, 3 optional cuts ~9 lines) → with tightening pass (task ...dc0f8025) |
 | A-LS3 | Astra 6.2 high | re-check Lean sketch v3 | `REVIEW_LEAN_SKETCH_V3.md` | NOT READY: B1–B4 blocking (4 earlier partly) → F-LEAD v4; Track T released (task ...6d30d818) |
 | A-CMP | Astra 6.2 high | §A.5 compression scout @d4a8c039 | `SCOUT_COMPRESS.md` | report written (90–129 lines ranked, ~1.3–1.8 pp) then run FAILED on Codex usage limit (task ...b9d0d83b) |
+| O-TIGHT | Opus 5.5 CT high | WRITE commit 3 tightening pass (REVIEW_C2_FINAL fixes + SCOUT_COMPRESS + §2.3–2.4); owns both tex files | `W_TIGHTEN.md` | running (task ...1f82c24e) |
 | A-LMAP | Astra 6.2 high | paper→Lean map, Lean-line estimates | `LEAN_MAP.md` | DONE (task ...bdfd93b1) |
 
 ## Log
@@ -83,3 +84,4 @@ tex/bib only at commit 1 / commit 2, LF line endings (writers' files come back C
   manager told at once. Owner's Codex reset expected ~16:25 CT. SCOUT_COMPRESS.md was complete enough to use (committed).
 - Theory manager: hold Astra until reset confirmed; gating reviews may use a non-author Fable (CP or CT) if waiting would block. Reported: only A-CMP failed (output complete). Plan: v4 re-check → non-author CT Fable if before reset.
 - Theory manager ruling: (a) v4 re-check → non-author CT Fable (fallback non-author CP Fable) as soon as v4 is ready; (b) tightening review waits for ~16:25 Codex reset; if no reset by 18:00 CT → non-author CT Fable. Scout items folded into the tightening pass.
+- HQ: full speed; non-author Fable (CT or CP) for ALL gating reviews until Codex reset confirmed. Tightening pass reassigned from F-LEAD (steered: v4 only) to O-TIGHT (Opus CT) to run in parallel.
