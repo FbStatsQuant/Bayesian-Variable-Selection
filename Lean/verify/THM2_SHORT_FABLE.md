@@ -87,9 +87,12 @@ WARN: SmcBvs/Design/B2.lean (defhost) changed (elab check decides)
    same  SmcBvs/Prior/Slab.lean
    same  SmcBvs/ThmD/Companion.lean
 == guard 2. main signatures (source text)
+   thm_th_dist: SmcBvs/ThmD/Proof.lean
+   thm_th_dist_window: SmcBvs/ThmD/Proof.lean
+   thm_th_dist_density: SmcBvs/ThmD/Proof.lean
+   thm_th_dist_window_density: SmcBvs/ThmD/Proof.lean
    thm_th_select: SmcBvs/ThmS/Proof.lean
    cor_fixed_effects: SmcBvs/ThmS/Proof.lean
-   (the four Thm 1 mains: SmcBvs/ThmD/Proof.lean)
    all 6 signatures identical
 == guard 3. elaborated statement closure
    lake build ...
