@@ -19,10 +19,12 @@ only), `lean-cor2-original` (d9f6abcb); signed `Theory_work/Dept/t3/THM3.md`; us
 - 15:5x: Fable adjudicating Astra routes (§9 of FABLE_THM3); Astra C non-author check of Z1–Z8 → `plan/ASTRA_CHECK_FABLE_THM3.md`.
 - Fable §9: adopt Astra R1 (tails for (i)) and R2 (log-odds); Astra C: Z1–Z8 confirmed (Z1–Z6 with fixes).
 - 16:xx: PLAN.md sent to Theory manager; WAITING for OK.
+- Theory manager APPROVED plan (A + B1,B2,B3; App. B copies become only copies; options declined/sent to HQ). Rebased on main 611a1545; 7 §A.1 deps unchanged.
+- 16:4x: WRITE WAVE step 1: Fable writes Thm 3 commit-A parts in A3 (l.1–568, 776–end); Astra A writes Cor 2 staging `tex/cor2_A.tex`, `tex/cor2_B.tex` (block l.569–775); manager splices.
 
 ## Step status
-1. Reduction plan: SENT (PLAN.md), awaiting OK
-2. Write (2 commits: zero-Lean, then route): —
+1. Reduction plan: APPROVED
+2. Write (2 commits: zero-Lean, then route): IN PROGRESS (commit A)
 3. Non-author review: —
 4. Hand-off memo: —
 5. Delivery: —

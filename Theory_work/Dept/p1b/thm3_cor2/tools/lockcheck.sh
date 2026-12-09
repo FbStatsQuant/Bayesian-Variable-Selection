@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Lock check for Pod 3. Usage (repo root): bash Theory_work/Dept/p1b/thm3_cor2/tools/lockcheck.sh [base=051224fe]
+# Lock check for Pod 3. Usage (repo root): bash Theory_work/Dept/p1b/thm3_cor2/tools/lockcheck.sh [base=611a1545]
 # PASS iff (1) nothing outside A3_thm3.tex and the pod folder changed (so statements in sections/, assumptions,
 # Lean/ and the other appendices are byte-identical), and (2) every locked A3 span listed in lockspans.txt
 # (one fixed string per line, LaTeX source, '#' comments) is still present verbatim in A3_thm3.tex.
 set -uo pipefail
-base=${1:-051224fe}; a3=Manuscript/jrssb_draft/appendix/A3_thm3.tex; fail=0
+base=${1:-611a1545}; a3=Manuscript/jrssb_draft/appendix/A3_thm3.tex; fail=0
 other=$(git diff --name-only "$base" -- . ':!'"$a3" ':!Theory_work/Dept/p1b/thm3_cor2')
 other="$other$(git status --porcelain -- . ':!'"$a3" ':!Theory_work/Dept/p1b/thm3_cor2' | sed 's/^/\n/')"
 if [ -n "$(echo "$other" | tr -d '[:space:]')" ]; then echo "FAIL: files outside scope changed:"; echo "$other"; fail=1; fi
