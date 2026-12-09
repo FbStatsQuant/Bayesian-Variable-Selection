@@ -12,7 +12,7 @@ merge, from our edit lists. The Lean code is written by the Lean Dept from our h
 - Each writer delivers, with the text, the old ↔ new table for its Part (signed lines → new lines, kind).
 - **Rulings already made (CP-A v2, after Astra):** the signed constants $c_1=1/576$, $c_2=10^{-5}$ stay and the
   degenerate-direction step of B.3 stays; the Chernoff calculation may be written once with the two signed parameter
-  rows. The union over $j\in J^{m samp}$ of $\mathcal U_j$ keeps its signed order (the family bound is displayed once and
+  rows. The union over $j\in J^{\rm samp}$ of $\mathcal U_j$ keeps its signed order (the family bound is displayed once and
   applied to each $\mathcal U_j$, and once to all underfits under BM). C.2 keeps its own scale event. The inlined C.7(b)
   keeps the signed order Fit, Signal, Noise, Conclusion. The size restriction in (G4) stays. A.5(d) carries the bound
   $s_0+m^\sharp_n\le C_m\log n$ once, for B.5(iv) and Part C. C.2's contrast density is taken from the A.1/A.2 integral.
