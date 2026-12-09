@@ -1777,9 +1777,11 @@ By design, each proposition of A0d is followed by its own "Proof of Proposition 
 - **Named events.** $\mathcal E_0,\mathcal E_1,\mathcal E_2,\mathcal E^+_{\rm des}$ are defined in A0d:75-95 and `lem:B-des`; $\mathcal P_n$ (proof domain) in A0b:165-171; $\mathcal B_0$ in `rem:B-F2-event`; $m^\sharp_n$ in `def:B-msharp`. A2_thm2.tex and the main text use the same symbols with their own definitions (A2:231-262, 04:49-57), so symbol use is not counted as a citation.
 - **Untitled blocks** were not followed for dependencies; most are commentary after an item, but A0d:67-73 ("Two further objects of a fixed design …") defines objects used with `def:B-fd`, and A0a:84-87 states how $n_0(M)$ is read in Prop A.1.
 
-## 12. Cross-check against Team T1's ledger
+## 12. Cross-check against Team T1's ledger, T1's F3 item list and the Cor 2G E-ledger
 
-Ledger: `Theory_work/Dept/short/t1/audit/U_usage.tsv` and `U_usage_ledger.md` on `origin/dept/theory-t1-short`, last changed in `3f8ce6df` (Team T1, agent U). Compared row by row with this map, by label for labelled items and by largest line overlap for prose units. Class names: the ledger's T1-only → T1-ONLY, T1+later → LATER-ALSO, later-only → LATER-ONLY, DEAD-CHAIN / UNREF / ROADMAP-ONLY → UNUSED. The two were built independently.
+Sources: (1) T1 ledger `Theory_work/Dept/short/t1/audit/U_usage.tsv` + `U_usage_ledger.md` at `05e44cd9` (declared final; the two files last changed in `3f8ce6df`), §12.1-12.5; (2) T1 `Theory_work/Dept/short/t1/audit/F3_items.tsv` at `05e44cd9` (judged ON-T1 / LATER / OFF per item), §12.6; (3) Cor 2G `Theory_work/Dept/short/c2g/w1/E_ledger.md` §3 at `237e3008`, §12.7; (4) hand-typed mentions without `\ref`, which neither \ref-based ledger sees, §12.8.
+
+(1) is compared row by row with this map, by label for labelled items and by largest line overlap for prose units. Class names: the ledger's T1-only → T1-ONLY, T1+later → LATER-ALSO, later-only → LATER-ONLY, DEAD-CHAIN / UNREF / ROADMAP-ONLY → UNUSED. The two were built independently.
 
 **Where they agree.**
 - Direct `\ref` users: for every A0 label, the per-group occurrence counts (A1, A2, A3, A4, A5, A6, A7, main + B files) are equal in both: 0 disagreements.
@@ -1910,4 +1912,112 @@ Codes: E1 the ledger counts one trailing blank/comment line; E2 the ledger joins
 ### 12.5 Ledger content this map does not cover
 
 The ledger also has: §A.2 (`A1_thm1.tex`) per unit, a THM1.md section ledger, who cites the Theorem 1 statements, and the Lean import closures with per-declaration zero-reference candidates (Theorem 1 closure 65 files / 17694 lines, 13830 shared with Theorem 2). This map's Lean column instead matches docstring/comment names to paper items (§5, §8); the two Lean views do not conflict: the ledger also finds no Lean declaration named after `lem:B-D-exc` or `lem:B-red`, and both note that `ThmD`/`ThmS` carry the old labels.
+
+### 12.6 T1 `F3_items.tsv` (judged path labels) vs this map (25 disagreements on the main unit, 3 minor-only, of 79 A0 items)
+
+F3 is a judged reading by Team T1 (ON-T1 = needed by the Theorem 1 proof, LATER = needed only by later results, OFF = not needed, with a kind of cut), not a citation graph. Comparison: ON-T1 ↔ this map's T1-ONLY or LATER-ALSO (reached from A1_thm1); LATER ↔ not reached from A1_thm1 but reached from a later result. Each F3 row is compared with the map unit that covers most of its lines ("main"); other map units inside the row whose T1 status differs are listed as "minor". Every ON-T1 row of F3 is also T1-reached in this map: the disagreements are all of one kind, F3 OFF/LATER where the `\ref` graph reaches the text from Thm 1.
+
+| F3 lines | item | F3 | map, main unit | minor units that differ | reason |
+|---|---|---|---|---|---|
+| A0a:1-13 | opening: five auxiliary propositions announced | OFF | `INTRO:sec:theory-setting`=LATER-ALSO | — | JUDGED vs GRAPH: F3 OFF (TANGENT: roadmap); the map's `\ref` graph reaches it: `lem:B-red > sec:theory-setting > INTRO:sec:theory-setting`. |
+| A0a:14-31 | data, truth, standardised effects (eq:th-truth, eq:th-beff) | OFF | `INTRO:sec:theory-setting`=LATER-ALSO | — | JUDGED vs GRAPH: F3 OFF (DUPLICATE: setting is that of Section 2; A.2 says statements are not reprinted); the map's `\ref` graph reaches it: `lem:B-red > sec:theory-setting > INTRO:sec:theory-setting`. |
+| A0a:32-57 | posterior, summaries, fitted density, d_H, rates (eq:th-dens | OFF | `U:A0a_setting:33-57`=LATER-ALSO | — | JUDGED vs GRAPH: F3 OFF (DUPLICATE: restates Section 2); the map's `\ref` graph reaches it: `lem:B-red > sec:theory-setting > U:A0a_setting:33-57`. |
+| A0a:58-67 | sparse sets and thresholds | OFF | `U:A0a_setting:59-67`=LATER-ALSO | — | JUDGED vs GRAPH: F3 OFF (DUPLICATE: same convention stated three times); the map's `\ref` graph reaches it: `lem:B-red > sec:theory-setting > U:A0a_setting:59-67`. |
+| A0a:68-72 | exceptional data sets | OFF | `U:A0a_setting:69-71`=LATER-ALSO | — | JUDGED vs GRAPH: F3 OFF (DUPLICATE: restated); the map's `\ref` graph reaches it: `lem:B-red > sec:theory-setting > U:A0a_setting:69-71`. |
+| A0a:89-160 | j_0, rem:th-floor, Prop thm:th-select, rem:th-thresholds, lo | OFF (T2 duplicate) | `thm:th-select`=UNUSED | `INTRO:sec:theory-selection`=LATER-ALSO; `rem:th-thresholds`=LATER-ALSO; `U:A0a_setting:147-150`=LATER-ALSO | agree on the main unit; minor units differ (listed). |
+| A0a:161-203 | pseudo-true objects, A8, Prop thm:th-mis | OFF | `INTRO:sec:theory-mis`=LATER-ALSO | — | JUDGED vs GRAPH: F3 OFF (DUPLICATE: old statement of Theorem 3); the map's `\ref` graph reaches it: `lem:B-red > eq:th-pseudo > INTRO:sec:theory-mis`. |
+| A0b:17-142 | notation tables 1-4 | OFF | `tab:B-not-1`=LATER-ALSO | `tab:B-not-2`=LATER-ALSO; `tab:B-not-3`=LATER-ALSO; `tab:B-not-4`=LATER-ALSO | JUDGED vs GRAPH: F3 OFF (TANGENT: index of symbols, about 60% of them of the old propositions; no mathematical content); the map's `\ref` graph reaches it: `lem:B-D-exc > U:A0f_proof_D:47-63 > sec:B-notation > U:A0b_notation:5-16 > tab:B-not-1`. |
+| A0b:172-177 | thresholds | OFF | `U:A0b_notation:173-177`=LATER-ALSO | — | JUDGED vs GRAPH: F3 OFF (DUPLICATE: third statement of the n_c convention); the map's `\ref` graph reaches it: `lem:B-D-exc > U:A0f_proof_D:47-63 > sec:B-notation > U:A0b_notation:173-177`. |
+| A0c:1-34 | lem:B-post (posterior summaries) + proof | LATER | `lem:B-post`=LATER-ONLY | `INTRO:sec:B-tools`=LATER-ALSO | agree on the main unit; minor units differ (listed). |
+| A0d:1-17 | intro: how the results are used | OFF | `INTRO:sec:B-cited`=LATER-ALSO | — | JUDGED vs GRAPH: F3 OFF (TANGENT: roadmap for the old propositions); the map's `\ref` graph reaches it: `def:B-fd > INTRO:sec:B-cited`. |
+| A0d:26-47 | def:B-msharp, prop:B-cutoff | OFF (T2 duplicate) | `def:B-msharp`=LATER-ALSO | `U:A0d_cited:38-39`=LATER-ALSO | CITED-BY-T1: A1_thm1.tex `\ref`s it (A1_thm1.tex:306); F3 judges it off the Theorem 1 path (-: cutoff m-sharp of the selection proof). |
+| A0d:160-209 | C_sel constants, prop:B-fd, prop:B-fd-exp, prop:B-lb | OFF (T2 duplicate) | `U:A0d_cited:160-176`=LATER-ALSO | — | JUDGED vs GRAPH: F3 OFF (T2 duplicate) (-: fixed-design selection of old Thm 2); the map's `\ref` graph reaches it: `lem:B-D-exc > sec:B-cited > U:A0d_cited:160-176`. |
+| A0e:260-288 | classes of fixed designs, lem:B-unif | OFF (T2 duplicate) | `U:A0e_design:260-273`=LATER-ALSO | — | JUDGED vs GRAPH: F3 OFF (T2 duplicate) (-: uniform transfer of old Thm 2); the map's `\ref` graph reaches it: `def:B-fd > INTRO:sec:B-cited > sec:B-design > U:A0e_design:260-273`. |
+| A0f:1-10 | intro of the proof of Prop thm:th-dist | OFF | `INTRO:sec:B-proof-D`=T1-ONLY | — | JUDGED vs GRAPH: F3 OFF (DUPLICATE: assembly re-run in A.2); the map's `\ref` graph reaches it: `lem:B-D-exc > INTRO:sec:B-proof-D`. |
+| A0f:11-27 | reading conventions (R-a)-(R-d) | OFF | `U:A0f_proof_D:11-26`=T1-ONLY | — | JUDGED vs GRAPH: F3 OFF (DUPLICATE: interface conventions for prop:B-contract; A.2 does not use them); the map's `\ref` graph reaches it: `lem:B-D-exc > U:A0f_proof_D:11-26`. |
+| A0f:28-46 | constants | OFF | `U:A0f_proof_D:28-45`=T1-ONLY | — | JUDGED vs GRAPH: F3 OFF (DUPLICATE: same constants defined twice); the map's `\ref` graph reaches it: `lem:B-D-exc > U:A0f_proof_D:28-45`. |
+| A0f:47-64 | exceptional data sets | OFF | `U:A0f_proof_D:47-63`=T1-ONLY | — | JUDGED vs GRAPH: F3 OFF (DUPLICATE: re-run in A.2); the map's `\ref` graph reaches it: `lem:B-D-exc > U:A0f_proof_D:47-63`. |
+| A0f:65-80 | setting of lem:B-D-exc | OFF | `lem:B-D-exc`=T1-ONLY | — | CITED-BY-T1: A1_thm1.tex `\ref`s it (A1_thm1.tex:34, A1_thm1.tex:107, A1_thm1.tex:128, A1_thm1.tex:141, A1_thm1.tex:160, A1_thm1.tex:290); F3 judges it off the Theorem 1 path (DUPLICATE: re-run in A.2). |
+| A0f:131-208 | prop:B-D-explicit + proof (Steps 0-5) | OFF | `prop:B-D-explicit`=T1-ONLY | — | JUDGED vs GRAPH: F3 OFF (DUPLICATE: the assembly, proved a first time); the map's `\ref` graph reaches it: `lem:B-D-exc > prop:B-D-explicit`. |
+| A0h:1-20 | intro | OFF | `INTRO:sec:B-proof-M`=LATER-ALSO | — | JUDGED vs GRAPH: F3 OFF (DUPLICATE: old proof of Thm 3 / Cor 2; A.4 is self-contained); the map's `\ref` graph reaches it: `lem:B-red > INTRO:sec:B-proof-M`. |
+| A0h:21-101 | setting and notation under A8 | OFF | `U:A0h_proof_M:21-101`=LATER-ALSO | — | JUDGED vs GRAPH: F3 OFF (DUPLICATE: old proof of Thm 3); the map's `\ref` graph reaches it: `lem:B-red > U:A0h_proof_M:21-101`. |
+| A0h:102-148 | lem:B-pop | LATER | `lem:B-pop`=LATER-ALSO | — | MAP-POSITIONAL: map reaches it from Thm 1 by `lem:B-red > U:A0h_proof_M:21-101 > lem:B-F2 > lem:B-pop`; F3: LATER (population least squares). |
+| A0h:149-177 | lem:B-F1 | OFF | `lem:B-F1`=LATER-ALSO | `U:A0h_proof_M:175-176`=LATER-ALSO | JUDGED vs GRAPH: F3 OFF (DUPLICATE: old proof of Thm 3); the map's `\ref` graph reaches it: `lem:B-red > U:A0h_proof_M:21-101 > lem:B-F2 > lem:B-F1`. |
+| A0h:178-230 | lem:B-F2 + rem:B-F2-event | OFF | `lem:B-F2`=LATER-ALSO | — | JUDGED vs GRAPH: F3 OFF (DUPLICATE: old proof of Thm 3); the map's `\ref` graph reaches it: `lem:B-red > U:A0h_proof_M:21-101 > lem:B-F2`. |
+| A0h:486-537 | lem:B-red (candidate problem) | LATER | `lem:B-red`=LATER-ALSO | — | CITED-BY-T1: A1_thm1.tex `\ref`s it (A1_thm1.tex:150, A1_thm1.tex:435); F3: LATER ((a)-(d) are "A9prime verbatim / definitions"; written out again in A.2 and A.4). |
+| A0i:1-17 | intro | ON-T1 (3 of 17 lines) | `INTRO:sec:B-cited-proofs`=LATER-ALSO | `U:A0i_cited_proofs:12-16`=UNUSED | agree on the main unit; minor units differ (listed). |
+| A0i:402-407 | roadmap of the proof of prop:B-contract | OFF | `U:A0i_cited_proofs:402-406`=T1-ONLY | — | JUDGED vs GRAPH: F3 OFF (TANGENT: roadmap); the map's `\ref` graph reaches it: `lem:B-aux-core > U:A0i_cited_proofs:402-406`. |
+
+Rows marked CITED-BY-T1 are the ones to settle first: A1_thm1.tex cites the label directly, so cutting it needs an edit in A1_thm1.tex too.
+
+### 12.7 Cor 2G E-ledger §3 (outgoing references of A4) vs this map: 0 disagreements
+
+E §3 lists 16 outside labels / 57 uses; 12 of the labels are §A.1 labels, 42 uses (the rest point to `B2_result_remarks.tex` and `04_main_results.tex`). Compared: number of uses, the exact file:line set, and the printed number.
+
+| §A.1 label | printed (map) | uses (E) | uses (map, C2G) | result |
+|---|---|---|---|---|
+| `app:prelim` | §A.1 | 1 | 1 | agree |
+| `lem:B-aux-chi` | Lemma A.40 | 4 | 4 | agree |
+| `lem:B-aux-det` | Lemma A.39 | 5 | 5 | agree |
+| `lem:B-aux-prior` | Lemma A.41 | 3 | 3 | agree |
+| `lem:B-aux-ridge` | Lemma A.43 | 3 | 3 | agree |
+| `lem:B-aux-tail` | Lemma A.42 | 4 | 4 | agree |
+| `lem:B-des` | Lemma A.19 | 3 | 3 | agree |
+| `lem:B-floor` | Lemma A.20 | 2 | 2 | agree |
+| `lem:B-hell` | Lemma A.9 | 3 | 3 | agree |
+| `lem:B-post` | Lemma A.6 | 5 | 5 | agree |
+| `lem:B-scale` | Lemma A.8 | 3 | 3 | agree |
+| `lem:B-score` | Lemma A.7 | 6 | 6 | agree |
+
+E §3 also records (its "Note on `lem:B-hell`") that the title "Hellinger bound" is printed twice in the PDF, Lemma A.9 (p. 58, `lem:B-hell`) and Lemma A.81 (p. 136): the second is A3_thm3.tex:331 `A3:H`, "Hellinger bound for two Gaussian conditional laws", Theorem 3's own restatement (see §12.8, title twins). E §4.3 flags A1_thm1.tex:454 and A3_thm3.tex:894 as stale "A.5" pointers; §12.8 confirms both.
+
+### 12.8 Hand-typed mentions without `\ref` (41 rows)
+
+Neither ledger sees these (both are `\ref`-based; T1's U ledger says so in its method). Scanned: every .tex file of the draft, comment lines skipped, `\todo`/`\Aimp`/`\AfourImp` text kept (it prints). Patterns: printed numbers ("Lemma A.6", "Appendix A.0", "(A.5)"), resolved against this build's `main.aux`; source-document names (Lemma X, DIST-1, L-*, [PD]/[PM]/[D]/[X]/[S]/[DIST], Thm D, Lemma M0/F1/F2, Proposition SH, Lemma D⁺); positional phrases ("this lemma", "the next lemma"); and the titles of §A.1 items (only the non-generic title hits outside A0 are listed: generic titles such as "The event" or "The constant" match everywhere). Inside A0 the "Setting of the next lemma." paragraphs are already handled by the map (merged into the next lemma; T1 treats them as implicit context).
+
+| file:line | text | in a todo | what it points to | effect on the usage map |
+|---|---|---|---|---|
+| A1_thm1.tex:49 | Appendix~A.0 |  | resolves to nothing in this build (there is no "A.0"; §A.1 is the shared appendix) | STALE pointer to §A.1 as a whole; no dependency lost (the items are `\ref`d separately) |
+| A1_thm1.tex:120 | Appendix A.0 |  | resolves to nothing in this build (there is no "A.0"; §A.1 is the shared appendix) | STALE pointer to §A.1 as a whole; no dependency lost (the items are `\ref`d separately) |
+| A1_thm1.tex:227 | this lemma |  | positional phrase inside A1_thm1.tex (refers to that file's own next/previous lemma) | none for §A.1 |
+| A1_thm1.tex:452 | Lemma D$^+$ | yes | COR3 Lemma D⁺ (not §A.1) | none for §A.1 |
+| A1_thm1.tex:454 | (A.5) |  | in this build resolves to `eq:th-hell` | STALE/COLLIDING printed number: the text means another item (context: allows. Insert the cross-reference to the Corollary~3 appendix (A.5) once its label is fix) |
+| A3_thm3.tex:89 | Lemma A.1 | yes | in this build resolves to `thm:th-dist` (no Lemma A.1; that number is Proposition A.1 = thm:th-dist) | STALE/COLLIDING printed number: the text means another item (context: [(I-1)] \emph{The completed square} (Lemma \todo{import: THM2 Part A, Lemma A.1, the ident) |
+| A3_thm3.tex:98 | Lemma A.2 | yes | in this build resolves to `thm:th-select` (no Lemma A.2; that number is Proposition A.2 = thm:th-select) | STALE/COLLIDING printed number: the text means another item (context: Closed form of the model posterior} (Lemma \todo{import: THM2 Part A, Lemma A.2}). For eve) |
+| A3_thm3.tex:103 | Lemma A.4 | yes | in this build resolves to `thm:th-mis` (no Lemma A.4; that number is Proposition A.4 = thm:th-mis) | STALE/COLLIDING printed number: the text means another item (context: 3)] \emph{Smoother and determinant} (Lemma \todo{import: THM2 Part A, Lemma A.4, items (a)) |
+| A3_thm3.tex:109 | Lemma A.6 | yes | = lem:B-post (also `\ref`d on the line) | none (the `\ref` carries it) |
+| A3_thm3.tex:153 | Lemma M0 |  | A3's own lemma (`A3:sec-*`), the source-doc name of `lem:B-pop` | TWIN: Theorem 3 re-proves this §A.1 lemma instead of citing it; not a use |
+| A3_thm3.tex:203 | Lemma F1 |  | A3's own lemma (`A3:sec-*`), the source-doc name of `lem:B-F1` | TWIN: Theorem 3 re-proves this §A.1 lemma instead of citing it; not a use |
+| A3_thm3.tex:246 | Lemma F2 |  | A3's own lemma (`A3:sec-*`), the source-doc name of `lem:B-F2` | TWIN: Theorem 3 re-proves this §A.1 lemma instead of citing it; not a use |
+| A3_thm3.tex:893 | Proposition SH |  | COR3 Proposition SH (not §A.1); related to `lem:B-aux-below` | none for §A.1 |
+| A3_thm3.tex:894 | Appendix A.5 | yes | in this build resolves to `app:cor2g` | STALE/COLLIDING printed number: the text means another item (context: Corollary~\ref{cor:coef} (\todo{cross-reference: Proposition SH, Appendix A.5}) shows: for) |
+| A3_thm3.tex:894 | Proposition SH | yes | COR3 Proposition SH (not §A.1); related to `lem:B-aux-below` | none for §A.1 |
+| A4_cor2g_part1.tex:396 | DIST-1 | yes | = `prop:B-contract` / `lem:B-aux-core` by the porter's map (§8) | LATENT USE by Cor 2G of T1-ONLY items: the \Aimp says the structure of the core/assembly is re-run and written out; if it is resolved by citing §A.1, `lem:B-aux-core` (and `prop:B-contract`) become LATER-ALSO |
+| A4_cor2g_part1.tex:396 | Thm D | yes | = [D] §6, the assembly of the old Thm D, i.e. the proof of `prop:B-D-explicit` (A0f) by structure | LATENT USE by Cor 2G of A0f material (map: T1-ONLY; F3: OFF): re-run and written out in A4 |
+| A4_cor2g_part1.tex:468 | this lemma |  | positional phrase inside A4_cor2g_part1.tex (refers to that file's own next/previous lemma) | none for §A.1 |
+| A4_cor2g_part1.tex:637 | [S] | yes | = [S] Steps 0-4, the old selection assembly = A0g (proof of Prop A.2) by structure | LATENT USE by Cor 2G of A0g material (map: UNUSED; U ledger: later-only via another route) |
+| A4_cor2g_part2.tex:70 | L-SCALE | yes | = `lem:B-scale` | none (A4 `\ref`s `lem:B-scale` at A4_cor2g_part1.tex:51 and A4_cor2g_part2.tex:508) |
+| A4_cor2g_part2.tex:515 | L-SIZE | yes | source-doc name with no established §A.1 counterpart (size tail / size cutoff; closest: `def:B-fd` m_n(t), `def:B-msharp`) | AMBIGUOUS: not mapped |
+| A4_cor2g_part2.tex:538 | [DIST] | yes | source-doc name with no established §A.1 counterpart (size tail / size cutoff; closest: `def:B-fd` m_n(t), `def:B-msharp`) | AMBIGUOUS: not mapped |
+| A4_cor2g_part2.tex:539 | this lemma |  | positional phrase inside A4_cor2g_part2.tex (refers to that file's own next/previous lemma) | none for §A.1 |
+| A4_cor2g_part2.tex:543 | [X] | yes | = `prop:B-contract` / `lem:B-aux-core` by the porter's map (§8) | LATENT USE by Cor 2G of T1-ONLY items: the \Aimp says the structure of the core/assembly is re-run and written out; if it is resolved by citing §A.1, `lem:B-aux-core` (and `prop:B-contract`) become LATER-ALSO |
+| A4_cor2g_part2.tex:544 | [D] | yes | = [D] §6, the assembly of the old Thm D, i.e. the proof of `prop:B-D-explicit` (A0f) by structure | LATENT USE by Cor 2G of A0f material (map: T1-ONLY; F3: OFF): re-run and written out in A4 |
+| A4_cor2g_part2.tex:544 | [X] | yes | = `prop:B-contract` / `lem:B-aux-core` by the porter's map (§8) | LATENT USE by Cor 2G of T1-ONLY items: the \Aimp says the structure of the core/assembly is re-run and written out; if it is resolved by citing §A.1, `lem:B-aux-core` (and `prop:B-contract`) become LATER-ALSO |
+| A4_cor2g_part2.tex:546 | [X] | yes | = `prop:B-contract` / `lem:B-aux-core` by the porter's map (§8) | LATENT USE by Cor 2G of T1-ONLY items: the \Aimp says the structure of the core/assembly is re-run and written out; if it is resolved by citing §A.1, `lem:B-aux-core` (and `prop:B-contract`) become LATER-ALSO |
+| A4_cor2g_part2.tex:547 | [DIST] | yes | source-doc name with no established §A.1 counterpart (size tail / size cutoff; closest: `def:B-fd` m_n(t), `def:B-msharp`) | AMBIGUOUS: not mapped |
+| A5_cor3.tex:678 | the following lemma |  | positional phrase inside A5_cor3.tex (refers to that file's own next/previous lemma) | none for §A.1 |
+| A1_thm1.tex:9 | contraction bound |  | `prop:B-contract` "contraction bound of the fixed-design core" | none (`\ref`d at A1_thm1.tex:90 ff.) |
+| A1_thm1.tex:13 | the candidate problem |  | `lem:B-red` "the candidate problem" | none (`\ref`d at A1_thm1.tex:151) |
+| A1_thm1.tex:366 | scale reduction |  | `lem:B-scale` "scale reduction" (assumptions table) | none (`\ref`d at A1_thm1.tex:51) |
+| A2_thm2.tex:137 | prior weights |  | `lem:B-aux-prior` "Prior weights" | TWIN: `A2:weights` |
+| A2_thm2.tex:164 | posterior summaries |  | `lem:B-post` "Posterior summaries" | TWIN: `A2:summaries` (Thm 2 cites no §A.1 item) |
+| A2_thm2.tex:188 | rate lower bound |  | `prop:B-lb` "Rate lower bound" | TWIN: `A2:ratelb` with its own proof |
+| A3_thm3.tex:155 | Population least squares |  | `lem:B-pop` "Population least squares" | TWIN: `A3:M0` restates it |
+| A3_thm3.tex:248 | Almost-sure limits |  | `lem:B-F2` "Almost-sure limits" | TWIN: `A3:F2` restates it |
+| A3_thm3.tex:331 | Hellinger bound |  | `lem:B-hell` "Hellinger bound" | TWIN: `A3:H` (printed Lemma A.81) restates a Gaussian form of it |
+| A3_thm3.tex:574 | The candidate problem |  | `lem:B-red` "The candidate problem" | TWIN: `A3:R` restates it |
+| A3_thm3.tex:640 | two floors |  | "the two floors" (A7′ prose) ~ `lem:B-floor` | AMBIGUOUS: generic phrase about A7′(a)/(b), no citation intended? |
+| A4_cor2g_part2.tex:514 | design events |  | "design events of the proof of Theorem 1" = E^+_des of `lem:B-des` | none (A4 `\ref`s `lem:B-des` at A4_cor2g_part2.tex:510) |
+
+Summary: no hand-typed mention adds a §A.1 dependency that the `\ref` graph misses for Thm 1 or Thm 2. Seven printed numbers are stale or collide in this build: A1_thm1.tex:49 and :120 ("Appendix A.0"); A1_thm1.tex:454 ("(A.5)" prints as display (A.5) = `eq:th-hell`); A3_thm3.tex:89, :98, :103 ("Lemma A.1/A.2/A.4" of THM2 read as the paper's Propositions A.1, A.2, A.4); A3_thm3.tex:894 ("Appendix A.5" is Cor 2G here; Cor 3 is A.6). A3:109 ("Lemma A.6") matches the paper's Lemma A.6 by coincidence. The latent uses are Cor 2G's `\Aimp` pointers to Lemma X / DIST-1 / [D] §6 / [S]: they say A4 re-runs the T1-ONLY core and the old assemblies. If those pointers are turned into citations instead of written-out steps, `lem:B-aux-core` and `prop:B-contract` change from T1-ONLY to LATER-ALSO.
 

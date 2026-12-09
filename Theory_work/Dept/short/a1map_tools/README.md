@@ -17,7 +17,8 @@ and scratch files in `$A1MAP_WORK`.
    ```sh
    python Theory_work/Dept/short/a1map_tools/synct2.py     # line -> page positions from main.synctex.gz
    python Theory_work/Dept/short/a1map_tools/write_md.py   # runs build_map.py and report.py, writes the map
-   git fetch origin dept/theory-t1-short && python Theory_work/Dept/short/a1map_tools/xcheck_t1.py   # §12, cross-check with T1's ledger
+   python Theory_work/Dept/short/a1map_tools/handtyped.py  # hand-typed mentions (no ef) -> $A1MAP_WORK/handtyped.json
+   git fetch origin dept/theory-t1-short dept/theory-c2g-short && python Theory_work/Dept/short/a1map_tools/xcheck_t1.py   # §12: T1 U ledger, T1 F3 items, C2G E-ledger, hand-typed
    ```
 
 Files: `build_map.py` (units of A0*.tex, citation graph, roots, FILTERED/RAW closures), `report.py` (rows, users,
