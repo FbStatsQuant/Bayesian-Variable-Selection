@@ -9,7 +9,8 @@ Compared with the base, the working-tree A5 must satisfy:
      normalisation;
   3. the body of every labelled display is identical after whitespace normalisation;
   4. the proof skeleton is unchanged: the ordered list of \\subsubsection titles, \\paragraph titles, \\emph{Step k (...)}
-     and other \\emph{...}. paragraph heads, and \\item[...] tags (steps, (P1)-(P4), (a)-(f) of (II-b) Step 2, ...);
+     every other \\emph{...} head ending in '.', the "\\noindent(x)" item letters ((a)-(f) of (II-b) Step 2, lock I23),
+     and \\item[...] tags ((P1)-(P4)); matching ignores line breaks, so reflowing a paragraph is safe;
   5. every span of tools/lockspans.txt (LaTeX source, one per line, '#' comments) is present after whitespace
      normalisation (the Thresholds/Step-1 lock, the constants of THEORY_LOCKS §1.3, ...).
 Usage (repo root): python Theory_work/Dept/p1b/cor3/tools/stepstable.py [base]   (default base: merge-base with origin/main)
@@ -47,8 +48,10 @@ def disps(tex):
 
 
 def skeleton(tex):
+    # Reflow-robust (no dependence on line starts). Heads = every \emph{...} whose text ends in '.', the item letters
+    # "\noindent(a)" ((II-b) Step 2 items (a)-(f), lock I23), \item[...] tags, subsubsection and paragraph titles.
     pat = (r"\\subsubsection\{[^}]*\}|\\paragraph\{[^}]*\}|\\item\[[^\]]*\]"
-           r"|\\emph\{Step [^}]*\}|(?:^|\n)\s*(?:\\noindent)?\\emph\{[^}]*\}")
+           r"|\\emph\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\.\}|\\noindent\s*\([a-z]\)")
     return [norm(m.group(0)) for m in re.finditer(pat, tex)]
 
 
