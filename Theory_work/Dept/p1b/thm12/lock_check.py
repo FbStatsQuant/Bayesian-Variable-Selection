@@ -32,6 +32,9 @@ POD_TEX = re.compile(r"^Manuscript/jrssb_draft/appendix/(A0[^/]*|A1_thm1|A2_thm2
 POD_DIR = "Theory_work/Dept/p1b/thm12/"
 POD1 = ["A2:slab", "A2:closedform", "A2:smoother", "A0t:condlaw", "A0t:ridgefit", "A2:weights", "A0t:weights",
         "A2:summaries", "A2:chisq", "A2:scalar", "lem:B-des", "lem:B-scale", "lem:B-hell"]
+# Pod 3 (Thm 3 + Cor 2) read-only dependencies (Theory manager, 2026-12-09): statements and item letters frozen.
+POD3 = ["A2:closedform", "A2:smoother", "A0t:condlaw", "A0t:ridgefit", "A2:summaries", "lem:B-post", "lem:B-hell"]
+POD1 = sorted(set(POD1) | set(POD3))
 
 
 def git(*a):
@@ -255,6 +258,24 @@ if inv_fail or deflines:
 else:
     print("OK 5: C_star >= 1, M_0star >= 16, c_H = 1/(4C_star^2), C_1 = 33/C_star^2 stated in A1_thm1.tex; no definition "
           "of C_star/C_X/C_ct mentions L (heuristic for (b)); (c), (d) and B_assumptions untouched follow from check 1")
+
+# 2e. Pod 3 relies on the notation of sec:B-posttools: the text from its heading to the first lemma is frozen.
+def posttools_intro(t):
+    t = strip_comments(t)
+    i = t.find("\\label{sec:B-posttools}")
+    if i < 0:
+        return None
+    j = t.find("\\begin{lemma}", i)
+    return " ".join(t[i:j].split())
+
+
+f_pt = D + "appendix/A0t_tools.tex"
+pa, pb = posttools_intro(old_txt.get(f_pt, "")), posttools_intro(new_txt.get(f_pt, ""))
+if pa is None or pa != pb:
+    fail = True
+    print("FAIL 2e: the sec:B-posttools notation (heading to first lemma) changed (Pod 3 depends on it)")
+else:
+    print("OK 2e: sec:B-posttools notation unchanged (Pod 3); Pod 3's 7 items are in the protected list")
 
 # 6. C_E under R2 (Theory manager, 2026-12-09; same rule as C_star): its printed dependence list stays as printed
 # (statements/remarks locked by check 1), no numeric value of C_E is printed anywhere, Lean statements byte-identical
