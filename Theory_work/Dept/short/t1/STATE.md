@@ -4,9 +4,10 @@ Branch `dept/theory-t1-short` (paper), `lean/thm1-short` (Lean prototypes, unuse
 Team context: `TEAM_BRIEF.md` (§8 = HQ orders of 2026-12-08).
 
 ## Cold resume (read this first if you take over this thread)
-- **Where things stand (2026-12-08 night):** CP-A is sent (`CPA_PLAN.md`, 3f8ce6df) and waits for HQ's signature. No
-  proof text has been rewritten. All eleven audit agents are done (reports in `audit/`). Astra is reviewing the plan
-  (`audit/ASTRA_CPA_review.md` when it lands; advice). The joint section (plan §9) waits for T2's co-signature and
+- **Where things stand (2026-12-08 night):** CP-A **v1.1** is sent (`CPA_PLAN.md`, 989ef351; amended after Astra's
+  review, responses in its §14) and waits for HQ's signature, with decisions D0–D4, Q1, Q5 and option O1. No
+  proof text has been rewritten. All eleven audit agents are done (reports in `audit/`). Astra's review of the plan is
+  in (`audit/ASTRA_CPA_review.md`: AGREE WITH CHANGES; every point taken). The joint section (plan §9) waits for T2's co-signature and
   T2's clause-by-clause comparison; `JOINT_CELL.md` is the working contract; **hold** on joint tools.
 - **Read in this order:** `../BRIEF.md` (charter) → `TEAM_BRIEF.md` §8–§10 (orders in force) → `CPA_PLAN.md` →
   `JOINT_CELL.md` → `LATER.md` → this file's Decisions and Next.
@@ -157,6 +158,9 @@ m samp}_n$ inside `def:B-fd`. Joint: (E), (C),
   contract of the joint cell). T2's condition accepted: Thm 2's Parts C–D go through unchanged apart from references.
   Open point: A.4(c) versus `lem:B-score`(f). Hold on joint tools stands until T2's clause-by-clause comparison and
   co-signature.
+- 2026-12-08: Astra's review of CP-A taken in full (plan §14). Baseline witness = the paper's tex (decision D0, for
+  HQ). O1 corrected (support chain; restated proposition; variants O1a/O1b; Lean impact to be sized by the Lean Dept).
+  Writing requirement recorded: two support symbols $r\le k\le s$ in the contraction bound and the proof.
 
 ## Next
 1. HQ signature of CP-A; rulings D1–D4, Q1, Q5; the owner's decision on option O1 (transfer lemma).
