@@ -1455,3 +1455,14 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
 ## 2026-12-09 — Owner 2-stage manuscript shortening roadmap (Option 1 in Dec → Option 2 post-Lean)
 - **Stage 1 (December 2026 — Option 1, target ≈155–165 pp):** Complete the same-proof, Lean-aligned shortening campaign across the remaining untouched Appendix A proofs (§A.7 Thm 4 [20 pp], §A.4 Thm 3 + Cor 2 [16 pp], §A.6 Cor 3 [14 pp], §A.8 Thm 5 + Cor 4 [14 pp]) and tighten Appendix B (21 pp), after closing today's D5 / C2G P2-E / O1a wave. Order: **§A.7 Thm 4 → §A.4 Thm 3/Cor 2 → §A.6 Cor 3 → §A.8 Thm 5/Cor 4 → Appendix B**. No theorem dropped; no proof route or Lean-aligned constant altered.
 - **Stage 2 (Post-Lean-Compile — Option 2, target ≈100–115 pp: ≈32–36 pp main + ≈68–78 pp supplement):** Begins **only after** all Lean formalizations compile and are frozen/tagged. Keeps all 10 results at standard JRSS-B/AoS human-referee rigor (unify the 3 design/concentration proofs, replace explicit constants with existential constants citing the frozen Lean certificate for numerical bounds, standard textbook citations, condense boilerplate/remark tails, tighten main text §2–§4).
+
+## 2026-12-09 — Cor 2G Lean FROZEN & MERGED (tag lean-cor2g-original @ b15a0370; 14 mains verified)
+- **Both independent verifiers PASS (0 blocking):**
+  - **Verifier #1** (`Lean/verify/COR2G_FABLE.md`, `lean/cor2g-verify-fable @ bac99916`, merge `e0ae0ab2`): Fable 5.2 for mathematical/fidelity items 2–3 (`follows CP-B @ 835eeb66`, no hidden/extra assumptions, Note 7 non-claims respected) and Neon for item 1 fresh-clone cold build (NOTS Slurm job `3163878`, `COMPLETED 0:0`, ~18 min staged on XFS `/tmp`, `check.sh` FINAL PASSED, definitional equality to CP1 `33887b1f`, per-module `leanchecker` replay of all 24 Cor 2G modules).
+  - **Verifier #2** (`Lean/verify/COR2G_NEON.md`, `lean/cor2g-verify-neon @ 86cafd14`, merge `1f0e7bc7`): fresh Neon (`PASS` 3/3, NOTS Slurm job `3163847`, `Build completed successfully (9049 jobs)`, `CHECK PASSED (final mode)`).
+- **Freeze & Merge:**
+  - Annotated freeze tag `lean-cor2g-original` created and pushed at `b15a0370095c0245cb7432db1897044e4a9194ba`.
+  - Read-only snapshot saved at `Lean/archive/cor2g-original/` (118 `.lean` files matching `b15a0370`, excluded from Lake/audits).
+  - Merged `lean/cor2g @ b15a0370` into `main` (`b00763d3`; `Lean/scripts/check.sh` 1-line comment conflict resolved keeping `thm:select` alongside all 14 `MAINS`).
+  - `0 sorry/admit/native_decide/axiom`; all 14 audited mains on `[propext, Classical.choice, Quot.sound]`; `Manuscript/` and `Theory_work/` untouched by the Lean merges.
+- **Theory unlocked:** C2G's parked conservative **M1** patch (superset half, paper-only) is cleared for the 13:02 CST non-author CT Fable gate alongside P2-E. Cor 2G Lean stream closed and stood down.
