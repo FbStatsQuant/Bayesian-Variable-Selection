@@ -12,7 +12,7 @@ hence $\sum_{j=j_1+1}^{m^\sharp_n}\Xi_j\le e\,\Upsilon_n^{>j_1}$;
 \end{lemma}
 
 \begin{proof}
-\phantomsection\label{A2:superset}(a) Let $S=S_0\cup J$. By (\ref{A2:eq:C.1}), $\frac{\ell(S)}{\ell(S_0)}=\frac{w(s_0+j)}{w(s_0)}\big(\frac{D_{S_0}}{D_S}\big)^{1/2}\big(1+\frac{t_S-t_{S_0}}{2b+Q^c_S}\big)^\nu$.
+\phantomsection\expandafter\def\csname @currentlabel\endcsname{\ref*{A2:supersums}}\label{A2:superset}(a) Let $S=S_0\cup J$. By (\ref{A2:eq:C.1}), $\frac{\ell(S)}{\ell(S_0)}=\frac{w(s_0+j)}{w(s_0)}\big(\frac{D_{S_0}}{D_S}\big)^{1/2}\big(1+\frac{t_S-t_{S_0}}{2b+Q^c_S}\big)^\nu$.
 \emph{Determinant:} (F$_w$) and Lemma~\ref{A2:smoother}(e) give $(D_{S_0}/D_S)^{1/2}\le(n+1)^{-j/2}(1+1/g_0)^{j/2}$. \emph{Numerator:} by
 Lemma~\ref{A2:smoother}(b) for $S$ and Lemma~\ref{A2:smoother}(c) for $S_0$ (with $g=N\varphi_0^2$, from (F$_\lambda$) at $J=\emptyset$),
 $\mathsf M_S-\mathsf M_{S_0}\preceq\frac n{n+1}\big[(P_S-P_{S_0})+\eta_nP_{S_0}\big]$; and $(P_S-P_{S_0})y_c=(P_S-P_{S_0})e_c$ because both
@@ -54,7 +54,7 @@ negative and $\nu x\ge0$. Third: Lemma~\ref{A2:ongood}(c), (d) with $B=E_n$.) Fi
 $\nu\ge n/2$ and $E_n\le2N$: $\nu\frac n{n+1}\frac{V_S}{2E_n}\ge\frac{n^2}{n^2-1}\frac{V_S}8\ge\frac{V_S}8$, and
 $\nu\frac n{n+1}\cdot\frac12\ge\frac{n^2}{4(n+1)}\ge\frac n5$. With (a),
 \[\frac{\ell(S)}{\ell(S')}\le(2p)^{|J|}(n+1)^{|J|/2}\exp\Big\{-\min\Big(\frac{V_S}8,\frac n5\Big)+1\Big\}.\]
-\phantomsection\label{A2:signal}\emph{Signal.} Put $\Delta_S:=\|(I-P_S)\mu_c\|^2$. $\mu_c=X_{c,S_0\cap S}\theta^*_{S_0\cap S}+X_{c,J}\theta^*_J$ and
+\phantomsection\expandafter\def\csname @currentlabel\endcsname{\ref*{A2:sagainst}}\label{A2:signal}\emph{Signal.} Put $\Delta_S:=\|(I-P_S)\mu_c\|^2$. $\mu_c=X_{c,S_0\cap S}\theta^*_{S_0\cap S}+X_{c,J}\theta^*_J$ and
 $(I-P_S)X_{c,S_0\cap S}=0$, so $\Delta_S=\min_\gamma\|X_{c,J}\theta^*_J-X_{c,S}\gamma\|^2$. Each such vector is $X_{c,S'}\vartheta$ with
 $\vartheta=(\theta^*_J,-\gamma)$, and $\|X_{c,S'}\vartheta\|^2\ge\lambda_{\min}(G_{S'})\|\vartheta\|^2\ge N\varphi_0^2\|\theta^*_J\|^2$ by (F$_\lambda$). So
 $\Delta_S\ge N\varphi_0^2\|\theta^*_J\|^2$. If $j\in J\cap J^{\rm samp}$, then
@@ -76,7 +76,7 @@ n\ge c/(c-L_*);\qquad n/5\ge(s_0(A+1)+2)\log n .\end{gathered}\]
 \begin{proof}[Proof of Proposition~\ref{A2:FD}]
 Let $n\ge n_0$.
 
-\phantomsection\label{A2:assemble}\emph{Assembling the underfitting mass.} Let $\mathcal U$ be a collection of underfitting models in $\Omega$ with $|S|\le m^\sharp_n$,
+\phantomsection\expandafter\def\csname @currentlabel\endcsname{\ref*{A2:FD}}\label{A2:assemble}\emph{Assembling the underfitting mass.} Let $\mathcal U$ be a collection of underfitting models in $\Omega$ with $|S|\le m^\sharp_n$,
 and $\kappa_n(\mathcal U):=\max\{\ell(S)/\ell(S'):S\in\mathcal U,\ |J'(S)|\le j_0\}$ ($\max\emptyset:=0$). Then, on $\mathcal G_n$,
 \[\pi(\mathcal U)\le\sum_{S\in\mathcal U}\frac{\ell(S)}{\ell(S_0)}\le2^{s_0}\kappa_n(\mathcal U)\big(1+e\,\Upsilon_n\big)+2^{s_0}(2p)^{s_0}(n+1)^{s_0/2}e\,\Upsilon_n^{>j_0},\tag{C.6}\label{A2:eq:C.6}\]
 \[E_e\big[(2p)^{s_0}(n+1)^{s_0/2}\Upsilon_n^{>j_0}\big]\le2K_{s_0,j_0}2^{3s_0/2}c_q^{j_0+1}(\log n)^{(j_0+1)/2}/n .\tag{C.7}\label{A2:eq:C.7}\]

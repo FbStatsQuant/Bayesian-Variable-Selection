@@ -167,3 +167,46 @@ entering only through $n_B$ and $n_{A,L}$, as in T 871–872. No constant, event
   departments' files, for "Lemma B.4" and "Lemma B.5(v)" (now vacant).
 - Parts C–D beyond the citations of Parts A–B (F5's half), and the Laurent–Massart reference itself.
 - The writer's remarks on line wrap and page estimates.
+
+## 7. Re-check of v1.1 (98db3b49)
+
+F4, 2026-12-09, 00:05 CST. `THM2_SHORT.md` at 98db3b49 (identical at HEAD 699adbe7 and in the working tree). My half is
+now lines 1–17 (head), 125–391 (§3, preamble, Parts A–B) and, for item 6, §5 (726–739). "S" = line of v1.1.
+
+**Final verdict for the half on v1.1: PASS.** No objection.
+
+**(a) The six changed passages.**
+
+| # | S | change | check |
+|---|---|---|---|
+| 1 | 8–9, 12–13, 15–17 | head: "one exact citation adopted (D6)"; "every lemma … proved in it, except the two chi-square tail bounds of Lemma C.1(a), which are cited"; the phase-1 path and the keys [LS], [FL] | Correct; it is the fix of AB-6. The path `Theory_work/Dept/t2/phase1/PROPOSAL_FINAL.md` exists, and its l.9–10 define [LS] = `Dept/wave1_plan/LOCKED_STATEMENTS.md`, [FL] = `Dept/wave2/shared/L-FLOOR.md` (both files exist), as the head says. §§1–2 untouched. |
+| 2 | 134 | "Steps 1–4" | Correct (AB-3): A1 is used in Step 1 (S 628–629), Steps 2–3 (independence of $e$ and $X^r$) and Step 4 (Fubini). |
+| 3 | 143–147 | Plan: the Laurent–Massart exception; "there is no Lemma C.5, C.8 or C.9", with where each went | Correct (AB-1). I checked the three locations against v1.1: the one-superset bound is step (a) of the proof of Lemma C.6 (S 541–554); the signal and noise steps are in Lemma C.7(b); the assembly is the first paragraph of the proof of Theorem FD with displays (C.6), (C.7) (S 597–605). |
+| 4 | 208 | A.4: "For $S\subseteq T$: $Q_T\le Q_S$ and $1\le D_T/D_S\le(n+1)^{\lvert T\rvert-\lvert S\rvert}$ (with equality when $T=S$)" | Correct, and it is the signed sentence T 235–236 restored (AB-2). For $T=S$: $Q_T=Q_S$ and $D_T/D_S=1=(n+1)^0$, so all three relations are equalities. For $T\supsetneq S$ it is (d) and (e) with $j=\lvert T\rvert-\lvert S\rvert\ge1$. |
+| 5 | 368 | proof of B.5: "$\frac n2\tilde u_T^\top\Gamma_T\tilde u_T$" for "$\frac n2\tilde u^\top\Gamma_T\tilde u$" | Correct: $\tilde u$ is padded by zeros to $\mathbb R^p$ and $\Gamma_T$ is the block on $T$, so the quadratic form is in $\tilde u_T$; $\operatorname{Var}(\tilde u^\top\zeta)=\tilde u_T^\top\Gamma_T\tilde u_T$. A notation repair of the signed T 401 with the same meaning; the next step ($\lVert\tilde u\rVert^2\ge\frac12\lVert u\rVert^2$) and the display (B.1) (S 370) are untouched. |
+| 6 | 728–739 | §5: "Citations used in the proof: one"; the chi-square moment generating function removed from the elementary facts | Correct. In the signed proof the generating function is used only in C.1(a) (T 477–480); in v1.1 no step uses it (C.1(b) uses the density, C.2 the mean and variance of $\chi^2_N$, both still listed). The citation line matches S 438–439. |
+
+Each passage says what the fix asked and introduces nothing else: no constant, event, threshold or hypothesis changed.
+
+**(b) No other line of the half changed.** `git diff e26669cb 98db3b49 -U0 -- THM2_SHORT.md` has, inside lines 1–17 and
+125–391, exactly the hunks at S 8–9, 12–13, 15–17, 134, 143–147, 208, 368. The next hunk is at S 432 (Lemma C.1). So
+§3.1–§3.5 and §4 above stand for v1.1 with every S number of Parts A–B moved by +3 (§3), +5 (preamble to A.4), +6 (after A.4).
+
+**(c) Interface after the changes.**
+- Lemma A.5(d): cited at S 398, 445, 479 (definitions of $m^\sharp_n$, $R_m$) and S 508–509 ($m^\sharp_n+s_0\le C_m\log n$,
+  $\bar\delta_n$): unchanged and right. The new paragraph before Lemma C.6 (S 530–532) uses it through $\delta_n\le\bar\delta_n\le\frac12$:
+  $\upsilon_n-1=\frac{\delta_n+x_n}{1-\delta_n}\le2(\delta_n+x_n)$ with $x_n=\frac{0.02n+1}{n^2-1}$, so $\epsilon_n\le(\bar\delta_n+x_n)C_A\log n$, a bound
+  in $(s_0,A)$ and $n$ only, as it says. This is the signed arrangement (T 552–555, 591).
+- Lemma A.5(c) in the restored C.6(b): with the signed weights,
+  $\sum_{\lvert J\rvert=j}(\text{weight})(eC_A\log n)^{j/2}\le2(j+1)^{s_0}2^{-j}\big[\tfrac{eC_A\log n}{n+1}(1+\tfrac1{g_0})e^{2\epsilon_n}\big]^{j/2}=2(j+1)^{s_0}q_n^j$
+  with the signed $q_n$ (S 535): right. Lemma A.4(b)–(e) in C.6(a) and C.7: unchanged, right.
+- Lemmas A.1, A.2 in C.2 (S 451–452, 468): "Lemma A.1 ($a=N$) and the gamma integral in the proof of Lemma A.2
+  ($\mathfrak a=0.51+N/2=\nu$)": both exist (S 161–165, 181–182) and give (C.2); $0.51+\frac{n-1}2=0.01+\frac n2$.
+- Lemma B.5 in Part D: S 642 now reads "(o), (i)–(iv), (vi), (vii)", which matches the vacant (v); the uses of (i)–(iv),
+  (vi), (vii), (o) and $n_B$ are unchanged and right. S 536–537 says that from Lemma C.6 to the end of Part C "$q_n$" is not
+  the window of Lemma B.5; Part D takes $q_n$ "as in Lemma B.5" (S 640): consistent.
+
+**Status of my findings.** AB-1, AB-2, AB-3, AB-6: fixed in v1.1 as asked. AB-4, AB-5: the lead reports them fixed in
+`CORRESPONDENCE.md` and the writers' tables (`REVIEW_RESPONSES.md` l.36–37). `CORRESPONDENCE.md` now exists; **I have not
+checked it** (not part of this re-check), so AB-4 is closed on the lead's word, not on mine. Not re-checked: Parts C–D
+beyond the citations above (the restored C.6 is F5's half).

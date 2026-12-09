@@ -57,12 +57,13 @@ and $C_T$ depends only on $(s_0,M,\varphi_0)$.
 
 \begin{proof}
 \emph{Contrast marginals.} For $b'>0$ and $S\in\Omega$ put, for $x\in\mathbb R^N$,
-$m^c_{b'}(S)(x):=\iint N_N(x;X_{c,S}\theta,vI)\,N(\theta;0,nv(G_S+I)^{-1})\,\mathrm{IG}(v;0.51,b')\,d\theta\,dv$, a probability density in $x$
-(Tonelli: a joint density under a proper prior). This is the integral of Lemmas~\ref{A2:slab} and~\ref{A2:closedform} at dimension $a=N$,
-with $\mathsf A=X_{c,S}$, $Y=x$, prior shape $0.51$ and rate $b'$, and $0.51+N/2=\nu$; so, with $Q^c_S(x):=x^\top(I-\mathsf M_S)x$,
+\[m^c_{b'}(S)(x):=\iint N_N(x;X_{c,S}\theta,vI)\,N(\theta;0,nv(G_S+I)^{-1})\,\mathrm{IG}(v;0.51,b')\,d\theta\,dv,\]
+a probability density in $x$ (Tonelli: a joint density under a proper prior). By Lemma~\ref{A2:slab} ($a=N$, $\mathsf A=X_{c,S}$,
+$Y=x$) and the gamma integral in the proof of Lemma~\ref{A2:closedform} ($\mathfrak a=0.51+N/2=\nu$, $\mathfrak b=b'+Q^c_S(x)/2$), with
+$Q^c_S(x):=x^\top(I-\mathsf M_S)x$,
 \[\begin{gathered}m^c_{b'}(S)(x)=\int_0^\infty(2\pi v)^{-N/2}D_S^{-1/2}e^{-Q^c_S(x)/(2v)}\,\mathrm{IG}(v;0.51,b')\,dv\\{}=(2\pi)^{-N/2}\frac{b'^{0.51}\Gamma(\nu)}{\Gamma(0.51)}D_S^{-1/2}\big(b'+Q^c_S(x)/2\big)^{-\nu}.\end{gathered}\tag{C.2}\label{A2:eq:C.2}\]
 So $\ell(S)$ is a factor free of $S$ times $w(|S|)\,m^c_b(S)(y_c)$ at $b=b_0s_y^2$, and
-$\pi(S)=w(|S|)m^c_b(S)(y_c)/\sum_{T\in\Omega}w(|T|)m^c_b(T)(y_c)$.
+\[\pi(S)=w(|S|)m^c_b(S)(y_c)\Big/\sum_{T\in\Omega}w(|T|)m^c_b(T)(y_c).\]
 \emph{Envelope.} For $0<b_1\le b'\le b_2$, $\mathrm{IG}(v;0.51,b')/\mathrm{IG}(v;0.51,b_1)=(b'/b_1)^{0.51}e^{-(b'-b_1)/v}\le(b_2/b_1)^{0.51}$, and
 likewise $\mathrm{IG}(v;0.51,b')/\mathrm{IG}(v;0.51,b_2)\ge(b_1/b_2)^{0.51}$. So $\kappa^{-1}m^c_{b_+}\le m^c_{b'}\le\kappa\,m^c_{b_-}$
 pointwise for $b'\in[b_-,b_+]$. Hence, on $\mathcal B_n:=\{b_-\le b_0s_y^2\le b_+\}$, for every $\mathcal E\subseteq\Omega$,
@@ -75,7 +76,7 @@ $P_e(\mathcal B_n^c)\le(8+24M)/(n-1)$.
 \emph{Numerator.} $y_c\sim N_N(\mu_c,I)$ has density $f_0>0$. Since $b_-$ does not depend on the data and $m^c_{b_-}(S)$ is a
 density, $E_e[m^c_{b_-}(S)(y_c)/f_0(y_c)]=1$. So, for $\mathcal E\subseteq\Omega$,
 $\mathsf N_{\mathcal E}:=\sum_{S\in\mathcal E}w(|S|)\,m^c_{b_-}(S)(y_c)/f_0(y_c)\ge0$ has $E_e\mathsf N_{\mathcal E}=\sum_{S\in\mathcal E}w(|S|)$.
-\emph{Denominator.} By Lemma~\ref{A2:slab} with $\theta=\theta^*_{S_0}$: $Q^c_{S_0}\le\|y_c-\mu_c\|^2+\theta^{*\top}(G_{S_0}+I)\theta^*/n=E'+\rho$,
+\emph{Denominator.} By Lemma~\ref{A2:slab} with $\theta=\theta^*_{S_0}$: $Q^c_{S_0}\le\|y_c-\mu_c\|^2+\theta^{*\top}_{S_0}(G_{S_0}+I)\theta^*_{S_0}/n=E'+\rho$,
 $\rho:=(\|\mu\|^2+\|\theta^*\|^2)/n$. And $\|\theta^*\|^2\le\|\mu\|^2/\lambda_{\min}(G_{S_0})\le nM/(N\varphi_0^2)\le\frac32M/\varphi_0^2$, so
 $0\le\rho\le M+\frac{3M}{2n\varphi_0^2}\le\bar\rho$. By (\ref{A2:eq:C.2}) and $f_0(y_c)=(2\pi)^{-N/2}e^{-E'/2}$,
 \[\frac{m^c_{b_+}(S_0)(y_c)}{f_0(y_c)}=D_{S_0}^{-1/2}\int_0^\infty\exp\Big\{-\frac N2\log v+\frac{E'}2-\frac{Q^c_{S_0}}{2v}\Big\}\mathrm{IG}(v;0.51,b_+)\,dv .\]

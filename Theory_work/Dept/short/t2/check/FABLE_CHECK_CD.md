@@ -200,3 +200,68 @@ l.628; "Meaning of $O_P$" (l.64–67) at l.658–666, 674; A1 at l.619–620, 64
 4. **Parts A and B.** I read the statements my half cites and re-derived the two size checks of B.5 that feed $C_q$;
    I did not check their proofs (F4's half).
 5. **The tex port and the manuscript.** Not read.
+
+## 7. Re-check of v1.1 (98db3b49)
+
+Text: `THM2_SHORT.md` at commit 98db3b49 (the working tree is identical to it). My half is now lines 392–725; §5
+starts at 726. Line numbers below are those of v1.1. Signed = `Theory_work/Dept/t2/THM2.md`.
+
+**Final verdict for Parts C and D on v1.1: PASS.** No objection. 0 ERROR, 0 RULE, 0 GAP, 0 MINOR open in the text.
+
+### 7.1 Lemma C.6, back to the signed form (l.530–557 against signed l.575–602)
+
+| passage (v1.1) | signed | result |
+|---|---|---|
+| $\upsilon_n$, $\epsilon_n$ (l.530–532) | 577, 587–588 | Same definitions. The domain "for $n$ with $\bar\delta_n\le\frac12$" makes $1-\delta_n\ge\frac12$, so $\upsilon_n\ge1$ is defined and $\upsilon_n-1=\frac{\delta_n+\gamma_n}{1-\delta_n}\le2(\delta_n+\gamma_n)$, $\gamma_n=\frac{0.02n+1}{n^2-1}$. The bound of $\epsilon_n$ is $(\bar\delta_n+\gamma_n)C_A\log n$: it depends on $(s_0,A,n)$ only and tends to 0. No circularity with the $n_0$ list, which uses this bound. |
+| statement (l.534–539) | 590–595 | $\Xi_j$, $\Upsilon_n$ (with $e^{j\epsilon_n}$), $q_n$ (with the factor $\frac14e^{2\epsilon_n}$), $K_{s_0,j_1}$, $c_q$, (a), (b): the signed statement, with $e$ for $e^{\rho_n}$ in (a) (covered by $8(M+1)\le N\varphi_0^2$, Lemma C.4(d)). Title "superset sums" as signed. The clause on the two meanings of $q_n$ is a remark on notation only. |
+| proof of (a) (l.541–553) | 578–585, 597–598 | The signed proof of Lemma C.5 (determinant, numerator, denominator), ending in its display with $+1$ for $+\rho_n$ (l.550), then the signed truncation: for $\chi^2_J\le\tau_j$, $(\upsilon_n-1)\tau_j/2=j\epsilon_n$, so $e^{\upsilon_n\chi^2_J/2}\le e^{\chi^2_J/2}e^{j\epsilon_n}$; sum over $j_1<\lvert J\rvert\le m^\sharp_n$. Correct. $\frac{\nu n}{(n+1)N(1-\delta_n)}=\frac{\upsilon_n}2$ re-derived. |
+| proof of (b) (l.554–557) | 599–602 | $q_n^2=c_q^2r_n^2\cdot\frac n{n+1}\cdot\frac{e^{2\epsilon_n}}4\le c_q^2r_n^2$ once $e^{2\epsilon_n}\le4$. Expectation: each term is at most its weight times $(eC_A\log n)^{j/2}$ (Lemma C.1(b)); by Lemma A.5(c) the terms with $\lvert J\rvert=j$ sum to at most $2(j+1)^{s_0}2^{-j}\big[\frac{(1+1/g_0)e^{2\epsilon_n}eC_A\log n}{n+1}\big]^{j/2}=2(j+1)^{s_0}2^{-j}(4q_n^2)^{j/2}=2(j+1)^{s_0}q_n^j$; then $\sum_{j>j_1}2(j+1)^{s_0}q_n^j\le2K_{s_0,j_1}q_n^{j_1+1}$ as $q_n\le\frac12$. Correct; word for word the signed argument. |
+
+### 7.2 The $n_0$ list (l.589–593 against signed l.650–654)
+
+| v1.1 | signed | relation |
+|---|---|---|
+| $n\ge16$; $N\ge4\log n$; $3\sqrt{\log n/N}\le1$; $N\varphi_0^2\ge1$; $n\ge c/(c-L_*)$; $n/5\ge(s_0(A+1)+2)\log n$ | the same | identical |
+| $\bar\delta_n\le\frac12$ | $3\sqrt{\log n/N}+C_AC_m(\log n)^2/N\le\frac12$ | identical (the expression is named, l.509) |
+| $(12b_0+8)(M+1)+3\sqrt{N\log n}\le N$ | $\delta''_n\le1$ | equivalent: the signed inequality times $N$ |
+| $8(M+1)\le N\varphi_0^2$ | $\rho_n\le1$ | equivalent: the signed inequality times $N\varphi_0^2$ |
+| $e^{2\epsilon_n}\le4$ and $q_n\le\frac12$ (with $\epsilon_n$ replaced by its bound in $(s_0,A)$ and $n$) | the same words | identical |
+
+Every condition is the signed one or exactly equivalent to it; **none is stronger, none is weaker, none is missing.**
+So $n_0$, hence $n_{\rm FD}$, $n^\circ$ and $n_E$, are now the signed ones. This supersedes the remark in §4.1 above
+that $n_0$ might be larger. $C_{\rm FD}$, $C^\circ$, $C_E$ were already the signed ones.
+
+### 7.3 The other changes in my half
+
+| lines (v1.1) | change | result |
+|---|---|---|
+| 432, 434, 438–439 | Lemma C.1 for an integer $d$; "with $D=d$" | correct; my m1 is closed |
+| 451–452 | density step of C.2 by Lemma A.1 and the gamma integral in the proof of Lemma A.2 | correct; my m2 is closed; (C.2) unchanged |
+| 468 | $\theta^{*\top}_{S_0}(G_{S_0}+I)\theta^*_{S_0}$ | correct: it equals $\lVert\mu\rVert^2+\lVert\theta^*\rVert^2$; $\rho$ unchanged |
+| 536–537 | clause on $q_n$ | notation only |
+| 597, 602–603 | "On $\mathcal G_n$, (C.6) holds; unconditionally, (C.7) holds"; "at most $1+\sum_{j=1}^{m^\sharp_n}\Xi_j\le1+e\,\Upsilon_n$" | correct: (C.7) is an expectation bound and needs only $n\ge n_0$; the "at most" covers a family with no member with $J'=\emptyset$. Displays (C.6), (C.7) unchanged |
+| 632–635 | Step 1: the rescaling preserves A1–A6, A7′(a) and the truth of A7′(b) at each index | correct ($b_j$, $S_0$, the law of $x$ and the ratio $\operatorname{Var}(x^\top\beta^*)/\sigma_*^2$ do not change); same content as signed l.697–700 |
+| 642 | "(o), (i)–(iv), (vi), (vii)" | correct |
+| 679 | "The maximum of an empty family of these $[0,1]$-valued losses is taken to be 0." | a convention for $\max_{j\in J_n}$ when $J_n=\emptyset$; the signed text does not state it. It is consistent with (M): the failure event is then the excluded data sets, inside the failure event of $Z^{(a)}_n$. No objection |
+| 714–716, 719–720 | notes 3 and 5: "Under (b), for $n\ge\max\{n_{C_q+1},n_\beta,n_E\}$" | correct: the upper bound of (D.1) for $Z^{(b)}_n$ needs (b) and these indices |
+| 728–739 (§5); 8–9, 12–13, 143–147 | one citation declared; chi-square moment generating function removed; numbering note | my R1, m3 are closed |
+
+My m4 no longer applies (the sentence is gone with the $2^j$ form). m5, m6 concern `CORRESPONDENCE.md`, not this file.
+
+### 7.4 No other line changed
+
+`git diff e26669cb 98db3b49 -- Theory_work/Dept/short/t2/THM2_SHORT.md`: inside lines 392–725 of v1.1 the changed
+lines are exactly 432, 434, 438–439, 451–452, 468, 530–538, 541–542, 548–556, 591–592, 597, 602–603, 632–635, 642,
+679, 714–716, 719–720. Each is in the lead's list. Outside my half: 8–9, 12–13, 15–17, 134, 143–147, 208, 368 and
+§5 (728–739); l.208 and l.368 are F4's.
+
+### 7.5 What still differs from the signed proof in my half
+
+Thresholds: nothing. Events and their probabilities: nothing. Constants: nothing. The remaining differences are
+those of the HQ-signed plan and none changes a value: Lemma C.2 stated at $m^\sharp_n$ only; Lemma C.4(c) states
+$N/2\le E_n\le2N$ and C.4(d) states "$B\ge N/2$ gives $\le8(M+1)/(N\varphi_0^2)\le1$" (the consequences of the same
+$n_0$ conditions that the signed proof uses); $e$ and $+1$ stand for $e^{\rho_n}$ and $+\rho_n$; Lemma C.5 is step (a)
+of the proof of C.6; C.7(b), C.8 and (C.5) are one lemma at $L=L_*$; Lemma C.9 is the first paragraph of the proof of
+Theorem FD; C.1(a) is cited; (M) is written once; one convention sentence at l.679.
+
+Not re-checked: the Laurent–Massart paper itself, Lean, `CORRESPONDENCE.md`, Parts A–B (as in §6).
