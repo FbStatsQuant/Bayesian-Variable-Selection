@@ -282,11 +282,11 @@ lemma th_le (hv : pp.Valid) : th pp ≤ 1 / 2 := by
   have := hv.one_le_vk; have := hv.A_pos
   unfold th thetaKappa; nlinarith
 
-lemma cD_pos (hv : pp.Valid) : 0 < cD pp := by
-  have := hv.cψ_pos; unfold cD p1_cD p1_g0; positivity
+lemma cD_pos (hv : pp.Valid) : 0 < P1Sel.cD pp := by
+  have := hv.cψ_pos; unfold P1Sel.cD p1_cD p1_g0; positivity
 
-lemma cD_lt_one (hv : pp.Valid) : cD pp < 1 := by
-  have := hv.cψ_pos; unfold cD p1_cD p1_g0
+lemma cD_lt_one (hv : pp.Valid) : P1Sel.cD pp < 1 := by
+  have := hv.cψ_pos; unfold P1Sel.cD p1_cD p1_g0
   rw [div_lt_one (by positivity)]; linarith
 
 lemma ME_nonneg (hv : pp.Valid) : 0 ≤ ME pp := by
@@ -295,16 +295,17 @@ lemma ME_nonneg (hv : pp.Valid) : 0 ≤ ME pp := by
 lemma CA_pos (hv : pp.Valid) : 0 < CA pp := by
   have := hv.one_le_A; unfold CA p1_CA; linarith
 
-lemma Cq_ge_one (hv : pp.Valid) : 1 ≤ Cq pp := by
+lemma Cq_ge_one (hv : pp.Valid) : 1 ≤ P1Sel.Cq pp := by
   have hcD := hv.cD_pos; have hcD1 := hv.cD_lt_one
-  unfold Cq p1_CqSel
+  unfold P1Sel.Cq p1_CqSel
+  unfold P1Sel.cD at hcD hcD1
   have h1 : 1 ≤ (p1_cD pp.cψ) ^ (-(1 : ℝ) / 2) := by
     apply Real.one_le_rpow_of_pos_of_le_one_of_nonpos hcD hcD1.le; norm_num
   have h2 : 1 ≤ Real.exp (4 * pp.A * pp.vk + 1) := by
     apply Real.one_le_exp; have := hv.A_pos; have := hv.one_le_vk; positivity
   nlinarith
 
-lemma Cq_pos (hv : pp.Valid) : 0 < Cq pp := lt_of_lt_of_le one_pos hv.Cq_ge_one
+lemma Cq_pos (hv : pp.Valid) : 0 < P1Sel.Cq pp := lt_of_lt_of_le one_pos hv.Cq_ge_one
 
 lemma bsc_ge (hv : pp.Valid) : 4 ≤ bsc pp := by
   have := hv.one_le_L; have := hv.one_le_K; unfold bsc bSC; nlinarith
@@ -779,6 +780,7 @@ lemma ev_rpow_small (a θ C ε : ℝ) (hθ : 0 < θ) (hC : 0 < C) (hε : 0 < ε)
   calc C * ((n : ℝ) ^ θ)⁻¹ * lg n ^ a ≤ C * ((n : ℝ) ^ θ)⁻¹ * (ε / C * (n : ℝ) ^ θ) := by gcongr
     _ = ε := by field_simp
 
+set_option maxHeartbeats 1000000 in
 lemma ev_NII (hv : pp.Valid) : ∀ᶠ n : ℕ in atTop, NII pp n := by
   have hA := hv.A_pos
   have hcw := hv.cw_pos
@@ -865,16 +867,19 @@ lemma ev_NII (hv : pp.Valid) : ∀ᶠ n : ℕ in atTop, NII pp n := by
       linarith
     have hD0 : 0 ≤ Dels pp n / Real.sqrt (Cst pp s0 * lg n) := by
       have := Dels_nonneg hv n; positivity
-    have hsq : (1 + Dels pp n / Real.sqrt (Cst pp s0 * lg n)) ^ 2 ≤ 1 + g := by nlinarith
+    have hsq : (1 + Dels pp n / Real.sqrt (Cst pp s0 * lg n)) ^ 2 ≤ 1 + g := by
+      linarith [mul_le_mul hD hD hD0 (by linarith), mul_le_mul_of_nonneg_left hg1 hg0.le]
     have hprod : (1 + 5 * del pp n) * (vkb pp n / pp.vk) * (1 + Dels pp n / Real.sqrt (Cst pp s0 * lg n)) ^ 2
         ≤ 1 + γ := by
       have hδ0 : 0 ≤ 5 * del pp n := by have := del_nonneg (pp := pp) n; linarith
       calc (1 + 5 * del pp n) * (vkb pp n / pp.vk) * (1 + Dels pp n / Real.sqrt (Cst pp s0 * lg n)) ^ 2
-          ≤ (1 + g) * (1 + g) * (1 + g) := by gcongr
+          ≤ (1 + g) * (1 + g) * (1 + g) :=
+            mul_le_mul (mul_le_mul (by linarith) hvkb hvkb0 (by linarith)) hsq (by positivity) (by positivity)
         _ ≤ 1 + 7 * g := by
-            have h2 : g * g ≤ g / 7 := by nlinarith
-            have h3 : g * g * g ≤ g / 49 := by nlinarith
-            nlinarith
+            have h2 : g * g ≤ g / 7 := by linarith [mul_le_mul_of_nonneg_left hg1 hg0.le]
+            have h3 : g * g * g ≤ g / 49 := by
+              have := mul_le_mul_of_nonneg_right h2 hg0.le; linarith
+            linarith
         _ ≤ 1 + γ := by linarith
     unfold iota
     have h4 : 0 < 4 * pp.vk * Cst pp s0 := by positivity
@@ -1740,6 +1745,7 @@ lemma Ups_nonneg (I : P1SelAt pp n p S0 m μ bj varw) (hv : pp.Valid) (j1 : ℕ)
 
 /-- **Lemma 3.2 (one superset).** On `𝒢_n`, for `1 ≤ |J| = j ≤ j̄`:
 `BF_J = ℓ(S₀ ∪ J)/ℓ(S₀) ≤ a_j e^{‖W_J‖²/2} 1{‖W_J‖² ≤ ϰ̄_n τ_j}`. -/
+set_option maxHeartbeats 800000 in
 lemma lem3_2 (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S0 m μ bj varw)
     {D : Data n p} (hD : D ∈ Gn I) {J : Finset (Fin p)} (hJ : J ∈ supJ p S0 m 0) :
     I.ell D (S0 ∪ J) / I.ell D S0 ≤ upsTerm I D J := by
@@ -1825,7 +1831,7 @@ lemma lem3_2 (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S0 m �
     have h3 : epr pp n * I.WJ D J ≤ epr pp n * (vkb pp n * (CA pp * j * lg n)) := by
       gcongr; unfold tau at hS4a; rw [hj]; exact hS4a
     unfold efl
-    nlinarith
+    linarith [h1, h2', h3]
   have hres : nuPost n * (Real.log Y - Real.log X) ≤ I.WJ D J / 2 + rho pp n + j * efl pp n := by
     have := mul_le_mul_of_nonneg_left hlogYX hν0.le
     rw [hνM] at this
@@ -2975,7 +2981,7 @@ lemma bad_prob (hv : pp.Valid) (hS : Stand pp n p S0 m) (I : P1SelAt pp n p S0 m
   calc μ ((Gn I)ᶜ ∪ tailEv I Θ)
       ≤ μ (Gn I)ᶜ + (μ {D | Θ * qn pp p n ^ ((((0 : ℕ) : ℝ) + 1) / lam pp n) < Ups I 0 D}
           + μ {D | Θ * rNKappa n p pp.vk < Zn I D}) :=
-        le_trans (measure_union_le _ _) (add_le_add_left (measure_union_le _ _) _)
+        le_trans (measure_union_le _ _) (add_le_add le_rfl (measure_union_le _ _))
     _ ≤ ENNReal.ofReal (12 / n) + (ENNReal.ofReal (4 * Real.exp 1 * Ksel S0.card 0 * Θ ^ (-(1 / 2 : ℝ)))
           + ENNReal.ofReal (4 * Real.exp 1 * Ksel S0.card (js pp S0.card) * Θ ^ (-(1 / 2 : ℝ)))) :=
         add_le_add h1 (add_le_add h2 h3)
@@ -3162,7 +3168,6 @@ theorem cor2g_part1_select_reduced (pp : SelPar) (hv : pp.Valid) (tr : TruthSeq)
           (2 ^ pp.s * Real.exp 1 * (1 + Θ * Cq pp) + 2 ^ pp.s * Θ) * rNKappa n (tr.p n) pp.vk := by
         rw [hKε_eq]; have : 0 ≤ Θ * Cq pp := by positivity
         nlinarith
-      simp only [Set.mem_setOf_eq] at hD
       linarith
   · -- (b)
     intro nβ hβ
@@ -3210,8 +3215,7 @@ theorem cor2g_part1_select_reduced (pp : SelPar) (hv : pp.Valid) (tr : TruthSeq)
       obtain ⟨hG, hT⟩ := hbad
       rcases hD with hD | hD
       · exact In.notExc D hG.1 hD
-      · simp only [Set.mem_setOf_eq] at hD
-        linarith [hmain D hG hT]
+      · linarith [hmain D hG hT]
     · intro hpm hhpm
       refine le_trans (measure_mono ?_) (bad_prob hv hS In hε (hεn n hn0))
       intro D hD
