@@ -1,15 +1,15 @@
-% A0a_setting.tex -- setting and statements of the auxiliary propositions (earlier density and selection results; the
-% earlier misspecification results were removed 2026-12-08, see Sections A.4 and A.2).  Included by A0_preliminaries.tex.
+% A0a_setting.tex -- setting and statement of the auxiliary proposition (earlier density result; the earlier selection
+% and misspecification results were removed 2026-12-08, see Sections A.3, A.4 and A.2).  Included by A0_preliminaries.tex.
 % Assumptions A1--A10 are those of Section~\ref{sec:asm}; in the earlier text they carried the labels a:th-*,
 % which are replaced here by their numbers: gl=A1, sparse=A2, dim=A3, subg=A4, nec=A5, bs=A6, id=A7', mom=A8,
 % mis=A9', sparse-c=A10.
 
 \subsubsection{Setting and the auxiliary propositions}\label{sec:theory-setting}
 
-The proofs of the results of Section~\ref{sec:results} use three auxiliary results on the exact posterior: the consistency
-of the fitted density, and the selection of the true model and its corollary for fixed effects. They are stated as
-Propositions~\ref{thm:th-dist}--\ref{cor:th-fixed} below, with their proofs in
-Sections~\ref{sec:B-proof-D} and~\ref{sec:B-proof-S}. This subsection fixes the setting and notation that they share.
+The proofs of the results of Section~\ref{sec:results} use one auxiliary result on the exact posterior: the consistency
+of the fitted density. The selection results are Theorem~\ref{thm:select} and Corollary~\ref{cor:fixed}, proved in
+Appendix~\ref{app:thm2}. Proposition~\ref{thm:th-dist} is stated below, with its proof in
+Section~\ref{sec:B-proof-D}. This subsection fixes the setting and notation that it uses.
 
 Throughout, $(x,\yr)$ is a generic observation in the original units: $x\in\R^p$ is a row of the design,
 written as a column vector, with coordinates $x_j$, and $\yr$ is the matching response. Here $p$ is the
@@ -60,8 +60,7 @@ assumptions, A4 and~A5, are required on sparse sets in the following form: for e
 $c>0$ there is $n_c$ such that, for $n\ge n_c$, they hold for all sets of at most $c\log n$ predictors, with constants
 that do not depend on $c$. The index $n_c$ is a property of the sequence of laws, not of the constants. Each result
 uses this form at one window $c$ only. Accordingly, every ``for $n\ge n_0$'' below is a threshold that may depend on
-the fixed constants \emph{and} on $n_c$ at the one window $c$ that the result uses; when Assumption~A7$'$(b)
-holds only from some index on, it may also depend on that index $n_\beta$ (Remark~\ref{rem:th-thresholds}). No
+the fixed constants \emph{and} on $n_c$ at the one window $c$ that the result uses. No
 threshold depends on the constants alone, since a sequence of laws may violate the sparse-set conditions for all
 $n<N$, with $N$ arbitrary.
 
@@ -69,7 +68,7 @@ $n<N$, with $N$ arbitrary.
 non-constant response. (The method also runs with a single retained column, Section~\ref{sec:model-data}; that case is
 outside the results below.) Every probability statement counts the other data sets as failures.
 
-\subsubsection{Density consistency and selection: auxiliary propositions}\label{sec:theory-density}
+\subsubsection{Density consistency: auxiliary proposition}\label{sec:theory-density}
 
 \begin{proposition}[Consistency of the fitted density]\label{thm:th-dist}
 Assume A1--A6. There are fixed constants $c_H>0$ and $M_0$, depending only on
@@ -82,78 +81,5 @@ $s,A,L,c_\psi,\bar\kappa$ (with $a_0=b_0=0.01$ fixed), such that, for every fixe
 
 The level $M$ is fixed first, and the threshold $n_0(M)$ may depend on it: $n_0(M)$ depends on $M$, the fixed
 constants and the threshold of Assumptions~A4--A5 at the window $c=C_qM+1$, with $C_q$ as in
-Remark~\ref{rem:th-thresholds}, and it also ensures $n\ge3$ and $\sqrt n/\log n\ge M$. The proof is in
+\eqref{eq:csel}, and it also ensures $n\ge3$ and $\sqrt n/\log n\ge M$. The proof is in
 Section~\ref{sec:B-proof-D}.
-
-\subsubsection{Selection of the true model: auxiliary propositions}\label{sec:theory-selection}
-
-Let
-\[
-  j_0:=\lceil(2A+1)\sz\rceil+1 .
-\]
-Assumption~A7$'$ of Section~\ref{sec:asm} has two parts: (a), a floor $\lmin\{\Corr(x_{\Sz\cup J})\}\ge\varphi^2$,
-for a fixed $\varphi\in(0,1]$, for every set $J$ of at most $j_0$ predictors outside $\Sz$; and (b), the beta-min
-condition $\varphi\,\bbmin\ge C_\beta\sqrt{\log(p\sqrt n)/n}$ for a fixed constant $C_\beta$, which may hold only from
-some index on; $n_\beta$ is the least integer such that~(b) holds at every $n\ge n_\beta$ ($n_\beta=1$ if it holds at
-every $n$).
-
-\begin{remark}[A checkable form of the floor]\label{rem:th-floor}
-Assumption~A7$'$(a) holds if $\lmin\{\Corr(x_T)\}\ge\varphi^2$ for every set $T$ of at most $(2A+2)s+2$
-predictors, since $\sz+j_0\le(2A+2)s+2$. The anchored form is strictly weaker: it says nothing about how the null
-predictors relate to one another beyond the window around $\Sz$. It still gives the floor on every set of at most
-$j_0$ predictors, so it excludes duplicated columns.
-\end{remark}
-
-\begin{proposition}[Selection consistency]\label{thm:th-select}
-Assume A1--A6 with $1\le\sz\le s$, and Assumption~A7$'$(a). There is a constant
-$C_{\rm sel}(s,A)$, given in~\eqref{eq:B-csel} and not sharp, such that the following holds for every fixed
-$C_\beta>C_{\rm sel}(s,A)$.
-\begin{enumerate}[label=(\alph*)]
-  \item \emph{Inclusion of strong predictors, with no lower bound on the other effects.} Let
-    \[
-      J_n:=\Big\{j\in\Sz:\ \varphi\,b_j\ge C_\beta\sqrt{\log(p\sqrt n)/n}\Big\},
-    \]
-    a deterministic set. Then $\Pi(S\supseteq J_n\mid\Dn)=1-\OP(r_n)$. Hence $\max_{j\in J_n}(1-\PIP_j)=\OP(r_n)$
-    (vacuous if $J_n=\emptyset$).
-  \item \emph{Exact selection.} If also Assumption~A7$'$(b) holds with this $C_\beta$ (from its index
-    $n_\beta$ on), so that $J_n=\Sz$ for $n\ge n_\beta$, then
-    \[
-      1-\Pin{\Sz}=\OP(r_n),\qquad
-      \max_{1\le j\le p}\big\lvert\PIP_j-\ind{j\in\Sz}\big\rvert\le1-\Pin{\Sz},
-    \]
-    and $\P^*(\HPM=\MPM=\Sz)\to1$.
-\end{enumerate}
-\end{proposition}
-
-\begin{remark}[Thresholds and the meaning of $\OP$]\label{rem:th-thresholds}
-The inequality $C_\beta>C_{\rm sel}$ is strict. Let $C_q:=2\{s(A+2)+4\}/\log2$, let $n_{C_q+1}$ be the threshold of
-Assumptions~A4--A5 at the window $c=C_q+1$, and let $n_\beta$ be the index from which
-Assumption~A7$'$(b) holds with the given $C_\beta$; like $n_c$, it is a property of the sequence of laws. The statement
-$\OP(r_n)$ in Proposition~\ref{thm:th-select}
-means: for every $\varepsilon>0$ there are $K_\varepsilon$ and $n'_\varepsilon$, depending only on $\varepsilon$ and
-$(s,A,L,c_\psi,\bar\kappa,\varphi,C_\beta)$, such that
-\begin{align*}
-  &\text{(a)}\quad \P^*\{1-\Pi(S\supseteq J_n\mid\Dn)\le K_\varepsilon r_n\}\ge1-\varepsilon
-   \quad\text{for every } n\ge\max\{n_{C_q+1},\,n'_\varepsilon\},\\
-  &\text{(b)}\quad \P^*\{1-\Pin{\Sz}\le K_\varepsilon r_n\}\ge1-\varepsilon
-   \quad\text{for every } n\ge\max\{n_{C_q+1},\,n_\beta,\,n'_\varepsilon\}.
-\end{align*}
-In~(a), $n_\beta$ does not enter: $J_n$ is defined at each $n$ and may be empty. At an $n<n_\beta$ with a true effect
-below the threshold, (b) claims nothing, and (a) still applies to $J_n\subsetneq\Sz$. The limit
-$\P^*(\HPM=\MPM=\Sz)\to1$ is along $n\ge n_\beta$. The empty true model, $\sz=0$, is not covered.
-\end{remark}
-
-The rate in~(b) is close to the best possible for this posterior. When $1\le\sz<p$ and $\sz+1\le K$, every data set in
-the proof domain has $1-\Pin{\Sz}\ge1/(1+\sqrt{n+1})$ (Proposition~\ref{prop:B-lb}), so the rate $r_n$ cannot be improved by more than a factor
-$\sqrt{\log n}$. (For $\sz=p$ or $\sz=K$ there is no superset of $\Sz$ in the model space and this bound does not
-apply.) The proof is in Section~\ref{sec:B-proof-S}.
-
-\begin{proposition}[Fixed effects]\label{cor:th-fixed}
-Assume A1--A6 with $1\le\sz\le s$, and Assumption~A7$'$(a). If $\bbmin\ge\underline b$
-for a fixed $\underline b>0$, the conclusions of Proposition~\ref{thm:th-select}(b) hold.
-\end{proposition}
-
-The proposition follows from Proposition~\ref{thm:th-select}(b) with $C_\beta:=C_{\rm sel}+1$:
-since $\log(p\sqrt n)\le(A+\tfrac12)\log n$, Assumption~A7$'$(b) then holds at every $n\ge3$ with
-$C_\beta\sqrt{(A+\tfrac12)\log n/n}\le\varphi\,\underline b$, so here $n_\beta$ is bounded by a threshold that depends
-only on $(\underline b,\varphi,A,s)$.

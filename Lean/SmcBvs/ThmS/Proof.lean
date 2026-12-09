@@ -47,7 +47,7 @@ lemma exists_rate_index {CE ε : ℝ} (hCE : 0 < CE) (hε : 0 < ε) :
 end PD
 end TS
 
-/-- **Theorem 2 (`thm:th-select`, selection consistency).** `THM2.md` §1.2, signed 2026-12-06. Fixed constants
+/-- **Theorem 2 (`thm:select`, selection consistency).** `THM2.md` §1.2, signed 2026-12-06. Fixed constants
 `s, A ≥ 1, L ≥ 1, c_ψ > 0, κ̄ > 0, φ ∈ (0,1]` and `C_β > C_sel(s,A)`.
 
 1. **(a), `O_P` form, and (b), `O_P` form** ("Meaning of `O_P`"): for every `ε > 0` there are `K_ε`, `n'_ε` (chosen
