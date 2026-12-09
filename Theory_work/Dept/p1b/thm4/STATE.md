@@ -34,3 +34,14 @@ Commit rule: zero-Lean changes land after the manager's OK. Lean-impacting chang
 ## Hard clocks
 - Astra stops about 06:34 CT 2026-12-10. Commit and push ALL Astra work in 06:10–06:25 CT.
 - After that, gating reviews go to a non-author Fable CP.
+
+## Amendment (Theory manager, HQ owner order, 2026-12-09 ~17:3x CT)
+- **Commit A** = zero-Lean, step-stable and label-stable. Gate: non-author PASS, lock check and a clean build; then send the SHA to the Theory manager, and HQ merges.
+- **Commit B** = any change to a step, an intermediate lemma statement, an event, a constant or the route. It is held until the Thm 4 Lean freeze and goes in a separate commit with a Lean memo.
+- The PLAN headline is wanted ASAP.
+- Tool added: `tools/stepstable.py`, run inside `lockcheck.sh`; `STEPSTABLE=0` turns it off for commit B. Rules:
+  - every base A6 label is kept;
+  - the theorem-like environments keep their order, labels and bodies byte-identical, so Lemma A.k numbers and item letters are stable;
+  - labelled displays are identical;
+  - the names in `tools/lean_cited.txt` are kept. This is a conservative grep-derived list, to be replaced by the Lean Dept's list.
+- The checker was tested: it catches a lemma edit and a removed label.

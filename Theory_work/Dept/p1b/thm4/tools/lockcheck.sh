@@ -14,4 +14,5 @@ if [ -f "$spans" ]; then
     grep -qF -- "$s" "$a6" || { echo "FAIL: locked span missing: $s"; fail=1; }; done < "$spans"
   echo "locked A6 spans checked: $n"
 fi
+[ "${STEPSTABLE:-1}" = 1 ] && { python Theory_work/Dept/p1b/thm4/tools/stepstable.py "$base" || fail=1; }   # commit A only (zero-Lean); skip with STEPSTABLE=0 for commit B
 [ $fail = 0 ] && echo "LOCKCHECK PASS (base $base)" || { echo "LOCKCHECK FAIL"; exit 1; }
