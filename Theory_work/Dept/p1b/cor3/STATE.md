@@ -28,9 +28,12 @@ Branch `theory/p1b-cor3` from main 8701b940. Charter: `Theory_work/Dept/p1b/BRIE
 ## Staff
 | seat | provider / model | task id |
 |---|---|---|
+| Lead (Fable, planner) | claude-personal claude-fable-5-2 high | node:delegated-task:command%3Amcp%3Adc1d2547-e3db-4e71-bed3-b6951fba36c8%3Adelegate-task%3A98d01380-83b8-4924-ad87-3f886ae5df0a |
+| Astra scout | codex gpt-6.2-astra high | node:delegated-task:command%3Amcp%3Adc1d2547-e3db-4e71-bed3-b6951fba36c8%3Adelegate-task%3Ae4f5b725-b152-4a95-8ac2-4541233ffcb5 |
 
 ## Log
-- 2026-12-09: branch created from origin/main 8701b940; tools written and tested.
+- 2026-12-09: branch created from origin/main 8701b940; tools written and tested; pushed 5431a44b.
+- Wave 1 (planning): Fable lead -> `plan/FABLE_PLAN.md`; Astra independent scout -> `plan/ASTRA_SCOUT.md`. Baseline build running.
 
 ## Step status
 1. PLAN: in progress
