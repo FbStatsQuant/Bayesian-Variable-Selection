@@ -261,3 +261,22 @@ Part I and the correspondence table; the second Fable checks Part II and the rem
   third Fable re-checks s1 and checks the correspondence record for Part I; controller final pass; Sonnet reruns
   `LEDGER_AFTER.md`. Then: fill @@LEDGER@@ and @@REVIEWS@@ in `cpb_front.md`, run `mk_cpb.py` → `COR2G_SHORT.md`,
   send CP-B to the manager (and tell the Lean Dept the units are final).
+
+## CP-B READY (2026-12-08, 23:58 CST)
+- Final text of the units: commit 54df4e4e (+ one re-wrapped line in `c2g_rem.tex` at 8031b8b7, no content change).
+- Signed by both non-author Fables at 54df4e4e: third Fable (Claude Work) for Part I (`CHECK_F3_part1.md`), second
+  Fable for Part II and the remark unit (`CHECK_F2_part2.md`): same proof, correct, nothing blocking. Astra
+  (`REVIEW_ASTRA.md`): correct, same proof; its five must-fix items and four improvements all applied. Controller
+  final board (`CONTROL.md`): all checks pass. Correspondence record for Part I checked by the third Fable; its
+  corrections C1-C6 applied to `cpb_front.md` §3/§4 and as addenda to the notes.
+- Ledger (`LEDGER_AFTER.md`): §A.5 30.8 → 22.8 page-equivalents (−25.8%); corollary proper 24.0 → 19.0 (−20.6%);
+  remark unit 6.8 → 3.8; words −31%; 27 TODO markers → 0. Full paper on the same base: 231 → 223 pages; the proof
+  is pp 135-157 (was pp 135-165).
+- INTEGRATION COMMIT: `dept/theory-a1-short` @ beae3dc1 (ff on a3d846e9): new `A4_cor2g_part1.tex`,
+  `A4_cor2g_part2.tex` (built by `integrate.py` from the units), `DLMF` in `refs.bib`, pointer at
+  `B_assumptions.tex` l.508. Clean three-pass build: 0 undefined references/citations, 0 multiply defined labels.
+- CP-B document: `COR2G_SHORT.md` (assembled by `mk_cpb.py` from `cpb_front.md`, the statement, the notes).
+- Next: send CP-B to the manager; ping the Lean Dept with the final commits; then wait for HQ's signature. If the
+  shared branch moves before the merge to main, nothing is needed from us unless a label we cite changes.
+- Scratch worktrees used for the integration (outside the repo, can be removed): `<scratchpad>/a1short`,
+  `<scratchpad>/a1base`.

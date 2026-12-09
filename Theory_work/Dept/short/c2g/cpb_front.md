@@ -44,10 +44,15 @@ the two local builds under the same wrapper.
 
 - Builds: frozen proof alone 31 pages; the seven units alone 23 pages; 0 tex errors, 0 undefined `A4:`
   references, 0 multiply defined labels.
-- In the full paper (integration tested on `dept/theory-a1-short` @ a3d846e9 with the new files, three passes,
-  0 undefined references or citations): the proof of Corollary 2G runs from p. 135 to the top of p. 157, about
-  22 pages (Part I pp 135-149, Part II pp 149-154, remark unit pp 154-157); in the old `main.pdf` it runs from
-  p. 147 to the top of p. 177, about 30 pages.
+- **In the full paper, on the same base** (`dept/theory-a1-short` @ a3d846e9, clean three-pass build before and
+  after): the paper goes from 231 to 223 pages, and the proof of Corollary 2G from pp 135-165 (30 pages) to
+  pp 135-157 (22 pages: Part I pp 135-149, Part II pp 149-154, remark unit pp 154-157). 0 undefined references
+  or citations, 0 multiply defined labels, 0 tex errors.
+- **Integration commit: `dept/theory-a1-short` @ beae3dc1** (fast-forward on a3d846e9; the manager's rule that
+  every edit under `Manuscript/jrssb_draft/` goes on that branch). It replaces the contents of
+  `appendix/A4_cor2g_part1.tex` and `A4_cor2g_part2.tex` by the units (built by `integrate.py`), adds the `DLMF`
+  entry to `refs.bib`, and points `appendix/B_assumptions.tex` l.508 to the proof's heading. The original stays at
+  tag `proof-cor2g-original`.
 - Per unit (characters, new/old): §0 0.76; §1 0.81; §2 0.91 (printed 4.4 pages against 5.0); §3 0.78; transfer
   and Steps 1-5 0.73; the three families 0.89; remark unit 0.55.
 
@@ -173,7 +178,7 @@ Per-unit detail: Appendix B, part (3) of each unit's notes. Label table (every o
 | Where | Now | Should become |
 |---|---|---|
 | `appendix/B_assumptions.tex` 508 | "see Proposition `\ref{A4:propCounter}`" | "the proof is in Appendix `\ref{A4:propCounter}`" (the label is now on the proof's heading) |
-| `refs.bib` | no `DLMF` entry | add the entry drafted in `CITATIONS.md` (the units cite `\citet[eq.~5.6.1]{DLMF}`) |
+| `refs.bib` | no `DLMF` entry | add the entry drafted in `CITATIONS.md` (the units cite `\citet[eq.~5.6.1]{DLMF}`). DONE in beae3dc1 |
 | `appendix/B2_result_remarks.tex` 159, `B_assumptions.tex` 557 | "independent sign-valued candidates" | "independent uniform signs" (the proof, old and new, is for uniform signs; found by Astra) |
 | `appendix/A1_thm1.tex` 454, `A3_thm3.tex` 894 | "Appendix A.5" for Corollary 3 material | stale: A.5 is this proof |
 | new `c2g_s0.tex`, §0.2, one sentence | names §A.1's $\mathsf M_S$, $P_{X_S}$, $\mathrm{SS}_S$ | reword to T1's final symbols after its notation pass |
