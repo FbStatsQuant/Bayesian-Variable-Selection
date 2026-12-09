@@ -1,0 +1,82 @@
+% A0r_frame.tex -- fixed designs with unit Gaussian noise: the frame shared by the fixed-design cores
+% (Phase 1B, commit 2a, R0): setting and contrasts, joint posterior, comparisons, noise event, evidence lower
+% bound and testing inequality. Labels A0r:*. Used by Part C of the proof of Theorem 2 (A2_thm2.tex).
+\subsubsection{Fixed designs with unit Gaussian noise}\label{A0r:sec}
+Fix $n\ge3$, $A\ge1$, $2\le p\le n^A$ and $(X,\theta^*)$ with $CX=X$, $\norm{X_j}^2=N=n-1$.
+Write $\Sz=\supp\theta^*$, $\sz=|\Sz|\le K$, $\mu=X\theta^*$ and $\yr=\alpha^*\one+\mu+e$, with
+$e\sim\P_e=\Normal_n(0,I_n)$. In orthonormal contrasts (subscript $c$), $e_c\sim\Normal_N(0,I_N)$,
+$y_c=\mu_c+e_c$ has density $\mathsf f$, and $X_{c,S}$ has Gram matrix $G_S$ and column projection
+$P_S$ ($P_\emptyset=0$). Use Section~\ref{sec:B-posttools} with all $p$ columns retained.
+Write $\mathsf M_S=nX_{c,S}H_S^{-1}X_{c,S}^\top$ and $Q^c_S=y_c^\top(I_N-\mathsf M_S)y_c$.
+Put $b=b_0\norm{y_c}^2/N$. For $y_c\ne0$ (almost surely), $Q^c_S=s_y^2Q_S$ and
+$\ell(S)=w(|S|)D_S^{-1/2}(2b+Q^c_S)^{-\nu}$ for every $S\subseteq\set p$.
+The energy condition (E; $\mathsf B$) is $\norm\mu^2\le n\mathsf B$ for $\mathsf B\ge0$. The floor (F; $g_0,q$) assumes
+$\sz\le\min(q,K)$ and $\lmin(G_T)\ge g_0>0$ for $1\le |T|\le\min(q,p)$, with integer $q\ge1$. Put $c_D=g_0/(1+g_0)$.
+
+\begin{lemma}[Joint posterior]\label{A0r:joint}
+Under $K_{c,S}$, $v\sim\IG(h_0,c)$ with $h_0=a_0+\tfrac12$, and $\theta\mid v\sim\Normal(0,nv(G_S+I)^{-1})$.
+For $c>0$, $S\subseteq\set p$, mixing $Q_{S,\theta,v}=\Normal_N(X_{c,S}\theta,vI_N)$ over $K_{c,S}$ gives the density
+$\mathsf m_c(S;x)$ of Lemma~\ref{A0t:mix} at every $x$. Writing $\mathsf q=\mathsf q_{S,\theta,v}$ for the density of $Q_{S,\theta,v}$,
+the response-scale posterior at $y_c\ne0$ is $w(|S|)\mathsf q(y_c)K_{b,S}(d\theta,dv)$ on $S\in\Om$, divided by
+$\sum_{T\in\Om}w(|T|)\mathsf m_b(T;y_c)$. Thus $\Pi(S)=\ell(S)/\sum_{\Om}\ell\le\ell(S)/\ell(\Sz)$ on $\Om$.
+\end{lemma}
+\begin{proof}
+Lemmas~\ref{A2:slab} and~\ref{A0t:mix} integrate out $\theta$ and $v$ in order. In the working likelihood
+of Lemma~\ref{A0t:condlaw}(a) the zero coordinate along $\one$ contributes $(2\pi\tau^2)^{-1/2}$, raising the
+prior shape to $h_0$. Rescaling $(\vartheta,\tau^2)$ to $(s_y\vartheta,s_y^2\tau^2)$ gives $K_{b,S}$ and
+the contrast likelihood $s_y^N\mathsf q(y_c)$, whose common factor cancels.
+\end{proof}
+\begin{lemma}[Comparisons]\label{A0r:comp}
+(a) For $y_c\ne0$ and $D=S\cup\Sz$, $\ell(S)/\ell(D)\le(2p\sqrt{n+1})^j$ with $j=|D\setminus S|\le\sz$.
+\par(b) $Q^c_S\ge\norm{(I-P_S)y_c}^2$ for every $S$. For $D\supseteq\Sz$, $(I-P_D)y_c=(I-P_D)e_c$, so $Q^c_D\ge\norm{e_c}^2-\norm{P_De_c}^2$.
+\par(c) Under (F), such $D$ with $1\le|D|\le q$ have $Q^c_D\le\norm{(I-P_D)e_c}^2+\mathsf h$,
+where $\mathsf h=\mathsf r\norm{y_c}^2$, $\mathsf r=(1+1/g_0)/(n+1)$. If $D=\Sz=\emptyset$,
+$Q^c_D=\norm{y_c}^2=\norm{e_c}^2$ and $D_\emptyset=1$.
+\par(d) Under (E), (F), $\norm{\theta^*}^2\le n\mathsf B/g_0$ and $Q^c_{\Sz}\le\norm{e_c}^2+\rho$, where
+$\rho=(\norm\mu^2+\norm{\theta^*}^2)/n\le\bar\rho=\mathsf B(1+1/g_0)$.
+\par(e) Under (F), for disjoint $S,J$ with $|S\cup J|\le q$, $D_{S\cup J}/D_S\ge[c_D(n+1)]^{|J|}$
+and $P_{S\cup J}-P_S$ is an orthogonal projection of rank $|J|$.
+\end{lemma}
+\begin{proof}
+For (a) use the weight ratio of Lemma~\ref{A2:weights}(a), $Q^c_D\le Q^c_S$ and $D_D/D_S\le(n+1)^j$ (Lemma~\ref{A2:smoother}(d,e)).
+Lemma~\ref{A0t:ridgefit} gives (b,c) since $P_D\mu_c=\mu_c$.
+For (d), $\norm\mu^2\ge g_0\norm{\theta^*}^2$ by (F) (both vanish if $\Sz=\emptyset$), and evaluating
+Lemma~\ref{A2:slab}'s minimum at $\theta^*_{\Sz}$ gives the fit bound. For (e) use Lemma~\ref{A2:smoother}(e)
+and full column rank on $S\cup J$.
+\end{proof}
+\begin{lemma}[Noise event]\label{A0r:noise}
+For $x>0$ and integer $\bar d\ge0$, let $\mathcal H_x(\bar d)$ require (N1) $|\norm{e_c}^2-N|\le2\sqrt{Nx}+2x$
+and (N2) $\norm{P_Te_c}^2\le(3A+5)|T|\log n+3x$ for $1\le|T|\le\min(\bar d,p)$. Then $\P_e(\mathcal H_x(\bar d)^c)\le3e^{-x}$.
+Under (E), if $\sz\le\bar d$ and $2\sqrt{x/N}+[(3A+5)\sz\log n+5x]/N\le\tfrac12$, this event gives
+$N/2\le\norm{y_c}^2\le3(\mathsf B+1)N$, hence $b_-=b_0/2\le b\le b_+=3b_0(\mathsf B+1)$
+and $\mathsf h\le\bar{\mathsf h}=3(\mathsf B+1)(1+1/g_0)$.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{A2:chisq}(a) bounds the failure probability of (N1) by $2e^{-x}$. At size $k$, use rank $\le k$ and level
+$z=x+k(1+\log p)$, so $2k+3z\le(3A+5)k\log n+3x$. The union bound adds at most $\sum_{k\ge1}p^ke^{-z}=e^{-x}\sum_{k\ge1}e^{-k}$.
+For the scale use $\norm{e_c}^2-\norm{P_{\Sz}e_c}^2\le\norm{y_c}^2\le2n\mathsf B+2\norm{e_c}^2$ and $2n\le3N$.
+\end{proof}
+\begin{lemma}[Evidence and testing]\label{A0r:test}
+Assume (E), (F) and $0<b_-\le b_+$. Put $\kappa=(b_+/b_-)^{h_0}$, $c_{\rm den}=b_+^{h_0}e^{-b_+-\bar\rho/2-1/2}/\Gamma(h_0)$
+and $\mathsf D_n=\kappa^2\sqrt n(n+1)^{\sz/2}/[c_{\rm den}w(\sz)]$.
+\par(a) For every $x\in\R^N$, $\mathsf m_{b_+}(\Sz;x)\ge c_{\rm den}D_{\Sz}^{-1/2}\nu^{-1/2}\mathsf f(x)$.
+\par(b) For Borel $\mathcal G\subseteq\{x:b_-\le b_0\norm x^2/N\le b_+\}$ and a data-independent Borel draw set $\mathcal U$,
+\[
+\E_e[\mathbf1_{\mathcal G}(y_c)\Pi(\mathcal U)]\le\mathsf D_n\sum_{S\in\Om}w(|S|)
+  \int\mathbf1_{\mathcal U}(S,\theta,v)Q_{S,\theta,v}(\mathcal G)\,K_{b_-,S}(d\theta,dv).
+\]
+(c) For a model set $\mathcal E\subseteq\Om$ the bound is $\mathsf D_n\sum_{S\in\mathcal E}w(|S|)$.
+In all cases $\mathsf D_n\le2\kappa^2\sqrt n(2p)^{\sz}(n+1)^{\sz/2}/c_{\rm den}$.
+\end{lemma}
+\begin{proof}
+Put $z=b_++(\norm{x-\mu_c}^2+\rho)/2$. The minimum bound in Lemma~\ref{A0r:comp}(d) holds at every $x$, including zero. Thus Lemma~\ref{A0t:mix} gives
+$\mathsf m_{b_+}(\Sz;x)/\mathsf f(x)\ge D_{\Sz}^{-1/2}b_+^{h_0}e^{-b_+-\rho/2}\Gamma(\nu)e^zz^{-\nu}/\Gamma(h_0)$.
+For $g(u)=\nu\log u-u$, $g(z)\le g(\nu)$ and $g''(u)\ge-1/\nu$ for $u\ge\nu$. Thus
+$\nu\Gamma(\nu)\ge\int_\nu^{\nu+\sqrt\nu}e^{g(u)}du\ge\sqrt\nu\,e^{g(\nu)-1/2}$, giving (a).
+\par On $\mathcal G$ the inverse-gamma density ratios give $\kappa^{-1}K_{b_+,S}\le K_{b,S}\le\kappa K_{b_-,S}$.
+The $\Sz$ term in the denominator of Lemma~\ref{A0r:joint} is at least $\kappa\mathsf f(y_c)/\mathsf D_n$
+by (a), $D_{\Sz}\le(n+1)^{\sz}$ (Lemma~\ref{A2:smoother}(e)) and $\nu\le n$. Use $K_{b,S}\le\kappa K_{b_-,S}$ in the numerator.
+Integrate against $\mathsf f$ and use Tonelli to get $\int_{\mathcal G}\mathsf q(x)\,dx=Q_{S,\theta,v}(\mathcal G)$ in (b).
+For (c) bound this probability by one.
+Lemma~\ref{A0t:weights}(b) bounds $1/w(\sz)$.
+\end{proof}

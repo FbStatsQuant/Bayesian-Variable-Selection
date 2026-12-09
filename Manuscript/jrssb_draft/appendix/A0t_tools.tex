@@ -212,11 +212,6 @@ Let $p\ge2$. For $0\le k\le p-1$, $w(k+1)/w(k)=(k+1)/(2p-1-k)$. Hence:
 \item[(a)] $w(k)/w(k')\le(2p)^{k'-k}$ for $0\le k<k'\le p$.
 \item[(b)] With $q_k:=\binom pkw(k)$: $q_{k+1}/q_k=\frac{p-k}{2p-1-k}\le\frac12$ for $1\le k\le p-1$.
 \item[(c)] For $s_0\ge0$, $j\ge1$, $s_0+j\le p$: $\binom{p-s_0}j\frac{w(s_0+j)}{w(s_0)}\le2\binom{s_0+j}j2^{-j}\le2(j+1)^{s_0}2^{-j}$.
-\item[(d)] Let $1\le s_0\le K=\min(p,\lfloor n/2\rfloor)$, $R_m:=\sum_{k=m+1}^Kq_k/w(s_0)$ (empty sum $=0$) and
-$m^\sharp_n:=\min\{m\ge s_0:\ R_m\le n^{-(s_0+2)/2}\}$. Then
-\[s_0\le m^\sharp_n\le\min\Big\{K,\ s_0+\Big\lceil\frac{\log\binom p{s_0}+\frac{s_0+2}2\log n}{\log2}\Big\rceil\Big\}.\]
-$m^\sharp_n$ is a function of $(n,p,s_0)$ only. If moreover $p\le n^A$ with $A\ge1$, then
-$m^\sharp_n+s_0\le C_m\log n$, where $C_m:=2s_0+1+\frac{s_0A+(s_0+2)/2}{\log2}$.
 \end{itemize}
 
 \end{lemma}
@@ -226,12 +221,7 @@ $w(k)=\frac12k!(2p-1-k)!/(2p-1)!$ gives the ratio. (a) $w(k)/w(k+1)=(2p-1-k)/(k+
 $\binom p{k+1}/\binom pk=(p-k)/(k+1)$; $2(p-k)\le2p-1-k$ iff $k\ge1$. (c) Both factors are products over $i=0,\dots,j-1$:
 $\binom{p-s_0}j\frac{w(s_0+j)}{w(s_0)}=\prod_i\frac{p-s_0-i}{i+1}\cdot\frac{s_0+i+1}{2p-s_0-i-1}=\binom{s_0+j}j\prod_i\frac{p-s_0-i}{2p-s_0-i-1}$.
 Each factor of the last product is $\le\frac12$ when $s_0+i\ge1$; the only other case is $s_0=i=0$, where it is
-$p/(2p-1)\le1$. And $\binom{s_0+j}j=\prod_{i=1}^{s_0}\frac{j+i}i\le(j+1)^{s_0}$. (d) $R_K=0$, so $m^\sharp_n\le K$. For
-$m\ge s_0$, (b) and $q_{s_0}/w(s_0)=\binom p{s_0}$ give $q_k/w(s_0)\le\binom p{s_0}2^{-(k-s_0)}$ for $k>s_0$, so
-$R_m\le\binom p{s_0}2^{-(m-s_0)}$. Let
-$\tilde m:=s_0+\big\lceil\big(\log\binom p{s_0}+\frac{s_0+2}2\log n\big)/\log2\big\rceil$ (not clipped at $K$). If $\tilde m\le K$, then
-$2^{-(\tilde m-s_0)}\le\binom p{s_0}^{-1}n^{-(s_0+2)/2}$, so $R_{\tilde m}\le n^{-(s_0+2)/2}$; if $\tilde m>K$, use $R_K=0$. Last claim:
-$\lceil u\rceil\le u+1$, $\log\binom p{s_0}\le s_0A\log n$ and $1\le\log n$ give $m^\sharp_n+s_0\le2s_0+1+(C_m-2s_0-1)\log n\le C_m\log n$.
+$p/(2p-1)\le1$. And $\binom{s_0+j}j=\prod_{i=1}^{s_0}\frac{j+i}i\le(j+1)^{s_0}$.
 
 \end{proof}
 
