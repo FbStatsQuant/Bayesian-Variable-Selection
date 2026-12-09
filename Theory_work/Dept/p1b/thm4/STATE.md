@@ -102,3 +102,4 @@ Commit rule: zero-Lean changes land after the manager's OK. Lean-impacting chang
   | U6 | 459–582 | Opus CP | node:delegated-task:command%3Amcp%3A3029615c-2494-4654-b21b-114ae8ac6895%3Adelegate-task%3A56248c14-f280-4839-b536-08f0fae21268 |
   | U9-F1 | 765–862 | Opus CP | node:delegated-task:command%3Amcp%3A3029615c-2494-4654-b21b-114ae8ac6895%3Adelegate-task%3Af329bd18-39e3-411e-8404-879e0e91e9ad |
 - Wave 2, pending: U2, U4, U5 and U11 on Sonnet; U7, U8 and U10 on Opus.
+- Citation verifier DONE: Lévy = Durrett 2019 Theorem 3.10.5 (p.200, VERIFIED); Hoeffding = Hoeffding 1963 eq. (4.16) p.22 (VERIFIED-WITH-NOTE: it is a step in the proof of Thm 2, from Lemma 1, eq. (4.2)).
