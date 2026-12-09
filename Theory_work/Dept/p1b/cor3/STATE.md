@@ -42,8 +42,9 @@ Branch `theory/p1b-cor3` from main 8701b940. Charter: `Theory_work/Dept/p1b/BRIE
 - Theory manager order: work runs around the clock; relaunch children at once on usage limits and report.
 
 ## Step status
-1. PLAN: in progress
-2. Commit A: —
+1. PLAN: sent to the Theory manager @ b3c3ea224 (`PLAN.md`); awaiting OK on plan, X1–X3, O5. F1 (K14) asked of the Cor 3 Lean lead, cc the manager.
+   Headline: 14.0 → ≈12.2 pp; A −1.3 to −1.6 pp (−1.7 to −2.0 with X1–X3); B −0.25 pp held.
+2. Commit A: drafting under the current checker (not committed): card A4 Sonnet running; then A3 Opus, A2 Opus, A1 Sonnet, A5 Haiku.
 3. Non-author review: —
 4. Commit B hand-off memo (after Lean freeze): —
 5. Delivery: —
