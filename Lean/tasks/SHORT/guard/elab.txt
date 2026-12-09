@@ -1,0 +1,985 @@
+# SMC Lean statement closure of the six mains: 110 SmcBvs.* constants
+
+### SmcBvs.BetaMinAt [def]
+module: SmcBvs.ThmS.Statement
+type-hash: 2518596787
+type: SmcBvs.TruthSeq → ℝ → ℝ → ℕ → Prop
+value-hash: 3509550664
+value-uses: [SmcBvs.TruthSeq, SmcBvs.TruthSeq.S0, SmcBvs.TruthSeq.beff, SmcBvs.TruthSeq.p, SmcBvs.tNp]
+
+### SmcBvs.BoundedSNR [inductive]
+module: SmcBvs.Assumptions.Basic
+type-hash: 4246708872
+type: SmcBvs.TruthSeq → ℝ → Prop
+
+### SmcBvs.BoundedSNR.mk [ctor]
+module: SmcBvs.Assumptions.Basic
+type-hash: 4278181429
+type: ∀ {tr : SmcBvs.TruthSeq} {κbar : ℝ},
+  (∀ (n : ℕ), ProbabilityTheory.evariance (tr.signal n) (tr.Px n) ≤ ENNReal.ofReal (κbar * tr.σ n ^ 2)) →
+    SmcBvs.BoundedSNR tr κbar
+
+### SmcBvs.Cq [def]
+module: SmcBvs.Design.B2
+type-hash: 869665623
+type: ℕ → ℝ → ℝ
+value-hash: 2441445023
+value-uses: [SmcBvs.Cq._proof_1, SmcBvs.Cq._proof_2]
+
+### SmcBvs.Cq._proof_1 [theorem]
+module: SmcBvs.Design.B2
+type-hash: 2547959801
+type: (auxiliary: hash only)
+
+### SmcBvs.Cq._proof_2 [theorem]
+module: SmcBvs.Design.B2
+type-hash: 2205062316
+type: (auxiliary: hash only)
+
+### SmcBvs.Csel [def]
+module: SmcBvs.ThmS.Statement
+type-hash: 869665623
+type: ℕ → ℝ → ℝ
+value-hash: 473752190
+value-uses: [SmcBvs.c0sel, SmcBvs.c0sel._proof_1]
+
+### SmcBvs.Cstar [def]
+module: SmcBvs.ThmS.Statement
+type-hash: 869665623
+type: ℕ → ℝ → ℝ
+value-hash: 3325859765
+value-uses: [SmcBvs.Cstar._proof_1, SmcBvs.j0sel, SmcBvs.j0sel._proof_1]
+
+### SmcBvs.Cstar._proof_1 [theorem]
+module: SmcBvs.ThmS.Statement
+type-hash: 1885022586
+type: (auxiliary: hash only)
+
+### SmcBvs.Data [def]
+module: SmcBvs.Model.Data
+type-hash: 2179427294
+type: ℕ → ℕ → Type
+value-hash: 3248884725
+value-uses: []
+
+### SmcBvs.Dimension [inductive]
+module: SmcBvs.Assumptions.Basic
+type-hash: 4246708872
+type: SmcBvs.TruthSeq → ℝ → Prop
+
+### SmcBvs.Dimension.mk [ctor]
+module: SmcBvs.Assumptions.Basic
+type-hash: 2938128354
+type: ∀ {tr : SmcBvs.TruthSeq} {A : ℝ}, (∀ (n : ℕ), 2 ≤ n → 2 ≤ tr.p n ∧ ↑(tr.p n) ≤ ↑n ^ A) → SmcBvs.Dimension tr A
+
+### SmcBvs.DrawEvent [def]
+module: SmcBvs.Posterior.Basic
+type-hash: 3972626760
+type: ℕ → Type
+value-hash: 304433983
+value-uses: []
+
+### SmcBvs.Exceptional [def]
+module: SmcBvs.Model.Data
+type-hash: 4068602578
+type: {n p : ℕ} → SmcBvs.Data n p → Prop
+value-hash: 2734520984
+value-uses: [SmcBvs.Data, SmcBvs.IsConstVec, SmcBvs.pret, SmcBvs.yraw]
+
+### SmcBvs.GaussianLinearModel [inductive]
+module: SmcBvs.Assumptions.Basic
+type-hash: 2737102353
+type: (tr : SmcBvs.TruthSeq) → ((n : ℕ) → MeasureTheory.Measure (SmcBvs.Data n (tr.p n))) → Prop
+
+### SmcBvs.GaussianLinearModel.mk [ctor]
+module: SmcBvs.Assumptions.Basic
+type-hash: 1193972709
+type: ∀ {tr : SmcBvs.TruthSeq} {P : (n : ℕ) → MeasureTheory.Measure (SmcBvs.Data n (tr.p n))},
+  (∀ (n : ℕ), 0 < tr.σ n) → (∀ (n : ℕ), P n = tr.iidLaw n) → SmcBvs.GaussianLinearModel tr P
+
+### SmcBvs.IsConstVec [def]
+module: SmcBvs.Model.Data
+type-hash: 4224485804
+type: {n : ℕ} → (Fin n → ℝ) → Prop
+value-hash: 2454178235
+value-uses: []
+
+### SmcBvs.IsHPM [def]
+module: SmcBvs.ThmS.Statement
+type-hash: 1364955009
+type: {n p : ℕ} → SmcBvs.Data n p → Finset (Fin p) → Prop
+value-hash: 1971740911
+value-uses: [SmcBvs.Data, SmcBvs.postModel]
+
+### SmcBvs.Jsel [def]
+module: SmcBvs.ThmS.Statement
+type-hash: 3436514546
+type: (tr : SmcBvs.TruthSeq) → ℝ → ℝ → (n : ℕ) → Finset (Fin (tr.p n))
+value-hash: 2968606936
+value-uses: [SmcBvs.TruthSeq, SmcBvs.TruthSeq.S0, SmcBvs.TruthSeq.beff, SmcBvs.TruthSeq.p, SmcBvs.tNp]
+
+### SmcBvs.NoNearCollinearity [inductive]
+module: SmcBvs.Assumptions.Basic
+type-hash: 4246708872
+type: SmcBvs.TruthSeq → ℝ → Prop
+
+### SmcBvs.NoNearCollinearity.mk [ctor]
+module: SmcBvs.Assumptions.Basic
+type-hash: 4192693659
+type: ∀ {tr : SmcBvs.TruthSeq} {cψ : ℝ},
+  (∀ (c : ℝ),
+      0 < c →
+        ∃ (nc : ℕ),
+          ∀ (n : ℕ),
+            nc ≤ n →
+              ∀ (T : Finset (Fin (tr.p n))),
+                T.Nonempty → ↑T.card ≤ c * Real.log ↑n → cψ ≤ ↑n * SmcBvs.lambdaMin (SmcBvs.corrMat tr n T)) →
+    SmcBvs.NoNearCollinearity tr cψ
+
+### SmcBvs.NoNearCollinearityAt [def]
+module: SmcBvs.ThmD.Companion
+type-hash: 2518596787
+type: SmcBvs.TruthSeq → ℝ → ℝ → ℕ → Prop
+value-hash: 3526202451
+value-uses: [SmcBvs.TruthSeq, SmcBvs.TruthSeq.p, SmcBvs.corrMat, SmcBvs.lambdaMin]
+
+### SmcBvs.Omega [def]
+module: SmcBvs.Prior.ModelPrior
+type-hash: 846020808
+type: {n p : ℕ} → SmcBvs.Data n p → Finset (Finset (Fin p))
+value-hash: 3731897280
+value-uses: [SmcBvs.Data, SmcBvs.capK, SmcBvs.pret, SmcBvs.retained]
+
+### SmcBvs.OuterExpLE [def]
+module: SmcBvs.ThmS.Statement
+type-hash: 1230019414
+type: {α : Type u_1} → [inst : MeasurableSpace α] → MeasureTheory.Measure α → (α → ENNReal) → ENNReal → Prop
+value-hash: 2313390363
+value-uses: []
+
+### SmcBvs.SelAssumptions [inductive]
+module: SmcBvs.ThmS.Statement
+type-hash: 2306387892
+type: (tr : SmcBvs.TruthSeq) → ((n : ℕ) → MeasureTheory.Measure (SmcBvs.Data n (tr.p n))) → ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop
+
+### SmcBvs.SelAssumptions.mk [ctor]
+module: SmcBvs.ThmS.Statement
+type-hash: 3501553549
+type: ∀ {tr : SmcBvs.TruthSeq} {P : (n : ℕ) → MeasureTheory.Measure (SmcBvs.Data n (tr.p n))} {s : ℕ} {A L cψ κbar φ : ℝ},
+  SmcBvs.GaussianLinearModel tr P →
+    SmcBvs.Sparsity tr s →
+      (∀ (n : ℕ), 1 ≤ (tr.S0 n).card) →
+        SmcBvs.Dimension tr A →
+          SmcBvs.SubGaussian tr L →
+            SmcBvs.NoNearCollinearity tr cψ →
+              SmcBvs.BoundedSNR tr κbar → SmcBvs.SmallSetFloor tr A φ → SmcBvs.SelAssumptions tr P s A L cψ κbar φ
+
+### SmcBvs.SmallSetFloor [inductive]
+module: SmcBvs.ThmS.Statement
+type-hash: 1458984358
+type: SmcBvs.TruthSeq → ℝ → ℝ → Prop
+
+### SmcBvs.SmallSetFloor.mk [ctor]
+module: SmcBvs.ThmS.Statement
+type-hash: 3014461086
+type: ∀ {tr : SmcBvs.TruthSeq} {A φ : ℝ},
+  (∀ (n : ℕ) (J : Finset (Fin (tr.p n))),
+      Disjoint J (tr.S0 n) →
+        J.card ≤ SmcBvs.j0sel A (tr.S0 n).card → φ ^ 2 ≤ SmcBvs.lambdaMin (SmcBvs.corrMat tr n (tr.S0 n ∪ J))) →
+    SmcBvs.SmallSetFloor tr A φ
+
+### SmcBvs.Sparsity [inductive]
+module: SmcBvs.Assumptions.Basic
+type-hash: 2806062884
+type: SmcBvs.TruthSeq → ℕ → Prop
+
+### SmcBvs.Sparsity.mk [ctor]
+module: SmcBvs.Assumptions.Basic
+type-hash: 4160803651
+type: ∀ {tr : SmcBvs.TruthSeq} {s : ℕ}, (∀ (n : ℕ), (tr.S0 n).card ≤ s) → SmcBvs.Sparsity tr s
+
+### SmcBvs.SubGaussian [inductive]
+module: SmcBvs.Assumptions.Basic
+type-hash: 4246708872
+type: SmcBvs.TruthSeq → ℝ → Prop
+
+### SmcBvs.SubGaussian.mk [ctor]
+module: SmcBvs.Assumptions.Basic
+type-hash: 2553152549
+type: ∀ {tr : SmcBvs.TruthSeq} {L : ℝ},
+  (∀ (n : ℕ) (j : Fin (tr.p n)), MeasureTheory.MemLp (fun (x : Fin (tr.p n) → ℝ) => x j) 2 (tr.Px n)) →
+    (∀ (n : ℕ) (j : Fin (tr.p n)), 0 < tr.var n j) →
+      (∀ (c : ℝ),
+          0 < c →
+            ∃ (nc : ℕ),
+              ∀ (n : ℕ),
+                nc ≤ n →
+                  ∀ (t : ℝ) (w : Fin (tr.p n) → ℝ),
+                    ↑{j : Fin (tr.p n) | w j ≠ 0}.card ≤ c * Real.log ↑n →
+                      ∫⁻ (x : Fin (tr.p n) → ℝ), ENNReal.ofReal (Real.exp (t * tr.wz n w x)) ∂tr.Px n ≤
+                        ENNReal.ofReal
+                          (Real.exp (L ^ 2 * t ^ 2 * ProbabilityTheory.variance (tr.wz n w) (tr.Px n) / 2))) →
+        SmcBvs.SubGaussian tr L
+
+### SmcBvs.SubGaussianAt [def]
+module: SmcBvs.ThmD.Companion
+type-hash: 2518596787
+type: SmcBvs.TruthSeq → ℝ → ℝ → ℕ → Prop
+value-hash: 938467987
+value-uses: [SmcBvs.SubGaussianAt._proof_1, SmcBvs.TruthSeq, SmcBvs.TruthSeq.Px, SmcBvs.TruthSeq.p, SmcBvs.TruthSeq.wz]
+
+### SmcBvs.SubGaussianAt._proof_1 [theorem]
+module: SmcBvs.ThmD.Companion
+type-hash: 2547959801
+type: (auxiliary: hash only)
+
+### SmcBvs.TruthSeq [inductive]
+module: SmcBvs.Model.Truth
+type-hash: 3931117990
+type: Type
+
+### SmcBvs.TruthSeq.Px [def]
+module: SmcBvs.Model.Truth
+type-hash: 2225275028
+type: (self : SmcBvs.TruthSeq) → (n : ℕ) → MeasureTheory.Measure (Fin (self.p n) → ℝ)
+value-hash: 966968012
+value-uses: [SmcBvs.TruthSeq]
+
+### SmcBvs.TruthSeq.S0 [def]
+module: SmcBvs.Model.Truth
+type-hash: 2025547701
+type: (T : SmcBvs.TruthSeq) → (n : ℕ) → Finset (Fin (T.p n))
+value-hash: 3143127822
+value-uses: [SmcBvs.TruthSeq, SmcBvs.TruthSeq.p, SmcBvs.TruthSeq.β]
+
+### SmcBvs.TruthSeq.beff [def]
+module: SmcBvs.Model.Truth
+type-hash: 673959869
+type: (T : SmcBvs.TruthSeq) → (n : ℕ) → Fin (T.p n) → ℝ
+value-hash: 2382729494
+value-uses: [SmcBvs.TruthSeq, SmcBvs.TruthSeq.p, SmcBvs.TruthSeq.sd, SmcBvs.TruthSeq.β, SmcBvs.TruthSeq.σ]
+
+### SmcBvs.TruthSeq.corr [def]
+module: SmcBvs.Model.Truth
+type-hash: 2505037512
+type: (T : SmcBvs.TruthSeq) → (n : ℕ) → Fin (T.p n) → Fin (T.p n) → ℝ
+value-hash: 661070003
+value-uses: [SmcBvs.TruthSeq, SmcBvs.TruthSeq.Px, SmcBvs.TruthSeq.mean, SmcBvs.TruthSeq.p, SmcBvs.TruthSeq.sd]
+
+### SmcBvs.TruthSeq.iidLaw [def]
+module: SmcBvs.Model.Truth
+type-hash: 4084789133
+type: (T : SmcBvs.TruthSeq) → (n : ℕ) → MeasureTheory.Measure (SmcBvs.Data n (T.p n))
+value-hash: 128058369
+value-uses: [SmcBvs.TruthSeq, SmcBvs.TruthSeq.p, SmcBvs.TruthSeq.rowLaw]
+
+### SmcBvs.TruthSeq.mean [def]
+module: SmcBvs.Model.Truth
+type-hash: 673959869
+type: (T : SmcBvs.TruthSeq) → (n : ℕ) → Fin (T.p n) → ℝ
+value-hash: 2228710996
+value-uses: [SmcBvs.TruthSeq, SmcBvs.TruthSeq.Px, SmcBvs.TruthSeq.p]
+
+### SmcBvs.TruthSeq.mk [ctor]
+module: SmcBvs.Model.Truth
+type-hash: 2792494019
+type: (p : ℕ → ℕ) →
+  (Px : (n : ℕ) → MeasureTheory.Measure (Fin (p n) → ℝ)) →
+    (∀ (n : ℕ), MeasureTheory.IsProbabilityMeasure (Px n)) →
+      (ℕ → ℝ) → ((n : ℕ) → Fin (p n) → ℝ) → (ℕ → ℝ) → SmcBvs.TruthSeq
+
+### SmcBvs.TruthSeq.p [def]
+module: SmcBvs.Model.Truth
+type-hash: 4147703128
+type: SmcBvs.TruthSeq → ℕ → ℕ
+value-hash: 3009524693
+value-uses: [SmcBvs.TruthSeq]
+
+### SmcBvs.TruthSeq.rowLaw [def]
+module: SmcBvs.Model.Truth
+type-hash: 3904916559
+type: (T : SmcBvs.TruthSeq) → (n : ℕ) → MeasureTheory.Measure ((Fin (T.p n) → ℝ) × ℝ)
+value-hash: 810858420
+value-uses: [SmcBvs.TruthSeq, SmcBvs.TruthSeq.Px, SmcBvs.TruthSeq.p, SmcBvs.TruthSeq.trueMean, SmcBvs.TruthSeq.σ]
+
+### SmcBvs.TruthSeq.sd [def]
+module: SmcBvs.Model.Truth
+type-hash: 673959869
+type: (T : SmcBvs.TruthSeq) → (n : ℕ) → Fin (T.p n) → ℝ
+value-hash: 3443778533
+value-uses: [SmcBvs.TruthSeq, SmcBvs.TruthSeq.p, SmcBvs.TruthSeq.var]
+
+### SmcBvs.TruthSeq.signal [def]
+module: SmcBvs.Assumptions.Basic
+type-hash: 3992765070
+type: (tr : SmcBvs.TruthSeq) → (n : ℕ) → (Fin (tr.p n) → ℝ) → ℝ
+value-hash: 3307584498
+value-uses: [SmcBvs.TruthSeq, SmcBvs.TruthSeq.p, SmcBvs.TruthSeq.β]
+
+### SmcBvs.TruthSeq.trueMean [def]
+module: SmcBvs.Model.Truth
+type-hash: 3992765070
+type: (T : SmcBvs.TruthSeq) → (n : ℕ) → (Fin (T.p n) → ℝ) → ℝ
+value-hash: 1011234790
+value-uses: [SmcBvs.TruthSeq, SmcBvs.TruthSeq.p, SmcBvs.TruthSeq.α, SmcBvs.TruthSeq.β]
+
+### SmcBvs.TruthSeq.var [def]
+module: SmcBvs.Model.Truth
+type-hash: 673959869
+type: (T : SmcBvs.TruthSeq) → (n : ℕ) → Fin (T.p n) → ℝ
+value-hash: 1351650607
+value-uses: [SmcBvs.TruthSeq, SmcBvs.TruthSeq.Px, SmcBvs.TruthSeq.p]
+
+### SmcBvs.TruthSeq.wz [def]
+module: SmcBvs.Model.Truth
+type-hash: 4245343153
+type: (T : SmcBvs.TruthSeq) → (n : ℕ) → (Fin (T.p n) → ℝ) → (Fin (T.p n) → ℝ) → ℝ
+value-hash: 1391517869
+value-uses: [SmcBvs.TruthSeq, SmcBvs.TruthSeq.p, SmcBvs.TruthSeq.zeta]
+
+### SmcBvs.TruthSeq.zeta [def]
+module: SmcBvs.Model.Truth
+type-hash: 2679025109
+type: (T : SmcBvs.TruthSeq) → (n : ℕ) → Fin (T.p n) → (Fin (T.p n) → ℝ) → ℝ
+value-hash: 934373521
+value-uses: [SmcBvs.TruthSeq, SmcBvs.TruthSeq.mean, SmcBvs.TruthSeq.p, SmcBvs.TruthSeq.sd]
+
+### SmcBvs.TruthSeq.α [def]
+module: SmcBvs.Model.Truth
+type-hash: 1101085350
+type: SmcBvs.TruthSeq → ℕ → ℝ
+value-hash: 2158615677
+value-uses: [SmcBvs.TruthSeq]
+
+### SmcBvs.TruthSeq.β [def]
+module: SmcBvs.Model.Truth
+type-hash: 673959869
+type: (self : SmcBvs.TruthSeq) → (n : ℕ) → Fin (self.p n) → ℝ
+value-hash: 4129391850
+value-uses: [SmcBvs.TruthSeq]
+
+### SmcBvs.TruthSeq.σ [def]
+module: SmcBvs.Model.Truth
+type-hash: 1101085350
+type: SmcBvs.TruthSeq → ℕ → ℝ
+value-hash: 314668210
+value-uses: [SmcBvs.TruthSeq]
+
+### SmcBvs.XSθ [def]
+module: SmcBvs.Posterior.Basic
+type-hash: 4128415071
+type: {n p : ℕ} → SmcBvs.Data n p → (S : Finset (Fin p)) → (↥S → ℝ) → Fin n → ℝ
+value-hash: 113801688
+value-uses: [SmcBvs.Data, SmcBvs.Xstd]
+
+### SmcBvs.Xstd [def]
+module: SmcBvs.Model.Data
+type-hash: 1279144299
+type: {n p : ℕ} → SmcBvs.Data n p → Fin n → Fin p → ℝ
+value-hash: 3223490561
+value-uses: [SmcBvs.Data, SmcBvs.dcol, SmcBvs.xbar, SmcBvs.xcol]
+
+### SmcBvs.a0 [def]
+module: SmcBvs.Prior.Slab
+type-hash: 4024430794
+type: ℝ
+value-hash: 1651122828
+value-uses: []
+
+### SmcBvs.b0 [def]
+module: SmcBvs.Prior.Slab
+type-hash: 4024430794
+type: ℝ
+value-hash: 1651122828
+value-uses: []
+
+### SmcBvs.betaOrig [def]
+module: SmcBvs.Posterior.Basic
+type-hash: 2142604806
+type: {n p : ℕ} → SmcBvs.Data n p → (S : Finset (Fin p)) → (↥S → ℝ) → Fin p → ℝ
+value-hash: 945646221
+value-uses: [SmcBvs.Data, SmcBvs.dcol, SmcBvs.sy]
+
+### SmcBvs.c0sel [def]
+module: SmcBvs.ThmS.Statement
+type-hash: 869665623
+type: ℕ → ℝ → ℝ
+value-hash: 3793434254
+value-uses: [SmcBvs.Cstar, SmcBvs.c0sel._proof_1, SmcBvs.c0sel._proof_2, SmcBvs.j0sel._proof_1]
+
+### SmcBvs.c0sel._proof_1 [theorem]
+module: SmcBvs.ThmS.Statement
+type-hash: 2205062316
+type: (auxiliary: hash only)
+
+### SmcBvs.c0sel._proof_2 [theorem]
+module: SmcBvs.ThmS.Statement
+type-hash: 1308527272
+type: (auxiliary: hash only)
+
+### SmcBvs.capK [def]
+module: SmcBvs.Prior.ModelPrior
+type-hash: 9906956
+type: ℕ → ℕ → ℕ
+value-hash: 2124169320
+value-uses: []
+
+### SmcBvs.cor_fixed_effects [theorem]
+module: SmcBvs.ThmS.Proof
+type-hash: 1352991019
+type: ∀ (s : ℕ) (A L cψ κbar φ : ℝ),
+  1 ≤ A →
+    1 ≤ L →
+      0 < cψ →
+        0 < κbar →
+          0 < φ →
+            φ ≤ 1 →
+              (∀ (bl : ℝ),
+                  0 < bl →
+                    ∀ (tr : SmcBvs.TruthSeq),
+                      SmcBvs.Dimension tr A →
+                        (∀ (n : ℕ), ∀ j ∈ tr.S0 n, bl ≤ tr.beff n j) →
+                          ∀ (n : ℕ), SmcBvs.nStar s A φ bl ≤ n → SmcBvs.BetaMinAt tr φ (SmcBvs.Csel s A + 1) n) ∧
+                (∀ (ε : ℝ),
+                    0 < ε →
+                      ∃ (Kε : ℝ) (nε : ℕ),
+                        ∀ (bl : ℝ),
+                          0 < bl →
+                            ∀ (tr : SmcBvs.TruthSeq) (P : (n : ℕ) → MeasureTheory.Measure (SmcBvs.Data n (tr.p n))),
+                              SmcBvs.SelAssumptions tr P s A L cψ κbar φ →
+                                (∀ (n : ℕ), ∀ j ∈ tr.S0 n, bl ≤ tr.beff n j) →
+                                  ∀ (nβ : ℕ),
+                                    (∀ (n : ℕ), nβ ≤ n → SmcBvs.BetaMinAt tr φ (SmcBvs.Csel s A + 1) n) →
+                                      ∀ (n : ℕ),
+                                        Max.max (SmcBvs.nWindow tr s A L cψ) (Max.max nβ nε) ≤ n →
+                                          (P n)
+                                              {D : SmcBvs.Data n (tr.p n) |
+                                                SmcBvs.Exceptional D ∨
+                                                  Kε * SmcBvs.rN n < 1 - SmcBvs.postModel D (tr.S0 n)} ≤
+                                            ENNReal.ofReal ε) ∧
+                  (∀ (tr : SmcBvs.TruthSeq) (n : ℕ) (D : SmcBvs.Data n (tr.p n)),
+                      ¬SmcBvs.Exceptional D →
+                        ∀ (j : Fin (tr.p n)),
+                          |SmcBvs.pip D j - if j ∈ tr.S0 n then 1 else 0| ≤ 1 - SmcBvs.postModel D (tr.S0 n)) ∧
+                    ∃ (CE : ℝ) (nE : ℕ),
+                      ∀ (bl : ℝ),
+                        0 < bl →
+                          ∀ (tr : SmcBvs.TruthSeq) (P : (n : ℕ) → MeasureTheory.Measure (SmcBvs.Data n (tr.p n))),
+                            SmcBvs.SelAssumptions tr P s A L cψ κbar φ →
+                              (∀ (n : ℕ), ∀ j ∈ tr.S0 n, bl ≤ tr.beff n j) →
+                                ∀ (nβ : ℕ),
+                                  (∀ (n : ℕ), nβ ≤ n → SmcBvs.BetaMinAt tr φ (SmcBvs.Csel s A + 1) n) →
+                                    ∀ (n : ℕ),
+                                      Max.max (SmcBvs.nWindow tr s A L cψ) (Max.max nβ nE) ≤ n →
+                                        SmcBvs.OuterExpLE (P n)
+                                            (fun (D : SmcBvs.Data n (tr.p n)) =>
+                                              ENNReal.ofReal (SmcBvs.lossExact tr n D))
+                                            (ENNReal.ofReal (CE * SmcBvs.rN n)) ∧
+                                          ∀ (hpm : SmcBvs.Data n (tr.p n) → Finset (Fin (tr.p n))),
+                                            (∀ (D : SmcBvs.Data n (tr.p n)),
+                                                ¬SmcBvs.Exceptional D → SmcBvs.IsHPM D (hpm D)) →
+                                              (P n)
+                                                  {D : SmcBvs.Data n (tr.p n) |
+                                                    SmcBvs.Exceptional D ∨ hpm D ≠ tr.S0 n ∨ SmcBvs.mpm D ≠ tr.S0 n} ≤
+                                                ENNReal.ofReal (2 * CE * SmcBvs.rN n)
+
+### SmcBvs.corrMat [def]
+module: SmcBvs.Assumptions.Basic
+type-hash: 861455784
+type: (tr : SmcBvs.TruthSeq) → (n : ℕ) → (T : Finset (Fin (tr.p n))) → Matrix ↥T ↥T ℝ
+value-hash: 2810456551
+value-uses: [SmcBvs.TruthSeq, SmcBvs.TruthSeq.corr, SmcBvs.TruthSeq.p]
+
+### SmcBvs.dH [def]
+module: SmcBvs.Hellinger.Basic
+type-hash: 2832193128
+type: (tr : SmcBvs.TruthSeq) → (n : ℕ) → SmcBvs.Data n (tr.p n) → (S : Finset (Fin (tr.p n))) → (↥S → ℝ) → ℝ → ℝ
+value-hash: 284232414
+value-uses: [SmcBvs.Data, SmcBvs.TruthSeq, SmcBvs.TruthSeq.Px, SmcBvs.TruthSeq.p, SmcBvs.TruthSeq.trueMean, SmcBvs.TruthSeq.σ, SmcBvs.fittedMean, SmcBvs.hellinger, SmcBvs.sigma2Orig]
+
+### SmcBvs.dcol [def]
+module: SmcBvs.Model.Data
+type-hash: 1357995027
+type: {n p : ℕ} → SmcBvs.Data n p → Fin p → ℝ
+value-hash: 4252692401
+value-uses: [SmcBvs.Data, SmcBvs.ssd, SmcBvs.xcol]
+
+### SmcBvs.epsN [def]
+module: SmcBvs.Hellinger.Basic
+type-hash: 1202121252
+type: ℝ → ℕ → ℝ
+value-hash: 4154818131
+value-uses: []
+
+### SmcBvs.fittedMean [def]
+module: SmcBvs.Posterior.Basic
+type-hash: 677149645
+type: {n p : ℕ} → SmcBvs.Data n p → (S : Finset (Fin p)) → (↥S → ℝ) → (Fin p → ℝ) → ℝ
+value-hash: 3993094028
+value-uses: [SmcBvs.Data, SmcBvs.betaOrig, SmcBvs.xbar, SmcBvs.ybar]
+
+### SmcBvs.gram [def]
+module: SmcBvs.Prior.Slab
+type-hash: 3255121847
+type: {n p : ℕ} → SmcBvs.Data n p → (S : Finset (Fin p)) → Matrix ↥S ↥S ℝ
+value-hash: 4005374710
+value-uses: [SmcBvs.Data, SmcBvs.Xstd]
+
+### SmcBvs.hellinger [def]
+module: SmcBvs.Hellinger.Basic
+type-hash: 2666960706
+type: {q : ℕ} → MeasureTheory.Measure (Fin q → ℝ) → ((Fin q → ℝ) → ℝ) → ℝ → ((Fin q → ℝ) → ℝ) → ℝ → ℝ
+value-hash: 3411647152
+value-uses: [SmcBvs.phi]
+
+### SmcBvs.igDens [def]
+module: SmcBvs.Prior.Slab
+type-hash: 3210013240
+type: ℝ → ℝ → ℝ → ℝ
+value-hash: 3850123273
+value-uses: []
+
+### SmcBvs.j0sel [def]
+module: SmcBvs.ThmS.Statement
+type-hash: 3572560208
+type: ℝ → ℕ → ℕ
+value-hash: 436501374
+value-uses: [SmcBvs.j0sel._proof_1]
+
+### SmcBvs.j0sel._proof_1 [theorem]
+module: SmcBvs.ThmS.Statement
+type-hash: 2547959801
+type: (auxiliary: hash only)
+
+### SmcBvs.joint [def]
+module: SmcBvs.Posterior.Basic
+type-hash: 1234719133
+type: {n p : ℕ} → SmcBvs.Data n p → (S : Finset (Fin p)) → (↥S → ℝ) → ℝ → ℝ
+value-hash: 4294145939
+value-uses: [SmcBvs.Data, SmcBvs.a0, SmcBvs.b0, SmcBvs.igDens, SmcBvs.lik, SmcBvs.modelPrior, SmcBvs.slabDens]
+
+### SmcBvs.lambdaMin [def]
+module: SmcBvs.LinAlg.LambdaMin
+type-hash: 2556882166
+type: {ι : Type u_1} → [Fintype ι] → Matrix ι ι ℝ → ℝ
+value-hash: 1888492074
+value-uses: []
+
+### SmcBvs.lik [def]
+module: SmcBvs.Posterior.Basic
+type-hash: 1234719133
+type: {n p : ℕ} → SmcBvs.Data n p → (S : Finset (Fin p)) → (↥S → ℝ) → ℝ → ℝ
+value-hash: 1194857932
+value-uses: [SmcBvs.Data, SmcBvs.XSθ, SmcBvs.lik._proof_1, SmcBvs.ystd]
+
+### SmcBvs.lik._proof_1 [theorem]
+module: SmcBvs.Posterior.Basic
+type-hash: 2547959801
+type: (auxiliary: hash only)
+
+### SmcBvs.lossExact [def]
+module: SmcBvs.ThmS.Statement
+type-hash: 3239995736
+type: (tr : SmcBvs.TruthSeq) → (n : ℕ) → SmcBvs.Data n (tr.p n) → ℝ
+value-hash: 1314167780
+value-uses: [SmcBvs.Data, SmcBvs.Exceptional, SmcBvs.TruthSeq, SmcBvs.TruthSeq.S0, SmcBvs.TruthSeq.p, SmcBvs.postModel]
+
+### SmcBvs.modelPrior [def]
+module: SmcBvs.Prior.ModelPrior
+type-hash: 2738718088
+type: {n p : ℕ} → SmcBvs.Data n p → Finset (Fin p) → ℝ
+value-hash: 1147545132
+value-uses: [SmcBvs.Data, SmcBvs.pret, SmcBvs.varpi]
+
+### SmcBvs.mpm [def]
+module: SmcBvs.ThmS.Statement
+type-hash: 3210373383
+type: {n p : ℕ} → SmcBvs.Data n p → Finset (Fin p)
+value-hash: 4164612674
+value-uses: [SmcBvs.Data, SmcBvs.j0sel._proof_1, SmcBvs.pip]
+
+### SmcBvs.nStar [def]
+module: SmcBvs.ThmS.Statement
+type-hash: 298298059
+type: ℕ → ℝ → ℝ → ℝ → ℕ
+value-hash: 2343941541
+value-uses: [SmcBvs.Csel, SmcBvs.j0sel._proof_1]
+
+### SmcBvs.nWindow [def]
+module: SmcBvs.ThmS.Statement
+type-hash: 3913785232
+type: SmcBvs.TruthSeq → ℕ → ℝ → ℝ → ℝ → ℕ
+value-hash: 93510503
+value-uses: [SmcBvs.Cq, SmcBvs.NoNearCollinearityAt, SmcBvs.SubGaussianAt, SmcBvs.TruthSeq]
+
+### SmcBvs.phi [def]
+module: SmcBvs.Hellinger.Basic
+type-hash: 3210013240
+type: ℝ → ℝ → ℝ → ℝ
+value-hash: 1444155863
+value-uses: []
+
+### SmcBvs.pip [def]
+module: SmcBvs.ThmS.Statement
+type-hash: 1357995027
+type: {n p : ℕ} → SmcBvs.Data n p → Fin p → ℝ
+value-hash: 2546619004
+value-uses: [SmcBvs.Data, SmcBvs.postProb]
+
+### SmcBvs.postModel [def]
+module: SmcBvs.ThmS.Statement
+type-hash: 2738718088
+type: {n p : ℕ} → SmcBvs.Data n p → Finset (Fin p) → ℝ
+value-hash: 2322711900
+value-uses: [SmcBvs.Data, SmcBvs.postProb]
+
+### SmcBvs.postNum [def]
+module: SmcBvs.Posterior.Basic
+type-hash: 658276396
+type: {n p : ℕ} → SmcBvs.Data n p → SmcBvs.DrawEvent p → ENNReal
+value-hash: 122884028
+value-uses: [SmcBvs.Data, SmcBvs.DrawEvent, SmcBvs.Omega, SmcBvs.joint]
+
+### SmcBvs.postProb [def]
+module: SmcBvs.Posterior.Basic
+type-hash: 612240330
+type: {n p : ℕ} → SmcBvs.Data n p → SmcBvs.DrawEvent p → ℝ
+value-hash: 1756716367
+value-uses: [SmcBvs.Data, SmcBvs.DrawEvent, SmcBvs.postNum]
+
+### SmcBvs.pret [def]
+module: SmcBvs.Model.Data
+type-hash: 2388664572
+type: {n p : ℕ} → SmcBvs.Data n p → ℕ
+value-hash: 238932450
+value-uses: [SmcBvs.Data, SmcBvs.retained]
+
+### SmcBvs.rN [def]
+module: SmcBvs.ThmS.Statement
+type-hash: 2570800247
+type: ℕ → ℝ
+value-hash: 4156320891
+value-uses: []
+
+### SmcBvs.retained [def]
+module: SmcBvs.Model.Data
+type-hash: 3210373383
+type: {n p : ℕ} → SmcBvs.Data n p → Finset (Fin p)
+value-hash: 3236861006
+value-uses: [SmcBvs.Data, SmcBvs.IsConstVec, SmcBvs.xcol]
+
+### SmcBvs.sigma2Orig [def]
+module: SmcBvs.Posterior.Basic
+type-hash: 1423954260
+type: {n p : ℕ} → SmcBvs.Data n p → ℝ → ℝ
+value-hash: 2146524073
+value-uses: [SmcBvs.Data, SmcBvs.sy]
+
+### SmcBvs.slabDens [def]
+module: SmcBvs.Prior.Slab
+type-hash: 2081372273
+type: {n p : ℕ} → SmcBvs.Data n p → (S : Finset (Fin p)) → ℝ → (↥S → ℝ) → ℝ
+value-hash: 486925947
+value-uses: [SmcBvs.Data, SmcBvs.gram, SmcBvs.slabDens._proof_1]
+
+### SmcBvs.slabDens._proof_1 [theorem]
+module: SmcBvs.Prior.Slab
+type-hash: 2547959801
+type: (auxiliary: hash only)
+
+### SmcBvs.smean [def]
+module: SmcBvs.Model.Data
+type-hash: 1210414734
+type: {n : ℕ} → (Fin n → ℝ) → ℝ
+value-hash: 2231218531
+value-uses: []
+
+### SmcBvs.ssd [def]
+module: SmcBvs.Model.Data
+type-hash: 1210414734
+type: {n : ℕ} → (Fin n → ℝ) → ℝ
+value-hash: 4021004279
+value-uses: [SmcBvs.smean]
+
+### SmcBvs.sy [def]
+module: SmcBvs.Model.Data
+type-hash: 374376989
+type: {n p : ℕ} → SmcBvs.Data n p → ℝ
+value-hash: 1315618921
+value-uses: [SmcBvs.Data, SmcBvs.ssd, SmcBvs.yraw]
+
+### SmcBvs.tNp [def]
+module: SmcBvs.ThmS.Statement
+type-hash: 1115136145
+type: ℕ → ℕ → ℝ
+value-hash: 3394424936
+value-uses: []
+
+### SmcBvs.thm_th_dist [theorem]
+module: SmcBvs.ThmD.Proof
+type-hash: 1854161630
+type: ∀ (s : ℕ) (A cψ κbar : ℝ),
+  1 ≤ A →
+    0 < cψ →
+      0 < κbar →
+        ∃ (C1 : ℝ),
+          0 < C1 ∧
+            ∀ (L : ℝ),
+              1 ≤ L →
+                ∃ (cH : ℝ),
+                  0 < cH ∧
+                    ∃ (M0 : ℝ),
+                      1 ≤ M0 ∧
+                        ∀ (tr : SmcBvs.TruthSeq) (P : (n : ℕ) → MeasureTheory.Measure (SmcBvs.Data n (tr.p n))),
+                          SmcBvs.GaussianLinearModel tr P →
+                            SmcBvs.Sparsity tr s →
+                              SmcBvs.Dimension tr A →
+                                SmcBvs.SubGaussian tr L →
+                                  SmcBvs.NoNearCollinearity tr cψ →
+                                    SmcBvs.BoundedSNR tr κbar →
+                                      ∀ (M : ℝ),
+                                        M0 ≤ M →
+                                          ∃ (n0 : ℕ),
+                                            ∀ (n : ℕ),
+                                              n0 ≤ n →
+                                                (P n)
+                                                    {D : SmcBvs.Data n (tr.p n) |
+                                                      SmcBvs.Exceptional D ∨
+                                                        ↑n ^ (-(cH * M)) <
+                                                          SmcBvs.postProb D
+                                                            fun (S : Finset (Fin (tr.p n))) (θ : ↥S → ℝ) (v : ℝ) =>
+                                                            SmcBvs.epsN M n < SmcBvs.dH tr n D S θ v ∨
+                                                              ↑(tr.S0 n).card + C1 * M < ↑S.card} ≤
+                                                  ENNReal.ofReal (↑n ^ (-(cH * M)))
+
+### SmcBvs.thm_th_dist_density [theorem]
+module: SmcBvs.ThmD.Proof
+type-hash: 4025442127
+type: ∀ (s : ℕ) (A L cψ κbar : ℝ),
+  1 ≤ A →
+    1 ≤ L →
+      0 < cψ →
+        0 < κbar →
+          ∃ (cH : ℝ),
+            0 < cH ∧
+              ∃ (M0 : ℝ),
+                1 ≤ M0 ∧
+                  ∀ (tr : SmcBvs.TruthSeq) (P : (n : ℕ) → MeasureTheory.Measure (SmcBvs.Data n (tr.p n))),
+                    SmcBvs.GaussianLinearModel tr P →
+                      SmcBvs.Sparsity tr s →
+                        SmcBvs.Dimension tr A →
+                          SmcBvs.SubGaussian tr L →
+                            SmcBvs.NoNearCollinearity tr cψ →
+                              SmcBvs.BoundedSNR tr κbar →
+                                ∀ (M : ℝ),
+                                  M0 ≤ M →
+                                    ∃ (n0 : ℕ),
+                                      ∀ (n : ℕ),
+                                        n0 ≤ n →
+                                          (P n)
+                                              {D : SmcBvs.Data n (tr.p n) |
+                                                SmcBvs.Exceptional D ∨
+                                                  ↑n ^ (-(cH * M)) <
+                                                    SmcBvs.postProb D
+                                                      fun (S : Finset (Fin (tr.p n))) (θ : ↥S → ℝ) (v : ℝ) =>
+                                                      SmcBvs.epsN M n < SmcBvs.dH tr n D S θ v} ≤
+                                            ENNReal.ofReal (↑n ^ (-(cH * M)))
+
+### SmcBvs.thm_th_dist_window [theorem]
+module: SmcBvs.ThmD.Proof
+type-hash: 3222651286
+type: ∀ (s : ℕ) (A cψ κbar : ℝ),
+  1 ≤ A →
+    0 < cψ →
+      0 < κbar →
+        ∃ (C1 : ℝ),
+          0 < C1 ∧
+            ∀ (L : ℝ),
+              1 ≤ L →
+                ∃ (cH : ℝ),
+                  0 < cH ∧
+                    ∃ (M0 : ℝ),
+                      1 ≤ M0 ∧
+                        ∃ (N : ℝ → ℕ),
+                          ∀ (tr : SmcBvs.TruthSeq) (P : (n : ℕ) → MeasureTheory.Measure (SmcBvs.Data n (tr.p n))),
+                            SmcBvs.GaussianLinearModel tr P →
+                              SmcBvs.Sparsity tr s →
+                                SmcBvs.Dimension tr A →
+                                  (∀ (n : ℕ) (j : Fin (tr.p n)),
+                                      MeasureTheory.MemLp (fun (x : Fin (tr.p n) → ℝ) => x j) 2 (tr.Px n)) →
+                                    (∀ (n : ℕ) (j : Fin (tr.p n)), 0 < tr.var n j) →
+                                      SmcBvs.BoundedSNR tr κbar →
+                                        ∀ (M : ℝ),
+                                          M0 ≤ M →
+                                            ∀ (n : ℕ),
+                                              N M ≤ n →
+                                                SmcBvs.SubGaussianAt tr L (SmcBvs.Cq s A * M + 1) n →
+                                                  SmcBvs.NoNearCollinearityAt tr cψ (SmcBvs.Cq s A * M + 1) n →
+                                                    (P n)
+                                                        {D : SmcBvs.Data n (tr.p n) |
+                                                          SmcBvs.Exceptional D ∨
+                                                            ↑n ^ (-(cH * M)) <
+                                                              SmcBvs.postProb D
+                                                                fun (S : Finset (Fin (tr.p n))) (θ : ↥S → ℝ) (v : ℝ) =>
+                                                                SmcBvs.epsN M n < SmcBvs.dH tr n D S θ v ∨
+                                                                  ↑(tr.S0 n).card + C1 * M < ↑S.card} ≤
+                                                      ENNReal.ofReal (↑n ^ (-(cH * M)))
+
+### SmcBvs.thm_th_dist_window_density [theorem]
+module: SmcBvs.ThmD.Proof
+type-hash: 352534038
+type: ∀ (s : ℕ) (A L cψ κbar : ℝ),
+  1 ≤ A →
+    1 ≤ L →
+      0 < cψ →
+        0 < κbar →
+          ∃ (cH : ℝ),
+            0 < cH ∧
+              ∃ (M0 : ℝ),
+                1 ≤ M0 ∧
+                  ∃ (N : ℝ → ℕ),
+                    ∀ (tr : SmcBvs.TruthSeq) (P : (n : ℕ) → MeasureTheory.Measure (SmcBvs.Data n (tr.p n))),
+                      SmcBvs.GaussianLinearModel tr P →
+                        SmcBvs.Sparsity tr s →
+                          SmcBvs.Dimension tr A →
+                            (∀ (n : ℕ) (j : Fin (tr.p n)),
+                                MeasureTheory.MemLp (fun (x : Fin (tr.p n) → ℝ) => x j) 2 (tr.Px n)) →
+                              (∀ (n : ℕ) (j : Fin (tr.p n)), 0 < tr.var n j) →
+                                SmcBvs.BoundedSNR tr κbar →
+                                  ∀ (M : ℝ),
+                                    M0 ≤ M →
+                                      ∀ (n : ℕ),
+                                        N M ≤ n →
+                                          SmcBvs.SubGaussianAt tr L (SmcBvs.Cq s A * M + 1) n →
+                                            SmcBvs.NoNearCollinearityAt tr cψ (SmcBvs.Cq s A * M + 1) n →
+                                              (P n)
+                                                  {D : SmcBvs.Data n (tr.p n) |
+                                                    SmcBvs.Exceptional D ∨
+                                                      ↑n ^ (-(cH * M)) <
+                                                        SmcBvs.postProb D
+                                                          fun (S : Finset (Fin (tr.p n))) (θ : ↥S → ℝ) (v : ℝ) =>
+                                                          SmcBvs.epsN M n < SmcBvs.dH tr n D S θ v} ≤
+                                                ENNReal.ofReal (↑n ^ (-(cH * M)))
+
+### SmcBvs.thm_th_select [theorem]
+module: SmcBvs.ThmS.Proof
+type-hash: 2240152401
+type: ∀ (s : ℕ) (A L cψ κbar φ Cβ : ℝ),
+  1 ≤ A →
+    1 ≤ L →
+      0 < cψ →
+        0 < κbar →
+          0 < φ →
+            φ ≤ 1 →
+              SmcBvs.Csel s A < Cβ →
+                (∀ (ε : ℝ),
+                    0 < ε →
+                      ∃ (Kε : ℝ) (nε : ℕ),
+                        ∀ (tr : SmcBvs.TruthSeq) (P : (n : ℕ) → MeasureTheory.Measure (SmcBvs.Data n (tr.p n))),
+                          SmcBvs.SelAssumptions tr P s A L cψ κbar φ →
+                            (∀ (n : ℕ),
+                                Max.max (SmcBvs.nWindow tr s A L cψ) nε ≤ n →
+                                  (P n)
+                                        {D : SmcBvs.Data n (tr.p n) |
+                                          SmcBvs.Exceptional D ∨
+                                            Kε * SmcBvs.rN n <
+                                              1 -
+                                                SmcBvs.postProb D
+                                                  fun (S : Finset (Fin (tr.p n))) (x : ↥S → ℝ) (x_1 : ℝ) =>
+                                                  SmcBvs.Jsel tr φ Cβ n ⊆ S} ≤
+                                      ENNReal.ofReal ε ∧
+                                    (P n)
+                                        {D : SmcBvs.Data n (tr.p n) |
+                                          SmcBvs.Exceptional D ∨
+                                            ∃ j ∈ SmcBvs.Jsel tr φ Cβ n, Kε * SmcBvs.rN n < 1 - SmcBvs.pip D j} ≤
+                                      ENNReal.ofReal ε) ∧
+                              ∀ (nβ : ℕ),
+                                (∀ (n : ℕ), nβ ≤ n → SmcBvs.BetaMinAt tr φ Cβ n) →
+                                  ∀ (n : ℕ),
+                                    Max.max (SmcBvs.nWindow tr s A L cψ) (Max.max nβ nε) ≤ n →
+                                      (P n)
+                                          {D : SmcBvs.Data n (tr.p n) |
+                                            SmcBvs.Exceptional D ∨
+                                              Kε * SmcBvs.rN n < 1 - SmcBvs.postModel D (tr.S0 n)} ≤
+                                        ENNReal.ofReal ε) ∧
+                  (∀ (tr : SmcBvs.TruthSeq) (n : ℕ) (D : SmcBvs.Data n (tr.p n)),
+                      SmcBvs.Jsel tr φ Cβ n = ∅ →
+                        ¬SmcBvs.Exceptional D →
+                          (SmcBvs.postProb D fun (S : Finset (Fin (tr.p n))) (x : ↥S → ℝ) (x_1 : ℝ) =>
+                              SmcBvs.Jsel tr φ Cβ n ⊆ S) =
+                            1) ∧
+                    (∀ (tr : SmcBvs.TruthSeq) (n : ℕ) (D : SmcBvs.Data n (tr.p n)),
+                        ¬SmcBvs.Exceptional D →
+                          ∀ (j : Fin (tr.p n)),
+                            |SmcBvs.pip D j - if j ∈ tr.S0 n then 1 else 0| ≤ 1 - SmcBvs.postModel D (tr.S0 n)) ∧
+                      ∃ (CE : ℝ) (nE : ℕ),
+                        ∀ (tr : SmcBvs.TruthSeq) (P : (n : ℕ) → MeasureTheory.Measure (SmcBvs.Data n (tr.p n))),
+                          SmcBvs.SelAssumptions tr P s A L cψ κbar φ →
+                            ∀ (nβ : ℕ),
+                              (∀ (n : ℕ), nβ ≤ n → SmcBvs.BetaMinAt tr φ Cβ n) →
+                                ∀ (n : ℕ),
+                                  Max.max (SmcBvs.nWindow tr s A L cψ) (Max.max nβ nE) ≤ n →
+                                    SmcBvs.OuterExpLE (P n)
+                                        (fun (D : SmcBvs.Data n (tr.p n)) => ENNReal.ofReal (SmcBvs.lossExact tr n D))
+                                        (ENNReal.ofReal (CE * SmcBvs.rN n)) ∧
+                                      ∀ (hpm : SmcBvs.Data n (tr.p n) → Finset (Fin (tr.p n))),
+                                        (∀ (D : SmcBvs.Data n (tr.p n)),
+                                            ¬SmcBvs.Exceptional D → SmcBvs.IsHPM D (hpm D)) →
+                                          (P n)
+                                              {D : SmcBvs.Data n (tr.p n) |
+                                                SmcBvs.Exceptional D ∨ hpm D ≠ tr.S0 n ∨ SmcBvs.mpm D ≠ tr.S0 n} ≤
+                                            ENNReal.ofReal (2 * CE * SmcBvs.rN n)
+
+### SmcBvs.varpi [def]
+module: SmcBvs.Prior.ModelPrior
+type-hash: 3299353064
+type: ℕ → ℕ → ℕ → ℝ
+value-hash: 1468078823
+value-uses: [SmcBvs.capK, SmcBvs.wPrior]
+
+### SmcBvs.wPrior [def]
+module: SmcBvs.Prior.ModelPrior
+type-hash: 1115136145
+type: ℕ → ℕ → ℝ
+value-hash: 2681517181
+value-uses: [SmcBvs.wPrior._proof_1]
+
+### SmcBvs.wPrior._proof_1 [theorem]
+module: SmcBvs.Prior.ModelPrior
+type-hash: 2547959801
+type: (auxiliary: hash only)
+
+### SmcBvs.xbar [def]
+module: SmcBvs.Model.Data
+type-hash: 1357995027
+type: {n p : ℕ} → SmcBvs.Data n p → Fin p → ℝ
+value-hash: 2227892161
+value-uses: [SmcBvs.Data, SmcBvs.smean, SmcBvs.xcol]
+
+### SmcBvs.xcol [def]
+module: SmcBvs.Model.Data
+type-hash: 1779005858
+type: {n p : ℕ} → SmcBvs.Data n p → Fin p → Fin n → ℝ
+value-hash: 3428010121
+value-uses: [SmcBvs.Data]
+
+### SmcBvs.ybar [def]
+module: SmcBvs.Model.Data
+type-hash: 374376989
+type: {n p : ℕ} → SmcBvs.Data n p → ℝ
+value-hash: 3935613403
+value-uses: [SmcBvs.Data, SmcBvs.smean, SmcBvs.yraw]
+
+### SmcBvs.yraw [def]
+module: SmcBvs.Model.Data
+type-hash: 2703414767
+type: {n p : ℕ} → SmcBvs.Data n p → Fin n → ℝ
+value-hash: 1354529910
+value-uses: [SmcBvs.Data]
+
+### SmcBvs.ystd [def]
+module: SmcBvs.Model.Data
+type-hash: 2703414767
+type: {n p : ℕ} → SmcBvs.Data n p → Fin n → ℝ
+value-hash: 4112583094
+value-uses: [SmcBvs.Data, SmcBvs.sy, SmcBvs.ybar, SmcBvs.yraw]
