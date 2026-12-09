@@ -274,7 +274,7 @@ theorem cor2g_part1_dist_impl_of_inst (hInst : P1DistInstantiation)
                 postProbCap D (mbar n) (fun S θ v => epsN M n < dH tr n D S θ v)}
             ≤ ENNReal.ofReal ((n : ℝ) ^ (-(cH * M))) := by
   -- the constants do not depend on `c_w` (we read them off the record with `c_w = 1`)
-  have hP1 := cor2g_part1_dist_reduced (mkP1Par sC A L cψ κbar K varkappa 1 hA hL hcψ hκbar hK hvk1 hvk2
+  have hP1 := cor2g_part1_dist_reduced.{0, 0} (mkP1Par sC A L cψ κbar K varkappa 1 hA hL hcψ hκbar hK hvk1 hvk2
     one_pos)
   refine ⟨p1_cH A cψ κbar K varkappa, hP1.1, p1_M0 sC A cψ κbar K varkappa, hP1.2.1, ?_⟩
   intro cw hcw mbar hmbar tr Q Pd hCP hsp hdim hsg hnnc hsnr hres hsv M hM
