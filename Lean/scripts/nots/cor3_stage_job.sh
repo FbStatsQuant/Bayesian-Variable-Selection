@@ -103,6 +103,7 @@ import SmcBvs.Cor3.NonVacuity
 #print axioms SmcBvs.cor3_window_of_global
 #print axioms SmcBvs.cor3_ov_witness
 #print axioms SmcBvs.cor3_null_witness
+#print axioms SmcBvs.cor3_transfer_witness
 EOF
 lake env lean "$STAGE/check_extra.lean"; E=$?
 echo "check_extra exit $E"

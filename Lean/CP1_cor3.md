@@ -248,9 +248,10 @@ theorem cor_coef_IIa_transfer (sC : ℕ) (A L C1 cH M : ℝ) (hL : 1 ≤ L) (hC1
   omitted-predictor law `trOV` (`cor3_ov_witness`: A9′, A10 with `s_𝒞 = 1`, candidate A3) take `C1, cH, M0` from
   `cor_many_dist` and `M = M0`; the display of Corollary 2(i) holds from its `n0` on, the window A4 holds from some
   index on (`cor3_window_of_global`), and `ε_n ≤ 1/(29 L²)`, `m_M ≤ (C_q M + 1) log n` hold for all large `n`; any `n`
-  beyond the four indices satisfies every premise. The same holds for the null law `trNull` (`s_𝒞 = 0`). A formal
-  lemma `cor3_transfer_witness` (`∃ C1 cH M n`, all premises for `trOV`) is added to `Cor3/NonVacuity.lean` in the
-  proof stage.
+  beyond the four indices satisfies every premise. The same holds for the null law `trNull` (`s_𝒞 = 0`). The formal
+  lemma is `SmcBvs.cor3_transfer_witness` (`Cor3/NonVacuity.lean`, 0 `sorry`; added 2026-12-09, compiles on the warm
+  NOTS job, request r09): `∃ C1 cH M n`, `0 < C1`, `0 < M`, and all premises of the transfer main for `trOV` with
+  `s_𝒞 = 1`, `A = 1`, `L = 1`, the constants being those of `cor_many_dist 1 1 1 (9/7)` at `M = M0`.
 
 ## 2. Scope and non-claims checklist (C3 §1.5 notes 1–9)
 
