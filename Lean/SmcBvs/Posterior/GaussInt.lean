@@ -46,18 +46,6 @@ lemma quad_orthDiag' [DecidableEq κ] (U : Matrix κ κ ℝ) (d : κ → ℝ) (z
   simp only [Matrix.mulVec_diagonal, dotProduct]
   exact Finset.sum_congr rfl fun x _ => by ring
 
-/-- One-dimensional integral: `∫ exp(-d x²/2) = √(2π/d)` (`d > 0`), as a `lintegral`. -/
-lemma lintegral_exp_neg_sq {d : ℝ} (hd : 0 < d) :
-    ∫⁻ x : ℝ, ENNReal.ofReal (Real.exp (-(d * x ^ 2 / 2))) = ENNReal.ofReal (Real.sqrt (2 * Real.pi / d)) := by
-  have hb : 0 < d / 2 := by linarith
-  have hint := integrable_exp_neg_mul_sq hb
-  have e : ∀ x : ℝ, -(d * x ^ 2 / 2) = -(d / 2) * x ^ 2 := fun x => by ring
-  simp_rw [e]
-  rw [← ofReal_integral_eq_lintegral_ofReal hint (ae_of_all _ fun x => (Real.exp_pos _).le),
-    integral_gaussian]
-  congr 2
-  rw [show Real.pi / (d / 2) = 2 * Real.pi / d by field_simp]
-
 /-- Diagonal Gaussian integral over `ℝ^κ`. -/
 lemma lintegral_exp_neg_diag {d : κ → ℝ} (hd : ∀ i, 0 < d i) :
     ∫⁻ w : κ → ℝ, ENNReal.ofReal (Real.exp (-(∑ i, d i * w i ^ 2 / 2)))

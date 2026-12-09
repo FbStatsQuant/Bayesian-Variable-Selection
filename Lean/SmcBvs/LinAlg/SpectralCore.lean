@@ -58,9 +58,6 @@ def QcScore (n : ℕ) (c : ℝ) (A : Matrix ι κ ℝ) (Y : ι → ℝ) : ℝ :=
 def Jc (n : ℕ) (c : ℝ) (A : Matrix ι κ ℝ) (Y : ι → ℝ) (θ : κ → ℝ) : ℝ :=
   ridgeObj A (penaltyC n c A) Y θ
 
-lemma McSmooth_eq_ridge (n : ℕ) (c : ℝ) (A : Matrix ι κ ℝ) :
-    McSmooth n c A = ridgeSmoother A (penaltyC n c A) := rfl
-
 lemma Jc_eq (n : ℕ) (c : ℝ) (A : Matrix ι κ ℝ) (Y : ι → ℝ) (θ : κ → ℝ) :
     Jc n c A Y θ = (Y - A *ᵥ θ) ⬝ᵥ (Y - A *ᵥ θ)
       + (c / n) * ((A *ᵥ θ) ⬝ᵥ (A *ᵥ θ) + θ ⬝ᵥ θ) := by
@@ -210,32 +207,6 @@ section SpecAB
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ] [DecidableEq ι]
 variable {n : ℕ} {c : ℝ}
 
-lemma posDef_resolvent (n : ℕ) (A : Matrix ι κ ℝ) :
-    (((n : ℝ) + 1) • (A * Aᵀ) + 1).PosDef := by
-  have h := Matrix.posSemidef_self_mul_conjTranspose A
-  rw [Matrix.conjTranspose_eq_transpose_of_trivial] at h
-  have h2 := h.smul (a := ((n : ℝ) + 1)) (by positivity)
-  exact Matrix.PosDef.posSemidef_add h2 Matrix.PosDef.one
-
-/-- **[P1] `lem:spec`(a), first part**: `M = h(AAᵀ)` with `h(λ) = nλ/((n+1)λ+1)`, i.e.
-`M = n ((n+1)AAᵀ + I)⁻¹ AAᵀ` (the two factors commute; proved by the push-through identity
-`((n+1)AAᵀ+I) A = A H`, not by the spectral calculus). -/
-lemma Msmooth_eq_resolvent (n : ℕ) (A : Matrix ι κ ℝ) :
-    Msmooth n A = (n : ℝ) • ((((n : ℝ) + 1) • (A * Aᵀ) + 1)⁻¹ * (A * Aᵀ)) := by
-  have hN := Matrix.isUnit_iff_isUnit_det _ |>.mp (posDef_resolvent n A).isUnit
-  have hH := Matrix.isUnit_iff_isUnit_det _ |>.mp (posDef_Hmat n A).isUnit
-  set N := ((n : ℝ) + 1) • (A * Aᵀ) + 1 with hNdef
-  have hNA : N * A = A * Hmat n A := by
-    rw [hNdef, Hmat, Matrix.add_mul, Matrix.smul_mul, Matrix.one_mul, Matrix.mul_add,
-      Matrix.mul_smul, Matrix.mul_one, Matrix.mul_assoc]
-  have hpush : A * (Hmat n A)⁻¹ = N⁻¹ * A := by
-    have h1 : N⁻¹ * (N * A) * (Hmat n A)⁻¹ = A * (Hmat n A)⁻¹ := by
-      rw [← Matrix.mul_assoc, Matrix.nonsing_inv_mul _ hN, Matrix.one_mul]
-    rw [← h1, hNA, Matrix.mul_assoc N⁻¹ (A * Hmat n A), Matrix.mul_assoc A,
-      Matrix.mul_nonsing_inv _ hH, Matrix.mul_one]
-  unfold Msmooth
-  rw [hpush, Matrix.mul_assoc]
-
 lemma McSmooth_symm (hn : 1 ≤ n) (hc : 0 < c) (A : Matrix ι κ ℝ) :
     (McSmooth n c A)ᵀ = McSmooth n c A :=
   ridgeSmoother_symm (posDef_K hn hc A)
@@ -330,24 +301,6 @@ lemma McSmooth_le_proj (hn : 1 ≤ n) (hc : 0 < c) (A : Matrix ι κ ℝ) :
   have : (n : ℝ) / (n + c) ≤ 1 := by rw [div_le_one (by linarith)]; linarith
   nlinarith
 
-/-- **X.md §1(ii)**: the eigenvalues of `M^{(c)}` lie in `[0, n/(n+c)] ⊂ [0,1)`. -/
-lemma McSmooth_eigenvalues (hn : 1 ≤ n) (hc : 0 < c) (A : Matrix ι κ ℝ)
-    (hM : (McSmooth n c A).IsHermitian) (i : ι) :
-    0 ≤ hM.eigenvalues i ∧ hM.eigenvalues i ≤ (n : ℝ) / (n + c) ∧ hM.eigenvalues i < 1 := by
-  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
-  have hlt : (n : ℝ) / (n + c) < 1 := by rw [div_lt_one (by linarith)]; linarith
-  have hle : hM.eigenvalues i ≤ (n : ℝ) / (n + c) := by
-    refine eigenvalue_le_of_rayleigh hM (fun w => ?_) i
-    have h := dot_McSmooth_le hn hc A w
-    have hs := dot_self_split A w
-    have hP := dot_colProj A w
-    have h0 := dot_self_nonneg'' (w - colProj A *ᵥ w)
-    have hq : 0 ≤ (n : ℝ) / (n + c) := by positivity
-    have : w ⬝ᵥ colProj A *ᵥ w ≤ w ⬝ᵥ w := by rw [hP]; linarith
-    nlinarith
-  refine ⟨le_eigenvalue_of_rayleigh hM (fun w => ?_) i, hle, hle.trans_lt hlt⟩
-  simpa using dot_McSmooth_nonneg hn hc A w
-
 /-! ### `lem:spec`(b) for `M = M^{(1)}` -/
 
 /-- **[P1] `lem:spec`(b)**: `0 ⪯ M`. -/
@@ -364,74 +317,10 @@ lemma Msmooth_le_proj (hn : 1 ≤ n) (A : Matrix ι κ ℝ) :
     (colProj A - Msmooth n A).PosSemidef := by
   rw [← McSmooth_one hn]; exact McSmooth_le_proj hn one_pos A
 
-/-- **[P1] `lem:spec`(b)**: `I - M ⪰ I - P_A`. -/
-lemma one_sub_Msmooth_ge_one_sub_proj (hn : 1 ≤ n) (A : Matrix ι κ ℝ) :
-    ((1 - Msmooth n A) - (1 - colProj A)).PosSemidef := by
-  have := Msmooth_le_proj hn A
-  convert this using 1
-  abel
-
-/-- **[P1] `lem:spec`(b)**: `I - M ⪰ I/(n+1)`. -/
-lemma one_sub_Msmooth_ge_inv (hn : 1 ≤ n) (A : Matrix ι κ ℝ) :
-    ((1 - Msmooth n A) - (1 / ((n : ℝ) + 1)) • (1 : Matrix ι ι ℝ)).PosSemidef := by
-  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
-  refine loewner_of_forms ?_ ?_ fun y => ?_
-  · rw [transpose_sub, transpose_one, Msmooth_symm hn]
-  · rw [Matrix.transpose_smul, transpose_one]
-  · rw [smul_mulVec, one_mulVec, dotProduct_smul, sub_mulVec, one_mulVec, dotProduct_sub,
-      smul_eq_mul]
-    have h := dot_McSmooth_le hn one_pos A y
-    rw [McSmooth_one hn] at h
-    have hs := dot_self_split A y
-    have hP := dot_colProj A y
-    have h0 := dot_self_nonneg'' (y - colProj A *ᵥ y)
-    have e : (n : ℝ) / (n + 1) = 1 - 1 / (n + 1) := by field_simp; ring
-    rw [e] at h
-    have h1 : 0 ≤ 1 / ((n : ℝ) + 1) := by positivity
-    have h2 : 1 / ((n : ℝ) + 1) ≤ 1 := by rw [div_le_one (by linarith)]; linarith
-    nlinarith [mul_nonneg (sub_nonneg.mpr h2) h0]
-
 /-- **[P1] `lem:spec`(b)**: `Q(Y) ≥ ‖(I-P_A)Y‖²`. -/
 lemma Qscore_ge_proj (hn : 1 ≤ n) (A : Matrix ι κ ℝ) (Y : ι → ℝ) :
     (Y - colProj A *ᵥ Y) ⬝ᵥ (Y - colProj A *ᵥ Y) ≤ Qscore n A Y := by
   rw [Qscore_eq_QcScore_one hn]; exact QcScore_ge_proj hn one_pos A Y
-
-/-- **[P1] `lem:spec`(b)**: `Q(Y) ≥ ‖Y‖²/(n+1)`. -/
-lemma Qscore_ge_norm (hn : 1 ≤ n) (A : Matrix ι κ ℝ) (Y : ι → ℝ) :
-    (Y ⬝ᵥ Y) / ((n : ℝ) + 1) ≤ Qscore n A Y := by
-  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
-  have h := QcScore_ge_scaled hn (one_pos : (0 : ℝ) < 1) A Y
-  rw [← Qscore_eq_QcScore_one hn] at h
-  have hs := dot_self_split A Y
-  have h0 := dot_self_nonneg'' (Y - colProj A *ᵥ Y)
-  have e : (Y ⬝ᵥ Y) / ((n : ℝ) + 1) = (1 / ((n : ℝ) + 1)) * (Y ⬝ᵥ Y) := by ring
-  rw [e]
-  have h1 : 0 ≤ 1 / ((n : ℝ) + 1) := by positivity
-  have h2 : 1 / ((n : ℝ) + 1) ≤ 1 := by rw [div_le_one (by linarith)]; linarith
-  have h8 : ((1 : ℝ) / (n + 1)) * (Y ⬝ᵥ Y) = (1 / (n + 1)) * ((Y - colProj A *ᵥ Y) ⬝ᵥ (Y - colProj A *ᵥ Y))
-      + (1 / (n + 1)) * ((colProj A *ᵥ Y) ⬝ᵥ (colProj A *ᵥ Y)) := by
-    rw [hs]; ring
-  nlinarith [mul_nonneg (sub_nonneg.mpr h2) h0]
-
-/-- **X.md §1(ii)**: `0 ⪯ M^{(c)} ⪯ P_A` and `1 - M^{(c)} ⪰ (c/(n+c)) I`
-(equivalently, every eigenvalue lies in `[0, n/(n+c)] ⊂ [0, 1)`). -/
-lemma one_sub_McSmooth_ge (hn : 1 ≤ n) (hc : 0 < c) (A : Matrix ι κ ℝ) :
-    ((1 - McSmooth n c A) - (c / ((n : ℝ) + c)) • (1 : Matrix ι ι ℝ)).PosSemidef := by
-  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
-  refine loewner_of_forms ?_ ?_ fun y => ?_
-  · rw [transpose_sub, transpose_one, McSmooth_symm hn hc]
-  · rw [Matrix.transpose_smul, transpose_one]
-  · rw [smul_mulVec, one_mulVec, dotProduct_smul, sub_mulVec, one_mulVec, dotProduct_sub,
-      smul_eq_mul]
-    have h := dot_McSmooth_le hn hc A y
-    have hs := dot_self_split A y
-    have hP := dot_colProj A y
-    have h0 := dot_self_nonneg'' (y - colProj A *ᵥ y)
-    have e : (n : ℝ) / (n + c) = 1 - c / (n + c) := by field_simp; ring
-    rw [e] at h
-    have h1 : 0 ≤ c / ((n : ℝ) + c) := by positivity
-    have h2 : c / ((n : ℝ) + c) ≤ 1 := by rw [div_le_one (by linarith)]; linarith
-    nlinarith [mul_nonneg (sub_nonneg.mpr h2) h0]
 
 end SpecAB
 
@@ -456,14 +345,6 @@ lemma QcScore_le_submatrix (hn : 1 ≤ n) (hc : 0 < c) (e : κ₁ → κ₂) (he
   rw [QcScore_eq_Jc_min hn hc (A₂.submatrix id e), ← Jc_pad e he]
   exact QcScore_le_Jc hn hc A₂ Y _
 
-/-- **[P1] `lem:spec`(d)**: `M_A ⪯ M_{A'}` when `A'` adjoins columns to `A`. -/
-lemma McSmooth_mono_submatrix (hn : 1 ≤ n) (hc : 0 < c) (e : κ₁ → κ₂)
-    (he : Function.Injective e) (A₂ : Matrix ι κ₂ ℝ) :
-    (McSmooth n c A₂ - McSmooth n c (A₂.submatrix id e)).PosSemidef := by
-  refine loewner_of_forms (McSmooth_symm hn hc A₂) (McSmooth_symm hn hc _) fun y => ?_
-  rw [dot_McSmooth, dot_McSmooth]
-  linarith [QcScore_le_submatrix hn hc e he A₂ y]
-
 /-- **X.md §1(ii)**: `Q^{(c)}` is nondecreasing in `c`. -/
 lemma QcScore_mono_c (hn : 1 ≤ n) {c₁ c₂ : ℝ} (h₁ : 0 < c₁) (h : c₁ ≤ c₂)
     (A : Matrix ι κ₁ ℝ) (Y : ι → ℝ) : QcScore n c₁ A Y ≤ QcScore n c₂ A Y := by
@@ -476,14 +357,6 @@ lemma QcScore_mono_c (hn : 1 ≤ n) {c₁ c₂ : ℝ} (h₁ : 0 < c₁) (h : c�
   have h3 := dot_self_nonneg'' (McMin n c₂ A Y)
   have hcn : c₁ / n ≤ c₂ / n := div_le_div_of_nonneg_right h hn'.le
   nlinarith [mul_le_mul_of_nonneg_right hcn (add_nonneg h2 h3)]
-
-/-- **X.md §1(ii)**: `M^{(c)}` is nonincreasing in `c`. -/
-lemma McSmooth_anti_c (hn : 1 ≤ n) {c₁ c₂ : ℝ} (h₁ : 0 < c₁) (h : c₁ ≤ c₂)
-    (A : Matrix ι κ₁ ℝ) : (McSmooth n c₁ A - McSmooth n c₂ A).PosSemidef := by
-  have h₂ : 0 < c₂ := lt_of_lt_of_le h₁ h
-  refine loewner_of_forms (McSmooth_symm hn h₁ A) (McSmooth_symm hn h₂ A) fun y => ?_
-  rw [dot_McSmooth, dot_McSmooth]
-  linarith [QcScore_mono_c hn h₁ h A y]
 
 end Mono
 
@@ -507,24 +380,11 @@ lemma QcScore_antitone_cols (hn : 1 ≤ n) (hc : 0 < c) (A : Matrix ι κ ℝ) {
   rw [colSub_eq_submatrix A h]
   exact QcScore_le_submatrix hn hc _ (inclSub_injective h) _ Y
 
-/-- **[P1] `lem:spec`(d)** for column subsets `S ⊆ T`: `M^{(c)}_S ⪯ M^{(c)}_T`. -/
-lemma McSmooth_mono_cols (hn : 1 ≤ n) (hc : 0 < c) (A : Matrix ι κ ℝ) {S T : Finset κ}
-    (h : S ⊆ T) :
-    (McSmooth n c (colSub A T) - McSmooth n c (colSub A S)).PosSemidef := by
-  rw [colSub_eq_submatrix A h]
-  exact McSmooth_mono_submatrix hn hc _ (inclSub_injective h) _
-
 /-- **[P1] `lem:spec`(d)**: `Q_T ≤ Q_S` for `S ⊆ T`. -/
 lemma Qscore_antitone_cols (hn : 1 ≤ n) (A : Matrix ι κ ℝ) {S T : Finset κ} (h : S ⊆ T)
     (Y : ι → ℝ) : Qscore n (colSub A T) Y ≤ Qscore n (colSub A S) Y := by
   rw [Qscore_eq_QcScore_one hn, Qscore_eq_QcScore_one hn]
   exact QcScore_antitone_cols hn one_pos A h Y
-
-/-- **[P1] `lem:spec`(d)**: `M_S ⪯ M_T` for `S ⊆ T`. -/
-lemma Msmooth_mono_cols (hn : 1 ≤ n) (A : Matrix ι κ ℝ) {S T : Finset κ} (h : S ⊆ T) :
-    (Msmooth n (colSub A T) - Msmooth n (colSub A S)).PosSemidef := by
-  rw [← McSmooth_one hn, ← McSmooth_one hn]
-  exact McSmooth_mono_cols hn one_pos A h
 
 end ColumnSubsets
 

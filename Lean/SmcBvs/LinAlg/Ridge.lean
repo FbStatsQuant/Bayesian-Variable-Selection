@@ -67,9 +67,6 @@ lemma ridgeK_symm (hK : (Aᵀ * A + R).PosDef) : (Aᵀ * A + R)ᵀ = Aᵀ * A + 
 lemma ridgeK_mul_inv (hK : (Aᵀ * A + R).PosDef) : (Aᵀ * A + R) * (Aᵀ * A + R)⁻¹ = 1 :=
   Matrix.mul_nonsing_inv _ (Matrix.isUnit_iff_isUnit_det _ |>.mp hK.isUnit)
 
-lemma ridgeK_inv_mul (hK : (Aᵀ * A + R).PosDef) : (Aᵀ * A + R)⁻¹ * (Aᵀ * A + R) = 1 :=
-  Matrix.nonsing_inv_mul _ (Matrix.isUnit_iff_isUnit_det _ |>.mp hK.isUnit)
-
 lemma ridgeK_inv_symm (hK : (Aᵀ * A + R).PosDef) : ((Aᵀ * A + R)⁻¹)ᵀ = (Aᵀ * A + R)⁻¹ := by
   rw [Matrix.transpose_nonsing_inv, ridgeK_symm hK]
 
