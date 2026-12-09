@@ -35,3 +35,4 @@ import SmcBvs.ThmS.Proof
 import SmcBvs.Cor2G.Statement
 import SmcBvs.Cor2G.Proof
 import SmcBvs.Thm4.Statement
+import SmcBvs.Thm4.Proof

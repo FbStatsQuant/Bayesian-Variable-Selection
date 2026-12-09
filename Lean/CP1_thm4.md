@@ -1,14 +1,15 @@
 # Checkpoint 1: Theorem 4 statement (Lean)
 
-**Status: SUBMITTED for HQ fidelity review (2026-12-09).** Not signed.
+**Status: RESUBMITTED after HQ pre-freeze conditions (2026-12-09).** Applies the four pre-freeze fixes, HQ Decision 1 (Option A approved), Decision 2 (`D-T4-13` class-wide tail included), and doc/plan updates requested on `a18b8996`.
 
 Task THM4. Branch `lean/thm4`.
 Manuscript statement: `Manuscript/jrssb_draft/sections/04_main_results.tex` (`\label{thm:smc}`, l.444–536), setting
 `sections/02_model_method.tex` (`\label{sec:set-smc}` l.205–330, `\label{sec:model-output}` l.373–445, eq. `\label{eq:Mn}`
 l.266–268), conditions `sections/03_assumptions.tex` (Table `\label{tab:smc-rows}`, l.292–356), proof
 `appendix/A6_thm4.tex` (rendered **§A.7**, `\label{app:thm4}`), department source `Theory_work/Dept/t4/THM4.md`.
-Lean file: `Lean/SmcBvs/Thm4/Statement.lean` (9 main declarations; proofs `sorry` at CP1).
-Imports: only `SmcBvs.Posterior.ClosedForm` and `SmcBvs.Probability.Gaussian` (single-file desktop rule).
+Lean files:
+- `Lean/SmcBvs/Thm4/Statement.lean` — 100% sorry-free definitions and structures (imports only `SmcBvs.Posterior.ClosedForm` and `SmcBvs.Probability.Gaussian`).
+- `Lean/SmcBvs/Thm4/Proof.lean` — 9 main theorem declarations against `SmcBvs.Thm4.Statement` (bodies `sorry` at CP1; wired alongside `Statement` in `Lean/SmcBvs.lean`, matching `ThmD`/`ThmS`/`Cor2G`).
 
 **Manuscript vs `THM4.md`.** The two statements agree clause by clause (checked: Parts 1–5, Random calibration,
 Guarded delivery, Worst case). Differences are editorial only: "the engine's final call" (THM4) vs "the final call of
@@ -16,7 +17,7 @@ the implementation" (manuscript); THM4 writes `D = N(T+L+5)`, the manuscript `N_
 sampler", "list-renormalised inclusion probabilities", "the 1M engine"; THM4 Part 5(d) says "Σ as in §3", the
 manuscript "given in the proof … depends on the data, the grid and `L`, not on `N`". No mathematical difference.
 
-## 0. The Lean statements (9 main declarations in `SmcBvs/Thm4/Statement.lean`)
+## 0. The Lean statements (9 main declarations in `SmcBvs/Thm4/Proof.lean`)
 
 No `variable` blocks, no `[Fact …]`, no new instances; every hypothesis is an explicit argument of every main theorem.
 The only typeclass binders are `[MeasurableSpace Ω']` (the probability space) and `[Fintype E]` (worst-case class).
@@ -67,14 +68,14 @@ The only typeclass binders are `[MeasurableSpace Ω']` (the probability space) a
 | S3 | The moves (i)–(iv), uniform order, independence proposal as in I3 | `drawStep`, `drawOrder` | none |
 | S4 | Recording before the draw in the 4 measured rounds; `PIP̂_{r,j}` = mean of the `4N` recordings | `hRec` (`enterState` = state entering the step), `pipHat` | none |
 | S5 | Every start draw and independence proposal scored; every scored model in `Ω`; `HPM̂` = `≻`-largest scored model | `ScoredSpec D ss Cal U Sc HPMhat` (`sub_omega`, `draws_mem`, `hpm_mem`, `hpm_max`) | **D-T4-6** |
-| S6 | Guarded call differs only in that it may stop at a checkpoint; completed status ⇒ all operations executed with the same variates | `GuardedSpec D ss c U HPMhat Cev ZhatG pipG hpmG` (`Cev` measurable; on `Cev` delivered outputs = uninterrupted outputs) | **D-T4-7** |
+| S6 | Guarded call differs only in that it may stop at a checkpoint; completed status ⇒ all operations executed with the same variates | `GuardedSpec D ss c U Sc HPMhat Cev ZhatG pipG ScG hpmG` (`Cev` measurable; on `Cev` delivered `ZhatG`, `pipG`, `ScG`, `hpmG` = uninterrupted `Zhat`, `pipHatR`, `Sc`, `HPMhat`) | **D-T4-7** |
 
 ### 1.2 The theorem (`04` l.444–536)
 
 | # | Clause | Lean form | Dev. |
 |---|---|---|---|
 | T-0 | l.445–449: assume D, I1–I5, S1–S5; probabilities over the final random numbers at fixed data and calibration; island streams of any dependence unless stated; all `R, N ≥ 1` | every main: `(hD : ValidData D)`, `(hR : 1 ≤ R)`, `c : Calib` (`N ≥ 1` in its type, `T ≥ 1` since `GridSpace 0` is empty), `(hP : IsProbabilityMeasure P)`, `(hU : ∀ r, IsIIDUniformStream …)`; independence only as an explicit premise of the clauses that need it | none |
-| P1-a | l.452: `E W_r = E W = 1`, `E[W_r PIP̂_{r,j}] = PIP_j` | `thm_smc_part1` conjuncts 1–3 (Bochner `∫`; a non-integrable or non-measurable integrand would give `0 ≠ 1`) | none |
+| P1-a | l.452: `E W_r = E W = 1`, `E[W_r PIP̂_{r,j}] = PIP_j` | `thm_smc_part1` conjuncts 1–3: explicit `Integrable ... ∧ ∫ ... = 1` / `pipPost D j` (uniform with Part 3) | none |
 | P1-b | l.453: `P(aẐ > Z) ≤ a` for `a ∈ (0,1)` | `P {ω | Zev D < a * ZhatPool …} ≤ ofReal a` | none |
 | P1-c | l.454: `0 < W_* ≤ M_n` | on every outcome with stream entries in `[0,1)` (`StreamInUnit`) **and** `∀ᵐ` | **D-T4-8** |
 | P2-a | l.456–459: `V := (M_n−1){1−(1−1/N)^T} ≤ (M_n−1)min{1,T/N}`; `Var W_r ≤ V`, `Var W ≤ V`, `≤ V/R` for independent islands | `Vbound`; `evariance … ≤ ofReal V` (lower-integral variance) | **D-T4-9** |
@@ -93,10 +94,10 @@ The only typeclass binders are `[MeasurableSpace Ω']` (the probability space) a
 | P5-d | l.508–511: island vector `⇒ 𝒩_{p+1}(0, Σ)`, `Σ` possibly singular, given in the proof, depends on data, grid, `L`, not on `N`; pooled `⇒ 𝒩_{p+1}(0, Σ/R)` for independent islands | `sigmaMat D ss g` (eq. `A6:e-Sigma`, depends on `D, ss, g` only); `(sigmaMat D ss g).PosSemidef`; `∀ F : E →ᵇ ℝ, ∫ F(Vtil …) dP → ∫ F d(normalLaw (p+1) Σ)` (the definition of `⇒` at `A6` l.766); pooled under `∀ k, iIndepFun …` with `(1/R) • Σ` | **D-T4-10** |
 | RC-1 | l.514–515: calibration (grid, `N`, `L`) random, independent of final streams ⇒ Parts 1–4 conditionally on it | `thm_smc_random_calib_fixedN`: `C : Ω' → Calib` measurable, `IndepFun C U P`; every clause of Parts 1–4 as `CondMeanEq` / `CondMeanLE` / `CondProbLE` / `CondAbsMeanLE` with `T, N, L` of `C`; Part 4 via the outer measure of `{S ∉ Sc}` (cf. `A6` l.904–909) | **D-T4-11** |
 | RC-2 | l.515–519: in Part 5 `N` deterministic; grid and `L` random, same for every `N`, final streams of each run independent of them ⇒ (a)–(c) a.s., (d) conditional laws `→ 𝒩(0, Σ)` (`Σ/R` pooled, independent islands), `Σ` at the realised grid and `L` | `thm_smc_random_calib_asymp`: `G : Ω' → GridL` measurable, `∀ k, IndepFun G (U k) P`; (a)–(c) `∀ᵐ`; (a) tail bounds as `CondProbLE` given `G`; (d) the kernel `Q_N^g = condLawIsland D ss (P.map (U k)) r (calOf g k)` (`A6` l.933–938): measurable in `g`, is the conditional law (`P(Ṽ_N ∈ E, G ∈ A) = ∫_{G∈A} Q_N^G(E)`), and `Q_N^g ⇒ 𝒩(0, Σ(g))` for **every** `g`; pooled likewise | **D-T4-11** |
-| GD | l.521–529: guarded ideal call, completion event `C`; on `C` same output (S6); every fixed-`N` error-event bound bounds `P(C ∩ error)`; `E[1_C W_*] ≤ 1`, `E[1_C W_r PIP̂_{r,j}] ≤ PIP_j`, `E[1_C (W_* − 1)²] ≤ V` (`V/R` pooled, independent islands); nothing conditional on `C`, nothing for a stopped call | `thm_smc_guarded`: `∀ Φ`, `P {ω ∈ Cev ∧ Φ(delivered)} ≤ P {Φ(uninterrupted)}` (all error events of Parts 1–4 and 5(a) at fixed `N` are of this form); the moment bounds as set-lower-integrals over `Cev` of the delivered quantities (= delivered quantities counted as zero off `C`) | **D-T4-7** |
-| WC-1 | l.531: `V` cannot be improved for given `M_n, N, T` over finite targets with arbitrary invariant moves | `WorstCaseInstance E T` (finite `E`, `π₀ > 0`, `d`, grid, Markov `K_t` with `q_{ξ_t}K_t = q_{ξ_t}`), island law `wcPmf` (i.i.d. start, multinomial resampling, independent moves), `wcW`, `wcMean`, `wcVar`, `wcM`; (i) `∀ E inst N, E W = 1 ∧ Var W ≤ V(wcM inst)`; (ii) `∀ M ≥ 1, ε > 0, ∃ inst on Fin 2 with wcM = M, Var W > V − ε` | **D-T4-12** |
+| GD | l.521–529: guarded ideal call, completion event `C`; on `C` same output (S6); every fixed-`N` error-event bound bounds `P(C ∩ error)`; `E[1_C W_*] ≤ 1`, `E[1_C W_r PIP̂_{r,j}] ≤ PIP_j`, `E[1_C (W_* − 1)²] ≤ V` (`V/R` pooled, independent islands); nothing conditional on `C`, nothing for a stopped call | `thm_smc_guarded`: takes `ScoredSpec` (`Sc`, `HPMhat`) and `GuardedSpec` (including guarded scored set `ScG`); `∀ Φ`, `P {ω ∈ Cev ∧ Φ(ZhatG, pipG, ScG, hpmG)} ≤ P {Φ(uninterrupted)}`; explicit Part 4 guarded bounds on `P(Cev ∧ S ∉ ScG)` and `P(Cev ∧ hpmG ≠ HPM)`; moment bounds as set-lower-integrals over `Cev` | **D-T4-7** |
+| WC-1 | l.531: `V` cannot be improved for given `M_n, N, T` over finite targets with arbitrary invariant moves | `WorstCaseInstance E T` (finite `E`, `π₀ > 0`, `d`, grid, Markov `K_t` with `q_{ξ_t}K_t = q_{ξ_t}`), island law `wcPmf` (i.i.d. start, multinomial resampling, independent moves), `wcW`, `wcMean`, `wcVar`, `wcProbLE`, `wcProbAbsGt`, `wcM`; (i) `∀ E inst N, E W = 1 ∧ Var W ≤ V(wcM inst)`; (ii) `∀ M ≥ 1, ε > 0, ∃ inst on Fin 2 with wcM = M, Var W > V − ε` | **D-T4-12** |
 | WC-2 | l.532: at `T = 1` positive weights with the given `M_n` with `P(W ≤ a) ≥ 1 − N(1−a)/(M_n−a)` | `∃ inst : WorstCaseInstance (Fin 2) 1, wcM inst = M ∧ 1 − N(1−a)/(M−a) ≤ wcProbLE inst N a` | **D-T4-12** |
-| WC-3 | l.532–534: `N` of order `M_n` needed; by Part 3 `N` of order `(T+1)M_nℓ` enough; `M_n` not supplied by the run | `N ≤ (M−a)/{2(1−a)} → 1/2 ≤ P(W ≤ a)` (`A6` l.1000); `N ≥ 4(T+1)Mℓ/s², 0 < s ≤ 1 → ε_B ≤ s` (`A6` l.1001); last sentence is a comment (`A6` l.1003) | **D-T4-13** |
+| WC-3 | l.532–534: `N` of order `M_n` needed; by Part 3 `N` of order `(T+1)M_nℓ` enough (`A6` l.1001–1003 class-wide evidence probability guarantee); `M_n` not supplied by the run | `N ≤ (M−a)/{2(1−a)} → 1/2 ≤ P(W ≤ a)` (`A6` l.1000); `N ≥ 4(T+1)Mℓ/s², 0 < s ≤ 1 → ε_B ≤ s` (`A6` l.1001); **class-wide** `wcProbAbsGt inst N s ≤ α` under `N ≥ 4(T+1)M log(2/α)/s²` and `N ≥ 4(T+1)Mℓ/s²` (`A6` l.1001–1003); last sentence is a comment (`A6` l.1003) | **D-T4-13** |
 | SC | l.536–537: Scope: primary estimates; enumeration, list outputs, very-large-`p` implementation outside the claim | nothing is claimed about them; no list outputs (`Tlist`, `Z_list`, `PIP_list`) appear in `St` | none |
 
 ### 1.3 Deviations, complete list
@@ -116,25 +117,13 @@ None of these weakens the manuscript statement; each is either an encoding force
 - **D-T4-4 (blocks).** `BlockPartition` is a map `Fin p → Fin J`; empty blocks are allowed (they contribute
   `r(∅) = 1` and `e_b = 1{j=0}`), so the theorem covers every partition of `[p]` into nonempty blocks and more
   (stronger). `1 ≤ J` is automatic from `p ≥ 1`. The graph and `B` are arbitrary, as in the statement.
-- **D-T4-5 (outcome lists of (M2)).** (M2) fixes that each draw has a fixed list of outcomes determined by its kind
-  and input, but not the lists themselves. Chosen: size draw `0..K`; block-size draw of block `b` at input `s_b`:
-  `0..min(|C_b|, s_b)`; subset draw: `((C_b).powersetCard j_b).toList` (a fixed, choice-defined order); order draw:
-  indices into the list of labels not yet placed (increasing); swaps: `j` over `S` sorted increasingly, `l` over
-  `[p] \ S` (resp. `N(j) \ S`) sorted increasingly; Gibbs `[S ∪ {j}, S \ {j}]`; acceptance `[accept, reject]`;
-  ancestors `0..N−1`. Any other fixed choice gives the same laws (C1); the theorem does not depend on it.
-  `catIndex` returns the last outcome if the entry exceeds every cumulative sum (impossible for entries in `[0,1)`
-  with exact probabilities summing to one).
+- **D-T4-5 (outcome lists of (M2); marginal-only invariance).** (M2) fixes that each draw has a fixed list of outcomes determined by its kind and input, but not the lists themselves. Chosen: size draw `0..K`; block-size draw of block `b` at input `s_b`: `0..min(|C_b|, s_b)`; subset draw: `((C_b).powersetCard j_b).toList` (a fixed, choice-defined order); order draw: indices into the list of labels not yet placed (increasing); swaps: `j` over `S` sorted increasingly, `l` over `[p] \ S` (resp. `N(j) \ S`) sorted increasingly; Gibbs `[S ∪ {j}, S \ {j}]`; acceptance `[accept, reject]`; ancestors `0..N−1`. **Marginal-only invariance:** different fixed orderings give different pointwise maps of the stream `u`, but induce the exact same marginal law on every draw and path probability on streams in `[0,1)^ℕ`, leaving every distribution and moment in the theorem invariant. `catIndex` returns the last outcome if the entry exceeds every cumulative sum (impossible for entries in `[0,1)` with exact probabilities summing to one).
 - **D-T4-6 (S5 as a hypothesis; outer measure).** The scored set and `HPM̂` involve models from the calibration, moves
   and searches outside the primary estimates, so S5 is the hypothesis `ScoredSpec` on arbitrary functions
   `Sc : Ω' → Finset (Finset (Fin p))`, `HPMhat : Ω' → Finset (Fin p)` (no measurability assumed). Events such as
   `{S ∉ Sc}` and `{HPM̂ ≠ HPM}` are therefore measured by the outer measure `P`, which is the stronger statement and
   matches `A6` l.904–906 ("`{S ∉ Sc}` need not be a function of `(C, U)`").
-- **D-T4-7 (S6 as a hypothesis; generic event form).** `GuardedSpec` states S6's consequence used by the proof (`A6`
-  l.948–951): on the completion event the delivered outputs equal the uninterrupted ones. "Every probability bound
-  above for an error event at fixed `N` bounds the joint probability of `C` and that error" is formalised as the
-  generic inequality `P(C ∩ E^g) ≤ P(E)` for **every** event `E` defined from the outputs `(Ẑ_r)_r, (PIP̂_{r,j}), HPM̂`
-  (all pooled quantities and `MPM̂` are functions of these), which together with Parts 1–4 and 5(a) gives each
-  bound. Moments "with delivered quantities counted as zero off `C`" are `∫⁻_{Cev}` of the delivered quantities.
+- **D-T4-7 (S6 as a hypothesis; guarded scored sets & generic event form).** `GuardedSpec` states S6's consequence used by the proof (`A6` l.948–951): on `Cev` the delivered outputs `(ZhatG, pipG, ScG, hpmG)` equal the uninterrupted ones `(Zhat, pipHatR, Sc, HPMhat)` (with `ScoredSpec` assumed on the uninterrupted run). "Every probability bound above for an error event at fixed `N` bounds the joint probability of `C` and that error" is formalised as the generic inequality `P(Cev ∩ E^g) ≤ P(E)` for **every** event `E` defined from `(Ẑ_r)_r, (PIP̂_{r,j}), Sc, HPM̂`, **plus** the explicit Part 4 guarded bounds on `P(Cev ∧ S ∉ ScG)` and `P(Cev ∧ hpmG ≠ HPM)` (general and independent islands). Moments "with delivered quantities counted as zero off `C`" are `∫⁻_{Cev}` of the delivered quantities.
 - **D-T4-8 (`0 < W_* ≤ M_n`).** Holds on every outcome whose stream entries lie in `[0,1)` (then no zero-probability
   outcome is ever selected and every state stays in `Ω`), hence almost surely; both forms are stated. On a null set
   of streams with entries outside `[0,1)` the deterministic machine can select a zero-probability outcome, so a
@@ -143,45 +132,20 @@ None of these weakens the manuscript statement; each is either an encoding force
   make the bound vacuous.
 - **D-T4-10 (weak convergence; `Σ`).** `Y_N ⇒ Y` is stated by its definition at `A6` l.766 (`E F(Y_N) → E F(Y)` for
   every bounded continuous `F`), on `EuclideanSpace ℝ (Fin (p+1))`; `normalLaw d Γ` is the law of `Γ^{1/2}G`
-  (`CFC.sqrt`, `stdGaussPi`) as at `A6` l.768–770. `Σ = sigmaMat` is the explicit eq. `A6:e-Sigma` built from explicit
+  (`CFC.sqrt`, `stdGaussPi`, defined once in `Statement.lean`) as at `A6` l.768–770. `Σ = sigmaMat` is the explicit eq. `A6:e-Sigma` built from explicit
   kernels: `stepProb` (step laws of (S3)), `Rker` (law of a round record, `1/m_*!` per bijective order), `Kker`,
   `KTker`, `Gbar`, `Qop`/`QopT`, backward functions `Hback`, `ζ_t = Γ_t(1)` (`GammaOp`, `GammaOpT`), `μ_t = q_{ξ_t}`
   (`muT`), `μ_T = π̄ = π𝐊_T` (`piBar`), `f_0 = 1`, `f_j = h_j − PIP_j` (`fVec`). "Possibly singular" is covered:
   `PosSemidef` only. `Σ` is a function of `(D, ss, g)` only, so "not on `N`" is by construction.
-- **D-T4-11 (conditional statements).** "Holds conditionally on `C`" is stated in integrated form over every
-  measurable set of calibrations: `CondMeanEq` (`E[f|C] = β(C)`, with `Integrable f`), `CondMeanLE` (`E[f|C] ≤ β(C)`
-  for `f ≥ 0`, lower integrals), `CondProbLE` (`P(E|C) ≤ β(C)`, outer measure on the left), `CondAbsMeanLE`
-  (`|E[f|C]| ≤ β(C)`, `Integrable f`). These are equivalent to the a.s. conditional statements (definition of
-  conditional expectation) and avoid any junk value for unbounded right sides (e.g. `3(T+1)M_n/N` with random `T`).
-  The conditional variance bound is `E[(W_* − 1)² | C] ≤ V(C)` together with `E[W_* | C] = 1`, as in `A6` l.899.
-  Part 5(d) states the paper's explicit `Q_N^g` (law of `Ṽ_N` at calibration `(g, N)` under the law of `U^{(N)}`),
-  its measurability in `g`, the conditional-law identity, and convergence for **every** `g` (stronger than "every
-  realised value").
-- **D-T4-12 (worst-case class).** The island of the class is given by its exact law on histories (`wcPmf`: i.i.d.
-  `π₀` start, at each stage multinomial ancestors with weights `e^{Δ_t d}` and independent `K_t` moves), which is
-  the class description of `A6` l.969–972 verbatim; `W`, `E W`, `Var W`, `P(W ≤ a)` are finite sums. The existence
-  claims are made on `E = Fin 2` (stronger than "some finite set"; the paper's example is two-point). `M ≥ 1`
-  (including the trivial `M = 1`) instead of `M > 1` (stronger).
-- **D-T4-13 (worst-case "enough").** "By part 3 a number of order `(T+1)M_nℓ` is enough" is formalised as the
-  arithmetic `N ≥ 4(T+1)Mℓ/s² ⇒ ε_B ≤ s` (`A6` l.1001), which with `thm_smc_part3` gives the method's sampler all
-  errors `≤ s` w.p. `≥ 1−α`. The proof's additional remark that the evidence tails hold over the whole class
-  (`A6` l.1001–1003) is **not** stated (it is a remark of the proof, not of the statement). **HQ decision:** add it as
-  a further conjunct if wanted (≈ 60 LOC of proof on top of Lemmas 9–10 for the class).
+- **D-T4-11 (conditional statements; outer measure on nonmeasurable events).** "Holds conditionally on `C`" is stated in integrated form over every measurable set of calibrations: `CondMeanEq` (`E[f|C] = β(C)`, with `Integrable f`), `CondMeanLE` (`E[f|C] ≤ β(C)` for `f ≥ 0`, lower integrals), `CondProbLE` (`P(E ∩ C⁻¹' A) ≤ ∫⁻_{C ∈ A} ENNReal.ofReal(β(C)) ∂P`, outer measure on the left), `CondAbsMeanLE` (`|E[f|C]| ≤ β(C)`, `Integrable f`). In particular, `CondProbLE` uses outer-measure monotonicity on potentially nonmeasurable Part 4 events (`{S ∉ Sc}`, `{HPMhat ≠ HPM}`), dominating them via the jointly measurable compulsory-scoring event `B_S^r` (`A6` l.904–909). These are equivalent to the a.s. conditional statements and avoid junk values for unbounded right sides (`3(T+1)M_n/N` with random `T`). Variance bound: `E[(W_* − 1)² | C] ≤ V(C)` together with `E[W_* | C] = 1` (`A6` l.899). Part 5(d) states `Q_N^g` (law of `Ṽ_N` at `(g, N)` under `P.map (U k)`), measurability in `g`, disintegration, and convergence for **every** `g`.
+- **D-T4-12 (worst-case class).** The island of the class is given by its exact law on histories (`wcPmf`: i.i.d. `π₀` start, multinomial ancestors with weights `e^{Δ_t d}`, independent `K_t` moves, `A6` l.969–972 verbatim); `W`, `E W`, `Var W`, `wcProbLE`, `wcProbAbsGt` are finite sums. Existence claims are on `E = Fin 2` (stronger than "some finite set") and cover `M ≥ 1` (stronger than `M > 1`). Witnesses: for `M = 1`, uniform `π₀ = (1/2, 1/2)`, `d = 0`, identity moves on any grid gives `Var W = 0 = V`; for `M > 1`, two-point `π₀ = (q, 1-q)` with `q = (M-1)/(M-a)`, `w = (a, M)`, `d = log w`, identity moves: `Var W` approaches `V` in the collapsed-grid limit `ξ_t = tε` (`t < T`, `ξ_T = 1`) as `ε ↓ 0` and `a ↓ 0` (whereas for `T = 1`, grid `(0, 1)` directly witnesses `P(W ≤ a) ≥ 1 - N(1-a)/(M-a)`).
+- **D-T4-13 (worst-case "enough" — INCLUDED, HQ Decision 2).** In addition to the arithmetic implication `N ≥ 4(T+1)Mℓ/s² ⇒ ε_B ≤ s` (`A6` l.1001) and the `N = O(M)` lower bound, `thm_smc_worst_case` explicitly states the class-wide evidence probability guarantee (`A6` l.1001–1003): for every `WorstCaseInstance`, `0 < s ≤ 1`, and `0 < α < 1`, `N ≥ 4(T+1)M log(2/α)/s²` (and `N ≥ 4(T+1)Mℓ/s²`) gives `wcProbAbsGt inst N s ≤ α` (`P(|W - 1| > s) ≤ α`). Only the informal comment `"M_n can be very large and the run does not supply it"` (`A6` l.1003) is unstated.
 
 ### 1.4 Proof-prose notes (statement unaffected)
 
-- **PD-T4-1 (`A6_thm4.tex` l.633, Part 3 case split).** The proof says "If `ε_* = ε_B`, then `ε_B ≤ 1` by the
-  definition of `ε_*`". This fails when `ε_H = ε_B > 1` (e.g. at `M_n = 8`, where `ε_H/ε_B = √(M_n/8) = 1`): the
-  `else` branch sets `ε_* = ε_H`, which numerically equals `ε_B`, although `ε_B > 1`. Resolution in Lean: split on
-  `ε_B ≤ 1 ∧ ε_B ≤ ε_H` (then `ε_* = ε_B`; apply Lemma `A6:lem10` (B)) versus the `else` case (then `ε_* = ε_H`; apply
-  Lemma `A6:lem10` (H)). The case decision still depends only on `α, R, p, T, N, M_n`. The statement (`epsStar`) is
-  unchanged.
-- **PD-T4-2 (`A6_thm4.tex` l.135 vs l.904–908, scoring).** l.135 informally calls the scoring (S5) "a deterministic
-  function of the results". But S5 and l.904–908 allow models inherited from the calibration (and other models) in
-  `Sc`, so `{S ∉ Sc}` need not be a function of the draws. The proof uses only the compulsory-scoring event
-  `B_S^r = {no π₀-draw of island r equals S}`, which is a deterministic function of island `r`'s draws, together with
-  `{S ∉ Sc} ⊆ B_S^r` from S5. The Lean statement already follows this: `ScoredSpec` is a hypothesis on arbitrary
-  `Sc`, and the events are measured by the outer measure (D-T4-6). Statement unaffected.
+- **PD-T4-1 (`A6_thm4.tex` l.633, Part 3 case split).** The proof says "If `ε_* = ε_B`, then `ε_B ≤ 1` by the definition of `ε_*`". In **abstract weights** this fails when `ε_H = ε_B > 1` (e.g. `p = 1, M = 8`, where `ε_H/ε_B = √(M/8) = 1`; e.g., two-state `π₀ = (1/16, 15/16)`, `e^d = (1, 1/15)`): the `else` branch sets `ε_* = ε_H`, which numerically equals `ε_B`, although `ε_B > 1`. Resolution in Lean: split on `ε_B ≤ 1 ∧ ε_B ≤ ε_H` (then `ε_* = ε_B ≤ 1`; apply Lemma `A6:lem10` (B)) versus the `else` case (then `ε_* = ε_H`; apply Lemma `A6:lem10` (H)). The case decision still depends only on `α, R, p, T, N, M_n`. Statement unchanged.
+- **PD-T4-2 (`A6_thm4.tex` l.135 vs l.904–908, scoring).** l.135 informally calls the scoring (S5) "a deterministic function of the results". But S5 and l.904–908 allow models inherited from the calibration (and other models) in `Sc`, so `{S ∉ Sc}` need not be a function of the draws. The proof uses only the compulsory-scoring event `B_S^r = {no π₀-draw of island r equals S}`, which is a deterministic function of island `r`'s draws, together with `{S ∉ Sc} ⊆ B_S^r` from S5. The Lean statement already follows this: `ScoredSpec` is a hypothesis on arbitrary `Sc`, and the events are measured by the outer measure (D-T4-6). Statement unaffected.
+- **PD-T4-3 (`A6:lemGauss` — HQ Decision 1, Option A APPROVED unanimously).** Instead of rebuilding the Gaussian-smoothing proof of `A6` l.773–860 (`A6:lemG` `(G2)`/`(G4)` + Steps A–E) and the intermediate uniform `L²` bound of `A6` l.757–758, `A6:lemGauss` is proved via Mathlib's Lévy continuity theorem (`ProbabilityMeasure.tendsto_of_tendsto_charFun`, `LevyConvergence.lean`), `charFun_multivariateGaussian`, `normalLaw d Γ = multivariateGaussian 0 Γ`, and Lemma 12 measurability of `Vtil`/`VtilPool` (covering singular PSD `Σ`). Same lemma in the same role; unused `A6:lemG` and intermediate `L²` items are omitted (as `A6` itself cites Durrett).
 
 ### 1.5 Non-claims (explicitly absent)
 
@@ -211,40 +175,34 @@ Mathlib at `lake-manifest.json` rev (Lean `v4.35.0-rc2`); all names below verifi
 | Variance | `evariance` — `Probability/Moments/Variance.lean` l.58 |
 | CLT | `Probability/CentralLimitTheorem.lean`: univariate i.i.d. only — **not usable** (no martingale / Lindeberg CLT); the paper does not need it |
 
-### 2.2 Built in-house (with sizing)
+### 2.2 Built in-house (with sizing; Option A approved)
 
-1. **Positive weights, Lemma 0 (backward sampler law), `Mn ∈ [1,∞)`** (`A6:lemP`, `A6:lem0`): ~350 LOC.
+1. **Positive weights, Lemma 0 (backward sampler law), `Mn ∈ [1,∞)`** (`A6:lemP`, `A6:lem0`): ~350 LOC (`FTable` identities restricted to `k ≤ K` and reachable residuals).
 2. **Stream machine** (`A6:lem1` (a) fresh variates at stopping indices, (b) freezing, (c) product structure; (C4)
-   draw bound; `A6:lem12` Borel measurability on `𝖦_T × [0,1)^κ̄`): ~700 LOC. The deterministic `islandRun` of `St`
-   is the object these lemmas are about; (c) identifies its law with the product of `π₀`, ancestor laws and `Rker`.
-3. **Island structure (P1)–(P3), reversibility, stationary recording** (`A6:lem2`–`A6:lem4`): ~550 LOC.
-4. **Feynman–Kac rescaling, exact values, martingale decomposition** (`A6:lem5`, `A6:lem6`, eq. `A6:e-H`): ~350 LOC.
+   draw bound; `A6:lem12` Borel measurability on `Calib × ([0,1)^ℕ)^R` via countable disjoint union over `(T, N, L)` fibers `GridSpace T × streams`, `IsIIDUniformStream` → finite-window `Measure.pi`, and per-step cursor-threading law + measurability): ~700 LOC.
+3. **Island structure (P1)–(P3), reversibility, stationary recording** (`A6:lem2`–`A6:lem4`): ~550 LOC (kernel support on `Ω`, marginalizing independence proposal `ξ` before state-kernel reversibility, distinguishing `TerminalRecord` from model states `Finset (Fin p)`, accounting for `(P3)` particle-vs-round permutation).
+4. **Feynman–Kac rescaling, exact values, martingale decomposition** (`A6:lem5`, `A6:lem6`, eq. `A6:e-H`; designed at `WorstCaseInstance` class generality from the start): ~350 LOC.
 5. **Parts 1–4** (variance recursion, `A6:lem8`, `A6:lem9` triangle/iterates, `A6:lem10`, union bound, layer cake,
    bias, best model): ~800 LOC.
 6. **Part 5(a)–(c)** (Borel–Cantelli over `N`): ~150 LOC. **Part 5(d) Steps 1–5** (mean-square consistency,
    conditional variances, `|e^{ix} − 1 − ix + x²/2| ≤ |x|³/6`, stage induction, `1/z_T → 1/c` perturbation, pooled
    CF product): ~420 LOC.
 7. **Random calibration** (freezing ⇒ integrated conditional forms; Borel–Cantelli per `T`; `Q_N^g`): ~300 LOC.
-8. **Guarded delivery** ~60 LOC; **worst case** (two-point example, genealogy `(1−1/N)^T`, continuity in `ε`) ~400 LOC.
-9. **`A6:lemGauss`** — HQ decision between:
-   - **Option A (~40 LOC, recommended):** `normalLaw d Γ = multivariateGaussian 0 Γ` (via `map_pi_eq_stdGaussian`;
-     ~25 LOC), CF from `charFun_multivariateGaussian`, then `ProbabilityMeasure.tendsto_of_tendsto_charFun` +
-     `tendstoInDistribution_iff_forall_integral_rclike_tendsto`. Mathlib's Lévy theorem is stronger than
-     `A6:lemGauss` (no finite support, no `L²` bound needed), so the lemma is a corollary; the `L²` hypothesis of the
-     paper is simply not used. Same lemma in the same role; only its proof is replaced by a library citation (as
-     `A6` itself cites Durrett for Fubini and the normal CF).
-   - **Option B (~350 LOC):** the literal Gaussian-smoothing proof of `A6` l.821–860 (Steps A–E: smoothed density
-     `u_{N,σ}`, uniform CF convergence on balls, density convergence, tail truncation, removal of smoothing), plus
-     `A6:lemG` (G2), (G4) by Fubini.
+8. **Guarded delivery** ~60 LOC; **worst case** (two-point example, genealogy `(1−1/N)^T`, continuity in `ε`, class-wide evidence tail `D-T4-13`) ~420 LOC.
+9. **`A6:lemGauss` — HQ Decision 1: Option A APPROVED (~40 LOC):** `normalLaw d Γ` is defined once in `Statement.lean` (imported by `GaussianLimit.lean`, never duplicated), proved equal to `multivariateGaussian 0 Γ` via `map_pi_eq_stdGaussian`, CF from `charFun_multivariateGaussian`, then `ProbabilityMeasure.tendsto_of_tendsto_charFun` + `tendstoInDistribution_iff_forall_integral_rclike_tendsto` + Lemma 12 measurability of `Vtil`/`VtilPool` (covering singular PSD `Σ`). Unused `A6:lemG` density/convolution steps (`G2`, `G4`, smoothing `Steps A–E`) and intermediate uniform `L²` bound (`A6` l.757–758) are dropped.
 
-Total in-house estimate: ~4,000–4,500 LOC (Option A) across the modules of `Lean/tasks/THM4/PLAN.md` §3.
+Total in-house estimate: ~4,000–4,500 LOC (Option A) across `Lean/tasks/THM4/PLAN.md` §3.
 
-### 2.3 Notes for the proof teams
+### 2.3 Bridge Targets & Notes for the Proof Teams
 
-- `normalLaw` and `Measure.map` of `Vtil` are only meaningful for measurable maps; `Vtil` is measurable by `A6:lem12`
-  (a finite composition of Borel functions of finitely many stream coordinates).
-- `piPost = ϖ m / Zev` and `qPhi D ss 1 = piPost` on `Ω` are the bridge from `postProb` to the sampler's weights.
-- `Rker` sums to one for every `x ∈ Ω` (exactly one independence factor per bijective order); `KTker` is a product.
+- **Single `psdSqrt` / `normalLaw`:** `Statement.lean` defines the sole `normalLaw` (via `CFC.sqrt` and `stdGaussPi`); `GaussianLimit.lean` imports `Statement.lean` at integration so there is no duplicate definition.
+- **Bridge targets to `Statement.lean`:**
+  - `WorstCaseCore` → `WorstCaseInstance`, `wcPmf`, `wcW`, `wcMean`, `wcVar`, `wcProbLE`, `wcProbAbsGt`, `wcM`;
+  - `ReversibilityCore` → `drawBackward`, `stepProb`, `Rker`, `Kker`, `KTker`, `piBar`, `hRec` (`FTable` restricted to `k ≤ K` and reachable residuals; support on `Ω`; marginalizing `ξ` in `stepProb .indep`);
+  - `AbstractFeynmanKac` (at `WorstCaseInstance` class generality from the start) → Parts 1–3 & worst-case evidence tail (`P1`–`P3`, `Gbar`, `Qop`/`QopT`, `Hback`, `GammaOp`/`GammaOpT`);
+  - `AbstractStreamCore` + `ListCatCore` → `islandRun`, `stageStep`, `termStep`, `catIndex`/`catDraw`/`seqMap`/`drawOrder` (countable-disjoint-union measurability on `Calib × streams`, `IsIIDUniformStream` → finite-window product law, per-step cursor-threading law + measurability, `(P3)` particle-vs-round permutation);
+  - `AbstractCltCore` + `GaussianLimit` → `sigmaMat`, `normalLaw`, `Vtil`, `VtilPool`, Part 5(d) CLT (`tendsto_of_tendsto_charFun`);
+  - `RandomCalibCore` + `PosteriorOrderCore` + `AnalyticHelpers` → `Lemma P`, `modelGt`/`hpmPost`, `CondProbLE/MeanEq/MeanLE/AbsMeanLE`, `condLawIsland`/`condLawPool`, `GuardedSpec`, `ScoredSpec`, Borel–Cantelli, Hoeffding/iterates/layer-cake.
 
 ## 3. Non-vacuity witnesses (sketch)
 
@@ -252,15 +210,17 @@ Common: `n = 3`, `p = 1`, `D` with `x = (0,1,2)`, `y = (0,1,0)` (both non-consta
 `Ω = {∅, {0}}`); `ss`: `J = 1`, `blockOf = 0`, `nbr = ∅` (symmetric, loop-free), `B = 0`; grid `T = 1`, `ξ = (0, 1)`;
 `N = 1`; `L = 0`; `R = 1`. Probability space `Ω' = ℕ → ℝ`, `P = Measure.infinitePi (fun _ => volume.restrict (Ico 0 1))`,
 `U ω 0 = ω` (`IsIIDUniformStream` holds by the product structure).
-- **Parts 1–3, guarded, random calibration**: the hypotheses above (guarded: `Cev = univ`, delivered = uninterrupted;
-  random calibration: `C` constant, `G` constant, independent of everything).
-- **Part 4, Part 5(b)**: `Sc ω` = the finset of all `π₀`-draws of the run (nonempty, `⊆ Ω`), `HPMhat ω` its
-  `≻`-largest element; `ScoredSpec` holds.
+- **Parts 1–3, guarded, random calibration**: the hypotheses above (`ScoredSpec`: `Sc ω` = finset of `π₀`-draws of the run, `HPMhat ω` its `≻`-largest element; guarded: `Cev = univ`, `ZhatG = Zhat`, `pipG = pipHatR`, `ScG = Sc`, `hpmG = HPMhat`; random calibration: `C` constant, `G` constant, independent of everything).
+- **Part 4, Part 5(b)**: same `Sc`, `HPMhat` (`ScoredSpec` holds).
 - **Part 5**: `U k = U` for every `k` (one stream reused by all runs — allowed, "in any way").
-- **Worst case**: `E = Fin 2`, `π₀ = (q, 1−q)`, `q = (M−1)/(M−a)`, `d = log w`, `w = (a, M)`, identity kernels, grid
-  `ξ_t = tε` (`t < T`), `ξ_T = 1` (`A6` l.976–977).
+- **Worst case (`D-T4-12`):**
+  - **`M = 1`:** `E = Fin 2`, uniform `π₀ = (1/2, 1/2)`, `d = 0`, identity moves (`K_t = I`), any grid `ξ` (`Var W = 0 = V`).
+  - **`M > 1`:** `E = Fin 2`, `π₀ = (q, 1−q)` with `q = (M−1)/(M−a)`, `w = (a, M)` (`0 < a < 1`), `d = log w`, identity moves (`K_t = I`); `Var W` approaches `V` in the collapsed-grid limit `ξ_t = tε` (`t < T`), `ξ_T = 1` as `ε ↓ 0` and `a ↓ 0` (`WC-1`); and `T = 1`, `ξ = (0, 1)` directly witnesses `WC-2`.
 
 ## 4. Build record
 
-- 2026-12-09, Lean 4.35.0-rc2 single-file desktop elaboration check of `Lean/SmcBvs/Thm4/Statement.lean` against prebuilt `Mathlib`, `SmcBvs.Posterior.ClosedForm`, and `SmcBvs.Probability.Gaussian` oleans (via fixed `5f280efb` `Lean/scripts/desktop_build.sh lean SmcBvs/Thm4/Statement.lean`, log `desktop_build-20261209-130054.log`): **PASS** (`end: exit 0`, `13:06:15`–`13:12:45 CT`, free RAM `11070 MB` → `13193 MB`), zero errors, and exactly 9 `declaration uses 'sorry'` warnings (one per `thm_smc_*` main theorem at lines 747, 764, 793, 820, 840, 873, 946, 995, 1020).
-- Zero NOTS jobs submitted yet (holding until Manager clearance ~13:45 CT).
+- 2026-12-09 (resubmission after HQ pre-freeze conditions), Lean 4.35.0-rc2 guarded desktop build (`Lean/scripts/desktop_build.sh build SmcBvs.Thm4.Proof`, log `Lean/.lake/desktop_build-20261209-134109.log`): **PASS** (`Build completed successfully (8950 jobs)`, `end: exit 0` at `13:51:17 CT`, free RAM `11221 MB` → `12123 MB`):
+  - `✔ [8949/8950] Built SmcBvs.Thm4.Statement (24s)` — **0 errors, 0 warnings, 0 `sorry`** (comment-stripped source audit: `0` sorry / admit / native_decide / axiom / variable / `[Fact`).
+  - `⚠ [8950/8950] Built SmcBvs.Thm4.Proof (26s)` — **0 errors, exactly 9 `declaration uses 'sorry'` warnings** (one per `thm_smc_*` main at lines 20, 38, 67, 94, 114, 147, 220, 270, 307; comment-stripped source audit: `9` sorry, `0` admit / native_decide / axiom / variable / `[Fact`).
+- Earlier initial CP1 single-file check (`a18b8996`, `Lean/SmcBvs/Thm4/Statement.lean`, log `desktop_build-20261209-130054.log`): **PASS** (`end: exit 0`, `13:06:15`–`13:12:45 CT`).
+- NOTS cleared by Manager at `13:46 CT`; first `smclean-thm4-*` job will run once verified standalone cores are integrated post-CP1 freeze (zero NOTS jobs submitted yet).
