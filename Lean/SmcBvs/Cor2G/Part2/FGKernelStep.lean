@@ -88,14 +88,17 @@ theorem reflMat_orth (u : Fin n → ℝ) : (reflMat u)ᵀ * reflMat u = 1 := by
     have hPP : vecMulVec u u * vecMulVec u u = (u ⬝ᵥ u) • vecMulVec u u := by
       rw [vecMulVec_mul_vecMulVec]
       ext i j
-      simp only [vecMulVec_apply, Pi.smul_apply, smul_apply, smul_eq_mul]
+      simp only [vecMulVec_apply, Pi.smul_apply, Matrix.smul_apply, smul_eq_mul]
       ring
+    have hmul : 2 / (u ⬝ᵥ u) * (u ⬝ᵥ u) = 2 := div_mul_cancel₀ 2 hq
+    have hc : 2 / (u ⬝ᵥ u) + 2 / (u ⬝ᵥ u) - 2 / (u ⬝ᵥ u) * (2 / (u ⬝ᵥ u) * (u ⬝ᵥ u)) = 0 := by
+      rw [hmul]; ring
     rw [transpose_sub, transpose_one, transpose_smul, transpose_vecMulVec]
     simp only [sub_mul, mul_sub, one_mul, mul_one, Matrix.smul_mul, Matrix.mul_smul, hPP, smul_smul]
     ext i j
-    simp only [sub_apply, smul_apply, smul_eq_mul]
-    field_simp
-    try ring
+    simp only [Matrix.sub_apply, Pi.sub_apply, Matrix.smul_apply, Pi.smul_apply, Matrix.one_apply,
+      vecMulVec_apply, smul_eq_mul]
+    linear_combination (-(u i * u j)) * hc
 
 /-- `reflMat u` fixes every `w ⊥ u`. -/
 theorem reflMat_mulVec_of_dot (u w : Fin n → ℝ) (h : u ⬝ᵥ w = 0) : reflMat u *ᵥ w = w := by
@@ -205,7 +208,7 @@ lemma measurable_rowFn (mn : Fin p → ℝ) (Ln : Matrix (Fin p) (Fin p) ℝ) (�
 
 lemma measurable_linData {mn : Fin p → ℝ} {Ln : Matrix (Fin p) (Fin p) ℝ} {α : ℝ} {β : Fin p → ℝ} {σ : ℝ} :
     Measurable fun q : (Fin n → Fin p → ℝ) × (Fin n → ℝ) => linData mn Ln α β σ q.1 q.2 := by
-  refine measurable_pi_lambda _ fun i => ?_
+  refine Measurable.of_eval fun i => ?_
   have hi : Measurable fun q : (Fin n → Fin p → ℝ) × (Fin n → ℝ) => (q.1 i, q.2 i) :=
     ((measurable_pi_apply i).comp measurable_fst).prodMk ((measurable_pi_apply i).comp measurable_snd)
   exact (measurable_rowFn mn Ln α β σ).comp hi
@@ -418,8 +421,10 @@ theorem exists_orth_canon (m : ℕ) (U : Fin (m + 2) → ℝ) :
     have h1 : FJ.tStat (m + 2) U / √(((m + 2 : ℕ) : ℝ)) = c := by rw [hc, ht, hs]
     have h2 : ((m + 2 : ℕ) : ℝ) - 1 + √(2 * (((m + 2 : ℕ) : ℝ) - 1)) * FJ.vStat (m + 2) U = ℓ := by
       rw [FJ.vStat, ← ht, hℓ]
-      field_simp
-      try ring
+      have hcancel : ∀ A : ℝ, √(2 * (((m + 2 : ℕ) : ℝ) - 1)) * (A / √(2 * (((m + 2 : ℕ) : ℝ) - 1))) = A :=
+        fun A => by rw [mul_comm]; exact div_mul_cancel₀ A hb
+      rw [hcancel]
+      ring
     simp only [canonU, FJ.tvStat]
     rw [h1, h2, hy]
     exact add_comm _ _
@@ -464,10 +469,13 @@ lemma fjKernel_apply (mn : Fin p → ℝ) (Ln : Matrix (Fin p) (Fin p) ℝ) (α 
     (fun yG : (ℝ × ℝ) × (Fin (m + 2) → Fin p → ℝ) => gramHn (linData mn Ln α β σ yG.2 (canonU m yG.1))) = _
   rw [Measure.map_map (measurable_fjF mn Ln α β σ m) measurable_prodMk_left] <;> rfl
 
+set_option maxHeartbeats 1000000 in
 lemma measurable_fjF_slice (mn : Fin p → ℝ) (Ln : Matrix (Fin p) (Fin p) ℝ) (α : ℝ) (β : Fin p → ℝ) (σ : ℝ)
     (m : ℕ) (y : ℝ × ℝ) :
-    Measurable fun G : Fin (m + 2) → Fin p → ℝ => gramHn (linData mn Ln α β σ G (canonU m y)) :=
-  (measurable_fjF mn Ln α β σ m).comp measurable_prodMk_left
+    Measurable fun G : Fin (m + 2) → Fin p → ℝ => gramHn (linData mn Ln α β σ G (canonU m y)) := by
+  have hpm : Measurable fun G : Fin (m + 2) → Fin p → ℝ => (y, G) := measurable_prodMk_left
+  have h := (measurable_fjF mn Ln α β σ m).comp hpm
+  exact h
 
 instance fjKernel_isMarkov {mn : Fin p → ℝ} {Ln : Matrix (Fin p) (Fin p) ℝ} {α : ℝ} {β : Fin p → ℝ} {σ : ℝ}
     {m : ℕ} : IsMarkovKernel (fjKernel mn Ln α β σ m) :=
