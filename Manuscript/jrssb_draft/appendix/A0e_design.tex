@@ -1,5 +1,9 @@
-% A0e_design.tex -- random design: design events, sub-Gaussian facts, design concentration, window, design lemma
+% A0e_design.tex -- random design: design events, window, Gram form of the lower isometry, design lemma
 % (unit T1_design.tex, D5: lem:B-des = prop:B-conc, ruling R6; citations by port/d5_cites.py).
+% Phase 1B, commit 1 (Z1): the crosswalk lem:B-aux-subg and the paragraph on the level M = 1 are removed; the Gram
+% floor inside the old proof of lem:B-des(e) is Lemma lem:B-gram (floor form, as Lean's gram_floor_one), used by
+% lem:B-des(e) and by Theorem 2 (F_lambda);
+% the statement of lem:B-des is unchanged.
 
 \subsubsection{Random design}\label{sec:B-design}
 
@@ -24,12 +28,6 @@ the \emph{signal event} and the enlarged design event are
 These events are functions of $x_1,\dots,x_n$ only; $\mathcal E_0$ says that the sample variance of the signal
 $x_i^\top\bstar$ is at most twice its population variance. Recall that $\theta^*=D_x\bstar$ on $\{p_{\mathrm{ret}}=p\}$.
 
-\begin{lemma}[Scalar sub-Gaussian facts]\label{lem:B-aux-subg}
-Let $Y$ be real and $\mathsf c>0$ with $\E\exp(\lambda Y)\le\exp(\mathsf c^2\lambda^2/2)$ for every $\lambda\in\R$.
-Items (i), (ii), (iii) are Lemma~\ref{A2:scalar}(i), (ii), (iii) with $\kappa=\mathsf c$; item (iv) (if $\E Y^2=1$) is
-Lemma~\ref{A2:scalar}(iv) with $Z=Y$ and $K=\mathsf c$.
-\end{lemma}
-
 \begin{lemma}[Window]\label{lem:B-window}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
@@ -43,13 +41,39 @@ Lemma~\ref{A2:scalar}(iv) with $Z=Y$ and $K=\mathsf c$.
 \end{lemma}
 
 \begin{proof}
-(a) $\lceil u\rceil\le u+1$ and $1<\log3\le\log n$, so $\lceil C_qM\log n\rceil\le(C_qM+1)\log n$. So every $w$ with at
-most $q_n(M)$ nonzero entries, and every $T$ with $\abs T\le q_n(M)$, lives on a set of at most $c\log n$ predictors,
-$c=C_qM+1$; apply Assumptions~A4 and~A5 at this window for $n\ge n_c$. A single predictor qualifies because $c\ge1$
-and $n\ge3$.
+(a) $\lceil u\rceil\le u+1$ and $1<\log3\le\log n$, so $\lceil C_qM\log n\rceil\le(C_qM+1)\log n$: a set of at most
+$q_n(M)$ predictors, in particular a single one, is a set of at most $c\log n$ predictors with $c=C_qM+1$, and
+Assumptions~A4 and~A5 hold at this window for $n\ge n_c$.
 \par(b) The derivative of $u\mapsto\sqrt u/\log u$ is $(\log u-2)/(2\sqrt u\log^2u)>0$ for $u>e^2$, and $e^2<8$; so the
-function is increasing on $[8,\infty)$ and tends to infinity, $n_M$ is finite, and
+function is increasing on $[8,\infty)$ and tends to infinity: $n_M$ is finite, and
 $\sqrt n/\log n\ge\sqrt{n_M}/\log n_M\ge M$ for $n\ge n_M$.
+\end{proof}
+
+\begin{lemma}[Gram form of the lower isometry]\label{lem:B-gram}
+In the setting of the design events, let $q\ge1$ be an integer and $q'=\min(q,p)$. On $\mathcal E_{\rm des}(q)$ every
+column is retained, and for every $T\subseteq\set p$ with $1\le\abs T\le q'$ and every $u\in\R^T$,
+\begin{equation}\label{eq:B-aux-centred}
+  u^\top G_Tu\ \ge\ \tfrac n4\,\lmin\{\Corr(x_T)\}\,\norm u^2 ,\qquad\text{that is,}\qquad
+  \lmin(G_T)\ge\tfrac n4\,\lmin\{\Corr(x_T)\}.
+\end{equation}
+This holds on the event; no probabilistic hypothesis is used.
+\end{lemma}
+
+\begin{proof}
+On $\mathcal E_1$ every $\hat s_j>0$, so $p_{\mathrm{ret}}=p$. Let $\mathsf Z$ be the $n\times p$ matrix with rows
+$\zeta_i^\top$. Since $\Xr_j=(\E x_j)\one+\sd(x_j)\mathsf Z_j$,
+\begin{equation}\label{eq:B-aux-zeta}
+  C\Xr_j=\sd(x_j)\,C\mathsf Z_j,\qquad X_j=\{\sd(x_j)/\hat s_j\}C\mathsf Z_j,
+\end{equation}
+that is $X_T=C\mathsf Z_T\Theta_T$; since $\mathsf Z^\top C\mathsf Z=\sum_i(\zeta_i-\bar\zeta)(\zeta_i-\bar\zeta)^\top=n\hat\Sigma^\zeta$,
+$G_T=n\Theta_T\hat\Sigma^\zeta_T\Theta_T$. Let $w\in\R^p$ equal $\Theta_Tu$ on $T$ and $0$ elsewhere, so $\abs{\supp w}\le q$,
+and put $a:=-w^\top\bar\zeta$. The variances are positive and finite, so $\E\zeta=0$ and
+$\Var(w^\top\zeta)=w_T^\top\Corr(x_T)w_T$. On $\mathcal E_2(q)$,
+\[
+  u^\top G_Tu=n\,w^\top\hat\Sigma^\zeta w=\sum_i(a+w^\top\zeta_i)^2\ge\tfrac n2\big\{a^2+\Var(w^\top\zeta)\big\}
+  \ge\tfrac n2\,w_T^\top\Corr(x_T)w_T\ge\tfrac n2\,\lmin\{\Corr(x_T)\}\norm w^2 ,
+\]
+and $\norm w^2=\sum_{j\in T}\{\Var(x_j)/\hat s_j^2\}u_j^2\ge\tfrac12\norm u^2$, because $\hat s_j^2\le2\Var(x_j)$ on $\mathcal E_1$.
 \end{proof}
 
 \begin{lemma}[Design events]\label{lem:B-des}\label{prop:B-conc}
@@ -119,7 +143,9 @@ On $\mathcal E_{\rm des}(q)$:
 
 \begin{proof}
 \emph{(a)} is Lemma~\ref{A2:sampvar}: for the $j$-th unit vector, Assumption~A4 reads $\E e^{t\zeta_j}\le e^{L^2t^2/2}$, which is
-its hypothesis, and $\mathcal E_1$ is its event.
+its hypothesis, and $\mathcal E_1$ is its event. \emph{(c)} is Lemma~\ref{A2:isometry}: a vector with at most $q$ nonzero
+entries has at most $q'$, so Assumption~A4 on $w$ supported on at most $q'$ predictors is its hypothesis,
+$\mathcal E_2(q)$ is its event, and the condition, the bound and the measurability are its conclusions.
 
 \emph{(b)} Put $\mathsf u_i:=x_i^\top\bstar$, $\bar{\mathsf u}:=n^{-1}\sum_i\mathsf u_i$ and $\varsigma^2:=\Var(x^\top\bstar)<\infty$.
 On every data set
@@ -128,17 +154,14 @@ On every data set
 \end{equation}
 \emph{Probability.} If $\varsigma=0$, the sum in~\eqref{eq:B-aux-signal} is $0$ almost surely and $\P(\mathcal E_0^c)=0$. Let
 $\varsigma>0$. The vector $w:=(\beta^*_j\sd(x_j))_{j\le p}$ is supported on $\Sz$, with $\sz\le q'$, and
-$w^\top\zeta_i=\mathsf u_i-\E\mathsf u_1$, $\Var(w^\top\zeta)=\varsigma^2$. The variables $\xi_i:=(\mathsf u_i-\E\mathsf u_1)/\varsigma$ are
+$w^\top\zeta_i=\mathsf u_i-\E\mathsf u_1$, $\Var(w^\top\zeta)=\varsigma^2$. So the variables $\xi_i:=(\mathsf u_i-\E\mathsf u_1)/\varsigma$ are
 i.i.d.\ with $\E\xi_i^2=1$, and Assumption~A4 for this $w$, at $t=\lambda/\varsigma$, gives
-$\E\exp(\lambda\xi_i)\le\exp(L^2\lambda^2/2)$ for every $\lambda$. With $\mathsf w_\xi:=n^{-1}\sum_i\xi_i^2$, the upper-tail
-computation of the proof of Lemma~\ref{A2:sampvar}, with $\xi_i$ in place of $\zeta_{ij}$ (Chernoff's bound and
-Lemma~\ref{A2:scalar}(iv) with $Z=\xi_1$, $K=L$, at $\lambda=1/(96L^4)\le1/(4L^2)$), gives
-\[
-  \P(\mathsf w_\xi\ge\tfrac43)=\P\big\{\textstyle\sum_i(\xi_i^2-1)\ge n/3\big\}\le\exp(-\lambda n/3+16n\lambda^2L^4)=\exp\{-n/(576L^4)\}.
-\]
-With $\bar\xi:=n^{-1}\sum_i\xi_i$, on $\{\mathsf w_\xi<\tfrac43\}$,
-$\sum_i(\mathsf u_i-\bar{\mathsf u})^2=\varsigma^2n(\mathsf w_\xi-\bar\xi^2)\le\varsigma^2n\mathsf w_\xi<\tfrac43n\varsigma^2\le2(n-1)\varsigma^2$
-($n\ge3$). So $\mathcal E_0^c\subseteq\{\mathsf w_\xi\ge\tfrac43\}$ and $\P(\mathcal E_0^c)\le e^{-c_1n/L^4}$.
+$\E\exp(\lambda\xi_i)\le\exp(L^2\lambda^2/2)$ for every $\lambda$. The bound for $\P(W\ge\frac43)$ in the proof of
+Lemma~\ref{A2:sampvar} (Chernoff's bound and Lemma~\ref{A2:scalar}(iv)) uses only these three properties of its
+variables $Z_i$; with $\xi_i$ in place of $Z_i$ it gives
+$\P\{n^{-1}\sum_i\xi_i^2\ge\tfrac43\}\le\exp\{-n/(576L^4)\}=e^{-c_1n/L^4}$. Off this event,
+$\sum_i(\mathsf u_i-\bar{\mathsf u})^2\le\sum_i(\mathsf u_i-\E\mathsf u_1)^2=\varsigma^2\sum_i\xi_i^2<\tfrac43n\varsigma^2\le2(n-1)\varsigma^2$
+($n\ge3$). So $\P(\mathcal E_0^c)\le e^{-c_1n/L^4}$.
 \emph{Energy.} On $\mathcal E_0$, by~\eqref{eq:B-aux-signal} and Assumption~A6,
 $\norm{C\Xr\bstar}^2\le2(n-1)\varsigma^2\le2\bar\kappa\,\sigs^2(n-1)$.
 \emph{Coefficients.} If $\sz=0$, then $D_x\bstar=0$. Let $\sz\ge1$. On $\mathcal E_1$ every $\hat s_j>0$, so $p_{\mathrm{ret}}=p$,
@@ -147,29 +170,12 @@ $\norm{C\Xr\bstar}^2=(D_x\bstar)_{\Sz}^\top G_{\Sz}(D_x\bstar)_{\Sz}\ge\lmin(G_{
 $\lmin(G_{\Sz})\ge c_\psi/4\ge g_0$ on $\mathcal E_{\rm des}(q)$ by~(e) (whose proof does not use~(b)), since
 $1\le\sz\le q'$. With the energy bound, $\norm{D_x\bstar}^2\le2\bar\kappa\,\sigs^2(n-1)/g_0$ on $\mathcal E^+_{\rm des}(q)$.
 
-\emph{(c)} is Lemma~\ref{A2:isometry}: Assumption~A4 on $w$ supported on at most $q'$ predictors is its hypothesis (a vector
-with at most $q$ nonzero entries has at most $q'$), $\mathcal E_2(q)$ is its event, and the condition, the bound and the
-measurability are its conclusions.
-
 \emph{(d)} Here $q'=q=q_n(M)\le p$. Since $M\log n\le\sqrt n$, $q'\le C_qM\log n+1\le C_q\sqrt n+1$; and
 $\log(ep/q')\le1+\log p\le1+A\log n$. So $q'\log(ep/q')\le(C_q\sqrt n+1)(1+A\log n)\le c_2n/L^4$ for $n\ge n_B$. The
 threshold $n_B$ is finite because the left side is of order $\sqrt n\log n$, and it depends on $(s,A,L)$ only.
 
-\emph{(e)} On $\mathcal E_1$ every $\hat s_j>0$, so $p_{\mathrm{ret}}=p$. Let $\mathsf Z$ be the $n\times p$ matrix with rows
-$\zeta_i^\top$. Since $\Xr_j=(\E x_j)\one+\sd(x_j)\mathsf Z_j$,
-\begin{equation}\label{eq:B-aux-zeta}
-  C\Xr_j=\sd(x_j)\,C\mathsf Z_j,\qquad X_j=\{\sd(x_j)/\hat s_j\}C\mathsf Z_j,
-\end{equation}
-that is $X_T=C\mathsf Z_T\Theta_T$; since $\mathsf Z^\top C\mathsf Z=\sum_i(\zeta_i-\bar\zeta)(\zeta_i-\bar\zeta)^\top=n\hat\Sigma^\zeta$,
-$G_T=n\Theta_T\hat\Sigma^\zeta_T\Theta_T$. Let $1\le\abs T\le q'$ and $u\in\R^T$, and let $w\in\R^p$ equal $\Theta_Tu$ on $T$
-and $0$ elsewhere, so $\abs{\supp w}\le q$. With $a:=-w^\top\bar\zeta$, on $\mathcal E_2(q)$,
-\begin{equation}\label{eq:B-aux-centred}
-\begin{split}
-  u^\top G_Tu&=n\,w^\top\hat\Sigma^\zeta w=\sum_i(a+w^\top\zeta_i)^2\ge\tfrac n2\big\{a^2+\Var(w^\top\zeta)\big\}\\
-  &\ge\tfrac n2\,w_T^\top\Corr(x_T)w_T\ge\tfrac{c_\psi}2\norm w^2\ge\tfrac{c_\psi}4\norm u^2 ,
-\end{split}
-\end{equation}
-the last step because $\norm w^2=\sum_{j\in T}\{\Var(x_j)/\hat s_j^2\}u_j^2$ and $\hat s_j^2\le2\Var(x_j)$ on $\mathcal E_1$.
+\emph{(e)} Lemma~\ref{lem:B-gram} and the hypothesis: on $\mathcal E_{\rm des}(q)$, $p_{\mathrm{ret}}=p$ and, for
+$1\le\abs T\le q'$, $\lmin(G_T)\ge\tfrac n4\lmin\{\Corr(x_T)\}\ge\tfrac n4\cdot\tfrac{c_\psi}n=\tfrac{c_\psi}4$.
 
 \emph{(f)} Let $S,J$ be disjoint with $\abs{S\cup J}\le q'$, $J=\{j_1,\dots,j_r\}$, $r\ge1$, and
 $T_l:=S\cup\{j_1,\dots,j_l\}$ ($0\le l\le r$). Each $T_l$ with $l\ge1$ has $1\le\abs{T_l}\le q'$, so
@@ -209,7 +215,3 @@ same event $\mathcal E_0$.
 \par(v) (DG) and (ND) are~(f). (W): by~(g), $m_n$ is nondecreasing and
 $\sz+m_n(t)\le s+m_n(M\log n)\le\lceil C_qM\log n\rceil$, so $\min\{p,\sz+m_n(t)\}\le q_n(M)$; apply (ND).
 \end{proof}
-
-\noindent\emph{The level $M=1$.} Since $\sqrt n/\log n\ge e/2>1$ for every $n\ge2$, the level $M=1$ is always admissible
-in Lemma~\ref{lem:B-des}, with the window $q_n:=q_n(1)$; by Lemma~\ref{lem:B-window}(a), for $n\ge n_{C_q+1}$
-Assumptions~A4--A5 hold on every set of at most $q_n$ predictors, that is, they are used at the window $c=C_q+1$.
