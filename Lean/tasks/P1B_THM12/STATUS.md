@@ -22,7 +22,7 @@
 | W3 | `W3-Design` | `ThmS/Design.lean` | Astra (`codex` / `gpt-6.2-astra`, high) | Done | `113d9ad3b` |
 | W3+W4 | `W34-UnderAssembly` | `ThmS/FD/{Under,UnderMass,Assembly,Main}` | Opus (`claudeAgent_claude_third`, high) | Running | — |
 | W4 | `W4-Integrate` | `ThmS/{Integrate,Proof}` | Astra (`codex` / `gpt-6.2-astra`, high) | Done | `704f36a84` |
-| W1R | `W1R-TestDraw` | `Frame/TestDraw.lean` | Opus (`claude-personal`, high) | Running | — |
+| W1R | `W1R-TestDraw` | `Frame/TestDraw.lean` | Opus (`claude-personal`, high) | Done (uncompiled) | `f9d63bb9d` |
 | W1R | `W1R-Size` | `Dist/Tests/Size.lean` | Opus (`claudeAgent_claude_third`, high) | Done (uncompiled) | `9c4d71986` |
 | W1R | `W1R-VarMean` | `Dist/Tests/VarMean.lean` | Astra (`codex` / `gpt-6.2-astra`, high) | Done | `535fe4219` |
 | W2R | `W2R-Assembly` | `Dist/Tests/Main`, `Dist/Dist1Tests`, `ThmD/Proof` | Astra (`codex` / `gpt-6.2-astra`, high) | Done (uncompiled) | `18df33e69` |
