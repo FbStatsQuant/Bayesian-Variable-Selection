@@ -1381,3 +1381,13 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - Cor 2G paper: signed and merged (paper 243 → 223 pp).
   - Cor 2G Lean: complete per its author (14 mains, standard axioms); the fresh Neon and Fable verifiers are still running, and the tag waits for both.
   - Lean Thm 1/2 cleanup: check job 3157713 still pending.
+
+## 2026-12-09 — Owner decisions on the four reserved items (both consultants concurred: Fable CP, Astra)
+1. **O1a APPROVED** (Theorem 1: drop the transfer lemma; every constant and witness kept, C_T stays as slack in C_⋆).
+   - Conditional on the Lean branch lean/thm1-short-o1 building on NOTS with only tactic-level fixes, six main signatures text-identical, and the standard axioms. Otherwise O1a is withdrawn and the lemma stays.
+   - The paper uses the support chain through m_n(t); prop:B-contract gains the E_2 second-moment interface.
+   - O1b is NOT approved: it moves c_H, M_0, C_1 and n_R for no gain in length.
+2. **Cor 2G sign wording narrowed** to "independent uniform signs" in four places: B2_result_remarks l.159, B_assumptions l.557, and COR2G.md l.88 and l.123. The COR2G.md change is recorded as a dated erratum. Only the remark (K-failure) is affected; Parts I and II, Cor 3 and the Lean are not.
+3. **ST-1 (C_sel = 2√c_0) PARKED** in T2 LATER.md. The constant is correct, but the change shortens nothing and reopens Thm 2's statement, Lean, Cor 1 and Cor 2G; it is adopted only if Thm 2 is reopened for another reason.
+4. **Cor 2G's weakly enlarged n_I ACCEPTED** (δ_n with log(9n^A)); no Lean change.
+- **Status:** T2's selection cut is on dept/theory-a1-short at 062cc396. The combined build is 209 pp (originally 243), with §A.1 at 56 → 29 pp. The T2 CP-B is due 10:30 CST and the T1 CP-B 11:00 CST.
