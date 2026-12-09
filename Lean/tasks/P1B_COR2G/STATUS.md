@@ -1,6 +1,6 @@
 # Phase 1B Status: Corollary 2G Part I (`lean/p1b-cor2g`)
 
-- **Updated:** 2026-12-09 17:10 CT
+- **Updated:** 2026-12-09 17:25 CT
 - **NOTS access:** unreachable from the desktop since ~17:02 CT (private address, no VPN adapter up; manager escalating). Job `3166596` result unread. Caps lifted overnight to ~08:00 CST 12-10 (manager, owner order): ~10 concurrent 16-core Lean jobs department-wide, no duplicates, all jobs end before 08:00.
 - **Pod lead:** Fable 5.2 on Claude Personal (effort high) from 16:55 CT (owner order; no antigravity/Neon agents)
 - **Branch:** `lean/p1b-cor2g`
@@ -42,7 +42,7 @@
 ## Wave 6 Tasks (Authoring-Only, Parallel, from `c4a138c7c`)
 | Task | Track | Target File(s) | Model | Task ID | Status |
 |---|---|---|---|---|---|
-| W6-D′ | Track D′ | `DistInst.lean`, `PostResid.lean` | Opus (`claudeAgent_claude_third` / `claude-opus-5-5`, high) | `node:delegated-task:command%3Amcp%3A860c88f2-9217-4eeb-a95a-3ee5212b1611%3Adelegate-task%3A354e832f-b53f-4edd-9f7c-d18f94a9559b` | Running |
+| W6-D′ | Track D′ | `DistInst.lean`, `PostResid.lean` | Opus (`claudeAgent_claude_third` / `claude-opus-5-5`, high) | `node:delegated-task:command%3Amcp%3A860c88f2-9217-4eeb-a95a-3ee5212b1611%3Adelegate-task%3A354e832f-b53f-4edd-9f7c-d18f94a9559b` | Cherry-picked (`990c10d24` from `8f5ffd471`): `DistInst` 1,011 → 182 raw, `PostResid` 1,305 → 1,310 raw; compile pending NOTS access |
 | W6-I | Track I | `SelInst.lean`, `SelResid.lean` | Astra (`codex` / `gpt-6.2-astra`, high) | `node:delegated-task:command%3Amcp%3A860c88f2-9217-4eeb-a95a-3ee5212b1611%3Adelegate-task%3A0a3b1ebf-393c-444f-971f-cbfadce96a18` | Running |
 
 ## Schedule & Reporting
