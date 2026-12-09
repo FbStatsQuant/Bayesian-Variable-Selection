@@ -40,7 +40,13 @@ Branch `theory/p1b-cor3` from main 8701b940. Charter: `Theory_work/Dept/p1b/BRIE
     The scale of the radius in (II-a). Tested: the X1–X3 deletion passes; deleting `\emph{Scope.}` or `\label{A5:N2}` fails.
 - O5 approved, as its own hunk in A; the non-author review must check it explicitly. It is the only addition.
 - O1: the manager lists it for HQ at the Cor 3 freeze; not done. O2 and O3: declined.
-- F1 (K14): held in B. The Lean lead was asked; their answer is pending.
+- F1 (K14): the Cor 3 Lean lead CLEARED it for commit A (2026-12-09, cc the Theory manager). The Lean never uses the
+  Step 1 implication: `cor_coef_IIa_transfer` takes window A4 at n as a premise, and the IIa mains supply it. These keep
+  unchanged: the implication, the window c = C_qM+1, and the three-term max n_1(M) at l.443–445. "is at least" matches
+  HQ's freeze note. U3 closes when A lands, and the lead wants the SHA. F1 goes in card A1 as its own hunk.
+- Lean lead on commit B: folding PZ into HL and SB into ID is fine after the freeze. Lean keeps `lemma_A5_PZ` and
+  `lemma_A5_SB`. A reworded ID that still implies `lemma_A5_ID` (no intercept clause, no η₀/K₀, R18) needs no Lean change.
+  Lean status: 4 of 6 mains proved (I-a, three II-a); I-b and II-b in progress.
 - The removal of the red `	odo` and the deletion of the wrong TV sentence in (II-b) Step 3 are OK in A. The wrong
   sentence goes in the review packet.
 
@@ -52,7 +58,8 @@ Branch `theory/p1b-cor3` from main 8701b940. Charter: `Theory_work/Dept/p1b/BRIE
 | Lead (Fable, planner) | claude-personal claude-fable-5-2 high | node:delegated-task:command%3Amcp%3Adc1d2547-e3db-4e71-bed3-b6951fba36c8%3Adelegate-task%3A98d01380-83b8-4924-ad87-3f886ae5df0a |
 | ~~Astra scout~~ (FAILED: Codex usage limit until 12-16) | codex gpt-6.2-astra high | node:delegated-task:command%3Amcp%3Adc1d2547-e3db-4e71-bed3-b6951fba36c8%3Adelegate-task%3Ae4f5b725-b152-4a95-8ac2-4541233ffcb5 |
 | Scout (relaunch; DONE) | claudeAgent_claude_third claude-opus-5-5 high | node:delegated-task:command%3Amcp%3Adc1d2547-e3db-4e71-bed3-b6951fba36c8%3Adelegate-task%3A5632147a-8713-476f-9df2-ea3e66362747 |
-| Card A4 (draft) | claude-personal claude-sonnet-5-5 high | node:delegated-task:command%3Amcp%3A278e2e75-c8ef-4cb6-8001-0bf2d15f3443%3Adelegate-task%3A9cf7d039-5f33-4eaf-b4f8-d47499477a92 |
+| Card A4 (DONE, e1999229) | claude-personal claude-sonnet-5-5 high | node:delegated-task:command%3Amcp%3A278e2e75-c8ef-4cb6-8001-0bf2d15f3443%3Adelegate-task%3A9cf7d039-5f33-4eaf-b4f8-d47499477a92 |
+| Card A3 | claude-personal claude-opus-5-5 high | node:delegated-task:command%3Amcp%3Afa21dcdf-ae58-41d2-8222-d721f9848f20%3Adelegate-task%3Abfab1ad0-da34-4194-b93f-505a742d6e34 |
 
 ## Log
 - 2026-12-09: branch created from origin/main 8701b940; tools written and tested; pushed 5431a44b.
@@ -66,7 +73,7 @@ Branch `theory/p1b-cor3` from main 8701b940. Charter: `Theory_work/Dept/p1b/BRIE
 ## Step status
 1. PLAN: sent to the Theory manager @ b3c3ea224 (`PLAN.md`); APPROVED (see rulings). F1 (K14) asked of the Cor 3 Lean lead, cc the manager.
    Headline: 14.0 → ≈12.2 pp; A −1.3 to −1.6 pp (−1.7 to −2.0 with X1–X3); B −0.25 pp held.
-2. Commit A: drafting under the current checker (not committed): card A4 Sonnet running; then A3 Opus, A2 Opus, A1 Sonnet, A5 Haiku.
+2. Commit A: drafting under the current checker (not committed): A4 done (884 → 872; −14 cuts, +2 O5; lockcheck PASS) @ e1999229; A3 Opus CP running; then, A2 Opus, A1 Sonnet, A5 Haiku.
 3. Non-author review: —
 4. Commit B hand-off memo (after Lean freeze): —
 5. Delivery: —
