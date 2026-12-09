@@ -28,6 +28,7 @@ commit and the route commit; LF endings. Astra work committed and pushed 06:10�
 | A-RV1 | Astra 6.2 high | gating review commit 1, Thm 1 side + §A.1 | `REVIEW_C1_PART1.md` | running (task ...0b1f96e8) |
 | A-RV2 | Astra 6.2 high | gating review commit 1, design + Thm 2 side | `REVIEW_C1_PART2.md` | running (task ...a0dfdc3c) |
 | A-T0 | Astra 6.2 high | tighten R0 (3 pp → ~1.2) keeping labels | `draft/R0_frame_tight.tex` | running (task ...4a24387f) |
+| A-W1B | Astra 6.2 high | commit 1b: dissolve lem:B-des (a)–(g) (item-level lock) — owns A0e (+ A2 l.87 sentence) | `W_C1B_DES.md` | running (task ...e8198e38) |
 | A-S2 | Astra 6.2 high | independent Thm 2 route scout (incl. O3) | `SCOUT_T2.md` | DONE: −190–255 lines, Lean −750–1450 est.; O3 transfers (task ...bbfe56a6) |
 
 ## Log
@@ -45,3 +46,4 @@ commit and the route commit; LF endings. Astra work committed and pushed 06:10�
 - Theory manager OK: one refs.bib entry Oliveira 2016 (journal Thm 4.1); whoever lands second (Pod 1 / Pod 2) rebases.
 - Manager applied R-L1 (A0b q_n row) and repointed the A0b m_n(t) row ("size cutoff of the fixed-design lemma").
 - COMMIT 1 f84be884 reported to the Theory manager (≈−2 pp vs −4.2–5.6 planned; reasons given) with an option: item-level lock on lem:B-des to dissolve (a)–(g) (−0.45 pp).
+- Theory manager: item-level lock on lem:B-des APPROVED (grep: no external consumer cites (a)–(g); only our A2 l.87 (g) → repointed) → commit 1b (A-W1B). C_E rule (dependence list as printed, no numeric C_E, Lean byte-identical) = lock check 6 + hand-off. Z2 to be listed in the delivery as a correctness fix. Before committing R0: report R0+R2 margin vs Z-only.
