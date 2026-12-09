@@ -198,3 +198,10 @@ Part I and the correspondence table; the second Fable checks Part II and the rem
   finishes §2) for the independent check of `c2g_p2a`, `c2g_p2b`, `c2g_rem` → `CHECK_F2_part2.md`; then Astra
   review of all units; then `COR2G_SHORT.md` (statement verbatim, correspondence table from the notes files,
   removed/merged list, redirect list, ledger, reviews and responses, Lean handoff) and CP-B to the manager.
+- 22:50 CST (clock check: earlier "23:00/23:05" entries were about 20 minutes early). Draft units were only 14%
+  shorter by characters (§2 longer than the old text). LENGTH BUDGETS sent to all seven writers (characters,
+  comment lines excluded; `python tex/count.py`): s0 8,800 (0.75), s1 14,400 (0.80), s2 19,300 (0.88), s3 20,500
+  (0.78), p2a 16,200 (0.72), p2b 7,800 (0.84), rem 14,500 (0.55). Sum 101,500 of 136,080 (−25%); corollary
+  proper −21%. Rule given: cut prose, not steps; if the budget cannot be met cleanly, stop and report.
+- Manager: the owner is asleep; questions go to HQ (via the manager, or thread mcp:4f1a2e12-... if urgent, copy
+  the manager). Do not stop for the owner.

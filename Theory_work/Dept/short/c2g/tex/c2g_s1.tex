@@ -17,11 +17,11 @@ Let $\mathsf x$ be real with $\E\mathsf x^2=1$ and $\E e^{t\mathsf x}\le e^{c^2t
 (a) With $g\sim N(0,1)$ independent of $\mathsf x$, $e^{\lambda\mathsf x^2}=\E_ge^{\sqrt{2\lambda}g\mathsf x}$, so by Tonelli
 $\E e^{\lambda\mathsf x^2}\le\E_ge^{\lambda c^2g^2}=(1-2\lambda c^2)^{-1/2}$.
 (b) Put $Y=\mathsf x^2-1$. By (a) and $u^k/k!\le e^u$, $\E\mathsf x^{2k}\le\sqrt2\,k!\,(4c^2)^k$; by convexity and $c\ge1$,
-$\E\abs Y^k\le2^{k-1}(\E\mathsf x^{2k}+1)\le1.21\,k!\,(8c^2)^k\le\frac{k!}2v\,\mathsf c^{k-2}$ for $k\ge2$, with $v:=160c^4$,
-$\mathsf c:=8c^2$ ($1.21\cdot64\le80$). Hence
-$\E e^{\lambda Y}\le1+\frac{v\lambda^2}{2(1-\mathsf c\abs\lambda)}\le e^{v\lambda^2}$ for $\abs\lambda\le1/(2\mathsf c)$. At
+$\E\abs Y^k\le2^{k-1}(\E\mathsf x^{2k}+1)\le2^{k-1}(\sqrt2+1)k!\,(4c^2)^k\le1.21\,k!\,(8c^2)^k\le\frac{k!}2v\,\mathsf c^{k-2}$
+for $k\ge2$, with $v:=160c^4$, $\mathsf c:=8c^2$ ($1.21\cdot64\le80$). Hence, for $\abs\lambda\le1/(2\mathsf c)$,
+$\E e^{\lambda Y}\le1+\sum_{k\ge2}\abs\lambda^k\E\abs Y^k/k!\le1+\frac{v\lambda^2}{2(1-\mathsf c\abs\lambda)}\le e^{v\lambda^2}$. At
 $\lambda=\tau/(2v)\le1/(2\mathsf c)$ ($\tau\le1\le v/\mathsf c$), Chernoff's bound gives
-$\P\{n^{-1}\sum Y_i\ge\tau\}\le e^{-n\tau^2/(4v)}$; the same for $-Y$.
+$\P\{n^{-1}\sum Y_i\ge\tau\}\le e^{n(-\lambda\tau+v\lambda^2)}=e^{-n\tau^2/(640c^4)}$; the same for $-Y$.
 (c) Chernoff's bound with $\E e^{t\sum\mathsf x_i}\le e^{nc^2t^2/2}$ at $t=\tau/c^2$, for $\pm\mathsf x$.
 \end{proof}
 

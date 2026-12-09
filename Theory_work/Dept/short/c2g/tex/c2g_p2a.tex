@@ -150,7 +150,7 @@ $\mathsf R:=\{\norm t\vee\abs v\le R\}$. For every measurable $B$, since $0\le\m
 \begin{equation}\label{A4:comp}
 \begin{split}
   P_n^H(B)=\E\!\int\!\mathcal K(H_W,t,\ell;B)\,p_W
-  &\le\E\Big[\sup_{\mathsf R}\frac{p_W}{g_W}\int_{\mathsf R}\mathcal K\,g_W\Big]+\P\{(t,v)\notin\mathsf R\}\
+  &\le\E\Big[\sup_{\mathsf R}\frac{p_W}{g_W}\int_{\mathsf R}\mathcal K\,g_W\Big]+\P\{(t,v)\notin\mathsf R\}\\
   &\le\Big(\sup_W\sup_{\mathsf R}\frac{p_W}{g_W}\Big)G_n^H(B)+\P\{(t,v)\notin\mathsf R\}.
 \end{split}\tag{A4.1}
 \end{equation}
@@ -176,7 +176,8 @@ The same bound holds for the density $p_W$ given $W$.
 
 \begin{proof}
 Given $(W,V)$, $t=O^\top V+a_nO^\top e\sim\Normal(O^\top V,a_n^2I_r)$ and
-$\tau=O_\perp^\top V+a_nO_\perp^\top e\sim\Normal(O_\perp^\top V,a_n^2I_d)$ are independent. The density of $t$ is at most $(2\pi a_n^2)^{-r/2}\le\max\{1,(2\pi a_0^2)^{-(k+1)/2}\}$, as $a_n\ge a_0$ and $r\le k+1$.
+$\tau=O_\perp^\top V+a_nO_\perp^\top e\sim\Normal(O_\perp^\top V,a_n^2I_d)$ are independent.
+The density of $t$ is at most $(2\pi a_n^2)^{-r/2}\le\max\{1,(2\pi a_0^2)^{-(k+1)/2}\}$, as $a_n\ge a_0$ and $r\le k+1$.
 After a rotation of $\R^d$ that sends the mean of $\tau/a_n$ to $\mathsf m\,e_1$, $\ell/a_n^2=(g_1+\mathsf m)^2+\chi^2_{d-1}$ with
 $g_1\sim\Normal(0,1)$ independent of $\chi^2_{d-1}$, so the density of $\ell/a_n^2$ is
 $\E[f_{d-1}(\cdot-(g_1+\mathsf m)^2)]\le e^{1/2}/\sqrt{d-1}$ by (\ref{A4:chimax}) ($d-1\ge n-k-2\ge4$). Hence the density of
@@ -232,7 +233,8 @@ absolute value with probability at most $2\exp\{-n\tau_0^2/(2(1+C_0^2)^2)\}$. Of
 is at most $(k+1)\tau_0=c_0/2$, and $\lmin\E[ww^\top]\ge c_0$. So $\P(\mathcal W^c)\le C_{\mathcal W}e^{-c_{\mathcal W}n}$.
 
 \emph{(2) $t$.} On $\mathcal W$ (where $r=k+1$),
-$\norm t^2=U^\top H_W(H_W^\top H_W)^{-1}H_W^\top U\le\frac2{c_0n}\norm{H_W^\top U}^2$, and $H_W^\top U=\sum_iw_iU_i$. Fix a coordinate $a$ and put $\xi_i=w_{ia}U_i=w_{ia}V_i+a_nw_{ia}e_i$. Since $\E[w_aU]=0$ and $\E[w_ae]=0$,
+$\norm t^2=U^\top H_W(H_W^\top H_W)^{-1}H_W^\top U\le\frac2{c_0n}\norm{H_W^\top U}^2$, and $H_W^\top U=\sum_iw_iU_i$.
+Fix a coordinate $a$ and put $\xi_i=w_{ia}U_i=w_{ia}V_i+a_nw_{ia}e_i$. Since $\E[w_aU]=0$ and $\E[w_ae]=0$,
 $\E[w_aV]=0$, and $\abs{w_aV}\le C_1C_0$; also $a_n\le1$ ($\E U^2=\E V^2+a_n^2=1$). Conditioning on $(W,V)$ and
 Lemma~\ref{A4:lemHoef}(a) give $\E e^{r\xi}=\E[e^{rw_aV}e^{r^2a_n^2w_a^2/2}]\le e^{r^2C_1^2/2}e^{r^2C_1^2C_0^2/2}$, so
 $\P\{\abs{n^{-1/2}\sum_i\xi_i}>\tau\}\le2\exp\{-\tau^2/(2C_1^2(1+C_0^2))\}$ (Lemma~\ref{lem:B-aux-subg}(i)). On $\mathcal W$,
