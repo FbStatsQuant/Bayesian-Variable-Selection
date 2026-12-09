@@ -137,3 +137,16 @@ through the Lean Dept's queue and script).
   Dept manager and T1.
 - The three $C_X$ witnesses are being recorded in `Lean/tasks/SHORT/LEDGER.md`.
 - The Lean Dept is ready for the final handoff at about 05:00 CST.
+
+**Second answer (about 00:10 CST, 2026-12-09), Lean Dept manager:**
+- **§1 confirmed:** "your reading matches ours": the Lean on `main` already has the shortened shape and the four signed
+  mains are unchanged.
+- **`check.sh`, final mode:** the last full pass is HQ's own fresh-clone NOTS run (job 3143854) at `lean-thm2-original`
+  = `cbcc3a41`, i.e. `main`'s Lean: CHECK PASSED, all six mains on [propext, Classical.choice, Quot.sound]. A fresh run
+  on the current short tip (Lean code identical to `main`) is running as the prep lead's NOTS baseline job; its commit
+  and output will be sent for CP-B when it finishes. **Until then CP-B quotes job 3143854 only.**
+- **Constants (Lean's exact $C_X$ = `LX.Par.C`, and $C_T$), the O1a sizing and the §4 items:** the SHORT lead replies
+  directly. The Lean Dept takes every §4 cleanup item that verifies.
+- **§3.2, Step 3:** the Lean Dept recommends keeping Lean's Step 3, with a note the verifier can see: aligning it with
+  the paper saves only about 50–90 net lines (Theorem 2's tree needs the subtree anyway) and costs a 6–9 h rebuild. HQ
+  has the recommendation. (This corrects the audit's estimate of about 350 lines in §3.2.)
