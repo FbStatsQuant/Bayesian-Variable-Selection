@@ -30,9 +30,11 @@ tex/bib only at commit 1 / commit 2, LF line endings (writers' files come back C
 | A-S2 | Astra 6.2 high | independent Part II route scout | `SCOUT_PART2.md` | DONE (task ...8678daa8) |
 | A-PC | Astra 6.2 high | independent pre-check of R1–R3 | `PRECHECK_R1R2R3.md` | DONE: R1 SOUND-WITH-FIXES, R2 SOUND, R3 SOUND-WITH-FIXES; forwarded to F-LEAD (task ...4bf6ffbe) |
 | A-BC | Astra 6.2 high | Bobkov–Chistyakov source verification (P3) | `CITE_BC2014.md` | DONE: USABLE (task ...e75941f1) |
-| A-W1 | Astra 6.2 high | WRITE Part I zero-Lean P1, P2, P6 (owns part1.tex until commit A) | `W_PART1_ZEROLEAN.md` | running (task ...d0513205) |
-| A-W2 | Astra 6.2 high | WRITE Part II zero-Lean P4, P5, P6, then P3 (owns part2.tex) | `W_PART2_ZEROLEAN.md` | running (task ...7ef48caf) |
-| F-LEAD r2 | Fable 5.2 CP high | draft R1–R3 (`R_draft.tex`) + `LEAN_SKETCH_PART1.md`; integrate after commit A | | running |
+| A-W1 | Astra 6.2 high | WRITE Part I zero-Lean P1, P2, P6 (owns part1.tex until commit A) | `W_PART1_ZEROLEAN.md` | DONE −25 lines (task ...d0513205) |
+| A-W2 | Astra 6.2 high | WRITE Part II zero-Lean P4, P5, P6, then P3 (owns part2.tex) | `W_PART2_ZEROLEAN.md` | DONE −87 lines incl. P3 (task ...7ef48caf) |
+| F-LEAD r2 | Fable 5.2 CP high | R1–R3 into part1.tex (owns it now) + `LEAN_SKETCH_PART1.md` | `R_draft.tex` | running |
+| A-R1 | Astra 6.2 high | non-author review commit 1 Part I (correctness, clarity) | `REVIEW_C1_PART1.md` | running (task ...e7751227) |
+| A-R2 | Astra 6.2 high | non-author review commit 1 Part II | `REVIEW_C1_PART2.md` | running (task ...b78cefce) |
 | A-LMAP | Astra 6.2 high | paper→Lean map, Lean-line estimates | `LEAN_MAP.md` | DONE (task ...bdfd93b1) |
 
 ## Log
@@ -55,3 +57,7 @@ tex/bib only at commit 1 / commit 2, LF line endings (writers' files come back C
   working tree). Net zero; the branch may be rebuilt into clean notes + commit 1 + commit 2 before HQ merges.
 - Theory manager OK: one refs.bib entry BobkovChistyakov2014 (addition only; added, uncommitted until commit 1).
   Keep Teschl2014's entry; say in the delivery note if Teschl becomes uncited. Run lock_check.sh on both commits.
+- COMMIT 1 = b38933d3 (zero-Lean P1–P6; part1 −25, part2 −87 lines; refs.bib +1 entry). Clean build 189 pp (base 190);
+  0 errors/undefined/multiply-defined; destination warnings equation.A.29/49/53 pre-exist at base. lock_check PASS
+  (6 removed labels, none referenced). Teschl2014 now uncited in the paper (only an archived source) — for the
+  delivery note. Scripts: build_check.sh, lock_check.sh. Reviews A-R1, A-R2 launched; F-LEAD integrating R1–R3.
