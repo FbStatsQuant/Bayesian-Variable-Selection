@@ -19,7 +19,7 @@ cd "$ROOT"
 # Theorems whose axioms are audited: Thm 1 at the signed statement (size clause) and its n0(M) companion, the
 # density-only forms kept by THM1_SIZE (THM1.md L-Δ3; the statements of tag lean-thm1-v1-presize), Thm 2
 # (`thm:select`) with Corollary 1 (THM2, CP1 signed at 6d60bb7c), and Corollary 2G (`cor:manyG`, 8 mains).
-MAINS=("SmcBvs.thm_th_dist" "SmcBvs.thm_th_dist_window" "SmcBvs.thm_th_dist_density" "SmcBvs.thm_th_dist_window_density" "SmcBvs.thm_th_select" "SmcBvs.cor_fixed_effects" "SmcBvs.cor2g_part1_dist" "SmcBvs.cor2g_part1_select" "SmcBvs.cor2g_part2_dist_fg0" "SmcBvs.cor2g_part2_dist_fgh" "SmcBvs.cor2g_part2_dist_fj" "SmcBvs.cor2g_part2_select_fg0" "SmcBvs.cor2g_part2_select_fgh" "SmcBvs.cor2g_part2_select_fj")
+MAINS=("SmcBvs.thm_th_dist" "SmcBvs.thm_th_dist_window" "SmcBvs.thm_th_dist_density" "SmcBvs.thm_th_dist_window_density" "SmcBvs.thm_th_select" "SmcBvs.cor_fixed_effects" "SmcBvs.cor2g_part1_dist" "SmcBvs.cor2g_part1_select" "SmcBvs.cor2g_part2_dist_fg0" "SmcBvs.cor2g_part2_dist_fgh" "SmcBvs.cor2g_part2_dist_fj" "SmcBvs.cor2g_part2_select_fg0" "SmcBvs.cor2g_part2_select_fgh" "SmcBvs.cor2g_part2_select_fj" "SmcBvs.cor_many_dist" "SmcBvs.cor_many_dist_window" "SmcBvs.cor_many_select")
 ALLOWED="Classical.choice Quot.sound propext"
 NCPU="$(nproc)"; MAXCPU=$(( NCPU < 8 ? NCPU - 1 : 7 ))
 RUN=(nice -n 10 taskset -c "0-${MAXCPU}")
