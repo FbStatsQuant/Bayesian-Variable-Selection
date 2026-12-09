@@ -1269,3 +1269,82 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - **Method:** critical path first, then the tangent cut, then the redundancy audit. The statement is frozen, and §A.1 changes go through the Theory manager.
   - **Also required:** close all open \todo markers, and make the Part I good events, the thresholds and (D1)–(D11) explicit.
   - **Lean:** formalisation of the shortened Cor 2G by the Lean Dept after CP-B.
+- 2026-12-08. **OWNER RULE for all shortening (Thm 1, Thm 2, Cor 2G, Lean): assumptions do not change; it must be the SAME mathematical proof, only shorter.**
+  - **Kept:** the same strategy, skeleton, key ideas and main lemmas in the same roles.
+  - **Allowed cuts:** tangents, duplicates, single-use lemmas, bookkeeping, wording.
+  - **Withdrawn:** rival routes, a new good event or decomposition, and replacement proofs.
+  - **Citations:** only where the cited result states exactly a step the proof already does.
+  - **Route changes:** listed at CP-A only, as options for the owner.
+  - **Check:** an old ↔ new correspondence table, checked at CP-B.
+- 2026-12-08. **Owner refinement: new proof strategies are allowed, with a high bar.**
+  - **Priority 1, first and main:** the same proof, made as efficient as possible.
+  - **Priority 2:** a new strategy under the SAME assumptions and statement, only if the same-proof floor is still long. Scouting starts only after the floor is known, is limited to sketch level, and is written up as a dossier: length vs floor, error risk, Lean impact, verification plan, confidence.
+  - **Decision:** HQ forwards only large-saving, controlled-risk dossiers. Nothing is executed without the owner's go.
+- 2026-12-08 (night). **Overnight mode (owner):** goal is the proofs as short as possible, with working Lean code, under the same assumptions.
+  - **Sign-off:** HQ signs CP-A, CP-B and the Lean checkpoints overnight. For every important decision HQ spawns consultants: Astra 6.2 (codex) and Fable 5.2 on Claude Personal (an owner exception to all-CT).
+  - **Merge and Lean:** each signed CP-B merges at once, and Lean starts.
+  - **Route changes:** only with agreement from both consultants on a full dossier; otherwise they wait for the owner.
+- 2026-12-08 (night). **Fable usage-limit fallback (owner):** Claude Third, then Claude Work, then Claude Personal (effort high). Switch when idle or relaunch from a handoff; every switch is logged to HQ. Non-Fable agents at their limit are escalated to HQ.
+- 2026-12-08 (night). **Lean resources opened (owner).** Opus on CT is ample.
+  - **NOTS:** raised to ≤4 jobs / 64 cores (commons, scratch only); BQTF HQ informed, and SMC drops back to 2/32 if BQTF objects.
+  - **Desktop DESKTOP-955G53S (8 cores, 32 GB; also hosts T3 and all agents):** one build at a time, ≤6 cores, low priority; no build starts below 8 GB free, and the build is killed below 4 GB free.
+  - **Owls:** unchanged (≤10 cores, ≤40 GB).
+  - BQTF agreed to 4/64 on one condition: before each sbatch, the fb31 total (≤600 cap) must leave room for BQTF's next pending submission (margin ≥100 when the size is unknown). If a BQTF submission is ever blocked, SMC drops back to 2/32 at once.
+- 2026-12-08 (night). **Cor 2G Lean project opened (owner):** there is no Lean for Cor 2G yet.
+  - **Lead:** a Neon agent inside the Lean Dept, spawning Opus, Sonnet and Haiku on CT as needed.
+  - **Done when:** the code compiles (check.sh final, standard axioms) and it reflects the SHORTEST C2G proof.
+  - **Order of work:** CP1 statement now (the statement is frozen), plus infrastructure and the consumed Thm 1/2 lemmas. The proof starts after the C2G CP-B handoff. Then CP3, and the freeze tag lean-cor2g-original.
+- 2026-12-08 (night). **Staffing and independence (owner).**
+  - **Workers:** Opus, Sonnet and Haiku on CT are very ample; spawn as many as needed for Theory and Lean, in waves, at effort ≤ high.
+  - **Neon:** a few, as few as necessary, used only as swarm controllers (coordination, de-duplication, enforcing the rules, completeness). Not for independent review.
+  - **Independence:** independent checks are done by FABLE only. The owner trusts only Fable as truly independent.
+  - **Theory gates:** each gating check is done by a Fable that did not write the text.
+  - **Lean final gates:** a fresh Fable verifier for Thm 1-short, Thm 2-short and Cor 2G. For Cor 2G, the owner's fresh Neon verifier is kept as well; both must PASS before freeze.
+- 2026-12-08 (night). **T1 CP-A (v1.1, dept/theory-t1-short 989ef351) SIGNED by HQ** with the consultants: Astra 6.2 (codex) and Fable 5.2 (CP).
+  - **D1/R1, prove Thm 1 once:** APPROVED. Conditions:
+    - all of `lem:B-D-exc` is carried into the single proof: the exceptional-set convention, the constant-response null event, the three-term union bound, and partially retained designs charged to design failure;
+    - the older candidate proof's use of the density proposition is redirected.
+  - **D2, move the Thm-1-only lemmas to §A.2:** APPROVED. Condition: (E) stays available to the selection proof, and `def:B-fd` is coordinated with T2.
+  - **D3:** Prop S goes to App. B with the qualifier s≥1.
+  - **R2–R8:** APPROVED. R3 is checked against Cor 2G's LATER L4, and R6 keeps the hypotheses, lettering, measurability and both floor values.
+  - **Q1:** keep every value, including C_X.
+  - **Q5:** §A.1 notation, plus a symbol dictionary in THM1_SHORT.md.
+  - **D4 (remove the old misspecification branch now): NOT approved; the consultants split** (Astra: reject under the later-results rule; Fable: all or nothing). The branch stays whole until Cor 3's turn; only the reference edits that T2's deletion needs are made.
+  - **O1a (drop the transfer lemma, E_2 used directly): APPROVED, both consultants YES.** Conditions:
+    - C_⋆ is kept unchanged (slack), so no boxed constant moves; striking C_T is the owner's call;
+    - E_2 joins the contraction proposition's good-design hypothesis, and that change of good event is recorded in the correspondence table;
+    - Lean: sizing first, then a full build on a branch before any transfer file is deleted;
+    - the "improved constants" claim is withdrawn.
+  - **D0 (numerical witness):** provisionally the tex values, pending the Fable addendum and C2G's consistency check.
+- 2026-12-08 (night). **T1 rulings updated after the Fable addendum on v1.1.**
+  - **O1a WITHDRAWN for tonight.** The Fable changed its verdict to NO: in Lean it is a signature change of the signed `dist1_good` and its caller, unsized and unbuilt; the BBL citation was verified anyway; and C_T would remain in C_⋆ with no role. With the consultants no longer agreeing, the transfer lemma stays.
+    - Hedge: the pointwise step is isolated in one paragraph, a 10-line alternate unit is drafted, and Lean sizes and builds the O1 branch without merging it.
+    - O1a/O1b go to the owner in the morning.
+  - **D0 SIGNED: the paper tex is the baseline.** Conditions: a non-author Fable checks K5–K11 on their merits; the A1 l.119 \todo is closed; three witnesses are recorded (tex C_X = 10,344; X.md 12,672; Lean). Cor 2G uses Thm 1's constants as symbols only.
+- 2026-12-08 (night). **T2 CP-A v2: partially signed** (Astra approves with conditions). §4.2, §4.3, D3, D4 (ten pointer edits, branch kept whole), D5 and D6 are approved. §4.1 (deleting the selection branch) is in prep, with the final go after the Fable verdict. All route options and ST-1 are deferred to the owner.
+- 2026-12-08 (night). **C2G CP-A: partially signed** (Astra approves with conditions). Gap fixes (a)–(c), D3, the Hoeffding (4.16)/(2.6) and DLMF 5.6.1 citations, and the same-proof cuts are approved. D1 and D2 are held for the Fable; Astra's condition on D2 is that the printed C_sz is kept. Priority 2 is deferred.
+- 2026-12-08 (night). **T2 CP-A v2 FULLY SIGNED** (Astra and Fable consultants).
+  - **§4.1, delete the selection branch: GO.**
+    - Keep "M=1 admissible", which Cor 2G and Cor 3 use (audit row S20 was wrong).
+    - Redirects in the same commit (incl. ThmD/Companion.lean:11); zero undefined references; tag the pre-cut commit.
+    - Retired stronger claims are recorded, including the sharper threshold C_β > C_sel/√(2a+1) for p ≥ n^a (owner told).
+  - **§4.2:** GO, except that B.1(iii) is kept and there is no general-window (B.1) display (rule 4).
+  - **D1, D2:** OUT.
+  - **D3:** keep.
+  - **D4:** nine pointer swaps, plus a ≈38-line stub for thm:th-select / rem:th-thresholds; sections/04 untouched.
+  - **D5:** a separate commit that carries the signed values of both THM1.md and THM2.md.
+  - **D6:** adopt.
+  - **Routes and ST-1:** owner.
+  - **Independent check:** by a non-author Fable.
+- 2026-12-08 (night). **C2G CP-A FULLY SIGNED** (Astra and Fable consultants).
+  - **Same-proof plan, gap fixes (a)–(c) and D3:** GO.
+  - **Citations:** Hoeffding by theorem number; DLMF in the paper only, with the Lean proof of (A4.2) kept.
+  - **D1:** GO, keeping n_{c_w+s} and n_β.
+  - **D2:** GO, only for the Gaussian reference G_n, with the printed C_sz kept.
+  - **M1:** conservative form only (the consultants split): shared algebra, both power choices kept.
+  - **Request 4 to T2 and P2-A:** owner.
+  - **Owner note:** a possible lemSZ/lemSZK merge.
+- 2026-12-08 (night). **OWNER DECISION: §A.1 keeps only what the current proofs need** ("keep whatever is needed"). Consequence: the old misspecification branch (A0h + A0a l.161–245) is removed tonight. The decision overrides the consultant split on D4.
+  - **How:** all or nothing. lem:B-pop and lem:B-red go too, with the references redirected to their exact twins A3:M0 and A3:R (A5 l.21, 32, 607; A1 l.150, 435). T2's D4 stub becomes moot.
+  - **Conditions:** redirects in the same commit; grep over everything; zero undefined references; pre-cut tag; a non-author Fable check. It is recorded as dead-duplicate cleanup.
+  - **Target:** §A.1 ≈ 12–13.5 pp.
