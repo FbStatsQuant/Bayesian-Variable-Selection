@@ -19,8 +19,7 @@ import SmcBvs.Design.B2
 import SmcBvs.Design.LDes
 import SmcBvs.Design.BR
 import SmcBvs.Hellinger.Reduction
-import SmcBvs.Dist.LemmaX
-import SmcBvs.Dist.Dist1
+import SmcBvs.Dist.LemmaX.Core
 import SmcBvs.Size.Tail
 import SmcBvs.Posterior.Conjugacy
 import SmcBvs.Posterior.GaussInt

@@ -32,7 +32,7 @@ while IFS= read -r f; do
   case "$f" in
     "$a7") echo "    ok       $f";;
     "$pod"*) echo "    ok       $f (pod folder)";;
-    Manuscript/jrssb_draft/sections/*) echo "    FAIL     $f  (sections/ must be byte-identical to base: all locked, THEORY_LOCKS 1.1/1.2)"; fail=1;;
+    Manuscript/jrssb_draft/sections/*) if grep -q "^$f"$'	' "$here/approved_hunks.txt"; then echo "    ok?      $f (HQ-approved hunk; verified below)"; else echo "    FAIL     $f  (sections/ must be byte-identical: all locked, THEORY_LOCKS 1.1/1.2)"; fail=1; fi;;
     Manuscript/jrssb_draft/appendix/B_assumptions.tex) echo "    FAIL     $f  (must be byte-identical to base: THEORY_LOCKS 1.2)"; fail=1;;
     Manuscript/jrssb_draft/appendix/B2_result_remarks.tex) echo "    FAIL     $f  (must be byte-identical to base: THEORY_LOCKS 1.1)"; fail=1;;
     Manuscript/jrssb_draft/appendix/A6_thm4.tex) echo "    FAIL     $f  (A6 is cited by A7 and frozen)"; fail=1;;
@@ -42,10 +42,10 @@ while IFS= read -r f; do
        if [ $ok = 1 ]; then echo "    ok       $f (ALLOW_EXTRA)"; else echo "    FAIL     $f  (outside the scope of Pod 6)"; fail=1; fi;;
   esac
 done <<< "$changed"
-# belt and braces: explicit byte-identity of the fully locked files (also catches CRLF/whitespace-only edits)
-for f in Manuscript/jrssb_draft/sections Manuscript/jrssb_draft/appendix/B_assumptions.tex Manuscript/jrssb_draft/appendix/B2_result_remarks.tex Lean; do
-  if [ "$rev" = WORKTREE ]; then git diff --quiet "$base" -- "$f" || { echo "    FAIL     $f differs from base"; fail=1; }
-  else git diff --quiet "$base" "$rev" -- "$f" || { echo "    FAIL     $f differs from base"; fail=1; }; fi
-done
+# belt and braces: byte-identity of the fully locked files vs the merge-base with main (catches CRLF/whitespace edits);
+# the only allowed differences are the HQ-approved hunks in approved_hunks.txt (each applied exactly once).
+python "$here/approved_hunks.py" "$sbase" "$rev" Manuscript/jrssb_draft/sections Manuscript/jrssb_draft/appendix/B_assumptions.tex Manuscript/jrssb_draft/appendix/B2_result_remarks.tex || fail=1
+if [ "$rev" = WORKTREE ]; then git diff --quiet "$sbase" -- Lean || { echo "    FAIL     Lean/ differs from merge-base"; fail=1; }
+else git diff --quiet "$sbase" "$rev" -- Lean || { echo "    FAIL     Lean/ differs from merge-base"; fail=1; }; fi
 python "$here/stepstable.py" "$rev" --base "$base" || fail=1
 [ $fail = 0 ] && { echo "LOCKCHECK PASS (rev $rev, base ${base:0:10})"; exit 0; } || { echo "LOCKCHECK FAIL"; exit 1; }

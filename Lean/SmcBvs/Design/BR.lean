@@ -391,14 +391,10 @@ def DesConclusions (tr : TruthSeq) (s : ℕ) (A cψ κbar M : ℝ) (n : ℕ) (D 
     (∑ j, thetaVec D (tr.β n) j ^ 2 ≤ n * (16 * κbar / cψ) * tr.σ n ^ 2) ∧
     ((∑ i, muVec D (tr.β n) i ^ 2 + ∑ j, thetaVec D (tr.β n) j ^ 2) / n ≤
       (2 * κbar + 16 * κbar / cψ) * tr.σ n ^ 2)) ∧
-  -- (v) (DG), (ND), (W)
+  -- (v) (DG)
   (∀ {S J : Finset (Fin (tr.p n))}, Disjoint S J → (S ∪ J).card ≤ qwin n (tr.p n) s A M →
     (cD (cψ / 8) * ((n : ℝ) + 1)) ^ J.card ≤
-      Dfac n (colSub (Xmat D) (S ∪ J)) / Dfac n (colSub (Xmat D) S)) ∧
-  (∀ (S₀ : Finset (Fin (tr.p n))) (mm : ℕ), min (mm + S₀.card) (tr.p n) ≤ qwin n (tr.p n) s A M →
-    NDAvg n (Xmat D) S₀ (cD (cψ / 8)) mm) ∧
-  (∀ (K : ℕ) (S₀ : Finset (Fin (tr.p n))) (t : ℝ), S₀.card ≤ s → t ≤ M * Real.log n →
-    NDAvg n (Xmat D) S₀ (cD (cψ / 8)) (mcut n (tr.p n) S₀.card K t))
+      Dfac n (colSub (Xmat D) (S ∪ J)) / Dfac n (colSub (Xmat D) S))
 
 /-- **(L4) L-DES v1.1 at `q = q_n(M)`, one sample size `n`** (`PROOF.md` v1.1 Step 4). Everything is at the single `n`: the sub-Gaussian mgf bound `h1` and the no-near-collinearity
 bound `h2` are the bodies of `SubGaussian.mgf_le`, `NoNearCollinearity.lmin_ge` at `(c, n)`, `c = C_q M + 1`;
@@ -467,7 +463,6 @@ theorem ldes_window {P : ∀ n, Measure (Data n (tr.p n))} {L cψ A κbar M : �
       rw [e] at this
       linarith
     have hn1' : 1 ≤ n := by omega
-    have hn2'' : 2 ≤ n := by omega
     have hE1 : E1 (fun j => Real.sqrt (colVar (tr.Px n) j)) D := hE.1
     have hD : D ∈ E1D (tr.Px n) n := mem_E1D_of_E1 hv hE1
     have hFW : FW (Xmat D) q (cψ / 8) := FW_of_Edes (tr.mean n) (tr.sd n) _ q D hn1' hcψ hσ hΓ hE hA5
@@ -485,16 +480,11 @@ theorem ldes_window {P : ∀ n, Measure (Data n (tr.p n))} {L cψ A κbar M : �
       calc ∑ i, muVec D (tr.β n) i ^ 2 ≤ n * (2 * κbar) * tr.σ n ^ 2 := hE2'
         _ = n * (16 * κbar / cψ) * tr.σ n ^ 2 * (cψ / 8) := by field_simp; ring
     refine ⟨⟨hD, B1b_retained _ hD, B1b_pret _ hD, B1b_Dn _ (by omega) hD,
-      B1b_theta_ne_zero_iff _ hD _⟩, hE.2, hFW, ⟨hE1', hE2', hC1, hC2, ?_⟩, ?_, ?_, ?_⟩
+      B1b_theta_ne_zero_iff _ hD _⟩, hE.2, hFW, ⟨hE1', hE2', hC1, hC2, ?_⟩, ?_⟩
     · rw [div_le_iff₀ hnR]
       nlinarith
     · intro S J hd hSJ
       exact DG_of_Edes (tr.mean n) (tr.sd n) _ q D hn1' hcψ hσ hΓ hE hA5 hd hSJ
-    · intro S₀ mm hm
-      exact ND_of_Edes (tr.mean n) (tr.sd n) _ q D hn1' hcψ hσ hΓ hE hA5 S₀ mm hm
-    · intro K S₀ t hS₀ ht
-      exact W_of_Edes (tr.mean n) (tr.sd n) _ D s K hn1' hn2'' hcψ hσ hΓ hA hM hp2 hpA hE hA5
-        S₀ hS₀ ht
 
 end Corollary
 

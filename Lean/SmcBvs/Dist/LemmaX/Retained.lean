@@ -26,15 +26,6 @@ theorem pret_eq_of_nonconst {X : Fin n → Fin p → ℝ} {β : Fin p → ℝ} (
     (hnc : ∀ j, ¬ IsConstVec (xcol (DX X) j)) : pret (noiseData X β ε) = p := by
   unfold pret; rw [retained_eq_univ_of_nonconst ε hnc]; simp
 
-theorem card_le_capK_of_mem {X : Fin n → Fin p → ℝ} {β : Fin p → ℝ} (ε : Fin n → ℝ)
-    (hnc : ∀ j, ¬ IsConstVec (xcol (DX X) j)) {S : Finset (Fin p)}
-    (hS : S ∈ Omega (noiseData X β ε)) : S.card ≤ capK n p := by
-  classical
-  have hpret := pret_eq_of_nonconst (β := β) ε hnc
-  unfold Omega at hS
-  rw [Finset.mem_filter, hpret] at hS
-  exact hS.2
-
 /-- Sum over `Ω` of a size-function, no constant column. -/
 theorem sum_Omega_filter_card {X : Fin n → Fin p → ℝ} {β : Fin p → ℝ} (ε : Fin n → ℝ)
     (hnc : ∀ j, ¬ IsConstVec (xcol (DX X) j)) (m : ℕ) (f : ℕ → ℝ) :
