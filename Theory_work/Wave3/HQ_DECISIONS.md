@@ -1736,3 +1736,15 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - B2 (2 lines, at main design-lemma steps): dropped.
   - Cor 2G **SC(c)**: ACCEPTED. The paper proves it by Gaussian shift + Tonelli + SC(a); Lean lemSC_crit_mgf derives the identical statement via lemSC_trunc_mgf. Recorded in the correspondence record; a Lean re-proof is optional for Phase 2.
   - The N2/N3 onset-only differences are accepted.
+
+## 2026-12-09 evening — Pod 2 (Thm 1/2 + core, 2a–2c + O1a) bundle approved; route-rule rulings
+- **Bundle 88fe6d6b** (paper final at b9ea406b): 7 §A.1/A1/A2 files.
+  - Gates: lockcheck PASS (exceptions 2d and 2f only); redirects clean (13 removed labels, no live refs; 63 outside citations OK); non-author Fable CT PASS-WITH-FIXES, with the fixes applied and re-gated.
+  - Lean correspondence vs 0452d4495: 54 SAME, 7 LEAN FINER, 4 DOCUMENTED, 0 MISMATCH.
+  - **APPROVED to merge together with lean/p1b-thm12, last tonight**, on confirmation that no uncommitted working-tree edits are involved.
+- **Rulings on the 4 documented differences:**
+  - T19 (sharper paper factor, inside the existential C_FD): ACCEPT, A3 class.
+  - U22 (support-size arithmetic): ACCEPT, bookkeeping.
+  - U4 (paper "any C_X ≥ C_X°" vs Lean C_X°): ACCEPT; follow-up 2c′ states the lemma at C_X° if that shortens it.
+  - U9 (size test, Step 3(c) of the core lemma; paper and Lean integrate in a different order): fails rule criterion (i). It is a temporary documented difference, not blocking. Follow-up 2c′ rewrites it on the Lean route if that is no longer; otherwise HQ rules on the line count.
+- 2c′ (zero-Lean, after the bundle) also carries the P1 wording and the M1 HANDOFF line. L1/L2 (PAPER_DELTA SH-O1a, Size/Tail docstring) go to the Lean doc pass.
