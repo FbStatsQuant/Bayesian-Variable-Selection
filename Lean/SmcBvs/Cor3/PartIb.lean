@@ -451,7 +451,7 @@ theorem ib_model_bound {n k : ℕ} (Q : Measure ((Fin k → ℝ) × ℝ)) (hQ : 
     simp only [yraw, xcol, epsC]
     ring
   have hY := ib_ystd_eq D hn1 hsy0 S hdS (alphaC Q) (betaC Q) hbS u hy
-  obtain ⟨θ0, hθ0⟩ : ∃ θ : S → ℝ, θ = fun j => dcol D j * betaC Q j / sy D := ⟨_, rfl⟩
+  obtain ⟨θ0, hθ0⟩ : ∃ θ : S → ℝ, θ = fun j : S => dcol D j * betaC Q j / sy D := ⟨_, rfl⟩
   obtain ⟨ut, hut⟩ : ∃ v : Fin n → ℝ, v = fun i => (u i - smean u) / sy D := ⟨_, rfl⟩
   have hY' : ystd D = Aof D S *ᵥ θ0 + ut := by
     rw [hθ0, hut]
@@ -875,7 +875,7 @@ theorem ib_tendsto_bad (k : ℕ) {Ω : Type*} [MeasurableSpace Ω] (Q : Measure 
   haveI := hA8a.P_prob
   obtain ⟨-, ⟨Ωinc, hmeasI, hPI, hΩinc⟩, -⟩ := thm_mis k Q P Z hA8a
   have hpre : ∀ n : ℕ, Measurable fun ω => prefixData Z n ω := fun n =>
-    measurable_pi_lambda _ fun i => hA8a.Z_meas i.val
+    measurable_pi_iff.2 fun (i : Fin n) => hA8a.Z_meas i.val
   have hB : ∀ n : ℕ, MeasurableSet {ω | ¬ IbGood Q η (prefixData Z n ω)} := fun n =>
     hpre n (ib_meas_good Q η).compl
   have hG : P (Ωinc ∩ ThmM.Omega0 Q P Z hA8a)ᶜ = 0 := by
