@@ -638,7 +638,7 @@ bounds of (C.4) give $\Ps(\mathcal G_n^c)\le4/n+2/\log^2n+2/\log n$.
 condition A7$'^{\,u}$(a), which gives it on $\max\{j_0,u\}$). Let $S\in\Om$ with $\abs S\le u$ and $S\not\supseteq\Sz$. Then
 $\abs{S\setminus\Sz}\le u$, so for $n\ge n_C$ on $\mathcal G_n$ there is a feasible $j$ with $\gamma(S\cup\{j\})>\gamma(S)$: $S$ is
 not add-stationary. Hence the event of (i) is contained in $\mathcal G_n^c$ for $n\ge n_C$, and its probability is at most
-$4/n+2/\log^2n+2/\log n\to0$. The event is simultaneous over all such $S$; so, for every list $\CH$ chosen in any way from
+$\Ps(\mathcal G_n^c)\to0$ (Lemma~\ref{A7:improve}). The event is simultaneous over all such $S$; so, for every list $\CH$ chosen in any way from
 the data and the run, ``(H) passes at some $\hat S\in\CH$ with $\hat S\not\supseteq\Sz$'' is contained in it. For $u<\sz$ no model
 of size at most $u$ contains $\Sz$, so ``(H) passes at some $\hat S$'' is itself contained in it.
 
@@ -689,7 +689,7 @@ is retained and $\sz\le p$; by A2, $\sz\le s\le\lfloor n/2\rfloor$ for $n\ge2s$;
 a block submodel with $\abs{\Sz}\le K$ and belongs to the scored set. (A block has at most $16$ predictors; hence ``which needs
 $\sz\le16$'' in the statement.) For $\sz=1$: if the true column is retained, $\Sz=\{j\}$ lies in the block that contains $j$
 and $1\le K$; so $\{\Sz\notin\Sc\}$ is contained in the event that the true column is not retained, which has probability at
-most $\Ps(\mathcal E_n^c)\le4/n$ (Lemma~\ref{A7:design}(i), under A1, A3, A4). Hence (SP). For $\sz\ge2$ no probability is
+most $\Ps(\mathcal E_n^c)\to0$ (Lemma~\ref{A7:design}(i), under A1, A3, A4). Hence (SP). For $\sz\ge2$ no probability is
 claimed for the event.
 
 \subsubsection{Proof of Corollary~\ref{cor:visit}}\label{A7:s-visit}
