@@ -158,6 +158,14 @@ def uCap : ℕ := 16
 /-- `C_cert = √(2u) + √2` at `u = 16` (`= 5√2`). -/
 def Ccert : ℝ := Real.sqrt (2 * 16) + Real.sqrt 2
 
+/-- `C_cert = 5√2` (`04` l.699). -/
+lemma Ccert_eq : Ccert = 5 * Real.sqrt 2 := by
+  have h : Real.sqrt (2 * 16) = 4 * Real.sqrt 2 := by
+    rw [show (2 : ℝ) * 16 = 4 ^ 2 * 2 by norm_num, Real.sqrt_mul (by positivity), Real.sqrt_sq (by norm_num)]
+  unfold Ccert
+  rw [h]
+  ring
+
 /-- `S` is **add-stationary**: `γ(S ∪ {j}) ≤ γ(S)` for every `j ∉ S` with `S ∪ {j} ∈ Ω`. -/
 def AddStationary {n p : ℕ} (D : Data n p) (S : Finset (Fin p)) : Prop :=
   ∀ j : Fin p, j ∉ S → insert j S ∈ Omega D → gammaPost D (insert j S) ≤ gammaPost D S
