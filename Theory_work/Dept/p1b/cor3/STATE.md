@@ -74,6 +74,10 @@ Branch `theory/p1b-cor3` from main 8701b940. Charter: `Theory_work/Dept/p1b/BRIE
   The Pod 5 Fable lead had finished (plan delivered), so nothing needed switching. The gating reviewer will be spawned on
   CT Fable. If CT Fable runs out, fall back to Opus 5.5 CP (non-author) without asking.
 
+- The Lean memo for B (II-b) Step 2 is `Lean/tasks/COR3/MEMO_IIb_STEP2.md` @ acf812328, forwarded to the B drafter. Flag check (manager's
+  request): K_R, n_R, C_R, the 5 and 4/φ² index terms, and "two moments" are printed nowhere in sections/, B, B2 or the
+  COR3.md signed statement. So (a): proof-internal; B follows the memo. ℰ stays (N4(ii) uses it).
+
 ## Staff
 | seat | provider / model | task id |
 |---|---|---|
