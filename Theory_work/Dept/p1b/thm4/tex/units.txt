@@ -7,6 +7,6 @@
 459 582 U6.tex
 583 676 U7.tex
 677 764 U8.tex
-#765 862 U9.tex   # A-F1 (enable for the A-F1 commit)
+765 862 U9.tex   # A-F1
 863 940 U10.tex
 941 1003 U11.tex

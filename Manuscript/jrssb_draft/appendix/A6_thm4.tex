@@ -7,9 +7,9 @@
 
 The proof uses Markov's and the Cauchy--Schwarz inequality, the union bound, Taylor's formula, convexity of the
 exponential, the definition of conditional expectation, Hoeffding's lemma \citep[eq.~(4.16)]{Hoeffding1963} (Lemma~\ref{A6:lemHoeff}),
-and from \citet{Durrett2019} only the product measure (Theorem~1.7.1), Fubini's theorem (Theorem~1.7.2) and the
-characteristic function of the standard normal law (Example~3.3.5). A Gaussian limit criterion from characteristic
-functions is proved here (Lemma~\ref{A6:lemGauss}).
+and from \citet{Durrett2019} only the product measure (Theorem~1.7.1), Fubini's theorem (Theorem~1.7.2), the
+characteristic function of the standard normal law (Example~3.3.5) and L\'evy's continuity theorem in $\mathbb R^d$
+(Theorem~3.10.5), which gives the Gaussian limit criterion of Lemma~\ref{A6:lemGauss}.
 
 % ===================================================================================================================
 \subsubsection{Setting, notation and the reading of the assumptions}\label{A6:setting}
@@ -700,52 +700,23 @@ of one copy. Lemma~\ref{A6:lemGauss} with $\Gamma=\Sigma/R$ gives the pooled lim
 
 \paragraph{Weak convergence and normal laws.}
 For random vectors in $\mathbb R^{d}$, $Y_N\Rightarrow Y$ means $\E\,F(Y_N)\to\E\,F(Y)$ for every bounded continuous $F:\mathbb R^d\to\mathbb R$. Let
-$\phi_d(x):=(2\pi)^{-d/2}e^{-\lvert x\rvert^2/2}$, the density of a vector $G$ of $d$ independent standard normal variables; $\int\phi_d=1$,
-$\int x_k\phi_d(x)\,dx=0$ and $\int x_kx_l\phi_d(x)\,dx=\mathbf 1\{k=l\}$. For a symmetric positive semidefinite $d\times d$ matrix $\Gamma$, with
-$\Gamma^{1/2}$ its symmetric positive semidefinite square root, $\mathcal N_d(0,\Gamma)$ is the law of $\Gamma^{1/2}G$: for $Y\sim\mathcal N_d(0,\Gamma)$ and a
-bounded Borel $F$, $\E\,F(Y)=\int F(\Gamma^{1/2}g)\phi_d(g)\,dg$. This definition covers a singular $\Gamma$. Integrals over $\mathbb R^d$ are with respect to
-Lebesgue measure. (The symbol $\Gamma$ of a normal covariance matrix is not related to the functionals $\Gamma_s$ of Section~\ref{A6:resc}.)
+$\phi_d(x):=(2\pi)^{-d/2}e^{-\lvert x\rvert^2/2}$, the density of a vector $G$ of $d$ independent standard normal variables. For a symmetric positive
+semidefinite $d\times d$ matrix $\Gamma$, with $\Gamma^{1/2}$ its symmetric positive semidefinite square root, $\mathcal N_d(0,\Gamma)$ is the law of $\Gamma^{1/2}G$: for
+$Y\sim\mathcal N_d(0,\Gamma)$ and a bounded Borel $F$, $\E\,F(Y)=\int F(\Gamma^{1/2}g)\phi_d(g)\,dg$. This definition covers a singular $\Gamma$. (The symbol $\Gamma$ of a normal covariance matrix is not related to the functionals $\Gamma_s$ of Section~\ref{A6:resc}.)
 
 \begin{lemma}[Normal laws]\label{A6:lemG}
-Let $\Gamma$ be symmetric positive semidefinite and $\sigma>0$.
+Let $\Gamma$ be symmetric positive semidefinite.
 \begin{itemize}[nosep]
 \item[(G1)] For real $t$: $\int_{\mathbb R}e^{itx}\phi_1(x)\,dx=e^{-t^2/2}$.
-\item[(G2)] For $x\in\mathbb R^d$: $\sigma^{-d}\phi_d(x/\sigma)=(2\pi)^{-d}\int_{\mathbb R^d}e^{-it\cdot x}e^{-\sigma^2\lvert t\rvert^2/2}\,dt$.
-\item[(G3)] $\chi(t):=\int e^{it\cdot\Gamma^{1/2}g}\phi_d(g)\,dg=e^{-t^\top\Gamma t/2}$; $\int\lvert\Gamma^{1/2}g\rvert^2\phi_d(g)\,dg=\operatorname{tr}\Gamma$; and
-$\lvert\chi(t)-\chi(t')\rvert\le\lvert t-t'\rvert\sqrt{\operatorname{tr}\Gamma}$.
-\item[(G4)] Let $u_\sigma(y):=\int\sigma^{-d}\phi_d\big((y-\Gamma^{1/2}g)/\sigma\big)\phi_d(g)\,dg$. For every bounded Borel $F$,
-\[
-\int F(y)\,u_\sigma(y)\,dy=\int\!\!\int F(\Gamma^{1/2}g+\sigma g')\,\phi_d(g)\phi_d(g')\,dg'\,dg ,
-\]
-so $u_\sigma$ is the density of $Y+\sigma G'$ for $Y\sim\mathcal N_d(0,\Gamma)$ and an independent standard normal vector $G'$; and
-$u_\sigma(y)=(2\pi)^{-d}\int e^{-it\cdot y}\chi(t)e^{-\sigma^2\lvert t\rvert^2/2}\,dt$.
+\item[(G3)] $\chi(t):=\int e^{it\cdot\Gamma^{1/2}g}\phi_d(g)\,dg=e^{-t^\top\Gamma t/2}$ for every $t\in\mathbb R^d$.
 \end{itemize}
 \end{lemma}
 
 \begin{proof}
 (G1) is the characteristic function of the standard normal law \citep[Example~3.3.5]{Durrett2019}.
-
-(G2) For $d=1$ substitute $t=s/\sigma$: $\int e^{-itx}e^{-\sigma^2t^2/2}\,dt=\sigma^{-1}\sqrt{2\pi}\int e^{-is(x/\sigma)}\phi_1(s)\,ds=\sigma^{-1}\sqrt{2\pi}\,e^{-x^2/(2\sigma^2)}$
-by (G1) at the point $-x/\sigma$. This is $2\pi\,\sigma^{-1}\phi_1(x/\sigma)$. For general $d$ the integrand is a product of integrable functions of the
-single coordinates, so by Fubini's theorem \citep[Theorem~1.7.2]{Durrett2019} the integral is the product of the $d$ one-dimensional integrals, and
-$\phi_d$ is the product of the $\phi_1$.
-
 (G3) Let $s:=\Gamma^{1/2}t$, so $t\cdot\Gamma^{1/2}g=s\cdot g$ because $\Gamma^{1/2}$ is symmetric. The integrand $\prod_ke^{is_kg_k}\phi_1(g_k)$ is a product of
-integrable functions of the single coordinates, so by Fubini's theorem and (G1) the integral is $\prod_ke^{-s_k^2/2}=e^{-\lvert s\rvert^2/2}=e^{-t^\top\Gamma t/2}$.
-Next, $\lvert\Gamma^{1/2}g\rvert^2=\sum_{k,l}\Gamma_{kl}g_kg_l$ integrates to $\sum_k\Gamma_{kk}=\operatorname{tr}\Gamma$. Last, $\lvert e^{ia}-e^{ib}\rvert\le\lvert a-b\rvert$ and the
-Cauchy--Schwarz inequality give
-$\lvert\chi(t)-\chi(t')\rvert\le\int\lvert(t-t')\cdot\Gamma^{1/2}g\rvert\phi_d(g)\,dg\le\lvert t-t'\rvert\big(\int\lvert\Gamma^{1/2}g\rvert^2\phi_d\big)^{1/2}$.
-
-(G4) For fixed $g$ substitute $y=\Gamma^{1/2}g+\sigma g'$:
-$\int F(y)\,\sigma^{-d}\phi_d\big((y-\Gamma^{1/2}g)/\sigma\big)\,dy=\int F(\Gamma^{1/2}g+\sigma g')\phi_d(g')\,dg'$. Multiply by $\phi_d(g)$ and integrate over $g$. On the
-left the order of the $y$- and $g$-integrals can be exchanged by Fubini's theorem: the integrand is bounded in absolute value by
-$\lVert F\rVert_\infty\,\sigma^{-d}\phi_d\big((y-\Gamma^{1/2}g)/\sigma\big)\phi_d(g)$, whose integral over $\mathbb R^d\times\mathbb R^d$ is one. This gives the first
-formula. For the second, insert (G2) at the point $y-\Gamma^{1/2}g$ in the definition of $u_\sigma$:
-\[
-u_\sigma(y)=\int(2\pi)^{-d}\int e^{-it\cdot(y-\Gamma^{1/2}g)}e^{-\sigma^2\lvert t\rvert^2/2}\,dt\ \phi_d(g)\,dg .
-\]
-The integrand has modulus $e^{-\sigma^2\lvert t\rvert^2/2}\phi_d(g)$, integrable on $\mathbb R^d\times\mathbb R^d$. By Fubini's theorem, applied to its real and
-imaginary parts, the order can be exchanged, and the inner $g$-integral is $e^{-it\cdot y}\chi(t)$ by the definition of $\chi$.
+integrable functions of the single coordinates, so by Fubini's theorem \citep[Theorem~1.7.2]{Durrett2019} and (G1) the integral is
+$\prod_ke^{-s_k^2/2}=e^{-\lvert s\rvert^2/2}=e^{-t^\top\Gamma t/2}$.
 \end{proof}
 
 \begin{lemma}[Gaussian limit from characteristic functions]\label{A6:lemGauss}
@@ -755,44 +726,9 @@ $\chi_N(t):=\E\,e^{it\cdot Y_N}\to\chi(t)=e^{-t^\top\Gamma t/2}$ for every $t\in
 \end{lemma}
 
 \begin{proof}
-Let $F$ be continuous with $\lvert F\rvert\le1$, and $\sigma>0$. Write $B_A:=\{\lvert x\rvert\le A\}$, and $u_\sigma$, $\chi$ as in Lemma~\ref{A6:lemG}.
-
-\emph{Step A (smoothed laws).} Put $u_{N,\sigma}(y):=\sum_v\P(Y_N=v)\,\sigma^{-d}\phi_d((y-v)/\sigma)$. For a bounded Borel $F_0$, the substitution
-$y=v+\sigma g'$ in each term of the finite sum gives
-$\int F_0(y)\,u_{N,\sigma}(y)\,dy=\sum_v\P(Y_N=v)\int F_0(v+\sigma g')\phi_d(g')\,dg'$. So $u_{N,\sigma}$ is the density of $Y_N+\sigma G'$, with $G'$
-standard normal and independent of $Y_N$, and this integral is written $\E\,F_0(Y_N+\sigma G')$. By (G2), the sum being finite,
-$u_{N,\sigma}(y)=(2\pi)^{-d}\int e^{-it\cdot y}\chi_N(t)e^{-\sigma^2\lvert t\rvert^2/2}\,dt$.
-
-\emph{Step B (uniform convergence on balls).} $\lvert\chi_N(t)-\chi_N(t')\rvert\le\E\lvert(t-t')\cdot Y_N\rvert\le\lvert t-t'\rvert\sqrt{C_2}$, and
-$\lvert\chi(t)-\chi(t')\rvert\le\lvert t-t'\rvert\sqrt{\operatorname{tr}\Gamma}$ by (G3). Fix $A>0$ and $\eta>0$ and cover $B_A$ by finitely many balls of radius $\eta$. The
-convergence at their centres gives $\limsup_N\sup_{B_A}\lvert\chi_N-\chi\rvert\le\eta(\sqrt{C_2}+\sqrt{\operatorname{tr}\Gamma})$. So $\sup_{B_A}\lvert\chi_N-\chi\rvert\to0$.
-
-\emph{Step C (densities).} By Step A and (G4), for every $y$,
-\[
-\lvert u_{N,\sigma}(y)-u_\sigma(y)\rvert\le(2\pi)^{-d}\Big\{\operatorname{vol}(B_A)\sup_{B_A}\lvert\chi_N-\chi\rvert+2\int_{\lvert t\rvert>A}e^{-\sigma^2\lvert t\rvert^2/2}\,dt\Big\}.
-\]
-Let $N\to\infty$ and then $A\to\infty$: $\sup_y\lvert u_{N,\sigma}(y)-u_\sigma(y)\rvert\to0$.
-
-\emph{Step D (smoothed expectations).} Apply Step A to $F_0=\mathbf 1\{\lvert y\rvert>A'\}\le\lvert y\rvert^2/A'^2$:
-$\int_{\lvert y\rvert>A'}u_{N,\sigma}\le A'^{-2}\sum_v\P(Y_N=v)\int\lvert v+\sigma g'\rvert^2\phi_d(g')\,dg'=(\E\lvert Y_N\rvert^2+\sigma^2d)/A'^2$, the cross term having integral
-zero. In the same way (G4) and (G3) give $\int_{\lvert y\rvert>A'}u_\sigma\le(\operatorname{tr}\Gamma+\sigma^2d)/A'^2$. Hence
-\[
-\Big\lvert\int F\,(u_{N,\sigma}-u_\sigma)\Big\rvert\le\operatorname{vol}(B_{A'})\sup_y\lvert u_{N,\sigma}-u_\sigma\rvert+\frac{C_2+\operatorname{tr}\Gamma+2\sigma^2d}{A'^2}.
-\]
-Let $N\to\infty$ (Step C) and then $A'\to\infty$: $\E\,F(Y_N+\sigma G')\to\E\,F(Y+\sigma G')$, the latter being $\int F\,u_\sigma$ by (G4).
-
-\emph{Step E (removing the smoothing).} Let $\eta>0$ and choose $A''$ with $(C_2+\operatorname{tr}\Gamma)/A''^2\le\eta$. By Markov's inequality on the squared norm,
-$\P(\lvert Y_N\rvert>A'')\le\eta$ for every $N$, and $\P(\lvert Y\rvert>A'')=\int\mathbf 1\{\lvert\Gamma^{1/2}g\rvert>A''\}\phi_d(g)\,dg\le\eta$ by (G3). For $0<\delta<1$ let
-$\omega(\delta):=\sup\{\lvert F(x)-F(x')\rvert:\lvert x\rvert\le A'',\ \lvert x-x'\rvert\le\delta\}$, which tends to zero with $\delta$ because $F$ is uniformly continuous
-on $B_{A''+1}$. By Step A,
-$\E\,F(Y_N+\sigma G')-\E\,F(Y_N)=\sum_v\P(Y_N=v)\int\{F(v+\sigma g')-F(v)\}\phi_d(g')\,dg'$. Split according to $\lvert v\rvert\le A''$ and $\sigma\lvert g'\rvert\le\delta$, and use
-$\int\mathbf 1\{\sigma\lvert g'\rvert>\delta\}\phi_d(g')\,dg'\le\sigma^2d/\delta^2$:
-\[
-\big\lvert\E\,F(Y_N+\sigma G')-\E\,F(Y_N)\big\rvert\le\omega(\delta)+2\eta+2\,\frac{\sigma^2d}{\delta^2}\qquad\text{for every }N.
-\]
-By (G4), $\E\,F(Y+\sigma G')-\E\,F(Y)=\int\!\!\int\{F(\Gamma^{1/2}g+\sigma g')-F(\Gamma^{1/2}g)\}\phi_d(g)\phi_d(g')\,dg'\,dg$, and the same split, on
-$\lvert\Gamma^{1/2}g\rvert\le A''$ and $\sigma\lvert g'\rvert\le\delta$, gives the same bound for $Y$. With Step D,
-$\limsup_N\lvert\E\,F(Y_N)-\E\,F(Y)\rvert\le2\omega(\delta)+4\eta+4\sigma^2d/\delta^2$. Let $\sigma\to0$, then $\delta\to0$, then $\eta\to0$.
+The definition of $\mathcal N_d(0,\Gamma)$, applied to the real and imaginary parts of $y\mapsto e^{it\cdot y}$, and (G3) of Lemma~\ref{A6:lemG} give
+$\E\,e^{it\cdot Y}=\chi(t)$, so the limit $\chi$ is the characteristic function of $Y$. L\'evy's continuity theorem in $\mathbb R^d$
+\citep[Theorem~3.10.5]{Durrett2019}, whose weak convergence is the convergence $\Rightarrow$ defined above, gives $Y_N\Rightarrow Y$.
 \end{proof}
 
 % ===================================================================================================================
