@@ -65,3 +65,31 @@ Everything needed to resume after a restart of the lead.
 **HQ ruling (19:05 CT, via Theory manager):** A6 line numbers inside `.lean` docstrings are refreshed ONLY at the trim stage, after Pod 4's commit B; never between FINAL and the freeze. The `.md` refreshes (`CP1_thm4.md`, `THEORY_HANDOFF.md`) use `Theory_work/Dept/p1b/thm4/HANDOFF_STEPMAP.md` §1/§4 and may be done before the freeze; drop the (G2)/(G4)/Steps A-E lock rows and reword the three PD-T4-3 mentions and the two deleted audit sentences quoted in CP1 (S-2; l.155).
 
 **NOTS housekeeping:** old warm job `3167764` exited by STOP file at 18:55, staging dir removed. Warm job `3168043`: STOP file placed 19:14 in `thm4_iter2/`. Cleanup `3168683` (11 GB tree `/tmp/smclean-thm4-diag-3166385` on `bc12u33n4`) still running at 19:14 (3 h limit). `NormalBridge.lean` compiled clean but was not integrated (redundant with `Part5Bridge`).
+
+## NON-VACUITY TASK (branch `lean/thm4-nv`, started 2026-12-09 20:15 CT; manager order after the freeze)
+
+Thm 4 is FROZEN: tag `lean-thm4-original` = `d4274727`, merged to main. This branch is additive: `Lean/SmcBvs/Thm4/NonVacuity.lean` (new), its import line in `SmcBvs.lean`, the cold script `Lean/scripts/nots/thm4nv_stage_job.sh` (new), and the docs pass (`CP1_thm4.md`, `THEORY_HANDOFF.md`). No existing `.lean` file changed; `check.sh` unchanged.
+
+- **Docs pass DONE** (Sonnet CT worker, two rounds; integrated as `575d54db6` and `dd692fdca`): A6 line refs now in the 844-line numbering of main `febc8bdbc` (theory commits A, A-F1, B); `THEORY_HANDOFF.md` marked FINAL with the real 25-module table (22,523 raw / 18,940 code lines), `NormalBridge` removed.
+- **Witness module** (Opus CP worker, thread "CP Opus NV", commit `e5ff1fd8a` on its branch `thm4-nv-w1`): 308 lines, 7 headline theorems `SmcBvs.thm4_nv_fixed`, `_scored`, `_part5`, `_random_fixedN`, `_random_asymp`, `_guarded`, `_worst_case`, each followed by an `example` applying the main(s). Built clean FIRST TRY in warm NOTS job `3170645` (request `n01`, 20:39 CT, `Build completed successfully (8973 jobs)`, linter warnings only: unused fallback tactics, 5 deprecated-name hints). Deviations from the CP1 §3 sketch: `Sc ω = Omega D3` (all models scored) instead of the run's draws; worst-case witness for every `T ≥ 1` (`GridSpace 0` is empty); grid written as `ξ_i = i/T`.
+- **Cold gate:** `thm4nv_stage_job.sh <sha> <label> final` = `check.sh` FINAL (27 MAINS) + extra step (`#check` of the 9 mains, `#print axioms` of the 7 witnesses; fails unless all 7 report and every axiom is in {propext, Classical.choice, Quot.sound}). Log: `/scratch/fb31/smc_lean/logs/thm4nv-<label>-<job>.out`, last line `SUMMARY … check=PASS extra=PASS`.
+- **After the cold PASS:** report to the manager (branch + SHA, log, axioms of the witnesses) and STOP. No tag. It merges after Thm 5 with its own merged-tree check and a fresh verifier. All NOTS jobs must end before 07:45 CST 12-10.
+
+**RESUME STATE (20:42 CT, before the lead's switch to Fable on Claude Personal):**
+- Witness module integrated: `lean/thm4-nv @ 983cdcac899d716c29edeb90b91fbf3492f1d739` (= the SHA under test; later commits on the branch are docs only).
+- Cold FINAL submitted 20:41: NOTS job `3170908` (`smclean-thm4nv-chk`, `thm4nv_stage_job.sh 983cdcac… final final`), pending at submission. Result: `grep ^SUMMARY /scratch/fb31/smc_lean/logs/thm4nv-final-3170908.out` (expect `check=PASS extra=PASS`); expect about 12-25 min after start. NO poller is running: restart a 5-min poll after the switch (`ssh -J owls nots`).
+- Warm job `3170645` (queue `thm4_iter3`): STOP file placed 20:41; it exits and removes its tree by itself. Confirm with `tail -2 logs/thm4-iter-3170645.out` (`staging dir removed: yes`).
+- If the cold job fails: fix round through the worker thread "CP Opus NV" (Opus on Claude Personal), new warm job with a fresh queue name (`thm4_iter4`).
+- On PASS: copy the log to `Lean/tasks/THM4/FINAL_NV_3170908_check_log.txt`, record it here, report to the manager (branch, SHA, log, witness axioms, deviations) and STOP. No tag.
+- Note: `origin/main` moved once more after the merge at `ff2a42547` (HQ log file only, no `Lean/`); the merged-tree check is done at merge time by HQ.
+
+## NON-VACUITY FINAL PASS (2026-12-09 20:59 CT)
+
+- **Branch & verified code SHA:** `lean/thm4-nv`, verified code SHA `983cdcac899d716c29edeb90b91fbf3492f1d739` (subsequent commits are docs/log only; `git diff 983cdcac8 -- '*.lean'` is empty).
+- **Job:** NOTS `3170908` (`smclean-thm4nv-chk`, `thm4nv_stage_job.sh 983cdcac899d716c29edeb90b91fbf3492f1d739 final final`), node `bc12u21n3`, 16 CPUs, elapsed `17m 48s` (`staging ok=1 in 576 s`, `check.sh` `7m 8.563s`), `ExitCode 0:0`, `staging dir removed: yes` (`end 2026-12-09T20:59:48-06:00`).
+- **Exact SUMMARY line:** `SUMMARY final 983cdcac899d716c29edeb90b91fbf3492f1d739 mode=final check=PASS extra=PASS`.
+- **`check.sh` FINAL:** `Build completed successfully (9106 jobs)`; source audit `sorry=0, admit=0, native_decide=0, axiom=0`; all **33 MAINS** (`18` prior + `6` `cor_coef_*` + `9` `thm_smc_*`) depend on `[propext, Classical.choice, Quot.sound]`.
+- **Extra audit:** `#check` of the 9 mains and `#print axioms` of all 7 witnesses (`SmcBvs.thm4_nv_fixed`, `SmcBvs.thm4_nv_scored`, `SmcBvs.thm4_nv_part5`, `SmcBvs.thm4_nv_random_fixedN`, `SmcBvs.thm4_nv_random_asymp`, `SmcBvs.thm4_nv_guarded`, `SmcBvs.thm4_nv_worst_case`) all report `[propext, Classical.choice, Quot.sound]`.
+- **Log:** `/scratch/fb31/smc_lean/logs/thm4nv-final-3170908.out` (SHA-256 `7bce0f227c931ced70db1c8acd4c35094a31d2b44b9acc462d138baf8078108d`), copied to `Lean/tasks/THM4/FINAL_NV_3170908_check_log.txt`.
+- **NOTS housekeeping:** warm job `3170645` (`bc12u29n4`) confirmed `COMPLETED` at `20:42:14 CT` (`staging dir removed: yes`); cold FINAL `3170908` (`bc12u21n3`) `COMPLETED` (`staging dir removed: yes`). Zero THM4 jobs running.
+- Final report sent to Manager; STOP (no tag, no archive).
