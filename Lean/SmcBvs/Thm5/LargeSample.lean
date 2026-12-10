@@ -2,6 +2,7 @@ import SmcBvs.Thm5.Statement
 import SmcBvs.Thm5.Scoring
 import SmcBvs.Thm5.TransferT
 import SmcBvs.Thm5.Measurable
+import SmcBvs.Thm5.OneIsland
 
 /-!
 # Theorem 5, module Z1: Part T in large samples (`thm_bridge_T_large`) and Corollary 4 (`cor_visit`)
@@ -741,7 +742,198 @@ theorem cor_visit_core {p R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, Measura
     rw [hg, errOf_eq (hOut n) hL] at h
     exact h
 
+
+/-! ## 8. The relative instance (iii′) from module C2 -/
+
+/-- Island term of (iii′): `(∑_i V_i e_i) / (c₀ N τ(x))`, `τ` a threshold fixed by `x = (data, calibration,
+delivery)`. -/
+def gUrel {n p : ℕ} (ssOf : Data n p → SamplerSettings p) (zOf : Data n p → Calib → Finset (Fin p)) (c0 : ℝ)
+    (τ : Data n p × Calib × Bool → ℝ) (x : Data n p × Calib × Bool) (y : ℕ → ℝ) : ℝ≥0∞ :=
+  OneIsland.gU ssOf zOf c0 (τ x) x y
+
+open Classical in
+theorem measurable_gUrel {n p : ℕ} (ssOf : Data n p → SamplerSettings p)
+    (hss : ∀ ss, MeasurableSet {D : Data n p | ssOf D = ss}) {zOf : Data n p → Calib → Finset (Fin p)}
+    (hzm : TargetMeasurable zOf) (c0 : ℝ) {τ : Data n p × Calib × Bool → ℝ} (hτ : Measurable τ) :
+    Measurable (Function.uncurry (gUrel ssOf zOf c0 τ)) := by
+  show Measurable fun q : (Data n p × Calib × Bool) × (ℕ → ℝ) =>
+    ENNReal.ofReal (((islandTerms q.1.1 (ssOf q.1.1) q.1.2.1 q.2).map fun ρs =>
+      if visitRec (zOf q.1.1 q.1.2.1) ρs then
+        eRec q.1.1 (ssOf q.1.1) (calL q.1.2.1) (zOf q.1.1 q.1.2.1) ρs else 0).sum /
+      (c0 * calN q.1.2.1 * τ q.1))
+  exact ((OneIsland.meas_Usum1 ssOf hss hzm).div
+    ((measurable_const.mul OneIsland.meas_calN1).mul (hτ.comp measurable_fst))).ennreal_ofReal
+
+/-- **(iii′) T(3), relative threshold** (conditional Markov with a threshold `τ(X) > 0` fixed by the data and the
+calibration): `Ps(𝓛 ∩ {z ∈ Ω} ∩ {U > τ}) ≤ ∫_𝓛 min{1, v / τ}`, `v = min{1, (B + 5) ρ_z}`. Same proof as
+`inst_T3_U` (Lemma `A7:lemM`(b) with the island sums `∑_i V_i e_i`). -/
+theorem inst_T3_U_rel {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {Ps : Measure Ω'} {E : RunSetup n p R Ω'}
+    (hLaw : RunLaw Ps E) (hR : 1 ≤ R) {zOf : Data n p → Calib → Finset (Fin p)} (hzm : TargetMeasurable zOf)
+    (hT3 : HypT3U Ps E) {τ : Data n p × Calib × Bool → ℝ} (hτm : Measurable τ) (hτ : ∀ x, 0 < τ x) :
+    Ps {ω | ω ∈ E.launch ∧ E.tgt zOf ω ∈ Omega (E.Dat ω) ∧ τ (runX E ω) < E.Uv zOf ω}
+      ≤ ∫⁻ ω in E.launch, ENNReal.ofReal
+          (min 1 (min 1 ((((E.ss ω).B : ℝ) + 5) * E.rho zOf ω) / τ (runX E ω))) ∂Ps := by
+  have := hLaw.prob
+  have hX := measurable_runX hLaw
+  have hA := measurableSet_goodSet hLaw hzm
+  have hg : ∀ _r : Fin R, Measurable (Function.uncurry (gUrel E.ssOf zOf R τ)) :=
+    fun _ => measurable_gUrel E.ssOf hLaw.meas_ss hzm _ hτm
+  have hsub : {ω | ω ∈ E.launch ∧ E.tgt zOf ω ∈ Omega (E.Dat ω) ∧ τ (runX E ω) < E.Uv zOf ω} ⊆
+      runX E ⁻¹' goodSet E zOf := fun ω hω => ⟨hω.1, hω.2.1⟩
+  have hF : ∀ ω ∈ {ω | ω ∈ E.launch ∧ E.tgt zOf ω ∈ Omega (E.Dat ω) ∧ τ (runX E ω) < E.Uv zOf ω} ∩
+      runX E ⁻¹' goodSet E zOf, 1 ≤ ∑ r ∈ Finset.univ, gUrel E.ssOf zOf R τ (runX E ω) (E.U ω r) := by
+    intro ω hω
+    have hε := hτ (runX E ω)
+    have hlt : τ (runX E ω) <
+        Uvis (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) (E.U ω) := hω.1.2.2
+    have h1 : 1 ≤ Uvis (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) (E.U ω) /
+        τ (runX E ω) := by
+      rw [le_div_iff₀ hε, one_mul]
+      exact le_of_lt hlt
+    have h2 := T3U_ofReal_eq E hR zOf hε ω ω
+    calc (1 : ℝ≥0∞) = ENNReal.ofReal 1 := ENNReal.ofReal_one.symm
+      _ ≤ ENNReal.ofReal (Uvis (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) (E.U ω) /
+          τ (runX E ω)) := ENNReal.ofReal_le_ofReal h1
+      _ = ∑ r ∈ Finset.univ, gUrel E.ssOf zOf R τ (runX E ω) (E.U ω r) := h2
+  rw [← Set.inter_eq_left.2 hsub]
+  refine le_trans (lemM_sum_measure_le Ps hX Finset.univ (fun r => measurable_stream hLaw r)
+    (fun r => hLaw.indep r) hg hA hF) ?_
+  refine le_trans (setLIntegral_mono' (hX hA)
+    (g := fun ω => ENNReal.ofReal (min 1 (min 1 ((((E.ss ω).B : ℝ) + 5) * E.rho zOf ω) / τ (runX E ω))))
+    fun ω hω => ?_) (lintegral_mono_set fun ω hω => hω.1)
+  exact T3U_point hLaw hR hzm hT3 (hτ (runX E ω)) ω hω.1.1 hω.2
+
+/-- The threshold `K max{ρ, 0} + c` as a function of `x = (data, calibration, delivery)`. -/
+def tauRel {n p : ℕ} (zOf : Data n p → Calib → Finset (Fin p)) (K c : ℝ) (x : Data n p × Calib × Bool) : ℝ :=
+  K * max (rhoZ x.1 (zOf x.1 x.2.1)) 0 + c
+
+theorem measurable_tauRel {n p : ℕ} {zOf : Data n p → Calib → Finset (Fin p)} (hzm : TargetMeasurable zOf)
+    (K c : ℝ) : Measurable (tauRel zOf K c) := by
+  have h2 : Measurable fun x : Data n p × Calib × Bool => zOf x.1 x.2.1 :=
+    (hzm : Measurable fun y : Data n p × Calib => zOf y.1 y.2).comp (measurable_fst.prodMk measurable_snd.fst)
+  have h3 : Measurable fun x : Data n p × Calib × Bool => piPost x.1 (zOf x.1 x.2.1) :=
+    (DMeas.of_measurable h2).measurable_bind (fun S x => piPost x.1 S)
+      fun S => (measurable_piPost S).comp measurable_fst
+  have h4 : Measurable fun x : Data n p × Calib × Bool =>
+      (1 - piPost x.1 (zOf x.1 x.2.1)) / piPost x.1 (zOf x.1 x.2.1) :=
+    (measurable_const.sub h3).div h3
+  show Measurable fun x : Data n p × Calib × Bool =>
+    K * max ((1 - piPost x.1 (zOf x.1 x.2.1)) / piPost x.1 (zOf x.1 x.2.1)) 0 + c
+  exact ((h4.max measurable_const).const_mul K).add_const c
+
+/-- (iii′) in the form `InstT3URel` (threshold `Kρ + c` on the launch event, where `ρ ≥ 0`). -/
+theorem instT3URel {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {Ps : Measure Ω'} {E : RunSetup n p R Ω'}
+    (hLaw : RunLaw Ps E) (hR : 1 ≤ R) {zOf : Data n p → Calib → Finset (Fin p)} (hzm : TargetMeasurable zOf)
+    (hT3 : HypT3U Ps E) : InstT3URel Ps E zOf := by
+  intro K c hK hc
+  have hτpos : ∀ x, 0 < tauRel zOf K c x := fun x =>
+    add_pos_of_nonneg_of_pos (mul_nonneg hK (le_max_right _ _)) hc
+  have hρ : ∀ ω ∈ E.launch, tauRel zOf K c (runX E ω) = K * E.rho zOf ω + c := fun ω hL => by
+    show K * max (rhoZ (E.Dat ω) (zOf (E.Dat ω) (E.Cal ω))) 0 + c =
+      K * rhoZ (E.Dat ω) (zOf (E.Dat ω) (E.Cal ω)) + c
+    rw [max_eq_left (rhoZ_nonneg hL.1 _)]
+  calc Ps {ω | ω ∈ E.launch ∧ E.tgt zOf ω ∈ Omega (E.Dat ω) ∧ K * E.rho zOf ω + c < E.Uv zOf ω}
+      ≤ Ps {ω | ω ∈ E.launch ∧ E.tgt zOf ω ∈ Omega (E.Dat ω) ∧ tauRel zOf K c (runX E ω) < E.Uv zOf ω} :=
+        measure_mono fun ω hω => ⟨hω.1, hω.2.1, by rw [hρ ω hω.1]; exact hω.2.2⟩
+    _ ≤ ∫⁻ ω in E.launch, ENNReal.ofReal
+          (min 1 (min 1 ((((E.ss ω).B : ℝ) + 5) * E.rho zOf ω) / tauRel zOf K c (runX E ω))) ∂Ps :=
+        inst_T3_U_rel hLaw hR hzm hT3 (measurable_tauRel hzm K c) hτpos
+    _ ≤ ∫⁻ ω in E.launch, ENNReal.ofReal (min 1 (min 1 ((((E.ss ω).B : ℝ) + 5) * E.rho zOf ω) /
+          (K * E.rho zOf ω + c))) ∂Ps :=
+        setLIntegral_mono' (measurableSet_launch' hLaw) fun ω hL => le_of_eq (by rw [hρ ω hL])
+
 end LargeSample
+
+/-! ## 9. The mains -/
+
+/-- **Theorem 5, Part T, large samples.** Statement identical to `SmcBvs.thm_bridge_T_large`. -/
+theorem thm_bridge_T_large {p R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, MeasurableSpace (Ω' n)]
+    (Ps : ∀ n, Measure (Ω' n)) (E : ∀ n, RunSetup n (p n) (R n) (Ω' n)) (hLaw : ∀ n, RunLaw (Ps n) (E n))
+    (hR : ∀ n, 1 ≤ R n) (out : ∀ n, Ω' n → RunOut (p n) (R n)) (hOut : ∀ n, RunOutSpec (E n) (out n))
+    (zOf : ∀ n, Data n (p n) → Calib → Finset (Fin (p n))) (hzm : ∀ n, TargetMeasurable (zOf n))
+    (hconc : LaunchConc Ps E zOf)
+    (hmove : (∀ n, ∀ ω ∈ (E n).launch, ((E n).ss ω).B ≤ 16) ∨
+      ∀ ε : ℝ, 0 < ε → LaunchNull Ps E fun n ω => ε < ((((E n).ss ω).B : ℝ) + 5) * (E n).rho (zOf n) ω) :
+    -- T(4), T(5)
+    LaunchNull Ps E (fun n ω => (E n).tgt (zOf n) ω ∈ (out n ω).Sc ∧ (out n ω).hpm ≠ (E n).tgt (zOf n) ω) ∧
+    ((∀ n, StoreSpec (E n) (out n)) →
+      ∀ n, ∀ ω ∈ (E n).launch, (E n).tgt (zOf n) ω ∈ (out n ω).Tlist →
+        (∀ j, |pipList ((E n).Dat ω) (out n ω).Tlist j - indZ ((E n).tgt (zOf n) ω) j| ≤ (E n).delta (zOf n) ω) ∧
+        |zList ((E n).Dat ω) (out n ω).Tlist / Zev ((E n).Dat ω) - 1| ≤ (E n).delta (zOf n) ω) ∧
+    -- T(1)
+    (∀ (rs : ∀ n, Fin (R n)) (a θ : ℝ), 0 < a → 0 < θ →
+      LaunchNull Ps E fun n ω => θ < (E n).errR (zOf n) ω (rs n) ∧ a ≤ (E n).W ω (rs n)) ∧
+    (∀ a θ : ℝ, 0 < a → 0 < θ →
+      LaunchNull Ps E fun n ω => θ < (E n).err (zOf n) ω ∧ ∀ r, a ≤ (E n).W ω r) ∧
+    (∀ a : ℝ, 0 < a →
+      LaunchNull Ps E fun n ω => (∀ r, a ≤ (E n).W ω r) ∧ (E n).mpm ω ≠ (E n).tgt (zOf n) ω) ∧
+    -- T(3)
+    (∀ ε : ℝ, 0 < ε → LaunchNull Ps E fun n ω => (E n).nu (zOf n) ω + ε < (E n).err (zOf n) ω) ∧
+    (∀ ε : ℝ, 0 < ε →
+      LaunchNull Ps E fun n ω => (E n).nu (zOf n) ω ≤ 1 / 2 - ε ∧ (E n).mpm ω ≠ (E n).tgt (zOf n) ω) ∧
+    -- T(2)
+    ((∀ ε : ℝ, 0 < ε → LaunchNull Ps E fun n ω => ε < (E n).o0 (zOf n) ω) →
+      (∀ (rs : ∀ n, Fin (R n)) (ε : ℝ), 0 < ε → LaunchNull Ps E fun n ω => ε < |(E n).W ω (rs n) - 1|) ∧
+      ∀ ε : ℝ, 0 < ε → LaunchNull Ps E fun n ω => ε < (E n).err (zOf n) ω) := by
+  have hprob : ∀ n, IsProbabilityMeasure (Ps n) := fun n => (hLaw n).prob
+  have hLm : ∀ n, MeasurableSet (E n).launch := fun n => LargeSample.measurableSet_launch' (hLaw n)
+  exact LargeSample.T_large_core Ps E hprob hLm hR out hOut zOf hconc hmove
+    (fun n r a θ ha hθ => inst_T1_island (hLaw n) (hzm n)
+      (fun D hD ss c z hz =>
+        (thm_bridge_T1 D hD ss c (hR n) (Ps n) (hLaw n).prob (E n).U (hLaw n).iid z hz).2.2.2.2.2.1) r ha hθ)
+    (fun n a θ ha hθ => inst_T1_pool (hLaw n) (hR n) (hzm n)
+      (fun D hD ss c z hz => (thm_bridge_T1 D hD ss c (hR n) (Ps n) (hLaw n).prob (E n).U (hLaw n).iid z hz).2.2.1)
+      (fun D hD ss c z hz =>
+        (thm_bridge_T1 D hD ss c (hR n) (Ps n) (hLaw n).prob (E n).U (hLaw n).iid z hz).2.2.2.1) ha hθ)
+    (fun n ε hε => inst_T3_U (hLaw n) (hR n) (hzm n)
+      (fun D hD ss c z hz => (thm_bridge_T3 D hD ss c (hR n) (Ps n) (hLaw n).prob (E n).U (hLaw n).iid z hz).2.2.1)
+      hε)
+    (fun n r ε hε => inst_T2_abs (hLaw n) (hzm n)
+      (fun D hD ss c z hz => (thm_bridge_T2 D hD ss c (hR n) (Ps n) (hLaw n).prob (E n).U (hLaw n).iid z hz).2)
+      r hε)
+    (fun n ε hε => inst_T2_D (hLaw n) (hR n) (hzm n)
+      (fun D hD ss c z hz => (thm_bridge_T1 D hD ss c (hR n) (Ps n) (hLaw n).prob (E n).U (hLaw n).iid z hz).2.1)
+      (fun D hD ss c z hz =>
+        (thm_bridge_T1 D hD ss c (hR n) (Ps n) (hLaw n).prob (E n).U (hLaw n).iid z hz).2.2.2.2.1)
+      (fun D hD ss c z hz => (thm_bridge_T2 D hD ss c (hR n) (Ps n) (hLaw n).prob (E n).U (hLaw n).iid z hz).1)
+      hε)
+
+/-- **Corollary 4 (visits).** Statement identical to `SmcBvs.cor_visit`. -/
+theorem cor_visit {p R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, MeasurableSpace (Ω' n)]
+    (Ps : ∀ n, Measure (Ω' n)) (E : ∀ n, RunSetup n (p n) (R n) (Ω' n)) (hLaw : ∀ n, RunLaw (Ps n) (E n))
+    (hR : ∀ n, 1 ≤ R n) (out : ∀ n, Ω' n → RunOut (p n) (R n)) (hOut : ∀ n, RunOutSpec (E n) (out n))
+    (hP3 : ∀ n, OccupiedScored (E n) (out n))
+    (zOf : ∀ n, Data n (p n) → Calib → Finset (Fin (p n))) (hzm : ∀ n, TargetMeasurable (zOf n))
+    (hconc : LaunchConc Ps E zOf) (hP4 : ∀ n, ∀ ω ∈ (E n).launch, ((E n).ss ω).B ≤ 16) :
+    -- `D ≤ ν + U`, `U = O_P(ρ_{z_n})`
+    (∀ n, ∀ ω ∈ (E n).launch, (E n).err (zOf n) ω ≤ (E n).nu (zOf n) ω + (E n).Uv (zOf n) ω) ∧
+    (∀ ε : ℝ, 0 < ε → ∃ K : ℝ, ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →
+      Ps n {ω | ω ∈ (E n).launch ∧ K * (E n).rho (zOf n) ω < (E n).Uv (zOf n) ω} ≤ ENNReal.ofReal ε) ∧
+    -- the display
+    (∀ ε : ℝ, 0 < ε → LaunchNull Ps E fun n ω => (E n).nu (zOf n) ω ≤ 1 / 2 - ε ∧
+      ((E n).mpm ω ≠ (E n).tgt (zOf n) ω ∨ (out n ω).hpm ≠ (E n).tgt (zOf n) ω)) ∧
+    -- (V½) and (V0) for any events `C_n`
+    (∀ C : ∀ n, Set (Ω' n),
+      ((∃ ε : ℝ, 0 < ε ∧ LaunchNull Ps E fun n ω => ω ∈ C n ∧ 1 / 2 - ε < (E n).nu (zOf n) ω) →
+        LaunchNull Ps E fun n ω => ω ∈ C n ∧
+          ((E n).mpm ω ≠ (E n).tgt (zOf n) ω ∨ (out n ω).hpm ≠ (E n).tgt (zOf n) ω)) ∧
+      ((∀ ε : ℝ, 0 < ε → LaunchNull Ps E fun n ω => ω ∈ C n ∧ ε < (E n).nu (zOf n) ω) →
+        ∀ ε : ℝ, 0 < ε → LaunchNull Ps E fun n ω => ω ∈ C n ∧ ε < (E n).err (zOf n) ω)) ∧
+    -- delivered outputs on the completion events
+    (∀ (Cev : ∀ n, Set (Ω' n)) (outG : ∀ n, Ω' n → RunOut (p n) (R n)),
+      (∀ n, RunGuardedSpec (E n) (Cev n) (out n) (outG n)) →
+      ((∃ ε : ℝ, 0 < ε ∧ LaunchNull Ps E fun n ω => ω ∈ Cev n ∧ 1 / 2 - ε < (E n).nu (zOf n) ω) →
+        LaunchNull Ps E fun n ω => ω ∈ Cev n ∧
+          ((outG n ω).mpmOf ≠ (E n).tgt (zOf n) ω ∨ (outG n ω).hpm ≠ (E n).tgt (zOf n) ω)) ∧
+      ((∀ ε : ℝ, 0 < ε → LaunchNull Ps E fun n ω => ω ∈ Cev n ∧ ε < (E n).nu (zOf n) ω) →
+        ∀ ε : ℝ, 0 < ε → LaunchNull Ps E fun n ω => ω ∈ Cev n ∧ ε < (outG n ω).errOf ((E n).tgt (zOf n) ω))) := by
+  have hprob : ∀ n, IsProbabilityMeasure (Ps n) := fun n => (hLaw n).prob
+  have hLm : ∀ n, MeasurableSet (E n).launch := fun n => LargeSample.measurableSet_launch' (hLaw n)
+  have hT3 : ∀ n, HypT3U (Ps n) (E n) := fun n D hD ss c z hz =>
+    (thm_bridge_T3 D hD ss c (hR n) (Ps n) (hLaw n).prob (E n).U (hLaw n).iid z hz).2.2.1
+  exact LargeSample.cor_visit_core Ps E hprob hLm hR out hOut hP3 zOf hconc hP4
+    (fun n ε hε => inst_T3_U (hLaw n) (hR n) (hzm n) (hT3 n) hε)
+    (fun n => LargeSample.instT3URel (hLaw n) (hR n) (hzm n) (hT3 n))
 
 end T5
 end SmcBvs
