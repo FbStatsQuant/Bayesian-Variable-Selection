@@ -421,6 +421,10 @@ def termsOf (D : Data n p) (ss : SamplerSettings p) (c : Calib) (u : ℕ → ℝ
   let tr := (List.range (calL c + 4)).foldl (termStep D ss u) (stT.recs.map fun ρ => [ρ], stT.idx)
   tr.1.map fun recs => fun s => recs.getD s.1 (dfltRec p ss.B)
 
+/-- The list of the rounds of one particle as a terminal record. -/
+def toTerm {p B : ℕ} (L : ℕ) (recs : List (RoundRecord p (mStar p B))) : TerminalRecord p (mStar p B) L :=
+  fun s => recs.getD s.1 (dfltRec p B)
+
 /-- The terminal rounds and the record list, as a function of the discrete part of `stT`. -/
 def termsFinish (D : Data n p) (ss : SamplerSettings p) (L : ℕ) (u : ℕ → ℝ) (d : DState p (mStar p ss.B)) :
     List (TerminalRecord p (mStar p ss.B) L) :=
@@ -465,8 +469,7 @@ theorem piece_terms {Ω : Type*} [MeasurableSpace Ω] (I : RunIn n p Ω) (ss : S
   (piece_stT I ss ξ hξ L N hN).1.bind (fun d ω => termsFinish (I.D ω) ss L (I.u ω) d)
     fun d => (dmeas_foldl (fun ω st s => termStep (I.D ω) ss (I.u ω) st s) (fun st s => dmeas_termStep I ss st s)
       (List.range (L + 4)) (fun _ => (d.2.1.map fun ρ => [ρ], d.2.2.2)) (DMeas.const _)).comp
-      fun tr => (tr.1.map fun recs => fun s : Fin (L + 5) => recs.getD s.1 (dfltRec p ss.B) :
-        List (TerminalRecord p (mStar p ss.B) L))
+      fun tr => tr.1.map (toTerm (B := ss.B) L)
 
 /-! ## 3. Joint measurability on `Data n p × Calib × (ℕ → ℝ)` -/
 
