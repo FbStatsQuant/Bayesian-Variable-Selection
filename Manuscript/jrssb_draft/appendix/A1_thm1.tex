@@ -7,7 +7,7 @@
 
 % Phase 1B, commit 2b (R1): the fixed-design lemma lem:B-aux-core is proved by three tests of a posterior draw, on
 % the frame of A0r_frame.tex; same conclusion, hypotheses (E) and (F; g_0,q). Commit 2c (R3): def:B-fd, reduced to
-% (E), (C), moved to A0e_design.tex; eq:B-mnt removed. Kept until Pod 1 is on main: lem:B-aux-ridge.
+% (E), (C), moved to A0e_design.tex; eq:B-mnt removed. Commit 2d (R3): lem:B-aux-ridge removed (no citation remains).
 \subsection{Proof of Theorem~\ref{thm:dist} and Corollary~\ref{cor:many}(i)}\label{app:thm1}
 
 After reduction to unit noise, the proof conditions on one design event, $\mathcal E^+_{\rm des}(q_n(M))$ of
@@ -35,30 +35,7 @@ Section~\ref{sec:B-design} at this window.
 The setting is that of Section~\ref{A0r:sec}: a fixed design $(X,\theta^*)$ with $2\le p\le n^A$ and unit Gaussian noise
 $e$, the posterior $\Pi=\Pi_{X,\theta^*,e}$ of a draw $(S,\theta_S,v)$ on the response scale, the contrast coordinates
 $y_c=\mu_c+e_c$, and the conditions \textup{(E; $\mathsf B$)} and \textup{(F; $g_0,q$)}, the latter with $\sz\le\min(q,K)$.
-Lemma~\ref{lem:B-aux-core} uses these two conditions only. The next lemma is not used in this section; it is kept
-because Section~\ref{app:cor2g} cites it.
-
-\begin{lemma}[Ridge quadratic forms]\label{lem:B-aux-ridge}
-Let $X\in\R^{n\times p}$ have centred columns. For $T\subseteq\set p$ and $c>0$ put
-$\mathsf M^{(c)}_T:=X_T\{G_T+(c/n)(G_T+I)\}^{-1}X_T^\top$ ($\mathsf M^{(c)}_\emptyset=0$), and let $P_T$ be the
-orthogonal projection onto the column space of $X_T$ ($P_\emptyset=0$). Then $\mathsf M^{(1)}_T=\mathsf M_T$, and:
-\begin{enumerate}[label=(\alph*)]
-  \item for every $u\in\R^n$,
-    $u^\top(I-\mathsf M^{(c)}_T)u=\min_{\phi\in\R^T}\big\{\norm{u-X_T\phi}^2+(c/n)(\norm{X_T\phi}^2+\norm\phi^2)\big\}$;
-  \item $0\preceq\mathsf M^{(c)}_T\preceq P_T$; the range of $\mathsf M^{(c)}_T$ lies in the column space of $X_T$, which lies
-    in $\one^\perp$; $\mathsf M^{(c')}_T\preceq\mathsf M^{(c)}_T$ for $c\le c'$; and
-    $\mathsf M^{(c)}_T\preceq\mathsf M^{(c)}_{T'}$ for $T\subseteq T'$.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-$G_T+(G_T+I)/n=H_T/n$, so $\mathsf M^{(1)}_T=\mathsf M_T$. (a) The function in braces is a quadratic in $\phi$ with Hessian
-$2\{G_T+(c/n)(G_T+I)\}\succ0$, minimiser $\hat\phi=\{G_T+(c/n)(G_T+I)\}^{-1}X_T^\top u$ and minimum
-$\norm u^2-u^\top X_T\hat\phi$. (b) By~(a), $u^\top(I-\mathsf M^{(c)}_T)u$ is at most $\norm u^2$ (take $\phi=0$) and at
-least $\min_\phi\norm{u-X_T\phi}^2=u^\top(I-P_T)u$. The function in braces is nondecreasing in $c$, and for $T\subseteq T'$
-a vector $\phi\in\R^T$ extended by zeros gives the same value for $T'$. By its definition, $\mathsf M^{(c)}_T$ has range in
-the column space of $X_T$, which lies in $\one^\perp$ because the columns are centred.
-\end{proof}
+Lemma~\ref{lem:B-aux-core} uses these two conditions only.
 
 \paragraph{Constants.} Fix an integer $\bar s\ge0$, $A\ge1$, $\mathsf B\ge0$, $g_0>0$ and $C_w\ge1$. With $c_D=g_0/(1+g_0)$,
 $b_-=b_0/2$, $b_+=3b_0(\mathsf B+1)$ and $\kappa$, $c_{\rm den}$ as in Lemma~\ref{A0r:test}, put
