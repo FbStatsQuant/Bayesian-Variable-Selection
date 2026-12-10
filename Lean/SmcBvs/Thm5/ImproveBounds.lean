@@ -505,6 +505,329 @@ lemma gDir_designOf (tr : TruthSeq) (D : Data n (tr.p n)) (S : Finset (Fin (tr.p
 
 end DataLevel
 
+/-! ## Generic forms of (C.6) and (C.7) -/
+
+section Generic2
+
+/-- `(I − P_S) X t = ∑_{j ∈ M} t_j (I − P_S) x_j` when `t` vanishes off `M ∪ S` (the columns of `S` are
+annihilated). -/
+lemma rsd_mulVec_eq_sum {n p : ℕ} (X : Matrix (Fin n) (Fin p) ℝ) (S M : Finset (Fin p)) (t : Fin p → ℝ)
+    (ht : ∀ j, j ∉ M → j ∉ S → t j = 0) :
+    rsd (colSub X S) (X *ᵥ t) = ∑ j ∈ M, t j • rsd (colSub X S) (colVecM X j) := by
+  classical
+  have hcolS : ∀ j ∈ S, rsd (colSub X S) (colVecM X j) = 0 := by
+    intro j hj
+    have e : colVecM X j = colSub X S *ᵥ Pi.single (⟨j, hj⟩ : S) 1 := by
+      rw [Matrix.mulVec_single_one]
+      rfl
+    rw [e, rsd_col]
+  rw [mulVec_eq_sum_col, rsd_sum]
+  simp only [rsd_smul]
+  symm
+  refine Finset.sum_subset (Finset.subset_univ _) ?_
+  intro j _ hjM
+  by_cases hjS : j ∈ S
+  · rw [hcolS j hjS, smul_zero]
+  · rw [ht j hjM hjS, zero_smul]
+
+/-- **(C.7), generic form.** Window floor `(n−1)λ` on `W ⊇ S ∪ S₀`, `t` supported on `S₀`, `M = S₀ \ S ≠ ∅`,
+`|S₀| ≤ s`, columns of norm `≤ √(n−1)`. The maximiser `j*` of `|(G̃ t_M)_j| = d_j |α_j|` over `M` satisfies
+(C.7a) `|α_{j*}| ≥ √(n−1) λ m` for every lower bound `m` of `|t_j|` on `M`, and (C.7b) `|α_{j*}| ≥ √(λ r/s)`. -/
+theorem jstar_generic {n p : ℕ} (hn : 2 ≤ n) (X : Matrix (Fin n) (Fin p) ℝ) {S S0 W : Finset (Fin p)}
+    {lam : ℝ} (hlam : 0 < lam) (hW : GapSupp X W (((n : ℝ) - 1) * lam)) (hsub : S ∪ S0 ⊆ W)
+    (hcol : ∀ j, colVecM X j ⬝ᵥ colVecM X j ≤ (n : ℝ) - 1) (t : Fin p → ℝ)
+    (ht : ∀ j, j ∉ S0 → t j = 0) (hM : (S0 \ S).Nonempty) {s : ℕ} (hs : S0.card ≤ s) :
+    ∃ j ∈ S0 \ S,
+      (∀ m : ℝ, (∀ k ∈ S0 \ S, m ≤ |t k|) →
+        Real.sqrt ((n : ℝ) - 1) * lam * m
+          ≤ |unitDir (rsd (colSub X S) (colVecM X j)) ⬝ᵥ (X *ᵥ t)|) ∧
+      Real.sqrt (lam * (rsd (colSub X S) (X *ᵥ t) ⬝ᵥ rsd (colSub X S) (X *ᵥ t)) / s)
+        ≤ |unitDir (rsd (colSub X S) (colVecM X j)) ⬝ᵥ (X *ᵥ t)| := by
+  classical
+  have hn' : (2 : ℝ) ≤ n := by exact_mod_cast hn
+  have hn1 : (0 : ℝ) < (n : ℝ) - 1 := by linarith
+  have hg : 0 < ((n : ℝ) - 1) * lam := mul_pos hn1 hlam
+  have hMS : Disjoint (S0 \ S) S := Finset.sdiff_disjoint
+  -- (I − P_S) μ = ∑_{M} t_j r_j
+  have hνsum : rsd (colSub X S) (X *ᵥ t)
+      = ∑ j ∈ S0 \ S, t j • rsd (colSub X S) (colVecM X j) :=
+    rsd_mulVec_eq_sum X S (S0 \ S) t
+      (fun j hjM hjS => ht j (fun h => hjM (Finset.mem_sdiff.mpr ⟨h, hjS⟩)))
+  -- r_jᵀ ν = d_j α_j
+  have hrν : ∀ j, rsd (colSub X S) (colVecM X j) ⬝ᵥ rsd (colSub X S) (X *ᵥ t)
+      = Real.sqrt (rsd (colSub X S) (colVecM X j) ⬝ᵥ rsd (colSub X S) (colVecM X j))
+        * (unitDir (rsd (colSub X S) (colVecM X j)) ⬝ᵥ (X *ᵥ t)) := by
+    intro j
+    rw [← rsd_dot (colSub X S) (colVecM X j) (X *ᵥ t),
+      dot_eq_sqrt_mul_unitDir (rsd (colSub X S) (colVecM X j)) (X *ᵥ t)]
+  -- r = ∑_M t_j (r_jᵀ ν)
+  have hrsum : rsd (colSub X S) (X *ᵥ t) ⬝ᵥ rsd (colSub X S) (X *ᵥ t)
+      = ∑ j ∈ S0 \ S, t j * (rsd (colSub X S) (colVecM X j) ⬝ᵥ rsd (colSub X S) (X *ᵥ t)) := by
+    conv_lhs => rw [hνsum]
+    rw [sum_dotProduct, ← hνsum]
+    simp only [smul_dotProduct, smul_eq_mul]
+  obtain ⟨jst, hjst, hmax⟩ := Finset.exists_max_image (S0 \ S)
+    (fun j => |rsd (colSub X S) (colVecM X j) ⬝ᵥ rsd (colSub X S) (X *ᵥ t)|) hM
+  have hjS : jst ∉ S := (Finset.mem_sdiff.mp hjst).2
+  have hjS0 : jst ∈ S0 := (Finset.mem_sdiff.mp hjst).1
+  have hdle : Real.sqrt (rsd (colSub X S) (colVecM X jst) ⬝ᵥ rsd (colSub X S) (colVecM X jst))
+      ≤ Real.sqrt ((n : ℝ) - 1) :=
+    Real.sqrt_le_sqrt ((rsd_dot_rsd_le _ _).trans (hcol jst))
+  have hd0 := Real.sqrt_nonneg (rsd (colSub X S) (colVecM X jst) ⬝ᵥ rsd (colSub X S) (colVecM X jst))
+  have ha0 := abs_nonneg (unitDir (rsd (colSub X S) (colVecM X jst)) ⬝ᵥ (X *ᵥ t))
+  have hT1nn : 0 ≤ ∑ j ∈ S0 \ S, |t j| := Finset.sum_nonneg fun j _ => abs_nonneg _
+  have hT2nn : 0 ≤ ∑ j ∈ S0 \ S, t j ^ 2 := Finset.sum_nonneg fun j _ => sq_nonneg _
+  have hB : |rsd (colSub X S) (colVecM X jst) ⬝ᵥ rsd (colSub X S) (X *ᵥ t)|
+      = Real.sqrt (rsd (colSub X S) (colVecM X jst) ⬝ᵥ rsd (colSub X S) (colVecM X jst))
+        * |unitDir (rsd (colSub X S) (colVecM X jst)) ⬝ᵥ (X *ᵥ t)| := by
+    rw [hrν, abs_mul, abs_of_nonneg hd0]
+  -- r ≤ ‖t_M‖₁ d_{j*} |α_{j*}| ≤ ‖t_M‖₁ √(n−1) |α_{j*}|
+  have hr_up : rsd (colSub X S) (X *ᵥ t) ⬝ᵥ rsd (colSub X S) (X *ᵥ t)
+      ≤ (∑ j ∈ S0 \ S, |t j|) * (Real.sqrt ((n : ℝ) - 1)
+        * |unitDir (rsd (colSub X S) (colVecM X jst)) ⬝ᵥ (X *ᵥ t)|) := by
+    rw [hrsum, Finset.sum_mul]
+    refine Finset.sum_le_sum fun j hj => ?_
+    have hmj : |rsd (colSub X S) (colVecM X j) ⬝ᵥ rsd (colSub X S) (X *ᵥ t)|
+        ≤ Real.sqrt ((n : ℝ) - 1) * |unitDir (rsd (colSub X S) (colVecM X jst)) ⬝ᵥ (X *ᵥ t)| :=
+      ((hmax j hj).trans_eq hB).trans (mul_le_mul_of_nonneg_right hdle ha0)
+    calc t j * (rsd (colSub X S) (colVecM X j) ⬝ᵥ rsd (colSub X S) (X *ᵥ t))
+        ≤ |t j * (rsd (colSub X S) (colVecM X j) ⬝ᵥ rsd (colSub X S) (X *ᵥ t))| := le_abs_self _
+      _ = |t j| * |rsd (colSub X S) (colVecM X j) ⬝ᵥ rsd (colSub X S) (X *ᵥ t)| := abs_mul _ _
+      _ ≤ |t j| * (Real.sqrt ((n : ℝ) - 1)
+            * |unitDir (rsd (colSub X S) (colVecM X jst)) ⬝ᵥ (X *ᵥ t)|) :=
+          mul_le_mul_of_nonneg_left hmj (abs_nonneg _)
+  -- r ≥ (n−1) λ ‖t_M‖₂²  ((E2))
+  have ht'0 : ∀ j, j ∉ S0 \ S → (fun k => if k ∈ S0 \ S then t k else 0) j = 0 := fun j hj => by
+    exact if_neg hj
+  have hνt' : rsd (colSub X S) (X *ᵥ fun k => if k ∈ S0 \ S then t k else 0)
+      = rsd (colSub X S) (X *ᵥ t) := by
+    rw [rsd_mulVec_eq_sum X S (S0 \ S) _ (fun j hjM _ => ht'0 j hjM), hνsum]
+    refine Finset.sum_congr rfl fun j hj => ?_
+    simp only [hj, ↓reduceIte]
+  have ht't' : (fun k => if k ∈ S0 \ S then t k else 0) ⬝ᵥ (fun k => if k ∈ S0 \ S then t k else 0)
+      = ∑ j ∈ S0 \ S, t j ^ 2 := by
+    have hsub' : ∑ j ∈ S0 \ S, (if j ∈ S0 \ S then t j else 0) * (if j ∈ S0 \ S then t j else 0)
+        = ∑ j, (if j ∈ S0 \ S then t j else 0) * (if j ∈ S0 \ S then t j else 0) := by
+      refine Finset.sum_subset (Finset.subset_univ _) ?_
+      intro j _ hj
+      rw [if_neg hj, mul_zero]
+    rw [dotProduct, ← hsub']
+    refine Finset.sum_congr rfl fun j hj => ?_
+    rw [if_pos hj, sq]
+  have hr_low : ((n : ℝ) - 1) * lam * ∑ j ∈ S0 \ S, t j ^ 2
+      ≤ rsd (colSub X S) (X *ᵥ t) ⬝ᵥ rsd (colSub X S) (X *ᵥ t) := by
+    have h := resid_floor X hg.le hW hMS
+      (Finset.union_subset (fun k hk => hsub (Finset.mem_union_right _ (Finset.mem_sdiff.mp hk).1))
+        (fun k hk => hsub (Finset.mem_union_left _ hk))) _ ht'0
+    rw [hνt', ht't'] at h
+    exact h
+  refine ⟨jst, hjst, ?_, ?_⟩
+  · -- (C.7a)
+    intro m hm
+    have hmT : m * ∑ j ∈ S0 \ S, |t j| ≤ ∑ j ∈ S0 \ S, t j ^ 2 := by
+      rw [Finset.mul_sum]
+      refine Finset.sum_le_sum fun k hk => ?_
+      have h1 := hm k hk
+      have h2 := abs_nonneg (t k)
+      rw [← sq_abs]
+      nlinarith
+    by_cases hT1z : ∑ j ∈ S0 \ S, |t j| = 0
+    · obtain ⟨k, hk⟩ := hM
+      have hk0 : |t k| = 0 :=
+        (Finset.sum_eq_zero_iff_of_nonneg (fun j _ => abs_nonneg (t j))).mp hT1z k hk
+      have hm0 : m ≤ 0 := hk0 ▸ hm k hk
+      have : Real.sqrt ((n : ℝ) - 1) * lam * m ≤ 0 :=
+        mul_nonpos_of_nonneg_of_nonpos (mul_nonneg (Real.sqrt_nonneg _) hlam.le) hm0
+      linarith
+    · have hT1p : 0 < ∑ j ∈ S0 \ S, |t j| := lt_of_le_of_ne hT1nn (Ne.symm hT1z)
+      have h1 := mul_le_mul_of_nonneg_left hmT hg.le
+      have h2 : ((n : ℝ) - 1) * lam * m * ∑ j ∈ S0 \ S, |t j|
+          ≤ (Real.sqrt ((n : ℝ) - 1)
+            * |unitDir (rsd (colSub X S) (colVecM X jst)) ⬝ᵥ (X *ᵥ t)|) * ∑ j ∈ S0 \ S, |t j| := by
+        linarith
+      have h3 := le_of_mul_le_mul_right h2 hT1p
+      have hsq : Real.sqrt ((n : ℝ) - 1) * Real.sqrt ((n : ℝ) - 1) = (n : ℝ) - 1 :=
+        Real.mul_self_sqrt hn1.le
+      have hspos : 0 < Real.sqrt ((n : ℝ) - 1) := Real.sqrt_pos.2 hn1
+      have h4 : Real.sqrt ((n : ℝ) - 1) * (Real.sqrt ((n : ℝ) - 1) * lam * m)
+          ≤ Real.sqrt ((n : ℝ) - 1) * |unitDir (rsd (colSub X S) (colVecM X jst)) ⬝ᵥ (X *ᵥ t)| := by
+        rw [← mul_assoc, ← mul_assoc, hsq]
+        exact h3
+      exact le_of_mul_le_mul_left h4 hspos
+  · -- (C.7b)
+    have hMc : ((S0 \ S).card : ℝ) ≤ s := by
+      exact_mod_cast (Finset.card_le_card Finset.sdiff_subset).trans hs
+    have hs1 : (1 : ℝ) ≤ s := by
+      have : (1 : ℝ) ≤ ((S0 \ S).card : ℝ) := by exact_mod_cast Finset.card_pos.mpr hM
+      linarith
+    have hspos : (0 : ℝ) < s := by linarith
+    have hCS : (∑ j ∈ S0 \ S, |t j|) ^ 2 ≤ s * ∑ j ∈ S0 \ S, t j ^ 2 := by
+      have h := sq_sum_le_card_mul_sum_sq (s := S0 \ S) (f := fun j => |t j|)
+      simp only [sq_abs] at h
+      exact h.trans (mul_le_mul_of_nonneg_right hMc hT2nn)
+    have hr0 := dot_self_nonneg'' (rsd (colSub X S) (X *ᵥ t))
+    by_cases hrz : rsd (colSub X S) (X *ᵥ t) ⬝ᵥ rsd (colSub X S) (X *ᵥ t) = 0
+    · rw [hrz, mul_zero, zero_div, Real.sqrt_zero]
+      exact ha0
+    · have hrp := lt_of_le_of_ne hr0 (Ne.symm hrz)
+      have hb1 := pow_le_pow_left₀ hr0 hr_up 2
+      have hsq : Real.sqrt ((n : ℝ) - 1) ^ 2 = (n : ℝ) - 1 := Real.sq_sqrt hn1.le
+      rw [mul_pow, mul_pow, hsq] at hb1
+      have e1 := mul_le_mul_of_nonneg_left hb1 hlam.le
+      have e2 := mul_le_mul_of_nonneg_right hCS
+        (mul_nonneg hn1.le (sq_nonneg (|unitDir (rsd (colSub X S) (colVecM X jst)) ⬝ᵥ (X *ᵥ t)|)))
+      have e2' := mul_le_mul_of_nonneg_left e2 hlam.le
+      have e3 := mul_le_mul_of_nonneg_left hr_low
+        (mul_nonneg hspos.le (sq_nonneg (|unitDir (rsd (colSub X S) (colVecM X jst)) ⬝ᵥ (X *ᵥ t)|)))
+      have hb3 : (lam * (rsd (colSub X S) (X *ᵥ t) ⬝ᵥ rsd (colSub X S) (X *ᵥ t)))
+            * (rsd (colSub X S) (X *ᵥ t) ⬝ᵥ rsd (colSub X S) (X *ᵥ t))
+          ≤ (s * |unitDir (rsd (colSub X S) (colVecM X jst)) ⬝ᵥ (X *ᵥ t)| ^ 2)
+            * (rsd (colSub X S) (X *ᵥ t) ⬝ᵥ rsd (colSub X S) (X *ᵥ t)) := by
+        nlinarith
+      have hb4 := le_of_mul_le_mul_right hb3 hrp
+      have hb5 : lam * (rsd (colSub X S) (X *ᵥ t) ⬝ᵥ rsd (colSub X S) (X *ᵥ t)) / s
+          ≤ |unitDir (rsd (colSub X S) (colVecM X jst)) ⬝ᵥ (X *ᵥ t)| ^ 2 := by
+        rw [div_le_iff₀ hspos]
+        linarith
+      calc Real.sqrt (lam * (rsd (colSub X S) (X *ᵥ t) ⬝ᵥ rsd (colSub X S) (X *ᵥ t)) / s)
+          ≤ Real.sqrt (|unitDir (rsd (colSub X S) (colVecM X jst)) ⬝ᵥ (X *ᵥ t)| ^ 2) :=
+            Real.sqrt_le_sqrt hb5
+        _ = |unitDir (rsd (colSub X S) (colVecM X jst)) ⬝ᵥ (X *ᵥ t)| := Real.sqrt_sq ha0
+
+/-- **(C.6), generic form.** Gram floor `(n−1)λ` on `A = X_S`, a column `x` with `‖x‖² ≤ n − 1` and
+`‖(I − P)x‖² ≥ (n−1)λ`, a response `μ + η` with `‖μ + η‖² ≤ c_y n` and `|h_xᵀ η| ≤ τ`:
+`(xᵀ B (μ+η))²/((1+1/n) xᵀBx + 1/n) ≥ (|h_xᵀ μ| − τ − ϱ_n)₊²/(1 + ε_d)`. -/
+theorem delta_generic {n : ℕ} {κ : Type*} [Fintype κ] [DecidableEq κ] (hn : 2 ≤ n)
+    (A : Matrix (Fin n) κ ℝ) {lam : ℝ} (hlam : 0 < lam)
+    (hfl : ∀ w : κ → ℝ, ((n : ℝ) - 1) * lam * (w ⬝ᵥ w) ≤ w ⬝ᵥ (Aᵀ * A) *ᵥ w)
+    (x μ η : Fin n → ℝ) (hxx : x ⬝ᵥ x ≤ (n : ℝ) - 1)
+    (hd2 : ((n : ℝ) - 1) * lam ≤ rsd A x ⬝ᵥ rsd A x) {τ cy : ℝ} (hcy : 0 ≤ cy)
+    (hτ : |unitDir (rsd A x) ⬝ᵥ η| ≤ τ) (hY : (μ + η) ⬝ᵥ (μ + η) ≤ cy * n) :
+    max 0 (|unitDir (rsd A x) ⬝ᵥ μ| - τ - rhoD cy lam n) ^ 2 / (1 + epsDd lam n)
+      ≤ (x ⬝ᵥ Bm n A *ᵥ (μ + η)) ^ 2 / ((1 + 1 / (n : ℝ)) * (x ⬝ᵥ Bm n A *ᵥ x) + 1 / n) := by
+  have hn' : (2 : ℝ) ≤ n := by exact_mod_cast hn
+  have hn1 : 1 ≤ n := by omega
+  have hnpos : (0 : ℝ) < n := by linarith
+  have hn1r : (0 : ℝ) < (n : ℝ) - 1 := by linarith
+  have hgpos : 0 < ((n : ℝ) - 1) * lam := mul_pos hn1r hlam
+  obtain ⟨d2, hd2e⟩ : ∃ v, rsd A x ⬝ᵥ rsd A x = v := ⟨_, rfl⟩
+  rw [hd2e] at hd2
+  have hd2le : d2 ≤ (n : ℝ) - 1 := hd2e ▸ (rsd_dot_rsd_le A x).trans hxx
+  have hlam1 : lam ≤ 1 := by nlinarith
+  have hd2pos : 0 < d2 := lt_of_lt_of_le hgpos hd2
+  obtain ⟨d, hde⟩ : ∃ v, Real.sqrt d2 = v := ⟨_, rfl⟩
+  have hd0 : 0 < d := hde ▸ Real.sqrt_pos.2 hd2pos
+  have hdd : d * d = d2 := hde ▸ Real.mul_self_sqrt hd2pos.le
+  -- the denominator
+  have hc : x ⬝ᵥ Bm n A *ᵥ x ≤ d2 + 1 / (((n : ℝ) + 1) * lam) := by
+    rw [Bm_dot, hd2e]
+    have hR := Rm_le hn1 hgpos A hfl x
+    have hP := (proj_dot_le A x).trans hxx
+    have hk : 1 / (((n : ℝ) + 1) * (((n : ℝ) - 1) * lam))
+        * ((colProj A *ᵥ x) ⬝ᵥ (colProj A *ᵥ x)) ≤ 1 / (((n : ℝ) + 1) * lam) := by
+      calc 1 / (((n : ℝ) + 1) * (((n : ℝ) - 1) * lam)) * ((colProj A *ᵥ x) ⬝ᵥ (colProj A *ᵥ x))
+          ≤ 1 / (((n : ℝ) + 1) * (((n : ℝ) - 1) * lam)) * ((n : ℝ) - 1) :=
+            mul_le_mul_of_nonneg_left hP (by positivity)
+        _ = 1 / (((n : ℝ) + 1) * lam) := by
+            field_simp
+    linarith
+  have hcnn : 0 ≤ x ⬝ᵥ Bm n A *ᵥ x := by
+    rw [Bm_dot]
+    have := Rm_nonneg hn1 A x
+    have := dot_self_nonneg'' (rsd A x)
+    linarith
+  have hden_pos : 0 < (1 + 1 / (n : ℝ)) * (x ⬝ᵥ Bm n A *ᵥ x) + 1 / n := by
+    have := mul_nonneg (by positivity : (0 : ℝ) ≤ 1 + 1 / (n : ℝ)) hcnn
+    have : (0 : ℝ) < 1 / n := by positivity
+    linarith
+  have hden : (1 + 1 / (n : ℝ)) * (x ⬝ᵥ Bm n A *ᵥ x) + 1 / n ≤ d2 * (1 + epsDd lam n) := by
+    have := den_arith hn hlam hlam1 hd2
+    have h' : (1 + 1 / (n : ℝ)) * (x ⬝ᵥ Bm n A *ᵥ x)
+        ≤ (1 + 1 / (n : ℝ)) * (d2 + 1 / (((n : ℝ) + 1) * lam)) :=
+      mul_le_mul_of_nonneg_left hc (by positivity)
+    linarith
+  -- the numerator
+  have hz : x ⬝ᵥ Bm n A *ᵥ (μ + η)
+      = d * (unitDir (rsd A x) ⬝ᵥ μ + unitDir (rsd A x) ⬝ᵥ η) + x ⬝ᵥ Rm n A *ᵥ (μ + η) := by
+    rw [Bm_dot, ← rsd_dot A x (μ + η), dot_eq_sqrt_mul_unitDir (rsd A x) (μ + η), hd2e, hde,
+      dotProduct_add (unitDir (rsd A x)) μ η]
+  have hRb : |x ⬝ᵥ Rm n A *ᵥ (μ + η)| ≤ d * rhoD cy lam n := by
+    have h := Rm_bilin hn1 hgpos A hfl x (μ + η)
+    have hsx : Real.sqrt (x ⬝ᵥ x) ≤ Real.sqrt ((n : ℝ) - 1) := Real.sqrt_le_sqrt hxx
+    have hsy : Real.sqrt ((μ + η) ⬝ᵥ (μ + η)) ≤ Real.sqrt (cy * n) := Real.sqrt_le_sqrt hY
+    have hsl : 0 < Real.sqrt lam := Real.sqrt_pos.2 hlam
+    have hsn1 : 0 < Real.sqrt ((n : ℝ) - 1) := Real.sqrt_pos.2 hn1r
+    have hsc : 0 ≤ Real.sqrt cy := Real.sqrt_nonneg _
+    have hsn0 : 0 ≤ Real.sqrt (n : ℝ) := Real.sqrt_nonneg _
+    have hsn : Real.sqrt n ≤ (n : ℝ) + 1 := by
+      have := Real.sqrt_le_sqrt (show (n : ℝ) ≤ ((n : ℝ) + 1) ^ 2 by nlinarith)
+      rwa [Real.sqrt_sq (by positivity)] at this
+    have hdl : Real.sqrt ((n : ℝ) - 1) * Real.sqrt lam ≤ d := by
+      rw [← Real.sqrt_mul hn1r.le, ← hde]
+      exact Real.sqrt_le_sqrt hd2
+    have stepA : 1 / (((n : ℝ) + 1) * (((n : ℝ) - 1) * lam))
+          * (Real.sqrt ((n : ℝ) - 1) * Real.sqrt (cy * n))
+        ≤ Real.sqrt ((n : ℝ) - 1) * Real.sqrt cy / (lam * ((n : ℝ) - 1)) := by
+      rw [Real.sqrt_mul hcy, one_div_mul_eq_div,
+        div_le_div_iff₀ (by positivity) (by positivity)]
+      have hq : 0 ≤ Real.sqrt ((n : ℝ) - 1) * Real.sqrt cy * (lam * ((n : ℝ) - 1)) := by positivity
+      nlinarith [mul_le_mul_of_nonneg_left hsn hq]
+    have stepB : Real.sqrt ((n : ℝ) - 1) * Real.sqrt cy / (lam * ((n : ℝ) - 1)) ≤ d * rhoD cy lam n := by
+      unfold rhoD
+      have e : Real.sqrt ((n : ℝ) - 1) * Real.sqrt cy / (lam * ((n : ℝ) - 1))
+          = (Real.sqrt ((n : ℝ) - 1) * Real.sqrt lam) * Real.sqrt cy
+            / (lam * Real.sqrt lam * ((n : ℝ) - 1)) := by
+        field_simp
+      rw [e, mul_div_assoc']
+      exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hdl hsc) (by positivity)
+    calc |x ⬝ᵥ Rm n A *ᵥ (μ + η)|
+        ≤ 1 / (((n : ℝ) + 1) * (((n : ℝ) - 1) * lam))
+          * (Real.sqrt (x ⬝ᵥ x) * Real.sqrt ((μ + η) ⬝ᵥ (μ + η))) := h
+      _ ≤ 1 / (((n : ℝ) + 1) * (((n : ℝ) - 1) * lam))
+          * (Real.sqrt ((n : ℝ) - 1) * Real.sqrt (cy * n)) :=
+          mul_le_mul_of_nonneg_left (mul_le_mul hsx hsy (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
+            (by positivity)
+      _ ≤ Real.sqrt ((n : ℝ) - 1) * Real.sqrt cy / (lam * ((n : ℝ) - 1)) := stepA
+      _ ≤ d * rhoD cy lam n := stepB
+  -- d (|α| − τ − ϱ)₊ ≤ |z|
+  have hza : d * max 0 (|unitDir (rsd A x) ⬝ᵥ μ| - τ - rhoD cy lam n)
+      ≤ |x ⬝ᵥ Bm n A *ᵥ (μ + η)| := by
+    rcases le_total (|unitDir (rsd A x) ⬝ᵥ μ| - τ - rhoD cy lam n) 0 with h | h
+    · rw [max_eq_left h, mul_zero]
+      exact abs_nonneg _
+    · rw [max_eq_right h]
+      have h2 : |unitDir (rsd A x) ⬝ᵥ μ|
+          ≤ |unitDir (rsd A x) ⬝ᵥ μ + unitDir (rsd A x) ⬝ᵥ η| + |unitDir (rsd A x) ⬝ᵥ η| := by
+        have := abs_add_le (unitDir (rsd A x) ⬝ᵥ μ + unitDir (rsd A x) ⬝ᵥ η)
+          (-(unitDir (rsd A x) ⬝ᵥ η))
+        rwa [add_neg_cancel_right, abs_neg] at this
+      have h3 : |d * (unitDir (rsd A x) ⬝ᵥ μ + unitDir (rsd A x) ⬝ᵥ η)|
+          ≤ |x ⬝ᵥ Bm n A *ᵥ (μ + η)| + |x ⬝ᵥ Rm n A *ᵥ (μ + η)| := by
+        have := abs_add_le (x ⬝ᵥ Bm n A *ᵥ (μ + η)) (-(x ⬝ᵥ Rm n A *ᵥ (μ + η)))
+        rwa [hz, add_neg_cancel_right, abs_neg, ← hz] at this
+      rw [abs_mul, abs_of_pos hd0] at h3
+      have h4 := mul_le_mul_of_nonneg_left (show |unitDir (rsd A x) ⬝ᵥ μ| - τ
+          ≤ |unitDir (rsd A x) ⬝ᵥ μ + unitDir (rsd A x) ⬝ᵥ η| by linarith) hd0.le
+      nlinarith
+  have hz2 : d2 * max 0 (|unitDir (rsd A x) ⬝ᵥ μ| - τ - rhoD cy lam n) ^ 2
+      ≤ (x ⬝ᵥ Bm n A *ᵥ (μ + η)) ^ 2 := by
+    have := pow_le_pow_left₀ (mul_nonneg hd0.le (le_max_left _ _)) hza 2
+    rw [mul_pow, sq_abs, sq, hdd] at this
+    exact this
+  have hεd : 0 ≤ epsDd lam n := by unfold epsDd; positivity
+  have hnum : 0 ≤ d2 * max 0 (|unitDir (rsd A x) ⬝ᵥ μ| - τ - rhoD cy lam n) ^ 2 :=
+    mul_nonneg hd2pos.le (sq_nonneg _)
+  calc max 0 (|unitDir (rsd A x) ⬝ᵥ μ| - τ - rhoD cy lam n) ^ 2 / (1 + epsDd lam n)
+      = d2 * max 0 (|unitDir (rsd A x) ⬝ᵥ μ| - τ - rhoD cy lam n) ^ 2 / (d2 * (1 + epsDd lam n)) := by
+        rw [mul_div_mul_left _ _ hd2pos.ne']
+    _ ≤ d2 * max 0 (|unitDir (rsd A x) ⬝ᵥ μ| - τ - rhoD cy lam n) ^ 2
+          / ((1 + 1 / (n : ℝ)) * (x ⬝ᵥ Bm n A *ᵥ x) + 1 / n) :=
+        div_le_div_of_nonneg_left hnum hden_pos hden
+    _ ≤ (x ⬝ᵥ Bm n A *ᵥ (μ + η)) ^ 2 / ((1 + 1 / (n : ℝ)) * (x ⬝ᵥ Bm n A *ᵥ x) + 1 / n) :=
+        div_le_div_of_nonneg_right hz2 hden_pos.le
+
+end Generic2
+
 /-! ## A6 in the form `∑_{S₀} b_j² ≤ κ̄/φ²` ((C.4)(b), first sentence) -/
 
 /-- **(b), first step.** A6 (`Var(xᵀβ*) ≤ κ̄ σ*²`) and the population floor `φ²` at `J = ∅`
@@ -775,7 +1098,7 @@ theorem beta0_le (hG : GoodData tr φ s u ε τ κbar n D) (hN : NCond s u φ ε
   rw [ytilde_dot tr n (by omega) D] at hy
   have hk : kappa tr n D ^ 2 ≤ 2 * cyD s κbar φ := by
     by_contra hc
-    push_neg at hc
+    have hc := lt_of_not_ge hc
     nlinarith [mul_lt_mul_of_pos_right hc (by linarith : (0 : ℝ) < n - 1)]
   unfold beta0 b0
   linarith
@@ -822,7 +1145,43 @@ theorem denom_le (hG : GoodData tr φ s u ε τ κbar n D) (hN : NCond s u φ ε
     {S : Finset (Fin (tr.p n))} (hSu : (S \ tr.S0 n).card ≤ u) (hS0 : ¬ tr.S0 n ⊆ S) :
     beta0 tr D + QT tr D S ≤ (n : ℝ) + rS tr D S + Real.sqrt n * Real.log n
       + 2 * Real.sqrt (rS tr D S) * τ + 3 * cyD s κbar φ := by
-  sorry
+  have hN' := hN
+  obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hN'
+  have hn2 : 2 ≤ n := by omega
+  have hn1 : 1 ≤ n := by omega
+  have hε1 : ε < 1 := by linarith
+  have hg1 := one_le_g hN
+  have hW := hG.gapSupp hn2 (J := S \ tr.S0 n) Finset.sdiff_disjoint hSu
+  have hSW : S ⊆ tr.S0 n ∪ (S \ tr.S0 n) := by
+    intro k hk
+    by_cases h : k ∈ tr.S0 n
+    · exact Finset.mem_union_left _ h
+    · exact Finset.mem_union_right _ (Finset.mem_sdiff.mpr ⟨hk, h⟩)
+  have hfl := gram_floor_of_gapSupp hSW hW
+  have hdet := det_ne_zero_of_floor (by linarith) hfl
+  obtain ⟨j0, hj0⟩ : (tr.S0 n \ S).Nonempty := by
+    rw [Finset.nonempty_iff_ne_empty, Ne, Finset.sdiff_eq_empty_iff_subset]
+    exact hS0
+  have hq := hG.dirs (S, j0) (mem_Qidx_of hSu (Finset.mem_sdiff.mp hj0).1 (Finset.mem_sdiff.mp hj0).2)
+  have hτ : |unitDir (rsd (Aof D S) (muSig tr n D)) ⬝ᵥ etaVec tr n D| ≤ τ := by
+    have := hq.2
+    rw [gDir_designOf tr D S hdet] at this
+    exact this
+  have hQ := Qscore_le_rsd hn1 hg1 (Aof D S) hfl (ytl tr D)
+  have hy := hG.ytl_sq_le hN
+  have hβ := hG.beta0_le hN
+  have hcy := hG.cyD_pos
+  have hR := rsd_sq_le (Aof D S) (muSig tr n D) (etaVec tr n D) hτ
+  have hη := hG.eta_sq
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn1
+  have h2y : 2 * (ytl tr D ⬝ᵥ ytl tr D) / n ≤ 2 * cyD s κbar φ := by
+    rw [div_le_iff₀ hn']
+    linarith
+  rw [hG.ytl_eq hn1 hε1] at hQ
+  unfold QT rS
+  rw [hG.ytl_eq hn1 hε1]
+  rw [hG.ytl_eq hn1 hε1] at h2y
+  linarith
 
 /-- **(C.6) Numerator.** For `j ∈ S₀ \ S`: `Δ̃_j ≥ (|α_j| − τ − ϱ_n)₊²/(1 + ε_d)`. -/
 theorem delta_ge (hG : GoodData tr φ s u ε τ κbar n D) (hN : NCond s u φ ε n)
@@ -831,7 +1190,42 @@ theorem delta_ge (hG : GoodData tr φ s u ε τ κbar n D) (hN : NCond s u φ ε
     max 0 (|alphaIns tr D S j| - τ - rhoD (cyD s κbar φ) (lamD φ s u ε) n) ^ 2
         / (1 + epsDd (lamD φ s u ε) n)
       ≤ deltaY D S j (ytl tr D) := by
-  sorry
+  have hN' := hN
+  obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hN'
+  have hn2 : 2 ≤ n := by omega
+  have hn1 : 1 ≤ n := by omega
+  have hε1 : ε < 1 := by linarith
+  have hg1 := one_le_g hN
+  have hlam : 0 < lamD φ s u ε := by
+    have := lamD_ge_half hN
+    have := pow_pos hG.φ_pos 2
+    linarith
+  have hW := hG.gapSupp hn2 (J := S \ tr.S0 n) Finset.sdiff_disjoint hSu
+  have hSW : S ⊆ tr.S0 n ∪ (S \ tr.S0 n) := by
+    intro k hk
+    by_cases h : k ∈ tr.S0 n
+    · exact Finset.mem_union_left _ h
+    · exact Finset.mem_union_right _ (Finset.mem_sdiff.mpr ⟨hk, h⟩)
+  have hfl := gram_floor_of_gapSupp hSW hW
+  have hdet := det_ne_zero_of_floor (by linarith) hfl
+  have hq := hG.dirs (S, j) (mem_Qidx_of hSu hj hjS)
+  have hτ : |unitDir (rsd (Aof D S) (xIns D j)) ⬝ᵥ etaVec tr n D| ≤ τ := by
+    have := hq.1
+    rw [hDir_designOf D S j hdet] at this
+    exact this
+  have hd2 : ((n : ℝ) - 1) * lamD φ s u ε ≤ rsd (Aof D S) (xIns D j) ⬝ᵥ rsd (Aof D S) (xIns D j) :=
+    resid_col_floor (Xmat D) (by linarith) hW hjS (by
+      intro k hk
+      rcases Finset.mem_insert.mp hk with h | h
+      · exact Finset.mem_union_left _ (h ▸ hj)
+      · exact hSW h)
+  have hy := hG.ytl_sq_le hN
+  rw [hG.ytl_eq hn1 hε1] at hy
+  have h := delta_generic hn2 (Aof D S) hlam hfl (xIns D j) (muSig tr n D) (etaVec tr n D)
+    (xIns_dot_le hn1 D j) hd2 hG.cyD_pos.le hτ hy
+  unfold deltaY
+  rw [hG.ytl_eq hn1 hε1]
+  exact h
 
 /-- **(C.7) A missing true predictor with a large signal amplitude.** One `j* ∈ S₀ \ S` satisfies both
 (C.7a) `|α_{j*}| ≥ √(n−1) λ m` for every lower bound `m` of `|t_j|` on `S₀ \ S`, and
@@ -842,7 +1236,26 @@ theorem exists_jstar (hG : GoodData tr φ s u ε τ κbar n D) (hN : NCond s u �
       (∀ m : ℝ, (∀ k ∈ tr.S0 n, k ∉ S → m ≤ |tCoef tr n D k|) →
         Real.sqrt ((n : ℝ) - 1) * lamD φ s u ε * m ≤ |alphaIns tr D S j|) ∧
       Real.sqrt (lamD φ s u ε * rS tr D S / s) ≤ |alphaIns tr D S j| := by
-  sorry
+  have hN' := hN
+  obtain ⟨h1, -⟩ := hN'
+  have hn2 : 2 ≤ n := by omega
+  have hlam : 0 < lamD φ s u ε := by
+    have := lamD_ge_half hN
+    have := pow_pos hG.φ_pos 2
+    linarith
+  have hW := hG.gapSupp hn2 (J := S \ tr.S0 n) Finset.sdiff_disjoint hSu
+  have hsub : S ∪ tr.S0 n ⊆ tr.S0 n ∪ (S \ tr.S0 n) := by
+    intro k hk
+    simp only [Finset.mem_union, Finset.mem_sdiff] at hk ⊢
+    tauto
+  have hM : (tr.S0 n \ S).Nonempty := by
+    rw [Finset.nonempty_iff_ne_empty, Ne, Finset.sdiff_eq_empty_iff_subset]
+    exact hS0
+  obtain ⟨j, hjM, ha, hb⟩ := jstar_generic hn2 (Xmat D) hlam hW hsub
+    (fun j => xIns_dot_le (by omega) D j) (tCoef tr n D)
+    (fun j hj => tCoef_eq_zero_of_not_mem tr n D hj) hM hG.card_le
+  exact ⟨j, (Finset.mem_sdiff.mp hjM).1, (Finset.mem_sdiff.mp hjM).2,
+    fun m hm => ha m (fun k hk => hm k (Finset.mem_sdiff.mp hk).1 (Finset.mem_sdiff.mp hk).2), hb⟩
 
 /-- Under A7′(b) at `n` (`BetaMinAt tr φ Cβ n`): `|t_j| ≥ C_β t_{n,p} √(1−ε)/φ` on `S₀`. -/
 lemma tCoef_ge_betaMin (hG : GoodData tr φ s u ε τ κbar n D) (hε : ε < 1) {Cβ : ℝ}
@@ -878,7 +1291,14 @@ theorem exists_jstar_beta (hG : GoodData tr φ s u ε τ κbar n D) (hN : NCond 
       oneMinusEps1 φ s u ε n * (φ * Cβ * Real.sqrt (Real.log ((tr.p n : ℝ) * Real.sqrt n)))
         ≤ |alphaIns tr D S j| ∧
       Real.sqrt (lamD φ s u ε * rS tr D S / s) ≤ |alphaIns tr D S j| := by
-  sorry
+  have hN' := hN
+  obtain ⟨h1, h2, -⟩ := hN'
+  have hε1 : ε < 1 := by linarith
+  obtain ⟨j, hj, hjS, ha, hb⟩ := hG.exists_jstar hN hSu hS0
+  refine ⟨j, hj, hjS, ?_, hb⟩
+  have h := ha _ (fun k hk _ => hG.tCoef_ge_betaMin hε1 hβ hk)
+  rw [amp_identity hG.φ_pos.ne' (by omega)] at h
+  exact h
 
 /-- **(C.3) scaling.** `(n/2) Δ_j/(2b₀ + Q_S) = (n/2) Δ̃_j/(β₀ + Q̃_S)`. -/
 theorem fitGain_eq (hG : GoodData tr φ s u ε τ κbar n D) (S : Finset (Fin (tr.p n))) (j : Fin (tr.p n)) :
@@ -900,7 +1320,23 @@ theorem fitGain_ge (hG : GoodData tr φ s u ε τ κbar n D) (hN : NCond s u φ 
         / ((n : ℝ) + rS tr D S + Real.sqrt n * Real.log n + 2 * Real.sqrt (rS tr D S) * τ
           + 3 * cyD s κbar φ))
       ≤ (n : ℝ) / 2 * (deltaIns D S j / (2 * b0 + QS D S)) := by
-  sorry
+  have hN' := hN
+  obtain ⟨h1, -⟩ := hN'
+  have hn1 : 1 ≤ n := by omega
+  have hL := hG.delta_ge hN hSu hj hjS
+  have hU := hG.denom_le hN hSu hS0
+  have hk2 : 0 < kappa tr n D ^ 2 := lt_of_le_of_ne (sq_nonneg _) (Ne.symm (pow_ne_zero 2 hG.kappa_ne))
+  have hb0 : 0 < beta0 tr D := by
+    unfold beta0 b0
+    positivity
+  have hQ : 0 ≤ QT tr D S := Qscore_nonneg hn1 _ _
+  have hpos : 0 < beta0 tr D + QT tr D S := by linarith
+  have hεd : 0 ≤ epsDd (lamD φ s u ε) n := by unfold epsDd; positivity
+  have hL0 : 0 ≤ max 0 (|alphaIns tr D S j| - τ - rhoD (cyD s κbar φ) (lamD φ s u ε) n) ^ 2
+      / (1 + epsDd (lamD φ s u ε) n) := div_nonneg (sq_nonneg _) (by linarith)
+  rw [hG.fitGain_eq S j]
+  refine mul_le_mul_of_nonneg_left ?_ (by positivity)
+  exact le_trans (div_le_div_of_nonneg_left hL0 hpos hU) (div_le_div_of_nonneg_right hL hpos.le)
 
 end GoodData
 
