@@ -26,11 +26,11 @@ that the analyst holds only the output of one run of a sampler. Mixing-time boun
 the law of a Markov chain and the posterior at a prescribed run length, under conditions on the design and the
 signal \citep{YangWainwrightJordan2016,ZhouYangVatsRobertsRosenthal2022}; they do not say when the output of a
 finished run may be believed. A statement that the reported model is the true one requires an answer to both
-questions, and a link between the two answers: the posterior must concentrate, and the run must be tied to the
+questions at once, and a link between the two answers: the posterior must concentrate, and the run must be tied to the
 model on which it concentrates.
 
-In this paper, we propose a sequential Monte Carlo approach to Bayesian variable selection, which we call SMC-BVS,
-and we answer both questions for it, together with the link between them.
+In this paper, we propose one method, SMC-BVS (sequential Monte Carlo Bayesian variable selection), and we answer
+both questions for it, together with the link between them.
 
 \phantomsection\label{sec:intro-method}
 The model and the prior of SMC-BVS are standard, and they are prescribed. The predictors and the response are
@@ -41,37 +41,39 @@ multiplicity \citep{ScottBerger2010} and penalises model size as complexity prio
 with $g=n$ and a unit ridge, and the variance has an inverse-gamma prior. The prior depends on $n$ and $p$ only
 through $g=n$, the $\mathrm{Beta}(1,p)$ weight and the cap $K$; it has no tuning constant for the user to choose,
 and none that depends on the unknown number of true predictors. The marginal likelihood of every model is available
-in closed form. Hence the posterior over the models, its inclusion probabilities $\PIP_j$, its evidence $Z$, the
-highest posterior model ($\HPM$) and the median probability model ($\MPM$) are well-defined targets, and the first
+in closed form. Hence the posterior over the models, its inclusion probabilities $\PIP_j$, its normalising constant $Z$,
+which we call the evidence, the highest posterior model ($\HPM$) and the median probability model ($\MPM$) are well-defined targets, and the first
 group of theorems concerns them.
 
 The sampler is a sequential Monte Carlo algorithm \citep{Chopin2002,DelMoralDoucetJasra2006} on the space of
 models. Its distinctive ingredient is the law from which it starts. We partition the predictors into small blocks
-of correlated predictors. The start law is the product, over the blocks, of the exact marginal-likelihood ratio of
-each block's part of a model against the empty model, and the blocks are coupled only by the prior on the model
-size. The start law can be sampled exactly, and it already gives the models within any one block their exact
+of correlated predictors. The start law is proportional to the prior probability of a model, which depends only on its size,
+times the product, over the blocks, of the exact marginal-likelihood ratio of each block's part of the model
+against the empty model. The blocks are therefore coupled only by the prior on the model size. The start law can be sampled exactly, and it already gives the models within any one block their exact
 relative weights. A tempering path then brings in what the product leaves out, i.e.\ the correlation between
 blocks and the coupling of all blocks through the shared residual variance, and it ends at the posterior over all
 models. The blocks therefore determine where the sampler starts, and not which models it can reach. Along the
 path, several populations of particles, which we call \emph{islands}, are reweighted, resampled and moved by Gibbs
-updates of every predictor, by swaps and by independence proposals from the start law. A run reports an evidence
+updates of every predictor, by swaps, each of which exchanges one predictor in the model for one outside it, and by
+independence proposals from the start law. A run reports an evidence
 estimate $\Zhat$ with a lower confidence limit, inclusion estimates $\PIPhat_j$ together with the median model
 $\MPMhat$ that they define, and the best model that it has scored, $\HPMhat$. The details are given in
 Section~\ref{sec:model}.
 
 \phantomsection\label{sec:intro-results}
 Our theoretical results follow the two layers of the approach, the exact posterior and the run that estimates it,
-and then join them. Table~\ref{tab:glance} lists the results. Our contribution is fourfold.
+and then join them. Table~\ref{tab:glance} lists the results. Our contribution is fourfold. The first two parts
+concern the exact posterior: Theorems~\ref{thm:dist}--\ref{thm:mis} are large-sample statements about it, and
+they hold whatever algorithm computes it.
 
-First, we relate the posterior to the truth. Theorems~\ref{thm:dist}--\ref{thm:mis} are large-sample statements
-about the exact posterior, and they hold whatever algorithm computes it. In a Gaussian linear model with
+First, we relate the posterior to the truth. In a Gaussian linear model with
 polynomially many predictors ($p\le n^A$ for a fixed $A\ge1$) and a bounded number of true predictors, the
 posterior concentrates on joint laws of the predictors and the response that are within Hellinger distance
 $\sqrt{M\log n/n}$ of the truth, for every sufficiently large fixed level $M$, and on models whose size exceeds the
 number of true predictors by at most a fixed amount; no effect is required to be large (Theorem~\ref{thm:dist}).
 The predictors keep their true law in this comparison, so that the distance is between the fitted and the true
 conditional laws of the response, averaged over the predictors. True predictors whose standardised effects exceed a
-detection threshold of order $\sqrt{\log(p\sqrt n)/n}$ are included. When all the true predictors exceed this
+detection threshold of order $\sqrt{\log(p\sqrt n)/n}$ are included. When the standardised effects of all the true predictors exceed this
 threshold, the posterior mass outside the true model $\Sz$ is $O_P(\sqrt{\log n/n})$, and the highest posterior
 model and the median probability model both equal $\Sz$ except on data sets of probability $O(\sqrt{\log n/n})$
 (Theorem~\ref{thm:select}); effects that do not shrink with $n$ suffice (Corollary~\ref{cor:fixed}).
@@ -82,13 +84,14 @@ candidates. For a fixed set of candidates and any law of the response with finit
 converges to the Gaussian linear law built from that predictor and the candidates that it uses are included, both
 almost surely; exact recovery of its support requires a further moment condition (Theorem~\ref{thm:mis}). For up
 to $n^A$ candidates that leave a normal residual independent of them, the rates of the well-specified case hold
-(Corollary~\ref{cor:many}). For other residuals, the conclusions hold for a size-capped version of the posterior
-under two conditions on the residual, and for the posterior itself in three families of laws
+(Corollary~\ref{cor:many}). For other residuals, the conclusions hold for a size-capped version of the posterior, in
+which the cap $K$ is replaced by a cap of order at most $\log n$, under two conditions on the residual, and for the posterior itself in three families of laws
 (Corollary~\ref{cor:manyG}). Corollary~\ref{cor:coef} gives rates for the coefficients themselves.
 
 Third, we relate the run to the posterior. Theorem~\ref{thm:smc} holds for one fixed data set, whatever $n$, $p$
 and the design, and it concerns only the random numbers of an idealised, uninterrupted run at a frozen
-calibration. The evidence estimate of that run is unbiased for the evidence of the standardised working model, so
+calibration, i.e.\ a run with exact arithmetic and ideal random numbers that is not stopped early, on a temperature
+grid and with a number of particles that are fixed before the run (Section~\ref{sec:asm-smc}). The evidence estimate of that run is unbiased for the evidence of the standardised working model, so
 that its lower limit is valid at any number of particles. The evidence estimate and the inclusion estimates have
 explicit, simultaneous error bounds, and they converge to their exact posterior values as the number $N$ of
 particles grows, at rate $N^{-1/2}$, with a normal limit for each island and, when the islands are independent,
@@ -99,16 +102,19 @@ Fourth, we relate the run to the truth. The factor that governs the bounds of Th
 to the analyst, and Theorem~\ref{thm:bridge} does not use it. The first part of Theorem~\ref{thm:bridge} holds for
 a run with any number of particles and gives separate bounds when the posterior concentrates on a model. One bound
 controls the joint event that the reported inclusion probabilities are far from the indicators of that model while
-the evidence estimate is not far too small. Another bounds the inclusion error by the share of particles that
-never visited the model, plus a remainder with a small mean. In addition, the best scored model is that model as
-soon as it has been scored once. The second part concerns checks that the analyst can compute from the output,
+the evidence estimate is at least a fixed fraction of the evidence $Z$. Another bounds the inclusion error by the
+share of particles that never visited the model, plus a remainder with a small mean. In addition, a model with
+posterior mass above one half is the highest posterior model, so that the best scored model is that model as soon
+as it has been scored once. Here a particle visits a model when it occupies it, and the run scores a model when it
+evaluates its score, which it also does for models that no particle occupies. The second part concerns checks that the analyst can compute from the output,
 such as agreement between the reported median model and the best scored model. Under the conditions of
 Theorem~\ref{thm:select}, the probability that the true model is scored, such a check passes and the output is
-wrong is of order $\sqrt{\log n/n}$. Under further conditions on the design and the signal, one more check, which
-is defined for an augmented version of the method that the present implementation does not perform, has a
-vanishing joint probability of a pass and a wrong best model, with no hypothesis on scoring. All these bounds are
-joint: the events of the run are intersected with the event that a run is launched, and none is conditional on a
-pass or on completion. Corollary~\ref{cor:visit} and Remark~\ref{rem:search} give two routes to a correct report:
+wrong is of order $\sqrt{\log n/n}$. Under further conditions on the design and the signal, one more check has a
+vanishing joint probability of a pass and a wrong best model, with no hypothesis on scoring. This check is defined
+for an augmented version of the method, which the present implementation does not perform. All these bounds are
+joint. The events of the run are intersected with the event that a run is launched, i.e.\ that the data are valid,
+the method samples the models instead of enumerating them and the calibration is delivered; and no bound is
+conditional on a check passing or on the run being completed. Corollary~\ref{cor:visit} and Remark~\ref{rem:search} give two routes to a correct report:
 through the share of particles that visit the model on which the posterior concentrates, and through a
 deterministic search that reaches it.
 
@@ -161,7 +167,8 @@ $100$ data sets of every setting, and in $759$ of $800$ in all. The adaptive sam
 \citet{GriffinLatuszynskiSteel2021} recovers $773$; the other methods recover at most $657$, and the lasso none.
 Since the methods use different priors or penalties, the study compares selection from end to end; it does not
 measure the Monte Carlo error of the sampler. Appendix~\ref{app:visits} reports a separate check of the visit
-hypotheses of Corollary~\ref{cor:visit}; it supports them only in part.
+hypotheses of Corollary~\ref{cor:visit}, which bound the share of particles that never visit the model on which
+the posterior concentrates; it supports them only in part.
 
 \phantomsection\label{sec:intro-related}
 We now compare our results with the literature, beginning with posterior consistency. Our results on the posterior
@@ -211,9 +218,9 @@ output, at a number of particles that need not grow.
 
 \phantomsection\label{sec:intro-outline}
 The rest of this paper is organised as follows. Section~\ref{sec:model} defines the model, the prior, the sampler
-and the reported quantities. Section~\ref{sec:asm} states the assumptions; for each of them, we say what it
-says, why it is reasonable and where it is used. Section~\ref{sec:results} states the theorems, each followed
-by a reading in words. Section~\ref{sec:sim} reports the simulation study, and Section~\ref{sec:discussion}
+and the reported quantities. Section~\ref{sec:asm} states the assumptions and, for each of them, explains its
+content, why it is reasonable and where it is used. Section~\ref{sec:results} states the theorems, each followed
+by an interpretation. Section~\ref{sec:sim} reports the simulation study, and Section~\ref{sec:discussion}
 discusses limits and open problems. All proofs are in Appendix~\ref{app:proofs}. Appendix~\ref{app:assumptions}
 returns to the assumptions, with their role in the proofs, what is known of their necessity and how they compare
 with published conditions, and it collects remarks on the scope of each result.

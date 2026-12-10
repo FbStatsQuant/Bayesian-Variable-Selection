@@ -10,11 +10,12 @@ of correlated predictors, and tempers it to the posterior. For polynomially many
 fitted law contracts in Hellinger distance at rate $\sqrt{\log n/n}$ without conditions on signal strength, and
 that, under a beta-min condition, the true model has posterior mass $1-O_P(\sqrt{\log n/n})$ and equals the highest
 posterior model and the median probability model with probability tending to one. Under misspecification, the
-posterior targets the best linear predictor from the measured candidates. For fixed data and a frozen calibration,
-an uninterrupted ideal run gives an unbiased estimate of the evidence, with explicit bounds on the Monte Carlo
+posterior targets the best linear predictor from the measured candidates. For fixed data and a calibration that is
+frozen before the final run, an ideal run that is not interrupted gives an unbiased estimate of the evidence, with explicit bounds on the Monte Carlo
 error. A final theorem ties a run with any number of particles to the model on which the posterior concentrates,
-and bounds the joint probability that the true model is scored, an output check passes and the report is wrong. In
-simulations, SMC-BVS recovers the true model in $759$ of $800$ data sets at the two larger signal multipliers,
+and bounds the joint probability that the run has evaluated the true model, a diagnostic computed from the output
+passes and the reported output is wrong. In
+simulations, SMC-BVS recovers the true model in $759$ of $800$ data sets at the two strongest of four signal levels,
 compared with $773$ for an adaptive Markov chain Monte Carlo sampler.
 \end{quote}
 
