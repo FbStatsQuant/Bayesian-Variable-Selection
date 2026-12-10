@@ -70,3 +70,4 @@ import SmcBvs.Thm4.StreamMachine
 import SmcBvs.Thm4.GlueStreams
 import SmcBvs.Thm4.Structure
 import SmcBvs.Thm4.GlueKernel
+import SmcBvs.Thm4.GlueBackward
