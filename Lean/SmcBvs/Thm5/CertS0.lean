@@ -313,7 +313,7 @@ theorem rem_search_SP (tr : TruthSeq) {R : ℕ → ℕ} {Ω' : ℕ → Type*} [�
   have hempty : ∀ n, {ω | ω ∈ (E n).launch ∧ tr.S0 n ∉ (out n ω).Sc} = (∅ : Set (Ω' n)) := by
     intro n
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_and, not_not]
+    simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_and, not_not]
     intro hLω
     have hD := launch_valid hLω
     exact (rem_search_P2 ((E n).Dat ω) hD ((E n).ss ω) (out n ω).Sc (hP2 n ω hLω) (tr.S0 n)).2 (hs0 n)
