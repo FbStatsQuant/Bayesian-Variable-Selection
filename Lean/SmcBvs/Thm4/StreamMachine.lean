@@ -7,8 +7,6 @@ import SmcBvs.Thm4.AbstractStreamCore
 
 noncomputable section
 
-set_option maxHeartbeats 2000000
-
 open MeasureTheory ProbabilityTheory Set
 open scoped BigOperators ENNReal
 

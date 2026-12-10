@@ -2,7 +2,7 @@
 
 A6 line numbers refer to `A6_thm4.tex` at main `febc8bdbc` (844 lines; theory commits A, A-F1 and B); refreshed 2026-12-09.
 
-**Status: FINAL.** Lean Theorem 4 is frozen at tag `lean-thm4-original` = `d4274727463b6adef4462ed8da154585858f623c`: cold FINAL `check.sh` PASS (NOTS job 3169017), fresh-verifier PASS, merged to main. 9 main theorems (`thm_smc_*`), 0 `sorry`, axioms `[propext, Classical.choice, Quot.sound]`. The tag covers 25 modules (22,523 lines). One further module, `NonVacuity.lean` (308 lines, non-vacuity witnesses for the nine mains; see `Lean/CP1_thm4.md` §3), was merged to main later (gated tree `983cdcac8`, cold FINAL NOTS job 3170908, verifier 3171397 PASS); it is additive and `Statement.lean` and `Proof.lean` are byte-identical to the tag. So the tree `Lean/SmcBvs/Thm4/` on main has 26 modules and 22,831 lines (§2); every module in it is compiled, the 25 of the tag are frozen, and every name below is a declaration of the 25-module tag tree (`NonVacuity` adds only the witnesses `thm4_nv_*` and the helpers in `SmcBvs.Thm4.NV`). The Wave-4 assembly (`GlueBackward`, `GlueKernel`, `GlueRuns`, `GlueStreams`, `MainFixed`, `MainRandom`; plan in `Lean/tasks/THM4/WAVE4_ASSEMBLY.md`) is done: `Proof.lean` proves all nine mains. The paper-side commits A, A-F1 and B (R1–R4) are in A6 (B is described in `Theory_work/Dept/p1b/thm4/LEAN_CORRESPONDENCE_B.md`; the old → new line maps are `HANDOFF_STEPMAP.md` for OLD 1003 → 863 and §1 here for the 844-line numbering).
+**Status: FINAL.** Lean Theorem 4 is frozen at tag `lean-thm4-original` = `d4274727463b6adef4462ed8da154585858f623c`: cold FINAL `check.sh` PASS (NOTS job 3169017), fresh-verifier PASS, merged to main. 9 main theorems (`thm_smc_*`), 0 `sorry`, axioms `[propext, Classical.choice, Quot.sound]`. The tag covers 25 modules (22,523 lines), `AnalyticHelpers` among them. One further module, `NonVacuity.lean` (308 lines, non-vacuity witnesses for the nine mains; see `Lean/CP1_thm4.md` §3), was merged to main later (gated tree `983cdcac8`, cold FINAL NOTS job 3170908, verifier 3171397 PASS); it is additive and `Statement.lean` and `Proof.lean` are byte-identical to the tag. So `Lean/SmcBvs/Thm4/` on main had 26 modules and 22,831 lines. **Post-freeze trim of 2026-12-09** (branch `lean/trim-thm4`; record in `Lean/tasks/TRIM/STATUS.md`): it deletes `AnalyticHelpers` (no module imported it but the root `SmcBvs.lean`), defines the concrete Feynman–Kac layer once (in `Structure`; §6.2) and drops the file-wide `maxHeartbeats` options of `StreamMachine` and `GlueBackward`. No statement of any main changed: `Statement`, `Proof`, `NonVacuity`, `Structure` and all of `Thm5/` are byte-identical to main before the trim. So `Lean/SmcBvs/Thm4/` after the trim has 25 modules and 21,745 lines (§2); every name below is a declaration of that tree (`NonVacuity` adds only the witnesses `thm4_nv_*` and the helpers in `SmcBvs.Thm4.NV`). The Wave-4 assembly (`GlueBackward`, `GlueKernel`, `GlueRuns`, `GlueStreams`, `MainFixed`, `MainRandom`; plan in `Lean/tasks/THM4/WAVE4_ASSEMBLY.md`) is done: `Proof.lean` proves all nine mains. The paper-side commits A, A-F1 and B (R1–R4) are in A6 (B is described in `Theory_work/Dept/p1b/thm4/LEAN_CORRESPONDENCE_B.md`; the old → new line maps are `HANDOFF_STEPMAP.md` for OLD 1003 → 863 and §1 here for the 844-line numbering).
 
 **For whom.** The Theory pod revising `Manuscript/jrssb_draft/appendix/A6_thm4.tex` after the Lean freeze, and any reader of the frozen Lean. The lock list (§1) records the items of A6 that the Lean tree encodes or cites. A change to one of them (a statement, a labelled display, a constant, a label) needs a matching change of the Lean; prose inside a proof may change when the argument and the cited items stay.
 
@@ -10,7 +10,7 @@ A6 line numbers refer to `A6_thm4.tex` at main `febc8bdbc` (844 lines; theory co
 - `A6` = `appendix/A6_thm4.tex`, `04` = `sections/04_main_results.tex`, `02` = `sections/02_model_method.tex`,
   `03` = `sections/03_assumptions.tex` (all under `Manuscript/jrssb_draft/`). The `02`, `03`, `04` line numbers were read at `8e1d9766e`; the cited labels are still on the same lines at `febc8bdbc`.
 - Lean modules are under `Lean/SmcBvs/Thm4/`.
-- Namespaces: `Statement`/`Proof`/`AnalyticHelpers` = `SmcBvs`; `AbstractFeynmanKac` = `SmcBvs.Thm4.AbstractFK`;
+- Namespaces: `Statement`/`Proof` = `SmcBvs`; `AbstractFeynmanKac` = `SmcBvs.Thm4.AbstractFK`;
   `AbstractCltCore` = `…AbstractCLT`; `AbstractStreamCore` = `…StreamCore`; `ListCatCore` = `…ListCatCore`;
   `ReversibilityCore` = `…RevCore`; `PosteriorOrderCore` = `…PosOrderCore`; `Positive`, `Invariance`, `WorstCase`,
   `WorstCaseCore`, `RandomCalibCore`, `Part123Bridge`, `Part5Bridge`, `RandomGuardBridge`, `StreamMachine`, `Structure` = `SmcBvs.Thm4.<ModuleName>`;
@@ -52,7 +52,7 @@ Do not rename, renumber or remove any of these. "Cited by" = where the Lean side
 | `A6:e-pos` | A6:155 | (used for `ζ_T = 1/M`) | `Positive.Zev_eq_mS_empty_mul_Z0bar_mul_pi0_exp_d`, `Positive.Mn_eq_exp_dMax_div` |
 | `A6:pf-lem0` | A6:160 | `ReversibilityCore` docstring ("l.174–193", OLD numbering; NEW 160–175) | `RevCore` Lemma 0 block |
 | `A6:fresh` | A6:178 | — | — |
-| `A6:lem1` | A6:184 | CP1 §2.2, PLAN, `AnalyticHelpers` | (a) `fresh_variates`, (b) `freezing` (`AnalyticHelpers`); `StreamCore.fresh_block_law`, `StreamCore.freezing`; (c) `StreamCore.prefix_product`, `joint_product` |
+| `A6:lem1` | A6:184 | CP1 §2.2, PLAN | (a) `ListCatCore.fresh_at_stop`, `catDraw_at_stop`; `StreamCore.fresh_block_law`; (b) `StreamCore.freezing`; (c) `StreamCore.prefix_product`, `joint_product` (`StreamCore` = `AbstractStreamCore`; the paper-form twins `fresh_variates` and `freezing` of `AnalyticHelpers` were deleted in the trim) |
 | `A6:struct` | A6:230 | PLAN | — |
 | `A6:lem2` | A6:236 | CP1 §2.2, PLAN | `Structure.start_population_law` (P1), `interior_kernel_law`/`terminal_kernel_law` (P2), `terminal_proposal_law`; (P3) only through its consequence `StreamMachine.island_draws_miss_le` (the miss-event bound, not the joint iid law) |
 | `A6:inv` | A6:272 | `ReversibilityCore` docstring | — |
@@ -67,13 +67,13 @@ Do not rename, renumber or remove any of these. "Cited by" = where the Lean side
 | `A6:e-tele` | A6:389 | — | `AbstractFK.Flow.lem6_telescope` |
 | `A6:part1` | A6:398 | PLAN | `AbstractFK.Dynamics.part1`, `part1_weighted`, `part1_markov` |
 | `A6:part2` | A6:407 | PLAN | `AbstractFK.Dynamics.part2_variance`, `part2`, `variance_rec`, `pooled_tails` |
-| `A6:lemHoeff` | A6:428 | CP1 §2.1, `AnalyticHelpers` | `hoeffding_mgf_le` (`AnalyticHelpers`); `lemHoeff` (`AbstractFeynmanKac` l.347) |
+| `A6:lemHoeff` | A6:428 | CP1 §2.1 | `lemHoeff` (`AbstractFeynmanKac` l.347; twin `hoeffding_mgf_le` deleted in the trim) |
 | `A6:lem8` | A6:436 | PLAN | `AbstractFK.Flow.Run.lem8`, `lem8_peel`, `lem8_tails` |
-| `A6:lem9` | A6:463 | `AnalyticHelpers` | `exp_convex_triangle_le` (a); `psiPlus`, `psiMinus`, `psiPlus_iter_le`, `psiMinus_iter_ge` (b); `AbstractFK.Flow.Run.lem9`, `lem9_iterate` |
+| `A6:lem9` | A6:463 | — | `triangle_exp` (a); `psi_plus_iterate`, `psi_minus_iterate` (b) (`AbstractFeynmanKac` l.876, 828, 851); `AbstractFK.Flow.Run.lem9`, `lem9_iterate` |
 | `A6:e-ex`, `A6:e-exb`, `A6:e-exc` | A6:470, 474, 478 | (items of Lemma 9; `A6:e-exb` restated for every horizon by commit B-R1) | `AbstractFK.Flow.Run.lem9_conditional`, `lem9_iterate`, `lem9` |
-| `A6:e-psi` | A6:503 | `AnalyticHelpers` docstring | `psiPlus_iter_le`, `psiMinus_iter_ge`; `AbstractFK` `psi_plus_iterate`, `psi_minus_iterate` |
+| `A6:e-psi` | A6:503 | — | `AbstractFK` `psi_plus_iterate`, `psi_minus_iterate` (twins `psiPlus_iter_le`, `psiMinus_iter_ge` deleted in the trim) |
 | `A6:part3` | A6:534 | PLAN | `AbstractFK` `part3`, `simultaneous`, `mse`, `bias` |
-| `A6:lem10` | A6:536 | CP1 PD-T4-1, `AnalyticHelpers` | `AbstractFK` `lem10`, `lem10_H_upper`, `lem10_B_upper` |
+| `A6:lem10` | A6:536 | CP1 PD-T4-1 | `AbstractFK` `lem10`, `lem10_H_upper`, `lem10_B_upper` |
 | `A6:part4` | A6:603 | PLAN | `StreamMachine.thm_smc_part4_of_backward`, `island_draws_miss_le`; `Positive.hpmPost_eq_of_mem_scored` |
 | `A6:part5` | A6:620 | PLAN | see §3 |
 | `A6:e-tail` | A6:577 (in the proof of Part 3; moved there from Part 5 by commit B-R2, body byte-identical, Part 5 cites it) | — | `RandomCalibCore.ae_tendsto_zero_of_exp_tail`; `Part123Bridge.part5a_rates_of_fk_run` (the display for every `s` and `N`, with `x = s√N`) |
@@ -100,12 +100,12 @@ Do not rename, renumber or remove any of these. "Cited by" = where the Lean side
 | (M1), (M2), (M3) | A6:78, 80, 103 | CP1 M2, D-T4-5, PLAN | `IsIIDUniformStream`, `catIndex`, `catDraw`; `StreamCore.CatProgram` |
 | (M2)(i), (M2)(ii) | A6:99, 101 | CP1 M2 | `ListCatCore.catDraw_cursor`, `catIndex_eq_iff` |
 | (C1)–(C4) | A6:109, 110, 112, 118 | `AbstractStreamCore` | (C1) `StreamCore.catIndex_law`, `ListCatCore.measure_catDraw`; (C2) `StreamCore.catIndex_interval`; (C3) `StreamCore.measurable_catIndex`; (C4) `StreamCore.cursor_le`, `StreamMachine.islandRun_draws_length` |
-| Lemma 1 (a) fresh variates, (b) freezing, (c) product structure | A6:186, 188, 191 | CP1, PLAN, `AnalyticHelpers` | see `A6:lem1` row |
+| Lemma 1 (a) fresh variates, (b) freezing, (c) product structure | A6:186, 188, 191 | CP1, PLAN | see `A6:lem1` row |
 | (P1), (P2), (P3) of Lemma 2 | A6:238, 239, 243 (proofs :249, :251/:260, :266) | CP1, PLAN | `Structure` (see `A6:lem2` row) |
 | Lemma 4 (a), (b), (c) | A6:305, 306, 307 | `ReversibilityCore` | `RevCore.lem4a`, `lem4b`, `lem4c` |
 | Lemma 6 (a)–(d) | A6:378, 379, 381, 383 | — | `AbstractFK.Flow.lem6_telescope`, `Run.lem6_measurable`, `lem6_condMean`/`lem6_orthogonal`, `lem6_forecast` |
-| Lemma 9 (a), (b) | A6:463–514 (b at :499, (c) at :512) | `AnalyticHelpers` | see `A6:lem9` row |
-| Lemma 10 (H), (B) | A6:542, 543 | CP1 PD-T4-1, `AnalyticHelpers` | `AbstractFK` `lem10_H_upper`, `lem10_B_upper` |
+| Lemma 9 (a), (b) | A6:463–514 (b at :499, (c) at :512) | — | see `A6:lem9` row |
+| Lemma 10 (H), (B) | A6:542, 543 | CP1 PD-T4-1 | `AbstractFK` `lem10_H_upper`, `lem10_B_upper` |
 | "Proof of Part 3" case split | A6:574–582 (head :574, $\mathcal A_N$ and `A6:e-tail` :575–580, case test :581–582) | CP1 PD-T4-1 | `AbstractFK` `epsilonStar`, `part3` |
 | Part 5 (a), (b), (c), (d) | A6:624, 629, 632, 635 | CP1 P5-a..d | §3 |
 | Part 5(d) Steps 1–5 | A6:642, 649, 656, 665, 672 | PLAN, `AbstractCltCore` | `AbstractCLT` (§3) |
@@ -127,7 +127,7 @@ Do not rename, renumber or remove any of these. "Cited by" = where the Lean side
 | $\ell := \log\{2R(p+1)/\alpha\}$ | 04:468 | `ellA` |
 | $\varepsilon_H$, $\varepsilon_B$, $\varepsilon_*$ | 04:470, 04:472 | `epsH`, `epsB`, `epsStar`; `epsilonStar` (`AbstractFeynmanKac` l.1681, see PD-T4-1) |
 | $E_2 := (T+1)\min\{M_n^2, 8M_n\}/N$ | 04:476; A6:591 | `E2bound`; `E₂` (`AbstractFeynmanKac` l.1447) |
-| bias bound $3(T+1)M_n/N$ | 04:480; A6:597 | `thm_smc_part3` last conjunct; `sqrt_eight_bound` (`AnalyticHelpers`) |
+| bias bound $3(T+1)M_n/N$ | 04:480; A6:597 | `thm_smc_part3` last conjunct; `bias_rate` (`AbstractFeynmanKac` l.1449: `min{½√V, √(V·E₂)} ≤ 3(T+1)M/N`; twin `sqrt_eight_bound` deleted in the trim) |
 | $N_{\pi_0} := N(T+L+5)$ (A6: $D$) | 04:484; A6:243 | `Npi0`; `IslandOut.draws` |
 | $\Sigma$ (`A6:e-Sigma`) | A6:636–640 | `sigmaMat` |
 | $\zeta_t$, $\zeta_T = c = 1/M$ | A6:340, 348, 360 | `zetaT`, `GammaOpT`; `AbstractFK.Model.zeta`, `Model.c` |
@@ -135,7 +135,7 @@ Do not rename, renumber or remove any of these. "Cited by" = where the Lean side
 | $H_t^g$ (backward functions), $Q_t$, $\bar G_t$ | A6:364–367 | `Hback`, `iterBack`, `Qop`, `QopT`, `Gbar` |
 | $f_0 := 1$, $f_j := h_j - \mathrm{PIP}_j$ | A6:642 | `fVec` |
 | $h_j$ (recording) | 02 `eq:zhat` area; A6 S4 | `hRec`, `enterState` |
-| $\psi_+(u) = e^u-1$, $\psi_-(v) = 1-e^{-v}$ and iterates | A6:499, 503 | `psiPlus`, `psiMinus` (`AnalyticHelpers`, off the dependency path); `ψplus`, `ψminus` (`AbstractFeynmanKac` l.819–820) |
+| $\psi_+(u) = e^u-1$, $\psi_-(v) = 1-e^{-v}$ and iterates | A6:499, 503 | `ψplus`, `ψminus` (`AbstractFeynmanKac` l.819–820); iterates `psi_plus_iterate`, `psi_minus_iterate` (twins `psiPlus`, `psiMinus` deleted in the trim) |
 | $m_* = p+B+2$; record $\rho$ | 02:319 ff.; A6:40–47 | `mStar`, `RoundRecord`, `TerminalRecord` |
 | $\bar\kappa(T,N,L)$ | A6:118 | `StreamMachine.islandRun_draws_length`, `ListCatCore.StreamStep.cursor_bounds` (the draw-count bound (C4)) |
 | $B_S^r$ | A6:758–762 | `StreamMachine.measurable_draws_miss` (event "no $\pi_0$-draw equals $S$") |
@@ -147,39 +147,38 @@ Do not rename, renumber or remove any of these. "Cited by" = where the Lean side
 
 ## 2. Module list with line counts
 
-The 26 modules of `Lean/SmcBvs/Thm4/` on main: the 25 modules at tag `lean-thm4-original` (`d4274727`) plus the additive `NonVacuity` (merged later; `Statement.lean` and `Proof.lean` are byte-identical to the tag, and `git diff lean-thm4-original origin/main -- Lean/SmcBvs/Thm4/` is `NonVacuity.lean` only). "Raw" = `wc -l` (comments and blank lines included); "code" = lines with comments, doc comments and blank lines removed. Both from `python Lean/scripts/lean_length.py --ref origin/main --modules` (stdlib only, no build; main `95924c6ed`), restricted to `SmcBvs.Thm4.*`; the 25 tag rows are unchanged from the same command at `--ref lean-thm4-original`, and the raw total agrees with `git ls-tree -r origin/main -- Lean/SmcBvs/Thm4/` plus `git show … | wc -l`. The A6 column is the part of A6 (844-line numbering) that the module formalises, read from the module's own top docstring where it names one and converted from OLD numbering through `HANDOFF_STEPMAP.md` and §1.
+The 25 modules of `Lean/SmcBvs/Thm4/` after the post-freeze trim. History: tag `lean-thm4-original` (`d4274727`) = 25 modules including `AnalyticHelpers` (22,523 raw); plus the additive `NonVacuity` = 26 on main (22,831 raw, 19,127 code); the trim removes `AnalyticHelpers` and the duplicate Feynman–Kac layer = 25 (21,745 raw, 18,233 code). "Raw" = `wc -l` (comments and blank lines included); "code" = lines with comments, doc comments and blank lines removed. Both from `python Lean/scripts/lean_length.py --modules` on the trimmed tree (stdlib only, no build), restricted to `SmcBvs.Thm4.*`; whole library 187 modules, 93,032 raw, 75,791 code. Against the 26-module ledger of main, the rows of `Part123Bridge`, `Part5Bridge`, `StreamMachine`, `GlueKernel`, `GlueBackward` and `GlueRuns` changed and `AnalyticHelpers` is gone; the other 19 rows are unchanged. The A6 column is the part of A6 (844-line numbering) that the module formalises, read from the module's own top docstring where it names one and converted from OLD numbering through `HANDOFF_STEPMAP.md` and §1.
 
 | Module | Raw | Code | Content | Paper |
 |---|---:|---:|---|---|
 | `Statement` | 751 | 419 | all definitions of the statement (data, prior, sampler, outputs, Σ, specs, worst-case class); frozen at CP1 | 04:444–536, 02, 03:310; A6 17–25 (objects), 40–70 (rounds, records, Def. `A6:def-island`), 636–640 (Σ), 809–814 (the class) |
 | `Proof` | 331 | 262 | the nine `thm_smc_*` statements and their proofs, each by one `exact` of an assembly theorem (`MainFixed`, `MainRandom`, `WorstCase`) | 04:444–536 |
-| `AnalyticHelpers` | 614 | 531 | paper-form analytic lemmas: Hoeffding, Lemma 9(a)(b) convexity and ψ iterates, algebra of Parts 2–3, layer cake, Lemma 1(a)(b). Compiled and frozen but imported only by the root `SmcBvs.lean`, not on the path of the nine mains | A6 184–229, 428–434, 463–514, 534–602 |
 | `AbstractCltCore` | 1,242 | 1,071 | martingale-array vector CLT (`smc_vector_clt`, pooled limit), Σ, normal law, Lévy route `gaussian_limit` | A6 635–721 (Part 5(d), Steps 1–5, Pooled, `A6:lemG`, `A6:lemGauss`) |
 | `RandomCalibCore` | 256 | 230 | independent-calibration integrated conditional forms, condLaw kernel, Borel–Cantelli lemmas, guarded inequalities | A6 620–633 (Part 5(a)–(c)), 748–806 (random calibration, guarded delivery) |
 | `PosteriorOrderCore` | 369 | 297 | model order `≻`, posterior closed form, tempered start law, `M_n` | A6 133–159 (Lemma P); 02:133–149, 272–289 |
 | `WorstCaseCore` | 1,063 | 828 | two-state witness, genealogy, sharpness, `T = 1` bound; standalone (imports only Mathlib) | A6 807–844 (§A.7.14); 04:529–533 |
 | `WorstCase` | 1,334 | 1,137 | full proof `thm_smc_worst_case_proof` (six conjuncts) through the abstract FK engine | A6 807–844; 04:529–532 |
 | `Positive` | 336 | 251 | Lemma P and the order bridge to `Statement`; grid and `muT`/`Gbar` facts | A6 133–159, 345–360 |
-| `AbstractStreamCore` | 616 | 509 | adaptive categorical draws from one iid stream, stopping indices, fiberwise measurability (paper-form twin of `ListCatCore`). Compiled and frozen; imported by `Structure` and `StreamMachine`, no `StreamCore.` name is used there; `NonVacuity` also imports it and uses `StreamCore.uniform01` | A6 72–124, 178–229, 731–747 |
+| `AbstractStreamCore` | 616 | 509 | adaptive categorical draws from one iid stream, stopping indices, fiberwise measurability (paper-form twin of `ListCatCore`). Compiled and frozen; imported by `Structure` and `StreamMachine`, no `StreamCore.` name is used there; `NonVacuity` and `Thm5.NonVacuity` also import it and use `StreamCore.uniform01` | A6 72–124, 178–229, 731–747 |
 | `AbstractFeynmanKac` | 2,512 | 2,143 | abstract finite-state Feynman–Kac flow: Lemmas 5, 6, 8, 9, 10, Parts 1–3, island and pooled | A6 327–602 |
 | `ReversibilityCore` | 1,964 | 1,552 | Lemma 0, Lemma 3, Lemma 4 on an abstract `ModelSpec` | A6 27–48, 160–176, 272–325 |
 | `ListCatCore` | 760 | 660 | `List`-based `catIndex`/`catDraw`/`seqMap`/`drawOrder`; uniform order law; `StreamStep` monad | A6 72–121 ((M1)–(M3), (C1)–(C4)); 02:319 |
 | `Invariance` | 1,085 | 911 | bridge of Lemmas 0, 3, 4 to the `Statement` objects | A6 27–48, 272–326 |
-| `Part123Bridge` | 585 | 542 | Parts 1–3 and the Part 5(a) rate from an FK run | A6 398–602, 620–627 |
+| `Part123Bridge` | 485 | 456 | Parts 1–3 and the Part 5(a) rate from an FK run (on `Structure`'s concrete FK layer) | A6 398–602, 620–627 |
 | `RandomGuardBridge` | 969 | 906 | reductions from fixed calibration to guarded delivery and to both random-calibration theorems; Part 5(a)–(c) | A6 620–633, 724–806 |
-| `Part5Bridge` | 1,450 | 1,257 | Part 5(d): FK runs to the CLT core (island, pooled), `sigmaMat`, conditional-law clauses of random calibration | A6 635–689, 764–785 |
-| `StreamMachine` | 1,400 | 1,249 | measurability and compulsory scoring of the concrete cursor-threaded sampler (Lemma 12, Part 4) | A6 118 ((C4)), 603–619, 731–762 |
+| `Part5Bridge` | 1,347 | 1,165 | Part 5(d): FK runs to the CLT core (island, pooled), `sigmaMat`, conditional-law clauses of random calibration (on `Structure`'s concrete FK layer; keeps `State` and its `Nonempty` instance for Thm 5) | A6 635–689, 764–785 |
+| `StreamMachine` | 1,398 | 1,248 | measurability and compulsory scoring of the concrete cursor-threaded sampler (Lemma 12, Part 4) | A6 118 ((C4)), 603–619, 731–762 |
 | `GlueStreams` | 221 | 142 | Wave 4, GAP-8/9: transfer to the canonical stream space; stream-side bounds and draw-miss events | A6 726–762 (Spaces, Lemma 12, Parts 1–4, the event of Part 4) |
 | `Structure` | 2,899 | 2,633 | the particle flow of the calibrated island sampler: Lemma 2 (P1)–(P3) as a run of the abstract FK flow | A6 230–271 (and the populations of Def. `A6:def-island`) |
-| `GlueKernel` | 260 | 177 | Wave 4, GAP-5/6: kernel hypotheses from `Invariance`; alignment of the three FK layers by `rfl`; transport of runs | A6 274–326 (Lemmas 3, 4) |
-| `GlueBackward` | 913 | 774 | Wave 4, GAP-1 to GAP-4: the backward sampler at the level of stream traces (Lemma 0 with Lemma 1) | A6 27–39, 160–176, 184–228 |
-| `GlueRuns` | 152 | 96 | Wave 4, GAP-7: the concrete island runs (Lemma 2) handed to `Part123Bridge` and `Part5Bridge` | A6 236–271, 335 |
+| `GlueKernel` | 62 | 43 | Wave 4, GAP-5: `kernelStepHyp`, the kernel hypotheses `Structure.KernelStepHyp` from `Invariance` (the layer alignment of GAP-6 is gone: §6.2); still imports both bridges | A6 274–326 (Lemmas 3, 4) |
+| `GlueBackward` | 911 | 773 | Wave 4, GAP-1 to GAP-4: the backward sampler at the level of stream traces (Lemma 0 with Lemma 1) | A6 27–39, 160–176, 184–228 |
+| `GlueRuns` | 85 | 47 | Wave 4, GAP-7: `Structure.islandFlowRun` (Lemma 2) handed to `Part123Bridge` and `Part5Bridge` as it is | A6 236–271, 335 |
 | `MainFixed` | 194 | 157 | assembly of the fixed-calibration mains: Parts 1–5 and guarded delivery | the proof of Theorem 4 in A6 as a whole (Parts 1–5, guarded delivery) |
 | `MainRandom` | 247 | 206 | assembly of the two random-calibration mains on the canonical stream space | A6 726–785 (random calibration) |
 | `NonVacuity` | 308 | 187 | non-vacuity witnesses of the nine mains (`D3`, `ss1`, `lam`; seven `thm4_nv_*` theorems, each followed by an `example` applying the main); not on the path of the mains. Merged to main after the tag (additive) | 04:444–536 (hypotheses of the nine `thm_smc_*`); `Lean/CP1_thm4.md` §3 |
-| **Total (26 modules; 25 at the tag: 22,523 raw / 18,940 code)** | **22,831** | **19,127** | | |
+| **Total (25 modules; 26 before the trim: 22,831 raw / 19,127 code; 25 at the tag, with `AnalyticHelpers`: 22,523 / 18,940)** | **21,745** | **18,233** | | |
 
-Of the total, 22,831 − 751 − 331 − 308 = 21,441 raw lines are proof modules (`Statement`, `Proof` and `NonVacuity` excluded). `AnalyticHelpers` (614) and `AbstractStreamCore` (616) are not on the dependency path of the nine mains (nor is `NonVacuity`, which imports `AbstractStreamCore`): each compiles at the tag and is kept as the paper-form twin of declarations that the mains reach through other modules (`FK.lemHoeff`, `ListCatCore`; §3.1). `NormalBridge` is not in the tree (it compiled but was not integrated; `Part5Bridge` carries the Gaussian/CLT bridge). Outside `Thm4/` the tree depends on `Posterior/ClosedForm.lean` and `Probability/Gaussian.lean` (§6.1).
+Of the total, 21,745 − 751 − 331 − 308 = 20,355 raw lines are proof modules (`Statement`, `Proof` and `NonVacuity` excluded). `AbstractStreamCore` (616) is imported by `StreamMachine` and `Structure` but none of its declarations is used by the proof modules (only by `NonVacuity` and `Thm5.NonVacuity`, which use `StreamCore.uniform01`): it compiles at the tag and is kept as the paper-form twin of `ListCatCore` (§3.1). The other paper-form twin, `AnalyticHelpers` (614 lines, 30 declarations), was deleted in the trim: no module imported it but the root `SmcBvs.lean`. `NormalBridge` is not in the tree (it compiled but was not integrated; `Part5Bridge` carries the Gaussian/CLT bridge). Outside `Thm4/` the tree depends on `Posterior/ClosedForm.lean` and `Probability/Gaussian.lean` (§6.1).
 
 ---
 
@@ -197,7 +196,7 @@ Of the total, 22,831 − 751 − 331 − 308 = 21,441 raw lines are proof module
 | Conventions (A6:125–132) incl. l.122–123 "deterministic function" | — | not needed (see PD-T4-2, fixed in A6) |
 | §`A6:pos`, Lemma `A6:lemP` | `PosteriorOrderCore`, `Positive` | `pi0_pos_of_mem_Omega`, `piPost_div_pi0_eq`, `one_le_Mn`, `Zev_eq_mS_empty_mul_Z0bar_mul_pi0_exp_d` |
 | §`A6:pf-lem0` | `ReversibilityCore`, `Invariance`, `GlueBackward` | `FTable_eq`, `D0_div_WK`, `reach_size`, `reach_j`, `outcomeProb_eq_of_valid`, `eq_canon_of_valid`, `lem0_samplerLaw`; `GlueBackward.subsets_mean`, `blockSizes_mean` |
-| §`A6:fresh`, Lemma `A6:lem1` (a)(b)(c) | `ListCatCore`, `RandomCalibCore` (twins `AnalyticHelpers`, `AbstractStreamCore`) | `ListCatCore.fresh_at_stop`, `catDraw_at_stop`, `fresh_coord`, `stopping_split`, `fresh_tail_at_stop`, `StreamStep.bind`; `RandomCalibCore.map_pair_restrict`, `measure_section`; twins `fresh_variates`, `freezing`, `StreamCore.fresh_block_law`, `freezing`, `prefix_product`, `joint_product` |
+| §`A6:fresh`, Lemma `A6:lem1` (a)(b)(c) | `ListCatCore`, `RandomCalibCore` (twin `AbstractStreamCore`) | `ListCatCore.fresh_at_stop`, `catDraw_at_stop`, `fresh_coord`, `stopping_split`, `fresh_tail_at_stop`, `StreamStep.bind`; `RandomCalibCore.map_pair_restrict`, `measure_section`; twins `StreamCore.fresh_block_law`, `freezing`, `prefix_product`, `joint_product` |
 | §`A6:struct`, Lemma `A6:lem2` (P1)(P2)(P3) | `Structure`, `GlueRuns`, `StreamMachine` | `start_population_law`, `interior_kernel_law`, `terminal_kernel_law`, `terminal_proposal_law`, `islandFlowRun`, `islandFlowRun_evidence`, `islandFlowRun_estimate`; `GlueRuns.concreteRunHyp`, `runs5`; (P3): `StreamMachine.rule_backward`, `rule_island`, `island_draws_miss_le` (the miss-event bound only) |
 | §`A6:inv`, Lemma `A6:lem3` | `ReversibilityCore`, `Invariance`, `GlueKernel` | `gibbsKer_rev`, `uswapKer_rev`, `nswapKer_rev`, `indepKer_rev`, `roundKer_invariant`, `Kphi_invariant`; `sum_stepProb_indep`, `Kker_qPhi_invariant`, `KTker_sum_eq_one`; `GlueKernel.kernelStepHyp` |
 | Lemma `A6:lem4` | `ReversibilityCore`, `Invariance`, `GlueKernel` | `lem4a`, `lem4b`, `lem4c`; `piBar_hRec_eq_pipPost`, `piBar_fVec_zero`, `piBar_fVec_succ`, `abs_fVec_le_one` |
@@ -205,12 +204,12 @@ Of the total, 22,831 − 751 − 331 − 308 = 21,441 raw lines are proof module
 | Backward functions, Lemma `A6:lem6` | `AbstractFeynmanKac` | `lem6_telescope`, `lem6_forecast`, `Run.lem6_condMean`, `lem6_condVar`, `lem6_orthogonal`, `lem6` |
 | §`A6:part1` | `AbstractFeynmanKac`, `Part123Bridge` | `Dynamics.part1`, `pooled_part1`; `part1_of_fk_run` |
 | §`A6:part2`: Variance | `AbstractFeynmanKac` | `second_rec`, `second_bound`, `V_le`, `part2_variance`, `variance_rec`, `pooled_variance_indep` |
-| Lemma `A6:lemHoeff` (a citation of Hoeffding 1963, eq. (4.16), in A6), Lemma `A6:lem8` | `AbstractFeynmanKac` (twin `AnalyticHelpers`) | `lemHoeff` (l.347, Mathlib `hasSubgaussianMGF_of_mem_Icc`), `Run.lem8`, `lem8_tails`; twin `hoeffding_mgf_le` |
+| Lemma `A6:lemHoeff` (a citation of Hoeffding 1963, eq. (4.16), in A6), Lemma `A6:lem8` | `AbstractFeynmanKac` | `lemHoeff` (l.347, Mathlib `hasSubgaussianMGF_of_mem_Icc`), `Run.lem8`, `lem8_tails` |
 | First tail of Part 2 | `AbstractFeynmanKac` | `evidence_hoeff`, `gaussian_tail` |
-| Lemma `A6:lem9` (a)(b)(c) (R1: (b) for every horizon, (c) is (b) at `t = T-1`) | `AbstractFeynmanKac` (twin `AnalyticHelpers`) | `triangle_exp`, `psi_plus_iterate`, `psi_minus_iterate`, `lem9`, `evidence_exp_plus`, `evidence_exp_minus`; twins `exp_convex_triangle_le`, `psiPlus_iter_le`, `psiMinus_iter_ge` |
-| Second and third tails of Part 2; any-dependence tail | `AbstractFeynmanKac`, `AnalyticHelpers` | `upper_evidence_tail`, `lower_evidence_tail`, `part2`, `support_lower_tail`, `pooled_tails`; `upper_tail_opt_identity`, `lower_tail_opt_identity` |
+| Lemma `A6:lem9` (a)(b)(c) (R1: (b) for every horizon, (c) is (b) at `t = T-1`) | `AbstractFeynmanKac` | `triangle_exp`, `psi_plus_iterate`, `psi_minus_iterate`, `lem9`, `evidence_exp_plus`, `evidence_exp_minus` |
+| Second and third tails of Part 2; any-dependence tail | `AbstractFeynmanKac` | `upper_evidence_tail`, `lower_evidence_tail`, `part2`, `support_lower_tail`, `pooled_tails` (the choice of the Chernoff parameter, formerly the separate `upper_tail_opt_identity`/`lower_tail_opt_identity`, is inside `upper_evidence_tail` and `lower_evidence_tail`) |
 | §`A6:part3`, Lemma `A6:lem10` (H)(B) | `AbstractFeynmanKac` | `lem10_H_upper`, `lem10_B_upper`, `lem10`, `inclusion_exponent` |
-| Proof of Part 3: $\mathcal A_N$, `A6:e-tail` (R2), simultaneous, MPM, MSE, bias | `AbstractFeynmanKac`, `AnalyticHelpers`, `Part123Bridge` | `epsilonStar`, `part3`, `Dynamics.failure`, `simultaneous`, `simultaneous_bounds`, `median_decision`, `mse`, `layer_cake_sq`, `bias`, `bias_rate`, `pooled_mse`, `pooled_bias_bound`; `part3_of_fk_run`, `good_errors` |
+| Proof of Part 3: $\mathcal A_N$, `A6:e-tail` (R2), simultaneous, MPM, MSE, bias | `AbstractFeynmanKac`, `Part123Bridge` | `epsilonStar`, `part3`, `Dynamics.failure`, `simultaneous`, `simultaneous_bounds`, `median_decision`, `mse`, `layer_cake_sq`, `bias`, `bias_rate`, `pooled_mse`, `pooled_bias_bound`; `part3_of_fk_run`, `good_errors` |
 | §`A6:part4` | `StreamMachine`, `Positive` | `island_draws_miss_le`, `thm_smc_part4_of_backward`; `hpmPost_eq_of_mem_scored` |
 | §`A6:part5` (a)(b)(c) | `RandomCalibCore`, `Part123Bridge`, `RandomGuardBridge` | `ae_tendsto_zero_of_exp_tail`, `ae_eventually_not_of_geom_tail`, `mpm_eventually_eq_of_tendsto`; `part5a_rates_of_fk_run`; `part5_abc_of_fixedN` |
 | (d) Σ (`A6:e-Sigma`) | `Statement`, `AbstractCltCore`, `Part5Bridge` | `sigmaMat`; `AbstractCLT.sigma`, `sigma_posSemidef`; `sigmaMat_eq_abstract_sigma`, `fk_sigma_eq_sigmaMat`, `sigmaMat_posSemidef` |
@@ -232,7 +231,7 @@ Of the total, 22,831 − 751 − 331 − 308 = 21,441 raw lines are proof module
 | Glue (Wave 4): `Statement` objects → abstract cores | `GlueBackward`, `GlueKernel`, `GlueRuns`, `GlueStreams` | `drawBackwardHyp`, `backwardLawHyp`; `kernelStepHyp`; `concreteRunHyp`, `runs5`; `measurable_Vtil_fixed` |
 | Assembly: the nine bodies of `Proof.lean` | `MainFixed`, `MainRandom`, `WorstCase` | `Wave4.part1_main` … `part5_main`, `guarded_main`, `random_fixedN_main`, `random_asymp_main`; `WorstCase.thm_smc_worst_case_proof` (§3.2) |
 
-The twin declarations (`AnalyticHelpers`, `AbstractStreamCore`) are proved and frozen but are not on the path of the nine mains (§2). Three places where the frozen Lean takes a different but equivalent route from the paper, none of them a statement change, are recorded in `Theory_work/Dept/p1b/thm4/LEAN_CORRESPONDENCE_B.md` §2.2: Lemma `A6:lem4`(b) (Gibbs row identity instead of the pairing $\{S^+,S^-\}$), Part 5(d) Step 5 (the normalisation by `1/z_T → 1/c` goes through Slutsky and `inv_inMeasure`; the paper's estimates `vector_second_moment` and `phase_perturbation` are proved but unused), and (P3) (only the miss-event bound is declared).
+The twin declarations of `AbstractStreamCore` are proved and frozen but no proof module uses them (§2). `AnalyticHelpers`, the paper-form twin of the analytic lemmas, was deleted in the trim; the versions the mains use are `lemHoeff`, `triangle_exp`, `psi_plus_iterate`, `psi_minus_iterate`, `upper_evidence_tail`, `lower_evidence_tail`, `layer_cake_sq` and `bias_rate` in `AbstractFeynmanKac`, and `fresh_at_stop` in `ListCatCore`. Lemma 1(a) (`fresh_variates` in the deleted file) is now cited as `ListCatCore.fresh_at_stop` and `StreamCore.fresh_block_law`; Lemma 1(b) (`freezing`) as `StreamCore.freezing`. Three places where the frozen Lean takes a different but equivalent route from the paper, none of them a statement change, are recorded in `Theory_work/Dept/p1b/thm4/LEAN_CORRESPONDENCE_B.md` §2.2: Lemma `A6:lem4`(b) (Gibbs row identity instead of the pairing $\{S^+,S^-\}$), Part 5(d) Step 5 (the normalisation by `1/z_T → 1/c` goes through Slutsky and `inv_inMeasure`; the paper's estimates `vector_second_moment` and `phase_perturbation` are proved but unused), and (P3) (only the miss-event bound is declared).
 
 ### 3.2 Lean main theorem → statement clauses (`04`)
 
@@ -253,24 +252,24 @@ The twin declarations (`AnalyticHelpers`, `AbstractStreamCore`) are proved and f
 
 ## 4. Heavy steps (Lean lines per paper step)
 
-Lean lines are raw lines: whole-module sizes from §2, or declaration line ranges inside a file (≈; comments and blank lines included). Paper lines are the line span in `A6` at **844 lines** (the numbering of this refresh); the ratio is Lean lines / paper lines, rounded. `AnalyticHelpers` and `AbstractStreamCore` are counted where they stand for the paper step but are off the dependency path of the mains (§2).
+Lean lines are raw lines: whole-module sizes from §2, or declaration line ranges inside a file (≈; comments and blank lines included). Paper lines are the line span in `A6` at **844 lines** (the numbering of this refresh); the ratio is Lean lines / paper lines, rounded. `AbstractStreamCore` is counted where it stands for the paper step but none of its declarations is used by the proof modules (§2); the line counts of this table are those of the trimmed tree.
 
 | # | Paper step (A6 lines) | Lean lines (where) | Paper lines | Lean/paper |
 |---:|---|---|---:|---:|
-| 1 | Parts 1–3 incl. Lemmas 5, 6, 8, 9, 10 (327–602) | ≈3,500 (`AbstractFeynmanKac` 2,512; `AnalyticHelpers` l.1–403; `Part123Bridge` 585) | 276 | 13 |
-| 2 | Stream machine: (M1)–(M3), (C1)–(C4), Lemma 1, Lemma 12 (72–124, 178–229, 731–747) | ≈2,900 (`AbstractStreamCore` 616; `ListCatCore` 760; `AnalyticHelpers` l.404–614; `StreamMachine` l.1–1315) | 122 | 24 |
-| 3 | Part 5(d) Steps 1–5 and Pooled (635–689; Lemma `A6:lemGauss` 712–721 replaced by the Lévy route) | ≈2,690 (`AbstractCltCore` 1,242; `Part5Bridge` 1,450) | 55 | 49 |
+| 1 | Parts 1–3 incl. Lemmas 5, 6, 8, 9, 10 (327–602) | ≈3,000 (`AbstractFeynmanKac` 2,512; `Part123Bridge` 485) | 276 | 11 |
+| 2 | Stream machine: (M1)–(M3), (C1)–(C4), Lemma 1, Lemma 12 (72–124, 178–229, 731–747) | ≈2,690 (`AbstractStreamCore` 616; `ListCatCore` 760; `StreamMachine` l.1–1313) | 122 | 22 |
+| 3 | Part 5(d) Steps 1–5 and Pooled (635–689; Lemma `A6:lemGauss` 712–721 replaced by the Lévy route) | ≈2,590 (`AbstractCltCore` 1,242; `Part5Bridge` 1,347) | 55 | 47 |
 | 4 | Lemma 2 (P1)–(P3) (230–271) | 2,899 (`Structure`) | 42 | 69 |
 | 5 | Worst case (807–844) | 2,397 (`WorstCaseCore` 1,063; `WorstCase` 1,334) | 38 | 63 |
 | 6 | Lemma 3 reversibility (274–301) | ≈1,610 (`ReversibilityCore` l.781–1705; `Invariance` l.259–940) | 28 | 57 |
-| 7 | Lemma 0 backward sampler (27–39, 160–177) | ≈1,910 (`ReversibilityCore` l.38–780; `Invariance` l.1–258; `GlueBackward` 913) | 31 | 62 |
+| 7 | Lemma 0 backward sampler (27–39, 160–177) | ≈1,910 (`ReversibilityCore` l.38–780; `Invariance` l.1–258; `GlueBackward` 911) | 31 | 62 |
 | 8 | Random calibration, Parts 1–5 (748–785) | ≈1,310 (`RandomCalibCore` l.1–128; `RandomGuardBridge` l.258–969; `GlueStreams` 221; `MainRandom` 247) | 38 | 34 |
 | 9 | Lemma P + order ≻ (133–159; 02:143) | 705 (`PosteriorOrderCore` 369; `Positive` 336) | 27 | 26 |
 | 10 | Lemma 4 (302–326) | ≈400 (`ReversibilityCore` l.1706–1964; `Invariance` l.941–1085) | 25 | 16 |
-| 11 | Part 5(a)–(c) (620–633) | ≈245 (`RandomCalibCore` l.129–232; `RandomGuardBridge` l.198–257; `Part123Bridge` l.504–585) | 14 | 18 |
+| 11 | Part 5(a)–(c) (620–633) | ≈245 (`RandomCalibCore` l.129–232; `RandomGuardBridge` l.198–257; `Part123Bridge` l.404–485) | 14 | 18 |
 | 12 | Guarded delivery (786–806) | ≈190 (`RandomCalibCore` l.233–256; `RandomGuardBridge` l.34–197) | 21 | 9 |
-| 13 | Part 4 (603–619) | ≈85 (`StreamMachine` l.1316–1400) + `Positive.hpmPost_eq_of_mem_scored` | 17 | ≈5 |
-| 14 | Wave-4 glue and assembly: kernel hypotheses, concrete runs, `Proof.lean` bodies | ≈610 (`GlueKernel` 260; `GlueRuns` 152; `MainFixed` 194) | — | — |
+| 13 | Part 4 (603–619) | ≈85 (`StreamMachine` l.1314–1398) + `Positive.hpmPost_eq_of_mem_scored` | 17 | ≈5 |
+| 14 | Wave-4 glue and assembly: kernel hypotheses, concrete runs, `Proof.lean` bodies | ≈340 (`GlueKernel` 62; `GlueRuns` 85; `MainFixed` 194) | — | — |
 
 Not counted: `Statement` (751) and `Proof` (331), which encode `04:444–536` and the setting of `02`/`03`.
 
@@ -295,7 +294,7 @@ Not counted: `Statement` (751) and `Proof` (331), which encode `04:444–536` an
   could state Steps 1–5 as one abstract lemma (as Lean does), which would shorten the paper too.*
 - **Lemma 0 (62×, with the stream-trace glue `GlueBackward`).** `FTable` recursion identities, reachable residuals, and the bijection between outcome sequences and
   models (`canon`, `eq_canon_of_valid`). *Combinatorial bookkeeping; no paper change helps.*
-- **Stream machine (24×).** Mathlib has no lemma for "adaptive reading of an iid sequence", and joint measurability on
+- **Stream machine (22×).** Mathlib has no lemma for "adaptive reading of an iid sequence", and joint measurability on
   $\mathfrak C \times$ streams needs a countable disjoint union over $(T, N, L)$. *Missing Mathlib fact + measurability;
   no paper change helps.*
 
@@ -350,7 +349,7 @@ Not counted: `Statement` (751) and `Proof` (331), which encode `04:444–536` an
 Only two Thm4 files import non-Thm4 `SmcBvs` modules directly: `Statement` (`SmcBvs.Posterior.ClosedForm`,
 `SmcBvs.Probability.Gaussian`) and `PosteriorOrderCore` (`SmcBvs.Posterior.ClosedForm`). All other Thm4 files import
 Mathlib and/or Thm4 modules only, and reach the names below through `Statement`. "Users" lists files that use the name
-(word match, checked by `grep` over the 25 modules at the tag; `NonVacuity`, merged later, is not covered by this grep; the eight Mathlib-only cores, which define their own homonyms such as `RevCore.ModelSpec.Omega` and `RevCore.ModelSpec.WK`, are excluded).
+(word match, checked by `grep` over the 25 modules at the tag, not recomputed after the trim; `NonVacuity`, merged later, is not covered by this grep; the eight Mathlib-only cores, which define their own homonyms such as `RevCore.ModelSpec.Omega` and `RevCore.ModelSpec.WK`, are excluded).
 
 | Module (`Lean/SmcBvs/…`) | Declaration (line) | Thm4 users |
 |---|---|---|
@@ -385,10 +384,11 @@ Mathlib and/or Thm4 modules only, and reach the names below through `Statement`.
 | `WorstCase` ← `WorstCaseCore` | `pi0`, `gPot`, `fPot`, `empMean`, `dW`, `wt`, `pathProb`, `pathEvid`, `histProb`, `grid` (+ `grid_zero`/`_last`/`_incr`/`_lt_one`), `VarW`, `EW2`, `probWle`, `W_eps`, `iSup_ratio`, `consequence_epsB` |
 | `StreamMachine` ← `ListCatCore` | `Machine`, `Stream`, `StreamStep` (+ `.pure`), `catDraw`, `catIndex`, `seqMap`, `drawOrder`, `History`, `measurable_catIndex`, `measurable_catDraw_fixedLabels`, `measurable_seqMap_discrete`, `measurable_foldl`, `fresh_coord`, `drawOrder_perm_cursor`, `catDraw_cursor`, `catDraw_index`, `catIndex_lt` |
 | `StreamMachine` ← `Positive` | `pi0_nonneg`, `pi0_sum_eq_one`, `piPost_le_Mn_mul_pi0`, `one_le_calT`, `one_le_calN`, `one_le_Mn`, `mS_pos_of_valid`, `hpmPost_mem_Omega`, `hpmPost_eq_of_mem_scored`, `gammaPhi_pos_of_mem_Omega`, `Zev_pos`, `Z0bar_pos` |
-| `StreamMachine`, `Structure` ← `AbstractStreamCore` | imported only; no qualified `StreamCore.` name is used (checked by `grep` at the tag) |
+| `StreamMachine`, `Structure` ← `AbstractStreamCore` | imported only; no qualified `StreamCore.` name is used (checked by `grep` at the tag and again after the trim) |
 | `Structure` ← `ListCatCore` | `bind`, `catStep`, `drawOrder`, `drawOrder_uniform`, `drawOrder_perm_cursor`, `measurable_catIndex`, `fresh_tail_at_stop`, `fresh_coord`, `catIndex_lt`, `catDraw_mem`, `catDraw_index`, `catDraw_cursor`, `History.coord` |
 | `Structure` ← `AbstractFeynmanKac` | `open SmcBvs.Thm4.AbstractFK`: `Model`, `Grid`, `Dynamics`, `Flow.Run` (unqualified) |
 | `Structure` ← `Positive` | `one_le_calN`, `one_le_calT`, `one_le_glT`, `gridAt_zero`, `gridAt_last`, `pi0_*`, `gammaPhi_pos_of_mem_Omega`, `Z0bar_pos`, `Mn_eq_exp_dMax_div`, `qPhi_one_eq_piPost`, `Zev_eq_mS_empty_mul_Z0bar_mul_pi0_exp_d`, `mS_pos_of_valid` |
+| `Part123Bridge`, `Part5Bridge` ← `Structure` | the concrete FK layer: `Structure.State`, `Record`, `KernelStepHyp`, `concreteModel`, `concreteGrid`, `concreteDynamics`, `concrete_b`, `concrete_M`, `concrete_q`, `concrete_temp`, `concrete_terminal_mass`, `concrete_target` (each bridge opens the names it uses; `Part123Bridge` does not use `concreteGrid`) |
 | `Part123Bridge` ← `AbstractFeynmanKac`, `Positive` | `open AbstractFK` (Model/Grid/Dynamics/Flow.Run and Parts 1–3 lemmas); `one_le_calN`, `qPhi_one_eq_piPost`, `pi0_*`, `one_le_glT`, `one_le_Mn`, `Zev_pos`, `Z0bar_pos`, `Mn_eq_exp_dMax_div` |
 | `Part5Bridge` ← `AbstractFeynmanKac` | `AbstractFK.Model`, `Grid`, `Dynamics`, `Flow`, `Flow.Run`, `Flow.history`, `Law` (+ `mean_map`, `mean_const`, `nonneg`), `terminalTest`, `empirical`, `Dynamics.lawAt`, `back_step`, `sumU_eq_sum` |
 | `Part5Bridge` ← `AbstractCltCore` | `AbstractCLT.smc_vector_clt`, `sigma`, `sigma_apply`, `sigma_posSemidef`, `normalLaw`, `centered`, `terminalTest`, `particleVector`, `rescalePips`, `Vector`, `CondIID`, `Horizon` |
@@ -396,10 +396,10 @@ Mathlib and/or Thm4 modules only, and reach the names below through `Statement`.
 | `RandomGuardBridge` ← `RandomCalibCore` | `open RandomCalibCore`: `condProbLE_of_indep`, `condMeanLE_of_indep`, `condMeanEq_of_indep`, `condAbsMeanLE_of_indep`, `measurable_condLaw`, `disintegrate_condLaw`, Borel–Cantelli lemmas, `guarded_*` |
 | `RandomGuardBridge` ← `PosteriorOrderCore` | `pi0_sum_eq_one`, `pi0_nonneg`, `pi0_pos_of_mem_Omega`, `one_le_Mn`, `gammaPhi_pos_of_mem_Omega`, `Zev_pos`, `existsUnique_isSuccMax`, `succMax_eq_of_mem_subset` |
 | `GlueBackward` ← `Structure`, `StreamMachine`, `Invariance` | `Structure.traceMean`, `traceMean_bind`, `traceMean_pure`, `traceMean_map`, `answerMass`, `categoricalStep`, `categorical_mean`; `Invariance.toModelSpec`, `FTable_pos_iff`; `Positive.mS_pos_of_valid` |
-| `GlueKernel` ← `Structure`, `Part123Bridge`, `Part5Bridge`, `Invariance`, `AbstractFeynmanKac` | `Structure.concreteDynamics`, `KernelStepHyp`, `Record`, `State`; `Part123Bridge.concreteDynamics`, `KernelInvHyp`; `Part5Bridge.concreteDynamics`, `KernelInvHyp`; `Invariance.toModelSpec`, `toRevLabel`; `AbstractFK.Flow.Population`, `terminalTest` |
-| `GlueRuns` ← `Structure`, `StreamMachine`, `Part123Bridge`, `Part5Bridge`, `GlueBackward`, `GlueKernel` | `Structure.islandFlowRun`, `islandFlowRun_evidence`, `islandFlowRun_estimate`, `concrete_M`; `Part123Bridge.ConcreteRunHyp`; `Part5Bridge.part5d_of_runs`; `StreamMachine.measurable_evidence_section`, `ae_streamInUnit` |
+| `GlueKernel` ← `Structure`, `Invariance`, `ReversibilityCore` | `Structure.KernelStepHyp`; `Invariance.toModelSpec`, `toRevLabel`, `stepProb_nonneg`, `stepProb_eq_stepKer`, `sum_stepProb_indep`, `Rker_sum_eq_one`, `Kker_qPhi_invariant`, `KTker_sum_eq_one`, `piBar_hRec_eq_pipPost`, `hRec_mem_Icc`; `RevCore.StepLabel`, `stepKer_rev`. It also imports `AbstractFeynmanKac`, `Part123Bridge` and `Part5Bridge` without using a name from them (kept so that Thm 5, which imports `GlueKernel`, keeps its import closure and instance order) |
+| `GlueRuns` ← `Structure`, `StreamMachine`, `Part123Bridge`, `Part5Bridge`, `GlueBackward`, `GlueKernel` | `Structure.islandFlowRun`, `islandFlowRun_evidence`, `islandFlowRun_estimate`, `concreteDynamics`; `Part123Bridge.ConcreteRunHyp`; `Part5Bridge.State`; `GlueKernel.kernelStepHyp`; `GlueBackward.drawBackwardHyp`; `StreamMachine.measurable_evidence_section`, `ae_streamInUnit` (the run is handed over as `Structure.islandFlowRun`, no transport) |
 | `GlueStreams` ← `StreamMachine`, `RandomGuardBridge`, `Part5Bridge` | `StreamMachine.island_draws_miss_le`, `measurable_draws_miss`, `measurable_draws_miss_grid`, `measurable_Vtil_grid`, `pipHatR_mem_Icc_of_streamInUnit`; `RandomGuardBridge.random_calib_fixedN_of_fixed`, `random_calib_asymp_of_fixed`; `Part5Bridge.random_calib_part5d_clt`, `measurable_streams` |
 | `MainFixed` ← `GlueRuns`, `RandomGuardBridge`, `Part123Bridge`, `Part5Bridge`, `StreamMachine` | `Part123Bridge.part1_of_fk_run`, `part2_of_fk_run`, `part3_of_fk_run`, `part5a_rates_of_fk_run`, `ConcreteRunHyp`; `StreamMachine.thm_smc_part4_of_backward`; `RandomGuardBridge.part5_abc_of_fixedN`, `guarded_of_parts124`; `Part5Bridge.part5d_of_runs` |
 | `MainRandom` ← `MainFixed`, `GlueStreams`, `StreamMachine`, `RandomGuardBridge`, `Part5Bridge`, `Part123Bridge` | `StreamMachine.island_draws_miss_le`, `measurable_pipHatR_grid`; `RandomGuardBridge.random_calib_fixedN_of_fixed`, `random_calib_asymp_of_fixed`; `Part5Bridge.random_calib_part5d_clt`, `measurable_streams`; `Part123Bridge.part5a_rates_of_fk_run` |
 
-**Overlaps resolved in the frozen tree (Lean-internal, no paper action).** `Structure`, `Part123Bridge` and `Part5Bridge` each define their own `State`, `concreteModel`, `concreteGrid`, `concreteDynamics` and kernel hypothesis structure (`KernelStepHyp` / `KernelInvHyp`). `GlueKernel` (GAP-6) shows that the three flows are token-for-token the same, so they agree by `rfl` (`flow123_eq`, `flow5_eq`), and transports the runs along that equality (`run123_of_str`, `run5_of_str`). `AbstractCLT.normalLaw` duplicates `SmcBvs.normalLaw`; `Part5Bridge.normalLaw_eq_abstract_normalLaw` proves them equal. `Positive` re-exports `PosteriorOrderCore`. These are merge candidates for a later cleanup, not paper dependencies.
+**Overlaps resolved in the trimmed tree (Lean-internal, no paper action).** The concrete Feynman–Kac layer (`State`, `concreteModel`, `concrete_b`/`concrete_M`/`concrete_q`, `concreteGrid`, `concrete_temp`, `Record`, `law_ext`, `concreteDynamics`, `concrete_terminal_mass`, `concrete_target`, and the kernel hypothesis structure `KernelStepHyp`) is defined once, in `Structure`. In the frozen tree `Structure`, `Part123Bridge` and `Part5Bridge` each had their own copy, with the structures `KernelStepHyp` (`Structure`) and `KernelInvHyp` (the two bridges); `GlueKernel` (GAP-6) aligned the three flows by `rfl` (`flow123_eq`, `flow5_eq`, `W123_eq`, `W5_eq`) and transported the runs (`run123_of_str`, `run5_of_str`, `run5_of_island`; `GlueRuns` had `dynW_eq_of_flow_eq`, `run123`, `run123_particles`, `runs5_particles`). Those declarations and both `KernelInvHyp` structures are deleted; `Part123Bridge` and `Part5Bridge` take `Structure.KernelStepHyp`, `GlueKernel` keeps only `kernelStepHyp`, and `GlueRuns` hands `Structure.islandFlowRun` over directly. `Part5Bridge.State` (an `abbrev`, reducibly equal to `Structure.State`) and its `Nonempty` instance stay on purpose: Thm 5 imports `GlueKernel` (hence both bridges) and picks the instance up by instance resolution. `AbstractCLT.normalLaw` duplicates `SmcBvs.normalLaw`; `Part5Bridge.normalLaw_eq_abstract_normalLaw` proves them equal. `Positive` re-exports `PosteriorOrderCore`. These are merge candidates for a later cleanup, not paper dependencies.

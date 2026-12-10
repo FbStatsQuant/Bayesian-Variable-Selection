@@ -7,11 +7,11 @@
 #SBATCH --mem=64G
 #SBATCH --time=04:00:00
 #SBATCH --output=/scratch/fb31/smc_lean/logs/trim-%j.slurm.out
-# SMC Lean P1B-THM12 (Thm 1/2 pod): WARM iteration job (development only; the gate uses the cold short_stage_job.sh).
+# SMC Lean TRIM pass: WARM iteration job (development only; the gate uses the cold trim_stage_job.sh).
 # Adapted from Cor 3's cor3_iter_job.sh. Copy of record: Lean/scripts/nots/trim_iter_job.sh.
 # Stages one clone + toolchain + packages to node-local /tmp, builds the warm targets once, then serves compile requests from
 # the queue $SMC_LEAN/trim_iter/req so that a fix round costs an incremental build (minutes) instead of a cold job.
-# Only the P1B-THM12 lead writes requests (one ssh at a time). Read-only use of the shared toolchain/packages; aborts if
+# Only the trim lead and its workers (trim_iter_request.sh) write requests (one ssh at a time). Read-only use of the shared toolchain/packages; aborts if
 # Mathlib would rebuild. The staging dir is deleted on exit.
 #
 # Submit (login node):

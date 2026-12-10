@@ -29,8 +29,6 @@ Everything is universe polymorphic in the universe `w` of the probability space 
 
 noncomputable section
 
-set_option maxHeartbeats 1000000
-
 open scoped BigOperators ENNReal
 
 namespace SmcBvs.Thm4.Wave4

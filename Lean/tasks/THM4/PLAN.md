@@ -1,5 +1,7 @@
 # Theorem 4 (`thm:smc`) Lean 4 Architecture & Mathlib Audit (`Lean/SmcBvs/Thm4/`)
 
+> **Note (2026-12-09 post-freeze trim).** `AnalyticHelpers` (named below) is deleted (no module imported it); the versions of its lemmas used by the mains are in `AbstractFeynmanKac` and `ListCatCore`. See `Lean/tasks/TRIM/STATUS.md`.
+
 Branch: `lean/thm4` (base `9ed6ca0c`).
 
 ## 1. Existing `SmcBvs` Reuse Map

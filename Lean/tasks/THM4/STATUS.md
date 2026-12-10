@@ -1,5 +1,7 @@
 # Theorem 4 (`thm:smc`) Lean Project — Status
 
+> **Note (2026-12-09 post-freeze trim).** `AnalyticHelpers` (named below) is deleted; the concrete FK layer exists once (`Structure`), so `dynW_eq_of_flow_eq` named below no longer exists; the file-wide `maxHeartbeats` options named below are removed. Module sizes below are those at integration time, not current (current: `THEORY_HANDOFF.md` §2). See `Lean/tasks/TRIM/STATUS.md`.
+
 Branch: `lean/thm4` (seeded at `9ed6ca0c`, merged `origin/main @ 1e29223c9` at `1a884ec6b`)
 Last updated: 2026-12-09 18:25 CT (lead now Fable 5.2 on Claude Personal)
 

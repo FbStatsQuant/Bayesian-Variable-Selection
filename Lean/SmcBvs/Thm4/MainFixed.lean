@@ -140,7 +140,7 @@ theorem part5_main {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSe
     ((∀ k, iIndepFun (fun r ω => U k ω r) P) → ∀ F : EuclideanSpace ℝ (Fin (p + 1)) →ᵇ ℝ,
       Tendsto (fun k => ∫ ω, F (VtilPool D ss (calOf g k) (U k ω)) ∂P) atTop
         (𝓝 (∫ y, F y ∂(normalLaw (p + 1) ((1 / (R : ℝ)) • sigmaMat D ss g))))) := by
-  have H : ∀ k, Part123Bridge.ConcreteRunHyp D hD ss (calOf g k) P (U k) (kernelInv123 D hD ss g) :=
+  have H : ∀ k, Part123Bridge.ConcreteRunHyp D hD ss (calOf g k) P (U k) (kernelStepHyp D hD ss g) :=
     fun k => concreteRunHyp D hD ss (calOf g k) P hP (U k) (hU k)
   have rates := Part123Bridge.part5a_rates_of_fk_run D hD ss g hR P hP U hU H
   have hhpm : ∀ k, P {ω | HPMhat k ω ≠ hpmPost D} ≤
@@ -148,7 +148,7 @@ theorem part5_main {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSe
     (part4_main D hD ss (calOf g k) hR P hP (U k) (hU k) (Sc k) (HPMhat k) (hS5 k)).2.2.2.1
   have abc := RandomGuardBridge.part5_abc_of_fixedN D hD ss g hR P hP U HPMhat
     (fun x hx k => (rates x hx k).1) hhpm
-  have d := Part5Bridge.part5d_of_runs D hD ss g (kernelInv5 D hD ss g) hR P hP U hU
+  have d := Part5Bridge.part5d_of_runs D hD ss g (kernelStepHyp D hD ss g) hR P hP U hU
     (runs5 D hD ss g P hP U hU) (runs5_W D hD ss g P hP U hU) (runs5_E D hD ss g P hP U hU)
     (fun k r => StreamMachine.measurable_Vtil_section D ss (calOf g k) r)
   exact ⟨abc.1, rates, abc.2.1, abc.2.2, d.1, d.2.1, d.2.2⟩

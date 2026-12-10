@@ -8,10 +8,12 @@ statement text on BASE (main) against HEAD, and then looks for uses in the
 consumer directories.
 
   python Lean/scripts/statement_diff_scan.py BASE_REF HEAD_REF \
-      [--consumer REF:DIR ...] [--all]
+      [--consumer REF:DIR ...] [--pod DIR ...] [--all]
 
 Defaults: consumers = HEAD:{Cor3,Cor2G,Cor2,ThmM,Thm4,Thm5}. Compared files = Lean/SmcBvs/** outside those
-directories. theorem/lemma: the text up to the first `:=` is compared;
+directories.  With `--pod DIR` (repeatable) the compared files are those under Lean/SmcBvs/DIR/ instead,
+and DIR is dropped from the default consumers (e.g. `--pod Thm4` scans a Thm 4 trim against the other
+consumer directories, Thm5 among them). theorem/lemma: the text up to the first `:=` is compared;
 def/abbrev/structure/class/inductive/instance: the whole declaration
 (a changed body changes what a consumer unfolds).  `variable` lines in
 scope are part of the compared text.  Whitespace and comments are ignored.
@@ -151,20 +153,31 @@ def main():
     args = sys.argv[1:]
     show_all = "--all" in args
     args = [a for a in args if a != "--all"]
-    cons = []
+    cons, pods = [], []
+    while "--pod" in args:
+        k = args.index("--pod")
+        pods.append(args[k + 1].strip("/"))
+        del args[k:k + 2]
     while "--consumer" in args:
         k = args.index("--consumer")
         cons.append(args[k + 1])
         del args[k:k + 2]
     base, head = args[0], args[1]
     if not cons:
-        cons = [f"{head}:{d}" for d in CONSUMER_DIRS]
+        cons = [f"{head}:{d}" for d in CONSUMER_DIRS if d not in pods]
+    if pods:
+        def compared(f):
+            return any(f.startswith(f"Lean/SmcBvs/{d}/") for d in pods)
+        print("POD " + " ".join(pods))
+    else:
+        def compared(f):
+            return not is_consumer(f)
     print(f"BASE {base} = {git('rev-parse', base).strip()}")
     print(f"HEAD {head} = {git('rev-parse', head).strip()}")
 
     def collect(ref):
         d = {}
-        for f, t in tree(ref, lambda f: not is_consumer(f)).items():
+        for f, t in tree(ref, compared).items():
             for q, v in parse(t).items():
                 d[q] = (f,) + v
         return d

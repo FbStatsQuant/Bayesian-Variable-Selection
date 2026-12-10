@@ -2,6 +2,7 @@ import SmcBvs.Thm4.Statement
 import SmcBvs.Thm4.Positive
 import SmcBvs.Thm4.AbstractCltCore
 import SmcBvs.Thm4.AbstractFeynmanKac
+import SmcBvs.Thm4.Structure
 
 /-!
 # Theorem 4, Part 5(d): bridge from the abstract Feynman–Kac and CLT cores
@@ -14,7 +15,7 @@ This file connects `AbstractFeynmanKac` (finite-state Feynman–Kac flows and pa
 1. The limit law: `SmcBvs.normalLaw` is definitionally `AbstractCLT.normalLaw`; bounded-continuous tests.
 2. The covariance: `covFin` as a centred sum; the stage form of `sigmaMat` and `sigmaMat_posSemidef`.
 3. Pooling: `vtilPool_eq_avg` and the pooled CLT under independent island streams.
-4. The calibrated model, grid and dynamics on `State D = {S // S ∈ Ω}` (compatible with `Part123Bridge`).
+4. The calibrated model, grid and dynamics on `State D = {S // S ∈ Ω}` (model, grid and dynamics from `Structure`).
 5. Generic run-to-CLT bridge: from `AbstractFK.Flow.Run`s with `N = k + 1` particles we build
    the `Horizon`s, `PredictionModel`s, `CondIID` stage laws and `StageArray`s required by
    `AbstractCLT.smc_vector_clt` (`fk_vector_clt`).
@@ -246,12 +247,18 @@ theorem pooled_clt_from_island_clt_of_indep_streams {n p R : ℕ} (D : Data n p)
   pooled_clt_from_island_clt D ss g hR hΓ U
     (fun k r => (hmV k r).comp (hmU k r)) (fun k => (hi k).comp _ (hmV k)) h
 
-/-! ## 4. The calibrated model on admissible models -/
+/-! ## 4. The calibrated model on admissible models
+
+`concreteModel`, `concreteGrid`, `Record` and `concreteDynamics` are those of `Structure`; `State` is
+reducibly equal to `Structure.State`. -/
 
 /-- Admissible models `Ω` as a finite type. -/
 abbrev State {n p : ℕ} (D : Data n p) := {S : Finset (Fin p) // S ∈ Omega D}
 
 instance {n p : ℕ} (D : Data n p) : Nonempty (State D) := ⟨⟨∅, empty_mem_Omega D⟩⟩
+
+open SmcBvs.Thm4.Structure (Record KernelStepHyp concreteModel concreteGrid concreteDynamics
+  concrete_b concrete_M concrete_q concrete_temp concrete_terminal_mass concrete_target)
 
 /-- A sum over admissible models equals the full sum of a function vanishing off `Ω`. -/
 theorem sum_state {n p : ℕ} (D : Data n p) (F : Finset (Fin p) → ℝ)
@@ -259,124 +266,14 @@ theorem sum_state {n p : ℕ} (D : Data n p) (F : Finset (Fin p) → ℝ)
   (Finset.sum_coe_sort (Omega D) F).trans
     (Finset.sum_subset (Finset.subset_univ (Omega D)) fun S _ hS => hF S hS)
 
-def concreteModel {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p) :
-    AbstractFK.Model (State D) where
-  start := {
-    mass := fun x => pi0 D ss x
-    nonneg := fun x => Positive.pi0_nonneg D ss hD x
-    total := (Finset.sum_coe_sort (Omega D) (pi0 D ss)).trans (Positive.pi0_sum_eq_one D ss hD) }
-  positive x := Positive.pi0_pos_of_mem_Omega D ss hD x.property
-  d x := dFunc D ss x
-
-theorem concrete_b {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p) :
-    (concreteModel D hD ss).b = dMax D ss := by
-  apply le_antisymm
-  · exact Finset.sup'_le _ _ fun x _ => Finset.le_sup' (dFunc D ss) x.property
-  · exact Finset.sup'_le _ _ fun x hx => (concreteModel D hD ss).le_b ⟨x, hx⟩
-
-theorem concrete_M {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p) :
-    (concreteModel D hD ss).M = Mn D ss := by
-  rw [Positive.Mn_eq_exp_dMax_div D ss hD, AbstractFK.Model.M, concrete_b]
-  congr 1
-  exact Finset.sum_coe_sort (Omega D) (fun S => pi0 D ss S * Real.exp (dFunc D ss S))
-
 theorem one_div_c {n p : ℕ} {D : Data n p} (hD : ValidData D) (ss : SamplerSettings p) :
     1 / (concreteModel D hD ss).c = Mn D ss := by
   rw [AbstractFK.Model.c, one_div_one_div, concrete_M]
 
-theorem concrete_q {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
-    (s : ℝ) (x : State D) : ((concreteModel D hD ss).q s).mass x = qPhi D ss s x := by
-  let F := concreteModel D hD ss
-  let k := Real.exp (-(s * F.b)) / Z0bar D ss
-  have hk : k ≠ 0 := div_ne_zero (Real.exp_pos _).ne' (Positive.Z0bar_pos D ss hD).ne'
-  have weight (y : State D) : F.start.mass y * F.weight s y = gammaPhi D ss s y * k := by
-    change pi0 D ss y * Real.exp (s * (dFunc D ss y - F.b)) = _
-    rw [pi0, ite_eq_left y.property, gammaPhi, ite_eq_left y.property, mul_sub, Real.exp_sub]
-    dsimp only [k]
-    rw [Real.exp_neg]
-    ring
-  have z : F.zeta s = (∑ y ∈ Omega D, gammaPhi D ss s y) * k := by
-    simp only [AbstractFK.Model.zeta, AbstractFK.Law.mean, weight, ← Finset.sum_mul]
-    congr 1
-    exact Finset.sum_coe_sort (Omega D) (gammaPhi D ss s)
-  change (F.start.mass x * F.weight s x) / F.zeta s = _
-  rw [weight, z, qPhi, mul_div_mul_right _ _ hk]
-
-def concreteGrid (g : GridL) : AbstractFK.Grid (glT g) :=
-  ⟨Positive.one_le_glT g, (glGrid g).val, (glGrid g).property.1, (glGrid g).property.2.1,
-    (glGrid g).property.2.2⟩
-
-theorem concrete_temp (g : GridL) (t : ℕ) : (concreteGrid g).temp t = gridAt (glGrid g) t := by
-  by_cases ht : t ≤ glT g
-  · have h1 : t < glT g + 1 := Nat.lt_succ_of_le ht
-    rw [gridAt, dite_eq_left h1]
-    show (glGrid g).val ⟨min t (glT g), _⟩ = (glGrid g).val ⟨t, h1⟩
-    exact congrArg (glGrid g).val (Fin.ext (show min t (glT g) = t by omega))
-  · have hlt : ¬ t < glT g + 1 := by omega
-    rw [gridAt, dite_eq_right hlt]
-    show (glGrid g).val ⟨min t (glT g), _⟩ = 1
-    calc
-      (glGrid g).val ⟨min t (glT g), Nat.lt_succ_of_le (min_le_right _ _)⟩ =
-          (glGrid g).val (Fin.last (glT g)) :=
-        congrArg (glGrid g).val (Fin.ext (show min t (glT g) = glT g by omega))
-      _ = 1 := (glGrid g).property.2.1
-
-/-- Terminal records of a calibration with grid-and-burn-in `g`. -/
-abbrev Record {p : ℕ} (ss : SamplerSettings p) (g : GridL) := TerminalRecord p (mStar p ss.B) (glL g)
-
-/-- Interior kernels restricted to admissible models and the terminal recording law
-(the same hypothesis as `Part123Bridge.KernelInvHyp`). -/
-structure KernelInvHyp {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (g : GridL) : Prop where
-  support : ∀ φ (x : State D) y, y ∉ Omega D → Kker D ss φ x y = 0
-  nonneg : ∀ φ (x y : State D), 0 ≤ Kker D ss φ x y
-  total : ∀ φ (x : State D), ∑ y ∈ Omega D, Kker D ss φ x y = 1
-  invariant : ∀ φ (y : State D), ∑ x ∈ Omega D, qPhi D ss φ x * Kker D ss φ x y = qPhi D ss φ y
-  terminal_nonneg : ∀ (x : State D) ρ, 0 ≤ KTker D ss (glL g) x ρ
-  terminal_total : ∀ (x : State D), ∑ ρ, KTker D ss (glL g) x ρ = 1
-  recording_mean : ∀ j, ∑ ρ, piBar D ss g ρ * hRec D ss (glL g) j ρ = pipPost D j
-  recording_bounds : ∀ j ρ, hRec D ss (glL g) j ρ ∈ Set.Icc 0 1
-
-theorem law_ext {α : Type*} [Fintype α] {a b : AbstractFK.Law α}
-    (h : ∀ x, a.mass x = b.mass x) : a = b := by
-  obtain ⟨ma, na, ta⟩ := a
-  obtain ⟨mb, nb, tb⟩ := b
-  have e : ma = mb := funext h
-  subst e
-  rfl
-
-def concreteDynamics {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
-    (g : GridL) (hK : KernelInvHyp D ss g) :
-    AbstractFK.Dynamics (State D) (Record ss g) (concreteModel D hD ss) (concreteGrid g) where
-  K i x := {
-    mass := fun y => Kker D ss ((concreteGrid g).temp (i.val + 1)) x y
-    nonneg := hK.nonneg _ x
-    total := (Finset.sum_coe_sort (Omega D) (Kker D ss ((concreteGrid g).temp (i.val + 1)) x)).trans
-      (hK.total _ x) }
-  invariant i := by
-    apply law_ext
-    intro y
-    simp only [AbstractFK.Law.bind, concrete_q]
-    exact (Finset.sum_coe_sort (Omega D) (fun S => qPhi D ss ((concreteGrid g).temp (i.val + 1)) S *
-      Kker D ss ((concreteGrid g).temp (i.val + 1)) S y)).trans (hK.invariant _ y)
-  KT x := ⟨KTker D ss (glL g) x, hK.terminal_nonneg x, hK.terminal_total x⟩
-
-theorem concrete_terminal_mass {n p : ℕ} {D : Data n p} {ss : SamplerSettings p} {g : GridL}
-    (hD : ValidData D) (hK : KernelInvHyp D ss g) (ρ : Record ss g) :
-    (concreteDynamics D hD ss g hK).μT.mass ρ = piBar D ss g ρ := by
-  change ∑ x : State D, ((concreteModel D hD ss).q 1).mass x * KTker D ss (glL g) x ρ = _
-  simp only [concrete_q, Positive.qPhi_one_eq_piPost D ss hD]
-  exact Finset.sum_coe_sort (Omega D) (fun S => piPost D S * KTker D ss (glL g) S ρ)
-
 theorem piBar_sum_one {n p : ℕ} {D : Data n p} {ss : SamplerSettings p} {g : GridL}
-    (hD : ValidData D) (hK : KernelInvHyp D ss g) : ∑ ρ, piBar D ss g ρ = 1 :=
+    (hD : ValidData D) (hK : KernelStepHyp D ss g) : ∑ ρ, piBar D ss g ρ = 1 :=
   (Finset.sum_congr rfl fun ρ _ => (concrete_terminal_mass hD hK ρ).symm).trans
     (concreteDynamics D hD ss g hK).μT.total
-
-theorem concrete_target {n p : ℕ} {D : Data n p} {ss : SamplerSettings p} {g : GridL}
-    (hD : ValidData D) (hK : KernelInvHyp D ss g) (j : Fin p) :
-    (concreteDynamics D hD ss g hK).μT.mean (hRec D ss (glL g) j) = pipPost D j :=
-  (Finset.sum_congr rfl fun ρ _ => by rw [concrete_terminal_mass hD hK ρ]).trans
-    (hK.recording_mean j)
 
 /-! ## 5. From particle runs to the abstract CLT data -/
 
@@ -1025,7 +922,7 @@ theorem fk_vector_clt {E Pterm : Type} [Fintype E] [Nonempty E] [Fintype Pterm] 
 /-! ## 6. The concrete flow against the backward operators of `Statement.lean` -/
 
 theorem flowG_inl {n p : ℕ} {D : Data n p} (hD : ValidData D) {ss : SamplerSettings p} {g : GridL}
-    (hK : KernelInvHyp D ss g) (t : ℕ) (x : State D) :
+    (hK : KernelStepHyp D ss g) (t : ℕ) (x : State D) :
     (concreteDynamics D hD ss g hK).flow.G t (Sum.inl x) = Gbar D ss g (t + 1) x.val := by
   show Real.exp (((concreteGrid g).temp (t + 1) - (concreteGrid g).temp t) *
       (dFunc D ss x.val - (concreteModel D hD ss).b)) =
@@ -1035,7 +932,7 @@ theorem flowG_inl {n p : ℕ} {D : Data n p} (hD : ValidData D) {ss : SamplerSet
 
 /-- An interior step of the concrete flow is `Q_{t+1}` of `Statement.lean`. -/
 theorem step_inl_interior {n p : ℕ} {D : Data n p} (hD : ValidData D) {ss : SamplerSettings p}
-    {g : GridL} (hK : KernelInvHyp D ss g) {t : ℕ} (ht : t < glT g - 1)
+    {g : GridL} (hK : KernelStepHyp D ss g) {t : ℕ} (ht : t < glT g - 1)
     (Φ : State D ⊕ Record ss g → ℝ) (x : State D) :
     (concreteDynamics D hD ss g hK).flow.step t Φ (Sum.inl x) =
       Gbar D ss g (t + 1) x.val *
@@ -1054,7 +951,7 @@ theorem step_inl_interior {n p : ℕ} {D : Data n p} (hD : ValidData D) {ss : Sa
 
 /-- The last step of the concrete flow is `Q_T` of `Statement.lean`. -/
 theorem step_inl_last {n p : ℕ} {D : Data n p} (hD : ValidData D) {ss : SamplerSettings p}
-    {g : GridL} (hK : KernelInvHyp D ss g) {t : ℕ} (ht : ¬ t < glT g - 1)
+    {g : GridL} (hK : KernelStepHyp D ss g) {t : ℕ} (ht : ¬ t < glT g - 1)
     (Φ : State D ⊕ Record ss g → ℝ) (x : State D) :
     (concreteDynamics D hD ss g hK).flow.step t Φ (Sum.inl x) =
       Gbar D ss g (t + 1) x.val * ∑ ρ, KTker D ss (glL g) x.val ρ * Φ (Sum.inr ρ) := by
@@ -1070,7 +967,7 @@ theorem step_inl_last {n p : ℕ} {D : Data n p} (hD : ValidData D) {ss : Sample
 
 /-- Interior backward composition equals `iterBack` (`Q_{t+1} ⋯ Q_s h`). -/
 theorem back_inl_interior {n p : ℕ} {D : Data n p} (hD : ValidData D) {ss : SamplerSettings p}
-    {g : GridL} (hK : KernelInvHyp D ss g) (G : State D ⊕ Record ss g → ℝ)
+    {g : GridL} (hK : KernelStepHyp D ss g) (G : State D ⊕ Record ss g → ℝ)
     (h : Finset (Fin p) → ℝ) (hG : ∀ y : State D, G (Sum.inl y) = h y.val) {s : ℕ}
     (hs : s < glT g) :
     ∀ (m t : ℕ), t + m = s → ∀ x : State D,
@@ -1093,7 +990,7 @@ theorem back_inl_interior {n p : ℕ} {D : Data n p} (hD : ValidData D) {ss : Sa
 
 /-- Backward composition up to the terminal recording equals `iterBack` of `Q_T f`. -/
 theorem back_inl_terminal {n p : ℕ} {D : Data n p} (hD : ValidData D) {ss : SamplerSettings p}
-    {g : GridL} (hK : KernelInvHyp D ss g) (G : State D ⊕ Record ss g → ℝ)
+    {g : GridL} (hK : KernelStepHyp D ss g) (G : State D ⊕ Record ss g → ℝ)
     (f' : Record ss g → ℝ) (hG : ∀ ρ, G (Sum.inr ρ) = f' ρ) :
     ∀ (m t : ℕ), t + m + 1 = glT g → ∀ x : State D,
       (concreteDynamics D hD ss g hK).flow.back t (m + 1) G (Sum.inl x) =
@@ -1120,7 +1017,7 @@ theorem back_inl_terminal {n p : ℕ} {D : Data n p} (hD : ValidData D) {ss : Sa
 
 /-- `AbstractFK.Flow.back` of the concrete flow equals `Hback` of `Statement.lean`. -/
 theorem back_inl_hback {n p : ℕ} {D : Data n p} (hD : ValidData D) {ss : SamplerSettings p}
-    {g : GridL} (hK : KernelInvHyp D ss g) (G : State D ⊕ Record ss g → ℝ)
+    {g : GridL} (hK : KernelStepHyp D ss g) (G : State D ⊕ Record ss g → ℝ)
     (f' : Record ss g → ℝ) (hG : ∀ ρ, G (Sum.inr ρ) = f' ρ) (t : ℕ) (ht : t < glT g)
     (x : State D) :
     (concreteDynamics D hD ss g hK).flow.back t (glT g - t) G (Sum.inl x) =
@@ -1131,7 +1028,7 @@ theorem back_inl_hback {n p : ℕ} {D : Data n p} (hD : ValidData D) {ss : Sampl
 
 /-- `ζ_t` of the abstract flow is `zetaT` of `Statement.lean` (via `GammaOp`/`GammaOpT`). -/
 theorem zeta_fk {n p : ℕ} {D : Data n p} (hD : ValidData D) {ss : SamplerSettings p} {g : GridL}
-    (hK : KernelInvHyp D ss g) (t : ℕ) (ht : t ≤ glT g) :
+    (hK : KernelStepHyp D ss g) (t : ℕ) (ht : t ≤ glT g) :
     (concreteModel D hD ss).zeta ((concreteGrid g).temp t) = zetaT D ss g t := by
   have h5 := (concreteDynamics D hD ss g hK).lem5 t ht (fun _ => 1)
   rw [AbstractFK.Law.mean_const, mul_one] at h5
@@ -1205,7 +1102,7 @@ theorem cov_map_inr {E R : Type} [Fintype E] [Fintype R] (ν : AbstractFK.Law R)
   exact Finset.sum_congr rfl fun ρ _ => by rw [hw ρ, hΦ ρ, hΨ ρ]
 
 theorem stage_fk_interior {n p : ℕ} {D : Data n p} (hD : ValidData D) {ss : SamplerSettings p}
-    {g : GridL} (hK : KernelInvHyp D ss g) (t : ℕ) (ht : t < glT g) (i j : Fin (p + 1)) :
+    {g : GridL} (hK : KernelStepHyp D ss g) (t : ℕ) (ht : t < glT g) (i j : Fin (p + 1)) :
     ∑ x, ((concreteDynamics D hD ss g hK).lawAt t).mass x *
       (AbstractCLT.centered ((concreteDynamics D hD ss g hK).lawAt t).mass
           (fkH (concreteDynamics D hD ss g hK) (fkTestG (hRec D ss (glL g)) (pipPost D)) t) x i *
@@ -1228,7 +1125,7 @@ theorem stage_fk_interior {n p : ℕ} {D : Data n p} (hD : ValidData D) {ss : Sa
   exact key
 
 theorem stage_fk_last {n p : ℕ} {D : Data n p} (hD : ValidData D) {ss : SamplerSettings p}
-    {g : GridL} (hK : KernelInvHyp D ss g) (i j : Fin (p + 1)) :
+    {g : GridL} (hK : KernelStepHyp D ss g) (i j : Fin (p + 1)) :
     ∑ x, ((concreteDynamics D hD ss g hK).lawAt (glT g)).mass x *
       (AbstractCLT.centered ((concreteDynamics D hD ss g hK).lawAt (glT g)).mass
           (fkH (concreteDynamics D hD ss g hK) (fkTestG (hRec D ss (glL g)) (pipPost D)) (glT g)) x i *
@@ -1254,7 +1151,7 @@ theorem stage_fk_last {n p : ℕ} {D : Data n p} (hD : ValidData D) {ss : Sample
 
 /-- **The CLT covariance of the abstract flow is `sigmaMat`.** -/
 theorem fk_sigma_eq_sigmaMat {n p : ℕ} {D : Data n p} (hD : ValidData D) {ss : SamplerSettings p}
-    {g : GridL} (hK : KernelInvHyp D ss g) :
+    {g : GridL} (hK : KernelStepHyp D ss g) :
     AbstractCLT.sigma (T := glT g) (E := fun _ => State D ⊕ Record ss g)
       (1 / (concreteModel D hD ss).c)
       (fun t => (concreteModel D hD ss).zeta ((concreteGrid g).temp t.val))
@@ -1274,7 +1171,7 @@ theorem fk_sigma_eq_sigmaMat {n p : ℕ} {D : Data n p} (hD : ValidData D) {ss :
 
 /-- `Σ` is positive semidefinite (it is the abstract martingale covariance). -/
 theorem sigmaMat_posSemidef_of_kernel {n p : ℕ} {D : Data n p} (hD : ValidData D)
-    {ss : SamplerSettings p} {g : GridL} (hK : KernelInvHyp D ss g) :
+    {ss : SamplerSettings p} {g : GridL} (hK : KernelStepHyp D ss g) :
     (sigmaMat D ss g).PosSemidef := by
   rw [← fk_sigma_eq_sigmaMat hD hK]
   exact AbstractCLT.sigma_posSemidef fun t x => ((concreteDynamics D hD ss g hK).lawAt t.val).nonneg x
@@ -1286,7 +1183,7 @@ theorem calN_calOf (g : GridL) (k : ℕ) : (calN (calOf g k) : ℝ) = (k : ℝ) 
 
 /-- On agreement of the run with the stream outputs, the normalised particle vector is `Vtil`. -/
 theorem fk_vtil_eq {n p : ℕ} {D : Data n p} (hD : ValidData D) {ss : SamplerSettings p}
-    {g : GridL} (hK : KernelInvHyp D ss g) {Ω' : Type*} [MeasurableSpace Ω'] {P : Measure Ω'}
+    {g : GridL} (hK : KernelStepHyp D ss g) {Ω' : Type*} [MeasurableSpace Ω'] {P : Measure Ω'}
     (I : ∀ k, (concreteDynamics D hD ss g hK).flow.Run (k + 1) (glT g) Ω' P) (k : ℕ) (ω : Ω')
     {R : ℕ} (u : Fin R → ℕ → ℝ) (r : Fin R)
     (hw : (concreteDynamics D hD ss g hK).W ((I k).particles ω) = Wr D ss (calOf g k) u r)
@@ -1314,7 +1211,7 @@ theorem fk_vtil_eq {n p : ℕ} {D : Data n p} (hD : ValidData D) {ss : SamplerSe
 `N = k + 1` particles, agreeing almost surely with the stream outputs `W_r` and `PIP̂_{r,j}` of island
 `r`, give `Ṽ_r ⇒ 𝒩_{p+1}(0, Σ)`. -/
 theorem island_clt_of_runs {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
-    (g : GridL) (hK : KernelInvHyp D ss g) {R : ℕ} {Ω' : Type*} [MeasurableSpace Ω']
+    (g : GridL) (hK : KernelStepHyp D ss g) {R : ℕ} {Ω' : Type*} [MeasurableSpace Ω']
     (P : Measure Ω') (hP : IsProbabilityMeasure P) (U : ℕ → Ω' → Fin R → ℕ → ℝ) (r : Fin R)
     (I : ∀ k, (concreteDynamics D hD ss g hK).flow.Run (k + 1) (glT g) Ω' P)
     (hW : ∀ k, ∀ᵐ ω ∂P, (concreteDynamics D hD ss g hK).W ((I k).particles ω) =
@@ -1340,7 +1237,7 @@ theorem island_clt_of_runs {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : S
 /-- **Part 5(d)** (`Proof.lean` l.136–142): `Σ ⪰ 0`, the island CLT for every island, and the pooled CLT
 `Ṽ ⇒ 𝒩_{p+1}(0, Σ/R)` for independent island streams. -/
 theorem part5d_of_runs {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
-    (g : GridL) (hK : KernelInvHyp D ss g) {R : ℕ} (hR : 1 ≤ R) {Ω' : Type*} [MeasurableSpace Ω']
+    (g : GridL) (hK : KernelStepHyp D ss g) {R : ℕ} (hR : 1 ≤ R) {Ω' : Type*} [MeasurableSpace Ω']
     (P : Measure Ω') (hP : IsProbabilityMeasure P) (U : ℕ → Ω' → Fin R → ℕ → ℝ)
     (hU : ∀ k r, IsIIDUniformStream P fun ω => U k ω r)
     (I : Fin R → ∀ k, (concreteDynamics D hD ss g hK).flow.Run (k + 1) (glT g) Ω' P)
@@ -1424,7 +1321,7 @@ theorem random_calib_part5d_clt {n p : ℕ} (D : Data n p) (hD : ValidData D) (s
     {R : ℕ} (hR : 1 ≤ R) {Ω' : Type*} [MeasurableSpace Ω'] (P : Measure Ω')
     (hP : IsProbabilityMeasure P) (U : ℕ → Ω' → Fin R → ℕ → ℝ)
     (hU : ∀ k r, IsIIDUniformStream P fun ω => U k ω r)
-    (hK : ∀ g : GridL, KernelInvHyp D ss g)
+    (hK : ∀ g : GridL, KernelStepHyp D ss g)
     (I : ∀ g : GridL, Fin R → ∀ k,
       (concreteDynamics D hD ss g (hK g)).flow.Run (k + 1) (glT g) Ω' P)
     (hW : ∀ g r k, ∀ᵐ ω ∂P, (concreteDynamics D hD ss g (hK g)).W ((I g r k).particles ω) =
