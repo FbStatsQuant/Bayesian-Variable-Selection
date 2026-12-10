@@ -1,28 +1,22 @@
 # Theorem 4 `sorry` Ledger (`Lean/tasks/THM4/SORRY_LIST.md`)
 
-Updated: 2026-12-09 14:20 CT (branch `lean/thm4`)
+Updated: 2026-12-09 19:00 CT (branch `lean/thm4`)
 
 ## Summary
-- **Sorry-free files (0 `sorry`, 0 `admit`, 0 `native_decide`, 0 `axiom`; 7,008 LOC across 8 modules):**
-  - `Lean/SmcBvs/Thm4/Statement.lean` (`desktop_build-20261209-134109.log`: `Built SmcBvs.Thm4.Statement`, exit 0, 0 errors, 0 warnings)
-  - `Lean/SmcBvs/Thm4/AnalyticHelpers.lean` (`df86f2c5`, 614 LOC)
-  - `Lean/SmcBvs/Thm4/AbstractCltCore.lean` (`2051ec5b`, 1,242 LOC)
-  - `Lean/SmcBvs/Thm4/RandomCalibCore.lean` (`2be7852e`, 256 LOC)
-  - `Lean/SmcBvs/Thm4/PosteriorOrderCore.lean` (`4384daa9`, 369 LOC)
-  - `Lean/SmcBvs/Thm4/WorstCaseCore.lean` (`224fa08c`, 1,063 LOC)
-  - `Lean/SmcBvs/Thm4/Positive.lean` (`02dc650c`, 336 LOC, 68 theorems)
-  - `Lean/SmcBvs/Thm4/AbstractStreamCore.lean` (`053685bd`, 616 LOC)
-  - `Lean/SmcBvs/Thm4/AbstractFeynmanKac.lean` (`07bb13a9`, 2,512 LOC)
-- **Remaining `sorry`s: 9** (strictly the 9 main theorem stubs in `Lean/SmcBvs/Thm4/Proof.lean`; `desktop_build-20261209-134109.log`: exit 0, 0 errors).
+- **Remaining `sorry`s: 0.** Also 0 `admit`, 0 `native_decide`, 0 `axiom` keyword (source audit of `check.sh` step 2 run over the whole library, comments stripped: total 0).
+- 25 modules in `Lean/SmcBvs/Thm4/`, 22,523 LOC: `Statement`, `Proof` (9 mains) and 23 helper modules.
+- Every module built clean in the warm NOTS job 3168043 (requests `r01`-`r14`, Lean 4.35.0-rc2, shared Mathlib cache). The cold FINAL `check.sh` on the full tree (27 MAINS, axiom audit) is the gate; its result is recorded in `STATUS.md`.
 
-| # | Main declaration (`SmcBvs.Thm4.Proof`) | Line | Paper reference | Status |
-|---|---|---|---|---|
-| 1 | `SmcBvs.thm_smc_part1` | 20 | `thm:smc` Part 1 (unbiased evidence + `Integrable`, PIP product, lower-limit Markov, $0 < W_* \le M_n$) | CP1 (`sorry`) |
-| 2 | `SmcBvs.thm_smc_part2` | 38 | `thm:smc` Part 2 ($V$ variance bounds, 3 exponential tails, pooled, any-dependence lower bound) | CP1 (`sorry`) |
-| 3 | `SmcBvs.thm_smc_part3` | 67 | `thm:smc` Part 3 (simultaneous $1-\alpha$ bound $\varepsilon_*$, MPM recovery, MSE $E_2$, bias bounds) | CP1 (`sorry`) |
-| 4 | `SmcBvs.thm_smc_part4` | 94 | `thm:smc` Part 4 (scored set bounds $(1-\pi_0(S))^{N_{\pi_0}}$, $(1-\pi_0(S))^{RN_{\pi_0}}$, $\HPM$ recovery) | CP1 (`sorry`) |
-| 5 | `SmcBvs.thm_smc_part5` | 114 | `thm:smc` Part 5(a)–(d) (a.s. convergence, $O_P(N^{-1/2})$ rates, eventual $\HPM/\MPM$, CLT) | CP1 (`sorry`) |
-| 6 | `SmcBvs.thm_smc_random_calib_fixedN` | 147 | `thm:smc` Random calibration (Parts 1–4 conditionally on random calibration) | CP1 (`sorry`) |
-| 7 | `SmcBvs.thm_smc_random_calib_asymp` | 220 | `thm:smc` Random calibration (Part 5 conditionally on random $(\xi, L)$) | CP1 (`sorry`) |
-| 8 | `SmcBvs.thm_smc_guarded` | 270 | `thm:smc` Guarded delivery under S6 (including `Sc`/`ScG`, Part 4 guarded bounds, truncated moments on $C$) | CP1 (`sorry`) |
-| 9 | `SmcBvs.thm_smc_worst_case` | 307 | `thm:smc` Worst case (class upper bound, $V$ sharpness, $T=1$ lower bound, sample-size & `D-T4-13` class tails) | CP1 (`sorry`) |
+| # | Main declaration (`SmcBvs.Thm4.Proof`) | Paper reference | Body |
+|---|---|---|---|
+| 1 | `SmcBvs.thm_smc_part1` | `thm:smc` Part 1 | `Thm4.Wave4.part1_main` (`MainFixed`) |
+| 2 | `SmcBvs.thm_smc_part2` | `thm:smc` Part 2 | `Thm4.Wave4.part2_main` (`MainFixed`) |
+| 3 | `SmcBvs.thm_smc_part3` | `thm:smc` Part 3 | `Thm4.Wave4.part3_main` (`MainFixed`) |
+| 4 | `SmcBvs.thm_smc_part4` | `thm:smc` Part 4 | `Thm4.Wave4.part4_main` (`MainFixed`) |
+| 5 | `SmcBvs.thm_smc_part5` | `thm:smc` Part 5(a)-(d) | `Thm4.Wave4.part5_main` (`MainFixed`) |
+| 6 | `SmcBvs.thm_smc_random_calib_fixedN` | random calibration, Parts 1-4 | `Thm4.Wave4.random_fixedN_main` (`MainRandom`) |
+| 7 | `SmcBvs.thm_smc_random_calib_asymp` | random calibration, Part 5 | `Thm4.Wave4.random_asymp_main` (`MainRandom`) |
+| 8 | `SmcBvs.thm_smc_guarded` | guarded delivery under S6 | `Thm4.Wave4.guarded_main` (`MainFixed`) |
+| 9 | `SmcBvs.thm_smc_worst_case` | worst case | `Thm4.WorstCase.thm_smc_worst_case_proof` (`WorstCase`) |
+
+`Proof.lean` differs from the CP1-frozen file only by 3 added import lines and the 9 `sorry` lines replaced by the 9 one-line `exact`s above; no statement changed.
