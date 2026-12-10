@@ -26,7 +26,7 @@ if (( $# )); then
     if grep -nE '\b(sorry|admit|native_decide)\b|^\s*axiom\b' "$ROOT/Lean/$r" > /dev/null; then echo "WARNING: $r contains sorry/admit/native_decide/axiom"; fi
     rel+=("$r")
   done
-  tar cf "$OUTD/$NAME.tar" -C "$ROOT/Lean" "${rel[@]}" || exit 2
+  tar --force-local -cf "$OUTD/$NAME.tar" -C "$ROOT/Lean" "${rel[@]}" || exit 2   # --force-local: GNU tar reads C:/... as a remote host
   scp -q "${SSHO[@]}" -o ProxyJump=owls "$OUTD/$NAME.tar" "nots:$Q/req/$NAME.tar" || { echo "scp failed (NOTS/owls unreachable?)"; exit 3; }
 fi
 ssh "${SSHO[@]}" -J owls nots "cd $Q || exit 7

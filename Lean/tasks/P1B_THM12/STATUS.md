@@ -28,7 +28,7 @@
 | W3+W4 | `W34-UnderAssembly` | `ThmS/FD/{Under,UnderMass,Assembly,Main}` | Opus (`claudeAgent_claude_third`, high) | Done (uncompiled) | `32c493f3a` |
 | W4 | `W4-Integrate` | `ThmS/{Integrate,Proof}` | Astra (`codex` / `gpt-6.2-astra`, high) | Done | `704f36a84` |
 | W1R | `W1R-TestDraw` | `Frame/TestDraw.lean` | Opus (`claude-personal`, high) | Done (uncompiled) | `f9d63bb9d` |
-| W1R | `W1R-Size` | `Dist/Tests/Size.lean` | Opus (`claudeAgent_claude_third`, high) | Done (uncompiled) | `9c4d71986` |
+| W1R | `W1R-Size` | `Dist/Tests/Size.lean` | Opus (`claudeAgent_claude_third`, high) | Done; COMPILES after FIX-R1B (`3623d1ba8`, request `r1b-05`) | `9c4d71986` |
 | W1R | `W1R-VarMean` | `Dist/Tests/VarMean.lean` | Astra (`codex` / `gpt-6.2-astra`, high) | Done | `535fe4219` |
 | W2R | `W2R-Assembly` | `Dist/Tests/Main`, `Dist/Dist1Tests`, `ThmD/Proof` | Astra (`codex` / `gpt-6.2-astra`, high) | Done (uncompiled) | `18df33e69` |
 | Clean | B-deletion waves + Final Gate | `LEAN_DELTA_INV.md` v2 | Lead | Queued (post-R1/R2/R3 + `main` merge) | — |
