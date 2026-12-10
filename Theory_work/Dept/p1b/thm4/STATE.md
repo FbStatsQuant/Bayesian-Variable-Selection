@@ -127,3 +127,5 @@ Commit rule: zero-Lean changes land after the manager's OK. Lean-impacting chang
 - **COMMIT A-F1 candidate 17087145** on top of it: 927 → 863 (−64), plus the intro sentence; lockcheck PASS.
   - Build running.
   - Non-author Fable gate → `review/R_AF1_FABLE.md`: node:delegated-task:command%3Amcp%3A3029615c-2494-4654-b21b-114ae8ac6895%3Adelegate-task%3Ad6073419-034c-4a90-9d68-4174a6ac2dc1
+- BUILD A (c0bbc954): 180 pp; 0 errors, 0 undefined, 0 multiply-defined; §A.6 pp.128–146 (app:thm5 at p.146), against 182 and 148 at the base.
+- BUILD A-F1 (17087145): 179 pp; 0/0/0/0; §A.6 pp.128–145.
