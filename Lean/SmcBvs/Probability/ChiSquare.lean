@@ -10,9 +10,8 @@ concentration.
 Status: complete for Theorem 1. Proved (all from moment generating functions, no Gaussian vectors): real inequalities
 `neg_log_one_sub_le`, `log_one_add_ge`; generic sub-gamma Chernoff tails `subGamma_right`, `subGamma_left`;
 `ChiSqMgf`/`ChiSqMgfLe` with [P1] `lem:chi`(a) = X.md (F2) (`lem_chi_a`); Laurent–Massart = X.md (F1) for
-`ν = N/2` (`laurentMassart_upper`, `laurentMassart_lower`, needs `1 ≤ N`); the Gamma mgf
-`mgf_gammaMeasure`, and Gamma tails (F1) for real shape (`gamma_upper`, `gamma_lower`, with versions for
-`gammaMeasure ν 1`). Not needed on the Theorem 1 chain (not proved): Cochran, inverse-gamma concentration, [P1] `lem:chi`(b),(c);
+`ν = N/2` (`laurentMassart_upper`, `laurentMassart_lower`, needs `1 ≤ N`);. (The Gamma mgf and Gamma tails of the old
+Theorem 1 route were removed, p1b-thm12 DEL-A.) Not needed on the Theorem 1 chain (not proved): Cochran, inverse-gamma concentration, [P1] `lem:chi`(b),(c);
 the mgf identity for `‖P z‖²` is `chiSqMgf_proj` in `Probability/Gaussian.lean`.
 -/
 
@@ -280,114 +279,5 @@ theorem laurentMassart_lower {N : ℕ} (hN : 1 ≤ N) (h : ChiSqMgf X μ N) {x :
   rwa [sqrt_two_mul_two_mul N x hN'.le hx.le] at this
 
 end ChiSq
-
-section Gamma
-
-/-- `G` has the mgf of `Gamma(ν, rate 1)`: `E e^{uG} = (1-u)^{-ν}` for `u < 1`. -/
-def GammaMgf {Ω : Type*} [MeasurableSpace Ω] (X : Ω → ℝ) (μ : Measure Ω) (ν : ℝ) : Prop :=
-  ∀ u : ℝ, u < 1 → mgf X μ u = (1 - u) ^ (-ν)
-
-/-- Item 4(a): the mgf of `Gamma(ν, 1)`: `E e^{uG} = (1-u)^{-ν}` for `u < 1`. -/
-theorem mgf_gammaMeasure {ν u : ℝ} (hν : 0 < ν) (hu : u < 1) :
-    mgf id (gammaMeasure ν 1) u = (1 - u) ^ (-ν) := by
-  have hmeas : Measurable (gammaPDF ν 1) := (measurable_gammaPDFReal ν 1).ennreal_ofReal
-  unfold mgf
-  rw [gammaMeasure, integral_withDensity_eq_integral_toReal_smul hmeas
-    (ae_of_all _ (fun x => ENNReal.ofReal_lt_top))]
-  have e1 : ∀ x, (gammaPDF ν 1 x).toReal • Real.exp (u * id x) = gammaPDFReal ν 1 x * Real.exp (u * x) := by
-    intro x
-    simp only [gammaPDF, smul_eq_mul, id]
-    rw [ENNReal.toReal_ofReal (gammaPDFReal_nonneg hν one_pos x)]
-  simp_rw [e1]
-  have hz : ∀ x ∈ (Ici (0 : ℝ))ᶜ, gammaPDFReal ν 1 x * Real.exp (u * x) = 0 := by
-    intro x hx
-    have : ¬ (0 ≤ x) := hx
-    simp [gammaPDFReal, this]
-  rw [← setIntegral_eq_integral_of_forall_compl_eq_zero hz, integral_Ici_eq_integral_Ioi]
-  have e2 : ∀ x ∈ Ioi (0 : ℝ), gammaPDFReal ν 1 x * Real.exp (u * x)
-      = 1 / Real.Gamma ν * (x ^ (ν - 1) * Real.exp (-((1 - u) * x))) := by
-    intro x hx
-    have hx0 : 0 ≤ x := le_of_lt hx
-    simp only [gammaPDFReal, hx0, ite_true, Real.one_rpow]
-    have : Real.exp (-(1 * x)) * Real.exp (u * x) = Real.exp (-((1 - u) * x)) := by
-      rw [← Real.exp_add]; congr 1; ring
-    calc 1 / Real.Gamma ν * x ^ (ν - 1) * Real.exp (-(1 * x)) * Real.exp (u * x)
-        = 1 / Real.Gamma ν * (x ^ (ν - 1) * (Real.exp (-(1 * x)) * Real.exp (u * x))) := by ring
-      _ = _ := by rw [this]
-  rw [setIntegral_congr_fun measurableSet_Ioi e2, integral_const_mul,
-    Real.integral_rpow_mul_exp_neg_mul_Ioi hν (by linarith)]
-  have hG := (Real.Gamma_pos_of_pos hν).ne'
-  have e3 : (1 / (1 - u)) ^ ν = (1 - u) ^ (-ν) := by
-    rw [one_div, Real.inv_rpow (by linarith), Real.rpow_neg (by linarith)]
-  rw [e3]
-  field_simp
-
-lemma GammaMgf.integrable {Ω : Type*} [MeasurableSpace Ω] {X : Ω → ℝ} {μ : Measure Ω} {ν : ℝ}
-    (h : GammaMgf X μ ν) {u : ℝ} (hu : u < 1) : Integrable (fun ω => Real.exp (u * X ω)) μ := by
-  apply Integrable.of_integral_ne_zero
-  have : 0 < (1 - u) ^ (-ν) := Real.rpow_pos_of_pos (by linarith) _
-  have h' := h u hu
-  unfold mgf at h'
-  rw [h']; exact this.ne'
-
-lemma gamma_mgf_bound_right {ν u : ℝ} (hu0 : 0 < u) (hu : u < 1) (hν : 0 < ν) :
-    (1 - u) ^ (-ν) ≤ Real.exp (u * ν + ν * u ^ 2 / (2 * (1 - u))) := by
-  have hpos : 0 < 1 - u := by linarith
-  rw [Real.rpow_def_of_pos hpos]
-  apply Real.exp_le_exp.mpr
-  have h := neg_log_one_sub_le (y := u) hu0.le hu
-  have := mul_le_mul_of_nonneg_left h hν.le
-  calc Real.log (1 - u) * (-ν) = ν * (-Real.log (1 - u)) := by ring
-    _ ≤ _ := this
-    _ = _ := by ring
-
-lemma gamma_mgf_bound_left {ν u : ℝ} (hu : u < 0) (hν : 0 < ν) :
-    (1 - u) ^ (-ν) ≤ Real.exp (u * ν + ν * u ^ 2 / 2) := by
-  have hpos : 0 < 1 - u := by linarith
-  rw [Real.rpow_def_of_pos hpos]
-  apply Real.exp_le_exp.mpr
-  have h := log_one_add_ge (t := -u) (by linarith)
-  have e1 : (1 : ℝ) + -u = 1 - u := by ring
-  rw [e1] at h
-  have h' : -Real.log (1 - u) ≤ u + u ^ 2 / 2 := by nlinarith
-  have := mul_le_mul_of_nonneg_left h' hν.le
-  calc Real.log (1 - u) * (-ν) = ν * (-Real.log (1 - u)) := by ring
-    _ ≤ _ := this
-    _ = _ := by ring
-
-variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ] {X : Ω → ℝ}
-
-/-- Item 4(b), X.md (F1): `P(G ≥ ν + √(2νx) + x) ≤ e^{-x}` for `G ~ Gamma(ν, 1)` (mgf form). -/
-theorem gamma_upper {ν : ℝ} (hν : 0 < ν) (h : GammaMgf X μ ν) {x : ℝ} (hx : 0 < x) :
-    μ {ω | ν + Real.sqrt (2 * ν * x) + x ≤ X ω} ≤ ENNReal.ofReal (Real.exp (-x)) := by
-  have := subGamma_right_ennreal (μ := μ) (X := X) (m := ν) (v := ν) (c := 1) (x := x)
-    hν zero_le_one hx (fun u _ hu => h.integrable (by linarith))
-    (fun u hu0 hu => by
-      rw [h u (by linarith)]
-      simpa using gamma_mgf_bound_right hu0 (by linarith) hν)
-  simpa using this
-
-/-- Item 4(c): `P(G ≤ ν - √(2νx)) ≤ e^{-x}` for `G ~ Gamma(ν, 1)` (mgf form). -/
-theorem gamma_lower {ν : ℝ} (hν : 0 < ν) (h : GammaMgf X μ ν) {x : ℝ} (hx : 0 < x) :
-    μ {ω | X ω ≤ ν - Real.sqrt (2 * ν * x)} ≤ ENNReal.ofReal (Real.exp (-x)) :=
-  subGamma_left_ennreal (μ := μ) (X := X) (m := ν) (v := ν) (x := x) hν hx
-    (fun u hu => h.integrable (by linarith))
-    (fun u hu => by
-      rw [h u (by linarith)]
-      exact gamma_mgf_bound_left hu hν)
-
-/-- Item 4(b) for the law `gammaMeasure ν 1` itself. -/
-theorem gammaMeasure_upper {ν : ℝ} (hν : 0 < ν) {x : ℝ} (hx : 0 < x) :
-    gammaMeasure ν 1 {g | ν + Real.sqrt (2 * ν * x) + x ≤ g} ≤ ENNReal.ofReal (Real.exp (-x)) := by
-  have := isProbabilityMeasure_gammaMeasure hν one_pos
-  exact gamma_upper (X := id) hν (fun u hu => mgf_gammaMeasure hν hu) hx
-
-/-- Item 4(c) for the law `gammaMeasure ν 1` itself. -/
-theorem gammaMeasure_lower {ν : ℝ} (hν : 0 < ν) {x : ℝ} (hx : 0 < x) :
-    gammaMeasure ν 1 {g | g ≤ ν - Real.sqrt (2 * ν * x)} ≤ ENNReal.ofReal (Real.exp (-x)) := by
-  have := isProbabilityMeasure_gammaMeasure hν one_pos
-  exact gamma_lower (X := id) hν (fun u hu => mgf_gammaMeasure hν hu) hx
-
-end Gamma
 
 end SmcBvs
