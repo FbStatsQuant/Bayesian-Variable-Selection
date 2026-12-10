@@ -65,7 +65,10 @@ Branch `theory/p1b-cor3` from main 8701b940. Charter: `Theory_work/Dept/p1b/BRIE
   B2-HQ waits for A1, since (I-b) Step 3 and A5:C are in A1's range.
 
 - A3 flag (pre-existing): prop:B-Cbeta cites SH for the hypotheses of thm:select(b), but the SH proof never checks A7′(a)
-  with φ=1. Asked the manager whether to add a one-sentence check in A (own hunk, gated like O5); answer pending.
+  with φ=1. The manager APPROVED option (a): a self-contained one-sentence check in A, as its own hunk. A fresh Opus CP
+  verifier (not the A3 author) proves it first in `work/SH_A7a_CHECK.md`; the manager inserts the verified sentence verbatim
+  after A2. The non-author Fable checks it explicitly. If either finds it false: drop it and log it as a gap for HQ. In the
+  review packet it is recorded as "pre-existing gap closed".
 
 ## Staff
 | seat | provider / model | task id |
