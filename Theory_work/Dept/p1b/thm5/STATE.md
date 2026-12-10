@@ -78,3 +78,7 @@ Lock list: v0, `Lean/tasks/THM5/THEORY_LOCKS.md` on origin/lean/thm5 (v1 pending
   - 93 steps: 59 SAME / 16 LEAN FINER / 18 DOCUMENTED / 0 MISMATCH. The 3 last-closed mains MATCH.
   - 8 flags (F1–F5 route differences inside tool steps, (iv) reading; F6–F7 stale Lean docstrings; F8 index prose). All go to the manager/HQ.
   - HANDOFF_B corrected (N2).
+- HQ ruling on the flags:
+  - B r2 (2bc98f71) merges after the Lean Thm 5 merge.
+  - B′ (zero-Lean alignment): F1 (amp1 ℓ₁ chain; needs the THM5 lead's written OK), F2 (lemM Tonelli), F4 (DS rank-one, only if not longer). Drafting: BC Opus.
+  - F3, F5, F8 accepted. F6/F7 go to the Lean trim/doc pass.
