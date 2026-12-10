@@ -1,6 +1,8 @@
 import SmcBvs.Thm5.Statement
 import SmcBvs.Cor2.NonVacuity
 import SmcBvs.Thm4.AbstractStreamCore
+import SmcBvs.Thm4.Positive
+import SmcBvs.Thm5.ScoreInsert
 
 /-!
 # Theorem 5: non-vacuity of the hypotheses (`CP1_thm5.md` §3)
@@ -17,7 +19,8 @@ The hypotheses of the mains of `SmcBvs.Thm5.Proof` are satisfiable.
    * `betaMin`: A7′(b) from some `n_β`, for every `C_β` (`φ > 0`);
    * `hyps_C2i`, `hyps_retained`, `hyps_C2ii`: the hypothesis lists of those mains, as corollaries.
 2. **Fixed-data mains** (T1–T5, C1a, `rem_search_P2`): `D3 : Data 3 1` with `x = (0, 1, 2)`, `y = (0, 1, 0)`:
-   `validData_D3`, `Omega_D3 : Omega D3 = {∅, {0}}`, `empty_mem_Omega_D3`.
+   `validData_D3`, `Omega_D3 : Omega D3 = {∅, {0}}`, `empty_mem_Omega_D3`; for T4 `half_lt_piPost_D3 :
+   1/2 < piPost D3 ∅` (`x`, `y` uncorrelated in the sample, so `γ({0})/γ(∅) = 3^{-1/2}`).
 3. **Joint experiment** (`RunLaw`): `runE`, `runPs` (`P ⊗ λ^{⊗R}`, `λ = U[0,1)^{⊗ℕ}`), `runLaw`.
 -/
 
@@ -131,7 +134,7 @@ theorem thm5_sequence_nonvacuous (s : ℕ) (A L cψ κbar φ : ℝ) (hs : 1 ≤ 
 /-! ## 2. A fixed-data witness: `n = 3`, `p = 1`, `x = (0, 1, 2)`, `y = (0, 1, 0)` -/
 
 /-- The data set `x = (0, 1, 2)`, `y = (0, 1, 0)`. -/
-def D3 : Data 3 1 := fun i => (fun _ => (i : ℝ), if i = 1 then 1 else 0)
+def D3 : Data 3 1 := ![(![0], 0), (![1], 1), (![2], 0)]
 
 lemma validData_D3 : ValidData D3 := by
   refine ⟨le_rfl, le_rfl, fun h => ?_, fun j h => ?_⟩
@@ -158,6 +161,85 @@ lemma empty_mem_Omega_D3 : (∅ : Finset (Fin 1)) ∈ Omega D3 := empty_mem_Omeg
 lemma singleton_mem_Omega_D3 : ({0} : Finset (Fin 1)) ∈ Omega D3 := by
   rw [Omega_D3]; simp
 
+/-! ### The witness for T4: `π(∅) > 1/2`
+
+`x = (0, 1, 2)` and `y = (0, 1, 0)` are uncorrelated in the sample, so adding `x` does not change the fit
+(`Δ = 0`) and only pays the determinant price: by (C.1) (`T5.gamma_insert_div`),
+`γ({0}) / γ(∅) = 1 · ((1 + 4c)/(1 + a))^{-1/2} · 1 = 3^{-1/2} < 1` with `c = a = |x_std|² = 2`. -/
+
+lemma pret_D3 : pret D3 = 1 := by rw [pret, retained_D3]; rfl
+
+lemma xbar_D3 : xbar D3 0 = 1 := by
+  norm_num [xbar, smean, xcol, D3, Fin.sum_univ_three]
+
+lemma ybar_D3 : ybar D3 = 1 / 3 := by
+  norm_num [ybar, smean, yraw, D3, Fin.sum_univ_three]
+
+lemma dcol_D3 : dcol D3 0 = 1 := by
+  unfold dcol ssd
+  rw [show smean (xcol D3 0) = 1 from xbar_D3]
+  norm_num [xcol, D3, Fin.sum_univ_three]
+
+lemma Xstd_D3 (i : Fin 3) : Xstd D3 i 0 = xcol D3 0 i - 1 := by
+  rw [Xstd, xbar_D3, dcol_D3, div_one]
+
+lemma ystd_D3 (i : Fin 3) : ystd D3 i = (yraw D3 i - 1 / 3) / sy D3 := by
+  rw [ystd, ybar_D3]
+
+/-- With no columns, `X_∅ M X_∅ᵀ = 0`. -/
+lemma Aof_empty_mul (M : Matrix (↥(∅ : Finset (Fin 1))) (↥(∅ : Finset (Fin 1))) ℝ) :
+    Aof D3 ∅ * M * (Aof D3 ∅)ᵀ = 0 := by
+  have : IsEmpty (↥(∅ : Finset (Fin 1))) := ⟨fun x => Finset.notMem_empty _ x.2⟩
+  ext i k
+  simp [Matrix.mul_apply]
+
+lemma xx_D3 : T5.xIns D3 0 ⬝ᵥ T5.xIns D3 0 = 2 := by
+  simp only [dotProduct, T5.xIns, Xstd_D3, Fin.sum_univ_three]
+  norm_num [xcol, D3]
+
+lemma cIns_D3 : T5.cIns D3 ∅ 0 = 2 := by
+  unfold T5.cIns T5.BIns
+  rw [Aof_empty_mul, sub_zero, Matrix.one_mulVec, xx_D3]
+
+lemma aIns_D3 : T5.aIns D3 ∅ 0 = 2 := by
+  unfold T5.aIns
+  rw [Aof_empty_mul, sub_zero, Matrix.one_mulVec, xx_D3]
+
+lemma zIns_D3 : T5.zIns D3 ∅ 0 = 0 := by
+  unfold T5.zIns T5.BIns
+  rw [Aof_empty_mul, sub_zero, Matrix.one_mulVec]
+  simp only [dotProduct, T5.xIns, Xstd_D3, ystd_D3, Fin.sum_univ_three]
+  norm_num [xcol, yraw, D3]
+  ring
+
+lemma deltaIns_D3 : T5.deltaIns D3 ∅ 0 = 0 := by
+  rw [T5.deltaIns, zIns_D3]; simp
+
+/-- `γ({0}) / γ(∅) = 3^{-1/2} < 1`. -/
+theorem gamma_ratio_D3 : modelPrior D3 {0} * mS D3 {0} / (modelPrior D3 ∅ * mS D3 ∅) < 1 := by
+  have h := T5.gamma_insert_div D3 (S := ∅) (j := 0) (Finset.notMem_empty 0)
+    (by rw [Finset.insert_empty]; exact singleton_mem_Omega_D3)
+  rw [Finset.insert_empty] at h
+  have hQ : 0 < 2 * b0 + QS D3 ∅ := by
+    have := b0_pos; have := QS_nonneg (by norm_num) D3 ∅; linarith
+  rw [h, cIns_D3, aIns_D3, deltaIns_D3, pret_D3, sub_zero, div_self hQ.ne', Real.one_rpow, mul_one,
+    Finset.card_empty]
+  norm_num
+  exact Real.rpow_lt_one_of_one_lt_of_neg (by norm_num) (by norm_num)
+
+/-- **The witness for T4**: `π(∅ ∣ D3) > 1/2`. -/
+theorem half_lt_piPost_D3 : 1 / 2 < piPost D3 ∅ := by
+  rw [Thm4.Positive.piPost_eq D3 validData_D3, if_pos empty_mem_Omega_D3]
+  have hZ : Zev D3 = modelPrior D3 ∅ * mS D3 ∅ + modelPrior D3 {0} * mS D3 {0} := by
+    unfold Zev
+    rw [Omega_D3, Finset.sum_pair (Finset.singleton_ne_empty 0).symm]
+  have h0 : 0 < modelPrior D3 ∅ * mS D3 ∅ := T5.gamma_pos (by norm_num) empty_mem_Omega_D3
+  have h1 : 0 < modelPrior D3 {0} * mS D3 {0} := T5.gamma_pos (by norm_num) singleton_mem_Omega_D3
+  have hr := gamma_ratio_D3
+  rw [div_lt_one h0] at hr
+  rw [hZ, lt_div_iff₀ (by linarith)]
+  linarith
+
 /-! ## 3. A joint experiment satisfying `RunLaw` -/
 
 /-- `λ = U[0,1)^{⊗ℕ}`, the law of one island stream. -/
@@ -179,7 +261,7 @@ def runPs {n p : ℕ} (R : ℕ) (P : Measure (Data n p)) : Measure (Data n p × 
 
 theorem runLaw {n p R : ℕ} (P : Measure (Data n p)) [IsProbabilityMeasure P] (ss : SamplerSettings p)
     (c : Calib) : RunLaw (runPs R P) (runE n p R ss c) := by
-  haveI hlam : IsProbabilityMeasure lam := by unfold lam; infer_instance
+  have hlam : IsProbabilityMeasure lam := by unfold lam; infer_instance
   have hstream : ∀ r : Fin R,
       MeasurePreserving (fun ω : Data n p × (Fin R → ℕ → ℝ) => ω.2 r) (runPs R P) lam := fun r =>
     (measurePreserving_eval (fun _ : Fin R => lam) r).comp
@@ -189,7 +271,7 @@ theorem runLaw {n p R : ℕ} (P : Measure (Data n p)) [IsProbabilityMeasure P] (
       meas_dat := measurable_fst
       meas_cal := measurable_const
       meas_deliv := measurable_const
-      meas_ss := fun _ => MeasurableSet.const _
+      meas_ss := fun ss' => MeasurableSet.const (ss = ss')
       meas_branch := MeasurableSet.univ
       iid := fun r => ?_
       indep := fun r => ?_ }
