@@ -156,3 +156,9 @@ All six findings applied with the exact replacement text of this review; only `A
 Gates after the edits: `lock_check.py 70c94d05` LOCK CHECK PASS (NOTE 2d, 2f as expected); `build_check.sh`: 0 errors, 0 undefined,
 0 multiply defined, 0 bibtex warnings, **172 pages**; the two overfull boxes (1.6pt, 1.5pt) are unchanged and lie in
 `A4_cor2g_part2.tex` (log after l.909), none in the two edited files; LF endings in both files.
+
+## Post-fix confirmation (b9ea406b)
+
+**CONFIRMED** (F-G, non-author, 2026-12-09). `git diff 37774167 b9ea406b -- Manuscript/` touches only `A0r_frame.tex` (lines 3, 7–8, 17–18, 52) and `A1_thm1.tex` (lines 106–108, 141): exactly finding 1 and nits 2–6, each with the replacement text of this review, and nothing else; HEAD 88fe6d6b has the same manuscript tree as b9ea406b.
+The result reads correctly: $U$ and $a_c=U^\top a$ are defined before first use and give $X_{c,S}^\top X_{c,S}=G_S$; no mathematics, statement or constant changed.
+Gates rerun by me at b9ea406b: `lock_check.py 70c94d05` LOCK CHECK PASS; `build_check.sh` 0 errors / 0 undefined / 0 multiply defined / 0 bibtex warnings, 172 pages, the same 2 overfull boxes outside the pod files.

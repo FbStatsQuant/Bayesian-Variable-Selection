@@ -63,3 +63,11 @@ This memo is an index. The details are in the per-commit memos it points to.
 
 R2: `W_C2A.md` §6, "Order for a matched proof". R1: `W_C2B.md` §6, items 1–11 (the testing inequality and the
 Gaussian ball bound dominate). Shared first: `gamma_lower`, `evidence_lower` (A0r:test(a)), `noise_event` (A0r:noise).
+
+## 7. Rulings after the bundle (Theory manager, 2026-12-09)
+
+- lem:B-gram strengthened (quadratic form added); its λ_min floor clause, cited by A5_cor3.tex l.465–466 (Cor 3), is
+  verbatim. Lean `gram_floor_one` keeps its statement (byte-identical at 374c3c9b and 0452d4495), so Cor 3's Lean is
+  unaffected. Lock check NOTE 2g allows exactly this change (tamper-tested).
+- Follow-ups merging after the bundle: commit 2c′ (U9, U4, P1; zero-Lean) and commit 2d (lem:B-aux-ridge,
+  lem:B-aux-prior, lem:B-aux-tail deleted after Pod 1's merge; zero-Lean).

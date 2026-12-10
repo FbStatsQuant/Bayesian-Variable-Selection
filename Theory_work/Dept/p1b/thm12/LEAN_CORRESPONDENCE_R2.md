@@ -161,3 +161,26 @@ The whole files `ThmS/Statement.lean` and `ThmD/Statement.lean` are also byte-id
 None of these changes a row above. The explicit basis matches Lean's `LX.exists_contrastBasis` ($V^\top V=1$, $VV^\top=$ centring), as used in `Frame.testing_draw_set`.
 
 **Reading of the brief:** "frame F1–F3" was read as the frame's setting and conditions, `A0r:joint` and `A0r:test` (rows F1, F2, F10–F13). All `A0r:*` items are covered in §1 either way.
+
+## 7. 2c′ update (d23e0427)
+
+Paper commit 2c′ is `d23e0427` (`theory/p1b-thm12-2cprime`), checked with `git diff 25606ee7 d23e0427 -- Manuscript/`. It touches `A1_thm1.tex` (rows U4 and U9) and makes a one-clause wording change in `A2_thm2.tex` (P1). The Lean side is still `0452d4495`, read only. (The manuscript diff `37774167..25606ee7` is the wording pass already recorded in the working-tree note of §6; no row changes from it.)
+
+| # | New paper text (d23e0427) | Lean declaration(s) (file:line at 0452d4495) | Old status | **New status** |
+|---|---|---|---|---|
+| U4 | `eq:B-aux-CX` now defines $C_X:=(\sqrt H+\sqrt{32})^2$ with $H=35(3A+5)+6$, and `lem:B-aux-core` is stated at this $C_X$ only. Removed: "let $C_X$ be any number $\ge C_X^\circ$", the sentence "It is enough to take $C_X=C_X^\circ$ … $\mathcal U_t$ decreases …", and the separate choice "$C_X:=C_X^\circ$" in §A1:sec:const. No `C_X^\circ` is left in `Manuscript/` (git grep at d23e0427) | `CX0` Dist/Tests/Main.lean:22 (`(√(35(3A+5)+6) + √32)^2`); `lemmaX_tests` Main.lean:488 (`badX … (CX0 A) 32 t`); `dist1_good_tests` Dist/Dist1Tests.lean:38 (`CX := CX0 A`, `Cs = √(CX²+CX/2+1)`) | DOCUMENTED DIFFERENCE | **SAME** |
+| U9 | Step 3(c), size test, now follows the Lean route: only $v\ge\frac12$ is used; on $\mathcal G$, $\lVert P_S(x-\mu_c)\rVert^2\le\mathsf R^2$; $P_S(x-\mu_c)=X_{c,S}(\theta-\theta_0)$ with $\theta_0=G_S^{-1}X_{c,S}^\top(\mu_c-\sqrt v\,g)$; θ-ellipsoid volume $\pi^{k/2}\mathsf R^k/\{\Gamma(\frac k2+1)\sqrt{\det G_S}\}$; slab density $\le(2\pi nv)^{-k/2}\sqrt{\det(G_S+I)}$; $\det(G_S+I)/\det G_S\le c_D^{-k}$; Tonelli in $(\theta,g)$ and $v$; $(2v)^{-k/2}\le1$, $\Gamma(z+1)\ge z^ze^{-z}$; same bound $(2e\mathsf R^2/(kc_Dn))^{k/2}\le(C_m\log n/n)^{k/2}\le n^{-k/4}<e^{-8t}$ | `DT.test_size_ball` Dist/Tests/Size.lean:429 (hypothesis `hv : 1/2 ≤ v`); `size_core` (private) Size.lean:171 (Tonelli on $(\theta,z)$, the ellipsoid, $P(m-\sqrt v\,e_c z)=A\theta_0$); `sz_arith` (private) Size.lean:74; `DT.gamma_add_one_ge` Size.lean:36; `size_power` (private) Main.lean:164; used in `slice_le` Main.lean:213 with `hvlo` only | DOCUMENTED DIFFERENCE | **SAME** |
+
+**No other row changes status.**
+- The `A2:supersums` parenthetical now reads "beyond it the determinant bound (e) may fail". This applies P1 of §6. Rows F7 and T12 stay LEAN FINER: the paper still states rank exactly $j$, and Lean uses rank $\le j$. The wording now matches the Lean reason for the window, and P1 is closed.
+- U11 (the cover, "$\mathsf I_S\le2e^{-8t}$") is unchanged and stays LEAN FINER.
+- T19 and U22 are unchanged and stay DOCUMENTED DIFFERENCE.
+- No statement, hypothesis or printed constant of Thm 1, Cor 2(i), Thm 2 or Cor 1 changes. The six locked Lean headers are untouched; this is a zero-Lean commit.
+
+**Updated totals (65 rows): SAME 56, LEAN FINER 7, DOCUMENTED DIFFERENCE 2 (T19, U22), MISMATCH 0.**
+
+## 8. lem:B-gram ruling (Theory manager, 2026-12-09)
+
+`gram_floor_one` (`Lean/SmcBvs/Design/B2.lean`): its statement (from `theorem gram_floor_one` to `:= by`) is byte-identical
+at origin/main 374c3c9b and at lean/p1b-thm12 0452d4495 (same md5, b0bb6971…). So the floor that Cor 3 (A5_cor3.tex
+l.465–466) cites is unchanged in Lean; the quadratic form is a new export.

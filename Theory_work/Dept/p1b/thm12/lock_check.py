@@ -182,6 +182,17 @@ for lab in protected:
         continue
     a = statement_block(old_txt[defined_old[lab]], lab)
     b = statement_block(new_txt[defined_new[lab]], lab)
+    if a != b and lab == "lem:B-gram":
+        # Theory manager ruling 2026-12-09 (Cor 3 cites the floor): lem:B-gram may change ONLY by adding the
+        # quadratic-form inequality; the floor clause stays verbatim, same hypotheses and event.
+        old_eq = (r"u^\top G_Tu\ \ge\ \tfrac n4\,\lmin\{\Corr(x_T)\}\,\norm u^2 ,\qquad\text{that is,}\qquad "
+                  r"\lmin(G_T)\ge\tfrac n4\,\lmin\{\Corr(x_T)\}. \end{equation}")
+        new_eq = (r"u^\top G_Tu\ \ge\ \tfrac n2\,(\Theta_Tu)^\top\Corr(x_T)\,(\Theta_Tu)\ \ge\ "
+                  r"\tfrac n4\,\lmin\{\Corr(x_T)\}\,\norm u^2 . \end{equation} "
+                  r"In particular $\lmin(G_T)\ge\tfrac n4\,\lmin\{\Corr(x_T)\}$.")
+        if old_eq in a and a.replace(old_eq, new_eq, 1) == b:
+            print("NOTE 2g: lem:B-gram strengthened by the quadratic form only (ruling); floor clause verbatim")
+            continue
     if a != b and lab == "A2:weights":
         # Theory manager 2026-12-09: item (d) may be removed in commit 2 (cited only by the superseded signed
         # THM2.md Part C); the label, the opening and (a)-(c) must stay verbatim.
