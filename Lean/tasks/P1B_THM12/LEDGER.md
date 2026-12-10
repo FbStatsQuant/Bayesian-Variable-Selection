@@ -51,3 +51,14 @@ Measured with `python Lean/scripts/lean_length.py --ref <ref>`.
 |---|---|---:|---:|---:|---|
 | Baseline | `6207473a` | 16144 / 12619 | 6080 / 4902 | 51901 / 42420 | Base branch at pod start |
 | R1 + R2 verified (old route still present) | `c95875ee0` | 15861 / 12299 | 4549 / 3510 | 60903 / 49884 | Cold gate 3168649: guard=PASS check=PASS. Thm 1 closure 15185 / 12201 (base 16047 / 12842); all six mains 19734 / 15711 (base 22127 / 17744) |
+| Old route deleted (DEL-A, DEL-B; 219 decls / 4,588 code lines) | `0452d4495` | 15096 / 11664 | 4474 / 3451 | 55427 / 45135 | Thm 1 closure 14495 / 11625; all six mains 18969 / 15076. Whole library before the deletions 60903 / 49884 |
+
+## Result vs baseline `6207473ad` (code lines)
+| Scope | Base | Final | Delta |
+|---|---:|---:|---:|
+| Thm 1 (+ Cor 2(i)) closure | 12842 | 11625 | −1217 |
+| Thm 2 (+ Cor 1) closure | 12619 | 11664 | −955 |
+| All six mains | 17744 | 15076 | −2668 |
+| Whole library, same branch before → after the deletions | 49884 | 45135 | −4749 |
+
+Note: the base whole-library figure in the first table (42,420) predates the merges of Thm 3 and later main changes, so it is not comparable with the final whole-library figure.
