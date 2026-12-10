@@ -108,3 +108,7 @@ tex/bib only at commit 1 / commit 2, LF line endings (writers' files come back C
   "Label(s) may have changed" and duplicate-destination warnings also on main alone. Gate A (CT Fable, non-author):
   PASS (GATE_R2_A.md). Gate B Lean correspondence vs origin/lean/p1b-cor2g 43efa33c6 (tag lean-cor2g-short absent):
   CORRESPONDS-WITH-NOTES, 0 blocking (GATE_R2_B.md).
+- HQ ruling SC(c): (a) ACCEPT (paper keeps the Gaussian-shift route; Lean Route B; optional Lean re-proof → Lean Phase 2);
+  N2, N3 onset-only differences ACCEPTED; recorded in STEP_MAP.md. N6 stale pointers fixed (STEP_MAP, HANDOFF, Lean note;
+  Sonnet CT). SC_c_ROUTE diff cancelled (not needed). HQ merges r2 after the Lean Cor 2G merge (lean-cor2g-short on
+  89e152702 after job 3169980).

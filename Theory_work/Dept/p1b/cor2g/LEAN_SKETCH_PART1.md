@@ -1,7 +1,9 @@
 # Corollary 2G, Part I: Lean delta and Lean sketch for commit 2 (R1–R3)
 
+*Pointers updated for the r2 rebase (2026-12-09). The paper was rebased from `theory/p1b-cor2g` (base `aedc6e2a`, tip `7e1dbf97`) onto origin/main `70c94d056` as `theory/p1b-cor2g-r2`. SHA map old → new: `b38933d3` → `c8eb639f8`, `dec0a492` → `5aceba002`, `d4a8c039` → `3a5fefe6f`, `133f4bb1` → `facee96c7`, `877ee3ee` → `393c1c6bd`; pod record `54d9797c5`, gate record `bcbf13689`. This note (v5) was written against the text at commit 2; every lemma and proposition statement it uses is byte-identical in the final paper (commit 3 and its fix), and the .tex line numbers it cites, if any, are not maintained here (see `STEP_MAP.md` for current ones). All Lean spans below are in the frozen tree `lean-cor2g-original` and are not those of the rewritten Lean, which is on `origin/lean/p1b-cor2g` tip `43efa33c6` (tag `lean-cor2g-short` pending; "none has been compiled" below is the status at v5; `lemSC_tail`, which §6 and §9 allow to stay, was removed there as dead code in `2bb144ca8`; the correspondence is checked in `GATE_R2_B.md`). Review commit SHAs in §0 (`0ef12105`, `b835c6a6`, `4b16f4f7`, `17d0720a`) are commits of the old branch `theory/p1b-cor2g`.*
+
 Lead theorist, 2026-12-09, **v5**. Paper text: `Manuscript/jrssb_draft/appendix/A4_cor2g_part1.tex` at commit 2
-(`d4a8c039`). Lean names and spans are those of `LEAN_MAP.md` (tree at tag `lean-cor2g-original`). This pod edits
+(`d4a8c039` = `3a5fefe6f` after rebase). Lean names and spans are those of `LEAN_MAP.md` (tree at tag `lean-cor2g-original`). This pod edits
 nothing under `Lean/`. Lean signatures are sketches in the style of the present files; **none has been compiled**.
 
 v5 answers `REVIEW_LEAN_SKETCH_V4.md` (three blocking findings: reachability of declarations, the second link of
