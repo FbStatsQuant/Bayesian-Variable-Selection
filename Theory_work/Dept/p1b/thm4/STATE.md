@@ -154,3 +154,4 @@ Commit rule: zero-Lean changes land after the manager's OK. Lean-impacting chang
 - B GATE `review/R_B_FABLE.md` (non-author Fable CT): R1 PASS, R2 PASS, R3 PASS-WITH-FIXES (2 fixes applied in 49c90ade), R4 PASS. The Lean memos match d42747274 (R2 memo note updated).
 - B final build is running on 49c90ade.
 - theory/p1b-thm4: main merged in as well.
+- B FINAL BUILD (49c90ade, on main 7719eae4): 176 pp, 0/0/0/0; §A.6 pp.126–143. B is GATE-PASSED and HELD for `lean-thm4-original`.
