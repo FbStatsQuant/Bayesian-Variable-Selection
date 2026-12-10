@@ -63,3 +63,6 @@ Lock list: v0, `Lean/tasks/THM5/THEORY_LOCKS.md` on origin/lean/thm5 (v1 pending
   - lockcheck PASS with the 6 B moves waived in that branch's exceptions file.
 - Next: hand-off memo for B (Sonnet compile), held until the Thm 5 PROOF freeze.
 - HANDOFF_B.md compiled (Sonnet); manager-checked header and lock section. It is sent to the Theory manager and waits for the PROOF-freeze announcement before routing to the Lean Dept.
+- HQ ruling: B2 DROPPED (the paper keeps the pre-B design route, matching Thm5/Design.lean). B2 is re-queued as a joint paper+Lean item.
+  - B-r2 is being built without B2 on a new branch from main.
+  - Dependency check of (C.4)(g), (C.10), B1, B3, (E4)/(E6) and the C2 sentence: assigned to the BC Opus (thread …ed4e8558).
