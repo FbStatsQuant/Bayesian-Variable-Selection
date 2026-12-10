@@ -1861,3 +1861,13 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
 - HQ verified there are 0 smc-lean-* units on Owls.
 - **BQTF HQ notified: "NOTS free"** (22:27, ahead of the 08:00 deadline). **BNP Lean HQ notified: Owls clear**, so the hold_lean exemption is no longer needed.
 - All six result leads and verifiers are stopped. The Lean trim/doc pass runs at normal pace (one Fable CP lead with Opus CP workers), under the 4-cap with the full gates.
+
+## 2026-12-09 late night — T5 experiment: batch B done; E1 verdict ruling (pre-registered rule stands)
+- **Batch B:** rescore 3171720 completed (81 min; MaxRSS 8.0 GiB on 8G, so any rerun requests 12G). 197 delivered fits plus 3 censored timeouts; all checks TRUE. Copied off sha-verified (993 files).
+  - Scratch keeps the A+B fit/visit RDS until the T5 report is signed off (size to be reported; delete within 24 h of sign-off).
+- **E1 main verdict, ruling (i):** the frozen pre-registered §5.3 rule is PRIMARY: non-delivered attempts are charged, denominator 50.
+  - **main_n0200_p10000_snr2: x = 4 > 1, NOT PASSED** (3 timeouts > 72 h: reps 9, 45, 47; 1 genuine miss: rep 12, b = 0.99986, π_ub = 0.291). The other 5 E1 cells PASS.
+  - The delivered-only analysis (x = 1/47, PASS) is reported as a labelled sensitivity analysis only. Option (ii), censoring as primary, is rejected as a post-hoc change to a pre-registered rule.
+  - D11 governs display only; a dated clarification note is added next to D11.
+  - E2b: 4 PASS, 2 not assessable. C0: 2 PASS. Equi: not run (owner decision).
+- Any change to the paper's T5 claims waits for the consultants' sign-off of the report.
