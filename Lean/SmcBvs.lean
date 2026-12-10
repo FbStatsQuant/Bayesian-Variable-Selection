@@ -49,3 +49,13 @@ import SmcBvs.ThmM.PartII
 import SmcBvs.ThmM.PartI
 import SmcBvs.ThmM.PartIII
 import SmcBvs.ThmM.Proof
+import SmcBvs.Cor3.Statement
+import SmcBvs.Cor3.NonVacuity
+import SmcBvs.Cor3.Norms
+import SmcBvs.Cor3.Hellinger
+import SmcBvs.Cor3.PostCond
+import SmcBvs.Cor3.PartIa
+import SmcBvs.Cor3.PartIb
+import SmcBvs.Cor3.PartIIa
+import SmcBvs.Cor3.PartIIb
+import SmcBvs.Cor3.Proof
