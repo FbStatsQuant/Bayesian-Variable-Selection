@@ -1,18 +1,21 @@
 # Phase 1B Status: Corollary 2G Part I (`lean/p1b-cor2g`)
 
-- **Updated:** 2026-12-09 17:35 CT
+- **Updated:** 2026-12-09 18:15 CT
 - **NOTS access:** direct ssh from the desktop fails since ~17:02 CT; use `ssh -J owls nots` (manager, 17:20 CT). Overnight caps to ~08:00 CST 12-10: `LEAN_JOBS_MAX=10`, `LEAN_CORES_MAX=160`, no duplicates, all jobs end before 08:00; Owls only when the manager allocates it.
 - **Pod lead:** Fable 5.2 on Claude Personal (effort high) from 16:55 CT (owner order; no antigravity/Neon agents)
 - **Branch:** `lean/p1b-cor2g`
 - **Base commit:** `1e29223c9` merged (`051224fe` initial base; 18 MAINS incl. Thm 3, `wzs_eq`, `lem_IGint_lintegral`, `Bridge.lean` Hellinger import)
 - **Frozen statement check:** `Statement.lean` (`ec25595fce70dc5b695651ae826190a602bf1f3e`) and `Proof.lean` (`4e0aec1b620f6a9dc11d3eaddddae00eed43a2c9`) verified byte-identical to `lean-cor2g-original`.
 - **NOTS queue (`smclean-p1bc2g-*`):**
-  - Job `3165768` (`b7` on `1c81e9951`): failed on 3 local errors (`Tools.lemSC_net_tail`:2083, `Thresholds.le_or_lt` & `ev_CondI`), fixed in `338fb1835`.
-  - Job `3165847` (`b7r2`, SLURM `smclean-p1bc2g-b7`, commit `338fb1835`): **PASS** (`lake build` exit `0` in `1m29s`, `STATEMENT_LOCK PASS`, `0` sorry/axiom/native_decide) across all 7 bottom modules: `Defs`, `Base`, `Thresholds`, `Tools`, `Adapters`, `Core` (incl. B's §7 `ElabCheck`), and `RowInst` (log `/scratch/fb31/smc_lean/logs/p1bc2g-b7r2-3165847.out`).
-  - Job `3165959` (`w3c`, commit `5b3e29bdf`): `Core` (21 Track C proofs) failed on 2 `linarith` calls in one proof (missing `1 ≤ n`, lines 1443/1449); fixed in `c4a138c7c`.
-  - Job `3166596` (`w45`, commit `c4a138c7c`): `Core` **PASS**, `Dist` **PASS** (first compile), `RowInst` PASS; `Select` 6 errors (`add_le_add_left/right` argument convention ×4, one cast, one set-membership `apply`), fixed in `cd828a271`.
-  - Active job `3167752` (`w6d`, commit `cd828a271`): target `PostResid` (chain `Core, Dist, Select, Bridge, DistInst, PostResid`); log `/scratch/fb31/smc_lean/logs/p1bc2g-w6d-3167752.out`.
-  - Active job `3167754` (`w6i`, commit `fb9e70a4d`): target `SelResid` (chain `Core, Dist, Select, Bridge, SelInst, SelResid`); log `/scratch/fb31/smc_lean/logs/p1bc2g-w6i-3167754.out`.
+  - Earlier jobs: `3165768` (b7, 3 errors), `3165847` (b7r2, PASS bottom 7 modules), `3165959` (w3c, 2 errors in Core), `3166596` (w45: Core/Dist/RowInst PASS, Select 6 errors), `3167754` (w6i: Select/Bridge PASS, SelInst 3 errors). All fixed.
+  - Job `3167752` (`w6d`, commit `cd828a271`): **PASS** — `Core, Dist, Select, Bridge, DistInst, PostResid` (ran 28 min on slow node bc12u33n1).
+  - Warm job `3167994` (`smclean-p1bc2g-iter`, queue `p1bc2g_iter_b`, node bc12u31n2): warm build of `SmcBvs.Cor2G.Proof` at `301024d02` **PASS (rc 0, 0 errors)** — every Part I module and `Cor2G/Proof` compile on the v5 route. Request `r02-prune` (`2bb144ca8`, after dead-code removal) in progress.
+  - Old warm job `3167765` (slow node bc12u33n3): STOP file set; exits by itself.
+  - Scripts (copies of record under `Lean/scripts/nots/`): `p1bc2g_stage_job.sh` (cold targets), `p1bc2g_iter_job.sh` (warm queue), `p1bc2g_final_job.sh` (cold FINAL: Cor2G lock + `statement_guard.sh` + `check.sh`). All exclude `bc12u33n[1-4]` and trap TERM/INT.
+
+## Dead-code removal (`2bb144ca8`)
+- 42 Part I declarations with no reference anywhere in `Lean/SmcBvs` (fixed point over 4 rounds; list in `evidence/PRUNE_LIST.txt`) and the private `ElabCheck` scaffolding of `Core.lean` (130 lines) removed: 752 raw lines. Kept on purpose: `WTF_union_eq_add_WJF` (the (1.1) corollary).
+- **Live-consumer scan (manager order): PASS.** For `origin/main` `8701b9401` and all 31 `origin/lean/*` tips (incl. `thm4` `1413f7c4a`, `thm5` `34d9661a5`, `cor3` `cd9b36b68`, `p1b-thm12` `240087191`, `p1b-thm3-cor2` `3edde5c9c`): no import of `Part1.{Base,Dist,Select,Thresholds,Tools}` and no whole-word use of any removed name outside `Cor2G/Part1`. Full per-branch result with SHAs: `evidence/CONSUMER_SCAN.txt`.
 
 ## Active Holds & Freeze Status
 1. **Interface freeze:** **CLEARED** (`LEAN_SKETCH_PART1.md` v5 @ `17d0720a`; `REVIEW_LEAN_SKETCH_V5.md` @ `9e4d55de` **READY-WITH-NOTES**). Release order §4.2 active.
