@@ -303,9 +303,8 @@ private lemma size_core {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq �
     intro θ
     have hc : Continuous (fun ω : ι → ℝ =>
         (colProj A *ᵥ (A *ᵥ θ + ξ ω - m)) ⬝ᵥ (colProj A *ᵥ (A *ᵥ θ + ξ ω - m))) := by
-      first
-        | exact hF.comp (continuous_const.prodMk continuous_id)
-        | fun_prop
+      have h := hF.comp (Continuous.prodMk_right θ)
+      exact h
     exact measurableSet_le hc.measurable measurable_const
   have hfm : Measurable (Function.uncurry fun (θ : κ → ℝ) (ω : ι → ℝ) =>
       if (colProj A *ᵥ (A *ᵥ θ + ξ ω - m)) ⬝ᵥ (colProj A *ᵥ (A *ᵥ θ + ξ ω - m)) ≤ R ^ 2
@@ -333,7 +332,7 @@ private lemma size_core {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq �
       · simp only [h, Set.indicator_apply, Set.mem_setOf_eq, ↓reduceIte]
       · simp only [h, Set.indicator_apply, Set.mem_setOf_eq, ↓reduceIte]
     rw [hrw, lintegral_indicator_const (hTθ θ)]
-    exact mul_le_mul_of_nonneg_left (measure_mono fun ω hω => hGy (A *ᵥ θ + ξ ω) hω) (zero_le _)
+    exact mul_le_mul_of_nonneg_left (measure_mono fun ω hω => hGy (A *ᵥ θ + ξ ω) hω) zero_le
   -- Step 3: for each noise value, the `θ`-integral is at most `slab_max · vol(ellipsoid)`
   have hstep3 : ∀ ω : ι → ℝ, ∫⁻ θ : κ → ℝ,
       (if (colProj A *ᵥ (A *ᵥ θ + ξ ω - m)) ⬝ᵥ (colProj A *ᵥ (A *ᵥ θ + ξ ω - m)) ≤ R ^ 2
@@ -376,7 +375,7 @@ private lemma size_core {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq �
           exact h
         rw [Set.indicator_of_mem hmem]
         exact ENNReal.ofReal_le_ofReal (hslab θ)
-      · exact zero_le _
+      · exact zero_le
     calc ∫⁻ θ : κ → ℝ,
           (if (colProj A *ᵥ (A *ᵥ θ + ξ ω - m)) ⬝ᵥ (colProj A *ᵥ (A *ᵥ θ + ξ ω - m)) ≤ R ^ 2
             then ENNReal.ofReal (slabG N A v θ) else 0)
@@ -447,7 +446,10 @@ theorem test_size_ball (hn : 3 ≤ n) {X : Fin n → Fin p → ℝ}
     simp only [LX.eC]
     exact (continuous_apply i).sub
       ((continuous_finsetSum _ fun k _ => continuous_apply k).div_const _)
-  have hξ : Continuous (fun z : Fin n → ℝ => Real.sqrt v • LX.eC z) := continuous_const.smul hE
+  have hξ : Continuous (fun z : Fin n → ℝ => Real.sqrt v • LX.eC z) := by
+    first
+      | exact hE.const_smul (Real.sqrt v)
+      | fun_prop
   have h := size_core (stdGaussPi n) (N := n) (by omega) (Aof (DX X) S) hg0 hfl hv m hR
     (fun z => Real.sqrt v • LX.eC z) hξ Gy hGy
   simp only [Fintype.card_coe] at h
