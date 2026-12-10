@@ -1,12 +1,14 @@
-% A0e_design.tex -- random design: design events, window, Gram form of the lower isometry, design lemma
-% (unit T1_design.tex, D5: lem:B-des = prop:B-conc, ruling R6; citations by port/d5_cites.py).
-% Phase 1B, commit 2c (R3): lem:B-des(v) is (DG) only ((ND) and (W) removed); the cutoff m_n(t) and its window
-% bound are removed; Definition def:B-fd, reduced to (E) and (C), which lem:B-des(iv) names, is here.
+% A0e_design.tex -- random design: design events, window, Gram form of the lower isometry, the definition of the
+% energy and coefficient-size conditions, and the design lemma (lem:B-des, also labelled prop:B-conc).
 
 \subsubsection{Random design}\label{sec:B-design}
 
+This section defines the events on which the random design behaves well and gives three lemmas: the size of the
+window (Lemma~\ref{lem:B-window}), the Gram form of the lower isometry (Lemma~\ref{lem:B-gram}) and the properties of
+the design events (Lemma~\ref{lem:B-des}).
+
 \paragraph{Design events.} Let the rows $x_1,\dots,x_n$ be i.i.d.\ copies of $x\in\R^p$, with $2\le p\le n^A$,
-$\Var(x_j)\in(0,\infty)$ for every $j$, and $n\ge3$. For an integer $q\ge1$ put $q':=\min(q,p)$, let $\zeta_i\in\R^p$ be the
+$\Var(x_j)\in(0,\infty)$ for every $j$, and $n\ge3$. For an integer $q\ge1$, let $q':=\min(q,p)$, let $\zeta_i\in\R^p$ be the
 standardised $i$-th row, and let $\mathcal E_1$ and $\mathcal E_2(q)$ be the events of Lemmas~\ref{A2:sampvar}
 and~\ref{A2:isometry}:
 \begin{gather*}
@@ -23,7 +25,7 @@ the \emph{signal event} and the enlarged design event are
   \mathcal E_0:=\Big\{\norm{C\Xr\bstar}^2\le2(n-1)\Var(x^\top\bstar)\Big\},\qquad
   \mathcal E^+_{\rm des}(q):=\mathcal E_{\rm des}(q)\cap\mathcal E_0 .
 \]
-These events are functions of $x_1,\dots,x_n$ only; $\mathcal E_0$ says that the sample variance of the signal
+These events are functions of $x_1,\dots,x_n$ only; the event $\mathcal E_0$ states that the sample variance of the signal
 $x_i^\top\bstar$ is at most twice its population variance. Recall that $\theta^*=D_x\bstar$ on $\{p_{\mathrm{ret}}=p\}$.
 
 \begin{lemma}[Window]\label{lem:B-window}
@@ -39,11 +41,11 @@ $x_i^\top\bstar$ is at most twice its population variance. Recall that $\theta^*
 \end{lemma}
 
 \begin{proof}
-(a) $\lceil u\rceil\le u+1$ and $1<\log3\le\log n$, so $\lceil C_qM\log n\rceil\le(C_qM+1)\log n$: a set of at most
+(a) Since $\lceil u\rceil\le u+1$ and $1<\log3\le\log n$, we have $\lceil C_qM\log n\rceil\le(C_qM+1)\log n$. Hence a set of at most
 $q_n(M)$ predictors, in particular a single one, is a set of at most $c\log n$ predictors with $c=C_qM+1$, and
 Assumptions~A4 and~A5 hold at this window for $n\ge n_c$.
-\par(b) The derivative of $u\mapsto\sqrt u/\log u$ is $(\log u-2)/(2\sqrt u\log^2u)>0$ for $u>e^2$, and $e^2<8$; so the
-function is increasing on $[8,\infty)$ and tends to infinity: $n_M$ is finite, and
+\par(b) The derivative of $u\mapsto\sqrt u/\log u$ is $(\log u-2)/(2\sqrt u\log^2u)>0$ for $u>e^2$, and $e^2<8$, so that the
+function is increasing on $[8,\infty)$ and tends to infinity. Hence $n_M$ is finite, and
 $\sqrt n/\log n\ge\sqrt{n_M}/\log n_M\ge M$ for $n\ge n_M$.
 \end{proof}
 
@@ -57,21 +59,22 @@ In particular $\lmin(G_T)\ge\tfrac n4\,\lmin\{\Corr(x_T)\}$. This holds on the e
 \end{lemma}
 
 \begin{proof}
-On $\mathcal E_1$ every $\hat s_j>0$, so $p_{\mathrm{ret}}=p$. Let $\mathsf Z$ be the $n\times p$ matrix with rows
+We express $G_T$ through the standardised rows and then apply the inequality that defines $\mathcal E_2(q)$.
+On $\mathcal E_1$ every $\hat s_j>0$, so that $p_{\mathrm{ret}}=p$. Let $\mathsf Z$ be the $n\times p$ matrix with rows
 $\zeta_i^\top$. Since $\Xr_j=(\E x_j)\one+\sd(x_j)\mathsf Z_j$,
 \begin{equation}\label{eq:B-aux-zeta}
   C\Xr_j=\sd(x_j)\,C\mathsf Z_j,\qquad X_j=\{\sd(x_j)/\hat s_j\}C\mathsf Z_j,
 \end{equation}
-that is $X_T=C\mathsf Z_T\Theta_T$; since $\mathsf Z^\top C\mathsf Z=\sum_i(\zeta_i-\bar\zeta)(\zeta_i-\bar\zeta)^\top=n\hat\Sigma^\zeta$,
-$G_T=n\Theta_T\hat\Sigma^\zeta_T\Theta_T$. Let $w\in\R^p$ equal $\Theta_Tu$ on $T$ and $0$ elsewhere, so $\abs{\supp w}\le q$,
-and put $a:=-w^\top\bar\zeta$. The variances are positive and finite, so $\E\zeta=0$ and
+i.e.\ $X_T=C\mathsf Z_T\Theta_T$; since $\mathsf Z^\top C\mathsf Z=\sum_i(\zeta_i-\bar\zeta)(\zeta_i-\bar\zeta)^\top=n\hat\Sigma^\zeta$,
+we obtain $G_T=n\Theta_T\hat\Sigma^\zeta_T\Theta_T$. Let $w\in\R^p$ equal $\Theta_Tu$ on $T$ and $0$ elsewhere, so that $\abs{\supp w}\le q$,
+and let $a:=-w^\top\bar\zeta$. The variances are positive and finite, so that $\E\zeta=0$ and
 $\Var(w^\top\zeta)=w_T^\top\Corr(x_T)w_T$. On $\mathcal E_2(q)$,
 \begin{align*}
   u^\top G_Tu=n\,w^\top\hat\Sigma^\zeta w=\sum_i(a+w^\top\zeta_i)^2&\ge\tfrac n2\big\{a^2+\Var(w^\top\zeta)\big\}\\
   &\ge\tfrac n2\,w_T^\top\Corr(x_T)w_T\ge\tfrac n2\,\lmin\{\Corr(x_T)\}\norm w^2 ,
 \end{align*}
-which contains the first inequality of~\eqref{eq:B-aux-centred}, as $w_T=\Theta_Tu$;
-and $\norm w^2=\sum_{j\in T}\{\Var(x_j)/\hat s_j^2\}u_j^2\ge\tfrac12\norm u^2$, because $\hat s_j^2\le2\Var(x_j)$ on $\mathcal E_1$.
+which contains the first inequality of~\eqref{eq:B-aux-centred}, as $w_T=\Theta_Tu$.
+The second inequality follows, since $\norm w^2=\sum_{j\in T}\{\Var(x_j)/\hat s_j^2\}u_j^2\ge\tfrac12\norm u^2$, because $\hat s_j^2\le2\Var(x_j)$ on $\mathcal E_1$.
 \end{proof}
 
 \begin{definition}[Energy and coefficient size]\label{def:B-fd}
@@ -121,41 +124,43 @@ On $\mathcal E_{\rm des}(q)$:
 \end{lemma}
 
 \begin{proof}
+We prove (P) and (P$^+$), and then the statements (i)--(v) on the event.
+
 \emph{(P)} Lemma~\ref{A2:sampvar} gives $\P(\mathcal E_1^c)\le4p\,e^{-c_1n/L^4}$ using A4 on single predictors.
-A vector in $\R^p$ has at most $q$ nonzero entries exactly when it has at most $q'$, so Lemma~\ref{A2:isometry}
-gives measurability of $\mathcal E_2(q)$ and $\P\{\mathcal E_2(q)^c\}\le e^{-c_2n/L^4}$ under the stated size condition.
+A vector in $\R^p$ has at most $q$ nonzero entries exactly when it has at most $q'$, so that Lemma~\ref{A2:isometry}
+gives the measurability of $\mathcal E_2(q)$ and $\P\{\mathcal E_2(q)^c\}\le e^{-c_2n/L^4}$ under the stated size condition.
 A union bound and $c_2<c_1$ give (P). Let $n_B(s,A,L)$ be the least integer $\ge3$ such that
-$(C_q\sqrt N+1)(1+A\log N)\le c_2N/L^4$ for every $N\ge n_B$. It exists since $\sqrt N\log N=o(N)$ and is independent of $M$.
+$(C_q\sqrt N+1)(1+A\log N)\le c_2N/L^4$ for every $N\ge n_B$. This integer exists, since $\sqrt N\log N=o(N)$, and it does not depend on $M$.
 For $q=q_n(M)$ and $M\log n\le\sqrt n$, we have $q'=q\le C_q\sqrt n+1$ and $p\le n^A$, hence
 \begin{equation}\label{eq:B-window-entropy}
   q'\log(ep/q')\le(C_q\sqrt n+1)(1+A\log n)\le c_2n/L^4\qquad(n\ge n_B).
 \end{equation}
 
-\emph{(P$^+$)} Write $U_i=x_i^\top\bstar$, $\bar U=n^{-1}\sum_i U_i$ and $\varsigma^2=\Var(U_i)$. Then
+\emph{(P$^+$)} We write $U_i=x_i^\top\bstar$, $\bar U=n^{-1}\sum_i U_i$ and $\varsigma^2=\Var(U_i)$. Then
 \begin{equation}\label{eq:B-aux-signal}
   \norm{C\Xr\bstar}^2=\sum_i(U_i-\bar U)^2\le\sum_i(U_i-\E U_i)^2 .
 \end{equation}
-If $\varsigma=0$, the signal is constant almost surely and $\P(\mathcal E_0^c)=0$. Otherwise
+If $\varsigma=0$, the signal is constant almost surely and $\P(\mathcal E_0^c)=0$. Otherwise, the variables
 $\xi_i=(U_i-\E U_i)/\varsigma$ are i.i.d.\ with second moment one. Taking $w_j=\beta_j^*\sd(x_j)/\varsigma$ gives
-$\xi_i=w^\top\zeta_i$ with $\abs{\supp w}\le q'$, so A4 gives $\E e^{\lambda\xi_i}\le e^{L^2\lambda^2/2}$.
+$\xi_i=w^\top\zeta_i$ with $\abs{\supp w}\le q'$, so that A4 gives $\E e^{\lambda\xi_i}\le e^{L^2\lambda^2/2}$.
 The upper-tail bound in the proof of Lemma~\ref{A2:sampvar} gives $\P\{\sum_i\xi_i^2\ge4n/3\}\le e^{-c_1n/L^4}$.
 Since $4n/3\le2(n-1)$, \eqref{eq:B-aux-signal} gives the same bound for $\P(\mathcal E_0^c)$.
 A union bound with (P) proves (P$^+$), since $c_2<c_1$ and $4p+2\le5p$ for $p\ge2$.
-Under A2, $\sz\le p$ and $\sz\le s<C_q\le C_qM\log n$ for $M\ge1$, $n\ge3$, so $\sz\le q_n(M)$.
+Under A2, $\sz\le p$ and $\sz\le s<C_q\le C_qM\log n$ for $M\ge1$, $n\ge3$, so that $\sz\le q_n(M)$.
 
-\emph{(i)--(iii)} On $\mathcal E_1$, $\hat s_j^2\ge\Var(x_j)/2>0$ and $\theta^*_j=\hat s_j\beta^*_j$, proving (i).
-For (ii), take $a=-w^\top\bar\zeta$ in the defining inequality for $\mathcal E_2(q)$ to obtain
+\emph{(i)--(iii)} On $\mathcal E_1$, $\hat s_j^2\ge\Var(x_j)/2>0$ and $\theta^*_j=\hat s_j\beta^*_j$, which proves (i).
+For (ii), we take $a=-w^\top\bar\zeta$ in the defining inequality for $\mathcal E_2(q)$ to obtain
 $w^\top\hat\Sigma^\zeta w\ge\tfrac12\Var(w^\top\zeta)=\tfrac12w^\top\Corr(x)w$.
-For (iii), A5 gives $\lmin\{\Corr(x_T)\}\ge c_\psi/n$, so Lemma~\ref{lem:B-gram} gives $\lmin(G_T)\ge c_\psi/4\ge g_0$.
+For (iii), A5 gives $\lmin\{\Corr(x_T)\}\ge c_\psi/n$, so that Lemma~\ref{lem:B-gram} gives $\lmin(G_T)\ge c_\psi/4\ge g_0$.
 
 \emph{(iv)} On $\mathcal E_0$, A6 gives $\norm\mu^2\le2(n-1)\Var(x^\top\bstar)\le2(n-1)\bar\kappa\,\sigs^2$.
-If $\sz=0$, $\theta^*=0$. Otherwise (i) gives $\mu=X_{\Sz}\theta^*_{\Sz}$ and (iii) gives
+If $\sz=0$, then $\theta^*=0$. Otherwise, (i) gives $\mu=X_{\Sz}\theta^*_{\Sz}$ and (iii) gives
 $\norm\mu^2=(\theta^*_{\Sz})^\top G_{\Sz}\theta^*_{\Sz}\ge g_0\norm{\theta^*}^2$.
 The two bounds follow since $M_E=2\bar\kappa$ and $M_C=M_E/g_0$. Dividing $\bstar$ and $\sigs$ by $\sigs$
-preserves $\mathcal E_0$ and $\Var(x^\top\bstar)/\sigs^2$, giving the stated unit-noise bounds.
+preserves $\mathcal E_0$ and $\Var(x^\top\bstar)/\sigs^2$, which gives the stated unit-noise bounds.
 
-\emph{(v)} Put $c_D:=g_0/(1+g_0)$. Adjoin the elements of $J$ to $S$ one at a time.
-At each addition the enlarged Gram matrix has minimum eigenvalue at least $g_0$ by (iii), so
+\emph{(v)} Let $c_D:=g_0/(1+g_0)$. We adjoin the elements of $J$ to $S$ one at a time.
+At each addition, the enlarged Gram matrix has minimum eigenvalue at least $g_0$ by (iii), so that
 Lemma~\ref{A2:smoother}(e) bounds the determinant ratio below by $((n+1)g_0+1)/(1+g_0)\ge c_D(n+1)$.
 Multiplying these bounds (with the empty product for $J=\emptyset$) gives (DG),
 \begin{equation}\label{eq:B-des-dg}
