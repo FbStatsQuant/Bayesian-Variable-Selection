@@ -12,7 +12,7 @@ condition by its number in the cited paper. Necessity, sharpness and worked exam
 Appendix~\ref{app:assumptions}. Table~\ref{tab:uses}, at the end of the section, collects the uses.
 
 The results for a correctly specified model (Sections~\ref{sec:res-dist}--\ref{sec:res-select}) require only
-Sections~\ref{sec:asm-model}--\ref{sec:asm-id}, and a reader may turn to them first.
+the assumptions of Sections~\ref{sec:asm-model}--\ref{sec:asm-id}; a reader may turn to those results first.
 Sections~\ref{sec:asm-mis}--\ref{sec:asm-gen} are used only under misspecification (Section~\ref{sec:res-mis}), and
 Sections~\ref{sec:asm-smc}--\ref{sec:asm-bridge} only for the sampler
 (Sections~\ref{sec:res-t4}--\ref{sec:res-t5}).
@@ -39,8 +39,10 @@ range.
 Assumption A2 states that only a few predictors matter, however many predictors there are. A bound on the number of
 nonzero coefficients that does not grow with $n$ is standard: it is the strict sparsity condition~(4) of
 \citet{SongLiang2015}, Condition~4.3 of \citet{NarisettyHe2014} and the setting of
-\citet[Section~2]{JohnsonRossell2012}. A2 is used together with A1, and the selection results add $\sz\ge1$ in
-their own statements; where A9$'$ or A9$''$ replaces A1, A10 replaces A2.
+\citet[Section~2]{JohnsonRossell2012}. Because $\sz$ may vary with $n$, a constant that depends on the size of the true
+model is taken as its maximum over the sizes in this range, so that it depends on $s$ only; the constant
+$c_0(s,A)$ of~\eqref{eq:csel} is an example. A2 is used together with A1, and the selection results add
+$\sz\ge1$ in their own statements; where A9$'$ or A9$''$ replaces A1, A10 replaces A2.
 
 \begin{asm}{A3}{Dimension}
 $2\le p\le n^A$ for a fixed $A\ge1$.
@@ -56,8 +58,10 @@ and~\ref{cor:coef} (Part~II).
 \medskip
 The next two assumptions are required on \emph{sparse sets}, i.e.\ sets of at most $c\log n$ predictors, in the
 following form: for every fixed $c>0$ there is $n_c$ such that, for $n\ge n_c$, the condition holds for all sets of
-at most $c\log n$ predictors, with constants $L$ and $c_\psi$ that do not depend on $c$. The index $n_c$ is a
-property of the sequence of laws. Each theorem uses only one window $c$.
+at most $c\log n$ predictors, with constants ($L$ in A4 and $c_\psi$ in A5) that do not depend on $c$. The index
+$n_c$ is a property of the sequence of laws. We call the bound on the size of the sets on which a condition is
+required its \emph{window}; here the window is $c\log n$, and we refer to it by $c$. Each theorem uses only one
+window $c$.
 
 \begin{asm}{A4}{Sub-Gaussian predictors}
 Every predictor has positive finite variance. There is a fixed $L\ge1$ such that, for every fixed $c>0$, there is
@@ -128,9 +132,9 @@ Put $j_0:=\lceil(2A+1)\sz\rceil+1$.
 \end{asm}
 Part~(a) states that the true predictors, together with any small group of other predictors (about $(2A+1)$ times
 the size of the true model), are not nearly collinear. Part~(b) states that every true standardised effect exceeds
-$\sqrt{\log(p\sqrt n)/n}$ by a large enough fixed factor. This is a \emph{sufficient} threshold for the present
-posterior, and not a limit for all methods; its $\sqrt{\log p/n}$ part is the order below which no method recovers
-the support uniformly over unknown support locations when $p$ grows polynomially
+$\sqrt{\log(p\sqrt n)/n}$ by a large enough fixed factor. This threshold is \emph{sufficient} for the present
+posterior; it is not a limit for all methods. Its $\sqrt{\log p/n}$ part, however, is the order below which no
+method recovers the support uniformly over unknown support locations when $p$ grows polynomially
 \citep[Theorem~2]{WainwrightIT2009}. Part~(a) is implied by condition~(4.5) of \citet{ZhangHuang2008}, and
 conditions of its form appear in \citet{YangWainwrightJordan2016},
 \citet{CastilloSchmidtHieberVanDerVaart2015} and \citet{Wainwright2009}; part~(b) has the form and rate of (9a) in
@@ -139,13 +143,15 @@ $1-c/n$ satisfy A5, yet no posterior can tell them apart at the threshold scale.
 sufficient form of part~(a) (it holds for correlation $\rho^{\abs{j-k}}$ with
 $\varphi^2=(1-\abs\rho)/(1+\abs\rho)$ and for equicorrelation $\rho\in[0,1)$ with $\varphi^2=1-\rho$), and the
 comparison with the published conditions are given in Appendix~\ref{app:assumptions}.
-Theorem~\ref{thm:select}(a) uses part~(a), and the threshold of part~(b) predictor by predictor;
-Theorem~\ref{thm:select}(b) and Corollary~\ref{cor:fixed} use both parts, and so do the statements of
-Theorem~\ref{thm:bridge} about the true model (its part C2 with a window and a constant of its own; see
-Table~\ref{tab:uses}). Corollaries~\ref{cor:many}(ii), \ref{cor:manyG} (part~(ii) of each Part)
-and~\ref{cor:coef}~(II-b) use A7$'$ for the candidate problem, i.e.\ anchored at $\SzC$ and with the effects
-$b^{\Cc}_j$ (Part~I of Corollary~\ref{cor:manyG} on the enlarged window of A7$'^{\,\vk}$(a) below when $\vk>1$);
-Corollary~\ref{cor:coef}~(II-a) uses neither part.
+
+
+A7$'$ is used as follows. Theorem~\ref{thm:select}(a) uses part~(a), and it uses the threshold of part~(b)
+predictor by predictor. Theorem~\ref{thm:select}(b) and Corollary~\ref{cor:fixed} use both parts. So do the
+statements of Theorem~\ref{thm:bridge} about the true model; its part C2 has a window and a constant of its own
+(Table~\ref{tab:uses}). For the candidate problem, i.e.\ anchored at $\SzC$ and with the effects $b^{\Cc}_j$,
+A7$'$ is used by Corollary~\ref{cor:many}(ii), by part~(ii) of each Part of Corollary~\ref{cor:manyG} and by
+Corollary~\ref{cor:coef}~(II-b). When $\vk>1$, Part~I of Corollary~\ref{cor:manyG} requires part~(a) on the
+enlarged window of A7$'^{\,\vk}$(a) below. Corollary~\ref{cor:coef}~(II-a) uses neither part.
 
 \subsection{Misspecified models: A8, A9\texorpdfstring{$'$}{'}, A10}\label{sec:asm-mis}
 
@@ -182,8 +188,8 @@ Under A9$'$, the candidates leave normal noise of constant variance. A9$'$ is ex
 with other coefficients and another noise variance, so that the working model is correct for the candidates and the
 only misspecification allowed is that predictors were left out. It does \emph{not} require the predictors to be
 jointly Gaussian. It holds, in particular, whenever A1 holds and $(x_{\Cc},x_O)$ is jointly Gaussian with
-$\Var(x_{\Cc})$ nonsingular, where $O=\Sz\setminus\Cc$ is the set of left-out true predictors. The exact structural
-equivalence, and the cases in which A9$'$ fails (a left-out active binary predictor, a nonlinear conditional mean,
+$\Var(x_{\Cc})$ nonsingular, where $O=\Sz\setminus\Cc$ is the set of left-out true predictors. A condition on the
+left-out signal that is equivalent to A9$'$ under A1, and the cases in which A9$'$ fails (a left-out active binary predictor, a nonlinear conditional mean,
 heteroscedastic noise), are given in Appendix~\ref{app:assumptions}, and Corollary~\ref{cor:manyG} covers part of
 that ground. A9$'$ is used by Corollary~\ref{cor:many} and Corollary~\ref{cor:coef} (Part~II), as a sufficient
 condition; we do not claim that it is necessary.
@@ -204,7 +210,8 @@ and~\ref{cor:coef} (Part~II).
 
 Corollary~\ref{cor:manyG} removes the Gaussian residual of A9$'$ in two ways. Its Part~I keeps a general law and
 imposes two conditions on the residual, light tails (R1) and a limited dependence of its size on the candidates
-(R2); its conclusions then concern a size-capped posterior. Its Part~II concerns the posterior itself, for three
+(R2); its conclusions then concern the size-capped posterior of Section~\ref{sec:res-mis-gen}, i.e.\ the posterior
+with a cap of order at most $\log n$ on the model size in place of $K$. Its Part~II concerns the posterior itself, for three
 explicit families of laws. Both parts start from A9$'$ without its Gaussian clause. We write
 $\tres:=\epsC/\sigC$ for the standardised residual and $\zeta_{\Cc}$ for the standardised candidates.
 
@@ -242,7 +249,8 @@ $E[\epsC^2\mid x_{\Cc}]=\sigC^2$, and nonlinearity and unequal variance draw on 
 substance of the assumption is the bound $\vk<1+1/(2A)$, which is $<1.5$ when $\abs{\Cc}\le n$ and $<1.25$ when
 $\abs{\Cc}\le n^2$. This bound cannot simply be dropped, since for $A(\vk-1)>\tfrac12$ there are laws that satisfy
 every other hypothesis of Corollary~\ref{cor:manyG}, Part~I(ii)(b), and for which exact selection fails
-(Appendix~\ref{app:assumptions}). For one adjusted coordinate, the ratio is the ratio of asymptotic variances of
+(Appendix~\ref{app:assumptions}). For one adjusted coordinate, the ratio of the left-hand side of the display to
+$\sigC^2\,\Var(w^\top\zeta_{\Cc})$ is the ratio of asymptotic variances of
 \citet[Definition~11.4 and Lemma~11.4]{BujaEtAl2019}; the same mechanism appears in
 \citet[Proposition~7]{Rossell2022}, and no published condition has this numerical bound. R2 is used by
 Corollary~\ref{cor:manyG}, Part~I.
@@ -258,7 +266,9 @@ $\vk\uparrow1+1/(2A)$. The assumption is used by Corollary~\ref{cor:manyG}, Part
 
 \medskip
 The three families of Part~II are stated for the law of the candidate data $(x_{\Cc},y)$; in each of them, $C_0$ is
-a fixed constant.
+a fixed constant. In FG-0 the candidates and the response are Gaussian given one three-level candidate, in FG-H
+they are Gaussian given an omitted factor, and in FJ the candidates are jointly Gaussian and the residual is
+independent and bounded.
 
 \begin{asm}{FG-0}{Gaussian candidates and response given one three-level candidate}
 One candidate, written $x_1$ here, takes the values $-1,0,1$ with fixed positive probabilities. The other candidates
@@ -310,10 +320,11 @@ Conditions I1--I5 are idealisations. Exact arithmetic and ideal random numbers (
 idealisations of Monte Carlo theory, which no implementation meets literally; I3 and I4 then hold by construction;
 and I5 defines the experiment as the uninterrupted run. Conditions S1--S6 are properties that the algorithm has by
 construction. The released implementation of the method (version 3.1.1) satisfies D, I3, I4 and S1--S6, given I1
-and I2 where they apply. Its final call is guarded by a time limit, and S6 links the guarded call to the
-uninterrupted run of I5. Multinomial resampling at every stage with independent moves (S1, S2) is the setting of
-\citet{Chopin2004} and \citet{MarionMathewsSchmidler2018}. The independence of the islands is the last clause of
-I2, and it is assumed only where a statement says so.
+and I2 where they apply. Its final call is subject to a time limit, the time guard of Section~\ref{sec:model-output}; we
+refer to this call as the guarded call, and S6 relates it to the uninterrupted run of I5. In S2, a slot is one of
+the $N$ positions of the population of an island, i.e.\ a resampled particle. Multinomial resampling at every stage with independent moves (S1, S2) is the setting of
+\citet{Chopin2004} and \citet{MarionMathewsSchmidler2018}. The clause ``independent islands'' is the last clause
+of I2, and it is assumed only where a statement says so.
 
 % The table follows the paragraph of this subsection; the barrier keeps it before the next subsection
 % (it may leave part of a page empty).
@@ -367,22 +378,25 @@ S6 & \emph{Time guard.} The guarded final call differs from the uninterrupted ru
 \end{table}
 \FloatBarrier
 
-\subsection{Further conditions of Theorem 5}\label{sec:asm-bridge}
+\subsection{Further conditions of \texorpdfstring{Theorem~\ref{thm:bridge}}{Theorem 5}}\label{sec:asm-bridge}
 
 Theorem~\ref{thm:bridge} keeps the conditions of Table~\ref{tab:smc-rows} and adds conditions of three kinds, which
 are listed in Table~\ref{tab:bridge-rows}.
 \begin{itemize}
   \item \emph{Properties of the released implementation} (P1--P5). These specify which models a run scores and
-    stores, and how many neighbour swaps a round makes. The released implementation satisfies them: P4 outright,
+    stores, and how many neighbour swaps a round makes (the number $B$ of Section~\ref{sec:set-smc}, written $B_n$
+    in the large-sample statements). The certified endpoints of P5 are the models at which a local search ends
+    because a full scan finds no strictly better neighbour. The released implementation satisfies them: P4 outright,
     the others given I1, and P1 for a completed fit.
   \item \emph{A definition} (AM). Part C2(ii) of the theorem concerns an \emph{augmented method}, which appends one
     deterministic post-processing step to a completed run: check (H) with its subset closure, both defined below.
     This step leaves the primary estimates of the sampler ($\PIPhat_j$, $\MPMhat$, $\Zhat$ and their island
     versions) unchanged; only the best scored model, the store and the list outputs are computed again, from the
     enlarged scored set. The released implementation does not perform this step: AM defines the augmented method.
-    The statement of part C2(ii) refers to a \emph{release check} for an implementation of the augmented method:
-    conformity with AM; primary estimates and positions of the random-number streams identical with and without
-    the step; and the conditions of Table~\ref{tab:smc-rows} verified again in the new version.
+    The statement of part C2(ii) refers to a \emph{release check} for an implementation of the augmented method.
+    This is a verification of three properties: the implementation conforms to AM; its primary estimates and the
+    positions of its random-number streams are the same with and without the step; and the conditions of
+    Table~\ref{tab:smc-rows} have been verified anew for it.
   \item \emph{A condition on the design} (A7$'^{\,u}$(a)): the small-set floor A7$'$(a) on a larger, still fixed,
     window.
 \end{itemize}
@@ -440,15 +454,18 @@ A7$'^{\,u}$(a) & \emph{Small-set floor on the certificate window.} A7$'$(a) with
 \end{table}
 
 The window condition A7$'^{\,u}$(a) is supported in the same way as A7$'$(a). It is implied by condition~(4.5) of
-\citet{ZhangHuang2008} for centred predictors, with $\varphi^2=\rho_*/\rho^*$, because that condition bounds every
-finite set; conditions of the same type, although they do not coincide with it, are Assumption~B of
+\citet{ZhangHuang2008} for centred predictors, with $\varphi^2=\rho_*/\rho^*$ in their notation, because that
+condition bounds every finite set; conditions of the same type, although they do not coincide with
+A7$'^{\,u}$(a), are Assumption~B of
 \citet{YangWainwrightJordan2016} and condition~A1(3) of \citet{SongLiang2023}. It holds on every window for
 correlation $\rho^{\abs{j-k}}$ with $\varphi^2=(1-\abs\rho)/(1+\abs\rho)$ and for equicorrelation $\rho\in[0,1)$
 with $\varphi^2=1-\rho$.
 
 \subsection{Which result uses which assumption}\label{sec:asm-uses}
 
-Table~\ref{tab:uses} collects the uses. For Theorems~\ref{thm:dist}--\ref{thm:mis} and their corollaries, the
+Table~\ref{tab:uses} collects the uses. The constants $\Csel$ and $\Ccert$, the bound $\underline b$, the target
+$z_n$ and the strong set that appear in it are defined in Section~\ref{sec:results}, with the results that use
+them. For Theorems~\ref{thm:dist}--\ref{thm:mis} and their corollaries, the
 columns separate the conditions on the model and the design from those on identifiability and signal, so that the
 results without any signal condition can be read off the middle column: these are Theorem~\ref{thm:dist},
 Theorem~\ref{thm:mis}, part~(i) of Corollaries~\ref{cor:many} and~\ref{cor:manyG}, and Corollary~\ref{cor:coef},
@@ -510,9 +527,10 @@ Remark~\ref{rem:search} & Thm 2(b) & via Thm 2(b) & D, I1, I4, I5, S5; P1; hypot
 \end{table}
 \FloatBarrier
 
-\paragraph{How to read the large-sample statements.} Every ``for $n\ge n_0$'' in
-Sections~\ref{sec:res-dist}--\ref{sec:res-mis} is a threshold that may depend on the fixed constants \emph{and} on
-the thresholds $n_c$ of A4--A5 at the one window $c$ that the result uses. When the beta-min condition A7$'$(b)
+\paragraph{How to read the large-sample statements.} In
+Sections~\ref{sec:res-dist}--\ref{sec:res-mis}, a statement that holds ``for $n\ge n_0$'' has a threshold $n_0$
+that may depend on the fixed constants \emph{and} on the thresholds $n_c$ of A4--A5 at the one window $c$ that the
+result uses. When the beta-min condition A7$'$(b)
 holds only from some index $n_\beta$ on, the threshold may also depend on $n_\beta$; this happens only in the
 results that assume A7$'$(b). No threshold depends on the constants alone, since a sequence of laws may violate
 A4--A5 for all $n<N$, with $N$ arbitrary. Data sets without a defined posterior count as failures
