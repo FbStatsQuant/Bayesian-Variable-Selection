@@ -2,7 +2,7 @@
 % Label prefix A7:.  Local notation (renamed against clashes inside this file):
 %   \nu_r, \nu          non-visit share (as in Section 4);   \varsigma_n := 0.01+n/2 is the shape of the score;
 %   y, x_j              standardised response and columns of Section 2 (written \tilde y there);
-%   \check y, \check x  augmented vectors of (C.1);  \tilde y := \kappa y is the response in noise units;
+%   \tilde y := \kappa y is the response in noise units;
 %   P_\perp             centring projection;  \mathcal Q_n     set of pairs in (C.4)(d);  \bar k  padded draw bound of Theorem 4.
 \providecommand{\AsevP}{P_{\perp}}
 \providecommand{\AsevQ}{\mathcal Q}
@@ -48,18 +48,16 @@ The joint law of the $R$ streams is left free and may depend on the data.
 
 \begin{lemma}[One island]\label{A7:lemM}
 Write $X=(d,c)$ for the data and the calibration outcome, $\lambda$ for the law of an i.i.d.\ $U[0,1)$ sequence, and
-$U^r$ for island $r$'s final stream. For a measurable $g(d,c,y)$ that is nonnegative or satisfies
-$\abs{g(d,c,y)}\le k(d)$ with $k$ measurable and finite on valid data, put
+$U^r$ for island $r$'s final stream. For a measurable $g(d,c,y)\ge0$ put
 \[
-  \bar g(d,c)=\int g(d,c,y)\,\lambda(dy).
+  \bar g(d,c)=\int g(d,c,y)\,\lambda(dy)\in[0,\infty].
 \]
 Then $\bar g$ is measurable and $\Ez[g(X,U^r)]=\bar g(X)$ almost surely on valid data. Run quantities may be extended by
 zero where a run is undefined.\\
-\textup{(a)} A pointwise bound $\bar g(d,c)\le h(d,c)$ for every valid $d$ and delivered $c$ gives $\Ez g\le h$ on
-$\Ln$, hence $\Es[\ind{\Ln}g]\le\Es[\ind{\Ln}h]$ for nonnegative integrands (and for signed expectations when
-defined).\\
-\textup{(b)} For several islands, bound the quantity pointwise by a sum of single-island terms and apply conditional
-linearity and monotonicity. No common coupling across data sets is required.
+\textup{(a)} A pointwise bound $\bar g(d,c)\le h(d,c)$, with $h$ measurable, for every valid $d$ and delivered $c$ gives
+$\Ez g\le h$ on $\Ln$, hence $\Es[\ind{\Ln}g]\le\Es[\ind{\Ln}h]$.\\
+\textup{(b)} For several islands, bound the quantity pointwise by a sum of nonnegative single-island terms and apply
+conditional linearity and monotonicity. No common coupling across data sets is required.
 \end{lemma}
 \begin{proof}
 Work on valid data, or equivalently restrict its law to that measurable set. By (R-C), for measurable sets $A$ of one
@@ -71,18 +69,14 @@ stream, $B$ of calibration outcomes and $C$ of data,
 Rectangles $C\times B$ generate the sigma-field of the pair, so $U^r$ is independent of $X$ under this law. This is
 written for the stream of one island only, never for the vector of the $R$ streams. For bounded measurable $g$, the
 measurability lemma of Appendix~\ref{app:thm4}, with this pair $X$ and $Y=U^r$
-(Lemma~\ref{A6:lem1}(b)), gives measurability of $\bar g$ and the stated conditional mean. For $g\ge0$,
-apply the bounded result to $g\wedge m$ and let $m\uparrow\infty$. Monotone convergence for the $\lambda$-integrals
-and for the conditional means yields the identity, allowing $+\infty$. For data-bounded signed $g$, apply the result
-separately to $g^+$ and $g^-$: both conditional means are finite at valid $d$. Equivalently, localise on
-$\{k(d)\le m\}$ and exhaust the valid data by these sets. This defines the signed conditional mean even if $k$ has no
-global first moment. Every use below can take nonnegative integrands.
+(Lemma~\ref{A6:lem1}(b)), gives measurability of $\bar g$ and the stated conditional mean. For $g\ge0$, apply the
+bounded result to $g\wedge m$ and let $m\uparrow\infty$. Monotone convergence for the $\lambda$-integrals and for the
+conditional means makes $\bar g$ the increasing limit of measurable functions and yields the identity, allowing $+\infty$.
 
 Validity and the sampler-branch decision are functions of $d$, and delivery is $\{c\ne\partial\}$. Thus $\ind{\Ln}$ is
-measurable with respect to $X$. Multiplying the conditional bound by this indicator and integrating proves (a), with
-the same localisation available for signed integrands. For (b), if $0\le H\le\sum_rh_r(X,U^r)$, then
-$\Ez H\le\sum_r\bar h_r(X)$ for nonnegative $h_r$. Coefficients fixed by $X$, such as $1/R$ and $1/N$, can be
-included in the summands. This argument uses only the stated marginal of each stream.
+measurable with respect to $X$. Multiplying the conditional bound by this indicator and integrating proves (a). For (b),
+if $0\le H\le\sum_rh_r(X,U^r)$ with $h_r\ge0$, then $\Ez H\le\sum_r\bar h_r(X)$. Coefficients fixed by $X$, such as $1/R$
+and $1/N$, can be included in the summands. This argument uses only the stated marginal of each stream.
 \end{proof}
 
 \paragraph{Joint measurability used in Lemma~\ref{A7:lemM}.} By (R-B), split the valid data and the delivered
@@ -355,71 +349,66 @@ $\Ps(C_n\cap E^{\mathrm g})\le\Ps(E)$. Nothing here bounds $\Ps(C_n)$.
     $u^\top(A+E)u\ge\lmin(A)-\norm E$, so $\lmin(A+E)\ge\lmin(A)-\norm E$ (used as ``Weyl's inequality'' in
     Lemma~\ref{A7:design}). And
     $\abs{u^\top Eu}\le\sum_{a,b}\abs{E_{ab}}\abs{u_a}\abs{u_b}\le\tfrac12\sum_{a,b}\abs{E_{ab}}(u_a^2+u_b^2)\le\max_a\sum_b\abs{E_{ab}}$.
-  \item[(E4)] \emph{One more column in least squares.} If $r:=(I-P)x\ne0$ for the projection $P$ on a column space, the
-    projection on the space enlarged by $x$ is $P+rr^\top/\norm r^2$, so the residual sum of squares of $y$ drops by
-    $(r^\top y)^2/\norm r^2=\{x^\top(I-P)y\}^2/\norm{(I-P)x}^2$.
   \item[(E5)] \emph{Gaussian facts.} For $N\sim\Normal(0,1)$ and $\tau>0$:
     $\P(N>\tau)\le e^{-\lambda\tau}\E e^{\lambda N}=e^{-\lambda\tau+\lambda^2/2}$, which is $e^{-\tau^2/2}$ at $\lambda=\tau$;
     so $\P(\abs N>\tau)\le2e^{-\tau^2/2}$. If $\varepsilon\sim\Normal_n(0,I)$ and $\AsevP$ is the centring projection,
     $\norm{\AsevP\varepsilon}^2$ is the sum of the squares of $n-1$ independent standard normal coordinates (in an
     orthonormal basis of $\one^\perp$): mean $n-1$, variance $2(n-1)$.
-  \item[(E6)] Markov's and Chebyshev's inequalities; $\log\{1/(1-x)\}\ge x$ on $[0,1)$; for $n,r>0$,
-    $nr/(n+r)\ge\tfrac12\min\{n,r\}$.
   \item[(E7)] For $X_n\ge0$ with $X_n\to0$ in probability: $\E\min\{1,X_n\}\le\varepsilon+\P(X_n>\varepsilon)$ for every
     $\varepsilon>0$, so $\E\min\{1,X_n\}\to0$. Used wherever a capped conditional bound is integrated.
 \end{itemize}
 
 \begin{lemma}[Design on fixed windows]\label{A7:design}
-Assume A1 (i.i.d.\ rows), A2 ($\abs{\Sz}\le s$), A3, A4 for single predictors, and the population floor $\varphi^2$ on the
-windows $\Sz\cup J$, $\abs J\le w$, for a fixed $w$. There is a fixed $C_D$ such that, with
-$\epsilon_n:=C_DL^2\sqrt{\log(pn)/n}\to0$ and probability tending to one:\\
+Assume A1 (i.i.d.\ rows), A2 ($\abs{\Sz}\le s$), A3, A4 (used at $c=1$, on one or two predictors), and the population
+floor $\varphi^2$ on the windows $\Sz\cup J$, $\abs J\le w$, for a fixed $w$. There are deterministic $\epsilon_n\le\epsilon^*_n$,
+with $\epsilon^*_n\to0$ depending only on $(n,A,L)$, such that, with probability tending to one:\\
 \textup{(i)} $\abs{\hat s_j^2/\Var(x_j)-1}\le\epsilon_n$ for every $j\le p$; so every column is retained, in particular
 every column of $\Sz$;\\
 \textup{(ii)} every entry of the sample correlation matrix is within $\epsilon_n$ of the population one;\\
 \textup{(iii)} $\lmin\{G_T/(n-1)\}\ge\varphi^2-(s+w)\epsilon_n$ for every $T=\Sz\cup J$ with $\abs J\le w$.\\
 More precisely the event $\mathcal E_n$ of \textup{(i)--(iii)} has probability at least $1-4/n$ for $n\ge n_D$, with $n_D$
 depending on $(A,L)$ and on the onset $n_1$ of A4 at $c=1$.
+This bound, and \textup{(i)}, \textup{(ii)} on $\mathcal E_n$, use only A1, A3 and A4.
 \end{lemma}
 \begin{proof}
-Let $\zeta_{ij}$ be the population-standardised entries, $\rho_{jk}=\Corr(x_j,x_k)$,
-$m_{jk}:=n^{-1}\sum_i\zeta_{ij}\zeta_{ik}$, $\bar\zeta_j:=n^{-1}\sum_i\zeta_{ij}$. Rows are i.i.d.\ (A1). Let
-$n\ge\max\{3,n_1\}$.
+Let $\zeta_{ij}$ be the population-standardised entries, $\rho_{jk}=\Corr(x_j,x_k)=\E\zeta_j\zeta_k$,
+$m_{jk}:=n^{-1}\sum_i\zeta_{ij}\zeta_{ik}$, $\bar\zeta_j:=n^{-1}\sum_i\zeta_{ij}$. Rows are i.i.d.\ (A1). Put
+$t_n:=36L^2\sqrt{\log(pn)/n}$, $x_n:=2L\sqrt{\log(pn)/n}$, $\epsilon'_n:=2(t_n+x_n^2)+2/n$ and $\epsilon_n:=4\epsilon'_n$.
+They increase with $p$; let $t^*_n,\epsilon^{\prime*}_n,\epsilon^*_n$ be their values at $p=n^A$, so $\epsilon_n\le\epsilon^*_n\to0$ (A3).
+Let $n_D\ge\max\{8,n_1\}$, with $n_1$ the onset of A4 at $c=1$, be an index from which $t^*_n\le1$ and
+$\epsilon^{\prime*}_n\le\tfrac12$. Let $n\ge n_D$; for $n<n_D$ put $\mathcal E_n:=\emptyset$.
 
-\emph{Step 1.} A4 with $w=e_j$ (one predictor; allowed since $\log n\ge1$) and $\Var(\zeta_j)=1$:
-$\E e^{t\zeta_j}\le e^{L^2t^2/2}$ for all real $t$; $\zeta_j$ is centred. By
-\citet[Proposition~2.5.2, (v)$\Rightarrow$(iv)]{Vershynin2018}, with its absolute constant, $\norm{\zeta_j}_{\psi_2}\le C_0L$,
-$C_0$ absolute.
+\emph{Step 1.} As $\log n\ge2$, A4 at $c=1$ holds for $w=e_j$ and $w=e_j\pm e_k$. So $\zeta_j$ is centred, $\E\zeta_j^2=1$
+and $\E e^{t\zeta_j}\le e^{L^2t^2/2}$ for all real $t$. For $j\ne k$ and $\sigma=\pm1$ let
+$V_\sigma:=\Var(\zeta_j+\sigma\zeta_k)=2+2\sigma\rho_{jk}$; so $V_++V_-=4$. If $V_\sigma>0$,
+$x_\sigma:=(\zeta_j+\sigma\zeta_k)/\sqrt{V_\sigma}$ is centred with $\E x_\sigma^2=1$, and A4 at $t/\sqrt{V_\sigma}$ gives
+$\E e^{tx_\sigma}\le e^{L^2t^2/2}$. If $V_\sigma=0$ ($\rho_{jk}=-\sigma$), $\zeta_j+\sigma\zeta_k$ is centred with variance
+zero, so $\zeta_{ij}+\sigma\zeta_{ik}=0$ for all $i$ almost surely, and no $x_\sigma$ is defined. Each $\zeta_j$ and each
+defined $x_\sigma$ satisfies the hypotheses of Lemma~\ref{A4:lemB} with $c=L\ge1$, with i.i.d.\ copies over the rows.
 
-\emph{Step 2.} By \citet[Lemma~2.7.7]{Vershynin2018}, $\norm{\zeta_j\zeta_k}_{\psi_1}\le C_0^2L^2$. Centring, proved here:
-for a variable $X$ with $\E e^{\abs X/t}\le2$, $\E\abs X/t\le\E(e^{\abs X/t}-1)\le1$, so $\abs{\E X}\le\norm X_{\psi_1}$; a
-constant $c$ has $\norm c_{\psi_1}=\abs c/\ln2$; and $\norm\cdot_{\psi_1}$ satisfies the triangle inequality (for
-$a>\norm X_{\psi_1}$, $b>\norm Y_{\psi_1}$, convexity of the exponential gives
-$\E e^{\abs{X+Y}/(a+b)}\le\tfrac a{a+b}\E e^{\abs X/a}+\tfrac b{a+b}\E e^{\abs Y/b}\le2$). Hence
-$Y_{i}:=\zeta_{ij}\zeta_{ik}-\rho_{jk}$ has $\norm{Y_i}_{\psi_1}\le K_1:=(1+1/\ln2)C_0^2L^2$.
+\emph{Step 2.} $m_{jj}-1=n^{-1}\sum_i(\zeta_{ij}^2-1)$. For $j\ne k$, $4ab=(a+b)^2-(a-b)^2$ and $4\rho_{jk}=V_+-V_-$ give
+$m_{jk}-\rho_{jk}=\tfrac14\sum_{\sigma=\pm1}\sigma\{n^{-1}\sum_i(\zeta_{ij}+\sigma\zeta_{ik})^2-V_\sigma\}$; a degenerate sign
+contributes $0-0$ almost surely (Step~1), so almost surely
+$m_{jk}-\rho_{jk}=\tfrac14\sum_{\sigma:\,V_\sigma>0}\sigma V_\sigma(n^{-1}\sum_ix_{i\sigma}^2-1)$. So if
+$\abs{n^{-1}\sum_ix_{i\sigma}^2-1}\le t_n$ for each defined sign, then $\abs{m_{jk}-\rho_{jk}}\le\tfrac14(V_++V_-)t_n=t_n$.
 
-\emph{Step 3.} For fixed $(j,k)$ the $Y_i$ are independent, centred, with $\psi_1$-norm at most $K_1$. By
-\citet[Corollary~2.8.3]{Vershynin2018},
-$\P(\abs{m_{jk}-\rho_{jk}}\ge t)\le2\exp[-c_Bn\min(t^2/K_1^2,t/K_1)]$, $c_B$ absolute. Take
-$t_n:=K_1a\sqrt{\log(pn)/n}$ with $a:=\sqrt{3/c_B}$. For $n$ with $a\sqrt{\log(pn)/n}\le1$ (true for $n\ge n_D$, since
-$\log p\le A\log n$ by A3) the minimum is $t_n^2/K_1^2$ and the bound is $2(pn)^{-3}$. A union bound over the at most
-$p^2$ pairs: $\max_{j,k}\abs{m_{jk}-\rho_{jk}}\le t_n$ off an event of probability at most $2/n$. Means: by independence
-and Step~1, $\E e^{\lambda n\bar\zeta_j}\le e^{nL^2\lambda^2/2}$, so (Chernoff)
-$\P(\abs{\bar\zeta_j}\ge x)\le2e^{-nx^2/(2L^2)}$. With $x_n:=2L\sqrt{\log(pn)/n}$ this is $2(pn)^{-2}$; the union over
-$p$ predictors has probability at most $2/n$.
+\emph{Step 3.} By Lemma~\ref{A4:lemB}(b) with $\tau=t_n\le1$, each variable $\mathsf x$ of Step~1 has
+$\P\{\abs{n^{-1}\sum_i(\mathsf x_i^2-1)}\ge t_n\}\le2e^{-nt_n^2/(640L^4)}\le2(pn)^{-2}$ ($36^2\ge2\cdot640$). There are at most
+$p+p(p-1)=p^2$ of them ($\zeta_j$; $x_\pm$ for $j<k$), so by Step~2, $\max_{j,k}\abs{m_{jk}-\rho_{jk}}\le t_n$ off an event
+of probability at most $2/n^2$. By Lemma~\ref{A4:lemB}(c), $\P(\abs{\bar\zeta_j}\ge x_n)\le2e^{-nx_n^2/(2L^2)}=2(pn)^{-2}$; the
+union over $p\ge2$ predictors has probability at most $1/n^2$. Let $\mathcal E_n$ be the intersection of the two
+complements and of the almost sure event of Step~2: $\P(\mathcal E_n^c)\le3/n^2\le4/n$.
 
-\emph{Step 4.} On the intersection of the two events: the sample covariance (divisor $n-1$) of $(\zeta_j,\zeta_k)$ is
+\emph{Step 4.} On $\mathcal E_n$: the sample covariance (divisor $n-1$) of $(\zeta_j,\zeta_k)$ is
 $c_{jk}=\tfrac n{n-1}(m_{jk}-\bar\zeta_j\bar\zeta_k)$, so
-$\abs{c_{jk}-\rho_{jk}}\le\tfrac n{n-1}(t_n+x_n^2)+\tfrac1{n-1}\le2(t_n+x_n^2)+\tfrac2n=:\epsilon'_n$. Since
+$\abs{c_{jk}-\rho_{jk}}\le\tfrac n{n-1}(t_n+x_n^2)+\tfrac1{n-1}\le\epsilon'_n$. Since
 $\hat s_j^2/\Var(x_j)=c_{jj}$ (sample variances are equivariant under affine maps),
-$\abs{\hat s_j^2/\Var(x_j)-1}\le\epsilon'_n$. For $\epsilon'_n\le\tfrac12$ (true for $n\ge n_D$) every $\hat s_j>0$, so
-every column is retained, and the sample correlation $\hat r_{jk}=c_{jk}/\sqrt{c_{jj}c_{kk}}$ (also unchanged by the
-affine maps) satisfies
+$\abs{\hat s_j^2/\Var(x_j)-1}\le\epsilon'_n$. As $\epsilon'_n\le\tfrac12$, every $\hat s_j>0$, so every column is retained,
+and the sample correlation $\hat r_{jk}=c_{jk}/\sqrt{c_{jj}c_{kk}}$ (also unchanged by the affine maps) satisfies
 \[
-  \abs{\hat r_{jk}-\rho_{jk}}\le\frac{\abs{c_{jk}-\rho_{jk}}}{\sqrt{c_{jj}c_{kk}}}+\abs{\rho_{jk}}\Big\lvert\frac1{\sqrt{c_{jj}c_{kk}}}-1\Big\rvert\le\frac{\epsilon'_n}{1-\epsilon'_n}+\frac{\epsilon'_n}{1-\epsilon'_n}\le4\epsilon'_n .
+  \abs{\hat r_{jk}-\rho_{jk}}\le\frac{\abs{c_{jk}-\rho_{jk}}}{\sqrt{c_{jj}c_{kk}}}+\abs{\rho_{jk}}\Big\lvert\frac1{\sqrt{c_{jj}c_{kk}}}-1\Big\rvert\le\frac{\epsilon'_n}{1-\epsilon'_n}+\frac{\epsilon'_n}{1-\epsilon'_n}\le4\epsilon'_n=\epsilon_n .
 \]
-Since $L\ge1$, $x_n^2\le4L^2\sqrt{\log(pn)/n}$ and $2/n\le2L^2\sqrt{\log(pn)/n}$ when $\log(pn)\le n$, so
-$4\epsilon'_n\le C_DL^2\sqrt{\log(pn)/n}=\epsilon_n$ with $C_D:=4\{2(1+1/\ln2)C_0^2a+8+2\}$, absolute; and $\epsilon_n\to0$ by
-A3. Statements (i)--(iii) hold with the larger value $\epsilon_n$. This is (i) and (ii).
+This is (i) and (ii). Steps 1--4 use only A1, A3 and A4. (For the record, $\epsilon_n\le328L^2\sqrt{\log(pn)/n}$.)
 
 \emph{Step 5.} With all columns retained, the standardised columns of $T$ are centred with squared norm $n-1$, so
 $G_T/(n-1)$ is the sample correlation matrix of $T$. For $T=\Sz\cup J$, $\abs J\le w$: $\abs T\le s+w$ (A2), both
@@ -431,7 +420,7 @@ the smallest eigenvalue of a symmetric perturbation gives (iii) from the populat
 \begin{lemma}[Improving addition, at $\Ccert(u)=\sqrt{2u}+\sqrt2$]\label{A7:improve}
 Assume A1, A2 with $1\le\sz\le s$, A3, A4, A6, the floor of A7$'$(a) on the window $u$, and A7$'$(b) with a fixed
 $C_\beta$ such that $\varphi\,C_\beta>\Ccert(u)=\sqrt{2u}+\sqrt2$. Then there are an index $n_C$ and events
-$\mathcal G_n$ with $\Ps(\mathcal G_n^c)\le4/n+2/\log^2n+2/\log n$ for $n\ge n_C$, such that, for $n\ge n_C$, on
+$\mathcal G_n$ with $\Ps(\mathcal G_n^c)\to0$ such that, for $n\ge n_C$, on
 $\mathcal G_n$ \emph{every} $S\in\Om$ with $\abs{S\setminus\Sz}\le u$ and $S\not\supseteq\Sz$ has a $j\in\Sz\setminus S$ with
 $S\cup\{j\}\in\Om$ and $\gamma(S\cup\{j\})>\gamma(S)$. \textup{(}$u=16$ in the theorem; the proof is for any fixed
 integer $u\ge1$.\textup{)}
@@ -456,15 +445,15 @@ retained predictors. For $S\in\Om$, $j\notin S$ with $S^+:=S\cup\{j\}\in\Om$, an
 complement gives $\det(I+G_{S^+})=\det(I+G_S)(1+a_j)$. $H_{S^+}=I+(n+1)G_{S^+}$ has the blocks $H_S$,
 $(n+1)X_S^\top x_j$, $1+(n+1)\norm{x_j}^2$, and $(n+1)H_S^{-1}=(G_S+\varepsilon_0I)^{-1}$, so
 $\det H_{S^+}=\det H_S\{1+(n+1)\norm{x_j}^2-(n+1)^2x_j^\top X_SH_S^{-1}X_S^\top x_j\}=\det H_S\{1+(n+1)c_j\}$. \emph{Fit.}
-For $v\in\R^{\abs S}$ let $f_S(v)=\norm{y-X_Sv}^2+(\norm{X_Sv}^2+\norm v^2)/n$. Its minimiser solves
-$\{(n+1)G_S+I\}v=n\,z_S$, that is $v=nH_S^{-1}z_S$, and the minimum is $y^\top y-z_S^\top v=Q_S$. Now
-$f_S(v)=\norm{\check y-\check X_Sv}^2$ with $\check y=(y;0;0)\in\R^{n+n+p}$ and columns
-$\check x_l=(x_l;\,x_l/\sqrt n;\,e_l/\sqrt n)$, which are linearly independent. So $Q_S=\norm{(I-\check P_S)\check y}^2$, and
-adding the column $\check x_j$ lowers it by $\{\check x_j^\top(I-\check P_S)\check y\}^2/\norm{(I-\check P_S)\check x_j}^2$ (the
-denominator is positive; (E4)). With $\check X_S^\top\check X_S=(1+\tfrac1n)(G_S+\varepsilon_0I)$,
-$\check X_S^\top\check y=z_S$, $\check X_S^\top\check x_j=(1+\tfrac1n)X_S^\top x_j$, $\check x_j^\top\check y=x_j^\top y$,
-$\norm{\check x_j}^2=(1+\tfrac1n)\norm{x_j}^2+\tfrac1n$: the numerator is $(x_j^\top B_Sy)^2$ and the denominator is
-$(1+\tfrac1n)c_j+\tfrac1n$. So $Q_{S^+}=Q_S-\Delta_j$. Insert the three ratios in $m(S^+)/m(S)$.
+For $v\in\R^{\abs S}$ let $f_S(v)=\norm{y-X_Sv}^2+(\norm{X_Sv}^2+\norm v^2)/n$; its minimiser $v$ solves $H_Sv=n\,z_S$, and
+the minimum is $y^\top y-z_S^\top v=y^\top y-n\,z_S^\top H_S^{-1}z_S=Q_S$. As $B_S=I-(n+1)X_SH_S^{-1}X_S^\top$, this reads
+$Q_S=\{y^\top y+n\,y^\top B_Sy\}/(n+1)$. Since $\{I+(n+1)X_SX_S^\top\}X_S=X_SH_S$, also $\{I+(n+1)X_SX_S^\top\}B_S=I$, so
+$B_S=\{I+(n+1)X_SX_S^\top\}^{-1}\succ0$ and $c_j\ge0$; the same holds at $S^+$, where $X_{S^+}X_{S^+}^\top=X_SX_S^\top+x_jx_j^\top$.
+So the Sherman--Morrison formula gives
+\[
+  B_{S^+}=B_S-\frac{(n+1)B_Sx_jx_j^\top B_S}{1+(n+1)c_j},\qquad Q_S-Q_{S^+}=\frac n{n+1}\,y^\top(B_S-B_{S^+})y=\frac{n\,(x_j^\top B_Sy)^2}{1+(n+1)c_j}=\Delta_j .
+\]
+Insert the three ratios in $m(S^+)/m(S)$.
 
 \medskip\noindent\textbf{(C.2) Price bound} (any valid data). $\log\{(2p-1-k)/(k+1)\}\le\log(2p)$. Since $\varepsilon_0\le1$,
 $(G_S+\varepsilon_0I)^{-1}\succeq(G_S+I)^{-1}$, so $0\le c_j\le a_j$ ($c_j\ge\norm{(I-P_S)x_j}^2\ge0$), and
@@ -518,7 +507,7 @@ Consequences on $\mathcal G_n$, for $n\ge n_C$:
     $\epsilon_d\le d_n^*:=16/(n\varphi^4)$ and $\varrho_n\le q_n^*:=2^{3/2}\sqrt{c_y}/\{\varphi^3(n-1)\}$, which are
     deterministic.
   \item[(g)] Wherever $\ell_n$ or $\epsilon_n$ enters an inequality marked ``for $n\ge n_C$'', it is used through
-    $\tfrac12\log n\le\ell_n\le(A+\tfrac12)\log n$ and $\epsilon_n\le C_DL^2\sqrt{(A+1)\log n/n}$ (A3). So each such
+    $\tfrac12\log n\le\ell_n\le(A+\tfrac12)\log n$ (A3) and $\epsilon_n\le\epsilon^*_n$ (Lemma~\ref{A7:design}). So each such
     inequality is one between deterministic sequences.
 \end{itemize}
 On $\mathcal G_n$, $n\ge n_C$, fix $S$ as in the lemma. Then $S=A\cup J$ with $A=S\cap\Sz\subsetneq\Sz$ and $\abs J\le u$;
@@ -592,40 +581,20 @@ $\beta_0+\tilde Q_S\le2\{n+r(S)\}$. Hence
 \[
   \text{fit gain}\ \ge\ \frac n2\cdot\frac{\varphi^2r(S)}{16s\cdot2\{n+r(S)\}}\ \ge\ \frac{\varphi^2}{128\,s}\min\{n,r(S)\}\ \ge\ \frac{\varphi^2}{128\,s}(\log n)^2,
 \]
-using $nr/(n+r)\ge\tfrac12\min\{n,r\}$ and $(\log n)^2\le n$. The price is at most $\ell_n+1\le(A+\tfrac12)\log n+1$. So
-$\log\{\gamma(S^+)/\gamma(S)\}>0$ for $n\ge n_C$.
+using $nr/(n+r)\ge\tfrac12\min\{n,r\}$ (as $n+r\le2\max\{n,r\}$) and $(\log n)^2\le n$. The price is at most
+$\ell_n+1\le(A+\tfrac12)\log n+1$. So $\log\{\gamma(S^+)/\gamma(S)\}>0$ for $n\ge n_C$.
 
-\medskip\noindent\textbf{(C.10) Conclusion and deterministic index.} $n_C$ is the least index with
-$n_C\ge\max\{n_D,n_\beta,2(s+u)\}$ from which the finitely many numerical inequalities marked ``for $n\ge n_C$'' hold,
-using the deterministic tests below. They involve only $n$, the fixed constants $(s,u,A,L,\varphi,\bar\kappa,C_\beta)$, the
-onset $n_1$ of A4 (through $n_D$), and the onset $n_\beta$ of A7$'$(b). In particular the choice is uniform in $S$ and in
-the data.
-
-For clarity, let $l_n^-=\frac12\log n$, $l_n^+=(A+\frac12)\log n$, $E_n^*=C_DL^2\sqrt{(A+1)\log n/n}$ and
-$t_n^*=\sqrt{2u l_n^+}$. A3 gives $l_n^-\le\ell_n\le l_n^+$ and $\epsilon_n\le E_n^*$. Use $d_n^*,q_n^*$ from (C.4)(f), and
-write
-\[
-  a_n^*=1-\{1-(s+u)E_n^*/\varphi^2\}\sqrt{1-E_n^*}\sqrt{(n-1)/n},\qquad
-  b_n^*=\{(\log n)^2+\sqrt n\log n+2\log n\,t_n^*+3c_y\}/n.
-\]
-On the range specified below, $0\le\epsilon_1\le a_n^*$ and $\epsilon_2\le b_n^*$. The list of numerical tests for
-$n\ge n_C$ is as follows.
-\begin{enumerate}
-  \item For (C.4)--(C.7), take $n\ge3$, $E_n^*\le1/2$, $(s+u)E_n^*\le\varphi^2/2$, $(n-1)\varphi^2/2\ge1$,
-    $\log n\le\sqrt n$, and $2\log(2s2^s(u+1))+2\log\log n\le u\log n$. These give (b), (e), (f), the least-squares bound in
-    (C.5), and $\tau_n^2\le2u\ell_n\le(t_n^*)^2$. The onsets $n_D$, $n_\beta$ and $2(s+u)$ cover the design event, the last
-    inequality in~\eqref{A7:amp1} and addition feasibility, respectively.
-  \item For (C.8), take $l_n^-\ge1$, $\varphi C_\beta a_n^*+q_n^*\le\eta_0/2$,
-    $(1+d_n^*)(1+b_n^*)\le(1+\eta_0/\sqrt2)/(1+\eta_0/(2\sqrt2))$, and $\eta_0l_n^-/(2\sqrt2)>1$. These ensure the
-    amplitude gap, gain factor and strict score improvement in that order.
-  \item For (C.9), take $d_n^*\le1$, $q_n^*\le1$, $t_n^*+1\le\varphi\log n/(2\sqrt{2s})$, $2t_n^*\le\log n$,
-    $\sqrt n\log n+3c_y\le n$, $(\log n)^2\le n$ and $\varphi^2(\log n)^2/(128s)>l_n^++1$. These give the half-amplitude
-    bound, control the cross term and bound the price uniformly.
-\end{enumerate}
-Every test holds eventually: $E_n^*,d_n^*,q_n^*,a_n^*,b_n^*\to0$, $t_n^*=O(\sqrt{\log n})$, and $\eta_0>0$ is fixed. Thus
-$n_C$ exists without imposing any onset derived from a realised eigenvalue, $p$ or model. For $n\ge n_C$ every indicated
-$S$ on $\mathcal G_n$ admits the feasible, strictly improving $j^*$. Lemma~\ref{A7:design} from $n_D$ and the two noise
-bounds of (C.4) give $\Ps(\mathcal G_n^c)\le4/n+2/\log^2n+2/\log n$.
+\medskip\noindent\textbf{(C.10) Conclusion and deterministic index.} By (f), (g) and $\tau_n^2\le2u\ell_n$, every
+numerical inequality that (C.4)--(C.9) use for $n\ge n_C$ follows from one between deterministic sequences in $n$, which
+involve only the fixed constants $(s,u,A,L,\varphi,\bar\kappa,C_\beta)$. Each of these holds for all large $n$: the
+deterministic bounds $\epsilon^*_n$, $d^*_n$, $q^*_n$ on $\epsilon_n,\epsilon_d,\varrho_n$ and those they give for $\epsilon_1,\epsilon_2$ tend to zero, that on $\tau_n$ is
+$O(\sqrt{\log n})$, $\log n\to\infty$, and $\eta_0>0$ is fixed. They are finitely many, so there is a least index
+$n_C\ge\max\{n_D,n_\beta,2(s+u)\}$ from which all of them hold; the onsets $n_D$, $n_\beta$ and $2(s+u)$ cover the design
+event, the last inequality in~\eqref{A7:amp1} and addition feasibility. Thus $n_C$ depends only on these constants, on
+the onset $n_1$ of A4 (through $n_D$) and on $n_\beta$; no onset is derived from a realised eigenvalue, $p$ or model, and
+$n_C$ is uniform in $S$ and in the data. For $n\ge n_C$, by (C.8) and (C.9), every $S$ as in the lemma has on
+$\mathcal G_n$ the feasible, strictly improving addition $j^*$. Finally
+$\Ps(\mathcal G_n^c)\le\Ps(\mathcal E_n^c)+2/\log^2n+2/\log n\to0$ by Lemma~\ref{A7:design} and (C.4)(c),(d).
 
 \medskip
 \emph{Assumptions used.} A1--A4, A6, A7$'$(a) on the window $u$ and A7$'$(b); the proof uses neither A5, nor Theorem~\ref{thm:select}, nor any condition of the sampler.
