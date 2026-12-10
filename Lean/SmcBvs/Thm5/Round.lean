@@ -79,7 +79,7 @@ theorem sum_pathL_mul {X : Type*} [Fintype X] [DecidableEq X] {n : ℕ} (Ps : Fi
   · refine Finset.sum_congr rfl fun rest _ => ?_
     have h := Invariance.chainProb_id_eq_prod n Ps (Fin.cons x rest)
     simp only [Fin.cons_zero, Fin.tail_cons] at h
-    rw [pathL, if_pos (Fin.cons_zero x rest), h]
+    rw [pathL, if_pos (Fin.cons_zero (α := fun _ => X) x rest), h]
   · intro r _ hr
     refine Finset.sum_eq_zero fun rest _ => ?_
     rw [pathL, if_neg (by rw [Fin.cons_zero]; exact hr), zero_mul]
@@ -376,11 +376,12 @@ theorem stepMarg_eq {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerS
       (Invariance.toModelSpec D hD ss).stepKer φ (Invariance.toRevLabel ℓ) S S' := by
   cases ℓ with
   | gibbs j =>
-    exact Invariance.stepProb_eq_stepKer D hD ss φ _ (by simp [Invariance.toRevLabel]) S S' ∅
+    exact Invariance.stepProb_eq_stepKer D hD ss φ (.gibbs j) (by simp [Invariance.toRevLabel]) S S' ∅
   | unifSwap =>
-    exact Invariance.stepProb_eq_stepKer D hD ss φ _ (by simp [Invariance.toRevLabel]) S S' ∅
+    exact Invariance.stepProb_eq_stepKer D hD ss φ .unifSwap (by simp [Invariance.toRevLabel]) S S' ∅
   | nbrSwap b =>
-    exact Invariance.stepProb_eq_stepKer D hD ss φ _ (by simp [Invariance.toRevLabel]) S S' ∅
+    exact Invariance.stepProb_eq_stepKer D hD ss φ (.nbrSwap b) (by simp [Invariance.toRevLabel])
+      S S' ∅
   | indep => exact Invariance.sum_stepProb_indep D hD ss φ S S'
 
 theorem stepMarg_nonneg {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p) (φ : ℝ)
@@ -651,8 +652,8 @@ theorem sum_gibbs_exit_le {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sa
 /-- Splitting a sum over the `RevCore` labels. -/
 theorem sum_stepLabel {p B : ℕ} (f : RevCore.StepLabel p B → ℝ) :
     ∑ ℓ, f ℓ = ∑ j, f (.gibbs j) + (f .uswap + (∑ b, f (.nswap b) + f .indep)) := by
-  rw [← Equiv.sum_comp (RevCore.StepLabel.equivSum p B).symm f, Fintype.sum_sum_type,
-    Fintype.sum_sum_type, Fintype.sum_sum_type, Fintype.sum_unique, Fintype.sum_unique]
+  rw [← Equiv.sum_comp (RevCore.StepLabel.equivSum p B).symm f]
+  simp only [Fintype.sum_sum_type, Fintype.univ_unit, Finset.sum_singleton]
   rfl
 
 /-- **The exits of a round with a fixed order sum to at most `(B+3) ρ_z`.** -/
