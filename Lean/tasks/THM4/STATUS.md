@@ -82,3 +82,14 @@ Thm 4 is FROZEN: tag `lean-thm4-original` = `d4274727`, merged to main. This bra
 - If the cold job fails: fix round through the worker thread "CP Opus NV" (Opus on Claude Personal), new warm job with a fresh queue name (`thm4_iter4`).
 - On PASS: copy the log to `Lean/tasks/THM4/FINAL_NV_3170908_check_log.txt`, record it here, report to the manager (branch, SHA, log, witness axioms, deviations) and STOP. No tag.
 - Note: `origin/main` moved once more after the merge at `ff2a42547` (HQ log file only, no `Lean/`); the merged-tree check is done at merge time by HQ.
+
+## NON-VACUITY FINAL PASS (2026-12-09 20:59 CT)
+
+- **Branch & verified code SHA:** `lean/thm4-nv`, verified code SHA `983cdcac899d716c29edeb90b91fbf3492f1d739` (subsequent commits are docs/log only; `git diff 983cdcac8 -- '*.lean'` is empty).
+- **Job:** NOTS `3170908` (`smclean-thm4nv-chk`, `thm4nv_stage_job.sh 983cdcac899d716c29edeb90b91fbf3492f1d739 final final`), node `bc12u21n3`, 16 CPUs, elapsed `17m 48s` (`staging ok=1 in 576 s`, `check.sh` `7m 8.563s`), `ExitCode 0:0`, `staging dir removed: yes` (`end 2026-12-09T20:59:48-06:00`).
+- **Exact SUMMARY line:** `SUMMARY final 983cdcac899d716c29edeb90b91fbf3492f1d739 mode=final check=PASS extra=PASS`.
+- **`check.sh` FINAL:** `Build completed successfully (9106 jobs)`; source audit `sorry=0, admit=0, native_decide=0, axiom=0`; all **33 MAINS** (`18` prior + `6` `cor_coef_*` + `9` `thm_smc_*`) depend on `[propext, Classical.choice, Quot.sound]`.
+- **Extra audit:** `#check` of the 9 mains and `#print axioms` of all 7 witnesses (`SmcBvs.thm4_nv_fixed`, `SmcBvs.thm4_nv_scored`, `SmcBvs.thm4_nv_part5`, `SmcBvs.thm4_nv_random_fixedN`, `SmcBvs.thm4_nv_random_asymp`, `SmcBvs.thm4_nv_guarded`, `SmcBvs.thm4_nv_worst_case`) all report `[propext, Classical.choice, Quot.sound]`.
+- **Log:** `/scratch/fb31/smc_lean/logs/thm4nv-final-3170908.out` (SHA-256 `7bce0f227c931ced70db1c8acd4c35094a31d2b44b9acc462d138baf8078108d`), copied to `Lean/tasks/THM4/FINAL_NV_3170908_check_log.txt`.
+- **NOTS housekeeping:** warm job `3170645` (`bc12u29n4`) confirmed `COMPLETED` at `20:42:14 CT` (`staging dir removed: yes`); cold FINAL `3170908` (`bc12u21n3`) `COMPLETED` (`staging dir removed: yes`). Zero THM4 jobs running.
+- Final report sent to Manager; STOP (no tag, no archive).
