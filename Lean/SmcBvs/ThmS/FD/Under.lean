@@ -290,7 +290,7 @@ theorem sagainst (h : FDHyp s0 A M g0 c Cw n p q X β Jc) {ε : Fin n → ℝ} (
         mul_le_mul hPD (hF.trans (Real.exp_le_exp.mpr hexp1)) hF0 (Real.exp_pos _).le
     _ ≤ Real.exp (2 * hBar M g0 - 2 * Real.log n) := by
         rw [← Real.exp_add]
-        exact Real.exp_le_exp.mpr (by nlinarith)
+        exact Real.exp_le_exp.mpr (by linarith only [hcl])
     _ = Real.exp (2 * hBar M g0) / (n : ℝ) ^ 2 := by rw [Real.exp_sub, hsq]
 
 end TS
