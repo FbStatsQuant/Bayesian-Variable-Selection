@@ -1647,3 +1647,13 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - Terms: `systemd-run --user --unit=smc-lean-<name> --collect -p MemoryMax=40G taskset -c 70-79 env LEAN_NUM_THREADS=10 lake build`; taskset, not AllowedCPUs; one build at a time; SMC's tree only. A Lean process outside such a unit is killed within 5 s.
   - HQ's OK for the `owls_build.sh` enable flag is given for this window only. The Lean manager holds the one-build lock, and stops a build if Owls's available memory drops below 15 GB.
   - **HQ's obligation:** tell BNP Lean HQ when Owls is clear, by 08:00 CST on 12-10. The same hour, tell BQTF HQ that NOTS is free.
+
+## 2026-12-09 evening — Cor 3 Lean cold FINAL PASS; Thm 5 + Cor 4 Lean CP1 FROZEN
+- **Cor 3 Lean:** cold FINAL job 3168256 PASSED on tree 41ab0e02f (lean/cor3 merged with main 8701b9401). Result: 0 sorry, admit, native_decide or axiom; all 24 mains and the 6 witnesses on [propext, Classical.choice, Quot.sound]; protected diff zero.
+  - Accepted deviations, listed in CP1_cor3.md §6: D-W3-1, D-Ib1/2/3, D-PC1/2/3.
+  - Next: a fresh non-author Fable verifier (CT, or Opus CP if the Fable is out). It must also confirm that D-W3-1 proves exactly the paper's (II-b) Step 2 claim under the same hypotheses and starting index. On PASS, HQ tags lean-cor3-original and merges.
+- **Thm 5 + Cor 4 Lean CP1 FROZEN** at lean/thm5 @ 4eb51d473: Statement.lean plus 17 main headers. Both consultants concur (Opus CP, Fable CT).
+  - HQ's four changes are applied: hP1 is scoped to the list-error conjunct; the launch-event meaning is stated in the code; a new main, `thm_bridge_retained`, bounds P(constant column) ≤ 4/n for n ≥ n_D; and `rem_search_SP` is added.
+  - Two further changes from the non-author fidelity read are confirmed, both of which strengthen the statements: (a) P3 is required only for occupied models of Ω, a weaker hypothesis implied by the paper's P3; (b) guarded delivery is generic in the output type, a generalisation.
+  - Condition for the FINAL verifier: check that the paper's P3 discharges the guard in `cor_visit`, and that `thm_bridge_guarded` at the paper's output record gives the signed C2(i′).
+  - D-T5-1 (constant-column data sets excluded, as in Thm 4) and D-T5-8 (RunLaw encoding) are accepted.
