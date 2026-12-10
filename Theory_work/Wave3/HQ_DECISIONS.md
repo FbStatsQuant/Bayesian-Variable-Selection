@@ -1777,3 +1777,16 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
 - **Order:** Thm 5 (with Pod 6 B) may merge before Thm12 (with the Pod 2 paper) if its verifier passes first, on a main + Thm 5 candidate. Thm 5 cold FINAL 3170210 PASS (44 mains).
 - **Standing rule:** every Lean consumer scan must also cover CHANGED STATEMENTS of shared declarations, not only deleted names.
 - **Pod 2 paper status:** bundle 88fe6d6b → 2c′ 613a03a8 → 2d ed76a13c, all gated. U4 and U9 are resolved to SAME; the combined build is 168 pp. They wait for Thm12.
+
+## 2026-12-09 night — Pod 4 (Thm 4) commit B MERGED; F1–F3 ruling (B′ follow-up)
+- **Merged d78593f6:** A6 only, +48/−67; the paper half of lean-thm4-original.
+  - Correspondence vs d4274727 (non-author Fable CT): 62 steps = 35 SAME, 9 LEAN FINER, 15 DOCUMENTED, 3 flags. Lévy and Mathlib Hoeffding pass the route rule.
+  - (C1) No A6 lemma encoded by Thm 5's live consumers changes. (C2) The R4 lemGauss hypothesis drop is safe.
+  - **HQ's clean build: 172 pp, 0/0/0.**
+- **F1–F3 (pre-existing signed-proof vs frozen-Lean differences): ruling (B).** Pod 4 makes a zero-Lean follow-up B′:
+  - F1 (Lemma 4(b) pairing vs Lean's Gibbs row identity): use the same-length alignment.
+  - F2 (Part 5(d) Step 5): replace the explicit estimate with Slutsky, citing a verified reference, if it is no longer.
+  - F3 (Lemma 2 equality vs Lean ≤): "≤" where only the bound is used. It is also acceptable as the A3 class if changing it costs lines.
+  - Any alignment that comes out longer is registered as a PD-T4 documented difference instead.
+  - Gate: non-author Fable CT, lockcheck, build, correspondence re-check.
+- To Lean: THEORY_HANDOFF.md at the tag is the early 20-module draft (it lists NormalBridge); update it to the 25-module tree in the doc pass.
