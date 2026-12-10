@@ -60,7 +60,6 @@ import SmcBvs.Cor3.PartIIb
 import SmcBvs.Cor3.Proof
 import SmcBvs.Thm4.Statement
 import SmcBvs.Thm4.Proof
-import SmcBvs.Thm4.AnalyticHelpers
 import SmcBvs.Thm4.AbstractCltCore
 import SmcBvs.Thm4.RandomCalibCore
 import SmcBvs.Thm4.PosteriorOrderCore
