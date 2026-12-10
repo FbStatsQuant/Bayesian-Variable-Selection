@@ -45,6 +45,12 @@ trim stage re-proves Design Steps 1–3 by polarisation, B2 returns paired with 
 Not changed: (C.7) (`A7:amp1`, `A7:amp2`; B4 withdrawn, §6), "Joint measurability", Part T, C1, C2(i), C2(i′), C2(ii), Converse,
 `A7:s-search`, `A7:s-visit`.
 
+> **Correction after the Lean-correspondence check against the frozen Lean `a62adb884`** (`LEAN_CORRESPONDENCE_B.md`, note N2). Sections 3–4 below were compiled before the freeze; where they disagree with the frozen Lean, the frozen Lean wins:
+> - `condMeanLE_of_indep` is not used in `Thm5/`. Lean's `OneIsland.lemM` takes `g : α → β → ℝ≥0∞` and proves it by one Tonelli step, so B1 (nonnegative integrands) is compatible.
+> - Read `lean/thm5 @403bb2046` as `@a62adb884`; `ScoreInsert.lean` is identical in both.
+> - B5: Lean does not use the `Nat.find` packaging sketched below. It has `not_addStationary_of_good`, `tests_eventually` and `bad_prob` (explicit budget), with the onset given by an `Eventually`.
+> - Stale Lean docstrings, for the Lean Dept to refresh: "(E4)" in `ScoreInsert.lean` l.9 and l.26, `ImproveBounds.lean` l.13 and CP1 PD-T5-6; the pre-B5 (C.10) description in `Improve.lean` and `ImproveBounds.lean` (F6, F7).
+
 ## 3. Lean delta
 **Nothing changes in the design route.** Lean keeps its current `Thm5/Design.lean` (0 sorry, pre-B route). Items B1, B3, B5 stay.
 

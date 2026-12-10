@@ -74,3 +74,7 @@ Lock list: v0, `Lean/tasks/THM5/THEORY_LOCKS.md` on origin/lean/thm5 (v1 pending
 - RESUMED: Thm 5 Lean cold FINAL PASSED (lean/thm5 @ a62adb88).
   - B r2 (dd8e7c38) merges cleanly with origin/main 2851d40a (merge-tree exit 0; A7 unchanged on main since 70c94d05).
   - Lean-correspondence check: non-author Fable CT (…c84ad8f4) → LEAN_CORRESPONDENCE_B.md.
+- Lean correspondence (non-author Fable CT): CONSISTENT WITH FLAGS.
+  - 93 steps: 59 SAME / 16 LEAN FINER / 18 DOCUMENTED / 0 MISMATCH. The 3 last-closed mains MATCH.
+  - 8 flags (F1–F5 route differences inside tool steps, (iv) reading; F6–F7 stale Lean docstrings; F8 index prose). All go to the manager/HQ.
+  - HANDOFF_B corrected (N2).
