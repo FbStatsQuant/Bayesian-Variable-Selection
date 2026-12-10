@@ -143,6 +143,7 @@ standard axioms only; statement guard.
   the gain `rssRaw_gain_le`, $\log t\le t-1$, the one-model determinant bounds ($d\log(n+1)-\abs S\log2$) and an
   eventual denominator floor. The paper now has $d\log2$ and a convergent $\nu/q_S$; these are differences of
   constants, not of route.
+- A3:ex/A3:odds intermediate constants are sharper than Lean's lemma_F1_ii; no signed statement depends on them (HQ accepted 2026-12-09; optional Lean B2 simplification queued for Lean Phase 2).
 - **Optional simplification** (if wanted): (1) one comparison lemma for a pair $(S,U)$ from `log_scoreW`
   (`PartII.lean:65`), `scoreW_pos` (`:53`), `lemma_F1_o` (`ScoreF1.lean:406`); (2) determinant ratios from
   `Dfac_ratio_le` (`LinAlg/SpectralDet.lean:458`) and `Dfac_ratio_ge_lambdaMin` (`:487`, with $g=1$ and the F1(i)
