@@ -1,12 +1,13 @@
 #!/bin/bash
 # t5_rescore_B.sbatch -- deterministic post-fit target scores for every DONE batch-B attempt (same shape as batch A's
 # job 3115123): regenerates data (md5-checked), reads fit.rds, writes rescore.tsv next to row.tsv. No sampler rerun.
+# Memory: 12G for any future rerun (HQ 2026-12-09): job 3171720 hit MaxRSS 8.0 GiB on an 8G request.
 #SBATCH --job-name=t5resB
 #SBATCH --account=commons
 #SBATCH --partition=commons
 #SBATCH --cpus-per-task=1
 #SBATCH --ntasks=1
-#SBATCH --mem=8G
+#SBATCH --mem=12G
 #SBATCH --time=04:00:00
 #SBATCH --output=/scratch/fb31/t5_exp/logs/t5resB_%j.out
 set -euo pipefail
