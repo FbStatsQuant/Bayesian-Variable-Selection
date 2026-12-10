@@ -210,7 +210,7 @@ lemma zIns_D3 : T5.zIns D3 ∅ 0 = 0 := by
   unfold T5.zIns T5.BIns
   rw [Aof_empty_mul, sub_zero, Matrix.one_mulVec]
   simp only [dotProduct, T5.xIns, Xstd_D3, ystd_D3, Fin.sum_univ_three]
-  norm_num [xcol, yraw, D3] <;> ring
+  norm_num [xcol, yraw, D3]
 
 lemma deltaIns_D3 : T5.deltaIns D3 ∅ 0 = 0 := by
   rw [T5.deltaIns, zIns_D3]; simp
