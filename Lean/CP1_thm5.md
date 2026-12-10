@@ -1,10 +1,11 @@
 # Checkpoint 1: Theorem 5 statement (Lean)
 
-**Status: SUBMITTED to HQ 2026-12-09 18:20; HQ FIRST RULING 18:27 applied (revision R1, §5): D-T5-1 ACCEPTED as a
-declared restriction, D-T5-8 ACCEPTED, one required change (`hP1` local to the list conjunct of
-`thm_bridge_T_large`).** Revision R1 also applies two findings of the independent non-author fidelity read (Opus CP;
-verdict: every main faithful except one undeclared strengthening in `cor_visit`, fixed): P3 guard, guarded delivery
-generic in the output type. Not frozen: HQ's second consultant is still reading. Build record: §4.
+**Status: FROZEN WITH CHANGES by HQ (2026-12-09 18:29 CT; both consultants, Opus CP and Fable CT: FREEZE WITH
+CHANGES; D-T5-1 and D-T5-8 ACCEPTED). The frozen headers are `Thm5/Statement.lean` and the 17 main headers of
+`Thm5/Proof.lean` at `lean/thm5 @ 4eb51d473`** (revisions R1 and R2, §5; NOTS `check.sh --allow-sorry` PASS on that
+commit, §4). Changes to these headers from here on need an HQ ruling. Independent non-author fidelity read (Opus CP)
+done: summary in §5. Outstanding for the FINAL gate (HQ): `Thm5/NonVacuity.lean` (witness truth: `SelAssumptions`,
+`WindowFloor`), in progress.
 
 Task THM5. Manuscript statement: `Manuscript/jrssb_draft/sections/04_main_results.tex` (`\label{sec:res-t5}`
 l.547–608, `\label{thm:bridge}` l.610–744, `\label{cor:visit}` l.765–781, `\label{rem:search}` l.790–819), conditions
@@ -283,6 +284,13 @@ Fixed data (as CP1_thm4 §3): `n = 3`, `p = 1`, `D` with `x = (0,1,2)`, `y = (0,
 
 ## 4. Build record
 
+- 2026-12-09 18:31–18:33 CT, **frozen headers, NOTS `check.sh --allow-sorry`: PASS** (warm job `3167772`, request
+  `lead-005`, commit `4eb51d473`): `Build completed successfully (9090 jobs)`; `sorry` total 26 (17 Thm 5 mains + 9
+  inherited Thm 4 mains), `admit` 0, `native_decide` 0, `axiom` keyword 0; axiom audit read for all 44 MAINS;
+  `CHECK PASSED (checkpoint mode)`. Cold staged job for the same commit: `3168548 smclean-thm5-chk` (label
+  `cp1frozen`), result appended when it ends.
+- Cold staged job `3168274` (label `cp1`, commit `3f4cde391`, the statements as first submitted): **PASS**
+  (`SUMMARY cp1 3f4cde391… mode=checkpoint check=PASS`, log `/scratch/fb31/smc_lean/logs/thm5-cp1-3168274.out`).
 - 2026-12-09 18:14–18:20 CT, **NOTS `check.sh --allow-sorry`: PASS** (warm job `3167772 smclean-thm5-iter`, request
   `lead-003`, commit `3f4cde391` = statement files of `08f3af121`/`7348a66f9` wired into `SmcBvs.lean` and `check.sh`
   MAINS): `Build completed successfully (9086 jobs)`; source audit `sorry` total 24 (15 = the Thm 5 mains in
@@ -337,3 +345,17 @@ Notes added:
   only as declared" (ruled by HQ), D-T5-8 AGREE with the coupling argument written out; junk-value traps (real
   division by zero, `⨆` over `Fin p`, `ofReal`), round indexing of `islandTerms`/`visitRec`/`eRec`, quantifier order
   and inequality directions checked clean; non-vacuity witnesses work (T4 witness: `π(∅) > ½` strictly).
+
+## 6. Revision R2 (HQ freeze changes), commit `4eb51d473`
+
+1. HQ change 1 (`hP1` local to the list conjunct of `thm_bridge_T_large`): done in R1.
+2. HQ change 2: the docstring of `RunSetup.launch` states that `ValidData` means every column non-constant, so data
+   sets with a constant raw column are outside every joint claim.
+3. HQ change 3: new main **`thm_bridge_retained`** (after `thm_bridge_C2i`): under A1, A3, A4 there is `n_D` such
+   that for `n ≥ n_D`, `P n {D | ∃ j, IsConstVec (xcol D j)} ≤ 4/n` (Lemma `A7:design`(i); proved from
+   `T5.Design`). It quantifies D-T5-1 inside Lean: for `n ≥ n_D` the data sets excluded from the launch event by
+   `ValidData` have probability at most `4/n` (`= o(r_n)`). D-T5-1 above is to be read with this qualifier
+   (`n ≥ n_D`, A1, A3, A4); for a general target or a law without A3–A4 the excluded mass is not controlled.
+4. HQ change 4 (addendum): new main **`rem_search_SP`**: P2 on `𝓛_n` (`BlocksScored`) and `s₀ = 1` give
+   `LaunchNull Ps E (S₀ ∉ Sc)`, the signed "(SP) holds" in joint form.
+`check.sh` MAINS now lists 17 Thm 5 mains (44 in total on this branch).

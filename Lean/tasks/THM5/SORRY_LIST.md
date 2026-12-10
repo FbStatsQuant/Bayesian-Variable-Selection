@@ -1,7 +1,8 @@
 # THM5 SORRY_LIST
 
-State 2026-12-09 18:20 CT, `lean/thm5`: **15** (all in `Thm5/Proof.lean`, one per main; statement stage CP1).
-Helper modules merged so far are sorry-free: `SelectionInput`, `ScoreInsert`, `AbstractTransfer`, `Design`.
+State 2026-12-09 18:35 CT, `lean/thm5 @ 4eb51d473` (CP1 frozen): **17** (all in `Thm5/Proof.lean`, one per main).
+Helper modules merged so far are sorry-free: `SelectionInput`, `ScoreInsert`, `AbstractTransfer`, `Design`, `Noise`,
+`Measurable`, `MeasurableRun`, `Round`.
 
 | # | declaration (`Thm5/Proof.lean`) | proved by (module, owner) | state |
 |---|---|---|---|
@@ -20,6 +21,8 @@ Helper modules merged so far are sorry-free: `SelectionInput`, `ScoreInsert`, `A
 | 13 | `cor_visit` | `Visit` (needs `LargeSample`, `Scoring`) | open |
 | 14 | `rem_search` | `Visit` (needs `Scoring`, `SelectionInput`) | open |
 | 15 | `rem_search_P2` | `Scoring` (a1, running) | open |
+| 16 | `thm_bridge_retained` | `Design` (`T5.const_column_prob`, d1 follow-up, running) | open |
+| 17 | `rem_search_SP` | `Visit`/`Scoring` (from 15) | open |
 
 Inherited (not THM5's): 9 `sorry` in `Thm4/Proof.lean` (`lean/thm4 @ 8e1d9766e`); they leave this branch when Thm 4
 merges to main and the manager orders the merge of `origin/main`.

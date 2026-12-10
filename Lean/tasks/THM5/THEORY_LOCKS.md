@@ -1,8 +1,8 @@
-# THM5 → Theory Pod 6: lock list and heavy steps (v0, 2026-12-09 evening)
+# THM5 → Theory Pod 6: lock list and heavy steps (v1, 2026-12-09 18:35 CT; confirmed against the frozen CP1)
 
 From the THM5 Lean lead (`lean/thm5`). Scope: `thm:bridge`, `cor:visit`, `rem:search` and their proofs
-(`appendix/A7_thm5.tex`). **v0 is written from the statement design (`Lean/tasks/THM5/BRIEF.md`) before the CP1 map
-(`Lean/CP1_thm5.md`) is final; v1 will confirm it against the map.** Until the Lean freeze, the items below must keep
+(`appendix/A7_thm5.tex`). **v1: confirmed against the CP1 map `Lean/CP1_thm5.md`, frozen with changes by HQ at `lean/thm5 @ 4eb51d473`
+(17 Lean mains). §1 of v0 stands unchanged; §5 lists what changed.** Until the Lean freeze, the items below must keep
 their label, item letter, mathematical content and constants. Wording, typography and `\todo` notes are free.
 
 ## 1. LOCK LIST
@@ -89,3 +89,17 @@ their label, item letter, mathematical content and constants. Wording, typograph
 
 ## 4. If Theory must move a locked item
 Tell HQ and the Lean manager first; the THM5 lead answers within the hour whether the Lean statement is affected.
+
+## 5. v1 notes (after the CP1 freeze)
+- **Cleared wording edits** (Pod 6 Q1, Q2, answered YES 17:55): explicit `4/n`-type values → "→ 0" in C2(i) and
+  `A7:s-search`; guarded delivery cites `A6:guard`/S6. Commit-B routes B1, B5: YES; B2 (polarisation): fits Lean, the
+  Lean proof of `A7:design` already exists on the current single-predictor route (either paper route is fine).
+- **Now also locked:** `A7:design`(i) in the explicit form "for `n ≥ n_D`, probability of a constant column `≤ 4/n`
+  under A1, A3, A4" is a Lean main (`thm_bridge_retained`, HQ change): keep an explicit bound of this form available
+  in the appendix lemma (the main text need not show it). This supersedes the v0 request about `4/n` for THIS lemma
+  only; `2/log²n + 2/log n`, `C_D`, `1/128` stay free.
+- **Paper-side remark (not a lock):** `04` l.815–816, "On the event that `S₀` lies inside one block, `S₀ ∈ Sc`" needs
+  `|S₀| ≤ K` (P2 scores block submodels of size at most `K`); the appendix has it ("`n ≥ 2s`"). Lean states
+  `2|S| ≤ n` explicitly. A half-sentence in the remark would align the two.
+- **Declared restriction to mention in the manuscript's Lean-correspondence note (HQ ruling):** the formal claim
+  covers only data sets with no constant raw column; at `S₀` the excluded mass is at most `4/n = o(r_n)`.
