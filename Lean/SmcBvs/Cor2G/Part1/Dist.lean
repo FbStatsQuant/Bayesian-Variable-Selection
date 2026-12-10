@@ -217,45 +217,6 @@ lemma chi_tail {α : Type*} [MeasurableSpace α] (ν : Measure α) {s : Set α} 
 
 end P1D
 
-/-- The geometric sum of Lemma 2.1: `∑_{d=1}^{D} p^d · 3e^{-x_d} ≤ 2e^{-t}`. -/
-lemma P1D.geom_S {p : ℕ} (hp : 2 ≤ p) (D : ℕ) (t : ℝ) :
-    ∑ d ∈ Finset.Icc 1 D, (p : ℝ) ^ d * (3 * Real.exp (-((d : ℝ) * (Real.log p + 1) + t))) ≤
-      2 * Real.exp (-t) := by
-  have hp0 : (0 : ℝ) < p := by positivity
-  have hterm : ∀ d ∈ Finset.Icc 1 D, (p : ℝ) ^ d * (3 * Real.exp (-((d : ℝ) * (Real.log p + 1) + t)))
-      = 3 * Real.exp (-t) * Real.exp (-1) ^ d := by
-    intro d _
-    have hpd : (p : ℝ) ^ d = Real.exp (d * Real.log p) := by
-      rw [Real.exp_nat_mul, Real.exp_log hp0]
-    have he1 : Real.exp (-1) ^ d = Real.exp (d * -1) := (Real.exp_nat_mul _ _).symm
-    calc (p : ℝ) ^ d * (3 * Real.exp (-((d : ℝ) * (Real.log p + 1) + t)))
-        = 3 * (Real.exp (d * Real.log p) * Real.exp (-((d : ℝ) * (Real.log p + 1) + t))) := by
-          rw [hpd]; ring
-      _ = 3 * Real.exp (d * Real.log p + -((d : ℝ) * (Real.log p + 1) + t)) := by rw [Real.exp_add]
-      _ = 3 * Real.exp (-t + d * -1) := by congr 2; ring
-      _ = 3 * Real.exp (-t) * Real.exp (-1) ^ d := by rw [Real.exp_add, he1]; ring
-  rw [Finset.sum_congr rfl hterm, ← Finset.mul_sum]
-  have he : Real.exp (-1) < 1 := Real.exp_lt_one_iff.mpr (by norm_num)
-  have he0 : 0 ≤ Real.exp (-1) := (Real.exp_pos _).le
-  have hgeom : ∑ d ∈ Finset.Icc 1 D, Real.exp (-1) ^ d ≤ Real.exp (-1) / (1 - Real.exp (-1)) := by
-    have hI : Finset.Icc 1 D = Finset.Ico 1 (D + 1) := by
-      ext d; simp only [Finset.mem_Icc, Finset.mem_Ico]; omega
-    rw [hI]
-    calc ∑ d ∈ Finset.Ico 1 (D + 1), Real.exp (-1) ^ d
-        ≤ Real.exp (-1) ^ 1 / (1 - Real.exp (-1)) := geom_sum_Ico_le_of_lt_one he0 he
-      _ = Real.exp (-1) / (1 - Real.exp (-1)) := by rw [pow_one]
-  have hval : Real.exp (-1) / (1 - Real.exp (-1)) ≤ 2 / 3 := by
-    have : Real.exp (-1) ≤ 2 / 5 := by
-      have e : Real.exp (-1) = (Real.exp 1)⁻¹ := by rw [Real.exp_neg]
-      rw [e, inv_le_comm₀ (Real.exp_pos 1) (by norm_num)]
-      norm_num
-      linarith [Real.exp_one_gt_d9]
-    rw [div_le_iff₀ (by linarith)]; linarith
-  have h3 : 0 ≤ 3 * Real.exp (-t) := by positivity
-  calc 3 * Real.exp (-t) * ∑ d ∈ Finset.Icc 1 D, Real.exp (-1) ^ d
-      ≤ 3 * Real.exp (-t) * (2 / 3) := mul_le_mul_of_nonneg_left (hgeom.trans hval) h3
-    _ = 2 * Real.exp (-t) := by ring
-
 /-- Union bound over a two-level finite family with a uniform bound in the inner index. -/
 lemma P1D.union_bound {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) {ι κ : Type*} (I : Finset ι)
     (F : ι → Finset κ) (B : ι → κ → Set Ω) (c : ι → ℝ) (hc : ∀ i, 0 ≤ c i)

@@ -21,8 +21,6 @@ def js (pp : SelPar) (s0 : ℕ) : ℕ := j0kappa pp.A pp.vk s0
 
 def Cst (pp : SelPar) (s0 : ℕ) : ℝ := p1_CstarSel s0 pp.A pp.vk
 
-def c0max (pp : SelPar) : ℝ := (Finset.Icc 1 pp.s).fold max 0 fun k => p1_c0Sel k pp.A pp.vk
-
 def cc (pp : SelPar) : ℝ := pp.Cβ ^ 2 / 16
 
 def Omw (p m : ℕ) : Finset (Finset (Fin p)) := univ.filter fun S => S.card ≤ m
@@ -42,19 +40,6 @@ lemma js_ge (hv : pp.Valid) (s0 : ℕ) :
   push_cast
   rw [he]
   linarith only [Nat.le_ceil ((pp.A + 1 / 2) * s0 / thetaKappa pp.A pp.vk)]
-
-lemma c0_le_c0max (s0 : ℕ) (h1 : 1 ≤ s0) (hs : s0 ≤ pp.s) :
-    p1_c0Sel s0 pp.A pp.vk ≤ c0max pp := p1_c0Sel_le_fold pp.A pp.vk h1 hs
-
-lemma c0max_lt_cc (hv : pp.Valid) : c0max pp < cc pp := by
-  have h1 : p1_c0Sel 1 pp.A pp.vk < cc pp := c0Sel_lt_cc hv.Csel_lt le_rfl hv.one_le_s
-  have hc := (p1_c0Sel_pos 1 pp.vk hv.one_le_A).trans h1
-  by_contra! h
-  unfold c0max at h
-  rw [Finset.le_fold_max] at h
-  rcases h with h | ⟨k, hk, h⟩
-  · exact (not_le_of_gt hc) h
-  · exact (not_le_of_gt (c0Sel_lt_cc hv.Csel_lt (mem_Icc.mp hk).1 (mem_Icc.mp hk).2)) h
 
 /-- The selection onset adds the ridge, sample-size and large-increment bounds to the common onset. -/
 structure NII (pp : SelPar) (hv : pp.Valid) (n : ℕ) : Prop where
@@ -630,15 +615,6 @@ theorem tail_le_third_ThetaEps {ε K : ℝ} {s : ℕ} {A cψ κbar varkappa : �
     (hKm : K ≤ KselMax s A varkappa) :
     16 * Real.exp (p1_rhow cψ κbar) * K * ThetaEps ε s A cψ κbar varkappa ^ (-(2 / 3 : ℝ)) ≤ ε / 3 :=
   tail_le_third hε hK hKm (ThetaEps_ge_pow ε s A cψ κbar varkappa) (one_le_ThetaEps ε s A cψ κbar varkappa)
-
-theorem Keps_pos (ε : ℝ) (s : ℕ) {A cψ : ℝ} (κbar varkappa : ℝ) (hA : 0 ≤ A) (hψ : 0 < cψ) :
-    0 < Keps ε s A cψ κbar varkappa := by
-  have hΘ : 1 ≤ ThetaEps ε s A cψ κbar varkappa := one_le_ThetaEps ε s A cψ κbar varkappa
-  have hC : 0 < p1_Cq s A cψ varkappa := p1_Cq_pos s hA hψ
-  have h1 : 0 < ThetaEps ε s A cψ κbar varkappa := by linarith only [hΘ]
-  show 0 < (2 : ℝ) ^ s * (1 + ThetaEps ε s A cψ κbar varkappa * p1_Cq s A cψ varkappa +
-      ThetaEps ε s A cψ κbar varkappa) + ThetaEps ε s A cψ κbar varkappa * p1_Cq s A cψ varkappa
-  positivity
 
 def tailEv (I : P1SelAt pp hv n p S0 m μ bj) (Θ : ℝ) : Set (Data n p) :=
   {D | Θ * ((toP1Par pp hv).Cq * rNKappa n p pp.vk) < I.X.UpsK 0 D} ∪

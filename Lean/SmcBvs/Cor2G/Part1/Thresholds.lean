@@ -31,12 +31,6 @@ theorem thetaKappa_pos {A varkappa : ℝ} (hA : 1 ≤ A) (hv2 : varkappa < 1 + 1
   unfold thetaKappa
   linarith
 
-theorem thetaKappa_le_half {A varkappa : ℝ} (hA : 1 ≤ A) (hv : 1 ≤ varkappa) :
-    thetaKappa A varkappa ≤ 1 / 2 := by
-  unfold thetaKappa
-  have : 0 ≤ A * (varkappa - 1) := mul_nonneg (by linarith) (by linarith)
-  linarith
-
 theorem p1_g0_pos {cψ : ℝ} (hψ : 0 < cψ) : 0 < p1_g0 cψ := by
   unfold p1_g0; positivity
 
@@ -52,11 +46,6 @@ theorem p1_cD_lt_one {cψ : ℝ} (hψ : 0 < cψ) : p1_cD cψ < 1 := by
   linarith
 
 theorem p1_cD_eq (cψ : ℝ) : p1_g0 cψ / (1 + p1_g0 cψ) = p1_cD cψ := rfl
-
-theorem p1_rhow_pos {cψ κbar : ℝ} (hψ : 0 < cψ) (hκ : 0 ≤ κbar) : 0 < p1_rhow cψ κbar := by
-  unfold p1_rhow p1_ME
-  have := p1_g0_pos hψ
-  exact div_pos (by linarith) this
 
 theorem p1_Cj_pos {A varkappa : ℝ} (hA : 1 ≤ A) (hv : 1 ≤ varkappa)
     (hv2 : varkappa < 1 + 1 / (2 * A)) : 0 < p1_Cj A varkappa := by
@@ -82,27 +71,6 @@ theorem p1_CP_pos {A varkappa : ℝ} (hA : 1 ≤ A) (hv : 1 ≤ varkappa)
   unfold p1_CP
   have := p1_Cd_pos hA hv hv2
   exact mul_pos (p1_CN_pos hA) (by linarith)
-
-theorem p1_Cx_pos {A varkappa : ℝ} (hA : 1 ≤ A) (hv : 1 ≤ varkappa)
-    (hv2 : varkappa < 1 + 1 / (2 * A)) : 0 < p1_Cx A varkappa := by
-  unfold p1_Cx
-  have := p1_Cd_pos hA hv hv2
-  exact div_pos (mul_pos (p1_CN_pos hA) (by linarith)) (by norm_num)
-
-theorem p1_Lambda_ge_Cx (A cψ κbar varkappa : ℝ) :
-    32 * p1_Cx A varkappa ≤ p1_Lambda A cψ κbar varkappa := by
-  unfold p1_Lambda
-  exact le_trans (le_max_left _ _) (le_max_left _ _)
-
-theorem p1_Lambda_ge_CP (A cψ κbar varkappa : ℝ) :
-    8 * p1_CP A varkappa ≤ p1_Lambda A cψ κbar varkappa := by
-  unfold p1_Lambda
-  exact le_trans (le_max_right _ _) (le_max_left _ _)
-
-theorem p1_Lambda_ge_B (A cψ κbar varkappa : ℝ) :
-    8 * p1_B cψ κbar ≤ p1_Lambda A cψ κbar varkappa := by
-  unfold p1_Lambda
-  exact le_trans (le_max_left _ _) (le_max_right _ _)
 
 theorem p1_Lambda_ge_log (A cψ κbar varkappa : ℝ) :
     48 / Real.log 2 ≤ p1_Lambda A cψ κbar varkappa := by
@@ -142,11 +110,6 @@ theorem p1_Cv_pos {A cψ κbar K varkappa : ℝ} (hA : 1 ≤ A) (hκ : 0 ≤ κb
   have := p1_Cbeta'_pos (cψ := cψ) (K := K) hA hκ hv hv2
   linarith
 
-theorem p1_CX_ge_main (A cψ κbar K varkappa : ℝ) :
-    4 * (2 * p1_Cd A varkappa + 4 + p1_CP A varkappa + p1_Lambda A cψ κbar varkappa) ≤
-      p1_CX A cψ κbar K varkappa := by
-  unfold p1_CX; exact le_max_left _ _
-
 theorem p1_CX_ge_Cv (A cψ κbar K varkappa : ℝ) :
     p1_Cv A cψ κbar K varkappa ≤ p1_CX A cψ κbar K varkappa := by
   unfold p1_CX; exact le_max_right _ _
@@ -165,26 +128,12 @@ theorem p1_Cstar_pos {A cψ κbar K varkappa : ℝ} (hA : 1 ≤ A) (hκ : 0 ≤ 
   have : 0 ≤ K ^ 2 := sq_nonneg K
   positivity
 
-theorem p1_C5_pos (s : ℕ) (cψ κbar : ℝ) : 0 < p1_C5 s cψ κbar := by
-  unfold p1_C5; positivity
-
-theorem p1_M0star_ge_16 (s : ℕ) (A cψ κbar : ℝ) : 16 ≤ p1_M0star s A cψ κbar := by
-  unfold p1_M0star; exact le_max_left _ _
-
 theorem p1_cH_pos {A cψ κbar K varkappa : ℝ} (hA : 1 ≤ A) (hκ : 0 ≤ κbar)
     (hv : 1 ≤ varkappa) (hv2 : varkappa < 1 + 1 / (2 * A)) :
     0 < p1_cH A cψ κbar K varkappa := by
   unfold p1_cH
   have := p1_Cstar_pos (cψ := cψ) (K := K) hA hκ hv hv2
   positivity
-
-theorem p1_M0_ge_one (s : ℕ) (A cψ κbar K varkappa : ℝ) :
-    1 ≤ p1_M0 s A cψ κbar K varkappa := by
-  unfold p1_M0; exact le_max_left _ _
-
-theorem p1_M0star_div_four_ge (s : ℕ) (A cψ κbar : ℝ) : 4 ≤ p1_M0star s A cψ κbar / 4 := by
-  have := p1_M0star_ge_16 s A cψ κbar
-  linarith
 
 /-- `c_H M_0 ≥ M_{0⋆}/4`. -/
 theorem p1_cH_mul_M0_ge {A cψ κbar K varkappa : ℝ} (s : ℕ) (hA : 1 ≤ A) (hκ : 0 ≤ κbar)
@@ -202,12 +151,6 @@ theorem p1_cH_mul_M0_ge {A cψ κbar K varkappa : ℝ} (s : ℕ) (hA : 1 ≤ A) 
           (p1_Cstar A cψ κbar K varkappa ^ 2 * p1_M0star s A cψ κbar) := by
         unfold p1_cH; field_simp
     _ ≤ _ := mul_le_mul_of_nonneg_left hM hcH
-
-/-- `c_H M_0 ≥ 4`. -/
-theorem p1_cH_mul_M0_ge_four {A cψ κbar K varkappa : ℝ} (s : ℕ) (hA : 1 ≤ A) (hκ : 0 ≤ κbar)
-    (hv : 1 ≤ varkappa) (hv2 : varkappa < 1 + 1 / (2 * A)) :
-    4 ≤ p1_cH A cψ κbar K varkappa * p1_M0 s A cψ κbar K varkappa :=
-  le_trans (p1_M0star_div_four_ge s A cψ κbar) (p1_cH_mul_M0_ge s hA hκ hv hv2)
 
 theorem p1_Cstar_sq_eq {A cψ κbar K varkappa : ℝ} (hA : 1 ≤ A) (hκ : 0 ≤ κbar)
     (hv : 1 ≤ varkappa) (hv2 : varkappa < 1 + 1 / (2 * A)) :
@@ -247,9 +190,6 @@ theorem p1_CselKappa_ge_c0Sel {s s0 : ℕ} {A varkappa : ℝ} (h1 : 1 ≤ s0) (h
   have := Real.sqrt_le_sqrt h
   linarith
 
-theorem j0kappa_ge_one (A varkappa : ℝ) (k : ℕ) : 1 ≤ j0kappa A varkappa k := by
-  unfold j0kappa; omega
-
 theorem j0kappa_lower_bound (A varkappa : ℝ) (s0 : ℕ) :
     (j0kappa A varkappa s0 : ℝ) > (2 * A + 1) * s0 / (2 * thetaKappa A varkappa) := by
   have h : (2 * A + 1) * (s0 : ℝ) / (1 - 2 * A * (varkappa - 1)) ≤
@@ -260,14 +200,6 @@ theorem j0kappa_lower_bound (A varkappa : ℝ) (s0 : ℕ) :
   unfold j0kappa
   push_cast
   linarith
-
-theorem j0kappa_at_one (A : ℝ) (s0 : ℕ) : j0kappa A 1 s0 = j0sel A s0 := by
-  unfold j0kappa j0sel
-  simp
-
-theorem rNKappa_eq_rN_at_one {n p : ℕ} (_hn : 1 ≤ n) (_hp : 1 ≤ p) : rNKappa n p 1 = rN n := by
-  unfold rNKappa rN
-  simp
 
 theorem rNKappa_le_envelope {A varkappa : ℝ} {n p : ℕ} (hn : 1 ≤ n) (hv : 1 ≤ varkappa)
     (_hp2 : 2 ≤ p) (hp : (p : ℝ) ≤ (n : ℝ) ^ A) :
@@ -303,181 +235,12 @@ theorem rNKappa_le_envelope {A varkappa : ℝ} {n p : ℕ} (hn : 1 ≤ n) (hv : 
 
 /-! ## Standard asymptotic helpers -/
 
-theorem tendsto_log_cast :
-    Filter.Tendsto (fun n : ℕ => Real.log (n : ℝ)) Filter.atTop Filter.atTop :=
-  Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
-
 theorem tendsto_log_rpow_div_rpow (k : ℝ) {a : ℝ} (ha : 0 < a) :
     Filter.Tendsto (fun n : ℕ => (Real.log (n : ℝ)) ^ k / (n : ℝ) ^ a) Filter.atTop (nhds 0) := by
   have h := (isLittleO_log_rpow_rpow_atTop k ha).tendsto_div_nhds_zero
   exact h.comp tendsto_natCast_atTop_atTop
 
-theorem eventually_log_pow_div_rpow_le (k : ℝ) {a : ℝ} (ha : 0 < a) {ε : ℝ} (hε : 0 < ε) :
-    ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n → (Real.log (n : ℝ)) ^ k / (n : ℝ) ^ a ≤ ε :=
-  Filter.eventually_atTop.1 ((tendsto_log_rpow_div_rpow k ha).eventually (ge_mem_nhds hε))
-
-theorem eventually_n_rpow_dominates_log {a C : ℝ} (ha : 0 < a) (hC : 0 < C) (k : ℝ) :
-    ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n → C * (Real.log (n : ℝ)) ^ k ≤ (n : ℝ) ^ a := by
-  obtain ⟨n0, hn0⟩ := eventually_log_pow_div_rpow_le k ha (ε := 1 / C) (by positivity)
-  refine ⟨max n0 1, fun n hn => ?_⟩
-  have h := hn0 n (le_trans (le_max_left _ _) hn)
-  have hn1 : (0 : ℝ) < n := by
-    have : 1 ≤ n := le_trans (le_max_right _ _) hn
-    exact_mod_cast this
-  have hpos : (0 : ℝ) < (n : ℝ) ^ a := Real.rpow_pos_of_pos hn1 _
-  rw [div_le_iff₀ hpos] at h
-  have : C * (Real.log (n : ℝ)) ^ k ≤ C * (1 / C * (n : ℝ) ^ a) :=
-    mul_le_mul_of_nonneg_left h hC.le
-  have e : C * (1 / C * (n : ℝ) ^ a) = (n : ℝ) ^ a := by field_simp
-  linarith
-
-theorem eventually_q_ge_s {cw : ℝ} (hcw : 0 < cw) (s : ℕ) :
-    ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n → s ≤ p1_q s cw n ∧ (s : ℝ) ≤ cw * Real.log n := by
-  obtain ⟨n0, hn0⟩ := Filter.eventually_atTop.1
-    (tendsto_log_cast.eventually (Filter.eventually_ge_atTop ((s : ℝ) / cw)))
-  refine ⟨n0, fun n hn => ?_⟩
-  have hl : (s : ℝ) / cw ≤ Real.log n := hn0 n hn
-  have hl2 : (s : ℝ) ≤ cw * Real.log n := by
-    rw [div_le_iff₀ hcw, mul_comm] at hl; exact hl
-  have hlog0 : 0 ≤ Real.log n :=
-    le_trans (div_nonneg (Nat.cast_nonneg _) hcw.le) hl
-  refine ⟨?_, hl2⟩
-  unfold p1_q
-  apply Nat.le_floor
-  have h1 : (0 : ℝ) ≤ (s : ℝ) * Real.log n := mul_nonneg (Nat.cast_nonneg _) hlog0
-  have e : (cw + (s : ℝ)) * Real.log n = cw * Real.log n + (s : ℝ) * Real.log n := by ring
-  rw [e]
-  linarith
-
-theorem eventually_mbar_le_half_n {cw : ℝ} (hcw : 0 < cw) :
-    ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n → cw * Real.log (n : ℝ) ≤ (n : ℝ) / 2 := by
-  obtain ⟨n0, hn0⟩ := eventually_log_pow_div_rpow_le 1 (a := 1) one_pos
-    (ε := 1 / (2 * cw)) (by positivity)
-  refine ⟨max n0 1, fun n hn => ?_⟩
-  have h := hn0 n (le_trans (le_max_left _ _) hn)
-  have hn1 : (0 : ℝ) < n := by
-    have : 1 ≤ n := le_trans (le_max_right _ _) hn
-    exact_mod_cast this
-  simp only [Real.rpow_one] at h
-  rw [div_le_iff₀ hn1] at h
-  have h2 : cw * Real.log (n : ℝ) ≤ cw * (1 / (2 * cw) * (n : ℝ)) :=
-    mul_le_mul_of_nonneg_left h hcw.le
-  have e : cw * (1 / (2 * cw) * (n : ℝ)) = (n : ℝ) / 2 := by field_simp
-  linarith
-
 /-! ## CP-A gap-fixed `p1_delta`: dominance and decay -/
-
-theorem deltaE3_le_p1_delta {s : ℕ} {A L cw : ℝ} {n p q : ℕ} {t : ℝ} (_hL : 0 ≤ L)
-    (hp2 : 2 ≤ p) (hp : (p : ℝ) ≤ (n : ℝ) ^ A) (hq : q ≤ p1_q s cw n)
-    (ht : t ≤ (Real.log n) ^ 2) :
-    deltaE3 L n p q t ≤ p1_delta s A L cw n := by
-  unfold deltaE3 p1_delta
-  have hp1 : (1 : ℝ) ≤ p := by exact_mod_cast (by omega : 1 ≤ p)
-  have hlog9p : 0 ≤ Real.log (9 * (p : ℝ)) := Real.log_nonneg (by linarith)
-  have hlogle : Real.log (9 * (p : ℝ)) ≤ Real.log (9 * (n : ℝ) ^ A) :=
-    Real.log_le_log (by linarith) (by linarith)
-  have hqq : (q : ℝ) ≤ (p1_q s cw n : ℝ) := by exact_mod_cast hq
-  have hq0' : (0 : ℝ) ≤ (p1_q s cw n : ℝ) := Nat.cast_nonneg _
-  have hmul : (q : ℝ) * Real.log (9 * (p : ℝ)) ≤
-      (p1_q s cw n : ℝ) * Real.log (9 * (n : ℝ) ^ A) :=
-    mul_le_mul hqq hlogle hlog9p hq0'
-  apply mul_le_mul_of_nonneg_left _ (by positivity)
-  apply Real.sqrt_le_sqrt
-  apply div_le_div_of_nonneg_right _ (Nat.cast_nonneg n)
-  linarith
-
-theorem p1_q_le_abs (s : ℕ) (cw : ℝ) (n : ℕ) :
-    (p1_q s cw n : ℝ) ≤ |cw + (s : ℝ)| * Real.log n := by
-  have hL : 0 ≤ Real.log n := Real.log_natCast_nonneg n
-  unfold p1_q
-  by_cases hx : 0 ≤ (cw + (s : ℝ)) * Real.log n
-  · refine le_trans (Nat.floor_le hx) ?_
-    calc (cw + (s : ℝ)) * Real.log n ≤ |(cw + (s : ℝ)) * Real.log n| := le_abs_self _
-      _ = |cw + (s : ℝ)| * Real.log n := by rw [abs_mul, abs_of_nonneg hL]
-  · have : ⌊(cw + (s : ℝ)) * Real.log n⌋₊ = 0 := Nat.floor_eq_zero.2 (by linarith [not_le.1 hx])
-    rw [this]
-    simp only [Nat.cast_zero]
-    positivity
-
-theorem tendsto_p1_delta_inner (s : ℕ) (A cw : ℝ) :
-    Filter.Tendsto
-      (fun n : ℕ => (((p1_q s cw n : ℝ) * Real.log (9 * (n : ℝ) ^ A) + (Real.log n) ^ 2 + 3) /
-        (n : ℝ))) Filter.atTop (nhds 0) := by
-  set c : ℝ := |cw + (s : ℝ)| with hc
-  have hc0 : 0 ≤ c := abs_nonneg _
-  have h1 : Filter.Tendsto (fun n : ℕ => (Real.log (n : ℝ)) ^ (1 : ℝ) / (n : ℝ) ^ (1 : ℝ))
-      Filter.atTop (nhds 0) := tendsto_log_rpow_div_rpow 1 one_pos
-  have h2 : Filter.Tendsto (fun n : ℕ => (Real.log (n : ℝ)) ^ (2 : ℝ) / (n : ℝ) ^ (1 : ℝ))
-      Filter.atTop (nhds 0) := tendsto_log_rpow_div_rpow 2 one_pos
-  have h3 : Filter.Tendsto (fun n : ℕ => 1 / (n : ℝ)) Filter.atTop (nhds 0) := by
-    simp only [one_div]
-    exact tendsto_inv_atTop_zero.comp tendsto_natCast_atTop_atTop
-  simp only [Real.rpow_one] at h1
-  have h2' : Filter.Tendsto (fun n : ℕ => (Real.log (n : ℝ)) ^ 2 / (n : ℝ)) Filter.atTop
-      (nhds 0) := by
-    refine h2.congr (fun n => ?_)
-    simp only [Real.rpow_one]
-    norm_cast
-  have hb : Filter.Tendsto
-      (fun n : ℕ => (c * Real.log 9) * (Real.log (n : ℝ) / (n : ℝ)) +
-        (c * |A| + 1) * ((Real.log (n : ℝ)) ^ 2 / (n : ℝ)) + 3 * (1 / (n : ℝ)))
-      Filter.atTop (nhds 0) := by
-    have := ((h1.const_mul (c * Real.log 9)).add (h2'.const_mul (c * |A| + 1))).add
-      (h3.const_mul 3)
-    simpa using this
-  refine squeeze_zero_norm' ?_ hb
-  filter_upwards [Filter.eventually_ge_atTop 1] with n hn
-  have hn0 : (0 : ℝ) < n := by exact_mod_cast hn
-  have hL : 0 ≤ Real.log n := Real.log_natCast_nonneg n
-  have hlogn : Real.log (9 * (n : ℝ) ^ A) = Real.log 9 + A * Real.log n := by
-    rw [Real.log_mul (by norm_num) (Real.rpow_pos_of_pos hn0 A).ne', Real.log_rpow hn0]
-  have hq0 : (0 : ℝ) ≤ (p1_q s cw n : ℝ) := Nat.cast_nonneg _
-  have hqc : (p1_q s cw n : ℝ) ≤ c * Real.log n := p1_q_le_abs s cw n
-  have hl9 : 0 ≤ Real.log 9 := Real.log_nonneg (by norm_num)
-  have hA1 : -(|A| * Real.log n) ≤ A * Real.log n :=
-    by nlinarith [neg_abs_le A, mul_le_mul_of_nonneg_right (neg_abs_le A) hL]
-  have hA2 : A * Real.log n ≤ |A| * Real.log n :=
-    mul_le_mul_of_nonneg_right (le_abs_self A) hL
-  have habsA : |Real.log 9 + A * Real.log n| ≤ Real.log 9 + |A| * Real.log n :=
-    abs_le.2 ⟨by linarith, by linarith⟩
-  have hX : |(p1_q s cw n : ℝ) * (Real.log 9 + A * Real.log n)| ≤
-      c * Real.log n * (Real.log 9 + |A| * Real.log n) := by
-    rw [abs_mul, abs_of_nonneg hq0]
-    exact mul_le_mul hqc habsA (abs_nonneg _)
-      (mul_nonneg hc0 hL)
-  have hnum : |(p1_q s cw n : ℝ) * Real.log (9 * (n : ℝ) ^ A) + (Real.log n) ^ 2 + 3| ≤
-      c * Real.log 9 * Real.log n + (c * |A| + 1) * (Real.log n) ^ 2 + 3 := by
-    rw [hlogn]
-    have hsq : 0 ≤ (Real.log n) ^ 2 := sq_nonneg _
-    have hXu := (abs_le.1 hX).2
-    have hXl := (abs_le.1 hX).1
-    refine abs_le.2 ⟨?_, ?_⟩
-    · nlinarith [hsq, hXl, mul_nonneg hc0 (mul_nonneg hL hl9),
-        mul_nonneg (mul_nonneg hc0 (abs_nonneg A)) hsq]
-    · nlinarith [hsq, hXu]
-  have hrhs : (c * Real.log 9) * (Real.log (n : ℝ) / (n : ℝ)) +
-        (c * |A| + 1) * ((Real.log (n : ℝ)) ^ 2 / (n : ℝ)) + 3 * (1 / (n : ℝ)) =
-      (c * Real.log 9 * Real.log n + (c * |A| + 1) * (Real.log n) ^ 2 + 3) / (n : ℝ) := by
-    ring
-  rw [Real.norm_eq_abs, abs_div, abs_of_pos hn0, hrhs]
-  exact div_le_div_of_nonneg_right hnum hn0.le
-
-theorem tendsto_p1_delta_zero (s : ℕ) (A L cw : ℝ) :
-    Filter.Tendsto (p1_delta s A L cw) Filter.atTop (nhds 0) := by
-  have h := ((Real.continuous_sqrt.tendsto 0).comp (tendsto_p1_delta_inner s A cw)).const_mul
-    (51 * L ^ 2)
-  rw [Real.sqrt_zero, mul_zero] at h
-  exact h
-
-theorem eventually_p1_delta_small (s : ℕ) (A L cw : ℝ) {cψ : ℝ} (hψ : 0 < cψ) :
-    ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →
-      p1_delta s A L cw n ≤ min (1 / 4) (cψ / 8) ∧ p1_delta s A L cw n ≤ 1 / 2 := by
-  have hpos : 0 < min (1 / 4 : ℝ) (cψ / 8) := lt_min (by norm_num) (by linarith)
-  obtain ⟨n0, hn0⟩ := Filter.eventually_atTop.1
-    ((tendsto_p1_delta_zero s A L cw).eventually (ge_mem_nhds hpos))
-  refine ⟨n0, fun n hn => ?_⟩
-  have h := hn0 n hn
-  exact ⟨h, le_trans h (le_trans (min_le_left _ _) (by norm_num))⟩
 
 theorem eventually_rNKappa_tendsto_zero {A varkappa : ℝ} (hA : 1 ≤ A) (hv : 1 ≤ varkappa)
     (hv2 : varkappa < 1 + 1 / (2 * A)) (p : ℕ → ℕ)
@@ -558,15 +321,6 @@ theorem p1_Cq_ge_one (s : ℕ) {A cψ varkappa : ℝ} (hA : 1 ≤ A) (hψ : 0 < 
   unfold p1_Cq
   rw [le_div_iff₀ hden0, one_mul]
   linarith
-
-theorem p1_rhou_pos {cψ κbar : ℝ} (hψ : 0 < cψ) (hκ : 0 ≤ κbar) : 0 < p1_rhou cψ κbar := by
-  unfold p1_rhou
-  have hg := p1_g0_pos hψ
-  have h1 : 0 < 1 + 1 / p1_g0 cψ := by
-    have : 0 < 1 / p1_g0 cψ := by positivity
-    linarith
-  have h2 : 0 < p1_ME κbar + 1 := by unfold p1_ME; linarith
-  exact mul_pos (mul_pos two_pos h1) h2
 
 /-- `e⁸ ≥ 256` (from `e ≥ 2`). -/
 theorem exp8_ge : (256 : ℝ) ≤ Real.exp 8 := by
@@ -716,34 +470,6 @@ lemma sqrt_le_of_le_sq {x y : ℝ} (hy : 0 ≤ y) (h : x ≤ y ^ 2) : Real.sqrt 
   calc Real.sqrt x ≤ Real.sqrt (y ^ 2) := Real.sqrt_le_sqrt h
     _ = y := Real.sqrt_sq hy
 
-/-- `c · log n / √n ≤ η` eventually (`c ≥ 0`, `η > 0`). -/
-lemma ev_log_div_sqrt {c η : ℝ} (hc : 0 ≤ c) (hη : 0 < η) :
-    ∀ᶠ n : ℕ in atTop, c * Real.log n ≤ η * Real.sqrt n := by
-  filter_upwards [ev_logpow_le 2 (c := η ^ 2 / (c ^ 2 + 1)) (by positivity), ev_log_ge 0,
-    ev_nat_ge 1] with n h1 h2 h3
-  have hn : (0 : ℝ) ≤ n := by linarith
-  have hsq : (c * Real.log n) ^ 2 ≤ (η * Real.sqrt n) ^ 2 := by
-    rw [mul_pow, mul_pow, Real.sq_sqrt hn]
-    have hc2 : c ^ 2 ≤ c ^ 2 + 1 := by linarith
-    have : c ^ 2 * Real.log n ^ 2 ≤ (c ^ 2 + 1) * Real.log n ^ 2 :=
-      mul_le_mul_of_nonneg_right hc2 (sq_nonneg _)
-    have h4 : (c ^ 2 + 1) * Real.log n ^ 2 ≤ η ^ 2 * n := by
-      have := mul_le_mul_of_nonneg_left h1 (by positivity : (0 : ℝ) ≤ c ^ 2 + 1)
-      calc (c ^ 2 + 1) * Real.log n ^ 2 ≤ (c ^ 2 + 1) * (η ^ 2 / (c ^ 2 + 1) * n) := this
-        _ = η ^ 2 * n := by field_simp
-    linarith
-  have hcl : 0 ≤ c * Real.log n := mul_nonneg hc h2
-  exact (pow_le_pow_iff_left₀ hcl (by positivity) two_ne_zero).mp hsq
-
-/-- `n^{-a} ≤ ε` eventually (`a > 0`, `ε > 0`). -/
-lemma ev_rpow_small {a : ℝ} (ha : 0 < a) {ε : ℝ} (hε : 0 < ε) :
-    ∀ᶠ n : ℕ in atTop, (n : ℝ) ^ (-a) ≤ ε := by
-  filter_upwards [ev_rpow_ge ha ε⁻¹, ev_nat_ge 1] with n h h1
-  have hn0 : (0 : ℝ) < n := by linarith
-  rw [Real.rpow_neg hn0.le, inv_eq_one_div]
-  calc 1 / (n : ℝ) ^ a ≤ 1 / ε⁻¹ := div_le_div_of_nonneg_left zero_le_one (inv_pos.mpr hε) h
-    _ = ε := by rw [one_div, inv_inv]
-
 end P1D
 
 /-! ## `P1Par`: positivity and identities of the accessors -/
@@ -802,8 +528,6 @@ lemma B_pos : 0 < P.B := by rw [B_eq]; linarith [P.ME_pos, P.MC_pos]
 lemma g0_pos : 0 < P.g0 := by unfold g0 p1_g0; linarith [P.hcψ]
 lemma cD_eq : P.cD = P.g0 / (1 + P.g0) := rfl
 lemma cD_pos : 0 < P.cD := by rw [cD_eq]; have := P.g0_pos; positivity
-lemma cD_lt_one : P.cD < 1 := by
-  rw [cD_eq, div_lt_one (by linarith [P.g0_pos])]; linarith
 lemma rhow_eq : P.rhow = 2 * (P.ME + 1) / P.g0 := rfl
 lemma rhow_pos : 0 < P.rhow := by rw [rhow_eq]; have := P.ME_pos; have := P.g0_pos; positivity
 
@@ -856,11 +580,9 @@ lemma CR_sq : P.CR ^ 2 = P.CW * (P.cw + P.s + 1) := p1_CR_sq P.s P.A_pos.le P.hc
 lemma CR_sq' : P.CR ^ 2 = 12 * (((P.s : ℝ) + 1) * (P.A + 1) + 1) * (P.cw + P.s + 1) := by
   rw [P.CR_sq, P.CW_eq]
 lemma rhou_eq : P.rhou = 2 * (1 + 1 / P.g0) * (P.ME + 1) := rfl
-lemma rhou_pos : 0 < P.rhou := p1_rhou_pos P.hcψ P.hκbar.le
 
 lemma cH_eq : P.cH = 1 / (4 * P.Cst ^ 2) := rfl
 lemma cH_pos : 0 < P.cH := by rw [cH_eq]; have := P.Cst_pos; positivity
-lemma M0_eq : P.M0 = max 1 (P.Cst ^ 2 * P.M0s) := rfl
 lemma one_le_M0 : 1 ≤ P.M0 := le_max_left _ _
 
 /-! ## `P1Par`: the sequences (equations, signs and envelopes) -/
@@ -889,9 +611,6 @@ lemma hn_nonneg (n : ℕ) : 0 ≤ P.hn n := by
   have := P.dn_nonneg n; have := P.CR_pos; have := P.Del_nonneg n
   have hl : 0 ≤ Real.log n := Real.log_natCast_nonneg n
   positivity
-
-lemma eps1Star_nonneg (n : ℕ) : 0 ≤ P.eps1Star n := by
-  unfold eps1Star eps1; positivity
 
 lemma eps2Star_nonneg (n : ℕ) : 0 ≤ P.eps2Star n := by
   have := P.CN_pos

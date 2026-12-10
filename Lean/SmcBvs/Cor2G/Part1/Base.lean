@@ -240,23 +240,6 @@ lemma Ksel_summable (s0 j1 : ℕ) :
   refine Summable.of_nonneg_of_le (fun i => Ksel_term_nonneg s0 j1 i) (fun i => Ksel_term_le s0 j1 i) ?_
   exact (summable_geometric_of_lt_one (by positivity) hr).mul_left _
 
-/-- Closed bound: `K_{s₀,j₁} ≤ 10 · (2(j₁+2))^{s₀} · s₀!`. -/
-lemma Ksel_le (s0 j1 : ℕ) : Ksel s0 j1 ≤ 10 * (2 * ((j1 : ℝ) + 2)) ^ s0 * s0.factorial := by
-  have hr0 : 0 ≤ Real.exp (1 / 2) / 2 := by positivity
-  have hr : Real.exp (1 / 2) / 2 < 1 := by have := exp_half_lt; linarith
-  have hsum := (summable_geometric_of_lt_one hr0 hr).mul_left
-    ((2 * ((j1 : ℝ) + 2)) ^ s0 * s0.factorial * Real.exp (1 / 2))
-  have hle := Summable.tsum_le_tsum (fun i => Ksel_term_le s0 j1 i) (Ksel_summable s0 j1) hsum
-  rw [tsum_mul_left, tsum_geometric_of_lt_one hr0 hr] at hle
-  have hC : 0 ≤ (2 * ((j1 : ℝ) + 2)) ^ s0 * s0.factorial := by positivity
-  have he := exp_half_lt
-  have hkey : Real.exp (1 / 2) * (1 - Real.exp (1 / 2) / 2)⁻¹ ≤ 10 := by
-    rw [mul_inv_le_iff₀ (by linarith)]; nlinarith
-  calc Ksel s0 j1 ≤ _ := hle
-    _ = (2 * ((j1 : ℝ) + 2)) ^ s0 * s0.factorial * (Real.exp (1 / 2) * (1 - Real.exp (1 / 2) / 2)⁻¹) := by ring
-    _ ≤ (2 * ((j1 : ℝ) + 2)) ^ s0 * s0.factorial * 10 := by gcongr
-    _ = _ := by ring
-
 lemma Ksel_one_le (s0 j1 : ℕ) : 1 ≤ Ksel s0 j1 := by
   have h := (Ksel_summable s0 j1).le_tsum 0 (fun i _ => Ksel_term_nonneg s0 j1 i)
   simp only [Nat.cast_zero, add_zero, neg_zero, zpow_zero, mul_one] at h
