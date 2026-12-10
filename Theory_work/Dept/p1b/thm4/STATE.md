@@ -139,3 +139,4 @@ Commit rule: zero-Lean changes land after the manager's OK. Lean-impacting chang
   - R1+R2 Opus CP: node:delegated-task:command%3Amcp%3A3029615c-2494-4654-b21b-114ae8ac6895%3Adelegate-task%3Acbe3fdac-64fc-48f3-89b3-ab8931ae74fc
   - R3+R4 Opus CP: node:delegated-task:command%3Amcp%3A3029615c-2494-4654-b21b-114ae8ac6895%3Adelegate-task%3A7693c2e7-4e5e-482d-b592-d7adbd6bad55
 - Hand-off step map: Sonnet CP → `HANDOFF_STEPMAP.md`.
+- RULE (Theory manager): no more force-push or history rewrite of pushed commits; fixes go in new commits on top.
