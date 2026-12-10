@@ -8,7 +8,7 @@ Scope: the declarations present at the verified pre-deletion checkpoint `c95875e
 
 ## 2. Live branches: uses in each branch's OWN new code
 
-For each live branch, every Lean file that differs from its merge-base with `origin/main` (outside the files this pod owns) was scanned, comments stripped, for a use of any deleted name: qualified uses must match the deleted qualified name; bare uses are ignored when the file defines its own declaration of that name. Script: lead scratch `consumer_precise.py` (logic described here so the verifier can redo it).
+For each live branch, every Lean file that differs from its merge-base with `origin/main` (outside the files this pod owns) was scanned, comments stripped, for a use of any deleted name: qualified uses must match the deleted qualified name; bare uses are ignored when the file defines its own declaration of that name. Re-run: `python Lean/scripts/consumer_precise.py c95875ee0 0452d4495` after `git fetch origin`.
 
 ```
 origin/main 7719eae4139d: consumers on main are tested by the full library build (check.sh), not by grep.
