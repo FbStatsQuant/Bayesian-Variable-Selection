@@ -536,7 +536,7 @@ theorem thm_bridge_T1 {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sample
     (∀ a θ : ℝ, 0 < a → 0 < θ →
       P {ω | θ < errPool D ss c z (U ω) ∧ ∀ r, a ≤ Wr D ss c (U ω) r}
         ≤ ENNReal.ofReal (((ss.B : ℝ) + 5) * deltaZ D z / (a * θ))) := by
-  haveI := hP
+  have := hP
   have H := Wave4.drawBackwardHyp.{w} D hD ss
   have hK := Wave4.kernelStepHyp D hD ss c.1
   have hR' : (0 : ℝ) < R := by exact_mod_cast hR
@@ -624,7 +624,7 @@ theorem thm_bridge_T2 {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sample
       ∫ ω, max (1 - Wr D ss c (U ω) r) 0 ∂P ≤ piPost D z * max (o0Z D ss z) (rhoZ D z)) ∧
     (∀ r, Integrable (fun ω => |Wr D ss c (U ω) r - 1|) P ∧
       ∫ ω, |Wr D ss c (U ω) r - 1| ∂P ≤ 2 * piPost D z * max (o0Z D ss z) (rhoZ D z)) := by
-  haveI := hP
+  have := hP
   have H := Wave4.drawBackwardHyp.{w} D hD ss
   have hK := Wave4.kernelStepHyp D hD ss c.1
   refine ⟨fun r => ?_, fun r => ?_⟩
@@ -651,7 +651,7 @@ theorem thm_bridge_T3 {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sample
         ≤ (1 - ∫ ω, nuPool D ss c z (U ω) ∂P) * min 1 (((ss.B : ℝ) + 5) * rhoZ D z)) ∧
     (∀ r, Integrable (fun ω => Wr D ss c (U ω) r * nuIsland D ss c z (U ω r)) P ∧
       ∫ ω, Wr D ss c (U ω) r * nuIsland D ss c z (U ω r) ∂P ≤ deltaZ D z) := by
-  haveI := hP
+  have := hP
   have H := Wave4.drawBackwardHyp.{w} D hD ss
   have hK := Wave4.kernelStepHyp D hD ss c.1
   have hR' : (0 : ℝ) < R := by exact_mod_cast hR
