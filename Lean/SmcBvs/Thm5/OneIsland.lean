@@ -215,13 +215,14 @@ theorem measurable_stream {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {Ps 
 theorem measurableSet_goodSet {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {Ps : Measure Ω'}
     {E : RunSetup n p R Ω'} (hLaw : RunLaw Ps E) {zOf : Data n p → Calib → Finset (Fin p)}
     (hzm : TargetMeasurable zOf) : MeasurableSet (goodSet E zOf) := by
-  refine (measurableSet_launchSet hLaw).inter (measurableSet_setOf.2 ?_)
-  have h1 : Measurable fun x : Data n p × Finset (Fin p) => x.2 ∈ Omega x.1 :=
-    measurable_from_prod_countable_left fun S =>
-      measurableSet_setOf.1 (measurableSet_mem_Omega (n := n) S)
   have h2 : Measurable fun x : Data n p × Calib × Bool => zOf x.1 x.2.1 :=
     (hzm : Measurable fun y : Data n p × Calib => zOf y.1 y.2).comp (measurable_fst.prodMk measurable_snd.fst)
-  exact h1.comp (measurable_fst.prodMk h2)
+  have hz' : DMeas fun x : Data n p × Calib × Bool => zOf x.1 x.2.1 := DMeas.of_measurable h2
+  have h3 : Measurable fun x : Data n p × Calib × Bool => zOf x.1 x.2.1 ∈ Omega x.1 :=
+    hz'.measurable_bind (fun S x => S ∈ Omega x.1) fun S =>
+      (measurableSet_setOf.1 (measurableSet_mem_Omega (n := n) S)).comp measurable_fst
+  unfold goodSet
+  exact (measurableSet_launchSet hLaw).inter (measurableSet_setOf.2 h3)
 
 /-- **Lemma `A7:lemM` for the joint experiment**, island `r`, with `λ_r = law of U^r` (an i.i.d. `U[0,1)` stream
 by `RunLaw.iid`, independent of `X` by `RunLaw.indep`). -/
@@ -232,7 +233,7 @@ theorem lemM_run {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {Ps : Measure
       ∀ A, MeasurableSet A →
         ∫⁻ ω in runX E ⁻¹' A, g (runX E ω) (E.U ω r) ∂Ps =
           ∫⁻ ω in runX E ⁻¹' A, (∫⁻ y, g (runX E ω) y ∂(Ps.map fun ω => E.U ω r)) ∂Ps := by
-  haveI := hLaw.prob
+  have := hLaw.prob
   exact lemM Ps (measurable_runX hLaw) (measurable_stream hLaw r) (hLaw.indep r) hg
 
 /-- **Lemma `A7:lemM`(a) on the launch event**: a pointwise bound `ḡ(x) ≤ h(x)` on launch values (valid data in
@@ -242,7 +243,7 @@ theorem lemM_run_le {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {Ps : Meas
     (hg : Measurable (Function.uncurry g)) {h : Data n p × Calib × Bool → ℝ≥0∞}
     (hb : ∀ x ∈ launchSet E, ∫⁻ y, g x y ∂(Ps.map fun ω => E.U ω r) ≤ h x) :
     ∫⁻ ω in E.launch, g (runX E ω) (E.U ω r) ∂Ps ≤ ∫⁻ ω in E.launch, h (runX E ω) ∂Ps := by
-  haveI := hLaw.prob
+  have := hLaw.prob
   rw [launch_eq_preimage]
   exact lemM_le Ps (measurable_runX hLaw) (measurable_stream hLaw r) (hLaw.indep r) hg
     (measurableSet_launchSet hLaw) hb
@@ -320,6 +321,9 @@ theorem measure_lt_le {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {f : Ω
   rw [← ENNReal.ofReal_div_of_pos hε]
   exact ENNReal.ofReal_le_ofReal ((div_le_div_iff_of_pos_right hε).2 hb)
 
+theorem one_sub_mul_le {m v : ℝ} (hm : 0 ≤ m) (hv : 0 ≤ v) : (1 - m) * v ≤ v := by
+  nlinarith
+
 theorem sum_const_ofReal (R : ℕ) (c : ℝ) :
     ∑ _r : Fin R, ENNReal.ofReal c = ENNReal.ofReal (R * c) := by
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
@@ -328,9 +332,9 @@ theorem sum_const_ofReal (R : ℕ) (c : ℝ) :
 theorem piPost_le_one' {n p : ℕ} {D : Data n p} (hD : ValidData D) (z : Finset (Fin p)) :
     piPost D z ≤ 1 := by
   by_cases hz : z ∈ Omega D
-  · rw [← piPost_sum_eq_one D hD]
-    exact Finset.single_le_sum (fun S _ => piPost_nonneg D hD S) hz
-  · rw [piPost_eq D hD, if_neg hz]
+  · rw [← Thm4.Positive.piPost_sum_eq_one D hD]
+    exact Finset.single_le_sum (fun S _ => Thm4.Positive.piPost_nonneg D hD S) hz
+  · rw [Thm4.Positive.piPost_eq D hD, if_neg hz]
     norm_num
 
 theorem deltaZ_nonneg {n p : ℕ} {D : Data n p} (hD : ValidData D) (z : Finset (Fin p)) :
@@ -341,16 +345,16 @@ theorem deltaZ_nonneg {n p : ℕ} {D : Data n p} (hD : ValidData D) (z : Finset 
 theorem deltaZ_eq_one {n p : ℕ} {D : Data n p} (hD : ValidData D) {z : Finset (Fin p)} (hz : z ∉ Omega D) :
     deltaZ D z = 1 := by
   unfold deltaZ
-  rw [piPost_eq D hD, if_neg hz]
+  rw [Thm4.Positive.piPost_eq D hD, if_neg hz]
   norm_num
 
 theorem rhoZ_nonneg {n p : ℕ} {D : Data n p} (hD : ValidData D) (z : Finset (Fin p)) : 0 ≤ rhoZ D z :=
-  div_nonneg (deltaZ_nonneg hD z) (piPost_nonneg D hD z)
+  div_nonneg (deltaZ_nonneg hD z) (Thm4.Positive.piPost_nonneg D hD z)
 
 /-- `min{1, (B + 5) ρ_z} ≤ 42 δ_z` when `B ≤ 16` (on `{δ ≤ 1/2}`, `ρ ≤ 2δ`; otherwise `min ≤ 1 < 2δ`). -/
 theorem vcap_le {n p : ℕ} {D : Data n p} (hD : ValidData D) (z : Finset (Fin p)) {B : ℕ} (hB : B ≤ 16) :
     min 1 (((B : ℝ) + 5) * rhoZ D z) ≤ 42 * deltaZ D z := by
-  have hπ0 := piPost_nonneg D hD z
+  have hπ0 := Thm4.Positive.piPost_nonneg D hD z
   have hδ0 := deltaZ_nonneg hD z
   have hδ : deltaZ D z = 1 - piPost D z := rfl
   have hB' : (B : ℝ) ≤ 16 := by exact_mod_cast hB
@@ -382,19 +386,19 @@ theorem prodF_foldl_nonneg {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (
 theorem Zhat_nonneg {n p : ℕ} {D : Data n p} (hD : ValidData D) (ss : SamplerSettings p) (c : Calib)
     (u : ℕ → ℝ) : 0 ≤ (islandRun D ss c u).Zhat := by
   rw [islandRun_Zhat_eq]
-  refine mul_nonneg (mul_nonneg (mS_pos_of_valid D hD ∅).le (Z0bar_pos D ss hD).le) ?_
+  refine mul_nonneg (mul_nonneg (Thm4.Positive.mS_pos_of_valid D hD ∅).le (Thm4.Positive.Z0bar_pos D ss hD).le) ?_
   exact prodF_foldl_nonneg D ss u c _ _ zero_le_one
 
 theorem W1_nonneg {n p : ℕ} {D : Data n p} (hD : ValidData D) (ss : SamplerSettings p) (c : Calib)
     (u : ℕ → ℝ) : 0 ≤ (islandRun D ss c u).Zhat / Zev D :=
-  div_nonneg (Zhat_nonneg hD ss c u) (Zev_pos D hD).le
+  div_nonneg (Zhat_nonneg hD ss c u) (Thm4.Positive.Zev_pos D hD).le
 
 theorem eRec_nonneg {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (L : ℕ) (z : Finset (Fin p))
     (ρs : TerminalRecord p (mStar p ss.B) L) : 0 ≤ eRec D ss L z ρs := by
   unfold eRec
   refine mul_nonneg (by norm_num) (Finset.sum_nonneg fun v _ => ?_)
   unfold markRound
-  exact Real.iSup_nonneg fun j => abs_nonneg _
+  exact Real.iSup_nonneg fun _ => abs_nonneg _
 
 theorem eBar_nonneg {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (c : Calib) (z : Finset (Fin p))
     (u : ℕ → ℝ) : 0 ≤ eBar D ss c z u := by
@@ -405,7 +409,7 @@ theorem eBar_nonneg {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (c : Cal
 
 theorem err1_nonneg {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (c : Calib) (z : Finset (Fin p))
     (u : ℕ → ℝ) : 0 ≤ ⨆ j : Fin p, |(islandRun D ss c u).pipHat j - indZ z j| :=
-  Real.iSup_nonneg fun j => abs_nonneg _
+  Real.iSup_nonneg fun _ => abs_nonneg _
 
 open Classical in
 theorem Usum_nonneg {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (c : Calib) (z : Finset (Fin p))
@@ -481,11 +485,83 @@ theorem meas_calN1 {n p : ℕ} :
 theorem measurable_delta {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {Ps : Measure Ω'}
     {E : RunSetup n p R Ω'} (hLaw : RunLaw Ps E) {zOf : Data n p → Calib → Finset (Fin p)}
     (hzm : TargetMeasurable zOf) : Measurable fun ω => E.delta zOf ω := by
-  have h1 : Measurable fun x : Data n p × Finset (Fin p) => piPost x.1 x.2 :=
-    measurable_from_prod_countable_left fun S => measurable_piPost S
+  show Measurable fun ω => (1 : ℝ) - piPost (E.Dat ω) (zOf (E.Dat ω) (E.Cal ω))
   have h2 : Measurable fun ω => zOf (E.Dat ω) (E.Cal ω) :=
     (hzm : Measurable fun y : Data n p × Calib => zOf y.1 y.2).comp (hLaw.meas_dat.prodMk hLaw.meas_cal)
-  exact measurable_const.sub (h1.comp (hLaw.meas_dat.prodMk h2))
+  have hz' : DMeas fun ω => zOf (E.Dat ω) (E.Cal ω) := DMeas.of_measurable h2
+  have h3 : Measurable fun ω => piPost (E.Dat ω) (zOf (E.Dat ω) (E.Cal ω)) :=
+    hz'.measurable_bind (fun S ω => piPost (E.Dat ω) S) fun S => (measurable_piPost S).comp hLaw.meas_dat
+  exact Measurable.sub measurable_const h3
+
+
+/-! ### Island terms of the pooled instances, and their values on the run -/
+
+/-- Island term of (ii): `W ē / c₀` (settings `ssOf D`, target `zOf D c`). -/
+def gWe {n p : ℕ} (ssOf : Data n p → SamplerSettings p) (zOf : Data n p → Calib → Finset (Fin p)) (c0 : ℝ)
+    (x : Data n p × Calib × Bool) (y : ℕ → ℝ) : ℝ≥0∞ :=
+  ENNReal.ofReal ((islandRun x.1 (ssOf x.1) x.2.1 y).Zhat / Zev x.1 *
+    eBar x.1 (ssOf x.1) x.2.1 (zOf x.1 x.2.1) y / c0)
+
+theorem measurable_gWe {n p : ℕ} (ssOf : Data n p → SamplerSettings p)
+    (hss : ∀ ss, MeasurableSet {D : Data n p | ssOf D = ss}) {zOf : Data n p → Calib → Finset (Fin p)}
+    (hzm : TargetMeasurable zOf) (c0 : ℝ) : Measurable (Function.uncurry (gWe ssOf zOf c0)) := by
+  show Measurable fun q : (Data n p × Calib × Bool) × (ℕ → ℝ) =>
+    ENNReal.ofReal ((islandRun q.1.1 (ssOf q.1.1) q.1.2.1 q.2).Zhat / Zev q.1.1 *
+      eBar q.1.1 (ssOf q.1.1) q.1.2.1 (zOf q.1.1 q.1.2.1) q.2 / c0)
+  exact (((meas_W1 ssOf hss).mul (meas_eBar1 ssOf hss hzm)).div_const _).ennreal_ofReal
+
+theorem gWe_run {n p R : ℕ} {Ω' : Type*} (E : RunSetup n p R Ω') (zOf : Data n p → Calib → Finset (Fin p))
+    (c0 : ℝ) (ω ω' : Ω') (r : Fin R) :
+    gWe E.ssOf zOf c0 (runX E ω) (E.U ω' r) =
+      ENNReal.ofReal (Wr (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (E.U ω') r *
+        eBar (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) (E.U ω' r) / c0) := rfl
+
+/-- Island term of (v): `D_r / c₀`. -/
+def gD {n p : ℕ} (ssOf : Data n p → SamplerSettings p) (zOf : Data n p → Calib → Finset (Fin p)) (c0 : ℝ)
+    (x : Data n p × Calib × Bool) (y : ℕ → ℝ) : ℝ≥0∞ :=
+  ENNReal.ofReal ((⨆ j : Fin p, |(islandRun x.1 (ssOf x.1) x.2.1 y).pipHat j - indZ (zOf x.1 x.2.1) j|) / c0)
+
+theorem measurable_gD {n p : ℕ} (ssOf : Data n p → SamplerSettings p)
+    (hss : ∀ ss, MeasurableSet {D : Data n p | ssOf D = ss}) {zOf : Data n p → Calib → Finset (Fin p)}
+    (hzm : TargetMeasurable zOf) (c0 : ℝ) : Measurable (Function.uncurry (gD ssOf zOf c0)) := by
+  show Measurable fun q : (Data n p × Calib × Bool) × (ℕ → ℝ) =>
+    ENNReal.ofReal ((⨆ j : Fin p,
+      |(islandRun q.1.1 (ssOf q.1.1) q.1.2.1 q.2).pipHat j - indZ (zOf q.1.1 q.1.2.1) j|) / c0)
+  exact ((meas_err1 ssOf hss hzm).div_const _).ennreal_ofReal
+
+theorem gD_run {n p R : ℕ} {Ω' : Type*} (E : RunSetup n p R Ω') (zOf : Data n p → Calib → Finset (Fin p))
+    (c0 : ℝ) (ω ω' : Ω') (r : Fin R) :
+    gD E.ssOf zOf c0 (runX E ω) (E.U ω' r) =
+      ENNReal.ofReal (errIsland (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) (E.U ω') r /
+        c0) := rfl
+
+open Classical in
+/-- Island term of (iii): `(∑_i V_i e_i) / (c₀ N ε₀)`. -/
+def gU {n p : ℕ} (ssOf : Data n p → SamplerSettings p) (zOf : Data n p → Calib → Finset (Fin p)) (c0 ε0 : ℝ)
+    (x : Data n p × Calib × Bool) (y : ℕ → ℝ) : ℝ≥0∞ :=
+  ENNReal.ofReal (((islandTerms x.1 (ssOf x.1) x.2.1 y).map fun ρs =>
+      if visitRec (zOf x.1 x.2.1) ρs then eRec x.1 (ssOf x.1) (calL x.2.1) (zOf x.1 x.2.1) ρs else 0).sum /
+    (c0 * calN x.2.1 * ε0))
+
+open Classical in
+theorem measurable_gU {n p : ℕ} (ssOf : Data n p → SamplerSettings p)
+    (hss : ∀ ss, MeasurableSet {D : Data n p | ssOf D = ss}) {zOf : Data n p → Calib → Finset (Fin p)}
+    (hzm : TargetMeasurable zOf) (c0 ε0 : ℝ) : Measurable (Function.uncurry (gU ssOf zOf c0 ε0)) := by
+  show Measurable fun q : (Data n p × Calib × Bool) × (ℕ → ℝ) =>
+    ENNReal.ofReal (((islandTerms q.1.1 (ssOf q.1.1) q.1.2.1 q.2).map fun ρs =>
+      if visitRec (zOf q.1.1 q.1.2.1) ρs then
+        eRec q.1.1 (ssOf q.1.1) (calL q.1.2.1) (zOf q.1.1 q.1.2.1) ρs else 0).sum /
+      (c0 * calN q.1.2.1 * ε0))
+  exact ((meas_Usum1 ssOf hss hzm).div ((measurable_const.mul meas_calN1).mul measurable_const)).ennreal_ofReal
+
+open Classical in
+theorem gU_run {n p R : ℕ} {Ω' : Type*} (E : RunSetup n p R Ω') (zOf : Data n p → Calib → Finset (Fin p))
+    (c0 ε0 : ℝ) (ω ω' : Ω') (r : Fin R) :
+    gU E.ssOf zOf c0 ε0 (runX E ω) (E.U ω' r) =
+      ENNReal.ofReal (((islandTerms (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (E.U ω' r)).map fun ρs =>
+        if visitRec (zOf (E.Dat ω) (E.Cal ω)) ρs then
+          eRec (E.Dat ω) (E.ssOf (E.Dat ω)) (calL (E.Cal ω)) (zOf (E.Dat ω) (E.Cal ω)) ρs else 0).sum /
+        (c0 * calN (E.Cal ω) * ε0)) := rfl
 
 end OneIsland
 
@@ -555,20 +631,102 @@ theorem inst_T1_island {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {Ps : M
     (hT1 : HypT1Markov Ps E) (r : Fin R) {a θ : ℝ} (ha : 0 < a) (hθ : 0 < θ) :
     Ps {ω | ω ∈ E.launch ∧ E.tgt zOf ω ∈ Omega (E.Dat ω) ∧ θ < E.errR zOf ω r ∧ a ≤ E.W ω r}
       ≤ ∫⁻ ω in E.launch, ENNReal.ofReal (min 1 ((((E.ss ω).B : ℝ) + 5) * E.delta zOf ω / (a * θ))) ∂Ps := by
-  haveI := hLaw.prob
+  have := hLaw.prob
   have hX := measurable_runX hLaw
   have hA := measurableSet_goodSet hLaw hzm
-  have hS : MeasurableSet {q : (Data n p × Calib × Bool) × (ℕ → ℝ) |
-      θ < ⨆ j : Fin p, |(islandRun q.1.1 (E.ssOf q.1.1) q.1.2.1 q.2).pipHat j - indZ (zOf q.1.1 q.1.2.1) j| ∧
-        a ≤ (islandRun q.1.1 (E.ssOf q.1.1) q.1.2.1 q.2).Zhat / Zev q.1.1} :=
+  let S : Set ((Data n p × Calib × Bool) × (ℕ → ℝ)) := {q |
+    θ < ⨆ j : Fin p, |(islandRun q.1.1 (E.ssOf q.1.1) q.1.2.1 q.2).pipHat j - indZ (zOf q.1.1 q.1.2.1) j| ∧
+      a ≤ (islandRun q.1.1 (E.ssOf q.1.1) q.1.2.1 q.2).Zhat / Zev q.1.1}
+  have hS : MeasurableSet S :=
     (measurableSet_lt measurable_const (meas_err1 E.ssOf hLaw.meas_ss hzm)).inter
       (measurableSet_le measurable_const (meas_W1 E.ssOf hLaw.meas_ss))
-  refine (lemM_measure_le Ps hX (measurable_stream hLaw r) (hLaw.indep r) hS hA
-    (fun ω hω => ⟨⟨hω.1, hω.2.1⟩, hω.2.2⟩)).trans ?_
-  refine (setLIntegral_mono' (hX hA) fun ω hω => ?_).trans (lintegral_mono_set fun ω hω => hω.1)
-  rw [Measure.map_apply (measurable_stream hLaw r) (measurable_prodMk_left hS)]
-  refine le_ofReal_min_one prob_le_one ?_
-  exact hT1 (E.Dat ω) hω.1.1 (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) hω.2 r a θ ha hθ
+  have hF : {ω | ω ∈ E.launch ∧ E.tgt zOf ω ∈ Omega (E.Dat ω) ∧ θ < E.errR zOf ω r ∧ a ≤ E.W ω r} ⊆
+      runX E ⁻¹' goodSet E zOf ∩ {ω | (runX E ω, E.U ω r) ∈ S} :=
+    fun ω hω => ⟨⟨hω.1, hω.2.1⟩, hω.2.2⟩
+  refine le_trans (lemM_measure_le Ps hX (measurable_stream hLaw r) (hLaw.indep r) hS hA hF) ?_
+  refine le_trans (setLIntegral_mono' (hX hA)
+    (g := fun ω => ENNReal.ofReal (min 1 ((((E.ss ω).B : ℝ) + 5) * E.delta zOf ω / (a * θ))))
+    fun ω hω => ?_) (lintegral_mono_set fun ω hω => hω.1)
+  have hsec : MeasurableSet {y | (runX E ω, y) ∈ S} := measurable_prodMk_left hS
+  rw [Measure.map_apply (measurable_stream hLaw r) hsec]
+  exact le_ofReal_min_one prob_le_one
+    (hT1 (E.Dat ω) hω.1.1 (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) hω.2 r a θ ha hθ)
+
+/-- Step 0 for (ii), pointwise: on `{D > θ, min_r W_r ≥ a}` (`z ∈ Ω`), `1 ≤ ∑_r W_r ē_r / (aRθ)`. -/
+theorem T1pool_one_le {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {Ps : Measure Ω'} {E : RunSetup n p R Ω'}
+    (hR : 1 ≤ R) {zOf : Data n p → Calib → Finset (Fin p)} (hPool : HypT1Pool Ps E) {a θ : ℝ} (ha : 0 < a)
+    (hθ : 0 < θ) (ω : Ω') (hv : ValidData (E.Dat ω)) (hz : zOf (E.Dat ω) (E.Cal ω) ∈ Omega (E.Dat ω))
+    (hlt : θ < errPool (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) (E.U ω))
+    (hWa : ∀ r, a ≤ Wr (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (E.U ω) r) :
+    1 ≤ ∑ r, gWe E.ssOf zOf (a * R * θ) (runX E ω) (E.U ω r) := by
+  have hR0 : (0 : ℝ) < R := by exact_mod_cast hR
+  have hden : 0 < a * R * θ := mul_pos (mul_pos ha hR0) hθ
+  have hP := hPool (E.Dat ω) hv (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) hz ω a ha hWa
+  have hterm : ∀ r ∈ (Finset.univ : Finset (Fin R)),
+      0 ≤ Wr (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (E.U ω) r *
+        eBar (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) (E.U ω r) / (a * R * θ) :=
+    fun r _ => div_nonneg (mul_nonneg (W1_nonneg hv _ _ _) (eBar_nonneg _ _ _ _ _)) hden.le
+  have hsum : 1 ≤ ∑ r, Wr (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (E.U ω) r *
+      eBar (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) (E.U ω r) / (a * R * θ) := by
+    rw [← Finset.sum_div, le_div_iff₀ hden, one_mul]
+    have h1 := lt_of_lt_of_le hlt hP
+    rw [lt_div_iff₀ (mul_pos ha hR0)] at h1
+    linarith
+  simp only [gWe_run]
+  calc (1 : ℝ≥0∞) = ENNReal.ofReal 1 := ENNReal.ofReal_one.symm
+    _ ≤ ENNReal.ofReal (∑ r, Wr (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (E.U ω) r *
+        eBar (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) (E.U ω r) / (a * R * θ)) :=
+        ENNReal.ofReal_le_ofReal hsum
+    _ = ∑ r, ENNReal.ofReal (Wr (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (E.U ω) r *
+        eBar (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) (E.U ω r) / (a * R * θ)) :=
+        ENNReal.ofReal_sum_of_nonneg hterm
+
+theorem measurable_gWe_sec {n p : ℕ} (ssOf : Data n p → SamplerSettings p)
+    (hss : ∀ ss, MeasurableSet {D : Data n p | ssOf D = ss}) {zOf : Data n p → Calib → Finset (Fin p)}
+    (hzm : TargetMeasurable zOf) (c0 : ℝ) (x : Data n p × Calib × Bool) : Measurable (gWe ssOf zOf c0 x) :=
+  (measurable_gWe ssOf hss hzm c0).of_uncurry_left
+
+theorem T1pool_map_eq {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {Ps : Measure Ω'} {E : RunSetup n p R Ω'}
+    (hLaw : RunLaw Ps E) {zOf : Data n p → Calib → Finset (Fin p)} (hzm : TargetMeasurable zOf) (c0 : ℝ)
+    (ω : Ω') (r : Fin R) :
+    ∫⁻ y, gWe E.ssOf zOf c0 (runX E ω) y ∂(Ps.map fun ω => E.U ω r) =
+      ∫⁻ ω', ENNReal.ofReal (Wr (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (E.U ω') r *
+        eBar (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) (E.U ω' r) / c0) ∂Ps := by
+  rw [lintegral_map_stream hLaw r (measurable_gWe_sec E.ssOf hLaw.meas_ss hzm c0 (runX E ω))]
+  exact lintegral_congr fun ω' => gWe_run E zOf c0 ω ω' r
+
+theorem T1pool_island_le {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {Ps : Measure Ω'}
+    {E : RunSetup n p R Ω'} (hLaw : RunLaw Ps E) (hR : 1 ≤ R) {zOf : Data n p → Calib → Finset (Fin p)}
+    (hzm : TargetMeasurable zOf) (hMean : HypT1MeanWe Ps E) {a θ : ℝ} (ha : 0 < a) (hθ : 0 < θ) (ω : Ω')
+    (hv : ValidData (E.Dat ω)) (hz : zOf (E.Dat ω) (E.Cal ω) ∈ Omega (E.Dat ω)) (r : Fin R) :
+    ∫⁻ y, gWe E.ssOf zOf (a * R * θ) (runX E ω) y ∂(Ps.map fun ω => E.U ω r) ≤
+      ENNReal.ofReal ((((E.ssOf (E.Dat ω)).B : ℝ) + 5) * deltaZ (E.Dat ω) (zOf (E.Dat ω) (E.Cal ω)) /
+        (a * R * θ)) := by
+  have hR0 : (0 : ℝ) < R := by exact_mod_cast hR
+  have hden : 0 < a * R * θ := mul_pos (mul_pos ha hR0) hθ
+  obtain ⟨hint, hle⟩ := hMean (E.Dat ω) hv (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) hz r
+  rw [T1pool_map_eq hLaw hzm _ ω r]
+  refine lintegral_ofReal_le (hint.div_const _)
+    (fun ω' => div_nonneg (mul_nonneg (W1_nonneg hv _ _ _) (eBar_nonneg _ _ _ _ _)) hden.le) ?_
+  rw [integral_div]
+  exact (div_le_div_iff_of_pos_right hden).2 hle
+
+/-- The capped conditional bound for (ii) at one launch value (island means `E[W_r ē_r] ≤ (B + 5) δ_z`). -/
+theorem T1pool_point {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {Ps : Measure Ω'} {E : RunSetup n p R Ω'}
+    (hLaw : RunLaw Ps E) (hR : 1 ≤ R) {zOf : Data n p → Calib → Finset (Fin p)} (hzm : TargetMeasurable zOf)
+    (hMean : HypT1MeanWe Ps E) {a θ : ℝ} (ha : 0 < a) (hθ : 0 < θ) (ω : Ω') (hv : ValidData (E.Dat ω))
+    (hz : zOf (E.Dat ω) (E.Cal ω) ∈ Omega (E.Dat ω)) :
+    min 1 (∑ r, ∫⁻ y, gWe E.ssOf zOf (a * R * θ) (runX E ω) y ∂(Ps.map fun ω => E.U ω r)) ≤
+      ENNReal.ofReal (min 1 ((((E.ssOf (E.Dat ω)).B : ℝ) + 5) *
+        deltaZ (E.Dat ω) (zOf (E.Dat ω) (E.Cal ω)) / (a * θ))) := by
+  have hR0 : (0 : ℝ) < R := by exact_mod_cast hR
+  have hRc : (R : ℝ) * ((((E.ssOf (E.Dat ω)).B : ℝ) + 5) * deltaZ (E.Dat ω) (zOf (E.Dat ω) (E.Cal ω)) /
+      (a * R * θ)) =
+      (((E.ssOf (E.Dat ω)).B : ℝ) + 5) * deltaZ (E.Dat ω) (zOf (E.Dat ω) (E.Cal ω)) / (a * θ) := by
+    rw [mul_div_assoc', show a * (R : ℝ) * θ = R * (a * θ) by ring, mul_div_mul_left _ _ hR0.ne']
+  refine min_le_ofReal_min_one ((Finset.sum_le_sum fun r _ =>
+    T1pool_island_le hLaw hR hzm hMean ha hθ ω hv hz r).trans (le_of_eq ?_))
+  rw [sum_const_ofReal, hRc]
 
 /-- **(ii) T(1), pooled.** `Ps(𝓛 ∩ {z ∈ Ω} ∩ {D > θ, min_r W_r ≥ a}) ≤ ∫_𝓛 min{1, (B + 5) δ_z / (aθ)}` (pointwise
 Step 0 and (b), the island means `E[W_r ē_r]`). -/
@@ -577,57 +735,84 @@ theorem inst_T1_pool {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {Ps : Mea
     (hPool : HypT1Pool Ps E) (hMean : HypT1MeanWe Ps E) {a θ : ℝ} (ha : 0 < a) (hθ : 0 < θ) :
     Ps {ω | ω ∈ E.launch ∧ E.tgt zOf ω ∈ Omega (E.Dat ω) ∧ θ < E.err zOf ω ∧ ∀ r, a ≤ E.W ω r}
       ≤ ∫⁻ ω in E.launch, ENNReal.ofReal (min 1 ((((E.ss ω).B : ℝ) + 5) * E.delta zOf ω / (a * θ))) ∂Ps := by
-  haveI := hLaw.prob
-  have hR0 : (0 : ℝ) < R := by exact_mod_cast hR
+  have := hLaw.prob
   have hX := measurable_runX hLaw
   have hA := measurableSet_goodSet hLaw hzm
-  let g : Fin R → Data n p × Calib × Bool → (ℕ → ℝ) → ℝ≥0∞ := fun _ x y =>
-    ENNReal.ofReal ((islandRun x.1 (E.ssOf x.1) x.2.1 y).Zhat / Zev x.1 *
-      eBar x.1 (E.ssOf x.1) x.2.1 (zOf x.1 x.2.1) y / (a * R * θ))
-  have hg : ∀ r, Measurable (Function.uncurry (g r)) := fun r =>
-    (((meas_W1 E.ssOf hLaw.meas_ss).mul (meas_eBar1 E.ssOf hLaw.meas_ss hzm)).div_const _).ennreal_ofReal
+  have hg : ∀ _r : Fin R, Measurable (Function.uncurry (gWe E.ssOf zOf (a * R * θ))) :=
+    fun _ => measurable_gWe E.ssOf hLaw.meas_ss hzm _
   have hsub : {ω | ω ∈ E.launch ∧ E.tgt zOf ω ∈ Omega (E.Dat ω) ∧ θ < E.err zOf ω ∧ ∀ r, a ≤ E.W ω r} ⊆
       runX E ⁻¹' goodSet E zOf := fun ω hω => ⟨hω.1, hω.2.1⟩
+  have hF : ∀ ω ∈ {ω | ω ∈ E.launch ∧ E.tgt zOf ω ∈ Omega (E.Dat ω) ∧ θ < E.err zOf ω ∧
+      ∀ r, a ≤ E.W ω r} ∩ runX E ⁻¹' goodSet E zOf,
+      1 ≤ ∑ r ∈ Finset.univ, gWe E.ssOf zOf (a * R * θ) (runX E ω) (E.U ω r) :=
+    fun ω hω => T1pool_one_le hR hPool ha hθ ω hω.1.1.1 hω.1.2.1 hω.1.2.2.1 hω.1.2.2.2
   rw [← Set.inter_eq_left.2 hsub]
-  refine (lemM_sum_measure_le Ps hX Finset.univ (fun r => measurable_stream hLaw r) (fun r => hLaw.indep r)
-    hg hA ?_).trans ((setLIntegral_mono' (hX hA) fun ω hω => ?_).trans (lintegral_mono_set fun ω hω => hω.1))
-  · -- `1 ≤ ∑_r W_r ē_r / (aRθ)` on the event (Step 0)
-    rintro ω ⟨⟨hL, hz, hlt, hWa⟩, -⟩
-    have hv : ValidData (E.Dat ω) := hL.1
-    have hP := hPool (E.Dat ω) hv (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) hz ω a ha hWa
-    have hterm : ∀ r ∈ (Finset.univ : Finset (Fin R)),
-        0 ≤ Wr (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (E.U ω) r *
-          eBar (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) (E.U ω r) / (a * R * θ) :=
-      fun r _ => div_nonneg (mul_nonneg (W1_nonneg hv _ _ _) (eBar_nonneg _ _ _ _ _)) (by positivity)
-    show 1 ≤ ∑ r, ENNReal.ofReal (Wr (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (E.U ω) r *
-      eBar (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) (E.U ω r) / (a * R * θ))
-    rw [← ENNReal.ofReal_sum_of_nonneg hterm, ← ENNReal.ofReal_one]
-    refine ENNReal.ofReal_le_ofReal ?_
-    rw [← Finset.sum_div, le_div_iff₀ (by positivity), one_mul]
-    have h1 := lt_of_lt_of_le hlt hP
-    rw [lt_div_iff₀ (by positivity)] at h1
-    nlinarith
-  · -- the island means
-    obtain ⟨⟨hv, -, -⟩, hz⟩ := hω
-    refine min_le_ofReal_min_one ?_
-    have hb : ∀ r : Fin R, ∫⁻ y, g r (runX E ω) y ∂(Ps.map fun ω => E.U ω r) ≤
-        ENNReal.ofReal ((((E.ssOf (E.Dat ω)).B : ℝ) + 5) * deltaZ (E.Dat ω) (zOf (E.Dat ω) (E.Cal ω)) /
-          (a * R * θ)) := by
-      intro r
-      rw [lintegral_map_stream hLaw r ((hg r).comp measurable_prodMk_left)]
-      obtain ⟨hint, hle⟩ := hMean (E.Dat ω) hv (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) hz r
-      refine lintegral_ofReal_le (f := fun ω' => Wr (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (E.U ω') r *
-          eBar (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) (E.U ω' r) / (a * R * θ))
-        (hint.div_const _) (fun ω' => div_nonneg (mul_nonneg (W1_nonneg hv _ _ _) (eBar_nonneg _ _ _ _ _))
-          (by positivity)) ?_
-      rw [integral_div]
-      exact (div_le_div_iff_of_pos_right (by positivity)).2 hle
-    refine (Finset.sum_le_sum fun r _ => hb r).trans (le_of_eq ?_)
-    rw [sum_const_ofReal]
-    congr 1
-    field_simp
+  refine le_trans (lemM_sum_measure_le Ps hX Finset.univ (fun r => measurable_stream hLaw r)
+    (fun r => hLaw.indep r) hg hA hF) ?_
+  refine le_trans (setLIntegral_mono' (hX hA)
+    (g := fun ω => ENNReal.ofReal (min 1 ((((E.ss ω).B : ℝ) + 5) * E.delta zOf ω / (a * θ))))
+    fun ω hω => ?_) (lintegral_mono_set fun ω hω => hω.1)
+  exact T1pool_point hLaw hR hzm hMean ha hθ ω hω.1.1 hω.2
 
 open Classical in
+/-- `ofReal (U / ε)` is the sum of the island terms `gU` (`U` pooled over the islands). -/
+theorem T3U_ofReal_eq {n p R : ℕ} {Ω' : Type*} (E : RunSetup n p R Ω') (hR : 1 ≤ R)
+    (zOf : Data n p → Calib → Finset (Fin p)) {ε : ℝ} (hε : 0 < ε) (ω ω' : Ω') :
+    ENNReal.ofReal (Uvis (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) (E.U ω') / ε) =
+      ∑ r, gU E.ssOf zOf R ε (runX E ω) (E.U ω' r) := by
+  have hR0 : (0 : ℝ) < R := by exact_mod_cast hR
+  have hN : (0 : ℝ) < calN (E.Cal ω) := Nat.cast_pos.2 (lt_of_lt_of_le Nat.zero_lt_one (E.Cal ω).2.2)
+  have hden : 0 < (R : ℝ) * calN (E.Cal ω) * ε := mul_pos (mul_pos hR0 hN) hε
+  have hsplit : Uvis (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) (E.U ω') / ε =
+      ∑ r, ((islandTerms (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (E.U ω' r)).map fun ρs =>
+        if visitRec (zOf (E.Dat ω) (E.Cal ω)) ρs then
+          eRec (E.Dat ω) (E.ssOf (E.Dat ω)) (calL (E.Cal ω)) (zOf (E.Dat ω) (E.Cal ω)) ρs else 0).sum /
+        (R * calN (E.Cal ω) * ε) := by
+    unfold Uvis
+    rw [div_div, Finset.sum_div]
+  simp only [gU_run]
+  rw [hsplit]
+  exact ENNReal.ofReal_sum_of_nonneg fun r _ => div_nonneg (Usum_nonneg _ _ _ _ _) hden.le
+
+theorem measurable_gU_sec {n p : ℕ} (ssOf : Data n p → SamplerSettings p)
+    (hss : ∀ ss, MeasurableSet {D : Data n p | ssOf D = ss}) {zOf : Data n p → Calib → Finset (Fin p)}
+    (hzm : TargetMeasurable zOf) (c0 ε0 : ℝ) (x : Data n p × Calib × Bool) :
+    Measurable (gU ssOf zOf c0 ε0 x) :=
+  (measurable_gU ssOf hss hzm c0 ε0).of_uncurry_left
+
+theorem T3U_map_eq {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {Ps : Measure Ω'} {E : RunSetup n p R Ω'}
+    (hLaw : RunLaw Ps E) (hR : 1 ≤ R) {zOf : Data n p → Calib → Finset (Fin p)} (hzm : TargetMeasurable zOf)
+    {ε : ℝ} (hε : 0 < ε) (ω : Ω') :
+    ∑ r, ∫⁻ y, gU E.ssOf zOf R ε (runX E ω) y ∂(Ps.map fun ω => E.U ω r) =
+      ∫⁻ ω', ENNReal.ofReal (Uvis (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω))
+        (E.U ω') / ε) ∂Ps := by
+  have hgs := measurable_gU_sec E.ssOf hLaw.meas_ss hzm (R : ℝ) ε (runX E ω)
+  calc ∑ r, ∫⁻ y, gU E.ssOf zOf R ε (runX E ω) y ∂(Ps.map fun ω => E.U ω r)
+      = ∑ r, ∫⁻ ω', gU E.ssOf zOf R ε (runX E ω) (E.U ω' r) ∂Ps :=
+        Finset.sum_congr rfl fun r _ => lintegral_map_stream hLaw r hgs
+    _ = ∫⁻ ω', ∑ r, gU E.ssOf zOf R ε (runX E ω) (E.U ω' r) ∂Ps :=
+        (lintegral_finsetSum Finset.univ fun r _ => hgs.comp (measurable_stream hLaw r)).symm
+    _ = _ := lintegral_congr fun ω' => (T3U_ofReal_eq E hR zOf hε ω ω').symm
+
+/-- The capped conditional bound for (iii) at one launch value (`E U ≤ (1 - E ν) v ≤ v`). -/
+theorem T3U_point {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {Ps : Measure Ω'} {E : RunSetup n p R Ω'}
+    (hLaw : RunLaw Ps E) (hR : 1 ≤ R) {zOf : Data n p → Calib → Finset (Fin p)} (hzm : TargetMeasurable zOf)
+    (hT3 : HypT3U Ps E) {ε : ℝ} (hε : 0 < ε) (ω : Ω') (hv : ValidData (E.Dat ω))
+    (hz : zOf (E.Dat ω) (E.Cal ω) ∈ Omega (E.Dat ω)) :
+    min 1 (∑ r, ∫⁻ y, gU E.ssOf zOf R ε (runX E ω) y ∂(Ps.map fun ω => E.U ω r)) ≤
+      ENNReal.ofReal (min 1 (min 1 ((((E.ssOf (E.Dat ω)).B : ℝ) + 5) *
+        rhoZ (E.Dat ω) (zOf (E.Dat ω) (E.Cal ω))) / ε)) := by
+  obtain ⟨hint, -, hle⟩ := hT3 (E.Dat ω) hv (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) hz
+  have hν : 0 ≤ ∫ ω', nuPool (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) (E.U ω') ∂Ps :=
+    integral_nonneg fun ω' => nuPool_nonneg _ _ _ _ _
+  have hv0 : 0 ≤ min 1 ((((E.ssOf (E.Dat ω)).B : ℝ) + 5) * rhoZ (E.Dat ω) (zOf (E.Dat ω) (E.Cal ω))) :=
+    le_min zero_le_one (mul_nonneg (by positivity) (rhoZ_nonneg hv _))
+  refine min_le_ofReal_min_one ?_
+  rw [T3U_map_eq hLaw hR hzm hε ω]
+  refine lintegral_ofReal_le (hint.div_const ε) (fun ω' => div_nonneg (Uvis_nonneg _ _ _ _ _) hε.le) ?_
+  rw [integral_div]
+  exact (div_le_div_iff_of_pos_right hε).2 (hle.trans (one_sub_mul_le hν hv0))
+
 /-- **(iii) T(3), the variable `U`.** `Ps(𝓛 ∩ {z ∈ Ω} ∩ {U > ε}) ≤ ∫_𝓛 min{1, v / ε}`, `v = min{1, (B + 5) ρ_z}`
 (the island sums `∑_i V_i e_i` and (b)). -/
 theorem inst_T3_U {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {Ps : Measure Ω'} {E : RunSetup n p R Ω'}
@@ -636,70 +821,29 @@ theorem inst_T3_U {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {Ps : Measur
     Ps {ω | ω ∈ E.launch ∧ E.tgt zOf ω ∈ Omega (E.Dat ω) ∧ ε < E.Uv zOf ω}
       ≤ ∫⁻ ω in E.launch,
           ENNReal.ofReal (min 1 (min 1 ((((E.ss ω).B : ℝ) + 5) * E.rho zOf ω) / ε)) ∂Ps := by
-  haveI := hLaw.prob
-  have hR0 : (0 : ℝ) < R := by exact_mod_cast hR
+  have := hLaw.prob
   have hX := measurable_runX hLaw
   have hA := measurableSet_goodSet hLaw hzm
-  let g : Fin R → Data n p × Calib × Bool → (ℕ → ℝ) → ℝ≥0∞ := fun _ x y =>
-    ENNReal.ofReal (((islandTerms x.1 (E.ssOf x.1) x.2.1 y).map fun ρs =>
-        if visitRec (zOf x.1 x.2.1) ρs then
-          eRec x.1 (E.ssOf x.1) (calL x.2.1) (zOf x.1 x.2.1) ρs else 0).sum / (R * calN x.2.1 * ε))
-  have hg : ∀ r, Measurable (Function.uncurry (g r)) := fun r =>
-    ((meas_Usum1 E.ssOf hLaw.meas_ss hzm).div
-      ((measurable_const.mul meas_calN1).mul measurable_const)).ennreal_ofReal
+  have hg : ∀ _r : Fin R, Measurable (Function.uncurry (gU E.ssOf zOf R ε)) :=
+    fun _ => measurable_gU E.ssOf hLaw.meas_ss hzm _ _
   have hsub : {ω | ω ∈ E.launch ∧ E.tgt zOf ω ∈ Omega (E.Dat ω) ∧ ε < E.Uv zOf ω} ⊆
       runX E ⁻¹' goodSet E zOf := fun ω hω => ⟨hω.1, hω.2.1⟩
-  have hN : ∀ c : Calib, (0 : ℝ) < calN c := fun c => by exact_mod_cast c.2.2
-  -- the pooled `U` as a sum of island terms
-  have hsplit : ∀ (D : Data n p) (ss : SamplerSettings p) (c : Calib) (z : Finset (Fin p))
-      (u : Fin R → ℕ → ℝ), Uvis D ss c z u / ε = ∑ r, ((islandTerms D ss c (u r)).map fun ρs =>
-        if visitRec z ρs then eRec D ss (calL c) z ρs else 0).sum / (R * calN c * ε) := by
-    intro D ss c z u
-    unfold Uvis
-    rw [div_div, Finset.sum_div]
+  have hF : ∀ ω ∈ {ω | ω ∈ E.launch ∧ E.tgt zOf ω ∈ Omega (E.Dat ω) ∧ ε < E.Uv zOf ω} ∩
+      runX E ⁻¹' goodSet E zOf, 1 ≤ ∑ r ∈ Finset.univ, gU E.ssOf zOf R ε (runX E ω) (E.U ω r) := by
+    intro ω hω
+    have hlt : ε < Uvis (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) (E.U ω) := hω.1.2.2
+    have h1 : 1 ≤ Uvis (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) (E.U ω) / ε := by
+      rw [le_div_iff₀ hε, one_mul]
+      exact le_of_lt hlt
+    rw [← T3U_ofReal_eq E hR zOf hε ω ω, ← ENNReal.ofReal_one]
+    exact ENNReal.ofReal_le_ofReal h1
   rw [← Set.inter_eq_left.2 hsub]
-  refine (lemM_sum_measure_le Ps hX Finset.univ (fun r => measurable_stream hLaw r) (fun r => hLaw.indep r)
-    hg hA ?_).trans ((setLIntegral_mono' (hX hA) fun ω hω => ?_).trans (lintegral_mono_set fun ω hω => hω.1))
-  · rintro ω ⟨⟨hL, hz, hlt⟩, -⟩
-    have hterm : ∀ r ∈ (Finset.univ : Finset (Fin R)),
-        0 ≤ ((islandTerms (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (E.U ω r)).map fun ρs =>
-          if visitRec (zOf (E.Dat ω) (E.Cal ω)) ρs then
-            eRec (E.Dat ω) (E.ssOf (E.Dat ω)) (calL (E.Cal ω)) (zOf (E.Dat ω) (E.Cal ω)) ρs else 0).sum /
-          (R * calN (E.Cal ω) * ε) :=
-      fun r _ => div_nonneg (Usum_nonneg _ _ _ _ _) (mul_pos (mul_pos hR0 (hN _)) hε).le
-    show 1 ≤ ∑ r, ENNReal.ofReal (((islandTerms (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (E.U ω r)).map fun ρs =>
-          if visitRec (zOf (E.Dat ω) (E.Cal ω)) ρs then
-            eRec (E.Dat ω) (E.ssOf (E.Dat ω)) (calL (E.Cal ω)) (zOf (E.Dat ω) (E.Cal ω)) ρs else 0).sum /
-          (R * calN (E.Cal ω) * ε))
-    rw [← ENNReal.ofReal_sum_of_nonneg hterm, ← ENNReal.ofReal_one,
-      ← hsplit (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) (E.U ω)]
-    refine ENNReal.ofReal_le_ofReal ?_
-    rw [le_div_iff₀ hε, one_mul]
-    exact le_of_lt hlt
-  · obtain ⟨⟨hv, -, -⟩, hz⟩ := hω
-    refine min_le_ofReal_min_one ?_
-    obtain ⟨hint, hintν, hle⟩ := hT3 (E.Dat ω) hv (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) hz
-    have hgs : ∀ r, Measurable (g r (runX E ω)) := fun r => (hg r).comp measurable_prodMk_left
-    calc ∑ r, ∫⁻ y, g r (runX E ω) y ∂(Ps.map fun ω => E.U ω r)
-        = ∑ r, ∫⁻ ω', g r (runX E ω) (E.U ω' r) ∂Ps :=
-          Finset.sum_congr rfl fun r _ => lintegral_map_stream hLaw r (hgs r)
-      _ = ∫⁻ ω', ∑ r, g r (runX E ω) (E.U ω' r) ∂Ps :=
-          (lintegral_finsetSum _ fun r _ => (hgs r).comp (measurable_stream hLaw r)).symm
-      _ = ∫⁻ ω', ENNReal.ofReal (Uvis (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω))
-            (E.U ω') / ε) ∂Ps := by
-          refine lintegral_congr fun ω' => ?_
-          rw [hsplit, ENNReal.ofReal_sum_of_nonneg fun r _ =>
-            div_nonneg (Usum_nonneg _ _ _ _ _) (mul_pos (mul_pos hR0 (hN _)) hε).le]
-      _ ≤ ENNReal.ofReal (min 1 ((((E.ssOf (E.Dat ω)).B : ℝ) + 5) *
-            rhoZ (E.Dat ω) (zOf (E.Dat ω) (E.Cal ω))) / ε) := by
-          refine lintegral_ofReal_le (hint.div_const ε) (fun ω' => div_nonneg (Uvis_nonneg _ _ _ _ _) hε.le) ?_
-          rw [integral_div]
-          refine (div_le_div_iff_of_pos_right hε).2 (hle.trans ?_)
-          have hν : 0 ≤ ∫ ω', nuPool (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω))
-              (E.U ω') ∂Ps := integral_nonneg fun ω' => nuPool_nonneg _ _ _ _ _
-          have hv0 : 0 ≤ min 1 ((((E.ssOf (E.Dat ω)).B : ℝ) + 5) * rhoZ (E.Dat ω) (zOf (E.Dat ω) (E.Cal ω))) :=
-            le_min zero_le_one (mul_nonneg (by positivity) (rhoZ_nonneg hv _))
-          nlinarith
+  refine le_trans (lemM_sum_measure_le Ps hX Finset.univ (fun r => measurable_stream hLaw r)
+    (fun r => hLaw.indep r) hg hA hF) ?_
+  refine le_trans (setLIntegral_mono' (hX hA)
+    (g := fun ω => ENNReal.ofReal (min 1 (min 1 ((((E.ss ω).B : ℝ) + 5) * E.rho zOf ω) / ε)))
+    fun ω hω => ?_) (lintegral_mono_set fun ω hω => hω.1)
+  exact T3U_point hLaw hR hzm hT3 hε ω hω.1.1 hω.2
 
 /-- **(iv) T(2), one island.** `Ps(𝓛 ∩ {z ∈ Ω} ∩ {|W_r - 1| > ε}) ≤ ∫_𝓛 min{1, 2π(z) max{o₀, ρ} / ε}`. -/
 theorem inst_T2_abs {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {Ps : Measure Ω'} {E : RunSetup n p R Ω'}
@@ -708,21 +852,97 @@ theorem inst_T2_abs {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {Ps : Meas
     Ps {ω | ω ∈ E.launch ∧ E.tgt zOf ω ∈ Omega (E.Dat ω) ∧ ε < |E.W ω r - 1|}
       ≤ ∫⁻ ω in E.launch, ENNReal.ofReal (min 1 (2 * piPost (E.Dat ω) (E.tgt zOf ω) *
           max (E.o0 zOf ω) (E.rho zOf ω) / ε)) ∂Ps := by
-  haveI := hLaw.prob
+  have := hLaw.prob
   have hX := measurable_runX hLaw
   have hA := measurableSet_goodSet hLaw hzm
-  have hS : MeasurableSet {q : (Data n p × Calib × Bool) × (ℕ → ℝ) |
-      ε < |(islandRun q.1.1 (E.ssOf q.1.1) q.1.2.1 q.2).Zhat / Zev q.1.1 - 1|} :=
+  let S : Set ((Data n p × Calib × Bool) × (ℕ → ℝ)) :=
+    {q | ε < |(islandRun q.1.1 (E.ssOf q.1.1) q.1.2.1 q.2).Zhat / Zev q.1.1 - 1|}
+  have hS : MeasurableSet S :=
     measurableSet_lt measurable_const
       (continuous_abs.measurable.comp ((meas_W1 E.ssOf hLaw.meas_ss).sub_const 1))
-  refine (lemM_measure_le Ps hX (measurable_stream hLaw r) (hLaw.indep r) hS hA
-    (fun ω hω => ⟨⟨hω.1, hω.2.1⟩, hω.2.2⟩)).trans ?_
-  refine (setLIntegral_mono' (hX hA) fun ω hω => ?_).trans (lintegral_mono_set fun ω hω => hω.1)
-  rw [Measure.map_apply (measurable_stream hLaw r) (measurable_prodMk_left hS)]
-  refine le_ofReal_min_one prob_le_one ?_
+  have hF : {ω | ω ∈ E.launch ∧ E.tgt zOf ω ∈ Omega (E.Dat ω) ∧ ε < |E.W ω r - 1|} ⊆
+      runX E ⁻¹' goodSet E zOf ∩ {ω | (runX E ω, E.U ω r) ∈ S} :=
+    fun ω hω => ⟨⟨hω.1, hω.2.1⟩, hω.2.2⟩
+  refine le_trans (lemM_measure_le Ps hX (measurable_stream hLaw r) (hLaw.indep r) hS hA hF) ?_
+  refine le_trans (setLIntegral_mono' (hX hA)
+    (g := fun ω => ENNReal.ofReal (min 1 (2 * piPost (E.Dat ω) (E.tgt zOf ω) *
+      max (E.o0 zOf ω) (E.rho zOf ω) / ε)))
+    fun ω hω => ?_) (lintegral_mono_set fun ω hω => hω.1)
+  have hsec : MeasurableSet {y | (runX E ω, y) ∈ S} := measurable_prodMk_left hS
+  rw [Measure.map_apply (measurable_stream hLaw r) hsec]
   obtain ⟨hint, hle⟩ :=
     hT2 (E.Dat ω) hω.1.1 (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) hω.2 r
-  exact measure_lt_le hint (fun _ => abs_nonneg _) hε hle
+  exact le_ofReal_min_one prob_le_one (measure_lt_le hint (fun _ => abs_nonneg _) hε hle)
+
+/-- Step 0 for (v), pointwise: on `{D > ε}` (`z ∈ Ω`), `1 ≤ ∑_r D_r / (Rε)`. -/
+theorem T2D_one_le {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {Ps : Measure Ω'} {E : RunSetup n p R Ω'}
+    (hR : 1 ≤ R) {zOf : Data n p → Calib → Finset (Fin p)} (hAvg : HypT1Avg Ps E) {ε : ℝ} (hε : 0 < ε)
+    (ω : Ω') (hv : ValidData (E.Dat ω)) (hz : zOf (E.Dat ω) (E.Cal ω) ∈ Omega (E.Dat ω))
+    (hlt : ε < errPool (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) (E.U ω)) :
+    1 ≤ ∑ r, gD E.ssOf zOf (R * ε) (runX E ω) (E.U ω r) := by
+  have hR0 : (0 : ℝ) < R := by exact_mod_cast hR
+  have hden : 0 < (R : ℝ) * ε := mul_pos hR0 hε
+  have hP := hAvg (E.Dat ω) hv (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) hz ω
+  have hterm : ∀ r ∈ (Finset.univ : Finset (Fin R)),
+      0 ≤ errIsland (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) (E.U ω) r / (R * ε) :=
+    fun r _ => div_nonneg (err1_nonneg _ _ _ _ _) hden.le
+  have hsum : 1 ≤ ∑ r, errIsland (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω))
+      (E.U ω) r / (R * ε) := by
+    rw [← Finset.sum_div, le_div_iff₀ hden, one_mul]
+    have h1 := lt_of_lt_of_le hlt hP
+    rw [lt_div_iff₀ hR0] at h1
+    linarith
+  simp only [gD_run]
+  calc (1 : ℝ≥0∞) = ENNReal.ofReal 1 := ENNReal.ofReal_one.symm
+    _ ≤ ENNReal.ofReal (∑ r, errIsland (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω))
+        (E.U ω) r / (R * ε)) := ENNReal.ofReal_le_ofReal hsum
+    _ = ∑ r, ENNReal.ofReal (errIsland (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω))
+        (E.U ω) r / (R * ε)) := ENNReal.ofReal_sum_of_nonneg hterm
+
+theorem measurable_gD_sec {n p : ℕ} (ssOf : Data n p → SamplerSettings p)
+    (hss : ∀ ss, MeasurableSet {D : Data n p | ssOf D = ss}) {zOf : Data n p → Calib → Finset (Fin p)}
+    (hzm : TargetMeasurable zOf) (c0 : ℝ) (x : Data n p × Calib × Bool) : Measurable (gD ssOf zOf c0 x) :=
+  (measurable_gD ssOf hss hzm c0).of_uncurry_left
+
+theorem T2D_map_eq {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {Ps : Measure Ω'} {E : RunSetup n p R Ω'}
+    (hLaw : RunLaw Ps E) {zOf : Data n p → Calib → Finset (Fin p)} (hzm : TargetMeasurable zOf) (c0 : ℝ)
+    (ω : Ω') (r : Fin R) :
+    ∫⁻ y, gD E.ssOf zOf c0 (runX E ω) y ∂(Ps.map fun ω => E.U ω r) =
+      ∫⁻ ω', ENNReal.ofReal (errIsland (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω))
+        (E.U ω') r / c0) ∂Ps := by
+  rw [lintegral_map_stream hLaw r (measurable_gD_sec E.ssOf hLaw.meas_ss hzm c0 (runX E ω))]
+  exact lintegral_congr fun ω' => gD_run E zOf c0 ω ω' r
+
+theorem T2D_island_le {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {Ps : Measure Ω'} {E : RunSetup n p R Ω'}
+    (hLaw : RunLaw Ps E) (hR : 1 ≤ R) {zOf : Data n p → Calib → Finset (Fin p)} (hzm : TargetMeasurable zOf)
+    (hMD : HypT1MeanD Ps E) (hT2 : HypT2Pos Ps E) {ε : ℝ} (hε : 0 < ε) (ω : Ω') (hv : ValidData (E.Dat ω))
+    (hz : zOf (E.Dat ω) (E.Cal ω) ∈ Omega (E.Dat ω)) (r : Fin R) :
+    ∫⁻ y, gD E.ssOf zOf (R * ε) (runX E ω) y ∂(Ps.map fun ω => E.U ω r) ≤
+      ENNReal.ofReal (((((E.ssOf (E.Dat ω)).B : ℝ) + 5) * deltaZ (E.Dat ω) (zOf (E.Dat ω) (E.Cal ω)) +
+        piPost (E.Dat ω) (zOf (E.Dat ω) (E.Cal ω)) * max (o0Z (E.Dat ω) (E.ssOf (E.Dat ω)) (zOf (E.Dat ω) (E.Cal ω)))
+          (rhoZ (E.Dat ω) (zOf (E.Dat ω) (E.Cal ω)))) / (R * ε)) := by
+  have hR0 : (0 : ℝ) < R := by exact_mod_cast hR
+  have hden : 0 < (R : ℝ) * ε := mul_pos hR0 hε
+  obtain ⟨hint, -, hle⟩ := hMD (E.Dat ω) hv (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) hz r
+  obtain ⟨-, hle2⟩ := hT2 (E.Dat ω) hv (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) hz r
+  rw [T2D_map_eq hLaw hzm _ ω r]
+  refine lintegral_ofReal_le (hint.div_const _) (fun ω' => div_nonneg (err1_nonneg _ _ _ _ _) hden.le) ?_
+  rw [integral_div]
+  exact (div_le_div_iff_of_pos_right hden).2 (hle.trans (add_le_add le_rfl hle2))
+
+/-- The capped conditional bound for (v) at one launch value. -/
+theorem T2D_point {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {Ps : Measure Ω'} {E : RunSetup n p R Ω'}
+    (hLaw : RunLaw Ps E) (hR : 1 ≤ R) {zOf : Data n p → Calib → Finset (Fin p)} (hzm : TargetMeasurable zOf)
+    (hMD : HypT1MeanD Ps E) (hT2 : HypT2Pos Ps E) {ε : ℝ} (hε : 0 < ε) (ω : Ω') (hv : ValidData (E.Dat ω))
+    (hz : zOf (E.Dat ω) (E.Cal ω) ∈ Omega (E.Dat ω)) :
+    min 1 (∑ r, ∫⁻ y, gD E.ssOf zOf (R * ε) (runX E ω) y ∂(Ps.map fun ω => E.U ω r)) ≤
+      ENNReal.ofReal (min 1 (((((E.ssOf (E.Dat ω)).B : ℝ) + 5) * deltaZ (E.Dat ω) (zOf (E.Dat ω) (E.Cal ω)) +
+        piPost (E.Dat ω) (zOf (E.Dat ω) (E.Cal ω)) * max (o0Z (E.Dat ω) (E.ssOf (E.Dat ω)) (zOf (E.Dat ω) (E.Cal ω)))
+          (rhoZ (E.Dat ω) (zOf (E.Dat ω) (E.Cal ω)))) / ε)) := by
+  have hR0 : (0 : ℝ) < R := by exact_mod_cast hR
+  refine min_le_ofReal_min_one ((Finset.sum_le_sum fun r _ =>
+    T2D_island_le hLaw hR hzm hMD hT2 hε ω hv hz r).trans (le_of_eq ?_))
+  rw [sum_const_ofReal, mul_div_assoc', mul_div_mul_left _ _ hR0.ne']
 
 /-- **(v) T(2) reading, the mean of `D`.**
 `Ps(𝓛 ∩ {z ∈ Ω} ∩ {D > ε}) ≤ ∫_𝓛 min{1, ((B + 5) δ_z + π(z) max{o₀, ρ}) / ε}`. -/
@@ -732,54 +952,24 @@ theorem inst_T2_D {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {Ps : Measur
     Ps {ω | ω ∈ E.launch ∧ E.tgt zOf ω ∈ Omega (E.Dat ω) ∧ ε < E.err zOf ω}
       ≤ ∫⁻ ω in E.launch, ENNReal.ofReal (min 1 (((((E.ss ω).B : ℝ) + 5) * E.delta zOf ω +
           piPost (E.Dat ω) (E.tgt zOf ω) * max (E.o0 zOf ω) (E.rho zOf ω)) / ε)) ∂Ps := by
-  haveI := hLaw.prob
-  have hR0 : (0 : ℝ) < R := by exact_mod_cast hR
+  have := hLaw.prob
   have hX := measurable_runX hLaw
   have hA := measurableSet_goodSet hLaw hzm
-  let g : Fin R → Data n p × Calib × Bool → (ℕ → ℝ) → ℝ≥0∞ := fun _ x y =>
-    ENNReal.ofReal ((⨆ j : Fin p, |(islandRun x.1 (E.ssOf x.1) x.2.1 y).pipHat j - indZ (zOf x.1 x.2.1) j|) /
-      (R * ε))
-  have hg : ∀ r, Measurable (Function.uncurry (g r)) := fun r =>
-    ((meas_err1 E.ssOf hLaw.meas_ss hzm).div_const _).ennreal_ofReal
+  have hg : ∀ _r : Fin R, Measurable (Function.uncurry (gD E.ssOf zOf (R * ε))) :=
+    fun _ => measurable_gD E.ssOf hLaw.meas_ss hzm _
   have hsub : {ω | ω ∈ E.launch ∧ E.tgt zOf ω ∈ Omega (E.Dat ω) ∧ ε < E.err zOf ω} ⊆
       runX E ⁻¹' goodSet E zOf := fun ω hω => ⟨hω.1, hω.2.1⟩
+  have hF : ∀ ω ∈ {ω | ω ∈ E.launch ∧ E.tgt zOf ω ∈ Omega (E.Dat ω) ∧ ε < E.err zOf ω} ∩
+      runX E ⁻¹' goodSet E zOf, 1 ≤ ∑ r ∈ Finset.univ, gD E.ssOf zOf (R * ε) (runX E ω) (E.U ω r) :=
+    fun ω hω => T2D_one_le hR hAvg hε ω hω.1.1.1 hω.1.2.1 hω.1.2.2
   rw [← Set.inter_eq_left.2 hsub]
-  refine (lemM_sum_measure_le Ps hX Finset.univ (fun r => measurable_stream hLaw r) (fun r => hLaw.indep r)
-    hg hA ?_).trans ((setLIntegral_mono' (hX hA) fun ω hω => ?_).trans (lintegral_mono_set fun ω hω => hω.1))
-  · rintro ω ⟨⟨hL, hz, hlt⟩, -⟩
-    have hP := hAvg (E.Dat ω) hL.1 (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) hz ω
-    have hterm : ∀ r ∈ (Finset.univ : Finset (Fin R)),
-        0 ≤ errIsland (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) (E.U ω) r / (R * ε) :=
-      fun r _ => div_nonneg (err1_nonneg _ _ _ _ _) (by positivity)
-    show 1 ≤ ∑ r, ENNReal.ofReal
-      (errIsland (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) (E.U ω) r / (R * ε))
-    rw [← ENNReal.ofReal_sum_of_nonneg hterm, ← ENNReal.ofReal_one]
-    refine ENNReal.ofReal_le_ofReal ?_
-    rw [← Finset.sum_div, le_div_iff₀ (by positivity), one_mul]
-    have h1 := lt_of_lt_of_le hlt hP
-    rw [lt_div_iff₀ hR0] at h1
-    nlinarith
-  · obtain ⟨⟨hv, -, -⟩, hz⟩ := hω
-    refine min_le_ofReal_min_one ?_
-    have hb : ∀ r : Fin R, ∫⁻ y, g r (runX E ω) y ∂(Ps.map fun ω => E.U ω r) ≤
-        ENNReal.ofReal (((((E.ssOf (E.Dat ω)).B : ℝ) + 5) * deltaZ (E.Dat ω) (zOf (E.Dat ω) (E.Cal ω)) +
-          piPost (E.Dat ω) (zOf (E.Dat ω) (E.Cal ω)) *
-            max (o0Z (E.Dat ω) (E.ssOf (E.Dat ω)) (zOf (E.Dat ω) (E.Cal ω)))
-              (rhoZ (E.Dat ω) (zOf (E.Dat ω) (E.Cal ω)))) / (R * ε)) := by
-      intro r
-      rw [lintegral_map_stream hLaw r ((hg r).comp measurable_prodMk_left)]
-      obtain ⟨hint, -, hle⟩ :=
-        hMD (E.Dat ω) hv (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) hz r
-      obtain ⟨-, hle2⟩ := hT2 (E.Dat ω) hv (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) hz r
-      refine lintegral_ofReal_le (f := fun ω' =>
-          errIsland (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) (E.U ω') r / (R * ε))
-        (hint.div_const _) (fun ω' => div_nonneg (err1_nonneg _ _ _ _ _) (by positivity)) ?_
-      rw [integral_div]
-      exact (div_le_div_iff_of_pos_right (by positivity)).2 (hle.trans (by linarith))
-    refine (Finset.sum_le_sum fun r _ => hb r).trans (le_of_eq ?_)
-    rw [sum_const_ofReal]
-    congr 1
-    field_simp
+  refine le_trans (lemM_sum_measure_le Ps hX Finset.univ (fun r => measurable_stream hLaw r)
+    (fun r => hLaw.indep r) hg hA hF) ?_
+  refine le_trans (setLIntegral_mono' (hX hA)
+    (g := fun ω => ENNReal.ofReal (min 1 (((((E.ss ω).B : ℝ) + 5) * E.delta zOf ω +
+      piPost (E.Dat ω) (E.tgt zOf ω) * max (E.o0 zOf ω) (E.rho zOf ω)) / ε)))
+    fun ω hω => ?_) (lintegral_mono_set fun ω hω => hω.1)
+  exact T2D_point hLaw hR hzm hMD hT2 hε ω hω.1.1 hω.2
 
 /-! ## 7. Limit forms with (E7) -/
 
@@ -788,13 +978,17 @@ theorem launch_le_good {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] (Ps : M
     (E : RunSetup n p R Ω') (zOf : Data n p → Calib → Finset (Fin p)) (F : Ω' → Prop) :
     Ps {ω | ω ∈ E.launch ∧ F ω} ≤ Ps {ω | ω ∈ E.launch ∧ E.tgt zOf ω ∈ Omega (E.Dat ω) ∧ F ω} +
       Ps {ω | ω ∈ E.launch ∧ 1 / 2 < E.delta zOf ω} := by
-  refine (measure_mono fun ω hω => ?_).trans (measure_union_le _ _)
-  by_cases hz : E.tgt zOf ω ∈ Omega (E.Dat ω)
-  · exact Or.inl ⟨hω.1, hz, hω.2⟩
-  · refine Or.inr ⟨hω.1, ?_⟩
-    show 1 / 2 < deltaZ (E.Dat ω) (E.tgt zOf ω)
-    rw [deltaZ_eq_one hω.1.1 hz]
-    norm_num
+  have hsub : {ω | ω ∈ E.launch ∧ F ω} ⊆
+      {ω | ω ∈ E.launch ∧ E.tgt zOf ω ∈ Omega (E.Dat ω) ∧ F ω} ∪
+        {ω | ω ∈ E.launch ∧ 1 / 2 < E.delta zOf ω} := by
+    intro ω hω
+    by_cases hz : E.tgt zOf ω ∈ Omega (E.Dat ω)
+    · exact Or.inl ⟨hω.1, hz, hω.2⟩
+    · refine Or.inr ⟨hω.1, ?_⟩
+      show 1 / 2 < deltaZ (E.Dat ω) (E.tgt zOf ω)
+      rw [deltaZ_eq_one hω.1.1 hz]
+      norm_num
+  exact (measure_mono hsub).trans (measure_union_le _ _)
 
 /-- (E7) for the instances: a bound `∫_𝓛 min{1, K δ_z}` on the feasible part gives `LaunchNull`. -/
 theorem launchNull_of_cap {p R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, MeasurableSpace (Ω' n)]
@@ -806,24 +1000,28 @@ theorem launchNull_of_cap {p R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, Meas
     LaunchNull Ps E F := by
   haveI : ∀ n, IsProbabilityMeasure (Ps n) := fun n => (hLaw n).prob
   have hδ : ∀ n, Measurable fun ω => (E n).delta (zOf n) ω := fun n => measurable_delta (hLaw n) (hzm n)
-  have h1 := tendsto_setLIntegral_cap (Ln := fun n => (E n).launch) hδ (fun ε hε => hconc ε hε) hK
-  have h2 := hconc (1 / 2) (by norm_num)
+  have htail : ∀ ε : ℝ, 0 < ε →
+      Tendsto (fun n => Ps n ((E n).launch ∩ {ω | ε < (E n).delta (zOf n) ω})) atTop (𝓝 0) :=
+    fun ε hε => hconc ε hε
+  have h1 := tendsto_setLIntegral_cap hδ htail hK
+  have h2 : Tendsto (fun n => Ps n {ω | ω ∈ (E n).launch ∧ 1 / 2 < (E n).delta (zOf n) ω}) atTop (𝓝 0) :=
+    hconc (1 / 2) (by norm_num)
   have h3 := h1.add h2
   rw [add_zero] at h3
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h3 (fun _ => zero_le)
-    fun n => (launch_le_good (Ps n) (E n) (zOf n) (F n)).trans (add_le_add_right (hF n) _)
+    fun n => (launch_le_good (Ps n) (E n) (zOf n) (F n)).trans (add_le_add (hF n) le_rfl)
 
 /-- On the launch event with `B ≤ 16`, `min{1, (B + 5) δ / (aθ)} ≤ min{1, (21/(aθ)) δ}`. -/
 theorem cap_T1_le {n p : ℕ} {D : Data n p} (hD : ValidData D) (z : Finset (Fin p)) {B : ℕ} (hB : B ≤ 16)
     {a θ : ℝ} (ha : 0 < a) (hθ : 0 < θ) :
     ENNReal.ofReal (min 1 (((B : ℝ) + 5) * deltaZ D z / (a * θ))) ≤
       ENNReal.ofReal (min 1 (21 / (a * θ) * deltaZ D z)) := by
-  refine ENNReal.ofReal_le_ofReal (min_le_min_left _ ?_)
+  refine ENNReal.ofReal_le_ofReal (le_min (min_le_left _ _) ((min_le_right _ _).trans ?_))
   have hB' : (B : ℝ) ≤ 16 := by exact_mod_cast hB
   have h1 : ((B : ℝ) + 5) * deltaZ D z ≤ 21 * deltaZ D z :=
     mul_le_mul_of_nonneg_right (by linarith) (deltaZ_nonneg hD z)
   rw [show 21 / (a * θ) * deltaZ D z = 21 * deltaZ D z / (a * θ) by ring]
-  exact (div_le_div_iff_of_pos_right (by positivity)).2 h1
+  exact (div_le_div_iff_of_pos_right (mul_pos ha hθ)).2 h1
 
 /-- **T(1), one island, large samples**: under `LaunchConc` and `B ≤ 16` on launch, `Ps(𝓛, D_r > θ, W_r ≥ a) → 0`. -/
 theorem null_T1_island {p R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, MeasurableSpace (Ω' n)]
@@ -833,7 +1031,7 @@ theorem null_T1_island {p R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, Measura
     (hT1 : ∀ n, HypT1Markov (Ps n) (E n)) (rs : ∀ n, Fin (R n)) {a θ : ℝ} (ha : 0 < a) (hθ : 0 < θ) :
     LaunchNull Ps E fun n ω => θ < (E n).errR (zOf n) ω (rs n) ∧ a ≤ (E n).W ω (rs n) := by
   refine launchNull_of_cap hLaw hzm hconc (K := 21 / (a * θ)) (by positivity) _ fun n => ?_
-  refine (inst_T1_island (hLaw n) (hzm n) (hT1 n) (rs n) ha hθ).trans
+  refine le_trans (inst_T1_island (hLaw n) (hzm n) (hT1 n) (rs n) ha hθ)
     (setLIntegral_mono' (measurableSet_launch (hLaw n)) fun ω hω => ?_)
   exact cap_T1_le hω.1 _ (hB n ω hω) ha hθ
 
@@ -847,7 +1045,7 @@ theorem null_T1_pool {p R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, Measurabl
     (hθ : 0 < θ) :
     LaunchNull Ps E fun n ω => θ < (E n).err (zOf n) ω ∧ ∀ r, a ≤ (E n).W ω r := by
   refine launchNull_of_cap hLaw hzm hconc (K := 21 / (a * θ)) (by positivity) _ fun n => ?_
-  refine (inst_T1_pool (hLaw n) (hR n) (hzm n) (hPool n) (hMean n) ha hθ).trans
+  refine le_trans (inst_T1_pool (hLaw n) (hR n) (hzm n) (hPool n) (hMean n) ha hθ)
     (setLIntegral_mono' (measurableSet_launch (hLaw n)) fun ω hω => ?_)
   exact cap_T1_le hω.1 _ (hB n ω hω) ha hθ
 
@@ -860,9 +1058,9 @@ theorem null_T3_U {p R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, MeasurableSp
     (hT3 : ∀ n, HypT3U (Ps n) (E n)) {ε : ℝ} (hε : 0 < ε) :
     LaunchNull Ps E fun n ω => ε < (E n).Uv (zOf n) ω := by
   refine launchNull_of_cap hLaw hzm hconc (K := 42 / ε) (by positivity) _ fun n => ?_
-  refine (inst_T3_U (hLaw n) (hR n) (hzm n) (hT3 n) hε).trans
+  refine le_trans (inst_T3_U (hLaw n) (hR n) (hzm n) (hT3 n) hε)
     (setLIntegral_mono' (measurableSet_launch (hLaw n)) fun ω hω => ?_)
-  refine ENNReal.ofReal_le_ofReal (min_le_min_left _ ?_)
+  refine ENNReal.ofReal_le_ofReal (le_min (min_le_left _ _) ((min_le_right _ _).trans ?_))
   rw [show 42 / ε * (E n).delta (zOf n) ω = 42 * (E n).delta (zOf n) ω / ε by ring]
   exact (div_le_div_iff_of_pos_right hε).2 (vcap_le hω.1 _ (hB n ω hω))
 
