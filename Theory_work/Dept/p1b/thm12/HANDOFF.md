@@ -49,6 +49,9 @@ This memo is an index. The details are in the per-commit memos it points to.
    density forms, `thm_th_select`, `cor_fixed_effects`; `ThmS/Statement.lean`. Proof bodies change.
 3. Entry points `lemmaX`, `dist1_good`, `TS.FDClass`, `TS.NCond`, `TS.FDHyp`, `TS.Ziv`, `TS.PD.FDConclusion` are
    not deleted, moved or re-signed while a live consumer or active branch uses them; new routes are siblings.
+   *Superseded at lean/p1b-thm12 @ 0452d4495 (Lean pod, with consumer evidence; `Lean/tasks/P1B_THM12/STATUS.md`,
+   DEL-A a163a5963): `lemmaX` and `dist1_good` deleted (`Dist/Dist1.lean` → `Dist/Dist1Tests.lean`), `FDClass`, `NCond`,
+   `FDHyp`, `Ziv`, `FDConclusion` re-signed as `W_C2A.md` §6 planned. Correspondence: `LEAN_CORRESPONDENCE_R2.md` (no MISMATCH).*
 4. C_⋆ (HQ): C_⋆ ≥ 1, M_{0⋆} ≥ 16; printed forms c_H = 1/(4C_⋆²), C_1 = 33/C_⋆², C_1/c_H = 132; C_1 depends only
    on (s, A, c_ψ, κ̄), not on L; no numeric value printed. The paper uses C_X = (√H+√32)², H = 105A+181. Lean may
    keep its old C and M0; it must re-derive n0.
