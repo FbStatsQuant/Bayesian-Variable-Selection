@@ -109,3 +109,32 @@ If the Lean Dept later wants **R18** closed fully, it could add the intercept cl
 $(a-\alpha)^2\le\norm h^2\le K_0^2\eta^2$ already sits inside its proof, since $h$ includes $h_0=a-\alpha_{\mathcal C}$.
 It would be one more conjunct, `|a − alphaC Q| ≤ ε`, from the same $\norm h^2$ bound. This is optional and not
 required by any gated statement.
+
+## Renumbering (Lemma A.k shift caused by B1/B2; Theory manager check, 2026-12-09)
+
+The theorem counter is shared across Appendix A. Removing `A5:PZ` and `A5:SB` shifts every later number:
+
+| label | after A | after B |
+|---|---|---|
+| `A5:M4`, `A5:HL` | A.72, A.73 | A.71, A.72 |
+| `A5:ID` … `A5:N5` | A.75 … A.82 | A.73 … A.80 |
+| all of §A.6 and later in Appendix A (`A6:lem0` … `A7:propX`, incl. `A6:def-island`) | A.83 … A.105 | A.81 … A.103 (−2) |
+
+Section, subsection and equation numbers do not change.
+
+**Grep, by the Pod 5 manager.** Pattern: `Lemma|Proposition|Corollary|Definition` + `A.k`, plus a bare `A.71`–`A.105`.
+- origin/lean/thm4: `Lean/CP1_thm4.md`, `Lean/tasks/THM4/*`, `Lean/SmcBvs/Thm4/*`. **No hit.**
+- origin/lean/thm5: `Lean/tasks/THM5/*`, `Lean/SmcBvs/Thm5*` (no `CP1_thm5.md` on the branch). **No hit.**
+- The rest of `Lean/` on both branches has only Thm 2 citations (Lemma A.2, A.4(a), A.5(d), A.6, in
+  `CP1_thm2.md`, `PAPER_DELTA_thm2.md`, `STATUS_thm2.md`, `ThmS/FD/*.lean`). These are below A.71 and are not affected.
+- Pod 4 and Pod 6 lock tooling (origin/theory/p1b-thm4-b, p1b-thm5-B, p1b-thm5-B-r1: `lockspans.txt`,
+  `stepstable*.py/txt`, `approved_hunks.txt`): **no hit**. These lock lists key on labels, not numbers.
+- Informational only: `Theory_work/Dept/p1b/thm5/plan/REVIEW_A.md:16` (on p1b-thm4-b, p1b-thm5-B, -B-r1) records that
+  `A6:def-island` resolved to "(A.84)" in a past build. After B it prints as A.82. This is a historical review record,
+  not a lock; refresh it at the Thm 5 trim stage if wanted.
+
+**Verdict: no Lean or lock list cites a shifted number, so full B ships (Theory manager ruling).**
+
+## A5:C(ii) as an upper bound: skipped (Theory manager AGREED)
+N5(a) takes the limit of C(ii)'s covariance equality, so an upper bound would break it. The change would also save 0 lines
+and still not match Lean's Markov form (`postProbCond_le_of_wsq`, factor 2, floor λ). D-PC1 stays a recorded deviation.
