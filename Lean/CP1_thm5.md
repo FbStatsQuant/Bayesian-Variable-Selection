@@ -236,8 +236,8 @@ others are encodings forced by Lean or strengthenings.
   instead of citing Vershynin 2.5.2, 2.7.7, 2.8.3: same lemma, same role, explicit constants (`C_D = 528`, thresholds
   `t_n = 61 L² r_n`, `x_n = 2|L| r_n`); the failure bound `4/n` and the row-sum floor `(s+w)ε_n` are the paper's. Step 5
   uses (E3) in quadratic-form form. `|L| ≥ 1` is derived from the unit variance.
-- **PD-T5-6 ((C.1), fit step).** `Q_{S⁺} = Q_S − Δ_j` is proved by the rank-one (Sherman–Morrison) update of
-  `B_S = ((n+1)X_SX_Sᵀ + I)⁻¹` instead of the augmented least-squares projection (E4): same identity, same role.
+- **PD-T5-6 ((C.1), fit step) — superseded by paper B r2 (merged `aad950c7`): the paper's (C.1) now uses the same rank-one update; no deviation.** Historical text: `Q_{S⁺} = Q_S − Δ_j` is proved by the rank-one (Sherman–Morrison) update of
+  `B_S = ((n+1)X_SX_Sᵀ + I)⁻¹` instead of the augmented least-squares projection (E4), which the paper no longer has: same identity, same role.
 
 ### 1.5 Non-claims and deferred items (explicitly absent)
 

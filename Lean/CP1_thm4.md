@@ -206,18 +206,42 @@ Total in-house estimate: ~4,000–4,500 LOC (Option A) across `Lean/tasks/THM4/P
   - `AbstractCltCore` + `GaussianLimit` → `sigmaMat`, `normalLaw`, `Vtil`, `VtilPool`, Part 5(d) CLT (`tendsto_of_tendsto_charFun`);
   - `RandomCalibCore` + `PosteriorOrderCore` + `AnalyticHelpers` → `Lemma P`, `modelGt`/`hpmPost`, `CondProbLE/MeanEq/MeanLE/AbsMeanLE`, `condLawIsland`/`condLawPool`, `GuardedSpec`, `ScoredSpec`, Borel–Cantelli, Hoeffding/iterates/layer-cake.
 
-## 3. Non-vacuity witnesses (sketch)
+## 3. Non-vacuity witnesses (`SmcBvs/Thm4/NonVacuity.lean`)
 
-Common: `n = 3`, `p = 1`, `D` with `x = (0,1,2)`, `y = (0,1,0)` (both non-constant; `ValidData` holds, `K = 1`,
-`Ω = {∅, {0}}`); `ss`: `J = 1`, `blockOf = 0`, `nbr = ∅` (symmetric, loop-free), `B = 0`; grid `T = 1`, `ξ = (0, 1)`;
-`N = 1`; `L = 0`; `R = 1`. Probability space `Ω' = ℕ → ℝ`, `P = Measure.infinitePi (fun _ => volume.restrict (Ico 0 1))`,
-`U ω 0 = ω` (`IsIIDUniformStream` holds by the product structure).
-- **Parts 1–3, guarded, random calibration**: the hypotheses above (`ScoredSpec`: `Sc ω` = finset of `π₀`-draws of the run, `HPMhat ω` its `≻`-largest element; guarded: `Cev = univ`, `ZhatG = Zhat`, `pipG = pipHatR`, `ScG = Sc`, `hpmG = HPMhat`; random calibration: `C` constant, `G` constant, independent of everything).
-- **Part 4, Part 5(b)**: same `Sc`, `HPMhat` (`ScoredSpec` holds).
-- **Part 5**: `U k = U` for every `k` (one stream reused by all runs — allowed, "in any way").
-- **Worst case (`D-T4-12`):**
-  - **`M = 1`:** `E = Fin 2`, uniform `π₀ = (1/2, 1/2)`, `d = 0`, identity moves (`K_t = I`), any grid `ξ` (`Var W = 0 = V`).
-  - **`M > 1`:** `E = Fin 2`, `π₀ = (q, 1−q)` with `q = (M−1)/(M−a)`, `w = (a, M)` (`0 < a < 1`), `d = log w`, identity moves (`K_t = I`); `Var W` approaches `V` in the collapsed-grid limit `ξ_t = tε` (`t < T`), `ξ_T = 1` as `ε ↓ 0` and `a ↓ 0` (`WC-1`); and `T = 1`, `ξ = (0, 1)` directly witnesses `WC-2`.
+**Status: merged to main** (gated tree `983cdcac8`; lean/thm4-nv head `1aa3c3b3`). Cold FINAL NOTS job `3170908`; fresh non-author Fable CP verifier `3171397` PASS (0 blocking). Strictly additive: one new module (308 lines, 0 `sorry`) plus its import in `Lean/SmcBvs.lean`; `Statement.lean` and `Proof.lean` are byte-identical to tag `lean-thm4-original`. No new tag.
+
+The module states, at fully concrete objects, the hypothesis list of each of the 9 `thm_smc_*` mains, and each witness is followed by an `example` that applies the main to it. So every main is machine-applied on a real probability space with a genuine `ValidData`.
+
+**Common objects** (namespace `SmcBvs.Thm4.NV`):
+- Data `D3 : Data 3 1`: `x = (0, 1, 2)`, `y = (0, 1, 0)`; `validData_D3` proves `ValidData`. `K = 1`, and every model of `Fin 1` lies in `Ω` (`mem_Omega_D3`).
+- Sampler `ss1 : SamplerSettings 1`: `J = 1`, `blockOf = 0`, `nbr = ∅` (symmetric, loop-free), `B = 0`.
+- Grid `grid1` (`T = 1`, `ξ = (0, 1)`, from `gridUnif`), `g1 = (grid1, L = 0)`, `c1 = calOf g1 0` (`N = 1`).
+- Space `Ω' = ℕ → ℝ`, `P = lam = Measure.infinitePi (fun _ => uniform01)` (`isProb_lam`); `R = 1`, `U ω 0 = ω` is an i.i.d. `U[0,1)` stream by the product structure (`iid_id`, `hU`); for Part 5, `Uk k = U` for every `k` (`hUk`).
+- Scoring (S5): `Sc ω = Ω`, `HPMhat ω = hpmPost D3` (`scoredSpec_D3`, for every calibration map and all streams).
+- Guard (S6): `Cev = univ`, `ZhatG`, `pipG`, `ScG`, `hpmG` equal to the unguarded objects (`guardedSpec_univ`).
+- Random calibration: `C = c1` and `G = g1` constant, hence independent of the streams (`indep_const`).
+- Worst case: `E = Fin 2`, `π₀ = (1/2, 1/2)`, `d = 0`, identity moves `idK`, grid `ξ_i = i/T` (`wcInst`, `gridUnif`), for every `T ≥ 1` (`GridSpace 0` is empty).
+
+**Witnesses and the mains they are applied to:**
+
+| Witness | Main(s) applied in its `example` |
+|---|---|
+| `thm4_nv_fixed` | `thm_smc_part1`, `thm_smc_part2`, `thm_smc_part3` (`α = 1/2`) |
+| `thm4_nv_scored` | `thm_smc_part4` |
+| `thm4_nv_part5` | `thm_smc_part5` (grid `g1`, streams `Uk`) |
+| `thm4_nv_random_fixedN` | `thm_smc_random_calib_fixedN` |
+| `thm4_nv_random_asymp` | `thm_smc_random_calib_asymp` |
+| `thm4_nv_guarded` | `thm_smc_guarded` |
+| `thm4_nv_worst_case` | none by name: `∀ T ≥ 1, Nonempty (WorstCaseInstance (Fin 2) T)`; the `example` applies the first conjunct of `thm_smc_worst_case` to `wcInst grid1` (`T = 1`, `N = 1`) |
+
+**Deviations from the earlier sketch (dropped from this section because the module does not implement them):**
+- `Sc` is the constant `Ω`, not the finset of the run's `π₀`-draws (with `p = 1` every model is in `Ω`, so all four fields of `ScoredSpec` hold with no reasoning about the run).
+- Worst case is the `M = 1` instance only; the `M > 1` two-point family (`w = (a, M)`, collapsed-grid limit, `WC-1`/`WC-2`) is not built.
+
+**Known limits of the witnesses (recorded by HQ, non-blocking):**
+- `Sc = Ω` makes Part 4 and Part 5(b) trivial at the witness (the scored set contains every model, so the "inside the scored set" side is automatic); a witness using the run's own draw set is optional.
+- Several choices are degenerate: `R = 1`, constant `C` and `G`, `M = 1`, `T = 1`.
+- The inner antecedents of the mains are not witnessed: island independence (`iIndepFun (fun r ω => U ω r) P` and its Part 5 / random-calibration analogues, used in the independent-islands clauses and Part 5(d) pooled), `∀ j, pipPost D j ≠ 1/2` (Part 5(c) and the asymptotic random-calibration clause), and the premises of the worst-case bounds beyond the class being non-empty (the other conjuncts of `thm_smc_worst_case` are not instantiated at the witness).
 
 ## 4. Build record
 
