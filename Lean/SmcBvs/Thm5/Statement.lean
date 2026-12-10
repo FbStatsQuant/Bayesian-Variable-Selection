@@ -213,7 +213,11 @@ structure RunSetup (n p R : ℕ) (Ω' : Type*) where
   U : Ω' → Fin R → ℕ → ℝ
   branch : Set (Data n p)
 
-/-- The **launch event** `𝓛_n`: valid data, sampler branch, delivered calibration. -/
+/-- The **launch event** `𝓛_n`: valid data, sampler branch, delivered calibration. `ValidData` (Theorem 4) means that
+EVERY column of the data is non-constant (the data are the retained design, `p` is the retained dimension), so data
+sets with a constant raw column are outside the launch event and therefore outside every joint claim of Theorem 5,
+Corollary 4 and Remark `rem:search` (declared restriction D-T5-1; `thm_bridge_retained` bounds their probability by
+`4/n` under A1, A3, A4). -/
 def RunSetup.launch {n p R : ℕ} {Ω' : Type*} (E : RunSetup n p R Ω') : Set Ω' :=
   {ω | ValidData (E.Dat ω) ∧ E.Dat ω ∈ E.branch ∧ E.Deliv ω = true}
 

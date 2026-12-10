@@ -1,9 +1,10 @@
 # Checkpoint 1: Theorem 5 statement (Lean)
 
-**Status: SUBMITTED to HQ for the fidelity review (2026-12-09), `lean/thm5`.** Lead-reviewed clause by clause against
-`04_main_results.tex` l.547–821; an independent non-author fidelity read (Opus CP) is running. Not frozen. Two
-deviations need an HQ ruling: **D-T5-1** (launch event on `ValidData`) and **D-T5-8** ((R-C) on the whole space; the
-lead recommends accepting it, see the lead note there). Build record: §4.
+**Status: SUBMITTED to HQ 2026-12-09 18:20; HQ FIRST RULING 18:27 applied (revision R1, §5): D-T5-1 ACCEPTED as a
+declared restriction, D-T5-8 ACCEPTED, one required change (`hP1` local to the list conjunct of
+`thm_bridge_T_large`).** Revision R1 also applies two findings of the independent non-author fidelity read (Opus CP;
+verdict: every main faithful except one undeclared strengthening in `cor_visit`, fixed): P3 guard, guarded delivery
+generic in the output type. Not frozen: HQ's second consultant is still reading. Build record: §4.
 
 Task THM5. Manuscript statement: `Manuscript/jrssb_draft/sections/04_main_results.tex` (`\label{sec:res-t5}`
 l.547–608, `\label{thm:bridge}` l.610–744, `\label{cor:visit}` l.765–781, `\label{rem:search}` l.790–819), conditions
@@ -239,6 +240,10 @@ others are encodings forced by Lean or strengthenings.
 
 ### 1.5 Non-claims and deferred items (explicitly absent)
 
+- **Declared restriction (D-T5-1, HQ ruling 2026-12-09):** the formal claim covers only data sets with no constant raw
+  column (the launch event requires Thm 4's `ValidData`). At `S₀`, under A3–A4, the excluded mass is at most `4/n`
+  (`A7:design`(i); Lean `T5.design_fixed_windows` with `designEvent_retained`), which is `o(r_n)`. The same line goes
+  into the manuscript's Lean-correspondence note.
 - Nothing conditional on completion; no bound on `P*(C_n)` or `P*(𝓛_n)` (`04` l.576, l.741–743).
 - "Nothing is said about the accuracy of the evidence" (`04` l.655): no evidence claim beyond T(1)/T(2).
 - The release-check sentence of C2(ii) (`04` l.716–717, `03` l.372–375): not formalised (a statement about software
@@ -303,3 +308,32 @@ Fixed data (as CP1_thm4 §3): `n = 3`, `p = 1`, `D` with `x = (0,1,2)`, `y = (0,
 - Earlier desktop single-file checks of a concatenation (`desktop_build.sh lean SmcBvs/Thm5/_check_cp1.lean`,
   17:33 and a bare-import control at 17:46) timed out at 600 s / 900 s with no output (desktop CPU saturated, Idle
   priority); no result. Not a NOTS `check.sh` pass; the cold `check.sh --allow-sorry` job is the lead's.
+
+## 5. Revision R1 (after HQ's first ruling and the independent fidelity read), commit `162bbadb3`
+
+Statement changes (all three make a hypothesis weaker or a conclusion more general; no claim is weakened):
+1. **`thm_bridge_T_large` (HQ required change).** The global hypothesis `hP1 : ∀ n, StoreSpec …` is dropped; the
+   list-error conjunct (TL-1, second part) now reads `(∀ n, StoreSpec (E n) (out n)) → ∀ n, ∀ ω ∈ launch, z_n ∈ Tlist
+   → …`. P1 is used only for T(5) (and in `rem_search`), as in Table `tab:bridge-rows`. P4 (`hmove`) stays global.
+2. **`OccupiedScored` (P3), fidelity finding B1.** The conclusion is guarded by `∈ Omega (Dat ω)`: every model **of `Ω`**
+   occupied in the terminal rounds is scored. Reason: on the null set of streams with an entry outside `[0,1)` the
+   deterministic machine can select a zero-probability outcome and leave `Ω` (D-T4-8), while S5 forces `Sc ⊆ Ω`; the
+   unguarded form was unsatisfiable on the natural experiment whenever `⌊n/2⌋ < p`, i.e. an undeclared extra
+   hypothesis. The guarded form is implied by the paper's P3 and suffices for the proof (`z_n ∉ Ω` lies in
+   `{δ_{z_n} > ½}`). With it the §3 witness for `cor_visit` works as written.
+3. **`RunGuardedSpec`, `thm_bridge_guarded`, fidelity finding B3.** The delivered/uninterrupted outputs have an
+   arbitrary type `α` (and the post-processing `aug : Data → α → β`), so events read on search endpoints (C2(i′)),
+   lists or checks are covered, not only events read on a `RunOut` record. `cor_visit` uses it at `α = RunOut`.
+
+Notes added:
+- **D-T5-8 (accepted).** The coupling off valid data needs the valid-data set to be measurable: it is
+  (`T5.measurableSet_validData`, `Thm5/Measurable.lean`, proved; finitely many coordinate conditions).
+- **PD-T5-7 (paper side, `04` l.815–816; fidelity finding B5).** "On the event that `S₀` lies inside one block, `S₀ ∈
+  Sc`" needs `|S₀| ≤ K` (P2 scores block submodels of size at most `K`); the proof has it ("`s₀ ≤ s ≤ ⌊n/2⌋` for
+  `n ≥ 2s`"). Lean states `2|S| ≤ n` explicitly (`rem_search_P2`, D-T5-14). Reported to Theory Pod 6.
+- Fidelity finding B4 (P1 global in `thm_bridge_T_large`) is item 1. Finding B2 is D-T5-1 (ruled).
+- Independent fidelity read, summary: verdict per main FAITHFUL (with the declared deviations) for 14 mains,
+  PROBLEM for `cor_visit` (B1, fixed above); declared deviations D-T5-2…17 AGREE, D-T5-1 "a real restriction, accept
+  only as declared" (ruled by HQ), D-T5-8 AGREE with the coupling argument written out; junk-value traps (real
+  division by zero, `⨆` over `Fin p`, `ofReal`), round indexing of `islandTerms`/`visitRec`/`eRec`, quantifier order
+  and inequality directions checked clean; non-vacuity witnesses work (T4 witness: `π(∅) > ½` strictly).

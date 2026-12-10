@@ -12,7 +12,7 @@ No `variable` blocks, no `[Fact …]`; every mathematical hypothesis is an expli
   `thm_bridge_S0` (with C1(b) and the converse of C2(ii)).
 * Part C: `thm_bridge_C1a`, `thm_bridge_C2i`, `thm_bridge_C2i_search` (C2(i′)), `thm_bridge_C2ii`.
 * Guarded delivery: `thm_bridge_guarded`. Corollary 4: `cor_visit`. Remark `rem:search`: `rem_search`,
-  `rem_search_P2`.
+  `rem_search_P2`, `rem_search_SP`. Declared restriction D-T5-1 quantified: `thm_bridge_retained`.
 -/
 
 noncomputable section
@@ -238,6 +238,15 @@ theorem thm_bridge_C2i (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n))) (s
       LaunchNull Ps E (fun n ω => uCap < (tr.S0 n).card ∧ ∃ S ∈ CH n ω, PassH ((E n).Dat ω) S) := by
   sorry
 
+/-- **Declared restriction D-T5-1, quantified (Lemma `A7:design`(i)).** Under A1, A3, A4 there is an index `n_D` such
+that for `n ≥ n_D` the probability that some raw column is constant in the sample is at most `4/n`. So the data sets
+excluded from the launch event by `ValidData` (a constant column) have probability `≤ 4/n = o(r_n)` at `S₀`. -/
+theorem thm_bridge_retained (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n))) (A L : ℝ)
+    (hA1 : GaussianLinearModel tr P) (hA3 : Dimension tr A) (hA4 : SubGaussian tr L) :
+    ∃ nD : ℕ, ∀ n : ℕ, nD ≤ n →
+      P n {D | ∃ j : Fin (tr.p n), IsConstVec (xcol D j)} ≤ ENNReal.ofReal (4 / (n : ℝ)) := by
+  sorry
+
 /-- **Theorem 5, C2(i′) (released implementation; condition P5).** Under the assumptions of C2(i), the probability that
 a local search of the final run ends with `no_improvement` at a model `S̃` with `|S̃| ≤ 16` and `S̃ ⊉ S₀` tends to
 zero. `LS n ω` is the set of such endpoints; P5 is `NoImprovementAt` on `𝓛_n`. -/
@@ -381,6 +390,18 @@ theorem rem_search_P2 {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sample
     (Sc : Finset (Finset (Fin p))) (hP2 : BlocksScored D ss Sc) (S : Finset (Fin p)) :
     ((∃ b : Fin ss.J, S ⊆ ss.blocks.block b) → 2 * S.card ≤ n → S ∈ Sc) ∧
     (S.card = 1 → 2 ≤ n → S ∈ Sc) := by
+  sorry
+
+/-- **Remark `rem:search`, "(SP) holds" for `s₀ = 1` (joint form; condition P2).** If on the launch event every block
+submodel of size at most `K` is scored (P2) and the true model has one predictor, then `P(S₀ ∉ Sc) → 0` on `𝓛_n`
+(the search property (SP)). On `𝓛_n` every column is retained (D-T5-1), so the event is empty for `n ≥ 2`; the
+paper's bound `4/n` for a non-retained true column is `thm_bridge_retained`. -/
+theorem rem_search_SP (tr : TruthSeq) {R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, MeasurableSpace (Ω' n)]
+    (Ps : ∀ n, Measure (Ω' n)) (E : ∀ n, RunSetup n (tr.p n) (R n) (Ω' n))
+    (out : ∀ n, Ω' n → RunOut (tr.p n) (R n))
+    (hP2 : ∀ n, ∀ ω ∈ (E n).launch, BlocksScored ((E n).Dat ω) ((E n).ss ω) (out n ω).Sc)
+    (hs0 : ∀ n, (tr.S0 n).card = 1) :
+    LaunchNull Ps E (fun n ω => tr.S0 n ∉ (out n ω).Sc) := by
   sorry
 
 end SmcBvs
