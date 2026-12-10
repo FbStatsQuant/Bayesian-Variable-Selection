@@ -317,7 +317,7 @@ lemma tendsto_oC (tr : TruthSeq) {A : ℝ} (hA3 : Dimension tr A) (s : ℕ) (L �
 
 /-- (C.10) item 2, gain test `t5`. -/
 lemma t5_real {n : ℕ} {ℓ εd cy δ c A : ℝ} (hn0 : 0 < (n : ℝ)) (hLg0 : 0 ≤ Real.log n) (hℓ1 : 1 ≤ ℓ)
-    (hℓlo : Real.log n / 2 ≤ ℓ) (hℓhi : ℓ ≤ (A + 1 / 2) * Real.log n) (hεd0 : 0 ≤ εd) (hεd : εd ≤ δ)
+    (hℓlo : Real.log n / 2 ≤ ℓ) (hℓhi : ℓ ≤ (A + 1 / 2) * Real.log n) (hεd : εd ≤ δ)
     (hδ0 : 0 < δ) (hδ3 : (1 + δ) ^ 3 < c ^ 2 / 2) (hcy : 0 ≤ cy) (h64 : 1 ≤ 64 * (A + 1 / 2))
     (hlq2 : 64 * (A + 1 / 2) * Real.log n ^ 2 ≤ δ / 4 * n) (hlsδ : Real.log n ≤ δ / 4 * Real.sqrt n)
     (hncy : 3 * cy ≤ ((n : ℝ) - 1) * (δ / 4)) (hLδ : 2 ≤ Real.log n * δ) :
@@ -418,7 +418,7 @@ theorem tests_at (tr : TruthSeq) {s : ℕ} {A L κbar φ Cβ : ℝ} (hA : 1 ≤ 
     (hA2 : Sparsity tr s) (hA3 : Dimension tr A) {η0 c δ ρ0 e0 : ℝ}
     (hη0 : η0 = φ * Cβ - Ccert) (hc : c = Real.sqrt 2 + η0 / 2) (hK0 : 0 < φ * Cβ) (hcy0 : 0 ≤ cyD s κbar φ)
     (hδ0 : 0 < δ) (hδ1 : δ ≤ 1) (hδ3 : (1 + δ) ^ 3 < c ^ 2 / 2)
-    (hρ00 : 0 < ρ0) (hρ0a : ρ0 ≤ η0 / 4) (hρ0b : ρ0 ≤ 1)
+    (hρ0a : ρ0 ≤ η0 / 4) (hρ0b : ρ0 ≤ 1)
     (he0a : e0 ≤ 1 / 2) (he0b : e0 ≤ φ ^ 2 / (2 * ((s : ℝ) + 16)))
     {n : ℕ} (hε : epsD tr L n < e0) (hon : 1 - η0 / (4 * (φ * Cβ)) < oC tr s L φ n)
     (hn3 : max 3 (2 * (s + 16)) ≤ n)
@@ -506,7 +506,7 @@ theorem tests_at (tr : TruthSeq) {s : ℕ} {A L κbar φ Cβ : ℝ} (hA : 1 ≤ 
       rwa [mul_div_assoc', mul_comm (φ * Cβ) η0, mul_div_mul_right _ _ hK0.ne'] at h2
     linarith
   -- t5
-  have ht5 := t5_real (εd := edC tr s L φ n) (c := c) hn0 hLg0 hℓ1 hℓlo hℓhi hed0 hedδ hδ0 hδ3 hcy0
+  have ht5 := t5_real (εd := edC tr s L φ n) (c := c) hn0 hLg0 hℓ1 hℓlo hℓhi hedδ hδ0 hδ3 hcy0
     (by linarith) hlq2 hlsδ hncy1 ((div_le_iff₀ hδ0).1 hLδ)
   exact
     { ncond := hN
@@ -583,7 +583,7 @@ theorem tests_eventually (tr : TruthSeq) {s : ℕ} {A L κbar φ Cβ : ℝ} (hA 
     ev_sub_mul (a := δ * φ ^ 4) (mul_pos hδ0 (pow_pos hφ0 4)) 16,
     ev_sub_mul (a := ρ0 * φ ^ 3) (mul_pos hρ00 (pow_pos hφ0 3)) (2 * Real.sqrt 2 * Real.sqrt (cyD s κbar φ))]
     with n hε hon hn3 hls1 hlsδ hls2 hlq2 hlq3 hL16 hLq hLδ hLA hL7 hL11 hn1 hncy1 hncy2 hned hnρ
-  exact tests_at tr hA hφ0 hs hA2 hA3 hη0 hc hK0 hcy0 hδ0 hδ1 hδ3 hρ00 hρ0a hρ0b he0a he0b hε hon hn3
+  exact tests_at tr hA hφ0 hs hA2 hA3 hη0 hc hK0 hcy0 hδ0 hδ1 hδ3 hρ0a hρ0b he0a he0b hε hon hn3
     hls1 hlsδ hls2 hlq2 hlq3 hL16 hLq hLδ hLA hL7 hL11 hn1 hncy1 hncy2 hned hnρ
 
 /-! ## 3. Lemma `A7:improve`, deterministic part: (C.8), (C.9) on the good data -/
