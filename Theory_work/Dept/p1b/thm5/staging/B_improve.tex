@@ -3,9 +3,10 @@
 % Commit A is assumed applied in this range: Z9 (l.578 sentence), Z4 (Remark l.605-609), Z5 (l.642-645).
 % Each block replaces the named base range verbatim; every base line outside the blocks stays as after commit A.
 % Splicer: apply bottom-up (I7 first) so base numbers stay valid; lines between %%% markers are the drop-in.
+% Current-file ranges (A7 at 715 lines, commit A landed) are given in each BEGIN line.
 % Outside this unit (see B_memo_improve.md, 'Splice notes'): (E7)->(E5) at base l.319, l.328, l.733; header comment l.5.
 
-%%% BEGIN I1 | replaces base l.353-377 (25 lines) by 20 lines (-5) | B3+B5: Elementary facts; (E4) and (E6) dropped, (E5)->(E4), (E7)->(E5)
+%%% BEGIN I1 | replaces base l.353-377 = current l.346-370 (25 lines) by 20 lines (-5) | B3+B5: Elementary facts; (E4) and (E6) dropped, (E5)->(E4), (E7)->(E5)
 \paragraph{Elementary facts.} The following are used below; each is proved on the line.
 \begin{itemize}
   \item[(E1)] \emph{Rayleigh bounds.} For a symmetric positive semidefinite $A$ and a principal submatrix $A_{TT}$:
@@ -28,12 +29,12 @@
 \end{itemize}
 %%% END I1
 
-%%% BEGIN I2 | replaces base l.440-441 (2 lines) by 2 lines (+0) | B5: statement of A7:improve, P*(G_n^c) -> 0
+%%% BEGIN I2 | replaces base l.440-441 = current l.433-434 (2 lines) by 2 lines (+0) | B5: statement of A7:improve, P*(G_n^c) -> 0
 $C_\beta$ such that $\varphi\,C_\beta>\Ccert(u)=\sqrt{2u}+\sqrt2$. Then there are an index $n_C$ and events
 $\mathcal G_n$ with $\Ps(\mathcal G_n^c)\to0$ such that, for $n\ge n_C$, on
 %%% END I2
 
-%%% BEGIN I3 | replaces base l.466-474 (9 lines) by 9 lines (+0) | B3: (C.1) fit identity by Sherman--Morrison; display A7:C1 unchanged
+%%% BEGIN I3 | replaces base l.466-474 = current l.459-467 (9 lines) by 9 lines (+0) | B3: (C.1) fit identity by Sherman--Morrison; display A7:C1 unchanged
 For $v\in\R^{\abs S}$ let $f_S(v)=\norm{y-X_Sv}^2+(\norm{X_Sv}^2+\norm v^2)/n$; its minimiser $v$ solves $H_Sv=n\,z_S$, and
 the minimum is $y^\top y-z_S^\top v=y^\top y-n\,z_S^\top H_S^{-1}z_S=Q_S$. As $B_S=I-(n+1)X_SH_S^{-1}X_S^\top$, this reads
 $Q_S=\{y^\top y+n\,y^\top B_Sy\}/(n+1)$. Since $\{I+(n+1)X_SX_S^\top\}X_S=X_SH_S$, also $\{I+(n+1)X_SX_S^\top\}B_S=I$, so
@@ -45,14 +46,13 @@ So the Sherman--Morrison formula gives
 Insert the three ratios in $m(S^+)/m(S)$.
 %%% END I3
 
-%%% BEGIN I4 | replaces base l.527-529 (3 lines) by 4 lines (+1) | B5 follow-on (CONDITIONAL on B2/B5-design dropping C_D): (C.4)(g) envelope of eps_n
+%%% BEGIN I4 | replaces base l.527-529 = current l.520-522 (3 lines) by 3 lines (+0) | B5 follow-on (needs B2/B5-design: C_D is gone): (C.4)(g) uses eps*_n of Lemma A7:design
   \item[(g)] Wherever $\ell_n$ or $\epsilon_n$ enters an inequality marked ``for $n\ge n_C$'', it is used through
-    $\tfrac12\log n\le\ell_n\le(A+\tfrac12)\log n$ and $\epsilon_n\le\epsilon^*_n$, the value of $\epsilon_n$ at
-    $\log(pn)=(A+1)\log n$ (A3; $\epsilon_n$ is nondecreasing in $p$), with $\epsilon^*_n\to0$. So each such
+    $\tfrac12\log n\le\ell_n\le(A+\tfrac12)\log n$ (A3) and $\epsilon_n\le\epsilon^*_n$ (Lemma~\ref{A7:design}). So each such
     inequality is one between deterministic sequences.
 %%% END I4
 
-%%% BEGIN I5 | replaces base l.562-578 (17 lines) by 16 lines (-1) | B4: (C.7a) and (C.7b) from one chain; labels and final bounds kept
+%%% BEGIN I5 | replaces base l.562-578 = current l.555-571 (17 lines) by 16 lines (-1) | B4: (C.7a) and (C.7b) from one chain; labels and final bounds kept
 \medskip\noindent\textbf{(C.7) A missing true predictor with a large signal amplitude} (A7$'$(a) on the window $u$, A7$'$(b),
 A2). Let $\tilde G:=X_M^\top(I-P_S)X_M$. By (E2), $\lmin(\tilde G)\ge\lmin(G_{S\cup\Sz})\ge(n-1)\lambda_n$. Since
 $(I-P_S)x_l=0$ for $l\in S$: $(I-P_S)\mu=(I-P_S)X_Mt_M$, $d_j\alpha_j=(\tilde Gt_M)_j$ for $j\in M$, and
@@ -71,16 +71,16 @@ $\norm{t_M}_1\le\sqrt s\norm{t_M}_2$ and $\norm{t_M}_2\le\sqrt{r(S)/\{(n-1)\lamb
 Put $\eta_0:=\varphi\,C_\beta-\sqrt{2u}-\sqrt2>0$, a fixed number.
 %%% END I5
 
-%%% BEGIN I6 | replaces base l.602-603 (2 lines) by 2 lines (+0) | B5: (C.9), the old (E6) fact proved on the line
+%%% BEGIN I6 | replaces base l.602-603 = current l.595-596 (2 lines) by 2 lines (+0) | B5: (C.9), the old (E6) fact proved on the line
 using $nr/(n+r)\ge\tfrac12\min\{n,r\}$ (as $n+r\le2\max\{n,r\}$) and $(\log n)^2\le n$. The price is at most
 $\ell_n+1\le(A+\tfrac12)\log n+1$. So $\log\{\gamma(S^+)/\gamma(S)\}>0$ for $n\ge n_C$.
 %%% END I6
 
-%%% BEGIN I7 | replaces base l.610-640 (31 lines) by 11 lines (-20) | B5: (C.10) without the list of tests; deterministic index kept
+%%% BEGIN I7 | replaces base l.610-640 = current l.598-628 (31 lines) by 11 lines (-20) | B5: (C.10) without the list of tests; deterministic index kept
 \medskip\noindent\textbf{(C.10) Conclusion and deterministic index.} By (f), (g) and $\tau_n^2\le2u\ell_n$, every
 numerical inequality that (C.4)--(C.9) use for $n\ge n_C$ follows from one between deterministic sequences in $n$, which
 involve only the fixed constants $(s,u,A,L,\varphi,\bar\kappa,C_\beta)$. Each of these holds for all large $n$: the
-deterministic bounds on $\epsilon_n,\epsilon_1,\epsilon_2,\epsilon_d,\varrho_n$ tend to zero, that on $\tau_n$ is
+deterministic bounds $\epsilon^*_n$, $d^*_n$, $q^*_n$ on $\epsilon_n,\epsilon_d,\varrho_n$ and those they give for $\epsilon_1,\epsilon_2$ tend to zero, that on $\tau_n$ is
 $O(\sqrt{\log n})$, $\log n\to\infty$, and $\eta_0>0$ is fixed. They are finitely many, so there is a least index
 $n_C\ge\max\{n_D,n_\beta,2(s+u)\}$ from which all of them hold; the onsets $n_D$, $n_\beta$ and $2(s+u)$ cover the design
 event, the last inequality in~\eqref{A7:amp1} and addition feasibility. Thus $n_C$ depends only on these constants, on
@@ -90,4 +90,4 @@ $\mathcal G_n$ the feasible, strictly improving addition $j^*$. Finally
 $\Ps(\mathcal G_n^c)\le\Ps(\mathcal E_n^c)+2/\log^2n+2/\log n\to0$ by Lemma~\ref{A7:design} and (C.4)(c),(d).
 %%% END I7
 
-% Totals: 89 base lines -> 64 new lines (-25); without the conditional block I4: -26.
+% Totals: 89 base lines -> 63 new lines (-26); A7 after commit A + this unit: 715 -26 = 689 lines (before other B units).
