@@ -49,4 +49,15 @@ Note: `SmcBvs.ThmM.*` and `SmcBvs.Cor2.*` are imported by `Lean/SmcBvs.lean` (no
 |---|---|---:|---:|---:|---|
 | Baseline (`W0`) | `a9e014e34` | 3131 / 2416 | 6561 / 5299 | 58473 / 47730 | Frozen tags on `main` (`daa0cf7f`) |
 | `B3` (`Cor2/LemmaR`) | `8ae2ade37` | 3122 / 2407 (−9 / −9) | 6561 / 5299 | 58464 / 47721 (−9 / −9) | Authored (`hpm_mpm_of_outerExpLE` body), awaiting NOTS check |
-| `B3` v2 (`Cor2/LemmaR`) | (this commit) | 3113 / 2398 (−18 / −18) | 6561 / 5299 | 58455 / 47712 (−18 / −18) | Body via `TS.PD.markov_real` (39 → 20 body lines, +1 import line); FINAL scope = B3 only (B1 dropped, B2 zero-Lean) |
+| `B3` v2 (`Cor2/LemmaR`) | `2a161788c` | 3113 / 2398 (−18 / −18) | 6561 / 5299 | 58455 / 47712 (−18 / −18) | Body via `TS.PD.markov_real` (39 → 20 body lines, +1 import line); FINAL scope = B3 only (B1 dropped, B2 zero-Lean) |
+| **FINAL** (branch merged with main `8701b940`) | `1cb1e52b` | 3113 / 2398 (−18 / −18) | 6561 / 5299 (0 / 0) | 58455 / 47712 (−18 / −18) | NOTS job 3168044: locks PASS, `check.sh` FINAL PASS (0 sorry/admit/native_decide/axiom; 18 mains on the 3 standard axioms), extra PASS. `lean_length.py` in the job: 135 modules, 58455 / 47712 |
+
+## Before → after (`lean_length.py`, main `8701b940` → FINAL `1cb1e52b`)
+| Scope | Before (raw / code) | After (raw / code) | Delta |
+|---|---:|---:|---:|
+| `SmcBvs.Cor2.LemmaR` | 945 / 751 | 927 / 733 | −18 / −18 |
+| `SmcBvs.Cor2.*` (5 modules) | 3131 / 2416 | 3113 / 2398 | −18 / −18 |
+| `SmcBvs.ThmM.*` (11 modules) | 6561 / 5299 | 6561 / 5299 | 0 / 0 |
+| Whole library (135 modules) | 58473 / 47730 | 58455 / 47712 | −18 / −18 |
+
+Proof body of `hpm_mpm_of_outerExpLE`: 39 → 20 lines (−19), plus one explicit import line (+1). Memo estimate: −14 to −22.
