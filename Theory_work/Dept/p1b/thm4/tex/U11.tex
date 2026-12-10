@@ -1,0 +1,59 @@
+\subsubsection{Guarded delivery}\label{A6:guard}
+
+Work on a probability space that carries the final streams and whatever drives the clock; the clock may depend on the streams and on the history of the
+run. Fix $N$ and the calibration. The uninterrupted run is the run of Sections~\ref{A6:struct}--\ref{A6:part5} (I5). The guarded ideal call has the same inputs and
+streams, under (I1)--(I4), and differs from it only in that it may stop at a checkpoint (S6). Let $C$ be the event that it returns with completed status.
+
+By Lemma~\ref{A6:lemP} every score is a finite positive number, so under (I1) the uninterrupted run is well defined. By (S6) a checkpoint reads no variate and
+changes no particle, weight, evidence factor, recording or scored model, and on $C$ the call was stopped at no checkpoint and has executed every operation
+of the uninterrupted run with the same variates. The outputs are functions of these operations. So on $C$ the guarded call delivers the outputs
+$\hat Z_r,\hat Z,\widehat{\mathrm{PIP}}_{r,j},\widehat{\mathrm{PIP}}_j,\widehat{\mathrm{MPM}},\widehat{\mathrm{HPM}}$ of the uninterrupted run.
+
+Let $E$ be an error event of Parts 1--4 or of the two bounds of Part 5(a), defined from the outputs of the uninterrupted run, and $E^{\rm g}$ the same
+event defined from the delivered outputs. Then $C\cap E^{\rm g}=C\cap E\subseteq E$, so every bound on $\P(E)$ bounds the joint probability of $C$ and the
+error. For the moments, the variables $W_\ast$, $W_r\widehat{\mathrm{PIP}}_{r,j}$ and $(W_\ast-1)^2$ of the uninterrupted run are nonnegative, and on $C$ they equal
+the delivered ones. So
+\[
+\E[\mathbf 1_CW_\ast]\le\E W_\ast=1,\qquad \E[\mathbf 1_CW_r\widehat{\mathrm{PIP}}_{r,j}]\le\PIP_j,\qquad \E[\mathbf 1_C(W_\ast-1)^2]\le\Var(W_\ast)\le V,
+\]
+with $V/R$ for $W$ and independent islands (Parts 1 and 2). \qed
+
+% ===================================================================================================================
+\subsubsection{The worst case}\label{A6:worst}
+
+\paragraph{The class.}
+A finite set $E$; a probability $\pi_0>0$ on $E$ and a function $d$ on $E$; $q_\varphi\propto\pi_0e^{\varphi d}$, $\pi:=q_1$, $M:=\max\pi/\pi_0$; a grid; kernels
+$\AsixT_1,\dots,\AsixT_T$ on $E$ with $q_{\xi_t}\AsixT_t=q_{\xi_t}$; an island that starts from $N$ iid draws from $\pi_0$ and at each stage takes the evidence factor
+$N^{-1}\sum_le^{\Delta_td(X_{t-1}^l)}$, resamples multinomially with these weights and moves each resampled particle independently by $\AsixT_t$; and
+$W:=\prod_tN^{-1}\sum_le^{\Delta_td(X_{t-1}^l)}/\pi_0(e^d)$. For this class (P1) and (P2) hold by definition, and Lemma~\ref{A6:lem5} for $g=1$, Lemma~\ref{A6:lem6} and the variance
+argument of Section~\ref{A6:part2} use nothing else. So $\E W=1$ and $\Var(W)\le V$ throughout the class.
+
+\paragraph{Claim 1: for given $M>1$, $N$, $T$, the supremum of $\Var(W)$ over the class is $V$.}
+Fix $0<a<1$. Let $E=\{e_1,e_2\}$, $w(e_1)=a$, $w(e_2)=M$, $\pi_0(e_1)=q:=(M-1)/(M-a)$, $\pi_0(e_2)=1-q$, so $\pi_0(w)=1$. Let $d:=\log w$, so $\pi=w\pi_0$ and
+$\max\pi/\pi_0=M$. Let every $\AsixT_t$ be the identity, which preserves every law. For $0<\epsilon<1/T$ take the grid $\xi_t=t\epsilon$ ($t<T$), $\xi_T=1$. With identity moves
+$X_t^i=X_{t-1}^{A_t^i}$, and $W_\epsilon=\prod_{t=1}^TN^{-1}\sum_iw(X_{t-1}^i)^{\Delta_t}$.
+
+A history is a value of $(X_0^{1:N},A_1^{1:N},\dots,A_{T-1}^{1:N})$; there are finitely many. The probability of each history and the value of $W_\epsilon$ on it are
+continuous functions of $\epsilon\in[0,1/T)$, the ancestor probabilities having positive denominators. At $\epsilon=0$ the first $T-1$ weights are one, so the first $T-1$
+resamplings are uniform and independent of the start, and $W_0=N^{-1}\sum_iw(X_0^{\mathsf A(i)})$, where $\mathsf A(i)$ is the start slot from which slot $i$ of the
+population after $T-1$ resamplings descends. So $\E W_\epsilon^2\to\E W_0^2$ as $\epsilon\downarrow0$, and $\E W_\epsilon=1$ for every $\epsilon$.
+
+Let $I,J$ be independent uniform slots, independent of everything else. Then $\E W_0^2=\E[w(X_0^{\mathsf A(I)})w(X_0^{\mathsf A(J)})]$. Trace the two lineages back. They
+start in different slots with probability $1-1/N$. At each of the $T-1$ uniform resamplings the parents of two different slots are independent uniform slots, so
+they are different with probability $1-1/N$, independently of the later resamplings; once the lineages meet they stay together. Hence
+$\P(\mathsf A(I)\ne\mathsf A(J))=(1-1/N)^T$. The genealogy is independent of the iid start. Given different start slots the product has mean $\pi_0(w)^2=1$; given the same
+start slot it has mean $\pi_0(w^2)=qa^2+(1-q)M^2=M+a-aM$. So
+\[
+\lim_{\epsilon\downarrow0}\Var(W_\epsilon)=\{\pi_0(w^2)-1\}\{1-(1-1/N)^T\}=(M-1)(1-a)\{1-(1-1/N)^T\}.
+\]
+Letting $a\downarrow0$, the supremum is at least $V$, and it is at most $V$ by the bound above. For $M=1$ the variance is zero and $V=0$. \qed
+
+\paragraph{Claim 2: at $T=1$ there are positive weights with the given $M>1$ for which $\P(W\le a)\ge1-N(1-a)/(M-a)$.}
+In the example above with $T=1$ (grid $(0,1)$), $W=N^{-1}\sum_iw(X_0^i)$ with iid weights in $\{a,M\}$. $W\le a$ exactly when every weight equals $a$, an event of
+probability $q^N\ge1-N(1-q)=1-N(1-a)/(M-a)$. For $M=1$ the right side is $1-N\le0$ and the inequality holds for any weights. \qed
+
+\medskip\noindent
+The last two sentences of the paragraph are consequences. If $N\le(M-a)/\{2(1-a)\}$, the example has $\P(W\le a)\ge1/2$: over the class, $N$ of order $M$ is
+needed. If $N\ge4(T+1)M\ell/s^2$ with $0<s\le1$, then $\varepsilon_B\le s$, and Part 3 gives all errors of the method's sampler at most $s$ with probability at
+least $1-\alpha$. For the evidence the same holds over the class, because the evidence tails (Lemma~\ref{A6:lem9}(c) and Lemma~\ref{A6:lem10}) use only (P1), (P2) and
+invariance. The sentence ``$M_n$ can be very large and the run does not supply it'' is a comment and is not used.

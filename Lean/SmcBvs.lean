@@ -70,6 +70,10 @@ import SmcBvs.Thm4.StreamMachine
 import SmcBvs.Thm4.GlueStreams
 import SmcBvs.Thm4.Structure
 import SmcBvs.Thm4.GlueKernel
+import SmcBvs.Thm4.GlueBackward
+import SmcBvs.Thm4.GlueRuns
+import SmcBvs.Thm4.MainFixed
+import SmcBvs.Thm4.MainRandom
 import SmcBvs.Thm5.Statement
 import SmcBvs.Thm5.Proof
 import SmcBvs.Thm5.SelectionInput

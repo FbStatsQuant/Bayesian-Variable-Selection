@@ -1,0 +1,84 @@
+% ===================================================================================================================
+\subsubsection{Part 3}\label{A6:part3}
+
+\begin{lemma}[One-sided tails of one island]\label{A6:lem10}
+Fix an island $r$, a predictor $j$ and $s>0$. Consider the four events
+\[
+\{W_r-1\ge s\},\qquad\{W_r-1\le-s\},\qquad\{\widehat{\mathrm{PIP}}_{r,j}-\PIP_j>s\},\qquad\{\widehat{\mathrm{PIP}}_{r,j}-\PIP_j<-s\}.
+\]
+\begin{itemize}[nosep]
+\item[(H)] Each has probability at most $\exp\{-2Ns^2/(M^2(T+1))\}$.
+\item[(B)] The two inclusion events have probability at most $\exp\{-Ns^2/(4(T+1)M)\}$. If $s\le1$ the two evidence events do too.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(H), evidence. By Lemma~\ref{A6:lem8} with $f=1$ and $v=cs$, each evidence event has probability at most $e^{-2Nc^2s^2/T}\le e^{-2Ns^2/(M^2(T+1))}$.
+
+(H), inclusion, upper. Let $a:=\PIP_j+s$. If $a\ge1$ the event is empty, because $h_j\le1$. If $a<1$, then $a\in(0,1)$ and $f:=h_j-a$ has values in
+$[-a,1-a]$, an interval of length one that contains zero; by Lemma~\ref{A6:lem5}, $\Gamma_T(f)=c(\PIP_j-a)=-cs$. Since $z_T>0$,
+$\{\widehat{\mathrm{PIP}}_{r,j}>a\}=\{\eta_T(f)>0\}=\{z_T\eta_T(f)>0\}\subseteq\{z_T\eta_T(f)-\Gamma_T(f)\ge cs\}$, of probability at most
+$e^{-2Nc^2s^2/(T+1)}$ by Lemma~\ref{A6:lem8}. Lower: $\{\widehat{\mathrm{PIP}}_{r,j}<\PIP_j-s\}=\{\eta_T(1-h_j)>(1-\PIP_j)+s\}$ is the upper event
+with $1-h_j$ in place of $h_j$; it has values in $[0,1]$ and $\bar\pi(1-h_j)=1-\PIP_j$, so the same argument applies.
+
+(B), inclusion, upper. Let $a:=\PIP_j+s$; if $a\ge1$ the event is empty, so let $a\in(0,1)$, hence $s<1$. Apply Lemma~\ref{A6:lem9} with $h=h_j$, so
+$P=\PIP_j$ (Lemma~\ref{A6:lem4}(c)), $A_T=z_T\eta_T(h_j)$, $B_T=z_T\eta_T(1-h_j)$, $A_T+B_T=z_T$. Then
+$\{\widehat{\mathrm{PIP}}_{r,j}>a\}=\{\eta_T(h_j)>a\,\eta_T(1)\}=\{(1-a)A_T-aB_T>0\}$.
+Let $k=T+1$, $\lambda:=s/(2k)$, $u:=\lambda(1-a)$, $v:=\lambda a$. Then $ku=s(1-a)/2<1/2$, so $u<2/k$. By Markov's inequality and \eqref{A6:e-exb},
+\[
+\P(\widehat{\mathrm{PIP}}_{r,j}>a)\le\E\,e^{N\lambda\{(1-a)A_T-aB_T\}}\le\exp\Big\{Nc\Big[\frac{Pu}{1-ku/2}-\frac{(1-P)v}{1+kv}\Big]\Big\}.
+\]
+Since $1/(1-x/2)\le1+x$ for $x\in[0,1]$ and $1/(1+x)\ge1-x$ for $x\ge0$, the bracket is at most
+$P(u+ku^2)-(1-P)(v-kv^2)=\lambda\{P(1-a)-(1-P)a\}+k\lambda^2\kappa=-\lambda s+k\lambda^2\kappa$, with $\kappa:=P(1-a)^2+(1-P)a^2\le1$.
+At $\lambda=s/(2k)$ this is $-s^2/(2k)+\kappa s^2/(4k)\le-s^2/(4k)$, so the probability is at most $e^{-Ncs^2/(4k)}$. Lower: as in (H), apply this
+to $h=1-h_j$, for which $P=1-\PIP_j$.
+
+(B), evidence, $s\le1$. By the second bound of Part 2, $\P(W_r\ge1+s)\le\exp\{-(2N/(TM))(\sqrt{1+s}-1)^2\}$, and
+$\sqrt{1+s}-1=s/(\sqrt{1+s}+1)\ge s/(1+\sqrt2)$, so the exponent is at most $-2Ns^2/\{(1+\sqrt2)^2TM\}\le-Ns^2/(4(T+1)M)$, because $(1+\sqrt2)^2<8$. If
+$s=1$ the event $\{W_r\le0\}$ is empty. If $s<1$, the third bound of Part 2 with $a=1-s$ gives $\P(W_r\le1-s)\le\exp\{-(N/(TM))(1-\sqrt{1-s})^2\}$, and
+$1-\sqrt{1-s}=s/(1+\sqrt{1-s})\ge s/2$, so the exponent is at most $-Ns^2/(4TM)\le-Ns^2/(4(T+1)M)$.
+\end{proof}
+
+\paragraph{Proof of Part 3.}
+Let $\beta:=\alpha/\{2R(p+1)\}=e^{-\ell}$. If $\varepsilon_B\le1$ and $\varepsilon_B\le\varepsilon_H$, then $\varepsilon_\ast=\varepsilon_B$; apply
+Lemma~\ref{A6:lem10} (B) with $s=\varepsilon_B\le1$: $N\varepsilon_B^2/(4(T+1)M)=\ell$, so each of the four events has probability at most $\beta$.
+Otherwise $\varepsilon_\ast=\varepsilon_H$; apply Lemma~\ref{A6:lem10} (H) with $s=\varepsilon_H$: $2N\varepsilon_H^2/(M^2(T+1))=\ell$, with the same
+conclusion. Which case holds is determined by $\alpha,R,p,T,N,M$, not by the run. There are $2+2p$ events per island, $2R(p+1)$ in all. By the
+union bound, which needs no independence, with probability at least $1-\alpha$ none occurs; then $\lvert W_r-1\rvert<\varepsilon_\ast$ and
+$\lvert\widehat{\mathrm{PIP}}_{r,j}-\PIP_j\rvert\le\varepsilon_\ast$ for all $r$ and $j$, and their means over $r$, $W-1$ and
+$\widehat{\mathrm{PIP}}_j-\PIP_j$, are bounded by $\varepsilon_\ast$ too. If moreover $\varepsilon_\ast<\min_j\lvert\PIP_j-1/2\rvert$, then for every $j$
+the numbers $\widehat{\mathrm{PIP}}_j$ and $\PIP_j$ lie strictly on the same side of $1/2$, so $\widehat{\mathrm{MPM}}=\mathrm{MPM}$.
+
+\emph{Mean-square error.} Let $\delta:=\widehat{\mathrm{PIP}}_{r,j}-\PIP_j$, a variable with finitely many values. Taking expectations in
+$x^2=\int_0^\infty2s\,\mathbf 1\{\lvert x\rvert>s\}\,ds$ (a finite sum) gives $\E\delta^2=\int_0^\infty2s\,\P(\lvert\delta\rvert>s)\,ds$. By
+Lemma~\ref{A6:lem10}, $\P(\lvert\delta\rvert>s)$ is at most $2e^{-2Ns^2/(M^2(T+1))}$ and at most $2e^{-Ns^2/(4(T+1)M)}$ for every $s>0$. Since
+$\int_0^\infty4s\,e^{-s^2/\theta}\,ds=2\theta$, applied with $\theta=M^2(T+1)/(2N)$ and with $\theta=4(T+1)M/N$,
+\[
+\E\delta^2\le\min\Big\{\frac{M^2(T+1)}{N},\ \frac{8(T+1)M}{N}\Big\}=E_2 .
+\]
+\emph{Bias.} Part 1 gives $\E[W_r\delta]=\E[W_r\widehat{\mathrm{PIP}}_{r,j}]-\PIP_j\,\E W_r=0$. So $\E\delta=\E[(1-W_r)\delta]$ and, by the Cauchy--Schwarz
+inequality and Part 2, $\lvert\E\delta\rvert\le\sqrt{\Var(W_r)\,\E\delta^2}\le\sqrt{VE_2}$. Also $\E\delta=-\Cov(W_r,\widehat{\mathrm{PIP}}_{r,j})$ and
+$\Var(\widehat{\mathrm{PIP}}_{r,j})\le1/4$, as the variable lies in $[0,1]$; so $\lvert\E\delta\rvert\le\frac12\sqrt V$. With $V\le T(M-1)/N$ and $E_2\le8(T+1)M/N$,
+\[
+\sqrt{VE_2}\le\frac{\sqrt{8T(T+1)M(M-1)}}{N}\le\frac{\sqrt8\,(T+1)M}{N}\le\frac{3(T+1)M}{N}.
+\]
+\emph{Pooled.} $\bar\delta:=\widehat{\mathrm{PIP}}_j-\PIP_j$ is the mean of the $R$ island errors $\delta_r$. So $\bar\delta^2\le R^{-1}\sum_r\delta_r^2$ and
+$\E\bar\delta^2\le E_2$; and $\lvert\E\bar\delta\rvert\le R^{-1}\sum_r\lvert\E\delta_r\rvert$ satisfies the same bias bounds. \qed
+
+% ===================================================================================================================
+\subsubsection{Part 4}\label{A6:part4}
+
+Let $S\in\Omega$. By (S5) every start draw and every independence proposal of every island enters the scored set $\Sc$. So for each island $r$,
+$\{S\notin\Sc\}\subseteq\{\text{no draw from }\pi_0\text{ of island }r\text{ equals }S\}$. By (I5) and (S3)(iv) the island makes exactly $D$ such draws, and by
+Lemma~\ref{A6:lem2} (P3) they are iid $\pi_0$, so the event on the right has probability $\{1-\pi_0(S)\}^{D}$; one island, with no independence, thus
+gives $\P(S\notin\Sc)\le\{1-\pi_0(S)\}^{D}$. For independent islands the $R$ events are functions of different independent streams (M3), so
+\[
+\P(S\notin\Sc)\le\prod_{r=1}^R\{1-\pi_0(S)\}^{D}=\{1-\pi_0(S)\}^{RD}\le e^{-RD\pi_0(S)}\le\exp\{-RD\,\pi(S)/M\},
+\]
+using $\pi_0(S)\ge\pi(S)/M$, the definition of $M$.
+
+\emph{Best model.} By (S5) every scored model lies in $\Omega$, and $\widehat{\mathrm{HPM}}$ is the $\succ$-largest element of $\Sc$. $\succ$ is a strict total
+order on $\Omega$ (larger $\pi$; then smaller size; then lexicographic order), and $\mathrm{HPM}$ is its largest element; with exact scores and comparisons
+(I1) the record uses this order. If $\mathrm{HPM}\in\Sc$, then $\mathrm{HPM}\succ S'$ for every other $S'\in\Sc\subseteq\Omega$, so $\widehat{\mathrm{HPM}}=\mathrm{HPM}$,
+also when several models share the largest posterior mass. Hence $\{\widehat{\mathrm{HPM}}\ne\mathrm{HPM}\}\subseteq\{\mathrm{HPM}\notin\Sc\}$. \qed
+
