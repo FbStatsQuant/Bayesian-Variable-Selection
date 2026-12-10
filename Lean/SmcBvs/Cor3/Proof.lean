@@ -1,5 +1,6 @@
 import SmcBvs.Cor3.Statement
 import SmcBvs.Cor3.PartIa
+import SmcBvs.Cor3.PartIb
 import SmcBvs.Cor3.PartIIa
 
 /-!
@@ -47,8 +48,8 @@ theorem cor_coef_Ib (k : ℕ) {Ω : Type*} [MeasurableSpace Ω] (Q : Measure ((F
           η < postProb (prefixData Z n ω)
             (fun S θ _ => a n / Real.sqrt (n : ℝ) <
               euclidNorm (fun j => betaOrig (prefixData Z n ω) S θ j - betaC Q j))})
-        Filter.atTop (nhds 0) := by
-  sorry
+        Filter.atTop (nhds 0) :=
+  Cor3.coef_Ib k Q P Z hA8a hA8b
 
 /-! ## Part II: many candidates -/
 
