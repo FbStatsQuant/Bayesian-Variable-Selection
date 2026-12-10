@@ -1719,3 +1719,20 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - Design.lean (0 sorry) follows the pre-B route. A3's caveat was the same route with sharper constants; B2 is a route split at a lemma step, and the saving is only 2 paper lines.
   - B2 is re-queued as a joint paper + Lean item, to be done only if the Lean trim stage re-proves Design by polarisation.
   - B1, B3, B5 and (C.4)(g) proceed: the Lean lead confirmed they match, with no Lean statement touched.
+
+## 2026-12-09 evening — Cor 3 Lean verifier PASS; Thm12 FINAL PASS; merge order; paper↔Lean route rule refined (SC(c))
+- **Cor 3 Lean verifier PASS** (fresh Fable CT, job 3169736, tree 41ab0e02f): headers byte- and elaboration-identical to the signed ones; D-W3-1 MET.
+  - Its notes (a) A5 is used, (b) K_R and n_R differ numerically and go in the memo table, (c) R is an upper bound of R_n are forwarded to Pod 5 commit B.
+- **P1B-Thm12 cold FINAL PASS** (job 3169840, 0452d4495): statement guard PASS on 6 signatures and 110 closure constants; library −4,749 lines; includes O1a.
+  - The Design/B2 ND/W deletion is ACCEPTED, on guard 3 PASS plus an explicit verifier check. Thm 5 uses none of the deleted names.
+- **P1B-Cor2G verifier PASS** (job 3168936): the closure of the 8 mains (138 constants) is byte-identical to lean-cor2g-original.
+- **Merge order** (readiness order): Cor 2G → Cor 3 → Thm 4 → Thm12 (last, because it deletes modules). Each merge needs its matching merged-tree candidate check.
+- **Paper↔Lean route rule (refines the Pod 6 B2 ruling):** a route difference is acceptable only if all four hold:
+  1. it is inside a self-contained tool lemma;
+  2. the paper and Lean statements and constants are identical;
+  3. the lemma plays the same role in the skeleton;
+  4. the paper saving is material.
+  Otherwise the paper follows the Lean.
+  - B2 (2 lines, at main design-lemma steps): dropped.
+  - Cor 2G **SC(c)**: ACCEPTED. The paper proves it by Gaussian shift + Tonelli + SC(a); Lean lemSC_crit_mgf derives the identical statement via lemSC_trunc_mgf. Recorded in the correspondence record; a Lean re-proof is optional for Phase 2.
+  - The N2/N3 onset-only differences are accepted.
