@@ -539,8 +539,8 @@ are at most $\varepsilon_\ast$ simultaneously; moreover, $\varepsilon_\ast\le2\s
 that quantity is at most one. The best scored model is the $\HPM$ as soon as the $\HPM$ is scored once, and the
 probability that it is never scored decays geometrically in the number of draws from the start law. As
 $N\to\infty$, the evidence estimate and the inclusion estimates converge to their exact posterior values at rate
-$N^{-1/2}$, and those of each island have a normal limit; the best scored model is eventually the $\HPM$, and the
-reported median model is eventually the $\MPM$ when no inclusion probability equals $1/2$. The proof is given in Appendix~\ref{app:thm4}.
+$N^{-1/2}$, and those of each island have a normal limit; almost surely, for all large $N$, the best scored model is the $\HPM$ and,
+when no inclusion probability equals $1/2$, the reported median model is the $\MPM$. The proof is given in Appendix~\ref{app:thm4}.
 
 \subsection{From the posterior to the reported output}\label{sec:res-t5}
 
@@ -592,7 +592,7 @@ The errors of the primary inclusion estimates, measured against the indicators o
 \]
 The \emph{non-visit share} $\nu_r$ is the share of the final particles of island $r$ that never occupy $z$ from the
 end of the last bridge round, i.e.\ the round of stage $T$, at temperature one, through burn-in (checked after
-every elementary step, i.e.\ after each of the steps (i)--(iv) of a round in Section~\ref{sec:set-smc}), and
+every elementary step, i.e.\ after each of the $p+B+2$ steps of a round in Section~\ref{sec:set-smc}), and
 $\nu=R^{-1}\sum_r\nu_r$. In large-sample statements everything depends on $n$; we write the subscript $n$ on the
 target $z_n$, the move count $B_n$, the tolerance $t_n$ and the events $\Ln$, $C_n$, and we omit it on the run
 quantities $D$, $D_r$, $\nu$, $W_r$ and the variable $U$ of T(3). The tolerance $t_n$, the completion event $C_n$
