@@ -140,3 +140,7 @@ Commit rule: zero-Lean changes land after the manager's OK. Lean-impacting chang
   - R3+R4 Opus CP: node:delegated-task:command%3Amcp%3A3029615c-2494-4654-b21b-114ae8ac6895%3Adelegate-task%3A7693c2e7-4e5e-482d-b592-d7adbd6bad55
 - Hand-off step map: Sonnet CP → `HANDOFF_STEPMAP.md`.
 - RULE (Theory manager): no more force-push or history rewrite of pushed commits; fixes go in new commits on top.
+- **MERGE-READY.**
+  - **A = 545ac9ba**: final build 180 pp, 0/0/0/0, §A.6 pp.128–146; lockcheck PASS; gate PASS-WITH-FIXES (fixes in).
+  - **A-F1 = 0710e3b5**: final build 179 pp, 0/0/0/0, §A.6 pp.128–145; lockcheck PASS; gate PASS.
+  - Both are reachable on origin. The only paper file changed is A6_thm4.tex. Reported to the Theory manager.
