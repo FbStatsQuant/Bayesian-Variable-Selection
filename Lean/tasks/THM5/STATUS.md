@@ -21,6 +21,9 @@
 
 | 18:36–18:46 | Proved mains wired in `Proof.lean`: `thm_bridge_retained` (d1), `thm_bridge_T4`, `T5`, `C1a`, `rem_search_P2` (a1 `Scoring`). Merged `FirstVisit` (b2) and the c1 follow-up. **Merged `origin/lean/thm4 @ 0171c2339`** (Thm 4 `Structure.lean`, `GlueKernel.lean`; warm-build verified at Thm 4) into `lean/thm5` (`c61311627`) on the THM4 lead's note; relay base = `c61311627`; full warm rebuild running on both queues. Launched t2 `TransferT` (Opus CT), z2a `CertS0` (Opus CP), z2b `CertC2` (Opus CP). SORRY_LIST = 12. |
 
+| 18:46–19:15 | Relay stopped for the lead switch (workers' requests queued locally ~29 min). Merged `origin/lean/thm4 @ 96e1b9b6b` (`GlueBackward`: `Wave4.drawBackwardHyp`). |
+| 19:15–19:25 | Relay restarted. Merged `origin/lean/thm4 @ d42747274` (Thm 4 cold FINAL PASS there, includes `origin/main f0b8f9178`) → `2a94c3d65`; relay base = `2a94c3d65`; full warm rebuild on both queues. Cold job `3168548` on the frozen CP1 commit: PASS (recorded in `CP1_thm5.md` §4). t2 told to discharge `H`. Launched d5 `Improve` (Opus CT). |
+
 ## Gate state
 - **CP1: FROZEN WITH CHANGES by HQ.** Frozen headers = `Thm5/Statement.lean` + 17 main headers of `Thm5/Proof.lean` at
   `4eb51d473`. Pending HQ confirmation of the two reviewer-driven changes (P3 guard, generic guarded delivery).
@@ -45,7 +48,7 @@
   `req/`, `sent/`, `out/`, `relay.log`). START: `cd Lean && rm -f .lake/thm5q/STOP && cp scripts/nots/thm5_relay.sh
   .lake/thm5q/relay_run.sh && bash .lake/thm5q/relay_run.sh "$(pwd)/.lake/thm5q" >> .lake/thm5q/relay.log 2>&1` as a
   background command (2 h limit: restart when it exits). STOP: `touch Lean/.lake/thm5q/STOP`. Current `BASE_SHA`
-  = `4eb51d473` (frozen statements + 8 modules). The relay is RUNNING since 18:28 (restart by ~20:25). `ROUTES`: d1–d5 → `thm5_iter2`, everything else → `thm5_iter`.
+  = `4eb51d473` (frozen statements + 8 modules). The relay is RUNNING since 19:15 (2 h limit: restart by ~21:10). Current `BASE_SHA` = `2a94c3d65`. `ROUTES`: d1–d5 → `thm5_iter2`, everything else → `thm5_iter`.
 - Workers running at 18:36 (completion notifications come to the lead thread): d4 `ImproveBounds` (Opus CT),
   b2 `FirstVisit` (Opus CT), c2 `OneIsland` (Opus CP), a1 `Scoring` (Opus CP), nv `NonVacuity` (Opus CT),
   d1 follow-up `T5.const_column_prob` (Opus CP), c1 follow-up `islandTerms` restatements (Opus CP).
