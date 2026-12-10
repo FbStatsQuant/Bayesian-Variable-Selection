@@ -8,18 +8,12 @@
 
 Corollary~\ref{cor:coef} is derived from the fitted-law results of Section~\ref{sec:res-mis} and from two
 deterministic ingredients: Hellinger lemmas, which read a bound on $d_H(f,f_0)$ in coefficient units, and the explicit
-conditional posterior of $\beta$ given the model. The proofs of its four parts use the following results as stated and
-proved elsewhere.
-\begin{itemize}
-  \item Theorem~\ref{thm:mis}(i) and~(ii), the conclusions only (Appendix~\ref{app:thm3}); used for (I-a) and (I-b).
-  \item Corollary~\ref{cor:many}(i), display~\eqref{eq:cor2i}, the conclusion only (Appendices~\ref{app:thm1}
-    and~\ref{app:thm3}); used for (II-a).
-  \item Corollary~\ref{cor:many}(ii)(b), the conclusion $1-\Pi(\SzC\mid\DnC)=\OP(r_n)$ only (Appendix~\ref{app:thm3});
-    used for (II-b).
-  \item Checked lemmas on the posterior, on the Hellinger affinity of Gaussian laws, on the design event and on
-    population least squares, cited where they are used (Lemmas~\ref{lem:B-score}, \ref{lem:B-hell},
-    \ref{lem:B-des}, \ref{A3:M0} and~\ref{A3:R}).
-\end{itemize}
+conditional posterior of $\beta$ given the model. The proofs of its four parts use, as stated and proved elsewhere, the
+conclusions of Theorem~\ref{thm:mis}(i) and~(ii) (Appendix~\ref{app:thm3}; for (I-a) and (I-b)), of
+Corollary~\ref{cor:many}(i), display~\eqref{eq:cor2i} (Appendices~\ref{app:thm1} and~\ref{app:thm3}; for (II-a)) and of
+Corollary~\ref{cor:many}(ii)(b), $1-\Pi(\SzC\mid\DnC)=\OP(r_n)$ (Appendix~\ref{app:thm3}; for (II-b)); and checked
+lemmas on the posterior, on the Hellinger affinity of Gaussian laws, on the design event and on population least squares,
+cited where they are used (Lemmas~\ref{lem:B-score}, \ref{lem:B-hell}, \ref{lem:B-des}, \ref{A3:M0} and~\ref{A3:R}).
 Nothing inside the proofs of these results is used.
 
 \subsubsection{Conventions and objects}\label{A5:conv}
@@ -33,8 +27,7 @@ A9$'$), so by Lemma~\ref{A3:M0}(a),(b) the minimiser is unique and
 \begin{equation}\label{A5:normal}
   \E u=0,\qquad \E(x_ju)=0\ \ (j\in\Cc),\qquad \E u^2=\sigC^2>0 .
 \end{equation}
-(Under A9$'$ this is also immediate: $u$ is centred and independent of $x$.) Since $\bC$ vanishes off $T$, for every
-$S\supseteq T$ and every observation
+Since $\bC$ vanishes off $T$, for every $S\supseteq T$ and every observation
 \begin{equation}\label{A5:exact}
   y_i=\alpha_{\Cc}+x_{iS}^\top\bC_S+u_i\qquad\text{exactly.}
 \end{equation}
@@ -74,9 +67,8 @@ as $1$, and $1-\Pi(\SzC\mid\DnC)$ is read as $1$. All inclusions of posterior ev
 a defined posterior; on the others both sides are $1$, so every inequality between posterior probabilities of bad
 events holds on all data sets.
 
-\paragraph{Classical tools used without proof.} Kolmogorov's strong law; Markov's and Chebyshev's inequalities; the mean
-and variance of an inverse-gamma law ($\IG(\nu,B)$ has mean $B/(\nu-1)$ for $\nu>1$ and variance
-$B^2/\{(\nu-1)^2(\nu-2)\}$ for $\nu>2$); the spectral theorem and Cauchy interlacing.
+\paragraph{Classical tools used without proof.} Kolmogorov's strong law; Markov's and Chebyshev's inequalities; the
+spectral theorem; Cauchy interlacing; the mean $B/(\nu-1)$ ($\nu>1$) and variance $B^2/\{(\nu-1)^2(\nu-2)\}$ ($\nu>2$) of $\IG(\nu,B)$.
 
 \subsubsection{Norms}\label{A5:norms}
 
@@ -100,14 +92,13 @@ $\norm\delta_{\rm pr}^2=\delta^\top\Sigma\delta=w^\top Rw=w_U^\top R_Uw_U$. By t
 $\lmin(R_U)\norm w^2\le w_U^\top R_Uw_U\le\lambda_{\max}(R_U)\norm w^2\le\operatorname{tr}(R_U)\norm w^2=\abs U\,\norm w^2$.
 Also $\sd(x_j)\abs{\delta_j}=\abs{w_j}\le\norm w_2$.
 
-(b) Replace $x_j$ by $cx_j$. The standardised column $X_j$ is multiplied by $\operatorname{sign}(c)$ and $\hat s_j$ by
-$\abs c$. With $E$ the diagonal matrix of signs, $G_S$ and $H_S$ become $EG_SE$ and $EH_SE$, and $X_S^\top\ty$ becomes
-$EX_S^\top\ty$; so $\Afivedet_S$ and $Q_S$ are unchanged, (P1) is unchanged, and in (P2) the law of $\theta_j$ is that
-of $\operatorname{sign}(c)\theta_j$. By (P4), $\beta_j$ is divided by $c$. The best linear predictor is the same
-random variable, so $\bC_j$ is divided by $c$ too. Hence $x^\top\delta$ is unchanged and $\sd(x_j)\delta_j$ changes at
-most by its sign. Replace $y$ by $cy$: $s_y\mapsto\abs cs_y$, $\ty\mapsto\operatorname{sign}(c)\ty$, $Q_S$ is
-unchanged, $\bar\theta_S\mapsto c\,\bar\theta_S$ and $B_S\mapsto c^2B_S$, so the draw $(\beta,v)$ becomes
-$(c\beta,c^2v)$ in law; and $\bC\mapsto c\bC$, $\sigC\mapsto\abs c\sigC$.
+(b) Replace $x_j$ by $cx_j$. Then $X_j\mapsto\operatorname{sign}(c)X_j$ and $\hat s_j\mapsto\abs c\hat s_j$. With $E$ the
+diagonal matrix of signs, $G_S\mapsto EG_SE$, $H_S\mapsto EH_SE$ and $X_S^\top\ty\mapsto EX_S^\top\ty$, so $\Afivedet_S$,
+$Q_S$ and (P1) are unchanged and, in (P2), $\theta_j$ becomes $\operatorname{sign}(c)\theta_j$. By (P4), $\beta_j$ is divided
+by $c$, and so is $\bC_j$ (the best linear predictor is the same random variable). Hence $x^\top\delta$ is unchanged and
+$\sd(x_j)\delta_j$ changes at most by its sign. Replace $y$ by $cy$: $s_y\mapsto\abs cs_y$, $\ty\mapsto\operatorname{sign}(c)\ty$,
+$Q_S$ is unchanged, $\bar\theta_S\mapsto c\,\bar\theta_S$ and $B_S\mapsto c^2B_S$, so $(\beta,v)\mapsto(c\beta,c^2v)$ in law;
+and $\bC\mapsto c\bC$, $\sigC\mapsto\abs c\sigC$.
 
 (c) Rayleigh quotients of $\Sigma$ and of $\operatorname{diag}(\Sigma_{jj})$.
 \end{proof}
@@ -129,15 +120,11 @@ $d_H^2(g,f_0)\ge\E_x\{1-\mathsf a_\mu(x)\}$.
 \begin{proof}
 Both laws have densities with respect to $\Px\otimes\mathrm{Leb}$, so by Tonelli's theorem
 $1-d_H^2=\iint\sqrt{gf_0}=\E_x\int\sqrt{\phi(y;\mathsf m_1(x),v)\,\phi(y;\mathsf m_0(x),\sigC^2)}\,dy$, with
-$\mathsf m_1(x)=a+x^\top b$ and $\mathsf m_0(x)=\alpha_{\Cc}+x^\top\bC$. The inner integral is the affinity of two
-univariate normal laws,
-$\{2\sqrt{v\sigC^2}/(v+\sigC^2)\}^{1/2}\exp\{-(\mathsf m_1-\mathsf m_0)^2/(4(v+\sigC^2))\}$
-(Lemma~\ref{lem:B-hell}(a), the identity for the affinity of two normal laws, which has no condition on the law of $x$).
-$\mathsf a_\sigma\le1$ by the arithmetic--geometric mean inequality. The two lower bounds follow from
+$\mathsf m_1(x)=a+x^\top b$ and $\mathsf m_0(x)=\alpha_{\Cc}+x^\top\bC$. The inner integral is
+$\mathsf a_\sigma\mathsf a_\mu(x)$ of~\eqref{A5:aff} (Lemma~\ref{lem:B-hell}(a), which has no condition on the law of
+$x$). $\mathsf a_\sigma\le1$ by the arithmetic--geometric mean inequality. The two lower bounds follow from
 $\mathsf a_\sigma\le1$ and $\E_x\mathsf a_\mu\le1$.
 \end{proof}
-
-For the draws of the posterior, $g=f$ with $a=\hat a$, and $\Delta_g=\Delta$.
 
 \begin{lemma}[Variance]\label{A5:V}
 If $d_H(g,f_0)\le\epsilon\le\tfrac14$, then $\abs{v/\sigC^2-1}\le8\epsilon$ and $v+\sigC^2\le4\sigC^2$.
@@ -242,9 +229,6 @@ As $\eta^2\le\eta_0^2<(1-e^{-1})p_0$, the minimum is not $1$, so
 $\norm h^2\le16\sigC^2\eta^2/\{(1-e^{-1})p_0t_0^2\}=K_0^2\eta^2$.
 \end{proof}
 
-Lemma~\ref{A5:ID} bounds the intercept as well, and it needs second moments only, which is why its constants are not
-explicit in the moments.
-
 \subsubsection{Posterior lemmas}\label{A5:post}
 
 \begin{lemma}[Ridge sandwich]\label{A5:Q}
@@ -256,11 +240,9 @@ On a data set with a defined posterior, let $S$ be a nonempty set of retained co
 \end{lemma}
 
 \begin{proof}
-Write $G_S=\sum_l\lambda_le_le_l^\top$ with orthonormal $e_l$ and $\lambda_l\ge g$, and $h_l=X_Se_l/\sqrt{\lambda_l}$
-(orthonormal, spanning the columns of $X_S$). Then
-$nX_SH_S^{-1}X_S^\top=\sum_l\frac{n\lambda_l}{(n+1)\lambda_l+1}h_lh_l^\top$ and $P_S=\sum_lh_lh_l^\top$, so
-$Q_S=\norm{(I-P_S)\ty}^2+\sum_l\frac{\lambda_l+1}{(n+1)\lambda_l+1}(h_l^\top\ty)^2$. Each coefficient lies in
-$(0,(g+1)/\{(n+1)g+1\}]\subseteq(0,(1+1/g)/(n+1)]$. Multiply by $s_y^2$ for the second display.
+The first display is Lemma~\ref{A0t:ridgefit} applied to $\ty$, with $P_S=P_{X_S}$ and $\mathsf r_g=(1+1/g)/(n+1)$:
+$Q_S=\ty^\top(I-\mathsf M_S)\ty$ for $\mathsf M_S=nX_SH_S^{-1}X_S^\top$, and $I-\mathsf M_S$ lies between $I-P_S$ and
+$(I-P_S)+\mathsf r_gP_S$. Multiply by $s_y^2$ for the second display, since $Q^c_S=s_y^2Q_S$.
 \end{proof}
 
 \begin{lemma}[Conditional posterior in original units]\label{A5:C}
@@ -355,18 +337,8 @@ every draw $(S,\beta,v)$, Lemma~\ref{A5:ID} applied to $(a,b,v)=(\hat a,\beta,v)
 \]
 With the convention of Section~\ref{A5:conv},
 $\Pi\{\norm{\beta-\bC}_2>\epsilon\text{ or }\abs{\sigma^2-\sigC^2}>\epsilon\mid\DnC\}\le\Pi\{d_H(f,f_0)>\eta(\epsilon)\mid\DnC\}$
-on every data set, and the right side tends to $0$ on $\mathcal O_M$. The null set $\mathcal O_M^c$ does not depend on
-$\epsilon$. This is (I-a), including $T=\emptyset$ (then $\bC=0$). Nothing inside the proof of Theorem~\ref{thm:mis} is
-used. \qed
-
-\begin{remark}[The converse; not needed for (I-a)]\label{A5:conv-rem}
-On $\mathcal O_0$ of Lemma~\ref{A5:SL}, $\hat a-\alpha_{\Cc}=(\bar y-\E y)-(\bar x-m)^\top\bC-\bar x^\top\delta$, so
-$\E_x\Delta^2=(\hat a-\alpha_{\Cc}+m^\top\delta)^2+\delta^\top\Sigma\delta$ is small when $\norm\delta_2$ is small and
-$n$ is large. By Lemma~\ref{A5:A} and $1-e^{-t}\le t$,
-$d_H^2(f,f_0)\le(1-\mathsf a_\sigma)+\E_x\Delta^2/(4\sigC^2)$, and $1-\mathsf a_\sigma\to0$ as $v\to\sigC^2$. So posterior
-concentration of $(\beta,\sigma^2)$ at $(\bC,\sigC^2)$ implies $\Pi\{d_H(f,f_0)>\eta\mid\Dn\}\to0$ for every $\eta>0$:
-(I-a) and Theorem~\ref{thm:mis}(i) are equivalent for a fixed law.
-\end{remark}
+on every data set, and the right side tends to $0$ on $\mathcal O_M$, whose complement does not depend on $\epsilon$.
+This is (I-a), including $T=\emptyset$ (then $\bC=0$). \qed
 
 \subsubsection{Proof of (I-b)}\label{A5:Ib}
 
@@ -393,16 +365,12 @@ By Lemma~\ref{A5:C}(i) and Lemma~\ref{A5:SL}(c), $\E[v\mid S,\Dn]\le2s_y^2\le4\V
 $H_S\succeq(n+1)\lmin(G_S)I$,
 $n^2\operatorname{tr}(\hat D_S^{-1}H_S^{-1}\hat D_S^{-1})\le n^2\abs S/\{(n+1)\lmin(G_S)\min_j\hat s_j^2\}
 \le4k/\{\lmin(R)\min_j\Sigma_{jj}\}$. So the second term of $W_{n,S}$ is bounded by a constant of the law, for all
-$n\ge N_0(\omega)$. (Only the posterior formulas, the strong law and A8(a) are used.)
+$n\ge N_0(\omega)$.
 
 \emph{Step 3 (centre; this is where A8(b) enters).} By~\eqref{A5:exact}, Lemma~\ref{A5:C}(iv) applies with
-$b^\circ=\bC_S$ and the residuals $u_i$:
-\[
-  \hat D_S^{-1}\bar\theta_S-\bC_S=\frac n{n+1}A_n^{-1}\hat c_{Su}-\frac1{n+1}\bC_S
-  -\frac n{n+1}A_n^{-1}\frac{\hat D_S^2}{(n+1)(n-1)}\bC_S .
-\]
-On $\mathcal O_0$, $A_n^{-1}\to\Sigma_S^{-1}$ and $\hat D_S^2\to\operatorname{diag}(\Sigma_{jj})$ (Lemma~\ref{A5:SL}), so the
-last two terms are $O(1/n)$. For the first,
+$b^\circ=\bC_S$ and the residuals $u_i$. In its second display the last two terms are $O(1/n)$ on $\mathcal O_0$,
+because $A_n^{-1}\to\Sigma_S^{-1}$ and $\hat D_S^2\to\operatorname{diag}(\Sigma_{jj})$ (Lemma~\ref{A5:SL}(a), (e)).
+For the first term, which is $\frac n{n+1}A_n^{-1}\hat c_{Su}$,
 \[
   (n-1)\hat c_{Su}=\sum_i(x_{iS}-\bar x_S)u_i=\sum_i(x_{iS}-m_S)u_i-n(\bar x_S-m_S)\bar u .
 \]
@@ -421,8 +389,7 @@ $a_n\to\infty$ be deterministic. By~\eqref{A5:mix} with $t=a_n/\sqrt n$ and Mark
   +\frac1{a_n^2}\sum_{\emptyset\ne S\supseteq T}W_{n,S}
 \]
 with probability tending to one. The first term tends to $0$ almost surely (Theorem~\ref{thm:mis}(ii)), the second in
-probability. This is (I-b), including $T=\emptyset$. Part~(iii) of Theorem~\ref{thm:mis} is not used, and nothing inside
-the proof of Theorem~\ref{thm:mis} is used. \qed
+probability. This is (I-b), including $T=\emptyset$. \qed
 
 \subsubsection{Proof of (II-a)}\label{A5:IIa}
 
@@ -433,11 +400,10 @@ $(s_{\Cc},A,c_\psi,\bar\kappa)$ only, such that, for every fixed $M\ge M_0$ and 
 \[
   \Ps\Big[\,\Pi\big\{d_H(f,f_0)>\epsilon_n\ \text{ or }\ \abs S>\abs{\SzC}+C_1M\ \big|\ \DnC\big\}>n^{-c_HM}\Big]\le n^{-c_HM}.
 \]
-Here $n_0(M)$ is the threshold of Theorem~\ref{thm:dist} for the candidate problem, which depends on the candidate
+Here $n_0(M)$ is the threshold of Theorem~\ref{thm:dist} for the candidate problem, which is at least the candidate
 problem's index $n_{C_qM+1}$, with $C_q$ computed at $s_{\Cc}$. On a data set with a constant response or fewer than
 two retained candidates the posterior probability in the display is read as $1$, which is the convention of
-Section~\ref{A5:conv}. The display is used as a conclusion; nothing inside its proof is used. The posterior, the fitted
-law $f$ and the distance $d_H$ are those of Section~\ref{A5:conv}.
+Section~\ref{A5:conv}. The posterior, $f$ and $d_H$ are those of that section.
 
 \medskip
 Fix $M\ge M_0$ and $n\ge n_1(M)$, where $n_1(M)$ is the largest of $n_0(M)$, the least $n$ from which
@@ -445,7 +411,8 @@ $\epsilon_n\le1/(29L^2)$ (it exists: $\log n/n$ decreases for $n\ge3$), and the 
 $m_M\le(C_qM+1)\log n$, $m_M=2s_{\Cc}+\lceil C_1M\rceil$.
 
 \emph{Step 1 (A4 holds on the sets that occur).} $n\ge n_0(M)$ implies $n\ge n_{C_qM+1}$, the onset of the candidate A4
-at the window $c=C_qM+1$ (Theorem~\ref{thm:dist}, Remark~2, applied to the candidate problem). So at this $n$ the
+at the window $c=C_qM+1$ (by the definition of $n_0(M)$ in Section~\ref{A1:sec:const}, applied to the candidate problem through
+Corollary~\ref{cor:many}(i); see also remark~2 in Appendix~\ref{app:rem-thm1}). So at this $n$ the
 inequality of A4 holds for every $w$ supported on at most $(C_qM+1)\log n$ candidates, in particular on every
 $U\subseteq\Cc$ with $\abs U\le m_M$.
 
@@ -473,7 +440,7 @@ $0$, which is convergence to $0$ in $\Ps$-probability, with $C=C_L\sqrt{M_0}$.
 \emph{Standardised coefficients.} In Step 2, $\SzC\subseteq U\subseteq\Cc$ and $\abs U\le m_M$. If $U=\emptyset$ then
 $\delta=0$. Otherwise $\lmin(R_U)\ge\phi_n(M)$ by the definition of $\phi_n(M)$. The minimum defining $\phi_n(M)$ is over
 a nonempty finite family ($m_M\ge1$ because $C_1M>0$; take $\SzC$ if it is not empty, a single candidate otherwise),
-and $\phi_n(M)>0$ because $\Var(x_{\Cc})$ is nonsingular (A9$'$). No lower bound independent of $n$ is used. By
+and $\phi_n(M)>0$ because $\Var(x_{\Cc})$ is nonsingular (A9$'$). By
 Lemma~\ref{A5:N}(a) and~\eqref{A5:fit},
 $\norm\delta_{\rm st}\le\norm\delta_{\rm pr}/\sqrt{\phi_n(M)}\le C_L\sigC\epsilon_n/\sqrt{\phi_n(M)}$. So the bad set
 with the first clause replaced by $\norm{\beta-\bC}_{\rm st}>C_L\sigC\epsilon_n/\sqrt{\phi_n(M)}$ is again contained in
@@ -482,11 +449,6 @@ the bad set of Corollary~\ref{cor:many}(i), and Step 3 applies unchanged.
 \emph{Constants.} $C_1$ is that of Corollary~\ref{cor:many}(i); $C_L=162L^2$ and the factor $8$ come from
 Lemmas~\ref{A5:HL} and~\ref{A5:V}; $n_1(M)$ depends on $M$, the fixed constants and the A4--A5 onsets through
 $n_0(M)$. \qed
-
-\begin{remark}[What the size clause says]
-The third clause bounds the number of predictors of the fitted model in excess of $\abs{\SzC}$. It does not say that
-the fitted model contains $\SzC$.
-\end{remark}
 
 \noindent\emph{Where the hypotheses enter.} A9$'$, A10 and the candidate forms of A3, A5, A6 enter through
 Corollary~\ref{cor:many}(i). A9$'$ also enters directly, for $\phi_n(M)>0$ (nonsingular $\Var(x_{\Cc})$;
@@ -578,8 +540,7 @@ Hence, on $\mathcal E$, by (b)--(e),
 (since $4n\le(n+1)^2$). Hence $\Es[R_n\ind{\mathcal E}]\le C_R$, and for every $K>0$,
 $\Ps(R_n>K)\le C_R/K+5n^Ae^{-c_2n/L^4}$. So $R_n=\OP(1)$: given $\varepsilon>0$, take $K_\varepsilon=2C_R/\varepsilon$
 and $n$ so large that $5n^Ae^{-c_2n/L^4}\le\varepsilon/2$. The constant $C_R$ depends only on
-$(s_{\Cc},\bar\kappa,\varphi)$. Only the first two moments of the residual and its independence of the design are used
-in this step; its normality is used by the input.
+$(s_{\Cc},\bar\kappa,\varphi)$.
 
 \emph{Step 3 (conclusions).} By~\eqref{A5:tv}, $\delta_n=\OP(r_n)$ and Step 2, for every deterministic $a_n\to\infty$,
 $\Pi\{\norm{\beta-\bC}_{\rm st}>a_n\sigC/\sqrt n\mid\Dn\}\le\delta_n+R_n/a_n^2\to0$ in $\Ps$-probability. For the
@@ -587,8 +548,7 @@ prediction norm: on $S=T$, $\delta$ is supported on $T$ and $\norm\delta_{\rm pr
 (Lemma~\ref{A5:N}(a), \textbf{A10}), so
 $\Pi\{\norm{\beta-\bC}_{\rm pr}>a_n\sigC/\sqrt n\mid\Dn\}\le\delta_n+s_{\Cc}R_n/a_n^2\to0$ in probability. The starting
 indices are those of the input and of Step 2, namely the candidate problem's $n_{C_q+1}$ and $n_\beta$ and indices
-depending on the fixed constants. Only $\delta_n\to0$ in probability is needed for the two limits; the rate
-$\OP(r_n)$ is used in the total-variation line. \qed
+depending on the fixed constants. \qed
 
 \subsubsection{The readings in words, and the remarks}\label{A5:rem}
 
