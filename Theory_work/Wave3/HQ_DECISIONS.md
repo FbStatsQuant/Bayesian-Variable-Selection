@@ -1900,3 +1900,10 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - The H1 precision fix ("the check of … passed … it failed") was applied; HQ verified the delta is exactly that sentence.
   - **HQ's clean build: 169 pp, 0/0/0** (168 plus the new appendix).
 - **T5 is fully closed:** report signed, scratch deleted, paper wording in. Theory has no open work; the optional queue waits for HQ to schedule it.
+
+## 2026-12-10 early — Lean trim pass DONE (items 1–4)
+- **Item 3 merged (a4ac1303, lean/trim-thm4):** Thm 4 drops the duplicate FK layer and transport, the unused AnalyticHelpers module and the file-level heartbeats. Thm4 goes 26 → 25 modules, code 19,127 → 18,233; library code 76,685 → 75,790.
+  - Gates: fresh non-author Fable CP verifier 3174382 PASS with 0 blocking, which is also the merged-tree check (main had no Lean change since ece0dc14).
+  - The elaborated closure of all 50 mains (503 constants) is byte-identical. All 7,723 constants outside Thm4/ are hash-identical, proofs included; Thm 5's 291 references into Thm 4 are unchanged.
+- **Earlier items:** item 1 (doc pass, fef1eaef) and item 2 (Thm12 heartbeats, ece0dc14) merged; item 4 (PD-T5-6) closed as superseded.
+- **Next doc-pass list:** Lean/tasks/TRIM/STATUS.md (incl. the 1-line STATUS totals fix). Phase-2 candidates: the 11 remaining maxHeartbeats files; the Thm 5 "proved differently" routes; the joint optional items.
