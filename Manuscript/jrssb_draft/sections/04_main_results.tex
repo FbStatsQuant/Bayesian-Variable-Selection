@@ -1,23 +1,24 @@
 % Section 4: main results (statements only; all proofs are in Appendix A).
 \section{Main results}\label{sec:results}
 
-This section states the five theorems and their corollaries; all proofs are in Appendix~\ref{app:proofs}. The
-results come in three groups. Theorems~\ref{thm:dist} and~\ref{thm:select}, with Corollary~\ref{cor:fixed}, concern
-the posterior of Section~\ref{sec:set-post} under the Gaussian linear model: consistency of the fitted law with a bound
-on the model size, and selection of the true model. Theorem~\ref{thm:mis} and Corollaries~\ref{cor:many},
-\ref{cor:manyG} and~\ref{cor:coef} concern the same posterior when the working model is misspecified. Theorem~\ref{thm:smc}
-bounds the Monte Carlo error of the sampler at fixed data, and Theorem~\ref{thm:bridge}, with
-Corollary~\ref{cor:visit} and Remark~\ref{rem:search}, joins the posterior to the output that a run reports.
-The three groups use three probability laws: the law of the data, written $\Ps$, in
-Sections~\ref{sec:res-dist}--\ref{sec:res-mis}; the law of the random numbers of the run at fixed data, written
-$\P$, in Section~\ref{sec:res-t4}; and their joint law, again written $\Ps$, with $\Pz$ for the law of the run given
-the data, in Section~\ref{sec:res-t5}.
+This section states the five theorems and their corollaries; all proofs are given in Appendix~\ref{app:proofs}. The
+results form three groups, which use three probability laws. The first group
+(Sections~\ref{sec:res-dist}--\ref{sec:res-mis}) concerns the posterior of Section~\ref{sec:set-post} under the
+law of the data, denoted by $\Ps$. In this group, Theorems~\ref{thm:dist} and~\ref{thm:select}, with
+Corollary~\ref{cor:fixed}, treat the Gaussian linear model: they establish consistency of the fitted law, together
+with a bound on the model size, and selection of the true model. Theorem~\ref{thm:mis} and
+Corollaries~\ref{cor:many}, \ref{cor:manyG} and~\ref{cor:coef} treat the same posterior when the working model is
+misspecified. The second group (Section~\ref{sec:res-t4}) is Theorem~\ref{thm:smc}, which bounds the Monte Carlo
+error of the sampler at fixed data, under the law of the random numbers of the run, denoted by $\P$. The third
+group (Section~\ref{sec:res-t5}) is Theorem~\ref{thm:bridge}, with Corollary~\ref{cor:visit} and
+Remark~\ref{rem:search}, which relates the posterior to the output that a run reports, under the joint law of the
+data and the run, again denoted by $\Ps$, with $\Pz$ for the law of the run given the data.
 
 \Needspace{12\baselineskip}
 \subsection{Consistency of the fitted law}\label{sec:res-dist}
 
-The first question is whether the posterior learns the joint law of the predictors and the response when the number
-of predictors grows polynomially, without asking any effect to be detectable, and whether it does so with models of
+We first ask whether the posterior learns the joint law of the predictors and the response when the number of
+predictors grows polynomially, without requiring any effect to be detectable, and whether it does so with models of
 reasonable size.
 
 \begin{theorem}[Consistency of the fitted density, with the model size]\label{thm:dist}
@@ -32,20 +33,21 @@ The constant $C_1$ can be taken to depend on $(s,A,c_\psi,\bar\kappa)$ only. Her
 the constants, and on the index $n_{C_qM+1}$ from which A4 and A5 hold on sets of at most $(C_qM+1)\log n$
 predictors, where $C_q:=2\{s(A+2)+4\}/\log2$.
 \end{theorem}
-\inwords Outside data sets of probability at most $n^{-c_HM}$, all but $n^{-c_HM}$ of the posterior mass lies on joint
-laws of $(x,y)$ within $\sqrt{M\log n/n}$ of the truth in Hellinger distance and on models whose size exceeds the true
-size by at most a fixed number, whatever the number of predictors. The size clause bounds how many predictors are
-selected, not which ones; that is the subject of Theorem~\ref{thm:select}. No beta-min condition and no fixed eigenvalue
-floor are needed, and the null model and arbitrarily small effects are covered.
 
-The proof is given in Appendix~\ref{app:thm1}.
+Theorem~\ref{thm:dist} states that, outside data sets of probability at most $n^{-c_HM}$, all but $n^{-c_HM}$ of the
+posterior mass lies on joint laws of $(x,y)$ within $\sqrt{M\log n/n}$ of the truth in Hellinger distance and on
+models whose size exceeds the true size by at most a fixed number, whatever the number of predictors within the
+range $p\le n^A$ of A3. The size
+clause bounds how many predictors are selected, and not which ones; the latter is the subject of
+Theorem~\ref{thm:select}. Neither a beta-min condition nor a fixed eigenvalue floor is needed, and the null model
+and arbitrarily small effects are covered. The proof is given in Appendix~\ref{app:thm1}.
 
 \subsection{Selection of the true model}\label{sec:res-select}
 
-Theorem~\ref{thm:dist} is about the fitted law. Selection asks more of the design and of the signal: the small-set
-floor A7$'$(a), and effects above a threshold of order $\tnp=\sqrt{\log(p\sqrt n)/n}$. The multiple of the threshold
-is governed by the following constants. For an integer $k\ge1$ let $j_0(k):=\lceil(2A+1)k\rceil+1$, so that $j_0$ of
-A7$'$ is $j_0(\sz)$, and
+Theorem~\ref{thm:dist} concerns the fitted law. Selection requires more of the design and of the signal: the
+small-set floor A7$'$(a), and effects above a threshold of order $\tnp=\sqrt{\log(p\sqrt n)/n}$. The multiple of
+the threshold is governed by the following constants. For an integer $k\ge1$, let
+$j_0(k):=\lceil(2A+1)k\rceil+1$, so that $j_0$ of A7$'$ is $j_0(\sz)$, and let
 \begin{equation}\label{eq:csel}
 \begin{gathered}
   C_*(k,A):=2k+3\big[A\,j_0(k)+k+\log(j_0(k)+1)+1\big],\\
@@ -53,8 +55,8 @@ A7$'$ is $j_0(\sz)$, and
   \Csel(s,A):=4\sqrt{c_0(s,A)},\qquad C_q:=2\{s(A+2)+4\}/\log2 .
 \end{gathered}
 \end{equation}
-We write $n_{C_q+1}$ for the index from which A4 and A5 hold on sets of at most $(C_q+1)\log n$ predictors. For
-example $\Csel(1,1)=32\sqrt2\approx45.25$, $\Csel(10,1)\approx106.1$ and $\Csel(5,2)\approx111.4$.
+For example, $\Csel(1,1)=32\sqrt2\approx45.25$, $\Csel(10,1)\approx106.1$ and $\Csel(5,2)\approx111.4$. We
+write $n_{C_q+1}$ for the index from which A4 and A5 hold on sets of at most $(C_q+1)\log n$ predictors.
 
 \Needspace{9\baselineskip}
 \begin{theorem}[Selection consistency]\label{thm:select}
@@ -91,19 +93,15 @@ for every $n\ge\max\{n_{C_q+1},n'_\varepsilon\}$; in (b) for every $n\ge\max\{n_
 Here the loss is $1-\Pi(S\supseteq J_n\mid\Dn)$ in (a) and $1-\Pin{\Sz}$ in (b).
 \end{theorem}
 
-\inwords (a) All the true predictors whose standardised effects are above the threshold are included together, with
-posterior mass $1-O_P(\sqrt{\log n/n})$, however small the other true effects are. (b) If every
-true effect is above the threshold, the posterior probability of the exact true model is $1-O(\sqrt{\log n/n})$, in
-probability and on average; every inclusion probability is within that distance of $0$ or $1$; and the highest
-posterior model and the median probability model both equal the true model except on data sets of total probability
-$O(\sqrt{\log n/n})$.
+Part~(a) of Theorem~\ref{thm:select} states that all the true predictors whose standardised effects are above the
+threshold are included together, with posterior mass $1-O_P(\sqrt{\log n/n})$, however small the other true effects
+are. Part~(b) states that, if every true effect is above the threshold, the posterior probability of the exact true
+model is $1-O(\sqrt{\log n/n})$, in probability and on average; every inclusion probability is within that distance
+of $0$ or $1$; and the highest posterior model and the median probability model both equal the true model except on
+data sets of total probability $O(\sqrt{\log n/n})$. The proof is given in Appendix~\ref{app:thm2}.
 
-The proof is given in Appendix~\ref{app:thm2}.
-
-
-\medskip
-The beta-min condition of part~(b) holds from some index on as soon as the standardised effects are bounded below,
-which gives the most readable form of the result.
+The beta-min condition of part~(b) holds from some index on as soon as the standardised effects are bounded below.
+This gives the most readable form of the result.
 
 \begin{corollary}[Fixed effects]\label{cor:fixed}
 Assume A1--A6 with $1\le\sz\le s$, and A7$'$(a). If $\bbmin\ge\underline b$ for a fixed $\underline b>0$, the
@@ -112,21 +110,21 @@ $n_\beta\le n^*(\underline b,\varphi,A,s)$, the least $n\ge3$ with
 $(\Csel+1)\sqrt{(A+\tfrac12)\log n/n}\le\varphi\,\underline b$.
 \end{corollary}
 
-\inwords If every true standardised effect is at least a fixed size, however small, the true model is recovered
-exactly; $\Csel$ only moves the index $n^*$ from which the conclusion is claimed. The bound $\underline b$ is on
-standardised effects, so raw coefficients and the scales of the predictors and of the noise may vary with $n$.
-
-The proof is given in Appendix~\ref{app:thm2}.
+Corollary~\ref{cor:fixed} states that, if every true standardised effect is at least a fixed size, however small,
+the true model is recovered exactly; the constant $\Csel$ only moves the index $n^*$ from which the conclusion is
+claimed. The bound $\underline b$ is on standardised effects, so that raw coefficients and the scales of the
+predictors and of the noise may vary with $n$. The proof is given in Appendix~\ref{app:thm2}.
 
 \subsection{Misspecified models}\label{sec:res-mis}
 
 Some relevant predictors may not be measured, or the response may not be Gaussian and linear at all. The method is
-then run on a candidate set $\Cc$, and the question is what the posterior converges to. The answer is the target of
-Section~\ref{sec:set-cand}: the best linear predictor of the response from the candidates, with coefficients $\bC$,
-support $\SzC$ and residual variance $\sigC^2$, and the Gaussian linear law $f_0$ built from them. We go from the
-most general law to the sharpest rates: a fixed candidate set under any response law (Theorem~\ref{thm:mis}); many
-candidates that leave a Gaussian residual (Corollary~\ref{cor:many}); many candidates with other residuals
-(Corollary~\ref{cor:manyG}); and the coefficients themselves (Corollary~\ref{cor:coef}).
+then run on a candidate set $\Cc$, and the question is to what the posterior converges. The answer is the target of
+Section~\ref{sec:set-cand}, i.e.\ the best linear predictor of the response from the candidates, with coefficients
+$\bC$, support $\SzC$ and residual variance $\sigC^2$, and the Gaussian linear law $f_0$ built from them. We
+begin with the most general response law, for a fixed candidate set (Theorem~\ref{thm:mis}). We then consider
+many candidates: first those that leave a Gaussian residual, for which the rates are sharpest
+(Corollary~\ref{cor:many}), and then those with other residuals (Corollary~\ref{cor:manyG}). Finally,
+Corollary~\ref{cor:coef} treats the coefficients themselves.
 
 \subsubsection{Fixed candidates, any response law}\label{sec:res-mis-fixed}
 
@@ -146,22 +144,21 @@ $2\le\abs{\Cc}$, together with its clause~(a). Under (a) and (b) one event of pr
 conclusions and all $\epsilon$.
 \end{theorem}
 
-\inwords Take a fixed set of candidates and independent observations from one fixed joint law with finite second
-moments, possibly discrete, heteroscedastic or nonlinear in the candidates; then, almost surely, the posterior
-settles on the best Gaussian linear approximation built from the candidates and eventually keeps every candidate
-that this approximation uses. If, in addition, the scores $x_j\epsC$ have finite variance, it selects exactly those
-candidates. The limit may differ from the true conditional law of the response: the theorem claims neither recovery
-of that law nor calibrated uncertainty.
-
-The proof is given in Appendix~\ref{app:thm3}.
+Theorem~\ref{thm:mis} considers a fixed set of candidates and independent observations from one fixed joint law
+with finite second moments, which may be discrete, heteroscedastic or nonlinear in the candidates. It states that,
+almost surely, the posterior settles on the best Gaussian linear approximation built from the candidates and
+eventually keeps every candidate that this approximation uses. If, in addition, the scores $x_j\epsC$ have finite
+variance, the posterior selects exactly those candidates. The limit may differ from the true conditional law of the
+response: the theorem claims neither recovery of that law nor calibrated uncertainty. The proof is given in
+Appendix~\ref{app:thm3}.
 
 \subsubsection{Many candidates with a Gaussian residual}\label{sec:res-mis-many}
 
-With a number of candidates that grows with $n$, a general response law is out of reach of Theorem~\ref{thm:mis}.
-The cleanest case is A9$'$: the candidates leave normal noise behind, as when predictors are left out of a Gaussian
-linear model with jointly Gaussian predictors. The selection threshold of the candidate problem is
-$t_{n,\Cc}:=\sqrt{\log(\abs{\Cc}\sqrt n)/n}$, and the constants $\Csel$ and $C_q$ of~\eqref{eq:csel} are computed at
-$s=s_{\Cc}$.
+When the number of candidates grows with $n$, a general response law is beyond the reach of
+Theorem~\ref{thm:mis}. The cleanest case is A9$'$: the candidates leave normal noise, as when predictors are left
+out of a Gaussian linear model with jointly Gaussian predictors. The selection threshold of the candidate problem
+is $t_{n,\Cc}:=\sqrt{\log(\abs{\Cc}\sqrt n)/n}$, and the constants $\Csel$ and $C_q$ of~\eqref{eq:csel} are
+computed at $s=s_{\Cc}$.
 
 \Needspace{8\baselineskip}
 \begin{corollary}[Many candidates: omitted predictors, high dimension]\label{cor:many}
@@ -224,23 +221,24 @@ $n_{C_q+1}$ is the index from which the candidate A4 and A5 hold on sets of at m
 $C_q$ computed at $s_{\Cc}$; $\PIP_j$, $\HPM$ and $\MPM$ are those of $\Pi(\cdot\mid\DnC)$.
 \end{corollary}
 
-\inwords If the measured candidates leave normal noise of constant variance behind (A9$'$), the candidate problem is
-itself a Gaussian linear model with coefficients $\bC$ and noise variance $\sigC^2$, and $f_0$ is its true joint
-density. Theorems~\ref{thm:dist} and~\ref{thm:select} then apply to it, each under its own hypotheses, and nothing
-more is claimed.
-
-The proof of part~(i) is given in Appendix~\ref{app:thm1}, and that of part~(ii) in Appendix~\ref{app:thm3}.
+Corollary~\ref{cor:many} rests on one observation. If the measured candidates leave normal noise of constant
+variance (A9$'$), the candidate problem is itself a Gaussian linear model with coefficients $\bC$ and noise
+variance $\sigC^2$, and $f_0$ is its true joint density. Theorems~\ref{thm:dist} and~\ref{thm:select} then apply to
+it, each under its own hypotheses, and nothing more is claimed. The proof of part~(i) is given in
+Appendix~\ref{app:thm1}, and that of part~(ii) in Appendix~\ref{app:thm3}.
 
 \subsubsection{Many candidates without a Gaussian residual}\label{sec:res-mis-gen}
 
-A9$'$ fails as soon as the residual is not normal or depends on the candidates. Corollary~\ref{cor:manyG} asks
-how much of Corollary~\ref{cor:many} survives. Its two parts answer for two different objects. Part~I holds for a
-general law under the residual conditions R1 and R2, but for a posterior whose model size is capped at order
-$\log n$. Part~II holds for the posterior of the method itself, but for three families of laws. What survives is
-the density contraction, the inclusion and, in probability, the exact selection of Corollary~\ref{cor:many}.
+Assumption A9$'$ fails as soon as the residual is not normal or depends on the candidates.
+Corollary~\ref{cor:manyG} shows which parts of Corollary~\ref{cor:many} carry over. Its two parts concern two
+different objects. Part~I holds for a general law under the residual conditions R1 and R2, but for a posterior
+whose model size is capped at order $\log n$. Part~II holds for the posterior of the method itself, but for three
+families of laws. What carries over is the density contraction, the inclusion and, in probability, the exact
+selection of Corollary~\ref{cor:many}.
 
-The setting is that of Corollary~\ref{cor:many}; $f_0$ is the best Gaussian linear approximation, and it is the law
-of the data only under A9$'$. For Part~I fix $c_w>0$, and let $\mbar$ be a deterministic integer with
+The setting is that of Corollary~\ref{cor:many}, except that A9$''$ replaces A9$'$; $f_0$ is the best Gaussian
+linear approximation, and it is the law
+of the data only under A9$'$. For Part~I, fix $c_w>0$, and let $\mbar$ be a deterministic integer with
 $s_{\Cc}\le\mbar\le c_w\log n$ (for $n$ with $s_{\Cc}\le c_w\log n$). The \emph{size-capped posterior} is
 \[
   \Piw(\cdot\mid\DnC):=\Pi\big(\cdot\mid\abs S\le\mbar,\ \DnC\big),
@@ -318,23 +316,23 @@ in~(ii)(b); those three are proved under
 A9$'$ only and are not claimed here.
 \end{corollaryx}
 
-\inwords Part~I gives density contraction, inclusion and, under the beta-min condition, exact selection in
-probability for the posterior run with a cap of order $\log n$ on the model size, when the residual has normal-like
-tails and bounded excess variance along a few candidates; it says nothing about the inclusion probabilities, the
-$\HPM$ or the $\MPM$ that the method itself reports. Part~II gives the same three conclusions for the posterior of
-the method itself, with a smaller constant $c_H$, in three families: a three-level candidate with an arbitrary effect
-on the mean (FG-0), an unobserved few-level factor that shifts the mean by bounded amounts (FG-H), and an independent
-residual with a bounded density and bounded support (FJ). In both parts exact selection is in probability only.
-
-The proof is given in Appendix~\ref{app:cor2g}.
+Part~I of Corollary~\ref{cor:manyG} gives density contraction, inclusion and, under the beta-min condition, exact
+selection in probability for the posterior with a cap of order $\log n$ on the model size, when the residual
+has normal-like tails and bounded excess variance along a few candidates; it says nothing about the inclusion
+probabilities, the $\HPM$ or the $\MPM$ that the method itself reports. Part~II gives the same three conclusions
+for the posterior of the method itself, with a smaller constant $c_H$, in three families: a three-level candidate
+with an arbitrary effect on the mean (FG-0), an unobserved few-level factor that shifts the mean by bounded amounts
+(FG-H), and an independent residual with a bounded density and bounded support (FJ). In both parts, exact selection
+is in probability only. The proof is given in Appendix~\ref{app:cor2g}.
 
 \subsubsection{Coefficients around the target}\label{sec:res-coef}
 
-Theorem~\ref{thm:mis} and Corollary~\ref{cor:many} concern the fitted law and the selected set.
+Theorem~\ref{thm:mis} and Corollary~\ref{cor:many} concern the fitted law and the selected set, whereas
 Corollary~\ref{cor:coef} concerns the coefficients themselves. A posterior draw $(S,\beta,\sigma^2)$ from
 $\Pi(\cdot\mid\DnC)$ is in original units, and $\beta\in\R^{\abs{\Cc}}$ has $\beta_j=0$ for $j\notin S$ and on
 dropped columns (Section~\ref{sec:set-post}). The posterior probability of a bad event is read as $1$ on a data set
-without a defined posterior. Two norms measure the distance of $\beta$ from $\bC$. For $\delta\in\R^{\abs{\Cc}}$,
+without a defined posterior. We measure the distance of $\beta$ from $\bC$ in two norms. For
+$\delta\in\R^{\abs{\Cc}}$, let
 \begin{equation}\label{eq:norms}
   \norm{\delta}_{\rm pr}:=\big\{\delta^\top\Var(x_{\Cc})\,\delta\big\}^{1/2}=\sd\big(x_{\Cc}^\top\delta\big),\qquad
   \norm{\delta}_{\rm st}:=\Big\{\sum_{j\in\Cc}\Var(x_j)\,\delta_j^2\Big\}^{1/2}.
@@ -343,8 +341,8 @@ The \emph{prediction norm} $\norm{\beta-\bC}_{\rm pr}$ is the root mean squared 
 between the fitted linear predictor and the best linear predictor, both centred. The \emph{standardised coefficient
 norm} $\norm{\cdot}_{\rm st}$ is the Euclidean norm of the coefficients of the population-standardised predictors;
 in units of the residual standard deviation it is $\norm{\cdot}_{\rm st}/\sigC$. Both norms are unchanged when a
-predictor is rescaled; divided by $\sigC$ they are unchanged when the response is rescaled. If $\delta$ is supported
-on a set $U$,
+predictor is rescaled, and, divided by $\sigC$, they are unchanged when the response is rescaled. If $\delta$ is
+supported on a set $U$, then
 \begin{equation}\label{eq:normrel}
   \lmin\{\Corr(x_U)\}\,\norm{\delta}_{\rm st}^2\ \le\ \norm{\delta}_{\rm pr}^2\ \le\ \abs U\,\norm{\delta}_{\rm st}^2,
   \qquad \sd(x_j)\,\abs{\delta_j}\le\norm{\delta}_{\rm st}.
@@ -422,24 +420,24 @@ Corollary~\ref{cor:many}(i) already uses A4. It depends on $M$, on the fixed con
 of A4--A5.
 \end{corollary}
 
-\inwords Part~I: with fixed candidates and any law of the response, the posterior concentrates almost surely on
-the coefficients and the residual variance of the best linear predictor; under A8(b), the posterior probability
-of a coefficient error larger than $a_n/\sqrt n$ tends to zero in probability for every deterministic
-$a_n\to\infty$. Part~II:
-under A9$'$ and without any signal condition, the fitted linear predictor is within a constant times
-$\sigC\sqrt{\log n/n}$ of the best linear predictor in root mean square at a new observation; under exact selection,
-the standardised coefficients are within any slowly growing multiple of $\sigC/\sqrt n$ of their targets. The target
-is $\bC$, which need not be the full-model coefficient.
-
-The proof is given in Appendix~\ref{app:cor3}.
+Part~I of Corollary~\ref{cor:coef} states that, with fixed candidates and any law of the response, the posterior
+concentrates almost surely on the coefficients and the residual variance of the best linear predictor; under A8(b),
+the posterior probability of a coefficient error larger than $a_n/\sqrt n$ tends to zero in probability for every
+deterministic $a_n\to\infty$. Part~II states that, under A9$'$ and without any signal condition, the fitted linear
+predictor is within a constant times $\sigC\sqrt{\log n/n}$ of the best linear predictor in root mean square at a
+new observation; under the hypotheses of Corollary~\ref{cor:many}(ii)(b), which give exact selection, the posterior probability
+that the error of the standardised coefficients exceeds $a_n\sigC/\sqrt n$ tends to zero in probability for every
+deterministic $a_n\to\infty$. The target is $\bC$, which need not be the full-model coefficient. The proof is
+given in Appendix~\ref{app:cor3}.
 
 \subsection{Monte Carlo error of the sampler}\label{sec:res-t4}
 
-Theorems~\ref{thm:dist}--\ref{thm:mis} are about a posterior that cannot be enumerated when $p$ is large. The
-sampler of Section~\ref{sec:set-smc} estimates it, and Theorem~\ref{thm:smc} bounds the error of the estimates. The
-data are now fixed, so nothing is assumed about the design or the truth: $\P$ and $\E$ refer to the random numbers of
-the final run, the notation is that of Section~\ref{sec:set-smc}, and $p$ is the number of retained predictors. One
-number governs every bound: $M_n$ of~\eqref{eq:Mn}, the largest factor by which the start law under-weights a model.
+Theorems~\ref{thm:dist}--\ref{thm:mis} concern a posterior that cannot be enumerated when $p$ is large. The sampler
+of Section~\ref{sec:set-smc} estimates it, and Theorem~\ref{thm:smc} bounds the error of the estimates. The data
+are now fixed, so that nothing is assumed about the design or the truth: $\P$ and $\E$ refer to the random numbers
+of the final run, the notation is that of Section~\ref{sec:set-smc}, and $p$ is the number of retained predictors.
+One number governs every bound: $M_n$ of~\eqref{eq:Mn}, the largest factor by which the start law under-weights a
+model.
 
 \begin{theorem}[Monte Carlo error and consistency as $N\to\infty$]\label{thm:smc}
 Assume valid data (condition D), the idealisations I1--I5 and the algorithm properties S1--S5 of
@@ -535,53 +533,54 @@ $(T+1)M_n\ell$ is enough. $M_n$ can be very large and the run does not supply it
 enumerates $\Om$, the list outputs and the separate implementation for very large $p$ are outside the claim.
 \end{theorem}
 
-\inwords At fixed data and calibration, the evidence estimate is unbiased, and with probability at least
-$1-\alpha$ the relative error of the evidence and the errors of all inclusion estimates are at most
-$\varepsilon_\ast$ at once, and $\varepsilon_\ast\le2\sqrt{(T+1)M_n\ell/N}$ as soon as that quantity is at most one. The best scored model is the
-$\HPM$ as soon as the $\HPM$ is scored once, and the chance that it never is decays geometrically in the number of
-draws from the start law. As $N\to\infty$ all primary estimates converge to their exact posterior values at rate
-$N^{-1/2}$, and each island's estimates have a normal limit.
-
-The proof is given in Appendix~\ref{app:thm4}.
+Theorem~\ref{thm:smc} states that, at fixed data and calibration, the evidence estimate is unbiased, and that,
+with probability at least $1-\alpha$, the relative error of the evidence and the errors of all inclusion estimates
+are at most $\varepsilon_\ast$ simultaneously; moreover, $\varepsilon_\ast\le2\sqrt{(T+1)M_n\ell/N}$ as soon as
+that quantity is at most one. The best scored model is the $\HPM$ as soon as the $\HPM$ is scored once, and the
+probability that it is never scored decays geometrically in the number of draws from the start law. As
+$N\to\infty$, the evidence estimate and the inclusion estimates converge to their exact posterior values at rate
+$N^{-1/2}$, and those of each island have a normal limit; almost surely, for all large $N$, the best scored model is the $\HPM$ and,
+when no inclusion probability equals $1/2$, the reported median model is the $\MPM$. The proof is given in Appendix~\ref{app:thm4}.
 
 \subsection{From the posterior to the reported output}\label{sec:res-t5}
 
-Theorem~\ref{thm:select} says that the posterior concentrates on $\Sz$; Theorem~\ref{thm:smc} says that the run
-recovers the posterior when $N$ is large against $M_n$, a number the run does not supply.
-Theorem~\ref{thm:bridge} joins the two for a run with any number of particles. Its first part (T, for \emph{transfer}) holds for any
-fixed data set: if the posterior puts mass $1-\delta_z$ on a model $z$, it bounds how far the outputs of the run can
-be from $z$. Its second part (C, for \emph{certificate}) concerns checks computed from the outputs: it bounds the
-probability that a check passes while the output is wrong.
+Theorem~\ref{thm:select} states that the posterior concentrates on $\Sz$, and Theorem~\ref{thm:smc} states that the
+run recovers the posterior when $N$ is large relative to $M_n$, a number that the run does not supply.
+Theorem~\ref{thm:bridge} combines the two for a run with any number of particles. Its first part (T, for
+\emph{transfer}) holds for any fixed data set: if the posterior puts mass $1-\delta_z$ on a model $z$, it bounds
+how far the outputs of the run can be from $z$ (the notation is fixed below). Its second part (C, for \emph{certificate}) concerns checks
+computed from the outputs: it bounds the probability that a check passes while the output is wrong.
 
 \paragraph{The run and the two methods.} The sampler is that of Section~\ref{sec:set-smc}, and $p$ is again the
-number of retained predictors. Every statement is about the uninterrupted ideal run (condition I5). The
-\emph{released method} is the uninterrupted final run of the released implementation. The \emph{augmented method} is
-the released run followed by check (H) with its closure (condition AM, Section~\ref{sec:asm-bridge}). $\Sc$ is the
-scored set of the method in question at the end of its run, and $\HPMhat$ the $\succ$-largest element of $\Sc$.
-Parts T, C1, C2(i) and C2(i$'$), the paragraph on guarded delivery, Corollary~\ref{cor:visit} and
-Remark~\ref{rem:search} hold for the released method, and for the augmented one. Part C2(ii) is about the augmented
-method.
+number of retained predictors. Every statement concerns the uninterrupted ideal run (condition I5). The
+\emph{released method} is the uninterrupted final run of the released implementation. The \emph{augmented method}
+is the released run followed by check (H) with its closure (condition AM, Section~\ref{sec:asm-bridge}). We let
+$\Sc$ denote the scored set of the method in question at the end of its run, and $\HPMhat$ the $\succ$-largest
+element of $\Sc$. Parts T, C1, C2(i) and C2(i$'$) of Theorem~\ref{thm:bridge} and its paragraph on guarded delivery, all
+stated below, Corollary~\ref{cor:visit} and Remark~\ref{rem:search} hold for the released method and for the
+augmented method. Part C2(ii) concerns the augmented method.
 
-\paragraph{Probabilities.} Two probability operators appear beside the posterior. $\Ez$ and $\Pz$ are expectation and probability over the final
-streams, given the data and the frozen calibration; this is the law written $\E$, $\P$ in Theorem~\ref{thm:smc}, and
-the subscript recalls that the data, now random, are held fixed. In this subsection $\Ps$ is the joint law of data,
-calibration and streams (elsewhere it is the law of the data). The \emph{launch event} $\Ln$ is the event that the
-data are valid, the method takes the sampler branch and the calibration is delivered. A run event $E$ is defined on
-$\Ln$, and $\Ps(E)$ means $\Ps(\Ln\cap E)$. Off $\Ln$ either no report exists, or the method enumerates $\Om$ and
-reports exact quantities, for which the conclusions follow from Theorem~\ref{thm:select}(b) directly. Every
-probability statement of this subsection bounds an error event intersected with $\Ln$. So each $\Ps(\cdot)$ below
-that involves an output of the run (the scored set, the store, a reported model, a primary or list estimate, a
-check, a search) carries the factor $\Ln$ without showing it; for an event of
-the data alone, such as the first display of C2(i), the intersection only makes the event smaller. No statement
-says that a launched run succeeds with probability tending to one: no condition controls $\Ps(\Ln)$.
+\paragraph{Probabilities.} Two probability operators appear in addition to the posterior. We let $\Ez$ and $\Pz$
+denote expectation and probability over the final streams, given the data and the frozen calibration; this is the
+law denoted by $\E$, $\P$ in Theorem~\ref{thm:smc}, and the subscript recalls that the data, which are now random,
+are held fixed. In this subsection, $\Ps$ is the joint law of data, calibration and streams (elsewhere it is the law
+of the data). The \emph{launch event} $\Ln$ is the event that the data are valid, the method takes the sampler
+branch and the calibration is delivered. A run event $E$ is defined on $\Ln$, and $\Ps(E)$ means $\Ps(\Ln\cap E)$.
+Thus every probability statement of this subsection bounds an error event intersected with $\Ln$: each
+$\Ps(\cdot)$ below that involves an output of the run (the scored set, the store, a reported model, a primary or
+list estimate, a check, a search) carries the factor $\Ln$ without showing it, and for an event of the data alone,
+such as the first display of C2(i), the intersection only makes the event smaller. Off $\Ln$, either no report
+exists, or the method enumerates $\Om$ and reports exact quantities, for which the conclusions follow directly from
+Theorem~\ref{thm:select}(b). No statement says that a launched run succeeds with probability tending to one, since no condition
+controls $\Ps(\Ln)$.
 
-\paragraph{Notation.} For a model $z\in\Om$,
+\paragraph{Notation.} For a model $z\in\Om$, let
 \[
   \delta_z=1-\pi(z),\qquad \rho_z=\frac{\delta_z}{\pi(z)},\qquad o_0(z)=\frac{1-\pi_0(z)}{\pi_0(z)} :
 \]
 the posterior mass outside $z$, the posterior odds against $z$, and the odds against $z$ under the start law. For
 particle $i$ of island $r$, let $S^i_{k,j}\in\Om$ be the state that enters the Gibbs-$j$ step of its $k$th measured
-round, and
+round, and let
 \[
   e_i=\frac14\sum_{k=1}^{4}\max_j\big\lvert o_j(S^i_{k,j},1)-\ind{j\in z}\big\rvert,\qquad
   \bar e_r=\frac1N\sum_{i=1}^Ne_i .
@@ -592,18 +591,20 @@ The errors of the primary inclusion estimates, measured against the indicators o
   D:=\max_j\big\lvert\PIPhat_j-\ind{j\in z}\big\rvert\le\frac1R\sum_{r=1}^RD_r .
 \]
 The \emph{non-visit share} $\nu_r$ is the share of the final particles of island $r$ that never occupy $z$ from the
-end of the last bridge round through burn-in (checked after every elementary step), and $\nu=R^{-1}\sum_r\nu_r$. In
-large-sample statements everything depends on $n$; the subscript $n$ is written on the target $z_n$, the move count
-$B_n$, the tolerance $t_n$ and the events $\Ln$, $C_n$, and omitted on the run quantities $D$, $D_r$, $\nu$, $W_r$ and
-the variable $U$ of T(3).
+end of the last bridge round, i.e.\ the round of stage $T$, at temperature one, through burn-in (checked after
+every elementary step, i.e.\ after each of the $p+B+2$ steps of a round in Section~\ref{sec:set-smc}), and
+$\nu=R^{-1}\sum_r\nu_r$. In large-sample statements everything depends on $n$; we write the subscript $n$ on the
+target $z_n$, the move count $B_n$, the tolerance $t_n$ and the events $\Ln$, $C_n$, and we omit it on the run
+quantities $D$, $D_r$, $\nu$, $W_r$ and the variable $U$ of T(3). The tolerance $t_n$, the completion event $C_n$
+and the variable $U$ are defined in the statement of Theorem~\ref{thm:bridge}.
 
-\paragraph{The input from Theorem 2.} ``The hypotheses of Theorem~\ref{thm:select}(b)'' are: A1--A6 with
+\paragraph{The input from Theorem~\ref{thm:select}.} ``The hypotheses of Theorem~\ref{thm:select}(b)'' are: A1--A6 with
 $1\le\sz\le s$, A7$'$(a), and A7$'$(b) with a fixed $C_\beta>\Csel(s,A)$. In part T, in C1 and in
 Corollary~\ref{cor:visit} they are used only through two consequences of that theorem: $\delta_{\Sz}=\OP(r_n)$ and
 $\Ps(\Pin{\Sz}\le\tfrac12)\le2C_Er_n$ (the second by Markov's inequality from its expectation bound). Part C2 also
 uses the assumptions directly. Every bound ``$\le2C_Er_n$'' below is for $n\ge\max\{n_{C_q+1},n_\beta,n_E\}$, the
 indices of Theorem~\ref{thm:select}(b). In A1--A7$'$ the letter $p$ is the raw dimension; under A3 and A4 no column
-is constant in the sample with probability tending to one, and then it equals the retained dimension used by the
+is constant in the sample with probability tending to one, and $p$ then equals the retained dimension used by the
 sampler.
 
 \Needspace{6\baselineskip}
@@ -743,24 +744,22 @@ conditionally on completion. No probability that the guarded call delivers a cor
 $\Ps(C_n)$, which no condition controls.
 \end{theorem}
 
-\inwords Part~T concerns a model $z$ on which the posterior puts nearly all its mass, and gives separate
-bounds. By T(1), the reported inclusion probabilities are far from the indicators of $z$ while the evidence estimate
-is not far too small only with small probability. By T(3), the inclusion error is at most the share of particles
-that never visited $z$, plus a remainder with a small mean. By T(4) and T(5), the best model and the list outputs
-need only one scoring of $z$. Part~C1 says that, up to a probability of order $\sqrt{\log n/n}$, the checks (AG-M),
-(AG-P) and (EV) do not pass when the output is wrong and the true model has been scored. Part~C2 says that, under a
-beta-min condition, a model of at most $16$ predictors that does not contain the true model is add-stationary with
-vanishing probability, so that in the augmented method, under the further conditions of C2(ii), a pass of check (H)
-together with a wrong best model has vanishing probability, with no assumption on how the sampler searches. Every
-bound is a joint probability, with the events of the run intersected with the launch event; none is conditional on
-a pass or on completion.
+Part~T of Theorem~\ref{thm:bridge} concerns a model $z$ on which the posterior puts nearly all its mass, and it
+gives separate bounds. By T(1), the joint event that the reported inclusion probabilities are far from the indicators
+of $z$ and the evidence estimate is at least a fixed fraction of the evidence has small probability. By T(3), the inclusion
+error is at most the share of particles that never visited $z$, plus a remainder with a small mean. By T(4) and
+T(5), the best model and the list outputs need only one scoring of $z$. Part~C1 states that, up to a probability of
+order $\sqrt{\log n/n}$, the checks (AG-M), (AG-P) and (EV) do not pass when the output is wrong and the true model
+has been scored. Part~C2 states that, under a beta-min condition, the probability that some model of at most $16$
+predictors that does not contain the true model is add-stationary tends to zero. Consequently, in the augmented
+method and under the further conditions of C2(ii), a pass of check (H) together with a wrong best model has
+vanishing probability, with no assumption on how the sampler searches. Every bound is a joint probability, with the events of the run
+intersected with the launch event; none is conditional on a pass or on completion. The proof is given in
+Appendix~\ref{app:thm5}.
 
-The proof is given in Appendix~\ref{app:thm5}.
-
-\medskip
 Two statements complete Theorem~\ref{thm:bridge}; they keep its standing conditions and notation. The first turns
-the visit form T(3) into a statement about the reported models, the second replaces the event $\{\Sz\in\Sc\}$ of C1
-by a property of the searches.
+the visit form T(3) into a statement about the reported models, and the second replaces the event $\{\Sz\in\Sc\}$
+of C1 by a property of the searches.
 
 \begin{corollary}[Visits]\label{cor:visit}
 Assume the standing conditions of Theorem~\ref{thm:bridge} and condition P3. Let $\Pin{z_n}\to1$ in probability and
@@ -780,12 +779,11 @@ completion event of the guarded call (condition S6):
 In both implications $C_n$ may be replaced by the whole uninterrupted experiment.
 \end{corollary}
 
-\inwords If the probability that a run completes while fewer than a fixed majority of its final particles have
-visited the model tends to zero, so does the probability that it completes with a wrong median or best model; if the
-non-visit share tends to zero, the inclusion estimates are consistent too, jointly with completion. (V$\tfrac12$)
-and (V0) are hypotheses of the corollary; they are not assumed to hold.
-
-The proof is given in Appendix~\ref{app:thm5}.
+Corollary~\ref{cor:visit} has two parts. First, if the probability that a run completes while fewer than a
+fixed majority of its final particles have visited the model tends to zero, then so does the probability that it
+completes with a wrong median or best model. Second, if the non-visit share tends to zero, the inclusion estimates
+are also consistent, jointly with completion. (V$\tfrac12$) and (V0) are hypotheses of the corollary; they are not assumed to hold. The
+proof is given in Appendix~\ref{app:thm5}.
 
 \begin{remark}[Recovery of the best model by search; scoring only]\label{rem:search}
 \emph{Search property (SP).} $\Ps(\Sz\notin\Sc)\to0$.

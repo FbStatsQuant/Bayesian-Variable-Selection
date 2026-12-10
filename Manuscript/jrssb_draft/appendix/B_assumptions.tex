@@ -9,6 +9,8 @@ the main results and Table~\ref{tab:uses} are the reference for which result use
 that an assumption cannot simply be removed (Propositions~\ref{prop:B-A5}, \ref{prop:B-A8b} and~\ref{prop:B-R2}),
 and two that some lower bound on a signal constant is needed (Propositions~\ref{prop:B-Cbeta}
 and~\ref{prop:B-cert}). None of them claims that an assumption is necessary in its exact form.
+Proposition~\ref{A1:prop:S} concerns the constants of Theorem~\ref{thm:dist} instead: a slack of order $M$ in its size
+clause cannot be avoided.
 
 \paragraph{Notation used in the proofs of this appendix.} We use the closed form of the posterior of the model
 (Lemma~\ref{A2:closedform} of Appendix~A). For a data set with a defined posterior, with standardised design $X$ (centred columns of squared norm
@@ -112,7 +114,7 @@ $\alpha^*=0$, $\bstar=0$, $\sigs=1$, so that $y=\varepsilon\sim\Normal(0,1)$ is 
 \emph{(i).} The rows are i.i.d.\ and $y=0+x^\top0+\varepsilon$ with normal noise independent of $x$ (A1); $\sz=0\le s$
 (A2); $2\le n\le n^A$ (A3). Every predictor has variance $1$ and $\zeta_j=z$ for all $j$, so
 $w^\top\zeta=(\sum_jw_j)z$ and $E\exp(t\,w^\top\zeta)=\exp\{t^2\Var(w^\top\zeta)/2\}$ for every $w$ and $t$: A4 holds with
-$L=1$, hence with every $L\ge1$, at every $n$. $\Var(x^\top\bstar)=0$ (A6). For A5 take $c=2$: for $n\ge3$ the set
+$L=1$, hence with every $L\ge1$, at every $n$. Also $\Var(x^\top\bstar)=0$ (A6). For A5 we take $c=2$: for $n\ge3$ the set
 $T=\{1,2\}$ has $\abs T\le2\log n$ and $\Corr(x_T)$ is the $2\times2$ matrix of ones, with eigenvalues $2$ and $0$, so
 $n\lmin\{\Corr(x_T)\}=0<c_\psi$ at every $n\ge3$.
 
@@ -131,7 +133,7 @@ mechanism. By~\eqref{eq:B-closed}, with $\ell_k$ the common value of $\ell(S)$ a
   \rho_k:=\binom pk\frac{\ell_k}{\ell_0}=q_k\,D_k^{-1/2}\Big(\frac{2b_0+n-1}{2b_0+Q_k}\Big)^{\nu},\qquad
   q_k:=\binom pk\frac{w(k)}{w(0)}=\prod_{i=0}^{k-1}\frac{p-i}{2p-1-i}.
 \]
-Each factor of $q_k$ is at most $p/(2p-1)\le\tfrac23$, and at least $\tfrac13$ because $p=n\ge2k$; so
+Each factor of $q_k$ is at most $p/(2p-1)\le\tfrac23$, and at least $\tfrac13$ because $p=n\ge2k$; hence
 $3^{-k}\le q_k\le(2/3)^k$. Since $D_k<n+1$ and $Q_k\le n-1$, $\rho_k\ge3^{-k}(n+1)^{-1/2}$. Since $D_k\ge n$, $r^2<1$
 almost surely (proved in (iii)), and $(a+x)/(a+y)\le x/y$ for $a\ge0$, $x\ge y>0$,
 $\rho_k\le(2/3)^kn^{-1/2}(1-r^2)^{-\nu}$. Now $\Pin{\abs S=k}=\rho_k/(1+\sum_{j=1}^K\rho_j)$ and
@@ -146,9 +148,9 @@ $(1-r^2)^{-\nu}\le\exp\{2\nu/(\delta(n-1))\}\le e^{2/\delta}$, because $\nu\le n
 on $\{2U_n\le\sqrt n\}$ the bounds of (ii) give $3^{-k}/(2\sqrt{n+1})\le\Pin{\abs S=k}\le\Pin{\abs S\ge1}\le2U_n/\sqrt n$,
 and this event has probability tending to one.
 
-\emph{(iv).} Fix $m$, $\gamma>\tfrac12$ and $\delta\in(0,1)$, and put $k=m+1$. For $n\ge\max\{3,2k,2/\delta+1\}$, with
+\emph{(iv).} Fix $m$, $\gamma>\tfrac12$ and $\delta\in(0,1)$, and let $k=m+1$. For $n\ge\max\{3,2k,2/\delta+1\}$, with
 probability at least $1-\delta$,
-$\Pin{\abs S>m}\ge\Pin{\abs S=k}\ge3^{-k}(n+1)^{-1/2}/(1+2e^{2/\delta})$, which exceeds $n^{-\gamma}$ for large $n$. So
+$\Pin{\abs S>m}\ge\Pin{\abs S=k}\ge3^{-k}(n+1)^{-1/2}/(1+2e^{2/\delta})$, which exceeds $n^{-\gamma}$ for large $n$. Hence
 $\liminf_n\Ps[\Pin{\abs S>m}>n^{-\gamma}]\ge1-\delta$ for every $\delta$. Here $\sz=0$, so the event of
 Theorem~\ref{thm:dist} contains $\{\abs S>\lfloor C_1M\rfloor\}$; take $\gamma=c_HM$. If $c_HM>\tfrac12$, the outer
 probability in Theorem~\ref{thm:dist} tends to one while its bound $n^{-c_HM}$ tends to zero; every
@@ -158,7 +160,7 @@ Theorem~\ref{thm:dist} with centre $s_0'$ contains $\{\abs S>s+\lfloor C_1M\rflo
 $m=s+\lfloor C_1M\rfloor$ gives the same failure.
 \end{proof}
 
-\noindent What the proposition does and does not say. The obstruction is one sequence in which the number of copies
+\noindent\emph{What the proposition does and does not say.} The obstruction is one sequence in which the number of copies
 grows with $n$; one duplicated pair does not break the size clause (with $p=2$ and $x=(z,z)$ the size event is
 empty once $C_1M\ge2$). The posterior still concentrates on the true, empty model: the non-empty models together
 have posterior probability at most $2U_n/\sqrt n$. It is not claimed that A5 is necessary in its exact form, a floor
@@ -201,14 +203,15 @@ $n_\beta$: no threshold can depend on the constants alone, since a sequence of l
 $n<N$ with $N$ arbitrary.
 
 % ======================================================================================================
-% Moved from Section A.2 (old A1_thm1.tex: A1:sec:slack, A1:lem:super, A1:prop:S) by port_t1.py.
+% Formerly in Section A.2 (A1_thm1.tex): A1:sec:slack, A1:lem:super, A1:prop:S.
 \subsubsection{The constants, and a slack of order $M$ that cannot be avoided}\label{A1:sec:slack}
 
-This section proves commentary on Theorem~\ref{thm:dist}; the proof in Section~\ref{app:thm1} does not depend on it.
+This subsection comments on the constants and on the size clause of Theorem~\ref{thm:dist}; the proof in
+Section~\ref{app:thm1} does not depend on it.
 
 \paragraph{The values of the constants.} By~\eqref{A1:eq:consts}, $C_1=33/C_\star^2$ and $c_H=1/(4C_\star^2)$, so
-$C_1=132\,c_H$, and $C_1\le33$ because $C_\star\ge1$. By Section~\ref{A1:sec:const} it depends on $(s,A,c_\psi,\bar\kappa)$ only
-(in Corollary~\ref{cor:many}(i), with $s_\Cc$ for $s$). $M_{0\star}\ge16$ gives $M_0\ge16C_\star^2$, so
+$C_1=132\,c_H$, and $C_1\le33$ because $C_\star\ge1$. By Section~\ref{A1:sec:const} the constant $C_1$ depends on $(s,A,c_\psi,\bar\kappa)$ only
+(in Corollary~\ref{cor:many}(i), with $s_\Cc$ for $s$). The bound $M_{0\star}\ge16$ of that section gives $M_0\ge16C_\star^2$, so
 $C_1M\ge C_1M_0\ge33\cdot16=528$ and $c_HM\ge c_HM_0\ge4$ at every admissible level. These are proof constants and are not
 sharp; what the size clause says is that the excess over the true size is bounded by a number that does not grow with $n$
 or $p$.
@@ -221,8 +224,8 @@ $\abs{S_\circ}=k_\circ$, and $j\ge1$ with $k_\circ+j\le K=\min(p,\lfloor n/2\rfl
 \]
 \end{lemma}
 \begin{proof}
-Notation of Lemma~\ref{lem:B-score}: $\Omega$ is the set of models, $w(k)$ the prior weight of a model of size $k$, $D_S$ the
-determinant factor, $Q_S$ the ridge residual, $\nu=a_0+n/2$. $S_\circ\in\Omega$,
+We use the notation of Lemma~\ref{lem:B-score}: $\Omega$ is the set of models, $w(k)$ the prior weight of a model of size $k$, $D_S$ the
+determinant factor, $Q_S$ the ridge residual, $\nu=a_0+n/2$. We have $S_\circ\in\Omega$,
 and for every $J\subseteq[p]\setminus S_\circ$ with $\abs J=j$, $T:=S_\circ\cup J\in\Omega$ (no column is dropped and
 $\abs T\le K$). By Lemma~\ref{lem:B-score}(a),
 \[
@@ -236,7 +239,7 @@ for $k\le p-1$ (proof of Lemma~\ref{A0t:weights}),
   \binom{p-k_\circ}j\frac{w(k_\circ+j)}{w(k_\circ)}=\prod_{i=0}^{j-1}\frac{p-k_\circ-i}{i+1}\cdot\frac{k_\circ+i+1}{2p-1-k_\circ-i}
   \ \ge\ \prod_{i=0}^{j-1}\frac{p-k_\circ-i}{2p-1-k_\circ-i}\ \ge\ 3^{-j}.
 \]
-The first inequality uses $(k_\circ+i+1)/(i+1)\ge1$. The second: $3(p-k_\circ-i)\ge2p-1-k_\circ-i$ iff $p\ge2k_\circ+2i-1$, which
+The first inequality uses $(k_\circ+i+1)/(i+1)\ge1$. For the second, $3(p-k_\circ-i)\ge2p-1-k_\circ-i$ if and only if $p\ge2k_\circ+2i-1$, which
 holds for $i\le j-1$ because $p\ge2k_\circ+2j-3$; and every numerator is at least $1$ because $k_\circ+j\le p$. Summing
 over $J$ gives the claim.
 \end{proof}
@@ -253,11 +256,11 @@ In particular, if $C_1<2c_H$, then for every $M>\max\{M_0,1/(2c_H-C_1)\}$ displa
 large $n$; and with ``$\abs S>s_0$'' in place of the size clause the display fails at every level with $c_HM>\tfrac12$.
 \end{proposition}
 \begin{proof}
-\emph{The sequence.} $p=n$; $x\sim\Normal_p(0,I_p)$; $\alpha^*=0$, $\sigs=1$, $\bstar=b\,e_1$ with
-$b:=\min\{1,\sqrt{\bar\kappa}\}$. Then: A1 holds; $s_0=1\le s$ (A2); $2\le p\le n^A$ for $n\ge2$ (A3); $w^\top\zeta\sim\Normal(0,\norm w^2)$,
+\emph{The sequence.} We take $p=n$; $x\sim\Normal_p(0,I_p)$; $\alpha^*=0$, $\sigs=1$, $\bstar=b\,e_1$ with
+$b:=\min\{1,\sqrt{\bar\kappa}\}$. Then A1 holds; $s_0=1\le s$ (A2); $2\le p\le n^A$ for $n\ge2$ (A3); $w^\top\zeta\sim\Normal(0,\norm w^2)$,
 so the inequality of A4 holds with equality for $L=1$, hence for the given $L\ge1$, for every $w$ and every $n$;
 $\Corr(x_T)=I$, so $n\lmin=n\ge c_\psi$ for $n\ge c_\psi$ (A5); $\Var(x^\top\bstar)=b^2\le\bar\kappa$ (A6). Also A7$'$(a)
-holds with $\varphi=1$, and $b_{\min}=b$ is a fixed positive number. So Corollary~\ref{cor:fixed} applies (through the
+holds with $\varphi=1$, and $b_{\min}=b$ is a fixed positive number. Hence Corollary~\ref{cor:fixed} applies (through the
 expectation bound of Theorem~\ref{thm:select}(b)): there are $C_E$ and $n_E'$ with
 \[
   \Es\{1-\Pi(S_0\mid D_n)\}\le C_E\,r_n\qquad\text{for all }n\ge n_E',
@@ -266,13 +269,13 @@ the loss being $1$ on data sets with no defined posterior. By Markov's inequalit
 $\mathcal A_n:=\{\text{the posterior is defined and }\Pi(S_0\mid D_n)\ge\tfrac12\}$ has $\Ps(\mathcal A_n^c)\le2C_Er_n\to0$.
 Almost surely no column is constant in the sample (each is a sample of $n\ge2$ independent normal variables), so $\pret=p$.
 
-\emph{The bound.} Fix $M\ge M_0$ and put $j:=\lfloor C_1M\rfloor+1\ge1$. Since $\abs S$ is an integer,
-$\{\abs S>s_0+C_1M\}=\{\abs S\ge s_0+j\}$. For $n\ge2j+2$: $s_0+j=1+j\le\lfloor n/2\rfloor=K$ and $p=n\ge2+2j-3$. So
+\emph{The bound.} Fix $M\ge M_0$ and let $j:=\lfloor C_1M\rfloor+1\ge1$. Since $\abs S$ is an integer,
+$\{\abs S>s_0+C_1M\}=\{\abs S\ge s_0+j\}$. For $n\ge2j+2$ we have $s_0+j=1+j\le\lfloor n/2\rfloor=K$ and $p=n\ge2+2j-3$. Hence
 Lemma~\ref{A1:lem:super} (with $S_\circ=S_0$) gives, on $\mathcal A_n$ and almost surely,
 \[
   \Pi\big(\abs S>s_0+C_1M\mid D_n\big)\ \ge\ \tfrac12\,3^{-j}\,(n+1)^{-j/2}.
 \]
-If $j<2c_HM$, put $\eta:=c_HM-j/2>0$. Then
+If $j<2c_HM$, let $\eta:=c_HM-j/2>0$. Then
 $n^{c_HM}\cdot\tfrac12\,3^{-j}(n+1)^{-j/2}=\tfrac12\,3^{-j}\big(\tfrac n{n+1}\big)^{j/2}n^{\eta}\to\infty$, so for all large $n$
 the right side exceeds $n^{-c_HM}$. Hence for all large $n$
 \[
@@ -282,8 +285,8 @@ This is the displayed limit. The event of display~\eqref{eq:thm1} contains the s
 also tends to one, while its right side $n^{-c_HM}$ tends to zero: \eqref{eq:thm1} fails for all large $n$ at this level.
 
 \emph{The constant.} If~\eqref{eq:thm1} holds on this sequence at every fixed $M\ge M_0$ for all large $n$, then by the last
-paragraph $\lfloor C_1M\rfloor+1\ge2c_HM$ for every $M\ge M_0$. So $C_1M+1\ge2c_HM$, that is $C_1\ge2c_H-1/M$, for every
-$M\ge M_0$; letting $M\to\infty$, $C_1\ge2c_H$.
+paragraph $\lfloor C_1M\rfloor+1\ge2c_HM$ for every $M\ge M_0$. Hence $C_1M+1\ge2c_HM$, that is $C_1\ge2c_H-1/M$, for every
+$M\ge M_0$; letting $M\to\infty$ gives $C_1\ge2c_H$.
 
 \emph{The two consequences.} (i) If $C_1<2c_H$, then for every $M>\max\{M_0,1/(2c_H-C_1)\}$ we have
 $\lfloor C_1M\rfloor+1\le C_1M+1<2c_HM$, so on the sequence above~\eqref{eq:thm1} fails for every large enough level and all
@@ -303,10 +306,10 @@ makes this loss beat the price $\log(p\sqrt n)$ of a predictor in the prior and 
 (a), about $(2A+1)$ times the true size, is the size of the overfitted models that the proof must compare with the
 true model.
 
-\paragraph{Why (a) is needed, and why A5 is not enough.} Take two predictors with correlation $1-c/n$. They satisfy
+\paragraph{Why (a) is needed, and why A5 is not enough.} We take two predictors with correlation $1-c/n$. They satisfy
 A5. At the threshold scale, the Kullback--Leibler divergence over $n$ observations between ``the effect is on
-$x_1$'' and ``the effect is on $x_2$'' is $c\,\bbmin^2\to0$; the $n$-observation Hellinger affinity of the two laws
-tends to $e^{-b^2c/4}>0$ for an effect $b$. So no posterior can tell the two apart, and a beta-min condition with A5
+$x_1$'' and ``the effect is on $x_2$'' is $c\,\bbmin^2\to0$; and for an effect $b$ that stays fixed, rather than at the threshold scale, the $n$-observation Hellinger affinity of the two laws
+tends to $e^{-b^2c/4}>0$. Hence no posterior can tell the two apart, and a beta-min condition with A5
 alone cannot give selection. We do not claim that a fixed floor is necessary.
 
 \paragraph{Examples.} A7$'$(a) holds if $\lmin\{\Corr(x_T)\}\ge\varphi^2$ for every set $T$ of at most $(2A+2)s+2$
@@ -366,7 +369,8 @@ cited conditions leave their constants unspecified.
 
 \paragraph{The candidate A7$'$.} Corollaries~\ref{cor:many}(ii), \ref{cor:manyG} and~\ref{cor:coef}~(II-b) use A7$'$
 anchored at $\SzC$ and with the effects $b^{\Cc}_j$ of the target. It does not follow from A7$'$ for the full model:
-under A1 the target coefficients are $\bC=\bstar_\Cc+\eta$, so an effect can carry the contribution of left-out
+under A1 the target coefficients are $\bC=\bstar_\Cc+\eta$, where $\eta$ holds the coefficients of the projection of the
+left-out signal on the candidates, so an effect can carry the contribution of left-out
 predictors, and the effects are measured in units of $\sigC$.
 
 % ======================================================================================================
@@ -377,7 +381,7 @@ predictors, and the effects are measured in units of $\sigC$.
 target exists, is unique and is not degenerate: finite second moments make the mean squared error finite; a
 nonsingular $\Var(x_\Cc)$ makes the coefficients of the best linear predictor, and so $\SzC$, unique; and
 $\sigC^2>0$ keeps the target inside the working family. In the proof of Theorem~\ref{thm:mis} it gives the
-almost-sure limits of the sample moments, on one null set, from which parts~(i) and~(ii) follow with second moments
+almost-sure limits of the sample moments, outside a single null set, from which parts~(i) and~(ii) follow with second moments
 only. The response may be discrete, heteroscedastic or nonlinear in the candidates.
 
 \emph{One fixed law is needed.} With the $n$-dependent law $y=n^{-1}x_1+\varepsilon$ the target support is $\{1\}$
@@ -394,8 +398,8 @@ absolute moments of the score. A finite sandwich covariance also needs A8(b).
 \emph{When (b) holds.} Under A8(a) it holds when the residual is independent of the candidates, whatever its law
 (then $E(x_j^2\epsC^2)=Ex_j^2\,\sigC^2$); when the centred candidates are bounded; and when $E\norm{x_\Cc}^4<\infty$
 and $Ey^4<\infty$, by the Cauchy--Schwarz inequality --- so for Gaussian candidates with any response that has a
-fourth moment, and for a bounded or binary response with candidates that have fourth moments. A known limit:
-candidates and a residual with second moments only. A8(b) is a sufficient condition and its necessity is not
+fourth moment, and for a bounded or binary response with candidates that have fourth moments. A known limit is the
+case of candidates and a residual with second moments only. A8(b) is a sufficient condition and its necessity is not
 claimed; but it cannot simply be dropped, and no moment condition of order below~$2$ on the scores can replace it.
 
 \begin{proposition}[A8(b) cannot be dropped from Theorem~\ref{thm:mis}(iii)]\label{prop:B-A8b}
@@ -417,16 +421,16 @@ finite moment of order $q$, A8(a) holds and the conclusion of Theorem~\ref{thm:m
 
 \begin{proof}
 \emph{(1).} The $t_\gamma$ law is symmetric and continuous, with $P(\abs{x_1}>t)\sim c\,t^{-\gamma}$ for a constant
-$c>0$; $Ex_1^2=\gamma/(\gamma-2)<\infty$ and $Ex_1^4=\infty$. $Ey=E\xi\,E\abs{x_1}=0$, $Ey^2=Ex_1^2$,
-$\Cov(x_1,y)=E\xi\,E(x_1\abs{x_1})=0$ and $\Cov(x_2,y)=0$. So $\bC=0$, $\alpha_\Cc=0$, $\epsC=y$,
+$c>0$; $Ex_1^2=\gamma/(\gamma-2)<\infty$ and $Ex_1^4=\infty$. Also $Ey=E\xi\,E\abs{x_1}=0$, $Ey^2=Ex_1^2$,
+$\Cov(x_1,y)=E\xi\,E(x_1\abs{x_1})=0$ and $\Cov(x_2,y)=0$. Hence $\bC=0$, $\alpha_\Cc=0$, $\epsC=y$,
 $\sigC^2=Ex_1^2>0$, and $\Var(x_\Cc)=\mathrm{diag}(Ex_1^2,1)$ is nonsingular.
 
-\emph{(2).} $\abs{x_1\epsC}=x_1^2$, and $E\abs{x_1}^{2q}<\infty$ exactly for $2q<\gamma$; so $E(x_1^2\epsC^2)=Ex_1^4=\infty$.
-$\abs{x_2\epsC}=\abs{x_2}\,\abs{x_1}$ with independent factors, so it has every moment of order $q<\gamma$, and
+\emph{(2).} We have $\abs{x_1\epsC}=x_1^2$, and $E\abs{x_1}^{2q}<\infty$ exactly for $2q<\gamma$; hence $E(x_1^2\epsC^2)=Ex_1^4=\infty$.
+Next, $\abs{x_2\epsC}=\abs{x_2}\,\abs{x_1}$ with independent factors, so it has every moment of order $q<\gamma$, and
 $E(x_2^2\epsC^2)=Ex_1^2<\infty$.
 
 \emph{(3).} Since $n\ge3$, $\emptyset$ and $\{1\}$ are models, and both candidates are retained, so by
-\eqref{eq:B-closed} $w(1)/w(0)=\tfrac13$. $G_{\{1\}}=n-1$, so $D_{\{1\}}=f(n-1)=n$. With $X_1^\top\ty=(n-1)r$,
+\eqref{eq:B-closed} $w(1)/w(0)=\tfrac13$. Here $G_{\{1\}}=n-1$, so $D_{\{1\}}=f(n-1)=n$. With $X_1^\top\ty=(n-1)r$,
 $Q_{\{1\}}=(n-1)\{1-(1-1/n)r^2\}$ and $Q_\emptyset=n-1$. With $2b_0=0.02$,
 \[
   \frac{2b_0+Q_\emptyset}{2b_0+Q_{\{1\}}}=\frac1{1-q},\qquad q:=\frac{(n-1)^2r^2}{n(n-0.98)}\in[0,1).
@@ -435,7 +439,7 @@ Since $(1-q)^{-\nu}\ge e^{\nu q}$, $\nu\ge n/2$ and $(n-1)/\{2(n-0.98)\}\ge\tfra
 $\tfrac13n^{-1/2}\exp\{(n-1)r^2/3\}$. If $(n-1)r^2\ge3\log n$ this is at least $\sqrt n/3$, and
 $\Pin{\emptyset}\le\Pin{\emptyset}/\Pin{\{1\}}\le3/\sqrt n$.
 
-\emph{(4).} Almost surely both columns and the response are non-constant, so (3) applies. Put
+\emph{(4).} Almost surely both columns and the response are non-constant, so (3) applies. Let
 $W_i:=x_{i1}y_i=\xi_i\,x_{i1}\abs{x_{i1}}$ and $S_n:=\sum_{i\le n}W_i$. The $W_i$ are i.i.d.\ and symmetric, with
 $P(\abs{W_1}>t)\sim c\,t^{-a}$, $a:=\gamma/2\in(1,2)$, and $EW_1=0$. By \citet[Theorem~3.8.2]{Durrett2019}, with
 $\tilde a_n:=\inf\{t:P(\abs{W_1}>t)\le1/n\}\sim(cn)^{1/a}$ and centring $0$ by symmetry, $S_n/\tilde a_n\Rightarrow Y$
@@ -443,21 +447,21 @@ for a nondegenerate $Y$. By \citet[Sections~XVII.5--6]{Feller1971} the law of $W
 a stable law $U$ of exponent $a$, with no centring since $1<a<2$ and $EW_1=0$: $S_n/a_n\Rightarrow U$ for some
 $a_n>0$, and $U$ has a density. If $X_n\Rightarrow U$ and $c_nX_n\Rightarrow Y$ with $c_n>0$, $U$ without an atom at
 $0$ and $Y$ not the point mass at $0$, then $(c_n)$ is bounded and bounded away from $0$ (otherwise $Y=0$ or $U=0$
-along a subsequence), and by Slutsky's lemma $Y$ has the law of $c_0U$ for some $c_0\in(0,\infty)$; so $P(Y=0)=0$.
+along a subsequence), and by Slutsky's lemma $Y$ has the law of $c_0U$ for some $c_0\in(0,\infty)$; hence $P(Y=0)=0$.
 With $\Lambda:=c^{1/a}Y$, $n^{-1/a}S_n\Rightarrow\Lambda$ and $P(\Lambda=0)=0$. Now
 $\sum_i(x_{i1}-\bar x_1)(y_i-\bar y)=S_n-n\bar x_1\bar y$, and
 \[
   \frac{(n-1)r^2}{n^{4/\gamma-1}}=\frac n{n-1}\cdot\frac{\{n^{-1/a}(S_n-n\bar x_1\bar y)\}^2}{\hat s_1^2s_y^2}
   \ \Rightarrow\ \frac{\Lambda^2}{(Ex_1^2)^2},
 \]
-because $n\bar x_1\bar y$ is bounded in probability (Chebyshev), $\hat s_1^2s_y^2\to(Ex_1^2)^2$ almost surely, and
+because $n\bar x_1\bar y$ is bounded in probability (Chebyshev's inequality), $\hat s_1^2s_y^2\to(Ex_1^2)^2$ almost surely, and
 Slutsky's lemma applies. The limit is positive almost surely and $3\log n/n^{4/\gamma-1}\to0$, so by the portmanteau
 theorem $\limsup_n\Ps\{(n-1)r^2<3\log n\}\le P\{\Lambda^2/(Ex_1^2)^2\le\eta\}$ for every $\eta>0$, and the right side
 tends to $P(\Lambda=0)=0$ as $\eta\downarrow0$. With (3), $\Ps\{\Pin{\emptyset}\le3/\sqrt n\}\to1$. Parts~(i) and~(ii)
-of Theorem~\ref{thm:mis} hold by~(1). The last sentence: for $q<2$ and such $\gamma$, $q<\gamma/2$, and (2) applies.
+of Theorem~\ref{thm:mis} hold by~(1). For the last sentence of the statement, with $q<2$ and such $\gamma$ we have $q<\gamma/2$, and (2) applies.
 \end{proof}
 
-\noindent The mechanism: the model $\{1\}$, whose candidate has a heavy-tailed score, gains in fit a power
+\noindent The mechanism is this: the model $\{1\}$, whose candidate has a heavy-tailed score, gains in fit a power
 $n^{4/\gamma-1}$ of $n$, against an Occam penalty of $\tfrac12\log n$. The residual is heteroscedastic (its size is
 $\abs{x_1}$); with a residual independent of the candidates, A8(b) holds. Laws whose scores have infinite variance but
 lie in the domain of attraction of the normal law are not decided.
@@ -484,7 +488,7 @@ possibly zero:
   \tau^2\ge0\ \ (\tau^2=0:\ \varepsilon_O\equiv0),\quad\varepsilon_O\text{ independent of }x_\Cc;
 \]
 then $\bC=\bstar_\Cc+\eta$ and $\sigC^2=\sigs^2+\tau^2$.
-\emph{Examples.} Jointly Gaussian $(x_\Cc,x_O)$ with nonsingular $\Var(x_\Cc)$, as in the Gaussian random designs of
+\emph{Examples.} An example is jointly Gaussian $(x_\Cc,x_O)$ with nonsingular $\Var(x_\Cc)$, as in the Gaussian random designs of
 \citet[Section~3]{Wainwright2009} and in Section~\ref{sec:sim}: each left-out predictor minus its linear projection on
 the candidates is Gaussian and uncorrelated with them, hence independent. Joint Gaussianity is sufficient, not
 necessary. Both premises matter: with a duplicated candidate column (allowed by A1) the projection coefficients are
@@ -518,7 +522,7 @@ $\Var(x_\Cc)$:
     $\eta_j=\beta^*_k\rho/\{1+(\abs\Cc-1)\rho\}$, so $\SzC=\Cc$ unless a coefficient cancels, and A10 fails once
     $\abs\Cc>s_\Cc$ although A9$'$, A4, A5 and A6 hold.
 \end{itemize}
-In the first case, for a candidate $j$ to the left of the nearest left candidate $\ell$ of $k$, the covariances of
+In the first case, let $\ell$ and $r$ be the nearest candidates to the left and to the right of $k$. For a candidate $j$ to the left of $\ell$, the covariances of
 $x_j$ with $(x_k,x_\ell,x_r)$ are $\rho^{\ell-j}$ times those of $x_\ell$, so the residual of the regression of $x_k$
 on $(x_\ell,x_r)$ is orthogonal to $x_j$; likewise on the right. In the second, $\Var(x_\Cc)^{-1}$ is block diagonal and
 $\Cov(x_\Cc,x_k)$ vanishes outside the block of $k$. In the third, $\Cov(x_\Cc,x_k)=\rho\one$ and
@@ -558,9 +562,9 @@ noise condition~(6) of \citet{GaoVanDerVaartZhou2020}, there with a fixed design
 over $p$ candidates, a null candidate whose score variance is $\vk$ times the Gaussian value gains $p^{\vk(1+o(1))}$
 in likelihood, against the cost $p\sqrt n$ of a predictor in the prior and the determinant; the balance is
 $n^{A(\vk-1)-1/2}$. The bound $\vk<1+1/(2A)$ makes this exponent negative. That is why $\vk$ must be below $1.5$ when
-$\abs\Cc\le n$, below $1.25$ when $\abs\Cc\le n^2$, and closer to $1$ the more candidates there are. Without the bound
-the display says nothing: A4 and R1 already give it with some $\vk\le CL^2\KR^2$.
-\emph{When $\vk=1$.} $\vk=1$ if the residual is independent of the candidates, or if $E[\epsC^2\mid x_\Cc]=\sigC^2$.
+$\abs\Cc\le n$, below $1.25$ when $\abs\Cc\le n^2$, and closer to $1$ the more candidates there are. Without the upper bound $\vk<1+1/(2A)$
+the variance-ratio inequality displayed in R2 says nothing: A4 and R1 already give that inequality with some $\vk\le CL^2\KR^2$.
+\emph{When $\vk=1$.} We have $\vk=1$ if the residual is independent of the candidates, or if $E[\epsC^2\mid x_\Cc]=\sigC^2$.
 With a nonlinear conditional mean the squared lack of fit is part of $\epsC^2$, so nonlinearity and unequal variance
 spend the same budget.
 
@@ -588,12 +592,12 @@ independent, and put
 \end{proposition}
 
 \begin{proof}
-\emph{(a).} $Eu^2=qv+(1-q)(1-qv)/(1-q)=1$, and $\mathsf{sg}$ is a centred sign independent of $(B,x_1,Z)$, so
+\emph{(a).} We have $Eu^2=qv+(1-q)(1-qv)/(1-q)=1$, and $\mathsf{sg}$ is a centred sign independent of $(B,x_1,Z)$, so
 $E[u\mid x]=0$. The candidates are centred with unit variances ($E[BZ_j^2]/q=1$) and uncorrelated, so the
 correlation matrix is the identity, $\zeta=x$ and $E[x_ju]=0$; this gives the target and A5, A7$'$(a) and
 A7$'^{\,\vk}$(a) with $\varphi=1$ on every window, and $\Var(x^\top\bC)=1$ gives A6. Given $B$,
 $w^\top x\sim\Normal(0,w_1^2+(B/q)\norm{w_{-1}}^2)$, so $Ee^{t\,w^\top x}\le e^{t^2\norm w^2/(2q)}$ with
-$\Var(w^\top x)=\norm w^2$ (A4). $h(0)<1<\sqrt v$, so $Ee^{tu}=E\cosh\{t\,h(B)\}\le e^{vt^2/2}$ (R1). Finally
+$\Var(w^\top x)=\norm w^2$ (A4). Also $h(0)<1<\sqrt v$, so $Ee^{tu}=E\cosh\{t\,h(B)\}\le e^{vt^2/2}$ (R1). Finally
 $E[(w^\top x)^2u^2]=w_1^2Eu^2+\norm{w_{-1}}^2E[Bh(B)^2]/q=w_1^2+v\norm{w_{-1}}^2$. The fixed effect $b^\Cc_1=1$ exceeds
 $C_\beta\sqrt{\log(p\sqrt n)/n}$ from some $n$ on.
 
@@ -634,22 +638,22 @@ comparison inequality of the form ``an event of reference probability $\varepsil
 $C\varepsilon^{c}+Ce^{-cn}$'' transfers its conclusions. Each of the three families is a sufficient condition for this
 comparison; it is proved from a bounded density of the actual law of a low-dimensional statistic, a lower bound on
 the reference density, and Gaussian-type tails, and for FJ from a Fourier bound.
-\emph{Examples.} FG-0: an ordinal predictor with three levels entered as one number whose effect on the mean is not
-linear; the residual then has a mean nonlinear in that candidate and constant conditional variance. FG-H: the Gaussian
+\emph{Examples.} An example of FG-0 is an ordinal predictor with three levels entered as one number whose effect on the mean is not
+linear; the residual then has a mean nonlinear in that candidate and constant conditional variance. An example of FG-H is the Gaussian
 linear model A1 with an omitted binary (or few-level) predictor that is independent of jointly normal candidates and
 has a bounded standardised effect; the residual is a mixture of normal laws, independent of the candidates. Both are
 instances of the conditional Gaussian model of \citet[Section~2]{LeeHastie2015}, with the discrete variable observed
-(FG-0) or not (FG-H). FJ: linear regression with a Gaussian design and independent uniform noise, as in
+(FG-0) or not (FG-H). An example of FJ is linear regression with a Gaussian design and independent uniform noise, as in
 \citet{YiNeykov2024}; the standardised residual is uniform on $[-\sqrt3,\sqrt3]$.
-\emph{Not covered.} Unequal conditional variance; a discrete covariate that is not a candidate but shifts the
-candidates; for FJ, a residual with a bounded density but unbounded support, such as a standardised $t_3$.
+\emph{Not covered.} The families do not cover unequal conditional variance; a discrete covariate that is not a candidate but shifts the
+candidates; or, for FJ, a residual with a bounded density but unbounded support, such as a standardised $t_3$.
 \emph{Limits of the comparison.} The comparison fails in two situations, which are failures of the transfer device,
 not evidence that the posterior misbehaves there: jointly Gaussian candidates with a fixed independent residual on a
 lattice $a+h\mathbb Z$, where the sum of the residuals is a function of the sufficient statistic and lies on a lattice
-that has probability zero under the reference; and designs of independent uniform signs with $p\ge2n$ and a fixed independent residual
+that has probability zero under the reference; and designs of independent uniform signs with $p\ge2n$ and a fixed independent standardised residual $U$
 with $EU^4\ne3$, where the sufficient statistic determines the residuals up to permutation, and hence their empirical
 fourth moment. A local departure from the Gaussian residual, a conditional density $\phi(z)\{1+n^{-1/2}h(x,z)\}$ with
-$\abs h\le\tfrac12$ and the first three moments unchanged, satisfies the comparison on any admissible design.
+$\abs h\le\tfrac12$ and the normalisation, the mean and the variance unchanged (the moments of orders $0$, $1$ and $2$), satisfies the comparison on any admissible design.
 
 % ======================================================================================================
 \subsection{The sampler and the further conditions of Theorem~\ref{thm:bridge}}\label{app:B-smc}
@@ -697,7 +701,7 @@ the empty model, which is wrong, is add-stationary with probability tending to o
 \begin{proof}
 \emph{Hypotheses.} A1 holds; $\Sz=\{1,2\}$; $2\le p\le n$; Gaussian predictors satisfy A4 with $L=1$. The correlation
 matrix has eigenvalues $\varphi^2$, $2-\varphi^2$ and $1$, so every principal submatrix has smallest eigenvalue at
-least $\varphi^2$, which gives A5 and A7$'$(a) on every window. $\Var(x^\top\bstar)=2b_n^2\varphi^2\to0$ (A6), and
+least $\varphi^2$, which gives A5 and A7$'$(a) on every window. Also $\Var(x^\top\bstar)=2b_n^2\varphi^2\to0$ (A6), and
 $\varphi\,\bbmin=C_\beta\sqrt{\BtnK/n}$ (A7$'$(b) with $C_\beta>\Csel(s,A)$).
 
 \emph{The score at $\emptyset$.} By~\eqref{eq:B-closed}, $w(1)/w(0)=1/(2p-1)$, $D_{\{j\}}=n$, and, with $\hat r_j$
@@ -705,15 +709,15 @@ the sample correlation of $x_j$ and $y$, as in the proof of Proposition~\ref{pro
 \[
   \log\frac{\ell(\{j\})}{\ell(\emptyset)}=-\log(2p-1)-\tfrac12\log n-\nu\log\Big(1-\hat r_j^2\,\frac{(n-1)^2}{n(n-0.98)}\Big).
 \]
-\emph{Sample correlations.} $(x_j,y)$ is bivariate Gaussian with population correlation $\rho_1=-\rho_2=
+\emph{Sample correlations.} The pair $(x_j,y)$ is bivariate Gaussian with population correlation $\rho_1=-\rho_2=
 b_n\varphi^2/\sqrt{1+2b_n^2\varphi^2}$ and $\rho_j=0$ for $j\ge3$. All fourth moments are bounded uniformly in $n$ and
 both variances are at least $1$, so by Chebyshev's inequality $\sqrt n(\hat r_j-\rho_j)=O_P(1)$ for each of the $p$
 fixed predictors. Since $\sqrt n\,\rho_1=\varphi C_\beta\sqrt{\BtnK}\,(1+o(1))$ and $\BtnK\to\infty$,
 $n\hat r_j^2/\BtnK\to(\varphi C_\beta)^2$ in probability for $j=1,2$, and $n\hat r_j^2=O_P(1)$ for $j\ge3$.
 
-\emph{Conclusion.} $\hat r_j^2\to0$, so the last term is $\tfrac12n\hat r_j^2(1+o_P(1))$, and, with $p$ fixed,
+\emph{Conclusion.} We have $\hat r_j^2\to0$, so the last term is $\tfrac12n\hat r_j^2(1+o_P(1))$, and, with $p$ fixed,
 $\BtnK^{-1}\log\{\ell(\{j\})/\ell(\emptyset)\}\to\tfrac12(\varphi C_\beta)^2-1<0$ for $j=1,2$ and $\to-1$ for $j\ge3$,
-in probability. There are finitely many $j$.
+in probability. Since there are finitely many $j$, the claim follows.
 \end{proof}
 
 \noindent The example concerns add-stationarity: it does not show that the term $\sqrt{2u}$ in $\Ccert$ is needed,

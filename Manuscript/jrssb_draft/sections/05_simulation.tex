@@ -6,46 +6,52 @@
 
 \section{Simulation study}\label{sec:sim}
 
-We compare SMC-BVS with five other methods on a published simulation design with a known, sparse truth. A fit
-\emph{succeeds} when the selected model $\Shat$ equals the true model $\Sz$, and all methods are fitted to the same data sets.
+We compare SMC-BVS with five other methods on a published simulation design with a known, sparse truth. All methods
+are fitted to the same data sets, and we say that a fit \emph{succeeds} when the selected model $\Shat$ equals the
+true model $\Sz$. Section~\ref{sec:sim-design} describes the design, Section~\ref{sec:sim-methods} the methods and
+Section~\ref{sec:sim-results} the results.
 
 \subsection{Design}\label{sec:sim-design}
 
-The design follows \citet[Sec.~4.1 and Table~1]{GriffinLatuszynskiSteel2021}, who adapt it from
+The design is that of \citet[Sec.~4.1 and Table~1]{GriffinLatuszynskiSteel2021}, who adapt it from
 \citet[Sec.~3.4.1]{YangWainwrightJordan2016}. The rows of $\Xr$ are independent $\Normal_p(0,\Sigma)$ with
 $\Sigma_{jk}=0.6^{\abs{j-k}}$, the noise variance is $\sigs^2=1$, and
 \begin{equation}\label{eq:sim-beta}
   \bstar=\mathrm{SNR}\sqrt{\log p/n}\;(2,-3,2,2,-3,3,-2,3,-2,3,0,\dots,0)^\top ,
 \end{equation}
-so that $\Sz$ consists of the first ten coordinates. The signal-to-noise ratio $\mathrm{SNR}$ multiplies the ten nonzero
-coefficients while the noise variance is held fixed. The grid is $\mathrm{SNR}\in\{0.5,1,2,3\}$ and
-$(n,p)\in\{(500,500),(500,5000),(1000,500),(1000,5000)\}$, that is $16$ settings, with $100$ data sets for each setting,
-the same for every method.
+so that $\Sz$ consists of the first ten coordinates. The quantity $\mathrm{SNR}$ multiplies the ten nonzero
+coefficients while the noise variance is held fixed; it is a signal multiplier, and not the signal-to-noise ratio
+of Assumption~A6. The grid of the study is $\mathrm{SNR}\in\{0.5,1,2,3\}$ and
+$(n,p)\in\{(500,500),(500,5000),(1000,500),(1000,5000)\}$, which gives $16$ settings, with $100$ data sets for each
+setting; the data sets are the same for every method.
 
 \subsection{Methods compared}\label{sec:sim-methods}
 
-SMC-BVS (version 3.1.1) was run with its default settings; the other methods were run with package defaults except where stated.
+We ran SMC-BVS (version 3.1.1) with its default settings, and the other methods with the defaults of their packages
+except where stated.
 \begin{itemize}
   \item \emph{Lasso} \citep{Tibshirani1996}, with the R package glmnet \citep{FriedmanHastieTibshirani2010}; the penalty is chosen by
   tenfold cross-validation with the one-standard-error rule.
-  \item \emph{SCAD} \citep{FanLi2001}, with the R package ncvreg \citep{BrehenyHuang2011}, $a=3.7$, and the penalty that
+  \item \emph{SCAD} \citep{FanLi2001}, with the R package ncvreg \citep{BrehenyHuang2011}, the second parameter of the penalty fixed at $a=3.7$, and the penalty level that
   minimises the tenfold cross-validation error.
-  \item \emph{BAS} \citep{ClydeGhoshLittman2011}, the MC3 sampler \citep{RafteryMadiganHoeting1997} with the Zellner--Siow
+  \item \emph{BAS} \citep{ClydeGhoshLittman2011}, the Markov chain Monte Carlo model composition (MC3) sampler \citep{RafteryMadiganHoeting1997} with the Zellner--Siow
   prior \citep{ZellnerSiow1980}, a $\BB(1,1)$ prior on the model, and $180{,}000$ steps.
   \item \emph{SuSiE} \citep{WangSarkarCarbonettoStephens2020} with $L=20$ single effects.
   \item \emph{ASI}, the adaptive MCMC sampler of \citet{GriffinLatuszynskiSteel2021}, with their code and prior, run as in the code
   of \citet{LiangLivingstoneGriffin2022}: $25$ chains of $6{,}000$ iterations, the first $2{,}000$ discarded.
 \end{itemize}
-The lasso and SCAD are the standard penalised-likelihood comparators; BAS is a model-space sampler that targets the same kind of
-posterior as SMC-BVS; SuSiE is a recent Bayesian method for correlated predictors that also returns inclusion probabilities; and
-ASI is the sampler of the paper whose design we follow. SMC-BVS, BAS, SuSiE and ASI select the median probability model
-$\{j:\PIPhat_j>1/2\}$; the lasso and SCAD select the set of nonzero coefficients. The methods use different priors or
-penalties and so target different models: the study compares end-to-end variable selection, and it does not measure the Monte Carlo
-error of SMC-BVS for a posterior that all methods share. Each fit ran on one core.
+The lasso and SCAD are the standard penalised-likelihood comparators. BAS is a model-space sampler that targets the
+same kind of posterior as SMC-BVS. SuSiE is a recent Bayesian method for correlated predictors that also returns
+inclusion probabilities. ASI is the sampler of the paper whose design we follow. SMC-BVS, BAS, SuSiE and ASI
+select the median probability model $\{j:\PIPhat_j>1/2\}$, whereas the lasso and SCAD select the set of nonzero
+coefficients. The methods use different priors or penalties and therefore do not share a common target posterior. The
+study thus compares end-to-end variable selection, and it does not measure the Monte Carlo error of SMC-BVS for a
+posterior that all methods share. Each fit ran on one core, and the SMC-BVS fits ran under a limit of $24$ hours.
 
 \subsection{Results}\label{sec:sim-results}
 
-Table~\ref{tab:sim-exact} and Figure~\ref{fig:sim-exact} give the number of data sets, out of $100$, in which each method recovers $\Sz$.
+Table~\ref{tab:sim-exact} and Figure~\ref{fig:sim-exact} give the number of data sets, out of $100$, in which each
+method recovers $\Sz$.
 
 \begin{table}[tbp]\centering\small
 \caption{Number of data sets, out of $100$, with $\Shat=\Sz$ (SMC-BVS is the first method column). The largest count in each row
@@ -68,27 +74,30 @@ SMC is SMC-BVS.}\label{tab:sim-fpfn}
 \input{sections/05_tab_fpfn}
 \end{table}
 
-At $\mathrm{SNR}\ge2$, SMC-BVS recovers $\Sz$ in $92$ to $98$ of the $100$ data sets of every setting, $759$ of $800$ in all.
-ASI recovers $773$ of the same $800$ and is ahead in each of these eight settings, by one to four data sets;
-paired by data set, SMC-BVS alone succeeded in $1$ and ASI alone in $15$ (exact McNemar test, $P<0.001$). Ten of the $800$
-SMC-BVS fits, all with $p=5000$, reached the $24$-hour limit; they were rerun with the same data and seeds, and all ten reruns
-recovered $\Sz$. If those ten fits are counted as failures, SMC-BVS recovers $749$ of the $800$, and the paired counts against
-ASI are $1$ and $25$ ($P<10^{-6}$). BAS recovers $305$ and $352$ of $400$ at $\mathrm{SNR}=2$ and $3$. SuSiE equals ASI at $\mathrm{SNR}=3$ ($391$ of $400$) but recovers
-only $164$ of $400$ at $\mathrm{SNR}=2$. Nearly all misses of SMC-BVS add one variable: at $\mathrm{SNR}\ge2$ it makes $0.05$ false
-positives and fewer than $0.01$ false negatives per fit (Table~\ref{tab:sim-fpfn}). The lasso never recovers $\Sz$, and SCAD does so only
-at $\mathrm{SNR}=3$, in $193$ of $400$ data sets.
+At $\mathrm{SNR}\ge2$, SMC-BVS recovers $\Sz$ in $92$ to $98$ of the $100$ data sets of every setting, and in $759$
+of $800$ in all. ASI recovers $773$ of the same $800$ and is ahead in each of these eight settings, by one to four
+data sets. When the fits are paired by data set, SMC-BVS alone succeeded in $1$ and ASI alone in $15$ (exact
+McNemar test, $P<0.001$). Ten of the $800$ SMC-BVS fits, all with $p=5000$, reached the $24$-hour limit; they were rerun with the
+same data and seeds, and all ten reruns recovered $\Sz$. If those ten fits are counted as failures, SMC-BVS
+recovers $749$ of the $800$, and the paired counts against ASI are $1$ and $25$ ($P<10^{-6}$). BAS recovers $305$
+and $352$ of $400$ at $\mathrm{SNR}=2$ and $3$. SuSiE equals ASI at $\mathrm{SNR}=3$ ($391$ of $400$) but recovers
+only $164$ of $400$ at $\mathrm{SNR}=2$. Nearly all misses of SMC-BVS add one variable: at $\mathrm{SNR}\ge2$ it
+makes $0.05$ false positives and fewer than $0.01$ false negatives per fit (Table~\ref{tab:sim-fpfn}). The lasso
+never recovers $\Sz$, and SCAD does so only at $\mathrm{SNR}=3$, in $193$ of $400$ data sets.
 
-At $\mathrm{SNR}\le1$ no method recovers $\Sz$, apart from one BAS fit among the $800$ data sets. At $\mathrm{SNR}=1$, SMC-BVS makes
-$0.01$ false selections per fit and misses $7.65$ of the ten true predictors, against $7.08$ for ASI and $6.59$ for BAS, so it is more
-conservative than both when the signal is weak.
+At $\mathrm{SNR}\le1$ no method recovers $\Sz$, apart from one BAS fit among the $800$ data sets. At
+$\mathrm{SNR}=1$, SMC-BVS makes $0.01$ false positives per fit and misses $7.65$ of the ten true predictors,
+compared with $7.08$ for ASI and $6.59$ for BAS; it is therefore more conservative than both when the signal is
+weak.
 
-\paragraph{Why the lasso never succeeds.} At $\mathrm{SNR}\ge2$ the lasso selects too much. At $\mathrm{SNR}=3$ its selection contains $\Sz$
-in $396$ of $400$ fits but adds, on average, $52.3$ null predictors; at $\mathrm{SNR}=2$ it adds $35.8$. Cross-validation aims at
-prediction, and the penalty that is best for prediction lets many null predictors in \citep[Sec.~2.2]{MeinshausenBuhlmann2006} and
-is in general not consistent for selection \citep{LengLinWahba2006}; the one-standard-error rule raises the penalty, but too little here.
-At $\mathrm{SNR}\le1$ the lasso fails as every method does: it misses true predictors.
+The lasso never succeeds, for the following reason. At $\mathrm{SNR}\ge2$ it selects too many predictors. At
+$\mathrm{SNR}=3$ its selection contains $\Sz$ in $396$ of $400$ fits but adds, on average, $52.3$ null predictors;
+at $\mathrm{SNR}=2$ it adds $35.8$. Cross-validation aims at prediction, and the penalty that is best for
+prediction admits many null predictors \citep[Sec.~2.2]{MeinshausenBuhlmann2006} and is in general not consistent
+for selection \citep{LengLinWahba2006}; the one-standard-error rule raises the penalty, but too little here. At
+$\mathrm{SNR}\le1$ the lasso fails as every method does: it misses true predictors.
 
-Here SNR is the multiplier of the coefficients in~\eqref{eq:sim-beta}, not the signal-to-noise ratio of Assumption~A6. The
-coefficient grid is on the scale $\sqrt{\log p/n}$ of the beta-min threshold of Assumption~A7$'$(b) (Section~\ref{sec:asm-id}),
-and in this design exact recovery rises between the multipliers $1$ and $2$. The sufficient inequality of A7$'$(b) uses a much
+Finally, we relate the grid of coefficients in~\eqref{eq:sim-beta} to the theory. The grid is on the scale
+$\sqrt{\log p/n}$ of the beta-min threshold of Assumption~A7$'$(b) (Section~\ref{sec:asm-id}), and in this design
+exact recovery rises between the multipliers $1$ and $2$, whereas the sufficient inequality of A7$'$(b) uses a much
 larger constant.

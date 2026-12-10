@@ -1,36 +1,38 @@
-% A0a_setting.tex -- setting (the earlier density, selection and misspecification results were removed 2026-12-08/09,
-% see Sections A.2, A.3 and A.4).  Included by A0_preliminaries.tex.
+% A0a_setting.tex -- setting of the proofs.  Included by A0_preliminaries.tex.
 % Assumptions A1--A10 are those of Section~\ref{sec:asm}; in the earlier text they carried the labels a:th-*,
 % which are replaced here by their numbers: gl=A1, sparse=A2, dim=A3, subg=A4, nec=A5, bs=A6, id=A7', mom=A8,
-% mis=A9', sparse-c=A10.
+% mis=A9', sparse-c=A10.  The density, selection and misspecification results formerly stated here are in
+% Sections A.2, A.3 and A.4.
 
 \subsubsection{Setting}\label{sec:theory-setting}
 
-Theorem~\ref{thm:dist} and Corollary~\ref{cor:many}(i) are proved in Section~\ref{app:thm1}; the selection results,
-Theorem~\ref{thm:select} and Corollary~\ref{cor:fixed}, in Appendix~\ref{app:thm2}. This subsection fixes the setting
-and notation that these proofs use.
+Theorem~\ref{thm:dist} and Corollary~\ref{cor:many}(i) are proved in Section~\ref{app:thm1}, and the selection
+results, Theorem~\ref{thm:select} and Corollary~\ref{cor:fixed}, in Section~\ref{app:thm2}. This subsection fixes
+the setting and the notation that these proofs use.
 
-Throughout, $(x,\yr)$ is a generic observation in the original units: $x\in\R^p$ is a row of the design,
-written as a column vector, with coordinates $x_j$, and $\yr$ is the matching response. Here $p$ is the
-number of predictors before any column is removed, the $\praw$ of Section~\ref{sec:model-data}; under
-Assumptions~A3 and~A4, no column is constant in the sample with probability tending to
-one, and then $p$ is also the number of retained predictors. Both $p$ and the law of $(x,\yr)$ may depend on $n$. A
-constant is \emph{fixed} if it does not depend on $n$. When the linear model holds, the truth is
+Throughout, $(x,\yr)$ denotes a generic observation in the original units: $x\in\R^p$ is a row of the design,
+written as a column vector, with coordinates $x_j$, and $\yr$ is the matching response. Here $p$ is the number of
+predictors before any column is removed, i.e.\ the $\praw$ of Section~\ref{sec:model-data}; under Assumptions~A3
+and~A4, no column is constant in the sample with probability tending to one, and $p$ is then also the number of
+retained predictors. Both $p$ and the law of $(x,\yr)$ may depend on $n$. A constant is \emph{fixed} if it does not
+depend on $n$. When the linear model holds, the truth is
 \begin{equation}\label{eq:th-truth}
   \yr=\alpha^*+x^\top\bstar+\varepsilon,\qquad \varepsilon\sim\Normal(0,\sigs^2),\qquad
   \Sz=\supp\bstar,\quad \sz=\abs{\Sz}.
 \end{equation}
 We write $\Px$ for the law of $x$, $\zeta_j=(x_j-\E x_j)/\sd(x_j)$ for the standardised predictors, $\Ps$ for the law
 of the data, $\Es$ for its expectation, and $\phi(\cdot\,;\mu,\sigma^2)$ for the $\Normal(\mu,\sigma^2)$ density.
-The \emph{standardised effect} of predictor~$j$ and the smallest true one are
+The \emph{standardised effect} of predictor~$j$ and the smallest standardised effect of a true predictor are
 \begin{equation}\label{eq:th-beff}
   b_j:=\frac{\abs{\beta^*_j}\,\sd(x_j)}{\sigs},\qquad \bbmin:=\min_{j\in\Sz}b_j
   \quad(\min\emptyset:=+\infty).
 \end{equation}
 
 \paragraph{The posterior.} A posterior draw $(S,\vartheta_S,\tau^2)$ on the standardised scale of
-Section~\ref{sec:model-data} maps to coefficients $\beta$ and a variance $\sigma^2=s_y^2\tau^2$ in the original units. Let
-$\Pi(\cdot\mid D_n)$ be the resulting exact posterior of $(S,\beta,\sigma^2)$. Its model marginal
+Section~\ref{sec:model-data} maps to coefficients $\beta$ and a variance $\sigma^2=s_y^2\tau^2$ in the original
+units. Let $\Pi(\cdot\mid D_n)$ denote the resulting exact posterior of $(S,\beta,\sigma^2)$;
+Section~\ref{sec:B-notation} relates the symbols $(\vartheta_S,\tau^2)$ and $D_n$ to those of
+Section~\ref{sec:model}. Its model marginal
 $\Pi(S\mid D_n)$ is the posterior probability of $S$ in Section~\ref{sec:model-prior}, and, with any rule for ties in
 the highest posterior model,
 \begin{equation}\label{eq:th-summaries}
@@ -38,14 +40,14 @@ the highest posterior model,
 \end{equation}
 A draw defines a joint law of $(x,\yr)$: $x\sim\Px$, and, given $x$, the response is
 $\Normal\{\bar y^{\mathrm r}+(x-\bar x^{\mathrm r})^\top\beta,\sigma^2\}$, where $\bar y^{\mathrm r}$ and
-$\bar x^{\mathrm r}$ are the sample means used to centre the data. With respect to $\Px(dx)\,dy$, its density and the
-true one are
+$\bar x^{\mathrm r}$ are the sample means used to centre the data. With respect to $\Px(dx)\,dy$, the density of
+this law and the true density are
 \begin{equation}\label{eq:th-dens}
   f(x,y)=\phi\big(y;\bar y^{\mathrm r}+(x-\bar x^{\mathrm r})^\top\beta,\sigma^2\big),\qquad
   f^*(x,y)=\phi\big(y;\alpha^*+x^\top\bstar,\sigs^2\big).
 \end{equation}
-The method has no intercept parameter, so $f$ depends on the data through these plug-ins as well as through the draw.
-We measure distance by the Hellinger distance
+The method has no intercept parameter, so that $f$ depends on the data through these plug-in means as well as
+through the draw. We measure distance by the Hellinger distance
 \begin{equation}\label{eq:th-hell}
   d_H(f,g)=\Big(1-\int\!\!\int\sqrt{f(x,y)\,g(x,y)}\;\Px(dx)\,dy\Big)^{1/2},
 \end{equation}
@@ -54,17 +56,18 @@ which is the distance of \citet{SongLiang2015} divided by $\sqrt2$. The rates ar
   r_n:=\rn\qquad\text{and}\qquad \epsilon_n:=\sqrt{M\log n/n}\quad\text{for a level }M\ge1 .
 \end{equation}
 
-\paragraph{Sparse sets and thresholds.} A \emph{sparse set} is a set of at most $c\log n$ predictors. Two
-assumptions, A4 and~A5, are required on sparse sets in the following form: for every fixed
-$c>0$ there is $n_c$ such that, for $n\ge n_c$, they hold for all sets of at most $c\log n$ predictors, with constants
-that do not depend on $c$. The index $n_c$ is a property of the sequence of laws, not of the constants; if the two
-assumptions have different onsets, $n_c$ is the larger one. Each result uses this form at one window $c$ only
-($c=C_qM+1$ for Theorem~\ref{thm:dist}, $c=C_q+1$ for Theorem~\ref{thm:select}).
-The threshold for a conclusion that uses A4 and A5 must include $n_c$ at its chosen window, since a sequence of
-laws may violate either assumption up to an arbitrarily large index.
+\paragraph{Sparse sets and thresholds.} A \emph{sparse set} is a set of at most $c\log n$ predictors. Assumptions
+A4 and~A5 are required on sparse sets in the following form: for every fixed $c>0$ there is $n_c$ such that, for
+$n\ge n_c$, they hold for all sets of at most $c\log n$ predictors, with constants that do not depend on $c$. The
+index $n_c$ is a property of the sequence of laws, and not of the constants; if the two assumptions have different
+onsets, $n_c$ is the larger one. Each result uses this form at one window $c$ only ($c=C_qM+1$ for
+Theorem~\ref{thm:dist}, and $c=C_q+1$ for Theorem~\ref{thm:select}). The threshold for a conclusion that uses A4
+and A5 must include $n_c$ at its chosen window, since a sequence of laws may violate either assumption up to an
+arbitrarily large index.
 
-\paragraph{Exceptional data sets (the proof domain).} The proofs work on data sets with at least two non-constant
-columns and a non-constant response, that is, with a defined posterior (Section~\ref{sec:model-prior}). (The method
-also runs with a single retained column, Section~\ref{sec:model-data}; that case is outside the results below.) Every
-probability statement counts the other data sets as failures: a posterior probability of a bad set is read as $1$ on
-them, and a posterior probability of a good set as $0$.
+\paragraph{Exceptional data sets.} The proofs consider data sets with at least two non-constant columns and a
+non-constant response, i.e.\ with a defined posterior (Section~\ref{sec:model-prior}); we call the set of these data
+sets the \emph{proof domain}. The method also runs with a single retained column (Section~\ref{sec:model-data}),
+but that case is outside the results below. Every probability statement counts the other data sets as failures: on
+them, the posterior probability of a set that a statement bounds from above is read as $1$, and that of a set
+that a statement bounds from below is read as $0$.
