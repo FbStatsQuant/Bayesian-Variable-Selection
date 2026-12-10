@@ -1,4 +1,5 @@
 import SmcBvs.Thm4.Invariance
+import SmcBvs.Thm5.Statement
 
 /-!
 # Theorem 5, part T: one round at temperature one (Lemmas `A7:stay`, `A7:dom`, `A7:round`)
@@ -27,31 +28,12 @@ settings `ss` and temperature one; `π = piPost D`.
   order-averaged `round_avg_nonneg`, `round_avg_le_one`, `round_avg_at_le`; consequences
   `round_avg_piPost_le` (`≤ (B+5)δ_z`, T(1)) and `markMean_piPost_div_le` (`≤ (B+5)ρ_z`, T(3)).
 
-The notation `deltaZ`, `rhoZ`, `indZ`, `markRound` is a verbatim local copy of BRIEF.md §A (to be
-replaced by the definitions of `Thm5/Statement.lean`; the replacement is `rfl`).
+The notation `deltaZ`, `rhoZ`, `indZ`, `markRound` is that of `Thm5/Statement.lean`.
 -/
 
 noncomputable section
 open scoped BigOperators
 open Finset
-
-namespace SmcBvs.T5
-
-/-- `δ_z = 1 - π(z)`. -/
-def deltaZ {n p : ℕ} (D : Data n p) (z : Finset (Fin p)) : ℝ := 1 - piPost D z
-
-/-- `ρ_z = δ_z / π(z)`. -/
-def rhoZ {n p : ℕ} (D : Data n p) (z : Finset (Fin p)) : ℝ := deltaZ D z / piPost D z
-
-/-- `1{j ∈ z}`. -/
-def indZ {p : ℕ} (z : Finset (Fin p)) (j : Fin p) : ℝ := if j ∈ z then 1 else 0
-
-/-- The mark `m = max_j |o_j(y_j, 1) - 1{j ∈ z}|` of a round record (`y_j` the state entering Gibbs `j`). -/
-def markRound {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (z : Finset (Fin p))
-    (ρ : RoundRecord p (mStar p ss.B)) : ℝ :=
-  ⨆ j : Fin p, |oProb D ss 1 j (enterState ρ (gibbsPos j)) - indZ z j|
-
-end SmcBvs.T5
 
 namespace SmcBvs.T5.Round
 
