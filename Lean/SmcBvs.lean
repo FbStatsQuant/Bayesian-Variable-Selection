@@ -71,3 +71,5 @@ import SmcBvs.Thm4.GlueStreams
 import SmcBvs.Thm4.Structure
 import SmcBvs.Thm4.GlueKernel
 import SmcBvs.Thm4.GlueBackward
+import SmcBvs.Thm4.GlueRuns
+import SmcBvs.Thm4.MainFixed
