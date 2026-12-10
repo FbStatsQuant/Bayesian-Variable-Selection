@@ -2,7 +2,7 @@
 
 A6 line numbers refer to `A6_thm4.tex` at main `febc8bdbc` (844 lines; theory commits A, A-F1 and B); refreshed 2026-12-09.
 
-**Status: FINAL.** Lean Theorem 4 is frozen at tag `lean-thm4-original` = `d4274727463b6adef4462ed8da154585858f623c`: cold FINAL `check.sh` PASS (NOTS job 3169017), fresh-verifier PASS, merged to main. 9 main theorems (`thm_smc_*`), 0 `sorry`, axioms `[propext, Classical.choice, Quot.sound]`. The tree `Lean/SmcBvs/Thm4/` has 25 modules and 22,523 lines (§2); every module in it is compiled and frozen, and every name below is a declaration of that tree. The Wave-4 assembly (`GlueBackward`, `GlueKernel`, `GlueRuns`, `GlueStreams`, `MainFixed`, `MainRandom`; plan in `Lean/tasks/THM4/WAVE4_ASSEMBLY.md`) is done: `Proof.lean` proves all nine mains. The paper-side commits A, A-F1 and B (R1–R4) are in A6 (B is described in `Theory_work/Dept/p1b/thm4/LEAN_CORRESPONDENCE_B.md`; the old → new line maps are `HANDOFF_STEPMAP.md` for OLD 1003 → 863 and §1 here for the 844-line numbering).
+**Status: FINAL.** Lean Theorem 4 is frozen at tag `lean-thm4-original` = `d4274727463b6adef4462ed8da154585858f623c`: cold FINAL `check.sh` PASS (NOTS job 3169017), fresh-verifier PASS, merged to main. 9 main theorems (`thm_smc_*`), 0 `sorry`, axioms `[propext, Classical.choice, Quot.sound]`. The tag covers 25 modules (22,523 lines). One further module, `NonVacuity.lean` (308 lines, non-vacuity witnesses for the nine mains; see `Lean/CP1_thm4.md` §3), was merged to main later (gated tree `983cdcac8`, cold FINAL NOTS job 3170908, verifier 3171397 PASS); it is additive and `Statement.lean` and `Proof.lean` are byte-identical to the tag. So the tree `Lean/SmcBvs/Thm4/` on main has 26 modules and 22,831 lines (§2); every module in it is compiled, the 25 of the tag are frozen, and every name below is a declaration of the 25-module tag tree (`NonVacuity` adds only the witnesses `thm4_nv_*` and the helpers in `SmcBvs.Thm4.NV`). The Wave-4 assembly (`GlueBackward`, `GlueKernel`, `GlueRuns`, `GlueStreams`, `MainFixed`, `MainRandom`; plan in `Lean/tasks/THM4/WAVE4_ASSEMBLY.md`) is done: `Proof.lean` proves all nine mains. The paper-side commits A, A-F1 and B (R1–R4) are in A6 (B is described in `Theory_work/Dept/p1b/thm4/LEAN_CORRESPONDENCE_B.md`; the old → new line maps are `HANDOFF_STEPMAP.md` for OLD 1003 → 863 and §1 here for the 844-line numbering).
 
 **For whom.** The Theory pod revising `Manuscript/jrssb_draft/appendix/A6_thm4.tex` after the Lean freeze, and any reader of the frozen Lean. The lock list (§1) records the items of A6 that the Lean tree encodes or cites. A change to one of them (a statement, a labelled display, a constant, a label) needs a matching change of the Lean; prose inside a proof may change when the argument and the cited items stay.
 
@@ -14,7 +14,8 @@ A6 line numbers refer to `A6_thm4.tex` at main `febc8bdbc` (844 lines; theory co
   `AbstractCltCore` = `…AbstractCLT`; `AbstractStreamCore` = `…StreamCore`; `ListCatCore` = `…ListCatCore`;
   `ReversibilityCore` = `…RevCore`; `PosteriorOrderCore` = `…PosOrderCore`; `Positive`, `Invariance`, `WorstCase`,
   `WorstCaseCore`, `RandomCalibCore`, `Part123Bridge`, `Part5Bridge`, `RandomGuardBridge`, `StreamMachine`, `Structure` = `SmcBvs.Thm4.<ModuleName>`;
-  `GlueBackward`, `GlueKernel`, `GlueRuns`, `GlueStreams`, `MainFixed`, `MainRandom` = `SmcBvs.Thm4.Wave4`.
+  `GlueBackward`, `GlueKernel`, `GlueRuns`, `GlueStreams`, `MainFixed`, `MainRandom` = `SmcBvs.Thm4.Wave4`;
+  `NonVacuity` (merged after the tag) = `SmcBvs.Thm4.NV` for its helpers and `SmcBvs` for the `thm4_nv_*` witnesses.
 - Line numbers in `CP1_thm4.md` that point to `02` (`eq:Mn` "l.266–268", `sec:set-smc` "l.205–330") and to `04` (item
   lines "l.452" etc.) are **stale by 1–20 lines**; the numbers below are current. The labels themselves are unchanged.
 - Commit B (R1–R4) changed A6 as follows: R1 restates `A6:e-exb` for every horizon (Lemma 9(c) now follows from (b) at `t=T-1`); R2 moves `\mathcal A_N` and `A6:e-tail` into the proof of Part 3 (Part 5 cites them); R3 treats random calibration through one conditional-law kernel `\mathcal K` for Parts 1–5 (heads kept); R4 drops the unused hypotheses of `A6:lemGauss` ("finitely many values", uniform `L²` bound) and the sentences that checked them.
@@ -146,7 +147,7 @@ Do not rename, renumber or remove any of these. "Cited by" = where the Lean side
 
 ## 2. Module list with line counts
 
-The 25 modules of `Lean/SmcBvs/Thm4/` at tag `lean-thm4-original` (`d4274727`). "Raw" = `wc -l` (comments and blank lines included); "code" = lines with comments, doc comments and blank lines removed. Both from `python Lean/scripts/lean_length.py --ref lean-thm4-original --modules` (stdlib only, no build), restricted to `SmcBvs.Thm4.*`; the raw total agrees with `git ls-tree -r lean-thm4-original -- Lean/SmcBvs/Thm4/` plus `git show … | wc -l`. The A6 column is the part of A6 (844-line numbering) that the module formalises, read from the module's own top docstring where it names one and converted from OLD numbering through `HANDOFF_STEPMAP.md` and §1.
+The 26 modules of `Lean/SmcBvs/Thm4/` on main: the 25 modules at tag `lean-thm4-original` (`d4274727`) plus the additive `NonVacuity` (merged later; `Statement.lean` and `Proof.lean` are byte-identical to the tag, and `git diff lean-thm4-original origin/main -- Lean/SmcBvs/Thm4/` is `NonVacuity.lean` only). "Raw" = `wc -l` (comments and blank lines included); "code" = lines with comments, doc comments and blank lines removed. Both from `python Lean/scripts/lean_length.py --ref origin/main --modules` (stdlib only, no build; main `95924c6ed`), restricted to `SmcBvs.Thm4.*`; the 25 tag rows are unchanged from the same command at `--ref lean-thm4-original`, and the raw total agrees with `git ls-tree -r origin/main -- Lean/SmcBvs/Thm4/` plus `git show … | wc -l`. The A6 column is the part of A6 (844-line numbering) that the module formalises, read from the module's own top docstring where it names one and converted from OLD numbering through `HANDOFF_STEPMAP.md` and §1.
 
 | Module | Raw | Code | Content | Paper |
 |---|---:|---:|---|---|
@@ -159,7 +160,7 @@ The 25 modules of `Lean/SmcBvs/Thm4/` at tag `lean-thm4-original` (`d4274727`). 
 | `WorstCaseCore` | 1,063 | 828 | two-state witness, genealogy, sharpness, `T = 1` bound; standalone (imports only Mathlib) | A6 807–844 (§A.7.14); 04:529–533 |
 | `WorstCase` | 1,334 | 1,137 | full proof `thm_smc_worst_case_proof` (six conjuncts) through the abstract FK engine | A6 807–844; 04:529–532 |
 | `Positive` | 336 | 251 | Lemma P and the order bridge to `Statement`; grid and `muT`/`Gbar` facts | A6 133–159, 345–360 |
-| `AbstractStreamCore` | 616 | 509 | adaptive categorical draws from one iid stream, stopping indices, fiberwise measurability (paper-form twin of `ListCatCore`). Compiled and frozen; imported by `Structure` and `StreamMachine`, no `StreamCore.` name is used there | A6 72–124, 178–229, 731–747 |
+| `AbstractStreamCore` | 616 | 509 | adaptive categorical draws from one iid stream, stopping indices, fiberwise measurability (paper-form twin of `ListCatCore`). Compiled and frozen; imported by `Structure` and `StreamMachine`, no `StreamCore.` name is used there; `NonVacuity` also imports it and uses `StreamCore.uniform01` | A6 72–124, 178–229, 731–747 |
 | `AbstractFeynmanKac` | 2,512 | 2,143 | abstract finite-state Feynman–Kac flow: Lemmas 5, 6, 8, 9, 10, Parts 1–3, island and pooled | A6 327–602 |
 | `ReversibilityCore` | 1,964 | 1,552 | Lemma 0, Lemma 3, Lemma 4 on an abstract `ModelSpec` | A6 27–48, 160–176, 272–325 |
 | `ListCatCore` | 760 | 660 | `List`-based `catIndex`/`catDraw`/`seqMap`/`drawOrder`; uniform order law; `StreamStep` monad | A6 72–121 ((M1)–(M3), (C1)–(C4)); 02:319 |
@@ -175,9 +176,10 @@ The 25 modules of `Lean/SmcBvs/Thm4/` at tag `lean-thm4-original` (`d4274727`). 
 | `GlueRuns` | 152 | 96 | Wave 4, GAP-7: the concrete island runs (Lemma 2) handed to `Part123Bridge` and `Part5Bridge` | A6 236–271, 335 |
 | `MainFixed` | 194 | 157 | assembly of the fixed-calibration mains: Parts 1–5 and guarded delivery | the proof of Theorem 4 in A6 as a whole (Parts 1–5, guarded delivery) |
 | `MainRandom` | 247 | 206 | assembly of the two random-calibration mains on the canonical stream space | A6 726–785 (random calibration) |
-| **Total (25 modules)** | **22,523** | **18,940** | | |
+| `NonVacuity` | 308 | 187 | non-vacuity witnesses of the nine mains (`D3`, `ss1`, `lam`; seven `thm4_nv_*` theorems, each followed by an `example` applying the main); not on the path of the mains. Merged to main after the tag (additive) | 04:444–536 (hypotheses of the nine `thm_smc_*`); `Lean/CP1_thm4.md` §3 |
+| **Total (26 modules; 25 at the tag: 22,523 raw / 18,940 code)** | **22,831** | **19,127** | | |
 
-Of the total, 22,523 − 751 − 331 = 21,441 raw lines are proof modules (`Statement` and `Proof` excluded). `AnalyticHelpers` (614) and `AbstractStreamCore` (616) are not on the dependency path of the nine mains: each compiles at the tag and is kept as the paper-form twin of declarations that the mains reach through other modules (`FK.lemHoeff`, `ListCatCore`; §3.1). `NormalBridge` is not in the tree (it compiled but was not integrated; `Part5Bridge` carries the Gaussian/CLT bridge). Outside `Thm4/` the tree depends on `Posterior/ClosedForm.lean` and `Probability/Gaussian.lean` (§6.1).
+Of the total, 22,831 − 751 − 331 − 308 = 21,441 raw lines are proof modules (`Statement`, `Proof` and `NonVacuity` excluded). `AnalyticHelpers` (614) and `AbstractStreamCore` (616) are not on the dependency path of the nine mains (nor is `NonVacuity`, which imports `AbstractStreamCore`): each compiles at the tag and is kept as the paper-form twin of declarations that the mains reach through other modules (`FK.lemHoeff`, `ListCatCore`; §3.1). `NormalBridge` is not in the tree (it compiled but was not integrated; `Part5Bridge` carries the Gaussian/CLT bridge). Outside `Thm4/` the tree depends on `Posterior/ClosedForm.lean` and `Probability/Gaussian.lean` (§6.1).
 
 ---
 
@@ -348,7 +350,7 @@ Not counted: `Statement` (751) and `Proof` (331), which encode `04:444–536` an
 Only two Thm4 files import non-Thm4 `SmcBvs` modules directly: `Statement` (`SmcBvs.Posterior.ClosedForm`,
 `SmcBvs.Probability.Gaussian`) and `PosteriorOrderCore` (`SmcBvs.Posterior.ClosedForm`). All other Thm4 files import
 Mathlib and/or Thm4 modules only, and reach the names below through `Statement`. "Users" lists files that use the name
-(word match, checked by `grep` over the 25 modules at the tag; the eight Mathlib-only cores, which define their own homonyms such as `RevCore.ModelSpec.Omega` and `RevCore.ModelSpec.WK`, are excluded).
+(word match, checked by `grep` over the 25 modules at the tag; `NonVacuity`, merged later, is not covered by this grep; the eight Mathlib-only cores, which define their own homonyms such as `RevCore.ModelSpec.Omega` and `RevCore.ModelSpec.WK`, are excluded).
 
 | Module (`Lean/SmcBvs/…`) | Declaration (line) | Thm4 users |
 |---|---|---|

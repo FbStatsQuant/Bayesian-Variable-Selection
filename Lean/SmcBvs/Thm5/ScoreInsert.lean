@@ -6,7 +6,7 @@ import SmcBvs.Prior.Lemmas
 # Theorem 5, Lemma `A7:improve`, steps (C.1) and (C.2): one addition to the score
 
 Source: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, Lemma `A7:improve`, notation paragraph and steps
-(C.1) "Exact one-addition identity" and (C.2) "Price bound"; fact (E4).
+(C.1) "Exact one-addition identity" and (C.2) "Price bound".
 
 For `S ∈ Ω`, `j ∉ S` with `S⁺ = S ∪ {j} ∈ Ω`, `k = |S|`, `γ(S) = ϖ(S) m(S)` (`modelPrior D S * mS D S`):
 
@@ -22,10 +22,10 @@ Main results.
 * (C.3 input) `fitGain_ge`, `log_gamma_insert_ge`, `gamma_lt_gamma_insert`.
 
 Route inside the steps.  Determinants: the library's `DW_step` (matrix determinant lemma on `W = X_S X_Sᵀ`), where
-`c_j = uVal (n+1) W x_j` and `a_j = uVal 1 W x_j` (`cIns_eq_uVal`, `aIns_eq_uVal`).  Fit: instead of the augmented
-least-squares projection of (E4), the same rank-one update is done on `B_S = ((n+1)W + I)⁻¹` (`BIns_eq_inv`):
+`c_j = uVal (n+1) W x_j` and `a_j = uVal 1 W x_j` (`cIns_eq_uVal`, `aIns_eq_uVal`).  Fit: the paper's route, the
+rank-one (Sherman–Morrison) update of A7 step (C.1), done on `B_S = ((n+1)W + I)⁻¹` (`BIns_eq_inv`):
 `Q_S = (yᵀy + n yᵀB_S y)/(n+1)` (`Qscore_eq_inv`) and the Sherman–Morrison quadratic form
-(`quad_inv_add_rankOne`), which gives the same identity `Q_{S⁺} = Q_S - Δ_j`.
+(`quad_inv_add_rankOne`), which gives the identity `Q_{S⁺} = Q_S - Δ_j`.
 
 Remark on (C.2).  The paper's last step `log 2 + ½ log(1 + 1/n) ≤ 1` holds for `n ≥ 2` and fails at `n = 1`
 (`1.5 log 2 > 1`).  `log_two_mul_add_le` is stated for `n ≥ 2`; this costs nothing, since `S ∪ {j} ∈ Ω` forces

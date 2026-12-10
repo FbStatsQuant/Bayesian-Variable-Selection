@@ -236,8 +236,8 @@ others are encodings forced by Lean or strengthenings.
   instead of citing Vershynin 2.5.2, 2.7.7, 2.8.3: same lemma, same role, explicit constants (`C_D = 528`, thresholds
   `t_n = 61 L² r_n`, `x_n = 2|L| r_n`); the failure bound `4/n` and the row-sum floor `(s+w)ε_n` are the paper's. Step 5
   uses (E3) in quadratic-form form. `|L| ≥ 1` is derived from the unit variance.
-- **PD-T5-6 ((C.1), fit step).** `Q_{S⁺} = Q_S − Δ_j` is proved by the rank-one (Sherman–Morrison) update of
-  `B_S = ((n+1)X_SX_Sᵀ + I)⁻¹` instead of the augmented least-squares projection (E4): same identity, same role.
+- **PD-T5-6 ((C.1), fit step) — superseded by paper B r2 (merged `aad950c7`): the paper's (C.1) now uses the same rank-one update; no deviation.** Historical text: `Q_{S⁺} = Q_S − Δ_j` is proved by the rank-one (Sherman–Morrison) update of
+  `B_S = ((n+1)X_SX_Sᵀ + I)⁻¹` instead of the augmented least-squares projection (E4), which the paper no longer has: same identity, same role.
 
 ### 1.5 Non-claims and deferred items (explicitly absent)
 
@@ -371,9 +371,12 @@ Notes added:
 - **PD-T5-8 (`A7` l.710–712, `U = O_P(ρ_{z_n})` in Cor. 4).** The conditional Markov step is proved with a
   data-dependent threshold `K·max(ρ,0) + c`, `c ↓ 0` (continuity from below of the outer measure), which also covers
   `ρ = 0`; same lemma (`A7:lemM`(a) + Markov), same role (`T5.LargeSample`).
-- **PD-T5-9 ((C.10)).** `ℓ_n`, `ε_n`, `τ_n` are deterministic sequences in Lean, so the numerical tests are stated on
-  them directly (the majorants `E_n^*`, `a_n^*`, `b_n^*` are not needed); the three gain-factor tests of item 2 are
-  one test; (C.9) compares squares. The onset `n_C` is "all tests hold eventually" (`T5.Imp.tests_eventually`).
+- **PD-T5-9 ((C.10)) — after paper B5 no deviation beyond packaging.** The paper's (C.10) only fixes the index `n_C` from
+  which the deterministic inequalities that (C.4)–(C.9) use "for `n ≥ n_C`" hold. Lean collects them in `T5.Imp.Tests`:
+  `ℓ_n`, `ε_n`, `τ_n` are already deterministic sequences in Lean, so the inequalities are stated on them directly; the
+  chain of gain-factor inequalities of (C.8) is merged into one test `t5`; (C.9) compares squares. The onset `n_C` is
+  "all of `Tests` holds eventually" (`T5.Imp.tests_eventually`, an `Eventually`, no least index). Historical (pre-B5): the
+  entry compared with majorants `E_n^*`, `a_n^*`, `b_n^*` and a three-item (C.10); these are no longer in the paper.
 - **PD-T5-10 ((C.4)(c), (C.6), (C.7a)).** (c) uses the library tail bound at `t = log n` (same event, same
   `2/log² n`); (C.6) bounds `R_S` through the smoother sandwich; (C.7a) is derived from `r ≤ ‖t‖₁·d·|α|`,
   `r ≥ (n−1)λ‖t‖₂²` without the `√|M|` step (same display, same `j*`); `λ` is the lower bound `φ² − (s+u)ε`.

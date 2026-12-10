@@ -55,7 +55,7 @@ their label, item letter, mathematical content and constants. Wording, typograph
   **(C.1)–(C.10)** (`A7:C1`, `A7:C2`, `A7:C3`, `A7:C5`, `A7:C6`, `A7:amp1`, `A7:amp2`), good event `𝒢_n`
   (a), (c), (d) and consequences (b), (e), (f), (g); paragraphs C2(i), C2(i′), C2(ii), Converse.
 - `A7:s-search`, `A7:s-visit` (first three paragraphs: display, (V½), (V0)).
-- From Appendix A6 (Thm 4), cited by (In-1)…(In-4) and `A7:lemM`: `A6:def-island`, `A6:lem1`(b),(c), `A6:lem2`(P2),
+- From Appendix A6 (Thm 4), cited by (In-1)…(In-4) and `A7:lemM`: `A6:def-island`, `A6:lem1`(c), `A6:lem2`(P2),
   `A6:lem3`, `A6:lem4`(a), `A6:lem5`, `A6:lem6`(a),(c), `A6:lem12`, paragraph "The event of part 4".
 
 ### 1.5 NOT depended on (free for Theory)
