@@ -1,0 +1,81 @@
+% appendix/C_visits.tex -- Appendix C: pre-registered check of the visit hypotheses of Corollary 4.
+% Numbers: Theory_work/Dept/t5/evidence/analysis/T5_RESULTS_REPORT.md and gates.tsv (signed; merged as 767dd51f).
+\section{A check of the visit hypotheses}\label{app:visits}
+
+The hypotheses (V$\tfrac12$) and (V0) of Corollary~\ref{cor:visit} concern the run, and nothing in this paper proves
+them for the released sampler. We checked them on simulated data against a rule fixed before any fit was run. The
+rule, the design and the results follow, in that order.
+
+\paragraph{Quantities.} For each fit we record the non-visit share $\nu$ at $z=\Sz$ (Section~\ref{sec:res-t5}), the
+share of final particles that never occupy $\Sz$ from the end of the last bridge round through burn-in, and
+\[
+  \pi^{\mathrm{ub}}:=\exp\Big\{F(\Sz)-\log\Big(\textstyle\sum_{S\in\mathcal L}e^{F(S)}+\ind{\Sz\notin\mathcal L}\,e^{F(\Sz)}\Big)\Big\},
+\]
+where $\mathcal L$ is the list of scored models that the run stores and $F$ is the log score. Because the sum over
+the list is at most the normalising constant, $\pi^{\mathrm{ub}}$ is an upper bound on $\Pin{\Sz}$; a fit with
+small $\pi^{\mathrm{ub}}$ has little posterior mass on $\Sz$ and says nothing about visits to it.
+
+\paragraph{Rule, fixed before the runs.} Each setting has $50$ fits with fixed data and sampler seeds; the denominator
+is always $50$ and no seed is replaced. A fit that does not complete with a full visit log is charged $\nu:=1$,
+$\pi^{\mathrm{ub}}:=1$, and counts as an occurrence of every event checked in its setting; only a failure external to the sampler
+may be rerun, once, with identical inputs and seeds. A setting passes a check when the occurrences number at most
+one (the one-sided exact $95\%$ upper bound $U_{50}(x)$ on their frequency is then at most $0.10$).
+\begin{itemize}[nosep]
+  \item \emph{Check of (V$\tfrac12$).} Occurrence $\{\pi^{\mathrm{ub}}\ge\tfrac14,\ \nu>0.45\}$ (that is, $\varepsilon=0.05$ in (V$\tfrac12$)); also at least $30$
+    fits with $\pi^{\mathrm{ub}}\ge\tfrac14$. Required in the six main settings and in three equicorrelated settings.
+  \item \emph{Checks of (V0).} On the equicorrelated settings, occurrence $\{\pi^{\mathrm{ub}}\ge\tfrac14,\ \nu>0.05\}$,
+    with further conditions. On the main settings, occurrence $\{\pi^{\mathrm{ub}}\ge\tfrac12,\ \nu>0.05\}$; a setting
+    with fewer than $10$ fits having $\pi^{\mathrm{ub}}\ge\tfrac12$ is not assessable.
+  \item \emph{Control.} Among fits whose best scored model beats $\Sz$ by at least $\log1000$ in log score, occurrence
+    $\{\nu<0.9\}$; it tests the visit log, not a hypothesis.
+\end{itemize}
+(V$\tfrac12$) passes when its check passes in all nine settings; (V0) passes when its equicorrelated check passes in
+all three and its main check passes in every assessable main setting.
+
+\paragraph{Design.} The main settings use the design of Section~\ref{sec:sim} with $\mathrm{SNR}=2$,
+$n\in\{200,500,1000\}$ and $p\in\{10^3,10^4\}$; the two controls use $\mathrm{SNR}=1$, $n=500$ and
+$p\in\{10^3,10^4\}$. SMC-BVS ran with its default settings, under a wall-time limit of $72$ hours at $p=10^4$. The
+three equicorrelated settings ($p=n\in\{200,500,1000\}$, pairwise correlation $0.5$, one true predictor) were
+not run: a short probe, extrapolated, put one fit at about $20$ hours at $n=200$, more than $100$
+hours at $n=500$ and weeks at $n=1000$.
+
+\begin{table}[ht]
+\centering\small
+\caption{Checks of the visit hypotheses: counts among the $50$ fits of each setting, under the rule above.
+$x$ is the number of occurrences; $^*$ includes the three charged fits.}\label{tab:visits}
+\begin{tabular}{rrrrrlrrl}
+\toprule
+ & & & \multicolumn{3}{c}{check of (V$\tfrac12$)} & \multicolumn{3}{c}{main check of (V0)} \\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}
+$n$ & $p$ & completed & $\#\{\pi^{\mathrm{ub}}\ge\frac14\}$ & $x$ & result & $\#\{\pi^{\mathrm{ub}}\ge\frac12\}$ & $x$ & result \\
+\midrule
+200  & $10^3$ & 50 & 36 & 0 & pass & 1 & 0 & not assessable \\
+500  & $10^3$ & 50 & 46 & 0 & pass & 23 & 0 & pass \\
+1000 & $10^3$ & 50 & 50 & 0 & pass & 45 & 0 & pass \\
+200  & $10^4$ & 47 & 36$^*$ & 4$^*$ & \textbf{fail} & 3$^*$ & 3$^*$ & not assessable \\
+500  & $10^4$ & 50 & 46 & 0 & pass & 11 & 0 & pass \\
+1000 & $10^4$ & 50 & 48 & 0 & pass & 42 & 0 & pass \\
+\midrule
+\multicolumn{9}{l}{Controls ($\mathrm{SNR}=1$, $n=500$, $p=10^3$ and $10^4$): $50$ completed, $50$ assessed,
+$x=0$, pass, in each.} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Results.} Table~\ref{tab:visits} gives the counts. The check of (V$\tfrac12$) passes in five of the six main settings and
+fails at $n=200$, $p=10^4$, with $x=4$ ($U_{50}(4)=0.174$). Three of the four occurrences are the fits that did not
+finish within $72$ hours and are charged under the rule; the fourth is one miss among the $47$ fits that finished,
+with $\nu=0.99986$ and $\pi^{\mathrm{ub}}=0.291$, after $15.9$ hours. In a sensitivity analysis that counts only the
+finished fits, $x=1$ of $47$, with $33$ fits having $\pi^{\mathrm{ub}}\ge\tfrac14$, and the setting passes; this is
+not the result of the rule. The finished fits of this setting took $8.7$ to $71.0$ hours (quartiles $17.4$ and
+$43.8$, median $35.6$, mean $33.3$). That the failure is one of computing budget is an inference: the true count
+lies between $1$ and $4$, and the setting would pass only if none of the three unfinished fits was an occurrence. In
+support, run time and $\nu$ are unrelated among the finished fits (correlation $-0.02$; mean $\nu$ $0.095$ in the
+faster half and $0.100$ in the slower). One further fit of this setting was killed for lack of memory, an external
+failure, and its rerun with the same seeds finished and is not an occurrence; charging the first attempt instead
+gives $x=5$ ($U_{50}=0.199$), still a failure. The main check of (V0) passes in four main settings, the two at
+$n=200$ being not assessable, and both controls pass.
+
+\paragraph{Conclusion.} The check of (V$\tfrac12$) is not passed: it fails in one main setting and was not run on the
+equicorrelated design. (V0) is not established: its equicorrelated check was not run, and its main check is
+supporting evidence only. Both remain hypotheses of Corollary~\ref{cor:visit}.
