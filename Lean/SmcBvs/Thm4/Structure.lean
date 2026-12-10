@@ -291,9 +291,10 @@ private def intervalStep {α : Type} (outs : List (α × ℝ)) :
       (StreamStep.pure.{w} (outs.head?.map Prod.fst))
   · have ne : outs ≠ [] := by rintro rfl; simp at h
     let ps := outs.map Prod.snd
-    let pick (x : ℝ) : Fin outs.length :=
-      ⟨ListCatCore.catIndex ps x, by simpa only [ps, List.length_map] using
-        ListCatCore.catIndex_lt ps (by simpa [ps] using ne) x⟩
+    have hlt (x : ℝ) : ListCatCore.catIndex ps x < outs.length := by
+      have h' := ListCatCore.catIndex_lt ps (by simpa [ps] using ne) x
+      simpa only [ps, List.length_map] using h'
+    let pick (x : ℝ) : Fin outs.length := ⟨ListCatCore.catIndex ps x, hlt x⟩
     have hm : Measurable (ListCatCore.catIndex ps) :=
       ListCatCore.measurable_catIndex (fun _ : ℝ => ps) ps.length (fun _ => rfl)
         (fun _ => measurable_const) id measurable_id
@@ -309,25 +310,35 @@ private def intervalStep {α : Type} (outs : List (α × ℝ)) :
       exact Prod.ext (ListCatCore.catDraw_index u outs ne i)
         (by simp only [SmcBvs.catDraw, ite_eq_right h])
     · intro u v i huv
-      rw [huv i le_rfl (Nat.lt_succ_self i)]
+      have h0 : u i = v i := huv i le_rfl (Nat.lt_succ_self i)
+      show pick (v i) = pick (u i)
+      rw [h0]
     · intro Ω U i t
+      show History U (i + 1) {ω | pick (U ω i) = t}
       have eq : {ω | pick (U ω i) = t} = (fun ω => U ω i) ⁻¹' E t := by
         ext ω
         exact Fin.ext_iff
       rw [eq]
       exact ListCatCore.History.coord U i (hE t)
     · intro Ω m P U hu i A hA t
+      show P (A ∩ {ω | pick (U ω i) = t}) = P A * (volume.restrict (Set.Ico (0 : ℝ) 1)) (E t)
       have eq : {ω | pick (U ω i) = t} = (fun ω => U ω i) ⁻¹' E t := by
         ext ω
         exact Fin.ext_iff
       rw [eq]
       exact ListCatCore.fresh_coord P U hu i hA (hE t)
 
+/-- `ListCatCore.catStep`, retyped at the statement's `catDraw` (the two definitions agree). -/
+private def validStep {α : Type} (outs : List (α × ℝ)) (hne : outs ≠ [])
+    (hp : ∀ a ∈ outs, 0 ≤ a.2) (hs : (outs.map Prod.snd).sum = 1) :
+    StreamStep.{w} (fun u i => SmcBvs.catDraw u outs i) :=
+  ListCatCore.catStep outs hne hp hs
+
 def categoricalStep {α : Type} (outs : List (α × ℝ)) :
     StreamStep.{w} (fun u i => SmcBvs.catDraw u outs i) := by
   classical
   exact if h : outs ≠ [] ∧ (∀ a ∈ outs, 0 ≤ a.2) ∧ (outs.map Prod.snd).sum = 1 then
-    ListCatCore.catStep outs h.1 h.2.1 h.2.2
+    validStep outs h.1 h.2.1 h.2.2
   else intervalStep outs
 
 theorem categorical_mean {α : Type} (outs : List (α × ℝ)) (hne : outs ≠ [])
@@ -337,7 +348,9 @@ theorem categorical_mean {α : Type} (outs : List (α × ℝ)) (hne : outs ≠ [
   have valid : outs ≠ [] ∧ (∀ a ∈ outs, 0 ≤ a.2) ∧ (outs.map Prod.snd).sum = 1 := ⟨hne,hp,hs⟩
   rw [categoricalStep, dite_eq_left valid]
   change (∑ i : Fin outs.length, ENNReal.ofReal outs[i.val].2 * g (some outs[i.val].1)) = _
-  rw [← Fin.sum_ofFn, List.ofFn_getElem_eq_map]
+  rw [← Fin.sum_ofFn]
+  exact congrArg List.sum
+    (List.ofFn_getElem_eq_map outs (fun o => ENNReal.ofReal o.2 * g (some o.1)))
 
 private theorem binary_mean {α : Type} (a b : α) (q : ℝ) (hq : q ∈ Set.Icc (0 : ℝ) 1)
     (g : Option α → ℝ≥0∞) :
@@ -447,6 +460,7 @@ def drawStep_streamStep {n p : ℕ} (D : Data n p) (ss : SamplerSettings p)
         | some j =>
           by_cases hj : ss.graph.nbr j \ x = ∅
           · simp only [tail, ite_eq_left hj]
+            rfl
           · simp only [tail, ite_eq_right hj, ListCatCore.bind]
             cases (SmcBvs.catDraw u (opts j) (SmcBvs.catDraw u js i).2).1 <;> rfl
       rw [he]
@@ -959,7 +973,8 @@ private theorem termStep_mass {n p N : ℕ} (D : Data n p) (ss : SamplerSettings
         subst old
         apply Finset.prod_congr rfl
         intro i _
-        simp only [List.getElem_ofFn, Fin.eta, q]
+        have e : (List.ofFn rows)[i.val]'(by simp) = rows i := by simp
+        exact congrArg (fun row => answerMass (q row) (col i)) e
   · simp only [ite_eq_right h, traceMean]
     exact Finset.sum_eq_zero fun v _ => by
       simp only [ite_eq_right (fun e => h ((hi v).mp e).1), mul_zero]
@@ -1029,8 +1044,12 @@ private theorem terminalPrefix_mass {n p N : ℕ} (D : Data n p) (ss : SamplerSe
     change answerMass (termStep_streamStep D ss H (s.answer t) k) (List.ofFn (pathsPrefix rows col (k+1))) = _
     have hlen : (s.answer t).length = N := (terminalPrefix_length D ss H _ k t).trans (List.length_ofFn ..)
     rw [show pathsPrefix rows col (k+1) = _ from funext (pathsPrefix_succ rows col k)]
-    exact
-      termStep_mass D ss H (s.answer t) hlen (pathsPrefix rows col k) (fun i => col i k) k
+    rw [termStep_mass D ss H (s.answer t) hlen (pathsPrefix rows col k) (fun i => col i k) k]
+    by_cases hb : s.answer t = List.ofFn (pathsPrefix rows col k)
+    · rw [ite_eq_left hb]
+      exact (ite_eq_left hb).symm
+    · rw [ite_eq_right hb]
+      exact (ite_eq_right hb).symm
 
 /-- Given the observed rows, the conditional distribution appends one independent round
 per slot in each iteration. The old records appear as fixed prefixes in the resulting rows. -/
@@ -1098,7 +1117,9 @@ private theorem grouped_proposal_mass {α β : Type} {f : Machine α} (s : Strea
           intro a
           rw [← traceMean_mul_left]
           exact traceMean_congr _ (fun as => seqStep_cons_mass move q a as (y 0) target)
-        _ = _ := by rw [htail, traceMean_mul_right]
+        _ = _ := by
+          rw [htail, traceMean_mul_right]
+          rfl
 
 theorem grouped_proposal_law {Ω : Type w} [MeasurableSpace Ω] {α β : Type}
     {f : Machine α} (s : StreamStep.{w} f) (move : α → Machine β) (q : ∀ a, StreamStep.{w} (move a))
@@ -1220,9 +1241,15 @@ def runOfAtoms {Ω : Type*} [m : MeasurableSpace Ω] {S : ℕ → Type} [∀ t, 
       have hmY : MeasurableSet {ω | Y ω = h} := (hm t) (t := {h}) trivial
       rw [measureReal_restrict_apply hmY]
       by_cases hb : h ∈ B
-      · rw [ite_eq_left hb, Set.inter_eq_left.mpr (fun _ hω => (show Y _ = h from hω).symm ▸ hb)]
-      · rw [ite_eq_right hb, Set.disjoint_iff_inter_eq_empty.mp (Set.disjoint_left.mpr (fun ω hω hB =>
-          hb ((show Y ω = h from hω) ▸ hB))), measureReal_empty]
+      · have hsub : {ω | Y ω = h} ∩ Y ⁻¹' B = {ω | Y ω = h} :=
+          Set.inter_eq_left.mpr fun ω hω => show Y ω ∈ B by
+            rw [show Y ω = h from hω]
+            exact hb
+        rw [ite_eq_left hb, hsub]
+      · have hdis : {ω | Y ω = h} ∩ Y ⁻¹' B = ∅ :=
+          Set.disjoint_iff_inter_eq_empty.mp (Set.disjoint_left.mpr fun ω hω hB =>
+            hb (by rw [← show Y ω = h from hω]; exact hB))
+        rw [ite_eq_right hb, hdis, measureReal_empty]
     have restrictedNext (h : Flow.Past S N t) (b : Fin N → S t) :
         (P.restrict (Y ⁻¹' B)).real {ω | Z ω = (h,b)} =
           (P.restrict (Y ⁻¹' B)).real {ω | Y ω = h} * (K h).mass b := by
@@ -1230,10 +1257,16 @@ def runOfAtoms {Ω : Type*} [m : MeasurableSpace Ω] {S : ℕ → Type} [∀ t, 
       rw [measureReal_restrict_apply hmZ, restricted]
       have proj {ω} (he : Z ω = (h,b)) : Y ω = h := congrArg Prod.fst he
       by_cases hb : h ∈ B
-      · rw [ite_eq_left hb, Set.inter_eq_left.mpr (fun _ hω => (proj hω).symm ▸ hb)]
+      · have hsub : {ω | Z ω = (h,b)} ∩ Y ⁻¹' B = {ω | Z ω = (h,b)} :=
+          Set.inter_eq_left.mpr fun ω hω => show Y ω ∈ B by
+            rw [proj (show Z ω = (h,b) from hω)]
+            exact hb
+        rw [ite_eq_left hb, hsub]
         exact law t ht h b
-      · rw [ite_eq_right hb, zero_mul, Set.disjoint_iff_inter_eq_empty.mp (Set.disjoint_left.mpr
-          (fun ω hω hB => hb ((proj hω) ▸ hB))), measureReal_empty]
+      · have hdis : {ω | Z ω = (h,b)} ∩ Y ⁻¹' B = ∅ :=
+          Set.disjoint_iff_inter_eq_empty.mp (Set.disjoint_left.mpr fun ω hω hB =>
+            hb (by rw [← proj (show Z ω = (h,b) from hω)]; exact hB))
+        rw [ite_eq_right hb, zero_mul, hdis, measureReal_empty]
     rw [finite_integral _ Y (hm _) avg, finite_integral _ Z (hm _) g]
     change _ = ∑ z : Flow.Past S N t × (Fin N → S t),
       (P.restrict (Y ⁻¹' B)).real {ω | Z ω = z} * g z
@@ -1419,7 +1452,10 @@ private theorem terminalPrefix_mass_from {n p N : ℕ} (D : Data n p) (ss : Samp
         rw [show pathsPrefix rows col (k+1) = _ from funext (pathsPrefix_succ rows col k)]
         exact termStep_mass D ss H _ ((terminalPrefix_length D ss H old k v).trans hlen)
           (pathsPrefix rows col k) (fun i => col i k) k
-      _ = 0 := (weighted_atom s _ w).trans (by rw [show answerMass s _ = 0 from ih, zero_mul])
+      _ = 0 := by
+        have h0 : answerMass s (List.ofFn (pathsPrefix rows col k)) * w = 0 := by
+          rw [show answerMass s (List.ofFn (pathsPrefix rows col k)) = 0 from ih, zero_mul]
+        convert (weighted_atom s (List.ofFn (pathsPrefix rows col k)) w).trans h0
 
 private theorem singleton_rows_eq {α : Type} {N : ℕ} (rs : List α) (first : Fin N → α) :
     rs.map (fun a => [a]) = List.ofFn (fun i => [first i]) ↔ rs = List.ofFn first := by
@@ -1468,7 +1504,11 @@ theorem terminal_from_ancestors {Ω : Type w} [MeasurableSpace Ω] {n p N : ℕ}
       exact (terminalPrefix_mass_from D ss H _ hlen rows col k).trans (by simp only [rows, singleton_rows_eq, v, q])
     _ = _ := by
       erw [weighted_atom s (List.ofFn first) v, seqStep_ofFn_mass f q (List.ofFn xs) (List.length_ofFn ..) first]
-      simp only [List.getElem_ofFn, Fin.eta, q, v, rows]
+      have e : ∀ i : Fin N, answerMass (q ((List.ofFn xs)[i.val]'(by simp))) (first i) =
+          answerMass (q (xs i)) (first i) := fun i =>
+        congrArg (fun x => answerMass (q x) (first i)) (by simp)
+      rw [Finset.prod_congr (s₁ := Finset.univ) rfl fun i _ => e i]
+      simp only [q, v, rows]
 
 private def stageOutputMachine {n p : ℕ} (D : Data n p) (ss : SamplerSettings p)
     (c : Calib) (t : ℕ) : Machine (IslandState p (mStar p ss.B)) :=
@@ -1534,7 +1574,8 @@ theorem island_history_measurable {Ω : Type w} [m : MeasurableSpace Ω] {n p : 
     apply @measurable_to_countable' (Prev × Pop) Ω ⊤ _ m
     rintro ⟨a,b⟩
     have h := (ih (t := {a}) trivial).inter (hg (t := {b}) trivial)
-    exact h.congr (Set.ext fun ω => Prod.ext_iff.symm)
+    exact h.congr (Set.ext fun ω => by
+      simp only [Set.mem_inter_iff, Set.mem_preimage, Set.mem_singleton_iff, Prod.mk.injEq, iff_self])
 
 /-- The concrete particle data and natural filtration. The remaining premise is
 stated on individual history atoms and can be checked before taking any conditional expectations. -/
