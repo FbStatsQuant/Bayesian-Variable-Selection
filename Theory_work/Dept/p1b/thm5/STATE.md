@@ -62,3 +62,4 @@ Lock list: v0, `Lean/tasks/THM5/THEORY_LOCKS.md` on origin/lean/thm5 (v1 pending
   - Build 176 pp (A7 pp.144–156, one page shorter); A7 720 → 690.
   - lockcheck PASS with the 6 B moves waived in that branch's exceptions file.
 - Next: hand-off memo for B (Sonnet compile), held until the Thm 5 PROOF freeze.
+- HANDOFF_B.md compiled (Sonnet); manager-checked header and lock section. It is sent to the Theory manager and waits for the PROOF-freeze announcement before routing to the Lean Dept.
