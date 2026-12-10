@@ -683,13 +683,10 @@ By Step 1, $z_T\to c>0$ in probability, hence $1/z_T\to1/c$. Since $\lvert e^{ix
 \big\lvert\E\,e^{ia\cdot\tilde V_N}-\E\,e^{ia\cdot V_N/c}\big\rvert\le2\,\P\big(\lvert1/z_T-1/c\rvert>\eta\big)+\lvert a\rvert\,\eta\,\sqrt{(p+1)(T+1)} ,
 \]
 which vanishes as $N\to\infty$ and then $\eta\to0$. Hence $\E\,e^{ia\cdot\tilde V_N}\to e^{-a^\top\Sigma a/2}$ for every $a$, the characteristic function of
-$\mathcal N_{p+1}(0,\Sigma)$. At fixed $N$, $\tilde V_N$ has finitely many values, and by Parts 2 and 3,
-$\E\lvert\tilde V_N\rvert^2=N\Var(W_r)+N\sum_j\E(\widehat{\mathrm{PIP}}_{r,j}-\PIP_j)^2\le T(M-1)+8p(T+1)M$ for every $N$. By Lemma~\ref{A6:lemGauss} below,
-$\tilde V_N\Rightarrow\mathcal N_{p+1}(0,\Sigma)$.
+$\mathcal N_{p+1}(0,\Sigma)$, and Lemma~\ref{A6:lemGauss} below gives $\tilde V_N\Rightarrow\mathcal N_{p+1}(0,\Sigma)$.
 
 \emph{Pooled.} For independent islands the pooled vector is the mean of $R$ independent copies $\tilde V_N^{(r)}$ of the island vector, so its characteristic function at $a$ is
-$\prod_r\E\,e^{i(a/R)\cdot\tilde V_N^{(r)}}\to\{e^{-a^\top\Sigma a/(2R^2)}\}^R=e^{-a^\top(\Sigma/R)a/2}$. The mean has finitely many values and its second moment is at most that
-of one copy. Lemma~\ref{A6:lemGauss} with $\Gamma=\Sigma/R$ gives the pooled limit. \qed
+$\prod_r\E\,e^{i(a/R)\cdot\tilde V_N^{(r)}}\to\{e^{-a^\top\Sigma a/(2R^2)}\}^R=e^{-a^\top(\Sigma/R)a/2}$, and Lemma~\ref{A6:lemGauss} with $\Gamma=\Sigma/R$ gives the pooled limit. \qed
 
 \paragraph{Weak convergence and normal laws.}
 For random vectors in $\mathbb R^{d}$, $Y_N\Rightarrow Y$ means $\E\,F(Y_N)\to\E\,F(Y)$ for every bounded continuous $F:\mathbb R^d\to\mathbb R$. Let
@@ -713,9 +710,8 @@ $\prod_ke^{-s_k^2/2}=e^{-\lvert s\rvert^2/2}=e^{-t^\top\Gamma t/2}$.
 \end{proof}
 
 \begin{lemma}[Gaussian limit from characteristic functions]\label{A6:lemGauss}
-Let $\Gamma$ be a symmetric positive semidefinite $d\times d$ matrix and $Y\sim\mathcal N_d(0,\Gamma)$. Let $Y_N$, $N\ge1$, be random vectors in
-$\mathbb R^d$, each with finitely many values, with $\sup_N\E\lvert Y_N\rvert^2\le C_2<\infty$ and
-$\chi_N(t):=\E\,e^{it\cdot Y_N}\to\chi(t)=e^{-t^\top\Gamma t/2}$ for every $t\in\mathbb R^d$. Then $Y_N\Rightarrow Y$.
+Let $\Gamma$ be a symmetric positive semidefinite $d\times d$ matrix, $Y\sim\mathcal N_d(0,\Gamma)$, and $Y_N$, $N\ge1$, random vectors in $\mathbb R^d$
+with $\chi_N(t):=\E\,e^{it\cdot Y_N}\to\chi(t)=e^{-t^\top\Gamma t/2}$ for every $t\in\mathbb R^d$. Then $Y_N\Rightarrow Y$.
 \end{lemma}
 
 \begin{proof}
