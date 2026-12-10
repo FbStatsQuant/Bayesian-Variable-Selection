@@ -776,7 +776,7 @@ private lemma frD_point (hn : 3 ≤ n) (D : Data n p) (hs : 0 < sy D) {X : Fin n
     apply ENNReal.div_le_div_left
     rw [LX.postNum_eq_sum]
     exact Finset.single_le_sum (f := fun S => LX.modelMass D S (fun _ _ _ => True))
-      (fun _ _ => zero_le _) hS0
+      (fun _ _ => zero_le) hS0
   -- the key inequality `N ≤ Z · (S₀ slice)`
   have hkey : postNum D (fun S θ v => U S (sy D • θ) (sy D ^ 2 * v)) ≤
       (∑ S ∈ Omega (DX X), ENNReal.ofReal (Dn n p S0.card B g0 * wPrior p S.card * f⁻¹) *
@@ -965,7 +965,7 @@ theorem testing_draw_set (hn : 3 ≤ n) (hp : 1 ≤ p) {X : Fin n → Fin p → 
         ENNReal.ofReal_mul hDn]
       ring
     · rw [if_neg hε, ENNReal.ofReal_zero]
-      exact zero_le _
+      exact zero_le
   -- integrate
   have hsum : ∫⁻ ε, ∑ S ∈ Omega (DX X), ENNReal.ofReal (wPrior p S.card) * H S ε
       ∂(stdGaussPi n) =
