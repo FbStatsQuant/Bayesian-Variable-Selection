@@ -10,3 +10,6 @@ env:A7:improve     # B5: statement P*(G_n^c) -> 0 (intermediate lemma, not signe
 anchor:\item[(E4)] # B3: (E4) unused after Sherman-Morrison
 anchor:\item[(E6)] # B5: (E6) facts restated where used
 span:$\Ps(\mathcal G_n^c)\le4/n+2/\log^2n+2/\log n$   # B5
+# ---- B' (zero-Lean alignment to frozen Lean a62adb88; HQ ruling on flags F1/F2/F4)
+disp:A7:amp1          # F1: (C.7a) middle terms follow T5.jstar_generic (l1 chain); endpoints, j*, label, tag unchanged; THM5 lead written OK
+span:\ref{A6:lem1}(b)  # F2: lemM proof is one Tonelli step as in OneIsland.lemM; A6:lem1 still cited via (c)

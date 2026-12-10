@@ -67,11 +67,9 @@ stream, $B$ of calibration outcomes and $C$ of data,
   =\Es\big[\ind{c\in B,\,d\in C}\,\Ps(U^r\in A\mid d,c)\big]=\lambda(A)\,\Ps(c\in B,\ d\in C).
 \]
 Rectangles $C\times B$ generate the sigma-field of the pair, so $U^r$ is independent of $X$ under this law. This is
-written for the stream of one island only, never for the vector of the $R$ streams. For bounded measurable $g$, the
-measurability lemma of Appendix~\ref{app:thm4}, with this pair $X$ and $Y=U^r$
-(Lemma~\ref{A6:lem1}(b)), gives measurability of $\bar g$ and the stated conditional mean. For $g\ge0$, apply the
-bounded result to $g\wedge m$ and let $m\uparrow\infty$. Monotone convergence for the $\lambda$-integrals and for the
-conditional means makes $\bar g$ the increasing limit of measurable functions and yields the identity, allowing $+\infty$.
+written for the stream of one island only, never for the vector of the $R$ streams. So for measurable $A$ the law of
+$(X,U^r)$ on $\{X\in A\}$ is the product of the law of $X$ on $A$ and $\lambda$; as $g\ge0$ is jointly measurable, Tonelli's
+theorem makes $\bar g$ measurable and gives $\Es[\ind{X\in A}g(X,U^r)]=\Es[\ind{X\in A}\bar g(X)]$, the stated conditional mean.
 
 Validity and the sampler-branch decision are functions of $d$, and delivery is $\{c\ne\partial\}$. Thus $\ind{\Ln}$ is
 measurable with respect to $X$. Multiplying the conditional bound by this indicator and integrating proves (a). For (b),
@@ -441,15 +439,15 @@ retained predictors. For $S\in\Om$, $j\notin S$ with $S^+:=S\cup\{j\}\in\Om$, an
   \Delta_j:=\frac{(x_j^\top B_Sy)^2}{(1+\frac1n)c_j+\frac1n}.
 \end{multline}
 \emph{Proof.} $\gamma=\varpi m$. \emph{Prior.} $\varpi(S^+)/\varpi(S)=w(k+1)/w(k)=\binom{2p-1}{k}/\binom{2p-1}{k+1}=(k+1)/(2p-1-k)$
-($k+1\le p$). \emph{Determinants.} $I+G_{S^+}$ has the blocks $I+G_S$, $X_S^\top x_j$ and $1+\norm{x_j}^2$; its Schur
-complement gives $\det(I+G_{S^+})=\det(I+G_S)(1+a_j)$. $H_{S^+}=I+(n+1)G_{S^+}$ has the blocks $H_S$,
-$(n+1)X_S^\top x_j$, $1+(n+1)\norm{x_j}^2$, and $(n+1)H_S^{-1}=(G_S+\varepsilon_0I)^{-1}$, so
-$\det H_{S^+}=\det H_S\{1+(n+1)\norm{x_j}^2-(n+1)^2x_j^\top X_SH_S^{-1}X_S^\top x_j\}=\det H_S\{1+(n+1)c_j\}$. \emph{Fit.}
-For $v\in\R^{\abs S}$ let $f_S(v)=\norm{y-X_Sv}^2+(\norm{X_Sv}^2+\norm v^2)/n$; its minimiser $v$ solves $H_Sv=n\,z_S$, and
-the minimum is $y^\top y-z_S^\top v=y^\top y-n\,z_S^\top H_S^{-1}z_S=Q_S$. As $B_S=I-(n+1)X_SH_S^{-1}X_S^\top$, this reads
-$Q_S=\{y^\top y+n\,y^\top B_Sy\}/(n+1)$. Since $\{I+(n+1)X_SX_S^\top\}X_S=X_SH_S$, also $\{I+(n+1)X_SX_S^\top\}B_S=I$, so
-$B_S=\{I+(n+1)X_SX_S^\top\}^{-1}\succ0$ and $c_j\ge0$; the same holds at $S^+$, where $X_{S^+}X_{S^+}^\top=X_SX_S^\top+x_jx_j^\top$.
-So the Sherman--Morrison formula gives
+($k+1\le p$). \emph{Determinants.} Put $W_S:=X_SX_S^\top$; then $W_{S^+}=W_S+x_jx_j^\top$, and for $c>0$,
+$(I+cW_S)X_S=X_S(I+cG_S)$ gives $(I+cW_S)^{-1}=I-X_S(G_S+c^{-1}I)^{-1}X_S^\top$ for every model. So
+$a_j=x_j^\top(I+W_S)^{-1}x_j$ and $B_S=(I+(n+1)W_S)^{-1}=I-(n+1)X_SH_S^{-1}X_S^\top\succ0$, $c_j\ge0$. By Sylvester's
+identity $\det(I+cG_S)=\det(I+cW_S)$, and by the determinant lemma
+$\det(I+cW_{S^+})=\det(I+cW_S)\{1+c\,x_j^\top(I+cW_S)^{-1}x_j\}$; at $c=1$ and $c=n+1$ this is
+$\det(I+G_{S^+})=\det(I+G_S)(1+a_j)$ and $\det H_{S^+}=\det H_S\{1+(n+1)c_j\}$. \emph{Fit.} For $v\in\R^{\abs S}$ let
+$f_S(v)=\norm{y-X_Sv}^2+(\norm{X_Sv}^2+\norm v^2)/n$; its minimiser $v$ solves $H_Sv=n\,z_S$, and the minimum is
+$y^\top y-z_S^\top v=y^\top y-n\,z_S^\top H_S^{-1}z_S=Q_S$, that is, $Q_S=\{y^\top y+n\,y^\top B_Sy\}/(n+1)$. For the same
+update, the Sherman--Morrison formula gives
 \[
   B_{S^+}=B_S-\frac{(n+1)B_Sx_jx_j^\top B_S}{1+(n+1)c_j},\qquad Q_S-Q_{S^+}=\frac n{n+1}\,y^\top(B_S-B_{S^+})y=\frac{n\,(x_j^\top B_Sy)^2}{1+(n+1)c_j}=\Delta_j .
 \]
@@ -543,17 +541,17 @@ $\alpha_j:=h_{S,j}^\top\mu$,
 
 \medskip\noindent\textbf{(C.7) A missing true predictor with a large signal amplitude} (A7$'$(a) on the window $u$, A7$'$(b),
 A2). Let $\tilde G:=X_M^\top(I-P_S)X_M$. By (E2), $\lmin(\tilde G)\ge\lmin(G_{S\cup\Sz})\ge(n-1)\lambda_n$. Since
-$(I-P_S)x_l=0$ for $l\in S$: $(I-P_S)\mu=(I-P_S)X_Mt_M$, $r(S)=t_M^\top\tilde Gt_M$, and $d_j\alpha_j=(\tilde Gt_M)_j$ for
-$j\in M$. Let $j^*:=\arg\max_{j\in M}\abs{(\tilde Gt_M)_j}$. Then
+$(I-P_S)x_l=0$ for $l\in S$: $(I-P_S)\mu=(I-P_S)X_Mt_M$, $r(S)=t_M^\top\tilde Gt_M\ge(n-1)\lambda_n\norm{t_M}_2^2$, and
+$d_j\alpha_j=(\tilde Gt_M)_j$ for $j\in M$. Let $j^*:=\arg\max_{j\in M}\abs{(\tilde Gt_M)_j}$. Then
+$r(S)=\sum_{j\in M}t_j(\tilde Gt_M)_j\le\norm{t_M}_1\,d_{j^*}\abs{\alpha_{j^*}}$, $d_{j^*}\le\sqrt{n-1}$ and $\norm{t_M}_2^2\ge\norm{t_M}_1\min_{j\in M}\abs{t_j}$, so
 \begin{multline}\label{A7:amp1}
-  \abs{\alpha_{j^*}}\ \ge\ \frac{\norm{\tilde Gt_M}_2}{\sqrt{\abs M}\sqrt{n-1}}\ \ge\ \frac{(n-1)\lambda_n\norm{t_M}_2}{\sqrt{\abs M}\sqrt{n-1}}\ \ge\ \sqrt{n-1}\,\lambda_n\min_{j\in M}\abs{t_j}\\
+  \abs{\alpha_{j^*}}\ \ge\ \frac{r(S)}{\norm{t_M}_1\sqrt{n-1}}\ \ge\ \frac{(n-1)\lambda_n\norm{t_M}_2^2}{\norm{t_M}_1\sqrt{n-1}}\ \ge\ \sqrt{n-1}\,\lambda_n\min_{j\in M}\abs{t_j}\\
   \ge\ (1-\epsilon_1)\,\varphi\,C_\beta\sqrt{\ell_n},\tag{C.7a}
 \end{multline}
 where the last step holds for $n\ge n_\beta$ (A7$'$(b)) and uses $\lambda_n\ge\varphi^2-(s+u)\epsilon_n$,
 $\abs{t_j}\ge\bbmin\sqrt{1-\epsilon_n}$ and $\varphi\,\bbmin\ge C_\beta\sqrt{\ell_n/n}$, and
-$1-\epsilon_1:=\{1-(s+u)\epsilon_n/\varphi^2\}\sqrt{1-\epsilon_n}\sqrt{(n-1)/n}\to1$. Also
-$r(S)=\sum_{j\in M}t_j(\tilde Gt_M)_j\le\norm{t_M}_1\,\abs{(\tilde Gt_M)_{j^*}}$, $\norm{t_M}_1\le\sqrt s\norm{t_M}_2$ and
-$r(S)\ge(n-1)\lambda_n\norm{t_M}_2^2$, so
+$1-\epsilon_1:=\{1-(s+u)\epsilon_n/\varphi^2\}\sqrt{1-\epsilon_n}\sqrt{(n-1)/n}\to1$. The first bound in~\eqref{A7:amp1},
+$\norm{t_M}_1\le\sqrt s\norm{t_M}_2$ and $\norm{t_M}_2^2\le r(S)/\{(n-1)\lambda_n\}$ give
 \begin{equation}\label{A7:amp2}
   \abs{\alpha_{j^*}}\ \ge\ \frac{r(S)}{\sqrt s\,\norm{t_M}_2\sqrt{n-1}}\ \ge\ \sqrt{\frac{\lambda_n\,r(S)}{s}} .\tag{C.7b}
 \end{equation}
