@@ -1770,3 +1770,10 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
 - **Non-blocking notes to Lean Phase 1B / trim:** AnalyticHelpers.lean (614 lines) is unused by the mains; the FK layer is defined three times; there are 2 file-scoped maxHeartbeats.
   - **HQ decision:** add a Thm 4 NonVacuity witness module, matching Cor 3 and Thm 5. It is a small Opus job, additive only, merged later with its own check.
 - **Pod 4 commit B (49c90ade, A6 only, +48/−67):** merges after its Lean-correspondence check against lean-thm4-original. The freeze hand-off goes to Theory now.
+
+## 2026-12-09 night — Thm12 merge BLOCKED by the pre-merge check (main safe); order swap; new consumer-scan rule
+- **Failure:** cand-all12 (main + Cor2G + Cor3 + Thm4 + Thm12 0452d4495), job 3170256: guard and check FAIL at Cor3/PartIIb.lean:904. The Thm12 rework RE-SIGNED the shared `TS.PD.design_step` and `FDClass` shape, which the frozen Cor 3 uses (D-W3-1). The pod's consumer scan covered deleted names only. The Thm12 verifier is cancelled.
+- **Fix, approved:** restore the original-name statements (preferably as thin wrappers over the new versions), with new versions under new names and no edit to Cor3/*. Then a statement-diff consumer scan, a cold merged-tree FINAL on current main, and a fresh verifier covering all 18 mains plus Cor 3's 24.
+- **Order:** Thm 5 (with Pod 6 B) may merge before Thm12 (with the Pod 2 paper) if its verifier passes first, on a main + Thm 5 candidate. Thm 5 cold FINAL 3170210 PASS (44 mains).
+- **Standing rule:** every Lean consumer scan must also cover CHANGED STATEMENTS of shared declarations, not only deleted names.
+- **Pod 2 paper status:** bundle 88fe6d6b → 2c′ 613a03a8 → 2d ed76a13c, all gated. U4 and U9 are resolved to SAME; the combined build is 168 pp. They wait for Thm12.
