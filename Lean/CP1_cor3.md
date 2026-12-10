@@ -348,3 +348,40 @@ NOTS job **3165929** (`smclean-cor3-chk`, 16 cores, staged cold build), commit
   here when that run lands.
 - The sixth main `cor_coef_IIa_transfer` (§1.2) was added after job 3165929; its first compile is recorded here when
   it lands.
+
+## 6. Proof stage: files, and deviations of the proof route (accepted by HQ, 2026-12-09)
+
+Files (`Lean/SmcBvs/Cor3/`): `Statement.lean` (definitions only), `Norms.lean` (Lemma `A5:N`), `Hellinger.lean` (Lemmas
+`A5:A`, `A5:V`, `A5:PZ`, `A5:M4`, `A5:HL`, `A5:SB`, `A5:ID`), `PostCond.lean` (Lemmas `A5:Q`, `A5:C`, `A5:mix`, the TV
+line, `RnCoef`), `PartIa.lean`, `PartIb.lean`, `PartIIa.lean`, `PartIIb.lean` (one theorem `Cor3.coef_*` per main, same
+statement), `Proof.lean` (the six mains, CP1 headers byte for byte, each closed by `Cor3.coef_*`), `NonVacuity.lean`
+(witnesses, including `cor3_transfer_witness`).
+
+The proofs follow the skeleton of `A5_cor3.tex` (same steps, same lemmas in the same roles, same hypotheses, same
+conclusions). Three places close a bound differently from the paper's text. HQ ruling (2026-12-09, with its Fable and
+Astra consultants): all ACCEPTED, no extra Lean round; for D-W3-1 the paper is aligned to the Lean route (Theory Pod 5,
+commit B at the Cor 3 freeze); the signed statements are untouched. Condition: the final-gate verifier (a fresh
+non-author Fable) checks that the tail route of D-W3-1 proves exactly the paper's claim with the same hypotheses,
+constants and starting index.
+
+- **D-W3-1 ((II-b) Step 2, `R_n = O_P(1)`; `PartIIb.lean`).** Paper: `E[R_n 1_𝓔 | design] ≤ C_R` (Gaussian
+  conditional second moments, mean of `s_y²`), then Markov. Lean: the same design event (Theorem 2's `design_step`,
+  floor `λ_min(G_{S₀}) ≥ (n−1)φ²/4`) and the same deterministic sub-bounds (a)–(f), with the noise handled by an
+  explicit Gaussian tail event given the design (`(X_jᵀε)² ≤ 2t‖X_j‖²` for `j ∈ S₀^𝒞`, `‖Cε‖² ≤ 2(n−1) + 3t`, non-constant
+  response), of conditional probability at least `1 − (2 + 2s_𝒞)e^{−t}` for every design; on both events
+  `R_n ≤ K_det(s_𝒞, 2κ̄, φ/2, t)`. Same hypotheses (A3, window A4, A6, A7′(a), A9′, A10; A7′(b) not used), same law-free
+  `K_R`, `n_R`, same starting index `max{n_{C_q+1}, n_R}`. Reason: no measurability of `R_n` and no conditional-moment
+  lemmas are needed; verified Theorem 2 lemmas are reused. Memo for the paper rewrite:
+  `Lean/tasks/COR3/MEMO_IIb_STEP2.md`.
+- **D-Ib1, D-Ib2 ((I-b) Step 3, centre term; `PartIb.lean`).** Paper: `‖A_n⁻¹ ĉ_{Su}‖` through `A_n⁻¹ → Σ_S⁻¹`, scores
+  centred at `m_S`. Lean: the normal equations `H_S(θ̄_S − θ°) = n X_Sᵀũ − (G_S + I)θ°` with the floor `H_S ⪰ λ_H I`,
+  and Chebyshev on the uncentred scores `x_{ij} u_i` and `∑ u_i` (`x̄_j ∑ u_i` controlled by `|x̄_j − m_j| ≤ 1` on the
+  strong-law event). Same A8(b) moments, same Chebyshev, same strong-law event. D-Ib3: the `O_P` made explicit
+  (`K = 2(V+1)/ε`). Bookkeeping (constants only).
+- **D-PC1, D-PC2, D-PC3 (`PostCond.lean`).** Lemma `A5:C`(ii) is used as an upper bound `condWSq` with a precision
+  floor `H_S ⪰ λ I`, not as the exact trace identity (order `O(1/λ)` kept); the `R` of `cor_coef_IIb` item 3 is that
+  upper bound, `RnCoef` (the statement has `∃ R`); the mixture inequality keeps the weights `Π(S ∣ D)` and does not
+  drop `S = ∅`. Bookkeeping (constants only).
+
+Two one-line compile fixes were made by the lead, not by an author: `PartIIa.lean` l.276 (`zero_le _` → `zero_le`)
+and `PartIIb.lean` `iib_pr_le` (`div_div_eq_mul_div` twice before `ring`).
