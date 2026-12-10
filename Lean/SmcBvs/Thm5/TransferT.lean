@@ -3,6 +3,7 @@ import SmcBvs.Thm5.AbstractTransfer
 import SmcBvs.Thm5.FirstVisit
 import SmcBvs.Thm4.Structure
 import SmcBvs.Thm4.GlueKernel
+import SmcBvs.Thm4.GlueBackward
 
 /-!
 # Theorem 5, Part T(1), T(2), T(3) at fixed data, for the concrete island sampler
@@ -20,11 +21,13 @@ T(3) (l.265–295).
   `Thm5/AbstractTransfer.lean` and the kernel-level facts of `Thm5/FirstVisit.lean` (`piBar_eRec_le`,
   `KT_visit_claim_ite`, `piBar_nonvisit_le'`, `eRec_mem_Icc`).
 
-**Temporary hypothesis H.** The three final lemmas carry one extra explicit argument
-`H : Thm4.Structure.DrawBackwardHyp.{w} D ss` (Lemma 0 at the cursor machine: the backward sampler as a stream step),
-needed by `Structure.islandFlowRun`. Its discharge (`Wave4.drawBackwardHyp D hD ss`, Thm 4's `GlueBackward.lean`) is
-not merged yet; once it is, `H` is replaced by that term (one line per lemma) and the statements coincide with the
-mains of `Thm5/Proof.lean`. The kernel hypothesis is discharged by `Thm4.Wave4.kernelStepHyp`.
+The statements of the three final lemmas are exactly those of the mains of `Thm5/Proof.lean`. The two hypothesis
+packages of `Structure.islandFlowRun` are discharged by Theorem 4: `Thm4.Wave4.drawBackwardHyp` (`GlueBackward.lean`)
+and `Thm4.Wave4.kernelStepHyp` (`GlueKernel.lean`).
+
+Convention: tests on records are typed at `TerminalRecord p (mStar p ss.B) (calL c)` (the element type of
+`islandTerms`); `Structure.Record ss c.1` is the same type up to unfolding `calL`, so steps that cross the two
+spellings are closed by `exact` (default transparency), not by `rw`.
 -/
 
 noncomputable section
@@ -79,6 +82,12 @@ theorem lsum_abs_le {α : Type*} (l : List α) (f : α → ℝ) :
   | cons b l ih =>
     simp only [List.map_cons, List.sum_cons]
     exact (abs_add_le _ _).trans (add_le_add le_rfl ih)
+
+theorem lmap_map {α β : Type*} (l : List α) (g : α → β) (h : β → ℝ) :
+    ((l.map g).map h).sum = (l.map fun x => h (g x)).sum := by
+  induction l with
+  | nil => rfl
+  | cons a l ih => simp only [List.map_cons, List.sum_cons, ih]
 
 theorem lmean_mem {α : Type*} (l : List α) {N : ℕ} (hl : l.length = N) (hN : 0 < N) {f : α → ℝ}
     (h : ∀ x, f x ∈ Set.Icc (0 : ℝ) 1) : (l.map f).sum / N ∈ Set.Icc (0 : ℝ) 1 := by
@@ -279,23 +288,23 @@ def visF {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (L : ℕ) (z : Fins
   if visitRec z ρs then eRec D ss L z ρs else 0
 
 /-- The visit indicator `V` on records. -/
-def visG {p m L : ℕ} (z : Finset (Fin p)) (ρs : TerminalRecord p m L) : ℝ := if visitRec z ρs then 1 else 0
+def visG {p m : ℕ} (L : ℕ) (z : Finset (Fin p)) (ρs : TerminalRecord p m L) : ℝ := if visitRec z ρs then 1 else 0
 
 /-- The non-visit indicator `1 - V` on records. -/
-def visN {p m L : ℕ} (z : Finset (Fin p)) (ρs : TerminalRecord p m L) : ℝ := if visitRec z ρs then 0 else 1
+def visN {p m : ℕ} (L : ℕ) (z : Finset (Fin p)) (ρs : TerminalRecord p m L) : ℝ := if visitRec z ρs then 0 else 1
 
 /-- The visit share `N⁻¹ ∑_i V_i = 1 - ν_r`. -/
 theorem visit_mean_eq {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (c : Calib) (z : Finset (Fin p))
     (u : ℕ → ℝ) :
-    ((islandTerms D ss c u).map (visG z)).sum / calN c = 1 - nuIsland D ss c z u := by
+    ((islandTerms D ss c u).map (visG (calL c) z)).sum / calN c = 1 - nuIsland D ss c z u := by
   have hN : (0 : ℝ) < calN c := by exact_mod_cast calN_pos c
-  have hf : (visG z : TerminalRecord p (mStar p ss.B) (calL c) → ℝ) =
-      fun ρs => (fun _ => (1 : ℝ)) ρs - visN z ρs := by
+  have hf : (visG (calL c) z : TerminalRecord p (mStar p ss.B) (calL c) → ℝ) =
+      fun ρs => (fun _ => (1 : ℝ)) ρs - visN (calL c) z ρs := by
     funext ρs
     unfold visG visN
     split_ifs <;> norm_num
-  have hs := lsum_sub (islandTerms D ss c u) (fun _ => (1 : ℝ)) (visN z)
-  show _ = 1 - ((islandTerms D ss c u).map (visN z)).sum / calN c
+  have hs := lsum_sub (islandTerms D ss c u) (fun _ => (1 : ℝ)) (visN (calL c) z)
+  show _ = 1 - ((islandTerms D ss c u).map (visN (calL c) z)).sum / calN c
   rw [hf, hs, lsum_const, islandTerms_length, mul_one, sub_div, div_self hN.ne']
 
 /-! ## 3. Identification of the concrete run -/
@@ -363,10 +372,15 @@ variable {Ω : Type w} [MeasurableSpace Ω]
 theorem estimate_eq {n p R : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
     (H : Structure.DrawBackwardHyp.{w} D ss) (c : Calib) (hK : Structure.KernelStepHyp D ss c.1)
     (P : Measure Ω) [IsProbabilityMeasure P] (U : Ω → Fin R → ℕ → ℝ)
-    (hU : ∀ r, IsIIDUniformStream P fun ω => U ω r) (r : Fin R) (h : Structure.Record ss c.1 → ℝ) (ω : Ω) :
+    (hU : ∀ r, IsIIDUniformStream P fun ω => U ω r) (r : Fin R)
+    (h : TerminalRecord p (mStar p ss.B) (calL c) → ℝ) (ω : Ω) :
     (Structure.concreteDynamics D hD ss c.1 hK).estimate (Structure.islandFlowRun D hD ss H c hK P U hU r) h ω =
       ((islandTerms D ss c (U ω r)).map h).sum / calN c := by
-  rw [Structure.islandFlowRun_estimate_general, islandTerms_eq, List.map_map] <;> rfl
+  have e1 := Structure.islandFlowRun_estimate_general D hD ss H c hK P U hU r h ω
+  have e2 := lmap_map (Structure.terminalRows D ss c (U ω r))
+    (fun row (s : Fin (calL c + 5)) => row.getD s.val (dfltRec p ss.B)) h
+  rw [islandTerms_eq]
+  exact e1.trans (congrArg (· / (calN c : ℝ)) e2.symm)
 
 /-- `W` of the abstract run is `W_r` almost surely. -/
 theorem W_ae {n p R : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
@@ -411,7 +425,8 @@ theorem W_fun {n p R : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSetti
 theorem W_mul_mean {n p R : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
     (H : Structure.DrawBackwardHyp.{w} D ss) (c : Calib) (hK : Structure.KernelStepHyp D ss c.1)
     (P : Measure Ω) [IsProbabilityMeasure P] (U : Ω → Fin R → ℕ → ℝ)
-    (hU : ∀ r, IsIIDUniformStream P fun ω => U ω r) (r : Fin R) (f : Structure.Record ss c.1 → ℝ) :
+    (hU : ∀ r, IsIIDUniformStream P fun ω => U ω r) (r : Fin R)
+    (f : TerminalRecord p (mStar p ss.B) (calL c) → ℝ) :
     Integrable (fun ω => Wr D ss c (U ω) r * (((islandTerms D ss c (U ω r)).map f).sum / calN c)) P ∧
       ∫ ω, Wr D ss c (U ω) r * (((islandTerms D ss c (U ω r)).map f).sum / calN c) ∂P =
         ∑ ρs, piBar D ss c.1 ρs * f ρs := by
@@ -424,13 +439,16 @@ theorem W_mul_mean {n p R : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sampler
     rw [hω, estimate_eq D hD ss H c hK P U hU r f ω]
   refine ⟨((Structure.concreteDynamics D hD ss c.1 hK).integrable_terminal
     (Structure.islandFlowRun D hD ss H c hK P U hU r) (terminalTest f) (fun w s => w * s)).congr hae, ?_⟩
-  rw [← integral_congr_ae hae, T5.FK_terminal, muT_mean]
+  rw [← integral_congr_ae hae]
+  exact (T5.FK_terminal (Structure.concreteDynamics D hD ss c.1 hK)
+    (Structure.islandFlowRun D hD ss H c hK P U hU r) f).trans (muT_mean D hD ss c.1 hK f)
 
 /-- Integrability of every terminal estimate. -/
 theorem estimate_integrable {n p R : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
     (H : Structure.DrawBackwardHyp.{w} D ss) (c : Calib) (hK : Structure.KernelStepHyp D ss c.1)
     (P : Measure Ω) [IsProbabilityMeasure P] (U : Ω → Fin R → ℕ → ℝ)
-    (hU : ∀ r, IsIIDUniformStream P fun ω => U ω r) (r : Fin R) (f : Structure.Record ss c.1 → ℝ) :
+    (hU : ∀ r, IsIIDUniformStream P fun ω => U ω r) (r : Fin R)
+    (f : TerminalRecord p (mStar p ss.B) (calL c) → ℝ) :
     Integrable (fun ω => (Structure.concreteDynamics D hD ss c.1 hK).estimate
       (Structure.islandFlowRun D hD ss H c hK P U hU r) f ω) P :=
   (Structure.concreteDynamics D hD ss c.1 hK).integrable_terminal
@@ -487,11 +505,11 @@ open SmcBvs.Thm4 TransferT
 
 universe w
 
-/-- **Theorem 5, T(1)** (statement of `thm_bridge_T1`, plus the temporary hypothesis `H`). -/
+/-- **Theorem 5, T(1)** (the statement of `thm_bridge_T1`). -/
 theorem thm_bridge_T1 {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p) (c : Calib)
     {R : ℕ} (hR : 1 ≤ R) {Ω' : Type w} [MeasurableSpace Ω'] (P : Measure Ω') (hP : IsProbabilityMeasure P)
     (U : Ω' → Fin R → ℕ → ℝ) (hU : ∀ r, IsIIDUniformStream P fun ω => U ω r)
-    (z : Finset (Fin p)) (hz : z ∈ Omega D) (H : Structure.DrawBackwardHyp.{w} D ss) :
+    (z : Finset (Fin p)) (hz : z ∈ Omega D) :
     -- Step 0 (every outcome)
     (∀ ω r, errIsland D ss c z (U ω) r ≤ eBar D ss c z (U ω r) ∧
       0 ≤ eBar D ss c z (U ω r) ∧ eBar D ss c z (U ω r) ≤ 1) ∧
@@ -519,6 +537,7 @@ theorem thm_bridge_T1 {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sample
       P {ω | θ < errPool D ss c z (U ω) ∧ ∀ r, a ≤ Wr D ss c (U ω) r}
         ≤ ENNReal.ofReal (((ss.B : ℝ) + 5) * deltaZ D z / (a * θ))) := by
   haveI := hP
+  have H := Wave4.drawBackwardHyp.{w} D hD ss
   have hK := Wave4.kernelStepHyp D hD ss c.1
   have hR' : (0 : ℝ) < R := by exact_mod_cast hR
   have hR0 : 0 < R := by omega
@@ -535,7 +554,6 @@ theorem thm_bridge_T1 {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sample
     have hm := T5.T1_mean (Structure.concreteDynamics D hD ss c.1 hK)
       (Structure.islandFlowRun D hD ss H c hK P U hU r) (e := eRec D ss (calL c) z)
       (fun b => FirstVisit.eRec_mem_Icc D hD ss _ z b)
-    rw [muT_mean] at hm
     calc ∫ ω, errIsland D ss c z (U ω) r ∂P
         ≤ ∫ ω, (Structure.concreteDynamics D hD ss c.1 hK).estimate
             (Structure.islandFlowRun D hD ss H c hK P U hU r) (eRec D ss (calL c) z) ω ∂P :=
@@ -543,8 +561,8 @@ theorem thm_bridge_T1 {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sample
             (errIsland_le_eBar D hD ss c z (U ω) r).trans_eq
               (estimate_eq D hD ss H c hK P U hU r (eRec D ss (calL c) z) ω).symm
       _ ≤ _ := hm
-      _ ≤ ((ss.B : ℝ) + 5) * deltaZ D z + ∫ ω, max (1 - Wr D ss c (U ω) r) 0 ∂P := by
-          exact add_le_add hπe (le_of_eq hk2.symm)
+      _ ≤ ((ss.B : ℝ) + 5) * deltaZ D z + ∫ ω, max (1 - Wr D ss c (U ω) r) 0 ∂P :=
+          add_le_add ((muT_mean D hD ss c.1 hK (eRec D ss (calL c) z)).le.trans hπe) (le_of_eq hk2.symm)
   refine ⟨fun ω r => ⟨errIsland_le_eBar D hD ss c z (U ω) r, (eBar_mem D hD ss c z (U ω r)).1,
       (eBar_mem D hD ss c z (U ω r)).2⟩,
     fun ω => errPool_le_avg D ss c z hR (U ω),
@@ -559,14 +577,14 @@ theorem thm_bridge_T1 {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sample
       (fun ω => errIsland D ss c z (U ω) r)
       (fun ω => (errIsland_le_eBar D hD ss c z (U ω) r).trans_eq
         (estimate_eq D hD ss H c hK P U hU r (eRec D ss (calL c) z) ω).symm) ha hθ
-    rw [muT_mean] at hm
     have hset := measure_congr_fun P (W_ae D hD ss H c hK P U hU r)
       (fun ω w => θ < errIsland D ss c z (U ω) r ∧ a ≤ w)
     calc P {ω | θ < errIsland D ss c z (U ω) r ∧ a ≤ Wr D ss c (U ω) r}
         = P {ω | θ < errIsland D ss c z (U ω) r ∧ a ≤ (Structure.concreteDynamics D hD ss c.1 hK).W
             ((Structure.islandFlowRun D hD ss H c hK P U hU r).particles ω)} := hset.symm
       _ ≤ _ := le_ofReal_of_real_le P _
-          (hm.trans (div_le_div_of_nonneg_right hπe (mul_pos ha hθ).le))
+          (hm.trans (div_le_div_of_nonneg_right
+            ((muT_mean D hD ss c.1 hK (eRec D ss (calL c) z)).le.trans hπe) (mul_pos ha hθ).le))
   · -- `E D`
     refine ⟨errPool_integrable D hD ss H c hK P U hU hR z, ?_⟩
     have hi : ∀ r, Integrable (fun ω => errIsland D ss c z (U ω) r) P := fun r => (hEr r).1
@@ -588,25 +606,26 @@ theorem thm_bridge_T1 {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sample
       (fun ω => (errPool_le_avg_eBar D hD ss c z hR (U ω)).trans_eq
         (congrArg (fun t => t / (R : ℝ)) (Finset.sum_congr rfl fun r _ =>
           (estimate_eq D hD ss H c hK P U hU r (eRec D ss (calL c) z) ω).symm))) ha hθ
-    rw [muT_mean] at hm
     have hset := measure_congr_fun P (W_ae_all D hD ss H c hK P U hU)
       (fun ω w => θ < errPool D ss c z (U ω) ∧ ∀ r, a ≤ w r)
     calc P {ω | θ < errPool D ss c z (U ω) ∧ ∀ r, a ≤ Wr D ss c (U ω) r}
         = P {ω | θ < errPool D ss c z (U ω) ∧ ∀ r, a ≤ (Structure.concreteDynamics D hD ss c.1 hK).W
             ((Structure.islandFlowRun D hD ss H c hK P U hU r).particles ω)} := hset.symm
       _ ≤ _ := le_ofReal_of_real_le P _
-          (hm.trans (div_le_div_of_nonneg_right hπe (mul_pos ha hθ).le))
+          (hm.trans (div_le_div_of_nonneg_right
+            ((muT_mean D hD ss c.1 hK (eRec D ss (calL c) z)).le.trans hπe) (mul_pos ha hθ).le))
 
-/-- **Theorem 5, T(2)** (statement of `thm_bridge_T2`, plus the temporary hypothesis `H`). -/
+/-- **Theorem 5, T(2)** (the statement of `thm_bridge_T2`). -/
 theorem thm_bridge_T2 {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p) (c : Calib)
     {R : ℕ} (hR : 1 ≤ R) {Ω' : Type w} [MeasurableSpace Ω'] (P : Measure Ω') (hP : IsProbabilityMeasure P)
     (U : Ω' → Fin R → ℕ → ℝ) (hU : ∀ r, IsIIDUniformStream P fun ω => U ω r)
-    (z : Finset (Fin p)) (hz : z ∈ Omega D) (H : Structure.DrawBackwardHyp.{w} D ss) :
+    (z : Finset (Fin p)) (hz : z ∈ Omega D) :
     (∀ r, Integrable (fun ω => max (1 - Wr D ss c (U ω) r) 0) P ∧
       ∫ ω, max (1 - Wr D ss c (U ω) r) 0 ∂P ≤ piPost D z * max (o0Z D ss z) (rhoZ D z)) ∧
     (∀ r, Integrable (fun ω => |Wr D ss c (U ω) r - 1|) P ∧
       ∫ ω, |Wr D ss c (U ω) r - 1| ∂P ≤ 2 * piPost D z * max (o0Z D ss z) (rhoZ D z)) := by
   haveI := hP
+  have H := Wave4.drawBackwardHyp.{w} D hD ss
   have hK := Wave4.kernelStepHyp D hD ss c.1
   refine ⟨fun r => ?_, fun r => ?_⟩
   · obtain ⟨h1, h2⟩ := W_fun D hD ss H c hK P U hU r (fun w => max (1 - w) 0)
@@ -620,11 +639,11 @@ theorem thm_bridge_T2 {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sample
     rw [pi_mass_z D hD ss hz, o0_eq D hD ss hz, rho_eq D hD ss hz, ← mul_assoc] at h3
     exact ⟨h1, h2.trans_le h3⟩
 
-/-- **Theorem 5, T(3)** (statement of `thm_bridge_T3`, plus the temporary hypothesis `H`). -/
+/-- **Theorem 5, T(3)** (the statement of `thm_bridge_T3`). -/
 theorem thm_bridge_T3 {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p) (c : Calib)
     {R : ℕ} (hR : 1 ≤ R) {Ω' : Type w} [MeasurableSpace Ω'] (P : Measure Ω') (hP : IsProbabilityMeasure P)
     (U : Ω' → Fin R → ℕ → ℝ) (hU : ∀ r, IsIIDUniformStream P fun ω => U ω r)
-    (z : Finset (Fin p)) (hz : z ∈ Omega D) (H : Structure.DrawBackwardHyp.{w} D ss) :
+    (z : Finset (Fin p)) (hz : z ∈ Omega D) :
     (∀ ω, 0 ≤ Uvis D ss c z (U ω) ∧ Uvis D ss c z (U ω) ≤ 1) ∧
     (∀ ω, errPool D ss c z (U ω) ≤ nuPool D ss c z (U ω) + Uvis D ss c z (U ω)) ∧
     (Integrable (fun ω => Uvis D ss c z (U ω)) P ∧ Integrable (fun ω => nuPool D ss c z (U ω)) P ∧
@@ -633,11 +652,12 @@ theorem thm_bridge_T3 {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sample
     (∀ r, Integrable (fun ω => Wr D ss c (U ω) r * nuIsland D ss c z (U ω r)) P ∧
       ∫ ω, Wr D ss c (U ω) r * nuIsland D ss c z (U ω r) ∂P ≤ deltaZ D z) := by
   haveI := hP
+  have H := Wave4.drawBackwardHyp.{w} D hD ss
   have hK := Wave4.kernelStepHyp D hD ss c.1
   have hR' : (0 : ℝ) < R := by exact_mod_cast hR
   have hN : (0 : ℝ) < calN c := by exact_mod_cast calN_pos c
   -- the three tests on records
-  have hiF : ∀ f : Structure.Record ss c.1 → ℝ, ∀ r, Integrable (fun ω =>
+  have hiF : ∀ f : TerminalRecord p (mStar p ss.B) (calL c) → ℝ, ∀ r, Integrable (fun ω =>
       (Structure.concreteDynamics D hD ss c.1 hK).estimate
         (Structure.islandFlowRun D hD ss H c hK P U hU r) f ω) P :=
     fun f r => estimate_integrable D hD ss H c hK P U hU r f
@@ -648,29 +668,32 @@ theorem thm_bridge_T3 {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sample
     show (∑ r, visSum D ss c z (U ω r)) / (R * calN c) = (∑ r, visSum D ss c z (U ω r) / calN c) / R
     rw [← Finset.sum_div, div_div, mul_comm (calN c : ℝ)]
   have hνeq : ∀ ω, nuPool D ss c z (U ω) = pooled (fun r ω => (Structure.concreteDynamics D hD ss c.1 hK).estimate
-      (Structure.islandFlowRun D hD ss H c hK P U hU r) (visN z) ω) ω := fun ω => by
+      (Structure.islandFlowRun D hD ss H c hK P U hU r) (visN (calL c) z) ω) ω := fun ω => by
     unfold pooled
-    simp only [estimate_eq D hD ss H c hK P U hU _ (visN z) ω]
+    simp only [estimate_eq D hD ss H c hK P U hU _ (visN (calL c) z) ω]
     rfl
   have hVeq : ∀ ω, pooled (fun r ω => (Structure.concreteDynamics D hD ss c.1 hK).estimate
-      (Structure.islandFlowRun D hD ss H c hK P U hU r) (visG z) ω) ω = 1 - nuPool D ss c z (U ω) := fun ω => by
+      (Structure.islandFlowRun D hD ss H c hK P U hU r) (visG (calL c) z) ω) ω = 1 - nuPool D ss c z (U ω) := fun ω => by
     unfold pooled nuPool
-    simp only [estimate_eq D hD ss H c hK P U hU _ (visG z) ω]
-    rw [Finset.sum_congr rfl fun r _ => visit_mean_eq D ss c z (U ω r), Finset.sum_sub_distrib,
+    simp only [estimate_eq D hD ss H c hK P U hU _ (visG (calL c) z) ω]
+    have hs : ∀ r, ((islandTerms D ss c (U ω r)).map (visG (calL c) z)).sum / calN c =
+        1 - nuIsland D ss c z (U ω r) := fun r => visit_mean_eq D ss c z (U ω r)
+    simp only [hs]
+    rw [Finset.sum_sub_distrib,
       Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one, sub_div, div_self hR'.ne']
-  have hpool : ∀ f : Structure.Record ss c.1 → ℝ, Integrable (pooled (fun r ω =>
+  have hpool : ∀ f : TerminalRecord p (mStar p ss.B) (calL c) → ℝ, Integrable (pooled (fun r ω =>
       (Structure.concreteDynamics D hD ss c.1 hK).estimate
         (Structure.islandFlowRun D hD ss H c hK P U hU r) f ω)) P :=
     fun f => (integrable_finsetSum _ fun r _ => hiF f r).div_const _
   have hiU : Integrable (fun ω => Uvis D ss c z (U ω)) P :=
     (hpool (visF D ss (calL c) z)).congr (ae_of_all _ fun ω => (hUeq ω).symm)
   have hiν : Integrable (fun ω => nuPool D ss c z (U ω)) P :=
-    (hpool (visN z)).congr (ae_of_all _ fun ω => (hνeq ω).symm)
+    (hpool (visN (calL c) z)).congr (ae_of_all _ fun ω => (hνeq ω).symm)
   refine ⟨fun ω => Uvis_mem D hD ss c z hR (U ω), fun ω => errPool_le_nu_U D hD ss c z hR (U ω),
     ⟨hiU, hiν, ?_⟩, fun r => ?_⟩
   · have hclaim : ∀ x : Structure.State D,
         ((Structure.concreteDynamics D hD ss c.1 hK).KT x).mean (visF D ss (calL c) z) ≤
-          min 1 (((ss.B : ℝ) + 5) * rhoZ D z) * ((Structure.concreteDynamics D hD ss c.1 hK).KT x).mean (visG z) :=
+          min 1 (((ss.B : ℝ) + 5) * rhoZ D z) * ((Structure.concreteDynamics D hD ss c.1 hK).KT x).mean (visG (calL c) z) :=
       fun x => FirstVisit.KT_visit_claim_ite D hD ss hz (glL c.1) x.val
     have hb := T5.T3_pooled (Structure.concreteDynamics D hD ss c.1 hK)
       (fun r => Structure.islandFlowRun D hD ss H c hK P U hU r) hclaim
@@ -684,7 +707,7 @@ theorem thm_bridge_T3 {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sample
           congrArg (fun t => min 1 (((ss.B : ℝ) + 5) * rhoZ D z) * t) (integral_congr_ae (ae_of_all _ hVeq))
       _ = (1 - ∫ ω, nuPool D ss c z (U ω) ∂P) * min 1 (((ss.B : ℝ) + 5) * rhoZ D z) := by
           rw [integral_sub (integrable_const 1) hiν, hc, mul_comm]
-  · obtain ⟨h1, h2⟩ := W_mul_mean D hD ss H c hK P U hU r (visN z)
+  · obtain ⟨h1, h2⟩ := W_mul_mean D hD ss H c hK P U hU r (visN (calL c) z)
     exact ⟨h1, h2.trans_le (FirstVisit.piBar_nonvisit_le' D hD ss z c.1)⟩
 
 end SmcBvs.T5
