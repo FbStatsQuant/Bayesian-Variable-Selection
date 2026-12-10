@@ -11,6 +11,7 @@ l.266–268), conditions `sections/03_assumptions.tex` (Table `\label{tab:smc-ro
 `appendix/A6_thm4.tex` (rendered **§A.7**, `\label{app:thm4}`), department source `Theory_work/Dept/t4/THM4.md`.
 Lean files:
 - `Lean/SmcBvs/Thm4/Statement.lean` — 100% sorry-free definitions and structures (imports only `SmcBvs.Posterior.ClosedForm` and `SmcBvs.Probability.Gaussian`).
+- `Lean/SmcBvs/Thm4/NonVacuity.lean` — added after the freeze (additive; `Statement.lean` and `Proof.lean` unchanged): non-vacuity witnesses for the 9 mains, see §3.
 - `Lean/SmcBvs/Thm4/Proof.lean` — 9 main theorem declarations against `SmcBvs.Thm4.Statement` (bodies `sorry` at CP1; wired alongside `Statement` in `Lean/SmcBvs.lean`, matching `ThmD`/`ThmS`/`Cor2G`).
 
 **Manuscript vs `THM4.md`.** The two statements agree clause by clause (checked: Parts 1–5, Random calibration,
