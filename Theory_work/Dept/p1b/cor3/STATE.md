@@ -138,6 +138,9 @@ ef to PZ/SB/ID. Lemma numbers shift (Lean cites none). LEAN_MEMO = hand-off memo
      design_step/ldes_window uses window A5; A7′(b) still unused); (b) a K_R/n_R correspondence TABLE in LEAN_MEMO (paper
      unchanged); (c) Lean's R is an upper bound of the paper's R_n ("bounded by", never "equal"). Opus CP worker running;
      then a non-author Fable CT re-gate with (a)–(c) explicit, plus lockcheck and build.
+     RESULT: B-r2 drafted @ 56a8776a6; re-gate PASS, no required fixes (`review/GATE_B_R2.md`). K_R ruling: the paper's K_R = Lean's KR
+     (the same expression); only n_ε → n_R → the start index differ (paper ≤ Lean), all law-free. Build 175 pp 0/0/0/0; lockcheck PASS.
+     HELD for `lean-cor3-original`.
 5. Delivery: —
 
 ## Hard clocks
