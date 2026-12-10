@@ -1748,3 +1748,15 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - U4 (paper "any C_X ≥ C_X°" vs Lean C_X°): ACCEPT; follow-up 2c′ states the lemma at C_X° if that shortens it.
   - U9 (size test, Step 3(c) of the core lemma; paper and Lean integrate in a different order): fails rule criterion (i). It is a temporary documented difference, not blocking. Follow-up 2c′ rewrites it on the Lean route if that is no longer; otherwise HQ rules on the line count.
 - 2c′ (zero-Lean, after the bundle) also carries the P1 wording and the M1 HANDOFF line. L1/L2 (PAPER_DELTA SH-O1a, Size/Tail docstring) go to the Lean doc pass.
+
+## 2026-12-09 night — Cor 2G (Lean + paper) and Cor 3 (Lean + paper B) MERGED; paper 172 pp
+- **Lean P1B Cor 2G merged (ff80d2be).** Verifier 3168936 PASS; merged-tree check 3169980 (main + Cor2G) PASS. The base/extra flags are artefacts of the reused Cor 3 script: the expected Part1 diff, and Cor 3 witnesses absent from that candidate.
+  - **Tag lean-cor2g-short at 89e15270.** The branch head 000d253a only adds docs/evidence (N5 fixed).
+- **Pod 1 (Cor 2G paper) merged (46b5dec4, from 9d16314c):** A4 part1, part2 and refs.bib. SC(c) is accepted under the route rule; N2/N3 are onset-only.
+- **Lean Cor 3 merged (df919d4a).** FINAL 3168256; verifier 3169736 PASS; merged-tree check 3169988 (main + Cor2G + Cor3) PASS. HQ verified that the Lean tree of main after both merges equals cand-cor2g-cor3 (0 diff in Lean/SmcBvs, SmcBvs.lean and check.sh).
+  - **Tag lean-cor3-original at 41ab0e02.** The branch head b3251bb3 differs only in docs.
+- **Pod 5 commit B-r2 merged (from 5506bf65):** A5 only (+84/−115). (II-b) Step 2 follows the Lean route (D-W3-1). Verifier notes (a)–(c) are applied; non-author Fable CT PASS (GATE_B_R2.md). The superseded branch theory/p1b-cor3-B (9fbbe06e) must NOT be merged.
+  - **Annotation to the earlier entry ("K_R differs numerically"):** this was true of the commit-A text (2C_R/ε). After B, the paper's K_R = K(t_ε) is the same expression as Lean's KR (PartIIb:1042). Only n_ε → n_R → the start index differ (paper ≤ Lean); all are law-free and none is printed in signed text.
+- **HQ's clean 3-pass build of main: 172 pp, 0/0/0** (243 at the campaign start).
+- **Pod 2 working-tree question resolved:** the edits were Pod 2's own worker applying the gate's texts, committed in b9ea406b. Manuscript 88fe6d6b = b9ea406b; nothing uncommitted.
+- **Remaining tonight:** Thm 4 (verifier), then Thm12 + Pod 2 bundle (last). Thm 5: all 17 mains proved; cold FINAL 3170210 running.
