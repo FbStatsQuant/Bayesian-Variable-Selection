@@ -1682,3 +1682,12 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - Removed: the printing \todo, and a false sentence in (II-b) Step 3.
 - **Remark 1, internal route: ACCEPTED.** The internal Claim changes from "Π{‖β−β^C‖₂>¼ | D_n} ≥ ½ with probability → 1" to "Var(β₁ | T, D_n) → 1 in probability, with Π{·} ≥ 2Φ̄(√2/2) − o_P(1) > 0.47". The signed B2 remark 1 claims only that the variance tends to 1 and that there is no contraction. Both still follow, and B2 is byte-identical. The ½ appears only in the working proof COR3.md l.756, not in signed paper text.
 - **Commit B** ((II-b) Step 2 via the Lean route, and the I-b Step 3, A5:C(ii) and fold items) is held for the lean-cor3-original tag.
+
+## 2026-12-09 late evening — Lean P1B Thm 3 + Cor 2 (B3) FROZEN and MERGED; COR3.md note merged
+- **B3 merged (a3a97aa8):** branch lean/p1b-thm3-cor2, verified Lean tree 1cb1e52b.
+  - Gates: cold FINAL 3168044 PASS; fresh non-author Fable CT verifier with its own cold job 3168743 PASS (locks, check, extra and guard all PASS; 9066 jobs; 18 mains on the 3 standard axioms).
+  - The ThmM tree and the Cor2 Statement/Proof blobs are identical to the original tags. The only library change is Cor2/LemmaR.lean: 65 = 65 declarations with the same names, body 53 → 34 lines (the transfer loss is taken once via outerExpLE_comp, then Markov at ½). The route matches HANDOFF §(d) B3 (a95c7515). Ledger −18 confirmed.
+  - Main had no Lean change since 8701b940, so the FINAL is a merged-tree check (first merge after it).
+  - **Tags: lean-thm3-short and lean-cor2-short at 1cb1e52b.**
+- **COR3.md dated note (a0b7e10d, fast-forward):** 4 added lines after the Note 1 Claim (l.756) recording Pod 5's Remark 1 route (≥ 2Φ̄(√2/2) − o_P(1) > 0.47). Notes only; the signed claim is untouched; no Manuscript or Lean change.
+- **Next merges** (P1B-Cor2G, Cor 3) need the Lean manager's combined cold FINAL on the new main.
