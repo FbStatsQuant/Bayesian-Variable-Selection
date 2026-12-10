@@ -1,6 +1,6 @@
 # Phase 1B Status: Corollary 2G Part I (`lean/p1b-cor2g`)
 
-- **Updated:** 2026-12-09 18:15 CT
+- **Updated:** 2026-12-09 18:20 CT
 - **NOTS access:** direct ssh from the desktop fails since ~17:02 CT; use `ssh -J owls nots` (manager, 17:20 CT). Overnight caps to ~08:00 CST 12-10: `LEAN_JOBS_MAX=10`, `LEAN_CORES_MAX=160`, no duplicates, all jobs end before 08:00; Owls only when the manager allocates it.
 - **Pod lead:** Fable 5.2 on Claude Personal (effort high) from 16:55 CT (owner order; no antigravity/Neon agents)
 - **Branch:** `lean/p1b-cor2g`
@@ -12,6 +12,13 @@
   - Warm job `3167994` (`smclean-p1bc2g-iter`, queue `p1bc2g_iter_b`, node bc12u31n2): warm build of `SmcBvs.Cor2G.Proof` at `301024d02` **PASS (rc 0, 0 errors)** — every Part I module and `Cor2G/Proof` compile on the v5 route. Request `r02-prune` (`2bb144ca8`, after dead-code removal) in progress.
   - Old warm job `3167765` (slow node bc12u33n3): STOP file set; exits by itself.
   - Scripts (copies of record under `Lean/scripts/nots/`): `p1bc2g_stage_job.sh` (cold targets), `p1bc2g_iter_job.sh` (warm queue), `p1bc2g_final_job.sh` (cold FINAL: Cor2G lock + `statement_guard.sh` + `check.sh`). All exclude `bc12u33n[1-4]` and trap TERM/INT.
+
+## RESUME POINT (written 18:20 CT for the lead's provider switch)
+- **Lean tree to gate:** `89e152702` (`lean/p1b-cor2g`). Everything compiles; warm `check.sh` pre-run (request `r03-check` at `bb3edc69d`, same Lean sources) = **CHECK PASSED (final mode)**, 18 mains on `[propext, Classical.choice, Quot.sound]`.
+- **Cold FINAL job:** `3168302` (`smclean-p1bc2g-final`, label `final2`, node bc12u15n3, started ~18:16). Log `/scratch/fb31/smc_lean/logs/p1bc2g-final-final2-3168302.out`; last line `SUMMARY final2 <sha> guard=… check=… closure=…`; closure list `…-cor2g_closure.txt`. (`3168265` = first FINAL submission, cancelled by me after 1 min to add the closure guard; cleaned up.)
+- **Warm job:** `3167994`, queue `/scratch/fb31/smc_lean/p1bc2g_iter_b` (`req/`, `out/`, `done/`; idle exit 40 min after the last request, last served 18:14). If a fix is needed and it has exited, resubmit: `nots_submit.sh p1bc2g_iter_job.sh p1b_cor2g <sha> 2400 SmcBvs.Cor2G.Proof b`.
+- **NOTS access:** `ssh -J owls nots '<cmd>'`; checkout `/scratch/fb31/smc_lean/p1b_cor2g` (fetch + `git checkout <sha>` on the login node before any submit).
+- **Left to do:** read `3168302`. If `guard=PASS check=PASS closure=PASS`: update LEDGER (final per-file table) and this file, push, send the final report to the manager (branch + SHA + log + ledger + consumer scan), then STOP (no tags). If the closure guard fails only because a closure module differs on this branch, compare hashes against the base before changing anything. No workers are running.
 
 ## Dead-code removal (`2bb144ca8`)
 - 42 Part I declarations with no reference anywhere in `Lean/SmcBvs` (fixed point over 4 rounds; list in `evidence/PRUNE_LIST.txt`) and the private `ElabCheck` scaffolding of `Core.lean` (130 lines) removed: 752 raw lines. Kept on purpose: `WTF_union_eq_add_WJF` (the (1.1) corollary).
