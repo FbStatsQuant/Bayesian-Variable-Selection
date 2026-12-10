@@ -17,12 +17,15 @@ cd "$(git rev-parse --show-toplevel)" || exit 2
 base=$(git rev-parse --verify "$base^{commit}") || { echo "FAIL: base commit not found"; exit 2; }
 a7=Manuscript/jrssb_draft/appendix/A7_thm5.tex; pod=Theory_work/Dept/p1b/thm5/
 fail=0
+# Scope (e) is measured against the merge-base with origin/main (the pod's own changes, after rebases);
+# content locks below still compare against the fixed base.
+sbase=$(git merge-base origin/main "${rev/WORKTREE/HEAD}" 2>/dev/null || echo "$base")
 if [ "$rev" = WORKTREE ]; then
-  changed=$( { git diff --name-only "$base" --; git ls-files -o --exclude-standard; } | sort -u)
+  changed=$( { git diff --name-only "$sbase" --; git ls-files -o --exclude-standard; } | sort -u)
 else
-  changed=$(git diff --name-only "$base" "$rev" -- | sort -u)
+  changed=$(git diff --name-only "$sbase" "$rev" -- | sort -u)
 fi
-echo "(e) files changed w.r.t. base ${base:0:10} ($rev):"
+echo "(e) files changed by the pod (vs merge-base ${sbase:0:10}) ($rev):"
 [ -z "$changed" ] && echo "    (none)"
 while IFS= read -r f; do
   [ -z "$f" ] && continue

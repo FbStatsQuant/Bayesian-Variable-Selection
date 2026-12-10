@@ -37,3 +37,6 @@ Lock list: v0, `Lean/tasks/THM5/THEORY_LOCKS.md` on origin/lean/thm5 (v1 pending
 - B drafts:
   - BD+BM (Opus) done in staging/B_design.tex, B_lemM.tex and B_memo_design_lemM.md. B2 FIRM per its author: no new assumption, degenerate pair handled, (i)–(iii) word for word. The saving is only −2 (B1 −6).
   - New: (C.4)(g) must cite ε*_n instead of C_D. Passed to the BC worker (Opus, running).
+- Review of A (Fable CT, non-author): PASS with nits; R1 applied verbatim (900d26b8); N1 (optional) not applied. Build PASS 180 pp; lockcheck PASS.
+- Lock list v1 (lean/thm5 03abc8086, CP1 frozen 18:35 CT) swapped in. New lock: A7:design(i) keeps its explicit "≤ 4/n for n ≥ n_D" → B2/B5 drafts must keep it (to fix in the B round).
+- Lockcheck scope (e) is now measured against the merge-base with origin/main (main moves).
