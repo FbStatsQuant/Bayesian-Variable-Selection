@@ -55,3 +55,4 @@ Lock list: v0, `Lean/tasks/THM5/THEORY_LOCKS.md` on origin/lean/thm5 (v1 pending
 - B splice to staging/A7_B.tex: Sonnet (…1d4490e7). Then a non-author B review, then the hand-off memo. Held until the Thm 5 PROOF freeze.
 - B spliced: held branch `theory/p1b-thm5-B` @ 1fa1d02a (A7 720 → 689; build PASS 177 pp; lockcheck shows exactly the 6 declared B moves: env lemM/design/improve, anchors (E4)/(E6), span P*(G^c) rate). Scratch worktree for B: scratchpad/wtB.
 - Gate review of B: Fable CT, non-author (…94dd218c).
+- C1+C2 gate review (Fable CT, non-author): PASS, no required fixes. Recommended R1 (sharper C2 wording, citing the steps of the A7:design proof) is deferred to the B round, because B2 restructures those steps.
