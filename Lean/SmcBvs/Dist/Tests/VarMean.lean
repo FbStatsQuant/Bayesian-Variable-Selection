@@ -63,6 +63,7 @@ private lemma residual_proj (hn : 1 ≤ n) (X : Fin n → Fin p → ℝ)
   · exact (Matrix.isHermitian_iff_isSymm.mpr (center_symm (n := n))).sub (colProj_isHermitian Z)
   · change (P1perp n - colProj Z) * (P1perp n - colProj Z) = _
     rw [sub_mul, mul_sub, mul_sub, hc, hp, hpt, colProj_idem, sub_self, sub_zero]
+    rfl
 
 private lemma fixed_contrast (hn : 2 ≤ n) {X : Fin n → Fin p → ℝ}
     (hnc : ∀ j, ¬ IsConstVec (xcol (DX X) j)) {β : Fin p → ℝ} {S : Finset (Fin p)}
@@ -96,7 +97,7 @@ private lemma sqrt_ratio_le {t : ℝ} (hn : 0 < (n : ℝ)) (ht : t ≤ Real.sqrt
       ← Real.rpow_neg hn.le]
     norm_num
   rw [he, div_le_div_iff₀ hn (Real.sqrt_pos.2 hn)]
-  nlinarith only [mul_le_mul_of_nonneg_right ht (Real.sqrt_nonneg _), Real.sq_sqrt hn.le]
+  nlinarith only [mul_le_mul_of_nonneg_right ht (Real.sqrt_nonneg (n : ℝ)), Real.sq_sqrt hn.le]
 
 /-- `A1:eq:WT`: residual degrees of freedom `d_T ≥ n/2` and `|W_T - d_T| ≤ 10 u d_T`. -/
 theorem resid_window (hn : 10 ^ 8 ≤ n) {s q : ℕ} {A Cw t : ℝ} (hA : 1 ≤ A) (hCw : 1 ≤ Cw)
