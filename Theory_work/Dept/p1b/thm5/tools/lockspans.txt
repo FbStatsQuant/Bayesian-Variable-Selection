@@ -1,0 +1,150 @@
+# Lock list for A7_thm5.tex = Lean/tasks/THM5/THEORY_LOCKS.md v0 (origin/lean/thm5, 2026-12-09), sections 1.3 and 1.4.
+# Line types (all matched on comment-stripped, \todo-stripped, whitespace-normalised LaTeX source, base = 8701b940):
+#   @env <label>     theorem-like environment whose kind, optional title and STATEMENT body are frozen (stepstable.py (b))
+#   @anchor <text>   paragraph / step / item head that must still exist, in the SAME ORDER as at base (first occurrence)
+#   <text>           (or '@span <text>') fixed string, e.g. a constant or a displayed formula, that must still be present
+# Every entry must also exist at base (a typo in this file fails the check). Labelled displays and labels are locked
+# automatically (all of them); the exceptions file waives individual keys. To swap in lock list v1: edit this file only.
+# Free per section 1.5 (NOT listed): A7:s-const, A7:propX, "What the design shows", "The class s0=1", "Sufficient
+# conditions for (V0)", "Three consequences ...", "In words" paragraphs, all \todo notes. (5\sqrt2 only occurs in the free
+# HQ guard (12-09): printed rates shared with SIGNED conclusions are locked spans here (2C_Er_n, OP(r_n), B+5, Ccert);
+# the signed texts themselves (sections/, B_assumptions, B2_result_remarks) are byte-locked by lockcheck.sh (e).
+# paragraph "Comparison"; the constant is locked through Ccert(u)=sqrt(2u)+sqrt2 in the title/statement of A7:improve.)
+
+# ---- environments with frozen statements (1.4: lemmas lemM, stay, dom, round, design, improve)
+@env A7:lemM
+@env A7:stay
+@env A7:dom
+@env A7:round
+@env A7:design
+@env A7:improve
+
+# ---- anchors, in the order of the file (the check derives the order from base)
+# A7:s-conv
+@anchor \paragraph{Two readings of the conditions.} (R-B)
+@anchor (R-C)
+@anchor \paragraph{Joint measurability
+@anchor \paragraph{Where Lemma~\ref{A7:lemM} is used
+@anchor \paragraph{The target.}
+@anchor \tag{IN}
+@anchor \item[(In-1)]
+@anchor \item[(In-2)]
+@anchor \item[(In-3)]
+@anchor \item[(In-4)]
+# A7:s-T
+@anchor \paragraph{Step 0
+@anchor \paragraph{T(1)
+@anchor \emph{Pooled form}
+@anchor \paragraph{T(2)
+@anchor \emph{Recursion.}
+@anchor \emph{One stage.}
+@anchor \emph{Telescoping.}
+@anchor \emph{Conclusion.}
+@anchor \paragraph{T(3)
+@anchor \emph{Visit.}
+@anchor \emph{Claim.}
+@anchor \emph{Proof of the claim.}
+@anchor \emph{Bound on $U$.}
+@anchor \emph{Second claim.}
+@anchor \paragraph{T(4)
+@anchor \paragraph{T(5)
+@anchor \paragraph{Large-sample readings
+@anchor \emph{T(4), T(5).}
+@anchor \emph{T(1).}
+@anchor \emph{T(3).}
+@anchor \emph{T(2).}
+@anchor \emph{General $B_n$.}
+# A7:s-C1
+@anchor \paragraph{C1(a)
+@anchor \paragraph{C1(b)
+@anchor \paragraph{Guarded delivery
+# A7:s-C2: facts (E1)-(E7)
+@anchor \item[(E1)]
+@anchor \item[(E2)]
+@anchor \item[(E3)]
+@anchor \item[(E4)]
+@anchor \item[(E5)]
+@anchor \item[(E6)]
+@anchor \item[(E7)]
+# A7:improve steps (C.1)-(C.10)
+@anchor \textbf{(C.1)
+@anchor \textbf{(C.2)
+@anchor \textbf{(C.3)
+@anchor \textbf{(C.4)
+@anchor \textbf{(C.5)
+@anchor \textbf{(C.6)
+@anchor \textbf{(C.7)
+@anchor \textbf{(C.8)
+@anchor \textbf{(C.9)
+@anchor \textbf{(C.10)
+# good event G_n: (a), (c), (d) and consequences (b), (e), (f), (g)
+@anchor \item[(a)] (Lemma~\ref{A7:design}
+@anchor \item[(c)] (A1)
+@anchor \item[(d)] (A1--A3)
+@anchor \item[(b)] (A6 with
+@anchor \item[(e)] $\norm{\tilde y}
+@anchor \item[(f)] $\lambda_n
+@anchor \item[(g)] Wherever
+# C2 paragraphs
+@anchor \paragraph{C2(i).}
+@anchor \paragraph{C2(i$'$).}
+@anchor \paragraph{C2(ii).}
+@anchor \emph{Converse.}
+# A7:s-search, A7:s-visit (first three paragraphs: display, (V1/2), (V0))
+@anchor \emph{The $K_\varepsilon r_n$ form.}
+@anchor \emph{When (SP) holds (condition P2).}
+@anchor \emph{Under (V$\tfrac12$).}
+@anchor \emph{Under (V0).}
+# paragraph of A6 cited by name (lock 1.4: "The event of part 4")
+@anchor the paragraph ``The event of part~4'' of Appendix~\ref{app:thm4}
+
+# ---- constants and formulas (THEORY_LOCKS 1.3), exact TeX spelling at base
+# B+5 (T(1), T(3)), B+3 (stay, round), 21 = 16+5, u = 16, B_n <= 16
+\le(B+5)\delta_z
+\Ez[W_r\bar e_r]=\bar\pi(e)\le(B+5)\delta_z
+\pi(\Om\setminus\{z\})+\pi(z)\{(B+3)\rho_z+\delta_z\}=\delta_z+(B+3)\delta_z+\pi(z)\delta_z\le(B+5)\delta_z
+\Pz(D>\theta,\ \min_rW_r\ge a)\le(B+5)\delta_z/(a\theta)
+v:=\min\{1,(B+5)\rho_z\}
+\pi(G_{\sigma_u})/\pi(z)\le\rho_z+(B+3)\rho_z+\delta_z\le(B+5)\rho_z
+at least $1-(B+3)\rho_z$
+$G_\sigma(z)\le(B+3)\rho_z+\delta_z$
+B_n\le16
+$B_n+5\le21$
+\min\{1,21\,\delta_{z_n}/(a\theta)\}
+$v_n=\min\{1,21\rho_{z_n}\}\to0$
+$u=16$ in the theorem
+$\Ccert(u)=\sqrt{2u}+\sqrt2$
+\Ccert
+# the factor 2 in T(2), the T(2) result, the T(3) bounds
+$\Ez\abs{W_r-1}=2\,\Ez(1-W_r)^+$
+$\Ez(1-W_r)^+\le\pi(z)[\{\rho_z-o_0\}^++o_0]=\pi(z)\max\{o_0(z),\rho_z\}$
+D\le\frac1{RN}\sum_{r,i}\{(1-V_i)+V_ie_i\}=\nu+U,\qquad U:=\frac1{RN}\sum_{r,i}V_ie_i\in[0,1].
+$\mathbf K_T(x,Ve)\le v\cdot\mathbf K_T(x,V)$
+$\Ez U\le v\,\Ez[(RN)^{-1}\sum V_i]=v(1-\Ez\nu)$
+$\Ez[W_r\nu_r]=\bar\pi(1-V)\le\bar\pi(X_0\ne z)=1-\pi(z)$
+D\le R^{-1}\sum_rD_r\le(RN)^{-1}\sum_{r,i}e_i
+# 40p+1 and the thresholds 1/2, the factor 2 in 2 C_E r_n, C_E r_n, n_E, n_beta, n_{C_q+1}
+$\min\{\abs{\Sc},40p+1\}\ge1$
+\Ps\big(\Pin{\Sz}\le\tfrac12\big)\le2C_Er_n
+$\Ps(\Pin{\Sz}\le\tfrac12)\le2\Es\delta_{\Sz}\le2C_Er_n$
+$\Es\{1-\Pin{\Sz}\}\le C_Er_n$, for $n\ge\max\{n_{C_q+1},n_\beta,n_E\}$
+\le\Ps(\Pin{z_n}\le\tfrac12)\to0$
+# ell_n, j_0, r_n
+$\ell_n:=\log(p\sqrt n)$
+$j_0=\lceil(2A+1)\sz\rceil+1$
+\delta_{\Sz}=1-\Pin{\Sz}=\OP(r_n)
+# Lemma improve: probability of the bad event, price, fit-gain constants used by the Lean skeleton of C2(i)
+$\Ps(\mathcal G_n^c)\le4/n+2/\log^2n+2/\log n$
+\text{price}\le\log(2p)+\tfrac12\log(n+1)=\ell_n+\log2+\tfrac12\log(1+\tfrac1n)\le\ell_n+1
+$\eta_0:=\varphi\,C_\beta-\sqrt{2u}-\sqrt2>0$
+# A6 inputs by name (the labels themselves are locked by stepstable.py (f); here the cited item letters)
+
+ef{A6:lem1}(b)
+
+ef{A6:lem1}(c)
+
+ef{A6:lem2}(P2)
+
+ef{A6:lem4}(a)
+
+ef{A6:lem6}(a),(c)
