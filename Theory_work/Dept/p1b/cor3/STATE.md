@@ -92,7 +92,8 @@ Branch `theory/p1b-cor3` from main 8701b940. Charter: `Theory_work/Dept/p1b/BRIE
 | Card A3 (DONE, f856d59f) | claude-personal claude-opus-5-5 high | node:delegated-task:command%3Amcp%3Afa21dcdf-ae58-41d2-8222-d721f9848f20%3Adelegate-task%3Abfab1ad0-da34-4194-b93f-505a742d6e34 |
 | Card A2 (DONE, 4f1d829e) | claude-personal claude-opus-5-5 high | node:delegated-task:command%3Amcp%3A26b59a51-a23d-452c-be91-c6c0da0d2d11%3Adelegate-task%3A843b31f4-a2f9-425e-a2a1-a7dd85f17e0e |
 | SH A7'(a) verifier (DONE: HOLDS) | claude-personal claude-opus-5-5 high | node:delegated-task:command%3Amcp%3A26b59a51-a23d-452c-be91-c6c0da0d2d11%3Adelegate-task%3A98d3d683-4ec9-4c2b-a6b1-2dec523480eb |
-| Card A1 (with F1, X1, X2) | claude-personal claude-sonnet-5-5 high | node:delegated-task:command%3Amcp%3A26b59a51-a23d-452c-be91-c6c0da0d2d11%3Adelegate-task%3A4dd33d5b-89c2-4099-95b7-1b22da34895d |
+| Card A1 (DONE, a9eab79a) | claude-personal claude-sonnet-5-5 high | node:delegated-task:command%3Amcp%3A26b59a51-a23d-452c-be91-c6c0da0d2d11%3Adelegate-task%3A4dd33d5b-89c2-4099-95b7-1b22da34895d |
+| Gate A (non-author) | claudeAgent_claude_third claude-fable-5-2 high | node:delegated-task:command%3Amcp%3A1a700551-9689-4b5c-8243-48613a342a61%3Adelegate-task%3Af05ae53b-0859-4549-8eb8-91c68678ad50 |
 | Card B-IIb Step 2 (staging) | claude-personal claude-opus-5-5 high | node:delegated-task:command%3Amcp%3A26b59a51-a23d-452c-be91-c6c0da0d2d11%3Adelegate-task%3A7a6137e3-decc-4bf8-a5b8-24b1302ecb20 |
 
 ## Log
@@ -107,8 +108,8 @@ Branch `theory/p1b-cor3` from main 8701b940. Charter: `Theory_work/Dept/p1b/BRIE
 ## Step status
 1. PLAN: sent to the Theory manager @ b3c3ea224 (`PLAN.md`); APPROVED (see rulings). F1 (K14) asked of the Cor 3 Lean lead, cc the manager.
    Headline: 14.0 → ≈12.2 pp; A −1.3 to −1.6 pp (−1.7 to −2.0 with X1–X3); B −0.25 pp held.
-2. Commit A: drafting under the current checker (not committed): A4 done (884 → 872; −14 cuts, +2 O5; lockcheck PASS) @ e1999229; A3 done (872 → 862, −10) @ f856d59f; A2 done (121 → 80 in range, −41; X3) and the SH A7′(a) sentence inserted verbatim (+2) @ 4f1d829e; file 823 lines; A1 Sonnet CP running (F1, X1, X2); then, A2 Opus, A1 Sonnet, A5 Haiku.
-3. Non-author review: —
+2. Commit A: drafting under the current checker (not committed): A4 done (884 → 872; −14 cuts, +2 O5; lockcheck PASS) @ e1999229; A3 done (872 → 862, −10) @ f856d59f; A2 done (121 → 80 in range, −41; X3) and the SH A7′(a) sentence inserted verbatim (+2) @ 4f1d829e; file 823 lines; A1 done (592 → 552 in range, −40; F1, X1, X2, Z4) @ a9eab79a. A5 884 → 783 (−101). Card A5 chores done by the manager: lockcheck PASS; 44 refs resolve (new: A0t:ridgefit, A1:sec:const, A5:N4, A5:aff, app:B-mis, app:rem-thm1, prop:B-A8b; dropped A5:N5); full build running; then, A2 Opus, A1 Sonnet, A5 Haiku.
+3. Non-author review: Fable CT gate running on `review/PACKET_A.md` → `review/GATE_A.md`.
 4. Commit B hand-off memo (after Lean freeze): —
 5. Delivery: —
 
