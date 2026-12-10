@@ -1691,3 +1691,12 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - **Tags: lean-thm3-short and lean-cor2-short at 1cb1e52b.**
 - **COR3.md dated note (a0b7e10d, fast-forward):** 4 added lines after the Note 1 Claim (l.756) recording Pod 5's Remark 1 route (≥ 2Φ̄(√2/2) − o_P(1) > 0.47). Notes only; the signed claim is untouched; no Manuscript or Lean change.
 - **Next merges** (P1B-Cor2G, Cor 3) need the Lean manager's combined cold FINAL on the new main.
+
+## 2026-12-09 late evening — Pod 6 C1 + C2 MERGED (zero-Lean; still 176 pp)
+- **Merged 0b9ad9f9 (fast-forward):** C1 caeb5694 and C2 95003e94.
+  - C1 is the approved rem:search qualifier "For $n\ge2s$," at sections/04 l.815. It is the only sections/ byte changed, under the one-time exception logged earlier.
+  - C2 adds the A7 Lean-correspondence sentence: the excluded data sets (those with a constant raw column) have mass ≤ 4/n = o(r_n) for n ≥ n_D.
+  - Gates: non-author Fable CT PASS with no required fixes (REVIEW_C1C2.md; C1 matches A7 l.686 and Lean rem_search_P2; C2 matches the Lean launch event); lockcheck PASS, with an allowlist of exactly that one sections/ hunk.
+  - HQ verified Manuscript +5/−1 and 0 Lean lines. **HQ's clean 3-pass build: 176 pp, 0/0/0.** Pod 6's 178 pp came from its own build base.
+- **Pod 3 commit B a95c7515 (B2 + B3 paper): HQ ruling (a).** It merges whole after a rebase onto main and a re-gate. B2 is zero-Lean, because the frozen ThmM PartII/PartIII already use the single log-odds comparison. The B3 paper half matches lean-cor2-short. The Fable gate adds two Lean-correspondence lines.
+- Docstring line-number refreshes (Thm 4) happen only at the trim stage, never between FINAL and freeze.
