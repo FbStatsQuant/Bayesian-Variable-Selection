@@ -82,3 +82,9 @@ Lock list: v0, `Lean/tasks/THM5/THEORY_LOCKS.md` on origin/lean/thm5 (v1 pending
   - B r2 (2bc98f71) merges after the Lean Thm 5 merge.
   - B′ (zero-Lean alignment): F1 (amp1 ℓ₁ chain; needs the THM5 lead's written OK), F2 (lemM Tonelli), F4 (DS rank-one, only if not longer). Drafting: BC Opus.
   - F3, F5, F8 accepted. F6/F7 go to the Lean trim/doc pass.
+- B′ on `theory/p1b-thm5-Bp` @ 48a2c8b6 (on 2bc98f71).
+  - F1 amp1 ℓ₁ chain (0 source lines), F2 lemM Tonelli (−2), F4 rank-one determinant (0 source lines, −1 printed row). A7 690 → 688; build 175 pp.
+  - lockcheck PASS with 2 new waivers (disp:A7:amp1; span \ref{A6:lem1}(b)).
+  - Fixed the lockspans A6 \ref spans, which had a lost backslash-r: also on theory/p1b-thm5.
+  - amp1 verbatim sent to the THM5 lead for line check. Gate: Fable CP, non-author (…2e2e58d2).
+- Fable seats moved to CP (owner order): 4 idle reviewer threads switched in place.
