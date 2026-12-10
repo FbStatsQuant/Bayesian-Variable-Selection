@@ -40,3 +40,19 @@ Lock list: v0, `Lean/tasks/THM5/THEORY_LOCKS.md` on origin/lean/thm5 (v1 pending
 - Review of A (Fable CT, non-author): PASS with nits; R1 applied verbatim (900d26b8); N1 (optional) not applied. Build PASS 180 pp; lockcheck PASS.
 - Lock list v1 (lean/thm5 03abc8086, CP1 frozen 18:35 CT) swapped in. New lock: A7:design(i) keeps its explicit "≤ 4/n for n ≥ n_D" → B2/B5 drafts must keep it (to fix in the B round).
 - Lockcheck scope (e) is now measured against the merge-base with origin/main (main moves).
+- BC (improve) draft done: −26 lines (B3 −3, B4 −1, B5-improve −22), about −0.55 pp. Revision asked: keep (E) tags (no renumbering), keep the amp1 multline if possible, header comment.
+- rem:search P2 flag answered (report only): A7 l.686 assumes n ≥ 2s; sections/04 l.815 does not; the minimal qualifier "For $n\ge2s$," was sent to the manager for HQ.
+
+## After merge of A (main b8cf10e5, 178 pp), 2026-12-09 late
+- Rebased onto main.
+- C1 7c724821 (rem:search "For $n\ge2s$,": one-time HQ exception to the sections/ lock).
+- C2 3ebd43be (Lean-correspondence sentence after the rem:search proof).
+- Build PASS 178 pp; lockcheck PASS. lockcheck now byte-checks locked files vs the merge-base and allows only the hunks in tools/approved_hunks.txt.
+- Gate review C1+C2: Fable CT, non-author (…da025a44).
+- B drafts final:
+  - BD rev1: B1 −6; B2 0, with (i) verbatim per lock v1.
+  - BC rev1: −25 (B3 −3, B5-improve −22); B4 withdrawn (0 lines); (E) tags kept.
+- B splice to staging/A7_B.tex: Sonnet (…1d4490e7). Then a non-author B review, then the hand-off memo. Held until the Thm 5 PROOF freeze.
+- B spliced: held branch `theory/p1b-thm5-B` @ 1fa1d02a (A7 720 → 689; build PASS 177 pp; lockcheck shows exactly the 6 declared B moves: env lemM/design/improve, anchors (E4)/(E6), span P*(G^c) rate). Scratch worktree for B: scratchpad/wtB.
+- Gate review of B: Fable CT, non-author (…94dd218c).
+- C1+C2 gate review (Fable CT, non-author): PASS, no required fixes. Recommended R1 (sharper C2 wording, citing the steps of the A7:design proof) is deferred to the B round, because B2 restructures those steps.

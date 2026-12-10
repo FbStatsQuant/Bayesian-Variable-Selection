@@ -1,0 +1,56 @@
+\emph{Step 2 ($R_n=\OP(1)$).} Let $q_n(1)=\min\{\abs{\Cc},\lceil C_q\log n\rceil\}$ with $C_q$ computed at $s_{\Cc}$, let
+$\mathcal E:=\mathcal E^+_{\rm des}(q_n(1))$ be the design event of Lemma~\ref{lem:B-des} for the candidate problem, with
+$\bstar=\bC$, and let $n\ge\max\{n_{C_q+1},4,2s_{\Cc},n_B(s_{\Cc},A,L)\}$. Lemma~\ref{lem:B-des} applies at this $n$ (A4
+on sets of at most $q_n(1)$ candidates; $\abs T\le s_{\Cc}<C_q\le C_q\log n$ and $\abs T\le\abs{\Cc}$, so
+$\abs T\le q_n(1)$; part~(P) with $M=1\le\sqrt n/\log n$), and its part~(P$^+$) gives
+$\Ps(\mathcal E^c)\le5\abs{\Cc}e^{-c_2n/L^4}\le5n^Ae^{-c_2n/L^4}$ (\textbf{A3}, \textbf{A4}); $\mathcal E$ depends on the
+candidate design only. Write $k=\abs T$, $\rho=\varphi^2/4$ and $\mu=\AfiveCen\Xr\bC$.
+
+\smallskip\noindent(a) \emph{Design.} On $\mathcal E$: every column is retained and $\tfrac12\le\hat s_j^2/\Var(x_j)\le2$,
+so $\norm{X_j}^2=n-1$ (Lemma~\ref{lem:B-des}(i)); $\lmin(G_T)\ge\tfrac n4\lmin\{\Corr(x_T)\}\ge(n-1)\rho$
+(Lemma~\ref{lem:B-gram}; \textbf{A7$'$(a)} with $J=\emptyset$); and $\norm\mu^2\le2(n-1)\bar\kappa\sigC^2$
+(Lemma~\ref{lem:B-des}(iv), \textbf{A6}).
+
+\smallskip\noindent(b) \emph{Noise event.} By \textbf{A9$'$}, given the candidate design, $u=(u_1,\dots,u_n)$ is
+$\Normal(0,\sigC^2I_n)$. For a design in $\mathcal E$ and $t>0$, let $\mathcal N_t$ be the event that
+$(X_j^\top u)^2\le2t\sigC^2(n-1)$ for every $j\in T$ and $\norm{\AfiveCen u}^2\le\sigC^2\{2(n-1)+3t\}$. Given the design,
+$X_j^\top u\sim\Normal(0,\sigC^2(n-1))$, so each of the first $k$ inequalities fails with probability at most $2e^{-t}$
+(Lemma~\ref{A2:scalar}(i)); $\AfiveCen$ is an orthogonal projection of rank $n-1$, so $\norm{\AfiveCen u}^2/\sigC^2$ is
+$\chi^2_{n-1}$ and the last fails with probability at most $e^{-t}$ (Lemma~\ref{A2:chisq}(a)). As $k\le s_{\Cc}$
+(\textbf{A10}), $\Ps(\mathcal N_t^c\mid\text{design})\le(2+2s_{\Cc})e^{-t}$.
+
+\smallskip\noindent(c) \emph{Bound on the event.} On $\mathcal E\cap\mathcal N_t$ with a non-constant response, the
+posterior is defined, $\pret=\abs{\Cc}\ge2$ and $k\le s_{\Cc}\le\lfloor n/2\rfloor$, so $T\in\Om$ and $\pi(T)>0$ (P1). Put
+$\theta^\circ=\hat D_T\bC_T$, $\vartheta=\theta^\circ/\sigC$, $z=(\bar\theta_T-\theta^\circ)/\sigC$, $g=X_T^\top u/\sigC$
+and $\Lambda=\lmin(H_T)=(n+1)\lmin(G_T)+1\ge(n^2-1)\rho\ge n^2\rho/2$. As $\bC$ vanishes off $T$, $X_T\theta^\circ=\mu$, so by (a)
+$(n-1)\rho\norm\vartheta^2\le\vartheta^\top G_T\vartheta=\norm\mu^2/\sigC^2\le2(n-1)\bar\kappa$; and
+$\norm g^2\le2tk(n-1)\le2s_{\Cc}tn$. \emph{Centre.} By Lemma~\ref{A5:C}(iv) with~\eqref{A5:exact},
+$H_Tz=ng-(G_T+I)\vartheta$. As $H_T/(n+1)=G_T+I/(n+1)$, $w:=z+\vartheta/(n+1)$ has $H_Tw=ng-\tfrac n{n+1}\vartheta$, so
+$\Lambda^2\norm w^2\le\norm{H_Tw}^2\le2n^2\norm g^2+2\norm\vartheta^2$. With $\norm z^2\le2\norm w^2+2\norm\vartheta^2/(n+1)^2$
+and $n/(n+1)^2\le\tfrac14$,
+\[
+  n\norm z^2\le\frac{4n^3\norm g^2+4n\norm\vartheta^2}{\Lambda^2}+\frac{2n\norm\vartheta^2}{(n+1)^2}
+  \le\frac{32s_{\Cc}t}{\rho^2}+\frac{32\bar\kappa}{\rho^3}+\frac{\bar\kappa}\rho .
+\]
+\emph{Spread.} $n\operatorname{tr}H_T^{-1}\le nk/\Lambda\le2s_{\Cc}/(n\rho)$ and $\E[v\mid T,\Dn]\le2s_y^2$
+(Lemma~\ref{A5:C}(i)). By~\eqref{A5:exact}, $Y_c=\mu+\AfiveCen u$, so
+$(n-1)s_y^2\le2\norm\mu^2+2\norm{\AfiveCen u}^2$ and, by (a), $\mathcal N_t$ and $n\ge3$, $s_y^2\le(4\bar\kappa+4+3t)\sigC^2$.
+\emph{Together.} On $S=T$, $\sd(x_j)(\beta_j-\bC_j)=(\theta_j-\theta^\circ_j)\sd(x_j)/\hat s_j$, so
+$\norm{\beta-\bC}_{\rm st}^2\le2\norm{\theta-\theta^\circ}^2$ by (a). By Lemma~\ref{A5:C}(ii) for $\theta$, with
+$b^\circ=\theta^\circ$, and the two bounds above, term by term,
+\begin{align*}
+  R_n&\le\frac{2n}{\sigC^2}\Big\{\norm{\bar\theta_T-\theta^\circ}^2+\E[v\mid T,\Dn]\,n\operatorname{tr}H_T^{-1}\Big\}
+  \le2n\norm z^2+\frac{8s_{\Cc}s_y^2}{\rho\,\sigC^2}\\
+  &\le K(t):=\frac{128s_{\Cc}t}{\rho^2}+\frac{256\bar\kappa}{\rho^3}+\frac{32\bar\kappa+16s_{\Cc}^2(6\bar\kappa+4+3t)}{\rho}.
+\end{align*}
+
+\smallskip\noindent(d) \emph{Conclusion.} Given $\varepsilon>0$, put $t_\varepsilon=\max\{1,\log(4(1+s_{\Cc})/\varepsilon)\}$,
+so that $(2+2s_{\Cc})e^{-t_\varepsilon}\le\varepsilon/2$; $K_R:=K(t_\varepsilon)$, of order $\log(1/\varepsilon)$;
+$n_\varepsilon$ the least integer with $5N^Ae^{-c_2N/L^4}\le\varepsilon/2$ for every $N\ge n_\varepsilon$; and
+$n_R:=\max\{4,2s_{\Cc},n_B(s_{\Cc},A,L),n_\varepsilon\}$. $K_R$ and $n_R$ depend only on $(s_{\Cc},A,L,\bar\kappa,\varphi)$
+and $\varepsilon$. Let $n\ge\max\{n_{C_q+1},n_R\}$. The response is constant with probability $0$ (\textbf{A9$'$};
+Lemma~\ref{A3:R}(a) and~\eqref{T1s:null}). Otherwise, by (c), a data set without a defined posterior or with
+$R_n>K_R$ lies in $\mathcal E^c$ or in $\mathcal E\setminus\mathcal N_{t_\varepsilon}$; integrating (b) over the designs
+in $\mathcal E$, this has probability at most $5n^Ae^{-c_2n/L^4}+(2+2s_{\Cc})e^{-t_\varepsilon}\le\varepsilon$. So
+$R_n=\OP(1)$ from the index $\max\{n_{C_q+1},n_R\}$ on. A7$'$(b) is not used; A9$'$ enters through the normality of the
+residual given the design.

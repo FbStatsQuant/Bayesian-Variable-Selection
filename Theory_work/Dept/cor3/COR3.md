@@ -755,6 +755,10 @@ $O_P(r_n)$ is used in the total-variation line. $\square$
 $z_1,\dots,z_{p_n},e$ independent standard normals, $x_1=z_1/\sqrt n$, $x_j=z_j$ ($j\ge2$), $y=z_1+e$. Then all
 hypotheses of (II-b) hold eventually, and $P^*[\Pi\{\|\beta-\beta^{\mathcal C}\|_2>\tfrac14\mid D\}\ge\tfrac12]\to1$.
 
+> *NOTE 2026-12-09 (Phase 1B Pod 5, merged 7a667e7e):* the paper's A5 Remark 1 proof now shows mass
+> $\ge 2\bar\Phi(\sqrt2/2)-o_P(1)>0.47$ instead of $\ge\tfrac12$ w.p.$\to1$. The signed B2 remark 1 is unchanged; HQ
+> accepted it. (Notes-only addition; the signed claim above is not changed.)
+
 *Proof.* $y=\sqrt n\,x_1+e$ with $e\sim N(0,1)$ independent of $x$: A9′ holds with $\beta^{\mathcal C}=(\sqrt n,0,\dots,0)$,
 $\sigma_{\mathcal C}=1$, $T=\{1\}$ (A10 with $s_{\mathcal C}=1$). $\zeta=(z_1,\dots,z_{p_n})$ is standard Gaussian, so A4 holds
 with $L=1$ at every $n$; $R=I$, so A5 holds with $c_\psi=1$ and A7′(a) with $\varphi=1$;
