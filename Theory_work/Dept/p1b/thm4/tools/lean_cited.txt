@@ -1,0 +1,70 @@
+# Conservative list of A6 names cited by the Thm 4 Lean (origin/lean/thm4 8e1d9766: Lean/SmcBvs/Thm4/*, CP1_thm4.md,
+# tasks/THM4/*) and by A7_thm5.tex, derived by grep on 2026-12-09. It will be replaced by the Lean Dept's own list.
+# Each line is a fixed string that must remain in A6_thm4.tex. stepstable.py also keeps EVERY A6 label, so this list
+# adds only the names cited by paragraph title.
+\label{app:thm4}
+\label{A6:lem0}
+\label{A6:lemP}
+\label{A6:lem1}
+\label{A6:lem2}
+\label{A6:lem3}
+\label{A6:lem4}
+\label{A6:lem5}
+\label{A6:lem6}
+\label{A6:lemHoeff}
+\label{A6:lem8}
+\label{A6:lem9}
+\label{A6:lem10}
+\label{A6:lemG}
+\label{A6:lemGauss}
+\label{A6:lem12}
+\label{A6:def-island}
+\label{A6:inv}
+\label{A6:worst}
+\label{A6:e-Sigma}
+\label{A6:e-psi}
+\label{A6:e-H}
+# A7 l.123 cites the paragraph "The event of part~4" by name:
+\emph{The event of Part 4.}
+# Lean also cites "Part 1".."Part 5(a)-(d)", "Lemma 0".."Lemma 12", "Lemma P" and the ledger rows D-T4-1..13 by name.
+# These are kept by the env-order rule and the subsection labels (A6:part1..A6:part5, A6:random, A6:guard, A6:worst).
+# ---- Lean Dept LOCK LIST §1.2 (THEORY_HANDOFF.md @ be52dff4e, binding): lettered items, named paragraphs and steps in A6.
+# Lemma statements and item letters inside environments are already locked by stepstable's environment rule; the items below sit in prose.
+\textbf{(M1) Streams.}
+\textbf{(M2) Operations and draws.}
+\item[(i)] the number of entries a draw reads
+\item[(ii)] the result is obtained by comparing the entry read
+\textbf{(M3) Nothing else enters.}
+\textbf{(C1) Law.}
+\textbf{(C2) Fixed calibration.}
+\textbf{(C3) Dependence on the grid.}
+\textbf{(C4) A bound on the number of draws.}
+\paragraph{Proof of Part 3.}
+\paragraph{(a)} \emph{Rate.}
+\paragraph{(b)}
+\paragraph{(c)} Let $\delta_0:=\min_j\lvert\PIP_j-1/2\rvert>0$.
+\paragraph{(d) Central limit theorem.} Let $f_0:=1$ and $f_j:=h_j-\PIP_j$
+\emph{Step 1 (consistency in mean square).}
+\emph{Step 2 (conditional variances).}
+\emph{Step 3 (one stage).}
+\emph{Step 4 (induction over stages).}
+\emph{Step 5 (vector and normalisation).}
+\paragraph{Spaces.}
+\paragraph{Parts 1--4.}
+\paragraph{Part 5.}
+\paragraph{The class.}
+\paragraph{Claim 1: for given $M>1$, $N$, $T$, the supremum of $\Var(W)$ over the class is
+\paragraph{Claim 2: at $T=1$ there are positive weights with the given $M>1$ for which
+# §1.3 symbols with A6 defining formulas: $\psi_+(u):=e^u-1$, $\psi_-(v):=1-e^{-v}$, $f_0:=1$, $\delta_0$ (above), $D=N(T+L+5)$ (Lemma 2, env-locked).
+(b) Let $\psi_+(u):=e^u-1$ and $\psi_-(v):=1-e^{-v}$
+# UNVERIFIED items, treated as locked: (P3) of Lemma 2 (env-locked); $\bar\kappa(T,N,L)$ (in the (C4) item, locked by its head plus the reviewer).
+# ---- F1 (HQ-approved, Lean lead confirmed 2026-12-09): (G2), (G4) and Steps A-E are RELEASED; the A6:lemG environment may change
+# (see stepstable_exceptions.txt). What must stay:
+For random vectors in $\mathbb R^{d}$, $Y_N\Rightarrow Y$ means
+$\mathcal N_d(0,\Gamma)$ is the law of $\Gamma^{1/2}G$
+This definition covers a singular $\Gamma$.
+\item[(G1)] For real $t$: $\int_{\mathbb R}e^{itx}\phi_1(x)\,dx=e^{-t^2/2}$.
+\item[(G3)] $\chi(t):=\int e^{it\cdot\Gamma^{1/2}g}\phi_d(g)\,dg=e^{-t^\top\Gamma t/2}$
+# The A6:lemGauss statement stays environment-locked in A; dropping its unused hypotheses is commit B.
+# Cross-pod lock (Pod 6 / Thm 5 cites it): the guarded-delivery subsection stays one statement under this label
+\label{A6:guard}

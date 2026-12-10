@@ -1,0 +1,110 @@
+
+\begin{lemma}[Hoeffding's lemma]\label{A6:lemHoeff}
+Let $Y$ take finitely many values, all in $[l,u]$. Then $\E\,e^{\lambda(Y-\E Y)}\le e^{\lambda^2(u-l)^2/8}$ for all real $\lambda$.
+\end{lemma}
+
+\begin{proof}
+For $\lambda\ge0$ this is \citep[eq.~(4.16), p.~22]{Hoeffding1963}; for $\lambda<0$ apply it to $-Y$, which has values in $[-u,-l]$.
+\end{proof}
+
+\begin{lemma}[Hoeffding tails]\label{A6:lem8}
+Let $f:\mathfrak P\to[l,u]$ with $l\le0\le u$ and $u-l\le1$. Then for every real $\lambda$ and every $v>0$,
+\[
+\E\,e^{\lambda\{z_T\eta_T(f)-\Gamma_T(f)\}}\le e^{(T+1)\lambda^2/(8N)},\qquad \P\big(\pm\{z_T\eta_T(f)-\Gamma_T(f)\}\ge v\big)\le e^{-2Nv^2/(T+1)} .
+\]
+If $U_T=0$, as for $f=1$, then $T+1$ can be replaced by $T$.
+\end{lemma}
+
+\begin{proof}
+Take $s=T$, $g=f$. By \eqref{A6:e-H} every $H_t$ has values in $[l,u]$. By Lemma~\ref{A6:lem6}(b), given $\mathcal F_{t-1}$, $\lambda U_t$ is a sum of $N$
+independent centred terms, each $\lambda z_t/N$ times a variable with values in an interval of length at most one. Lemma~\ref{A6:lemHoeff} and
+$z_t\le1$ give $\E[e^{\lambda U_t}\mid\mathcal F_{t-1}]\le\exp\{N\lambda^2z_t^2/(8N^2)\}\le e^{\lambda^2/(8N)}$. As $U_0,\dots,U_{t-1}$ are
+$\mathcal F_{t-1}$-measurable, $\E\,e^{\lambda\sum_{r\le t}U_r}\le e^{\lambda^2/(8N)}\,\E\,e^{\lambda\sum_{r<t}U_r}$; by induction
+$\E\,e^{\lambda\sum_{t=0}^TU_t}\le e^{(T+1)\lambda^2/(8N)}$, with $T$ factors if $U_T=0$. Lemma~\ref{A6:lem6}(a) gives the first claim. For $\lambda>0$, Markov's
+inequality gives $\P(\sum_tU_t\ge v)\le\exp\{-\lambda v+(T+1)\lambda^2/(8N)\}$, which is $e^{-2Nv^2/(T+1)}$ at $\lambda=4Nv/(T+1)$. The lower tail is the
+same computation with $-\lambda$.
+\end{proof}
+
+\paragraph{First tail of Part 2.}
+With $f=1$: $z_T\eta_T(1)-\Gamma_T(1)=z_T-c$ and $U_T=0$, so $\P(\lvert z_T-c\rvert\ge v)\le2e^{-2Nv^2/T}$. By \eqref{A6:e-W}, $\lvert W_r-1\rvert=\lvert z_T-c\rvert M$,
+which gives $\P(\lvert W_r-1\rvert\ge Mv)\le2e^{-2Nv^2/T}$.
+
+\emph{Pooled, independent islands.} Let $z_T^{(r)}$ be the value of island $r$ and $\bar z:=R^{-1}\sum_rz_T^{(r)}$, so $W-1=M(\bar z-c)$. By Lemma~\ref{A6:lem8}
+with $f=1$, $\E\,e^{\lambda(z_T^{(r)}-c)}\le e^{T\lambda^2/(8N)}$ for every real $\lambda$, and the $z_T^{(r)}$ are independent, so
+$\E\,e^{\lambda(\bar z-c)}=\prod_{r=1}^R\E\,e^{(\lambda/R)(z_T^{(r)}-c)}\le e^{T\lambda^2/(8RN)}$. Markov's inequality at $\lambda=\pm4RNv/T$ gives
+$\P(\lvert\bar z-c\rvert\ge v)\le2e^{-2RNv^2/T}$, that is $\P(\lvert W-1\rvert\ge Mv)\le2e^{-2RNv^2/T}$.
+
+\begin{lemma}[Exponential moments]\label{A6:lem9}
+Let $h:\mathfrak P\to[0,1]$, $P:=\bar\pi(h)\in[0,1]$, and for $0\le t\le T$
+\[
+A_t:=z_t\eta_t(H_t^{h}),\qquad B_t:=z_t\eta_t(H_t^{1-h}),\qquad A_{-1}:=cP,\quad B_{-1}:=c(1-P).
+\]
+\begin{enumerate}[label=(\alph*),nosep]
+\item For all $u,v\ge0$ and $0\le t\le T$,
+\begin{equation}\label{A6:e-ex}
+\E\big[e^{N(uA_t-vB_t)}\mid\mathcal F_{t-1}\big]\le\exp\big\{N\big[(e^u-1)A_{t-1}-(1-e^{-v})B_{t-1}\big]\big\}.
+\end{equation}
+\item With $k:=T+1$, for all $0\le u<2/k$ and $v\ge0$,
+\begin{equation}\label{A6:e-exb}
+\E\,e^{N(uA_T-vB_T)}\le\exp\Big\{Nc\Big[\frac{Pu}{1-ku/2}-\frac{(1-P)v}{1+kv}\Big]\Big\}.
+\end{equation}
+\item For all $0\le u<2/T$ and $v\ge0$,
+\begin{equation}\label{A6:e-exc}
+\E\,e^{Nuz_T}\le\exp\Big\{\frac{Ncu}{1-Tu/2}\Big\},\qquad \E\,e^{-Nvz_T}\le\exp\Big\{-\frac{Ncv}{1+Tv}\Big\}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Write $x:=H_t^h$ and $y:=H_t^{1-h}$, functions on $E_t$. By \eqref{A6:e-H} both are nonnegative and, by linearity, $x+y=H_t^1\le1$. So at every point $(x,y)$
+lies in the triangle $\Delta$ with vertices $(0,0),(1,0),(0,1)$, and $(x,y)=(1-x-y)(0,0)+x(1,0)+y(0,1)$. Fix $z\in(0,1]$. As $(x,y)\mapsto e^{z(ux-vy)}$ is convex,
+\[
+e^{z(ux-vy)}\le(1-x-y)+x\,e^{zu}+y\,e^{-zv}=1+x(e^{zu}-1)-y(1-e^{-zv})\le1+z\big[x(e^u-1)-y(1-e^{-v})\big]\quad\text{on }\Delta;
+\]
+the last step is $e^{zu}\le(1-z)+ze^u$ and $e^{-zv}\le(1-z)+ze^{-v}$, the convexity of the exponential on the segments from $0$ to $u$ and to $-v$. By
+Lemma~\ref{A6:lem6}(b) and (P1), (P2), given $\mathcal F_{t-1}$ the $X_t^i$ are iid $\Phi_t$ and $z_t$ is fixed. As $N(uA_t-vB_t)=\sum_iz_t\{u\,x(X_t^i)-v\,y(X_t^i)\}$,
+\[
+\E\big[e^{N(uA_t-vB_t)}\mid\mathcal F_{t-1}\big]=\big\{\Phi_t\big(e^{z_t(ux-vy)}\big)\big\}^N\le\big\{1+(e^u-1)\,z_t\Phi_t(x)-(1-e^{-v})\,z_t\Phi_t(y)\big\}^N ,
+\]
+where the power keeps the inequality because the brace on the right is at least the positive number $\Phi_t(e^{z_t(ux-vy)})$. By \eqref{A6:e-tele},
+$z_t\Phi_t(H_t^h)=z_{t-1}\eta_{t-1}(H_{t-1}^h)=A_{t-1}$ for $t\ge1$; for $t=0$ it is $\pi_0(H_0^h)=\Gamma_T(h)=c\,\bar\pi(h)=A_{-1}$ (Lemma~\ref{A6:lem5}).
+Likewise for $y$ and $B_{t-1}$, with $\Gamma_T(1-h)=c(1-P)$. Finally $1+w\le e^w$.
+
+(b) Let $\psi_+(u):=e^u-1$ and $\psi_-(v):=1-e^{-v}$, both increasing and nonnegative on $[0,\infty)$. Put $u_T:=u$, $v_T:=v$, $u_{t-1}:=\psi_+(u_t)$,
+$v_{t-1}:=\psi_-(v_t)$. As $A_{t-1}$, $B_{t-1}$ are $\mathcal F_{t-1}$-measurable, taking expectations in \eqref{A6:e-ex} with $(u_t,v_t)$ gives
+$\E\,e^{N(u_tA_t-v_tB_t)}\le\E\,e^{N(u_{t-1}A_{t-1}-v_{t-1}B_{t-1})}$ for $t=T,\dots,0$. The last right side is the constant $e^{Nc[Pu_{-1}-(1-P)v_{-1}]}$,
+with $u_{-1}=\psi_+^{(k)}(u)$ and $v_{-1}=\psi_-^{(k)}(v)$, the $k$-fold iterates. It remains to show, for every integer $j\ge0$,
+\begin{equation}\label{A6:e-psi}
+\psi_+^{(j)}(u)\le\frac{u}{1-ju/2}\quad\text{for all }0\le u<2/j\ (\text{all }u\ge0\text{ if }j=0),\qquad \psi_-^{(j)}(v)\ge\frac{v}{1+jv}\quad\text{for all }v\ge0.
+\end{equation}
+First, $e^u\le(2+u)/(2-u)$ on $[0,2)$: $\log(2+u)-\log(2-u)-u$ vanishes at $0$ and has derivative $4/(4-u^2)-1\ge0$. So $\psi_+(u)\le2u/(2-u)=u/(1-u/2)$
+on $[0,2)$. Second, $e^v\ge1+v$ gives $\psi_-(v)\ge1-1/(1+v)=v/(1+v)$. Now induct on $j$; $j=0$, $u=0$ and $v=0$ are trivial. Suppose the first bound holds
+at level $j$ and let $0<u<2/(j+1)$. Then $u<2/j$, so $\psi_+^{(j)}(u)\le w:=u/(1-ju/2)$, and $w<2$ because $(j+1)u<2$. As $\psi_+$ is increasing,
+$\psi_+^{(j+1)}(u)\le\psi_+(w)\le w/(1-w/2)=u/(1-(j+1)u/2)$, since $1/\{w/(1-w/2)\}=1/w-1/2=1/u-(j+1)/2$. If $\psi_-^{(j)}(v)\ge w:=v/(1+jv)$, then
+$\psi_-^{(j+1)}(v)\ge\psi_-(w)\ge w/(1+w)=v/(1+(j+1)v)$, since $1/\{w/(1+w)\}=1/w+1=1/v+j+1$. As $P\ge0$ and $1-P\ge0$, \eqref{A6:e-psi} with $j=k=T+1$ and
+$u<2/(T+1)$ gives \eqref{A6:e-exb}.
+
+(c) Take $h\equiv1$. Then $P=1$, $H_t^{1-h}=0$, $B_t=0$, and $A_t=z_t\eta_t(H_t^1)$. As $H_T^1=1$, $A_T=z_T$, and by \eqref{A6:e-tele} also
+$A_{T-1}=z_T\Phi_T(1)=z_T$. So the argument of (b) for $t=T-1,\dots,0$ only (that is, $T$ steps) gives $\E\,e^{Nuz_T}\le e^{Nc\,\psi_+^{(T)}(u)}$ for every
+$u\ge0$, and \eqref{A6:e-psi} with $j=T$ gives the first bound of \eqref{A6:e-exc} for $0\le u<2/T$. Take $h\equiv0$. Then $P=0$, $A_t=0$,
+$B_t=z_t\eta_t(H_t^1)$, $z_T=B_{T-1}$, and the same $T$ steps give $\E\,e^{-Nvz_T}\le e^{-Nc\,\psi_-^{(T)}(v)}$; \eqref{A6:e-psi} with $j=T$ gives the
+second bound for every $v\ge0$.
+\end{proof}
+
+\paragraph{Second and third tails of Part 2.}
+\emph{Upper.} Let $\delta>0$ and $0<u<2/T$. By \eqref{A6:e-exc} and Markov's inequality,
+\[
+\P(W_r\ge1+\delta)=\P\big(z_T\ge c(1+\delta)\big)\le e^{-Nuc(1+\delta)}\,\E\,e^{Nuz_T}\le\exp\Big\{-\frac{2Nc}{T}\Big[\sigma(1+\delta)-\frac{\sigma}{1-\sigma}\Big]\Big\},
+\]
+with $\sigma:=Tu/2\in(0,1)$. Take $\sigma=1-1/\beta$ with $\beta:=\sqrt{1+\delta}>1$. Then
+$\sigma(1+\delta)-\sigma/(1-\sigma)=(1-1/\beta)(\beta^2-\beta)=(\beta-1)^2$. This is the second bound of Part 2.
+
+\emph{Lower.} Let $a\in(0,1)$ and $v>0$. By \eqref{A6:e-exc}, $\P(W_r\le a)=\P(z_T\le ca)\le e^{Nvca}\,\E\,e^{-Nvz_T}\le\exp\{-Nc[v/(1+Tv)-va]\}$. Take $v$ with
+$1+Tv=a^{-1/2}$. Then $v/(1+Tv)-va=v\sqrt a(1-\sqrt a)=(1-\sqrt a)^2/T$. This is the third bound.
+
+\emph{Pooled, independent islands.} Let $S_z:=\sum_rz_T^{(r)}$, so $W=S_z/(Rc)$. By independence and \eqref{A6:e-exc}, $\E\,e^{NuS_z}\le\exp\{RNcu/(1-Tu/2)\}$
+and $\E\,e^{-NvS_z}\le\exp\{-RNcv/(1+Tv)\}$; the two computations above with $S_z$, $Rc$ in place of $z_T$, $c$ give the same bounds with $RN$ in place of $N$.
+
+\emph{Any dependence.} For $W_\ast\in\{W_r,W\}$: $0<W_\ast\le M$ and $\E W_\ast=1$ (Part 1). So
+$1=\E W_\ast\le a\,\P(W_\ast\le a)+M\,\P(W_\ast>a)=M-(M-a)\P(W_\ast\le a)$, that is $\P(W_\ast\le a)\le(M-1)/(M-a)$. \qed
+
