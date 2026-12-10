@@ -587,7 +587,8 @@ $\ell_n+1\le(A+\tfrac12)\log n+1$. So $\log\{\gamma(S^+)/\gamma(S)\}>0$ for $n\g
 \medskip\noindent\textbf{(C.10) Conclusion and deterministic index.} By (f), (g) and $\tau_n^2\le2u\ell_n$, every
 numerical inequality that (C.4)--(C.9) use for $n\ge n_C$ follows from one between deterministic sequences in $n$, which
 involve only the fixed constants $(s,u,A,L,\varphi,\bar\kappa,C_\beta)$. Each of these holds for all large $n$: the
-deterministic bounds $\epsilon^*_n$, $d^*_n$, $q^*_n$ on $\epsilon_n,\epsilon_d,\varrho_n$ and those they give for $\epsilon_1,\epsilon_2$ tend to zero, that on $\tau_n$ is
+deterministic bounds $\epsilon^*_n$, $d^*_n$, $q^*_n$ on $\epsilon_n,\epsilon_d,\varrho_n$, the bound that $\epsilon^*_n$ gives for $\epsilon_1$
+and the bound that $\ell_n\le(A+\tfrac12)\log n$ gives for $\epsilon_2$ tend to zero, that on $\tau_n$ is
 $O(\sqrt{\log n})$, $\log n\to\infty$, and $\eta_0>0$ is fixed. They are finitely many, so there is a least index
 $n_C\ge\max\{n_D,n_\beta,2(s+u)\}$ from which all of them hold; the onsets $n_D$, $n_\beta$ and $2(s+u)$ cover the design
 event, the last inequality in~\eqref{A7:amp1} and addition feasibility. Thus $n_C$ depends only on these constants, on
@@ -660,8 +661,8 @@ most $\Ps(\mathcal E_n^c)\to0$ (Lemma~\ref{A7:design}(i), under A1, A3, A4). Hen
 claimed for the event.
 
 The Lean formalisation of Theorem~\ref{thm:bridge}, Corollary~\ref{cor:visit} and Remark~\ref{rem:search} covers only
-data sets with no constant raw column; under the assumptions of Lemma~\ref{A7:design}, its part~(i) bounds the probability
-of the excluded data sets by $\Ps(\mathcal E_n^c)\le4/n=o(r_n)$ for $n\ge n_D$.
+data sets with no constant raw column; under A1, A3 and A4 the excluded data sets have probability at most
+$4/n=o(r_n)$ for $n\ge n_D$ (Lemma~\ref{A7:design}(i) and the last line of its statement).
 
 \subsubsection{Proof of Corollary~\ref{cor:visit}}\label{A7:s-visit}
 

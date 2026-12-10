@@ -4,3 +4,10 @@
 # Add a line only for an adjustment approved against lock list v1 / commit B, with a comment saying who approved it.
 label:A7:s-const   # Z1, lock list v0 §1.5 free; approved by the Theory manager (PLAN ruling 12-09)
 label:A7:propX     # Z1, lock list v0 §1.5 free; approved by the Theory manager (PLAN ruling 12-09)
+# ---- commit B (held until the Thm 5 PROOF freeze). Lean lead written YES on B1/B2/B5 (12-09 ~17:55 CT); Theory manager approved B1-B5 drafting.
+env:A7:lemM        # B1: lemma for nonnegative integrands only (signed case unused)
+env:A7:design      # B2: hypothesis line "A4 (used at c=1, on one or two predictors)"; (i)-(iii) and the 4/n sentence verbatim (lock v1)
+env:A7:improve     # B5: statement P*(G_n^c) -> 0 (intermediate lemma, not signed)
+anchor:\item[(E4)] # B3: (E4) unused after Sherman-Morrison
+anchor:\item[(E6)] # B5: (E6) facts restated where used
+span:$\Ps(\mathcal G_n^c)\le4/n+2/\log^2n+2/\log n$   # B5
