@@ -178,7 +178,7 @@ theorem thm_th_dist_window (s : ℕ) (A cψ κbar : ℝ) (hA : 1 ≤ A) (hcψ : 
         ∀ (a : ℝ) (u : Fin ((tr.affine tr.α tr.σ).p n) → ℝ), supSize u ≤ 2 * s + ⌈32 * t / Real.log n⌉₊ →
           ∫ x, (a + u ⬝ᵥ x) ^ 2 ∂((tr.affine tr.α tr.σ).Px n) ≤ 2 / n * ∑ i, (a + u ⬝ᵥ X i) ^ 2 := by
     intro X hX
-    obtain ⟨⟨-, hret, -, -, -⟩, hE2, hFW, ⟨-, hmu, -, -, -⟩, -, -, -⟩ := hW.2 (DX X) hX
+    obtain ⟨⟨-, hret, -, -, -⟩, hE2, hFW, ⟨-, hmu, -, -, -⟩, -⟩ := hW.2 (DX X) hX
     refine ⟨fun j hj => ?_, ?_, hFW, fun a u hu => E2_raw (hL2 n) (hvar n) hE2 a u
       (supSize_le_qwin_O1 hA0 hM1 hn3 hM0s ht1 ht2 htM hu)⟩
     · have hj' : j ∈ retained (DX X) := by rw [hret]; exact Finset.mem_univ j
