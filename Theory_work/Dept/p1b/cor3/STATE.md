@@ -94,7 +94,7 @@ Branch `theory/p1b-cor3` from main 8701b940. Charter: `Theory_work/Dept/p1b/BRIE
 | SH A7'(a) verifier (DONE: HOLDS) | claude-personal claude-opus-5-5 high | node:delegated-task:command%3Amcp%3A26b59a51-a23d-452c-be91-c6c0da0d2d11%3Adelegate-task%3A98d3d683-4ec9-4c2b-a6b1-2dec523480eb |
 | Card A1 (DONE, a9eab79a) | claude-personal claude-sonnet-5-5 high | node:delegated-task:command%3Amcp%3A26b59a51-a23d-452c-be91-c6c0da0d2d11%3Adelegate-task%3A4dd33d5b-89c2-4099-95b7-1b22da34895d |
 | Card B full patch + Lean memo (staging; DONE 92c5203c) | claude-personal claude-opus-5-5 high | node:delegated-task:command%3Amcp%3A1a700551-9689-4b5c-8243-48613a342a61%3Adelegate-task%3A52cf53c9-cc0b-4ba4-b266-418aa8b3f983 |
-| Gate B (non-author) | claudeAgent_claude_third claude-fable-5-2 high | node:delegated-task:command%3Amcp%3Ac6c51710-b262-4ecf-bc73-cb72ef0ab1e4%3Adelegate-task%3A4fbfc1b4-3976-4c44-b4ab-d2db68bd7b13 |
+| Gate B (non-author; PASS) | claudeAgent_claude_third claude-fable-5-2 high | node:delegated-task:command%3Amcp%3Ac6c51710-b262-4ecf-bc73-cb72ef0ab1e4%3Adelegate-task%3A4fbfc1b4-3976-4c44-b4ab-d2db68bd7b13 |
 | Gate A (non-author; PASS) | claudeAgent_claude_third claude-fable-5-2 high | node:delegated-task:command%3Amcp%3A1a700551-9689-4b5c-8243-48613a342a61%3Adelegate-task%3Af05ae53b-0859-4549-8eb8-91c68678ad50 |
 | Card B-IIb Step 2 (staging; DONE) | claude-personal claude-opus-5-5 high | node:delegated-task:command%3Amcp%3A26b59a51-a23d-452c-be91-c6c0da0d2d11%3Adelegate-task%3A7a6137e3-decc-4bf8-a5b8-24b1302ecb20 |
 
@@ -130,8 +130,12 @@ Branch `theory/p1b-cor3` from main 8701b940. Charter: `Theory_work/Dept/p1b/BRIE
      sections/, B, B2 or COR3 Part A.
    - DRAFTED @ 92c5203c: A5 783 → 751 (−32 source lines; 177 pp both, §A.5 still pp.114–126). Done: (II-b) Step 2 −10,
      (I-b) Step 3 −3 (+ N5(b) same-length fix), B1 −8, B2+B3 −11. Skipped: C(ii) as ≤ (N5(a) needs the equality).
-     Splice-build clean. No outside ef to PZ/SB/ID. Lemma numbers shift (Lean cites none). LEAN_MEMO = hand-off memo.
-     Reported to the manager with option B-core only (−13) vs full (−32; recommended). Gate B (Fable CT) running.
+     Splice-build clean. No outside 
+ef to PZ/SB/ID. Lemma numbers shift (Lean cites none). LEAN_MEMO = hand-off memo.
+     Manager: full B APPROVED (renumbering grep: no Lean/lock cites shifted numbers; LEAN_MEMO §Renumbering); C(ii) skip agreed.
+     Gate B (Fable CT): PASS, no required fixes; N1 applied. READY: branch `theory/p1b-cor3-B` @ 9fbbe06e2 (A5 = commitB/A5_B.tex;
+     build 176 pp, 0/0/0/0; §A.5 pp.114–126; lockcheck STEPSTABLE=0 PASS). HELD for `lean-cor3-original`; rebase onto main
+     at the tag, then send the SHA + hand-off memo (LEAN_MEMO.md) to the manager for the Lean Dept.
 5. Delivery: —
 
 ## Hard clocks
