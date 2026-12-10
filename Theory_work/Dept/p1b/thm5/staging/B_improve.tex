@@ -1,0 +1,93 @@
+% B_improve.tex -- Pod 6, commit B (HELD until the Thm 5 Lean freeze). Unit BC: (E1)-(E7) and Lemma A7:improve.
+% File: Manuscript/jrssb_draft/appendix/A7_thm5.tex. Line numbers are BASE lines (main 8701b940, 793 lines).
+% Commit A is assumed applied in this range: Z9 (l.578 sentence), Z4 (Remark l.605-609), Z5 (l.642-645).
+% Each block replaces the named base range verbatim; every base line outside the blocks stays as after commit A.
+% Splicer: apply bottom-up (I7 first) so base numbers stay valid; lines between %%% markers are the drop-in.
+% Outside this unit (see B_memo_improve.md, 'Splice notes'): (E7)->(E5) at base l.319, l.328, l.733; header comment l.5.
+
+%%% BEGIN I1 | replaces base l.353-377 (25 lines) by 20 lines (-5) | B3+B5: Elementary facts; (E4) and (E6) dropped, (E5)->(E4), (E7)->(E5)
+\paragraph{Elementary facts.} The following are used below; each is proved on the line.
+\begin{itemize}
+  \item[(E1)] \emph{Rayleigh bounds.} For a symmetric positive semidefinite $A$ and a principal submatrix $A_{TT}$:
+    $\lmin(A_{TT})\ge\lmin(A)$ (take vectors supported on $T$ in the Rayleigh quotient). Used as ``interlacing''.
+  \item[(E2)] \emph{Residual norms and Schur complements.} For disjoint index sets $S,M$ and $t\in\R^{M}$:
+    $t^\top X_M^\top(I-P_S)X_Mt=\min_v\norm{X_Mt-X_Sv}^2$, and for every $v$,
+    $\norm{X_Mt-X_Sv}^2\ge\lmin(G_{S\cup M})(\norm t^2+\norm v^2)\ge\lmin(G_{S\cup M})\norm t^2$; minimise over $v$. With
+    $M=\{j\}$: $\norm{(I-P_S)x_j}^2\ge\lmin(G_{S\cup\{j\}})$.
+  \item[(E3)] \emph{Perturbation of the smallest eigenvalue.} For symmetric $A,E$ and a unit vector $u$:
+    $u^\top(A+E)u\ge\lmin(A)-\norm E$, so $\lmin(A+E)\ge\lmin(A)-\norm E$ (used as ``Weyl's inequality'' in
+    Lemma~\ref{A7:design}). And
+    $\abs{u^\top Eu}\le\sum_{a,b}\abs{E_{ab}}\abs{u_a}\abs{u_b}\le\tfrac12\sum_{a,b}\abs{E_{ab}}(u_a^2+u_b^2)\le\max_a\sum_b\abs{E_{ab}}$.
+  \item[(E4)] \emph{Gaussian facts.} For $N\sim\Normal(0,1)$ and $\tau>0$:
+    $\P(N>\tau)\le e^{-\lambda\tau}\E e^{\lambda N}=e^{-\lambda\tau+\lambda^2/2}$, which is $e^{-\tau^2/2}$ at $\lambda=\tau$;
+    so $\P(\abs N>\tau)\le2e^{-\tau^2/2}$. If $\varepsilon\sim\Normal_n(0,I)$ and $\AsevP$ is the centring projection,
+    $\norm{\AsevP\varepsilon}^2$ is the sum of the squares of $n-1$ independent standard normal coordinates (in an
+    orthonormal basis of $\one^\perp$): mean $n-1$, variance $2(n-1)$.
+  \item[(E5)] For $X_n\ge0$ with $X_n\to0$ in probability: $\E\min\{1,X_n\}\le\varepsilon+\P(X_n>\varepsilon)$ for every
+    $\varepsilon>0$, so $\E\min\{1,X_n\}\to0$. Used wherever a capped conditional bound is integrated.
+\end{itemize}
+%%% END I1
+
+%%% BEGIN I2 | replaces base l.440-441 (2 lines) by 2 lines (+0) | B5: statement of A7:improve, P*(G_n^c) -> 0
+$C_\beta$ such that $\varphi\,C_\beta>\Ccert(u)=\sqrt{2u}+\sqrt2$. Then there are an index $n_C$ and events
+$\mathcal G_n$ with $\Ps(\mathcal G_n^c)\to0$ such that, for $n\ge n_C$, on
+%%% END I2
+
+%%% BEGIN I3 | replaces base l.466-474 (9 lines) by 9 lines (+0) | B3: (C.1) fit identity by Sherman--Morrison; display A7:C1 unchanged
+For $v\in\R^{\abs S}$ let $f_S(v)=\norm{y-X_Sv}^2+(\norm{X_Sv}^2+\norm v^2)/n$; its minimiser $v$ solves $H_Sv=n\,z_S$, and
+the minimum is $y^\top y-z_S^\top v=y^\top y-n\,z_S^\top H_S^{-1}z_S=Q_S$. As $B_S=I-(n+1)X_SH_S^{-1}X_S^\top$, this reads
+$Q_S=\{y^\top y+n\,y^\top B_Sy\}/(n+1)$. Since $\{I+(n+1)X_SX_S^\top\}X_S=X_SH_S$, also $\{I+(n+1)X_SX_S^\top\}B_S=I$, so
+$B_S=\{I+(n+1)X_SX_S^\top\}^{-1}\succ0$ and $c_j\ge0$; the same holds at $S^+$, where $X_{S^+}X_{S^+}^\top=X_SX_S^\top+x_jx_j^\top$.
+So the Sherman--Morrison formula gives
+\[
+  B_{S^+}=B_S-\frac{(n+1)B_Sx_jx_j^\top B_S}{1+(n+1)c_j},\qquad Q_S-Q_{S^+}=\frac n{n+1}\,y^\top(B_S-B_{S^+})y=\frac{n\,(x_j^\top B_Sy)^2}{1+(n+1)c_j}=\Delta_j .
+\]
+Insert the three ratios in $m(S^+)/m(S)$.
+%%% END I3
+
+%%% BEGIN I4 | replaces base l.527-529 (3 lines) by 4 lines (+1) | B5 follow-on (CONDITIONAL on B2/B5-design dropping C_D): (C.4)(g) envelope of eps_n
+  \item[(g)] Wherever $\ell_n$ or $\epsilon_n$ enters an inequality marked ``for $n\ge n_C$'', it is used through
+    $\tfrac12\log n\le\ell_n\le(A+\tfrac12)\log n$ and $\epsilon_n\le\epsilon^*_n$, the value of $\epsilon_n$ at
+    $\log(pn)=(A+1)\log n$ (A3; $\epsilon_n$ is nondecreasing in $p$), with $\epsilon^*_n\to0$. So each such
+    inequality is one between deterministic sequences.
+%%% END I4
+
+%%% BEGIN I5 | replaces base l.562-578 (17 lines) by 16 lines (-1) | B4: (C.7a) and (C.7b) from one chain; labels and final bounds kept
+\medskip\noindent\textbf{(C.7) A missing true predictor with a large signal amplitude} (A7$'$(a) on the window $u$, A7$'$(b),
+A2). Let $\tilde G:=X_M^\top(I-P_S)X_M$. By (E2), $\lmin(\tilde G)\ge\lmin(G_{S\cup\Sz})\ge(n-1)\lambda_n$. Since
+$(I-P_S)x_l=0$ for $l\in S$: $(I-P_S)\mu=(I-P_S)X_Mt_M$, $d_j\alpha_j=(\tilde Gt_M)_j$ for $j\in M$, and
+$r(S)=t_M^\top\tilde Gt_M\ge(n-1)\lambda_n\norm{t_M}_2^2\ge(n-1)\lambda_n\norm{t_M}_1\min_{j\in M}\abs{t_j}$. Let
+$j^*:=\arg\max_{j\in M}\abs{(\tilde Gt_M)_j}$; then $r(S)=\sum_{j\in M}t_j(\tilde Gt_M)_j\le\norm{t_M}_1\,d_{j^*}\abs{\alpha_{j^*}}$, and $d_{j^*}\le\sqrt{n-1}$:
+\begin{equation}\label{A7:amp1}
+  \abs{\alpha_{j^*}}\ \ge\ \frac{r(S)}{\norm{t_M}_1\sqrt{n-1}}\ \ge\ \sqrt{n-1}\,\lambda_n\min_{j\in M}\abs{t_j}\ \ge\ (1-\epsilon_1)\,\varphi\,C_\beta\sqrt{\ell_n},\tag{C.7a}
+\end{equation}
+where the last step holds for $n\ge n_\beta$ (A7$'$(b)) and uses $\lambda_n\ge\varphi^2-(s+u)\epsilon_n$,
+$\abs{t_j}\ge\bbmin\sqrt{1-\epsilon_n}$ and $\varphi\,\bbmin\ge C_\beta\sqrt{\ell_n/n}$, and
+$1-\epsilon_1:=\{1-(s+u)\epsilon_n/\varphi^2\}\sqrt{1-\epsilon_n}\sqrt{(n-1)/n}\to1$. In the first bound of~\eqref{A7:amp1},
+$\norm{t_M}_1\le\sqrt s\norm{t_M}_2$ and $\norm{t_M}_2\le\sqrt{r(S)/\{(n-1)\lambda_n\}}$ give
+\begin{equation}\label{A7:amp2}
+  \abs{\alpha_{j^*}}\ \ge\ \frac{r(S)}{\sqrt s\,\norm{t_M}_2\sqrt{n-1}}\ \ge\ \sqrt{\frac{\lambda_n\,r(S)}{s}} .\tag{C.7b}
+\end{equation}
+Put $\eta_0:=\varphi\,C_\beta-\sqrt{2u}-\sqrt2>0$, a fixed number.
+%%% END I5
+
+%%% BEGIN I6 | replaces base l.602-603 (2 lines) by 2 lines (+0) | B5: (C.9), the old (E6) fact proved on the line
+using $nr/(n+r)\ge\tfrac12\min\{n,r\}$ (as $n+r\le2\max\{n,r\}$) and $(\log n)^2\le n$. The price is at most
+$\ell_n+1\le(A+\tfrac12)\log n+1$. So $\log\{\gamma(S^+)/\gamma(S)\}>0$ for $n\ge n_C$.
+%%% END I6
+
+%%% BEGIN I7 | replaces base l.610-640 (31 lines) by 11 lines (-20) | B5: (C.10) without the list of tests; deterministic index kept
+\medskip\noindent\textbf{(C.10) Conclusion and deterministic index.} By (f), (g) and $\tau_n^2\le2u\ell_n$, every
+numerical inequality that (C.4)--(C.9) use for $n\ge n_C$ follows from one between deterministic sequences in $n$, which
+involve only the fixed constants $(s,u,A,L,\varphi,\bar\kappa,C_\beta)$. Each of these holds for all large $n$: the
+deterministic bounds on $\epsilon_n,\epsilon_1,\epsilon_2,\epsilon_d,\varrho_n$ tend to zero, that on $\tau_n$ is
+$O(\sqrt{\log n})$, $\log n\to\infty$, and $\eta_0>0$ is fixed. They are finitely many, so there is a least index
+$n_C\ge\max\{n_D,n_\beta,2(s+u)\}$ from which all of them hold; the onsets $n_D$, $n_\beta$ and $2(s+u)$ cover the design
+event, the last inequality in~\eqref{A7:amp1} and addition feasibility. Thus $n_C$ depends only on these constants, on
+the onset $n_1$ of A4 (through $n_D$) and on $n_\beta$; no onset is derived from a realised eigenvalue, $p$ or model, and
+$n_C$ is uniform in $S$ and in the data. For $n\ge n_C$, by (C.8) and (C.9), every $S$ as in the lemma has on
+$\mathcal G_n$ the feasible, strictly improving addition $j^*$. Finally
+$\Ps(\mathcal G_n^c)\le\Ps(\mathcal E_n^c)+2/\log^2n+2/\log n\to0$ by Lemma~\ref{A7:design} and (C.4)(c),(d).
+%%% END I7
+
+% Totals: 89 base lines -> 64 new lines (-25); without the conditional block I4: -26.

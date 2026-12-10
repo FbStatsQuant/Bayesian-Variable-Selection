@@ -29,3 +29,11 @@ Lock list: v0, `Lean/tasks/THM5/THEORY_LOCKS.md` on origin/lean/thm5 (v1 pending
 - A7 l.651–652: inside the PROOF paragraph "C2(i)". The signed C2(i) conclusion is `sections/04_main_results.tex` l.705–707, which prints "→0" only. A7 has no appendix restatement of the C2(i) display. The edit is proof-internal → allowed.
 - A7 l.704–705: a proof sentence in `A7:s-search`, on the probability of the non-retention event P*(𝓔_n^c). The signed texts are (SP) "P*(S₀∉Sc)→0" (sections/04 l.791) and the P2 clause (l.815–818), which print no rate. The edit is proof-internal → allowed.
 - Lean lead written YES (~17:55 CT): Z7 (both), Z8, B1, B2 (conditions: degenerate pair; (i)–(iii) with (s+w)ε_n unchanged), B5.
+
+## Commit A, 2026-12-09
+- b9fc2ea0 core (Z1–Z6, Z9, pointer to A6:def-island, which was cited only in a removed todo); 4b9d3856 Z7; c20bc585 Z8 (both droppable).
+- A7 793 → 715 lines; paper 182 → 180 pp; A7 pp.148–161 (was 148–162). build PASS, lockcheck PASS (waived: A7:s-const, A7:propX = §1.5 free, approved).
+- Gating review: Fable 5.2 on **CT** (CP Fable out, owner order), non-author, task …13babad7.
+- B drafts:
+  - BD+BM (Opus) done in staging/B_design.tex, B_lemM.tex and B_memo_design_lemM.md. B2 FIRM per its author: no new assumption, degenerate pair handled, (i)–(iii) word for word. The saving is only −2 (B1 −6).
+  - New: (C.4)(g) must cite ε*_n instead of C_D. Passed to the BC worker (Opus, running).
