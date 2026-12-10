@@ -15,15 +15,17 @@
 | 18:20 | NOTS `check.sh --allow-sorry` PASS (warm job, 42 MAINS). **CP1 sent to HQ, cc manager** (`00174ec80`). Independent fidelity read (Opus CP) running. Workers b2 `FirstVisit`, c2 `OneIsland` launched. |
 | 18:21 | Merged `Noise` (d3; 840 lines, 0 sorry) → `13d4a13ba`. `Round` (b1) done on its branch, being rebased onto `Statement.lean` (merge after its report). `Measurable`+`MeasurableRun` (c1) compile with 0 sorry on its branch (report pending). |
 | 18:23 | Manager order: lead thread to be switched from Fable CP to Fable CT. Relay stopped for the switch (restart below). |
+| 18:25–18:28 | Merged `Measurable`+`MeasurableRun` (c1) and `Round` (b1). Relay restarted 18:28 (manager: do not stall workers). |
+| 18:27–18:35 | HQ: **CP1 FROZEN WITH CHANGES** (D-T5-1, D-T5-8 accepted). Applied R1+R2 (`4eb51d473`): `hP1` local, launch docstring, new mains `thm_bridge_retained`, `rem_search_SP` (17 mains), P3 guard, generic guarded delivery (the last two from the independent fidelity read, reported to HQ for confirmation). NOTS `check.sh --allow-sorry` PASS on `4eb51d473` (warm); cold `3168274` PASS on `3f4cde391`; cold `3168548` on the frozen commit running. THEORY_LOCKS v1 sent. |
+| 18:36 | Launched: nv `NonVacuity` (Opus CT; HQ requirement for FINAL), d1 follow-up (`T5.const_column_prob` for `thm_bridge_retained`), c1 follow-up (lemmas restated for `islandTerms`). |
 
 ## Gate state
-- CP1: SUBMITTED to HQ 18:20 (rulings asked: D-T5-1, D-T5-8). Cold evidence job `3168274` running; append its result
-  to `Lean/CP1_thm5.md` §4. Independent fidelity read (Opus CP) running; forward its findings to HQ.
-- Proof: merged 5 modules, 0 sorry: `SelectionInput`, `ScoreInsert`, `AbstractTransfer`, `Design`, `Noise` (3,378 lines).
-- SORRY_LIST: 15 (the mains), see `SORRY_LIST.md`.
-
-## Open decisions for HQ
-- D-T5-1 (launch event on Thm 4's `ValidData`: every column non-constant) and D-T5-8 ((R-C) on the whole space).
+- **CP1: FROZEN WITH CHANGES by HQ.** Frozen headers = `Thm5/Statement.lean` + 17 main headers of `Thm5/Proof.lean` at
+  `4eb51d473`. Pending HQ confirmation of the two reviewer-driven changes (P3 guard, generic guarded delivery).
+- Proof: merged 8 modules, 0 sorry: `SelectionInput`, `ScoreInsert`, `AbstractTransfer`, `Design`, `Noise`,
+  `Measurable`, `MeasurableRun`, `Round` (~5,300 lines).
+- SORRY_LIST: 17 (the mains), see `SORRY_LIST.md`.
+- FINAL also needs (HQ): `Thm5/NonVacuity.lean`; merge of `origin/main` with Thm 4 on the manager's order.
 
 ## Operational state (for a restart of the lead)
 - Lead worktree: `C:/Users/felip/.t3/worktrees/Bayesian-Variable-Selection/t3-66cef199-a96dd776bac0867a`, branch
@@ -41,10 +43,11 @@
   `req/`, `sent/`, `out/`, `relay.log`). START: `cd Lean && rm -f .lake/thm5q/STOP && cp scripts/nots/thm5_relay.sh
   .lake/thm5q/relay_run.sh && bash .lake/thm5q/relay_run.sh "$(pwd)/.lake/thm5q" >> .lake/thm5q/relay.log 2>&1` as a
   background command (2 h limit: restart when it exits). STOP: `touch Lean/.lake/thm5q/STOP`. Current `BASE_SHA`
-  = `3f4cde391` (next: `13d4a13ba` after the NOTS fetch). `ROUTES`: d1–d5 → `thm5_iter2`, everything else → `thm5_iter`.
-- Workers running at 18:23 (completion notifications come to the lead thread): d4 `ImproveBounds` (Opus CT),
-  b1 `Round` follow-up (Opus CT), b2 `FirstVisit` (Opus CT), c1 `Measurable`/`MeasurableRun` (Opus CP),
-  c2 `OneIsland` (Opus CP), a1 `Scoring` (Opus CP), CP1 fidelity reader (Opus CP, read-only).
+  = `4eb51d473` (frozen statements + 8 modules). The relay is RUNNING since 18:28 (restart by ~20:25). `ROUTES`: d1–d5 → `thm5_iter2`, everything else → `thm5_iter`.
+- Workers running at 18:36 (completion notifications come to the lead thread): d4 `ImproveBounds` (Opus CT),
+  b2 `FirstVisit` (Opus CT), c2 `OneIsland` (Opus CP), a1 `Scoring` (Opus CP), nv `NonVacuity` (Opus CT),
+  d1 follow-up `T5.const_column_prob` (Opus CP), c1 follow-up `islandTerms` restatements (Opus CP).
+- Cold job `3168548 smclean-thm5-chk` (label `cp1frozen`, commit `4eb51d473`): append its result to `CP1_thm5.md` §4.
 - Next to launch: d5 `Improve` ((C.8)–(C.10), probability of the good event, C2(i)) when d4 reports;
   `Certificate` (`thm_bridge_S0`, `C2i_search`, `C2ii`, `guarded`) and `Visit` (`rem_search`, `cor_visit`) when a1
   reports; `LargeSample` when c2 reports; `Weighted`/`TransferT` (concrete T(1)–T(3)) when Thm 4's `Structure.lean`
