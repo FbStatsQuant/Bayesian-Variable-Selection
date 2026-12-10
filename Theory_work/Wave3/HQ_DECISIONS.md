@@ -1884,3 +1884,12 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - C6: the alloc_mem_gb discrepancy in fits.tsv.
 - **Paper T5 wording:** a later, separate gated commit, starting from the consultants' draft (gate held in 5/6 AR(1) cells; n = 200, p = 1e4 not passed under the pre-registered rule; equi not run, so N1/N2 support is limited).
 - **Scratch:** delete within 24 h of the merge of the conditioned report (the sign-off point).
+
+## 2026-12-09 late night — T5 final report SIGNED and MERGED
+- **Merged 767dd51f** (dept/theory-t5-exp). HQ verified C1–C6: text only, with t5_analyze.R and all TSVs unchanged. The D11 note in Docs/HQ/DECISIONS.md is the exact consultant wording.
+- **Signed by HQ with both consultants (Fable CP, Opus CP).** Verdicts:
+  - E1 main: 5/6 PASS. main_n0200_p10000_snr2 NOT PASSED under the pre-registered §5.3 (x = 4); the delivered-only sensitivity result (x = 1/47) passes.
+  - N1 NOT PASSED; N2 NOT ESTABLISHED (E2a not run).
+  - E2b: 4 PASS, 2 not assessable. C0: 2 PASS. Equi: not run.
+- **The merge also brings the engine's T5 visit logging** (v3_core.cpp, v3_engine.h, v3_visit.h; +257 lines, additive). It is off by default, and its output neutrality was validated (hedge 3157634: on vs off identical apart from clock leaves). It is kept for reproducibility of the evidence.
+- **Next:** the T5 paper wording as a separate gated commit (Theory reports which files before touching sections/). /scratch/fb31/t5_exp (12 GB) must be deleted by 2026-12-10 ~23:45 CST (24 h after sign-off).
