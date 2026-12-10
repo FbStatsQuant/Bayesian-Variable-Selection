@@ -3,7 +3,7 @@
 #SBATCH --partition=commons
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=1
+#SBATCH --cpus-per-task=4
 #SBATCH --mem=2G
 #SBATCH --time=04:00:00
 #SBATCH --nodelist=bc12u33n4
@@ -16,6 +16,12 @@ OLD="${1:?usage: p1bt12_clean_job.sh <old-jobid>}"
 [[ "$OLD" =~ ^[0-9]+$ ]] || { echo "bad job id"; exit 2; }
 T=/tmp/smclean-p1bt12-$OLD
 echo "host $(hostname) target $T start $(date -Is)"
-if [[ -e "$T" ]]; then du -sh "$T" 2>/dev/null; rm -rf "$T"; echo "removed: $([[ -e $T ]] && echo NO || echo yes)"; else echo "nothing to remove"; fi
+trap 'echo "interrupted $(date -Is); left: $(du -sh "$T" 2>/dev/null | cut -f1)"; exit 143' TERM INT
+if [[ -e "$T" ]]; then
+  du -sh "$T" 2>/dev/null
+  # Parallel unlink first (the slow-/tmp nodes delete ~1 GB/h with a single rm), then the directory skeleton.
+  find "$T" \( -type f -o -type l \) -print0 2>/dev/null | xargs -0 -P 8 -n 400 rm -f 2>/dev/null
+  rm -rf "$T"; echo "removed: $([[ -e $T ]] && echo NO || echo yes)"
+else echo "nothing to remove"; fi
 ls -d /tmp/smclean-* 2>/dev/null
 echo "end $(date -Is)"
