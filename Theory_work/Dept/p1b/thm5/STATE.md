@@ -42,3 +42,14 @@ Lock list: v0, `Lean/tasks/THM5/THEORY_LOCKS.md` on origin/lean/thm5 (v1 pending
 - Lockcheck scope (e) is now measured against the merge-base with origin/main (main moves).
 - BC (improve) draft done: −26 lines (B3 −3, B4 −1, B5-improve −22), about −0.55 pp. Revision asked: keep (E) tags (no renumbering), keep the amp1 multline if possible, header comment.
 - rem:search P2 flag answered (report only): A7 l.686 assumes n ≥ 2s; sections/04 l.815 does not; the minimal qualifier "For $n\ge2s$," was sent to the manager for HQ.
+
+## After merge of A (main b8cf10e5, 178 pp), 2026-12-09 late
+- Rebased onto main.
+- C1 7c724821 (rem:search "For $n\ge2s$,": one-time HQ exception to the sections/ lock).
+- C2 3ebd43be (Lean-correspondence sentence after the rem:search proof).
+- Build PASS 178 pp; lockcheck PASS. lockcheck now byte-checks locked files vs the merge-base and allows only the hunks in tools/approved_hunks.txt.
+- Gate review C1+C2: Fable CT, non-author (…da025a44).
+- B drafts final:
+  - BD rev1: B1 −6; B2 0, with (i) verbatim per lock v1.
+  - BC rev1: −25 (B3 −3, B5-improve −22); B4 withdrawn (0 lines); (E) tags kept.
+- B splice to staging/A7_B.tex: Sonnet (…1d4490e7). Then a non-author B review, then the hand-off memo. Held until the Thm 5 PROOF freeze.
