@@ -24,7 +24,8 @@ echo "ELAN_HOME=$ELAN_HOME"
 [[ "$SRC_CO" =~ ^[A-Za-z0-9_-]+$ && -d "$SMC_LEAN/$SRC_CO/.git" ]] || { echo "ABORT: no checkout $SRC_CO"; exit 2; }
 STAGE=/tmp/smclean-trim-final-$J
 trap 'exit 143' TERM INT   # manager 12-09: make scancel run the EXIT cleanup
-trap 'cd /; rm -rf "$STAGE"; echo "staging dir removed: $([[ -e $STAGE ]] && echo NO || echo yes)"' EXIT
+# HQ 12-09: keep the guard's build log (a direct "Built" record per gate) before the staging dir goes.
+trap 'cp "$STAGE/clone/Lean/.lake/guard_build.log" "$SMC_LEAN/logs/trim-$LABEL-$J-guard_build.log" 2>/dev/null; cd /; rm -rf "$STAGE"; echo "staging dir removed: $([[ -e $STAGE ]] && echo NO || echo yes)"' EXIT
 mkdir -p "$STAGE"
 git clone -q --no-hardlinks "$SMC_LEAN/$SRC_CO" "$STAGE/clone" || { echo "ABORT: clone failed"; exit 2; }
 git -C "$STAGE/clone" fetch -q "$SMC_LEAN/$SRC_CO" "+refs/remotes/origin/*:refs/remotes/origin/*" "+refs/tags/*:refs/tags/*" 2>/dev/null
