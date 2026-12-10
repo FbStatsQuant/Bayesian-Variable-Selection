@@ -4,6 +4,7 @@ import SmcBvs.Thm5.Scoring
 import SmcBvs.Thm5.CertS0
 import SmcBvs.Thm5.CertC2
 import SmcBvs.Thm5.TransferT
+import SmcBvs.Thm5.LargeSample
 
 /-!
 # Theorem 5 (`thm:bridge`), Corollary 4 (`cor:visit`), Remark `rem:search`: main statements (CP1)
@@ -154,8 +155,8 @@ theorem thm_bridge_T_large {p R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, Mea
     -- T(2)
     ((∀ ε : ℝ, 0 < ε → LaunchNull Ps E fun n ω => ε < (E n).o0 (zOf n) ω) →
       (∀ (rs : ∀ n, Fin (R n)) (ε : ℝ), 0 < ε → LaunchNull Ps E fun n ω => ε < |(E n).W ω (rs n) - 1|) ∧
-      ∀ ε : ℝ, 0 < ε → LaunchNull Ps E fun n ω => ε < (E n).err (zOf n) ω) := by
-  sorry
+      ∀ ε : ℝ, 0 < ε → LaunchNull Ps E fun n ω => ε < (E n).err (zOf n) ω) :=
+  T5.thm_bridge_T_large Ps E hLaw hR out hOut zOf hzm hconc hmove
 
 /-- **Theorem 5 at the true model `z_n = S₀`: the input from Theorem 2, the scored-truth bounds, C1(b), and the
 converse of C2(ii).** Fixed constants as in Theorem 2(b) (`C_β > C_sel(s, A)`). There are `C_E`, `n_E`, chosen before
@@ -353,8 +354,8 @@ theorem cor_visit {p R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, MeasurableSp
         LaunchNull Ps E fun n ω => ω ∈ Cev n ∧
           ((outG n ω).mpmOf ≠ (E n).tgt (zOf n) ω ∨ (outG n ω).hpm ≠ (E n).tgt (zOf n) ω)) ∧
       ((∀ ε : ℝ, 0 < ε → LaunchNull Ps E fun n ω => ω ∈ Cev n ∧ ε < (E n).nu (zOf n) ω) →
-        ∀ ε : ℝ, 0 < ε → LaunchNull Ps E fun n ω => ω ∈ Cev n ∧ ε < (outG n ω).errOf ((E n).tgt (zOf n) ω))) := by
-  sorry
+        ∀ ε : ℝ, 0 < ε → LaunchNull Ps E fun n ω => ω ∈ Cev n ∧ ε < (outG n ω).errOf ((E n).tgt (zOf n) ω))) :=
+  T5.cor_visit Ps E hLaw hR out hOut hP3 zOf hzm hconc hP4
 
 /-! ## Remark `rem:search` (`04` l.790–819) -/
 

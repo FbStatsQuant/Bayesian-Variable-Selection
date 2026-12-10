@@ -28,6 +28,8 @@
 
 | 19:26 | Relay restarted DETACHED from the lead session (manager order, so the lead can be switched to Fable CT). Manager: merge `origin/main` when HQ merges Thm 4 (main also has B3 `Cor2/LemmaR.lean`, soon Cor 3); FINAL on the branch merged with the then-current main. |
 
+| 19:38–19:47 | Merged `OneIsland` (c2) and `LargeSample` (z1); `thm_bridge_T_large` and `cor_visit` wired. `Proof.lean` builds with **1** `sorry` (`thm_bridge_C2i`; d5 `Improve` running). HQ notice: the Thm 1/2 Phase 1B rework (`lean/p1b-thm12`) merges to main before us and deletes 219 declarations; workers told; trial merge of `origin/lean/p1b-thm12 @ 5699e7e96` into `4804255d0` built cold on NOTS as job `3170083` (label `trialp1b`, commit 107afd02c, only in the NOTS scratch repo). |
+
 ## Gate state
 - **CP1: FROZEN WITH CHANGES by HQ.** Frozen headers = `Thm5/Statement.lean` + 17 main headers of `Thm5/Proof.lean` at
   `4eb51d473`. Pending HQ confirmation of the two reviewer-driven changes (P3 guard, generic guarded delivery).
