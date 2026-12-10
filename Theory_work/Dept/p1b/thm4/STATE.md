@@ -155,3 +155,4 @@ Commit rule: zero-Lean changes land after the manager's OK. Lean-impacting chang
 - B final build is running on 49c90ade.
 - theory/p1b-thm4: main merged in as well.
 - B FINAL BUILD (49c90ade, on main 7719eae4): 176 pp, 0/0/0/0; §A.6 pp.126–143. B is GATE-PASSED and HELD for `lean-thm4-original`.
+- `lean-thm4-original` TAGGED at d4274727 (the same commit as d42747274); main is c9d49ad2. HQ asks for a Lean-correspondence check of B by a non-author Fable CT before the merge → `LEAN_CORRESPONDENCE_B.md` on the -b branch (local worktree wtB2, branch p1b-thm4-b-local). Launched.
