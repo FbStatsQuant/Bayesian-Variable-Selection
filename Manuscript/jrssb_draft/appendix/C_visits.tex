@@ -1,5 +1,5 @@
 % appendix/C_visits.tex -- Appendix C: pre-registered check of the visit hypotheses of Corollary 4.
-% Numbers: Theory_work/Dept/t5/evidence/analysis/T5_RESULTS_REPORT.md and gates.tsv (signed 2026-12-10, 767dd51f).
+% Numbers: Theory_work/Dept/t5/evidence/analysis/T5_RESULTS_REPORT.md and gates.tsv (signed; merged as 767dd51f).
 \section{A check of the visit hypotheses}\label{app:visits}
 
 The hypotheses (V$\tfrac12$) and (V0) of Corollary~\ref{cor:visit} concern the run, and nothing in this paper proves
@@ -17,11 +17,11 @@ small $\pi^{\mathrm{ub}}$ has little posterior mass on $\Sz$ and says nothing ab
 
 \paragraph{Rule, fixed before the runs.} Each setting has $50$ fits with fixed data and sampler seeds; the denominator
 is always $50$ and no seed is replaced. A fit that does not complete with a full visit log is charged $\nu:=1$,
-$\pi^{\mathrm{ub}}:=1$, and so counts as an occurrence of every event below; only a failure external to the sampler
+$\pi^{\mathrm{ub}}:=1$, and counts as an occurrence of every event checked in its setting; only a failure external to the sampler
 may be rerun, once, with identical inputs and seeds. A setting passes a check when the occurrences number at most
 one (the one-sided exact $95\%$ upper bound $U_{50}(x)$ on their frequency is then at most $0.10$).
 \begin{itemize}[nosep]
-  \item \emph{Check of (V$\tfrac12$).} Occurrence $\{\pi^{\mathrm{ub}}\ge\tfrac14,\ \nu>0.45\}$; also at least $30$
+  \item \emph{Check of (V$\tfrac12$).} Occurrence $\{\pi^{\mathrm{ub}}\ge\tfrac14,\ \nu>0.45\}$ (that is, $\varepsilon=0.05$ in (V$\tfrac12$)); also at least $30$
     fits with $\pi^{\mathrm{ub}}\ge\tfrac14$. Required in the six main settings and in three equicorrelated settings.
   \item \emph{Checks of (V0).} On the equicorrelated settings, occurrence $\{\pi^{\mathrm{ub}}\ge\tfrac14,\ \nu>0.05\}$,
     with further conditions. On the main settings, occurrence $\{\pi^{\mathrm{ub}}\ge\tfrac12,\ \nu>0.05\}$; a setting
@@ -35,7 +35,8 @@ all three and its main check passes in every assessable main setting.
 \paragraph{Design.} The main settings use the design of Section~\ref{sec:sim} with $\mathrm{SNR}=2$,
 $n\in\{200,500,1000\}$ and $p\in\{10^3,10^4\}$; the two controls use $\mathrm{SNR}=1$, $n=500$ and
 $p\in\{10^3,10^4\}$. SMC-BVS ran with its default settings, under a wall-time limit of $72$ hours at $p=10^4$. The
-three equicorrelated settings were not run: a probe put one fit at about $20$ hours at $n=200$, more than $100$
+three equicorrelated settings ($p=n\in\{200,500,1000\}$, pairwise correlation $0.5$, one true predictor) were
+not run: a short probe, extrapolated, put one fit at about $20$ hours at $n=200$, more than $100$
 hours at $n=500$ and weeks at $n=1000$.
 
 \begin{table}[ht]
@@ -61,7 +62,7 @@ $x=0$, pass, in each.} \\
 \end{tabular}
 \end{table}
 
-\paragraph{Results.} Table~\ref{tab:visits}. The check of (V$\tfrac12$) passes in five of the six main settings and
+\paragraph{Results.} Table~\ref{tab:visits} gives the counts. The check of (V$\tfrac12$) passes in five of the six main settings and
 fails at $n=200$, $p=10^4$, with $x=4$ ($U_{50}(4)=0.174$). Three of the four occurrences are the fits that did not
 finish within $72$ hours and are charged under the rule; the fourth is one miss among the $47$ fits that finished,
 with $\nu=0.99986$ and $\pi^{\mathrm{ub}}=0.291$, after $15.9$ hours. In a sensitivity analysis that counts only the
