@@ -690,6 +690,10 @@ and $1\le K$; so $\{\Sz\notin\Sc\}$ is contained in the event that the true colu
 most $\Ps(\mathcal E_n^c)\to0$ (Lemma~\ref{A7:design}(i), under A1, A3, A4). Hence (SP). For $\sz\ge2$ no probability is
 claimed for the event.
 
+The Lean formalisation of Theorem~\ref{thm:bridge}, Corollary~\ref{cor:visit} and Remark~\ref{rem:search} covers only
+data sets with no constant raw column; under the assumptions of Lemma~\ref{A7:design}, its part~(i) bounds the probability
+of the excluded data sets by $\Ps(\mathcal E_n^c)\le4/n=o(r_n)$ for $n\ge n_D$.
+
 \subsubsection{Proof of Corollary~\ref{cor:visit}}\label{A7:s-visit}
 
 Let $\Pin{z_n}\to1$ in probability and $B_n\le16$. By T(3), $D\le\nu+U$ and $\Ez U\le v_n=\min\{1,21\rho_{z_n}\}$;

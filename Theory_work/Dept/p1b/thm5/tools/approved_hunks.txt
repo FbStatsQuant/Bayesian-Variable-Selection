@@ -1,0 +1,3 @@
+# HQ-approved one-off exceptions to the byte-identity of locked files. Format: path<TAB>old<TAB>new (exact bytes).
+# C1 (HQ ruling 12-09, rem:search qualifier; one-time exception to the sections/ lock, this line only):
+Manuscript/jrssb_draft/sections/04_main_results.tex	\emph{When (SP) holds (released implementation; condition P2).} On the event that $\Sz$ lies	\emph{When (SP) holds (released implementation; condition P2).} For $n\ge2s$, on the event that $\Sz$ lies

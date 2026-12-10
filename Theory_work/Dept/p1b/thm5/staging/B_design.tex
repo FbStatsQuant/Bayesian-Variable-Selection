@@ -1,15 +1,17 @@
 % B2 + B5 (statement part for A7:design) (HELD, commit B): drop-in replacement for base lines 379--436 of
-% Manuscript/jrssb_draft/appendix/A7_thm5.tex (Lemma A7:design, statement and proof); post-commit-A lines 375--432.
+% Manuscript/jrssb_draft/appendix/A7_thm5.tex (Lemma A7:design, statement and proof); current-file (commit A, HEAD cae0e357) lines: see memo.
 % Base main 8701b940. Line count of the block (without these comment lines): see memo. Step 5 is byte-identical.
 \begin{lemma}[Design on fixed windows]\label{A7:design}
 Assume A1 (i.i.d.\ rows), A2 ($\abs{\Sz}\le s$), A3, A4 (used at $c=1$, on one or two predictors), and the population
 floor $\varphi^2$ on the windows $\Sz\cup J$, $\abs J\le w$, for a fixed $w$. There are deterministic $\epsilon_n\le\epsilon^*_n$,
-with $\epsilon^*_n\to0$ depending only on $(n,A,L)$, and events $\mathcal E_n$ of probability tending to one, on which:\\
+with $\epsilon^*_n\to0$ depending only on $(n,A,L)$, such that, with probability tending to one:\\
 \textup{(i)} $\abs{\hat s_j^2/\Var(x_j)-1}\le\epsilon_n$ for every $j\le p$; so every column is retained, in particular
 every column of $\Sz$;\\
 \textup{(ii)} every entry of the sample correlation matrix is within $\epsilon_n$ of the population one;\\
 \textup{(iii)} $\lmin\{G_T/(n-1)\}\ge\varphi^2-(s+w)\epsilon_n$ for every $T=\Sz\cup J$ with $\abs J\le w$.\\
-The events $\mathcal E_n$, and \textup{(i)}, \textup{(ii)} on them, use only A1, A3 and A4.
+More precisely the event $\mathcal E_n$ of \textup{(i)--(iii)} has probability at least $1-4/n$ for $n\ge n_D$, with $n_D$
+depending on $(A,L)$ and on the onset $n_1$ of A4 at $c=1$.
+This bound, and \textup{(i)}, \textup{(ii)} on $\mathcal E_n$, use only A1, A3 and A4.
 \end{lemma}
 \begin{proof}
 Let $\zeta_{ij}$ be the population-standardised entries, $\rho_{jk}=\Corr(x_j,x_k)=\E\zeta_j\zeta_k$,
@@ -38,7 +40,7 @@ $\P\{\abs{n^{-1}\sum_i(\mathsf x_i^2-1)}\ge t_n\}\le2e^{-nt_n^2/(640L^4)}\le2(pn
 $p+p(p-1)=p^2$ of them ($\zeta_j$; $x_\pm$ for $j<k$), so by Step~2, $\max_{j,k}\abs{m_{jk}-\rho_{jk}}\le t_n$ off an event
 of probability at most $2/n^2$. By Lemma~\ref{A4:lemB}(c), $\P(\abs{\bar\zeta_j}\ge x_n)\le2e^{-nx_n^2/(2L^2)}=2(pn)^{-2}$; the
 union over $p\ge2$ predictors has probability at most $1/n^2$. Let $\mathcal E_n$ be the intersection of the two
-complements and of the almost sure event of Step~2: $\P(\mathcal E_n^c)\le3/n^2\to0$.
+complements and of the almost sure event of Step~2: $\P(\mathcal E_n^c)\le3/n^2\le4/n$.
 
 \emph{Step 4.} On $\mathcal E_n$: the sample covariance (divisor $n-1$) of $(\zeta_j,\zeta_k)$ is
 $c_{jk}=\tfrac n{n-1}(m_{jk}-\bar\zeta_j\bar\zeta_k)$, so
