@@ -1,0 +1,5 @@
+N1_E1_main	NOT PASSED
+E1_equi	not run (equi arm dropped, owner decision 2026-12-06)
+E2a	not run (equi arm dropped, owner decision 2026-12-06)
+E2b_main	no failure (4 PASS, 2 not assessable)
+C0	no failure
