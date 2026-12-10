@@ -89,3 +89,4 @@ Lock list: v0, `Lean/tasks/THM5/THEORY_LOCKS.md` on origin/lean/thm5 (v1 pending
   - amp1 verbatim sent to the THM5 lead for line check. Gate: Fable CP, non-author (…2e2e58d2).
 - Fable seats moved to CP (owner order): 4 idle reviewer threads switched in place.
 - THM5 lead: written OK on F1 (line by line vs jstar_generic) and OK to waive the A6:lem1(b) span (F2). Optional remark: add "‖t_M‖₁ > 0" in amp1 (to fold in with the review fixes).
+- B′ READY: `theory/p1b-thm5-Bp` @ aad950c7 (descendant of B r2 2bc98f71). Gate PASS (Fable CP, non-author); THM5 lead OK; build 175 pp; lockcheck PASS. SHA sent to the manager. Waiting on merge (after the Lean Thm 5 merge).
