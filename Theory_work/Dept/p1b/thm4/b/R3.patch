@@ -1,0 +1,76 @@
+diff --git a/A6_orig.tex b/R3/A6.tex
+index bd0e964..b676a15 100644
+--- a/A6_orig.tex
++++ b/R3/A6.tex
+@@ -758,48 +758,40 @@ product $\sigma$-field. $M$, $\PIP_j$, $Z$, $\pi_0$ and $\mathrm{HPM}$ depend on
+ 
+ \paragraph{Parts 1--4.}
+ Let the calibration $\mathcal C$ be a random element of $\mathfrak C$, independent of the final streams $U=(U^1,\dots,U^R)$ (I2, I4); for the statements with independent islands, the
+-$R$ streams are mutually independent. Except for the event of Part 4, treated at the end, every statement of Parts 1--4 at a fixed calibration $\mathfrak c$ has one of the forms
+-\[
+-\E\,g(\mathfrak c,U)=\beta(\mathfrak c),\qquad \E\,g(\mathfrak c,U)\le\beta(\mathfrak c),\qquad \pm\,\E\,g(\mathfrak c,U)\le\beta(\mathfrak c)\ \text{(the bias bound of Part 3)},
+-\]
+-with $g$ bounded and measurable (Lemma~\ref{A6:lem12}) and $\beta$ a function of $(T,N,L)$ and the data. The integrands (the indicators, $W_\ast$, $W_r\widehat{\mathrm{PIP}}_{r,j}$,
+-$(W_\ast-1)^2$, $\widehat{\mathrm{PIP}}_{r,j}-\PIP_j$ and its square) are bounded by constants that depend on the data only, because $M_n$ does, $0<W_\ast\le M_n$ and
+-$0\le\widehat{\mathrm{PIP}}\le1$. A probability is the mean of an indicator, and $\Var(W_\ast)\le V$ is $\E(W_\ast-1)^2\le V$ together with $\E W_\ast=1$. By Lemma~\ref{A6:lem1}(b),
+-$\E[g(\mathcal C,U)\mid\mathcal C]=\bar g(\mathcal C)$ almost surely, where $\bar g(\mathfrak c):=\E\,g(\mathfrak c,U)$ satisfies the fixed-calibration statement for every
+-$\mathfrak c$. So each statement holds almost surely with conditional expectations, probabilities and variances given $\mathcal C$, and with $T,N,L$ taken from $\mathcal C$.
++$R$ streams are mutually independent. For a quantity $\Psi$ of Lemma~\ref{A6:lem12}, or a vector of them, let $\mathcal K(\mathfrak c,E):=\P(\Psi(\mathfrak c,U)\in E)$, the law of $\Psi$ at a
++fixed calibration $\mathfrak c$. Lemma~\ref{A6:lem1}(b), applied to $h(\mathfrak c,\Psi(\mathfrak c,U))$ with $h$ measurable and this composition bounded, shows that
++$\mathfrak c\mapsto\int h(\mathfrak c,y)\,\mathcal K(\mathfrak c,dy)$ is measurable and equals $\E[h(\mathcal C,\Psi(\mathcal C,U))\mid\mathcal C]$ at $\mathfrak c=\mathcal C$, almost surely:
++$\mathcal K(\mathcal C,\cdot)$ is the conditional law of $\Psi(\mathcal C,U)$ given $\mathcal C$. Except for the event of Part 4, every statement of Parts 1--4 evaluates or bounds, by a function
++of $(T,N,L)$ and the data, such a mean for $\Psi$ the vector of the $W_r$, the $\widehat{\mathrm{PIP}}_{r,j}$ and their pooled versions, which is bounded as $0<W_\ast\le M_n$ and
++$0\le\widehat{\mathrm{PIP}}\le1$ (a probability is the mean of an indicator; $\Var(W_\ast)\le V$ is $\E(W_\ast-1)^2\le V$ with $\E W_\ast=1$). Each holds for every $\mathfrak c$, hence
++almost surely with conditional expectations, probabilities and variances given $\mathcal C$, and with $T,N,L$ taken from $\mathcal C$.
+ 
+ \emph{The event of Part 4.} The scored set can contain models inherited from the calibration (S5), so $\{S\notin\Sc\}$ need not be a function of $(\mathcal C,U)$. Let $B_S^r$ be the
+ event that no draw from $\pi_0$ of island $r$ equals $S$, a measurable function of $(\mathcal C,U)$ by Lemma~\ref{A6:lem12}. By (S5), $\{S\notin\Sc\}\subseteq B_S^r$ for every $r$.
+-So $\P(S\notin\Sc\mid\mathcal C)\le\P(B_S^1\mid\mathcal C)=\{1-\pi_0(S)\}^{D}$ almost surely, by the above applied to the indicator of $B_S^1$; for independent islands, applied to
+-$\bigcap_rB_S^r$, it gives $\{1-\pi_0(S)\}^{RD}$. The implication ``if the $\mathrm{HPM}$ is scored then $\widehat{\mathrm{HPM}}=\mathrm{HPM}$'' holds on every outcome
+-(Section~\ref{A6:part4}). \qed
++With $\Psi=\mathbf 1_{B_S^1}$, Section~\ref{A6:part4} gives $\mathcal K(\mathfrak c,\{1\})=\{1-\pi_0(S)\}^{D}$, so $\P(S\notin\Sc\mid\mathcal C)\le\{1-\pi_0(S)\}^{D}$ almost surely; with
++$\Psi=\mathbf 1_{\bigcap_rB_S^r}$ and independent islands, $\{1-\pi_0(S)\}^{RD}$.
++The implication ``if the $\mathrm{HPM}$ is scored then $\widehat{\mathrm{HPM}}=\mathrm{HPM}$'' holds on every outcome (Section~\ref{A6:part4}). \qed
+ 
+ \paragraph{Part 5.}
+ Let $N=1,2,\dots$ be a deterministic index. Let $\mathcal G=(\xi,L)$, the grid and the number of burn-in rounds, be a random element of $\bigcup_{T,L}\mathsf G_T\times\{L\}$, the
+ same for every $N$, and for each $N$ let the final streams $U^{(N)}$ of the run with $N$ particles be independent of $\mathcal G$; the joint law of the $U^{(N)}$ for different $N$ is
+ arbitrary. Write $T(\mathcal G)$, $L(\mathcal G)$ for the numbers of stages and burn-in rounds, and $\Sigma(\mathcal G)$ for the matrix \eqref{A6:e-Sigma} at the grid and $L$ of
+-$\mathcal G$. The calibration $(\mathcal G,N)$ of the run with $N$ particles is independent of $U^{(N)}$, so the paragraph ``Parts 1--4'' applies to that run.
++$\mathcal G$. The calibration $(\mathcal G,N)$ of the run with $N$ particles is independent of $U^{(N)}$, so the paragraph ``Parts 1--4'' applies to that run, with kernel $\mathcal K_N$.
+ 
+-\emph{(a)--(c).} Fix $s>0$ and let $F_N:=\{\mathcal A_N>s\}$, where $\mathcal A_N$ is computed from $(\mathcal G,N)$ and $U^{(N)}$; it is an event by Lemma~\ref{A6:lem12}. Fix an
+-integer $\tau\ge1$. By Lemma~\ref{A6:lem1}(b) and \eqref{A6:e-tail} at each fixed calibration with $\tau$ stages,
+-\[
+-\P\big(F_N\cap\{T(\mathcal G)=\tau\}\big)=\E\big[\mathbf 1\{T(\mathcal G)=\tau\}\,\P(F_N\mid\mathcal G)\big]\le\P\big(T(\mathcal G)=\tau\big)\cdot2R(p+1)\,e^{-2Ns^2/(M^2(\tau+1))} .
+-\]
++\emph{(a)--(c).} Fix $s>0$ and let $F_N:=\{\mathcal A_N>s\}$ for the run with $N$ particles. With $\Psi=\mathcal A_N$, \eqref{A6:e-tail} at each fixed calibration gives
++$\P(F_N\mid\mathcal G)=\mathcal K_N((\mathcal G,N),(s,\infty))\le2R(p+1)e^{-2Ns^2/(M^2(T(\mathcal G)+1))}$ almost surely; the two rate bounds of (a) hold conditionally on $\mathcal G$ in the
++same way. For an integer $\tau\ge1$, integrating over $\{T(\mathcal G)=\tau\}$ gives $\P(F_N\cap\{T(\mathcal G)=\tau\})\le\P(T(\mathcal G)=\tau)\cdot2R(p+1)\,e^{-2Ns^2/(M^2(\tau+1))}$.
+ The right side is summable in $N$, so the Borel--Cantelli argument of Section~\ref{A6:part5}(a), applied to $F_N\cap\{T(\mathcal G)=\tau\}$, gives
+ $\P(\{T(\mathcal G)=\tau\}\cap\bigcap_n\bigcup_{N\ge n}F_N)=0$. Summing over the countably many $\tau$, $\P(\bigcap_n\bigcup_{N\ge n}F_N)=0$, and, as there, $s=1/i$, $i=1,2,\dots$,
+-gives $\mathcal A_N\to0$ almost surely, which is (a). The two rate bounds of (a) hold conditionally on $\mathcal G$ at each $N$, with $T=T(\mathcal G)$, by the paragraph
+-``Parts 1--4''. For (b), let $B_N$ be the event that no draw from $\pi_0$ of the first island of the run with $N$ particles equals $\mathrm{HPM}$. It contains
+-$\{\widehat{\mathrm{HPM}}\ne\mathrm{HPM}\}$ for that run, and $\P(B_N\mid\mathcal G)=\{1-\pi_0(\mathrm{HPM})\}^{N(T+L+5)}\le\{1-\pi_0(\mathrm{HPM})\}^{N}$ almost surely. So
+-$\P(B_N)\le\{1-\pi_0(\mathrm{HPM})\}^N$, summable, and by the same argument almost surely only finitely many $B_N$ occur: $\widehat{\mathrm{HPM}}=\mathrm{HPM}$ for all large $N$. (c)
+-follows from (a) as in Section~\ref{A6:part5}, because $\delta_0$ depends on the data only. An event has probability one if and only if its conditional probability given $\mathcal G$
+-is one almost surely, so (a)--(c) hold conditionally on $\mathcal G$ as well.
+-
+-\emph{(d).} For each $g$ in the range of $\mathcal G$ let $Q_N^{g}$ be the law of $\tilde V_N$ computed from the calibration $(g,N)$ and streams with the law of $U^{(N)}$. For every
+-Borel set $E$, Lemmas~\ref{A6:lem12} and~\ref{A6:lem1}(b), applied to the bounded function $\mathbf 1_E(\tilde V_N)$, show that $g\mapsto Q_N^g(E)$ is measurable and
+-$\P(\tilde V_N\in E\mid\mathcal G)=Q_N^{\mathcal G}(E)$ almost surely: $Q_N^{\mathcal G}$ is the conditional law of $\tilde V_N$ given $\mathcal G$. For every fixed $g$,
+-Section~\ref{A6:part5}(d) gives $Q_N^g\Rightarrow\mathcal N_{p+1}(0,\Sigma(g))$, so the conditional laws converge to $\mathcal N_{p+1}(0,\Sigma(\mathcal G))$ at every realised value
+-of $\mathcal G$. For the pooled vector with independent islands (for each $N$ the $R$ streams independent of each other and of $\mathcal G$) the same argument gives
+-$\mathcal N_{p+1}(0,\Sigma(\mathcal G)/R)$. \qed
++gives $\mathcal A_N\to0$ almost surely, which is (a). For (b), $B_N:=B_{\mathrm{HPM}}^1$ of the run with $N$ particles contains $\{\widehat{\mathrm{HPM}}\ne\mathrm{HPM}\}$ and, by the
++event of Part 4, $\P(B_N\mid\mathcal G)=\{1-\pi_0(\mathrm{HPM})\}^{N(T+L+5)}\le\{1-\pi_0(\mathrm{HPM})\}^{N}$ almost surely; so $\P(B_N)$ is summable and, by the same argument,
++$\widehat{\mathrm{HPM}}=\mathrm{HPM}$ for all large $N$, almost surely. (c) follows from (a) as in Section~\ref{A6:part5}, because $\delta_0$ depends on the data only. An event has
++probability one if and only if its conditional probability given $\mathcal G$ is one almost surely, so (a)--(c) hold conditionally on $\mathcal G$ as well.
++
++\emph{(d).} For each $g$ in the range of $\mathcal G$ let $Q_N^g:=\mathcal K_N((g,N),\cdot)$ with $\Psi=\tilde V_N$: the law of $\tilde V_N$ computed from the calibration $(g,N)$ and streams with
++the law of $U^{(N)}$. It is measurable in $g$, and $Q_N^{\mathcal G}$ is the conditional law of $\tilde V_N$ given $\mathcal G$. For every fixed $g$, Section~\ref{A6:part5}(d) gives
++$Q_N^g\Rightarrow\mathcal N_{p+1}(0,\Sigma(g))$, so the conditional laws converge to $\mathcal N_{p+1}(0,\Sigma(\mathcal G))$ at every realised value of $\mathcal G$. For the pooled vector
++with independent islands (for each $N$ the $R$ streams independent of each other and of $\mathcal G$) the same argument gives $\mathcal N_{p+1}(0,\Sigma(\mathcal G)/R)$. \qed
+ 
+ % ===================================================================================================================
+ \subsubsection{Guarded delivery}\label{A6:guard}

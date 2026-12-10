@@ -1,2 +1,3 @@
 # Environment labels whose BODY may change in commit A (label, order and named items in lean_cited.txt are still enforced).
 A6:lemG   # F1: drop (G2), (G4); keep (G1), (G3) first identity
+A6:lemGauss   # commit B exception (R4, Lean-impacting, HELD): statement drops the unused finite-values and sup E|Y_N|^2 hypotheses
