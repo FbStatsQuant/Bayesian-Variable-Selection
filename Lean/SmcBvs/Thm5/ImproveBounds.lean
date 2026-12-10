@@ -514,7 +514,36 @@ theorem sum_beff_sq_le (tr : TruthSeq) {κbar φ : ℝ} (n : ℕ) (hSNR : Bounde
     (hσ : 0 < tr.σ n) (hφ : 0 < φ) (hκ : 0 ≤ κbar) (hne : (tr.S0 n).Nonempty)
     (hfl : φ ^ 2 ≤ lambdaMin (corrMat tr n (tr.S0 n))) :
     ∑ j ∈ tr.S0 n, tr.beff n j ^ 2 ≤ κbar / φ ^ 2 := by
-  sorry
+  classical
+  have hκσ : 0 ≤ κbar * tr.σ n ^ 2 := by positivity
+  have hV := sigVar_le hSNR n hL2 hκσ
+  have hv : ∀ j, 0 < colVar (tr.Px n) j := hvar
+  have hsig : sigVar tr n
+      = wSig (tr.Px n) (tr.β n) ⬝ᵥ Gam (tr.Px n) *ᵥ wSig (tr.Px n) (tr.β n) :=
+    variance_signal hL2 hv (tr.β n)
+  have hΓ : (Gam (tr.Px n)).IsHermitian := Matrix.isHermitian_iff_isSymm.mpr Gam_symm
+  have hsupp : ∀ j, j ∉ tr.S0 n → wSig (tr.Px n) (tr.β n) j = 0 := by
+    intro j hj
+    have : tr.β n j = 0 := by
+      by_contra h
+      exact hj (Finset.mem_filter.mpr ⟨Finset.mem_univ _, h⟩)
+    simp [wSig, this]
+  have hR := rayleigh_supp (Gam (tr.Px n)) hΓ hne (g := φ ^ 2) hfl (wSig (tr.Px n) (tr.β n)) hsupp
+  have hsub : ∑ j ∈ tr.S0 n, wSig (tr.Px n) (tr.β n) j * wSig (tr.Px n) (tr.β n) j / tr.σ n ^ 2
+      = ∑ j, wSig (tr.Px n) (tr.β n) j * wSig (tr.Px n) (tr.β n) j / tr.σ n ^ 2 := by
+    refine Finset.sum_subset (Finset.subset_univ _) ?_
+    intro j _ hj
+    rw [hsupp j hj, zero_mul, zero_div]
+  have hsum : ∑ j ∈ tr.S0 n, tr.beff n j ^ 2
+      = (wSig (tr.Px n) (tr.β n) ⬝ᵥ wSig (tr.Px n) (tr.β n)) / tr.σ n ^ 2 := by
+    rw [dotProduct, Finset.sum_div, ← hsub]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    have e : tr.sd n j = Real.sqrt (colVar (tr.Px n) j) := rfl
+    simp only [TruthSeq.beff, wSig, e]
+    rw [div_pow, mul_pow, sq_abs]
+    ring
+  rw [hsum, div_le_div_iff₀ (pow_pos hσ 2) (pow_pos hφ 2)]
+  linarith [hR, hV, hsig]
 
 /-! ## The good data sets and the numerical conditions -/
 
@@ -566,18 +595,22 @@ def NCond (s u : ℕ) (φ ε : ℝ) (n : ℕ) : Prop :=
 
 /-- **(f)** `λ ≥ φ²/2`. -/
 lemma lamD_ge_half {s u : ℕ} {φ ε : ℝ} {n : ℕ} (hN : NCond s u φ ε n) : φ ^ 2 / 2 ≤ lamD φ s u ε := by
-  sorry
+  unfold lamD
+  obtain ⟨-, -, h3, -⟩ := hN
+  linarith
 
 /-- **(f)** `(n − 1) λ ≥ 1`. -/
 lemma one_le_g {s u : ℕ} {φ ε : ℝ} {n : ℕ} (hN : NCond s u φ ε n) : 1 ≤ ((n : ℝ) - 1) * lamD φ s u ε := by
-  sorry
+  have h := lamD_ge_half hN
+  obtain ⟨h1, -, -, -, -, h6⟩ := hN
+  have hn1 : (0 : ℝ) ≤ (n : ℝ) - 1 := by
+    have : (3 : ℝ) ≤ n := by exact_mod_cast h1
+    linarith
+  nlinarith [mul_le_mul_of_nonneg_left h hn1]
 
 namespace GoodData
 
 variable {tr : TruthSeq} {φ : ℝ} {s u : ℕ} {ε τ κbar : ℝ} {n : ℕ} {D : Data n (tr.p n)}
-
-lemma eps_nonneg (hG : GoodData tr φ s u ε τ κbar n D) : 0 ≤ ε := by
-  sorry
 
 lemma ratio_ge (hG : GoodData tr φ s u ε τ κbar n D) (j : Fin (tr.p n)) :
     1 - ε ≤ dcol D j ^ 2 / tr.var n j := (designEvent_ratio hG.design j).1
@@ -585,65 +618,204 @@ lemma ratio_ge (hG : GoodData tr φ s u ε τ κbar n D) (j : Fin (tr.p n)) :
 lemma ratio_le (hG : GoodData tr φ s u ε τ κbar n D) (j : Fin (tr.p n)) :
     dcol D j ^ 2 / tr.var n j ≤ 1 + ε := (designEvent_ratio hG.design j).2
 
+lemma eps_nonneg (hG : GoodData tr φ s u ε τ κbar n D) : 0 ≤ ε := by
+  obtain ⟨j, -⟩ := Finset.card_pos.mp (lt_of_lt_of_le one_pos hG.one_le_card)
+  linarith [hG.ratio_ge j, hG.ratio_le j]
+
 lemma var_ne (hG : GoodData tr φ s u ε τ κbar n D) (hε : ε < 1) (j : Fin (tr.p n)) : tr.var n j ≠ 0 := by
-  sorry
+  intro h0
+  have h := hG.ratio_ge j
+  rw [h0, div_zero] at h
+  linarith
 
 lemma dcol_ne (hG : GoodData tr φ s u ε τ κbar n D) (hε : ε < 1) (j : Fin (tr.p n)) : dcol D j ≠ 0 := by
-  sorry
+  intro h0
+  have h := hG.ratio_ge j
+  rw [h0, zero_pow two_ne_zero, zero_div] at h
+  linarith
 
 lemma kappa_ne (hG : GoodData tr φ s u ε τ κbar n D) : kappa tr n D ≠ 0 := by
-  sorry
+  unfold kappa
+  exact div_ne_zero hG.sy_ne hG.σ_pos.ne'
 
 /-- (C.3) `ỹ = μ + η`. -/
 lemma ytl_eq (hG : GoodData tr φ s u ε τ κbar n D) (hn : 1 ≤ n) (hε : ε < 1) :
     ytl tr D = muSig tr n D + etaVec tr n D := by
-  sorry
+  unfold ytl
+  exact kappa_smul_ystd tr n hn hG.σ_pos.ne' D (fun j _ => hG.dcol_ne hε j)
 
 /-- `t_j² ≥ b_j² (1 − ε)`. -/
 lemma tCoef_sq_ge (hG : GoodData tr φ s u ε τ κbar n D) (hε : ε < 1) (j : Fin (tr.p n)) :
     tr.beff n j ^ 2 * (1 - ε) ≤ tCoef tr n D j ^ 2 := by
-  sorry
+  rw [tCoef_sq tr n hG.σ_pos.ne' D j (hG.var_ne hε j), mul_div_assoc]
+  exact mul_le_mul_of_nonneg_left (hG.ratio_ge j) (sq_nonneg _)
 
 /-- `t_j² ≤ b_j² (1 + ε)`. -/
 lemma tCoef_sq_le (hG : GoodData tr φ s u ε τ κbar n D) (hε : ε < 1) (j : Fin (tr.p n)) :
     tCoef tr n D j ^ 2 ≤ tr.beff n j ^ 2 * (1 + ε) := by
-  sorry
+  rw [tCoef_sq tr n hG.σ_pos.ne' D j (hG.var_ne hε j), mul_div_assoc]
+  exact mul_le_mul_of_nonneg_left (hG.ratio_le j) (sq_nonneg _)
 
 /-- The window floor in the `GapSupp` form, `g = (n − 1) λ`. -/
 lemma gapSupp (hG : GoodData tr φ s u ε τ κbar n D) (hn : 2 ≤ n) {J : Finset (Fin (tr.p n))}
     (hJ : Disjoint J (tr.S0 n)) (hJu : J.card ≤ u) :
     GapSupp (Xmat D) (tr.S0 n ∪ J) (((n : ℝ) - 1) * lamD φ s u ε) := by
-  sorry
+  obtain ⟨j0, hj0⟩ := Finset.card_pos.mp (lt_of_lt_of_le one_pos hG.one_le_card)
+  have hne : (tr.S0 n ∪ J).Nonempty := ⟨j0, Finset.mem_union_left _ hj0⟩
+  have h := designEvent_gram_floor hn hG.design hJ hJu hne
+  rw [gram_eq_Aof] at h
+  exact gapSupp_of_lambdaMin (Xmat D) hne h
 
 /-- **(b)** `‖μ‖² ≤ 2 s κ̄ n/φ²`. -/
-theorem mu_sq_le (hG : GoodData tr φ s u ε τ κbar n D) (hn : 2 ≤ n) (hε : ε ≤ 1) :
+theorem mu_sq_le (hG : GoodData tr φ s u ε τ κbar n D) (hn : 2 ≤ n) (hε : ε < 1) :
     muSig tr n D ⬝ᵥ muSig tr n D ≤ 2 * s * κbar * n / φ ^ 2 := by
-  sorry
+  classical
+  have hφ2 : 0 < φ ^ 2 := pow_pos hG.φ_pos 2
+  have hn1 : (0 : ℝ) ≤ (n : ℝ) - 1 := by
+    have : (2 : ℝ) ≤ n := by exact_mod_cast hn
+    linarith
+  have ht0 : ∀ j, j ∉ tr.S0 n → tCoef tr n D j = 0 := fun j hj => tCoef_eq_zero_of_not_mem tr n D hj
+  have hμ : ∀ i, muSig tr n D i = ∑ j ∈ tr.S0 n, Xmat D i j * tCoef tr n D j := by
+    intro i
+    simp only [muSig, mulVec, dotProduct]
+    refine (Finset.sum_subset (Finset.subset_univ _) ?_).symm
+    intro j _ hj
+    rw [ht0 j hj, mul_zero]
+  have hcol : ∀ j, ∑ i, Xmat D i j ^ 2 ≤ (n : ℝ) - 1 := by
+    intro j
+    have h := xIns_dot_le (by omega) D j
+    simp only [dotProduct, xIns] at h
+    simpa only [sq, Xmat, Matrix.of_apply] using h
+  have hstep : ∀ i, muSig tr n D i ^ 2
+      ≤ ((tr.S0 n).card : ℝ) * ∑ j ∈ tr.S0 n, Xmat D i j ^ 2 * tCoef tr n D j ^ 2 := by
+    intro i
+    rw [hμ i]
+    have h := sq_sum_le_card_mul_sum_sq (s := tr.S0 n) (f := fun j => Xmat D i j * tCoef tr n D j)
+    simpa only [mul_pow] using h
+  have htsum : ∑ j ∈ tr.S0 n, tCoef tr n D j ^ 2 ≤ 2 * (κbar / φ ^ 2) := by
+    have h0 : 0 ≤ ∑ j ∈ tr.S0 n, tr.beff n j ^ 2 := Finset.sum_nonneg fun j _ => sq_nonneg _
+    have h1 := hG.snr
+    have he := hG.eps_nonneg
+    calc ∑ j ∈ tr.S0 n, tCoef tr n D j ^ 2 ≤ ∑ j ∈ tr.S0 n, tr.beff n j ^ 2 * (1 + ε) :=
+          Finset.sum_le_sum fun j _ => hG.tCoef_sq_le hε j
+      _ = (1 + ε) * ∑ j ∈ tr.S0 n, tr.beff n j ^ 2 := by
+          rw [Finset.mul_sum]
+          exact Finset.sum_congr rfl fun j _ => by ring
+      _ ≤ 2 * (κbar / φ ^ 2) := by nlinarith
+  have hdot : muSig tr n D ⬝ᵥ muSig tr n D = ∑ i, muSig tr n D i ^ 2 := by
+    simp only [dotProduct, sq]
+  have hswap : ∑ i, ∑ j ∈ tr.S0 n, Xmat D i j ^ 2 * tCoef tr n D j ^ 2
+      = ∑ j ∈ tr.S0 n, tCoef tr n D j ^ 2 * ∑ i, Xmat D i j ^ 2 := by
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun i _ => by ring
+  have hb : ∑ j ∈ tr.S0 n, tCoef tr n D j ^ 2 * ∑ i, Xmat D i j ^ 2
+      ≤ ∑ j ∈ tr.S0 n, tCoef tr n D j ^ 2 * ((n : ℝ) - 1) :=
+    Finset.sum_le_sum fun j _ => mul_le_mul_of_nonneg_left (hcol j) (sq_nonneg _)
+  have hc : ((tr.S0 n).card : ℝ) ≤ s := by exact_mod_cast hG.card_le
+  have h2 : 0 ≤ ∑ j ∈ tr.S0 n, tCoef tr n D j ^ 2 := Finset.sum_nonneg fun j _ => sq_nonneg _
+  have h1 : ((tr.S0 n).card : ℝ) * ((n : ℝ) - 1) ≤ s * n :=
+    mul_le_mul hc (by linarith) hn1 (Nat.cast_nonneg _)
+  calc muSig tr n D ⬝ᵥ muSig tr n D = ∑ i, muSig tr n D i ^ 2 := hdot
+    _ ≤ ∑ i, ((tr.S0 n).card : ℝ) * ∑ j ∈ tr.S0 n, Xmat D i j ^ 2 * tCoef tr n D j ^ 2 :=
+        Finset.sum_le_sum fun i _ => hstep i
+    _ = ((tr.S0 n).card : ℝ) * ∑ j ∈ tr.S0 n, tCoef tr n D j ^ 2 * ∑ i, Xmat D i j ^ 2 := by
+        rw [← Finset.mul_sum, hswap]
+    _ ≤ ((tr.S0 n).card : ℝ) * ∑ j ∈ tr.S0 n, tCoef tr n D j ^ 2 * ((n : ℝ) - 1) :=
+        mul_le_mul_of_nonneg_left hb (Nat.cast_nonneg _)
+    _ = ((tr.S0 n).card : ℝ) * ((n : ℝ) - 1) * ∑ j ∈ tr.S0 n, tCoef tr n D j ^ 2 := by
+        rw [← Finset.sum_mul]
+        ring
+    _ ≤ s * n * ∑ j ∈ tr.S0 n, tCoef tr n D j ^ 2 := mul_le_mul_of_nonneg_right h1 h2
+    _ ≤ s * n * (2 * (κbar / φ ^ 2)) := mul_le_mul_of_nonneg_left htsum (by positivity)
+    _ = 2 * s * κbar * n / φ ^ 2 := by ring
+
+lemma cyD_pos (hG : GoodData tr φ s u ε τ κbar n D) : 0 < cyD s κbar φ := by
+  unfold cyD
+  have hκ : 0 ≤ κbar / φ ^ 2 := le_trans (Finset.sum_nonneg fun j _ => sq_nonneg _) hG.snr
+  have e : 4 * (s : ℝ) * κbar / φ ^ 2 = 4 * s * (κbar / φ ^ 2) := by ring
+  rw [e]
+  have := mul_nonneg (by positivity : (0 : ℝ) ≤ 4 * s) hκ
+  linarith
 
 /-- **(e)** `‖ỹ‖² ≤ c_y n`. -/
 theorem ytl_sq_le (hG : GoodData tr φ s u ε τ κbar n D) (hN : NCond s u φ ε n) :
     ytl tr D ⬝ᵥ ytl tr D ≤ cyD s κbar φ * n := by
-  sorry
+  obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hN
+  have hn2 : 2 ≤ n := by omega
+  have hε1 : ε < 1 := by linarith
+  have hμ := hG.mu_sq_le hn2 hε1
+  have hη := hG.eta_sq
+  rw [hG.ytl_eq (by omega) hε1]
+  have hc := dotProduct_comm (etaVec tr n D) (muSig tr n D)
+  have hpar : (muSig tr n D + etaVec tr n D) ⬝ᵥ (muSig tr n D + etaVec tr n D)
+      ≤ 2 * (muSig tr n D ⬝ᵥ muSig tr n D) + 2 * (etaVec tr n D ⬝ᵥ etaVec tr n D) := by
+    have := dot_self_nonneg'' (muSig tr n D - etaVec tr n D)
+    simp only [dotProduct_add, add_dotProduct, dotProduct_sub, sub_dotProduct] at this ⊢
+    linarith
+  have hsq : Real.sqrt n * Real.log n ≤ n := by
+    have hs := Real.sqrt_nonneg (n : ℝ)
+    have : Real.sqrt n * Real.sqrt n = n := Real.mul_self_sqrt (Nat.cast_nonneg n)
+    nlinarith [mul_le_mul_of_nonneg_left h5 hs]
+  have e : cyD s κbar φ * n = 2 * (2 * s * κbar * n / φ ^ 2) + 4 * n := by
+    unfold cyD
+    ring
+  rw [e]
+  linarith
 
 /-- **(e)** `β₀ ≤ 0.04 c_y`. -/
 theorem beta0_le (hG : GoodData tr φ s u ε τ κbar n D) (hN : NCond s u φ ε n) :
     beta0 tr D ≤ 0.04 * cyD s κbar φ := by
-  sorry
-
-lemma cyD_pos (hG : GoodData tr φ s u ε τ κbar n D) : 0 < cyD s κbar φ := by
-  sorry
+  have hy := hG.ytl_sq_le hN
+  have hcy := hG.cyD_pos
+  obtain ⟨h1, -, -, -, -, -⟩ := hN
+  have hn3 : (3 : ℝ) ≤ n := by exact_mod_cast h1
+  unfold ytl at hy
+  rw [ytilde_dot tr n (by omega) D] at hy
+  have hk : kappa tr n D ^ 2 ≤ 2 * cyD s κbar φ := by
+    by_contra hc
+    push_neg at hc
+    nlinarith [mul_lt_mul_of_pos_right hc (by linarith : (0 : ℝ) < n - 1)]
+  unfold beta0 b0
+  linarith
 
 /-- **Feasibility.** Every addition `S ∪ {j}`, `j ∈ S₀ \ S`, stays in `Ω` (`n ≥ 2(s+u)`, all columns
 retained). -/
 theorem insert_mem_Omega (hG : GoodData tr φ s u ε τ κbar n D) (hN : NCond s u φ ε n)
     {S : Finset (Fin (tr.p n))} (hSu : (S \ tr.S0 n).card ≤ u) {j : Fin (tr.p n)} (hj : j ∈ tr.S0 n)
     (hjS : j ∉ S) : insert j S ∈ Omega D := by
-  sorry
+  have hone := hG.one_le_card
+  have hs := hG.card_le
+  obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hN
+  have hε1 : ε < 1 := by linarith
+  unfold Omega
+  rw [Finset.mem_filter, Finset.mem_powerset, designEvent_retained hG.design hε1,
+    designEvent_pret hG.design hε1]
+  refine ⟨Finset.subset_univ _, ?_⟩
+  unfold capK
+  rw [Finset.card_insert_of_notMem hjS]
+  have hp := Finset.card_le_univ (insert j S)
+  rw [Finset.card_insert_of_notMem hjS, Fintype.card_fin] at hp
+  have e1 := Finset.card_inter_add_card_sdiff S (tr.S0 n)
+  have h2' : S ∩ tr.S0 n ⊆ (tr.S0 n).erase j := fun k hk =>
+    Finset.mem_erase.mpr ⟨fun h => hjS (h ▸ (Finset.mem_inter.mp hk).1), (Finset.mem_inter.mp hk).2⟩
+  have h3' := Finset.card_le_card h2'
+  rw [Finset.card_erase_of_mem hj] at h3'
+  omega
 
 /-- `(S, j) ∈ 𝒬` for `j ∈ S₀ \ S`, `|S \ S₀| ≤ u`. -/
 lemma mem_Qidx_of {S : Finset (Fin (tr.p n))} (hSu : (S \ tr.S0 n).card ≤ u) {j : Fin (tr.p n)}
     (hj : j ∈ tr.S0 n) (hjS : j ∉ S) : (S, j) ∈ Qidx (tr.S0 n) u := by
-  sorry
+  refine mem_Qidx.mpr ⟨S ∩ tr.S0 n, S \ tr.S0 n, ?_, Finset.sdiff_disjoint, hSu, ?_, hj, ?_⟩
+  · refine Finset.ssubset_iff_subset_ne.mpr ⟨Finset.inter_subset_right, fun h => ?_⟩
+    have : j ∈ S ∩ tr.S0 n := by rw [h]; exact hj
+    exact hjS (Finset.mem_inter.mp this).1
+  · show S = S ∩ tr.S0 n ∪ S \ tr.S0 n
+    ext k
+    simp only [Finset.mem_union, Finset.mem_inter, Finset.mem_sdiff]
+    tauto
+  · exact fun h => hjS (Finset.mem_inter.mp h).1
 
 /-- **(C.5) Denominator.** `β₀ + Q̃_S ≤ n + r(S) + √n log n + 2 √r(S) τ + 3 c_y`. -/
 theorem denom_le (hG : GoodData tr φ s u ε τ κbar n D) (hN : NCond s u φ ε n)
@@ -676,13 +848,27 @@ theorem exists_jstar (hG : GoodData tr φ s u ε τ κbar n D) (hN : NCond s u �
 lemma tCoef_ge_betaMin (hG : GoodData tr φ s u ε τ κbar n D) (hε : ε < 1) {Cβ : ℝ}
     (hβ : BetaMinAt tr φ Cβ n) {k : Fin (tr.p n)} (hk : k ∈ tr.S0 n) :
     Cβ * tNp n (tr.p n) * Real.sqrt (1 - ε) / φ ≤ |tCoef tr n D k| := by
-  sorry
+  have hb : 0 ≤ tr.beff n k := by
+    unfold TruthSeq.beff
+    exact div_nonneg (mul_nonneg (abs_nonneg _) (Real.sqrt_nonneg _)) hG.σ_pos.le
+  have h1 : tr.beff n k * Real.sqrt (1 - ε) ≤ |tCoef tr n D k| := by
+    rw [← Real.sqrt_sq (abs_nonneg (tCoef tr n D k)), sq_abs, ← Real.sqrt_sq hb,
+      ← Real.sqrt_mul (sq_nonneg _)]
+    exact Real.sqrt_le_sqrt (hG.tCoef_sq_ge hε k)
+  rw [div_le_iff₀ hG.φ_pos]
+  have h2 := mul_le_mul_of_nonneg_right (hβ k hk) (Real.sqrt_nonneg (1 - ε))
+  have h3 := mul_le_mul_of_nonneg_left h1 hG.φ_pos.le
+  linarith
 
 /-- `√(n−1) λ C_β t_{n,p} √(1−ε)/φ = (1 − ε₁) φ C_β √ℓ_n`. -/
 lemma amp_identity {φ : ℝ} (hφ : φ ≠ 0) {s u : ℕ} {ε Cβ : ℝ} {n p : ℕ} (hn : 1 ≤ n) :
     Real.sqrt ((n : ℝ) - 1) * lamD φ s u ε * (Cβ * tNp n p * Real.sqrt (1 - ε) / φ)
       = oneMinusEps1 φ s u ε n * (φ * Cβ * Real.sqrt (Real.log ((p : ℝ) * Real.sqrt n))) := by
-  sorry
+  unfold lamD oneMinusEps1 tNp
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  rw [Real.sqrt_div' _ (Nat.cast_nonneg n), Real.sqrt_div' _ (Nat.cast_nonneg n)]
+  have hsn : Real.sqrt n ≠ 0 := (Real.sqrt_pos.2 hn').ne'
+  field_simp
 
 /-- **(C.7a) with A7′(b)**, and (C.7b), for the same `j*`. -/
 theorem exists_jstar_beta (hG : GoodData tr φ s u ε τ κbar n D) (hN : NCond s u φ ε n) {Cβ : ℝ}
@@ -698,7 +884,11 @@ theorem exists_jstar_beta (hG : GoodData tr φ s u ε τ κbar n D) (hN : NCond 
 theorem fitGain_eq (hG : GoodData tr φ s u ε τ κbar n D) (S : Finset (Fin (tr.p n))) (j : Fin (tr.p n)) :
     (n : ℝ) / 2 * (deltaIns D S j / (2 * b0 + QS D S))
       = (n : ℝ) / 2 * (deltaY D S j (ytl tr D) / (beta0 tr D + QT tr D S)) := by
-  sorry
+  unfold QT beta0 ytl
+  rw [deltaY_smul, deltaY_ystd, Qscore_ytilde]
+  have hk : kappa tr n D ^ 2 ≠ 0 := pow_ne_zero 2 hG.kappa_ne
+  rw [show 2 * b0 * kappa tr n D ^ 2 + kappa tr n D ^ 2 * QS D S
+      = kappa tr n D ^ 2 * (2 * b0 + QS D S) by ring, mul_div_mul_left _ _ hk]
 
 /-- **The fit gain, (C.5) + (C.6).** For `j ∈ S₀ \ S`:
 `(n/2) Δ_j/(2b₀ + Q_S) ≥ (n/2) [(|α_j| − τ − ϱ_n)₊²/(1 + ε_d)] / [n + r + √n log n + 2√r τ + 3 c_y]`. -/
