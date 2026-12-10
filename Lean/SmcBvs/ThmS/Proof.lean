@@ -93,8 +93,9 @@ theorem thm_th_select (s : ℕ) (A L cψ κbar φ Cβ : ℝ) (hA : 1 ≤ A) (hL 
   classical
   have hA0 : (0 : ℝ) ≤ A := by linarith
   have hFD : ∀ s0 : ℕ, 1 ≤ s0 → TS.Lstar s0 A < Cβ ^ 2 / 16 →
-      TS.PD.FDConclusion s0 A (2 * κbar) (φ / 2) (cψ / 8) (Cβ ^ 2 / 16) :=
-    fun s0 hs0 hc => TS.thmFD s0 hs0 hA (by positivity) (by positivity) (by linarith) (by positivity) hc
+      TS.PD.FDConclusion s0 A (2 * κbar) (cψ / 8) (Cβ ^ 2 / 16) (Cq s A + 1) :=
+    fun s0 hs0 hc => TS.thmFD s0 hs0 hA (by positivity) (by positivity)
+      (by have := Cq_pos s hA0; linarith) hc
   obtain ⟨CE, hCE, nE, hnE3, hD1⟩ := TS.PD.expectation_bound s hA hL hcψ hκ hφ0 hCβ hFD
   refine ⟨?_, TS.thm_item2 φ Cβ, TS.thm_item3, ⟨CE, nE, ?_⟩⟩
   · -- 1. the `O_P` forms (Steps 5, 6; note 7)

@@ -1,4 +1,4 @@
-import SmcBvs.Dist.LemmaX
+import SmcBvs.Dist.Tests.Main
 import SmcBvs.Dist.Dist1.Prod
 import SmcBvs.Dist.Dist1.Meas
 import SmcBvs.Dist.Dist1.Noise
@@ -6,64 +6,25 @@ import SmcBvs.Dist.Dist1.Numeric
 import SmcBvs.Dist.Dist1.Pointwise
 import SmcBvs.ThmD.E2Raw
 
-/-!
-# DIST-1, display (1.1), in the good-event form used by PROOF.md (W3-DIST `lemmas/DIST12.md` §D.0–D.5)
-
-Source: `Theory_work/Wave3/W3-DIST/lemmas/DIST12.md` §D.1–§D.4 and PROOF.md §5 Lemma D-3.1(b), (c). The proof
-of (1.1) runs on the good event `G_t ∩ 𝓘_t ∩ 𝓗_t` (O1a, hedge branch: no Lemma T, `η²ₙ = 0`):
-* on `G`, the second-moment inequality of `E₂` for affine draws, `E(a + uᵀx)² ≤ (2/n) Σᵢ (a + uᵀxᵢ)²` for
-  `|supp u| ≤ 2s + ⌈32t/log n⌉` (the caller derives it from `E₂(q_n(M))` and the moment assumption);
-* `𝓘_t = {ε̄² ≤ 2σ²t/n}`, `P(𝓘_tᶜ) ≤ 2e^{−t}`;
-* `𝓗_t = {Π(Bad_X | D) ≤ e^{−t/2}}` from Lemma X given the design (Fubini over design then noise);
-* (D.3) via Lemma H (`dH_sq_le`) and (H-id) (`H_id`); the event inclusion of §D.4 Step 2 with `C′ = 33`, both halves:
-  size (item (a): outside `badX`, `|S| ≤ s₀ + ⌈32t/log n⌉ ≤ s₀ + 33t/log n` as `t/log n ≥ 16`) and distance (item (b)).
-  `badX` counts `s₀ = supSize β*`; the bridge `D1.supSize_eq_S0_card` turns it into `(tr.S0 n).card`.
-
-Lean form (lead-fixed statement, CP3; DECISIONS L-9): the instance used by PROOF.md §6 — unit noise and zero
-intercept (after L-SCALE), `κ₀ = ½` (`t ≤ √n`), the size clause kept (restored by THM1_SIZE, 2026-12-07, for the
-signed Theorem 1, `THM1.md` L-Δ4; v1.1 had dropped it as PROOF.md §6 Step 3 did), and the
-remainder is the outer measure of the data whose design is outside a design set `G` on which the interfaces
-`p_ret = p`, (E; M), (C; M′), (ND; c_D, m_n(t)) hold (PROOF.md Lemma D-3.1(c3), Step 5: `G = E⁺_des(q_n(M))` at LOCK v1.1, so
-the design failure is counted once). Exceptional data (`p_ret < 2` or constant `y`) count as failures: the
-first is excluded on `G`, the second is null (Lemma D-3.1(b)). Under O1a the proposition is no longer
-distribution-free: `G` carries the `E₂` inequality, and `x_j ∈ L²` is a hypothesis.
-
-Status: **proved** (0 sorry; `#print axioms dist1_good` standard).
-Helper modules `Dist/Dist1/{Prod,Meas,Noise,Numeric,Pointwise}.lean`:
-`Prod` (`tr.iidLaw n` = image of `Pₓ^{⊗n} ⊗ N(0, I_n)` under the measurable equivalence `(X, ε) ↦ noiseData X β ε`,
-valid on all sets), `Meas` (`D ↦ Π(badX | D)` is Borel, for Tonelli), `Noise` (`P(ε̄² > 2t/n) ≤ 2e^{-t}`, constant
-`y` is null), `Numeric` (monotonicity of the posterior in the event),
-`Pointwise` (§D.3 bound via `dH_sq_le`, the `E₂` inequality, `H_id`).
-Deviation from DIST12.md / N1: instead of a Borel superset `G_max ⊇ G` the proof replaces `G` by the measurable
-subset `G₁ := (toMeasurable (Pₓ^{⊗n}) Gᶜ)ᶜ ⊆ G` (same remainder, since the product law of `Gᶜ × ℝⁿ` is `Pₓ^{⊗n}(Gᶜ)`),
-so no measurability of the interface conditions (e.g. `NDAvg`) is needed; Tonelli then runs on `G₁`.
-Constants (unchanged by O1a; `C_T` is now slack): `C_T = 4(34(A+9)+2)`, `Cs = √(C_X² + C_X/2 + 1 + C_T)` (`C_X` from `lemmaX`),
-`M0s = max M0 (2s)`, `n0 = max n_X 1600`.
--/
-
 noncomputable section
 open scoped BigOperators ENNReal
 open MeasureTheory Matrix
 
 namespace SmcBvs
 
-/-- The bridge between the population support size used by `badX` and the true model of the size clause
-(THM1.md L-Δ4, L-Δ8): `supSize (tr.β n) = |supp β*| = (tr.S0 n).card`. -/
-lemma D1.supSize_eq_S0_card (tr : TruthSeq) (n : ℕ) : supSize (tr.β n) = (tr.S0 n).card := by
+private lemma supSize_eq_S0_card (tr : TruthSeq) (n : ℕ) : supSize (tr.β n) = (tr.S0 n).card := by
   classical
   unfold supSize TruthSeq.S0
   congr 1
 
-/-- The size half of the inclusion of DIST12.md §D.4 Step 2, item (a), with `C′ = 33`: outside `badX` (size constant
-32), `|S| ≤ s₀ + ⌈32 t / log n⌉ < s₀ + 32 t / log n + 1 ≤ s₀ + 33 t / log n`, as `t / log n ≥ 16`. -/
-lemma D1.not_size_of_not_badX {n : ℕ} (tr : TruthSeq) (D : Data n (tr.p n)) (C t : ℝ)
+private lemma not_size_of_not_badX {n : ℕ} (tr : TruthSeq) (D : Data n (tr.p n)) (C t : ℝ)
     (S : Finset (Fin (tr.p n))) (θ : S → ℝ) (v : ℝ) (hlog : 0 < Real.log n) (ht : 16 * Real.log n ≤ t)
     (hbad : ¬ badX D (tr.β n) (supSize (tr.β n)) C 32 t S θ v) :
     ¬ (((tr.S0 n).card : ℝ) + 33 * t / Real.log n < (S.card : ℝ)) := by
   intro hsize
   have hcard : S.card ≤ supSize (tr.β n) + ⌈32 * t / Real.log n⌉₊ :=
     not_lt.mp fun h => hbad (Or.inr (Or.inr h))
-  rw [D1.supSize_eq_S0_card] at hcard
+  rw [supSize_eq_S0_card] at hcard
   have hcardR : (S.card : ℝ) ≤ ((tr.S0 n).card : ℝ) + (⌈32 * t / Real.log n⌉₊ : ℝ) := by
     exact_mod_cast hcard
   have ht0 : 0 ≤ t := by linarith
@@ -74,19 +35,19 @@ lemma D1.not_size_of_not_badX {n : ℕ} (tr : TruthSeq) (D : Data n (tr.p n)) (C
     rw [show 33 * t / Real.log n = 32 * t / Real.log n + t / Real.log n by ring]; linarith
   linarith
 
-/-- **DIST-1 (1.1), good-event form** (DIST12.md §D.4; PROOF.md Lemma D-3.1(b), (c); `THM1.md` C.3a), unit-noise
-instance, with the size clause `|S| > s₀ + 33 t / log n` (`C′ = 33`). -/
-theorem dist1_good (s : ℕ) {A M M' cD : ℝ} (hA : 1 ≤ A) (hM : 0 ≤ M) (hM' : 0 ≤ M') (hcD : 0 < cD) :
-    ∃ Cs M0s : ℝ, 1 ≤ Cs ∧ 16 ≤ M0s ∧ ∃ n0 : ℕ, ∀ n : ℕ, n0 ≤ n →
-      ∀ t : ℝ, M0s * Real.log n ≤ t → t ≤ Real.sqrt n →
-      ∀ tr : TruthSeq, tr.α n = 0 → tr.σ n = 1 → 2 ≤ tr.p n → (tr.p n : ℝ) ≤ (n : ℝ) ^ A →
+theorem dist1_good_tests (s : ℕ) {A M g0 : ℝ} (hA : 1 ≤ A) (hM : 0 ≤ M) (hg0 : 0 < g0) :
+    ∃ Cs M0s : ℝ, 1 ≤ Cs ∧ 16 ≤ M0s ∧ ∀ Cw : ℝ, 1 ≤ Cw → ∃ n0 : ℕ,
+      ∀ n : ℕ, n0 ≤ n → ∀ t : ℝ, M0s * Real.log n ≤ t → t ≤ Real.sqrt n →
+      ∀ (tr : TruthSeq) (q : ℕ),
+        tr.α n = 0 → tr.σ n = 1 → 2 ≤ tr.p n → (tr.p n : ℝ) ≤ (n : ℝ) ^ A →
         (tr.S0 n).card ≤ s → (∀ j, MemLp (fun x : Fin (tr.p n) → ℝ => x j) 2 (tr.Px n)) →
+        1 ≤ q → (q : ℝ) ≤ Cw * t →
+        (tr.p n ≤ q ∨ (2 : ℝ)⁻¹ ^ q ≤ Real.exp (-8 * t)) →
+        (tr.S0 n).card ≤ min q (capK n (tr.p n)) →
       ∀ G : Set (Fin n → Fin (tr.p n) → ℝ),
         (∀ X ∈ G, (∀ j, ¬ IsConstVec (xcol (DX X) j)) ∧
           ∑ i, muVec (DX X) (tr.β n) i ^ 2 ≤ n * M ∧
-          ∑ j, thetaVec (DX X) (tr.β n) j ^ 2 ≤ n * M' ∧
-          NDAvg n (Xmat (DX X)) (tr.S0 n) cD
-            (mcut n (tr.p n) (tr.S0 n).card (capK n (tr.p n)) t) ∧
+          FW (Xmat (DX X)) q g0 ∧
           ∀ (a : ℝ) (u : Fin (tr.p n) → ℝ), supSize u ≤ 2 * s + ⌈32 * t / Real.log n⌉₊ →
             ∫ x, (a + u ⬝ᵥ x) ^ 2 ∂(tr.Px n) ≤ 2 / n * ∑ i, (a + u ⬝ᵥ X i) ^ 2) →
         tr.iidLaw n {D | Exceptional D ∨ Real.exp (-(t / 2)) <
@@ -94,14 +55,16 @@ theorem dist1_good (s : ℕ) {A M M' cD : ℝ} (hA : 1 ≤ A) (hM : 0 ≤ M) (hM
               ((tr.S0 n).card : ℝ) + 33 * t / Real.log n < (S.card : ℝ))}
           ≤ ENNReal.ofReal (3 * Real.exp (-(t / 2))) + tr.iidLaw n {D | (fun i => (D i).1) ∉ G} := by
   classical
-  obtain ⟨CX, M0, hCX, hM0, nX, hX⟩ := lemmaX s hA hM hM' hcD
-  set CT : ℝ := 4 * (34 * (A + 9) + 2) with hCT
-  have hCT0 : 0 ≤ CT := by rw [hCT]; nlinarith
-  set K : ℝ := CX ^ 2 + CX / 2 + 1 + CT with hK
-  have hK1 : 1 ≤ K := by nlinarith [sq_nonneg CX]
-  refine ⟨Real.sqrt K, max M0 (2 * s), ?_, le_trans hM0 (le_max_left _ _), max nX 1600, ?_⟩
+  obtain ⟨M0, hM0, _, hX⟩ := lemmaX_tests s hA hM hg0
+  let CX := CX0 A
+  have hCX : 0 ≤ CX := sq_nonneg _
+  let K := CX ^ 2 + CX / 2 + 1
+  have hK1 : 1 ≤ K := by dsimp [K]; nlinarith [sq_nonneg CX]
+  refine ⟨Real.sqrt K, M0, ?_, hM0, fun Cw hCw => ?_⟩
   · rw [show (1 : ℝ) = Real.sqrt 1 by simp]; exact Real.sqrt_le_sqrt hK1
-  intro n hn t ht0 ht1 tr hα hσ hp2 hpA hS0 hL2 G hG
+  obtain ⟨nX, _, hXn⟩ := hX Cw hCw
+  refine ⟨max nX 1600, ?_⟩
+  intro n hn t ht0 ht1 tr q hα hσ hp2 hpA hS0 hL2 hq1 hqw htail hcap G hG
   have hnX : nX ≤ n := le_trans (le_max_left _ _) hn
   have hn1600 : 1600 ≤ n := le_trans (le_max_right _ _) hn
   have hn3 : 3 ≤ n := by omega
@@ -110,9 +73,7 @@ theorem dist1_good (s : ℕ) {A M M' cD : ℝ} (hA : 1 ≤ A) (hM : 0 ≤ M) (hM
   have hL1 : 1 ≤ Real.log n := log_ge_one hn3
   have hL0 : 0 < Real.log n := by linarith
   have ht16L : 16 * Real.log n ≤ t :=
-    le_trans (mul_le_mul_of_nonneg_right (le_trans hM0 (le_max_left _ _)) hL0.le) ht0
-  have hM0L : M0 * Real.log n ≤ t :=
-    le_trans (mul_le_mul_of_nonneg_right (le_max_left _ _) hL0.le) ht0
+    (mul_le_mul_of_nonneg_right hM0 hL0.le).trans ht0
   have ht16 : 16 ≤ t := by linarith
   have htn0 : 0 ≤ t := by linarith
   -- measure-theoretic set-up
@@ -170,8 +131,10 @@ theorem dist1_good (s : ℕ) {A M M' cD : ℝ} (hA : 1 ≤ A) (hM : 0 ≤ M) (hM
         ≤ ∫⁻ _X, ENNReal.ofReal (2 * Real.exp (-(t / 2))) ∂μX := by
           refine lintegral_mono fun X => ?_
           by_cases hXG1 : X ∈ G1
-          · obtain ⟨hnc, hmu, hth, hnd, -⟩ := hG X (hG1G X hXG1)
-            have := hX n hnX t hM0L ht1 (tr.p n) X (tr.β n) hp2 hpA hS0 hnc hmu hth hnd
+          · obtain ⟨hnc, hmu, hFW, -⟩ := hG X (hG1G X hXG1)
+            have := hXn n hnX t ht0 ht1 (tr.p n) q X (tr.β n) hp2 hpA
+              (by rwa [supSize_eq_S0_card]) hq1 hqw htail
+              (show (suppF (tr.β n)).card ≤ _ from hcap) hnc hmu hFW
             refine le_trans (measure_mono ?_) this
             intro ε hε
             exact hε.1
@@ -194,7 +157,7 @@ theorem dist1_good (s : ℕ) {A M M' cD : ℝ} (hA : 1 ≤ A) (hM : 0 ≤ M) (hM
     by_cases hXC : IsConstVec (yraw (noiseData X (tr.β n) ε))
     · exact Or.inl (Or.inr hXC)
     refine Or.inr ⟨?_, hXG1, trivial⟩
-    obtain ⟨hnc, hmu, hth, hnd, hE2⟩ := hG X (hG1G X hXG1)
+    obtain ⟨hnc, _, _, hE2⟩ := hG X (hG1G X hXG1)
     have hz' : Exceptional (noiseData X (tr.β n) ε) ∨ Real.exp (-(t / 2)) <
         postProb (noiseData X (tr.β n) ε)
           (fun S θ v => Real.sqrt K * Real.sqrt (t / n) < dH tr n (noiseData X (tr.β n) ε) S θ v ∨
@@ -217,8 +180,8 @@ theorem dist1_good (s : ℕ) {A M M' cD : ℝ} (hA : 1 ≤ A) (hM : 0 ≤ M) (hM
       by_contra hbad
       -- the size half of the inclusion (DIST12.md §D.4 Step 2, item (a); `C′ = 33`)
       have hdH : Real.sqrt K * Real.sqrt (t / n) < dH tr n (noiseData X (tr.β n) ε) S θ v :=
-        hdH'.resolve_right (D1.not_size_of_not_badX tr _ CX t S θ v hL0 ht16L hbad)
-      have hsq := D1.dH_sq_good tr n hn2 hα hσ X ε t CX CT s hCX.le hCT0 htn0 hS0 hL2 hE2 hXC
+        hdH'.resolve_right (not_size_of_not_badX tr _ CX t S θ v hL0 ht16L hbad)
+      have hsq := D1.dH_sq_good tr n hn2 hα hσ X ε t CX 0 s hCX le_rfl htn0 hS0 hL2 hE2 hXC
         (not_lt.mp hXI) S θ v hv hbad
       have hdH0 : 0 ≤ dH tr n (noiseData X (tr.β n) ε) S θ v := by
         unfold dH hellinger; exact Real.sqrt_nonneg _
@@ -226,7 +189,7 @@ theorem dist1_good (s : ℕ) {A M M' cD : ℝ} (hA : 1 ≤ A) (hM : 0 ≤ M) (hM
         rw [← Real.sqrt_mul (by linarith [hK1])]
         calc dH tr n (noiseData X (tr.β n) ε) S θ v
             = Real.sqrt (dH tr n (noiseData X (tr.β n) ε) S θ v ^ 2) := (Real.sqrt_sq hdH0).symm
-          _ ≤ _ := Real.sqrt_le_sqrt hsq
+          _ ≤ _ := Real.sqrt_le_sqrt (by simpa only [K, add_zero] using hsq)
       linarith
   -- assemble
   rw [hrem, D1.iidLaw_apply tr n hα hσ]
