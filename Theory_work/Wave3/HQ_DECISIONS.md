@@ -1810,3 +1810,17 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
 - **Owner order (~20:40 CST): all Fable agents to Claude Personal** (claude-personal, fable-5.2, effort high; fallback Opus 5.5 CP). It supersedes the Fable-CT rule.
   - HQ switched the THM12 lead. Threads with active turns are switched at turn boundaries by the managers, and the hourly supervision task (updated) checks for stragglers.
   - Theory reports no Fable left on CT.
+
+## 2026-12-09 night — Lean Thm 5 + Cor 4 FROZEN and MERGED (Phase 1A 10/10); Pod 6 B r2 + B′ merged; paper 171 pp
+- **Lean Thm 5 + Cor 4 merged** (lean/thm5 head 40bd826d; gated tree a62adb88).
+  - Gates: cold FINAL 3170210 PASS (44 mains); fresh non-author Fable verifier 3170533 PASS with 0 blocking (check, guard, telescopes, audit, cp1build, cp1closure).
+  - The elaborated closure of the 17 mains, 316 constants, is identical between CP1 4eb51d47 and HEAD.
+  - **HQ's CP1 conditions are machine-checked (job 3170605, hqcond=PASS):** the paper's P3 discharges the cor_visit guard, and thm_bridge_guarded at the endpoints record gives C2(i′).
+  - Merged-tree check: 3170606 (cand-main-thm5), PASS. check.sh was taken from the candidate, and HQ verified the merged Lean tree is identical to the candidate.
+  - **Tag lean-thm5-original at a62adb88.**
+  - Non-blocking: no machine witness for the output-spec hypotheses (the CP1 §3 argument was judged sound); Thm5/ has 20 modules.
+- **Lean Phase 1A is complete, 10/10:** Thm 1, Thm 2, Cor 1, Cor 2, Cor 2G, Thm 3, Cor 3, Thm 4, Thm 5, Cor 4.
+- **Pod 6 merged (aad950c7, which brings B r2 and B′):** A7 only. B′ aligns F1 (amp1 on the jstar_generic ℓ₁ chain; the THM5 lead's written OK), F2 (lemM by a single Tonelli step) and F4 (rank-one determinant, same length).
+  - Gates: non-author Fable CP PASS; lockcheck PASS with 2 waivers. F3, F5 and F8 are accepted; F6/F7 go to the Lean trim pass.
+- **HQ's clean build of main: 171 pp, 0/0/0.** Thm 5 + Cor 4 paper Phase 1B is done.
+- **Remaining:** the Thm12 fix (design_step wrappers), then Pod 2 bundle → 2c′ → 2d (≈168 pp); the Thm 4 NonVacuity module; the Lean P1B trims.
