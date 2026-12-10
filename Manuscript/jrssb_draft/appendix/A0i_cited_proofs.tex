@@ -1,10 +1,11 @@
-% A0i_cited_proofs.tex -- crosswalk lemmas for four earlier labels (determinants, chi-square bounds, prior weights, tails
-% of the weights). D5 (Team T1, 2026-12-09): their statements and proofs are in A0t_tools.tex (one copy); the
-% labels stay, with their old item letters, for the later sections that cite them.
+% A0i_cited_proofs.tex -- crosswalk lemmas for two earlier labels (determinants, chi-square bounds). D5 (Team T1, 2026-12-09): their
+% statements and proofs are in A0t_tools.tex (one copy); the labels stay, with their old item letters, for the later
+% sections that cite them. Phase 1B commit 2d: the crosswalks for the prior weights and their tails were removed
+% (no citation remained).
 
 \subsubsection{Auxiliary lemmas}\label{sec:B-cited-proofs}
 
-Lemmas~\ref{lem:B-aux-det}--\ref{lem:B-aux-tail} keep four labels of an earlier version of this appendix: each of their
+Lemmas~\ref{lem:B-aux-det} and~\ref{lem:B-aux-chi} keep two labels of an earlier version of this appendix: each of their
 items, under its old letter, is a result of Section~\ref{sec:B-posttools}, which proves it.
 
 \begin{lemma}[Determinants and projections]\label{lem:B-aux-det}
@@ -15,14 +16,4 @@ $1\le D_{S\cup\{j\}}/D_S\le n+1$ for $j\notin S$. (c) is Lemma~\ref{A0t:det}(b).
 
 \begin{lemma}[Chi-square bounds]\label{lem:B-aux-chi}
 (a) and (b) are Lemma~\ref{A2:chisq}(a) and~(b); in particular $\P(\chi^2_d>2d+3x)\le\P(\chi^2_d\ge d+2\sqrt{dx}+2x)\le e^{-x}$.
-\end{lemma}
-
-\begin{lemma}[Prior weights]\label{lem:B-aux-prior}
-(a) is Lemma~\ref{A2:weights}(a) (for $k=k'$ both sides equal $1$; the ratio $w(k+1)/w(k)=(k+1)/(2p-1-k)$ is proved in
-Lemma~\ref{A0t:weights}).
-\end{lemma}
-
-\begin{lemma}[Sums and tails of the prior weights]\label{lem:B-aux-tail}
-(a) and (b) are Lemma~\ref{A0t:weights}(a) and~(b). (c) is Lemma~\ref{A2:weights}(c), which allows $s_0=0$ (for $j=0$
-the left side equals $1$).
 \end{lemma}
