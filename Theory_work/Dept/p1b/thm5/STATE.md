@@ -57,3 +57,4 @@ Lock list: v0, `Lean/tasks/THM5/THEORY_LOCKS.md` on origin/lean/thm5 (v1 pending
 - Gate review of B: Fable CT, non-author (…94dd218c).
 - C1+C2 gate review (Fable CT, non-author): PASS, no required fixes. Recommended R1 (sharper C2 wording, citing the steps of the A7:design proof) is deferred to the B round, because B2 restructures those steps.
 - Page check (manager request): main 153ad7c0 = 176 pp and 0b9ad9f9 (C1/C2) = 176 pp, both clean. The earlier 178 was measured on the pre-Pod-5 base; B's 177 must be re-measured at hand-off.
+- C1+C2 MERGED to main (7719eae4, 176 pp). B rebased onto it as a NEW branch `theory/p1b-thm5-B-r1` @ b89cc9f3 (old theory/p1b-thm5-B kept as is; A7 identical). The B reviewer was asked to confirm the C2 "A1, A3, A4" sharpening.
