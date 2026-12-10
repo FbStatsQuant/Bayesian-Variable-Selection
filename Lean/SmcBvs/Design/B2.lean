@@ -25,7 +25,7 @@ lemma log_ge_one {n : ℕ} (hn : 3 ≤ n) : 1 ≤ Real.log n := by
     have := Real.exp_one_lt_d9; linarith
   linarith [Real.log_le_log (by norm_num) h3]
 
-/-! ## The window `q_n` and the cutoff `m_n` -/
+/-! ## The window `q_n` -/
 
 section Window
 
@@ -35,15 +35,9 @@ def Cq (s : ℕ) (A : ℝ) : ℝ := 2 * ((s : ℝ) * (A + 2) + 4) / Real.log 2
 /-- The window `q_n(M) = min{p, ⌈C_q M log n⌉}` (`STATEMENT.md:168`). -/
 def qwin (n p s : ℕ) (A M : ℝ) : ℕ := min p ⌈Cq s A * M * Real.log n⌉₊
 
-/-- The cutoff `m_n(t) = min{K, s₀ + ⌈(s₀ log(2p) + ((s₀+2)/2) log(n+1) + 3t)/log 2⌉}`
-(`W3-DIST/STATEMENT.md:62`, `B2.md:35`), with `K` the model-size cap. -/
-def mcut (n p s₀ K : ℕ) (t : ℝ) : ℕ :=
-  min K (s₀ + ⌈((s₀ : ℝ) * Real.log (2 * p) + (((s₀ : ℝ) + 2) / 2) * Real.log ((n : ℝ) + 1)
-    + 3 * t) / Real.log 2⌉₊)
-
 end Window
 
-/-! ## (DG) and (ND) from the Gram floor -/
+/-! ## (DG) from the Gram floor -/
 
 section DG
 
@@ -77,16 +71,6 @@ theorem DG (n : ℕ) (A : Matrix ι κ ℝ) {q : ℕ} {g₀ : ℝ} (hg : 0 < g�
       (hF _ hT hSJ)
     rw [cD_mul_eq hg n, Finset.card_union_of_disjoint hd, Nat.add_sub_cancel_left] at h
     exact h
-
-/-- The averaged degeneracy condition `(ND; c_D, m)` for the anchor `S₀` (`STATEMENT.md:60–61`):
-for `1 ≤ j ≤ min(m, p − s₀)`,
-`C(p−s₀, j)⁻¹ Σ_{J ⊆ [p]∖S₀, |J|=j} (D_{S₀}/D_{S₀∪J})^{1/2} ≤ [c_D (n+1)]^{−j/2}`. -/
-def NDAvg (n : ℕ) (A : Matrix ι κ ℝ) (S₀ : Finset κ) (c : ℝ) (m : ℕ) : Prop :=
-  ∀ j : ℕ, 1 ≤ j → j ≤ m → j ≤ (S₀ᶜ).card →
-    (1 / (((S₀ᶜ).card.choose j : ℕ) : ℝ)) *
-        ∑ J ∈ (S₀ᶜ).powersetCard j,
-          Real.sqrt (Dfac n (colSub A S₀) / Dfac n (colSub A (S₀ ∪ J)))
-      ≤ (c * ((n : ℝ) + 1)) ^ (-(j : ℝ) / 2)
 
 end DG
 
