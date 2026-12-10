@@ -30,13 +30,19 @@
 
 | 19:38–19:47 | Merged `OneIsland` (c2) and `LargeSample` (z1); `thm_bridge_T_large` and `cor_visit` wired. `Proof.lean` builds with **1** `sorry` (`thm_bridge_C2i`; d5 `Improve` running). HQ notice: the Thm 1/2 Phase 1B rework (`lean/p1b-thm12`) merges to main before us and deletes 219 declarations; workers told; trial merge of `origin/lean/p1b-thm12 @ 5699e7e96` into `4804255d0` built cold on NOTS as job `3170083` (label `trialp1b`, commit 107afd02c, only in the NOTS scratch repo). |
 
+| 19:50–19:53 | Merged `Improve` (d5), wired `thm_bridge_C2i`. **All 17 mains proved, 0 sorry** (`a62adb884`). NOTS `check.sh` FINAL mode PASS in the warm job (request `lead-017`: build 9111 jobs; sorry/admit/native_decide/axiom 0; 44 MAINS all `[propext, Classical.choice, Quot.sound]`). Cold FINAL job `3170210` (label `prefinal`) on the same commit running. Trial merge with `origin/lean/p1b-thm12` (job `3170083`): `check.sh --allow-sorry` PASS. Frozen-header check: `Statement.lean` byte-identical to `4eb51d473`, the 17 main headers (docstring + statement) identical. |
+
 ## Gate state
-- **CP1: FROZEN WITH CHANGES by HQ.** Frozen headers = `Thm5/Statement.lean` + 17 main headers of `Thm5/Proof.lean` at
-  `4eb51d473`. Pending HQ confirmation of the two reviewer-driven changes (P3 guard, generic guarded delivery).
-- Proof: merged 8 modules, 0 sorry: `SelectionInput`, `ScoreInsert`, `AbstractTransfer`, `Design`, `Noise`,
-  `Measurable`, `MeasurableRun`, `Round` (~5,300 lines).
-- SORRY_LIST: 17 (the mains), see `SORRY_LIST.md`.
-- FINAL also needs (HQ): `Thm5/NonVacuity.lean`; merge of `origin/main` with Thm 4 on the manager's order.
+- CP1: FROZEN WITH CHANGES by HQ at `4eb51d473` (17 mains). HQ has not yet answered on the two reviewer-driven
+  changes inside that commit (P3 guard, generic guarded delivery).
+- **Proof: COMPLETE on `lean/thm5 @ a62adb884` (0 sorry; warm FINAL PASS).** 19 Thm 5 modules, about 12,900 lines.
+- **Gate FINAL still to run:** `check.sh` FINAL on NOTS on `lean/thm5` merged with the then-current `origin/main`
+  (which must contain Thm 4 and the Thm 1/2 Phase 1B rework). Merge `origin/main` when the manager says Thm 4 has
+  landed; then cold `thm5_stage_job.sh <sha> final final`; then report to the manager and STOP (no tag, no archive).
+- `Thm5/NonVacuity.lean` (HQ requirement for FINAL): merged.
+
+## Open decisions for HQ
+- Confirmation of the P3 guard and of the generic guarded delivery (in the frozen commit; reported 18:36).
 
 ## Operational state (for a restart of the lead)
 - Lead worktree: `C:/Users/felip/.t3/worktrees/Bayesian-Variable-Selection/t3-66cef199-a96dd776bac0867a`, branch

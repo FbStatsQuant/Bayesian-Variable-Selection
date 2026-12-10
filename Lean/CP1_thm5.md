@@ -360,3 +360,23 @@ Notes added:
 4. HQ change 4 (addendum): new main **`rem_search_SP`**: P2 on `𝓛_n` (`BlocksScored`) and `s₀ = 1` give
    `LaunchNull Ps E (S₀ ∉ Sc)`, the signed "(SP) holds" in joint form.
 `check.sh` MAINS now lists 17 Thm 5 mains (44 in total on this branch).
+
+## 7. Proof-stage notes (statement unaffected; `lean/thm5 @ a62adb884`, 0 sorry)
+
+- **PD-T5-8 (`A7` l.710–712, `U = O_P(ρ_{z_n})` in Cor. 4).** The conditional Markov step is proved with a
+  data-dependent threshold `K·max(ρ,0) + c`, `c ↓ 0` (continuity from below of the outer measure), which also covers
+  `ρ = 0`; same lemma (`A7:lemM`(a) + Markov), same role (`T5.LargeSample`).
+- **PD-T5-9 ((C.10)).** `ℓ_n`, `ε_n`, `τ_n` are deterministic sequences in Lean, so the numerical tests are stated on
+  them directly (the majorants `E_n^*`, `a_n^*`, `b_n^*` are not needed); the three gain-factor tests of item 2 are
+  one test; (C.9) compares squares. The onset `n_C` is "all tests hold eventually" (`T5.Imp.tests_eventually`).
+- **PD-T5-10 ((C.4)(c), (C.6), (C.7a)).** (c) uses the library tail bound at `t = log n` (same event, same
+  `2/log² n`); (C.6) bounds `R_S` through the smoother sandwich; (C.7a) is derived from `r ≤ ‖t‖₁·d·|α|`,
+  `r ≥ (n−1)λ‖t‖₂²` without the `√|M|` step (same display, same `j*`); `λ` is the lower bound `φ² − (s+u)ε`.
+- **PD-T5-11 (T(3) claim, `A7` l.273–286).** The first-visit split is a two-level finite recursion (steps inside a
+  round, then rounds); the order is fixed only for the round that contains the first visit, later rounds use the
+  order-averaged `π`-invariant kernel. Same decomposition, same constant `(B+5)ρ_z`.
+- **PD-T5-12 (`A7:lemM`).** Only the nonnegative form is formalised (all uses are nonnegative); the fixed-data bounds
+  are applied on the joint space at frozen `(D, ss, c, z)`; targets outside `Ω` are charged to `{δ > ½}` (PD-T5-1).
+- Reuse of Thm 4: `Structure.islandFlowRun` (the concrete run as an abstract particle system), `Wave4.kernelStepHyp`,
+  `Wave4.drawBackwardHyp`, `Invariance`, `ReversibilityCore`, `AbstractFeynmanKac`; of Thm 2: `thm_th_select`
+  (expectation bound and `O_P` tail). No verified main and no Thm 4 file was modified.
