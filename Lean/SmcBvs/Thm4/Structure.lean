@@ -2101,35 +2101,30 @@ theorem terminal_kernel_law {Ω : Type w} [MeasurableSpace Ω] {n p N : ℕ}
         List.ofFn (fun i => List.ofFn (ρ i))}) =
       P A * ∏ i, ENNReal.ofReal (KTker D ss (glL g) (xs i) (ρ i)) := by
   classical
-  let k := glL g + 4
   let first := fun i => ρ i 0
   let col := fun i j => atRound (ρ i) (j+1)
-  have eq := terminal_from_ancestors D ss H P U hu idx A hA xs first col k
-  have complete : pathsPrefix first col k = fun i => List.ofFn (ρ i) :=
-    funext (prefix_complete (k := k) ρ)
+  have eq := terminal_from_ancestors D ss H P U hu idx A hA xs first col (glL g + 4)
+  have complete : pathsPrefix (fun i => [first i]) col (glL g + 4) = fun i => List.ofFn (ρ i) :=
+    funext fun i => prefix_complete (k := glL g + 4) ρ i
   rw [complete] at eq
-  simp only [col, first, drawRound_record_law D hD ss H g hK P U hu, prefix_last] at eq
-  apply eq.trans
-  congr 1
-  rw [Finset.prod_range]
-  let firstMass (i : Fin N) := ENNReal.ofReal (Rker D ss 1 (xs i) (ρ i 0))
-  let later (j : Fin k) (i : Fin N) := ENNReal.ofReal
-    (Rker D ss 1 (endState (atRound (ρ i) j.val)) (atRound (ρ i) (j.val+1)))
-  change (∏ i, firstMass i) * (∏ j, ∏ i, later j i) = _
-  rw [Finset.prod_comm (f := later), ← Finset.prod_mul_distrib]
-  apply Finset.prod_congr rfl
-  intro i _
-  rw [KTker, ENNReal.ofReal_prod_of_nonneg (fun s _ => hK.round_nonneg _ _ _)]
-  change _ = ∏ j : Fin (k+1), ENNReal.ofReal (Rker D ss 1 (prevEnd (xs i) (ρ i) j) (ρ i j))
-  rw [Fin.prod_univ_succ]
-  apply congrArg₂ (· * ·)
-  · rfl
-  · apply Finset.prod_congr rfl
-    intro j _
-    simp only [later, atRound_eq _ (Nat.lt_succ_of_lt j.isLt),
-      atRound_eq _ (Nat.succ_lt_succ j.isLt), prevEnd, Fin.val_succ, Nat.succ_ne_zero,
-      ↓reduceIte, Nat.add_sub_cancel]
-    <;> rfl
+  refine eq.trans (congrArg (P A * ·) ?_)
+  rw [Finset.prod_range, Finset.prod_comm, ← Finset.prod_mul_distrib]
+  refine Finset.prod_congr rfl fun i _ => ?_
+  rw [KTker, ENNReal.ofReal_prod_of_nonneg
+      (fun s _ => hK.round_nonneg 1 (prevEnd (xs i) (ρ i) s) (ρ i s)),
+    Fin.prod_univ_succ (n := glL g + 4)]
+  refine congrArg₂ (· * ·) ?_ (Finset.prod_congr rfl fun j _ => ?_)
+  · exact drawRound_record_law D hD ss H g hK P U hu 1 (xs i) (first i)
+  · have hl : (pathsPrefix (fun l => [first l]) col j.val i).getLastD (dfltRec p ss.B) =
+        ρ i ⟨j.val, by have := j.isLt; omega⟩ :=
+      (prefix_last (k := glL g + 4) ρ i j.val (dfltRec p ss.B)).trans
+        (atRound_eq (ρ i) (by have := j.isLt; omega))
+    have hc : col i j.val = ρ i j.succ := atRound_eq (ρ i) (by have := j.isLt; omega)
+    have hp : prevEnd (xs i) (ρ i) j.succ = endState (ρ i ⟨j.val, by have := j.isLt; omega⟩) := by
+      refine (ite_eq_right (Nat.succ_ne_zero j.val : (Fin.succ j).val ≠ 0)).trans ?_
+      exact congrArg (fun s => endState (ρ i s)) (Fin.ext (Nat.add_sub_cancel : j.val + 1 - 1 = j.val))
+    rw [hl, hc, hp]
+    exact drawRound_record_law D hD ss H g hK P U hu 1 _ _
 
 theorem interior_kernel_law {Ω : Type w} [MeasurableSpace Ω] {n p : ℕ}
     (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p) (H : DrawBackwardHyp.{w} D ss)
@@ -2581,9 +2576,33 @@ private theorem nextMachine_eq {n p : ℕ} (D : Data n p) (ss : SamplerSettings 
     simp only [nextMachine, ite_eq_left h, stageMachine, splitState, withCursor, inlSlots, modelSlots,
       islandParticles, taggedPopulation, dite_eq_left h, interiorArray, stageState_succ] <;> rfl
   · have he : t+1 = calT c := by omega
+    have hst : stageState D ss c u (calT c) = stageStep D ss u c (stageState D ss c u t) t := by
+      rw [← he]
+      exact stageState_succ D ss c u t
+    have hn : nextMachine D ss c t (withCursor (stageState D ss c u t) 0) =
+        fun v k =>
+          let r := lastStageMachine D ss c (withCursor (stageState D ss c u t) 0) t v k
+          (fun j => Sum.inr (recordSlots ss c.1 (calN c) r.1 j), r.2) := by
+      unfold nextMachine
+      exact ite_eq_right h
+    show (nextMachine D ss c t (withCursor (stageState D ss c u t) 0) u (stageState D ss c u t).idx).1 =
+      islandParticles D ss c u (t+1)
+    rw [hn]
     funext i
-    simp only [nextMachine, ite_eq_right h, lastStage_eq D ss c _ _ _ _ he, islandParticles, taggedPopulation, dite_eq_right h]
-    simp only [terminalArray, terminalRows, ← he, stageState_succ D ss c u t, recordSlots, withCursor] <;> rfl
+    have hR : islandParticles D ss c u (t+1) i = Sum.inr (terminalArray D ss c u i) := by
+      unfold islandParticles taggedPopulation
+      exact dite_eq_right h
+    rw [hR]
+    show Sum.inr (recordSlots ss c.1 (calN c)
+      (lastStageMachine D ss c (withCursor (stageState D ss c u t) 0) t u (stageState D ss c u t).idx).1 i) = _
+    rw [lastStage_eq D ss c u _ t _ he]
+    refine congrArg Sum.inr ?_
+    funext s
+    show (((List.range (calL c + 4)).foldl (termStep D ss u)
+        ((stageStep D ss u c (stageState D ss c u t) t).recs.map (fun a => [a]),
+          (stageStep D ss u c (stageState D ss c u t) t).idx)).1.getD i.val []).getD s.val (dfltRec p ss.B) =
+      ((terminalRows D ss c u).getD i.val []).getD s.val (dfltRec p ss.B)
+    rw [terminalRows, hst]
 
 private theorem trace_witness {Ω : Type w} [MeasurableSpace Ω] {α : Type} {f : Machine α}
     (s : StreamStep.{w} f) (P : Measure Ω) [IsProbabilityMeasure P] (U : Ω → Stream)
@@ -2609,13 +2628,15 @@ private theorem joint_trace_atom {α β γ : Type} {f : Machine α} (s : StreamS
     rw [traceMean_map]
     by_cases he : past st = a <;> simp [he, answerMass, traceMean]
   rw [answerMass_eq_traceMean (s.map past) a, traceMean_map]
-  simp only [inner, traceMean, Finset.sum_mul]
+  simp only [inner]
+  simp only [traceMean, Finset.sum_mul]
   apply Finset.sum_congr rfl
   intro t _
   by_cases hz : s.mass t = 0
   · simp [hz]
   · by_cases he : past (s.answer t) = a
-    · simpa only [ite_eq_left he, mul_one] using congrArg (s.mass t * ·) (h t hz he)
+    · simp only [ite_eq_left he, mul_one]
+      exact congrArg (s.mass t * ·) (h t hz he)
     · simp [he]
 
 private theorem start_atom {Ω : Type w} [MeasurableSpace Ω] {n p : ℕ}
@@ -2666,10 +2687,30 @@ theorem island_history_atom {Ω : Type w} [MeasurableSpace Ω] {n p : ℕ}
   let X := fun ω => islandParticles D ss c (U ω)
   cases t with
   | zero =>
-    cases a
+    have e1 : {ω | Flow.history (islandParticles D ss c (U ω)) (0+1) = (a,b)} =
+        {ω | islandParticles D ss c (U ω) 0 = b} := by
+      ext ω
+      simp only [Set.mem_setOf_eq]
+      constructor
+      · intro e
+        exact congrArg Prod.snd e
+      · intro e
+        cases a
+        exact Prod.ext rfl e
+    have e0 : {ω | Flow.history (islandParticles D ss c (U ω)) 0 = a} = Set.univ := by
+      ext ω
+      simp only [Set.mem_setOf_eq, Set.mem_univ, iff_true]
+      cases a
+      rfl
     have h := congrArg ENNReal.toReal (start_atom D hD ss H c hK P U hu b)
-    simpa [measureReal_def, Flow.history, Flow.proposal, ENNReal.toReal_ofReal
-      ((F.start.iid (calN c)).nonneg b), F] using h
+    calc P.real {ω | Flow.history (islandParticles D ss c (U ω)) (0+1) = (a,b)}
+        = (P {ω | islandParticles D ss c (U ω) 0 = b}).toReal := by
+          rw [e1, measureReal_def]
+      _ = (F.start.iid (calN c)).mass b := h.trans (ENNReal.toReal_ofReal (Law.nonneg _ _))
+      _ = P.real {ω | Flow.history (islandParticles D ss c (U ω)) 0 = a} *
+            ((F.proposal (Positive.one_le_calN c) 0 a).iid (calN c)).mass b := by
+          rw [e0, probReal_univ, one_mul]
+          rfl
   | succ t =>
     have ht' : t < calT c := by omega
     let s := historyStep D ss H c t
@@ -2719,13 +2760,23 @@ theorem island_history_atom {Ω : Type w} [MeasurableSpace Ω] {n p : ℕ}
     have newRun (ω) :
         let r := historyMachine D ss c t (U ω) 0
         (r.1.1,(nextMachine D ss c t r.1.2 (U ω) r.2).1) = Flow.history (X ω) (t+2) := by
-      rw [historyMachine_eq D ss c (U ω) t ht', nextMachine_eq D ss c (U ω) t ht'] <;> rfl
-    change P {ω | (let r := historyMachine D ss c t (U ω) 0
-      (r.1.1,(nextMachine D ss c t r.1.2 (U ω) r.2).1)) = (a,b)} = _ at jointLaw
-    simp only [newRun] at jointLaw
-    have law := jointLaw.trans ((joint_trace_atom s Prod.fst q a b v hnext).trans (congrArg (· * v) pastLaw.symm))
-    exact (congrArg ENNReal.toReal law).trans (by simp [measureReal_def, ENNReal.toReal_mul, v,
-      ENNReal.toReal_ofReal (prop.nonneg b), prop, F, X])
+      rw [historyMachine_eq D ss c (U ω) t ht']
+      exact congrArg (Prod.mk (Flow.history (islandParticles D ss c (U ω)) (t+1)))
+        (nextMachine_eq D ss c (U ω) t ht')
+    have jointLaw' : P {ω | Flow.history (islandParticles D ss c (U ω)) (t+1+1) = (a,b)} =
+        answerMass (s.bind (fun p => (q p).map (fun y => (p.1,y)))) (a,b) := by
+      refine Eq.trans (congrArg P (Set.ext fun ω => ?_)) jointLaw
+      exact (congrArg (fun x : StagePast D ss c t × (Fin (calN c) → Tagged D ss c.1) => x = (a,b))
+        (newRun ω)).to_iff.symm
+    have law : P {ω | Flow.history (islandParticles D ss c (U ω)) (t+1+1) = (a,b)} =
+        P {ω | Flow.history (islandParticles D ss c (U ω)) (t+1) = a} * v :=
+      jointLaw'.trans ((joint_trace_atom s Prod.fst q a b v hnext).trans (congrArg (· * v) pastLaw.symm))
+    have hv : v.toReal = prop.mass b := ENNReal.toReal_ofReal (prop.nonneg b)
+    calc P.real {ω | Flow.history (islandParticles D ss c (U ω)) (t+1+1) = (a,b)}
+        = (P {ω | Flow.history (islandParticles D ss c (U ω)) (t+1) = a} * v).toReal := by
+          rw [measureReal_def, law]
+      _ = P.real {ω | Flow.history (islandParticles D ss c (U ω)) (t+1) = a} * prop.mass b := by
+          rw [ENNReal.toReal_mul, hv, measureReal_def]
 
 /-- Lemma 2 for one island on its supplied probability space. -/
 def islandFlowRun {Ω : Type w} [MeasurableSpace Ω] {n p R : ℕ}
@@ -2775,9 +2826,34 @@ theorem terminal_after_trace {Ω : Type w} [MeasurableSpace Ω] {α : Type} {f :
     exact (hh.comp measurable_up) (t := {List.ofFn (fun i => List.ofFn (ρ i))}) trivial
   have law : (P.map U) E = ∏ i, ENNReal.ofReal (KTker D ss (glL g) (xs i) (ρ i)) := by
     rw [Measure.map_apply (Measurable.of_eval hu.1) hm]
-    simpa only [Set.univ_inter, measure_univ, one_mul] using
-      terminal_kernel_law D hD ss H g hK P U hu 0 Set.univ (History.univ U 0) xs ρ
-  exact (fresh_after_trace s P U hu idx A hA t E hm).trans (congrArg (_ * ·) law)
+    have h := terminal_kernel_law D hD ss H g hK P U hu 0 Set.univ (History.univ U 0) xs ρ
+    rw [Set.univ_inter, measure_univ, one_mul] at h
+    exact h
+  exact Eq.trans (fresh_after_trace s P U hu idx A hA t E hm)
+    (congrArg (fun z => P (A ∩ {ω | s.choose (U ω) idx = t}) * z) law)
 
+/-- The island average of an arbitrary terminal test `h`: the mean of `h` over the `N`
+terminal records of the island (`island_inclusion` is the case `h = h_j`). -/
+theorem island_empirical_general {n p R : ℕ} (D : Data n p) (ss : SamplerSettings p) (c : Calib)
+    (u : Fin R → Stream) (r : Fin R) (h : Record ss c.1 → ℝ) :
+    empirical (islandParticles D ss c (u r) (calT c)) (terminalTest h) =
+      ((terminalRows D ss c (u r)).map
+        (fun row => h (fun s => row.getD s.val (dfltRec p ss.B)))).sum / calN c := by
+  unfold islandParticles
+  erw [empirical_terminal (interiorArray D ss c (u r)) (terminalArray D ss c (u r)) h]
+  unfold empirical
+  let f := fun (row : List (RoundRecord p (mStar p ss.B))) => h (fun s => row.getD s.val (dfltRec p ss.B))
+  change (∑ i : Fin (calN c), f ((terminalRows D ss c (u r)).getD i.val [])) / calN c = _
+  exact congrArg (· / (calN c : ℝ)) (sum_list_slots _ [] f _ (terminalRows_length ..))
+
+theorem islandFlowRun_estimate_general {Ω : Type w} [MeasurableSpace Ω] {n p R : ℕ}
+    (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p) (H : DrawBackwardHyp.{w} D ss)
+    (c : Calib) (hK : KernelStepHyp D ss c.1) (P : Measure Ω) [IsProbabilityMeasure P]
+    (U : Ω → Fin R → Stream) (hu : ∀ r, IsIIDUniformStream P (fun ω => U ω r)) (r : Fin R)
+    (h : Record ss c.1 → ℝ) (ω : Ω) :
+    (concreteDynamics D hD ss c.1 hK).estimate (islandFlowRun D hD ss H c hK P U hu r) h ω =
+      ((terminalRows D ss c (U ω r)).map
+        (fun row => h (fun s => row.getD s.val (dfltRec p ss.B)))).sum / calN c :=
+  island_empirical_general D ss c (U ω) r h
 
 end SmcBvs.Thm4.Structure
