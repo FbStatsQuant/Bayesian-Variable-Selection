@@ -596,53 +596,28 @@ The proofs above establish the display of Corollary~\ref{cor:coef}; this subsect
 reading and its remarks make.
 
 \paragraph{The reading in words.}
-\emph{Headline and fitted intercept.} The ``in particular'' display of (II-a) is Section~\ref{A5:IIa}. With the fitted
-intercept: \eqref{A5:fit} bounds $\E_x\Delta(x)^2$, the mean squared difference at a new observation between the fitted
-predictor $\hat a+x^\top\beta$ and the best linear predictor $\alpha_{\Cc}+x^\top\bC$, by $C_L^2\sigC^2\epsilon_n^2$ on
-the same posterior event. This is remark~8. In the setting of Lemma~\ref{A5:ID}, $\E_x\Delta^2=h^\top\Gamma h
-\le\lambda_{\max}(\Gamma)K_0^2\eta^2$, so in (I-a) the plug-in intercept converges, and in (II-a) the fitted mean at
-$\E x_{\Cc}$ is within $C_L\sigC\epsilon_n$ of its target, on the same events.
+\emph{Headline and fitted intercept.} The ``in particular'' display of (II-a) is Section~\ref{A5:IIa}. By~\eqref{A5:fit},
+$\E_x\Delta(x)^2$, the mean squared difference at a new $x$ between $\hat a+x^\top\beta$ and the best linear predictor
+$\alpha_{\Cc}+x^\top\bC$, is at most $C_L^2\sigC^2\epsilon_n^2$ on the same posterior event (remark~8). In the setting of
+Lemma~\ref{A5:ID}, $\E_x\Delta^2=h^\top\Gamma h\le\lambda_{\max}(\Gamma)K_0^2\eta^2$. So, on the same events, the plug-in
+intercept converges in (I-a), and in (II-a) the fitted mean at $\E x_{\Cc}$ is within $C_L\sigC\epsilon_n$ of its target.
 
 \emph{Scope.} Under A9$'$, $y=\alpha_{\Cc}+x_{\Cc}^\top\bC+\epsC$ with $\epsC\sim\Normal(0,\sigC^2)$ independent of
 $x_{\Cc}$: the Gaussian linear model holds for the candidates (Lemma~\ref{A3:R}(a)). Part~I assumes A8 only.
 
-\emph{Part I.} ``Settles on'' is (I-a); ``within any slowly growing multiple of $1/\sqrt n$'' is (I-b), and the
-finiteness of the variance of the products $x_j\epsC$ is A8(b).
-
-\emph{Part II, (II-a).} The linear predictor and the variance are the display at $M=M_0$ and~\eqref{A5:fit}. The posterior
-concentrates on models with at most $\abs{\SzC}+C_1M_0$ predictors: this is the third clause, with a number that depends
-on $(s_{\Cc},A,c_\psi,\bar\kappa)$ only.
-
-\emph{Part II, (II-b).} ``Up to probability $O(\sqrt{\log n/n})$, the posterior one would have had knowing the target
-support'' is the total-variation line of Step 1 of Section~\ref{A5:IIb}, since $\Pi(\beta\in\cdot\mid S=\SzC,\DnC)$ is
-the posterior of the model $\SzC$ alone. The rate is Step 3 there.
-
-\emph{The target.} Under A1 with left-out predictors $O$, the normal equations give
-$\bC=\Var(x_{\Cc})^{-1}\Cov(x_{\Cc},x^\top\bstar)=\bstar_{\Cc}+\gamma$ with
-$\gamma=\Var(x_{\Cc})^{-1}\Cov(x_{\Cc},x_O)\bstar_O$. This is a property of the target and is not used in the proof.
-\todo{port the three structured cases of the left-out-predictor derivation (correlation $\rho^{|j-k|}$; independent
-blocks of at most $b$ predictors; equal correlation) if Remark~2 to Corollary~\ref{cor:many} states them; they are
-not steps of the proof of Corollary~\ref{cor:coef}.}
+\emph{The target.} Under A1, $\bC=\bstar_{\Cc}+\eta$, with $\eta$ the coefficients of the projection of the left-out
+signal on the candidates (Appendix~\ref{app:B-mis}); this is not used in the proof.
 
 \paragraph{Remark 3 (the two statements of Part~II are not nested).} The hypotheses of (II-b) contain those of (II-a),
 so (II-a) holds under them; its conclusion is in another norm and at another rate. On $S=\SzC$ under A7$'$(a) (the case
 $J=\emptyset$), Lemma~\ref{A5:N}(a) with $U=\SzC$ gives
 $\varphi\norm\delta_{\rm st}\le\norm\delta_{\rm pr}\le\sqrt{s_{\Cc}}\norm\delta_{\rm st}$.
 
-\emph{The scale of the radius in (II-a).} The radius of (II-a) in $\norm\cdot_{\rm st}$ is read in units of $\sigC$. For
-fixed $M$, the radius divided by $\sigC$, namely $C_L\epsilon_n/\sqrt{\phi_n(M)}$, tends to $0$ if and only if
-$n\,\phi_n(M)/\log n\to\infty$. In the units of the response the radius tends to $0$ if and only if
-$\sigC^2\log n/\{n\,\phi_n(M)\}\to0$. (Both equivalences follow at once from the formula for the radius,
-$C_L\sigC\sqrt{M\log n/\{n\,\phi_n(M)\}}$, with $C_L$ and $M$ fixed.) The two criteria differ when $\sigC$ varies
-with $n$. Take two independent standard normal candidates and $y=\sqrt n\,e$, with $e$ standard normal and independent
-of them. All hypotheses of (II-a) hold, and $\phi_n(M)=1$, but the radius is $C_L\sqrt{M\log n}$. Indeed, the residual
-is $\sqrt n\,e$, so A9$'$ holds with $\bC=0$ and $\sigC=\sqrt n$; A10 holds with $s_{\Cc}=0$; A4 holds with $L=1$;
-$R=I$, so A5 holds and $\phi_n(M)=1$; A6 holds because $\Var(x^\top\bC)=0$; and $\sigC\epsilon_n=\sqrt{M\log n}$.
-
 \paragraph{Remark 1 (raw units fail in Part~II).}
 \emph{Claim.} For each $n$ let $\Cc=\{1,\dots,p_n\}$, $2\le p_n\le n^A$, and let $z_1,\dots,z_{p_n},e$ be independent
-standard normals, $x_1=z_1/\sqrt n$, $x_j=z_j$ ($j\ge2$), $y=z_1+e$. Then all hypotheses of (II-b) hold eventually, and
-$\Ps[\Pi\{\norm{\beta-\bC}_2>\tfrac14\mid\Dn\}\ge\tfrac12]\to1$.
+standard normals, $x_1=z_1/\sqrt n$, $x_j=z_j$ ($j\ge2$), $y=z_1+e$. Then all hypotheses of (II-b) hold eventually,
+$\Var(\beta_1\mid T,\Dn)=\E[v\mid T,\Dn]/(n\hat s_1^2)\to1$ in probability, and
+$\Pi\{\norm{\beta-\bC}_2>\tfrac14\mid\Dn\}\ge2\bar\Phi(\sqrt2/2)-o_P(1)$, where $2\bar\Phi(\sqrt2/2)>0.47$.
 
 \begin{proof}
 $y=\sqrt n\,x_1+e$ with $e\sim\Normal(0,1)$ independent of $x$: A9$'$ holds with $\bC=(\sqrt n,0,\dots,0)$,
@@ -651,25 +626,15 @@ every $n$; $R=I$, so A5 holds with $c_\psi=1$ and A7$'$(a) with $\varphi=1$; $\V
 $\bar\kappa=1$; the standardised effect is $\sqrt n\cdot n^{-1/2}/1=1\ge C_\beta\sqrt{(A+\tfrac12)\log n/n}\ge
 C_\beta\sqrt{\log(p_n\sqrt n)/n}$ for all large $n$, for any fixed $C_\beta$, so A7$'$(b) holds from some $n_\beta$ on.
 By (II-b), $\delta_n\to0$ in probability. Almost surely the posterior is defined and $T\in\Om$ ($n\ge4$). Given $S=T$:
-$G_T=n-1$ and $H_T=(n+1)(n-1)+1=n^2$, so by (P2) and (P4),
-$\beta_1\mid v,T,\Dn\sim\Normal(\bar\theta_T/\hat s_1,\ v/(n\hat s_1^2))$. (Hence
-$\Var(\beta_1\mid T,\Dn)=\E[v\mid T,\Dn]/(n\hat s_1^2)$, the expression in the remark.) For a normal law with variance
-$\tau^2$ every interval of half-length $r$ has probability at most $2r/(\tau\sqrt{2\pi})$, so
-\[
-  \Pi\big(\abs{\beta_1-\sqrt n}\le\tfrac14\mid T,\Dn\big)\le\Pi(v<0.45\mid T,\Dn)
-  +\frac1{2\sqrt{2\pi}}\sqrt{\frac{n\hat s_1^2}{0.45}} .
-\]
-Now $n\hat s_1^2=\norm{\AfiveCen z_{\cdot1}}^2/(n-1)\to1$ in probability. By Lemma~\ref{A5:Q},
-$\AfiveRSS_T\le Q^c_T\le\AfiveRSS_T+\tfrac n{n+1}s_y^2$; $\AfiveRSS_T=\norm{(I-P_{[\one,x_{\cdot1}]})e}^2$ has, given
-the design, the $\chi^2_{n-2}$ law; $s_y^2\to2$ in probability. So $\E[v\mid T,\Dn]=(b_0s_y^2+Q^c_T/2)/(\nu-1)\to1$ in
-probability, and by Lemma~\ref{A5:C}(i) and Chebyshev's inequality
-$\Pi(v<\tfrac12\E[v\mid T,\Dn]\mid T,\Dn)\le4/(\nu-2)$. On the event $\{\E[v\mid T,\Dn]\ge0.9,\ n\hat s_1^2\le2\}$,
-whose probability tends to one, the right side of the display is at most $4/(\nu-2)+0.421$. Finally
-$\Pi(\norm{\beta-\bC}_2\le\tfrac14\mid\Dn)\le\delta_n+\Pi(\abs{\beta_1-\sqrt n}\le\tfrac14\mid T,\Dn)$, which is below
-$\tfrac12$ with probability tending to one.
+$G_T=n-1$, $H_T=(n+1)(n-1)+1=n^2$, and by (P2), (P4) $\beta_1\mid v,T,\Dn\sim\Normal(\bar\theta_T/\hat s_1,v/(n\hat s_1^2))$,
+whose mean does not depend on $v$; this gives the variance formula. Now $n\hat s_1^2=\norm{\AfiveCen z_{\cdot1}}^2/(n-1)
+\to1$ in probability. By Lemma~\ref{A5:Q}, $\AfiveRSS_T\le Q^c_T\le\AfiveRSS_T+\tfrac n{n+1}s_y^2$; given the design,
+$\AfiveRSS_T=\norm{(I-P_{[\one,x_{\cdot1}]})e}^2$ has the $\chi^2_{n-2}$ law; $s_y^2\to2$ in probability. So
+$\E[v\mid T,\Dn]=(b_0s_y^2+Q^c_T/2)/(\nu-1)\to1$ in probability, and the variance tends to $1$. On $S=T$,
+$\delta=\beta-\bC$ is supported on $T$, so $\norm\delta_{\rm st}=\sd(x_1)\abs{\delta_1}=\norm\delta_2/\sqrt n$ and
+$\Pi\{\norm\delta_2>\tfrac14\mid\Dn\}\ge\Pi\{\norm\delta_{\rm st}>\tfrac14\sigC/\sqrt n\mid\Dn\}-\delta_n$.
+Lemma~\ref{A5:N4}(ii) with $M=\tfrac14$, $s_{\Cc}=1$ ends the proof (its proof does not use this remark).
 \end{proof}
-The same data satisfy (II-b), so $\norm{\beta-\bC}_{\rm st}$ contracts at $n^{-1/2}$: with laws that change with $n$, the
-statement must be in scale-free units.
 
 \paragraph{Remark 2 (individual coefficients in (II-a)).} The bound for each $\sd(x_j)\abs{\beta_j-\bC_j}$ is
 Lemma~\ref{A5:N}(a) applied on the event of the standardised form (Section~\ref{A5:IIa}). The arithmetic: for two
@@ -693,24 +658,18 @@ every $n>c$,
 \begin{proof}
 Hypotheses: the residual is $\varepsilon$ (A9$'$; $\Sigma$ is nonsingular as $\rho_n<1$); Gaussian $\zeta$ gives A4 with
 $L=1$; $n\lmin(R_T)$ equals $n$ for singletons and $n(1-\rho_n)=c$ for $T=\{1,2\}$ (A5); $\Var(bx_l)=b^2$ (A6). The balls
-$B_l=\{\norm{\beta-be_l}_{\rm st}<b/\sqrt2\}$ are disjoint, because $\norm{be_1-be_2}_{\rm st}=b\sqrt2$. So the events
-$\mathcal A_l=\{\Pi(B_l\mid\Dn)>\tfrac12\}$ are disjoint, and
-$P^{(1)}_n(\mathcal A_1)+P^{(2)}_n(\mathcal A_2)\le P^{(1)}_n(\mathcal A_1)+P^{(1)}_n(\mathcal A_2)+\mathrm{TV}(P^{(1)}_n,P^{(2)}_n)
-\le1+\mathrm{TV}$. The two laws have the same design law, and given the design the responses are
-$\Normal_n(bx_{\cdot1},\sigma^2I)$ and $\Normal_n(bx_{\cdot2},\sigma^2I)$, whose total variation distance is
-$2\Phi(b\norm{x_{\cdot1}-x_{\cdot2}}/(2\sigma))-1$ (two normal laws with the same covariance: reduce to the line through
-the two means). For two joint laws with the same design law, the total variation distance is the expectation of the
-conditional one (densities with respect to the design law times Lebesgue measure). So
-$\mathrm{TV}=\E[2\Phi(b\sqrt V/(2\sigma))-1]$ with $V=\norm{x_{\cdot1}-x_{\cdot2}}^2$, $\E V=n(2-2\rho_n)=2c$. The function
-$t\mapsto2\Phi(b\sqrt t/(2\sigma))-1$ is concave on $[0,\infty)$ (its derivative on $(0,\infty)$ is proportional to
-$t^{-1/2}\exp\{-b^2t/(8\sigma^2)\}$, which decreases), so by Jensen's inequality $\mathrm{TV}\le\tau$.
+$B_l=\{\norm{\beta-be_l}_{\rm st}<b/\sqrt2\}$ are disjoint, as $\norm{be_1-be_2}_{\rm st}=b\sqrt2$; so are the events
+$\mathcal A_l=\{\Pi(B_l\mid\Dn)>\tfrac12\}$, and $P^{(1)}_n(\mathcal A_1)+P^{(2)}_n(\mathcal A_2)\le
+P^{(1)}_n(\mathcal A_1\cup\mathcal A_2)+\mathrm{TV}(P^{(1)}_n,P^{(2)}_n)\le1+\mathrm{TV}$. The two laws have the same design
+law, so $\mathrm{TV}$ is the mean of the total variation between the conditional laws $\Normal_n(bx_{\cdot l},\sigma^2I)$,
+$l=1,2$, namely $2\Phi(b\sqrt V/(2\sigma))-1$ with $V=\norm{x_{\cdot1}-x_{\cdot2}}^2$ (Gaussian laws with the same
+covariance), and $\E V=n(2-2\rho_n)=2c$. The map $t\mapsto2\Phi(b\sqrt t/(2\sigma))-1$ is concave on $[0,\infty)$ (its
+derivative is proportional to $t^{-1/2}\exp\{-b^2t/(8\sigma^2)\}$), so by Jensen's inequality $\mathrm{TV}\le\tau$.
 \end{proof}
-So for each fixed procedure, in particular the posterior of the method, choosing at each $n$ the law less favourable to
-that procedure gives a sequence of laws satisfying the hypotheses of (II-a) with fixed constants along which the
-procedure gives $\{\norm{\beta-\bC}_{\rm st}<b/\sqrt2\}$ mass above $\tfrac12$ with probability at most
-$\tfrac12(1+\tau)<1$ at every $n$; by (II-a) the posterior of the method contracts in $\norm\cdot_{\rm pr}$ along that
-sequence. The sequence depends on the procedure: the point mass at $be_{l_n}$ succeeds on a preassigned $l_n$. Here
-$\phi_n(M)=c/n$.
+For each fixed procedure, the law less favourable to it at each $n$ gives a sequence, depending on the procedure, with
+the hypotheses of (II-a), fixed constants and $\phi_n(M)=c/n$. Along it the procedure gives
+$\{\norm{\beta-\bC}_{\rm st}<b/\sqrt2\}$ mass above $\tfrac12$ with probability at most $\tfrac12(1+\tau)<1$, while by
+(II-a) the posterior of the method contracts in $\norm\cdot_{\rm pr}$.
 
 \paragraph{Remark 4 (the rate of (II-a) cannot be improved for this posterior).}
 
@@ -737,7 +696,9 @@ which does not affect the conclusion).
 
 \begin{proof}
 Hypotheses: A9$'$ with residual $\varepsilon$; $\zeta=x$ is standard Gaussian, so A4 holds with $L=1$; $R=I$, so A5 holds
-with $c_\psi=1$; $\Var(x^\top\bC)=\beta_n^2\le1$ for $n\ge4$ (A6); A10 with $s_{\Cc}=1$. On a draw with $1\notin S$,
+with $c_\psi=1$; $\Var(x^\top\bC)=\beta_n^2\le1$ for $n\ge4$ (A6); A10 with $s_{\Cc}=1$.
+A7$'$(a) holds with $\varphi=1$ at every $n\ge4$: $\SzC=\{1\}$, so the sets $\SzC\cup J$ are $\{1\}$ and $\{1,2\}$, and
+$\Corr(x)=R=I_2$ gives $\lmin\{\Corr(x_{\SzC\cup J})\}=1$. On a draw with $1\notin S$,
 $\delta=(-\beta_n,\beta_2)$ and $\norm\delta_{\rm pr}^2=\beta_n^2+\beta_2^2\ge\beta_n^2=C_\beta^2\ell_n/n\ge
 C_\beta^2\log n/(2n)$. So both bullets follow from $\Pi(1\in S\mid\Dn)\to0$, which we now prove.
 
