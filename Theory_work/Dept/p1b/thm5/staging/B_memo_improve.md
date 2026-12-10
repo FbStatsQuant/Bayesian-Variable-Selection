@@ -275,3 +275,66 @@ Rejected or kept as base:
 - I did not rewrite the determinant step by the matrix determinant lemma, because PLAN keeps it unchanged.
 - No route was found wrong.
 - B3 saves −3 source lines, against −5..−7 planned.
+
+## r2 (no B2): `staging/A7_Br2.tex`
+
+HQ dropped B2. `A7_Br2.tex` is origin/main 70c94d056 A7 (720 lines) with these changes:
+- B1 (`B_lemM.tex`);
+- BC blocks I1, I2, I3, I6 and I7, with I7 adapted;
+- the l.5 header comment;
+- the C2 Lean-correspondence sentence.
+
+**I4 is not applied.** `A7:design` (statement and proof) and (C.4)(g) are byte-identical to main. Size: **690 lines
+(−30)**.
+
+**I7 adapted (R1 form, no `ε*_n`).**
+- The deterministic bound on `ε_n` is `C_DL²√((A+1)log n/n)`, by (g) and A3. `C_D` is added to the list of fixed
+  constants.
+- The `ε₁` bound comes from that bound.
+- The `ε₂` bound comes from `ℓ_n ≤ (A+½)log n` (R1).
+- The closing line reads: by Lemma `A7:design` (`P*(ℰ_n^c) ≤ 4/n` for `n ≥ n_D`) and (C.4)(c),(d),
+  `P*(𝒢_n^c) ≤ 4/n + 2/log²n + 2/log n → 0`.
+
+**Dependency answers.**
+- (a) (C.4)(g) is reverted to base: `ε*_n` exists only in B2, so nothing in A7_Br2 uses it (grep: 0).
+- (b) (C.10) uses `ε_n ≤ C_DL²√((A+1)log n/n)` (base statement plus A3) and the R1 `ε₂` bound. `n_C` is a least index
+  ≥ max{n_D, n_β, 2(s+u)} over finitely many eventually-true deterministic inequalities, so it is deterministic and
+  finite. `P*(𝒢_n^c) → 0` follows from the base `≥ 1 − 4/n` for `n ≥ n_D`.
+- (c) B1, B3 and the (E4)/(E6) drops do not depend on B2:
+  - B1 touches only `A7:lemM`;
+  - B3 uses only the score's closed form;
+  - pre-B `A7:design` cites only (E3), which is kept;
+  - no cited fact comes from B2.
+- (d) Yes: in pre-B `A7:design`, (i) and the `1 − 4/n` bound use exactly A1, A3 and A4. Line numbers are origin/main,
+  with A7_Br2 in brackets:
+  - A1: i.i.d. rows, l.385 [374];
+  - Step 1, A4 for a single predictor at `n ≥ n_1`: l.388–391 [377–380];
+  - Step 2, a Vershynin norm bound, no assumption: l.393–398 [382–387];
+  - Step 3, the union bound with `log p ≤ A log n` (A3), giving 2/n + 2/n: l.400–408 [389–397];
+  - Step 4, (i) and retention for `ε'_n ≤ ½` at `n ≥ n_D`, with `n_D` depending on (A, L, n_1): l.410–422 [399–411].
+
+  A2 and the floor enter only in Step 5, for (iii): l.424–428 [413–417]. So the sentence (A7_Br2 l.664–665) reads:
+  "…covers only data sets with no constant raw column; under A1, A3 and A4 the excluded data sets have probability at
+  most $4/n=o(r_n)$ for $n\ge n_D$ (Lemma~\ref{A7:design}(i) and Steps~1--4 of its proof)."
+
+**Build.** I ran `tools/build.sh` from a scratch worktree on origin/main, now removed.
+
+| Build | Pages | A7 span | A7 ends |
+|---|---|---|---|
+| origin/main | 175 | p.143–156 | ≈156.26 |
+| A7_Br2 | 175 | p.143–155 | ≈155.74 |
+
+The cut is about −0.5 pp. Both builds: BUILD PASS, 0 errors, 0 undefined references or citations, 0 multiply defined
+labels.
+
+**Lockcheck** (`BUILD_DIR=… lockcheck.sh`, WORKTREE). Scope (e) is ok. There are exactly 5 FAILs, all expected:
+- `env:A7:lemM`;
+- `env:A7:improve`;
+- `anchor:\item[(E4)]`;
+- `anchor:\item[(E6)]`;
+- `span:$\Ps(\mathcal G_n^c)\le4/n+2/\log^2n+2/\log n$`.
+
+`env:A7:design` PASSES. Two items are WAIVED (`A7:s-const`, `A7:propX`), as in commit A.
+
+The span would pass if the I7 closing line wrote "…$\le4/n+2/\log^2n+2/\log n$, which tends to zero". I left it as
+the manager expected the FAIL; it can be switched at no cost.
