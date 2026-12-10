@@ -10,9 +10,8 @@ consumer directories.
   python Lean/scripts/statement_diff_scan.py BASE_REF HEAD_REF \
       [--consumer REF:DIR ...] [--all]
 
-Defaults: consumers = HEAD:{Cor3,Cor2G,Cor2,ThmM,Thm4} and
-origin/lean/thm5:Thm5.  Compared files = Lean/SmcBvs/** outside those
-directories.  theorem/lemma: the text up to the first `:=` is compared;
+Defaults: consumers = HEAD:{Cor3,Cor2G,Cor2,ThmM,Thm4,Thm5}. Compared files = Lean/SmcBvs/** outside those
+directories. theorem/lemma: the text up to the first `:=` is compared;
 def/abbrev/structure/class/inductive/instance: the whole declaration
 (a changed body changes what a consumer unfolds).  `variable` lines in
 scope are part of the compared text.  Whitespace and comments are ignored.
@@ -159,7 +158,7 @@ def main():
         del args[k:k + 2]
     base, head = args[0], args[1]
     if not cons:
-        cons = [f"{head}:{d}" for d in CONSUMER_DIRS[:5]] + ["origin/lean/thm5:Thm5"]
+        cons = [f"{head}:{d}" for d in CONSUMER_DIRS]
     print(f"BASE {base} = {git('rev-parse', base).strip()}")
     print(f"HEAD {head} = {git('rev-parse', head).strip()}")
 
