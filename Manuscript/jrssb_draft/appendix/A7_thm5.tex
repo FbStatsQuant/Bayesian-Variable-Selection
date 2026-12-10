@@ -14,7 +14,7 @@ The proof has six parts. Section~\ref{A7:s-conv} fixes conventions and proves a 
 and calibration into a bound under $\Ps$. Section~\ref{A7:s-T} proves part~T, Section~\ref{A7:s-C1} proves C1 and
 the paragraph on guarded delivery. Section~\ref{A7:s-C2} proves two lemmas on the design and on the improving
 addition, and with them C2. Sections~\ref{A7:s-search} and~\ref{A7:s-visit} prove Remark~\ref{rem:search} and
-Corollary~\ref{cor:visit}. Rows of the conditions of Section~\ref{sec:asm-smc} and~\ref{sec:asm-bridge} are quoted by their names
+Corollary~\ref{cor:visit}. Individual conditions from Sections~\ref{sec:asm-smc} and~\ref{sec:asm-bridge} are cited by their labels
 (D, I1--I5, S1--S6, P1--P5, AM, A7$'^{\,u}$(a)).
 
 \subsubsection{Conventions and the transfer from fixed data to the joint law}\label{A7:s-conv}
@@ -25,9 +25,9 @@ $q_\varphi\propto\gamma_\varphi$ is the tempered law, with $q_0=\pi_0$, $q_1=\pi
 beta-min condition of A7$'$(b) reads $\varphi\,\bbmin\ge C_\beta\sqrt{\ell_n/n}$. As before, $j_0=\lceil(2A+1)\sz\rceil+1$;
 the constants $\Csel(s,A)$ and $c_0(s,A)$ are those of Section~\ref{sec:res-select} (of~\eqref{eq:csel}). For a model $z$ the
 non-visit share of island $r$ is $\nu_r$ and $\nu=R^{-1}\sum_r\nu_r$ (Section~\ref{sec:res-t5}). For a
-particle $i$ of island $r$ with state $y^i_{k,j}$ entering the Gibbs-$j$ step of its $k$th measured round,
-we let $e_i=\frac14\sum_{k\le4}\max_j|o_j(y^i_{k,j},1)-\ind{j\in z}|$ and $\bar e_r=N^{-1}\sum_ie_i$ (this is the
-$S^i_{k,j}$ of Section~\ref{sec:res-t5}).
+particle $i$ of island $r$ with state $y^i_{k,j}$ (written $S^i_{k,j}$ in Section~\ref{sec:res-t5}) entering the
+Gibbs-$j$ step of its $k$th measured round,
+we let $e_i=\frac14\sum_{k\le4}\max_j|o_j(y^i_{k,j},1)-\ind{j\in z}|$ and $\bar e_r=N^{-1}\sum_ie_i$.
 
 \paragraph{Fixed data and calibration.} Sections~\ref{A7:s-conv}--\ref{A7:s-C1} work at fixed valid data (condition D) and a fixed
 frozen calibration (I4), in the uninterrupted run (I5), under exact arithmetic (I1) and ideal streams (I2). In these
@@ -80,20 +80,23 @@ and $1/N$, can be included in the summands. This argument uses only the stated m
 \paragraph{Joint measurability used in Lemma~\ref{A7:lemM}.} By (R-B), we split the valid data and the delivered
 calibrations into countably many Borel pieces with fixed retained column set, partition, graph, integer settings
 $(T,N,\Lbi)$ and move count $B$ (and fixed dimensions). On each piece the grid $\xi$ and the valid raw entries $d$ can
-vary. Standardisation divides by positive sample deviations. Ridge determinants and inverses have positive
-denominators; the scores, their finite block sums and their normalisations are continuous in the data there. For each
+vary. Standardisation divides by positive sample deviations, and ridge determinants and inverses have positive
+denominators; hence the scores, their finite block sums and their normalisations are continuous in the data there. For each
 discrete draw history and kind, the feasible labels are fixed. The probabilities for resampling, a Gibbs draw, a swap,
 a backward-sampler draw on a feasible history, and an acceptance or an order draw are built from these scores by
 finite sums, products, positive-denominator ratios, exponentiation and minimum with one, or are constant.
+As in the reading (M2) of Appendix~\ref{app:thm4}, a draw with input $x$ compares one stream coordinate with the
+cumulative sums of its outcome probabilities; the cumulative sum up to outcome $y$, at data $d$ and grid $\xi$, is the
+threshold $C_y(x,d,\xi)$.
 Consequently each cumulative threshold $C_y(x,d,\xi)$ is continuous in $(d,\xi)$ on that piece for fixed input $x$.
 
 We use the finite padded draw bound $\bar k$ of Theorem~\ref{thm:smc}, on each such piece
 (the padded draw bound of Lemma~\ref{A6:lem1}(c), written $\bar\kappa$ there and $\bar k$ here because $\bar\kappa$ is the signal-to-noise bound of A6).
 We argue by induction, as in the measurability induction of Appendix~\ref{app:thm4} (Lemma~\ref{A6:lem12}), now in
-$(d,\xi,U^r_1,\dots,U^r_{\bar k})$. Where the previous discrete outcomes and the consumed count $k$ are fixed, a draw
-reads no coordinate and has a fixed outcome, or selects $y$ on the Borel set
-$\{C_{y-1}(x,d,\xi)\le U^r_{k+1}<C_y(x,d,\xi)\}$. The updated history and count are therefore Borel. Finite induction,
-then countable union of the pieces, proves joint measurability of the particle records and of the scores, marks,
+$(d,\xi,U^r_1,\dots,U^r_{\bar k})$. On a set where the previous discrete outcomes and the consumed count $k$ are fixed, a draw
+either reads no coordinate and has a fixed outcome, or returns the outcome $y$ on the Borel set
+$\{C_{y-1}(x,d,\xi)\le U^r_{k+1}<C_y(x,d,\xi)\}$. The updated history and count are therefore Borel. A finite induction,
+followed by a countable union over the pieces, proves joint measurability of the particle records and of the scores, marks,
 weights and visit indicators computed from them. Ties in comparisons are Borel as well.
 
 \paragraph{Where Lemma~\ref{A7:lemM} is used.} The target is fixed by $X$ throughout.
@@ -101,7 +104,7 @@ weights and visit indicators computed from them. Ties in comparisons are Borel a
   \item T(1) uses $W_r\bar e_r$ and $(1-W_r)^+$. Pointwise $\ind{D_r>\theta,\,W_r\ge a}\le W_r\bar e_r/(a\theta)$ and
     $\ind{D>\theta,\,\min_rW_r\ge a}\le(aR\theta)^{-1}\sum_rW_r\bar e_r$. We apply (a) separately to each summand and (b) to
     the pooled bound.
-  \item T(2) uses $(1-W_r)^+$ and $\abs{W_r-1}$. T(3) uses $V_ie_i$ and $V_i$ particle by particle in each island, and
+  \item T(2) uses $(1-W_r)^+$ and $\abs{W_r-1}$. T(3) uses $V_ie_i$ and $V_i$ (defined in Section~\ref{A7:s-T}, T(3)) particle by particle in each island, and
     $W_r\nu_r$. Summing these conditional means gives the bounds for $U$ and $\nu$.
   \item Corollary~\ref{cor:visit} uses $\nu_r$, $W_r\nu_r$ and $(W_r-1)^2$ for its sufficient conditions
     (Section~\ref{A7:s-visit}). Theorem~\ref{thm:smc}, part~1 gives $0<W_r\le M_n(d)<\infty$ on valid data. Thus all the
@@ -117,8 +120,8 @@ streams. In a large-sample application $z_n$ is a measurable target specified by
 including a deterministic truth. If $z\notin\Om$, let $\pi(z)=0$, $\delta_z=1$, $\rho_z=\infty$, $e\equiv1$,
 $\nu\equiv1$ (also $\nu_r=1$), $U\equiv0$. The capped bounds of parts~1 and~3 then hold trivially
 ($D,D_r\le1$, $\Ez W_r=1$), and the antecedents of parts~4 and~5 are empty. The event $\{z_n\notin\Om\}$ lies in
-$\{\Pin{z_n}\le1/2\}$, of vanishing probability under concentration. We apply part~2 on feasibility and charge its
-complement to this exceptional event; no start odds need be evaluated outside $\Om$. The $2C_Er_n$ scored-truth bounds
+$\{\Pin{z_n}\le1/2\}$, of vanishing probability under concentration. Part~2 is applied only where the target is feasible, and the
+complement of feasibility is charged to this exceptional event; no start odds need be evaluated outside $\Om$. The $2C_Er_n$ scored-truth bounds
 already require $\Sz\in\Sc$, and the converse at a tested truth similarly requires $\Sz\in\CH\subseteq\Om$.
 From here on we write $\delta=\delta_z$, $\rho=\rho_z$, we let $\pi(S):=0$ for $S\notin\Om$, and $\mathrm{Dirac}(z)$ is the point mass at $z$.
 
@@ -157,7 +160,7 @@ the second by Markov's inequality from $\Es\{1-\Pin{\Sz}\}\le C_Er_n$, for $n\ge
 
 \subsubsection{Proof of part T}\label{A7:s-T}
 
-This section first proves three lemmas on rounds at temperature one. It then gives two deterministic inequalities
+This section first proves three lemmas used for rounds at temperature one. It then gives two deterministic inequalities
 (Step~0), proves the five parts of~T at fixed data and calibration, and ends with the large-sample readings.
 
 \begin{lemma}[Stay and marks]\label{A7:stay}
@@ -167,7 +170,7 @@ probability at least $1-(B+3)\rho_z$.\\
 \textup{(b)} $\abs{o_j(z,1)-\ind{j\in z}}\le\delta_z$ for every $j$.
 \end{lemma}
 \begin{proof}
-(a) Let $P_1,\dots,P_{m_*}$ be the kernels in the given order. The path leaves $z$ at some step only if some step $k$
+(a) Let $P_1,\dots,P_{m_*}$, with $m_*=p+B+2$, be the kernels of the steps in the given order. The path leaves $z$ at some step only if some step $k$
 moves from $z$; hence the probability is at most $\sum_kP_k(z,\Om\setminus\{z\})$, a sum over the $p+B+2$ labels.
 \emph{Gibbs $j$.} From $z$ this step can only move to $z\triangle\{j\}$, with probability
 $\pi(z\triangle\{j\})/\{\pi(z)+\pi(z\triangle\{j\})\}\le\pi(z\triangle\{j\})/\pi(z)$ (for $j\in z$ this is $1-o_j(z,1)$,
@@ -308,7 +311,7 @@ bounds above hold at every valid data set and calibration, so Lemma~\ref{A7:lemM
     $\Ps(z_n\in\Sc,\ \HPMhat\ne z_n)\le\Ps(\Pin{z_n}\le\tfrac12)\to0$; on $\{z_n\in\Tlist\}$ the list bounds are T(5). For
     $z_n=\Sz$,~\eqref{A7:IN} gives $\Ps(\Pin{\Sz}\le\tfrac12)\le2\Es\delta_{\Sz}\le2C_Er_n$ (Markov's inequality).
   \item \emph{T(1).} $\Ps(D_r>\theta,\ W_r\ge a)\le\Es[\ind{\Ln}\min\{1,21\,\delta_{z_n}/(a\theta)\}]\to0$ by
-    Lemma~\ref{A7:lemM}(a) and (E7); the same holds with the pooled form. For $\theta=\tfrac12$, the event $\MPMhat\ne z_n$ forces
+    Lemma~\ref{A7:lemM}(a) and the elementary fact (E7) of Section~\ref{A7:s-C2}; the same holds with the pooled form. For $\theta=\tfrac12$, the event $\MPMhat\ne z_n$ forces
     $D\ge\tfrac12$ (a member of $z_n$ with estimate at most one half, or a non-member above it), so
     $\Ps(\min_rW_r\ge a,\ \MPMhat\ne z_n)\le\Es[\ind{\Ln}\min\{1,21\,\delta_{z_n}/(a\theta')\}]\to0$ for any
     $\theta'<\tfrac12$.
@@ -342,7 +345,8 @@ $\Ps(C_n\cap E^{\mathrm g})\le\Ps(E)$. Nothing here bounds $\Ps(C_n)$.
 The elementary facts come first, then the lemma on the design and the lemma on the improving addition, and then the
 proofs of the statements of~C2.
 
-\paragraph{Elementary facts.} The following are used below; each is proved on the line.
+\paragraph{Elementary facts.} The following facts are used in this section, and (E7) is also used in
+Sections~\ref{A7:s-T} and~\ref{A7:s-visit}; each is proved where it is stated.
 \begin{itemize}
   \item[(E1)] \emph{Rayleigh bounds.} For a symmetric positive semidefinite $A$ and a principal submatrix $A_{TT}$:
     $\lmin(A_{TT})\ge\lmin(A)$ (take vectors supported on $T$ in the Rayleigh quotient). This is used below as ``interlacing''.
@@ -414,7 +418,7 @@ affine maps) satisfies
 \]
 Since $L\ge1$, $x_n^2\le4L^2\sqrt{\log(pn)/n}$ and $2/n\le2L^2\sqrt{\log(pn)/n}$ when $\log(pn)\le n$, so
 $4\epsilon'_n\le C_DL^2\sqrt{\log(pn)/n}=\epsilon_n$ with $C_D:=4\{2(1+1/\ln2)C_0^2a+8+2\}$, absolute; and $\epsilon_n\to0$ by
-A3. Statements (i)--(iii) hold with the larger value $\epsilon_n$. This is (i) and (ii).
+A3. Replacing $\epsilon'_n$ and $4\epsilon'_n$ by the larger value $\epsilon_n$ establishes (i) and (ii).
 
 \emph{Step 5.} With all columns retained, the standardised columns of $T$ are centred with squared norm $n-1$, so
 $G_T/(n-1)$ is the sample correlation matrix of $T$. For $T=\Sz\cup J$, $\abs J\le w$, we have $\abs T\le s+w$ (A2), both
@@ -440,7 +444,8 @@ Parts (C.8) and (C.9) treat the two cases of the residual signal, and (C.10) con
 
 \emph{Notation.} The $x_j$ are the standardised columns ($\norm{x_j}^2=n-1$, centred) and $y$ is the standardised response
 ($\norm y^2=n-1$); $\varsigma_n:=a_0+n/2$ with $a_0=b_0=0.01$, $\varepsilon_0=1/(n+1)$, and $p$ is the number of
-retained predictors. For $S\in\Om$, $j\notin S$ with $S^+:=S\cup\{j\}\in\Om$, and $k=\abs S$:
+retained predictors. The matrices $G_S$ and $H_S$, the vector $z_S$ and the residual $Q_S$ are those of the closed form
+of the score,~\eqref{eq:HS}, with $y$ here for the standardised response. For $S\in\Om$, $j\notin S$ with $S^+:=S\cup\{j\}\in\Om$, and $k=\abs S$:
 \[
   B_S:=I-X_S(G_S+\varepsilon_0I)^{-1}X_S^\top,\qquad c_j:=x_j^\top B_Sx_j,\qquad a_j:=x_j^\top\{I-X_S(G_S+I)^{-1}X_S^\top\}x_j
 \]
@@ -490,7 +495,8 @@ Given the design, $\varepsilon/\sigs$ is a standard Gaussian vector independent 
 $h\perp\one$ that is a function of the design, $h^\top\eta=h^\top\varepsilon/\sigs\sim\Normal(0,1)$, and
 $\norm\eta^2\sim\chi^2_{n-1}$.
 
-\medskip\noindent\textbf{(C.4) The good event $\mathcal G_n$.} It is the intersection of the following events.
+\medskip\noindent\textbf{(C.4) The good event $\mathcal G_n$.} It is the intersection of the following events
+(item~(b) below is a consequence rather than a separate random event).
 \begin{itemize}
   \item[(a)] (Lemma~\ref{A7:design} with $w=u$; A1--A4 and A7$'$(a) on the window $u$) the event $\mathcal E_n$. On it
     $\lambda_n:=\min_T\lmin\{G_T/(n-1)\}\ge\varphi^2-(s+u)\epsilon_n$ over the windows $T=\Sz\cup J$, $\abs J\le u$, and
@@ -515,7 +521,7 @@ The following consequences hold on $\mathcal G_n$, for $n\ge n_C$.
     $\norm\mu^2\le2s\bar\kappa\,n/\varphi^2$.
   \item[(e)] $\norm{\tilde y}^2\le2\norm\mu^2+2\norm\eta^2\le c_yn$, with $c_y:=4s\bar\kappa/\varphi^2+4$; hence
     $\beta_0=0.02\norm{\tilde y}^2/(n-1)\le0.04c_y$.
-  \item[(f)] $\lambda_n\ge\varphi^2/2$; hence $(n-1)\lambda_n\ge1$, and for the remainders of (C.6) below:
+  \item[(f)] $\lambda_n\ge\varphi^2/2$; hence $(n-1)\lambda_n\ge1$, and the remainders $\epsilon_d$ and $\varrho_n$ defined in (C.6) below satisfy
     $\epsilon_d\le d_n^*:=16/(n\varphi^4)$ and $\varrho_n\le q_n^*:=2^{3/2}\sqrt{c_y}/\{\varphi^3(n-1)\}$, which are
     deterministic.
   \item[(g)] Wherever $\ell_n$ or $\epsilon_n$ enters an inequality marked ``for $n\ge n_C$'', it is used through
@@ -539,7 +545,7 @@ $\norm{(I-P_S)\tilde y}^2=r(S)+2\mu^\top(I-P_S)\eta+\norm{(I-P_S)\eta}^2\le r(S)
 
 \medskip\noindent\textbf{(C.6) Numerator.} For $j\in M$, $d_j^2:=\norm{(I-P_S)x_j}^2\ge\lmin(G_{S\cup\{j\}})\ge(n-1)\lambda_n$ by
 (E2) and (E1), and $d_j\le\sqrt{n-1}$. We write $B_S=(I-P_S)+R_S$ with
-$R_S=X_S\{G_S^{-1}-(G_S+\varepsilon_0I)^{-1}\}X_S^\top\succeq0$; on an eigenvector of $G_S$ with eigenvalue $g$ it acts as
+$R_S=X_S\{G_S^{-1}-(G_S+\varepsilon_0I)^{-1}\}X_S^\top\succeq0$; on $X_Su$ for an eigenvector $u$ of $G_S$ with eigenvalue $g$, $R_S$ acts as
 $\varepsilon_0/(g+\varepsilon_0)$, so $\norm{R_S}\le\varepsilon_0/\{(n-1)\lambda_n\}$ ($R_\emptyset=0$). Then, with
 $\alpha_j:=h_{S,j}^\top\mu$,
 \[
@@ -548,7 +554,8 @@ $\alpha_j:=h_{S,j}^\top\mu$,
 \[
   (1+\tfrac1n)c_j+\tfrac1n\le(1+\tfrac1n)\Big(d_j^2+\frac1{(n+1)\lambda_n}\Big)+\frac1n\le d_j^2(1+\epsilon_d),\qquad\epsilon_d:=\frac4{n\lambda_n^2}
 \]
-(using $d_j^2\ge(n-1)\lambda_n$, $\lambda_n\le1$, $n\ge3$). Hence, with $\varrho_n:=\sqrt{c_y}/\{\lambda_n^{3/2}(n-1)\}$,
+(using $d_j^2\ge(n-1)\lambda_n$, $\lambda_n\le1$, $n\ge3$). Hence, bounding $\abs{h_{S,j}^\top\eta}$ by $\tau_n$ ((C.4)(d)) and dividing by
+$d_j\ge\sqrt{(n-1)\lambda_n}$, with $\varrho_n:=\sqrt{c_y}/\{\lambda_n^{3/2}(n-1)\}$,
 \begin{equation}\tag{C.6}\label{A7:C6}
   \tilde\Delta_j\ge\frac{(\abs{\alpha_j}-\tau_n-\varrho_n)_+^2}{1+\epsilon_d}.
 \end{equation}
@@ -598,13 +605,13 @@ $\ell_n+1\le(A+\tfrac12)\log n+1$. Hence $\log\{\gamma(S^+)/\gamma(S)\}>0$ for $
 
 \medskip\noindent\textbf{(C.10) Conclusion and deterministic index.} By (f), (g) and $\tau_n^2\le2u\ell_n$, every
 numerical inequality that (C.4)--(C.9) use for $n\ge n_C$ follows from one between deterministic sequences in $n$, which
-involve only the fixed constants $(s,u,A,L,\varphi,\bar\kappa,C_\beta,C_D)$. Each of these holds for all large $n$: the
-deterministic bounds $C_DL^2\sqrt{(A+1)\log n/n}$, $d^*_n$, $q^*_n$ on $\epsilon_n,\epsilon_d,\varrho_n$, the bound that the first
-gives for $\epsilon_1$ and the bound that $\ell_n\le(A+\tfrac12)\log n$ gives for $\epsilon_2$ tend to zero, that on $\tau_n$ is
-$O(\sqrt{\log n})$, $\log n\to\infty$, and $\eta_0>0$ is fixed. They are finitely many, so there is a least index
-$n_C\ge\max\{n_D,n_\beta,2(s+u)\}$ from which all of them hold; the onsets $n_D$, $n_\beta$ and $2(s+u)$ cover the design
+involve only the fixed constants $(s,u,A,L,\varphi,\bar\kappa,C_\beta,C_D)$. Each of these holds for all large $n$, for the following reasons. The
+deterministic bounds $C_DL^2\sqrt{(A+1)\log n/n}$, $d^*_n$, $q^*_n$ on $\epsilon_n,\epsilon_d,\varrho_n$ tend to zero, and so do the bound that the first
+gives for $\epsilon_1$ and the bound that $\ell_n\le(A+\tfrac12)\log n$ gives for $\epsilon_2$. The bound on $\tau_n$ is
+$O(\sqrt{\log n})$, while $\log n\to\infty$, and $\eta_0>0$ is fixed. They are finitely many, so there is a least index
+$n_C\ge\max\{n_D,n_\beta,2(s+u)\}$ from which all of them hold; the thresholds $n_D$, $n_\beta$ and $2(s+u)$ cover the design
 event, the last inequality in~\eqref{A7:amp1} and addition feasibility. Thus $n_C$ depends only on these constants, on
-the onset $n_1$ of A4 (through $n_D$) and on $n_\beta$; no onset is derived from a realised eigenvalue, $p$ or model, and
+the onset $n_1$ of A4 (through $n_D$) and on $n_\beta$; no threshold is derived from a realised eigenvalue, $p$ or model, and
 $n_C$ is uniform in $S$ and in the data. For $n\ge n_C$, by (C.8) and (C.9), every $S$ as in the lemma has on
 $\mathcal G_n$ the feasible, strictly improving addition $j^*$. Finally, by Lemma~\ref{A7:design} ($\Ps(\mathcal E_n^c)\le4/n$
 for $n\ge n_D$) and (C.4)(c),(d), $\Ps(\mathcal G_n^c)\le4/n+2/\log^2n+2/\log n\to0$.
@@ -672,15 +679,16 @@ and $1\le K$; hence $\{\Sz\notin\Sc\}$ is contained in the event that the true c
 most $\Ps(\mathcal E_n^c)\to0$ (Lemma~\ref{A7:design}(i), under A1, A3, A4). This gives (SP). For $\sz\ge2$ no probability is
 claimed for the event.
 
+\paragraph{Scope of the Lean formalisation.}
 The Lean formalisation of Theorem~\ref{thm:bridge}, Corollary~\ref{cor:visit} and Remark~\ref{rem:search} covers only
 data sets with no constant raw column; under A1, A3 and A4 the excluded data sets have probability at most
 $4/n=o(r_n)$ for $n\ge n_D$ (Lemma~\ref{A7:design}(i) and Steps~1--4 of its proof).
 
 \subsubsection{Proof of Corollary~\ref{cor:visit}}\label{A7:s-visit}
 
-Let $\Pin{z_n}\to1$ in probability and $B_n\le16$. By T(3), $D\le\nu+U$ and $\Ez U\le v_n=\min\{1,21\rho_{z_n}\}$;
-the conditional Markov inequality gives $\Ps(U>K\rho_{z_n})\le21/K$ on $\{\rho_{z_n}<\infty\}$, whose complement has vanishing probability,
-so $U=\OP(\rho_{z_n})$. By the large-sample reading of T(3), $\Ps(\nu\le\tfrac12-\varepsilon,\ \MPMhat\ne z_n)\to0$. If $\nu<1$
+Let $\Pin{z_n}\to1$ in probability and $B_n\le16$. By T(3), $D\le\nu+U$ and $\Ez U\le v_n=\min\{1,21\rho_{z_n}\}$.
+On $\{\rho_{z_n}<\infty\}$, the conditional Markov inequality gives $\Pz(U>K\rho_{z_n})\le21/K$; hence
+$\Ps(U>K\rho_{z_n})\le21/K+\Ps(\rho_{z_n}=\infty)$. Since $\Ps(\rho_{z_n}=\infty)\to0$, we obtain $U=\OP(\rho_{z_n})$. By the large-sample reading of T(3), $\Ps(\nu\le\tfrac12-\varepsilon,\ \MPMhat\ne z_n)\to0$. If $\nu<1$
 some final particle occupies $z_n$ at a time of its burn-in window, so $z_n\in\Sc$ by condition P3; with T(4),
 $\Ps(\nu<1,\ \HPMhat\ne z_n)\le\Ps(\Pin{z_n}\le\tfrac12)\to0$. This is the display.
 
@@ -693,10 +701,10 @@ whole experiment in place of $C_n$.
 
 \paragraph{Sufficient conditions for (V0).} Appendix~\ref{app:rem-cor4} names three: (a) $o_0(z_n)\to0$ in probability; (b) a tight lower tail $\lim_{a\downarrow0}\limsup_n\Ps(W_r<a)=0$; (c) $T_n(M_n-1)=\oP(N_n)$.
 (a) By T(3) and T(2),
-$\Ez\nu_r\le\Ez[W_r\nu_r]+\Ez(1-W_r)^+\le\delta_z+\pi(z)\max\{o_0,\rho_z\}\to0$ in probability. (b) Pointwise, $\nu_r\le\ind{W_r<a}+W_r\nu_r/a$, so $\Ez\nu_r\le\Pz(W_r<a)+\delta_z/a$. Every island has the same conditional marginal law
+$\Ez\nu_r\le\Ez[W_r\nu_r]+\Ez(1-W_r)^+\le\delta_z+\pi(z)\max\{o_0,\rho_z\}\to0$ in probability, where $z=z_n$. (b) Pointwise, $\nu_r\le\ind{W_r<a}+W_r\nu_r/a$, so $\Ez\nu_r\le\Pz(W_r<a)+\delta_z/a$. Every island has the same conditional marginal law
 given the data and the calibration (R-C), so $\Ez\nu=\Ez\nu_r$ for each $r$, and
 $\Es[\ind{\Ln}\nu]\le\Ps(W_1<a)+a^{-1}\Es[\ind{\Ln}\delta_{z_n}]$. We take $\limsup_n$ (the last term tends to zero because
 $0\le\delta\le1$ and $\delta_{z_n}\to0$ in probability), then let $a\downarrow0$, and then use Markov's inequality for $\Ps(\nu>\varepsilon)$.
 No independence between islands is used. (c) We have $\Ez(1-W_r)^+=\tfrac12\Ez\abs{W_r-1}\le\tfrac12\sqrt{\Var_0W_r}\le\tfrac12\sqrt{T(M_n-1)/N}$ by Theorem~\ref{thm:smc}, part~2,
-and the argument continues as in (a). In each case $\Ps(\nu>\varepsilon)\le\Es[\ind{\Ln}\min\{1,\Ez\nu/\varepsilon\}]\to0$ (Lemma~\ref{A7:lemM}, (E7)),
-which implies (V0).
+and the argument continues as in (a). In cases (a) and (c), $\Ps(\nu>\varepsilon)\le\Es[\ind{\Ln}\min\{1,\Ez\nu/\varepsilon\}]\to0$ (Lemma~\ref{A7:lemM}, (E7)).
+In all three cases this limit implies (V0).
