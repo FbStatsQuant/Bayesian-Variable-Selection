@@ -1,4 +1,5 @@
 import SmcBvs.Thm4.AbstractFeynmanKac
+import SmcBvs.Thm4.Structure
 import SmcBvs.Thm4.Positive
 
 /-! # Finite-particle bounds for the calibrated sampler -/
@@ -10,114 +11,13 @@ open SmcBvs.Thm4.AbstractFK
 
 namespace SmcBvs.Thm4.Part123Bridge
 
-abbrev State {n p : ℕ} (D : Data n p) := {S : Finset (Fin p) // S ∈ Omega D}
-
-instance {n p : ℕ} (D : Data n p) : Nonempty (State D) := ⟨⟨∅, empty_mem_Omega D⟩⟩
-
-def concreteModel {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p) :
-    Model (State D) where
-  start := {
-    mass := fun x => pi0 D ss x
-    nonneg := fun x => Positive.pi0_nonneg D ss hD x
-    total := (Finset.sum_coe_sort (Omega D) _).trans (Positive.pi0_sum_eq_one D ss hD) }
-  positive x := Positive.pi0_pos_of_mem_Omega D ss hD x.property
-  d x := dFunc D ss x
-
-theorem concrete_b {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p) :
-    (concreteModel D hD ss).b = dMax D ss := by
-  apply le_antisymm
-  · exact Finset.sup'_le _ _ fun x _ => Finset.le_sup' (dFunc D ss) x.property
-  · exact Finset.sup'_le _ _ fun x hx => (concreteModel D hD ss).le_b ⟨x,hx⟩
-
-theorem concrete_M {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p) :
-    (concreteModel D hD ss).M = Mn D ss := by
-  rw [Positive.Mn_eq_exp_dMax_div D ss hD, Model.M, concrete_b]
-  congr 1
-  exact Finset.sum_coe_sort (Omega D) (fun S => pi0 D ss S * Real.exp (dFunc D ss S))
-
-theorem concrete_q {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
-    (s : ℝ) (x : State D) : ((concreteModel D hD ss).q s).mass x = qPhi D ss s x := by
-  let F := concreteModel D hD ss
-  let k := Real.exp (-(s * F.b)) / Z0bar D ss
-  have hk : k ≠ 0 := div_ne_zero (Real.exp_pos _).ne' (Positive.Z0bar_pos D ss hD).ne'
-  have weight (y : State D) : F.start.mass y * F.weight s y = gammaPhi D ss s y * k := by
-    change pi0 D ss y * Real.exp (s * (dFunc D ss y - F.b)) = _
-    rw [pi0, ite_eq_left y.property, gammaPhi, ite_eq_left y.property, mul_sub, Real.exp_sub]
-    dsimp only [k]
-    rw [Real.exp_neg]
-    ring
-  have z : F.zeta s = (∑ y ∈ Omega D, gammaPhi D ss s y) * k := by
-    simp only [Model.zeta, Law.mean, weight, ← Finset.sum_mul]
-    congr 1
-    exact Finset.sum_coe_sort (Omega D) (gammaPhi D ss s)
-  change (F.start.mass x * F.weight s x) / F.zeta s = _
-  rw [weight, z, qPhi, mul_div_mul_right _ _ hk]
-
-def concreteGrid (g : GridL) : Grid (glT g) :=
-  ⟨Positive.one_le_glT g, (glGrid g).val, (glGrid g).property.1, (glGrid g).property.2.1,
-    (glGrid g).property.2.2⟩
-
-theorem concrete_temp (g : GridL) (t : ℕ) : (concreteGrid g).temp t = gridAt (glGrid g) t := by
-  by_cases ht : t ≤ glT g
-  · simp [Grid.temp, concreteGrid, gridAt, min_eq_left ht, Nat.lt_succ_of_le ht]
-  · have hlt : ¬ t < glT g + 1 := by omega
-    rw [gridAt, dite_eq_right hlt]
-    calc
-      (glGrid g).val ⟨min t (glT g), Nat.lt_succ_of_le (min_le_right _ _)⟩ =
-          (glGrid g).val (Fin.last (glT g)) :=
-        congrArg (glGrid g).val (Fin.ext (min_eq_right (le_of_not_ge ht)))
-      _ = 1 := (glGrid g).property.2.1
-
-abbrev Record {p : ℕ} (ss : SamplerSettings p) (g : GridL) := TerminalRecord p (mStar p ss.B) (glL g)
-
-/-- Interior kernels restricted to admissible models and the terminal recording law. -/
-structure KernelInvHyp {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (g : GridL) : Prop where
-  support : ∀ φ (x : State D) y, y ∉ Omega D → Kker D ss φ x y = 0
-  nonneg : ∀ φ (x y : State D), 0 ≤ Kker D ss φ x y
-  total : ∀ φ (x : State D), ∑ y ∈ Omega D, Kker D ss φ x y = 1
-  invariant : ∀ φ (y : State D), ∑ x ∈ Omega D, qPhi D ss φ x * Kker D ss φ x y = qPhi D ss φ y
-  terminal_nonneg : ∀ (x : State D) ρ, 0 ≤ KTker D ss (glL g) x ρ
-  terminal_total : ∀ (x : State D), ∑ ρ, KTker D ss (glL g) x ρ = 1
-  recording_mean : ∀ j, ∑ ρ, piBar D ss g ρ * hRec D ss (glL g) j ρ = pipPost D j
-  recording_bounds : ∀ j ρ, hRec D ss (glL g) j ρ ∈ Set.Icc 0 1
-
-private theorem law_ext {α : Type*} [Fintype α] {a b : Law α} (h : ∀ x, a.mass x = b.mass x) : a = b := by
-  cases a
-  cases b
-  congr
-  exact funext h
-
-def concreteDynamics {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
-    (g : GridL) (hK : KernelInvHyp D ss g) :
-    Dynamics (State D) (Record ss g) (concreteModel D hD ss) (concreteGrid g) where
-  K i x := {
-    mass := fun y => Kker D ss ((concreteGrid g).temp (i.val+1)) x y
-    nonneg := hK.nonneg _ x
-    total := (Finset.sum_coe_sort (Omega D) _).trans (hK.total _ x) }
-  invariant i := by
-    apply law_ext
-    intro y
-    simp only [Law.bind, concrete_q]
-    exact (Finset.sum_coe_sort (Omega D) _).trans (hK.invariant _ y)
-  KT x := ⟨KTker D ss (glL g) x, hK.terminal_nonneg x, hK.terminal_total x⟩
-
-theorem concrete_terminal_mass {n p : ℕ} {D : Data n p} {ss : SamplerSettings p} {g : GridL}
-    (hD : ValidData D) (hK : KernelInvHyp D ss g) (ρ : Record ss g) :
-    (concreteDynamics D hD ss g hK).μT.mass ρ = piBar D ss g ρ := by
-  change ∑ x : State D, ((concreteModel D hD ss).q 1).mass x * KTker D ss (glL g) x ρ = _
-  simp only [concrete_q, Positive.qPhi_one_eq_piPost D ss hD]
-  exact Finset.sum_coe_sort (Omega D) (fun S => piPost D S * KTker D ss (glL g) S ρ)
-
-theorem concrete_target {n p : ℕ} {D : Data n p} {ss : SamplerSettings p} {g : GridL}
-    (hD : ValidData D) (hK : KernelInvHyp D ss g) (j : Fin p) :
-    (concreteDynamics D hD ss g hK).μT.mean (hRec D ss (glL g) j) = pipPost D j := by
-  simpa only [Law.mean, concrete_terminal_mass] using hK.recording_mean j
+open SmcBvs.Thm4.Structure (State Record KernelStepHyp concreteModel concreteDynamics concrete_M concrete_target)
 
 /-- The run interface uses the particle history for moment bounds and the stream
 functional for transferring independence between islands. -/
 structure ConcreteRunHyp {n p R : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
     (c : Calib) {Ω' : Type*} [MeasurableSpace Ω'] (P : Measure Ω')
-    (U : Ω' → Fin R → ℕ → ℝ) (hK : KernelInvHyp D ss c.1) where
+    (U : Ω' → Fin R → ℕ → ℝ) (hK : KernelStepHyp D ss c.1) where
   run : Fin R → (concreteDynamics D hD ss c.1 hK).flow.Run (calN c) (calT c) Ω' P
   evidence : ∀ r ω, StreamInUnit (U ω) → (concreteDynamics D hD ss c.1 hK).W ((run r).particles ω) = Wr D ss c (U ω) r
   inclusion : ∀ r j ω, StreamInUnit (U ω) → (concreteDynamics D hD ss c.1 hK).estimate (run r)
@@ -126,14 +26,14 @@ structure ConcreteRunHyp {n p R : ℕ} (D : Data n p) (hD : ValidData D) (ss : S
 
 theorem pooled_evidence {n p R : ℕ} {D : Data n p} {hD : ValidData D} {ss : SamplerSettings p}
     {c : Calib} {Ω' : Type*} [MeasurableSpace Ω'] {P : Measure Ω'} {U : Ω' → Fin R → ℕ → ℝ}
-    {hK : KernelInvHyp D ss c.1} (H : ConcreteRunHyp D hD ss c P U hK) (ω : Ω') (hu : StreamInUnit (U ω)) :
+    {hK : KernelStepHyp D ss c.1} (H : ConcreteRunHyp D hD ss c P U hK) (ω : Ω') (hu : StreamInUnit (U ω)) :
     (concreteDynamics D hD ss c.1 hK).pooledW H.run ω = Wpool D ss c (U ω) := by
   simp only [Dynamics.pooledW, pooled, fun r => H.evidence r ω hu, Wr, Wpool, ZhatPool, ← Finset.sum_div]
   ring
 
 theorem stream_bounds {n p R : ℕ} {D : Data n p} {hD : ValidData D} {ss : SamplerSettings p}
     {c : Calib} {Ω' : Type*} [MeasurableSpace Ω'] {P : Measure Ω'} {U : Ω' → Fin R → ℕ → ℝ}
-    {hK : KernelInvHyp D ss c.1} (H : ConcreteRunHyp D hD ss c P U hK) (hR : 0 < R)
+    {hK : KernelStepHyp D ss c.1} (H : ConcreteRunHyp D hD ss c P U hK) (hR : 0 < R)
     (ω : Ω') (hu : StreamInUnit (U ω)) :
     (∀ r, 0 < Wr D ss c (U ω) r ∧ Wr D ss c (U ω) r ≤ Mn D ss) ∧
       0 < Wpool D ss c (U ω) ∧ Wpool D ss c (U ω) ≤ Mn D ss := by
@@ -157,7 +57,7 @@ private theorem stream_unit_ae {R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {P 
 
 private theorem pooled_inclusion {n p R : ℕ} {D : Data n p} {hD : ValidData D} {ss : SamplerSettings p}
     {c : Calib} {Ω' : Type*} [MeasurableSpace Ω'] {P : Measure Ω'} {U : Ω' → Fin R → ℕ → ℝ}
-    {hK : KernelInvHyp D ss c.1} (H : ConcreteRunHyp D hD ss c P U hK) (j : Fin p)
+    {hK : KernelStepHyp D ss c.1} (H : ConcreteRunHyp D hD ss c P U hK) (j : Fin p)
     (ω : Ω') (hu : StreamInUnit (U ω)) :
     pooled (fun r => (concreteDynamics D hD ss c.1 hK).estimate (H.run r)
       (hRec D ss (calL c) j)) ω = pipHatPool D ss c (U ω) j := by
@@ -172,7 +72,7 @@ private theorem measure_bound {Ω' : Type*} [MeasurableSpace Ω'] {P : Measure �
 theorem part1_of_fk_run {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p) (c : Calib)
     {R : ℕ} (hR : 1 ≤ R) {Ω' : Type*} [MeasurableSpace Ω'] (P : Measure Ω') (hP : IsProbabilityMeasure P)
     (U : Ω' → Fin R → ℕ → ℝ) (hU : ∀ r, IsIIDUniformStream P fun ω => U ω r)
-    {hK : KernelInvHyp D ss c.1} (H : ConcreteRunHyp D hD ss c P U hK) :
+    {hK : KernelStepHyp D ss c.1} (H : ConcreteRunHyp D hD ss c P U hK) :
     (∀ r, Integrable (fun ω => Wr D ss c (U ω) r) P ∧ ∫ ω, Wr D ss c (U ω) r ∂P = 1) ∧
     (Integrable (fun ω => Wpool D ss c (U ω)) P ∧ ∫ ω, Wpool D ss c (U ω) ∂P = 1) ∧
     (∀ r j, Integrable (fun ω => Wr D ss c (U ω) r * pipHatR D ss c (U ω) r j) P ∧
@@ -253,7 +153,7 @@ theorem part2_of_fk_run {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Samp
     {R : ℕ} (hR : 1 ≤ R) {Ω' : Type*} [MeasurableSpace Ω'] (P : Measure Ω') (hP : IsProbabilityMeasure P)
     (U : Ω' → Fin R → ℕ → ℝ)
     (hU : ∀ r, IsIIDUniformStream P fun ω => U ω r)
-    {hK : KernelInvHyp D ss c.1} (H : ConcreteRunHyp D hD ss c P U hK) :
+    {hK : KernelStepHyp D ss c.1} (H : ConcreteRunHyp D hD ss c P U hK) :
     Vbound (Mn D ss) (calN c) (calT c) ≤ (Mn D ss - 1) * min 1 ((calT c : ℝ) / calN c) ∧
     (∀ r, evariance (fun ω => Wr D ss c (U ω) r) P ≤ ENNReal.ofReal (Vbound (Mn D ss) (calN c) (calT c))) ∧
     evariance (fun ω => Wpool D ss c (U ω)) P ≤ ENNReal.ofReal (Vbound (Mn D ss) (calN c) (calT c)) ∧
@@ -344,14 +244,14 @@ private abbrev test {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (g : Gri
     State D ⊕ Record ss g → ℝ := terminalTest (hRec D ss (glL g) j)
 
 private theorem test_mem {n p : ℕ} {D : Data n p} {ss : SamplerSettings p} {g : GridL}
-    (hK : KernelInvHyp D ss g) (j : Fin p) (x) : test D ss g j x ∈ Set.Icc 0 1 := by
+    (hK : KernelStepHyp D ss g) (j : Fin p) (x) : test D ss g j x ∈ Set.Icc 0 1 := by
   cases x with
   | inl => exact ⟨le_rfl, zero_le_one⟩
   | inr b => exact hK.recording_bounds j b
 
 private theorem good_errors {n p R : ℕ} {D : Data n p} {hD : ValidData D} {ss : SamplerSettings p}
     {c : Calib} {Ω' : Type*} [MeasurableSpace Ω'] {P : Measure Ω'} {U : Ω' → Fin R → ℕ → ℝ}
-    {hK : KernelInvHyp D ss c.1} (H : ConcreteRunHyp D hD ss c P U hK) (hR : 0 < R)
+    {hK : KernelStepHyp D ss c.1} (H : ConcreteRunHyp D hD ss c P U hK) (hR : 0 < R)
     {s : ℝ} {ω : Ω'} (hu : StreamInUnit (U ω)) (hgood : ω ∉ ⋃ i,
       (concreteDynamics D hD ss c.1 hK).failure H.run (test D ss c.1) i s) :
     AllErrLE D ss c (U ω) s := by
@@ -416,7 +316,7 @@ theorem part3_of_fk_run {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Samp
     {R : ℕ} (hR : 1 ≤ R) {Ω' : Type*} [MeasurableSpace Ω'] (P : Measure Ω') (hP : IsProbabilityMeasure P)
     (U : Ω' → Fin R → ℕ → ℝ)
     (hU : ∀ r, IsIIDUniformStream P fun ω => U ω r)
-    {hK : KernelInvHyp D ss c.1} (H : ConcreteRunHyp D hD ss c P U hK)
+    {hK : KernelStepHyp D ss c.1} (H : ConcreteRunHyp D hD ss c P U hK)
     (α : ℝ) (hα0 : 0 < α) (hα1 : α < 1) :
     P {ω | ¬ AllErrLE D ss c (U ω) (epsStar (Mn D ss) (calT c) (calN c) (ellA R p α))} ≤ ENNReal.ofReal α ∧
     (∀ ω, AllErrLE D ss c (U ω) (epsStar (Mn D ss) (calT c) (calN c) (ellA R p α)) →
@@ -504,7 +404,7 @@ theorem part3_of_fk_run {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Samp
 theorem part5a_rates_of_fk_run {n p : ℕ} (D : Data n p) (hD : ValidData D)
     (ss : SamplerSettings p) (g : GridL) {R : ℕ} (hR : 1 ≤ R) {Ω' : Type*} [MeasurableSpace Ω']
     (P : Measure Ω') (hP : IsProbabilityMeasure P) (U : ℕ → Ω' → Fin R → ℕ → ℝ)
-    (hU : ∀ k r, IsIIDUniformStream P fun ω => U k ω r) {hK : KernelInvHyp D ss g}
+    (hU : ∀ k r, IsIIDUniformStream P fun ω => U k ω r) {hK : KernelStepHyp D ss g}
     (H : ∀ k, ConcreteRunHyp D hD ss (calOf g k) P (U k) hK) :
     ∀ x : ℝ, 0 < x → ∀ k : ℕ,
       P {ω | AnyErrGt D ss (calOf g k) (U k ω) (x / Real.sqrt (k + 1))}

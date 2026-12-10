@@ -44,7 +44,7 @@ theorem canonical_rates {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Samp
   have hUc : ∀ r : Fin R, IsIIDUniformStream (P.map (U k)) fun u : Fin R → ℕ → ℝ => u r :=
     fun r => isIIDUniformStream_map_coord hP (hU k) r
   exact Part123Bridge.part5a_rates_of_fk_run D hD ss g hR (P.map (U k)) hPm
-    (fun (_ : ℕ) (u : Fin R → ℕ → ℝ) => u) (fun _ r => hUc r) (hK := kernelInv123 D hD ss g)
+    (fun (_ : ℕ) (u : Fin R → ℕ → ℝ) => u) (fun _ r => hUc r) (hK := kernelStepHyp D hD ss g)
     (fun k' => concreteRunHyp D hD ss (calOf g k') (P.map (U k)) hPm
       (fun u : Fin R → ℕ → ℝ => u) hUc) x hx k
 
@@ -231,7 +231,7 @@ theorem random_asymp_main {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sa
       Measurable fun u : Fin R → ℕ → ℝ => VtilPool D ss (calOf g k) u :=
     fun g k => measurable_VtilPool_fixed D ss g k
   have hclt := Part5Bridge.random_calib_part5d_clt D hD ss hR P hP U hU
-    (fun g => kernelInv5 D hD ss g) (fun g => runs5 D hD ss g P hP U hU)
+    (fun g => kernelStepHyp D hD ss g) (fun g => runs5 D hD ss g P hP U hU)
     (fun g => runs5_W D hD ss g P hP U hU) (fun g => runs5_E D hD ss g P hP U hU)
     (fun g k r => StreamMachine.measurable_Vtil_section D ss (calOf g k) r) hmVu hmP
   exact RandomGuardBridge.random_calib_asymp_of_fixed D hD ss hR P hP G hG U hU hGU Sc HPMhat hS5
