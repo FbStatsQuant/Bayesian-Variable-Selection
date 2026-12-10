@@ -57,4 +57,5 @@ import SmcBvs.Cor3.PostCond
 import SmcBvs.Cor3.PartIa
 import SmcBvs.Cor3.PartIb
 import SmcBvs.Cor3.PartIIa
+import SmcBvs.Cor3.PartIIb
 import SmcBvs.Cor3.Proof

@@ -1113,7 +1113,8 @@ theorem iib_pr_le (tr : TruthSeq) (n : ℕ) (D : Data n (tr.p n)) (hD : ¬ Excep
         / ((c * tr.σ n / Real.sqrt (n : ℝ)) ^ 2 / ((tr.S0 n).card : ℝ))
       = ((tr.S0 n).card : ℝ) * RnCoef tr n D / c ^ 2 := by
     unfold RnCoef
-    rw [if_pos (And.intro hD hσ), div_pow, mul_pow, Real.sq_sqrt hnpos.le]
+    rw [if_pos (And.intro hD hσ), div_pow, mul_pow, Real.sq_sqrt hnpos.le, div_div_eq_mul_div,
+      div_div_eq_mul_div]
     ring
   rw [hval] at h
   exact h

@@ -2,6 +2,7 @@ import SmcBvs.Cor3.Statement
 import SmcBvs.Cor3.PartIa
 import SmcBvs.Cor3.PartIb
 import SmcBvs.Cor3.PartIIa
+import SmcBvs.Cor3.PartIIb
 
 /-!
 # Corollary 3 (`cor:coef`): the main theorems
@@ -232,7 +233,7 @@ theorem cor_coef_IIb (sC : ℕ) (A L cψ κbar φ Cβ : ℝ) (hA : 1 ≤ A) (hL 
             Pstar n {ω | Exceptional (DnC n ω) ∨
                 η < postProb (DnC n ω) (fun S θ _ => a n * tr.σ n / Real.sqrt (n : ℝ) <
                   predNorm tr n (fun j => betaOrig (DnC n ω) S θ j - tr.β n j))}
-              ≤ ENNReal.ofReal ε) := by
-  sorry
+              ≤ ENNReal.ofReal ε) :=
+  Cor3.coef_IIb sC A L cψ κbar φ Cβ hA hL hcψ hκ hφ0 hφ1 hCβ
 
 end SmcBvs
