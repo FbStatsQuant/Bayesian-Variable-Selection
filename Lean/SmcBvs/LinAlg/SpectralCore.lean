@@ -278,13 +278,6 @@ lemma dot_McSmooth_le (hn : 1 ≤ n) (hc : 0 < c) (A : Matrix ι κ ℝ) (Y : ι
   rw [e]
   nlinarith [h, hs]
 
-/-- **[P1] `lem:spec`(b), c-version (X.md §1)**: `0 ⪯ M^{(c)}`. -/
-lemma McSmooth_posSemidef (hn : 1 ≤ n) (hc : 0 < c) (A : Matrix ι κ ℝ) :
-    (McSmooth n c A).PosSemidef := by
-  refine Matrix.PosSemidef.of_dotProduct_mulVec_nonneg
-    (Matrix.isHermitian_iff_isSymm.mpr (McSmooth_symm hn hc A)) fun y => ?_
-  simpa using dot_McSmooth_nonneg hn hc A y
-
 /-- **X.md §1**: `M^{(c)} ⪯ (n/(n+c)) P_A` (so `M^{(c)} ⪯ P_A`; `c = 1` is `lem:spec`(b)). -/
 lemma McSmooth_le_scaled_proj (hn : 1 ≤ n) (hc : 0 < c) (A : Matrix ι κ ℝ) :
     (((n : ℝ) / (n + c)) • colProj A - McSmooth n c A).PosSemidef := by
@@ -292,20 +285,14 @@ lemma McSmooth_le_scaled_proj (hn : 1 ≤ n) (hc : 0 < c) (A : Matrix ι κ ℝ)
   · rw [Matrix.transpose_smul, colProj_symm]
   · rw [smul_mulVec, dotProduct_smul, smul_eq_mul]; exact dot_McSmooth_le hn hc A y
 
-lemma McSmooth_le_proj (hn : 1 ≤ n) (hc : 0 < c) (A : Matrix ι κ ℝ) :
-    (colProj A - McSmooth n c A).PosSemidef := by
-  refine loewner_of_forms (colProj_symm A) (McSmooth_symm hn hc A) fun y => ?_
-  have h := dot_McSmooth_le hn hc A y
-  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
-  have hP : 0 ≤ y ⬝ᵥ colProj A *ᵥ y := by rw [dot_colProj]; exact dot_self_nonneg'' _
-  have : (n : ℝ) / (n + c) ≤ 1 := by rw [div_le_one (by linarith)]; linarith
-  nlinarith
-
 /-! ### `lem:spec`(b) for `M = M^{(1)}` -/
 
 /-- **[P1] `lem:spec`(b)**: `0 ⪯ M`. -/
 lemma Msmooth_posSemidef (hn : 1 ≤ n) (A : Matrix ι κ ℝ) : (Msmooth n A).PosSemidef := by
-  rw [← McSmooth_one hn]; exact McSmooth_posSemidef hn one_pos A
+  rw [← McSmooth_one hn]
+  refine Matrix.PosSemidef.of_dotProduct_mulVec_nonneg
+    (Matrix.isHermitian_iff_isSymm.mpr (McSmooth_symm hn one_pos A)) fun y => ?_
+  simpa using dot_McSmooth_nonneg hn one_pos A y
 
 /-- **[P1] `lem:spec`(b)**: `M ⪯ (n/(n+1)) P_A`. -/
 lemma Msmooth_le_scaled_proj (hn : 1 ≤ n) (A : Matrix ι κ ℝ) :
@@ -315,7 +302,13 @@ lemma Msmooth_le_scaled_proj (hn : 1 ≤ n) (A : Matrix ι κ ℝ) :
 /-- `M ⪯ P_A`. -/
 lemma Msmooth_le_proj (hn : 1 ≤ n) (A : Matrix ι κ ℝ) :
     (colProj A - Msmooth n A).PosSemidef := by
-  rw [← McSmooth_one hn]; exact McSmooth_le_proj hn one_pos A
+  refine loewner_of_forms (colProj_symm A) (Msmooth_symm hn A) fun y => ?_
+  have h := forms_of_loewner (Msmooth_le_scaled_proj hn A) y
+  rw [smul_mulVec, dotProduct_smul, smul_eq_mul] at h
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  have hP : 0 ≤ y ⬝ᵥ colProj A *ᵥ y := by rw [dot_colProj]; exact dot_self_nonneg'' _
+  have : (n : ℝ) / (n + 1) ≤ 1 := by rw [div_le_one (by linarith)]; linarith
+  nlinarith
 
 /-- **[P1] `lem:spec`(b)**: `Q(Y) ≥ ‖(I-P_A)Y‖²`. -/
 lemma Qscore_ge_proj (hn : 1 ≤ n) (A : Matrix ι κ ℝ) (Y : ι → ℝ) :
@@ -344,19 +337,6 @@ lemma QcScore_le_submatrix (hn : 1 ≤ n) (hc : 0 < c) (e : κ₁ → κ₂) (he
     QcScore n c A₂ Y ≤ QcScore n c (A₂.submatrix id e) Y := by
   rw [QcScore_eq_Jc_min hn hc (A₂.submatrix id e), ← Jc_pad e he]
   exact QcScore_le_Jc hn hc A₂ Y _
-
-/-- **X.md §1(ii)**: `Q^{(c)}` is nondecreasing in `c`. -/
-lemma QcScore_mono_c (hn : 1 ≤ n) {c₁ c₂ : ℝ} (h₁ : 0 < c₁) (h : c₁ ≤ c₂)
-    (A : Matrix ι κ₁ ℝ) (Y : ι → ℝ) : QcScore n c₁ A Y ≤ QcScore n c₂ A Y := by
-  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
-  have h₂ : 0 < c₂ := lt_of_lt_of_le h₁ h
-  rw [QcScore_eq_Jc_min hn h₂ A Y]
-  refine (QcScore_le_Jc hn h₁ A Y (McMin n c₂ A Y)).trans ?_
-  rw [Jc_eq, Jc_eq]
-  have h2 := dot_self_nonneg'' (A *ᵥ McMin n c₂ A Y)
-  have h3 := dot_self_nonneg'' (McMin n c₂ A Y)
-  have hcn : c₁ / n ≤ c₂ / n := div_le_div_of_nonneg_right h hn'.le
-  nlinarith [mul_le_mul_of_nonneg_right hcn (add_nonneg h2 h3)]
 
 end Mono
 

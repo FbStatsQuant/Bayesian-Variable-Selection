@@ -1,14 +1,23 @@
-import SmcBvs.ThmS.FD.GoodDefs
+import SmcBvs.ThmS.FD.Good
+import SmcBvs.ThmS.FD.Threshold
+import SmcBvs.Frame.Comp
 
 /-!
-# Theorem FD: Lemma C.4 (deterministic consequences of `𝒢_n`) (W1, skeleton)
+# Theorem FD: Lemma `A2:ongood` (deterministic consequences of the good event `H`)
 
-`THM2.md` §4 Part C, Lemma C.4 (a)–(d), in the frame (`y_c = μ + e_c`, `Q^c_S = Qscore n X_S y_c`, `b = b₀ s_y²`).
-All hypotheses at `n` are bundled in `FDHyp` (class, `n₀` conditions `NCond`, `2 ≤ p ≤ n^A`).
-`δ_n` is the `p`-free `deltaN` (Frame docstring); (b) uses `msharp_add_le` to pass from `C_A(m♯+s₀) log n` to it.
-Ingredients: `Qscore_ge_proj`, `Msmooth_ge_proj_of_lambdaMin`, `colProj_*`, `LX.muVec_mem` (`μ ∈ col X_S` for `S ⊇ S₀`),
-`LX.sy_sq_eq` (`(n−1)s_y² = ‖y_c‖²`); `λ_min` of a principal submatrix via `gapSupp_of_lambdaMin`/`padVec`
-(no interlacing, route R3).
+`A2_thm2.tex` Part C, Lemma `A2:ongood`, on `H = ℋ_{log n}(q)` (`Good`, `Good.lean`) and under all hypotheses of
+Part C at `n` (`FDHyp`, `Frame.lean`; the `n₀` conditions are `NCond`):
+
+* (a) `onGood_a`: `‖e_c‖² ≤ (3/2)N`, and `‖(I − P_D)e_c‖² ≥ N(1 − δ_n)` for `D ⊇ S₀`, `|D| ≤ q`
+  (`δ_n ≤ ½` is `NCond.delta`).
+* (b) `onGood_b`: the scale part of `A0r:noise` at `x = log n`, `d̄ = q`, `𝖡 = M` (`Frame.noiseEvent_scale`):
+  `y_c ≠ 0` (`yʳ` non-constant), `b₋ ≤ b ≤ b₊` (`LX.Bev _ (3M/2)`), `𝗁 ≤ h̄`; and `N/2 ≤ a_D ≤ 2n` for
+  `a_D = 2b + ‖(I − P_D)e_c‖²` (`aD`).
+* (c) `onGood_c1J` (`‖P_{S₀∪J} e_c‖² ≤ τ_{|J|}`, `|J| ≥ 1`),
+  `chiJ_le_tauJ` (`χ²_J ≤ ‖P_{S₀∪J}e_c‖² ≤ τ_{|J|}`), and `onGood_c2` (`‖P_D e_c‖² ≤ 4C_* log n` for
+  `|D| ≤ min{q, s₀ + j₀}`).
+
+Shared helpers `fd_*` (used by `Super`, `SuperExp`, `Under`, `UnderMass`, `Assembly`) are collected at the top.
 -/
 
 noncomputable section
@@ -19,43 +28,12 @@ open SmcBvs.LX (eC Qc)
 namespace SmcBvs
 namespace TS
 
-variable {n p : ℕ} {s0 : ℕ} {A M φ0 g0 c : ℝ} {X : Fin n → Fin p → ℝ} {β : Fin p → ℝ}
+variable {n p : ℕ}
 
-/-! ## Helpers (W8) -/
+/-! ## Shared helpers -/
 
 lemma fd_sq_nonneg (v : Fin n → ℝ) : 0 ≤ sq v := by
   unfold sq; exact dot_self_nonneg' v
-
-private lemma mul_div_self' {N K : ℝ} (hN : N ≠ 0) : N * (K / N) = K := by
-  field_simp
-
-/-- `3√(N L) = N · 3√(L/N)` for `N > 0`. -/
-private lemma three_sqrt_eq {N L : ℝ} (hN : 0 < N) :
-    3 * Real.sqrt (N * L) = N * (3 * Real.sqrt (L / N)) := by
-  have h : N * L = N ^ 2 * (L / N) := by
-    rw [mul_div_assoc', eq_div_iff hN.ne']; ring
-  rw [h, Real.sqrt_mul (sq_nonneg N), Real.sqrt_sq hN.le]; ring
-
-private lemma n_ge (h : FDHyp s0 A M φ0 g0 c n p X β) : (16 : ℝ) ≤ n := by
-  exact_mod_cast h.nc.n16
-
-/-- (G1) in the form `N − N s ≤ ‖e_c‖² ≤ N + N s`, `s = 3√(log n/N)`. -/
-private lemma g1_bounds (h : FDHyp s0 A M φ0 g0 c n p X β) {ε : Fin n → ℝ} (hG1 : G1 n ε) :
-    ((n : ℝ) - 1) - ((n : ℝ) - 1) * (3 * Real.sqrt (Real.log n / ((n : ℝ) - 1))) ≤ sq (eC ε) ∧
-      sq (eC ε) ≤ ((n : ℝ) - 1) + ((n : ℝ) - 1) * (3 * Real.sqrt (Real.log n / ((n : ℝ) - 1))) := by
-  have hN : (0 : ℝ) < (n : ℝ) - 1 := by linarith [n_ge h]
-  unfold G1 at hG1
-  rw [three_sqrt_eq hN] at hG1
-  have h1 := (abs_le.mp hG1).1
-  have h2 := (abs_le.mp hG1).2
-  constructor <;> linarith
-
-private lemma sq_add_le (u v : Fin n → ℝ) : sq (u + v) ≤ 2 * sq u + 2 * sq v := by
-  have h0 := dot_self_nonneg' (u - v)
-  unfold sq
-  simp only [add_dotProduct, dotProduct_add, sub_dotProduct, dotProduct_sub] at h0 ⊢
-  rw [dotProduct_comm v u] at h0 ⊢
-  linarith
 
 lemma fd_yc_add (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ) (ε : Fin n → ℝ) :
     yc X β ε = muVec (DX X) β + eC ε := by
@@ -66,283 +44,293 @@ lemma fd_Qc_eq (h1 : 1 ≤ n) (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ)
   unfold yc
   rw [LX.Qc_eq_Qscore h1, Aof_noiseData]
 
+theorem fd_wP_nonneg (p k : ℕ) : 0 ≤ wPrior p k := by unfold wPrior; positivity
+
+theorem fd_Qc_nonneg (hn : 1 ≤ n) (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ) (ε : Fin n → ℝ)
+    (S : Finset (Fin p)) : 0 ≤ Qc (noiseData X β ε) S := by
+  rw [fd_Qc_eq hn]; exact Qscore_nonneg hn _ _
+
+theorem fd_bsc_nonneg (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ) (ε : Fin n → ℝ) : 0 ≤ bsc X β ε := by
+  unfold bsc; exact mul_nonneg b0_pos.le (sq_nonneg _)
+
+theorem fd_bsc_pos (hn : 2 ≤ n) {X : Fin n → Fin p → ℝ} {β : Fin p → ℝ} {ε : Fin n → ℝ}
+    (hy : ¬ IsConstVec (yraw (noiseData X β ε))) : 0 < bsc X β ε := by
+  have := LX.ssd_pos_of_nonconst hn hy
+  unfold bsc sy
+  exact mul_pos b0_pos (pow_pos this 2)
+
+/-- `0 ≤ yᵀP_Ty ≤ ‖y‖²`. -/
+theorem fd_quad_le (X : Fin n → Fin p → ℝ) (T : Finset (Fin p)) (y : Fin n → ℝ) :
+    0 ≤ y ⬝ᵥ PT X T *ᵥ y ∧ y ⬝ᵥ PT X T *ᵥ y ≤ sq y := by
+  have h1 := dot_colProj (XT X T) y
+  have h2 := dot_self_split (XT X T) y
+  have h3 := dot_self_nonneg' (colProj (XT X T) *ᵥ y)
+  have h4 := dot_self_nonneg' (y - colProj (XT X T) *ᵥ y)
+  unfold PT sq
+  constructor <;> linarith
+
+/-- Pythagoras: `‖(I − P_T)v‖² = ‖v‖² − ‖P_T v‖²`. -/
+theorem fd_resid_sq (X : Fin n → Fin p → ℝ) (T : Finset (Fin p)) (v : Fin n → ℝ) :
+    sq ((1 - PT X T) *ᵥ v) = sq v - sq (PT X T *ᵥ v) := by
+  have hs := dot_self_split (XT X T) v
+  rw [Matrix.sub_mulVec, Matrix.one_mulVec]
+  unfold sq PT
+  linarith
+
+/-- `‖P_T v‖² ≤ ‖v‖²`. -/
+theorem fd_proj_sq_le (X : Fin n → Fin p → ℝ) (T : Finset (Fin p)) (v : Fin n → ℝ) :
+    sq (PT X T *ᵥ v) ≤ sq v := by
+  have h1 := fd_resid_sq X T v
+  have h2 := fd_sq_nonneg ((1 - PT X T) *ᵥ v)
+  linarith
+
 /-- `P_T μ = μ` for `T ⊇ S₀` (`μ ∈ col X_T`). -/
-lemma fd_proj_mu (h2 : 2 ≤ n) (hnc : ∀ j, ¬ IsConstVec (xcol (DX X) j)) {T : Finset (Fin p)}
-    (hT : suppF β ⊆ T) : PT X T *ᵥ muVec (DX X) β = muVec (DX X) β := by
+lemma fd_proj_mu (h2 : 2 ≤ n) {X : Fin n → Fin p → ℝ} (hnc : ∀ j, ¬ IsConstVec (xcol (DX X) j))
+    {β : Fin p → ℝ} {T : Finset (Fin p)} (hT : suppF β ⊆ T) :
+    PT X T *ᵥ muVec (DX X) β = muVec (DX X) β := by
   obtain ⟨θ, hθ⟩ := LX.muVec_mem h2 hnc hT
   rw [hθ]
   exact colProj_mulVec_col (XT X T) θ
 
-/-- `(I − P_T) y_c = (I − P_T) e_c` for `T ⊇ S₀`. -/
-private lemma resid_eq (h2 : 2 ≤ n) (hnc : ∀ j, ¬ IsConstVec (xcol (DX X) j)) {T : Finset (Fin p)}
-    (hT : suppF β ⊆ T) (ε : Fin n → ℝ) :
-    yc X β ε - PT X T *ᵥ yc X β ε = eC ε - PT X T *ᵥ eC ε := by
-  rw [fd_yc_add, mulVec_add, fd_proj_mu h2 hnc hT]; abel
+/-- `√(N L) = N √(L/N)` for `N > 0`. -/
+theorem fd_sqrt_mul_eq {N L : ℝ} (hN : 0 < N) : Real.sqrt (N * L) = N * Real.sqrt (L / N) := by
+  have h : N * L = N ^ 2 * (L / N) := by
+    rw [pow_two, mul_assoc, mul_comm N (L / N), div_mul_cancel₀ L hN.ne']
+  rw [h, Real.sqrt_mul (sq_nonneg N), Real.sqrt_sq hN.le]
 
-/-- `‖(I − P_T) e_c‖² ≤ ‖e_c‖²`. -/
-private lemma resid_le (X : Fin n → Fin p → ℝ) (T : Finset (Fin p)) (e : Fin n → ℝ) :
-    sq (e - PT X T *ᵥ e) ≤ sq e := by
-  have hs := dot_self_split (XT X T) e
-  have h0 := dot_self_nonneg' (colProj (XT X T) *ᵥ e)
-  unfold sq PT; linarith
-
-/-- `P_∅ = 0`. -/
-private lemma PT_empty_mulVec (X : Fin n → Fin p → ℝ) (y : Fin n → ℝ) : PT X ∅ *ᵥ y = 0 := by
-  obtain ⟨θ, hθ⟩ := colProj_mulVec_mem (XT X ∅) y
-  have : θ = 0 := funext fun x => absurd x.2 (Finset.notMem_empty _)
-  unfold PT; rw [hθ, this, mulVec_zero]
-
-/-- `λ_min` of a principal submatrix (no interlacing: `gapSupp_of_lambdaMin` and padding). -/
-private lemma lambdaMin_sub {S T : Finset (Fin p)} (hST : S ⊆ T) (hS : S.Nonempty) {g : ℝ}
-    (hg : g ≤ lambdaMin (gramT X T)) : g ≤ lambdaMin (gramT X S) := by
-  unfold gramT at hg ⊢
-  have hgap := gapSupp_of_lambdaMin (Xmat (DX X)) (hS.mono hST) hg
-  have : Nonempty S := hS.to_subtype
-  refine (le_lambdaMin_iff (isHermitian_gram _) g).mpr fun w => ?_
-  have hsupp : ∀ j, j ∉ T → padVec (Subtype.val : S → Fin p) w j = 0 := by
-    intro j hj
-    refine padVec_apply_of_notMem w ?_
-    rintro ⟨i, rfl⟩
-    exact hj (hST i.2)
-  have h := hgap _ hsupp
-  rw [pad_dot (Subtype.val_injective (p := (· ∈ S))),
-    pad_mulVec (Subtype.val_injective (p := (· ∈ S)))] at h
-  rw [quad_G]
-  exact h
-
-/-- `P_{S'} P_S = P_S` (as operators) for `S ⊆ S'`. -/
-private lemma PT_PT_of_subset {S T : Finset (Fin p)} (hST : S ⊆ T) (z : Fin n → ℝ) :
-    PT X T *ᵥ (PT X S *ᵥ z) = PT X S *ᵥ z := by
-  unfold PT XT
-  rw [Matrix.mulVec_mulVec, colProj_mul_of_subset _ hST]
-
-/-- Pythagoras for `S ⊆ S'`: `‖(I−P_S)y‖² = ‖(I−P_{S'})y‖² + ‖(P_{S'}−P_S)y‖²`. -/
-private lemma pyth_sub {S T : Finset (Fin p)} (hST : S ⊆ T) (y : Fin n → ℝ) :
-    sq (y - PT X S *ᵥ y) = sq (y - PT X T *ᵥ y) + sq ((PT X T - PT X S) *ᵥ y) := by
-  have hpy : (y - PT X T *ᵥ y) ⬝ᵥ (PT X T *ᵥ y - PT X S *ᵥ y) = 0 := by
-    have e1 : PT X T *ᵥ y - PT X S *ᵥ y = PT X T *ᵥ (y - PT X S *ᵥ y) := by
-      rw [mulVec_sub, PT_PT_of_subset hST]
-    obtain ⟨θ', hθ'⟩ := colProj_mulVec_mem (XT X T) (y - PT X S *ᵥ y)
-    rw [e1]
-    unfold PT at hθ' ⊢
-    rw [hθ']
-    exact colProj_orth _ _ _
-  have hsplit : y - PT X S *ᵥ y = (y - PT X T *ᵥ y) + (PT X T *ᵥ y - PT X S *ᵥ y) := by abel
-  rw [sub_mulVec, hsplit]
-  unfold sq
-  rw [add_dotProduct, dotProduct_add, dotProduct_add, hpy,
-    dotProduct_comm (PT X T *ᵥ y - PT X S *ᵥ y) (y - PT X T *ᵥ y), hpy]
-  ring
-
-private lemma CmF_nonneg (hA : 1 ≤ A) : 0 ≤ CmF s0 A := by
-  unfold CmF
-  have h1 : 0 ≤ (s0 : ℝ) * A := mul_nonneg (Nat.cast_nonneg _) (by linarith)
-  have h2 : 0 ≤ ((s0 : ℝ) * A + ((s0 : ℝ) + 2) / 2) / Real.log 2 :=
-    div_nonneg (by positivity) (Real.log_pos one_lt_two).le
-  have h3 : (0 : ℝ) ≤ s0 := Nat.cast_nonneg _
-  linarith
-
-private lemma CAF_pos (hA : 1 ≤ A) : 0 < CAF A := by unfold CAF; linarith
-
-/-- `N(1 − δ_n) = N − N s − C_A C_m (log n)²`. -/
-private lemma N_one_sub_delta (hN : (0 : ℝ) < (n : ℝ) - 1) :
-    ((n : ℝ) - 1) * (1 - deltaN s0 A n) = ((n : ℝ) - 1) -
-      ((n : ℝ) - 1) * (3 * Real.sqrt (Real.log n / ((n : ℝ) - 1))) -
-        CAF A * CmF s0 A * Real.log n ^ 2 := by
+/-- `N δ_n = 2√(N log n) + [(3A + 5)C_w + 5](log n)²`. -/
+theorem fd_N_deltaN (hn : 2 ≤ n) (A Cw : ℝ) :
+    ((n : ℝ) - 1) * deltaN A Cw n =
+      2 * Real.sqrt (((n : ℝ) - 1) * Real.log n) + ((3 * A + 5) * Cw + 5) * Real.log n ^ 2 := by
+  have hn2 : (2 : ℝ) ≤ n := by exact_mod_cast hn
+  have hN : (0 : ℝ) < (n : ℝ) - 1 := by linarith
+  have e : ((3 * A + 5) * Cw + 5) * Real.log n ^ 2 / ((n : ℝ) - 1) * ((n : ℝ) - 1) =
+      ((3 * A + 5) * Cw + 5) * Real.log n ^ 2 := div_mul_cancel₀ _ hN.ne'
   unfold deltaN
-  rw [mul_sub, mul_one, mul_add ((n : ℝ) - 1) (3 * _), mul_div_self' hN.ne']
-  ring
+  rw [fd_sqrt_mul_eq hN]
+  linear_combination e
 
-/-- **Lemma C.4(a)**: on (G1), `‖y_c‖² ≤ 4n(M+1)` and `b ≤ 6b₀(M+1)`. -/
-theorem onGood_a (h : FDHyp s0 A M φ0 g0 c n p X β) {ε : Fin n → ℝ} (hG1 : G1 n ε) :
-    sq (yc X β ε) ≤ 4 * n * (M + 1) ∧ bsc X β ε ≤ 6 * b0 * (M + 1) := by
-  have hn16 := n_ge h
-  have hN : (0 : ℝ) < (n : ℝ) - 1 := by linarith
-  have hs1 : 3 * Real.sqrt (Real.log n / ((n : ℝ) - 1)) ≤ 1 := h.nc.sqrtLog
-  obtain ⟨-, he⟩ := g1_bounds h hG1
-  have hM := h.hM
-  have hmu : sq (muVec (DX X) β) ≤ n * M := by
-    calc sq (muVec (DX X) β) = ∑ i, muVec (DX X) β i ^ 2 := by
-          unfold sq dotProduct; exact Finset.sum_congr rfl fun i _ => by ring
-      _ ≤ n * M := h.cl.energy
-  have hNs : ((n : ℝ) - 1) * (3 * Real.sqrt (Real.log n / ((n : ℝ) - 1))) ≤ (n : ℝ) - 1 :=
-    mul_le_of_le_one_right hN.le hs1
-  have hnM : 0 ≤ (n : ℝ) * M := mul_nonneg (by linarith) hM
-  have hY : sq (yc X β ε) ≤ 4 * n * (M + 1) := by
-    rw [fd_yc_add]
-    have := sq_add_le (muVec (DX X) β) (eC ε)
-    nlinarith
-  refine ⟨hY, ?_⟩
-  have hb : bsc X β ε = b0 * (sq (yc X β ε) / ((n : ℝ) - 1)) := by
-    unfold bsc
-    rw [LX.sy_sq_eq (by have := h.nc.n16; omega) (noiseData X β ε)]
-    rfl
-  rw [hb]
-  have hq : sq (yc X β ε) / ((n : ℝ) - 1) ≤ 6 * (M + 1) := by
-    rw [div_le_iff₀ hN]
-    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ M + 1) (by linarith : (0 : ℝ) ≤ (n : ℝ) - 3)]
-  calc b0 * (sq (yc X β ε) / ((n : ℝ) - 1)) ≤ b0 * (6 * (M + 1)) :=
-        mul_le_mul_of_nonneg_left hq b0_pos.le
-    _ = 6 * b0 * (M + 1) := by ring
+/-! ## Notation of the lemma -/
 
-/-- **Lemma C.4(b)**: on `𝒢_n`, `Q^c_S ≥ N(1 − δ_n)` for every `S ⊇ S₀` with `|S| ≤ m♯ + s₀` (and `δ_n ≤ ½` is
-`NCond.delta`). -/
-theorem onGood_b (h : FDHyp s0 A M φ0 g0 c n p X β) {ε : Fin n → ℝ} (hG : Good s0 A X β ε)
-    {S : Finset (Fin p)} (hS : suppF β ⊆ S) (hcard : S.card ≤ msharp n p s0 + s0) :
-    ((n : ℝ) - 1) * (1 - deltaN s0 A n) ≤ Qc (noiseData X β ε) S := by
-  have hn16 := n_ge h
-  have hN : (0 : ℝ) < (n : ℝ) - 1 := by linarith
-  have h1 : 1 ≤ n := by have := h.nc.n16; omega
-  have h2 : 2 ≤ n := by have := h.nc.n16; omega
-  have h3 : 3 ≤ n := by have := h.nc.n16; omega
-  obtain ⟨he, -⟩ := g1_bounds h hG.g1
-  -- `Q^c_S ≥ ‖(I − P_S) y_c‖² = ‖(I − P_S) e_c‖² = ‖e_c‖² − ‖P_S e_c‖²`
-  have hq := Qscore_ge_proj h1 (XT X S) (yc X β ε)
-  rw [show colProj (XT X S) = PT X S from rfl, resid_eq h2 h.cl.nonconst hS ε] at hq
-  have hs := dot_self_split (XT X S) (eC ε)
-  rw [show colProj (XT X S) = PT X S from rfl] at hs
-  have hQ : sq (eC ε) - sq (PT X S *ᵥ eC ε) ≤ Qc (noiseData X β ε) S := by
-    rw [fd_Qc_eq h1]; unfold sq; linarith
-  have hcardS : 1 ≤ S.card := by
-    have := Finset.card_le_card hS
-    rw [h.cl.card_S0] at this
-    have := h.hs0
-    omega
-  have hG2 := hG.g2 S hcardS hcard
-  have hm := msharp_add_le (s0 := s0) h.hA h3 h.hp h.hpA
-  have hlog : 0 ≤ Real.log n := Real.log_nonneg (by linarith)
-  have hK : CAF A * ((msharp n p s0 : ℝ) + s0) * Real.log n ≤ CAF A * CmF s0 A * Real.log n ^ 2 := by
-    have h4 := mul_le_mul_of_nonneg_left hm (CAF_pos h.hA).le
-    have h5 := mul_le_mul_of_nonneg_right h4 hlog
-    calc CAF A * ((msharp n p s0 : ℝ) + s0) * Real.log n
-        ≤ CAF A * (CmF s0 A * Real.log n) * Real.log n := h5
-      _ = CAF A * CmF s0 A * Real.log n ^ 2 := by ring
-  rw [N_one_sub_delta hN]
+/-- `a_D = 2b + ‖(I − P_D)e_c‖²` (`A2:ongood`(b)). -/
+def aD (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ) (ε : Fin n → ℝ) (D : Finset (Fin p)) : ℝ :=
+  2 * bsc X β ε + sq ((1 - PT X D) *ᵥ eC ε)
+
+variable {s0 : ℕ} {A M g0 c Cw : ℝ} {q : ℕ} {X : Fin n → Fin p → ℝ} {β : Fin p → ℝ}
+  {Jc : Finset (Fin p)}
+
+/-- `n ≥ 5`, `log n ≥ 1`. -/
+private lemma og_n (h : FDHyp s0 A M g0 c Cw n p q X β Jc) :
+    5 ≤ n ∧ (5 : ℝ) ≤ n ∧ 1 ≤ Real.log n := by
+  have h5 := h.nc.n5
+  exact ⟨h5, by exact_mod_cast h5, log_ge_one (by omega)⟩
+
+private lemma og_card_le_p (D : Finset (Fin p)) : D.card ≤ p := by
+  have := D.card_le_univ
+  rwa [Fintype.card_fin] at this
+
+/-- `1 ≤ |D|` for `D ⊇ S₀`. -/
+private lemma og_card_pos (h : FDHyp s0 A M g0 c Cw n p q X β Jc) {D : Finset (Fin p)}
+    (hD : suppF β ⊆ D) : 1 ≤ D.card := by
+  have h1 := Finset.card_le_card hD
+  rw [h.cl.card_S0] at h1
+  have := h.hs0
+  omega
+
+/-- `K = (3A + 5)C_w + 5 ≥ 2`. -/
+private lemma og_K (h : FDHyp s0 A M g0 c Cw n p q X β Jc) : 2 ≤ (3 * A + 5) * Cw + 5 := by
+  have := mul_nonneg (by linarith [h.hA] : (0 : ℝ) ≤ 3 * A + 5) (by linarith [h.hCw] : (0 : ℝ) ≤ Cw)
   linarith
 
-/-- **Lemma C.4(c)**, first part: on `𝒢_n`, for underfitting `S` with `|S| ≤ m♯` and `|J'(S)| ≤ j₀`,
-`2b + Q^c_S ≤ E_n + V_S`. -/
-theorem onGood_c (h : FDHyp s0 A M φ0 g0 c n p X β) {ε : Fin n → ℝ} (hG : Good s0 A X β ε)
-    {S : Finset (Fin p)} (hu : ¬ suppF β ⊆ S) (hcard : S.card ≤ msharp n p s0)
-    (hJ' : (S \ suppF β).card ≤ j0sel A s0) :
-    2 * bsc X β ε + Qc (noiseData X β ε) S ≤ En X β ε + VS X β ε S := by
-  have hn16 := n_ge h
+/-- (N2) of `H` for `D` with `1 ≤ |D| ≤ q`. -/
+private lemma og_N2 {ε : Fin n → ℝ} (hG : Good A n X q ε) {D : Finset (Fin p)} (h1 : 1 ≤ D.card)
+    (hq : D.card ≤ q) :
+    sq (PT X D *ᵥ eC ε) ≤ (3 * A + 5) * (D.card : ℝ) * Real.log n + 3 * Real.log n := by
+  have hG' : Frame.N1 n (Real.log n) ε ∧ Frame.N2 A n X q (Real.log n) ε := hG
+  exact hG'.2 D h1 (le_min hq (og_card_le_p D))
+
+/-- (N1) of `H`. -/
+private lemma og_N1 {ε : Fin n → ℝ} (hG : Good A n X q ε) :
+    |sq (eC ε) - ((n : ℝ) - 1)| ≤ 2 * Real.sqrt (((n : ℝ) - 1) * Real.log n) + 2 * Real.log n := by
+  have hG' : Frame.N1 n (Real.log n) ε ∧ Frame.N2 A n X q (Real.log n) ε := hG
+  exact hG'.1
+
+/-! ## (a) -/
+
+/-- **`A2:ongood`(a)**: on `H`, `‖e_c‖² ≤ (3/2)N`, and `‖(I − P_D)e_c‖² ≥ N(1 − δ_n)` for every `D ⊇ S₀` with
+`|D| ≤ q` (`δ_n ≤ ½` is `h.nc.delta`). -/
+theorem onGood_a (h : FDHyp s0 A M g0 c Cw n p q X β Jc) {ε : Fin n → ℝ} (hG : Good A n X q ε) :
+    sq (eC ε) ≤ 3 / 2 * ((n : ℝ) - 1) ∧
+      ∀ D : Finset (Fin p), suppF β ⊆ D → D.card ≤ q →
+        ((n : ℝ) - 1) * (1 - deltaN A Cw n) ≤ sq ((1 - PT X D) *ᵥ eC ε) := by
+  obtain ⟨h5, h5R, hL1⟩ := og_n h
   have hN : (0 : ℝ) < (n : ℝ) - 1 := by linarith
-  have h1 : 1 ≤ n := by have := h.nc.n16; omega
-  have h2 : 2 ≤ n := by have := h.nc.n16; omega
-  have hY0 := fd_sq_nonneg (yc X β ε)
-  have hc0 : 0 ≤ 2 / ((n : ℝ) + 1) * sq (yc X β ε) := mul_nonneg (by positivity) hY0
-  -- Step 1: `Q^c_S ≤ ‖(I − P_S) y_c‖² + (2/(n+1)) ‖y_c‖²`
-  have hQ : Qc (noiseData X β ε) S ≤
-      sq (yc X β ε - PT X S *ᵥ yc X β ε) + 2 / ((n : ℝ) + 1) * sq (yc X β ε) := by
-    rw [fd_Qc_eq h1]
-    rcases S.eq_empty_or_nonempty with h0 | hne
-    · have hq := Qscore_le_J h1 (XT X S) (yc X β ε) 0
-      simp only [mulVec_zero, sub_zero, zero_dotProduct, zero_div, add_zero] at hq
-      rw [h0] at hq ⊢
-      rw [PT_empty_mulVec, sub_zero]
-      unfold sq at hc0 ⊢
-      linarith
-    · have : Nonempty S := hne.to_subtype
-      have hfl := h.cl.floor_lam (S \ suppF β) Finset.sdiff_disjoint hJ'
-      rw [Finset.union_sdiff_self_eq_union, Finset.union_comm] at hfl
-      have hg1 : 1 ≤ ((n : ℝ) - 1) * φ0 ^ 2 := h.nc.floor1
-      have hl := lambdaMin_sub (X := X) Finset.subset_union_left hne hfl
-      have hpsd := one_sub_Msmooth_le_of_lambdaMin h1 (by linarith : (0 : ℝ) < ((n : ℝ) - 1) * φ0 ^ 2)
-        (XT X S) hl
-      have hv := hpsd.dotProduct_mulVec_nonneg (yc X β ε)
-      simp only [star_trivial, sub_mulVec, add_mulVec, smul_mulVec, one_mulVec, dotProduct_sub,
-        dotProduct_add, dotProduct_smul, smul_eq_mul] at hv
-      rw [Qscore_eq_dot]
-      simp only [sub_mulVec, one_mulVec, dotProduct_sub]
-      have hs := dot_self_split (XT X S) (yc X β ε)
-      have hP := dot_colProj (XT X S) (yc X β ε)
-      have hPP := dot_self_nonneg' (colProj (XT X S) *ᵥ yc X β ε)
-      have hR := dot_self_nonneg' (yc X β ε - colProj (XT X S) *ᵥ yc X β ε)
-      have hinv : 1 / (((n : ℝ) - 1) * φ0 ^ 2) ≤ 1 := (div_le_one (by linarith)).mpr hg1
-      have hcoef : 1 / ((n : ℝ) + 1) * (1 + 1 / (((n : ℝ) - 1) * φ0 ^ 2)) ≤ 2 / ((n : ℝ) + 1) := by
-        rw [one_div_mul_eq_div]
-        exact div_le_div_of_nonneg_right (by linarith) (by positivity)
-      have hP0 : 0 ≤ yc X β ε ⬝ᵥ colProj (XT X S) *ᵥ yc X β ε := by rw [hP]; exact hPP
-      have hP1 : yc X β ε ⬝ᵥ colProj (XT X S) *ᵥ yc X β ε ≤ yc X β ε ⬝ᵥ yc X β ε := by linarith
-      have hm1 := mul_le_mul_of_nonneg_right hcoef hP0
-      have hm2 := mul_le_mul_of_nonneg_left hP1 (by positivity : (0 : ℝ) ≤ 2 / ((n : ℝ) + 1))
-      unfold sq PT
-      linarith
-  -- Step 2: Pythagoras with `S' = S ∪ S₀`, and `(I − P_{S'}) y_c = (I − P_{S'}) e_c`
-  have hSS : S ⊆ S ∪ suppF β := Finset.subset_union_left
-  have hpy : sq (yc X β ε - PT X S *ᵥ yc X β ε) = sq (yc X β ε - PT X (S ∪ suppF β) *ᵥ yc X β ε) +
-      sq ((PT X (S ∪ suppF β) - PT X S) *ᵥ yc X β ε) := pyth_sub hSS (yc X β ε)
-  rw [resid_eq h2 h.cl.nonconst Finset.subset_union_right ε] at hpy
-  have hres := resid_le X (S ∪ suppF β) (eC ε)
-  unfold En VS
+  have hNδ := fd_N_deltaN (by omega : 2 ≤ n) A Cw
+  have hδ : ((n : ℝ) - 1) * deltaN A Cw n ≤ ((n : ℝ) - 1) * (1 / 2) :=
+    mul_le_mul_of_nonneg_left h.nc.delta hN.le
+  obtain ⟨hlo, hhi⟩ := abs_le.mp (og_N1 hG)
+  have hK := og_K h
+  have hL2 : Real.log n ≤ Real.log n ^ 2 := by nlinarith
+  have hKL : 2 * Real.log n ^ 2 ≤ ((3 * A + 5) * Cw + 5) * Real.log n ^ 2 :=
+    mul_le_mul_of_nonneg_right hK (sq_nonneg _)
+  refine ⟨by linarith, fun D hD hDq => ?_⟩
+  have hL0 : 0 ≤ Real.log n := by linarith
+  have hP := og_N2 hG (og_card_pos h hD) hDq
+  have hcardR : (D.card : ℝ) ≤ Cw * Real.log n :=
+    (by exact_mod_cast hDq : (D.card : ℝ) ≤ q).trans h.cl.window_hi.2
+  have h1 : (3 * A + 5) * (D.card : ℝ) * Real.log n ≤ (3 * A + 5) * (Cw * Real.log n) * Real.log n :=
+    mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hcardR (by linarith [h.hA])) hL0
+  have hres := fd_resid_sq X D (eC ε)
+  have e1 : ((n : ℝ) - 1) * (1 - deltaN A Cw n) = ((n : ℝ) - 1) - ((n : ℝ) - 1) * deltaN A Cw n := by ring
+  rw [e1]
   linarith
 
-/-- **Lemma C.4(c)**, second part: on `𝒢_n`, `N(1 − δ_n) ≤ E_n ≤ N(1 + δ''_n)`. -/
-theorem onGood_En (h : FDHyp s0 A M φ0 g0 c n p X β) {ε : Fin n → ℝ} (hG : Good s0 A X β ε) :
-    ((n : ℝ) - 1) * (1 - deltaN s0 A n) ≤ En X β ε ∧ En X β ε ≤ ((n : ℝ) - 1) * (1 + delta2N M n) := by
-  have hn16 := n_ge h
-  have hN : (0 : ℝ) < (n : ℝ) - 1 := by linarith
-  obtain ⟨he_lo, he_up⟩ := g1_bounds h hG.g1
-  obtain ⟨hy, hb⟩ := onGood_a h hG.g1
-  have hy0 := fd_sq_nonneg (yc X β ε)
-  have hb0 : 0 ≤ bsc X β ε := by unfold bsc; exact mul_nonneg b0_pos.le (sq_nonneg _)
-  have hlog : 0 ≤ Real.log n := Real.log_nonneg (by linarith)
-  have hM := h.hM
-  constructor
-  · have hK0 : 0 ≤ CAF A * CmF s0 A * Real.log n ^ 2 :=
-      mul_nonneg (mul_nonneg (CAF_pos h.hA).le (CmF_nonneg h.hA)) (sq_nonneg _)
-    have hc0 : 0 ≤ 2 / ((n : ℝ) + 1) * sq (yc X β ε) := mul_nonneg (by positivity) hy0
-    rw [N_one_sub_delta hN]
-    unfold En
-    linarith
-  · have h2y : 2 / ((n : ℝ) + 1) * sq (yc X β ε) ≤ 8 * (M + 1) := by
-      rw [div_mul_eq_mul_div, div_le_iff₀ (by linarith)]
-      nlinarith
-    unfold En delta2N
-    rw [mul_add ((n : ℝ) - 1) 1, mul_one, mul_add ((n : ℝ) - 1) (3 * _), mul_div_self' hN.ne']
-    linarith
+/-! ## (b) -/
 
-/-- **Lemma C.4(d)**: on `𝒢_n`, if `B ≥ N(1 − δ_n)` then `ν (n/(n+1)) η_n ‖y_c‖² / B ≤ ρ_n`. -/
-theorem onGood_d (h : FDHyp s0 A M φ0 g0 c n p X β) {ε : Fin n → ℝ} (hG : Good s0 A X β ε) {B : ℝ}
-    (hB : ((n : ℝ) - 1) * (1 - deltaN s0 A n) ≤ B) :
-    nuPost n * ((n : ℝ) / ((n : ℝ) + 1)) * (etaN φ0 n * sq (yc X β ε)) / B ≤ rhoN M φ0 n := by
-  have hn16 := n_ge h
+/-- The scale part of `A0r:noise` on `H` (`x = log n`, `d̄ = q`, `𝖡 = M`): its smallness condition follows from
+`δ_n ≤ ½` and `s₀ ≤ q ≤ C_w log n`. -/
+theorem onGood_scale (h : FDHyp s0 A M g0 c Cw n p q X β Jc) {ε : Fin n → ℝ} (hG : Good A n X q ε) :
+    ((n : ℝ) - 1) / 2 ≤ sq (yc X β ε) ∧ sq (yc X β ε) ≤ 3 * (M + 1) * ((n : ℝ) - 1) ∧
+      ¬ IsConstVec (yraw (noiseData X β ε)) ∧ LX.Bev (noiseData X β ε) (3 * M / 2) ∧
+      Frame.hRem g0 n (yc X β ε) ≤ hBar M g0 := by
+  obtain ⟨h5, h5R, hL1⟩ := og_n h
   have hN : (0 : ℝ) < (n : ℝ) - 1 := by linarith
-  obtain ⟨hy, -⟩ := onGood_a h hG.g1
-  have hy0 := fd_sq_nonneg (yc X β ε)
-  have hφ : 0 < φ0 ^ 2 := by have := h.hφ0; positivity
-  have hM := h.hM
-  have hδ : deltaN s0 A n ≤ 1 / 2 := h.nc.delta
-  have hB2 : ((n : ℝ) - 1) / 2 ≤ B := by nlinarith
-  have hB0 : 0 < B := by linarith
-  have ha0 : a0 = 1 / 100 := by unfold a0; norm_num
-  have hν0 : 0 ≤ nuPost n := by unfold nuPost; rw [ha0]; positivity
-  have hνn : nuPost n ≤ n := by unfold nuPost; rw [ha0]; linarith
-  have hn1 : (0 : ℝ) < (n : ℝ) + 1 := by linarith
-  have hNφ : 0 < ((n : ℝ) - 1) * φ0 ^ 2 := mul_pos hN hφ
-  have hφne : φ0 ≠ 0 := h.hφ0.ne'
-  have e1 : nuPost n * ((n : ℝ) / ((n : ℝ) + 1)) * (etaN φ0 n * sq (yc X β ε)) =
-      nuPost n * sq (yc X β ε) * n / (((n : ℝ) + 1) ^ 2 * (((n : ℝ) - 1) * φ0 ^ 2)) := by
-    unfold etaN
-    field_simp
-    try ring
-  rw [e1, div_div, div_le_iff₀ (by positivity)]
-  have e2 : rhoN M φ0 n * (((n : ℝ) + 1) ^ 2 * (((n : ℝ) - 1) * φ0 ^ 2) * B) =
-      8 * (M + 1) * ((n : ℝ) + 1) ^ 2 * B := by
-    unfold rhoN
-    field_simp
-    try ring
-  rw [e2]
-  have hcube : (n : ℝ) ^ 3 ≤ ((n : ℝ) + 1) ^ 2 * ((n : ℝ) - 1) := by nlinarith
-  calc nuPost n * sq (yc X β ε) * n ≤ n * (4 * n * (M + 1)) * n :=
-        mul_le_mul_of_nonneg_right (mul_le_mul hνn hy hy0 (by linarith)) (by linarith)
-    _ = 4 * (M + 1) * (n : ℝ) ^ 3 := by ring
-    _ ≤ 4 * (M + 1) * (((n : ℝ) + 1) ^ 2 * ((n : ℝ) - 1)) :=
-        mul_le_mul_of_nonneg_left hcube (by linarith)
-    _ = 8 * (M + 1) * ((n : ℝ) + 1) ^ 2 * (((n : ℝ) - 1) / 2) := by ring
-    _ ≤ 8 * (M + 1) * ((n : ℝ) + 1) ^ 2 * B :=
-        mul_le_mul_of_nonneg_left hB2 (by positivity)
+  have hL0 : 0 ≤ Real.log n := by linarith
+  have hL2 : Real.log n ≤ Real.log n ^ 2 := by nlinarith
+  have hs0 : (suppF β).card ≤ min q p :=
+    le_min (by rw [h.cl.card_S0]; exact h.cl.window_lo) (og_card_le_p _)
+  have hs0R : ((suppF β).card : ℝ) ≤ Cw * Real.log n := by
+    rw [h.cl.card_S0]; exact (by exact_mod_cast h.cl.window_lo : (s0 : ℝ) ≤ q).trans h.cl.window_hi.2
+  have h1 : (3 * A + 5) * ((suppF β).card : ℝ) * Real.log n ≤
+      (3 * A + 5) * (Cw * Real.log n) * Real.log n :=
+    mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hs0R (by linarith [h.hA])) hL0
+  have hnum : (3 * A + 5) * ((suppF β).card : ℝ) * Real.log n + 5 * Real.log n ≤
+      ((3 * A + 5) * Cw + 5) * Real.log n ^ 2 := by linarith
+  have hdiv := div_le_div_of_nonneg_right hnum hN.le
+  have hδ : deltaN A Cw n ≤ 1 / 2 := h.nc.delta
+  unfold deltaN at hδ
+  have hcond : 2 * Real.sqrt (Real.log n / ((n : ℝ) - 1)) +
+      ((3 * A + 5) * ((suppF β).card : ℝ) * Real.log n + 5 * Real.log n) / ((n : ℝ) - 1) ≤ 1 / 2 := by
+    linarith
+  exact Frame.noiseEvent_scale (by omega) h.hA h.hM h.hg0 hL0 h.cl.nonconst h.cl.energy hs0 hcond hG
+
+/-- **`A2:ongood`(b)**: on `H`, `y_c ≠ 0` (`yʳ` non-constant), `b₋ ≤ b ≤ b₊` (`LX.Bev _ (3M/2)`), `𝗁 ≤ h̄`, and
+`N/2 ≤ a_D ≤ 2n` for every `D ⊇ S₀` with `|D| ≤ q`. -/
+theorem onGood_b (h : FDHyp s0 A M g0 c Cw n p q X β Jc) {ε : Fin n → ℝ} (hG : Good A n X q ε) :
+    ¬ IsConstVec (yraw (noiseData X β ε)) ∧ LX.Bev (noiseData X β ε) (3 * M / 2) ∧
+      Frame.hRem g0 n (yc X β ε) ≤ hBar M g0 ∧
+      ∀ D : Finset (Fin p), suppF β ⊆ D → D.card ≤ q →
+        ((n : ℝ) - 1) / 2 ≤ aD X β ε D ∧ aD X β ε D ≤ 2 * (n : ℝ) := by
+  obtain ⟨h5, h5R, hL1⟩ := og_n h
+  have hN : (0 : ℝ) < (n : ℝ) - 1 := by linarith
+  obtain ⟨-, hhi, hy, hB, hR⟩ := onGood_scale h hG
+  obtain ⟨he, hres⟩ := onGood_a h hG
+  refine ⟨hy, hB, hR, fun D hD hDq => ?_⟩
+  have hb0 := fd_bsc_nonneg X β ε
+  have hδ : deltaN A Cw n ≤ 1 / 2 := h.nc.delta
+  have hlow := hres D hD hDq
+  have hlow' : ((n : ℝ) - 1) * (1 / 2) ≤ ((n : ℝ) - 1) * (1 - deltaN A Cw n) :=
+    mul_le_mul_of_nonneg_left (by linarith) hN.le
+  -- `b = b₀ ‖y_c‖²/N ≤ 3 b₀ (M + 1)`
+  have hsy : sy (noiseData X β ε) ^ 2 ≤ 3 * (M + 1) := by
+    rw [LX.sy_sq_eq (by omega) (noiseData X β ε)]
+    exact (div_le_iff₀ hN).mpr hhi
+  have hb0v : b0 = 1 / 100 := by unfold b0; norm_num
+  have hbup : bsc X β ε ≤ b0 * (3 * (M + 1)) := mul_le_mul_of_nonneg_left hsy b0_pos.le
+  rw [hb0v] at hbup
+  have hnM : M + 1 ≤ (n : ℝ) := h.nc.nM
+  have hPle := fd_proj_sq_le X D (eC ε)
+  have hrs := fd_resid_sq X D (eC ε)
+  have hP0 := fd_sq_nonneg (PT X D *ᵥ eC ε)
+  unfold aD
+  constructor <;> linarith
+
+/-! ## (c) -/
+
+/-- Core of (c), first case: `‖P_D e_c‖² ≤ τ_j` once `|D| ≤ (s₀ + 1) j`, `j ≥ 1`. -/
+private lemma og_c1_core (h : FDHyp s0 A M g0 c Cw n p q X β Jc) {ε : Fin n → ℝ} (hG : Good A n X q ε)
+    {D : Finset (Fin p)} (hD : suppF β ⊆ D) (hDq : D.card ≤ q) {j : ℕ} (hj1 : 1 ≤ j)
+    (hDj : (D.card : ℝ) ≤ ((s0 : ℝ) + 1) * j) :
+    sq (PT X D *ᵥ eC ε) ≤ tauJ s0 A n j := by
+  obtain ⟨h5, h5R, hL1⟩ := og_n h
+  have hL0 : 0 ≤ Real.log n := by linarith
+  have hP := og_N2 hG (og_card_pos h hD) hDq
+  have hjR : (1 : ℝ) ≤ j := by exact_mod_cast hj1
+  have h1 : (3 * A + 5) * (D.card : ℝ) * Real.log n ≤ (3 * A + 5) * (((s0 : ℝ) + 1) * j) * Real.log n :=
+    mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hDj (by linarith [h.hA])) hL0
+  have h2 : 3 * Real.log n ≤ 3 * (j : ℝ) * Real.log n := by
+    have := mul_le_mul_of_nonneg_right hjR hL0
+    linarith
+  unfold tauJ BA
+  linarith
+
+/-- **`A2:ongood`(c)**, first case, `J`-form: on `H`, `‖P_{S₀∪J} e_c‖² ≤ τ_{|J|}` for `J ⊆ [p] \ S₀` with
+`|J| ≥ 1` and `s₀ + |J| ≤ q`. -/
+theorem onGood_c1J (h : FDHyp s0 A M g0 c Cw n p q X β Jc) {ε : Fin n → ℝ} (hG : Good A n X q ε)
+    {J : Finset (Fin p)} (hJ : J ⊆ Finset.univ \ suppF β) (hj1 : 1 ≤ J.card) (hjq : s0 + J.card ≤ q) :
+    sq (PT X (suppF β ∪ J) *ᵥ eC ε) ≤ tauJ s0 A n J.card := by
+  have hdisj : Disjoint J (suppF β) := Finset.disjoint_of_subset_left hJ Finset.sdiff_disjoint
+  have hcard : (suppF β ∪ J).card = s0 + J.card := by
+    rw [Finset.card_union_of_disjoint hdisj.symm, h.cl.card_S0]
+  refine og_c1_core h hG Finset.subset_union_left (by rw [hcard]; exact hjq) hj1 ?_
+  have hcR : ((suppF β ∪ J).card : ℝ) = (s0 : ℝ) + J.card := by exact_mod_cast hcard
+  have hjR : (1 : ℝ) ≤ J.card := by exact_mod_cast hj1
+  have hs : (0 : ℝ) ≤ s0 := Nat.cast_nonneg _
+  have := mul_le_mul_of_nonneg_left hjR hs
+  rw [hcR]
+  nlinarith
+
+/-- `χ²_J ≤ ‖P_{S₀∪J} e_c‖²` (`P_{S₀∪J} − P_{S₀} ⪯ P_{S₀∪J}`). -/
+theorem chiJ_le_sqPT (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ) (ε : Fin n → ℝ) (J : Finset (Fin p)) :
+    chiJ X β ε J ≤ sq (PT X (suppF β ∪ J) *ᵥ eC ε) := by
+  have h1 := chiJ_eq X β ε J
+  have h2 := sqPT_eq X (suppF β ∪ J) ε
+  have h3 := sqPT_eq X (suppF β) ε
+  have h4 := fd_sq_nonneg (PT X (suppF β) *ᵥ eC ε)
+  rw [Matrix.sub_mulVec, dotProduct_sub] at h1
+  linarith
+
+/-- **`A2:ongood`(c)** for the increments: on `H`, `χ²_J ≤ τ_{|J|}` for `J ⊆ [p] \ S₀` with `|J| ≥ 1` and
+`s₀ + |J| ≤ q`. -/
+theorem chiJ_le_tauJ (h : FDHyp s0 A M g0 c Cw n p q X β Jc) {ε : Fin n → ℝ} (hG : Good A n X q ε)
+    {J : Finset (Fin p)} (hJ : J ⊆ Finset.univ \ suppF β) (hj1 : 1 ≤ J.card) (hjq : s0 + J.card ≤ q) :
+    chiJ X β ε J ≤ tauJ s0 A n J.card :=
+  (chiJ_le_sqPT X β ε J).trans (onGood_c1J h hG hJ hj1 hjq)
+
+/-- `(3A + 5)(s₀ + j₀) + 3 ≤ 4C_*` (`5j₀ ≤ 5Aj₀`, `3As₀ ≤ Aj₀` as `j₀ ≥ 3s₀ + 1`). -/
+theorem fd_Cstar_ge (s0 : ℕ) {A : ℝ} (hA : 1 ≤ A) :
+    (3 * A + 5) * ((s0 : ℝ) + (j0sel A s0 : ℝ)) + 3 ≤ 4 * Cstar s0 A := by
+  have hs : (0 : ℝ) ≤ s0 := Nat.cast_nonneg _
+  have hj0 : (2 * A + 1) * (s0 : ℝ) + 1 ≤ (j0sel A s0 : ℝ) := by
+    unfold j0sel
+    push_cast
+    linarith [Nat.le_ceil ((2 * A + 1) * (s0 : ℝ))]
+  have h3 : 3 * (s0 : ℝ) ≤ (2 * A + 1) * (s0 : ℝ) :=
+    mul_le_mul_of_nonneg_right (by linarith) hs
+  have hj0n : (0 : ℝ) ≤ (j0sel A s0 : ℝ) := Nat.cast_nonneg _
+  have hAs : A * (3 * (s0 : ℝ)) ≤ A * (j0sel A s0 : ℝ) :=
+    mul_le_mul_of_nonneg_left (by linarith) (by linarith)
+  have hAj : 1 * (j0sel A s0 : ℝ) ≤ A * (j0sel A s0 : ℝ) := mul_le_mul_of_nonneg_right hA hj0n
+  have hlog : 0 ≤ Real.log ((j0sel A s0 : ℝ) + 1) := Real.log_nonneg (by linarith)
+  unfold Cstar
+  linarith
+
+/-- **`A2:ongood`(c)**, second case: on `H`, `‖P_D e_c‖² ≤ 4C_* log n` for `D ⊇ S₀` with
+`|D| ≤ min{q, s₀ + j₀}`. -/
+theorem onGood_c2 (h : FDHyp s0 A M g0 c Cw n p q X β Jc) {ε : Fin n → ℝ} (hG : Good A n X q ε)
+    {D : Finset (Fin p)} (hD : suppF β ⊆ D) (hDq : D.card ≤ q) (hDj : D.card ≤ s0 + j0sel A s0) :
+    sq (PT X D *ᵥ eC ε) ≤ 4 * Cstar s0 A * Real.log n := by
+  obtain ⟨h5, h5R, hL1⟩ := og_n h
+  have hL0 : 0 ≤ Real.log n := by linarith
+  have hP := og_N2 hG (og_card_pos h hD) hDq
+  have hDjR : (D.card : ℝ) ≤ (s0 : ℝ) + (j0sel A s0 : ℝ) := by exact_mod_cast hDj
+  have h1 : (3 * A + 5) * (D.card : ℝ) * Real.log n ≤
+      (3 * A + 5) * ((s0 : ℝ) + (j0sel A s0 : ℝ)) * Real.log n :=
+    mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hDjR (by linarith [h.hA])) hL0
+  have h2 : ((3 * A + 5) * ((s0 : ℝ) + (j0sel A s0 : ℝ)) + 3) * Real.log n ≤
+      4 * Cstar s0 A * Real.log n :=
+    mul_le_mul_of_nonneg_right (fd_Cstar_ge s0 h.hA) hL0
+  linarith
 
 end TS
 end SmcBvs

@@ -1,6 +1,6 @@
 import SmcBvs.ThmD.Companion
 import SmcBvs.ThmD.Numeric
-import SmcBvs.Dist.Dist1
+import SmcBvs.Dist.Dist1Tests
 import SmcBvs.Design.LDes
 import SmcBvs.Design.BR
 import SmcBvs.Scale.Hellinger
@@ -57,10 +57,13 @@ theorem thm_th_dist_window (s : ℕ) (A cψ κbar : ℝ) (hA : 1 ≤ A) (hcψ : 
             ≤ ENNReal.ofReal ((n : ℝ) ^ (-(cH * M))) := by
   classical
   have hA0 : (0 : ℝ) ≤ A := by linarith
-  have hcD : 0 < cD (cψ / 8) := by unfold cD; positivity
-  obtain ⟨Cs, M0s, hCs, hM0s, n0s, hDist⟩ := dist1_good s (A := A) (M := 2 * κbar)
-    (M' := 16 * κbar / cψ) (cD := cD (cψ / 8)) hA (by positivity) (by positivity) hcD
+  obtain ⟨Cs, M0s, hCs, hM0s, hDist⟩ := dist1_good_tests s (A := A) (M := 2 * κbar)
+    (g0 := cψ / 8) hA (by positivity) (by positivity)
   have hCs0 : 0 < Cs := by linarith
+  let Cw := Cq s A * Cs ^ 2 + 1
+  have hCq := Cq_pos s hA0
+  have hCw : 1 ≤ Cw := by dsimp [Cw]; nlinarith [mul_nonneg hCq.le (sq_nonneg Cs)]
+  obtain ⟨n0s, hn0s_spec⟩ := hDist Cw hCw
   -- the size witness `C₁ = 33 / C⋆²` (THM1.md L-Δ7): chosen before `L`
   refine ⟨33 / Cs ^ 2, by positivity, fun L hL => ?_⟩
   have hL0 : 0 < L := by linarith
@@ -69,20 +72,13 @@ theorem thm_th_dist_window (s : ℕ) (A cψ κbar : ℝ) (hA : 1 ≤ A) (hcψ : 
   obtain ⟨N6, h6⟩ := exists_onset_six hcH0
   obtain ⟨NR, hR⟩ := exists_onset_design (c := cH) (A := A) (L := L) hcH0 hA0 hL0
   choose NM hNM using exists_window_onset
-  obtain ⟨hnB3, -⟩ := nB_spec s hA hL0
   refine ⟨cH, hcH0, max 1 (Cs ^ 2 * M0s), le_max_left _ _,
-    fun M => max n0s (max (nB s A L) (max N6 (max NR (NM M)))), ?_⟩
+    fun M => max n0s (max (2 * s) (max (nB s A L) (max N6 (max NR (NM M))))), ?_⟩
   intro tr P hGL hSp hDim hL2 hvar hSNR M hM n hn hSG hNC
   have hM1 : 1 ≤ M := le_trans (le_max_left _ _) hM
   have hMCs : Cs ^ 2 * M0s ≤ M := le_trans (le_max_right _ _) hM
-  have hn0s : n0s ≤ n := le_trans (le_max_left _ _) hn
-  have hnB : nB s A L ≤ n := le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hn
-  have hn6 : N6 ≤ n := le_trans (le_trans (le_max_left _ _)
-    (le_trans (le_max_right _ _) (le_max_right _ _))) hn
-  have hnR : NR ≤ n := le_trans (le_trans (le_max_left _ _)
-    (le_trans (le_max_right _ _) (le_trans (le_max_right _ _) (le_max_right _ _)))) hn
-  have hnM : NM M ≤ n := le_trans (le_trans (le_max_right _ _)
-    (le_trans (le_max_right _ _) (le_trans (le_max_right _ _) (le_max_right _ _)))) hn
+  simp only [max_le_iff] at hn
+  obtain ⟨hn0s, hn2s, hnB, hn6, hnR, hnM⟩ := hn
   have hn3 : 3 ≤ n := le_trans (hNM M).1 hnM
   have hnR0 : (0 : ℝ) < n := by exact_mod_cast (by omega : 0 < n)
   have hlog1 : 1 ≤ Real.log n := log_ge_one hn3
@@ -134,26 +130,62 @@ theorem thm_th_dist_window (s : ℕ) (A cψ κbar : ℝ) (hA : 1 ≤ A) (hcψ : 
   have ht2 : t ≤ Real.sqrt n := htM.trans hMlog
   obtain ⟨hp2, hpA⟩ := hDim.bounds n (by omega)
   have hS0' : ((tr.affine tr.α tr.σ).S0 n).card ≤ s := hSp'.card_S0_le n
-  -- the good designs
+  let tr' := tr.affine tr.α tr.σ
+  let q := qwin n (tr'.p n) s A M
+  have hq1 : 1 ≤ q := qwin_one_le n (tr.p n) s hA0 hM1 (by omega) (by omega)
+  have htpos : 1 ≤ t := by linarith [mul_le_mul_of_nonneg_right hM0s hlog0.le]
+  have hscale : Cs ^ 2 * t = M * Real.log n := by rw [ht]; field_simp [hCs0.ne'] <;> ring
+  have hceil := Nat.ceil_lt_add_one (show 0 ≤ Cq s A * M * Real.log n from mul_nonneg (mul_nonneg hCq.le (by linarith)) hlog0.le)
+  have hqw : (q : ℝ) ≤ Cw * t := by
+    have h : q ≤ ⌈Cq s A * M * Real.log n⌉₊ := min_le_right _ _
+    have hr : (q : ℝ) ≤ (⌈Cq s A * M * Real.log n⌉₊ : ℝ) := by exact_mod_cast h
+    have hsc := congrArg (fun z : ℝ => Cq s A * z) hscale
+    dsimp only [Cw]
+    linarith
+  have htail : tr.p n ≤ q ∨ (2 : ℝ)⁻¹ ^ q ≤ Real.exp (-8 * t) := by
+    by_cases h : tr.p n ≤ q
+    · exact Or.inl h
+    right
+    have heq : q = ⌈Cq s A * M * Real.log n⌉₊ := by
+      change ¬ tr.p n ≤ min (tr.p n) ⌈Cq s A * M * Real.log n⌉₊ at h
+      change min (tr.p n) _ = _
+      omega
+    have hlo : Cq s A * t ≤ (q : ℝ) := by
+      rw [heq]
+      exact (show Cq s A * t ≤ Cq s A * M * Real.log n by
+        nlinarith [mul_le_mul_of_nonneg_left htM hCq.le]).trans (Nat.le_ceil _)
+    have hl2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
+    have hc : 8 ≤ Cq s A * Real.log 2 := by
+      rw [Cq, div_mul_cancel₀ _ hl2.ne']
+      nlinarith [mul_nonneg (Nat.cast_nonneg s) (show 0 ≤ A + 2 by linarith)]
+    calc (2 : ℝ)⁻¹ ^ q = Real.exp (-((q : ℝ) * Real.log 2)) := by
+           rw [Real.exp_neg, Real.exp_nat_mul, Real.exp_log (by norm_num), inv_pow]
+         _ ≤ _ := Real.exp_le_exp.mpr (by
+           have h1 := mul_le_mul_of_nonneg_right hlo hl2.le
+           have h2 := mul_le_mul_of_nonneg_right hc (show 0 ≤ t by linarith)
+           linarith)
+  have hS0p : ((tr.affine tr.α tr.σ).S0 n).card ≤ tr.p n := by
+    have h := Finset.card_le_univ ((tr.affine tr.α tr.σ).S0 n)
+    rw [Fintype.card_fin] at h
+    exact h
+  have hcap : ((tr.affine tr.α tr.σ).S0 n).card ≤ min q (capK n (tr.p n)) := by
+    exact le_min (card_le_qwin _ _ _ _ hA0 hM1 hn3 hS0' hS0p) (le_min hS0p (by omega))
   have hG : ∀ X ∈ {X : Fin n → Fin ((tr.affine tr.α tr.σ).p n) → ℝ |
       EdesPlus (tr.affine tr.α tr.σ) (qwin n ((tr.affine tr.α tr.σ).p n) s A M) n (DX X)},
       (∀ j, ¬ IsConstVec (xcol (DX X) j)) ∧
         ∑ i, muVec (DX X) ((tr.affine tr.α tr.σ).β n) i ^ 2 ≤ n * (2 * κbar) ∧
-        ∑ j, thetaVec (DX X) ((tr.affine tr.α tr.σ).β n) j ^ 2 ≤ n * (16 * κbar / cψ) ∧
-        NDAvg n (Xmat (DX X)) ((tr.affine tr.α tr.σ).S0 n) (cD (cψ / 8))
-          (mcut n ((tr.affine tr.α tr.σ).p n) ((tr.affine tr.α tr.σ).S0 n).card
-            (capK n ((tr.affine tr.α tr.σ).p n)) t) ∧
+        FW (Xmat (DX X)) q (cψ / 8) ∧
         ∀ (a : ℝ) (u : Fin ((tr.affine tr.α tr.σ).p n) → ℝ), supSize u ≤ 2 * s + ⌈32 * t / Real.log n⌉₊ →
           ∫ x, (a + u ⬝ᵥ x) ^ 2 ∂((tr.affine tr.α tr.σ).Px n) ≤ 2 / n * ∑ i, (a + u ⬝ᵥ X i) ^ 2 := by
     intro X hX
-    obtain ⟨⟨-, hret, -, -, -⟩, hE2, -, ⟨-, hmu, -, hth, -⟩, -, -, hWc⟩ := hW.2 (DX X) hX
-    refine ⟨fun j hj => ?_, ?_, ?_, hWc _ _ t hS0' htM, fun a u hu => E2_raw (hL2 n) (hvar n) hE2 a u
+    obtain ⟨⟨-, hret, -, -, -⟩, hE2, hFW, ⟨-, hmu, -, -, -⟩, -⟩ := hW.2 (DX X) hX
+    refine ⟨fun j hj => ?_, ?_, hFW, fun a u hu => E2_raw (hL2 n) (hvar n) hE2 a u
       (supSize_le_qwin_O1 hA0 hM1 hn3 hM0s ht1 ht2 htM hu)⟩
     · have hj' : j ∈ retained (DX X) := by rw [hret]; exact Finset.mem_univ j
       exact (Finset.mem_filter.1 hj').2 hj
     · rw [hσ'] at hmu; linarith
-    · rw [hσ'] at hth; linarith
-  have hmain := hDist n hn0s t ht1 ht2 (tr.affine tr.α tr.σ) hα' hσ' hp2 hpA hS0' (hL2 n) _ hG
+  have hmain := hn0s_spec n hn0s t ht1 ht2 (tr.affine tr.α tr.σ) q hα' hσ' hp2 hpA hS0' (hL2 n)
+    hq1 hqw htail hcap _ hG
   -- Step 3: rate and level
   set u : ℝ := (n : ℝ) ^ (-(cH * M)) with hu
   have hu0 : 0 < u := Real.rpow_pos_of_pos hnR0 _
@@ -219,7 +251,9 @@ theorem thm_th_dist_window (s : ℕ) (A cψ κbar : ℝ) (hA : 1 ≤ A) (hcψ : 
       have hlt : Real.exp (-(t / 2)) < postProb D (fun (S : Finset (Fin (tr.p n))) (θ : S → ℝ) (v : ℝ) =>
           epsN M n < dH tr n D S θ v ∨ ((tr.S0 n).card : ℝ) + 33 / Cs ^ 2 * M < (S.card : ℝ)) :=
         calc Real.exp (-(t / 2)) = u ^ 2 := hexp
-          _ ≤ u := by nlinarith
+          _ ≤ u := by
+            have := mul_le_mul_of_nonneg_left hu1 hu0.le
+            linarith
           _ < _ := hD
       rw [key'] at hlt
       exact hlt
@@ -250,8 +284,10 @@ theorem thm_th_dist_window (s : ℕ) (A cψ κbar : ℝ) (hA : 1 ≤ A) (hcψ : 
     mul_le_mul_of_nonneg_right hpA (Real.exp_pos _).le
   have hnum : 3 * Real.exp (-(t / 2)) + 5 * ((tr.p n : ℕ) : ℝ) * Real.exp (-(c2 * n / L ^ 4)) ≤ u := by
     rw [hexp]
-    have h3 : 3 * u ^ 2 ≤ u / 2 := by nlinarith
-    nlinarith
+    have h3 : 3 * u ^ 2 ≤ u / 2 := by
+      have := mul_le_mul_of_nonneg_left h6' hu0.le
+      linarith
+    linarith
   rw [hP]
   calc _ ≤ _ := h1
     _ ≤ ENNReal.ofReal (3 * Real.exp (-(t / 2))) +

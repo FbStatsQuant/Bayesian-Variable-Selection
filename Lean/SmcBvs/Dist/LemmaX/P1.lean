@@ -1,7 +1,8 @@
 import SmcBvs.Dist.LemmaX.ModelMass
 import SmcBvs.Dist.LemmaX.P1Aux
 import SmcBvs.Dist.LemmaX.NumAux
-import SmcBvs.Dist.LemmaX.DenAux
+import SmcBvs.Dist.LemmaX.ContrastMarg
+import SmcBvs.Dist.LemmaX.Constants
 
 /-!
 # Lemma X: the locked [P1] results used (T01 contrast proof, `PROOF_v3.tex`)

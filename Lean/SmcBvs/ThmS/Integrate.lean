@@ -9,13 +9,12 @@ import SmcBvs.ThmD.Numeric
 /-!
 # THM2 Part D, Steps 3–4: the posterior on the design event and the integration over the design, (D.1)
 
-Theorem FD enters as a black box: `FDConclusion s₀ A M φ₀ g₀ c` is the conclusion of `TS.thmFD` (verbatim), and the
+Theorem FD enters as a black box: `FDConclusion s₀ A M g₀ c Cw` is the conclusion of `TS.thmFD` (verbatim), and the
 main result `expectation_bound` takes `∀ s₀ ≥ 1, L_*(s₀,A) < c → FDConclusion …` as a hypothesis (discharged by
 `thmFD` in `ThmS/Proof.lean`).
 
-* Step 3 (`lossIncl_le_Ziv`, `lossExact_eq_Zi`): for a raw design in the class, the losses of the data set
-  `noiseData X β ε` are bounded by Theorem FD's `Z^(iv)`, `Z^(i)` (definitionally the same posterior; THM2's "`C y ≠ 0`
-  a.s." is not needed: both sides are `1` on a constant response).
+* Step 3 (`lossIncl_eq_Ziv`, `lossExact_le_Zi`): on a design in the class, the inclusion loss equals
+  `Z^(iv)` at the selected target, and `Z^(i)` bounds the exact loss. Both losses equal `1` on a constant response.
 * Step 4 (`lintegral_le_good`): Tonelli over design × noise (`D1.iidLaw_eq_map`), with the measurable good set
   `G₁ = (toMeasurable Gᶜ)ᶜ ⊆ G` of `dist1_good`, so no measurability of the design event is needed.
 * (D.1) (`expectation_bound`): `C_E = C° + 1`, `n_E = max{3, 2s, n_B, n°, n_{A,L}}`, `C°`, `n°` the sums over
@@ -37,12 +36,13 @@ variable {n p : ℕ}
 def lossIncl (tr : TruthSeq) (φ Cβ : ℝ) (n : ℕ) (D : Data n (tr.p n)) : ℝ := by
   classical exact if Exceptional D then 1 else 1 - postProb D (fun S _ _ => Jsel tr φ Cβ n ⊆ S)
 
-/-- The conclusion of Theorem FD (`TS.thmFD`) for the class constants `(s₀, A, M, φ₀, g₀, c)`. -/
-def FDConclusion (s0 : ℕ) (A M φ0 g0 c : ℝ) : Prop :=
-  ∃ CFD : ℝ, ∃ nFD : ℕ, ∀ n : ℕ, nFD ≤ n → ∀ p : ℕ, 2 ≤ p → (p : ℝ) ≤ (n : ℝ) ^ A →
-    ∀ (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ), FDClass n p s0 A M φ0 g0 X β →
-      ∫⁻ ε, ENNReal.ofReal (Ziv n c φ0 X β ε) ∂(stdGaussPi n) ≤ ENNReal.ofReal (CFD * rN n) ∧
-      (BM n c φ0 X β →
+/-- The conclusion of Theorem FD for the class constants `(s₀, A, M, g₀, c, Cw)`. -/
+def FDConclusion (s0 : ℕ) (A M g0 c Cw : ℝ) : Prop :=
+  ∃ CFD : ℝ, ∃ nFD : ℕ, ∀ n : ℕ, nFD ≤ n → ∀ p q : ℕ, 2 ≤ p → (p : ℝ) ≤ (n : ℝ) ^ A →
+    ∀ (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ) (J : Finset (Fin p)),
+      FDClassW n p s0 q A M g0 c Cw X β J →
+      ∫⁻ ε, ENNReal.ofReal (Ziv X β J ε) ∂(stdGaussPi n) ≤ ENNReal.ofReal (CFD * rN n) ∧
+      (J = suppF β →
         ∫⁻ ε, ENNReal.ofReal (Zi X β ε) ∂(stdGaussPi n) ≤ ENNReal.ofReal (CFD * rN n))
 
 /-! ## Posterior facts -/
@@ -134,25 +134,18 @@ lemma exceptional_noiseData_iff (X : Fin n → Fin p → ℝ) (β : Fin p → �
     · exact h
   · exact Or.inr
 
-/-- **Step 3, part (a).** On a design in the class with `J ⊆ J^samp`, the inclusion loss is at most `Z^(iv)`. -/
-lemma lossIncl_le_Ziv (tr : TruthSeq) (φ Cβ c φ0 : ℝ) (n : ℕ) (X : Fin n → Fin (tr.p n) → ℝ)
-    (ε : Fin n → ℝ) (hnc : ∀ j, ¬ IsConstVec (xcol (DX X) j)) (hp : 2 ≤ tr.p n)
-    (hJ : Jsel tr φ Cβ n ⊆ Jsamp n c φ0 X (tr.β n)) :
-    lossIncl tr φ Cβ n (noiseData X (tr.β n) ε) ≤ Ziv n c φ0 X (tr.β n) ε := by
+/-- On the design event, the inclusion loss equals the FD loss at the selected target. -/
+lemma lossIncl_eq_Ziv (tr : TruthSeq) (φ Cβ : ℝ) (n : ℕ) (X : Fin n → Fin (tr.p n) → ℝ)
+    (ε : Fin n → ℝ) (hnc : ∀ j, ¬ IsConstVec (xcol (DX X) j)) (hp : 2 ≤ tr.p n) :
+    lossIncl tr φ Cβ n (noiseData X (tr.β n) ε) = Ziv X (tr.β n) (Jsel tr φ Cβ n) ε := by
   have hiff := exceptional_noiseData_iff X (tr.β n) ε hnc hp
-  unfold Ziv
-  split_ifs with hc
-  · exact lossIncl_le_one tr φ Cβ n _
-  · have hne : ¬ Exceptional (noiseData X (tr.β n) ε) := fun h => hc (hiff.1 h)
-    have hn := one_le_of_not_exceptional _ hne
-    unfold lossIncl
-    rw [if_neg hne]
-    have h1 := postProb_model_add_compl hn (noiseData X (tr.β n) ε)
-      (fun S => Jsamp n c φ0 X (tr.β n) ⊆ S)
-    have h2 : postProb (noiseData X (tr.β n) ε) (fun S _ _ => Jsamp n c φ0 X (tr.β n) ⊆ S) ≤
-        postProb (noiseData X (tr.β n) ε) (fun S _ _ => Jsel tr φ Cβ n ⊆ S) :=
-      postProb_model_mono hn _ fun S hS => hJ.trans hS
-    linarith
+  by_cases hc : IsConstVec (yraw (noiseData X (tr.β n) ε))
+  · simp only [lossIncl, Ziv, if_pos (hiff.2 hc), if_pos hc]
+  · have hne := mt hiff.1 hc
+    simp only [lossIncl, Ziv, if_neg hne, if_neg hc]
+    have hsum := postProb_model_add_compl (one_le_of_not_exceptional _ hne) (noiseData X (tr.β n) ε)
+      (fun S => Jsel tr φ Cβ n ⊆ S)
+    linarith only [hsum]
 
 /-- **Step 3, part (b).** On a design in the class, the exact loss is `Z^(i)`. -/
 lemma lossExact_le_Zi (tr : TruthSeq) (n : ℕ) (X : Fin n → Fin (tr.p n) → ℝ) (ε : Fin n → ℝ)
@@ -240,7 +233,7 @@ constants (and Theorem FD's constants). Part (b) at every `n` at which A7′(b) 
 theorem expectation_bound (s : ℕ) {A L cψ κbar φ Cβ : ℝ} (hA : 1 ≤ A) (hL : 1 ≤ L) (hcψ : 0 < cψ)
     (hκ : 0 < κbar) (hφ0 : 0 < φ) (hCβ : Csel s A < Cβ)
     (hFD : ∀ s0 : ℕ, 1 ≤ s0 → Lstar s0 A < Cβ ^ 2 / 16 →
-      FDConclusion s0 A (2 * κbar) (φ / 2) (cψ / 8) (Cβ ^ 2 / 16)) :
+      FDConclusion s0 A (2 * κbar) (cψ / 8) (Cβ ^ 2 / 16) (Cq s A + 1)) :
     ∃ CE : ℝ, 0 < CE ∧ ∃ nE : ℕ, 3 ≤ nE ∧
       ∀ (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n))), SelAssumptions tr P s A L cψ κbar φ →
         ∀ n : ℕ, max (nWindow tr s A L cψ) nE ≤ n →
@@ -252,15 +245,13 @@ theorem expectation_bound (s : ℕ) {A L cψ κbar φ Cβ : ℝ} (hA : 1 ≤ A) 
   classical
   have hA0 : (0 : ℝ) ≤ A := by linarith
   have hL0 : 0 < L := by linarith
-  have hCβ0 : 0 ≤ Cβ := le_trans (by unfold Csel; positivity) hCβ.le
   -- Theorem FD's constants for every support size `1 ≤ s₀' ≤ s`
   have hex : ∀ k : ℕ, ∃ C : ℝ, ∃ N : ℕ, 1 ≤ k → k ≤ s →
-      ∀ n : ℕ, N ≤ n → ∀ p : ℕ, 2 ≤ p → (p : ℝ) ≤ (n : ℝ) ^ A →
-        ∀ (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ),
-          FDClass n p k A (2 * κbar) (φ / 2) (cψ / 8) X β →
-          ∫⁻ ε, ENNReal.ofReal (Ziv n (Cβ ^ 2 / 16) (φ / 2) X β ε) ∂(stdGaussPi n)
-              ≤ ENNReal.ofReal (C * rN n) ∧
-          (BM n (Cβ ^ 2 / 16) (φ / 2) X β →
+      ∀ n : ℕ, N ≤ n → ∀ p q : ℕ, 2 ≤ p → (p : ℝ) ≤ (n : ℝ) ^ A →
+        ∀ (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ) (J : Finset (Fin p)),
+          FDClassW n p k q A (2 * κbar) (cψ / 8) (Cβ ^ 2 / 16) (Cq s A + 1) X β J →
+          ∫⁻ ε, ENNReal.ofReal (Ziv X β J ε) ∂(stdGaussPi n) ≤ ENNReal.ofReal (C * rN n) ∧
+          (J = suppF β →
             ∫⁻ ε, ENNReal.ofReal (Zi X β ε) ∂(stdGaussPi n) ≤ ENNReal.ofReal (C * rN n)) := by
     intro k
     by_cases hk : 1 ≤ k ∧ k ≤ s
@@ -291,13 +282,13 @@ theorem expectation_bound (s : ℕ) {A L cψ κbar φ Cβ : ℝ} (hA : 1 ≤ A) 
   have hα' : tr'.α n = 0 := red_α tr n
   have hσ' : tr'.σ n = 1 := red_σ tr hσ
   -- Step 2: the design event
-  obtain ⟨hPdes, hgood⟩ := design_step hSel' hA hL hcψ hκ hφ0 n hσ' hnW hnB hn2s
+  obtain ⟨hPdes, hgood⟩ := design_step_fd hSel' hA hL hcψ hκ hφ0 n hσ' hnW hnB hn2s
   obtain ⟨hp2, hpA⟩ := hSel'.dim.bounds n (by omega)
   set k := (tr'.S0 n).card with hk
   have hk1 : 1 ≤ k := hSel'.s0_pos n
   have hks : k ≤ s := hSel'.sparse.card_S0_le n
   have hrN0 : 0 ≤ rN n := Real.sqrt_nonneg _
-  have hFDn := hCN k hk1 hks n ((hN0k k hks).trans hnN0) (tr'.p n) hp2 hpA
+  have hFDn := hCN k hk1 hks n ((hN0k k hks).trans hnN0) (tr'.p n) (qwin n (tr'.p n) s A 1) hp2 hpA
   have hCk : ENNReal.ofReal (Cf k * rN n) ≤ ENNReal.ofReal (C0 * rN n) :=
     ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right (hC0k k hks) hrN0)
   have hdes : (red tr).iidLaw n {D | (fun i => (D i).1) ∉ Agood tr' s A n} ≤ ENNReal.ofReal (rN n) :=
@@ -325,12 +316,12 @@ theorem expectation_bound (s : ℕ) {A L cψ κbar φ Cβ : ℝ} (hA : 1 ≤ A) 
         (fun D => ENNReal.ofReal_le_one.2 (lossIncl_le_one _ _ _ _ _)) (Agood tr' s A n)
         (ENNReal.ofReal (C0 * rN n)) ?_).trans ?_
       · intro X hX
-        obtain ⟨hcl, hJ, -⟩ := hgood X hX
+        obtain ⟨hcl, -⟩ := hgood X hX Cβ hCβ
         calc ∫⁻ ε, ENNReal.ofReal (lossIncl tr' φ Cβ n (noiseData X (tr'.β n) ε)) ∂(stdGaussPi n)
-            ≤ ∫⁻ ε, ENNReal.ofReal (Ziv n (Cβ ^ 2 / 16) (φ / 2) X (tr'.β n) ε) ∂(stdGaussPi n) :=
+            ≤ ∫⁻ ε, ENNReal.ofReal (Ziv X (tr'.β n) (Jsel tr' φ Cβ n) ε) ∂(stdGaussPi n) :=
               lintegral_mono fun ε => ENNReal.ofReal_le_ofReal
-                (lossIncl_le_Ziv tr' φ Cβ _ _ n X ε hcl.nonconst hp2 (hJ Cβ hCβ0))
-          _ ≤ _ := (hFDn X (tr'.β n) hcl).1
+                (lossIncl_eq_Ziv tr' φ Cβ n X ε hcl.nonconst hp2).le
+          _ ≤ _ := (hFDn X (tr'.β n) (Jsel tr' φ Cβ n) hcl).1
           _ ≤ _ := hCk
       · rw [← hfin]; exact add_le_add le_rfl hdes
   · -- part (b)
@@ -341,12 +332,12 @@ theorem expectation_bound (s : ℕ) {A L cψ κbar φ Cβ : ℝ} (hA : 1 ≤ A) 
       (fun D => ENNReal.ofReal_le_one.2 (lossExact_le_one _ _ _)) (Agood tr' s A n)
       (ENNReal.ofReal (C0 * rN n)) ?_).trans ?_
     · intro X hX
-      obtain ⟨hcl, -, hBM⟩ := hgood X hX
+      obtain ⟨hcl, hJ⟩ := hgood X hX Cβ hCβ
       calc ∫⁻ ε, ENNReal.ofReal (lossExact tr' n (noiseData X (tr'.β n) ε)) ∂(stdGaussPi n)
           ≤ ∫⁻ ε, ENNReal.ofReal (Zi X (tr'.β n) ε) ∂(stdGaussPi n) :=
             lintegral_mono fun ε => ENNReal.ofReal_le_ofReal
               (lossExact_le_Zi tr' n X ε hcl.nonconst hp2)
-        _ ≤ _ := (hFDn X (tr'.β n) hcl).2 (hBM Cβ hCβ0 hbm')
+        _ ≤ _ := (hFDn X (tr'.β n) (Jsel tr' φ Cβ n) hcl).2 (hJ hbm')
         _ ≤ _ := hCk
     · rw [← hfin]; exact add_le_add le_rfl hdes
 
