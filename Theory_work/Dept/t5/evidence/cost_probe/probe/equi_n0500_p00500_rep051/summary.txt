@@ -1,0 +1,10 @@
+cell equi_n0500_p00500 rep 51 status resource_limit wall 10794 s host bb2u15c1
+List of 8
+ $ n : num 500
+ $ p : num 500
+ $ K : num 250
+ $ B : num 16
+ $ L : num 9
+ $ N0: num 2500
+ $ H0: num 512
+ $ T0: num 1000

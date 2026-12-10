@@ -1,0 +1,2 @@
+QUARANTINED: batch B (job 3113732, p=1e4) results are not to be analysed or committed until the p=1e4 bit-identity task (3111968_3) passes. HQ order 2026-12-05.
+LIFTED 2026-12-09 21:42 CST: p=1e4 bit-identity hedge 3157634 PASS (manager-acknowledged). 3122874/3111968_3 gave no verdict (OOM / timeout).

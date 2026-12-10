@@ -5,6 +5,7 @@
 #include "v3_ledger.h"
 #include "v3_runtime.h"
 #include "v3_calib.h"
+#include "v3_visit.h"   // T5 visit logging (experiment branch; off by default)
 
 namespace v3 {
 
@@ -66,6 +67,8 @@ class Engine {
   bool rb_on = false; std::vector<double> rb_acc;
   std::vector<std::pair<int,int>> scratch;
   Particle tmpQ;
+  VisitLog* vlog = nullptr;   // T5: set only by cpp_final_run when visit targets are configured
+  VisitLog* vcur = nullptr;   // T5: vlog while a FINAL island runs (phase_override < 0), else nullptr
 
   Engine(const Data& d, const Start& s, const std::vector<std::vector<int>>& nb, int B_) : D(d), st(s), Nb(nb), B(B_), sc(&d) {}
 
@@ -98,6 +101,7 @@ class Engine {
     if (emit) {
       if (led) led->event(q.S, q.F, q.lg0, q.logm, fresh || !cache, false, ev, mech);
     }
+    if (vcur) vcur->offered(q.h, q.bits, ev.phase);   // T5: observer only (bridge/burn/measured phases counted)
   }
   // The current state counted as scored without re-evaluation (SR: both Gibbs configurations count as scored).
   void held(const Particle& q, int mech) {
@@ -209,6 +213,7 @@ class Engine {
       else if (lab == p) { step_uswap(P, phi); mech = ME_USWAP; }
       else if (lab <= p + B) { step_nswap(P, phi, lab - p); mech = ME_NSWAP; }
       else { step_indep(P, phi); mech = ME_INDEP; }
+      if (vcur) vcur->after_step(i, P.h, P.bits, ev.phase, ev.stage, ev.round, ev.position);   // T5: observer only
     }
     ev.position = 0;
   }
@@ -281,6 +286,8 @@ class Engine {
     auto PH = [&](int ph) { return phase_override >= 0 ? phase_override : ph; };
     ev = EventCtx(); ev.island = r; ev.tier = tier; ev.iter = iter;
     std::vector<Particle> P(N);
+    vcur = (vlog && phase_override < 0) ? vlog : nullptr;   // T5: final islands only
+    if (vcur) vcur->begin_island(r, N, L, Hm);
     auto t0 = Clock::now();
     ev.phase = PH(PH_FINAL_INIT); ev.stage = 0; ev.round = 0; ev.phi = 0;
     for (int i = 0; i < N; ++i) {
@@ -291,6 +298,7 @@ class Engine {
       eval(P[i], ME_INIT);
     }
     ev.particle = 0;
+    if (vcur) for (int i = 0; i < N; ++i) vcur->init_state(i, P[i].h, P[i].bits);
     // hash of the initial population: h <- SplitMix64(h xor Zobrist(S_i) xor i), i = 1..N (instrumentation only)
     { uint64_t hh = 0x243F6A8885A308D3ULL;
       for (int i = 0; i < N; ++i) { uint64_t x = hh ^ P[i].h ^ (uint64_t)(i + 1); hh = splitmix64(x); }
@@ -325,6 +333,7 @@ class Engine {
       std::vector<Particle> Pn(N);
       for (int i = 0; i < N; ++i) Pn[i] = P[a[i]];
       P.swap(Pn);
+      if (vcur) vcur->resampled(a);
       res.phi.push_back(phi_new); res.inc.push_back(inc); res.ess.push_back(ess); res.cum.push_back(logZ);
       res.distinct_resampled.push_back(distinct(P));
       ms = MoveStats();
@@ -334,17 +343,21 @@ class Engine {
       phi_prev = phi_new;
       if (guard && guard->check(secs_since(stage_start), "bridge_stage", ev)) {
         res.partial = true; res.logZ = logZ; res.seconds_bridge = secs_since(t0);
+        if (vcur) { vcur->bridge_partial(t); vcur = nullptr; }
         ev = EventCtx(); return res;
       }
     }
     T = t;
+    if (vcur) { for (int i = 0; i < N; ++i) vcur->endpoint_state(i, P[i].h, P[i].bits, T); vcur->round_counts(P); }
     res.seconds_bridge = secs_since(t0); t0 = Clock::now();
     ev.phase = PH(PH_BURN_IN); ev.stage = T; ev.phi = 1.0;
     for (int l = 1; l <= L; ++l) {
       ev.round = l; ms = MoveStats();
       population_round(P, 1.0);
       res.terminal_moves.push_back(ms); res.terminal_distinct.push_back(distinct(P));
+      if (vcur) vcur->round_counts(P);
     }
+    if (vcur) for (int i = 0; i < N; ++i) vcur->end_burn_state(i, P[i].h, P[i].bits);
     res.seconds_burn = secs_since(t0); t0 = Clock::now();
     ev.phase = PH(PH_MEASURED);
     rb_acc.assign(p, 0.0);
@@ -357,7 +370,9 @@ class Engine {
       std::vector<double> diff(p); for (int j = 0; j < p; ++j) diff[j] = rb_acc[j] - before[j];
       res.rb_round.push_back(diff);
       res.terminal_moves.push_back(ms); res.terminal_distinct.push_back(distinct(P));
+      if (vcur) vcur->round_counts(P);
     }
+    if (vcur) { vcur->measured_done(); vcur = nullptr; }
     res.seconds_measured = secs_since(t0);
     res.rb_acc = rb_acc;
     res.pip.assign(p, 0.0);

@@ -1871,3 +1871,25 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - D11 governs display only; a dated clarification note is added next to D11.
   - E2b: 4 PASS, 2 not assessable. C0: 2 PASS. Equi: not run (owner decision).
 - Any change to the paper's T5 claims waits for the consultants' sign-off of the report.
+
+## 2026-12-09 late night — T5 final report: consultants SIGN WITH CONDITIONS (both concur)
+- **Report:** dept/theory-t5-exp 7e831ac9 (T5_RESULTS_REPORT.md plus 4 TSVs).
+- **Consultants:** Fable CP and Opus CP, independently. Both recomputed all 8 cells from fits.tsv; every count, all sha256 values and the analyser hash match. Both find ruling (i) (§5.3 primary, timeouts charged) CORRECT, with no substantive blocker.
+- **Conditions (text-only), required before merge:**
+  - C1: replace the D11 note with exact wording (D11 sets no T5 pass rule; verdicts follow §5.3).
+  - C2: disclose the 12-08 RUNLOG "primary analysis stays censored" wording and its timing, plus the rebuttal (§5.3 frozen 12-05 and never amended; the analyser charged non-delivered attempts since 4a1e7e3d).
+  - C3: the task-161 rerun cites the §5.3 external-failure exception; charging rep 11 gives x = 5, still FAIL.
+  - C4: N1 NOT PASSED, N2 NOT ESTABLISHED (E2a not run), and why 2 E2b cells are not assessable.
+  - C5: "compute-budget failure" is labelled an inference (x ∈ [1, 4]; run time is uncorrelated with b).
+  - C6: the alloc_mem_gb discrepancy in fits.tsv.
+- **Paper T5 wording:** a later, separate gated commit, starting from the consultants' draft (gate held in 5/6 AR(1) cells; n = 200, p = 1e4 not passed under the pre-registered rule; equi not run, so N1/N2 support is limited).
+- **Scratch:** delete within 24 h of the merge of the conditioned report (the sign-off point).
+
+## 2026-12-09 late night — T5 final report SIGNED and MERGED
+- **Merged 767dd51f** (dept/theory-t5-exp). HQ verified C1–C6: text only, with t5_analyze.R and all TSVs unchanged. The D11 note in Docs/HQ/DECISIONS.md is the exact consultant wording.
+- **Signed by HQ with both consultants (Fable CP, Opus CP).** Verdicts:
+  - E1 main: 5/6 PASS. main_n0200_p10000_snr2 NOT PASSED under the pre-registered §5.3 (x = 4); the delivered-only sensitivity result (x = 1/47) passes.
+  - N1 NOT PASSED; N2 NOT ESTABLISHED (E2a not run).
+  - E2b: 4 PASS, 2 not assessable. C0: 2 PASS. Equi: not run.
+- **The merge also brings the engine's T5 visit logging** (v3_core.cpp, v3_engine.h, v3_visit.h; +257 lines, additive). It is off by default, and its output neutrality was validated (hedge 3157634: on vs off identical apart from clock leaves). It is kept for reproducibility of the evidence.
+- **Next:** the T5 paper wording as a separate gated commit (Theory reports which files before touching sections/). /scratch/fb31/t5_exp (12 GB) must be deleted by 2026-12-10 ~23:45 CST (24 h after sign-off).
