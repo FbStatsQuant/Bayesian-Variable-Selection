@@ -71,3 +71,6 @@ Lock list: v0, `Lean/tasks/THM5/THEORY_LOCKS.md` on origin/lean/thm5 (v1 pending
   - Build 175 pp = main; A7 ends ~0.5 pp earlier. lockcheck PASS with 5 waivers (design now verbatim).
   - Re-gate review: same non-author Fable CT (…94dd218c).
 - B r2 re-gate (Fable CT, non-author): PASS, no required fixes. B r2 is READY and HELD at dd8e7c38; HANDOFF_B updated. Waiting on the Thm 5 PROOF freeze.
+- RESUMED: Thm 5 Lean cold FINAL PASSED (lean/thm5 @ a62adb88).
+  - B r2 (dd8e7c38) merges cleanly with origin/main 2851d40a (merge-tree exit 0; A7 unchanged on main since 70c94d05).
+  - Lean-correspondence check: non-author Fable CT (…c84ad8f4) → LEAN_CORRESPONDENCE_B.md.
