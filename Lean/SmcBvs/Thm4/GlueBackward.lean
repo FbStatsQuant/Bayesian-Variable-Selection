@@ -80,21 +80,21 @@ def bwSubsetTable {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (b j : ℕ
 /-- **GAP-2.** The finite stopped traces of step (ii) of the backward sampler. -/
 def drawBlockSizesStep {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) :
     ∀ b s : ℕ, ListCatCore.StreamStep.{w} (fun u i => drawBlockSizes D ss u b s i)
-  | 0, _ => bwCongr (ListCatCore.StreamStep.pure.{w} (fun _ : ℕ => (0 : ℕ))) (fun _ _ => rfl)
+  | 0, _ => bwCongr (ListCatCore.StreamStep.pure.{w} (fun _ : ℕ => (0 : ℕ))) (fun _ _ => id rfl)
   | b + 1, s => bwCongr
       ((Structure.categoricalStep.{w} (bwBlockTable D ss b s)).bind fun oj =>
         (drawBlockSizesStep D ss b (s - oj.getD 0)).map fun rest =>
           Function.update rest b (oj.getD 0))
-      (fun _ _ => rfl)
+      (fun _ _ => id rfl)
 
 /-- **GAP-2.** The finite stopped traces of step (iii) of the backward sampler. -/
 def drawSubsetsStep {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (js : ℕ → ℕ) :
     ∀ bs : List ℕ, ListCatCore.StreamStep.{w} (fun u i => drawSubsets D ss u js bs i)
-  | [] => bwCongr (ListCatCore.StreamStep.pure.{w} (∅ : Finset (Fin p))) (fun _ _ => rfl)
+  | [] => bwCongr (ListCatCore.StreamStep.pure.{w} (∅ : Finset (Fin p))) (fun _ _ => id rfl)
   | b :: bs => bwCongr
       ((Structure.categoricalStep.{w} (bwSubsetTable D ss b (js b))).bind fun oU =>
         (drawSubsetsStep D ss js bs).map fun R => oU.getD ∅ ∪ R)
-      (fun _ _ => rfl)
+      (fun _ _ => id rfl)
 
 /-- **GAP-2.** The finite stopped traces of the backward sampler `drawBackward`. -/
 def drawBackwardStep {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) :
@@ -103,14 +103,15 @@ def drawBackwardStep {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) :
     ((Structure.categoricalStep.{w} (bwSizeTable D ss)).bind fun ok =>
       (drawBlockSizesStep.{w} D ss ss.J (ok.getD 0)).bind fun js =>
         drawSubsetsStep.{w} D ss js (List.range ss.J))
-    (fun _ _ => rfl)
+    (fun _ _ => id rfl)
 
 /-! ## 3. Unfolding the trace means of the three steps -/
 
 private theorem tm_blockSizes_zero {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (s : ℕ)
     (G : (ℕ → ℕ) → ℝ≥0∞) :
     Structure.traceMean (drawBlockSizesStep.{w} D ss 0 s) G = G (fun _ => 0) := by
-  rw [drawBlockSizesStep, traceMean_bwCongr, Structure.traceMean_pure]
+  refine (traceMean_bwCongr _ _ G).trans ?_
+  exact Structure.traceMean_pure (fun _ : ℕ => (0 : ℕ)) G
 
 private theorem tm_blockSizes_succ {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (b s : ℕ)
     (G : (ℕ → ℕ) → ℝ≥0∞) :
@@ -118,20 +119,23 @@ private theorem tm_blockSizes_succ {n p : ℕ} (D : Data n p) (ss : SamplerSetti
       Structure.traceMean (Structure.categoricalStep.{w} (bwBlockTable D ss b s)) (fun oj =>
         Structure.traceMean (drawBlockSizesStep.{w} D ss b (s - oj.getD 0))
           (fun rest => G (Function.update rest b (oj.getD 0)))) := by
-  rw [drawBlockSizesStep, traceMean_bwCongr, Structure.traceMean_bind]
+  refine (traceMean_bwCongr _ _ G).trans ?_
+  rw [Structure.traceMean_bind]
   simp only [Structure.traceMean_map]
 
 private theorem tm_subsets_nil {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (js : ℕ → ℕ)
     (g : Finset (Fin p) → ℝ≥0∞) :
     Structure.traceMean (drawSubsetsStep.{w} D ss js []) g = g ∅ := by
-  rw [drawSubsetsStep, traceMean_bwCongr, Structure.traceMean_pure]
+  refine (traceMean_bwCongr _ _ g).trans ?_
+  exact Structure.traceMean_pure (∅ : Finset (Fin p)) g
 
 private theorem tm_subsets_cons {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (js : ℕ → ℕ)
     (b : ℕ) (bs : List ℕ) (g : Finset (Fin p) → ℝ≥0∞) :
     Structure.traceMean (drawSubsetsStep.{w} D ss js (b :: bs)) g =
       Structure.traceMean (Structure.categoricalStep.{w} (bwSubsetTable D ss b (js b))) (fun oU =>
         Structure.traceMean (drawSubsetsStep.{w} D ss js bs) (fun R => g (oU.getD ∅ ∪ R))) := by
-  rw [drawSubsetsStep, traceMean_bwCongr, Structure.traceMean_bind]
+  refine (traceMean_bwCongr _ _ g).trans ?_
+  rw [Structure.traceMean_bind]
   simp only [Structure.traceMean_map]
 
 private theorem tm_backward {n p : ℕ} (D : Data n p) (ss : SamplerSettings p)
@@ -140,7 +144,8 @@ private theorem tm_backward {n p : ℕ} (D : Data n p) (ss : SamplerSettings p)
       Structure.traceMean (Structure.categoricalStep.{w} (bwSizeTable D ss)) (fun ok =>
         Structure.traceMean (drawBlockSizesStep.{w} D ss ss.J (ok.getD 0)) (fun js =>
           Structure.traceMean (drawSubsetsStep.{w} D ss js (List.range ss.J)) g)) := by
-  rw [drawBackwardStep, traceMean_bwCongr, Structure.traceMean_bind]
+  refine (traceMean_bwCongr _ _ g).trans ?_
+  rw [Structure.traceMean_bind]
   simp only [Structure.traceMean_bind]
 
 private theorem answerMass_eq {α : Type} [DecidableEq α] {f : ListCatCore.Machine α}
@@ -270,7 +275,7 @@ private theorem mem_blockN {p : ℕ} (ss : SamplerSettings p) (b : ℕ) (x : Fin
 
 private theorem mem_Omega_iff' {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
     (S : Finset (Fin p)) : S ∈ Omega D ↔ S.card ≤ Kc D :=
-  (Invariance.mem_Omega_iff D hD ss S).trans (RevCore.ModelSpec.mem_Omega _ S)
+  (Invariance.mem_Omega_iff D hD ss S).trans (RevCore.ModelSpec.mem_Omega (Invariance.toModelSpec D hD ss) S)
 
 /-! ## 6. GAP-1: the backward sampler returns a model of `Ω`, for every stream -/
 
@@ -342,7 +347,7 @@ private theorem blockSizes_sum_le {n p : ℕ} (D : Data n p) (ss : SamplerSettin
   | succ b ih =>
     intro s idx
     have hj : (SmcBvs.catDraw u (bwBlockTable D ss b s) idx).1.getD 0 ≤ s := by
-      apply catDraw_getD_prop u _ idx 0 (fun j => j ≤ s) (Nat.zero_le s)
+      apply catDraw_getD_prop u (bwBlockTable D ss b s) idx 0 (fun j : ℕ => j ≤ s) (Nat.zero_le s)
       intro o ho
       unfold bwBlockTable at ho
       obtain ⟨j, hj, rfl⟩ := List.mem_map.mp ho
@@ -366,7 +371,8 @@ private theorem subsets_card_le {n p : ℕ} (D : Data n p) (ss : SamplerSettings
   | cons b bs ih =>
     intro idx
     have hU : ((SmcBvs.catDraw u (bwSubsetTable D ss b (js b)) idx).1.getD ∅).card ≤ js b := by
-      apply catDraw_getD_prop u _ idx ∅ (fun U => U.card ≤ js b)
+      apply catDraw_getD_prop u (bwSubsetTable D ss b (js b)) idx ∅
+        (fun U : Finset (Fin p) => U.card ≤ js b)
       · show (∅ : Finset (Fin p)).card ≤ js b
         rw [Finset.card_empty]
         exact Nat.zero_le _
@@ -382,7 +388,7 @@ private theorem subsets_card_le {n p : ℕ} (D : Data n p) (ss : SamplerSettings
 theorem drawBackward_mem_Omega {n p : ℕ} (D : Data n p) (hD : ValidData D)
     (ss : SamplerSettings p) (u : ℕ → ℝ) (idx : ℕ) : (drawBackward D ss u idx).1 ∈ Omega D := by
   have hk : (SmcBvs.catDraw u (bwSizeTable D ss) idx).1.getD 0 ≤ Kc D := by
-    apply catDraw_getD_prop u _ idx 0 (fun k => k ≤ Kc D) (Nat.zero_le _)
+    apply catDraw_getD_prop u (bwSizeTable D ss) idx 0 (fun k : ℕ => k ≤ Kc D) (Nat.zero_le _)
     intro o ho
     unfold bwSizeTable at ho
     obtain ⟨k, hk, rfl⟩ := List.mem_map.mp ho
@@ -436,7 +442,7 @@ private theorem NB_eq {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sample
         unfold NB nB
         exact Finset.sum_congr rfl (fun i _ => by rw [Invariance.blockN_eq D hD ss i])
     _ = (T ∩ (Invariance.toModelSpec D hD ss).prefixN b).card :=
-        RevCore.ModelSpec.sum_card_inter_blockN _ T b
+        RevCore.ModelSpec.sum_card_inter_blockN (Invariance.toModelSpec D hD ss) T b
 
 private theorem NB_le {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
     (T : Finset (Fin p)) (b : ℕ) :
@@ -463,7 +469,7 @@ private theorem RB_J {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sampler
     ← Fin.prod_univ_eq_prod_range]
   refine Finset.prod_congr rfl (fun b _ => ?_)
   exact congrArg (fun X => (Invariance.toModelSpec D hD ss).r (S ∩ X))
-    (RevCore.ModelSpec.block_eq_blockN _ b).symm
+    (RevCore.ModelSpec.block_eq_blockN (Invariance.toModelSpec D hD ss) b).symm
 
 private theorem real_id1 (a F Z W B : ℝ) (hF : F ≠ 0) :
     a * F / (Z * W) * (B / F) = a / W * B / Z := by
@@ -842,7 +848,7 @@ theorem drawBackward_answerMass {n p : ℕ} (D : Data n p) (hD : ValidData D)
   rw [Finset.sum_congr rfl hstep]
   by_cases hS : S.card ≤ Kc D
   · have hmem : S ∈ (Invariance.toModelSpec D hD ss).Omega :=
-      (RevCore.ModelSpec.mem_Omega _ S).mpr hS
+      (RevCore.ModelSpec.mem_Omega (Invariance.toModelSpec D hD ss) S).mpr hS
     have hFS : 0 < FTable D ss ss.J S.card :=
       (Invariance.FTable_pos_iff D hD ss ss.J S.card hS).mpr
         (Finset.card_le_card (fun x _ =>
