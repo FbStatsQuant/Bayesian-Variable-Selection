@@ -11,17 +11,23 @@ and from \citet{Durrett2019} only the product measure (Theorem~1.7.1), Fubini's 
 characteristic function of the standard normal law (Example~3.3.5) and L\'evy's continuity theorem in $\mathbb R^d$
 (Theorem~3.10.5), which gives the Gaussian limit criterion of Lemma~\ref{A6:lemGauss}.
 
+The section is organised as follows. Section~\ref{A6:setting} fixes the setting, the notation and the reading of the
+assumptions. Sections~\ref{A6:pos}--\ref{A6:resc} give the lemmas on the weights, on the random numbers, on the
+structure of one island, on the moves and on the martingale decomposition. Sections~\ref{A6:part1}--\ref{A6:part5}
+prove parts~1--5 of the theorem at a fixed calibration. Sections~\ref{A6:random}, \ref{A6:guard} and~\ref{A6:worst}
+prove its paragraphs on random calibration, on guarded delivery and on the worst case.
+
 % ===================================================================================================================
 \subsubsection{Setting, notation and the reading of the assumptions}\label{A6:setting}
 
 \paragraph{Objects of the statement.}
-They are those of Section~\ref{sec:model}: the standardised design $X$ and its columns $X_S$; $G_S$, $z_S$, $H_S$, $Q_S$ of~\eqref{eq:HS}; $a_0=b_0=0.01$, $m$, $\varpi$, $w$ of~\eqref{eq:score};
+The objects of the statement are those of Section~\ref{sec:model}: the standardised design $X$ and its columns $X_S$; $G_S$, $z_S$, $H_S$, $Q_S$ of~\eqref{eq:HS}; $a_0=b_0=0.01$, $m$, $\varpi$, $w$ of~\eqref{eq:score};
 $Z$, $\PIP_j$ of~\eqref{eq:posterior}, with $\pi(S)=\varpi(S)m(S)/Z$; $\mathrm{HPM}$, $\mathrm{MPM}$, $\succ$ of~\eqref{eq:summaries}; $r$, $\gamma_0$, $\bar Z_0$, $\pi_0$, $d$ of~\eqref{eq:start};
 $M_n$ of~\eqref{eq:Mn}; the recursion~\eqref{eq:recursion} and the backward sampler described after it, which Lemma~\ref{A6:lem0} restates with $F_b$, $k$, $j$ for $\Phi_b$, $a$, $u$.
 Here $p$ stands for $\pret$ and $y$ for $\ty$ (the standardised response), so $K=\min(p,\lfloor n/2\rfloor)$ and
 $\Omega=\{S\subseteq[p]:\lvert S\rvert\le K\}$; $J$ is the number of blocks. A temperature is written $\varphi\in[0,1]$ ($\xi$ in the text after~\eqref{eq:start}):
 $\gamma_\varphi=\gamma_0e^{\varphi d}$ on $\Omega$, $\gamma_\varphi=0$ outside, $q_\varphi\propto\gamma_\varphi$, so $q_0=\pi_0$ and $q_1=\pi$.
-The blocks partition $[p]$; the neighbourhoods $N(\cdot)$ form a symmetric graph ($l\in N(j)$ iff $j\in N(l)$, $j\notin N(j)$); $B\ge0$ is an
+The blocks partition $[p]$; the neighbourhoods $N(\cdot)$ form a symmetric graph ($l\in N(j)$ if and only if $j\in N(l)$, $j\notin N(j)$); $B\ge0$ is an
 integer; all three depend on the data only, and the proof allows any $B$, any partition and any symmetric graph.
 
 \begin{lemma}[Backward sampler]\label{A6:lem0}
@@ -117,7 +123,7 @@ $\{(\xi,u):C_{y-1}(x,\xi)\le u<C_y(x,\xi)\}$ is a Borel subset of $\mathsf G_T\t
 this is used only in Section~\ref{A6:random}.
 \item \textbf{(C4) A bound on the number of draws.} For fixed $(T,N,L)$ the island makes at most $\bar\kappa=\bar\kappa(T,N,L)$ draws: at most
 $1+2J$ per call of the backward sampler, $N$ ancestor draws per stage, and at most $(m_\ast-1)+p+3+3B+(2+2J)$ per round, for $N$ start draws
-and $N(T+L+4)$ rounds. So it reads at most $\bar\kappa$ entries of its stream.
+and $N(T+L+4)$ rounds. Hence it reads at most $\bar\kappa$ entries of its stream.
 \end{itemize}
 The compulsory scoring of the start draws and the independence proposals (S5) is a deterministic function of the results, and so is the
 recording (S4). The time guard (S6) is used only in Section~\ref{A6:guard}.
@@ -127,7 +133,7 @@ $M:=M_n$ and $c:=1/M$. Until Section~\ref{A6:random} the data and the calibratio
 function $g$ and a kernel $P$: $\mu(g)=\sum_x\mu(x)g(x)$, $Pg(x)=\sum_yP(x,y)g(y)$, $\mu P(y)=\sum_x\mu(x)P(x,y)$ and $\lVert g\rVert_\infty=\max\lvert g\rvert$.
 All results of one island at a fixed calibration take values in finite sets, so conditional expectations given their history are finite sums.
 The elementary inequalities used without comment are Markov's, $\P(Y\ge a)\le\E Y/a$ for $Y\ge0$, $a>0$ (from $a\mathbf 1\{Y\ge a\}\le Y$);
-Cauchy--Schwarz; the union bound; $1+w\le e^w$; and $(1-x)^D\le e^{-Dx}$ for $x\in[0,1]$.
+the Cauchy--Schwarz inequality; the union bound; $1+w\le e^w$; and $(1-x)^D\le e^{-Dx}$ for $x\in[0,1]$.
 
 % ===================================================================================================================
 \subsubsection{Positive weights}\label{A6:pos}
@@ -161,9 +167,9 @@ $Z=m(\emptyset)\sum_\Omega\gamma_0e^d=m(\emptyset)\bar Z_0\pi_0(e^d)$. Dividing 
 
 \begin{proof}[Proof of Lemma~\ref{A6:lem0}]
 By induction on $b$, $F_b(k)$ is the sum of $\prod_{b'\le b}r(U_{b'})$ over all choices $U_{b'}\subseteq C_{b'}$, $b'\le b$, of total size $k$: split on
-the size $j$ of the last block, which gives $e_b(j)F_{b-1}(k-j)$. Each such subset has size at most $k\le K$. So
+the size $j$ of the last block, which gives $e_b(j)F_{b-1}(k-j)$. Each such subset has size at most $k\le K$. Hence
 $F_J(k)=\sum_{\lvert S\rvert=k}\prod_br(S\cap C_b)$ and
-$D_0=\sum_{S\in\Omega}w(\lvert S\rvert)\prod_br(S\cap C_b)=\bar Z_0\sum_{k\le K}\binom pkw(k)$. All $r>0$ (Lemma~\ref{A6:lemP}). So $D_0>0$; $e_b(j)>0$ for $0\le j\le\min(\lvert C_b\rvert,K)$; and $F_b(s_b)>0$ at every value $s_b$ that the
+$D_0=\sum_{S\in\Omega}w(\lvert S\rvert)\prod_br(S\cap C_b)=\bar Z_0\sum_{k\le K}\binom pkw(k)$. All $r>0$ (Lemma~\ref{A6:lemP}). Hence $D_0>0$; $e_b(j)>0$ for $0\le j\le\min(\lvert C_b\rvert,K)$; and $F_b(s_b)>0$ at every value $s_b$ that the
 sampler reaches with positive probability, because a value drawn with positive probability has a positive numerator $w(k)F_J(k)$ or
 $e_{b+1}(j)F_b(s_b)$. The probability of the outcome $(k,(j_b),(U_b))$ is
 \[
@@ -177,7 +183,7 @@ $w(\lvert s\rvert)\prod_br(s\cap C_b)/D_0=\gamma_0(s)/\bar Z_0=\pi_0(s)$.
 % ===================================================================================================================
 \subsubsection{Fresh variates, freezing, product structure}\label{A6:fresh}
 
-Let $U_1,U_2,\dots$ be iid $U[0,1)$ and $\mathcal G_n=\sigma(U_1,\dots,U_n)$, $\mathcal G_0$ trivial. A \textbf{stopping index} is a random
+Let $U_1,U_2,\dots$ be iid $U[0,1)$ and $\mathcal G_n=\sigma(U_1,\dots,U_n)$, $\mathcal G_0$ trivial. A \emph{stopping index} is a random
 variable $\tau$ with values in $\{0,1,2,\dots\}$ such that $\{\tau=n\}\in\mathcal G_n$ for every $n$; $\mathcal G_\tau$ is the collection of
 events $A$ with $A\cap\{\tau=n\}\in\mathcal G_n$ for every $n$.
 
@@ -212,7 +218,7 @@ theorem \citep[Theorem~1.7.2]{Durrett2019} gives that $\bar g$ is measurable and
 (c) Let $\tau_i$ be the number of entries of the stream read before draw $i$ ($\tau_1=0$). By induction $\tau_i$ is a stopping index and
 $Y_1,\dots,Y_{i-1}$ are $\mathcal G_{\tau_i}$-measurable: the kind and the input $x_{i-1}$ of draw $i-1$, and the number of entries it reads,
 one or none ((M2)(i)), are functions of $Y_1,\dots,Y_{i-2}$; if it reads one, $Y_{i-1}$ is a Borel function of $U_{\tau_{i-1}+1}$ on each event
-where the kind and the input are fixed (C2). So $\{\tau_i=n\}$ and the value of $Y_{i-1}$ on it are decided by $U_1,\dots,U_n$. Now the kind
+where the kind and the input are fixed (C2). Hence $\{\tau_i=n\}$ and the value of $Y_{i-1}$ on it are decided by $U_1,\dots,U_n$. Now the kind
 and the input $x_i$ of draw $i$ are $\mathcal G_{\tau_i}$-measurable with finitely many values. If draw $i$ reads no entry, its result is the
 single outcome, of stated probability one. If it reads one, then for $A\in\mathcal G_{\tau_i}$, summing over the values $(k,x)$ of the kind and
 the input and using (a) with one entry and the Borel set $[C_{y-1}(x,\mathfrak c),C_y(x,\mathfrak c))$,
@@ -231,7 +237,7 @@ probability $1/m_\ast!$ and the independence step contains one call of the backw
 
 One island and its calibration are fixed in Sections~\ref{A6:struct}--\ref{A6:part2}. Let $\mathcal F_{-1}$ be trivial. For $0\le t<T$ let
 $\mathcal F_t$ be generated by the results of all operations of this island up to the end of the stage-$t$ rounds (for $t=0$: the start draws),
-and let $\mathcal F_T$ be generated by all its operations. Put $\AsixT_t:=K_{\xi_t}$ for $t<T$ and $\AsixT_T:=\mathbf K_T$.
+and let $\mathcal F_T$ be generated by all its operations. Let $\AsixT_t:=K_{\xi_t}$ for $t<T$ and $\AsixT_T:=\mathbf K_T$.
 
 \begin{lemma}[Structure]\label{A6:lem2}
 \begin{itemize}[nosep]
@@ -254,18 +260,18 @@ $(a_i,\rho_i)_{i\le N}$ given $\mathcal F_{t-1}$ is
 \[
 \prod_iw_{a_i}\cdot\prod_i\mathbf R_{\xi_t}(X_{t-1}^{a_i},\rho_i)=\prod_i\big[w_{a_i}\mathbf R_{\xi_t}(X_{t-1}^{a_i},\rho_i)\big],
 \]
-a product over $i$ of one $\mathcal F_{t-1}$-measurable law. So the pairs $(A_t^i,\rho_t^i)$ are conditionally iid, and $X_t^i$, the end state of
+a product over $i$ of one $\mathcal F_{t-1}$-measurable law. Hence the pairs $(A_t^i,\rho_t^i)$ are conditionally iid, and $X_t^i$, the end state of
 $\rho_t^i$, has conditional law $\sum_kw_kK_{\xi_t}(X_{t-1}^k,\cdot)$.
 
 (P2), $t=T$. The operations after $\mathcal F_{T-1}$ are $A_T^{1:N}$ and then, for $s=0,\dots,L+4$ and $i=1,\dots,N$, the round $\rho_{T+s}^i$,
 whose input is the end state of $\rho_{T+s-1}^i$ (for $s=0$: $X_{T-1}^{A_T^i}$), a quantity of slot $i$ only. As for $t<T$, the joint
 conditional probability regrouped by slot is $\prod_i\big[w_{a_i}\prod_{s=0}^{L+4}\mathbf R_1(\mathrm{end}(\rho^i_{T+s-1}),\rho^i_{T+s})\big]$,
-whose bracket summed over $a_i$ is $\sum_kw_k\mathbf K_T(X_{T-1}^k,\cdot)$; so the terminal records are conditionally iid with law $\Phi_T$.
+whose bracket summed over $a_i$ is $\sum_kw_k\mathbf K_T(X_{T-1}^k,\cdot)$; hence the terminal records are conditionally iid with law $\Phi_T$.
 The interleaving of the particles in the order of execution does not matter.
 
 (P3) Order the $D$ calls of the backward sampler by execution. The $k$-th call belongs to a fixed operation (a start draw or a fixed round),
 each round containing exactly one call (S3 (iv)). By Lemma~\ref{A6:lem1}(c), given the results of all earlier elementary draws, which include the
-earlier calls, its result has law $\pi_0$. So $\P(\text{draws}=(s_1,\dots,s_D))=\prod_k\pi_0(s_k)$.
+earlier calls, its result has law $\pi_0$. Hence $\P(\text{draws}=(s_1,\dots,s_D))=\prod_k\pi_0(s_k)$.
 \end{proof}
 
 % ===================================================================================================================
@@ -277,7 +283,7 @@ leaves $q_\varphi$ invariant, and $q_\varphi K_\varphi=q_\varphi$.
 \end{lemma}
 
 \begin{proof}
-Write $\gamma=\gamma_\varphi$; $\gamma>0$ on $\Omega$ (Lemma~\ref{A6:lemP}) and $q_\varphi=\gamma/\sum_\Omega\gamma$. A kernel $P$ is reversible if
+We write $\gamma=\gamma_\varphi$; $\gamma>0$ on $\Omega$ (Lemma~\ref{A6:lemP}) and $q_\varphi=\gamma/\sum_\Omega\gamma$. A kernel $P$ is reversible if
 $\gamma(S)P(S,S')=\gamma(S')P(S',S)$ for all $S\ne S'$; summing over $S$ gives $q_\varphi P=q_\varphi$.
 
 \emph{Gibbs $j$.} Let $S^+=S\cup\{j\}$ and $S^-=S\setminus\{j\}$. $S^-\in\Omega$, so the denominator of $o_j$ is positive. If $S^+\notin\Omega$ then
@@ -291,7 +297,7 @@ and the pair $(j,l)$ is determined by $(S,S')$: $\{j\}=S\setminus S'$, $\{l\}=S'
 \begin{itemize}[nosep]
 \item Uniform swap. If $\lvert S\rvert=k\notin\{0,p\}$: $\kappa(S,S')=\frac1{k(p-k)}=\kappa(S',S)$, and the ratio is $\gamma(S')/\gamma(S)$, as in (S3)(ii).
 \item Neighbour swap. $\kappa(S,S')=\frac1k\cdot\frac1{\lvert N(j)\setminus S\rvert}$ if $l\in N(j)$, and $0$ otherwise. The reverse move picks $l$ (probability $1/k$), then $j$ in $N(l)\setminus S'$.
-The graph is symmetric, so $l\in N(j)$ iff $j\in N(l)$, and $j\notin S'$; hence $\kappa(S',S)=\frac1k\cdot\frac1{\lvert N(l)\setminus S'\rvert}>0$ if $l\in N(j)$, and both are zero otherwise.
+The graph is symmetric, so $l\in N(j)$ if and only if $j\in N(l)$, and $j\notin S'$; hence $\kappa(S',S)=\frac1k\cdot\frac1{\lvert N(l)\setminus S'\rvert}>0$ if $l\in N(j)$, and both are zero otherwise.
 The ratio is $\frac{\gamma(S')}{\gamma(S)}\cdot\frac{\lvert N(j)\setminus S\rvert}{\lvert N(l)\setminus S'\rvert}$, as in (S3)(iii).
 \item Independence. $\kappa(S,S')=\pi_0(S')>0$ (I3), and $\frac{\gamma(S')\pi_0(S)}{\gamma(S)\pi_0(S')}=e^{\varphi[d(S')-d(S)]}$ because
 $\gamma=\gamma_0e^{\varphi d}$ and $\pi_0\propto\gamma_0$, as in (S3)(iv).
@@ -311,7 +317,7 @@ Let $x_0\sim\pi$, run $L+5$ rounds at temperature one from $x_0$, and let $\bar\
 \begin{proof}
 (a) In the first round the order $\sigma$ is drawn uniformly whatever $x_0$ is (S3), so $\sigma$ and $x_0$ are independent. Given $\sigma$,
 $x_0\sim\pi$ and $x_1,\dots,x_{m_\ast}$ is a Markov chain with the kernels of steps $\sigma(1),\dots,\sigma(m_\ast)$, each $\pi$-invariant at
-$\varphi=1$ (Lemma~\ref{A6:lem3}, $q_1=\pi$). So given $\sigma$ every $x_k$ has law $\pi$, in particular the one at position $\sigma^{-1}(\ell)-1$,
+$\varphi=1$ (Lemma~\ref{A6:lem3}, $q_1=\pi$). Hence given $\sigma$ every $x_k$ has law $\pi$, in particular the one at position $\sigma^{-1}(\ell)-1$,
 a function of $\sigma$; averaging over $\sigma$ keeps the law $\pi$. The end state has law $\pi$ too, and the next order is drawn independently of
 everything before. Induction over the rounds.
 
@@ -325,7 +331,7 @@ $\bar\pi(h_j)=\frac14\sum_u\pi(o_j)=\PIP_j$.
 % ===================================================================================================================
 \subsubsection{Rescaling, exact values, martingale decomposition}\label{A6:resc}
 
-Put $\Delta_t=\xi_t-\xi_{t-1}$, so $\sum_t\Delta_t=1$, and $\bar G_t:=e^{\Delta_t(d-b)}=e^{-\Delta_tb}G_t\in(0,1]$. Let
+Let $\Delta_t=\xi_t-\xi_{t-1}$, so $\sum_t\Delta_t=1$, and $\bar G_t:=e^{\Delta_t(d-b)}=e^{-\Delta_tb}G_t\in(0,1]$. Let
 $\eta_t:=N^{-1}\sum_i\delta_{X_t^i}$ for $0\le t\le T$, and
 \[
 z_0:=1,\qquad z_t:=\prod_{s=1}^t\eta_{s-1}(\bar G_s)\in(0,1].
@@ -335,7 +341,7 @@ Then $\hat Z_r=m(\emptyset)\bar Z_0\,e^b\,z_T$, and with $Z=m(\emptyset)\bar Z_0
 W_r=\frac{\hat Z_r}{Z}=\frac{e^bz_T}{\pi_0(e^d)}=M\,z_T=\frac{z_T}{c}.
 \end{equation}
 The ancestor probabilities are unchanged if $G_t$ is replaced by $\bar G_t$. Let $E_t:=\Omega$ for $t<T$ and $E_T:=\mathfrak P$. For $1\le t\le T$
-and $g:E_t\to\mathbb R$ let $Q_tg:=\bar G_t\cdot\AsixT_tg$, a function on $\Omega$. For $0\le s\le T$ and $g:E_s\to\mathbb R$ put
+and $g:E_t\to\mathbb R$ let $Q_tg:=\bar G_t\cdot\AsixT_tg$, a function on $\Omega$. For $0\le s\le T$ and $g:E_s\to\mathbb R$ let
 $\Gamma_s(g):=\pi_0Q_1\cdots Q_s\,g$ ($\Gamma_0=\pi_0$) and $\zeta_s:=\Gamma_s(1)$. By (P2), for $t\ge1$,
 \begin{equation}\label{A6:e-Phi}
 \Phi_t(g)=\frac{\eta_{t-1}(Q_tg)}{\eta_{t-1}(\bar G_t)};\qquad\text{put also }\Phi_0:=\pi_0.
@@ -361,7 +367,7 @@ The last claim is Lemma~\ref{A6:lem4}(c).
 \end{proof}
 
 \paragraph{Backward functions.}
-Fix a horizon $0\le s\le T$ and $g:E_s\to\mathbb R$. Put $H_s:=g$ and $H_{t-1}:=Q_tH_t$ for $t=s,\dots,1$. Then $H_t$ is a function on $E_t$ and
+Fix a horizon $0\le s\le T$ and $g:E_s\to\mathbb R$. Let $H_s:=g$ and $H_{t-1}:=Q_tH_t$ for $t=s,\dots,1$. Then $H_t$ is a function on $E_t$ and
 $\Gamma_t(H_t)=\Gamma_s(g)$ for all $t\le s$. Since $\AsixT_t$ averages and $\bar G_t\in(0,1]$ multiplies,
 \begin{equation}\label{A6:e-H}
 \lVert H_t\rVert_\infty\le\lVert g\rVert_\infty;\qquad\text{if }l\le g\le u\text{ with }l\le0\le u,\text{ then }l\le H_t\le u\text{ for all }t\le s.
@@ -388,7 +394,7 @@ For $t\ge1$, by \eqref{A6:e-Phi},
 \begin{equation}\label{A6:e-tele}
 z_t\Phi_t(H_t)=z_{t-1}\eta_{t-1}(\bar G_t)\cdot\frac{\eta_{t-1}(Q_tH_t)}{\eta_{t-1}(\bar G_t)}=z_{t-1}\eta_{t-1}(H_{t-1}),
 \end{equation}
-and $z_0\Phi_0(H_0)=\pi_0(H_0)=\Gamma_s(g)$. So $\sum_{t=0}^sU_t=\sum_{t=0}^s\{z_t\eta_t(H_t)-z_t\Phi_t(H_t)\}$ telescopes to
+and $z_0\Phi_0(H_0)=\pi_0(H_0)=\Gamma_s(g)$. Hence $\sum_{t=0}^sU_t=\sum_{t=0}^s\{z_t\eta_t(H_t)-z_t\Phi_t(H_t)\}$ telescopes to
 $z_s\eta_s(H_s)-\Gamma_s(g)$. This is (a), and (d) is the same sum stopped at $t-1$. (b) is Lemma~\ref{A6:lem2} (P1), (P2): $z_t$ and $\Phi_t$ are
 functions of $X_0,\dots,X_{t-1}$. (c) follows from (b); for $t'<t$, $\E[U_{t'}U_t]=\E\big[U_{t'}\E[U_t\mid\mathcal F_{t-1}]\big]=0$.
 \end{proof}
@@ -396,7 +402,7 @@ functions of $X_0,\dots,X_{t-1}$. (c) follows from (b); for $t'<t$, $\E[U_{t'}U_
 % ===================================================================================================================
 \subsubsection{Part 1}\label{A6:part1}
 
-Take $s=T$. With $g=1$: $z_T\eta_T(1)=z_T$, and Lemma~\ref{A6:lem6}(a), (c) with Lemma~\ref{A6:lem5} give $\E\,z_T=\Gamma_T(1)=c$; by \eqref{A6:e-W},
+We take $s=T$. With $g=1$: $z_T\eta_T(1)=z_T$, and Lemma~\ref{A6:lem6}(a), (c) with Lemma~\ref{A6:lem5} give $\E\,z_T=\Gamma_T(1)=c$; by \eqref{A6:e-W},
 $\E W_r=1$. With $g=h_j$: $z_T\eta_T(h_j)=z_T\widehat{\mathrm{PIP}}_{r,j}$ and
 $\E[z_T\widehat{\mathrm{PIP}}_{r,j}]=\Gamma_T(h_j)=c\,\PIP_j$; divide by $c$.
 Linearity gives $\E W=1$ with any dependence between islands. Since $\hat Z>0$, Markov's inequality gives
@@ -406,12 +412,12 @@ $\P(a\hat Z>Z)=\P(W>1/a)\le a\,\E W=a$. By \eqref{A6:e-W} and $0<z_T\le1$, $0<W_
 \subsubsection{Part 2}\label{A6:part2}
 
 \paragraph{Variance.}
-Take $s=T$, $g=1$. By \eqref{A6:e-H}, $0\le H_t\le1$. Since $H_T=1$, $U_T=0$. By Lemma~\ref{A6:lem6}(a), (c), $\Var(z_T)=\sum_{t=0}^{T-1}\E\,U_t^2$.
+We take $s=T$, $g=1$. By \eqref{A6:e-H}, $0\le H_t\le1$. Since $H_T=1$, $U_T=0$. By Lemma~\ref{A6:lem6}(a), (c), $\Var(z_T)=\sum_{t=0}^{T-1}\E\,U_t^2$.
 For $t\le T-1$, using $0<z_t\le1$ and $0\le H_t\le1$ (so $z_t^2H_t^2\le z_tH_t$) in Lemma~\ref{A6:lem6}(c),
 \[
 N\,\E[U_t^2\mid\mathcal F_{t-1}]=z_t^2\Phi_t(H_t^2)-m_t^2\le z_t\Phi_t(H_t)-m_t^2=m_t-m_t^2 .
 \]
-Put $A_t:=\sum_{r<t}\E\,U_r^2$, $A_0=0$. By Lemma~\ref{A6:lem6}(d) and Lemma~\ref{A6:lem5}, $m_t=c+\sum_{r<t}U_r$, so $\E m_t=c$ and
+Let $A_t:=\sum_{r<t}\E\,U_r^2$, $A_0=0$. By Lemma~\ref{A6:lem6}(d) and Lemma~\ref{A6:lem5}, $m_t=c+\sum_{r<t}U_r$, so $\E m_t=c$ and
 $\E m_t^2=c^2+A_t$. Taking expectations,
 \[
 N\,\E\,U_t^2\le c(1-c)-A_t,\qquad A_{t+1}\le(1-1/N)A_t+c(1-c)/N .
@@ -441,7 +447,7 @@ If $U_T=0$, as for $f=1$, then $T+1$ can be replaced by $T$.
 \end{lemma}
 
 \begin{proof}
-Take $s=T$, $g=f$. By \eqref{A6:e-H} every $H_t$ has values in $[l,u]$. By Lemma~\ref{A6:lem6}(b), given $\mathcal F_{t-1}$, $\lambda U_t$ is a sum of $N$
+We take $s=T$, $g=f$. By \eqref{A6:e-H} every $H_t$ has values in $[l,u]$. By Lemma~\ref{A6:lem6}(b), given $\mathcal F_{t-1}$, $\lambda U_t$ is a sum of $N$
 independent centred terms, each $\lambda z_t/N$ times a variable with values in an interval of length at most one. Lemma~\ref{A6:lemHoeff} and
 $z_t\le1$ give $\E[e^{\lambda U_t}\mid\mathcal F_{t-1}]\le\exp\{N\lambda^2z_t^2/(8N^2)\}\le e^{\lambda^2/(8N)}$. As $U_0,\dots,U_{t-1}$ are
 $\mathcal F_{t-1}$-measurable, $\E\,e^{\lambda\sum_{r\le t}U_r}\le e^{\lambda^2/(8N)}\,\E\,e^{\lambda\sum_{r<t}U_r}$; by induction
@@ -481,7 +487,7 @@ A_t:=z_t\eta_t(H_t^{h}),\qquad B_t:=z_t\eta_t(H_t^{1-h}),\qquad A_{-1}:=cP,\quad
 \end{lemma}
 
 \begin{proof}
-(a) Write $x:=H_t^h$ and $y:=H_t^{1-h}$, functions on $E_t$. By \eqref{A6:e-H} both are nonnegative and, by linearity, $x+y=H_t^1\le1$. So at every point $(x,y)$
+(a) We write $x:=H_t^h$ and $y:=H_t^{1-h}$, functions on $E_t$. By \eqref{A6:e-H} both are nonnegative and, by linearity, $x+y=H_t^1\le1$. Hence at every point $(x,y)$
 lies in the triangle $\Delta$ with vertices $(0,0),(1,0),(0,1)$, and $(x,y)=(1-x-y)(0,0)+x(1,0)+y(0,1)$. Fix $z\in(0,1]$. As $(x,y)\mapsto e^{z(ux-vy)}$ is convex,
 \[
 e^{z(ux-vy)}\le(1-x-y)+x\,e^{zu}+y\,e^{-zv}=1+x(e^{zu}-1)-y(1-e^{-zv})\le1+z\big[x(e^u-1)-y(1-e^{-v})\big]\quad\text{on }\Delta;
@@ -495,20 +501,20 @@ where the power keeps the inequality because the brace on the right is at least 
 $z_t\Phi_t(H_t^h)=z_{t-1}\eta_{t-1}(H_{t-1}^h)=A_{t-1}$ for $t\ge1$; for $t=0$ it is $\pi_0(H_0^h)=\Gamma_T(h)=c\,\bar\pi(h)=A_{-1}$ (Lemma~\ref{A6:lem5}).
 Likewise for $y$ and $B_{t-1}$, with $\Gamma_T(1-h)=c(1-P)$. Finally $1+w\le e^w$.
 
-(b) Let $\psi_+(u):=e^u-1$ and $\psi_-(v):=1-e^{-v}$, both increasing and nonnegative on $[0,\infty)$. Put $u_t:=u$, $v_t:=v$, $u_{r-1}:=\psi_+(u_r)$,
+(b) Let $\psi_+(u):=e^u-1$ and $\psi_-(v):=1-e^{-v}$, both increasing and nonnegative on $[0,\infty)$. Let $u_t:=u$, $v_t:=v$, $u_{r-1}:=\psi_+(u_r)$,
 $v_{r-1}:=\psi_-(v_r)$. As $A_{r-1}$, $B_{r-1}$ are $\mathcal F_{r-1}$-measurable, taking expectations in \eqref{A6:e-ex} at $r$ with $(u_r,v_r)$ gives
 $\E\,e^{N(u_rA_r-v_rB_r)}\le\E\,e^{N(u_{r-1}A_{r-1}-v_{r-1}B_{r-1})}$ for $r=t,\dots,0$. The last right side is the constant $e^{Nc[Pu_{-1}-(1-P)v_{-1}]}$,
 with $u_{-1}=\psi_+^{(k)}(u)$ and $v_{-1}=\psi_-^{(k)}(v)$, the $k$-fold iterates. It remains to show, for every integer $j\ge0$,
 \begin{equation}\label{A6:e-psi}
 \psi_+^{(j)}(u)\le\frac{u}{1-ju/2}\quad\text{for all }0\le u<2/j\ (\text{all }u\ge0\text{ if }j=0),\qquad \psi_-^{(j)}(v)\ge\frac{v}{1+jv}\quad\text{for all }v\ge0.
 \end{equation}
-First, $e^u\le(2+u)/(2-u)$ on $[0,2)$: $\log(2+u)-\log(2-u)-u$ vanishes at $0$ and has derivative $4/(4-u^2)-1\ge0$. So $\psi_+(u)\le2u/(2-u)=u/(1-u/2)$
+First, $e^u\le(2+u)/(2-u)$ on $[0,2)$: $\log(2+u)-\log(2-u)-u$ vanishes at $0$ and has derivative $4/(4-u^2)-1\ge0$. Hence $\psi_+(u)\le2u/(2-u)=u/(1-u/2)$
 on $[0,2)$. Second, $e^v\ge1+v$ gives $\psi_-(v)\ge1-1/(1+v)=v/(1+v)$. Now induct on $j$; $j=0$, $u=0$ and $v=0$ are trivial. Suppose the first bound holds
 at level $j$ and let $0<u<2/(j+1)$. Then $u<2/j$, so $\psi_+^{(j)}(u)\le w:=u/(1-ju/2)$, and $w<2$ because $(j+1)u<2$. As $\psi_+$ is increasing,
 $\psi_+^{(j+1)}(u)\le\psi_+(w)\le w/(1-w/2)=u/(1-(j+1)u/2)$, since $1/\{w/(1-w/2)\}=1/w-1/2=1/u-(j+1)/2$. If $\psi_-^{(j)}(v)\ge w:=v/(1+jv)$, then
 $\psi_-^{(j+1)}(v)\ge\psi_-(w)\ge w/(1+w)=v/(1+(j+1)v)$, since $1/\{w/(1+w)\}=1/w+1=1/v+j+1$. As $P\ge0$ and $1-P\ge0$, \eqref{A6:e-psi} with $j=k$ gives \eqref{A6:e-exb}.
 
-(c) Take $t=T-1$ in (b), so $k=T$. If $h\equiv1$, then $P=1$, $B_{T-1}=0$ and, by \eqref{A6:e-tele} with $H_T^1=1$, $A_{T-1}=z_T\Phi_T(1)=z_T$, so (b)
+(c) We take $t=T-1$ in (b), so $k=T$. If $h\equiv1$, then $P=1$, $B_{T-1}=0$ and, by \eqref{A6:e-tele} with $H_T^1=1$, $A_{T-1}=z_T\Phi_T(1)=z_T$, so (b)
 with $v=0$ is the first bound. If $h\equiv0$, then $P=0$, $A_{T-1}=0$ and $B_{T-1}=z_T$, so (b) with $u=0$ is the second.
 \end{proof}
 
@@ -517,16 +523,16 @@ with $v=0$ is the first bound. If $h\equiv0$, then $P=0$, $A_{T-1}=0$ and $B_{T-
 \[
 \P(W_r\ge1+\delta)=\P\big(z_T\ge c(1+\delta)\big)\le e^{-Nuc(1+\delta)}\,\E\,e^{Nuz_T}\le\exp\Big\{-\frac{2Nc}{T}\Big[\sigma(1+\delta)-\frac{\sigma}{1-\sigma}\Big]\Big\},
 \]
-with $\sigma:=Tu/2\in(0,1)$. Take $\sigma=1-1/\beta$ with $\beta:=\sqrt{1+\delta}>1$. Then
+with $\sigma:=Tu/2\in(0,1)$. We take $\sigma=1-1/\beta$ with $\beta:=\sqrt{1+\delta}>1$. Then
 $\sigma(1+\delta)-\sigma/(1-\sigma)=(1-1/\beta)(\beta^2-\beta)=(\beta-1)^2$. This is the second bound of Part 2.
 
-\emph{Lower.} Let $a\in(0,1)$ and $v>0$. By \eqref{A6:e-exc}, $\P(W_r\le a)=\P(z_T\le ca)\le e^{Nvca}\,\E\,e^{-Nvz_T}\le\exp\{-Nc[v/(1+Tv)-va]\}$. Take $v$ with
+\emph{Lower.} Let $a\in(0,1)$ and $v>0$. By \eqref{A6:e-exc}, $\P(W_r\le a)=\P(z_T\le ca)\le e^{Nvca}\,\E\,e^{-Nvz_T}\le\exp\{-Nc[v/(1+Tv)-va]\}$. We take $v$ with
 $1+Tv=a^{-1/2}$. Then $v/(1+Tv)-va=v\sqrt a(1-\sqrt a)=(1-\sqrt a)^2/T$. This is the third bound.
 
 \emph{Pooled, independent islands.} Let $S_z:=\sum_rz_T^{(r)}$, so $W=S_z/(Rc)$. By independence and \eqref{A6:e-exc}, $\E\,e^{NuS_z}\le\exp\{RNcu/(1-Tu/2)\}$
 and $\E\,e^{-NvS_z}\le\exp\{-RNcv/(1+Tv)\}$; the two computations above with $S_z$, $Rc$ in place of $z_T$, $c$ give the same bounds with $RN$ in place of $N$.
 
-\emph{Any dependence.} For $W_\ast\in\{W_r,W\}$: $0<W_\ast\le M$ and $\E W_\ast=1$ (Part 1). So
+\emph{Any dependence.} For $W_\ast\in\{W_r,W\}$: $0<W_\ast\le M$ and $\E W_\ast=1$ (Part 1). Hence
 $1=\E W_\ast\le a\,\P(W_\ast\le a)+M\,\P(W_\ast>a)=M-(M-a)\P(W_\ast\le a)$, that is $\P(W_\ast\le a)\le(M-1)/(M-a)$. \qed
 
 % ===================================================================================================================
@@ -552,7 +558,7 @@ $\{\widehat{\mathrm{PIP}}_{r,j}>a\}=\{\eta_T(f)>0\}=\{z_T\eta_T(f)>0\}\subseteq\
 $e^{-2Nc^2s^2/(T+1)}$ by Lemma~\ref{A6:lem8}. Lower: $\{\widehat{\mathrm{PIP}}_{r,j}<\PIP_j-s\}=\{\eta_T(1-h_j)>(1-\PIP_j)+s\}$ is the upper event
 with $1-h_j$ in place of $h_j$; $1-h_j$ has values in $[0,1]$ and $\bar\pi(1-h_j)=1-\PIP_j$, so the same argument applies.
 
-(B), inclusion, upper. Let $a:=\PIP_j+s$; if $a\ge1$ the event is empty, so let $a\in(0,1)$, hence $s<1$. Apply Lemma~\ref{A6:lem9} with $h=h_j$, so
+(B), inclusion, upper. Let $a:=\PIP_j+s$; if $a\ge1$ the event is empty, so let $a\in(0,1)$, hence $s<1$. We apply Lemma~\ref{A6:lem9} with $h=h_j$, so
 $P=\PIP_j$ (Lemma~\ref{A6:lem4}(c)), $A_T=z_T\eta_T(h_j)$, $B_T=z_T\eta_T(1-h_j)$, $A_T+B_T=z_T$. Then
 $\{\widehat{\mathrm{PIP}}_{r,j}>a\}=\{\eta_T(h_j)>a\,\eta_T(1)\}=\{(1-a)A_T-aB_T>0\}$.
 Let $k=T+1$, $\lambda:=s/(2k)$, $u:=\lambda(1-a)$, $v:=\lambda a$. Then $ku=s(1-a)/2<1/2$, so $u<2/k$. By Markov's inequality and \eqref{A6:e-exb} at $t=T$,
@@ -589,19 +595,19 @@ $\int_0^\infty4s\,e^{-s^2/\theta}\,ds=2\theta$, applied with $\theta=M^2(T+1)/(2
 \[
 \E\delta^2\le\min\Big\{\frac{M^2(T+1)}{N},\ \frac{8(T+1)M}{N}\Big\}=E_2 .
 \]
-\emph{Bias.} Part 1 gives $\E[W_r\delta]=\E[W_r\widehat{\mathrm{PIP}}_{r,j}]-\PIP_j\,\E W_r=0$. So $\E\delta=\E[(1-W_r)\delta]$ and, by the Cauchy--Schwarz
+\emph{Bias.} Part 1 gives $\E[W_r\delta]=\E[W_r\widehat{\mathrm{PIP}}_{r,j}]-\PIP_j\,\E W_r=0$. Hence $\E\delta=\E[(1-W_r)\delta]$ and, by the Cauchy--Schwarz
 inequality and Part 2, $\lvert\E\delta\rvert\le\sqrt{\Var(W_r)\,\E\delta^2}\le\sqrt{VE_2}$. Also $\E\delta=-\Cov(W_r,\widehat{\mathrm{PIP}}_{r,j})$ and
-$\Var(\widehat{\mathrm{PIP}}_{r,j})\le1/4$, as the variable lies in $[0,1]$; so $\lvert\E\delta\rvert\le\frac12\sqrt V$. With $V\le T(M-1)/N$ and $E_2\le8(T+1)M/N$,
+$\Var(\widehat{\mathrm{PIP}}_{r,j})\le1/4$, as the variable lies in $[0,1]$; hence $\lvert\E\delta\rvert\le\frac12\sqrt V$. With $V\le T(M-1)/N$ and $E_2\le8(T+1)M/N$,
 \[
 \sqrt{VE_2}\le\frac{\sqrt{8T(T+1)M(M-1)}}{N}\le\frac{\sqrt8\,(T+1)M}{N}\le\frac{3(T+1)M}{N}.
 \]
-\emph{Pooled.} $\bar\delta:=\widehat{\mathrm{PIP}}_j-\PIP_j$ is the mean of the $R$ island errors $\delta_r$. So $\bar\delta^2\le R^{-1}\sum_r\delta_r^2$ and
+\emph{Pooled.} $\bar\delta:=\widehat{\mathrm{PIP}}_j-\PIP_j$ is the mean of the $R$ island errors $\delta_r$. Hence $\bar\delta^2\le R^{-1}\sum_r\delta_r^2$ and
 $\E\bar\delta^2\le E_2$; and $\lvert\E\bar\delta\rvert\le R^{-1}\sum_r\lvert\E\delta_r\rvert$ satisfies the same bias bounds. \qed
 
 % ===================================================================================================================
 \subsubsection{Part 4}\label{A6:part4}
 
-Let $S\in\Omega$. By (S5) every start draw and every independence proposal of every island enters the scored set $\Sc$. So for each island $r$,
+Let $S\in\Omega$. By (S5) every start draw and every independence proposal of every island enters the scored set $\Sc$. Hence for each island $r$,
 $\{S\notin\Sc\}\subseteq\{\text{no draw from }\pi_0\text{ of island }r\text{ equals }S\}$. By (I5) and (S3)(iv) the island makes exactly $D$ such draws, and by
 Lemma~\ref{A6:lem2} (P3) they are iid $\pi_0$, so the event on the right has probability $\le\{1-\pi_0(S)\}^{D}$; one island, with no independence,
 gives $\P(S\notin\Sc)\le\{1-\pi_0(S)\}^{D}$. For independent islands the $R$ events are functions of different independent streams (M3), so
@@ -736,7 +742,7 @@ $\widehat{\mathrm{PIP}}_{r,j}$, their pooled versions, $\mathcal A_N$, $\tilde V
 Pad the draws to $Y_1,\dots,Y_{\bar\kappa}$ as in Lemma~\ref{A6:lem1}(c), and let $\tau_i$ be the number of entries read before draw $i$. By induction on $i$,
 $(Y_1,\dots,Y_{i-1},\tau_i)$ is a Borel function of $(\xi,U_1,\dots,U_{\bar\kappa})$ with finitely many values. On each of the finitely many Borel sets where it is constant, the kind
 of draw $i$, its input $x$ and $\tau_i=n$ are fixed, and so is the number of entries draw $i$ reads ((M2)(i)). If it reads none, $Y_i$ is constant there. If it reads one, $Y_i=y$
-exactly when $C_{y-1}(x,\xi)\le U_{n+1}<C_y(x,\xi)$, a Borel condition on $(\xi,U_{n+1})$ by (C3). So $(Y_1,\dots,Y_i,\tau_{i+1})$ is Borel with finitely many values. Hence, on each
+exactly when $C_{y-1}(x,\xi)\le U_{n+1}<C_y(x,\xi)$, a Borel condition on $(\xi,U_{n+1})$ by (C3). Hence $(Y_1,\dots,Y_i,\tau_{i+1})$ is Borel with finitely many values. Hence, on each
 of the countably many sets $\mathsf G_T\times\{N\}\times\{L\}$, the quantities named are Borel functions of the grid and of finitely many stream coordinates, so measurable for the
 product $\sigma$-field. $M$, $\PIP_j$, $Z$, $\pi_0$ and $\mathrm{HPM}$ depend on the data only, as the blocks, tables and graph do (I4).
 \end{proof}
@@ -760,7 +766,7 @@ The implication ``if the $\mathrm{HPM}$ is scored then $\widehat{\mathrm{HPM}}=\
 \paragraph{Part 5.}
 Let $N=1,2,\dots$ be a deterministic index. Let $\mathcal G=(\xi,L)$, the grid and the number of burn-in rounds, be a random element of $\bigcup_{T,L}\mathsf G_T\times\{L\}$, the
 same for every $N$, and for each $N$ let the final streams $U^{(N)}$ of the run with $N$ particles be independent of $\mathcal G$; the joint law of the $U^{(N)}$ for different $N$ is
-arbitrary. Write $T(\mathcal G)$, $L(\mathcal G)$ for the numbers of stages and burn-in rounds, and $\Sigma(\mathcal G)$ for the matrix \eqref{A6:e-Sigma} at the grid and $L$ of
+arbitrary. We write $T(\mathcal G)$, $L(\mathcal G)$ for the numbers of stages and burn-in rounds, and $\Sigma(\mathcal G)$ for the matrix \eqref{A6:e-Sigma} at the grid and $L$ of
 $\mathcal G$. The calibration $(\mathcal G,N)$ of the run with $N$ particles is independent of $U^{(N)}$, so the paragraph ``Parts 1--4'' applies to that run; $\mathcal K_N$ denotes its kernel $\mathcal K$, with $U^{(N)}$ in place of $U$.
 
 \emph{(a)--(c).} Fix $s>0$ and let $F_N:=\{\mathcal A_N>s\}$ for the run with $N$ particles. With $\Psi=\mathcal A_N$, \eqref{A6:e-tail} at each fixed calibration gives
@@ -769,7 +775,7 @@ same way. For an integer $\tau\ge1$, integrating over $\{T(\mathcal G)=\tau\}$ g
 The right side is summable in $N$, so the Borel--Cantelli argument of Section~\ref{A6:part5}(a), applied to $F_N\cap\{T(\mathcal G)=\tau\}$, gives
 $\P(\{T(\mathcal G)=\tau\}\cap\bigcap_n\bigcup_{N\ge n}F_N)=0$. Summing over the countably many $\tau$, $\P(\bigcap_n\bigcup_{N\ge n}F_N)=0$, and, as there, $s=1/i$, $i=1,2,\dots$,
 gives $\mathcal A_N\to0$ almost surely, which is (a). For (b), $B_N:=B_{\mathrm{HPM}}^1$ of the run with $N$ particles contains $\{\widehat{\mathrm{HPM}}\ne\mathrm{HPM}\}$ and, by the
-event of Part 4, $\P(B_N\mid\mathcal G)\le\{1-\pi_0(\mathrm{HPM})\}^{N(T+L+5)}\le\{1-\pi_0(\mathrm{HPM})\}^{N}$ almost surely; so $\P(B_N)$ is summable and, by the same argument,
+event of Part 4, $\P(B_N\mid\mathcal G)\le\{1-\pi_0(\mathrm{HPM})\}^{N(T+L+5)}\le\{1-\pi_0(\mathrm{HPM})\}^{N}$ almost surely; hence $\P(B_N)$ is summable and, by the same argument,
 $\widehat{\mathrm{HPM}}=\mathrm{HPM}$ for all large $N$, almost surely. (c) follows from (a) as in Section~\ref{A6:part5}, because $\delta_0$ depends on the data only. An event has
 probability one if and only if its conditional probability given $\mathcal G$ is one almost surely, so (a)--(c) hold conditionally on $\mathcal G$ as well.
 
@@ -781,19 +787,19 @@ with independent islands (for each $N$ the $R$ streams independent of each other
 % ===================================================================================================================
 \subsubsection{Guarded delivery}\label{A6:guard}
 
-Work on a probability space that carries the final streams and whatever drives the clock; the clock may depend on the streams and on the history of the
+We work on a probability space that carries the final streams and whatever drives the clock; the clock may depend on the streams and on the history of the
 run. Fix $N$ and the calibration. The uninterrupted run is the run of Sections~\ref{A6:struct}--\ref{A6:part5} (I5). The guarded ideal call has the same inputs and
 streams, under (I1)--(I4), and differs from it only in that it may stop at a checkpoint (S6). Let $C$ be the event that it returns with completed status.
 
 By Lemma~\ref{A6:lemP} every score is a finite positive number, so under (I1) the uninterrupted run is well defined. By (S6) a checkpoint reads no variate and
 changes no particle, weight, evidence factor, recording or scored model, and on $C$ the call was stopped at no checkpoint and has executed every operation
-of the uninterrupted run with the same variates. The outputs are functions of these operations. So on $C$ the guarded call delivers the outputs
+of the uninterrupted run with the same variates. The outputs are functions of these operations. Hence on $C$ the guarded call delivers the outputs
 $\hat Z_r,\hat Z,\widehat{\mathrm{PIP}}_{r,j},\widehat{\mathrm{PIP}}_j,\widehat{\mathrm{MPM}},\widehat{\mathrm{HPM}}$ of the uninterrupted run.
 
 Let $E$ be an error event of Parts 1--4 or of the two bounds of Part 5(a), defined from the outputs of the uninterrupted run, and $E^{\rm g}$ the same
 event defined from the delivered outputs. Then $C\cap E^{\rm g}=C\cap E\subseteq E$, so every bound on $\P(E)$ bounds the joint probability of $C$ and the
 error. For the moments, the variables $W_\ast$, $W_r\widehat{\mathrm{PIP}}_{r,j}$ and $(W_\ast-1)^2$ of the uninterrupted run are nonnegative, and on $C$ they equal
-the delivered ones. So
+the delivered ones. Hence
 \[
 \E[\mathbf 1_CW_\ast]\le\E W_\ast=1,\qquad \E[\mathbf 1_CW_r\widehat{\mathrm{PIP}}_{r,j}]\le\PIP_j,\qquad \E[\mathbf 1_C(W_\ast-1)^2]\le\Var(W_\ast)\le V,
 \]
@@ -803,11 +809,11 @@ with $V/R$ for $W$ and independent islands (Parts 1 and 2). \qed
 \subsubsection{The worst case}\label{A6:worst}
 
 \paragraph{The class.}
-A finite set $E$; a probability $\pi_0>0$ on $E$ and a function $d$ on $E$; $q_\varphi\propto\pi_0e^{\varphi d}$, $\pi:=q_1$, $M:=\max\pi/\pi_0$; a grid; kernels
+The class consists of the following data: a finite set $E$; a probability $\pi_0>0$ on $E$ and a function $d$ on $E$; $q_\varphi\propto\pi_0e^{\varphi d}$, $\pi:=q_1$, $M:=\max\pi/\pi_0$; a grid; kernels
 $\AsixT_1,\dots,\AsixT_T$ on $E$ with $q_{\xi_t}\AsixT_t=q_{\xi_t}$; an island that starts from $N$ iid draws from $\pi_0$ and at each stage takes the evidence factor
 $N^{-1}\sum_le^{\Delta_td(X_{t-1}^l)}$, resamples multinomially with these weights and moves each resampled particle independently by $\AsixT_t$; and
 $W:=\prod_tN^{-1}\sum_le^{\Delta_td(X_{t-1}^l)}/\pi_0(e^d)$. For this class (P1) and (P2) hold by definition, and Lemma~\ref{A6:lem5} for $g=1$, Lemma~\ref{A6:lem6} and the variance
-argument of Section~\ref{A6:part2} use nothing else. So $\E W=1$ and $\Var(W)\le V$ throughout the class.
+argument of Section~\ref{A6:part2} use nothing else. Hence $\E W=1$ and $\Var(W)\le V$ throughout the class.
 
 \paragraph{Claim 1: for given $M>1$, $N$, $T$, the supremum of $\Var(W)$ over the class is $V$.}
 Fix $0<a<1$. Let $E=\{e_1,e_2\}$, $w(e_1)=a$, $w(e_2)=M$, $\pi_0(e_1)=q:=(M-1)/(M-a)$, $\pi_0(e_2)=1-q$, so $\pi_0(w)=1$. Let $d:=\log w$, so $\pi=w\pi_0$ and
@@ -817,13 +823,13 @@ $X_t^i=X_{t-1}^{A_t^i}$, and $W_\epsilon=\prod_{t=1}^TN^{-1}\sum_iw(X_{t-1}^i)^{
 A history is a value of $(X_0^{1:N},A_1^{1:N},\dots,A_{T-1}^{1:N})$; there are finitely many. The probability of each history and the value of $W_\epsilon$ on it are
 continuous functions of $\epsilon\in[0,1/T)$, the ancestor probabilities having positive denominators. At $\epsilon=0$ the first $T-1$ weights are one, so the first $T-1$
 resamplings are uniform and independent of the start, and $W_0=N^{-1}\sum_iw(X_0^{\mathsf A(i)})$, where $\mathsf A(i)$ is the start slot from which slot $i$ of the
-population after $T-1$ resamplings descends. So $\E W_\epsilon^2\to\E W_0^2$ as $\epsilon\downarrow0$, and $\E W_\epsilon=1$ for every $\epsilon$.
+population after $T-1$ resamplings descends. Hence $\E W_\epsilon^2\to\E W_0^2$ as $\epsilon\downarrow0$, and $\E W_\epsilon=1$ for every $\epsilon$.
 
 Let $I,J$ be independent uniform slots, independent of everything else. Then $\E W_0^2=\E[w(X_0^{\mathsf A(I)})w(X_0^{\mathsf A(J)})]$. Trace the two lineages back. They
 start in different slots with probability $1-1/N$. At each of the $T-1$ uniform resamplings the parents of two different slots are independent uniform slots, so
 they are different with probability $1-1/N$, independently of the later resamplings; once the lineages meet they stay together. Hence
 $\P(\mathsf A(I)\ne\mathsf A(J))=(1-1/N)^T$. The genealogy is independent of the iid start. Given different start slots the product has mean $\pi_0(w)^2=1$; given the same
-start slot it has mean $\pi_0(w^2)=qa^2+(1-q)M^2=M+a-aM$. So
+start slot it has mean $\pi_0(w^2)=qa^2+(1-q)M^2=M+a-aM$. Hence
 \[
 \lim_{\epsilon\downarrow0}\Var(W_\epsilon)=\{\pi_0(w^2)-1\}\{1-(1-1/N)^T\}=(M-1)(1-a)\{1-(1-1/N)^T\}.
 \]
