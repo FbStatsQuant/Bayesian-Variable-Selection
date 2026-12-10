@@ -1,4 +1,5 @@
 import SmcBvs.Thm5.Statement
+import SmcBvs.Thm5.Design
 
 /-!
 # Theorem 5 (`thm:bridge`), Corollary 4 (`cor:visit`), Remark `rem:search`: main statements (CP1)
@@ -244,8 +245,8 @@ excluded from the launch event by `ValidData` (a constant column) have probabili
 theorem thm_bridge_retained (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n))) (A L : ℝ)
     (hA1 : GaussianLinearModel tr P) (hA3 : Dimension tr A) (hA4 : SubGaussian tr L) :
     ∃ nD : ℕ, ∀ n : ℕ, nD ≤ n →
-      P n {D | ∃ j : Fin (tr.p n), IsConstVec (xcol D j)} ≤ ENNReal.ofReal (4 / (n : ℝ)) := by
-  sorry
+      P n {D | ∃ j : Fin (tr.p n), IsConstVec (xcol D j)} ≤ ENNReal.ofReal (4 / (n : ℝ)) :=
+  T5.const_column_prob tr P A L hA1 hA3 hA4
 
 /-- **Theorem 5, C2(i′) (released implementation; condition P5).** Under the assumptions of C2(i), the probability that
 a local search of the final run ends with `no_improvement` at a model `S̃` with `|S̃| ≤ 16` and `S̃ ⊉ S₀` tends to
