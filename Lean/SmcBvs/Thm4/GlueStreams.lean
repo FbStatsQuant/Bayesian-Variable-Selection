@@ -135,7 +135,10 @@ theorem measurable_Vtil_fixed {n p R : ℕ} (D : Data n p) (ss : SamplerSettings
     (r : Fin R) : Measurable fun u : Fin R → ℕ → ℝ => Vtil D ss (calOf g k) u r := by
   have hpair : Measurable fun u : Fin R → ℕ → ℝ => ((g, u) : GridL × (Fin R → ℕ → ℝ)) :=
     measurable_prodMk_left
-  exact (StreamMachine.measurable_Vtil_grid D ss k r).comp hpair
+  -- elaborate the composition without an expected type (avoids unifying `?f ∘ ?g` against `Vtil`)
+  have h := (StreamMachine.measurable_Vtil_grid D ss k r).comp hpair
+  simp only [Function.comp_def] at h
+  exact h
 
 /-- Consumer: `hmP` of `Part5Bridge.random_calib_part5d_clt`
 (`∀ g k, Measurable fun u : Fin R → ℕ → ℝ => VtilPool D ss (calOf g k) u`); pass `measurable_VtilPool_fixed D ss`. -/
@@ -143,7 +146,10 @@ theorem measurable_VtilPool_fixed {n p R : ℕ} (D : Data n p) (ss : SamplerSett
     Measurable fun u : Fin R → ℕ → ℝ => VtilPool D ss (calOf g k) u := by
   have hpair : Measurable fun u : Fin R → ℕ → ℝ => ((g, u) : GridL × (Fin R → ℕ → ℝ)) :=
     measurable_prodMk_left
-  exact (StreamMachine.measurable_VtilPool_grid (R := R) D ss k).comp hpair
+  -- elaborate the composition without an expected type (avoids unifying `?f ∘ ?g` against `VtilPool`)
+  have h := (StreamMachine.measurable_VtilPool_grid (R := R) D ss k).comp hpair
+  simp only [Function.comp_def] at h
+  exact h
 
 /-! ## GAP-9: the draw-miss events ("the event of Part 4", l.900–908; red flag R5) -/
 
@@ -189,7 +195,7 @@ theorem hdraw_fixedN {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sampler
     ∀ c (r : Fin R), ∀ S ∈ Omega D, (P.map U) {u |
       ∀ S' ∈ (islandRun D ss c (u r)).draws, S' ≠ S} ≤ ENNReal.ofReal ((1 - pi0 D ss S) ^ Npi0 c) := by
   intro c r S hS
-  haveI : IsProbabilityMeasure (P.map U) := isProbabilityMeasure_map_streams hP hU
+  have : IsProbabilityMeasure (P.map U) := isProbabilityMeasure_map_streams hP hU
   exact StreamMachine.island_draws_miss_le D hD ss hB c (P.map U) (fun u : Fin R → ℕ → ℝ => u r)
     (isIIDUniformStream_map_coord hP hU r) S hS
 
@@ -204,7 +210,7 @@ theorem hdraw_asymp {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerS
       hpmPost D ∉ (islandRun D ss (calOf g k) (u ⟨0, by omega⟩)).draws} ≤
         ENNReal.ofReal ((1 - pi0 D ss (hpmPost D)) ^ Npi0 (calOf g k)) := by
   intro g k
-  haveI : IsProbabilityMeasure (P.map (U k)) := isProbabilityMeasure_map_streams hP (hU k)
+  have : IsProbabilityMeasure (P.map (U k)) := isProbabilityMeasure_map_streams hP (hU k)
   have he := hpm_miss_set_eq D ss (fun _ : Fin R → ℕ → ℝ => calOf g k)
     (fun u : Fin R → ℕ → ℝ => u ⟨0, by omega⟩) (hpmPost D)
   rw [he]
