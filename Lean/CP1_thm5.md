@@ -1,7 +1,8 @@
 # Checkpoint 1: Theorem 5 statement (Lean) — DRAFT
 
 **Status: DRAFT (statement drafter, branch `lean/thm5-w-stmt`), for the THM5 lead's review.** Not reviewed, not
-frozen. Build record §4: desktop single-file check of a concatenation only (no NOTS `check.sh` yet).
+frozen. Build record §4: warm NOTS relay build of `SmcBvs.Thm5.Proof` (request `stmt-001`): 0 errors, 15 `sorry`
+warnings (one per main), `Statement.lean` sorry-free. The cold NOTS `check.sh --allow-sorry` job is the lead's.
 
 Task THM5. Manuscript statement: `Manuscript/jrssb_draft/sections/04_main_results.tex` (`\label{sec:res-t5}`
 l.547–608, `\label{thm:bridge}` l.610–744, `\label{cor:visit}` l.765–781, `\label{rem:search}` l.790–819), conditions
@@ -9,11 +10,11 @@ l.547–608, `\label{thm:bridge}` l.610–744, `\label{cor:visit}` l.765–781, 
 `tab:bridge-rows`), proof `appendix/A7_thm5.tex` (label prefix `A7:`).
 Lean files:
 - `Lean/SmcBvs/Thm5/Statement.lean` — sorry-free definitions and structures (imports `SmcBvs.Thm4.Statement`,
-  `SmcBvs.ThmS.Statement`), plus two definitional link lemmas (`islandRun_pipHat_eq` by `rfl`,
-  `ScoredSpec.isBestScored`).
-- `Lean/SmcBvs/Thm5/Proof.lean` — 14 main declarations (bodies `sorry` at CP1).
+  `SmcBvs.ThmS.Statement`), plus three short proved lemmas (`islandRun_pipHat_eq` by `rfl`,
+  `ScoredSpec.isBestScored`, `Ccert_eq : Ccert = 5 * √2`).
+- `Lean/SmcBvs/Thm5/Proof.lean` — 15 main declarations (bodies `sorry` at CP1).
 
-## 0. The Lean statements (14 main declarations in `SmcBvs/Thm5/Proof.lean`)
+## 0. The Lean statements (15 main declarations in `SmcBvs/Thm5/Proof.lean`)
 
 No `variable` blocks, no `[Fact …]`, no new instances, no `axiom`; every hypothesis is an explicit argument of every
 main. Typeclass binders: `[MeasurableSpace Ω']`, `[∀ n, MeasurableSpace (Ω' n)]` (probability spaces) only.
@@ -70,7 +71,7 @@ main. Typeclass binders: `[MeasurableSpace Ω']`, `[∀ n, MeasurableSpace (Ω' 
 | S-21 | `03` P4: `B_n ≤ 16` | hypothesis `∀ ω ∈ launch, ((E n).ss ω).B ≤ 16` | **D-T5-6** |
 | S-22 | `03` P5 | `NoImprovementAt D LS` (endpoints in `Ω`; `|S̃| < K` ⇒ no single addition raises `γ`) | **D-T5-3** |
 | S-23 | `03` A7′ᵘ(a), C2(i) window | `WindowFloor tr φ w` with `w = fun _ => 16` (C2(i), (i′)) and `w n = max (j0sel A s₀) 16` (C2(ii)) | none |
-| S-24 | `04` l.698–699: `C_cert = √(2u) + √2 = 5√2` | `Ccert = √(2·16) + √2` | none |
+| S-24 | `04` l.698–699: `C_cert = √(2u) + √2 = 5√2` | `Ccert = √(2·16) + √2`; `Ccert_eq : Ccert = 5 * Real.sqrt 2` (proved) | none |
 | S-25 | target "fixed before the final streams" (`04` l.616–617, `A7` l.165–167) | fixed `z` at fixed data; in sequences `zOf n : Data → Calib → Finset`, `TargetMeasurable (zOf n)` | **D-T5-16** |
 
 ### 1.2 The theorem, Corollary 4, Remark `rem:search`
@@ -262,8 +263,18 @@ Fixed data (as CP1_thm4 §3): `n = 3`, `p = 1`, `D` with `x = (0,1,2)`, `y = (0,
 
 ## 4. Build record
 
-- 2026-12-09, **desktop single-file check of the concatenation** (NOT a NOTS `check.sh` pass; the lead runs that):
-  scratch file `Lean/SmcBvs/Thm5/_check_cp1.lean` (untracked) = `import SmcBvs.ThmD.Companion`, `SmcBvs.Design.B2`,
-  `SmcBvs.Posterior.Basic`, `SmcBvs.Thm4.Statement` + body of `ThmS/Statement.lean` + `end` + body of
-  `Thm5/Statement.lean` + `end` + body of `Thm5/Proof.lean`; command
-  `SMC_DESKTOP_ENABLED=1 Lean/scripts/desktop_build.sh lean SmcBvs/Thm5/_check_cp1.lean`. Result: PENDING.
+- 2026-12-09, **warm NOTS relay build** (lead's `thm5q` relay, request `stmt-001`, overlay
+  `SmcBvs/Thm5/Statement.lean`, `SmcBvs/Thm5/Proof.lean` on remote HEAD `34d9661a5`, target `SmcBvs.Thm5.Proof`,
+  real imports, no concatenation), files as in commit `08f3af121`; rc `0`. Last log lines:
+  ```
+  ✔ [8957/8958] Built SmcBvs.Thm5.Statement (3.4s)
+  ⚠ [8958/8958] Built SmcBvs.Thm5.Proof (3.7s)
+  warning: SmcBvs/Thm5/Proof.lean:33:8: declaration uses `sorry`   … (15 such warnings: l.33, 67, 79, 94, 104, 125,
+           164, 212, 226, 244, 263, 293, 311, 349, 380; no other Thm5 warning)
+  Build completed successfully (8958 jobs).
+  build exit 0 in 10 s
+  ```
+  `Statement.lean`: 0 errors, 0 warnings, 0 `sorry` (the word occurs only in its module docstring).
+- Earlier desktop single-file checks of a concatenation (`desktop_build.sh lean SmcBvs/Thm5/_check_cp1.lean`,
+  17:33 and a bare-import control at 17:46) timed out at 600 s / 900 s with no output (desktop CPU saturated, Idle
+  priority); no result. Not a NOTS `check.sh` pass; the cold `check.sh --allow-sorry` job is the lead's.

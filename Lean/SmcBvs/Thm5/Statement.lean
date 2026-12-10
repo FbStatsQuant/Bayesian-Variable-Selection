@@ -9,7 +9,8 @@ Manuscript statement: `Manuscript/jrssb_draft/sections/04_main_results.tex` (`\l
 `sections/03_assumptions.tex` (Table `tab:smc-rows`, §`sec:asm-bridge`, Table `tab:bridge-rows`, l.292–433); proof
 `appendix/A7_thm5.tex` (label prefix `A7:`).
 
-This file contains ONLY sorry-free definitions, structures and two one-line link lemmas; the main statements live in
+This file contains ONLY sorry-free definitions, structures and three short lemmas (`islandRun_pipHat_eq`, `ScoredSpec.isBestScored`,
+`Ccert_eq`); the main statements live in
 `Lean/SmcBvs/Thm5/Proof.lean`. Clause-by-clause fidelity map and deviations `D-T5-*`: `Lean/CP1_thm5.md`.
 
 ## Conventions
