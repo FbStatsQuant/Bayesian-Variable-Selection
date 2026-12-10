@@ -144,3 +144,4 @@ Commit rule: zero-Lean changes land after the manager's OK. Lean-impacting chang
   - **A = 545ac9ba**: final build 180 pp, 0/0/0/0, §A.6 pp.128–146; lockcheck PASS; gate PASS-WITH-FIXES (fixes in).
   - **A-F1 = 0710e3b5**: final build 179 pp, 0/0/0/0, §A.6 pp.128–145; lockcheck PASS; gate PASS.
   - Both are reachable on origin. The only paper file changed is A6_thm4.tex. Reported to the Theory manager.
+- B drafts R1 (−4, Lean 0) and R2 (−3, Lean 0..±10) DONE: `b/R1.patch`, `b/R2.patch` + memos. Each applies on its own to the 0710e3b5 A6; apply with `git -c core.autocrlf=false apply`. HELD.

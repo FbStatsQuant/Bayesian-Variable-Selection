@@ -1,0 +1,43 @@
+diff --git a/A6_orig.tex b/R2/A6.tex
+index c387bda..7a8b032 100644
+--- a/A6_orig.tex
++++ b/R2/A6.tex
+@@ -576,14 +576,16 @@ $1-\sqrt{1-s}=s/(1+\sqrt{1-s})\ge s/2$, so the exponent is at most $-Ns^2/(4TM)\
+ \end{proof}
+ 
+ \paragraph{Proof of Part 3.}
+-Let $\beta:=\alpha/\{2R(p+1)\}=e^{-\ell}$. If $\varepsilon_B\le1$ and $\varepsilon_B\le\varepsilon_H$, then $\varepsilon_\ast=\varepsilon_B$; apply
+-Lemma~\ref{A6:lem10} (B) with $s=\varepsilon_B\le1$: $N\varepsilon_B^2/(4(T+1)M)=\ell$, so each of the four events has probability at most $\beta$.
+-Otherwise $\varepsilon_\ast=\varepsilon_H$; apply Lemma~\ref{A6:lem10} (H) with $s=\varepsilon_H$: $2N\varepsilon_H^2/(M^2(T+1))=\ell$, with the same
+-conclusion. Which case holds is determined by $\alpha,R,p,T,N,M$, not by the run. There are $2+2p$ events per island, $2R(p+1)$ in all. By the
+-union bound, which needs no independence, with probability at least $1-\alpha$ none occurs; then $\lvert W_r-1\rvert<\varepsilon_\ast$ and
+-$\lvert\widehat{\mathrm{PIP}}_{r,j}-\PIP_j\rvert\le\varepsilon_\ast$ for all $r$ and $j$, and their means over $r$, $W-1$ and
+-$\widehat{\mathrm{PIP}}_j-\PIP_j$, are bounded by $\varepsilon_\ast$ too. If moreover $\varepsilon_\ast<\min_j\lvert\PIP_j-1/2\rvert$, then for every $j$
+-the numbers $\widehat{\mathrm{PIP}}_j$ and $\PIP_j$ lie strictly on the same side of $1/2$, so $\widehat{\mathrm{MPM}}=\mathrm{MPM}$.
++Let $\mathcal A_N$ be the largest island error, $\lvert W_r-1\rvert$ or $\lvert\widehat{\mathrm{PIP}}_{r,j}-\PIP_j\rvert$, of the run with $N$ particles; the pooled errors,
++means over $r$, are at most $\mathcal A_N$. By Lemma~\ref{A6:lem10} and the union bound over its events, $2+2p$ per island and $2R(p+1)$ in all, which needs no independence, for all $s>0$ and $N$,
++\begin{equation}\label{A6:e-tail}
++\P(\mathcal A_N>s)\le2R(p+1)\,e^{-2Ns^2/(M^2(T+1))},\qquad
++\P(\mathcal A_N>s)\le2R(p+1)\,e^{-Ns^2/(4(T+1)M)}\ \ \text{if }s\le1 .
++\end{equation}
++Let $\beta:=\alpha/\{2R(p+1)\}=e^{-\ell}$. If $\varepsilon_B\le1$ and $\varepsilon_B\le\varepsilon_H$, then $\varepsilon_\ast=\varepsilon_B$ and $N\varepsilon_B^2/(4(T+1)M)=\ell$;
++otherwise $\varepsilon_\ast=\varepsilon_H$ and $2N\varepsilon_H^2/(M^2(T+1))=\ell$. Which case holds is determined by $\alpha,R,p,T,N,M$, not by the run. In both cases
++\eqref{A6:e-tail} at $s=\varepsilon_\ast$ gives $\P(\mathcal A_N>\varepsilon_\ast)\le2R(p+1)\beta=\alpha$: with probability at least $1-\alpha$ all the errors are at most $\varepsilon_\ast$. If moreover
++$\varepsilon_\ast<\min_j\lvert\PIP_j-1/2\rvert$, then on this event, for every $j$, the numbers $\widehat{\mathrm{PIP}}_j$ and $\PIP_j$ lie strictly on the same side of $1/2$, so $\widehat{\mathrm{MPM}}=\mathrm{MPM}$.
+ 
+ \emph{Mean-square error.} Let $\delta:=\widehat{\mathrm{PIP}}_{r,j}-\PIP_j$, a variable with finitely many values. Taking expectations in
+ $x^2=\int_0^\infty2s\,\mathbf 1\{\lvert x\rvert>s\}\,ds$ (a finite sum) gives $\E\delta^2=\int_0^\infty2s\,\P(\lvert\delta\rvert>s)\,ds$. By
+@@ -621,12 +623,7 @@ also when several models share the largest posterior mass. Hence $\{\widehat{\ma
+ % ===================================================================================================================
+ \subsubsection{Part 5, fixed calibration}\label{A6:part5}
+ 
+-Fix the data, the blocks, the grid, $L$ and $R$. Let $\mathcal A_N$ be the largest island error, $\lvert W_r-1\rvert$ or $\lvert\widehat{\mathrm{PIP}}_{r,j}-\PIP_j\rvert$, of the
+-run with $N$ particles; the pooled errors are at most $\mathcal A_N$. By Lemma~\ref{A6:lem10} and a union bound over the $2R(p+1)$ one-sided events, for all $s>0$ and $N$,
+-\begin{equation}\label{A6:e-tail}
+-\P(\mathcal A_N>s)\le2R(p+1)\,e^{-2Ns^2/(M^2(T+1))},\qquad
+-\P(\mathcal A_N>s)\le2R(p+1)\,e^{-Ns^2/(4(T+1)M)}\ \ \text{if }s\le1 .
+-\end{equation}
++Fix the data, the blocks, the grid, $L$ and $R$. For each $N$, $\mathcal A_N$ and \eqref{A6:e-tail} are those of Part 3.
+ 
+ \paragraph{(a)} \emph{Rate.} At $s=x/\sqrt N$ the bounds of \eqref{A6:e-tail} are $2R(p+1)e^{-2x^2/(M^2(T+1))}$ and, if $x\le\sqrt N$, $2R(p+1)e^{-x^2/(4(T+1)M)}$. The first is
+ free of $N$ and tends to zero as $x\to\infty$, so $\sqrt N\mathcal A_N=O_P(1)$. \emph{Almost sure convergence.} Fix $s>0$ and let $F_N:=\{\mathcal A_N>s\}$, an event of the
