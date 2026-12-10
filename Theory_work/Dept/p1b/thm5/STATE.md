@@ -24,3 +24,8 @@ Lock list: v0, `Lean/tasks/THM5/THEORY_LOCKS.md` on origin/lean/thm5 (v1 pending
   - Sonnet: A staging draft (…5d6b2a48);
   - Opus: B draft BD+BM (…4a08fdf6);
   - Opus: B draft BC (…ed4e8558).
+
+## Z7 signed-conclusion check (HQ guard), 2026-12-09
+- A7 l.651–652: inside the PROOF paragraph "C2(i)". The signed C2(i) conclusion is `sections/04_main_results.tex` l.705–707, which prints "→0" only. A7 has no appendix restatement of the C2(i) display. The edit is proof-internal → allowed.
+- A7 l.704–705: a proof sentence in `A7:s-search`, on the probability of the non-retention event P*(𝓔_n^c). The signed texts are (SP) "P*(S₀∉Sc)→0" (sections/04 l.791) and the P2 clause (l.815–818), which print no rate. The edit is proof-internal → allowed.
+- Lean lead written YES (~17:55 CT): Z7 (both), Z8, B1, B2 (conditions: degenerate pair; (i)–(iii) with (s+w)ε_n unchanged), B5.
