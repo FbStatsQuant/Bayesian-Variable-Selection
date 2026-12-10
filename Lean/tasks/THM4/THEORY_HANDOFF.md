@@ -1,32 +1,27 @@
 # THEORY_HANDOFF — Theorem 4 (`thm:smc`): what the Lean side depends on
 
-A6 line numbers refer to `A6_thm4.tex` at main `c9d49ad28` (863 lines = theory commit `0710e3b5`); refreshed 2026-12-09 from Pod 4's `HANDOFF_STEPMAP.md`.
+A6 line numbers refer to `A6_thm4.tex` at main `febc8bdbc` (844 lines; theory commits A, A-F1 and B); refreshed 2026-12-09.
 
-**Status: EARLY DRAFT** (proof not final: 12 helper modules compile with 0 sorry; 6 modules drafted and in compile-fix; the 9 main theorem bodies are not yet written); the lock list is binding now, the rest will be refreshed at the Lean freeze.
+**Status: FINAL.** Lean Theorem 4 is frozen at tag `lean-thm4-original` = `d4274727463b6adef4462ed8da154585858f623c`: cold FINAL `check.sh` PASS (NOTS job 3169017), fresh-verifier PASS, merged to main. 9 main theorems (`thm_smc_*`), 0 `sorry`, axioms `[propext, Classical.choice, Quot.sound]`. The tree `Lean/SmcBvs/Thm4/` has 25 modules and 22,523 lines (§2); every module in it is compiled and frozen, and every name below is a declaration of that tree. The Wave-4 assembly (`GlueBackward`, `GlueKernel`, `GlueRuns`, `GlueStreams`, `MainFixed`, `MainRandom`; plan in `Lean/tasks/THM4/WAVE4_ASSEMBLY.md`) is done: `Proof.lean` proves all nine mains. The paper-side commits A, A-F1 and B (R1–R4) are in A6 (B is described in `Theory_work/Dept/p1b/thm4/LEAN_CORRESPONDENCE_B.md`; the old → new line maps are `HANDOFF_STEPMAP.md` for OLD 1003 → 863 and §1 here for the 844-line numbering).
 
-Branch `lean/thm4`, commit `8e1d9766e` (this file is added on top of it). Date 2026-12-09.
-
-**Lead addendum (2026-12-09 17:30 CT).** Since this draft was read: `Structure` has been repaired and is back in a NOTS build; the Wave-4 assembly map is at `Lean/tasks/THM4/WAVE4_ASSEMBLY.md` (9 glue gaps, about 1,200 Lean lines, no false statement found). The one hard remaining Lean step is Lemma `A6:lem0` at the level of stream traces: the paper proves the law of the outcome `(k, (j_b), (U_b))` (A6 l.160–175), which Lean already has for finite outcomes (`ReversibilityCore`, `Invariance`); what is still to be written is the Lean bookkeeping that reads those sequential draws off the uniform stream of `drawBackward` (Lemma 1, A6 l.184–228). This is a Lean encoding cost (cursor threading, zero-mass branches), not a gap in the paper argument; no paper change is requested for it.
-
-**For whom.** The Theory pod revising `Manuscript/jrssb_draft/appendix/A6_thm4.tex` before the Lean freeze. Until then only
-**label-stable** edits: do not rename, renumber, merge or split anything in §1. Prose inside a lemma may change.
+**For whom.** The Theory pod revising `Manuscript/jrssb_draft/appendix/A6_thm4.tex` after the Lean freeze, and any reader of the frozen Lean. The lock list (§1) records the items of A6 that the Lean tree encodes or cites. A change to one of them (a statement, a labelled display, a constant, a label) needs a matching change of the Lean; prose inside a proof may change when the argument and the cited items stay.
 
 **Conventions.**
 - `A6` = `appendix/A6_thm4.tex`, `04` = `sections/04_main_results.tex`, `02` = `sections/02_model_method.tex`,
-  `03` = `sections/03_assumptions.tex` (all under `Manuscript/jrssb_draft/`). Line numbers were read at `8e1d9766e`.
-- Lean modules are under `Lean/SmcBvs/Thm4/`. **DRAFT** = one of the six modules written but **not yet compiled**
-  (read from the Wave 3 scratch copy `w3_all/`: `StreamMachine`, `Structure`, `Part123Bridge`, `Part5Bridge`,
-  `NormalBridge`, `RandomGuardBridge`). Names from DRAFT modules can still change.
+  `03` = `sections/03_assumptions.tex` (all under `Manuscript/jrssb_draft/`). The `02`, `03`, `04` line numbers were read at `8e1d9766e`; the cited labels are still on the same lines at `febc8bdbc`.
+- Lean modules are under `Lean/SmcBvs/Thm4/`.
 - Namespaces: `Statement`/`Proof`/`AnalyticHelpers` = `SmcBvs`; `AbstractFeynmanKac` = `SmcBvs.Thm4.AbstractFK`;
   `AbstractCltCore` = `…AbstractCLT`; `AbstractStreamCore` = `…StreamCore`; `ListCatCore` = `…ListCatCore`;
   `ReversibilityCore` = `…RevCore`; `PosteriorOrderCore` = `…PosOrderCore`; `Positive`, `Invariance`, `WorstCase`,
-  `WorstCaseCore`, `RandomCalibCore` and each DRAFT module = `SmcBvs.Thm4.<ModuleName>`.
+  `WorstCaseCore`, `RandomCalibCore`, `Part123Bridge`, `Part5Bridge`, `RandomGuardBridge`, `StreamMachine`, `Structure` = `SmcBvs.Thm4.<ModuleName>`;
+  `GlueBackward`, `GlueKernel`, `GlueRuns`, `GlueStreams`, `MainFixed`, `MainRandom` = `SmcBvs.Thm4.Wave4`.
 - Line numbers in `CP1_thm4.md` that point to `02` (`eq:Mn` "l.266–268", `sec:set-smc` "l.205–330") and to `04` (item
   lines "l.452" etc.) are **stale by 1–20 lines**; the numbers below are current. The labels themselves are unchanged.
+- Commit B (R1–R4) changed A6 as follows: R1 restates `A6:e-exb` for every horizon (Lemma 9(c) now follows from (b) at `t=T-1`); R2 moves `\mathcal A_N` and `A6:e-tail` into the proof of Part 3 (Part 5 cites them); R3 treats random calibration through one conditional-law kernel `\mathcal K` for Parts 1–5 (heads kept); R4 drops the unused hypotheses of `A6:lemGauss` ("finitely many values", uniform `L²` bound) and the sentences that checked them.
 
 ---
 
-## 1. LOCK LIST (binding now)
+## 1. LOCK LIST (binding)
 
 Do not rename, renumber or remove any of these. "Cited by" = where the Lean side names it (`CP1` = `Lean/CP1_thm4.md`,
 `PLAN` = `Lean/tasks/THM4/PLAN.md`, otherwise the module whose docstring/comments cite it).
@@ -58,7 +53,7 @@ Do not rename, renumber or remove any of these. "Cited by" = where the Lean side
 | `A6:fresh` | A6:178 | — | — |
 | `A6:lem1` | A6:184 | CP1 §2.2, PLAN, `AnalyticHelpers` | (a) `fresh_variates`, (b) `freezing` (`AnalyticHelpers`); `StreamCore.fresh_block_law`, `StreamCore.freezing`; (c) `StreamCore.prefix_product`, `joint_product` |
 | `A6:struct` | A6:230 | PLAN | — |
-| `A6:lem2` | A6:236 | CP1 §2.2, PLAN | DRAFT `Structure.start_population_law` (P1), `interior_kernel_law`/`terminal_kernel_law` (P2), `terminal_proposal_law`; (P3) UNVERIFIED Lean name |
+| `A6:lem2` | A6:236 | CP1 §2.2, PLAN | `Structure.start_population_law` (P1), `interior_kernel_law`/`terminal_kernel_law` (P2), `terminal_proposal_law`; (P3) only through its consequence `StreamMachine.island_draws_miss_le` (the miss-event bound, not the joint iid law) |
 | `A6:inv` | A6:272 | `ReversibilityCore` docstring | — |
 | `A6:lem3` | A6:274 | CP1, PLAN, `ReversibilityCore`, `Invariance` | `RevCore.gibbsKer_rev`, `uswapKer_rev`, `nswapKer_rev`, `indepKer_rev`, `stepKer_rev`, `Kphi_invariant`; `Invariance.Kker_qPhi_invariant`, `Kker_piPost_invariant` |
 | `A6:lem4` | A6:302 | CP1, PLAN, `ReversibilityCore`, `Invariance` | `RevCore.lem4a`, `lem4a_law`, `lem4b`, `lem4c`; `Invariance.piBar_hRec_eq_pipPost`, `piBar_fVec_zero`, `piBar_fVec_succ` |
@@ -74,22 +69,22 @@ Do not rename, renumber or remove any of these. "Cited by" = where the Lean side
 | `A6:lemHoeff` | A6:428 | CP1 §2.1, `AnalyticHelpers` | `hoeffding_mgf_le` (`AnalyticHelpers`); `lemHoeff` (`AbstractFeynmanKac` l.347) |
 | `A6:lem8` | A6:436 | PLAN | `AbstractFK.Flow.Run.lem8`, `lem8_peel`, `lem8_tails` |
 | `A6:lem9` | A6:463 | `AnalyticHelpers` | `exp_convex_triangle_le` (a); `psiPlus`, `psiMinus`, `psiPlus_iter_le`, `psiMinus_iter_ge` (b); `AbstractFK.Flow.Run.lem9`, `lem9_iterate` |
-| `A6:e-ex`, `A6:e-exb`, `A6:e-exc` | A6:470, 474, 478 | (items of Lemma 9) | `AbstractFK.Flow.Run.lem9_conditional`, `lem9_iterate`, `lem9` |
+| `A6:e-ex`, `A6:e-exb`, `A6:e-exc` | A6:470, 474, 478 | (items of Lemma 9; `A6:e-exb` restated for every horizon by commit B-R1) | `AbstractFK.Flow.Run.lem9_conditional`, `lem9_iterate`, `lem9` |
 | `A6:e-psi` | A6:503 | `AnalyticHelpers` docstring | `psiPlus_iter_le`, `psiMinus_iter_ge`; `AbstractFK` `psi_plus_iterate`, `psi_minus_iterate` |
-| `A6:part3` | A6:538 | PLAN | `AbstractFK` `part3`, `simultaneous`, `mse`, `bias` |
-| `A6:lem10` | A6:540 | CP1 PD-T4-1, `AnalyticHelpers` | `AbstractFK` `lem10`, `lem10_H_upper`, `lem10_B_upper` |
-| `A6:part4` | A6:605 | PLAN | DRAFT `StreamMachine.thm_smc_part4_of_backward`, `island_draws_miss_le`; `Positive.hpmPost_eq_of_mem_scored` |
-| `A6:part5` | A6:622 | PLAN | see §3 |
-| `A6:e-tail` | A6:626 | — | `RandomCalibCore.ae_tendsto_zero_of_exp_tail`; DRAFT `Part123Bridge.part5a_rates_of_fk_run` |
-| `A6:e-Sigma` | A6:643 | CP1 P5-d, D-T4-10, `Statement` docstring | `sigmaMat`, `covFin`, `fVec` (`Statement`); `AbstractCLT.sigma`; DRAFT `Part5Bridge.fk_sigma_eq_sigmaMat` |
-| `A6:e-ms` | A6:650 | — | `AbstractCLT.mean_square`, `Horizon.estimate_ms` |
-| `A6:e-cf` | A6:668 | — | `AbstractCLT.particleCF_error`, `integrated_stage` |
-| `A6:lemG` | A6:707 | CP1 PD-T4-3 (dropped) | **none** (not formalised; see §5) |
-| `A6:lemGauss` | A6:722 | CP1 PD-T4-3 (dropped in the paper by A-F1), PLAN | `AbstractCLT.gaussian_limit`; DRAFT `NormalBridge.lemGauss_optionA` |
-| `A6:random` | A6:735 | PLAN | `RandomCalibCore`, DRAFT `RandomGuardBridge` |
-| `A6:lem12` | A6:742 | CP1 §2.2, PLAN | `StreamCore.measurable_runFinite`, `measurable_history_fiber`; `ListCatCore.measurable_catDraw`, `measurable_seqMap`; DRAFT `StreamMachine.measurable_Wr_grid`, `measurable_Vtil_grid`, `measurable_draws_miss_grid` |
-| `A6:guard` | A6:805 | PLAN | `RandomCalibCore.guarded_event_le`, `guarded_lintegral_le_integral`, `guarded_sq_lintegral_le_evariance`; DRAFT `RandomGuardBridge.guarded_of_parts124` |
-| `A6:worst` | A6:826 | `WorstCaseCore` docstring | `WorstCaseCore`, `WorstCase.thm_smc_worst_case_proof` |
+| `A6:part3` | A6:534 | PLAN | `AbstractFK` `part3`, `simultaneous`, `mse`, `bias` |
+| `A6:lem10` | A6:536 | CP1 PD-T4-1, `AnalyticHelpers` | `AbstractFK` `lem10`, `lem10_H_upper`, `lem10_B_upper` |
+| `A6:part4` | A6:603 | PLAN | `StreamMachine.thm_smc_part4_of_backward`, `island_draws_miss_le`; `Positive.hpmPost_eq_of_mem_scored` |
+| `A6:part5` | A6:620 | PLAN | see §3 |
+| `A6:e-tail` | A6:577 (in the proof of Part 3; moved there from Part 5 by commit B-R2, body byte-identical, Part 5 cites it) | — | `RandomCalibCore.ae_tendsto_zero_of_exp_tail`; `Part123Bridge.part5a_rates_of_fk_run` (the display for every `s` and `N`, with `x = s√N`) |
+| `A6:e-Sigma` | A6:636 | CP1 P5-d, D-T4-10, `Statement` docstring | `sigmaMat`, `covFin`, `fVec` (`Statement`); `AbstractCLT.sigma`; `Part5Bridge.fk_sigma_eq_sigmaMat` |
+| `A6:e-ms` | A6:643 | — | `AbstractCLT.mean_square`, `Horizon.estimate_ms` |
+| `A6:e-cf` | A6:661 | — | `AbstractCLT.particleCF_error`, `integrated_stage` |
+| `A6:lemG` | A6:697 | CP1 PD-T4-3 (dropped) | **none** (not formalised; see §5) |
+| `A6:lemGauss` | A6:712 | CP1 PD-T4-3 (dropped in the paper by A-F1), PLAN | `AbstractCLT.gaussian_limit`; `Part5Bridge.normalLaw_eq_abstract_normalLaw` |
+| `A6:random` | A6:724 | PLAN | `RandomCalibCore`, `RandomGuardBridge` |
+| `A6:lem12` | A6:731 | CP1 §2.2, PLAN | `ListCatCore.measurable_catDraw`, `measurable_seqMap` (twins `StreamCore.measurable_runFinite`, `measurable_history_fiber`); `StreamMachine.measurable_Wr_grid`, `measurable_Vtil_grid`, `measurable_draws_miss_grid` |
+| `A6:guard` | A6:786 | PLAN | `RandomCalibCore.guarded_event_le`, `guarded_lintegral_le_integral`, `guarded_sq_lintegral_le_evariance`; `RandomGuardBridge.guarded_of_parts124` |
+| `A6:worst` | A6:807 | `WorstCaseCore` docstring | `WorstCaseCore`, `WorstCase.thm_smc_worst_case_proof` |
 
 ### 1.2 Lettered/numbered items, named parts and steps
 
@@ -103,20 +98,20 @@ Do not rename, renumber or remove any of these. "Cited by" = where the Lean side
 | HPM tie rule ("smaller model, then lexicographically smaller") | 02:143 | CP1 S-4, D-T4-3 | `lexLT`, `modelGt`, `IsSuccMax`, `hpmPost`; `PosOrderCore.existsUnique_isSuccMax` |
 | (M1), (M2), (M3) | A6:78, 80, 103 | CP1 M2, D-T4-5, PLAN | `IsIIDUniformStream`, `catIndex`, `catDraw`; `StreamCore.CatProgram` |
 | (M2)(i), (M2)(ii) | A6:99, 101 | CP1 M2 | `ListCatCore.catDraw_cursor`, `catIndex_eq_iff` |
-| (C1)–(C4) | A6:109, 110, 112, 118 | `AbstractStreamCore` | (C1) `StreamCore.catIndex_law`, `ListCatCore.measure_catDraw`; (C2) `StreamCore.catIndex_interval`; (C3) `StreamCore.measurable_catIndex`; (C4) `StreamCore.cursor_le`, DRAFT `StreamMachine.islandRun_draws_length` |
+| (C1)–(C4) | A6:109, 110, 112, 118 | `AbstractStreamCore` | (C1) `StreamCore.catIndex_law`, `ListCatCore.measure_catDraw`; (C2) `StreamCore.catIndex_interval`; (C3) `StreamCore.measurable_catIndex`; (C4) `StreamCore.cursor_le`, `StreamMachine.islandRun_draws_length` |
 | Lemma 1 (a) fresh variates, (b) freezing, (c) product structure | A6:186, 188, 191 | CP1, PLAN, `AnalyticHelpers` | see `A6:lem1` row |
-| (P1), (P2), (P3) of Lemma 2 | A6:238, 239, 243 (proofs :249, :251/:260, :266) | CP1, PLAN | DRAFT `Structure` (see `A6:lem2` row) |
+| (P1), (P2), (P3) of Lemma 2 | A6:238, 239, 243 (proofs :249, :251/:260, :266) | CP1, PLAN | `Structure` (see `A6:lem2` row) |
 | Lemma 4 (a), (b), (c) | A6:305, 306, 307 | `ReversibilityCore` | `RevCore.lem4a`, `lem4b`, `lem4c` |
 | Lemma 6 (a)–(d) | A6:378, 379, 381, 383 | — | `AbstractFK.Flow.lem6_telescope`, `Run.lem6_measurable`, `lem6_condMean`/`lem6_orthogonal`, `lem6_forecast` |
-| Lemma 9 (a), (b) | A6:463–518 (b at :499) | `AnalyticHelpers` | see `A6:lem9` row |
-| Lemma 10 (H), (B) | A6:546, 547 | CP1 PD-T4-1, `AnalyticHelpers` | `AbstractFK` `lem10_H_upper`, `lem10_B_upper` |
-| "Proof of Part 3" case split | A6:578–582 | CP1 PD-T4-1 | `AbstractFK` `epsilonStar`, `part3` |
-| Part 5 (a), (b), (c), (d) | A6:631, 636, 639, 642 | CP1 P5-a..d | §3 |
-| Part 5(d) Steps 1–5 | A6:649, 656, 663, 672, 679 | PLAN, `AbstractCltCore` | `AbstractCLT` (§3) |
-| (G1) and the first identity of (G3) of Lemma `A6:lemG` (the only items that survive; (G2), (G4) and the trace/Lipschitz clauses of (G3) were removed by A-F1) | A6:710, 711 | CP1 PD-T4-3 (dropped) | (G3): `charFun_multivariateGaussian`, `normalLaw_charFun`; (G1): none |
-| Paragraphs "Spaces", "Parts 1--4", "Part 5" of §Random calibration | A6:737, 759, 777 | CP1 RC-1/RC-2, D-T4-11 | `GridSpace`, `GridL`, `Calib`; `CondProbLE`… ; `condLawIsland`, `condLawPool` |
-| "The event of Part 4" ($B_S^r$, compulsory scoring) | A6:771–775 | CP1 D-T4-6, D-T4-11, PD-T4-2 | DRAFT `StreamMachine.measurable_draws_miss`, `island_draws_miss_le` |
-| Worst case: "The class", Claim 1, Claim 2, consequences | A6:828, 835, 855, 860–863 | CP1 WC-1..3, D-T4-12/13 | `WorstCaseInstance`, `wcPmf`; `WorstCaseCore.claim1_sharpness`, `claim2`, `consequence_half`, `consequence_epsB`; `WorstCase.sharp_var`, `sharp_tail`, `tail_wc` |
+| Lemma 9 (a), (b) | A6:463–514 (b at :499, (c) at :512) | `AnalyticHelpers` | see `A6:lem9` row |
+| Lemma 10 (H), (B) | A6:542, 543 | CP1 PD-T4-1, `AnalyticHelpers` | `AbstractFK` `lem10_H_upper`, `lem10_B_upper` |
+| "Proof of Part 3" case split | A6:574–582 (head :574, $\mathcal A_N$ and `A6:e-tail` :575–580, case test :581–582) | CP1 PD-T4-1 | `AbstractFK` `epsilonStar`, `part3` |
+| Part 5 (a), (b), (c), (d) | A6:624, 629, 632, 635 | CP1 P5-a..d | §3 |
+| Part 5(d) Steps 1–5 | A6:642, 649, 656, 665, 672 | PLAN, `AbstractCltCore` | `AbstractCLT` (§3) |
+| (G1) and the first identity of (G3) of Lemma `A6:lemG` (the only items that survive; (G2), (G4) and the trace/Lipschitz clauses of (G3) were removed by A-F1) | A6:700, 701 | CP1 PD-T4-3 (dropped) | (G3): `charFun_multivariateGaussian`, `normalLaw_charFun`; (G1): none |
+| Paragraphs "Spaces", "Parts 1--4", "Part 5" of §Random calibration | A6:726, 748, 764 | CP1 RC-1/RC-2, D-T4-11 | `GridSpace`, `GridL`, `Calib`; `CondProbLE`… ; `condLawIsland`, `condLawPool` |
+| "The event of Part 4" ($B_S^r$, compulsory scoring) | A6:758–762 | CP1 D-T4-6, D-T4-11, PD-T4-2 | `StreamMachine.measurable_draws_miss`, `island_draws_miss_le` |
+| Worst case: "The class", Claim 1, Claim 2, consequences | A6:809, 816, 836, 841–844 | CP1 WC-1..3, D-T4-12/13 | `WorstCaseInstance`, `wcPmf`; `WorstCaseCore.claim1_sharpness`, `claim2`, `consequence_half`, `consequence_epsB`; `WorstCase.sharp_var`, `sharp_tail`, `tail_wc` |
 | Theorem items: Part 1 "Unbiased evidence" … Part 5 "Consistency"; (a)–(d) | 04:451, 455, 468, 484, 493; (a) :496, (b) :503, (c) :504, (d) :505 | CP1 §1.2 | `thm_smc_part1` … `thm_smc_part5` |
 | Paragraphs "Random calibration", "Guarded delivery", "Worst case", "Scope" | 04:512, 519, 529, 534 | CP1 RC/GD/WC/SC | `thm_smc_random_calib_fixedN`, `thm_smc_random_calib_asymp`, `thm_smc_guarded`, `thm_smc_worst_case` |
 
@@ -130,53 +125,59 @@ Do not rename, renumber or remove any of these. "Cited by" = where the Lean side
 | $V := (M_n-1)\{1-(1-1/N)^T\}$ | 04:455 | `Vbound`; `V` (`AbstractFeynmanKac` l.1174) |
 | $\ell := \log\{2R(p+1)/\alpha\}$ | 04:468 | `ellA` |
 | $\varepsilon_H$, $\varepsilon_B$, $\varepsilon_*$ | 04:470, 04:472 | `epsH`, `epsB`, `epsStar`; `epsilonStar` (`AbstractFeynmanKac` l.1681, see PD-T4-1) |
-| $E_2 := (T+1)\min\{M_n^2, 8M_n\}/N$ | 04:476; A6:593 | `E2bound`; `E₂` (`AbstractFeynmanKac` l.1447) |
-| bias bound $3(T+1)M_n/N$ | 04:480; A6:599 | `thm_smc_part3` last conjunct; `sqrt_eight_bound` (`AnalyticHelpers`) |
+| $E_2 := (T+1)\min\{M_n^2, 8M_n\}/N$ | 04:476; A6:591 | `E2bound`; `E₂` (`AbstractFeynmanKac` l.1447) |
+| bias bound $3(T+1)M_n/N$ | 04:480; A6:597 | `thm_smc_part3` last conjunct; `sqrt_eight_bound` (`AnalyticHelpers`) |
 | $N_{\pi_0} := N(T+L+5)$ (A6: $D$) | 04:484; A6:243 | `Npi0`; `IslandOut.draws` |
-| $\Sigma$ (`A6:e-Sigma`) | A6:643–647 | `sigmaMat` |
+| $\Sigma$ (`A6:e-Sigma`) | A6:636–640 | `sigmaMat` |
 | $\zeta_t$, $\zeta_T = c = 1/M$ | A6:340, 348, 360 | `zetaT`, `GammaOpT`; `AbstractFK.Model.zeta`, `Model.c` |
 | $\Gamma_t$, $\mu_t$, $\bar\pi = \pi\mathbf K_T$ | A6:345–360 | `GammaOp`, `muT`, `piBar` |
 | $H_t^g$ (backward functions), $Q_t$, $\bar G_t$ | A6:364–367 | `Hback`, `iterBack`, `Qop`, `QopT`, `Gbar` |
 | $f_0 := 1$, $f_j := h_j - \mathrm{PIP}_j$ | A6:642 | `fVec` |
 | $h_j$ (recording) | 02 `eq:zhat` area; A6 S4 | `hRec`, `enterState` |
-| $\psi_+(u) = e^u-1$, $\psi_-(v) = 1-e^{-v}$ and iterates | A6:499, 503 | `psiPlus`, `psiMinus` (`AnalyticHelpers`); `ψplus`, `ψminus` (`AbstractFeynmanKac` l.819–820) |
+| $\psi_+(u) = e^u-1$, $\psi_-(v) = 1-e^{-v}$ and iterates | A6:499, 503 | `psiPlus`, `psiMinus` (`AnalyticHelpers`, off the dependency path); `ψplus`, `ψminus` (`AbstractFeynmanKac` l.819–820) |
 | $m_* = p+B+2$; record $\rho$ | 02:319 ff.; A6:40–47 | `mStar`, `RoundRecord`, `TerminalRecord` |
-| $\bar\kappa(T,N,L)$ | A6:118 | UNVERIFIED (no Lean name found; the fiberwise bound is used inside `StreamCore.measurable_runFinite`) |
-| $B_S^r$ | A6:771–775 | DRAFT `StreamMachine.measurable_draws_miss` (event "no $\pi_0$-draw equals $S$") |
-| $\mathfrak C$, $\mathfrak G$, $\mathsf G_T$ | A6:737–740 | `Calib`, `GridL`, `GridSpace` |
-| $Q_N^g$ (conditional law kernel) | A6:797–802 (Part 5 para.) | `condLawIsland`, `condLawPool`; `RandomCalibCore.measurable_condLaw`, `disintegrate_condLaw` |
-| $\mathcal A_N$, $\delta_0$ | A6:639 | `AnyErrGt` (`Statement`); `RandomCalibCore.mpm_eventually_eq_of_tendsto` |
+| $\bar\kappa(T,N,L)$ | A6:118 | `StreamMachine.islandRun_draws_length`, `ListCatCore.StreamStep.cursor_bounds` (the draw-count bound (C4)) |
+| $B_S^r$ | A6:758–762 | `StreamMachine.measurable_draws_miss` (event "no $\pi_0$-draw equals $S$") |
+| $\mathfrak C$, $\mathfrak G$, $\mathsf G_T$ | A6:726–729 | `Calib`, `GridL`, `GridSpace` |
+| $Q_N^g$ (conditional law kernel) | A6:780–783 (Part 5 (d) paragraph) | `condLawIsland`, `condLawPool`; `RandomCalibCore.measurable_condLaw`, `disintegrate_condLaw` |
+| $\mathcal A_N$, $\delta_0$ | A6:575 ($\mathcal A_N$, in Part 3 since commit B-R2), A6:632 ($\delta_0$) | `AnyErrGt` (`Statement`); `RandomCalibCore.mpm_eventually_eq_of_tendsto` |
 
 ---
 
 ## 2. Module list with line counts
 
-`wc -l` = total lines including comments and blank lines.
+The 25 modules of `Lean/SmcBvs/Thm4/` at tag `lean-thm4-original` (`d4274727`). "Raw" = `wc -l` (comments and blank lines included); "code" = lines with comments, doc comments and blank lines removed. Both from `python Lean/scripts/lean_length.py --ref lean-thm4-original --modules` (stdlib only, no build), restricted to `SmcBvs.Thm4.*`; the raw total agrees with `git ls-tree -r lean-thm4-original -- Lean/SmcBvs/Thm4/` plus `git show … | wc -l`. The A6 column is the part of A6 (844-line numbering) that the module formalises, read from the module's own top docstring where it names one and converted from OLD numbering through `HANDOFF_STEPMAP.md` and §1.
 
-| Module | Lines | Status | Content | Paper |
-|---|---:|---|---|---|
-| `Statement` | 751 | integrated-verified, FROZEN at CP1 | all definitions of the statement (data, prior, sampler, outputs, Σ, specs) | 04:444–536, 02, 03:310 |
-| `Proof` | 328 | integrated; 9 bodies `sorry` | the 9 `thm_smc_*` statements | 04:444–536 |
-| `AnalyticHelpers` | 614 | integrated-verified | Hoeffding MGF, Lemma 9, Part 2/3 algebra, layer cake; Lemma 1(a)(b) | A6:178–229, 428–518, 538–604 |
-| `AbstractFeynmanKac` | 2,512 | integrated-verified | abstract finite-state FK flow: Lemmas 5, 6, 8, 9, 10, Parts 1–3 (island + pooled) | A6:327–604 |
-| `AbstractStreamCore` | 616 | integrated-verified | adaptive categorical draws from one iid stream; stopping indices; Lemma 1; fiberwise measurability | A6:72–124, 178–229, 742–758 |
-| `ListCatCore` | 760 | integrated-verified | `List`-based `catIndex`/`catDraw`/`seqMap`/`drawOrder`; uniform order law; `StreamStep` monad | A6:80–105, 02:319 |
-| `AbstractCltCore` | 1,242 | integrated-verified | martingale-array vector CLT (Steps 1–5), Σ, normal law, Lévy route | A6:642–734 |
-| `RandomCalibCore` | 256 | integrated-verified | integrated conditional forms, condLaw kernel, Borel–Cantelli, guarded inequalities | A6:622–641, 735–825 |
-| `PosteriorOrderCore` | 369 | integrated-verified | `≻` order, posterior closed form, tempered start law, `M_n` | A6:133–159, 02:133–149, 272–289 |
-| `WorstCaseCore` | 1,063 | integrated-verified | two-state witness, genealogy, sharpness, T = 1 bound | A6:826–863 |
-| `Positive` | 336 | integrated-verified | Lemma P & order bridge to `Statement`; grid and `muT`/`Gbar` facts | A6:133–159, 345–360 |
-| `ReversibilityCore` | 1,964 | integrated-verified | Lemma 0, Lemma 3, Lemma 4 on an abstract `ModelSpec` | A6:27–48, 160–177, 272–326 |
-| `WorstCase` | 1,334 | integrated-verified | full proof `thm_smc_worst_case_proof` (6 conjuncts) | A6:826–863, 04:529–532 |
-| `Invariance` | 1,085 | integrated-verified | bridge of Lemmas 0, 3, 4 to `Statement` objects | A6:27–48, 272–326 |
-| `StreamMachine` | 1,399 | DRAFT, not yet compiled | Lemma 12 measurability of the concrete sampler; streams in `[0,1)`; Part 4 | A6:118, 605–621, 742–775 |
-| `Structure` | 2,565 | DRAFT, not yet compiled (failed NOTS build, being fixed) | Lemma 2 (P1)–(P3): concrete island as an `AbstractFK.Flow.Run` | A6:230–271 |
-| `Part123Bridge` | 585 | DRAFT, not yet compiled | Parts 1–3 and Part 5(a) rates from an FK run | A6:398–604, 622–635 |
-| `Part5Bridge` | 1,450 | DRAFT, not yet compiled | Part 5(d) and its random-calibration form from FK runs + CLT core | A6:642–700, 777–804 |
-| `NormalBridge` | 230 | DRAFT, not yet compiled | `normalLaw = multivariateGaussian`, `lemGauss_optionA`, Σ PSD, pooled CLT | A6:701–734 |
-| `RandomGuardBridge` | 969 | DRAFT, not yet compiled | reductions: guarded delivery, Part 5(a)–(c), both random-calibration theorems | A6:622–641, 735–825 |
+| Module | Raw | Code | Content | Paper |
+|---|---:|---:|---|---|
+| `Statement` | 751 | 419 | all definitions of the statement (data, prior, sampler, outputs, Σ, specs, worst-case class); frozen at CP1 | 04:444–536, 02, 03:310; A6 17–25 (objects), 40–70 (rounds, records, Def. `A6:def-island`), 636–640 (Σ), 809–814 (the class) |
+| `Proof` | 331 | 262 | the nine `thm_smc_*` statements and their proofs, each by one `exact` of an assembly theorem (`MainFixed`, `MainRandom`, `WorstCase`) | 04:444–536 |
+| `AnalyticHelpers` | 614 | 531 | paper-form analytic lemmas: Hoeffding, Lemma 9(a)(b) convexity and ψ iterates, algebra of Parts 2–3, layer cake, Lemma 1(a)(b). Compiled and frozen but imported only by the root `SmcBvs.lean`, not on the path of the nine mains | A6 184–229, 428–434, 463–514, 534–602 |
+| `AbstractCltCore` | 1,242 | 1,071 | martingale-array vector CLT (`smc_vector_clt`, pooled limit), Σ, normal law, Lévy route `gaussian_limit` | A6 635–721 (Part 5(d), Steps 1–5, Pooled, `A6:lemG`, `A6:lemGauss`) |
+| `RandomCalibCore` | 256 | 230 | independent-calibration integrated conditional forms, condLaw kernel, Borel–Cantelli lemmas, guarded inequalities | A6 620–633 (Part 5(a)–(c)), 748–806 (random calibration, guarded delivery) |
+| `PosteriorOrderCore` | 369 | 297 | model order `≻`, posterior closed form, tempered start law, `M_n` | A6 133–159 (Lemma P); 02:133–149, 272–289 |
+| `WorstCaseCore` | 1,063 | 828 | two-state witness, genealogy, sharpness, `T = 1` bound; standalone (imports only Mathlib) | A6 807–844 (§A.7.14); 04:529–533 |
+| `WorstCase` | 1,334 | 1,137 | full proof `thm_smc_worst_case_proof` (six conjuncts) through the abstract FK engine | A6 807–844; 04:529–532 |
+| `Positive` | 336 | 251 | Lemma P and the order bridge to `Statement`; grid and `muT`/`Gbar` facts | A6 133–159, 345–360 |
+| `AbstractStreamCore` | 616 | 509 | adaptive categorical draws from one iid stream, stopping indices, fiberwise measurability (paper-form twin of `ListCatCore`). Compiled and frozen; imported by `Structure` and `StreamMachine`, no `StreamCore.` name is used there | A6 72–124, 178–229, 731–747 |
+| `AbstractFeynmanKac` | 2,512 | 2,143 | abstract finite-state Feynman–Kac flow: Lemmas 5, 6, 8, 9, 10, Parts 1–3, island and pooled | A6 327–602 |
+| `ReversibilityCore` | 1,964 | 1,552 | Lemma 0, Lemma 3, Lemma 4 on an abstract `ModelSpec` | A6 27–48, 160–176, 272–325 |
+| `ListCatCore` | 760 | 660 | `List`-based `catIndex`/`catDraw`/`seqMap`/`drawOrder`; uniform order law; `StreamStep` monad | A6 72–121 ((M1)–(M3), (C1)–(C4)); 02:319 |
+| `Invariance` | 1,085 | 911 | bridge of Lemmas 0, 3, 4 to the `Statement` objects | A6 27–48, 272–326 |
+| `Part123Bridge` | 585 | 542 | Parts 1–3 and the Part 5(a) rate from an FK run | A6 398–602, 620–627 |
+| `RandomGuardBridge` | 969 | 906 | reductions from fixed calibration to guarded delivery and to both random-calibration theorems; Part 5(a)–(c) | A6 620–633, 724–806 |
+| `Part5Bridge` | 1,450 | 1,257 | Part 5(d): FK runs to the CLT core (island, pooled), `sigmaMat`, conditional-law clauses of random calibration | A6 635–689, 764–785 |
+| `StreamMachine` | 1,400 | 1,249 | measurability and compulsory scoring of the concrete cursor-threaded sampler (Lemma 12, Part 4) | A6 118 ((C4)), 603–619, 731–762 |
+| `GlueStreams` | 221 | 142 | Wave 4, GAP-8/9: transfer to the canonical stream space; stream-side bounds and draw-miss events | A6 726–762 (Spaces, Lemma 12, Parts 1–4, the event of Part 4) |
+| `Structure` | 2,899 | 2,633 | the particle flow of the calibrated island sampler: Lemma 2 (P1)–(P3) as a run of the abstract FK flow | A6 230–271 (and the populations of Def. `A6:def-island`) |
+| `GlueKernel` | 260 | 177 | Wave 4, GAP-5/6: kernel hypotheses from `Invariance`; alignment of the three FK layers by `rfl`; transport of runs | A6 274–326 (Lemmas 3, 4) |
+| `GlueBackward` | 913 | 774 | Wave 4, GAP-1 to GAP-4: the backward sampler at the level of stream traces (Lemma 0 with Lemma 1) | A6 27–39, 160–176, 184–228 |
+| `GlueRuns` | 152 | 96 | Wave 4, GAP-7: the concrete island runs (Lemma 2) handed to `Part123Bridge` and `Part5Bridge` | A6 236–271, 335 |
+| `MainFixed` | 194 | 157 | assembly of the fixed-calibration mains: Parts 1–5 and guarded delivery | the proof of Theorem 4 in A6 as a whole (Parts 1–5, guarded delivery) |
+| `MainRandom` | 247 | 206 | assembly of the two random-calibration mains on the canonical stream space | A6 726–785 (random calibration) |
+| **Total (25 modules)** | **22,523** | **18,940** | | |
 
-Totals: 14 integrated files 13,230 lines (12 helpers 12,151 + `Statement` 751 + `Proof` 328); 6 DRAFT files 7,198 lines.
+Of the total, 22,523 − 751 − 331 = 21,441 raw lines are proof modules (`Statement` and `Proof` excluded). `AnalyticHelpers` (614) and `AbstractStreamCore` (616) are not on the dependency path of the nine mains: each compiles at the tag and is kept as the paper-form twin of declarations that the mains reach through other modules (`FK.lemHoeff`, `ListCatCore`; §3.1). `NormalBridge` is not in the tree (it compiled but was not integrated; `Part5Bridge` carries the Gaussian/CLT bridge). Outside `Thm4/` the tree depends on `Posterior/ClosedForm.lean` and `Probability/Gaussian.lean` (§6.1).
 
 ---
 
@@ -186,110 +187,113 @@ Totals: 14 integrated files 13,230 lines (12 helpers 12,151 + `Statement` 751 + 
 
 | Paper unit | Lean module(s) | Principal Lean names |
 |---|---|---|
-| §`A6:setting`, "Objects of the statement" (A6:17–26, now a pointer paragraph to §2) | `Statement`, `PosteriorOrderCore`, `Positive` | `ValidData`, `Omega`, `mS`, `modelPrior`, `piPost`, `pipPost`, `hpmPost`, `pi0`, `qPhi`, `Mn` |
-| Lemma `A6:lem0` statement (A6:27–39) | `Statement`; `ReversibilityCore`; `Invariance` | `drawBackward`; `RevCore.ModelSpec.lem0_samplerLaw`; `Invariance.lem0_samplerLaw` |
-| "Rounds and records", Def. `A6:def-island` (A6:40–71) | `Statement` | `drawRound`, `RoundRecord`, `stageStep`, `termStep`, `islandRun` |
-| (M1)–(M3) (A6:72–105) | `Statement`, `ListCatCore`, `AbstractStreamCore` | `IsIIDUniformStream`, `catIndex`, `catDraw`, `StreamCore.CatProgram` |
-| (C1)–(C4) (A6:107–121) | `AbstractStreamCore`, `ListCatCore` | `catIndex_law`, `catIndex_interval`, `measurable_catIndex`, `cursor_le`; `measure_catDraw` |
+| §`A6:setting`, "Objects of the statement" (A6:17–25, a pointer paragraph to §2) | `Statement`, `PosteriorOrderCore`, `Positive` | `ValidData`, `Omega`, `mS`, `modelPrior`, `piPost`, `pipPost`, `hpmPost`, `pi0`, `qPhi`, `Mn` |
+| Lemma `A6:lem0` statement (A6:27–39) | `Statement`; `ReversibilityCore`; `Invariance`; `GlueBackward` | `drawBackward`; `RevCore.ModelSpec.lem0_samplerLaw`; `Invariance.lem0_samplerLaw`; `GlueBackward.drawBackward_answerMass`, `drawBackwardHyp`, `backwardLawHyp` |
+| "Rounds and records", Def. `A6:def-island` (A6:40–71) | `Statement`, `Structure` | `drawRound`, `RoundRecord`, `stageStep`, `termStep`, `islandRun`; `Structure.stageState`, `terminalRows`, `interiorArray`, `terminalArray`, `island_inclusion` |
+| (M1)–(M3) (A6:72–105) | `Statement`, `ListCatCore` (twin `AbstractStreamCore`) | `IsIIDUniformStream`, `catIndex`, `catDraw`; twin `StreamCore.CatProgram` |
+| (C1)–(C4) (A6:107–121) | `ListCatCore`, `StreamMachine` (twin `AbstractStreamCore`) | `measure_catDraw`, `catStep`, `catIndex_eq_iff`, `measurable_catIndex`, `measurable_catDraw_fixedLabels`, `StreamStep.cursor_bounds`; `StreamMachine.islandRun_draws_length`; twins `catIndex_law`, `catIndex_interval`, `cursor_le` |
 | Conventions (A6:125–132) incl. l.122–123 "deterministic function" | — | not needed (see PD-T4-2, fixed in A6) |
 | §`A6:pos`, Lemma `A6:lemP` | `PosteriorOrderCore`, `Positive` | `pi0_pos_of_mem_Omega`, `piPost_div_pi0_eq`, `one_le_Mn`, `Zev_eq_mS_empty_mul_Z0bar_mul_pi0_exp_d` |
-| §`A6:pf-lem0` | `ReversibilityCore`, `Invariance` | `FTable_eq`, `D0_div_WK`, `reach_size`, `reach_j`, `outcomeProb_eq_of_valid`, `eq_canon_of_valid`, `lem0_samplerLaw` |
-| §`A6:fresh`, Lemma `A6:lem1` (a)(b)(c) | `AnalyticHelpers`, `AbstractStreamCore`, `ListCatCore` | `fresh_variates`, `freezing`; `StreamCore.fresh_block_law`, `freezing`, `prefix_product`, `joint_product`; `ListCatCore.fresh_at_stop`, `catDraw_at_stop` |
-| §`A6:struct`, Lemma `A6:lem2` (P1)(P2)(P3) | DRAFT `Structure` | `start_population_law`, `interior_kernel_law`, `terminal_kernel_law`, `terminal_proposal_law`, `islandFlowRun`, `islandFlowRun_evidence`, `islandFlowRun_estimate` |
-| §`A6:inv`, Lemma `A6:lem3` | `ReversibilityCore`, `Invariance` | `gibbsKer_rev`, `uswapKer_rev`, `nswapKer_rev`, `indepKer_rev`, `roundKer_invariant`, `Kphi_invariant`; `sum_stepProb_indep`, `Kker_qPhi_invariant`, `KTker_sum_eq_one` |
-| Lemma `A6:lem4` | `ReversibilityCore`, `Invariance` | `lem4a`, `lem4b`, `lem4c`; `piBar_hRec_eq_pipPost`, `piBar_fVec_zero`, `piBar_fVec_succ`, `abs_fVec_le_one` |
+| §`A6:pf-lem0` | `ReversibilityCore`, `Invariance`, `GlueBackward` | `FTable_eq`, `D0_div_WK`, `reach_size`, `reach_j`, `outcomeProb_eq_of_valid`, `eq_canon_of_valid`, `lem0_samplerLaw`; `GlueBackward.subsets_mean`, `blockSizes_mean` |
+| §`A6:fresh`, Lemma `A6:lem1` (a)(b)(c) | `ListCatCore`, `RandomCalibCore` (twins `AnalyticHelpers`, `AbstractStreamCore`) | `ListCatCore.fresh_at_stop`, `catDraw_at_stop`, `fresh_coord`, `stopping_split`, `fresh_tail_at_stop`, `StreamStep.bind`; `RandomCalibCore.map_pair_restrict`, `measure_section`; twins `fresh_variates`, `freezing`, `StreamCore.fresh_block_law`, `freezing`, `prefix_product`, `joint_product` |
+| §`A6:struct`, Lemma `A6:lem2` (P1)(P2)(P3) | `Structure`, `GlueRuns`, `StreamMachine` | `start_population_law`, `interior_kernel_law`, `terminal_kernel_law`, `terminal_proposal_law`, `islandFlowRun`, `islandFlowRun_evidence`, `islandFlowRun_estimate`; `GlueRuns.concreteRunHyp`, `runs5`; (P3): `StreamMachine.rule_backward`, `rule_island`, `island_draws_miss_le` (the miss-event bound only) |
+| §`A6:inv`, Lemma `A6:lem3` | `ReversibilityCore`, `Invariance`, `GlueKernel` | `gibbsKer_rev`, `uswapKer_rev`, `nswapKer_rev`, `indepKer_rev`, `roundKer_invariant`, `Kphi_invariant`; `sum_stepProb_indep`, `Kker_qPhi_invariant`, `KTker_sum_eq_one`; `GlueKernel.kernelStepHyp` |
+| Lemma `A6:lem4` | `ReversibilityCore`, `Invariance`, `GlueKernel` | `lem4a`, `lem4b`, `lem4c`; `piBar_hRec_eq_pipPost`, `piBar_fVec_zero`, `piBar_fVec_succ`, `abs_fVec_le_one` |
 | §`A6:resc`, Lemma `A6:lem5` | `AbstractFeynmanKac`, `Positive` | `Flow.lem5`, `Dynamics.lem5`, `lem5_terminal`, `zeta_eq_tilt`; `Positive.muT_mul_Gbar_eq`, `prod_Gbar_eq` |
 | Backward functions, Lemma `A6:lem6` | `AbstractFeynmanKac` | `lem6_telescope`, `lem6_forecast`, `Run.lem6_condMean`, `lem6_condVar`, `lem6_orthogonal`, `lem6` |
-| §`A6:part1` | `AbstractFeynmanKac`; DRAFT `Part123Bridge` | `Dynamics.part1`, `pooled_part1`; `part1_of_fk_run` |
+| §`A6:part1` | `AbstractFeynmanKac`, `Part123Bridge` | `Dynamics.part1`, `pooled_part1`; `part1_of_fk_run` |
 | §`A6:part2`: Variance | `AbstractFeynmanKac` | `second_rec`, `second_bound`, `V_le`, `part2_variance`, `variance_rec`, `pooled_variance_indep` |
-| Lemma `A6:lemHoeff`, Lemma `A6:lem8` | `AnalyticHelpers`, `AbstractFeynmanKac` | `hoeffding_mgf_le`; `lemHoeff` (l.347), `Run.lem8`, `lem8_tails` |
+| Lemma `A6:lemHoeff` (a citation of Hoeffding 1963, eq. (4.16), in A6), Lemma `A6:lem8` | `AbstractFeynmanKac` (twin `AnalyticHelpers`) | `lemHoeff` (l.347, Mathlib `hasSubgaussianMGF_of_mem_Icc`), `Run.lem8`, `lem8_tails`; twin `hoeffding_mgf_le` |
 | First tail of Part 2 | `AbstractFeynmanKac` | `evidence_hoeff`, `gaussian_tail` |
-| Lemma `A6:lem9` (a)(b) | `AnalyticHelpers`, `AbstractFeynmanKac` | `exp_convex_triangle_le`, `psiPlus_iter_le`, `psiMinus_iter_ge`; `lem9`, `evidence_exp_plus`, `evidence_exp_minus` |
+| Lemma `A6:lem9` (a)(b)(c) (R1: (b) for every horizon, (c) is (b) at `t = T-1`) | `AbstractFeynmanKac` (twin `AnalyticHelpers`) | `triangle_exp`, `psi_plus_iterate`, `psi_minus_iterate`, `lem9`, `evidence_exp_plus`, `evidence_exp_minus`; twins `exp_convex_triangle_le`, `psiPlus_iter_le`, `psiMinus_iter_ge` |
 | Second and third tails of Part 2; any-dependence tail | `AbstractFeynmanKac`, `AnalyticHelpers` | `upper_evidence_tail`, `lower_evidence_tail`, `part2`, `support_lower_tail`, `pooled_tails`; `upper_tail_opt_identity`, `lower_tail_opt_identity` |
 | §`A6:part3`, Lemma `A6:lem10` (H)(B) | `AbstractFeynmanKac` | `lem10_H_upper`, `lem10_B_upper`, `lem10`, `inclusion_exponent` |
-| Proof of Part 3 (simultaneous, MPM, MSE, bias) | `AbstractFeynmanKac`, `AnalyticHelpers`; DRAFT `Part123Bridge` | `epsilonStar`, `part3`, `simultaneous`, `median_decision`, `mse`, `layer_cake_sq`, `bias`, `bias_rate`, `pooled_mse`, `pooled_bias_bound`; `part3_of_fk_run` |
-| §`A6:part4` | DRAFT `StreamMachine`; `Positive` | `island_draws_miss_le`, `thm_smc_part4_of_backward`; `hpmPost_eq_of_mem_scored` |
-| §`A6:part5` (a)(b)(c) | `RandomCalibCore`; DRAFT `Part123Bridge`, `RandomGuardBridge` | `ae_tendsto_zero_of_exp_tail`, `ae_eventually_not_of_geom_tail`, `mpm_eventually_eq_of_tendsto`; `part5a_rates_of_fk_run`; `part5_abc_of_fixedN` |
-| (d) Σ (`A6:e-Sigma`) | `Statement`, `AbstractCltCore`; DRAFT `Part5Bridge`/`NormalBridge` | `sigmaMat`; `AbstractCLT.sigma`, `sigma_posSemidef`; `sigmaMat_eq_abstract_sigma`, `fk_sigma_eq_sigmaMat`, `sigmaMat_posSemidef` |
+| Proof of Part 3: $\mathcal A_N$, `A6:e-tail` (R2), simultaneous, MPM, MSE, bias | `AbstractFeynmanKac`, `AnalyticHelpers`, `Part123Bridge` | `epsilonStar`, `part3`, `Dynamics.failure`, `simultaneous`, `simultaneous_bounds`, `median_decision`, `mse`, `layer_cake_sq`, `bias`, `bias_rate`, `pooled_mse`, `pooled_bias_bound`; `part3_of_fk_run`, `good_errors` |
+| §`A6:part4` | `StreamMachine`, `Positive` | `island_draws_miss_le`, `thm_smc_part4_of_backward`; `hpmPost_eq_of_mem_scored` |
+| §`A6:part5` (a)(b)(c) | `RandomCalibCore`, `Part123Bridge`, `RandomGuardBridge` | `ae_tendsto_zero_of_exp_tail`, `ae_eventually_not_of_geom_tail`, `mpm_eventually_eq_of_tendsto`; `part5a_rates_of_fk_run`; `part5_abc_of_fixedN` |
+| (d) Σ (`A6:e-Sigma`) | `Statement`, `AbstractCltCore`, `Part5Bridge` | `sigmaMat`; `AbstractCLT.sigma`, `sigma_posSemidef`; `sigmaMat_eq_abstract_sigma`, `fk_sigma_eq_sigmaMat`, `sigmaMat_posSemidef` |
 | (d) Step 1 | `AbstractCltCore` | `mean_square`, `inMeasure_of_mean_square`, `Horizon.estimate_ms`, `predicted_consistent`, `mass_consistent` |
 | (d) Step 2 | `AbstractCltCore` | `variance_inMeasure`, `variance_bounds`, `StageArray.variance_limit`, `projected_variance_consistent` |
 | (d) Step 3 | `AbstractCltCore` | `phase_taylor_three`, `exp_neg_taylor`, `particleCF_error`, `iid_particleCF`, `frozen_stage`, `integrated_stage` |
 | (d) Step 4 | `AbstractCltCore` | `stage_induction`, `phase_perturbation`, `replace_variance`, `scalar_clt`, `prefix_clt` |
-| (d) Step 5 (vector, `1/z_T → 1/c`, pooled) | `AbstractCltCore`; DRAFT `Part5Bridge` | `terminal_projection`, `normalized_charFun`, `smc_vector_clt`, `pooled_limit`, `independent_copies_limit`; `fk_vector_clt`, `island_clt_of_runs`, `part5d_of_runs` |
-| "Weak convergence and normal laws", Lemma `A6:lemG` | — | **not needed** (see §5, PD-T4-3: dropped from the paper by A-F1); only the definition of $\Rightarrow$ (A6:702) and (G3) are used, via `normalLaw`, `normalLaw_eq`, `normalLaw_charFun` |
-| Lemma `A6:lemGauss` | `AbstractCltCore`; DRAFT `NormalBridge` | `gaussian_limit` (Lévy route); `lemGauss_optionA` |
-| §`A6:random`, Spaces, Lemma `A6:lem12` | `Statement`, `AbstractStreamCore`, `ListCatCore`; DRAFT `StreamMachine` | `GridSpace`, `GridL`, `Calib`; `measurable_runFinite`, `measurable_history_fiber`; `measurable_catDraw_fixedLabels`; `measurable_Wr_grid`, `measurable_pipHatR_grid`, `measurable_Vtil_grid`, `measurable_draws_miss_grid` |
-| Parts 1–4 (random calibration) | `RandomCalibCore`; DRAFT `RandomGuardBridge` | `condProbLE_of_indep`, `condMeanLE_of_indep`, `condMeanEq_of_indep`, `condAbsMeanLE_of_indep`; `random_calib_fixedN_of_fixed` |
-| Part 5 (random calibration) | `RandomCalibCore`; DRAFT `RandomGuardBridge`, `Part5Bridge` | `measurable_condLaw`, `disintegrate_condLaw`, `ae_tendsto_zero_of_random_exp_tail`, `ae_eventually_not_of_random_geom_tail`; `random_calib_asymp_of_fixed`; `condLawIsland_clt`, `condLawPool_clt`, `random_calib_part5d_clt` |
-| §`A6:guard` | `RandomCalibCore`; DRAFT `RandomGuardBridge` | `guarded_event_le`, `guarded_lintegral_le_integral`, `guarded_sq_lintegral_le_evariance`; `guarded_of_parts124` |
+| (d) Step 5 (vector, `1/z_T → 1/c`, pooled) | `AbstractCltCore`, `Part5Bridge` | `terminal_projection`, `normalized_charFun`, `smc_vector_clt`, `pooled_limit`, `independent_copies_limit`; `fk_vector_clt`, `island_clt_of_runs`, `part5d_of_runs` |
+| "Weak convergence and normal laws", Lemma `A6:lemG` | — | **not needed** (see §5, PD-T4-3: dropped from the paper by A-F1); only the definition of $\Rightarrow$ (A6:692) and (G3) are used, via `normalLaw`, `normalLaw_eq`, `normalLaw_charFun` |
+| Lemma `A6:lemGauss` (R4: hypotheses are those of `gaussian_limit`) | `AbstractCltCore`, `Part5Bridge` | `gaussian_limit` (Lévy route); `Part5Bridge.normalLaw_eq_abstract_normalLaw` |
+| §`A6:random`, Spaces, Lemma `A6:lem12` | `Statement`, `ListCatCore`, `StreamMachine`, `GlueStreams` (twin `AbstractStreamCore`) | `GridSpace`, `GridL`, `Calib`; `measurable_catDraw_fixedLabels`; `measurable_Wr_grid`, `measurable_pipHatR_grid`, `measurable_Vtil_grid`, `measurable_draws_miss_grid`; `GlueStreams.measurable_Vtil_fixed` (twins `StreamCore.measurable_runFinite`, `measurable_history_fiber`) |
+| Parts 1–4 (random calibration, kernel $\mathcal K$, R3) | `RandomCalibCore`, `RandomGuardBridge` | `condProbLE_of_indep`, `condMeanLE_of_indep`, `condMeanEq_of_indep`, `condAbsMeanLE_of_indep`; `random_calib_fixedN_of_fixed` |
+| Part 5 (random calibration) | `RandomCalibCore`, `RandomGuardBridge`, `Part5Bridge` | `measurable_condLaw`, `disintegrate_condLaw`, `ae_tendsto_zero_of_random_exp_tail`, `ae_eventually_not_of_random_geom_tail`; `random_calib_asymp_of_fixed`; `condLawIsland_clt`, `condLawPool_clt`, `random_calib_part5d_clt` |
+| §`A6:guard` | `RandomCalibCore`, `RandomGuardBridge` | `guarded_event_le`, `guarded_lintegral_le_integral`, `guarded_sq_lintegral_le_evariance`; `guarded_of_parts124` |
 | §`A6:worst`: the class | `Statement`, `WorstCase` | `WorstCaseInstance`, `wcPmf`; `WorstCase.dyn`, `histRun`, `markov` |
 | Claim 1 | `WorstCaseCore`, `WorstCase` | `claim1_sharpness`, `VarW_eq`, `tendsto_VarW`, `lineageSplitProb_eq`; `wcVar_le`, `sharp_var` |
 | Claim 2 | `WorstCaseCore`, `WorstCase` | `claim2`, `claim2_M_eq_one`, `probWle_eq`; `sharp_tail` |
-| Consequences (A6:860–863) | `WorstCaseCore`, `WorstCase` | `consequence_half`, `consequence_epsB`; `tail_wc`, `tail_wc_ell`, `epsB_le` |
-| Glue: Lean `Statement` objects → abstract cores, then `Proof.lean` bodies | Wave 4 | **not yet formalised (Wave 4 glue)** for all nine bodies; `thm_smc_worst_case` already has its full proof `WorstCase.thm_smc_worst_case_proof` (not yet wired into `Proof.lean`) |
+| Consequences (A6:841–844) | `WorstCaseCore`, `WorstCase` | `consequence_half`, `consequence_epsB`; `tail_wc`, `tail_wc_ell`, `epsB_le` |
+| Glue (Wave 4): `Statement` objects → abstract cores | `GlueBackward`, `GlueKernel`, `GlueRuns`, `GlueStreams` | `drawBackwardHyp`, `backwardLawHyp`; `kernelStepHyp`; `concreteRunHyp`, `runs5`; `measurable_Vtil_fixed` |
+| Assembly: the nine bodies of `Proof.lean` | `MainFixed`, `MainRandom`, `WorstCase` | `Wave4.part1_main` … `part5_main`, `guarded_main`, `random_fixedN_main`, `random_asymp_main`; `WorstCase.thm_smc_worst_case_proof` (§3.2) |
+
+The twin declarations (`AnalyticHelpers`, `AbstractStreamCore`) are proved and frozen but are not on the path of the nine mains (§2). Three places where the frozen Lean takes a different but equivalent route from the paper, none of them a statement change, are recorded in `Theory_work/Dept/p1b/thm4/LEAN_CORRESPONDENCE_B.md` §2.2: Lemma `A6:lem4`(b) (Gibbs row identity instead of the pairing $\{S^+,S^-\}$), Part 5(d) Step 5 (the normalisation by `1/z_T → 1/c` goes through Slutsky and `inv_inMeasure`; the paper's estimates `vector_second_moment` and `phase_perturbation` are proved but unused), and (P3) (only the miss-event bound is declared).
 
 ### 3.2 Lean main theorem → statement clauses (`04`)
 
-| Main theorem (`Proof.lean` line) | Clauses of `thm:smc` |
-|---|---|
-| `thm_smc_part1` (l.20) | Part 1, 04:451–453 (with standing conditions 04:445–449) |
-| `thm_smc_part2` (l.38) | Part 2, 04:455–466 |
-| `thm_smc_part3` (l.67) | Part 3, 04:468–481 |
-| `thm_smc_part4` (l.94) | Part 4, 04:484–491 |
-| `thm_smc_part5` (l.114) | Part 5 (a)–(d), 04:493–509 |
-| `thm_smc_random_calib_fixedN` (l.147) | "Random calibration", Parts 1–4 sentence, 04:512–513 |
-| `thm_smc_random_calib_asymp` (l.220) | "Random calibration", Part 5 sentences, 04:513–517 |
-| `thm_smc_guarded` (l.270) | "Guarded delivery", 04:519–527 |
-| `thm_smc_worst_case` (l.307) | "Worst case", 04:529–532 |
-| (none) | "Scope", 04:534–535 (non-claim) |
+| Main theorem (`Proof.lean` line) | Clauses of `thm:smc` | Proved by |
+|---|---|---|
+| `thm_smc_part1` (l.23) | Part 1, 04:451–453 (with standing conditions 04:445–449) | `Wave4.part1_main` (`MainFixed` l.25) |
+| `thm_smc_part2` (l.41) | Part 2, 04:455–466 | `Wave4.part2_main` (l.41) |
+| `thm_smc_part3` (l.70) | Part 3, 04:468–481 | `Wave4.part3_main` (l.68) |
+| `thm_smc_part4` (l.97) | Part 4, 04:484–491 | `Wave4.part4_main` (l.95) |
+| `thm_smc_part5` (l.117) | Part 5 (a)–(d), 04:493–509 | `Wave4.part5_main` (l.114) |
+| `thm_smc_random_calib_fixedN` (l.150) | "Random calibration", Parts 1–4 sentence, 04:512–513 | `Wave4.random_fixedN_main` (`MainRandom` l.54) |
+| `thm_smc_random_calib_asymp` (l.223) | "Random calibration", Part 5 sentences, 04:513–517 | `Wave4.random_asymp_main` (l.157) |
+| `thm_smc_guarded` (l.273) | "Guarded delivery", 04:519–527 | `Wave4.guarded_main` (`MainFixed` l.158) |
+| `thm_smc_worst_case` (l.310) | "Worst case", 04:529–532 | `WorstCase.thm_smc_worst_case_proof` (l.1307) |
+| (none) | "Scope", 04:534–535 (non-claim) | — |
 
 ---
 
 ## 4. Heavy steps (Lean lines per paper step)
 
-Lean lines are counted from declaration line ranges inside each file (≈, includes comments/blank lines); DRAFT files
-included. Paper lines are the line span in `A6` (the "Paper lines" and "Lean/paper" columns are still the OLD 1003-line counts, not recomputed).
+Lean lines are raw lines: whole-module sizes from §2, or declaration line ranges inside a file (≈; comments and blank lines included). Paper lines are the line span in `A6` at **844 lines** (the numbering of this refresh); the ratio is Lean lines / paper lines, rounded. `AnalyticHelpers` and `AbstractStreamCore` are counted where they stand for the paper step but are off the dependency path of the mains (§2).
 
 | # | Paper step (A6 lines) | Lean lines (where) | Paper lines | Lean/paper |
 |---:|---|---|---:|---:|
-| 1 | Parts 1–3 incl. Lemmas 5, 6, 8, 9, 10 (327–604) | ≈3,500 (`AbstractFeynmanKac` 2,512; `AnalyticHelpers` l.1–403; DRAFT `Part123Bridge` 585) | 308 | 11 |
-| 2 | Stream machine: (M1)–(M3), (C1)–(C4), Lemma 1, Lemma 12 (72–124, 178–229, 742–758) | ≈2,990 (`AbstractStreamCore` 616; `ListCatCore` 760; `AnalyticHelpers` l.404–614; DRAFT `StreamMachine` 1,399) | 129 | 23 |
-| 3 | Part 5(d) Steps 1–5 (642–700; Lemma `A6:lemGauss` NEW 722–732, OLD proof 815–862 replaced) | ≈2,920 (`AbstractCltCore` 1,242; DRAFT `Part5Bridge` 1,450; DRAFT `NormalBridge` 230) | 65 | 45 |
-| 4 | Lemma 2 (P1)–(P3) (230–271) | 2,565 (DRAFT `Structure`) | 44 | 58 |
-| 5 | Worst case (826–863) | 2,397 (`WorstCaseCore` 1,063; `WorstCase` 1,334) | 40 | 60 |
-| 6 | Lemma 3 reversibility (274–301) | ≈1,610 (`ReversibilityCore` l.781–1705; `Invariance` l.259–940) | 29 | 55 |
-| 7 | Lemma 0 backward sampler (27–39, 160–177) | ≈1,000 (`ReversibilityCore` l.38–780; `Invariance` l.1–258) | 34 | 29 |
-| 8 | Random calibration, Parts 1–5 (759–804) | ≈840 (`RandomCalibCore` l.1–128; DRAFT `RandomGuardBridge` l.258–969) | 52 | 16 |
+| 1 | Parts 1–3 incl. Lemmas 5, 6, 8, 9, 10 (327–602) | ≈3,500 (`AbstractFeynmanKac` 2,512; `AnalyticHelpers` l.1–403; `Part123Bridge` 585) | 276 | 13 |
+| 2 | Stream machine: (M1)–(M3), (C1)–(C4), Lemma 1, Lemma 12 (72–124, 178–229, 731–747) | ≈2,900 (`AbstractStreamCore` 616; `ListCatCore` 760; `AnalyticHelpers` l.404–614; `StreamMachine` l.1–1315) | 122 | 24 |
+| 3 | Part 5(d) Steps 1–5 and Pooled (635–689; Lemma `A6:lemGauss` 712–721 replaced by the Lévy route) | ≈2,690 (`AbstractCltCore` 1,242; `Part5Bridge` 1,450) | 55 | 49 |
+| 4 | Lemma 2 (P1)–(P3) (230–271) | 2,899 (`Structure`) | 42 | 69 |
+| 5 | Worst case (807–844) | 2,397 (`WorstCaseCore` 1,063; `WorstCase` 1,334) | 38 | 63 |
+| 6 | Lemma 3 reversibility (274–301) | ≈1,610 (`ReversibilityCore` l.781–1705; `Invariance` l.259–940) | 28 | 57 |
+| 7 | Lemma 0 backward sampler (27–39, 160–177) | ≈1,910 (`ReversibilityCore` l.38–780; `Invariance` l.1–258; `GlueBackward` 913) | 31 | 62 |
+| 8 | Random calibration, Parts 1–5 (748–785) | ≈1,310 (`RandomCalibCore` l.1–128; `RandomGuardBridge` l.258–969; `GlueStreams` 221; `MainRandom` 247) | 38 | 34 |
 | 9 | Lemma P + order ≻ (133–159; 02:143) | 705 (`PosteriorOrderCore` 369; `Positive` 336) | 27 | 26 |
 | 10 | Lemma 4 (302–326) | ≈400 (`ReversibilityCore` l.1706–1964; `Invariance` l.941–1085) | 25 | 16 |
-| 11 | Part 5(a)–(c) (622–641) | ≈245 (`RandomCalibCore` l.129–232; DRAFT `RandomGuardBridge` l.198–257; DRAFT `Part123Bridge` l.504–585) | 22 | 11 |
-| 12 | Guarded delivery (805–825) | ≈190 (`RandomCalibCore` l.233–256; DRAFT `RandomGuardBridge` l.34–197) | 23 | 8 |
-| 13 | Part 4 (605–621) | ≈85 (DRAFT `StreamMachine` l.1315–1399) + `Positive.hpmPost_eq_of_mem_scored` | 18 | ≈5 |
+| 11 | Part 5(a)–(c) (620–633) | ≈245 (`RandomCalibCore` l.129–232; `RandomGuardBridge` l.198–257; `Part123Bridge` l.504–585) | 14 | 18 |
+| 12 | Guarded delivery (786–806) | ≈190 (`RandomCalibCore` l.233–256; `RandomGuardBridge` l.34–197) | 21 | 9 |
+| 13 | Part 4 (603–619) | ≈85 (`StreamMachine` l.1316–1400) + `Positive.hpmPost_eq_of_mem_scored` | 17 | ≈5 |
+| 14 | Wave-4 glue and assembly: kernel hypotheses, concrete runs, `Proof.lean` bodies | ≈610 (`GlueKernel` 260; `GlueRuns` 152; `MainFixed` 194) | — | — |
 
-Not counted: `Statement` (751) and `Proof` (328), which encode `04:444–536` and the setting of `02`/`03`.
+Not counted: `Statement` (751) and `Proof` (331), which encode `04:444–536` and the setting of `02`/`03`.
 
 **Why the top items are heavy, and whether a paper rewrite helps.**
-- **Worst case (60×).** The paper's Claim 1 is a limit "as ε ↓ 0, a ↓ 0" argued in a few lines; Lean needs continuity of
+- **Worst case (63×).** The paper's Claim 1 is a limit "as ε ↓ 0, a ↓ 0" argued in a few lines; Lean needs continuity of
   finite-sum history laws in ε, an exact genealogy probability (`lineageSplitProb_eq`), and a second representation of the
   class's history law with its Markov property (`WorstCase.markov`) to plug it into the abstract FK engine. *A paper
   rewrite helps only a little*: stating the exact closed form of $\mathrm{Var}\,W_\varepsilon$ (Lean has `VarW_eq`) would
   shorten the paper's own argument, not the Lean one.
-- **Lemma 2 (58×, DRAFT).** The paper reads (P1)–(P3) off "fresh variates" in a sentence per item; Lean must show that a
+- **Lemma 2 (69×).** The paper reads (P1)–(P3) off "fresh variates" in a sentence per item; Lean must show that a
   cursor-threaded deterministic machine yields the stated conditional product laws (stopping indices at random cursors,
   record vs. state types at the last stage, and the particle-vs-round order permutation for (P3)). *Cursor threading and
   dependent types; a paper rewrite would not shorten it*, but stating (P3)'s execution order explicitly (rounds outer,
   particles inner, A6:57 and A6:266) is what Lean relies on — keep it.
-- **Lemma 3 (55×).** One or two paper lines per move; Lean writes explicit kernels with all edge cases ($|S| \in \{0, p\}$,
+- **Lemma 3 (57×).** One or two paper lines per move; Lean writes explicit kernels with all edge cases ($|S| \in \{0, p\}$,
   empty $N(j)\setminus S$, staying in $\Omega$ under the cap $K$), averages over $1/m_*!$ orders, marginalises the
   independence proposal ξ out of the record, and translates between two label encodings (`labelEquiv`, `σToEquiv`).
   *Bookkeeping; no paper change helps*, except to keep the ξ-marginalisation remark if the paper ever adds one.
-- **Part 5(d) (45×).** The paper argues with conditional characteristic functions "in probability"; Lean builds an abstract
+- **Part 5(d) (49×).** The paper argues with conditional characteristic functions "in probability"; Lean builds an abstract
   martingale-array CLT (`Horizon`, `PredictionModel`, `CondIID`, `StageArray`) and then instantiates it from FK runs with
-  `N = k+1` particles (`fk_*` definitions with `of_le`/`of_gt` index cases). *Measurability and index bookkeeping; the paper
+  `N = k+1` particles (index cases in the `fk_*` definitions). *Measurability and index bookkeeping; the paper
   could state Steps 1–5 as one abstract lemma (as Lean does), which would shorten the paper too.*
-- **Lemma 0 (29×).** `FTable` recursion identities, reachable residuals, and the bijection between outcome sequences and
+- **Lemma 0 (62×, with the stream-trace glue `GlueBackward`).** `FTable` recursion identities, reachable residuals, and the bijection between outcome sequences and
   models (`canon`, `eq_canon_of_valid`). *Combinatorial bookkeeping; no paper change helps.*
-- **Stream machine (23×).** Mathlib has no lemma for "adaptive reading of an iid sequence", and joint measurability on
+- **Stream machine (24×).** Mathlib has no lemma for "adaptive reading of an iid sequence", and joint measurability on
   $\mathfrak C \times$ streams needs a countable disjoint union over $(T, N, L)$. *Missing Mathlib fact + measurability;
   no paper change helps.*
 
@@ -301,20 +305,20 @@ Not counted: `Statement` (751) and `Proof` (328), which encode `04:444–536` an
 
 | Id | Paper location | What Lean does instead | Paper could adopt? |
 |---|---|---|---|
-| PD-T4-3 | Lemma `A6:lemG` (G2), (G4) and Steps A–E of the proof of `A6:lemGauss` (OLD A6:773–862; **dropped from the paper by commit A-F1**, now `A6:lemG` NEW 707–720 and `A6:lemGauss` NEW 722–732); the uniform $L^2$ bound (A6:693–694, kept) | Mathlib's Lévy continuity theorem `TendstoInDistribution.of_tendsto_charFun` with `charFun_multivariateGaussian` and `normalLaw = multivariateGaussian 0 Γ` (`AbstractCLT.gaussian_limit`, `normalLaw_eq`, `normalLaw_charFun`; DRAFT `NormalBridge.lemGauss_optionA`); covers singular PSD Σ | **Done in the paper (A-F1)**: (G2), (G4) and Steps A–E dropped (≈90 lines); `A6:lemGauss` is proved by Lévy's continuity theorem (Durrett Thm 3.10.5). Labels kept. |
-| ABS-FK | Lemmas 5–10 and Parts 1–3 (A6:327–604) **and** the worst-case class (A6:826–863) | one abstract FK engine (`AbstractFeynmanKac`) at worst-case-class generality proves both; `WorstCase` instantiates `Dynamics.part1`, `part2_variance`, `evidence_B` for every `WorstCaseInstance` | **Yes**: one sentence in §`A6:worst` ("Lemmas 5–10 and Parts 1–3 use only (P1)–(P2) and invariance, so they hold for the class"); the paper already argues in that spirit |
-| ABS-CLT | Part 5(d) Steps 1–5 (A6:642–700) | proved once as an abstract martingale-array vector CLT (`AbstractCLT.smc_vector_clt`, `pooled_limit`, `independent_copies_limit`), then instantiated | **Optional**: isolating Steps 1–4 as a lemma about a generic stage array would make §(d) shorter and the pooled statement a corollary |
+| PD-T4-3 | Lemma `A6:lemG` (G2), (G4) and Steps A–E of the proof of `A6:lemGauss` (OLD A6:773–862; **dropped from the paper by commit A-F1**, now `A6:lemG` NEW 697–710 and `A6:lemGauss` NEW 712–721); the "finitely many values" hypothesis and the uniform $L^2$ bound (OLD A6:757–758; **removed by commit B-R4**, with the sentences that checked them) | Mathlib's Lévy continuity theorem `TendstoInDistribution.of_tendsto_charFun` with `charFun_multivariateGaussian` and `normalLaw = multivariateGaussian 0 Γ` (`AbstractCLT.gaussian_limit`, `normalLaw_eq`, `normalLaw_charFun`; `Part5Bridge.normalLaw_eq_abstract_normalLaw`); covers singular PSD Σ | **Done in the paper (A-F1, B-R4)**: (G2), (G4) and Steps A–E dropped (≈90 lines); `A6:lemGauss` is proved by Lévy's continuity theorem (Durrett Thm 3.10.5) and has exactly the hypotheses of `gaussian_limit`. Labels kept. |
+| ABS-FK | Lemmas 5–10 and Parts 1–3 (A6:327–602) **and** the worst-case class (A6:807–844) | one abstract FK engine (`AbstractFeynmanKac`) at worst-case-class generality proves both; `WorstCase` instantiates `Dynamics.part1`, `part2_variance`, `evidence_B` for every `WorstCaseInstance` | **Yes**: one sentence in §`A6:worst` ("Lemmas 5–10 and Parts 1–3 use only (P1)–(P2) and invariance, so they hold for the class"); the paper already argues in that spirit |
+| ABS-CLT | Part 5(d) Steps 1–5 (A6:635–689) | proved once as an abstract martingale-array vector CLT (`AbstractCLT.smc_vector_clt`, `pooled_limit`, `independent_copies_limit`), then instantiated | **Optional**: isolating Steps 1–4 as a lemma about a generic stage array would make §(d) shorter and the pooled statement a corollary |
 | ABS-STREAM | Lemma 1 (a)–(c) and Lemma 12 for each kind of draw | one generic `CatProgram`/`StreamStep` machine proves fresh variates, freezing, product structure and measurability for all draw kinds at once | Already the paper's structure ((M2) → (C1)–(C4)); no change |
-| HOEFF | Lemma `A6:lemHoeff` (A6:428) | Mathlib `hasSubgaussianMGF_of_mem_Icc` wrapped as `hoeffding_mgf_le` | Paper may cite Hoeffding's lemma instead of proving it (if it proves it) |
-| COND | "holds conditionally on the calibration" (A6:759–804) | integrated forms `CondProbLE`/`CondMeanEq`/`CondMeanLE`/`CondAbsMeanLE` over measurable sets of calibrations (D-T4-11); no regular conditional probabilities needed | **Yes, optional**: phrase the conditional claims as integrated inequalities (one line) |
+| HOEFF | Lemma `A6:lemHoeff` (A6:428) | Mathlib `hasSubgaussianMGF_of_mem_Icc`, wrapped as `FK.lemHoeff` on the path (twin `hoeffding_mgf_le`) | **Done in A6 (commit A)**: the paper cites Hoeffding 1963, eq. (4.16), instead of proving the lemma |
+| COND | "holds conditionally on the calibration" (A6:748–785) | integrated forms `CondProbLE`/`CondMeanEq`/`CondMeanLE`/`CondAbsMeanLE` over measurable sets of calibrations (D-T4-11); no regular conditional probabilities needed | **Yes, optional**: phrase the conditional claims as integrated inequalities (one line) |
 | POST | posterior closed form (`eq:posterior`) | reuses `joint_lintegral`, `postNum_univ_eq` of Theorems 1–3 (`Posterior/ClosedForm.lean`) | No change |
 
 ### 5.2 Proof-prose fixes (`CP1_thm4.md` §1.4)
 
 | Id | Paper location | Issue → what Lean does | Paper action |
 |---|---|---|---|
-| PD-T4-1 | A6:579–582 (OLD 633–634: "If $\varepsilon_*=\varepsilon_B$, then $\varepsilon_B\le1$ by the definition"; the false sentence is gone) | false when $\varepsilon_H=\varepsilon_B>1$; Lean splits on $\varepsilon_B\le1 \wedge \varepsilon_B\le\varepsilon_H$ (`epsilonStar`, `AbstractFeynmanKac` l.1681): then $\varepsilon_*=\varepsilon_B\le1$ and Lemma 10(B); else $\varepsilon_*=\varepsilon_H$ and Lemma 10(H) | **Done in A6** (NEW 579–582): the case test is now "if $\varepsilon_B\le1$ and $\varepsilon_B\le\varepsilon_H$", as Lean `epsilonStar`; statement unchanged |
-| PD-T4-2 | A6:122–123 (OLD 135: "scoring (S5) … deterministic functions of the results") | contradicted A6:771–775 (scored set may hold calibration models); Lean uses only $B_S^r$ and $\{S\notin\mathcal S\}\subseteq B_S^r$ with outer measure (D-T4-6) | **Done in A6** (NEW 122–123): now says "the compulsory scoring of the start draws and the independence proposals (S5) is a deterministic function of the results" |
+| PD-T4-1 | A6:581–582 (OLD 633–634: "If $\varepsilon_*=\varepsilon_B$, then $\varepsilon_B\le1$ by the definition"; the false sentence is gone) | false when $\varepsilon_H=\varepsilon_B>1$; Lean splits on $\varepsilon_B\le1 \wedge \varepsilon_B\le\varepsilon_H$ (`epsilonStar`, `AbstractFeynmanKac` l.1681): then $\varepsilon_*=\varepsilon_B\le1$ and Lemma 10(B); else $\varepsilon_*=\varepsilon_H$ and Lemma 10(H) | **Done in A6** (NEW 581–582): the case test is now "if $\varepsilon_B\le1$ and $\varepsilon_B\le\varepsilon_H$", as Lean `epsilonStar`; statement unchanged |
+| PD-T4-2 | A6:122–123 (OLD 135: "scoring (S5) … deterministic functions of the results") | contradicted A6:758–762 (scored set may hold calibration models); Lean uses only $B_S^r$ and $\{S\notin\mathcal S\}\subseteq B_S^r$ with outer measure (D-T4-6) | **Done in A6** (NEW 122–123): now says "the compulsory scoring of the start draws and the independence proposals (S5) is a deterministic function of the results" |
 | PD-T4-3 | see §5.1 (dropped from the paper by A-F1) | — | — |
 
 ### 5.3 Deviations `D-T4-*` (statement encodings; none weakens the statement)
@@ -326,14 +330,14 @@ Not counted: `Statement` (751) and `Proof` (328), which encode `04:444–536` an
 | D-T4-3 | tie rule 02:143 | `lexLT` = `List.Lex (<)` on sorted index lists; `hpmPost` via `Classical.epsilon` | proof uses only that ≻ is a strict total order |
 | D-T4-4 | blocks/graph/B (02:319, A6:24–25) | `BlockPartition` as a map, empty blocks allowed | stronger; avoids a partition type |
 | D-T4-5 | (M2) outcome lists (A6:80–102) | fixed concrete lists for every draw kind | (M2) fixes that lists exist, not which; laws are invariant |
-| D-T4-6 | S5 (03:343), A6:771–773 | `ScoredSpec` hypothesis; outer measure on $\{S\notin\mathcal S\}$ | scored set is outside the primary estimates, maybe unmeasurable |
-| D-T4-7 | S6 (03:347), A6:811–814 | `GuardedSpec` hypothesis; generic $P(C\cap E^g)\le P(E)$ plus explicit Part 4 bounds | S6 as its consequence used by the proof |
+| D-T4-6 | S5 (03:343), A6:758–760 | `ScoredSpec` hypothesis; outer measure on $\{S\notin\mathcal S\}$ | scored set is outside the primary estimates, maybe unmeasurable |
+| D-T4-7 | S6 (03:347), A6:792–795 | `GuardedSpec` hypothesis; generic $P(C\cap E^g)\le P(E)$ plus explicit Part 4 bounds | S6 as its consequence used by the proof |
 | D-T4-8 | $0<W_*\le M_n$ (04:453) | on every outcome with stream entries in $[0,1)$ (`StreamInUnit`) and a.s. | a sure statement fails on a null set of streams |
 | D-T4-9 | Var (04:455–459) | `evariance` (lower integral) | non-integrability cannot make the bound vacuous |
-| D-T4-10 | $\Rightarrow$, Σ (04:505–508, A6:702, `A6:e-Sigma`) | bounded-continuous-test definition; `sigmaMat`, `PosSemidef` | definition as at A6:702; Σ explicit, depends on $(D,$ settings, grid$)$ only |
+| D-T4-10 | $\Rightarrow$, Σ (04:505–508, A6:692, `A6:e-Sigma`) | bounded-continuous-test definition; `sigmaMat`, `PosSemidef` | definition as at A6:692; Σ explicit, depends on $(D,$ settings, grid$)$ only |
 | D-T4-11 | Random calibration (04:512–517) | integrated conditional forms; $Q_N^g$ for every $g$ | avoids junk values and regular conditional laws |
-| D-T4-12 | Worst case (04:529–530; A6:828–859) | exact history law `wcPmf`; witnesses on `Fin 2`; $M\ge1$ | stronger ("some finite set", $M>1$) |
-| D-T4-13 | A6:861–863 | class-wide tail $P(\lvert W-1\rvert>s)\le\alpha$ stated explicitly | HQ Decision 2: include the "enough" claim |
+| D-T4-12 | Worst case (04:529–530; A6:809–840) | exact history law `wcPmf`; witnesses on `Fin 2`; $M\ge1$ | stronger ("some finite set", $M>1$) |
+| D-T4-13 | A6:842–844 | class-wide tail $P(\lvert W-1\rvert>s)\le\alpha$ stated explicitly | HQ Decision 2: include the "enough" claim |
 
 ---
 
@@ -344,57 +348,56 @@ Not counted: `Statement` (751) and `Proof` (328), which encode `04:444–536` an
 Only two Thm4 files import non-Thm4 `SmcBvs` modules directly: `Statement` (`SmcBvs.Posterior.ClosedForm`,
 `SmcBvs.Probability.Gaussian`) and `PosteriorOrderCore` (`SmcBvs.Posterior.ClosedForm`). All other Thm4 files import
 Mathlib and/or Thm4 modules only, and reach the names below through `Statement`. "Users" lists files that use the name
-(word match, checked by `grep`; matches in Mathlib-only files that define their own homonyms, e.g. `RevCore.ModelSpec.Omega`,
-`RevCore.ModelSpec.WK`, are excluded).
+(word match, checked by `grep` over the 25 modules at the tag; the eight Mathlib-only cores, which define their own homonyms such as `RevCore.ModelSpec.Omega` and `RevCore.ModelSpec.WK`, are excluded).
 
 | Module (`Lean/SmcBvs/…`) | Declaration (line) | Thm4 users |
 |---|---|---|
-| `Model/Data.lean` | `Data` (23) | `Statement`, `Proof`, `PosteriorOrderCore`, `Positive`, `Invariance`; DRAFT all six |
-| | `xcol` (28), `IsConstVec` (40) | `Statement`, `PosteriorOrderCore` |
-| | `yraw` (31) | `Statement` |
-| | `retained` (45) | `Statement`, `PosteriorOrderCore`, `Positive`, `Invariance` |
-| | `pret` (48) | `Statement`, `PosteriorOrderCore`, `Positive`, `Invariance`; DRAFT `StreamMachine` |
-| `Prior/ModelPrior.lean` | `wPrior` (20) | `Statement`, `Invariance`; DRAFT `StreamMachine` |
-| | `capK` (23) | `Statement`, `Positive`, `Invariance` |
-| | `varpi` (26) | `Invariance` (and via `varpi_eq` in `PosteriorOrderCore`) |
-| | `Omega` (34) | `Statement`, `Proof`, `PosteriorOrderCore`, `Positive`, `Invariance`; DRAFT `StreamMachine`, `Structure`, `Part123Bridge`, `Part5Bridge`, `RandomGuardBridge` |
-| | `modelPrior` (38) | `Statement`, `PosteriorOrderCore`, `Positive`, `Invariance` |
+| `Model/Data.lean` | `Data` (23) | `Statement`, `Proof`, `PosteriorOrderCore`, `Positive`, `Invariance`, `Part123Bridge`, `RandomGuardBridge`, `Part5Bridge`, `StreamMachine`, `GlueStreams`, `Structure`, `GlueKernel`, `GlueBackward`, `GlueRuns`, `MainFixed`, `MainRandom` |
+|  | `xcol` (28), `IsConstVec` (40) | `Statement`, `PosteriorOrderCore` |
+|  | `yraw` (31) | `Statement` |
+|  | `retained` (45) | `Statement`, `PosteriorOrderCore`, `Positive`, `Invariance` |
+|  | `pret` (48) | `Statement`, `PosteriorOrderCore`, `Positive`, `Invariance`, `StreamMachine`, `GlueBackward` |
+| `Prior/ModelPrior.lean` | `wPrior` (20) | `Statement`, `Invariance`, `StreamMachine`, `GlueBackward` |
+|  | `capK` (23) | `Statement`, `Positive`, `Invariance` |
+|  | `varpi` (26) |  |
+|  | `Omega` (34) | `Statement`, `Proof`, `PosteriorOrderCore`, `Positive`, `Invariance`, `Part123Bridge`, `RandomGuardBridge`, `Part5Bridge`, `StreamMachine`, `GlueStreams`, `Structure`, `GlueBackward`, `MainFixed`, `MainRandom` |
+|  | `modelPrior` (38) | `Statement`, `PosteriorOrderCore`, `Positive`, `Invariance` |
 | `Prior/Lemmas.lean` | `WK` (26), `varpi_eq` (28), `wPrior_pos` (30) | `PosteriorOrderCore` |
 | `Posterior/Basic.lean` | `postNum` (44), `DrawEvent` (type of events) | `PosteriorOrderCore` |
-| | `postProb` (49) | `Statement`, `PosteriorOrderCore` |
-| `Posterior/ClosedForm.lean` | `mS` (226) | `Statement`, `PosteriorOrderCore`, `Positive`, `Invariance`; DRAFT `StreamMachine`, `Structure` |
-| | `mS_pos` (239), `WK_pos` (352), `modelPrior_nonneg` (359), `joint_lintegral` (388), `postNum_univ_pos_lt_top` (413) | `PosteriorOrderCore` |
-| | `postNum_univ_eq` (399) | `Statement` (docstring), `PosteriorOrderCore` |
-| `Probability/Gaussian.lean` | `stdGaussPi` (24) | `Statement` (`normalLaw`) |
+|  | `postProb` (49) | `Statement`, `PosteriorOrderCore` |
+| `Posterior/ClosedForm.lean` | `mS` (226) | `Statement`, `PosteriorOrderCore`, `Positive`, `Invariance`, `StreamMachine`, `Structure` |
+|  | `mS_pos` (239), `WK_pos` (352), `modelPrior_nonneg` (359), `joint_lintegral` (388), `postNum_univ_pos_lt_top` (413) | `PosteriorOrderCore` |
+|  | `postNum_univ_eq` (399) | `Statement`, `PosteriorOrderCore` |
+| `Probability/Gaussian.lean` | `stdGaussPi` (24) | `Statement` |
 
 ### 6.2 Inside `SmcBvs/Thm4/`: cross-module interfaces
 
 | Consumer ← provider | Key names consumed |
 |---|---|
 | every module except the Mathlib-only cores ← `Statement` | the statement objects (`ValidData`, `SamplerSettings`, `Calib`, `GridL`, `islandRun`, `Wr`, `pipHatR`, `stepProb`, `Rker`, `Kker`, `KTker`, `sigmaMat`, `normalLaw`, `Vtil`, `condLawIsland`, `ScoredSpec`, `GuardedSpec`, `WorstCaseInstance`, `wcPmf`, …) |
-| `Proof` ← `Statement` | all definitions of the 9 statements |
+| `Proof` ← `Statement`, `MainFixed`, `MainRandom`, `WorstCase` | all definitions of the 9 statements; the nine assembly theorems of §3.2 |
 | `Positive` ← `PosteriorOrderCore` | `lexLT_*`, `modelGtOf_*`, `existsUnique_isSuccMax`, `succMax_eq_of_mem_subset`, `postProb_singleton_eq`, `pipPost_eq_sum`, `pi0_*`, `qPhi_*`, `gammaPhi_*`, `piPost_div_pi0_le_Mn`, `one_le_Mn`, `Zev_pos`, `Zev_eq_mS_empty_mul_Z0bar_mul_pi0_exp_d` |
 | `Invariance` ← `ReversibilityCore` | `RevCore.ModelSpec` (+ `.FTable`, `.eBlock`, `.D0`, `.pi0`, `.gammaPhi`, `.Z0bar`, `.card_Order`, `.FTable_eq`, `.eBlock_eq_of_le`), `RevCore.StepLabel`, `RevCore.chainProb`, `chainProb_sum_one`, `chainProb_marginal` |
 | `Invariance` ← `Positive` | `qPhi_one_eq_piPost`, `pret_eq`, `retained_eq_univ`, `piPost_eq`, `piPost_nonneg`, `piPost_sum_eq_one`, `pipPost_eq_sum`, `pipPost_mem_Icc`, `pi0_nonneg`, `pi0_eq_zero_of_not_mem`, `mS_pos_of_valid`, `Kc_eq` |
 | `WorstCase` ← `AbstractFeynmanKac` | `AbstractFK.Law` (+ `.point`), `Dynamics`, `Flow.history`, `Flow.Past`, `Flow.z`, `Flow.Population`, `empirical`; `Dynamics.part1`, `part2_variance`, `evidence_B` (per docstring) |
 | `WorstCase` ← `WorstCaseCore` | `pi0`, `gPot`, `fPot`, `empMean`, `dW`, `wt`, `pathProb`, `pathEvid`, `histProb`, `grid` (+ `grid_zero`/`_last`/`_incr`/`_lt_one`), `VarW`, `EW2`, `probWle`, `W_eps`, `iSup_ratio`, `consequence_epsB` |
-| DRAFT `StreamMachine` ← `ListCatCore` | `Machine`, `Stream`, `StreamStep` (+ `.pure`), `catDraw`, `catIndex`, `seqMap`, `drawOrder`, `History`, `measurable_catIndex`, `measurable_catDraw_fixedLabels`, `measurable_seqMap_discrete`, `measurable_foldl`, `fresh_coord`, `drawOrder_perm_cursor`, `catDraw_cursor`, `catDraw_index`, `catIndex_lt` |
-| DRAFT `StreamMachine` ← `Positive` | `pi0_nonneg`, `pi0_sum_eq_one`, `piPost_le_Mn_mul_pi0`, `one_le_calT`, `one_le_calN`, `one_le_Mn`, `mS_pos_of_valid`, `hpmPost_mem_Omega`, `hpmPost_eq_of_mem_scored`, `gammaPhi_pos_of_mem_Omega`, `Zev_pos`, `Z0bar_pos` |
-| DRAFT `StreamMachine` ← `AbstractStreamCore` | imported; no qualified `StreamCore.` use found (UNVERIFIED whether any opened name is used) |
-| DRAFT `Structure` ← `ListCatCore` | `bind`, `catStep`, `drawOrder`, `drawOrder_uniform`, `drawOrder_perm_cursor`, `measurable_catIndex`, `fresh_tail_at_stop`, `fresh_coord`, `catIndex_lt`, `catDraw_mem`, `catDraw_index`, `catDraw_cursor`, `History.coord` |
-| DRAFT `Structure` ← `AbstractFeynmanKac` | `open SmcBvs.Thm4.AbstractFK`: `Model`, `Grid`, `Dynamics`, `Flow.Run` (unqualified) |
-| DRAFT `Structure` ← `Positive` | `one_le_calN`, `one_le_calT`, `one_le_glT`, `gridAt_zero`, `gridAt_last`, `pi0_*`, `gammaPhi_pos_of_mem_Omega`, `Z0bar_pos`, `Mn_eq_exp_dMax_div`, `qPhi_one_eq_piPost`, `Zev_eq_mS_empty_mul_Z0bar_mul_pi0_exp_d`, `mS_pos_of_valid` |
-| DRAFT `Part123Bridge` ← `AbstractFeynmanKac`, `Positive` | `open AbstractFK` (Model/Grid/Dynamics/Flow.Run and Parts 1–3 lemmas); `one_le_calN`, `qPhi_one_eq_piPost`, `pi0_*`, `one_le_glT`, `one_le_Mn`, `Zev_pos`, `Z0bar_pos`, `Mn_eq_exp_dMax_div` |
-| DRAFT `Part5Bridge` ← `AbstractFeynmanKac` | `AbstractFK.Model`, `Grid`, `Dynamics`, `Flow`, `Flow.Run`, `Flow.history`, `Law` (+ `mean_map`, `mean_const`, `nonneg`), `terminalTest`, `empirical`, `Dynamics.lawAt`, `back_step`, `sumU_eq_sum` |
-| DRAFT `Part5Bridge` ← `AbstractCltCore` | `AbstractCLT.smc_vector_clt`, `sigma`, `sigma_apply`, `sigma_posSemidef`, `normalLaw`, `centered`, `terminalTest`, `particleVector`, `rescalePips`, `Vector`, `CondIID`, `Horizon` |
-| DRAFT `Part5Bridge` ← `Positive` | `muT_eq_zero_of_not_mem`, `muT_sum_eq_one`, `muT_nonneg`, `pi0_*`, `one_le_glT`, `qPhi_one_eq_piPost`, `pipPost_mem_Icc`, `Z0bar_pos`, `Mn_eq_exp_dMax_div` |
-| DRAFT `NormalBridge` ← `AbstractCltCore` | `gaussianCF`, `gaussian_limit`, `charFun_map_integral`, `normalLaw`, `normalLaw_eq`, `normalLaw_charFun`, `sigma`, `sigma_apply`, `sigma_posSemidef`, `centered`, `pooled_limit` |
-| DRAFT `RandomGuardBridge` ← `RandomCalibCore` | `open RandomCalibCore`: `condProbLE_of_indep`, `condMeanLE_of_indep`, `condMeanEq_of_indep`, `condAbsMeanLE_of_indep`, `measurable_condLaw`, `disintegrate_condLaw`, Borel–Cantelli lemmas, `guarded_*` |
-| DRAFT `RandomGuardBridge` ← `PosteriorOrderCore` | `pi0_sum_eq_one`, `pi0_nonneg`, `pi0_pos_of_mem_Omega`, `one_le_Mn`, `gammaPhi_pos_of_mem_Omega`, `Zev_pos`, `existsUnique_isSuccMax`, `succMax_eq_of_mem_subset` |
+| `StreamMachine` ← `ListCatCore` | `Machine`, `Stream`, `StreamStep` (+ `.pure`), `catDraw`, `catIndex`, `seqMap`, `drawOrder`, `History`, `measurable_catIndex`, `measurable_catDraw_fixedLabels`, `measurable_seqMap_discrete`, `measurable_foldl`, `fresh_coord`, `drawOrder_perm_cursor`, `catDraw_cursor`, `catDraw_index`, `catIndex_lt` |
+| `StreamMachine` ← `Positive` | `pi0_nonneg`, `pi0_sum_eq_one`, `piPost_le_Mn_mul_pi0`, `one_le_calT`, `one_le_calN`, `one_le_Mn`, `mS_pos_of_valid`, `hpmPost_mem_Omega`, `hpmPost_eq_of_mem_scored`, `gammaPhi_pos_of_mem_Omega`, `Zev_pos`, `Z0bar_pos` |
+| `StreamMachine`, `Structure` ← `AbstractStreamCore` | imported only; no qualified `StreamCore.` name is used (checked by `grep` at the tag) |
+| `Structure` ← `ListCatCore` | `bind`, `catStep`, `drawOrder`, `drawOrder_uniform`, `drawOrder_perm_cursor`, `measurable_catIndex`, `fresh_tail_at_stop`, `fresh_coord`, `catIndex_lt`, `catDraw_mem`, `catDraw_index`, `catDraw_cursor`, `History.coord` |
+| `Structure` ← `AbstractFeynmanKac` | `open SmcBvs.Thm4.AbstractFK`: `Model`, `Grid`, `Dynamics`, `Flow.Run` (unqualified) |
+| `Structure` ← `Positive` | `one_le_calN`, `one_le_calT`, `one_le_glT`, `gridAt_zero`, `gridAt_last`, `pi0_*`, `gammaPhi_pos_of_mem_Omega`, `Z0bar_pos`, `Mn_eq_exp_dMax_div`, `qPhi_one_eq_piPost`, `Zev_eq_mS_empty_mul_Z0bar_mul_pi0_exp_d`, `mS_pos_of_valid` |
+| `Part123Bridge` ← `AbstractFeynmanKac`, `Positive` | `open AbstractFK` (Model/Grid/Dynamics/Flow.Run and Parts 1–3 lemmas); `one_le_calN`, `qPhi_one_eq_piPost`, `pi0_*`, `one_le_glT`, `one_le_Mn`, `Zev_pos`, `Z0bar_pos`, `Mn_eq_exp_dMax_div` |
+| `Part5Bridge` ← `AbstractFeynmanKac` | `AbstractFK.Model`, `Grid`, `Dynamics`, `Flow`, `Flow.Run`, `Flow.history`, `Law` (+ `mean_map`, `mean_const`, `nonneg`), `terminalTest`, `empirical`, `Dynamics.lawAt`, `back_step`, `sumU_eq_sum` |
+| `Part5Bridge` ← `AbstractCltCore` | `AbstractCLT.smc_vector_clt`, `sigma`, `sigma_apply`, `sigma_posSemidef`, `normalLaw`, `centered`, `terminalTest`, `particleVector`, `rescalePips`, `Vector`, `CondIID`, `Horizon` |
+| `Part5Bridge` ← `Positive` | `muT_eq_zero_of_not_mem`, `muT_sum_eq_one`, `muT_nonneg`, `pi0_*`, `one_le_glT`, `qPhi_one_eq_piPost`, `pipPost_mem_Icc`, `Z0bar_pos`, `Mn_eq_exp_dMax_div` |
+| `RandomGuardBridge` ← `RandomCalibCore` | `open RandomCalibCore`: `condProbLE_of_indep`, `condMeanLE_of_indep`, `condMeanEq_of_indep`, `condAbsMeanLE_of_indep`, `measurable_condLaw`, `disintegrate_condLaw`, Borel–Cantelli lemmas, `guarded_*` |
+| `RandomGuardBridge` ← `PosteriorOrderCore` | `pi0_sum_eq_one`, `pi0_nonneg`, `pi0_pos_of_mem_Omega`, `one_le_Mn`, `gammaPhi_pos_of_mem_Omega`, `Zev_pos`, `existsUnique_isSuccMax`, `succMax_eq_of_mem_subset` |
+| `GlueBackward` ← `Structure`, `StreamMachine`, `Invariance` | `Structure.traceMean`, `traceMean_bind`, `traceMean_pure`, `traceMean_map`, `answerMass`, `categoricalStep`, `categorical_mean`; `Invariance.toModelSpec`, `FTable_pos_iff`; `Positive.mS_pos_of_valid` |
+| `GlueKernel` ← `Structure`, `Part123Bridge`, `Part5Bridge`, `Invariance`, `AbstractFeynmanKac` | `Structure.concreteDynamics`, `KernelStepHyp`, `Record`, `State`; `Part123Bridge.concreteDynamics`, `KernelInvHyp`; `Part5Bridge.concreteDynamics`, `KernelInvHyp`; `Invariance.toModelSpec`, `toRevLabel`; `AbstractFK.Flow.Population`, `terminalTest` |
+| `GlueRuns` ← `Structure`, `StreamMachine`, `Part123Bridge`, `Part5Bridge`, `GlueBackward`, `GlueKernel` | `Structure.islandFlowRun`, `islandFlowRun_evidence`, `islandFlowRun_estimate`, `concrete_M`; `Part123Bridge.ConcreteRunHyp`; `Part5Bridge.part5d_of_runs`; `StreamMachine.measurable_evidence_section`, `ae_streamInUnit` |
+| `GlueStreams` ← `StreamMachine`, `RandomGuardBridge`, `Part5Bridge` | `StreamMachine.island_draws_miss_le`, `measurable_draws_miss`, `measurable_draws_miss_grid`, `measurable_Vtil_grid`, `pipHatR_mem_Icc_of_streamInUnit`; `RandomGuardBridge.random_calib_fixedN_of_fixed`, `random_calib_asymp_of_fixed`; `Part5Bridge.random_calib_part5d_clt`, `measurable_streams` |
+| `MainFixed` ← `GlueRuns`, `RandomGuardBridge`, `Part123Bridge`, `Part5Bridge`, `StreamMachine` | `Part123Bridge.part1_of_fk_run`, `part2_of_fk_run`, `part3_of_fk_run`, `part5a_rates_of_fk_run`, `ConcreteRunHyp`; `StreamMachine.thm_smc_part4_of_backward`; `RandomGuardBridge.part5_abc_of_fixedN`, `guarded_of_parts124`; `Part5Bridge.part5d_of_runs` |
+| `MainRandom` ← `MainFixed`, `GlueStreams`, `StreamMachine`, `RandomGuardBridge`, `Part5Bridge`, `Part123Bridge` | `StreamMachine.island_draws_miss_le`, `measurable_pipHatR_grid`; `RandomGuardBridge.random_calib_fixedN_of_fixed`, `random_calib_asymp_of_fixed`; `Part5Bridge.random_calib_part5d_clt`, `measurable_streams`; `Part123Bridge.part5a_rates_of_fk_run` |
 
-**Overlaps to resolve at Wave 4 (Lean-internal, no paper action).** `Structure`, `Part123Bridge` and `Part5Bridge` each
-define their own `State`, `concreteModel`, `concreteGrid`, `concreteDynamics` and kernel hypothesis structure
-(`KernelStepHyp` / `KernelInvHyp`); `NormalBridge` and `Part5Bridge` both define `normalLaw_eq_abstract_normalLaw`,
-`sigmaMat_eq_abstract_sigma`, `sigmaMat_posSemidef`, `vtilPool_eq_avg` and the pooled-CLT lemmas (in different
-namespaces); `AbstractCLT.normalLaw` duplicates `SmcBvs.normalLaw` (proved equal in DRAFT bridges); `Positive` re-exports
-`PosteriorOrderCore`. These are merge candidates, not paper dependencies.
+**Overlaps resolved in the frozen tree (Lean-internal, no paper action).** `Structure`, `Part123Bridge` and `Part5Bridge` each define their own `State`, `concreteModel`, `concreteGrid`, `concreteDynamics` and kernel hypothesis structure (`KernelStepHyp` / `KernelInvHyp`). `GlueKernel` (GAP-6) shows that the three flows are token-for-token the same, so they agree by `rfl` (`flow123_eq`, `flow5_eq`), and transports the runs along that equality (`run123_of_str`, `run5_of_str`). `AbstractCLT.normalLaw` duplicates `SmcBvs.normalLaw`; `Part5Bridge.normalLaw_eq_abstract_normalLaw` proves them equal. `Positive` re-exports `PosteriorOrderCore`. These are merge candidates for a later cleanup, not paper dependencies.
