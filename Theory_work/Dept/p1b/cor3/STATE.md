@@ -94,7 +94,7 @@ Branch `theory/p1b-cor3` from main 8701b940. Charter: `Theory_work/Dept/p1b/BRIE
 | SH A7'(a) verifier (DONE: HOLDS) | claude-personal claude-opus-5-5 high | node:delegated-task:command%3Amcp%3A26b59a51-a23d-452c-be91-c6c0da0d2d11%3Adelegate-task%3A98d3d683-4ec9-4c2b-a6b1-2dec523480eb |
 | Card A1 (DONE, a9eab79a) | claude-personal claude-sonnet-5-5 high | node:delegated-task:command%3Amcp%3A26b59a51-a23d-452c-be91-c6c0da0d2d11%3Adelegate-task%3A4dd33d5b-89c2-4099-95b7-1b22da34895d |
 | Gate A (non-author) | claudeAgent_claude_third claude-fable-5-2 high | node:delegated-task:command%3Amcp%3A1a700551-9689-4b5c-8243-48613a342a61%3Adelegate-task%3Af05ae53b-0859-4549-8eb8-91c68678ad50 |
-| Card B-IIb Step 2 (staging) | claude-personal claude-opus-5-5 high | node:delegated-task:command%3Amcp%3A26b59a51-a23d-452c-be91-c6c0da0d2d11%3Adelegate-task%3A7a6137e3-decc-4bf8-a5b8-24b1302ecb20 |
+| Card B-IIb Step 2 (staging; DONE) | claude-personal claude-opus-5-5 high | node:delegated-task:command%3Amcp%3A26b59a51-a23d-452c-be91-c6c0da0d2d11%3Adelegate-task%3A7a6137e3-decc-4bf8-a5b8-24b1302ecb20 |
 
 ## Log
 - 2026-12-09: branch created from origin/main 8701b940; tools written and tested; pushed 5431a44b.
@@ -110,7 +110,14 @@ Branch `theory/p1b-cor3` from main 8701b940. Charter: `Theory_work/Dept/p1b/BRIE
    Headline: 14.0 → ≈12.2 pp; A −1.3 to −1.6 pp (−1.7 to −2.0 with X1–X3); B −0.25 pp held.
 2. Commit A: drafting under the current checker (not committed): A4 done (884 → 872; −14 cuts, +2 O5; lockcheck PASS) @ e1999229; A3 done (872 → 862, −10) @ f856d59f; A2 done (121 → 80 in range, −41; X3) and the SH A7′(a) sentence inserted verbatim (+2) @ 4f1d829e; file 823 lines; A1 done (592 → 552 in range, −40; F1, X1, X2, Z4) @ a9eab79a. A5 884 → 783 (−101). Card A5 chores done by the manager: lockcheck PASS; 44 refs resolve (new: A0t:ridgefit, A1:sec:const, A5:N4, A5:aff, app:B-mis, app:rem-thm1, prop:B-A8b; dropped A5:N5); full build @ a9eab79a: 180 pp (−2), 0 errors, 0 undefined refs/cites, 0 multiply-defined; §A.5 pp.114–126 (≈12 pp, was 14): rem 122, N2 123, SH 124, N4 125, N5 126, app:thm4 126; then, A2 Opus, A1 Sonnet, A5 Haiku.
 3. Non-author review: Fable CT gate running on `review/PACKET_A.md` → `review/GATE_A.md`.
-4. Commit B hand-off memo (after Lean freeze): —
+4. Commit B (staging, held for the Cor 3 cold FINAL):
+   - B-IIb Step 2 is drafted in `commitB/IIb_STEP2.tex` + NOTES. Source 67 → 56 lines, same word count. Constants equal
+     Lean's `Kdet`; the starting index is max{n_{C_q+1}, n_R}; the hypotheses are unchanged; A7′(b) is unused; no blockers;
+     a scratch splice compiles. Locks changed by the HQ ruling: I23, K19 (wording), K22.
+   - Still to draft, against the gated commit-A text: B2-HQ ((I-b) Step 3 normal equations; A5:C(ii) as an upper bound),
+     B1–B3 (PZ→HL, SB→ID, ID reworded), and the Lean memo.
+   - The B gate is a non-author Fable CT. Its checklist must confirm that no printed constant or index changes in
+     sections/, B, B2 or COR3 Part A.
 5. Delivery: —
 
 ## Hard clocks
