@@ -5,7 +5,7 @@
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=2G
-#SBATCH --time=01:00:00
+#SBATCH --time=04:00:00
 #SBATCH --nodelist=bc12u33n4
 #SBATCH --output=/scratch/fb31/smc_lean/logs/p1bt12-clean-%j.slurm.out
 # SMC Lean P1B-THM12: remove a staging tree that a cancelled job left in node-local /tmp.
