@@ -1,0 +1,42 @@
+# Pod 6 (Thm 5 `thm:bridge` + Cor 4 `cor:visit`): STATE
+
+Branch `theory/p1b-thm5`, based on main 8701b940. Manager: Opus 5.5 CP. Scope: `appendix/A7_thm5.tex` (793 lines) and this folder.
+Lock list: v0, `Lean/tasks/THM5/THEORY_LOCKS.md` on origin/lean/thm5 (v1 pending the CP1 map). The Lean is NOT frozen.
+
+## Status (2026-12-09)
+- [x] Branch created and pushed
+- [ ] PLAN (Fable lead) → Theory manager for OK
+- [ ] tools/lockcheck.sh + stepstable.py (Sonnet worker)
+- [ ] Commit A (zero-Lean), clean build, lock check, non-author Fable review PASS → SHA to manager
+- [ ] Commit B drafted plus Lean memo (HELD until the Thm 5 Lean freeze)
+- [ ] Hand-off memo for B → manager
+- [ ] Delivery
+
+## Staff log
+- 2026-12-09: Fable 5.2 CP lead (PLAN), task node:…e8d003ee; Sonnet 5.5 CP worker (lockcheck tooling), task node:…733f644e.
+- 2026-12-09 (owner order via manager): Codex at 0%. Ex-Astra roles go to Opus 5.5 on CP (not CT). Workers and reviewers prefer CP. Gating stays with a non-author Fable CP.
+- 2026-12-09: PLAN approved by the Theory manager.
+  - Z1–Z6 and Z9 are in A.
+  - Z7 and Z8 need a written yes from the Lean lead within ~1 h, else they move to B (asked).
+  - O1 declined; O2 goes to HQ at the freeze; O3 and O4 are not done.
+- HQ guard: no "→0" replacing a rate in a SIGNED conclusion. Checked: both Z7 spots are proof-internal (the signed C2(i) and (SP) print only →0). B5 touches intermediate lemmas only.
+- Wave 2 staff:
+  - Sonnet: A staging draft (…5d6b2a48);
+  - Opus: B draft BD+BM (…4a08fdf6);
+  - Opus: B draft BC (…ed4e8558).
+
+## Z7 signed-conclusion check (HQ guard), 2026-12-09
+- A7 l.651–652: inside the PROOF paragraph "C2(i)". The signed C2(i) conclusion is `sections/04_main_results.tex` l.705–707, which prints "→0" only. A7 has no appendix restatement of the C2(i) display. The edit is proof-internal → allowed.
+- A7 l.704–705: a proof sentence in `A7:s-search`, on the probability of the non-retention event P*(𝓔_n^c). The signed texts are (SP) "P*(S₀∉Sc)→0" (sections/04 l.791) and the P2 clause (l.815–818), which print no rate. The edit is proof-internal → allowed.
+- Lean lead written YES (~17:55 CT): Z7 (both), Z8, B1, B2 (conditions: degenerate pair; (i)–(iii) with (s+w)ε_n unchanged), B5.
+
+## Commit A, 2026-12-09
+- b9fc2ea0 core (Z1–Z6, Z9, pointer to A6:def-island, which was cited only in a removed todo); 4b9d3856 Z7; c20bc585 Z8 (both droppable).
+- A7 793 → 715 lines; paper 182 → 180 pp; A7 pp.148–161 (was 148–162). build PASS, lockcheck PASS (waived: A7:s-const, A7:propX = §1.5 free, approved).
+- Gating review: Fable 5.2 on **CT** (CP Fable out, owner order), non-author, task …13babad7.
+- B drafts:
+  - BD+BM (Opus) done in staging/B_design.tex, B_lemM.tex and B_memo_design_lemM.md. B2 FIRM per its author: no new assumption, degenerate pair handled, (i)–(iii) word for word. The saving is only −2 (B1 −6).
+  - New: (C.4)(g) must cite ε*_n instead of C_D. Passed to the BC worker (Opus, running).
+- Review of A (Fable CT, non-author): PASS with nits; R1 applied verbatim (900d26b8); N1 (optional) not applied. Build PASS 180 pp; lockcheck PASS.
+- Lock list v1 (lean/thm5 03abc8086, CP1 frozen 18:35 CT) swapped in. New lock: A7:design(i) keeps its explicit "≤ 4/n for n ≥ n_D" → B2/B5 drafts must keep it (to fix in the B round).
+- Lockcheck scope (e) is now measured against the merge-base with origin/main (main moves).
