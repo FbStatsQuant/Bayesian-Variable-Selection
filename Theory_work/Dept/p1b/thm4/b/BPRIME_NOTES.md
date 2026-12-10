@@ -49,8 +49,7 @@ source line count stays 1 → 1. The printed paragraph stays at 4 lines.
 - The head `\emph{Step 5 (vector and normalisation).}` is verbatim.
 
 **Citation.** I used the string the manager relayed from `plan/CITE_VERIFY_BPRIME.md`, which is VERIFIED.
-- **The bib entry `VanDerVaart1998` is NOT yet in `refs.bib`.** Its exact text is in `CITE_VERIFY_BPRIME.md` §C1. Until
-  the manager adds it, the citation prints as undefined.
+- **The bib entry `VanDerVaart1998` was added to `refs.bib` in commit 6f8857ee** (approved by the Theory manager; text from `CITE_VERIFY_BPRIME.md` §C1, without the optional series line).
 - No `\CITEPENDING` remains.
 
 **Lean it now matches.**
@@ -84,7 +83,7 @@ source line count stays 1 → 1. The printed paragraph stays at 4 lines.
 - Part 4 still derives the ≤ from the iid statement.
 - **Registration line:**
 
-  > PD-T4-F3 (P3): Lemma `A6:lem2`(P3) states that the $D=N(T+L+5)$ draws from $\pi_0$ of an island are iid $\pi_0$. The
+  > PD-T4-6 (P3): Lemma `A6:lem2`(P3) states that the $D=N(T+L+5)$ draws from $\pi_0$ of an island are iid $\pi_0$. The
   > Lean formalises only its consequence $\P(\text{no draw}=S)\le\{1-\pi_0(S)\}^D$, by the same conditional argument
   > (`StreamMachine.rule_backward` 858, `rule_island` 1261, `island_draws_miss_le` 1316). Every use in A6 (Part 4,
   > the event of Part 4, random calibration (b)) is now this inequality. The statement of `thm:smc` and the printed
