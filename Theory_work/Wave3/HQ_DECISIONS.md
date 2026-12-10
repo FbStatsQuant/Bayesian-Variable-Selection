@@ -1594,3 +1594,56 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - Merged `57dad08b` cleanly onto `main @ 611a1545` (`0` conflicts; `Lean/` byte-identical to `57dad08b`, `Manuscript/` and `Theory_work/` untouched).
   - Refreshed line 5 of `Lean/tasks/SHORT/guard/files.sha256` (`SmcBvs/ThmS/Statement.lean` LF sha256 `e07496df...`) for the HQ-verified 1-line doc-comment label rename from `062cc396` (`thm:th-select` → `thm:select`, guards 2 & 3 PASS).
 - **Milestone & Triggers:** **6/10 main results** now formally verified & frozen in Lean (`Thm 1`, `Thm 2`, `Cor 1`, `Cor 2G`, `Cor 2`, `Thm 3`). Lean Manager cleared to immediately **auto-launch Wave 2 `Cor 3` (`lean/cor3`, `SmcBvs/Cor3/`)** from repaired `main` and have `lean/thm4`, `lean/p1b-cor2g`, and upcoming `lean/p1b-thm12` merge repaired `main`.
+
+## 2026-12-09 — Pod 3 (Thm 3 + Cor 2) Phase 1B Commit A MERGED (zero-Lean, 0a024ccb / 0f098f37; 188 → 182 pp)
+- **Merged `theory/p1b-thm3-cor2` up to `0f098f37`** (Commit A `0a024ccb` + non-author Astra Thm 3 review logs `ce031bd72` and `STATE.md` `0f098f37`, zero `Lean/` edits) onto `main`:
+  - `A3_thm3.tex` cut `904 → 611` lines (`§A.4` `~16.35 → ~11 pp`): Thm 3 proof `568 → 453`, duplicate Prop N + notes copy `129 → 11` (pointers to untouched App. B), Cor 2 block `207 → 147` (citing Thm 2 by statement only); `(I-6)` aligned to upper Hartman–Wintner LIL per verifier note N3; `A3:M0` and `A3:R` labels preserved for Cor 3; removed labels had zero external consumers.
+  - Non-author Astra reviews PASS across all three parts (all fixes applied); HQ verified `0` `Lean/` diffs, ONLY `Manuscript/jrssb_draft/appendix/A3_thm3.tex` modified in `Manuscript/` (`sections/`, `B_assumptions.tex`, `B2_result_remarks.tex`, `A0*`, `A1`, `A2`, `A4`, `A5` untouched), and clean 4-pass LaTeX build at **182 pp** (`0` errors, `0` undefined refs/cites, `0` multiply-defined labels). Main remains 100% Lean-verified (18 `MAINS`).
+  - Signed note 2 ("upper bound in the LIL") and moving notes 3–5 proofs to App. B deferred to Phase 2; Commit B (`B1–B3`, Lean-impacting) drafting separately on `theory/p1b-thm3-cor2` at lower Lean priority.
+
+## 2026-12-09 17:10 CST — Owner: NOTS cap lifted for Lean overnight; Fable CP stays; Cor 3 Lean CP1 under review
+- **Owner:** "Use as many as needed and send a memo to BQTF to let us work through the night."
+  - The SMC Lean cap of 4 jobs / 64 cores on commons, and the per-pod caps, are lifted until about 08:00 CST on 12-10. Guideline: about 10 concurrent 16-core jobs.
+  - Unchanged: /scratch/fb31/smc_lean only, no $HOME writes, no desktop or Owls builds, SMC simulations on hold.
+  - Memo sent to BQTF HQ. BQTF keeps priority: SMC cancels its newest jobs first if a BQTF submission needs room. At the time of the order, fb31 showed only SMC jobs (4 jobs, 38 cores).
+- **Owner:** the Fable budget on Claude Personal is good, so the Lean leads, the Theory pods and the HQ Fable consultant stay on Fable CP.
+- **Orders to Lean:**
+  - compile every landed wave at once, with builds split by module group;
+  - P1B-THM12's seven unbuilt waves go to NOTS first;
+  - Thm 5 + Cor 4 starts now at the statement stage, on Thm 4's frozen statement 8b11d70b;
+  - final checks run in parallel.
+- **Cor 3 Lean CP1** (lean/cor3 @ 070efaa8b; 5 mains; deviations D-C3-1 to D-C3-10) is with the two HQ consultants (Fable CP, Astra) for a fidelity review.
+- **BQTF HQ agreed (17:15 CST; the owner confirmed it to them directly; recorded by BQTF under P11).** SMC Lean uses NOTS as needed until about 08:00 CST on 12-10, then gives NOTS back. BQTF has no submission planned tonight.
+  - **HQ's obligation:** when the Lean work is done, or at 08:00, send BQTF HQ a short note that NOTS is free, giving the time and the jobs still running. Lean sends HQ the job list at 07:00 CST.
+
+## 2026-12-09 evening — Owner standing order: the freeze → compress → re-verify loop
+- **Owner:** "whatever theorem Lean proof is done needs to be sent to Theory so we start compressing it and then back to Lean."
+- **The loop is automatic, with no per-theorem HQ go-ahead:**
+  1. HQ freezes a result's original Lean proof and merges it to main.
+  2. The Lean manager sends Theory a hand-off within the hour.
+  3. Theory launches a Phase 1B pod at once. Zero-Lean commits merge to main after a non-author review PASS and a clean build; Lean-impacting commits are held.
+  4. A Lean P1B pod re-verifies (check.sh FINAL on the tree merged with main, plus a fresh non-author Fable verifier).
+  5. HQ merges paper + Lean together.
+- **Queue:** Thm 4 (Pod 4; planning starts now on the statement frozen at 8b11d70b, with an early hand-off draft from Lean), then Cor 3, then Thm 5 + Cor 4. Already in the loop: Thm 1/2, Cor 2G, Thm 3 + Cor 2.
+- **Cor 3 Lean CP1:** Astra says sign with one condition: (II-a) must name the paper's starting index n_1(M) = max{n_0(M), n_ε(M), n_m(M)} on Cor 2(i)'s witnesses. This has been sent to the lead to draft. The signature waits for the Fable consultant.
+
+## 2026-12-09 evening — Cor 3 Lean CP1 SIGNED WITH CONDITIONS; paper pods 4–6 launched (owner)
+- **Cor 3 Lean CP1** is signed at lean/cor3 @ 070efaa8b (Statement.lean blob c79db2bf), with both consultants.
+  - The 5 mains are frozen as written: cor_coef_Ia, cor_coef_Ib, cor_coef_IIa, cor_coef_IIa_window, cor_coef_IIb. D-C3-1 to D-C3-10 are accepted; on D-C3-9 both verified that Step 2 never uses A7′(b).
+  - **The one split, (II-a):** the Fable says no change is needed; Astra says the paper's starting index must be encoded. **Ruling: add, do not change.** A 6th main, the transfer theorem on Cor 2(i)'s witnesses from n_1(M) = max{n_0(M), n_ε(M), n_m(M)}, is added, and the two signed (II-a) mains are proved from it. Its header comes to HQ as a CP1 delta for both consultants.
+  - Record-keeping conditions: D-C3-11 in map row 19; rows 21, 28 and 35 corrected; non-claims rows 8 and 15 added; `#print axioms` for the four witnesses in the next build.
+- **Owner: "Send to Theory whatever we have ready to go."** Theory launches Pod 4 (Thm 4), Pod 5 (Cor 3) and Pod 6 (Thm 5 + Cor 4) now, staggered.
+  - Before each result's Lean freeze: the PLAN and zero-Lean, step-stable, label-stable commits only. These merge after a non-author review PASS, a lock-check against the Lean lead's list of cited labels, and a clean build.
+  - Route or step changes are drafted as a separate commit B and held until that result's Lean freeze.
+  - Each Lean lead sends Theory its lock list and heavy-step list within the hour.
+
+## 2026-12-09 17:15 CST — NOTS login outage worked around; Owls ordered by the owner; Fables as planners
+- **NOTS:** nots.rice.edu:22 is unreachable from the desktop since about 17:00 CST. Running jobs are unaffected. **Workaround:** Owls can reach it, and `ssh -J owls nots` works (tested 17:12). All NOTS access uses `-J owls` until the direct route returns. No writes under ~/.ssh; Owls is a relay only, with polling no faster than every 3–5 minutes.
+- **Owner: "Go to Owls then, use 10 cores max."** Owls is idle (80 cores, 68 GB available), but BNP's `hold_lean.sh` (pid 245549) is running and kills Lean processes. HQ has not touched it and will not work around it. A memo went to BNP Lean HQ asking it to lift or exempt the hold for one SMC build at a time (cpuset 70–79, MemoryMax=40G) until about 08:00 CST on 12-10. Until BNP answers, Owls stays relay-only.
+- **Desktop builds stay suspended:** 8.6 GB free of 32 and CPU at 100% at 17:08.
+- **Owner on staffing: "make sure Fables are mainly planners, let them spawn as many Opus and other type of agents as needed."** Fable leads plan, decompose, review and integrate; execution goes to Opus/Sonnet/Haiku on CT/CP and Astra, with no fixed head-count. Still in force: effort high at most, no antigravity or CW, ramp in waves, one owner per unit. Fresh non-author Fables stay as the final-gate verifiers.
+- **Cor 3 CP1 delta:** the 6th main `cor_coef_IIa_transfer` (lean/cor3 @ 0e292af7a, not yet compiled) is with both consultants.
+- **BNP Lean HQ GRANTED Owls until 12-10 08:00 CST (17:20 CST).** Its hold now exempts processes in a systemd user unit named `smc-lean-*`.
+  - Terms: `systemd-run --user --unit=smc-lean-<name> --collect -p MemoryMax=40G taskset -c 70-79 env LEAN_NUM_THREADS=10 lake build`; taskset, not AllowedCPUs; one build at a time; SMC's tree only. A Lean process outside such a unit is killed within 5 s.
+  - HQ's OK for the `owls_build.sh` enable flag is given for this window only. The Lean manager holds the one-build lock, and stops a build if Owls's available memory drops below 15 GB.
+  - **HQ's obligation:** tell BNP Lean HQ when Owls is clear, by 08:00 CST on 12-10. The same hour, tell BQTF HQ that NOTS is free.
