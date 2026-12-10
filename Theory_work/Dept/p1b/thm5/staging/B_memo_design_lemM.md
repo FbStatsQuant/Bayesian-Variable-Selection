@@ -226,3 +226,6 @@ see the result appended below.
 
 **Result (2026-12-09, revision 0, B2 at 56 lines):** the file went from 793 to 785 lines. 0 LaTeX errors, 0 undefined references, 0 undefined
 citations, 182 pp (the same as the base; the −8 lines do not cross a page boundary on their own).
+
+**Result, revision 1 (2026-12-09).** Both blocks were spliced into the current HEAD A7 (cae0e357, commit A in):
+716 → 710 lines. 0 LaTeX errors, 0 undefined references, 0 undefined citations. The build has 180 pp.
