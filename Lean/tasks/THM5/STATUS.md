@@ -32,6 +32,8 @@
 
 | 19:50–19:53 | Merged `Improve` (d5), wired `thm_bridge_C2i`. **All 17 mains proved, 0 sorry** (`a62adb884`). NOTS `check.sh` FINAL mode PASS in the warm job (request `lead-017`: build 9111 jobs; sorry/admit/native_decide/axiom 0; 44 MAINS all `[propext, Classical.choice, Quot.sound]`). Cold FINAL job `3170210` (label `prefinal`) on the same commit running. Trial merge with `origin/lean/p1b-thm12` (job `3170083`): `check.sh --allow-sorry` PASS. Frozen-header check: `Statement.lean` byte-identical to `4eb51d473`, the 17 main headers (docstring + statement) identical. |
 
+| 19:55–20:25 | Manager: all 17 proved; do NOT merge main; merge order Cor 2G → Cor 3 → Thm 4 → Thm12 → Thm 5; manager's candidate `lean/cand-all12-thm5` (6fa4385f, MAINS 50) is the gate build (jobs 3170256/3170257); fresh Fable CT verifier on `a62adb884`. Warm jobs `3167772`, `3167842` released (STOP files, COMPLETED); desktop relay stopped 19:56. **Cold FINAL PASS** on `a62adb884` (job `3170210`, label `prefinal`: 9111 jobs; sorry/admit/native_decide/axiom 0; 44/44 MAINS standard axioms). **Cold FINAL PASS** on the trial merge `9d41e6d83` = `a62adb884` + `origin/main` + `origin/lean/p1b-thm12` (job `3170246`, label `trialmain`: 9104 jobs, same audit; ref only in the NOTS scratch repo; preview, not the gate). Theory manager (HQ rulings on Pod 6's correspondence check, 0 MISMATCH on 93 steps): F1 OK given in writing (paper (C.7a) aligned to `jstar_generic`, endpoints unchanged, zero Lean); F3, F5, F8 accepted as documented differences, F8 line added to `CP1_thm5.md` §1.5; F6, F7 queued for the trim/doc pass (below). Lead STOPPED, waiting for the manager. |
+
 ## Gate state
 - CP1: FROZEN WITH CHANGES by HQ at `4eb51d473` (17 mains). HQ has not yet answered on the two reviewer-driven
   changes inside that commit (P3 guard, generic guarded delivery).
@@ -40,6 +42,11 @@
   (which must contain Thm 4 and the Thm 1/2 Phase 1B rework). Merge `origin/main` when the manager says Thm 4 has
   landed; then cold `thm5_stage_job.sh <sha> final final`; then report to the manager and STOP (no tag, no archive).
 - `Thm5/NonVacuity.lean` (HQ requirement for FINAL): merged.
+
+## Queued for the Thm 5 trim/doc pass (HQ ruling 2026-12-09: do NOT refresh at merge; verified tree stays as tagged)
+- F6: "(E4)" in `ScoreInsert.lean` l.9/26, `ImproveBounds.lean` l.13 and CP1 PD-T5-6; mark PD-T5-6 superseded.
+- F7: the pre-B5 (C.10) description in `Improve.lean` / `ImproveBounds.lean`.
+- After paper B′ lands: PD-T5-10's (C.7a) clause and PD-T5-12 (`A7:lemM`, single Tonelli step) become SAME; update CP1 §7.
 
 ## Open decisions for HQ
 - Confirmation of the P3 guard and of the generic guarded delivery (in the frozen commit; reported 18:36).

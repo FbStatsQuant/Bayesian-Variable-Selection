@@ -245,6 +245,11 @@ others are encodings forced by Lean or strengthenings.
   column (the launch event requires Thm 4's `ValidData`). At `S₀`, under A3–A4, the excluded mass is at most `4/n`
   (`A7:design`(i); Lean `T5.design_fixed_windows` with `designEvent_retained`), which is `o(r_n)`. The same line goes
   into the manuscript's Lean-correspondence note.
+- **Onset indices `n_D`, `n_C` (F8; documented difference, HQ ruling 2026-12-09):** the paper records what the onsets
+  depend on: `n_D` on `(A, L)` and the A4 onset `n_1`; `n_C` on `(s, u, A, L, φ, κ̄, C_β)`, `n_1` and `n_β` (`A7`
+  l.380–381, l.598–602). Lean states them existentially per truth sequence: `∃ nD` in `thm_bridge_retained` after
+  `tr` and `P` are fixed, and `Tendsto`/`Eventually` in C2(i). So the index is deterministic (chosen before the data
+  and before `S`), but Lean makes no claim that it is the same for all truth sequences with the same constants.
 - Nothing conditional on completion; no bound on `P*(C_n)` or `P*(𝓛_n)` (`04` l.576, l.741–743).
 - "Nothing is said about the accuracy of the evidence" (`04` l.655): no evidence claim beyond T(1)/T(2).
 - The release-check sentence of C2(ii) (`04` l.716–717, `03` l.372–375): not formalised (a statement about software
