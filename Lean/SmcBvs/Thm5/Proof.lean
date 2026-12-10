@@ -1,5 +1,6 @@
 import SmcBvs.Thm5.Statement
 import SmcBvs.Thm5.Design
+import SmcBvs.Thm5.Scoring
 
 /-!
 # Theorem 5 (`thm:bridge`), Corollary 4 (`cor:visit`), Remark `rem:search`: main statements (CP1)
@@ -95,8 +96,8 @@ theorem thm_bridge_T3 {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sample
 theorem thm_bridge_T4 {n p : ℕ} (D : Data n p) (hD : ValidData D) (z : Finset (Fin p))
     (hz : 1 / 2 < piPost D z) :
     hpmPost D = z ∧ mpmPost D = z ∧
-      ∀ (Sc : Finset (Finset (Fin p))) (H : Finset (Fin p)), IsBestScored D Sc H → (H = z ↔ z ∈ Sc) := by
-  sorry
+      ∀ (Sc : Finset (Finset (Fin p))) (H : Finset (Fin p)), IsBestScored D Sc H → (H = z ↔ z ∈ Sc) :=
+  T5.thm_bridge_T4 D hD z hz
 
 /-- **Theorem 5, T(5) (list outputs, P1).** For a list `T ⊆ Ω` containing `z` (list outputs: the exact
 renormalisation of `γ` on `T`): `|PIP^list_j - PIP_j| ≤ 1 - π(T) ≤ δ_z`, `|PIP^list_j - 1{j ∈ z}| ≤ δ_z`,
@@ -109,8 +110,8 @@ theorem thm_bridge_T5 {n p : ℕ} (D : Data n p) (hD : ValidData D) (z : Finset 
       1 - deltaZ D z ≤ zList D T / Zev D ∧ zList D T / Zev D ≤ 1 ∧
       (1 / 2 < piPost D z → mpmList D T = z)) ∧
     (∀ Sc T : Finset (Finset (Fin p)), Sc ⊆ Omega D → z ∈ Sc → 1 / 2 < piPost D z → IsTopStore D Sc T →
-      z ∈ T) := by
-  sorry
+      z ∈ T) :=
+  T5.thm_bridge_T5 D hD z
 
 /-! ## Part T in large samples (`04` l.649–668) -/
 
@@ -216,8 +217,8 @@ theorem thm_bridge_C1a {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sampl
     (passAGP D ss c u z t → errPool D ss c z u ≤ t) ∧
     (passEV D ss c u z t →
       piPost D z * (1 - t) ≤ ZhatPool D ss c u / Zev D ∧ ZhatPool D ss c u / Zev D ≤ piPost D z * (1 + t) ∧
-      |ZhatPool D ss c u / Zev D - 1| ≤ t + deltaZ D z) := by
-  sorry
+      |ZhatPool D ss c u / Zev D - 1| ≤ t + deltaZ D z) :=
+  T5.thm_bridge_C1a D hD ss c u z hz t
 
 /-- **Theorem 5, C2(i) (containment; a property of the posterior).** A1–A4, A6 with `1 ≤ s₀ ≤ s`, the floor of
 A7′(a) on the window `u = 16`, A7′(b) from `n_β` with `C_β > C_cert/φ` (A5 not assumed). Then the probability that
@@ -390,8 +391,8 @@ one is scored when `n ≥ 2` (for `s₀ = 1` this gives (SP) on `𝓛_n`). -/
 theorem rem_search_P2 {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
     (Sc : Finset (Finset (Fin p))) (hP2 : BlocksScored D ss Sc) (S : Finset (Fin p)) :
     ((∃ b : Fin ss.J, S ⊆ ss.blocks.block b) → 2 * S.card ≤ n → S ∈ Sc) ∧
-    (S.card = 1 → 2 ≤ n → S ∈ Sc) := by
-  sorry
+    (S.card = 1 → 2 ≤ n → S ∈ Sc) :=
+  T5.rem_search_P2 D hD ss Sc hP2 S
 
 /-- **Remark `rem:search`, "(SP) holds" for `s₀ = 1` (joint form; condition P2).** If on the launch event every block
 submodel of size at most `K` is scored (P2) and the true model has one predictor, then `P(S₀ ∉ Sc) → 0` on `𝓛_n`
