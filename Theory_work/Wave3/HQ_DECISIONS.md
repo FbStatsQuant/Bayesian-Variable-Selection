@@ -1836,3 +1836,22 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - The inner antecedents (island independence, PIP ≠ ½, worst-case premises) are not witnessed.
   - Docs: CP1 §3 is still titled "sketch"; the module count is 26.
 - **Next:** Thm12 on cand-nv-thm12 (3171413) and its verifier, then the Pod 2 paper.
+
+## 2026-12-09 night — Lean P1B Thm 1 + Thm 2 (shortened) and Pod 2 paper MERGED: Phase 1B CAMPAIGN COMPLETE; paper 168 pp
+- **Lean P1B-Thm12 merged** (lean/p1b-thm12 head 62a2e70e; gated tree e0c82374). It includes O1a (transfer lemma dropped) and the restored design_step/FDClass as thin wrappers.
+  - Gates: cold FINAL 3171160 (guard PASS: 6 signatures and 110 constants identical); fresh non-author Fable CP verifier 3171763 PASS with 0 blocking.
+  - **The elaborated statement closure of all 50 mains (503 constants) is byte-identical to main**, so no frozen statement moved. All 458 consumer-referenced constants are unchanged in type and body.
+  - Merged-tree check: 3171413 (cand-nv-thm12) PASS. The merged Lean tree is identical to the candidate.
+  - Ledger: six mains 17,744 → 15,332 (−2,412); library 78,819 → 76,498.
+  - **Tags lean-thm1-short2 and lean-thm2-short2 at e0c82374.**
+  - Non-blocking, to the trim pass: scope the one file-level maxHeartbeats in Dist/Tests/Main.lean; linter warnings 654 → 685; L1/L2 doc items.
+- **Pod 2 paper merged, in order:** the bundle 88fe6d6b (2a–2c + O1a), then 2c′ 613a03a8 (U9 on the Lean route, U4 at CX0, P1), then 2d ed76a13c (removes the unused lem:B-aux-ridge/-prior/-tail).
+  - 8 §A.1/A1/A2 files changed, +428/−645. HQ verified 0 lines in sections/, B or B2.
+  - Correspondence: 56 SAME, 7 LEAN FINER, 2 DOCUMENTED (T19 and U22, both accepted), 0 MISMATCH.
+- **HQ's clean 3-pass build of main: 168 pp, 0/0/0** (243 at the campaign start; −75 pp, −31%).
+- **STATUS: Phase 1A (Lean original, 10/10) and Phase 1B (proof shortening; paper and Lean merged together) are both complete for every result.**
+- **Remaining, optional:**
+  - Lean trims: Thm 4 (AnalyticHelpers, FK triplication, maxHeartbeats), Thm 5 (9 routes proved differently, F6/F7 docstrings, PD-T5-6), Thm 1/2 (maxHeartbeats scope);
+  - joint paper + Lean items: Thm 3 B2 Lean simplification, Cor 2G SC(c) re-proof, Pod 6 B2 polarisation;
+  - Writing's "Formal verification" paragraph;
+  - ST-1 (parked); RC-6 + P2-G + T1-O2 (joint, after the campaign).
