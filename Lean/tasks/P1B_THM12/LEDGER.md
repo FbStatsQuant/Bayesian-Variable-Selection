@@ -50,3 +50,4 @@ Measured with `python Lean/scripts/lean_length.py --ref <ref>`.
 | Milestone | Commit | Thm 2 closure (raw/code) | Thm 2 only (raw/code) | Whole lib (raw/code) | Notes |
 |---|---|---:|---:|---:|---|
 | Baseline | `6207473a` | 16144 / 12619 | 6080 / 4902 | 51901 / 42420 | Base branch at pod start |
+| R1 + R2 verified (old route still present) | `c95875ee0` | 15861 / 12299 | 4549 / 3510 | 60903 / 49884 | Cold gate 3168649: guard=PASS check=PASS. Thm 1 closure 15185 / 12201 (base 16047 / 12842); all six mains 19734 / 15711 (base 22127 / 17744) |
