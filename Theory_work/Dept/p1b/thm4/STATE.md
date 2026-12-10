@@ -146,3 +146,4 @@ Commit rule: zero-Lean changes land after the manager's OK. Lean-impacting chang
   - Both are reachable on origin. The only paper file changed is A6_thm4.tex. Reported to the Theory manager.
 - B drafts R1 (−4, Lean 0) and R2 (−3, Lean 0..±10) DONE: `b/R1.patch`, `b/R2.patch` + memos. Each applies on its own to the 0710e3b5 A6; apply with `git -c core.autocrlf=false apply`. HELD.
 - A and A-F1 MERGED to main (b8cf10e5; main 178 pp with Pod 6). Main A6 == 0710e3b5, so the B patches apply to main unchanged. Next: the line map for the Lean lead; B held for the freeze; F4 → HQ at the freeze.
+- B drafts R3 (−8, Lean 0) and R4 (−4, Lean 0; needs A6:lemGauss in the B exceptions) DONE. Each applies alone to main A6, but R3 and R4 do NOT stack on R1+R2 (context or line-ending conflicts). → stacking chore: build branch theory/p1b-thm4-b.
