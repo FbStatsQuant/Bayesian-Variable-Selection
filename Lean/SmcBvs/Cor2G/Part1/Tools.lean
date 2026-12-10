@@ -576,14 +576,6 @@ theorem lemE3_ii {q : ℕ} {δ : ℝ} {D : Data n (tr.p n)} (hn : 3 ≤ n) (hq :
   obtain ⟨h1, h2, h0⟩ := lemE3_ii_events hn hq hδ0 hδ1 hE hL2 hvar
   exact ⟨h1, h2, h0 hs0q⟩
 
-/-- `ℰ₃ ⊆ ℰ⁺_des(q)` (`A4:lemE3` (ii)), under `s₀ ≤ q`. -/
-theorem lemE3_subset_EdesPlus {q : ℕ} {δ : ℝ} {D : Data n (tr.p n)} (hn : 3 ≤ n) (hq : 1 ≤ q)
-    (hs0q : (tr.S0 n).card ≤ q) (hδ0 : 0 ≤ δ) (hδ1 : δ ≤ 1 / 8) (hE : EventE3 tr n q δ D)
-    (hL2 : ∀ j, MemLp (fun x : Fin (tr.p n) → ℝ => x j) 2 (tr.Px n)) (hvar : ∀ j, 0 < tr.var n j) :
-    EdesPlus tr q n D := by
-  obtain ⟨h1, h2, h0⟩ := lemE3_ii hn hq hs0q hδ0 hδ1 hE hL2 hvar
-  exact ⟨⟨h1, h2⟩, h0⟩
-
 /-- **What the design event gives on `ℰ₃`** (`A4` §1.2, after Lemma E3; `L-DES` v1.1 §3 (i), (iii), (iv)′, (v)):
 on `ℰ₃(q, δ)` with `δ ≤ 1/8`, `n ≥ 3`, under A5 at `n` through `q` (`c_ψ ≤ n λ_min Corr(x_T)` for
 `1 ≤ |T| ≤ q`), `s₀ ≤ q` and A6 (`BoundedSNR`): `ℰ₃ ⊆ ℰ⁺_des(q)`, `p_ret = p`, `½ ≤ ŝ_j²/Var(x_j) ≤ 2`,
@@ -659,17 +651,6 @@ def uBlock (Dset : Finset (Fin (tr.p n))) : Matrix (Fin Dset.card) Dset ℝ :=
   (invSqrtM (corrMat tr n Dset)).submatrix Dset.equivFin.symm id
 
 variable {tr n}
-
-/-- Reindexing the output coordinates of a block by an equivalence preserves whitening. -/
-lemma isWhitened_reindex {d d' : ℕ} {Dset : Finset (Fin (tr.p n))} (M : Matrix (Fin d') Dset ℝ)
-    (e : Fin d ≃ Fin d') (hM : M * corrMat tr n Dset * Mᵀ = 1) :
-    IsWhitenedBlock tr n d Dset (M.submatrix e id) := by
-  unfold IsWhitenedBlock
-  ext k l
-  have := congrFun (congrFun hM (e k)) (e l)
-  simp only [Matrix.mul_apply, Matrix.submatrix_apply, Matrix.transpose_apply, id] at this ⊢
-  rw [this]
-  simp [Matrix.one_apply, e.injective.eq_iff]
 
 lemma isWhitened_reindex' {d : ℕ} {Dset : Finset (Fin (tr.p n))} (M : Matrix Dset Dset ℝ)
     (e : Fin d ≃ Dset) (hM : M * corrMat tr n Dset * Mᵀ = 1) :
@@ -1655,6 +1636,104 @@ theorem lemSC_trunc_mgf (hB : LemBHyp) (hCP : CandidateProjection tr Q P) (hσ :
   have hd0 : (0 : ℝ) ≤ d := Nat.cast_nonneg d
   nlinarith [mul_le_mul_of_nonneg_left hlog2.le hd0]
 
+set_option maxHeartbeats 800000 in
+/-- Lemma SC(c) at the critical power `1/ϰ`, by comparison with a subcritical truncated moment. -/
+theorem lemSC_crit_mgf (hB : LemBHyp) (hCP : CandidateProjection tr Q P) (hσ : tr.σ n = 1)
+    {L K varkappa : ℝ} {q d : ℕ} (hL : 1 ≤ L) (hK : 1 ≤ K) (hvk : 1 ≤ varkappa) (hn : 1 ≤ n)
+    (hSG : SubGaussianWin tr L q n) (hR2 : ScoreVarWin tr Q varkappa q n) (hR1 : SubGaussianResidual tr Q K)
+    (hL2 : ∀ j, MemLp (fun x : Fin (tr.p n) → ℝ => x j) 2 (tr.Px n))
+    {Dset : Finset (Fin (tr.p n))} {Λ : Matrix (Fin d) Dset ℝ} (hΛ : IsWhitenedBlock tr n d Dset Λ)
+    (hDq : Dset.card ≤ q) (hd : 1 ≤ d)
+    {R : ℝ} (hR0 : 0 ≤ R) (hRd : 4 * (d : ℝ) ≤ R ^ 2) (hRn : 16 * bSC L K * R ≤ Real.sqrt n) :
+    ∫⁻ D, (if scoreSum tr n d Dset Λ D ⬝ᵥ scoreSum tr n d Dset Λ D ≤ R ^ 2 then
+        ENNReal.ofReal (Real.exp ((scoreSum tr n d Dset Λ D ⬝ᵥ scoreSum tr n d Dset Λ D) / (2 * varkappa)))
+        else 0) ∂(P n) ≤
+      ENNReal.ofReal (2 * Real.exp (24 * bSC L K ^ 3 * R ^ 3 / Real.sqrt n) *
+        (4 * Real.exp 1 * R ^ 2 / (d : ℝ)) ^ ((d : ℝ) / 2)) := by
+  let b := bSC L K
+  let v := vkR varkappa b R n
+  let lam := (1 - (d : ℝ) / R ^ 2) / v
+  have hb : 0 < b := mul_pos (mul_pos (by norm_num : (0 : ℝ) < 4) (by linarith : 0 < L)) (by linarith : 0 < K)
+  have hvk0 : 0 ≤ varkappa := by linarith
+  have hk : 0 < varkappa := by linarith
+  have hd0 : (0 : ℝ) < d := by exact_mod_cast (by omega : 0 < d)
+  have hR2pos : 0 < R ^ 2 := by linarith
+  have hRne : R ≠ 0 := by rintro rfl; norm_num at hR2pos
+  have hkv : varkappa ≤ v := le_add_of_nonneg_right (by positivity : 0 ≤ 24 * b ^ 3 * R / Real.sqrt n)
+  have hv1 : 1 ≤ v := hvk.trans hkv
+  have hv : 0 < v := by linarith
+  have hratio : 0 < (d : ℝ) / R ^ 2 := div_pos hd0 hR2pos
+  have hratio1 : (d : ℝ) / R ^ 2 < 1 := (div_lt_one hR2pos).2 (by linarith)
+  have hlam : 0 < lam := div_pos (sub_pos.2 hratio1) hv
+  have hlam1 : lam ≤ 1 := (div_le_one hv).2 (by linarith)
+  have hlamv : lam * v = 1 - (d : ℝ) / R ^ 2 := div_mul_cancel₀ _ hv.ne'
+  have hsub : lam * v < 1 := by linarith
+  have hgap : 0 ≤ 1 / varkappa - lam := by
+    apply sub_nonneg.2
+    exact (le_div_iff₀ hk).2 ((mul_le_mul_of_nonneg_left hkv hlam.le).trans hsub.le)
+  have hcut : R ≤ Real.sqrt n / (16 * b) := (le_div_iff₀ (by positivity)).2 (by rw [mul_comm R]; exact hRn)
+  have hmgf := lemSC_trunc_mgf hB hCP hσ hL hK hvk0 hn hSG hR2 hR1 hL2 hΛ hDq hR0 hRd hcut hlam hlam1 hsub
+  let Z := fun D => scoreSum tr n d Dset Λ D ⬝ᵥ scoreSum tr n d Dset Λ D
+  let F := fun D => if Z D ≤ R ^ 2 then ENNReal.ofReal (Real.exp (lam * Z D / 2)) else 0
+  let c := (1 / varkappa - lam) * R ^ 2 / 2
+  have htilt : ∀ D, (if Z D ≤ R ^ 2 then ENNReal.ofReal (Real.exp (Z D / (2 * varkappa))) else 0) ≤
+      ENNReal.ofReal (Real.exp c) * F D := by
+    intro D
+    by_cases hD : Z D ≤ R ^ 2
+    · simp only [F, if_pos hD]
+      rw [← ENNReal.ofReal_mul (Real.exp_pos _).le, ← Real.exp_add]
+      apply ENNReal.ofReal_le_ofReal
+      apply Real.exp_le_exp.2
+      calc Z D / (2 * varkappa) = (1 / varkappa - lam) * Z D / 2 + lam * Z D / 2 := by
+             field_simp [hk.ne'] <;> ring
+        _ ≤ c + lam * Z D / 2 := by
+             dsimp [c]
+             linarith only [mul_le_mul_of_nonneg_left hD hgap]
+    · simp [F, hD]
+  let E := 24 * b ^ 3 * R ^ 3 / Real.sqrt n
+  have hE : 0 ≤ E := by dsimp [E]; positivity
+  have hdiff : (v - varkappa) * R ^ 2 = E := by dsimp [v, vkR, E]; ring
+  have hc : c ≤ E + (d : ℝ) / 2 := by
+    have heq : (1 / varkappa - lam) * R ^ 2 = E / (varkappa * v) + d / v := by
+      rw [← hdiff]
+      dsimp only [lam]
+      field_simp [hk.ne', hv.ne', hRne] <;> ring
+    have hprod : 1 ≤ varkappa * v := hvk.trans (by simpa only [mul_one] using mul_le_mul_of_nonneg_left hv1 hk.le)
+    dsimp only [c]
+    rw [heq]
+    linarith only [div_le_self hE hprod, div_le_self hd0.le hv1, hE]
+  let A := R ^ 2 / (d : ℝ)
+  let u := (d : ℝ) / 2
+  have hA : 1 ≤ A := (le_div_iff₀ hd0).2 (by linarith)
+  have hA0 : 0 ≤ A := by linarith
+  have hu : 0 ≤ u := by dsimp [u]; positivity
+  have hpow : (1 - lam * v) ^ (-(d : ℝ) / 2) = A ^ u := by
+    rw [hlamv, show 1 - (1 - (d : ℝ) / R ^ 2) = (d : ℝ) / R ^ 2 by ring,
+      show -(d : ℝ) / 2 = -u by dsimp [u]; ring, Real.rpow_neg hratio.le, ← Real.inv_rpow hratio.le,
+      inv_div]
+  have hsum : (1 - lam * v) ^ (-(d : ℝ) / 2) + Real.exp (-2 * R ^ 2) ≤ 2 * A ^ u := by
+    rw [hpow]
+    have htail : Real.exp (-2 * R ^ 2) ≤ 1 := Real.exp_le_one_iff.2 (by nlinarith only [hR2pos])
+    linarith only [htail, Real.one_le_rpow hA hu]
+  have hbase : Real.exp 1 * A ≤ 4 * Real.exp 1 * R ^ 2 / (d : ℝ) := by
+    change Real.exp 1 * (R ^ 2 / (d : ℝ)) ≤ _
+    rw [← mul_div_assoc]
+    exact div_le_div_of_nonneg_right (by nlinarith only [mul_nonneg (Real.exp_pos 1).le (sq_nonneg R)]) hd0.le
+  refine (lintegral_mono (μ := P n) htilt).trans ?_
+  rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+  refine (mul_le_mul' le_rfl hmgf).trans ?_
+  rw [← ENNReal.ofReal_mul (Real.exp_pos _).le]
+  apply ENNReal.ofReal_le_ofReal
+  calc Real.exp c * ((1 - lam * v) ^ (-(d : ℝ) / 2) + Real.exp (-2 * R ^ 2))
+      ≤ Real.exp (E + u) * (2 * A ^ u) :=
+        mul_le_mul (Real.exp_le_exp.2 hc) hsum
+          (by rw [hpow]; positivity) (Real.exp_pos _).le
+    _ = 2 * Real.exp E * (Real.exp 1 * A) ^ u := by
+        rw [Real.exp_add, Real.mul_rpow (Real.exp_pos 1).le hA0, Real.exp_one_rpow]
+        ring
+    _ ≤ _ := mul_le_mul_of_nonneg_left
+      (Real.rpow_le_rpow (mul_nonneg (Real.exp_pos 1).le hA0) hbase hu) (by positivity)
+
 end SCc
 
 /-! ## §1.3 Lemma SC (b): the tail with leading constant `ϰ` -/
@@ -1664,247 +1743,95 @@ section SCb
 variable {tr : TruthSeq} {Q : ∀ n, Measure ((Fin (tr.p n) → ℝ) × ℝ)} {P : ∀ n, Measure (Data n (tr.p n))}
   {n : ℕ}
 
-/-- The Laurent–Massart arithmetic (`A4:lemSC`(b)): with `λ = √x/(√d + 2√x)`,
-`e^{-λ(d + 2√(dx) + 2x)} (1 - 2λ)^{-d/2} ≤ e^{-x}`. -/
-lemma lm_arith {d : ℕ} (hd : 1 ≤ d) {x : ℝ} (hx : 0 < x) :
-    Real.exp (-(Real.sqrt x / (Real.sqrt d + 2 * Real.sqrt x)) *
-        ((d : ℝ) + 2 * Real.sqrt (d * x) + 2 * x)) *
-      (1 - 2 * (Real.sqrt x / (Real.sqrt d + 2 * Real.sqrt x))) ^ (-(d : ℝ) / 2) ≤ Real.exp (-x) := by
-  set A := Real.sqrt (d : ℝ) with hA
-  set S := Real.sqrt x with hS
-  have hd0 : (0 : ℝ) < d := by exact_mod_cast hd
-  have hA0 : 0 < A := Real.sqrt_pos.2 hd0
-  have hS0 : 0 < S := Real.sqrt_pos.2 hx
-  have hA2 : A ^ 2 = d := Real.sq_sqrt hd0.le
-  have hS2 : S ^ 2 = x := Real.sq_sqrt hx.le
-  have hdx : Real.sqrt ((d : ℝ) * x) = A * S := Real.sqrt_mul hd0.le x
-  set l := S / (A + 2 * S) with hl
-  have hl0 : 0 < l := div_pos hS0 (by positivity)
-  have hl1 : 2 * l < 1 := by
-    rw [hl, ← mul_div_assoc, div_lt_one (by positivity)]; linarith
-  have hchi := chiSq_mgf_bound_right d hl0 hl1
-  calc Real.exp (-l * ((d : ℝ) + 2 * Real.sqrt (d * x) + 2 * x)) * (1 - 2 * l) ^ (-(d : ℝ) / 2)
-      ≤ Real.exp (-l * ((d : ℝ) + 2 * Real.sqrt (d * x) + 2 * x)) *
-          Real.exp (l * d + 2 * d * l ^ 2 / (2 * (1 - 2 * l))) := by gcongr
-    _ = Real.exp (-x) := by
-        rw [← Real.exp_add]
-        congr 1
-        rw [hdx, ← hA2, ← hS2, hl]
-        have h1 : A + 2 * S ≠ 0 := by positivity
-        have h2 : 1 - 2 * (S / (A + 2 * S)) = A / (A + 2 * S) := by field_simp; ring
-        rw [h2]
-        field_simp
-        ring
-
-set_option maxHeartbeats 1600000 in
-/-- **Lemma SC (b)** (`A4:lemSC`, tail with the leading constant `ϰ`): for `d ≥ 1`, `ϰ ≥ 1`, `x > 0`,
-`R₀ := √(16ϰ(2d + x))` and `R₀ ≤ √n/(6b³)`: `P{‖W‖² > ϰ(R₀)(d + 2√(dx) + 2x)} ≤ 3e^{-x}` (via a `1/2`-net
-truncation, Markov with (c), and the Laurent–Massart arithmetic). -/
-theorem lemSC_tail (hB : LemBHyp) (hN : SphereNetHyp) (hCP : CandidateProjection tr Q P) (hσ : tr.σ n = 1)
+set_option maxHeartbeats 800000 in
+/-- Lemma SC(b), the half-net tail at level `8 ϰ x` in the Phase 1B appendix. -/
+theorem lemSC_net_tail (hB : LemBHyp) (hN : SphereNetHyp) (hCP : CandidateProjection tr Q P) (hσ : tr.σ n = 1)
     {L K varkappa : ℝ} {q d : ℕ} (hL : 1 ≤ L) (hK : 1 ≤ K) (hvk : 1 ≤ varkappa) (hn : 1 ≤ n)
     (hSG : SubGaussianWin tr L q n) (hR2 : ScoreVarWin tr Q varkappa q n) (hR1 : SubGaussianResidual tr Q K)
     (hL2 : ∀ j, MemLp (fun x : Fin (tr.p n) → ℝ => x j) 2 (tr.Px n))
     {Dset : Finset (Fin (tr.p n))} {Λ : Matrix (Fin d) Dset ℝ} (hΛ : IsWhitenedBlock tr n d Dset Λ)
-    (hDq : Dset.card ≤ q) (hd : 1 ≤ d) {x : ℝ} (hx : 0 < x)
-    (hR0n : Real.sqrt (16 * varkappa * (2 * d + x)) ≤ Real.sqrt n / (6 * bSC L K ^ 3)) :
-    P n {D | vkR varkappa (bSC L K) (Real.sqrt (16 * varkappa * (2 * d + x))) n *
-        ((d : ℝ) + 2 * Real.sqrt (d * x) + 2 * x) <
-          scoreSum tr n d Dset Λ D ⬝ᵥ scoreSum tr n d Dset Λ D} ≤ ENNReal.ofReal (3 * Real.exp (-x)) := by
-  haveI := hCP.Q_prob n
-  haveI : IsProbabilityMeasure (P n) := by rw [hCP.law n]; infer_instance
-  set W := scoreSum tr n d Dset Λ with hWdef
+    (hDq : Dset.card ≤ q) (hd : 1 ≤ d)
+    {x : ℝ} (hx : 0 < x) (hxn : Real.sqrt (2 * x) ≤ Real.sqrt n / (4 * bSC L K)) :
+    P n {D | 8 * varkappa * x < scoreSum tr n d Dset Λ D ⬝ᵥ scoreSum tr n d Dset Λ D} ≤
+      ENNReal.ofReal (5 ^ d * Real.exp (-x + 9 * bSC L K ^ 3 * x ^ (3 / 2 : ℝ) / Real.sqrt n)) := by
+  classical
+  set W := scoreSum tr n d Dset Λ
   have hWm : Measurable W := measurable_scoreSum Λ
-  have hWW : Measurable fun D => W D ⬝ᵥ W D := by
-    simp only [dotProduct]
-    exact Finset.measurable_sum _ fun k _ =>
-      ((measurable_pi_apply k).comp hWm).mul ((measurable_pi_apply k).comp hWm)
-  set b := bSC L K with hb
-  have hb4 : 4 ≤ b := by rw [hb]; unfold bSC; nlinarith
-  have hb0 : 0 < b := by linarith
-  have hvk0 : 0 ≤ varkappa := by linarith
-  have hn0 : (0 : ℝ) < n := by exact_mod_cast (by omega : 0 < n)
-  have ht0 : 0 < Real.sqrt (n : ℝ) := Real.sqrt_pos.2 hn0
-  have hd0 : (0 : ℝ) < d := by exact_mod_cast hd
-  set R0 := Real.sqrt (16 * varkappa * (2 * d + x)) with hR0
-  have hR00 : 0 ≤ R0 := Real.sqrt_nonneg _
-  have hR02 : R0 ^ 2 = 16 * varkappa * (2 * d + x) := Real.sq_sqrt (by positivity)
-  set vR := vkR varkappa b R0 n with hvR
-  have hvR1 : varkappa ≤ vR := by
-    rw [hvR, vkR]; have : 0 ≤ 24 * b ^ 3 * R0 / Real.sqrt n := by positivity
-    linarith
-  set u := vR * ((d : ℝ) + 2 * Real.sqrt (d * x) + 2 * x) with hu
-  -- the two pieces
-  set Tset : Set (Data n (tr.p n)) := {D | R0 ^ 2 < W D ⬝ᵥ W D} with hT
-  set S : Set (Data n (tr.p n)) := {D | W D ⬝ᵥ W D ≤ R0 ^ 2} with hS
-  have hSm : MeasurableSet S := measurableSet_le hWW measurable_const
-  have hsplit : {D | u < W D ⬝ᵥ W D} ⊆ Tset ∪ ({D | u ≤ W D ⬝ᵥ W D} ∩ S) := by
-    intro D hD
-    have hD' : u < W D ⬝ᵥ W D := hD
-    by_cases h : R0 ^ 2 < W D ⬝ᵥ W D
-    · exact Or.inl h
-    · have h1 : u ≤ W D ⬝ᵥ W D := le_of_lt hD'
-      have h2 : W D ⬝ᵥ W D ≤ R0 ^ 2 := not_lt.1 h
-      exact Or.inr ⟨h1, h2⟩
-  -- Step 1: truncation, `P(‖W‖ > R₀) ≤ e^{-x}`
-  have hτ : R0 / 2 ≤ Real.sqrt n / (12 * b ^ 3) := by
-    have : R0 / 2 ≤ Real.sqrt n / (6 * b ^ 3) / 2 := by linarith
-    calc R0 / 2 ≤ Real.sqrt n / (6 * b ^ 3) / 2 := this
-      _ = Real.sqrt n / (12 * b ^ 3) := by field_simp; ring
-  obtain ⟨N5, hN5card, hN5unit, hN5net⟩ := hN.half (Fin d)
-  have hTsub : Tset ⊆ ⋃ a ∈ N5, {D | R0 / 2 ≤ a ⬝ᵥ W D} := by
+  have hvpos : 0 < varkappa := by linarith
+  have hb : 0 < bSC L K := mul_pos (mul_pos (by norm_num : (0 : ℝ) < 4) (by linarith : 0 < L)) (by linarith : 0 < K)
+  let t := Real.sqrt (2 * varkappa * x)
+  have ht : 0 ≤ t := Real.sqrt_nonneg _
+  have ht2 : t ^ 2 = 2 * varkappa * x := Real.sq_sqrt (by positivity)
+  obtain ⟨N, hcard, hunit, hnet⟩ := hN.half (Fin d)
+  have hsub : {D | 8 * varkappa * x < W D ⬝ᵥ W D} ⊆ ⋃ a ∈ N, {D | t ≤ a ⬝ᵥ W D} := by
     intro D hD
     by_contra hnot
     simp only [Set.mem_iUnion, Set.mem_setOf_eq, not_exists, not_le] at hnot
-    have h := hN5net (W D) (R0 / 2) (by positivity) fun a ha => (hnot a ha).le
-    have h2 : W D ⬝ᵥ W D ≤ R0 ^ 2 := by
-      have hsq := Real.sq_sqrt (dot_self_nonneg (W D))
-      rw [← hsq]
-      have : Real.sqrt (W D ⬝ᵥ W D) ≤ R0 := by linarith
-      exact pow_le_pow_left₀ (Real.sqrt_nonneg _) this 2
-    exact absurd hD (not_lt.2 h2)
-  have hdir : ∀ a ∈ N5, P n {D | R0 / 2 ≤ a ⬝ᵥ W D} ≤ ENNReal.ofReal (Real.exp (-(2 * d + x))) := by
+    have h := hnet (W D) t ht fun a ha => (hnot a ha).le
+    have hsq := pow_le_pow_left₀ (Real.sqrt_nonneg _) h 2
+    rw [Real.sq_sqrt (dot_self_nonneg _)] at hsq
+    change 8 * varkappa * x < W D ⬝ᵥ W D at hD
+    nlinarith only [hD, hsq, ht2]
+  let s := Real.sqrt (2 * x / varkappa)
+  have hs : 0 ≤ s := Real.sqrt_nonneg _
+  have hsle : s ≤ Real.sqrt (2 * x) := Real.sqrt_le_sqrt (div_le_self (by positivity) hvk)
+  have hst : s * t = 2 * x := by
+    dsimp [s, t]
+    rw [← Real.sqrt_mul (by positivity : 0 ≤ 2 * x / varkappa),
+      show 2 * x / varkappa * (2 * varkappa * x) = (2 * x) ^ 2 by field_simp [hvpos.ne'] <;> ring,
+      Real.sqrt_sq (by positivity)]
+  have hquad : varkappa / 2 * s ^ 2 = x := by
+    rw [show s ^ 2 = 2 * x / varkappa from Real.sq_sqrt (by positivity)]
+    field_simp [hvpos.ne'] <;> ring
+  have hcub : s ^ 3 ≤ 3 * x ^ (3 / 2 : ℝ) := by
+    have htwo : Real.sqrt 2 ≤ 3 / 2 := by
+      by_contra! h
+      have hh := mul_self_lt_mul_self (by norm_num : (0 : ℝ) ≤ 3 / 2) h
+      nlinarith only [hh, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+    have htwo3 : Real.sqrt 2 ^ 3 ≤ 3 := by
+      rw [pow_succ, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+      linarith
+    have hx3 : Real.sqrt x ^ 3 = x ^ (3 / 2 : ℝ) := by
+      rw [Real.sqrt_eq_rpow, ← Real.rpow_natCast _ 3, ← Real.rpow_mul hx.le]
+      norm_num
+    calc s ^ 3 ≤ Real.sqrt (2 * x) ^ 3 := pow_le_pow_left₀ hs hsle 3
+      _ = Real.sqrt 2 ^ 3 * x ^ (3 / 2 : ℝ) := by rw [Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 2), mul_pow, hx3]
+      _ ≤ 3 * x ^ (3 / 2 : ℝ) := mul_le_mul_of_nonneg_right htwo3 (Real.rpow_nonneg hx.le _)
+  have hdir : ∀ a ∈ N, P n {D | t ≤ a ⬝ᵥ W D} ≤
+      ENNReal.ofReal (Real.exp (-x + 9 * bSC L K ^ 3 * x ^ (3 / 2 : ℝ) / Real.sqrt n)) := by
     intro a ha
-    set s := R0 / 2 / varkappa with hs
-    have hs0 : 0 ≤ s := by positivity
     have hfm : Measurable fun D => a ⬝ᵥ W D := by
       simp only [dotProduct]
       exact Finset.measurable_sum _ fun k _ => measurable_const.mul ((measurable_pi_apply k).comp hWm)
-    have hch := chernoff_ge (μ := P n) hfm hs0 (R0 / 2)
-    have haa := hN5unit a ha
-    have hθ : Real.sqrt ((s • a) ⬝ᵥ (s • a)) ≤ Real.sqrt n / (4 * b) := by
-      rw [smul_dotProduct, dotProduct_smul, haa, smul_eq_mul, smul_eq_mul, mul_one, ← sq,
-        Real.sqrt_sq hs0]
-      have h1 : s ≤ R0 / 2 := by rw [hs]; exact div_le_self (by positivity) hvk
-      have h2 : Real.sqrt n / (12 * b ^ 3) ≤ Real.sqrt n / (4 * b) := by
-        apply div_le_div_of_nonneg_left ht0.le (by positivity)
-        have hb2 : (16 : ℝ) ≤ b ^ 2 := by nlinarith
-        have hb3 : b * 16 ≤ b * b ^ 2 := mul_le_mul_of_nonneg_left hb2 hb0.le
-        nlinarith
-      linarith
-    have ha' := lemSC_cumulant hB hCP hσ hL hK hvk0 hn hSG hR2 hR1 hL2 hΛ hDq (s • a) hθ
-    have e1 : ∀ D, s * (a ⬝ᵥ W D) = (s • a) ⬝ᵥ W D := fun D => by rw [smul_dotProduct, smul_eq_mul]
-    simp_rw [e1] at hch
-    refine hch.trans ?_
-    rw [smul_dotProduct, dotProduct_smul, haa, smul_eq_mul, smul_eq_mul, mul_one, ← sq,
-      Real.sqrt_sq hs0] at ha'
-    refine (mul_le_mul' le_rfl ha').trans ?_
+    have hnorm : (s • a) ⬝ᵥ (s • a) = s ^ 2 := by
+      rw [smul_dotProduct, dotProduct_smul, hunit a ha, smul_eq_mul, smul_eq_mul, mul_one, sq]
+    have hθ : Real.sqrt ((s • a) ⬝ᵥ (s • a)) ≤ Real.sqrt n / (4 * bSC L K) := by
+      rw [hnorm, Real.sqrt_sq hs]
+      exact hsle.trans hxn
+    have hmgf := lemSC_cumulant hB hCP hσ hL hK hvpos.le hn hSG hR2 hR1 hL2 hΛ hDq (s • a) hθ
+    rw [hnorm, Real.sqrt_sq hs, hquad] at hmgf
+    have hch := chernoff_ge (μ := P n) hfm hs t
+    have hdot (D) : s * (a ⬝ᵥ W D) = (s • a) ⬝ᵥ W D := by rw [smul_dotProduct, smul_eq_mul]
+    simp_rw [hdot] at hch
+    refine hch.trans ((mul_le_mul' le_rfl hmgf).trans ?_)
     rw [← ENNReal.ofReal_mul (Real.exp_pos _).le, ← Real.exp_add]
-    refine ENNReal.ofReal_le_ofReal (Real.exp_le_exp.2 ?_)
-    -- `-sτ + ϰs²/2 + 3b³s³/√n ≤ -τ²/(4ϰ) = -(2d + x)`
-    have hτ0 : 0 ≤ R0 / 2 := by positivity
-    have hκ0 : varkappa ≠ 0 := (by linarith : (0 : ℝ) < varkappa).ne'
-    have hcub : 3 * b ^ 3 * s ^ 3 / Real.sqrt n ≤ (R0 / 2) ^ 2 / (4 * varkappa) := by
-      rw [hs, div_le_div_iff₀ ht0 (by linarith)]
-      have hb3 : 12 * b ^ 3 * (R0 / 2) ≤ Real.sqrt n := by
-        rw [le_div_iff₀ (by positivity)] at hτ; linarith
-      have hv2 : 1 ≤ varkappa ^ 2 := by nlinarith
-      have e : 3 * b ^ 3 * (R0 / 2 / varkappa) ^ 3 * (4 * varkappa) =
-          (12 * b ^ 3 * (R0 / 2)) * (R0 / 2) ^ 2 / varkappa ^ 2 := by
-        field_simp
-        try ring
-      rw [e, div_le_iff₀ (pow_pos (by linarith : (0 : ℝ) < varkappa) 2)]
-      have hR2 : 0 ≤ (R0 / 2) ^ 2 := sq_nonneg _
-      have step1 : 12 * b ^ 3 * (R0 / 2) * (R0 / 2) ^ 2 ≤ Real.sqrt n * (R0 / 2) ^ 2 :=
-        mul_le_mul_of_nonneg_right hb3 hR2
-      have h0 : 0 ≤ Real.sqrt n * (R0 / 2) ^ 2 := by positivity
-      have step2 : Real.sqrt n * (R0 / 2) ^ 2 * 1 ≤ Real.sqrt n * (R0 / 2) ^ 2 * varkappa ^ 2 :=
-        mul_le_mul_of_nonneg_left hv2 h0
-      linarith
-    have e2 : -(s * (R0 / 2)) + (varkappa / 2 * s ^ 2) = -((R0 / 2) ^ 2 / (2 * varkappa)) := by
-      rw [hs]
-      field_simp
-      try ring
-    have e3 : (R0 / 2) ^ 2 / (4 * varkappa) = 2 * d + x := by
-      rw [div_pow, hR02]
-      field_simp
-      try ring
-    have e4 : (R0 / 2) ^ 2 / (2 * varkappa) = 2 * ((R0 / 2) ^ 2 / (4 * varkappa)) := by
-      ring
-    linarith
-  have hTbound : P n Tset ≤ ENNReal.ofReal (Real.exp (-x)) := by
-    refine (measure_mono hTsub).trans ((measure_biUnion_finset_le _ _).trans ?_)
-    refine (Finset.sum_le_sum hdir).trans ?_
-    rw [Finset.sum_const, nsmul_eq_mul, ← ENNReal.ofReal_natCast,
-      ← ENNReal.ofReal_mul (Nat.cast_nonneg _)]
-    refine ENNReal.ofReal_le_ofReal ?_
-    have hc : ((N5.card : ℕ) : ℝ) ≤ 5 ^ d := by
-      have := hN5card; rw [Fintype.card_fin] at this; exact_mod_cast this
-    have h5 : (5 : ℝ) ^ d ≤ Real.exp (2 * d) := by
-      have he : (5 : ℝ) ≤ Real.exp 2 := by
-        have h := Real.exp_one_gt_d9
-        have : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
-        rw [this]; nlinarith
-      calc (5 : ℝ) ^ d ≤ Real.exp 2 ^ d := pow_le_pow_left₀ (by norm_num) he d
-        _ = Real.exp (2 * d) := by rw [← Real.exp_nat_mul]; ring_nf
-    calc ((N5.card : ℕ) : ℝ) * Real.exp (-(2 * d + x)) ≤ 5 ^ d * Real.exp (-(2 * d + x)) := by gcongr
-      _ ≤ Real.exp (2 * d) * Real.exp (-(2 * d + x)) := by gcongr
-      _ = Real.exp (-x) := by rw [← Real.exp_add]; congr 1; ring
-  -- Step 2: on the truncation event, Markov with (c)
-  set A := Real.sqrt (d : ℝ) with hA
-  set Ssx := Real.sqrt x with hSsx
-  have hA0 : 0 < A := Real.sqrt_pos.2 hd0
-  have hS0 : 0 < Ssx := Real.sqrt_pos.2 hx
-  set lLM := Ssx / (A + 2 * Ssx) with hlLM
-  have hlLM0 : 0 < lLM := div_pos hS0 (by positivity)
-  have hlLM1 : 2 * lLM < 1 := by
-    rw [hlLM, ← mul_div_assoc, div_lt_one (by positivity)]; linarith
-  have hvR0 : 0 < vR := by linarith
-  set lam := 2 * lLM / vR with hlam
-  have hlam0 : 0 < lam := by positivity
-  have hlamvR : lam * vR = 2 * lLM := by rw [hlam]; field_simp
-  have hlam1 : lam ≤ 1 := by
-    rw [hlam, div_le_one hvR0]; linarith
-  have hR0d : 4 * (d : ℝ) ≤ R0 ^ 2 := by rw [hR02]; nlinarith
-  have hR016 : R0 ≤ Real.sqrt n / (16 * b) := by
-    refine hR0n.trans ?_
-    apply div_le_div_of_nonneg_left ht0.le (by positivity)
-    have hb2 : (16 : ℝ) ≤ b ^ 2 := by nlinarith
-    have hb3 : b * 16 ≤ b * b ^ 2 := mul_le_mul_of_nonneg_left hb2 hb0.le
-    nlinarith
-  have hc := lemSC_trunc_mgf hB hCP hσ hL hK hvk0 hn hSG hR2 hR1 hL2 hΛ hDq hR00 hR0d hR016 hlam0 hlam1
-    (by rw [hlamvR]; exact hlLM1)
-  have hMbound : P n ({D | u ≤ W D ⬝ᵥ W D} ∩ S) ≤
-      ENNReal.ofReal (Real.exp (-(lam / 2 * u))) *
-        ENNReal.ofReal ((1 - lam * vR) ^ (-(d : ℝ) / 2) + Real.exp (-2 * R0 ^ 2)) := by
-    refine (Measure.le_restrict_apply S _).trans ?_
-    have hch := chernoff_ge (μ := (P n).restrict S) hWW (by positivity : 0 ≤ lam / 2) u
-    refine hch.trans (mul_le_mul' le_rfl ?_)
-    rw [← lintegral_indicator hSm]
-    refine le_trans (le_of_eq ?_) hc
-    refine lintegral_congr fun D => ?_
-    by_cases hD : W D ⬝ᵥ W D ≤ R0 ^ 2
-    · have hD' : D ∈ S := hD
-      rw [Set.indicator_of_mem hD', if_pos hD]
-      congr 2
-      ring
-    · have hD' : D ∉ S := hD
-      rw [Set.indicator_of_notMem hD', if_neg hD]
-  have hMreal : Real.exp (-(lam / 2 * u)) * ((1 - lam * vR) ^ (-(d : ℝ) / 2) + Real.exp (-2 * R0 ^ 2)) ≤
-      2 * Real.exp (-x) := by
-    have hlu : lam / 2 * u = lLM * ((d : ℝ) + 2 * Real.sqrt (d * x) + 2 * x) := by
-      rw [hu, ← mul_assoc, show lam / 2 * vR = lam * vR / 2 by ring, hlamvR]; ring
-    rw [hlu, hlamvR, mul_add]
-    have h1 := lm_arith hd hx
-    have h2 : Real.exp (-(lLM * ((d : ℝ) + 2 * Real.sqrt (d * x) + 2 * x))) * Real.exp (-2 * R0 ^ 2) ≤
-        Real.exp (-x) := by
-      rw [← Real.exp_add]
-      apply Real.exp_le_exp.2
-      have : 0 ≤ lLM * ((d : ℝ) + 2 * Real.sqrt (d * x) + 2 * x) := by positivity
-      have hk1 : 0 ≤ (varkappa - 1) * (2 * (d : ℝ) + x) :=
-        mul_nonneg (by linarith) (by linarith)
-      rw [hR02]; linarith [hk1, hd0, hx, this]
-    have e : -(lLM * ((d : ℝ) + 2 * Real.sqrt (d * x) + 2 * x)) =
-        -(Ssx / (A + 2 * Ssx)) * ((d : ℝ) + 2 * Real.sqrt (d * x) + 2 * x) := by rw [hlLM]; ring
-    rw [e] at h2 ⊢
-    linarith
-  calc P n {D | u < W D ⬝ᵥ W D} ≤ P n (Tset ∪ ({D | u ≤ W D ⬝ᵥ W D} ∩ S)) := measure_mono hsplit
-    _ ≤ P n Tset + P n ({D | u ≤ W D ⬝ᵥ W D} ∩ S) := measure_union_le _ _
-    _ ≤ ENNReal.ofReal (Real.exp (-x)) + ENNReal.ofReal (2 * Real.exp (-x)) := by
-        refine add_le_add hTbound (hMbound.trans ?_)
-        rw [← ENNReal.ofReal_mul (Real.exp_pos _).le]
-        exact ENNReal.ofReal_le_ofReal hMreal
-    _ = ENNReal.ofReal (3 * Real.exp (-x)) := by
-        rw [← ENNReal.ofReal_add (Real.exp_pos _).le (by positivity)]; ring_nf
+    apply ENNReal.ofReal_le_ofReal
+    apply Real.exp_le_exp.2
+    have hrem : 3 * bSC L K ^ 3 * s ^ 3 / Real.sqrt n ≤
+        9 * bSC L K ^ 3 * x ^ (3 / 2 : ℝ) / Real.sqrt n := by
+      calc 3 * bSC L K ^ 3 * s ^ 3 / Real.sqrt n
+          ≤ 3 * bSC L K ^ 3 * (3 * x ^ (3 / 2 : ℝ)) / Real.sqrt n :=
+            div_le_div_of_nonneg_right
+              (mul_le_mul_of_nonneg_left hcub (by positivity : 0 ≤ 3 * bSC L K ^ 3))
+              (Real.sqrt_nonneg (n : ℝ))
+        _ = 9 * bSC L K ^ 3 * x ^ (3 / 2 : ℝ) / Real.sqrt n := by ring
+    linarith only [hst, hrem]
+  refine (measure_mono hsub).trans ((measure_biUnion_finset_le _ _).trans ((Finset.sum_le_sum hdir).trans ?_))
+  rw [Finset.sum_const, nsmul_eq_mul, ← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul (Nat.cast_nonneg _)]
+  apply ENNReal.ofReal_le_ofReal
+  refine mul_le_mul_of_nonneg_right ?_ (Real.exp_pos _).le
+  rw [Fintype.card_fin] at hcard
+  exact_mod_cast hcard
 
 end SCb
 
@@ -2758,6 +2685,85 @@ theorem lemPR (hPD : CorrPosDefHyp tr) {q : ℕ} {δ : ℝ} {D : Data n (tr.p n)
   nlinarith [mul_le_mul_of_nonneg_left hsA (by linarith : (0 : ℝ) ≤ 3 * δ)]
 
 end PRglue
+
+section OrthScore
+
+variable {tr : TruthSeq} {n : ℕ}
+
+/-- Full-dimensional whitenings of the same candidate set have identical squared score norms. -/
+theorem scoreSum_orth_eq (hPD : CorrPosDefHyp tr) {d d' : ℕ} {Dset : Finset (Fin (tr.p n))}
+    (Λ : Matrix (Fin d) Dset ℝ) (Λ' : Matrix (Fin d') Dset ℝ)
+    (hΛ : IsWhitenedBlock tr n d Dset Λ) (hΛ' : IsWhitenedBlock tr n d' Dset Λ')
+    (hd : d = Dset.card) (hd' : d' = Dset.card) (D : Data n (tr.p n)) :
+    scoreSum tr n d' Dset Λ' D ⬝ᵥ scoreSum tr n d' Dset Λ' D =
+      scoreSum tr n d Dset Λ D ⬝ᵥ scoreSum tr n d Dset Λ D := by
+  let S := corrMat tr n Dset
+  let O := Λ' * S * Λᵀ
+  have hsym : Sᵀ = S := corrMat_transpose Dset
+  have hinv := whitened_left_inv hΛ ((finCongr hd).trans Dset.equivFin.symm)
+  have hinv' : Λ'ᵀ * (Λ' * S) = 1 := whitened_left_inv hΛ' ((finCongr hd').trans Dset.equivFin.symm)
+  have hright : S * Λᵀ * Λ = 1 := by
+    change Λᵀ * (Λ * S) = 1 at hinv
+    simpa only [Matrix.transpose_mul, Matrix.transpose_transpose, Matrix.transpose_one, hsym]
+      using congrArg Matrix.transpose hinv
+  have hOΛ : O * Λ = Λ' := by
+    calc O * Λ = Λ' * (S * Λᵀ * Λ) := by simp only [O, Matrix.mul_assoc]
+      _ = Λ' := by rw [hright, Matrix.mul_one]
+  have hO : Oᵀ * O = 1 := by
+    calc Oᵀ * O = ((Λ * S) * (Λ'ᵀ * (Λ' * S))) * Λᵀ := by
+           simp only [O, Matrix.transpose_mul, Matrix.transpose_transpose, hsym, Matrix.mul_assoc]
+      _ = 1 := by rw [hinv', Matrix.mul_one]; exact hΛ
+  have heval (x) : evalBlock tr n d' Dset Λ' x = O *ᵥ evalBlock tr n d Dset Λ x := by
+    unfold evalBlock
+    rw [Matrix.mulVec_mulVec, hOΛ]
+  have hsum {k : ℕ} (M : Matrix (Fin k) Dset ℝ) :
+      scoreSum tr n k Dset M D =
+        (Real.sqrt n)⁻¹ • ∑ i : Fin n, candRes tr n (D i) • evalBlock tr n k Dset M (D i).1 := by
+    funext a
+    simp only [scoreSum, Pi.smul_apply, Finset.sum_apply, smul_eq_mul]
+    congr 1
+    exact Finset.sum_congr rfl fun i _ => mul_comm _ _
+  have hscore : scoreSum tr n d' Dset Λ' D = O *ᵥ scoreSum tr n d Dset Λ D := by
+    rw [hsum Λ', hsum Λ]
+    simp only [heval, Matrix.mulVec_smul, Matrix.mulVec_sum]
+  rw [hscore, Matrix.dotProduct_mulVec, ← Matrix.mulVec_transpose, Matrix.mulVec_mulVec, hO, Matrix.one_mulVec]
+
+/-- Appendix (1.1). Stacking the marginal and conditional blocks splits the full squared score norm. -/
+theorem scoreSum_sq_eq_add_cond (hPD : CorrPosDefHyp tr) {Aset Dset : Finset (Fin (tr.p n))}
+    (hAD : Aset ⊆ Dset) (D : Data n (tr.p n)) :
+    scoreSum tr n Dset.card Dset (uBlock tr n Dset) D ⬝ᵥ
+        scoreSum tr n Dset.card Dset (uBlock tr n Dset) D =
+      scoreSum tr n Aset.card Aset (uBlock tr n Aset) D ⬝ᵥ
+          scoreSum tr n Aset.card Aset (uBlock tr n Aset) D +
+        scoreSum tr n (Dset \ Aset).card Dset (uCondBlock tr n Aset Dset) D ⬝ᵥ
+          scoreSum tr n (Dset \ Aset).card Dset (uCondBlock tr n Aset Dset) D := by
+  rw [← scoreSum_orth_eq hPD (uBlock tr n Dset) (stackBlock tr n hAD)
+    (uBlock_whitened (hPD n Dset)) (stackBlock_whitened hAD hPD) rfl (stackBlock_dim hAD) D]
+  unfold dotProduct
+  rw [Fin.sum_univ_add]
+  simp only [scoreSum, eval_stack_left, eval_stack_right]
+
+/-- The score identity for adjoining a candidate set `J` to `S0`, allowing overlap. -/
+theorem scoreSum_union_sq_eq (hPD : CorrPosDefHyp tr) (S0 J : Finset (Fin (tr.p n)))
+    (D : Data n (tr.p n)) :
+    scoreSum tr n (S0 ∪ J).card (S0 ∪ J) (uBlock tr n (S0 ∪ J)) D ⬝ᵥ
+        scoreSum tr n (S0 ∪ J).card (S0 ∪ J) (uBlock tr n (S0 ∪ J)) D =
+      scoreSum tr n S0.card S0 (uBlock tr n S0) D ⬝ᵥ scoreSum tr n S0.card S0 (uBlock tr n S0) D +
+        scoreSum tr n ((S0 ∪ J) \ S0).card (S0 ∪ J) (uCondBlock tr n S0 (S0 ∪ J)) D ⬝ᵥ
+          scoreSum tr n ((S0 ∪ J) \ S0).card (S0 ∪ J) (uCondBlock tr n S0 (S0 ∪ J)) D :=
+  scoreSum_sq_eq_add_cond hPD (Finset.subset_union_left : S0 ⊆ S0 ∪ J) D
+
+/-- The union score controls the squared conditional score. -/
+theorem scoreSum_cond_sq_le_union (hPD : CorrPosDefHyp tr) (S0 J : Finset (Fin (tr.p n)))
+    (D : Data n (tr.p n)) :
+    scoreSum tr n ((S0 ∪ J) \ S0).card (S0 ∪ J) (uCondBlock tr n S0 (S0 ∪ J)) D ⬝ᵥ
+        scoreSum tr n ((S0 ∪ J) \ S0).card (S0 ∪ J) (uCondBlock tr n S0 (S0 ∪ J)) D ≤
+      scoreSum tr n (S0 ∪ J).card (S0 ∪ J) (uBlock tr n (S0 ∪ J)) D ⬝ᵥ
+        scoreSum tr n (S0 ∪ J).card (S0 ∪ J) (uBlock tr n (S0 ∪ J)) D := by
+  rw [scoreSum_union_sq_eq hPD S0 J D]
+  exact le_add_of_nonneg_left (dot_self_nonneg _)
+
+end OrthScore
 
 end Cor2G
 end SmcBvs

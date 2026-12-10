@@ -4,9 +4,10 @@ import SmcBvs.Cor2G.Statement
 # Corollary 2G, Part I: shared definitions and constants (`A4_cor2g_part1.tex` §§1–3, `W2_RULES.md` §3)
 
 Shared definitions for Part I proof modules (`Part1/Tools.lean`, `Part1/Dist.lean`, `Part1/Select.lean`):
-* §2.1 constants (`c_H, M_0, C_⋆, M_{0⋆}, C_5, C_N, C_d, C_P, C_x, Λ, C_Q, b̄, C_β', C_v, C_X, C_j, Γ, ρ_w`);
+* §2.1 constants (`c_H, M_0, C_⋆, M_{0⋆}, C_5, C_N, C_d, C_P, C_x, Λ, C_Q, b̄, C_β', C_v, C_X, C_j, ρ_w`), and the
+  route R1–R3 constants `C_W`, `C_𝔮`, `ρ_u` with the restated `C_R` (`LEAN_SKETCH_PART1.md` v5 §§4.1, 5);
 * §2.2 sequences, including the CP-A gap-fixed `δ_n := 51 L² √({q log(9 n^A) + (log n)² + 3} / n)` (`W2_RULES.md` §3.4);
-* §3.1 constants (`j_*, C_*, c_0^ϰ, C_sel(s, A, ϰ), C_A, C_q, K_{s_0, j_1}`);
+* §3.1 constants (`j_*, C_*, c_0^ϰ, C_sel(s, A, ϰ)`);
 * whitened blocks and score sums `W = n^{-1/2} ∑ v_i ε_i`.
 -/
 
@@ -26,8 +27,6 @@ def p1_g0 (cψ : ℝ) : ℝ := cψ / 8
 def p1_cD (cψ : ℝ) : ℝ := p1_g0 cψ / (1 + p1_g0 cψ)
 def p1_rhow (cψ κbar : ℝ) : ℝ := 2 * (p1_ME κbar + 1) / p1_g0 cψ
 
-def p1_lam (A varkappa : ℝ) : ℝ := (1 / 2) * (2 * A / (2 * A + 1) + 1 / varkappa)
-def p1_Gamma (A varkappa : ℝ) : ℝ := (4 * A + 2) / thetaKappa A varkappa
 def p1_Cj (A varkappa : ℝ) : ℝ := 16 * varkappa / thetaKappa A varkappa
 
 def p1_CN (A : ℝ) : ℝ := 34 + 21 * A
@@ -73,16 +72,20 @@ def p1_delta (s : ℕ) (A L cw : ℝ) (n : ℕ) : ℝ :=
 /-- `b_SC := 4 L K`. -/
 def bSC (L K : ℝ) : ℝ := 4 * L * K
 
-/-- `C_R := √(48 [(c_w + s)(A + 2) + 1])`. -/
-def p1_CR (s : ℕ) (A cw : ℝ) : ℝ := Real.sqrt (48 * ((cw + (s : ℝ)) * (A + 2) + 1))
+/-- `C_W := 12 [(s + 1)(A + 1) + 1]`. -/
+def p1_CW (s : ℕ) (A : ℝ) : ℝ := 12 * (((s : ℝ) + 1) * (A + 1) + 1)
 
-/-- `varkappa_bar_n := ϰ + 24 b_SC³ C_R log n / √n`. -/
-def p1_vkbar (s : ℕ) (A L K varkappa cw : ℝ) (n : ℕ) : ℝ :=
-  varkappa + 24 * bSC L K ^ 3 * p1_CR s A cw * Real.log n / Real.sqrt n
+/-- Restated `C_R := {C_W (c_w + s + 1)}^{1/2}`. -/
+def p1_CR (s : ℕ) (A cw : ℝ) : ℝ := Real.sqrt (p1_CW s A * (cw + (s : ℝ) + 1))
+
+/-- `C_𝔮 := (4 e C_W)^{ϰ/2} / (2 √c_D)`. -/
+def p1_Cq (s : ℕ) (A cψ varkappa : ℝ) : ℝ :=
+  (4 * Real.exp 1 * p1_CW s A) ^ (varkappa / 2) / (2 * Real.sqrt (p1_cD cψ))
+
+/-- `ρ_u := 2 (1 + 1/g₀)(M_E + 1)`. -/
+def p1_rhou (cψ κbar : ℝ) : ℝ := 2 * (1 + 1 / p1_g0 cψ) * (p1_ME κbar + 1)
 
 /-! ## §3.1 Part I(ii) constants (`C_sel(s, A, ϰ)`) -/
-
-def p1_CA (A : ℝ) : ℝ := 8 + 3 * A
 
 def p1_CstarSel (s0 : ℕ) (A varkappa : ℝ) : ℝ :=
   let js := j0kappa A varkappa s0
@@ -93,10 +96,6 @@ def p1_c0Sel (s0 : ℕ) (A varkappa : ℝ) : ℝ :=
 
 def p1_CselKappa (s : ℕ) (A varkappa : ℝ) : ℝ :=
   4 * Real.sqrt ((Finset.Icc 1 s).fold max 0 fun k => p1_c0Sel k A varkappa)
-
-/-- `C_q := c_D^{-1/2} e^{4 A ϰ + 1}`. -/
-def p1_CqSel (A cψ varkappa : ℝ) : ℝ :=
-  (p1_cD cψ) ^ (-(1 : ℝ) / 2) * Real.exp (4 * A * varkappa + 1)
 
 /-! ## §1.2–§1.3 Whitened blocks, sparse design event `ℰ₃(q, t)`, and score sums -/
 
