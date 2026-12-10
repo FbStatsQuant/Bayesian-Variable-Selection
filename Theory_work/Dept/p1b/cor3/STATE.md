@@ -93,6 +93,7 @@ Branch `theory/p1b-cor3` from main 8701b940. Charter: `Theory_work/Dept/p1b/BRIE
 | Card A2 (DONE, 4f1d829e) | claude-personal claude-opus-5-5 high | node:delegated-task:command%3Amcp%3A26b59a51-a23d-452c-be91-c6c0da0d2d11%3Adelegate-task%3A843b31f4-a2f9-425e-a2a1-a7dd85f17e0e |
 | SH A7'(a) verifier (DONE: HOLDS) | claude-personal claude-opus-5-5 high | node:delegated-task:command%3Amcp%3A26b59a51-a23d-452c-be91-c6c0da0d2d11%3Adelegate-task%3A98d3d683-4ec9-4c2b-a6b1-2dec523480eb |
 | Card A1 (DONE, a9eab79a) | claude-personal claude-sonnet-5-5 high | node:delegated-task:command%3Amcp%3A26b59a51-a23d-452c-be91-c6c0da0d2d11%3Adelegate-task%3A4dd33d5b-89c2-4099-95b7-1b22da34895d |
+| Card B full patch + Lean memo (staging) | claude-personal claude-opus-5-5 high | node:delegated-task:command%3Amcp%3A1a700551-9689-4b5c-8243-48613a342a61%3Adelegate-task%3A52cf53c9-cc0b-4ba4-b266-418aa8b3f983 |
 | Gate A (non-author; PASS) | claudeAgent_claude_third claude-fable-5-2 high | node:delegated-task:command%3Amcp%3A1a700551-9689-4b5c-8243-48613a342a61%3Adelegate-task%3Af05ae53b-0859-4549-8eb8-91c68678ad50 |
 | Card B-IIb Step 2 (staging; DONE) | claude-personal claude-opus-5-5 high | node:delegated-task:command%3Amcp%3A26b59a51-a23d-452c-be91-c6c0da0d2d11%3Adelegate-task%3A7a6137e3-decc-4bf8-a5b8-24b1302ecb20 |
 
@@ -116,7 +117,7 @@ Branch `theory/p1b-cor3` from main 8701b940. Charter: `Theory_work/Dept/p1b/BRIE
    - B-IIb Step 2 is drafted in `commitB/IIb_STEP2.tex` + NOTES. Source 67 → 56 lines, same word count. Constants equal
      Lean's `Kdet`; the starting index is max{n_{C_q+1}, n_R}; the hypotheses are unchanged; A7′(b) is unused; no blockers;
      a scratch splice compiles. Locks changed by the HQ ruling: I23, K19 (wording), K22.
-   - Still to draft, against the gated commit-A text: B2-HQ ((I-b) Step 3 normal equations; A5:C(ii) as an upper bound),
+   - Full B patch running (Opus CP) in `commitB/A5_B.tex` → `B_PATCH.diff`, `B_NOTES.md`, `LEAN_MEMO.md`. Scope: B2-HQ ((I-b) Step 3 normal equations; A5:C(ii) as an upper bound),
      B1–B3 (PZ→HL, SB→ID, ID reworded), and the Lean memo.
    - The B gate is a non-author Fable CT. Its checklist must confirm that no printed constant or index changes in
      sections/, B, B2 or COR3 Part A.
