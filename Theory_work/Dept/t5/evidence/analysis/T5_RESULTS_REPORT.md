@@ -19,13 +19,31 @@ beyond the frozen script. Output tables are in this folder (sha256 at the end).
   instead of charged, then $x = 1$ out of 47, and 33 delivered attempts have $\pi_{ub} \ge 1/4$ (at least 30 needed).
 - **(c) Run time in this cell** (wall hours, 47 delivered fits): min 8.7, Q1 17.4, median 35.6, mean 33.3, Q3 43.8,
   max 71.0. Three more fits ran past 72 h and are right-censored.
-- **(d) Reading.** The failure is a **compute-budget failure** at n = 200, p = 1e4: three fits could not finish within
-  72 h. On top of that is **one genuine miss**, which the gate allows on its own ($x \le 1$). The fits that could not
-  finish cannot be rerun to completion: the engine has no checkpoint/resume, a rerun with the same seed repeats the
-  same computation, and 3 d is the maximum wall time on our account. So no reruns were made (manager ruling 12-08).
+- **(d) Reading, which is an inference.** We read the failure as a **compute-budget failure** at n = 200, p = 1e4:
+  three fits could not finish within 72 h. On top of that is **one genuine miss**, which the gate allows on its own
+  ($x \le 1$). The data cannot establish this reading. The true x lies between 1 and 4, and the cell would pass only
+  if none of the 3 unfinished fits were an occurrence; their b is unknown. Supporting evidence, not proof: among the
+  47 delivered fits, run time and b are unrelated (correlation $r = -0.02$; mean b is 0.095 for the faster half and
+  0.100 for the slower half). The unfinished fits cannot be rerun to completion: the engine has no checkpoint/resume,
+  a rerun with the same seed repeats the same computation, and 3 d is the maximum wall time on our account. So no
+  reruns were made (manager ruling 12-08).
 
-D11 governs display only: completed/50, with run times right-censored at > 72 h. It does not govern the verdict,
-which is §5.3. HQ added a dated clarification note under D11 in `Docs/HQ/DECISIONS.md`; D11's text is unchanged.
+**Disclosure.** On 12-08, at about 08:00, before the timeouts were known (they came at 19:37), two run-log entries
+recorded a different primary treatment for the timed-out fits. RUNLOG l.41 reads "Primary analysis = run as it
+happened", and RUNLOG l.42 reads "primary analysis stays censored (D11)". A run-log ruling cannot amend the
+pre-registered §5.3. §5 was never amended, and the frozen analyser has charged non-delivered attempts since 12-05
+(commit 4a1e7e3d, before batch B was submitted). The verdict above follows §5.3 (HQ ruling 2026-12-09).
+
+**Note on D11** (`Docs/HQ/DECISIONS.md`; D11's text is unchanged). D11 was adopted for the New Campaign's
+`resource_limit` reruns and sets no T5 pass rule. T5 cited it only as a precedent: on 12-07 for the task-161 OOM
+rerun, and on 12-08 for reporting the 3 timed-out fits of `main_n0200_p10000_snr2` as completed/50 with run time
+right-censored at > 72 h. T5 gate verdicts follow MERGED.md §5.3, under which those 3 attempts are non-delivered and
+charged.
+
+**Dispositions:**
+- **N1: NOT PASSED.** One E1 cell fails, and the 3 equi cells were not run.
+- **N2: NOT ESTABLISHED.** E2a was not run. E2b (4 PASS, 2 not assessable) is supporting evidence only. The 2
+  not-assessable E2b cells are the two n = 200 cells, where fewer than 10 attempts have $\pi_{ub} \ge 1/2$.
 
 ## 2. Every pass condition, per cell (primary, §5.3)
 
@@ -73,10 +91,24 @@ are in `gates.tsv`.
 - **Delivered:** 397. **Non-delivered:** 3 timeouts, reps 9, 45 and 47 of `main_n0200_p10000_snr2`, charged under
   §5.3.
 - **OOM count: 1.** Task 161 (rep 11 of the same cell) was killed by Slurm OUT_OF_MEMORY at 38.7 h under a 12 GB
-  request. It was rerun once with the same seed at 32 GB (D11 precedent). The rerun completed in 58.0 h with checks 0,
-  and it is the delivered fit. Both attempts are listed in `attempts.tsv` and `results/external_failures.tsv`.
+  Slurm request, with no engine status. It was rerun once with identical inputs and seeds, under the §5.3
+  external-failure exception (MERGED.md l.329–331), with a larger Slurm request of 32 GB. The rerun completed in
+  58.0 h with checks 0, and it is the delivered fit. Both attempts are listed in `attempts.tsv` and
+  `results/external_failures.tsv`. Charging rep 11's original attempt instead gives x = 5 ($U_{50} = 0.199$), still
+  FAIL. The rerun is not an occurrence ($b = 0.294$, $\pi_{ub} = 0.168$), so the sensitivity result is unchanged.
 - **Timeouts: 3**, reps 9, 45 and 47: 72.0 h each, 2 CPUs, 12G, MaxRSS 3.4–3.5 GB, no engine stage logged. Not rerun,
   because a same-seed rerun repeats the computation and 3 d is the account maximum.
+- **Memory settings (`alloc_mem_gb` in `fits.tsv`).** There are two separate memory settings per fit:
+  - **The engine's allocation guard input** (`T5_ALLOC_MEM_GB`, passed to `v3_fit(allocation = …)`; operational, not
+    statistical). It was 8 GB for every batch-A fit and 16 GB for every batch-B fit, the task-161 rerun included.
+    `fits.tsv` records it correctly as `alloc_mem_gb`.
+  - **The Slurm memory request.** Batch A asked for 4G. Batch B tasks 151–235 asked for 12G, which covers the whole
+    cell `main_n0200_p10000_snr2` (tasks 151–200). Batch B tasks 236–300 and 351–400 asked for 8G: their requests
+    were lowered while pending on 12-05 with `scontrol update`, resources only, and tasks 399–400 were submitted at
+    8G. The task-161 rerun asked for 32G.
+
+  The guard (16 GB) exceeded the Slurm grant (8 or 12 GB) in batch B, so the guard could not anticipate a Slurm memory
+  kill such as task 161's. The tables are unchanged; the analyser reads the field correctly.
 - **Engine statuses:** every delivered fit has status `completed`, SMC branch, and a complete visit log. No rescoring
   disagreed with the job-script values. Batch A: 198 agree, and 2 empty-HPM fits had no stored values (rescore
   supplies them). Batch B: 197/197 agree, on 7/7 quantities each.
