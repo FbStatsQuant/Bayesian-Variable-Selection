@@ -60,6 +60,11 @@ def designEvent (tr : TruthSeq) (φ : ℝ) (s w : ℕ) (ε : ℝ) (n : ℕ) : Se
         lambdaMin ((ThmM.sampleCorrX D).submatrix
           (Subtype.val : (↥(tr.S0 n ∪ J)) → Fin (tr.p n)) Subtype.val)}
 
+/-- The event of items (i) and (ii) of `A7:design` (no window condition). -/
+def designEventMoments (tr : TruthSeq) (ε : ℝ) (n : ℕ) : Set (Data n (tr.p n)) :=
+  {D | (∀ j, |dcol D j ^ 2 / tr.var n j - 1| ≤ ε) ∧
+    (∀ j k, |ThmM.sampleCorrX D j k - tr.corr n j k| ≤ ε)}
+
 /-! Helpers live in `SmcBvs.T5.DesignAux` (names chosen freely; kept out of `SmcBvs.T5`). -/
 
 namespace DesignAux
@@ -671,6 +676,46 @@ lemma mem_designEvent_of_good (tr : TruthSeq) {n : ℕ} (hn : 2 ≤ n) (hv : ∀
     push_cast at this
     exact this
 
+/-- Step 4 on the good event: items (i) and (ii). -/
+lemma mem_designEventMoments_of_good (tr : TruthSeq) {n : ℕ} (hn : 2 ≤ n)
+    (hv : ∀ j, 0 < tr.var n j) (hρ1 : ∀ j k, |tr.corr n j k| ≤ 1) (hdiag : ∀ j, tr.corr n j j = 1)
+    {t x ε : ℝ} (ht : 0 ≤ t) (hε : 4 * (2 * (t + x ^ 2) + 2 / n) ≤ ε) (hε2 : ε ≤ 1 / 2)
+    (D : Data n (tr.p n))
+    (hm : ∀ j k, |mprod tr n (dsgn D) j k - tr.corr n j k| ≤ t)
+    (hz : ∀ j, |zbar tr n (dsgn D) j| ≤ x) :
+    D ∈ designEventMoments tr ε n := by
+  have hn0 : (0 : ℝ) < n := by
+    have : (2 : ℝ) ≤ n := by exact_mod_cast hn
+    linarith
+  have he0 : 0 ≤ 2 * (t + x ^ 2) + 2 / n := by
+    have : 0 ≤ (2 : ℝ) / n := by positivity
+    nlinarith [sq_nonneg x]
+  have he2 : 2 * (t + x ^ 2) + 2 / n ≤ 1 / 2 := by linarith
+  have hc : ∀ j k, |cstd tr n (dsgn D) j k - tr.corr n j k| ≤ 2 * (t + x ^ 2) + 2 / n :=
+    fun j k => cstd_near tr hn (dsgn D) (hρ1 j k) (hm j k) (hz j) (hz k)
+  have hcd : ∀ j, |cstd tr n (dsgn D) j j - 1| ≤ 2 * (t + x ^ 2) + 2 / n := fun j => by
+    have := hc j j
+    rwa [hdiag j] at this
+  refine ⟨fun j => ?_, fun j k => ?_⟩
+  · rw [ratio_eq_cstd tr hn D (hv j)]
+    exact (hcd j).trans (by linarith)
+  · rw [sampleCorrX_eq_cstd tr hn D (hv j) (hv k)]
+    exact (corr_near he2 (hρ1 j k) (hc j k) (hcd j) (hcd k)).trans hε
+
+/-- Step 5: on (i)–(ii), A2 and the floor give (iii). -/
+lemma designEventMoments_subset (tr : TruthSeq) {n s w : ℕ} {φ ε : ℝ} (hε : 0 ≤ ε)
+    (hS : (tr.S0 n).card ≤ s)
+    (hfloor : ∀ J : Finset (Fin (tr.p n)), Disjoint J (tr.S0 n) → J.card ≤ w →
+      φ ^ 2 ≤ lambdaMin (corrMat tr n (tr.S0 n ∪ J))) :
+    designEventMoments tr ε n ⊆ designEvent tr φ s w ε n := by
+  rintro D ⟨h1, h2⟩
+  refine ⟨h1, h2, fun J hJ hJw => ?_⟩
+  have hcard : (tr.S0 n ∪ J).card ≤ s + w :=
+    (Finset.card_union_le _ _).trans (add_le_add hS hJw)
+  have := window_floor tr D (tr.S0 n ∪ J) hε hcard (hfloor J hJ hJw) h2
+  push_cast at this
+  exact this
+
 /-- The design marginal: data events that depend on the design only. -/
 lemma iidLaw_preimage (tr : TruthSeq) (n : ℕ) {B : Set (Fin n → Fin (tr.p n) → ℝ)}
     (hB : MeasurableSet B) :
@@ -738,17 +783,14 @@ end DesignAux
 
 /-! ## 6. Lemma `A7:design` -/
 
-/-- **Lemma `A7:design`.** Under A1 (i.i.d. rows), A2, A3, A4 (single predictors) and the population floor `φ²`
-on the windows `S₀ ∪ J`, `|J| ≤ w`: there is `n_D` (depending on `A`, `L` and the onset `n₁` of A4 at `c = 1`)
-such that for `n ≥ n_D`, `ε_n ≤ 1/2` and `P(𝓔_nᶜ) ≤ 4/n` (outer measure), `𝓔_n = designEvent … (ε_n)`. -/
-theorem design_fixed_windows (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n)))
-    (hlaw : ∀ n, P n = tr.iidLaw n) {s w : ℕ} {A L φ : ℝ}
-    (hS : Sparsity tr s) (hA : Dimension tr A) (hL : SubGaussian tr L)
-    (hfloor : ∀ n (J : Finset (Fin (tr.p n))), Disjoint J (tr.S0 n) → J.card ≤ w →
-      φ ^ 2 ≤ lambdaMin (corrMat tr n (tr.S0 n ∪ J))) :
+/-- **`A7:design` (i)–(ii), probability.** Under A1 (i.i.d. rows), A3 and A4 (single predictors) only: there is
+`n_D` (depending on `A`, `L` and the onset `n₁` of A4 at `c = 1`) such that for `n ≥ n_D`, `ε_n ≤ 1/2` and
+`P((i) ∧ (ii) fails) ≤ 4/n` (outer measure). -/
+theorem designEventMoments_prob (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n)))
+    (hlaw : ∀ n, P n = tr.iidLaw n) {A L : ℝ} (hA : Dimension tr A) (hL : SubGaussian tr L) :
     ∃ nD : ℕ, 3 ≤ nD ∧ ∀ n : ℕ, nD ≤ n →
       epsD tr L n ≤ 1 / 2 ∧
-      P n (designEvent tr φ s w (epsD tr L n) n)ᶜ ≤ ENNReal.ofReal (4 / n) := by
+      P n (designEventMoments tr (epsD tr L n) n)ᶜ ≤ ENNReal.ofReal (4 / n) := by
   -- Step 1: A4 at `w = e_j`, onset `n₁` at `c = 1`
   obtain ⟨n1, hn1⟩ := hL.mgf_le 1 one_pos
   have hSG : ∀ n, n1 ≤ n → 3 ≤ n → ∀ j : Fin (tr.p n),
@@ -848,14 +890,14 @@ theorem design_fixed_windows (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n
       measurableSet_le measurable_const (measurable_const.mul (Finset.measurable_sum _
         fun i _ => hz j i)).abs
   -- off the bad sets, `D ∈ 𝓔_n` (Steps 4–5)
-  have hsub : (designEvent tr φ s w (epsD tr L n) n)ᶜ ⊆
+  have hsub : (designEventMoments tr (epsD tr L n) n)ᶜ ⊆
       (fun (D : Data n (tr.p n)) i => (D i).1) ⁻¹' (B1 ∪ B2) := by
     intro D hD
     by_contra hnot
     apply hD
-    refine mem_designEvent_of_good tr (by omega) (hL.var_pos n)
+    refine mem_designEventMoments_of_good tr (by omega) (hL.var_pos n)
       (abs_corr_le_one tr n (hL.var_pos n) (hL.memLp_two n))
-      (fun j => Gam_diag (Px := tr.Px n) j (hL.var_pos n j)) (hS.card_S0_le n) (hfloor n)
+      (fun j => Gam_diag (Px := tr.Px n) j (hL.var_pos n j))
       ht0.le hε4 hε2 D (fun j k => ?_) (fun j => ?_)
     · have hlt : ¬ (61 * |L| ^ 2 * rateD tr n ≤
           |(n : ℝ)⁻¹ * ∑ i : Fin n, (tr.zeta n j (D i).1 * tr.zeta n k (D i).1 - tr.corr n j k)|) :=
@@ -915,7 +957,7 @@ theorem design_fixed_windows (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n
     rw [e2]
     exact div_le_div_of_nonneg_left (by norm_num) hn0 hn2
   rw [hlaw n]
-  calc tr.iidLaw n (designEvent tr φ s w (epsD tr L n) n)ᶜ
+  calc tr.iidLaw n (designEventMoments tr (epsD tr L n) n)ᶜ
       ≤ tr.iidLaw n ((fun (D : Data n (tr.p n)) i => (D i).1) ⁻¹' (B1 ∪ B2)) := measure_mono hsub
     _ = (Measure.pi fun _ : Fin n => tr.Px n) (B1 ∪ B2) := iidLaw_preimage tr n (hB1m.union hB2m)
     _ ≤ (Measure.pi fun _ : Fin n => tr.Px n) B1 + (Measure.pi fun _ : Fin n => tr.Px n) B2 :=
@@ -926,6 +968,36 @@ theorem design_fixed_windows (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n
     _ = ENNReal.ofReal (4 / n) := by
         rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
         congr 1; ring
+
+/-- **Lemma `A7:design`.** Under A1 (i.i.d. rows), A2, A3, A4 (single predictors) and the population floor `φ²`
+on the windows `S₀ ∪ J`, `|J| ≤ w`: there is `n_D` (depending on `A`, `L` and the onset `n₁` of A4 at `c = 1`)
+such that for `n ≥ n_D`, `ε_n ≤ 1/2` and `P(𝓔_nᶜ) ≤ 4/n` (outer measure), `𝓔_n = designEvent … (ε_n)`. -/
+theorem design_fixed_windows (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n)))
+    (hlaw : ∀ n, P n = tr.iidLaw n) {s w : ℕ} {A L φ : ℝ}
+    (hS : Sparsity tr s) (hA : Dimension tr A) (hL : SubGaussian tr L)
+    (hfloor : ∀ n (J : Finset (Fin (tr.p n))), Disjoint J (tr.S0 n) → J.card ≤ w →
+      φ ^ 2 ≤ lambdaMin (corrMat tr n (tr.S0 n ∪ J))) :
+    ∃ nD : ℕ, 3 ≤ nD ∧ ∀ n : ℕ, nD ≤ n →
+      epsD tr L n ≤ 1 / 2 ∧
+      P n (designEvent tr φ s w (epsD tr L n) n)ᶜ ≤ ENNReal.ofReal (4 / n) := by
+  obtain ⟨nD, h3, h⟩ := designEventMoments_prob tr P hlaw hA hL
+  refine ⟨nD, h3, fun n hn => ⟨(h n hn).1, (measure_mono ?_).trans (h n hn).2⟩⟩
+  have hε : 0 ≤ epsD tr L n := by unfold epsD rateD CD; positivity
+  exact Set.compl_subset_compl.2 (designEventMoments_subset tr hε (hS.card_S0_le n) (hfloor n))
+
+/-- **`A7:design` (i), retention, without A2 or a floor** (D-T5-1): under A1, A3, A4 the probability that some
+column is constant in the sample is at most `4/n` for `n ≥ n_D`. -/
+theorem const_column_prob (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n))) (A L : ℝ)
+    (hA1 : GaussianLinearModel tr P) (hA3 : Dimension tr A) (hA4 : SubGaussian tr L) :
+    ∃ nD : ℕ, ∀ n : ℕ, nD ≤ n →
+      P n {D | ∃ j : Fin (tr.p n), IsConstVec (xcol D j)} ≤ ENNReal.ofReal (4 / (n : ℝ)) := by
+  obtain ⟨nD, -, h⟩ := designEventMoments_prob tr P hA1.law hA3 hA4
+  refine ⟨nD, fun n hn => (measure_mono ?_).trans (h n hn).2⟩
+  rintro D ⟨j, hj⟩ hD
+  have h0 : dcol D j = 0 := ssd_const _ hj
+  have h1 := hD.1 j
+  rw [h0, sq, zero_mul, zero_div, zero_sub, abs_neg, abs_one] at h1
+  linarith [(h n hn).1]
 
 /-! ## 7. Consequences on `𝓔_n` -/
 
