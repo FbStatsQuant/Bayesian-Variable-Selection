@@ -1,10 +1,11 @@
 % A0r_frame.tex -- fixed designs with unit Gaussian noise: the frame shared by the fixed-design cores
 % (Phase 1B, commit 2a, R0): setting and contrasts, joint posterior, comparisons, noise event, evidence lower
-% bound and testing inequality. Labels A0r:*. Used by Part C of the proof of Theorem 2 (A2_thm2.tex).
+% bound and testing inequality. Labels A0r:*. Used by the fixed-design lemma of Theorem 1 (A1_thm1.tex) and by Part C of the proof of Theorem 2 (A2_thm2.tex).
 \subsubsection{Fixed designs with unit Gaussian noise}\label{A0r:sec}
 Fix $n\ge3$, $A\ge1$, $2\le p\le n^A$ and $(X,\theta^*)$ with $CX=X$, $\norm{X_j}^2=N=n-1$.
 Write $\Sz=\supp\theta^*$, $\sz=|\Sz|\le K$, $\mu=X\theta^*$ and $\yr=\alpha^*\one+\mu+e$, with
-$e\sim\P_e=\Normal_n(0,I_n)$. In orthonormal contrasts (subscript $c$), $e_c\sim\Normal_N(0,I_N)$,
+$e\sim\P_e=\Normal_n(0,I_n)$. Fix $U\in\R^{n\times N}$ with $U^\top U=I_N$ and $UU^\top=C$, and write $a_c:=U^\top a$
+for a vector or matrix $a$ with $n$ rows (\emph{contrast coordinates}; $X_{c,S}:=U^\top X_S$). Then $e_c\sim\Normal_N(0,I_N)$,
 $y_c=\mu_c+e_c$ has density $\mathsf f$, and $X_{c,S}$ has Gram matrix $G_S$ and column projection
 $P_S$ ($P_\emptyset=0$). Use Section~\ref{sec:B-posttools} with all $p$ columns retained.
 Write $\mathsf M_S=nX_{c,S}H_S^{-1}X_{c,S}^\top$ and $Q^c_S=y_c^\top(I_N-\mathsf M_S)y_c$.
@@ -14,8 +15,8 @@ The energy condition (E; $\mathsf B$) is $\norm\mu^2\le n\mathsf B$ for $\mathsf
 $\sz\le\min(q,K)$ and $\lmin(G_T)\ge g_0>0$ for $1\le |T|\le\min(q,p)$, with integer $q\ge1$. Put $c_D=g_0/(1+g_0)$.
 
 \begin{lemma}[Joint posterior]\label{A0r:joint}
-Under $K_{c,S}$, $v\sim\IG(h_0,c)$ with $h_0=a_0+\tfrac12$, and $\theta\mid v\sim\Normal(0,nv(G_S+I)^{-1})$.
-For $c>0$, $S\subseteq\set p$, mixing $Q_{S,\theta,v}=\Normal_N(X_{c,S}\theta,vI_N)$ over $K_{c,S}$ gives the density
+For a number $c>0$ (not the contrast subscript), under $K_{c,S}$, $v\sim\IG(h_0,c)$ with $h_0=a_0+\tfrac12$, and $\theta\mid v\sim\Normal(0,nv(G_S+I)^{-1})$.
+For $S\subseteq\set p$, mixing $Q_{S,\theta,v}=\Normal_N(X_{c,S}\theta,vI_N)$ over $K_{c,S}$ gives the density
 $\mathsf m_c(S;x)$ of Lemma~\ref{A0t:mix} at every $x$. Writing $\mathsf q=\mathsf q_{S,\theta,v}$ for the density of $Q_{S,\theta,v}$,
 the response-scale posterior at $y_c\ne0$ is $w(|S|)\mathsf q(y_c)K_{b,S}(d\theta,dv)$ on $S\in\Om$, divided by
 $\sum_{T\in\Om}w(|T|)\mathsf m_b(T;y_c)$. Thus $\Pi(S)=\ell(S)/\sum_{\Om}\ell\le\ell(S)/\ell(\Sz)$ on $\Om$.
@@ -49,7 +50,7 @@ For $x>0$ and integer $\bar d\ge0$, let $\mathcal H_x(\bar d)$ require (N1) $|\n
 and (N2) $\norm{P_Te_c}^2\le(3A+5)|T|\log n+3x$ for $1\le|T|\le\min(\bar d,p)$. Then $\P_e(\mathcal H_x(\bar d)^c)\le3e^{-x}$.
 Under (E), if $\sz\le\bar d$ and $2\sqrt{x/N}+[(3A+5)\sz\log n+5x]/N\le\tfrac12$, this event gives
 $N/2\le\norm{y_c}^2\le3(\mathsf B+1)N$, hence $b_-=b_0/2\le b\le b_+=3b_0(\mathsf B+1)$
-and $\mathsf h\le\bar{\mathsf h}=3(\mathsf B+1)(1+1/g_0)$.
+and, with the $g_0$ of (F), $\mathsf h\le\bar{\mathsf h}=3(\mathsf B+1)(1+1/g_0)$.
 \end{lemma}
 \begin{proof}
 Lemma~\ref{A2:chisq}(a) bounds the failure probability of (N1) by $2e^{-x}$. At size $k$, use rank $\le k$ and level

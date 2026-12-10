@@ -104,7 +104,8 @@ and (N2) of Lemma~\ref{A0r:noise} at the level $2t$ and with this $\bar d$:
   \norm{P_T\mathsf e}^2\le(3A+5)\abs T\log n+6t\quad(T\subseteq\set p,\ 1\le\abs T\le\bar d).
 \]
 It is closed, and $\{y_c\in\mathcal G\}=\mathcal H_{2t}(\bar d)$. By Lemma~\ref{A0r:noise}, $\P_e(y_c\notin\mathcal G)\le3e^{-2t}$, and
-$b_-\le b_0\norm x^2/N\le b_+$ for $x\in\mathcal G$: its condition holds at $x=2t\le2\sqrt n$ by the last inequality
+$b_-\le b_0\norm x^2/N\le b_+$ for $x\in\mathcal G$: this is the scale part of that lemma, read with $(x,\mathsf e)$
+in place of $(y_c,e_c)$; its condition holds at the level $2t\le2\sqrt n$ by the last inequality
 of~\eqref{eq:B-aux-nX}, and $\sz\le\bar d$. For $x\in\mathcal G$ and $T\subseteq\set p$ with $\abs T\le\bar d$ put
 $d_T:=N-\operatorname{rank}P_T$ and $W_T:=\norm{(I-P_T)\mathsf e}^2=\norm{\mathsf e}^2-\norm{P_T\mathsf e}^2$. Then
 \begin{equation}\label{A1:eq:WT}
@@ -138,7 +139,7 @@ $\{x\in\mathcal G\}$ it equals $W_T\in d_T[1-10u,1+10u]$ by~\eqref{A1:eq:WT}. If
 $\chi\le d_T(1+10u)/(1+50u)\le d_T(1-20u)$, as $50u\le1$; and $d_T-2\sqrt{8t\,d_T}\ge d_T(1-20u)$, because
 $8t\le100u^2d_T$. If $v<1-50u$, it forces $\chi\ge d_T(1-10u)/(1-50u)\ge d_T(1+40u)$; and
 $d_T+2\sqrt{8t\,d_T}+16t\le d_T(1+40u)$, because $t=u^2n\le2u^2d_T$ gives $2\sqrt{8t\,d_T}+16t\le8ud_T+32u^2d_T$. In both
-cases $Q_{S,\theta,v}(\mathcal G)\le e^{-8t}$ by Lemma~\ref{A2:chisq}(a) with $x=8t$ (if $d_T=N$ and $T=\emptyset$ the argument
+cases $Q_{S,\theta,v}(\mathcal G)\le e^{-8t}$ by Lemma~\ref{A2:chisq}(a) at the level $8t$ (if $d_T=N$ and $T=\emptyset$ the argument
 is the same with $P_T=0$).
 
 For the other draws $\abs{v-1}\le50u\le\frac12$, so $\frac12\le v\le\frac32$; and, as $C_X\ge50$, such a draw of $\mathcal U_t$
