@@ -1669,3 +1669,16 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - Why it is needed: the deterministic sentence "on the event that S₀ lies inside one block, S₀ ∈ Sc" can fail when ⌊n/2⌋ < s₀, because K = min(p_ret, ⌊n/2⌋). n ≥ 2s is not a standing assumption at that point. The limit claim (SP) and every theorem statement are unaffected.
   - The edit is a correctness repair of one remark sentence, adding 7 characters. It is done as a separate Pod 6 hunk, with a one-time sections/ exception for that line only.
 - **Lean-correspondence note:** Pod 6 adds one sentence to A7 after the rem:search proof, as a separate zero-Lean hunk: "the formal claim covers data with no constant raw column; the excluded mass is ≤ 4/n = o(r_n)". A general "Formal verification" paragraph is left to Writing at the end of the campaign.
+
+## 2026-12-09 evening — Pod 5 (Cor 3) commit A MERGED (zero-Lean; 178 → 176 pp)
+- **Merged 7a667e7e:** A5 goes 884 → 784 lines, §A.5 about 14 → 12 pp.
+  - Gates: lockcheck PASS against the COR3 THEORY_LOCKS list; non-author Fable CT gate PASS with no required fixes.
+  - HQ verified: the only Manuscript file touched is A5_cor3.tex, with 0 Lean lines and 0 lines in sections/, B or B2.
+  - **HQ's clean build of main: 176 pp, 0/0/0.**
+- **Content:**
+  - Cuts: Z1–Z15 and X1–X3 (unsigned and uncited).
+  - Added: O5, the proof of B2 remark 5's "empty target" sentence (signed ruling F-1), and the SH A7′(a) check, which closes a pre-existing gap.
+  - F1: the K14 pointer, cleared by the Cor 3 Lean lead.
+  - Removed: the printing \todo, and a false sentence in (II-b) Step 3.
+- **Remark 1, internal route: ACCEPTED.** The internal Claim changes from "Π{‖β−β^C‖₂>¼ | D_n} ≥ ½ with probability → 1" to "Var(β₁ | T, D_n) → 1 in probability, with Π{·} ≥ 2Φ̄(√2/2) − o_P(1) > 0.47". The signed B2 remark 1 claims only that the variance tends to 1 and that there is no contraction. Both still follow, and B2 is byte-identical. The ½ appears only in the working proof COR3.md l.756, not in signed paper text.
+- **Commit B** ((II-b) Step 2 via the Lean route, and the I-b Step 3, A5:C(ii) and fold items) is held for the lean-cor3-original tag.
