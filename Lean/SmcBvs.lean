@@ -69,3 +69,4 @@ import SmcBvs.Thm5.SelectionInput
 import SmcBvs.Thm5.ScoreInsert
 import SmcBvs.Thm5.AbstractTransfer
 import SmcBvs.Thm5.Design
+import SmcBvs.Thm5.Noise
