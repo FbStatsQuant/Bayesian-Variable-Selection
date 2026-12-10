@@ -90,7 +90,9 @@ Branch `theory/p1b-cor3` from main 8701b940. Charter: `Theory_work/Dept/p1b/BRIE
 | Scout (relaunch; DONE) | claudeAgent_claude_third claude-opus-5-5 high | node:delegated-task:command%3Amcp%3Adc1d2547-e3db-4e71-bed3-b6951fba36c8%3Adelegate-task%3A5632147a-8713-476f-9df2-ea3e66362747 |
 | Card A4 (DONE, e1999229) | claude-personal claude-sonnet-5-5 high | node:delegated-task:command%3Amcp%3A278e2e75-c8ef-4cb6-8001-0bf2d15f3443%3Adelegate-task%3A9cf7d039-5f33-4eaf-b4f8-d47499477a92 |
 | Card A3 (DONE, f856d59f) | claude-personal claude-opus-5-5 high | node:delegated-task:command%3Amcp%3Afa21dcdf-ae58-41d2-8222-d721f9848f20%3Adelegate-task%3Abfab1ad0-da34-4194-b93f-505a742d6e34 |
-| Card A2 | claude-personal claude-opus-5-5 high | node:delegated-task:command%3Amcp%3A26b59a51-a23d-452c-be91-c6c0da0d2d11%3Adelegate-task%3A843b31f4-a2f9-425e-a2a1-a7dd85f17e0e |
+| Card A2 (DONE, 4f1d829e) | claude-personal claude-opus-5-5 high | node:delegated-task:command%3Amcp%3A26b59a51-a23d-452c-be91-c6c0da0d2d11%3Adelegate-task%3A843b31f4-a2f9-425e-a2a1-a7dd85f17e0e |
+| SH A7'(a) verifier (DONE: HOLDS) | claude-personal claude-opus-5-5 high | node:delegated-task:command%3Amcp%3A26b59a51-a23d-452c-be91-c6c0da0d2d11%3Adelegate-task%3A98d3d683-4ec9-4c2b-a6b1-2dec523480eb |
+| Card A1 (with F1, X1, X2) | claude-personal claude-sonnet-5-5 high | node:delegated-task:command%3Amcp%3A26b59a51-a23d-452c-be91-c6c0da0d2d11%3Adelegate-task%3A4dd33d5b-89c2-4099-95b7-1b22da34895d |
 | Card B-IIb Step 2 (staging) | claude-personal claude-opus-5-5 high | node:delegated-task:command%3Amcp%3A26b59a51-a23d-452c-be91-c6c0da0d2d11%3Adelegate-task%3A7a6137e3-decc-4bf8-a5b8-24b1302ecb20 |
 
 ## Log
@@ -105,7 +107,7 @@ Branch `theory/p1b-cor3` from main 8701b940. Charter: `Theory_work/Dept/p1b/BRIE
 ## Step status
 1. PLAN: sent to the Theory manager @ b3c3ea224 (`PLAN.md`); APPROVED (see rulings). F1 (K14) asked of the Cor 3 Lean lead, cc the manager.
    Headline: 14.0 → ≈12.2 pp; A −1.3 to −1.6 pp (−1.7 to −2.0 with X1–X3); B −0.25 pp held.
-2. Commit A: drafting under the current checker (not committed): A4 done (884 → 872; −14 cuts, +2 O5; lockcheck PASS) @ e1999229; A3 done (872 → 862, −10) @ f856d59f; A2 Opus CP running (X3 granted); then, A2 Opus, A1 Sonnet, A5 Haiku.
+2. Commit A: drafting under the current checker (not committed): A4 done (884 → 872; −14 cuts, +2 O5; lockcheck PASS) @ e1999229; A3 done (872 → 862, −10) @ f856d59f; A2 done (121 → 80 in range, −41; X3) and the SH A7′(a) sentence inserted verbatim (+2) @ 4f1d829e; file 823 lines; A1 Sonnet CP running (F1, X1, X2); then, A2 Opus, A1 Sonnet, A5 Haiku.
 3. Non-author review: —
 4. Commit B hand-off memo (after Lean freeze): —
 5. Delivery: —
