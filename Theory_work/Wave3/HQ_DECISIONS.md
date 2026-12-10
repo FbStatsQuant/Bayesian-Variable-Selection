@@ -1708,3 +1708,14 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - **HQ's clean 3-pass build: 175 pp, 0/0/0.**
 - **Correspondence caveat: ACCEPTED and recorded.** The paper's sharper intermediate determinant constants in A3:ex/A3:odds are not themselves formalised, because Lean still bounds one model at a time via `lemma_F1_ii`. No signed statement, constant or rate depends on them; the Lean proves the same theorem by the same route with weaker internal constants.
   - Queued as optional (not blocking): the cancelled Lean B2 simplification, which switches to the Dfac_ratio lemmas and drops lemma_F1_ii (est. −60 to −140 lines). It would align the Lean with the paper's constants; to be run in Lean Phase 2 if capacity allows.
+
+## 2026-12-09 evening — Thm 4 Lean FINAL PASS; Cor 3 combined check PASS; Pod 6 B2 ruling
+- **Thm 4 Lean cold FINAL PASS:** job 3169017 at lean/thm4 d4274727. 9091 jobs; 0 sorry, admit, native_decide or axiom; 27 mains on the 3 axioms. Proof.lean differs from CP1 only by 3 imports and 9 one-line bodies; no statement changed. The fresh Fable CT verifier is running.
+- **Combined main + Cor 3 (lean/cand-cor3 37d1518b), job 3169200:** check and extra PASS.
+  - Its base flag was a FALSE ALARM: the NOTS origin/main ref was stale at 8701b940. HQ verified that main..cand is 20 added files plus import and MAINS additions only.
+  - Both stage scripts now fetch origin and print the base SHA.
+  - Merge order approved: Cor 3, then Thm 4 (cand-cor3-thm4 0181c42e is pre-checking).
+- **Pod 6 commit B, B2 (A7:design Steps 1–3 by polarisation + A4:lemB): DROPPED from commit B, ruling (c).**
+  - Design.lean (0 sorry) follows the pre-B route. A3's caveat was the same route with sharper constants; B2 is a route split at a lemma step, and the saving is only 2 paper lines.
+  - B2 is re-queued as a joint paper + Lean item, to be done only if the Lean trim stage re-proves Design by polarisation.
+  - B1, B3, B5 and (C.4)(g) proceed: the Lean lead confirmed they match, with no Lean statement touched.
