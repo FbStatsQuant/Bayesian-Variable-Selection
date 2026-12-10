@@ -107,3 +107,6 @@ This is the H/B case blocks plus `measureReal_iUnion_fintype_le`, about +25..+35
 - **Readability.** The case test (PD-T4-1) and "Which case holds … not by the run" are verbatim. The two old sentences "apply Lemma 10 (B)/(H) with $s=\dots$" are now one reference to \eqref{A6:e-tail} at $s=\varepsilon_\ast$.
 - **Small saving.** −3 lines, not −6..−8. If the manager wants more, the only further cut in range is to drop "which needs no independence" (Z2-type), which gives about −0.5 line. I did not do it.
 - **Consumers.** A7 cites neither `A6:e-tail` nor `A6:part3`/`A6:part5` (grep); the A7-locked items are untouched. Lean: only the comment line numbers and the handoff/LEAN_MAP rows above.
+
+
+**Update (B gate, R_B_FABLE.md):** `part5a_rates_of_fk_run` now has consumers outside its file (`MainFixed.lean` l.145, `MainRandom.lean` l.46, at lean/thm4 d42747274). Neither Lean option above is affected: keep it as the witness, or have it call the merged tail lemma.

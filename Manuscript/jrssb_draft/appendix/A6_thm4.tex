@@ -757,7 +757,7 @@ almost surely with conditional expectations, probabilities and variances given $
 
 \emph{The event of Part 4.} The scored set can contain models inherited from the calibration (S5), so $\{S\notin\Sc\}$ need not be a function of $(\mathcal C,U)$. Let $B_S^r$ be the
 event that no draw from $\pi_0$ of island $r$ equals $S$, a measurable function of $(\mathcal C,U)$ by Lemma~\ref{A6:lem12}. By (S5), $\{S\notin\Sc\}\subseteq B_S^r$ for every $r$.
-With $\Psi=\mathbf 1_{B_S^1}$, Section~\ref{A6:part4} gives $\mathcal K(\mathfrak c,\{1\})=\{1-\pi_0(S)\}^{D}$, so $\P(S\notin\Sc\mid\mathcal C)\le\{1-\pi_0(S)\}^{D}$ almost surely; with
+With $\Psi=\mathbf 1_{B_S^1}$, Section~\ref{A6:part4} gives $\mathcal K(\mathfrak c,\{1\})=\{1-\pi_0(S)\}^{D}$, so $\P(S\notin\Sc\mid\mathcal C)\le\P(B_S^1\mid\mathcal C)=\mathcal K(\mathcal C,\{1\})=\{1-\pi_0(S)\}^{D}$ almost surely; with
 $\Psi=\mathbf 1_{\bigcap_rB_S^r}$ and independent islands, $\{1-\pi_0(S)\}^{RD}$.
 The implication ``if the $\mathrm{HPM}$ is scored then $\widehat{\mathrm{HPM}}=\mathrm{HPM}$'' holds on every outcome (Section~\ref{A6:part4}). \qed
 
@@ -765,7 +765,7 @@ The implication ``if the $\mathrm{HPM}$ is scored then $\widehat{\mathrm{HPM}}=\
 Let $N=1,2,\dots$ be a deterministic index. Let $\mathcal G=(\xi,L)$, the grid and the number of burn-in rounds, be a random element of $\bigcup_{T,L}\mathsf G_T\times\{L\}$, the
 same for every $N$, and for each $N$ let the final streams $U^{(N)}$ of the run with $N$ particles be independent of $\mathcal G$; the joint law of the $U^{(N)}$ for different $N$ is
 arbitrary. Write $T(\mathcal G)$, $L(\mathcal G)$ for the numbers of stages and burn-in rounds, and $\Sigma(\mathcal G)$ for the matrix \eqref{A6:e-Sigma} at the grid and $L$ of
-$\mathcal G$. The calibration $(\mathcal G,N)$ of the run with $N$ particles is independent of $U^{(N)}$, so the paragraph ``Parts 1--4'' applies to that run, with kernel $\mathcal K_N$.
+$\mathcal G$. The calibration $(\mathcal G,N)$ of the run with $N$ particles is independent of $U^{(N)}$, so the paragraph ``Parts 1--4'' applies to that run; $\mathcal K_N$ denotes its kernel $\mathcal K$, with $U^{(N)}$ in place of $U$.
 
 \emph{(a)--(c).} Fix $s>0$ and let $F_N:=\{\mathcal A_N>s\}$ for the run with $N$ particles. With $\Psi=\mathcal A_N$, \eqref{A6:e-tail} at each fixed calibration gives
 $\P(F_N\mid\mathcal G)=\mathcal K_N((\mathcal G,N),(s,\infty))\le2R(p+1)e^{-2Ns^2/(M^2(T(\mathcal G)+1))}$ almost surely; the two rate bounds of (a) hold conditionally on $\mathcal G$ in the
