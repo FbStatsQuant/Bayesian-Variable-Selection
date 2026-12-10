@@ -65,8 +65,20 @@ theorem measurableSet_noiseEvent (A : ℝ) (n : ℕ) (X : Fin n → Fin p → �
           measurable_pi_iff.2 fun i => (D1.meas_dot (P i)).comp he
         simp only [E, h₁, h₂, true_implies]
         exact measurableSet_le (hsq _ hP) measurable_const
-      · simp [E, h₂]
-    · simp [E, h₁]
+      · have hU : E T = Set.univ := by
+          ext ε
+          simp only [E, Set.mem_setOf_eq, Set.mem_univ, iff_true]
+          intro _ h
+          exact absurd h h₂
+        rw [hU]
+        exact MeasurableSet.univ
+    · have hU : E T = Set.univ := by
+        ext ε
+        simp only [E, Set.mem_setOf_eq, Set.mem_univ, iff_true]
+        intro h
+        exact absurd h h₁
+      rw [hU]
+      exact MeasurableSet.univ
 
 /-- `log 3 ≤ 4/3`. -/
 private theorem log_three_le : Real.log 3 ≤ 4 / 3 := by
