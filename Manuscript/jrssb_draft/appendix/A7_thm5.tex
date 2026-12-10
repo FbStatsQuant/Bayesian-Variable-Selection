@@ -14,9 +14,7 @@ The proof has six parts. Section~\ref{A7:s-conv} fixes conventions and proves a 
 and calibration into a bound under $\Ps$. Section~\ref{A7:s-T} proves part~T, Section~\ref{A7:s-C1} proves C1 and
 the paragraph on guarded delivery. Section~\ref{A7:s-C2} proves two lemmas on the design and on the improving
 addition, and with them C2. Sections~\ref{A7:s-search} and~\ref{A7:s-visit} prove Remark~\ref{rem:search} and
-Corollary~\ref{cor:visit}. Section~\ref{A7:s-const} compares the constants of Theorems~\ref{thm:select}
-and~\ref{thm:bridge} and gives the design that shows why the beta-min condition of C2(ii) cannot be dropped
-altogether. Rows of the conditions of Section~\ref{sec:asm-smc} and~\ref{sec:asm-bridge} are quoted by their names
+Corollary~\ref{cor:visit}. Rows of the conditions of Section~\ref{sec:asm-smc} and~\ref{sec:asm-bridge} are quoted by their names
 (D, I1--I5, S1--S6, P1--P5, AM, A7$'^{\,u}$(a)).
 
 \subsubsection{Conventions and the transfer from fixed data to the joint law}\label{A7:s-conv}
@@ -34,10 +32,9 @@ $S^i_{k,j}$ of Section~\ref{sec:res-t5}).
 \paragraph{Fixed data and calibration.} Sections~\ref{A7:s-conv}--\ref{A7:s-C1} work at fixed valid data (condition D) and a fixed
 frozen calibration (I4), in the uninterrupted run (I5), under exact arithmetic (I1) and ideal streams (I2). There
 $\Ez$ and $\Pz$ are over the final streams, and one island $r$ is fixed unless stated. The objects are those of the
-sampler of Theorem~\ref{thm:smc} and its proof (Appendix~\ref{app:thm4}): the records $\rho_t^i$, the terminal record
+sampler of Theorem~\ref{thm:smc} and its proof (Appendix~\ref{app:thm4}, Definition~\ref{A6:def-island}): the records $\rho_t^i$, the terminal record
 $X_T^i=(\rho_T^i,\dots,\rho_{T+\Lbi+4}^i)\in\mathfrak P$, the kernels $\mathbf R_\varphi$, $K_\varphi$, $\mathbf K_T$, and
 $\eta_t=N^{-1}\sum_i\delta_{X_t^i}$.
-\todo{align this notation with the first subsection of Appendix~\ref{app:thm4} (records $\rho_t^i$, $X_T^i$, kernels $\mathbf R_\varphi,K_\varphi,\mathbf K_T$, $\eta_t$, $z_t,\zeta_t$, $\mu_t$, $\bar\pi$; Definition~\ref{A6:def-island})}
 For a terminal record, \emph{round~$0$} is $\rho_T$ (the last bridge round, at temperature one), rounds
 $1,\dots,\Lbi$ are burn-in, and rounds $\Lbi+1,\dots,\Lbi+4$ are measured. Its \emph{entry state} is the end state of
 round~$0$.
@@ -138,8 +135,7 @@ one on data sets without a defined posterior, Theorem~\ref{thm:select}(b) gives
 \begin{equation}\tag{IN}\label{A7:IN}
   \delta_{\Sz}=1-\Pin{\Sz}=\OP(r_n),\qquad \Ps\big(\Pin{\Sz}\le\tfrac12\big)\le2C_Er_n,
 \end{equation}
-the second by Markov's inequality from $\Es\{1-\Pin{\Sz}\}\le C_Er_n$, for $n\ge\max\{n_{C_q+1},n_\beta,n_E\}$. Nothing
-else of Theorem~\ref{thm:select} enters the proof of part~T, C1, Corollary~\ref{cor:visit} and Remark~\ref{rem:search}.
+the second by Markov's inequality from $\Es\{1-\Pin{\Sz}\}\le C_Er_n$, for $n\ge\max\{n_{C_q+1},n_\beta,n_E\}$.
 
 \paragraph{Inputs from the proof of Theorem~\ref{thm:smc}.} Four facts are taken from Appendix~\ref{app:thm4}.
 \begin{itemize}
@@ -164,7 +160,7 @@ else of Theorem~\ref{thm:select} enters the proof of part~T, C1, Corollary~\ref{
       \Ez\big[W_{(t)}\,\eta_t(g)\big]=\mu_t(g)\qquad(0\le t\le T),
     \end{equation}
     with $\mu_t=q_{\xi_t}$ on $\Om$ for $t<T$ and $\mu_T=\bar\pi$ on $\mathfrak P$. Moreover $W_{(T)}=W_r$,
-    $W_{(0)}=1$, $\Ez W_r=1$ and $W_r>0$. Equation~\eqref{A7:FK} needs no mixing and no bound on $M_n$.
+    $W_{(0)}=1$, $\Ez W_r=1$ and $W_r>0$.
 \end{itemize}
 
 \subsubsection{Proof of part T}\label{A7:s-T}
@@ -575,7 +571,7 @@ $r(S)\ge(n-1)\lambda_n\norm{t_M}_2^2$, so
 \begin{equation}\label{A7:amp2}
   \abs{\alpha_{j^*}}\ \ge\ \frac{r(S)}{\sqrt s\,\norm{t_M}_2\sqrt{n-1}}\ \ge\ \sqrt{\frac{\lambda_n\,r(S)}{s}} .\tag{C.7b}
 \end{equation}
-No bound on $b_{\max}/\bbmin$ is used. Put $\eta_0:=\varphi\,C_\beta-\sqrt{2u}-\sqrt2>0$, a fixed number.
+Put $\eta_0:=\varphi\,C_\beta-\sqrt{2u}-\sqrt2>0$, a fixed number.
 
 \medskip\noindent\textbf{(C.8) Case $r(S)\le(\log n)^2$.} By~\eqref{A7:C5} and $\tau_n\le\sqrt{2u\ell_n}$:
 $\beta_0+\tilde Q_S\le n(1+\epsilon_2)$ with
@@ -601,11 +597,6 @@ $\beta_0+\tilde Q_S\le2\{n+r(S)\}$. Hence
 \]
 using $nr/(n+r)\ge\tfrac12\min\{n,r\}$ and $(\log n)^2\le n$. The price is at most $\ell_n+1\le(A+\tfrac12)\log n+1$. So
 $\log\{\gamma(S^+)/\gamma(S)\}>0$ for $n\ge n_C$.
-
-\emph{Remark (the two constants).} The constant $1/128$ is crude: it comes from $\tau_n+\varrho_n\le\tfrac12\abs{\alpha_{j^*}}$,
-$1+\epsilon_d\le2$, $\lambda_n\ge\varphi^2/2$ and the factor $2$ in the denominator. Keeping the remainders instead gives
-fit gain $\ge(1-o(1))\varphi^2(\log n)^2/(4s)$, uniformly on $\mathcal G_n$; it is correct and asymptotically sharper. The
-proof needs only a gain of larger order than $\log n$, so either form closes the case.
 
 \medskip\noindent\textbf{(C.10) Conclusion and deterministic index.} $n_C$ is the least index with
 $n_C\ge\max\{n_D,n_\beta,2(s+u)\}$ from which the finitely many numerical inequalities marked ``for $n\ge n_C$'' hold,
@@ -640,9 +631,7 @@ $S$ on $\mathcal G_n$ admits the feasible, strictly improving $j^*$. Lemma~\ref{
 bounds of (C.4) give $\Ps(\mathcal G_n^c)\le4/n+2/\log^2n+2/\log n$.
 
 \medskip
-\emph{Assumptions used.} A1, A2, A3, A4, A6, A7$'$(a) on the window $u$ and A7$'$(b); A5 is not used. (C.1) and (C.2) are
-identities and bounds of the score formula and use no assumption. The proof uses neither Theorem~\ref{thm:select}, nor $\Csel$,
-nor any condition of the sampler (I1--I5, S1--S6), nor any property of the sampler.
+\emph{Assumptions used.} A1--A4, A6, A7$'$(a) on the window $u$ and A7$'$(b); the proof uses neither A5, nor Theorem~\ref{thm:select}, nor any condition of the sampler.
 \end{proof}
 
 \paragraph{C2(i).} Under the assumptions of (i), Lemma~\ref{A7:improve} applies (the floor on the window $u$ is part of
@@ -651,8 +640,7 @@ $\abs{S\setminus\Sz}\le u$, so for $n\ge n_C$ on $\mathcal G_n$ there is a feasi
 not add-stationary. Hence the event of (i) is contained in $\mathcal G_n^c$ for $n\ge n_C$, and its probability is at most
 $4/n+2/\log^2n+2/\log n\to0$. The event is simultaneous over all such $S$; so, for every list $\CH$ chosen in any way from
 the data and the run, ``(H) passes at some $\hat S\in\CH$ with $\hat S\not\supseteq\Sz$'' is contained in it. For $u<\sz$ no model
-of size at most $u$ contains $\Sz$, so ``(H) passes at some $\hat S$'' is itself contained in it. No A5, no~\eqref{A7:IN}, no
-condition of the sampler is used.
+of size at most $u$ contains $\Sz$, so ``(H) passes at some $\hat S$'' is itself contained in it.
 
 \paragraph{C2(i$'$).} By condition P5, a local search of the final run that terminates with \code{no\_improvement} at
 $\tilde S$ has $\gamma(\tilde S\cup\{j\})\le\gamma(\tilde S)$ for every $j\notin\tilde S$ when $\abs{\tilde S}<K$; when
@@ -675,11 +663,10 @@ contained in $\{\Hhat\ne\Sz\}$, hence in $F_n$.
 $\Sz\cup\{j\}\in\Om$: $\gamma(\Sz\cup\{j\})\le Z\delta_{\Sz}<Z\pi(\Sz)=\gamma(\Sz)$, so (H2) holds. The event of the converse is
 contained in $\{\Pin{\Sz}\le\tfrac12\}$, of probability at most $2C_Er_n$.
 
-\paragraph{Three consequences for the reading of C2(ii).} (a) A trapped model $\Sz\cup\{j,k\}$ of size at most $u$ contains
-$\Sz$; if (H) passes at it the closure scores $\Sz$. (b) The closure is applied to every passing candidate by condition AM, and
-the event of (i) covers all candidates at once. (c) On $\{\Hhat=\Sz\}$, (AG-M) asserts only $\MPMhat=\Sz$, which holds as soon
-as every estimate is on the right side of one half.
-\todo{decide whether Section~\ref{sec:res-t5} should state these three remarks; they are used nowhere else.}
+\paragraph{The class $\sz=1$.} In the class $\sz=1$ the design of Proposition~\ref{prop:B-cert} has no analogue:
+with one true predictor, \eqref{A7:amp1} holds with $\varphi\,b_{\min}$ in place of $\varphi^2b_{\min}$ (then $M=\{j\}$,
+$\alpha_j=d_jt_j$ and $\abs{\alpha_j}\ge\sqrt{(n-1)\lambda_n}\,\abs{t_j}$), so Lemma~\ref{A7:improve} holds as soon as
+$C_\beta>\sqrt{2u}+\sqrt2$.
 
 \subsubsection{Proof of Remark~\ref{rem:search}}\label{A7:s-search}
 
@@ -720,74 +707,12 @@ both have vanishing probability (on $C_n$ the delivered quantities are those of 
 \emph{Under (V0).} $\{C_n,\ D>\varepsilon\}\subseteq\{C_n,\ \nu>\varepsilon/2\}\cup\{U>\varepsilon/2\}$. The same proofs work with the
 whole experiment in place of $C_n$.
 
-\paragraph{Sufficient conditions for (V0).} Corollary~\ref{cor:visit} does not assume (V$\tfrac12$) or (V0). Three sufficient conditions for them are: (a) $o_0(z_n)\to0$ in probability; (b) a tight lower tail $\lim_{a\downarrow0}\limsup_n\Ps(W_r<a)=0$; (c) $T_n(M_n-1)=\oP(N_n)$. Their proof follows; it is not used elsewhere.
-\todo{decide whether to state these three conditions in Corollary~\ref{cor:visit}.}
-(a) If $o_0(z_n)\to0$: by T(3) and T(2),
-$\Ez\nu_r\le\Ez[W_r\nu_r]+\Ez(1-W_r)^+\le\delta_z+\pi(z)\max\{o_0,\rho_z\}\to0$ in probability. (b) A tight lower tail:
-$\nu_r\le\ind{W_r<a}+W_r\nu_r/a$, so $\Ez\nu_r\le\Pz(W_r<a)+\delta_z/a$. Every island has the same conditional marginal law
+\paragraph{Sufficient conditions for (V0).} Appendix~\ref{app:rem-cor4} names three: (a) $o_0(z_n)\to0$ in probability; (b) a tight lower tail $\lim_{a\downarrow0}\limsup_n\Ps(W_r<a)=0$; (c) $T_n(M_n-1)=\oP(N_n)$.
+(a) By T(3) and T(2),
+$\Ez\nu_r\le\Ez[W_r\nu_r]+\Ez(1-W_r)^+\le\delta_z+\pi(z)\max\{o_0,\rho_z\}\to0$ in probability. (b) $\nu_r\le\ind{W_r<a}+W_r\nu_r/a$, so $\Ez\nu_r\le\Pz(W_r<a)+\delta_z/a$. Every island has the same conditional marginal law
 given the data and the calibration (R-C), so $\Ez\nu=\Ez\nu_r$ for each $r$, and
 $\Es[\ind{\Ln}\nu]\le\Ps(W_1<a)+a^{-1}\Es[\ind{\Ln}\delta_{z_n}]$. Take $\limsup_n$ (the last term tends to zero because
 $0\le\delta\le1$ and $\delta_{z_n}\to0$ in probability), then $a\downarrow0$, then Markov's inequality for $\Ps(\nu>\varepsilon)$.
-No independence between islands is used. (c) $T_n(M_n-1)=\oP(N_n)$:
-$\Ez(1-W_r)^+=\tfrac12\Ez\abs{W_r-1}\le\tfrac12\sqrt{\Var_0W_r}\le\tfrac12\sqrt{T(M_n-1)/N}$ by Theorem~\ref{thm:smc}, part~2,
+No independence between islands is used. (c) $\Ez(1-W_r)^+=\tfrac12\Ez\abs{W_r-1}\le\tfrac12\sqrt{\Var_0W_r}\le\tfrac12\sqrt{T(M_n-1)/N}$ by Theorem~\ref{thm:smc}, part~2,
 then as in (a). In each case $\Ps(\nu>\varepsilon)\le\Es[\ind{\Ln}\min\{1,\Ez\nu/\varepsilon\}]\to0$ (Lemma~\ref{A7:lemM}, (E7)),
 which implies (V0).
-
-\subsubsection{The constants of Theorems~\ref{thm:select} and~\ref{thm:bridge}, and the design behind the beta-min condition of C2(ii)}\label{A7:s-const}
-
-\paragraph{Comparison.} $\max\{\Csel(s,A),\Ccert(u)/\varphi\}=\Csel(s,A)$ if and only if $\varphi\,\Csel(s,A)\ge\sqrt{2u}+\sqrt2$.
-With $u=16$: $\Ccert=5\sqrt2$, and $\Csel(s,A)\ge\Csel(1,1)=32\sqrt2$ ($c_0(s,A)$ is non-decreasing in $s$ and $A$, and
-$c_0(1,1)=\max\{4C_*(1,1),128\}=128$ since $4C_*(1,1)=99.3$), so $\varphi\ge5/32$ suffices for every $(s,A)$. For instance
-$\varphi=\tfrac12$ gives $\Ccert/\varphi=10\sqrt2\le14.2<45.25\le\Csel$. This is a comparison of two sufficient proof constants.
-\todo{confirm the value of $\varphi$ for the correlation structure $0.6^{\abs{j-k}}$ of the design of Section~\ref{sec:sim-design} (expected $\varphi=0.5$, so that $\Ccert/\varphi\le14.2<45.25$) and cite it here}
-
-\begin{proposition}[The design behind the extra condition of C2(ii)]\label{A7:propX}
-Fix $p\ge2$, $s\ge2$, $A\ge1$, $C_\beta>\Csel(s,A)$ and $\varphi\in(0,1)$ with $\varphi\,C_\beta<\sqrt2$. Let the rows be i.i.d.\
-Gaussian with unit variances, $\Corr(x_1,x_2)=1-\varphi^2$, all other correlations zero; $y=b(x_1-x_2)+\varepsilon$,
-$\varepsilon\sim\Normal(0,1)$ independent, $b=b_n:=C_\beta\sqrt{\ell_n/n}/\varphi$. Then every hypothesis of
-Theorem~\ref{thm:select}(b) holds with this $(s,A)$ and $\sz=2\le s$ (for $n\ge p$), and
-\[
-  \Ps\big(\gamma(\{j\})<\gamma(\emptyset)\text{ for every }j\le p\big)\to1 :
-\]
-the empty model, which is wrong, is add-stationary with probability tending to one.
-\end{proposition}
-\begin{proof}
-\emph{Hypotheses.} A1 holds; $\Sz=\{1,2\}$; $2\le p\le n$; Gaussian predictors satisfy A4 with $L=1$; the correlation matrix has
-eigenvalues $\varphi^2$, $2-\varphi^2$ and $1$, so every principal submatrix has smallest eigenvalue at least $\varphi^2$ (A5,
-A7$'$(a) on every window); $\Var(x^\top\bstar)=2b^2\varphi^2\to0$ (A6); $\varphi\,b_{\min}=C_\beta\sqrt{\ell_n/n}$ (A7$'$(b), with
-$C_\beta>\Csel(s,A)$).
-
-\emph{The score at $\emptyset$.} By~\eqref{A7:C1} with $S=\emptyset$: $c_j=a_j=n-1$, so the price is exactly
-$\log(2p-1)+\tfrac12\log n$ and $\Delta_j=(x_j^\top y)^2/n$; $Q_\emptyset=n-1$. With $\hat r_j=x_j^\top y/(n-1)$ the sample
-correlation of $x_j$ and $y$,
-\[
-  \log\frac{\gamma(\{j\})}{\gamma(\emptyset)}=-\log(2p-1)-\tfrac12\log n-\varsigma_n\log\Big(1-\hat r_j^2\,\frac{(n-1)^2}{n(n-0.98)}\Big).
-\]
-
-\emph{Sample correlations.} $(x_j,y)$ is bivariate Gaussian with population correlation
-$\rho_j=\Cov(x_j,y)/\sqrt{\Var y}$: $\rho_1=-\rho_2=b\varphi^2/\sqrt{1+2b^2\varphi^2}$ and $\rho_j=0$ for $j\ge3$. The law changes with $n$
-through $b_n\to0$, but all fourth moments are bounded uniformly in $n$ and both population variances are at least $1$, so the
-bounds below are uniform in $n$; by Chebyshev the sample covariance and the two sample variances are within $O_P(n^{-1/2})$ of
-their population values, and $\sqrt n(\hat r_j-\rho_j)=O_P(1)$ for each of the $p$ (fixed) predictors. Since
-$\sqrt n\,\rho_1=\varphi C_\beta\sqrt{\ell_n}\,(1+o(1))$ and $\ell_n\to\infty$: $n\hat r_j^2/\ell_n\to(\varphi C_\beta)^2$ in
-probability for $j=1,2$, and $n\hat r_j^2=O_P(1)$ for $j\ge3$.
-
-\emph{Conclusion.} $\hat r_j^2\to0$, so $-\varsigma_n\log(1-\hat r_j^2(1+o(1)))=\tfrac12n\hat r_j^2(1+o_P(1))$. With
-$\ell_n=\log p+\tfrac12\log n$ and $p$ fixed,
-\[
-  \frac1{\ell_n}\log\frac{\gamma(\{j\})}{\gamma(\emptyset)}\ \to\ \tfrac12(\varphi C_\beta)^2-1<0\quad(j=1,2),\qquad\to-1\quad(j\ge3),
-\]
-in probability. There are finitely many $j$.
-\end{proof}
-
-\paragraph{What the design shows.} Lemma~\ref{A7:improve} fails when $\varphi\,C_\beta<\sqrt2$, so some extra condition is needed for a
-check based on add-stationarity. It does not show that the term $\sqrt{2u}$ is needed, nor that the conclusion of C2(ii) fails;
-for $\sqrt2\le\varphi C_\beta\le\sqrt{2u}+\sqrt2$ nothing is proved either way. The displayed argument of Lemma~\ref{A7:improve} is
-for the strict inequality, which is the hypothesis of the theorem. At equality the bound of (C.4)(d) still leaves slack under
-A3; this is not claimed.
-
-\paragraph{The class $\sz=1$ (open sharpening; the statement of C2(ii) is unchanged).} In the class $\sz=1$ no such design exists:
-with one true predictor, \eqref{A7:amp1} holds with $\varphi\,b_{\min}$ in place of $\varphi^2b_{\min}$ (then $M=\{j\}$,
-$\alpha_j=d_jt_j$ and $\abs{\alpha_j}\ge\sqrt{(n-1)\lambda_n}\,\abs{t_j}$), so Lemma~\ref{A7:improve} holds as soon as
-$C_\beta>\sqrt{2u}+\sqrt2$. C2(ii) is true at $\sz=1$ and asks more than it needs. Dropping $\Ccert/\varphi$ there would change the
-statement of the theorem; it is not done.
