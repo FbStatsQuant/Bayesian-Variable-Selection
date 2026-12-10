@@ -1,0 +1,57 @@
+diff --git a/A6_orig.tex b/R1/A6.tex
+index c387bda..de858a0 100644
+--- a/A6_orig.tex
++++ b/R1/A6.tex
+@@ -470,9 +470,9 @@ A_t:=z_t\eta_t(H_t^{h}),\qquad B_t:=z_t\eta_t(H_t^{1-h}),\qquad A_{-1}:=cP,\quad
+ \begin{equation}\label{A6:e-ex}
+ \E\big[e^{N(uA_t-vB_t)}\mid\mathcal F_{t-1}\big]\le\exp\big\{N\big[(e^u-1)A_{t-1}-(1-e^{-v})B_{t-1}\big]\big\}.
+ \end{equation}
+-\item With $k:=T+1$, for all $0\le u<2/k$ and $v\ge0$,
++\item For every $0\le t\le T$, with $k:=t+1$, for all $0\le u<2/k$ and $v\ge0$,
+ \begin{equation}\label{A6:e-exb}
+-\E\,e^{N(uA_T-vB_T)}\le\exp\Big\{Nc\Big[\frac{Pu}{1-ku/2}-\frac{(1-P)v}{1+kv}\Big]\Big\}.
++\E\,e^{N(uA_t-vB_t)}\le\exp\Big\{Nc\Big[\frac{Pu}{1-ku/2}-\frac{(1-P)v}{1+kv}\Big]\Big\}.
+ \end{equation}
+ \item For all $0\le u<2/T$ and $v\ge0$,
+ \begin{equation}\label{A6:e-exc}
+@@ -496,9 +496,9 @@ where the power keeps the inequality because the brace on the right is at least
+ $z_t\Phi_t(H_t^h)=z_{t-1}\eta_{t-1}(H_{t-1}^h)=A_{t-1}$ for $t\ge1$; for $t=0$ it is $\pi_0(H_0^h)=\Gamma_T(h)=c\,\bar\pi(h)=A_{-1}$ (Lemma~\ref{A6:lem5}).
+ Likewise for $y$ and $B_{t-1}$, with $\Gamma_T(1-h)=c(1-P)$. Finally $1+w\le e^w$.
+ 
+-(b) Let $\psi_+(u):=e^u-1$ and $\psi_-(v):=1-e^{-v}$, both increasing and nonnegative on $[0,\infty)$. Put $u_T:=u$, $v_T:=v$, $u_{t-1}:=\psi_+(u_t)$,
+-$v_{t-1}:=\psi_-(v_t)$. As $A_{t-1}$, $B_{t-1}$ are $\mathcal F_{t-1}$-measurable, taking expectations in \eqref{A6:e-ex} with $(u_t,v_t)$ gives
+-$\E\,e^{N(u_tA_t-v_tB_t)}\le\E\,e^{N(u_{t-1}A_{t-1}-v_{t-1}B_{t-1})}$ for $t=T,\dots,0$. The last right side is the constant $e^{Nc[Pu_{-1}-(1-P)v_{-1}]}$,
++(b) Let $\psi_+(u):=e^u-1$ and $\psi_-(v):=1-e^{-v}$, both increasing and nonnegative on $[0,\infty)$. Put $u_t:=u$, $v_t:=v$, $u_{r-1}:=\psi_+(u_r)$,
++$v_{r-1}:=\psi_-(v_r)$. As $A_{r-1}$, $B_{r-1}$ are $\mathcal F_{r-1}$-measurable, taking expectations in \eqref{A6:e-ex} at $r$ with $(u_r,v_r)$ gives
++$\E\,e^{N(u_rA_r-v_rB_r)}\le\E\,e^{N(u_{r-1}A_{r-1}-v_{r-1}B_{r-1})}$ for $r=t,\dots,0$. The last right side is the constant $e^{Nc[Pu_{-1}-(1-P)v_{-1}]}$,
+ with $u_{-1}=\psi_+^{(k)}(u)$ and $v_{-1}=\psi_-^{(k)}(v)$, the $k$-fold iterates. It remains to show, for every integer $j\ge0$,
+ \begin{equation}\label{A6:e-psi}
+ \psi_+^{(j)}(u)\le\frac{u}{1-ju/2}\quad\text{for all }0\le u<2/j\ (\text{all }u\ge0\text{ if }j=0),\qquad \psi_-^{(j)}(v)\ge\frac{v}{1+jv}\quad\text{for all }v\ge0.
+@@ -507,14 +507,10 @@ First, $e^u\le(2+u)/(2-u)$ on $[0,2)$: $\log(2+u)-\log(2-u)-u$ vanishes at $0$ a
+ on $[0,2)$. Second, $e^v\ge1+v$ gives $\psi_-(v)\ge1-1/(1+v)=v/(1+v)$. Now induct on $j$; $j=0$, $u=0$ and $v=0$ are trivial. Suppose the first bound holds
+ at level $j$ and let $0<u<2/(j+1)$. Then $u<2/j$, so $\psi_+^{(j)}(u)\le w:=u/(1-ju/2)$, and $w<2$ because $(j+1)u<2$. As $\psi_+$ is increasing,
+ $\psi_+^{(j+1)}(u)\le\psi_+(w)\le w/(1-w/2)=u/(1-(j+1)u/2)$, since $1/\{w/(1-w/2)\}=1/w-1/2=1/u-(j+1)/2$. If $\psi_-^{(j)}(v)\ge w:=v/(1+jv)$, then
+-$\psi_-^{(j+1)}(v)\ge\psi_-(w)\ge w/(1+w)=v/(1+(j+1)v)$, since $1/\{w/(1+w)\}=1/w+1=1/v+j+1$. As $P\ge0$ and $1-P\ge0$, \eqref{A6:e-psi} with $j=k=T+1$ and
+-$u<2/(T+1)$ gives \eqref{A6:e-exb}.
+-
+-(c) Take $h\equiv1$. Then $P=1$, $H_t^{1-h}=0$, $B_t=0$, and $A_t=z_t\eta_t(H_t^1)$. As $H_T^1=1$, $A_T=z_T$, and by \eqref{A6:e-tele} also
+-$A_{T-1}=z_T\Phi_T(1)=z_T$. So the argument of (b) for $t=T-1,\dots,0$ only (that is, $T$ steps) gives $\E\,e^{Nuz_T}\le e^{Nc\,\psi_+^{(T)}(u)}$ for every
+-$u\ge0$, and \eqref{A6:e-psi} with $j=T$ gives the first bound of \eqref{A6:e-exc} for $0\le u<2/T$. Take $h\equiv0$. Then $P=0$, $A_t=0$,
+-$B_t=z_t\eta_t(H_t^1)$, $z_T=B_{T-1}$, and the same $T$ steps give $\E\,e^{-Nvz_T}\le e^{-Nc\,\psi_-^{(T)}(v)}$; \eqref{A6:e-psi} with $j=T$ gives the
+-second bound for every $v\ge0$.
++$\psi_-^{(j+1)}(v)\ge\psi_-(w)\ge w/(1+w)=v/(1+(j+1)v)$, since $1/\{w/(1+w)\}=1/w+1=1/v+j+1$. As $P\ge0$ and $1-P\ge0$, \eqref{A6:e-psi} with $j=k$ gives \eqref{A6:e-exb}.
++
++(c) Take $t=T-1$ in (b), so $k=T$. If $h\equiv1$, then $P=1$, $B_{T-1}=0$ and, by \eqref{A6:e-tele} with $H_T^1=1$, $A_{T-1}=z_T\Phi_T(1)=z_T$, so (b)
++with $v=0$ is the first bound. If $h\equiv0$, then $P=0$, $A_{T-1}=0$ and $B_{T-1}=z_T$, so (b) with $u=0$ is the second.
+ \end{proof}
+ 
+ \paragraph{Second and third tails of Part 2.}
+@@ -560,7 +556,7 @@ with $1-h_j$ in place of $h_j$; $1-h_j$ has values in $[0,1]$ and $\bar\pi(1-h_j
+ (B), inclusion, upper. Let $a:=\PIP_j+s$; if $a\ge1$ the event is empty, so let $a\in(0,1)$, hence $s<1$. Apply Lemma~\ref{A6:lem9} with $h=h_j$, so
+ $P=\PIP_j$ (Lemma~\ref{A6:lem4}(c)), $A_T=z_T\eta_T(h_j)$, $B_T=z_T\eta_T(1-h_j)$, $A_T+B_T=z_T$. Then
+ $\{\widehat{\mathrm{PIP}}_{r,j}>a\}=\{\eta_T(h_j)>a\,\eta_T(1)\}=\{(1-a)A_T-aB_T>0\}$.
+-Let $k=T+1$, $\lambda:=s/(2k)$, $u:=\lambda(1-a)$, $v:=\lambda a$. Then $ku=s(1-a)/2<1/2$, so $u<2/k$. By Markov's inequality and \eqref{A6:e-exb},
++Let $k=T+1$, $\lambda:=s/(2k)$, $u:=\lambda(1-a)$, $v:=\lambda a$. Then $ku=s(1-a)/2<1/2$, so $u<2/k$. By Markov's inequality and \eqref{A6:e-exb} at $t=T$,
+ \[
+ \P(\widehat{\mathrm{PIP}}_{r,j}>a)\le\E\,e^{N\lambda\{(1-a)A_T-aB_T\}}\le\exp\Big\{Nc\Big[\frac{Pu}{1-ku/2}-\frac{(1-P)v}{1+kv}\Big]\Big\}.
+ \]

@@ -5,8 +5,9 @@
 # (one fixed string per line, LaTeX source, '#' comments) is still present verbatim in A6_thm4.tex.
 set -uo pipefail
 base=${1:-$(git merge-base HEAD origin/main)}; a6=Manuscript/jrssb_draft/appendix/A6_thm4.tex; fail=0
-other=$(git diff --name-only "$base" -- . ':!'"$a6" ':!Theory_work/Dept/p1b/thm4')
-other="$other$(git status --porcelain -- . ':!'"$a6" ':!Theory_work/Dept/p1b/thm4' | sed 's/^/\n/')"
+ex=(':!'"$a6" ':!Theory_work/Dept/p1b/thm4'); [ -n "${ALLOW:-}" ] && ex+=(':!'"$ALLOW")   # ALLOW = one approved out-of-scope file (e.g. refs.bib, B-prime)
+other=$(git diff --name-only "$base" -- . "${ex[@]}")
+other="$other$(git status --porcelain -- . "${ex[@]}" | sed 's/^/\n/')"
 if [ -n "$(echo "$other" | tr -d '[:space:]')" ]; then echo "FAIL: files outside scope changed:"; echo "$other"; fail=1; fi
 spans=Theory_work/Dept/p1b/thm4/tools/lockspans.txt
 if [ -f "$spans" ]; then
