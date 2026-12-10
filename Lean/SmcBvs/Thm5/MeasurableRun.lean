@@ -88,7 +88,8 @@ theorem dmeas_catDraw_two {Ω : Type*} [MeasurableSpace Ω] {α : Type} (u : Ω 
   refine dmeas_catDraw u hu _ [x, y] (fun _ => rfl) (fun i => ?_) idx
   rcases i with _ | _ | i
   · simpa using hw
-  · simpa using measurable_const.sub hw
+  · simp only [List.map_cons, List.map_nil, List.getD_cons_succ, List.getD_cons_zero]
+    exact measurable_const.sub hw
   · simpa using (measurable_const : Measurable fun _ : Ω => (0 : ℝ))
 
 /-- `seqMap` of draws that are `DMeas` for every fixed input. -/
@@ -160,11 +161,11 @@ theorem dmeas_drawStep {Ω : Type*} [MeasurableSpace Ω] (I : RunIn n p Ω) (ss 
     (φ : Ω → ℝ) (hφ : Measurable φ) (ℓ : StepLabel p ss.B) (S : Finset (Fin p)) (idx : ℕ) :
     DMeas fun ω => drawStep (I.D ω) ss (I.u ω) (φ ω) ℓ S idx := by
   have hγ : ∀ S', Measurable fun ω => gammaPhi (I.D ω) ss (φ ω) S' := fun S' =>
-    (measurable_gammaPhi ss S').comp (I.hD.prodMk hφ)
+    measurable_gammaPhi_comp ss S' I.hD hφ
   cases ℓ with
   | gibbs j =>
     have ho : Measurable fun ω => oProb (I.D ω) ss (φ ω) j S :=
-      (measurable_oProb ss j S).comp (I.hD.prodMk hφ)
+      measurable_oProb_comp ss j S I.hD hφ
     exact (dmeas_catDraw_two I.u I.hu (insert j S) (S.erase j) _ ho idx).comp
       fun r => (r.1.getD S, (none : Option (Finset (Fin p))), r.2)
   | unifSwap =>
@@ -183,13 +184,13 @@ theorem dmeas_drawStep {Ω : Type*} [MeasurableSpace Ω] (I : RunIn n p Ω) (ss 
                 (insert l (S.erase j)) / gammaPhi (I.D ω) ss (φ ω) S))]
                 (catDraw (I.u ω) (((univ \ S).sort (· ≤ ·)).map fun l =>
                   (l, (1 : ℝ) / ((p : ℝ) - S.card))) rj.2).2).1 = some true
-              then insert l (S.erase j) else S, none,
+              then insert l (S.erase j) else S, (none : Option (Finset (Fin p))),
               (catDraw (I.u ω) [(true, min 1 (gammaPhi (I.D ω) ss (φ ω) (insert l (S.erase j)) /
                 gammaPhi (I.D ω) ss (φ ω) S)), (false, 1 - min 1 (gammaPhi (I.D ω) ss (φ ω)
                 (insert l (S.erase j)) / gammaPhi (I.D ω) ss (φ ω) S))]
                 (catDraw (I.u ω) (((univ \ S).sort (· ≤ ·)).map fun l =>
                   (l, (1 : ℝ) / ((p : ℝ) - S.card))) rj.2).2).2)
-          | _, _ => (S, none, (catDraw (I.u ω) (((univ \ S).sort (· ≤ ·)).map fun l =>
+          | _, _ => (S, (none : Option (Finset (Fin p))), (catDraw (I.u ω) (((univ \ S).sort (· ≤ ·)).map fun l =>
             (l, (1 : ℝ) / ((p : ℝ) - S.card))) rj.2).2)) fun rj => ?_).congr fun ω => ?_
       · have hrl := dmeas_catDraw_map I.u I.hu ((univ \ S).sort (· ≤ ·)) (fun l => l)
           (fun _ _ => (1 : ℝ) / ((p : ℝ) - S.card)) (fun _ => measurable_const) rj.2
@@ -198,11 +199,11 @@ theorem dmeas_drawStep {Ω : Type*} [MeasurableSpace Ω] (I : RunIn n p Ω) (ss 
             (if (catDraw (I.u ω) [(true, min 1 (gammaPhi (I.D ω) ss (φ ω) (insert l (S.erase j)) /
                 gammaPhi (I.D ω) ss (φ ω) S)), (false, 1 - min 1 (gammaPhi (I.D ω) ss (φ ω)
                 (insert l (S.erase j)) / gammaPhi (I.D ω) ss (φ ω) S))] rl.2).1 = some true
-              then insert l (S.erase j) else S, none,
+              then insert l (S.erase j) else S, (none : Option (Finset (Fin p))),
               (catDraw (I.u ω) [(true, min 1 (gammaPhi (I.D ω) ss (φ ω) (insert l (S.erase j)) /
                 gammaPhi (I.D ω) ss (φ ω) S)), (false, 1 - min 1 (gammaPhi (I.D ω) ss (φ ω)
                 (insert l (S.erase j)) / gammaPhi (I.D ω) ss (φ ω) S))] rl.2).2)
-          | _, _ => (S, none, rl.2)) fun rl => ?_
+          | _, _ => (S, (none : Option (Finset (Fin p))), rl.2)) fun rl => ?_
         rcases rj with ⟨_ | j, i1⟩ <;> rcases rl with ⟨_ | l, i2⟩
         · exact DMeas.const (S, (none : Option (Finset (Fin p))), i2)
         · exact DMeas.const (S, (none : Option (Finset (Fin p))), i2)
@@ -220,12 +221,12 @@ theorem dmeas_drawStep {Ω : Type*} [MeasurableSpace Ω] (I : RunIn n p Ω) (ss 
     · have hrj := dmeas_catDraw_map I.u I.hu (S.sort (· ≤ ·)) (fun j => j)
         (fun _ _ => (1 : ℝ) / S.card) (fun _ => measurable_const) idx
       refine (hrj.bind (fun rj ω => match rj.1 with
-          | none => (S, none, rj.2)
+          | none => (S, (none : Option (Finset (Fin p))), rj.2)
           | some j =>
-            if ss.graph.nbr j \ S = ∅ then (S, none, rj.2) else
+            if ss.graph.nbr j \ S = ∅ then (S, (none : Option (Finset (Fin p))), rj.2) else
             match (catDraw (I.u ω) (((ss.graph.nbr j \ S).sort (· ≤ ·)).map fun l =>
                 (l, (1 : ℝ) / (ss.graph.nbr j \ S).card)) rj.2).1 with
-            | none => (S, none, (catDraw (I.u ω) (((ss.graph.nbr j \ S).sort (· ≤ ·)).map fun l =>
+            | none => (S, (none : Option (Finset (Fin p))), (catDraw (I.u ω) (((ss.graph.nbr j \ S).sort (· ≤ ·)).map fun l =>
                 (l, (1 : ℝ) / (ss.graph.nbr j \ S).card)) rj.2).2)
             | some l =>
               (if (catDraw (I.u ω) [(true, min 1 (gammaPhi (I.D ω) ss (φ ω) (insert l (S.erase j)) /
@@ -235,7 +236,7 @@ theorem dmeas_drawStep {Ω : Type*} [MeasurableSpace Ω] (I : RunIn n p Ω) (ss 
                   (((ss.graph.nbr j \ S).card : ℝ) / (ss.graph.nbr l \ insert l (S.erase j)).card)))]
                   (catDraw (I.u ω) (((ss.graph.nbr j \ S).sort (· ≤ ·)).map fun l =>
                     (l, (1 : ℝ) / (ss.graph.nbr j \ S).card)) rj.2).2).1 = some true
-                then insert l (S.erase j) else S, none,
+                then insert l (S.erase j) else S, (none : Option (Finset (Fin p))),
                 (catDraw (I.u ω) [(true, min 1 (gammaPhi (I.D ω) ss (φ ω) (insert l (S.erase j)) /
                   gammaPhi (I.D ω) ss (φ ω) S * (((ss.graph.nbr j \ S).card : ℝ) /
                   (ss.graph.nbr l \ insert l (S.erase j)).card))), (false, 1 - min 1
@@ -253,14 +254,14 @@ theorem dmeas_drawStep {Ω : Type*} [MeasurableSpace Ω] (I : RunIn n p Ω) (ss 
           · have hrl := dmeas_catDraw_map I.u I.hu ((ss.graph.nbr j \ S).sort (· ≤ ·)) (fun l => l)
               (fun _ _ => (1 : ℝ) / (ss.graph.nbr j \ S).card) (fun _ => measurable_const) i1
             refine (hrl.bind (fun rl ω => match rl.1 with
-                | none => (S, none, rl.2)
+                | none => (S, (none : Option (Finset (Fin p))), rl.2)
                 | some l =>
                   (if (catDraw (I.u ω) [(true, min 1 (gammaPhi (I.D ω) ss (φ ω) (insert l (S.erase j)) /
                       gammaPhi (I.D ω) ss (φ ω) S * (((ss.graph.nbr j \ S).card : ℝ) /
                       (ss.graph.nbr l \ insert l (S.erase j)).card))), (false, 1 - min 1
                       (gammaPhi (I.D ω) ss (φ ω) (insert l (S.erase j)) / gammaPhi (I.D ω) ss (φ ω) S *
                       (((ss.graph.nbr j \ S).card : ℝ) / (ss.graph.nbr l \ insert l (S.erase j)).card)))]
-                      rl.2).1 = some true then insert l (S.erase j) else S, none,
+                      rl.2).1 = some true then insert l (S.erase j) else S, (none : Option (Finset (Fin p))),
                     (catDraw (I.u ω) [(true, min 1 (gammaPhi (I.D ω) ss (φ ω) (insert l (S.erase j)) /
                       gammaPhi (I.D ω) ss (φ ω) S * (((ss.graph.nbr j \ S).card : ℝ) /
                       (ss.graph.nbr l \ insert l (S.erase j)).card))), (false, 1 - min 1
@@ -451,10 +452,9 @@ theorem piece_stT {Ω : Type*} [MeasurableSpace Ω] (I : RunIn n p Ω) (ss : Sam
   have hr0 := dmeas_seqMap (fun ω (_ : ℕ) idx => drawBackward (I.D ω) ss (I.u ω) idx)
     (fun _ i => dmeas_drawBackward I ss i) (List.range N) (fun _ => 0) (DMeas.const _)
   exact piece_stageFold I ss ξ hξ L N hN (List.range T)
-    (fun ω => { pop := (seqMap (fun _ idx => drawBackward (I.D ω) ss (I.u ω) idx) (List.range N) 0).1,
-      prodF := 1, recs := [],
-      props := (seqMap (fun _ idx => drawBackward (I.D ω) ss (I.u ω) idx) (List.range N) 0).1,
-      idx := (seqMap (fun _ idx => drawBackward (I.D ω) ss (I.u ω) idx) (List.range N) 0).2 })
+    (fun ω => IslandState.mk (seqMap (fun _ idx => drawBackward (I.D ω) ss (I.u ω) idx) (List.range N) 0).1
+      1 [] (seqMap (fun _ idx => drawBackward (I.D ω) ss (I.u ω) idx) (List.range N) 0).1
+      (seqMap (fun _ idx => drawBackward (I.D ω) ss (I.u ω) idx) (List.range N) 0).2)
     (hr0.comp fun r0 => ((r0.1, [], r0.1, r0.2) : DState p (mStar p ss.B))) measurable_const
 
 /-- The terminal records on a piece are a `DMeas` function of `(data, grid, stream)`. -/
@@ -465,7 +465,8 @@ theorem piece_terms {Ω : Type*} [MeasurableSpace Ω] (I : RunIn n p Ω) (ss : S
   (piece_stT I ss ξ hξ L N hN).1.bind (fun d ω => termsFinish (I.D ω) ss L (I.u ω) d)
     fun d => (dmeas_foldl (fun ω st s => termStep (I.D ω) ss (I.u ω) st s) (fun st s => dmeas_termStep I ss st s)
       (List.range (L + 4)) (fun _ => (d.2.1.map fun ρ => [ρ], d.2.2.2)) (DMeas.const _)).comp
-      fun tr => tr.1.map fun recs => fun s => recs.getD s.1 (dfltRec p ss.B)
+      fun tr => (tr.1.map fun recs => fun s : Fin (L + 5) => recs.getD s.1 (dfltRec p ss.B) :
+        List (TerminalRecord p (mStar p ss.B) L))
 
 /-! ## 3. Joint measurability on `Data n p × Calib × (ℕ → ℝ)` -/
 
@@ -534,14 +535,14 @@ theorem measurable_terms_sum_comp (ss : SamplerSettings p) {Ω' : Type*} [Measur
 theorem measurable_Zhat_comp (ss : SamplerSettings p) {Ω' : Type*} [MeasurableSpace Ω']
     (Dat : Ω' → Data n p) (Cal : Ω' → Calib) (V : Ω' → ℕ → ℝ) (hDat : Measurable Dat)
     (hCal : Measurable Cal) (hV : Measurable V) :
-    Measurable fun ω => (islandRun (Dat ω) ss (Cal ω) (V ω)).Zhat :=
-  (measurable_Zhat ss).comp (hDat.prodMk (hCal.prodMk hV))
+    Measurable fun ω => (islandRun (Dat ω) ss (Cal ω) (V ω)).Zhat := by
+  simpa only [Function.comp_def] using (measurable_Zhat (n := n) ss).comp (hDat.prodMk (hCal.prodMk hV))
 
 theorem measurable_pipHat_comp (ss : SamplerSettings p) (j : Fin p) {Ω' : Type*} [MeasurableSpace Ω']
     (Dat : Ω' → Data n p) (Cal : Ω' → Calib) (V : Ω' → ℕ → ℝ) (hDat : Measurable Dat)
     (hCal : Measurable Cal) (hV : Measurable V) :
-    Measurable fun ω => (islandRun (Dat ω) ss (Cal ω) (V ω)).pipHat j :=
-  (measurable_pipHat ss j).comp (hDat.prodMk (hCal.prodMk hV))
+    Measurable fun ω => (islandRun (Dat ω) ss (Cal ω) (V ω)).pipHat j := by
+  simpa only [Function.comp_def] using (measurable_pipHat (n := n) ss j).comp (hDat.prodMk (hCal.prodMk hV))
 
 end T5
 end SmcBvs

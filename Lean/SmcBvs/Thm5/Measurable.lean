@@ -118,7 +118,9 @@ theorem measurable_list_sum_map {Ω β : Type*} [MeasurableSpace Ω] (l : List �
     (hg : ∀ b, Measurable (g b)) : Measurable fun ω => (l.map fun b => g b ω).sum := by
   induction l with
   | nil => simpa using (measurable_const : Measurable fun _ : Ω => (0 : ℝ))
-  | cons b l ih => simpa only [List.map_cons, List.sum_cons] using (hg b).add ih
+  | cons b l ih =>
+    simp only [List.map_cons, List.sum_cons]
+    exact Measurable.add (hg b) ih
 
 /-- Measurability by a countable measurable cover on whose pieces the map agrees with measurable maps. -/
 theorem measurable_of_cover {Ω γ ι : Type*} [MeasurableSpace Ω] [MeasurableSpace γ] [Countable ι]
@@ -197,7 +199,8 @@ theorem measurable_DS (S : Finset (Fin p)) : Measurable fun D : Data n p => DS D
   have hH : ∀ a b, Measurable fun D : Data n p => Hmat n (Aof D S) a b := fun a b => by
     simp only [Hmat, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
     exact (measurable_const.mul (hG a b)).add measurable_const
-  have hG1 : ∀ a b, Measurable fun D : Data n p => ((Aof D S)ᵀ * Aof D S + 1) a b := fun a b => by
+  have hG1 : ∀ a b, Measurable fun D : Data n p => ((Aof D S)ᵀ * Aof D S + (1 : Matrix S S ℝ)) a b :=
+    fun a b => by
     simp only [Matrix.add_apply]
     exact (hG a b).add measurable_const
   unfold DS Dfac
@@ -261,19 +264,31 @@ theorem measurable_dFunc (ss : SamplerSettings p) (S : Finset (Fin p)) :
   unfold dFunc
   exact (measurable_rRatio S).log.sub (Finset.measurable_sum _ fun b _ => (measurable_rRatio _).log)
 
+/-- `γ_φ(S)` along measurable data and temperature maps. -/
+theorem measurable_gammaPhi_comp {α : Type*} [MeasurableSpace α] (ss : SamplerSettings p) (S : Finset (Fin p))
+    {Dw : α → Data n p} {φ : α → ℝ} (hD : Measurable Dw) (hφ : Measurable φ) :
+    Measurable fun a => gammaPhi (Dw a) ss (φ a) S := by
+  unfold gammaPhi
+  exact Measurable.ite (hD (D1.meas_mem_Omega S)) (((measurable_gamma0 ss S).comp hD).mul
+    (hφ.mul ((measurable_dFunc ss S).comp hD)).exp) measurable_const
+
+/-- `o_j(S, φ)` along measurable data and temperature maps. -/
+theorem measurable_oProb_comp {α : Type*} [MeasurableSpace α] (ss : SamplerSettings p) (j : Fin p)
+    (S : Finset (Fin p)) {Dw : α → Data n p} {φ : α → ℝ} (hD : Measurable Dw) (hφ : Measurable φ) :
+    Measurable fun a => oProb (Dw a) ss (φ a) j S := by
+  unfold oProb
+  exact (measurable_gammaPhi_comp ss _ hD hφ).div
+    ((measurable_gammaPhi_comp ss _ hD hφ).add (measurable_gammaPhi_comp ss _ hD hφ))
+
 /-- `γ_φ(S)` is jointly measurable in `(D, φ)`. -/
 theorem measurable_gammaPhi (ss : SamplerSettings p) (S : Finset (Fin p)) :
-    Measurable fun x : Data n p × ℝ => gammaPhi x.1 ss x.2 S := by
-  unfold gammaPhi
-  have hO : MeasurableSet {x : Data n p × ℝ | S ∈ Omega x.1} := measurable_fst (D1.meas_mem_Omega S)
-  exact Measurable.ite hO (((measurable_gamma0 ss S).comp measurable_fst).mul
-    (measurable_snd.mul ((measurable_dFunc ss S).comp measurable_fst)).exp) measurable_const
+    Measurable fun x : Data n p × ℝ => gammaPhi x.1 ss x.2 S :=
+  measurable_gammaPhi_comp ss S measurable_fst measurable_snd
 
 /-- `o_j(S, φ)` is jointly measurable in `(D, φ)`. -/
 theorem measurable_oProb (ss : SamplerSettings p) (j : Fin p) (S : Finset (Fin p)) :
-    Measurable fun x : Data n p × ℝ => oProb x.1 ss x.2 j S := by
-  unfold oProb
-  exact (measurable_gammaPhi ss _).div ((measurable_gammaPhi ss _).add (measurable_gammaPhi ss _))
+    Measurable fun x : Data n p × ℝ => oProb x.1 ss x.2 j S :=
+  measurable_oProb_comp ss j S measurable_fst measurable_snd
 
 theorem measurable_Zev : Measurable fun D : Data n p => Zev D := by
   unfold Zev
@@ -318,9 +333,12 @@ theorem measurable_D0Table (ss : SamplerSettings p) : Measurable fun D : Data n 
 /-- The recorded mark `h_j` of a fixed terminal record is measurable in the data. -/
 theorem measurable_hRec (ss : SamplerSettings p) (L : ℕ) (j : Fin p)
     (ρs : TerminalRecord p (mStar p ss.B) L) : Measurable fun D : Data n p => hRec D ss L j ρs := by
-  unfold hRec
-  refine measurable_const.mul (Finset.measurable_sum _ fun v _ => ?_)
-  exact (measurable_oProb ss j _).comp (measurable_id.prodMk measurable_const)
+  have h1 : ∀ S, Measurable fun D : Data n p => oProb D ss 1 j S := fun S =>
+    measurable_oProb_comp ss j S measurable_id measurable_const
+  have h2 : Measurable fun D : Data n p => ∑ v : Fin 4,
+      oProb D ss 1 j (enterState (ρs ⟨L + 1 + v.1, by have := v.isLt; omega⟩) (gibbsPos j)) :=
+    Finset.measurable_sum _ fun v _ => h1 _
+  exact h2.const_mul (1 / 4 : ℝ)
 
 theorem measurableSet_isConstVec_y : MeasurableSet {D : Data n p | IsConstVec (yraw D)} := by
   unfold IsConstVec
@@ -413,8 +431,8 @@ theorem one_le_calT (c : Calib) : 1 ≤ calT c := by
     exfalso
     have h0 := ξ.2.1
     have h1 := ξ.2.2.1
-    have : (Fin.last 0) = 0 := rfl
-    rw [this, h0] at h1
+    have e : ξ.1 (Fin.last 0) = ξ.1 0 := rfl
+    rw [e, h0] at h1
     exact zero_ne_one h1
   · exact h
 
