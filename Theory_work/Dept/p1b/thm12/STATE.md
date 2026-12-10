@@ -10,28 +10,30 @@ commit and the route commit; LF endings. Astra work committed and pushed 06:10�
 
 ## Phase
 1. Reduction plan: `PLAN.md` (F-LEAD) APPROVED (Z1,Z3–Z6 commit 1; R0–R3 commit 2). Rulings: R1 written with a clean swap to the fallback (Lean capacity asked via HQ); C_⋆ value change → HQ (not assumed; answer absorption in draft/CSTAR.md); O-1 only if source-verified and c_2 unchanged; O-3 → HQ (location reported); O-2, O-4, O-5 DECLINED; Pod 1 coordination (a)–(c) approved; commit 2 rebases on Pod 1 after HQ merges it.
-2. COMMIT 1 = f84be884 (zero-Lean; 188 pp; lock PASS); gating review by 2 Astras. Commit 2 drafting in `draft/` (F-LEAD: R0, R1; F-R2: R2). Package Z1,Z3–Z6 (zero-Lean, −4.2 to −5.6 pp) + R0,R1,R2,R3 (route, −5.5 to −7.1 pp); 37.3 → ~26 pp.
+2. COMMIT 1 = f84be884, COMMIT 1b = 7c63018d — MERGED TO MAIN 611a1545 (HQ build 188 pp 0/0/0). Branch merged main (cb5ed070); lock_check BASE now 611a1545. (lem:B-des (a)–(g) dissolved + review fixes; 188 pp; lock PASS); 1b PASSED review (A-RV4) → commits 1+1b ready to merge (sent to the Theory manager). Commit 2 drafting in `draft/` (F-LEAD: R0, R1; F-R2: R2). Package Z1,Z3–Z6 (zero-Lean, −4.2 to −5.6 pp) + R0,R1,R2,R3 (route, −5.5 to −7.1 pp); 37.3 → ~26 pp.
 
 ## Agents
 | Id | Agent | Task | Output | Status |
 |---|---|---|---|---|
-| F-LEAD | Fable 5.2 CP high | primary reduction analysis | `PLAN.md` | commit-1 part DONE (A0e, A2: −4 lines; lem:B-des (a)–(g) not dissolved: full-statement lock); R0 draft done (~3 pp); now drafting R1 + CSTAR.md |
+| F-LEAD | Fable 5.2 CP high | primary reduction analysis | `PLAN.md` | commit-1 part DONE; R0 draft (tightened by A-T0); R1 DONE: `draft/R1_core.tex` (A1 561→388 lines), `CSTAR.md` (old C_⋆ absorbs R1; paper uses clean value (II), HQ-approved), `R1_NOTES.md` (Lean sketch: 11 new lemmas, no LX.* deleted/moved/re-signed) |
 | A-MAP | Astra 6.2 high | refreshed §A.1 usage map + paper→Lean map | `USAGE_MAP_NOW.md`, `LEAN_MAP.md` | DONE: §A.1 16.7 pp, §A.2 10.0, §A.3 10.6; Lean T1-only 5,981, T2-only 6,080, shared 10,047 (task ...fe3a7dad) |
 | A-S1 | Astra 6.2 high | independent Thm 1 route scout | `SCOUT_T1.md` | DONE: −265–370 lines best case; no gap (task ...ef5b92c2) |
 | A-PC | Astra 6.2 high | independent pre-check of R0–R2, Z1(vi), Z3 | `PRECHECK.md` | FAILED at start: Codex usage limit until 12-10 06:34 (task ...7428350e); HELD |
 | F-PC | Fable 5.2 CT high (non-author) | pre-check of R0–R2, Z1(vi), Z3 (replaces A-PC) | `PRECHECK.md` | DONE: none UNSOUND; R0/R1/R2/Z1(vi) SOUND-WITH-FIXES (forwarded); Z3 SOUND; pre-existing gap m♯_n vs Lean msharp → Z2 in commit 1 (task ...0011b2ae) |
 | F-W1 | Fable 5.2 CT high | WRITE Z3+Z4 — owns A1_thm1.tex | `W_ZEROLEAN_T1.md` | DONE: A1 628→561 (−67); labels prop:B-contract, eq:B-contract, T1s:rem-sm, T1s:sec-contract, T1s:density removed; +A1:eq:noise; lock PASS, build 188 pp (task ...7b2bca4d) |
 | S-W2 | Sonnet 5.5 CT high | WRITE Z6 housekeeping — owns A0_prelim, A0a, A0b, A0c, A0i, A0t | `W_ZEROLEAN_A1HOUSE.md` | DONE: Z6 in A0a/A0b/A0i/A0t, −18 lines + table rows; lock PASS, build 0/0/0 (task ...13941deb) |
-| F-R2 | Fable 5.2 CT high | DRAFT R2 (Thm 2 Part C on the frame) | `draft/R2_partC.tex`, `draft/R2_NOTES.md` | DONE: Part C 267→177 lines (≈−2.2 pp), constants verbatim, C_E·e^{3h̄} (task ...85875288) |
+| F-R2 | Fable 5.2 CT high | DRAFT R2 (Thm 2 Part C on the frame) | `draft/R2_partC.tex`, `draft/R2_NOTES.md` | R2 v2 (review fixes, A2:weights(d) snippet; Part C 267→174); COMMIT 2a integrated = f76f57b3 (A2 506→394; 186 pp) |
 | A-OL | Astra 6.2 high | O-1: verify Oliveira Thm 3.1 in the primary source | `CITE_OLIVEIRA.md` | USABLE (journal Thm 4.1 p.1183, K=9; c_2=10^{-5} kept); APPLIED: A2:isometry proof 37→14 lines, measurability kept, refs.bib +Oliveira2016; lock PASS; build 188 pp 0/0/0 (task ...c927edab) |
 | A-FB | Astra 6.2 high | draft the R1 fallback (ordinary projections, same interface) | `draft/R1_fallback.tex`, `draft/R1_FALLBACK_NOTES.md` | DONE: −34 lines, interface unchanged; reserve if Lean refuses R1 (task ...d7c31eaa) |
 | A-RV1 | Astra 6.2 high | gating review commit 1, Thm 1 side + §A.1 | `REVIEW_C1_PART1.md` | PASS-WITH-FIXES (2 fixes, 2 nits; Thm 1 sound, Oliveira 0.309<1/2) (task ...0b1f96e8) |
 | A-RV2 | Astra 6.2 high | gating review commit 1, design + Thm 2 side | `REVIEW_C1_PART2.md` | PASS-WITH-FIXES (2 fixes, 1 nit; matches Lean) (task ...a0dfdc3c) |
 | A-T0 | Astra 6.2 high | tighten R0 (3 pp → ~1.2) keeping labels | `draft/R0_frame_tight.tex` | DONE: 169→78 lines, 2.66→1.30 pp, labels kept (task ...4a24387f) |
 | A-W1B | Astra 6.2 high | commit 1b: dissolve lem:B-des (a)–(g) (item-level lock) — owns A0e (+ A2 l.87 sentence) | `W_C1B_DES.md` | DONE: (a)–(g) dissolved, −46 lines; lock 2c PASS; build 188 pp 0/0/0 (task ...e8198e38) |
-| S-FX1 | Sonnet 5.5 CT high | apply commit-1 review fixes (A1, A2, A0a, A0t) | Applied sections in REVIEW_C1_PART{1,2}.md | running (task ...96224ba8) |
-| A-LD | Astra 6.2 high | Lean-delta inventory: bypassed-but-used vs genuinely unused (main + all lean/* + Pod 1) | `LEAN_DELTA_INV.md` | running (task ...eb446b0c) |
-| A-RV3 | Astra 6.2 high | gating review R0 (tight) + R2 drafts | `REVIEW_R0R2.md` | running (task ...48f57e2a) |
+| S-FX1 | Sonnet 5.5 CT high | apply commit-1 review fixes (A1, A2, A0a, A0t) | Applied sections in REVIEW_C1_PART{1,2}.md | DONE: 7 findings applied; lem:B-des(P) for n_B (task ...96224ba8) |
+| A-LD | Astra 6.2 high | Lean-delta inventory: bypassed-but-used vs genuinely unused (main + all lean/* + Pod 1) | `LEAN_DELTA_INV.md` | v2 DONE: A keep 60 decls / 556 lines (incl. 5 Lean-Dept keeps, TS.chi_trunc, LX.slabG_mul_likG_eq); B deletable 275 / 5,833; C 24 locks; 24-wave deletion order (task ...eb446b0c) |
+| A-RV3 | Astra 6.2 high | gating review R0 (tight) + R2 drafts | `REVIEW_R0R2.md` | DONE: both PASS-WITH-FIXES (6 fixes, 1 nit); constants verbatim; 10 removed labels unreferenced (task ...48f57e2a) |
+| A-RV4 | Astra 6.2 high | gating review commit 1b | `REVIEW_C1B.md` | PASS (one optional nit, not taken) (task ...ba48d91c) |
+| A-RV5 | Astra 6.2 high | gating review R1 | `REVIEW_R1.md` | PASS-WITH-FIXES (fix ranges; keep defs used by lem:B-des); routed to F-LEAD (task ...85a7314e) |
 | A-S2 | Astra 6.2 high | independent Thm 2 route scout (incl. O3) | `SCOUT_T2.md` | DONE: −190–255 lines, Lean −750–1450 est.; O3 transfers (task ...bbfe56a6) |
 
 ## Log
@@ -54,3 +56,18 @@ commit and the route commit; LF endings. Astra work committed and pushed 06:10�
 - Lean Dept confirmed capacity: FULL R1 + R2 GO, fallback NOT used. Lean order: R2 first (hand off its Lean note as soon as R2 passes review), then R1. HARD: R1 bypasses Dist/LemmaX without deleting/moving/re-signing any shared LX.* used by Cor 2G, Cor 2, Thm 3 or open lean/* branches; Lean-delta note lists bypassed-but-used SEPARATELY from unused (A-LD). Commit 1 (+1b) stays separate and merges first; send 1b SHA after reviews.
 - R0 margin reported: R0+R2 alone ≈ −1.1 pp net; with R1 ≈ −4.4 to −4.9 pp beyond commit 1.
 - Theory manager: no objection, R0 commits with R2.
+- C_⋆ choice: paper uses the clean value (II) C_X := (√H+√32)², HQ-approved; CSTAR.md shows the old value would also absorb R1 (Lean pod may keep its old witness C, M0 and change only n0 — existential statement). R1 landing conditions: lem:B-aux-ridge only after Pod 1 lands (else redirect); keep eq:B-mnt display until R2/R3 remove its uses; A0b rows for (C),(ND),m_n(t) go, def:B-fd cites → A0r:sec.
+- R0R2 review fixes routed: R0 side → A-T0; R2 side → F-R2 (drafts only). Commit 2a = R0 (tight) + R2 integrated into .tex after commit 1b's review settles.
+- Theory manager: commit 1+1b (7c63018d) sent to HQ for merge. Ruling: DROP A2:weights(d) in commit 2 (cited only by the superseded signed THM2.md Part C; label and (a)–(c) verbatim) — lock_check check 2d allows exactly that (tamper-tested); step map entry required.
+- HQ: commits 2a/2b stay on this branch until lean/p1b-thm12 passes check.sh FINAL + fresh Fable verification; then HQ merges paper + Lean together. Lean note must keep shared Prior/Lemmas.lean declarations used elsewhere (A-LD told). Send R2's Lean note as soon as 2a is reviewed.
+- R1 fixes applied in drafts (00f4e868); BLOCK A keeps def:B-fd/eq:B-mnt until R3; lem:B-aux-ridge kept (lines 58–78) until Pod 1 lands (Pod 1 tip 7e1dbf97 cites none of ridge/prior/tail).
+- Commit 2a integration started (F-R2).
+- A-LD: NO Lean declaration becomes deletable (B = 0): every bypassed old-route declaration has a caller on main, a lean/* branch, Pod 1 or Pod 3. Hence R1/R2 Lean = new sibling lemmas, old ones kept: total Lean lines GROW; the gain is in Thm 1/Thm 2's own proof closure. Reported to the Theory manager.
+- HQ: PROCEED full R0+R1+R2+R3. COMMIT 2a = f76f57b3 (R0 frame A0r_frame.tex §A.1.6 + R2; A2:weights(d) removed; 186 pp; lock PASS NOTE 2d). Gating review of the integrated 2a by A-RV3. Commit 2b (R1) integration by F-LEAD (keeps lem:B-aux-ridge until Pod 1 lands).
+- COMMIT 2b (R1) committed (A1 560→429 lines; 184 pp; lock PASS); gating review of integrated 2b by A-RV5. Lean Dept add-on: keep wzs_eq, lem_IGint_lintegral, phi_nonneg, likG_nonneg (restored on lean/fix-main-cor2g), dH_affine (A-LD told); Thm 3's LX.slabG_mul_likG_eq protected.
+- 2a review PASS-WITH-FIXES → commit 2a-fix 1e56f9ba. R2 LEAN HAND-OFF sent to the Theory manager (memo W_C2A.md §2, §3, §5, §6). Pod 3's 7 read-only items + sec:B-posttools notation added to lock_check (check 2e). Open for 2b fix round: overfull displays in A1 (l.89, 95, 207), A0_preliminaries overview sentence should name Thm 1 too.
+- 2b review PASS-WITH-FIXES (3 overfull displays, p.66 clip) → F-LEAD fixing (+ A0_prelim overview sentence). LEAN_DELTA_INV v2 sent to the Theory manager.
+- 2b-fix 28311bf8 (185 pp). Lean P1B-THM12 pod running from main 6207473a (R2 first). R1 LEAN HAND-OFF sent (W_C2B.md §3–§6). Commit 2c (R3 part 1, without ridge/crosswalks: Pod 1 not on main) started by F-LEAD; lem:B-des (iv) kept verbatim, (v) → (DG) only (approved); lock exception for (v) to be added by the manager.
+- COMMIT 2c (R3 part 1) = 6c6527f5 (184 pp; lock PASS with NOTE 2f exception for lem:B-des(v), tamper-tested); non-author review A-RV6 launched. R3 part 2 (lem:B-aux-ridge, crosswalks prior/tail) waits for Pod 1 on main.
+- 2c review PASS (A-RV6). HANDOFF.md (index memo) written. Paper 190 → 184 pp; §A.1–§A.3 37 → 30 pp. Pending: Lean pod (R2 then R1), R3 part 2 after Pod 1 lands, final delivery after Lean FINAL + Fable verification.
+- RESUMED (Lean P1B-THM12 cold FINAL PASS, job 3169840 @ 0452d4495). Rebased 2a–2c onto main 70c94d05 as theory/p1b-thm12-core-r2 (no force-push). Gates: lock PASS vs 70c94d05, redirect check clean, build 172 pp 0/0/0/0; non-author Fable CT gate PASS-WITH-FIXES (applied, commit 2c-fix); Opus CT Lean-correspondence: 65 steps, 54 same / 7 Lean finer / 4 documented / 0 MISMATCH; six locked headers byte-identical. 2d after Pod 1.

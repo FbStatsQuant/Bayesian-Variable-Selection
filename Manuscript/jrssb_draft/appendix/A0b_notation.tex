@@ -84,10 +84,9 @@ $\theta^*$, $\mu$ & coded true coefficients $D_x\bstar$ and signal $X\theta^*$ (
 $\mathcal E_1$, $\mathcal E_2(q)$, $\mathcal E_{\rm des}(q)$, $\mathcal E_0$, $\mathcal E^+_{\rm des}(q)$, $q'$ & design events at a window $q$; signal event $\mathcal E_0$ and $\mathcal E^+_{\rm des}(q)=\mathcal E_{\rm des}(q)\cap\mathcal E_0$; $q'=\min(q,p)$ & Sec.~\ref{sec:B-design} \\
 $\bar\zeta$, $\hat\Sigma^\zeta$, $\Theta_T$ & mean and covariance (divisor $n$) of the standardised rows; $\operatorname{diag}\{\sd(x_j)/\hat s_j\}_{j\in T}$ & Sec.~\ref{sec:B-design} \\
 $c_1$, $c_2$, $n_B$, $g_0$ & constants of the design events & Sec.~\ref{sec:B-design} \\
-$c_D$ & positive parameter of (ND); $c_D=g_0/(1+g_0)$ in Lemma~\ref{lem:B-des}(v) & Definition~\ref{def:B-fd}; Lemma~\ref{lem:B-des} \\
+$c_D$ & $g_0/(1+g_0)$, the constant of the determinant bound (DG) & Lemma~\ref{lem:B-des}(v); Sec.~\ref{A0r:sec} \\
 $M_E$, $M_C$ & $2\bar\kappa$, $16\bar\kappa/c_\psi$ (Theorem~\ref{thm:dist}) & Sec.~\ref{sec:B-design} \\
-$m_n(t)$ & size cutoff of the fixed-design lemma & \eqref{eq:B-mnt} \\
-$e$, $\P_e$, $\E_e$ & unit Gaussian noise vector, its law $\Normal_n(0,I_n)$ and the expectation under it & Sec.~\ref{T1s:sec-core} \\
+$e$, $\P_e$, $\E_e$ & unit Gaussian noise vector, its law $\Normal_n(0,I_n)$ and the expectation under it & Sec.~\ref{A0r:sec} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -104,8 +103,10 @@ $a_\circ$, $\sigma_\circ$, $\tilde y^{\mathrm r}$, $\mathsf T$ & shift and scale
 $f^{\yr}_{S,\theta,v}$, $\tilde f^*$, $(\tilde\alpha,\tilde\beta,\tilde\sigma^2)$ & fitted density as a function of the draw and the response; truth of the transformed problem and its parameters & Lemma~\ref{lem:B-scale} \\
 $\mu^\dagger$, $\sigma_\dagger^2$, $f^\dagger$, $\Delta(x)$, $\E_x$ & general target mean, variance and density; mean error at $x$; expectation over a fresh $x\sim\Px$ & Lemma~\ref{lem:B-hell} \\
 $\bar\varepsilon$, $n_M$ & mean of the sample noise, $n^{-1}\one^\top\varepsilon$; $\min\{N\ge8:\sqrt N/\log N\ge M\}$ & Lemmas~\ref{lem:B-hell}, \ref{lem:B-window} \\
-(E; $\mathsf B$), (C; $\mathsf B'$), (ND; $c_D,m$) & conditions on a fixed design: energy, coefficients, non-degeneracy & Definition~\ref{def:B-fd} \\
-(P), (DG), (W) & conclusions of Lemma~\ref{lem:B-des} & Sec.~\ref{sec:B-design} \\
+(E; $\mathsf B$), (C; $\mathsf B'$) & conditions on a fixed design: energy, coefficient size & Definition~\ref{def:B-fd} \\
+(P), (DG); (W) & conclusions of the design lemma; the window condition on $q$ in Part C of Theorem~\ref{thm:select} & Lemma~\ref{lem:B-des}; Sec.~\ref{A2:partC} \\
+$y_c$, $e_c$, $\mu_c$, $X_{c,S}$, $P_S$, $Q^c_S$, $b$, $\ell(S)$ & fixed design in orthonormal contrasts: response, noise, signal, columns of $S$ and the projection onto their span; residual quadratic form; scale $b_0\norm{y_c}^2/(n-1)$; score of $S$ & Sec.~\ref{A0r:sec} \\
+(F; $g_0,q$), $\mathsf h$, $\bar{\mathsf h}$, $\mathcal H_x(\bar d)$, $\mathsf D_n$ & Gram floor on the window $q$; ridge remainder and its bound on the noise event; the noise event; constant of the testing inequality & Sec.~\ref{A0r:sec}; Lemmas~\ref{A0r:comp}, \ref{A0r:noise}, \ref{A0r:test} \\
 $\bar a_n$ & $a_0+n/2$ & Lemma~\ref{A0t:mix} \\
 $\mathsf m_c(S;u)$, $\mathsf C_n(c)$; $\mathsf n_{S,v}$, $\mathrm{ig}_c$ & a probability density on $\one^\perp$ and its normalising constant; its Gaussian component and the $\IG(a_0+\frac12,c)$ density & Lemma~\ref{A0t:mix} \\
 \bottomrule

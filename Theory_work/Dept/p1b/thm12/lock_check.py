@@ -1,7 +1,7 @@
 """Pod 2 lock check (Thm 1 + Cor 2(i), Thm 2 + Cor 1, shared Sec. A.1 core).
 
 Usage (from anywhere in the repo):  python lock_check.py [BASE] [--rev REV]
-  BASE defaults to a504edfa; REV = a commit to check (default: working tree).
+  BASE defaults to 611a1545 (commit 2; commit 1 used a504edfa); REV = a commit to check (default: working tree).
 
 PASS requires:
  1. Every file outside the pod scope is an EMPTY diff vs BASE. Pod scope = appendix/A0*.tex, A1_thm1.tex,
@@ -19,7 +19,7 @@ import re
 import subprocess
 import sys
 
-BASE = "a504edfa"
+BASE = "611a1545"  # commit 2 base (main after commit 1+1b merge); commit 1 was checked against a504edfa
 REV = None
 args = sys.argv[1:]
 if "--rev" in args:
@@ -32,6 +32,9 @@ POD_TEX = re.compile(r"^Manuscript/jrssb_draft/appendix/(A0[^/]*|A1_thm1|A2_thm2
 POD_DIR = "Theory_work/Dept/p1b/thm12/"
 POD1 = ["A2:slab", "A2:closedform", "A2:smoother", "A0t:condlaw", "A0t:ridgefit", "A2:weights", "A0t:weights",
         "A2:summaries", "A2:chisq", "A2:scalar", "lem:B-des", "lem:B-scale", "lem:B-hell"]
+# Pod 3 (Thm 3 + Cor 2) read-only dependencies (Theory manager, 2026-12-09): statements and item letters frozen.
+POD3 = ["A2:closedform", "A2:smoother", "A0t:condlaw", "A0t:ridgefit", "A2:summaries", "lem:B-post", "lem:B-hell"]
+POD1 = sorted(set(POD1) | set(POD3))
 
 
 def git(*a):
@@ -179,7 +182,22 @@ for lab in protected:
         continue
     a = statement_block(old_txt[defined_old[lab]], lab)
     b = statement_block(new_txt[defined_new[lab]], lab)
+    if a != b and lab == "A2:weights":
+        # Theory manager 2026-12-09: item (d) may be removed in commit 2 (cited only by the superseded signed
+        # THM2.md Part C); the label, the opening and (a)-(c) must stay verbatim.
+        a_wo_d = re.sub(r"\\item\[\(d\)\].*?(?=\\end\{itemize\})", "", a)
+        if " ".join(a_wo_d.split()) == " ".join(b.split()):
+            print("NOTE 2d: A2:weights item (d) removed as approved; label, opening and (a)-(c) verbatim")
+            continue
     if a != b and lab in ("lem:B-des", "prop:B-conc"):
+        # R3 (approved coordination with Pod 1, 2026-12-09): item (v) is cut to its first clause, (DG) only; the (ND)
+        # clause and the sub-item (W) go. Nothing else may change.
+        a_r3 = re.sub(r"(\\abs\{S\\cup J\}\\le q'\$); \(ND\) is the condition.*?\\end\{itemize\}", r"\1.", a, count=1)
+        if a_r3 != a and a_r3 == b:
+            print("NOTE 2f: lem:B-des(v) cut to (DG) only as approved (R3); rest of the statement verbatim")
+            continue
+        if a_r3 != a:
+            a = a_r3
         pa, pb = des_part(a), des_part(b)
         if pa is not None and pb is not None:
             ta, tb = pa.split(), pb.split()
@@ -248,6 +266,24 @@ if inv_fail or deflines:
 else:
     print("OK 5: C_star >= 1, M_0star >= 16, c_H = 1/(4C_star^2), C_1 = 33/C_star^2 stated in A1_thm1.tex; no definition "
           "of C_star/C_X/C_ct mentions L (heuristic for (b)); (c), (d) and B_assumptions untouched follow from check 1")
+
+# 2e. Pod 3 relies on the notation of sec:B-posttools: the text from its heading to the first lemma is frozen.
+def posttools_intro(t):
+    t = strip_comments(t)
+    i = t.find("\\label{sec:B-posttools}")
+    if i < 0:
+        return None
+    j = t.find("\\begin{lemma}", i)
+    return " ".join(t[i:j].split())
+
+
+f_pt = D + "appendix/A0t_tools.tex"
+pa, pb = posttools_intro(old_txt.get(f_pt, "")), posttools_intro(new_txt.get(f_pt, ""))
+if pa is None or pa != pb:
+    fail = True
+    print("FAIL 2e: the sec:B-posttools notation (heading to first lemma) changed (Pod 3 depends on it)")
+else:
+    print("OK 2e: sec:B-posttools notation unchanged (Pod 3); Pod 3's 7 items are in the protected list")
 
 # 6. C_E under R2 (Theory manager, 2026-12-09; same rule as C_star): its printed dependence list stays as printed
 # (statements/remarks locked by check 1), no numeric value of C_E is printed anywhere, Lean statements byte-identical

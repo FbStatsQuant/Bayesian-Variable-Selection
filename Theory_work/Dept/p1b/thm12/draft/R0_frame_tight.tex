@@ -3,9 +3,10 @@ Fix $n\ge3$, $A\ge1$, $2\le p\le n^A$ and $(X,\theta^*)$ with $CX=X$, $\norm{X_j
 Write $\Sz=\supp\theta^*$, $\sz=|\Sz|\le K$, $\mu=X\theta^*$ and $\yr=\alpha^*\one+\mu+e$, with
 $e\sim\P_e=\Normal_n(0,I_n)$. In orthonormal contrasts (subscript $c$), $e_c\sim\Normal_N(0,I_N)$,
 $y_c=\mu_c+e_c$ has density $\mathsf f$, and $X_{c,S}$ has Gram matrix $G_S$ and column projection
-$P_S$ ($P_\emptyset=0$). Use Section~\ref{sec:B-posttools} with all $p$ columns retained. In these coordinates
-$Q^c_S=y_c^\top(I-\mathsf M_S)y_c=s_y^2Q_S$ for $y_c\ne0$ (almost surely). Write
-$b=b_0s_y^2=b_0\norm{y_c}^2/N$ and $\ell(S)=w(|S|)D_S^{-1/2}(2b+Q^c_S)^{-\nu}$ for all $S\subseteq\set p$.
+$P_S$ ($P_\emptyset=0$). Use Section~\ref{sec:B-posttools} with all $p$ columns retained.
+Write $\mathsf M_S=nX_{c,S}H_S^{-1}X_{c,S}^\top$ and $Q^c_S=y_c^\top(I_N-\mathsf M_S)y_c$.
+Put $b=b_0\norm{y_c}^2/N$. For $y_c\ne0$ (almost surely), $Q^c_S=s_y^2Q_S$ and
+$\ell(S)=w(|S|)D_S^{-1/2}(2b+Q^c_S)^{-\nu}$ for every $S\subseteq\set p$.
 The energy condition (E; $\mathsf B$) is $\norm\mu^2\le n\mathsf B$ for $\mathsf B\ge0$. The floor (F; $g_0,q$) assumes
 $\sz\le\min(q,K)$ and $\lmin(G_T)\ge g_0>0$ for $1\le |T|\le\min(q,p)$, with integer $q\ge1$. Put $c_D=g_0/(1+g_0)$.
 
@@ -23,10 +24,10 @@ prior shape to $h_0$. Rescaling $(\vartheta,\tau^2)$ to $(s_y\vartheta,s_y^2\tau
 the contrast likelihood $s_y^N\mathsf q(y_c)$, whose common factor cancels.
 \end{proof}
 \begin{lemma}[Comparisons]\label{A0r:comp}
-(a) For $D=S\cup\Sz$, $\ell(S)/\ell(D)\le(2p\sqrt{n+1})^j$ with $j=|D\setminus S|\le\sz$.
+(a) For $y_c\ne0$ and $D=S\cup\Sz$, $\ell(S)/\ell(D)\le(2p\sqrt{n+1})^j$ with $j=|D\setminus S|\le\sz$.
 \par(b) $Q^c_S\ge\norm{(I-P_S)y_c}^2$ for every $S$. For $D\supseteq\Sz$, $(I-P_D)y_c=(I-P_D)e_c$, so $Q^c_D\ge\norm{e_c}^2-\norm{P_De_c}^2$.
 \par(c) Under (F), such $D$ with $1\le|D|\le q$ have $Q^c_D\le\norm{(I-P_D)e_c}^2+\mathsf h$,
-where $\mathsf h=\mathsf r\norm{y_c}^2$, $\mathsf r=(1+1/g_0)/(n+1)$. For $D=\emptyset$,
+where $\mathsf h=\mathsf r\norm{y_c}^2$, $\mathsf r=(1+1/g_0)/(n+1)$. If $D=\Sz=\emptyset$,
 $Q^c_D=\norm{y_c}^2=\norm{e_c}^2$ and $D_\emptyset=1$.
 \par(d) Under (E), (F), $\norm{\theta^*}^2\le n\mathsf B/g_0$ and $Q^c_{\Sz}\le\norm{e_c}^2+\rho$, where
 $\rho=(\norm\mu^2+\norm{\theta^*}^2)/n\le\bar\rho=\mathsf B(1+1/g_0)$.

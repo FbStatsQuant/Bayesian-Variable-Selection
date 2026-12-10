@@ -1,5 +1,7 @@
 % A0e_design.tex -- random design: design events, window, Gram form of the lower isometry, design lemma
 % (unit T1_design.tex, D5: lem:B-des = prop:B-conc, ruling R6; citations by port/d5_cites.py).
+% Phase 1B, commit 2c (R3): lem:B-des(v) is (DG) only ((ND) and (W) removed); the cutoff m_n(t) and its window
+% bound are removed; Definition def:B-fd, reduced to (E) and (C), which lem:B-des(iv) names, is here.
 
 \subsubsection{Random design}\label{sec:B-design}
 
@@ -49,10 +51,9 @@ $\sqrt n/\log n\ge\sqrt{n_M}/\log n_M\ge M$ for $n\ge n_M$.
 In the setting of the design events, let $q\ge1$ be an integer and $q'=\min(q,p)$. On $\mathcal E_{\rm des}(q)$ every
 column is retained, and for every $T\subseteq\set p$ with $1\le\abs T\le q'$ and every $u\in\R^T$,
 \begin{equation}\label{eq:B-aux-centred}
-  u^\top G_Tu\ \ge\ \tfrac n4\,\lmin\{\Corr(x_T)\}\,\norm u^2 ,\qquad\text{that is,}\qquad
-  \lmin(G_T)\ge\tfrac n4\,\lmin\{\Corr(x_T)\}.
+  u^\top G_Tu\ \ge\ \tfrac n2\,(\Theta_Tu)^\top\Corr(x_T)\,(\Theta_Tu)\ \ge\ \tfrac n4\,\lmin\{\Corr(x_T)\}\,\norm u^2 .
 \end{equation}
-This holds on the event; no probabilistic hypothesis is used.
+In particular $\lmin(G_T)\ge\tfrac n4\,\lmin\{\Corr(x_T)\}$. This holds on the event; no probabilistic hypothesis is used.
 \end{lemma}
 
 \begin{proof}
@@ -65,12 +66,24 @@ that is $X_T=C\mathsf Z_T\Theta_T$; since $\mathsf Z^\top C\mathsf Z=\sum_i(\zet
 $G_T=n\Theta_T\hat\Sigma^\zeta_T\Theta_T$. Let $w\in\R^p$ equal $\Theta_Tu$ on $T$ and $0$ elsewhere, so $\abs{\supp w}\le q$,
 and put $a:=-w^\top\bar\zeta$. The variances are positive and finite, so $\E\zeta=0$ and
 $\Var(w^\top\zeta)=w_T^\top\Corr(x_T)w_T$. On $\mathcal E_2(q)$,
-\[
-  u^\top G_Tu=n\,w^\top\hat\Sigma^\zeta w=\sum_i(a+w^\top\zeta_i)^2\ge\tfrac n2\big\{a^2+\Var(w^\top\zeta)\big\}
-  \ge\tfrac n2\,w_T^\top\Corr(x_T)w_T\ge\tfrac n2\,\lmin\{\Corr(x_T)\}\norm w^2 ,
-\]
+\begin{align*}
+  u^\top G_Tu=n\,w^\top\hat\Sigma^\zeta w=\sum_i(a+w^\top\zeta_i)^2&\ge\tfrac n2\big\{a^2+\Var(w^\top\zeta)\big\}\\
+  &\ge\tfrac n2\,w_T^\top\Corr(x_T)w_T\ge\tfrac n2\,\lmin\{\Corr(x_T)\}\norm w^2 ,
+\end{align*}
+which contains the first inequality of~\eqref{eq:B-aux-centred}, as $w_T=\Theta_Tu$;
 and $\norm w^2=\sum_{j\in T}\{\Var(x_j)/\hat s_j^2\}u_j^2\ge\tfrac12\norm u^2$, because $\hat s_j^2\le2\Var(x_j)$ on $\mathcal E_1$.
 \end{proof}
+
+\begin{definition}[Energy and coefficient size]\label{def:B-fd}
+Let $X$ be a standardised design with all $p$ columns retained, $\theta^*\in\R^p$ and $\mu:=X\theta^*$. For constants
+$\mathsf B,\mathsf B'\ge0$:
+\begin{itemize}[leftmargin=6.2em,labelwidth=5.7em,labelsep=0.5em,align=left]
+  \item[(E; $\mathsf B$)] \emph{energy}: $\norm{\mu}^2\le n\mathsf B$;
+  \item[(C; $\mathsf B'$)] \emph{coefficient size}: $\norm{\theta^*}^2\le n\mathsf B'$.
+\end{itemize}
+In Lemma~\ref{lem:B-des}, $\theta^*=D_x\bstar$ and $\mu=C\Xr\bstar$; (E) is also the energy condition of
+Section~\ref{A0r:sec}.
+\end{definition}
 
 \begin{lemma}[Design events]\label{lem:B-des}\label{prop:B-conc}
 In the setting of the design events, let $q\ge1$ be an integer and $q'=\min(q,p)$.
@@ -103,12 +116,7 @@ On $\mathcal E_{\rm des}(q)$:
     units of $\sigs^2$; after Lemma~\ref{lem:B-scale} with $(a_\circ,\sigma_\circ)=(\alpha^*,\sigs)$ it is (E; $M_E$) and
     (C; $M_C$) for the unit-noise problem, with the same event $\mathcal E_0$.
   \item Under the hypothesis of~(iii): (DG) is the determinant bound \eqref{eq:B-des-dg} for all disjoint $S,J\subseteq\set p$ with
-    $\abs{S\cup J}\le q'$; (ND) is the condition (ND; $c_D,m$) for $\Sz$ and every integer $m\ge0$ with
-    $\min\{p,\sz+m\}\le q'$; and
-    \begin{itemize}
-      \item[(W)] if $q=q_n(M)$ with $M\ge1$, Assumption~A2 holds and $0\le t\le M\log n$, then
-        $\min\{p,\sz+m_n(t)\}\le q_n(M)$, so (ND; $c_D,m_n(t)$) holds.
-    \end{itemize}
+    $\abs{S\cup J}\le q'$.
 \end{enumerate}
 \end{lemma}
 
@@ -153,19 +161,4 @@ Multiplying these bounds (with the empty product for $J=\emptyset$) gives (DG),
 \begin{equation}\label{eq:B-des-dg}
   D_{S\cup J}/D_S\ge\{c_D(n+1)\}^{\abs J}.
 \end{equation}
-For $1\le j\le\min(m,p-\sz)$, each $j$-set $J$ disjoint from $\Sz$ has $\abs{\Sz\cup J}\le\min(p,\sz+m)\le q'$.
-Thus $(D_{\Sz}/D_{\Sz\cup J})^{1/2}\le\{c_D(n+1)\}^{-j/2}$, and averaging over $J$ gives (ND; $c_D,m$).
-For (W), the deterministic bound~\eqref{eq:B-cutoff-window} below gives $\sz+m_n(t)\le s+m_n(M\log n)\le\lceil C_qM\log n\rceil$.
-Taking the minimum with $p$ permits (ND) at $m=m_n(t)$.
 \end{proof}
-
-Under A2, for every $p\le n^A$, the cutoff~\eqref{eq:B-mnt} is nondecreasing in $t$ and satisfies the deterministic bound
-\begin{equation}\label{eq:B-cutoff-window}
-  s+m_n(M\log n)\le\lceil C_qM\log n\rceil \qquad(n\ge2,\ M\ge1).
-\end{equation}
-Indeed, the ceiling and the minimum with $K$ preserve monotonicity. Write $h=\log n/\log2\ge1$.
-Using $\sz\le s$, $\log(2p)\le\log2+A\log n$, $\log(n+1)\le2\log n$ and $\lceil u\rceil\le u+1$ in~\eqref{eq:B-mnt} gives
-\[
-  s+m_n(M\log n)\le3s+1+(sA+s+2+3M)h\le(sA+4s+6)Mh\le C_qM\log n,
-\]
-where $C_q\log2=2sA+4s+8$.

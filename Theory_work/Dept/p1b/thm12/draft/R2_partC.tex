@@ -1,28 +1,31 @@
-% R2_partC.tex -- Phase 1B, Pod 2, commit 2, route change R2 (DRAFT; this file edits nothing in Manuscript/).
-% I.   Drop-in replacement for Part C of Manuscript/jrssb_draft/appendix/A2_thm2.tex: from
-%      "\subsubsection{Part C. The fixed-design core}\label{A2:partC}" up to, not including, the Part D heading.
-% II.  The edit of the design section (A0e) that R2 needs: the quadratic-form Gram inequality (PRECHECK I5).
-% III. Part B edits forced by R2.   IV. Part D edits forced by R2.   V. Opening of Section A.3.
-%      II--V are OLD -> NEW snippets; the NEW text is between \iffalse ... \fi, ready to paste.
+% R2_partC.tex -- Phase 1B, Pod 2, commit 2, route change R2 (DRAFT v2; this file edits nothing in Manuscript/).
+% v2 (2026-12-09): gating review REVIEW_R0R2.md applied (findings 2, 3, 4, 5, 6, 7); frame = draft/R0_frame_tight.tex;
+% every OLD anchor re-aligned with HEAD (manuscript as of commit 1b, 7c63018d). Line numbers below are HEAD lines.
+% I.   Drop-in replacement for Part C of Manuscript/jrssb_draft/appendix/A2_thm2.tex: lines 116--382, from
+%      "\subsubsection{Part C. The fixed-design core}\label{A2:partC}" to the "\end{proof}" of Proposition A2:FD
+%      (the two comment lines "% A2s_4_partD ..." and the Part D heading stay).
+% II.  Design section (A0e_design.tex): the quadratic-form Gram inequality is added to the statement of lem:B-gram.
+% III. Part B edits forced by R2.   IV. Part D edits forced by R2.   V. Opening of Section A.3 (roadmap, size cutoff).
+% VI.  Tools (A0t_tools.tex): item (d) of Lemma A2:weights and its proof are removed.
+%      II--V are OLD -> NEW snippets; the NEW text is between \iffalse and \fi, ready to paste.
 %
-% Frame: draft/R0_frame.tex as of 2026-12-09 (labels A0r:sec, A0r:comp(a)-(e), A0r:noise, A0r:test(a)-(c); notation
-% y_c, e_c, mu_c, X_{c,S}, Q^c_S, b, ell, \mathsf h, \bar{\mathsf h}, c_D, \mathsf D_n, \mathcal H_x(\bar d)).
-% Commit 1 (Z1, Z2): A_n := E^+_des(q_n(1)), M_E = 2 kappa-bar; Gram bound = Lemma lem:B-gram, display eq:B-aux-centred.
+% Frame (R0_frame_tight.tex): A0r:sec (setting; (E; B); (F; g_0,q), which includes s_0 <= min(q,K)), A0r:joint,
+% A0r:comp(a)-(e), A0r:noise ((N1), (N2), scale), A0r:test(a)-(c). Notation y_c, e_c, mu_c, Q^c_S, b, ell, \mathsf h,
+% \bar{\mathsf h}, c_D, \mathsf D_n, kappa, c_den, \mathcal H_x(\bar d).
 %
 % Statements, assumptions and printed constants are untouched: C_*, j_0, c_0 (both branches), C_sel = 4 sqrt(c_0), C_q,
 % n_{C_q+1}, C_E, n_E, K_eps = C_E/eps. Labels kept: A2:partC, A2:FD, A2:ongood, A2:supersums, A2:sagainst, A2:eq:C.1--C.3
-% (new content). Labels removed: R2_NOTES.md section 2 (none has a consumer outside A2_thm2.tex).
+% (new content). Labels removed: R2_NOTES.md section 2 (none has a consumer outside A2_thm2.tex). Manager's ruling
+% (2026-12-09): item (d) of Lemma A2:weights and its proof are removed in commit 2 (section VI); the label, the
+% opening sentence and (a)--(c) stay verbatim (lock_check.py, "NOTE 2d").
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% I. NEW PART C
+% I. NEW PART C (replaces A2_thm2.tex 116--382)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsubsection{Part C. The fixed-design core}\label{A2:partC}
 
-\textbf{Setting of Part C.} The setting and the notation are those of Section~\ref{A0r:sec}: a fixed design $(X,\theta^*)$ with
-$2\le p\le n^A$ and $s_0=|S_0|\le K$, unit Gaussian noise $e$ with $P_e$, $E_e$, the contrast coordinates $y_c=\mu_c+e_c$, the
-projections $P_S$, and $b$, $Q^c_S$, $\ell(S)$ for every $S\subseteq[p]$ (inside $\Omega$ or not). Write
-$\pi(S):=\Pi_{X,\theta^*,e}(S)$ for the posterior of the models, defined when $y_c\ne0$; $\{y_c=0\}$ is $P_e$-null, all bounds of
-Part C are for $y_c\ne0$, and the null event does not affect expectations. Recall that, for $S,T\subseteq[p]$,
+\textbf{Setting of Part C.} Use the fixed design and contrasts of Section~\ref{A0r:sec}, and write $\pi(S)$ for the model posterior and $P_e$, $E_e$ for the law of the noise $e$.
+On $y_c\ne0$, the score definition and Lemma~\ref{A0r:joint} give, for $S,T\subseteq[p]$,
 \[\frac{\ell(S)}{\ell(T)}=\frac{w(|S|)}{w(|T|)}\Big(\frac{D_T}{D_S}\Big)^{1/2}\Big(\frac{2b+Q^c_T}{2b+Q^c_S}\Big)^\nu,\qquad
 \pi(S)=\frac{\ell(S)}{\sum_\Omega\ell}\le\frac{\ell(S)}{\ell(S_0)}\ \ (S\in\Omega).\tag{C.1}\label{A2:eq:C.1}\]
 Fix an integer $s_0\ge1$, $A\ge1$, $M\ge0$, $g_0>0$, $C_w\ge1$ and
@@ -37,9 +40,9 @@ $J^\circ\subseteq S_0$, and:
 \item (SIG) $\min_{\gamma\in\mathbb R^S}\|\mu-X_S\gamma\|^2\ge4c\log n$ for every $S\subseteq[p]$ with $S\not\supseteq J^\circ$,
 $|S\setminus S_0|\le j_0$ and $|S\cup S_0|\le q$.
 \end{itemize}
-So $1\le s_0\le\min(q,K)$, and (SIG) is empty when $J^\circ=\emptyset$. Put
+So $1\le s_0\le\min(q,K)$, as the floor condition of the frame requires, and (SIG) is empty when $J^\circ=\emptyset$. Put
 \[Z^{\rm(iv)}:=\pi(S\not\supseteq J^\circ),\qquad Z^{\rm(i)}:=1-\pi(S_0),\]
-both set to 1 on $\{y_c=0\}$. For a fixed $J^\circ$ they are Borel functions of $(X,\theta^*,e)$: finite sums and ratios of
+both set to 1 on the $P_e$-null event $\{y_c=0\}$; all bounds of Part C are for $y_c\ne0$. For a fixed $J^\circ$ they are Borel functions of $(X,\theta^*,e)$: finite sums and ratios of
 continuous functions on $\{y_c\ne0\}$, with $S_0$ given by finitely many Borel conditions on $\theta^*$.
 
 \begin{proposition}[fixed-design bound]\label{A2:FD}
@@ -116,7 +119,7 @@ $\nu/N=(n+2a_0)/(2N)$, the last factor is at most $\exp\{\frac{\upsilon_n}2(\chi
 $e^{2\epsilon_n}\le4$ reads $(\upsilon_n-1)\mathsf B_A\log n\le\log4$ and $\mathsf B_A\log n\ge2$; so
 $e^{\upsilon_n\mathsf h/2}\le e^{\bar{\mathsf h}}$ (Lemma~\ref{A2:ongood}(b)). And $\chi^2_J\le\|P_De_c\|^2\le\tau_j$
 ($P_D-P_{S_0}\preceq P_D$; Lemma~\ref{A2:ongood}(c)), so $e^{\upsilon_n\chi^2_J/2}\le e^{\chi^2_J/2}e^{(\upsilon_n-1)\tau_j/2}=e^{\chi^2_J/2}e^{j\epsilon_n}$.
-Hence, for every $e$,
+Hence, taking the left side to be zero off $H$, for every $e$,
 \[\mathbf 1_H\,\frac{\ell(D)}{\ell(S_0)}\ \le\ e^{\bar{\mathsf h}}\,\frac{w(s_0+j)}{w(s_0)}\,[c_D(n+1)]^{-j/2}\,e^{j\epsilon_n}\,e^{\chi^2_J/2}\,\mathbf 1\{\chi^2_J\le\tau_j\}.\tag{C.3}\label{A2:eq:C.3}\]
 \emph{Expectation.} The right side of (\ref{A2:eq:C.3}) is a deterministic weight times a function of $\chi^2_J$ alone; no independence
 of $H$ and $\chi^2_J$ is used. By Lemma~\ref{A2:chisq}(b) at the dimension $j$ of the increment,
@@ -169,8 +172,9 @@ Z^{\rm(i)}\le\mathbf 1_{H^c}+\mathbf 1_H\,\pi(\mathcal L)+\mathbf 1_H\,\pi(\math
 
 \emph{Sizes.} If $q=p$, $\mathcal L$ is empty. Otherwise $2^q\ge n^{s_0(A+1)+1}$ by (W), and every $S\in\mathcal L$ has
 $|S|\ge|D(S)|-s_0>q-s_0\ge0$, so $\sum_{S\in\mathcal L}w(|S|)\le\sum_{k>q-s_0}\binom pkw(k)\le2^{s_0-q}$ (Lemma~\ref{A0t:weights}(a)).
-Lemma~\ref{A0r:test}(c) applies with the model set $\mathcal L$ and the set $\mathcal G:=\mu_c+H$ of values of $y_c$ (closed, with
-$b\in[b_-,b_+]$ on it); with its bound on $\mathsf D_n$ and $(2p)^{s_0}(n+1)^{s_0/2}\le n^{s_0(A+1)}$:
+Let $\mathcal G\subseteq\mathbb R^N$ consist of the $x$ for which (N1) and (N2) hold with $e_c=x-\mu_c$.
+This set is closed, $\{y_c\in\mathcal G\}=H$, and $b_-\le b_0\|x\|^2/N\le b_+$ throughout $\mathcal G$.
+Apply Lemma~\ref{A0r:test}(c) to $\mathcal L,\mathcal G$ and use $(2p)^{s_0}(n+1)^{s_0/2}\le n^{s_0(A+1)}$:
 \[E_e\big[\mathbf 1_H\,\pi(\mathcal L)\big]\le\mathsf D_n\,2^{s_0-q}\le\frac{2^{s_0+1}\kappa^2}{c_{\rm den}}\,n^{1/2+s_0(A+1)}\,2^{-q}\le\frac{2^{s_0+1}\kappa^2}{c_{\rm den}}\,n^{-1/2},\]
 where $\kappa$ and $c_{\rm den}$ are the constants of Lemma~\ref{A0r:test}; they depend only on $(M,g_0)$.
 
@@ -178,7 +182,7 @@ where $\kappa$ and $c_{\rm den}$ are the constants of Lemma~\ref{A0r:test}; they
 $D=D(S)=S_0\cup J'(S)$, $|J'(S)|\le q-s_0$. A given completion arises from at most $2^{s_0}$ models $S$ (choose $S\cap S_0$). If
 $|J'(S)|\le j_0$, the first factor is at most $e^{2\bar{\mathsf h}}n^{-2}$ on $H$ (Lemma~\ref{A2:sagainst}), and the second factors of
 the distinct completions add up to at most $1+\Xi_{>0}$ (the 1 is for $J'=\emptyset$). If $|J'(S)|>j_0$, the first factor is at
-most $(2p)^{s_0}(n+1)^{s_0/2}$ (Lemma~\ref{A0r:comp}(a), for every data set), and the second factors add up to at most
+most $(2p\sqrt{n+1})^{s_0}=(2p)^{s_0}(n+1)^{s_0/2}$ (Lemma~\ref{A0r:comp}(a), for $y_c\ne0$), and the second factors add up to at most
 $\Xi_{>j_0}$. With (\ref{A2:eq:C.1}), on $H$,
 \[\pi(\mathcal U)\le\sum_{S\in\mathcal U}\frac{\ell(S)}{\ell(S_0)}\le2^{s_0}e^{2\bar{\mathsf h}}n^{-2}\big(1+\Xi_{>0}\big)+2^{s_0}(2p)^{s_0}(n+1)^{s_0/2}\,\Xi_{>j_0}.\]
 
@@ -189,63 +193,50 @@ and $\frac{j_0+1}2\ge s_0(A+\frac12)+1$,
 the last step because $u^{j_0/2}e^{-u/2}\le(j_0/e)^{j_0/2}$ for $u=\log n>0$. With $1/n$, $n^{-1/2}$, $n^{-2}\le r_n$, every term of the
 two bounds on the losses has expectation at most a constant times $r_n$; the constants depend only on $(s_0,A,M,g_0)$,
 through $\kappa^2/c_{\rm den}$, $c_\varrho$, $K_{s_0,0}$, $K_{s_0,j_0}$ and powers of $e^{\bar{\mathsf h}}$ up to the third. The superset
-term $E_e[\mathbf 1_H\Xi_{>0}]$ is the only one of order $r_n$; the others are $O(n^{-1/2})$. Let $C_{\rm FD}$ be the sum of these
-constants and $n_{\rm FD}:=n_0$.
+term is $O(r_n)$ and every other contribution is $O(n^{-1/2})$. Let $C_{\rm FD}$ be the sum of these constants and $n_{\rm FD}:=n_0$.
 
 \end{proof}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% II. DESIGN SECTION (A0e_design.tex): THE QUADRATIC-FORM GRAM INEQUALITY, ADDED IN COMMIT 2 (PRECHECK I5)
+% II. DESIGN SECTION (A0e_design.tex, HEAD lines 48--73): THE QUADRATIC-FORM GRAM INEQUALITY
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % R2 needs  u^T G_T u >= (n/2) (Theta_T u)^T Corr(x_T) (Theta_T u)  (the sample standard deviations must cancel:
 % with the floor  lambda_min(G_T) >= (n/4) lambda_min Corr(x_T)  alone, (SIG) would hold with c log n, not 4c log n,
-% and the fit step of Lemma A2:sagainst fails for c just above 4 C_*). Frozen Lean exports the floor only
-% (Design/B2.lean, gram_floor_one); the quadratic form is its internal step hS. So commit 1 keeps the floor form and
-% commit 2 states the quadratic form. Host of the statement: Lemma lem:B-gram in the working tree (the brief's
-% "lem:B-des(vi)"); the snippet is written for lem:B-gram and reads the same as an item (vi) of lem:B-des.
+% and the fit step of Lemma A2:sagainst fails for c just above 4 C_*). HEAD states Lemma lem:B-gram in the floor form
+% only (what frozen Lean exports: Design/B2.lean, gram_floor_one); its proof already passes through the quadratic form.
 %
-% A-1. Statement.
-%   OLD (commit 1, floor form): on $\mathcal E_{\rm des}(q)$ every column is retained, and for every $T$ with $1\le\abs T\le q'$:
-%        $\lmin(G_T)\ge\tfrac n4\,\lmin\{\Corr(x_T)\}$.
-%   NEW (paste; this is also the text of the working tree on 2026-12-09, so if commit 1 lands that text, A-1 and A-2
-%        are no-ops and only the Lean hand-off of R2_NOTES.md section 5 remains):
+% A-1. Statement of lem:B-gram: replace the display (A0e_design.tex 51--54); the rest of the statement is verbatim.
+%   OLD:
+%     \begin{equation}\label{eq:B-aux-centred}
+%       u^\top G_Tu\ \ge\ \tfrac n4\,\lmin\{\Corr(x_T)\}\,\norm u^2 ,\qquad\text{that is,}\qquad
+%       \lmin(G_T)\ge\tfrac n4\,\lmin\{\Corr(x_T)\}.
+%     \end{equation}
+%   NEW (paste):
 \iffalse
-\begin{lemma}[Gram form of the lower isometry]\label{lem:B-gram}
-In the setting of the design events, let $q\ge1$ be an integer and $q'=\min(q,p)$. On $\mathcal E_{\rm des}(q)$ every
-column is retained, and for every $T\subseteq\set p$ with $1\le\abs T\le q'$ and every $u\in\R^T$,
 \begin{equation}\label{eq:B-aux-centred}
-  u^\top G_Tu\ \ge\ \tfrac n2\,(\Theta_Tu)^\top\Corr(x_T)\,(\Theta_Tu)\ \ge\ \tfrac n4\,\lmin\{\Corr(x_T)\}\,\norm u^2 .
+  u^\top G_Tu\ \ge\ \tfrac n2\,(\Theta_Tu)^\top\Corr(x_T)\,(\Theta_Tu)\ \ge\ \tfrac n4\,\lmin\{\Corr(x_T)\}\,\norm u^2 ;\qquad
+  \text{in particular}\quad\lmin(G_T)\ge\tfrac n4\,\lmin\{\Corr(x_T)\}.
 \end{equation}
-This holds on the event; no probabilistic hypothesis is used.
-\end{lemma}
 \fi
-% A-2. Proof line for the first inequality (it is the chain eq:B-aux-centred of main before its last two steps).
-%   NEW (paste, in the proof, before the floor):
-\iffalse
-On $\mathcal E_1$ every $\hat s_j>0$, so $p_{\mathrm{ret}}=p$, and $X_T=C\mathsf Z_T\Theta_T$ by~\eqref{eq:B-aux-zeta}, so
-$G_T=n\Theta_T\hat\Sigma^\zeta_T\Theta_T$. Let $w\in\R^p$ equal $\Theta_Tu$ on $T$ and $0$ elsewhere, so $\abs{\supp w}\le q$, and put
-$a:=-w^\top\bar\zeta$. As $\E\zeta=0$, $\Var(w^\top\zeta)=w_T^\top\Corr(x_T)w_T$. On $\mathcal E_2(q)$,
-\[
-  u^\top G_Tu=n\,w^\top\hat\Sigma^\zeta w=\sum_i(a+w^\top\zeta_i)^2\ge\tfrac n2\big\{a^2+\Var(w^\top\zeta)\big\}\ge\tfrac n2\,(\Theta_Tu)^\top\Corr(x_T)(\Theta_Tu).
-\]
-The floor follows: $w_T^\top\Corr(x_T)w_T\ge\lmin\{\Corr(x_T)\}\norm w^2$ and
-$\norm w^2=\sum_{j\in T}\{\Var(x_j)/\hat s_j^2\}u_j^2\ge\tfrac12\norm u^2$, because $\hat s_j^2\le2\Var(x_j)$ on $\mathcal E_1$.
-\fi
+% A-2. Retain the proof of lem:B-gram in A0e_design.tex verbatim, including eq:B-aux-zeta.
+% Its displayed chain already proves both inequalities in the new statement (A-1): the chain reaches
+% (n/2) w_T^T Corr(x_T) w_T with w_T = Theta_T u (first inequality), then the floor (second).
+% The existing citations of lem:B-gram for the floor (proof of lem:B-des, item (iii)) are unaffected.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% III. PART B EDITS FORCED BY R2 (against the commit-1 working-tree text of Lemma A2:design; OLD -> NEW)
+% III. PART B EDITS FORCED BY R2 (A2_thm2.tex at HEAD, Lemma A2:design, lines 58--115; OLD -> NEW)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% B-1. Statement, display of the constants.
+% B-1. Statement, display of the constants (line 61).
 %   OLD: \[q_n:=\min\{p,\lceil C_q\log n\rceil\},\qquad\mathcal A_n:=\mathcal E^+_{\rm des}(q_n),\qquad\varphi_0:=\frac\varphi2,\qquad c:=\frac{C_\beta^2}{16}.\]
 %   NEW: \[q_n:=\min\{p,\lceil C_q\log n\rceil\},\qquad\mathcal A_n:=\mathcal E^+_{\rm des}(q_n),\qquad c:=\frac{C_\beta^2}{16}.\]
 %
-% B-2. Statement, items (iii), (iv), (vi), (vii). Items (o), (i), (ii) are unchanged; the lettering
-%   "(o), (i)--(iv), (vi), (vii): there is no item (v)" of the opening stays true.
-%   OLD (iii): (F$_\lambda$) ... $\ge(n-1)\varphi_0^2$ for $|J|\le j_0$ ...; and $0<\varphi_0\le\frac12$.
-%   OLD (iv):  (F$_w$) ... $\ge g_0$ for $|J|\le m^\sharp_n$ ($m^\sharp_n$: Lemma A2:weights(d), or $m_n(0)$ after Z2).
-%   OLD (vi):  $\theta^{*2}_j\ge b_j^2/2$ ...; $J_n\subseteq J^{\rm samp}_n(c)$ ...; BM($c$).
-%   OLD (vii): ... $(X,\theta^*)$ and $J^{\rm samp}_n(c)$ are Borel functions of $X^r$; $J_n$ is deterministic.
-%   NEW (paste in place of the four items):
+% B-2. Statement, items (iii), (iv), (vi), (vii) (lines 73--82). Items (o), (i), (ii) (lines 66, 71, 72) are unchanged; the
+%   sentence of the opening "lettered (o), (i)--(iv), (vi), (vii): there is no item (v)" (line 27) stays true.
+%   OLD (iii), 73--74: "\item[(iii)] (F$_\lambda$) $\lambda_{\min}(G_{S_0\cup J})\ge(n-1)\varphi_0^2$ for every ... and $0<\varphi_0\le\frac12$."
+%   OLD (iv),  75--76: "\item[(iv)] (F$_w$) ... with $|J|\le m^\sharp_n$, where $m^\sharp_n$ is the size cutoff (\ref{A2:eq:cut}) for $(n,p,s_0)$."
+%   OLD (vi),  77--80: "\item[(vi)] $\theta^{*2}_j\ge b_j^2/2$ for every $j$. ... \textbf{BM($c$)}: $\min_{j\in S_0}\theta^{*2}_j\ge c\log n/(n\varphi_0^2)$."
+%   OLD (vii), 81--82: "\item[(vii)] $\mathcal A_n\in\sigma(X^r)$; ... $J^{\rm samp}_n(c)$ are Borel functions of $X^r$; $J_n$ is deterministic."
+%   NEW (paste in place of lines 73--82):
 \iffalse
 \item[(iii)] (F; $g_0,q_n$) $\lambda_{\min}(G_T)\ge g_0$ for every $T\subseteq[p]$ with $1\le|T|\le q_n$.
 \item[(iv)] (W) $s_0\le q_n\le\min\{p,(C_q+1)\log n\}$, and either $q_n=p$ or $2^{q_n}\ge n^{s_0(A+1)+1}$.
@@ -255,10 +246,12 @@ If A7$'$(b) holds at this $n$ with this $C_\beta$, then $J_n=S_0$.
 \item[(vii)] $\mathcal A_n\in\sigma(X^r)$; on $\{p_{\rm ret}=p\}$, $(X,\theta^*)$ is a Borel function of $X^r$; $q_n$ and $J_n$ are deterministic.
 \fi
 %
-% B-3. Proof. The paragraph "(o), (i), (ii)" stays (it records $s_0\le q_n$ from (P$^+$)).
-%   DELETE: the paragraph "\emph{Size check for (iii) and (iv).} ..." (its $m^\sharp_n$ half has no use; its first half
-%           becomes one sentence at the end of (vi) below).
-%   OLD (iii), (iv), (vi), (vii): as in the working tree.
+% B-3. Proof (lines 87--115). The paragraph "(o), (i), (ii)" (88--94) stays; it records $s_0\le q_n$ from (P$^+$).
+%   DELETE lines 96--99: the paragraph "\emph{Size check for (iii) and (iv).} Put $h:=\log n/\log2$, ... whenever $|J|\le j_0$
+%           or $|J|\le m^\sharp_n$." (its cutoff half, with \eqref{eq:B-cutoff-window}, has no use; its first half becomes
+%           one sentence at the end of (vi) below).
+%   REPLACE lines 101--113 (the paragraphs "(iii) Let $|J|\le j_0$ ...", "(iv) Let $|J|\le m^\sharp_n$ ...",
+%           "(vi) On $\mathcal E_1$, ...", "(vii) $\mathcal E_1$ and $\mathcal E_0$ ...") by
 %   NEW (paste):
 \iffalse
 (iii) Lemma~\ref{lem:B-des}(iii), with A5 at this $n$ on every $T$ with $1\le|T|\le q_n$: $\lambda_{\min}(G_T)\ge c_\psi/4\ge g_0$.
@@ -283,11 +276,12 @@ $|S\setminus S_0|\le j_0$: $s_0+j_0\le(2A+2)s_0+2\le C_q\log n$, and $|S\cup S_0
 \fi
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% IV. PART D EDITS FORCED BY R2 (against the commit-1 working-tree text; OLD -> NEW). Steps 1, 5--8 and (M) are
+% IV. PART D EDITS FORCED BY R2 (A2_thm2.tex at HEAD, lines 403--431; OLD -> NEW). Steps 1, 5--8 and (M) are
 %     untouched; (D.1), C_E := C^\circ+1, n_E := max{3, 2s, n_B, n^\circ, n_{A,L}} and every index stay verbatim.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% D-1. Steps 2--3, from "Let $\mathcal A_n$, $q_n$, $n_B$ and $(M_E,\varphi_0,g_0,c)$ be as in ..." to
-%      "... BM($c$) is (vi), and $c>c_0(s,A)\ge L_*(s_0,A)$ by (vi)."
+% D-1. Steps 2--3, lines 404--410: from "Let $\mathcal A_n$, $q_n$, $n_B$ and $(M_E,\varphi_0,g_0,c)$ be as in" to
+%      "(F$_w$) are (ii), (iii), (iv), BM($c$) is (vi), and $c>c_0(s,A)\ge L_*(s_0,A)$ by (vi)." The rest of line 410
+%      ("Also on $\mathcal A_n$, $p_{\rm ret}=p$ ...") and lines 411--414 stay.
 %   NEW (paste):
 \iffalse
 Let $\mathcal A_n$, $q_n$, $n_B$ and $(M_E,g_0,c)$ be as in Lemma~\ref{A2:design} and before it, and let
@@ -298,7 +292,7 @@ the constants $(s_0,A,M_E,g_0,c,C_w)$, $C_w:=C_q+1$:
 Indeed $X$ is centred with $\|x_j\|^2=n-1$, $2\le p\le n^A$ (A3), $|\operatorname{supp}\theta^*|=s_0\le K$ by (i), $J_n\subseteq S_0$,
 (E; $M_E$), (F; $g_0,q_n$), (W), (SIG) for $J^\circ=J_n$ are (ii), (iii), (iv), (vi), and $c>c_0(s,A)\ge L_*(s_0,A)$ by (vi).
 \fi
-% D-2. Steps 2--3, the display of the losses and the two sentences after it.
+% D-2. Steps 2--3, lines 415--417: the display of the losses and the two sentences after it.
 %   OLD: \[Z^{(b)}_n=Z^{\rm(i)}(X,\theta^*,e),\qquad Z^{(a)}_n=\pi_{X,\theta^*,e}(S\not\supseteq J_n)\le Z^{\rm(iv)}(X,\theta^*,e),\]
 %        the inequality because $J_n\subseteq J^{\rm samp}_n(c)$ (Lemma A2:design(vi)). By A1, $e$ is independent of $X^r$, hence of
 %        $\mathcal A_n$, $(X,\theta^*)$ and $J^{\rm samp}_n(c)$, which are functions of $X^r$ (Lemma A2:design(vii)).
@@ -308,17 +302,16 @@ Indeed $X$ is centred with $\|x_j\|^2=n-1$, $2\le p\le n^A$ (A3), $|\operatornam
 By A1, $e$ is independent of $X^r$, hence of $\mathcal A_n$ and $(X,\theta^*)$, which are functions of $X^r$; $q_n$ and $J_n$ are
 deterministic (Lemma~\ref{A2:design}(vii)).
 \fi
-% D-3. Step 4, first sentence and the sentence after the display of $C^\circ$, $n^\circ$.
-%   OLD: ... the constants of Proposition A2:FD for $(s_0',A,M_E,\varphi_0,g_0,c)$ (admissible since ...) ...
-%        They depend only on $(s,A,\bar\kappa,\varphi,c_\psi,C_\beta)$.
-%   NEW: ... the constants of Proposition~\ref{A2:FD} for $(s_0',A,M_E,g_0,c,C_q+1)$ (admissible since
-%        $c>c_0(s,A)\ge L_*(s_0',A)$) ...
-%        They depend only on $(s,A,\bar\kappa,c_\psi,C_\beta)$: $C^\circ$ through $\bar{\mathsf h}=3(2\bar\kappa+1)(1+8/c_\psi)$, among others.
-%   The sentence "which depend only on $(s,A,L,c_\psi,\bar\kappa,\varphi,C_\beta)$" for $C_E$, $n_E$ is kept VERBATIM: it is
-%   the list of the statement; the new $C_E$ carries the factor $e^{3\bar{\mathsf h}}$, a function of $(\bar\kappa,c_\psi)$, and no
-%   longer depends on $\varphi$; a function of a sublist is a function of the list.
-% D-4. Step 4, after the display of $\Psi_n$.
-%   OLD: by Proposition A2:FD at the support size $s_0(n)$; the same holds for $Z^{(b)}_n$ with $Z^{\rm(i)}$ at every such $n$ at
+% D-3. Step 4, line 421 and line 423.
+%   OLD 421: of Proposition~\ref{A2:FD} for $(s_0',A,M_E,\varphi_0,g_0,c)$ (admissible since $c>c_0(s,A)\ge L_*(s_0',A)$), and put
+%   NEW 421: of Proposition~\ref{A2:FD} for $(s_0',A,M_E,g_0,c,C_q+1)$ (admissible since $c>c_0(s,A)\ge L_*(s_0',A)$), and put
+%   OLD 423, first sentence: They depend only on $(s,A,\bar\kappa,\varphi,c_\psi,C_\beta)$.
+%   NEW 423, first sentence: They depend only on $(s,A,\bar\kappa,c_\psi,C_\beta)$.
+%   Line 430, "which depend only on $(s,A,L,c_\psi,\bar\kappa,\varphi,C_\beta)$" for $C_E$, $n_E$, is kept VERBATIM: it is the
+%   list of the statement. The proof bound for $C_E$ includes a term proportional to $e^{3\bar{\mathsf h}}$,
+%   $\bar{\mathsf h}=3(2\bar\kappa+1)(1+8/c_\psi)$, and does not involve $\varphi$; a function of a sublist is a function of the list.
+% D-4. Step 4, lines 427--428.
+%   OLD: by Proposition~\ref{A2:FD} at the support size $s_0(n)$; the same holds for $Z^{(b)}_n$ with $Z^{\rm(i)}$ at every such $n$ at
 %        which A7$'$(b) holds.
 %   NEW: by Proposition~\ref{A2:FD} at the support size $s_0(n)$, the window $q_n$ and $J^\circ=J_n$; the same holds for
 %        $Z^{(b)}_n$ with $Z^{\rm(i)}$ at every such $n$ at which A7$'$(b) holds, since then $J_n=S_0$.
@@ -326,24 +319,62 @@ deterministic (Lemma~\ref{A2:design}(vii)).
 %      stays true (the proof ends with "let $C_{\rm FD}$ be the sum of these constants").
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% V. OPENING OF SECTION A.3 (roadmap sentences that name removed objects; against the commit-1 working tree)
+% V. OPENING OF SECTION A.3 (A2_thm2.tex at HEAD, lines 1--49)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% O-1. "Plan", the sentences on Part B and Part C.
-%   OLD: ... the standardised design has bounded energy (E), a fixed floor on $S_0$ plus at most $j_0$ nulls (F$_\lambda$), a floor
-%        $g_0$ on $S_0$ plus at most $m^\sharp_n$ nulls (F$_w$) and, under A7$'$(b), the sample beta-min BM($c$). Part C: for every
-%        such fixed design and independent unit Gaussian noise, the posterior mass of the models that miss a strong predictor,
-%        and under BM($c$) of all wrong models, is at most $C_{\rm FD}r_n$ in expectation at each $n\ge n_{\rm FD}$ (Proposition A2:FD).
+% O-1. "Plan", lines 14--21: from "On this event, A6 bounds the" to "(Proposition~\ref{A2:FD})." The sentences before
+%      (Part A; "Part B specialises the design event ... by A1--A4.") and after ("Part D: Step 1 removes ...") stay.
+%   OLD: On this event, A6 bounds the signal energy, A7$'$(a) gives the strong Gram floor on the true support augmented by at
+%        most $j_0$ null predictors, and A5 gives the weak Gram floor up to the size cutoff defined below. Under A7$'$(b) the
+%        sample coefficients also satisfy the beta-min condition of Lemma~\ref{A2:design}(vi). Part C: for every such fixed
+%        design and independent unit Gaussian noise, the posterior mass of the models that miss a strong predictor, and under
+%        the sample beta-min condition of all wrong models, is at most $C_{\rm FD}r_n$ in expectation at each $n\ge n_{\rm FD}$
+%        (Proposition~\ref{A2:FD}).
 %   NEW (paste):
 \iffalse
-the standardised design has bounded energy (E), the floor $g_0$ on every set of the window $q_n$ (F), and every model that
-misses a strong predictor and adds at most $j_0$ nulls loses a signal of at least $4c\log n$ (SIG).
+On this event, A6 bounds the
+signal energy, A5 gives the Gram floor $g_0$ on every set of the window $q_n$, and A7$'$(a) gives the signal condition
+of Lemma~\ref{A2:design}(vi): every model that misses a strong predictor and adds at most $j_0$ null predictors loses
+a signal of at least $4c\log n$. Under A7$'$(b) every true predictor is strong.
 Part C: for every such fixed design and independent unit Gaussian noise (the frame of Section~\ref{A0r:sec}), the posterior
 mass of the models that miss a strong predictor, and of all wrong models when every true predictor is strong, is at most
 $C_{\rm FD}r_n$ in expectation at each $n\ge n_{\rm FD}$ (Proposition~\ref{A2:FD}); the models are split by whether their completion
 $S\cup S_0$ fits the window.
 \fi
-% O-2. "Where each assumption enters".
-%   OLD: ... A5 gives (F$_w$); A6 gives (E); A7$'$(a) gives (F$_\lambda$) and enters BM($c$); A7$'$(b) gives BM($c$)
-%        (Lemma A2:design(vi), Step 6) and, through its threshold, defines $J_n$ for (a).
-%   NEW: ... A5 gives (F); A6 gives (E); A7$'$(a) gives (SIG) (Lemma~\ref{A2:design}(vi)); A7$'$(b) gives $J_n=S_0$
-%        (Lemma~\ref{A2:design}(vi), Step 6) and, through its threshold, defines $J_n$ for (a).
+% O-2. The size cutoff (lines 32--49), finding 4 of REVIEW_R0R2.md. The manuscript replacement is the empty string.
+% Delete the entire paragraph beginning "\textbf{The size cutoff.}" and ending immediately
+% before "\subsubsection{Part B. The design event}". This also removes \label{A2:eq:cut}.
+%   Line 49, the last paper mention of Lemma A2:weights(d) ("It is at least the cutoff of Lemma~\ref{A2:weights}(d) ...,
+%   which is not used here."), goes with the paragraph.
+%   With I, III and O-2 applied, A2_thm2.tex contains no $m^\sharp_n$, no $R_m$, no $C_m$, no (C.0), and no citation of
+%   Lemma A2:weights(d), \eqref{eq:B-mnt} or \eqref{eq:B-cutoff-window} (the last two stay in A1_thm1.tex / A0e_design.tex
+%   for Theorem 1 until R1/R3). Lemma A2:weights (a), (c) are still cited (Parts C, D); (b) is no longer cited (it stays, see VI).
+% O-3. Header comment, lines 3--4 (optional): "Gram identity (B.1) is Lemma lem:B-gram" stays true; add a line
+%      "% Phase 1B, commit 2 (R0, R2): Part C is on the frame of Section A0r:sec; no size cutoff."
+% There is no "Where each assumption enters" paragraph at HEAD (commit 1b merged it into the Plan): v1's snippet O-2 is void.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% VI. TOOLS (A0t_tools.tex at HEAD, Lemma A2:weights, lines 209--236): ITEM (d) REMOVED (manager's ruling, 2026-12-09)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% After R2 the cutoff $m^\sharp_n$ of item (d) has no use in the paper: its only remaining mention is A2_thm2.tex line 49,
+% deleted by O-2; it was cited only by the superseded Part C of the signed THM2.md. The label A2:weights, the title, the
+% opening sentence and items (a)--(c) stay VERBATIM (Pod 1 cites (a), (c); lock_check.py accepts exactly this: "NOTE 2d").
+%
+% W-1. Statement: delete lines 215--219, the whole item (d). The replacement is the empty string.
+%   OLD: \item[(d)] Let $1\le s_0\le K=\min(p,\lfloor n/2\rfloor)$, $R_m:=\sum_{k=m+1}^Kq_k/w(s_0)$ (empty sum $=0$) and
+%        $m^\sharp_n:=\min\{m\ge s_0:\ R_m\le n^{-(s_0+2)/2}\}$. Then
+%        \[s_0\le m^\sharp_n\le\min\Big\{K,\ s_0+\Big\lceil\frac{\log\binom p{s_0}+\frac{s_0+2}2\log n}{\log2}\Big\rceil\Big\}.\]
+%        $m^\sharp_n$ is a function of $(n,p,s_0)$ only. If moreover $p\le n^A$ with $A\ge1$, then
+%        $m^\sharp_n+s_0\le C_m\log n$, where $C_m:=2s_0+1+\frac{s_0A+(s_0+2)/2}{\log2}$.
+%   NEW: (nothing; line 214, item (c), is followed by "\end{itemize}")
+%
+% W-2. Proof: cut from "(d) $R_K=0$, so $m^\sharp_n\le K$. For" (in line 229) to the end of line 234.
+%   OLD 229: $p/(2p-1)\le1$. And $\binom{s_0+j}j=\prod_{i=1}^{s_0}\frac{j+i}i\le(j+1)^{s_0}$. (d) $R_K=0$, so $m^\sharp_n\le K$. For
+%   OLD 230--234: "$m\ge s_0$, (b) and $q_{s_0}/w(s_0)=\binom p{s_0}$ give ... $\le C_m\log n$."
+%   NEW 229 (paste; lines 230--234 are deleted):
+\iffalse
+$p/(2p-1)\le1$. And $\binom{s_0+j}j=\prod_{i=1}^{s_0}\frac{j+i}i\le(j+1)^{s_0}$.
+\fi
+% W-3. Not edited: the lemma's title "prior weights and the size cutoff" (kept verbatim for the lock; the lead may ask the
+%      Theory manager for "prior weights"); item (b), which after W-2 and O-2 has no citation left (it was used by the
+%      proof of (d) and by the cutoff paragraph) and stays verbatim under the lock; Lean's Prior/Lemmas.lem_prior_d
+%      (frozen, simply unused by Theorem 2 after R2).
