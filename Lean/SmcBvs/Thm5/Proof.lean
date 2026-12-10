@@ -1,6 +1,7 @@
 import SmcBvs.Thm5.Statement
 import SmcBvs.Thm5.Design
 import SmcBvs.Thm5.Scoring
+import SmcBvs.Thm5.CertS0
 
 /-!
 # Theorem 5 (`thm:bridge`), Corollary 4 (`cor:visit`), Remark `rem:search`: main statements (CP1)
@@ -203,8 +204,8 @@ theorem thm_bridge_S0 (s : ℕ) (A L cψ κbar φ Cβ : ℝ) (hA : 1 ≤ A) (hL 
             -- converse of C2(ii) (joint form)
             Ps n {ω | ω ∈ (E n).launch ∧ tr.S0 n ∈ (out n ω).CH ∧ (tr.S0 n).card ≤ uCap ∧
                 ¬ PassH ((E n).Dat ω) (tr.S0 n)}
-              ≤ ENNReal.ofReal (2 * CE * rN n) := by
-  sorry
+              ≤ ENNReal.ofReal (2 * CE * rN n) :=
+  T5.thm_bridge_S0 s A L cψ κbar φ Cβ hA hL hcψ hκ hφ0 hφ1 hCβ
 
 /-! ## Part C (`04` l.677–744) -/
 
@@ -308,8 +309,8 @@ theorem thm_bridge_guarded {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] (Ps
       Ps {ω | ω ∈ E.launch ∧ ω ∈ Cev ∧ Φ ω (outG ω)} ≤ Ps {ω | ω ∈ E.launch ∧ Φ ω (out ω)}) ∧
     (∀ Φ : Ω' → β → Prop,
       Ps {ω | ω ∈ E.launch ∧ ω ∈ Cev ∧ Φ ω (aug (E.Dat ω) (outG ω))}
-        ≤ Ps {ω | ω ∈ E.launch ∧ Φ ω (aug (E.Dat ω) (out ω))}) := by
-  sorry
+        ≤ Ps {ω | ω ∈ E.launch ∧ Φ ω (aug (E.Dat ω) (out ω))}) :=
+  T5.thm_bridge_guarded Ps E out outG Cev hS6 aug
 
 /-! ## Corollary 4 (`cor:visit`, `04` l.765–781) -/
 
@@ -382,8 +383,8 @@ theorem rem_search (s : ℕ) (A L cψ κbar φ Cβ : ℝ) (hA : 1 ≤ A) (hL : 1
       t n < (E n).err (fun _ _ => tr.S0 n) ω)) ∧
     (∀ t : ℕ → ℝ, (∀ n, 0 ≤ t n) → LaunchNull Ps E (fun n ω =>
       passEV ((E n).Dat ω) ((E n).ss ω) ((E n).Cal ω) ((E n).U ω) (out n ω).hpm (t n) ∧
-      t n + deltaZ ((E n).Dat ω) (tr.S0 n) < |(E n).Zhat ω / Zev ((E n).Dat ω) - 1|)) := by
-  sorry
+      t n + deltaZ ((E n).Dat ω) (tr.S0 n) < |(E n).Zhat ω / Zev ((E n).Dat ω) - 1|)) :=
+  T5.rem_search s A L cψ κbar φ Cβ hA hL hcψ hκ hφ0 hφ1 hCβ tr P hSel nβ hβ Ps E hDat hmap out hOut hP1 hSP
 
 /-- **Remark `rem:search`, when (SP) holds (condition P2).** At valid data with every block submodel of size at most
 `K` scored (P2): a model inside one block with `2|S| ≤ n` (so `|S| ≤ K`) is scored; in particular every model of size
@@ -403,7 +404,7 @@ theorem rem_search_SP (tr : TruthSeq) {R : ℕ → ℕ} {Ω' : ℕ → Type*} [�
     (out : ∀ n, Ω' n → RunOut (tr.p n) (R n))
     (hP2 : ∀ n, ∀ ω ∈ (E n).launch, BlocksScored ((E n).Dat ω) ((E n).ss ω) (out n ω).Sc)
     (hs0 : ∀ n, (tr.S0 n).card = 1) :
-    LaunchNull Ps E (fun n ω => tr.S0 n ∉ (out n ω).Sc) := by
-  sorry
+    LaunchNull Ps E (fun n ω => tr.S0 n ∉ (out n ω).Sc) :=
+  T5.rem_search_SP tr Ps E out hP2 hs0
 
 end SmcBvs
