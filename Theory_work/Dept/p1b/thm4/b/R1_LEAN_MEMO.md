@@ -82,3 +82,6 @@ theorem evidence_exp_plus (I) {t} (ht : t < T) (hu : 0 ≤ u) (hku : (t+1)*u < 2
 - **Notation.** The proof of (b) now indexes the iteration by $r$, because $t$ is the fixed horizon. Elsewhere $r$ is the island index, but A6 already uses $r$ as a local summation index in Part 2 (l.415). I avoided the word "horizon" in the statement of (b), because A6 uses "horizon" for the $s$ of the backward functions, and $A_t$ is still built from the backward functions of horizon $T$.
 - **Readability of (c).** It is now terse: two lines that rely on $H^{0}_{T-1}=0$ (linearity) and on \eqref{A6:e-tele}. A non-author step check should confirm that it reads without "it can be shown".
 - **Consumers.** None outside A6: A7 cites none of `A6:lem9`, `e-exb` or `e-exc` (grep). The only Lean impact is the comment line numbers.
+
+
+**Correction (LEAN_CORRESPONDENCE_B.md, at lean-thm4-original d4274727):** the `AnalyticHelpers` names exist, but that module is not on the dependency path of the nine `thm_smc_*`. The declarations on the path are `AbstractFK.triangle_exp`, `psi_plus_iterate` and `psi_minus_iterate` (and, for Hoeffding, `AbstractFK.lemHoeff`, not `hoeffding_mgf_le`). The Lean delta of 0 is unchanged.
