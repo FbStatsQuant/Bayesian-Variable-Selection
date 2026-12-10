@@ -17,17 +17,17 @@ result, in the order of Section~\ref{sec:results}.
   \item \emph{The two parts separately.} The events $\{d_H(f,f^*)>\epsilon_n\}$ and $\{\abs S>\sz+C_1M\}$ are subsets
     of the event in~\eqref{eq:thm1}, so each has posterior probability at most $n^{-c_HM}$ outside the same
     exceptional set of data.
-  \item \emph{The constants are not sharp.} $c_H$, $M_0$ and $C_1$ are proof constants. What the size clause says is
+  \item \emph{The constants are not sharp.} The constants $c_H$, $M_0$ and $C_1$ are proof constants. What the size clause says is
     that the excess over the true size is bounded by a number that does not grow with $n$ or $p$. A slack that grows
     with $M$ cannot be avoided: for $s\ge1$, any constants for which~\eqref{eq:thm1} holds over the whole class
-    satisfy $C_1\ge2c_H$, so ``$\abs S>\sz$'' cannot replace the size clause at high levels.
-    (Proposition~\ref{A1:prop:S} in Appendix~\ref{app:assumptions}.)
+    satisfy $C_1\ge2c_H$, so ``$\abs S>\sz$'' cannot replace the size clause at high levels
+    (Proposition~\ref{A1:prop:S} in Appendix~\ref{app:assumptions}).
   \item \emph{The true size.} In the size clause $\sz$ is the number of nonzero coordinates of $\bstar$; it may vary
     with $n$ inside $\{0,\dots,s\}$. Under A2 and A5, for $n\ge n_0(M)$ the coefficient vector with at most $s$
     nonzero entries is unique, so $\sz$ is a feature of the law.
-  \item \emph{Not claimed.} Which predictors are selected, and any statement about individual coefficients; these
+  \item \emph{Not claimed.} Nothing is claimed about which predictors are selected, or about individual coefficients; these
     are the subjects of Theorem~\ref{thm:select} and Corollary~\ref{cor:coef}. A size clause with a slack that does
-    not grow with $M$. A form of the theorem without A5: it fails (Section~\ref{sec:asm-model}).
+    not grow with $M$ is not claimed. Nor is a form of the theorem without A5: it fails (Section~\ref{sec:asm-model}).
 \end{enumerate}
 
 \subsubsection{Theorem 2 (selection consistency)}\label{app:rem-thm2}
@@ -53,7 +53,7 @@ result, in the order of Section~\ref{sec:results}.
   \item \emph{Some lower bound on $C_\beta$ is necessary for this posterior.} With two independent standard normal
     predictors and one effect $C_\beta\sqrt{\log(2\sqrt n)/n}$, $C_\beta<\sqrt2$, the posterior probability of the
     true model tends to $0$ in probability. This example is outside the theorem.
-  \item \emph{Not claimed.} A bound uniform over all laws at a single $n$; an expectation bound in (a); the null model
+  \item \emph{Not claimed.} The following are not claimed: a bound uniform over all laws at a single $n$; an expectation bound in (a); the null model
     $\sz=0$.
 \end{enumerate}
 
@@ -81,17 +81,17 @@ $n^*$: it does not appear in the hypothesis.
     condition for the exact support recovery of (iii); its necessity is not claimed.
   \item \emph{$f_0$ and the Kullback--Leibler projection.} $f_0$ is the Kullback--Leibler projection of the truth
     on the Gaussian linear laws only when some Gaussian working law has finite Kullback--Leibler divergence from the
-    truth. An example with none: $x_{\Cc}$ two independent $\Normal(0,1)$ predictors and
+    truth. An example with none has $x_{\Cc}$ made of two independent $\Normal(0,1)$ predictors and
     $y\sim\mathrm{Bernoulli}(1/2)$ independent of them. Every Gaussian law has infinite divergence from the truth,
     yet the log-score maximiser $\Normal(1/2,1/4)$ is unique.
   \item \emph{Data sets without a defined posterior} play no part in the limits: under A8(a), almost surely, for
     all large $n$ the data set has a defined posterior, no candidate is dropped and every subset of $\Cc$ is a
     model.
-  \item \emph{Not claimed.} A rate (Corollary~\ref{cor:coef}~(I-b) gives one for the coefficients); recovery of the
+  \item \emph{Not claimed.} The following are not claimed: a rate (Corollary~\ref{cor:coef}~(I-b) gives one for the coefficients); recovery of the
     true conditional law; calibrated uncertainty; a law that changes with $n$ or a growing candidate set
     (Corollary~\ref{cor:many} under A9$'$; Corollary~\ref{cor:manyG} for other residual laws); a candidate set
     chosen from the same data; laws without second moments; exactly collinear candidates (the best linear predictor
-    is then still unique, its coefficients and support are not).
+    is then still unique, but its coefficients and support are not).
 \end{enumerate}
 
 \subsubsection{Corollary 2 (many candidates: omitted predictors, high dimension)}\label{app:rem-cor2}
@@ -104,7 +104,7 @@ $n^*$: it does not appear in the hypothesis.
     those of $\bC$, in units of $\sigC$. The candidate A10 does not follow from A2 either
     (Section~\ref{sec:asm-mis}).
   \item \emph{What the target is.} When A1 also holds, $\bC=\bstar_{\Cc}+\eta$, with $\eta$ the vector of
-    Section~\ref{sec:asm-mis} that carries the left-out signal. So $\SzC$ can contain a candidate with no effect of
+    Section~\ref{sec:asm-mis} that carries the left-out signal. Hence $\SzC$ can contain a candidate with no effect of
     its own that stands in for a left-out predictor ($\beta^*_j=0$, $\eta_j\ne0$), and it can omit a true predictor
     whose effect is cancelled ($\beta^*_j\ne0$, $\beta^*_j+\eta_j=0$). The method is shown to keep a stand-in only
     when its projected effect is strong, under~(ii)(a), and to drop a cancelled predictor only when exact selection
@@ -114,10 +114,10 @@ $n^*$: it does not appear in the hypothesis.
     sufficient constant, it is not sharp, and the inequality $C_\beta>\Csel$ is strict. Remark~2 on
     Theorem~\ref{thm:select} (Appendix~\ref{app:rem-thm2}) on the scope of the beta-min condition applies as it
     stands, and some lower bound on $C_\beta$ is needed, by the example in remark~5 there.
-  \item \emph{Not claimed.} In (i), which candidates are selected, or anything about individual coefficients
-    (Corollary~\ref{cor:coef}~(II-a) treats these). In (ii)(a), exclusion of the other candidates, and an
-    expectation bound. The null target $\SzC=\emptyset$ in (ii); it is covered in (i). A bound uniform over all
-    laws at a single $n$. A candidate set chosen from the same data. A residual that is not normal or depends on
+  \item \emph{Not claimed.} In (i), nothing is claimed about which candidates are selected, or about individual coefficients
+    (Corollary~\ref{cor:coef}~(II-a) treats these). In (ii)(a), neither exclusion of the other candidates nor an
+    expectation bound is claimed. The null target $\SzC=\emptyset$ is not claimed in (ii); it is covered in (i). Also not claimed are
+    a bound uniform over all laws at a single $n$; a candidate set chosen from the same data; and a residual that is not normal or depends on
     the candidates (Theorem~\ref{thm:mis} for a fixed law; Corollary~\ref{cor:manyG}).
   \item \emph{Candidates chosen on other data.} If $\Cc$ is chosen on data independent of the analysis sample,
     Corollary~\ref{cor:many} applies conditionally on $\Cc$, provided its hypotheses and constants, including the
@@ -191,7 +191,7 @@ $n^*$: it does not appear in the hypothesis.
     $\Ps(\HPM^w=\MPM^w=\SzC)$. As the statement says, neither part carries the model-size clause
     of Corollary~\ref{cor:many}(i): in Part~I the size is capped at $\mbar$, which may grow like $\log n$, and
     Part~II(i) bounds the fitted law only.
-  \item \emph{What the target means when the residual depends on the candidates.} $\SzC$ is the set of candidates
+  \item \emph{What the target means when the residual depends on the candidates.} The target support $\SzC$ is the set of candidates
     with a nonzero coefficient in the best linear predictor. It is not the set of candidates on which the response
     depends: a candidate is outside $\SzC$ exactly when the response is uncorrelated with the part of that candidate
     that the other candidates do not explain linearly. A purely nonlinear effect can have a nonzero projected slope
@@ -213,11 +213,11 @@ $n^*$: it does not appear in the hypothesis.
     So $\norm{\beta-\bC}_2$ does not contract at all, while $\norm{\beta-\bC}_{\rm st}$ contracts at $n^{-1/2}$. With
     laws that change with $n$, the statement must be in scale-free units.
   \item \emph{Individual coefficients in (II-a).} By~\eqref{eq:normrel}, each $\sd(x_j)\abs{\beta_j-\beta^{\Cc}_j}$
-    is at most $C_L\sigC\epsilon_n/\sqrt{\phi_n(M)}$ on the same event. $\phi_n(M)$ is a property of the design, not
+    is at most $C_L\sigC\epsilon_n/\sqrt{\phi_n(M)}$ on the same event. The quantity $\phi_n(M)$ is a property of the design, not
     an assumption. If it is bounded below by a fixed number, every standardised coefficient is recovered at the rate
     $\sigC\sqrt{\log n/n}$. Under A5 alone it may be as small as $c_\psi/n$: two candidates with correlation
     $1-c_\psi/n$ can exchange a standardised effect $b$ at a cost $2b^2c_\psi/n$ in squared prediction norm, far
-    below the rate. So without a floor only the prediction norm can contract, and (II-a) is stated in it.
+    below the rate. Hence without a floor only the prediction norm can contract, and (II-a) is stated in it.
   \item \emph{The two statements of Part II are not nested.} (II-a) needs neither part of A7$'$ and is slower by
     $\sqrt{\log n}$; (II-b) needs both parts and gives the rate of a known support. Under the hypotheses of (II-b),
     (II-a) still holds and adds the variance and size clauses, with polynomially small exceptional probability.
@@ -226,40 +226,40 @@ $n^*$: it does not appear in the hypothesis.
     $C_\beta\sqrt{\log(2\sqrt n)/n}$,
     $C_\beta<\sqrt2$), on every model that omits the active candidate $\norm{\beta-\bC}_{\rm pr}$ is at least that
     effect, and the posterior probability of the models that contain the active candidate tends to $0$ in
-    probability. So $\Pi\{\norm{\beta-\bC}_{\rm pr}>c\,\sigC\sqrt{\log n/n}\mid\DnC\}\to1$ in probability for every
+    probability. Hence $\Pi\{\norm{\beta-\bC}_{\rm pr}>c\,\sigC\sqrt{\log n/n}\mid\DnC\}\to1$ in probability for every
     $c<C_\beta/\sqrt2$, and for classes with $s_{\Cc}\ge1$ the constant $C$ of (II-a) cannot be below~$1$. This
     concerns this posterior; no minimax bound over procedures is claimed.
-  \item \emph{The rate in (I-b) and (II-b).} $n^{-1/2}$ is the rate of least squares on a fixed set of predictors.
+  \item \emph{The rate in (I-b) and (II-b).} The rate $n^{-1/2}$ is that of least squares on a fixed set of predictors.
     The multiplier $a_n$ must diverge because the conditional posterior itself has spread of order $n^{-1/2}$. A diverging multiplier is needed over the class because it contains nonempty targets. For the empty target in (I-b), any fixed positive multiplier suffices. (I-b)
     is not claimed under A8(a) alone: A8(a) controls only first absolute moments of the products $x_j\epsC$.
-  \item \emph{Constants and the signal hypothesis.} $C_L=162L^2$, $1/(29L^2)$ and $8$ are not sharp. The signal
+  \item \emph{Constants and the signal hypothesis.} The constants $C_L=162L^2$, $1/(29L^2)$ and $8$ are not sharp. The signal
     hypothesis of (II-b) is that of Theorem~\ref{thm:select}, and remark~2 on it (Appendix~\ref{app:rem-thm2})
     applies; (II-a) has no such hypothesis.
-  \item \emph{Not claimed.} Calibrated uncertainty: in Part~I the posterior spread of $\beta$ has the model-based
+  \item \emph{Not claimed.} Calibrated uncertainty is not claimed: in Part~I the posterior spread of $\beta$ has the model-based
     order $\sigC^2\Var(x_S)^{-1}/n$, while the sampling variability of its centre has the sandwich form, and the two
     agree exactly when $E[\tilde x\tilde x^\top\epsC^2]=\sigC^2E[\tilde x\tilde x^\top]$, with $\tilde x$ the centred
     predictors of the fixed model $S$. A constant $E(\epsC^2\mid x_{\Cc})$ is sufficient for this, not necessary: three independent
     Rademacher candidates with $E(\epsC^2\mid x_{\Cc})=1+\tfrac12x_1x_2x_3$ give equal covariances. Finiteness of this
     sandwich covariance requires the moments in A8(b) for $j\in S$. The corollary gives location and rate, not
-    coverage of credible sets. Also not claimed: a general response law with many candidates (see
+    coverage of credible sets. Also not claimed are a general response law with many candidates (see
     Corollary~\ref{cor:manyG}); the case $\SzC=\emptyset$ in (II-b), which is outside its hypotheses and is covered
     by (II-a); anything about $\bstar$ where it differs from $\bC$; a bound uniform over laws at a single $n$ in
     (I-b) and (II-b).
   \item \emph{Intercept.} In (I-a) and (II-a) the bound is in fact on
     $E_x\{(\hat a+x^\top\beta)-(\alpha_{\Cc}+x^\top\bC)\}^2$, with $\hat a=\bar y-\bar x^\top\beta$ the plug-in
     intercept and $E_x$ the expectation over a new $x=x_{\Cc}$; this is $\norm{\beta-\bC}_{\rm pr}^2$ plus the
-    squared error of the fitted mean at $x=Ex_{\Cc}$. So the reading of (II-a) is true with the fitted intercept.
+    squared error of the fitted mean at $x=Ex_{\Cc}$. Hence the reading of (II-a) is true with the fitted intercept.
 \end{enumerate}
 
 \subsubsection{Theorem 4 (Monte Carlo error and consistency as $N\to\infty$)}\label{app:rem-thm4}
 
 \begin{enumerate}
-  \item \emph{What kind of statement.} A Monte Carlo statement at fixed data: it compares the run with the exact
+  \item \emph{What kind of statement.} The theorem is a Monte Carlo statement at fixed data: it compares the run with the exact
     posterior, not the posterior with the truth. It holds for every valid data set, whatever $n$, $p$ and the design.
   \item \emph{The bounds are worst-case in $M_n$.} They are explicit but not sharp for a given data set, and the run
     does not supply $M_n$. Part~T of Theorem~\ref{thm:bridge} gives bounds that do not involve $M_n$.
-  \item \emph{Not claimed.} Beyond the limits stated under ``Guarded delivery'' and ``Scope'': any bound on $M_n$
-    itself, and any rate in $n$.
+  \item \emph{Not claimed.} Beyond the limits stated under ``Guarded delivery'' and ``Scope'', neither a bound on $M_n$
+    itself nor a rate in $n$ is claimed.
 \end{enumerate}
 
 \subsubsection{Theorem 5 (transfer and certificate)}\label{app:rem-thm5}
@@ -282,7 +282,7 @@ $n^*$: it does not appear in the hypothesis.
     (AG-P) with $t_n\to0$ covers the inclusion estimates.
   \item \emph{What part C does not say.} The bounds are joint. ``A run that passes is right'' is a conditional
     statement; it would need the pass frequency to stay bounded below, which is neither assumed nor claimed.
-  \item \emph{What part T leaves open.} Whether $\Sz$ is scored, and whether the islands visit $\Sz$. Part T turns
+  \item \emph{What part T leaves open.} Part~T leaves open whether $\Sz$ is scored, and whether the islands visit $\Sz$. It turns
     each into a bound; it proves neither. Corollary~\ref{cor:visit} and Remark~\ref{rem:search} take them as
     hypotheses.
   \item \emph{Constants and scope.} $\Ccert$ is a proof constant; whether its term $\sqrt{2u}$ is needed is open.
