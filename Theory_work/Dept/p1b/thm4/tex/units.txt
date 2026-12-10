@@ -1,0 +1,12 @@
+# Base 757c3eab line ranges (inclusive) -> staging unit. Owner in STATE.md. Commit A = all except U9; commit A-F1 adds U9.
+1 146 U1.tex
+147 194 U2.tex
+195 295 U3.tex
+296 351 U4.tex
+352 458 U5.tex
+459 582 U6.tex
+583 676 U7.tex
+677 764 U8.tex
+765 862 U9.tex   # A-F1
+863 940 U10.tex
+941 1003 U11.tex
