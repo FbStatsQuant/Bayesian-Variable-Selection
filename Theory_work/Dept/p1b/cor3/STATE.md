@@ -52,6 +52,18 @@ Branch `theory/p1b-cor3` from main 8701b940. Charter: `Theory_work/Dept/p1b/BRIE
 
 - OWNER ORDER (via the Theory manager): every former Astra seat becomes Opus 5.5 on Claude Personal (high), not CT. The scout (Opus CT) had already finished, so it was left as is. New Opus seats (A3, A2, B) go on CP.
 
+## HQ ruling on commit B (via the Theory manager, 2026-12-09)
+- Status: the Cor 3 Lean proof is complete on origin/lean/cor3 (b944e8a5: 6 mains, 0 sorry). The cold FINAL is pending;
+  it is the freeze trigger.
+- B1-HQ: (II-b) Step 2, $R_n=O_P(1)$, is rewritten to Lean's Gaussian-tail-event route. Same hypotheses, the same $K_R$,
+  $n_R$ and starting index; the signed statement is untouched; the gate is a non-author Fable. The Lean lead's memo comes
+  via the manager.
+- B2-HQ: bookkeeping. The (I-b) Step 3 centre term goes via normal equations + uncentred Chebyshev, and A5:C(ii) becomes an
+  upper bound; the wording is aligned where that shortens.
+- These are staged in `commitB/` now and land after the cold FINAL, which the manager announces. Commit A is unchanged.
+- The Step 2 draft (Opus CP) runs in parallel with the A cards: Step 2 lies outside every A card (A1 leaves l.516–579 alone).
+  B2-HQ waits for A1, since (I-b) Step 3 and A5:C are in A1's range.
+
 ## Staff
 | seat | provider / model | task id |
 |---|---|---|
