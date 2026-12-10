@@ -65,3 +65,4 @@ import SmcBvs.Thm4.ListCatCore
 import SmcBvs.Thm4.Invariance
 import SmcBvs.Thm4.Part123Bridge
 import SmcBvs.Thm4.RandomGuardBridge
+import SmcBvs.Thm4.Part5Bridge
