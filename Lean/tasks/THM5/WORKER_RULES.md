@@ -25,7 +25,8 @@ lead thread that started you. You do the work yourself; start no subagents.
 Local queue: `Q=C:/Users/felip/.t3/worktrees/Bayesian-Variable-Selection/t3-66cef199-a96dd776bac0867a/Lean/.lake/thm5q`
 1. From your checkout's `Lean/` directory, pack the Thm5 files your target needs that are NOT in the base commit
    (`cat $Q/BASE_SHA`), i.e. your own file(s) and any unmerged Thm5 file they import:
-   `tar -cf $Q/req/<name>.tar SmcBvs/Thm5/<File>.lean [more files]`
+   `tar --force-local -cf $Q/req/<name>.tar SmcBvs/Thm5/<File>.lean [more files]`
+   (`--force-local` is needed on this Windows checkout: without it tar reads `C:` as a remote host)
    (only paths `SmcBvs/Thm5/<File>.lean`; `<name>` = `<your worker id>-<3-digit sequence>`, e.g. `d2-007`).
 2. Then write the request LAST: `echo "TARGETS=SmcBvs.Thm5.<File>" > $Q/req/<name>.req`
    (module names separated by spaces; they are passed to `lake build`).
