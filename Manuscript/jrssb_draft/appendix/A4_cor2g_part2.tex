@@ -8,7 +8,7 @@
 Part~II is proved in two stages. The transfer result (Proposition~\ref{A4:propTransfer}) carries the conclusions of
 Theorems~\ref{thm:dist} and~\ref{thm:select} from a Gaussian reference problem to the data, under an inequality (K)
 between the laws of a summary statistic; the family result (Proposition~\ref{A4:propFamily}) shows that the three
-families imply (K).
+families (FG-0, FG-H, FJ) imply (K), the first two through the general class (FG).
 
 The data are in original units. Let $(\alpha,\beta,\sigma):=(\alpha_{\Cc},\bC,\sigC)$ and $U:=\epsC/\sigC$, so that
 $y_i=\alpha+x_i^\top\beta+\sigma U_i$ with $x_i=x_{\Cc,i}$. The \emph{reference} $G_n$ has the same i.i.d.\ rows
@@ -160,11 +160,13 @@ For $m\ge4$, $z=m/2-1$, the mode is $2z$, so
 \AfourLab{chimax}{(A4.3)}$\sup f_m=z^ze^{-z}/(2\Gamma(z+1))\le e^{1/2}/\sqrt m$ (A4.3).
 Given $(W,V)$, $t\sim\Normal(O^\top V,a_n^2I_r)$ is independent of $O_\perp^\top U$. Its density is at most
 $\max\{1,(2\pi a_0^2)^{-(k+1)/2}\}$. Rotating the perpendicular mean gives
-$\ell/a_n^2=(g_1+\mathsf m)^2+\chi^2_{d-1}$ with independent summands and $g_1$ standard normal. The density of $v$ is at most
+$\ell/a_n^2=(g_1+\mathsf m)^2+\chi^2_{d-1}$ with independent summands and $g_1$ standard normal. By independence of the summands, the density of their sum is
+at most $\sup f_{d-1}$, so that the density of $v$ is at most
 $\sqrt{2d}\,a_0^{-2}\sup f_{d-1}\le2e^{1/2}a_0^{-2}$. Multiplying and averaging over $V$ given $W$ gives
 $p_W\le C_p:=2e^{1/2}a_0^{-2}\max\{1,(2\pi a_0^2)^{-(k+1)/2}\}$.
 
-Under the reference, $g_W(t,v)=\phi_r(t)\sqrt{2d}\,f_d(x)$, $x=d+\sqrt{2d}\,v$, by independence of the projections.
+Under the reference, $g_W(t,v)=\phi_r(t)\sqrt{2d}\,f_d(x)$, $x=d+\sqrt{2d}\,v$, by independence of the projections;
+here $\phi_r$ is the $\Normal(0,I_r)$ density.
 Let $z=d/2-1$, $u=(x-2z)/(2z)$. On $\mathsf R$, $d\ge n/2\ge12$ and $\sqrt{2d}R\le d/4$, hence
 $\abs u\le(d/4+2)/(d-2)\le1/2$. By \eqref{A4:gam} and $\log(1+u)-u\ge-u^2$ on this interval,
 $f_d(x)\ge(16\sqrt z)^{-1}\exp\{z[\log(1+u)-u]\}\ge(16\sqrt z)^{-1}e^{-zu^2}$.
@@ -215,23 +217,27 @@ $x_{-1}=\mu_0+\mu_1x_1+L_Gz$ with $L_GL_G^\top=\Sigma_{GG}$ and $z$ standard nor
 $g(x_1)+d^\top(x_{-1}-\mu_0-\mu_1x_1)$, $d=\Sigma_{GG}^{-1}\sigma_{Gy}$, and variance
 $\tau^2=\sigma_{yy}-\sigma_{yG}\Sigma_{GG}^{-1}\sigma_{Gy}>0$. Let $e:=\{y-g(x_1)-d^\top L_Gz\}/\tau$. Given $x_1$, $(z,e)$ is
 standard normal in every cell, so $(z,e)$ is independent of $x_1$ and $e$ of $(x_1,z)$. (FG) holds with $k=1$, $W:=x_1$
-($\abs W\le1$), $w=(1,W)^\top$ and $x_{\Cc}=(x_1,x_{-1})=B_n^\top w+L_n^\top z$. Let $h:=g-\operatorname{proj}g$ (projection in
+($\abs W\le1$), $w=(1,W)^\top$ and $x_{\Cc}=(x_1,x_{-1})=B_n^\top w+L_n^\top z$. This is the design part of (FG).
+
+For the residual of the best linear predictor, let $h:=g-\operatorname{proj}g$ (projection in
 $L^2(P_{x_1})$ onto the affine functions). Then $\E h(x_1)=\E[x_1h(x_1)]=0$, $\E[x_{-1}h(x_1)]=\E[(\mu_0+\mu_1x_1)h(x_1)]+L_G\E[z]\E h=0$,
 and $e$ is centred and independent of $(x_1,x_{-1})$. In $y=\{\operatorname{proj}g(x_1)+d^\top(x_{-1}-\mu_0-\mu_1x_1)\}+h(x_1)+\tau e$
 the bracket is affine in the candidates and $h(x_1)+\tau e$ is uncorrelated with $1$ and every candidate, so uniqueness of the
-best linear predictor (A9$''$) gives $\epsC=h(x_1)+\tau e$, $\sigC^2=\E h^2+\tau^2$: $U=V+a_ne$ with $V=h(x_1)/\sigC$,
-$a_n=\tau/\sigC$, $e$ independent of $(W,V,z)$, $\E[wU]=0$, $\E U^2=1$. The competitor $\frac12(\max g+\min g)$ gives
-$\E h^2\le(\max g-\min g)^2/4\le C_0^2\tau^2/4$, so $a_n\ge a_0:=(1+C_0^2/4)^{-1/2}$; and $\pi_{\min}\max_uh(u)^2\le\E h^2$ gives
-$\abs V\le C_0\tau/(2\sqrt{\pi_{\min}}\sigC)\le C_0/(2\sqrt{\pi_{\min}})$: the bound of (FG) on $\norm W$ and $\abs V$ is
-$\max\{1,C_0/(2\sqrt{\pi_{\min}})\}$. $\E[ww^\top]$ has determinant $\operatorname{Var}(W)>0$ and trace at most $2$, so
-$\lmin\E[ww^\top]\ge c_0:=\operatorname{Var}(W)/2$. These depend only on $(\pi_u)_u$ and $C_0$; $\mu_0,\mu_1$, the covariance and $g$
+best linear predictor (A9$''$) gives $\epsC=h(x_1)+\tau e$, $\sigC^2=\E h^2+\tau^2$. Hence $U=V+a_ne$ with $V=h(x_1)/\sigC$,
+$a_n=\tau/\sigC$, $e$ independent of $(W,V,z)$, $\E[wU]=0$, $\E U^2=1$.
+
+It remains to bound the constants. The competitor $\frac12(\max g+\min g)$ gives
+$\E h^2\le(\max g-\min g)^2/4\le C_0^2\tau^2/4$, so that $a_n\ge a_0:=(1+C_0^2/4)^{-1/2}$. Moreover, $\pi_{\min}\max_uh(u)^2\le\E h^2$ gives
+$\abs V\le C_0\tau/(2\sqrt{\pi_{\min}}\sigC)\le C_0/(2\sqrt{\pi_{\min}})$, so that the bound of (FG) on $\norm W$ and $\abs V$ is
+$\max\{1,C_0/(2\sqrt{\pi_{\min}})\}$. The matrix $\E[ww^\top]$ has determinant $\operatorname{Var}(W)>0$ and trace at most $2$, so
+$\lmin\E[ww^\top]\ge c_0:=\operatorname{Var}(W)/2$. These constants depend only on $(\pi_u)_u$ and $C_0$; $\mu_0,\mu_1$, the covariance and $g$
 may change with $n$.
 
 \emph{Proof of (c), (FG-H).} We write $y=g(F)+x_{\Cc}^\top\vartheta+\tau e$ with $e\sim\Normal(0,1)$ independent of $(F,x_{\Cc})$ and $F$
-independent of $x_{\Cc}$. Then $h(F):=g(F)-\E g(F)$ and $e$ are centred and independent of the candidates, so $\epsC=h(F)+\tau e$,
-$\sigC^2=\operatorname{Var}g(F)+\tau^2$. This is (FG) with $k=0$: $w\equiv1$, $\E[ww^\top]=1$, $c_0=1$; $x_{\Cc}=m_n+\Sigma_n^{1/2}z$
-($m_n,\Sigma_n$ its mean and covariance); $V=h(F)/\sigC$, $a_n=\tau/\sigC$; $z$ independent of $(V,e)$; $\E U=0$, $\E U^2=1$. With
-$R_g:=\max g-\min g\le C_0\tau$: $\abs h\le R_g$, so $\abs V\le C_0$; $\operatorname{Var}g(F)\le R_g^2/4$, so
+independent of $x_{\Cc}$. Then $h(F):=g(F)-\E g(F)$ and $e$ are centred and independent of the candidates, so that $\epsC=h(F)+\tau e$ and
+$\sigC^2=\operatorname{Var}g(F)+\tau^2$. This is (FG) with $k=0$. Indeed, $w\equiv1$, $\E[ww^\top]=1$ and $c_0=1$; $x_{\Cc}=m_n+\Sigma_n^{1/2}z$,
+where $m_n,\Sigma_n$ are its mean and covariance; $V=h(F)/\sigC$ and $a_n=\tau/\sigC$; $z$ is independent of $(V,e)$; and $\E U=0$, $\E U^2=1$. With
+$R_g:=\max g-\min g\le C_0\tau$, we have $\abs h\le R_g$, so that $\abs V\le C_0$, and $\operatorname{Var}g(F)\le R_g^2/4$, so that
 $a_n\ge a_0:=(1+C_0^2/4)^{-1/2}$. Neither the level probabilities nor the number of levels is used, only the range bound. \qed
 
 \paragraph{(FJ) implies (K).}\label{A4:fj}
@@ -244,11 +250,15 @@ $(T_n,V_n)\mapsto(t,v)$ is a bijection of $\R^2$ with Jacobian determinant $\sqr
 is at most $\sqrt2$ times the supremum of that of $(T_n,V_n)$.
 
 \emph{Step 2.} Let $\xi_i=(U_i,U_i^2-1)$, so $(T_n,V_n)=n^{-1/2}\sum_i\xi_i$.
-\emph{(2a) The sum of three terms has a bounded density.} $(U_1,U_2,U_3)$ has a density bounded by $M_f^3$. In orthonormal
-coordinates $(x,z_1,z_2)$ with $x=(u_1+u_2+u_3)/\sqrt3$, and polar coordinates $(r,\omega)$ for $(z_1,z_2)$,
+
+
+\emph{(2a) The sum of three terms has a bounded density.} The vector $(U_1,U_2,U_3)$ has a density bounded by $M_f^3$. We use orthonormal
+coordinates $(x,z_1,z_2)$ with $x=(u_1+u_2+u_3)/\sqrt3$, and polar coordinates $(r,\omega)$ for $(z_1,z_2)$. In these coordinates,
 $(\sum_iU_i,\sum_iU_i^2)=(\sqrt3x,\ x^2+r^2)=:(\mathsf s,\mathsf q)$, the volume element is $dx\,r\,dr\,d\omega$ and
-$d\mathsf s\,d\mathsf q=2\sqrt3\,r\,dx\,dr$. Hence $\P\{(\mathsf s,\mathsf q)\in E\}\le M_f^3\cdot2\pi\cdot\abs E/(2\sqrt3)$ for Borel $E$:
+$d\mathsf s\,d\mathsf q=2\sqrt3\,r\,dx\,dr$. Integrating over $\omega\in[0,2\pi)$ and changing variables from $(x,r)$ to
+$(\mathsf s,\mathsf q)$, we obtain $\P\{(\mathsf s,\mathsf q)\in E\}\le M_f^3\cdot2\pi\cdot\abs E/(2\sqrt3)$ for Borel $E$. Hence
 $\xi_1+\xi_2+\xi_3$, a shift of $(\mathsf s,\mathsf q)$, has a density $g_3\le M_3:=\pi M_f^3/\sqrt3$.
+
 \emph{(2b) The normalized sum.} We write $n=3m+s$, $s\in\{0,1,2\}$. The disjoint triples
 $Y_j=\sum_{i=3j-2}^{3j}\xi_i$, $1\le j\le m$, are independent, each with density bounded by $M_3$ by (2a).
 We apply \citet[Corollary~2, eq.~(4), p.~100]{BobkovChistyakov2014} in dimension two with all weights $m^{-1/2}$:
@@ -269,7 +279,7 @@ $\chi=c_t^{\rm FJ}/(5+c_t^{\rm FJ})$ and constants that depend only on the law o
 Proposition~\ref{A4:propFamily}(d). \qed
 
 % c2g_rem.tex -- Corollary 2G: proofs of the claims of the remarks on Corollary 2G and of Proposition prop:B-R2(b),(c).
-\subsubsection{Proofs of the remarks on Corollary 2G}\label{A4:rems}
+\subsubsection{Proofs of the remarks on Corollary~\ref{cor:manyG}}\label{A4:rems}
 Here are the proofs of the claims of the remarks on Corollary~\ref{cor:manyG} (Appendix~\ref{app:rem-cor2g}, numbered
 as there) and of Appendix~\ref{app:assumptions}; Parts~I and~II do not use them.
 
@@ -318,56 +328,68 @@ $B:=\{n(\bar y-\alpha-\bar x^\top\beta)/\sigma\in na+h\mathbb Z\}$, $P_n^H(B)=1$
 $\sum_ig_i\sim\Normal(0,n)$ and $G_n^H(B)=0$. (K) would give $1\le C_Ke^{-c_Kn}$, false for large $n$. \qed
 
 \noindent\textbf{(L2)} The entries of $X$ are i.i.d.\ uniform signs, $p\ge2n$, and $U$ is independent of $X$ with a
-fixed law, $\E U^4\in[0,\infty]\setminus\{3\}$.
+fixed law, $\E U^4\in[0,\infty]\setminus\{3\}$. The argument has six steps.
+
 (1)~Two $n\times(p+2)$ matrices with the same Gram matrix differ by an orthogonal $Q$ acting on the left (the Gram
-matrix defines an isometry between the column spans; extend it).
+matrix defines an isometry between the column spans, which extends to an orthogonal matrix on $\R^n$).
+
 (2)~By Odlyzko's theorem \citep[main theorem, (1.1)--(1.3)]{Odlyzko1988}, for $n$ i.i.d.\ uniform sign vectors of
 length $p$ with $n\le p-10p/\log p$, the probability that their span contains a sign vector other than $\pm$ the $n$
 vectors is $4\binom n3(3/4)^p+O((7/10)^p)$, uniformly in $n$; with $p\ge2n$ the condition holds for large $n$ and the
 probability tends to $0$.
+
 (3)~A $j$-dimensional subspace of $\R^p$ contains at most $2^j$ sign vectors (some $j$ coordinates determine a point
 of the subspace), so row $j+1$ lies in the span of the first $j$ with probability at most $2^{j-p}$, and the rows
-are dependent with probability at most $\sum_{j<n}2^{j-p}\le2^{n-p}$. Hence $\P(\mathcal O_n)\to1$, $\mathcal O_n$ the event
+are dependent with probability at most $\sum_{j<n}2^{j-p}\le2^{n-p}$. Hence $\P(\mathcal O_n)\to1$, where $\mathcal O_n$ is the event
 that the rows of $X$ are independent and the only sign vectors in their span are $\pm$ the rows.
+
 (4)~On $\mathcal O_n$ let $[\one,X',y']$ have Gram matrix $nH_n$, with $X'$ a sign matrix. By~(1),
 $[\one,X',y']=Q[\one,X,y]$; each row of $X'=QX$ is a sign vector in the row space of $X$, hence $\pm$ a row of $X$,
 so (the rows being independent) $Q$ is a signed permutation, and $Q\one=\one$ makes it a permutation. Hence
 $y'-\alpha\one-X'\beta=\sigma QU$.
+
 (5)~Given $H_n$, let $X'$ be the first sign matrix (in a fixed order) of full row rank with $[\one,X']^\top[\one,X']$
 equal to its block of $nH_n$ for which $y':=(X'X'^\top)^{-1}X'\mathsf c$ ($\mathsf c$ the block $X^\top y$) satisfies
 $X'^\top y'=\mathsf c$ and reproduces $\one^\top y$, $y^\top y$; let
 $\mathsf T:=n^{-1}\sum_i\{(y'_i-\alpha-x_i'^\top\beta)/\sigma\}^4$ ($\mathsf T:=0$ if there is none). $\mathsf T$ is a
 measurable function of $H_n$, and $\mathsf T=n^{-1}\sum_iU_i^4$ on $\mathcal O_n$ by~(4).
+
 (6)~Let $B:=\{\abs{\mathsf T-3}>\frac12\abs{\E U^4-3}\}$ if $\E U^4<\infty$, $B:=\{\mathsf T>4\}$ otherwise. By the weak
 law of large numbers (for $\E U^4=\infty$, applied to $U^4\wedge c$ with $\E[U^4\wedge c]>4$) and $\P(\mathcal O_n)\to1$,
-$P_n^H(B)\to1$; under $G_n$, $\mathsf T=n^{-1}\sum_ig_i^4\to3$ on $\mathcal O_n$, so $G_n^H(B)\to0$, against (K). \qed
+$P_n^H(B)\to1$; under $G_n$, $\mathsf T=n^{-1}\sum_ig_i^4\to3$ on $\mathcal O_n$, so that $G_n^H(B)\to0$, contradicting (K). \qed
 
-\emph{Extensions.} Under A9$'$, $P_n^H=G_n^H$: (K) holds with $C_K=\chi=1$, and Proposition~\ref{A4:propTransfer}
-applies. \emph{Local departure:} with the density of $U$ given $x$ of remark~4, $\E[U\mid x]=0$ and $\E[U^2\mid x]=1$,
+\emph{Extensions.} We record four extensions. First, under A9$'$, $P_n^H=G_n^H$, so that (K) holds with $C_K=\chi=1$, and Proposition~\ref{A4:propTransfer}
+applies.
+
+\emph{Local departure.} With the density of $U$ given $x$ of remark~4, $\E[U\mid x]=0$ and $\E[U^2\mid x]=1$,
 so $(\alpha,\beta,\sigma)$ are the projection parameters and $G_n$ is the reference. The likelihood ratio of the data
 against $G_n$ is $\Lambda=\prod_i[1+n^{-1/2}h(x_i,g_i)]$, and $\E_G\Lambda^2=\prod_i\E[1+n^{-1}h^2]\le(1+\frac1{4n})^n\le
-e^{1/4}$ (the cross term vanishes). By the Cauchy--Schwarz inequality, $\P(B)=\E_G[\Lambda\ind B]\le e^{1/8}G(B)^{1/2}$: (K) holds with
-$\chi=\frac12$, $C_K=e^{1/8}$, on any admissible design. \emph{The wider family} of remark~4 is (FG) ($\omega=W$,
-$v=V$): apply Propositions~\ref{A4:propFamily}(a) and~\ref{A4:propTransfer}. \emph{Fourth moment:} replace $\abs V\le
+e^{1/4}$ (the cross term vanishes). By the Cauchy--Schwarz inequality, $\P(B)=\E_G[\Lambda\ind B]\le e^{1/8}G(B)^{1/2}$, so that (K) holds with
+$\chi=\frac12$, $C_K=e^{1/8}$, on any admissible design.
+
+\emph{The wider family} of remark~4 is (FG) ($\omega=W$,
+$v=V$), and Propositions~\ref{A4:propFamily}(a) and~\ref{A4:propTransfer} apply to it.
+
+\emph{Fourth moment.} We replace $\abs V\le
 C_0$ by $\sup_n\E U^4\le C_4$. Steps~1--3 and the bound on $\P(\mathcal W^c)$ still apply. The projection bound
-and Chebyshev give $\P\{\norm t>R,\mathcal W\}\le 2\E\norm{wU}^2/(c_0R^2)\le2(1+C_0^2)/(c_0R^2)$ and
+and Chebyshev's inequality give $\P\{\norm t>R,\mathcal W\}\le 2\E\norm{wU}^2/(c_0R^2)\le2(1+C_0^2)/(c_0R^2)$ and
 $\P\{\abs{\sum_i(U_i^2-1)}>\tfrac34R\sqrt n\}\le16C_4/(9R^2)$. Thus for $1\le R\le\sqrt n/8$,
-$P_n^H(B)\le Ce^{5R^2}G_n^H(B)+C/R^2+Ce^{-cn}$. Let $B_n$ be any measurable Gram events with $G_n^H(B_n)\to0$.
+$P_n^H(B)\le Ce^{5R^2}G_n^H(B)+C/R^2+Ce^{-cn}$. Let $B_n$ be any events that are measurable with respect to $H_n$ and satisfy $G_n^H(B_n)\to0$.
 Each fixed $R\ge1$ lies in the stated range eventually, so $\limsup_n P_n^H(B_n)\le C/R^2$.
-Letting $R\to\infty$ gives $P_n^H(B_n)\to0$. Applying this to the density failure event of the transfer proof gives
+Letting $R\to\infty$ gives $P_n^H(B_n)\to0$. Applying this to the density failure event of the proof of Proposition~\ref{A4:propTransfer} gives
 $\Ps[\Pi\{d_H>\epsilon_n\mid\DnC\}>n^{-c_H^{\rm ref}M}]\to0$. For selection, fix $R$ with $C/R^2\le\varepsilon/3$,
-then choose $\varepsilon'$ with $Ce^{5R^2}\varepsilon'\le\varepsilon/3$. For the events $E_i$ of that proof,
+then choose $\varepsilon'$ with $Ce^{5R^2}\varepsilon'\le\varepsilon/3$. For the events $E_i$ of the proof of Proposition~\ref{A4:propTransfer},
 $G_n^H(E_i)\le\varepsilon'$ eventually, and $Ce^{-cn}\le\varepsilon/3$ eventually. Thus $P_n^H(E_i)\le\varepsilon$,
 giving both $\OP(r_n)$ bounds under their respective hypotheses and the same deterministic selection implications.
 
-\paragraph{Thresholds and constants of Part~II (remark~5).} Proposition~\ref{A4:propTransfer}(ii), with the
-constants of Proposition~\ref{A4:propFamily}.
+\paragraph{Thresholds and constants of Part~II (remark~5).} The thresholds and constants are those of
+Proposition~\ref{A4:propTransfer}(ii), with the constants of Proposition~\ref{A4:propFamily}.
 
 \paragraph{A bounded density is not enough.} For $U=\mathsf T/\sqrt3$, $\mathsf T$ Student-$t_3$, independent of $x_{\Cc}$,
 the density is $2/[\pi(1+u^2)^2]$. For $x\ge1$, $\P(U^2>x)\ge\pi^{-1}\int_{\sqrt x}^\infty u^{-4}\,du=x^{-3/2}/(3\pi)$.
 With $\pi_n=\P(U^2>2n)\le1/(2n)$ by Markov's inequality, independence gives
 $\P(\sum_iU_i^2>2n)\ge1-(1-\pi_n)^n\ge n\pi_n/2\ge c\,n^{-1/2}$, $c=1/(6\pi\,2^{3/2})$.
-But $\sum_iU_i^2=\sigma^{-2}\norm{y-\alpha\one-X\beta}^2$ is Gram-measurable and $\chi_n^2$ under $G_n$.
+But $\sum_iU_i^2=\sigma^{-2}\norm{y-\alpha\one-X\beta}^2$ is measurable with respect to $H_n$ and has the $\chi_n^2$ law under $G_n$.
 Lemma~\ref{lem:B-aux-chi}(a) at $x=n/8$ gives $\P(\chi_n^2>2n)\le e^{-n/8}$, contradicting (K) for large $n$.
 
 %==================================================================================================
@@ -375,7 +397,8 @@ Lemma~\ref{lem:B-aux-chi}(a) at $x=n/8$ gives $\P(\chi_n^2>2n)\le e^{-n/8}$, con
 \label{A4:propCounter}
 The law is that of Proposition~\ref{prop:B-R2}; by its part~(a), $S_0=\SzC=\{1\}$, $\bC=e_1$, $\alpha_{\Cc}=0$,
 $\sigC=1$ and $\epsC=u$. We write $x_j\in\R^n$ for the raw columns, $\widetilde P_1$ for projection onto
-$\operatorname{span}\{\one,x_1\}$, $r=(I-\widetilde P_1)u$, and $\mathcal F=\sigma(B_i,\mathsf{sg}_i,x_{i1}:i\le n)$.
+$\operatorname{span}\{\one,x_1\}$, $r=(I-\widetilde P_1)u$, and $\mathcal F=\sigma(B_i,\mathsf{sg}_i,x_{i1}:i\le n)$. The variables $B_i$, $\mathsf{sg}_i$, $Z_{ij}$ and the constants $q$, $v$ are those of
+Proposition~\ref{prop:B-R2}, for row $i$, and $\circ$ denotes the entrywise product.
 
 \emph{(1) Rows.} Since $y_i=x_{i1}+u_i$ with $x_{i1}$ standard normal independent of $u_i$, $y$ is nonconstant
 almost surely for $n\ge2$. By the row law of large numbers, $\norm u^2/n\to1$, $s_y^2\to2$, and
@@ -414,19 +437,19 @@ tending to one. Since $\delta$ is arbitrary, (1) and $\log p=A\log n+o(1)$ give
   \max_j\chi^2_j=\{2vA+\oP(1)\}\log n .\tag{A4.6}
 \end{equation}
 
-\emph{(5) Uniformly, on the event of (2).} \Ar{D2} and Lemma~\ref{lem:B-score}(d),(b) at the floor $N/2$ give
+\emph{(5) Uniform expansion of the score ratio.} All bounds of this step hold uniformly on the event of (2). \Ar{D2} and Lemma~\ref{lem:B-score}(d),(b) at the floor $N/2$ give
 $n+1\ge D_{S_j}/D_{S_0}\ge\frac{(n+1)N/2+1}{N/2+1}\ge(n+1)(1+2/N)^{-1}$.
 Next $Q_{S_0}-Q_{S_j}=y_c^\top(M_{S_j}-M_{S_0})y_c$ and
 $(P_{S_j}-P_{S_0})y_c=(P_{S_j}-P_{S_0})e$ by~\eqref{A4:eq0.1}, so \Ar{D5} at $g=N/2$ ($\lmin(G_{S_0})=N$,
 $\lmin(G_{S_j})\ge N/2$, $\eta(N/2)=2/((n+1)N)$) gives $\abs{Q_{S_0}-Q_{S_j}-\frac n{n+1}\chi^2_j}\le
 \eta(N/2)\norm{y_c}^2=\OP(1/n)$. By \Ar{D1}, $Q_{S_j}\ge\norm{(I-P_{S_j})e}^2=\norm r^2-\chi^2_j=n(1+\oP(1))$
-(by (1),~\eqref{A4:chimaxj}); by \Ar{D1}, \Ar{D4} ($\rho'=\hat s_1^2$), $Q_{S_j}\le Q_{S_0}\le\norm e^2+\hat
+(by (1),~\eqref{A4:chimaxj}). By \Ar{D1} and \Ar{D4} ($\rho'=\hat s_1^2$), $Q_{S_j}\le Q_{S_0}\le\norm e^2+\hat
 s_1^2\le n(1+\oP(1))$. With $b=\OP(1)$, $\mathsf x_j:=(Q_{S_0}-Q_{S_j})/(2b+Q_{S_j})=\{\chi^2_j+\OP(1/n)\}
-(1+\oP(1))/n\ge0$, so $\max_j\mathsf x_j=\OP(\log n/n)$, and by
-$\mathsf x-\mathsf x^2/2\le\log(1+\mathsf x)\le\mathsf x$ and $\nu=n/2+0.01$,
+(1+\oP(1))/n\ge0$, so that $\max_j\mathsf x_j=\OP(\log n/n)$. By
+$\mathsf x-\mathsf x^2/2\le\log(1+\mathsf x)\le\mathsf x$ and $\nu=n/2+0.01$, we obtain
 $\max_j\nu\log(1+\mathsf x_j)=\frac12\max_j\chi^2_j(1+\oP(1))+\oP(1)=\{vA+\oP(1)\}\log n$.
 
-\emph{(6) Conclusion.} In~(\ref{A4:score}) the first two terms are $-(A+\frac12)\log n+o(1)$ uniformly, so the maximum
-over $j$ is $\{A(v-1)-\frac12+\oP(1)\}\log n$: (b), and the exponent $\frac32$ at $A=1$, $v=3$. For (c), $\{1\}$ and
+\emph{(6) Conclusion.} In~(\ref{A4:score}) the first two terms are $-(A+\frac12)\log n+o(1)$ uniformly, so that the maximum
+over $j$ is $\{A(v-1)-\frac12+\oP(1)\}\log n$, which proves (b) and yields the exponent $\frac32$ at $A=1$, $v=3$. For (c), $\{1\}$ and
 $\{1,j\}$ lie in $\Om$ and in $\Om^w$ ($\mbar\ge2$), so $\Pi(\SzC\mid\DnC)$ and $\Piw(\SzC\mid\DnC)$ are at most
 $\ell(S_0)/\max_j\ell(S_j)\to0$ in probability when $A(v-1)>\frac12$. \qed
