@@ -8,7 +8,7 @@ completion). For `n ≥ n₀`, `S ⊉ J°`, `|J'(S)| ≤ j₀` and `|D| ≤ q`, 
 `ℓ(S)/ℓ(D) ≤ e^{2h̄} n^{−2}` (`sagainst`).
 
 Route (the paper's proof):
-* (SIG) is a hypothesis of the class (`FDClass.sig`); `DeltaS_ge_of_sig` reads it as `Δ_S = ‖(I − P_S)μ‖² ≥ 4c log n`
+* (SIG) is a hypothesis of the class (`FDClassW.sig`); `DeltaS_ge_of_sig` reads it as `Δ_S = ‖(I − P_S)μ‖² ≥ 4c log n`
   (`P_S μ = X_S γ` for some `γ`).
 * *Fit.* `2b + Q^c_S ≥ 2b + ‖(I − P_S)y_c‖² = a_D + V_S` (`Frame.comp_b_ge`, Pythagoras, `Frame.comp_b_sup`), and
   `2b + Q^c_D ≤ a_D + 𝗁` (`Frame.comp_c`, floor on the window); `N/2 ≤ a_D ≤ 2n`, `𝗁 ≤ h̄` (`onGood_b`).
@@ -112,10 +112,10 @@ theorem u_score_sig {uD uS a r V x ν : ℝ} (ha : 0 < a) (huD0 : 0 < uD) (huD :
 /-! ## (SIG) as a lower bound on `Δ_S` -/
 
 /-- **(SIG) ⇒ `Δ_S ≥ 4c log n`**: for `S ⊉ J°` with `|S \ S₀| ≤ j₀` and `|S ∪ S₀| ≤ q`,
-`Δ_S = ‖(I − P_S)μ‖² = min_γ ‖μ − X_S γ‖² ≥ 4c log n` (the class hypothesis `FDClass.sig` at the minimiser
+`Δ_S = ‖(I − P_S)μ‖² = min_γ ‖μ − X_S γ‖² ≥ 4c log n` (the class hypothesis `FDClassW.sig` at the minimiser
 `γ` with `P_S μ = X_S γ`). -/
 theorem DeltaS_ge_of_sig {s0 q : ℕ} {A M g0 c Cw : ℝ} {X : Fin n → Fin p → ℝ} {β : Fin p → ℝ}
-    {J : Finset (Fin p)} (hcl : FDClass n p s0 q A M g0 c Cw X β J) {S : Finset (Fin p)}
+    {J : Finset (Fin p)} (hcl : FDClassW n p s0 q A M g0 c Cw X β J) {S : Finset (Fin p)}
     (hJS : ¬ J ⊆ S) (hJ' : (S \ suppF β).card ≤ j0sel A s0) (hDq : (S ∪ suppF β).card ≤ q) :
     4 * c * Real.log n ≤ DeltaS X β S := by
   obtain ⟨γ, hγ⟩ := colProj_mulVec_mem (XT X S) (muVec (DX X) β)

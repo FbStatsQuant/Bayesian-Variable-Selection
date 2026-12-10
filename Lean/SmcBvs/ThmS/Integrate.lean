@@ -40,7 +40,7 @@ def lossIncl (tr : TruthSeq) (φ Cβ : ℝ) (n : ℕ) (D : Data n (tr.p n)) : �
 def FDConclusion (s0 : ℕ) (A M g0 c Cw : ℝ) : Prop :=
   ∃ CFD : ℝ, ∃ nFD : ℕ, ∀ n : ℕ, nFD ≤ n → ∀ p q : ℕ, 2 ≤ p → (p : ℝ) ≤ (n : ℝ) ^ A →
     ∀ (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ) (J : Finset (Fin p)),
-      FDClass n p s0 q A M g0 c Cw X β J →
+      FDClassW n p s0 q A M g0 c Cw X β J →
       ∫⁻ ε, ENNReal.ofReal (Ziv X β J ε) ∂(stdGaussPi n) ≤ ENNReal.ofReal (CFD * rN n) ∧
       (J = suppF β →
         ∫⁻ ε, ENNReal.ofReal (Zi X β ε) ∂(stdGaussPi n) ≤ ENNReal.ofReal (CFD * rN n))
@@ -249,7 +249,7 @@ theorem expectation_bound (s : ℕ) {A L cψ κbar φ Cβ : ℝ} (hA : 1 ≤ A) 
   have hex : ∀ k : ℕ, ∃ C : ℝ, ∃ N : ℕ, 1 ≤ k → k ≤ s →
       ∀ n : ℕ, N ≤ n → ∀ p q : ℕ, 2 ≤ p → (p : ℝ) ≤ (n : ℝ) ^ A →
         ∀ (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ) (J : Finset (Fin p)),
-          FDClass n p k q A (2 * κbar) (cψ / 8) (Cβ ^ 2 / 16) (Cq s A + 1) X β J →
+          FDClassW n p k q A (2 * κbar) (cψ / 8) (Cβ ^ 2 / 16) (Cq s A + 1) X β J →
           ∫⁻ ε, ENNReal.ofReal (Ziv X β J ε) ∂(stdGaussPi n) ≤ ENNReal.ofReal (C * rN n) ∧
           (J = suppF β →
             ∫⁻ ε, ENNReal.ofReal (Zi X β ε) ∂(stdGaussPi n) ≤ ENNReal.ofReal (C * rN n)) := by
@@ -282,7 +282,7 @@ theorem expectation_bound (s : ℕ) {A L cψ κbar φ Cβ : ℝ} (hA : 1 ≤ A) 
   have hα' : tr'.α n = 0 := red_α tr n
   have hσ' : tr'.σ n = 1 := red_σ tr hσ
   -- Step 2: the design event
-  obtain ⟨hPdes, hgood⟩ := design_step hSel' hA hL hcψ hκ hφ0 n hσ' hnW hnB hn2s
+  obtain ⟨hPdes, hgood⟩ := design_step_fd hSel' hA hL hcψ hκ hφ0 n hσ' hnW hnB hn2s
   obtain ⟨hp2, hpA⟩ := hSel'.dim.bounds n (by omega)
   set k := (tr'.S0 n).card with hk
   have hk1 : 1 ≤ k := hSel'.s0_pos n
