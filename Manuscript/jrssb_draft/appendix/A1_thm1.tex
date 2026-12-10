@@ -64,12 +64,12 @@ the column space of $X_T$, which lies in $\one^\perp$ because the columns are ce
 $b_-=b_0/2$, $b_+=3b_0(\mathsf B+1)$ and $\kappa$, $c_{\rm den}$ as in Lemma~\ref{A0r:test}, put
 \begin{equation}\label{eq:B-aux-CX}
 \begin{gathered}
-  H:=35(3A+5)+6,\qquad C_X^\circ:=\big(\sqrt H+\sqrt{32}\big)^2,\qquad C_{X,8}:=2\cdot4^{\bar s}\kappa^2/c_{\rm den},\\
+  H:=35(3A+5)+6,\qquad C_X:=\big(\sqrt H+\sqrt{32}\big)^2,\qquad C_{X,8}:=2\cdot4^{\bar s}\kappa^2/c_{\rm den},\\
   M_X:=\max\big\{16,\ (A+1)\bar s,\ \tfrac12\log C_{X,8}\big\},\\
   C'_w:=(3A+6)(C_w+\bar s)+10,\qquad C_m:=2e(3A+6)/c_D ,
 \end{gathered}
 \end{equation}
-and let $C_X$ be any number with $C_X\ge C_X^\circ$; so $C_X\ge50$, because $H\ge286$. Let $n_X$ be the least integer
+so $C_X\ge50$, because $H\ge286$. Let $n_X$ be the least integer
 $\ge\max\{10^8,2\bar s\}$ such that every $n\ge n_X$ satisfies
 \begin{equation}\label{eq:B-aux-nX}
 \begin{gathered}
@@ -77,7 +77,7 @@ $\ge\max\{10^8,2\bar s\}$ such that every $n\ge n_X$ satisfies
   2\Big(\frac{2\sqrt n}{n-1}\Big)^{1/2}+\frac{(3A+5)\bar s\log n+10\sqrt n}{n-1}\le\frac12 .
 \end{gathered}
 \end{equation}
-The integer $n_X$ is finite, because each left side divided by its right side tends to $0$. $C_X^\circ$ depends on $A$ only, $M_X$ on
+The integer $n_X$ is finite, because each left side divided by its right side tends to $0$. $C_X$ depends on $A$ only, $M_X$ on
 $(\bar s,A,\mathsf B,g_0)$, and $n_X$ on $(\bar s,A,g_0,C_w)$; $M_X$ and $n_X$ are nondecreasing in $\bar s$.
 
 \begin{lemma}[Fixed design with unit noise]\label{lem:B-aux-core}
@@ -93,7 +93,7 @@ response scale (Lemma~\ref{A0t:condlaw}(b)),
 \end{lemma}
 
 \begin{proof}
-It is enough to take $C_X=C_X^\circ$: the set $\mathcal U_t$ decreases when $C_X$ increases. Put $u:=\sqrt{t/n}$, so
+Put $u:=\sqrt{t/n}$, so
 $u\le n^{-1/4}\le\frac1{100}$; $\bar d:=\min(p,q+\bar s)$; and note $t\ge16\log n\ge16$, $\bar s\log n\le t$ and
 $(2\bar s+1)\log n\le3t$, because $M_X\ge\max\{16,2\bar s\}$.
 
@@ -145,17 +145,16 @@ is the same with $P_T=0$).
 For the other draws $\abs{v-1}\le50u\le\frac12$, so $\frac12\le v\le\frac32$; and, as $C_X\ge50$, such a draw of $\mathcal U_t$
 has $k>\sz+j_t$ or $\norm{X_S\theta-\mu}^2>C_Xt$.
 
-(c) \emph{Size: $k>\sz+j_t$.} Here every $(\theta,v)$ with $\frac12\le v\le\frac32$ is allowed, and we integrate $\theta$ out.
-For fixed $v$, the mixture of the laws $Q_{S,\theta,v}$ over $\theta\sim\Normal(0,nv(G_S+I)^{-1})$ is
-$\Normal_N\big(0,\,v\{I+nX_{c,S}(G_S+I)^{-1}X_{c,S}^\top\}\big)$. By (F; $g_0,q$) the eigenvalues $\lambda_i$ of $G_S$ are at
-least $g_0$, so the column space of $X_{c,S}$ has dimension $k$ and, in an orthonormal basis of it that diagonalises
-$X_{c,S}X_{c,S}^\top$, the coordinates of $P_Sx$ are independent centred normal variables with variances
-$v\{1+n\lambda_i/(1+\lambda_i)\}\ge\frac12c_Dn$: the density of $P_Sx$ on this space is at most $(\pi c_Dn)^{-k/2}$. On
-$\{x\in\mathcal G\}$, $P_Sx$ lies in the ball of centre $P_S\mu_c$ and squared radius
-$\mathsf R^2:=(3A+5)k\log n+6t\le(3A+6)k\log n$, because $k>32t/\log n$. A ball of radius $\mathsf R$ in dimension $k$ has
-volume $\pi^{k/2}\mathsf R^k/\Gamma(\frac k2+1)$, and $\Gamma(z+1)\ge z^ze^{-z}$. Hence
+(c) \emph{Size: $k>\sz+j_t$.} Here only $v\ge\frac12$ is used, and we integrate $\theta$ out. On $\{x\in\mathcal G\}$,
+$\norm{P_S(x-\mu_c)}^2\le\mathsf R^2:=(3A+5)k\log n+6t\le(3A+6)k\log n$, because $k>32t/\log n$. By (F; $g_0,q$) the
+eigenvalues $\lambda_i$ of $G_S$ are at least $g_0$. So, for fixed $v$ and $g$, $P_S(x-\mu_c)=X_{c,S}(\theta-\theta_0)$ with
+$\theta_0:=G_S^{-1}X_{c,S}^\top(\mu_c-\sqrt v\,g)$, and the $\theta$ with $x\in\mathcal G$ lie in the ellipsoid
+$\{(\theta-\theta_0)^\top G_S(\theta-\theta_0)\le\mathsf R^2\}$, of volume
+$\pi^{k/2}\mathsf R^k/\{\Gamma(\frac k2+1)\sqrt{\det G_S}\}$. The density of $\Normal(0,nv(G_S+I)^{-1})$ is at most
+$(2\pi nv)^{-k/2}\sqrt{\det(G_S+I)}$, and $\det(G_S+I)/\det G_S=\prod_i(1+1/\lambda_i)\le c_D^{-k}$. Integrate over
+$\theta$, then over $g$ and $v$ (Tonelli), and use $(2v)^{-k/2}\le1$ and $\Gamma(z+1)\ge z^ze^{-z}$:
 \[
-  \int\mathbf 1\{\tfrac12\le v\le\tfrac32\}\,Q_{S,\theta,v}(\mathcal G)\,K_{b_-,S}(d\theta,dv)
+  \int\mathbf 1\{v\ge\tfrac12\}\,Q_{S,\theta,v}(\mathcal G)\,K_{b_-,S}(d\theta,dv)
   \le\Big(\frac{2e\,\mathsf R^2}{k\,c_Dn}\Big)^{k/2}\le\Big(\frac{C_m\log n}n\Big)^{k/2}\le n^{-k/4}<e^{-8t},
 \]
 by~\eqref{eq:B-aux-nX} and $k\log n>32t$.
@@ -183,7 +182,7 @@ because $t\ge16$. The null event $\{C\yr=0\}$ is outside $\{y_c\in\mathcal G\}$,
 
 \subsubsection{Constants and what they depend on}\label{A1:sec:const}
 
-Let $g_0:=c_\psi/8$ and $M_E:=2\bar\kappa$, as in Lemma~\ref{lem:B-des}. Let $C_X:=C_X^\circ$ and $M_X$ be the constants of
+Let $g_0:=c_\psi/8$ and $M_E:=2\bar\kappa$, as in Lemma~\ref{lem:B-des}. Let $C_X$ and $M_X$ be the constants of
 Lemma~\ref{lem:B-aux-core} at $\bar s=s$ and $(\mathsf B,g_0)=(M_E,g_0)$; at $\bar s=s$ the lemma covers every true model of
 at most $s$ elements, so one set of constants serves every $s_0\le s$. Put
 \[
