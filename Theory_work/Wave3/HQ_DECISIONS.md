@@ -1855,3 +1855,9 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - joint paper + Lean items: Thm 3 B2 Lean simplification, Cor 2G SC(c) re-proof, Pod 6 B2 polarisation;
   - Writing's "Formal verification" paragraph;
   - ST-1 (parked); RC-6 + P2-G + T1-O2 (joint, after the campaign).
+
+## 2026-12-09 22:27 CST — NOTS and Owls handed back early
+- Lean restored its 4-job / 64-core NOTS cap at 22:35 (backup nots_submit.sh.bak-overnight); the bc12u33 exclusion and the -clean exemption are kept. 0 SMC Lean jobs are on NOTS; the only SMC job is T5 rescore 3171720 (2 cores).
+- HQ verified there are 0 smc-lean-* units on Owls.
+- **BQTF HQ notified: "NOTS free"** (22:27, ahead of the 08:00 deadline). **BNP Lean HQ notified: Owls clear**, so the hold_lean exemption is no longer needed.
+- All six result leads and verifiers are stopped. The Lean trim/doc pass runs at normal pace (one Fable CP lead with Opus CP workers), under the 4-cap with the full gates.
