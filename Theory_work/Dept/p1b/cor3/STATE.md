@@ -78,6 +78,10 @@ Branch `theory/p1b-cor3` from main 8701b940. Charter: `Theory_work/Dept/p1b/BRIE
   request): K_R, n_R, C_R, the 5 and 4/φ² index terms, and "two moments" are printed nowhere in sections/, B, B2 or the
   COR3.md signed statement. So (a): proof-internal; B follows the memo. ℰ stays (N4(ii) uses it).
 
+- HQ CONFIRMS: "same K_R, n_R, index" = the signed text and its index rule, not the internal form. B follows the Lean memo
+  at the freeze. B gate: a non-author Fable CT. Its CHECKLIST must include an explicit confirmation that no printed constant
+  or index changes in sections/, B, B2 or COR3.md Part A.
+
 ## Staff
 | seat | provider / model | task id |
 |---|---|---|
