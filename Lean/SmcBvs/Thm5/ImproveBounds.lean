@@ -10,7 +10,7 @@ import SmcBvs.Cor2G.Part1.Tools
 
 Source: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, Lemma `A7:improve` (l.438–646): consequences (b), (e),
 (f), (g) of the good event (l.516–534), steps (C.5) "Denominator", (C.6) "Numerator", (C.7) "A missing true predictor
-with a large signal amplitude" (l.536–578); elementary facts (E1), (E2), (E4) (l.353–367).
+with a large signal amplitude" (l.536–578); elementary facts (E1), (E2) (l.353–367).
 
 Everything here is a **deterministic** implication for one data set `D : Data n (tr.p n)` satisfying the conditions
 `GoodData tr φ s u ε τ κbar n D` (the good event of (C.4) at one `n`: the design event of `A7:design` with window `u`
@@ -910,8 +910,8 @@ structure GoodData (tr : TruthSeq) (φ : ℝ) (s u : ℕ) (ε τ κbar : ℝ) (n
   /-- `φ > 0` -/
   φ_pos : 0 < φ
 
-/-- **The numerical conditions on `n`** used by (b), (e), (f), (C.5)–(C.7) and the feasibility of additions
-(paper (C.10), item 1, without the tests on `τ_n`, `ℓ_n`). -/
+/-- **The numerical conditions on `n`** used by (b), (e), (f), (C.5)–(C.7) and the feasibility of additions:
+the inequalities of (C.4)–(C.9) "for `n ≥ n_C`" that do not involve `τ_n`, `ℓ_n` (the others are in `Imp.Tests`). -/
 def NCond (s u : ℕ) (φ ε : ℝ) (n : ℕ) : Prop :=
   3 ≤ n ∧ ε ≤ 1 / 2 ∧ ((s : ℝ) + u) * ε ≤ φ ^ 2 / 2 ∧ 2 * (s + u) ≤ n ∧
     Real.log n ≤ Real.sqrt n ∧ 1 ≤ ((n : ℝ) - 1) * (φ ^ 2 / 2)

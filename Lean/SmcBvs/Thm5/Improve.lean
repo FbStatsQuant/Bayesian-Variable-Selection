@@ -15,17 +15,17 @@ The deterministic core (C.4)(b),(e)–(g), (C.5)–(C.7) is `SmcBvs.Thm5.Improve
 Main results (namespace `SmcBvs.T5`):
 * `Imp.gain_C8`, `Imp.gain_C9`: the arithmetic of (C.8) and (C.9) (strict score improvement from the bounds
   (C.5), (C.6), (C.7a), (C.7b)).
-* `Imp.Tests`, `Imp.tests_eventually`: the numerical tests of (C.10) at one `n`, and that they hold eventually
-  (this is the index `n_C`).
+* `Imp.Tests`, `Imp.tests_eventually`: the deterministic inequalities that (C.4)–(C.9) use "for `n ≥ n_C`", at one `n`,
+  and that they all hold eventually (this fixes the index `n_C` of (C.10)).
 * `Imp.not_addStationary_of_good`: on `GoodData` at `n ≥ n_C` (and `n ≥ n_β`), every `S` with `|S \ S₀| ≤ 16`,
   `S ⊉ S₀` is not add-stationary (Lemma `A7:improve`).
 * `Imp.bad_prob`: `P(GoodData fails) ≤ 4/n + 2/log² n + 2/log n` for `n` large ((C.4), (C.10)).
 * `c2i_display`: the first conjunct of `thm_bridge_C2i`.
 
 Route inside the steps.  `ℓ_n = log(p √n)` (raw `p`), `ε_n = epsD tr L n` and `τ_n = √(tauSq |𝒬| n)` are already
-deterministic sequences in Lean, so the tests of (C.10) are stated on them directly (the paper's majorants
-`l_n^±`, `E_n^*`, `a_n^*`, `b_n^*` are only used to make them deterministic).  The three tests of (C.10) item 2 on
-the gain factor are merged into one inequality `t5` (same content: `(1+ε_d)(β₀+Q̃_S)(ℓ_n+1) < n ℓ_n c²/2`, with
+deterministic sequences in Lean, so the tests are stated on them directly (the paper's (C.10) reduces the inequalities of
+(C.4)–(C.9) to deterministic sequences by (f), (g) and `τ_n² ≤ 2uℓ_n`).  The chain of gain-factor inequalities of (C.8) is
+merged into one inequality `t5` (same content: `(1+ε_d)(β₀+Q̃_S)(ℓ_n+1) < n ℓ_n c²/2`, with
 `c = √2 + η₀/2`).  `λ_n` is replaced by its lower bound `lamD = φ² − (s+u)ε_n` as in `ImproveBounds`.
 -/
 
@@ -235,10 +235,10 @@ def edC (tr : TruthSeq) (s : ℕ) (L φ : ℝ) (n : ℕ) : ℝ := epsDd (lamC tr
 /-- `1 − ε₁`. -/
 def oC (tr : TruthSeq) (s : ℕ) (L φ : ℝ) (n : ℕ) : ℝ := oneMinusEps1 φ s 16 (epsD tr L n) n
 
-/-- **The numerical tests of (C.10) at one `n`** (deterministic: they involve only `n`, the sequences `ℓ_n`, `ε_n`,
-`τ_n` and the fixed constants). Item 1: `ncond`, `ell_ge`, `tau_le` (with the nonnegativity facts `rho_nonneg`,
-`ed_nonneg`); item 2 ((C.8)): `t4` (amplitude gap), `t5` (gain factor and strict improvement, merged); item 3
-((C.9)): `t6`–`t11`. -/
+/-- **The deterministic inequalities that (C.4)–(C.9) use "for `n ≥ n_C`", at one `n`** (they involve only `n`, the
+sequences `ℓ_n`, `ε_n`, `τ_n` and the fixed constants; (C.10) only fixes the index from which they hold). Throughout:
+`ncond`, `ell_ge`, `tau_le` (with the nonnegativity facts `rho_nonneg`, `ed_nonneg`); case (C.8): `t4` (amplitude gap),
+`t5` (gain factor and strict improvement, merged); case (C.9): `t6`–`t11`. -/
 structure Tests (tr : TruthSeq) (s : ℕ) (L κbar φ Cβ : ℝ) (n : ℕ) : Prop where
   ncond : NCond s 16 φ (epsD tr L n) n
   ell_ge : 1 ≤ ellC tr n
@@ -315,7 +315,7 @@ lemma tendsto_oC (tr : TruthSeq) {A : ℝ} (hA3 : Dimension tr A) (s : ℕ) (L �
 
 /-! ### The tests at one `n`, from elementary facts (pure real arithmetic) -/
 
-/-- (C.10) item 2, gain test `t5`. -/
+/-- Test `t5` (gain factor, case (C.8)). -/
 lemma t5_real {n : ℕ} {ℓ εd cy δ c A : ℝ} (hn0 : 0 < (n : ℝ)) (hLg0 : 0 ≤ Real.log n) (hℓ1 : 1 ≤ ℓ)
     (hℓlo : Real.log n / 2 ≤ ℓ) (hℓhi : ℓ ≤ (A + 1 / 2) * Real.log n) (hεd : εd ≤ δ)
     (hδ0 : 0 < δ) (hδ3 : (1 + δ) ^ 3 < c ^ 2 / 2) (hcy : 0 ≤ cy) (h64 : 1 ≤ 64 * (A + 1 / 2))
@@ -371,7 +371,7 @@ lemma t5_real {n : ℕ} {ℓ εd cy δ c A : ℝ} (hn0 : 0 < (n : ℝ)) (hLg0 : 
     _ < c ^ 2 / 2 * ((n : ℝ) * ℓ) := s4
     _ = (n : ℝ) * ℓ * c ^ 2 / 2 := by ring
 
-/-- (C.10) item 3, half-amplitude test `t7`. -/
+/-- Test `t7` (half amplitude, case (C.9)). -/
 lemma t7_real {Lg τ ρ ℓ A φ s : ℝ} (hτsq : τ ^ 2 ≤ 2 * 16 * ℓ) (hℓhi : ℓ ≤ (A + 1 / 2) * Lg)
     (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1) (hL1 : 1 ≤ Lg) (hφ2 : 0 < φ ^ 2) (hs0 : 0 < s)
     (hL7 : 2 * s * (256 * (A + 1 / 2) + 8) / φ ^ 2 ≤ Lg) :
@@ -387,14 +387,14 @@ lemma t7_real {Lg τ ρ ℓ A φ s : ℝ} (hτsq : τ ^ 2 ≤ 2 * 16 * ℓ) (h�
     _ ≤ φ ^ 2 * Lg / (2 * s) * Lg := mul_le_mul_of_nonneg_right h5 (by linarith)
     _ = φ ^ 2 * Lg ^ 2 / (2 * s) := by ring
 
-/-- (C.10) item 3, cross-term test `t8`. -/
+/-- Test `t8` (cross term, case (C.9)). -/
 lemma t8_real {Lg τ ℓ A : ℝ} (hτ0 : 0 ≤ τ) (hτsq : τ ^ 2 ≤ 2 * 16 * ℓ) (hℓhi : ℓ ≤ (A + 1 / 2) * Lg)
     (hLg0 : 0 ≤ Lg) (hLA : 128 * (A + 1 / 2) ≤ Lg) : 2 * τ ≤ Lg := by
   have hh := mul_le_mul_of_nonneg_right hLA hLg0
   have h : (2 * τ) ^ 2 ≤ Lg ^ 2 := by linarith
   exact (pow_le_pow_iff_left₀ (by linarith) hLg0 two_ne_zero).1 h
 
-/-- (C.10) item 3, price test `t11`. -/
+/-- Test `t11` (price, case (C.9)). -/
 lemma t11_real {Lg ℓ A φ s : ℝ} (hℓhi : ℓ ≤ (A + 1 / 2) * Lg) (hL16 : 16 ≤ Lg) (hφ2 : 0 < φ ^ 2)
     (hs0 : 0 < s) (hL11 : 128 * s * (A + 1 / 2 + 2) / φ ^ 2 ≤ Lg) :
     ℓ + 1 < φ ^ 2 * Lg ^ 2 / (128 * s) := by
@@ -441,7 +441,7 @@ theorem tests_at (tr : TruthSeq) {s : ℕ} {A L κbar φ Cβ : ℝ} (hA : 1 ≤ 
   have hnR : (3 : ℝ) ≤ n := by exact_mod_cast hn3'
   have hn0 : (0 : ℝ) < n := by linarith
   have hLg0 : 0 ≤ Real.log (n : ℝ) := by linarith
-  -- (C.10) item 1: `NCond`
+  -- test `ncond`: `NCond`
   have hε1 : epsD tr L n ≤ 1 / 2 := le_trans hε.le he0a
   have hε2 : ((s : ℝ) + 16) * epsD tr L n ≤ φ ^ 2 / 2 := by
     have h := le_trans hε.le he0b
@@ -525,7 +525,7 @@ theorem tests_at (tr : TruthSeq) {s : ℕ} {A L κbar φ Cβ : ℝ} (hA : 1 ≤ 
       t10 := by linarith
       t11 := t11_real hℓhi hL16 hφ2 hs0 hL11 }
 
-/-- **(C.10) The deterministic index `n_C`.** Every numerical test holds eventually. -/
+/-- **(C.10) The deterministic index `n_C`.** Every inequality of `Tests` holds eventually. -/
 theorem tests_eventually (tr : TruthSeq) {s : ℕ} {A L κbar φ Cβ : ℝ} (hA : 1 ≤ A) (hκ : 0 < κbar)
     (hφ0 : 0 < φ) (hs : 1 ≤ s) (hA2 : Sparsity tr s) (hA3 : Dimension tr A) (hη : 0 < φ * Cβ - Ccert) :
     ∀ᶠ n in atTop, Tests tr s L κbar φ Cβ n := by
@@ -588,7 +588,7 @@ theorem tests_eventually (tr : TruthSeq) {s : ℕ} {A L κbar φ Cβ : ℝ} (hA 
 
 /-! ## 3. Lemma `A7:improve`, deterministic part: (C.8), (C.9) on the good data -/
 
-/-- **Lemma `A7:improve` (deterministic part).** On `GoodData` at an `n` where the tests of (C.10) and A7′(b)
+/-- **Lemma `A7:improve` (deterministic part).** On `GoodData` at an `n` where `Tests` and A7′(b)
 hold, every `S` with `|S \ S₀| ≤ 16` and `S ⊉ S₀` is not add-stationary: the `j*` of (C.7) is a feasible strictly
 improving addition. -/
 theorem not_addStationary_of_good {tr : TruthSeq} {s : ℕ} {L κbar φ Cβ : ℝ} {n : ℕ}
