@@ -40,3 +40,5 @@ Lock list: v0, `Lean/tasks/THM5/THEORY_LOCKS.md` on origin/lean/thm5 (v1 pending
 - Review of A (Fable CT, non-author): PASS with nits; R1 applied verbatim (900d26b8); N1 (optional) not applied. Build PASS 180 pp; lockcheck PASS.
 - Lock list v1 (lean/thm5 03abc8086, CP1 frozen 18:35 CT) swapped in. New lock: A7:design(i) keeps its explicit "≤ 4/n for n ≥ n_D" → B2/B5 drafts must keep it (to fix in the B round).
 - Lockcheck scope (e) is now measured against the merge-base with origin/main (main moves).
+- BC (improve) draft done: −26 lines (B3 −3, B4 −1, B5-improve −22), about −0.55 pp. Revision asked: keep (E) tags (no renumbering), keep the amp1 multline if possible, header comment.
+- rem:search P2 flag answered (report only): A7 l.686 assumes n ≥ 2s; sections/04 l.815 does not; the minimal qualifier "For $n\ge2s$," was sent to the manager for HQ.
