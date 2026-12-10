@@ -107,7 +107,7 @@ theorem launchNull_of_cap {p R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, Meas
   have ha : 0 < a := by positivity
   have hev := ENNReal.tendsto_nhds_zero.1 (hX a ha) (ENNReal.ofReal a) (ENNReal.ofReal_pos.2 ha)
   filter_upwards [hev] with n hn
-  haveI := hprob n
+  have := hprob n
   calc Ps n {ω | ω ∈ (E n).launch ∧ F n ω}
       ≤ ∫⁻ ω in (E n).launch, ENNReal.ofReal (min 1 (Y n ω)) ∂(Ps n) := hF n
     _ ≤ ENNReal.ofReal a + Ps n {ω | ω ∈ (E n).launch ∧ a < X n ω} :=
@@ -121,7 +121,7 @@ theorem launchNull_of_cap {p R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, Meas
 
 theorem piPost_eq_zero_of_not_mem {n p : ℕ} {D : Data n p} (hD : ValidData D) {z : Finset (Fin p)}
     (hz : z ∉ Omega D) : piPost D z = 0 := by
-  rw [Thm4.Positive.piPost_eq D hD, if_neg hz]
+  rw [Thm4.Positive.piPost_eq D hD, ite_eq_right hz]
 
 theorem deltaZ_nonneg {n p : ℕ} {D : Data n p} (hD : ValidData D) (z : Finset (Fin p)) : 0 ≤ deltaZ D z := by
   unfold deltaZ
@@ -193,7 +193,7 @@ theorem rho_tail {p R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, MeasurableSpa
     refine launchNull_mono (hconc (min (ε / 42) (1 / 2)) (lt_min (by positivity) (by norm_num)))
       fun n ω hL h => ?_
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have hv : ValidData ((E n).Dat ω) := hL.1
     have hδ : (E n).delta (zOf n) ω = 1 - piPost ((E n).Dat ω) ((E n).tgt (zOf n) ω) := rfl
     have hπ : 1 / 2 ≤ piPost ((E n).Dat ω) ((E n).tgt (zOf n) ω) := by
@@ -294,7 +294,7 @@ theorem null_T4 {p R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, MeasurableSpac
     LaunchNull Ps E (fun n ω => (E n).tgt (zOf n) ω ∈ (out n ω).Sc ∧ (out n ω).hpm ≠ (E n).tgt (zOf n) ω) := by
   refine launchNull_mono (hconc (1 / 4) (by norm_num)) fun n ω hL h => ?_
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hδ : (E n).delta (zOf n) ω = 1 - piPost ((E n).Dat ω) ((E n).tgt (zOf n) ω) := rfl
   have hπ : 1 / 2 < piPost ((E n).Dat ω) ((E n).tgt (zOf n) ω) := by linarith
   exact h.2 (eq_of_isBestScored_of_half hL.1 ((hOut n).best ω hL) h.1 hπ)
@@ -434,7 +434,7 @@ theorem null_T2_W {p R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, MeasurableSp
       fun n ω _ h => ?_
     rw [lt_div_iff₀ hε] at h
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     obtain ⟨h1, h2⟩ := hcon
     have h3 : max ((E n).o0 (zOf n) ω) 0 ≤ η * ε / 4 := max_le h1 (by positivity)
     linarith
@@ -464,7 +464,7 @@ theorem null_T2_D {p R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, MeasurableSp
       fun n ω _ h => ?_
     rw [lt_div_iff₀ hε] at h
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     obtain ⟨h1, h2, h3⟩ := hcon
     have h4 : max ((E n).o0 (zOf n) ω) 0 ≤ η * ε / 3 := max_le h2 (by positivity)
     linarith
@@ -476,12 +476,12 @@ theorem exists_visit_of_nuPool_lt_one {n p : ℕ} (D : Data n p) (ss : SamplerSe
     (z : Finset (Fin p)) {R : ℕ} (hR : 1 ≤ R) (u : Fin R → ℕ → ℝ) (h : nuPool D ss c z u < 1) :
     ∃ r, ∃ ρs ∈ islandTerms D ss c (u r), visitRec z ρs := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hN : (0 : ℝ) < calN c := by exact_mod_cast TransferT.calN_pos c
   have hisl : ∀ r, nuIsland D ss c z (u r) = 1 := by
     intro r
     unfold nuIsland
-    rw [List.map_congr_left (g := fun _ => (1 : ℝ)) (fun ρs hρs => if_neg (hcon r ρs hρs)),
+    rw [List.map_congr_left (g := fun _ => (1 : ℝ)) (fun ρs hρs => ite_eq_right (hcon r ρs hρs)),
       TransferT.lsum_const, TransferT.islandTerms_length, mul_one, div_self hN.ne']
   have hR' : (0 : ℝ) < R := by exact_mod_cast hR
   unfold nuPool at h
@@ -550,7 +550,7 @@ theorem U_OP_rho {p R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, MeasurableSpa
   obtain ⟨n₀, hn₀⟩ := eventually_atTop.1 (ENNReal.tendsto_nhds_zero.1 (hconc (1 / 2) (by norm_num))
     (ENNReal.ofReal (ε / 2)) (ENNReal.ofReal_pos.2 (by positivity)))
   refine ⟨42 / ε, n₀, fun n hn => ?_⟩
-  haveI := hprob n
+  have := hprob n
   have hK : ε / 2 * (42 / ε) = 21 := by field_simp; ring
   have hfeas : Ps n {ω | ω ∈ (E n).launch ∧ (E n).tgt (zOf n) ω ∈ Omega ((E n).Dat ω) ∧
       42 / ε * (E n).rho (zOf n) ω < (E n).Uv (zOf n) ω} ≤ ENNReal.ofReal (ε / 2) := by
@@ -565,7 +565,7 @@ theorem U_OP_rho {p R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, MeasurableSpa
     have hU : {ω | ω ∈ (E n).launch ∧ (E n).tgt (zOf n) ω ∈ Omega ((E n).Dat ω) ∧
         42 / ε * (E n).rho (zOf n) ω < (E n).Uv (zOf n) ω} = ⋃ k, A k := by
       ext ω
-      simp only [Set.mem_setOf_eq, Set.mem_iUnion, hA]
+      simp only [Set.mem_ofPred_eq, Set.mem_iUnion, hA]
       constructor
       · rintro ⟨hL, hz, hlt⟩
         obtain ⟨k, hk⟩ := exists_nat_one_div_lt (sub_pos.2 hlt)
@@ -703,7 +703,7 @@ theorem cor_visit_core {p R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, Measura
     · exact Or.inl ⟨h.1, hm⟩
     · refine Or.inr ?_
       by_contra hcon
-      push_neg at hcon
+      push Not at hcon
       have hδ : (E n).delta (zOf n) ω = 1 - piPost ((E n).Dat ω) ((E n).tgt (zOf n) ω) := rfl
       have hπ : 1 / 2 < piPost ((E n).Dat ω) ((E n).tgt (zOf n) ω) := by linarith
       exact hh (hpm_eq_of_nu_lt_one (hOut n) (hP3 n) (hR n) hL (by linarith [h.1]) hπ)
@@ -726,7 +726,7 @@ theorem cor_visit_core {p R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, Measura
         fun n ω hL h => ?_
       have h1 := hle n ω hL
       by_contra hcon
-      push_neg at hcon
+      push Not at hcon
       obtain ⟨h2, h3⟩ := hcon
       have h4 := h2 h.1
       linarith [h.2]
