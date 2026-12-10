@@ -39,27 +39,12 @@ def ups (s0 : ℕ) (A g0 Cw : ℝ) (X : Fin n → Fin p → ℝ) (β : Fin p →
 
 /-! ## Shared helpers (also used by `Under`, `UnderMass`, `Assembly`, `Main`) -/
 
-/-- `t_T ≤ (n/(n+1)) yᵀP_Ty`. -/
-theorem fd_M_le (hn : 1 ≤ n) (X : Fin n → Fin p → ℝ) (T : Finset (Fin p)) (y : Fin n → ℝ) :
-    y ⬝ᵥ Msmooth n (XT X T) *ᵥ y ≤ (n : ℝ) / (n + 1) * (y ⬝ᵥ PT X T *ᵥ y) := by
-  have h := forms_of_loewner (Msmooth_le_scaled_proj hn (XT X T)) y
-  rw [smul_mulVec, dotProduct_smul, smul_eq_mul] at h
-  exact h
-
 /-- `‖(P_T − P_S)y‖² = yᵀP_Ty − yᵀP_Sy` for `S ⊆ T`. -/
 theorem fd_projdiff_sq (X : Fin n → Fin p → ℝ) {S T : Finset (Fin p)} (hST : S ⊆ T) (y : Fin n → ℝ) :
     sq ((PT X T - PT X S) *ᵥ y) = y ⬝ᵥ PT X T *ᵥ y - y ⬝ᵥ PT X S *ᵥ y := by
   have h : sq ((PT X T - PT X S) *ᵥ y) = y ⬝ᵥ (PT X T - PT X S) *ᵥ y :=
     sq_proj_eq (projDiff_isHermitian (Xmat (DX X)) S T) (projDiff_idem (Xmat (DX X)) hST) y
   rw [h, sub_mulVec, dotProduct_sub]
-
-/-- `(P_T − P_S) y_c = (P_T − P_S) e_c` for `S₀ ⊆ S`, `S₀ ⊆ T` (both fix `μ`). -/
-theorem fd_projdiff_yc (hn : 2 ≤ n) {X : Fin n → Fin p → ℝ} (hnc : ∀ j, ¬ IsConstVec (xcol (DX X) j))
-    {β : Fin p → ℝ} {S T : Finset (Fin p)} (hS : suppF β ⊆ S) (hT : suppF β ⊆ T) (ε : Fin n → ℝ) :
-    (PT X T - PT X S) *ᵥ yc X β ε = (PT X T - PT X S) *ᵥ eC ε := by
-  have h0 : (PT X T - PT X S) *ᵥ muVec (DX X) β = 0 := by
-    rw [sub_mulVec, fd_proj_mu hn hnc hT, fd_proj_mu hn hnc hS, sub_self]
-  rw [fd_yc_add, mulVec_add, h0, zero_add]
 
 /-- `ℓ(S)/ℓ(U) = (ℓ(S)/ℓ(T))(ℓ(T)/ℓ(U))`. -/
 theorem fd_lr_mul (hn : 3 ≤ n) {X : Fin n → Fin p → ℝ} (hnc : ∀ j, ¬ IsConstVec (xcol (DX X) j))

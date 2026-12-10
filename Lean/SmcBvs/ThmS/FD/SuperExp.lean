@@ -4,7 +4,7 @@ import SmcBvs.ThmS.FD.Super
 # Theorem FD: Lemma `A2:supersums`, the expectation part
 
 `A2_thm2.tex` Part C, Lemma `A2:supersums`: `ϱ_n ≤ min{½, c_ϱ r_n}` (`rhoN_le_rN`) and, for every integer `a ≥ 0`,
-`E_e[1_H Ξ_{>a}] ≤ 2 e^{h̄} K_{s₀,a} ϱ_n^{a+1}` (`superset_expect_le`; `Ξ_{>a}` over the window `s₀ + |J| ≤ q`).
+`E_e[1_H Ξ_{>a}] ≤ 2 e^{h̄} K_{s₀,a} ϱ_n^{a+1}` (`ups_expect`, with `superset_sum_le` on `H`; `Ξ_{>a}` over the window `s₀ + |J| ≤ q`).
 
 Route (`ups_expect`): the weights of `ups` are deterministic; `χ²_J = εᵀ(P_{S₀∪J} − P_{S₀})ε` (`chiJ_eq`) with a
 symmetric idempotent of trace `≤ |J|` (`projDiff_*`), so `TS.chi_trunc` (Lemma `A2:chisq`(b), `d = j`, `τ = τ_j ≥ j`)
@@ -262,36 +262,6 @@ theorem ups_expect (h : FDHyp s0 A M g0 c Cw n p q X β Jc) (a : ℕ) :
         rw [← ENNReal.ofReal_mul (hw0 J), hwa J]
     _ ≤ ENNReal.ofReal (2 * KS s0 a * rhoN s0 A g0 Cw n ^ (a + 1)) :=
         ENNReal.ofReal_le_ofReal hcount
-
-open Classical in
-/-- **`A2:supersums`**: `E_e[1_H Ξ_{>a}] ≤ 2 e^{h̄} K_{s₀,a} ϱ_n^{a+1}` for every integer `a ≥ 0`
-(`Ξ_{>a}` over the window `s₀ + |J| ≤ q`; pointwise `superset_sum_le` on `H`, then `ups_expect`). -/
-theorem superset_expect_le (h : FDHyp s0 A M g0 c Cw n p q X β Jc) (a : ℕ) :
-    ∫⁻ ε, ENNReal.ofReal (if Good A n X q ε then
-        ∑ J ∈ (Finset.univ \ suppF β).powerset.filter (fun J => a < J.card ∧ s0 + J.card ≤ q),
-          lr X β ε (suppF β ∪ J) (suppF β) else 0) ∂(stdGaussPi n) ≤
-      ENNReal.ofReal (2 * Real.exp (hBar M g0) * KS s0 a * rhoN s0 A g0 Cw n ^ (a + 1)) := by
-  have hc0 : 0 ≤ Real.exp (hBar M g0) := (Real.exp_pos _).le
-  have hpt : ∀ ε : Fin n → ℝ, ENNReal.ofReal (if Good A n X q ε then
-        ∑ J ∈ (Finset.univ \ suppF β).powerset.filter (fun J => a < J.card ∧ s0 + J.card ≤ q),
-          lr X β ε (suppF β ∪ J) (suppF β) else 0) ≤
-      ENNReal.ofReal (Real.exp (hBar M g0)) * ENNReal.ofReal (ups s0 A g0 Cw X β q ε a) := by
-    intro ε
-    rw [← ENNReal.ofReal_mul hc0]
-    apply ENNReal.ofReal_le_ofReal
-    split_ifs with hG
-    · exact superset_sum_le h hG a
-    · exact mul_nonneg hc0 (ups_nonneg h.hg0 a ε)
-  calc _ ≤ ∫⁻ ε, ENNReal.ofReal (Real.exp (hBar M g0)) *
-          ENNReal.ofReal (ups s0 A g0 Cw X β q ε a) ∂(stdGaussPi n) := lintegral_mono hpt
-    _ = ENNReal.ofReal (Real.exp (hBar M g0)) *
-          ∫⁻ ε, ENNReal.ofReal (ups s0 A g0 Cw X β q ε a) ∂(stdGaussPi n) :=
-        lintegral_const_mul _ (ups_measurable a).ennreal_ofReal
-    _ ≤ ENNReal.ofReal (Real.exp (hBar M g0)) *
-          ENNReal.ofReal (2 * KS s0 a * rhoN s0 A g0 Cw n ^ (a + 1)) := by
-        gcongr; exact ups_expect h a
-    _ = ENNReal.ofReal (2 * Real.exp (hBar M g0) * KS s0 a * rhoN s0 A g0 Cw n ^ (a + 1)) := by
-        rw [← ENNReal.ofReal_mul hc0]; congr 1; ring
 
 end TS
 end SmcBvs
