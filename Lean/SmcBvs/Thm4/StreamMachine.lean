@@ -853,7 +853,7 @@ private theorem rule_of_trace {Ω : Type w} [MeasurableSpace Ω] (s : Source Ω)
       simpa only [B, a.law s.P s.U s.iid i A hA] using hh
     _ = s.P A * ((∑ t ∈ T, a.mass t)*v) := by
       rw [← Finset.sum_mul, ← Finset.mul_sum, mul_assoc]
-    _ ≤ _ := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right ht (zero_le v)) (zero_le _)
+    _ ≤ _ := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right ht zero_le) zero_le
 
 private theorem rule_backward {Ω : Type w} [MeasurableSpace Ω] (s : Source Ω)
     {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (hD : ValidData D)
@@ -1085,10 +1085,11 @@ private theorem rule_seq {Ω : Type w} [MeasurableSpace Ω] (s : Source Ω) {α 
     rw [List.length_nil, pow_zero]
     exact s.rule_pure ([] : List α) (fun xs => ∀ a ∈ xs, F a)
   | cons b bs ih =>
-    simpa only [List.length_cons,pow_succ',seqMap,chain] using
-      (hf b).chain (fun _ u i => seqMap (fun b => f b u) bs i) (fun _ xs => ∀ a ∈ xs, F a)
+    have h := (hf b).chain (fun _ u i => seqMap (fun b => f b u) bs i) (fun _ xs => ∀ a ∈ xs, F a)
         (fun _ _ => ih) List.cons (fun xs => ∀ a ∈ xs, F a)
         (by intro u i h; simpa only [List.forall_mem_cons] using h)
+    rw [List.length_cons, pow_succ']
+    exact h
 
 
 private theorem Source.Rule.atEnd {Ω : Type w} [MeasurableSpace Ω] {s : Source Ω}
