@@ -12,8 +12,8 @@ Part C at `n` (`FDHyp`, `Frame.lean`; the `n₀` conditions are `NCond`):
   (`δ_n ≤ ½` is `NCond.delta`).
 * (b) `onGood_b`: the scale part of `A0r:noise` at `x = log n`, `d̄ = q`, `𝖡 = M` (`Frame.noiseEvent_scale`):
   `y_c ≠ 0` (`yʳ` non-constant), `b₋ ≤ b ≤ b₊` (`LX.Bev _ (3M/2)`), `𝗁 ≤ h̄`; and `N/2 ≤ a_D ≤ 2n` for
-  `a_D = 2b + ‖(I − P_D)e_c‖²` (`aD`). `onGood_yc`: `N/2 ≤ ‖y_c‖² ≤ 3(M + 1)N`.
-* (c) `onGood_c1` (`‖P_D e_c‖² ≤ τ_j`, `j = |D \ S₀| ≥ 1`), `onGood_c1J` (the same for `D = S₀ ∪ J`),
+  `a_D = 2b + ‖(I − P_D)e_c‖²` (`aD`).
+* (c) `onGood_c1J` (`‖P_{S₀∪J} e_c‖² ≤ τ_{|J|}`, `|J| ≥ 1`),
   `chiJ_le_tauJ` (`χ²_J ≤ ‖P_{S₀∪J}e_c‖² ≤ τ_{|J|}`), and `onGood_c2` (`‖P_D e_c‖² ≤ 4C_* log n` for
   `|D| ≤ min{q, s₀ + j₀}`).
 
@@ -245,11 +245,6 @@ theorem onGood_b (h : FDHyp s0 A M g0 c Cw n p q X β Jc) {ε : Fin n → ℝ} (
   unfold aD
   constructor <;> linarith
 
-/-- On `H`, `N/2 ≤ ‖y_c‖² ≤ 3(M + 1)N` (`A2:ongood`(b), first display). -/
-theorem onGood_yc (h : FDHyp s0 A M g0 c Cw n p q X β Jc) {ε : Fin n → ℝ} (hG : Good A n X q ε) :
-    ((n : ℝ) - 1) / 2 ≤ sq (yc X β ε) ∧ sq (yc X β ε) ≤ 3 * (M + 1) * ((n : ℝ) - 1) :=
-  ⟨(onGood_scale h hG).1, (onGood_scale h hG).2.1⟩
-
 /-! ## (c) -/
 
 /-- Core of (c), first case: `‖P_D e_c‖² ≤ τ_j` once `|D| ≤ (s₀ + 1) j`, `j ≥ 1`. -/
@@ -268,21 +263,6 @@ private lemma og_c1_core (h : FDHyp s0 A M g0 c Cw n p q X β Jc) {ε : Fin n �
     linarith
   unfold tauJ BA
   linarith
-
-/-- **`A2:ongood`(c)**, first case, `D`-form: on `H`, `‖P_D e_c‖² ≤ τ_j` for `D ⊇ S₀`, `|D| ≤ q`,
-`j = |D \ S₀| ≥ 1`. -/
-theorem onGood_c1 (h : FDHyp s0 A M g0 c Cw n p q X β Jc) {ε : Fin n → ℝ} (hG : Good A n X q ε)
-    {D : Finset (Fin p)} (hD : suppF β ⊆ D) (hDq : D.card ≤ q) (hj1 : 1 ≤ (D \ suppF β).card) :
-    sq (PT X D *ᵥ eC ε) ≤ tauJ s0 A n (D \ suppF β).card := by
-  refine og_c1_core h hG hD hDq hj1 ?_
-  have hc := Finset.card_sdiff_add_card_eq_card hD
-  rw [h.cl.card_S0] at hc
-  have hcR : (D.card : ℝ) = ((D \ suppF β).card : ℝ) + s0 := by exact_mod_cast hc.symm
-  have hjR : (1 : ℝ) ≤ (D \ suppF β).card := by exact_mod_cast hj1
-  have hs : (0 : ℝ) ≤ s0 := Nat.cast_nonneg _
-  have := mul_le_mul_of_nonneg_left hjR hs
-  rw [hcR]
-  nlinarith
 
 /-- **`A2:ongood`(c)**, first case, `J`-form: on `H`, `‖P_{S₀∪J} e_c‖² ≤ τ_{|J|}` for `J ⊆ [p] \ S₀` with
 `|J| ≥ 1` and `s₀ + |J| ≤ q`. -/

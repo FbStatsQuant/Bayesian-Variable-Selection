@@ -120,8 +120,6 @@ theorem BA_pos (s0 : ℕ) {A : ℝ} (hA : 1 ≤ A) : 0 < BA s0 A := by
 
 theorem cDF_pos {g0 : ℝ} (hg0 : 0 < g0) : 0 < cDF g0 := Frame.cD_pos hg0
 
-theorem hBar_nonneg {M g0 : ℝ} (hM : 0 ≤ M) (hg0 : 0 < g0) : 0 ≤ hBar M g0 := Frame.hBar_nonneg hM hg0
-
 /-! ## The `n₀` conditions and the bundled hypotheses -/
 
 /-- **The `n₀` conditions** (`A2_thm2.tex` "The threshold `n₀`"): `n ≥ max{5, M + 1}`, `δ_n ≤ ½`, `e^{2ε_n} ≤ 4`,

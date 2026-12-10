@@ -15,8 +15,7 @@ import SmcBvs.Frame.Test
   from (C.1) (`postProb_mono`, `postProb_union_le`, `postProb_le_sum_lr`), `under_mass_le` and the window supersets
   (`a_superset_le`, `superset_sum_le` at `a = 0`). `underTerm` is the right side of `under_mass_le`.
 
-`Good` has no decidability instance: the `if Good … then … else …` are written under `open Classical in`, as in
-`superset_expect_le`.
+`Good` has no decidability instance: the `if Good … then … else …` are written under `open Classical in`.
 -/
 
 noncomputable section
@@ -36,13 +35,6 @@ def underTerm (s0 : ℕ) (A M g0 Cw : ℝ) (X : Fin n → Fin p → ℝ) (β : F
       (1 + Real.exp (hBar M g0) * ups s0 A g0 Cw X β q ε 0) +
     (2 : ℝ) ^ s0 * (2 * (p : ℝ)) ^ s0 * ((n : ℝ) + 1) ^ ((s0 : ℝ) / 2) *
       (Real.exp (hBar M g0) * ups s0 A g0 Cw X β q ε (j0sel A s0))
-
-/-- Sums over a filter do not depend on the decidability instance of the filter. -/
-theorem a_sum_filter_le {α : Type*} (s : Finset α) (P : α → Prop) [i2 : DecidablePred P] (f : α → ℝ)
-    (i1 : DecidablePred P) {B : ℝ} (hB : ∑ x ∈ s.filter P, f x ≤ B) :
-    ∑ x ∈ @Finset.filter α P i1 s, f x ≤ B := by
-  obtain rfl : i1 = i2 := funext fun a => Subsingleton.elim _ _
-  exact hB
 
 variable {s0 : ℕ} {A M g0 c Cw : ℝ} {q : ℕ} {X : Fin n → Fin p → ℝ} {β : Fin p → ℝ}
   {Jc : Finset (Fin p)}
