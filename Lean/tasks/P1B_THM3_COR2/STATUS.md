@@ -1,5 +1,14 @@
 # Phase 1B Pod Status: Theorem 3 + Corollary 2 (`lean/p1b-thm3-cor2`)
 
+> **RESUME STATE (written 2026-12-09 ~18:25 CT for the in-place provider switch; no background pollers running).**
+> 1. FINAL is DONE and PASSED: NOTS job 3168044 at `1cb1e52b` (details below). Nothing to resubmit.
+> 2. ONLY open item: cleanup job **3168218** (`smclean-p1bt3c2-clean`, bc12u33n4) was still RUNNING at the last poll
+>    (removing the 11G tree `/tmp/smclean-p1bt3c2-3167780` on slow /tmp). Check with
+>    `ssh -J owls nots 'squeue -j 3168218 -h -o "%t %M"; cat /scratch/fb31/smc_lean/logs/p1bt3c2-clean-3168218.out'`:
+>    the log must show `host bc12u33n4` and `removed: yes`.
+> 3. Then send the manager the FINAL report (branch, FINAL SHA `1cb1e52b`, log path, ledger -18/-18, job record,
+>    cleanup confirmation) and STOP. No tags. The final report has NOT been sent yet.
+
 - **Updated:** 2026-12-09 18:20 CT. **STATE: FINAL PASS; pod STOPPED after the report** (no tags; the manager runs
   the fresh Fable verifier, HQ freezes).
 - **SCOPE (HQ cut, 2026-12-09): B3 ONLY.** B1 dropped, B2 zero-Lean. Paper reference: Theory FINAL commit B
