@@ -1,4 +1,5 @@
-# Lock list for A7_thm5.tex = Lean/tasks/THM5/THEORY_LOCKS.md v0 (origin/lean/thm5, 2026-12-09), sections 1.3 and 1.4.
+# Lock list for A7_thm5.tex = Lean/tasks/THM5/THEORY_LOCKS.md v1 (origin/lean/thm5 @ 03abc8086, CP1 frozen 2026-12-09 18:35 CT; §1 = v0 unchanged), sections 1.3 and 1.4.
+# v1 §5: A7:design(i) explicit "n >= n_D, P(constant column) <= 4/n" is now LOCKED (Lean main thm_bridge_retained): covered by @env A7:design (statement frozen).
 # Line types (all matched on comment-stripped, \todo-stripped, whitespace-normalised LaTeX source, base = 8701b940):
 #   @env <label>     theorem-like environment whose kind, optional title and STATEMENT body are frozen (stepstable.py (b))
 #   @anchor <text>   paragraph / step / item head that must still exist, in the SAME ORDER as at base (first occurrence)
