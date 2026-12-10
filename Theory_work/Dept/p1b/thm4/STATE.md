@@ -129,3 +129,13 @@ Commit rule: zero-Lean changes land after the manager's OK. Lean-impacting chang
   - Non-author Fable gate → `review/R_AF1_FABLE.md`: node:delegated-task:command%3Amcp%3A3029615c-2494-4654-b21b-114ae8ac6895%3Adelegate-task%3Ad6073419-034c-4a90-9d68-4174a6ac2dc1
 - BUILD A (c0bbc954): 180 pp; 0 errors, 0 undefined, 0 multiply-defined; §A.6 pp.128–146 (app:thm5 at p.146), against 182 and 148 at the base.
 - BUILD A-F1 (17087145): 179 pp; 0/0/0/0; §A.6 pp.128–145.
+- GATES:
+  - A: `review/R_A_FABLE.md` PASS-WITH-FIXES (0/3/6); all applied → **A = 545ac9ba**.
+  - A-F1: `review/R_AF1_FABLE.md` PASS (0/0/4); N3 applied → **A-F1 = 0710e3b5**.
+  - History rewritten to fold in the fixes (backup branch `backup/p1b-thm4-pre-fix` is local only). Pushed at c39ea03f.
+  - Final rebuilds of both SHAs are running (b0yq8jz8b for A in a scratch worktree; bbcxrlx64 for A-F1).
+- Fable-CP outage: no seat affected (all Fable seats had finished). New Fable seats → CT; fallback Opus CP.
+- Commit-B drafts launched (`plan/B_BRIEF.md`; patches and Lean memos in `b/`; held):
+  - R1+R2 Opus CP: node:delegated-task:command%3Amcp%3A3029615c-2494-4654-b21b-114ae8ac6895%3Adelegate-task%3Acbe3fdac-64fc-48f3-89b3-ab8931ae74fc
+  - R3+R4 Opus CP: node:delegated-task:command%3Amcp%3A3029615c-2494-4654-b21b-114ae8ac6895%3Adelegate-task%3A7693c2e7-4e5e-482d-b592-d7adbd6bad55
+- Hand-off step map: Sonnet CP → `HANDOFF_STEPMAP.md`.
