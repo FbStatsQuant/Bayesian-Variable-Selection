@@ -27,6 +27,7 @@ The hypotheses of the mains of `SmcBvs.Thm5.Proof` are satisfiable.
 noncomputable section
 open scoped BigOperators ENNReal Topology
 open MeasureTheory ProbabilityTheory Finset Filter
+open scoped Matrix
 
 namespace SmcBvs.T5.NV
 
@@ -229,7 +230,8 @@ theorem gamma_ratio_D3 : modelPrior D3 {0} * mS D3 {0} / (modelPrior D3 ∅ * mS
 
 /-- **The witness for T4**: `π(∅ ∣ D3) > 1/2`. -/
 theorem half_lt_piPost_D3 : 1 / 2 < piPost D3 ∅ := by
-  rw [Thm4.Positive.piPost_eq D3 validData_D3, if_pos empty_mem_Omega_D3]
+  rw [Thm4.Positive.piPost_eq D3 validData_D3]
+  simp only [empty_mem_Omega_D3, ↓reduceIte]
   have hZ : Zev D3 = modelPrior D3 ∅ * mS D3 ∅ + modelPrior D3 {0} * mS D3 {0} := by
     unfold Zev
     rw [Omega_D3, Finset.sum_pair (Finset.singleton_ne_empty 0).symm]
@@ -287,6 +289,7 @@ theorem runLaw {n p R : ℕ} (P : Measure (Data n p)) [IsProbabilityMeasure P] (
       rw [Measure.infinitePi_map_eval]
       rfl
     refine ⟨hm, ?_, hlaw⟩
+    show iIndepFun (fun i (ω : Data n p × (Fin R → ℕ → ℝ)) => ω.2 r i) (runPs R P)
     rw [iIndepFun_iff_map_fun_eq_infinitePi_map hm]
     simp_rw [hlaw]
     exact (hstream r).map_eq
