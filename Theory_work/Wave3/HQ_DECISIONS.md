@@ -1647,3 +1647,25 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - Terms: `systemd-run --user --unit=smc-lean-<name> --collect -p MemoryMax=40G taskset -c 70-79 env LEAN_NUM_THREADS=10 lake build`; taskset, not AllowedCPUs; one build at a time; SMC's tree only. A Lean process outside such a unit is killed within 5 s.
   - HQ's OK for the `owls_build.sh` enable flag is given for this window only. The Lean manager holds the one-build lock, and stops a build if Owls's available memory drops below 15 GB.
   - **HQ's obligation:** tell BNP Lean HQ when Owls is clear, by 08:00 CST on 12-10. The same hour, tell BQTF HQ that NOTS is free.
+
+## 2026-12-09 evening — Cor 3 Lean cold FINAL PASS; Thm 5 + Cor 4 Lean CP1 FROZEN
+- **Cor 3 Lean:** cold FINAL job 3168256 PASSED on tree 41ab0e02f (lean/cor3 merged with main 8701b9401). Result: 0 sorry, admit, native_decide or axiom; all 24 mains and the 6 witnesses on [propext, Classical.choice, Quot.sound]; protected diff zero.
+  - Accepted deviations, listed in CP1_cor3.md §6: D-W3-1, D-Ib1/2/3, D-PC1/2/3.
+  - Next: a fresh non-author Fable verifier (CT, or Opus CP if the Fable is out). It must also confirm that D-W3-1 proves exactly the paper's (II-b) Step 2 claim under the same hypotheses and starting index. On PASS, HQ tags lean-cor3-original and merges.
+- **Thm 5 + Cor 4 Lean CP1 FROZEN** at lean/thm5 @ 4eb51d473: Statement.lean plus 17 main headers. Both consultants concur (Opus CP, Fable CT).
+  - HQ's four changes are applied: hP1 is scoped to the list-error conjunct; the launch-event meaning is stated in the code; a new main, `thm_bridge_retained`, bounds P(constant column) ≤ 4/n for n ≥ n_D; and `rem_search_SP` is added.
+  - Two further changes from the non-author fidelity read are confirmed, both of which strengthen the statements: (a) P3 is required only for occupied models of Ω, a weaker hypothesis implied by the paper's P3; (b) guarded delivery is generic in the output type, a generalisation.
+  - Condition for the FINAL verifier: check that the paper's P3 discharges the guard in `cor_visit`, and that `thm_bridge_guarded` at the paper's output record gives the signed C2(i′).
+  - D-T5-1 (constant-column data sets excluded, as in Thm 4) and D-T5-8 (RunLaw encoding) are accepted.
+
+## 2026-12-09 evening — Pods 4 and 6 commit A MERGED (zero-Lean; 182 → 178 pp); rem:search qualifier ruled
+- **Pod 4 (Thm 4):** merged commits A 545ac9ba and A-F1 0710e3b5. A6 goes 1003 → 863 lines, §A.6 about 20 → 17 pp.
+  - Gates: non-author Fable PASS; lockcheck PASS (62 spans, 45 labels, 16 environments, 13 displays, 56 names); the F1 Lévy citation was verified against the source and confirmed in writing by the THM4 Lean lead.
+- **Pod 6 (Thm 5 + Cor 4):** merged commit A cae0e357. A7 goes 793 → 717 lines.
+  - Gates: non-author Fable CT PASS; lockcheck PASS against lock list v1.
+  - Z7 (rates → "→0" at proof-internal spots only) and Z8 (pointer to A6:guard) are included. A7:design(i) keeps its explicit ≤ 4/n.
+- **HQ verified for both:** the only Manuscript file touched is the pod's own appendix file, with 0 Lean lines and 0 lines in sections/, B or B2. **HQ's clean 3-pass build of main: 178 pp, 0 undefined, 0 multiply-defined, 0 errors.**
+- **rem:search (sections/04 l.815) — HQ ruling: APPROVED, the qualifier "For $n\ge2s$,"**, which is the appendix proof's own condition (A7 l.686).
+  - Why it is needed: the deterministic sentence "on the event that S₀ lies inside one block, S₀ ∈ Sc" can fail when ⌊n/2⌋ < s₀, because K = min(p_ret, ⌊n/2⌋). n ≥ 2s is not a standing assumption at that point. The limit claim (SP) and every theorem statement are unaffected.
+  - The edit is a correctness repair of one remark sentence, adding 7 characters. It is done as a separate Pod 6 hunk, with a one-time sections/ exception for that line only.
+- **Lean-correspondence note:** Pod 6 adds one sentence to A7 after the rem:search proof, as a separate zero-Lean hunk: "the formal claim covers data with no constant raw column; the excluded mass is ≤ 4/n = o(r_n)". A general "Formal verification" paragraph is left to Writing at the end of the campaign.
