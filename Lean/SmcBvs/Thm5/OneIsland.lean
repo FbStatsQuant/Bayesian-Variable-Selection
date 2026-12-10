@@ -25,9 +25,16 @@ Paper: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, readings (R-B), (R-C) (l.4
   (`HypT1Avg`, `HypT1Pool`, `HypT1MeanWe`, `HypT1MeanD`, `HypT1Markov`, `HypT2Pos`, `HypT2Abs`, `HypT3U`), each
   literally one conjunct of a main at `P = Ps`, `U = E.U` and frozen `(D, ss, c, z)` with `z ∈ Ω`. The instances
   bound probabilities on `𝓛 ∩ {z ∈ Ω}` (PD-T5-1): `inst_T1_island` (i), `inst_T1_pool` (ii), `inst_T3_U` (iii),
-  `inst_T2_abs` (iv), `inst_T2_D` (v).
+  `inst_T2_abs` (iv), `inst_T2_D` (v). The pooled ones (ii), (iii), (v) are assembled from a pointwise Step-0 lemma
+  (`T1pool_one_le`, `T3U_ofReal_eq`, `T2D_one_le`) and a capped conditional bound at one launch value
+  (`T1pool_point`, `T3U_point`, `T2D_point`), with the island terms `OneIsland.gWe`, `gU`, `gD`.
 * **Limit forms** with (E7): `null_T1_island`, `null_T1_pool`, `null_T3_U` under `LaunchConc` and `B ≤ 16` on launch;
-  the part `𝓛 ∩ {z ∉ Ω}` lies in `{δ_z > 1/2}` (D-T5-5).
+  the part `𝓛 ∩ {z ∉ Ω}` lies in `{δ_z > 1/2}` (`launch_le_good`, D-T5-5); `launchNull_of_cap` is the (E7) step.
+
+## Conventions
+* `λ_r = Ps.map (U · r)`, the law of island `r`'s stream (no canonical product measure is needed: the fixed-data
+  bounds are applied on `(Ps, E.U)` at frozen `(D, ss, c, z)`, which is an i.i.d. stream space by `RunLaw.iid`).
+* Only the nonnegative form of the lemma is formalised (the only form used, `A7` l.84–86).
 -/
 
 noncomputable section
@@ -220,9 +227,9 @@ theorem measurableSet_goodSet {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] 
   have hz' : DMeas fun x : Data n p × Calib × Bool => zOf x.1 x.2.1 := DMeas.of_measurable h2
   have h3 : Measurable fun x : Data n p × Calib × Bool => zOf x.1 x.2.1 ∈ Omega x.1 :=
     hz'.measurable_bind (fun S x => S ∈ Omega x.1) fun S =>
-      (measurableSet_setOf.1 (measurableSet_mem_Omega (n := n) S)).comp measurable_fst
+      (measurableSet_setOfPred.1 (measurableSet_mem_Omega (n := n) S)).comp measurable_fst
   unfold goodSet
-  exact (measurableSet_launchSet hLaw).inter (measurableSet_setOf.2 h3)
+  exact (measurableSet_launchSet hLaw).inter (measurableSet_setOfPred.2 h3)
 
 /-- **Lemma `A7:lemM` for the joint experiment**, island `r`, with `λ_r = law of U^r` (an i.i.d. `U[0,1)` stream
 by `RunLaw.iid`, independent of `X` by `RunLaw.indep`). -/
@@ -281,7 +288,7 @@ theorem measurable_run_ssOf {n p : ℕ} {γ : Type*} [MeasurableSpace γ] (ssOf 
     (hss : ∀ ss, MeasurableSet {D : Data n p | ssOf D = ss})
     (G : SamplerSettings p → Data n p × Calib × (ℕ → ℝ) → γ) (hG : ∀ ss, Measurable (G ss)) :
     Measurable fun q : (Data n p × Calib × Bool) × (ℕ → ℝ) => G (ssOf q.1.1) (q.1.1, q.1.2.1, q.2) := by
-  haveI := countable_samplerSettings p
+  have := countable_samplerSettings p
   exact measurable_of_param (fun q : (Data n p × Calib × Bool) × (ℕ → ℝ) => ssOf q.1.1)
     (fun ss => measurable_fst.fst (hss ss)) (fun ss q => G ss (q.1.1, q.1.2.1, q.2))
     fun ss => (hG ss).comp (measurable_fst.fst.prodMk (measurable_fst.snd.fst.prodMk measurable_snd))
@@ -573,12 +580,12 @@ Module Z1 discharges each from the corresponding main, e.g.
 `HypT1Markov Ps E` by `fun D hD ss c z hz => (thm_bridge_T1 D hD ss c hR Ps hLaw.prob E.U hLaw.iid z hz).2.2.2.2.2.1`. -/
 
 /-- `thm_bridge_T1`, conjunct 2 (Step 0): `D ≤ R⁻¹ ∑_r D_r`. -/
-def HypT1Avg {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] (Ps : Measure Ω') (E : RunSetup n p R Ω') : Prop :=
+def HypT1Avg {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] (_Ps : Measure Ω') (E : RunSetup n p R Ω') : Prop :=
   ∀ D : Data n p, ValidData D → ∀ (ss : SamplerSettings p) (c : Calib) (z : Finset (Fin p)), z ∈ Omega D →
     ∀ ω, errPool D ss c z (E.U ω) ≤ (∑ r, errIsland D ss c z (E.U ω) r) / R
 
 /-- `thm_bridge_T1`, conjunct 3 (Step 0): on `{min_r W_r ≥ a}`, `D ≤ (aR)⁻¹ ∑_r W_r ē_r`. -/
-def HypT1Pool {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] (Ps : Measure Ω') (E : RunSetup n p R Ω') : Prop :=
+def HypT1Pool {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] (_Ps : Measure Ω') (E : RunSetup n p R Ω') : Prop :=
   ∀ D : Data n p, ValidData D → ∀ (ss : SamplerSettings p) (c : Calib) (z : Finset (Fin p)), z ∈ Omega D →
     ∀ ω, ∀ a : ℝ, 0 < a → (∀ r, a ≤ Wr D ss c (E.U ω) r) →
       errPool D ss c z (E.U ω) ≤ (∑ r, Wr D ss c (E.U ω) r * eBar D ss c z (E.U ω r)) / (a * R)
@@ -998,7 +1005,7 @@ theorem launchNull_of_cap {p R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, Meas
     (hF : ∀ n, Ps n {ω | ω ∈ (E n).launch ∧ (E n).tgt (zOf n) ω ∈ Omega ((E n).Dat ω) ∧ F n ω}
       ≤ ∫⁻ ω in (E n).launch, ENNReal.ofReal (min 1 (K * (E n).delta (zOf n) ω)) ∂(Ps n)) :
     LaunchNull Ps E F := by
-  haveI : ∀ n, IsProbabilityMeasure (Ps n) := fun n => (hLaw n).prob
+  have : ∀ n, IsProbabilityMeasure (Ps n) := fun n => (hLaw n).prob
   have hδ : ∀ n, Measurable fun ω => (E n).delta (zOf n) ω := fun n => measurable_delta (hLaw n) (hzm n)
   have htail : ∀ ε : ℝ, 0 < ε →
       Tendsto (fun n => Ps n ((E n).launch ∩ {ω | ε < (E n).delta (zOf n) ω})) atTop (𝓝 0) :=
