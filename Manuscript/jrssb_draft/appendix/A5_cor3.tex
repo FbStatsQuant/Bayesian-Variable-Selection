@@ -8,18 +8,18 @@
 
 Corollary~\ref{cor:coef} is derived from the fitted-law results of Section~\ref{sec:res-mis} and from two
 deterministic ingredients: Hellinger lemmas, which read a bound on $d_H(f,f_0)$ in coefficient units, and the explicit
-conditional posterior of $\beta$ given the model. The proofs of its four parts use, as stated and proved elsewhere, the
-conclusions of Theorem~\ref{thm:mis}(i) and~(ii) (Appendix~\ref{app:thm3}; for (I-a) and (I-b)), of
-Corollary~\ref{cor:many}(i), display~\eqref{eq:cor2i} (Appendices~\ref{app:thm1} and~\ref{app:thm3}; for (II-a)) and of
-Corollary~\ref{cor:many}(ii)(b), $1-\Pi(\SzC\mid\DnC)=\OP(r_n)$ (Appendix~\ref{app:thm3}; for (II-b)); and
+conditional posterior of $\beta$ given the model. The proofs of its four parts use three results that are stated and proved elsewhere: the
+conclusions of Theorem~\ref{thm:mis}(i) and~(ii) (Appendix~\ref{app:thm3}; for (I-a) and (I-b));
+Corollary~\ref{cor:many}(i), display~\eqref{eq:cor2i} (Appendices~\ref{app:thm1} and~\ref{app:thm3}; for (II-a)); and
+Corollary~\ref{cor:many}(ii)(b), $1-\Pi(\SzC\mid\DnC)=\OP(r_n)$ (Appendix~\ref{app:thm3}; for (II-b)). They also use
 lemmas on the posterior, on the Hellinger affinity of Gaussian laws, on the design event and on population least squares,
-cited where they are used (Lemmas~\ref{lem:B-score}, \ref{lem:B-hell}, \ref{lem:B-des}, \ref{A3:M0} and~\ref{A3:R}).
-Nothing inside the proofs of these results is used.
+which are cited where they are used (Lemmas~\ref{lem:B-score}, \ref{lem:B-hell}, \ref{lem:B-des}, \ref{A3:M0} and~\ref{A3:R}).
+Only the statements of these results are used.
 
 The section is organised as follows. Section~\ref{A5:conv} fixes the conventions.
 Sections~\ref{A5:norms}--\ref{A5:post} give lemmas on the norms, on the Hellinger distance and on the posterior.
 Sections~\ref{A5:Ia}--\ref{A5:IIb} prove the four parts of the corollary, and Section~\ref{A5:rem} proves the
-statements of its reading and of the remarks on it.
+statements of the discussion following Corollary~\ref{cor:coef} and of the remarks on it.
 
 \subsubsection{Conventions and objects}\label{A5:conv}
 
@@ -37,7 +37,7 @@ Since $\bC$ vanishes off $T$, for every $S\supseteq T$ and every observation
   y_i=\alpha_{\Cc}+x_{iS}^\top\bC_S+u_i\qquad\text{exactly.}
 \end{equation}
 
-\paragraph{Sample.} $\bar x$ and $\bar y$ are the sample means; $\mathbf y=(y_1,\dots,y_n)^\top$,
+\paragraph{Sample.} Let $\AfiveCen=I-\one\one^\top/n$ be the centring matrix. Then $\bar x$ and $\bar y$ are the sample means; $\mathbf y=(y_1,\dots,y_n)^\top$,
 $Y_c=\AfiveCen\mathbf y$, $s_y^2=\norm{Y_c}^2/(n-1)$;
 $\hat\Sigma=\sum_i(x_i-\bar x)(x_i-\bar x)^\top/(n-1)$, $\hat s_j^2=\hat\Sigma_{jj}$, $\hat D=\operatorname{diag}(\hat s_j)$,
 $\hat c_{xy}=\sum_i(x_i-\bar x)(y_i-\bar y)/(n-1)$, and likewise
@@ -51,7 +51,7 @@ $P_S$ is the orthogonal projection on the column span of $X_S$ (the span of the 
 $\AfiveRSS_S=\norm{(I-P_S)Y_c}^2$ is the least-squares residual sum of squares with intercept.
 
 \paragraph{Posterior.} A data set \emph{has a defined posterior} if the response is not constant and $\pret\ge2$
-(so $n\ge3$). Then, by Lemma~\ref{lem:B-score}(a), (c), (g), (h) and Section~\ref{sec:set-post}:
+(so $n\ge3$). Then, writing $\Dn$ for $\DnC$ below, we have by Lemma~\ref{lem:B-score}(a), (c), (g), (h) and Section~\ref{sec:set-post}:
 \begin{itemize}
   \item[(P1)] $\pi(S):=\Pi(S\mid\Dn)\propto\varpi(S)\,\Afivedet_S^{-1/2}(2b_0+Q_S)^{-\nu}$ on $\Om$, with
     $\varpi(S)\propto1/\binom{2\pret-1}{\abs S}$. In particular $\pi(S)>0$ for every $S\in\Om$.
@@ -64,16 +64,16 @@ $\AfiveRSS_S=\norm{(I-P_S)Y_c}^2$ is the least-squares residual sum of squares w
   \item[(P4)] A draw $(S,\beta,v)$ has $\beta_j=\theta_j/\hat s_j$ for $j\in S$ and $\beta_j=0$ otherwise (original units),
     plug-in intercept $\hat a=\bar y-\bar x^\top\beta$, and fitted law $f=\Px(dx)\,\phi(y;\hat a+x^\top\beta,v)$.
 \end{itemize}
-For a draw let $\delta=\beta-\bC$ and $\Delta(x)=(\hat a+x^\top\beta)-(\alpha_{\Cc}+x^\top\bC)$; $f_0=\Px(dx)\,
+For a draw, let $\delta=\beta-\bC$ and $\Delta(x)=(\hat a+x^\top\beta)-(\alpha_{\Cc}+x^\top\bC)$; $f_0=\Px(dx)\,
 \phi(y;\alpha_{\Cc}+x^\top\bC,\sigC^2)$.
 
-\paragraph{Convention.} On a data set without a defined posterior the posterior probability of every bad event is read
+\paragraph{Convention.} On a data set without a defined posterior the posterior probability of every exceedance event is read
 as $1$, and $1-\Pi(\SzC\mid\DnC)$ is read as $1$. All inclusions of posterior events below are proved on data sets with
 a defined posterior; on the others both sides are $1$, so every inequality between posterior probabilities of bad
 events holds on all data sets.
 
-\paragraph{Classical tools used without proof.} Kolmogorov's strong law; Markov's and Chebyshev's inequalities; the
-spectral theorem; Cauchy interlacing; the mean $B/(\nu-1)$ ($\nu>1$) and variance $B^2/\{(\nu-1)^2(\nu-2)\}$ ($\nu>2$) of $\IG(\nu,B)$.
+\paragraph{Classical tools.} The following classical results are used without proof: Kolmogorov's strong law; Markov's and Chebyshev's inequalities; the
+spectral theorem; Cauchy's interlacing theorem; and the mean $B/(\nu-1)$ ($\nu>1$) and variance $B^2/\{(\nu-1)^2(\nu-2)\}$ ($\nu>2$) of $\IG(\nu,B)$.
 
 \subsubsection{Norms}\label{A5:norms}
 
@@ -379,7 +379,8 @@ probability. This is (I-b), including $T=\emptyset$. \qed
 The hypotheses are: $\Cc=\Cc_n$ fixed before the data are seen, $2\le\abs{\Cc}\le n^A$, A9$'$, A10, and A4--A6 for the
 candidate problem. The input is Corollary~\ref{cor:many}(i), display~\eqref{eq:cor2i}: under these hypotheses there are
 fixed $c_H>0$, $M_0\ge1$ and $C_1>0$, depending only on $(s_{\Cc},A,L,c_\psi,\bar\kappa)$, with $C_1$ depending on
-$(s_{\Cc},A,c_\psi,\bar\kappa)$ only, such that, for every fixed $M\ge M_0$ and all $n\ge n_0(M)$,
+$(s_{\Cc},A,c_\psi,\bar\kappa)$ only, such that, for every fixed $M\ge M_0$ and all $n\ge n_0(M)$, with $\epsilon_n=\sqrt{M\log n/n}$ as in
+Corollary~\ref{cor:coef}~(II-a),
 \[
   \Ps\Big[\,\Pi\big\{d_H(f,f_0)>\epsilon_n\ \text{ or }\ \abs S>\abs{\SzC}+C_1M\ \big|\ \DnC\big\}>n^{-c_HM}\Big]\le n^{-c_HM}.
 \]
@@ -391,7 +392,7 @@ Section~\ref{A5:conv}. The posterior, $f$ and $d_H$ are those of that section.
 \medskip
 Fix $M\ge M_0$ and $n\ge n_1(M)$, where $n_1(M)$ is the largest of $n_0(M)$, the least $n$ from which
 $\epsilon_n\le1/(29L^2)$ (it exists: $\log n/n$ decreases for $n\ge3$), and the least $n$ with
-$m_M\le(C_qM+1)\log n$, $m_M=2s_{\Cc}+\lceil C_1M\rceil$.
+$m_M\le(C_qM+1)\log n$, where $m_M=2s_{\Cc}+\lceil C_1M\rceil$.
 
 \emph{Step 1 (A4 holds on the sets that occur).} $n\ge n_0(M)$ implies $n\ge n_{C_qM+1}$, the onset of the candidate A4
 at the window $c=C_qM+1$ (by the definition of $n_0(M)$ in Section~\ref{A1:sec:const}, applied to the candidate problem through
@@ -401,41 +402,42 @@ $U\subseteq\Cc$ with $\abs U\le m_M$.
 
 \emph{Step 2 (deterministic inclusion).} We take a data set with a defined posterior and a draw $(S,\beta,v)$ with
 $d_H(f,f_0)\le\epsilon_n$ and $\abs S\le\abs{\SzC}+C_1M$. Let $U=S\cup\SzC$. Then $\supp\delta\subseteq U$ and
-$\abs U\le2\abs{\SzC}+C_1M\le2s_{\Cc}+C_1M\le m_M$ (\textbf{A10}). By Step 1, Lemma~\ref{A5:HL} applies with
-$(a,b,v)=(\hat a,\beta,v)$, $g=f$ and $\epsilon=\epsilon_n$ (\textbf{A4}):
+$\abs U\le2\abs{\SzC}+C_1M\le2s_{\Cc}+C_1M\le m_M$ (A10). By Step 1, Lemma~\ref{A5:HL} applies with
+$(a,b,v)=(\hat a,\beta,v)$, $g=f$ and $\epsilon=\epsilon_n$ (A4):
 \begin{equation}\label{A5:fit}
   \norm{\beta-\bC}_{\rm pr}^2\le\E_x\Delta(x)^2\le C_L^2\sigC^2\epsilon_n^2,\qquad
   \Big\lvert\frac v{\sigC^2}-1\Big\rvert\le8\epsilon_n .
 \end{equation}
-Hence the bad set of (II-a),
+Hence the exceedance set of (II-a),
 $\{\norm{\beta-\bC}_{\rm pr}>C_L\sigC\epsilon_n\text{ or }\abs{\sigma^2/\sigC^2-1}>8\epsilon_n\text{ or }
-\abs S>\abs{\SzC}+C_1M\}$, is contained in the bad set of Corollary~\ref{cor:many}(i).
+\abs S>\abs{\SzC}+C_1M\}$, is contained in the exceedance set of Corollary~\ref{cor:many}(i).
 
 \emph{Step 3 (probability).} By Step 2 and the convention of Section~\ref{A5:conv}, on every data set the posterior
-probability of the bad set of (II-a) is at most that of the bad set of Corollary~\ref{cor:many}(i). Hence the event of
+probability of the exceedance set of (II-a) is at most that of the exceedance set of Corollary~\ref{cor:many}(i). Hence the event of
 (II-a) is contained in the event of Corollary~\ref{cor:many}(i), whose probability is at most $n^{-c_HM}$. This is the
 display of (II-a).
 
 \emph{``In particular''.} We take $M=M_0$: for $n\ge n_1(M_0)$, with probability at least $1-n^{-c_HM_0}$,
-$\Pi\{\norm{\beta-\bC}_{\rm pr}>C_L\sqrt{M_0}\,\sigC\sqrt{\log n/n}\mid\Dn\}\le n^{-c_HM_0}$. Both $n^{-c_HM_0}$ tend to
-$0$, which is convergence to $0$ in $\Ps$-probability, with $C=C_L\sqrt{M_0}$.
+$\Pi\{\norm{\beta-\bC}_{\rm pr}>C_L\sqrt{M_0}\,\sigC\sqrt{\log n/n}\mid\Dn\}\le n^{-c_HM_0}$. Both the failure probability and the posterior bound equal $n^{-c_HM_0}\to0$,
+which is convergence to $0$ in $\Ps$-probability, with $C=C_L\sqrt{M_0}$.
 
 \emph{Standardised coefficients.} In Step 2, $\SzC\subseteq U\subseteq\Cc$ and $\abs U\le m_M$. If $U=\emptyset$ then
-$\delta=0$. Otherwise $\lmin(R_U)\ge\phi_n(M)$ by the definition of $\phi_n(M)$. The minimum defining $\phi_n(M)$ is over
+$\delta=0$. Otherwise $\lmin(R_U)\ge\phi_n(M)$ by the definition of $\phi_n(M)$ in the corollary, as the minimum of
+$\lmin\{\Corr(x_U)\}$ over the sets $U$ with $\SzC\subseteq U\subseteq\Cc$ and $1\le\abs U\le m_M$. The minimum defining $\phi_n(M)$ is over
 a nonempty finite family ($m_M\ge1$ because $C_1M>0$; take $\SzC$ if it is not empty, a single candidate otherwise),
 and $\phi_n(M)>0$ because $\Var(x_{\Cc})$ is nonsingular (A9$'$). No lower bound independent of $n$ is used. By
 Lemma~\ref{A5:N}(a) and~\eqref{A5:fit},
-$\norm\delta_{\rm st}\le\norm\delta_{\rm pr}/\sqrt{\phi_n(M)}\le C_L\sigC\epsilon_n/\sqrt{\phi_n(M)}$. Hence the bad set
+$\norm\delta_{\rm st}\le\norm\delta_{\rm pr}/\sqrt{\phi_n(M)}\le C_L\sigC\epsilon_n/\sqrt{\phi_n(M)}$. Hence the exceedance set
 with the first clause replaced by $\norm{\beta-\bC}_{\rm st}>C_L\sigC\epsilon_n/\sqrt{\phi_n(M)}$ is again contained in
-the bad set of Corollary~\ref{cor:many}(i), and Step 3 applies unchanged.
+the exceedance set of Corollary~\ref{cor:many}(i), and Step 3 applies unchanged.
 
 \emph{Constants.} $C_1$ is that of Corollary~\ref{cor:many}(i); $C_L=162L^2$ and the factor $8$ come from
 Lemmas~\ref{A5:HL} and~\ref{A5:V}; $n_1(M)$ depends on $M$, the fixed constants and the A4--A5 onsets through
 $n_0(M)$. \qed
 
-\noindent\emph{Where the hypotheses enter.} A9$'$, A10 and the candidate forms of A3, A5, A6 enter through
-Corollary~\ref{cor:many}(i). A9$'$ also enters directly, for $\phi_n(M)>0$ (nonsingular $\Var(x_{\Cc})$;
-standardised coefficients) and for~\eqref{A5:normal}. A10 also enters in Step~2. The candidate form of A4 enters
+We end with an account of where the hypotheses enter. Assumptions A9$'$, A10 and the candidate forms of A3, A5, A6 enter through
+Corollary~\ref{cor:many}(i). Assumption A9$'$ also enters directly: it gives $\phi_n(M)>0$, through the nonsingularity of $\Var(x_{\Cc})$,
+for the standardised coefficients, and it gives~\eqref{A5:normal}. Assumption A10 also enters in Step~2. The candidate form of A4 enters
 through Corollary~\ref{cor:many}(i) and in Steps 1--2 (Lemma~\ref{A5:HL}).
 
 \subsubsection{Proof of (II-b)}\label{A5:IIb}
@@ -458,43 +460,48 @@ $B=\{\norm{\beta-\bC}_{\rm st}>M\sigC/\sqrt n\}$ and Markov's inequality given $
 \end{equation}
 On the other data sets (no defined posterior, or $\pi(T)=0$) let $R_n:=0$; there $\delta_n=1$ and~\eqref{A5:tv} is trivial.
 
-\emph{Step 2 ($R_n=\OP(1)$).} Let $q_n(1)=\min\{\abs{\Cc},\lceil C_q\log n\rceil\}$ with $C_q$ computed at $s_{\Cc}$, let
+\emph{Step 2 ($R_n=\OP(1)$).} Let $q_n(1)=\min\{\abs{\Cc},\lceil C_q\log n\rceil\}$ with $C_q$ computed at $s_{\Cc}$, and let
 $\mathcal E:=\mathcal E^+_{\rm des}(q_n(1))$ be the design event of Lemma~\ref{lem:B-des} for the candidate problem, with
-$\bstar=\bC$, and let $n\ge\max\{n_{C_q+1},4,2s_{\Cc},n_B(s_{\Cc},A,L)\}$. Lemma~\ref{lem:B-des} applies at this $n$ (A4
+$\bstar=\bC$. Let $n\ge\max\{n_{C_q+1},4,2s_{\Cc},n_B(s_{\Cc},A,L)\}$, where $n_B$, and the constant $c_2$ below, are those of
+Lemma~\ref{lem:B-des}. That lemma applies at this $n$ (A4
 on sets of at most $q_n(1)$ candidates; $\abs T\le s_{\Cc}<C_q\le C_q\log n$ and $\abs T\le\abs{\Cc}$, so
 $\abs T\le q_n(1)$; part~(P) with $M=1\le\sqrt n/\log n$), and its part~(P$^+$) gives
-$\Ps(\mathcal E^c)\le5\abs{\Cc}e^{-c_2n/L^4}\le5n^Ae^{-c_2n/L^4}$ (\textbf{A3}, \textbf{A4}); $\mathcal E$ depends on the
-candidate design only. We write $k=\abs T$, $\rho=\varphi^2/4$ and $\mu=\AfiveCen\Xr\bC$.
+$\Ps(\mathcal E^c)\le5\abs{\Cc}e^{-c_2n/L^4}\le5n^Ae^{-c_2n/L^4}$ (A3, A4). The event $\mathcal E$ depends on the
+candidate design only. Within Step~2, we write $k=\abs T$ (temporarily overriding $k=\abs{\Cc}$), $\rho=\varphi^2/4$ and $\mu=\AfiveCen\Xr\bC$.
 
 \smallskip\noindent(a) \emph{Design.} On $\mathcal E$: every column is retained and $\tfrac12\le\hat s_j^2/\Var(x_j)\le2$,
 so $\norm{X_j}^2=n-1$ (Lemma~\ref{lem:B-des}(i)); $\lmin(G_T)\ge\tfrac n4\lmin\{\Corr(x_T)\}\ge(n-1)\rho$
-(Lemma~\ref{lem:B-gram}; \textbf{A7$'$(a)} with $J=\emptyset$); and $\norm\mu^2\le2(n-1)\bar\kappa\sigC^2$
-(Lemma~\ref{lem:B-des}(iv), \textbf{A6}).
+(Lemma~\ref{lem:B-gram}; A7$'$(a) with $J=\emptyset$); and $\norm\mu^2\le2(n-1)\bar\kappa\sigC^2$
+(Lemma~\ref{lem:B-des}(iv), A6).
 
-\smallskip\noindent(b) \emph{Noise event.} By \textbf{A9$'$}, given the candidate design, $u=(u_1,\dots,u_n)$ is
+\smallskip\noindent(b) \emph{Noise event.} By A9$'$, given the candidate design, $u=(u_1,\dots,u_n)$ is
 $\Normal(0,\sigC^2I_n)$. For a design in $\mathcal E$ and $t>0$, let $\mathcal N_t$ be the event that
 $(X_j^\top u)^2\le2t\sigC^2(n-1)$ for every $j\in T$ and $\norm{\AfiveCen u}^2\le\sigC^2\{2(n-1)+3t\}$. Given the design,
 $X_j^\top u\sim\Normal(0,\sigC^2(n-1))$, so each of the first $k$ inequalities fails with probability at most $2e^{-t}$
 (Lemma~\ref{A2:scalar}(i)); $\AfiveCen$ is an orthogonal projection of rank $n-1$, so $\norm{\AfiveCen u}^2/\sigC^2$ is
 $\chi^2_{n-1}$ and the last fails with probability at most $e^{-t}$ (Lemma~\ref{A2:chisq}(a)). As $k\le s_{\Cc}$
-(\textbf{A10}), $\Ps(\mathcal N_t^c\mid\text{design})\le(2+2s_{\Cc})e^{-t}$.
+(A10), $\Ps(\mathcal N_t^c\mid\text{design})\le(2+2s_{\Cc})e^{-t}$.
 
 \smallskip\noindent(c) \emph{Bound on the event.} On $\mathcal E\cap\mathcal N_t$ with a non-constant response, the
 posterior is defined, $\pret=\abs{\Cc}\ge2$ and $k\le s_{\Cc}\le\lfloor n/2\rfloor$, so $T\in\Om$ and $\pi(T)>0$ (P1). Let
 $\theta^\circ=\hat D_T\bC_T$, $\vartheta=\theta^\circ/\sigC$, $z=(\bar\theta_T-\theta^\circ)/\sigC$, $g=X_T^\top u/\sigC$
 and $\Lambda=\lmin(H_T)=(n+1)\lmin(G_T)+1\ge(n^2-1)\rho\ge n^2\rho/2$. As $\bC$ vanishes off $T$, $X_T\theta^\circ=\mu$, so by (a)
-$(n-1)\rho\norm\vartheta^2\le\vartheta^\top G_T\vartheta=\norm\mu^2/\sigC^2\le2(n-1)\bar\kappa$; and
-$\norm g^2\le2tk(n-1)\le2s_{\Cc}tn$. \emph{Centre.} By Lemma~\ref{A5:C}(iv) with~\eqref{A5:exact},
-$H_Tz=ng-(G_T+I)\vartheta$. As $H_T/(n+1)=G_T+I/(n+1)$, $w:=z+\vartheta/(n+1)$ has $H_Tw=ng-\tfrac n{n+1}\vartheta$, so
+$(n-1)\rho\norm\vartheta^2\le\vartheta^\top G_T\vartheta=\norm\mu^2/\sigC^2\le2(n-1)\bar\kappa$, i.e.\ $\norm\vartheta^2\le2\bar\kappa/\rho$; moreover,
+$\norm g^2\le2tk(n-1)\le2s_{\Cc}tn$. These two bounds are used for the centre.
+
+\emph{Centre.} By Lemma~\ref{A5:C}(iv) with~\eqref{A5:exact},
+$H_Tz=ng-(G_T+I)\vartheta$. As $H_T/(n+1)=G_T+I/(n+1)$, the auxiliary vector $w:=z+\vartheta/(n+1)$ has $H_Tw=ng-\tfrac n{n+1}\vartheta$, so that
 $\Lambda^2\norm w^2\le\norm{H_Tw}^2\le2n^2\norm g^2+2\norm\vartheta^2$. With $\norm z^2\le2\norm w^2+2\norm\vartheta^2/(n+1)^2$
 and $n/(n+1)^2\le\tfrac14$,
 \[
   n\norm z^2\le\frac{4n^3\norm g^2+4n\norm\vartheta^2}{\Lambda^2}+\frac{2n\norm\vartheta^2}{(n+1)^2}
   \le\frac{32s_{\Cc}t}{\rho^2}+\frac{32\bar\kappa}{\rho^3}+\frac{\bar\kappa}\rho .
 \]
-\emph{Spread.} $n\operatorname{tr}H_T^{-1}\le nk/\Lambda\le2s_{\Cc}/(n\rho)$ and $\E[v\mid T,\Dn]\le2s_y^2$
+
+\emph{Spread.} We have $n\operatorname{tr}H_T^{-1}\le nk/\Lambda\le2s_{\Cc}/(n\rho)$ and $\E[v\mid T,\Dn]\le2s_y^2$
 (Lemma~\ref{A5:C}(i)). By~\eqref{A5:exact}, $Y_c=\mu+\AfiveCen u$, so
 $(n-1)s_y^2\le2\norm\mu^2+2\norm{\AfiveCen u}^2$ and, by (a), $\mathcal N_t$ and $n\ge3$, $s_y^2\le(4\bar\kappa+4+3t)\sigC^2$.
+
 \emph{Together.} On $S=T$, $\sd(x_j)(\beta_j-\bC_j)=(\theta_j-\theta^\circ_j)\sd(x_j)/\hat s_j$, so
 $\norm{\beta-\bC}_{\rm st}^2\le2\norm{\theta-\theta^\circ}^2$ by (a). By Lemma~\ref{A5:C}(ii) for $\theta$, with
 $b^\circ=\theta^\circ$, and the two bounds above, term by term,
@@ -508,31 +515,31 @@ $b^\circ=\theta^\circ$, and the two bounds above, term by term,
 so that $(2+2s_{\Cc})e^{-t_\varepsilon}\le\varepsilon/2$; $K_R:=K(t_\varepsilon)$, of order $\log(1/\varepsilon)$;
 $n_\varepsilon$ the least integer with $5N^Ae^{-c_2N/L^4}\le\varepsilon/2$ for every $N\ge n_\varepsilon$; and
 $n_R:=\max\{4,2s_{\Cc},n_B(s_{\Cc},A,L),n_\varepsilon\}$. $K_R$ and $n_R$ depend only on $(s_{\Cc},A,L,\bar\kappa,\varphi)$
-and $\varepsilon$. Let $n\ge\max\{n_{C_q+1},n_R\}$. The response is constant with probability $0$ (\textbf{A9$'$};
+and $\varepsilon$. Let $n\ge\max\{n_{C_q+1},n_R\}$. The response is constant with probability $0$ (A9$'$;
 Lemma~\ref{A3:R}(a) and~\eqref{T1s:null}). Otherwise, by (c), a data set without a defined posterior or with
 $R_n>K_R$ lies in $\mathcal E^c$ or in $\mathcal E\setminus\mathcal N_{t_\varepsilon}$; integrating (b) over the designs
 in $\mathcal E$, this has probability at most $5n^Ae^{-c_2n/L^4}+(2+2s_{\Cc})e^{-t_\varepsilon}\le\varepsilon$. Hence
-$R_n=\OP(1)$ from the index $\max\{n_{C_q+1},n_R\}$ on. \textbf{A5} enters through $n_{C_q+1}$, the onset of the
+$R_n=\OP(1)$ from the index $\max\{n_{C_q+1},n_R\}$ on. A5 enters through $n_{C_q+1}$, the onset of the
 candidate A4 and A5 at the window $c=C_q+1$ (Lemma~\ref{lem:B-window}(a)); A7$'$(b) is not used; A9$'$ enters through
 the normality of the residual given the design.
 
 \emph{Step 3 (conclusions).} By~\eqref{A5:tv}, $\delta_n=\OP(r_n)$ and Step 2, for every deterministic $a_n\to\infty$,
 $\Pi\{\norm{\beta-\bC}_{\rm st}>a_n\sigC/\sqrt n\mid\Dn\}\le\delta_n+R_n/a_n^2\to0$ in $\Ps$-probability. For the
 prediction norm: on $S=T$, $\delta$ is supported on $T$ and $\norm\delta_{\rm pr}\le\sqrt{s_{\Cc}}\norm\delta_{\rm st}$
-(Lemma~\ref{A5:N}(a), \textbf{A10}), so
+(Lemma~\ref{A5:N}(a), A10), so
 $\Pi\{\norm{\beta-\bC}_{\rm pr}>a_n\sigC/\sqrt n\mid\Dn\}\le\delta_n+s_{\Cc}R_n/a_n^2\to0$ in probability. The starting
 indices are those of the input and of Step 2, namely the candidate problem's $n_{C_q+1}$ and $n_\beta$ and indices
 depending on the fixed constants. \qed
 
-\subsubsection{The reading of the corollary and the remarks}\label{A5:rem}
+\subsubsection{The discussion following Corollary~\ref{cor:coef} and the remarks}\label{A5:rem}
 
-The proofs above establish the display of Corollary~\ref{cor:coef}; this subsection proves the statements that its
-reading and its remarks make.
+The proofs above establish the display of Corollary~\ref{cor:coef}; this subsection proves the statements made in the
+discussion following the corollary and in the remarks on it.
 
-\paragraph{The reading of the corollary.}
+\paragraph{The discussion following the corollary.}
 \emph{Headline and fitted intercept.} The ``in particular'' display of (II-a) is Section~\ref{A5:IIa}. By~\eqref{A5:fit},
 $\E_x\Delta(x)^2$, the mean squared difference at a new $x$ between $\hat a+x^\top\beta$ and the best linear predictor
-$\alpha_{\Cc}+x^\top\bC$, is at most $C_L^2\sigC^2\epsilon_n^2$ on the same posterior event (remark~8). In the proof of
+$\alpha_{\Cc}+x^\top\bC$, is at most $C_L^2\sigC^2\epsilon_n^2$ on the same posterior event (Remark~8). In the proof of
 Lemma~\ref{A5:ID}, $\E_x\Delta^2=h^\top\Gamma h\le\lambda_{\max}(\Gamma)K_0^2\eta^2$. Hence, on the same events, the plug-in
 intercept converges in (I-a), and in (II-a) the fitted mean at $\E x_{\Cc}$ is within $C_L\sigC\epsilon_n$ of its target.
 
@@ -542,16 +549,11 @@ $x_{\Cc}$: the Gaussian linear model holds for the candidates (Lemma~\ref{A3:R}(
 \emph{The target.} Under A1, $\bC=\bstar_{\Cc}+\eta$, with $\eta$ the coefficients of the projection of the left-out
 signal on the candidates (Appendix~\ref{app:B-mis}); this is not used in the proof.
 
-\paragraph{Remark 3 (the two statements of Part~II are not nested).} The hypotheses of (II-b) contain those of (II-a),
-so (II-a) holds under them; its conclusion is in another norm and at another rate. On $S=\SzC$ under A7$'$(a) (the case
-$J=\emptyset$), Lemma~\ref{A5:N}(a) with $U=\SzC$ gives
-$\varphi\norm\delta_{\rm st}\le\norm\delta_{\rm pr}\le\sqrt{s_{\Cc}}\norm\delta_{\rm st}$.
-
 \paragraph{Remark 1 (raw units fail in Part~II).}
 \emph{Claim.} For each $n$ let $\Cc=\{1,\dots,p_n\}$, $2\le p_n\le n^A$, and let $z_1,\dots,z_{p_n},e$ be independent
 standard normals, $x_1=z_1/\sqrt n$, $x_j=z_j$ ($j\ge2$), $y=z_1+e$. Then all hypotheses of (II-b) hold eventually,
 $\Var(\beta_1\mid T,\Dn)=\E[v\mid T,\Dn]/(n\hat s_1^2)\to1$ in probability, and
-$\Pi\{\norm{\beta-\bC}_2>\tfrac14\mid\Dn\}\ge2\bar\Phi(\sqrt2/2)-o_P(1)$, where $2\bar\Phi(\sqrt2/2)>0.47$.
+$\Pi\{\norm{\beta-\bC}_2>\tfrac14\mid\Dn\}\ge2\bar\Phi(\sqrt2/2)-o_P(1)$, where $\bar\Phi=1-\Phi$ is the upper tail of the standard normal distribution function $\Phi$, and $2\bar\Phi(\sqrt2/2)>0.47$.
 
 \begin{proof}
 $y=\sqrt n\,x_1+e$ with $e\sim\Normal(0,1)$ independent of $x$: A9$'$ holds with $\bC=(\sqrt n,0,\dots,0)$,
@@ -561,9 +563,9 @@ $\bar\kappa=1$; the standardised effect is $\sqrt n\cdot n^{-1/2}/1=1\ge C_\beta
 C_\beta\sqrt{\log(p_n\sqrt n)/n}$ for all large $n$, for any fixed $C_\beta$, so A7$'$(b) holds from some $n_\beta$ on.
 By (II-b), $\delta_n\to0$ in probability. Almost surely the posterior is defined and $T\in\Om$ ($n\ge4$). Given $S=T$:
 $G_T=n-1$, $H_T=(n+1)(n-1)+1=n^2$, and by (P2), (P4) $\beta_1\mid v,T,\Dn\sim\Normal(\bar\theta_T/\hat s_1,v/(n\hat s_1^2))$,
-whose mean does not depend on $v$; this gives the variance formula. Now $n\hat s_1^2=\norm{\AfiveCen z_{\cdot1}}^2/(n-1)
+whose mean does not depend on $v$; this gives the variance formula. We write $z_{\cdot1}$ and $x_{\cdot j}$ for the sample columns of $z_1$ and $x_j$. Now $n\hat s_1^2=\norm{\AfiveCen z_{\cdot1}}^2/(n-1)
 \to1$ in probability. By Lemma~\ref{A5:Q}, $\AfiveRSS_T\le Q^c_T\le\AfiveRSS_T+\tfrac n{n+1}s_y^2$; given the design,
-$\AfiveRSS_T=\norm{(I-P_{[\one,x_{\cdot1}]})e}^2$ has the $\chi^2_{n-2}$ law; $s_y^2\to2$ in probability. Hence
+$\AfiveRSS_T=\norm{(I-P_{[\one,x_{\cdot1}]})e}^2$, with $P_{[\one,x_{\cdot1}]}$ the orthogonal projection onto $\operatorname{span}\{\one,x_{\cdot1}\}$, has the $\chi^2_{n-2}$ law; $s_y^2\to2$ in probability. Hence
 $\E[v\mid T,\Dn]=(b_0s_y^2+Q^c_T/2)/(\nu-1)\to1$ in probability, and the variance tends to $1$. On $S=T$,
 $\delta=\beta-\bC$ is supported on $T$, so $\norm\delta_{\rm st}=\sd(x_1)\abs{\delta_1}=\norm\delta_2/\sqrt n$ and
 $\Pi\{\norm\delta_2>\tfrac14\mid\Dn\}\ge\Pi\{\norm\delta_{\rm st}>\tfrac14\sigC/\sqrt n\mid\Dn\}-\delta_n$.
@@ -571,7 +573,7 @@ Lemma~\ref{A5:N4}(ii) with $M=\tfrac14$, $s_{\Cc}=1$ ends the proof (its proof d
 \end{proof}
 
 \paragraph{Remark 2 (individual coefficients in (II-a)).} The bound for each $\sd(x_j)\abs{\beta_j-\bC_j}$ is
-Lemma~\ref{A5:N}(a) applied on the event of the standardised form (Section~\ref{A5:IIa}). The arithmetic: for two
+Lemma~\ref{A5:N}(a) applied on the event of the standardised form (Section~\ref{A5:IIa}). The numerical illustration of the remark is as follows: for two
 unit-variance candidates with correlation $\rho$, $\delta=b(e_1-e_2)$ has $\norm\delta_{\rm pr}^2=b^2(2-2\rho)$ and
 $\norm\delta_{\rm st}^2=2b^2$; with $\rho=1-c_\psi/n$ this is $2b^2c_\psi/n$. The sentence ``without a floor only the
 prediction norm can contract'' is made precise by the following lemma.
@@ -591,7 +593,7 @@ every $n>c$,
 
 \begin{proof}
 Hypotheses: the residual is $\varepsilon$ (A9$'$; $\Sigma$ is nonsingular as $\rho_n<1$); Gaussian $\zeta$ gives A4 with
-$L=1$; $n\lmin(R_T)$ equals $n$ for singletons and $n(1-\rho_n)=c$ for $T=\{1,2\}$ (A5); $\Var(bx_l)=b^2$ (A6). The balls
+$L=1$; $n\lmin(R_T)$ equals $n$ for singletons $T$ and $n(1-\rho_n)=c$ for $T=\{1,2\}$ (A5; in this example $T$ denotes a set of candidates, not the target support); $\Var(bx_l)=b^2$ (A6). The balls
 $B_l=\{\norm{\beta-be_l}_{\rm st}<b/\sqrt2\}$ are disjoint, as $\norm{be_1-be_2}_{\rm st}=b\sqrt2$; so are the events
 $\mathcal A_l=\{\Pi(B_l\mid\Dn)>\tfrac12\}$, and $P^{(1)}_n(\mathcal A_1)+P^{(2)}_n(\mathcal A_2)\le
 P^{(1)}_n(\mathcal A_1\cup\mathcal A_2)+\mathrm{TV}(P^{(1)}_n,P^{(2)}_n)\le1+\mathrm{TV}$. The two laws have the same design
@@ -601,9 +603,14 @@ covariance), and $\E V=n(2-2\rho_n)=2c$. The map $t\mapsto2\Phi(b\sqrt t/(2\sigm
 derivative is proportional to $t^{-1/2}\exp\{-b^2t/(8\sigma^2)\}$), so by Jensen's inequality $\mathrm{TV}\le\tau$.
 \end{proof}
 For each fixed procedure, the law less favourable to it at each $n$ gives a sequence, depending on the procedure, with
-the hypotheses of (II-a), fixed constants and $\phi_n(M)=c/n$. Along it the procedure gives
+the hypotheses of (II-a), fixed constants and $\phi_n(M)=c/n$. Along this sequence, the procedure gives
 $\{\norm{\beta-\bC}_{\rm st}<b/\sqrt2\}$ mass above $\tfrac12$ with probability at most $\tfrac12(1+\tau)<1$, while by
 (II-a) the posterior of the method contracts in $\norm\cdot_{\rm pr}$.
+
+\paragraph{Remark 3 (the two statements of Part~II are not nested).} The hypotheses of (II-b) contain those of (II-a),
+so (II-a) holds under them; its conclusion is in another norm and at another rate. On $S=\SzC$ under A7$'$(a) (the case
+$J=\emptyset$), Lemma~\ref{A5:N}(a) with $U=\SzC$ gives
+$\varphi\norm\delta_{\rm st}\le\norm\delta_{\rm pr}\le\sqrt{s_{\Cc}}\norm\delta_{\rm st}$.
 
 \paragraph{Remark 4 (the rate of (II-a) cannot be improved for this posterior).}
 
@@ -620,9 +627,9 @@ contain the weak predictor tends to $0$: $\Pi(1\in S\mid\Dn)=\pi(\{1\})+\pi(\{1,
 \end{itemize}
 \end{proposition}
 
-Hence the rate $\sqrt{\log n/n}$ of (II-a) cannot be replaced by a faster one for this posterior, also in the
-diverging-multiplier convention (if $r'_n=o(\sqrt{\log n/n})$, choose $a_n\to\infty$ with $a_nr'_n=o(\sqrt{\log n/n})$).
-And since $C_\beta<\sqrt2$ is arbitrary, the first bullet holds for every $c<1$ along some sequence of laws satisfying
+Hence the rate $\sqrt{\log n/n}$ of (II-a) cannot be replaced by a faster one for this posterior. The same holds when a rate is stated with a diverging
+multiplier: if $r'_n=o(\sqrt{\log n/n})$, one may choose $a_n\to\infty$ with $a_nr'_n=o(\sqrt{\log n/n})$.
+Moreover, since $C_\beta<\sqrt2$ is arbitrary, the first bullet holds for every $c<1$ along some sequence of laws satisfying
 the hypotheses of (II-a): for every choice of the constants with $s_{\Cc}\ge1$, the constant $C$ of (II-a) cannot be
 below $1$ (the example satisfies A3 and A4 with every $A\ge1$, $L\ge1$, A5 with every $c_\psi$ once $n\ge c_\psi$, and A6
 with every $\bar\kappa>0$ once $\beta_n^2\le\bar\kappa$; at the finitely many earlier indices the signal can be reduced,
@@ -646,7 +653,7 @@ $Pa_1=a_1$ and $P\AfiveCen=P$, $PY_c=\beta_na_1+P\varepsilon$, so $\norm{PY_c}^2
 cross term is $\OP(\sqrt{\ell_n})$; with $P=\AfiveCen$, $\norm{Y_c}^2=n(1+o_P(1))$.
 
 \emph{Step 1 (the fitted part).} Let $S\ni1$, $k'=\abs S\in\{1,2\}$. As $a_1$ lies in the span of $X_S$ and
-$P_S\AfiveCen=P_S$, the expansion of Facts holds with $P=P_S$; its last term is $\OP(1)$, so, as $\ell_n\to\infty$,
+$P_S\AfiveCen=P_S$, the expansion among the asymptotic identities above holds with $P=P_S$; its last term is $\OP(1)$, so, as $\ell_n\to\infty$,
 \begin{equation}\label{A5:fitted}
   \norm{P_SY_c}^2/\ell_n\longrightarrow C_\beta^2\qquad\text{in probability.}
 \end{equation}
@@ -666,7 +673,7 @@ Let $t_S=\norm{P_SY_c}^2/\norm{Y_c}^2=\norm{P_S\ty}^2/(n-1)$; then $t_S=\OP(\ell
   \item \emph{Fit.} By Lemma~\ref{A5:Q} (lower bound), $Q_S\ge\norm{(I-P_S)\ty}^2=(n-1)(1-t_S)$, so the ratio in the last
     term is at most $1/(1-t_S)$. As $-\log(1-u')\le u'+u'^2$ on $[0,\tfrac12]$, with probability tending to one the last
     term is at most $\nu t_S+\nu t_S^2$. Here $\nu t_S=\norm{P_SY_c}^2(n+2a_0)/(2\norm{Y_c}^2)=
-    \tfrac12C_\beta^2\ell_n(1+o_P(1))$ by~\eqref{A5:fitted} and Facts, and $\nu t_S^2=\OP(\ell_n^2/n)\to0$.
+    \tfrac12C_\beta^2\ell_n(1+o_P(1))$ by~\eqref{A5:fitted} and the asymptotic identities above, and $\nu t_S^2=\OP(\ell_n^2/n)\to0$.
 \end{itemize}
 As $\ell_n=\log2+\tfrac12\log n$,
 \[
@@ -703,12 +710,12 @@ Chebyshev, $\Pi(v<\sigC^2/2\mid S,\Dn)\to0$. Hence $\liminf_n\Pi(\norm{\beta_S-\
 2\bar\Phi(M\sqrt{2\Sigma_{jj}}/\sigC)$, and the claim follows by summing over $S\supseteq T$ with the weights $\pi(S)$,
 whose total tends to one.
 
-(ii) On the event $\mathcal E$ of Section~\ref{A5:IIb}, given $(v,T,\Dn)$, $\theta_j$ is normal with variance
+(ii) Fix $j\in T$, and work on the design event $\mathcal E$ of Section~\ref{A5:IIb}. Given $(v,T,\Dn)$, $\theta_j$ is normal with variance
 $vn[H_T^{-1}]_{jj}\ge vn/\{(n+1)\lambda_{\max}(G_T)+1\}\ge v/(ns_{\Cc})$ (as $\lambda_{\max}(G_T)\le\operatorname{tr}G_T=(n-1)\abs T$), and
-$\sd(x_j)^2/\hat s_j^2\ge\tfrac12$. $\E[v\mid T,\Dn]\ge\AfiveRSS_T/\{2(\nu-1)\}$ (Lemma~\ref{A5:Q}), and $\AfiveRSS_T/\sigC^2$ is
-$\chi^2_{n-1-\abs T}$ given the design (A9$'$, \eqref{A5:exact}), so $\E[v\mid T,\Dn]\ge\sigC^2/2$ with probability tending to one,
-and $\Pi(v<\tfrac12\E[v\mid T,\Dn]\mid T,\Dn)\le4/(\nu-2)$. On these events
-$\Pi(\norm\delta_{\rm st}>M\sigC/\sqrt n\mid v,T,\Dn)\ge2\bar\Phi(2M\sqrt{2s_{\Cc}})$ for $v\ge\sigC^2/4$; multiply by $\pi(T)=1-\delta_n$.
+$\sd(x_j)^2/\hat s_j^2\ge\tfrac12$. Moreover, $\E[v\mid T,\Dn]\ge\AfiveRSS_T/\{2(\nu-1)\}$ (Lemma~\ref{A5:Q}), and $\AfiveRSS_T/\sigC^2$ has the
+$\chi^2_{n-1-\abs T}$ law given the design (A9$'$, \eqref{A5:exact}), so that $\E[v\mid T,\Dn]\ge\sigC^2/2$ with probability tending to one.
+Also, $\Pi(v<\tfrac12\E[v\mid T,\Dn]\mid T,\Dn)\le4/(\nu-2)$. On these events,
+$\Pi(\norm\delta_{\rm st}>M\sigC/\sqrt n\mid v,T,\Dn)\ge2\bar\Phi(2M\sqrt{2s_{\Cc}})$ for $v\ge\sigC^2/4$. Multiplying by $\pi(T)=1-\delta_n$ gives the claim.
 \end{proof}
 Hence a fixed multiplier cannot give convergence to $0$ when the target is not empty. Step~3 of Section~\ref{A5:Ib} is the
 only use of A8(b); under A8(a) alone the argument gives only $\hat c_{Su}\to0$ (Lemma~\ref{A5:SL}(b)), with no rate.
@@ -754,4 +761,4 @@ the diagonal is finite if and only if $\E(x_j^2u^2)<\infty$ for all $j$; the off
 Cauchy--Schwarz inequality; the same argument on $S$ gives $\Xi_S$ finite if and only if $\E(x_j^2u^2)<\infty$ for
 $j\in S$. Proposition~\ref{prop:B-A8b}(1), (2) with $\gamma=3$ is a law with A8(a) and without A8(b).
 \end{proof}
-``Location and rate, not coverage'' states what is proved, (I-a) and (I-b), and nothing on credible sets.
+The phrase ``Location and rate, not coverage'' summarises what is proved, namely (I-a) and (I-b); nothing is proved about credible sets.
