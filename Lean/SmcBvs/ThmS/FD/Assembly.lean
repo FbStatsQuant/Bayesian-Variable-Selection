@@ -150,7 +150,9 @@ theorem sizes_expect_le (h : FDHyp s0 A M g0 c Cw n p q X β Jc) :
   refine le_trans le_rfl (hT.trans ?_)
   apply ENNReal.ofReal_le_ofReal
   rw [h.cl.card_S0]
-  refine le_trans (mul_le_mul_of_nonneg_left (a_sum_filter_le _ _ _ _ (a_tail_le h)) hDn0) ?_
+  have htail := mul_le_mul_of_nonneg_left (a_tail_le h) hDn0
+  refine le_trans (le_of_eq_of_le ?_ htail) ?_
+  · congr!
   calc Frame.Dn n p s0 M g0 * ((2 : ℝ) ^ s0 / (n : ℝ) ^ ((s0 : ℝ) * (A + 1) + 1))
       ≤ (2 * Frame.kappaF M ^ 2 * Real.sqrt n * (2 * (p : ℝ)) ^ s0 * ((n : ℝ) + 1) ^ ((s0 : ℝ) / 2) /
           Frame.cdenF M g0) * ((2 : ℝ) ^ s0 / (n : ℝ) ^ ((s0 : ℝ) * (A + 1) + 1)) :=
