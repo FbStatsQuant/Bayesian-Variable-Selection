@@ -6,6 +6,9 @@
 >    (removing the 11G tree `/tmp/smclean-p1bt3c2-3167780` on slow /tmp). Check with
 >    `ssh -J owls nots 'squeue -j 3168218 -h -o "%t %M"; cat /scratch/fb31/smc_lean/logs/p1bt3c2-clean-3168218.out'`:
 >    the log must show `host bc12u33n4` and `removed: yes`.
+>    **UPDATE 18:57 CT:** 3168218 hit its 45-min limit mid-`rm` (TIMEOUT, host bc12u33n4, tree still partly there).
+>    Resubmitted with a 3 h limit as job **3168947** (same script, `--time=03:00:00`); log
+>    `/scratch/fb31/smc_lean/logs/p1bt3c2-clean-3168947.out` must show `host bc12u33n4` and `removed: yes`.
 > 3. Then send the manager the FINAL report (branch, FINAL SHA `1cb1e52b`, log path, ledger -18/-18, job record,
 >    cleanup confirmation) and STOP. No tags. The final report has NOT been sent yet.
 
