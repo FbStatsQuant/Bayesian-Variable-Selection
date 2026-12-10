@@ -63,3 +63,9 @@ import SmcBvs.Thm4.AbstractFeynmanKac
 import SmcBvs.Thm4.ReversibilityCore
 import SmcBvs.Thm4.ListCatCore
 import SmcBvs.Thm4.Invariance
+import SmcBvs.Thm5.Statement
+import SmcBvs.Thm5.Proof
+import SmcBvs.Thm5.SelectionInput
+import SmcBvs.Thm5.ScoreInsert
+import SmcBvs.Thm5.AbstractTransfer
+import SmcBvs.Thm5.Design
