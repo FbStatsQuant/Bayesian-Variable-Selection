@@ -133,14 +133,15 @@ theorem thm_th_dist_window (s : ℕ) (A cψ κbar : ℝ) (hA : 1 ≤ A) (hcψ : 
   let tr' := tr.affine tr.α tr.σ
   let q := qwin n (tr'.p n) s A M
   have hq1 : 1 ≤ q := qwin_one_le n (tr.p n) s hA0 hM1 (by omega) (by omega)
-  have htpos : 1 ≤ t := by nlinarith [mul_le_mul_of_nonneg_right hM0s hlog0.le]
+  have htpos : 1 ≤ t := by linarith [mul_le_mul_of_nonneg_right hM0s hlog0.le]
   have hscale : Cs ^ 2 * t = M * Real.log n := by rw [ht]; field_simp [hCs0.ne'] <;> ring
   have hceil := Nat.ceil_lt_add_one (show 0 ≤ Cq s A * M * Real.log n from mul_nonneg (mul_nonneg hCq.le (by linarith)) hlog0.le)
   have hqw : (q : ℝ) ≤ Cw * t := by
     have h : q ≤ ⌈Cq s A * M * Real.log n⌉₊ := min_le_right _ _
     have hr : (q : ℝ) ≤ (⌈Cq s A * M * Real.log n⌉₊ : ℝ) := by exact_mod_cast h
-    dsimp [Cw]
-    nlinarith [congrArg (fun z : ℝ => Cq s A * z) hscale]
+    have hsc := congrArg (fun z : ℝ => Cq s A * z) hscale
+    dsimp only [Cw]
+    linarith
   have htail : tr.p n ≤ q ∨ (2 : ℝ)⁻¹ ^ q ≤ Real.exp (-8 * t) := by
     by_cases h : tr.p n ≤ q
     · exact Or.inl h
@@ -160,10 +161,13 @@ theorem thm_th_dist_window (s : ℕ) (A cψ κbar : ℝ) (hA : 1 ≤ A) (hcψ : 
     calc (2 : ℝ)⁻¹ ^ q = Real.exp (-((q : ℝ) * Real.log 2)) := by
            rw [Real.exp_neg, Real.exp_nat_mul, Real.exp_log (by norm_num), inv_pow]
          _ ≤ _ := Real.exp_le_exp.mpr (by
-           nlinarith [mul_le_mul_of_nonneg_right hlo hl2.le,
-             mul_le_mul_of_nonneg_right hc (show 0 ≤ t by linarith)])
+           have h1 := mul_le_mul_of_nonneg_right hlo hl2.le
+           have h2 := mul_le_mul_of_nonneg_right hc (show 0 ≤ t by linarith)
+           linarith)
   have hS0p : ((tr.affine tr.α tr.σ).S0 n).card ≤ tr.p n := by
-    simpa using Finset.card_le_univ ((tr.affine tr.α tr.σ).S0 n)
+    have h := Finset.card_le_univ ((tr.affine tr.α tr.σ).S0 n)
+    rw [Fintype.card_fin] at h
+    exact h
   have hcap : ((tr.affine tr.α tr.σ).S0 n).card ≤ min q (capK n (tr.p n)) := by
     exact le_min (card_le_qwin _ _ _ _ hA0 hM1 hn3 hS0' hS0p) (le_min hS0p (by omega))
   have hG : ∀ X ∈ {X : Fin n → Fin ((tr.affine tr.α tr.σ).p n) → ℝ |
@@ -206,37 +210,67 @@ theorem thm_th_dist_window (s : ℕ) (A cψ κbar : ℝ) (hA : 1 ≤ A) (hcψ : 
   have hu1 : u ≤ 1 := by linarith
   -- event inclusion (`dH_affine`, `postProb_affineY`, `exceptional_affineY`)
   have hn0 : n ≠ 0 := by omega
-  let U (D : Data n (tr.p n)) : DrawEvent (tr.p n) := fun S θ v =>
-    epsN M n < dH tr n D S θ v ∨ ((tr.S0 n).card : ℝ) + 33 / Cs ^ 2 * M < (S.card : ℝ)
-  let V (D : Data n (tr'.p n)) : DrawEvent (tr'.p n) := fun S θ v =>
-    Cs * Real.sqrt (t / n) < dH tr' n D S θ v ∨ ((tr'.S0 n).card : ℝ) + 33 * t / Real.log n < (S.card : ℝ)
-  let F := {D | Exceptional D ∨ u < postProb D (U D)}
-  let F' := {D | Exceptional D ∨ Real.exp (-(t / 2)) < postProb D (V D)}
-  let scale : Data n (tr.p n) → Data n (tr'.p n) := scaleY (tr.α n) (tr.σ n)
-  have hincl : F ⊆ scale ⁻¹' F' := by
+  have hincl : {D : Data n (tr.p n) | Exceptional D ∨ u < postProb D (fun S θ v =>
+        epsN M n < dH tr n D S θ v ∨ ((tr.S0 n).card : ℝ) + 33 / Cs ^ 2 * M < (S.card : ℝ))} ⊆
+      (fun D i => ((D i).1, ((D i).2 - tr.α n) / tr.σ n)) ⁻¹'
+        {D : Data n ((tr.affine tr.α tr.σ).p n) | Exceptional D ∨
+          Real.exp (-(t / 2)) < postProb D (fun S θ v =>
+            Cs * Real.sqrt (t / n) < dH (tr.affine tr.α tr.σ) n D S θ v ∨
+              (((tr.affine tr.α tr.σ).S0 n).card : ℝ) + 33 * t / Real.log n < (S.card : ℝ))} := by
     intro D hD
-    have hDeq : affineY (tr.α n) (tr.σ n) (scale D) = D := affineY_scaleY (hσ n).ne' _ D
-    show Exceptional (scale D) ∨ _
+    have hDeq : affineY (tr.α n) (tr.σ n) (scaleY (tr.α n) (tr.σ n) D) = D :=
+      affineY_scaleY (hσ n).ne' _ D
+    show Exceptional (scaleY (tr.α n) (tr.σ n) D) ∨ _
     rcases hD with hD | hD
     · left
       rw [← exceptional_affineY (hσ n) (tr.α n), hDeq]; exact hD
     · right
-      have hC1M : 33 / Cs ^ 2 * M = 33 * t / Real.log n := by rw [ht]; field_simp
-      have key := postProb_affineY hn0 (hσ n) (tr.α n) (scale D) (U D)
-      have hd := dH_affine tr tr.α tr.σ n hn0 (hσ n) (scale D)
-      rw [hDeq] at key hd
-      have e : U D = V (scale D) := by
+      have hC1M : 33 / Cs ^ 2 * M = 33 * t / Real.log n := by
+        rw [ht]; field_simp
+      -- Step 1 for the joint predicate: the size half involves neither `(θ, v)` nor the response
+      have key := postProb_affineY hn0 (hσ n) (tr.α n) (scaleY (tr.α n) (tr.σ n) D)
+        (fun S θ v => epsN M n < dH tr n D S θ v ∨ ((tr.S0 n).card : ℝ) + 33 / Cs ^ 2 * M < (S.card : ℝ))
+      rw [hDeq] at key
+      have hd := dH_affine tr tr.α tr.σ n hn0 (hσ n) (scaleY (tr.α n) (tr.σ n) D)
+      rw [hDeq] at hd
+      have e2 : (fun (S : Finset (Fin (tr.p n))) (θ : S → ℝ) (v : ℝ) =>
+            epsN M n < dH tr n D S θ v ∨ ((tr.S0 n).card : ℝ) + 33 / Cs ^ 2 * M < (S.card : ℝ)) =
+          fun S θ v => Cs * Real.sqrt (t / n) <
+            dH (tr.affine tr.α tr.σ) n (scaleY (tr.α n) (tr.σ n) D) S θ v ∨
+              (((tr.affine tr.α tr.σ).S0 n).card : ℝ) + 33 * t / Real.log n < (S.card : ℝ) := by
         funext S θ v
-        dsimp only [U, V, tr']
-        rw [heps, hd S θ v, hC1M, S0_affine tr tr.α tr.σ n (hσ n).ne'] <;> rfl
-      have hlt : Real.exp (-(t / 2)) < postProb D (U D) :=
-        (show Real.exp (-(t / 2)) ≤ u by rw [hexp]; nlinarith).trans_lt hD
-      rwa [key, e] at hlt
-  have hmeas : Measurable scale := by dsimp [scale, scaleY]; fun_prop
-  have h1 : tr.iidLaw n F ≤ tr'.iidLaw n F' :=
-    calc _ ≤ tr.iidLaw n (scale ⁻¹' F') := measure_mono hincl
-         _ ≤ (tr.iidLaw n).map scale F' := Measure.le_map_apply hmeas.aemeasurable _
-         _ = _ := congrArg (fun μ : Measure (Data n (tr.p n)) => μ F') (iidLaw_affine tr tr.α tr.σ n (hσ n))
+        rw [heps, hd S θ v, hC1M, S0_affine tr tr.α tr.σ n (hσ n).ne']
+        rfl
+      have key' : postProb D (fun (S : Finset (Fin (tr.p n))) (θ : S → ℝ) (v : ℝ) =>
+          epsN M n < dH tr n D S θ v ∨ ((tr.S0 n).card : ℝ) + 33 / Cs ^ 2 * M < (S.card : ℝ)) =
+          postProb (scaleY (tr.α n) (tr.σ n) D) (fun S θ v =>
+            Cs * Real.sqrt (t / n) < dH (tr.affine tr.α tr.σ) n (scaleY (tr.α n) (tr.σ n) D) S θ v ∨
+              (((tr.affine tr.α tr.σ).S0 n).card : ℝ) + 33 * t / Real.log n < (S.card : ℝ)) := by
+        rw [key, e2]
+        rfl
+      have hlt : Real.exp (-(t / 2)) < postProb D (fun (S : Finset (Fin (tr.p n))) (θ : S → ℝ) (v : ℝ) =>
+          epsN M n < dH tr n D S θ v ∨ ((tr.S0 n).card : ℝ) + 33 / Cs ^ 2 * M < (S.card : ℝ)) :=
+        calc Real.exp (-(t / 2)) = u ^ 2 := hexp
+          _ ≤ u := by
+            have := mul_le_mul_of_nonneg_left hu1 hu0.le
+            linarith
+          _ < _ := hD
+      rw [key'] at hlt
+      exact hlt
+  -- the measure chain
+  have hmeas : Measurable (fun (D : Data n (tr.p n)) (i : Fin n) =>
+      ((D i).1, ((D i).2 - tr.α n) / tr.σ n)) := by fun_prop
+  have h1 : tr.iidLaw n {D : Data n (tr.p n) | Exceptional D ∨
+      u < postProb D (fun S θ v => epsN M n < dH tr n D S θ v ∨
+        ((tr.S0 n).card : ℝ) + 33 / Cs ^ 2 * M < (S.card : ℝ))} ≤
+      (tr.affine tr.α tr.σ).iidLaw n {D : Data n ((tr.affine tr.α tr.σ).p n) | Exceptional D ∨
+        Real.exp (-(t / 2)) < postProb D (fun S θ v =>
+          Cs * Real.sqrt (t / n) < dH (tr.affine tr.α tr.σ) n D S θ v ∨
+            (((tr.affine tr.α tr.σ).S0 n).card : ℝ) + 33 * t / Real.log n < (S.card : ℝ))} :=
+    calc _ ≤ tr.iidLaw n _ := measure_mono hincl
+      _ ≤ (tr.iidLaw n).map (fun D i => ((D i).1, ((D i).2 - tr.α n) / tr.σ n)) _ :=
+          Measure.le_map_apply hmeas.aemeasurable _
+      _ = _ := by rw [iidLaw_affine tr tr.α tr.σ n (hσ n)]; rfl
   have hP : P n = tr.iidLaw n := hGL.law n
   have hsub : {D : Data n ((tr.affine tr.α tr.σ).p n) | (fun i => (D i).1) ∉
       {X : Fin n → Fin ((tr.affine tr.α tr.σ).p n) → ℝ |
@@ -250,8 +284,10 @@ theorem thm_th_dist_window (s : ℕ) (A cψ κbar : ℝ) (hA : 1 ≤ A) (hcψ : 
     mul_le_mul_of_nonneg_right hpA (Real.exp_pos _).le
   have hnum : 3 * Real.exp (-(t / 2)) + 5 * ((tr.p n : ℕ) : ℝ) * Real.exp (-(c2 * n / L ^ 4)) ≤ u := by
     rw [hexp]
-    have h3 : 3 * u ^ 2 ≤ u / 2 := by nlinarith
-    nlinarith
+    have h3 : 3 * u ^ 2 ≤ u / 2 := by
+      have := mul_le_mul_of_nonneg_left h6' hu0.le
+      linarith
+    linarith
   rw [hP]
   calc _ ≤ _ := h1
     _ ≤ ENNReal.ofReal (3 * Real.exp (-(t / 2))) +

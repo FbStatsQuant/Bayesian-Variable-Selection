@@ -204,9 +204,10 @@ private lemma slice_of_pointwise (hn : 1 ≤ n) (X : Fin n → Fin p → ℝ) (�
   calc _ ≤ ∫⁻ θ : S → ℝ, ENNReal.ofReal (slabG n (Aof (DX X) S) v θ) * ENNReal.ofReal b := by
          apply lintegral_mono
          intro θ
+         dsimp only
          split_ifs with hu
-         · exact mul_le_mul_left' (h θ hu) _
-         · exact zero_le _
+         · exact mul_le_mul_right (h θ hu) _
+         · exact zero_le
        _ = _ := by rw [lintegral_mul_const' _ _ ENNReal.ofReal_ne_top, LX.lintegral_slabG hn _ hv, one_mul]
 
 private lemma slice_le (hn : 10 ^ 8 ≤ n) {s q : ℕ} {A Cw g0 t : ℝ} (hA : 1 ≤ A)
@@ -267,7 +268,8 @@ private lemma slice_le (hn : 10 ^ 8 ≤ n) {s q : ℕ} {A Cw g0 t : ℝ} (hA : 1
             unfold testSlice
             apply lintegral_mono
             intro θ
-            split_ifs <;> simp
+            dsimp only
+            split_ifs <;> first | exact le_rfl | exact zero_le
          _ ≤ _ := hball.trans
              (ENNReal.ofReal_le_ofReal (size_power hg0 hn0 hkR ht.le hlarge hc3 hR))
   · let H := 35 * (3 * A + 5) + 6
@@ -283,7 +285,7 @@ private lemma slice_le (hn : 10 ^ 8 ≤ n) {s q : ℕ} {A Cw g0 t : ℝ} (hA : 1
     have hcceil := Nat.ceil_lt_add_one (show 0 ≤ 32 * t / Real.log n by positivity)
     have hbudget : (T.card : ℝ) * Real.log n ≤ 35 * t := by
       have h := mul_le_mul_of_nonneg_right (hcTr.trans
-        (add_le_add_left hcceil.le (2 * (s : ℝ)))) hl.le
+        (add_le_add le_rfl hcceil.le)) hl.le
       have he := div_mul_cancel₀ (32 * t) hl.ne'
       nlinarith
     refine slice_of_pointwise hn1 X β A t d S hv _ fun θ hbad => ?_
@@ -305,7 +307,7 @@ private lemma integrate_variance {f : ℝ → ℝ≥0∞} {b : ℝ}
   have hi := igMeasure_Ioi (show 0 < a0 + 1 / 2 by positivity) hb
   rw [igMeasure, withDensity_apply _ measurableSet_Ioi] at hi
   calc _ ≤ ∫⁻ v in Set.Ioi (0 : ℝ), ENNReal.ofReal (igDens (a0 + 1 / 2) LX.bminus v) *
-        ENNReal.ofReal b := setLIntegral_mono' measurableSet_Ioi fun v hv => mul_le_mul_left' (hf v hv) _
+        ENNReal.ofReal b := setLIntegral_mono' measurableSet_Ioi fun v hv => mul_le_mul_right (hf v hv) _
        _ = _ := by rw [lintegral_mul_const' _ _ ENNReal.ofReal_ne_top, hi, one_mul]
 
 private lemma prior_mass_le (hp : 1 ≤ p) {X : Fin n → Fin p → ℝ}
@@ -368,7 +370,7 @@ private lemma sum_tests (hn : 10 ^ 8 ≤ n) {s q : ℕ} {A Cw g0 t : ℝ} (hA : 
               apply slice_of_pointwise (by omega) X β A t _ S hv
               intro θ _
               simpa using Frame.Qlaw_le_one X S θ v (goodResponse X β A (min p (q + s)) t)
-            refine (mul_le_mul_left' (integrate_variance h1) _).trans ?_
+            refine (mul_le_mul_right (integrate_variance h1) _).trans ?_
             rw [ENNReal.ofReal_one, mul_one]
             apply ENNReal.ofReal_le_ofReal
             simp only [b, if_pos h]
@@ -376,7 +378,7 @@ private lemma sum_tests (hn : 10 ^ 8 ≤ n) {s q : ℕ} {A Cw g0 t : ℝ} (hA : 
             linarith [mul_nonneg (hw S) hE]
           · have hv := fun v (hv : 0 < v) => slice_le hn hA hCw hg0 hc ht16 hts hthi hqw hnc hs hFW S
                 (not_lt.mp h) hv
-            refine (mul_le_mul_left' (integrate_variance hv) _).trans ?_
+            refine (mul_le_mul_right (integrate_variance hv) _).trans ?_
             rw [← ENNReal.ofReal_mul (hw S)]
             simp [b, h, w, E]
        _ = ENNReal.ofReal (∑ S ∈ Ω, b S) := (ENNReal.ofReal_sum_of_nonneg fun S _ => hb S).symm
@@ -519,7 +521,7 @@ theorem lemmaX_tests (s : ℕ) {A M g0 : ℝ} (hA : 1 ≤ A) (hM : 0 ≤ M) (hg0
   have ht16 : 16 * Real.log n ≤ t := (mul_le_mul_of_nonneg_right h16 hl.le).trans htlo
   have ht : 16 ≤ t := by linarith
   have hts : (s : ℝ) * Real.log n ≤ t :=
-    (mul_le_mul_of_nonneg_right (show (s : ℝ) ≤ M0 by linarith [Nat.cast_nonneg s]) hl.le).trans htlo
+    (mul_le_mul_of_nonneg_right (show (s : ℝ) ≤ M0 by linarith [Nat.cast_nonneg (α := ℝ) s]) hl.le).trans htlo
   have hbudget := (mul_le_mul_of_nonneg_right hAs hl.le).trans htlo
   have hClog : Real.log (CX8 s M g0) ≤ 2 * t := by
     nlinarith [mul_le_mul_of_nonneg_left hL (show 0 ≤ M0 by linarith)]
