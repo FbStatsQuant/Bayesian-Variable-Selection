@@ -1,15 +1,16 @@
 # Corollary 3 (`cor:coef`) Lean Project — Status
 
-Branch: `lean/cor3`. Lead: Fable 5.2 (was on Claude Personal; being switched to Claude Third at ~18:25 CST 12-09).
-Updated: 2026-12-09 18:25 CST. **RESUME POINT is the last section of this file.**
+Branch: `lean/cor3`. Lead: Fable 5.2 on Claude Third (switched from Claude Personal at ~18:25 CST 12-09).
+Updated: 2026-12-09 18:40 CST. **RESUME POINT is the last section of this file.**
 
 ## State in one paragraph
 
 All six mains are PROVED, 0 `sorry`. Code tip that the gate checks: `41ab0e02f` = `lean/cor3` merged with main
 `8701b9401` (main has no `Lean/` change since our base `1e29223c`; protected diff zero). Commits after `41ab0e02f`
 touch documentation only (`Lean/CP1_cor3.md`, `Lean/tasks/COR3/*`). Warm-job evidence: request r15, `check.sh` FINAL
-mode PASS, all six `cor_coef_*` on [propext, Classical.choice, Quot.sound]. **Gate evidence pending: cold FINAL-mode job
-3168256 at `41ab0e02f`.**
+mode PASS, all six `cor_coef_*` on [propext, Classical.choice, Quot.sound]. **Gate evidence: cold FINAL-mode job 3168256 at
+`41ab0e02f` PASSED (18:31 CST)**: 0 sorry/admit/native_decide/axiom, all 24 mains and the six witnesses on the 3
+standard axioms. Record: `Lean/CP1_cor3.md` §5.1.
 
 ## Milestones
 
@@ -22,9 +23,9 @@ mode PASS, all six `cor_coef_*` on [propext, Classical.choice, Quot.sound]. **Ga
 | Assembly | `Proof.lean`, six mains, CP1 headers byte for byte (script-checked) | **DONE** | `Statement.lean` keeps the definitions. |
 | Witness | `cor3_transfer_witness` in `NonVacuity.lean` | **DONE** | Compiles (warm r09); its `#print axioms` is in the stage job. |
 | Route deviations | D-W3-1, D-Ib1/2/3, D-PC1/2/3 | **ACCEPTED by HQ (12-09)** | `CP1_cor3.md` §6. Paper is aligned to Lean for D-W3-1 by Theory Pod 5 (commit B at the freeze). Verifier must check D-W3-1 explicitly. |
-| Memo | `Lean/tasks/COR3/MEMO_IIb_STEP2.md` | **WRITTEN, not yet sent** | Send the path to the Theory manager (thread `mcp:launch:5dbc121f665e7cb72c39a48e09b2c4dd47f4bec1e90e1bfc6edf0b89a7aa718a`), cc Lean manager. |
+| Memo | `Lean/tasks/COR3/MEMO_IIb_STEP2.md` | **SENT (18:28 CST)** | Sent to the Theory manager (thread `mcp:launch:5dbc121f665e7cb72c39a48e09b2c4dd47f4bec1e90e1bfc6edf0b89a7aa718a`). Tell them when the Lean is frozen (Pod 5 commit B waits for it). |
 | Theory locks | `Lean/tasks/COR3/THEORY_LOCKS.md` | **DONE, sent** | Pod 5 edit F1 (A5 l.437, l.448 wording) declared safe; mark U3 closed when Pod 5 sends the commit A SHA. |
-| FINAL gate | cold `check.sh` FINAL on the merged tree | **PENDING: job 3168256** | Then the final report to the manager, and STOP. |
+| FINAL gate | cold `check.sh` FINAL on the merged tree | **PASS: job 3168256** | Final report filed to the manager; lead STOPPED. Manager runs the combined check + fresh Fable verifier; HQ freezes and merges. |
 
 ## NOTS (reach it as `ssh -J owls nots`; from Git Bash for anything piped)
 
@@ -32,7 +33,7 @@ mode PASS, all six `cor_coef_*` on [propext, Classical.choice, Quot.sound]. **Ga
 |---|---|---|---|
 | 3165929 | `070efaa8b` | cold CP1 | PASS (checkpoint mode) |
 | 3167986 | `e4097ebaa` | cold cp2, `--allow-sorry` | PASS; five CP1 witnesses on the 3 standard axioms. Log `/scratch/fb31/smc_lean/logs/cor3-cp2-3167986.out` |
-| **3168256** | `41ab0e02f` | **cold FINAL mode (gate evidence)** | submitted 18:12, result not yet read. Log `/scratch/fb31/smc_lean/logs/cor3-final-3168256.out` (+ `-check_build.log`) |
+| **3168256** | `41ab0e02f` | **cold FINAL mode (gate evidence)** | **PASS**, 18:12–18:31 CST on `bc12u29n4`, staging dir removed. Log `/scratch/fb31/smc_lean/logs/cor3-final-3168256.out` (+ `-check_build.log`) |
 | 3167567 | overlays | warm iteration job `smclean-cor3-iter` | running since 17:18, walltime to 21:18, exits after 40 min idle (last request 18:09). Queue `/scratch/fb31/smc_lean/cor3_iter/{req,out,done}`; requests r01–r15 served; r15 = `CHECK` FINAL PASS |
 | 3167987 | n/a | 1-core cleanup of `/tmp/smclean-cor3-3166383` on `bc12u33n3` (45 min limit) | still deleting at 18:09. Log `/scratch/fb31/smc_lean/logs/cor3-clean-3167987.out`; CONFIRM "removed: yes", else resubmit `/scratch/fb31/smc_lean/cor3_clean_job.sh` |
 

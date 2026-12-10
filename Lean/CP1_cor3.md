@@ -343,11 +343,29 @@ NOTS job **3165929** (`smclean-cor3-chk`, 16 cores, staged cold build), commit
 - History: job 3165885 at `3592e930c` failed only in `NonVacuity.lean` (numerals `0`, `1` in `Fin (trOV.p n)`, where
   `trOV.p n` is not a literal); fixed in `070efaa8b` with explicit `Fin` indices. `Statement.lean` is unchanged since
   `3592e930c`.
-- `#print axioms` of the witnesses (`cor3_w_p1_nonnull`, `cor3_w_p1_null`, `cor3_ov_witness`, `cor3_null_witness`,
-  `cor3_window_of_global`) is added to the stage job from the next run on (HQ condition 3); the result is recorded
-  here when that run lands.
-- The sixth main `cor_coef_IIa_transfer` (§1.2) was added after job 3165929; its first compile is recorded here when
-  it lands.
+- `#print axioms` of the witnesses (HQ condition 3): NOTS job **3167986** (cold, `e4097ebaa`, `check.sh --allow-sorry`,
+  log `/scratch/fb31/smc_lean/logs/cor3-cp2-3167986.out`): `cor3_w_p1_nonnull`, `cor3_w_p1_null`,
+  `cor3_window_of_global`, `cor3_ov_witness`, `cor3_null_witness` = `[propext, Classical.choice, Quot.sound]`.
+- The sixth main `cor_coef_IIa_transfer` (§1.2) was added after job 3165929; it compiles in job 3167986 and in the
+  FINAL job below.
+
+### 5.1 FINAL gate (proof stage)
+
+NOTS job **3168256** (`smclean-cor3-chk`, 16 cores, staged cold build on `bc12u29n4`, 2026-12-09 18:12–18:31 CST),
+commit `41ab0e02fb8d7fbd03b9543ee8495d85f23bf8c3` = `lean/cor3` merged with main `8701b9401` (the current main at the
+time of the run and of this record), `check.sh` in FINAL mode (no `--allow-sorry`); log
+`/scratch/fb31/smc_lean/logs/cor3-final-3168256.out` (build log `cor3-final-3168256-check_build.log`).
+`SUMMARY final 41ab0e02… base=PASS check=PASS extra=PASS`; `CHECK PASSED (final mode)`.
+- **Mathlib:** up to date, no rebuild (staged mode); Lean 4.35.0-rc2.
+- **Protected files:** zero diffs on the 18 verified mains and their dependencies vs `origin/main`.
+- **Build:** `Build completed successfully (9076 jobs)`; no error in the build log.
+- **Source audit (comments stripped):** `sorry` 0, `admit` 0, `native_decide` 0, `axiom` 0.
+- **Axioms, all 24 mains** (the 18 verified ones and `cor_coef_Ia`, `cor_coef_Ib`, `cor_coef_IIa_transfer`,
+  `cor_coef_IIa`, `cor_coef_IIa_window`, `cor_coef_IIb`): each `[propext, Classical.choice, Quot.sound]`.
+- **Axioms, six witnesses** (`cor3_w_p1_nonnull`, `cor3_w_p1_null`, `cor3_window_of_global`, `cor3_ov_witness`,
+  `cor3_null_witness`, `cor3_transfer_witness`): each `[propext, Classical.choice, Quot.sound]`.
+- **`#check`** of the six mains elaborates (same log).
+- Commits on `lean/cor3` after `41ab0e02f` change documentation only (`Lean/CP1_cor3.md`, `Lean/tasks/COR3/*`).
 
 ## 6. Proof stage: files, and deviations of the proof route (accepted by HQ, 2026-12-09)
 
