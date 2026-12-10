@@ -1,18 +1,20 @@
 % A1_thm1.tex -- Section A.2: the proof of Theorem 1 and Corollary 2(i), with the fixed-design lemma that only
-% Theorem 1 uses. Assembled in D5 (structure of port/port_t1.py) from the units T1_thm1, T1_core, T1_contraction.
-% Phase 1B, zero-Lean commit (Z3, Z4): the contraction bound (old prop:B-contract) is merged into the proof of the
-% theorem, which conditions directly on the design event E^+_des(q_n(M)); the constants are in one layer.
+% Theorem 1 uses.  The proof of the theorem conditions directly on the design event E^+_des(q_n(M)); the constants
+% are in one layer.
 
 \providecommand{\AoneF}{\mathfrak F}
 
-% Phase 1B, commit 2b (R1): the fixed-design lemma lem:B-aux-core is proved by three tests of a posterior draw, on
-% the frame of A0r_frame.tex; same conclusion, hypotheses (E) and (F; g_0,q). Commit 2c (R3): def:B-fd, reduced to
-% (E), (C), moved to A0e_design.tex; eq:B-mnt removed. Commit 2d (R3): lem:B-aux-ridge removed (no citation remains).
+% The fixed-design lemma lem:B-aux-core is proved by three tests of a posterior draw, on the frame of A0r_frame.tex,
+% under the hypotheses (E) and (F; g_0,q).
 \subsection{Proof of Theorem~\ref{thm:dist} and Corollary~\ref{cor:many}(i)}\label{app:thm1}
 
-After reduction to unit noise, the proof conditions on one design event, $\mathcal E^+_{\rm des}(q_n(M))$ of
-Lemma~\ref{lem:B-des}; applies the fixed-design Lemma~\ref{lem:B-aux-core} at $t=M\log n/C_\star^2$ to each design in
-it; turns its conclusion into a Hellinger bound; and collects one union bound, which gives $n^{-c_HM}$.
+The proof proceeds as follows. After a reduction to unit noise, we condition on one design event,
+$\mathcal E^+_{\rm des}(q_n(M))$ of Lemma~\ref{lem:B-des}; we apply the fixed-design Lemma~\ref{lem:B-aux-core} at
+$t=M\log n/C_\star^2$ to each design in this event; we turn its conclusion into a Hellinger bound; and we collect
+one union bound, which gives $n^{-c_HM}$. Section~\ref{A1:sec:conv} fixes the conventions,
+Section~\ref{T1s:sec-core} proves the fixed-design lemma, Section~\ref{A1:sec:const} defines the constants and
+Section~\ref{A1:sec:proof} proves the theorem. Section~\ref{A1:sec:compl} gives complements, and
+Section~\ref{A1:sec:cor} proves Corollary~\ref{cor:many}(i).
 
 \subsubsection{Conventions and notation}\label{A1:sec:conv}
 
@@ -23,9 +25,9 @@ Section~\ref{A1:sec:const}, define
   B_n&:=\big\{(S,\beta,\sigma^2):\ d_H(f,f^*)>\epsilon_n\ \ \text{or}\ \ \abs S>s_0+C_1M\big\},\\
   \AoneF_n&:=\big\{D_n\ \text{has no defined posterior}\big\}\cup\big\{\Pi(B_n\mid D_n)>n^{-c_HM}\big\},
 \end{align*}
-where $s_0=\abs{\supp\bstar}$: by the convention, display~\eqref{eq:thm1} is $\Ps(\AoneF_n)\le n^{-c_HM}$. Where a set
-is not known to be measurable, $\Ps$ of it is its outer probability; $\AoneF_n$ is bounded by inclusion in a union of
-events, so only the monotonicity of the outer probability is used. The window is
+where $s_0=\abs{\supp\bstar}$. By this convention, display~\eqref{eq:thm1} reads $\Ps(\AoneF_n)\le n^{-c_HM}$. Where a set
+is not known to be measurable, $\Ps$ of it is its outer probability; the set $\AoneF_n$ is bounded by inclusion in a union of
+events, so that only the monotonicity of the outer probability is used. The window is
 $q_n(M)=\min\{p,\lceil C_qM\log n\rceil\}$, and
 $\mathcal E^+:=\mathcal E^+_{\rm des}(q_n(M))=\mathcal E_{\rm des}(q_n(M))\cap\mathcal E_0$ is the design event of
 Section~\ref{sec:B-design} at this window.
@@ -38,7 +40,7 @@ $y_c=\mu_c+e_c$, and the conditions \textup{(E; $\mathsf B$)} and \textup{(F; $g
 Lemma~\ref{lem:B-aux-core} uses these two conditions only.
 
 \paragraph{Constants.} Fix an integer $\bar s\ge0$, $A\ge1$, $\mathsf B\ge0$, $g_0>0$ and $C_w\ge1$. With $c_D=g_0/(1+g_0)$,
-$b_-=b_0/2$, $b_+=3b_0(\mathsf B+1)$ and $\kappa$, $c_{\rm den}$ as in Lemma~\ref{A0r:test}, put
+$b_-=b_0/2$, $b_+=3b_0(\mathsf B+1)$ and $\kappa$, $c_{\rm den}$ as in Lemma~\ref{A0r:test}, let
 \begin{equation}\label{eq:B-aux-CX}
 \begin{gathered}
   H:=35(3A+5)+6,\qquad C_X:=\big(\sqrt H+\sqrt{32}\big)^2,\qquad C_{X,8}:=2\cdot4^{\bar s}\kappa^2/c_{\rm den},\\
@@ -46,7 +48,7 @@ $b_-=b_0/2$, $b_+=3b_0(\mathsf B+1)$ and $\kappa$, $c_{\rm den}$ as in Lemma~\re
   C'_w:=(3A+6)(C_w+\bar s)+10,\qquad C_m:=2e(3A+6)/c_D ,
 \end{gathered}
 \end{equation}
-so $C_X\ge50$, because $H\ge286$. Let $n_X$ be the least integer
+so that $C_X\ge50$, because $H\ge286$. Let $n_X$ be the least integer
 $\ge\max\{10^8,2\bar s\}$ such that every $n\ge n_X$ satisfies
 \begin{equation}\label{eq:B-aux-nX}
 \begin{gathered}
@@ -54,7 +56,7 @@ $\ge\max\{10^8,2\bar s\}$ such that every $n\ge n_X$ satisfies
   2\Big(\frac{2\sqrt n}{n-1}\Big)^{1/2}+\frac{(3A+5)\bar s\log n+10\sqrt n}{n-1}\le\frac12 .
 \end{gathered}
 \end{equation}
-The integer $n_X$ is finite, because each left side divided by its right side tends to $0$. $C_X$ depends on $A$ only, $M_X$ on
+The integer $n_X$ is finite, because each left side divided by its right side tends to $0$. The constant $C_X$ depends on $A$ only, $M_X$ on
 $(\bar s,A,\mathsf B,g_0)$, and $n_X$ on $(\bar s,A,g_0,C_w)$; $M_X$ and $n_X$ are nondecreasing in $\bar s$.
 
 \begin{lemma}[Fixed design with unit noise]\label{lem:B-aux-core}
@@ -70,8 +72,9 @@ response scale (Lemma~\ref{A0t:condlaw}(b)),
 \end{lemma}
 
 \begin{proof}
-Put $u:=\sqrt{t/n}$, so
-$u\le n^{-1/4}\le\frac1{100}$; $\bar d:=\min(p,q+\bar s)$; and note $t\ge16\log n\ge16$, $\bar s\log n\le t$ and
+The proof has four steps: a data event (Step~1), a reduction to tests (Step~2), three tests of a posterior draw
+(Step~3) and the conclusion (Step~4). Let $u:=\sqrt{t/n}$, so that
+$u\le n^{-1/4}\le\frac1{100}$, and let $\bar d:=\min(p,q+\bar s)$. We note that $t\ge16\log n\ge16$, $\bar s\log n\le t$ and
 $(2\bar s+1)\log n\le3t$, because $M_X\ge\max\{16,2\bar s\}$.
 
 \emph{Step 1 (the data event).} Let $\mathcal G$ be the set of the $x\in\R^N$ such that $\mathsf e:=x-\mu_c$ satisfies (N1)
@@ -80,15 +83,15 @@ and (N2) of Lemma~\ref{A0r:noise} at the level $2t$ and with this $\bar d$:
   \big|\norm{\mathsf e}^2-N\big|\le2\sqrt{2Nt}+4t,\qquad
   \norm{P_T\mathsf e}^2\le(3A+5)\abs T\log n+6t\quad(T\subseteq\set p,\ 1\le\abs T\le\bar d).
 \]
-It is closed, and $\{y_c\in\mathcal G\}=\mathcal H_{2t}(\bar d)$. By Lemma~\ref{A0r:noise}, $\P_e(y_c\notin\mathcal G)\le3e^{-2t}$, and
-$b_-\le b_0\norm x^2/N\le b_+$ for $x\in\mathcal G$: this is the scale part of that lemma, read with $(x,\mathsf e)$
+The set $\mathcal G$ is closed, and $\{y_c\in\mathcal G\}=\mathcal H_{2t}(\bar d)$. By Lemma~\ref{A0r:noise}, $\P_e(y_c\notin\mathcal G)\le3e^{-2t}$, and
+$b_-\le b_0\norm x^2/N\le b_+$ for $x\in\mathcal G$; this is the scale part of that lemma, read with $(x,\mathsf e)$
 in place of $(y_c,e_c)$; its condition holds at the level $2t\le2\sqrt n$ by the last inequality
-of~\eqref{eq:B-aux-nX}, and $\sz\le\bar d$. For $x\in\mathcal G$ and $T\subseteq\set p$ with $\abs T\le\bar d$ put
+of~\eqref{eq:B-aux-nX}, and $\sz\le\bar d$. For $x\in\mathcal G$ and $T\subseteq\set p$ with $\abs T\le\bar d$, let
 $d_T:=N-\operatorname{rank}P_T$ and $W_T:=\norm{(I-P_T)\mathsf e}^2=\norm{\mathsf e}^2-\norm{P_T\mathsf e}^2$. Then
 \begin{equation}\label{A1:eq:WT}
   d_T\ge\frac n2\qquad\text{and}\qquad\abs{W_T-d_T}\le10\,u\,d_T .
 \end{equation}
-Indeed $\abs T\le q+\bar s\le(C_w+\bar s)\sqrt n$, so $d_T\ge n-1-(C_w+\bar s)\sqrt n\ge n/2$; and
+Indeed, $\abs T\le q+\bar s\le(C_w+\bar s)\sqrt n$, so that $d_T\ge n-1-(C_w+\bar s)\sqrt n\ge n/2$; and
 $\abs{W_T-d_T}\le\big|\norm{\mathsf e}^2-N\big|+\norm{P_T\mathsf e}^2+\abs T\le2\sqrt{2nt}+10t+(3A+6)(C_wt+\bar s)\log n
 \le2\sqrt{2nt}+C'_w\,t\log n$, which is $nu\,(2\sqrt2+C'_w\,u\log n)\le d_T\,u\,(4\sqrt2+2C'_wn^{-1/4}\log n)\le10\,u\,d_T$
 by~\eqref{eq:B-aux-nX}.
@@ -99,19 +102,19 @@ defined through $(X,\theta^*)$ and $t$ only,
   \E_e\big[\mathbf 1\{y_c\in\mathcal G\}\,\Pi(\mathcal U_t)\big]\le\mathsf D_n\sum_{S\in\Om}w(\abs S)\,\mathsf I_S,\qquad
   \mathsf I_S:=\int\mathbf 1_{\mathcal U_t}(S,\theta,v)\,Q_{S,\theta,v}(\mathcal G)\,K_{b_-,S}(d\theta,dv)\ \le1 .
 \]
-We show that $\mathsf I_S\le2e^{-8t}$ whenever $\abs S\le q$. For (a), the models with $\abs S>q$, use
-$\mathsf I_S\le1$. Lemma~\ref{A0t:weights}(a) then gives
+We show in Step~3 that $\mathsf I_S\le2e^{-8t}$ whenever $\abs S\le q$. For the models with $\abs S>q$, which form
+case~(a), we use $\mathsf I_S\le1$. Lemma~\ref{A0t:weights}(a) then gives
 \[
   \sum_{S\in\Om}w(\abs S)\,\mathsf I_S\le\sum_{k>q}\binom pkw(k)+2e^{-8t}\sum_{k\le p}\binom pkw(k)\le e^{-8t}+4e^{-8t} :
 \]
 the first sum is empty if $q\ge p$ and at most $2^{-q}\le e^{-8t}$ otherwise.
 
-\emph{Step 3 (the three tests).} Fix $S$ with $k:=\abs S\le q$, and put $T:=S\cup\Sz$, so $\abs T\le\bar d$. Under
-$Q_{S,\theta,v}$ the data vector is $x=X_{c,S}\theta+\sqrt v\,g$ with $g\sim\Normal_N(0,I_N)$. The draws of $\mathcal U_t$ with
+\emph{Step 3 (the three tests).} Fix $S$ with $k:=\abs S\le q$, and let $T:=S\cup\Sz$, so that $\abs T\le\bar d$. Under
+$Q_{S,\theta,v}$, the data vector is $x=X_{c,S}\theta+\sqrt v\,g$ with $g\sim\Normal_N(0,I_N)$. The draws of $\mathcal U_t$ with
 this $S$ are covered, in this order, by (b), then (c) or (d).
 
 (b) \emph{Variance: draws with $\abs{v-1}>50u$.} As $X_{c,S}\theta$ and $\mu_c$ lie in the column space of $X_{c,T}$,
-$(I-P_T)x=\sqrt v\,(I-P_T)g=(I-P_T)(x-\mu_c)$. So $\norm{(I-P_T)x}^2=v\chi$ with $\chi\sim\chi^2_{d_T}$, and on
+$(I-P_T)x=\sqrt v\,(I-P_T)g=(I-P_T)(x-\mu_c)$. Hence $\norm{(I-P_T)x}^2=v\chi$ with $\chi\sim\chi^2_{d_T}$, and on
 $\{x\in\mathcal G\}$ it equals $W_T\in d_T[1-10u,1+10u]$ by~\eqref{A1:eq:WT}. If $v>1+50u$, this forces
 $\chi\le d_T(1+10u)/(1+50u)\le d_T(1-20u)$, as $50u\le1$; and $d_T-2\sqrt{8t\,d_T}\ge d_T(1-20u)$, because
 $8t\le100u^2d_T$. If $v<1-50u$, it forces $\chi\ge d_T(1-10u)/(1-50u)\ge d_T(1+40u)$; and
@@ -119,35 +122,35 @@ $d_T+2\sqrt{8t\,d_T}+16t\le d_T(1+40u)$, because $t=u^2n\le2u^2d_T$ gives $2\sqr
 cases $Q_{S,\theta,v}(\mathcal G)\le e^{-8t}$ by Lemma~\ref{A2:chisq}(a) at the level $8t$ (if $d_T=N$ and $T=\emptyset$ the argument
 is the same with $P_T=0$).
 
-For the other draws $\abs{v-1}\le50u\le\frac12$, so $\frac12\le v\le\frac32$; and, as $C_X\ge50$, such a draw of $\mathcal U_t$
+For the other draws, $\abs{v-1}\le50u\le\frac12$, so that $\frac12\le v\le\frac32$; and, as $C_X\ge50$, such a draw of $\mathcal U_t$
 has $k>\sz+j_t$ or $\norm{X_S\theta-\mu}^2>C_Xt$.
 
 (c) \emph{Size: $k>\sz+j_t$.} Here only $v\ge\frac12$ is used, and we integrate $\theta$ out. On $\{x\in\mathcal G\}$,
 $\norm{P_S(x-\mu_c)}^2\le\mathsf R^2:=(3A+5)k\log n+6t\le(3A+6)k\log n$, because $k>32t/\log n$. By (F; $g_0,q$) the
-eigenvalues $\lambda_i$ of $G_S$ are at least $g_0$. So, for fixed $v$ and $g$, $P_S(x-\mu_c)=X_{c,S}(\theta-\theta_0)$ with
+eigenvalues $\lambda_i$ of $G_S$ are at least $g_0$. Hence, for fixed $v$ and $g$, $P_S(x-\mu_c)=X_{c,S}(\theta-\theta_0)$ with
 $\theta_0:=G_S^{-1}X_{c,S}^\top(\mu_c-\sqrt v\,g)$, and the $\theta$ with $x\in\mathcal G$ lie in the ellipsoid
 $\{(\theta-\theta_0)^\top G_S(\theta-\theta_0)\le\mathsf R^2\}$, of volume
 $\pi^{k/2}\mathsf R^k/\{\Gamma(\frac k2+1)\sqrt{\det G_S}\}$. The density of $\Normal(0,nv(G_S+I)^{-1})$ is at most
-$(2\pi nv)^{-k/2}\sqrt{\det(G_S+I)}$, and $\det(G_S+I)/\det G_S=\prod_i(1+1/\lambda_i)\le c_D^{-k}$. Integrate over
-$\theta$, then over $g$ and $v$ (Tonelli), and use $(2v)^{-k/2}\le1$ and $\Gamma(z+1)\ge z^ze^{-z}$:
+$(2\pi nv)^{-k/2}\sqrt{\det(G_S+I)}$, and $\det(G_S+I)/\det G_S=\prod_i(1+1/\lambda_i)\le c_D^{-k}$. We integrate over
+$\theta$, then over $g$ and $v$ (Tonelli's theorem), and use $(2v)^{-k/2}\le1$ and $\Gamma(z+1)\ge z^ze^{-z}$:
 \[
   \int\mathbf 1\{v\ge\tfrac12\}\,Q_{S,\theta,v}(\mathcal G)\,K_{b_-,S}(d\theta,dv)
   \le\Big(\frac{2e\,\mathsf R^2}{k\,c_Dn}\Big)^{k/2}\le\Big(\frac{C_m\log n}n\Big)^{k/2}\le n^{-k/4}<e^{-8t},
 \]
 by~\eqref{eq:B-aux-nX} and $k\log n>32t$.
 
-(d) \emph{Mean: $k\le\sz+j_t$, $v\le\frac32$ and $\norm{X_S\theta-\mu}^2>C_Xt$.} Now $\abs T\le2\bar s+j_t$, so
+(d) \emph{Mean: $k\le\sz+j_t$, $v\le\frac32$ and $\norm{X_S\theta-\mu}^2>C_Xt$.} Now $\abs T\le2\bar s+j_t$, so that
 $\abs T\log n\le(2\bar s+1)\log n+32t\le35t$, and $\norm{P_T(x-\mu_c)}^2\le(3A+5)\cdot35t+6t=Ht$ for $x\in\mathcal G$. The
 vector $\mathsf z:=X_{c,S}\theta-\mu_c$ lies in the column space of $X_{c,T}$ and has
 $\norm{\mathsf z}=\norm{X_S\theta-\mu}>(\sqrt H+\sqrt{32})\sqrt t$ (so $T\ne\emptyset$). Under $Q_{S,\theta,v}$,
 $\langle\mathsf z/\norm{\mathsf z},x-\mu_c\rangle=\norm{\mathsf z}+\sqrt v\,g_1$ with $g_1$ standard normal, and on
-$\{x\in\mathcal G\}$ it is at most $\norm{P_T(x-\mu_c)}\le\sqrt{Ht}$. So
+$\{x\in\mathcal G\}$ it is at most $\norm{P_T(x-\mu_c)}\le\sqrt{Ht}$. Hence
 $Q_{S,\theta,v}(\mathcal G)\le\P\{\sqrt v\,g_1\le-\sqrt{32t}\}\le e^{-32t/(2v)}\le e^{-8t}$.
 
-By (b) and (c), or (b) and (d), $\mathsf I_S\le2e^{-8t}$.
+By (b) and (c), or by (b) and (d), $\mathsf I_S\le2e^{-8t}$.
 
 \emph{Step 4 (conclusion).} By Lemma~\ref{A0r:test} and $p\le n^A$,
-$\mathsf D_n\le\frac{2\kappa^2}{c_{\rm den}}\sqrt n\,(2p)^{\sz}(n+1)^{\sz/2}\le C_{X,8}\,n^{1/2+(A+1)\bar s}\le e^{4t}$: indeed
+$\mathsf D_n\le\frac{2\kappa^2}{c_{\rm den}}\sqrt n\,(2p)^{\sz}(n+1)^{\sz/2}\le C_{X,8}\,n^{1/2+(A+1)\bar s}\le e^{4t}$; indeed,
 $(2p)^{\sz}(n+1)^{\sz/2}\le4^{\bar s}n^{(A+1)\bar s}$, $\log C_{X,8}\le2M_X\le2t$, $\frac12\log n\le t$ and
 $(A+1)\bar s\log n\le t$. With Step~2, $\E_e[\mathbf 1\{y_c\in\mathcal G\}\Pi(\mathcal U_t)]\le5e^{-4t}$, and by Markov's
 inequality and Step~1,
@@ -161,15 +164,15 @@ because $t\ge16$. The null event $\{C\yr=0\}$ is outside $\{y_c\in\mathcal G\}$,
 
 Let $g_0:=c_\psi/8$ and $M_E:=2\bar\kappa$, as in Lemma~\ref{lem:B-des}. Let $C_X$ and $M_X$ be the constants of
 Lemma~\ref{lem:B-aux-core} at $\bar s=s$ and $(\mathsf B,g_0)=(M_E,g_0)$; at $\bar s=s$ the lemma covers every true model of
-at most $s$ elements, so one set of constants serves every $s_0\le s$. Put
+at most $s$ elements, so that one set of constants serves every $s_0\le s$. Let
 \[
 \begin{gathered}
   c_\star:=\tfrac12,\qquad C_\star:=\big(C_X^2+C_X/2+1\big)^{1/2},\qquad C'_\star:=33,\\
   M_{0\star}:=M_X,\qquad C_w:=C_qC_\star^2+1,\qquad n_{0\star}:=n_X\ \text{ at this }C_w .
 \end{gathered}
 \]
-There is no circularity: $C_X$ is a function of $A$ alone, then $C_\star$, then $C_w$, then $n_X$. So $C_\star\ge1$ and
-$M_{0\star}\ge16$. The constants of the theorem are
+The definitions are not circular: $C_X$ is a function of $A$ alone, and $C_\star$, $C_w$ and $n_X$ are then defined in
+this order. Also, $C_\star\ge1$ and $M_{0\star}\ge16$. The constants of the theorem are
 \begin{equation}\label{A1:eq:consts}
   \boxed{\ c_H:=\frac{c_\star}{2C_\star^2}=\frac1{4C_\star^2},\qquad M_0:=\max\{1,\ C_\star^2M_{0\star}\},\qquad
   C_1:=\frac{C'_\star}{C_\star^2}=\frac{33}{C_\star^2}\ }
@@ -183,9 +186,9 @@ with $n_B$ of Lemma~\ref{lem:B-des}(P), $n_M$ of Lemma~\ref{lem:B-window}(b), $n
 and A5 at the window $c=C_qM+1$, and $n_R(A,L,c)$ the least integer $\ge3$ with $10N^A\exp(-c_2N/L^4+c\sqrt N)\le1$ for
 all $N\ge n_R$ (finite: the exponent is $-c_2N/L^4+O(\sqrt N)$).
 
-\emph{Dependence.} $C_X$ depends on $A$ only, $M_X$ on $(s,A,\mathsf B,g_0)$ and $n_X$ on $(s,A,g_0,C_w)$
-(Section~\ref{T1s:sec-core}); and $M_E$, $g_0$ are functions of $(c_\psi,\bar\kappa)$, $C_q$ of $(s,A)$. So $c_H$, $M_0$ and
-$C_1$ are functions of $(s,A,c_\psi,\bar\kappa)$ only. $L$ enters only $n_B$ and $n_R$: $n_0^{\rm A}$ is a function of
+\emph{Dependence.} The constant $C_X$ depends on $A$ only, $M_X$ on $(s,A,\mathsf B,g_0)$ and $n_X$ on $(s,A,g_0,C_w)$
+(Section~\ref{T1s:sec-core}); and $M_E$, $g_0$ are functions of $(c_\psi,\bar\kappa)$, $C_q$ of $(s,A)$. Hence $c_H$, $M_0$ and
+$C_1$ are functions of $(s,A,c_\psi,\bar\kappa)$ only. The constant $L$ enters only $n_B$ and $n_R$; thus $n_0^{\rm A}$ is a function of
 $(s,A,L,c_\psi,\bar\kappa)$, and $n_0(M)$ depends, beyond these, on $M$ and on the sequence of laws through $n_{C_qM+1}$
 only.
 
@@ -197,25 +200,27 @@ only.
 
 \subsubsection{Proof of Theorem~\ref{thm:dist}}\label{A1:sec:proof}
 
-Assume A1--A6 with constants $(s,A,L,c_\psi,\bar\kappa)$. Fix $M\ge M_0$ and $n\ge n_0(M)$, and put
-$t:=M\log n/C_\star^2$ and $j_t:=\lceil32t/\log n\rceil$; the window is $q_n(M)$ throughout. We show
-$\Ps(\AoneF_n)\le n^{-c_HM}$.
+Assume A1--A6 with constants $(s,A,L,c_\psi,\bar\kappa)$. Fix $M\ge M_0$ and $n\ge n_0(M)$, and let
+$t:=M\log n/C_\star^2$ and $j_t:=\lceil32t/\log n\rceil$; the window is $q_n(M)$ throughout. We show that
+$\Ps(\AoneF_n)\le n^{-c_HM}$, in six steps: what holds at this $n$ (Step~0), the reduction to unit noise (Step~1), the
+design event (Step~2), the noise given the design (Step~3), the pointwise bound on a draw (Step~4) and the union
+bound (Step~5).
 
-\medskip\noindent\textbf{Step 0 (what holds at this $n$).} $n\ge3$, $n\ge2s$ and $M\ge M_0\ge1$. By
+\medskip\noindent\textbf{Step 0 (what holds at this $n$).} We have $n\ge3$, $n\ge2s$ and $M\ge M_0\ge1$. By
 Lemma~\ref{lem:B-window}(a), since $n\ge n_{C_qM+1}$, the inequalities of A4 and A5 hold on sets of at most $q_n(M)$
-predictors. Since $n\ge n_M$, $M\log n\le\sqrt n$. \emph{The level:} $t\ge M_{0\star}\log n$, because
-$M\ge M_0\ge C_\star^2M_{0\star}$, so $t\ge16\log n\ge16$; $t\le M\log n\le\sqrt n$, because $C_\star\ge1$; and
+predictors. Since $n\ge n_M$, we have $M\log n\le\sqrt n$. \emph{The level:} $t\ge M_{0\star}\log n$, because
+$M\ge M_0\ge C_\star^2M_{0\star}$, so that $t\ge16\log n\ge16$; $t\le M\log n\le\sqrt n$, because $C_\star\ge1$; and
 $n\ge n_0^{\rm A}\ge n_{0\star}$.
-So $(n,t)$ is in the range of Lemma~\ref{lem:B-aux-core} with the constants of Section~\ref{A1:sec:const}. \emph{The
+Hence $(n,t)$ is in the range of Lemma~\ref{lem:B-aux-core} with the constants of Section~\ref{A1:sec:const}. \emph{The
 window:} $q_n(M)\le\lceil C_qM\log n\rceil\le C_qC_\star^2\,t+1\le C_wt$; and if $q_n(M)<p$, then
-$q_n(M)\ge C_qM\log n\ge C_qt$, so $2^{-q_n(M)}\le e^{-C_q(\log2)t}\le e^{-8t}$, because $C_q\log2=2\{s(A+2)+4\}\ge8$.
+$q_n(M)\ge C_qM\log n\ge C_qt$, so that $2^{-q_n(M)}\le e^{-C_q(\log2)t}\le e^{-8t}$, because $C_q\log2=2\{s(A+2)+4\}\ge8$.
 
-\medskip\noindent\textbf{Step 1 (scale).} Apply Lemma~\ref{lem:B-scale} with $(a_\circ,\sigma_\circ)=(\alpha^*,\sigs)$.
+\medskip\noindent\textbf{Step 1 (scale).} We apply Lemma~\ref{lem:B-scale} with $(a_\circ,\sigma_\circ)=(\alpha^*,\sigs)$.
 By its parts~(d) and~(f) with $\mathsf E=[0,\epsilon_n]$ (a subset of $[0,1]$: $\epsilon_n^2\le n^{-1/2}$ by Step~0) and
-$\mathcal S=\{S:\abs S\le s_0+C_1M\}$, passing to the complement, on a data set with a defined posterior $B_n$ has the same posterior probability whether it is
+$\mathcal S=\{S:\abs S\le s_0+C_1M\}$, and passing to the complement, on a data set with a defined posterior the set $B_n$ has the same posterior probability whether it is
 formed from $(X^{\mathrm r},y^{\mathrm r})$ and $f^*$ or from the transformed data and their truth. The number $s_0$ and
 the set of data sets with a defined posterior are the same for the two problems ($\supp(\bstar/\sigs)=\supp\bstar$;
-$\pret$ depends on the design only; the transformed response is constant if and only if $y^{\mathrm r}$ is). So
+$\pret$ depends on the design only; the transformed response is constant if and only if $y^{\mathrm r}$ is). Hence
 $\AoneF_n$ is the same set of data sets. By part~(e) the transformed problem satisfies A1 with zero intercept and unit
 noise and A2--A6 with the same constants and onsets, and the event $\mathcal E_0$ is the same
 (Lemma~\ref{lem:B-des}(iv)). \emph{From here on $\alpha^*=0$ and $\sigs=1$.}
@@ -234,7 +239,7 @@ $\mathcal E^+$, by Lemma~\ref{lem:B-des}:
   \item[(D1)] by~(i), every column is retained, so $\pret=p\ge2$, the standardised design $X$ has all $p$ columns
     ($CX=X$ and $\norm{X_j}^2=n-1$ by~\eqref{eq:standardise}), and
     the coded truth $\theta^*=D_x\bstar$ of Section~\ref{sec:B-notation} has support $\supp\bstar$ and signal
-    $\mu=C\Xr\bstar=X\theta^*$. So $(X,\theta^*)$ is a fixed design in the sense of Section~\ref{T1s:sec-core}, with
+    $\mu=C\Xr\bstar=X\theta^*$. Hence $(X,\theta^*)$ is a fixed design in the sense of Section~\ref{T1s:sec-core}, with
     $2\le p\le n^A$, whose true model has $s_0\le s$ elements (A2): the $s_0$ of the fixed-design lemma is the $s_0$ of
     the size clause;
   \item[(D2)] by~(iv), \textup{(E; $M_E$)} holds (A6; this needs $\mathcal E_0$ only);
@@ -254,14 +259,14 @@ vector, $\bar\varepsilon:=n^{-1}\sum_i\varepsilon_i$ and $\mathcal N:=\{y^{\math
 \end{equation}
 Indeed, given the design, $y^{\mathrm r}=\alpha^*\one+X^{\mathrm r}\bstar+\varepsilon$ is constant if and only if $\varepsilon$
 lies on the affine line $\{a\one-\alpha^*\one-X^{\mathrm r}\bstar:a\in\R\}$ of $\R^n$, $n\ge2$. This line is Lebesgue-null and
-$\varepsilon\sim\Normal_n(0,\sigs^2I_n)$ has a density, so the conditional probability is $0$; $\varepsilon$ is independent of
-the design, so Fubini's theorem gives~\eqref{T1s:null}.
+$\varepsilon\sim\Normal_n(0,\sigs^2I_n)$ has a density, so that the conditional probability is $0$; and $\varepsilon$ is independent of
+the design, so that Fubini's theorem gives~\eqref{T1s:null}.
 
 Take a design in $\mathcal E^+$. Since $\Xr\bstar=(\bar x^{\mathrm r\top}\bstar)\one+C\Xr\bstar$ and $C\Xr\bstar=X\theta^*$
 (D1), $\yr=(\bar x^{\mathrm r\top}\bstar)\one+X\theta^*+\varepsilon$, with $\varepsilon\sim\Normal_n(0,I_n)$ independent of
-the design. So, given the design, the data are those of the fixed design $(X,\theta^*)$ with $e=\varepsilon$, and by
+the design. Hence, given the design, the data are those of the fixed design $(X,\theta^*)$ with $e=\varepsilon$, and, by
 Lemmas~\ref{A2:invariance} and~\ref{A0t:condlaw}(b) the posterior of $(S,\theta_S,v)$ given $D_n$ is
-$\Pi_{X,\theta^*,\varepsilon}$. Let $\mathcal U_t$ be the set of Lemma~\ref{lem:B-aux-core} for this design, and put
+$\Pi_{X,\theta^*,\varepsilon}$. Let $\mathcal U_t$ be the set of Lemma~\ref{lem:B-aux-core} for this design, and let
 \[
   \mathcal I_t:=\{\bar\varepsilon^2\le2t/n\},\qquad
   \mathcal H_t:=\big\{\Xr\in\mathcal E^+,\ \yr\text{ is not constant},\ \Pi(\mathcal U_t\mid D_n)\le e^{-t/2}\big\}.
@@ -273,7 +278,7 @@ We claim that
 The first bound holds because $\sqrt n\,\bar\varepsilon\sim\Normal(0,1)$, and a standard normal variable exceeds
 $\sqrt{2t}$ in absolute value with probability at most $2e^{-t}$.
 
-\emph{Measurability.} $\mathcal E^+$ is a Borel set of raw designs: $\mathcal E_1$ and $\mathcal E_0$ are finitely many
+\emph{Measurability.} The event $\mathcal E^+$ is a Borel set of raw designs: $\mathcal E_1$ and $\mathcal E_0$ are finitely many
 closed conditions on $\Xr$ (the $\hat s_j^2$ and $\norm{C\Xr\bstar}^2$ are continuous in $\Xr$), and $\mathcal E_2(q_n(M))$ is
 measurable by Lemma~\ref{A2:isometry}. On the open set of raw designs with no constant column, which contains
 $\mathcal E^+$, the matrix $X$ and the vectors $\theta^*$, $\mu$ are continuous in $\Xr$. Off the closed set
@@ -281,7 +286,7 @@ $\mathcal N$, the model probabilities of Lemma~\ref{A2:closedform} are continuou
 Lemma~\ref{A0t:condlaw}(b) a draw given $S$ is
 $X_S\theta_S=\mathsf M_SC\yr+\sqrt v\,\mathsf M_S^{1/2}e'$, $v=(b_0s_y^2+s_y^2Q_S/2)/\mathsf G$, where
 $(e',\mathsf G)$ has a fixed law and the coefficients are continuous in $(\Xr,\varepsilon)$. The set $\mathcal U_t$ is
-defined by three inequalities between continuous functions of $(\Xr,X_S\theta_S,v)$ and $\abs S$; so, by Tonelli's
+defined by three inequalities between continuous functions of $(\Xr,X_S\theta_S,v)$ and $\abs S$. Hence, by Tonelli's
 theorem, $\Pi(\mathcal U_t\mid D_n)$ is a Borel function of $(\Xr,\varepsilon)$ there, and $\mathcal H_t$ is an event.
 
 \emph{Fubini over the design, then the noise.} Fix a design in $\mathcal E^+$. The set of $\varepsilon$ for which $\yr$
@@ -291,23 +296,23 @@ $\varepsilon$ is independent of $\Xr$, Fubini's theorem (integrate these conditi
 $\mathcal E^+$) gives the second bound of~\eqref{A1:eq:noise}.
 
 \medskip\noindent\textbf{Step 4 (the pointwise bound).} Take a data set in $\mathcal I_t\cap\mathcal H_t$ and a draw
-$(S,\theta_S,v)\notin\mathcal U_t$, that is,
+$(S,\theta_S,v)\notin\mathcal U_t$, i.e.
 \[
   \norm{X_S\theta_S-\mu}^2\le C_Xt,\qquad\abs{v-1}\le C_X\sqrt{t/n},\qquad\abs S\le s_0+j_t .
 \]
-\emph{Size.} $j_t\le32t/\log n+1\le33t/\log n$, because $t/\log n\ge1$ (Step~0); so
+\emph{Size.} We have $j_t\le32t/\log n+1\le33t/\log n$, because $t/\log n\ge1$ (Step~0); hence
 $\abs S\le s_0+33t/\log n=s_0+C_1M$ by~\eqref{A1:eq:arith}.
 
-\emph{Support.} The vector $u:=\beta(\theta)-\bstar$ is supported in $S\cup\supp\bstar$, so
+\emph{Support.} The vector $u:=\beta(\theta)-\bstar$ is supported in $S\cup\supp\bstar$, so that
 $\abs{\supp u}\le\min\{p,s_0+\abs S\}\le\min\{p,2s+j_t\}$. If $q_n(M)=p$, this is at most $q_n(M)$. Otherwise
 $q_n(M)\ge C_qM\log n\ge C_qM$, and $2s+j_t\le2s+33t/\log n=2s+33M/C_\star^2\le(2s+1)M\le C_qM$, because $M\ge1$,
-$C_\star^2\ge33$ and $C_q\ge2s+1$. So $\abs{\supp u}\le q_n(M)$ in both cases.
+$C_\star^2\ge33$ and $C_q\ge2s+1$. Hence $\abs{\supp u}\le q_n(M)$ in both cases.
 
-\emph{Distance.} Apply Lemma~\ref{lem:B-hell}(a) with $f^\dagger=f^*$, that is, $\mu^\dagger(x)=\alpha^*+x^\top\bstar$
+\emph{Distance.} We apply Lemma~\ref{lem:B-hell}(a) with $f^\dagger=f^*$, i.e.\ $\mu^\dagger(x)=\alpha^*+x^\top\bstar$
 and $\sigma_\dagger^2=1$: here $\Delta(x)=a+u^\top x$ with $a:=\hat\alpha-\alpha^*$, and
-$d_H^2(f,f^*)\le(v-1)^2+\E_x\min\{1,\Delta(x)^2/4\}$. Put $a':=a+u^\top\E x$ and $w_j:=u_j\sd(x_j)$; then
-$\Delta(x)=a'+w^\top\zeta$ with $\supp w=\supp u$. The variances are positive and finite, so $\E\zeta=0$ and
-$\E_x\Delta(x)^2=a'^2+\Var(w^\top\zeta)$, which by (D4) is at most
+$d_H^2(f,f^*)\le(v-1)^2+\E_x\min\{1,\Delta(x)^2/4\}$. Let $a':=a+u^\top\E x$ and $w_j:=u_j\sd(x_j)$; then
+$\Delta(x)=a'+w^\top\zeta$ with $\supp w=\supp u$. The variances are positive and finite, so that $\E\zeta=0$ and
+$\E_x\Delta(x)^2=a'^2+\Var(w^\top\zeta)$, which, by (D4), is at most
 $\frac2n\sum_i(a'+w^\top\zeta_i)^2=\frac2n\sum_i\Delta(x_i)^2$. With $\min\{1,z\}\le z$ and Lemma~\ref{lem:B-hell}(b),
 \[
   \E_x\min\Big\{1,\frac{\Delta(x)^2}4\Big\}\le\frac{\E_x\Delta(x)^2}4\le\frac1{2n}\sum_{i=1}^n\Delta(x_i)^2
@@ -319,33 +324,33 @@ Hence, by the three bounds on the draw and $\bar\varepsilon^2\le2t/n$ on $\mathc
   \le\Big(C_X^2+1+\frac{C_X}2\Big)\frac tn\le C_\star^2\,\frac tn=\epsilon_n^2 ,
 \]
 the last step by~\eqref{A1:eq:arith}. The posterior of $(S,\beta,\sigma^2)$ and the fitted density~\eqref{eq:th-dens}
-are the images of the draw under the bijection of Lemma~\ref{lem:B-scale}(f). So a draw outside $\mathcal U_t$ is
-outside $B_n$, and on $\mathcal I_t\cap\mathcal H_t$
+are the images of the draw under the bijection of Lemma~\ref{lem:B-scale}(f). Hence a draw outside $\mathcal U_t$ is
+outside $B_n$, and, on $\mathcal I_t\cap\mathcal H_t$
 \[
   \Pi(B_n\mid D_n)\le\Pi(\mathcal U_t\mid D_n)\le e^{-t/2}=n^{-2c_HM}.
 \]
 
 \medskip\noindent\textbf{Step 5 (collect).} Take a data set in $\mathcal I_t\cap\mathcal H_t$. Its design is in
-$\mathcal E^+$, so $\pret=p\ge2$ (D1), and its response is not constant: its posterior is defined, and
-$\Pi(B_n\mid D_n)\le n^{-2c_HM}\le n^{-c_HM}$ by Step~4. So it is not in $\AoneF_n$. Hence, by Steps~2 and~3,
+$\mathcal E^+$, so that $\pret=p\ge2$ (D1), and its response is not constant. Its posterior is therefore defined, and
+$\Pi(B_n\mid D_n)\le n^{-2c_HM}\le n^{-c_HM}$ by Step~4, so that it is not in $\AoneF_n$. Hence, by Steps~2 and~3,
 \begin{gather*}
   \AoneF_n\ \subseteq\ \mathcal E^{+c}\cup\mathcal I_t^c\cup(\mathcal E^+\setminus\mathcal H_t),\\
   \Ps(\AoneF_n)\le\Ps(\mathcal E^{+c})+2e^{-t}+2e^{-t/2}\le5n^Ae^{-c_2n/L^4}+3n^{-2c_HM},
 \end{gather*}
 because $2e^{-t}\le e^{-t/2}$ for $t\ge16$. No independence between the three events is used, and the failure of the
-design event enters once.
+design event enters once. It remains to bound the two terms.
 \begin{itemize}
   \item[($\alpha$)] $3n^{-2c_HM}\le\tfrac12n^{-c_HM}$ if and only if $n^{c_HM}\ge6$; this holds because $M\ge1$ and
     $n\ge\lceil6^{1/c_H}\rceil$.
   \item[($\beta$)] $M\log n\le\sqrt n$ gives $n^{-c_HM}\ge e^{-c_H\sqrt n}$; and $n\ge n_R(A,L,c_H)$ gives
-    $10n^Ae^{-c_2n/L^4}\le e^{-c_H\sqrt n}$. So $5n^Ae^{-c_2n/L^4}\le\tfrac12n^{-c_HM}$.
+    $10n^Ae^{-c_2n/L^4}\le e^{-c_H\sqrt n}$. Hence $5n^Ae^{-c_2n/L^4}\le\tfrac12n^{-c_HM}$.
 \end{itemize}
 Therefore $\Ps(\AoneF_n)\le n^{-c_HM}$, which is display~\eqref{eq:thm1}. \qed
 
 \subsubsection{Complements to Theorem~\ref{thm:dist}}\label{A1:sec:compl}
 
 \paragraph{Each clause alone.} Each of the sets $\{d_H(f,f^*)>\epsilon_n\}$ and $\{\abs S>s_0+C_1M\}$ is a subset of
-$B_n$, so on every data set with a defined posterior its posterior probability is at most $\Pi(B_n\mid D_n)$. Hence
+$B_n$, so that, on every data set with a defined posterior, its posterior probability is at most $\Pi(B_n\mid D_n)$. Hence
 display~\eqref{eq:thm1} holds for each clause alone, with the same constants, threshold and failure convention, and
 with exceptional sets of data contained in $\AoneF_n$.
 
@@ -358,12 +363,12 @@ number $s_0$ in display~\eqref{eq:thm1} is a feature of the law of $(x,y)$.
 \end{lemma}
 \begin{proof}
 In both representations the noise is centred and independent of $x$, and $x^\top\beta$, $x^\top\beta'$ have finite variance;
-so $\E[y\mid x]=\alpha+x^\top\beta=\alpha'+x^\top\beta'$ almost surely. Put $\delta:=\beta-\beta'$, $T:=\supp\delta$ (so
-$\abs T\le2s$) and $w_j:=\sd(x_j)\delta_j$. Then $x_T^\top\delta_T$ is almost surely constant, so if $T\ne\emptyset$,
+hence $\E[y\mid x]=\alpha+x^\top\beta=\alpha'+x^\top\beta'$ almost surely. Let $\delta:=\beta-\beta'$, $T:=\supp\delta$ (so
+that $\abs T\le2s$) and $w_j:=\sd(x_j)\delta_j$. Then $x_T^\top\delta_T$ is almost surely constant, so that, if $T\ne\emptyset$,
 $0=\Var(x_T^\top\delta_T)=w^\top\Corr(x_T)\,w\ge\lmin\{\Corr(x_T)\}\norm w^2$. This forces $w=0$, hence $\delta_T=0$
-because the standard deviations are positive: a contradiction. So $\beta=\beta'$, then $\alpha=\alpha'$ and
-$\sigma^2=\Var(y-\alpha-x^\top\beta)=\sigma'^2$. For the last sentence: $C_q=2(s(A+2)+4)/\log2>2s$, $M\ge1$ and
-$\log n\ge1$ give $2s\le(C_qM+1)\log n$, and for $n\ge n_0(M)\ge n_{C_qM+1}$ A5 gives
+because the standard deviations are positive, which is a contradiction. Hence $\beta=\beta'$, and then $\alpha=\alpha'$ and
+$\sigma^2=\Var(y-\alpha-x^\top\beta)=\sigma'^2$. For the last sentence of the lemma, $C_q=2(s(A+2)+4)/\log2>2s$, $M\ge1$ and
+$\log n\ge1$ give $2s\le(C_qM+1)\log n$, and, for $n\ge n_0(M)\ge n_{C_qM+1}$, A5 gives
 $\lmin\{\Corr(x_T)\}\ge c_\psi/n>0$ on such $T$.
 \end{proof}
 
@@ -379,12 +384,12 @@ $\Pi\{d_H(f,f^*)>\epsilon_n\text{ or }\abs S>s_0+C_1M\mid D_n\}\le n^{-c_HM}\to0
 \subsubsection{Proof of Corollary~\ref{cor:many}(i)}\label{A1:sec:cor}
 
 Let $\Cc=\Cc_n$ be fixed before the data are seen, $2\le\abs\Cc\le n^A$, and assume A9$'$, A10 and the candidate forms of
-A4--A6. Put $p':=\abs\Cc$, $x':=x_\Cc$ and $(\alpha',\beta',\sigma'^2):=(\alpha_\Cc,\bC,\sigC^2)$. By
+A4--A6. Let $p':=\abs\Cc$, $x':=x_\Cc$ and $(\alpha',\beta',\sigma'^2):=(\alpha_\Cc,\bC,\sigC^2)$. By
 Lemma~\ref{A3:R}(o) and~(a)--(d): $(\alpha_\Cc,\bC)$, $\SzC=\supp\bC$ and the centre $\abs{\SzC}$ of~\eqref{eq:cor2i}
 are well defined; $(x',y)$ satisfies A1--A3 with true joint law $f_0$, support $\SzC$ and $s:=s_\Cc$; and
 $\Pi(\cdot\mid\DnC)$ is, data set by data set, the posterior of Section~\ref{sec:model} computed from
 $(x'_i,y_i)_{i\le n}$ ($p'$ for $p$; same column-dropping rule and failure convention). Every posterior quantity
-in~\eqref{eq:cor2i} is a function of $\DnC$ alone, so the event inside $\Ps[\cdot]$ has the form $\{\DnC\in\mathcal B\}$,
+in~\eqref{eq:cor2i} is a function of $\DnC$ alone, so that the event inside $\Ps[\cdot]$ has the form $\{\DnC\in\mathcal B\}$,
 whose outer probability is at most that of $\mathcal B$ under the law of the candidate data: a measurable set that
 contains $\mathcal B$ has a measurable preimage that contains the event. Applying Theorem~\ref{thm:dist} to $(x',y)$
 (A1--A3 above; A4--A6 by hypothesis) gives~\eqref{eq:cor2i}, with $c_H$, $M_0$, $C_1$ of Section~\ref{A1:sec:const} and
