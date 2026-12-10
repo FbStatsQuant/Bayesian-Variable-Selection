@@ -205,7 +205,7 @@ Total in-house estimate: ~4,000–4,500 LOC (Option A) across `Lean/tasks/THM4/P
   - `AbstractFeynmanKac` (at `WorstCaseInstance` class generality from the start) → Parts 1–3 & worst-case evidence tail (`P1`–`P3`, `Gbar`, `Qop`/`QopT`, `Hback`, `GammaOp`/`GammaOpT`);
   - `AbstractStreamCore` + `ListCatCore` → `islandRun`, `stageStep`, `termStep`, `catIndex`/`catDraw`/`seqMap`/`drawOrder` (countable-disjoint-union measurability on `Calib × streams`, `IsIIDUniformStream` → finite-window product law, per-step cursor-threading law + measurability, `(P3)` particle-vs-round permutation);
   - `AbstractCltCore` + `GaussianLimit` → `sigmaMat`, `normalLaw`, `Vtil`, `VtilPool`, Part 5(d) CLT (`tendsto_of_tendsto_charFun`);
-  - `RandomCalibCore` + `PosteriorOrderCore` + `AnalyticHelpers` → `Lemma P`, `modelGt`/`hpmPost`, `CondProbLE/MeanEq/MeanLE/AbsMeanLE`, `condLawIsland`/`condLawPool`, `GuardedSpec`, `ScoredSpec`, Borel–Cantelli, Hoeffding/iterates/layer-cake.
+  - `RandomCalibCore` + `PosteriorOrderCore` → `Lemma P`, `modelGt`/`hpmPost`, `CondProbLE/MeanEq/MeanLE/AbsMeanLE`, `condLawIsland`/`condLawPool`, `GuardedSpec`, `ScoredSpec`, Borel–Cantelli. The Hoeffding / iterates / layer-cake lemmas are in `AbstractFeynmanKac` (`lemHoeff`, `psi_plus_iterate`, `psi_minus_iterate`, `layer_cake_sq`); the separate module `AnalyticHelpers` planned here was deleted in the post-freeze trim of 2026-12-09.
 
 ## 3. Non-vacuity witnesses (`SmcBvs/Thm4/NonVacuity.lean`)
 
@@ -251,3 +251,4 @@ The module states, at fully concrete objects, the hypothesis list of each of the
   - `⚠ [8950/8950] Built SmcBvs.Thm4.Proof (26s)` — **0 errors, exactly 9 `declaration uses 'sorry'` warnings** (one per `thm_smc_*` main at lines 20, 38, 67, 94, 114, 147, 220, 270, 307; comment-stripped source audit: `9` sorry, `0` admit / native_decide / axiom / variable / `[Fact`).
 - Earlier initial CP1 single-file check (`a18b8996`, `Lean/SmcBvs/Thm4/Statement.lean`, log `desktop_build-20261209-130054.log`): **PASS** (`end: exit 0`, `13:06:15`–`13:12:45 CT`).
 - NOTS cleared by Manager at `13:46 CT`; first `smclean-thm4-*` job will run once verified standalone cores are integrated post-CP1 freeze (zero NOTS jobs submitted yet).
+- 2026-12-09 post-freeze trim (`lean/trim-thm4`): `AnalyticHelpers` removed, FK layer de-duplicated, file-wide `maxHeartbeats` dropped; statements unchanged. NOTS FINAL job `<gate job, filled by the lead>`. Record: `Lean/tasks/TRIM/STATUS.md`.

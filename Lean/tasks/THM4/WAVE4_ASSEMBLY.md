@@ -1,5 +1,7 @@
 # Wave 4 assembly map: Theorem 4 (`thm:smc`), the 9 bodies of `Proof.lean`
 
+> **Note (2026-12-09 post-freeze trim).** The concrete FK layer exists once (`Structure`), so `KernelInvHyp`, `kernelInv123`/`kernelInv5` and `flow123_eq`/`flow5_eq` (GAP-6) named below no longer exist: the bridges take `Structure.KernelStepHyp` and `GlueKernel` keeps only `kernelStepHyp`. See `Lean/tasks/TRIM/STATUS.md`.
+
 Sources read: `Proof.lean`, `Statement.lean`, `PLAN.md`, `STATUS.md`, `SORRY_LIST.md`, the integrated cores in the checkout
 (`AbstractFeynmanKac`, `ListCatCore`, `ReversibilityCore`, `Positive`, `Invariance`, `WorstCase`, `RandomCalibCore`), and
 the seven w3 modules in `scratchpad/w3_all/`. The map relies on the **public statements** of the w3 modules exactly as
