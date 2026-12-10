@@ -96,3 +96,13 @@ Flagged names: An An_le B C C5 CP CQ Cd Cv Cv_ge Cx GammaMgf Lam Lam_pos M0 McSm
 - `ThmS.FD.OnGood` (2): `TS.onGood_c1`, `TS.onGood_yc`
 - `ThmS.FD.Super` (2): `TS.fd_M_le`, `TS.fd_projdiff_yc`
 - `ThmS.FD.SuperExp` (1): `TS.superset_expect_le`
+
+## 6. Post-`FIX-DS` + Thm 5 merge scan (`e0c823749`, all 6 consumer suites on `HEAD`)
+
+After merging `origin/main` `e385f83ce` (Cor 2G, Cor 3, Thm 4, Thm 5; `22c28ce11` docs-only since) and integrating `FIX-DS` at `e0c823749` (restoring `TS.PD.design_step` as a wrapper over `design_step_fd`, old `TS.FDClass`, `msharp`, `Jsamp`, `BM`, `card_union_le_qwin`, and the 4 `Design.B2` cutoff declarations `mcut`, `mcut_mono`, `window_arith`, `window_min_le`), `Lean/scripts/statement_diff_scan.py origin/main e0c823749` scanned `HEAD:{Cor3,Cor2G,Cor2,ThmM,Thm4,Thm5}` (`MISSING: []` for all `Thm5/` imports):
+
+- `SUMMARY DELETED: 311 (38 with consumer hits)  MOVED: 0 (0 with consumer hits)  CHANGED: 78 (4 with consumer hits)  MEANING: 1 (0 with consumer hits)`
+- `TS.PD.design_step` and `TS.FDClass` no longer appear in `DELETED` or `CHANGED`.
+- All 42 remaining consumer-hit blocks across `Cor3`, `Cor2G`, `Cor2`, `ThmM`, `Thm4`, and `Thm5` are false-positive generic/local/consumer-own name collisions (`integrable`, `An`, `Cd`, `Cv_ge`, `NoiseCons`, `NoiseEv`, `Par.*`, `Setting.*`, `card_le_capK_of_mem`, `eps1`, `eps2`, `kap`, `mn`, `sum_mulVec_centred`, `ND`, `TS.FDHyp`, `TS.G4`, `TS.KS`, `TS.NCond`, `TS.epsN`, `TS.sy_sq_eq`, `gamma_lower`, `gamma_upper`).
+- Full confirmation: NOTS cold gate `3171160` (`check.sh` FINAL, 9118 jobs) compiled all 6 consumer suites on `e0c823749` with 50/50 mains on `[propext, Classical.choice, Quot.sound]`.
+- Note on §5 (`Design.B2`): following `FIX-DS`, `mcut`, `mcut_mono`, `window_arith`, and `window_min_le` are restored verbatim for `Cor3`; the 5 net deleted `Design.B2` declarations are `NDAvg`, `ND`, `ND_of_Edes`, `W_of_Edes`, `sqrt_inv_pow`.

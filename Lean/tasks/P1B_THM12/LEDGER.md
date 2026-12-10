@@ -51,14 +51,15 @@ Measured with `python Lean/scripts/lean_length.py --ref <ref>`.
 |---|---|---:|---:|---:|---|
 | Baseline | `6207473a` | 16144 / 12619 | 6080 / 4902 | 51901 / 42420 | Base branch at pod start |
 | R1 + R2 verified (old route still present) | `c95875ee0` | 15861 / 12299 | 4549 / 3510 | 60903 / 49884 | Cold gate 3168649: guard=PASS check=PASS. Thm 1 closure 15185 / 12201 (base 16047 / 12842); all six mains 19734 / 15711 (base 22127 / 17744) |
-| Old route deleted (DEL-A, DEL-B; 219 decls / 4,588 code lines) | `0452d4495` | 15096 / 11664 | 4474 / 3451 | 55427 / 45135 | Thm 1 closure 14495 / 11625; all six mains 18969 / 15076. Whole library before the deletions 60903 / 49884 |
+| Old route deleted (DEL-A, DEL-B; 219 decls / 4,588 code lines) [superseded] | `0452d4495` | 15096 / 11664 | 4474 / 3451 | 55427 / 45135 | Thm 1 closure 14495 / 11625; all six mains 18969 / 15076. Whole library before the deletions 60903 / 49884 |
+| **Post-`FIX-DS` + Thm 5 merge (FINAL, 50 mains)** | `e0c823749` | 15392 / 11920 | 4644 / 3596 | 93810 / 76498 | Cold gate `3171160`: guard=PASS check=PASS. Thm 1 closure 14621 / 11736 (63 mods); Thm 2 closure 15392 / 11920 (70 mods); all six mains 19265 / 15332 (82 mods); whole lib 187 mods (incl. Cor 2G, Cor 3, Thm 4, Thm 5). `+256` code lines vs `0452d4495` (`15076 → 15332`) from restoring `design_step` wrapper, old `FDClass`, `msharp`/`Jsamp`/`BM`, `card_union_le_qwin`, and `Design/B2` `mcut`/`mcut_mono`/`window_arith`/`window_min_le` for Cor 3 |
 
 ## Result vs baseline `6207473ad` (code lines)
-| Scope | Base | Final | Delta |
+| Scope | Base | Final (`e0c823749`) | Delta |
 |---|---:|---:|---:|
-| Thm 1 (+ Cor 2(i)) closure | 12842 | 11625 | −1217 |
-| Thm 2 (+ Cor 1) closure | 12619 | 11664 | −955 |
-| All six mains | 17744 | 15076 | −2668 |
-| Whole library, same branch before → after the deletions | 49884 | 45135 | −4749 |
+| Thm 1 (+ Cor 2(i)) closure | 12842 | 11736 | −1106 |
+| Thm 2 (+ Cor 1) closure | 12619 | 11920 | −699 |
+| All six mains | 17744 | 15332 | −2412 |
+| Whole library (`e0c823749`, incl. Cor 2G / Cor 3 / Thm 4 / Thm 5) | — | 76498 | — |
 
-Note: the base whole-library figure in the first table (42,420) predates the merges of Thm 3 and later main changes, so it is not comparable with the final whole-library figure.
+Note: the base whole-library figure in the first table (42,420) predates the merges of Thm 3, Cor 2G, Cor 3, Thm 4, and Thm 5, so it is not comparable with the final whole-library figure (76,498 code / 93,810 raw lines across 187 modules; whole library before → after the old-route deletions was 49,884 → 45,135, `−4,749`, at `0452d4495`).
