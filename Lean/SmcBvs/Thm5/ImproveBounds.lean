@@ -59,43 +59,71 @@ variable {n : ℕ} {κ : Type*} [Fintype κ] [DecidableEq κ]
 def rsd (A : Matrix (Fin n) κ ℝ) (v : Fin n → ℝ) : Fin n → ℝ := v - colProj A *ᵥ v
 
 lemma rsd_dot_rsd_le (A : Matrix (Fin n) κ ℝ) (v : Fin n → ℝ) : rsd A v ⬝ᵥ rsd A v ≤ v ⬝ᵥ v := by
-  sorry
+  have h := dot_self_split A v
+  have h2 := dot_self_nonneg'' (colProj A *ᵥ v)
+  unfold rsd
+  linarith
 
 lemma proj_dot_le (A : Matrix (Fin n) κ ℝ) (v : Fin n → ℝ) :
     (colProj A *ᵥ v) ⬝ᵥ (colProj A *ᵥ v) ≤ v ⬝ᵥ v := by
-  sorry
+  have h := dot_self_split A v
+  have h2 := dot_self_nonneg'' (v - colProj A *ᵥ v)
+  linarith
 
 /-- `uᵀ(I − P)v = ((I − P)u)ᵀ((I − P)v)`. -/
 lemma dot_rsd (A : Matrix (Fin n) κ ℝ) (u v : Fin n → ℝ) : u ⬝ᵥ rsd A v = rsd A u ⬝ᵥ rsd A v := by
-  sorry
+  have h1 := colProj_dot_symm A u v
+  have h2 : (colProj A *ᵥ u) ⬝ᵥ (colProj A *ᵥ v) = u ⬝ᵥ (colProj A *ᵥ v) := by
+    rw [colProj_dot_symm, mulVec_mulVec, colProj_mul_self]
+  unfold rsd
+  simp only [dotProduct_sub, sub_dotProduct]
+  linarith
 
 /-- `((I − P)u)ᵀ v = ((I − P)u)ᵀ((I − P)v)`. -/
 lemma rsd_dot (A : Matrix (Fin n) κ ℝ) (u v : Fin n → ℝ) : rsd A u ⬝ᵥ v = rsd A u ⬝ᵥ rsd A v := by
-  sorry
+  rw [dotProduct_comm, dot_rsd, dotProduct_comm]
 
 lemma rsd_add (A : Matrix (Fin n) κ ℝ) (u v : Fin n → ℝ) : rsd A (u + v) = rsd A u + rsd A v := by
-  sorry
+  unfold rsd
+  rw [mulVec_add]
+  abel
 
 lemma rsd_smul (A : Matrix (Fin n) κ ℝ) (c : ℝ) (v : Fin n → ℝ) : rsd A (c • v) = c • rsd A v := by
-  sorry
+  unfold rsd
+  rw [mulVec_smul, smul_sub]
+
+lemma rsd_zero (A : Matrix (Fin n) κ ℝ) : rsd A 0 = 0 := by
+  unfold rsd
+  rw [mulVec_zero, sub_zero]
 
 lemma rsd_sum (A : Matrix (Fin n) κ ℝ) {ι : Type*} (s : Finset ι) (v : ι → Fin n → ℝ) :
     rsd A (∑ i ∈ s, v i) = ∑ i ∈ s, rsd A (v i) := by
-  sorry
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp only [Finset.sum_empty, rsd_zero]
+  | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, rsd_add, ih]
 
 /-- `(I − P_A)(A θ) = 0`. -/
 lemma rsd_col (A : Matrix (Fin n) κ ℝ) (θ : κ → ℝ) : rsd A (A *ᵥ θ) = 0 := by
-  sorry
+  unfold rsd
+  rw [colProj_mulVec_col, sub_self]
 
 /-- A Gram floor `g > 0` makes `AᵀA` nonsingular. -/
 lemma det_ne_zero_of_floor {A : Matrix (Fin n) κ ℝ} {g : ℝ} (hg : 0 < g)
     (h : ∀ w : κ → ℝ, g * (w ⬝ᵥ w) ≤ w ⬝ᵥ (Aᵀ * A) *ᵥ w) : (Aᵀ * A).det ≠ 0 := by
-  sorry
+  intro hdet
+  obtain ⟨v, hv, hGv⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr hdet
+  have h1 := h v
+  rw [hGv, dotProduct_zero] at h1
+  have h2 : 0 < v ⬝ᵥ v := dot_self_pos' hv
+  nlinarith
 
 /-- `X t = ∑_j t_j x_j`. -/
 lemma mulVec_eq_sum_col {p : ℕ} (X : Matrix (Fin n) (Fin p) ℝ) (t : Fin p → ℝ) :
     X *ᵥ t = ∑ j, t j • colVecM X j := by
-  sorry
+  funext i
+  simp only [mulVec, dotProduct, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, colVecM]
+  exact Finset.sum_congr rfl fun j _ => mul_comm _ _
 
 /-- **(E2)** For `t` supported on `M`, `M ∩ S = ∅`, `M ∪ S ⊆ W` and the floor `g` on `W`:
 `‖(I − P_S) X t‖² ≥ g ‖t‖²`. -/
@@ -103,13 +131,43 @@ lemma resid_floor {p : ℕ} (X : Matrix (Fin n) (Fin p) ℝ) {S M W : Finset (Fi
     (hW : GapSupp X W g) (hMS : Disjoint M S) (hsub : M ∪ S ⊆ W) (t : Fin p → ℝ)
     (ht : ∀ j, j ∉ M → t j = 0) :
     g * (t ⬝ᵥ t) ≤ rsd (colSub X S) (X *ᵥ t) ⬝ᵥ rsd (colSub X S) (X *ᵥ t) := by
-  sorry
+  obtain ⟨θ, hθ⟩ := colProj_mulVec_mem (colSub X S) (X *ᵥ t)
+  have hinj : Function.Injective (Subtype.val : S → Fin p) := Subtype.val_injective
+  set w : Fin p → ℝ := t - padVec (Subtype.val : S → Fin p) θ with hw
+  have hpad : ∀ j, j ∉ S → padVec (Subtype.val : S → Fin p) θ j = 0 := fun j hj =>
+    padVec_apply_of_notMem θ (by rintro ⟨i, rfl⟩; exact hj i.2)
+  have hXw : X *ᵥ w = rsd (colSub X S) (X *ᵥ t) := by
+    rw [hw, mulVec_sub, pad_mulVec hinj, rsd, hθ]
+    rfl
+  have hsupp : ∀ j, j ∉ W → w j = 0 := by
+    intro j hj
+    have hjM : j ∉ M := fun h => hj (hsub (Finset.mem_union_left _ h))
+    have hjS : j ∉ S := fun h => hj (hsub (Finset.mem_union_right _ h))
+    rw [hw, Pi.sub_apply, ht j hjM, hpad j hjS, sub_zero]
+  have h := hW w hsupp
+  have hww : t ⬝ᵥ t ≤ w ⬝ᵥ w := by
+    simp only [dotProduct]
+    refine Finset.sum_le_sum fun j _ => ?_
+    by_cases hjM : j ∈ M
+    · have hjS : j ∉ S := Finset.disjoint_left.mp hMS hjM
+      rw [hw, Pi.sub_apply, hpad j hjS, sub_zero]
+    · rw [hw, Pi.sub_apply, ht j hjM]
+      nlinarith [mul_self_nonneg (padVec (Subtype.val : S → Fin p) θ j)]
+  rw [hXw] at h
+  nlinarith [mul_le_mul_of_nonneg_left hww hg]
 
 /-- **(E2), one column.** `‖(I − P_S) x_j‖² ≥ g` for `j ∉ S`, `S ∪ {j} ⊆ W`. -/
 lemma resid_col_floor {p : ℕ} (X : Matrix (Fin n) (Fin p) ℝ) {S W : Finset (Fin p)} {j : Fin p} {g : ℝ}
     (hg : 0 ≤ g) (hW : GapSupp X W g) (hj : j ∉ S) (hsub : insert j S ⊆ W) :
     g ≤ rsd (colSub X S) (colVecM X j) ⬝ᵥ rsd (colSub X S) (colVecM X j) := by
-  sorry
+  have h := resid_floor X hg hW (M := {j}) (Finset.disjoint_singleton_left.mpr hj)
+    (by rw [← Finset.insert_eq]; exact hsub) (Pi.single j 1)
+    (fun k hk => Pi.single_eq_of_ne (Finset.notMem_singleton.mp hk) 1)
+  have e : (Pi.single j (1 : ℝ)) ⬝ᵥ Pi.single j 1 = 1 := by simp
+  have e2 : X *ᵥ Pi.single j (1 : ℝ) = colVecM X j := by
+    rw [Matrix.mulVec_single_one]; rfl
+  rw [e, mul_one, e2] at h
+  exact h
 
 /-- The matrix `B = I − A (AᵀA + ε₀ I)⁻¹ Aᵀ` (`BIns D S = Bm n (Aof D S)`). -/
 def Bm (n : ℕ) (A : Matrix (Fin n) κ ℝ) : Matrix (Fin n) (Fin n) ℝ :=
@@ -121,46 +179,117 @@ def Rm (n : ℕ) (A : Matrix (Fin n) κ ℝ) : Matrix (Fin n) (Fin n) ℝ := Bm 
 /-- `B = I − ((n+1)/n) M`. -/
 lemma Bm_eq (hn : 1 ≤ n) (A : Matrix (Fin n) κ ℝ) :
     Bm n A = 1 - (((n : ℝ) + 1) / n) • Msmooth n A := by
-  sorry
+  have hc : (0 : ℝ) < (n : ℝ) + 1 := by positivity
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  have hK := posDef_ridge_scalar hc A
+  have hH : Hmat n A = ((n : ℝ) + 1) • (Aᵀ * A + (1 / ((n : ℝ) + 1)) • (1 : Matrix κ κ ℝ)) := by
+    unfold Hmat
+    rw [smul_add, smul_smul, mul_one_div_cancel hc.ne', one_smul]
+  have hHinv : (Hmat n A)⁻¹
+      = ((n : ℝ) + 1)⁻¹ • (Aᵀ * A + (1 / ((n : ℝ) + 1)) • (1 : Matrix κ κ ℝ))⁻¹ := by
+    rw [hH]
+    apply Matrix.inv_eq_right_inv
+    rw [Matrix.smul_mul, Matrix.mul_smul, smul_smul, mul_inv_cancel₀ hc.ne', one_smul,
+      ridgeK_mul_inv hK]
+  have e : ((n : ℝ) + 1) / n * (n : ℝ) * ((n : ℝ) + 1)⁻¹ = 1 := by
+    field_simp
+  unfold Bm Msmooth eps0
+  rw [hHinv, Matrix.mul_smul, Matrix.smul_mul, smul_smul, smul_smul, e, one_smul]
 
 lemma Bm_symm (hn : 1 ≤ n) (A : Matrix (Fin n) κ ℝ) : (Bm n A)ᵀ = Bm n A := by
-  sorry
+  rw [Bm_eq hn, transpose_sub, transpose_one, Matrix.transpose_smul, Msmooth_symm hn]
 
 lemma Rm_symm (hn : 1 ≤ n) (A : Matrix (Fin n) κ ℝ) : (Rm n A)ᵀ = Rm n A := by
-  sorry
+  unfold Rm
+  rw [transpose_sub, Bm_symm hn, transpose_sub, transpose_one, colProj_symm]
+
+/-- `vᵀ R v = vᵀ P v − ((n+1)/n) vᵀ M v`. -/
+lemma Rm_dot (hn : 1 ≤ n) (A : Matrix (Fin n) κ ℝ) (v : Fin n → ℝ) :
+    v ⬝ᵥ Rm n A *ᵥ v
+      = v ⬝ᵥ colProj A *ᵥ v - ((n : ℝ) + 1) / n * (v ⬝ᵥ Msmooth n A *ᵥ v) := by
+  unfold Rm
+  rw [Bm_eq hn]
+  simp only [sub_mulVec, one_mulVec, smul_mulVec, dotProduct_sub, dotProduct_smul, smul_eq_mul]
+  ring
 
 /-- `R ⪰ 0`. -/
 lemma Rm_nonneg (hn : 1 ≤ n) (A : Matrix (Fin n) κ ℝ) (v : Fin n → ℝ) : 0 ≤ v ⬝ᵥ Rm n A *ᵥ v := by
-  sorry
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  rw [Rm_dot hn]
+  have h := forms_of_loewner (Msmooth_le_scaled_proj hn A) v
+  rw [smul_mulVec, dotProduct_smul, smul_eq_mul] at h
+  have h2 := mul_le_mul_of_nonneg_left h (by positivity : (0 : ℝ) ≤ ((n : ℝ) + 1) / n)
+  have e : ((n : ℝ) + 1) / n * ((n : ℝ) / (n + 1) * (v ⬝ᵥ colProj A *ᵥ v)) = v ⬝ᵥ colProj A *ᵥ v := by
+    field_simp
+  linarith
 
 /-- `R ⪯ P_A/((n+1) g)` under the Gram floor `g`. -/
 lemma Rm_le (hn : 1 ≤ n) {g : ℝ} (hg : 0 < g) (A : Matrix (Fin n) κ ℝ)
     (hGg : ∀ w : κ → ℝ, g * (w ⬝ᵥ w) ≤ w ⬝ᵥ (Aᵀ * A) *ᵥ w) (v : Fin n → ℝ) :
     v ⬝ᵥ Rm n A *ᵥ v ≤ 1 / (((n : ℝ) + 1) * g) * ((colProj A *ᵥ v) ⬝ᵥ (colProj A *ᵥ v)) := by
-  sorry
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  rw [Rm_dot hn, ← dot_colProj]
+  have h := forms_of_loewner (Msmooth_ge_proj_of_gram hn hg A hGg) v
+  rw [smul_mulVec, dotProduct_smul, smul_eq_mul] at h
+  have h2 := mul_le_mul_of_nonneg_left h (by positivity : (0 : ℝ) ≤ ((n : ℝ) + 1) / n)
+  have e : ((n : ℝ) + 1) / n * ((n : ℝ) / (n + 1) * (1 - 1 / ((n + 1) * g)) * (v ⬝ᵥ colProj A *ᵥ v))
+      = v ⬝ᵥ colProj A *ᵥ v - 1 / (((n : ℝ) + 1) * g) * (v ⬝ᵥ colProj A *ᵥ v) := by
+    field_simp
+  linarith
 
 /-- `|uᵀ R v| ≤ ‖u‖ ‖v‖/((n+1) g)`. -/
 lemma Rm_bilin (hn : 1 ≤ n) {g : ℝ} (hg : 0 < g) (A : Matrix (Fin n) κ ℝ)
     (hGg : ∀ w : κ → ℝ, g * (w ⬝ᵥ w) ≤ w ⬝ᵥ (Aᵀ * A) *ᵥ w) (u v : Fin n → ℝ) :
     |u ⬝ᵥ Rm n A *ᵥ v| ≤ 1 / (((n : ℝ) + 1) * g) * (Real.sqrt (u ⬝ᵥ u) * Real.sqrt (v ⬝ᵥ v)) := by
-  sorry
+  refine Cor2G.bilin_le_of_quad (Rm_symm hn A) (fun z => ?_) u v
+  have h0 := Rm_nonneg hn A z
+  have h1 := Rm_le hn hg A hGg z
+  have h2 := proj_dot_le A z
+  have hc : 0 ≤ 1 / (((n : ℝ) + 1) * g) := by positivity
+  rw [abs_of_nonneg h0]
+  exact h1.trans (mul_le_mul_of_nonneg_left h2 hc)
 
 /-- `uᵀ B v = ((I−P)u)ᵀ((I−P)v) + uᵀ R v`. -/
 lemma Bm_dot (A : Matrix (Fin n) κ ℝ) (u v : Fin n → ℝ) :
     u ⬝ᵥ Bm n A *ᵥ v = rsd A u ⬝ᵥ rsd A v + u ⬝ᵥ Rm n A *ᵥ v := by
-  sorry
+  have e : Bm n A = Rm n A + (1 - colProj A) := by unfold Rm; abel
+  rw [e, add_mulVec, dotProduct_add, sub_mulVec, one_mulVec]
+  rw [show u ⬝ᵥ (v - colProj A *ᵥ v) = u ⬝ᵥ rsd A v from rfl, dot_rsd]
+  ring
 
 /-- **(C.5), least-squares part.** With a Gram floor `g ≥ 1` on `A`:
 `Q(Y) ≤ ‖(I − P_A) Y‖² + 2 ‖Y‖²/n`. -/
 lemma Qscore_le_rsd (hn : 1 ≤ n) {g : ℝ} (hg : 1 ≤ g) (A : Matrix (Fin n) κ ℝ)
     (hGg : ∀ w : κ → ℝ, g * (w ⬝ᵥ w) ≤ w ⬝ᵥ (Aᵀ * A) *ᵥ w) (Y : Fin n → ℝ) :
     Qscore n A Y ≤ rsd A Y ⬝ᵥ rsd A Y + 2 * (Y ⬝ᵥ Y) / n := by
-  sorry
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  obtain ⟨θ, hθ⟩ := colProj_mulVec_mem A Y
+  have hQ := Qscore_le_J hn A Y θ
+  have e1 : θ ⬝ᵥ (Aᵀ * A + 1) *ᵥ θ = (A *ᵥ θ) ⬝ᵥ (A *ᵥ θ) + θ ⬝ᵥ θ := by
+    rw [add_mulVec, one_mulVec, dotProduct_add, quad_G]
+  have hYP : Y - A *ᵥ θ = rsd A Y := by rw [rsd, hθ]
+  have hP := proj_dot_le A Y
+  rw [hθ] at hP
+  have hfl := hGg θ
+  rw [quad_G] at hfl
+  have hθ0 := dot_self_nonneg'' θ
+  have hθθ : θ ⬝ᵥ θ ≤ Y ⬝ᵥ Y := by nlinarith
+  rw [e1, hYP] at hQ
+  have h2 : ((A *ᵥ θ) ⬝ᵥ (A *ᵥ θ) + θ ⬝ᵥ θ) / n ≤ 2 * (Y ⬝ᵥ Y) / n :=
+    div_le_div_of_nonneg_right (by linarith) hn'.le
+  linarith
 
 /-- `v/‖v‖ ⬝ w` times `‖v‖` is `v ⬝ w`. -/
 lemma dot_eq_sqrt_mul_unitDir (v w : Fin n → ℝ) :
     v ⬝ᵥ w = Real.sqrt (v ⬝ᵥ v) * (unitDir v ⬝ᵥ w) := by
-  sorry
+  unfold unitDir
+  rw [smul_dotProduct, smul_eq_mul]
+  by_cases h : Real.sqrt (v ⬝ᵥ v) = 0
+  · have hv : v ⬝ᵥ v = 0 := le_antisymm (Real.sqrt_eq_zero'.mp h) (dot_self_nonneg'' v)
+    have : v = 0 := dotProduct_self_eq_zero.mp hv
+    subst this
+    simp
+  · rw [← mul_assoc, mul_inv_cancel₀ h, one_mul]
 
 /-- **(C.5), residual part.** `‖(I−P)(μ+η)‖² ≤ r + 2 √r τ + ‖η‖²` when `|g_Sᵀ η| ≤ τ`,
 `g_S = (I−P)μ/‖(I−P)μ‖`, `r = ‖(I−P)μ‖²`. -/
@@ -168,7 +297,20 @@ lemma rsd_sq_le (A : Matrix (Fin n) κ ℝ) (μ η : Fin n → ℝ) {τ : ℝ}
     (hτ : |unitDir (rsd A μ) ⬝ᵥ η| ≤ τ) :
     rsd A (μ + η) ⬝ᵥ rsd A (μ + η)
       ≤ rsd A μ ⬝ᵥ rsd A μ + 2 * Real.sqrt (rsd A μ ⬝ᵥ rsd A μ) * τ + η ⬝ᵥ η := by
-  sorry
+  rw [rsd_add]
+  have h1 : rsd A μ ⬝ᵥ rsd A η = rsd A μ ⬝ᵥ η := (rsd_dot A μ η).symm
+  have h2 := dot_eq_sqrt_mul_unitDir (rsd A μ) η
+  have h3 := rsd_dot_rsd_le A η
+  have h4 : rsd A μ ⬝ᵥ η ≤ Real.sqrt (rsd A μ ⬝ᵥ rsd A μ) * τ := by
+    rw [h2]
+    exact mul_le_mul_of_nonneg_left ((le_abs_self _).trans hτ) (Real.sqrt_nonneg _)
+  have e : (rsd A μ + rsd A η) ⬝ᵥ (rsd A μ + rsd A η)
+      = rsd A μ ⬝ᵥ rsd A μ + 2 * (rsd A μ ⬝ᵥ rsd A η) + rsd A η ⬝ᵥ rsd A η := by
+    simp only [dotProduct_add, add_dotProduct]
+    rw [dotProduct_comm (rsd A η) (rsd A μ)]
+    ring
+  rw [e, h1]
+  linarith
 
 end Generic
 
@@ -195,32 +337,101 @@ def oneMinusEps1 (φ : ℝ) (s u : ℕ) (ε : ℝ) (n : ℕ) : ℝ :=
 lemma den_arith {n : ℕ} (hn : 2 ≤ n) {lam d2 : ℝ} (hl : 0 < lam) (hl1 : lam ≤ 1)
     (hd : ((n : ℝ) - 1) * lam ≤ d2) :
     (1 + 1 / (n : ℝ)) * (d2 + 1 / (((n : ℝ) + 1) * lam)) + 1 / n ≤ d2 * (1 + epsDd lam n) := by
-  sorry
+  unfold epsDd
+  have hn' : (2 : ℝ) ≤ n := by exact_mod_cast hn
+  have hnpos : (0 : ℝ) < n := by linarith
+  have hd2 : lam ≤ d2 := by nlinarith
+  have hl2 : lam ^ 2 ≤ lam := by nlinarith
+  have hl3 : d2 * lam ^ 2 ≤ d2 := by
+    have : lam ^ 2 ≤ 1 := by nlinarith
+    nlinarith
+  have hpos : 0 < (n : ℝ) * lam ^ 2 := by positivity
+  have e : (1 + 1 / (n : ℝ)) * (d2 + 1 / (((n : ℝ) + 1) * lam)) + 1 / n
+      = d2 + (d2 * lam ^ 2 + lam + lam ^ 2) / (n * lam ^ 2) := by
+    field_simp
+    ring
+  have e2 : d2 * (1 + 4 / ((n : ℝ) * lam ^ 2)) = d2 + 4 * d2 / (n * lam ^ 2) := by
+    field_simp
+  rw [e, e2]
+  have h5 : (d2 * lam ^ 2 + lam + lam ^ 2) / (n * lam ^ 2) ≤ 4 * d2 / (n * lam ^ 2) :=
+    div_le_div_of_nonneg_right (by linarith) hpos.le
+  linarith
 
 /-- **(f)** `ε_d ≤ 16/(n φ⁴)` when `λ ≥ φ²/2 > 0`. -/
 lemma epsDd_le {n : ℕ} (hn : 1 ≤ n) {φ lam : ℝ} (hφ : 0 < φ) (hl : φ ^ 2 / 2 ≤ lam) :
     epsDd lam n ≤ 16 / ((n : ℝ) * φ ^ 4) := by
-  sorry
+  unfold epsDd
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  have hlpos : 0 < lam := lt_of_lt_of_le (by positivity) hl
+  have hl2 : (φ ^ 2 / 2) ^ 2 ≤ lam ^ 2 := pow_le_pow_left₀ (by positivity) hl 2
+  have hφ4 : 0 < φ ^ 4 := by positivity
+  rw [div_le_div_iff₀ (mul_pos hn' (pow_pos hlpos 2)) (mul_pos hn' hφ4)]
+  nlinarith
 
 /-- **(f)** `ϱ_n ≤ 2^{3/2} √c_y/(φ³ (n−1))` when `λ ≥ φ²/2 > 0`, `n ≥ 2`. -/
 lemma rhoD_le {n : ℕ} (hn : 2 ≤ n) {φ lam cy : ℝ} (hφ : 0 < φ) (hl : φ ^ 2 / 2 ≤ lam) :
     rhoD cy lam n ≤ 2 * Real.sqrt 2 * Real.sqrt cy / (φ ^ 3 * ((n : ℝ) - 1)) := by
-  sorry
+  unfold rhoD
+  have hn' : (2 : ℝ) ≤ n := by exact_mod_cast hn
+  have hn1 : (0 : ℝ) < (n : ℝ) - 1 := by linarith
+  have hlpos : 0 < lam := lt_of_lt_of_le (by positivity) hl
+  have hs2 : 0 < Real.sqrt 2 := by positivity
+  have hsl : φ / Real.sqrt 2 ≤ Real.sqrt lam := by
+    rw [div_le_iff₀ hs2]
+    calc φ = Real.sqrt (φ ^ 2) := (Real.sqrt_sq hφ.le).symm
+      _ ≤ Real.sqrt (lam * 2) := Real.sqrt_le_sqrt (by linarith)
+      _ = Real.sqrt lam * Real.sqrt 2 := Real.sqrt_mul hlpos.le 2
+  have hb : 0 < φ ^ 3 / (2 * Real.sqrt 2) * ((n : ℝ) - 1) := by positivity
+  have hab : φ ^ 3 / (2 * Real.sqrt 2) * ((n : ℝ) - 1) ≤ lam * Real.sqrt lam * ((n : ℝ) - 1) := by
+    apply mul_le_mul_of_nonneg_right _ hn1.le
+    calc φ ^ 3 / (2 * Real.sqrt 2) = (φ ^ 2 / 2) * (φ / Real.sqrt 2) := by
+          field_simp
+      _ ≤ lam * Real.sqrt lam := mul_le_mul hl hsl (by positivity) hlpos.le
+  calc Real.sqrt cy / (lam * Real.sqrt lam * ((n : ℝ) - 1))
+      ≤ Real.sqrt cy / (φ ^ 3 / (2 * Real.sqrt 2) * ((n : ℝ) - 1)) :=
+        div_le_div_of_nonneg_left (Real.sqrt_nonneg _) hb hab
+    _ = 2 * Real.sqrt 2 * Real.sqrt cy / (φ ^ 3 * ((n : ℝ) - 1)) := by
+        field_simp
 
 /-- **(g)** `½ log n ≤ ℓ_n = log(p √n)` for `p ≥ 1`. -/
 lemma ell_ge_half {n p : ℕ} (hn : 1 ≤ n) (hp : 1 ≤ p) :
     Real.log n / 2 ≤ Real.log ((p : ℝ) * Real.sqrt n) := by
-  sorry
+  have hp' : (1 : ℝ) ≤ p := by exact_mod_cast hp
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  rw [Real.log_mul (lt_of_lt_of_le one_pos hp').ne' (Real.sqrt_pos.2 hn').ne', Real.log_sqrt hn'.le]
+  have := Real.log_nonneg hp'
+  linarith
 
 /-- **(g)** `ℓ_n ≤ (A + ½) log n` for `1 ≤ p ≤ n^A`. -/
 lemma ell_le {n p : ℕ} (hn : 1 ≤ n) (hp : 1 ≤ p) {A : ℝ} (hpA : (p : ℝ) ≤ (n : ℝ) ^ A) :
     Real.log ((p : ℝ) * Real.sqrt n) ≤ (A + 1 / 2) * Real.log n := by
-  sorry
+  have hp' : (1 : ℝ) ≤ p := by exact_mod_cast hp
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  rw [Real.log_mul (lt_of_lt_of_le one_pos hp').ne' (Real.sqrt_pos.2 hn').ne', Real.log_sqrt hn'.le]
+  have h1 := Real.log_le_log (lt_of_lt_of_le one_pos hp') hpA
+  rw [Real.log_rpow hn'] at h1
+  linarith
 
 /-- **(g)** Under A3, `ε_n ≤ C_D L² √((A+1) log n / n)` (`n ≥ 2`). -/
 lemma epsD_le_dim {tr : TruthSeq} {A : ℝ} (hA : Dimension tr A) (L : ℝ) {n : ℕ} (hn : 2 ≤ n) :
     epsD tr L n ≤ CD * L ^ 2 * Real.sqrt ((A + 1) * Real.log n / n) := by
-  sorry
+  obtain ⟨hp2, hpA⟩ := hA.bounds n hn
+  have hn' : (0 : ℝ) < n := by
+    have : (2 : ℝ) ≤ n := by exact_mod_cast hn
+    linarith
+  have hp' : (0 : ℝ) < tr.p n := by
+    have : (2 : ℝ) ≤ tr.p n := by exact_mod_cast hp2
+    linarith
+  have hlog : logPN tr n ≤ (A + 1) * Real.log n := by
+    unfold logPN
+    rw [Real.log_mul hp'.ne' hn'.ne']
+    have h1 := Real.log_le_log hp' hpA
+    rw [Real.log_rpow hn'] at h1
+    linarith
+  unfold epsD rateD
+  have hCD : (0 : ℝ) ≤ CD * L ^ 2 := by unfold CD; positivity
+  exact mul_le_mul_of_nonneg_left
+    (Real.sqrt_le_sqrt (div_le_div_of_nonneg_right hlog hn'.le)) hCD
 
 /-! ## Data-level objects -/
 
@@ -236,7 +447,30 @@ lemma BIns_eq_Bm (D : Data n p) (S : Finset (Fin p)) : BIns D S = Bm n (Aof D S)
 
 /-- `‖x_j‖² ≤ n − 1` (`= n − 1` for a non-constant column, `0` otherwise). -/
 lemma xIns_dot_le (hn : 1 ≤ n) (D : Data n p) (j : Fin p) : xIns D j ⬝ᵥ xIns D j ≤ (n : ℝ) - 1 := by
-  sorry
+  have hn1 : (0 : ℝ) ≤ (n : ℝ) - 1 := by
+    have : (1 : ℝ) ≤ n := by exact_mod_cast hn
+    linarith
+  by_cases hd : dcol D j = 0
+  · have : xIns D j = 0 := by
+      funext i
+      simp [xIns, Xstd, hd]
+    rw [this, dotProduct_zero]
+    exact hn1
+  · set S2 : ℝ := ∑ i, (xcol D j i - smean (xcol D j)) ^ 2 with hS2def
+    have hS2 : 0 ≤ S2 := Finset.sum_nonneg fun i _ => sq_nonneg _
+    have hdsq : dcol D j ^ 2 = S2 / ((n : ℝ) - 1) := by
+      unfold dcol ssd
+      rw [Real.sq_sqrt (div_nonneg hS2 hn1)]
+    have hne : S2 / ((n : ℝ) - 1) ≠ 0 := by
+      rw [← hdsq]
+      exact pow_ne_zero 2 hd
+    have hS2ne : S2 ≠ 0 := fun h => hne (by rw [h, zero_div])
+    have hsum : xIns D j ⬝ᵥ xIns D j = S2 / dcol D j ^ 2 := by
+      simp only [dotProduct, xIns, Xstd, xbar, hS2def]
+      rw [Finset.sum_div]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      ring
+    rw [hsum, hdsq, div_div_eq_mul_div, mul_div_cancel_left₀ _ hS2ne]
 
 /-- `Δ` computed from a response `Y`: `(x_jᵀ B_S Y)²/((1+1/n) c_j + 1/n)` (`deltaIns D S j = deltaY D S j (ystd D)`). -/
 def deltaY (D : Data n p) (S : Finset (Fin p)) (j : Fin p) (Y : Fin n → ℝ) : ℝ :=
@@ -246,19 +480,28 @@ lemma deltaY_ystd (D : Data n p) (S : Finset (Fin p)) (j : Fin p) : deltaY D S j
 
 lemma deltaY_smul (D : Data n p) (S : Finset (Fin p)) (j : Fin p) (c : ℝ) (Y : Fin n → ℝ) :
     deltaY D S j (c • Y) = c ^ 2 * deltaY D S j Y := by
-  sorry
+  unfold deltaY
+  rw [mulVec_smul, dotProduct_smul, smul_eq_mul, mul_pow, mul_div_assoc]
 
 /-- `h_{S,j} = hDir` on a nonsingular `G_S`. -/
 lemma hDir_designOf (D : Data n p) (S : Finset (Fin p)) (j : Fin p)
     (hdet : ((Aof D S)ᵀ * Aof D S).det ≠ 0) :
     hDir (designOf D) S j = unitDir (rsd (Aof D S) (xIns D j)) := by
-  sorry
+  have h := gramProj_eq_colProj (Aof D S) hdet
+  unfold hDir resid
+  change unitDir (xIns D j - gramProj (Aof D S) *ᵥ xIns D j) = _
+  rw [h]
+  rfl
 
 /-- `g_S = gDir` on a nonsingular `G_S`. -/
 lemma gDir_designOf (tr : TruthSeq) (D : Data n (tr.p n)) (S : Finset (Fin (tr.p n)))
     (hdet : ((Aof D S)ᵀ * Aof D S).det ≠ 0) :
     gDir tr n (designOf D) S = unitDir (rsd (Aof D S) (muSig tr n D)) := by
-  sorry
+  have h := gramProj_eq_colProj (Aof D S) hdet
+  unfold gDir resid
+  change unitDir (muSig tr n D - gramProj (Aof D S) *ᵥ muSig tr n D) = _
+  rw [h]
+  rfl
 
 end DataLevel
 
