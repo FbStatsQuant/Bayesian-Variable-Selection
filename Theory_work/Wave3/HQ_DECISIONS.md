@@ -1824,3 +1824,15 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - Gates: non-author Fable CP PASS; lockcheck PASS with 2 waivers. F3, F5 and F8 are accepted; F6/F7 go to the Lean trim pass.
 - **HQ's clean build of main: 171 pp, 0/0/0.** Thm 5 + Cor 4 paper Phase 1B is done.
 - **Remaining:** the Thm12 fix (design_step wrappers), then Pod 2 bundle → 2c′ → 2d (≈168 pp); the Thm 4 NonVacuity module; the Lean P1B trims.
+
+## 2026-12-09 night — Lean Thm 4 NonVacuity MERGED
+- **Merged** (lean/thm4-nv head 1aa3c3b3; gated tree 983cdcac): new Thm4/NonVacuity.lean (308 lines) plus 1 import. Strictly additive: Thm4/Statement.lean and Proof.lean are byte-identical to lean-thm4-original.
+  - Gates: cold FINAL 3170908; fresh non-author Fable CP verifier 3171397 PASS with 0 blocking. All 9 mains are machine-applied from the witnesses' conjuncts, on a real probability space; D3 is a genuine ValidData.
+  - Merged-tree check: 3171203 (cand-thm4nv) PASS. SmcBvs.lean was taken from the candidate, and the merged Lean tree is identical to it.
+  - No new tag (additive to lean-thm4-original).
+- **Non-blocking, to the trim/doc pass:**
+  - Sc = Ω trivialises Part 4/5(b) at the witness; a stronger witness using the run's own draw set is optional.
+  - Several choices are degenerate (R = 1, constant C/G, M = 1).
+  - The inner antecedents (island independence, PIP ≠ ½, worst-case premises) are not witnessed.
+  - Docs: CP1 §3 is still titled "sketch"; the module count is 26.
+- **Next:** Thm12 on cand-nv-thm12 (3171413) and its verifier, then the Pod 2 paper.
