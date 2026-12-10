@@ -1907,3 +1907,17 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - The elaborated closure of all 50 mains (503 constants) is byte-identical. All 7,723 constants outside Thm4/ are hash-identical, proofs included; Thm 5's 291 references into Thm 4 are unchanged.
 - **Earlier items:** item 1 (doc pass, fef1eaef) and item 2 (Thm12 heartbeats, ece0dc14) merged; item 4 (PD-T5-6) closed as superseded.
 - **Next doc-pass list:** Lean/tasks/TRIM/STATUS.md (incl. the 1-line STATUS totals fix). Phase-2 candidates: the 11 remaining maxHeartbeats files; the Thm 5 "proved differently" routes; the joint optional items.
+
+## 2026-12-10 — JRSSB style rewrite started (owner greenlight)
+
+- **Scope:** the whole manuscript in JRSSB style, main text and proofs. Statements, constants, rates and proof routes stay the same, so the Lean correspondence holds.
+- **Style models:** Song & Liang (2015) with its supplement, and the owner's two papers.
+- **Brief:** Docs/Writing/JRSSB_STYLE/BRIEF.md. 15 pieces, M1–M5, P0a–P7 and B, done one at a time.
+- **Original:** tag `writing-jrssb-original` (c33b310f). Branch: `writing/jrssb-style`.
+- **Staffing (owner):**
+  - writer: Fable 5.2 on Claude Personal;
+  - helpers: at most 2 on Claude Third;
+  - clarity: one Neon read per piece, counted only if executedModel is Neon, otherwise redone on Opus CP;
+  - fidelity: 2 independent Opus 5.5 CP reviewers per piece, started by HQ.
+- **Gate and merge:** a piece passes when both fidelity reviewers pass it, with at most 2 fix rounds. HQ merges once all pieces have passed, and the owner sees the finished paper in the HQ thread.
+- The 7 am schedule reminder is paused: the owner says that schedule is superseded.
