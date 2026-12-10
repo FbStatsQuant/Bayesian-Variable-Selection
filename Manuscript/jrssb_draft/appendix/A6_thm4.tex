@@ -6,7 +6,7 @@
 \subsection{Proof of Theorem~\ref{thm:smc}}\label{app:thm4}
 
 The proof uses Markov's and the Cauchy--Schwarz inequality, the union bound, Taylor's formula, convexity of the
-exponential, the definition of conditional expectation, Hoeffding's lemma \citep[eq.~(4.16)]{Hoeffding1963} (Lemma~\ref{A6:lemHoeff}),
+exponential, the definition of conditional expectation, Hoeffding's lemma \citep[eq.~(4.16)]{Hoeffding1963} (Lemma~\ref{A6:lemHoeff}), Slutsky's lemma \citep[Lemma~2.8]{VanDerVaart1998},
 and from \citet{Durrett2019} only the product measure (Theorem~1.7.1), Fubini's theorem (Theorem~1.7.2), the
 characteristic function of the standard normal law (Example~3.3.5) and L\'evy's continuity theorem in $\mathbb R^d$
 (Theorem~3.10.5), which gives the Gaussian limit criterion of Lemma~\ref{A6:lemGauss}.
@@ -315,9 +315,8 @@ $\varphi=1$ (Lemma~\ref{A6:lem3}, $q_1=\pi$). So given $\sigma$ every $x_k$ has 
 a function of $\sigma$; averaging over $\sigma$ keeps the law $\pi$. The end state has law $\pi$ too, and the next order is drawn independently of
 everything before. Induction over the rounds.
 
-(b) Group $\Omega$ into the pairs $\{S^+,S^-\}$ that differ in $j$ only, $S^-\not\ni j$. If $S^+\in\Omega$, both states have
-$o_j(\cdot,1)=\pi(S^+)/\{\pi(S^+)+\pi(S^-)\}$ and the pair contributes $\pi(S^+)$ to $\pi(o_j)$; if $S^+\notin\Omega$, then $o_j(S^-,1)=0$ and the
-pair contributes $0$. Every $S\ni j$ in $\Omega$ is the $S^+$ of exactly one pair of the first kind, so $\pi(o_j)=\sum_{S\ni j}\pi(S)=\PIP_j$.
+(b) At $\varphi=1$ the Gibbs-$j$ step, with kernel $P_j$, moves $S\in\Omega$ to $S\cup\{j\}$ with probability $o_j(S,1)$ and to $S\setminus\{j\}$ otherwise,
+so $o_j(S,1)=\sum_{S'}P_j(S,S')\mathbf 1\{j\in S'\}$. As $\pi P_j=\pi$ (Lemma~\ref{A6:lem3}, $q_1=\pi$), $\pi(o_j)=\sum_{S'\ni j}\pi(S')=\PIP_j$.
 
 (c) By (a), each $y_{u,j}$ has law $\pi$ under $\bar\pi$ (S4 places the recording at the state that enters the step). By (b),
 $\bar\pi(h_j)=\frac14\sum_u\pi(o_j)=\PIP_j$.
@@ -604,7 +603,7 @@ $\E\bar\delta^2\le E_2$; and $\lvert\E\bar\delta\rvert\le R^{-1}\sum_r\lvert\E\d
 
 Let $S\in\Omega$. By (S5) every start draw and every independence proposal of every island enters the scored set $\Sc$. So for each island $r$,
 $\{S\notin\Sc\}\subseteq\{\text{no draw from }\pi_0\text{ of island }r\text{ equals }S\}$. By (I5) and (S3)(iv) the island makes exactly $D$ such draws, and by
-Lemma~\ref{A6:lem2} (P3) they are iid $\pi_0$, so the event on the right has probability $\{1-\pi_0(S)\}^{D}$; one island, with no independence, thus
+Lemma~\ref{A6:lem2} (P3) they are iid $\pi_0$, so the event on the right has probability $\le\{1-\pi_0(S)\}^{D}$; one island, with no independence,
 gives $\P(S\notin\Sc)\le\{1-\pi_0(S)\}^{D}$. For independent islands the $R$ events are functions of different independent streams (M3), so
 \[
 \P(S\notin\Sc)\le\prod_{r=1}^R\{1-\pi_0(S)\}^{D}=\{1-\pi_0(S)\}^{RD}\le e^{-RD\pi_0(S)}\le\exp\{-RD\,\pi(S)/M\},
@@ -677,13 +676,10 @@ $H_t^{f_a}=\sum_ka_kH_t^k$, so $\sum_tv_t(f_a)=c^2\,a^\top\Sigma a$. Step 4 at $
 \[
 \tilde V_N:=\sqrt N\big(W_r-1,\ \widehat{\mathrm{PIP}}_{r,1}-\PIP_1,\dots\big)=\Big(\frac{V_{N,0}}c,\frac{V_{N,1}}{z_T},\dots,\frac{V_{N,p}}{z_T}\Big),
 \]
-so $\lvert a\cdot\tilde V_N-a\cdot V_N/c\rvert\le\lvert a\rvert\,\lvert1/z_T-1/c\rvert\,\lvert V_N\rvert$. By \eqref{A6:e-ms} for each $f_k$, $\E\lvert V_N\rvert^2\le(p+1)(T+1)$.
-By Step 1, $z_T\to c>0$ in probability, hence $1/z_T\to1/c$. Since $\lvert e^{ix}-e^{iy}\rvert\le\min\{2,\lvert x-y\rvert\}$, for every $\eta>0$
-\[
-\big\lvert\E\,e^{ia\cdot\tilde V_N}-\E\,e^{ia\cdot V_N/c}\big\rvert\le2\,\P\big(\lvert1/z_T-1/c\rvert>\eta\big)+\lvert a\rvert\,\eta\,\sqrt{(p+1)(T+1)} ,
-\]
-which vanishes as $N\to\infty$ and then $\eta\to0$. Hence $\E\,e^{ia\cdot\tilde V_N}\to e^{-a^\top\Sigma a/2}$ for every $a$, the characteristic function of
-$\mathcal N_{p+1}(0,\Sigma)$, and Lemma~\ref{A6:lemGauss} below gives $\tilde V_N\Rightarrow\mathcal N_{p+1}(0,\Sigma)$.
+that is, $\tilde V_N=\Lambda_N(V_N/c)$ with the diagonal matrix $\Lambda_N:=\mathrm{diag}(1,c/z_T,\dots,c/z_T)$. With $a/c$ in place of $a$,
+$\E\,e^{ia\cdot V_N/c}\to e^{-a^\top\Sigma a/2}$ for every $a$, so $V_N/c\Rightarrow Y\sim\mathcal N_{p+1}(0,\Sigma)$ by Lemma~\ref{A6:lemGauss} below. By Step 1,
+$z_T\to c>0$ in probability, so $\Lambda_N\to I$, and Slutsky's lemma \citep[Lemma~2.8]{VanDerVaart1998} (part (ii) holds for matrices) gives $\tilde V_N\Rightarrow Y$. In particular
+$\E\,e^{ia\cdot\tilde V_N}\to e^{-a^\top\Sigma a/2}$ for every $a$ (the real and imaginary parts of $x\mapsto e^{ia\cdot x}$ are bounded and continuous).
 
 \emph{Pooled.} For independent islands the pooled vector is the mean of $R$ independent copies $\tilde V_N^{(r)}$ of the island vector, so its characteristic function at $a$ is
 $\prod_r\E\,e^{i(a/R)\cdot\tilde V_N^{(r)}}\to\{e^{-a^\top\Sigma a/(2R^2)}\}^R=e^{-a^\top(\Sigma/R)a/2}$, and Lemma~\ref{A6:lemGauss} with $\Gamma=\Sigma/R$ gives the pooled limit. \qed
@@ -757,7 +753,7 @@ almost surely with conditional expectations, probabilities and variances given $
 
 \emph{The event of Part 4.} The scored set can contain models inherited from the calibration (S5), so $\{S\notin\Sc\}$ need not be a function of $(\mathcal C,U)$. Let $B_S^r$ be the
 event that no draw from $\pi_0$ of island $r$ equals $S$, a measurable function of $(\mathcal C,U)$ by Lemma~\ref{A6:lem12}. By (S5), $\{S\notin\Sc\}\subseteq B_S^r$ for every $r$.
-With $\Psi=\mathbf 1_{B_S^1}$, Section~\ref{A6:part4} gives $\mathcal K(\mathfrak c,\{1\})=\{1-\pi_0(S)\}^{D}$, so $\P(S\notin\Sc\mid\mathcal C)\le\P(B_S^1\mid\mathcal C)=\mathcal K(\mathcal C,\{1\})=\{1-\pi_0(S)\}^{D}$ almost surely; with
+With $\Psi=\mathbf 1_{B_S^1}$, Section~\ref{A6:part4} gives $\mathcal K(\mathfrak c,\{1\})\le\{1-\pi_0(S)\}^{D}$, so $\P(S\notin\Sc\mid\mathcal C)\le\P(B_S^1\mid\mathcal C)=\mathcal K(\mathcal C,\{1\})\le\{1-\pi_0(S)\}^{D}$ almost surely; with
 $\Psi=\mathbf 1_{\bigcap_rB_S^r}$ and independent islands, $\{1-\pi_0(S)\}^{RD}$.
 The implication ``if the $\mathrm{HPM}$ is scored then $\widehat{\mathrm{HPM}}=\mathrm{HPM}$'' holds on every outcome (Section~\ref{A6:part4}). \qed
 
@@ -773,7 +769,7 @@ same way. For an integer $\tau\ge1$, integrating over $\{T(\mathcal G)=\tau\}$ g
 The right side is summable in $N$, so the Borel--Cantelli argument of Section~\ref{A6:part5}(a), applied to $F_N\cap\{T(\mathcal G)=\tau\}$, gives
 $\P(\{T(\mathcal G)=\tau\}\cap\bigcap_n\bigcup_{N\ge n}F_N)=0$. Summing over the countably many $\tau$, $\P(\bigcap_n\bigcup_{N\ge n}F_N)=0$, and, as there, $s=1/i$, $i=1,2,\dots$,
 gives $\mathcal A_N\to0$ almost surely, which is (a). For (b), $B_N:=B_{\mathrm{HPM}}^1$ of the run with $N$ particles contains $\{\widehat{\mathrm{HPM}}\ne\mathrm{HPM}\}$ and, by the
-event of Part 4, $\P(B_N\mid\mathcal G)=\{1-\pi_0(\mathrm{HPM})\}^{N(T+L+5)}\le\{1-\pi_0(\mathrm{HPM})\}^{N}$ almost surely; so $\P(B_N)$ is summable and, by the same argument,
+event of Part 4, $\P(B_N\mid\mathcal G)\le\{1-\pi_0(\mathrm{HPM})\}^{N(T+L+5)}\le\{1-\pi_0(\mathrm{HPM})\}^{N}$ almost surely; so $\P(B_N)$ is summable and, by the same argument,
 $\widehat{\mathrm{HPM}}=\mathrm{HPM}$ for all large $N$, almost surely. (c) follows from (a) as in Section~\ref{A6:part5}, because $\delta_0$ depends on the data only. An event has
 probability one if and only if its conditional probability given $\mathcal G$ is one almost surely, so (a)--(c) hold conditionally on $\mathcal G$ as well.
 
