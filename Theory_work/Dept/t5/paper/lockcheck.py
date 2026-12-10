@@ -19,8 +19,8 @@ base = sys.argv[1] if len(sys.argv) > 1 else git("merge-base", "HEAD", "origin/m
 H1_OLD = r"conclusions. The one certificate that needs no such hypothesis is proved for an augmented version of the method,"
 H1_NEW = "\n".join([
     r"conclusions. We tested the visit hypotheses against a rule fixed before the runs (Appendix~\ref{app:visits}). On",
-    r"the design of Section~\ref{sec:sim} with $\mathrm{SNR}=2$, the majority condition (V$\tfrac12$) held in $5$ of $6$",
-    r"settings. At $n=200$, $p=10^4$ it was not passed: $3$ of the $50$ fits exceeded the $72$-hour wall-time limit and",
+    r"the design of Section~\ref{sec:sim} with $\mathrm{SNR}=2$, the check of the majority condition (V$\tfrac12$) passed in $5$ of $6$",
+    r"settings. At $n=200$, $p=10^4$ it failed: $3$ of the $50$ fits exceeded the $72$-hour wall-time limit and",
     r"count as failures under the rule, and $1$ of the $47$ fits that finished was a miss; in a sensitivity analysis that",
     r"counts only the finished fits, this setting passes. The equicorrelated design was not run because of its cost, so",
     r"the check of (V$\tfrac12$) is not passed and (V0) is not established; the autoregressive results support them only",
