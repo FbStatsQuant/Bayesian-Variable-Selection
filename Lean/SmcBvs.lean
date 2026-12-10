@@ -84,3 +84,4 @@ import SmcBvs.Thm4.GlueBackward
 import SmcBvs.Thm4.GlueRuns
 import SmcBvs.Thm4.MainFixed
 import SmcBvs.Thm4.MainRandom
+import SmcBvs.Thm4.NonVacuity
