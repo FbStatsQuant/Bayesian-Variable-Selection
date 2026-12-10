@@ -195,7 +195,7 @@ theorem design_step {tr : TruthSeq} {P : ∀ n, Measure (Data n (tr.p n))} {s : 
   have hW := ldes_window (tr := tr) (P := P) (M := 1) hL hA hcψ hκ.le le_rfl h.gl h.dim h.sparse h.snr n
     hL2 (fun j => h.subg.var_pos n j) (by rw [mul_one]; exact hSG) (by rw [mul_one]; exact hNC) hnB hMn
   refine ⟨(measure_mono fun D hD => hD).trans hW.1, fun X hX Cβ hCβ => ?_⟩
-  obtain ⟨⟨-, hret, -, -, -⟩, hE2, hFW, ⟨-, hmu, -, -, -⟩, -, -, -⟩ := hW.2 (DX X) hX
+  obtain ⟨⟨-, hret, -, -, -⟩, hE2, hFW, ⟨-, hmu, -, -, -⟩, -⟩ := hW.2 (DX X) hX
   have hS0 := S0_eq_suppF tr n
   have hs := h.sparse.card_S0_le n
   have hsp : (tr.S0 n).card ≤ tr.p n := (Finset.card_le_univ _).trans (by simp)
