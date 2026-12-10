@@ -1,11 +1,16 @@
-% A4_cor2g_part2.tex -- Proof of Corollary 2G, continued (shortened proof, 2026-12-09): Part II (transfer lemma,
+% A4_cor2g_part2.tex -- Proof of Corollary 2G, continued: Part II (transfer lemma,
 % family proposition), then the proofs of the remark claims and of Proposition B-R2(b),(c).
 % Source units: Theory_work/Dept/short/c2g/tex/c2g_p2a.tex, c2g_p2b.tex, c2g_rem.tex.  Labels: A4:*.
 
 % c2g_p2a.tex -- Proof of Corollary 2G, Part II: the transfer lemma and the family proposition (Steps 1-5).
 \subsubsection{Part II: the transfer lemma}\label{A4:part2}
 
-The data are in original units; $(\alpha,\beta,\sigma):=(\alpha_{\Cc},\bC,\sigC)$, $U:=\epsC/\sigC$, so
+Part~II is proved in two stages. The transfer result (Proposition~\ref{A4:propTransfer}) carries the conclusions of
+Theorems~\ref{thm:dist} and~\ref{thm:select} from a Gaussian reference problem to the data, under an inequality (K)
+between the laws of a summary statistic; the family result (Proposition~\ref{A4:propFamily}) shows that the three
+families imply (K).
+
+The data are in original units. Let $(\alpha,\beta,\sigma):=(\alpha_{\Cc},\bC,\sigC)$ and $U:=\epsC/\sigC$, so that
 $y_i=\alpha+x_i^\top\beta+\sigma U_i$ with $x_i=x_{\Cc,i}$. The \emph{reference} $G_n$ has the same i.i.d.\ rows
 $x_i\sim P_{x_{\Cc}}$ and $y^G_i=\alpha+x_i^\top\beta+\sigma g_i$, $g_i$ i.i.d.\ $\Normal(0,1)$ independent of the $x_i$. Let
 $H_n:=n^{-1}[\one,X,y]^\top[\one,X,y]$ ($X$ the raw candidate matrix), with laws $P_n^H$ under the data and $G_n^H$
@@ -46,7 +51,7 @@ $\norm{y_c}^2$ ($S\subseteq R$), continuous in $H_n$; by Lemma~\ref{lem:B-score}
 the response-scale draw $(\theta_S,v_{\rm draw})$, and $\Psi_2,\Psi_3$ are finite sums of $\pi(S)$. With
 $b_{{\rm draw},j}:=\theta_j/\hat s_j$ on $S$ and $0$ elsewhere, the fitted law has mean $\bar y+(x-\bar x)^\top b_{\rm draw}$ and
 variance $v_{\rm draw}$ (Section~\ref{sec:set-dens}, Lemma~\ref{lem:B-scale}(f)), so $d_H(f,f_0)$ is measurable in the draw and
-$H_n$, and Tonelli gives $\Psi_1$. Only $(P_{x_{\Cc}},\alpha,\beta,\sigma)$ (fixing $f_0$, $\SzC$) and $J_n$ enter, common to both
+$H_n$, and Tonelli's theorem gives $\Psi_1$. Only $(P_{x_{\Cc}},\alpha,\beta,\sigma)$ (fixing $f_0$, $\SzC$) and $J_n$ enter, common to both
 experiments.
 \end{proof}
 
@@ -123,12 +128,12 @@ $(H_W,O^\top g,\norm{O_\perp^\top g}^2)$ under $G_n$.
 \end{lemma}
 
 \begin{proof}
-$H_n=\Phi([\one,X]^\top[\one,X],[\one,X]^\top U,\norm U^2)$ for a fixed measurable $\Phi$. Write $\tau:=O_\perp^\top U$
+$H_n=\Phi([\one,X]^\top[\one,X],[\one,X]^\top U,\norm U^2)$ for a fixed measurable $\Phi$. We write $\tau:=O_\perp^\top U$
 ($\norm\tau^2=\ell$) and let $R_\tau$ be the Householder reflection of $\R^d$ with $R_\tau\tau=\sqrt\ell\,e_1$ ($R_\tau=I$ if
 $\tau=\sqrt\ell\,e_1$), measurable in $\tau$. Then $Q:=OO^\top+O_\perp R_\tau O_\perp^\top$ is orthogonal, $QH_W=H_W$ (so $Q\one=\one$)
 and $QU=Ot+\sqrt\ell\,O_\perp e_1=:\tilde U(H_W,t,\ell)$. With $\tilde Z:=QZ$, $\tilde X:=QX=H_WB_n+\tilde ZL_n$, Gram matrices are
 unchanged: $[\one,X]^\top[\one,X]=[\one,\tilde X]^\top[\one,\tilde X]$, $[\one,X]^\top U=[\one,\tilde X]^\top\tilde U$,
-$\norm U^2=\norm t^2+\ell$; so $H_n=\Psi(H_W,\tilde Z,t,\ell)$ for a fixed measurable $\Psi$. Given $(W,U)$, $Q$ is fixed and
+$\norm U^2=\norm t^2+\ell$; hence $H_n=\Psi(H_W,\tilde Z,t,\ell)$ for a fixed measurable $\Psi$. Given $(W,U)$, $Q$ is fixed and
 orthogonal, so $\tilde Z$ has the law $\mathsf N_{n\times m}$ of $Z$, and
 $\mathcal K(H_W,t,\ell;\cdot):=\mathsf N_{n\times m}\{Z':\Psi(H_W,Z',t,\ell)\in\cdot\}$. The same holds with $g$ in place of $U$.
 \end{proof}
@@ -147,7 +152,7 @@ In Steps~2--5, $C,c>0$ depend only on $(k,C_0,c_0,a_0)$ and may change between b
 For $n\ge64(k+1)^2$ and $1\le R\le\sqrt n/8$, $p_W/g_W\le Ce^{5R^2}$ on $\mathsf R$, uniformly in $W$.
 \end{lemma}
 \begin{proof}
-Write $f_m$ for the $\chi^2_m$ density. For $z\ge1$, Stirling's bounds \citep[eq.~5.6.1]{DLMF} give
+We write $f_m$ for the $\chi^2_m$ density. For $z\ge1$, Stirling's bounds \citep[eq.~5.6.1]{DLMF} give
 \begin{equation}\label{A4:gam}
   e^{-1/2}\sqrt z\,z^ze^{-z}\le\Gamma(z+1)\le8\sqrt z\,z^ze^{-z}.\tag{A4.2}
 \end{equation}
@@ -160,7 +165,7 @@ $\sqrt{2d}\,a_0^{-2}\sup f_{d-1}\le2e^{1/2}a_0^{-2}$. Multiplying and averaging 
 $p_W\le C_p:=2e^{1/2}a_0^{-2}\max\{1,(2\pi a_0^2)^{-(k+1)/2}\}$.
 
 Under the reference, $g_W(t,v)=\phi_r(t)\sqrt{2d}\,f_d(x)$, $x=d+\sqrt{2d}\,v$, by independence of the projections.
-Put $z=d/2-1$, $u=(x-2z)/(2z)$. On $\mathsf R$, $d\ge n/2\ge12$ and $\sqrt{2d}R\le d/4$, hence
+Let $z=d/2-1$, $u=(x-2z)/(2z)$. On $\mathsf R$, $d\ge n/2\ge12$ and $\sqrt{2d}R\le d/4$, hence
 $\abs u\le(d/4+2)/(d-2)\le1/2$. By \eqref{A4:gam} and $\log(1+u)-u\ge-u^2$ on this interval,
 $f_d(x)\ge(16\sqrt z)^{-1}\exp\{z[\log(1+u)-u]\}\ge(16\sqrt z)^{-1}e^{-zu^2}$.
 Since $zu^2=(\sqrt{2d}\,v+2)^2/(2(d-2))\le4v^2+1$ and $\phi_r(t)\ge(2\pi)^{-(k+1)/2}e^{-R^2/2}$,
@@ -183,7 +188,7 @@ On $\mathcal W$, projection gives $\norm t^2\le 2\norm{\sum_iw_iU_i}^2/(c_0n)$. 
 $\E[w_aV]=0$, $\abs{w_aV}\le C_1C_0$, and $a_n^2=1-\E V^2\le1$. Conditional Gaussian integration and
 Hoeffding's lemma \citep[eq.~(4.16)]{Hoeffding1963} give
 $\E e^{hw_aU}=\E[e^{hw_aV+h^2a_n^2w_a^2/2}]\le e^{h^2C_1^2(1+C_0^2)/2}$.
-Applying Chernoff to both signs of each coordinate at threshold $R\sqrt{c_0n/[2(k+1)]}$ bounds
+Applying Chernoff's bound to both signs of each coordinate at threshold $R\sqrt{c_0n/[2(k+1)]}$ bounds
 $\P\{\norm t>R,\mathcal W\}$ by $2(k+1)\exp\{-c_0R^2/[4(k+1)C_1^2(1+C_0^2)]\}$.
 
 Finally $\sqrt{2d}\,v=\sum_i(U_i^2-1)+r-\norm t^2$. On $\norm t\le R$, both $r/\sqrt{2d}$ and
@@ -194,21 +199,21 @@ $2e^{-9R^2/[16\cdot640(1+C_0^2)^2]}\le2e^{-R^2/[1138(1+C_0^2)^2]}$. The two $R$-
 \end{proof}
 
 \paragraph{Step 5: optimising the comparison.}\label{A4:step5}
-Put $g=G_n^H(B)$ and $\chi=c_t/(5+c_t)$. By \eqref{A4:comp} and Lemmas~\ref{A4:lemRatio} and~\ref{A4:lemTail},
+Let $g=G_n^H(B)$ and $\chi=c_t/(5+c_t)$. By \eqref{A4:comp} and Lemmas~\ref{A4:lemRatio} and~\ref{A4:lemTail},
 $P_n^H(B)\le C(e^{5R^2}g+e^{-c_tR^2}+e^{-cn})$. If $g>e^{-(5+c_t)}$, then $1\le e^{c_t}g^\chi$.
 Otherwise take $R^2=\min\{\log(1/g)/(5+c_t),n/64\}$ ($n/64$ at $g=0$). Then $e^{5R^2}g\le g^\chi$ and
 $e^{-c_tR^2}=\max\{g^\chi,e^{-c_tn/64}\}$. This gives (K) for $n\ge n_K=64(k+1)^2$, with
 $c_K=\min\{c_{\mathcal W},c_t/64\}$ and $C_K=\max\{C_p/c_g+C_t,e^{c_t},C_t+C_{\mathcal W}\}$.
 All four constants depend only on $(k,C_0,c_0,a_0)$, proving Proposition~\ref{A4:propFamily}(a). \qed
 
-% Cor 2G, shortened: Part II, (FG-0) and (FG-H) are instances of (FG); (FJ) implies (K).
-% Old text: A4_cor2g_part2.tex 325--427.
+% Part II: (FG-0) and (FG-H) are instances of (FG); (FJ) implies (K).
+% Old text (at tag proof-cor2g-original): A4_cor2g_part2.tex 325--427.
 \paragraph{(FG-0) and (FG-H) are instances of (FG).}\label{A4:fgfam}
 \emph{Proof of Proposition~\ref{A4:propFamily}(b), (FG-0).} Let $\pi_u:=\P(x_1=u)>0$ ($u\in\{-1,0,1\}$), $\pi_{\min}:=\min_u\pi_u$,
 and $\Sigma_{GG},\sigma_{Gy},\sigma_{yy}$ the blocks of the common covariance of $(x_{-1},y)$ given $x_1$. Then
 $x_{-1}=\mu_0+\mu_1x_1+L_Gz$ with $L_GL_G^\top=\Sigma_{GG}$ and $z$ standard normal; given $(x_1,x_{-1})$, $y$ is normal with mean
 $g(x_1)+d^\top(x_{-1}-\mu_0-\mu_1x_1)$, $d=\Sigma_{GG}^{-1}\sigma_{Gy}$, and variance
-$\tau^2=\sigma_{yy}-\sigma_{yG}\Sigma_{GG}^{-1}\sigma_{Gy}>0$. Put $e:=\{y-g(x_1)-d^\top L_Gz\}/\tau$. Given $x_1$, $(z,e)$ is
+$\tau^2=\sigma_{yy}-\sigma_{yG}\Sigma_{GG}^{-1}\sigma_{Gy}>0$. Let $e:=\{y-g(x_1)-d^\top L_Gz\}/\tau$. Given $x_1$, $(z,e)$ is
 standard normal in every cell, so $(z,e)$ is independent of $x_1$ and $e$ of $(x_1,z)$. (FG) holds with $k=1$, $W:=x_1$
 ($\abs W\le1$), $w=(1,W)^\top$ and $x_{\Cc}=(x_1,x_{-1})=B_n^\top w+L_n^\top z$. Let $h:=g-\operatorname{proj}g$ (projection in
 $L^2(P_{x_1})$ onto the affine functions). Then $\E h(x_1)=\E[x_1h(x_1)]=0$, $\E[x_{-1}h(x_1)]=\E[(\mu_0+\mu_1x_1)h(x_1)]+L_G\E[z]\E h=0$,
@@ -222,7 +227,7 @@ $\max\{1,C_0/(2\sqrt{\pi_{\min}})\}$. $\E[ww^\top]$ has determinant $\operatorna
 $\lmin\E[ww^\top]\ge c_0:=\operatorname{Var}(W)/2$. These depend only on $(\pi_u)_u$ and $C_0$; $\mu_0,\mu_1$, the covariance and $g$
 may change with $n$.
 
-\emph{Proof of (c), (FG-H).} Write $y=g(F)+x_{\Cc}^\top\vartheta+\tau e$ with $e\sim\Normal(0,1)$ independent of $(F,x_{\Cc})$ and $F$
+\emph{Proof of (c), (FG-H).} We write $y=g(F)+x_{\Cc}^\top\vartheta+\tau e$ with $e\sim\Normal(0,1)$ independent of $(F,x_{\Cc})$ and $F$
 independent of $x_{\Cc}$. Then $h(F):=g(F)-\E g(F)$ and $e$ are centred and independent of the candidates, so $\epsC=h(F)+\tau e$,
 $\sigC^2=\operatorname{Var}g(F)+\tau^2$. This is (FG) with $k=0$: $w\equiv1$, $\E[ww^\top]=1$, $c_0=1$; $x_{\Cc}=m_n+\Sigma_n^{1/2}z$
 ($m_n,\Sigma_n$ its mean and covariance); $V=h(F)/\sigC$, $a_n=\tau/\sigC$; $z$ independent of $(V,e)$; $\E U=0$, $\E U^2=1$. With
@@ -233,22 +238,22 @@ $a_n\ge a_0:=(1+C_0^2/4)^{-1/2}$. Neither the level probabilities nor the number
 \emph{Proof of (d).} Assume (FJ) (Section~\ref{sec:asm-gen}), so $x_{\Cc}=m_n+\Sigma_n^{1/2}z$ and $U=\tres$; let $f$ be the density
 of $U$, $M_f:=\norm f_\infty$, and let $[-c_U,c_U]$ contain its support.
 
-\emph{Step 1.} The proof of Lemma~\ref{A4:lemKernel} uses only the design part of (FG) and the independence of $Z$ and $(W,U)$; so with $k=0$, $H_W=\one$, $O=\one/\sqrt n$, $r=1$, $d=n-1$ ($Z$ is independent of $U$) it gives
+\emph{Step 1.} The proof of Lemma~\ref{A4:lemKernel} uses only the design part of (FG) and the independence of $Z$ and $(W,U)$; hence with $k=0$, $H_W=\one$, $O=\one/\sqrt n$, $r=1$, $d=n-1$ ($Z$ is independent of $U$) it gives
 $t=T_n:=n^{-1/2}\sum_iU_i$ and, with $V_n:=n^{-1/2}\sum_i(U_i^2-1)$, $v=(\sqrt n\,V_n+1-T_n^2)/\sqrt{2(n-1)}$. The map
 $(T_n,V_n)\mapsto(t,v)$ is a bijection of $\R^2$ with Jacobian determinant $\sqrt{n/(2(n-1))}\ge1/\sqrt2$, so the density of $(t,v)$
 is at most $\sqrt2$ times the supremum of that of $(T_n,V_n)$.
 
-\emph{Step 2.} Put $\xi_i=(U_i,U_i^2-1)$, so $(T_n,V_n)=n^{-1/2}\sum_i\xi_i$.
+\emph{Step 2.} Let $\xi_i=(U_i,U_i^2-1)$, so $(T_n,V_n)=n^{-1/2}\sum_i\xi_i$.
 \emph{(2a) The sum of three terms has a bounded density.} $(U_1,U_2,U_3)$ has a density bounded by $M_f^3$. In orthonormal
 coordinates $(x,z_1,z_2)$ with $x=(u_1+u_2+u_3)/\sqrt3$, and polar coordinates $(r,\omega)$ for $(z_1,z_2)$,
 $(\sum_iU_i,\sum_iU_i^2)=(\sqrt3x,\ x^2+r^2)=:(\mathsf s,\mathsf q)$, the volume element is $dx\,r\,dr\,d\omega$ and
-$d\mathsf s\,d\mathsf q=2\sqrt3\,r\,dx\,dr$. So $\P\{(\mathsf s,\mathsf q)\in E\}\le M_f^3\cdot2\pi\cdot\abs E/(2\sqrt3)$ for Borel $E$:
+$d\mathsf s\,d\mathsf q=2\sqrt3\,r\,dx\,dr$. Hence $\P\{(\mathsf s,\mathsf q)\in E\}\le M_f^3\cdot2\pi\cdot\abs E/(2\sqrt3)$ for Borel $E$:
 $\xi_1+\xi_2+\xi_3$, a shift of $(\mathsf s,\mathsf q)$, has a density $g_3\le M_3:=\pi M_f^3/\sqrt3$.
-\emph{(2b) The normalized sum.} Write $n=3m+s$, $s\in\{0,1,2\}$. The disjoint triples
+\emph{(2b) The normalized sum.} We write $n=3m+s$, $s\in\{0,1,2\}$. The disjoint triples
 $Y_j=\sum_{i=3j-2}^{3j}\xi_i$, $1\le j\le m$, are independent, each with density bounded by $M_3$ by (2a).
-Apply \citet[Corollary~2, eq.~(4), p.~100]{BobkovChistyakov2014} in dimension two with all weights $m^{-1/2}$:
+We apply \citet[Corollary~2, eq.~(4), p.~100]{BobkovChistyakov2014} in dimension two with all weights $m^{-1/2}$:
 $m^{-1/2}\sum_jY_j$ has density bounded by $eM_3$. Scaling by $\sqrt{m/n}$ multiplies its density supremum by
-$n/m=3+s/m\le4$ for $n\ge6$, since $m\ge2$. Choose a density $h\le4eM_3$ for the scaled sum.
+$n/m=3+s/m\le4$ for $n\ge6$, since $m\ge2$. We choose a density $h\le4eM_3$ for the scaled sum.
 With $R_n=n^{-1/2}\sum_{i=3m+1}^n\xi_i$ the independent remainder (zero if $s=0$), the density of $(T_n,V_n)$
 is $x\mapsto\E[h(x-R_n)]\le4eM_3$. By Step~1 the density of $(t,v)$ is bounded by $C_p^{\rm FJ}:=4\sqrt2\,eM_3$.
 
@@ -322,15 +327,15 @@ vectors is $4\binom n3(3/4)^p+O((7/10)^p)$, uniformly in $n$; with $p\ge2n$ the 
 probability tends to $0$.
 (3)~A $j$-dimensional subspace of $\R^p$ contains at most $2^j$ sign vectors (some $j$ coordinates determine a point
 of the subspace), so row $j+1$ lies in the span of the first $j$ with probability at most $2^{j-p}$, and the rows
-are dependent with probability at most $\sum_{j<n}2^{j-p}\le2^{n-p}$. So $\P(\mathcal O_n)\to1$, $\mathcal O_n$ the event
+are dependent with probability at most $\sum_{j<n}2^{j-p}\le2^{n-p}$. Hence $\P(\mathcal O_n)\to1$, $\mathcal O_n$ the event
 that the rows of $X$ are independent and the only sign vectors in their span are $\pm$ the rows.
 (4)~On $\mathcal O_n$ let $[\one,X',y']$ have Gram matrix $nH_n$, with $X'$ a sign matrix. By~(1),
 $[\one,X',y']=Q[\one,X,y]$; each row of $X'=QX$ is a sign vector in the row space of $X$, hence $\pm$ a row of $X$,
-so (the rows being independent) $Q$ is a signed permutation, and $Q\one=\one$ makes it a permutation. So
+so (the rows being independent) $Q$ is a signed permutation, and $Q\one=\one$ makes it a permutation. Hence
 $y'-\alpha\one-X'\beta=\sigma QU$.
 (5)~Given $H_n$, let $X'$ be the first sign matrix (in a fixed order) of full row rank with $[\one,X']^\top[\one,X']$
 equal to its block of $nH_n$ for which $y':=(X'X'^\top)^{-1}X'\mathsf c$ ($\mathsf c$ the block $X^\top y$) satisfies
-$X'^\top y'=\mathsf c$ and reproduces $\one^\top y$, $y^\top y$; put
+$X'^\top y'=\mathsf c$ and reproduces $\one^\top y$, $y^\top y$; let
 $\mathsf T:=n^{-1}\sum_i\{(y'_i-\alpha-x_i'^\top\beta)/\sigma\}^4$ ($\mathsf T:=0$ if there is none). $\mathsf T$ is a
 measurable function of $H_n$, and $\mathsf T=n^{-1}\sum_iU_i^4$ on $\mathcal O_n$ by~(4).
 (6)~Let $B:=\{\abs{\mathsf T-3}>\frac12\abs{\E U^4-3}\}$ if $\E U^4<\infty$, $B:=\{\mathsf T>4\}$ otherwise. By the weak
@@ -341,7 +346,7 @@ $P_n^H(B)\to1$; under $G_n$, $\mathsf T=n^{-1}\sum_ig_i^4\to3$ on $\mathcal O_n$
 applies. \emph{Local departure:} with the density of $U$ given $x$ of remark~4, $\E[U\mid x]=0$ and $\E[U^2\mid x]=1$,
 so $(\alpha,\beta,\sigma)$ are the projection parameters and $G_n$ is the reference. The likelihood ratio of the data
 against $G_n$ is $\Lambda=\prod_i[1+n^{-1/2}h(x_i,g_i)]$, and $\E_G\Lambda^2=\prod_i\E[1+n^{-1}h^2]\le(1+\frac1{4n})^n\le
-e^{1/4}$ (the cross term vanishes). By Cauchy--Schwarz, $\P(B)=\E_G[\Lambda\ind B]\le e^{1/8}G(B)^{1/2}$: (K) holds with
+e^{1/4}$ (the cross term vanishes). By the Cauchy--Schwarz inequality, $\P(B)=\E_G[\Lambda\ind B]\le e^{1/8}G(B)^{1/2}$: (K) holds with
 $\chi=\frac12$, $C_K=e^{1/8}$, on any admissible design. \emph{The wider family} of remark~4 is (FG) ($\omega=W$,
 $v=V$): apply Propositions~\ref{A4:propFamily}(a) and~\ref{A4:propTransfer}. \emph{Fourth moment:} replace $\abs V\le
 C_0$ by $\sup_n\E U^4\le C_4$. Steps~1--3 and the bound on $\P(\mathcal W^c)$ still apply. The projection bound
@@ -360,7 +365,7 @@ constants of Proposition~\ref{A4:propFamily}.
 
 \paragraph{A bounded density is not enough.} For $U=\mathsf T/\sqrt3$, $\mathsf T$ Student-$t_3$, independent of $x_{\Cc}$,
 the density is $2/[\pi(1+u^2)^2]$. For $x\ge1$, $\P(U^2>x)\ge\pi^{-1}\int_{\sqrt x}^\infty u^{-4}\,du=x^{-3/2}/(3\pi)$.
-With $\pi_n=\P(U^2>2n)\le1/(2n)$ by Markov, independence gives
+With $\pi_n=\P(U^2>2n)\le1/(2n)$ by Markov's inequality, independence gives
 $\P(\sum_iU_i^2>2n)\ge1-(1-\pi_n)^n\ge n\pi_n/2\ge c\,n^{-1/2}$, $c=1/(6\pi\,2^{3/2})$.
 But $\sum_iU_i^2=\sigma^{-2}\norm{y-\alpha\one-X\beta}^2$ is Gram-measurable and $\chi_n^2$ under $G_n$.
 Lemma~\ref{lem:B-aux-chi}(a) at $x=n/8$ gives $\P(\chi_n^2>2n)\le e^{-n/8}$, contradicting (K) for large $n$.
@@ -369,7 +374,7 @@ Lemma~\ref{lem:B-aux-chi}(a) at $x=n/8$ gives $\P(\chi_n^2>2n)\le e^{-n/8}$, con
 \subsubsection{Proof of Proposition~\ref{prop:B-R2}(b),(c): the bound in (R2) cannot be dropped}\label{A4:counter}
 \label{A4:propCounter}
 The law is that of Proposition~\ref{prop:B-R2}; by its part~(a), $S_0=\SzC=\{1\}$, $\bC=e_1$, $\alpha_{\Cc}=0$,
-$\sigC=1$ and $\epsC=u$. Write $x_j\in\R^n$ for the raw columns, $\widetilde P_1$ for projection onto
+$\sigC=1$ and $\epsC=u$. We write $x_j\in\R^n$ for the raw columns, $\widetilde P_1$ for projection onto
 $\operatorname{span}\{\one,x_1\}$, $r=(I-\widetilde P_1)u$, and $\mathcal F=\sigma(B_i,\mathsf{sg}_i,x_{i1}:i\le n)$.
 
 \emph{(1) Rows.} Since $y_i=x_{i1}+u_i$ with $x_{i1}$ standard normal independent of $u_i$, $y$ is nonconstant
@@ -379,7 +384,7 @@ $\E[\norm{\widetilde P_1u}^2\mid x_1]=2$ almost surely. Hence $\norm r^2/n\to1$ 
 $\mathsf s_n^2=(nq)^{-1}\sum_i B_ir_i^2\to v$, since
 $\abs{\norm{B\circ r}-\norm{B\circ u}}\le\norm{\widetilde P_1u}=\OP(1)$.
 
-\emph{(2) Columns.} Part~(a) gives A4 and identity covariance. Apply Lemma~\ref{A4:lemE3}(i) at sparsity $2$,
+\emph{(2) Columns.} Part~(a) gives A4 and identity covariance. We apply Lemma~\ref{A4:lemE3}(i) at sparsity $2$,
 $t=\log n$, $\delta=\delta_n(2,t)=O(\sqrt{\log n/n})$. For large $n$, $\delta\le1/8$. With probability at least $1-1/n$, every centred raw pair
 covariance on $\{1,j\}$ (divisor $n$) differs from $I_2$ by at most $2\delta$ in operator norm.
 Its diagonal entries are $1+O(\delta)$, so every column is retained, and its off-diagonal is $O(\delta)$, so
