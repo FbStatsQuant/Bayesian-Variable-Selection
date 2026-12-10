@@ -70,3 +70,5 @@ import SmcBvs.Thm5.ScoreInsert
 import SmcBvs.Thm5.AbstractTransfer
 import SmcBvs.Thm5.Design
 import SmcBvs.Thm5.Noise
+import SmcBvs.Thm5.Measurable
+import SmcBvs.Thm5.MeasurableRun
