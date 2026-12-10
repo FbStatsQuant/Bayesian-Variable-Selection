@@ -70,7 +70,8 @@ theorem rhoN_le_rN (hA : 1 ≤ A) (hg0 : 0 < g0) (h : NCond s0 A M g0 c Cw n) :
     mul_le_mul_of_nonneg_left h.eps (div_nonneg ha hden.le)
   have h2 : Real.exp 1 * BA s0 A * Real.log n / (4 * cDF g0 * ((n : ℝ) + 1)) * 4 =
       Real.exp 1 * BA s0 A * Real.log n / (cDF g0 * ((n : ℝ) + 1)) := by
-    ring
+    rw [div_mul_eq_mul_div, show (4 : ℝ) * cDF g0 * ((n : ℝ) + 1) = 4 * (cDF g0 * ((n : ℝ) + 1)) by ring,
+      mul_comm _ (4 : ℝ), mul_div_mul_left _ _ (four_ne_zero (α := ℝ))]
   have h3 : Real.exp 1 * BA s0 A * Real.log n / (cDF g0 * ((n : ℝ) + 1)) ≤
       Real.exp 1 * BA s0 A * Real.log n / (cDF g0 * (n : ℝ)) :=
     div_le_div_of_nonneg_left ha (mul_pos hD hx) (mul_le_mul_of_nonneg_left (by linarith) hD.le)
