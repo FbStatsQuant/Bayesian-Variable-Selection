@@ -119,3 +119,11 @@ Commit rule: zero-Lean changes land after the manager's OK. Lean-impacting chang
 - U3 DONE: 101 → 94 (−7; stepstable PASS by a simulated splice). U2 DONE: 48 → 45 (−3; it now derives Z and M_n in full). Wave 2d: U4 Sonnet and U11 Sonnet launched. Remaining in flight: U7, U8, U10 (Opus), U4, U11 (Sonnet).
 - OWNER ORDER: any former Astra seat becomes Opus 5.5 CP (not CT). Nothing to switch, since all workers already run on CP. U11 DONE: 63 → 59 (−4).
 - Cross-pod lock: `A6:guard` added to the keep list (Pod 6 may cite it). U11 keeps the label and the single guarded-delivery argument; only audit sentences were cut. U4, U7 and U8 DONE (55, 84, 80). Trial splice without U10: 1003 → 935; lockcheck PASS.
+- U10 DONE: 78 → 70 (−8). All 11 units in.
+- Rebased onto main 8701b940 (no Manuscript change on main).
+- **COMMIT A candidate c0bbc954**: A6 1003 → 927 (−76); lockcheck PASS.
+  - Build running (bhpw2squ7).
+  - Non-author Fable gate → `review/R_A_FABLE.md`: node:delegated-task:command%3Amcp%3A3029615c-2494-4654-b21b-114ae8ac6895%3Adelegate-task%3A6d5a7e8b-5794-4e46-9d61-be9e6254af88
+- **COMMIT A-F1 candidate 17087145** on top of it: 927 → 863 (−64), plus the intro sentence; lockcheck PASS.
+  - Build running.
+  - Non-author Fable gate → `review/R_AF1_FABLE.md`: node:delegated-task:command%3Amcp%3A3029615c-2494-4654-b21b-114ae8ac6895%3Adelegate-task%3Ad6073419-034c-4a90-9d68-4174a6ac2dc1
