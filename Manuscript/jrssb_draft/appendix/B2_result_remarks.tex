@@ -11,9 +11,9 @@ result, in the order of Section~\ref{sec:results}.
   \item \emph{Order of quantifiers.} The level $M\ge M_0$ is fixed first; the threshold $n_0(M)$ may depend on it. A
     single $n_0$ for all $M$ is not claimed.
   \item \emph{The threshold.} At level $M$ the proof uses A4--A5 on a single window, the sets of at most
-    $\min\{p,\lceil C_qM\log n\rceil\}$ predictors; these are sparse sets with $c=C_qM+1$. Besides the index
+    $\min\{p,\lceil C_qM\log n\rceil\}$ predictors, where $C_q$ is a proof constant; these are sparse sets with $c=C_qM+1$. Besides the index
     $n_{C_qM+1}$, the threshold $n_0(M)$ ensures $M\log n\le\sqrt n$ and conditions that depend on the constants only
-    (among them $n\ge3$ and $n\ge2s$). The size clause does not move it.
+    (among them $n\ge3$ and $n\ge2s$). The size clause does not increase $n_0(M)$.
   \item \emph{The two parts separately.} The events $\{d_H(f,f^*)>\epsilon_n\}$ and $\{\abs S>\sz+C_1M\}$ are subsets
     of the event in~\eqref{eq:thm1}, so each has posterior probability at most $n^{-c_HM}$ outside the same
     exceptional set of data.
@@ -34,8 +34,8 @@ result, in the order of Section~\ref{sec:results}.
 
 \begin{enumerate}
   \item \emph{The constants are not sharp.} $\Csel$ is a proof constant, and the inequality $C_\beta>\Csel$ is
-    strict. $C_E$ is an existence constant; in the meaning of $\OP$ in~(b) one may take $K_\varepsilon=C_E/\varepsilon$
-    and $n'_\varepsilon$ the least $n\ge n_E$ with $C_Er_n<\varepsilon$. In Corollary~\ref{cor:fixed}, ``the
+    strict. $C_E$ is a non-explicit constant; in the meaning of $\OP$ in~(b) one may take the multiplier $K_\varepsilon=C_E/\varepsilon$
+    and, as the threshold $n'_\varepsilon$, the least $n\ge n_E$ with $C_Er_n<\varepsilon$. In Corollary~\ref{cor:fixed}, ``the
     conclusions of Theorem~\ref{thm:select}(b)'' include the expectation bound and the probability bound at the end
     of part~(b), with $C_E$ and $n_E$
     depending only on $(s,A,L,c_\psi,\bar\kappa,\varphi)$.
@@ -116,7 +116,7 @@ $n^*$: it does not appear in the hypothesis.
     stands, and some lower bound on $C_\beta$ is needed, by the example in remark~5 there.
   \item \emph{Not claimed.} In (i), nothing is claimed about which candidates are selected, or about individual coefficients
     (Corollary~\ref{cor:coef}~(II-a) treats these). In (ii)(a), neither exclusion of the other candidates nor an
-    expectation bound is claimed. The null target $\SzC=\emptyset$ is not claimed in (ii); it is covered in (i). Also not claimed are
+    expectation bound is claimed. Part~(ii) claims nothing for the null target $\SzC=\emptyset$; it is covered in~(i). Also not claimed are
     a bound uniform over all laws at a single $n$; a candidate set chosen from the same data; and a residual that is not normal or depends on
     the candidates (Theorem~\ref{thm:mis} for a fixed law; Corollary~\ref{cor:manyG}).
   \item \emph{Candidates chosen on other data.} If $\Cc$ is chosen on data independent of the analysis sample,
@@ -133,10 +133,11 @@ $n^*$: it does not appear in the hypothesis.
     $\Pi(B\mid\DnC)\le\Piw(B\mid\DnC)+\Pi(\abs S>\mbar\mid\DnC)$, and Part~I reaches $\Pi$ only with a bound on the
     last term that matches the error level required (a bound on the model size at a multiple of $\log n$ that grows
     with that level, and a cap $\mbar$ chosen at least as large). Such a bound is known under A9$'$ and for the laws
-    to which the comparison behind Part~II applies. There it returns nothing new: under A9$'$, the density
+    to which the comparison behind Part~II applies. In those cases the passage from the size-capped posterior to the
+    posterior of the method returns nothing new: under A9$'$ it returns the density
     contraction, the inclusion and the exact selection in probability of Corollary~\ref{cor:many}, and in the other
-    cases conclusions that Part~II already gives. It gives no bound on the model size at $\abs{\SzC}+C_1M$, no
-    expectation bound and no rate for $\Ps(\HPM=\MPM=\SzC)$. It is not known under R1 and R2 alone. The open question is therefore this: under
+    cases it returns conclusions that Part~II already gives. This passage gives no bound on the model size at $\abs{\SzC}+C_1M$, no
+    expectation bound and no rate for $\Ps(\HPM=\MPM=\SzC)$. No such bound on the model size is known under R1 and R2 alone. The open question is therefore this: under
     the hypotheses of Part~I, R2 with its strict bound included, does the posterior of the method put all but
     negligible mass on models of order $\log n$ predictors, on a general candidate design? There is no proof and no
     counterexample. (When the bound of R2 fails, exact selection can fail for the posterior of the method too;
@@ -171,13 +172,13 @@ $n^*$: it does not appear in the hypothesis.
         $x_{\Cc}$ is $\phi(z;0,1)\{1+n^{-1/2}h(x_{\Cc},z)\}$ with $\abs h\le\tfrac12$ and
         $\int\phi h\,dz=\int z\phi h\,dz=\int(z^2-1)\phi h\,dz=0$, the conclusions of Part~II hold on any admissible
         design.
-      \item For a wider family that contains FG-0 and FG-H. With fixed constants $C_0<\infty$, $c_0>0$ and
-        $a_0\in(0,1]$ and a fixed integer $k\ge0$: the candidates are $x_{\Cc}=B_n^\top w+L_n^\top z$, where
+      \item For a wider family that contains FG-0 and FG-H. The family has fixed constants $C_0<\infty$, $c_0>0$ and
+        $a_0\in(0,1]$ and a fixed integer $k\ge0$. The candidates are $x_{\Cc}=B_n^\top w+L_n^\top z$, where
         $w=(1,\omega^\top)^\top$, the covariates $\omega\in\R^k$ (which need not be observed) satisfy
         $\norm{\omega}\le C_0$ and $\lmin(E[ww^\top])\ge c_0$, $z$ has i.i.d.\ standard normal entries, and $B_n$,
-        $L_n$ are deterministic matrices; the standardised residual is $\tres=v+a_n e$, where $\abs v\le C_0$ and $v$
-        may depend on $\omega$, $e$ is standard normal, $a_n\ge a_0$, and $E[w\,\tres]=0$; and $z$ is independent of
-        $(\omega,v,e)$ and $e$ of $(\omega,v,z)$. The mean, the variance and the shape of the residual may then
+        $L_n$ are deterministic matrices. The standardised residual is $\tres=v+a_n e$, where $\abs v\le C_0$ and $v$
+        may depend on $\omega$, $e$ is standard normal, $a_n\ge a_0$, and $E[w\,\tres]=0$. Finally, $z$ is independent of
+        $(\omega,v,e)$, and $e$ is independent of $(\omega,v,z)$. The mean, the variance and the shape of the residual may then
         depend on the candidates, through $\omega$. The conclusions of Part~II hold. If the bound $\abs v\le C_0$
         is replaced by $\sup_nE\tres^{\,4}<\infty$, only a weaker comparison holds: it gives part~(ii), and
         part~(i) in probability, without the polynomial bound.
@@ -275,12 +276,13 @@ $n^*$: it does not appear in the hypothesis.
     wrong model is add-stationary with probability tending to one. For
     $\sqrt2\le\varphi\,C_\beta\le\sqrt{2u}+\sqrt2$ nothing is proved either way. The example concerns
     add-stationarity; it does not show that the conclusion of (ii) fails.
-  \item \emph{How C2(ii) works.} A trapped model $\Sz\cup\{j,k\}$ of size at most $u$ is repaired by the closure. The
-    closure is performed at every passing candidate, also when one of its subsets scores above it. The guarantee
+  \item \emph{How C2(ii) works.} A model $\Sz\cup\{j,k\}$ of size at most $u$ at which the check passes (a trapped model) is repaired by the closure. The
+    closure is performed at every passing candidate, including a candidate one of whose subsets scores above it. The guarantee
     covers the whole list $\CH$, because the event of (i) is simultaneous over all models of size at most $u$.
-    Agreement of the models, (AG-M), allows individual inclusion estimates arbitrarily close to one half; only
-    (AG-P) with $t_n\to0$ covers the inclusion estimates.
-  \item \emph{What part C does not say.} The bounds are joint. ``A run that passes is right'' is a conditional
+    The check (AG-M), agreement of the models, is compatible with individual inclusion estimates arbitrarily close to one half; only
+    the check (AG-P) with $t_n\to0$ covers the inclusion estimates.
+  \item \emph{What part C does not say.} The bounds of part~C are bounds on joint events, in which a check passes and its
+    conclusion fails. ``A run that passes is right'' is a conditional
     statement; it would need the pass frequency to stay bounded below, which is neither assumed nor claimed.
   \item \emph{What part T leaves open.} Part~T leaves open whether $\Sz$ is scored, and whether the islands visit $\Sz$. It turns
     each into a bound; it proves neither. Corollary~\ref{cor:visit} and Remark~\ref{rem:search} take them as
@@ -297,7 +299,8 @@ $n^*$: it does not appear in the hypothesis.
 \subsubsection{Corollary 4 (visits)}\label{app:rem-cor4}
 
 Conditions (V$\tfrac12$) and (V0) are hypotheses of this corollary. They are not assumed to hold, and no frequency of
-visits, of completion or of passes is assumed. Sufficient conditions for them, also not assumed, are:
+visits, of completion or of passes is assumed. Sufficient conditions for (V0), and so for the weaker
+(V$\tfrac12$), also not assumed, are:
 $o_0(z_n)\to0$ in probability (by T(2)); a tight lower tail of the evidence ratio,
 $\lim_{a\downarrow0}\limsup_n\Ps(W_r<a)=0$ (by the last inequality of T(3)); and $T_n(M_n-1)=\oP(N_n)$, with $T_n$ and
 $N_n$ the numbers of stages and of particles at sample size $n$ (by Theorem~\ref{thm:smc}).

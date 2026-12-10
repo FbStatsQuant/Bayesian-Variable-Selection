@@ -9,6 +9,8 @@ the main results and Table~\ref{tab:uses} are the reference for which result use
 that an assumption cannot simply be removed (Propositions~\ref{prop:B-A5}, \ref{prop:B-A8b} and~\ref{prop:B-R2}),
 and two that some lower bound on a signal constant is needed (Propositions~\ref{prop:B-Cbeta}
 and~\ref{prop:B-cert}). None of them claims that an assumption is necessary in its exact form.
+Proposition~\ref{A1:prop:S} concerns the constants of Theorem~\ref{thm:dist} instead: a slack of order $M$ in its size
+clause cannot be avoided.
 
 \paragraph{Notation used in the proofs of this appendix.} We use the closed form of the posterior of the model
 (Lemma~\ref{A2:closedform} of Appendix~A). For a data set with a defined posterior, with standardised design $X$ (centred columns of squared norm
@@ -204,11 +206,12 @@ $n<N$ with $N$ arbitrary.
 % Formerly in Section A.2 (A1_thm1.tex): A1:sec:slack, A1:lem:super, A1:prop:S.
 \subsubsection{The constants, and a slack of order $M$ that cannot be avoided}\label{A1:sec:slack}
 
-This section proves commentary on Theorem~\ref{thm:dist}; the proof in Section~\ref{app:thm1} does not depend on it.
+This subsection comments on the constants and on the size clause of Theorem~\ref{thm:dist}; the proof in
+Section~\ref{app:thm1} does not depend on it.
 
 \paragraph{The values of the constants.} By~\eqref{A1:eq:consts}, $C_1=33/C_\star^2$ and $c_H=1/(4C_\star^2)$, so
-$C_1=132\,c_H$, and $C_1\le33$ because $C_\star\ge1$. By Section~\ref{A1:sec:const} it depends on $(s,A,c_\psi,\bar\kappa)$ only
-(in Corollary~\ref{cor:many}(i), with $s_\Cc$ for $s$). $M_{0\star}\ge16$ gives $M_0\ge16C_\star^2$, so
+$C_1=132\,c_H$, and $C_1\le33$ because $C_\star\ge1$. By Section~\ref{A1:sec:const} the constant $C_1$ depends on $(s,A,c_\psi,\bar\kappa)$ only
+(in Corollary~\ref{cor:many}(i), with $s_\Cc$ for $s$). The bound $M_{0\star}\ge16$ of that section gives $M_0\ge16C_\star^2$, so
 $C_1M\ge C_1M_0\ge33\cdot16=528$ and $c_HM\ge c_HM_0\ge4$ at every admissible level. These are proof constants and are not
 sharp; what the size clause says is that the excess over the true size is bounded by a number that does not grow with $n$
 or $p$.
@@ -305,8 +308,8 @@ true model.
 
 \paragraph{Why (a) is needed, and why A5 is not enough.} We take two predictors with correlation $1-c/n$. They satisfy
 A5. At the threshold scale, the Kullback--Leibler divergence over $n$ observations between ``the effect is on
-$x_1$'' and ``the effect is on $x_2$'' is $c\,\bbmin^2\to0$; the $n$-observation Hellinger affinity of the two laws
-tends to $e^{-b^2c/4}>0$ for an effect $b$. Hence no posterior can tell the two apart, and a beta-min condition with A5
+$x_1$'' and ``the effect is on $x_2$'' is $c\,\bbmin^2\to0$; and for an effect $b$ that stays fixed, rather than at the threshold scale, the $n$-observation Hellinger affinity of the two laws
+tends to $e^{-b^2c/4}>0$. Hence no posterior can tell the two apart, and a beta-min condition with A5
 alone cannot give selection. We do not claim that a fixed floor is necessary.
 
 \paragraph{Examples.} A7$'$(a) holds if $\lmin\{\Corr(x_T)\}\ge\varphi^2$ for every set $T$ of at most $(2A+2)s+2$
@@ -366,7 +369,8 @@ cited conditions leave their constants unspecified.
 
 \paragraph{The candidate A7$'$.} Corollaries~\ref{cor:many}(ii), \ref{cor:manyG} and~\ref{cor:coef}~(II-b) use A7$'$
 anchored at $\SzC$ and with the effects $b^{\Cc}_j$ of the target. It does not follow from A7$'$ for the full model:
-under A1 the target coefficients are $\bC=\bstar_\Cc+\eta$, so an effect can carry the contribution of left-out
+under A1 the target coefficients are $\bC=\bstar_\Cc+\eta$, where $\eta$ holds the coefficients of the projection of the
+left-out signal on the candidates, so an effect can carry the contribution of left-out
 predictors, and the effects are measured in units of $\sigC$.
 
 % ======================================================================================================
@@ -377,7 +381,7 @@ predictors, and the effects are measured in units of $\sigC$.
 target exists, is unique and is not degenerate: finite second moments make the mean squared error finite; a
 nonsingular $\Var(x_\Cc)$ makes the coefficients of the best linear predictor, and so $\SzC$, unique; and
 $\sigC^2>0$ keeps the target inside the working family. In the proof of Theorem~\ref{thm:mis} it gives the
-almost-sure limits of the sample moments, on one null set, from which parts~(i) and~(ii) follow with second moments
+almost-sure limits of the sample moments, outside a single null set, from which parts~(i) and~(ii) follow with second moments
 only. The response may be discrete, heteroscedastic or nonlinear in the candidates.
 
 \emph{One fixed law is needed.} With the $n$-dependent law $y=n^{-1}x_1+\varepsilon$ the target support is $\{1\}$
@@ -518,7 +522,7 @@ $\Var(x_\Cc)$:
     $\eta_j=\beta^*_k\rho/\{1+(\abs\Cc-1)\rho\}$, so $\SzC=\Cc$ unless a coefficient cancels, and A10 fails once
     $\abs\Cc>s_\Cc$ although A9$'$, A4, A5 and A6 hold.
 \end{itemize}
-In the first case, for a candidate $j$ to the left of the nearest left candidate $\ell$ of $k$, the covariances of
+In the first case, let $\ell$ and $r$ be the nearest candidates to the left and to the right of $k$. For a candidate $j$ to the left of $\ell$, the covariances of
 $x_j$ with $(x_k,x_\ell,x_r)$ are $\rho^{\ell-j}$ times those of $x_\ell$, so the residual of the regression of $x_k$
 on $(x_\ell,x_r)$ is orthogonal to $x_j$; likewise on the right. In the second, $\Var(x_\Cc)^{-1}$ is block diagonal and
 $\Cov(x_\Cc,x_k)$ vanishes outside the block of $k$. In the third, $\Cov(x_\Cc,x_k)=\rho\one$ and
@@ -558,8 +562,8 @@ noise condition~(6) of \citet{GaoVanDerVaartZhou2020}, there with a fixed design
 over $p$ candidates, a null candidate whose score variance is $\vk$ times the Gaussian value gains $p^{\vk(1+o(1))}$
 in likelihood, against the cost $p\sqrt n$ of a predictor in the prior and the determinant; the balance is
 $n^{A(\vk-1)-1/2}$. The bound $\vk<1+1/(2A)$ makes this exponent negative. That is why $\vk$ must be below $1.5$ when
-$\abs\Cc\le n$, below $1.25$ when $\abs\Cc\le n^2$, and closer to $1$ the more candidates there are. Without the bound
-the display says nothing: A4 and R1 already give it with some $\vk\le CL^2\KR^2$.
+$\abs\Cc\le n$, below $1.25$ when $\abs\Cc\le n^2$, and closer to $1$ the more candidates there are. Without the upper bound $\vk<1+1/(2A)$
+the variance-ratio inequality displayed in R2 says nothing: A4 and R1 already give that inequality with some $\vk\le CL^2\KR^2$.
 \emph{When $\vk=1$.} We have $\vk=1$ if the residual is independent of the candidates, or if $E[\epsC^2\mid x_\Cc]=\sigC^2$.
 With a nonlinear conditional mean the squared lack of fit is part of $\epsC^2$, so nonlinearity and unequal variance
 spend the same budget.
@@ -646,10 +650,10 @@ candidates; or, for FJ, a residual with a bounded density but unbounded support,
 \emph{Limits of the comparison.} The comparison fails in two situations, which are failures of the transfer device,
 not evidence that the posterior misbehaves there: jointly Gaussian candidates with a fixed independent residual on a
 lattice $a+h\mathbb Z$, where the sum of the residuals is a function of the sufficient statistic and lies on a lattice
-that has probability zero under the reference; and designs of independent uniform signs with $p\ge2n$ and a fixed independent residual
+that has probability zero under the reference; and designs of independent uniform signs with $p\ge2n$ and a fixed independent standardised residual $U$
 with $EU^4\ne3$, where the sufficient statistic determines the residuals up to permutation, and hence their empirical
 fourth moment. A local departure from the Gaussian residual, a conditional density $\phi(z)\{1+n^{-1/2}h(x,z)\}$ with
-$\abs h\le\tfrac12$ and the first three moments unchanged, satisfies the comparison on any admissible design.
+$\abs h\le\tfrac12$ and the normalisation, the mean and the variance unchanged (the moments of orders $0$, $1$ and $2$), satisfies the comparison on any admissible design.
 
 % ======================================================================================================
 \subsection{The sampler and the further conditions of Theorem~\ref{thm:bridge}}\label{app:B-smc}

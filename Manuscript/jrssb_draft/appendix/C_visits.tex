@@ -16,9 +16,9 @@ the list is at most the normalising constant, $\pi^{\mathrm{ub}}$ is an upper bo
 small $\pi^{\mathrm{ub}}$ has little posterior mass on $\Sz$ and says nothing about visits to it.
 
 \paragraph{Rule, fixed before the runs.} Each setting has $50$ fits with fixed data and sampler seeds; the denominator
-is always $50$ and no seed is replaced. A fit that does not complete with a full visit log is charged $\nu:=1$,
-$\pi^{\mathrm{ub}}:=1$, and counts as an occurrence of every event checked in its setting; only a failure external to the sampler
-may be rerun, once, with identical inputs and seeds. A setting passes a check when the occurrences number at most
+is always $50$ and no seed is replaced. A fit that does not complete with a full visit log is charged: it is assigned $\nu:=1$,
+$\pi^{\mathrm{ub}}:=1$, and it is counted as an occurrence of every event checked in its setting; only a failure external to the sampler
+may be rerun, once, with identical inputs and seeds. A setting passes a check when the number $x$ of occurrences is at most
 one (the one-sided exact $95\%$ upper bound $U_{50}(x)$ on their frequency is then at most $0.10$).
 \begin{itemize}[nosep]
   \item \emph{Check of (V$\tfrac12$).} The occurrence is $\{\pi^{\mathrm{ub}}\ge\tfrac14,\ \nu>0.45\}$ (that is, $\varepsilon=0.05$ in (V$\tfrac12$)); the check also requires at least $30$
@@ -26,8 +26,8 @@ one (the one-sided exact $95\%$ upper bound $U_{50}(x)$ on their frequency is th
   \item \emph{Checks of (V0).} On the equicorrelated settings, the occurrence is $\{\pi^{\mathrm{ub}}\ge\tfrac14,\ \nu>0.05\}$,
     with further conditions. On the main settings, the occurrence is $\{\pi^{\mathrm{ub}}\ge\tfrac12,\ \nu>0.05\}$; a setting
     with fewer than $10$ fits having $\pi^{\mathrm{ub}}\ge\tfrac12$ is not assessable.
-  \item \emph{Control.} Among fits whose best scored model beats $\Sz$ by at least $\log1000$ in log score, the occurrence is
-    $\{\nu<0.9\}$; this check tests the visit log, not a hypothesis.
+  \item \emph{Control.} This check tests the visit log, not a hypothesis. Among fits whose best scored model beats $\Sz$ by at least $\log1000$ in log score, the occurrence is
+    $\{\nu<0.9\}$.
 \end{itemize}
 (V$\tfrac12$) passes when its check passes in all nine settings; (V0) passes when its equicorrelated check passes in
 all three and its main check passes in every assessable main setting.
