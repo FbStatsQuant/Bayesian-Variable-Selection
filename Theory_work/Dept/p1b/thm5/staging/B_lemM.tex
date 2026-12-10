@@ -1,0 +1,35 @@
+% B1 (HELD, commit B): drop-in replacement for base lines 52--89 of
+% Manuscript/jrssb_draft/appendix/A7_thm5.tex (Lemma A7:lemM, statement and proof).
+% Base main 8701b940. Old 38 lines -> new 33 lines. "Joint measurability" (l.91--108) is untouched.
+\begin{lemma}[One island]\label{A7:lemM}
+Write $X=(d,c)$ for the data and the calibration outcome, $\lambda$ for the law of an i.i.d.\ $U[0,1)$ sequence, and
+$U^r$ for island $r$'s final stream. For a measurable $g(d,c,y)\ge0$ put
+\[
+  \bar g(d,c)=\int g(d,c,y)\,\lambda(dy)\in[0,\infty].
+\]
+Then $\bar g$ is measurable and $\Ez[g(X,U^r)]=\bar g(X)$ almost surely on valid data. Run quantities may be extended by
+zero where a run is undefined.\\
+\textup{(a)} A pointwise bound $\bar g(d,c)\le h(d,c)$, with $h$ measurable, for every valid $d$ and delivered $c$ gives
+$\Ez g\le h$ on $\Ln$, hence $\Es[\ind{\Ln}g]\le\Es[\ind{\Ln}h]$.\\
+\textup{(b)} For several islands, bound the quantity pointwise by a sum of nonnegative single-island terms and apply
+conditional linearity and monotonicity. No common coupling across data sets is required.
+\end{lemma}
+\begin{proof}
+Work on valid data, or equivalently restrict its law to that measurable set. By (R-C), for measurable sets $A$ of one
+stream, $B$ of calibration outcomes and $C$ of data,
+\[
+  \Ps(U^r\in A,\ c\in B,\ d\in C)
+  =\Es\big[\ind{c\in B,\,d\in C}\,\Ps(U^r\in A\mid d,c)\big]=\lambda(A)\,\Ps(c\in B,\ d\in C).
+\]
+Rectangles $C\times B$ generate the sigma-field of the pair, so $U^r$ is independent of $X$ under this law. This is
+written for the stream of one island only, never for the vector of the $R$ streams. For bounded measurable $g$, the
+measurability lemma of Appendix~\ref{app:thm4}, with this pair $X$ and $Y=U^r$
+(Lemma~\ref{A6:lem1}(b)), gives measurability of $\bar g$ and the stated conditional mean. For $g\ge0$, apply the
+bounded result to $g\wedge m$ and let $m\uparrow\infty$. Monotone convergence for the $\lambda$-integrals and for the
+conditional means makes $\bar g$ the increasing limit of measurable functions and yields the identity, allowing $+\infty$.
+
+Validity and the sampler-branch decision are functions of $d$, and delivery is $\{c\ne\partial\}$. Thus $\ind{\Ln}$ is
+measurable with respect to $X$. Multiplying the conditional bound by this indicator and integrating proves (a). For (b),
+if $0\le H\le\sum_rh_r(X,U^r)$ with $h_r\ge0$, then $\Ez H\le\sum_r\bar h_r(X)$. Coefficients fixed by $X$, such as $1/R$
+and $1/N$, can be included in the summands. This argument uses only the stated marginal of each stream.
+\end{proof}

@@ -1,0 +1,100 @@
+\subsubsection{Rescaling, exact values, martingale decomposition}\label{A6:resc}
+
+Put $\Delta_t=\xi_t-\xi_{t-1}$, so $\sum_t\Delta_t=1$, and $\bar G_t:=e^{\Delta_t(d-b)}=e^{-\Delta_tb}G_t\in(0,1]$. Let
+$\eta_t:=N^{-1}\sum_i\delta_{X_t^i}$ for $0\le t\le T$, and
+\[
+z_0:=1,\qquad z_t:=\prod_{s=1}^t\eta_{s-1}(\bar G_s)\in(0,1].
+\]
+Then $\hat Z_r=m(\emptyset)\bar Z_0\,e^b\,z_T$, and with $Z=m(\emptyset)\bar Z_0\pi_0(e^d)$ and \eqref{A6:e-pos},
+\begin{equation}\label{A6:e-W}
+W_r=\frac{\hat Z_r}{Z}=\frac{e^bz_T}{\pi_0(e^d)}=M\,z_T=\frac{z_T}{c}.
+\end{equation}
+The ancestor probabilities are unchanged if $G_t$ is replaced by $\bar G_t$. Let $E_t:=\Omega$ for $t<T$ and $E_T:=\mathfrak P$. For $1\le t\le T$
+and $g:E_t\to\mathbb R$ let $Q_tg:=\bar G_t\cdot\AsixT_tg$, a function on $\Omega$. For $0\le s\le T$ and $g:E_s\to\mathbb R$ put
+$\Gamma_s(g):=\pi_0Q_1\cdots Q_s\,g$ ($\Gamma_0=\pi_0$) and $\zeta_s:=\Gamma_s(1)$. By (P2), for $t\ge1$,
+\begin{equation}\label{A6:e-Phi}
+\Phi_t(g)=\frac{\eta_{t-1}(Q_tg)}{\eta_{t-1}(\bar G_t)};\qquad\text{put also }\Phi_0:=\pi_0.
+\end{equation}
+
+\begin{lemma}[Exact values]\label{A6:lem5}
+Let $\mu_t:=q_{\xi_t}$ for $t<T$ and $\mu_T:=\bar\pi$. For every $0\le t\le T$ and $g:E_t\to\mathbb R$,
+\[
+\Gamma_t(g)=\zeta_t\,\mu_t(g),\qquad \zeta_t=e^{-\xi_tb}\,\frac{\sum_\Omega\gamma_{\xi_t}}{\bar Z_0}\in(0,1],\qquad \zeta_T=c .
+\]
+In particular $\Gamma_T(1)=c$ and $\Gamma_T(h_j)=c\,\PIP_j$.
+\end{lemma}
+
+\begin{proof}
+Induction on $t$. For $t=0$: $\Gamma_0=\pi_0=q_0$, $\zeta_0=1$. For $t\ge1$ and $x\in\Omega$, with $\bar Z_\varphi:=\sum_\Omega\gamma_\varphi$,
+\[
+q_{\xi_{t-1}}(x)\bar G_t(x)=\frac{\gamma_0(x)e^{\xi_{t-1}d(x)}e^{\Delta_t(d(x)-b)}}{\bar Z_{\xi_{t-1}}}=\frac{e^{-\Delta_tb}\bar Z_{\xi_t}}{\bar Z_{\xi_{t-1}}}\,q_{\xi_t}(x).
+\]
+Hence $\Gamma_t(g)=\Gamma_{t-1}(\bar G_t\AsixT_tg)=\zeta_{t-1}q_{\xi_{t-1}}(\bar G_t\AsixT_tg)=\zeta_{t-1}\frac{e^{-\Delta_tb}\bar Z_{\xi_t}}{\bar Z_{\xi_{t-1}}}\,(q_{\xi_t}\AsixT_t)(g)$.
+For $t<T$, $q_{\xi_t}K_{\xi_t}=q_{\xi_t}$ (Lemma~\ref{A6:lem3}); for $t=T$, $q_1\mathbf K_T=\pi\mathbf K_T=\bar\pi$. This gives the formula for $\zeta_t$
+and $\Gamma_t=\zeta_t\mu_t$. At $t=T$: $\zeta_T=e^{-b}\bar Z_1/\bar Z_0=e^{-b}\pi_0(e^d)=1/M$ by \eqref{A6:e-pos}. $\zeta_t\le1$ because $\bar G\le1$.
+The last claim is Lemma~\ref{A6:lem4}(c).
+\end{proof}
+
+\paragraph{Backward functions.}
+Fix a horizon $0\le s\le T$ and $g:E_s\to\mathbb R$. Put $H_s:=g$ and $H_{t-1}:=Q_tH_t$ for $t=s,\dots,1$. Then $H_t$ is a function on $E_t$ and
+$\Gamma_t(H_t)=\Gamma_s(g)$ for all $t\le s$. Since $\AsixT_t$ averages and $\bar G_t\in(0,1]$ multiplies,
+\begin{equation}\label{A6:e-H}
+\lVert H_t\rVert_\infty\le\lVert g\rVert_\infty;\qquad\text{if }l\le g\le u\text{ with }l\le0\le u,\text{ then }l\le H_t\le u\text{ for all }t\le s.
+\end{equation}
+(For $v\in[l,u]$ and $a\in(0,1]$, $av$ lies between $0$ and $v$.) $H_t$ is linear in $g$; with several functions in play the dependence is written $H_t^g$.
+
+\begin{lemma}[Decomposition]\label{A6:lem6}
+For every horizon $s$ and $g:E_s\to\mathbb R$, with $H_t$ as above and
+\[
+U_t:=z_t\,(\eta_t-\Phi_t)(H_t)=\frac{z_t}N\sum_{i=1}^N\big\{H_t(X_t^i)-\Phi_t(H_t)\big\},\qquad 0\le t\le s,
+\]
+\begin{enumerate}[label=(\alph*),nosep]
+\item $z_s\eta_s(g)-\Gamma_s(g)=\sum_{t=0}^sU_t$;
+\item $z_t$ and $\Phi_t$ are $\mathcal F_{t-1}$-measurable, $U_t$ is $\mathcal F_t$-measurable, and given $\mathcal F_{t-1}$ the $N$ terms
+$H_t(X_t^i)-\Phi_t(H_t)$ are iid with mean zero;
+\item $\E[U_t\mid\mathcal F_{t-1}]=0$, $\E[U_tU_{t'}]=0$ for $t\ne t'$, and
+$\E[U_t^2\mid\mathcal F_{t-1}]=\dfrac{z_t^2}N\big\{\Phi_t(H_t^2)-\Phi_t(H_t)^2\big\}$;
+\item $m_t:=z_t\Phi_t(H_t)$ satisfies $m_0=\Gamma_s(g)$ and $m_t=z_{t-1}\eta_{t-1}(H_{t-1})=\Gamma_s(g)+\sum_{r<t}U_r$ for $1\le t\le s$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $t\ge1$, by \eqref{A6:e-Phi},
+\begin{equation}\label{A6:e-tele}
+z_t\Phi_t(H_t)=z_{t-1}\eta_{t-1}(\bar G_t)\cdot\frac{\eta_{t-1}(Q_tH_t)}{\eta_{t-1}(\bar G_t)}=z_{t-1}\eta_{t-1}(H_{t-1}),
+\end{equation}
+and $z_0\Phi_0(H_0)=\pi_0(H_0)=\Gamma_s(g)$. So $\sum_{t=0}^sU_t=\sum_{t=0}^s\{z_t\eta_t(H_t)-z_t\Phi_t(H_t)\}$ telescopes to
+$z_s\eta_s(H_s)-\Gamma_s(g)$. This is (a), and (d) is the same sum stopped at $t-1$. (b) is Lemma~\ref{A6:lem2} (P1), (P2): $z_t$ and $\Phi_t$ are
+functions of $X_0,\dots,X_{t-1}$. (c) follows from (b); for $t'<t$, $\E[U_{t'}U_t]=\E\big[U_{t'}\E[U_t\mid\mathcal F_{t-1}]\big]=0$.
+\end{proof}
+
+% ===================================================================================================================
+\subsubsection{Part 1}\label{A6:part1}
+
+Take $s=T$. With $g=1$: $z_T\eta_T(1)=z_T$, and Lemma~\ref{A6:lem6}(a), (c) with Lemma~\ref{A6:lem5} give $\E\,z_T=\Gamma_T(1)=c$; by \eqref{A6:e-W},
+$\E W_r=1$. With $g=h_j$: $z_T\eta_T(h_j)=z_T\widehat{\mathrm{PIP}}_{r,j}$ and
+$\E[z_T\widehat{\mathrm{PIP}}_{r,j}]=\Gamma_T(h_j)=c\,\PIP_j$; divide by $c$.
+Linearity gives $\E W=1$ with any dependence between islands. Since $\hat Z>0$, Markov's inequality gives
+$\P(a\hat Z>Z)=\P(W>1/a)\le a\,\E W=a$. By \eqref{A6:e-W} and $0<z_T\le1$, $0<W_r\le M$, and $W$ is a mean of such variables. \qed
+
+% ===================================================================================================================
+\subsubsection{Part 2}\label{A6:part2}
+
+\paragraph{Variance.}
+Take $s=T$, $g=1$. By \eqref{A6:e-H}, $0\le H_t\le1$. Since $H_T=1$, $U_T=0$. By Lemma~\ref{A6:lem6}(a), (c), $\Var(z_T)=\sum_{t=0}^{T-1}\E\,U_t^2$.
+For $t\le T-1$, using $0<z_t\le1$ and $0\le H_t\le1$ (so $z_t^2H_t^2\le z_tH_t$) in Lemma~\ref{A6:lem6}(c),
+\[
+N\,\E[U_t^2\mid\mathcal F_{t-1}]=z_t^2\Phi_t(H_t^2)-m_t^2\le z_t\Phi_t(H_t)-m_t^2=m_t-m_t^2 .
+\]
+Put $A_t:=\sum_{r<t}\E\,U_r^2$, $A_0=0$. By Lemma~\ref{A6:lem6}(d) and Lemma~\ref{A6:lem5}, $m_t=c+\sum_{r<t}U_r$, so $\E m_t=c$ and
+$\E m_t^2=c^2+A_t$. Taking expectations,
+\[
+N\,\E\,U_t^2\le c(1-c)-A_t,\qquad A_{t+1}\le(1-1/N)A_t+c(1-c)/N .
+\]
+By induction $A_t\le c(1-c)\{1-(1-1/N)^t\}$. Since $\Var(z_T)=A_T$, division by $c^2$ gives
+\[
+\Var(W_r)\le(M-1)\{1-(1-1/N)^T\}=V,
+\]
+and $1-(1-1/N)^T=N^{-1}\sum_{t=0}^{T-1}(1-1/N)^t\le\min\{1,T/N\}$. \emph{Pooled.} $W$ is the mean of $R$ variables with variance at most $V$; by
+the Cauchy--Schwarz inequality the standard deviation of a mean is at most the largest standard deviation, so $\Var(W)\le V$. For independent
+islands, each $W_r$ is a function of the stream of its island (M3), the $W_r$ are independent, and the variances add: $\Var(W)\le V/R$.

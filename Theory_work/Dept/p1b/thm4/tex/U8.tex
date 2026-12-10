@@ -1,0 +1,80 @@
+% ===================================================================================================================
+\subsubsection{Part 5, fixed calibration}\label{A6:part5}
+
+Fix the data, the blocks, the grid, $L$ and $R$. Let $\mathcal A_N$ be the largest island error, $\lvert W_r-1\rvert$ or $\lvert\widehat{\mathrm{PIP}}_{r,j}-\PIP_j\rvert$, of the
+run with $N$ particles; the pooled errors are at most $\mathcal A_N$. By Lemma~\ref{A6:lem10} and a union bound over the $2R(p+1)$ one-sided events, for all $s>0$ and $N$,
+\begin{equation}\label{A6:e-tail}
+\P(\mathcal A_N>s)\le2R(p+1)\,e^{-2Ns^2/(M^2(T+1))},\qquad
+\P(\mathcal A_N>s)\le2R(p+1)\,e^{-Ns^2/(4(T+1)M)}\ \ \text{if }s\le1 .
+\end{equation}
+
+\paragraph{(a)} \emph{Rate.} At $s=x/\sqrt N$ the bounds of \eqref{A6:e-tail} are $2R(p+1)e^{-2x^2/(M^2(T+1))}$ and, if $x\le\sqrt N$, $2R(p+1)e^{-x^2/(4(T+1)M)}$. The first is
+free of $N$ and tends to zero as $x\to\infty$, so $\sqrt N\mathcal A_N=O_P(1)$. \emph{Almost sure convergence.} Fix $s>0$ and let $F_N:=\{\mathcal A_N>s\}$, an event of the
+common probability space. By \eqref{A6:e-tail}, $\sum_N\P(F_N)<\infty$, whatever the joint law of the runs, so $\P(\bigcap_n\bigcup_{N\ge n}F_N)\le\sum_{N\ge n}\P(F_N)\to0$ as
+$n\to\infty$: almost surely $\mathcal A_N\le s$ for all large $N$. With $s=1/i$, $i=1,2,\dots$, and a countable intersection, $\mathcal A_N\to0$ almost surely.
+
+\paragraph{(b)} By Part 4 (one island, no independence), $\P(\widehat{\mathrm{HPM}}\ne\mathrm{HPM})\le\{1-\pi_0(\mathrm{HPM})\}^{N(T+L+5)}$, summable in $N$ because
+$\pi_0(\mathrm{HPM})>0$ (Lemma~\ref{A6:lemP}). By the argument of (a), almost surely $\widehat{\mathrm{HPM}}=\mathrm{HPM}$ for all large $N$.
+
+\paragraph{(c)} Let $\delta_0:=\min_j\lvert\PIP_j-1/2\rvert>0$. If $\mathcal A_N<\delta_0$ then $\widehat{\mathrm{MPM}}=\mathrm{MPM}$ (last step of Part 3), and by (a) almost
+surely $\mathcal A_N<\delta_0$ for all large $N$.
+
+\paragraph{(d) Central limit theorem.} Let $f_0:=1$ and $f_j:=h_j-\PIP_j$ ($1\le j\le p$), so $\lVert f_k\rVert_\infty\le1$; let $H_t^k:=H_t^{f_k}$ (horizon $T$) and
+\begin{equation}\label{A6:e-Sigma}
+\Sigma_{kl}:=M^2\sum_{t=0}^T\zeta_t^2\,\Cov_{\mu_t}\big(H_t^k,H_t^l\big),\qquad k,l\in\{0,\dots,p\},
+\end{equation}
+with $\zeta_t,\mu_t$ as in Lemma~\ref{A6:lem5}. As a sum of covariance matrices with factors $\zeta_t^2\ge0$, $\Sigma$ is symmetric and positive semidefinite; it depends on the
+data, the grid and $L$, not on $N$.
+
+\emph{Step 1 (consistency in mean square).} For every horizon $s\le T$ and $g:E_s\to\mathbb R$, by Lemma~\ref{A6:lem6}(a), (c) and \eqref{A6:e-H},
+\begin{equation}\label{A6:e-ms}
+\E\big[\{z_s\eta_s(g)-\Gamma_s(g)\}^2\big]=\sum_{t=0}^s\E\,U_t^2\le\sum_{t=0}^s\frac{\E[z_t^2\Phi_t(H_t^2)]}N\le\frac{(s+1)\lVert g\rVert_\infty^2}N.
+\end{equation}
+Hence, in probability as $N\to\infty$, for $1\le t\le T$ and $g:E_t\to\mathbb R$: $z_t=z_{t-1}\eta_{t-1}(\bar G_t)\to\Gamma_{t-1}(\bar G_t)=\Gamma_{t-1}(Q_t1)=\zeta_t$ and, by
+\eqref{A6:e-tele} for $g$ at horizon $t$, $z_t\Phi_t(g)=z_{t-1}\eta_{t-1}(Q_tg)\to\Gamma_{t-1}(Q_tg)=\Gamma_t(g)=\zeta_t\mu_t(g)$. In particular $z_T\to c$.
+
+\emph{Step 2 (conditional variances).} Fix a terminal $f$ with $\lVert f\rVert_\infty\le\kappa/2$, write $H_t=H_t^f$, and
+\[
+v_t^N:=z_t^2\{\Phi_t(H_t^2)-\Phi_t(H_t)^2\}=z_t\cdot z_t\Phi_t(H_t^2)-\{z_t\Phi_t(H_t)\}^2,\qquad v_t:=\zeta_t^2\Var_{\mu_t}(H_t).
+\]
+By Step 1, and since sums and products of bounded sequences that converge in probability converge in probability,
+$v_t^N\to\zeta_t\cdot\zeta_t\mu_t(H_t^2)-\zeta_t^2\mu_t(H_t)^2=v_t$ in probability for $t\ge1$; $v_0^N=v_0$ exactly. Also $0\le v_t^N\le\kappa^2$.
+
+\emph{Step 3 (one stage).} Three elementary bounds: $\lvert e^{ix}-1-ix+x^2/2\rvert\le\lvert x\rvert^3/6$ for real $x$ (Taylor's remainder in integral form);
+$\lvert e^{-y}-1+y\rvert\le y^2/2$ for $y\ge0$; $\lvert a^N-b^N\rvert\le N\lvert a-b\rvert$ for complex $a,b$ of modulus at most one. If $Y$ is centred,
+$\lvert Y\rvert\le\kappa$, $\Var Y=\sigma^2\le\kappa^2$ and $w$ is real, the first two give
+$\lvert\E\,e^{iwY}-e^{-w^2\sigma^2/2}\rvert\le\lvert w\rvert^3\kappa^3/6+w^4\kappa^4/8$. Given $\mathcal F_{t-1}$, $\theta\sqrt N\,U_t=\sum_iwY_i$ with $w=\theta z_t/\sqrt N$ and
+$Y_i=H_t(X_t^i)-\Phi_t(H_t)$ iid, centred, $\lvert Y_i\rvert\le\kappa$, of variance $\Phi_t(H_t^2)-\Phi_t(H_t)^2$ (Lemma~\ref{A6:lem6}(b)). With the third and $z_t\le1$,
+\begin{equation}\label{A6:e-cf}
+\Big\lvert\E\big[e^{i\theta\sqrt NU_t}\mid\mathcal F_{t-1}\big]-e^{-\theta^2v_t^N/2}\Big\rvert\le\varrho_N(\theta):=\frac{\lvert\theta\rvert^3\kappa^3}{6\sqrt N}+\frac{\theta^4\kappa^4}{8N}.
+\end{equation}
+
+\emph{Step 4 (induction over stages).} Let $S_t:=\sqrt N\sum_{r\le t}U_r$, $S_{-1}:=0$. Since $S_{t-1}$ is $\mathcal F_{t-1}$-measurable, \eqref{A6:e-cf} gives
+\[
+\Big\lvert\E\,e^{i\theta S_t}-e^{-\theta^2v_t/2}\,\E\,e^{i\theta S_{t-1}}\Big\rvert\le\varrho_N(\theta)+\E\big\lvert e^{-\theta^2v_t^N/2}-e^{-\theta^2v_t/2}\big\rvert .
+\]
+For every $\eta>0$ the last expectation is at most $\theta^2\eta/2+\P(\lvert v_t^N-v_t\rvert>\eta)$, because $\lvert e^{-x}-e^{-y}\rvert\le\min\{1,\lvert x-y\rvert\}$ for
+$x,y\ge0$; by Step 2 it tends to zero. By induction on $t$, $\E\,e^{i\theta S_T}\to\exp\{-\frac{\theta^2}2\sum_{t=0}^Tv_t\}$ for every real $\theta$.
+
+\emph{Step 5 (vector and normalisation).} For $a\in\mathbb R^{p+1}$ let $f_a:=\sum_ka_kf_k$. By Lemma~\ref{A6:lem5}, $\Gamma_T(f_a)=a_0c$, so by Lemma~\ref{A6:lem6}(a)
+\[
+\sqrt N\sum_{t=0}^TU_t^{f_a}=a\cdot V_N,\qquad V_N:=\sqrt N\big(z_T-c,\ z_T(\widehat{\mathrm{PIP}}_{r,1}-\PIP_1),\dots,z_T(\widehat{\mathrm{PIP}}_{r,p}-\PIP_p)\big).
+\]
+$H_t^{f_a}=\sum_ka_kH_t^k$, so $\sum_tv_t(f_a)=c^2\,a^\top\Sigma a$. Step 4 at $\theta=1$ gives $\E\,e^{ia\cdot V_N}\to e^{-c^2a^\top\Sigma a/2}$. The theorem's vector is
+\[
+\tilde V_N:=\sqrt N\big(W_r-1,\ \widehat{\mathrm{PIP}}_{r,1}-\PIP_1,\dots\big)=\Big(\frac{V_{N,0}}c,\frac{V_{N,1}}{z_T},\dots,\frac{V_{N,p}}{z_T}\Big),
+\]
+so $\lvert a\cdot\tilde V_N-a\cdot V_N/c\rvert\le\lvert a\rvert\,\lvert1/z_T-1/c\rvert\,\lvert V_N\rvert$. By \eqref{A6:e-ms} for each $f_k$, $\E\lvert V_N\rvert^2\le(p+1)(T+1)$.
+By Step 1, $z_T\to c>0$ in probability, hence $1/z_T\to1/c$. Since $\lvert e^{ix}-e^{iy}\rvert\le\min\{2,\lvert x-y\rvert\}$, for every $\eta>0$
+\[
+\big\lvert\E\,e^{ia\cdot\tilde V_N}-\E\,e^{ia\cdot V_N/c}\big\rvert\le2\,\P\big(\lvert1/z_T-1/c\rvert>\eta\big)+\lvert a\rvert\,\eta\,\sqrt{(p+1)(T+1)} ,
+\]
+which vanishes as $N\to\infty$ and then $\eta\to0$. Hence $\E\,e^{ia\cdot\tilde V_N}\to e^{-a^\top\Sigma a/2}$ for every $a$, the characteristic function of
+$\mathcal N_{p+1}(0,\Sigma)$. At fixed $N$, $\tilde V_N$ has finitely many values, and by Parts 2 and 3,
+$\E\lvert\tilde V_N\rvert^2=N\Var(W_r)+N\sum_j\E(\widehat{\mathrm{PIP}}_{r,j}-\PIP_j)^2\le T(M-1)+8p(T+1)M$ for every $N$. By Lemma~\ref{A6:lemGauss} below,
+$\tilde V_N\Rightarrow\mathcal N_{p+1}(0,\Sigma)$.
+
+\emph{Pooled.} For independent islands the pooled vector is the mean of $R$ independent copies $\tilde V_N^{(r)}$ of the island vector, so its characteristic function at $a$ is
+$\prod_r\E\,e^{i(a/R)\cdot\tilde V_N^{(r)}}\to\{e^{-a^\top\Sigma a/(2R^2)}\}^R=e^{-a^\top(\Sigma/R)a/2}$. The mean has finitely many values and its second moment is at most that
+of one copy. Lemma~\ref{A6:lemGauss} with $\Gamma=\Sigma/R$ gives the pooled limit. \qed
+

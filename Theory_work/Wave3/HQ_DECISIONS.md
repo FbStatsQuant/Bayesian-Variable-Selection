@@ -1657,3 +1657,46 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - Two further changes from the non-author fidelity read are confirmed, both of which strengthen the statements: (a) P3 is required only for occupied models of Ω, a weaker hypothesis implied by the paper's P3; (b) guarded delivery is generic in the output type, a generalisation.
   - Condition for the FINAL verifier: check that the paper's P3 discharges the guard in `cor_visit`, and that `thm_bridge_guarded` at the paper's output record gives the signed C2(i′).
   - D-T5-1 (constant-column data sets excluded, as in Thm 4) and D-T5-8 (RunLaw encoding) are accepted.
+
+## 2026-12-09 evening — Pods 4 and 6 commit A MERGED (zero-Lean; 182 → 178 pp); rem:search qualifier ruled
+- **Pod 4 (Thm 4):** merged commits A 545ac9ba and A-F1 0710e3b5. A6 goes 1003 → 863 lines, §A.6 about 20 → 17 pp.
+  - Gates: non-author Fable PASS; lockcheck PASS (62 spans, 45 labels, 16 environments, 13 displays, 56 names); the F1 Lévy citation was verified against the source and confirmed in writing by the THM4 Lean lead.
+- **Pod 6 (Thm 5 + Cor 4):** merged commit A cae0e357. A7 goes 793 → 717 lines.
+  - Gates: non-author Fable CT PASS; lockcheck PASS against lock list v1.
+  - Z7 (rates → "→0" at proof-internal spots only) and Z8 (pointer to A6:guard) are included. A7:design(i) keeps its explicit ≤ 4/n.
+- **HQ verified for both:** the only Manuscript file touched is the pod's own appendix file, with 0 Lean lines and 0 lines in sections/, B or B2. **HQ's clean 3-pass build of main: 178 pp, 0 undefined, 0 multiply-defined, 0 errors.**
+- **rem:search (sections/04 l.815) — HQ ruling: APPROVED, the qualifier "For $n\ge2s$,"**, which is the appendix proof's own condition (A7 l.686).
+  - Why it is needed: the deterministic sentence "on the event that S₀ lies inside one block, S₀ ∈ Sc" can fail when ⌊n/2⌋ < s₀, because K = min(p_ret, ⌊n/2⌋). n ≥ 2s is not a standing assumption at that point. The limit claim (SP) and every theorem statement are unaffected.
+  - The edit is a correctness repair of one remark sentence, adding 7 characters. It is done as a separate Pod 6 hunk, with a one-time sections/ exception for that line only.
+- **Lean-correspondence note:** Pod 6 adds one sentence to A7 after the rem:search proof, as a separate zero-Lean hunk: "the formal claim covers data with no constant raw column; the excluded mass is ≤ 4/n = o(r_n)". A general "Formal verification" paragraph is left to Writing at the end of the campaign.
+
+## 2026-12-09 evening — Pod 5 (Cor 3) commit A MERGED (zero-Lean; 178 → 176 pp)
+- **Merged 7a667e7e:** A5 goes 884 → 784 lines, §A.5 about 14 → 12 pp.
+  - Gates: lockcheck PASS against the COR3 THEORY_LOCKS list; non-author Fable CT gate PASS with no required fixes.
+  - HQ verified: the only Manuscript file touched is A5_cor3.tex, with 0 Lean lines and 0 lines in sections/, B or B2.
+  - **HQ's clean build of main: 176 pp, 0/0/0.**
+- **Content:**
+  - Cuts: Z1–Z15 and X1–X3 (unsigned and uncited).
+  - Added: O5, the proof of B2 remark 5's "empty target" sentence (signed ruling F-1), and the SH A7′(a) check, which closes a pre-existing gap.
+  - F1: the K14 pointer, cleared by the Cor 3 Lean lead.
+  - Removed: the printing \todo, and a false sentence in (II-b) Step 3.
+- **Remark 1, internal route: ACCEPTED.** The internal Claim changes from "Π{‖β−β^C‖₂>¼ | D_n} ≥ ½ with probability → 1" to "Var(β₁ | T, D_n) → 1 in probability, with Π{·} ≥ 2Φ̄(√2/2) − o_P(1) > 0.47". The signed B2 remark 1 claims only that the variance tends to 1 and that there is no contraction. Both still follow, and B2 is byte-identical. The ½ appears only in the working proof COR3.md l.756, not in signed paper text.
+- **Commit B** ((II-b) Step 2 via the Lean route, and the I-b Step 3, A5:C(ii) and fold items) is held for the lean-cor3-original tag.
+
+## 2026-12-09 late evening — Lean P1B Thm 3 + Cor 2 (B3) FROZEN and MERGED; COR3.md note merged
+- **B3 merged (a3a97aa8):** branch lean/p1b-thm3-cor2, verified Lean tree 1cb1e52b.
+  - Gates: cold FINAL 3168044 PASS; fresh non-author Fable CT verifier with its own cold job 3168743 PASS (locks, check, extra and guard all PASS; 9066 jobs; 18 mains on the 3 standard axioms).
+  - The ThmM tree and the Cor2 Statement/Proof blobs are identical to the original tags. The only library change is Cor2/LemmaR.lean: 65 = 65 declarations with the same names, body 53 → 34 lines (the transfer loss is taken once via outerExpLE_comp, then Markov at ½). The route matches HANDOFF §(d) B3 (a95c7515). Ledger −18 confirmed.
+  - Main had no Lean change since 8701b940, so the FINAL is a merged-tree check (first merge after it).
+  - **Tags: lean-thm3-short and lean-cor2-short at 1cb1e52b.**
+- **COR3.md dated note (a0b7e10d, fast-forward):** 4 added lines after the Note 1 Claim (l.756) recording Pod 5's Remark 1 route (≥ 2Φ̄(√2/2) − o_P(1) > 0.47). Notes only; the signed claim is untouched; no Manuscript or Lean change.
+- **Next merges** (P1B-Cor2G, Cor 3) need the Lean manager's combined cold FINAL on the new main.
+
+## 2026-12-09 late evening — Pod 6 C1 + C2 MERGED (zero-Lean; still 176 pp)
+- **Merged 0b9ad9f9 (fast-forward):** C1 caeb5694 and C2 95003e94.
+  - C1 is the approved rem:search qualifier "For $n\ge2s$," at sections/04 l.815. It is the only sections/ byte changed, under the one-time exception logged earlier.
+  - C2 adds the A7 Lean-correspondence sentence: the excluded data sets (those with a constant raw column) have mass ≤ 4/n = o(r_n) for n ≥ n_D.
+  - Gates: non-author Fable CT PASS with no required fixes (REVIEW_C1C2.md; C1 matches A7 l.686 and Lean rem_search_P2; C2 matches the Lean launch event); lockcheck PASS, with an allowlist of exactly that one sections/ hunk.
+  - HQ verified Manuscript +5/−1 and 0 Lean lines. **HQ's clean 3-pass build: 176 pp, 0/0/0.** Pod 6's 178 pp came from its own build base.
+- **Pod 3 commit B a95c7515 (B2 + B3 paper): HQ ruling (a).** It merges whole after a rebase onto main and a re-gate. B2 is zero-Lean, because the frozen ThmM PartII/PartIII already use the single log-odds comparison. The B3 paper half matches lean-cor2-short. The Fable gate adds two Lean-correspondence lines.
+- Docstring line-number refreshes (Thm 4) happen only at the trim stage, never between FINAL and freeze.

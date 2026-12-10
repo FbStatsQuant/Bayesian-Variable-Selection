@@ -1,0 +1,55 @@
+\subsubsection{Invariance and the recording}\label{A6:inv}
+
+\begin{lemma}[The moves are reversible]\label{A6:lem3}
+For every $\varphi\in[0,1]$, each elementary step of (S3) is a Markov kernel on $\Omega$ that is reversible with respect to $q_\varphi$. Hence it
+leaves $q_\varphi$ invariant, and $q_\varphi K_\varphi=q_\varphi$.
+\end{lemma}
+
+\begin{proof}
+Write $\gamma=\gamma_\varphi$; $\gamma>0$ on $\Omega$ (Lemma~\ref{A6:lemP}) and $q_\varphi=\gamma/\sum_\Omega\gamma$. A kernel $P$ is reversible if
+$\gamma(S)P(S,S')=\gamma(S')P(S',S)$ for all $S\ne S'$; summing over $S$ gives $q_\varphi P=q_\varphi$.
+
+\emph{Gibbs $j$.} Let $S^+=S\cup\{j\}$ and $S^-=S\setminus\{j\}$. $S^-\in\Omega$, so the denominator of $o_j$ is positive. If $S^+\notin\Omega$ then
+$\gamma(S^+)=0$, $o_j=0$ and the step stays at $S^-=S$. If $S^+\in\Omega$, it connects only $S^+$ and $S^-$, and
+$\gamma(S^+)\cdot\frac{\gamma(S^-)}{\gamma(S^+)+\gamma(S^-)}=\gamma(S^-)\cdot\frac{\gamma(S^+)}{\gamma(S^+)+\gamma(S^-)}$.
+
+\emph{Metropolis--Hastings steps.} Suppose a step proposes $S'\ne S$ with probability $\kappa(S,S')$, with $\kappa(S,S')>0$ if and only if
+$\kappa(S',S)>0$, and accepts with probability $1\wedge\frac{\gamma(S')\kappa(S',S)}{\gamma(S)\kappa(S,S')}$. Then
+$\gamma(S)P(S,S')=\gamma(S)\kappa(S,S')\wedge\gamma(S')\kappa(S',S)$, which is symmetric. In both swaps $S'$ has the size of $S$, so $S'\in\Omega$,
+and the pair $(j,l)$ is determined by $(S,S')$: $\{j\}=S\setminus S'$, $\{l\}=S'\setminus S$.
+\begin{itemize}[nosep]
+\item Uniform swap. If $\lvert S\rvert=k\notin\{0,p\}$: $\kappa(S,S')=\frac1{k(p-k)}=\kappa(S',S)$, and the ratio is $\gamma(S')/\gamma(S)$, as in (S3)(ii).
+\item Neighbour swap. $\kappa(S,S')=\frac1k\cdot\frac1{\lvert N(j)\setminus S\rvert}$ if $l\in N(j)$, and $0$ otherwise. The reverse move picks $l$ (probability $1/k$), then $j$ in $N(l)\setminus S'$.
+The graph is symmetric, so $l\in N(j)$ iff $j\in N(l)$, and $j\notin S'$; hence $\kappa(S',S)=\frac1k\cdot\frac1{\lvert N(l)\setminus S'\rvert}>0$ if $l\in N(j)$, and both are zero otherwise.
+The ratio is $\frac{\gamma(S')}{\gamma(S)}\cdot\frac{\lvert N(j)\setminus S\rvert}{\lvert N(l)\setminus S'\rvert}$, as in (S3)(iii).
+\item Independence. $\kappa(S,S')=\pi_0(S')>0$ (I3), and $\frac{\gamma(S')\pi_0(S)}{\gamma(S)\pi_0(S')}=e^{\varphi[d(S')-d(S)]}$ because
+$\gamma=\gamma_0e^{\varphi d}$ and $\pi_0\propto\gamma_0$, as in (S3)(iv).
+\end{itemize}
+Finally $K_\varphi=\frac1{m_\ast!}\sum_\sigma P_{\sigma(1)}\cdots P_{\sigma(m_\ast)}$, a mixture of products of $q_\varphi$-invariant kernels.
+\end{proof}
+
+\begin{lemma}[Stationary rounds and the recording]\label{A6:lem4}
+Let $x_0\sim\pi$, run $L+5$ rounds at temperature one from $x_0$, and let $\bar\pi:=\pi\mathbf K_T$ be the law of their records on $\mathfrak P$. Then:
+\begin{enumerate}[label=(\alph*),nosep]
+\item for every round and every label, the state that enters the step with that label has law $\pi$;
+\item $\pi\big(o_j(\cdot,1)\big)=\PIP_j$ for every $j$;
+\item $\bar\pi(h_j)=\PIP_j$ for every $j$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) In the first round the order $\sigma$ is drawn uniformly whatever $x_0$ is (S3), so $\sigma$ and $x_0$ are independent. Given $\sigma$,
+$x_0\sim\pi$ and $x_1,\dots,x_{m_\ast}$ is a Markov chain with the kernels of steps $\sigma(1),\dots,\sigma(m_\ast)$, each $\pi$-invariant at
+$\varphi=1$ (Lemma~\ref{A6:lem3}, $q_1=\pi$). So given $\sigma$ every $x_k$ has law $\pi$, in particular the one at position $\sigma^{-1}(\ell)-1$,
+a function of $\sigma$; averaging over $\sigma$ keeps the law $\pi$. The end state has law $\pi$ too, and the next order is drawn independently of
+everything before. Induction over the rounds.
+
+(b) Group $\Omega$ into the pairs $\{S^+,S^-\}$ that differ in $j$ only, $S^-\not\ni j$. If $S^+\in\Omega$, both states have
+$o_j(\cdot,1)=\pi(S^+)/\{\pi(S^+)+\pi(S^-)\}$ and the pair contributes $\pi(S^+)$ to $\pi(o_j)$; if $S^+\notin\Omega$, then $o_j(S^-,1)=0$ and the
+pair contributes $0$. Every $S\ni j$ in $\Omega$ is the $S^+$ of exactly one pair of the first kind, so $\pi(o_j)=\sum_{S\ni j}\pi(S)=\PIP_j$.
+
+(c) By (a), each $y_{u,j}$ has law $\pi$ under $\bar\pi$ (S4 places the recording at the state that enters the step). By (b),
+$\bar\pi(h_j)=\frac14\sum_u\pi(o_j)=\PIP_j$.
+\end{proof}
+
+% ===================================================================================================================

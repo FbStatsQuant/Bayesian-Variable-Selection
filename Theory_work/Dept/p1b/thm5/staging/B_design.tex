@@ -1,0 +1,61 @@
+% B2 + B5 (statement part for A7:design) (HELD, commit B): drop-in replacement for base lines 379--436 of
+% Manuscript/jrssb_draft/appendix/A7_thm5.tex (Lemma A7:design, statement and proof); current-file (commit A, HEAD cae0e357) lines: see memo.
+% Base main 8701b940. Line count of the block (without these comment lines): see memo. Step 5 is byte-identical.
+\begin{lemma}[Design on fixed windows]\label{A7:design}
+Assume A1 (i.i.d.\ rows), A2 ($\abs{\Sz}\le s$), A3, A4 (used at $c=1$, on one or two predictors), and the population
+floor $\varphi^2$ on the windows $\Sz\cup J$, $\abs J\le w$, for a fixed $w$. There are deterministic $\epsilon_n\le\epsilon^*_n$,
+with $\epsilon^*_n\to0$ depending only on $(n,A,L)$, such that, with probability tending to one:\\
+\textup{(i)} $\abs{\hat s_j^2/\Var(x_j)-1}\le\epsilon_n$ for every $j\le p$; so every column is retained, in particular
+every column of $\Sz$;\\
+\textup{(ii)} every entry of the sample correlation matrix is within $\epsilon_n$ of the population one;\\
+\textup{(iii)} $\lmin\{G_T/(n-1)\}\ge\varphi^2-(s+w)\epsilon_n$ for every $T=\Sz\cup J$ with $\abs J\le w$.\\
+More precisely the event $\mathcal E_n$ of \textup{(i)--(iii)} has probability at least $1-4/n$ for $n\ge n_D$, with $n_D$
+depending on $(A,L)$ and on the onset $n_1$ of A4 at $c=1$.
+This bound, and \textup{(i)}, \textup{(ii)} on $\mathcal E_n$, use only A1, A3 and A4.
+\end{lemma}
+\begin{proof}
+Let $\zeta_{ij}$ be the population-standardised entries, $\rho_{jk}=\Corr(x_j,x_k)=\E\zeta_j\zeta_k$,
+$m_{jk}:=n^{-1}\sum_i\zeta_{ij}\zeta_{ik}$, $\bar\zeta_j:=n^{-1}\sum_i\zeta_{ij}$. Rows are i.i.d.\ (A1). Put
+$t_n:=36L^2\sqrt{\log(pn)/n}$, $x_n:=2L\sqrt{\log(pn)/n}$, $\epsilon'_n:=2(t_n+x_n^2)+2/n$ and $\epsilon_n:=4\epsilon'_n$.
+They increase with $p$; let $t^*_n,\epsilon^{\prime*}_n,\epsilon^*_n$ be their values at $p=n^A$, so $\epsilon_n\le\epsilon^*_n\to0$ (A3).
+Let $n_D\ge\max\{8,n_1\}$, with $n_1$ the onset of A4 at $c=1$, be an index from which $t^*_n\le1$ and
+$\epsilon^{\prime*}_n\le\tfrac12$. Let $n\ge n_D$; for $n<n_D$ put $\mathcal E_n:=\emptyset$.
+
+\emph{Step 1.} As $\log n\ge2$, A4 at $c=1$ holds for $w=e_j$ and $w=e_j\pm e_k$. So $\zeta_j$ is centred, $\E\zeta_j^2=1$
+and $\E e^{t\zeta_j}\le e^{L^2t^2/2}$ for all real $t$. For $j\ne k$ and $\sigma=\pm1$ let
+$V_\sigma:=\Var(\zeta_j+\sigma\zeta_k)=2+2\sigma\rho_{jk}$; so $V_++V_-=4$. If $V_\sigma>0$,
+$x_\sigma:=(\zeta_j+\sigma\zeta_k)/\sqrt{V_\sigma}$ is centred with $\E x_\sigma^2=1$, and A4 at $t/\sqrt{V_\sigma}$ gives
+$\E e^{tx_\sigma}\le e^{L^2t^2/2}$. If $V_\sigma=0$ ($\rho_{jk}=-\sigma$), $\zeta_j+\sigma\zeta_k$ is centred with variance
+zero, so $\zeta_{ij}+\sigma\zeta_{ik}=0$ for all $i$ almost surely, and no $x_\sigma$ is defined. Each $\zeta_j$ and each
+defined $x_\sigma$ satisfies the hypotheses of Lemma~\ref{A4:lemB} with $c=L\ge1$, with i.i.d.\ copies over the rows.
+
+\emph{Step 2.} $m_{jj}-1=n^{-1}\sum_i(\zeta_{ij}^2-1)$. For $j\ne k$, $4ab=(a+b)^2-(a-b)^2$ and $4\rho_{jk}=V_+-V_-$ give
+$m_{jk}-\rho_{jk}=\tfrac14\sum_{\sigma=\pm1}\sigma\{n^{-1}\sum_i(\zeta_{ij}+\sigma\zeta_{ik})^2-V_\sigma\}$; a degenerate sign
+contributes $0-0$ almost surely (Step~1), so almost surely
+$m_{jk}-\rho_{jk}=\tfrac14\sum_{\sigma:\,V_\sigma>0}\sigma V_\sigma(n^{-1}\sum_ix_{i\sigma}^2-1)$. So if
+$\abs{n^{-1}\sum_ix_{i\sigma}^2-1}\le t_n$ for each defined sign, then $\abs{m_{jk}-\rho_{jk}}\le\tfrac14(V_++V_-)t_n=t_n$.
+
+\emph{Step 3.} By Lemma~\ref{A4:lemB}(b) with $\tau=t_n\le1$, each variable $\mathsf x$ of Step~1 has
+$\P\{\abs{n^{-1}\sum_i(\mathsf x_i^2-1)}\ge t_n\}\le2e^{-nt_n^2/(640L^4)}\le2(pn)^{-2}$ ($36^2\ge2\cdot640$). There are at most
+$p+p(p-1)=p^2$ of them ($\zeta_j$; $x_\pm$ for $j<k$), so by Step~2, $\max_{j,k}\abs{m_{jk}-\rho_{jk}}\le t_n$ off an event
+of probability at most $2/n^2$. By Lemma~\ref{A4:lemB}(c), $\P(\abs{\bar\zeta_j}\ge x_n)\le2e^{-nx_n^2/(2L^2)}=2(pn)^{-2}$; the
+union over $p\ge2$ predictors has probability at most $1/n^2$. Let $\mathcal E_n$ be the intersection of the two
+complements and of the almost sure event of Step~2: $\P(\mathcal E_n^c)\le3/n^2\le4/n$.
+
+\emph{Step 4.} On $\mathcal E_n$: the sample covariance (divisor $n-1$) of $(\zeta_j,\zeta_k)$ is
+$c_{jk}=\tfrac n{n-1}(m_{jk}-\bar\zeta_j\bar\zeta_k)$, so
+$\abs{c_{jk}-\rho_{jk}}\le\tfrac n{n-1}(t_n+x_n^2)+\tfrac1{n-1}\le\epsilon'_n$. Since
+$\hat s_j^2/\Var(x_j)=c_{jj}$ (sample variances are equivariant under affine maps),
+$\abs{\hat s_j^2/\Var(x_j)-1}\le\epsilon'_n$. As $\epsilon'_n\le\tfrac12$, every $\hat s_j>0$, so every column is retained,
+and the sample correlation $\hat r_{jk}=c_{jk}/\sqrt{c_{jj}c_{kk}}$ (also unchanged by the affine maps) satisfies
+\[
+  \abs{\hat r_{jk}-\rho_{jk}}\le\frac{\abs{c_{jk}-\rho_{jk}}}{\sqrt{c_{jj}c_{kk}}}+\abs{\rho_{jk}}\Big\lvert\frac1{\sqrt{c_{jj}c_{kk}}}-1\Big\rvert\le\frac{\epsilon'_n}{1-\epsilon'_n}+\frac{\epsilon'_n}{1-\epsilon'_n}\le4\epsilon'_n=\epsilon_n .
+\]
+This is (i) and (ii). Steps 1--4 use only A1, A3 and A4. (For the record, $\epsilon_n\le328L^2\sqrt{\log(pn)/n}$.)
+
+\emph{Step 5.} With all columns retained, the standardised columns of $T$ are centred with squared norm $n-1$, so
+$G_T/(n-1)$ is the sample correlation matrix of $T$. For $T=\Sz\cup J$, $\abs J\le w$: $\abs T\le s+w$ (A2), both
+matrices have unit diagonal, and a symmetric matrix of order at most $s+w$ with entries bounded by $\epsilon_n$ has
+operator norm at most $(s+w)\epsilon_n$ (its norm is at most its largest absolute row sum, (E3)). Weyl's inequality for
+the smallest eigenvalue of a symmetric perturbation gives (iii) from the population floor.
+\end{proof}
