@@ -157,3 +157,11 @@ Commit rule: zero-Lean changes land after the manager's OK. Lean-impacting chang
 - B FINAL BUILD (49c90ade, on main 7719eae4): 176 pp, 0/0/0/0; §A.6 pp.126–143. B is GATE-PASSED and HELD for `lean-thm4-original`.
 - `lean-thm4-original` TAGGED at d4274727 (the same commit as d42747274); main is c9d49ad2. HQ asks for a Lean-correspondence check of B by a non-author Fable CT before the merge → `LEAN_CORRESPONDENCE_B.md` on the -b branch (local worktree wtB2, branch p1b-thm4-b-local). Launched.
 - LEAN CORRESPONDENCE of B DONE (`LEAN_CORRESPONDENCE_B.md` on -b, tip d78593f6; docs only since 49c90ade): FLAG on 3 PRE-EXISTING items (F1 Lemma 4(b) route, F2 Step 5 normalisation route, F3 (P3) equality vs Lean ≤). B is clean; (C1) and (C2) confirmed. Recommended registering them as PD-T4-4/5/6; HQ decides. Sent to the Theory manager.
+- B MERGED (d78593f6); main is febc8bdb at 172 pp.
+- HQ RULING on F1–F3: zero-Lean follow-up B′ on the new branch `theory/p1b-thm4-bprime` (from febc8bdb; local worktree scratchpad/wtBP).
+  - F1: Gibbs-row route, same length.
+  - F2: Slutsky with a VERIFIED citation, only if no longer.
+  - F3: ≤ where only the bound is used, else register.
+  - Any item that comes out longer is registered as PD-T4-4/5/6.
+  - Gate: non-author Fable CT + lockcheck + build + correspondence re-check.
+- Launched: Sonnet verifier (Slutsky) → `plan/CITE_VERIFY_BPRIME.md`; Opus writer → A6 + `b/BPRIME_NOTES.md`.
