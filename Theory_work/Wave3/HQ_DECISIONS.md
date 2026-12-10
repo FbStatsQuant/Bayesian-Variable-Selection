@@ -1893,3 +1893,10 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - E2b: 4 PASS, 2 not assessable. C0: 2 PASS. Equi: not run.
 - **The merge also brings the engine's T5 visit logging** (v3_core.cpp, v3_engine.h, v3_visit.h; +257 lines, additive). It is off by default, and its output neutrality was validated (hedge 3157634: on vs off identical apart from clock leaves). It is kept for reproducibility of the evidence.
 - **Next:** the T5 paper wording as a separate gated commit (Theory reports which files before touching sections/). /scratch/fb31/t5_exp (12 GB) must be deleted by 2026-12-10 ~23:45 CST (24 h after sign-off).
+
+## 2026-12-10 early — T5 paper wording MERGED; T5 CLOSED; Theory has nothing open
+- **Merged a702f930** (theory/t5-paper-wording): Discussion H1 (sections/06, one-time exception), Intro H2 (sections/01 l.159, one-time exception), new appendix/C_visits.tex (app:visits, ≈1.5 pp, one table) and the main.tex \input. B, B2 and sections/04 are byte-identical.
+  - Gate: non-author Fable 5.2 CP PASS. It recomputed every number from gates.tsv/fits.tsv with no mismatch; the rule is stated before the results; no claim goes beyond the signed dispositions; "locked constant" is absent.
+  - The H1 precision fix ("the check of … passed … it failed") was applied; HQ verified the delta is exactly that sentence.
+  - **HQ's clean build: 169 pp, 0/0/0** (168 plus the new appendix).
+- **T5 is fully closed:** report signed, scratch deleted, paper wording in. Theory has no open work; the optional queue waits for HQ to schedule it.
