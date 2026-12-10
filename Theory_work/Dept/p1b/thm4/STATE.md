@@ -149,3 +149,8 @@ Commit rule: zero-Lean changes land after the manager's OK. Lean-impacting chang
 - B drafts R3 (−8, Lean 0) and R4 (−4, Lean 0; needs A6:lemGauss in the B exceptions) DONE. Each applies alone to main A6, but R3 and R4 do NOT stack on R1+R2 (context or line-ending conflicts). → stacking chore: build branch theory/p1b-thm4-b.
 - HANDOFF_STEPMAP.md (Sonnet) DONE; HANDOFF.md written; both sent to the Theory manager. B stack branch being built (Opus CP, worktree): node:delegated-task:command%3Amcp%3A636e401d-43a2-469a-91e1-78a224dcee75%3Adelegate-task%3A2ebfa6d7-3e3e-4275-b3ba-d06407ffcb61
 - B STACK on origin/theory/p1b-thm4-b: R1 bad273d4 (859), R2 2a9915ea (856), R3 d7191272 (848), R4 2431c4ba (844), record 1695eec2. lockcheck (STEPSTABLE=0) PASS on each; build 177 pp 0/0/0/0, §A.6 pp.128–145. Non-author Fable CT gate launched → `review/R_B_FABLE.md`. HELD for the freeze.
+- Thm 4 cold FINAL PASSED at lean/thm4 d42747274 (job 3169017). Awaiting the verifier and HQ's tag `lean-thm4-original`.
+- B branch: main 7719eae4 merged in (b55cabdf; A6 unchanged by the merge).
+- B GATE `review/R_B_FABLE.md` (non-author Fable CT): R1 PASS, R2 PASS, R3 PASS-WITH-FIXES (2 fixes applied in 49c90ade), R4 PASS. The Lean memos match d42747274 (R2 memo note updated).
+- B final build is running on 49c90ade.
+- theory/p1b-thm4: main merged in as well.
