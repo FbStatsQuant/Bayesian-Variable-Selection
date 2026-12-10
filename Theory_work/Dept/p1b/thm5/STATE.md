@@ -70,3 +70,4 @@ Lock list: v0, `Lean/tasks/THM5/THEORY_LOCKS.md` on origin/lean/thm5 (v1 pending
   - Content: B1, B3, B5; A7:design and (C.4)(g) byte-identical to main; C2 sentence "A1, A3 and A4 (… Steps 1–4 of its proof)".
   - Build 175 pp = main; A7 ends ~0.5 pp earlier. lockcheck PASS with 5 waivers (design now verbatim).
   - Re-gate review: same non-author Fable CT (…94dd218c).
+- B r2 re-gate (Fable CT, non-author): PASS, no required fixes. B r2 is READY and HELD at dd8e7c38; HANDOFF_B updated. Waiting on the Thm 5 PROOF freeze.

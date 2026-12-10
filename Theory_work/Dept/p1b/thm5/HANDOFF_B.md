@@ -18,7 +18,7 @@ trim stage re-proves Design Steps 1–3 by polarisation, B2 returns paired with 
   - Build: 0 errors / 0 undefined references / 0 undefined citations.
   - `tools/lockcheck.sh`: PASS with **five** waivers: `env:A7:lemM`, `env:A7:improve`, `anchor:\item[(E4)]`, `anchor:\item[(E6)]`,
     `span:$\Ps(\mathcal G_n^c)\le4/n+2/\log^2n+2/\log n$` (the improve-rate span). `env:A7:design` **passes** (verbatim).
-  - **REVIEW_Br2: pending** (non-author re-gate review; the manager fills it in). The r1 review (`plan/REVIEW_B.md`) was PASS; of
+  - **REVIEW_Br2: PASS, no required fixes (non-author Fable CT; plan/REVIEW_Br2.md)** (non-author re-gate review; the manager fills it in). The r1 review (`plan/REVIEW_B.md`) was PASS; of
     its items R1 and S1 are carried into r2, N1 and N2 concerned B2 only.
 - **Statement invariant.** `thm:bridge`, `cor:visit`, `rem:search` and every signed text are unchanged: `sections/`, `B_assumptions.tex`
   and `B2_result_remarks.tex` are not in the diff. `A7:design` is byte-identical to main, so lock v1 §5 and the Lean main
