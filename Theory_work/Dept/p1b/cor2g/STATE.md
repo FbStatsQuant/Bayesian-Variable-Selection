@@ -100,3 +100,11 @@ tex/bib only at commit 1 / commit 2, LF line endings (writers' files come back C
   label, tag kept). Big scout cuts skipped because they would change statements the Lean note / Part II Lean cite.
   Review A-RC3 launched. Interface freeze (v5) sent to the Theory manager for relay.
 - Commit-3 review fixes = 877ee3ee. STEP_MAP.md (Sonnet CT). DELIVERY.md written and sent. Final: 187 pp, §A.5 ≈19.1 pp (−3.2), 1,133 lines.
+- RESUMED (Theory manager): rebase onto origin/main 70c94d056 as NEW branch theory/p1b-cor2g-r2 (no force-push; anchor
+  theory/p1b-cor2g @7e1dbf97 untouched). Paper commits c8eb639f8, 5aceba002, 3a5fefe6f, facee96c7, 393c1c6bd (cherry-picked,
+  pod-note files dropped from them) + pod record 54d9797c5. Only conflict: refs.bib end-of-file append (kept main's
+  Oliveira2016 and our BobkovChistyakov2014). Proof files byte-identical to 7e1dbf97.
+- Re-gate: lock_check vs 70c94d056 PASS; stmt_check vs 7e1dbf97 identical; clean build 172 pp (main alone 175), 0/0/0/0;
+  "Label(s) may have changed" and duplicate-destination warnings also on main alone. Gate A (CT Fable, non-author):
+  PASS (GATE_R2_A.md). Gate B Lean correspondence vs origin/lean/p1b-cor2g 43efa33c6 (tag lean-cor2g-short absent):
+  CORRESPONDS-WITH-NOTES, 0 blocking (GATE_R2_B.md).
