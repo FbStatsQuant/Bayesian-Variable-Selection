@@ -1,4 +1,5 @@
 import SmcBvs.Thm5.Measurable
+import SmcBvs.Thm5.Statement
 
 /-!
 # Theorem 5, module C1 (part 2): the island run is jointly measurable in (data, calibration, stream)
@@ -13,7 +14,7 @@ measurability on `Data n p × Calib × (ℕ → ℝ)`.
 
 ## Interface (exported; namespace `SmcBvs.T5`; `ss : SamplerSettings p` fixed throughout)
 * `termsOf D ss c u : List (TerminalRecord p (mStar p ss.B) (calL c))` — the local `terms` of `islandRun`
-  (same `let` chain, verbatim); `islandRun_pipHat_eq` (`rfl`): `PIP̂_{r,j} = (terms.map (hRec … j)).sum / N`;
+  (same `let` chain, verbatim; `islandTerms_eq_termsOf` is `rfl`); `islandRun_pipHat_eq_termsOf` (`rfl`): `PIP̂_{r,j} = (terms.map (hRec … j)).sum / N`;
   `stTOf` (the state after the `T` stages) with `islandRun_Zhat_eq` (`rfl`). When `Thm5/Statement.lean`
   provides `islandTerms`, `islandTerms D ss c u = termsOf D ss c u` is `rfl`.
 * `measurable_termsFun ss G hG` — for every `G : (L : ℕ) → Data n p × Calib → List (TerminalRecord … L) → γ`
@@ -434,7 +435,7 @@ def termsFinish (D : Data n p) (ss : SamplerSettings p) (L : ℕ) (u : ℕ → �
 theorem termsOf_eq_finish (D : Data n p) (ss : SamplerSettings p) (c : Calib) (u : ℕ → ℝ) :
     termsOf D ss c u = termsFinish D ss (calL c) u (dpart (stTOf D ss c u)) := rfl
 
-theorem islandRun_pipHat_eq (D : Data n p) (ss : SamplerSettings p) (c : Calib) (u : ℕ → ℝ) (j : Fin p) :
+theorem islandRun_pipHat_eq_termsOf (D : Data n p) (ss : SamplerSettings p) (c : Calib) (u : ℕ → ℝ) (j : Fin p) :
     (islandRun D ss c u).pipHat j = ((termsOf D ss c u).map (hRec D ss (calL c) j)).sum / calN c := rfl
 
 theorem islandRun_Zhat_eq (D : Data n p) (ss : SamplerSettings p) (c : Calib) (u : ℕ → ℝ) :
@@ -512,7 +513,7 @@ theorem measurable_Zhat (ss : SamplerSettings p) :
 /-- `PIP̂_{r,j}` is jointly measurable in `(D, c, u)`. -/
 theorem measurable_pipHat (ss : SamplerSettings p) (j : Fin p) :
     Measurable fun q : Data n p × Calib × (ℕ → ℝ) => (islandRun q.1 ss q.2.1 q.2.2).pipHat j := by
-  simp only [islandRun_pipHat_eq]
+  simp only [islandRun_pipHat_eq_termsOf]
   exact (measurable_terms_sum ss (fun L x ρs => hRec x.1 ss L j ρs)
     fun L ρs => (measurable_hRec ss L j ρs).comp measurable_fst).div
     ((measurable_from_nat (f := fun k : ℕ => (k : ℝ))).comp (measurable_calN.comp measurable_snd.fst))
@@ -546,6 +547,134 @@ theorem measurable_pipHat_comp (ss : SamplerSettings p) (j : Fin p) {Ω' : Type*
     (hCal : Measurable Cal) (hV : Measurable V) :
     Measurable fun ω => (islandRun (Dat ω) ss (Cal ω) (V ω)).pipHat j := by
   simpa only [Function.comp_def] using (measurable_pipHat (n := n) ss j).comp (hDat.prodMk (hCal.prodMk hV))
+
+/-! ## 5. The same for `islandTerms` (`Thm5/Statement.lean`), and the Statement-level quantities
+
+Consumers should use these: they never mention `termsOf`. -/
+
+theorem islandTerms_eq_termsOf (D : Data n p) (ss : SamplerSettings p) (c : Calib) (u : ℕ → ℝ) :
+    islandTerms D ss c u = termsOf D ss c u := rfl
+
+/-- **Joint measurability of the run** (A7 l.91–108), for the terminal records `islandTerms`. -/
+theorem measurable_islandTermsFun (ss : SamplerSettings p) {γ : Type*} [MeasurableSpace γ]
+    (G : (L : ℕ) → Data n p × Calib → List (TerminalRecord p (mStar p ss.B) L) → γ)
+    (hG : ∀ L ts, Measurable fun x : Data n p × Calib => G L x ts) :
+    Measurable fun q : Data n p × Calib × (ℕ → ℝ) =>
+      G (calL q.2.1) (q.1, q.2.1) (islandTerms q.1 ss q.2.1 q.2.2) := by
+  simp only [islandTerms_eq_termsOf]
+  exact measurable_termsFun ss G hG
+
+/-- Sums over the terminal records `islandTerms`. -/
+theorem measurable_islandTerms_sum (ss : SamplerSettings p)
+    (F : (L : ℕ) → Data n p × Calib → TerminalRecord p (mStar p ss.B) L → ℝ)
+    (hF : ∀ L ρs, Measurable fun x : Data n p × Calib => F L x ρs) :
+    Measurable fun q : Data n p × Calib × (ℕ → ℝ) =>
+      ((islandTerms q.1 ss q.2.1 q.2.2).map (F (calL q.2.1) (q.1, q.2.1))).sum := by
+  simp only [islandTerms_eq_termsOf]
+  exact measurable_terms_sum ss F hF
+
+theorem measurable_islandTermsFun_comp (ss : SamplerSettings p) {Ω' γ : Type*} [MeasurableSpace Ω']
+    [MeasurableSpace γ] (Dat : Ω' → Data n p) (Cal : Ω' → Calib) (V : Ω' → ℕ → ℝ) (hDat : Measurable Dat)
+    (hCal : Measurable Cal) (hV : Measurable V)
+    (G : (L : ℕ) → Data n p × Calib → List (TerminalRecord p (mStar p ss.B) L) → γ)
+    (hG : ∀ L ts, Measurable fun x : Data n p × Calib => G L x ts) :
+    Measurable fun ω => G (calL (Cal ω)) (Dat ω, Cal ω) (islandTerms (Dat ω) ss (Cal ω) (V ω)) := by
+  simp only [islandTerms_eq_termsOf]
+  exact measurable_termsFun_comp ss Dat Cal V hDat hCal hV G hG
+
+theorem measurable_islandTerms_sum_comp (ss : SamplerSettings p) {Ω' : Type*} [MeasurableSpace Ω']
+    (Dat : Ω' → Data n p) (Cal : Ω' → Calib) (V : Ω' → ℕ → ℝ) (hDat : Measurable Dat)
+    (hCal : Measurable Cal) (hV : Measurable V)
+    (F : (L : ℕ) → Data n p × Calib → TerminalRecord p (mStar p ss.B) L → ℝ)
+    (hF : ∀ L ρs, Measurable fun x : Data n p × Calib => F L x ρs) :
+    Measurable fun ω => ((islandTerms (Dat ω) ss (Cal ω) (V ω)).map (F (calL (Cal ω)) (Dat ω, Cal ω))).sum := by
+  simp only [islandTerms_eq_termsOf]
+  exact measurable_terms_sum_comp ss Dat Cal V hDat hCal hV F hF
+
+/-- Composition of a map on `Data n p × Calib × (ℕ → ℝ)` with measurable `(Dat, Cal, V)`. -/
+theorem measurable_comp_run {Ω' γ : Type*} [MeasurableSpace Ω'] [MeasurableSpace γ]
+    {Φ : Data n p × Calib × (ℕ → ℝ) → γ} (hΦ : Measurable Φ) (Dat : Ω' → Data n p) (Cal : Ω' → Calib)
+    (V : Ω' → ℕ → ℝ) (hDat : Measurable Dat) (hCal : Measurable Cal) (hV : Measurable V) :
+    Measurable fun ω => Φ (Dat ω, Cal ω, V ω) :=
+  hΦ.comp (hDat.prodMk (hCal.prodMk hV))
+
+private theorem meas_abs {α : Type*} [MeasurableSpace α] {f : α → ℝ} (hf : Measurable f) :
+    Measurable fun a => |f a| :=
+  continuous_abs.measurable.comp hf
+
+theorem measurable_indZ_comp {α : Type*} [MeasurableSpace α] {zf : α → Finset (Fin p)} (hz : Measurable zf)
+    (j : Fin p) : Measurable fun a => indZ (zf a) j := by
+  unfold indZ
+  exact Measurable.ite (measurableSet_setOfPred.2 ((measurable_finset_mem j).comp hz)) measurable_const
+    measurable_const
+
+/-- The mark `m` of a fixed round record is measurable in the data. -/
+theorem measurable_markRound (ss : SamplerSettings p) (z : Finset (Fin p)) (ρ : RoundRecord p (mStar p ss.B)) :
+    Measurable fun D : Data n p => markRound D ss z ρ := by
+  unfold markRound
+  exact Measurable.iSup fun j =>
+    meas_abs ((measurable_oProb_comp ss j _ measurable_id measurable_const).sub measurable_const)
+
+/-- `e` of a fixed terminal record is measurable in the data. -/
+theorem measurable_eRec (ss : SamplerSettings p) (L : ℕ) (z : Finset (Fin p))
+    (ρs : TerminalRecord p (mStar p ss.B) L) : Measurable fun D : Data n p => eRec D ss L z ρs := by
+  unfold eRec
+  exact (Finset.measurable_sum _ fun v _ => measurable_markRound ss z _).const_mul _
+
+private theorem meas_calN_cast : Measurable fun q : Data n p × Calib × (ℕ → ℝ) => ((calN q.2.1 : ℕ) : ℝ) :=
+  (measurable_from_nat (f := fun k : ℕ => (k : ℝ))).comp (measurable_calN.comp measurable_snd.fst)
+
+/-- `ē_r` at a measurable target `z = zOf(D, c)`. -/
+theorem measurable_eBar (ss : SamplerSettings p) {zOf : Data n p → Calib → Finset (Fin p)}
+    (hz : TargetMeasurable zOf) :
+    Measurable fun q : Data n p × Calib × (ℕ → ℝ) => eBar q.1 ss q.2.1 (zOf q.1 q.2.1) q.2.2 := by
+  have hz' : DMeas fun x : Data n p × Calib => zOf x.1 x.2 := DMeas.of_measurable hz
+  have h := measurable_islandTerms_sum ss (fun L x ρs => eRec x.1 ss L (zOf x.1 x.2) ρs)
+    fun L ρs => hz'.measurable_bind (fun z x => eRec x.1 ss L z ρs)
+      fun z => (measurable_eRec ss L z ρs).comp measurable_fst
+  unfold eBar
+  exact h.div meas_calN_cast
+
+open Classical in
+/-- `ν_r` at a measurable target. -/
+theorem measurable_nuIsland (ss : SamplerSettings p) {zOf : Data n p → Calib → Finset (Fin p)}
+    (hz : TargetMeasurable zOf) :
+    Measurable fun q : Data n p × Calib × (ℕ → ℝ) => nuIsland q.1 ss q.2.1 (zOf q.1 q.2.1) q.2.2 := by
+  have hz' : DMeas fun x : Data n p × Calib => zOf x.1 x.2 := DMeas.of_measurable hz
+  have h := measurable_islandTerms_sum ss
+    (fun L x ρs => if visitRec (zOf x.1 x.2) ρs then (0 : ℝ) else 1)
+    fun L ρs => hz'.measurable_bind (fun z _ => if visitRec z ρs then (0 : ℝ) else 1)
+      fun z => measurable_const
+  unfold nuIsland
+  exact h.div meas_calN_cast
+
+open Classical in
+/-- The island summand of `U` (`Uvis`) at a measurable target. -/
+theorem measurable_UvisSummand (ss : SamplerSettings p) {zOf : Data n p → Calib → Finset (Fin p)}
+    (hz : TargetMeasurable zOf) :
+    Measurable fun q : Data n p × Calib × (ℕ → ℝ) =>
+      ((islandTerms q.1 ss q.2.1 q.2.2).map fun ρs =>
+        if visitRec (zOf q.1 q.2.1) ρs then eRec q.1 ss (calL q.2.1) (zOf q.1 q.2.1) ρs else 0).sum := by
+  have hz' : DMeas fun x : Data n p × Calib => zOf x.1 x.2 := DMeas.of_measurable hz
+  exact measurable_islandTerms_sum ss
+    (fun L x ρs => if visitRec (zOf x.1 x.2) ρs then eRec x.1 ss L (zOf x.1 x.2) ρs else 0)
+    fun L ρs => hz'.measurable_bind (fun z x => if visitRec z ρs then eRec x.1 ss L z ρs else 0)
+      fun z => Measurable.ite (MeasurableSet.const _) ((measurable_eRec ss L z ρs).comp measurable_fst)
+        measurable_const
+
+/-- `Ẑ_r / Z` (the ingredient of `W_r`). -/
+theorem measurable_Zhat_div_Zev (ss : SamplerSettings p) :
+    Measurable fun q : Data n p × Calib × (ℕ → ℝ) => (islandRun q.1 ss q.2.1 q.2.2).Zhat / Zev q.1 :=
+  (measurable_Zhat ss).div (measurable_Zev.comp measurable_fst)
+
+/-- `D_r = max_j |PIP̂_{r,j} − 1{j ∈ z}|` at a measurable target. -/
+theorem measurable_errIsland1 (ss : SamplerSettings p) {zOf : Data n p → Calib → Finset (Fin p)}
+    (hz : TargetMeasurable zOf) :
+    Measurable fun q : Data n p × Calib × (ℕ → ℝ) =>
+      ⨆ j : Fin p, |(islandRun q.1 ss q.2.1 q.2.2).pipHat j - indZ (zOf q.1 q.2.1) j| := by
+  have hz2 : Measurable fun q : Data n p × Calib × (ℕ → ℝ) => zOf q.1 q.2.1 :=
+    (hz : Measurable fun x : Data n p × Calib => zOf x.1 x.2).comp (measurable_fst.prodMk measurable_snd.fst)
+  exact Measurable.iSup fun j => meas_abs ((measurable_pipHat ss j).sub (measurable_indZ_comp hz2 j))
 
 end T5
 end SmcBvs
