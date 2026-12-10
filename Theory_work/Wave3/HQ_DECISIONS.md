@@ -1790,3 +1790,11 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - Any alignment that comes out longer is registered as a PD-T4 documented difference instead.
   - Gate: non-author Fable CT, lockcheck, build, correspondence re-check.
 - To Lean: THEORY_HANDOFF.md at the tag is the early 20-module draft (it lists NormalBridge); update it to the 25-module tree in the doc pass.
+
+## 2026-12-09 night — Thm 5 pre-checked; Pod 6 B r2 correspondence ruling
+- **Thm 5 merged-tree check** (cand-main-thm5 1ee794e9, job 3170606): guard and check PASS. Thm 5 merges on its verifier PASS; check.sh is taken from the candidate.
+- **Pod 6 B r2** (tip 2bc98f71f) vs lean/thm5 a62adb884, non-author Fable CT: 93 steps = 59 SAME, 16 LEAN FINER, 18 DOCUMENTED, 0 MISMATCH. The 3 last-closed mains match the paper.
+  - Ruling: merge right after the Lean Thm 5.
+  - Zero-Lean follow-up B′ aligns F1 (amp1, with the THM5 lead's OK), F2 (lemM via a single Tonelli step) and F4 (C.1 rank-one determinant, if not longer). Any item that comes out longer is registered.
+  - Accept F3 (tool lemma), F5 (one-line sub-steps) and F8 (CP1 encoding; one line in CP1 §1.5).
+  - F6/F7 Lean docstring refreshes, and PD-T5-6 marked superseded, go to the trim/doc pass, not at merge. This is the standing rule: no edits between verifier and freeze.
