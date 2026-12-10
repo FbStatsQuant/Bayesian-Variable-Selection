@@ -728,37 +728,30 @@ contain the weak predictor tends to $0$: $\Pi(1\in S\mid\Dn)=\pi(\{1\})+\pi(\{1,
 \end{proposition}
 
 So the rate $\sqrt{\log n/n}$ of (II-a) cannot be replaced by a faster one for this posterior, also in the
-diverging-multiplier convention (if $r'_n=o(\sqrt{\log n/n})$, choose $a_n\to\infty$ with
-$a_nr'_n=o(\sqrt{\log n/n})$). And since $C_\beta<\sqrt2$ is arbitrary, the first bullet holds for every $c<1$ along some
-sequence of laws satisfying the hypotheses of (II-a): for every choice of the constants with $s_{\Cc}\ge1$, the constant
-$C$ of (II-a) cannot be below $1$ (the example satisfies A3 and A4 with every $A\ge1$, $L\ge1$, A5 with every $c_\psi$
-once $n\ge c_\psi$, and A6 with every $\bar\kappa>0$ once $\beta_n^2\le\bar\kappa$; at the finitely many earlier indices
-the signal can be reduced, which does not affect the conclusion). This is a statement about this posterior on this
-class; no minimax bound for other procedures is claimed.
+diverging-multiplier convention (if $r'_n=o(\sqrt{\log n/n})$, choose $a_n\to\infty$ with $a_nr'_n=o(\sqrt{\log n/n})$).
+And since $C_\beta<\sqrt2$ is arbitrary, the first bullet holds for every $c<1$ along some sequence of laws satisfying
+the hypotheses of (II-a): for every choice of the constants with $s_{\Cc}\ge1$, the constant $C$ of (II-a) cannot be
+below $1$ (the example satisfies A3 and A4 with every $A\ge1$, $L\ge1$, A5 with every $c_\psi$ once $n\ge c_\psi$, and A6
+with every $\bar\kappa>0$ once $\beta_n^2\le\bar\kappa$; at the finitely many earlier indices the signal can be reduced,
+which does not affect the conclusion).
 
 \begin{proof}
-Hypotheses: A9$'$ with residual $\varepsilon$; $\zeta=x$ is standard Gaussian, so A4 holds with $L=1$; $R=I$, so A5
-holds with $c_\psi=1$; $\Var(x^\top\bC)=\beta_n^2\le1$ for $n\ge4$ (A6); A10 with $s_{\Cc}=1$. On a draw with $1\notin S$,
+Hypotheses: A9$'$ with residual $\varepsilon$; $\zeta=x$ is standard Gaussian, so A4 holds with $L=1$; $R=I$, so A5 holds
+with $c_\psi=1$; $\Var(x^\top\bC)=\beta_n^2\le1$ for $n\ge4$ (A6); A10 with $s_{\Cc}=1$. On a draw with $1\notin S$,
 $\delta=(-\beta_n,\beta_2)$ and $\norm\delta_{\rm pr}^2=\beta_n^2+\beta_2^2\ge\beta_n^2=C_\beta^2\ell_n/n\ge
-C_\beta^2\log n/(2n)$. So both bullets follow from $\Pi(1\in S\mid\Dn)\to0$, which we now prove. The argument compares
-each model containing $1$ with the empty model; it treats $\{1\}$ and $\{1,2\}$ at once.
+C_\beta^2\log n/(2n)$. So both bullets follow from $\Pi(1\in S\mid\Dn)\to0$, which we now prove.
 
 \emph{Notation.} Almost surely no column is constant and the response is not constant; $n\ge4$, so $K=2$ and $\Om$
-consists of the four subsets, with $\varpi(S)\propto1/\binom3{\abs S}$, that is, weights $1,\tfrac13,\tfrac13$ for sizes
-$0,1,2$. Let $a_j=\AfiveCen x_{\cdot j}$, $h_1=a_1/\norm{a_1}$ and $r_{12}=a_1^\top a_2/(\norm{a_1}\norm{a_2})$.
-$Y_c=\beta_na_1+\AfiveCen\varepsilon$. \emph{Facts.} In probability, $\norm{a_j}^2/n\to1$, $r_{12}\to0$,
-$\norm{\AfiveCen\varepsilon}^2/n\to1$ (weak law). Given the design, $h_1^\top\varepsilon\sim\Normal(0,1)$, and for a model
-$S$ of size $k'$, $\norm{P_S\varepsilon}^2\sim\chi^2_{k'}$. Hence
-$\norm{Y_c}^2=\beta_n^2\norm{a_1}^2+2\beta_n\norm{a_1}h_1^\top\varepsilon+\norm{\AfiveCen\varepsilon}^2=n(1+o_P(1))$,
-because $\beta_n^2\norm{a_1}^2=\OP(\ell_n)$.
+consists of the four subsets. Let $a_j=\AfiveCen x_{\cdot j}$, $h_1=a_1/\norm{a_1}$ and $r_{12}=a_1^\top
+a_2/(\norm{a_1}\norm{a_2})$. $Y_c=\beta_na_1+\AfiveCen\varepsilon$. \emph{Facts.} In probability, $\norm{a_j}^2/n\to1$,
+$r_{12}\to0$, $\norm{\AfiveCen\varepsilon}^2/n\to1$ (weak law). Given the design, $h_1^\top\varepsilon\sim\Normal(0,1)$,
+and $\norm{P_S\varepsilon}^2\sim\chi^2_{k'}$ for a model $S$ of size $k'$. For an orthogonal projection $P$ with
+$Pa_1=a_1$ and $P\AfiveCen=P$, $PY_c=\beta_na_1+P\varepsilon$, so $\norm{PY_c}^2=\beta_n^2\norm{a_1}^2+
+2\beta_n\norm{a_1}h_1^\top\varepsilon+\norm{P\varepsilon}^2$. Here $\beta_n^2\norm{a_1}^2/\ell_n\to C_\beta^2$ and the
+cross term is $\OP(\sqrt{\ell_n})$; with $P=\AfiveCen$, $\norm{Y_c}^2=n(1+o_P(1))$.
 
-\emph{Step 1 (the fitted part).} Let $S\ni1$, $k'=\abs S\in\{1,2\}$. Since $a_1$ lies in the span of $X_S$ and
-$P_S\AfiveCen=P_S$, $P_SY_c=\beta_na_1+P_S\varepsilon$, so
-\[
-  \norm{P_SY_c}^2=\beta_n^2\norm{a_1}^2+2\beta_n\norm{a_1}\,h_1^\top\varepsilon+\norm{P_S\varepsilon}^2 .
-\]
-Here $\beta_n^2\norm{a_1}^2/\ell_n\to C_\beta^2$, the cross term is $\OP(\sqrt{\ell_n})$ and the last term is $\OP(1)$; as
-$\ell_n\to\infty$,
+\emph{Step 1 (the fitted part).} Let $S\ni1$, $k'=\abs S\in\{1,2\}$. As $a_1$ lies in the span of $X_S$ and
+$P_S\AfiveCen=P_S$, the expansion of Facts holds with $P=P_S$; its last term is $\OP(1)$, so, as $\ell_n\to\infty$,
 \begin{equation}\label{A5:fitted}
   \norm{P_SY_c}^2/\ell_n\longrightarrow C_\beta^2\qquad\text{in probability.}
 \end{equation}
@@ -770,26 +763,23 @@ Put $t_S=\norm{P_SY_c}^2/\norm{Y_c}^2=\norm{P_S\ty}^2/(n-1)$; then $t_S=\OP(\ell
   +\nu\log\frac{2b_0+Q_\emptyset}{2b_0+Q_S},\qquad Q_\emptyset=n-1 .
 \]
 \begin{itemize}
-  \item \emph{Prior.} $\varpi(S)/\varpi(\emptyset)=\tfrac13$ for $k'=1$ and for $k'=2$.
-  \item \emph{Determinant.} $\Afivedet_S=\prod_l\{(n+1)\lambda_l+1\}/(\lambda_l+1)$ over the eigenvalues of $G_S$
-    (definition of $\Afivedet_S$ and the spectral theorem). They are $n-1$ for $k'=1$ and $(n-1)(1\pm r_{12})$ for
-    $k'=2$, all at least $(n-1)/2\ge1$ with probability tending to one; then each factor is at least
+  \item \emph{Prior.} $\varpi(S)\propto1/\binom3{\abs S}$, so $\varpi(S)/\varpi(\emptyset)=\tfrac13$ for $k'\in\{1,2\}$.
+  \item \emph{Determinant.} $\Afivedet_S=\prod_l\{(n+1)\lambda_l+1\}/(\lambda_l+1)$ over the eigenvalues $\lambda_l$ of
+    $G_S$ (definition of $\Afivedet_S$; spectral theorem), which are $n-1$ for $k'=1$ and $(n-1)(1\pm r_{12})$ for
+    $k'=2$. With probability tending to one all are at least $(n-1)/2\ge1$; then each factor is at least
     $(n+1)\lambda_l/(\lambda_l+1)\ge(n+1)/2$, so $-\tfrac12\log\Afivedet_S\le-\tfrac{k'}2\log\tfrac{n+1}2$.
-  \item \emph{Fit.} By Lemma~\ref{A5:Q} (lower bound), $Q_S\ge\norm{(I-P_S)\ty}^2=(n-1)(1-t_S)$, so
-    $(2b_0+Q_\emptyset)/(2b_0+Q_S)\le1/(1-t_S)$. For $u'\in[0,\tfrac12]$, $-\log(1-u')\le u'+u'^2$. So with probability
-    tending to one $\nu\log\{(2b_0+Q_\emptyset)/(2b_0+Q_S)\}\le\nu t_S+\nu t_S^2$, where, by~\eqref{A5:fitted},
-    $\nu t_S=\norm{P_SY_c}^2(n+2a_0)/(2\norm{Y_c}^2)=\tfrac12C_\beta^2\ell_n(1+o_P(1))$ and
-    $\nu t_S^2=\OP(\ell_n^2/n)\to0$.
+  \item \emph{Fit.} By Lemma~\ref{A5:Q} (lower bound), $Q_S\ge\norm{(I-P_S)\ty}^2=(n-1)(1-t_S)$, so the ratio in the last
+    term is at most $1/(1-t_S)$. As $-\log(1-u')\le u'+u'^2$ on $[0,\tfrac12]$, with probability tending to one the last
+    term is at most $\nu t_S+\nu t_S^2$. Here $\nu t_S=\norm{P_SY_c}^2(n+2a_0)/(2\norm{Y_c}^2)=
+    \tfrac12C_\beta^2\ell_n(1+o_P(1))$ by~\eqref{A5:fitted} and Facts, and $\nu t_S^2=\OP(\ell_n^2/n)\to0$.
 \end{itemize}
 As $\ell_n=\log2+\tfrac12\log n$,
 \[
   \log\frac{\pi(S)}{\pi(\emptyset)}\le-\tfrac12\log n\Big(k'-\frac{C_\beta^2}2\Big)+o_P(\log n)\longrightarrow-\infty
-  \quad\text{in probability,}
 \]
-because $C_\beta^2/2<1\le k'$.
+in probability, because $C_\beta^2/2<1\le k'$.
 
-\emph{Conclusion.} $\Pi(1\in S\mid\Dn)=\pi(\{1\})+\pi(\{1,2\})\le\pi(\{1\})/\pi(\emptyset)+\pi(\{1,2\})/\pi(\emptyset)\to0$
-in probability.
+\emph{Conclusion.} $\Pi(1\in S\mid\Dn)=\pi(\{1\})+\pi(\{1,2\})\le\sum_{S\ni1}\pi(S)/\pi(\emptyset)\to0$ in probability.
 \end{proof}
 
 \paragraph{Remark 5 (why $a_n$ must diverge; why (I-b) is not claimed under A8(a) alone).}
