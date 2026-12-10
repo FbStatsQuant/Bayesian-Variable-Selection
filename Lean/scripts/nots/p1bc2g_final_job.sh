@@ -73,8 +73,12 @@ echo "statement_guard.sh exit $G"
 echo "################ check.sh (final mode)"
 time bash scripts/check.sh; C=$?
 echo "check.sh exit $C"
+echo "################ cor2g_closure_guard.sh (statement closure of the 8 Cor 2G mains)"
+bash scripts/cor2g_closure_guard.sh; K=$?
+echo "cor2g_closure_guard.sh exit $K"
+cp .lake/check/cor2g_closure.txt "$SMC_LEAN/logs/p1bc2g-final-$LABEL-$J-cor2g_closure.txt" 2>/dev/null
 cp .lake/check_build.log "$SMC_LEAN/logs/p1bc2g-final-$LABEL-$J-check_build.log" 2>/dev/null
 echo "--- errors in the build log:"; grep -E "^error" .lake/check_build.log | head -40
-echo "SUMMARY $LABEL $HEAD guard=$([[ $G == 0 ]] && echo PASS || echo FAIL) check=$([[ $C == 0 ]] && echo PASS || echo FAIL)"
+echo "SUMMARY $LABEL $HEAD guard=$([[ $G == 0 ]] && echo PASS || echo FAIL) check=$([[ $C == 0 ]] && echo PASS || echo FAIL) closure=$([[ $K == 0 ]] && echo PASS || echo FAIL)"
 echo "end $(date -Is)"
 (( G == 0 && C == 0 ))
