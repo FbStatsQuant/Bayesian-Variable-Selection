@@ -4,7 +4,7 @@
 #   Lean/scripts/nots/iter_request.sh <name> "<lake targets>" [Lean/SmcBvs/.../File.lean ...]
 #     <name>     unique request name, [A-Za-z0-9_-]+, e.g. noise-01 (never reuse a name)
 #     <targets>  space-separated lake targets in ONE quoted argument, e.g. "SmcBvs.Frame.Noise"
-#     files      the .lean files YOU changed (paths under Lean/SmcBvs/); they are overlaid on the warm tree and STAY
+#     files      the .lean files YOU changed (paths under Lean/SmcBvs/, or Lean/SmcBvs.lean); they are overlaid on the warm tree and STAY
 #                there for later requests (yours and other workers'), so send only files you own.
 # It prints the result with the trace/warning noise removed (errors with their goals, failed modules, exit code) and
 # keeps the full log at Lean/.lake/iter_logs/<name>.log. Exit code = the build's exit code (0 = the targets built).
@@ -22,7 +22,7 @@ if (( $# )); then
   rel=()
   for f in "$@"; do
     r="${f#Lean/}"
-    [[ "$r" =~ ^SmcBvs(/[A-Za-z0-9_]+)+\.lean$ && -f "$ROOT/Lean/$r" ]] || { echo "bad or missing file: $f"; exit 2; }
+    [[ "$r" =~ ^SmcBvs(/[A-Za-z0-9_]+)*\.lean$ && -f "$ROOT/Lean/$r" ]] || { echo "bad or missing file: $f"; exit 2; }
     if grep -nE '\b(sorry|admit|native_decide)\b|^\s*axiom\b' "$ROOT/Lean/$r" > /dev/null; then echo "WARNING: $r contains sorry/admit/native_decide/axiom"; fi
     rel+=("$r")
   done

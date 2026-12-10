@@ -7,19 +7,19 @@
 #SBATCH --mem=64G
 #SBATCH --time=04:00:00
 #SBATCH --output=/scratch/fb31/smc_lean/logs/trim-%j.slurm.out
-# SMC Lean SHORT (2026-12-09): statement_guard.sh + check.sh FINAL for one commit, COLD build, staged to node-local
+# SMC Lean TRIM pass (2026-12-09; renamed copy of short_stage_job.sh): statement_guard.sh + check.sh FINAL for one commit, COLD build, staged to node-local
 # /tmp (fresh clone of the commit, copy of the shared toolchain at $ELAN_HOME and of the shared packages), as in
 # verify_fable/vfable_job.sh (Cor 2G verifier; ~18 min cold). The staging dir is deleted on exit. Read-only use of
 # the shared toolchain and packages; never rebuilds Mathlib (aborts instead).
 # Usage (login node: `git -C $SMC_LEAN/<src> fetch origin <branch>` first so <src> has the commit):
-#   nots_submit.sh short_stage_job.sh <src-checkout> <sha> <label>
-# Log: $SMC_LEAN/logs/trim-<label>-<jobid>.out, last lines SUMMARY. Copy of record: Lean/scripts/nots/short_stage_job.sh.
+#   nots_submit.sh trim_stage_job.sh <src-checkout> <sha> <label>
+# Log: $SMC_LEAN/logs/trim-<label>-<jobid>.out, last lines SUMMARY. Copy of record: Lean/scripts/nots/trim_stage_job.sh.
 SRC_CO="${1:?usage}"; WANT="${2:?usage}"; LABEL="${3:?usage}"
 source /scratch/fb31/smc_lean/env.sh
 J=${SLURM_JOB_ID:-nojob}
 LOG="$SMC_LEAN/logs/trim-$LABEL-$J.out"
 exec > "$LOG" 2>&1
-echo "short_stage_job: src $SRC_CO want $WANT label $LABEL job $J host $(hostname) cpus $(nproc) start $(date -Is)"
+echo "trim_stage_job: src $SRC_CO want $WANT label $LABEL job $J host $(hostname) cpus $(nproc) start $(date -Is)"
 echo "ELAN_HOME=$ELAN_HOME"
 [[ "$SRC_CO" =~ ^[A-Za-z0-9_-]+$ && -d "$SMC_LEAN/$SRC_CO/.git" ]] || { echo "ABORT: no checkout $SRC_CO"; exit 2; }
 STAGE=/tmp/smclean-trim-final-$J
