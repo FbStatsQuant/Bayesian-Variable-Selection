@@ -7,8 +7,8 @@ Record of the trim items after the Lean freezes of Theorems 1–5. No statement 
 | # | Branch / item | What | Commits, gate |
 |---|---|---|---|
 | 1 | `lean/doc-pass` | docs and docstrings only (code-identical) | gated tree `09c200cf4`, head `ae1c66f43`; NOTS FINAL `3172555` PASS; merged to main `fef1eaefd` |
-| 2 | `lean/trim-thm12-hb` | file-wide `maxHeartbeats 1000000` removed from `Dist/Tests/Main.lean` (no declaration needs it) | `ec6449d9d`; merged with main `fcef78bf6`; NOTS FINAL `3172957` `<result, filled by the lead>` |
-| 3 | `lean/trim-thm4` | Thm 4 proof modules, parts A–D below | NOTS FINAL `3173204` `<result, filled by the lead>` |
+| 2 | `lean/trim-thm12-hb` | file-wide `maxHeartbeats 1000000` removed from `Dist/Tests/Main.lean` (no declaration needs it) | `ec6449d9d`; merged with main `fcef78bf6`; NOTS FINAL `3172957` PASS; verifier PASS; merged to main `ece0dc14a` |
+| 3 | `lean/trim-thm4` | Thm 4 proof modules, parts A–D below | Lean head `676c6dd01` (on `fef1eaefd`): NOTS FINAL `3173204` PASS; merged with main `ece0dc14a` = gated tree `633cb72aa`: NOTS FINAL `3173464` PASS (guard: 6 signatures, 110 constants identical; 50 mains on the 3 axioms; guard build log kept, 187 modules built) |
 | 4 | Thm 5 PD-T5-6 | no Lean change exists (paper B r2 uses the same rank-one route); closed by the "superseded" mark in item 1 | none |
 
 ### Item 3 (`lean/trim-thm4`, on main `fef1eaefd`)
@@ -36,7 +36,10 @@ Record of the trim items after the Lean freezes of Theorems 1–5. No statement 
 ## Tooling
 
 - `Lean/scripts/statement_diff_scan.py --pod DIR`.
-- NOTS scripts `trim_stage_job.sh`, `trim_iter_job.sh`, `trim_iter_request.sh` (`Lean/scripts/nots/`).
+- NOTS scripts `trim_stage_job.sh`, `trim_iter_job.sh`, `trim_iter_request.sh`, `trim_clean_job.sh` (`Lean/scripts/nots/`).
+- `trim_stage_job.sh` and `short_stage_job.sh` keep the guard's build log (`logs/<prefix>-<label>-<jobid>-guard_build.log`; HQ 12-09).
+- A stage job cancelled while it is still staging leaves its `/tmp` tree (the TERM trap does not get to run): gate `3172895`,
+  cancelled when main moved, left 4.6 GB on bc12u11n2, removed by `trim_clean_job.sh` (job `3173267`). Let a gate finish, or clean after it.
 
 ## For the NEXT doc pass (not done here; `.lean` docstring edits need their own build gate)
 
