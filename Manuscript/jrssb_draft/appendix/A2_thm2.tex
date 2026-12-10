@@ -15,11 +15,11 @@ $M=1$. For $n\ge\max\{3,2s,n_B,n_{C_q+1}\}$, where $n_B$ is the
 concentration threshold of Lemma~\ref{lem:B-des}(P), its failure probability
 is at most $5n^Ae^{-c_2n/L^4}$ by A1--A4. On this event, A6 bounds the
 signal energy, A5 gives the Gram floor $g_0$ on every set of the window $q_n$, and A7$'$(a) gives the signal condition
-of Lemma~\ref{A2:design}(vi): every model that misses a strong predictor and adds at most $j_0$ null predictors loses
+of Lemma~\ref{A2:design}(vi): every model that misses a strong predictor (an index in $J_n$) and adds at most $j_0$ null predictors loses
 a signal of at least $4c\log n$. Under A7$'$(b) every true predictor is strong.
 Part C shows that, for every such fixed design and independent unit Gaussian noise (the frame of Section~\ref{A0r:sec}), the posterior
 mass of the models that miss a strong predictor, and of all wrong models when every true predictor is strong, is at most
-$C_{\rm FD}r_n$ in expectation at each $n\ge n_{\rm FD}$ (Proposition~\ref{A2:FD}); there, the models are split by whether their completion
+$C_{\rm FD}r_n$ in expectation at each $n\ge n_{\rm FD}$ (Proposition~\ref{A2:FD}). In its proof, the models are split by whether their completion
 $S\cup S_0$ fits the window. In Part D, Step 1 removes $\alpha^*$, $\sigma_*$ (Lemma~\ref{A2:invariance}); since the noise is independent of the
 design, Fubini's theorem, Markov's inequality and Lemma~\ref{A2:summaries} then give every clause of Theorem~\ref{thm:select} and Corollary~\ref{cor:fixed};
 four complements follow (the lower bound on the rate, the rule ``$\mathrm{PIP}_j>q$'', the in-probability form and the dependence of the constants).
@@ -67,9 +67,9 @@ If A7$'$(b) holds at this $n$ with this $C_\beta$, then $J_n=S_0$.
 We prove the items in the order of the statement.
 
 \emph{Items (o), (i) and (ii).} Lemma~\ref{lem:B-des} applies at this $n$ with $q=q_n$, which is $q_n(M)$ at $M=1$, and with the deterministic
-$\beta^*$ of the unit-noise problem: the rows are i.i.d. (A1) with positive finite variances (first clause of A4);
-$2\le p\le n^A$ (A3); A4 holds for every $w$ supported on at most $q_n$ predictors; the condition
-$q_n\log(ep/q_n)\le c_2n/L^4$ of its part (P) holds because $n\ge n_B$ and $1\le\sqrt n/\log n$ for $n\ge3$; and $s_0\le q_n$
+$\beta^*$ of the unit-noise problem. Its hypotheses hold: the rows are i.i.d. (A1) with positive finite variances (first clause of A4);
+$2\le p\le n^A$ (A3); and A4 holds for every $w$ supported on at most $q_n$ predictors. The condition
+$q_n\log(ep/q_n)\le c_2n/L^4$ of its part (P) holds because $n\ge n_B$ and $M=1\le\sqrt n/\log n$ for $n\ge3$. Finally, $s_0\le q_n$
 by its part (P$^+$) (A2). Hence (P$^+$) and $p\le n^A$ give (o). On $\mathcal A_n$, its item (i) gives $p_{\rm ret}=p\ge2$ and
 $\operatorname{supp}\theta^*=S_0$; also $s_0\le p$, and $s_0\le s\le\lfloor n/2\rfloor$ since $n\ge2s$; this is (i). Its item (iv), which
 needs $\mathcal E_0$ and A6 only, gives $\|\mu\|^2\le2\bar\kappa(n-1)\le nM_E$ at $\sigma_*=1$; this is (ii).
@@ -100,6 +100,7 @@ $|S\setminus S_0|\le j_0$: $s_0+j_0\le(2A+2)s_0+2\le C_q\log n$, and $|S\cup S_0
 
 \paragraph{Setting of Part C.} We use the fixed design and contrasts of Section~\ref{A0r:sec}, and we write $\pi(S)=\pi_{X,\theta^*,e}(S)$ for the
 model posterior of the data $(X,\ X\theta^*+e)$ and $P_e$, $E_e$ for the law of the noise $e$ and its expectation.
+Recall that $N=n-1$ and $r_n=\sqrt{\log n/n}$.
 On $y_c\ne0$, the score definition and Lemma~\ref{A0r:joint} give, for $S,T\subseteq[p]$,
 \[\frac{\ell(S)}{\ell(T)}=\frac{w(|S|)}{w(|T|)}\Big(\frac{D_T}{D_S}\Big)^{1/2}\Big(\frac{2b+Q^c_T}{2b+Q^c_S}\Big)^\nu,\qquad
 \pi(S)=\frac{\ell(S)}{\sum_\Omega\ell}\le\frac{\ell(S)}{\ell(S_0)}\ \ (S\in\Omega).\tag{C.1}\label{A2:eq:C.1}\]
@@ -130,8 +131,8 @@ with $2\le p\le n^A$ and every $(X,\theta^*,q,J^\circ)\in\mathcal X_n(p)$:
 The rest of Part C proves Proposition~\ref{A2:FD}. Three lemmas prepare the proof: properties of the good event
 (Lemma~\ref{A2:ongood}), the supersets of $S_0$ on the window (Lemma~\ref{A2:supersums}) and a model against its
 completion (Lemma~\ref{A2:sagainst}). Fix $n$, $p$ and $(X,\theta^*,q,J^\circ)\in\mathcal X_n(p)$. By ``for $n\ge n_0$'' we mean for all
-$n$ beyond a threshold that depends only on $(s_0,A,M,g_0,c,C_w)$; the conditions that define $n_0$ are listed once, before
-the proof of Proposition~\ref{A2:FD}. For a model $S$, let $J'(S):=S\setminus S_0$ and $D(S):=S\cup S_0$, its \emph{completion}; it is
+$n$ beyond a threshold that depends only on $(s_0,A,M,g_0,c,C_w)$; the conditions that define $n_0$ are listed once, in
+the paragraph on the threshold $n_0$ below. For a model $S$, let $J'(S):=S\setminus S_0$ and $D(S):=S\cup S_0$, its \emph{completion}; it is
 not empty, and $|D(S)|=s_0+|J'(S)|$. The models are split by whether the completion fits the window, $|D(S)|\le q$: on the
 window every completion has the floor $g_0$, and the others are handled by their prior mass. The constants and sequences are
 \[\begin{gathered}\mathsf B_A:=(3A+5)(s_0+1)+3,\qquad\tau_j:=\mathsf B_A\,j\log n,\qquad c_D=\frac{g_0}{1+g_0},\qquad\bar{\mathsf h}=3(M+1)\Big(1+\frac1{g_0}\Big),\\
@@ -140,6 +141,10 @@ window every completion has the floor $g_0$, and the others are handled by their
 ($\upsilon_n$, $\epsilon_n$, $\varrho_n$ for $n$ with $\delta_n<1$; $c_D$ and $\bar{\mathsf h}$ are those of the frame at
 $\mathsf B=M$). All are deterministic and depend only on $(s_0,A,M,g_0,C_w)$ and $n$; $\delta_n\log n\to0$ and
 $\upsilon_n-1=\frac{1+2a_0+N\delta_n}{N(1-\delta_n)}$, so $\epsilon_n\to0$ and $\varrho_n\to0$.
+
+\paragraph{The threshold $n_0$.} The threshold $n_0$ is the least integer such that every $n\ge n_0$ satisfies the following conditions; each
+depends only on $(s_0,A,M,g_0,c,C_w)$, and each holds for all large $n$:
+\[n\ge\max\{5,\,M+1\};\qquad\delta_n\le\tfrac12;\qquad e^{2\epsilon_n}\le4\ \text{ and }\ \varrho_n\le\tfrac12;\qquad c\log n\le2n .\]
 
 \paragraph{The good event.} The good event is $H:=\mathcal H_{\log n}(q)$ of Lemma~\ref{A0r:noise}: the set of the $e$ with (N1)
 $\big|\|e_c\|^2-N\big|\le2\sqrt{N\log n}+2\log n$ and (N2) $\|P_Te_c\|^2\le(3A+5)|T|\log n+3\log n$ for every $T\subseteq[p]$ with
@@ -161,17 +166,17 @@ $\|P_De_c\|^2\le4C_*\log n$ for every $D\supseteq S_0$ with $|D|\le\min\{q,s_0+j
 \end{lemma}
 
 \begin{proof}
-\emph{Part (a).} The inequality $\delta_n\le\frac12$ is a condition of $n_0$. We have $N\delta_n\ge2\sqrt{N\log n}+2\log n$, because $(3A+5)C_w+5\ge2$ and
+\emph{Item (a).} The inequality $\delta_n\le\frac12$ is a condition of $n_0$. We have $N\delta_n\ge2\sqrt{N\log n}+2\log n$, because $(3A+5)C_w+5\ge2$ and
 $\log n\ge1$; hence (N1) gives $\|e_c\|^2\le N(1+\delta_n)\le\frac32N$. Let $D\supseteq S_0$, $|D|\le q$. Then $1\le|D|\le C_w\log n$
 by (W), so that (N2) gives $\|P_De_c\|^2\le[(3A+5)C_w+3](\log n)^2$; with (N1) and $2\log n\le2(\log n)^2$,
 $\|(I-P_D)e_c\|^2=\|e_c\|^2-\|P_De_c\|^2\ge N-2\sqrt{N\log n}-[(3A+5)C_w+5](\log n)^2=N(1-\delta_n)$.
 
-\emph{Part (b).} The scale part is Lemma~\ref{A0r:noise} at $x=\log n$, $\bar d=q$, $\mathsf B=M$; its condition
+\emph{Item (b).} The scale part is Lemma~\ref{A0r:noise} at $x=\log n$, $\bar d=q$, $\mathsf B=M$; its condition
 $2\sqrt{\log n/N}+\{(3A+5)s_0\log n+5\log n\}/N\le\frac12$ follows from $\delta_n\le\frac12$, as $s_0\le q\le C_w\log n$. By (a),
 $a_D\ge\|(I-P_D)e_c\|^2\ge N/2$, and $a_D\le2b_++\|e_c\|^2\le6b_0(M+1)+\frac32N\le2n$, because $6b_0(M+1)\le\frac12n$ for
 $n\ge M+1$ ($b_0=0.01$).
 
-\emph{Part (c).} Condition (N2) applies, as $1\le|D|\le q$. In the first case, $|D|=s_0+j\le(s_0+1)j$ and $3\le3j$, so that
+\emph{Item (c).} Condition (N2) applies, as $1\le|D|\le q$. In the first case, $|D|=s_0+j\le(s_0+1)j$ and $3\le3j$, so that
 $\|P_De_c\|^2\le[(3A+5)(s_0+1)+3]\,j\log n=\tau_j$. In the second case, $\|P_De_c\|^2\le[(3A+5)(s_0+j_0)+3]\log n$, and
 $(3A+5)(s_0+j_0)+3\le5s_0+9Aj_0+3\le4C_*$; the first step uses $5j_0\le5Aj_0$ and $3As_0\le Aj_0$ (as $j_0\ge3s_0+1$), the
 second $4C_*=20s_0+12Aj_0+12\log(j_0+1)+12$.
@@ -218,7 +223,7 @@ Let $n\ge n_0$, and let $S\subseteq[p]$ with $S\not\supseteq J^\circ$, $|J'(S)|\
 \end{lemma}
 
 \begin{proof}
-Since $S\not\supseteq S_0$, we have $S\subsetneq D$; the column space of $X_{c,S}$ lies in that of $X_{c,D}$, so that $P_D-P_S$ is an orthogonal
+Since $S\not\supseteq J^\circ$ and $J^\circ\subseteq S_0$, we have $S\not\supseteq S_0$ and hence $S\subsetneq D$; the column space of $X_{c,S}$ lies in that of $X_{c,D}$, so that $P_D-P_S$ is an orthogonal
 projection. Let $V_S:=\|(P_D-P_S)y_c\|^2$ and $N_S:=\|(P_D-P_S)e_c\|^2$, and work on $H$. The proof has three steps.
 \emph{Fit.} By (\ref{A2:eq:C.2}) and Pythagoras' theorem, $2b+Q^c_S\ge2b+\|(I-P_S)y_c\|^2=2b+\|(I-P_D)y_c\|^2+V_S=a_D+V_S$, because
 $(I-P_D)y_c=(I-P_D)e_c$ (Lemma~\ref{A0r:comp}(b)); and $2b+Q^c_D\le a_D+\mathsf h$. Hence, with $\mathsf h\le\bar{\mathsf h}$ and
@@ -237,10 +242,6 @@ $\ell(S)/\ell(D)\le e^{2\bar{\mathsf h}}\,n^{s_0(A+1)-4[s_0(A+1)+2]}\le e^{2\bar
 
 \end{proof}
 
-\paragraph{The threshold $n_0$.} The threshold $n_0$ is the least integer such that every $n\ge n_0$ satisfies the following conditions; each
-depends only on $(s_0,A,M,g_0,c,C_w)$, and each holds for all large $n$:
-\[n\ge\max\{5,\,M+1\};\qquad\delta_n\le\tfrac12;\qquad e^{2\epsilon_n}\le4\ \text{ and }\ \varrho_n\le\tfrac12;\qquad c\log n\le2n .\]
-
 \begin{proof}[Proof of Proposition~\ref{A2:FD}]
 Let $n\ge n_0$. By Lemma~\ref{A2:ongood}(b), $y_c\ne0$ and $b_-\le b\le b_+$ on $H$. Let
 \[\mathcal L:=\{S\in\Omega:|D(S)|>q\},\qquad\mathcal U:=\{S\in\Omega:|D(S)|\le q,\ S\not\supseteq J^\circ\}.\]
@@ -252,15 +253,15 @@ Z^{\rm(i)}\le\mathbf 1_{H^c}+\mathbf 1_H\,\pi(\mathcal L)+\mathbf 1_H\,\pi(\math
 
 We bound the terms on the right in turn.
 
-\emph{Sizes.} If $q=p$, the set $\mathcal L$ is empty. Otherwise $2^q\ge n^{s_0(A+1)+1}$ by (W), and every $S\in\mathcal L$ has
+\emph{Large completions ($\mathcal L$).} If $q=p$, the set $\mathcal L$ is empty. Otherwise $2^q\ge n^{s_0(A+1)+1}$ by (W), and every $S\in\mathcal L$ has
 $|S|\ge|D(S)|-s_0>q-s_0\ge0$, so that $\sum_{S\in\mathcal L}w(|S|)\le\sum_{k>q-s_0}\binom pkw(k)\le2^{s_0-q}$ (Lemma~\ref{A0t:weights}(a)).
 Let $\mathcal G\subseteq\mathbb R^N$ consist of the $x$ for which (N1) and (N2) hold with $e_c=x-\mu_c$.
 This set is closed, $\{y_c\in\mathcal G\}=H$, and $b_-\le b_0\|x\|^2/N\le b_+$ throughout $\mathcal G$.
 We apply Lemma~\ref{A0r:test}(c) to $\mathcal L,\mathcal G$ and use $(2p)^{s_0}(n+1)^{s_0/2}\le n^{s_0(A+1)}$:
 \[E_e\big[\mathbf 1_H\,\pi(\mathcal L)\big]\le\mathsf D_n\,2^{s_0-q}\le\frac{2^{s_0+1}\kappa^2}{c_{\rm den}}\,n^{1/2+s_0(A+1)}\,2^{-q}\le\frac{2^{s_0+1}\kappa^2}{c_{\rm den}}\,n^{-1/2},\]
-where $\kappa$ and $c_{\rm den}$ are the constants of Lemma~\ref{A0r:test}; they depend only on $(M,g_0)$.
+where $\mathsf D_n$, $\kappa$ and $c_{\rm den}$ are those of Lemma~\ref{A0r:test}; $\kappa$ and $c_{\rm den}$ depend only on $(M,g_0)$.
 
-\emph{Underfitting.} For $S\in\mathcal U$, we write $\frac{\ell(S)}{\ell(S_0)}=\frac{\ell(S)}{\ell(D)}\cdot\frac{\ell(D)}{\ell(S_0)}$ with
+\emph{Underfitting models ($\mathcal U$).} For $S\in\mathcal U$, we write $\frac{\ell(S)}{\ell(S_0)}=\frac{\ell(S)}{\ell(D)}\cdot\frac{\ell(D)}{\ell(S_0)}$ with
 $D=D(S)=S_0\cup J'(S)$, $|J'(S)|\le q-s_0$. A given completion arises from at most $2^{s_0}$ models $S$ (choose $S\cap S_0$). If
 $|J'(S)|\le j_0$, the first factor is at most $e^{2\bar{\mathsf h}}n^{-2}$ on $H$ (Lemma~\ref{A2:sagainst}), and the second factors of
 the distinct completions add up to at most $1+\Xi_{>0}$ (the 1 is for $J'=\emptyset$). If $|J'(S)|>j_0$, the first factor is at
@@ -283,8 +284,8 @@ term is $O(r_n)$ and every other contribution is $O(n^{-1/2})$. Let $C_{\rm FD}$
 \subsubsection{Part D. Proof of Theorem~\ref{thm:select}, Corollary~\ref{cor:fixed} and complements}\label{A2:partD}
 
 Assume A1--A6 with $1\le s_0\le s$, A7$'$(a), and fix $C_\beta>C_{\rm sel}(s,A)$. Part D proceeds as follows: the
-reduction to unit noise (Step~1); the design event, on which the posterior is a fixed-design posterior
-(Steps~2--3); the integration over the design (Step~4); the passage from the expectation to $O_P$
+reduction to unit noise (Step~1); the design event (Step~2); the reduction to the fixed-design posterior
+(Step~3); the integration over the design (Step~4); the passage from the expectation to $O_P$
 (paragraph~(M)); parts~(a) and~(b) of the theorem (Steps~5 and~6); Corollary~\ref{cor:fixed} (Step~7); and the
 complements (Step~8).
 
@@ -299,16 +300,19 @@ $b_j$, $S_0$, the noise law and $\operatorname{Var}(x^\top\beta^*)/\sigma_*^2$),
 whenever it exists; $J_n$ is the same. \emph{From now on $\alpha^*=0$, $\sigma_*=1$}, and $\beta^*$ is the rescaled coefficient.
 
 \emph{Losses.} Let $Z^{(a)}_n:=1-\Pi(S\supseteq J_n\mid D_n)$ and $Z^{(b)}_n:=1-\Pi(S_0\mid D_n)$ on data sets with a defined
-posterior, and $Z^{(a)}_n=Z^{(b)}_n:=1$ on the others (the convention of Section~\ref{sec:set-post}). Both are in $[0,1]$.
+posterior, and $Z^{(a)}_n=Z^{(b)}_n:=1$ on the remaining (excluded) data sets (the convention of Section~\ref{sec:set-post}). Both are in $[0,1]$.
 
-\paragraph{Steps 2--3 (the design event; on it the posterior is a fixed-design posterior).}
+\paragraph{Step 2 (the design event).}
 Let $\mathcal A_n$, $q_n$, $n_B$ and $(M_E,g_0,c)$ be as in Lemma~\ref{A2:design} and before it, and let
 $n\ge\max\{3,2s,n_B,n_{C_q+1}\}$, so that A4 and A5 hold at $n$ on every set of at most $q_n$ predictors and Lemma~\ref{A2:design} gives
 (o), (i)--(iv), (vi), (vii). On $\mathcal A_n$, with $s_0=s_0(n)$ the support size at this $n$ and the class of Part C built with
 the constants $(s_0,A,M_E,g_0,c,C_w)$, $C_w:=C_q+1$:
 \[(X,\theta^*,q_n,J_n)\in\mathcal X_n(p),\qquad\text{and}\qquad J_n=S_0\ \text{ if A7$'$(b) holds at }n .\]
-Indeed, $X$ is centred with $\|x_j\|^2=n-1$, $2\le p\le n^A$ (A3), $|\operatorname{supp}\theta^*|=s_0\le K$ by (i), $J_n\subseteq S_0$,
-(E; $M_E$), (F; $g_0,q_n$), (W), (SIG) for $J^\circ=J_n$ are (ii), (iii), (iv), (vi), and $c>c_0(s,A)\ge L_*(s_0,A)$ by (vi). Also on $\mathcal A_n$, $p_{\rm ret}=p$
+Indeed, $X$ is centred with $\|x_j\|^2=n-1$; $2\le p\le n^A$ (A3); $|\operatorname{supp}\theta^*|=s_0\le K$ by (i); and $J_n\subseteq S_0$.
+The conditions (E; $M_E$), (F; $g_0,q_n$), (W) and (SIG) for $J^\circ=J_n$ are items (ii), (iii), (iv) and (vi), and $c>c_0(s,A)\ge L_*(s_0,A)$ by (vi).
+
+\paragraph{Step 3 (reduction to the fixed-design posterior).}
+On $\mathcal A_n$, we also have $p_{\rm ret}=p$
 and $Cy^r=CX^r\beta^*+Ce=X\theta^*+Ce=C(X\theta^*+e)$: the fixed-design data $(X,\ X\theta^*+e)$ of Part C have the same centred
 response and the same standardised design ($X$, Lemma~\ref{A2:invariance}(ii)). Hence, by Lemma~\ref{A2:invariance}, on $\mathcal A_n\cap\{Cy^r\ne0\}$,
 $\Pi(S\mid D_n)=\pi_{X,\theta^*,e}(S)$ for every $S$; and $\{Cy^r=0\}$ is null. Hence, almost surely on $\mathcal A_n$, the data set
@@ -386,7 +390,7 @@ $(p-s_0)(s_0+1)-(2p-1-s_0)=(s_0-1)(p-s_0-1)\ge0$. Hence $\delta\ge(1-\delta)/\sq
 
 \end{proof}
 
-Take a row with $s_0<p$ and $s_0+1\le\min(p,\lfloor n/2\rfloor)$. On a data set with a non-constant response and no
+Consider an index $n$ with $s_0<p$ and $s_0+1\le\min(p,\lfloor n/2\rfloor)$. On a data set with a non-constant response and no
 predictor dropped, $K=\min(p,\lfloor n/2\rfloor)$, and Lemma~\ref{A2:ratelb} gives $1-\Pi(S_0\mid D_n)\ge1/(1+\sqrt{n+1})$. On $\mathcal A_n$ no
 predictor is dropped, and the response is non-constant almost surely (Steps~2--3), so that
 $E^*\{1-\Pi(S_0\mid D_n)\}\ge P^*(\mathcal A_n)/(1+\sqrt{n+1})$; and $P^*(\mathcal A_n)\ge1-5n^Ae^{-c_2n/L^4}\to1$ along
