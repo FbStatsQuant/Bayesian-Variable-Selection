@@ -140,15 +140,6 @@ $(1-\rho)^2\le2\epsilon^2(1+\rho^2)\le7.76\,\epsilon^2$, so $\abs{1-\rho}\le2.79
 $\abs{\rho^2-1}=\abs{\rho-1}(\rho+1)\le2.79\times2.697\,\epsilon\le8\epsilon$.
 \end{proof}
 
-\begin{lemma}[Paley--Zygmund]\label{A5:PZ}
-If $Y\ge0$ and $0<\E Y^2<\infty$, then $\P(Y>\tfrac12\E Y)\ge(\E Y)^2/(4\E Y^2)$.
-\end{lemma}
-
-\begin{proof}
-By the Cauchy--Schwarz inequality,
-$\E Y=\E[Y\ind{Y\le\frac12\E Y}]+\E[Y\ind{Y>\frac12\E Y}]\le\tfrac12\E Y+\{\E Y^2\,\P(Y>\tfrac12\E Y)\}^{1/2}$.
-\end{proof}
-
 \begin{lemma}[Fourth moment under sub-Gaussianity]\label{A5:M4}
 Let $\xi$ be a random variable with $\E\xi=0$, variance $\varsigma^2$ and $\E e^{t\xi}\le\exp(L^2t^2\varsigma^2/2)$ for all
 $t\in\R$, with $L\ge1$. Then for every $a\in\R$, $\E(a+\xi)^4\le128L^4\{\E(a+\xi)^2\}^2$.
@@ -180,53 +171,43 @@ $\epsilon\le1/29<\tfrac14$, Lemma~\ref{A5:V} gives the variance claim and $4(v+\
 $W=\Delta_g(x)/(4\sigC)$ and $\omega^2=\E W^2$; then $\mathsf a_\mu(x)\le e^{-W^2}$ and, by Lemma~\ref{A5:A},
 $\E\{1-e^{-W^2}\}\le\epsilon^2$. For $t\ge0$, $1-e^{-t}\ge(1-e^{-1})\min\{1,t\}$ (concavity on $[0,1]$, monotonicity
 beyond), so $\E\min\{1,W^2\}\le\epsilon^2/(1-e^{-1})\le1.582\,\epsilon^2$. If $\omega=0$ there is nothing to prove.
-Otherwise, by Lemma~\ref{A5:M4} (with $\xi=w^\top\zeta/(4\sigC)$), $\E W^4\le128L^4\omega^4$, and by Lemma~\ref{A5:PZ}
-with $Y=W^2$, $\P(W^2>\omega^2/2)\ge1/(512L^4)$. Hence $\E\min\{1,W^2\}\ge\min\{1,\omega^2/2\}/(512L^4)$, so
+Otherwise, by Lemma~\ref{A5:M4} (with $\xi=w^\top\zeta/(4\sigC)$), $\E W^4\le128L^4\omega^4$. By the Cauchy--Schwarz
+inequality, $\omega^2\le\tfrac12\omega^2+\E[W^2\ind{W^2>\omega^2/2}]\le\tfrac12\omega^2+\{\E W^4\,\P(W^2>\omega^2/2)\}^{1/2}$,
+so $\P(W^2>\omega^2/2)\ge\omega^4/(4\E W^4)\ge1/(512L^4)$. Hence $\E\min\{1,W^2\}\ge\min\{1,\omega^2/2\}/(512L^4)$, so
 $\min\{1,\omega^2/2\}\le512\times1.582\,L^4\epsilon^2\le810\,L^4\epsilon^2\le810/841<1$. Therefore
 $\omega^2\le1620\,L^4\epsilon^2$ and
 $\E_x\Delta_g^2=16\sigC^2\omega^2\le25920\,L^4\sigC^2\epsilon^2\le(162L^2)^2\sigC^2\epsilon^2$.
 \end{proof}
 
-\begin{lemma}[Small ball under second moments]\label{A5:SB}
-Assume $\E\norm x^2<\infty$ and $\Sigma$ nonsingular. Then $\Gamma\succ0$, and with $\lambda_\Gamma=\lmin(\Gamma)$ there
-are $t_0>0$ and $p_0\in(0,1]$, depending on the law of $x$ only, such that $\P(\abs{h^\top Z}\ge t_0\norm h)\ge p_0$
-for every $h\in\R^{k+1}$.
+\begin{lemma}[Identifiability for a fixed law; uses A8(a)]\label{A5:ID}
+Assume A8(a). For every $\epsilon>0$ there is $\eta(\epsilon)>0$ such that every $(a,b,v)$ with
+$d_H(g,f_0)\le\eta(\epsilon)$ has $\norm{b-\bC}_2\le\epsilon$, $\abs{v-\sigC^2}\le\epsilon$ and
+$\abs{a-\alpha_{\Cc}}\le\epsilon$.
 \end{lemma}
 
 \begin{proof}
-For $h=(h_0,h_1)$, $h^\top\Gamma h=\E(h_0+x^\top h_1)^2=(h_0+m^\top h_1)^2+h_1^\top\Sigma h_1$, which is positive unless
-$h_1=0$ and then $h_0=0$. So $\Gamma\succ0$. Let $\norm h=1$. Choose $\rho_0<\infty$ with
-$\E[\norm Z^2\ind{\norm Z>\rho_0}]\le\lambda_\Gamma/4$ (possible because $\E\norm Z^2<\infty$) and put
-$t_0^2=\lambda_\Gamma/4$. Then
+\emph{Small ball.} For $h=(h_0,h_1)\in\R^{k+1}$, $h^\top\Gamma h=\E(h_0+x^\top h_1)^2=(h_0+m^\top h_1)^2+h_1^\top\Sigma h_1$,
+which is positive unless $h_1=0$ and then $h_0=0$ ($\Sigma$ is nonsingular by A8(a)). So $\Gamma\succ0$; put
+$\lambda_\Gamma=\lmin(\Gamma)$ and $t_0^2=\lambda_\Gamma/4$, and choose $\rho_0<\infty$ with
+$\E[\norm Z^2\ind{\norm Z>\rho_0}]\le\lambda_\Gamma/4$ ($\E\norm Z^2<\infty$ by A8(a)). For $\norm h=1$,
 \[
   \lambda_\Gamma\le\E(h^\top Z)^2\le\frac{\lambda_\Gamma}4+\E\big[(h^\top Z)^2\ind{\norm Z\le\rho_0}\big]
   \le\frac{\lambda_\Gamma}4+t_0^2+\rho_0^2\,\P(\abs{h^\top Z}\ge t_0),
 \]
-so $\P(\abs{h^\top Z}\ge t_0)\ge\lambda_\Gamma/(2\rho_0^2)=:p_0$. The general case follows by homogeneity.
-\end{proof}
+so, with $p_0:=\lambda_\Gamma/(2\rho_0^2)$ and by homogeneity, $\P(\abs{h^\top Z}\ge t_0\norm h)\ge p_0$ for every $h$.
 
-\begin{lemma}[Identifiability for a fixed law; uses A8(a)]\label{A5:ID}
-Assume A8(a), and let $t_0,p_0$ be as in Lemma~\ref{A5:SB}. Put
-$\eta_0=\tfrac12\min\{\tfrac12,\sqrt{(1-e^{-1})p_0}\}$ and $K_0=4\sigC/\{t_0\sqrt{(1-e^{-1})p_0}\}$. For every $(a,b,v)$ with
-$d_H(g,f_0)\le\eta\le\eta_0$,
-\[
-  \norm{b-\bC}_2^2+(a-\alpha_{\Cc})^2\le K_0^2\eta^2,\qquad\abs{v-\sigC^2}\le8\sigC^2\eta .
-\]
-In particular, for every $\epsilon>0$ there is $\eta(\epsilon)>0$ such that $d_H(g,f_0)\le\eta(\epsilon)$ implies
-$\norm{b-\bC}_2\le\epsilon$, $\abs{v-\sigC^2}\le\epsilon$ and $\abs{a-\alpha_{\Cc}}\le\epsilon$: take
-$\eta(\epsilon)=\min\{\eta_0,\epsilon/K_0,\epsilon/(8\sigC^2)\}$.
-\end{lemma}
-
-\begin{proof}
-$\eta\le\tfrac14$, so Lemma~\ref{A5:V} gives the variance bound and $4(v+\sigC^2)\le16\sigC^2$.
+\emph{Identifiability.} Put $\eta_0=\tfrac12\min\{\tfrac12,\sqrt{(1-e^{-1})p_0}\}$ and
+$K_0=4\sigC/\{t_0\sqrt{(1-e^{-1})p_0}\}$, and let $d_H(g,f_0)\le\eta\le\eta_0$. Then $\eta\le\tfrac14$, so
+Lemma~\ref{A5:V} gives $\abs{v-\sigC^2}\le8\sigC^2\eta$ and $4(v+\sigC^2)\le16\sigC^2$.
 $\Delta_g(x)=h^\top Z$ with $h=(a-\alpha_{\Cc},b-\bC)$. By Lemma~\ref{A5:A}, the inequality
-$1-e^{-t}\ge(1-e^{-1})\min\{1,t\}$ and Lemma~\ref{A5:SB},
+$1-e^{-t}\ge(1-e^{-1})\min\{1,t\}$ and the small ball,
 \[
   \eta^2\ge\E_x\Big\{1-\exp\Big(-\frac{(h^\top Z)^2}{16\sigC^2}\Big)\Big\}
   \ge(1-e^{-1})\,p_0\min\Big\{1,\frac{t_0^2\norm h^2}{16\sigC^2}\Big\}.
 \]
 As $\eta^2\le\eta_0^2<(1-e^{-1})p_0$, the minimum is not $1$, so
-$\norm h^2\le16\sigC^2\eta^2/\{(1-e^{-1})p_0t_0^2\}=K_0^2\eta^2$.
+$\norm{b-\bC}_2^2+(a-\alpha_{\Cc})^2=\norm h^2\le16\sigC^2\eta^2/\{(1-e^{-1})p_0t_0^2\}=K_0^2\eta^2$. The lemma follows
+with $\eta(\epsilon)=\min\{\eta_0,\epsilon/K_0,\epsilon/(8\sigC^2)\}$.
 \end{proof}
 
 \subsubsection{Posterior lemmas}\label{A5:post}
@@ -368,18 +349,15 @@ $n^2\operatorname{tr}(\hat D_S^{-1}H_S^{-1}\hat D_S^{-1})\le n^2\abs S/\{(n+1)\l
 $n\ge N_0(\omega)$.
 
 \emph{Step 3 (centre; this is where A8(b) enters).} By~\eqref{A5:exact}, Lemma~\ref{A5:C}(iv) applies with
-$b^\circ=\bC_S$ and the residuals $u_i$. In its second display the last two terms are $O(1/n)$ on $\mathcal O_0$,
-because $A_n^{-1}\to\Sigma_S^{-1}$ and $\hat D_S^2\to\operatorname{diag}(\Sigma_{jj})$ (Lemma~\ref{A5:SL}(a), (e)).
-For the first term, which is $\frac n{n+1}A_n^{-1}\hat c_{Su}$,
-\[
-  (n-1)\hat c_{Su}=\sum_i(x_{iS}-\bar x_S)u_i=\sum_i(x_{iS}-m_S)u_i-n(\bar x_S-m_S)\bar u .
-\]
-The vectors $(x_{iS}-m_S)u_i$ are i.i.d.\ with mean $0$ by~\eqref{A5:normal} and with
-$\E\norm{(x_S-m_S)u}^2\le2\sum_{j\in S}\E(x_j^2u^2)+2\norm{m_S}^2\sigC^2<\infty$ \emph{by A8(b)}. So
-$\E\norm{\sum_i(x_{iS}-m_S)u_i}^2=n\,\E\norm{(x_S-m_S)u}^2$, and by Chebyshev's inequality the sum is $\OP(\sqrt n)$.
-Also $\E\norm{\bar x_S-m_S}^2=\operatorname{tr}(\Sigma_S)/n$ and $\E\bar u^2=\sigC^2/n$ (A8(a)), so
-$n(\bar x_S-m_S)\bar u=\OP(1)$. Hence $\sqrt n\,\hat c_{Su}=\OP(1)$, and therefore
-$n\norm{\hat D_S^{-1}\bar\theta_S-\bC_S}_2^2=\OP(1)$.
+$b^\circ=\bC_S$ and the residuals $u_i$: with $\theta^\circ=\hat D_S\bC_S$,
+$H_S(\bar\theta_S-\theta^\circ)=nX_S^\top u-(G_S+I)\theta^\circ$, and
+$X_S^\top u=(n-1)\hat D_S^{-1}\hat c_{Su}=\hat D_S^{-1}(\sum_ix_{iS}u_i-\bar x_S\sum_iu_i)$. The variables $x_{ij}u_i$
+($j\in S$) and $u_i$ are i.i.d.\ with mean $0$ by~\eqref{A5:normal}; $\Var(u_i)=\sigC^2$, and
+$\E(x_{ij}u_i)^2<\infty$ \emph{by A8(b)}. So by Chebyshev's inequality both sums are $\OP(\sqrt n)$. On $\mathcal O_0$, for $n\ge N_0$, Lemma~\ref{A5:SL}(a), (c) give
+$\bar x_S=O(1)$, $\hat s_j^2\in[\Sigma_{jj}/2,2\Sigma_{jj}]$, $\norm{(G_S+I)\theta^\circ}\le(nk+1)\norm{\theta^\circ}=O(n)$ and
+$H_S\succeq(n+1)\lmin(G_S)I\succeq\tfrac12n^2\lmin(R)I$. Hence $X_S^\top u=\OP(\sqrt n)$,
+$\norm{\bar\theta_S-\theta^\circ}\le2\{n\norm{X_S^\top u}+O(n)\}/\{n^2\lmin(R)\}=\OP(n^{-1/2})$ and
+$n\norm{\hat D_S^{-1}\bar\theta_S-\bC_S}_2^2\le2n\norm{\bar\theta_S-\theta^\circ}^2/\min_j\Sigma_{jj}=\OP(1)$.
 
 \emph{Step 4 (assembly).} By Steps 2--3, $W_{n,S}=\OP(1)$ for each of the finitely many nonempty $S\supseteq T$ (on the
 event $\{n<N_0\}$, whose probability tends to $0$, $W_{n,S}$ may be undefined; this does not affect $\OP$). Let
@@ -475,72 +453,62 @@ $B=\{\norm{\beta-\bC}_{\rm st}>M\sigC/\sqrt n\}$ and Markov's inequality given $
 \end{equation}
 On the other data sets (no defined posterior, or $\pi(T)=0$) put $R_n:=0$; there $\delta_n=1$ and~\eqref{A5:tv} is trivial.
 
-\emph{Step 2 ($R_n=\OP(1)$).} Let $q_n(1)=\min\{\abs{\Cc},\lceil C_q\log n\rceil\}$ with $C_q$ computed at $s_{\Cc}$, and let
-$\mathcal E:=\mathcal E^+_{\rm des}(q_n(1))$ be the design event of Lemma~\ref{lem:B-des} for the candidate problem. Let
-$n\ge\max\{5,2s_{\Cc},n_B(s_{\Cc},A,L),n_{C_q+1},4/\varphi^2\}$. Then the hypotheses of Lemma~\ref{lem:B-des} hold at
-this $n$ (A4 on single candidates and on sets of at most $q_n(1)$ candidates; $\abs T\le s_{\Cc}<C_q\le C_q\log n$ and
-$\abs T\le\abs{\Cc}$, so $\abs T\le q_n(1)$; the condition of its part~(P) is applied with $M=1$; $1\le\sqrt n/\log n$ for
-every $n\ge3$), and by Lemma~\ref{lem:B-des}(P$^+$), (i), (ii), (iv):
-\begin{itemize}
-  \item $\Ps(\mathcal E^c)\le5\abs{\Cc}e^{-c_2n/L^4}\le5n^Ae^{-c_2n/L^4}$ (\textbf{A3}, \textbf{A4}), and $\mathcal E$ is a
-    function of the candidate design only;
-  \item on $\mathcal E$: every column is retained and $\tfrac12\le\hat s_j^2/\Var(x_j)\le2$;
-    $n^{-1}\sum_i(c_a+w^\top\zeta_i)^2\ge\tfrac12\{c_a^2+\Var(w^\top\zeta)\}$ for all $c_a$ and all $w$ supported on $T$; and
-    $\norm\mu^2\le2(n-1)\bar\kappa\sigC^2$ for $\mu:=\AfiveCen\Xr\bC$ (\textbf{A6}).
-\end{itemize}
-Work on $\mathcal E$ with a non-constant response (the response is constant with probability $0$ under A9$'$,
-by Lemma~\ref{A3:R}(a) and~\eqref{T1s:null}). The posterior is defined, $\pret=\abs{\Cc}\ge2$, and
-$\abs T\le s_{\Cc}\le\lfloor n/2\rfloor$, so $T\in\Om$ and $\pi(T)>0$ by (P1).
+\emph{Step 2 ($R_n=\OP(1)$).} Let $q_n(1)=\min\{\abs{\Cc},\lceil C_q\log n\rceil\}$ with $C_q$ computed at $s_{\Cc}$, let
+$\mathcal E:=\mathcal E^+_{\rm des}(q_n(1))$ be the design event of Lemma~\ref{lem:B-des} for the candidate problem, with
+$\bstar=\bC$, and let $n\ge\max\{n_{C_q+1},4,2s_{\Cc},n_B(s_{\Cc},A,L)\}$. Lemma~\ref{lem:B-des} applies at this $n$ (A4
+on sets of at most $q_n(1)$ candidates; $\abs T\le s_{\Cc}<C_q\le C_q\log n$ and $\abs T\le\abs{\Cc}$, so
+$\abs T\le q_n(1)$; part~(P) with $M=1\le\sqrt n/\log n$), and its part~(P$^+$) gives
+$\Ps(\mathcal E^c)\le5\abs{\Cc}e^{-c_2n/L^4}\le5n^Ae^{-c_2n/L^4}$ (\textbf{A3}, \textbf{A4}); $\mathcal E$ depends on the
+candidate design only. Write $k=\abs T$, $\rho=\varphi^2/4$ and $\mu=\AfiveCen\Xr\bC$.
 
-\smallskip\noindent(a) \emph{Floor.} For $\vartheta\in\R^T$ put $w_j=\vartheta_j\sd(x_j)/\hat s_j$. Then
-$X_T\vartheta=\sum_jw_j(\zeta_{\cdot j}-\bar\zeta_j\one)$, so $\vartheta^\top G_T\vartheta=\sum_i(c_a+w^\top\zeta_i)^2$
-with $c_a=-w^\top\bar\zeta$, which is at least
-$\tfrac n2\Var(w^\top\zeta)=\tfrac n2w^\top R_Tw\ge\tfrac n2\varphi^2\norm w^2\ge\tfrac n4\varphi^2\norm\vartheta^2$, by
-\textbf{A7$'$(a)} with $J=\emptyset$ and $\sd(x_j)^2/\hat s_j^2\ge\tfrac12$. So
-$\lmin(G_T)\ge n\varphi^2/4\ge1$ (as $n\ge4/\varphi^2$).
+\smallskip\noindent(a) \emph{Design.} On $\mathcal E$: every column is retained and $\tfrac12\le\hat s_j^2/\Var(x_j)\le2$,
+so $\norm{X_j}^2=n-1$ (Lemma~\ref{lem:B-des}(i)); $\lmin(G_T)\ge\tfrac n4\lmin\{\Corr(x_T)\}\ge(n-1)\rho$
+(Lemma~\ref{lem:B-gram}; \textbf{A7$'$(a)} with $J=\emptyset$); and $\norm\mu^2\le2(n-1)\bar\kappa\sigC^2$
+(Lemma~\ref{lem:B-des}(iv), \textbf{A6}).
 
-\smallskip\noindent(b) \emph{Reduction to standardised coordinates.} Let $\theta^\circ=\hat D_T\bC_T$. On $S=T$,
-$\sd(x_j)(\beta_j-\bC_j)=(\theta_j-\theta^\circ_j)\sd(x_j)/\hat s_j$, so
-$\norm{\beta-\bC}_{\rm st}^2\le2\norm{\theta-\theta^\circ}_2^2$. By Lemma~\ref{A5:C}(ii) (for $\theta$) and
-Lemma~\ref{A5:C}(iv) with~\eqref{A5:exact},
+\smallskip\noindent(b) \emph{Noise event.} By \textbf{A9$'$}, given the candidate design, $u=(u_1,\dots,u_n)$ is
+$\Normal(0,\sigC^2I_n)$. For a design in $\mathcal E$ and $t>0$, let $\mathcal N_t$ be the event that
+$(X_j^\top u)^2\le2t\sigC^2(n-1)$ for every $j\in T$ and $\norm{\AfiveCen u}^2\le\sigC^2\{2(n-1)+3t\}$. Given the design,
+$X_j^\top u\sim\Normal(0,\sigC^2(n-1))$, so each of the first $k$ inequalities fails with probability at most $2e^{-t}$
+(Lemma~\ref{A2:scalar}(i)); $\AfiveCen$ is an orthogonal projection of rank $n-1$, so $\norm{\AfiveCen u}^2/\sigC^2$ is
+$\chi^2_{n-1}$ and the last fails with probability at most $e^{-t}$ (Lemma~\ref{A2:chisq}(a)). As $k\le s_{\Cc}$
+(\textbf{A10}), $\Ps(\mathcal N_t^c\mid\text{design})\le(2+2s_{\Cc})e^{-t}$.
+
+\smallskip\noindent(c) \emph{Bound on the event.} On $\mathcal E\cap\mathcal N_t$ with a non-constant response, the
+posterior is defined, $\pret=\abs{\Cc}\ge2$ and $k\le s_{\Cc}\le\lfloor n/2\rfloor$, so $T\in\Om$ and $\pi(T)>0$ (P1). Put
+$\theta^\circ=\hat D_T\bC_T$, $\vartheta=\theta^\circ/\sigC$, $z=(\bar\theta_T-\theta^\circ)/\sigC$, $g=X_T^\top u/\sigC$
+and $\Lambda=\lmin(H_T)=(n+1)\lmin(G_T)+1\ge(n^2-1)\rho\ge n^2\rho/2$. As $\bC$ vanishes off $T$, $X_T\theta^\circ=\mu$, so by (a)
+$(n-1)\rho\norm\vartheta^2\le\vartheta^\top G_T\vartheta=\norm\mu^2/\sigC^2\le2(n-1)\bar\kappa$; and
+$\norm g^2\le2tk(n-1)\le2s_{\Cc}tn$. \emph{Centre.} By Lemma~\ref{A5:C}(iv) with~\eqref{A5:exact},
+$H_Tz=ng-(G_T+I)\vartheta$. As $H_T/(n+1)=G_T+I/(n+1)$, $w:=z+\vartheta/(n+1)$ has $H_Tw=ng-\tfrac n{n+1}\vartheta$, so
+$\Lambda^2\norm w^2\le\norm{H_Tw}^2\le2n^2\norm g^2+2\norm\vartheta^2$. With $\norm z^2\le2\norm w^2+2\norm\vartheta^2/(n+1)^2$
+and $n/(n+1)^2\le\tfrac14$,
 \[
-  \E[\norm{\theta-\theta^\circ}^2\mid T,\Dn]=\norm{\bar\theta_T-\theta^\circ}^2+\E[v\mid T,\Dn]\,n\operatorname{tr}H_T^{-1},\qquad
-  \bar\theta_T-\theta^\circ=nH_T^{-1}X_T^\top u-H_T^{-1}(G_T+I)\theta^\circ .
+  n\norm z^2\le\frac{4n^3\norm g^2+4n\norm\vartheta^2}{\Lambda^2}+\frac{2n\norm\vartheta^2}{(n+1)^2}
+  \le\frac{32s_{\Cc}t}{\rho^2}+\frac{32\bar\kappa}{\rho^3}+\frac{\bar\kappa}\rho .
 \]
-
-\smallskip\noindent(c) \emph{Sampling error.} By \textbf{A9$'$}, $u=(u_1,\dots,u_n)$ is independent of the candidate
-design, with mean $0$ and covariance $\sigC^2I_n$. So, given the design,
-\[
-  \E\norm{nH_T^{-1}X_T^\top u}^2=\sigC^2n^2\operatorname{tr}(H_T^{-1}G_TH_T^{-1})
-  =\sigC^2\sum_l\frac{n^2\lambda_l}{\{(n+1)\lambda_l+1\}^2}\le\sigC^2\sum_l\frac1{\lambda_l}\le\frac{4s_{\Cc}\sigC^2}{n\varphi^2}
-\]
-($\lambda_l$ the eigenvalues of $G_T$; \textbf{A10} for $\abs T\le s_{\Cc}$).
-
-\smallskip\noindent(d) \emph{Prior shrinkage.} The eigenvalues of $H_T^{-1}(G_T+I)$ are
-$(\lambda_l+1)/\{(n+1)\lambda_l+1\}\le2/(n+1)$, since $\lambda_l\ge1$. By Lemma~\ref{A5:N}(a) with $U=T$,
-\textbf{A7$'$(a)} and \textbf{A6},
-$\norm{\theta^\circ}^2\le2\norm{\bC}_{\rm st}^2\le2\norm{\bC}_{\rm pr}^2/\varphi^2=2\Var(x^\top\bC)/\varphi^2
-\le2\bar\kappa\sigC^2/\varphi^2$. So $\norm{H_T^{-1}(G_T+I)\theta^\circ}^2\le8\bar\kappa\sigC^2/\{(n+1)^2\varphi^2\}$.
-
-\smallskip\noindent(e) \emph{Spread.} $n\operatorname{tr}H_T^{-1}\le n\abs T/\{(n+1)\lmin(G_T)\}\le4s_{\Cc}/(n\varphi^2)$. By
-Lemma~\ref{A5:C}(i), $\E[v\mid T,\Dn]\le2s_y^2$. And $Y_c=\mu+\AfiveCen u$, so given the design
-$\E[(n-1)s_y^2]=\norm\mu^2+\sigC^2(n-1)$ (the cross term has mean $0$, \textbf{A9$'$}), whence
-$\E[s_y^2\mid\text{design}]\le(2\bar\kappa+1)\sigC^2$ on $\mathcal E$ (\textbf{A6}).
-
-\smallskip\noindent(f) \emph{Together.} Given the design, the sampling-error term $nH_T^{-1}X_T^\top u$ has mean $0$ and the
-shrinkage term is fixed, so their cross term has conditional mean $0$ and
-$\Es[\norm{\bar\theta_T-\theta^\circ}^2\mid\text{design}]=\Es\norm{nH_T^{-1}X_T^\top u}^2+\norm{H_T^{-1}(G_T+I)\theta^\circ}^2$.
-Hence, on $\mathcal E$, by (b)--(e),
+\emph{Spread.} $n\operatorname{tr}H_T^{-1}\le nk/\Lambda\le2s_{\Cc}/(n\rho)$ and $\E[v\mid T,\Dn]\le2s_y^2$
+(Lemma~\ref{A5:C}(i)). By~\eqref{A5:exact}, $Y_c=\mu+\AfiveCen u$, so
+$(n-1)s_y^2\le2\norm\mu^2+2\norm{\AfiveCen u}^2$ and, by (a), $\mathcal N_t$ and $n\ge3$, $s_y^2\le(4\bar\kappa+4+3t)\sigC^2$.
+\emph{Together.} On $S=T$, $\sd(x_j)(\beta_j-\bC_j)=(\theta_j-\theta^\circ_j)\sd(x_j)/\hat s_j$, so
+$\norm{\beta-\bC}_{\rm st}^2\le2\norm{\theta-\theta^\circ}^2$ by (a). By Lemma~\ref{A5:C}(ii) for $\theta$, with
+$b^\circ=\theta^\circ$, and the two bounds above, term by term,
 \begin{align*}
-  \Es[R_n\mid\text{design}]&\le\frac{2n}{\sigC^2}\Big\{\frac{4s_{\Cc}\sigC^2}{n\varphi^2}+\frac{8\bar\kappa\sigC^2}{(n+1)^2\varphi^2}
-  +2(2\bar\kappa+1)\sigC^2\cdot\frac{4s_{\Cc}}{n\varphi^2}\Big\}\\
-  &=\frac{8s_{\Cc}}{\varphi^2}+\frac{16n\bar\kappa}{(n+1)^2\varphi^2}+\frac{16(2\bar\kappa+1)s_{\Cc}}{\varphi^2}
-  \le C_R:=\frac{(24+32\bar\kappa)s_{\Cc}+4\bar\kappa}{\varphi^2}
+  R_n&\le\frac{2n}{\sigC^2}\Big\{\norm{\bar\theta_T-\theta^\circ}^2+\E[v\mid T,\Dn]\,n\operatorname{tr}H_T^{-1}\Big\}
+  \le2n\norm z^2+\frac{8s_{\Cc}s_y^2}{\rho\,\sigC^2}\\
+  &\le K(t):=\frac{128s_{\Cc}t}{\rho^2}+\frac{256\bar\kappa}{\rho^3}+\frac{32\bar\kappa+16s_{\Cc}^2(6\bar\kappa+4+3t)}{\rho}.
 \end{align*}
-(since $4n\le(n+1)^2$). Hence $\Es[R_n\ind{\mathcal E}]\le C_R$, and for every $K>0$,
-$\Ps(R_n>K)\le C_R/K+5n^Ae^{-c_2n/L^4}$. So $R_n=\OP(1)$: given $\varepsilon>0$, take $K_\varepsilon=2C_R/\varepsilon$
-and $n$ so large that $5n^Ae^{-c_2n/L^4}\le\varepsilon/2$. The constant $C_R$ depends only on
-$(s_{\Cc},\bar\kappa,\varphi)$.
+
+\smallskip\noindent(d) \emph{Conclusion.} Given $\varepsilon>0$, put $t_\varepsilon=\max\{1,\log(4(1+s_{\Cc})/\varepsilon)\}$,
+so that $(2+2s_{\Cc})e^{-t_\varepsilon}\le\varepsilon/2$; $K_R:=K(t_\varepsilon)$, of order $\log(1/\varepsilon)$;
+$n_\varepsilon$ the least integer with $5N^Ae^{-c_2N/L^4}\le\varepsilon/2$ for every $N\ge n_\varepsilon$; and
+$n_R:=\max\{4,2s_{\Cc},n_B(s_{\Cc},A,L),n_\varepsilon\}$. $K_R$ and $n_R$ depend only on $(s_{\Cc},A,L,\bar\kappa,\varphi)$
+and $\varepsilon$. Let $n\ge\max\{n_{C_q+1},n_R\}$. The response is constant with probability $0$ (\textbf{A9$'$};
+Lemma~\ref{A3:R}(a) and~\eqref{T1s:null}). Otherwise, by (c), a data set without a defined posterior or with
+$R_n>K_R$ lies in $\mathcal E^c$ or in $\mathcal E\setminus\mathcal N_{t_\varepsilon}$; integrating (b) over the designs
+in $\mathcal E$, this has probability at most $5n^Ae^{-c_2n/L^4}+(2+2s_{\Cc})e^{-t_\varepsilon}\le\varepsilon$. So
+$R_n=\OP(1)$ from the index $\max\{n_{C_q+1},n_R\}$ on. A7$'$(b) is not used; A9$'$ enters through the normality of the
+residual given the design.
 
 \emph{Step 3 (conclusions).} By~\eqref{A5:tv}, $\delta_n=\OP(r_n)$ and Step 2, for every deterministic $a_n\to\infty$,
 $\Pi\{\norm{\beta-\bC}_{\rm st}>a_n\sigC/\sqrt n\mid\Dn\}\le\delta_n+R_n/a_n^2\to0$ in $\Ps$-probability. For the
@@ -558,7 +526,7 @@ reading and its remarks make.
 \paragraph{The reading in words.}
 \emph{Headline and fitted intercept.} The ``in particular'' display of (II-a) is Section~\ref{A5:IIa}. By~\eqref{A5:fit},
 $\E_x\Delta(x)^2$, the mean squared difference at a new $x$ between $\hat a+x^\top\beta$ and the best linear predictor
-$\alpha_{\Cc}+x^\top\bC$, is at most $C_L^2\sigC^2\epsilon_n^2$ on the same posterior event (remark~8). In the setting of
+$\alpha_{\Cc}+x^\top\bC$, is at most $C_L^2\sigC^2\epsilon_n^2$ on the same posterior event (remark~8). In the proof of
 Lemma~\ref{A5:ID}, $\E_x\Delta^2=h^\top\Gamma h\le\lambda_{\max}(\Gamma)K_0^2\eta^2$. So, on the same events, the plug-in
 intercept converges in (I-a), and in (II-a) the fitted mean at $\E x_{\Cc}$ is within $C_L\sigC\epsilon_n$ of its target.
 
@@ -763,11 +731,11 @@ $\Xi_S=\E[\tilde x_S\tilde x_S^\top u^2]$ (entries in $[0,\infty]$ on the diagon
 \begin{proof}
 (a) Lemma~\ref{A5:C}(ii) and Lemma~\ref{A5:SL}(d), (e):
 $n\Cov(\beta_S\mid S,\Dn)=\E[v\mid S,\Dn]\cdot n^2\hat D_S^{-1}H_S^{-1}\hat D_S^{-1}\to\sigC^2\Sigma_S^{-1}$.
-(b) By Lemma~\ref{A5:C}(iv) and the decomposition of Step~3 of Section~\ref{A5:Ib},
+(b) By Lemma~\ref{A5:C}(iv) and $(n-1)\hat c_{Su}=\sum_i\tilde x_{iS}u_i-n(\bar x_S-m_S)\bar u$,
 $\rho_n=\{\tfrac n{n+1}\tfrac n{n-1}A_n^{-1}-\Sigma_S^{-1}\}n^{-1}\sum_i\tilde x_{iS}u_i
 -\tfrac n{n+1}\tfrac n{n-1}A_n^{-1}(\bar x_S-m_S)\bar u+O(1/n)$; under A8(b) the first sum is $\OP(n^{-1/2})$ and its
-coefficient tends to $0$ almost surely, and the second term is $\OP(1/n)$. The covariance of
-$n^{-1}\sum_i\tilde x_{iS}u_i$ is $\Xi_S/n$ (i.i.d., mean $0$ by~\eqref{A5:normal}).
+coefficient tends to $0$ almost surely, and the second term is $\OP(1/n)$ (Chebyshev for $\bar x_S$, $\bar u$).
+The covariance of $n^{-1}\sum_i\tilde x_{iS}u_i$ is $\Xi_S/n$ (i.i.d., mean $0$ by~\eqref{A5:normal}).
 (c) Multiply by $\Sigma_S$ on both sides.
 (d) If $\E(u^2\mid x)=\sigC^2$ then $\Xi_S=\E[\tilde x_S\tilde x_S^\top\E(u^2\mid x)]=\sigC^2\Sigma_S$. Not necessary: let
 $x_1,x_2,x_3$ be independent Rademacher variables, $\xi\sim\Normal(0,1)$ independent of them, and
