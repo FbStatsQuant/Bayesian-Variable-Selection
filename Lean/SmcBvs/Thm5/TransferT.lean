@@ -273,19 +273,29 @@ theorem errPool_le_nu_U {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Samp
         rw [Finset.sum_add_distrib, add_div, ← Finset.sum_div, div_div, mul_comm (calN c : ℝ)]
     _ = nuPool D ss c z u + Uvis D ss c z u := rfl
 
+/-- The test `V e` on records. -/
+def visF {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (L : ℕ) (z : Finset (Fin p))
+    (ρs : TerminalRecord p (mStar p ss.B) L) : ℝ :=
+  if visitRec z ρs then eRec D ss L z ρs else 0
+
+/-- The visit indicator `V` on records. -/
+def visG {p m L : ℕ} (z : Finset (Fin p)) (ρs : TerminalRecord p m L) : ℝ := if visitRec z ρs then 1 else 0
+
+/-- The non-visit indicator `1 - V` on records. -/
+def visN {p m L : ℕ} (z : Finset (Fin p)) (ρs : TerminalRecord p m L) : ℝ := if visitRec z ρs then 0 else 1
+
 /-- The visit share `N⁻¹ ∑_i V_i = 1 - ν_r`. -/
 theorem visit_mean_eq {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (c : Calib) (z : Finset (Fin p))
     (u : ℕ → ℝ) :
-    ((islandTerms D ss c u).map fun ρs => if visitRec z ρs then (1 : ℝ) else 0).sum / calN c =
-      1 - nuIsland D ss c z u := by
+    ((islandTerms D ss c u).map (visG z)).sum / calN c = 1 - nuIsland D ss c z u := by
   have hN : (0 : ℝ) < calN c := by exact_mod_cast calN_pos c
-  have hf : (fun ρs : TerminalRecord p (mStar p ss.B) (calL c) => if visitRec z ρs then (1 : ℝ) else 0) =
-      fun ρs => (fun _ => (1 : ℝ)) ρs - (if visitRec z ρs then (0 : ℝ) else 1) := by
+  have hf : (visG z : TerminalRecord p (mStar p ss.B) (calL c) → ℝ) =
+      fun ρs => (fun _ => (1 : ℝ)) ρs - visN z ρs := by
     funext ρs
+    unfold visG visN
     split_ifs <;> norm_num
-  have hs := lsum_sub (islandTerms D ss c u) (fun _ => (1 : ℝ))
-    (fun ρs => if visitRec z ρs then (0 : ℝ) else 1)
-  unfold nuIsland
+  have hs := lsum_sub (islandTerms D ss c u) (fun _ => (1 : ℝ)) (visN z)
+  show _ = 1 - ((islandTerms D ss c u).map (visN z)).sum / calN c
   rw [hf, hs, lsum_const, islandTerms_length, mul_one, sub_div, div_self hN.ne']
 
 /-! ## 3. Identification of the concrete run -/
@@ -627,28 +637,25 @@ theorem thm_bridge_T3 {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sample
   have hR' : (0 : ℝ) < R := by exact_mod_cast hR
   have hN : (0 : ℝ) < calN c := by exact_mod_cast calN_pos c
   -- the three tests on records
-  let fV : Structure.Record ss c.1 → ℝ := fun ρs => if visitRec z ρs then eRec D ss (calL c) z ρs else 0
-  let gV : Structure.Record ss c.1 → ℝ := fun ρs => if visitRec z ρs then (1 : ℝ) else 0
-  let nV : Structure.Record ss c.1 → ℝ := fun ρs => if visitRec z ρs then (0 : ℝ) else 1
   have hiF : ∀ f : Structure.Record ss c.1 → ℝ, ∀ r, Integrable (fun ω =>
       (Structure.concreteDynamics D hD ss c.1 hK).estimate
         (Structure.islandFlowRun D hD ss H c hK P U hU r) f ω) P :=
     fun f r => estimate_integrable D hD ss H c hK P U hU r f
   have hUeq : ∀ ω, Uvis D ss c z (U ω) = pooled (fun r ω => (Structure.concreteDynamics D hD ss c.1 hK).estimate
-      (Structure.islandFlowRun D hD ss H c hK P U hU r) fV ω) ω := fun ω => by
+      (Structure.islandFlowRun D hD ss H c hK P U hU r) (visF D ss (calL c) z) ω) ω := fun ω => by
     unfold pooled
-    simp only [estimate_eq D hD ss H c hK P U hU _ fV ω]
+    simp only [estimate_eq D hD ss H c hK P U hU _ (visF D ss (calL c) z) ω]
     show (∑ r, visSum D ss c z (U ω r)) / (R * calN c) = (∑ r, visSum D ss c z (U ω r) / calN c) / R
     rw [← Finset.sum_div, div_div, mul_comm (calN c : ℝ)]
   have hνeq : ∀ ω, nuPool D ss c z (U ω) = pooled (fun r ω => (Structure.concreteDynamics D hD ss c.1 hK).estimate
-      (Structure.islandFlowRun D hD ss H c hK P U hU r) nV ω) ω := fun ω => by
+      (Structure.islandFlowRun D hD ss H c hK P U hU r) (visN z) ω) ω := fun ω => by
     unfold pooled
-    simp only [estimate_eq D hD ss H c hK P U hU _ nV ω]
+    simp only [estimate_eq D hD ss H c hK P U hU _ (visN z) ω]
     rfl
   have hVeq : ∀ ω, pooled (fun r ω => (Structure.concreteDynamics D hD ss c.1 hK).estimate
-      (Structure.islandFlowRun D hD ss H c hK P U hU r) gV ω) ω = 1 - nuPool D ss c z (U ω) := fun ω => by
+      (Structure.islandFlowRun D hD ss H c hK P U hU r) (visG z) ω) ω = 1 - nuPool D ss c z (U ω) := fun ω => by
     unfold pooled nuPool
-    simp only [estimate_eq D hD ss H c hK P U hU _ gV ω]
+    simp only [estimate_eq D hD ss H c hK P U hU _ (visG z) ω]
     rw [Finset.sum_congr rfl fun r _ => visit_mean_eq D ss c z (U ω r), Finset.sum_sub_distrib,
       Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one, sub_div, div_self hR'.ne']
   have hpool : ∀ f : Structure.Record ss c.1 → ℝ, Integrable (pooled (fun r ω =>
@@ -656,28 +663,28 @@ theorem thm_bridge_T3 {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sample
         (Structure.islandFlowRun D hD ss H c hK P U hU r) f ω)) P :=
     fun f => (integrable_finsetSum _ fun r _ => hiF f r).div_const _
   have hiU : Integrable (fun ω => Uvis D ss c z (U ω)) P :=
-    (hpool fV).congr (ae_of_all _ fun ω => (hUeq ω).symm)
+    (hpool (visF D ss (calL c) z)).congr (ae_of_all _ fun ω => (hUeq ω).symm)
   have hiν : Integrable (fun ω => nuPool D ss c z (U ω)) P :=
-    (hpool nV).congr (ae_of_all _ fun ω => (hνeq ω).symm)
+    (hpool (visN z)).congr (ae_of_all _ fun ω => (hνeq ω).symm)
   refine ⟨fun ω => Uvis_mem D hD ss c z hR (U ω), fun ω => errPool_le_nu_U D hD ss c z hR (U ω),
     ⟨hiU, hiν, ?_⟩, fun r => ?_⟩
   · have hclaim : ∀ x : Structure.State D,
-        ((Structure.concreteDynamics D hD ss c.1 hK).KT x).mean fV ≤
-          min 1 (((ss.B : ℝ) + 5) * rhoZ D z) * ((Structure.concreteDynamics D hD ss c.1 hK).KT x).mean gV :=
+        ((Structure.concreteDynamics D hD ss c.1 hK).KT x).mean (visF D ss (calL c) z) ≤
+          min 1 (((ss.B : ℝ) + 5) * rhoZ D z) * ((Structure.concreteDynamics D hD ss c.1 hK).KT x).mean (visG z) :=
       fun x => FirstVisit.KT_visit_claim_ite D hD ss hz (glL c.1) x.val
     have hb := T5.T3_pooled (Structure.concreteDynamics D hD ss c.1 hK)
       (fun r => Structure.islandFlowRun D hD ss H c hK P U hU r) hclaim
     have hc : (∫ _ : Ω', (1 : ℝ) ∂P) = 1 := by simp
     calc ∫ ω, Uvis D ss c z (U ω) ∂P
         = ∫ ω, pooled (fun r ω => (Structure.concreteDynamics D hD ss c.1 hK).estimate
-            (Structure.islandFlowRun D hD ss H c hK P U hU r) fV ω) ω ∂P :=
+            (Structure.islandFlowRun D hD ss H c hK P U hU r) (visF D ss (calL c) z) ω) ω ∂P :=
           integral_congr_ae (ae_of_all _ hUeq)
       _ ≤ _ := hb
       _ = min 1 (((ss.B : ℝ) + 5) * rhoZ D z) * ∫ ω, (1 - nuPool D ss c z (U ω)) ∂P :=
           congrArg (fun t => min 1 (((ss.B : ℝ) + 5) * rhoZ D z) * t) (integral_congr_ae (ae_of_all _ hVeq))
       _ = (1 - ∫ ω, nuPool D ss c z (U ω) ∂P) * min 1 (((ss.B : ℝ) + 5) * rhoZ D z) := by
           rw [integral_sub (integrable_const 1) hiν, hc, mul_comm]
-  · obtain ⟨h1, h2⟩ := W_mul_mean D hD ss H c hK P U hU r nV
+  · obtain ⟨h1, h2⟩ := W_mul_mean D hD ss H c hK P U hU r (visN z)
     exact ⟨h1, h2.trans_le (FirstVisit.piBar_nonvisit_le' D hD ss z c.1)⟩
 
 end SmcBvs.T5
