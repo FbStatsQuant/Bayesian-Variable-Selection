@@ -63,6 +63,13 @@ import SmcBvs.Thm4.AbstractFeynmanKac
 import SmcBvs.Thm4.ReversibilityCore
 import SmcBvs.Thm4.ListCatCore
 import SmcBvs.Thm4.Invariance
+import SmcBvs.Thm4.Part123Bridge
+import SmcBvs.Thm4.RandomGuardBridge
+import SmcBvs.Thm4.Part5Bridge
+import SmcBvs.Thm4.StreamMachine
+import SmcBvs.Thm4.GlueStreams
+import SmcBvs.Thm4.Structure
+import SmcBvs.Thm4.GlueKernel
 import SmcBvs.Thm5.Statement
 import SmcBvs.Thm5.Proof
 import SmcBvs.Thm5.SelectionInput
