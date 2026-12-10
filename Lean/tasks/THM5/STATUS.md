@@ -19,6 +19,8 @@
 | 18:27–18:35 | HQ: **CP1 FROZEN WITH CHANGES** (D-T5-1, D-T5-8 accepted). Applied R1+R2 (`4eb51d473`): `hP1` local, launch docstring, new mains `thm_bridge_retained`, `rem_search_SP` (17 mains), P3 guard, generic guarded delivery (the last two from the independent fidelity read, reported to HQ for confirmation). NOTS `check.sh --allow-sorry` PASS on `4eb51d473` (warm); cold `3168274` PASS on `3f4cde391`; cold `3168548` on the frozen commit running. THEORY_LOCKS v1 sent. |
 | 18:36 | Launched: nv `NonVacuity` (Opus CT; HQ requirement for FINAL), d1 follow-up (`T5.const_column_prob` for `thm_bridge_retained`), c1 follow-up (lemmas restated for `islandTerms`). |
 
+| 18:36–18:46 | Proved mains wired in `Proof.lean`: `thm_bridge_retained` (d1), `thm_bridge_T4`, `T5`, `C1a`, `rem_search_P2` (a1 `Scoring`). Merged `FirstVisit` (b2) and the c1 follow-up. **Merged `origin/lean/thm4 @ 0171c2339`** (Thm 4 `Structure.lean`, `GlueKernel.lean`; warm-build verified at Thm 4) into `lean/thm5` (`c61311627`) on the THM4 lead's note; relay base = `c61311627`; full warm rebuild running on both queues. Launched t2 `TransferT` (Opus CT), z2a `CertS0` (Opus CP), z2b `CertC2` (Opus CP). SORRY_LIST = 12. |
+
 ## Gate state
 - **CP1: FROZEN WITH CHANGES by HQ.** Frozen headers = `Thm5/Statement.lean` + 17 main headers of `Thm5/Proof.lean` at
   `4eb51d473`. Pending HQ confirmation of the two reviewer-driven changes (P3 guard, generic guarded delivery).
