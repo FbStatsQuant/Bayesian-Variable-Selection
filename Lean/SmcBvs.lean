@@ -89,3 +89,5 @@ import SmcBvs.Thm5.FirstVisit
 import SmcBvs.Thm5.CertS0
 import SmcBvs.Thm5.NonVacuity
 import SmcBvs.Thm5.ImproveBounds
+import SmcBvs.Thm5.CertC2
+import SmcBvs.Thm5.TransferT

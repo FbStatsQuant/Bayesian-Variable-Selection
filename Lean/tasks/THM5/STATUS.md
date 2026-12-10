@@ -24,6 +24,8 @@
 | 18:46–19:15 | Relay stopped for the lead switch (workers' requests queued locally ~29 min). Merged `origin/lean/thm4 @ 96e1b9b6b` (`GlueBackward`: `Wave4.drawBackwardHyp`). |
 | 19:15–19:25 | Relay restarted. Merged `origin/lean/thm4 @ d42747274` (Thm 4 cold FINAL PASS there, includes `origin/main f0b8f9178`) → `2a94c3d65`; relay base = `2a94c3d65`; full warm rebuild on both queues. Cold job `3168548` on the frozen CP1 commit: PASS (recorded in `CP1_thm5.md` §4). t2 told to discharge `H`. Launched d5 `Improve` (Opus CT). |
 
+| 19:25–19:35 | Merged and wired: `CertS0` (z2a: `thm_bridge_S0`, `guarded`, `rem_search`, `rem_search_SP`), `NonVacuity` (nv), `ImproveBounds` (d4), `CertC2` (z2b: `C2i_search`, `C2ii` modulo the C2(i) display), `TransferT` (t2: `thm_bridge_T1`–`T3`, no extra hypothesis). `Proof.lean` builds with **3** `sorry` (`thm_bridge_T_large`, `thm_bridge_C2i`, `cor_visit`). Launched z1 `LargeSample` (Opus CP). Running: d5 `Improve`, c2 `OneIsland`, z1. |
+
 ## Gate state
 - **CP1: FROZEN WITH CHANGES by HQ.** Frozen headers = `Thm5/Statement.lean` + 17 main headers of `Thm5/Proof.lean` at
   `4eb51d473`. Pending HQ confirmation of the two reviewer-driven changes (P3 guard, generic guarded delivery).

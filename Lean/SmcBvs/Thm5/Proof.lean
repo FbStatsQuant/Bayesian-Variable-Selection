@@ -2,6 +2,8 @@ import SmcBvs.Thm5.Statement
 import SmcBvs.Thm5.Design
 import SmcBvs.Thm5.Scoring
 import SmcBvs.Thm5.CertS0
+import SmcBvs.Thm5.CertC2
+import SmcBvs.Thm5.TransferT
 
 /-!
 # Theorem 5 (`thm:bridge`), Corollary 4 (`cor:visit`), Remark `rem:search`: main statements (CP1)
@@ -62,8 +64,8 @@ theorem thm_bridge_T1 {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sample
     -- pooled form
     (∀ a θ : ℝ, 0 < a → 0 < θ →
       P {ω | θ < errPool D ss c z (U ω) ∧ ∀ r, a ≤ Wr D ss c (U ω) r}
-        ≤ ENNReal.ofReal (((ss.B : ℝ) + 5) * deltaZ D z / (a * θ))) := by
-  sorry
+        ≤ ENNReal.ofReal (((ss.B : ℝ) + 5) * deltaZ D z / (a * θ))) :=
+  T5.thm_bridge_T1 D hD ss c hR P hP U hU z hz
 
 /-- **Theorem 5, T(2) (start form).** For every grid and every `N`: `E(1 - W_r)⁺ ≤ π(z) max{o₀(z), ρ_z}` and
 `E|W_r - 1| ≤ 2 π(z) max{o₀(z), ρ_z}`. -/
@@ -74,8 +76,8 @@ theorem thm_bridge_T2 {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sample
     (∀ r, Integrable (fun ω => max (1 - Wr D ss c (U ω) r) 0) P ∧
       ∫ ω, max (1 - Wr D ss c (U ω) r) 0 ∂P ≤ piPost D z * max (o0Z D ss z) (rhoZ D z)) ∧
     (∀ r, Integrable (fun ω => |Wr D ss c (U ω) r - 1|) P ∧
-      ∫ ω, |Wr D ss c (U ω) r - 1| ∂P ≤ 2 * piPost D z * max (o0Z D ss z) (rhoZ D z)) := by
-  sorry
+      ∫ ω, |Wr D ss c (U ω) r - 1| ∂P ≤ 2 * piPost D z * max (o0Z D ss z) (rhoZ D z)) :=
+  T5.thm_bridge_T2 D hD ss c hR P hP U hU z hz
 
 /-- **Theorem 5, T(3) (visit form)**, with the explicit `U = Uvis = (RN)⁻¹ ∑_{r,i} V_i e_i`: `0 ≤ U ≤ 1` and
 `D ≤ ν + U` on every outcome; `E U ≤ (1 - E ν) min{1, (B + 5) ρ_z}`; `E[W_r ν_r] ≤ δ_z`. -/
@@ -89,8 +91,8 @@ theorem thm_bridge_T3 {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sample
       ∫ ω, Uvis D ss c z (U ω) ∂P
         ≤ (1 - ∫ ω, nuPool D ss c z (U ω) ∂P) * min 1 (((ss.B : ℝ) + 5) * rhoZ D z)) ∧
     (∀ r, Integrable (fun ω => Wr D ss c (U ω) r * nuIsland D ss c z (U ω r)) P ∧
-      ∫ ω, Wr D ss c (U ω) r * nuIsland D ss c z (U ω r) ∂P ≤ deltaZ D z) := by
-  sorry
+      ∫ ω, Wr D ss c (U ω) r * nuIsland D ss c z (U ω r) ∂P ≤ deltaZ D z) :=
+  T5.thm_bridge_T3 D hD ss c hR P hP U hU z hz
 
 /-- **Theorem 5, T(4) (best model).** If `π(z) > 1/2` then `HPM = MPM = z`, and for any scored set `Sc ⊆ Ω` with
 `≻`-largest element `Ĥ` (S5; the released or the augmented method): `Ĥ = z` iff `z ∈ Sc`. -/
@@ -264,8 +266,9 @@ theorem thm_bridge_C2i_search (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p 
     (hmap : ∀ n, (Ps n).map (E n).Dat = P n)
     (LS : ∀ n, Ω' n → Finset (Finset (Fin (tr.p n))))
     (hP5 : ∀ n, ∀ ω ∈ (E n).launch, NoImprovementAt ((E n).Dat ω) (LS n ω)) :
-    LaunchNull Ps E (fun n ω => ∃ S ∈ LS n ω, S.card ≤ uCap ∧ ¬ tr.S0 n ⊆ S) := by
-  sorry
+    LaunchNull Ps E (fun n ω => ∃ S ∈ LS n ω, S.card ≤ uCap ∧ ¬ tr.S0 n ⊆ S) :=
+  T5.c2i_search tr P Ps E hDat hmap LS hP5
+    (thm_bridge_C2i.{0} tr P s A L κbar φ Cβ hA hL hκ hφ0 hφ1 hA1 hA2 hs0 hA3 hA4 hA6 hfloor hCβ nβ hβ).1
 
 /-- **Theorem 5, C2(ii) (best model; augmented method, condition AM).** The hypotheses of Theorem 2(b), the floor of
 A7′(a) on the window `max{j₀, 16}`, A7′(b) from `n_β` with `C_β > max{C_sel(s, A), C_cert/φ}`. For every calibration
@@ -292,8 +295,11 @@ theorem thm_bridge_C2ii (s : ℕ) (A L cψ κbar φ Cβ : ℝ) (hA : 1 ≤ A) (h
     (∀ t : ℕ → ℝ, (∀ n, 0 ≤ t n) →
       LaunchNull Ps E (fun n ω => (∃ S ∈ (out n ω).CH, PassH ((E n).Dat ω) S) ∧
         passEV ((E n).Dat ω) ((E n).ss ω) ((E n).Cal ω) ((E n).U ω) (out n ω).hpm (t n) ∧
-        t n + deltaZ ((E n).Dat ω) (tr.S0 n) < |(E n).Zhat ω / Zev ((E n).Dat ω) - 1|)) := by
-  sorry
+        t n + deltaZ ((E n).Dat ω) (tr.S0 n) < |(E n).Zhat ω / Zev ((E n).Dat ω) - 1|)) :=
+  T5.c2ii s A L cψ κbar φ Cβ hA hL hcψ hκ hφ0 hφ1 hCβ tr P hSel nβ hβ Ps E hDat hmap out hOut hAM
+    (thm_bridge_C2i.{0} tr P s A L κbar φ Cβ hA hL hκ hφ0 hφ1 hSel.gl hSel.sparse hSel.s0_pos hSel.dim hSel.subg
+      hSel.snr (fun n J hJ hc => hfloor n J hJ (le_trans hc (le_max_right _ _)))
+      (lt_of_le_of_lt (le_max_right _ _) hCβ) nβ hβ).1
 
 /-! ## Guarded delivery (`04` l.732–743) -/
 
