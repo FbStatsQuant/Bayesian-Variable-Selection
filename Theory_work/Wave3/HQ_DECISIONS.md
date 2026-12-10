@@ -1798,3 +1798,15 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - Zero-Lean follow-up B′ aligns F1 (amp1, with the THM5 lead's OK), F2 (lemM via a single Tonelli step) and F4 (C.1 rank-one determinant, if not longer). Any item that comes out longer is registered.
   - Accept F3 (tool lemma), F5 (one-line sub-steps) and F8 (CP1 encoding; one line in CP1 §1.5).
   - F6/F7 Lean docstring refreshes, and PD-T5-6 marked superseded, go to the trim/doc pass, not at merge. This is the standing rule: no edits between verifier and freeze.
+
+## 2026-12-09 night — Pod 4 B′ MERGED: Thm 4 paper DONE; Fable seats → Claude Personal
+- **Merged 2d1b7d0b** (paper commit 6f8857ee): A6 840 lines, plus one refs.bib entry (VanDerVaart1998, DOI 10.1017/CBO9780511802256).
+  - F1: Lemma 4(b) on the Gibbs-row route, 3 → 2 lines.
+  - F2: Part 5(d) Step 5 by Slutsky, [VanDerVaart1998, Lemma 2.8], verified against the source, 7 → 4 lines.
+  - F3: "≤" at the three uses. The (P3) statement is unchanged and registered as **PD-T4-6** (A3 class).
+  - Gates: non-author Fable PASS-WITH-FIXES (0 blockers); lockcheck PASS. Correspondence vs d4274727: **MISMATCH 3 → 0**; no Thm 5 consumer is affected.
+  - **HQ's clean build: 172 pp, 0/0/0, BibTeX 0 warnings.**
+  - **Thm 4 is complete on the paper side (Phase 1B) and frozen in Lean (lean-thm4-original).** Pod 4 stands down. The Lean P1B Thm 4 trim and the NonVacuity module follow.
+- **Owner order (~20:40 CST): all Fable agents to Claude Personal** (claude-personal, fable-5.2, effort high; fallback Opus 5.5 CP). It supersedes the Fable-CT rule.
+  - HQ switched the THM12 lead. Threads with active turns are switched at turn boundaries by the managers, and the hourly supervision task (updated) checks for stragglers.
+  - Theory reports no Fable left on CT.
