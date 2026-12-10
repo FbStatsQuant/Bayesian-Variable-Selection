@@ -130,8 +130,14 @@ Branch `theory/p1b-cor3` from main 8701b940. Charter: `Theory_work/Dept/p1b/BRIE
      sections/, B, B2 or COR3 Part A.
    - DRAFTED @ 92c5203c: A5 783 → 751 (−32 source lines; 177 pp both, §A.5 still pp.114–126). Done: (II-b) Step 2 −10,
      (I-b) Step 3 −3 (+ N5(b) same-length fix), B1 −8, B2+B3 −11. Skipped: C(ii) as ≤ (N5(a) needs the equality).
-     Splice-build clean. No outside ef to PZ/SB/ID. Lemma numbers shift (Lean cites none). LEAN_MEMO = hand-off memo.
+     Splice-build clean. No outside 
+ef to PZ/SB/ID. Lemma numbers shift (Lean cites none). LEAN_MEMO = hand-off memo.
      Reported to the manager with option B-core only (−13) vs full (−32; recommended). Gate B (Fable CT) running.
+   - Cor 3 Lean verifier PASSED (job 3169736, tree 41ab0e02f). The tag comes after the Cor 2G merge (~20:00–20:30). B-r2 ordered:
+     a NEW branch `theory/p1b-cor3-B-r2` (B rebased on main 70c94d05; no force-push). Fixes: (a) never say A5 is unused (Lean's
+     design_step/ldes_window uses window A5; A7′(b) still unused); (b) a K_R/n_R correspondence TABLE in LEAN_MEMO (paper
+     unchanged); (c) Lean's R is an upper bound of the paper's R_n ("bounded by", never "equal"). Opus CP worker running;
+     then a non-author Fable CT re-gate with (a)–(c) explicit, plus lockcheck and build.
 5. Delivery: —
 
 ## Hard clocks

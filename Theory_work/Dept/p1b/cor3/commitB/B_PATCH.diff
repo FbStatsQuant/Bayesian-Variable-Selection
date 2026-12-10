@@ -1,6 +1,8 @@
---- Manuscript/jrssb_draft/appendix/A5_cor3.tex	2026-12-09 18:50:41.184440200 -0600
-+++ Theory_work/Dept/p1b/cor3/commitB/A5_B.tex	2026-12-09 19:23:00.906314200 -0600
-@@ -140,15 +140,6 @@
+diff --git a/Manuscript/jrssb_draft/appendix/A5_cor3.tex b/Manuscript/jrssb_draft/appendix/A5_cor3.tex
+index 80aa48e05..1c4685276 100644
+--- a/Manuscript/jrssb_draft/appendix/A5_cor3.tex
++++ b/Manuscript/jrssb_draft/appendix/A5_cor3.tex
+@@ -140,15 +140,6 @@ $(1-\rho)^2\le2\epsilon^2(1+\rho^2)\le7.76\,\epsilon^2$, so $\abs{1-\rho}\le2.79
  $\abs{\rho^2-1}=\abs{\rho-1}(\rho+1)\le2.79\times2.697\,\epsilon\le8\epsilon$.
  \end{proof}
  
@@ -16,7 +18,7 @@
  \begin{lemma}[Fourth moment under sub-Gaussianity]\label{A5:M4}
  Let $\xi$ be a random variable with $\E\xi=0$, variance $\varsigma^2$ and $\E e^{t\xi}\le\exp(L^2t^2\varsigma^2/2)$ for all
  $t\in\R$, with $L\ge1$. Then for every $a\in\R$, $\E(a+\xi)^4\le128L^4\{\E(a+\xi)^2\}^2$.
-@@ -180,53 +171,43 @@
+@@ -180,53 +171,43 @@ $\epsilon\le1/29<\tfrac14$, Lemma~\ref{A5:V} gives the variance claim and $4(v+\
  $W=\Delta_g(x)/(4\sigC)$ and $\omega^2=\E W^2$; then $\mathsf a_\mu(x)\le e^{-W^2}$ and, by Lemma~\ref{A5:A},
  $\E\{1-e^{-W^2}\}\le\epsilon^2$. For $t\ge0$, $1-e^{-t}\ge(1-e^{-1})\min\{1,t\}$ (concavity on $[0,1]$, monotonicity
  beyond), so $\E\min\{1,W^2\}\le\epsilon^2/(1-e^{-1})\le1.582\,\epsilon^2$. If $\omega=0$ there is nothing to prove.
@@ -88,7 +90,7 @@
  \end{proof}
  
  \subsubsection{Posterior lemmas}\label{A5:post}
-@@ -368,18 +349,15 @@
+@@ -368,18 +349,15 @@ $n^2\operatorname{tr}(\hat D_S^{-1}H_S^{-1}\hat D_S^{-1})\le n^2\abs S/\{(n+1)\l
  $n\ge N_0(\omega)$.
  
  \emph{Step 3 (centre; this is where A8(b) enters).} By~\eqref{A5:exact}, Lemma~\ref{A5:C}(iv) applies with
@@ -116,7 +118,7 @@
  
  \emph{Step 4 (assembly).} By Steps 2--3, $W_{n,S}=\OP(1)$ for each of the finitely many nonempty $S\supseteq T$ (on the
  event $\{n<N_0\}$, whose probability tends to $0$, $W_{n,S}$ may be undefined; this does not affect $\OP$). Let
-@@ -475,72 +453,62 @@
+@@ -475,72 +453,63 @@ $B=\{\norm{\beta-\bC}_{\rm st}>M\sigC/\sqrt n\}$ and Markov's inequality given $
  \end{equation}
  On the other data sets (no defined posterior, or $\pi(T)=0$) put $R_n:=0$; there $\delta_n=1$ and~\eqref{A5:tv} is trivial.
  
@@ -155,27 +157,6 @@
 -
 -\smallskip\noindent(c) \emph{Sampling error.} By \textbf{A9$'$}, $u=(u_1,\dots,u_n)$ is independent of the candidate
 -design, with mean $0$ and covariance $\sigC^2I_n$. So, given the design,
--\[
--  \E\norm{nH_T^{-1}X_T^\top u}^2=\sigC^2n^2\operatorname{tr}(H_T^{-1}G_TH_T^{-1})
--  =\sigC^2\sum_l\frac{n^2\lambda_l}{\{(n+1)\lambda_l+1\}^2}\le\sigC^2\sum_l\frac1{\lambda_l}\le\frac{4s_{\Cc}\sigC^2}{n\varphi^2}
--\]
--($\lambda_l$ the eigenvalues of $G_T$; \textbf{A10} for $\abs T\le s_{\Cc}$).
--
--\smallskip\noindent(d) \emph{Prior shrinkage.} The eigenvalues of $H_T^{-1}(G_T+I)$ are
--$(\lambda_l+1)/\{(n+1)\lambda_l+1\}\le2/(n+1)$, since $\lambda_l\ge1$. By Lemma~\ref{A5:N}(a) with $U=T$,
--\textbf{A7$'$(a)} and \textbf{A6},
--$\norm{\theta^\circ}^2\le2\norm{\bC}_{\rm st}^2\le2\norm{\bC}_{\rm pr}^2/\varphi^2=2\Var(x^\top\bC)/\varphi^2
--\le2\bar\kappa\sigC^2/\varphi^2$. So $\norm{H_T^{-1}(G_T+I)\theta^\circ}^2\le8\bar\kappa\sigC^2/\{(n+1)^2\varphi^2\}$.
--
--\smallskip\noindent(e) \emph{Spread.} $n\operatorname{tr}H_T^{-1}\le n\abs T/\{(n+1)\lmin(G_T)\}\le4s_{\Cc}/(n\varphi^2)$. By
--Lemma~\ref{A5:C}(i), $\E[v\mid T,\Dn]\le2s_y^2$. And $Y_c=\mu+\AfiveCen u$, so given the design
--$\E[(n-1)s_y^2]=\norm\mu^2+\sigC^2(n-1)$ (the cross term has mean $0$, \textbf{A9$'$}), whence
--$\E[s_y^2\mid\text{design}]\le(2\bar\kappa+1)\sigC^2$ on $\mathcal E$ (\textbf{A6}).
--
--\smallskip\noindent(f) \emph{Together.} Given the design, the sampling-error term $nH_T^{-1}X_T^\top u$ has mean $0$ and the
--shrinkage term is fixed, so their cross term has conditional mean $0$ and
--$\Es[\norm{\bar\theta_T-\theta^\circ}^2\mid\text{design}]=\Es\norm{nH_T^{-1}X_T^\top u}^2+\norm{H_T^{-1}(G_T+I)\theta^\circ}^2$.
--Hence, on $\mathcal E$, by (b)--(e),
 +\emph{Step 2 ($R_n=\OP(1)$).} Let $q_n(1)=\min\{\abs{\Cc},\lceil C_q\log n\rceil\}$ with $C_q$ computed at $s_{\Cc}$, let
 +$\mathcal E:=\mathcal E^+_{\rm des}(q_n(1))$ be the design event of Lemma~\ref{lem:B-des} for the candidate problem, with
 +$\bstar=\bC$, and let $n\ge\max\{n_{C_q+1},4,2s_{\Cc},n_B(s_{\Cc},A,L)\}$. Lemma~\ref{lem:B-des} applies at this $n$ (A4
@@ -206,10 +187,29 @@
 +$H_Tz=ng-(G_T+I)\vartheta$. As $H_T/(n+1)=G_T+I/(n+1)$, $w:=z+\vartheta/(n+1)$ has $H_Tw=ng-\tfrac n{n+1}\vartheta$, so
 +$\Lambda^2\norm w^2\le\norm{H_Tw}^2\le2n^2\norm g^2+2\norm\vartheta^2$. With $\norm z^2\le2\norm w^2+2\norm\vartheta^2/(n+1)^2$
 +and $n/(n+1)^2\le\tfrac14$,
-+\[
+ \[
+-  \E\norm{nH_T^{-1}X_T^\top u}^2=\sigC^2n^2\operatorname{tr}(H_T^{-1}G_TH_T^{-1})
+-  =\sigC^2\sum_l\frac{n^2\lambda_l}{\{(n+1)\lambda_l+1\}^2}\le\sigC^2\sum_l\frac1{\lambda_l}\le\frac{4s_{\Cc}\sigC^2}{n\varphi^2}
 +  n\norm z^2\le\frac{4n^3\norm g^2+4n\norm\vartheta^2}{\Lambda^2}+\frac{2n\norm\vartheta^2}{(n+1)^2}
 +  \le\frac{32s_{\Cc}t}{\rho^2}+\frac{32\bar\kappa}{\rho^3}+\frac{\bar\kappa}\rho .
-+\]
+ \]
+-($\lambda_l$ the eigenvalues of $G_T$; \textbf{A10} for $\abs T\le s_{\Cc}$).
+-
+-\smallskip\noindent(d) \emph{Prior shrinkage.} The eigenvalues of $H_T^{-1}(G_T+I)$ are
+-$(\lambda_l+1)/\{(n+1)\lambda_l+1\}\le2/(n+1)$, since $\lambda_l\ge1$. By Lemma~\ref{A5:N}(a) with $U=T$,
+-\textbf{A7$'$(a)} and \textbf{A6},
+-$\norm{\theta^\circ}^2\le2\norm{\bC}_{\rm st}^2\le2\norm{\bC}_{\rm pr}^2/\varphi^2=2\Var(x^\top\bC)/\varphi^2
+-\le2\bar\kappa\sigC^2/\varphi^2$. So $\norm{H_T^{-1}(G_T+I)\theta^\circ}^2\le8\bar\kappa\sigC^2/\{(n+1)^2\varphi^2\}$.
+-
+-\smallskip\noindent(e) \emph{Spread.} $n\operatorname{tr}H_T^{-1}\le n\abs T/\{(n+1)\lmin(G_T)\}\le4s_{\Cc}/(n\varphi^2)$. By
+-Lemma~\ref{A5:C}(i), $\E[v\mid T,\Dn]\le2s_y^2$. And $Y_c=\mu+\AfiveCen u$, so given the design
+-$\E[(n-1)s_y^2]=\norm\mu^2+\sigC^2(n-1)$ (the cross term has mean $0$, \textbf{A9$'$}), whence
+-$\E[s_y^2\mid\text{design}]\le(2\bar\kappa+1)\sigC^2$ on $\mathcal E$ (\textbf{A6}).
+-
+-\smallskip\noindent(f) \emph{Together.} Given the design, the sampling-error term $nH_T^{-1}X_T^\top u$ has mean $0$ and the
+-shrinkage term is fixed, so their cross term has conditional mean $0$ and
+-$\Es[\norm{\bar\theta_T-\theta^\circ}^2\mid\text{design}]=\Es\norm{nH_T^{-1}X_T^\top u}^2+\norm{H_T^{-1}(G_T+I)\theta^\circ}^2$.
+-Hence, on $\mathcal E$, by (b)--(e),
 +\emph{Spread.} $n\operatorname{tr}H_T^{-1}\le nk/\Lambda\le2s_{\Cc}/(n\rho)$ and $\E[v\mid T,\Dn]\le2s_y^2$
 +(Lemma~\ref{A5:C}(i)). By~\eqref{A5:exact}, $Y_c=\mu+\AfiveCen u$, so
 +$(n-1)s_y^2\le2\norm\mu^2+2\norm{\AfiveCen u}^2$ and, by (a), $\mathcal N_t$ and $n\ge3$, $s_y^2\le(4\bar\kappa+4+3t)\sigC^2$.
@@ -238,12 +238,13 @@
 +Lemma~\ref{A3:R}(a) and~\eqref{T1s:null}). Otherwise, by (c), a data set without a defined posterior or with
 +$R_n>K_R$ lies in $\mathcal E^c$ or in $\mathcal E\setminus\mathcal N_{t_\varepsilon}$; integrating (b) over the designs
 +in $\mathcal E$, this has probability at most $5n^Ae^{-c_2n/L^4}+(2+2s_{\Cc})e^{-t_\varepsilon}\le\varepsilon$. So
-+$R_n=\OP(1)$ from the index $\max\{n_{C_q+1},n_R\}$ on. A7$'$(b) is not used; A9$'$ enters through the normality of the
-+residual given the design.
++$R_n=\OP(1)$ from the index $\max\{n_{C_q+1},n_R\}$ on. \textbf{A5} enters through $n_{C_q+1}$, the onset of the
++candidate A4 and A5 at the window $c=C_q+1$ (Lemma~\ref{lem:B-window}(a)); A7$'$(b) is not used; A9$'$ enters through
++the normality of the residual given the design.
  
  \emph{Step 3 (conclusions).} By~\eqref{A5:tv}, $\delta_n=\OP(r_n)$ and Step 2, for every deterministic $a_n\to\infty$,
  $\Pi\{\norm{\beta-\bC}_{\rm st}>a_n\sigC/\sqrt n\mid\Dn\}\le\delta_n+R_n/a_n^2\to0$ in $\Ps$-probability. For the
-@@ -558,7 +526,7 @@
+@@ -558,7 +527,7 @@ reading and its remarks make.
  \paragraph{The reading in words.}
  \emph{Headline and fitted intercept.} The ``in particular'' display of (II-a) is Section~\ref{A5:IIa}. By~\eqref{A5:fit},
  $\E_x\Delta(x)^2$, the mean squared difference at a new $x$ between $\hat a+x^\top\beta$ and the best linear predictor
@@ -252,7 +253,7 @@
  Lemma~\ref{A5:ID}, $\E_x\Delta^2=h^\top\Gamma h\le\lambda_{\max}(\Gamma)K_0^2\eta^2$. So, on the same events, the plug-in
  intercept converges in (I-a), and in (II-a) the fitted mean at $\E x_{\Cc}$ is within $C_L\sigC\epsilon_n$ of its target.
  
-@@ -763,11 +731,11 @@
+@@ -763,11 +732,11 @@ $\Xi_S=\E[\tilde x_S\tilde x_S^\top u^2]$ (entries in $[0,\infty]$ on the diagon
  \begin{proof}
  (a) Lemma~\ref{A5:C}(ii) and Lemma~\ref{A5:SL}(d), (e):
  $n\Cov(\beta_S\mid S,\Dn)=\E[v\mid S,\Dn]\cdot n^2\hat D_S^{-1}H_S^{-1}\hat D_S^{-1}\to\sigC^2\Sigma_S^{-1}$.

@@ -311,3 +311,8 @@ is larger term by term, as $s_{\Cc}\ge1$.)`
 - B_NOTES page count: the gate's 176 pp (A and B alike) supersedes B_NOTES' 177. The A→B comparison stands (no page change).
 - Lock tooling for B: lockcheck runs with `STEPSTABLE=0` on commit B (scope check only). After B lands, the step-stable
   base moves to post-B automatically (merge-base), so the (II-b) Step 2 letters (a)–(f) → (a)–(d) need no tool edit.
+
+## ERRATUM (manager, after the Lean verifier, 2026-12-09)
+§2 and the summary of this gate say "A5 is unused" in (II-b) Step 2. That is WRONG for the route as formalised. Lean's
+`design_step`/`ldes_window` uses the window A5, and A5 is a standing (II-b) hypothesis. B-r2 (branch
+`theory/p1b-cor3-B-r2`) states where A5 enters. A7′(b) remains unused (D-W3-1 met). This gate is superseded by `GATE_B_R2.md`.

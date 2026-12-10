@@ -20,7 +20,7 @@
 | `A5:ID`: explicit $\eta_0$, $K_0$, $K_0^2\eta^2$ display; "in particular" with $\eta(\epsilon)$ | "for every $\epsilon>0$ there is $\eta(\epsilon)>0$ …" with three bounds ($b$, $v$, intercept $a$); $\eta_0$, $K_0$ moved into the proof | `lemma_A5_ID` has exactly this form minus the intercept (R18) |
 | C(ii) | **unchanged**: (2b) was skipped because N5(a) needs the covariance identity | D-PC1 stays a recorded deviation |
 | (I-b) Step 3: C(iv) 2nd display, $A_n^{-1}\to\Sigma_S^{-1}$, centred scores | C(iv) 1st display (normal equations), floor $H_S\succeq\tfrac12n^2\lmin(R)I$, uncentred Chebyshev on $x_{ij}u_i$ and $u_i$ | = Lean's D-Ib1/D-Ib2 route |
-| (II-b) Step 2: (a) Floor … (f) Together, $C_R$, Markov, $K_\varepsilon=2C_R/\varepsilon$ | (a) Design, (b) Noise event, (c) Bound on the event (Centre/Spread/Together), (d) Conclusion; $K_R=K(t_\varepsilon)=$ `Kdet`, union bound | = Lean's D-W3-1 route (`IIb_STEP2_NOTES.md` §3–4) |
+| (II-b) Step 2: (a) Floor … (f) Together, $C_R$, Markov, $K_\varepsilon=2C_R/\varepsilon$ | (a) Design, (b) Noise event, (c) Bound on the event (Centre/Spread/Together), (d) Conclusion; $K_R=K(t_\varepsilon)$, the same expression as Lean's `Kdet` at $t_\varepsilon$ ($n_R$ differs: see "Constant correspondence"), union bound | = Lean's D-W3-1 route (`IIb_STEP2_NOTES.md` §3–4) |
 
 ## 2. Lean delta
 
@@ -58,7 +58,31 @@
   The paper works on the response scale; Lean works with $\tilde y=Y_c/s_y$. Lean squares the residual,
   $\norm r^2\le3(\dots)$; the paper uses the triangle inequality. The rates are identical.
 - (II-b) Step 2. See `IIb_STEP2_NOTES.md` §6: the paper uses a one-sided $\chi^2$ bound but prints Lean's
-  $(2+2s)e^{-t}$; the paper keeps $\sigma_{\mathcal C}$ rather than reducing to unit noise; $K(t)$ = `Kdet` exactly.
+  $(2+2s)e^{-t}$; the paper keeps $\sigma_{\mathcal C}$ rather than reducing to unit noise; $K(t)$ and `Kdet` are the same
+  expression, but $n_\varepsilon$, $n_R$ and so the starting index differ (next section). The paper bounds its own $R_n$;
+  Lean bounds `RnCoef`, and the paper's $R_n$ is at most `RnCoef` (D-PC1/D-PC2).
+- (II-b) Step 2 uses **A5**. Lean: `TS.PD.design_step` (`ThmS/Design.lean`:97) needs `nWindow … ≤ n`, takes the window
+  form of A5 from it (`window_of_le`) and passes it to `ldes_window` (`Design/BR.lean`:407) as `h2`. Paper: through the
+  index $n_{C_q+1}$, the onset of A4 and A5 at the window; since r2 the end of (d) says so. A7′(b) is not used (both).
+
+## Constant correspondence ($K_R$, $n_R$)
+
+Paper = `appendix/A5_cor3.tex` after r2 (= `commitB/A5_B.tex`). Lean = `origin/lean/cor3` f67c9f81b,
+`Lean/SmcBvs/Cor3/PartIIb.lean` unless another file is named. Notation: $s=s_{\mathcal C}$, $\rho=\varphi^2/4$; Lean
+instantiates `Kdet s M φ0 t` at $M=2\bar\kappa$, $\varphi_0=\varphi/2$, so $q=\varphi_0^2=\rho$.
+
+| object | paper (A5 line) | Lean (declaration : line) | relation |
+|---|---|---|---|
+| $t_\varepsilon$ | $\max\{1,\log(4(1+s)/\varepsilon)\}$ (l.502) | witness of `iib_exists_t` : 984, $\max\{1,\log(4(s+1)/\varepsilon)\}$; used at `RnCoef_isBigO_one` : 1040 | equal |
+| $K(t)$ | $128st/\rho^2+256\bar\kappa/\rho^3+\{32\bar\kappa+16s^2(6\bar\kappa+4+3t)\}/\rho$ (l.499) | `Kdet` : 200, $(128stq+128M+16Mq^2+16s^2(3M+4+3t)q^2)/q^3$ | equal (expand with $q=\rho$, $M=2\bar\kappa$) |
+| $K_R$ | $K(t_\varepsilon)$ (l.503) | `Kdet sC (2*κbar) (φ/2) t` in `RnCoef_isBigO_one` : 1042 | equal as an expression; the paper's $K_R$ bounds the paper's $R_n$, Lean's bounds `RnCoef` $\ge R_n$ |
+| floor | $\lmin(G_T)\ge(n-1)\rho$ (l.465) | `hfl : (n-1)*(φ/2)^2 ≤ lambdaMin …` in `iib_red_bound` : 911 (from `hcl.floor_lam ∅` : 906) | equal |
+| $n_\varepsilon$ | least $n$ with $5N^Ae^{-c_2N/L^4}\le\varepsilon/2$ for all $N\ge n$ (l.504) | `ND` = $\max\{3,N_{\rm des},\lceil2/\varepsilon\rceil+1\}$, witness of `iib_exists_design_onset` : 1002 ($N_{\rm des}$ from `exists_onset_design`, `ThmD/Numeric.lean`:77) | differ; both law-free; paper $\le$ Lean (`ND` has the defining property, and $n_\varepsilon$ is the least such index) |
+| $n_R$ | $\max\{4,2s,n_B(s,A,L),n_\varepsilon\}$ (l.505) | `max (2*sC) (max (nB sC A L) ND)` in `RnCoef_isBigO_one` : 1042 | differ; both law-free; paper $\le\max\{4,\text{Lean}\}$ ($n_B$ is the same: `nB`, `Design/B2.lean`:708) |
+| starting index | $\max\{n_{C_q+1},n_R\}$ (l.510) | `max (nWindow tr sC A L cψ) nR` : 1035 (`nWindow` = $n_{C_q+1}$, `ThmS/Statement.lean`:57) | differ through $n_R$ only |
+
+The signed (II-b) asserts only that law-free $K_R$, $n_R$ **exist** (`04_main_results.tex` l.397–416), so the paper and
+Lean each prove it with their own values, and nothing in the paper changes on this point.
 
 ## 4. Lean-side lines that cite removed labels or replaced wording (`git grep origin/lean/cor3`)
 
@@ -83,6 +107,9 @@
   `E[R_n 1_𝓔] ≤ C_R` and Markov"), `:385–392` (D-W3-1, "the same deterministic sub-bounds (a)–(f)").
 - `Lean/tasks/COR3/PLAN.md:47`: row 3, "`λ_min(G_T) ≥ nφ²/4`, Tonelli expectation `E[R_n · 1_`…".
 - `Lean/tasks/COR3/MEMO_IIb_STEP2.md:132–139`: this was the request memo. It is fulfilled now; nothing to change.
+- Hypothesis lists that omit A5 although the Lean route uses it (docs only): `PartIIb.lean:51` ("A3, the window A4, A6,
+  A7′(a), A9′, A10") and lock rows I23, K19. Suggested: "the window A4 and A5". `MEMO_IIb_STEP2.md:17–20` already
+  lists A5.
 - `THEORY_LOCKS.md` I23, K19, K22 (see `B_NOTES.md` §4).
 
 **Old (I-b) Step 3 wording** ($A_n^{-1}\to\Sigma_S^{-1}$, centred scores):

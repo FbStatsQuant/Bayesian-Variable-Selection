@@ -3,6 +3,10 @@
 **Base:** commit A `Manuscript/jrssb_draft/appendix/A5_cor3.tex` (7a667e7e9; worktree at a56944921, A5 unchanged since).
 **Staged file:** `commitB/A5_B.tex`. **Patch:** `commitB/B_PATCH.diff` (6 hunks). Nothing outside `commitB/` was touched.
 
+**r2 (2026-12-09).** After the Lean verifier's notes, A5 gained one sentence at the end of (II-b) Step 2 (d) (A5 enters
+through $n_{C_q+1}$); `A5_B.tex` is now 752 lines and `B_PATCH.diff` is regenerated against `origin/main`. Details:
+`R2_NOTES.md`. The line counts and builds in §2–3 below are those of r1.
+
 **Invariant held.** `sections/`, `B_assumptions.tex` and `B2_result_remarks.tex` are untouched. No constant or index
 printed there changes. No `\ref{A5:PZ}`, `\ref{A5:SB}` or `\ref{A5:ID}` exists outside A5 (grep of `Manuscript/`).
 
@@ -50,8 +54,8 @@ Neither passage is broken, and the step is 3 lines shorter.
 
 **Splice check (1).**
 - *Step 1 → Step 2.* Step 1 defines $R_n$ (`A5:tv`; $R_n:=0$ off defined posteriors). Step 2 bounds that $R_n$ and
-  uses (P1), C(i), C(ii), C(iv), `A5:exact`, B-des, B-gram, A2:scalar, A2:chisq, A3:R(a) and T1s:null. All of them
-  resolve.
+  cites (P1), C(i), C(ii), C(iv), `A5:exact`, B-des, B-gram, B-window (r2: where A5 enters), A2:scalar, A2:chisq,
+  A3:R(a) and T1s:null. All of them resolve.
 - *Step 2 → Step 3.* Step 3 reads "By `A5:tv`, $\delta_n=\OP(r_n)$ and Step 2 …" and "starting indices are those of the
   input and of Step 2". Step 2 now ends with "from the index $\max\{n_{C_q+1},n_R\}$ on", so the two agree.
 - *Lemma N4(ii).* Its proof cites "the event $\mathcal E$ of Section `A5:IIb`" and $\sd(x_j)^2/\hat s_j^2\ge\tfrac12$.
@@ -105,8 +109,8 @@ came from a different build.
 | I17 | (I-b) Step 3 | content replaced: normal equations + floor + uncentred Chebyshev. Step number kept; A8(b) still enters only here | **HQ ruling (2a)** |
 | I12 | A5:C(iv) | statement unchanged. (I-b) Step 3 now uses the first display (θ-level), which is the one Lean formalises (`Hmat_mulVec_slabMean_sub`). The second display is still used by N5(b) | HQ ruling (2a) (use only) |
 | I13 | A5:SL letters | (I-b) Step 3 now cites SL(a), (c) instead of SL(a), (e). The lock note "Step 3 cites the limits of A_n⁻¹ and D̂_S²" becomes "Step 3 cites x̄ → m, ŝ_j² bounds and λ_min(G_S) ≥ nλ_min(R)/2" | HQ ruling (2a) |
-| I23 | (II-b) Step 2 | items (a)–(f) become (a) Design, (b) Noise event, (c) Bound on the event, (d) Conclusion; hypothesis list unchanged; A7′(b) unused (now stated) | **HQ ruling (1)** |
-| K19 | starting index of (II-b) item 3 | form unchanged, $\max\{n_{C_q+1},n_R\}$; paper $n_R=\max\{4,2s,n_B,n_\varepsilon\}$ now explicit | HQ ruling (1) |
+| I23 | (II-b) Step 2 | items (a)–(f) become (a) Design, (b) Noise event, (c) Bound on the event, (d) Conclusion; the lock's hypothesis list is kept, but it is not exhaustive: A5 enters through $n_{C_q+1}$ (Lean: `design_step`/`ldes_window`), and the r2 text says so; A7′(b) unused (now stated) | **HQ ruling (1)**; r2 (verifier note a) |
+| K19 | starting index of (II-b) item 3 | form unchanged, $\max\{n_{C_q+1},n_R\}$; paper $n_R=\max\{4,2s,n_B,n_\varepsilon\}$ now explicit. It differs from Lean's `nR` (both law-free; `LEAN_MEMO.md`, "Constant correspondence") | HQ ruling (1) |
 | K22 | $C_R$, $K_\varepsilon$ | $C_R$, $E[R_n1_{\mathcal E}]\le C_R$, Markov and $K_\varepsilon$ removed; replaced by $K_R=K(t_\varepsilon)$ (= `Kdet`) and the union bound; floor $(n-1)\varphi^2/4$ (details: `IIb_STEP2_NOTES.md` §7) | HQ ruling (1) |
 | I10, S14, R01 | A5:C(ii) | **unchanged** ((2b) skipped) | — |
 | K21, I22, I24 | $R_n$ form, (II-b) Steps 1 and 3 | unchanged | — |
