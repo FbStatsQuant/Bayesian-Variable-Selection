@@ -56,3 +56,4 @@ Lock list: v0, `Lean/tasks/THM5/THEORY_LOCKS.md` on origin/lean/thm5 (v1 pending
 - B spliced: held branch `theory/p1b-thm5-B` @ 1fa1d02a (A7 720 → 689; build PASS 177 pp; lockcheck shows exactly the 6 declared B moves: env lemM/design/improve, anchors (E4)/(E6), span P*(G^c) rate). Scratch worktree for B: scratchpad/wtB.
 - Gate review of B: Fable CT, non-author (…94dd218c).
 - C1+C2 gate review (Fable CT, non-author): PASS, no required fixes. Recommended R1 (sharper C2 wording, citing the steps of the A7:design proof) is deferred to the B round, because B2 restructures those steps.
+- Page check (manager request): main 153ad7c0 = 176 pp and 0b9ad9f9 (C1/C2) = 176 pp, both clean. The earlier 178 was measured on the pre-Pod-5 base; B's 177 must be re-measured at hand-off.
