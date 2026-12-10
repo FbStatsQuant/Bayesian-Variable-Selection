@@ -119,3 +119,32 @@ Commit rule: zero-Lean changes land after the manager's OK. Lean-impacting chang
 - U3 DONE: 101 → 94 (−7; stepstable PASS by a simulated splice). U2 DONE: 48 → 45 (−3; it now derives Z and M_n in full). Wave 2d: U4 Sonnet and U11 Sonnet launched. Remaining in flight: U7, U8, U10 (Opus), U4, U11 (Sonnet).
 - OWNER ORDER: any former Astra seat becomes Opus 5.5 CP (not CT). Nothing to switch, since all workers already run on CP. U11 DONE: 63 → 59 (−4).
 - Cross-pod lock: `A6:guard` added to the keep list (Pod 6 may cite it). U11 keeps the label and the single guarded-delivery argument; only audit sentences were cut. U4, U7 and U8 DONE (55, 84, 80). Trial splice without U10: 1003 → 935; lockcheck PASS.
+- U10 DONE: 78 → 70 (−8). All 11 units in.
+- Rebased onto main 8701b940 (no Manuscript change on main).
+- **COMMIT A candidate c0bbc954**: A6 1003 → 927 (−76); lockcheck PASS.
+  - Build running (bhpw2squ7).
+  - Non-author Fable gate → `review/R_A_FABLE.md`: node:delegated-task:command%3Amcp%3A3029615c-2494-4654-b21b-114ae8ac6895%3Adelegate-task%3A6d5a7e8b-5794-4e46-9d61-be9e6254af88
+- **COMMIT A-F1 candidate 17087145** on top of it: 927 → 863 (−64), plus the intro sentence; lockcheck PASS.
+  - Build running.
+  - Non-author Fable gate → `review/R_AF1_FABLE.md`: node:delegated-task:command%3Amcp%3A3029615c-2494-4654-b21b-114ae8ac6895%3Adelegate-task%3Ad6073419-034c-4a90-9d68-4174a6ac2dc1
+- BUILD A (c0bbc954): 180 pp; 0 errors, 0 undefined, 0 multiply-defined; §A.6 pp.128–146 (app:thm5 at p.146), against 182 and 148 at the base.
+- BUILD A-F1 (17087145): 179 pp; 0/0/0/0; §A.6 pp.128–145.
+- GATES:
+  - A: `review/R_A_FABLE.md` PASS-WITH-FIXES (0/3/6); all applied → **A = 545ac9ba**.
+  - A-F1: `review/R_AF1_FABLE.md` PASS (0/0/4); N3 applied → **A-F1 = 0710e3b5**.
+  - History rewritten to fold in the fixes (backup branch `backup/p1b-thm4-pre-fix` is local only). Pushed at c39ea03f.
+  - Final rebuilds of both SHAs are running (b0yq8jz8b for A in a scratch worktree; bbcxrlx64 for A-F1).
+- Fable-CP outage: no seat affected (all Fable seats had finished). New Fable seats → CT; fallback Opus CP.
+- Commit-B drafts launched (`plan/B_BRIEF.md`; patches and Lean memos in `b/`; held):
+  - R1+R2 Opus CP: node:delegated-task:command%3Amcp%3A3029615c-2494-4654-b21b-114ae8ac6895%3Adelegate-task%3Acbe3fdac-64fc-48f3-89b3-ab8931ae74fc
+  - R3+R4 Opus CP: node:delegated-task:command%3Amcp%3A3029615c-2494-4654-b21b-114ae8ac6895%3Adelegate-task%3A7693c2e7-4e5e-482d-b592-d7adbd6bad55
+- Hand-off step map: Sonnet CP → `HANDOFF_STEPMAP.md`.
+- RULE (Theory manager): no more force-push or history rewrite of pushed commits; fixes go in new commits on top.
+- **MERGE-READY.**
+  - **A = 545ac9ba**: final build 180 pp, 0/0/0/0, §A.6 pp.128–146; lockcheck PASS; gate PASS-WITH-FIXES (fixes in).
+  - **A-F1 = 0710e3b5**: final build 179 pp, 0/0/0/0, §A.6 pp.128–145; lockcheck PASS; gate PASS.
+  - Both are reachable on origin. The only paper file changed is A6_thm4.tex. Reported to the Theory manager.
+- B drafts R1 (−4, Lean 0) and R2 (−3, Lean 0..±10) DONE: `b/R1.patch`, `b/R2.patch` + memos. Each applies on its own to the 0710e3b5 A6; apply with `git -c core.autocrlf=false apply`. HELD.
+- A and A-F1 MERGED to main (b8cf10e5; main 178 pp with Pod 6). Main A6 == 0710e3b5, so the B patches apply to main unchanged. Next: the line map for the Lean lead; B held for the freeze; F4 → HQ at the freeze.
+- B drafts R3 (−8, Lean 0) and R4 (−4, Lean 0; needs A6:lemGauss in the B exceptions) DONE. Each applies alone to main A6, but R3 and R4 do NOT stack on R1+R2 (context or line-ending conflicts). → stacking chore: build branch theory/p1b-thm4-b.
+- HANDOFF_STEPMAP.md (Sonnet) DONE; HANDOFF.md written; both sent to the Theory manager. B stack branch being built (Opus CP, worktree): node:delegated-task:command%3Amcp%3A636e401d-43a2-469a-91e1-78a224dcee75%3Adelegate-task%3A2ebfa6d7-3e3e-4275-b3ba-d06407ffcb61

@@ -470,9 +470,9 @@ A_t:=z_t\eta_t(H_t^{h}),\qquad B_t:=z_t\eta_t(H_t^{1-h}),\qquad A_{-1}:=cP,\quad
 \begin{equation}\label{A6:e-ex}
 \E\big[e^{N(uA_t-vB_t)}\mid\mathcal F_{t-1}\big]\le\exp\big\{N\big[(e^u-1)A_{t-1}-(1-e^{-v})B_{t-1}\big]\big\}.
 \end{equation}
-\item With $k:=T+1$, for all $0\le u<2/k$ and $v\ge0$,
+\item For every $0\le t\le T$, with $k:=t+1$, for all $0\le u<2/k$ and $v\ge0$,
 \begin{equation}\label{A6:e-exb}
-\E\,e^{N(uA_T-vB_T)}\le\exp\Big\{Nc\Big[\frac{Pu}{1-ku/2}-\frac{(1-P)v}{1+kv}\Big]\Big\}.
+\E\,e^{N(uA_t-vB_t)}\le\exp\Big\{Nc\Big[\frac{Pu}{1-ku/2}-\frac{(1-P)v}{1+kv}\Big]\Big\}.
 \end{equation}
 \item For all $0\le u<2/T$ and $v\ge0$,
 \begin{equation}\label{A6:e-exc}
@@ -496,9 +496,9 @@ where the power keeps the inequality because the brace on the right is at least 
 $z_t\Phi_t(H_t^h)=z_{t-1}\eta_{t-1}(H_{t-1}^h)=A_{t-1}$ for $t\ge1$; for $t=0$ it is $\pi_0(H_0^h)=\Gamma_T(h)=c\,\bar\pi(h)=A_{-1}$ (Lemma~\ref{A6:lem5}).
 Likewise for $y$ and $B_{t-1}$, with $\Gamma_T(1-h)=c(1-P)$. Finally $1+w\le e^w$.
 
-(b) Let $\psi_+(u):=e^u-1$ and $\psi_-(v):=1-e^{-v}$, both increasing and nonnegative on $[0,\infty)$. Put $u_T:=u$, $v_T:=v$, $u_{t-1}:=\psi_+(u_t)$,
-$v_{t-1}:=\psi_-(v_t)$. As $A_{t-1}$, $B_{t-1}$ are $\mathcal F_{t-1}$-measurable, taking expectations in \eqref{A6:e-ex} with $(u_t,v_t)$ gives
-$\E\,e^{N(u_tA_t-v_tB_t)}\le\E\,e^{N(u_{t-1}A_{t-1}-v_{t-1}B_{t-1})}$ for $t=T,\dots,0$. The last right side is the constant $e^{Nc[Pu_{-1}-(1-P)v_{-1}]}$,
+(b) Let $\psi_+(u):=e^u-1$ and $\psi_-(v):=1-e^{-v}$, both increasing and nonnegative on $[0,\infty)$. Put $u_t:=u$, $v_t:=v$, $u_{r-1}:=\psi_+(u_r)$,
+$v_{r-1}:=\psi_-(v_r)$. As $A_{r-1}$, $B_{r-1}$ are $\mathcal F_{r-1}$-measurable, taking expectations in \eqref{A6:e-ex} at $r$ with $(u_r,v_r)$ gives
+$\E\,e^{N(u_rA_r-v_rB_r)}\le\E\,e^{N(u_{r-1}A_{r-1}-v_{r-1}B_{r-1})}$ for $r=t,\dots,0$. The last right side is the constant $e^{Nc[Pu_{-1}-(1-P)v_{-1}]}$,
 with $u_{-1}=\psi_+^{(k)}(u)$ and $v_{-1}=\psi_-^{(k)}(v)$, the $k$-fold iterates. It remains to show, for every integer $j\ge0$,
 \begin{equation}\label{A6:e-psi}
 \psi_+^{(j)}(u)\le\frac{u}{1-ju/2}\quad\text{for all }0\le u<2/j\ (\text{all }u\ge0\text{ if }j=0),\qquad \psi_-^{(j)}(v)\ge\frac{v}{1+jv}\quad\text{for all }v\ge0.
@@ -507,14 +507,10 @@ First, $e^u\le(2+u)/(2-u)$ on $[0,2)$: $\log(2+u)-\log(2-u)-u$ vanishes at $0$ a
 on $[0,2)$. Second, $e^v\ge1+v$ gives $\psi_-(v)\ge1-1/(1+v)=v/(1+v)$. Now induct on $j$; $j=0$, $u=0$ and $v=0$ are trivial. Suppose the first bound holds
 at level $j$ and let $0<u<2/(j+1)$. Then $u<2/j$, so $\psi_+^{(j)}(u)\le w:=u/(1-ju/2)$, and $w<2$ because $(j+1)u<2$. As $\psi_+$ is increasing,
 $\psi_+^{(j+1)}(u)\le\psi_+(w)\le w/(1-w/2)=u/(1-(j+1)u/2)$, since $1/\{w/(1-w/2)\}=1/w-1/2=1/u-(j+1)/2$. If $\psi_-^{(j)}(v)\ge w:=v/(1+jv)$, then
-$\psi_-^{(j+1)}(v)\ge\psi_-(w)\ge w/(1+w)=v/(1+(j+1)v)$, since $1/\{w/(1+w)\}=1/w+1=1/v+j+1$. As $P\ge0$ and $1-P\ge0$, \eqref{A6:e-psi} with $j=k=T+1$ and
-$u<2/(T+1)$ gives \eqref{A6:e-exb}.
+$\psi_-^{(j+1)}(v)\ge\psi_-(w)\ge w/(1+w)=v/(1+(j+1)v)$, since $1/\{w/(1+w)\}=1/w+1=1/v+j+1$. As $P\ge0$ and $1-P\ge0$, \eqref{A6:e-psi} with $j=k$ gives \eqref{A6:e-exb}.
 
-(c) Take $h\equiv1$. Then $P=1$, $H_t^{1-h}=0$, $B_t=0$, and $A_t=z_t\eta_t(H_t^1)$. As $H_T^1=1$, $A_T=z_T$, and by \eqref{A6:e-tele} also
-$A_{T-1}=z_T\Phi_T(1)=z_T$. So the argument of (b) for $t=T-1,\dots,0$ only (that is, $T$ steps) gives $\E\,e^{Nuz_T}\le e^{Nc\,\psi_+^{(T)}(u)}$ for every
-$u\ge0$, and \eqref{A6:e-psi} with $j=T$ gives the first bound of \eqref{A6:e-exc} for $0\le u<2/T$. Take $h\equiv0$. Then $P=0$, $A_t=0$,
-$B_t=z_t\eta_t(H_t^1)$, $z_T=B_{T-1}$, and the same $T$ steps give $\E\,e^{-Nvz_T}\le e^{-Nc\,\psi_-^{(T)}(v)}$; \eqref{A6:e-psi} with $j=T$ gives the
-second bound for every $v\ge0$.
+(c) Take $t=T-1$ in (b), so $k=T$. If $h\equiv1$, then $P=1$, $B_{T-1}=0$ and, by \eqref{A6:e-tele} with $H_T^1=1$, $A_{T-1}=z_T\Phi_T(1)=z_T$, so (b)
+with $v=0$ is the first bound. If $h\equiv0$, then $P=0$, $A_{T-1}=0$ and $B_{T-1}=z_T$, so (b) with $u=0$ is the second.
 \end{proof}
 
 \paragraph{Second and third tails of Part 2.}
@@ -560,7 +556,7 @@ with $1-h_j$ in place of $h_j$; $1-h_j$ has values in $[0,1]$ and $\bar\pi(1-h_j
 (B), inclusion, upper. Let $a:=\PIP_j+s$; if $a\ge1$ the event is empty, so let $a\in(0,1)$, hence $s<1$. Apply Lemma~\ref{A6:lem9} with $h=h_j$, so
 $P=\PIP_j$ (Lemma~\ref{A6:lem4}(c)), $A_T=z_T\eta_T(h_j)$, $B_T=z_T\eta_T(1-h_j)$, $A_T+B_T=z_T$. Then
 $\{\widehat{\mathrm{PIP}}_{r,j}>a\}=\{\eta_T(h_j)>a\,\eta_T(1)\}=\{(1-a)A_T-aB_T>0\}$.
-Let $k=T+1$, $\lambda:=s/(2k)$, $u:=\lambda(1-a)$, $v:=\lambda a$. Then $ku=s(1-a)/2<1/2$, so $u<2/k$. By Markov's inequality and \eqref{A6:e-exb},
+Let $k=T+1$, $\lambda:=s/(2k)$, $u:=\lambda(1-a)$, $v:=\lambda a$. Then $ku=s(1-a)/2<1/2$, so $u<2/k$. By Markov's inequality and \eqref{A6:e-exb} at $t=T$,
 \[
 \P(\widehat{\mathrm{PIP}}_{r,j}>a)\le\E\,e^{N\lambda\{(1-a)A_T-aB_T\}}\le\exp\Big\{Nc\Big[\frac{Pu}{1-ku/2}-\frac{(1-P)v}{1+kv}\Big]\Big\}.
 \]
@@ -576,14 +572,16 @@ $1-\sqrt{1-s}=s/(1+\sqrt{1-s})\ge s/2$, so the exponent is at most $-Ns^2/(4TM)\
 \end{proof}
 
 \paragraph{Proof of Part 3.}
-Let $\beta:=\alpha/\{2R(p+1)\}=e^{-\ell}$. If $\varepsilon_B\le1$ and $\varepsilon_B\le\varepsilon_H$, then $\varepsilon_\ast=\varepsilon_B$; apply
-Lemma~\ref{A6:lem10} (B) with $s=\varepsilon_B\le1$: $N\varepsilon_B^2/(4(T+1)M)=\ell$, so each of the four events has probability at most $\beta$.
-Otherwise $\varepsilon_\ast=\varepsilon_H$; apply Lemma~\ref{A6:lem10} (H) with $s=\varepsilon_H$: $2N\varepsilon_H^2/(M^2(T+1))=\ell$, with the same
-conclusion. Which case holds is determined by $\alpha,R,p,T,N,M$, not by the run. There are $2+2p$ events per island, $2R(p+1)$ in all. By the
-union bound, which needs no independence, with probability at least $1-\alpha$ none occurs; then $\lvert W_r-1\rvert<\varepsilon_\ast$ and
-$\lvert\widehat{\mathrm{PIP}}_{r,j}-\PIP_j\rvert\le\varepsilon_\ast$ for all $r$ and $j$, and their means over $r$, $W-1$ and
-$\widehat{\mathrm{PIP}}_j-\PIP_j$, are bounded by $\varepsilon_\ast$ too. If moreover $\varepsilon_\ast<\min_j\lvert\PIP_j-1/2\rvert$, then for every $j$
-the numbers $\widehat{\mathrm{PIP}}_j$ and $\PIP_j$ lie strictly on the same side of $1/2$, so $\widehat{\mathrm{MPM}}=\mathrm{MPM}$.
+Let $\mathcal A_N$ be the largest island error, $\lvert W_r-1\rvert$ or $\lvert\widehat{\mathrm{PIP}}_{r,j}-\PIP_j\rvert$, of the run with $N$ particles; the pooled errors,
+means over $r$, are at most $\mathcal A_N$. By Lemma~\ref{A6:lem10} and the union bound over its events, $2+2p$ per island and $2R(p+1)$ in all, which needs no independence, for all $s>0$ and $N$,
+\begin{equation}\label{A6:e-tail}
+\P(\mathcal A_N>s)\le2R(p+1)\,e^{-2Ns^2/(M^2(T+1))},\qquad
+\P(\mathcal A_N>s)\le2R(p+1)\,e^{-Ns^2/(4(T+1)M)}\ \ \text{if }s\le1 .
+\end{equation}
+Let $\beta:=\alpha/\{2R(p+1)\}=e^{-\ell}$. If $\varepsilon_B\le1$ and $\varepsilon_B\le\varepsilon_H$, then $\varepsilon_\ast=\varepsilon_B$ and $N\varepsilon_B^2/(4(T+1)M)=\ell$;
+otherwise $\varepsilon_\ast=\varepsilon_H$ and $2N\varepsilon_H^2/(M^2(T+1))=\ell$. Which case holds is determined by $\alpha,R,p,T,N,M$, not by the run. In both cases
+\eqref{A6:e-tail} at $s=\varepsilon_\ast$ gives $\P(\mathcal A_N>\varepsilon_\ast)\le2R(p+1)\beta=\alpha$: with probability at least $1-\alpha$ all the errors are at most $\varepsilon_\ast$. If moreover
+$\varepsilon_\ast<\min_j\lvert\PIP_j-1/2\rvert$, then on this event, for every $j$, the numbers $\widehat{\mathrm{PIP}}_j$ and $\PIP_j$ lie strictly on the same side of $1/2$, so $\widehat{\mathrm{MPM}}=\mathrm{MPM}$.
 
 \emph{Mean-square error.} Let $\delta:=\widehat{\mathrm{PIP}}_{r,j}-\PIP_j$, a variable with finitely many values. Taking expectations in
 $x^2=\int_0^\infty2s\,\mathbf 1\{\lvert x\rvert>s\}\,ds$ (a finite sum) gives $\E\delta^2=\int_0^\infty2s\,\P(\lvert\delta\rvert>s)\,ds$. By
@@ -621,12 +619,7 @@ also when several models share the largest posterior mass. Hence $\{\widehat{\ma
 % ===================================================================================================================
 \subsubsection{Part 5, fixed calibration}\label{A6:part5}
 
-Fix the data, the blocks, the grid, $L$ and $R$. Let $\mathcal A_N$ be the largest island error, $\lvert W_r-1\rvert$ or $\lvert\widehat{\mathrm{PIP}}_{r,j}-\PIP_j\rvert$, of the
-run with $N$ particles; the pooled errors are at most $\mathcal A_N$. By Lemma~\ref{A6:lem10} and a union bound over the $2R(p+1)$ one-sided events, for all $s>0$ and $N$,
-\begin{equation}\label{A6:e-tail}
-\P(\mathcal A_N>s)\le2R(p+1)\,e^{-2Ns^2/(M^2(T+1))},\qquad
-\P(\mathcal A_N>s)\le2R(p+1)\,e^{-Ns^2/(4(T+1)M)}\ \ \text{if }s\le1 .
-\end{equation}
+Fix the data, the blocks, the grid, $L$ and $R$. For each $N$, $\mathcal A_N$ and \eqref{A6:e-tail} are those of Part 3.
 
 \paragraph{(a)} \emph{Rate.} At $s=x/\sqrt N$ the bounds of \eqref{A6:e-tail} are $2R(p+1)e^{-2x^2/(M^2(T+1))}$ and, if $x\le\sqrt N$, $2R(p+1)e^{-x^2/(4(T+1)M)}$. The first is
 free of $N$ and tends to zero as $x\to\infty$, so $\sqrt N\mathcal A_N=O_P(1)$. \emph{Almost sure convergence.} Fix $s>0$ and let $F_N:=\{\mathcal A_N>s\}$, an event of the
@@ -690,13 +683,10 @@ By Step 1, $z_T\to c>0$ in probability, hence $1/z_T\to1/c$. Since $\lvert e^{ix
 \big\lvert\E\,e^{ia\cdot\tilde V_N}-\E\,e^{ia\cdot V_N/c}\big\rvert\le2\,\P\big(\lvert1/z_T-1/c\rvert>\eta\big)+\lvert a\rvert\,\eta\,\sqrt{(p+1)(T+1)} ,
 \]
 which vanishes as $N\to\infty$ and then $\eta\to0$. Hence $\E\,e^{ia\cdot\tilde V_N}\to e^{-a^\top\Sigma a/2}$ for every $a$, the characteristic function of
-$\mathcal N_{p+1}(0,\Sigma)$. At fixed $N$, $\tilde V_N$ has finitely many values, and by Parts 2 and 3,
-$\E\lvert\tilde V_N\rvert^2=N\Var(W_r)+N\sum_j\E(\widehat{\mathrm{PIP}}_{r,j}-\PIP_j)^2\le T(M-1)+8p(T+1)M$ for every $N$. By Lemma~\ref{A6:lemGauss} below,
-$\tilde V_N\Rightarrow\mathcal N_{p+1}(0,\Sigma)$.
+$\mathcal N_{p+1}(0,\Sigma)$, and Lemma~\ref{A6:lemGauss} below gives $\tilde V_N\Rightarrow\mathcal N_{p+1}(0,\Sigma)$.
 
 \emph{Pooled.} For independent islands the pooled vector is the mean of $R$ independent copies $\tilde V_N^{(r)}$ of the island vector, so its characteristic function at $a$ is
-$\prod_r\E\,e^{i(a/R)\cdot\tilde V_N^{(r)}}\to\{e^{-a^\top\Sigma a/(2R^2)}\}^R=e^{-a^\top(\Sigma/R)a/2}$. The mean has finitely many values and its second moment is at most that
-of one copy. Lemma~\ref{A6:lemGauss} with $\Gamma=\Sigma/R$ gives the pooled limit. \qed
+$\prod_r\E\,e^{i(a/R)\cdot\tilde V_N^{(r)}}\to\{e^{-a^\top\Sigma a/(2R^2)}\}^R=e^{-a^\top(\Sigma/R)a/2}$, and Lemma~\ref{A6:lemGauss} with $\Gamma=\Sigma/R$ gives the pooled limit. \qed
 
 \paragraph{Weak convergence and normal laws.}
 For random vectors in $\mathbb R^{d}$, $Y_N\Rightarrow Y$ means $\E\,F(Y_N)\to\E\,F(Y)$ for every bounded continuous $F:\mathbb R^d\to\mathbb R$. Let
@@ -720,9 +710,8 @@ $\prod_ke^{-s_k^2/2}=e^{-\lvert s\rvert^2/2}=e^{-t^\top\Gamma t/2}$.
 \end{proof}
 
 \begin{lemma}[Gaussian limit from characteristic functions]\label{A6:lemGauss}
-Let $\Gamma$ be a symmetric positive semidefinite $d\times d$ matrix and $Y\sim\mathcal N_d(0,\Gamma)$. Let $Y_N$, $N\ge1$, be random vectors in
-$\mathbb R^d$, each with finitely many values, with $\sup_N\E\lvert Y_N\rvert^2\le C_2<\infty$ and
-$\chi_N(t):=\E\,e^{it\cdot Y_N}\to\chi(t)=e^{-t^\top\Gamma t/2}$ for every $t\in\mathbb R^d$. Then $Y_N\Rightarrow Y$.
+Let $\Gamma$ be a symmetric positive semidefinite $d\times d$ matrix, $Y\sim\mathcal N_d(0,\Gamma)$, and $Y_N$, $N\ge1$, random vectors in $\mathbb R^d$
+with $\chi_N(t):=\E\,e^{it\cdot Y_N}\to\chi(t)=e^{-t^\top\Gamma t/2}$ for every $t\in\mathbb R^d$. Then $Y_N\Rightarrow Y$.
 \end{lemma}
 
 \begin{proof}
@@ -758,48 +747,40 @@ product $\sigma$-field. $M$, $\PIP_j$, $Z$, $\pi_0$ and $\mathrm{HPM}$ depend on
 
 \paragraph{Parts 1--4.}
 Let the calibration $\mathcal C$ be a random element of $\mathfrak C$, independent of the final streams $U=(U^1,\dots,U^R)$ (I2, I4); for the statements with independent islands, the
-$R$ streams are mutually independent. Except for the event of Part 4, treated at the end, every statement of Parts 1--4 at a fixed calibration $\mathfrak c$ has one of the forms
-\[
-\E\,g(\mathfrak c,U)=\beta(\mathfrak c),\qquad \E\,g(\mathfrak c,U)\le\beta(\mathfrak c),\qquad \pm\,\E\,g(\mathfrak c,U)\le\beta(\mathfrak c)\ \text{(the bias bound of Part 3)},
-\]
-with $g$ bounded and measurable (Lemma~\ref{A6:lem12}) and $\beta$ a function of $(T,N,L)$ and the data. The integrands (the indicators, $W_\ast$, $W_r\widehat{\mathrm{PIP}}_{r,j}$,
-$(W_\ast-1)^2$, $\widehat{\mathrm{PIP}}_{r,j}-\PIP_j$ and its square) are bounded by constants that depend on the data only, because $M_n$ does, $0<W_\ast\le M_n$ and
-$0\le\widehat{\mathrm{PIP}}\le1$. A probability is the mean of an indicator, and $\Var(W_\ast)\le V$ is $\E(W_\ast-1)^2\le V$ together with $\E W_\ast=1$. By Lemma~\ref{A6:lem1}(b),
-$\E[g(\mathcal C,U)\mid\mathcal C]=\bar g(\mathcal C)$ almost surely, where $\bar g(\mathfrak c):=\E\,g(\mathfrak c,U)$ satisfies the fixed-calibration statement for every
-$\mathfrak c$. So each statement holds almost surely with conditional expectations, probabilities and variances given $\mathcal C$, and with $T,N,L$ taken from $\mathcal C$.
+$R$ streams are mutually independent. For a quantity $\Psi$ of Lemma~\ref{A6:lem12}, or a vector of them, let $\mathcal K(\mathfrak c,E):=\P(\Psi(\mathfrak c,U)\in E)$, the law of $\Psi$ at a
+fixed calibration $\mathfrak c$. Lemma~\ref{A6:lem1}(b), applied to $h(\mathfrak c,\Psi(\mathfrak c,U))$ with $h$ measurable and this composition bounded, shows that
+$\mathfrak c\mapsto\int h(\mathfrak c,y)\,\mathcal K(\mathfrak c,dy)$ is measurable and equals $\E[h(\mathcal C,\Psi(\mathcal C,U))\mid\mathcal C]$ at $\mathfrak c=\mathcal C$, almost surely:
+$\mathcal K(\mathcal C,\cdot)$ is the conditional law of $\Psi(\mathcal C,U)$ given $\mathcal C$. Except for the event of Part 4, every statement of Parts 1--4 evaluates or bounds, by a function
+of $(T,N,L)$ and the data, such a mean for $\Psi$ the vector of the $W_r$, the $\widehat{\mathrm{PIP}}_{r,j}$ and their pooled versions, which is bounded as $0<W_\ast\le M_n$ and
+$0\le\widehat{\mathrm{PIP}}\le1$ (a probability is the mean of an indicator; $\Var(W_\ast)\le V$ is $\E(W_\ast-1)^2\le V$ with $\E W_\ast=1$). Each holds for every $\mathfrak c$, hence
+almost surely with conditional expectations, probabilities and variances given $\mathcal C$, and with $T,N,L$ taken from $\mathcal C$.
 
 \emph{The event of Part 4.} The scored set can contain models inherited from the calibration (S5), so $\{S\notin\Sc\}$ need not be a function of $(\mathcal C,U)$. Let $B_S^r$ be the
 event that no draw from $\pi_0$ of island $r$ equals $S$, a measurable function of $(\mathcal C,U)$ by Lemma~\ref{A6:lem12}. By (S5), $\{S\notin\Sc\}\subseteq B_S^r$ for every $r$.
-So $\P(S\notin\Sc\mid\mathcal C)\le\P(B_S^1\mid\mathcal C)=\{1-\pi_0(S)\}^{D}$ almost surely, by the above applied to the indicator of $B_S^1$; for independent islands, applied to
-$\bigcap_rB_S^r$, it gives $\{1-\pi_0(S)\}^{RD}$. The implication ``if the $\mathrm{HPM}$ is scored then $\widehat{\mathrm{HPM}}=\mathrm{HPM}$'' holds on every outcome
-(Section~\ref{A6:part4}). \qed
+With $\Psi=\mathbf 1_{B_S^1}$, Section~\ref{A6:part4} gives $\mathcal K(\mathfrak c,\{1\})=\{1-\pi_0(S)\}^{D}$, so $\P(S\notin\Sc\mid\mathcal C)\le\P(B_S^1\mid\mathcal C)=\mathcal K(\mathcal C,\{1\})=\{1-\pi_0(S)\}^{D}$ almost surely; with
+$\Psi=\mathbf 1_{\bigcap_rB_S^r}$ and independent islands, $\{1-\pi_0(S)\}^{RD}$.
+The implication ``if the $\mathrm{HPM}$ is scored then $\widehat{\mathrm{HPM}}=\mathrm{HPM}$'' holds on every outcome (Section~\ref{A6:part4}). \qed
 
 \paragraph{Part 5.}
 Let $N=1,2,\dots$ be a deterministic index. Let $\mathcal G=(\xi,L)$, the grid and the number of burn-in rounds, be a random element of $\bigcup_{T,L}\mathsf G_T\times\{L\}$, the
 same for every $N$, and for each $N$ let the final streams $U^{(N)}$ of the run with $N$ particles be independent of $\mathcal G$; the joint law of the $U^{(N)}$ for different $N$ is
 arbitrary. Write $T(\mathcal G)$, $L(\mathcal G)$ for the numbers of stages and burn-in rounds, and $\Sigma(\mathcal G)$ for the matrix \eqref{A6:e-Sigma} at the grid and $L$ of
-$\mathcal G$. The calibration $(\mathcal G,N)$ of the run with $N$ particles is independent of $U^{(N)}$, so the paragraph ``Parts 1--4'' applies to that run.
+$\mathcal G$. The calibration $(\mathcal G,N)$ of the run with $N$ particles is independent of $U^{(N)}$, so the paragraph ``Parts 1--4'' applies to that run; $\mathcal K_N$ denotes its kernel $\mathcal K$, with $U^{(N)}$ in place of $U$.
 
-\emph{(a)--(c).} Fix $s>0$ and let $F_N:=\{\mathcal A_N>s\}$, where $\mathcal A_N$ is computed from $(\mathcal G,N)$ and $U^{(N)}$; it is an event by Lemma~\ref{A6:lem12}. Fix an
-integer $\tau\ge1$. By Lemma~\ref{A6:lem1}(b) and \eqref{A6:e-tail} at each fixed calibration with $\tau$ stages,
-\[
-\P\big(F_N\cap\{T(\mathcal G)=\tau\}\big)=\E\big[\mathbf 1\{T(\mathcal G)=\tau\}\,\P(F_N\mid\mathcal G)\big]\le\P\big(T(\mathcal G)=\tau\big)\cdot2R(p+1)\,e^{-2Ns^2/(M^2(\tau+1))} .
-\]
+\emph{(a)--(c).} Fix $s>0$ and let $F_N:=\{\mathcal A_N>s\}$ for the run with $N$ particles. With $\Psi=\mathcal A_N$, \eqref{A6:e-tail} at each fixed calibration gives
+$\P(F_N\mid\mathcal G)=\mathcal K_N((\mathcal G,N),(s,\infty))\le2R(p+1)e^{-2Ns^2/(M^2(T(\mathcal G)+1))}$ almost surely; the two rate bounds of (a) hold conditionally on $\mathcal G$ in the
+same way. For an integer $\tau\ge1$, integrating over $\{T(\mathcal G)=\tau\}$ gives $\P(F_N\cap\{T(\mathcal G)=\tau\})\le\P(T(\mathcal G)=\tau)\cdot2R(p+1)\,e^{-2Ns^2/(M^2(\tau+1))}$.
 The right side is summable in $N$, so the Borel--Cantelli argument of Section~\ref{A6:part5}(a), applied to $F_N\cap\{T(\mathcal G)=\tau\}$, gives
 $\P(\{T(\mathcal G)=\tau\}\cap\bigcap_n\bigcup_{N\ge n}F_N)=0$. Summing over the countably many $\tau$, $\P(\bigcap_n\bigcup_{N\ge n}F_N)=0$, and, as there, $s=1/i$, $i=1,2,\dots$,
-gives $\mathcal A_N\to0$ almost surely, which is (a). The two rate bounds of (a) hold conditionally on $\mathcal G$ at each $N$, with $T=T(\mathcal G)$, by the paragraph
-``Parts 1--4''. For (b), let $B_N$ be the event that no draw from $\pi_0$ of the first island of the run with $N$ particles equals $\mathrm{HPM}$. It contains
-$\{\widehat{\mathrm{HPM}}\ne\mathrm{HPM}\}$ for that run, and $\P(B_N\mid\mathcal G)=\{1-\pi_0(\mathrm{HPM})\}^{N(T+L+5)}\le\{1-\pi_0(\mathrm{HPM})\}^{N}$ almost surely. So
-$\P(B_N)\le\{1-\pi_0(\mathrm{HPM})\}^N$, summable, and by the same argument almost surely only finitely many $B_N$ occur: $\widehat{\mathrm{HPM}}=\mathrm{HPM}$ for all large $N$. (c)
-follows from (a) as in Section~\ref{A6:part5}, because $\delta_0$ depends on the data only. An event has probability one if and only if its conditional probability given $\mathcal G$
-is one almost surely, so (a)--(c) hold conditionally on $\mathcal G$ as well.
+gives $\mathcal A_N\to0$ almost surely, which is (a). For (b), $B_N:=B_{\mathrm{HPM}}^1$ of the run with $N$ particles contains $\{\widehat{\mathrm{HPM}}\ne\mathrm{HPM}\}$ and, by the
+event of Part 4, $\P(B_N\mid\mathcal G)=\{1-\pi_0(\mathrm{HPM})\}^{N(T+L+5)}\le\{1-\pi_0(\mathrm{HPM})\}^{N}$ almost surely; so $\P(B_N)$ is summable and, by the same argument,
+$\widehat{\mathrm{HPM}}=\mathrm{HPM}$ for all large $N$, almost surely. (c) follows from (a) as in Section~\ref{A6:part5}, because $\delta_0$ depends on the data only. An event has
+probability one if and only if its conditional probability given $\mathcal G$ is one almost surely, so (a)--(c) hold conditionally on $\mathcal G$ as well.
 
-\emph{(d).} For each $g$ in the range of $\mathcal G$ let $Q_N^{g}$ be the law of $\tilde V_N$ computed from the calibration $(g,N)$ and streams with the law of $U^{(N)}$. For every
-Borel set $E$, Lemmas~\ref{A6:lem12} and~\ref{A6:lem1}(b), applied to the bounded function $\mathbf 1_E(\tilde V_N)$, show that $g\mapsto Q_N^g(E)$ is measurable and
-$\P(\tilde V_N\in E\mid\mathcal G)=Q_N^{\mathcal G}(E)$ almost surely: $Q_N^{\mathcal G}$ is the conditional law of $\tilde V_N$ given $\mathcal G$. For every fixed $g$,
-Section~\ref{A6:part5}(d) gives $Q_N^g\Rightarrow\mathcal N_{p+1}(0,\Sigma(g))$, so the conditional laws converge to $\mathcal N_{p+1}(0,\Sigma(\mathcal G))$ at every realised value
-of $\mathcal G$. For the pooled vector with independent islands (for each $N$ the $R$ streams independent of each other and of $\mathcal G$) the same argument gives
-$\mathcal N_{p+1}(0,\Sigma(\mathcal G)/R)$. \qed
+\emph{(d).} For each $g$ in the range of $\mathcal G$ let $Q_N^g:=\mathcal K_N((g,N),\cdot)$ with $\Psi=\tilde V_N$: the law of $\tilde V_N$ computed from the calibration $(g,N)$ and streams with
+the law of $U^{(N)}$. It is measurable in $g$, and $Q_N^{\mathcal G}$ is the conditional law of $\tilde V_N$ given $\mathcal G$. For every fixed $g$, Section~\ref{A6:part5}(d) gives
+$Q_N^g\Rightarrow\mathcal N_{p+1}(0,\Sigma(g))$, so the conditional laws converge to $\mathcal N_{p+1}(0,\Sigma(\mathcal G))$ at every realised value of $\mathcal G$. For the pooled vector
+with independent islands (for each $N$ the $R$ streams independent of each other and of $\mathcal G$) the same argument gives $\mathcal N_{p+1}(0,\Sigma(\mathcal G)/R)$. \qed
 
 % ===================================================================================================================
 \subsubsection{Guarded delivery}\label{A6:guard}
