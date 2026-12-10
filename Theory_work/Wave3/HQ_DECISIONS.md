@@ -1700,3 +1700,11 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - HQ verified Manuscript +5/−1 and 0 Lean lines. **HQ's clean 3-pass build: 176 pp, 0/0/0.** Pod 6's 178 pp came from its own build base.
 - **Pod 3 commit B a95c7515 (B2 + B3 paper): HQ ruling (a).** It merges whole after a rebase onto main and a re-gate. B2 is zero-Lean, because the frozen ThmM PartII/PartIII already use the single log-odds comparison. The B3 paper half matches lean-cor2-short. The Fable gate adds two Lean-correspondence lines.
 - Docstring line-number refreshes (Thm 4) happen only at the trim stage, never between FINAL and freeze.
+
+## 2026-12-09 late evening — Pod 3 (Thm 3 + Cor 2) commit B MERGED (paper half of Lean B3; 176 → 175 pp)
+- **Merged 20d41802 (merge 21a624f2):** B2 and B3 paper, commits 87b3ca26 and 6533115f. A3_thm3.tex goes 611 → 576 lines. It is the only Manuscript file touched, with 0 Lean lines and 0 lines in sections/, B or B2.
+  - Gates: lockcheck PASS; non-author Fable 5.2 CT PASS-WITH-FIXES, with the 1 should-fix and 5 nits applied and no blockers (GATE_B_CTFABLE.md).
+  - Lean correspondence: Cor 2(ii) Step 4 matches `hpm_mpm_of_outerExpLE` at 1cb1e52b step for step. Thm 3(ii),(iii) match PartII/PartIII at the route level (same log-odds split, comparators and limits).
+  - **HQ's clean 3-pass build: 175 pp, 0/0/0.**
+- **Correspondence caveat: ACCEPTED and recorded.** The paper's sharper intermediate determinant constants in A3:ex/A3:odds are not themselves formalised, because Lean still bounds one model at a time via `lemma_F1_ii`. No signed statement, constant or rate depends on them; the Lean proves the same theorem by the same route with weaker internal constants.
+  - Queued as optional (not blocking): the cancelled Lean B2 simplification, which switches to the Dfac_ratio lemmas and drops lemma_F1_ii (est. −60 to −140 lines). It would align the Lean with the paper's constants; to be run in Lean Phase 2 if capacity allows.
