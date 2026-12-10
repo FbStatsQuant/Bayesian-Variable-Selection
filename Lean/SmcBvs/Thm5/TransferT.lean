@@ -445,8 +445,7 @@ theorem errIsland_integrable {n p R : ℕ} (D : Data n p) (hD : ValidData D) (ss
   refine h.congr (ae_of_all _ fun ω => ?_)
   show (⨆ j : Fin p, |empirical ((Structure.islandFlowRun D hD ss H c hK P U hU r).particles ω (calT c))
       (terminalTest (hRec D ss (calL c) j)) - indZ z j|) = ⨆ j : Fin p, |pipHatR D ss c (U ω) r j - indZ z j|
-  congr 1
-  funext j
+  refine iSup_congr fun j => ?_
   exact congrArg (fun t => |t - indZ z j|) (Structure.islandFlowRun_estimate D hD ss H c hK P U hU r j ω)
 
 /-- `D` is integrable (bounded, a.e.-measurable). -/
@@ -535,9 +534,9 @@ theorem thm_bridge_T1 {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sample
               (estimate_eq D hD ss H c hK P U hU r (eRec D ss (calL c) z) ω).symm
       _ ≤ _ := hm
       _ ≤ ((ss.B : ℝ) + 5) * deltaZ D z + ∫ ω, max (1 - Wr D ss c (U ω) r) 0 ∂P := by
-          rw [hk2]
-          exact add_le_add hπe le_rfl
-  refine ⟨fun ω r => ⟨errIsland_le_eBar D hD ss c z (U ω) r, eBar_mem D hD ss c z (U ω r)⟩,
+          exact add_le_add hπe (le_of_eq hk2.symm)
+  refine ⟨fun ω r => ⟨errIsland_le_eBar D hD ss c z (U ω) r, (eBar_mem D hD ss c z (U ω r)).1,
+      (eBar_mem D hD ss c z (U ω r)).2⟩,
     fun ω => errPool_le_avg D ss c z hR (U ω),
     fun ω a ha hW => errPool_le_weighted D hD ss c z hR (U ω) a ha hW,
     fun r => ?_, hEr, fun r a θ ha hθ => ?_, ?_, fun a θ ha hθ => ?_⟩
@@ -576,11 +575,9 @@ theorem thm_bridge_T1 {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sample
     have hm := T5.T1_pooled_markov (Structure.concreteDynamics D hD ss c.1 hK) hR0
       (fun r => Structure.islandFlowRun D hD ss H c hK P U hU r) (e := eRec D ss (calL c) z) he0
       (fun ω => errPool D ss c z (U ω))
-      (fun ω => (errPool_le_avg_eBar D hD ss c z hR (U ω)).trans_eq (by
-        unfold pooled
-        congr 1
-        exact Finset.sum_congr rfl fun r _ =>
-          (estimate_eq D hD ss H c hK P U hU r (eRec D ss (calL c) z) ω).symm)) ha hθ
+      (fun ω => (errPool_le_avg_eBar D hD ss c z hR (U ω)).trans_eq
+        (congrArg (fun t => t / (R : ℝ)) (Finset.sum_congr rfl fun r _ =>
+          (estimate_eq D hD ss H c hK P U hU r (eRec D ss (calL c) z) ω).symm))) ha hθ
     rw [muT_mean] at hm
     have hset := measure_congr_fun P (W_ae_all D hD ss H c hK P U hU)
       (fun ω w => θ < errPool D ss c z (U ω) ∧ ∀ r, a ≤ w r)
@@ -676,8 +673,8 @@ theorem thm_bridge_T3 {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sample
             (Structure.islandFlowRun D hD ss H c hK P U hU r) fV ω) ω ∂P :=
           integral_congr_ae (ae_of_all _ hUeq)
       _ ≤ _ := hb
-      _ = min 1 (((ss.B : ℝ) + 5) * rhoZ D z) * ∫ ω, (1 - nuPool D ss c z (U ω)) ∂P := by
-          rw [integral_congr_ae (ae_of_all _ hVeq)]
+      _ = min 1 (((ss.B : ℝ) + 5) * rhoZ D z) * ∫ ω, (1 - nuPool D ss c z (U ω)) ∂P :=
+          congrArg (fun t => min 1 (((ss.B : ℝ) + 5) * rhoZ D z) * t) (integral_congr_ae (ae_of_all _ hVeq))
       _ = (1 - ∫ ω, nuPool D ss c z (U ω) ∂P) * min 1 (((ss.B : ℝ) + 5) * rhoZ D z) := by
           rw [integral_sub (integrable_const 1) hiν, hc, mul_comm]
   · obtain ⟨h1, h2⟩ := W_mul_mean D hD ss H c hK P U hU r nV
