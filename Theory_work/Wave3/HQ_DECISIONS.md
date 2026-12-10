@@ -1921,3 +1921,4 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - fidelity: 2 independent Opus 5.5 CP reviewers per piece, started by HQ.
 - **Gate and merge:** a piece passes when both fidelity reviewers pass it, with at most 2 fix rounds. HQ merges once all pieces have passed, and the owner sees the finished paper in the HQ thread.
 - The 7 am schedule reminder is paused: the owner says that schedule is superseded.
+- **Standing departmental routing rule (owner, 2026-12-10):** HQ finishes this in-flight JRSSB-style rewrite here, and from the next task onward **all tasks go to their respective departments** (e.g., Writing Department handles writing campaigns rather than HQ running writers/reviewers directly).
