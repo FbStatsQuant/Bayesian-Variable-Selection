@@ -31,6 +31,8 @@ only), `lean-cor2-original` (d9f6abcb); signed `Theory_work/Dept/t3/THM3.md`; us
 - HQ: DROP B1, keep B2+B3. B1 reverse-applied: A3 575 lines; paper 181 pp, §A.4 pp.81–91 (≈10.0 pp); build 0/0/0/0; lockcheck PASS vs daa0cf7f. HANDOFF.md updated (B1 removed). Commit B (B2+B3) HELD on branch until Lean Dept handles B3 (low priority).
 - FINAL: pod stood down (Fable lead and all Astras settled).
 
+- RESUMED (Theory manager): Lean B3 frozen/merged (lean-thm3-short, lean-cor2-short @ 1cb1e52b; main 153ad7c0d). Commit B rebased → theory/p1b-thm3-cor2-b 87b3ca26 (no conflicts). Gate: non-author CT Fable 5.2 PASS-WITH-FIXES (`review/GATE_B_CTFABLE.md`; items 1–3 PASS, extra (1) PASS at route level, extra (2) PASS); 1 should-fix + 5 nits applied (text only). Build 175 pp 0/0/0/0; lockcheck PASS vs 153ad7c0d; A3 576 lines; 0 Lean lines. Stood down again.
+
 ## Step status (FINAL)
 1. Reduction plan: APPROVED
 2. Write: commit A MERGED (main daa0cf7f); commit B = B2 + B3 (B1 dropped by HQ), HELD on branch
