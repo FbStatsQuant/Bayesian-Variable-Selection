@@ -1871,3 +1871,16 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - D11 governs display only; a dated clarification note is added next to D11.
   - E2b: 4 PASS, 2 not assessable. C0: 2 PASS. Equi: not run (owner decision).
 - Any change to the paper's T5 claims waits for the consultants' sign-off of the report.
+
+## 2026-12-09 late night — T5 final report: consultants SIGN WITH CONDITIONS (both concur)
+- **Report:** dept/theory-t5-exp 7e831ac9 (T5_RESULTS_REPORT.md plus 4 TSVs).
+- **Consultants:** Fable CP and Opus CP, independently. Both recomputed all 8 cells from fits.tsv; every count, all sha256 values and the analyser hash match. Both find ruling (i) (§5.3 primary, timeouts charged) CORRECT, with no substantive blocker.
+- **Conditions (text-only), required before merge:**
+  - C1: replace the D11 note with exact wording (D11 sets no T5 pass rule; verdicts follow §5.3).
+  - C2: disclose the 12-08 RUNLOG "primary analysis stays censored" wording and its timing, plus the rebuttal (§5.3 frozen 12-05 and never amended; the analyser charged non-delivered attempts since 4a1e7e3d).
+  - C3: the task-161 rerun cites the §5.3 external-failure exception; charging rep 11 gives x = 5, still FAIL.
+  - C4: N1 NOT PASSED, N2 NOT ESTABLISHED (E2a not run), and why 2 E2b cells are not assessable.
+  - C5: "compute-budget failure" is labelled an inference (x ∈ [1, 4]; run time is uncorrelated with b).
+  - C6: the alloc_mem_gb discrepancy in fits.tsv.
+- **Paper T5 wording:** a later, separate gated commit, starting from the consultants' draft (gate held in 5/6 AR(1) cells; n = 200, p = 1e4 not passed under the pre-registered rule; equi not run, so N1/N2 support is limited).
+- **Scratch:** delete within 24 h of the merge of the conditioned report (the sign-off point).
