@@ -1,8 +1,9 @@
-# Checkpoint 1: Theorem 5 statement (Lean) — DRAFT
+# Checkpoint 1: Theorem 5 statement (Lean)
 
-**Status: DRAFT (statement drafter, branch `lean/thm5-w-stmt`), for the THM5 lead's review.** Not reviewed, not
-frozen. Build record §4: warm NOTS relay build of `SmcBvs.Thm5.Proof` (request `stmt-001`): 0 errors, 15 `sorry`
-warnings (one per main), `Statement.lean` sorry-free. The cold NOTS `check.sh --allow-sorry` job is the lead's.
+**Status: SUBMITTED to HQ for the fidelity review (2026-12-09), `lean/thm5`.** Lead-reviewed clause by clause against
+`04_main_results.tex` l.547–821; an independent non-author fidelity read (Opus CP) is running. Not frozen. Two
+deviations need an HQ ruling: **D-T5-1** (launch event on `ValidData`) and **D-T5-8** ((R-C) on the whole space; the
+lead recommends accepting it, see the lead note there). Build record: §4.
 
 Task THM5. Manuscript statement: `Manuscript/jrssb_draft/sections/04_main_results.tex` (`\label{sec:res-t5}`
 l.547–608, `\label{thm:bridge}` l.610–744, `\label{cor:visit}` l.765–781, `\label{rem:search}` l.790–819), conditions
@@ -173,6 +174,11 @@ others are encodings forced by Lean or strengthenings.
   invalid data is not covered directly). Proposed alternative (stronger theorem, more proof work): state (R-C) as
   `Ps({X ∈ B} ∩ {valid} ∩ {U^r ∈ A}) = λ(A) Ps({X ∈ B} ∩ {valid})` with `λ` the uniform product law. Current choice
   follows the lead's design spec.
+  *Lead note (recommendation: accept as an encoding).* Every probability of Thm 5 that involves the run is
+  intersected with `𝓛_n ⊆ {valid data}`, and no statement reads a stream off `𝓛_n`. An experiment that satisfies
+  (R-C) only on valid data can be replaced, without changing the joint law of anything on `𝓛_n`, by one that
+  satisfies `RunLaw` (re-draw each island stream independently on invalid data, on an enlarged space). So the Lean
+  hypothesis loses no case of the paper; it only fixes a convention off the launch event.
 - **D-T5-9 (island-indexed limits).** "For each island, `P*(D_r > θ, W_r ≥ a) → 0`" with `R_n` possibly growing is
   stated for every sequence of island indices `rs n : Fin (R n)` (equivalent to the uniform-over-islands statement;
   stronger than a fixed island when `R` is fixed). Same for `|W_r − 1|` (TL-5).
@@ -221,6 +227,15 @@ others are encodings forced by Lean or strengthenings.
   this; the measurability induction is Thm 4's Lemma 12 on each fibre (`A7` l.96–118).
 - **PD-T5-3 (C2(i′) proof, `A7` l.645–648).** "When `|S̃| = K` no `S̃ ∪ {j}` is in `Ω`" uses `Ω = {|S| ≤ K}`; with
   D-T5-1 every column is retained, so for `|S̃| < K` every `S̃ ∪ {j}` is in `Ω`. No change.
+- **PD-T5-4 (`A7` l.476–481, (C.2)).** `log 2 + ½ log(1 + 1/n) ≤ 1` holds for `n ≥ 2` (it fails at `n = 1`); the paper
+  states (C.2) for valid data (`n ≥ 3`), and `S ∪ {j} ∈ Ω` already forces `n ≥ 2`. Lean: `T5.priceIns_le_ell` for `n ≥ 2`.
+- **PD-T5-5 (`A7:design`, Steps 2–3).** Lean follows the current text (A4 for single predictors only) but derives the
+  sub-exponential step for the products `ζ_jζ_k − ρ_jk` from the library's MGF lemmas (`T5.DesignAux.subg_prod_mean_tail`)
+  instead of citing Vershynin 2.5.2, 2.7.7, 2.8.3: same lemma, same role, explicit constants (`C_D = 528`, thresholds
+  `t_n = 61 L² r_n`, `x_n = 2|L| r_n`); the failure bound `4/n` and the row-sum floor `(s+w)ε_n` are the paper's. Step 5
+  uses (E3) in quadratic-form form. `|L| ≥ 1` is derived from the unit variance.
+- **PD-T5-6 ((C.1), fit step).** `Q_{S⁺} = Q_S − Δ_j` is proved by the rank-one (Sherman–Morrison) update of
+  `B_S = ((n+1)X_SX_Sᵀ + I)⁻¹` instead of the augmented least-squares projection (E4): same identity, same role.
 
 ### 1.5 Non-claims and deferred items (explicitly absent)
 
@@ -263,6 +278,16 @@ Fixed data (as CP1_thm4 §3): `n = 3`, `p = 1`, `D` with `x = (0,1,2)`, `y = (0,
 
 ## 4. Build record
 
+- 2026-12-09 18:14–18:20 CT, **NOTS `check.sh --allow-sorry`: PASS** (warm job `3167772 smclean-thm5-iter`, request
+  `lead-003`, commit `3f4cde391` = statement files of `08f3af121`/`7348a66f9` wired into `SmcBvs.lean` and `check.sh`
+  MAINS): `Build completed successfully (9086 jobs)`; source audit `sorry` total 24 (15 = the Thm 5 mains in
+  `Thm5/Proof.lean`, 9 = Thm 4's own mains in `Thm4/Proof.lean`, work in progress on `lean/thm4`), `admit` 0,
+  `native_decide` 0, `axiom` keyword 0; axiom audit read for all 42 MAINS: the 18 verified mains of main
+  `[propext, Classical.choice, Quot.sound]`, the 9 `thm_smc_*` and the 15 Thm 5 mains additionally `sorryAx`
+  (reported, checkpoint mode); `CHECK PASSED (checkpoint mode: sorries reported above)`. Log on the desktop relay:
+  `Lean/.lake/thm5q/out/lead-003.log`; on NOTS `/scratch/fb31/smc_lean/thm5_iter/out/lead-003.log`.
+- Cold staged CP1 evidence job: `3168274 smclean-thm5-chk` (`thm5_stage_job.sh 3f4cde391 cp1 checkpoint`), log
+  `/scratch/fb31/smc_lean/logs/thm5-cp1-3168274.out`; result appended when it ends.
 - 2026-12-09, **warm NOTS relay build** (lead's `thm5q` relay, request `stmt-001`, overlay
   `SmcBvs/Thm5/Statement.lean`, `SmcBvs/Thm5/Proof.lean` on remote HEAD `34d9661a5`, target `SmcBvs.Thm5.Proof`,
   real imports, no concatenation), files as in commit `08f3af121`; rc `0`. Last log lines:
