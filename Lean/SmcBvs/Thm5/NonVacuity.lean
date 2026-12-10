@@ -210,8 +210,7 @@ lemma zIns_D3 : T5.zIns D3 ∅ 0 = 0 := by
   unfold T5.zIns T5.BIns
   rw [Aof_empty_mul, sub_zero, Matrix.one_mulVec]
   simp only [dotProduct, T5.xIns, Xstd_D3, ystd_D3, Fin.sum_univ_three]
-  norm_num [xcol, yraw, D3]
-  ring
+  norm_num [xcol, yraw, D3] <;> ring
 
 lemma deltaIns_D3 : T5.deltaIns D3 ∅ 0 = 0 := by
   rw [T5.deltaIns, zIns_D3]; simp
@@ -264,12 +263,13 @@ def runPs {n p : ℕ} (R : ℕ) (P : Measure (Data n p)) : Measure (Data n p × 
 theorem runLaw {n p R : ℕ} (P : Measure (Data n p)) [IsProbabilityMeasure P] (ss : SamplerSettings p)
     (c : Calib) : RunLaw (runPs R P) (runE n p R ss c) := by
   have hlam : IsProbabilityMeasure lam := by unfold lam; infer_instance
+  have hPs : IsProbabilityMeasure (runPs R P) := by unfold runPs; infer_instance
   have hstream : ∀ r : Fin R,
       MeasurePreserving (fun ω : Data n p × (Fin R → ℕ → ℝ) => ω.2 r) (runPs R P) lam := fun r =>
     (measurePreserving_eval (fun _ : Fin R => lam) r).comp
       (measurePreserving_snd (μ := P) (ν := Measure.pi fun _ : Fin R => lam))
   refine
-    { prob := by unfold runPs; infer_instance
+    { prob := hPs
       meas_dat := measurable_fst
       meas_cal := measurable_const
       meas_deliv := measurable_const
