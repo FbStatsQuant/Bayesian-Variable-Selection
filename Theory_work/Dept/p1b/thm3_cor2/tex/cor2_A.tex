@@ -1,0 +1,147 @@
+\subsubsection{Lemma R: the candidate problem}\label{A3:sec-R}
+
+Setting of Corollary~\ref{cor:many}: $\Cc=\Cc_n$ is fixed before the data are seen, $2\le\abs{\Cc}\le n^A$, and A9$'$ holds.
+Put $p':=\abs{\Cc}$, $x':=x_{\Cc}$, $(\alpha',\beta',\sigma'^2):=(\alpha_{\Cc},\bC,\sigC^2)$.
+In Lemma~\ref{A3:R}(d), a reported mode uses a Borel rule on the candidate data. Step~4 below covers every choice of mode.
+
+\begin{lemma}[The candidate problem]\label{A3:R}
+\begin{enumerate}[label=(\alph*)]
+\item[(o)] \emph{The target is well defined.} The minimiser $(\alpha_{\Cc},\bC)$ is unique, so $\SzC$, $b^{\Cc}_j$ and
+  $f_0$ are well defined.
+\item The pairs $(x'_i,y_i)$, $i\le n$, are i.i.d.\ copies of $(x',y)$, and $y=\alpha'+x'^\top\beta'+\varepsilon'$ with
+  $\varepsilon':=\epsC\sim\Normal(0,\sigma'^2)$ independent of $x'$ and $\sigma'^2>0$. This is A1 for the problem $(x',y)$,
+  whose law may depend on $n$.
+\item For this problem the true joint law is $f_0$, the support is $\SzC$, and the standardised effects are
+  $\abs{\beta'_j}\sd(x_j)/\sigma'=b^{\Cc}_j$.
+\item A10 is A2 for this problem with $s:=s_{\Cc}$, and $2\le p'\le n^A$ is A3.
+\item $\Pi(\cdot\mid\DnC)$ is, data set by data set, the posterior of the working model of Section~\ref{sec:model} computed
+  from the data $(x'_i,y_i)_{i\le n}$ with $p'$ in place of $p$; this is the posterior of Theorems~\ref{thm:dist}
+  and~\ref{thm:select} for the problem $(x',y)$, with the same rule for dropping columns and the same convention for data
+  sets without a defined posterior. Every posterior quantity in the conclusions of Corollary~\ref{cor:many} is a function of
+  $\DnC$ alone. So every event in those conclusions has the form $\{\DnC\in\mathcal B\}$ with $\mathcal B$ a Borel set of
+  candidate data sets, and every loss is a bounded Borel function of $\DnC$. Let $P'_n$ be the law of $\DnC$ under $\Ps$; it
+  is the law of $n$ i.i.d.\ copies of $(x',y)$. By the definition of the law of a random element,
+  $\Ps(\DnC\in\mathcal B)=P'_n(\mathcal B)$ and $\Es g(\DnC)=\int g\,dP'_n$ for every bounded Borel $g$.
+\item \emph{Hypotheses that follow from the full model.} If the full-design A4 and A5 hold, the candidate A4 and A5 hold
+  with the same $L$, $c_\psi$ and $n_c$. If the full-model A1 and A6 hold, the candidate A6 holds with the same
+  $\bar\kappa$. The candidate A7$'$ and A10 do not follow from the full-model A1--A7$'$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(o) At each $n$, A9$'$ gives finite second moments for $x'$ and $y$. Its centred residual is independent of $x'$,
+so the excess squared-error risk at $(a,b)$ over that at $(\alpha',\beta')$ is $\E[(\alpha'-a+x'^\top(\beta'-b))^2]$.
+For this to vanish, nonsingularity of $\Var(x')$ forces $b=\beta'$, and then $a=\alpha'$.
+(a)--(c) A9$'$ gives the i.i.d.\ rows and their conditional Gaussian law, hence their joint law $f_0$.
+The support and effects are those of $\beta'$, and A10 and the dimension bound give A2 and A3.
+(d) Section~\ref{sec:model} constructs the same posterior on the candidate data, with the same standardisation,
+column removal and exceptional sets. Its bounded Borel losses and Borel events therefore obey the stated
+identities under the law $P'_n$ of $\DnC$.
+
+(e) For A4, extending a candidate vector by zeros preserves its support size and its linear combination of
+standardised predictors. For A5, each candidate correlation block is the same principal block of the full design.
+For A6, let $P$ project in $L^2$ onto the span of $1$ and the candidates, and put $g=x^\top\bstar$.
+Under full-model A1 the centred independent noise projects to zero, so the fitted response is $\alpha^*+Pg$ and
+$\sigC^2=\sigs^2+\E[(g-Pg)^2]$. Since $g-Pg$ is orthogonal to $1$ and $Pg$, full-model A6 gives
+$\Var(x_\Cc^\top\bC)=\Var(Pg)\le\Var(g)\le\bar\kappa\sigs^2\le\bar\kappa\sigC^2$.
+
+For A7$'$, take i.i.d.\ rows with centred jointly Gaussian unit-variance predictors, $\Corr(x_1,x_2)=\rho\in(0,1)$
+fixed and $x_3$ independent of $(x_1,x_2)$. Let $y=x_1+(-\rho+1/n)x_2+\varepsilon$ with independent standard normal
+noise, and take $\Cc=\{2,3\}$. With at most two signals and $p=3$, A1--A3 hold (take $A=2$).
+Gaussianity gives A4, and the eigenvalue floor $1-\rho$ gives A5 and A7$'$(a). The signal variance
+$1-\rho^2+n^{-2}\le2$ gives A6. Both full effects are eventually at least $\rho/2$, so A7$'$(b) holds eventually
+for every fixed $C_\beta>0$. The candidate slope is $(1/n,0)$ since $x_1-\rho x_2$ is independent of $(x_2,x_3)$.
+The residual $x_1-\rho x_2+\varepsilon$ gives A9$'$ with $\sigC^2=2-\rho^2$. The only active candidate has effect
+$1/(n\sqrt{2-\rho^2})=o(t_{n,\Cc})$, so candidate A7$'$(b) fails even though the candidate correlation matrix is the identity.
+
+For A10, take i.i.d.\ rows with $3\le p_n\le n^A$, $p_n\to\infty$, and centred Gaussian unit-variance predictors
+of fixed common correlation $\rho\in(0,1)$. Let $y=\beta_1^*x_1+\varepsilon$ with fixed $\beta_1^*\ne0$ and independent
+$\Normal(0,\sigs^2)$ noise of fixed positive variance. This gives A1--A4 with one signal and $L=1$.
+Each correlation block has eigenvalue floor $1-\rho$, giving A5 and A7$'$(a). The full SNR is $(\beta_1^*/\sigs)^2$
+and the fixed full effect exceeds $C_\beta t_{n,p}/\varphi$ eventually, giving A6 and A7$'$(b).
+For $\Cc=\{2,\ldots,p_n\}$, Gaussian projection gives an independent normal residual of variance at least $\sigs^2$
+and the candidate covariance is nonsingular, as required by A9$'$. The equicorrelation calculation for A10 in
+Appendix~\ref{app:B-mis} gives $\bC_j=\beta_1^*\rho/[1+(p_n-2)\rho]\ne0$ for every candidate. Thus $\abs{\SzC}=p_n-1\to\infty$.
+\end{proof}
+
+\subsubsection{Proof of Corollary~\ref{cor:many}(i)}\label{A3:sec-cor2i}
+
+Section~\ref{A1:sec:cor} applies Theorem~\ref{thm:dist} using Lemma~\ref{A3:R}(o) and (a)--(d), with the actual centre
+$\abs{\SzC}$ and the candidate onset $n_{C_qM+1}$. The inner probability in~\eqref{eq:cor2i} is one on exceptional data. \qed
+
+\subsubsection{The statement of Theorem~\ref{thm:select}, as applied}\label{A3:sec-T2}
+
+Use Theorem~\ref{thm:select}, including its uniform $O_P$ bounds, with $s=s_\Cc$ in $\Csel$, $C_q$ and the constants.
+For each $\varepsilon>0$, the same $K_\varepsilon,n'_\varepsilon$ serve both parts. Every exceptional candidate data set
+counts as a failure regardless of the loss threshold, and its loss is one in the expectation bound.
+The index $n_{C_q+1}$ is the onset of candidate A4 and A5 on sets of at most $(C_q+1)\log n$ candidates.
+
+\subsubsection{Proof of Corollary~\ref{cor:many}(ii)}\label{A3:sec-cor2ii}
+
+\emph{Steps 1 and 2.} Lemma~\ref{A3:R}(a)--(d) supplies A1--A3 with $p=p'$, true support $\SzC$ and
+$1\le\abs{\SzC}\le s_\Cc$ under (ii). Candidate A4--A6 and A7$'$(a) with floor $\varphi^2$ hold by hypothesis.
+Fix $C_\beta>\Csel(s_\Cc,A)$. The effects are $b_j^\Cc$ and $t_{n,p'}=t_{n,\Cc}$, so the strong set is $J_n^\Cc$.
+The posterior is the same on each candidate data set, and its loss events transfer by Lemma~\ref{A3:R}(d).
+\emph{Step 3 (part (a)).} Theorem~\ref{thm:select}(a) gives both the simultaneous inclusion and PIP bounds
+from $\max\{n_{C_q+1},n'_\varepsilon\}$. If $J_n^\Cc$ is empty, every model contains it, so inclusion has mass one
+on defined data and the PIP claim is vacuous.
+
+\emph{Step 4 (part (b)).} Assume also the candidate A7$'$(b) with this $C_\beta$ from its index $n_\beta$ on.
+Theorem~\ref{thm:select}(b) for the candidate problem gives, along $n\ge n_\beta$:
+$1-\Pi(\SzC\mid\DnC)=O_P(r_n)$ with the starting index $\max\{n_{C_q+1},n_\beta,n'_\varepsilon\}$; the inequality
+$\max_{j\in\Cc}\abs{\PIP_j-\ind{j\in\SzC}}\le1-\Pi(\SzC\mid\DnC)$ on every data set with a defined posterior (it is
+(I-4), item 1, for the posterior extended by zero to the sets that contain a dropped candidate; so it also holds for a
+candidate dropped on that data set, whose inclusion probability is 0); and $C_E$, $n_E$ depending only on
+$(s_{\Cc},A,L,c_\psi,\bar\kappa,\varphi,C_\beta)$ such that, for every $n\ge\max\{n_{C_q+1},n_\beta,n_E\}$,
+\[
+  \Es\{1-\Pi(\SzC\mid\DnC)\}\le C_E\,r_n\qquad\text{and}\qquad\Ps(\HPM=\MPM=\SzC)\ge1-2C_E\,r_n .
+\]
+
+\emph{The transfer line for the expectation.} Let $P'_n$ be the joint law, under $\Ps$, of the $n$ candidate pairs. For a
+candidate data set $d$ define the loss $\mathcal L_n(d):=1-\Pi(\SzC\mid d)$ if $d$ has a defined posterior and
+$\mathcal L_n(d):=1$ otherwise. The target $\SzC$ is fixed by the law at row $n$. Whether $d$ has a defined posterior is
+decided by $d$ alone (Section~\ref{sec:model}), and so is $\Pi(\SzC\mid d)$. Thus
+$\mathcal L_n$ is a Borel function of the candidate data alone, with values in $[0,1]$, and (Lemma~\ref{A3:R}(d))
+\[
+  \Es\mathcal L_n(\DnC)=\int\mathcal L_n(d)\,P'_n(dd)\ \le\ C_E\,r_n\qquad\text{for }n\ge\max\{n_{C_q+1},n_\beta,n_E\} .
+\]
+The equality includes the mass of every data set without a defined posterior. The inequality is the bound of
+Theorem~\ref{thm:select}(b): $P'_n$ is the law of $n$ i.i.d.\ copies of $(x',y)$, a member at each $n$ of a sequence of
+laws that satisfies the hypotheses of Theorem~\ref{thm:select}(b) (Step 1), and $\mathcal L_n$ is exactly the loss of
+Theorem~\ref{thm:select}(b) for that sequence, with the same convention.
+
+For any fixed Borel rule for choosing a mode from the candidate data, its success event is also a Borel event
+of those data. Lemma~\ref{A3:R}(d) therefore transfers the joint HPM and MPM conclusion of
+Theorem~\ref{thm:select}(b) under $P'_n$, with probability at least $1-2C_Er_n$ on the same range of $n$.
+For a choice of maximiser that may also depend on the full outcome, the following check gives the same bound.
+
+\emph{Cross-check of the second bound.} Let $\mathcal B_n=\{d:\mathcal L_n(d)\ge\tfrac12\}$. Outside $\mathcal B_n$
+the posterior exists and $\Pi(\SzC\mid d)>\tfrac12$, so $\SzC$ is both the unique mode and the MPM by (I-4), item~2.
+Every failure, for any choice of mode, thus belongs to $\{\DnC\in\mathcal B_n\}$, including every exceptional outcome.
+The latter event has probability $P'_n(\mathcal B_n)$ by Lemma~\ref{A3:R}(d). Markov's inequality for the candidate law gives
+\[
+  P'_n(\mathcal B_n)\le 2\int\mathcal L_n(d)\,P'_n(dd)\le 2C_Er_n .
+\]
+Hence on a measurable event of probability at least $1-2C_Er_n$ both models equal $\SzC$ for every tie rule.
+
+The $O_P$ bounds use the uniform constants of Section~\ref{A3:sec-T2} with the candidate indices. \qed
+
+\subsubsection{The plain-English description of Corollary~\ref{cor:many} and the remarks that follow it}\label{A3:sec-notes}
+
+\begin{itemize}
+\item \emph{Plain-English description.} See Lemma~\ref{A3:R}(a),(b) and the proofs in
+  Sections~\ref{A3:sec-cor2i} and~\ref{A3:sec-cor2ii}.
+\item \emph{What the target is.} Assume also the full-model A1 with second moments. Then
+  $y=\alpha^*+x_{\Cc}^\top\beta^*_{\Cc}+h+\varepsilon$, where $h$ is the left-out signal. The linear projection on the span of
+  $1$ and the candidates is linear in $y$; the projection of $\varepsilon$ is 0 (it is centred and independent of $x$), and the
+  projection of $h$ is $\alpha_O+x_{\Cc}^\top\gamma$ for some $\gamma$. So $\bC=\beta^*_{\Cc}+\gamma$ (uniqueness,
+  Lemma~\ref{A3:R}(o)). A stand-in ($\beta^*_j=0$, $\gamma_j\ne0$) is in $\SzC$, and a cancelled predictor ($\beta^*_j\ne0$,
+  $\beta^*_j+\gamma_j=0$) is not. Under (ii)(a) a stand-in with $\varphi b^{\Cc}_j\ge C_\beta t_{n,\Cc}$ is in $J^{\Cc}_n$, so
+  $1-\PIP_j=O_P(r_n)$. Under (ii)(b) a cancelled predictor has
+  $\PIP_j\le1-\Pi(\SzC\mid\DnC)=O_P(r_n)$.
+\item \emph{One-paragraph proof.} Apply Theorems~\ref{thm:dist} and~\ref{thm:select} using Lemma~\ref{A3:R}(a)--(d).
+\item \emph{Hypotheses that follow from the full model.} Lemma~\ref{A3:R}(e).
+\item \emph{The constant.} Theorem~\ref{thm:select} requires the strict inequality $C_\beta>\Csel(s_\Cc,A)$
+  after the substitution in Section~\ref{A3:sec-T2}. Appendix~\ref{app:rem-thm2}, item~1, identifies $\Csel$ as a sufficient proof constant.
+\end{itemize}
+
