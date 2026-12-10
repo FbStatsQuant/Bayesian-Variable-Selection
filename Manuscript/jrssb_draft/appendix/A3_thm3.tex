@@ -258,7 +258,7 @@ $U=\Cc$ (next paragraph); a model that strictly contains $T$ is compared with $U
 
 \emph{Proof of (ii).} If $T=\emptyset$ every model contains $T$ and there is nothing to prove. Let $T\ne\emptyset$ and
 $S\not\supseteq T$, and take $U=\Cc$ in~\eqref{A3:logodds}. The first two terms are at most
-$\log c_k+\tfrac k2\log(n+1)$. By Lemma~\ref{A3:F2}(b), $q_S/(n-1)\to1-\rho^2_S$ and
+$\log c_k+\tfrac k2\log(n+1)$. By Lemma~\ref{A3:F2}(b) (as $2b_0/(n-1)\to0$), $q_S/(n-1)\to1-\rho^2_S$ and
 $q_{\Cc}/(n-1)\to1-\rho^2_{\Cc}>0$ (Lemma~\ref{A3:M0}(a)); so $q_S/q_{\Cc}\to(1-\rho^2_S)/(1-\rho^2_{\Cc})=\sigma^2_S/\sigC^2$,
 which is larger than 1 (Lemma~\ref{A3:M0}(d)). Since $\nu/n\to\tfrac12$,
 \begin{equation}\label{A3:ex}
@@ -381,14 +381,14 @@ and by Lemma~\ref{A3:L} and Lemma~\ref{A3:F2}(a)
 \end{equation}
 
 \emph{Step 2 (the posterior odds).} Take $U=T$ in~\eqref{A3:logodds}. The first term is at most $\log c_k$, and
-$-\tfrac12\log(D_S/D_T)\le-\tfrac d2\log\frac{n+1}2$. For the last term, $\log t\le t-1$ gives
+$-\tfrac12\log(D_S/D_T)\le-\tfrac d2\log\frac{n+1}2$ (the case $U\subsetneq S$ below~\eqref{A3:logodds}, with $\abs S-\abs T=d$). For the last term, $\log t\le t-1$ gives
 $-\nu\log\frac{q_S}{q_T}=\nu\log\frac{q_T}{q_S}\le\frac\nu{q_S}(Q_T-Q_S)$. By Lemma~\ref{A3:F1}(ii), \eqref{A3:rss},
 \eqref{A3:gain} and $s_y^2\ge\tau_y^2/2$ (Lemma~\ref{A3:F2}(a)),
 \[
   Q_T-Q_S\le\mathrm{RSS}^{\rm std}_T+2-\mathrm{RSS}^{\rm std}_S=\frac{\mathrm{RSS}_T-\mathrm{RSS}_S}{s_y^2}+2\le\frac{8(V+1)}{\tau_y^2\lmin(\Gamma)}\log\log n+2=:g_n .
 \]
 Since $\nu/q_S>0$, this gives $\nu\log(q_T/q_S)\le(\nu/q_S)\,g_n$, whatever the sign of $Q_T-Q_S$. By
-Lemma~\ref{A3:F2}(b) and Lemma~\ref{A3:M0}(c), (a), $q_S/(n-1)\to1-\rho^2_S=1-\rho^2_{\Cc}>0$, and $\nu/(n-1)\to\tfrac12$; so
+Lemma~\ref{A3:F2}(b) and Lemma~\ref{A3:M0}(c), (a), as in Section~\ref{A3:sec-ii}, $q_S/(n-1)\to1-\rho^2_S=1-\rho^2_{\Cc}>0$, and $\nu/(n-1)\to\tfrac12$; so
 $\nu/q_S\to1/\{2(1-\rho^2_{\Cc})\}$, and the sequence $\nu/q_S$ is bounded. Hence
 \begin{equation}\label{A3:odds}
   \log\pi(S)\le\log\frac{\pi(S)}{\pi(T)}\le\log c_k+\frac d2\log2+\frac\nu{q_S}\,g_n-\frac d2\log(n+1)\longrightarrow-\infty ,
@@ -531,17 +531,18 @@ on defined data and the PIP claim is vacuous.
 
 \emph{Step 4 (part (b)).} Assume candidate A7$'$(b) with the same $C_\beta$ from $n_\beta$ on.
 By Theorem~\ref{thm:select}(b) the exact-support loss is $O_P(r_n)$ from $\max\{n_{C_q+1},n_\beta,n'_\varepsilon\}$.
-On every defined data set it bounds $\max_{j\in\Cc}\abs{\PIP_j-\ind{j\in\SzC}}$, including dropped candidates.
+On every data set with a defined posterior it bounds $\max_{j\in\Cc}\abs{\PIP_j-\ind{j\in\SzC}}$ ((I-4), item~1, for the posterior extended by zero; a dropped candidate has inclusion probability 0).
 Put $\mathcal L_n(d)=1-\Pi(\SzC\mid d)$ on defined candidate data and $\mathcal L_n(d)=1$ otherwise.
 This bounded Borel loss transfers by Lemma~\ref{A3:R}(d). With the $C_E,n_E$ of Theorem~\ref{thm:select}(b),
 \[
-  \Es\mathcal L_n(\DnC)=\int\mathcal L_n(d)\,P'_n(dd)\le C_Er_n
+  \Es\mathcal L_n(\DnC)=\int\mathcal L_n\,dP'_n\le C_Er_n
   \qquad\text{for }n\ge\max\{n_{C_q+1},n_\beta,n_E\}.
 \]
 If $\mathcal L_n(\DnC)<\tfrac12$, the posterior exists and $\Pi(\SzC\mid\DnC)>\tfrac12$.
 By (I-4), item~2, $\SzC$ is then the unique mode and the MPM. For every choice of mode, even one depending on
 the full outcome, failure lies in $\{\mathcal L_n(\DnC)\ge\tfrac12\}$. Markov's inequality bounds the probability
-of this event by $2\Es\mathcal L_n(\DnC)\le2C_Er_n$ on the same range of $n$. \qed
+of this event by $2\Es\mathcal L_n(\DnC)\le2C_Er_n$ on the same range of $n$. So $\HPM=\MPM=\SzC$ on a measurable
+event of probability at least $1-2C_Er_n$, for every tie rule. \qed
 
 \subsubsection{The plain-English description of Corollary~\ref{cor:many} and the remarks that follow it}\label{A3:sec-notes}
 
@@ -554,8 +555,8 @@ of this event by $2\Es\mathcal L_n(\DnC)\le2C_Er_n$ on the same range of $n$. \q
   projection of $h$ is $\alpha_O+x_{\Cc}^\top\gamma$ for some $\gamma$. So $\bC=\beta^*_{\Cc}+\gamma$ (uniqueness,
   Lemma~\ref{A3:R}(o)). A stand-in ($\beta^*_j=0$, $\gamma_j\ne0$) is in $\SzC$, and a cancelled predictor ($\beta^*_j\ne0$,
   $\beta^*_j+\gamma_j=0$) is not. Under (ii)(a) a stand-in with $\varphi b^{\Cc}_j\ge C_\beta t_{n,\Cc}$ is in $J^{\Cc}_n$, so
-  $1-\PIP_j=O_P(r_n)$ by Step~3. Under (ii)(b) a cancelled predictor has
-  $\PIP_j\le1-\Pi(\SzC\mid\DnC)=O_P(r_n)$ by Step~4.
+  $1-\PIP_j=O_P(r_n)$ by Step~3 of Section~\ref{A3:sec-cor2ii}. Under (ii)(b) a cancelled predictor has
+  $\PIP_j\le1-\Pi(\SzC\mid\DnC)=O_P(r_n)$ by Step~4 of Section~\ref{A3:sec-cor2ii}.
 \item \emph{One-paragraph proof.} Apply Theorems~\ref{thm:dist} and~\ref{thm:select} using Lemma~\ref{A3:R}(a)--(d).
 \item \emph{Hypotheses that follow from the full model.} Lemma~\ref{A3:R}(e).
 \item \emph{The constant.} Theorem~\ref{thm:select} requires the strict inequality $C_\beta>\Csel(s_\Cc,A)$
