@@ -112,7 +112,9 @@ Branch `theory/p1b-cor3` from main 8701b940. Charter: `Theory_work/Dept/p1b/BRIE
 2. Commit A: drafting under the current checker (not committed): A4 done (884 → 872; −14 cuts, +2 O5; lockcheck PASS) @ e1999229; A3 done (872 → 862, −10) @ f856d59f; A2 done (121 → 80 in range, −41; X3) and the SH A7′(a) sentence inserted verbatim (+2) @ 4f1d829e; file 823 lines; A1 done (592 → 552 in range, −40; F1, X1, X2, Z4) @ a9eab79a. A5 884 → 783 (−101). Card A5 chores done by the manager: lockcheck PASS; 44 refs resolve (new: A0t:ridgefit, A1:sec:const, A5:N4, A5:aff, app:B-mis, app:rem-thm1, prop:B-A8b; dropped A5:N5); full build @ a9eab79a: 180 pp (−2), 0 errors, 0 undefined refs/cites, 0 multiply-defined; §A.5 pp.114–126 (≈12 pp, was 14): rem 122, N2 123, SH 124, N4 125, N5 126, app:thm4 126; then, A2 Opus, A1 Sonnet, A5 Haiku.
 3. Non-author review: PASS (Fable CT, `review/GATE_A.md`); N3 applied (K06 sentence restored). MERGE-READY SHA 7a667e7e9
    (rebased on main 606836ec). Build: 177 pp, 0/0/0/0; §A.5 pp.114–126. Lockcheck PASS. Sent to the Theory manager and
-   the Cor 3 Lean lead (U3 closes).
+   the Cor 3 Lean lead (U3 closes). The manager sent it to HQ for merge (clean against main; Pod 6 touched only A7).
+   N2 not needed. The Remark 1 constant change (½ → 0.47) was flagged to HQ as accepted; restore only if HQ objects.
+   B lands after the `lean-cor3-original` tag is announced; rebase onto main once A merges.
 4. Commit B (staging, held for the Cor 3 cold FINAL):
    - B-IIb Step 2 is drafted in `commitB/IIb_STEP2.tex` + NOTES. Source 67 → 56 lines, same word count. Constants equal
      Lean's `Kdet`; the starting index is max{n_{C_q+1}, n_R}; the hypotheses are unchanged; A7′(b) is unused; no blockers;
