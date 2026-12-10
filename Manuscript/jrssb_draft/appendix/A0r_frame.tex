@@ -13,10 +13,10 @@ for a vector or matrix $a$ with $n$ rows; these are the \emph{contrast coordinat
 $e_c\sim\Normal_N(0,I_N)$, $y_c=\mu_c+e_c$ has density $\mathsf f$, and $X_{c,S}$ has Gram matrix $G_S$ and column
 projection $P_S$ ($P_\emptyset=0$). We use the results of Section~\ref{sec:B-posttools} with all $p$ columns
 retained. We write $\mathsf M_S=nX_{c,S}H_S^{-1}X_{c,S}^\top$ and $Q^c_S=y_c^\top(I_N-\mathsf M_S)y_c$, and we let
-$b=b_0\norm{y_c}^2/N$. For $y_c\ne0$, which holds almost surely, $Q^c_S=s_y^2Q_S$ and
+$b=b_0\norm{y_c}^2/N$. For $y_c\ne0$, which holds almost surely, $Q^c_S=s_y^2Q_S$ and the score of $S$ is
 $\ell(S)=w(|S|)D_S^{-1/2}(2b+Q^c_S)^{-\nu}$ for every $S\subseteq\set p$.
-The energy condition (E; $\mathsf B$) is $\norm\mu^2\le n\mathsf B$ for $\mathsf B\ge0$. The floor (F; $g_0,q$)
-assumes $\sz\le\min(q,K)$ and $\lmin(G_T)\ge g_0>0$ for $1\le |T|\le\min(q,p)$, with an integer $q\ge1$. Let
+The energy condition (E; $\mathsf B$) is $\norm\mu^2\le n\mathsf B$ for $\mathsf B\ge0$. The eigenvalue floor
+(F; $g_0,q$) assumes $\sz\le\min(q,K)$ and $\lmin(G_T)\ge g_0>0$ for $1\le |T|\le\min(q,p)$, with an integer $q\ge1$. Let
 $c_D=g_0/(1+g_0)$.
 
 \begin{lemma}[Joint posterior]\label{A0r:joint}
@@ -27,10 +27,11 @@ the response-scale posterior at $y_c\ne0$ is $w(|S|)\mathsf q(y_c)K_{b,S}(d\thet
 $\sum_{T\in\Om}w(|T|)\mathsf m_b(T;y_c)$. Thus $\Pi(S)=\ell(S)/\sum_{\Om}\ell\le\ell(S)/\ell(\Sz)$ on $\Om$.
 \end{lemma}
 \begin{proof}
-Lemmas~\ref{A2:slab} and~\ref{A0t:mix} integrate out $\theta$ and $v$, in this order. In the working likelihood
-of Lemma~\ref{A0t:condlaw}(a), the zero coordinate along $\one$ contributes the factor $(2\pi\tau^2)^{-1/2}$, which
-raises the prior shape to $h_0$. Rescaling $(\vartheta,\tau^2)$ to $(s_y\vartheta,s_y^2\tau^2)$ gives $K_{b,S}$ and
-the contrast likelihood $s_y^N\mathsf q(y_c)$, whose common factor cancels.
+The statement combines three observations. First, Lemmas~\ref{A2:slab} and~\ref{A0t:mix} integrate out $\theta$
+and $v$, in this order. Second, in the working likelihood of Lemma~\ref{A0t:condlaw}(a), the zero coordinate along
+$\one$ contributes the factor $(2\pi\tau^2)^{-1/2}$, which raises the prior shape to $h_0$. Third, rescaling
+$(\vartheta,\tau^2)$ to $(s_y\vartheta,s_y^2\tau^2)$ gives $K_{b,S}$ and the contrast likelihood
+$s_y^N\mathsf q(y_c)$, whose common factor cancels.
 \end{proof}
 \begin{lemma}[Comparisons]\label{A0r:comp}
 (a) For $y_c\ne0$ and $D=S\cup\Sz$, $\ell(S)/\ell(D)\le(2p\sqrt{n+1})^j$ with $j=|D\setminus S|\le\sz$.
@@ -44,11 +45,17 @@ $\rho=(\norm\mu^2+\norm{\theta^*}^2)/n\le\bar\rho=\mathsf B(1+1/g_0)$.
 and $P_{S\cup J}-P_S$ is an orthogonal projection of rank $|J|$.
 \end{lemma}
 \begin{proof}
-For part~(a), we use the weight ratio of Lemma~\ref{A2:weights}(a), together with $Q^c_D\le Q^c_S$ and
-$D_D/D_S\le(n+1)^j$ (Lemma~\ref{A2:smoother}(d,e)). Parts~(b) and~(c) follow from Lemma~\ref{A0t:ridgefit}, since
-$P_D\mu_c=\mu_c$. For part~(d), $\norm\mu^2\ge g_0\norm{\theta^*}^2$ by (F) (both sides vanish if $\Sz=\emptyset$),
-and evaluating the minimum of Lemma~\ref{A2:slab} at $\theta^*_{\Sz}$ gives the bound on the fit. For part~(e), we
-use Lemma~\ref{A2:smoother}(e) and the full column rank on $S\cup J$.
+We prove the five parts in order.
+
+\emph{Part (a).} We use the weight ratio of Lemma~\ref{A2:weights}(a), together with $Q^c_D\le Q^c_S$ and
+$D_D/D_S\le(n+1)^j$ (Lemma~\ref{A2:smoother}(d,e)).
+
+\emph{Parts (b) and (c).} Both parts follow from Lemma~\ref{A0t:ridgefit}, since $P_D\mu_c=\mu_c$.
+
+\emph{Part (d).} By (F), $\norm\mu^2\ge g_0\norm{\theta^*}^2$ (both sides vanish if $\Sz=\emptyset$), and
+evaluating the minimum of Lemma~\ref{A2:slab} at $\theta^*_{\Sz}$ gives the bound on $Q^c_{\Sz}$.
+
+\emph{Part (e).} We use Lemma~\ref{A2:smoother}(e) and the full column rank on $S\cup J$.
 \end{proof}
 \begin{lemma}[Noise event]\label{A0r:noise}
 For $x>0$ and integer $\bar d\ge0$, let $\mathcal H_x(\bar d)$ require (N1) $|\norm{e_c}^2-N|\le2\sqrt{Nx}+2x$
@@ -58,10 +65,14 @@ $N/2\le\norm{y_c}^2\le3(\mathsf B+1)N$, hence $b_-=b_0/2\le b\le b_+=3b_0(\maths
 and, with the $g_0$ of (F), $\mathsf h\le\bar{\mathsf h}=3(\mathsf B+1)(1+1/g_0)$.
 \end{lemma}
 \begin{proof}
-Lemma~\ref{A2:chisq}(a) bounds the failure probability of (N1) by $2e^{-x}$. For (N2) at size $k$, we use that the
-rank is $\le k$ and take the level $z=x+k(1+\log p)$, so that $2k+3z\le(3A+5)k\log n+3x$. The union bound then adds
-at most $\sum_{k\ge1}p^ke^{-z}=e^{-x}\sum_{k\ge1}e^{-k}$. For the scale, we use
-$\norm{e_c}^2-\norm{P_{\Sz}e_c}^2\le\norm{y_c}^2\le2n\mathsf B+2\norm{e_c}^2$ and $2n\le3N$.
+We bound the failure probabilities of (N1) and (N2), and then prove the statement on the scale.
+
+\emph{Condition (N1).} Lemma~\ref{A2:chisq}(a) bounds the failure probability of (N1) by $2e^{-x}$.
+
+\emph{Condition (N2).} At size $k$, we use that the rank is $\le k$ and take the level $z=x+k(1+\log p)$, so that
+$2k+3z\le(3A+5)k\log n+3x$. The union bound then adds at most $\sum_{k\ge1}p^ke^{-z}=e^{-x}\sum_{k\ge1}e^{-k}$.
+
+\emph{The scale.} We use $\norm{e_c}^2-\norm{P_{\Sz}e_c}^2\le\norm{y_c}^2\le2n\mathsf B+2\norm{e_c}^2$ and $2n\le3N$.
 \end{proof}
 \begin{lemma}[Evidence and testing]\label{A0r:test}
 Assume (E), (F) and $0<b_-\le b_+$. Put $\kappa=(b_+/b_-)^{h_0}$, $c_{\rm den}=b_+^{h_0}e^{-b_+-\bar\rho/2-1/2}/\Gamma(h_0)$
@@ -84,12 +95,14 @@ $\mathsf m_{b_+}(\Sz;x)/\mathsf f(x)\ge D_{\Sz}^{-1/2}b_+^{h_0}e^{-b_+-\rho/2}\G
 For $g(u)=\nu\log u-u$, we have $g(z)\le g(\nu)$, and $g''(u)\ge-1/\nu$ for $u\ge\nu$. Therefore
 $\nu\Gamma(\nu)\ge\int_\nu^{\nu+\sqrt\nu}e^{g(u)}du\ge\sqrt\nu\,e^{g(\nu)-1/2}$, which gives (a).
 
-\emph{Parts (b) and (c).} On $\mathcal G$, the ratios of the inverse-gamma densities give
-$\kappa^{-1}K_{b_+,S}\le K_{b,S}\le\kappa K_{b_-,S}$. The $\Sz$ term in the denominator of Lemma~\ref{A0r:joint} is
-at least $\kappa\mathsf f(y_c)/\mathsf D_n$, by (a), $D_{\Sz}\le(n+1)^{\sz}$ (Lemma~\ref{A2:smoother}(e)) and
-$\nu\le n$. In the numerator, we use $K_{b,S}\le\kappa K_{b_-,S}$. Integrating against $\mathsf f$ and using
-Tonelli's theorem, we obtain $\int_{\mathcal G}\mathsf q(x)\,dx=Q_{S,\theta,v}(\mathcal G)$, which gives (b). For
-(c), we bound this probability by one.
+\emph{Part (b).} We bound the denominator and the numerator of the posterior of Lemma~\ref{A0r:joint} separately.
+On $\mathcal G$, the ratios of the inverse-gamma densities give
+$\kappa^{-1}K_{b_+,S}\le K_{b,S}\le\kappa K_{b_-,S}$. For the denominator, its $\Sz$ term is at least
+$\kappa\mathsf f(y_c)/\mathsf D_n$, by (a), $D_{\Sz}\le(n+1)^{\sz}$ (Lemma~\ref{A2:smoother}(e)) and $\nu\le n$. For
+the numerator, we use $K_{b,S}\le\kappa K_{b_-,S}$. Integrating against $\mathsf f$ and using Tonelli's theorem, we
+obtain $\int_{\mathcal G}\mathsf q(x)\,dx=Q_{S,\theta,v}(\mathcal G)$, which gives (b).
+
+\emph{Part (c).} We bound this probability by one.
 
 \emph{Bound on $\mathsf D_n$.} Lemma~\ref{A0t:weights}(b) bounds $1/w(\sz)$.
 \end{proof}

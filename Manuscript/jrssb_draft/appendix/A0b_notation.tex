@@ -13,6 +13,31 @@ coordinates of the row, i.e.\ over columns of the design. We let $\Ps$ denote th
 star is the law of the row $x$ or of the variables named with it, and $\P_e$ is the law of the unit Gaussian noise
 vector. Densities of $(x,\yr)$ are taken with respect to $\Px(dx)\,dy$.
 
+\paragraph{Coded quantities and the three scales.} In the proofs, $p_{\mathrm{ret}}$ is the number of columns of
+$\Xr$ that are not constant in the sample; the method removes the other columns (Section~\ref{sec:model-data}),
+and $X$, $\Om$ and $K$ are formed from the retained columns. A posterior draw appears on three scales:
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+scale & coefficients on $S$ & variance \\
+\midrule
+standardised & $\vartheta_S$ & $\tau^2$ \\
+response & $\theta_S:=s_y\vartheta_S$ & $v:=s_y^2\tau^2$ \\
+original & $\beta_j=\theta_j/\hat s_j$, $j\in S$ & $\sigma^2=v$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Section~\ref{sec:model} writes $(\theta_S,v)$ for the standardised working parameters and $d_j$, $D_X$,
+$P^\perp_{\one}$ for $\hat s_j$, $D_x$, $C$. This appendix writes $(\vartheta_S,\tau^2)$ for the standardised draw and
+$(\theta_S,v)=(s_y\vartheta_S,s_y^2\tau^2)$ for the response scale. The data are denoted by $\mathcal D_n$ in the main
+text; here $D_n$ and $\mathcal D_n$ are the same object. When $p_{\mathrm{ret}}=p$, the \emph{coded} true
+coefficients, i.e.\ the true coefficients expressed for the standardised columns, and the signal are
+\[
+  \theta^*:=D_x\bstar\quad(\theta^*_j=\hat s_j\beta^*_j),\qquad \mu:=C\Xr\bstar=X\theta^* ;
+\]
+they live on the response scale, and they are used after the reduction to unit noise, $\sigs=1$, so that they carry
+no factor $1/\sigs$.
+
 \begin{table}[tbp]
 \centering\small
 \caption{Notation, part 1: data, truth, method and posterior.}\label{tab:B-not-1}
@@ -112,28 +137,3 @@ $\mathsf m_c(S;u)$, $\mathsf C_n(c)$; $\mathsf n_{S,v}$, $\mathrm{ig}_c$ & a pro
 \bottomrule
 \end{tabular}
 \end{table}
-
-\paragraph{Coded quantities and the three scales.} In the proofs, $p_{\mathrm{ret}}$ is the number of columns of
-$\Xr$ that are not constant in the sample; the method removes the other columns (Section~\ref{sec:model-data}),
-and $X$, $\Om$ and $K$ are formed from the retained columns. A posterior draw appears on three scales:
-\begin{center}\small
-\begin{tabular}{@{}lll@{}}
-\toprule
-scale & coefficients on $S$ & variance \\
-\midrule
-standardised & $\vartheta_S$ & $\tau^2$ \\
-response & $\theta_S:=s_y\vartheta_S$ & $v:=s_y^2\tau^2$ \\
-original & $\beta_j=\theta_j/\hat s_j$, $j\in S$ & $\sigma^2=v$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-Section~\ref{sec:model} writes $(\theta_S,v)$ for the standardised working parameters and $d_j$, $D_X$,
-$P^\perp_{\one}$ for $\hat s_j$, $D_x$, $C$. This appendix writes $(\vartheta_S,\tau^2)$ for the standardised draw and
-$(\theta_S,v)=(s_y\vartheta_S,s_y^2\tau^2)$ for the response scale. The data are denoted by $\mathcal D_n$ in the main
-text; here $D_n$ and $\mathcal D_n$ are the same object. When $p_{\mathrm{ret}}=p$, the \emph{coded} true
-coefficients and the signal are
-\[
-  \theta^*:=D_x\bstar\quad(\theta^*_j=\hat s_j\beta^*_j),\qquad \mu:=C\Xr\bstar=X\theta^* ;
-\]
-they live on the response scale, and they are used after the reduction to unit noise, $\sigs=1$, so that they carry
-no factor $1/\sigs$.

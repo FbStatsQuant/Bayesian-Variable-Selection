@@ -3,9 +3,10 @@
 
 \subsubsection{Deterministic tools}\label{sec:B-tools}
 
-The results of this section hold for every data set; no probability enters. Lemmas~\ref{lem:B-post}
-and~\ref{lem:B-score} are stated for ease of reference: each of their items is a result of
-Section~\ref{sec:B-posttools}, where it is proved. The section then gives the scale reduction
+The results of this section hold for every data set. Lemmas~\ref{lem:B-post} and~\ref{lem:B-score} restate
+deterministic identities and bounds, for ease of reference: each of their items is a result of
+Section~\ref{sec:B-posttools}, where it is proved, and each item keeps the letter under which the later sections
+cite it (so that Lemma~\ref{lem:B-post} has no item~(c)). The section then gives the scale reduction
 (Lemma~\ref{lem:B-scale}) and the Hellinger bound (Lemma~\ref{lem:B-hell}).
 
 \begin{lemma}[Posterior summaries]\label{lem:B-post}
@@ -26,6 +27,9 @@ $D_{S\cup\{j\}}/D_S\ge1=\upsilon_n(0)$ if $\lambda=0$.
 (e) is Lemma~\ref{A2:invariance}(i), (ii), with $(a,\sigma)=(a_\circ,\sigma_\circ)$ deterministic.
 (f) is Lemma~\ref{A0t:ridgefit}. (g) and (h) are Lemma~\ref{A0t:condlaw}(a) and~(b).
 \end{lemma}
+
+The next lemma shows that a deterministic affine change of the response changes neither the model probabilities
+nor the Hellinger distances, so that the proofs may assume unit noise.
 
 \paragraph{Setting of the next lemma.} Fix $n\ge3$ and a raw design $\Xr\in\R^{n\times p}$ with $p_{\mathrm{ret}}\ge2$.
 Let $a_\circ\in\R$ and $\sigma_\circ>0$ be deterministic: they may depend on $n$, but not on the data. For a
@@ -78,8 +82,9 @@ $\beta(\sigma_\circ\theta)=\sigma_\circ\beta(\theta)$. With
 $\bar y^{\mathrm r}=a_\circ+\sigma_\circ\bar{\tilde y}^{\mathrm r}$, we obtain $\hat\alpha(\sigma_\circ\theta;\yr)
 =a_\circ+\sigma_\circ\{\bar{\tilde y}^{\mathrm r}-\bar x^{\mathrm r\top}\beta(\theta)\}=a_\circ+\sigma_\circ\hat\alpha(\theta;\tilde y^{\mathrm r})$.
 
-\emph{Part (c).} Write $d_H^2(\mathsf p_1,\mathsf p_2)=1-\int\sqrt{\mathsf p_1\mathsf p_2}$; the substitution
-$y=a_\circ+\sigma_\circ u$ preserves this affinity of two Lebesgue densities on $\R$. Fix $x$, and let
+\emph{Part (c).} Write $d_H^2(\mathsf p_1,\mathsf p_2)=1-\int\sqrt{\mathsf p_1\mathsf p_2}$, where the integral is the
+affinity of the two densities; the substitution $y=a_\circ+\sigma_\circ u$ preserves the affinity of two Lebesgue
+densities on $\R$. Fix $x$, and let
 $\tilde a=\hat\alpha(\theta;\tilde y^{\mathrm r})$ and $\tilde b=\beta(\theta)$. By~(b), under the fitted density of
 the draw $\mathsf T(S,\theta,v)$ built from $(\Xr,\yr)$, a new response has law
 $\Normal\{a_\circ+\sigma_\circ(\tilde a+x^\top\tilde b),\sigma_\circ^2v\}$, and under $f^*$ it has law
@@ -95,7 +100,7 @@ change-of-variables formula for image measures,
 $\int F\,d\Pi(\cdot\mid\Xr,\yr)=\int\tilde F\,d\Pi(\cdot\mid\Xr,\tilde y^{\mathrm r})$.
 
 \emph{Part (e).} We have $\tilde y^{\mathrm r}_i=\tilde\alpha+x_i^\top\tilde\beta+\varepsilon_i/\sigma_\circ$, and
-$\varepsilon_i/\sigma_\circ\sim\Normal(0,\tilde\sigma^2)$ is independent of $x_i$; the map is fixed and acts row by
+$\varepsilon_i/\sigma_\circ\sim\Normal(0,\tilde\sigma^2)$ is independent of $x_i$; the map is deterministic and acts row by
 row, so that the rows remain i.i.d. Moreover, $\abs{\tilde\beta_j}\sd(x_j)/\tilde\sigma=\abs{\beta^*_j}\sd(x_j)/\sigs$
 and $\Var(x^\top\tilde\beta)/\tilde\sigma^2=\Var(x^\top\bstar)/\sigs^2$ (Assumptions~A6 and~A7$'$(b)), and
 Assumptions~A2--A5 and~A7$'$(a) involve only $x$ and $\supp\bstar$.

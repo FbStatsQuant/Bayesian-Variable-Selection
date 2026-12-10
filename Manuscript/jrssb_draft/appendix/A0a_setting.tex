@@ -4,7 +4,7 @@
 \subsubsection{Setting}\label{sec:theory-setting}
 
 Theorem~\ref{thm:dist} and Corollary~\ref{cor:many}(i) are proved in Section~\ref{app:thm1}, and the selection
-results, Theorem~\ref{thm:select} and Corollary~\ref{cor:fixed}, in Appendix~\ref{app:thm2}. This subsection fixes
+results, Theorem~\ref{thm:select} and Corollary~\ref{cor:fixed}, in Section~\ref{app:thm2}. This subsection fixes
 the setting and the notation that these proofs use.
 
 Throughout, $(x,\yr)$ denotes a generic observation in the original units: $x\in\R^p$ is a row of the design,
@@ -27,7 +27,9 @@ The \emph{standardised effect} of predictor~$j$ and the smallest standardised ef
 
 \paragraph{The posterior.} A posterior draw $(S,\vartheta_S,\tau^2)$ on the standardised scale of
 Section~\ref{sec:model-data} maps to coefficients $\beta$ and a variance $\sigma^2=s_y^2\tau^2$ in the original
-units. Let $\Pi(\cdot\mid D_n)$ denote the resulting exact posterior of $(S,\beta,\sigma^2)$. Its model marginal
+units. Let $\Pi(\cdot\mid D_n)$ denote the resulting exact posterior of $(S,\beta,\sigma^2)$;
+Section~\ref{sec:B-notation} relates the symbols $(\vartheta_S,\tau^2)$ and $D_n$ to those of
+Section~\ref{sec:model}. Its model marginal
 $\Pi(S\mid D_n)$ is the posterior probability of $S$ in Section~\ref{sec:model-prior}, and, with any rule for ties in
 the highest posterior model,
 \begin{equation}\label{eq:th-summaries}
@@ -60,8 +62,9 @@ Theorem~\ref{thm:dist}, and $c=C_q+1$ for Theorem~\ref{thm:select}). The thresho
 and A5 must include $n_c$ at its chosen window, since a sequence of laws may violate either assumption up to an
 arbitrarily large index.
 
-\paragraph{Exceptional data sets (the proof domain).} The proofs work on data sets with at least two non-constant
-columns and a non-constant response, i.e.\ with a defined posterior (Section~\ref{sec:model-prior}). The method
-also runs with a single retained column (Section~\ref{sec:model-data}), but that case is outside the results
-below. Every probability statement counts the other data sets as failures: a posterior probability of a bad set is
-read as $1$ on them, and a posterior probability of a good set as $0$.
+\paragraph{Exceptional data sets.} The proofs consider data sets with at least two non-constant columns and a
+non-constant response, i.e.\ with a defined posterior (Section~\ref{sec:model-prior}); we call the set of these data
+sets the \emph{proof domain}. The method also runs with a single retained column (Section~\ref{sec:model-data}),
+but that case is outside the results below. Every probability statement counts the other data sets as failures: on
+them, the posterior probability of a set that a statement bounds from above is read as $1$, and that of a set
+that a statement bounds from below is read as $0$.
