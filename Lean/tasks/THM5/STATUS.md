@@ -26,6 +26,8 @@
 
 | 19:25–19:35 | Merged and wired: `CertS0` (z2a: `thm_bridge_S0`, `guarded`, `rem_search`, `rem_search_SP`), `NonVacuity` (nv), `ImproveBounds` (d4), `CertC2` (z2b: `C2i_search`, `C2ii` modulo the C2(i) display), `TransferT` (t2: `thm_bridge_T1`–`T3`, no extra hypothesis). `Proof.lean` builds with **3** `sorry` (`thm_bridge_T_large`, `thm_bridge_C2i`, `cor_visit`). Launched z1 `LargeSample` (Opus CP). Running: d5 `Improve`, c2 `OneIsland`, z1. |
 
+| 19:26 | Relay restarted DETACHED from the lead session (manager order, so the lead can be switched to Fable CT). Manager: merge `origin/main` when HQ merges Thm 4 (main also has B3 `Cor2/LemmaR.lean`, soon Cor 3); FINAL on the branch merged with the then-current main. |
+
 ## Gate state
 - **CP1: FROZEN WITH CHANGES by HQ.** Frozen headers = `Thm5/Statement.lean` + 17 main headers of `Thm5/Proof.lean` at
   `4eb51d473`. Pending HQ confirmation of the two reviewer-driven changes (P3 guard, generic guarded delivery).
@@ -47,10 +49,13 @@
   `cd thm5 && git fetch -q origin lean/thm5 && git checkout -q -f <sha>` (detached with `setsid nohup`, the scratch FS
   is slow), then write `<sha>` to the local `BASE_SHA`.
 - Desktop relay (the only ssh client; workers drop requests): local queue `Lean/.lake/thm5q` (`BASE_SHA`, `ROUTES`,
-  `req/`, `sent/`, `out/`, `relay.log`). START: `cd Lean && rm -f .lake/thm5q/STOP && cp scripts/nots/thm5_relay.sh
-  .lake/thm5q/relay_run.sh && bash .lake/thm5q/relay_run.sh "$(pwd)/.lake/thm5q" >> .lake/thm5q/relay.log 2>&1` as a
-  background command (2 h limit: restart when it exits). STOP: `touch Lean/.lake/thm5q/STOP`. Current `BASE_SHA`
-  = `4eb51d473` (frozen statements + 8 modules). The relay is RUNNING since 19:15 (2 h limit: restart by ~21:10). Current `BASE_SHA` = `2a94c3d65`. `ROUTES`: d1–d5 → `thm5_iter2`, everything else → `thm5_iter`.
+  `req/`, `sent/`, `out/`, `relay.log`, `relay.pid`). Since 19:26 it runs DETACHED from the lead's session (manager
+  order; no 2 h limit): started with PowerShell
+  `Start-Process -FilePath "C:\Program Files\Gitinash.exe" -ArgumentList '-l','<worktree>/Lean/.lake/thm5q/relay_detached.sh' -WindowStyle Hidden`
+  (Windows PID 17768; `relay_detached.sh` writes `relay.pid` and execs `relay_run.sh`, a private copy of
+  `Lean/scripts/nots/thm5_relay.sh`). STOP: `touch Lean/.lake/thm5q/STOP` (remove the file before a restart). Check
+  it is alive: `tail Lean/.lake/thm5q/relay.log`. `ROUTES`: d1–d5, lead2 → `thm5_iter2`; everything else →
+  `thm5_iter`. Current `BASE_SHA` = `28f78a1bc`.
 - Workers running at 18:36 (completion notifications come to the lead thread): d4 `ImproveBounds` (Opus CT),
   b2 `FirstVisit` (Opus CT), c2 `OneIsland` (Opus CP), a1 `Scoring` (Opus CP), nv `NonVacuity` (Opus CT),
   d1 follow-up `T5.const_column_prob` (Opus CP), c1 follow-up `islandTerms` restatements (Opus CP).
