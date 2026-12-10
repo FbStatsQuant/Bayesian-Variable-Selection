@@ -428,7 +428,7 @@ theorem thmFD (s0 : ℕ) (hs0 : 1 ≤ s0) {A M g0 c Cw : ℝ} (hA : 1 ≤ A) (hM
     (hg0 : 0 < g0) (hCw : 1 ≤ Cw) (hc : Lstar s0 A < c) :
     ∃ CFD : ℝ, ∃ nFD : ℕ, ∀ n : ℕ, nFD ≤ n → ∀ p q : ℕ, 2 ≤ p → (p : ℝ) ≤ (n : ℝ) ^ A →
       ∀ (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ) (J : Finset (Fin p)),
-        FDClass n p s0 q A M g0 c Cw X β J →
+        FDClassW n p s0 q A M g0 c Cw X β J →
         ∫⁻ ε, ENNReal.ofReal (Ziv X β J ε) ∂(stdGaussPi n) ≤ ENNReal.ofReal (CFD * rN n) ∧
         (J = suppF β →
           ∫⁻ ε, ENNReal.ofReal (Zi X β ε) ∂(stdGaussPi n) ≤ ENNReal.ofReal (CFD * rN n)) := by

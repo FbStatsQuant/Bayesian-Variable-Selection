@@ -145,7 +145,7 @@ structure FDHyp (s0 : ℕ) (A M g0 c Cw : ℝ) (n p q : ℕ) (X : Fin n → Fin 
   nc : NCond s0 A M g0 c Cw n
   hp : 2 ≤ p
   hpA : (p : ℝ) ≤ (n : ℝ) ^ A
-  cl : FDClass n p s0 q A M g0 c Cw X β J
+  cl : FDClassW n p s0 q A M g0 c Cw X β J
 
 /-! ## Basic facts of the frame -/
 
