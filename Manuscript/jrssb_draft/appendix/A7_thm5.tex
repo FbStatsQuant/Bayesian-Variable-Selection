@@ -336,10 +336,7 @@ $1-\pi(z)(1-t)=\delta_z+\pi(z)t\le\delta_z+t$, $\pi(z)(1+t)-1\le t$.
 contained in $\{\Sz\in\Sc,\ \Hhat\ne\Sz\}$; by T(4) this lies in $\{\Pin{\Sz}\le\tfrac12\}$ (data sets without a defined
 posterior included, by the convention of~\eqref{A7:IN}), of probability at most $2C_Er_n$.
 
-\paragraph{Guarded delivery.} By condition S6, the guarded call differs from the uninterrupted run only in that it may
-stop at a checkpoint, and a call that returns with completed status was stopped at none and has executed every
-operation of the uninterrupted run with the same variates. So on $C_n$ every output of the released method equals
-that of the uninterrupted run. The augmented method adds check (H) and its closure as post-processing: by condition AM
+\paragraph{Guarded delivery.} By Section~\ref{A6:guard} (condition S6), on $C_n$ every output of the released method equals that of the uninterrupted run. The augmented method adds check (H) and its closure as post-processing: by condition AM
 they are a deterministic function of the data and of the run's outputs, so on $C_n$ the augmented outputs coincide
 too. Hence $C_n\cap E^{\mathrm g}\subseteq E$ for every event $E$ defined from the outputs, and
 $\Ps(C_n\cap E^{\mathrm g})\le\Ps(E)$. Nothing here bounds $\Ps(C_n)$.
