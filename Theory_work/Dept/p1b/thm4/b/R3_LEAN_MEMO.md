@@ -79,4 +79,4 @@ have hCL := disintegrate_condLaw P hP hC hU hCU hΨ                -- P({Ψ∈E}
 Base (0710e3b5 A6): 179 pp, 0/0/0/0; app:thm4 p.128, A6:random p.142, A6:guard p.144, app:thm5 p.145. With R3: 179 pp, 0 errors / 0 undefined refs / 0 undefined cites / 0 multiply-defined; same page spans (the −8 source lines do not cross a page break).
 
 
-**Note (LEAN_CORRESPONDENCE_B.md):** for the event of Part 4 the Lean proves $\P(	ext{no draw}=S)\le\{1-\pi_0(S)\}^D$ (`StreamMachine.island_draws_miss_le`), while the paper writes an equality, which is pre-existing (flag F3 there). The Lean delta of R3 is unchanged.
+**Note (LEAN_CORRESPONDENCE_B.md):** for the event of Part 4 the Lean proves $\P(\text{no draw}=S)\le\{1-\pi_0(S)\}^D$ (`StreamMachine.island_draws_miss_le`), while the paper writes an equality, which is pre-existing (flag F3 there). The Lean delta of R3 is unchanged.
