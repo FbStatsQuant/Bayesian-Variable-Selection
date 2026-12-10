@@ -68,3 +68,5 @@ import SmcBvs.Thm4.RandomGuardBridge
 import SmcBvs.Thm4.Part5Bridge
 import SmcBvs.Thm4.StreamMachine
 import SmcBvs.Thm4.GlueStreams
+import SmcBvs.Thm4.Structure
+import SmcBvs.Thm4.GlueKernel
