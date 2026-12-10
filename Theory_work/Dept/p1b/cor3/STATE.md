@@ -115,6 +115,10 @@ Branch `theory/p1b-cor3` from main 8701b940. Charter: `Theory_work/Dept/p1b/BRIE
    the Cor 3 Lean lead (U3 closes). The manager sent it to HQ for merge (clean against main; Pod 6 touched only A7).
    N2 not needed. The Remark 1 constant change (½ → 0.47) was flagged to HQ as accepted; restore only if HQ objects.
    B lands after the `lean-cor3-original` tag is announced; rebase onto main once A merges.
+   **MERGED** to main (fec659cb0; main 176 pp, clean). HQ accepts the Remark 1 internal route (no restore). The HQ
+   follow-up, a dated NOTE at COR3.md l.756 (a one-time notes-only exception), is on branch `theory/p1b-cor3-note` @
+   a0b7e10dd, sent to the manager. The pod branch is rebased onto main 72d64740.
+   NOTE: lockcheck's base is the merge-base with main, so it now compares against post-A A5; B runs with STEPSTABLE=0.
 4. Commit B (staging, held for the Cor 3 cold FINAL):
    - B-IIb Step 2 is drafted in `commitB/IIb_STEP2.tex` + NOTES. Source 67 → 56 lines, same word count. Constants equal
      Lean's `Kdet`; the starting index is max{n_{C_q+1}, n_R}; the hypotheses are unchanged; A7′(b) is unused; no blockers;
