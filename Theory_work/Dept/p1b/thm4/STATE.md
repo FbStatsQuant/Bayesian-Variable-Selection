@@ -171,3 +171,15 @@ Commit rule: zero-Lean changes land after the manager's OK. Lean-impacting chang
   - Gate `review/R_BPRIME_FABLE.md` (non-author Fable CT): PASS-WITH-FIXES, 1 docs fix applied; NITs N1/N2 not applied (N1 adds length).
   - Correspondence vs d4274727: F1 and F2 now SAME; F3 uses SAME and the (P3) statement is registered as PD-T4-6. MISMATCH 3 → 0.
 - OWNER ORDER: all Fables move to CP. The three CT Fable threads (B gate, correspondence, B′ gate), all idle and finished, were switched in place to Fable CP via t3_thread_configure. New Fable seats go on CP; fallback is Opus CP.
+- **DONE (paper side).** B′ merged (2d1b7d0b). Main: 172 pp, 0/0/0, BibTeX 0 warnings. Pod 4 stood down with no children running.
+  - Merged: A, A-F1, B (R1–R4) and B′.
+  - A6: 1003 → 840 lines; §A.6 about 20 → 16.5 pp.
+  - The Lean P1B Thm 4 pod starts from HANDOFF.md, HANDOFF_STEPMAP.md, the b/R*_LEAN_MEMO.md memos, LEAN_CORRESPONDENCE_B.md and review/R_BPRIME_FABLE.md.
+  - Questions come through the Theory manager.
+
+## Step status (final)
+1. PLAN: approved
+2. Write: A, A-F1, B and B′ all merged
+3. Non-author reviews: R_A, R_AF1, R_B, R_BPRIME (all PASS after fixes); Lean correspondence: MISMATCH 0 (PD-T4-6 registered)
+4. Hand-off memo: delivered
+5. Delivery: done
