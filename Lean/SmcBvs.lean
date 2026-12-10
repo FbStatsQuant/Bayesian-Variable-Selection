@@ -81,3 +81,4 @@ import SmcBvs.Thm5.Measurable
 import SmcBvs.Thm5.MeasurableRun
 import SmcBvs.Thm5.Round
 import SmcBvs.Thm5.Scoring
+import SmcBvs.Thm5.FirstVisit
