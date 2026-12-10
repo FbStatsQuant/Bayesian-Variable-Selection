@@ -1,11 +1,25 @@
 # THM5 SORRY_LIST
 
-State: pre-CP1. No `Lean/SmcBvs/Thm5/` file is on `lean/thm5` yet. The list is filled when the CP1 statement files
-are merged (one `sorry` per main in `Thm5/Proof.lean`).
+State 2026-12-09 18:20 CT, `lean/thm5`: **15** (all in `Thm5/Proof.lean`, one per main; statement stage CP1).
+Helper modules merged so far are sorry-free: `SelectionInput`, `ScoreInsert`, `AbstractTransfer`, `Design`.
 
-| file | declaration | owner | state |
+| # | declaration (`Thm5/Proof.lean`) | proved by (module, owner) | state |
 |---|---|---|---|
-| — | — | — | — |
+| 1 | `thm_bridge_T1` | `TransferT` (T2; needs Thm 4 `Structure`) + `AbstractTransfer` (done) + `FirstVisit` | open |
+| 2 | `thm_bridge_T2` | `TransferT` + `AbstractTransfer` (done) | open |
+| 3 | `thm_bridge_T3` | `TransferT` + `AbstractTransfer` (done) + `FirstVisit` | open |
+| 4 | `thm_bridge_T4` | `Scoring` (a1, running) | open |
+| 5 | `thm_bridge_T5` | `Scoring` (a1, running) | open |
+| 6 | `thm_bridge_T_large` | `LargeSample` (needs `OneIsland`, `Measurable`, `TransferT`) | open |
+| 7 | `thm_bridge_S0` | `Certificate` (needs `Scoring`, `SelectionInput` (done)) | open |
+| 8 | `thm_bridge_C1a` | `Scoring` (a1, running) | open |
+| 9 | `thm_bridge_C2i` | `Improve` (needs `ImproveBounds` (d4, running), `Noise` (d3, running), `Design` (done), `ScoreInsert` (done)) | open |
+| 10 | `thm_bridge_C2i_search` | `Certificate` (from 9) | open |
+| 11 | `thm_bridge_C2ii` | `Certificate` (from 9, `Scoring`, `SelectionInput`) | open |
+| 12 | `thm_bridge_guarded` | `Certificate` | open |
+| 13 | `cor_visit` | `Visit` (needs `LargeSample`, `Scoring`) | open |
+| 14 | `rem_search` | `Visit` (needs `Scoring`, `SelectionInput`) | open |
+| 15 | `rem_search_P2` | `Scoring` (a1, running) | open |
 
-Inherited (not THM5's): `lean/thm4 @ 8e1d9766e` carries Thm 4's own open `sorry`s (see `tasks/THM4/SORRY_LIST.md`);
-they leave this branch when Thm 4 merges to main and the manager orders the merge of `origin/main`.
+Inherited (not THM5's): 9 `sorry` in `Thm4/Proof.lean` (`lean/thm4 @ 8e1d9766e`); they leave this branch when Thm 4
+merges to main and the manager orders the merge of `origin/main`.
