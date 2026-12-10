@@ -34,8 +34,9 @@ standard axioms. Record: `Lean/CP1_cor3.md` §5.1.
 | 3165929 | `070efaa8b` | cold CP1 | PASS (checkpoint mode) |
 | 3167986 | `e4097ebaa` | cold cp2, `--allow-sorry` | PASS; five CP1 witnesses on the 3 standard axioms. Log `/scratch/fb31/smc_lean/logs/cor3-cp2-3167986.out` |
 | **3168256** | `41ab0e02f` | **cold FINAL mode (gate evidence)** | **PASS**, 18:12–18:31 CST on `bc12u29n4`, staging dir removed. Log `/scratch/fb31/smc_lean/logs/cor3-final-3168256.out` (+ `-check_build.log`) |
-| 3167567 | overlays | warm iteration job `smclean-cor3-iter` | running since 17:18, walltime to 21:18, exits after 40 min idle (last request 18:09). Queue `/scratch/fb31/smc_lean/cor3_iter/{req,out,done}`; requests r01–r15 served; r15 = `CHECK` FINAL PASS |
-| 3167987 | n/a | 1-core cleanup of `/tmp/smclean-cor3-3166383` on `bc12u33n3` (45 min limit) | still deleting at 18:09. Log `/scratch/fb31/smc_lean/logs/cor3-clean-3167987.out`; CONFIRM "removed: yes", else resubmit `/scratch/fb31/smc_lean/cor3_clean_job.sh` |
+| 3167567 | overlays | warm iteration job `smclean-cor3-iter` | STOPPED by the lead through its STOP file at 18:34; COMPLETED 18:35 (1 h 17 min). Requests r01–r15 served; r15 = `CHECK` FINAL PASS |
+| 3167987 | n/a | 1-core cleanup of `/tmp/smclean-cor3-3166383` on `bc12u33n3` (45 min limit) | TIMEOUT at 18:38, still inside `rm` (as job 3167786 before it, 10 min). Tree NOT confirmed gone |
+| **3168685** | n/a | same cleanup, third attempt: `/scratch/fb31/smc_lean/cor3_clean2_job.sh` (3 h limit, no `du`, a `df` progress line every 5 min) | submitted 18:39. Log `/scratch/fb31/smc_lean/logs/cor3-clean-3168685.out`; CONFIRM `removed: yes`. If `df` shows no progress, tell the manager (slow or stuck node-local `/tmp`), do not resubmit blindly |
 
 Compile helper (lead only): `bash Lean/scripts/nots/cor3_iter_req.sh <name> Lean <outfile> [targets | CHECK [--allow-sorry]]`.
 If the warm job has exited, resubmit: check out the commit in `/scratch/fb31/smc_lean/cor3`, then
@@ -54,7 +55,7 @@ Astra/Codex OUT until 12-16. Fable on Claude Personal OUT until 12-10 14:00 CT. 
      six witnesses on the 3 standard axioms): fill `CP1_cor3.md` §5, set `SORRY_LIST.md` to final, commit, push.
    - FAIL: read `cor3-final-3168256-check_build.log`; the warm job passed the same tree, so suspect the environment
      (slow `/tmp` on the `bc12u33` nodes) before the code; resubmit the same SHA.
-2. Confirm the cleanup job 3167987 removed the tree.
+2. Confirm the cleanup job 3168685 removed the tree (the ONLY step still open; steps 1, 3, 4, 5, 6 are done).
 3. Send `Lean/tasks/COR3/MEMO_IIb_STEP2.md` (path + SHA) to the Theory manager, cc the Lean manager (HQ condition 3).
 4. Report the FINAL job result to HQ (it asked), cc the manager.
 5. FINAL REPORT to the manager: branch + SHA (code tip `41ab0e02f`, docs tip after it), `check.sh` log path, axioms of all
