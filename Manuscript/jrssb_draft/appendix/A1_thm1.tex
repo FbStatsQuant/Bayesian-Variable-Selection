@@ -1,11 +1,12 @@
 % A1_thm1.tex -- Section A.2: the proof of Theorem 1 and Corollary 2(i), with the fixed-design lemma that only
-% Theorem 1 uses.  The proof of the theorem conditions directly on the design event E^+_des(q_n(M)); the constants
-% are in one layer.
+% Theorem 1 uses.  The contraction bound (old prop:B-contract) is merged into the proof of the theorem, which
+% conditions directly on the design event E^+_des(q_n(M)); the constants are in one layer.
 
 \providecommand{\AoneF}{\mathfrak F}
 
-% The fixed-design lemma lem:B-aux-core is proved by three tests of a posterior draw, on the frame of A0r_frame.tex,
-% under the hypotheses (E) and (F; g_0,q).
+% The fixed-design lemma lem:B-aux-core is proved by three tests of a posterior draw, on the frame of A0r_frame.tex;
+% same conclusion, hypotheses (E) and (F; g_0,q).  def:B-fd, reduced to (E), (C), moved to A0e_design.tex;
+% eq:B-mnt removed; lem:B-aux-ridge removed (no citation remains).
 \subsection{Proof of Theorem~\ref{thm:dist} and Corollary~\ref{cor:many}(i)}\label{app:thm1}
 
 The proof proceeds as follows. After a reduction to unit noise, we condition on one design event,
