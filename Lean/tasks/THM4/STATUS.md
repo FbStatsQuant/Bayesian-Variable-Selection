@@ -56,7 +56,7 @@ Everything needed to resume after a restart of the lead.
 - **Verified SHA:** `d4274727463b6adef4462ed8da154585858f623c` (`lean/thm4`; = `64b89d087` + merge of `origin/main f0b8f9178`, which has no `Lean/` changes). Any later commit on the branch is docs/scripts only (this file, the log copy, the script copy of record).
 - **Job:** NOTS `3169017` (`smclean-thm4-chk`, `thm4_stage_job.sh <sha> final final`), node `bc12u31n2`, 12 min 26 s, cold build staged on node-local `/tmp` (staging 296 s, `check.sh` 6 min 18 s), Lean 4.35.0-rc2 (`11acb17ec6b0`), Mathlib up to date (no rebuild). Staging dir removed: yes.
 - **Result:** `CHECK PASSED (final mode)`. Build completed successfully (9091 jobs). Source audit: `sorry` 0, `admit` 0, `native_decide` 0, `axiom` keyword 0. Axiom audit: all 27 MAINS (18 earlier + the 9 `thm_smc_*`) depend on exactly `[propext, Classical.choice, Quot.sound]`.
-- **Log:** `/scratch/fb31/smc_lean/logs/thm4-final-3169017.out` (sha256 `53176e28fc8a276375970be156428531ca898a098be0f54577a1621d0ae487af`); copy in `Lean/tasks/THM4/logs/thm4-final-3169017.out`.
+- **Log:** `/scratch/fb31/smc_lean/logs/thm4-final-3169017.out` (sha256 `53176e28fc8a276375970be156428531ca898a098be0f54577a1621d0ae487af`); copy in `Lean/tasks/THM4/FINAL_3169017_check_log.txt`.
 - **SORRY_LIST = 0.**
 - No tag, no archive (manager launches the fresh Fable verifier; HQ freezes and merges).
 
