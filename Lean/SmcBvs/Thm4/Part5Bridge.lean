@@ -108,7 +108,7 @@ theorem stage_covariance_lt {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) 
   dsimp only [stage]
   split_ifs with h
   · exact covFin_eq_sum_centered _ _ _ hm
-  · exact absurd ht h
+  all_goals exact absurd ht h
 
 theorem stage_covariance_last {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (g : GridL)
     (i j : Fin (p + 1)) (hp : ∑ ρ, piBar D ss g ρ = 1) :
@@ -449,10 +449,10 @@ theorem back_sub_self {E Pterm : Type} [Fintype E] [Nonempty E] [Fintype Pterm] 
     (t : ℕ) (g : E ⊕ Pterm → ℝ) : A.flow.back t (t - t) g = g :=
   (congrArg (fun m => A.flow.back t m g) (Nat.sub_self t)).trans rfl
 
-theorem condIID_congr {Ω X : Type*} [MeasurableSpace Ω] [Fintype X] {N : ℕ} {P : Measure Ω}
-    {m : MeasurableSpace Ω} {Y : Ω → Fin N → X} {q q' : Ω → X → ℝ}
-    (h : AbstractCLT.CondIID P m Y q) (hq : ∀ ω x, q' ω x = q ω x) :
-    AbstractCLT.CondIID P m Y q' := by
+theorem condIID_congr {Ω X : Type*} {m : MeasurableSpace Ω} [mΩ : MeasurableSpace Ω] [Fintype X]
+    {N : ℕ} {P : @Measure Ω mΩ} {Y : Ω → Fin N → X} {q q' : Ω → X → ℝ}
+    (h : AbstractCLT.CondIID (mΩ := mΩ) P m Y q) (hq : ∀ ω x, q' ω x = q ω x) :
+    AbstractCLT.CondIID (mΩ := mΩ) P m Y q' := by
   have e : q' = q := funext fun ω => funext fun x => hq ω x
   rw [e]
   exact h
