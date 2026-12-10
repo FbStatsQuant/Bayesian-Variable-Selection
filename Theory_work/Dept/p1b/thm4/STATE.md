@@ -165,3 +165,9 @@ Commit rule: zero-Lean changes land after the manager's OK. Lean-impacting chang
   - Any item that comes out longer is registered as PD-T4-4/5/6.
   - Gate: non-author Fable CT + lockcheck + build + correspondence re-check.
 - Launched: Sonnet verifier (Slutsky) → `plan/CITE_VERIFY_BPRIME.md`; Opus writer → A6 + `b/BPRIME_NOTES.md`.
+- **B′ MERGE-READY.** theory/p1b-thm4-bprime tip **2d1b7d0b**. The paper commit is 6f8857ee (A6 844 → 840, plus one refs.bib entry `VanDerVaart1998`, approved); docs only after it.
+  - Build: 172 pp, 0/0/0/0, BibTeX 0 warnings, §A.6 pp.123–139.
+  - lockcheck PASS (STEPSTABLE=0, ALLOW=refs.bib).
+  - Gate `review/R_BPRIME_FABLE.md` (non-author Fable CT): PASS-WITH-FIXES, 1 docs fix applied; NITs N1/N2 not applied (N1 adds length).
+  - Correspondence vs d4274727: F1 and F2 now SAME; F3 uses SAME and the (P3) statement is registered as PD-T4-6. MISMATCH 3 → 0.
+- OWNER ORDER: all Fables move to CP. The three CT Fable threads (B gate, correspondence, B′ gate), all idle and finished, were switched in place to Fable CP via t3_thread_configure. New Fable seats go on CP; fallback is Opus CP.
