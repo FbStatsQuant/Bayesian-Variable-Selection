@@ -1760,3 +1760,13 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
 - **HQ's clean 3-pass build of main: 172 pp, 0/0/0** (243 at the campaign start).
 - **Pod 2 working-tree question resolved:** the edits were Pod 2's own worker applying the gate's texts, committed in b9ea406b. Manuscript 88fe6d6b = b9ea406b; nothing uncommitted.
 - **Remaining tonight:** Thm 4 (verifier), then Thm12 + Pod 2 bundle (last). Thm 5: all 17 mains proved; cold FINAL 3170210 running.
+
+## 2026-12-09 night — Lean Thm 4 FROZEN and MERGED
+- **Merged 72fd6229** (lean/thm4 head 9f43a8b0; gated tree d4274727).
+  - Gates: FINAL 3169017; fresh non-author Fable CT verifier 3169969 PASS with 0 blocking (check, guard, telescopes, audit, cp1build and cp1closure all PASS; 27 mains on the 3 axioms).
+  - Statement.lean is byte-identical to CP1 8b11d70b. The elaborated closure of the 9 mains is 251 constants, byte-identical between CP1 and HEAD. Lemma 0–12 roles are preserved; route notes: Lévy (PD-T4-3) and Mathlib Hoeffding. No hidden hypotheses.
+  - Merged-tree check: 3169981 (cand-all). SmcBvs.lean and check.sh were taken from cand-all. HQ verified that the merged Lean tree equals cand-all except one extra NOTS stage script.
+  - **Tag lean-thm4-original at d4274727.**
+- **Non-blocking notes to Lean Phase 1B / trim:** AnalyticHelpers.lean (614 lines) is unused by the mains; the FK layer is defined three times; there are 2 file-scoped maxHeartbeats.
+  - **HQ decision:** add a Thm 4 NonVacuity witness module, matching Cor 3 and Thm 5. It is a small Opus job, additive only, merged later with its own check.
+- **Pod 4 commit B (49c90ade, A6 only, +48/−67):** merges after its Lean-correspondence check against lean-thm4-original. The freeze hand-off goes to Theory now.
