@@ -333,7 +333,7 @@ theorem uRel_formula (F : Model E) (D : Grid T) (z : E) (t : ℕ) (x : E) :
   simp only [uRel, Model.q, Model.weight]
   rw [show D.temp t * (F.d x - F.d z) = D.temp t * (F.d x - F.b) - D.temp t * (F.d z - F.b) by
     ring, Real.exp_sub]
-  field_simp <;> ring
+  field_simp
 
 theorem hTilt_inl (A : Dynamics E Pterm F D) (z : E) (t : ℕ) (x : E) :
     hTilt A z t (.inl x) = exp ((D.temp (t+1) - D.temp t) * (F.d x - F.d z)) := by
@@ -365,7 +365,7 @@ theorem T2_recursion (A : Dynamics E Pterm F D) (z : E)
   have h4 := q_mass_pos F (D.temp (t+1)) z
   simp only [Dsf, Wstage, Flow.z]
   rw [hemp, div_div, div_div, ← hts]
-  field_simp <;> ring
+  field_simp
 
 /-- The per-model term of the one-stage bound: `q_t(x) (1 - h_{t+1}(x))⁺ / a_t`. -/
 theorem T2_term (A : Dynamics E Pterm F D) (z : E) (t : ℕ) (x : E) :
@@ -383,7 +383,8 @@ theorem integrable_Dsf_step [IsProbabilityMeasure P] (A : Dynamics E Pterm F D)
       r / F.zeta (D.temp t) / (F.q (D.temp t)).mass z * empirical Y (hTilt A z t)) 0)
   refine h.congr (ae_of_all _ fun ω => ?_)
   have hr := T2_recursion A z (I.particles ω) t
-  simp only [hr] <;> rfl
+  simp only [hr]
+  rfl
 
 /-- One stage: `E(𝖣_t - 𝖣_{t+1})⁺ ≤ Σ_{x ≠ z} (u_t(x) - u_{t+1}(x))⁺`. -/
 theorem T2_one_stage [IsProbabilityMeasure P] [DecidableEq E] (A : Dynamics E Pterm F D)
@@ -670,7 +671,6 @@ theorem T3_bound [IsProbabilityMeasure P] (A : Dynamics E Pterm F D)
     intro f'
     subst hm
     exact proposal_last_mean A I.positiveN (I.particles ω) f' rfl
-  beta_reduce
   rw [key f, key g, Finset.mul_sum]
   refine Finset.sum_le_sum fun k _ => ?_
   obtain ⟨x, hx⟩ := hω k
