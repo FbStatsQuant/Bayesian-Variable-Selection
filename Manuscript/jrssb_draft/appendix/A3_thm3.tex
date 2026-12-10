@@ -2,12 +2,16 @@
 % Labels of this file carry the prefix A3: (equations, lemmas, subsubsections).
 \subsection{Proof of Theorem~\ref{thm:mis} and Corollary~\ref{cor:many}}\label{app:thm3}
 
-The proofs are organised as follows. Theorem~\ref{thm:mis} is proved in Sections~\ref{A3:sec-P}--\ref{A3:sec-iii}. Its outside inputs
-(Section~\ref{A3:sec-inputs}) are deterministic results of Section~\ref{app:prelim} on the exact posterior and on the
-Hellinger distance, the strong law of large numbers and the upper bound in the law of the iterated logarithm.
+The proofs are organised as follows. Section~\ref{A3:sec-conv} fixes the conventions, and
+Section~\ref{A3:sec-inputs} lists the results that the proofs take from outside this section. These are of two
+kinds: deterministic results of Section~\ref{app:prelim} on the exact posterior and on the Hellinger distance, and
+two classical limit theorems, the strong law of large numbers and the upper bound in the law of the iterated
+logarithm. Theorem~\ref{thm:mis} is proved in Sections~\ref{A3:sec-P}--\ref{A3:sec-iii}; part~(ii) is proved before
+part~(i), because the proof of part~(i) uses it.
 Section~\ref{A3:sec-setting} proves the assertions of the setting and of the remarks that follow the statement.
-Appendix~\ref{app:thm1} proves part~(i) of Corollary~\ref{cor:many} by applying
-Theorem~\ref{thm:dist} to the candidate problem (Sections~\ref{A3:sec-R} and~\ref{A3:sec-cor2i}); part~(ii) is
+For Corollary~\ref{cor:many}, Lemma~\ref{A3:R} (Section~\ref{A3:sec-R}) shows that the candidate problem satisfies
+the hypotheses A1--A3 of Theorem~\ref{thm:dist}, so that the argument of Section~\ref{A1:sec:cor} in
+Appendix~\ref{app:thm1} gives part~(i) (Section~\ref{A3:sec-cor2i}); part~(ii) is
 Theorem~\ref{thm:select} applied to the candidate problem (Section~\ref{A3:sec-cor2ii}). The final paragraph of this
 section gives the proof references for the three complements.
 
@@ -15,25 +19,27 @@ section gives the proof references for the three complements.
 
 \paragraph{For Theorem~\ref{thm:mis} (Sections~\ref{A3:sec-P}--\ref{A3:sec-iii}).} A8(a) holds throughout; A8(b) is
 assumed only where it is named (Lemma~\ref{A3:L} and Section~\ref{A3:sec-iii}). We write $k:=\abs{\Cc}$, $2\le k<\infty$,
-relabel $\Cc=\{1,\dots,k\}$, and write $x:=x_{\Cc}\in\R^k$, $T:=\SzC$, $u:=\epsC$. The pairs $(x_i,y_i)$, $i\ge1$, are
+relabel $\Cc=\{1,\dots,k\}$, and write $x:=x_{\Cc}\in\R^k$, $T:=\SzC$, $u:=\epsC$. As before,
+$\phi(\cdot;a,s^2)$ is the $\Normal(a,s^2)$ density, and $P_x$ is the law of $x$. The pairs $(x_i,y_i)$, $i\ge1$, are
 one i.i.d.\ sequence from the fixed law, defined on one probability space with probability $\Ps$; $\Dn:=\DnC$ is the
 first $n$ pairs.
 
 \emph{Population objects.} Let $m:=\E x$, $\Sigma:=\Var(x)$, $c_{xy}:=\Cov(x,y)$, $\tau_y^2:=\Var(y)$, $R:=\Corr(x)$,
 $Z:=(1,x^\top)^\top\in\R^{k+1}$, $\Gamma:=\E ZZ^\top$. For $S\subseteq\Cc$, $\Sigma_S$, $c_{Sy}$, $m_S$ are the
-sub-blocks, $Z_S:=(1,x_S^\top)^\top$, and
+sub-blocks, $Z_S:=(1,x_S^\top)^\top$, $\Gamma_S:=\E Z_SZ_S^\top$, and
 \[
   \sigma^2_S:=\inf_{a\in\R,\ b\in\R^S}\E(y-a-x_S^\top b)^2,\qquad\rho^2_S:=1-\sigma^2_S/\tau_y^2 .
 \]
 All these quantities are finite by A8(a) and the Cauchy--Schwarz inequality. ($\tau_y^2$ is the variance of the response; the
 letter $\tau^2$ alone is the variance parameter of the working model on the standardised scale, below.)
 
-\emph{Sample objects.} The objects $X$, $\tilde y$, $s_y$, $\hat s_j$, $K$, $\Omega$, $G_S$, $H_S$, $D_S$, $Q_S$, $w$, $a_0=b_0=0.01$
+\emph{Sample objects.} The objects $X$, $\tilde y$, $s_y$, $\hat s_j$, $\pret$, $K$, $\Omega$, $G_S$, $H_S$, $D_S$, $Q_S$, $w$, $a_0=b_0=0.01$
 and $\nu=a_0+\tfrac n2$ are those of the standing notation of Section~\ref{sec:B-posttools}, for the candidate data
-($D_\emptyset=1$, $Q_\emptyset=n-1$). In addition, $\bar x$, $\bar y$ are the sample means; $\mathbb X$ is the raw
-$n\times k$ matrix of the $x_i$ and $\mathbb Z_S:=[\one,\mathbb X_S]$; $Y_c:=(y_i-\bar y)_{i\le n}$, so
-$s_y^2=\norm{Y_c}^2/(n-1)$ and $\tilde y=Y_c/s_y$; $\hat\Sigma:=\sum_i(x_i-\bar x)(x_i-\bar x)^\top/(n-1)$ and
-$\hat c_{xy}:=\sum_i(x_i-\bar x)(y_i-\bar y)/(n-1)$, so $\hat s_j^2=\hat\Sigma_{jj}$; and $\hat D:=\mathrm{diag}(\hat s_j)$.
+($D_\emptyset=1$, $Q_\emptyset=n-1$). In addition, $\bar x$, $\bar y$ are the sample means, $\mathbb X$ is the raw
+$n\times k$ matrix of the $x_i$ and $\mathbb Z_S:=[\one,\mathbb X_S]$; $X_j$ and $\mathbb X_j$ denote the $j$th
+columns of $X$ and $\mathbb X$. Let $Y_c:=(y_i-\bar y)_{i\le n}$, so that
+$s_y^2=\norm{Y_c}^2/(n-1)$ and $\tilde y=Y_c/s_y$. Let $\hat\Sigma:=\sum_i(x_i-\bar x)(x_i-\bar x)^\top/(n-1)$ and
+$\hat c_{xy}:=\sum_i(x_i-\bar x)(y_i-\bar y)/(n-1)$, so that $\hat s_j^2=\hat\Sigma_{jj}$, and let $\hat D:=\mathrm{diag}(\hat s_j)$.
 When all $\hat s_j>0$ and $s_y>0$, $X_j=(\mathbb X_j-\bar x_j\one)/\hat s_j$ and $\norm{X_j}^2=\norm{\tilde y}^2=n-1$, so
 for $S\subseteq\Cc$
 \begin{equation}\label{A3:std}
@@ -48,8 +54,8 @@ $X_S$ are the centred raw columns, rescaled). Hence $\mathrm{RSS}_S=\norm{(I-P_{
 \end{equation}
 
 \emph{Draws.} As in Lemma~\ref{A0t:condlaw}, a draw of the working model is $(S,\vartheta_S,\tau^2)$ on the standardised
-scale (Section~\ref{sec:model} writes $(\theta_S,v)$ for these two parameters), and $\theta:=s_y\vartheta$,
-$v:=s_y^2\tau^2$ on the response scale. The draw reported in original units is $(S,\beta,\sigma^2)$ with
+scale; Section~\ref{sec:model} writes $(\theta_S,v)$ for these two parameters. Here, $\theta:=s_y\vartheta$ and
+$v:=s_y^2\tau^2$ denote instead the rescaled draw, on the response scale. The draw reported in original units is $(S,\beta,\sigma^2)$ with
 $\beta_j=\theta_j/\hat s_j$ on $S$, $\beta_j=0$ off $S$, and $\sigma^2=v$. We write $b:=\beta\in\R^k$, so that
 $b_S=\hat D_S^{-1}\theta_S$.
 
@@ -62,17 +68,19 @@ Section~\ref{sec:model} and of the statement of the corollary; the law and the c
 nothing of the list above is used.
 
 \paragraph{Measurability.} The posterior losses are Borel functions of the data, as stated in the remark on measurability
-in Section~2; for an arbitrary choice among modes, the conclusions hold on the measurable event specified in the proof. In Theorem~\ref{thm:mis}, every conclusion is shown pointwise,
-for each $\omega$ of one measurable event $\Omega_*$ with $\Ps(\Omega_*)=1$: $\Omega_*:=\Omega_0$
-(Lemma~\ref{A3:F2}) under A8(a), for (i) and (ii); and $\Omega_*:=\Omega_0\cap\Omega_1$ (Lemma~\ref{A3:L}) under
-A8(a) and A8(b), for (i), (ii) and (iii). Both events are fixed before a model, an $\epsilon$ or an index $n$ is
+in Section~\ref{sec:set-data}; for an arbitrary choice among modes, the conclusions hold on the measurable event specified in the proof.
+
+In Theorem~\ref{thm:mis}, every conclusion is shown pointwise,
+for each $\omega$ of one measurable event $\Omega_*$ with $\Ps(\Omega_*)=1$. Under A8(a), this event is $\Omega_*:=\Omega_0$
+(Lemma~\ref{A3:F2}), and it serves (i) and (ii). Under A8(a) and A8(b), it is $\Omega_*:=\Omega_0\cap\Omega_1$ (Lemma~\ref{A3:L}),
+and it serves (i), (ii) and (iii). Both events are fixed before a model, an $\epsilon$ or an index $n$ is
 chosen; only the starting indices $N(\omega)$ below depend on the path. Hence one null set serves all conclusions and
 all $\epsilon$.
 
 \paragraph{Elementary facts used without a reference.} The Cauchy--Schwarz, Minkowski and Markov inequalities; Cauchy's
 interlacing inequalities; continuity of the matrix inverse and of the smallest eigenvalue.
 
-\subsubsection{The inputs, as used}\label{A3:sec-inputs}
+\subsubsection{Preliminaries and external results}\label{A3:sec-inputs}
 
 Items (I-1)--(I-4) are deterministic results of Section~\ref{app:prelim} about the working model; (I-5) and (I-6) are
 classical theorems; (I-7) and (I-8) are Theorems~\ref{thm:dist} and~\ref{thm:select}, used for
@@ -101,11 +109,11 @@ Corollary~\ref{cor:many} only. The Hellinger bound, Lemma~\ref{lem:B-hell}(a), i
   $\delta>0$, almost surely, there is $N<\infty$ with
   $\big|\sum_{i\le n}W_i\big|\le(\varsigma+\delta)\,(2n\log\log n)^{1/2}$ for all $n\ge N$. The case $\varsigma=0$ is
   included.
-\item[(I-7)] \emph{Theorem~\ref{thm:dist} and Corollary~2(i)}, as proved in Appendix~\ref{app:thm1}.
+\item[(I-7)] \emph{Theorem~\ref{thm:dist} and Corollary~\ref{cor:many}(i)}, as proved in Appendix~\ref{app:thm1}.
 \item[(I-8)] \emph{Theorem~\ref{thm:select}}, as stated (setting, statement, and the meaning of $O_P$).
 \end{itemize}
 
-\subsubsection{Lemma P: the posterior given a model}\label{A3:sec-P}
+\subsubsection{The posterior given a model}\label{A3:sec-P}
 
 \begin{lemma}[Posterior given a model]\label{A3:P}
 Take a data set with a defined posterior and a model $S\in\Omega$. Under the posterior, given $S$, on the response
@@ -122,7 +130,7 @@ $s_y>0$ and $Q_S\ge0$ (Lemma~\ref{A2:slab}). For the empty model, only the inver
 an $\IG(\nu,B)$ law, $\E v^r=B^r\Gamma(\nu-r)/\Gamma(\nu)$ for $r<\nu$, and take $r=1,2$.
 \end{proof}
 
-\subsubsection{Lemma M0: the population}\label{A3:sec-M0}
+\subsubsection{The population least-squares problem}\label{A3:sec-M0}
 
 \begin{lemma}[Population least squares]\label{A3:M0}
 Under A8(a):
@@ -168,7 +176,7 @@ point. If two parameters give the same law, the conditional variances agree, and
 $P_x$-almost surely, so that $\Var((b-b')^\top x)=0$; hence $b=b'$ by $\Sigma\succ0$, and then $a=a'$.
 \end{proof}
 
-\subsubsection{Lemma F1: score algebra for every regular data set}\label{A3:sec-F1}
+\subsubsection{Score algebra for every regular data set}\label{A3:sec-F1}
 
 \begin{lemma}[Score algebra]\label{A3:F1}
 Let $n$ be regular and suppose $\lmin(G_{\Cc})\ge1$. Then:
@@ -197,7 +205,7 @@ $\mathrm{RSS}^{\rm std}_S=\norm{(I-P)\tilde y}^2\le Q_S\le\mathrm{RSS}^{\rm std}
 $\norm{P\tilde y}^2\le\norm{\tilde y}^2=n-1$.
 \end{proof}
 
-\subsubsection{Lemma F2: almost-sure limits on one null set}\label{A3:sec-F2}
+\subsubsection{Almost-sure limits on one null set}\label{A3:sec-F2}
 
 \begin{lemma}[Almost-sure limits]\label{A3:F2}
 Under A8(a) there is an event $\Omega_0$ with $\Ps(\Omega_0)=1$ such that, for every $\omega\in\Omega_0$, as
@@ -243,6 +251,8 @@ use~\eqref{A3:rss}. The third follows from Lemma~\ref{A3:F1}(ii), since $2/(n-1)
 \end{proof}
 
 \subsubsection{Proof of Theorem~\ref{thm:mis}(ii): inclusion}\label{A3:sec-ii}
+
+We first record the posterior log-odds bound that is used in both parts~(ii) and~(iii).
 
 \emph{The log-odds of two models.} Fix $\omega\in\Omega_0$ and $n\ge N_0(\omega)$, and write $q_S:=2b_0+Q_S>0$.
 By~\eqref{A3:post}, every $\pi(S)$ is positive and, for $S,U\subseteq\Cc$,
@@ -407,24 +417,32 @@ conclusions and all $\epsilon$. This is (iii). \qed
 \subsubsection{The setting and the remarks that follow Theorem~\ref{thm:mis}}\label{A3:sec-setting}
 
 The assertions of the setting and of the statement are proved above. Each score has mean zero, and $f_0$ is the unique
-maximiser of the expected Gaussian log score: Lemma~\ref{A3:M0}(b), (e). Under A8(a), almost surely, for all large $n$
-the data set has a defined posterior, no candidate is dropped and every subset of $\Cc$ is a model:
-Lemma~\ref{A3:F2}(a), since every $n\ge N_0(\omega)$ is regular; hence the convention for other data sets concerns finitely
-many $n$ on each path of $\Omega_0$ and does not affect a limit. The case $\SzC=\emptyset$ is covered: in (ii) every model
+maximiser of the expected Gaussian log score, by Lemma~\ref{A3:M0}(b), (e).
+
+Under A8(a), almost surely, for all large $n$
+the data set has a defined posterior, no candidate is dropped and every subset of $\Cc$ is a model; this is
+Lemma~\ref{A3:F2}(a), since every $n\ge N_0(\omega)$ is regular. Hence the convention for other data sets concerns finitely
+many $n$ on each path of $\Omega_0$ and does not affect a limit.
+
+The case $\SzC=\emptyset$ is covered: in (ii) every model
 contains $T$; in (i) the empty model has no coefficient error (Step 3); in (iii) the comparison is with the
-intercept-only model, $\mathbb Z_\emptyset=\one$ and $D_\emptyset=1$. The affinity
-$\int\sqrt{(df/d\nu)(dg/d\nu)}\,d\nu$ does not depend on the dominating measure (for two dominating measures pass to
+intercept-only model, $\mathbb Z_\emptyset=\one$ and $D_\emptyset=1$.
+
+The affinity
+$\int\sqrt{(df/d\mu)(dg/d\mu)}\,d\mu$ does not depend on the dominating measure $\mu$ (for two dominating measures pass to
 their sum: both densities change by the same factor), and the squared distance of \citet[\S2.3]{SongLiang2015} is
-$2d_H^2$; no step of the proof uses this comparison. Three assertions of the remarks on Theorem~\ref{thm:mis}
-(Appendix~\ref{app:rem-thm3}, remarks 3, 4 and 6) remain.
+$2d_H^2$; no step of the proof uses this comparison.
+
+Three assertions of the remarks on Theorem~\ref{thm:mis}
+(Appendix~\ref{app:rem-thm3}, remarks 3, 4 and 6) remain; the three items below treat them in this order.
 
 \begin{itemize}
-\item \emph{When A8(b) holds.} Assume A8(a). (1) If $u$ is independent of $x$, then
+\item \emph{Remark~3: when A8(b) holds.} Assume A8(a). (1) If $u$ is independent of $x$, then
   $\E(x_j^2u^2)=\E x_j^2\,\E u^2=\E x_j^2\,\sigC^2<\infty$. (2) If $\abs{x_j-\E x_j}\le C_2$ almost surely, then
   $x_j^2\le(C_2+\abs{\E x_j})^2$ and $\E(x_j^2u^2)\le(C_2+\abs{\E x_j})^2\sigC^2$. (3) If $\E\norm x^4<\infty$ and $\E y^4<\infty$,
   then $u=y-\alpha_{\Cc}-x^\top\bC$ has a fourth moment (Minkowski) and $\E(x_j^2u^2)\le(\E x_j^4)^{1/2}(\E u^4)^{1/2}<\infty$
   (Cauchy--Schwarz). Gaussian candidates have fourth moments, and a bounded response has one.
-\item \emph{$f_0$ and the Kullback--Leibler projection.} Write $g_{a,b,s^2}$ for the working law
+\item \emph{Remark~4: $f_0$ and the Kullback--Leibler projection.} Write $g_{a,b,s^2}$ for the working law
   $P_x(dx)\phi(y;a+x^\top b,s^2)$. The logarithm of the ratio of two working densities is a quadratic polynomial in $(x,y)$,
   so it is integrable under the truth by A8(a). Hence, if the divergence of the truth from one working law is finite, it is
   finite from every working law, and it equals a constant minus the expected log score $L(a,b,s^2)$; by
@@ -435,18 +453,18 @@ $2d_H^2$; no step of the proof uses this comparison. Three assertions of the rem
   is $+\infty$. By Lemma~\ref{A3:M0}(a), (e) the log-score maximiser is unique, with
   $\bC=\Sigma^{-1}c_{xy}=0$, $\alpha_{\Cc}=\E y=\tfrac12$, $\sigC^2=\tfrac14$: the conditional law $\Normal(1/2,1/4)$, while
   the true conditional law of the response is Bernoulli.
-\item \emph{Collinear candidates.} With a singular $\Var(x_{\Cc})$ the best linear predictor is still unique (it is the
+\item \emph{Remark~6: collinear candidates.} With a singular $\Var(x_{\Cc})$ the best linear predictor is still unique (it is the
   $L^2$ projection of $y$ on the span of $1$ and the candidates), but its coefficients are not: if $c\ne0$ and
   $\Var(c^\top x)=0$, then $c^\top x=\E c^\top x$ almost surely, so $(a,b)$ and $(a-t\,\E c^\top x,\ b+tc)$ give the same
   predictor for every $t$. For example, with $x_1=x_2$ almost surely and a predictor $\alpha+\gamma x_1$, $\gamma\ne0$, the
   supports $\{1\}$, $\{2\}$ and $\{1,2\}$ are all possible.
 \end{itemize}
 
-\subsubsection{Lemma R: the candidate problem}\label{A3:sec-R}
+\subsubsection{The candidate problem}\label{A3:sec-R}
 
 The setting is that of Corollary~\ref{cor:many}: $\Cc=\Cc_n$ is fixed before the data are seen, $2\le\abs{\Cc}\le n^A$, and A9$'$ holds.
 Let $p':=\abs{\Cc}$, $x':=x_{\Cc}$, $(\alpha',\beta',\sigma'^2):=(\alpha_{\Cc},\bC,\sigC^2)$.
-In Lemma~\ref{A3:R}(d), a reported mode uses a Borel rule on the candidate data. Step~4 below covers every choice of mode.
+In Lemma~\ref{A3:R}(d), a reported mode uses a Borel rule on the candidate data. Step~4 of Section~\ref{A3:sec-cor2ii} covers every choice of mode.
 
 \begin{lemma}[The candidate problem]\label{A3:R}
 \begin{enumerate}[label=(\alph*)]
@@ -473,7 +491,7 @@ In Lemma~\ref{A3:R}(d), a reported mode uses a Borel rule on the candidate data.
 \end{lemma}
 
 \begin{proof}
-(o) At each $n$, A9$'$ gives finite second moments for $x'$ and $y$. Its centred residual is independent of $x'$,
+(o) At each $n$, A9$'$ gives finite second moments for $x'$ and $y$. The centred residual $\varepsilon'$ is independent of $x'$,
 so the excess squared-error risk at $(a,b)$ over that at $(\alpha',\beta')$ is $\E[(\alpha'-a+x'^\top(\beta'-b))^2]$.
 For this to vanish, nonsingularity of $\Var(x')$ forces $b=\beta'$, and then $a=\alpha'$.
 
@@ -503,7 +521,7 @@ $1/(n\sqrt{2-\rho^2})=o(t_{n,\Cc})$, so that candidate A7$'$(b) fails even thoug
 For A10, take i.i.d.\ rows with $3\le p_n\le n^A$, $p_n\to\infty$, and centred Gaussian unit-variance predictors
 of fixed common correlation $\rho\in(0,1)$. Let $y=\beta_1^*x_1+\varepsilon$ with fixed $\beta_1^*\ne0$ and independent
 $\Normal(0,\sigs^2)$ noise of fixed positive variance. This gives A1--A4 with one signal and $L=1$.
-Each correlation block has eigenvalue floor $1-\rho$, giving A5 and A7$'$(a). The full SNR is $(\beta_1^*/\sigs)^2$
+Each correlation block has eigenvalue floor $1-\rho$, giving A5 and A7$'$(a). The full signal-to-noise ratio is $(\beta_1^*/\sigs)^2$
 and the fixed full effect exceeds $C_\beta t_{n,p}/\varphi$ eventually, giving A6 and A7$'$(b).
 For $\Cc=\{2,\ldots,p_n\}$, Gaussian projection gives an independent normal residual of variance at least $\sigs^2$
 and the candidate covariance is nonsingular, as required by A9$'$. The equicorrelation calculation for A10 in
@@ -512,29 +530,32 @@ Appendix~\ref{app:B-mis} gives $\bC_j=\beta_1^*\rho/[1+(p_n-2)\rho]\ne0$ for eve
 
 \subsubsection{Proof of Corollary~\ref{cor:many}(i)}\label{A3:sec-cor2i}
 
-Section~\ref{A1:sec:cor} applies Theorem~\ref{thm:dist} using Lemma~\ref{A3:R}(o) and (a)--(d), with the actual centre
-$\abs{\SzC}$ and the candidate sample-size threshold $n_{C_qM+1}$. The inner probability in~\eqref{eq:cor2i} is one on exceptional data. \qed
+Section~\ref{A1:sec:cor} applies Theorem~\ref{thm:dist} using Lemma~\ref{A3:R}(o) and (a)--(d). In this
+application, the bound on the model size is centred at the actual size $\abs{\SzC}$ of the target support, and the
+sample-size threshold (onset) of the candidate A4 and A5 is $n_{C_qM+1}$, where $M$ is the level of
+Theorem~\ref{thm:dist} and $C_q$ is the constant of~\eqref{eq:csel} computed at $s_{\Cc}$. The inner probability in~\eqref{eq:cor2i} is one on exceptional data. \qed
 
-\subsubsection{The statement of Theorem~\ref{thm:select}, as applied}\label{A3:sec-T2}
+\subsubsection{Application of Theorem~\ref{thm:select}}\label{A3:sec-T2}
 
 We use Theorem~\ref{thm:select}, including its uniform $O_P$ bounds, with $s=s_\Cc$ in $\Csel$, $C_q$ and the constants.
-For each $\varepsilon>0$, the same $K_\varepsilon,n'_\varepsilon$ serve both parts of the theorem. Every exceptional candidate data set
+For each $\varepsilon>0$, the same constants $K_\varepsilon,n'_\varepsilon$ of its paragraph on the meaning of $O_P$ serve both parts of the theorem. Every exceptional candidate data set
 counts as a failure regardless of the loss threshold, and its loss is one in the expectation bound.
-The index $n_{C_q+1}$ is the sample-size threshold of candidate A4 and A5 on sets of at most $(C_q+1)\log n$ candidates.
+The index $n_{C_q+1}$ is the sample-size threshold (onset) of candidate A4 and A5 on sets of at most $(C_q+1)\log n$ candidates.
 
 \subsubsection{Proof of Corollary~\ref{cor:many}(ii)}\label{A3:sec-cor2ii}
 
-\emph{Steps 1 and 2.} Lemma~\ref{A3:R}(a)--(d) supplies A1--A3 with $p=p'$, true support $\SzC$ and
+\emph{Step 1 (the hypotheses).} Lemma~\ref{A3:R}(a)--(d) supplies A1--A3 with $p=p'$, true support $\SzC$ and
 $1\le\abs{\SzC}\le s_\Cc$ under (ii). Candidate A4--A6 and A7$'$(a) with floor $\varphi^2$ hold by hypothesis.
-Fix $C_\beta>\Csel(s_\Cc,A)$. The effects are $b_j^\Cc$ and $t_{n,p'}=t_{n,\Cc}$, so the strong set is $J_n^\Cc$.
+
+\emph{Step 2 (the constant and the transfer).} Fix $C_\beta>\Csel(s_\Cc,A)$. The effects are $b_j^\Cc$ and $t_{n,p'}=t_{n,\Cc}$, so the strong set is $J_n^\Cc$.
 The posterior is the same on each candidate data set, and its loss events transfer by Lemma~\ref{A3:R}(d).
 
-\emph{Step 3 (part (a)).} Theorem~\ref{thm:select}(a) gives both the simultaneous inclusion and PIP bounds
-from $\max\{n_{C_q+1},n'_\varepsilon\}$. If $J_n^\Cc$ is empty, every model contains it, so that inclusion has mass one
-on defined data and the PIP claim is vacuous.
+\emph{Step 3 (part (a)).} Theorem~\ref{thm:select}(a) gives both the simultaneous inclusion bound and the bound on the inclusion
+probabilities, for $n$ from $\max\{n_{C_q+1},n'_\varepsilon\}$ on. If $J_n^\Cc$ is empty, every model contains it, so that inclusion has mass one
+on every data set with a defined posterior, and the claim on the inclusion probabilities is vacuous.
 
 \emph{Step 4 (part (b)).} Assume candidate A7$'$(b) with the same $C_\beta$ from $n_\beta$ on.
-By Theorem~\ref{thm:select}(b) the exact-support loss is $O_P(r_n)$ from $\max\{n_{C_q+1},n_\beta,n'_\varepsilon\}$.
+By Theorem~\ref{thm:select}(b), the loss for the exact support is $O_P(r_n)$, for $n$ from $\max\{n_{C_q+1},n_\beta,n'_\varepsilon\}$ on.
 On every data set with a defined posterior, this loss bounds $\max_{j\in\Cc}\abs{\PIP_j-\ind{j\in\SzC}}$ ((I-4), item~1, for the posterior extended by zero; a dropped candidate has inclusion probability 0).
 Let $\mathcal L_n(d)=1-\Pi(\SzC\mid d)$ on defined candidate data and $\mathcal L_n(d)=1$ otherwise.
 This bounded Borel loss transfers by Lemma~\ref{A3:R}(d). With the $C_E,n_E$ of Theorem~\ref{thm:select}(b),
@@ -543,16 +564,18 @@ This bounded Borel loss transfers by Lemma~\ref{A3:R}(d). With the $C_E,n_E$ of 
   \qquad\text{for }n\ge\max\{n_{C_q+1},n_\beta,n_E\}.
 \]
 If $\mathcal L_n(\DnC)<\tfrac12$, the posterior exists and $\Pi(\SzC\mid\DnC)>\tfrac12$.
-By (I-4), item~2, $\SzC$ is then the unique mode and the MPM. For every choice of mode, even one depending on
-the full outcome, failure lies in $\{\mathcal L_n(\DnC)\ge\tfrac12\}$. Markov's inequality bounds the probability
+By (I-4), item~2, $\SzC$ is then the unique mode and the median probability model. Hence, for every choice of mode, even one that depends on
+the full outcome, the event that the mode or the median probability model differs from $\SzC$ is contained in $\{\mathcal L_n(\DnC)\ge\tfrac12\}$. Markov's inequality bounds the probability
 of this event by $2\Es\mathcal L_n(\DnC)\le2C_Er_n$ on the same range of $n$. Hence $\HPM=\MPM=\SzC$ on a measurable
 event of probability at least $1-2C_Er_n$, for every tie rule. \qed
 
-\subsubsection{The reading of Corollary~\ref{cor:many} and the remarks that follow it}\label{A3:sec-notes}
+\subsubsection{Remarks on Corollary~\ref{cor:many}}\label{A3:sec-notes}
 
+This section supports the reading of Corollary~\ref{cor:many} and the remarks that follow it. The reading itself
+rests on Lemma~\ref{A3:R}(a),(b) and on the proofs in Sections~\ref{A3:sec-cor2i} and~\ref{A3:sec-cor2ii}. The proof
+in one paragraph applies Theorems~\ref{thm:dist} and~\ref{thm:select} through Lemma~\ref{A3:R}(a)--(d), and the
+hypotheses that follow from the full model are those of Lemma~\ref{A3:R}(e). Two points need an argument.
 \begin{itemize}
-\item \emph{The reading that follows the statement.} See Lemma~\ref{A3:R}(a),(b) and the proofs in
-  Sections~\ref{A3:sec-cor2i} and~\ref{A3:sec-cor2ii}.
 \item \emph{What the target is.} Assume also the full-model A1 with second moments. Then
   $y=\alpha^*+x_{\Cc}^\top\beta^*_{\Cc}+h+\varepsilon$, where $h$ is the left-out signal. The linear projection on the span of
   $1$ and the candidates is linear in $y$; the projection of $\varepsilon$ is 0 (it is centred and independent of $x$), and the
@@ -561,20 +584,19 @@ event of probability at least $1-2C_Er_n$, for every tie rule. \qed
   $\beta^*_j+\gamma_j=0$) is not. Under (ii)(a) a stand-in with $\varphi b^{\Cc}_j\ge C_\beta t_{n,\Cc}$ is in $J^{\Cc}_n$, so that
   $1-\PIP_j=O_P(r_n)$ by Step~3 of Section~\ref{A3:sec-cor2ii}. Under (ii)(b) a cancelled predictor has
   $\PIP_j\le1-\Pi(\SzC\mid\DnC)=O_P(r_n)$ by Step~4 of Section~\ref{A3:sec-cor2ii}.
-\item \emph{Proof in one paragraph.} We apply Theorems~\ref{thm:dist} and~\ref{thm:select} using Lemma~\ref{A3:R}(a)--(d).
-\item \emph{Hypotheses that follow from the full model.} Lemma~\ref{A3:R}(e).
 \item \emph{The constant.} Theorem~\ref{thm:select} requires the strict inequality $C_\beta>\Csel(s_\Cc,A)$
   after the substitution in Section~\ref{A3:sec-T2}. Appendix~\ref{app:rem-thm2}, item~1, identifies $\Csel$ as a sufficient proof constant.
 \end{itemize}
 
 \paragraph{Complements to the two results.} Three statements of the discussion are collected in
-Appendix~\ref{app:assumptions}; none is used above. \emph{The moment condition A8(b) cannot be dropped from
-Theorem~\ref{thm:mis}(iii):} Proposition~\ref{prop:B-A8b}, with its proof. \emph{How Theorem~\ref{thm:mis} and
-Corollary~\ref{cor:many} fit together:} the paragraph on A9$'$ of Section~\ref{app:B-mis}. For a fixed law and a fixed
+Appendix~\ref{app:assumptions}. First, the moment condition A8(b) cannot be dropped from
+Theorem~\ref{thm:mis}(iii); this is Proposition~\ref{prop:B-A8b}, which is proved there. Second, the paragraph on A9$'$
+of Section~\ref{app:B-mis} explains how Theorem~\ref{thm:mis} and
+Corollary~\ref{cor:many} fit together. For a fixed law and a fixed
 candidate set, $2\le\abs{\Cc}<\infty$, observed along one i.i.d.\ sequence, A9$'$ implies A8(a) and A8(b): the candidates
 have second moments and the residual is independent of them, with finite variance, so $\E y^2<\infty$ and
 $\E(x_j^2\epsC^2)=\E x_j^2\,\sigC^2<\infty$ (case~(1) of Section~\ref{A3:sec-setting}). Theorem~\ref{thm:mis}(iii) then
-gives $\Pi(\SzC\mid\DnC)\to1$ almost surely, with no beta-min, no A4--A6 and no A10. \emph{Some lower bound on $C_\beta$
-is needed in Corollary~\ref{cor:many}(ii)(b):} Proposition~\ref{prop:B-Cbeta}, whose proof is that of
-Proposition~\ref{A5:SH}. \emph{Related work.} \citet{GrunwaldVanOmmen2017} is related work on misspecified linear
-models, an analogy only; no step above uses it.
+gives $\Pi(\SzC\mid\DnC)\to1$ almost surely, with no beta-min, no A4--A6 and no A10. Third, some lower bound on $C_\beta$
+is needed in Corollary~\ref{cor:many}(ii)(b); this is Proposition~\ref{prop:B-Cbeta}, whose proof is that of
+Proposition~\ref{A5:SH}. Finally, \citet{GrunwaldVanOmmen2017} is related work on misspecified linear
+models, by analogy only.
