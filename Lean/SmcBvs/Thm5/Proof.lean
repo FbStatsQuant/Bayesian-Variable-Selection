@@ -5,6 +5,7 @@ import SmcBvs.Thm5.CertS0
 import SmcBvs.Thm5.CertC2
 import SmcBvs.Thm5.TransferT
 import SmcBvs.Thm5.LargeSample
+import SmcBvs.Thm5.Improve
 
 /-!
 # Theorem 5 (`thm:bridge`), Corollary 4 (`cor:visit`), Remark `rem:search`: main statements (CP1)
@@ -241,8 +242,9 @@ theorem thm_bridge_C2i (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n))) (s
       (∀ n, Measurable (E n).Dat) → (∀ n, (Ps n).map (E n).Dat = P n) →
       (∀ n, ∀ ω ∈ (E n).launch, CH n ω ⊆ Omega ((E n).Dat ω)) →
       LaunchNull Ps E (fun n ω => ∃ S ∈ CH n ω, PassH ((E n).Dat ω) S ∧ ¬ tr.S0 n ⊆ S) ∧
-      LaunchNull Ps E (fun n ω => uCap < (tr.S0 n).card ∧ ∃ S ∈ CH n ω, PassH ((E n).Dat ω) S) := by
-  sorry
+      LaunchNull Ps E (fun n ω => uCap < (tr.S0 n).card ∧ ∃ S ∈ CH n ω, PassH ((E n).Dat ω) S) :=
+  have disp := T5.c2i_display tr P s A L κbar φ Cβ hA hL hκ hφ0 hφ1 hA1 hA2 hs0 hA3 hA4 hA6 hfloor hCβ nβ hβ
+  ⟨disp, T5.c2i_lists tr P disp⟩
 
 /-- **Declared restriction D-T5-1, quantified (Lemma `A7:design`(i)).** Under A1, A3, A4 there is an index `n_D` such
 that for `n ≥ n_D` the probability that some raw column is constant in the sample is at most `4/n`. So the data sets
