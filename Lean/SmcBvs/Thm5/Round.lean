@@ -79,10 +79,10 @@ theorem sum_pathL_mul {X : Type*} [Fintype X] [DecidableEq X] {n : ℕ} (Ps : Fi
   · refine Finset.sum_congr rfl fun rest _ => ?_
     have h := Invariance.chainProb_id_eq_prod n Ps (Fin.cons x rest)
     simp only [Fin.cons_zero, Fin.tail_cons] at h
-    rw [pathL, if_pos (Fin.cons_zero (α := fun _ => X) x rest), h]
+    rw [pathL, ite_eq_left (Fin.cons_zero (α := fun _ => X) x rest), h]
   · intro r _ hr
     refine Finset.sum_eq_zero fun rest _ => ?_
-    rw [pathL, if_neg (by rw [Fin.cons_zero]; exact hr), zero_mul]
+    rw [pathL, ite_eq_right (by rw [Fin.cons_zero]; exact hr), zero_mul]
   · intro h
     exact absurd (Finset.mem_univ x) h
 
@@ -96,7 +96,7 @@ theorem pathL_sum_one {X : Type*} [Fintype X] [DecidableEq X] {n : ℕ} (Ps : Fi
 theorem pathL_const {X : Type*} [DecidableEq X] {n : ℕ} (Ps : Fin n → X → X → ℝ) (x : X) :
     pathL Ps x (fun _ => x) = ∏ k : Fin n, Ps k x x := by
   unfold pathL
-  exact if_pos rfl
+  exact ite_eq_left rfl
 
 /-- `∏ a_i ≤ 1` for `a_i ∈ [0, 1]`. -/
 theorem prod_le_one_of {ι : Type*} (s : Finset ι) (a : ι → ℝ) (h0 : ∀ i ∈ s, 0 ≤ a i)
@@ -146,10 +146,10 @@ theorem sum_pathL_leave {X : Type*} [Fintype X] [DecidableEq X] {n : ℕ} (Ps : 
         by_contra hc
         push_neg at hc
         exact h (funext hc)
-      rw [if_pos h', if_neg h]
+      rw [ite_eq_left h', ite_eq_right h]
       ring
   simp only [hind, mul_sub, mul_one, Finset.sum_sub_distrib, mul_ite, mul_zero, Finset.sum_ite_eq',
-    Finset.mem_univ, if_true, pathL_sum_one Ps hrow x, pathL_const]
+    Finset.mem_univ, ite_true, pathL_sum_one Ps hrow x, pathL_const]
 
 /-- **Stay bound (generic).** The path leaves its start with probability at most `∑_k P_k(x, X ∖ {x})`. -/
 theorem sum_pathL_leave_le {X : Type*} [Fintype X] [DecidableEq X] {n : ℕ} (Ps : Fin n → X → X → ℝ)
@@ -204,8 +204,8 @@ theorem dirac_compU_le {X : Type*} [Fintype X] [DecidableEq X] (π : X → ℝ) 
   have hd := dom_list π Ps (fun x => if x = z then 1 else 0) (1 / π z) h (fun x => by
     by_cases hx : x = z
     · subst hx
-      exact le_of_eq (by rw [if_pos rfl, one_div, inv_mul_cancel₀ hz.ne'])
-    · rw [if_neg hx]
+      exact le_of_eq (by rw [ite_eq_left rfl, one_div, inv_mul_cancel₀ hz.ne'])
+    · rw [ite_eq_right hx]
       exact mul_nonneg (one_div_nonneg.2 hz.le) (hπ x)) y
   simp only [ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte] at hd
   rw [div_eq_inv_mul, ← one_div]
@@ -456,17 +456,17 @@ theorem ordW_nonneg {p : ℕ} (ss : SamplerSettings p) (σ : Fin (mStar p ss.B) 
 theorem ordW_of_not {p : ℕ} (ss : SamplerSettings p) {σ : Fin (mStar p ss.B) → Fin (mStar p ss.B)}
     (hσ : ¬ Function.Bijective σ) : ordW ss σ = 0 := by
   unfold ordW
-  exact if_neg hσ
+  exact ite_eq_right hσ
 
 theorem pathLaw_nonneg {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p) (φ : ℝ)
     (σ : Fin (mStar p ss.B) → Fin (mStar p ss.B)) (x : Finset (Fin p))
     (xs : Fin (mStar p ss.B + 1) → Finset (Fin p)) : 0 ≤ pathLaw D ss φ σ x xs :=
-  pathL_nonneg _ (fun k a b => stepMarg_nonneg D hD ss φ _ a b) x xs
+  pathL_nonneg _ (fun _k a b => stepMarg_nonneg D hD ss φ _ a b) x xs
 
 theorem pathLaw_sum_one {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p) (φ : ℝ)
     (σ : Fin (mStar p ss.B) → Fin (mStar p ss.B)) (x : Finset (Fin p)) :
     ∑ xs, pathLaw D ss φ σ x xs = 1 :=
-  pathL_sum_one _ (fun k a => stepMarg_sum_eq_one D hD ss φ _ a) x
+  pathL_sum_one _ (fun _k a => stepMarg_sum_eq_one D hD ss φ _ a) x
 
 /-- **`ξ`-marginal of a round record.** `∑_ξ R_φ(x, (σ, xs, ξ)) = ordW(σ) · pathLaw_σ(x, xs)`. -/
 theorem sum_Rker_xi_eq {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (φ : ℝ)
@@ -499,10 +499,10 @@ theorem sum_Rker_xi_eq {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (φ :
       rw [Finset.sum_congr rfl fun ξ _ => Invariance.Rker_of_bij D ss φ σ xs ξ hσ, ← Finset.mul_sum,
         hprod]
       unfold ordW pathLaw pathL
-      rw [if_pos hσ, if_pos rfl]
+      rw [ite_eq_left hσ, ite_eq_left rfl]
     · rw [Finset.sum_eq_zero fun ξ _ => Invariance.Rker_of_not D ss φ x (σ, xs, ξ) (fun h => h0 h.2)]
       unfold pathLaw pathL
-      rw [if_neg h0, mul_zero]
+      rw [ite_eq_right h0, mul_zero]
   · rw [Finset.sum_eq_zero fun ξ _ => Invariance.Rker_of_not D ss φ x (σ, xs, ξ) (fun h => hσ h.1),
       ordW_of_not ss hσ, zero_mul]
 
@@ -584,11 +584,11 @@ theorem abs_oProb_sub_indZ_eq {n p : ℕ} (D : Data n p) (ss : SamplerSettings p
   by_cases hj : j ∈ z
   · have h1 : z = insert j z := (Finset.insert_eq_of_mem hj).symm
     have h2 : z ≠ z.erase j := fun h => Finset.notMem_erase j z (by rw [← h]; exact hj)
-    rw [if_pos hj, if_pos h1, if_neg h2, abs_sub_comm, abs_of_nonneg (sub_nonneg.2 ho.2)]
+    rw [ite_eq_left hj, ite_eq_left h1, ite_eq_right h2, abs_sub_comm, abs_of_nonneg (sub_nonneg.2 ho.2)]
     ring
   · have h1 : z ≠ insert j z := fun h => hj (by rw [h]; exact Finset.mem_insert_self j z)
     have h2 : z = z.erase j := (Finset.erase_eq_self.2 hj).symm
-    rw [if_neg hj, if_neg h1, if_pos h2, sub_zero, abs_of_nonneg ho.1]
+    rw [ite_eq_right hj, ite_eq_right h1, ite_eq_left h2, sub_zero, abs_of_nonneg ho.1]
     ring
 
 /-- The Gibbs-`j` exit from `z ∈ Ω`: `π(z △ {j}) / {π(z) + π(z △ {j})}`. -/
@@ -601,18 +601,18 @@ theorem gibbs_exit_eq {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sample
   have hpos : 0 < piPost D z + piPost D (flipAt z j) := by linarith
   rw [← abs_oProb_sub_indZ_eq D ss hD z j, oProb_one_eq D hD ss j z]
   by_cases hj : j ∈ z
-  · have hf' : flipAt z j = z.erase j := if_pos hj
+  · have hf' : flipAt z j = z.erase j := ite_eq_left hj
     have hi : insert j z = z := Finset.insert_eq_of_mem hj
-    have hind : indZ z j = 1 := if_pos hj
+    have hind : indZ z j = 1 := ite_eq_left hj
     rw [hf'] at hpos ⊢
     rw [hi, hind, abs_sub_comm, abs_of_nonneg]
     · rw [eq_div_iff hpos.ne', sub_mul, div_mul_cancel₀ _ hpos.ne']
       ring
     · rw [sub_nonneg, div_le_one hpos]
       linarith [Positive.piPost_nonneg D hD (z.erase j)]
-  · have hf' : flipAt z j = insert j z := if_neg hj
+  · have hf' : flipAt z j = insert j z := ite_eq_right hj
     have he : z.erase j = z := Finset.erase_eq_self.2 hj
-    have hind : indZ z j = 0 := if_neg hj
+    have hind : indZ z j = 0 := ite_eq_right hj
     rw [hf'] at hpos ⊢
     rw [he, hind, sub_zero, add_comm (piPost D z)]
     exact abs_of_nonneg (div_nonneg (Positive.piPost_nonneg D hD _) (by rw [add_comm]; exact hpos.le))
@@ -699,8 +699,9 @@ theorem stay_fixed {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSe
     (hσ : Function.Bijective σ) :
     ∑ xs, pathLaw D ss 1 σ z xs * (if ∃ i, xs i ≠ z then (1 : ℝ) else 0) ≤
       ((ss.B : ℝ) + 3) * rhoZ D z :=
-  (sum_pathL_leave_le (fun k => stepMarg D ss 1 (labelOf (σ k))) (fun k a b => stepMarg_nonneg D hD ss 1 _ a b)
-    (fun k a => stepMarg_sum_eq_one D hD ss 1 _ a) z).trans (exit_sum_le D hD ss hz σ hσ)
+  (sum_pathL_leave_le (fun k => stepMarg D ss 1 (labelOf (σ k)))
+    (fun _k a b => stepMarg_nonneg D hD ss 1 _ a b)
+    (fun _k a => stepMarg_sum_eq_one D hD ss 1 _ a) z).trans (exit_sum_le D hD ss hz σ hσ)
 
 /-- **`A7:stay`(a), fixed order, as stated.** All states of the round equal `z` with probability at
 least `1 - (B+3) ρ_z`. -/
@@ -709,7 +710,7 @@ theorem stay_fixed_prob {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Samp
     (hσ : Function.Bijective σ) :
     1 - ((ss.B : ℝ) + 3) * rhoZ D z ≤ pathLaw D ss 1 σ z (fun _ => z) := by
   have h1 := sum_pathL_leave (fun k => stepMarg D ss 1 (labelOf (σ k)))
-    (fun k a => stepMarg_sum_eq_one D hD ss 1 _ a) z
+    (fun _k a => stepMarg_sum_eq_one D hD ss 1 _ a) z
   have h2 := stay_fixed D hD ss hz σ hσ
   unfold pathLaw at h2 ⊢
   rw [pathL_const]
@@ -796,9 +797,9 @@ theorem markMean_at_le {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sampl
       markRound D ss z (σ, xs, ∅) ≤ deltaZ D z + (if ∃ i, xs i ≠ z then (1 : ℝ) else 0) := by
     intro xs
     by_cases h : ∃ i, xs i ≠ z
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       linarith [markRound_le_one D hD ss z (σ, xs, ∅), deltaZ_nonneg D hD z]
-    · rw [if_neg h, add_zero]
+    · rw [ite_eq_right h, add_zero]
       push_neg at h
       have hx : xs = fun _ => z := funext h
       subst hx
