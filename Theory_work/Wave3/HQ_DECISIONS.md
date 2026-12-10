@@ -1700,3 +1700,73 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - HQ verified Manuscript +5/−1 and 0 Lean lines. **HQ's clean 3-pass build: 176 pp, 0/0/0.** Pod 6's 178 pp came from its own build base.
 - **Pod 3 commit B a95c7515 (B2 + B3 paper): HQ ruling (a).** It merges whole after a rebase onto main and a re-gate. B2 is zero-Lean, because the frozen ThmM PartII/PartIII already use the single log-odds comparison. The B3 paper half matches lean-cor2-short. The Fable gate adds two Lean-correspondence lines.
 - Docstring line-number refreshes (Thm 4) happen only at the trim stage, never between FINAL and freeze.
+
+## 2026-12-09 late evening — Pod 3 (Thm 3 + Cor 2) commit B MERGED (paper half of Lean B3; 176 → 175 pp)
+- **Merged 20d41802 (merge 21a624f2):** B2 and B3 paper, commits 87b3ca26 and 6533115f. A3_thm3.tex goes 611 → 576 lines. It is the only Manuscript file touched, with 0 Lean lines and 0 lines in sections/, B or B2.
+  - Gates: lockcheck PASS; non-author Fable 5.2 CT PASS-WITH-FIXES, with the 1 should-fix and 5 nits applied and no blockers (GATE_B_CTFABLE.md).
+  - Lean correspondence: Cor 2(ii) Step 4 matches `hpm_mpm_of_outerExpLE` at 1cb1e52b step for step. Thm 3(ii),(iii) match PartII/PartIII at the route level (same log-odds split, comparators and limits).
+  - **HQ's clean 3-pass build: 175 pp, 0/0/0.**
+- **Correspondence caveat: ACCEPTED and recorded.** The paper's sharper intermediate determinant constants in A3:ex/A3:odds are not themselves formalised, because Lean still bounds one model at a time via `lemma_F1_ii`. No signed statement, constant or rate depends on them; the Lean proves the same theorem by the same route with weaker internal constants.
+  - Queued as optional (not blocking): the cancelled Lean B2 simplification, which switches to the Dfac_ratio lemmas and drops lemma_F1_ii (est. −60 to −140 lines). It would align the Lean with the paper's constants; to be run in Lean Phase 2 if capacity allows.
+
+## 2026-12-09 evening — Thm 4 Lean FINAL PASS; Cor 3 combined check PASS; Pod 6 B2 ruling
+- **Thm 4 Lean cold FINAL PASS:** job 3169017 at lean/thm4 d4274727. 9091 jobs; 0 sorry, admit, native_decide or axiom; 27 mains on the 3 axioms. Proof.lean differs from CP1 only by 3 imports and 9 one-line bodies; no statement changed. The fresh Fable CT verifier is running.
+- **Combined main + Cor 3 (lean/cand-cor3 37d1518b), job 3169200:** check and extra PASS.
+  - Its base flag was a FALSE ALARM: the NOTS origin/main ref was stale at 8701b940. HQ verified that main..cand is 20 added files plus import and MAINS additions only.
+  - Both stage scripts now fetch origin and print the base SHA.
+  - Merge order approved: Cor 3, then Thm 4 (cand-cor3-thm4 0181c42e is pre-checking).
+- **Pod 6 commit B, B2 (A7:design Steps 1–3 by polarisation + A4:lemB): DROPPED from commit B, ruling (c).**
+  - Design.lean (0 sorry) follows the pre-B route. A3's caveat was the same route with sharper constants; B2 is a route split at a lemma step, and the saving is only 2 paper lines.
+  - B2 is re-queued as a joint paper + Lean item, to be done only if the Lean trim stage re-proves Design by polarisation.
+  - B1, B3, B5 and (C.4)(g) proceed: the Lean lead confirmed they match, with no Lean statement touched.
+
+## 2026-12-09 evening — Cor 3 Lean verifier PASS; Thm12 FINAL PASS; merge order; paper↔Lean route rule refined (SC(c))
+- **Cor 3 Lean verifier PASS** (fresh Fable CT, job 3169736, tree 41ab0e02f): headers byte- and elaboration-identical to the signed ones; D-W3-1 MET.
+  - Its notes (a) A5 is used, (b) K_R and n_R differ numerically and go in the memo table, (c) R is an upper bound of R_n are forwarded to Pod 5 commit B.
+- **P1B-Thm12 cold FINAL PASS** (job 3169840, 0452d4495): statement guard PASS on 6 signatures and 110 closure constants; library −4,749 lines; includes O1a.
+  - The Design/B2 ND/W deletion is ACCEPTED, on guard 3 PASS plus an explicit verifier check. Thm 5 uses none of the deleted names.
+- **P1B-Cor2G verifier PASS** (job 3168936): the closure of the 8 mains (138 constants) is byte-identical to lean-cor2g-original.
+- **Merge order** (readiness order): Cor 2G → Cor 3 → Thm 4 → Thm12 (last, because it deletes modules). Each merge needs its matching merged-tree candidate check.
+- **Paper↔Lean route rule (refines the Pod 6 B2 ruling):** a route difference is acceptable only if all four hold:
+  1. it is inside a self-contained tool lemma;
+  2. the paper and Lean statements and constants are identical;
+  3. the lemma plays the same role in the skeleton;
+  4. the paper saving is material.
+  Otherwise the paper follows the Lean.
+  - B2 (2 lines, at main design-lemma steps): dropped.
+  - Cor 2G **SC(c)**: ACCEPTED. The paper proves it by Gaussian shift + Tonelli + SC(a); Lean lemSC_crit_mgf derives the identical statement via lemSC_trunc_mgf. Recorded in the correspondence record; a Lean re-proof is optional for Phase 2.
+  - The N2/N3 onset-only differences are accepted.
+
+## 2026-12-09 evening — Pod 2 (Thm 1/2 + core, 2a–2c + O1a) bundle approved; route-rule rulings
+- **Bundle 88fe6d6b** (paper final at b9ea406b): 7 §A.1/A1/A2 files.
+  - Gates: lockcheck PASS (exceptions 2d and 2f only); redirects clean (13 removed labels, no live refs; 63 outside citations OK); non-author Fable CT PASS-WITH-FIXES, with the fixes applied and re-gated.
+  - Lean correspondence vs 0452d4495: 54 SAME, 7 LEAN FINER, 4 DOCUMENTED, 0 MISMATCH.
+  - **APPROVED to merge together with lean/p1b-thm12, last tonight**, on confirmation that no uncommitted working-tree edits are involved.
+- **Rulings on the 4 documented differences:**
+  - T19 (sharper paper factor, inside the existential C_FD): ACCEPT, A3 class.
+  - U22 (support-size arithmetic): ACCEPT, bookkeeping.
+  - U4 (paper "any C_X ≥ C_X°" vs Lean C_X°): ACCEPT; follow-up 2c′ states the lemma at C_X° if that shortens it.
+  - U9 (size test, Step 3(c) of the core lemma; paper and Lean integrate in a different order): fails rule criterion (i). It is a temporary documented difference, not blocking. Follow-up 2c′ rewrites it on the Lean route if that is no longer; otherwise HQ rules on the line count.
+- 2c′ (zero-Lean, after the bundle) also carries the P1 wording and the M1 HANDOFF line. L1/L2 (PAPER_DELTA SH-O1a, Size/Tail docstring) go to the Lean doc pass.
+
+## 2026-12-09 night — Cor 2G (Lean + paper) and Cor 3 (Lean + paper B) MERGED; paper 172 pp
+- **Lean P1B Cor 2G merged (ff80d2be).** Verifier 3168936 PASS; merged-tree check 3169980 (main + Cor2G) PASS. The base/extra flags are artefacts of the reused Cor 3 script: the expected Part1 diff, and Cor 3 witnesses absent from that candidate.
+  - **Tag lean-cor2g-short at 89e15270.** The branch head 000d253a only adds docs/evidence (N5 fixed).
+- **Pod 1 (Cor 2G paper) merged (46b5dec4, from 9d16314c):** A4 part1, part2 and refs.bib. SC(c) is accepted under the route rule; N2/N3 are onset-only.
+- **Lean Cor 3 merged (df919d4a).** FINAL 3168256; verifier 3169736 PASS; merged-tree check 3169988 (main + Cor2G + Cor3) PASS. HQ verified that the Lean tree of main after both merges equals cand-cor2g-cor3 (0 diff in Lean/SmcBvs, SmcBvs.lean and check.sh).
+  - **Tag lean-cor3-original at 41ab0e02.** The branch head b3251bb3 differs only in docs.
+- **Pod 5 commit B-r2 merged (from 5506bf65):** A5 only (+84/−115). (II-b) Step 2 follows the Lean route (D-W3-1). Verifier notes (a)–(c) are applied; non-author Fable CT PASS (GATE_B_R2.md). The superseded branch theory/p1b-cor3-B (9fbbe06e) must NOT be merged.
+  - **Annotation to the earlier entry ("K_R differs numerically"):** this was true of the commit-A text (2C_R/ε). After B, the paper's K_R = K(t_ε) is the same expression as Lean's KR (PartIIb:1042). Only n_ε → n_R → the start index differ (paper ≤ Lean); all are law-free and none is printed in signed text.
+- **HQ's clean 3-pass build of main: 172 pp, 0/0/0** (243 at the campaign start).
+- **Pod 2 working-tree question resolved:** the edits were Pod 2's own worker applying the gate's texts, committed in b9ea406b. Manuscript 88fe6d6b = b9ea406b; nothing uncommitted.
+- **Remaining tonight:** Thm 4 (verifier), then Thm12 + Pod 2 bundle (last). Thm 5: all 17 mains proved; cold FINAL 3170210 running.
+
+## 2026-12-09 night — Lean Thm 4 FROZEN and MERGED
+- **Merged 72fd6229** (lean/thm4 head 9f43a8b0; gated tree d4274727).
+  - Gates: FINAL 3169017; fresh non-author Fable CT verifier 3169969 PASS with 0 blocking (check, guard, telescopes, audit, cp1build and cp1closure all PASS; 27 mains on the 3 axioms).
+  - Statement.lean is byte-identical to CP1 8b11d70b. The elaborated closure of the 9 mains is 251 constants, byte-identical between CP1 and HEAD. Lemma 0–12 roles are preserved; route notes: Lévy (PD-T4-3) and Mathlib Hoeffding. No hidden hypotheses.
+  - Merged-tree check: 3169981 (cand-all). SmcBvs.lean and check.sh were taken from cand-all. HQ verified that the merged Lean tree equals cand-all except one extra NOTS stage script.
+  - **Tag lean-thm4-original at d4274727.**
+- **Non-blocking notes to Lean Phase 1B / trim:** AnalyticHelpers.lean (614 lines) is unused by the mains; the FK layer is defined three times; there are 2 file-scoped maxHeartbeats.
+  - **HQ decision:** add a Thm 4 NonVacuity witness module, matching Cor 3 and Thm 5. It is a small Opus job, additive only, merged later with its own check.
+- **Pod 4 commit B (49c90ade, A6 only, +48/−67):** merges after its Lean-correspondence check against lean-thm4-original. The freeze hand-off goes to Theory now.

@@ -84,11 +84,11 @@ Corollary~\ref{cor:many} only. The Hellinger bound, Lemma~\ref{lem:B-hell}(a), i
 \item[(I-1)] \emph{The posterior given a model (the completed square).} Lemma~\ref{A0t:condlaw}; used in
   Lemma~\ref{A3:P}.
 \item[(I-2)] \emph{Closed form of the model posterior.} Lemma~\ref{A2:closedform}; the form used is~\eqref{A3:post}.
-\item[(I-3)] \emph{Determinant and ridge fit,} for a nonempty model $S$. Lemma~\ref{A2:smoother}(e):
-  $D_S=\prod_{i\le\abs S}f(\lambda_i(G_S))$ with $f(\lambda)=\frac{(n+1)\lambda+1}{\lambda+1}$, which is increasing, with
-  $f(0)=1$ and $f<n+1$. Lemma~\ref{A0t:ridgefit}, with $\mathsf M_S:=nX_SH_S^{-1}X_S^\top$:
-  $Q_S=\tilde y^\top(I-\mathsf M_S)\tilde y\ge\norm{(I-P_{X_S})\tilde y}^2$, and if $\lmin(G_S)\ge g>0$, then
-  $I-\mathsf M_S\preceq(I-P_{X_S})+\frac{1+1/g}{n+1}P_{X_S}$.
+\item[(I-3)] \emph{Determinant ratios and ridge fit.} Lemma~\ref{A2:smoother}(e), for models $S\subseteq U$:
+  $1\le D_U/D_S\le(n+1)^{\abs U-\abs S}$; and if $S\ne U$ and $\lmin(G_U)\ge g>0$, then $D_U/D_S\ge f(g)^{\abs U-\abs S}$,
+  with $f(g)=\frac{(n+1)g+1}{g+1}$. Lemma~\ref{A0t:ridgefit}, for a nonempty model $S$, with
+  $\mathsf M_S:=nX_SH_S^{-1}X_S^\top$: $Q_S=\tilde y^\top(I-\mathsf M_S)\tilde y\ge\norm{(I-P_{X_S})\tilde y}^2$, and if
+  $\lmin(G_S)\ge g>0$, then $I-\mathsf M_S\preceq(I-P_{X_S})+\frac{1+1/g}{n+1}P_{X_S}$.
 \item[(I-4)] \emph{Posterior summaries.} Lemma~\ref{A2:summaries}, items 1 and 2 (items (a) and (b) of
   Lemma~\ref{lem:B-post}). For a probability $\pi$ on the subsets of a finite set and a subset $S_0$, with
   $\delta:=1-\pi(S_0)$: (1) $\max_j\abs{\PIP_j-\ind{j\in S_0}}\le\delta$; (2) if $\pi(S_0)>\frac12$, then $S_0$ is the
@@ -180,7 +180,6 @@ Let $n$ be regular and suppose $\lmin(G_{\Cc})\ge1$. Then:
   \end{equation}
   and $w(\abs S)/w(\abs{S'})\le c_k:=\binom{2k-1}{k}$ for $S,S'\subseteq\Cc$;
 \item $\lmin(G_S)\ge1$ for every nonempty $S\subseteq\Cc$;
-\item $\abs S\log\frac{n+1}2\le\log D_S\le\abs S\log(n+1)$ for every $S\subseteq\Cc$;
 \item $\mathrm{RSS}^{\rm std}_S\le Q_S\le\mathrm{RSS}^{\rm std}_S+2$ for every $S\subseteq\Cc$.
 \end{enumerate}
 \end{lemma}
@@ -192,10 +191,7 @@ $\binom{2k-1}{k-1}=\binom{2k-1}k$. So $w(j)/w(j')=\binom{2k-1}{j'}/\binom{2k-1}j
 
 (i) $G_S$ is a principal submatrix of $G_{\Cc}$ (interlacing).
 
-(ii) $D_\emptyset=1$. For $S\ne\emptyset$, by (I-3), $D_S=\prod_{i\le\abs S}f(\lambda_i(G_S))$; $f<n+1$, and by (i)
-$f(\lambda_i(G_S))\ge f(1)=\frac{n+2}2\ge\frac{n+1}2$.
-
-(iii) $Q_\emptyset=n-1=\norm{\tilde y}^2=\mathrm{RSS}^{\rm std}_\emptyset$. For $S\ne\emptyset$, by (I-3) with the floor
+(ii) $Q_\emptyset=n-1=\norm{\tilde y}^2=\mathrm{RSS}^{\rm std}_\emptyset$. For $S\ne\emptyset$, by (I-3) with the floor
 $g=1$, which (i) allows, and with $P:=P_{X_S}$:
 $\mathrm{RSS}^{\rm std}_S=\norm{(I-P)\tilde y}^2\le Q_S\le\mathrm{RSS}^{\rm std}_S+\tfrac2{n+1}\norm{P\tilde y}^2
 \le\mathrm{RSS}^{\rm std}_S+\tfrac{2(n-1)}{n+1}<\mathrm{RSS}^{\rm std}_S+2$, because
@@ -242,31 +238,33 @@ conditions holds from some index on; $N_0(\omega)$ is the largest of these indic
 $\mathrm{RSS}_S=(n-1)\big(s_y^2-\hat c_{Sy}^\top\hat\Sigma_S^{-1}\hat c_{Sy}\big)$; for $S=\emptyset$,
 $\mathrm{RSS}_\emptyset=(n-1)s_y^2$. By~\eqref{A3:lim} and continuity of the inverse at $\Sigma_S\succ0$,
 $\mathrm{RSS}_S/(n-1)\to\tau_y^2-c_{Sy}^\top\Sigma_S^{-1}c_{Sy}=\sigma^2_S$ (Lemma~\ref{A3:M0}(a)). Divide by $s_y^2\to\tau_y^2$ and
-use~\eqref{A3:rss} for the second limit. The third follows from Lemma~\ref{A3:F1}(iii), since $2/(n-1)\to0$.
+use~\eqref{A3:rss} for the second limit. The third follows from Lemma~\ref{A3:F1}(ii), since $2/(n-1)\to0$.
 
 (c) Continuity of $(A,c)\mapsto A^{-1}c$ at $(\Sigma_S,c_{Sy})$, and Lemma~\ref{A3:M0}(a).
 \end{proof}
 
 \subsubsection{Proof of Theorem~\ref{thm:mis}(ii): inclusion}\label{A3:sec-ii}
 
-If $T=\emptyset$ every model contains $T$ and there is nothing to prove. Let $T\ne\emptyset$, fix $\omega\in\Omega_0$ and
-$n\ge N_0(\omega)$, and let $S\not\supseteq T$. By~\eqref{A3:post},
-\[
-  \log\frac{\pi(S)}{\pi(\Cc)}=\log\frac{w(\abs S)}{w(k)}-\tfrac12\log D_S+\tfrac12\log D_{\Cc}-\nu\log\frac{2b_0+Q_S}{2b_0+Q_{\Cc}} .
-\]
-The first term is at most $\log c_k$. By Lemma~\ref{A3:F1}(ii), $-\tfrac12\log D_S\le0$ and
-$\tfrac12\log D_{\Cc}\le\tfrac k2\log(n+1)$. By Lemma~\ref{A3:F1}(iii), $2b_0+Q_S\ge\mathrm{RSS}^{\rm std}_S$ and
-$2b_0+Q_{\Cc}\le\mathrm{RSS}^{\rm std}_{\Cc}+2+2b_0$, so
-\[
-  \frac{2b_0+Q_S}{2b_0+Q_{\Cc}}\ \ge\ \varrho_n(S):=\frac{\mathrm{RSS}^{\rm std}_S/(n-1)}{\mathrm{RSS}^{\rm std}_{\Cc}/(n-1)+2.02/(n-1)}\ \longrightarrow\ \frac{1-\rho^2_S}{1-\rho^2_{\Cc}}=\frac{\sigma^2_S}{\sigC^2}=:1+\eta_S
-\]
-by Lemma~\ref{A3:F2}(b); the limit of the denominator is positive (Lemma~\ref{A3:M0}(a)) and $\eta_S>0$
-(Lemma~\ref{A3:M0}(d)). So there is $N_S(\omega)\ge N_0(\omega)$ with $\varrho_n(S)\ge1+\eta_S/2$ for $n\ge N_S(\omega)$,
-and then, since $\nu\ge n/2$,
-\begin{equation}\label{A3:ex}
-  \log\pi(S)\le\log\frac{\pi(S)}{\pi(\Cc)}\le\log c_k+\frac k2\log(n+1)-\frac n2\log\Big(1+\frac{\eta_S}2\Big)\longrightarrow-\infty .
+\emph{The log-odds of two models.} Fix $\omega\in\Omega_0$ and $n\ge N_0(\omega)$, and write $q_S:=2b_0+Q_S>0$.
+By~\eqref{A3:post}, every $\pi(S)$ is positive and, for $S,U\subseteq\Cc$,
+\begin{equation}\label{A3:logodds}
+  \log\pi(S)\le\log\frac{\pi(S)}{\pi(U)}=\log\frac{w(\abs S)}{w(\abs U)}-\frac12\log\frac{D_S}{D_U}-\nu\log\frac{q_S}{q_U} .
 \end{equation}
-There are finitely many $S\not\supseteq T$, so on $\Omega_0$
+The first term is at most $\log c_k$ (Lemma~\ref{A3:F1}(o)). The determinant ratio is bounded by (I-3), which
+compares a model with a larger one: if $S\subseteq U$, then $1\le D_U/D_S\le(n+1)^{\abs U-\abs S}$; if $U\subsetneq S$, then
+$D_S/D_U\ge f(1)^{\abs S-\abs U}\ge\{(n+1)/2\}^{\abs S-\abs U}$, because $\lmin(G_S)\ge1$ (Lemma~\ref{A3:F1}(i)) and
+$f(1)=\frac{n+2}2$. A model that does not contain $T$ is compared with
+$U=\Cc$ (next paragraph); a model that strictly contains $T$ is compared with $U=T$ (Section~\ref{A3:sec-iii}, Step 2).
+
+\emph{Proof of (ii).} If $T=\emptyset$ every model contains $T$ and there is nothing to prove. Let $T\ne\emptyset$ and
+$S\not\supseteq T$, and take $U=\Cc$ in~\eqref{A3:logodds}. The first two terms are at most
+$\log c_k+\tfrac k2\log(n+1)$. By Lemma~\ref{A3:F2}(b) (as $2b_0/(n-1)\to0$), $q_S/(n-1)\to1-\rho^2_S$ and
+$q_{\Cc}/(n-1)\to1-\rho^2_{\Cc}>0$ (Lemma~\ref{A3:M0}(a)); so $q_S/q_{\Cc}\to(1-\rho^2_S)/(1-\rho^2_{\Cc})=\sigma^2_S/\sigC^2$,
+which is larger than 1 (Lemma~\ref{A3:M0}(d)). Since $\nu/n\to\tfrac12$,
+\begin{equation}\label{A3:ex}
+  \limsup_{n\to\infty}\frac1n\log\pi(S)\le\lim_{n\to\infty}\frac1n\Big\{\log c_k+\frac k2\log(n+1)-\nu\log\frac{q_S}{q_{\Cc}}\Big\}=-\frac12\log\frac{\sigma^2_S}{\sigC^2}<0 ,
+\end{equation}
+so $\pi(S)\to0$. There are finitely many $S\not\supseteq T$, so on $\Omega_0$
 \[
   \Pi(S\not\supseteq\SzC\mid\DnC)=\sum_{S\not\supseteq T}\pi(S)\longrightarrow0 .
 \]
@@ -382,29 +380,21 @@ and by Lemma~\ref{A3:L} and Lemma~\ref{A3:F2}(a)
   \mathrm{RSS}_T-\mathrm{RSS}_S\le\frac{2(V+1)\,n\log\log n}{n\lmin(\Gamma)/2}=\frac{4(V+1)}{\lmin(\Gamma)}\log\log n .
 \end{equation}
 
-\emph{Step 2 (the posterior odds).} By~\eqref{A3:post},
-\[
-  \log\frac{\pi(S)}{\pi(T)}=\log\frac{w(\abs S)}{w(\abs T)}-\tfrac12(\log D_S-\log D_T)+\nu\log\frac{2b_0+Q_T}{2b_0+Q_S} .
-\]
-The first term is at most $\log c_k$. By Lemma~\ref{A3:F1}(ii),
-$\log D_S-\log D_T\ge\abs S\log\frac{n+1}2-\abs T\log(n+1)=d\log(n+1)-\abs S\log2$. For the last term, $\log t\le t-1$ gives
-$\nu\log\frac{2b_0+Q_T}{2b_0+Q_S}\le\nu\frac{Q_T-Q_S}{2b_0+Q_S}$. By Lemma~\ref{A3:F1}(iii), \eqref{A3:rss}, \eqref{A3:gain} and
-$s_y^2\ge\tau_y^2/2$ (Lemma~\ref{A3:F2}(a)),
+\emph{Step 2 (the posterior odds).} Take $U=T$ in~\eqref{A3:logodds}. The first term is at most $\log c_k$, and
+$-\tfrac12\log(D_S/D_T)\le-\tfrac d2\log\frac{n+1}2$ (the case $U\subsetneq S$ below~\eqref{A3:logodds}, with $\abs S-\abs T=d$). For the last term, $\log t\le t-1$ gives
+$-\nu\log\frac{q_S}{q_T}=\nu\log\frac{q_T}{q_S}\le\frac\nu{q_S}(Q_T-Q_S)$. By Lemma~\ref{A3:F1}(ii), \eqref{A3:rss},
+\eqref{A3:gain} and $s_y^2\ge\tau_y^2/2$ (Lemma~\ref{A3:F2}(a)),
 \[
   Q_T-Q_S\le\mathrm{RSS}^{\rm std}_T+2-\mathrm{RSS}^{\rm std}_S=\frac{\mathrm{RSS}_T-\mathrm{RSS}_S}{s_y^2}+2\le\frac{8(V+1)}{\tau_y^2\lmin(\Gamma)}\log\log n+2=:g_n .
 \]
-For the denominator, $2b_0+Q_S\ge\mathrm{RSS}^{\rm std}_S$ and
-$\mathrm{RSS}^{\rm std}_S/(n-1)\to1-\rho^2_S=1-\rho^2_{\Cc}>0$ (Lemma~\ref{A3:F2}(b), Lemma~\ref{A3:M0}(c), (a)); so there is a
-finite $N''_S(\omega)\ge\max\{N_0(\omega),N_1(\omega)\}$ with $2b_0+Q_S\ge(n-1)(1-\rho^2_{\Cc})/2$ for $n\ge N''_S(\omega)$.
-Since $g_n>0$, $\nu\le n$ and $n/(n-1)\le2$, for $n\ge N''_S(\omega)$,
-\[
-  \nu\,\frac{Q_T-Q_S}{2b_0+Q_S}\le\frac{\nu\,g_n}{2b_0+Q_S}\le\frac{4\,g_n}{1-\rho^2_{\Cc}}=:C_{1,P}\log\log n+C_{2,P},
-\]
-with $C_{1,P}$, $C_{2,P}$ constants of the fixed law. Hence, for $n\ge N''_S(\omega)$,
+Since $\nu/q_S>0$, this gives $\nu\log(q_T/q_S)\le(\nu/q_S)\,g_n$, whatever the sign of $Q_T-Q_S$. By
+Lemma~\ref{A3:F2}(b) and Lemma~\ref{A3:M0}(c), (a), as in Section~\ref{A3:sec-ii}, $q_S/(n-1)\to1-\rho^2_S=1-\rho^2_{\Cc}>0$, and $\nu/(n-1)\to\tfrac12$; so
+$\nu/q_S\to1/\{2(1-\rho^2_{\Cc})\}$, and the sequence $\nu/q_S$ is bounded. Hence
 \begin{equation}\label{A3:odds}
-  \log\pi(S)\le\log\frac{\pi(S)}{\pi(T)}\le\log c_k+\frac{\abs S}2\log2+C_{2,P}+C_{1,P}\log\log n-\frac d2\log(n+1)\longrightarrow-\infty ,
+  \log\pi(S)\le\log\frac{\pi(S)}{\pi(T)}\le\log c_k+\frac d2\log2+\frac\nu{q_S}\,g_n-\frac d2\log(n+1)\longrightarrow-\infty ,
 \end{equation}
-because $d\ge1$. So $\pi(S)\to0$ for each of the finitely many $S\supsetneq T$.
+because $d\ge1$, $g_n$ is of order $\log\log n$ and $\log\log n/\log(n+1)\to0$. So $\pi(S)\to0$ for each of the
+finitely many $S\supsetneq T$.
 
 \emph{Step 3 (assembly).} $1-\pi(T)=\sum_{S\not\supseteq T}\pi(S)+\sum_{S\supsetneq T}\pi(S)\to0$ on $\Omega_0\cap\Omega_1$, by
 Section~\ref{A3:sec-ii} and~\eqref{A3:odds}. This is $\Pi(\SzC\mid\DnC)\to1$ almost surely. So for every
@@ -539,45 +529,20 @@ The posterior is the same on each candidate data set, and its loss events transf
 from $\max\{n_{C_q+1},n'_\varepsilon\}$. If $J_n^\Cc$ is empty, every model contains it, so inclusion has mass one
 on defined data and the PIP claim is vacuous.
 
-\emph{Step 4 (part (b)).} Assume also the candidate A7$'$(b) with this $C_\beta$ from its index $n_\beta$ on.
-Theorem~\ref{thm:select}(b) for the candidate problem gives, along $n\ge n_\beta$:
-$1-\Pi(\SzC\mid\DnC)=O_P(r_n)$ with the starting index $\max\{n_{C_q+1},n_\beta,n'_\varepsilon\}$; the inequality
-$\max_{j\in\Cc}\abs{\PIP_j-\ind{j\in\SzC}}\le1-\Pi(\SzC\mid\DnC)$ on every data set with a defined posterior (it is
-(I-4), item 1, for the posterior extended by zero to the sets that contain a dropped candidate; so it also holds for a
-candidate dropped on that data set, whose inclusion probability is 0); and $C_E$, $n_E$ depending only on
-$(s_{\Cc},A,L,c_\psi,\bar\kappa,\varphi,C_\beta)$ such that, for every $n\ge\max\{n_{C_q+1},n_\beta,n_E\}$,
+\emph{Step 4 (part (b)).} Assume candidate A7$'$(b) with the same $C_\beta$ from $n_\beta$ on.
+By Theorem~\ref{thm:select}(b) the exact-support loss is $O_P(r_n)$ from $\max\{n_{C_q+1},n_\beta,n'_\varepsilon\}$.
+On every data set with a defined posterior it bounds $\max_{j\in\Cc}\abs{\PIP_j-\ind{j\in\SzC}}$ ((I-4), item~1, for the posterior extended by zero; a dropped candidate has inclusion probability 0).
+Put $\mathcal L_n(d)=1-\Pi(\SzC\mid d)$ on defined candidate data and $\mathcal L_n(d)=1$ otherwise.
+This bounded Borel loss transfers by Lemma~\ref{A3:R}(d). With the $C_E,n_E$ of Theorem~\ref{thm:select}(b),
 \[
-  \Es\{1-\Pi(\SzC\mid\DnC)\}\le C_E\,r_n\qquad\text{and}\qquad\Ps(\HPM=\MPM=\SzC)\ge1-2C_E\,r_n .
+  \Es\mathcal L_n(\DnC)=\int\mathcal L_n\,dP'_n\le C_Er_n
+  \qquad\text{for }n\ge\max\{n_{C_q+1},n_\beta,n_E\}.
 \]
-
-\emph{The transfer line for the expectation.} Let $P'_n$ be the joint law, under $\Ps$, of the $n$ candidate pairs. For a
-candidate data set $d$ define the loss $\mathcal L_n(d):=1-\Pi(\SzC\mid d)$ if $d$ has a defined posterior and
-$\mathcal L_n(d):=1$ otherwise. The target $\SzC$ is fixed by the law at row $n$. Whether $d$ has a defined posterior is
-decided by $d$ alone (Section~\ref{sec:model}), and so is $\Pi(\SzC\mid d)$. Thus
-$\mathcal L_n$ is a Borel function of the candidate data alone, with values in $[0,1]$, and (Lemma~\ref{A3:R}(d))
-\[
-  \Es\mathcal L_n(\DnC)=\int\mathcal L_n(d)\,P'_n(dd)\ \le\ C_E\,r_n\qquad\text{for }n\ge\max\{n_{C_q+1},n_\beta,n_E\} .
-\]
-The equality includes the mass of every data set without a defined posterior. The inequality is the bound of
-Theorem~\ref{thm:select}(b): $P'_n$ is the law of $n$ i.i.d.\ copies of $(x',y)$, a member at each $n$ of a sequence of
-laws that satisfies the hypotheses of Theorem~\ref{thm:select}(b) (Step 1), and $\mathcal L_n$ is exactly the loss of
-Theorem~\ref{thm:select}(b) for that sequence, with the same convention.
-
-For any fixed Borel rule for choosing a mode from the candidate data, its success event is also a Borel event
-of those data. Lemma~\ref{A3:R}(d) therefore transfers the joint HPM and MPM conclusion of
-Theorem~\ref{thm:select}(b) under $P'_n$, with probability at least $1-2C_Er_n$ on the same range of $n$.
-For a choice of maximiser that may also depend on the full outcome, the following check gives the same bound.
-
-\emph{Cross-check of the second bound.} Let $\mathcal B_n=\{d:\mathcal L_n(d)\ge\tfrac12\}$. Outside $\mathcal B_n$
-the posterior exists and $\Pi(\SzC\mid d)>\tfrac12$, so $\SzC$ is both the unique mode and the MPM by (I-4), item~2.
-Every failure, for any choice of mode, thus belongs to $\{\DnC\in\mathcal B_n\}$, including every exceptional outcome.
-The latter event has probability $P'_n(\mathcal B_n)$ by Lemma~\ref{A3:R}(d). Markov's inequality for the candidate law gives
-\[
-  P'_n(\mathcal B_n)\le 2\int\mathcal L_n(d)\,P'_n(dd)\le 2C_Er_n .
-\]
-Hence on a measurable event of probability at least $1-2C_Er_n$ both models equal $\SzC$ for every tie rule.
-
-The $O_P$ bounds use the uniform constants of Section~\ref{A3:sec-T2} with the candidate indices. \qed
+If $\mathcal L_n(\DnC)<\tfrac12$, the posterior exists and $\Pi(\SzC\mid\DnC)>\tfrac12$.
+By (I-4), item~2, $\SzC$ is then the unique mode and the MPM. For every choice of mode, even one depending on
+the full outcome, failure lies in $\{\mathcal L_n(\DnC)\ge\tfrac12\}$. Markov's inequality bounds the probability
+of this event by $2\Es\mathcal L_n(\DnC)\le2C_Er_n$ on the same range of $n$. So $\HPM=\MPM=\SzC$ on a measurable
+event of probability at least $1-2C_Er_n$, for every tie rule. \qed
 
 \subsubsection{The plain-English description of Corollary~\ref{cor:many} and the remarks that follow it}\label{A3:sec-notes}
 
@@ -590,8 +555,8 @@ The $O_P$ bounds use the uniform constants of Section~\ref{A3:sec-T2} with the c
   projection of $h$ is $\alpha_O+x_{\Cc}^\top\gamma$ for some $\gamma$. So $\bC=\beta^*_{\Cc}+\gamma$ (uniqueness,
   Lemma~\ref{A3:R}(o)). A stand-in ($\beta^*_j=0$, $\gamma_j\ne0$) is in $\SzC$, and a cancelled predictor ($\beta^*_j\ne0$,
   $\beta^*_j+\gamma_j=0$) is not. Under (ii)(a) a stand-in with $\varphi b^{\Cc}_j\ge C_\beta t_{n,\Cc}$ is in $J^{\Cc}_n$, so
-  $1-\PIP_j=O_P(r_n)$. Under (ii)(b) a cancelled predictor has
-  $\PIP_j\le1-\Pi(\SzC\mid\DnC)=O_P(r_n)$.
+  $1-\PIP_j=O_P(r_n)$ by Step~3 of Section~\ref{A3:sec-cor2ii}. Under (ii)(b) a cancelled predictor has
+  $\PIP_j\le1-\Pi(\SzC\mid\DnC)=O_P(r_n)$ by Step~4 of Section~\ref{A3:sec-cor2ii}.
 \item \emph{One-paragraph proof.} Apply Theorems~\ref{thm:dist} and~\ref{thm:select} using Lemma~\ref{A3:R}(a)--(d).
 \item \emph{Hypotheses that follow from the full model.} Lemma~\ref{A3:R}(e).
 \item \emph{The constant.} Theorem~\ref{thm:select} requires the strict inequality $C_\beta>\Csel(s_\Cc,A)$

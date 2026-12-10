@@ -93,47 +93,54 @@ Here $s=s_{\mathcal C}$, $\rho=\varphi^2/4$ (Lean: $q=\varphi_0^2$ with $\varphi
 | $s_y^2$ | $\le(4\bar\kappa+4+3t)\sigma^2$ | $\le3M+4+3t=6\bar\kappa+4+3t$ | paper is tighter |
 | $n\,\mathrm{tr}H_T^{-1}$ | $\le2s/(n\rho)$ | $\mathrm{cW}\cdot|T|n/\lambda$ with $\mathrm{cW}\le2|T|$ | the paper uses its exact trace, which is smaller |
 | intermediate bound on $R_n$ (not printed; checkable) | $64st/\rho^2+64\bar\kappa/\rho^3+[2\bar\kappa+8s(4\bar\kappa+4+3t)]/\rho$ | — | — |
-| $K(t)$ | $128st/\rho^2+256\bar\kappa/\rho^3+[32\bar\kappa+16s^2(6\bar\kappa+4+3t)]/\rho$ | `Kdet sC (2κ̄) (φ/2) t` $=(128stq+128M+16Mq^2+16s^2(3M+4+3t)q^2)/q^3$ | **yes, identical** (expanded with $M=2\bar\kappa$) |
-| $t_\varepsilon$ | $\max\{1,\log(4(1+s)/\varepsilon)\}$ | `iib_exists_t`: $\max\{1,\log(4(s+1)/\varepsilon)\}$ | yes |
-| $K_R$ | $K(t_\varepsilon)$, of order $\log(1/\varepsilon)$ | `Kdet … t` | yes |
-| $n_\varepsilon$ | the least $n$ with $5N^Ae^{-c_2N/L^4}\le\varepsilon/2$ for every $N\ge n$ | $N_\varepsilon=\max\{3,N_{\rm des},\lceil2/\varepsilon\rceil+1\}$, a sufficient index for the same inequality | same role; the paper's index is the least one |
-| $n_R$ | $\max\{4,2s,n_B(s,A,L),n_\varepsilon\}$ | $\max\{2s,n_B,N_\varepsilon\}$ | the paper adds $4$ (§6); both are law-free |
-| starting index | $\max\{n_{C_q+1},n_R\}$ | `max (nWindow …) nR` | yes |
+| $K(t)$ | $128st/\rho^2+256\bar\kappa/\rho^3+[32\bar\kappa+16s^2(6\bar\kappa+4+3t)]/\rho$ | `Kdet sC (2κ̄) (φ/2) t` $=(128stq+128M+16Mq^2+16s^2(3M+4+3t)q^2)/q^3$ | equal as an expression (expanded with $M=2\bar\kappa$). The paper's $K(t)$ bounds the paper's $R_n$; Lean's bounds `RnCoef`, which is $\ge$ the paper's $R_n$ |
+| $t_\varepsilon$ | $\max\{1,\log(4(1+s)/\varepsilon)\}$ | `iib_exists_t`: $\max\{1,\log(4(s+1)/\varepsilon)\}$ | equal |
+| $K_R$ | $K(t_\varepsilon)$, of order $\log(1/\varepsilon)$ | `Kdet … t` | equal as an expression (same caveat as $K(t)$) |
+| $n_\varepsilon$ | the least $n$ with $5N^Ae^{-c_2N/L^4}\le\varepsilon/2$ for every $N\ge n$ | $N_\varepsilon=\max\{3,N_{\rm des},\lceil2/\varepsilon\rceil+1\}$, a sufficient index for the same inequality | differ; both law-free. Paper $\le$ Lean ($N_\varepsilon$ has the paper's defining property, and the paper's index is the least one) |
+| $n_R$ | $\max\{4,2s,n_B(s,A,L),n_\varepsilon\}$ | $\max\{2s,n_B,N_\varepsilon\}$ | differ; both law-free. Paper $\le\max\{4,\text{Lean}\}$; the paper adds $4$ (§6) |
+| starting index | $\max\{n_{C_q+1},n_R\}$ | `max (nWindow …) nR` | differ through $n_R$ only ($n_{C_q+1}=$ `nWindow`); both law-free apart from $n_{C_q+1}$ |
+
+The full table with Lean line numbers is in `LEAN_MEMO.md`, section "Constant correspondence ($K_R$, $n_R$)".
 
 In expanded form, $K(t)=2048\,st/\varphi^4+16384\,\bar\kappa/\varphi^6+[128\bar\kappa+64s^2(6\bar\kappa+4+3t)]/\varphi^2$.
 
 The paper prints Lean's `Kdet` as $K(t)$. The paper's own chain gives the smaller intermediate bound in the table, and the
 final display closes the gap "term by term" ($64\le128$, $64\le256$, $2\le32$, $8s(4\bar\kappa+\dots)\le16s^2(6\bar\kappa+\dots)$).
-This was a choice to keep the constants identical to the Lean. If HQ prefers the tight constant, replace $K(t)$ by the
+This was a choice to keep $K(t)$, $t_\varepsilon$ and $K_R$ identical to Lean's expressions ($n_R$ still differs; see the
+table). If HQ prefers the tight constant, replace $K(t)$ by the
 intermediate bound; that is a one-line edit, and the lock would then record paper $K\le$ `Kdet`.
 
 ## 5. Hypotheses
 
-The new text uses:
+The new text uses (all standing hypotheses of (II-b)):
 - **A3**: $|\mathcal C|\le n^A$ in $P(\mathcal E^c)$, and $|\mathcal C|\ge2$.
 - **A4 (window, $c=C_q+1$)**: through Lemma B-des.
+- **A5 (window, $c=C_q+1$)**: through the index $n_{C_q+1}$, the joint onset of the candidate A4 and A5 (Lemma
+  B-window(a)). Since r2 the text says so at the end of (d).
 - **A6**: Lemma B-des(iv).
 - **A7′(a)** with $J=\emptyset$: the floor.
 - **A9′**: a Gaussian residual independent of the design, so the response is constant with probability 0, together with i.i.d. rows.
 - **A10**: $k\le s$.
 - $|T|\ge1$: a hypothesis of (II-b), needed for Lemma B-gram ($1\le|T|$).
 
-This is the same list as I23 and the HQ ruling. **A7′(b) is not used**, and the text says so.
+This is the list of I23 and the HQ ruling, plus A5. **A7′(b) is not used**, and the text says so.
 
-**A5 is not used in the paper's Step 2**, and the old text did not use it either. Lean's route reaches the design facts
-through `TS.PD.design_step`, Theorem 2's design lemma, which carries A5 as a binder (memo §1). The paper's counterpart,
-Lemma `A2:design`, also assumes A5. That is why the new text cites Lemma B-des and B-gram directly and does not cite
-A2:design (§8). A5 is in (II-b)'s hypotheses anyway (A4–A6 for the candidate problem), so the signed statement is
-unaffected. Lean simply carries one binder more than this step needs.
+**A5 is used.** It is a standing hypothesis of (II-b) (A4–A6 for the candidate problem). Lean's Step 2 uses it:
+`TS.PD.design_step` (`ThmS/Design.lean`:97) takes `hnW : nWindow … ≤ n`, gets the window form of A5 from it
+(`window_of_le`), and passes it to `ldes_window` (`Design/BR.lean`:407) as hypothesis `h2`. The paper's Step 2 uses A5
+through the index $n_{C_q+1}$, which the signed text defines as the onset of A4 and A5 at the window. The parts of
+Lemmas B-des and B-gram that the paper cites ((P), (P$^+$), (i), the energy half of (iv); B-gram) do not list A5 among
+their own hypotheses; B-des(iii) and (v) do, and the paper does not cite them. The signed statement is unaffected.
 
 The signed statement (`sections/04_main_results.tex` l.354–423) does not print $K_R$, $n_R$, $C_R$, $5$ or
 $4/\varphi^2$, and it is untouched.
 
 ## 6. Where the paper states something Lean takes as a premise or black box, or where they differ
 
-1. **$R_n$ itself.** The paper keeps its exact $R_n$ (`A5:tv`; Step 1 unchanged, K21 unchanged). Lean's `RnCoef` is the
-   D-PC1/D-PC2 upper bound. The new text bounds the paper's $R_n$ directly, using A5:C(ii) as an identity and
-   $\mathrm{tr}H_T^{-1}\le k/\Lambda$. Lean's $R_n$ is never introduced, so Step 1 needs no change.
+1. **$R_n$ itself.** The paper keeps its exact $R_n$ (`A5:tv`; Step 1 unchanged, K21 unchanged). The paper's $R_n$ is
+   at most Lean's `RnCoef` (D-PC1/D-PC2: `RnCoef` is an upper bound of it by construction). The new text bounds the
+   paper's $R_n$ directly, using A5:C(ii) as an identity and $\mathrm{tr}H_T^{-1}\le k/\Lambda$. `RnCoef` is never
+   introduced in the paper, so Step 1 needs no change.
 2. **Floor.** The paper proves it on the page from Lemma B-gram and A7′(a). Lean takes it from `FDClass.floor_lam`
    (Theorem 2 infrastructure). It is the same inequality; the paper's B-gram gives $n\varphi^2/4$, which is weakened to
    $(n-1)\varphi^2/4$ to match.
@@ -160,8 +167,9 @@ i, iv), B-gram, A2:scalar(i), A2:chisq(a), A5:C(i, ii, iv), A3:R(a), and `A5:exa
 ## 7. Lock-list items whose content changes
 
 - **I23** (II-b Step 2): items (a)–(f) (Floor … Together) become (a) Design, (b) Noise event, (c) Bound on the event
-  (Centre, Spread, Together), and (d) Conclusion. The line range moves. The hypothesis list is unchanged, and A7′(b) is
-  still unused (now stated in the text). — **changed by HQ ruling**
+  (Centre, Spread, Together), and (d) Conclusion. The line range moves. The lock's hypothesis list (A3, A4 window, A6,
+  A7′(a), A9′, A10) is not exhaustive: A5 also enters, through $n_{C_q+1}$ (paper) and `design_step`/`ldes_window`
+  (Lean); the r2 text names it. A7′(b) is still unused (stated in the text). — **changed by HQ ruling**
 - **K19** (starting index of item 3): unchanged in form, $\max\{n_{C_q+1},n_R\}$ with law-free $K_R,n_R$, and no $n_\beta$.
   On the paper side, the "A5 l.516–521, 579–582" text now gives $n_R=\max\{4,2s,n_B,n_\varepsilon\}$ explicitly, and the
   $5$ and $4/\varphi^2$ terms are gone. — **changed by HQ ruling** (paper wording only; the Lean side is unchanged)
@@ -191,8 +199,9 @@ preamble and in (a). Lemma A5:N4(ii)'s proof cites $\mathcal E$ too, and $\mathc
 - **$K$.** My first draft used the paper's tight constant. I switched to printing `Kdet` exactly, with the tight chain
   shown as the middle step of the display.
 - **Not followed: citing Lemma A2:design.** The memo's §3 design facts are exactly Lemma `A2:design` (o), (ii), (iii),
-  Theorem 2's (E) and (F$_\lambda$). The text cites B-des and B-gram instead, because A2:design assumes A5 (and A2 in
-  place of A10). Citing it would add A5 to Step 2's hypothesis list, against I23. The inequalities are the same.
+  Theorem 2's (E) and (F$_\lambda$). The text cites B-des and B-gram instead: they state exactly the facts used, and
+  A2:design also assumes A2 in place of A10. A5 is used either way (through $n_{C_q+1}$; Lean through `design_step`), so
+  this choice does not remove A5 from Step 2. The inequalities are the same.
 - **(N2) one-sided.** See §6.3. The printed probability is the memo's $(2+2s)e^{-t}$.
 - **Paper carries $\sigma_{\mathcal C}$** instead of reducing to unit noise. The memo §2 allows this.
 - **The paper's $R_n$ is kept**, as the memo §1 and the manager's point 4 allow. Step 1 is unchanged.

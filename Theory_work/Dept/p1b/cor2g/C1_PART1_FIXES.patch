@@ -1,0 +1,86 @@
+diff --git a/Manuscript/jrssb_draft/appendix/A4_cor2g_part1.tex b/Manuscript/jrssb_draft/appendix/A4_cor2g_part1.tex
+--- a/Manuscript/jrssb_draft/appendix/A4_cor2g_part1.tex
++++ b/Manuscript/jrssb_draft/appendix/A4_cor2g_part1.tex
+@@ -38,23 +38,25 @@
+ \emph{From here on ($\S0$--$\S3$)}: $\alpha_{\Cc}=0$, $\sigC=1$, $y$ denotes $\tilde y$, and
+ $S_0:=\SzC=\operatorname{supp}\beta$.
+ \AfourSub{0.2}{Contrast coordinates}
+-For data with $\pret=p$ and a non-constant response: $C=I-\mathbf 1\mathbf 1^\top/n$; $U$ a fixed $n\times N$ matrix
++For data with $\pret=p$, let $C=I-\mathbf 1\mathbf 1^\top/n$ and let $U$ be a fixed $n\times N$ matrix
+ with $U^\top U=I_N$, $UU^\top=C$; $X=C\Xr D_x^{-1}$; $y_c=U^\top\yr$; $X_c=U^\top X$; $G_S=X_S^\top X_S$;
+ $H_S=(n+1)G_S+I$; $D_S=\det H_S/\det(G_S+I)$; $M_S=nX_{c,S}H_S^{-1}X_{c,S}^\top$; $P_S$ the orthogonal projection
+ onto $\operatorname{col}(X_{c,S})$; $t_S=y_c^\top M_Sy_c$; $Q_S:=Q^c_S=\lVert y_c\rVert^2-t_S$; $b=b_0s_y^2$,
+-$\lVert y_c\rVert^2=Ns_y^2$; $\nu=0.01+n/2$; $w(k)=\frac12/\binom{2p-1}k$;
+-$\ell(S):=w(\abs S)D_S^{-1/2}(2b+Q_S)^{-\nu}$, $S\subseteq[p]$. By Lemma~\ref{lem:B-score}(a),(b),(h):
+-$\pi(S)=\ell(S)/\sum_{\Om}\ell$ on $\Om=\{\abs S\le K_{\rm cap}\}$, and given $(S,y)$, $v\sim\mathrm{IG}(\nu,b+Q_S/2)$,
+-$\theta_S\mid v\sim N(nH_S^{-1}X_{c,S}^\top y_c,\ nvH_S^{-1})$. The $\R^n$ lemmas of Appendix~\ref{app:prelim} pass to
+-these coordinates by $M_S=U^\top\mathsf M_SU$, $P_S=U^\top P_{X_S}U$, $2b+Q_S=s_y^2(2b_0+Q^\circ_S)$ with $Q^\circ_S$ the $Q_S$ of~\eqref{eq:HS}, $G_S$ unchanged;
+-$A\mapsto U^\top AU$ preserves the Loewner order. With $\theta^*:=D_x\beta$, $\mu_c:=X_c\theta^*$, $\mu:=X\theta^*$,
+-$e:=U^\top\varepsilon$ ($\varepsilon\in\R^n$):
++$\lVert y_c\rVert^2=Ns_y^2$. Since $M_S=U^\top\mathsf M_SU$, $P_S=U^\top P_{X_S}U$ and $A\mapsto U^\top AU$ preserves
++the Loewner order, the deterministic matrix bounds of Appendix~\ref{app:prelim} pass to contrast coordinates with $G_S$ unchanged.
++With $\theta^*:=D_x\beta$, $\mu_c:=X_c\theta^*$, $\mu:=X\theta^*$ and $e:=U^\top\varepsilon$ ($\varepsilon\in\R^n$),
+ \begin{equation}\label{A4:eq0.1}\tag{0.1}
+ y_c=\mu_c+e,\qquad\mu_c\in\operatorname{col}(X_{c,S_0}),\qquad\lVert\mu_c\rVert=\lVert\mu\rVert,\qquad
+ \lVert e\rVert^2=\sum_i\varepsilon_i^2-n\bar\varepsilon^2 ,
+ \end{equation}
+ as $U^\top\Xr=U^\top C\Xr=X_cD_x$, $CX=X$, $\operatorname{supp}\theta^*=S_0$ ($D_x$ diagonal, positive) and
+ $\lVert U^\top\varepsilon\rVert^2=\varepsilon^\top C\varepsilon$. The law of $e$ is never used.
++
++For the posterior scores and draw laws, assume $s_y>0$, as established on the good events by \Ar{E2p} or \Ar{S3}.
++Then $2b+Q_S=s_y^2(2b_0+Q^\circ_S)$, where $Q^\circ_S$ is the $Q_S$ of~\eqref{eq:HS}. Put $\nu=0.01+n/2$,
++$w(k)=\frac12/\binom{2p-1}k$ and $\ell(S):=w(\abs S)D_S^{-1/2}(2b+Q_S)^{-\nu}$ for $S\subseteq[p]$.
++By Lemma~\ref{lem:B-score}(a),(b),(h), $\pi(S)=\ell(S)/\sum_{\Om}\ell$ on $\Om=\{\abs S\le K_{\rm cap}\}$.
++Given $(S,y)$, $v\sim\mathrm{IG}(\nu,b+Q_S/2)$ and $\theta_S\mid v\sim N(nH_S^{-1}X_{c,S}^\top y_c,\ nvH_S^{-1})$.
+ \paragraph{Size cap.} For $c_w\log n\ge s$, fix an integer $s\le\mbar\le c_w\log n$ and put
+ $\Om^w:=\{S:\abs S\le\min(\mbar,K_{\rm cap})\}$. Conditioning on $\{\abs S\le\mbar\}$ gives
+ $\pi^w(S)=\ell(S)/\sum_{\Om^w}\ell$ and preserves the laws of $(\theta,v)$ given $S$. This is the posterior with cap
+@@ -64,9 +66,10 @@
+ \end{equation}
+ \AfourSub{0.3}{The window}
+ $q:=\lfloor(c_w+s)\log n\rfloor$; for $n\ge3$ and $\abs S\le\mbar$, $\abs{S\cup S_0}\le c_w\log n+s$, hence $\le q$.
+-Let $n_c$ be the largest onset of A4, A5 and (R2) at $c=c_w+s$. In $\S2$ take $n\ge n_*:=\max\{n_c,n_{\rm I}\}$ and in $\S3$
+-take $n\ge n_*:=\max\{n_c,n_{\rm II}\}$, uniformly in $2\le p\le n^A$, $s_0\le s$, and $t$ in \eqref{A4:eq2.1}
+-for $\S2$ (unless a wider range is stated) or $t=\log n$ for $\S3$.
++For the given sequence of candidate laws, let $n_c$ be the largest onset of A4, A5 and (R2) at $c=c_w+s$.
++Take $n\ge n_*:=\max\{n_c,n_{\rm I}\}$ in $\S2$ and $n\ge n_*:=\max\{n_c,n_{\rm II}\}$ in $\S3$.
++The numerical thresholds $n_{\rm I},n_{\rm II}$ apply uniformly over $2\le p\le n^A$, $s_0\le s$ and all admissible caps.
++The first is uniform in $t$ in \eqref{A4:eq2.1} (or the wider range where stated), and the second uses $t=\log n$.
+ \AfourSub{0.4}{Deterministic facts}
+ None uses the law of the data. $M_\emptyset=P_\emptyset=0$.
+ \begin{itemize}[leftmargin=2.6em]
+@@ -178,16 +181,16 @@
+ \end{proof}
+ 
+ \paragraph{What the design event gives.}
+-Let $s_0\le q$ and A5 hold at this $n$ on sets of $1$ to $q$ candidates. Lemma~\ref{lem:B-des} concerns the
+-design only; with $\beta^*:=\beta$, unit residual variance, A5 ((iii), (v), (C)) and A6 ((E)), its items (i), (iii)
+-($\lmin(G_T)\ge c_\psi/4\ge g_0$) and (v) give on $\mathcal E_3(q,t)\subseteq\mathcal E^+_{\rm des}(q)$:
+-$\pret=p\ge2$, $\supp\theta^*=S_0$, $\frac12\le\hat s_j^2/\Var(x_j)\le2$, and
+-\begin{itemize}
+-\item[\textup{(WF)}]\AfourLab{WF}{(WF)} $\lmin(G_T)\ge g_0:=c_\psi/8$ for $1\le\abs T\le q$;
++Let $s_0\le q$ and let A5 hold at this $n$ on sets of $1$ to $q$ candidates. On
++$\mathcal E_3(q,t)\subseteq\mathcal E^+_{\rm des}(q)$, apply Lemma~\ref{lem:B-des}(i),(iii),(iv) with $\beta^*=\beta$
++and unit residual variance. Then $\pret=p\ge2$, $\supp\theta^*=S_0$, $\frac12\le\hat s_j^2/\Var(x_j)\le2$, and
++\begin{itemize}
++\item[\textup{(WF)}]\AfourLab{WF}{(WF)} $\lmin(G_T)\ge c_\psi/4\ge g_0:=c_\psi/8$ for $1\le\abs T\le q$;
+ \item[\textup{(DG)}]\AfourLab{DG}{(DG)} $D_{S\cup J}/D_S\ge[c_D(n+1)]^{\abs J}$ for disjoint $S,J$ with $\abs{S\cup J}\le q$,
+   $c_D:=g_0/(1+g_0)$, by \Ar{WF} on $S\cup J$ and Lemma~\ref{A2:smoother}(e) for $J\ne\emptyset$ (equality otherwise);
+-\item[\textup{(E), (C)}]\AfourLab{EC}{(E), (C)}\AfourLab{E}{(E)}\AfourLab{C}{(C)} under A6: $\norm\mu^2\le nM_E$ and
+-  $\norm{\theta^*}^2\le nM_C$, $M_E:=2\bar\kappa$, $M_C:=16\bar\kappa/c_\psi$; so $\rho'\le B:=M_E+M_C$ in \Ar{D4}.
++\item[\textup{(E), (C)}]\AfourLab{EC}{(E), (C)}\AfourLab{E}{(E)}\AfourLab{C}{(C)} A6 on $\mathcal E_0$ gives
++$\norm\mu^2\le nM_E$, $M_E:=2\bar\kappa$. With the A5 floor, item (iv) also gives
++$\norm{\theta^*}^2\le nM_C$, $M_C:=16\bar\kappa/c_\psi$. Thus $\rho'\le B:=M_E+M_C$ in \Ar{D4}.
+ \end{itemize}
+ 
+ \AfourSub{1.3}{Lemma SC: score sums}
+@@ -543,7 +546,8 @@
+ \item For a model $S$: $J(S)=S_0\setminus S$, $J'(S)=S\setminus S_0$, $S'=S\cup S_0$; $S$ is \emph{underfitting} if
+ $J(S)\ne\emptyset$. $V_S:=\norm{(P_{S'}-P_S)y_c}^2$, $N_S:=\norm{(P_{S'}-P_S)e}^2$,
+ $\Delta_S:=\norm{(I-P_S)\mu_c}^2$. For $J\subseteq[p]\setminus S_0$: $S_J$, $\mathrm{BF}_J$, $\mathsf W_J$ as in
+-$\S\ref{A4:s2.4}$, $\chi^2_J$ of \Ar{E5p}; $\Xi_j:=\sum_{\abs J=j}\mathrm{BF}_J$; $\bar\jmath:=\min(\mbar,p-s_0)$.
++$\S\ref{A4:s2.4}$, $\chi^2_J$ of \Ar{E5p}. With $\bar\jmath:=\min(\mbar,p-s_0)$, set
++$\Xi_j:=\sum_{\abs J=j}\mathrm{BF}_J$ for $1\le j\le\bar\jmath$ and $\Xi_j:=0$ otherwise.
+ \item $K_{s_0,j_1}:=\sum_{i\ge0}(j_1+2+i)^{s_0}2^{-i}$.
+ \end{itemize}
+ At $\varkappa=1$, $s_0=5$, $A=2$: $j_*=26$ and $C_*=10+3(52+5+\log27+1)=184+3\log27=193.887\ldots$.
