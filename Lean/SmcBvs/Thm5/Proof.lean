@@ -114,7 +114,7 @@ theorem thm_bridge_T5 {n p : ℕ} (D : Data n p) (hD : ValidData D) (z : Finset 
 /-! ## Part T in large samples (`04` l.649–668) -/
 
 /-- **Theorem 5, Part T, large samples.** A sequence of joint experiments (`n ↦ (Ps n, E n)`, `R n` islands, possibly
-growing), outputs satisfying S5 and P1 on the launch event, a measurable target `z_n = zOf n (data, calibration)` with
+growing), outputs satisfying S5 on the launch event (P1 only for the list bullet), a measurable target `z_n = zOf n (data, calibration)` with
 `Π(z_n ∣ D_n) → 1` in probability (on `𝓛_n`), and either `B_n ≤ 16` (P4) or `(B_n + 5) ρ_{z_n} = o_P(1)`. Then, with
 `D, D_r, ν` at `z = z_n` and every probability taken on `𝓛_n`:
 * T(4), T(5): `P(z_n ∈ Sc, HPM̂ ≠ z_n) → 0`; on `{z_n ∈ Tlist}` the list errors are at most `δ_{z_n}`;
@@ -125,16 +125,16 @@ growing), outputs satisfying S5 and P1 on the launch event, a measurable target 
 theorem thm_bridge_T_large {p R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, MeasurableSpace (Ω' n)]
     (Ps : ∀ n, Measure (Ω' n)) (E : ∀ n, RunSetup n (p n) (R n) (Ω' n)) (hLaw : ∀ n, RunLaw (Ps n) (E n))
     (hR : ∀ n, 1 ≤ R n) (out : ∀ n, Ω' n → RunOut (p n) (R n)) (hOut : ∀ n, RunOutSpec (E n) (out n))
-    (hP1 : ∀ n, StoreSpec (E n) (out n))
     (zOf : ∀ n, Data n (p n) → Calib → Finset (Fin (p n))) (hzm : ∀ n, TargetMeasurable (zOf n))
     (hconc : LaunchConc Ps E zOf)
     (hmove : (∀ n, ∀ ω ∈ (E n).launch, ((E n).ss ω).B ≤ 16) ∨
       ∀ ε : ℝ, 0 < ε → LaunchNull Ps E fun n ω => ε < ((((E n).ss ω).B : ℝ) + 5) * (E n).rho (zOf n) ω) :
     -- T(4), T(5)
     LaunchNull Ps E (fun n ω => (E n).tgt (zOf n) ω ∈ (out n ω).Sc ∧ (out n ω).hpm ≠ (E n).tgt (zOf n) ω) ∧
-    (∀ n, ∀ ω ∈ (E n).launch, (E n).tgt (zOf n) ω ∈ (out n ω).Tlist →
-      (∀ j, |pipList ((E n).Dat ω) (out n ω).Tlist j - indZ ((E n).tgt (zOf n) ω) j| ≤ (E n).delta (zOf n) ω) ∧
-      |zList ((E n).Dat ω) (out n ω).Tlist / Zev ((E n).Dat ω) - 1| ≤ (E n).delta (zOf n) ω) ∧
+    ((∀ n, StoreSpec (E n) (out n)) →
+      ∀ n, ∀ ω ∈ (E n).launch, (E n).tgt (zOf n) ω ∈ (out n ω).Tlist →
+        (∀ j, |pipList ((E n).Dat ω) (out n ω).Tlist j - indZ ((E n).tgt (zOf n) ω) j| ≤ (E n).delta (zOf n) ω) ∧
+        |zList ((E n).Dat ω) (out n ω).Tlist / Zev ((E n).Dat ω) - 1| ≤ (E n).delta (zOf n) ω) ∧
     -- T(1)
     (∀ (rs : ∀ n, Fin (R n)) (a θ : ℝ), 0 < a → 0 < θ →
       LaunchNull Ps E fun n ω => θ < (E n).errR (zOf n) ω (rs n) ∧ a ≤ (E n).W ω (rs n)) ∧
@@ -291,11 +291,11 @@ involve the data, the calibration and any quantity of the uninterrupted run): `P
 same for the augmented method, whose outputs are a deterministic post-processing `aug` (AM) of the data and of the
 released outputs. Nothing is claimed conditionally on completion. -/
 theorem thm_bridge_guarded {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] (Ps : Measure Ω')
-    (E : RunSetup n p R Ω') (out outG : Ω' → RunOut p R) (Cev : Set Ω') (hS6 : RunGuardedSpec E Cev out outG)
-    (aug : Data n p → RunOut p R → RunOut p R) :
-    (∀ Φ : Ω' → RunOut p R → Prop,
+    (E : RunSetup n p R Ω') {α β : Type*} (out outG : Ω' → α) (Cev : Set Ω')
+    (hS6 : RunGuardedSpec E Cev out outG) (aug : Data n p → α → β) :
+    (∀ Φ : Ω' → α → Prop,
       Ps {ω | ω ∈ E.launch ∧ ω ∈ Cev ∧ Φ ω (outG ω)} ≤ Ps {ω | ω ∈ E.launch ∧ Φ ω (out ω)}) ∧
-    (∀ Φ : Ω' → RunOut p R → Prop,
+    (∀ Φ : Ω' → β → Prop,
       Ps {ω | ω ∈ E.launch ∧ ω ∈ Cev ∧ Φ ω (aug (E.Dat ω) (outG ω))}
         ≤ Ps {ω | ω ∈ E.launch ∧ Φ ω (aug (E.Dat ω) (out ω))}) := by
   sorry

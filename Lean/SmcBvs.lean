@@ -72,3 +72,4 @@ import SmcBvs.Thm5.Design
 import SmcBvs.Thm5.Noise
 import SmcBvs.Thm5.Measurable
 import SmcBvs.Thm5.MeasurableRun
+import SmcBvs.Thm5.Round

@@ -327,11 +327,14 @@ structure RunOutSpec {n p R : ℕ} {Ω' : Type*} (E : RunSetup n p R Ω') (out :
 def StoreSpec {n p R : ℕ} {Ω' : Type*} (E : RunSetup n p R Ω') (out : Ω' → RunOut p R) : Prop :=
   ∀ ω ∈ E.launch, IsTopStore (E.Dat ω) (out ω).Sc (out ω).Tlist
 
-/-- **(P3) on the launch event** (the part used): every model occupied by a final particle in its terminal rounds
-(rounds `0, …, L + 4` of its terminal record, every elementary time) is scored. -/
+/-- **(P3) on the launch event** (the part used): every model of `Ω` occupied by a final particle in its terminal
+rounds (rounds `0, …, L + 4` of its terminal record, every elementary time) is scored. (The guard `∈ Ω` only matters
+on the null set of streams with an entry outside `[0, 1)`, where the deterministic machine can leave `Ω`; cf.
+D-T4-8.) -/
 def OccupiedScored {n p R : ℕ} {Ω' : Type*} (E : RunSetup n p R Ω') (out : Ω' → RunOut p R) : Prop :=
   ∀ ω ∈ E.launch, ∀ r, ∀ ρs ∈ islandTerms (E.Dat ω) (E.ss ω) (E.Cal ω) (E.U ω r),
-    ∀ (s : Fin (calL (E.Cal ω) + 5)) (k : Fin (mStar p (E.ss ω).B + 1)), (ρs s).2.1 k ∈ (out ω).Sc
+    ∀ (s : Fin (calL (E.Cal ω) + 5)) (k : Fin (mStar p (E.ss ω).B + 1)),
+      (ρs s).2.1 k ∈ Omega (E.Dat ω) → (ρs s).2.1 k ∈ (out ω).Sc
 
 /-- **(AM) on the launch event** (the part used): every subset of every candidate at which (H) passes is in the
 (enlarged) scored set of the augmented method. -/
@@ -339,9 +342,10 @@ def AMSpec {n p R : ℕ} {Ω' : Type*} (E : RunSetup n p R Ω') (out : Ω' → R
   ∀ ω ∈ E.launch, ∀ S ∈ (out ω).CH, PassH (E.Dat ω) S → ∀ V ⊆ S, V ∈ (out ω).Sc
 
 /-- **(S6) on the launch event.** On the completion event `Cev` of the guarded call (same inputs and streams) the
-delivered outputs `outG` are the outputs `out` of the uninterrupted run. -/
-def RunGuardedSpec {n p R : ℕ} {Ω' : Type*} (E : RunSetup n p R Ω') (Cev : Set Ω') (out outG : Ω' → RunOut p R) :
-    Prop :=
+delivered outputs `outG` are the outputs `out` of the uninterrupted run. The type `α` of the outputs is arbitrary
+(an output record `RunOut`, or any tuple of delivered quantities: search endpoints, lists, checks, …). -/
+def RunGuardedSpec {n p R : ℕ} {Ω' : Type*} {α : Type*} (E : RunSetup n p R Ω') (Cev : Set Ω')
+    (out outG : Ω' → α) : Prop :=
   ∀ ω ∈ E.launch, ω ∈ Cev → outG ω = out ω
 
 /-! ## 8. Large-sample vocabulary -/
