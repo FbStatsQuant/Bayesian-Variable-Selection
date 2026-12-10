@@ -288,7 +288,8 @@ Fixed data (as CP1_thm4 §3): `n = 3`, `p = 1`, `D` with `x = (0,1,2)`, `y = (0,
   `lead-005`, commit `4eb51d473`): `Build completed successfully (9090 jobs)`; `sorry` total 26 (17 Thm 5 mains + 9
   inherited Thm 4 mains), `admit` 0, `native_decide` 0, `axiom` keyword 0; axiom audit read for all 44 MAINS;
   `CHECK PASSED (checkpoint mode)`. Cold staged job for the same commit: `3168548 smclean-thm5-chk` (label
-  `cp1frozen`), result appended when it ends.
+  `cp1frozen`): **PASS** (`SUMMARY cp1frozen 4eb51d473… mode=checkpoint check=PASS`, log
+  `/scratch/fb31/smc_lean/logs/thm5-cp1frozen-3168548.out`).
 - Cold staged job `3168274` (label `cp1`, commit `3f4cde391`, the statements as first submitted): **PASS**
   (`SUMMARY cp1 3f4cde391… mode=checkpoint check=PASS`, log `/scratch/fb31/smc_lean/logs/thm5-cp1-3168274.out`).
 - 2026-12-09 18:14–18:20 CT, **NOTS `check.sh --allow-sorry`: PASS** (warm job `3167772 smclean-thm5-iter`, request
