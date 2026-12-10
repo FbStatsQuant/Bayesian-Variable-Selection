@@ -1,13 +1,20 @@
 # Commit B (HELD): B1 `A7:lemM` and B2 (+ B5 statement) `A7:design`: memo
 
 Drafted 2026-12-09 for Pod 6. Nothing is committed. Base = `HEAD:Manuscript/jrssb_draft/appendix/A7_thm5.tex`
-(793 lines, same as main 8701b940). Both base blocks are unchanged by commit A (checked against the commit-A
-splice now in the working tree, where they sit at l.49–86 and l.375–432).
+(793 lines, same as main 8701b940). Commit A is now at `theory/p1b-thm5` HEAD cae0e357 (A7 = 716 lines). Both base
+blocks are byte-identical there, at the current-file lines below.
 
-| Block | File | Base lines | Post-A lines | Old → new |
+**Revision 1 (lock list v1, §5).** The base sentence "More precisely the event $\mathcal E_n$ of (i)–(iii) has
+probability at least $1-4/n$ for $n\ge n_D$, with $n_D$ depending on $(A,L)$ and on the onset $n_1$ of A4 at $c=1$" is
+restored **verbatim** in the statement. This is the Lean main `thm_bridge_retained`. Item (i) is verbatim too.
+The polarisation proof gives $\P(\mathcal E_n^c)\le3/n^2\le4/n$ for $n\ge n_D$, so the new $n_D$ (from the
+polarisation route) satisfies the same sentence. The rest of the statement keeps the B5 form: no `C_D`, and an
+envelope $\epsilon^*_n$.
+
+| Block | File | Base lines | Current lines (HEAD cae0e357) | Old → new |
 |---|---|---|---|---|
 | B1 `A7:lemM` | `staging/B_lemM.tex` | 52–89 | 49–86 | 38 → 32 (−6) |
-| B2 `A7:design` | `staging/B_design.tex` | 379–436 | 375–432 | 58 → 56 (−2) |
+| B2 `A7:design` | `staging/B_design.tex` | 379–436 | 372–429 | 58 → 58 (0) |
 
 The leading `%` lines of each staging file are headers, not part of the block. A scratch build of the base with both
 blocks spliced in is recorded at the end of this memo.
@@ -16,12 +23,14 @@ blocks spliced in is recorded at the end of this memo.
 is handled explicitly, and (i)–(iii) are exactly as in the base, including the row-sum form $(s+w)\epsilon_n$ in (iii).
 No assumption of Theorem 5 is strengthened. The Lean lead can adopt polarisation now.
 
-**Why B2 saves −2 and not the planned −11..−13.** Removing the three Vershynin citations and the ψ₁ centring saves
+**Why B2 saves 0 and not the planned −11..−13.** Removing the three Vershynin citations and the ψ₁ centring saves
 about 10 lines. Four additions take most of that back:
 - the explicit degenerate case (Lean requirement (a)): +2;
 - the deterministic envelope $\epsilon^*_n$, which replaces `C_D` so that (C.4)(g) and (C.10) keep an index
   uniform in the dimension sequence: +1;
-- the statement line "the events and (i), (ii) use only A1, A3, A4", which `A7:s-search` relies on: +1;
+- the statement line "this bound, and (i), (ii) on $\mathcal E_n$, use only A1, A3, A4", needed by the v1 lock and by
+  `A7:s-search`: +1;
+- the restored "More precisely … $1-4/n$ …" sentence (v1 lock): +2;
 - the definitions of $t_n$, $x_n$, $\epsilon'_n$ and $n_D$ moved to the top of the proof: +2..3.
 
 ---
@@ -89,15 +98,16 @@ No use is signed. "For signed expectations when defined" was never invoked.
 ### New statement (summary)
 - **Hypothesis.** "A4 for single predictors" becomes "A4 (used at $c=1$, on one or two predictors)".
 - **Conclusion.** "There are deterministic $\epsilon_n\le\epsilon^*_n$, with $\epsilon^*_n\to0$ depending only on
-  $(n,A,L)$, and events $\mathcal E_n$ of probability tending to one, on which (i)–(iii)."
-- **Items (i)–(iii)** are word for word as in the base, with (iii) $\ge\varphi^2-(s+w)\epsilon_n$.
-- **New last line.** "The events $\mathcal E_n$, and (i), (ii) on them, use only A1, A3 and A4."
-- **Gone from the statement:** `C_D`, $\epsilon_n:=C_DL^2\sqrt{\log(pn)/n}$, "$1-4/n$" and $n_D$.
+  $(n,A,L)$, such that, with probability tending to one: (i)–(iii)."
+- **Items (i)–(iii)** are word for word as in the base (base l.383–386), with (iii) $\ge\varphi^2-(s+w)\epsilon_n$.
+- **"More precisely … $1-4/n$ for $n\ge n_D$ …"** is word for word as in base l.387–388 (v1 lock).
+- **New last line.** "This bound, and (i), (ii) on $\mathcal E_n$, use only A1, A3 and A4."
+- **Gone from the statement:** `C_D` and $\epsilon_n:=C_DL^2\sqrt{\log(pn)/n}$.
 - **In the proof:**
   - $\epsilon_n=8(t_n+x_n^2+1/n)$, with $t_n=36L^2\sqrt{\log(pn)/n}$ and $x_n=2L\sqrt{\log(pn)/n}$;
   - $\epsilon^*_n$ is its value at $p=n^A$;
   - $n_D\ge\max\{8,n_1\}$ depends only on $(A,L,n_1)$, and $\mathcal E_n:=\emptyset$ for $n<n_D$;
-  - $\P(\mathcal E_n^c)\le3/n^2$;
+  - $\P(\mathcal E_n^c)\le3/n^2\le4/n$ for $n\ge n_D$;
   - for the record, $\epsilon_n\le328L^2\sqrt{\log(pn)/n}$.
 
 ### Step map (old → new)
@@ -106,7 +116,7 @@ No use is signed. "For signed expectations when defined" was never invoked.
 | Preamble: $n\ge\max\{3,n_1\}$ | Preamble: $t_n,x_n,\epsilon'_n,\epsilon_n$; envelopes at $p=n^A$; $n_D\ge\max\{8,n_1\}$; $\mathcal E_n=\emptyset$ below $n_D$ |
 | Step 1: A4 at $w=e_j$; Vershynin 2.5.2 gives $\lVert\zeta_j\rVert_{\psi_2}\le C_0L$ | Step 1: A4 at $c=1$ for $w=e_j$ and $w=e_j\pm e_k$ ($\log n\ge2$). $\zeta_j$ and the normalised $x_\sigma=(\zeta_j+\sigma\zeta_k)/\sqrt{V_\sigma}$ satisfy `A4:lemB` with $c=L$. **Degenerate sign** $V_\sigma=0$: $\zeta_{ij}+\sigma\zeta_{ik}=0$ a.s., no $x_\sigma$ |
 | Step 2: Vershynin 2.7.7 and the ψ₁ centring and triangle inequality, proved inline | Step 2: polarisation, $m_{jk}-\rho_{jk}=\tfrac14\sum_{\sigma:V_\sigma>0}\sigma V_\sigma(n^{-1}\sum x_{i\sigma}^2-1)$ a.s.; with $V_++V_-=4$ this gives $\lvert m_{jk}-\rho_{jk}\rvert\le t_n$ |
-| Step 3: Vershynin 2.8.3 (Bernstein), $c_B$, $a$, union bound $2/n$; Chernoff for the means, $2/n$ | Step 3: `A4:lemB`(b) at $\tau=t_n\le1$ for $\le p^2$ variables gives $2/n^2$; `A4:lemB`(c) at $\tau=x_n$ for $p$ means gives $1/n^2$ |
+| Step 3: Vershynin 2.8.3 (Bernstein), $c_B$, $a$, union bound $2/n$; Chernoff for the means, $2/n$ (total $4/n$) | Step 3: `A4:lemB`(b) at $\tau=t_n\le1$ for $\le p^2$ variables gives $2/n^2$; `A4:lemB`(c) at $\tau=x_n$ for $p$ means gives $1/n^2$; total $3/n^2\le4/n$ |
 | Step 4: $c_{jk}$, retention, $\hat r_{jk}$, $4\epsilon'_n\le\epsilon_n$ via `C_D` | Step 4: the same chain word for word, ending in $4\epsilon'_n=\epsilon_n$. Then "Steps 1–4 use only A1, A3, A4" |
 | Step 5 | **byte-identical** |
 
@@ -181,7 +191,7 @@ have hmn : Pπ {ω | ∃ j, x_n ≤ |n⁻¹ ∑ Z j (ω i)|} ≤ 1/n²          
 -- ε_n ≤ ε*_n (monotone in p, p ≤ n^A) and ε*_n → 0: TS.m_ev_sqrt / LX.tendsto_log_div_sqrt_nat
 ```
 
-### Downstream uses of `A7:design` in A7 (base lines) and whether each still follows
+### Downstream uses of `A7:design` in A7 (base lines; current = base − 7 up to l.436 and base − 8 after it) and whether each still follows
 | Where | Use | Status |
 |---|---|---|
 | l.361–363, (E3) | "used as Weyl's inequality in Lemma A7:design" | Step 5 is byte-identical ✓ |
@@ -190,19 +200,21 @@ have hmn : Pπ {ω | ∃ j, x_n ≤ |n⁻¹ ∑ Z j (ω i)|} ≤ 1/n²          
 | l.501–503, (C.4)(a) | "Lemma A7:design with $w=u$; A1–A4 …": $\lambda_n\ge\varphi^2-(s+u)\epsilon_n$, $b_j^2(1\mp\epsilon_n)$ | (iii), (i) ✓. Hypotheses: C2 assumes A4 in full, so pairs are covered ✓ |
 | l.518–521, (C.4)(b) | $1+\epsilon_n\le2$ | ✓ (a marked inequality; $\epsilon_n\le\epsilon^*_n$) |
 | l.524–526, (C.4)(f) | $(s+u)\epsilon_n\le\varphi^2/2$ | ✓ via $\epsilon_n\le\epsilon^*_n$ |
-| **l.527–529, (C.4)(g)** | "$\epsilon_n\le C_DL^2\sqrt{(A+1)\log n/n}$ (A3)" | **BREAKS: `C_D` no longer exists.** Replace with "$\epsilon_n\le\epsilon^*_n$ (Lemma A7:design)". Same role: a deterministic envelope depending only on $(n,A,L)$. **Not in PLAN B5's line list; must be added to BC's edits.** |
+| **l.527–529, (C.4)(g)** (current l.519–521) | "$\epsilon_n\le C_DL^2\sqrt{(A+1)\log n/n}$ (A3)" | **BREAKS: `C_D` no longer exists.** Replace with "$\epsilon_n\le\epsilon^*_n$ (Lemma A7:design)". Same role: a deterministic envelope depending only on $(n,A,L)$. **Not in PLAN B5's line list; must be added to BC's edits.** |
 | l.570–572, (C.7a) | $\lambda_n\ge\varphi^2-(s+u)\epsilon_n$, $\lvert t_j\rvert\ge\bbmin\sqrt{1-\epsilon_n}$, $\epsilon_1\to0$ | ✓ sharp form kept ((iii) unchanged; $\epsilon_n\to0$) |
 | l.610–614, (C.10) | $n_C\ge\max\{n_D,\dots\}$; "onset $n_1$ of A4 (through $n_D$)" | ✓ $n_D$ is still defined in the proof and depends only on $(A,L,n_1)$. Since $\mathcal E_n=\emptyset$ below $n_D$, $n_D$ could be dropped from the max; keeping it is harmless (BC's choice) |
-| **l.617, (C.10)** | "$E_n^*=C_DL^2\sqrt{(A+1)\log n/n}$" | **must become $E^*_n:=\epsilon^*_n$.** This is inside B5's range (BC) |
-| l.639–640, (C.10) | "Lemma A7:design from $n_D$ … give $\Ps(\mathcal G_n^c)\le4/n+\dots$" | B5 (BC) turns this into $\to0$ ✓. If left as is, it is still true ($3/n^2\le4/n$) but no longer follows from the statement |
+| **l.617, (C.10)** (current l.604) | "$E_n^*=C_DL^2\sqrt{(A+1)\log n/n}$" | **must become $E^*_n:=\epsilon^*_n$.** This is inside B5's range (BC) |
+| l.639–640, (C.10) | "Lemma A7:design from $n_D$ … give $\Ps(\mathcal G_n^c)\le4/n+\dots$" | ✓ follows from the restored statement as is. B5 (BC) may still write $\to0$ |
 | l.651–652, C2(i) | $\Ps(\mathcal G_n^c)$ | after Z7 (commit A) "$\to0$" ✓ |
-| **l.704–705, `A7:s-search`** | "$\Ps(\mathcal E_n^c)\le4/n$ (Lemma A7:design(i), under A1, A3, A4)" | ✓ **after Z7** ("$\to0$"). The new statement line "events and (i), (ii) use only A1, A3, A4" supports the parenthesis. `rem:search` assumes Thm 2(b)'s hypotheses, so A4 for pairs is available. **Dependency:** the working-tree splice still reads "$\le4/n$" at post-A l.692; Z7 must land, or B must make this edit |
+| l.704–705, `A7:s-search` (current l.689–690, after Z7: "$\to0$") | "$\Ps(\mathcal E_n^c)\to0$ (Lemma A7:design(i), under A1, A3, A4)" | ✓ The new statement line "this bound, and (i), (ii) on $\mathcal E_n$, use only A1, A3, A4" supports the parenthesis. `rem:search` assumes Thm 2(b)'s hypotheses, so A4 for pairs is available. The pre-Z7 form "$\le4/n$" would also follow |
 | main text l.605–607 | "under A3 and A4 no column is constant … with probability tending to one" | ✓ consistent with (i) |
 
 ### Items on lock list §1.4 whose content changes
-- **`A7:design` (i)–(iii):** item content unchanged. The statement's preamble changes as PLAN B2/B5 declare:
-  hypothesis singles → pairs; $\epsilon_n$ no longer $C_DL^2\sqrt{\log(pn)/n}$ but a deterministic sequence with an
-  envelope $\epsilon^*_n$; "probability tending to one".
+- **`A7:design` (i)–(iii) and the v1 lock "(i), $\le4/n$ for $n\ge n_D$, A1, A3, A4":** content unchanged, with the
+  wording verbatim. The statement's preamble changes as PLAN B2/B5 declare: hypothesis singles → pairs; $\epsilon_n$
+  is no longer $C_DL^2\sqrt{\log(pn)/n}$ but a deterministic sequence with an envelope $\epsilon^*_n$. The value of
+  $n_D$ changes (now $\ge\max\{8,n_1\}$, from $t^*_n\le1$, $\epsilon'^*_n\le\frac12$), but its dependence on
+  $(A,L,n_1)$ is as stated.
 - **(C.4)(g):** content touch **not declared in PLAN B5.** The envelope `C_D L²√((A+1)log n/n)` becomes $\epsilon^*_n$.
   It has the same role (deterministic, $(n,A,L)$ only, $\to0$), so the marked inequalities and the uniform $n_C$ are
   unaffected.
@@ -212,5 +224,5 @@ have hmn : Pπ {ω | ∃ j, x_n ≤ |n⁻¹ ∑ Z j (ω i)|} ≤ 1/n²          
 The base A7 with both blocks spliced, built in a scratch copy (`git archive HEAD`, pdflatex → bibtex → pdflatex ×2):
 see the result appended below.
 
-**Result (2026-12-09):** the file went from 793 to 785 lines. 0 LaTeX errors, 0 undefined references, 0 undefined
+**Result (2026-12-09, revision 0, B2 at 56 lines):** the file went from 793 to 785 lines. 0 LaTeX errors, 0 undefined references, 0 undefined
 citations, 182 pp (the same as the base; the −8 lines do not cross a page boundary on their own).
