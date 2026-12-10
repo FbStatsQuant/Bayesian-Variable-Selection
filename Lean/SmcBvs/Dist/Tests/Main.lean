@@ -13,8 +13,6 @@ noncomputable section
 open scoped BigOperators ENNReal
 open Filter Topology MeasureTheory Matrix
 
-set_option maxHeartbeats 1000000
-
 namespace SmcBvs
 
 variable {n p : ℕ}
