@@ -1,11 +1,15 @@
 % A0e_design.tex -- random design: design events, window, Gram form of the lower isometry, the definition of the
-% energy and coefficient-size conditions, and the design lemma (lem:B-des, also labelled prop:B-conc).
+% energy and coefficient-size conditions, and the design lemma (lem:B-des = prop:B-conc).
+% lem:B-des(v) is (DG) only ((ND) and (W) removed); the cutoff m_n(t) and its window bound are removed;
+% Definition def:B-fd, reduced to (E) and (C), which lem:B-des(iv) names, is here.
 
 \subsubsection{Random design}\label{sec:B-design}
 
-This section defines the events on which the random design behaves well and gives three lemmas: the size of the
-window (Lemma~\ref{lem:B-window}), the Gram form of the lower isometry (Lemma~\ref{lem:B-gram}) and the properties of
-the design events (Lemma~\ref{lem:B-des}).
+This section defines the events on which the random design behaves well, and the energy and coefficient-size
+conditions (Definition~\ref{def:B-fd}). It gives three lemmas: the size of the window, i.e.\ of the bound on the
+size of the sets of predictors on which the assumptions on the design are used (Lemma~\ref{lem:B-window}); the
+Gram form of the lower isometry (Lemma~\ref{lem:B-gram}); and the properties of the design events
+(Lemma~\ref{lem:B-des}).
 
 \paragraph{Design events.} Let the rows $x_1,\dots,x_n$ be i.i.d.\ copies of $x\in\R^p$, with $2\le p\le n^A$,
 $\Var(x_j)\in(0,\infty)$ for every $j$, and $n\ge3$. For an integer $q\ge1$, let $q':=\min(q,p)$, let $\zeta_i\in\R^p$ be the
@@ -18,8 +22,8 @@ and~\ref{A2:isometry}:
 and $\mathcal E_{\rm des}(q):=\mathcal E_1\cap\mathcal E_2(q)$. Let $\bar\zeta:=n^{-1}\sum_i\zeta_i$ and
 $\hat\Sigma^\zeta:=n^{-1}\sum_i(\zeta_i-\bar\zeta)(\zeta_i-\bar\zeta)^\top$ (divisor $n$), with $\hat\Sigma^\zeta_T$ its block on a set
 $T$ of columns, and $\Theta_T:=\operatorname{diag}\{\sd(x_j)/\hat s_j\}_{j\in T}$; then
-$G_T=n\Theta_T\hat\Sigma^\zeta_T\Theta_T$ on $\{p_{\mathrm{ret}}=p\}$. The constants are $c_1=1/576$ and $c_2=10^{-5}$ of the
-tools section, $g_0:=c_\psi/8$, $M_E:=2\bar\kappa$ and $M_C:=M_E/g_0=16\bar\kappa/c_\psi$. For a deterministic $\bstar\in\R^p$,
+$G_T=n\Theta_T\hat\Sigma^\zeta_T\Theta_T$ on $\{p_{\mathrm{ret}}=p\}$. The constants are $c_1=1/576$ and $c_2=10^{-5}$ of
+Section~\ref{sec:B-posttools}, $g_0:=c_\psi/8$, $M_E:=2\bar\kappa$ and $M_C:=M_E/g_0=16\bar\kappa/c_\psi$. For a deterministic $\bstar\in\R^p$,
 the \emph{signal event} and the enlarged design event are
 \[
   \mathcal E_0:=\Big\{\norm{C\Xr\bstar}^2\le2(n-1)\Var(x^\top\bstar)\Big\},\qquad
@@ -129,7 +133,7 @@ We prove (P) and (P$^+$), and then the statements (i)--(v) on the event.
 \emph{(P)} Lemma~\ref{A2:sampvar} gives $\P(\mathcal E_1^c)\le4p\,e^{-c_1n/L^4}$ using A4 on single predictors.
 A vector in $\R^p$ has at most $q$ nonzero entries exactly when it has at most $q'$, so that Lemma~\ref{A2:isometry}
 gives the measurability of $\mathcal E_2(q)$ and $\P\{\mathcal E_2(q)^c\}\le e^{-c_2n/L^4}$ under the stated size condition.
-A union bound and $c_2<c_1$ give (P). Let $n_B(s,A,L)$ be the least integer $\ge3$ such that
+A union bound and $c_2<c_1$ give the probability bound of (P). For the last claim of (P), let $n_B(s,A,L)$ be the least integer $\ge3$ such that
 $(C_q\sqrt N+1)(1+A\log N)\le c_2N/L^4$ for every $N\ge n_B$. This integer exists, since $\sqrt N\log N=o(N)$, and it does not depend on $M$.
 For $q=q_n(M)$ and $M\log n\le\sqrt n$, we have $q'=q\le C_q\sqrt n+1$ and $p\le n^A$, hence
 \begin{equation}\label{eq:B-window-entropy}
@@ -145,8 +149,8 @@ $\xi_i=(U_i-\E U_i)/\varsigma$ are i.i.d.\ with second moment one. Taking $w_j=\
 $\xi_i=w^\top\zeta_i$ with $\abs{\supp w}\le q'$, so that A4 gives $\E e^{\lambda\xi_i}\le e^{L^2\lambda^2/2}$.
 The upper-tail bound in the proof of Lemma~\ref{A2:sampvar} gives $\P\{\sum_i\xi_i^2\ge4n/3\}\le e^{-c_1n/L^4}$.
 Since $4n/3\le2(n-1)$, \eqref{eq:B-aux-signal} gives the same bound for $\P(\mathcal E_0^c)$.
-A union bound with (P) proves (P$^+$), since $c_2<c_1$ and $4p+2\le5p$ for $p\ge2$.
-Under A2, $\sz\le p$ and $\sz\le s<C_q\le C_qM\log n$ for $M\ge1$, $n\ge3$, so that $\sz\le q_n(M)$.
+A union bound with (P) proves the probability bound of (P$^+$), since $c_2<c_1$ and $4p+2\le5p$ for $p\ge2$.
+For the last claim of (P$^+$), under A2, $\sz\le p$ and $\sz\le s<C_q\le C_qM\log n$ for $M\ge1$, $n\ge3$, so that $\sz\le q_n(M)$.
 
 \emph{(i)--(iii)} On $\mathcal E_1$, $\hat s_j^2\ge\Var(x_j)/2>0$ and $\theta^*_j=\hat s_j\beta^*_j$, which proves (i).
 For (ii), we take $a=-w^\top\bar\zeta$ in the defining inequality for $\mathcal E_2(q)$ to obtain
