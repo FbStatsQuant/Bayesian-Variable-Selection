@@ -1,7 +1,8 @@
 # Docs: index
 
 What lives here, who owns it, and whether it is current. **Binding rules: [`../POLICIES.md`](../POLICIES.md).** Current
-priorities, roster and holds: [`../Theory_work/Wave3/HQ_NOW.md`](../Theory_work/Wave3/HQ_NOW.md). The theory program
+state (Owls, 2026-12-11): [`HQ/OWLS_HANDOFF/HANDOFF_OWLS_2026-12.md`](HQ/OWLS_HANDOFF/HANDOFF_OWLS_2026-12.md); the 11-28 priorities card
+[`../Theory_work/Wave3/HQ_NOW.md`](../Theory_work/Wave3/HQ_NOW.md) is historical. Current paper: [`../Manuscript/jrssb_draft/`](../Manuscript/jrssb_draft/README.md). The theory program
 itself is under [`../Theory_work/`](../Theory_work/README.md).
 
 | Path | What | Owner | Status |

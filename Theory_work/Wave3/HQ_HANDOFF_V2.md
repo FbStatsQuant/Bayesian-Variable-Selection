@@ -1,5 +1,7 @@
 # SMC-BVS HQ: handoff to v2 (HQ, 2026-11-23)
 
+> **Superseded by `Docs/HQ/OWLS_HANDOFF/` (12-11).**
+
 The old HQ thread ("SMC BVS HQ", 647bfd65-83bc-403a-b3b0-0a8352044e7f, desktop env 1fde6176-…, ~3,300 items) is retired
 to cut cache cost (owner ruling c5c69912, 11-21). HQ v2 starts from this note, the repo and HQ memory; it has no memory
 of the old thread. **Account: Claude Third** (Opus 5.5, effort high; owner 11-28; was Claude Work from 11-23). HQ memory lives in
