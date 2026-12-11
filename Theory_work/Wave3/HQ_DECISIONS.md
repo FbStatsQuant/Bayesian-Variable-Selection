@@ -1959,3 +1959,4 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
 - **HQ (Owls) is live:** thread `mcp:launch:533279545e912071070b6179d1ef6639fa25271b9c28fc104a925c5db5e6c01a`. The weekly brief (Mon 08:00 CT) and the daily heartbeat (09:00 CT) are scheduled tasks bound to it; their ids are in pack §8.
 - **Sol seat (PC HQ ruling):** Opus 5.5 CP takes the Sol council seat until Codex is back on 12-16, as it does for Astra.
 - **Pack over POLICIES.md:** non-Fable Claude agents run on CT, not CP (rule 4), and the Owls workspace is `~/SMC-owls`, not `~/Bayesian-Variable-Selection` (§5).
+- **Owner order (Felipe, 12-11, in HQ (Owls)):** no new work until he says so. This overrides pack §4 "HQ goes ahead on department queues". Departments report "ready" and stay idle. Theory's item 1 is withdrawn. The weekly brief and the daily heartbeat continue, since they only monitor.
