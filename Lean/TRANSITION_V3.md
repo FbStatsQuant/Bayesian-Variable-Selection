@@ -1,5 +1,7 @@
 # Lean Department: v3 transition (Owls → owner's desktop)
 
+> **Superseded by `Docs/HQ/OWLS_HANDOFF/` (12-11).**
+
 Plan: `Docs/HQ/V3_TRANSITION.md` (origin/main). The v3 manager runs in `C:\Users\felip\BVS-wt\LEAN`, branch
 `lean/thm1`. SMC work is PAUSED. Theorem 1 (LOCK v1.1) is waiting on the owner's statement sign-off; the
 fidelity council and the `lean-thm1-original` freeze tag come after that.

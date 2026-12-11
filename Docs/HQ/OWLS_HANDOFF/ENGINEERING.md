@@ -65,8 +65,8 @@ From: SMC - Engineering Department v3 (desktop DESKTOP-955G53S, env `1fde6176-โ€
 - NOTS: no SMC jobs (last checked 12-02; nothing submitted since). Children: none. Background shells: none.
 
 ## (e) Successor startup checklist (Owls)
-1. `cd ~/SMC-owls && git fetch && git switch exp/P1M`; read `TRANSITION_V3.md`, `records/v2_manager_notes_20261201.md`,
-   `Docs/HQ/POLICIES.md`, HQ_NOW. Stay on hold until HQ/owner says otherwise.
+1. In your own T3 worktree (never in `~/SMC-owls`, HQ's checkout on main; POLICIES ยง5): `git fetch && git switch exp/P1M`;
+   read `TRANSITION_V3.md`, `records/v2_manager_notes_20261201.md`, `POLICIES.md`, HQ_NOW. Stay on hold until HQ/owner says otherwise.
 2. `ssh nots` once, read-only: `squeue -u fb31` (expect only `bqtf-*`, Theory T5 jobs if launched), `quota`, `du -sh
    /scratch/fb31/SMC-BVS/runs/p1m_s1`. Do not touch it; the purge is allowed (b2).
 3. Recreate the daily report bound to the new thread, **disabled**; confirm `be4c26b5`, `94beac66`, `95114355` stay disabled.

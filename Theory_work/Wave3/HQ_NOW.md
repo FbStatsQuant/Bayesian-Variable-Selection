@@ -1,5 +1,7 @@
 # HQ now (resume card; HQ keeps this current)
 
+> **Superseded by `Docs/HQ/OWLS_HANDOFF/` (12-11).**
+
 Refreshed 2026-11-28. Rules: `POLICIES.md` (v2.0). Decisions and their history: `HQ_DECISIONS.md`. Entries older
 than this refresh are in git history.
 

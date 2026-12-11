@@ -1,5 +1,7 @@
 # v3 transition: departments move from Owls to the owner's desktop (2026-12-02)
 
+> **Superseded by `Docs/HQ/OWLS_HANDOFF/` (12-11).**
+
 **Owner order (2026-12-02):** Owls is a shared cluster that keeps running out of memory and getting blocked. All
 departments get a v3 thread on the owner's office desktop (DESKTOP-955G53S, T3 environment
 `1fde6176-4453-43b0-82cc-70fda5110037`). "No new work, just a flawless transition." "Everything has to be in the repo."
