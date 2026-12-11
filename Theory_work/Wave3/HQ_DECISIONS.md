@@ -1929,3 +1929,28 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - Every piece passed two independent Opus 5.5 CP fidelity reviewers plus one Gemini 4 Neon clarity read (`executedModel = gemini-4-neon-high` on every clarity pass).
   - Main-text fix commits (`M1–M5`) passed dual Opus CP re-check (`0` blocking); final whole-manuscript + 12-commit batch re-check (`writing-jrssb-original` vs `637ed8eef`) passed BOTH Opus CP reviewers (`0` blocking): all 481 theorem/corollary/proposition/lemma/display/table blocks (5 theorems, 4 corollaries, 1 corollaryx, 12 propositions, 90 lemmas, 17 assumptions, 100 equations, 220 displays), all 380 `\label`s, all `\todo` markers, the T5 Discussion passage (`06_discussion.tex`), `C_visits.tex` (`tab:visits`, Results, Conclusion), `Lean/`, and `refs.bib` are verified intact.
 - **Final 4-pass build:** `pdflatex + bibtex + pdflatex × 2` on `main` exited `0,0,0,0` with `0` errors, `0` undefined references/citations, `0` multiply-defined labels, `0` BibTeX warnings, `2` pre-existing overfull boxes, **176 pages** (`169 pp` at `writing-jrssb-original`; `+7 pp` from expanded proof prose, roadmaps, and visible symbol definitions). Annotated tag **`writing-jrssb-final`** pushed to `origin`.
+
+## 2026-12-11: Owls transition (Desktop 955 off, Felipe away until late January)
+- **Move:** HQ and every department move to new threads on Owls, project "SMC - BVS (Owls)", workspace `~/SMC-owls`. This mirrors BQTF's transition. The pack is `Docs/HQ/OWLS_HANDOFF/HANDOFF_OWLS_2026-12.md`, and each department has its own file in that folder. After the move, the PC threads are settled (owner, 12-11).
+- **Consultant:** a Fable 5.2 CP consultant reviewed the pack and returned GO WITH FIXES (13 items). All 13 are applied:
+  - The local-only `hq/owner-log` branch had been pushed to the public repo by the archive sweep. It is deleted from origin and bundled to `~/SMC_private/git_bundles` on Owls.
+  - The R&D handoff is moved to the private `~/Open_Project`, and the repo keeps a neutral stub.
+  - Each department gets its own worktree; nobody switches branches in `~/SMC-owls`.
+  - Overrides of POLICIES.md hold while Felipe is away: HQ approves Fables; NOTS stays ≤ 600 tasks in total; Owls Lean builds use ≤ 10 cores.
+  - "Held" beats "HQ goes ahead".
+  - No force-push and no branch deletion.
+  - Departments push their branches at every checkpoint.
+  - A daily heartbeat checks for stuck threads.
+- **Held until Felipe returns:**
+  - submission and publication;
+  - theorem statement changes;
+  - simulations and new NOTS campaigns, including the THM5 re-runs and the 20-seed 1M phase;
+  - account changes.
+- **HQ goes ahead on:** department queues, theory and Lean rulings, and merges.
+- **NOTS:** the scratch purge of the p1m_s1 inputs (367 GB) is allowed, since they are exactly regenerable (ENGINEERING.md §(b2)). BQTF gets a standing E28 go within the 600-task total.
+- **Private copies on Owls:**
+  - `~/SMC_private`: JRSSB style refs, the PC `_local/`, the advisor brief PDFs, the CT memory notes and the owner-log bundle;
+  - `~/Open_Project`;
+  - the HQ memory.
+- **Not copied:** about 360 GB of D: drive engineering records. They are offline while the PC is off, not lost.
+- **Kept as is:** `writing/main` (72 commits ahead of main, pushed). HQ decides merge or retire when Felipe is back.
