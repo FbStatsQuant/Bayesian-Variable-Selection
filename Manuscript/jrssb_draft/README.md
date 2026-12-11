@@ -8,8 +8,8 @@ This is a working draft of the SMC-BVS paper for JRSS-B. It covers the results a
 latexmk -pdf main
 ```
 
-- `latexmkrc` puts `<repo root>/_local/texmf` (untracked; it holds `needspace` on Owls) first on `TEXINPUTS`. It works from the main checkout and from any git worktree, and falls back to `~/SMC-owls/_local/texmf`. It only reads; it never creates files.
-- Manual chain: `export TEXINPUTS=.:$HOME/SMC-owls/_local/texmf//:` first, then `pdflatex main && bibtex main && pdflatex main && pdflatex main`.
+- `latexmkrc` puts `<repo root>/_local/texmf` (untracked; on Owls it holds `needspace`, `apacite` (incl. `apacite.bst`) and a few other packages) first on `TEXINPUTS` and `BSTINPUTS`. It works from the main checkout and from any git worktree, and falls back to `~/SMC-owls/_local/texmf`. It only reads; it never creates files.
+- Manual chain: `export TEXINPUTS=.:$HOME/SMC-owls/_local/texmf//: BSTINPUTS=.:$HOME/SMC-owls/_local/texmf//:` first, then `pdflatex main && bibtex main && pdflatex main && pdflatex main`.
 
 - `main.pdf` is the compiled draft as of 2026-12-07.
 - Each section is a separate file in `sections/`.
