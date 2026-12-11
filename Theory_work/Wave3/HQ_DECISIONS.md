@@ -1960,3 +1960,6 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
 - **Sol seat (PC HQ ruling):** Opus 5.5 CP takes the Sol council seat until Codex is back on 12-16, as it does for Astra.
 - **Pack over POLICIES.md:** non-Fable Claude agents run on CT, not CP (rule 4), and the Owls workspace is `~/SMC-owls`, not `~/Bayesian-Variable-Selection` (§5).
 - **Owner order (Felipe, 12-11, in HQ (Owls)):** no new work until he says so. This overrides pack §4 "HQ goes ahead on department queues". Departments report "ready" and stay idle. Theory's item 1 is withdrawn. The weekly brief and the daily heartbeat continue, since they only monitor.
+- **PC HQ retired (12-11).** HQ (Owls) is HQ of record, and pack §8 is complete.
+- **On go, for Lean (Owls):** `Lean/scripts/owls_build.sh` (taskset 70–79, MemoryMax=40G, one build at a time) is not on main, and it assumes `~/SMC-owls`. Before any `.lake` bootstrap or build, Lean must get it from its branch and point it at its own worktree. It never builds in `~/SMC-owls`. The bootstrap source is confirmed: mathlib at rev 065356127b1d with oleans built, and toolchain v4.35.0-rc2.
+- `archive/desktop-1211/port/d5-final` stays on origin; branches are never deleted.
