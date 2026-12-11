@@ -29,7 +29,7 @@ Branch: `lean/cor2g` (seeded from `origin/lean/cor2g` at `9d65963a`). Never touc
    - Once C2G's early proof skeleton arrives, build the module tree to that skeleton immediately so proofs fill in fast after CP-B.
 4. **Post-CP-B proof, CP3, and final gate (UPDATED by owner order, 2026-12-08):**
    - Full proof in waves matching the signed CP-B skeleton, then CP3 audit by 2 independent Codex auditors (`codex`/`gpt-6.2-sol` high + `codex`/`gpt-6.2-astra` high, plus optional Neon).
-   - **DO NOT FREEZE.** Do NOT create tag `lean-cor2g-original` or `Lean/archive/cor2g-original/`.
+   - **DO NOT FREEZE.** Do NOT create tag `lean-cor2g-original` (or its freeze record).
    - When `check.sh` final passes, axioms are clean, and CP3 auditors are done, send the final report to the manager and STOP.
    - **Final gate (owner staffing order, 2026-12-08):** TWO fresh independent verifiers must BOTH PASS before HQ freezes:
      - a fresh independent **Neon** verifier;

@@ -18,7 +18,7 @@ Owner orders of 2026-12-07, relayed by HQ (`Theory_work/Wave3/HQ_DECISIONS.md`, 
   independent fidelity read, and a proof plan. HQ signs CP1 under the owner's delegation. Scaffolding may run in
   parallel, but nothing counts until CP1 is signed.
 - CP3: independent reviewers check that the statement matches the signed text and that the build is clean; then HQ
-  reruns `check.sh` on NOTS. Then freeze (tag + `Lean/archive/<name>/` snapshot, excluded from the build).
+  reruns `check.sh` on NOTS. Then freeze (tag + an entry in `Lean/ARCHIVE_TAGS.md`; no in-tree snapshot).
 - Records: `Lean/STATUS.md`, `Lean/LOG.md`, `Lean/DECISIONS.md`, `Lean/PAPER_DELTA.md` current. Commit often; push to
   your branch. Repo is public: no secrets, personal paths, the owner's email, data or PDFs.
 

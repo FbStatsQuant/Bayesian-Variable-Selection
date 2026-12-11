@@ -63,7 +63,8 @@ lemmas/DIST12.md, lemmas/X.md, work/B_transfer/T.md}`. Neon fidelity reads and m
   run `lake env lean` on it. Lemma X helpers are in namespace `SmcBvs.LX`, DIST-1 helpers in `SmcBvs.D1`.
 * Lead-fixed statements (Lemma T, Lemma X, DIST-1, the two main theorems): workers fill proofs only. A statement
   check = whitespace-normalised diff of the declaration header against the fixing commit.
-* `Lean/archive/*` is outside the Lake build and excluded from `check.sh` (frozen snapshots; never edit).
+* Frozen states are tags (`lean-*-original` etc.; list, commits and provenance in `Lean/ARCHIVE_TAGS.md`); the in-tree
+  snapshots were removed 12-11. Never move or re-create a tag.
 * Scratch only under `<worktree>/.rc_tmp/` (git-ignored); the repo is public (no personal paths or emails).
 * `Real.log`, `Real.sqrt`, `x / 0 = 0` and `⌈·⌉₊` behave totally; constants like `c_IG` are defined with `sInf` and
   need an explicit positivity lemma (`cIG_pos`) before dividing.

@@ -14,9 +14,8 @@ step. L-Δ3: a density-only form stays true; you decide the names (the signed fo
 `lean/thm1` (currently 721cbf6f, the formalised v1.1 proof, check.sh final passes). Push there.
 
 ## Order of work
-1. **Snapshot first, before touching any `.lean` file:** tag `lean-thm1-v1-presize` on 721cbf6f (push the tag) and copy
-   `Lean/SmcBvs` + `Lean/SmcBvs.lean` to `Lean/archive/thm1-v1-presize/` (read-only snapshot, outside the build; add a
-   short README naming the commit). Commit.
+1. **Snapshot first, before touching any `.lean` file:** tag `lean-thm1-v1-presize` on 721cbf6f (push the tag) (done; its
+   provenance is in `Lean/ARCHIVE_TAGS.md`, which replaced the in-tree snapshot on 12-11). Commit.
 2. **NOTS setup** (COMMON.md, Compute): toolchain + shared Mathlib packages in `/scratch/fb31/smc_lean/`, one Slurm
    job proving `check.sh` passes on 721cbf6f there; write `READY`. THM2 waits on it, so do it early.
 3. **CP1:** the updated statement compiling (proof may be `sorry`), `Lean/CP1_thm1_size.md` with the line-by-line map to
@@ -25,7 +24,7 @@ step. L-Δ3: a density-only form stays true; you decide the names (the signed fo
 4. **Proof:** full, check.sh final passes (NOTS job).
 5. **CP3 audit:** your Sol and Neon seats independently check statement fidelity and the clean build. Report to the
    manager; HQ reruns check.sh on NOTS.
-6. **Freeze** after HQ's pass: tag `lean-thm1-original`, snapshot to `Lean/archive/thm1-original/`.
+6. **Freeze** after HQ's pass: tag `lean-thm1-original` (provenance in `Lean/ARCHIVE_TAGS.md`).
 
 ## Staff (≤ 6 agents including you)
 Seats: **Sol-1** and **Neon-1** (from the department pool), plus Claude Personal Sonnet/Haiku (Opus/Fable if needed).

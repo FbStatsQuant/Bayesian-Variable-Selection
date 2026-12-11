@@ -28,7 +28,7 @@ needs Thm 1's *current signed* statement rather than the formalised one, flag it
    NOTS with Theorem 2's main declaration(s) added to `MAINS`.
 3. **CP3 audit:** **Sol-2** and **Neon-2** independently check fidelity to the signed text and the clean build.
    Report to the manager; HQ reruns check.sh on NOTS.
-4. **Freeze** after HQ's pass: tag `lean-thm2-original`, snapshot to `Lean/archive/thm2-original/` (a trimming phase
+4. **Freeze** after HQ's pass: tag `lean-thm2-original`, provenance in `Lean/ARCHIVE_TAGS.md` (a trimming phase
    comes later).
 
 ## Staff (≤ 9 agents including you)

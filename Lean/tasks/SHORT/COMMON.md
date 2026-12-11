@@ -39,8 +39,8 @@ work. Handbook: `POLICIES.md`.
   proof to the handoff skeleton (same lemmas, same roles). HQ reruns the NOTS check.
 - **Final gate (THM1_SHORT / THM2_SHORT):** a FRESH Fable 5.2 verifier, launched by the manager, that has never
   touched the code, must PASS before the freeze (section 5).
-- **Freeze:** tags `lean-thm1-short` / `lean-thm2-short` (and `lean-cor2g-…` later) + a `Lean/archive/<name>/`
-  snapshot, excluded from the build. Final length: `Lean/scripts/lean_length.py --compare lean-thm2-original`,
+- **Freeze:** tags `lean-thm1-short` / `lean-thm2-short` (and `lean-cor2g-…` later) + an entry in
+  `Lean/ARCHIVE_TAGS.md` (no in-tree snapshot since 12-11). Final length: `Lean/scripts/lean_length.py --compare lean-thm2-original`,
   recorded in the task's STATUS and in `BASELINE.md`.
 
 ## 4. Hard requirements (unchanged from Thm 1/2)

@@ -1,7 +1,7 @@
 # Checkpoint 1, THM1_SIZE: Theorem 1 at the signed statement (size clause)
 
 Task THM1_SIZE (owner order 2026-12-07; `Lean/tasks/THM1_SIZE/BRIEF.md`). Lead: Opus 5.5 (Claude Personal, high).
-Branch `lean/thm1`, baseline `721cbf6f` (tag `lean-thm1-v1-presize`, snapshot `Lean/archive/thm1-v1-presize/`).
+Branch `lean/thm1`, baseline `721cbf6f` (tag `lean-thm1-v1-presize`; provenance in `Lean/ARCHIVE_TAGS.md`).
 
 Signed source: `Theory_work/Dept/t1/THM1.md` on `main` (SIGNED 2026-12-06 by HQ under owner delegation), §1.2 for the
 statement, §1.1 for the setting, §1.5 notes 1–3, Part I for the Lean delta L-Δ1 … L-Δ10. Everything in `CP1.md` and

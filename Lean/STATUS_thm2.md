@@ -2,8 +2,8 @@
 
 Kept separate from `STATUS.md` (Theorem 1) so the two branches merge without conflicts.
 
-**Phase: FROZEN.** Tag `lean-thm2-original` = cbcc3a41 (combined tree with `lean-thm1-original`); snapshot
-`archive/thm2-original/`. NOTS `check.sh` final PASSED (Slurm 3143486). CP3 passed (Sol-2, Astra); delta re-checks passed.
+**Phase: FROZEN.** Tag `lean-thm2-original` = cbcc3a41 (combined tree with `lean-thm1-original`); provenance
+in `Lean/ARCHIVE_TAGS.md`. NOTS `check.sh` final PASSED (Slurm 3143486). CP3 passed (Sol-2, Astra); delta re-checks passed.
 Next: HQ reruns check.sh and merges into main (not this task).
 
 | Item | State |
