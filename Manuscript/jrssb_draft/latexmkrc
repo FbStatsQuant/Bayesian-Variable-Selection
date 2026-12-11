@@ -1,0 +1,22 @@
+# Manuscript/jrssb_draft/latexmkrc
+# Puts <repo root>/_local/texmf (untracked; holds needspace on Owls) first on TEXINPUTS.
+# Works from the main checkout and any git worktree (via the shared git common dir),
+# with ~/SMC-owls/_local/texmf as fallback. Read-only: it only tests directories and
+# sets TEXINPUTS; it never creates or writes anything.
+use Cwd qw(abs_path);
+{
+  my @cand;
+  my $common = `git rev-parse --path-format=absolute --git-common-dir 2>/dev/null`;
+  chomp $common;
+  if ($common ne '') {
+    my $root = abs_path("$common/..");
+    push @cand, "$root/_local/texmf" if defined $root;
+  }
+  push @cand, "$ENV{HOME}/SMC-owls/_local/texmf" if defined $ENV{HOME};
+  foreach my $d (@cand) {
+    next unless -d $d;
+    my $old = defined $ENV{TEXINPUTS} ? $ENV{TEXINPUTS} : '';
+    $ENV{TEXINPUTS} = "$d//:" . $old unless index($old, "$d//") >= 0;
+    last;
+  }
+}

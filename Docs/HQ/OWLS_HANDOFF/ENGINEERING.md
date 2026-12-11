@@ -50,7 +50,7 @@ From: SMC - Engineering Department v3 (desktop DESKTOP-955G53S, env `1fde6176-â€
 
 ## (c) Only on this PC
 - **`D:\SMC_Engineering_Department\records\` â‰ˆ360 GB, 60 units, sha-verified offloads. The sources were freed on NOTS and
-  Owls `~/SMC_Engineering_Department` holds no `records/` (checked 12-11), so this is the only copy** of e.g. `gc1m` 87 GB,
+  Owls `~/SMC-owls/_local/engineering` (formerly `~/SMC_Engineering_Department`) holds no `records/` (checked 12-11), so this is the only copy** of e.g. `gc1m` 87 GB,
   `hygiene_20261124_nots` 175 GB, `hygiene_20261120_nots` 22 GB, `reorg_20261125_owls` 20 GB, `precision1e4`, `overlap1e4`,
   `rung1e5`, `vn_minileg`, `fitbin_1117`, all `S1S2_*`, and `hygiene_20261202_nots` (NOTS `~/SMC-BVS/_local`). Unreachable
   while the desktop is off; not lost. Owls `/home/fb31` has 2.1 TB free if HQ wants a copy.

@@ -115,8 +115,8 @@ A specific owner order for a task (for example a one-round Fable + Astra review)
 
 ## 5. Repository
 
-- github.com/FbStatsQuant/Bayesian-Variable-Selection, **public**. Owls root clone `/home/fb31/Bayesian-Variable-Selection`
-  (never switch its branch); worktrees under its `_wt/`.
+- github.com/FbStatsQuant/Bayesian-Variable-Selection, **public**. Owls root clone `/home/fb31/SMC-owls`
+  (HQ's checkout; never switch its branch); worktrees are T3-managed only (`~/.t3/worktrees/SMC-owls/`).
 - Managers and leads may create worktrees and branches for their own work (`theory/…`, `dept/<name>`, `exp/…`,
   `writing/…`, `lean/…`, `infra/…`), commit and push to them, run every tool and test, and open PRs to main.
 - **Never:** commit paper PDFs, data, secrets, API keys or the owner's email (`Papers/Own_work/` is git-ignored); force-push,
@@ -145,7 +145,7 @@ submitting, hold pending tasks, report running jobs, cancel only if he asks, log
 **Storage.**
 - NOTS home quota is 10 GB: keep it under 7 GB (guard at 8 GB). Heavy data never goes to home.
 - One indexed tree: NOTS `~/SMC-BVS` (with `INDEX.md`), heavy data under `~/SMC-BVS/scratch` → `/scratch/fb31/SMC-BVS/`;
-  Owls everything under `/home/fb31/Bayesian-Variable-Selection` (department files in `_local/<dept>/`). Only idle data
+  Owls everything under `/home/fb31/SMC-owls` (untracked files in `_local/<dept>/`); no SMC/BVS folder elsewhere. Only idle data
   moves; leave a symlink or index entry.
 - Scratch is not storage: files untouched for 14 days are purged with no backup. Nothing of record sits idle in scratch
   for more than 7 days.

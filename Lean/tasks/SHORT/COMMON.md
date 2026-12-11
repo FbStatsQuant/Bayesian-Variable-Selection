@@ -114,7 +114,7 @@ work. Handbook: `POLICIES.md`.
   the same `.lake`), each job a `lake build <module targets>` with a `smclean-` job name, submitted through
   `nots_submit.sh`; the result always ends with one full `short_check_job.sh`.
 
-### Owls (quick iteration): `~/Bayesian-Variable-Selection/_local/lean/`
+### Owls (quick iteration): `~/SMC-owls/_local/lean/`
 - **DISABLED (HQ order, 2026-12-08):** no SMC Lean work on Owls (a board hold there kills every `lake`/`lean`
   process; never touch it or any BNP file). `owls_build.sh` refuses to start unless `SMC_OWLS_ENABLED=1`, to be
   set only after HQ lifts the hold.
@@ -126,7 +126,7 @@ work. Handbook: `POLICIES.md`.
 - Layout: `packages/` (shared Mathlib, read-only), `t1short/`, `t2short/` checkouts, `logs/`. Never touch `~/lean`
   (BNP Lean), `~/.ssh`, `~/.codex`, `~/.t3`, `~/.claude*`.
 - Single-file checks on Owls also go through the queue: `flock
-  ~/Bayesian-Variable-Selection/_local/lean/owls_build.lock nice -n 10 taskset -c 70-79 lake env lean F.lean`.
+  ~/SMC-owls/_local/lean/owls_build.lock nice -n 10 taskset -c 70-79 lake env lean F.lean`.
 
 **STANDING RULE (HQ + BQTF HQ, 2026-12-09): desktop Lean builds are SUSPENDED.** No SMC Lean build or single-file check (`desktop_build.sh`, `lake build`, `lake env lean`) restarts on the desktop without HQ's prior OK, requested through the Lean manager. Owls is off too. All compilation runs on NOTS via `nots_submit.sh` (the lead batches it; `Lean/scripts/nots/elab_batch_job.sh`).
 

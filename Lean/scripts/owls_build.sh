@@ -26,9 +26,9 @@ if [[ "${SMC_OWLS_ENABLED:-0}" != 1 ]]; then
   exit 8
 fi
 
-OWLS_LEAN="${OWLS_LEAN:-$HOME/Bayesian-Variable-Selection/_local/lean}"   # SMC Lean area on Owls
+OWLS_LEAN="${OWLS_LEAN:-$HOME/SMC-owls/_local/lean}"   # SMC Lean area on Owls
 OWLS_CPUSET="70-79"          # fixed; do not change per run (10 CPUs total for SMC Lean on Owls)
-OWLS_LOCK="$HOME/Bayesian-Variable-Selection/_local/lean/owls_build.lock"  # fixed: one queue for every team
+OWLS_LOCK="$HOME/SMC-owls/_local/lean/owls_build.lock"  # fixed: one queue for every team
 MEMMAX="40G"; START_GB=30; PACE_GB=25; KILL_GB=15; POLL=60; MAXWAIT_MIN=60
 OWLS_SWAP_TOL_KB="${OWLS_SWAP_TOL_KB:-16384}"
 

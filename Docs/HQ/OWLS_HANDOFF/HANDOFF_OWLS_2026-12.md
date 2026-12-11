@@ -9,11 +9,11 @@
   - T3 project **"SMC - BVS (Owls)"**, workspace `~/SMC-owls`: a fresh clone of `origin/main`, made 12-11.
 - **Fallback:** Felipe's laptop (T3 environment `Felipe_Bedoya`), only if Owls fails. This fallback is nominal: on 12-11 the laptop was unreachable and its link expires 12-16. It is the only exception to the POLICIES.md laptop ban (§4).
 - **Return:** in late January everything moves back to Desktop-hosted threads. Sync the Desktop clone from GitHub first.
-- **The old Owls clone:** leave `~/Bayesian-Variable-Selection` alone (old T3 project "SMC - BVS").
-  - It is 2,661 commits behind, has one uncommitted edit (`Theory_work/Wave3/W3-DIST/LOG.md`) and two untracked items (`Docs/Experiments/LOG.md`, `Docs/Experiments/realdata_riboflavin/`). It has no unpushed commits.
-  - Its T3 worktrees under `~/.t3/worktrees/Bayesian-Variable-Selection/` are old; do not delete them.
+- **The old Owls clone:** `~/Bayesian-Variable-Selection` (old T3 project "SMC - BVS"), its `_wt/` worktrees and its T3 worktrees under `~/.t3/worktrees/Bayesian-Variable-Selection/` were fused into `~/SMC-owls/_local/` and deleted on 12-11 (Engineering; log in `~/SMC-owls/_local/engineering/fusion/PHASE_B_LOG.md`).
+  - Correction: it did have unpushed work (branch `recorder2/plb-dry-A`). That commit, the uncommitted `W3-DIST/LOG.md` edit and the Lean `t2short` work are on origin as `archive/owls-old/recorder2/plb-dry-A`, `archive/owls-old/main-wip` and `archive/owls-old/lean-thm2-short-wip`.
+  - Its untracked items are in `~/SMC-owls/_local/archive/owls-old/` and `~/SMC-owls/_local/engineering/riboflavin/`; the old department folders are now `~/SMC-owls/_local/<dept>/`.
 - **Tools checked 12-11 (login shell):**
-  - `pdflatex` and `latexmk` (`/usr/bin`); the paper builds with `pdflatex main && bibtex main && pdflatex main && pdflatex main` in `Manuscript/jrssb_draft`;
+  - `pdflatex` (`/usr/bin`) and `latexmk` (`~/.local/bin`); the paper builds with `latexmk -pdf main` in `Manuscript/jrssb_draft` (its `latexmkrc` puts `<repo root>/_local/texmf` on `TEXINPUTS`, from the main checkout or any worktree); for the manual chain `pdflatex main && bibtex main && pdflatex main && pdflatex main`, first `export TEXINPUTS=.:$HOME/SMC-owls/_local/texmf//:`;
   - `lake` and `lean` via `~/.elan/bin`;
   - NOTS directly as `ssh nots` (it answers as `loginx2`);
   - GitHub via `gh` (FbStatsQuant); git identity is configured.
@@ -23,14 +23,14 @@
   - `antigravity` (Neon).
 - **HQ memory:** copied to `~/.claude-personal/projects/-home-fb31-SMC-owls/memory/` (48 files).
 - **Private files** (never commit; the repo is PUBLIC):
-  - `~/SMC_private/JRSSB_style_refs/`: Felipe's two papers, the Song–Liang PDFs and the rewrite review notes.
-  - `~/SMC_private/pc955_local/`: the Desktop repo's `_local/` (jrssb_draft_1207 reviews and DECISIONS, theory_section_1206 FLAGS, manuscript_1206, hq_adv) and `SMC_advisor_brief/` (advisor brief PDFs v1–v13). 557 files, count-verified 12-11. Writing's `_local/writing` build copies were not copied; their originals are already on Owls.
+  - `~/SMC-owls/_local/private/JRSSB_style_refs/`: Felipe's two papers, the Song–Liang PDFs and the rewrite review notes.
+  - `~/SMC-owls/_local/private/pc955_local/`: the Desktop repo's `_local/` (jrssb_draft_1207 reviews and DECISIONS, theory_section_1206 FLAGS, manuscript_1206, hq_adv) and `SMC_advisor_brief/` (advisor brief PDFs v1–v13). 557 files, count-verified 12-11. Writing's `_local/writing` build copies were not copied; their originals are already on Owls.
   - NOTS scratch purge (~12-13/14) will delete the 367 GB p1m_s1 inputs. Ruling: let it happen. The inputs are exactly regenerable from `exp/P1M`; the recipe, seeds and checksums are in ENGINEERING.md §(b2). Fit outputs are lost, and their summaries are in git. The ~360 GB of engineering records on the Desktop D: drive are offline while the PC is off, not lost.
   - `writing/main` (72 commits ahead of main: advisor brief v13 and the paper_smcbvs sources) is pushed. Ruling: keep it as is; HQ decides merge or retire when Felipe is back.
   - `~/Open_Project/`: the R&D project, copied from the PC on 12-11: 110 MB, 108 files, not git. The full R&D handoff is `~/Open_Project/RND_HANDOFF.md`.
-  - `~/SMC_private/pc955_uncommitted/`: the uncommitted edits from 19 desktop worktrees (diffs, untracked tars and HEADs), captured 12-11.
-  - `~/SMC_private/ct_memory_pc955/`: the departments' CT memory notes from the PC (57 files). Department threads read the notes their file names.
-  - `~/SMC_private/git_bundles/hq-owner-log.bundle`: the local-only `hq/owner-log` branch (verbatim owner messages). It was pushed to the public repo by mistake on 12-11 and deleted from it the same day. Never push it.
+  - `~/SMC-owls/_local/private/pc955_uncommitted/`: the uncommitted edits from 19 desktop worktrees (diffs, untracked tars and HEADs), captured 12-11.
+  - `~/SMC-owls/_local/private/ct_memory_pc955/`: the departments' CT memory notes from the PC (57 files). Department threads read the notes their file names.
+  - `~/SMC-owls/_local/private/git_bundles/hq-owner-log.bundle`: the local-only `hq/owner-log` branch (verbatim owner messages). It was pushed to the public repo by mistake on 12-11 and deleted from it the same day. Never push it.
 - **T3 project id:** `mcp:bd5238ad-56ca-4edf-9b1b-afff50f3b5ad`.
 - **Link expiry, for Felipe:** the Owls T3 link expires **2027-01-10**, before the late-January return, and the laptop link expires **2026-12-16**. Renew both. HQ reminds Felipe in the weekly brief until both are renewed.
 
@@ -83,7 +83,7 @@
 - **Self-contained root (owner, 12-11, permanent):** on Owls, `~/SMC-owls` is the ONLY SMC-BVS folder. No SMC-BVS file may live or be written outside it (home, `~/texmf`, `~/.config`, `/tmp`, envs). Non-git material goes in the gitignored `_local/`. Locations a system tool forces (systemd, crontab, T3 worktrees) hold only stubs that point into the root. Owls hosts other projects; never touch their files.
 - **Repo is PUBLIC:**
   - no secrets and no personal details (e-mail, etc.);
-  - private PDFs stay in `~/SMC_private`;
+  - private PDFs stay in `~/SMC-owls/_local/private`;
   - commit attribution line: `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
 - **Git:**
   - departments commit in their own worktree with explicit paths, and **push their own branch at every checkpoint**. Owls keeps T3 thread state on tmpfs, snapshotted every 2 h, so a crash can lose up to 2 h of chat but never pushed work;
@@ -143,7 +143,7 @@
 
 ## 6c. Return checklist (late January)
 1. Every department commits and HQ pushes; no work is left only on Owls.
-2. On the Desktop: `git pull` main; copy back `~/SMC_private` and `~/Open_Project` if they changed.
+2. On the Desktop: `git pull` main; copy back `~/SMC-owls/_local/private` and `~/Open_Project` if they changed.
 3. Launch fresh Desktop threads that read this file; leave a "moved back" note in each Owls thread; disable the Owls scheduled tasks.
 
 ## 7. Startup checklist

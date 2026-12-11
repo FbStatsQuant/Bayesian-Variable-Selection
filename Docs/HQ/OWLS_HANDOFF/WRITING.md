@@ -35,7 +35,7 @@ Written by the Writing v3 manager (PC thread, worktree `C:\Users\felip\BVS-wt\WR
   - `manuscript_1206/`: manuscript v2.2.
 - `C:\Users\felip\BVS-wt\WRITING\_local\writing\` (250 MB): `build_v3` and the `owls_v2` copies, which were sha-verified against Owls at Phase 2. The originals are still on Owls; the copyrighted `Nishii1988.pdf` stays `_local` only.
 - `C:\Users\felip\Documents\SMC_advisor_brief\`: the advisor brief PDFs v1–v13. Final v13 sha256 8b9ef4da….
-- **Copied by HQ, 12-11:** the repo `_local/` and the advisor brief PDFs are on Owls in `~/SMC_private/pc955_local/` (557 files, count-verified). Never commit them; the repo is PUBLIC.
+- **Copied by HQ, 12-11:** the repo `_local/` and the advisor brief PDFs are on Owls in `~/SMC-owls/_local/private/pc955_local/` (557 files, count-verified). Never commit them; the repo is PUBLIC.
 - **`writing/main`:** it stays as is until Felipe returns; HQ then decides whether to merge or retire it.
 
 ## (d) Running children
@@ -50,5 +50,5 @@ None. The JRSS-B campaign seats (Fable, Astra, Sol, Neon, CP workers) all finish
    - `Manuscript/jrssb_draft/README.md`;
    - `Docs/Writing/QUEUE.md`;
    - the HQ_DECISIONS tail from 12-10.
-3. Build check: in `Manuscript/jrssb_draft`, run `pdflatex main && bibtex main && pdflatex main && pdflatex main`. Expect 176 pp, 0 undefined references and 0 multiply defined. Build into an untracked copy and leave the tracked `main.pdf` alone.
+3. Build check: in `Manuscript/jrssb_draft`, run `latexmk -pdf main` (its `latexmkrc` adds `<repo root>/_local/texmf` to `TEXINPUTS`, which supplies `needspace` on Owls). For the manual chain `pdflatex main && bibtex main && pdflatex main && pdflatex main`, first `export TEXINPUTS=.:$HOME/SMC-owls/_local/texmf//:`. Expect 176 pp, 0 undefined references and 0 multiply defined. Build into an untracked copy and leave the tracked `main.pdf` alone.
 4. Report readiness to HQ (Owls) and start nothing until HQ routes a task. Codex (Astra/Sol) is out until 12-16 16:38 CT, so plan reviews on CP/CT seats until then.
