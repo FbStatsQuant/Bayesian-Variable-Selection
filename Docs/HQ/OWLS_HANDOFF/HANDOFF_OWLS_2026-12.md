@@ -80,6 +80,7 @@
   - **No swarming:** serial work, a few agents at a time.
   - Never write under `~/.ssh` (accept-new is banned). Never touch the BNP Lean repo or `hold_lean.sh`. Never touch BQTF paths.
   - SMC simulations stay **on hold** unless Felipe says otherwise.
+- **Self-contained root (owner, 12-11, permanent):** on Owls, `~/SMC-owls` is the ONLY SMC-BVS folder. No SMC-BVS file may live or be written outside it (home, `~/texmf`, `~/.config`, `/tmp`, envs). Non-git material goes in the gitignored `_local/`. Locations a system tool forces (systemd, crontab, T3 worktrees) hold only stubs that point into the root. Owls hosts other projects; never touch their files.
 - **Repo is PUBLIC:**
   - no secrets and no personal details (e-mail, etc.);
   - private PDFs stay in `~/SMC_private`;
