@@ -5,7 +5,7 @@ Main text ≤ 12 pp, with one summary table up front. Notation: D2 v1 / `shared/
 Sources:
 - statements: D2 v1 (`results/`, final after the Sol read);
 - statuses: registry on main a7fc5093, identical to the v1 ledger (f8a6c2da);
-- Theory notes: `from_theory/ANSWERS`, AG, IDEALW, ROW36, AUDIT_NOTE item 1;
+- Theory notes (`Theory_work/Dept/writing_answers/`, was `from_theory/`): `ANSWERS`, AG, IDEALW, ROW36, AUDIT_NOTE item 1;
 - assumptions verdicts: A2 v2.
 
 ## Main text (target pages in brackets)

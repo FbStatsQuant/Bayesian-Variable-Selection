@@ -6,7 +6,7 @@ Sources:
 - D1 v1, `methodology/` (code-checked, Codex-read);
 - D2 v2.1, `results_v2/` (statuses at the freeze);
 - A2 v2.1, `assumptions/` (TRACK_B v1.4 format);
-- `from_theory/`;
+- `Theory_work/Dept/writing_answers/` (was `Docs/Writing/from_theory/`);
 - the freeze registry and card v1.13.
 
 Rule: each fact appears once. The three sources overlap in five places (marked ✂ below); each is resolved by keeping
