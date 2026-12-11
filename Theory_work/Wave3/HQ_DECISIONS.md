@@ -1963,3 +1963,4 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
 - **PC HQ retired (12-11).** HQ (Owls) is HQ of record, and pack §8 is complete.
 - **On go, for Lean (Owls):** `Lean/scripts/owls_build.sh` (taskset 70–79, MemoryMax=40G, one build at a time) is not on main, and it assumes `~/SMC-owls`. Before any `.lake` bootstrap or build, Lean must get it from its branch and point it at its own worktree. It never builds in `~/SMC-owls`. The bootstrap source is confirmed: mathlib at rev 065356127b1d with oleans built, and toolchain v4.35.0-rc2.
 - `archive/desktop-1211/port/d5-final` stays on origin; branches are never deleted.
+- **needspace.sty (12-11):** it is missing from the Owls TeX Live, so the paper build failed. HQ approved Writing installing it user-level in `~/texmf` as an environment fix, with no repo change. All four departments are ready and idle under the owner order.
