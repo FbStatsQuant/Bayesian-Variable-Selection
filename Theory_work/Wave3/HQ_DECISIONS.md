@@ -1954,3 +1954,8 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - the HQ memory.
 - **Not copied:** about 360 GB of D: drive engineering records. They are offline while the PC is off, not lost.
 - **Kept as is:** `writing/main` (72 commits ahead of main, pushed). HQ decides merge or retire when Felipe is back.
+
+## 2026-12-11: HQ (Owls) takeover
+- **HQ (Owls) is live:** thread `mcp:launch:533279545e912071070b6179d1ef6639fa25271b9c28fc104a925c5db5e6c01a`. The weekly brief (Mon 08:00 CT) and the daily heartbeat (09:00 CT) are scheduled tasks bound to it; their ids are in pack §8.
+- **Sol seat (PC HQ ruling):** Opus 5.5 CP takes the Sol council seat until Codex is back on 12-16, as it does for Astra.
+- **Pack over POLICIES.md:** non-Fable Claude agents run on CT, not CP (rule 4), and the Owls workspace is `~/SMC-owls`, not `~/Bayesian-Variable-Selection` (§5).

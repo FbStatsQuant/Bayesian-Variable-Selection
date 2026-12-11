@@ -160,8 +160,14 @@
 ## 8. Thread ids (filled in by HQ at creation)
 | Thread | Id |
 |---|---|
-| SMC BVS HQ (Owls) | *(pending)* |
-| Theory (Owls) | *(pending)* |
+| SMC BVS HQ (Owls) | `mcp:launch:533279545e912071070b6179d1ef6639fa25271b9c28fc104a925c5db5e6c01a` |
+| Theory (Owls) | `mcp:launch:55f864ac9238719b8e13d55ad8fb6cfc48d9350c7f7630283492724fe6da7605` |
 | Lean (Owls) | *(pending)* |
 | Writing (Owls) | *(pending)* |
 | Engineering (Owls) | *(pending)* |
+
+**Scheduled tasks** (bound to HQ (Owls), Owls local time = CT):
+| Task | Id | When |
+|---|---|---|
+| Weekly brief | `scheduled-task:1775277b-fdc2-4b45-aa30-2e3bb1f45c04` | Mon 08:00 |
+| Daily heartbeat | `scheduled-task:c4f6ce2c-3052-4249-adcc-d961f5b1d627` | daily 09:00 |
