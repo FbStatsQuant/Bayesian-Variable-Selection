@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SMC Lean P1B-THM12: live-consumer check before deleting old-route declarations (HQ hard condition).
 # Usage: Lean/scripts/live_consumer_grep.sh [--no-fetch] <name> [<name> ...]   (bare names, e.g. mcut NDAvg)
-# Greps (whole word) the CURRENT tips of origin/main and every open lean/* consumer branch, in every Lean file EXCEPT
+# Greps (whole word) the CURRENT tips of origin/main and EVERY origin/lean/* branch (SHAs printed), in every Lean file EXCEPT
 # the files this pod owns (the inherited Thm 1/2 sources: Dist/, ThmD/, ThmS/, Frame/, Design/B2.lean, Design/BR.lean).
 # A CODE hit means a live consumer may use the name: do NOT delete it; report it. Mentions that are only inside
 # comments or `backticks` are listed as "doc" and do not block. For code on origin/main the full library build is the
@@ -11,10 +11,10 @@ set -u
 cd "$(git rev-parse --show-toplevel)" || exit 2
 if [[ "${1:-}" == "--no-fetch" ]]; then shift; else git fetch -q origin 2>/dev/null; fi
 (( $# )) || { echo "usage: $0 [--no-fetch] <name>..."; exit 2; }
+# ALL remote lean/* branches at their current tips (manager condition 12-09), except this pod's own branch.
 REFS=(origin/main)
-for b in thm4 cor3 thm5 p1b-cor2g p1b-thm3-cor2 fix-main-cor2g; do
-  git rev-parse -q --verify "origin/lean/$b" > /dev/null && REFS+=("origin/lean/$b")
-done
+while read -r r; do [[ "$r" == origin/lean/p1b-thm12 ]] || REFS+=("$r"); done < <(git for-each-ref --format='%(refname:short)' refs/remotes/origin/lean/)
+echo "refs checked ($(date -Is)):"; for r in "${REFS[@]}"; do echo "  $r $(git rev-parse --short=12 "$r")"; done
 PATS=(); for n in "$@"; do PATS+=(-e "$n"); done
 TMP="$(mktemp)"; trap 'rm -f "$TMP"' EXIT
 for r in "${REFS[@]}"; do
