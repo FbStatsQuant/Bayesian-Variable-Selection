@@ -163,9 +163,9 @@
 |---|---|
 | SMC BVS HQ (Owls) | `mcp:launch:533279545e912071070b6179d1ef6639fa25271b9c28fc104a925c5db5e6c01a` |
 | Theory (Owls) | `mcp:launch:55f864ac9238719b8e13d55ad8fb6cfc48d9350c7f7630283492724fe6da7605` |
-| Lean (Owls) | *(pending)* |
-| Writing (Owls) | *(pending)* |
-| Engineering (Owls) | *(pending)* |
+| Lean (Owls) | `mcp:launch:749e373bc74b546d3098a5ff9d35b59b6be0cc455eb0db50c9206b5f021600a1` |
+| Writing (Owls) | `mcp:launch:b21ef5a48c159e8b1318ee68b74b90b107d31aa4503709fa65ed332cd95c141d` |
+| Engineering (Owls) | `mcp:launch:c4091830c6585c0bd7873cef45c0cc9aaf864650b7cb06e2121600c899d8ed1b` |
 
 **Scheduled tasks** (bound to HQ (Owls), Owls local time = CT):
 | Task | Id | When |
