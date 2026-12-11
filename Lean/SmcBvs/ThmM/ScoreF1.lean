@@ -15,7 +15,8 @@ Lemma `A3:F1` (l.203–245).
   `rssRaw_eq_sy_sq_mul_rssStd` is eq. `A3:rss`; `rssRaw_eq_proj_Zmat` identifies `RSS_S` with the residual
   sum of squares of the least-squares fit on `Z_S = [1, 𝕏_S]`.
 * `lemma_F1_o` (exact posterior over models and the prior-weight ratio bound `c_k = C(2k-1, k)`),
-  `lemma_F1_i` (`λ_min(G_S) ≥ 1`), `lemma_F1_ii` (`|S| log((n+1)/2) ≤ log D_S ≤ |S| log(n+1)`),
+  `lemma_F1_i` (`λ_min(G_S) ≥ 1`), `DS_ratio_le_of_subset` and `DS_ratio_ge_of_subset`
+  (determinant bounds for nested models),
   `lemma_F1_iii` (`RSS^std_S ≤ Q_S ≤ RSS^std_S + 2`).
 
 All binders are explicit and there are no hidden hypotheses or instances.
@@ -440,48 +441,22 @@ theorem lemma_F1_i {n k : ℕ} {D : Data n k} (_h : IsRegular D) (hk : 2 ≤ k)
     exact isHermitian_gram _
   exact (le_lambdaMin_iff hHerm 1).mpr (gram_rayleigh D (by omega) hl S)
 
-/-! ## Part (ii): `log D_S` -/
+/-! ## Determinant ratios for nested models -/
 
-lemma F1_half_le_f (n : ℕ) {l : ℝ} (hl : 1 ≤ l) :
-    ((n : ℝ) + 1) / 2 ≤ (((n : ℝ) + 1) * l + 1) / (l + 1) := by
-  rw [le_div_iff₀ (by linarith)]
-  have h0 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
-  nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ (n : ℝ) + 1) (sub_nonneg.mpr hl)]
+/-- Adding columns increases the determinant by at most a factor of `n + 1` per column. -/
+theorem DS_ratio_le_of_subset {n k : ℕ} (D : Data n k) {T S : Finset (Fin k)} (hTS : T ⊆ S) :
+    DS D S / DS D T ≤ ((n : ℝ) + 1) ^ (S.card - T.card) :=
+  Dfac_ratio_le n (Xmat D) hTS
 
-lemma lemma_F1_ii_upper {n k : ℕ} (D : Data n k) (S : Finset (Fin k)) :
-    Real.log (DS D S) ≤ (S.card : ℝ) * Real.log ((n : ℝ) + 1) := by
-  have hu : DS D S ≤ ((n : ℝ) + 1) ^ S.card := by
-    have h := Dfac_le_pow_card n (Aof D S)
-    rw [Fintype.card_coe] at h
-    exact h
-  have h2 := Real.log_le_log (DS_pos D S) hu
-  rwa [Real.log_pow] at h2
-
-lemma lemma_F1_ii_lower {n k : ℕ} (D : Data n k) (hk : 1 ≤ k)
-    (hl : 1 ≤ lambdaMin (gram D Finset.univ)) (S : Finset (Fin k)) :
-    (S.card : ℝ) * Real.log (((n : ℝ) + 1) / 2) ≤ Real.log (DS D S) := by
-  have hr : ∀ w : S → ℝ, 1 * (w ⬝ᵥ w) ≤ w ⬝ᵥ ((Aof D S)ᵀ * Aof D S) *ᵥ w := by
-    intro w
-    rw [← gram_eq_Aof]
-    exact gram_rayleigh D hk hl S w
-  have hev : ∀ i, (1 : ℝ) ≤ (isHermitian_gram (Aof D S)).eigenvalues i :=
-    le_eigenvalue_of_rayleigh (isHermitian_gram (Aof D S)) hr
-  have hpos : (0 : ℝ) < ((n : ℝ) + 1) / 2 := by positivity
-  have hprod : (((n : ℝ) + 1) / 2) ^ S.card ≤ DS D S := by
-    unfold DS
-    rw [Dfac_eq_prod]
-    calc (((n : ℝ) + 1) / 2) ^ S.card = ∏ _i : S, (((n : ℝ) + 1) / 2) := by
-          rw [Finset.prod_const, Finset.card_univ, Fintype.card_coe]
-      _ ≤ _ := Finset.prod_le_prod₀ (fun i _ => hpos.le) (fun i _ => F1_half_le_f n (hev i))
-  have h2 := Real.log_le_log (pow_pos hpos _) hprod
-  rwa [Real.log_pow] at h2
-
-/-- **Lemma `A3:F1`(ii)**: `|S| log((n+1)/2) ≤ log D_S ≤ |S| log(n+1)` for every `S ⊆ [k]`. -/
-theorem lemma_F1_ii {n k : ℕ} {D : Data n k} (_h : IsRegular D) (hk : 2 ≤ k)
-    (hl : 1 ≤ lambdaMin (gram D Finset.univ)) (S : Finset (Fin k)) :
-    (S.card : ℝ) * Real.log (((n : ℝ) + 1) / 2) ≤ Real.log (DS D S) ∧
-      Real.log (DS D S) ≤ (S.card : ℝ) * Real.log ((n : ℝ) + 1) :=
-  ⟨lemma_F1_ii_lower D (by omega) hl S, lemma_F1_ii_upper D S⟩
+/-- Under the spectral floor, each added column contributes a factor of at least `(n + 1) / 2`. -/
+theorem DS_ratio_ge_of_subset {n k : ℕ} {D : Data n k} (hreg : IsRegular D) (hk : 2 ≤ k)
+    (hl : 1 ≤ lambdaMin (gram D Finset.univ)) {T S : Finset (Fin k)} (hTS : T ⊆ S)
+    (hS : S.Nonempty) :
+    (((n : ℝ) + 1) / 2) ^ (S.card - T.card) ≤ DS D S / DS D T := by
+  have hmin := lemma_F1_i hreg hk hl hS
+  rw [gram_eq_Aof] at hmin
+  have h := Dfac_ratio_ge_lambdaMin n (Xmat D) hTS hS one_pos hmin
+  rwa [show (1 : ℝ) + 1 / 1 = 2 by norm_num] at h
 
 /-! ## Part (iii): `RSS^std_S ≤ Q_S ≤ RSS^std_S + 2` -/
 
