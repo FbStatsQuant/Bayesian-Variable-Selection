@@ -28,6 +28,7 @@
   - NOTS scratch purge (~12-13/14) will delete the 367 GB p1m_s1 inputs. Ruling: let it happen. The inputs are exactly regenerable from `exp/P1M`; the recipe, seeds and checksums are in ENGINEERING.md §(b2). Fit outputs are lost, and their summaries are in git. The ~360 GB of engineering records on the Desktop D: drive are offline while the PC is off, not lost.
   - `writing/main` (72 commits ahead of main: advisor brief v13 and the paper_smcbvs sources) is pushed. Ruling: keep it as is; HQ decides merge or retire when Felipe is back.
   - `~/Open_Project/`: the R&D project, copied from the PC on 12-11: 110 MB, 108 files, not git. The full R&D handoff is `~/Open_Project/RND_HANDOFF.md`.
+  - `~/SMC_private/pc955_uncommitted/`: the uncommitted edits from 19 desktop worktrees (diffs, untracked tars and HEADs), captured 12-11.
   - `~/SMC_private/ct_memory_pc955/`: the departments' CT memory notes from the PC (57 files). Department threads read the notes their file names.
   - `~/SMC_private/git_bundles/hq-owner-log.bundle`: the local-only `hq/owner-log` branch (verbatim owner messages). It was pushed to the public repo by mistake on 12-11 and deleted from it the same day. Never push it.
 - **T3 project id:** `mcp:bd5238ad-56ca-4edf-9b1b-afff50f3b5ad`.
