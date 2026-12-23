@@ -71,6 +71,8 @@ cmd=(sbatch --parsable --job-name="exv311_$KIND" --array="1-$TASKS%$MAXRUN" --cp
 [ -z "$AFTER" ] || cmd+=(--dependency="afterok:$AFTER" --kill-on-invalid-dep=yes)
 cmd+=("$BUNDLE/code/slurm/$KIND.sbatch")
 if [ "$DRY" = 1 ]; then echo "DRY RUN, would run: ${cmd[*]}"; exit 0; fi
+# keep the manifest of every version of the scripts that ran (summarise.R compares them)
+mkdir -p "$ROOT/manifests"; cp "$BUNDLE/SHA256SUMS" "$ROOT/manifests/$(sha256sum < "$BUNDLE/SHA256SUMS" | cut -d' ' -f1)"
 [ -z "$EXPLAINED" ] || printf '%s\t%s\t%s\n' "$(date -u +%FT%TZ)" "$KIND $LIST" "$EXPLAINED" >> "$ROOT/stops.log"
 [ -s "$ROOT/ledger.tsv" ] || printf 'jobid\tkind\tlist\ttasks\tthreads\tseconds\tmax_running\tsubmitted\n' > "$ROOT/ledger.tsv"
 [ -w "$ROOT/ledger.tsv" ] || { echo "NOT SUBMITTED: cannot write the ledger"; exit 1; }

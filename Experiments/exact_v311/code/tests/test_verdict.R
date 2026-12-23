@@ -51,6 +51,17 @@ ds$cell_exhausted <- ds$cell == "D3 p18"
 is("D3 cell with 15 data sets, all good", "supportive", fs(F), ds)
 is("D3 cell with 15 data sets, 1 short", "supportive", fs(with(at("D3 p18_01"), pip_max = 0.03)), ds)
 is("D3 cell with 15 data sets, 2 short", "mixed", fs(with(at(set("D3 p18", 1:2)), pip_max = 0.03)), ds)
+# deviation 2: a D3 cell with fewer than 10 data sets cannot support "supportive"
+d3 <- function(n, more = F, cells = "D3 p18") { d <- D[!(D$cell %in% cells & D$k > n), ]; d$cell_exhausted <- d$cell %in% cells; list(f = more[more$id %in% d$id, ], d = d) }
+for (n in c(0, 1, 9, 10, 19)) {
+  z <- d3(n); v <- is(sprintf("D3 cell used up with %d data sets, all good", n), if (n < 10) "mixed" else "supportive", z$f, z$d)
+  if (n < 10) check("  one reason, naming the cell and its size", length(v$reasons) == 1 && grepl(sprintf("cell D3 p18 has only %d data sets", n), v$reasons))
+}
+z <- d3(9, cells = c("D3 p18", "D3 p20")); v <- is("both D3 cells with 9", "mixed", z$f, z$d); check("  both are named", length(v$reasons) == 2 && grepl("D3 p18", v$reasons[1]) && grepl("D3 p20", v$reasons[2]))
+z <- d3(9, with(at("D3 p18_01"), pip_max = 0.2)); is("D3 cell with 9 and a gross error in it: adverse as before", "adverse", z$f, z$d)
+z <- d3(0, with(at(c("D1 p18_01", "D5 p20_03")), hpm_wrong = TRUE)); is("empty D3 cell and a wrong HPM in 2 data sets: adverse as before", "adverse", z$f, z$d)
+z <- d3(10, with(at(set("D3 p18", 1:2)), pip_max = 0.03)); is("D3 cell with 10, 2 of them short", "mixed", z$f, z$d)
+z <- d3(9); z$d$cell_exhausted <- FALSE; is("D3 cell with 9, candidates not used up", "incomplete", z$f, z$d)
 d1 <- D[!(D$cell == "D1 p18" & D$k > 15), ]; d1$cell_exhausted <- TRUE
 is("another cell with 15 data sets", "incomplete", F[F$id %in% d1$id, ], d1)
 
@@ -74,4 +85,12 @@ m <- measure_fit(x, ref, sc)
 check("one fit: MPM wrong but within the margin, PIP error 0.015, evidence error +10%", c(m$mpm_wrong, !m$mpm_wrong_beyond, !m$hpm_wrong, abs(m$pip_max - 0.015) < 1e-12, abs(m$ev_rel - 0.1) < 1e-12, m$lower95_below, !m$flagged))
 x$pip_primary[3] <- 0.51; x$mpm <- c(1L, 3L); x$flags["checks_passed_calibration"] <- list(NULL); m <- measure_fit(x, ref, sc)
 check("one fit: wrong by more than the margin (0.47), missing check counts as a warning", c(m$mpm_wrong_beyond, m$flagged))
+# two versions of the scripts
+man <- function(...) { f <- c(JOB_FILES, "code/analysis.R"); h <- setNames(rep(strrep("a", 64), length(f)), f); u <- c(...); h[names(u)] <- u; paste0(h, "  ", f) }
+hs <- function(m) digest::digest(paste(sort(m, method = "radix"), collapse = "\n"), algo = "sha256", serialize = FALSE)
+m1 <- man(); m2 <- man("code/analysis.R" = strrep("b", 64)); m3 <- man("code/fit_one.R" = strrep("b", 64))
+check("two versions that differ only in the analysis may be put together", length(code_problems(list(c(m1, "ff  core/x"), m2), c(hs(m1), hs(m2)))) == 0)
+check("  not if a job script differs, and it is named", identical(grepl("code/fit_one.R", code_problems(list(m1, m3), c(hs(m1), hs(m3)))), TRUE))
+check("  a version that made no record does not matter", length(code_problems(list(m1, m3), hs(m1))) == 0)
+check("  nor without its manifest", grepl("no manifest", code_problems(list(m1), c(hs(m1), hs(m2)))))
 finish()

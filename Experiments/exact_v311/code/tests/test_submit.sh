@@ -15,10 +15,12 @@ t() {   # t NAME WANTED_EXIT WANTED_TEXT command...
   if [ "$code" = "$want" ] && grep -qF -- "$text" <<< "$out"; then echo "ok      $name"; else echo "FAILED  $name"; echo "$out" | sed 's/^/          /'; failed=$((failed + 1)); fi
 }
 mkdir -p "$ROOT/data/x"; touch "$ROOT/data/x/meta.json"
+echo "x  code/x" > "$W/bundle/SHA256SUMS"
 list a 10; list one 1; list big 141; list fifty 50; echo 101 > "$W/next_id"
 t "dry run: 10 tasks x 2 threads x 1 h = 20; 0 + 0 + 5 + 20 = 25" 0 "= 20.000 -> 25.000 <= 100" "$S" fit "$ROOT/lists/a.tsv" 01:00:00 --dry-run
 t "the dry run submitted nothing" 0 "0 0" bash -c "echo \$(wc -l < $W/sbatch.log) \$(ls $ROOT | grep -c ledger.tsv)"
 t "submission" 0 "submitted job 101" "$S" fit "$ROOT/lists/a.tsv" 01:00:00 --max-running 7
+t "the manifest of the scripts is kept" 0 "code/x" bash -c "cat $ROOT/manifests/*"
 t "sbatch got the array, its limit, 1 CPU and 3 GB" 0 "--array=1-10%7 --cpus-per-task=1 --mem=3G --time=01:00:00" cat "$W/sbatch.log"
 t "unknown to sacct yet: all 10 tasks reserved" 0 "spent 0.000 + reserved 20.000" "$S" status
 # 4 finished (2 threads x 1800 s = 1 h each), 1 running, 5 pending

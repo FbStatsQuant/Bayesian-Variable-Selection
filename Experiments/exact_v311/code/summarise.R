@@ -24,6 +24,7 @@ read_slot <- function(z) {
   num <- c("snr", "t", "r", "hpm_score", "hpm_prob", "gap", "n90", "nearest_half", "mass_K", "mass_K1", "mass_K2", "d2_split", "hpm_ambiguous", "log_Z"); base[num] <- NA_real_
   if (!file.exists(fr) || !file.exists(fm)) return(base)
   ref <- read_json(fr); m <- read_json(fm); seen(ref$code); seen(m$code)
+  fc <- file.path(root, "exact", paste0(z$id, ".cpp.json")); if (!file.exists(fc)) return(base); seen(read_json(fc)$code)
   if (ref$sha256_X != m$sha256_X || ref$sha256_y != m$sha256_y) { base$exact <- "failed"; return(base) }
   REF[[z$id]] <<- ref
   fs <- file.path(root, "exact", paste0(z$id, ".scores.json")); if (file.exists(fs)) SCORES[[z$id]] <<- jsonlite::fromJSON(fs, simplifyVector = FALSE)$fits
@@ -75,6 +76,7 @@ if (any(dl & !is.na(F$score_check) & !F$score_check)) blocked <- c(blocked, "the
 if (!test && system2("/usr/bin/python3", c(shQuote(file.path(sd0, "slurm", "budget.py")), "idle", "--root", shQuote(root)), stdout = FALSE) != 0)
   blocked <- c(blocked, "jobs of the study are still queued or running (or Slurm did not answer, or the ledger is not complete)")
 for (k in c("core", "enum", "oracle")) if (length(CODE[[k]]) > 1) blocked <- c(blocked, paste("more than one version of", k, "was used"))
+if (!test) blocked <- c(blocked, code_problems(lapply(list.files(file.path(root, "manifests"), full.names = TRUE), readLines), CODE$code))
 if (length(blocked)) v <- list(verdict = "incomplete", reasons = c(blocked, if (v$verdict == "incomplete") v$reasons))
 cat("VERDICT:", v$verdict, "\n"); cat(paste0("  - ", v$reasons, "\n"), sep = "")
 if (v$verdict == "incomplete" && !test) quit(status = 0)
@@ -87,7 +89,9 @@ pip_text <- function(id, s, what, arm = "main") {                  # exact and s
   paste(sprintf("%d: %.4f / %.4f", j, ref$pip[j], x$pip_primary[match(j, x$pip_columns)]), collapse = "; ")
 }
 md <- c("# Results tables", "", paste("Verdict:", v$verdict), paste("-", v$reasons), "",
-        paste("Code hashes:", paste(names(CODE), vapply(CODE, paste, "", collapse = " and "), collapse = "; ")), "")
+        paste("Code hashes:", paste(names(CODE), vapply(CODE, paste, "", collapse = " and "), collapse = "; ")), "",
+        "How fits are counted: an R error inside the sampler, a crash of it, or a kill for memory is an outcome (not delivered), never a technical failure.",
+        "The adverse rules on a wrong HPM and a wrong MPM use the delivered fits only. Fits not delivered have their own rule (more than 10 of 1,000), and they count as disagreements in the primary table.", "")
 put <- function(x, name, title) {
   if (is.null(x) || !nrow(x)) { md <<- c(md, paste("##", title), "", "None.", ""); return(invisible()) }
   write.csv(x, file.path(out, paste0(name, ".csv")), row.names = FALSE)

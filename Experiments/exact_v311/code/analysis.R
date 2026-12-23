@@ -8,6 +8,7 @@
 
 PIP_ADVERSE <- 0.10; EV_ADVERSE <- 0.20; MARGIN <- 0.02; MAX_NOT_DELIVERED <- 10     # section 3.5
 PIP_GOOD <- 0.02; EV_GOOD <- 0.05; CELL_SIZE <- 20; SEEDS <- 5
+MIN_D3 <- 10                                                          # DEVIATIONS.md, no. 2
 N_BOOT <- 2000; BOOT_SEED <- 20261223
 
 model_text <- function(m) paste(sort(as.integer(unlist(m))), collapse = ";")
@@ -70,10 +71,29 @@ verdict <- function(fits, datasets) {
   if (any(hpm)) r <- c(r, paste("wrong HPM in a delivered fit:", show(hpm)))
   for (ce in cells) {
     k <- datasets$cell == ce
+    if (startsWith(ce, "D3") && sum(k) < MIN_D3) r <- c(r, sprintf("cell %s has only %d data sets; below %d it cannot support the verdict \"supportive\" (deviation 2)", ce, sum(k), MIN_D3))
     if (sum(!good_set[k]) > 1) r <- c(r, sprintf("cell %s: %d of %d data sets have all 5 fits delivered with PIP error <= 0.02 and evidence error <= 5%%", ce, sum(good_set[k]), sum(k)))
   }
   if (!length(r)) return(out("supportive", "all rules of the supportive verdict hold"))
   out("mixed", r)
+}
+
+# --- results made with more than one version of the scripts ---------------------------------------------------------------
+# Every record holds the hash of the folder code/ it was made with. The gate and the main waves used two versions of it.
+# They may be put together only if all files that make data, exact answers, fits or scores are the same, byte for byte.
+# manifests: list of SHA256SUMS files as text lines; seen: the hashes in the records. Returns the problems found.
+JOB_FILES <- paste0("code/", c("common.R", "design.R", "make_data.R", "exact_cpp.R", "exact_ref.py", "fit_one.R", "known_answer.R",
+                               paste0("slurm/", c("env.sh", "build.sbatch", "data.sbatch", "ref.sbatch", "fit.sbatch", "score.sbatch"))))
+code_problems <- function(manifests, seen) {
+  name <- function(m) sub("^[0-9a-f]{64} [ *]", "", m)
+  hash <- vapply(manifests, function(m) digest::digest(paste(sort(m[startsWith(name(m), "code/")], method = "radix"), collapse = "\n"), algo = "sha256", serialize = FALSE), "")
+  r <- character(0)
+  if (any(!seen %in% hash)) r <- c(r, paste("no manifest for the code version", setdiff(seen, hash)))
+  m <- manifests[hash %in% seen & !duplicated(hash)]
+  lines <- lapply(m, function(x) x[match(JOB_FILES, name(x))])
+  if (anyNA(unlist(lines))) r <- c(r, "a job script is missing in a manifest")
+  for (x in lines[-1]) if (any(k <- !(x %in% lines[[1]]))) r <- c(r, paste("job scripts differ between two code versions:", paste(JOB_FILES[k], collapse = ", ")))
+  r
 }
 
 # --- intervals ---------------------------------------------------------------------------------------------------------
