@@ -42,6 +42,7 @@ SRC <- list(
   s2_records5  = paste0(REP, "S2_comparison_records.tsv"),           # earlier 5-method build (no ASI), cross-check only
   s2_smc_final = paste0(REP, "final/results_S2_smcbvs.tsv"),
   s1_smc_final = paste0(REP, "final/results_S1_smcbvs.tsv"),
+  s1_batch1    = paste0(ENG, "runs/S1S2/_logs/b1_report/b1_joined.tsv"),   # S1 SMC-BVS batch 1: fit status joined with the Slurm record
   bt2_diag     = paste0(REP, "diagnostics/bt2_diagnostic_per_rep.tsv"),    # LOG-ONLY diagnostic of the S2 SMC-BVS fits, rho > 0
   s1_perfit    = paste0(REP, "final/perfit_precision_recall_S1.tsv"),       # Engineering per-fit TP/FP/FN/precision/recall
   s2_perfit    = paste0(REP, "final/perfit_precision_recall_S2.tsv")        # 6 methods x 12,000
