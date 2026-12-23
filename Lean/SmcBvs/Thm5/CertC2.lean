@@ -2,11 +2,11 @@ import SmcBvs.Thm5.SelectionInput
 import SmcBvs.Thm5.Scoring
 
 /-!
-# Theorem 5, Part C2: the consequences of the containment display of C2(i) (worker z2b)
+# Theorem 5, Part C2: the consequences of the containment display of C2(i)
 
-Paper: `Manuscript/jrssb_draft/appendix/A7_thm5.tex` l.648–676 (C2(i) consequences, C2(i′), C2(ii) with the three
-C1(b)-type bounds), statement `sections/04_main_results.tex` l.698–730, conditions P5 and AM
-`sections/03_assumptions.tex` l.377–421.
+Paper: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, paragraphs C2(i), C2(i′), C2(ii) (with the three
+C1(b)-type bounds), statement `sections/04_main_results.tex`, Part C, conditions P5 and AM
+`sections/03_assumptions.tex`, Table `tab:bridge-rows`.
 
 The containment display of C2(i),
 `P(some S ∈ Ω with |S| ≤ 16, S ⊉ S₀ is add-stationary) → 0`,
@@ -17,7 +17,7 @@ else of C2 follows from it by event inclusions:
 * `T5.c2i_search`: conclusion of `thm_bridge_C2i_search` (P5 ⇒ every endpoint is add-stationary);
 * `T5.c2ii`: the four conclusions of `thm_bridge_C2ii` (AM + S5 + T(4) + input (IN) of Theorem 2(b)).
 
-Each main has the hypotheses of the corresponding frozen main of `Thm5/Proof.lean` minus the design / beta-min
+Each main has the hypotheses of the corresponding main of `Thm5/Proof.lean` minus the design / beta-min
 assumptions that only serve to prove `hC2i` (for `c2ii`: `hfloor`), plus `hC2i` (last). Probabilities of events
 are outer measures; this file does not import `SmcBvs.Thm5.Proof`.
 -/
@@ -97,7 +97,7 @@ theorem insert_notMem_Omega_of_card_eq {n p : ℕ} {D : Data n p} {S : Finset (F
   rw [card_insert_of_notMem hj, hS] at h1
   omega
 
-/-- **P5 ⇒ add-stationary** (`A7` l.660–663). An endpoint `S̃` certified by P5: when `|S̃| < K` no single addition
+/-- **P5 ⇒ add-stationary** (`A7`, paragraph C2(i′)). An endpoint `S̃` certified by P5: when `|S̃| < K` no single addition
 raises `γ`; when `|S̃| = K` no `S̃ ∪ {j}` is in `Ω` (and `S̃ ∈ Ω` gives `|S̃| ≤ K`). -/
 theorem addStationary_of_noImprovement {n p : ℕ} {D : Data n p} {LS : Finset (Finset (Fin p))}
     (h : NoImprovementAt D LS) {S : Finset (Fin p)} (hS : S ∈ LS) : AddStationary D S := by
@@ -127,7 +127,7 @@ theorem c2i_search (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n)))
 
 /-- **C2(ii)** (the four conclusions of `thm_bridge_C2ii`). With the input (IN) of Theorem 2(b) (`C_β > C_sel`) and
 the containment display of C2(i): `P((H) passes at some Ŝ ∈ CH, Ĥ ≠ S₀) → 0`, and the three C1(b)-type bounds with
-"(H) passes at some `Ŝ ∈ CH`" in place of "`S₀ ∈ Sc`". Proof (`A7` l.665–672): on the first event either a passing
+"(H) passes at some `Ŝ ∈ CH`" in place of "`S₀ ∈ Sc`". Proof (`A7`, paragraph C2(ii)): on the first event either a passing
 candidate omits `S₀` (event of C2(i)) or it contains `S₀`, then AM scores `S₀`, and T(4) (`Ĥ` is the `≻`-largest
 scored model) forces `π(S₀) ≤ 1/2`, an event of probability `≤ 2 C_E r_n`. Each false-pass event lies in the first
 event by C1(a). -/

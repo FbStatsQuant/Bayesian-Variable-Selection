@@ -4,15 +4,15 @@ import SmcBvs.Dist.LemmaX.CondLaw
 import SmcBvs.LinAlg.LambdaMinEig
 
 /-!
-# Theorem 3 (`thm:mis`): Lemma `A3:P` (posterior given a model) and Lemma `A3:H` (Hellinger bound)
+# Theorem 3 (`thm:mis`): Lemma `A3:P` (posterior given a model) and the Hellinger bound of eq. `A3:draw`
 
-Source: `Manuscript/jrssb_draft/appendix/A3_thm3.tex`, Lemma `A3:P` (l.123–151), Lemma `A3:H` (l.331–354),
-§`A3:sec-i` Steps 1–4 (l.360–426).
+Source: `Manuscript/jrssb_draft/appendix/A3_thm3.tex`, Lemma `A3:P`, §`A3:sec-i` Steps 1–4;
+`appendix/A0c_tools.tex`, Lemma `lem:B-hell`(a).
 
 * **`A3:P` item 3** (inverse-gamma moments): `ig_moment_one`, `ig_moment_two`, `ig_variance`
   (`E v = B/(ν-1)`, `E v² = B²/((ν-1)(ν-2))`, `Var v = B²/((ν-1)²(ν-2))` for `IG(ν, B)`, `ν > 2`),
   from `lem_IGint` and `Real.Gamma_add_one`.
-* **`A3:H`**: `lemma_H` (`d_H² ≤ (v₁/v₂-1)² + E_xΔ²/(4v₂)`), from `hellinger_sq_le` and `min 1 z ≤ z`.
+* **Hellinger bound** (Lemma `lem:B-hell`(a), as used in eq. `A3:draw`): `lemma_H` (`d_H² ≤ (v₁/v₂-1)² + E_xΔ²/(4v₂)`), from `hellinger_sq_le` and `min 1 z ≤ z`.
 * **`A3:P` items 1–2, Steps 2–4**: the conditional law of `θ_S` given `(v, S)` is
   `N(m_S, n v H_S⁻¹)` (`slabG_mul_likG_eq`); its spread is controlled by the exact trace bound
   `E‖θ - m_S‖² ≤ |S| / λ` whenever the precision `(1/(nv)) H_S ⪰ λ I`
@@ -21,7 +21,7 @@ Source: `Manuscript/jrssb_draft/appendix/A3_thm3.tex`, Lemma `A3:P` (l.123–151
   eq. `A3:cond` (in the form `‖δ‖² ≤ 2‖b̄ - β‖² + 2‖b - b̄‖²`) is `delta_sq_le`, and
   `postProb_slice_hellinger_le` is Markov's inequality applied to the bound `A3:hellmean` on
   `E[d_H² | S, Dₙ]`.
-* eq. l.404: `betaBar_eq` (`b̄_S = n/(n+1) (Σ̂_S + D̂_S²/((n+1)(n-1)))⁻¹ ĉ_{Sy}`).
+* the formula for `b̄_S` in the proof of (i): `betaBar_eq` (`b̄_S = n/(n+1) (Σ̂_S + D̂_S²/((n+1)(n-1)))⁻¹ ĉ_{Sy}`).
 
 All hypotheses are explicit binders; no `variable` blocks.
 
@@ -189,9 +189,9 @@ theorem ig_variance {ν B : ℝ} (hν : 2 < ν) (hB : 0 < B) :
         field_simp
         ring
 
-/-! ## 2. Lemma `A3:H` (Hellinger bound without `min`) -/
+/-! ## 2. The Hellinger bound of eq. `A3:draw` (without `min`) -/
 
-/-- **Lemma `A3:H`**: `d_H²(f₁, f₂) ≤ (v₁/v₂ - 1)² + E_xΔ²/(4v₂)`, `Δ = m₁ - m₂`. -/
+/-- **Hellinger bound** (Lemma `lem:B-hell`(a)): `d_H²(f₁, f₂) ≤ (v₁/v₂ - 1)² + E_xΔ²/(4v₂)`, `Δ = m₁ - m₂`. -/
 lemma lemma_H {k : ℕ} (Px : Measure (Fin k → ℝ)) (hPx : IsProbabilityMeasure Px)
     {m₁ m₂ : (Fin k → ℝ) → ℝ} (hm₁ : Measurable m₁) (hm₂ : Measurable m₂)
     {v₁ v₂ : ℝ} (hv₁ : 0 < v₁) (hv₂ : 0 < v₂)
@@ -661,7 +661,7 @@ theorem delta_sq_le {n k : ℕ} (D : Data n k) (S : Finset (Fin k)) (θ : S → 
 
 /-! ## 6. Steps 1 + 3 for one draw, and the closed-form bound `A3:hellmean` -/
 
-/-- **Steps 1 and 3 for one draw** `(S, θ, v)`: by Lemma `A3:H`, Step 1 and `A3:cond`,
+/-- **Steps 1 and 3 for one draw** `(S, θ, v)`: by `lemma_H`, Step 1 and `A3:cond`,
 `d_H² ≤ (s_y² v/σ² - 1)² + (e_n + 2κ_n ‖b̄_S - β‖²)/(4σ²) + κ_n (2 s_y²/dm)/(4σ²) · ‖θ - m_S‖²`. -/
 theorem draw_hell_sq_le {n k : ℕ} (D : Data n k) (hsy : 0 < sy D) (S : Finset (Fin k)) (θ : S → ℝ)
     {v : ℝ} (hv : 0 < v) (Px : Measure (Fin k → ℝ)) (hPx : IsProbabilityMeasure Px)
@@ -852,7 +852,7 @@ lemma lintegral_ig_PsiV {n k : ℕ} (hn : 4 ≤ n) (D : Data n k) (S : Finset (F
   rw [lintegral_withDensity_eq_lintegral_mul _ (measurable_igDens _ _).ennreal_ofReal hm]
   rfl
 
-/-- **Markov's inequality on the slice of a model** (`A3:hellmean` and l.419–426 of `A3_thm3.tex`): for every
+/-- **Markov's inequality on the slice of a model** (eq. `A3:hellmean` and Step 4 of `A3:sec-i`): for every
 `ε > 0`, `Π(S, d_H(f, f†) > ε | Dₙ) ≤ ε⁻² E[d_H² | S, Dₙ] Π(S | Dₙ) ≤ ε⁻² · hellMeanBound`, for the
 target `f† = Px(dx) φ(y; α + xᵀβ, σ²)`.  It covers `S = ∅` (any `g > 0`, `gram_quad_empty`) and
 `S ≠ ∅` with `0 < g ≤ λ_min(G_S)` (`gram_quad_of_le_lambdaMin`). -/
@@ -995,7 +995,7 @@ theorem postProb_slice_hellinger_le {n k : ℕ} (hn : 4 ≤ n) (D : Data n k) (h
   have h := ENNReal.toReal_mono ENNReal.ofReal_ne_top hdiv
   rwa [ENNReal.toReal_ofReal (div_nonneg hBnd0 (sq_nonneg ε))] at h
 
-/-! ## 8. The design condition `G_S ⪰ g I`, and eq. l.404 for `b̄_S` -/
+/-! ## 8. The design condition `G_S ⪰ g I`, and the formula for `b̄_S` -/
 
 /-- For `S = ∅` the condition `G_S ⪰ g I` holds for every `g`. -/
 lemma gram_quad_empty {n k : ℕ} (D : Data n k) (g : ℝ) :
@@ -1055,7 +1055,7 @@ lemma Hmat_mulVec_slabMean {n : ℕ} {ι κ : Type*} [Fintype ι] [Fintype κ] [
     Matrix.mul_nonsing_inv _ ((Matrix.isUnit_iff_isUnit_det _).mp (posDef_Hmat n A).isUnit),
     Matrix.one_mulVec]
 
-/-- **Eq. l.404, linear-system form**: `(Σ̂_S + D̂_S²/((n+1)(n-1))) b̄_S = n/(n+1) ĉ_{Sy}`. -/
+/-- **The formula for `b̄_S`, linear-system form**: `(Σ̂_S + D̂_S²/((n+1)(n-1))) b̄_S = n/(n+1) ĉ_{Sy}`. -/
 theorem KS_mulVec_betaBar {n k : ℕ} (hn : 4 ≤ n) (D : Data n k) (hsy : 0 < sy D)
     (S : Finset (Fin k)) (hd : ∀ j ∈ S, 0 < dcol D j) :
     KS D S *ᵥ (fun j : S => betaBar D S j) = ((n : ℝ) / ((n : ℝ) + 1)) • hatCSy D S := by
@@ -1110,7 +1110,7 @@ theorem KS_det_ne_zero {n k : ℕ} (hn : 2 ≤ n) (D : Data n k) (S : Finset (Fi
   simp only [Pi.zero_apply] at h
   exact (mul_eq_zero.mp h).resolve_left (hd l l.2).ne'
 
-/-- **Eq. l.404 of `A3_thm3.tex`**: for `n ≥ 4`, `s_y > 0` and `d_j > 0` on `S`,
+/-- **The formula for `b̄_S`** (proof of (i)): for `n ≥ 4`, `s_y > 0` and `d_j > 0` on `S`,
 `b̄_S = n/(n+1) · (Σ̂_S + D̂_S²/((n+1)(n-1)))⁻¹ ĉ_{Sy}`. -/
 theorem betaBar_eq {n k : ℕ} (hn : 4 ≤ n) (D : Data n k) (hsy : 0 < sy D) (S : Finset (Fin k))
     (hd : ∀ j ∈ S, 0 < dcol D j) :

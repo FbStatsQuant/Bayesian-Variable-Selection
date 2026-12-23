@@ -2,21 +2,21 @@ import SmcBvs.Thm5.Measurable
 import SmcBvs.Thm5.Statement
 
 /-!
-# Theorem 5, module C1 (part 2): the island run is jointly measurable in (data, calibration, stream)
+# Theorem 5: the island run is jointly measurable in (data, calibration, stream)
 
-Paper: `appendix/A7_thm5.tex`, paragraph "Joint measurability used in Lemma `A7:lemM`" (l.91–108). On each piece
+Paper: `appendix/A7_thm5.tex`, paragraph "Joint measurability used in Lemma `A7:lemM`". On each piece
 of `Calib` with fixed `(T, N, L)` (and fixed `ss`), every elementary draw of the run selects its outcome on the
 Borel set `{C_{y-1}(x, d, ξ) ≤ u_{k+1} < C_y(x, d, ξ)}` given the discrete history `x` and the cursor `k`; the
-thresholds are measurable in `(d, ξ)` (module part 1). Finite induction over the draws (here: structural induction
+thresholds are measurable in `(d, ξ)` (`Thm5/Measurable.lean`). Finite induction over the draws (here: structural induction
 over the cursor-threaded definitions of `Thm4/Statement.lean` §4–§6) gives the discrete history as a `DMeas`
 function of `(d, ξ, u)`, and the countable union over the pieces (`measurable_of_pieces`) gives joint
 measurability on `Data n p × Calib × (ℕ → ℝ)`.
 
 ## Interface (exported; namespace `SmcBvs.T5`; `ss : SamplerSettings p` fixed throughout)
 * `termsOf D ss c u : List (TerminalRecord p (mStar p ss.B) (calL c))` — the local `terms` of `islandRun`
-  (same `let` chain, verbatim; `islandTerms_eq_termsOf` is `rfl`); `islandRun_pipHat_eq_termsOf` (`rfl`): `PIP̂_{r,j} = (terms.map (hRec … j)).sum / N`;
-  `stTOf` (the state after the `T` stages) with `islandRun_Zhat_eq` (`rfl`). When `Thm5/Statement.lean`
-  provides `islandTerms`, `islandTerms D ss c u = termsOf D ss c u` is `rfl`.
+  (same `let` chain, verbatim); `islandRun_pipHat_eq_termsOf` (`rfl`): `PIP̂_{r,j} = (terms.map (hRec … j)).sum / N`;
+  `stTOf` (the state after the `T` stages) with `islandRun_Zhat_eq` (`rfl`). `islandTerms D ss c u =
+  termsOf D ss c u` is `rfl` (`islandTerms_eq_termsOf`).
 * `measurable_termsFun ss G hG` — for every `G : (L : ℕ) → Data n p × Calib → List (TerminalRecord … L) → γ`
   with `x ↦ G L x ts` measurable for each `L, ts`:
   `Measurable fun q : Data n p × Calib × (ℕ → ℝ) => G (calL q.2.1) (q.1, q.2.1) (termsOf q.1 ss q.2.1 q.2.2)`.
@@ -478,7 +478,7 @@ theorem piece_terms {Ω : Type*} [MeasurableSpace Ω] (I : RunIn n p Ω) (ss : S
 def pieceIn (n p T : ℕ) : RunIn n p (Data n p × GridSpace T × (ℕ → ℝ)) :=
   ⟨Prod.fst, fun q => q.2.2, measurable_fst, measurable_snd.snd⟩
 
-/-- **Joint measurability of the run (A7, l.91–108).** Every functional `G` of the data, the calibration and the
+/-- **Joint measurability of the run.** Every functional `G` of the data, the calibration and the
 list of terminal records which is measurable in `(D, c)` for each fixed record list is jointly measurable in
 `(D, c, u)` when evaluated at the records of the run. -/
 theorem measurable_termsFun (ss : SamplerSettings p) {γ : Type*} [MeasurableSpace γ]
@@ -555,7 +555,7 @@ Consumers should use these: they never mention `termsOf`. -/
 theorem islandTerms_eq_termsOf (D : Data n p) (ss : SamplerSettings p) (c : Calib) (u : ℕ → ℝ) :
     islandTerms D ss c u = termsOf D ss c u := rfl
 
-/-- **Joint measurability of the run** (A7 l.91–108), for the terminal records `islandTerms`. -/
+/-- **Joint measurability of the run**, for the terminal records `islandTerms`. -/
 theorem measurable_islandTermsFun (ss : SamplerSettings p) {γ : Type*} [MeasurableSpace γ]
     (G : (L : ℕ) → Data n p × Calib → List (TerminalRecord p (mStar p ss.B) L) → γ)
     (hG : ∀ L ts, Measurable fun x : Data n p × Calib => G L x ts) :

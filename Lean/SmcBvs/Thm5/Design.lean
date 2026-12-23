@@ -6,7 +6,7 @@ import SmcBvs.LinAlg.LambdaMinEig
 /-!
 # Theorem 5, Lemma `A7:design` (design on fixed windows)
 
-Manuscript: `appendix/A7_thm5.tex`, Lemma `A7:design` (l.379–436), with facts (E1), (E3) (l.353–377).
+Manuscript: `appendix/A7_thm5.tex`, Lemma `A7:design`, with facts (E1), (E3).
 
 Setting: i.i.d. rows (`P n = tr.iidLaw n`), A2 (`Sparsity tr s`), A3 (`Dimension tr A`), A4 used for single
 predictors only (`SubGaussian tr L` at `w = e_j`, onset `n₁` at `c = 1`), and the population floor `φ²` on the

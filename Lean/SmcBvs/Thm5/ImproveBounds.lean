@@ -8,9 +8,9 @@ import SmcBvs.Cor2G.Part1.Tools
 /-!
 # Theorem 5, Lemma `A7:improve`: the deterministic core (C.4)(b),(e)–(g), (C.5), (C.6), (C.7)
 
-Source: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, Lemma `A7:improve` (l.438–646): consequences (b), (e),
-(f), (g) of the good event (l.516–534), steps (C.5) "Denominator", (C.6) "Numerator", (C.7) "A missing true predictor
-with a large signal amplitude" (l.536–578); elementary facts (E1), (E2) (l.353–367).
+Source: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, Lemma `A7:improve`: consequences (b), (e),
+(f), (g) of the good event (C.4), steps (C.5) "Denominator", (C.6) "Numerator", (C.7) "A missing true predictor
+with a large signal amplitude"; elementary facts (E1), (E2).
 
 Everything here is a **deterministic** implication for one data set `D : Data n (tr.p n)` satisfying the conditions
 `GoodData tr φ s u ε τ κbar n D` (the good event of (C.4) at one `n`: the design event of `A7:design` with window `u`
@@ -24,7 +24,7 @@ Notation (paper → Lean).  `X = Xmat D`, `x_j = xIns D j`, `X_S = Aof D S`, `P_
 what the paper uses in (C.4)(a), (f) and (C.7a); `c_y = cyD s κbar φ`, `ϱ_n = rhoD c_y lam n`,
 `ε_d = epsDd lam n`, `1 − ε₁ = oneMinusEps1 φ s u ε n`.
 
-Main exported results (see the report of worker d4 for the exact list):
+Main exported results:
 * A6 → `∑ b_j² ≤ κ̄/φ²`: `sum_beff_sq_le`.
 * (b) `GoodData.mu_sq_le`; (e) `GoodData.ytl_sq_le`, `GoodData.beta0_le`; (f) `lamD_ge_half`, `one_le_g`,
   `epsDd_le`, `rhoD_le`; (g) `ell_ge_half`, `ell_le`, `epsD_le_dim`.
@@ -35,9 +35,8 @@ Main exported results (see the report of worker d4 for the exact list):
 Route inside the steps.  (C.6): instead of the eigen-decomposition of `R_S`, the smoother sandwich
 `Msmooth_le_scaled_proj` / `Msmooth_ge_proj_of_gram` gives `0 ⪯ R_S ⪯ P_S/((n+1) g)` (`Rm_nonneg`, `Rm_le`) with
 `B_S = I − ((n+1)/n) M` (`Bm_eq`), hence the same bound `‖R_S‖ ≤ ε₀/g`, `g = (n−1) λ`.
-(C.7): `j*` maximises `|(G̃ t_M)_j| = d_j |α_j|` as in the paper; (C.7a) is obtained from
-`r(S) ≤ ‖t_M‖₁ d_{j*} |α_{j*}|`, `r(S) ≥ (n−1)λ ‖t_M‖₂²`, `d_j ≤ √(n−1)` and `‖t_M‖₂² ≥ min|t_j| ‖t_M‖₁`, which
-avoids the `√|M|` step but gives the same displayed bound; (C.7b) as in the paper.
+(C.7): `j*` maximises `|(G̃ t_M)_j| = d_j |α_j|`; (C.7a) and (C.7b) as in the paper, from
+`r(S) ≤ ‖t_M‖₁ d_{j*} |α_{j*}|`, `r(S) ≥ (n−1)λ ‖t_M‖₂²`, `d_j ≤ √(n−1)` and `‖t_M‖₂² ≥ min|t_j| ‖t_M‖₁`.
 -/
 
 set_option linter.unusedSectionVars false

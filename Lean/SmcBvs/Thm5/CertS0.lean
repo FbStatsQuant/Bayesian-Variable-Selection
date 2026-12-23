@@ -3,10 +3,10 @@ import SmcBvs.Thm5.SelectionInput
 import SmcBvs.Thm5.Scoring
 
 /-!
-# Theorem 5 at the true model, guarded delivery, Remark `rem:search` (worker z2a)
+# Theorem 5 at the true model, guarded delivery, Remark `rem:search`
 
-Paper: `Manuscript/jrssb_draft/appendix/A7_thm5.tex` — input (IN) l.136–142; large-sample reading of T(4)/T(5)
-l.315–317; C1(b) l.339–341; guarded delivery l.343–349; converse of C2(ii) l.674–676; Remark `rem:search` l.684–706.
+Paper: `Manuscript/jrssb_draft/appendix/A7_thm5.tex` — input (IN); large-sample reading of T(4)/T(5);
+C1(b); guarded delivery; converse of C2(ii); Remark `rem:search` (§`A7:s-search`).
 
 Main lemmas (statements identical to the mains of `Thm5/Proof.lean`):
 * `T5.thm_bridge_S0`: (IN), `Π(S₀ ∣ Dₙ) → 1` and `δ_{S₀} = O_P(r_n)` on `𝓛_n`, the `2 C_E r_n` bounds (T(4) at `S₀`,
@@ -14,7 +14,7 @@ Main lemmas (statements identical to the mains of `Thm5/Proof.lean`):
 * `T5.thm_bridge_guarded`: `𝓛_n ∩ C_n ∩ E^g ⊆ 𝓛_n ∩ E` (S6), monotonicity of the outer measure;
 * `T5.rem_search`: the display lies in `{S₀ ∉ Sc} ∪ {Π(S₀ ∣ Dₙ) ≤ 1/2}` (T(4), T(5), P1); the `K_ε r_n` forms add the
   `O_P(r_n)` tail of (IN); C1(b) without `{S₀ ∈ Sc}`;
-* `T5.rem_search_SP`: on `𝓛_n` the singleton `S₀` is scored (P2, `n ≥ 3`), the event is empty.
+* `T5.rem_search_SP`: on `𝓛_n` the singleton `S₀` is scored (P2; `n ≥ 2` is enough, and valid data have `n ≥ 3`), the event is empty.
 
 All events are arbitrary sets measured by the outer measure; only monotonicity and subadditivity are used.
 -/
@@ -70,7 +70,7 @@ end CertS0
 
 open CertS0
 
-/-! ## Theorem 5 at `z_n = S₀` (`A7` (IN) l.136–142, l.315–317, C1(b) l.339–341, converse l.674–676) -/
+/-! ## Theorem 5 at `z_n = S₀` (`A7`: (IN), "Large-sample readings", C1(b), converse of C2(ii)) -/
 
 /-- **Theorem 5 at the true model.** Statement identical to `SmcBvs.thm_bridge_S0`. -/
 theorem thm_bridge_S0 (s : ℕ) (A L cψ κbar φ Cβ : ℝ) (hA : 1 ≤ A) (hL : 1 ≤ L) (hcψ : 0 < cψ)
@@ -167,7 +167,7 @@ theorem thm_bridge_S0 (s : ℕ) (A L cψ κbar φ Cβ : ℝ) (hA : 1 ≤ A) (hL 
     rintro ω ⟨hLω, -, hcard, hfail⟩ hz
     exact hfail (passH_of_half (launch_valid hLω) hz hcard)
 
-/-! ## Guarded delivery (`A7` l.343–349) -/
+/-! ## Guarded delivery (`A7`, "Guarded delivery") -/
 
 /-- **Theorem 5, guarded delivery.** Statement identical to `SmcBvs.thm_bridge_guarded`. -/
 theorem thm_bridge_guarded {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] (Ps : Measure Ω')
@@ -188,7 +188,7 @@ theorem thm_bridge_guarded {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] (Ps
     rw [← hS6 ω hLω hC]
     exact hΦ
 
-/-! ## Remark `rem:search` (`A7` §`A7:s-search`, l.684–706) -/
+/-! ## Remark `rem:search` (`A7` §`A7:s-search`) -/
 
 /-- **Remark `rem:search`.** Statement identical to `SmcBvs.rem_search`. -/
 theorem rem_search (s : ℕ) (A L cψ κbar φ Cβ : ℝ) (hA : 1 ≤ A) (hL : 1 ≤ L) (hcψ : 0 < cψ)

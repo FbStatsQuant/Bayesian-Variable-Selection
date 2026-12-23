@@ -6,7 +6,7 @@ import SmcBvs.ThmS.Consts
 /-!
 # Corollary 3 (`cor:coef`): non-vacuity witnesses (`Lean/CP1_cor3.md` §3)
 
-The hypotheses of the five mains of `Cor3/Statement.lean` are jointly satisfiable, by laws where the conclusions say
+The hypotheses of the six mains of `Cor3/Proof.lean` are jointly satisfiable, by laws where the conclusions say
 something real.
 
 **Part I** (`cor_coef_Ia`, `cor_coef_Ib`): `k = 2`, `Ω = ℕ → (Fin 2 → ℝ) × ℝ`, `P = Q^ℕ` (`Measure.infinitePi`),
@@ -23,6 +23,7 @@ something real.
   some `n_β` for every `C_β`; the window hypotheses of `cor_coef_IIa_window` hold from some index on for every window.
 * **W-NULL** (`cor3_null_witness`): null target `S₀^𝒞 = ∅`, `s_𝒞 = 0`; all hypotheses of `cor_coef_IIa` and
   `cor_coef_IIa_window`.
+* `cor3_transfer_witness`: all hypotheses of `cor_coef_IIa_transfer`.
 -/
 
 noncomputable section

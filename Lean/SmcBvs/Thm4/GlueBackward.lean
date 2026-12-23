@@ -5,8 +5,8 @@ import SmcBvs.Thm4.Invariance
 /-!
 # Theorem 4, Wave 4: the backward sampler at the level of stream traces (GAP-1 to GAP-4)
 
-Paper: `A6_thm4.tex`, Lemma `A6:lem0` (statement l.40–52, proof l.174–193), composed with Lemma 1
-(l.201–250: every elementary draw is a finite stopped trace).
+Paper: `A6_thm4.tex`, Lemma `A6:lem0`, composed with Lemma 1
+(Lemma `A6:lem1`: every elementary draw is a finite stopped trace).
 
 * GAP-1 `drawBackward_mem_Omega`: the backward sampler returns a model of `Omega D`, for every stream.
 * GAP-2 `drawBlockSizesStep`, `drawSubsetsStep`, `drawBackwardStep`: the finite stopped traces of

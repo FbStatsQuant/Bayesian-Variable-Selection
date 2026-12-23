@@ -4,8 +4,8 @@ import SmcBvs.Thm4.AbstractFeynmanKac
 # Theorem 5, Part T: particle-system facts at the level of the abstract island
 
 Everything here is stated for an arbitrary `Dynamics` and an arbitrary run `I` of its
-flow (`Thm4/AbstractFeynmanKac.lean`). The concrete island is an instance; a later
-module instantiates these lemmas. Paper: `appendix/A7_thm5.tex`, (In-3), (In-4),
+flow (`Thm4/AbstractFeynmanKac.lean`). The concrete island is an instance;
+`Thm5/TransferT.lean` instantiates these lemmas. Paper: `appendix/A7_thm5.tex`, (In-3), (In-4),
 eq. `A7:FK`, T(1), T(2), T(3) ("Bound on U", "Second claim").
 
 * `FK_stage`, `FK_interior`, `FK_terminal` — (A7:FK) at every horizon and for every test,

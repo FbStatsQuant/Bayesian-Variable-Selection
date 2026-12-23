@@ -7,13 +7,13 @@ import SmcBvs.ThmS.Summaries
 /-!
 # Theorem 3 (`thm:mis`), part (ii): inclusion `Π(S ⊇ S₀^𝒞 ∣ Dₙ^𝒞) → 1` on `Ω₀`
 
-Manuscript: `appendix/A3_thm3.tex` §`A3:sec-ii` (l.297–320).
+Manuscript: `appendix/A3_thm3.tex` §`A3:sec-ii`.
 
 ## Contents
 * `eventually_not_exceptional_of_mem_Omega0` — on `Ω₀`, eventually no data set is exceptional
   (Lemma `A3:F2`(a) + `isRegular_not_exceptional`).
 * `scoreW_pos`, `log_scoreW` — the unnormalised model score is positive and its logarithm splits as in eq. `A3:post`.
-* `postModel_le_exp` — the deterministic bound of l.300–314: for a regular data set with `λ_min(G_𝒞) ≥ 1` and
+* `postModel_le_exp` — the deterministic bound of the proof of (ii): for a regular data set with `λ_min(G_𝒞) ≥ 1` and
   `(2b₀ + Q_S)/(2b₀ + Q_𝒞) > m > 1`,
   `Π(S ∣ Dₙ) ≤ exp(log c_k + (k/2) log(n+1) - (n/2) log m)`.
 * `half_mul_log_succ_le` — `(k/2) log(n+1) ≤ (c/4)(n+1) + (k/2)(-1 - log(c/(2k)))` (so the bound is `exp(K - (c/4) n)`).
@@ -61,7 +61,7 @@ theorem scoreW_pos {n k : ℕ} (hn : 1 ≤ n) (D : Data n k) (S : Finset (Fin k)
   unfold scoreW
   exact mul_pos (mul_pos h1 h2) h4
 
-/-- `log` of the model score, split as in the display of l.301–303. -/
+/-- `log` of the model score, split as in eq. `A3:logodds`. -/
 theorem log_scoreW {n k : ℕ} (hn : 1 ≤ n) (D : Data n k) (S : Finset (Fin k)) :
     Real.log (scoreW D S) = Real.log (wPrior k S.card) - (1 / 2 : ℝ) * Real.log (DS D S)
       - nuPost n * Real.log (2 * b0 + QS D S) := by
@@ -77,7 +77,7 @@ theorem log_scoreW {n k : ℕ} (hn : 1 ≤ n) (D : Data n k) (S : Finset (Fin k)
     Real.log_rpow (DS_pos D S), Real.log_rpow h3]
   ring
 
-/-! ## The deterministic bound of l.300–314 -/
+/-! ## The deterministic bound of the proof of (ii) -/
 
 /-- For a regular data set with `λ_min(G_𝒞) ≥ 1`, if `(2b₀ + Q_S)/(2b₀ + Q_𝒞) > m > 1` then
 `Π(S ∣ Dₙ) ≤ exp(log c_k + (k/2) log(n+1) - (n/2) log m)`. -/

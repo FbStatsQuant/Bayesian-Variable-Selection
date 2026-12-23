@@ -5,7 +5,7 @@ import SmcBvs.Probability.Gaussian
 /-!
 # Corollary 2 (`cor:many`): the two negative claims of Lemma `A3:R`(e)
 
-Manuscript `Manuscript/jrssb_draft/appendix/A3_thm3.tex` l.631–657 (Lemma `A3:R`(e)): the candidate A7′(b) and the
+Manuscript `Manuscript/jrssb_draft/appendix/A3_thm3.tex` (Lemma `A3:R`(e)): the candidate A7′(b) and the
 candidate A10 do **not** follow from the full-model assumptions A1–A7′ together with A9′. Both are proved here in
 full (no placeholders, no added axioms).
 

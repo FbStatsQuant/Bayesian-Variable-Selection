@@ -3,10 +3,10 @@ import SmcBvs.Thm4.ListCatCore
 import SmcBvs.Dist.Dist1.Meas
 
 /-!
-# Theorem 5, module C1 (part 1): scores measurable in the data; discrete measurability; `Calib` pieces
+# Theorem 5: scores measurable in the data; discrete measurability; `Calib` pieces
 
-Paper: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, paragraph "Joint measurability used in Lemma `A7:lemM`"
-(l.91–108), extending Lemma `A6:lem12` (`appendix/A6_thm4.tex`) from (calibration, stream) at fixed data to
+Paper: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, paragraph "Joint measurability used in Lemma `A7:lemM`",
+extending Lemma `A6:lem12` (`appendix/A6_thm4.tex`) from (calibration, stream) at fixed data to
 (data, calibration, stream). The run itself is treated in `Thm5/MeasurableRun.lean`.
 
 ## Interface (exported; namespace `SmcBvs.T5`)

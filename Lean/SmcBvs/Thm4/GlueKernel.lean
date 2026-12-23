@@ -8,7 +8,7 @@ import SmcBvs.Thm4.Part5Bridge
 /-!
 # Theorem 4, glue: the kernel hypotheses
 
-Paper: Lemma `A6:lem3` (`A6_thm4.tex` l.298–326) and Lemma `A6:lem4` (l.327–351).
+Paper: Lemma `A6:lem3` (`A6_thm4.tex`) and Lemma `A6:lem4`.
 
 GAP-5. `kernelStepHyp` discharges `Structure.KernelStepHyp` field by field from the lemmas of
 `Invariance`. The concrete Feynman–Kac layer (`State`, `concreteModel`, `concreteGrid`, `Record`,

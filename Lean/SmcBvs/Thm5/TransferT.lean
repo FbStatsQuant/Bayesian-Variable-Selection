@@ -8,8 +8,7 @@ import SmcBvs.Thm4.GlueBackward
 /-!
 # Theorem 5, Part T(1), T(2), T(3) at fixed data, for the concrete island sampler
 
-Paper: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, Step 0 (l.213–219), T(1) (l.221–234), T(2) (l.236–263),
-T(3) (l.265–295).
+Paper: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, Step 0, T(1), T(2), T(3).
 
 * §1 List means (finite averages over the `N` terminal records of an island).
 * §2 **Step 0** (deterministic, every outcome, no stream condition): `errIsland_le_eBar`, `eBar_mem`,

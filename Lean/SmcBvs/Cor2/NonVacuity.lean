@@ -5,7 +5,7 @@ import SmcBvs.Probability.Gaussian
 /-!
 # Corollary 2 (`cor:many`): non-vacuity witnesses (`Lean/CP1_cor2.md` §3)
 
-The hypotheses of the three mains of `Cor2/Statement.lean` are jointly satisfiable, by laws where the conclusions say
+The hypotheses of the three mains of `Cor2/Proof.lean` are jointly satisfiable, by laws where the conclusions say
 something real. Two explicit witnesses on the full model `p_full = 3`, with ambient space `Ω n = Data n 3`, `Pstar n`
 the full i.i.d. law of `(x, y)`, and `DnC n = candProjectData C` for the embedding `C = ![0, 1] : Fin 2 ↪ Fin 3`
 (`cor2Emb`). Both are built from `u = (u₀, u₁, u₂, e) ∼ N(0, I₄)` (`stdGaussPi 4`).

@@ -4,11 +4,10 @@ import SmcBvs.Thm4.MainRandom
 import SmcBvs.Thm4.WorstCase
 
 /-!
-# Theorem 4 (`thm:smc`): Final / CP1 Main Statements
+# Theorem 4 (`thm:smc`): main theorems
 
-Holds the nine main theorem statements of Theorem 4 (`thm:smc`) against the sorry-free definitions and structures in
-`SmcBvs.Thm4.Statement`. At CP1 the theorem bodies are `sorry` stubs; all statements have zero `variable` blocks, zero
-`[Fact ...]`, and explicit mathematical hypotheses only.
+The nine mains of Theorem 4, stated with the definitions and structures of `SmcBvs.Thm4.Statement`. All statements have
+zero `variable` blocks, zero `[Fact ...]`, and explicit mathematical hypotheses only.
 -/
 
 noncomputable section

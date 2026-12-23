@@ -1207,7 +1207,7 @@ theorem fk_vtil_eq {n p : ℕ} {D : Data n p} (hD : ValidData D) {ss : SamplerSe
   · simp only [Fin.cases_succ, Matrix.cons_val_succ]
     rw [calN_calOf, ← he j, fkEst, sum_slotWeight_mul]
 
-/-- **Part 5(d), island CLT** (`Proof.lean` l.137–139): runs of the concrete Feynman–Kac dynamics with
+/-- **Part 5(d), island CLT** (`thm_smc_part5`): runs of the concrete Feynman–Kac dynamics with
 `N = k + 1` particles, agreeing almost surely with the stream outputs `W_r` and `PIP̂_{r,j}` of island
 `r`, give `Ṽ_r ⇒ 𝒩_{p+1}(0, Σ)`. -/
 theorem island_clt_of_runs {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
@@ -1234,7 +1234,7 @@ theorem island_clt_of_runs {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : S
   filter_upwards [hW k, ae_all_iff.mpr (hE k)] with ω hw he
   exact congrArg F (fk_vtil_eq hD hK I k ω (U k ω) r hw he)
 
-/-- **Part 5(d)** (`Proof.lean` l.136–142): `Σ ⪰ 0`, the island CLT for every island, and the pooled CLT
+/-- **Part 5(d)** (`thm_smc_part5`): `Σ ⪰ 0`, the island CLT for every island, and the pooled CLT
 `Ṽ ⇒ 𝒩_{p+1}(0, Σ/R)` for independent island streams. -/
 theorem part5d_of_runs {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
     (g : GridL) (hK : KernelStepHyp D ss g) {R : ℕ} (hR : 1 ≤ R) {Ω' : Type*} [MeasurableSpace Ω']
@@ -1264,7 +1264,7 @@ theorem part5d_of_runs {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sampl
   exact pooled_clt_from_island_clt_of_indep_streams D ss g hR hpsd U
     (fun k r => measurable_pi_iff.mpr (hU k r).1) hmV hi hisl
 
-/-! ### Conditional-law clauses of `thm_smc_random_calib_asymp` (`Proof.lean` l.249–251, 259–261) -/
+/-! ### Conditional-law clauses of `thm_smc_random_calib_asymp` -/
 
 theorem measurable_streams {R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {P : Measure Ω'}
     {U : Ω' → Fin R → ℕ → ℝ} (hU : ∀ r, IsIIDUniformStream P fun ω => U ω r) : Measurable U :=
@@ -1314,7 +1314,7 @@ theorem condLawPool_clt {n p R : ℕ} (D : Data n p) (ss : SamplerSettings p) (g
   rw [condLawPool_eq_map D ss P (U k) _ (hU k) (hV k)]
   exact (integral_map ((hV k).comp (hU k)).aemeasurable F.continuous.aestronglyMeasurable).symm
 
-/-- **Random calibration, Part 5(d), CLT clauses** (`Proof.lean` l.249–251 and 259–261): at every
+/-- **Random calibration, Part 5(d), CLT clauses** (`thm_smc_random_calib_asymp`): at every
 grid-and-burn-in `g`, runs agreeing with the island outputs give convergence of `Q_N^g` of every island,
 and, for independent islands, of the pooled law. -/
 theorem random_calib_part5d_clt {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)

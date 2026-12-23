@@ -4,7 +4,7 @@ import SmcBvs.Thm4.GlueStreams
 /-!
 # Theorem 4, assembly: random calibration
 
-Paper: §A.7.12 (`A6_thm4.tex` l.865–940). The calibration is independent of the final streams, so
+Paper: `A6_thm4.tex` §`A6:random`. The calibration is independent of the final streams, so
 the fixed-calibration facts are used on the canonical space `(Fin R → ℕ → ℝ, P.map U)` of the
 streams, with the coordinate streams `fun u => u r` (Lemma `A6:lem12`; GAP-8 gives the i.i.d.
 uniform law of the coordinates and the pull-back of island independence). They are fed to

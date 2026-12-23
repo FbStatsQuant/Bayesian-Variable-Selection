@@ -8,8 +8,8 @@ import SmcBvs.Design.B2
 /-!
 # Theorem 5, Lemma `A7:improve`: noise units (C.3) and the noise parts (c), (d) of the good event (C.4)
 
-Paper: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, step (C.3) "Noise units" (l.485–497), items (c), (d) of
-(C.4) "The good event" (l.499–515), fact (E5) (l.368).
+Paper: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, step (C.3) "Noise units", items (c), (d) of
+(C.4) "The good event", fact (E5).
 
 **Noise in noise units, read off the data.** For a truth `tr` (Theorem 2's objects) the noise of row `i`, in units of
 `σ*`, is `noiseU tr n D i = (yʳᵢ − α* − xᵢᵀβ*)/σ*`, and `η = etaVec tr n D = C (ε/σ*)` is its centred version

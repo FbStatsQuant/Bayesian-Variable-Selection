@@ -4,10 +4,10 @@ import SmcBvs.Thm5.SelectionInput
 import SmcBvs.Thm4.Positive
 
 /-!
-# Theorem 5, module C2: Lemma `A7:lemM` ("One island") and its uses in Part T
+# Theorem 5: Lemma `A7:lemM` ("One island") and its uses in Part T
 
-Paper: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, readings (R-B), (R-C) (l.45–50), Lemma `A7:lemM`
-(l.52–89), "Where Lemma A7:lemM is used" (l.110–124), "The target" (l.126–135), fact (E7) (l.375).
+Paper: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, readings (R-B), (R-C), Lemma `A7:lemM`,
+"Where Lemma A7:lemM is used", "The target", fact (E7).
 
 ## Contents (namespace `SmcBvs.T5`)
 * **Lemma M, abstract (nonnegative form).** `lemM`: for `X` independent of one stream `Y`, a jointly measurable
@@ -20,7 +20,7 @@ Paper: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, readings (R-B), (R-C) (l.4
   `λ_r` the law of island `r`'s stream (an i.i.d. `U[0,1)` stream by `RunLaw.iid`).
 * **Data-dependent settings and target.** `measurable_of_param` (countable parameter with measurable fibres),
   `countable_samplerSettings`, `measurable_run_ssOf` ("the run quantity with `ss = ssOf D` is jointly measurable in
-  `(D, c, u)`"); the target enters through module C1's statements with `zOf`.
+  `(D, c, u)`"); the target enters through the statements of `Thm5/MeasurableRun.lean` with `zOf`.
 * **Ready-to-use instances for Part T.** The fixed-data bounds of `thm_bridge_T1`–`T3` are hypotheses
   (`HypT1Avg`, `HypT1Pool`, `HypT1MeanWe`, `HypT1MeanD`, `HypT1Markov`, `HypT2Pos`, `HypT2Abs`, `HypT3U`), each
   literally one conjunct of a main at `P = Ps`, `U = E.U` and frozen `(D, ss, c, z)` with `z ∈ Ω`. The instances
@@ -34,7 +34,7 @@ Paper: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, readings (R-B), (R-C) (l.4
 ## Conventions
 * `λ_r = Ps.map (U · r)`, the law of island `r`'s stream (no canonical product measure is needed: the fixed-data
   bounds are applied on `(Ps, E.U)` at frozen `(D, ss, c, z)`, which is an i.i.d. stream space by `RunLaw.iid`).
-* Only the nonnegative form of the lemma is formalised (the only form used, `A7` l.84–86).
+* The lemma is stated and proved for nonnegative `g`, as in the paper.
 -/
 
 noncomputable section
@@ -282,7 +282,7 @@ theorem countable_samplerSettings (p : ℕ) : Countable (SamplerSettings p) := b
   obtain rfl : b = b' := funext fun j => Fin.ext (congrFun hb j)
   rfl
 
-/-- **The run quantity with `ss = ssOf D` is jointly measurable in `(D, c, u)`** (paper l.91–108: countably many
+/-- **The run quantity with `ss = ssOf D` is jointly measurable in `(D, c, u)`** (countably many
 pieces with fixed settings, each handled by module C1). -/
 theorem measurable_run_ssOf {n p : ℕ} {γ : Type*} [MeasurableSpace γ] (ssOf : Data n p → SamplerSettings p)
     (hss : ∀ ss, MeasurableSet {D : Data n p | ssOf D = ss})

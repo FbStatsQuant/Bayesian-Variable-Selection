@@ -10,9 +10,9 @@ import SmcBvs.Dist.LemmaX.NoiseAux
 
 Paper: `Manuscript/jrssb_draft/appendix/A5_cor3.tex`, §"Proof of (II-b)" (Steps 1–3, display `A5:tv`), with
 Lemmas `A5:Q`, `A5:C`, `A5:N`; `Theory_work/Dept/cor3/COR3.md` Part C §C.7. Statement:
-`sections/04_main_results.tex` l.397–416; map `Lean/CP1_cor3.md` rows 29–33 (D-C3-7 … D-C3-10).
+`sections/04_main_results.tex` (`cor:coef`); map `Lean/CP1_cor3.md` rows 29–33 (D-C3-7 … D-C3-10).
 
-The main result `SmcBvs.Cor3.coef_IIb` has the statement of `SmcBvs.cor_coef_IIb` (`Cor3/Statement.lean`),
+The main result `SmcBvs.Cor3.coef_IIb` has the statement of `SmcBvs.cor_coef_IIb` (`Cor3/Proof.lean`),
 binders and body verbatim.
 
 ## Items
@@ -41,15 +41,15 @@ binders and body verbatim.
 * Tonelli over design × noise without measurability of `R_n`: `iib_iidLaw_le`.
 * Assembly: `iib_red_bound`, `iib_Rn_tail`, `RnCoef_isBigO_one` (transfer to `P*` by `Cor2.pstar_setOf_le`).
 
-## Deviation from the paper's Step 2 (route of the probability bound; constants only)
-* **D-W3-1.** The paper bounds `E*[R_n 1_𝓔 ∣ design] ≤ C_R` (conditional means of the Gaussian sampling term and
-  of `s_y²`, then Markov). Here the same deterministic majorant of `R_n` (floor `λ_min(G_{S₀}) ≥ (n−1)φ²/4`,
+## Route of the probability bound in Step 2 (constants only)
+* **D-W3-1.** The paper now takes this route (noise event, tail `(2+2s_𝒞)e^{-t}`, majorant `K(t)`); only constants
+  differ. The deterministic majorant of `R_n` (floor `λ_min(G_{S₀}) ≥ (n−1)φ²/4`,
   `E[σ² ∣ S₀, D] ≤ 2 s_y²`, sample-sd ratios `≤ 2`, prior-shrinkage term through `‖θ°‖² ≤ 2κ̄n/((n−1)φ²/4)`) is
   controlled on an explicit Gaussian event given the design: `(X_jᵀε)² ≤ 2t ‖X_j‖²` for the `|S₀| ≤ s_𝒞` columns
   of `S₀` and `‖Cε‖² ≤ 2(n−1) + 3t`, of conditional probability `≥ 1 − (2 + 2s_𝒞)e^{-t}` for every design. With
   `t = t(ε)` this gives `P*(R_n > K_R) ≤ ε/2 + P*(𝓔ᶜ)`, the same conclusion (`O_P(1)` with law-free `K_R`, `n_R`,
   starting index `max{n_{C_q+1}, n_R}`) from the same hypotheses (A3, the window A4, A6, A7′(a), A9′, A10; A7′(b)
-  is not used). The operator-floor bound replaces the paper's trace identities (`A5:C`(ii) is an identity there; only
+  is not used). The operator-floor bound stands in for a trace identity (`A5:C`(ii) is an identity in the paper; only
   its order `O(1/λ_min)` is used, as in D-PC1). Reason: the tail route needs no measurability of `R_n` (a function of
   `λ_min`, matrix inverses and `s_y`) and no Gaussian second-moment computations, and reuses Theorem 2's
   infrastructure (`design_step`, `LX.tail_N1`, `stdGaussPi_map_dotProduct`).

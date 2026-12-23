@@ -5,21 +5,20 @@ import SmcBvs.Thm5.Measurable
 import SmcBvs.Thm5.OneIsland
 
 /-!
-# Theorem 5, module Z1: Part T in large samples (`thm_bridge_T_large`) and Corollary 4 (`cor_visit`)
+# Theorem 5: Part T in large samples (`thm_bridge_T_large`) and Corollary 4 (`cor_visit`)
 
-Paper: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, "Large-sample readings" (l.312–331), Lemma `A7:lemM`
-(l.52–89) and its uses (l.110–124), "The target" (l.126–134), fact (E7) (l.375), proof of Corollary `cor:visit`
-(l.708–721).
+Paper: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, "Large-sample readings", Lemma `A7:lemM`
+and its uses, "The target", fact (E7), proof of Corollary `cor:visit` (§`A7:s-visit`).
 
 ## Structure (namespace `SmcBvs.T5.LargeSample` for the intermediate layer)
 * §1 `LaunchNull` calculus: monotonicity, unions, the split `𝓛 = (𝓛 ∩ {z ∈ Ω}) ∪ (𝓛 ∩ {z ∉ Ω})` with
   `{z ∉ Ω} ⊆ {δ > 1/2}` (PD-T5-1, D-T5-5), and (E7) in outer-measure form (`launchNull_of_cap`).
 * §2 Facts on `π, δ, ρ` at valid data.
 * §3 The rates: `(B + 5) ρ_{z_n} = o_P(1)` under P4 or the general-`B_n` condition, hence `(B + 5) δ = o_P(1)`.
-* §4 The instances of Lemma `A7:lemM` (module C2, `OneIsland.lean`) as named propositions `Inst…`: these are the
+* §4 The instances of Lemma `A7:lemM` (`OneIsland.lean`) as named propositions `Inst…`: these are the
   conclusions of `inst_T1_island` (i), `inst_T1_pool` (ii), `inst_T3_U` (iii), `inst_T2_abs` (iv), `inst_T2_D` (v),
   and `InstT3URel`, the relative form of (iii) with a data-dependent threshold `Kρ + c` (conditional Markov,
-  paper l.710–712).
+  §`A7:s-visit`, first step).
 * §5 The large-sample readings, conjunct by conjunct, from the instances (no measure theory beyond (E7)).
 * §6 Corollary 4: visits, P3, the display, (V½), (V0), delivered outputs.
 * §7 The cores `T_large_core`, `cor_visit_core` (statements of the mains with the instances as hypotheses).
@@ -284,7 +283,7 @@ def InstT2D {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] (Ps : Measure Ω')
       ≤ ∫⁻ ω in E.launch, ENNReal.ofReal (min 1 (((((E.ss ω).B : ℝ) + 5) * E.delta zOf ω +
           piPost (E.Dat ω) (E.tgt zOf ω) * max (E.o0 zOf ω) (E.rho zOf ω)) / ε)) ∂Ps
 
-/-! ## 5. The large-sample readings (`A7` l.312–331) -/
+/-! ## 5. The large-sample readings (`A7`, "Large-sample readings") -/
 
 /-- **T(4)**: `P(z_n ∈ Sc, HPM̂ ≠ z_n) ≤ P(π(z_n) ≤ 1/2) → 0`. -/
 theorem null_T4 {p R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, MeasurableSpace (Ω' n)]
@@ -537,7 +536,7 @@ theorem errOf_eq {n p R : ℕ} {Ω' : Type*} {E : RunSetup n p R Ω'} {out : Ω'
   unfold RunOut.errOf errPool
   simp only [pipOf_eq hOut hL]
 
-/-- **`U = O_P(ρ_{z_n})`** (conditional Markov, `A7` l.710–712): `K = 42/ε` and `n₀` from concentration. -/
+/-- **`U = O_P(ρ_{z_n})`** (conditional Markov, §`A7:s-visit`): `K = 42/ε` and `n₀` from concentration. -/
 theorem U_OP_rho {p R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, MeasurableSpace (Ω' n)]
     {Ps : ∀ n, Measure (Ω' n)} {E : ∀ n, RunSetup n (p n) (R n) (Ω' n)}
     (hprob : ∀ n, IsProbabilityMeasure (Ps n)) (hLm : ∀ n, MeasurableSet (E n).launch)

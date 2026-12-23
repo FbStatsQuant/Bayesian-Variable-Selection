@@ -4,9 +4,9 @@ import SmcBvs.Thm5.ImproveBounds
 /-!
 # Theorem 5, Lemma `A7:improve` ("Improving addition") and the display of C2(i)
 
-Source: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, Lemma `A7:improve` (l.438–646): probability of the good event
-(C.4) (l.499–515) and (C.10) last sentence; case (C.8) `r(S) ≤ (log n)²` (l.580–590); case (C.9) `r(S) > (log n)²`
-(l.592–603); the deterministic index `n_C` (C.10) (l.610–640); paragraph C2(i) (l.648–655).
+Source: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, Lemma `A7:improve`: probability of the good event
+(C.4) and (C.10) last sentence; case (C.8) `r(S) ≤ (log n)²`; case (C.9) `r(S) > (log n)²`;
+the deterministic index `n_C` (C.10); paragraph C2(i).
 
 The deterministic core (C.4)(b),(e)–(g), (C.5)–(C.7) is `SmcBvs.Thm5.ImproveBounds` (`GoodData`, `NCond`,
 `exists_jstar_beta`, `fitGain_ge`, `insert_mem_Omega`, …); the one-addition identity and the price bound are
@@ -215,7 +215,7 @@ theorem gain_C9 {n : ℕ} (hn : 0 < (n : ℝ)) {ℓ τ ρ εd cy r a lam φ s : 
         apply mul_le_mul_of_nonneg_left _ (by positivity)
         exact div_le_div₀ (le_trans hq0 hnum) hnum hden_pos hden
 
-/-! ## 2. The deterministic sequences and the numerical tests of (C.10) -/
+/-! ## 2. The deterministic sequences and the inequalities that (C.4)–(C.9) use for `n ≥ n_C` -/
 
 /-- `ℓ_n = log(p √n)` (raw `p`). -/
 def ellC (tr : TruthSeq) (n : ℕ) : ℝ := Real.log ((tr.p n : ℝ) * Real.sqrt n)
@@ -629,8 +629,9 @@ theorem not_addStationary_of_good {tr : TruthSeq} {s : ℕ} {L κbar φ Cβ : �
 
 /-! ## 4. Probability of the good event ((C.4), (C.10)) -/
 
-/-- **(C.4), (C.10) last sentence.** For `n` large, the good data fail with probability at most
-`4/n + 2/log² n + 2/log n` (outer measure). -/
+/-- **(C.4), (C.10) last sentence.** For `n ≥ max{n_D, n₁₆}`, where `log n ≥ 16` from `n₁₆` on, the good
+data fail with probability at most `4/n + 2/log² n + 2/log n` (outer measure). The paper's onset is `n_D`; the extra
+condition comes from the tail bound `eta_norm_tail`. -/
 theorem bad_prob (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n))) {s : ℕ} {A L κbar φ : ℝ}
     (hκ : 0 < κbar) (hφ0 : 0 < φ) (hA1 : GaussianLinearModel tr P) (hA2 : Sparsity tr s)
     (hs0 : ∀ n, 1 ≤ (tr.S0 n).card) (hA3 : Dimension tr A) (hA4 : SubGaussian tr L)
@@ -701,7 +702,7 @@ end Imp
 
 /-! ## 5. The display of C2(i) -/
 
-/-- **Theorem 5, C2(i), the display** (`A7` l.648–655): under the assumptions of `thm_bridge_C2i`, the probability
+/-- **Theorem 5, C2(i), the display** (`A7`, paragraph C2(i)): under the assumptions of `thm_bridge_C2i`, the probability
 that some `S ∈ Ω` with `|S| ≤ 16` and `S ⊉ S₀` is add-stationary tends to zero. (For `n ≥ n_C` the event is
 contained in the failure of the good event of Lemma `A7:improve`.) -/
 theorem c2i_display (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n))) (s : ℕ) (A L κbar φ Cβ : ℝ)

@@ -5,8 +5,8 @@ import SmcBvs.Cor2G.DetFacts
 /-!
 # Corollary 3 (`cor:coef`): the posterior given a model (W2-PostCond)
 
-Source: `Manuscript/jrssb_draft/appendix/A5_cor3.tex`, Lemma `A5:Q` (l.252–265), Lemma `A5:C` (l.267–311),
-Step 1 of (I-b) (`A5:mix`, l.376–391) and Step 1 of (II-b) (TV line, `A5:tv`, l.503–515);
+Source: `Manuscript/jrssb_draft/appendix/A5_cor3.tex`, Lemma `A5:Q`, Lemma `A5:C`,
+Step 1 of (I-b) (`A5:mix`) and Step 1 of (II-b) (TV line, `A5:tv`);
 `Theory_work/Dept/cor3/COR3.md` C.3, C.5 Step 1, C.7 Step 1.
 
 All hypotheses are explicit binders; no `variable` blocks, no instances, no axioms.
@@ -46,9 +46,9 @@ All hypotheses are explicit binders; no `variable` blocks, no instances, no axio
 * **D-PC3.** `A5:mix` is proved with the weights `Π(S ∣ D)` and the conditional probabilities `Π(E ∣ S, D)`
   (`postProb_le_mixture`); the paper drops the weights (`≤ 1`). The case `S = ∅` is not excluded from the sum: it
   contributes `Π(∅ ∣ D) Π(E ∣ ∅, D)`, which is `0` for the events used (both `β` and `β^𝒞` vanish).
-* Not formalised here (not used by the Cor 3 Lean route at this checkpoint): the inverse-Hessian diagonal bound,
-  the data-level form of `A5:C`(iv) (centring of `yʳ = a + Xʳ_S b° + u`) and its `A_n⁻¹ ĉ_{Su}` display, and the
-  positivity of `Π(S ∣ D)` for each `S ∈ Ω`.
+* Not formalised (not used by the Cor 3 Lean route): the inverse-Hessian diagonal bound and the positivity of
+  `Π(S ∣ D)` for each `S ∈ Ω`. The data-level form of `A5:C`(iv) (centring of `yʳ = a + Xʳ_S b° + u`) is `ib_ystd_eq`
+  in `Cor3/PartIb.lean`.
 -/
 
 noncomputable section

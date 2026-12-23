@@ -7,7 +7,7 @@ import SmcBvs.LinAlg.LambdaMinEig
 /-!
 # Corollary 3 (`cor:coef`): the norms, Lemma `A5:N`(a)–(c), and the design quantity `φ_n(M)` (W2-Norms)
 
-Manuscript: `appendix/A5_cor3.tex` Lemma `A5:N` (l.87–117); `Theory_work/Dept/cor3/COR3.md` C.1. Definitions:
+Manuscript: `appendix/A5_cor3.tex` Lemma `A5:N`; `Theory_work/Dept/cor3/COR3.md` C.1. Definitions:
 `euclidNorm`, `predNorm`, `stdNorm`, `phiFamily`, `phiN`, `mM` of `Cor3/Statement.lean`.
 
 ## Contents

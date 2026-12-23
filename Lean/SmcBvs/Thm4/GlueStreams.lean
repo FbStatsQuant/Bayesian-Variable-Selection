@@ -2,7 +2,7 @@ import SmcBvs.Thm4.StreamMachine
 
 /-! # Wave 4, GAP-8 and the stream-side part of GAP-9
 
-Paper: `A6_thm4.tex` §A.7.12, "Spaces" (l.865–869), Lemma `A6:lem12` (l.870–888) and "Parts 1–4" (l.889–910).
+Paper: `A6_thm4.tex` §`A6:random`: "Spaces", Lemma `A6:lem12` and "Parts 1–4".
 
 * GAP-8 moves the fixed-calibration statements to the canonical space of the streams,
   `(Fin R → ℕ → ℝ, P.map U)` with the identity streams `fun u => u`: the law of the streams is a probability
@@ -10,7 +10,7 @@ Paper: `A6_thm4.tex` §A.7.12, "Spaces" (l.865–869), Lemma `A6:lem12` (l.870�
   both directions.
 * GAP-9 supplies the bounds `0 ≤ PIP̂ ≤ 1` in the `∃ K` form of `RandomGuardBridge`, the fixed-grid measurability of
   `Vtil`/`VtilPool` in the form of `Part5Bridge`, and the draw-miss events of Lemma `A6:lem12` / "the event of
-  Part 4" (l.900–908) in the set forms used by `RandomGuardBridge`.
+  Part 4" in the set forms used by `RandomGuardBridge`.
 
 Every lemma states, in a comment, the consumer hypothesis it discharges. -/
 
@@ -100,7 +100,7 @@ theorem iIndepFun_of_coords_map {R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {P
   (iIndepFun_map_iff hmU (fun (r : Fin R) (u : Fin R → ℕ → ℝ) => u r)
     fun r => measurable_pi_apply r).1 hi
 
-/-! ## GAP-9: bounds `0 ≤ PIP̂ ≤ 1` ("Parts 1–4", l.896–898) -/
+/-! ## GAP-9: bounds `0 ≤ PIP̂ ≤ 1` ("Parts 1–4") -/
 
 /-- Consumer: `hboundR` of `RandomGuardBridge.random_calib_fixedN_of_fixed`
 (`∀ r j, ∃ K : ℝ, ∀ c (u : Fin R → ℕ → ℝ), StreamInUnit u → |pipHatR D ss c u r j| ≤ K`), with `K = 1`. -/
@@ -151,7 +151,7 @@ theorem measurable_VtilPool_fixed {n p R : ℕ} (D : Data n p) (ss : SamplerSett
   simp only [Function.comp_def] at h
   exact h
 
-/-! ## GAP-9: the draw-miss events ("the event of Part 4", l.900–908; red flag R5) -/
+/-! ## GAP-9: the draw-miss events ("the event of Part 4"; red flag R5) -/
 
 /-- `S ∉ draws` is `∀ a ∈ draws, a ≠ S`, pointwise in the outcome. -/
 theorem hpm_miss_set_eq {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) {α : Type*} (C : α → Calib)

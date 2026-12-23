@@ -7,7 +7,7 @@ import SmcBvs.ThmS.Proof
 /-!
 # Corollary 2 (`cor:many`): Lemma `A3:R` — the candidate problem (W2-LemmaR)
 
-Paper: `Manuscript/jrssb_draft/appendix/A3_thm3.tex` l.574–667 (Lemma `A3:R`, parts (o), (a)–(d) and the positive
+Paper: `Manuscript/jrssb_draft/appendix/A3_thm3.tex` (Lemma `A3:R`, parts (o), (a)–(d) and the positive
 half of (e)); `appendix/A1_thm1.tex` (`A1:sec:cor`, items 1–2).
 
 Every statement here is a consequence of A9′ (`CandGaussianResidual`, `Cor2/Statement.lean`); nothing is assumed.

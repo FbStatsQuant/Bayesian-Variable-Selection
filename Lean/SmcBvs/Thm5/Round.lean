@@ -4,9 +4,8 @@ import SmcBvs.Thm5.Statement
 /-!
 # Theorem 5, part T: one round at temperature one (Lemmas `A7:stay`, `A7:dom`, `A7:round`)
 
-Paper: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, l.144–158 (inputs (In-1)–(In-3)) and l.172–209
-(Lemmas `A7:stay`, `A7:dom`, `A7:round`), with the consequences used in T(1) (l.221–226) and T(3)
-(l.284–285).
+Paper: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, inputs (In-1)–(In-3) and
+Lemmas `A7:stay`, `A7:dom`, `A7:round`, with the consequences used in T(1) and T(3).
 
 All objects are the concrete kernels of `Thm4/Statement.lean` §9 at fixed valid data `D`, sampler
 settings `ss` and temperature one; `π = piPost D`.
@@ -285,7 +284,7 @@ theorem deltaZ_le_rhoZ {n p : ℕ} (D : Data n p) (hD : ValidData D) {z : Finset
   rw [le_div_iff₀ hπ]
   exact mul_le_of_le_one_right (deltaZ_nonneg D hD z) (piPost_le_one D hD z)
 
-/-- `(1 - π(z)) + π(z) {(B+3)ρ_z + δ_z} ≤ (B+5) δ_z` (paper l.223). -/
+/-- `(1 - π(z)) + π(z) {(B+3)ρ_z + δ_z} ≤ (B+5) δ_z` (T(1)). -/
 theorem round_arith {n p : ℕ} (D : Data n p) (hD : ValidData D) {z : Finset (Fin p)}
     (hz : z ∈ Omega D) (B : ℕ) :
     (1 - piPost D z) + piPost D z * (((B : ℝ) + 3) * rhoZ D z + deltaZ D z) ≤
@@ -796,7 +795,7 @@ theorem markMean_at_le {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sampl
           pathLaw_sum_one D hD ss 1 σ z, one_mul]
     _ ≤ ((ss.B : ℝ) + 3) * rhoZ D z + deltaZ D z := by linarith
 
-/-- **`A7:round` consequence (T(3), paper l.284–285).** `π(G_σ) / π(z) ≤ (B+5) ρ_z`. -/
+/-- **`A7:round` consequence (T(3), Claim).** `π(G_σ) / π(z) ≤ (B+5) ρ_z`. -/
 theorem markMean_piPost_div_le {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
     {z : Finset (Fin p)} (hz : z ∈ Omega D) (σ : Fin (mStar p ss.B) → Fin (mStar p ss.B))
     (hσ : Function.Bijective σ) :
@@ -826,7 +825,7 @@ theorem round_avg_at_le {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Samp
   sum_Rker_le_of_fixed D hD ss 1 z (fun σ xs => markRound D ss z (σ, xs, ∅)) _
     (fun σ hσ => markMean_at_le D hD ss hz σ hσ)
 
-/-- **`A7:round` consequence (T(1), paper l.221–226).** A round started from `π` has mean mark at most
+/-- **`A7:round` consequence (T(1)).** A round started from `π` has mean mark at most
 `(B+5) δ_z`. -/
 theorem round_avg_piPost_le {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
     {z : Finset (Fin p)} (hz : z ∈ Omega D) :
@@ -863,7 +862,7 @@ theorem steps_dirac_compU_mean_le {n p : ℕ} (D : Data n p) (hD : ValidData D)
   dirac_compU_mean_le (piPost D) (Positive.piPost_nonneg D hD)
     (Positive.piPost_pos_of_mem_Omega D hD hz) Ps (stepMarg_dom_hyp D hD ss Ps hPs) G hG
 
-/-- **The step that T(3) uses** (paper l.281–285): from `z` at time `s`, run any scheduled steps, then a
+/-- **The step that T(3) uses** (Claim): from `z` at time `s`, run any scheduled steps, then a
 measured round with order `σ`; the mean mark is at most `(B+5) ρ_z`. -/
 theorem steps_then_round_le {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
     {z : Finset (Fin p)} (hz : z ∈ Omega D) (Ps : List (Finset (Fin p) → Finset (Fin p) → ℝ))

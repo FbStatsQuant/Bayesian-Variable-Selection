@@ -8,7 +8,7 @@ import SmcBvs.Thm4.GlueKernel
 /-!
 # Theorem 4, glue GAP-7: the concrete island runs (Lemma `A6:lem2`)
 
-Paper: Lemma `A6:lem2` (`A6_thm4.tex` l.259–295) and the identities `A6:e-W` (l.360).
+Paper: Lemma `A6:lem2` (`A6_thm4.tex`) and the identities `A6:e-W`.
 
 `Structure.islandFlowRun` is Lemma 2: the island sampler, read through the populations it
 observes, is a run of the abstract Feynman–Kac flow of `Structure.concreteDynamics`. The evidence

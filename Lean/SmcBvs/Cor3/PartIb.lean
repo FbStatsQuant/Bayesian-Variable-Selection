@@ -8,11 +8,11 @@ import SmcBvs.Dist.Dist1.Meas
 /-!
 # Corollary 3 (I-b): the `√n` rate for a fixed candidate set (W3-Ib)
 
-Source: `Manuscript/jrssb_draft/appendix/A5_cor3.tex`, §"Proof of (I-b)" (l.371–426, Steps 1–4, display
-`A5:mix`), Lemma `A5:SL` (l.308–345), Lemma `A5:C` (l.266–307), Lemma `A5:Q` (l.250–265);
+Source: `Manuscript/jrssb_draft/appendix/A5_cor3.tex`, §"Proof of (I-b)" (Steps 1–4, display
+`A5:mix`), Lemma `A5:SL`, Lemma `A5:C`, Lemma `A5:Q`;
 `Theory_work/Dept/cor3/COR3.md` Part C §C.5; map `Lean/CP1_cor3.md` rows 12–14, D-C3-3.
 
-The main theorem `SmcBvs.Cor3.coef_Ib` has the statement of `SmcBvs.cor_coef_Ib` (`Cor3/Statement.lean`) verbatim.
+The main theorem `SmcBvs.Cor3.coef_Ib` has the statement of `SmcBvs.cor_coef_Ib` (`Cor3/Proof.lean`) verbatim.
 
 ## Route (the paper's Steps 1–4)
 * **Step 1 (`A5:mix`).** `postProb_le_mixture` (PostCond): `Π(E ∣ D) ≤ Π(S ⊉ T ∣ D) + ∑_{S ⊇ T} Π(S ∣ D) Π(E ∣ S, D)`
@@ -37,12 +37,12 @@ The main theorem `SmcBvs.Cor3.coef_Ib` has the statement of `SmcBvs.cor_coef_Ib`
   event; the good event is measurable (`ib_meas_good`), so `P{not good} → 0` (`ib_tendsto_bad`).
 * **Step 4 (assembly).** `coef_Ib`.
 
-## Deviations from the paper's text (constants and bookkeeping only)
-* **D-Ib1 (centre, Step 3).** The paper bounds `‖A_n⁻¹ ĉ_{Su}‖` via `A_n⁻¹ → Σ_S⁻¹`. Here the same centre term is
+## Route notes (constants and bookkeeping only)
+* **D-Ib1 (centre, Step 3).** The paper now takes this route; only constants differ. The centre term is
   bounded through the normal equations `H_S(θ̄_S - θ°) = n X_Sᵀũ - (G_S + I)θ°` and the floor `H_S ⪰ λ_H I`
   (equivalent to `‖A_n⁻¹‖ ≤ 1/λ_min(A_n)` on the strong-law event). No convergence of inverses is used.
-* **D-Ib2 (Chebyshev variables).** The paper centres `x_{iS}` at `m_S`; here the uncentred scores `x_{ij} u_i`
-  (`ThmM.lilW`, `E(x_j u) = 0`) and `∑ u_i` are used, so `x̄_j ∑ u_i` replaces `n(x̄_S - m_S) ū` and is controlled by
+* **D-Ib2 (Chebyshev variables).** As in the paper now: the uncentred scores `x_{ij} u_i`
+  (`ThmM.lilW`, `E(x_j u) = 0`) and `∑ u_i` are used, so the term `x̄_j ∑ u_i` appears and is controlled by
   `|x̄_j| ≤ |m_j| + 1` on the strong-law event (constant `ibMx`). Same moments (A8(b), `σ_𝒞²`).
 * **D-Ib3 (the `O_P`).** "`W_{n,S} = O_P(1)` and `Π(S ⊉ T ∣ D) → 0` a.s." is made explicit: for `ε > 0` the
   Chebyshev level is `K = 2(V + 1)/ε` (`V = ∑_o E W_o²`), the outer probability of `{¬ good}` tends to `0` (the good
