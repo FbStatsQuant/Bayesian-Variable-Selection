@@ -225,15 +225,17 @@ if [[ -n "$RECORD" ]]; then
   [[ -s "$BASE_six/elab.txt" && -s "$BASE_six/headers.txt" ]] || die "missing baseline Lean/$BASE_six"
   bad="$(disagree "$NOW" .lake/check/headers_all.txt)"
   [[ -z "$bad" ]] || die "these entries of the baseline \`six\` are missing or different now:"$'\n'"$bad"
-  mkdir -p "$BASE"
-  cp "$NOW" "$BASE/elab.txt"
-  cp .lake/check/headers_all.txt "$BASE/headers.txt"
+  # written to a temporary folder first, so a failed write never leaves a partial baseline
+  TMP="$BASE.tmp"; { rm -rf "$TMP" && mkdir -p "$TMP"; } || die "cannot create Lean/$TMP"
+  { cp "$NOW" "$TMP/elab.txt" && cp .lake/check/headers_all.txt "$TMP/headers.txt"; } || die "cannot write Lean/$TMP"
   # modules hosting non-theorem constants of the closure (definitions, structures, constructors)
-  mapfile -t DEFMODS < <(awk '/^### /{k=$NF} /^module: /{if (k!="[theorem]") print $2}' "$BASE/elab.txt" | sort -u)
+  mapfile -t DEFMODS < <(awk '/^### /{k=$NF} /^module: /{if (k!="[theorem]") print $2}' "$TMP/elab.txt" | sort -u)
   { for f in "${PINS[@]}"; do echo "$(sha "$f")  $f  strict"; done
-    for m in "${DEFMODS[@]}"; do f="${m//.//}.lean"; echo "$(sha "$f")  $f  defhost"; done; } > "$BASE/files.sha256"
+    for m in "${DEFMODS[@]}"; do f="${m//.//}.lean"; echo "$(sha "$f")  $f  defhost"; done; } > "$TMP/files.sha256" || die "cannot write Lean/$TMP/files.sha256"
   { echo "ref: $commit"; echo "written: $(date -Is)"; echo "mains: ${#MAINS[@]}"
-    echo "toolchain: $(cat lean-toolchain)"; } > "$BASE/BASELINE_INFO"
+    echo "toolchain: $(cat lean-toolchain)"; } > "$TMP/BASELINE_INFO" || die "cannot write Lean/$TMP/BASELINE_INFO"
+  { cmp "$NOW" "$TMP/elab.txt" && ! grep -qvE '^[0-9a-f]{64}  ' "$TMP/files.sha256" &&
+    mv "$TMP" "$BASE"; } || die "the baseline was not written completely; see Lean/$TMP"
   echo "baseline written to Lean/$BASE: ${#MAINS[@]} mains, $(grep -c '^### ' "$BASE/elab.txt") constants, $(wc -l < "$BASE/files.sha256") files"
   exit 0
 fi
@@ -305,6 +307,9 @@ if (( ! TEXT_ONLY )); then
     echo "== guard: lake build ..."
     if ! "${RUN[@]}" lake build > .lake/guard_build.log 2>&1; then
       fail "lake build failed (see Lean/.lake/guard_build.log)"; grep -E "^error" .lake/guard_build.log | head -20 | sed 's/^/      /'; ok=0
+    elif ! "${RUN[@]}" lake build --no-build > .lake/guard_nobuild.log 2>&1; then
+      # a file edited and restored during the build leaves oleans of the edited text
+      fail "the oleans are not current after the build: sources edited meanwhile? (see Lean/.lake/guard_nobuild.log)"; ok=0
     fi
   fi
   if (( ok )); then
