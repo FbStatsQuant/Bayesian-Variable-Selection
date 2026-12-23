@@ -1988,3 +1988,6 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
 - **Adviser's verdict:** keep the layout, push after fixes. Applied: clickable results table, E1 result of the visit study shown in the inventory, S1/S2 index, engine quickstart, exceptions in the archive note, live pointers in `POLICIES.md`, and `check_frozen.sh` now really compares the moved sampler core.
 - **Email:** HQ's commits use the GitHub noreply address from now on (`POLICIES.md` rule 11). Older public commits keep the address they have; history is not rewritten.
 - **Pre-push scan:** the size limit goes from 250 to 350 MiB, since main was already at 312 MiB. Thread ids and Windows paths in logs and handoff files are accepted as they are: they were public before, and they give no access.
+- **Pushed:** main is at `b37af010d`; the `repo-check` run on GitHub passed.
+- **Owner decision (Felipe):** the repository stays public. The drafts of the two papers therefore stay in the private area on Owls.
+- **Owner decision (Felipe):** items O1 to O6 of `Lean/REVISION_2026-12.md` are approved as proposed. Lean does O1, O2, O3, O5 and O6; Writing adds "for n ≥ 2" to assumption A3 (O4). No Lean statement changes.
