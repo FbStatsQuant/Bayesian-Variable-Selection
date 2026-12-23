@@ -140,6 +140,10 @@ items after the tables. "Fixed" also covers the helper modules of that theorem.
 
 ## Open items for the owner, most serious first
 
+**Update 2026-12-23.** The owner approved O1 to O6 as proposed. O1, O2, O3, O5 and O6 are done on the branch
+`lean/nonvacuity-2026-12` (a "Settled" line under each); O4 is a paper edit and is with Writing. No statement changed.
+O7 to O11 stay as they are. The rest of this report describes the state of 2026-12-22.
+
 None of these blocks the use of the results. The first two are missing checks in Lean, the next four concern the paper or a
 signature, and the rest are upkeep of the code.
 
@@ -147,17 +151,21 @@ signature, and the rest are upkeep of the code.
 Theorem 5 and Corollary 4 only in part (O2). Four examples are written out by hand in `CP1_cor2g.md` §3. An AI reviewer
 checked them; one step, the constant `L = 1` in A4 for one example, was not fully proved, and a larger `L` is allowed there.
 *Proposed:* add `Cor2G/NonVacuity.lean`.
+*Settled 2026-12-23:* `Cor2G/NonVacuity.lean`, four examples that cover the eight mains ((FG-0) for the weights 1/3, 1/3, 1/3 only). A4 holds with `L = 1` in that example.
 
 **O2. Theorem 5 and Corollary 4: the example for the conditions on the sampler output is only in words**
 (`CP1_thm5.md` §3). Lean proves that the assumptions on the data and on the run can hold; it does not prove that the
 output conditions can hold with them. An AI reviewer found no conflict.
 *Proposed:* formalise it.
+*Settled 2026-12-23:* `Thm5/NonVacuityOutput.lean`, with condition C2(ii) for the augmented method, for settings
+with `B ≤ 16`. The conditions (V½), (V0) and that of T(2) are shown only for one block (`J = 1`). Limits: `CP1_thm5.md` §3.
 
 **O3. Sample size in "defined posterior" (`n ≥ 3`) is not signed for Theorem 3 and Corollaries 2, 2G and 3.** The paper
 asks `n ≥ 3`; the Lean predicate `Exceptional` (`Model/Data.lean`) does not. Lean therefore also covers `n = 2`, which is
 stronger, and all large-sample claims start later anyway. For Theorem 2 it is recorded (note N2 of `CP1_thm2.md`).
 *Proposed:* one signed line in `DECISIONS.md` for the other four results. Do not change the definition: it is under every
 main.
+*Settled 2026-12-23:* signed line in `DECISIONS.md`.
 
 **O4. The paper's A3 cannot hold at `n = 1`.** `2 ≤ p ≤ n^A` gives `2 ≤ 1` there. Lean assumes it for `n ≥ 2` (signed, D1).
 *Proposed:* add "for `n ≥ 2`" to A3 in the paper. No Lean change. This concerns every result that
@@ -168,10 +176,12 @@ weights depend only on `a` and `M`. The sentence in the paper can be read both w
 about `M_n` particles are needed.
 *Proposed:* one sentence in D-T4-12 of `CP1_thm4.md`. Optional: prove the stronger order (`∃` before `∀ N`); this changes a
 main's statement, so it needs your decision. The existing examples do not use `N`, so it should be provable.
+*Settled 2026-12-23:* sentence added to D-T4-12; the optional stronger statement is not taken.
 
 **O6. The two random-calibration mains of Theorem 4 leave out three deterministic facts** that Parts 2, 4 and 5 state
 (two bounds, and that `Σ` is positive semidefinite). They hold for every calibration, so nothing is lost.
 *Proposed:* one sentence in `CP1_thm4.md`.
+*Settled 2026-12-23:* sentence added to D-T4-11.
 
 **O7. About 3,300 lines (some 360 declarations) are used by no main and by no example, and were kept.** The count is
 approximate. Some state parts of paper lemmas that no theorem needs. The rest are older routes: much of

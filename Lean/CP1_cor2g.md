@@ -95,6 +95,15 @@ Per `Theory_work/LEDGER.md` Note 7 (HQ ruling under owner delegation, 2026-12-06
 
 ## 3. Non-vacuity check (explicit nontrivial non-Gaussian witnesses)
 
+**Proved in Lean on 2026-12-23:** `SmcBvs/Cor2G/NonVacuity.lean` (O1 of `REVISION_2026-12.md`). `part1_witness`, `fg0_witness`,
+`fgh_witness` and `fj_witness` show that all hypotheses of the mains hold together, for all constants in their ranges
+(`s_𝒞 ≥ 1`; for (FG-0) with the cell weights `(1/3, 1/3, 1/3)`). The eight `*_applies` theorems apply each main to its
+witness. The laws are the ones below with slope `b = √κ̄` and, in Part II, means scaled by `C₀`; for (FJ) every allowed `μU`.
+`isFJResidualLaw_unif` shows
+that the uniform law on `[-√3, √3]` is allowed, and `fj_dist_unif`, `fj_select_unif` use it. The cap is `m̄_n = ⌊c_w log n⌋`.
+The residuals in (FG-0) and (FG-H) are non-Gaussian when `C₀ > 0`. The step left open here, A4 for the three-level candidate, holds with `L = 1` (`cosh_three_le`: `(1 + 2 cosh s)/3 ≤ exp(s²/3)`).
+The list below is the CP1 record.
+
 Every declaration is non-vacuous with a genuine non-Gaussian residual:
 - **Part I (`cor2g_part1_dist`, `cor2g_part1_select`):** `p = 2`, `x ~ N(0, I₂)` (`L = 1, c_ψ = 1, φ = 1`), `β^𝒞 = (1, 0)` (`s₀ = s_𝒞 = 1, κ̄ = 1`), independent Rademacher residual `ε_𝒞 ∈ {-1, 1}` (`σ_𝒞 = 1, K = 1, ϰ = 1`), `c_w = 1`, `m̄_n = min 2 ⌊log n⌋`.
 - **Part II (FG-0):** `p = 2`, `W ∈ {-1, 0, 1}` uniform `(1/3, 1/3, 1/3)`, `X_G ∣ W ~ N(0, 1)`, `y ∣ (W, X_G) ~ N(W² + X_G, 1)` (`τ = 1, m = (1, 0, 1), C₀ = 1`); residual `ε_𝒞 = (W² - 2/3) + e` is non-Gaussian and depends on `W`.

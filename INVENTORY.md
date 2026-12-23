@@ -59,11 +59,11 @@ All statements as the paper reads them are in [`04_main_results.tex`](Manuscript
 | `Theory/FOLLOW_UPS.md` | 1 | live | ideas for later (growing sparsity and others); nothing active |
 | `Theory/PAPER_ARGUMENTS.md` | 1 | live | arguments and answers for the paper and referees |
 
-### Lean (358 files)
+### Lean (360 files)
 
 | Path | Files | Status | What |
 |---|--:|---|---|
-| `Lean/SmcBvs` | 184 | live | the Lean 4 library: all theorems, one library for both papers |
+| `Lean/SmcBvs` | 186 | live | the Lean 4 library: all theorems, one library for both papers |
 | `Lean/scripts` | 34 | live | build, statement guard and axiom check (`check.sh` covers 50 main theorems) |
 | `Lean/plan` | 21 | record | statement and checkpoint reviews |
 | `Lean/tasks` | 84 | record | task briefs and reports per theorem |
