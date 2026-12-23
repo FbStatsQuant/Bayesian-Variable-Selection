@@ -43,3 +43,5 @@ counterexample rule), *constant* (a changed or newly explicit constant), *scope*
 - 2026-12-09 — doc pass: SH-O1a refreshed to the merged route (`dist1_good_tests`, window q_n(M) by `supSize_le_qwin_O1`, `dH_sq_good` at C_T = 0, C_⋆ = (C_X² + C_X/2 + 1)^{1/2}; merged at e0c82374).
 - 2026-12-09 — doc pass (follow-up): SH-S3 and SH-C: stale file/declaration pointers in the Lean column replaced by deletion notes and the current names (`gamma_add_one_ge`, `CX0`); status columns unchanged.
 - 2026-12-09 — post-freeze trim doc pass: SH-S3, SH-C: the deleting commit is `a163a5963` (DEL-A), not the merge e0c82374; SH-Z: `Ziv_expect`, `Zi_expect`, `postProb_split_msharp` no longer exist (deleted in `acd97df4b`), pointer note only, row kept as history.
+- 2026-12-22 — pointer: deviations for Theorems 3–5 and Corollaries 2–4 are in their `CP1_*.md` files, not here (Theorem 5, Corollary 4,
+  Remark `rem:search`: D-T5-1 to D-T5-17 and PD-T5-1 to PD-T5-12 in `CP1_thm5.md`).

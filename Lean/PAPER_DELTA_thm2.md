@@ -18,4 +18,6 @@ None of the entries changes a signed constant, index, quantifier order or hypoth
 | K-FD | constant | Theorem FD constants | `ThmS/FD/Main.lean`, `Threshold.lean` | `C = |C_T| + 5 + KH(·)`; log tail via `log n ≤ j n^{1/j}` (constant `j₀^{j₀/2}`); n₀ conditions eventually via `(log n)^k/(n−1) → 0` | Existence constants only | None |
 
 ## Log of additions
+- 2026-12-22 — File pointers: `ThmS/FD/SizeScale.lean` and `SizeDen.lean` (rows R2, G-C2) were deleted in the shortening of 2026-12-09;
+  the rows are kept as history. `msharp` (row R4) is now in `ThmS/FD/Defs.lean`.
 - 2026-12-07 — File started at CP3 (all rows from `DECISIONS.md` T2-1 … T2-10).

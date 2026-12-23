@@ -4,8 +4,8 @@
 CHANGES; D-T5-1 and D-T5-8 ACCEPTED). The frozen headers are `Thm5/Statement.lean` and the 17 main headers of
 `Thm5/Proof.lean` at `lean/thm5 @ 4eb51d473`** (revisions R1 and R2, §5; NOTS `check.sh --allow-sorry` PASS on that
 commit, §4). Changes to these headers from here on need an HQ ruling. Independent non-author fidelity read (Opus CP)
-done: summary in §5. Outstanding for the FINAL gate (HQ): `Thm5/NonVacuity.lean` (witness truth: `SelAssumptions`,
-`WindowFloor`), in progress.
+done: summary in §5. The non-vacuity witness truth (`SelAssumptions`, `WindowFloor`)
+is done: `Thm5/NonVacuity.lean` (see §3 for what is formalised). All 17 mains are proved.
 
 Task THM5. Manuscript statement: `Manuscript/jrssb_draft/sections/04_main_results.tex` (`\label{sec:res-t5}`
 l.547–608, `\label{thm:bridge}` l.610–744, `\label{cor:visit}` l.765–781, `\label{rem:search}` l.790–819), conditions
@@ -15,9 +15,9 @@ Lean files:
 - `Lean/SmcBvs/Thm5/Statement.lean` — sorry-free definitions and structures (imports `SmcBvs.Thm4.Statement`,
   `SmcBvs.ThmS.Statement`), plus three short proved lemmas (`islandRun_pipHat_eq` by `rfl`,
   `ScoredSpec.isBestScored`, `Ccert_eq : Ccert = 5 * √2`).
-- `Lean/SmcBvs/Thm5/Proof.lean` — 15 main declarations (bodies `sorry` at CP1).
+- `Lean/SmcBvs/Thm5/Proof.lean` — 17 main declarations, all proved.
 
-## 0. The Lean statements (15 main declarations in `SmcBvs/Thm5/Proof.lean`)
+## 0. The Lean statements (17 main declarations in `SmcBvs/Thm5/Proof.lean`)
 
 No `variable` blocks, no `[Fact …]`, no new instances, no `axiom`; every hypothesis is an explicit argument of every
 main. Typeclass binders: `[MeasurableSpace Ω']`, `[∀ n, MeasurableSpace (Ω' n)]` (probability spaces) only.
@@ -40,7 +40,9 @@ main. Typeclass binders: `[MeasurableSpace Ω']`, `[∀ n, MeasurableSpace (Ω' 
 12. `SmcBvs.thm_bridge_guarded` — guarded delivery (generic event form; released and augmented outputs).
 13. `SmcBvs.cor_visit` — Corollary 4.
 14. `SmcBvs.rem_search` — Remark `rem:search` (display, `K_ε r_n` forms, C1(b) without `{S₀ ∈ Sc}`);
-    `SmcBvs.rem_search_P2` — its P2 clause (deterministic). (Counted as one item: 15 declarations in total.)
+15. `SmcBvs.rem_search_P2` — its P2 clause (deterministic).
+16. `SmcBvs.thm_bridge_retained` — a constant column has probability at most `4/n` (D-T5-1).
+17. `SmcBvs.rem_search_SP` — (SP) for `s₀ = 1`.
 
 ## 1. Clause-by-clause fidelity map
 
@@ -70,7 +72,7 @@ main. Typeclass binders: `[MeasurableSpace Ω']`, `[∀ n, MeasurableSpace (Ω' 
 | S-17 | `03` AM (l.396–405) | `AMSpec` (closure: every subset of every passing candidate is in the enlarged `Sc`) + `RunOutSpec` for the augmented outputs (S5 for the enlarged scored set; primary estimates unchanged) | **D-T5-3** |
 | S-18 | `03` P1 | `IsTopStore D Sc T` (`T ⊆ Sc`, `|T| = min{|Sc|, 40p+1}`, every `S ∈ T` `≻` every `S' ∈ Sc \ T`); `StoreSpec`; list outputs `pipList`, `mpmList`, `zList` (exact renormalisation of `γ = gammaPost` on `T`) | none |
 | S-19 | `03` P2 | `BlocksScored D ss Sc` (`V ⊆ C_b`, `|V| ≤ K` ⇒ `V ∈ Sc`) | none |
-| S-20 | `03` P3 | `OccupiedScored` (every state of every round `0…L+4` of every final terminal record is scored) | **D-T5-3** |
+| S-20 | `03` P3 | `OccupiedScored` (every state in `Ω` of every round `0…L+4` of every final terminal record is scored) | **D-T5-3** |
 | S-21 | `03` P4: `B_n ≤ 16` | hypothesis `∀ ω ∈ launch, ((E n).ss ω).B ≤ 16` | **D-T5-6** |
 | S-22 | `03` P5 | `NoImprovementAt D LS` (endpoints in `Ω`; `|S̃| < K` ⇒ no single addition raises `γ`) | **D-T5-3** |
 | S-23 | `03` A7′ᵘ(a), C2(i) window | `WindowFloor tr φ w` with `w = fun _ => 16` (C2(i), (i′)) and `w n = max (j0sel A s₀) 16` (C2(ii)) | none |
@@ -90,7 +92,7 @@ main. Typeclass binders: `[MeasurableSpace Ω']`, `[∀ n, MeasurableSpace (Ω' 
 | T3 | l.631–636: ∃ `U ∈ [0,1]`, `D ≤ ν + U`, `E₀U ≤ (1−E₀ν)min{1,(B+5)ρ_z}`; `E₀[W_rν_r] ≤ δ_z` | `thm_bridge_T3` with `U := Uvis` (explicit) | **D-T5-4** |
 | T4 | l.637: `π(z) > ½` ⇒ `HPM = MPM = z`, and `HPM̂ = z` iff `z ∈ Sc` | `thm_bridge_T4`: `hpmPost D = z ∧ mpmPost D = z ∧ ∀ Sc H, IsBestScored D Sc H → (H = z ↔ z ∈ Sc)` | none |
 | T5 | l.638–644: (P1) `z ∈ Tlist` ⇒ three displays; `+π(z) > ½` ⇒ `MPM^list = z`; `z ∈ Sc`, `π(z) > ½` ⇒ `z ∈ Tlist` | `thm_bridge_T5`: first conjunct for every `T ⊆ Ω` with `z ∈ T` (`piSet`, `pipList`, `zList`, `mpmList`); second with `Sc ⊆ Ω`, `IsTopStore D Sc T` | none (hyp. `T ⊆ Ω` is implied by P1+S5) |
-| TL-0 | l.645–648: `B_n ≤ 16` (P4); `Π(z_n∣D_n) → 1` in probability; `D, D_r, ν` at `z_n` | `thm_bridge_T_large`: `hLaw`, `hR`, `hOut` (S5), `hP1`, `hzm`, `hconc : LaunchConc Ps E zOf`, `hmove` (P4 ∨ general-`B_n`) | **D-T5-5, D-T5-6** |
+| TL-0 | l.645–648: `B_n ≤ 16` (P4); `Π(z_n∣D_n) → 1` in probability; `D, D_r, ν` at `z_n` | `thm_bridge_T_large`: `hLaw`, `hR`, `hOut` (S5), `hzm`, `hconc : LaunchConc Ps E zOf`, `hmove` (P4 ∨ general-`B_n`); P1 (`StoreSpec`) is a hypothesis of the list conclusion only (R1) | **D-T5-5, D-T5-6** |
 | TL-1 | l.649–651: `P*(z_n ∈ Sc, HPM̂ ≠ z_n) → 0`; on `{z_n ∈ Tlist}` list errors `≤ δ_{z_n}` | conjunct 1 (`LaunchNull`); conjunct 2 (every `ω ∈ launch`) | none |
 | TL-2 | l.651: for `z_n = S₀`: `≤ 2C_Er_n` | `thm_bridge_S0`, conjunct "T(4) at `S₀`" | **D-T5-7** |
 | TL-3 | l.652–655: `P*(D_r > θ, W_r ≥ a) → 0`; `P*(D > θ, min_rW_r ≥ a) → 0` also for growing `R`; `P*(min W_r ≥ a, MPM̂ ≠ z_n) → 0`; "nothing is said about the accuracy of the evidence" | conjuncts 3–5 (island claim for every island-index sequence `rs n`); last sentence: non-claim | **D-T5-9** |
@@ -108,7 +110,7 @@ main. Typeclass binders: `[MeasurableSpace Ω']`, `[∀ n, MeasurableSpace (Ω' 
 | C2ii-b | l.718–725: Thm 2(b), floor on `max{j₀,16}`, `C_β > max{C_sel, C_cert/φ}`; every calibration, all `N,R,T,L`: `P*((H) passes at some Ŝ ∈ CH, Ĥ ≠ S₀) → 0` | `thm_bridge_C2ii` conjunct 1 | none |
 | C2ii-c | l.726–727: the three C1(b) bounds with "(H) passes" for "`S₀ ∈ Sc`", `o(1)` for `2C_Er_n` | conjuncts 2–4 (every sequence `t_n ≥ 0`) | none |
 | C2ii-d | l.729: converse `P*(S₀ ∈ CH, s₀ ≤ u, (H) fails at S₀) ≤ 2C_Er_n` | `thm_bridge_S0`, last conjunct (needs only Thm 2(b) and `CH ⊆ Ω`; stated under fewer hypotheses than C2(ii)) | **D-T5-7** |
-| GD | l.732–743: on `C_n` the guarded call delivers the uninterrupted outputs; `P*(C_n ∩ E^g) ≤ P*(E)` for every error event of Thm 5 / Cor. 4 / Remark; hence joint statements; nothing conditional on completion; no claim on `P*(C_n)` | `thm_bridge_guarded`: `∀ Φ : Ω' → RunOut p R → Prop`, `Ps{launch ∧ Cev ∧ Φ ω (outG ω)} ≤ Ps{launch ∧ Φ ω (out ω)}`; and the same for `aug (Dat ω) (·)` (augmented outputs as deterministic post-processing, AM); explicit `C_n` forms in `cor_visit` | **D-T5-12** |
+| GD | l.732–743: on `C_n` the guarded call delivers the uninterrupted outputs; `P*(C_n ∩ E^g) ≤ P*(E)` for every error event of Thm 5 / Cor. 4 / Remark; hence joint statements; nothing conditional on completion; no claim on `P*(C_n)` | `thm_bridge_guarded`: `∀ Φ : Ω' → α → Prop`, any output type `α`, `Ps{launch ∧ Cev ∧ Φ ω (outG ω)} ≤ Ps{launch ∧ Φ ω (out ω)}`; and the same for `aug (Dat ω) (·)` (augmented outputs as deterministic post-processing, AM); explicit `C_n` forms in `cor_visit` | **D-T5-12** |
 | CV-0 | l.766–767: standing conditions, P3; `Π(z_n∣D_n) → 1`; `B_n ≤ 16`; `D, ν` at `z_n` | `cor_visit`: `hLaw`, `hR`, `hOut`, `hP3`, `hzm`, `hconc`, `hP4` | **D-T5-3, D-T5-6** |
 | CV-1 | l.767: `D ≤ ν + U` with `U = O_P(ρ_{z_n})` | conjunct 1 (on `𝓛_n`, `U = Uv`), conjunct 2 (`∀ ε ∃ K n₀ ∀ n ≥ n₀, Ps(launch ∧ Kρ < U) ≤ ε`) | **D-T5-4, D-T5-5** |
 | CV-2 | l.768–770: `P*(ν ≤ ½−ε, {MPM̂ ≠ z_n} ∪ {HPM̂ ≠ z_n}) → 0` | conjunct 3 | none |
@@ -126,7 +128,7 @@ main. Typeclass binders: `[MeasurableSpace Ω']`, `[∀ n, MeasurableSpace (Ω' 
 None of these weakens the manuscript statement except possibly **D-T5-1** and **D-T5-8**, which need a ruling; the
 others are encodings forced by Lean or strengthenings.
 
-- **D-T5-1 (launch event uses `ValidData`; RULING NEEDED).** The launch event requires Thm 4's `ValidData (Dat ω)`:
+- **D-T5-1 (launch event uses `ValidData`; ACCEPTED by HQ 2026-12-09).** The launch event requires Thm 4's `ValidData (Dat ω)`:
   every column of the raw data non-constant, so `Data n p` is the retained design and `pret = p` (D-T4-1;
   `04` l.605–607). The paper's condition D only asks for one non-constant predictor and lets the sampler run on the
   retained sub-design. **Data sets with a constant column are outside the Lean launch event**, so every probability
@@ -135,7 +137,8 @@ others are encodings forced by Lean or strengthenings.
   `𝓛_n` is not covered), even though under A3–A4 its probability is `≤ 4/n` (Lemma `A7:design`(i)), so every
   `→ 0` statement at `S₀` would transfer by adding `o(1)` — but the finite-`n` bounds `≤ 2C_Er_n` would not. The
   fix (a retained-design view of the data: run on `retained D`) needs a re-indexing of Thm 4's `islandRun` and is out of
-  CP1 scope. HQ must rule: accept as declared restriction, or require the retained-design extension.
+  CP1 scope. Accepted as a declared restriction; disclosed in the paper,
+  `A7`, "Scope of the Lean formalisation".
 - **D-T5-2 (outer measure).** Events that involve `Sc`, `HPM̂`, `Tlist`, `CH`, search endpoints, checks or delivered
   outputs are not assumed measurable; `Ps n {…}` is the outer measure (stronger; as D-T4-6). The large-sample claims
   `→ 0` are `Tendsto` of outer measures.
@@ -169,7 +172,7 @@ others are encodings forced by Lean or strengthenings.
   truth, the law, `n_β` and the experiment, and the first conjunct restates Theorem 2(b)'s expectation bound
   (`thm_th_select` item 4) with them, so they are constants of Theorem 2(b) in the sense of l.603–605. The
   experiment is quantified inside, `Ω' : ℕ → Type u` (`universe u`).
-- **D-T5-8 ((R-C) on the whole space; RULING SUGGESTED).** `RunLaw` asks each stream to be i.i.d. `U[0,1)` and
+- **D-T5-8 ((R-C) on the whole space; ACCEPTED by HQ 2026-12-09).** `RunLaw` asks each stream to be i.i.d. `U[0,1)` and
   independent of `(Dat, Cal, Deliv)` under `Ps` on the whole space, while `A7` (R-C) reads I2/I4 at each **valid**
   data set (and Lemma `A7:lemM`: "work on valid data, or equivalently restrict its law to that measurable set"). The
   Lean hypothesis is therefore stronger off valid data (a model of the experiment whose streams misbehave only on
@@ -378,12 +381,12 @@ Notes added:
   "all of `Tests` holds eventually" (`T5.Imp.tests_eventually`, an `Eventually`, no least index). Historical (pre-B5): the
   entry compared with majorants `E_n^*`, `a_n^*`, `b_n^*` and a three-item (C.10); these are no longer in the paper.
 - **PD-T5-10 ((C.4)(c), (C.6), (C.7a)).** (c) uses the library tail bound at `t = log n` (same event, same
-  `2/log² n`); (C.6) bounds `R_S` through the smoother sandwich; (C.7a) is derived from `r ≤ ‖t‖₁·d·|α|`,
-  `r ≥ (n−1)λ‖t‖₂²` without the `√|M|` step (same display, same `j*`); `λ` is the lower bound `φ² − (s+u)ε`.
+  `2/log² n`); (C.6) bounds `R_S` through the smoother sandwich; (C.7a) is the paper's own ℓ₁ chain (the paper was
+  aligned); `λ` is the lower bound `φ² − (s+u)ε`.
 - **PD-T5-11 (T(3) claim, `A7` l.273–286).** The first-visit split is a two-level finite recursion (steps inside a
   round, then rounds); the order is fixed only for the round that contains the first visit, later rounds use the
   order-averaged `π`-invariant kernel. Same decomposition, same constant `(B+5)ρ_z`.
-- **PD-T5-12 (`A7:lemM`).** Only the nonnegative form is formalised (all uses are nonnegative); the fixed-data bounds
+- **PD-T5-12 (`A7:lemM`).** The lemma is stated for `g ≥ 0`, as in the paper; the fixed-data bounds
   are applied on the joint space at frozen `(D, ss, c, z)`; targets outside `Ω` are charged to `{δ > ½}` (PD-T5-1).
 - Reuse of Thm 4: `Structure.islandFlowRun` (the concrete run as an abstract particle system), `Wave4.kernelStepHyp`,
   `Wave4.drawBackwardHyp`, `Invariance`, `ReversibilityCore`, `AbstractFeynmanKac`; of Thm 2: `thm_th_select`

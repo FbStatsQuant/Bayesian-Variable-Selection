@@ -1,5 +1,7 @@
 # Checkpoint 1: Corollary 2 statement (Lean)
 
+**Note (2026-12-22).** The mains now live in `SmcBvs/Cor2/Proof.lean`, and every module called "planned" below exists. Every main is proved; the current check of all mains is `REVISION_2026-12.md`.
+
 **SIGNED WITH CONDITIONS by HQ (2026-12-09), based on `bcb6d94d`** (Fable CP + Astra concurred; all 5 conditions satisfied in this commit; `Cor2/Statement.lean` frozen once compiled on NOTS). Task COR2, branch `lean/cor2`, base `9ae4b5eb` (W1-CP1 `claude-opus-5-5`, high).
 
 Signed texts:

@@ -1,5 +1,8 @@
 # Checkpoint 1: Corollary 2G statement (Lean)
 
+**Note (2026-12-22).** The eight mains now live in `SmcBvs/Cor2G/Proof.lean`; the family (FG) is in `Part2/Defs.lean` and
+`RefAndTransfer.lean` exists. "`sorry` at CP1" and "planned" below are the CP1 record. Every main is proved; the current check of all mains is `REVISION_2026-12.md`.
+
 **SIGNED by HQ (owner delegation), 2026-12-08, at `33887b1f`** (Codex Astra 9/10 MATCH-WITH-LISTED-DEVIATIONS + HQ Fable consultant SIGN WITH CONDITIONS; zero statement changes; `D-G1`–`D-G5`, M1, M2 approved; all three documentation conditions satisfied below).
 
 Task COR2G (owner order 2026-12-08). Task lead: Gemini 4 Neon (high). Branch `lean/cor2g`.

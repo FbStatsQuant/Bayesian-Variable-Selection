@@ -1,64 +1,69 @@
-# SMC-BVS Lean: Theorem 1 (consistency of the fitted density)
+# SMC-BVS in Lean 4
 
-A machine-checked Lean 4 proof of Theorem 1 (`thm:th-dist`) of the SMC-BVS paper
-(`Docs/Writing/paper_smcbvs/sections/03_theory.tex`, branch `writing/main` at 954a81f1, l.225–256).
-Brief: `BRIEF.md`. Status: `STATUS.md`. Checkpoint 1 (statement): `CP1.md`.
+Machine-checked proofs of the theory of the SMC-BVS paper (`Manuscript/jrssb_draft`): 50 main theorems, audited together
+by `scripts/check.sh`. The state of each main (build, axioms, match with the paper) is in `REVISION_2026-12.md`.
 
-The only unproved inputs allowed in the final build are the paper's assumptions, stated once each as a `structure`
-taken by the main theorem. No `axiom`, no `sorry`, no `admit`, no `native_decide`; `#print axioms
-SmcBvs.thm_th_dist` must show only `propext`, `Classical.choice`, `Quot.sound`.
+The only unproved inputs are the paper's assumptions, stated as structures and hypotheses of the theorems. No `axiom`,
+`sorry`, `admit` or `native_decide`; `#print axioms` of every main shows only `propext`, `Classical.choice`, `Quot.sound`.
 
-## Build
+## Results
+
+| Paper | Mains (namespace `SmcBvs`) | File (`SmcBvs/…`) | Statement mapped to the paper in |
+|---|---|---|---|
+| Theorem 1 | `thm_th_dist`, `thm_th_dist_window`, `thm_th_dist_density`, `thm_th_dist_window_density` | `ThmD/Proof.lean` | `CP1.md`, `CP1_v1.1.md`, `CP1_thm1_size.md` |
+| Theorem 2, Corollary 1 | `thm_th_select`; `cor_fixed_effects` | `ThmS/Proof.lean` | `CP1_thm2.md` |
+| Theorem 3 | `thm_mis` | `ThmM/Proof.lean` | `CP1_thm3.md` |
+| Corollary 2 | `cor_many_dist`, `cor_many_dist_window`, `cor_many_select` | `Cor2/Proof.lean` | `CP1_cor2.md` |
+| Corollary 2G | `cor2g_part1_*` (2), `cor2g_part2_*` (6) | `Cor2G/Proof.lean` | `CP1_cor2g.md` |
+| Corollary 3 | `cor_coef_*` (6) | `Cor3/Proof.lean` | `CP1_cor3.md` |
+| Theorem 4 | `thm_smc_*` (9) | `Thm4/Proof.lean` | `CP1_thm4.md` |
+| Theorem 5, Corollary 4, Remark `rem:search` | `thm_bridge_*` (13); `cor_visit`; `rem_search*` (3) | `Thm5/Proof.lean` | `CP1_thm5.md` |
+
+The full list of names is the `MAINS` line of `scripts/check.sh`. The `CP1_*.md` files also list every place where the Lean
+statement differs from the paper; for Theorems 1 and 2 see `PAPER_DELTA.md`, `PAPER_DELTA_thm2.md` as well.
+
+## Build and check
 
 ```bash
 cd Lean
-lake exe cache get                          # unpack prebuilt Mathlib oleans (shared ~/.cache/mathlib)
-nice -n 10 taskset -c 0-7 lake build        # at most 8 cores on Owls (lake has no -j flag)
-scripts/check.sh                            # final mode: build + axiom audit + sorry/admit/native_decide/axiom audit
-scripts/check.sh --allow-sorry              # checkpoint mode: reports sorries instead of failing
+lake exe cache get                 # unpack prebuilt Mathlib oleans
+lake build
+scripts/check.sh                   # build, source audit, axiom audit of every main
+scripts/statement_guard.sh         # no statement of a main, or anything it rests on, has changed since the baselines
 ```
 
-Toolchain `leanprover/lean4:v4.35.0-rc2`, Mathlib rev `065356127b1dc0016f66b7283ce0ce2c4055aa55` (unchanged from
-the old `Lean/BVSCert` stub, which this project replaces; same pin as the BNP Lean library).
+On Owls, builds go only through `scripts/owls_build.sh` (one queue, fixed CPUs, memory cap); its header says how. Toolchain
+`leanprover/lean4:v4.35.0-rc2`, Mathlib rev `065356127b1dc0016f66b7283ce0ce2c4055aa55`.
 
 ## File map
 
-| File | Content | Paper / proof source |
-|---|---|---|
-| `SmcBvs/Model/Data.lean` | data sets, sample moments (divisor n−1), retained columns, exceptional data sets, standardisation | §2 eq. `standardise`; §3 "Exceptional data sets" |
-| `SmcBvs/Model/Truth.lean` | `TruthSeq` (p, Pₓ, α*, β*, σ* along n), population moments, ζ, Corr, b_j, row law, i.i.d. data law | §3 eq. `th-truth`, `th-beff`; `a:th-gl` |
-| `SmcBvs/Prior/ModelPrior.lean` | w(k), K, ϖ(k), Ω, π(S) | §2 eqs. `space`, `modelprior` |
-| `SmcBvs/Prior/Slab.lean` | Gram matrix, slab density N(0, nv(G_S+I)⁻¹), IG(a₀,b₀) density, a₀ = b₀ = 0.01 | §2 eq. `slab`, variance prior |
-| `SmcBvs/Posterior/Basic.lean` | likelihood, Bayes-formula posterior `postProb`, map to original units, fitted mean | §2 eqs. `lik`, `posterior`; §3 "The posterior" |
-| `SmcBvs/Hellinger/Basic.lean` | φ, d_H, `dH` of a draw, εₙ | §3 eqs. `th-dens`, `th-hell`, `th-rates` |
-| `SmcBvs/LinAlg/LambdaMin.lean` | λ_min as the infimum of the Rayleigh quotient | `a:th-nec` |
-| `SmcBvs/Assumptions/Basic.lean` | the six assumptions as structures | §3.2 |
-| `SmcBvs/ThmD/Statement.lean` | **Theorem 1** `SmcBvs.thm_th_dist` | `thm:th-dist` |
-| `SmcBvs/Posterior/Conjugacy.lean` | (planned) well-definedness, closed forms, contrast identity | [P1] lem:slab, lem:IGint, prop:closed, T01(i) |
-| `SmcBvs/Scale/Basic.lean` | (planned) L-SCALE | `shared/L-SCALE.md` |
-| `SmcBvs/Design/{Basic,B1,B2,LDes,BR}.lean` | L-DES v1.1 (B1, B2-core, B2, window lemmas; `BR`: Lemma BR, 𝓔₀, (P⁺), (iv)′) | `shared/L-DES.md` v1.1, `Dept/a6_snr/BRIDGE.md` |
-| `SmcBvs/Hellinger/Reduction.lean` | (planned) L-HELL (H-pop), (H-id) | `shared/L-HELL.md` |
-| `SmcBvs/Dist/Transfer.lean` | (planned) Lemma T | W3-DIST `T.md` |
-| `SmcBvs/Dist/LemmaX.lean` | (planned) Lemma X, Lemma V(a) | W3-DIST `X.md` |
-| `SmcBvs/Dist/Dist1.lean` | (planned) DIST-1 (1.1) and its good event | W3-DIST `DIST12.md` |
-| `SmcBvs/Size/Tail.lean` | (planned) size tail inside Lemma X, cutoff mₙ(t) | `X.md` X4(a); L-SIZE |
-| `SmcBvs/Probability/*.lean` | (planned) Gaussian, χ²/Gamma, sub-exponential tools (replace old axioms G1, P1–P4) | — |
-| `SmcBvs/LinAlg/Spectral.lean` | (planned) smoother, determinant ratios, interlacing | [P1] lem:spec; L-SCORE(1) |
-| `SmcBvs/ThmD/Proof.lean` | (planned) PROOF.md §3–§6 assembly | `Theory_work/Dept/wave2/D/PROOF.md` |
-| `scripts/check.sh` | build + audits | — |
+| Folder (`SmcBvs/…`) | Content |
+|---|---|
+| `Model/` | data sets, sample moments (divisor n−1), retained columns, exceptional data sets, standardisation; the truth along n |
+| `Prior/` | model prior, slab, inverse-gamma prior on the variance |
+| `Posterior/` | likelihood, posterior by Bayes' formula (`postProb`), closed forms proved from it |
+| `Assumptions/` | the assumptions of Theorem 1, one structure each |
+| `Hellinger/`, `Scale/` | Hellinger distance and its reduction; invariance under affine changes of the response |
+| `LinAlg/`, `Probability/` | λ_min, projections, determinant ratios, nets; Gaussian, χ² and sub-exponential tails |
+| `Design/`, `Frame/` | the design event; the frame for fixed designs shared by Theorems 1 and 2 |
+| `Dist/` | the fixed-design contraction result behind Theorem 1 (`Dist1Tests.lean`) |
+| `ThmD/`, `ThmS/`, `ThmM/`, `Cor2/`, `Cor2G/`, `Cor3/`, `Thm4/`, `Thm5/` | one folder per result: `Statement.lean` has the definitions the mains use, `Proof.lean` the mains; `NonVacuity.lean`, where there is one, shows that the hypotheses can hold together |
 
-## Assumption ↔ hypothesis table
+Frozen states are git tags (`ARCHIVE_TAGS.md`). `tasks/` and `plan/` hold the working records of finished tasks. Entry point
+for a new maintainer: `HANDOFF.md`.
 
-The main theorem `SmcBvs.thm_th_dist` takes the fixed constants `s A L cψ κbar` with `1 ≤ A`, `1 ≤ L`, `0 < cψ`,
-`0 < κbar` (`s : ℕ`), and, for a sequence `tr : TruthSeq` with data laws `P n`, the hypotheses:
+## Assumptions of Theorem 1
+
+`SmcBvs.thm_th_dist` takes the fixed constants `s A cψ κbar` and `L` (`s : ℕ`, `1 ≤ A`, `1 ≤ L`, `0 < cψ`, `0 < κbar`; `L`
+is quantified after the constant `C1`) and, for a sequence `tr : TruthSeq` with data laws `P n`:
 
 | Paper | Lean structure (`SmcBvs/Assumptions/Basic.lean`) | Fields |
 |---|---|---|
-| `a:th-gl` Gaussian linear model | `GaussianLinearModel tr P` | `σ_pos`, `law : P n = tr.iidLaw n` |
-| `a:th-sparse` Sparsity | `Sparsity tr s` | `card_S0_le` |
-| `a:th-dim` Dimension | `Dimension tr A` | `bounds` (for n ≥ 2; deviation D1) |
-| `a:th-subg` Sub-Gaussian predictors | `SubGaussian tr L` | `memLp_two`, `var_pos`, `mgf_le` |
-| `a:th-nec` No near-exact collinearity | `NoNearCollinearity tr cψ` | `lmin_ge` |
-| `a:th-bs` Bounded signal-to-noise ratio (LOCK v1.1; `CP1_v1.1.md`) | `BoundedSNR tr κbar` | `var_le : evariance (xᵀβ*) ≤ κ̄ σ*²` |
+| A1 Gaussian linear model | `GaussianLinearModel tr P` | `σ_pos`, `law : P n = tr.iidLaw n` |
+| A2 Sparsity | `Sparsity tr s` | `card_S0_le` |
+| A3 Dimension | `Dimension tr A` | `bounds` (for n ≥ 2; deviation D1) |
+| A4 Sub-Gaussian predictors | `SubGaussian tr L` | `memLp_two`, `var_pos`, `mgf_le` |
+| A5 No near-exact collinearity | `NoNearCollinearity tr cψ` | `lmin_ge` |
+| A6 Bounded signal-to-noise ratio | `BoundedSNR tr κbar` | `var_le : evariance (xᵀβ*) ≤ κ̄ σ*²` |
 | model §2, §3 | definitions in `Model/`, `Posterior/`, `Hellinger/` | `TruthSeq.Px_prob` (Pₓ is a probability law) |
 | prior §2 | definitions in `Prior/` | a₀ = b₀ = 0.01 |

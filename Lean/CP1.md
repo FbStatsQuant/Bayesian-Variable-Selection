@@ -1,5 +1,8 @@
 # Checkpoint 1 — Theorem 1 statement (Lean)
 
+**Note (2026-12-22).** Record of the first checkpoint (2026-11-30). The statement below is superseded: A6 changed in `CP1_v1.1.md` and the
+size clause was added in `CP1_thm1_size.md`. The current theorem is in `SmcBvs/ThmD/Proof.lean`. Every main is proved; the current check of all mains is `REVISION_2026-12.md`.
+
 Task lead: Opus 5.5 (Claude Personal, high). Partner: Gemini 4 Neon (antigravity, high). Branch `lean/thm1`.
 Paper source: `Docs/Writing/paper_smcbvs/sections/03_theory.tex` and `01_model.tex` on `writing/main` @ 954a81f1.
 Proof sources: `Theory_work/Dept/wave2/D/PROOF.md` v1.0 and the shared lemmas it cites.

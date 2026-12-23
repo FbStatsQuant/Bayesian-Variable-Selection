@@ -1,5 +1,8 @@
 # Checkpoint 1: Theorem 4 statement (Lean)
 
+**Note (2026-12-22).** The nine mains are proved; "`sorry`" below is the CP1 record. The planned `GaussianLimit.lean` was not needed: its
+role is in `AbstractCltCore.lean` and `Part5Bridge.lean` (`AbstractCLT.normalLaw` is the same law as `normalLaw`, by `rfl`). Every main is proved; the current check of all mains is `REVISION_2026-12.md`.
+
 A6 line numbers refer to `A6_thm4.tex` at main `febc8bdbc` (844 lines; theory commits A, A-F1 and B); refreshed 2026-12-09.
 
 **Status: FROZEN at `lean/thm4 @ 8b11d70b` (`main @ b3abd990`, 2026-12-09).** Fable CP 5/5 PASS (`0` blockers); `Statement.lean` (751 lines, `0 sorry`) and the 9 `thm_smc_*` headers in `Proof.lean` are frozen byte-identical. Applies the four pre-freeze fixes, HQ Decision 1 (Option A approved), Decision 2 (`D-T4-13` class-wide tail included), and doc/plan updates over `a18b8996`.

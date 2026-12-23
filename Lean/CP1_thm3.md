@@ -1,5 +1,8 @@
 # Checkpoint 1: Theorem 3 (`thm:mis`) statement (Lean)
 
+**Note (2026-12-22).** The main now lives in `SmcBvs/ThmM/Proof.lean`, not in `Statement.lean`; words such as "`sorry` at CP1" below are the
+CP1 record. Every main is proved; the current check of all mains is `REVISION_2026-12.md`.
+
 **SIGNED by HQ (owner delegation), 2026-12-09, at `3ca0a822` (logged on `main` @ `b7d9fef5`)** (Astra + Fable CP SIGN WITH CONDITIONS; zero statement changes; `SmcBvs.thm_mis` frozen in `Statement.lean`; all three documentation/plan conditions satisfied below). Written by worker W1-CP1 (Claude Opus 5.5, high) on `work/thm3-cp1` from `origin/lean/thm3` (`17d8300f`).
 
 Task THM3 (`Lean/tasks/THM3/BRIEF.md`). Branch `lean/thm3`.
