@@ -7,4 +7,4 @@ How often does the released sampler return exactly the right top model and media
 
 - `code/`: the scripts, with their own README and tests.
 
-Status: scripts ready and reviewed, gate not run yet, no results.
+Status: the gate ran on 2026-12-23 and passed all technical checks. Its accuracy has not been looked at. The main waves have not started; no results.

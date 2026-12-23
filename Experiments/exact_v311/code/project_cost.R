@@ -56,5 +56,7 @@ show("all measured runs", runs)
 h <- held_up(runs)
 if (any(h)) {
   cat("held up by the machine (elapsed more than 3 times CPU):\n"); print(runs[h, ], row.names = FALSE); cat("\n")
-  show("without the runs that were held up", runs[!h, ])
+  only <- h & !(runs$kind %in% runs$kind[!h])                    # a kind with no other run keeps its times
+  if (any(only)) cat("every run of this kind was held up, so its times are kept below:", paste(unique(runs$kind[only]), collapse = ", "), "\n")
+  show("without the runs that were held up", runs[!h | only, ])
 } else cat("no run was held up by the machine\n")
