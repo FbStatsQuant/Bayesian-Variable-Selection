@@ -9,8 +9,9 @@
       "cpp/Makevars.v3": "61984bf960fd53481d14bb35182910eef72b54ab243759fcc84fe1f075c12894",
       "cpp/v3_blocks.h": "ca8aeb341b6031fe9f3e80f49697efb2d8a1a1ed79fdc6023c0bc5df1ed7abc0",
       "cpp/v3_calib.h": "e9ad470bfe82548bdcdef11c57ec4bbff48401ba57d82468ca294c41c4ec2c7e",
-      "cpp/v3_core.cpp": "aa3b11f0d2b2d64973c056146e59a174b58ab96a6b03291a466d66d34e989185",
-      "cpp/v3_engine.h": "ff00892ae1762212cb08ec8bdfa57f18a7cc5bf7fced48c8e92b9276b55d84ba",
+      "cpp/v3_core.cpp": "6d5e8f2158b2af31351c5949cde4217b6fb853469207b589d2b2acc17c93de0f",
+      "cpp/v3_engine.h": "baa1fe98cb381b292ed52b47d73211b906685d121f205558cb0781768aaf2ac5",
+      "cpp/v3_visit.h": "7e32166d54b2f9062845a73f5ebec450c82f0420ef12ab85073d28c88c3e0550",
       "cpp/v3_holder.h": "1f83b80e2203a102b175713a3d1c4834da298997b3a1e187a4d7376e138d4f27",
       "cpp/v3_ledger.h": "129ee8aebc3796b96a8f4185de8f9566e7ebfed3be261f5d85880b4cee1ece98",
       "cpp/v3_runtime.h": "94ae5abfddcd0c0b9073061be9742b1b1d29cc92aa44c31c9c290ed5e0f2f75c",
@@ -37,7 +38,7 @@
       "glibc": "ldd (GNU libc) 2.34"
     },
     "host": "owls.stat.rice.edu",
-    "core_additive_changes": "2026-11-17 list-renormalised PIP fields (HQ order, SPEC_LIST_PIP): v3_run.R and v3_fit.R append pip_list, mpm_list, log_Z_list, list_size, list_full, pip_list_source, pip_list_flag; no existing output changes (tests/list_pip_units.R, old-vs-new identical() runs); the fixtures were not regenerated (none reads the new fields); core_commit above is the commit the fixtures were made from"
+    "core_additive_changes": "2026-11-17 list-renormalised PIP fields (HQ order, SPEC_LIST_PIP): v3_run.R and v3_fit.R append pip_list, mpm_list, log_Z_list, list_size, list_full, pip_list_source, pip_list_flag; no existing output changes (tests/list_pip_units.R, old-vs-new identical() runs); the fixtures were not regenerated (none reads the new fields); core_commit above is the commit the fixtures were made from; 2026-12-22 visit logging, off by default (v3_core.cpp, v3_engine.h, new v3_visit.h): checksums updated after make_fixtures.R rerun with this core gave every fixture data file bit-identical"
   },
   "core_cpp_key": "9413042ffd4db2b7ef2aa41365bbb8b73ff97684b5251ba26d67753e538b9b5e",
   "smcbvs4": "bb19011aa086498df927502a18d9d05a0897b2df44a3da6ea7a3efeb8193fcfe",

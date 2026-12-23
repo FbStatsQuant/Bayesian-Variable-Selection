@@ -14,6 +14,7 @@ how to update them · 6 The traps · 7 Debugging a failure · 8 Writing a test
 
 ```sh
 export TMPDIR=<a scratch directory>          # required; never /tmp. The build goes to $TMPDIR/v4_build
+export P1M_TEST_ROOT=$TMPDIR                 # lets the driver tests write there (its old department folder is gone)
 tests/run_tests.sh --list                    # the suites, in order, and the options (needs no TMPDIR, no build)
 tests/run_tests.sh --quick --threads 3       # the default; about 25 minutes (§2)
 tests/run_tests.sh --full --threads 3        # adds the tagged "full" cases
