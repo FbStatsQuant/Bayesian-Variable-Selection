@@ -69,6 +69,7 @@ def where(old):
 REMOVED = {
     "Lean/SmcBvs/Dist/LemmaX/Core.lean",   # Lean revision 2026-12-22: only unused lemmas (Lean/DECISIONS.md)
     "Lean/SmcBvs/Size/Tail.lean",          # the same
+    "Manuscript/jrssb_draft/main.pdf",     # owner decision 2026-12-23: out-of-date build; the source stays
 }
 
 

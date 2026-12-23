@@ -90,11 +90,11 @@ All statements as the paper reads them are in [`04_main_results.tex`](Manuscript
 | `Experiments/visit_study` | 2,041 | record | how often the sampler visits the target model (evidence for Theorem 5 / Corollary 4) |
 | `Experiments/README.md` | 1 | live | index |
 
-### Manuscript (37 files)
+### Manuscript (36 files)
 
 | Path | Files | Status | What |
 |---|--:|---|---|
-| `Manuscript/jrssb_draft` | 36 | live | the long draft (176 pages) with all results and proofs: common source of both papers |
+| `Manuscript/jrssb_draft` | 35 | live | the long draft (176 pages) with all results and proofs: common source of both papers |
 | `Manuscript/README.md` | 1 | live | index, and how the two papers divide the results |
 
 ### Docs (246 files)
