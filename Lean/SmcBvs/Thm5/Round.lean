@@ -238,11 +238,6 @@ theorem piPost_sum_univ {n p : ℕ} (D : Data n p) (hD : ValidData D) :
     (fun S _ hS => Invariance.piPost_eq_zero_of_not_mem D hD hS)]
   exact Positive.piPost_sum_eq_one D hD
 
-theorem piPost_le_one {n p : ℕ} (D : Data n p) (hD : ValidData D) (S : Finset (Fin p)) :
-    piPost D S ≤ 1 := by
-  rw [← piPost_sum_univ D hD]
-  exact Finset.single_le_sum (fun T _ => Positive.piPost_nonneg D hD T) (mem_univ S)
-
 theorem sum_erase_piPost {n p : ℕ} (D : Data n p) (hD : ValidData D) (z : Finset (Fin p)) :
     ∑ S ∈ univ.erase z, piPost D S = 1 - piPost D z := by
   rw [Finset.sum_erase_eq_sub (mem_univ z), piPost_sum_univ D hD]
@@ -256,7 +251,7 @@ theorem piPost_le_one_sub {n p : ℕ} (D : Data n p) (hD : ValidData D) {S z : F
 theorem deltaZ_nonneg {n p : ℕ} (D : Data n p) (hD : ValidData D) (z : Finset (Fin p)) :
     0 ≤ deltaZ D z := by
   unfold deltaZ
-  linarith [piPost_le_one D hD z]
+  linarith [Positive.piPost_le_one D hD z]
 
 theorem rhoZ_nonneg {n p : ℕ} (D : Data n p) (hD : ValidData D) (z : Finset (Fin p)) :
     0 ≤ rhoZ D z :=
@@ -273,7 +268,7 @@ theorem deltaZ_le_rhoZ {n p : ℕ} (D : Data n p) (hD : ValidData D) {z : Finset
   have hπ := Positive.piPost_pos_of_mem_Omega D hD hz
   unfold rhoZ
   rw [le_div_iff₀ hπ]
-  exact mul_le_of_le_one_right (deltaZ_nonneg D hD z) (piPost_le_one D hD z)
+  exact mul_le_of_le_one_right (deltaZ_nonneg D hD z) (Positive.piPost_le_one D hD z)
 
 /-- `(1 - π(z)) + π(z) {(B+3)ρ_z + δ_z} ≤ (B+5) δ_z` (T(1)). -/
 theorem round_arith {n p : ℕ} (D : Data n p) (hD : ValidData D) {z : Finset (Fin p)}
@@ -283,7 +278,7 @@ theorem round_arith {n p : ℕ} (D : Data n p) (hD : ValidData D) {z : Finset (F
   have e := piPost_mul_rhoZ D hD hz
   have hδ := deltaZ_nonneg D hD z
   have h1 : piPost D z * deltaZ D z ≤ deltaZ D z :=
-    mul_le_of_le_one_left hδ (piPost_le_one D hD z)
+    mul_le_of_le_one_left hδ (Positive.piPost_le_one D hD z)
   have h2 : piPost D z * (((B : ℝ) + 3) * rhoZ D z + deltaZ D z) =
       ((B : ℝ) + 3) * deltaZ D z + piPost D z * deltaZ D z := by
     rw [mul_add, ← e]

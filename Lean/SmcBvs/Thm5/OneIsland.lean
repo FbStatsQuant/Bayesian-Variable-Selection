@@ -2,6 +2,7 @@ import SmcBvs.Thm5.Statement
 import SmcBvs.Thm5.MeasurableRun
 import SmcBvs.Thm5.SelectionInput
 import SmcBvs.Thm4.Positive
+import SmcBvs.Thm5.Round
 
 /-!
 # Theorem 5: Lemma `A7:lemM` ("One island") and its uses in Part T
@@ -304,22 +305,6 @@ theorem sum_const_ofReal (R : ℕ) (c : ℝ) :
     ∑ _r : Fin R, ENNReal.ofReal c = ENNReal.ofReal (R * c) := by
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
     ENNReal.ofReal_mul (Nat.cast_nonneg R), ENNReal.ofReal_natCast]
-
-theorem piPost_le_one' {n p : ℕ} {D : Data n p} (hD : ValidData D) (z : Finset (Fin p)) :
-    piPost D z ≤ 1 := by
-  by_cases hz : z ∈ Omega D
-  · rw [← Thm4.Positive.piPost_sum_eq_one D hD]
-    exact Finset.single_le_sum (fun S _ => Thm4.Positive.piPost_nonneg D hD S) hz
-  · rw [Thm4.Positive.piPost_eq D hD, ite_eq_right hz]
-    norm_num
-
-theorem deltaZ_nonneg {n p : ℕ} {D : Data n p} (hD : ValidData D) (z : Finset (Fin p)) :
-    0 ≤ deltaZ D z := by
-  unfold deltaZ
-  linarith [piPost_le_one' hD z]
-
-theorem rhoZ_nonneg {n p : ℕ} {D : Data n p} (hD : ValidData D) (z : Finset (Fin p)) : 0 ≤ rhoZ D z :=
-  div_nonneg (deltaZ_nonneg hD z) (Thm4.Positive.piPost_nonneg D hD z)
 
 theorem prodF_foldl_nonneg {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (u : ℕ → ℝ) (c : Calib) :
     ∀ (l : List ℕ) (st : IslandState p (mStar p ss.B)), 0 ≤ st.prodF →
@@ -743,7 +728,7 @@ theorem T3U_point {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {Ps : Measur
   have hν : 0 ≤ ∫ ω', nuPool (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) (E.U ω') ∂Ps :=
     integral_nonneg fun ω' => nuPool_nonneg _ _ _ _ _
   have hv0 : 0 ≤ min 1 ((((E.ssOf (E.Dat ω)).B : ℝ) + 5) * rhoZ (E.Dat ω) (zOf (E.Dat ω) (E.Cal ω))) :=
-    le_min zero_le_one (mul_nonneg (by positivity) (rhoZ_nonneg hv _))
+    le_min zero_le_one (mul_nonneg (by positivity) (Round.rhoZ_nonneg _ hv _))
   refine min_le_ofReal_min_one ?_
   rw [T3U_map_eq hLaw hR hzm hε ω]
   refine lintegral_ofReal_le (hint.div_const ε) (fun ω' => div_nonneg (Uvis_nonneg _ _ _ _ _) hε.le) ?_

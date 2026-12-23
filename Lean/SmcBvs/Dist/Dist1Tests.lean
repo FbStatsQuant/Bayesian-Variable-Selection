@@ -57,7 +57,6 @@ theorem dist1_good_tests (s : ℕ) {A M g0 : ℝ} (hA : 1 ≤ A) (hM : 0 ≤ M) 
   classical
   obtain ⟨M0, hM0, _, hX⟩ := lemmaX_tests s hA hM hg0
   let CX := CX0 A
-  have hCX : 0 ≤ CX := sq_nonneg _
   let K := CX ^ 2 + CX / 2 + 1
   have hK1 : 1 ≤ K := by dsimp [K]; nlinarith [sq_nonneg CX]
   refine ⟨Real.sqrt K, M0, ?_, hM0, fun Cw hCw => ?_⟩
@@ -181,7 +180,7 @@ theorem dist1_good_tests (s : ℕ) {A M g0 : ℝ} (hA : 1 ≤ A) (hM : 0 ≤ M) 
       -- the size half of the inclusion (DIST12.md §D.4 Step 2, item (a); `C′ = 33`)
       have hdH : Real.sqrt K * Real.sqrt (t / n) < dH tr n (noiseData X (tr.β n) ε) S θ v :=
         hdH'.resolve_right (not_size_of_not_badX tr _ CX t S θ v hL0 ht16L hbad)
-      have hsq := D1.dH_sq_good tr n hn2 hα hσ X ε t CX 0 s hCX le_rfl htn0 hS0 hL2 hE2 hXC
+      have hsq := D1.dH_sq_good tr n hn2 hα hσ X ε t CX 0 s le_rfl htn0 hS0 hL2 hE2 hXC
         (not_lt.mp hXI) S θ v hv hbad
       have hdH0 : 0 ≤ dH tr n (noiseData X (tr.β n) ε) S θ v := by
         unfold dH hellinger; exact Real.sqrt_nonneg _

@@ -34,14 +34,6 @@ theorem mem_Omega_of_piPost_pos {n p : ℕ} {D : Data n p} (hD : ValidData D) {S
   rw [Positive.piPost_eq D hD, ite_eq_right hS] at h
   exact lt_irrefl _ h
 
-theorem piPost_le_one {n p : ℕ} {D : Data n p} (hD : ValidData D) (S : Finset (Fin p)) :
-    piPost D S ≤ 1 := by
-  by_cases hS : S ∈ Omega D
-  · rw [← Positive.piPost_sum_eq_one D hD]
-    exact single_le_sum (fun T _ => Positive.piPost_nonneg D hD T) hS
-  · rw [Positive.piPost_eq D hD, ite_eq_right hS]
-    norm_num
-
 /-- Two distinct models carry total posterior mass at most one. -/
 theorem piPost_add_le_one {n p : ℕ} {D : Data n p} (hD : ValidData D) {S z : Finset (Fin p)} (hne : S ≠ z) :
     piPost D S + piPost D z ≤ 1 := by
@@ -53,9 +45,9 @@ theorem piPost_add_le_one {n p : ℕ} {D : Data n p} (hD : ValidData D) {S z : F
       exact sum_le_sum_of_subset_of_nonneg (insert_subset_iff.2 ⟨hS, singleton_subset_iff.2 hz⟩)
         (fun T _ _ => Positive.piPost_nonneg D hD T)
     · rw [h0 z hz, add_zero]
-      exact piPost_le_one hD S
+      exact Positive.piPost_le_one D hD S
   · rw [h0 S hS, zero_add]
-    exact piPost_le_one hD z
+    exact Positive.piPost_le_one D hD z
 
 /-- `γ(S) = π(S) Z` on `Ω` (`A7`, §`A7:s-conv`). -/
 theorem gammaPost_eq {n p : ℕ} {D : Data n p} (hD : ValidData D) {S : Finset (Fin p)} (hS : S ∈ Omega D) :
@@ -298,7 +290,7 @@ theorem thm_bridge_C1a {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sampl
   refine ⟨fun h => h, fun h => h, fun h => ?_⟩
   have hZ := Positive.Zev_pos D hD
   have hπ := Positive.piPost_pos_of_mem_Omega D hD hz
-  have hπ1 := piPost_le_one hD z
+  have hπ1 := Positive.piPost_le_one D hD z
   have hg := gammaPost_eq hD hz
   unfold passEV at h
   set x := ZhatPool D ss c u / gammaPost D z with hx_def

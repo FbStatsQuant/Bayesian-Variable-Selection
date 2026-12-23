@@ -2684,7 +2684,7 @@ section OrthScore
 variable {tr : TruthSeq} {n : ℕ}
 
 /-- Full-dimensional whitenings of the same candidate set have identical squared score norms. -/
-theorem scoreSum_orth_eq (hPD : CorrPosDefHyp tr) {d d' : ℕ} {Dset : Finset (Fin (tr.p n))}
+theorem scoreSum_orth_eq {d d' : ℕ} {Dset : Finset (Fin (tr.p n))}
     (Λ : Matrix (Fin d) Dset ℝ) (Λ' : Matrix (Fin d') Dset ℝ)
     (hΛ : IsWhitenedBlock tr n d Dset Λ) (hΛ' : IsWhitenedBlock tr n d' Dset Λ')
     (hd : d = Dset.card) (hd' : d' = Dset.card) (D : Data n (tr.p n)) :
@@ -2730,7 +2730,7 @@ theorem scoreSum_sq_eq_add_cond (hPD : CorrPosDefHyp tr) {Aset Dset : Finset (Fi
           scoreSum tr n Aset.card Aset (uBlock tr n Aset) D +
         scoreSum tr n (Dset \ Aset).card Dset (uCondBlock tr n Aset Dset) D ⬝ᵥ
           scoreSum tr n (Dset \ Aset).card Dset (uCondBlock tr n Aset Dset) D := by
-  rw [← scoreSum_orth_eq hPD (uBlock tr n Dset) (stackBlock tr n hAD)
+  rw [← scoreSum_orth_eq (uBlock tr n Dset) (stackBlock tr n hAD)
     (uBlock_whitened (hPD n Dset)) (stackBlock_whitened hAD hPD) rfl (stackBlock_dim hAD) D]
   unfold dotProduct
   rw [Fin.sum_univ_add]

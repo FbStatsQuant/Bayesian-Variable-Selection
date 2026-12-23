@@ -31,8 +31,6 @@ Deviations (constants only, same roles as in the paper):
 * `λ_max(Σ)` of Step 1 enters through a constant `Lc` with `E_x((x-m)ᵀu)² ≤ Lc ‖u‖²` (hypothesis `hL`).
 -/
 
-set_option linter.unusedSectionVars false
-
 noncomputable section
 open MeasureTheory Matrix Filter Topology
 open scoped ENNReal BigOperators

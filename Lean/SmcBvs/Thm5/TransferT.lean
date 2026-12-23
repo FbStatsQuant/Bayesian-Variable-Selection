@@ -310,18 +310,6 @@ theorem visit_mean_eq {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (c : C
 
 section Ident
 
-theorem ae_streamInUnit {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) {R : ℕ}
-    (U : Ω → Fin R → ℕ → ℝ) (hU : ∀ r, IsIIDUniformStream P fun ω => U ω r) :
-    ∀ᵐ ω ∂P, StreamInUnit (U ω) := by
-  have h : ∀ r, ∀ᵐ ω ∂P, ∀ i, U ω r i ∈ Set.Ico (0 : ℝ) 1 := fun r => by
-    apply ae_all_iff.mpr
-    intro i
-    apply ae_of_ae_map ((hU r).1 i).aemeasurable
-    rw [(hU r).2.2 i]
-    exact ae_restrict_mem measurableSet_Ico
-  filter_upwards [ae_all_iff.mpr h] with ω hω
-  exact fun r i => hω r i
-
 theorem measure_congr_fun {Ω β : Type*} [MeasurableSpace Ω] (P : Measure Ω) {f g : Ω → β}
     (h : f =ᵐ[P] g) (Q : Ω → β → Prop) : P {ω | Q ω (f ω)} = P {ω | Q ω (g ω)} := by
   apply measure_congr
@@ -383,7 +371,7 @@ theorem W_ae {n p R : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettin
     (hU : ∀ r, IsIIDUniformStream P fun ω => U ω r) (r : Fin R) :
     ∀ᵐ ω ∂P, (Structure.concreteDynamics D hD ss c.1 hK).W
       ((Structure.islandFlowRun D hD ss H c hK P U hU r).particles ω) = Wr D ss c (U ω) r := by
-  filter_upwards [ae_streamInUnit P U hU] with ω hω
+  filter_upwards [StreamMachine.ae_streamInUnit P U hU] with ω hω
   exact Structure.islandFlowRun_evidence D hD ss H c hK P U hU r ω hω
 
 /-- All the weights at once, almost surely. -/
@@ -394,7 +382,7 @@ theorem W_ae_all {n p R : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSe
     (fun ω r => (Structure.concreteDynamics D hD ss c.1 hK).W
       ((Structure.islandFlowRun D hD ss H c hK P U hU r).particles ω)) =ᵐ[P]
       fun ω r => Wr D ss c (U ω) r := by
-  filter_upwards [ae_streamInUnit P U hU] with ω hω
+  filter_upwards [StreamMachine.ae_streamInUnit P U hU] with ω hω
   funext r
   exact Structure.islandFlowRun_evidence D hD ss H c hK P U hU r ω hω
 

@@ -59,7 +59,7 @@ lemma supp_card_le (tr : TruthSeq) (n : ℕ) (D : Data n (tr.p n)) (S : Finset (
 
 theorem dH_sq_good (tr : TruthSeq) (n : ℕ) (hn : 2 ≤ n) (hα : tr.α n = 0) (hσ : tr.σ n = 1)
     (X : Fin n → Fin (tr.p n) → ℝ) (ε : Fin n → ℝ) (t CX CT : ℝ) (s : ℕ)
-    (_hCX : 0 ≤ CX) (hCT : 0 ≤ CT) (ht : 0 ≤ t)
+    (hCT : 0 ≤ CT) (ht : 0 ≤ t)
     (hs : (tr.S0 n).card ≤ s)
     (hL2 : ∀ j, MemLp (fun x : Fin (tr.p n) → ℝ => x j) 2 (tr.Px n))
     (hE2 : ∀ (a : ℝ) (u : Fin (tr.p n) → ℝ), supSize u ≤ 2 * s + ⌈32 * t / Real.log n⌉₊ →

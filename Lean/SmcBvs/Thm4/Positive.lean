@@ -86,6 +86,14 @@ theorem piPost_nonneg {n p : ℕ} (D : Data n p) (hD : ValidData D) (S : Finset 
     0 ≤ piPost D S :=
   (postProb_mem_Icc (one_le_n D hD) D _).1
 
+theorem piPost_le_one {n p : ℕ} (D : Data n p) (hD : ValidData D) (S : Finset (Fin p)) :
+    piPost D S ≤ 1 := by
+  by_cases hS : S ∈ Omega D
+  · rw [← piPost_sum_eq_one D hD]
+    exact Finset.single_le_sum (fun T _ => piPost_nonneg D hD T) hS
+  · rw [piPost_eq D hD, ite_eq_right hS]
+    norm_num
+
 theorem pipPost_eq_sum {n p : ℕ} (D : Data n p) (hD : ValidData D) (j : Fin p) :
     pipPost D j = ∑ S ∈ Omega D, if j ∈ S then piPost D S else 0 :=
   PosOrderCore.pipPost_eq_sum D hD.1 j
