@@ -41,6 +41,7 @@ FOLDERS = [
  ("Experiments/S1S2/brief_tables", "record", "tables of the advisor brief, and the script that makes them"),
  ("Experiments/P1M_S1", "record", "data, scoring and operations code of the p = 10^6 test"),
  ("Experiments/visit_study", "record", "how often the sampler visits the target model (evidence for Theorem 5 / Corollary 4)"),
+ ("Experiments/exact_v311", "record", "version 3.1.1 against the exact posterior on 200 small problems: plan, results, scripts, tables"),
  ("Experiments/README.md", "live", "index"),
  ("Manuscript", "", ""),
  ("Manuscript/jrssb_draft", "live", "the long draft (176 pages) with all results and proofs: common source of both papers"),
