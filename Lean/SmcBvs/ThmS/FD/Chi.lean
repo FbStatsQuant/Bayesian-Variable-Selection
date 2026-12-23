@@ -145,6 +145,7 @@ theorem colProj_mul_of_subset (A : Matrix ι κ ℝ) {S T : Finset κ} (hST : S 
   obtain ⟨θ', hθ'⟩ := colSub_mulVec_subset A hST θ
   rw [← Matrix.mulVec_mulVec, hθ, hθ', colProj_mulVec_col]
 
+omit [Fintype κ] [DecidableEq ι] in
 /-- `P_S P_T = P_S` for `S ⊆ T` (transpose of `colProj_mul_of_subset`). -/
 theorem colProj_mul_of_subset' (A : Matrix ι κ ℝ) {S T : Finset κ} (hST : S ⊆ T) :
     colProj (colSub A S) * colProj (colSub A T) = colProj (colSub A S) := by
@@ -157,6 +158,7 @@ theorem projDiff_isHermitian (A : Matrix ι κ ℝ) (S T : Finset κ) :
     (colProj (colSub A T) - colProj (colSub A S)).IsHermitian := by
   exact (colProj_isHermitian _).sub (colProj_isHermitian _)
 
+omit [Fintype κ] [DecidableEq ι] in
 /-- `P_T − P_S` is idempotent for `S ⊆ T`. -/
 theorem projDiff_idem (A : Matrix ι κ ℝ) {S T : Finset κ} (hST : S ⊆ T) :
     (colProj (colSub A T) - colProj (colSub A S)) * (colProj (colSub A T) - colProj (colSub A S)) =

@@ -437,6 +437,7 @@ theorem D1_lower {n : ℕ} (hn : 1 ≤ n) {g : ℝ} (hg : 0 < g) (A : Matrix ι 
 
 /-! ### (D2) determinant ratios (re-exports of `lem:spec`(e)) -/
 
+omit [Fintype κ] in
 /-- **(D2), growth upper bound**: `D_T / D_S ≤ (n+1)^{|T|-|S|}` for `S ⊆ T`. -/
 theorem D2_det_ratio_le (n : ℕ) (A : Matrix ι κ ℝ) {S T : Finset κ} (hST : S ⊆ T) :
     Dfac n (colSub A T) / Dfac n (colSub A S) ≤ ((n : ℝ) + 1) ^ (T.card - S.card) :=
@@ -450,6 +451,7 @@ lemma colSub_mulVec_eq_pad (A : Matrix ι κ ℝ) {S T : Finset κ} (hST : S ⊆
     colSub A S *ᵥ θ = colSub A T *ᵥ padVec (inclSub hST) θ := by
   exact (pad_mulVec (inclSub_injective hST) (colSub A T) θ).symm
 
+omit [Fintype κ] [DecidableEq κ] [DecidableEq ι] in
 /-- `P_T (X_S θ) = X_S θ` for `S ⊆ T`. -/
 lemma colProj_colSub_mulVec_of_subset (A : Matrix ι κ ℝ) {S T : Finset κ} (hST : S ⊆ T)
     (θ : S → ℝ) : colProj (colSub A T) *ᵥ (colSub A S *ᵥ θ) = colSub A S *ᵥ θ := by
@@ -463,6 +465,7 @@ private lemma pyth_abstract {ι' : Type*} [Fintype ι'] (u pS pT : ι' → ℝ)
   simp only [sub_dotProduct, dotProduct_sub] at h1 h2 ⊢
   linarith
 
+omit [Fintype κ] [DecidableEq κ] [DecidableEq ι] in
 /-- Pythagoras for nested column spans: `‖(P_T - P_S) u‖² = ‖P_T u‖² - ‖P_S u‖²` for `S ⊆ T`. -/
 theorem proj_nested_pyth (A : Matrix ι κ ℝ) {S T : Finset κ} (hST : S ⊆ T) (u : ι → ℝ) :
     ((colProj (colSub A T) - colProj (colSub A S)) *ᵥ u)
@@ -479,6 +482,7 @@ theorem proj_nested_pyth (A : Matrix ι κ ℝ) {S T : Finset κ} (hST : S ⊆ T
   rw [Matrix.sub_mulVec]
   exact pyth_abstract u _ _ h1 h2
 
+omit [DecidableEq κ] [DecidableEq ι] in
 /-- A Gram floor `g` on the larger set `T ⊇ S` (in the `GapSupp` form) gives the Gram floor on `S`. -/
 lemma gram_floor_of_gapSupp {A : Matrix ι κ ℝ} {S T : Finset κ} (hST : S ⊆ T) {g : ℝ}
     (hg : GapSupp A T g) :
@@ -495,6 +499,7 @@ lemma gram_floor_of_gapSupp {A : Matrix ι κ ℝ} {S T : Finset κ} (hST : S �
 
 /-! ### (D5) the difference of two smoothers for nested models -/
 
+omit [Fintype κ] in
 /-- **(D5), lower bound.**  `S ⊆ T`, `T` nonempty, `λ_min(G_T) ≥ g > 0`, `η = 1/((n+1) g)`:
 `(n/(n+1)) (‖(P_T - P_S) u‖² - η ‖P_T u‖²) ≤ uᵀ (M_T - M_S) u`.
 No main uses it; it is kept because it is the lower half of (D5) in the paper. -/
@@ -515,6 +520,7 @@ theorem D5_lower {n : ℕ} (hn : 1 ≤ n) {g : ℝ} (hg : 0 < g) (A : Matrix ι 
   rw [e, h3]
   nlinarith [h1, h2]
 
+omit [Fintype κ] in
 /-- **(D5), upper bound, Gram floor on the smaller model.**  `S ⊆ T` and `wᵀ G_S w ≥ g wᵀ w`:
 `uᵀ (M_T - M_S) u ≤ (n/(n+1)) (‖(P_T - P_S) u‖² + η ‖P_S u‖²)`. -/
 theorem D5_upper_of_gram {n : ℕ} (hn : 1 ≤ n) {g : ℝ} (hg : 0 < g) (A : Matrix ι κ ℝ)
@@ -536,6 +542,7 @@ theorem D5_upper_of_gram {n : ℕ} (hn : 1 ≤ n) {g : ℝ} (hg : 0 < g) (A : Ma
 
 /-! ### (D10) score-difference bound under a signal contained in the smaller model -/
 
+omit [Fintype κ] in
 /-- **(D10).**  `S₀ ⊆ S`, `S₀ = ∅` or `λ_min(G_{S₀}) ≥ g > 0`, `y = μ + e` with `μ ∈ col(X_{S₀})`:
 `Q_{S₀} - Q_S ≤ (n/(n+1)) (‖(P_S - P_{S₀}) e‖² + (if S₀ = ∅ then 0 else ‖y‖²/((n+1) g)))`. -/
 theorem D10 {n : ℕ} (hn : 1 ≤ n) {g : ℝ} (hg : 0 < g) (A : Matrix ι κ ℝ) {S₀ S : Finset κ}

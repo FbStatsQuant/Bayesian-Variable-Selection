@@ -281,6 +281,7 @@ lemma gap_step (A : Matrix ι κ ℝ) {S T : Finset κ} {x : κ} {g : ℝ} (hx :
   rw [e1, e2] at h
   exact h
 
+omit [Fintype κ] in
 lemma Dset_insert_le (n : ℕ) (A : Matrix ι κ ℝ) {S : Finset κ} {x : κ} (hx : x ∉ S) :
     Dfac n (colSub A (insert x S)) ≤ ((n : ℝ) + 1) * Dfac n (colSub A S) := by
   rw [Dfac_eq_DW, Dfac_eq_DW, gram_colSub_insert A hx]
@@ -292,6 +293,7 @@ lemma Dset_insert_ge (n : ℕ) (A : Matrix ι κ ℝ) {S T : Finset κ} {x : κ}
   rw [Dfac_eq_DW, Dfac_eq_DW, gram_colSub_insert A hx]
   exact DW_step_ge n _ _ hg0 (gap_step A hx hT hg)
 
+omit [Fintype κ] in
 /-- Upper bound for adding columns: `D_T ≤ (n+1)^{|T|-|S|} D_S`. -/
 lemma Dfac_le_of_subset (n : ℕ) (A : Matrix ι κ ℝ) {S T : Finset κ} (hST : S ⊆ T) :
     Dfac n (colSub A T) ≤ ((n : ℝ) + 1) ^ (T.card - S.card) * Dfac n (colSub A S) := by
@@ -422,11 +424,13 @@ lemma f_le (n : ℕ) {l : ℝ} (hl : 0 ≤ l) : (((n : ℝ) + 1) * l + 1) / (l +
   rw [div_le_iff₀ (by linarith)]
   nlinarith
 
+omit [DecidableEq ι] in
 /-- `1 ≤ D` for a general matrix: [P1] lem:spec(e), via the eigenvalue product. -/
 lemma one_le_Dfac (n : ℕ) (A : Matrix ι κ ℝ) : 1 ≤ Dfac n A := by
   rw [Dfac_eq_prod]
   exact Finset.one_le_prod₀ fun i _ => one_le_f n (eig_gram_nonneg A i)
 
+omit [DecidableEq ι] in
 /-- `D ≤ (n+1)^k` for a general matrix with `k` columns: [P1] lem:spec(e). -/
 lemma Dfac_le_pow_card (n : ℕ) (A : Matrix ι κ ℝ) :
     Dfac n A ≤ ((n : ℝ) + 1) ^ Fintype.card κ := by
@@ -442,6 +446,7 @@ lemma Dfac_le_pow_card (n : ℕ) (A : Matrix ι κ ℝ) :
   refine (Finset.prod_le_prod₀ h0 h1).trans ?_
   simp
 
+omit [DecidableEq ι] in
 lemma gapSupp_of_lambdaMin (A : Matrix ι κ ℝ) {T : Finset κ} (hT : T.Nonempty) {g : ℝ}
     (hg : g ≤ lambdaMin ((colSub A T)ᵀ * colSub A T)) : GapSupp A T g := by
   have : Nonempty T := hT.to_subtype
@@ -461,6 +466,7 @@ lemma gapSupp_of_lambdaMin (A : Matrix ι κ ℝ) {T : Finset κ} (hT : T.Nonemp
   rw [hdot, hmv]
   exact h
 
+omit [Fintype κ] in
 /-- [P1] lem:spec(e), growth upper bound: `D_T / D_S ≤ (n+1)^{|T|-|S|}` for `S ⊆ T`. -/
 theorem Dfac_ratio_le (n : ℕ) (A : Matrix ι κ ℝ) {S T : Finset κ} (hST : S ⊆ T) :
     Dfac n (colSub A T) / Dfac n (colSub A S) ≤ ((n : ℝ) + 1) ^ (T.card - S.card) := by

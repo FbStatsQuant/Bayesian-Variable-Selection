@@ -297,6 +297,7 @@ lemma dot_eq_sqrt_mul_unitDir (v w : Fin n → ℝ) :
     simp
   · rw [← mul_assoc, mul_inv_cancel₀ h, one_mul]
 
+omit [DecidableEq κ] in
 /-- **(C.5), residual part.** `‖(I−P)(μ+η)‖² ≤ r + 2 √r τ + ‖η‖²` when `|g_Sᵀ η| ≤ τ`,
 `g_S = (I−P)μ/‖(I−P)μ‖`, `r = ‖(I−P)μ‖²`. -/
 lemma rsd_sq_le (A : Matrix (Fin n) κ ℝ) (μ η : Fin n → ℝ) {τ : ℝ}

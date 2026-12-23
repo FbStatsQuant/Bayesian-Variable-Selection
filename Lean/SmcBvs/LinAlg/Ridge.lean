@@ -110,11 +110,13 @@ lemma ridgeObj_ge (hK : (Aᵀ * A + R).PosDef) (Y : ι → ℝ) (θ : κ → ℝ
   simp only [star_trivial] at this
   linarith
 
+omit [DecidableEq ι] in
 lemma ridgeSmoother_symm (hK : (Aᵀ * A + R).PosDef) : (ridgeSmoother A R)ᵀ = ridgeSmoother A R := by
   unfold ridgeSmoother
   rw [Matrix.transpose_mul, Matrix.transpose_mul, ridgeK_inv_symm hK, transpose_transpose,
     Matrix.mul_assoc]
 
+omit [DecidableEq ι] in
 /-- `Yᵀ S Y = (AᵀY)ᵀ K⁻¹ (AᵀY) ≥ 0`. -/
 lemma ridgeSmoother_quad_nonneg (hK : (Aᵀ * A + R).PosDef) (Y : ι → ℝ) :
     0 ≤ Y ⬝ᵥ ridgeSmoother A R *ᵥ Y := by
@@ -128,6 +130,7 @@ lemma ridgeSmoother_quad_nonneg (hK : (Aᵀ * A + R).PosDef) (Y : ι → ℝ) :
 
 end Complete
 
+omit [DecidableEq κ] [DecidableEq ι] in
 lemma dot_ASAt (A : Matrix ι κ ℝ) (K : Matrix κ κ ℝ) (Y : ι → ℝ) :
     Y ⬝ᵥ (A * K * Aᵀ) *ᵥ Y = (Aᵀ *ᵥ Y) ⬝ᵥ K *ᵥ (Aᵀ *ᵥ Y) := by
   rw [← mulVec_mulVec, ← mulVec_mulVec, dot_mulVec_eq_transpose, dotProduct_comm]

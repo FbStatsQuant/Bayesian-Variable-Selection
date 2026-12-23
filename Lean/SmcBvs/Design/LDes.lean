@@ -59,6 +59,7 @@ lemma integral_zstd_mul (j k : Fin p) :
   simp_rw [zstd_mul j k]
   rw [integral_div]; rfl
 
+omit [IsProbabilityMeasure Px] in
 lemma Gam_diag (j : Fin p) (hj : 0 < colVar Px j) : Gam Px j j = 1 := by
   rw [← integral_zstd_mul j j]
   simp_rw [← sq]
@@ -135,6 +136,7 @@ lemma supSize_single (j : Fin p) : supSize (Pi.single j (1 : ℝ) : Fin p → �
   rw [Finset.card_eq_one]
   exact ⟨j, by ext i; by_cases h : i = j <;> simp [Pi.single_apply, h]⟩
 
+omit [IsProbabilityMeasure Px] in
 /-- `(SG₁)` of `B1.md:9–10` is the one-coordinate case of `(SG_q)` (`Var ζ_j = 1`). -/
 lemma SGq.single {K : ℝ} {q : ℕ} (h : SGq Px K q) (hq : 1 ≤ q) (j : Fin p)
     (hv : 0 < colVar Px j) : SubG (zstd Px j) Px (K ^ 2) := by

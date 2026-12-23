@@ -102,6 +102,7 @@ lemma mu_alg {s q n V c : ℝ} (hV : V ≠ 0) : 2 * V * (s * q / (n * V)) + 2 * 
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ] [DecidableEq ι]
 
+omit [DecidableEq ι] in
 lemma Hmat_quad (n : ℕ) (A : Matrix ι κ ℝ) (x : κ → ℝ) :
     x ⬝ᵥ Hmat n A *ᵥ x = ((n : ℝ) + 1) * ((A *ᵥ x) ⬝ᵥ (A *ᵥ x)) + x ⬝ᵥ x := by
   unfold Hmat
