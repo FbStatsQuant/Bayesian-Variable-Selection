@@ -393,8 +393,8 @@ ends at a local maximum when a full scan finds no strictly better neighbour, and
 found no improvement (status \code{no\_improvement}); otherwise it ends at a cap on its number of moves: after the last permitted move one more scan is made, and if it finds
 a strictly better neighbour the search returns that neighbour and records that it stopped at its cap. There are two
 searches: the \emph{final local search}, from the best model scored so far with at most $\ell_n$ moves, and a
-second local search, which is not run in every fit and which we denote by LS0, from the start mode $\tSz$ with at
-most $\ell_n+\abs{\tSz}$ moves. The
+second local search, run by default and denoted by LS0, from the start mode $\tSz$ with at
+most $\ell_n+\abs{\tSz}$ moves. LS0 starts after the final local search has finished, and an option turns it off. The
 second search looks near the mode of the start law for a higher local maximum, which may differ from the one that
 the particles found. The searches score models and never change a particle.
 
@@ -460,14 +460,16 @@ of them, which we call the \emph{store}, and the \emph{list outputs}
 which are the exact posterior summaries restricted to $\Tlist$ (this is the first condition, P1, of Table~\ref{tab:bridge-rows} in Section~\ref{sec:asm-bridge}). They
 are a check on the primary estimates, and not an alternative to them: they ignore every model outside the store,
 and they agree with the posterior only when the store holds nearly all of its mass. Since $\Tlist\subseteq\Om$, we
-have $\Zl\le Z$ for every run, with no Monte Carlo error. The reported log evidence and the reported lower limit, which combine the primary and the list values, are
+have $\Zl\le Z$ for every run, with no Monte Carlo error. The primary and the list values can be
+combined into one log evidence and one lower limit,
 \begin{equation}\label{eq:evidence}
   \log Z_{\mathrm{rep}}:=\max\big(\log\Zhat,\ \log\Zl\big),\qquad
   \log Z_{\mathrm{low}}:=\max\big(\log\Zhat-\log20,\ \log\Zl\big);
 \end{equation}
-since $\Zl\le Z$, $Z_{\mathrm{low}}$ exceeds $Z$ on exactly the event on which $\Zhat/20$ does. The raw $\log\Zhat$,
-the island values $\log\Zhat_r$ and the gap $\log\Zl-\log\Zhat$ are also reported, together with an
-indication of whether the gap exceeds one.
+since $\Zl\le Z$, $Z_{\mathrm{low}}$ exceeds $Z$ on exactly the event on which $\Zhat/20$ does. The run
+reports $\log\Zhat$, the island values $\log\Zhat_r$, the lower limit $\log\Zhat-\log20$ and $\log\Zl$ as separate
+values. The two maxima in~\eqref{eq:evidence}, the gap $\log\Zl-\log\Zhat$ and whether the gap exceeds one are not part of
+its output; they are computed from the reported values.
 
 \paragraph{Warnings and the time guard.} Table~\ref{tab:warnings} lists the checks of a run. After the final run,
 four of them are recomputed on the final islands as flags; they never change an output. A run-time warning means
