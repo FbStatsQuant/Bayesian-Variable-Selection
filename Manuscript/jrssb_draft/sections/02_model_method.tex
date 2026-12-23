@@ -238,7 +238,8 @@ a random seed and a computing allocation.
 \centering\small\renewcommand{\arraystretch}{1.15}
 \caption{Constants of SMC-BVS. Here $\tau\in\{0,1\}$ is the calibration tier: $\tau=1$ only after a warning in the
 calibration at $\tau=0$. The constants are resource budgets fixed in advance, not tuned to data and not accuracy
-guarantees; the warnings of Table~\ref{tab:warnings} show when a budget was too small for a data set. The pilot, the grid,
+guarantees; a warning of Table~\ref{tab:warnings} means that a diagnostic crossed its threshold, which can happen when a budget is
+too small for a data set. The pilot, the grid,
 the tiers and the escalation are described in the paragraph on the calibration below.}\label{tab:defaults}
 \begin{tabular}{@{}l>{$}l<{$}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{3.9cm}@{}}
 \toprule
@@ -252,7 +253,7 @@ step ceiling & \Tmax=\Tmax_\tau & $4^\tau\max(1000,\ell_n^2)$ & bounds the pilot
 local-search move cap & \ell_n & $\lceil\log_2(n+p+1)\rceil$ & also the number of grid rebuilds \\
 burn-in rounds at $\xi=1$ & \Lbi & $\max(4,\lceil\log_2(n+1)\rceil)$ & grows slowly with $n$ \\
 islands; measured rounds & R;\ \text{---} & $4$; $4$ & a spread for the checks \\
-effective sample size target & & $0.90$ & squared coefficient of variation of the weights $\le1/9$ per step \\
+effective sample size target & & $0.90$ & in the pilot and for the grid on $\Vcal$ (squared coefficient of variation $\le1/9$ per step), not for the final weights \\
 grid set of models & \Vcal & $\emptyset$; $20p$ best by $\gamma_0$; $20p$ best by $\gamma$ & $\abs\Vcal\le40p+1$ \\
 returned store & \Tlist & the $40p+1$ $\succ$-largest scored models & list outputs; $\Zl\le Z$ \\
 escalation & & factor $4$, at most once & up to about $16$ times the work of tier $0$ \\
@@ -402,10 +403,11 @@ most $\ell_n+\abs{\tSz}$ moves. LS0 starts after the final local search has fini
 second search looks near the mode of the start law for a higher local maximum, which may differ from the one that
 the particles found. The searches score models and never change a particle.
 
-\paragraph{Cost.} Every score uses the precomputed Gram matrix $X^\top X$ and costs $O(k^3)$ operations for a model of
-size $k$. A stage of an island costs about $N(p+B+2)$ scores, most of them in the $p$ Gibbs steps. Because $N\ge p$,
-the work per stage grows like $p^2k^3$ once $p$ exceeds both $2{,}500$ and $n$, and it is four times larger after an
-escalation. Before it enumerates or samples, and again before an escalation, the method checks its memory need, and
+\paragraph{Cost.} A score that is not in the cache typically uses the precomputed Gram matrix $X^\top X$ and a Cholesky
+factorisation, and costs $O(k^3)$ operations for a model of size $k$. If the factorisation fails, slower routes are
+tried. A stage of an island makes nominally $N(p+B+2)$ updates, most of them in the $p$ Gibbs steps. Once $p$ exceeds
+both $2{,}500$ and $n$, $N=N_0=p$ at tier $0$ and this count grows like $p^2$; it is four times larger after an escalation. The cache, the
+slower routes and the varying size of the models prevent a universal ratio between the times of two stages. Before it enumerates or samples, and again before an escalation, the method checks its memory need, and
 the time of the enumeration or of its local searches, against the computing allocation (by default 8\,GiB and
 24\,h). A run that would exceed the allocation, runs out of time or meets a numerical failure in scoring stops and
 reports no estimates.
@@ -435,17 +437,18 @@ We call $\Zhat$, $\PIPhat_j$ and $\MPMhat$ the \emph{primary} estimates and writ
 \[
   W_r=\Zhat_r/Z,\qquad W=\Zhat/Z,\qquad W_\ast\ \text{for either}.
 \]
-Averaging the conditional probabilities $o_j$ rather than inclusion indicators reduces the Monte Carlo noise. The
+At a single state, replacing the indicator that the Gibbs step would draw by its conditional probability $o_j$ cannot
+increase the variance. We claim no such ordering for averages over the correlated states of a path. The
 estimated median probability model $\MPMhat$ is the model that SMC-BVS reports; when methods are compared, $\Shat$
 denotes the model that a method reports, so that $\Shat=\MPMhat$ for SMC-BVS. We report the median probability model
 for two reasons. It is optimal for prediction under the conditions of \citet{BarbieriBerger2004}, and it depends on
-the posterior only through the inclusion probabilities, which are estimated with less Monte Carlo noise than the
-probability of any single model; when $p$ is large, the posterior probability of the highest posterior model can be
-small and close to that of many other models. The spread of the island estimates gives a standard error for
-$\PIPhat_j$ given the frozen calibration; it does not measure a bias from the finite number of particles. Given the
+the posterior only through the inclusion probabilities; when $p$ is large, the posterior probability of the highest posterior model can be
+small and close to that of many other models. With independent islands, the spread of the island estimates gives an
+estimate of the standard error of $\PIPhat_j$ given the frozen calibration; it does not measure a bias from the finite number of particles. Given the
 frozen calibration, each $\Zhat_r$ and $\Zhat$ are unbiased for $Z$ over the random numbers of an uninterrupted
-final run, which is a standard property of the construction \citep{DelMoral2004}; $\log\Zhat$ is not unbiased for
-$\log Z$. By Markov's inequality, the Monte Carlo lower limit $\Zhat/20$ exceeds $Z$ with probability at most $0.05$; this is a statement
+final run, which is a standard property of the construction \citep{DelMoral2004}; $\log\Zhat$ is in
+general biased: by Jensen's inequality its expectation is at most $\log Z$, with equality only if $\Zhat$ is almost
+surely constant. By Markov's inequality, the Monte Carlo lower limit $\Zhat/20$ exceeds $Z$ with probability at most $0.05$; this is a statement
 about Monte Carlo error, and not about statistical uncertainty in the data.
 
 \paragraph{Scored set and best model found.} The \emph{scored set} $\Sc$ is the set of models that the run compares
@@ -463,7 +466,8 @@ of them, which we call the \emph{store}, and the \emph{list outputs}
 \end{equation}
 which are the exact posterior summaries restricted to $\Tlist$ (this is the first condition, P1, of Table~\ref{tab:bridge-rows} in Section~\ref{sec:asm-bridge}). They
 are a check on the primary estimates, and not an alternative to them: they ignore every model outside the store,
-and they agree with the posterior only when the store holds nearly all of its mass. Since $\Tlist\subseteq\Om$, we
+and each $\PIPl_j$ differs from $\PIP_j$ by at most the posterior mass outside the store. If the store holds nearly
+all of the mass, all the list inclusion probabilities are therefore close to the exact ones. Since $\Tlist\subseteq\Om$, we
 have $\Zl\le Z$ for every run, with no Monte Carlo error. The primary and the list values can be
 combined into one log evidence and one lower limit,
 \begin{equation}\label{eq:evidence}
@@ -477,8 +481,8 @@ its output; they are computed from the reported values.
 
 \paragraph{Warnings and the time guard.} Table~\ref{tab:warnings} lists the checks of a run. After the final run,
 four of them are recomputed on the final islands as flags; they never change an output. A run-time warning means
-that the run's own checks found a Monte Carlo error larger than they allow, and its estimates should then be
-compared with those of a run from another seed. The final call of the implementation is subject to a time limit, which
+that at least one of these diagnostics crossed its threshold. The run cannot determine the Monte Carlo error that it
+actually made. After a warning its estimates should be compared with those of a run from another seed. The final call of the implementation is subject to a time limit, which
 we call the \emph{time guard}: the call may stop at one of the prescribed points of the run at which the clock is
 read, called checkpoints (condition S6 of Table~\ref{tab:smc-rows}), and it then returns no evidence or inclusion
 estimate. The theorems are stated for the
