@@ -74,11 +74,11 @@ How fits are counted:
 
 **Arm T, tier 1 forced, p = 20, 100 fits.** No wrong HPM or MPM, as in the main fits with the same seeds. The median of the largest PIP error was 0.0002 instead of 0.0004, and the maximum 0.0021 instead of 0.0096. The largest evidence error was 1.2% instead of 1.9%. This compares tiers, not numbers of particles alone.
 
-**Arm P, more predictors than observations (n = 16, p = 20), 20 data sets, 100 fits.** No wrong HPM or MPM. With 20 data sets the one-sided 95% upper limit is 13.9%. Errors were larger than in the main study: PIP error at most 0.015; evidence error at most 8.6%, and above 5% in 2 fits, without a warning. The exact posterior put at most 2.0% of its mass on models of size 8, so the size cap stays untested.
+**Arm P, more predictors than observations (n = 16, p = 20), 20 data sets, 100 fits.** No wrong HPM or MPM. With 20 data sets the one-sided 95% upper limit is 13.9%. Errors were larger than in the main study: PIP error at most 0.0154; evidence error at most 8.6%, and above 5% in 2 fits, without a warning. The exact posterior put at most 2.0% of its mass on models of size 8, so the size cap stays untested.
 
 ## The exact answers
 
-- Two independent programs listed every model for all 220 data sets. They agreed on every HPM and MPM, and on all numbers within 7.2e-10 (tolerance 1e-8).
+- Two programs listed every model for all 220 data sets. The reference (Python) shares no code with the sampler. The second (C++) contains the sampler's scoring code and only checks the listing. They agreed on every HPM and MPM, and on all numbers within 7.2e-10 (tolerance 1e-8).
 - The sampler's own scores matched the reference within 3.0e-13.
 - No exact HPM needed the 80-digit tie rule, and no exact MPM was unresolved.
 - D3: all 40 searches succeeded on the first candidates, in at most 7 steps, so no cell is short and deviation 2 had no effect.
