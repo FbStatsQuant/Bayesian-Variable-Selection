@@ -34,6 +34,8 @@ All statements as the paper reads them are in [`04_main_results.tex`](Manuscript
 
 - **Which sampler.** Theorems 4 and 5 are about the reference sampler v3.1.1, [`Sampler/core`](Sampler/README.md). Theorem 4
   covers its primary estimates, not full enumeration, list-renormalised inclusion probabilities or the large-p engine `smcbvs4`.
+  One part of Theorem 5, C2(ii), is about an extended method with an extra check (H) and closure; no released
+  implementation performs it.
 - **Note on the visit study.** Its main criterion (E1) was **not passed**: five of the six main cells pass, and the cell
   n = 200, p = 10^4, SNR 2 fails. There, three fits stopped at the 72 h limit count as misses, and one finished fit is a real miss.
 
