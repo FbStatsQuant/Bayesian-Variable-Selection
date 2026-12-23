@@ -19,5 +19,6 @@ None of the entries changes a signed constant, index, quantifier order or hypoth
 
 ## Log of additions
 - 2026-12-22 — File pointers: `ThmS/FD/SizeScale.lean` and `SizeDen.lean` (rows R2, G-C2) were deleted in the shortening of 2026-12-09;
-  the rows are kept as history. `msharp` (row R4) is now in `ThmS/FD/Defs.lean`.
+  the rows are kept as history. `msharp` (row R4) is now in `ThmS/FD/Defs.lean`. `chi_upper` (row G-C1) is now
+  a private lemma of `Frame/Noise.lean`.
 - 2026-12-07 — File started at CP3 (all rows from `DECISIONS.md` T2-1 … T2-10).

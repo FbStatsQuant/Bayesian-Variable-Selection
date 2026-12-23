@@ -494,6 +494,25 @@ lemma gram_floor_of_gapSupp {A : Matrix ι κ ℝ} {S T : Finset κ} (hST : S �
 
 /-! ### (D5) the difference of two smoothers for nested models -/
 
+/-- **(D5), lower bound.**  `S ⊆ T`, `T` nonempty, `λ_min(G_T) ≥ g > 0`, `η = 1/((n+1) g)`:
+`(n/(n+1)) (‖(P_T - P_S) u‖² - η ‖P_T u‖²) ≤ uᵀ (M_T - M_S) u`. -/
+theorem D5_lower {n : ℕ} (hn : 1 ≤ n) {g : ℝ} (hg : 0 < g) (A : Matrix ι κ ℝ) {S T : Finset κ}
+    (hST : S ⊆ T) (hT : T.Nonempty) (hmin : g ≤ lambdaMin ((colSub A T)ᵀ * colSub A T))
+    (u : ι → ℝ) :
+    ((n : ℝ) / (n + 1)) *
+        (((colProj (colSub A T) - colProj (colSub A S)) *ᵥ u)
+            ⬝ᵥ ((colProj (colSub A T) - colProj (colSub A S)) *ᵥ u)
+          - (1 / (((n : ℝ) + 1) * g)) * ((colProj (colSub A T) *ᵥ u) ⬝ᵥ (colProj (colSub A T) *ᵥ u)))
+      ≤ u ⬝ᵥ (Msmooth n (colSub A T) - Msmooth n (colSub A S)) *ᵥ u := by
+  have h1 := D1_lower hn hg A hT hmin u
+  have h2 := D1_upper hn A S u
+  have h3 := proj_nested_pyth A hST u
+  have e : u ⬝ᵥ (Msmooth n (colSub A T) - Msmooth n (colSub A S)) *ᵥ u
+      = u ⬝ᵥ (Msmooth n (colSub A T)) *ᵥ u - u ⬝ᵥ (Msmooth n (colSub A S)) *ᵥ u := by
+    rw [Matrix.sub_mulVec, dotProduct_sub]
+  rw [e, h3]
+  nlinarith [h1, h2]
+
 /-- **(D5), upper bound, Gram floor on the smaller model.**  `S ⊆ T` and `wᵀ G_S w ≥ g wᵀ w`:
 `uᵀ (M_T - M_S) u ≤ (n/(n+1)) (‖(P_T - P_S) u‖² + η ‖P_S u‖²)`. -/
 theorem D5_upper_of_gram {n : ℕ} (hn : 1 ≤ n) {g : ℝ} (hg : 0 < g) (A : Matrix ι κ ℝ)

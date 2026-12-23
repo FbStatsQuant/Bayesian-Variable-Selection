@@ -11,7 +11,8 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 # Corollary 3 (`cor:coef`): deterministic Hellinger lemmas
 
 Source: `Manuscript/jrssb_draft/appendix/A5_cor3.tex`, §`A5:hell`.
-* `lemma_A5_A`: Lemma `A5:A` (affinity and its two marginal bounds); the variance bound of Lemma `A5:V`.
+* `lemma_A5_A`: Lemma `A5:A` (affinity and its two marginal bounds).
+* `lemma_A5_V`: the variance bound of Lemma `A5:V`.
 * `lemma_A5_PZ`: the Paley–Zygmund step in the proof of Lemma `A5:HL`.
 * `lemma_A5_SB`: the paragraph "Small ball" in the proof of Lemma `A5:ID`.
 * `lemma_A5_ID`: Lemma `A5:ID`, without its conclusion on the intercept, which no main uses.

@@ -12,8 +12,8 @@ settings `ss` and temperature one; `π = piPost D`.
 
 * **(In-1), proposal-marginalised.** `stepMarg D ss φ ℓ` is the state kernel of the step with label `ℓ`
   (for the independence label the recorded proposal `ξ` is summed out; the other labels do not read
-  `ξ`). It is a Markov kernel on `Ω` (`stepMarg_nonneg`, `stepMarg_sum_eq_one`) with detailed balance for `π` at `φ = 1` (`piPost_stepMarg_balance`),
-  hence `π`-invariant (`piPost_stepMarg_invariant`).
+  `ξ`). It is a Markov kernel on `Ω` (`stepMarg_nonneg`, `stepMarg_sum_eq_one`) with detailed
+  balance for `π` at `φ = 1` (`piPost_stepMarg_balance`), hence `π`-invariant (`piPost_stepMarg_invariant`).
 * **Fixed-order path law (In-3).** `pathLaw D ss φ σ x xs` is the product of the scheduled step kernels
   along the path `xs` (zero unless `xs 0 = x`); `sum_Rker_xi_eq`, `sum_Rker_eq_orders` write the round
   record law `Rker` as the uniform mixture (`ordW`) over the orders of the fixed-order path laws.

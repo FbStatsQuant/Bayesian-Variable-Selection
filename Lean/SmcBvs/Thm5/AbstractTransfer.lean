@@ -6,15 +6,15 @@ import SmcBvs.Thm4.AbstractFeynmanKac
 Everything here is stated for an arbitrary `Dynamics` and an arbitrary run `I` of its
 flow (`Thm4/AbstractFeynmanKac.lean`). The concrete island is an instance;
 `Thm5/TransferT.lean` instantiates these lemmas. Paper: `appendix/A7_thm5.tex`, (In-3), (In-4),
-eq. `A7:FK`, T(1), T(2), T(3) ("Bound on U", "Second claim").
+eq. `A7:FK`, T(1), T(2), T(3).
 
 * `FK_stage`, `FK_interior`, `FK_terminal` — (A7:FK) at every horizon and for every test,
   with the normalised weight `Wstage A X t = z_t / ζ_t` (`Wstage_zero`, `Wstage_last`).
 * `T1_pointwise`, `T1_mean`, `T1_markov` (+ pooled forms) — T(1).
 * `T2_recursion`, `T2_uh`, `T2_one_stage`, `T2_monotone`, `T2_telescope`, `T2_sum_u0`,
   `T2_conclusion`, `T2_abs` (+ pooled form) — T(2).
-* `proposal_last_mean`, `T3_bound`
-  (+ pooled form) — T(3), "Bound on U" and "Second claim".
+* `proposal_last_mean`, `T3_bound` (+ pooled form) — T(3), "Bound on U". The "Second claim" follows from `FK_terminal`
+  and `piBar_nonvisit_le` (`Thm5/FirstVisit.lean`).
 
 Objects not present in Thm 4 and defined here: `interiorTest`, `Wstage` (= `W_(t)`),
 `hTilt` (= `h_{t+1}` on the tagged space), `uRel` (= `u_t`), `Dsf` (= `𝖣_t`),
@@ -589,7 +589,7 @@ theorem T2_pooled [IsProbabilityMeasure P] (A : Dynamics E Pterm F D) (hR : 0 < 
 
 end T2
 
-/-! ## T(3): "Bound on U" and "Second claim" -/
+/-! ## T(3): "Bound on U" -/
 
 section T3
 variable {E Pterm : Type u} [Fintype E] [Nonempty E] [Fintype Pterm] {T N R : ℕ}

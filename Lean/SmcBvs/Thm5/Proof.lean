@@ -11,7 +11,8 @@ import SmcBvs.Thm5.Improve
 # Theorem 5 (`thm:bridge`), Corollary 4 (`cor:visit`), Remark `rem:search`: main theorems
 
 The 17 mains, stated with the definitions of `SmcBvs.Thm5.Statement`. Each is proved by the lemma of the same name in
-the helper modules, or by a short combination of them. No `variable` blocks, no `[Fact …]`; every mathematical hypothesis is an explicit argument. Fidelity map:
+the helper modules, or by a short combination of them. No `variable` blocks, no `[Fact …]`; every mathematical
+hypothesis is an explicit argument. Fidelity map:
 `Lean/CP1_thm5.md`.
 
 * Part T at fixed data: `thm_bridge_T1` … `thm_bridge_T5`.

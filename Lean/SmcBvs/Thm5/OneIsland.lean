@@ -17,7 +17,8 @@ Paper: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, readings (R-B), (R-C), Lem
   `lemM_sum_le`, `lemM_sum_measure_le` are (b) (several islands, one at a time; nothing on the joint law of the
   streams), the latter in the capped outer-measure form `P(F ∩ X⁻¹ A) ≤ ∫_{X⁻¹ A} min{1, ∑_r h̄_r(X)}`.
 * **The joint experiment.** `runX E ω = (Dat ω, Cal ω, Deliv ω)`; `launchSet E` with `E.launch = runX E ⁻¹' launchSet E`
-  (`launch_eq_preimage`, `measurableSet_launchSet`); `λ_r` is the law of island `r`'s stream (an i.i.d. `U[0,1)` stream by `RunLaw.iid`).
+  (`launch_eq_preimage`, `measurableSet_launchSet`); `λ_r` is the law of island `r`'s
+  stream (an i.i.d. `U[0,1)` stream by `RunLaw.iid`).
 * **Data-dependent settings and target.** `measurable_of_param` (countable parameter with measurable fibres),
   `countable_samplerSettings`, `measurable_run_ssOf` ("the run quantity with `ss = ssOf D` is jointly measurable in
   `(D, c, u)`"); the target enters through the statements of `Thm5/MeasurableRun.lean` with `zOf`.
