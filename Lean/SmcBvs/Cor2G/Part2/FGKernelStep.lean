@@ -465,7 +465,6 @@ lemma fjKernel_apply (mn : Fin p → ℝ) (Ln : Matrix (Fin p) (Fin p) ℝ) (α 
     (fun yG : (ℝ × ℝ) × (Fin (m + 2) → Fin p → ℝ) => gramHn (linData mn Ln α β σ yG.2 (canonU m yG.1))) = _
   rw [Measure.map_map (measurable_fjF mn Ln α β σ m) measurable_prodMk_left]; rfl
 
-set_option maxHeartbeats 1000000 in
 lemma measurable_fjF_slice (mn : Fin p → ℝ) (Ln : Matrix (Fin p) (Fin p) ℝ) (α : ℝ) (β : Fin p → ℝ) (σ : ℝ)
     (m : ℕ) (y : ℝ × ℝ) :
     Measurable fun G : Fin (m + 2) → Fin p → ℝ => gramHn (linData mn Ln α β σ G (canonU m y)) := by

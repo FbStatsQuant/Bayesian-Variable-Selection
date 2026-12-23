@@ -529,7 +529,6 @@ lemma eps2_le_eps2Star {n : ℕ} {t : ℝ} (ht : t ≤ (Real.log n) ^ 2) : P.eps
   rw [e1]
   linarith
 
-
 /-- `q ≤ (c_w + s) log n` for `n ≥ 1`. -/
 lemma q_le (n : ℕ) (hn : 1 ≤ n) : (P.q n : ℝ) ≤ (P.cw + P.s) * Real.log n := by
   unfold q p1_q
@@ -605,7 +604,6 @@ lemma dn_logpow_le (n : ℕ) (k : ℕ) {η : ℝ} (hη : 0 ≤ η) (hn : 1 ≤ n
   calc P.cdel * Real.log n ^ 2 * (Real.log n ^ k) ^ 2 = P.cdel * Real.log n ^ (2 + 2 * k) := by ring
     _ ≤ η ^ 2 * n := h
 
-
 /-- `ε₁^* ≤ 44 K² log n / √n`. -/
 lemma eps1Star_le {n : ℕ} (hn : 1 ≤ n) : P.eps1Star n ≤ 44 * P.K ^ 2 * Real.log n / Real.sqrt n := by
   have hn0 : (0 : ℝ) < n := by exact_mod_cast hn
@@ -676,7 +674,6 @@ lemma deltaE3_le {n p : ℕ} (hp : 1 ≤ p) (hpA : (p : ℝ) ≤ (n : ℝ) ^ P.A
 
 /-! ## The threshold `n_I` (paper §2.2 (a)–(e); sketch §3) -/
 
-set_option maxHeartbeats 1600000 in
 /-- **Existence of `n_I`**: (a)–(e) hold for all large `n`. -/
 theorem ev_CondI : ∀ᶠ n : ℕ in atTop, Cor2G.CondI P n := by
   have hA := P.A_pos; have hK := P.K_pos; have hcw := P.hcw; have hCN := P.CN_pos

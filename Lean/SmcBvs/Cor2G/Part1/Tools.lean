@@ -1627,7 +1627,6 @@ theorem lemSC_trunc_mgf (hB : LemBHyp) (hCP : CandidateProjection tr Q P) (hσ :
   have hd0 : (0 : ℝ) ≤ d := Nat.cast_nonneg d
   nlinarith [mul_le_mul_of_nonneg_left hlog2.le hd0]
 
-set_option maxHeartbeats 800000 in
 /-- Lemma SC(c) at the critical power `1/ϰ`, by comparison with a subcritical truncated moment. -/
 theorem lemSC_crit_mgf (hB : LemBHyp) (hCP : CandidateProjection tr Q P) (hσ : tr.σ n = 1)
     {L K varkappa : ℝ} {q d : ℕ} (hL : 1 ≤ L) (hK : 1 ≤ K) (hvk : 1 ≤ varkappa) (hn : 1 ≤ n)
@@ -1734,7 +1733,6 @@ section SCb
 variable {tr : TruthSeq} {Q : ∀ n, Measure ((Fin (tr.p n) → ℝ) × ℝ)} {P : ∀ n, Measure (Data n (tr.p n))}
   {n : ℕ}
 
-set_option maxHeartbeats 800000 in
 /-- Lemma SC(b), the half-net tail at level `8 ϰ x` in the Phase 1B appendix. -/
 theorem lemSC_net_tail (hB : LemBHyp) (hN : SphereNetHyp) (hCP : CandidateProjection tr Q P) (hσ : tr.σ n = 1)
     {L K varkappa : ℝ} {q d : ℕ} (hL : 1 ≤ L) (hK : 1 ≤ K) (hvk : 1 ≤ varkappa) (hn : 1 ≤ n)
@@ -1879,7 +1877,6 @@ lemma isWhitened_reindex_gen {ι : Type*} [DecidableEq ι] {d : ℕ} {Dset : Fin
   rw [this]
   simp [Matrix.one_apply, e.injective.eq_iff]
 
-set_option maxHeartbeats 1000000 in
 /-- **`u_{D|A}` is a whitened block in `D`** (`A4` §1.2), given `Corr(x_D) ≻ 0`. -/
 theorem uCondBlock_whitened {Aset Dset : Finset (Fin (tr.p n))} (hPD : (corrMat tr n Dset).PosDef) :
     IsWhitenedBlock tr n (Dset \ Aset).card Dset (uCondBlock tr n Aset Dset) := by
@@ -2146,7 +2143,6 @@ lemma restrictP_dot (p : ι → Prop) [DecidablePred p] (v w : ι → ℝ) :
   simp only [dotProduct, restrictP]
   exact Finset.sum_congr rfl fun k _ => by split_ifs <;> simp
 
-set_option maxHeartbeats 1000000 in
 /-- **Lemma PR, deterministic core.** Let `B` have Gram matrix `G = BᵀB` with `|θᵀ(G - I)θ| ≤ 2δ θᵀθ`, `δ ≤ 1/8`,
 and split the coordinates by `p` ("`A`") and `¬p` ("`J`"). If `h = Bθ`, `(Bᵀh)_k = 0` for `k ∈ A` and
 `hᵀh = hᵀy`, then `‖h‖² ≤ (1 + 5δ)(‖s_J‖ + 3δ‖s_A‖)²` with `s = Bᵀy`. -/
@@ -2556,7 +2552,6 @@ lemma prMt_stack_col {Aset Dset : Finset (Fin (tr.p n))} (hAD : Aset ⊆ Dset) (
       rintro ⟨a, rfl⟩; exact hc a.2
     rw [padVec_apply_of_notMem _ hnot, padVec_apply_of_notMem _ hnot, mul_zero]
 
-set_option maxHeartbeats 1000000 in
 /-- **Lemma PR, first display** (`A4:lemPR`): on `ℰ₃` with `δ ≤ 1/8`, `A ⊆ D`, `|D| ≤ q`:
 `‖(P_D - P_A) e‖² ≤ (1 + 5δ)(‖W_{D|A}‖ + 3δ ‖W_A‖ + 2δ √n |ε̄|)²`, where `P_S e` is the projection of `Cε` on
 `col(X_S)`, `W_A` the score sum of `u_A` and `W_{D|A}` that of `u_{D|A}`. -/

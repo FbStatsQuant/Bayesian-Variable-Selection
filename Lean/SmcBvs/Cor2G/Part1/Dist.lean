@@ -593,7 +593,6 @@ lemma An_le (hI : CondI P n) {t : ℝ} (ht0 : P.M0s * Real.log n ≤ t) :
 statistic `UpsK` of Core, defined off the good event). -/
 def F2 (t : ℝ) (ω : Ω) : Prop := X.An * X.toRowSetting.UpsK (P.j1 n t) ω ≤ Real.exp (-t)
 
-set_option maxHeartbeats 800000 in
 /-- **§2.4, Step 5 (Markov at power `1/ϰ`):** for `t` in (2.1), `P(𝓕₂ᶜ) ≤ e^{-t}`, from `lemSup_b''` at
 `k = j₁` (`ϑ(j₁+1)/(4ϰ) · log n ≥ 4t` by `C_j ϑ/(4ϰ) = 4`) and `4 C_5 e^{-2t} ≤ e^{-t}` (`t ≥ 8 log C_5`). -/
 theorem step5 (hI : CondI P n) (I : P1DistInputs P n X) {t : ℝ} (ht0 : P.M0s * Real.log n ≤ t) :
@@ -691,7 +690,6 @@ theorem step5 (hI : CondI P n) (I : P1DistInputs P n X) {t : ℝ} (ht0 : P.M0s *
 
 /-! ## §2.5 Small far models (deterministic on `ℰ_t`) -/
 
-set_option maxHeartbeats 1600000 in
 /-- The core of §2.5: `ν log((2b + Q_S)/(2b + Q_{S₀})) ≥ 3t` for far `S`. -/
 theorem far_core (hI : CondI P n) (I : P1DistInputs P n X) {t : ℝ}
     (ht0 : P.M0s * Real.log n ≤ t) (ht2 : t ≤ Real.log n ^ 2) {ω : Ω}
@@ -881,7 +879,6 @@ theorem far (hI : CondI P n) (I : P1DistInputs P n X) {t : ℝ}
 
 /-! ## §2.6 Good models (deterministic on `ℰ_t`, plus conditional laws of draws) -/
 
-set_option maxHeartbeats 1600000 in
 /-- **§2.6:** for every good `S` (`|S| ≤ d_t`, `𝖫_S ≤ Λt`), on `ℰ_t`,
 `Π^w(‖μ̂ - μ‖² > C_X t or |v - 1| > C_X √(t/n), S ∣ y) ≤ 3e^{-t} π^w(S)`. -/
 theorem good_slice (hI : CondI P n) (I : P1DistInputs P n X) {t : ℝ}

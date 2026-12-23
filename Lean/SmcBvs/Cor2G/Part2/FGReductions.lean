@@ -104,7 +104,6 @@ lemma cont_mulVec {p : ℕ} (M : Matrix (Fin p) (Fin p) ℝ) :
 lemma cont_dot {p : ℕ} (a : Fin p → ℝ) : Continuous (fun z : Fin p → ℝ => a ⬝ᵥ z) := by
   simp only [dotProduct]; fun_prop
 
-set_option maxHeartbeats 4000000 in
 lemma schur_law {p : ℕ} (L : Matrix (Fin p) (Fin p) ℝ) (hL : L.det ≠ 0) (j0 : Fin p) :
     ∃ (d : Fin p → ℝ) (τ : ℝ), 0 < τ ∧ τ = Real.sqrt ((((L * Lᵀ)⁻¹) j0 j0)⁻¹) ∧ d j0 = 0 ∧
       (stdGaussPi p).map (fun z => L *ᵥ z) =
@@ -408,7 +407,6 @@ lemma int_sq_resid {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
 
 /-! ## E. The core reduction (one `n`) -/
 
-set_option maxHeartbeats 4000000 in
 theorem core_reduction (tr : TruthSeq) (Q : ∀ n, Measure ((Fin (tr.p n) → ℝ) × ℝ))
     (P : ∀ n, Measure (Data n (tr.p n))) (hCP : CandidateProjection tr Q P) (n : ℕ)
     {K k m : ℕ} (μ : Measure (Fin K)) [IsProbabilityMeasure μ]
@@ -784,7 +782,6 @@ lemma lambdaMin_one_ge (M : Matrix (Fin (0 + 1)) (Fin (0 + 1)) ℝ) (hM : M 0 0 
   have e2 : w ⬝ᵥ w = w 0 * w 0 := by simp [dotProduct]
   rw [e1, e2, div_self (mul_self_ne_zero.mpr hw0)]
 
-set_option maxHeartbeats 4000000 in
 theorem fgh_implies_fg {C0 : ℝ} (hC0 : 0 ≤ C0) (kH : ℕ) (tr : TruthSeq)
     (Q : ∀ n, Measure ((Fin (tr.p n) → ℝ) × ℝ)) (P : ∀ n, Measure (Data n (tr.p n)))
     (hCP : CandidateProjection tr Q P) (hFGH : FamilyFGH tr Q kH C0) :
@@ -935,7 +932,7 @@ lemma abs_mul_sqrt_le {x R w πmin : ℝ} (hπ : 0 < πmin) (hw : πmin ≤ w) (
   push Not at hlt
   nlinarith [mul_pos (sub_pos.mpr hlt) (by linarith : 0 < |x| * Real.sqrt πmin + R)]
 
-set_option maxHeartbeats 4000000 in
+set_option maxHeartbeats 400000 in
 theorem fg0_implies_fg {πm1 π0 π1 C0 : ℝ} (h1 : 0 < πm1) (h2 : 0 < π0) (h3 : 0 < π1)
     (hs : πm1 + π0 + π1 = 1) (hC0 : 0 ≤ C0) (tr : TruthSeq)
     (Q : ∀ n, Measure ((Fin (tr.p n) → ℝ) × ℝ)) (P : ∀ n, Measure (Data n (tr.p n)))

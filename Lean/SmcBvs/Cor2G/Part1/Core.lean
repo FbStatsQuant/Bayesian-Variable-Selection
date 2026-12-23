@@ -764,7 +764,6 @@ theorem D11_mul (I : P1CoreInputs P n X) {ω : Ω} (hb : 0 < X.b ω) (S : Finset
 
 /-! ### Lemma 2.2 -/
 
-set_option maxHeartbeats 1600000 in
 /-- **Lemma 2.2** (`A4:lem2.2`) on the full range `1 ≤ t ≤ (log n)²`. -/
 theorem lem2_2 (hI : CondI P n) (I : P1CoreInputs P n X) {t : ℝ} (ht1 : 1 ≤ t)
     (ht2 : t ≤ Real.log n ^ 2) {ω : Ω} (hω : X.good t ω) : X.Lem22 t ω := by
@@ -1481,7 +1480,6 @@ theorem lemSup_a (hI : CondI P n) (I : P1CoreInputs P n X) (k : ℕ) {t : ℝ} (
   apply Real.exp_le_exp.mpr
   linarith
 
-set_option maxHeartbeats 800000 in
 /-- **Lemma Sup(b)**, first bound: `E[Υ_k^{1/ϰ}] ≤ 16 e^{ρ_w} ∑_{k < j ≤ j̄} (j+1)^{s₀} 𝔮_n^j`. -/
 theorem lemSup_b (hI : CondI P n) (I : P1CoreInputs P n X) (k : ℕ) :
     ∫⁻ ω, ENNReal.ofReal (X.UpsK k ω ^ (1 / P.vk)) ∂X.μ

@@ -613,7 +613,6 @@ lemma fgKer_apply (tr : TruthSeq) (Bn : Matrix (Fin (k + 1)) (Fin (tr.p (k + 1 +
     fgKer tr Bn Ln ω y = (Measure.pi fun _ : Fin (k + 1 + d) => stdGaussPi m).map (fgKerF tr Bn Ln ω y) :=
   kerOf_apply _ _ _ y
 
-set_option maxHeartbeats 400000 in
 /-- **`A4:lemKernel`, pointwise**: for every `(ω, U)`, the law of `gramHn(data(ω, Z, U))` over the Gaussian
 innovations `Z` is `𝒦(ω, statG (M(ω) U))`. -/
 theorem slice_eq (tr : TruthSeq) (Bn : Matrix (Fin (k + 1)) (Fin (tr.p (k + 1 + d))) ℝ)
@@ -1486,7 +1485,6 @@ section Tail
 
 variable {k d : ℕ}
 
-set_option maxHeartbeats 400000 in
 /-- **The deterministic core of `A4:lemTail`**: if the empirical Gram matrix is within `τ₀ = c₀/(2(k+1))` of
 `E[w wᵀ]` entrywise, each `n⁻¹ ∑ wᵢ_b Uᵢ` is below `τ₂`, and `n⁻¹ ∑ (Uᵢ² - 1)` is below `τ₃`, then `(t, v) ∈ 𝖱`. -/
 theorem box_of_good {μWV : Measure (RowWV k)} {c0 R : ℝ}

@@ -32,8 +32,6 @@ the row setting `P1Inst.mkRow` through `P1Inst.mkRed` (`LEAN_SKETCH_PART1.md` v5
   `‖μ̂ - μ‖² ≤ 2 s_y² q/n + 2 ctr` and a scalar case analysis (`key_ineq`); off `ℰ₃`, `d_H ≤ 1 = dHd`.
 -/
 
-set_option maxHeartbeats 1000000
-
 noncomputable section
 open scoped BigOperators ENNReal Matrix
 open MeasureTheory ProbabilityTheory Finset Matrix

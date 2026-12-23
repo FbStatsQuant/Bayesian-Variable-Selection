@@ -288,7 +288,6 @@ private lemma log_model_cost (hS : Stand pp hv n p S0 m) (I : P1SelAt pp hv n p 
   linarith only [hlogw, hlogd, mul_le_mul_of_nonneg_left hunit (Nat.cast_nonneg d),
     mul_le_mul_of_nonneg_right hd (show 0 ≤ (pp.A + 1) * Real.log n by positivity)]
 
-set_option maxHeartbeats 600000 in
 /-- A small-increment model missing a strong coordinate loses a factor of at least n²
 relative to its union with the true support. -/
 lemma lemU (hv : pp.Valid) (hS : Stand pp hv n p S0 m) (I : P1SelAt pp hv n p S0 m μ bj)
@@ -676,7 +675,6 @@ lemma good_bound (hv : pp.Valid) (hS : Stand pp hv n p S0 m) (I : P1SelAt pp hv 
   change _ ≤ 2 ^ pp.s * (1 + Θ * P.Cq + Θ) * r
   linarith only [hterm, hterm']
 
-set_option maxHeartbeats 600000 in
 /-- Selection of every strong coordinate, and recovery of the support and both posterior
 summaries under beta-min. The same window-independent witness serves both conclusions. -/
 theorem cor2g_part1_select_reduced (pp : SelPar) (hv : pp.Valid) (tr : TruthSeq)
