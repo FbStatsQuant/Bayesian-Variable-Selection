@@ -1,7 +1,7 @@
 import SmcBvs.ThmS.FD.Frame
 
 /-!
-# Theorem FD: Lemma C.1 (chi-square facts) and projection differences (W1, skeleton)
+# Theorem FD: Lemma C.1 (chi-square facts) and projection differences
 
 `THM2.md` §4 Part C, Lemma C.1, in the form Parts C.3 and C.6 consume: quadratic forms `zᵀPz` of a standard Gaussian
 vector (`stdGaussPi N`) with `P` symmetric idempotent of trace `r`. A trace bound `r ≤ d` replaces "at most `d`

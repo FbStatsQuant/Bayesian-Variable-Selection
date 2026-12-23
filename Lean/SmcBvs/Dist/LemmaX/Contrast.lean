@@ -5,7 +5,7 @@ import SmcBvs.Dist.LemmaX.Constants
 
 [P1] works with a fixed `U ∈ ℝ^{n×(n−1)}`, `UᵀU = I`, `UUᵀ = C = I − 11ᵀ/n`, `y_c = Uᵀ yʳ`, `X_c = Uᵀ X`,
 `e = Uᵀ ε ∼ N_{n−1}(0, I)` (unit noise), and the contrast score `Q^c_S = y_cᵀy_c − n (z^c_S)ᵀ H_S^{-1} z^c_S`.
-In this skeleton no statement mentions `U`: every `U`-quantity is written as an `ℝⁿ` quantity of the *centred*
+No statement here mentions `U`: every `U`-quantity is written as an `ℝⁿ` quantity of the *centred*
 vectors (`‖Uᵀu‖ = ‖Cu‖`, `X_{c,S}ᵀ y_c = X_Sᵀ (C yʳ)`, `Q^c_S = Qscore n (Aof D S) (C yʳ)`), because
 `Aof D S` has centred columns.  `U` is needed only inside the proofs (`exists_contrastBasis`).
 

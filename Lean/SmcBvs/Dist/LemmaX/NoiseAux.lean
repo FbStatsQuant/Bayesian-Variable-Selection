@@ -1,11 +1,10 @@
 import SmcBvs.Dist.LemmaX.Contrast
 
 /-!
-# Lemma X §2 helpers: projections, χ² tails, union bounds (generic; used by `Noise.lean`)
+# Lemma X §2 helpers: noise tails and union bounds (generic)
 
-`projSq`, `Lpop`, `xk` (moved verbatim from `Noise.lean`, same names/namespace) and the generic pieces of
-`noise_prob` (X.md §2 l.108–112): (F1) on `‖Cε‖²` via a contrast basis; (F2) on `‖P_T ε‖²`; (F3) on
-`εᵀ(I − M_S)μ`; the counting bound `Σ_T p^{|T|}`-type union estimate.
+`eC_dot_eq`: `‖Cε‖²` via a contrast basis; `tail_N1`: the Gaussian tail used for (F3), `εᵀ(I − M_S)μ`;
+`choose_mul_exp_le`, `sum_card_le`: the counting bounds of the union estimate (X.md §2 l.108–112).
 -/
 
 noncomputable section

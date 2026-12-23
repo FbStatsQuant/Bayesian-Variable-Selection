@@ -384,7 +384,7 @@ def DesConclusions (tr : TruthSeq) (s : ℕ) (A cψ κbar M : ℝ) (n : ℕ) (D 
   FW (Xmat D) (qwin n (tr.p n) s A M) (cψ / 8) ∧
   -- (iv)′ (E; M_E), (C; M_C) in units of `σ*²` (BRIDGE Lemma BR (E), (C)). The last line is the right-hand half
   -- of remark 5, `(‖μ‖² + ‖θ*‖²)/n ≤ (M_E + M_C) σ*²`; the variational half `L_{S₀} ≤ (‖μ‖² + ‖θ*‖²)/n` is not
-  -- recorded (not used downstream: `dist1_good` takes (E) and (C) directly)
+  -- recorded (not used downstream: `dist1_good_tests` takes the energy bound and `FW`)
   ((∑ i, muVec D (tr.β n) i ^ 2 ≤ 2 * ((n : ℝ) - 1) * (κbar * tr.σ n ^ 2)) ∧
     (∑ i, muVec D (tr.β n) i ^ 2 ≤ n * (2 * κbar) * tr.σ n ^ 2) ∧
     (∑ j, thetaVec D (tr.β n) j ^ 2 ≤ (∑ i, muVec D (tr.β n) i ^ 2) / (cψ / 8)) ∧

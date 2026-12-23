@@ -6,9 +6,8 @@ import SmcBvs.Probability.Gaussian
 /-!
 # Lemma X: the lead-fixed definitions `noiseData`, `suppF`, `badX`
 
-Moved verbatim from `Dist/LemmaX.lean` (CP3 X0) so that the sub-lemma files under `Dist/LemmaX/` can import
-them without a cycle (`Dist/LemmaX.lean` imports all of them). See the module docstring of
-`Dist/LemmaX.lean` for the statement and its conventions.
+Shared by the sub-lemma files under `Dist/LemmaX/` and by the test-based Lemma X (`Dist/Tests/Main.lean`,
+`lemmaX_tests`), which carries the statement.
 -/
 
 noncomputable section

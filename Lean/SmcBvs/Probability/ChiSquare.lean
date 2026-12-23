@@ -3,15 +3,11 @@ import Mathlib
 /-!
 # χ² and Gamma tools (replace the old axioms P1, P2, P4; everything proved)
 
-Planned: Cochran for orthogonal projections with orthogonal ranges (independent χ² laws); Laurent–Massart
-tails; [P1] lem:chi(a); Gamma tails for real shape (F1) by Chernoff on the Gamma mgf; inverse-gamma
-concentration.
-
-Status: complete for Theorem 1. Proved (all from moment generating functions, no Gaussian vectors): real inequalities
+Proved (all from moment generating functions, no Gaussian vectors): real inequalities
 `neg_log_one_sub_le`, `log_one_add_ge`; generic sub-gamma Chernoff tails `subGamma_right`, `subGamma_left`;
 `ChiSqMgf`/`ChiSqMgfLe` with [P1] `lem:chi`(a) = X.md (F2) (`lem_chi_a`); Laurent–Massart = X.md (F1) for
-`ν = N/2` (`laurentMassart_upper`, `laurentMassart_lower`, needs `1 ≤ N`);. (The Gamma mgf and Gamma tails of the old
-Theorem 1 route were removed, p1b-thm12 DEL-A.) Not needed on the Theorem 1 chain (not proved): Cochran, inverse-gamma concentration, [P1] `lem:chi`(b),(c);
+`ν = N/2` (`laurentMassart_upper`, `laurentMassart_lower`, needs `1 ≤ N`).
+Not needed on the Theorem 1 chain (not proved): Cochran, inverse-gamma concentration, [P1] `lem:chi`(b),(c);
 the mgf identity for `‖P z‖²` is `chiSqMgf_proj` in `Probability/Gaussian.lean`.
 -/
 

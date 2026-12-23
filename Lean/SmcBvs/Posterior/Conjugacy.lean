@@ -4,14 +4,11 @@ import SmcBvs.Prior.Slab
 /-!
 # Conjugacy: closed forms of the posterior (paper eqs. HS, condpost, marglik; [P1] lem:slab, lem:IGint, prop:closed)
 
-Planned: `postNum_univ_pos`, `postNum_univ_lt_top` (the posterior is well defined on non-exceptional data, n ≥ 2);
-the marginal likelihood `m(S)` and the conditional laws `v | S, y ∼ IG(a₀ + n/2, b₀ + SSq_S/2)`,
-`θ_S | S, v, y ∼ N(n H_S⁻¹ z_S, n v H_S⁻¹)`; the contrast identity T01(i).
-
-Status: complete for Theorem 1. Proved here: `lem_IGint` ([P1] `lem:IGint`, Bochner form), `igDens_integral` (`IG(a, b)` density integrates to `1`). The rest of the list above is proved elsewhere:
-`postNum_univ_pos_lt_top`, the slab integral, `m(S)`, the `v`-conditional law and the guard
-lemma `G-a` are in `Posterior/ClosedForm.lean` (Gaussian integral in `Posterior/GaussInt.lean`); the conditional laws as used
-by Lemma X and the contrast identity are in `Dist/LemmaX/{CondLaw,Contrast}.lean`.
+Proved here: `lem_IGint` ([P1] `lem:IGint`, Bochner form), `igDens_integral` (the `IG(a, b)` density integrates to `1`).
+Elsewhere: `postNum_univ_pos_lt_top` (the posterior is well defined on non-exceptional data), the slab integral, the
+marginal likelihood `m(S)`, the `v`-conditional law and the guard lemma `G-a` are in `Posterior/ClosedForm.lean`
+(Gaussian integral in `Posterior/GaussInt.lean`); the conditional laws as used by Lemma X and the contrast identity
+are in `Dist/LemmaX/{CondLaw,Contrast}.lean`.
 -/
 
 noncomputable section

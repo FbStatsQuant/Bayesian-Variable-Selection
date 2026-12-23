@@ -3,7 +3,7 @@ import SmcBvs.Design.B2
 import SmcBvs.Posterior.Basic
 
 /-!
-# Theorem 2 (`thm:select`, selection consistency) and Corollary 1: the Lean statement (CP1)
+# Theorem 2 (`thm:select`, selection consistency) and Corollary 1: constants and definitions of the Lean statement
 
 Signed text: `Theory_work/Dept/t2/THM2.md` §1–§2 (verbatim from `phase1/PROPOSAL_FINAL.md` §1.1–§1.4 and ledger
 rows L-01 … L-07), signed by the owner 2026-12-06. Line-by-line map: `Lean/CP1_thm2.md`.
@@ -124,10 +124,9 @@ structure SelAssumptions (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n)))
   /-- A7′(a) (L-07(a)) -/
   floor : SmallSetFloor tr A φ
 
-/-! ## Theorem 2 -/
+/-! ## Corollary 1 (fixed effects)
 
-
-/-! ## Corollary 1 (fixed effects): signed at CP1 (HQ ruling Q1: in scope, in MAINS) -/
+The theorems `thm_th_select` and `cor_fixed_effects` are in `ThmS/Proof.lean`. -/
 
 /-- `n*(b̲, φ, A, s)`: the least `n ≥ 3` with `(C_sel + 1) √((A + ½) log n / n) ≤ φ b̲` (`THM2.md` §1.3). -/
 def nStar (s : ℕ) (A φ bl : ℝ) : ℕ :=

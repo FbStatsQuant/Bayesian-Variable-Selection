@@ -16,7 +16,7 @@ main result `expectation_bound` takes `∀ s₀ ≥ 1, L_*(s₀,A) < c → FDCon
 * Step 3 (`lossIncl_eq_Ziv`, `lossExact_le_Zi`): on a design in the class, the inclusion loss equals
   `Z^(iv)` at the selected target, and `Z^(i)` bounds the exact loss. Both losses equal `1` on a constant response.
 * Step 4 (`lintegral_le_good`): Tonelli over design × noise (`D1.iidLaw_eq_map`), with the measurable good set
-  `G₁ = (toMeasurable Gᶜ)ᶜ ⊆ G` of `dist1_good`, so no measurability of the design event is needed.
+  `G₁ = (toMeasurable Gᶜ)ᶜ ⊆ G` as in `dist1_good_tests`, so no measurability of the design event is needed.
 * (D.1) (`expectation_bound`): `C_E = C° + 1`, `n_E = max{3, 2s, n_B, n°, n_{A,L}}`, `C°`, `n°` the sums over
   `1 ≤ s₀' ≤ s` of Theorem FD's constants (bounds for their maxima), `n_{A,L}` from `exists_onset_design` at
   `c = 1/2`, `M = 1` (`5p e^{-c₂n/L⁴} ≤ n^{-1/2} ≤ r_n`).
