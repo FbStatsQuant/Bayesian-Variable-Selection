@@ -1991,3 +1991,6 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
 - **Pushed:** main is at `b37af010d`; the `repo-check` run on GitHub passed.
 - **Owner decision (Felipe):** the repository stays public. The drafts of the two papers therefore stay in the private area on Owls.
 - **Owner decision (Felipe):** items O1 to O6 of `Lean/REVISION_2026-12.md` are approved as proposed. Lean does O1, O2, O3, O5 and O6; Writing adds "for n ≥ 2" to assumption A3 (O4). No Lean statement changes.
+- **S1 cost correction merged** (`infra/s1-timeout-fix`, `abb6a69ff`): the ten SMC-BVS first attempts of batch 1 stopped at 42,900 s (the 12 h limit), not at 24 h. Total 2,050 core-hours, not 2,171; upper-tail times change; medians, 90% times and all recovery counts do not. HQ checked the ten Slurm records and recounted the new recovery rows from the per-fit records.
+- **O4 merged** (`writing/a3-n2`, `881a3ba9b`): assumption A3 now says "for all n ≥ 2". The tracked `Manuscript/jrssb_draft/main.pdf` is not rebuilt: rule 11 forbids new paper PDFs, and whether that file stays in the repository is still open for the owner. The LaTeX source is the current version.
+- **Lean checks on NOTS:** allowed for O1 and O2 under the standing limits (4 jobs / 64 cores, BQTF first), because Owls is short of memory. The hold on simulations and new campaigns stays.
