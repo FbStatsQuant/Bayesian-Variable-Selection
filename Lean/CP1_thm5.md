@@ -275,7 +275,8 @@ the local-search endpoints are not empty; `C_n` is the whole experiment; and any
 `S0` is used inside `launchConc_W`, `C2i` through `C2i_search`; `retained` has its hypotheses shown (`hyps_retained`) but is not
 applied. `one_block_closed` has no free parameter.
 Limits: (1) the antecedents of T(2), (V½) and (V0) are shown only for one block (`J = 1`), where `π₀ = π` and `W_r = 1`;
-(2) in the example for C2(ii) (H) passes with probability tending to one, but `p = 2`, so the enlargement of `Sc` adds no model;
+(2) in the example for C2(ii) (H) passes with probability tending to one, but `p = 2`, so the enlargement of `Sc` adds no model,
+and `CH = {HPM̂}` leaves out the end points of the local searches;
 (3) `B_n > 16` is not covered. The list below is the CP1 record.
 
 Fixed data (as CP1_thm4 §3): `n = 3`, `p = 1`, `D` with `x = (0,1,2)`, `y = (0,1,0)` (`ValidData`, `K = 1`,
