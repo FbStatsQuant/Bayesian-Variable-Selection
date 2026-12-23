@@ -192,10 +192,9 @@ paper's `ε_n` in `Hellinger/Basic.lean` but an unrelated error term in `ThmS/FD
 split in `Cor2G/Part2/Bridge.lean` has a branch that cannot occur; some proofs use `simp` before other steps, which may
 need repair when Mathlib is updated.
 
-**O10. A few modules are slow** (not marked in the tables)**.** `Thm5/Improve.lean`, `Cor2G/Part1/Dist.lean`,
-`Frame/Noise.lean` and `Dist/LemmaX/CondLaw.lean` took about two minutes each in a full parallel build; a full build takes about 13 minutes on
-10 cores. Of the 21 raised heartbeat limits (all in Corollary 2G), 20 were not needed and are gone; the one at
-`fg0_implies_fg` went from 4,000,000 to 400,000.
+**O10. Build time.** A build from an empty folder takes about 13 minutes on 10 cores. The slowest module took 41 seconds
+(`Cor2G/Part2/FGReductions.lean`); times change with the load of the machine. Of the 21 raised heartbeat limits (all in
+Corollary 2G), 20 were not needed and are gone; the one at `fg0_implies_fg` went from 4,000,000 to 400,000.
 *Proposed:* nothing now.
 
 **O11. The title of `ThmS/Statement.lean` still says "(CP1)", with two empty headings.** The older six-main guard compares
