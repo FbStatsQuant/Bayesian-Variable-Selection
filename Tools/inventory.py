@@ -2,8 +2,8 @@
 """inventory.py -- the folder tables of INVENTORY.md.
 
   python3 Tools/inventory.py --write    refresh the tables (between the two markers) with today's file counts
-  python3 Tools/inventory.py --check    every tracked file is under a described folder, and every description still
-                                        points at something (counts are not compared)
+  python3 Tools/inventory.py --check    every tracked file is under a described folder, every description still points
+                                        at something, and the tables in INVENTORY.md are up to date
 Add a line to FOLDERS when you add a folder. Status: live = in use, edit here; frozen = in use, do not edit;
 record = finished, kept as evidence next to live work; archive = not used.
 """
@@ -105,17 +105,19 @@ for f in files:
 empty = [p for p, n in count.items() if n == 0]
 for f in lost[:40]: print("not described:", f)
 for p in empty: print("described but empty:", p)
+out = []
+for p, s, d in FOLDERS:
+    if not s:
+        n = sum(f.startswith(p + "/") for f in files)
+        out += ["", f"### {p} ({n:,} files)", "", "| Path | Files | Status | What |", "|---|--:|---|---|"]; continue
+    if p == ".github": out += ["", "### Root", "", "| Path | Files | Status | What |", "|---|--:|---|---|"]
+    name = "(files at the top)" if p == "*" else p
+    out.append(f"| `{name}` | {count[p]:,} | {s} | {d} |")
+old = open("INVENTORY.md", encoding="utf-8").read()
+new = re.sub(re.escape(B) + ".*?" + re.escape(E), lambda _: B + "\n" + "\n".join(out).strip() + "\n\n" + E, old, flags=re.S)
+stale = new != old
 if "--write" in sys.argv:
-    out = []
-    for p, s, d in FOLDERS:
-        if not s:
-            n = sum(f.startswith(p + "/") for f in files)
-            out += ["", f"### {p} ({n:,} files)", "", "| Path | Files | Status | What |", "|---|--:|---|---|"]; continue
-        if p == ".github": out += ["", "### Root", "", "| Path | Files | Status | What |", "|---|--:|---|---|"]
-        name = "(files at the top)" if p == "*" else p
-        out.append(f"| `{name}` | {count[p]:,} | {s} | {d} |")
-    t = open("INVENTORY.md", encoding="utf-8").read()
-    t = re.sub(re.escape(B) + ".*?" + re.escape(E), lambda _: B + "\n" + "\n".join(out).strip() + "\n\n" + E, t, flags=re.S)
-    open("INVENTORY.md", "w", encoding="utf-8").write(t)
+    open("INVENTORY.md", "w", encoding="utf-8").write(new); stale = False
+if stale: print("INVENTORY.md is out of date: run python3 Tools/inventory.py --write")
 print(f"{len(files):,} tracked files, {len(entries)} described paths, {len(lost)} files not described, {len(empty)} empty")
-sys.exit(bool(lost or empty))
+sys.exit(bool(lost or empty or stale))

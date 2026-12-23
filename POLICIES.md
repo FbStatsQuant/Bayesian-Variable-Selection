@@ -46,12 +46,12 @@ it, this handbook wins. Changes from v1: `POLICIES_CHANGES.md`.
 | Department manager | orchestrates its leads (rule 3); rules on council findings | staffing and schedule of its leads; technical decisions (HQ confirms) |
 | Task lead | does the task with its own workers and reviewers | how the task is done, inside its brief |
 
-- **HQ thread:** `mcp:4f1a2e12-7ac4-4619-9128-1469ea92eb2e` (owner's desktop).
+- **HQ thread:** "SMC BVS HQ", on Owls.
 - **Manager threads** run on Orchestrator (Neon) or on Opus 5.5 (Claude Work), as the owner sets per department.
-  Current setting: `HQ_NOW.md`.
+  Current setting: `Docs/HQ/OWLS_HANDOFF/HANDOFF_OWLS_2026-12.md`.
 - **Departments:** Theory (theorems, assumptions, proofs, Lean code until a Lean department exists), Engineering (the
   engine, simulation campaigns, compute crews), Writing (chapter and paper). A Lean department may be added later.
-  Current priorities, roster and account allocation: `Archive/Theory_work/Wave3/HQ_NOW.md`.
+  Current priorities, roster and account allocation: `Docs/HQ/OWLS_HANDOFF/HANDOFF_OWLS_2026-12.md`.
 - **Peer company:** BNP Lean HQ. It shares Owls, NOTS and the Codex account; coordinate with it only through HQ.
 - **Owner away:** HQ runs operations fully and decides operational matters itself. Owner-reserved items (paper claims,
   account changes, large compute campaigns, department Fable/Astra requests) are queued for him.
@@ -76,7 +76,7 @@ it, this handbook wins. Changes from v1: `POLICIES_CHANGES.md`.
   resources are not enough; what is asked (model, count, duration or size, account); expected payoff; what happens if
   declined. Nothing starts before the owner's answer. An approved Fable is scoped with a kill budget and reused across
   rounds, not re-spawned.
-- **Codex** (Sol, Astra) is shared with BNP Lean. The owner may set a Codex pacing level (in `HQ_NOW.md`); it never
+- **Codex** (Sol, Astra) is shared with BNP Lean. The owner may set a Codex pacing level (in `HQ_DECISIONS.md`); it never
   lowers effort and never removes the Sol council seat.
 - Long-lived manager threads restart from a handoff file when their context grows large.
 
@@ -121,9 +121,9 @@ A specific owner order for a task (for example a one-round Fable + Astra review)
   `writing/…`, `lean/…`, `infra/…`), commit and push to them, run every tool and test, and open PRs to main.
 - **Never:** commit paper PDFs, data, secrets, API keys or the owner's email (`Papers/Own_work/` is git-ignored); force-push,
   rewrite history or delete branches you don't own; touch another department's folder or branch without HQ.
-- Commit meaningful states often (they are your restore points). Read `Archive/Theory_work/Wave3/HOLDS.md` before each
-  checkpoint, launch or freeze.
-- Each department keeps `DECISIONS.md` and `LOG.md` in its folder; HQ keeps `HQ_DECISIONS.md` and `HQ_NOW.md`.
+- Commit meaningful states often (they are your restore points). Read the holds in
+  `Docs/HQ/OWLS_HANDOFF/HANDOFF_OWLS_2026-12.md` before each checkpoint, launch or freeze.
+- Each department keeps `DECISIONS.md` and `LOG.md` in its folder; HQ keeps `Docs/HQ/HQ_DECISIONS.md`.
 
 ## 6. Compute (NOTS and Owls)
 

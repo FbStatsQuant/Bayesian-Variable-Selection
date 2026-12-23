@@ -57,7 +57,6 @@ No network access is needed at configure or build time.
 
 ```sh
 git clone https://github.com/FbStatsQuant/Bayesian-Variable-Selection.git && cd Bayesian-Variable-Selection
-git checkout exp/P1M-engine          # or the release tag, once there is one
 cmake -S Sampler/engine_v4 -B build -DCMAKE_BUILD_TYPE=Release -DV4_TESTS=OFF -DV4_ISLAND_ISA=x86-64-v3
 make -C build -j3 smcbvs4
 build/smcbvs4 version

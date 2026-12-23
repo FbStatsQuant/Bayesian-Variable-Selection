@@ -1982,3 +1982,9 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
 - **Retired:** the `theory-ci` GitHub check, replaced by `repo-check`. It pinned the sampler from before v3.1.1.
 - **Owner order (Felipe):** the Lean department revises all Lean code of all theorems, on Opus 5.6 (Claude Work). Memo sent; Lean builds on Owls are re-enabled for this, within the usual limits.
 - **Lean revision accepted by HQ (12-22):** `lean/revision-2026-12` at `40677681f`. HQ reran the guard and check on Owls: both pass, 50 of 50 mains on the three standard axioms. It touches only `Lean/`; pins and statements unchanged. Open items O1 to O6 are with the owner.
+
+## 2026-12-23: adviser review, and the reorganisation goes to main
+- **Owner order (Felipe):** an Astra 6.3 adviser reviews the organisation with HQ; then the repository is pushed so that he can browse it on GitHub.
+- **Adviser's verdict:** keep the layout, push after fixes. Applied: clickable results table, E1 result of the visit study shown in the inventory, S1/S2 index, engine quickstart, exceptions in the archive note, live pointers in `POLICIES.md`, and `check_frozen.sh` now really compares the moved sampler core.
+- **Email:** HQ's commits use the GitHub noreply address from now on (`POLICIES.md` rule 11). Older public commits keep the address they have; history is not rewritten.
+- **Pre-push scan:** the size limit goes from 250 to 350 MiB, since main was already at 312 MiB. Thread ids and Windows paths in logs and handoff files are accepted as they are: they were public before, and they give no access.

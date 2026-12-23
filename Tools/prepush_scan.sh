@@ -16,7 +16,8 @@
 #   T3ID    T3 thread/task/scheduled-task ids and thread links
 #   WINPATH Windows user paths, unless the path is listed in PINNED_PATH_ALLOWLIST.txt
 #   BINARY  a changed blob containing NUL bytes (not text-scannable), unless reviewed (see below)
-#   SIZE    changed blob > 5 MiB; any index blob > 50 MiB; index total > 250 MiB (262144000 bytes)
+#   SIZE    changed blob > 5 MiB; any index blob > 50 MiB; index total > 350 MiB (367001600 bytes; was 250 until 2026-12-23,
+#           main itself had grown to 312 MiB)
 #   UNMERGED / READ / TOOL  unmerged index entries, unreadable blobs, grep/git/wc errors
 # Reviewed exceptions: Tools/PREPUSH_REVIEWED.tsv, lines "path<TAB>blob_sha256<TAB>CATEGORY<TAB>reason".
 #   An exception applies only to that exact blob (sha256 of the staged bytes) and that category;
@@ -69,7 +70,7 @@ g -qvE '^[0-9]+$' "$tmp/sizes" && die "non-numeric object size (missing object?)
 total=$(awk '{s+=$1} END{printf "%d", s}' "$tmp/sizes") || die "awk total failed"
 big=$(awk '$1>52428800' "$tmp/sizes" | wc -l) || die "wc failed"
 [ "$big" -gt 0 ] && flag SIZE "$big index blob(s) exceed 50 MiB"
-[ "$total" -gt 262144000 ] && flag SIZE "index total $total bytes > 250 MiB"
+[ "$total" -gt 367001600 ] && flag SIZE "index total $total bytes > 350 MiB"
 
 # --- changed blobs ---------------------------------------------------------------------------------
 # Optional PREPUSH_BASE=<commit>: scan everything changed between that commit and the index

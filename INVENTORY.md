@@ -3,8 +3,8 @@
 What this repository holds, folder by folder (December 2026, after the reorganisation). The front page is
 [`README.md`](README.md); the rules are in [`POLICIES.md`](POLICIES.md).
 
-**Rule of the layout.** Everything in use has one home under `Theory`, `Lean`, `Sampler`, `Experiments`, `Manuscript`
-or `Docs`. Everything else is in `Archive/`, at its old path. The move deleted nothing. For any old path:
+**Rule of the layout.** Everything in use has one home under `Theory`, `Lean`, `Sampler`, `Experiments`, `Manuscript`,
+`Docs` or `Tools`. Everything else is in `Archive/`, at its old path. The move deleted nothing. For any old path:
 
 ```sh
 python3 Tools/where.py Theory_work/Dept/t1/THM1.md      # prints the new path
@@ -15,20 +15,27 @@ to the live work. *archive*: not used. Old paths inside frozen files, records an
 
 ## Results, and where each one lives
 
-| Result | Paper | Theory | Lean main theorems | Evidence |
-|---|---|---|---|---|
-| Theorem 1, fitted density | long draft only | `Theory/results/thm1` | `thm_th_dist*` | |
-| Theorem 2, model selection | SMC (proof also in projection) | `Theory/results/thm2` | `thm_th_select` | `Experiments/S1S2` |
-| Corollary 1, fixed effects | long draft only | `Theory/results/thm2` | `cor_fixed_effects` | |
-| Theorem 3, misspecified errors | projection | `Theory/results/thm3_cor2` | `thm_mis` | |
-| Corollary 2, many settings | long draft only | `Theory/results/thm3_cor2` | `cor_many_*` | |
-| Corollary 2G, Parts 1 and 2 | projection | `Theory/results/cor2g` | `cor2g_part1_*`, `cor2g_part2_*` | |
-| Corollary 3, coefficients | projection (Part I) | `Theory/results/cor3` | `cor_coef_*` | |
-| Theorem 4, the sampler's estimates | SMC | `Theory/results/thm4` | `thm_smc_*` | |
-| Theorem 5, reaching the target model | SMC | `Theory/results/thm5` | `thm_bridge_*`, `rem_search*` | `Experiments/visit_study` |
-| Corollary 4, visiting the target model | SMC | `Theory/results/thm5` | `cor_visit` | `Experiments/visit_study` |
+| Result | Paper | Statement and proof | Lean | Proof in the long draft | Simulations |
+|---|---|---|---|---|---|
+| Theorem 1, fitted density | long draft only | [THM1](Theory/results/thm1/THM1.md) | `thm_th_dist*` in [ThmD](Lean/SmcBvs/ThmD/Proof.lean) | [A1](Manuscript/jrssb_draft/appendix/A1_thm1.tex) |  |
+| Theorem 2, model selection | SMC (proof also in projection) | [THM2](Theory/results/thm2/THM2.md) | `thm_th_select` in [ThmS](Lean/SmcBvs/ThmS/Proof.lean) | [A2](Manuscript/jrssb_draft/appendix/A2_thm2.tex) | [S1/S2 simulations](Experiments/S1S2/README.md) |
+| Corollary 1, fixed effects | long draft only | [THM2](Theory/results/thm2/THM2.md) | `cor_fixed_effects` in [ThmS](Lean/SmcBvs/ThmS/Proof.lean) | [A2](Manuscript/jrssb_draft/appendix/A2_thm2.tex) |  |
+| Theorem 3, misspecified errors | projection | [THM3](Theory/results/thm3_cor2/THM3.md) | `thm_mis` in [ThmM](Lean/SmcBvs/ThmM/Proof.lean) | [A3](Manuscript/jrssb_draft/appendix/A3_thm3.tex) |  |
+| Corollary 2, many settings | long draft only | [THM3](Theory/results/thm3_cor2/THM3.md) | `cor_many_*` in [Cor2](Lean/SmcBvs/Cor2/Proof.lean) | [A3](Manuscript/jrssb_draft/appendix/A3_thm3.tex) |  |
+| Corollary 2G, Parts 1 and 2 | projection | [COR2G](Theory/results/cor2g/COR2G.md) | `cor2g_part1_*`, `cor2g_part2_*` in [Cor2G](Lean/SmcBvs/Cor2G/Proof.lean) | [A4 part 1](Manuscript/jrssb_draft/appendix/A4_cor2g_part1.tex), [part 2](Manuscript/jrssb_draft/appendix/A4_cor2g_part2.tex) |  |
+| Corollary 3, coefficients | projection (Part I) | [COR3](Theory/results/cor3/COR3.md) | `cor_coef_*` in [Cor3](Lean/SmcBvs/Cor3/Proof.lean) | [A5](Manuscript/jrssb_draft/appendix/A5_cor3.tex) |  |
+| Theorem 4, the sampler's estimates | SMC | [THM4](Theory/results/thm4/THM4.md) | `thm_smc_*` in [Thm4](Lean/SmcBvs/Thm4/Proof.lean) | [A6](Manuscript/jrssb_draft/appendix/A6_thm4.tex) |  |
+| Theorem 5, reaching the target model | SMC | [THM5](Theory/results/thm5/THM5.md) | `thm_bridge_*`, `rem_search*` in [Thm5](Lean/SmcBvs/Thm5/Proof.lean) | [A7](Manuscript/jrssb_draft/appendix/A7_thm5.tex) | [visit study](Experiments/visit_study/analysis/T5_RESULTS_REPORT.md) (see note) |
+| Corollary 4, visiting the target model | SMC | [THM5](Theory/results/thm5/THM5.md) | `cor_visit` in [Thm5](Lean/SmcBvs/Thm5/Proof.lean) | [A7](Manuscript/jrssb_draft/appendix/A7_thm5.tex) | [visit study](Experiments/visit_study/analysis/T5_RESULTS_REPORT.md) (see note) |
 
 "Long draft only" means that the result is a headline of neither paper; its proof may still be used in an appendix.
+
+All statements as the paper reads them are in [`04_main_results.tex`](Manuscript/jrssb_draft/sections/04_main_results.tex).
+
+- **Which sampler.** Theorems 4 and 5 are about the reference sampler v3.1.1, [`Sampler/core`](Sampler/README.md). Theorem 4
+  covers its primary estimates, not full enumeration, list-renormalised inclusion probabilities or the large-p engine `smcbvs4`.
+- **Note on the visit study.** Its main criterion (E1) was **not passed**: five of the six main cells pass, and the cell
+  n = 200, p = 10^4, SNR 2 fails. There, three fits stopped at the 72 h limit count as misses, and one finished fit is a real miss.
 
 ## Folders
 
@@ -70,11 +77,11 @@ to the live work. *archive*: not used. Old paths inside frozen files, records an
 | `Sampler/tests` | 22 | live | regression tests of the core |
 | `Sampler/README.md` | 1 | live | index |
 
-### Experiments (2,192 files)
+### Experiments (2,193 files)
 
 | Path | Files | Status | What |
 |---|--:|---|---|
-| `Experiments/S1S2` | 72 | live | main simulation study (16 + 120 settings, 6 methods): generator, harness, Slurm scripts |
+| `Experiments/S1S2` | 73 | live | main simulation study (16 + 120 settings, 6 methods): generator, harness, Slurm scripts |
 | `Experiments/S1S2/paper_tables` | 31 | live | scripts, tables and figures made from the S1/S2 records |
 | `Experiments/S1S2/brief_tables` | 5 | record | tables of the advisor brief, and the script that makes them |
 | `Experiments/P1M_S1` | 42 | record | data, scoring and operations code of the p = 10^6 test |
@@ -157,8 +164,10 @@ to the live work. *archive*: not used. Old paths inside frozen files, records an
 - The two paper drafts are not in Git, because this repository is public.
 - Lean: all 50 main theorems build and pass (revision of 2026-12-22, [`Lean/REVISION_2026-12.md`](Lean/REVISION_2026-12.md)). Its open items O1 to O11 are listed there; O1 and O2 are two missing examples.
 - The October campaign's checksum script reports one failure (22 of 23 pass). It was there before the move: that block
-  lists the v2.1 sampler, and the live one is v3.1.1.
+  lists the v2.1 sampler, and the live one is v3.1.1. `Tools/check_frozen.sh` checks that it is still the same 10 files.
 - `Sampler/core` is the tagged method `method-v3.1.1-listpip` plus visit logging (off by default), so it is not
   byte-identical to the tag.
+- Some copies are intentional: engine tests and engineering snapshots keep the exact files they were run with, and the
+  long draft carries its own tables. The live sampler is only `Sampler/core`, the live engine only `Sampler/engine_v4`.
 
-The folder tables are made by `python3 Tools/inventory.py --write`; `--check` finds files that nobody described.
+The folder tables are made by `python3 Tools/inventory.py --write`; `--check` finds files that nobody described and tables that are out of date.
