@@ -18,7 +18,8 @@
 #                                             or  Lean/scripts/owls_build.sh --file <x.lean>
 #   --file  one `lake env lean <x.lean>` instead of the guard and the check, under the same queue, CPUs, memory cap,
 #           watchdog and start checks. The file must lie inside this checkout. It is checked against the oleans that
-#           exist (nothing is built or written), so build first when an imported module has changed.
+#           exist (nothing is built or written), so build first when an imported module has changed. The option
+#           autoImplicit=false of lakefile.toml is passed; a `sorry` is only a warning here, so PASS does not exclude it.
 # Log: $OWLS_LEAN/logs/<checkout>-<yyyymmdd-hhmmss>.out (also on stdout). Exit: 0 pass, 1 fail, 3/4 Mathlib not
 # usable, 5 no memory headroom (gave up waiting), 6 paced down (rerun later), 7 killed by the memory watchdog.
 set -uo pipefail
@@ -135,9 +136,9 @@ case $rc in
 esac
 
 if [[ $MODE == file ]]; then
-  step "lake env lean ${FILE#"$(realpath "$ROOT/..")"/}" lake env lean "$FILE"; F=$?
+  step "lake env lean ${FILE#"$(realpath "$ROOT/..")"/}" lake env lean -DautoImplicit=false "$FILE"; F=$?
   (( F == 6 || F == 7 )) && exit "$F"
-  say "SUMMARY $CO $(git rev-parse --short HEAD) file=$( (( F == 0 )) && echo PASS || echo FAIL) (exit $F)"
+  say "SUMMARY $CO $(git rev-parse --short HEAD) file=$( (( F == 0 )) && echo "PASS (no error; sorry not excluded)" || echo FAIL) (exit $F)"
   (( F == 0 )); exit
 fi
 

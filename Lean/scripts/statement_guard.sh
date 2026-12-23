@@ -13,12 +13,13 @@
 #              baseline time, files.sha256) -> WARN when the elaborated check (3) runs (it is authoritative for
 #              them); FAIL in --text-only mode.
 #   2. headers the source text of each main's signature (`theorem <name>` up to its `:=`), wherever the main now
-#              lives under SmcBvs/ (if helper modules restate it, the copy in a Proof.lean) -> FAIL on any change.
+#              lives under SmcBvs/ (for `all`, if helper modules restate it, the copy in a Proof.lean) -> FAIL on any change.
 #   3. elab    the elaborated statement closure: every constant of this library reachable from the mains' types
 #              (types of all of them, bodies of definitions, constructors of structures), with its kind, defining
 #              module, Expr hash and pretty-printed type (for definitions also the hash of the body and the library
 #              constants it uses) -> FAIL on any change, except that the defining module of a constant may move
-#              (reported as INFO). "Of this library" means: name under SmcBvs.* for `six` (its original rule);
+#              (reported as INFO; a private name contains its module, so moving a private constant is a FAIL).
+#              "Of this library" means: name under SmcBvs.* for `six` (its original rule);
 #              declared in a module of SmcBvs for `all`, so private names and other namespaces are included.
 # Last, 4. agree: every entry of the baseline `six` occurs, unchanged, in the baseline `all`.
 # Every difference is printed (file diff against the baseline tag when git has it, unified diff of the dump).
@@ -27,8 +28,9 @@
 #   --text-only            steps 1, 2 and 4 only (no Lean needed; seconds)
 #   --no-build             step 3 without `lake build` first (the oleans must already be current)
 #   --record-all <commit>  (Lean Dept only; no Lean needed) write the baseline `all` from the dump of the last full run
-#                          and exit. Refuses if a baseline exists, if the sources differ from <commit>, or if the
-#                          dump was not made from these sources right after a successful build.
+#                          and exit. Refuses if a baseline exists, if the sources or check.sh differ from <commit>, if
+#                          the dump was not made from these sources right after a successful build, if a main is
+#                          not found exactly once, or if the baseline `six` does not occur unchanged in the dump.
 # The baseline `six` is never rewritten (at 88e6d501 only its lakefile.toml hash was refreshed: a comment changed).
 # Builds use the same CPU policy as check.sh (nice; taskset 0-7 off Slurm; SMC_LEAN_CPUSET overrides, set by
 # owls_build.sh only). Exit 0 = PASS, 1 = FAIL, 2 = usage/setup error.
@@ -53,6 +55,7 @@ BASE_six="tasks/SHORT/guard"
 BASE_all="tasks/REVISION_2026-12/guard_all"
 MAINS_six=(thm_th_dist thm_th_dist_window thm_th_dist_density thm_th_dist_window_density thm_th_select cor_fixed_effects)
 mapfile -t MAINS_all < <(grep -E '^MAINS=\(' scripts/check.sh | grep -oE '"SmcBvs\.[^"]+"' | sed 's/^"SmcBvs\.//; s/"$//')
+[[ "$(grep -cE '(^|[^A-Za-z_])MAINS\+?=' scripts/check.sh)" == 1 ]] || { echo "statement_guard: scripts/check.sh must set MAINS on exactly one line"; exit 2; }
 (( ${#MAINS_all[@]} > 0 )) || { echo "statement_guard: no MAINS line found in scripts/check.sh"; exit 2; }
 
 # Select a set: MAINS (names without SmcBvs.), BASE (baseline folder), BASE_REF (git ref the baseline was taken at),
@@ -75,12 +78,13 @@ fail() { echo "FAIL: $*"; FAIL=1; }
 warn() { echo "WARN: $*"; WARN=1; }
 sha() { sha256sum "$1" | cut -d' ' -f1; }
 
-# Files with a theorem named like main $1. If helper modules restate it (Thm 5: SmcBvs.T5.<name>), keep Proof.lean.
+# Files with a theorem named like main $1. Set `all`: if helper modules restate it (Thm 5: SmcBvs.T5.<name>), keep the
+# copy in a Proof.lean. Set `six`: every copy counts, so a second one is a FAIL.
 main_files() {
   local hits proofs
   hits=$(grep -rlE "^((private|protected|nonrec) +)*theorem +(SmcBvs\.)?$1( |$)" SmcBvs --include='*.lean' | sort)
   proofs=$(grep -E '/Proof\.lean$' <<< "$hits")
-  if (( $(grep -c . <<< "$hits") > 1 )) && [[ -n "$proofs" ]]; then hits="$proofs"; fi
+  if [[ "$SET" == all ]] && (( $(grep -c . <<< "$hits") > 1 )) && [[ -n "$proofs" ]]; then hits="$proofs"; fi
   [[ -n "$hits" ]] && echo "$hits"
 }
 # Signature text of each main: from `theorem <name>` (column 0, optional modifiers) to the first `:=`, whitespace
@@ -105,9 +109,11 @@ source_id() {
 
 # Elaborated closure dumps of both sets, in one Lean run (meta program generated here; never committed as a .lean
 # file). Writes .lake/check/elab_now_{six,all}.txt, and elab_now.id: source_id, and whether this run built first.
+# $1 = source_id taken before the build, so sources edited during the build are never taken for the built ones.
 dump() {
   mkdir -p .lake/check
-  local six all id; id="$(source_id)"
+  local six all id="$1"
+  [[ "$(source_id)" == "$id" ]] || { echo "   the sources changed during the build"; return 1; }
   six=$(printf '`SmcBvs.%s, ' "${MAINS_six[@]}"); all=$(printf '`SmcBvs.%s, ' "${MAINS_all[@]}")
   cat > .lake/check/StatementGuard.lean <<EOF
 import SmcBvs
@@ -196,19 +202,32 @@ EOF
   echo "$id built=$(( ! NO_BUILD ))" > .lake/check/elab_now.id
 }
 
+# One line per constant of a dump: "### <name> [<kind>]", a tab, then the rest of its entry without the module.
+entries() { awk '/^#( |$)/{next} /^### /{if (e!="") print e; e=$0 "\t"; next} /^module: /{next} NF{e=e " | " $0} END{if (e!="") print e}' "$1"; }
+# Entries of the baseline `six` that are missing or different in the dump $1 and the signatures $2 (none = agreement).
+disagree() {
+  comm -23 <(entries "$BASE_six/elab.txt" | sort) <(entries "$1" | sort) | cut -f1
+  comm -23 <(paste - - < "$BASE_six/headers.txt" | sort) <(paste - - < "$2" | sort) | cut -f1 | sed 's/^==/signature of/'
+}
+
 # ------------------------------------------------------------------------------------------- record baseline `all`
 if [[ -n "$RECORD" ]]; then
   use_set all
   die() { echo "statement_guard --record-all: $*"; exit 2; }
   [[ -e "$BASE" ]] && die "Lean/$BASE exists; a baseline is not overwritten"
   commit="$(git rev-parse -q --verify "$RECORD^{commit}")" || die "no commit $RECORD"
-  git diff --quiet "$commit" -- "${PINS[@]}" SmcBvs SmcBvs.lean || die "the Lean sources differ from $commit"
-  [[ -z "$(git status --porcelain --untracked-files=all -- SmcBvs)" ]] || die "SmcBvs/ has uncommitted or untracked files"
+  git diff --quiet "$commit" -- "${PINS[@]}" SmcBvs SmcBvs.lean scripts/check.sh || die "the Lean sources or scripts/check.sh differ from $commit"
+  [[ -z "$(git status --porcelain --untracked-files=all --ignored -- SmcBvs)" ]] || die "SmcBvs/ has uncommitted, untracked or ignored files"
   [[ -s "$NOW" && "$(cat .lake/check/elab_now.id 2> /dev/null)" == "$(source_id) built=1" ]] ||
     die "no dump of these sources made after a build; run the guard (not --no-build, not --text-only) first"
+  headers > .lake/check/headers_all.txt
+  bad="$(grep -B1 '^<' .lake/check/headers_all.txt)" && die "signature not readable: $bad"
+  [[ -s "$BASE_six/elab.txt" && -s "$BASE_six/headers.txt" ]] || die "missing baseline Lean/$BASE_six"
+  bad="$(disagree "$NOW" .lake/check/headers_all.txt)"
+  [[ -z "$bad" ]] || die "these entries of the baseline \`six\` are missing or different now:"$'\n'"$bad"
   mkdir -p "$BASE"
   cp "$NOW" "$BASE/elab.txt"
-  headers > "$BASE/headers.txt"
+  cp .lake/check/headers_all.txt "$BASE/headers.txt"
   # modules hosting non-theorem constants of the closure (definitions, structures, constructors)
   mapfile -t DEFMODS < <(awk '/^### /{k=$NF} /^module: /{if (k!="[theorem]") print $2}' "$BASE/elab.txt" | sort -u)
   { for f in "${PINS[@]}"; do echo "$(sha "$f")  $f  strict"; done
@@ -265,9 +284,6 @@ check_elab() { # step 3 for the selected set; needs $NOW
   return 0
 }
 
-# One line per constant of a dump: "### <name> [<kind>]", a tab, then the rest of its entry without the module.
-entries() { awk '/^#( |$)/{next} /^### /{if (e!="") print e; e=$0 "\t"; next} /^module: /{next} NF{e=e " | " $0} END{if (e!="") print e}' "$1"; }
-
 for s in six all; do
   use_set "$s"
   for f in BASELINE_INFO files.sha256 headers.txt elab.txt; do
@@ -284,7 +300,7 @@ SETS=(six); [[ -e "$BASE_all" ]] && SETS=(six all)
 for s in "${SETS[@]}"; do use_set "$s"; check_text; done
 
 if (( ! TEXT_ONLY )); then
-  ok=1
+  ok=1; ID0="$(source_id)"
   if (( ! NO_BUILD )); then
     echo "== guard: lake build ..."
     if ! "${RUN[@]}" lake build > .lake/guard_build.log 2>&1; then
@@ -292,22 +308,23 @@ if (( ! TEXT_ONLY )); then
     fi
   fi
   if (( ok )); then
-    if dump; then for s in "${SETS[@]}"; do use_set "$s"; check_elab; done; else fail "could not produce the elaborated dump"; fi
+    if dump "$ID0"; then for s in "${SETS[@]}"; do use_set "$s"; check_elab; done; else fail "could not produce the elaborated dump"; fi
   fi
 fi
 
 if [[ -e "$BASE_all" ]]; then
   echo "== guard 4. the two baselines agree on the six mains"
-  if miss=$(comm -23 <(entries "$BASE_six/elab.txt" | sort) <(entries "$BASE_all/elab.txt" | sort) | cut -f1) && [[ -z "$miss" ]] &&
-      [[ -z "$(comm -23 <(paste - - < "$BASE_six/headers.txt" | sort) <(paste - - < "$BASE_all/headers.txt" | sort))" ]]; then
+  miss="$(disagree "$BASE_all/elab.txt" "$BASE_all/headers.txt")"
+  if [[ -z "$miss" ]]; then
     echo "   $(grep -c '^### ' "$BASE_six/elab.txt") constants and ${#MAINS_six[@]} signatures occur unchanged in the baseline \`all\`"
   else
-    fail "entries of the baseline \`six\` missing or different in the baseline \`all\`:"; sed 's/^/      /' <<< "${miss:-(signatures)}"
+    fail "entries of the baseline \`six\` missing or different in the baseline \`all\`:"; sed 's/^/      /' <<< "$miss"
   fi
 fi
 
 echo "== guard result"
 if (( FAIL )); then echo "STATEMENT GUARD FAILED"; exit 1; fi
 (( WARN )) && echo "(warnings above are informational: the elaborated closure is identical)"
-if (( TEXT_ONLY )); then echo "STATEMENT GUARD PASSED (text only)"; else echo "STATEMENT GUARD PASSED"; fi
+if (( TEXT_ONLY )); then echo "STATEMENT GUARD PASSED (text only)"; elif (( NO_BUILD )); then echo "STATEMENT GUARD PASSED (no build: valid only if the oleans are current)"
+else echo "STATEMENT GUARD PASSED"; fi
 exit 0
