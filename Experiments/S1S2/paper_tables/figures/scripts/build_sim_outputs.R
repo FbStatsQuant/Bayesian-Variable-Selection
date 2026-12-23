@@ -558,7 +558,7 @@ num("S2.smcbvs.eflag_types", paste(sprintf("%s: %d", names(table(E[grepl("^S2", 
                                            table(E[grepl("^S2", stratum) & eflag_any == TRUE]$eflags)), collapse = "; "))
 
 # ---- software versions, from the first JSON record of each method ----
-for (m in METHODS) { f <- S2DATA[method == m & setting_id == "S2_001" & rep == 1]$file; f <- ifelse(startsWith(f, "/"), f, paste0(ENG, f))
+for (m in METHODS) { f <- S2DATA[method == m & setting_id == "S2_001" & rep == 1]$file; f <- rec_path(f)
   j <- fromJSON(f, simplifyVector = FALSE)
   num(sprintf("version.%s", m), sprintf("%s %s", j$software$name, j$software$version), sub(" \\(.*", "", j$R_version)) }
 

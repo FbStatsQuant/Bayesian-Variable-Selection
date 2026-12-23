@@ -17,7 +17,7 @@
 suppressPackageStartupMessages({ library(data.table); library(jsonlite) })
 
 # Location of the Engineering outputs: the environment variable SMCBVS_ENG_DIR if set, otherwise the first of the
-# relative locations below (paths from Docs/Writing/paper_smcbvs in the main clone and in a worktree under _wt/).
+# relative locations below (paths from Experiments/S1S2/paper_tables in the main clone and in a worktree under _wt/).
 eng_dir <- function() {
   e <- Sys.getenv("SMCBVS_ENG_DIR", "")
   cand <- if (nzchar(e)) e else c("../../../_local/engineering", "../../../../../_local/engineering")
@@ -27,6 +27,9 @@ eng_dir <- function() {
 }
 ENG  <- eng_dir()
 REP  <- paste0(ENG, "reports/S1S2/")
+# Record tables may hold the absolute path of the machine or clone that wrote them; the part after
+# _local/engineering/ is what identifies the file.
+rec_path <- function(f) paste0(ENG, sub("^.*/_local/engineering/", "", f))
 SRC <- list(
   s1_records   = paste0(REP, "S1_comparison_final_records.tsv"),     # FINAL, reps 1-100, 6 methods
   s1_permethod = paste0(REP, "S1_comparison_final_permethod.tsv"),
@@ -92,7 +95,7 @@ load_s2 <- function(f = SRC$s2_records, n_methods = 6L) {
 wall_times <- function(d, cache_dir, tag) {
   f <- file.path(cache_dir, sprintf("wall_%s.tsv", tag))
   if (file.exists(f)) return(fread(f))
-  files <- ifelse(startsWith(d$file, "/"), d$file, paste0(ENG, d$file))
+  files <- rec_path(d$file)
   w <- vapply(files, function(x) {
     r <- tryCatch(fromJSON(x, simplifyVector = FALSE)$wall_sec_harness, error = function(e) NULL)
     if (is.null(r)) NA_real_ else as.numeric(r)
@@ -119,7 +122,7 @@ smc_summaries <- function(d, cache_dir, tag) {
   f <- file.path(cache_dir, sprintf("smcsum_%s.tsv", tag))
   if (file.exists(f)) return(fread(f))
   d <- d[method == "smcbvs"]
-  files <- ifelse(startsWith(d$file, "/"), d$file, paste0(ENG, d$file))
+  files <- rec_path(d$file)
   L <- lapply(files, function(x) { j <- fromJSON(x, simplifyVector = FALSE); s <- j$summary
     w <- as.character(unlist(s$engine_warnings)); tr <- sub("^calibration_trigger:", "", w[startsWith(w, "calibration_trigger:")])
     data.table(escalated = isTRUE(s$escalated), min_ess_over_N = as.numeric(s$min_ess_over_N), eflag_any = isTRUE(s$eflag_any),
@@ -179,7 +182,7 @@ load_s2_asi <- function(pf) {
 json_wall_md5 <- function(d, cache_dir, tag) {
   f <- file.path(cache_dir, sprintf("wallmd5_%s.tsv", tag))
   if (file.exists(f)) return(fread(f))
-  files <- ifelse(startsWith(d$file, "/"), d$file, paste0(ENG, d$file))
+  files <- rec_path(d$file)
   L <- lapply(files, function(x) { j <- fromJSON(x, simplifyVector = FALSE)
     data.table(wall_sec = as.numeric(j$wall_sec_harness), data_md5 = as.character(j$data_md5)) })
   out <- cbind(d[, .(setting_id, rep, method)], rbindlist(L))
@@ -197,7 +200,7 @@ fmt_na <- function(fmt, v) ifelse(is.na(v), "--", sprintf(fmt, v))
 json_runtime <- function(d, cache_dir, tag) {
   f <- file.path(cache_dir, sprintf("runtime_%s.tsv", tag))
   if (file.exists(f)) return(fread(f))
-  files <- ifelse(startsWith(d$file, "/"), d$file, paste0(ENG, d$file))
+  files <- rec_path(d$file)
   r <- vapply(files, function(x) {
     v <- tryCatch(fromJSON(x, simplifyVector = FALSE)$runtime_sec, error = function(e) NULL)
     if (is.null(v)) NA_real_ else as.numeric(v) }, 0)
