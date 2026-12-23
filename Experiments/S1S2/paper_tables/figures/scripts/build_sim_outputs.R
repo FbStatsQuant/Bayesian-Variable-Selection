@@ -1,7 +1,7 @@
 # build_sim_outputs.R -- builds every figure, table and quoted number of Sections 2 and 4 (S1/S2 simulations).
 # Owner: Writing Department, Task Lead 2.
 #
-# Run from Docs/Writing/paper_smcbvs on Owls:
+# Run from Experiments/S1S2/paper_tables on Owls:
 #   OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 Rscript figures/scripts/build_sim_outputs.R <cache_dir>
 # <cache_dir> is a private, untracked scratch folder for the caches of JSON fields (wall time, run summaries);
 # default ../../../.rc_tmp/lead2_r1/cache. The caches are rebuilt from the JSON records when absent.

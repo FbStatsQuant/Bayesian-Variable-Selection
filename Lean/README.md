@@ -44,7 +44,7 @@ the old `Lean/BVSCert` stub, which this project replaces; same pin as the BNP Le
 | `SmcBvs/Size/Tail.lean` | (planned) size tail inside Lemma X, cutoff mₙ(t) | `X.md` X4(a); L-SIZE |
 | `SmcBvs/Probability/*.lean` | (planned) Gaussian, χ²/Gamma, sub-exponential tools (replace old axioms G1, P1–P4) | — |
 | `SmcBvs/LinAlg/Spectral.lean` | (planned) smoother, determinant ratios, interlacing | [P1] lem:spec; L-SCORE(1) |
-| `SmcBvs/ThmD/Proof.lean` | (planned) PROOF.md §3–§6 assembly | `Theory_work/Dept/wave2/D/PROOF.md` |
+| `SmcBvs/ThmD/Proof.lean` | (planned) PROOF.md §3–§6 assembly | `Archive/Theory_work/Dept/wave2/D/PROOF.md` |
 | `scripts/check.sh` | build + audits | — |
 
 ## Assumption ↔ hypothesis table

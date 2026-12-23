@@ -46,9 +46,9 @@
 
 ## (e) Startup checklist on Owls
 1. `cd ~/SMC-owls && git fetch && git log --oneline -1 origin/main`. Confirm main includes a702f930. The page count after Writing's later JRSS-B style rewrite is Writing's figure, not 169.
-2. Read this file, `Docs/HQ/OWLS_HANDOFF/HANDOFF_OWLS_2026-12.md` and `Docs/HQ/DECISIONS.md`. Read the copied memory notes named in (c).
+2. Read this file, `Docs/HQ/OWLS_HANDOFF/HANDOFF_OWLS_2026-12.md` and `Archive/Docs/HQ/DECISIONS.md`. Read the copied memory notes named in (c).
 3. Records, for context only:
-   - `Theory_work/Dept/p1b/BRIEF.md`;
-   - the per-pod records in `Theory_work/Dept/p1b/*/` (HANDOFF, STEP_MAP and LEAN_CORRESPONDENCE files);
-   - `Theory_work/Dept/t5/evidence/analysis/T5_RESULTS_REPORT.md`.
+   - `Archive/Theory_work/Dept/p1b/BRIEF.md`;
+   - the per-pod records in `Archive/Theory_work/Dept/p1b/*/` (HANDOFF, STEP_MAP and LEAN_CORRESPONDENCE files);
+   - `Experiments/visit_study/analysis/T5_RESULTS_REPORT.md`.
 4. Start nothing until HQ schedules an item from the queue in (b). When it does, staff as in (a), with Fables on CP.

@@ -51,7 +51,7 @@ it, this handbook wins. Changes from v1: `POLICIES_CHANGES.md`.
   Current setting: `HQ_NOW.md`.
 - **Departments:** Theory (theorems, assumptions, proofs, Lean code until a Lean department exists), Engineering (the
   engine, simulation campaigns, compute crews), Writing (chapter and paper). A Lean department may be added later.
-  Current priorities, roster and account allocation: `Theory_work/Wave3/HQ_NOW.md`.
+  Current priorities, roster and account allocation: `Archive/Theory_work/Wave3/HQ_NOW.md`.
 - **Peer company:** BNP Lean HQ. It shares Owls, NOTS and the Codex account; coordinate with it only through HQ.
 - **Owner away:** HQ runs operations fully and decides operational matters itself. Owner-reserved items (paper claims,
   account changes, large compute campaigns, department Fable/Astra requests) are queued for him.
@@ -105,7 +105,7 @@ A specific owner order for a task (for example a one-round Fable + Astra review)
 
 ## 4. Science rules
 
-- Readable headline theorems: the statement alone must be clear (`Theory_work/Wave3/PROGRAM.md`, Readability).
+- Readable headline theorems: the statement alone must be clear (`Archive/Theory_work/Wave3/PROGRAM.md`, Readability).
 - All results are asymptotic; this is never framed as a limitation.
 - Theorems are design-agnostic and about the method as coded. An engineered variant documents every change, is
   validated against the coded method on shared runs, and is presented as a variant.
@@ -121,7 +121,7 @@ A specific owner order for a task (for example a one-round Fable + Astra review)
   `writing/…`, `lean/…`, `infra/…`), commit and push to them, run every tool and test, and open PRs to main.
 - **Never:** commit paper PDFs, data, secrets, API keys or the owner's email (`Papers/Own_work/` is git-ignored); force-push,
   rewrite history or delete branches you don't own; touch another department's folder or branch without HQ.
-- Commit meaningful states often (they are your restore points). Read `Theory_work/Wave3/HOLDS.md` before each
+- Commit meaningful states often (they are your restore points). Read `Archive/Theory_work/Wave3/HOLDS.md` before each
   checkpoint, launch or freeze.
 - Each department keeps `DECISIONS.md` and `LOG.md` in its folder; HQ keeps `HQ_DECISIONS.md` and `HQ_NOW.md`.
 
@@ -185,13 +185,13 @@ Engineering runs the cleaning and transfer crews.
 ## 9. Other binding documents
 
 Where they conflict with this handbook, this handbook wins.
-- `Theory_work/Wave3/PROGRAM.md`: goals and readability.
-- `Theory_work/Wave3/PROTOCOL_v4.md`: the theory pipeline (statement lock, checkpoints CP1–CP3, HQ acceptance). Its
+- `Archive/Theory_work/Wave3/PROGRAM.md`: goals and readability.
+- `Archive/Theory_work/Wave3/PROTOCOL_v4.md`: the theory pipeline (statement lock, checkpoints CP1–CP3, HQ acceptance). Its
   council rules are replaced by §3 here.
-- `Theory_work/INFRA/LIFECYCLE.md` and `Theory_work/INFRA/README.md`: claim registry and its tools.
+- `Archive/Theory_work/INFRA/LIFECYCLE.md` and `Archive/Theory_work/INFRA/README.md`: claim registry and its tools.
 - Department protocol variants (`<dept folder>/PROTOCOL.md`): each lists its deviations and needs HQ's approval. On
   any conflict (e.g. an old NOTS or Owls cap, two-seat councils) this handbook wins until the variant is updated. No
   variant may remove independent review, restore points, the decision log, honest status labels, the escalation rules
   or the compute rules.
-- Department briefs: `Theory_work/Dept/BRIEF.md`, `Docs/Experiments/P1M/BRIEF.md`, `Docs/Writing/BRIEF.md`,
+- Department briefs: `Theory/dept/BRIEF.md`, `Docs/Engineering/P1M/BRIEF.md`, `Docs/Writing/BRIEF.md`,
   `Lean/BRIEF.md`; each task has its own `BRIEF.md`.

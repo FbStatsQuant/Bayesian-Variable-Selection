@@ -1,0 +1,28 @@
+name: repo-check
+# Layout and integrity checks of the live repository. The old theory registry check is frozen in
+# Archive/.github/workflows/theory-ci.yml (last green run: commit ece0dc14, 2026-12-10).
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - name: Inventory covers every tracked file and is up to date
+        run: python3 Tools/inventory.py --check
+      - name: Links in the live documents resolve
+        run: python3 Tools/check_links.py
+      - name: No file was lost in the 2026-12 reorganisation
+        run: python3 Tools/where.py --verify
+      - name: October campaign and methodology checksums
+        run: sh Tools/check_frozen.sh

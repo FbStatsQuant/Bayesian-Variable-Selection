@@ -8,7 +8,7 @@ Old paths in Lean comments, signed theory texts and frozen records were left as 
 """
 import subprocess, sys
 
-TAG = "pre-unify-2026-12-22"
+TAG = "88e6d501"   # main before the move; also the local tag pre-unify-2026-12-22
 D = "Theory_work/Dept/"
 # (old prefix, new prefix), first match wins. A prefix ending in "/" is a folder; anything else is one file.
 RULES = [
@@ -24,6 +24,7 @@ RULES = [
     ("Docs/Writing/paper_smcbvs/figures/", "Experiments/S1S2/paper_tables/figures/"),
     ("Docs/Writing/advisor_brief/scripts/build_brief_tables.R", "Experiments/S1S2/brief_tables/scripts/build_brief_tables.R"),
     ("Docs/Writing/advisor_brief/tables/", "Experiments/S1S2/brief_tables/tables/"),
+    ("Docs/Writing/advisor_brief/figures/", "Experiments/S1S2/brief_tables/figures/"),
     ("Docs/Experiments/", "Docs/Engineering/"),
     ("Papers/Core_bibliography/INDEX.txt", "Docs/Literature/bibliography/INDEX.txt"),
     ("Papers/README.md", "Docs/Literature/bibliography/README.md"),
@@ -40,6 +41,16 @@ RULES = [
     ("Docs/", "Archive/Docs/"), ("Results/", "Archive/Results/"), ("Scripts/", "Archive/Scripts/"),
     ("Theory_work/", "Archive/Theory_work/"),
 ]
+
+
+# folders that were divided: asking for the whole folder prints this note
+SPLIT = {
+    "Scripts/SMC_BVS": "Sampler/ (core, engine_v4, tests); the rest is in Archive/Scripts/SMC_BVS/",
+    "Theory_work/Dept": "Theory/ (signed results, locked statements, department files) and Experiments/visit_study/; "
+                        "the rest is in Archive/Theory_work/Dept/",
+    "Docs/Writing": "Docs/Writing/ (department files); drafts are in Archive/Docs/Writing/, simulation tables in Experiments/S1S2/",
+    "Docs/HQ": "Docs/HQ/ (current); the old HQ files are in Archive/Docs/HQ/",
+}
 
 
 def where(old):
@@ -62,7 +73,8 @@ def main():
     if len(sys.argv) != 2 or sys.argv[1] in ("-h", "--help"):
         print(__doc__); return 2
     if sys.argv[1] != "--verify":
-        new = where(sys.argv[1].lstrip("./") if sys.argv[1].startswith("./") else sys.argv[1])
+        old = sys.argv[1][2:] if sys.argv[1].startswith("./") else sys.argv[1]
+        new = SPLIT.get(old.rstrip("/")) or where(old)
         print(new or "unknown path"); return 0 if new else 1
     now = {}
     for l in git("ls-files", "-s", "-z").split("\0"):

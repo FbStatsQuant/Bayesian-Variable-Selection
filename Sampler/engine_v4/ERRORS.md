@@ -11,7 +11,7 @@ Contents: 1 Reading an error · 2 Exit codes · 3 Statuses and their causes (3.1
 4 Driver and script exits · 5 Failures the engine cannot report · 6 Messages to improve · Appendix A Real runs ·
 Appendix B How the real runs were made
 
-Paths are relative to `Scripts/SMC_BVS/engine_v4/`.
+Paths are relative to `Sampler/engine_v4/`.
 
 ---
 

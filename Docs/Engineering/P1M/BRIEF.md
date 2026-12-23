@@ -8,7 +8,7 @@ The owner, **Felipe**, will talk to you directly in this thread to discuss the d
 partner: concise, with concrete numbers, and with options plus a recommendation. HQ carries every decision with a
 budget or compute impact (core-hours, cluster jobs, new agents beyond your allowance, code changes on `main`).
 
-Repo clone: `/home/fb31/Bayesian-Variable-Selection` (branch `main`). Your folder: `Docs/Experiments/P1M/`. Write
+Repo clone: `/home/fb31/Bayesian-Variable-Selection` (branch `main`). Your folder: `Docs/Engineering/P1M/`. Write
 only there. **Change no git state.** HQ snapshots your folder to branch `exp/P1M` every 15 min.
 
 ## Organization (owner, 2026-11-15)
@@ -36,14 +36,14 @@ not been run. Feasibility comes first. The owner's standing requirements:
 - **All results asymptotic; design-agnostic theorems.** Design families appear only as examples in experiments.
 
 ## What the experiment must support (the theory side)
-Read `Theory_work/Wave3/BRIEFING/theory_status_2026-11-13.pdf` (or the `.tex`) and `Theory_work/Wave3/PROGRAM.md`.
+Read `Archive/Theory_work/Wave3/BRIEFING/theory_status_2026-11-13.pdf` (or the `.tex`) and `Archive/Theory_work/Wave3/PROGRAM.md`.
 The experiment should illustrate the headline results:
 - **Selection.** Reported model = S₀ with probability → 1 (RM/RM2, START/START2, MISR); PIP consistency (SL1/SL2).
 - **NEW, top priority (owner, 2026-11-15): distribution consistency.** Ticket W3-DIST, in progress, is the analogue of
   Song–Liang (2015) Theorems 1–2: posterior Hellinger contraction of the joint (x, y) law at rate about s₀ log p / n.
   Its coded-output form is DIST-C (store-BMA / HPM plug-in / MPM plug-in predictive). Plan metrics for it:
   out-of-sample predictive / Hellinger-type error of the returned output, and its decay in n. Read
-  `Theory_work/Wave3/W3-DIST/STATEMENT.md` (in progress, in this clone) for what the code returns and the candidate
+  `Archive/Theory_work/Wave3/W3-DIST/STATEMENT.md` (in progress, in this clone) for what the code returns and the candidate
   statements.
 - **Strong factors at p ≫ n (D1).** W3-P6 stage 1 (`git show origin/theory/W3-P6:Theory_work/Wave3/W3-P6/...`:
   DESIGN.md, DESIGN_NOTES.md, CHECKPOINT_1.md, LOG.md) decides which factor designs are fair game.
@@ -59,8 +59,8 @@ The experiment should illustrate the headline results:
   - B2-3: redefinition of the cost column;
   - p = 1M with **fixed N per island**: the evidence dispersion at p ≥ 5k does not shrink with N at fixed calibration;
   - **primary PIP**: currently moot (islands agree).
-- `Theory_work/Pause_2026-11/SCALING_DESIGN_v0.md`, `RERUN_SPEC.md`, `RESUME_PLAN.md`; `Docs/Methodology/METHODOLOGY_v3.md`;
-  `Docs/Methodology/MASTER_Methodology_and_Plan/`; the code under `Scripts/SMC_BVS/` (core: `v3_run.R`, `cpp/`).
+- `Archive/Theory_work/Pause_2026-11/SCALING_DESIGN_v0.md`, `RERUN_SPEC.md`, `RESUME_PLAN.md`; `Docs/Methodology/METHODOLOGY_v3.md`;
+  `Archive/Docs/Methodology/MASTER_Methodology_and_Plan/`; the code under `Sampler/` (core: `v3_run.R`, `cpp/`).
 - Island merging notes (HQ, 11-10):
   - islands are the natural parallel unit;
   - per-island unbiasedness E[Ẑ_r ĥ_r] = Zπ(h) makes evidence-weighted pooling Σ Ẑ_r ĥ_r / Σ Ẑ_r consistent as the
@@ -69,7 +69,7 @@ The experiment should illustrate the headline results:
   - proposed hybrid: HPM from the union of all islands' scored models, evidence-weighted PIPs with an
     effective-number-of-islands diagnostic and a fallback under degeneracy, no inter-island communication;
   - key risk: weight degeneracy of Ẑ_r at high p (see B3).
-- Literature scale: `Theory_work/Wave3/BRIEFING/lit_review_large_p_BVS.md`. The largest joint BVS runs are around
+- Literature scale: `Archive/Theory_work/Wave3/BRIEFING/lit_review_large_p_BVS.md`. The largest joint BVS runs are around
   p ≈ 10⁵. Song–Liang's p = 500,000 run is split-and-merge.
 - Known memory wall: the Θ(p²) Gram matrix (8 GiB caps p ≈ 19k at n = 200) has to become O(np) on-demand. At
   p = 10⁶, X alone is 8n MB in doubles (n = 1,000 → 8 GB).
@@ -106,6 +106,6 @@ Owls itself may be used for small local benchmarks (a few cores, short runs).
 - Effort high max. You may start at most 2 helpers (`delegate_task`, provider `claudeAgent_claude_third`, Opus 5.5 or
   Sonnet 5.5, effort high) for code reading or estimates, with narrow briefs saved in `briefs/`. A Fable consult on a
   hard design question goes through HQ first. No OpenAI agents in this leg.
-- Read `Theory_work/Wave3/HOLDS.md` before each work session.
-- Do not touch `Theory_work/Wave3/W3-DIST/` or `Theory_work/Wave3/PROTOCOL_REVIEW/`; other agents work there.
+- Read `Archive/Theory_work/Wave3/HOLDS.md` before each work session.
+- Do not touch `Archive/Theory_work/Wave3/W3-DIST/` or `Archive/Theory_work/Wave3/PROTOCOL_REVIEW/`; other agents work there.
 - Asymptotic results are never framed as limitations. No design family appears in any theorem statement.

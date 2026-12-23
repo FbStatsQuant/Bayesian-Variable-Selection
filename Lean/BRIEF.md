@@ -12,8 +12,8 @@ This replaces the 11-15/11-17 brief (in git history). The owner opened Lean on 2
 Write a **complete machine-checked Lean 4 proof of Theorem 1** of the paper: "Consistency of the fitted density",
 `thm:th-dist`, in `Docs/Writing/paper_smcbvs/sections/03_theory.tex` (branch `writing/main`, 954a81f1, l.225–256).
 The assumptions it uses are `a:th-gl` through `a:th-bs` (§"Assumptions on the model and the design", l.98–224).
-- **Paper proof:** `Theory_work/Dept/wave2/D/PROOF.md` (v1.0 DEFINITIVE), plus the shared lemmas it cites in
-  `Theory_work/Dept/wave2/shared/` (L-SCALE, L-HELL, L-DES, L-SIZE, and any others it cites).
+- **Paper proof:** `Archive/Theory_work/Dept/wave2/D/PROOF.md` (v1.0 DEFINITIVE), plus the shared lemmas it cites in
+  `Archive/Theory_work/Dept/wave2/shared/` (L-SCALE, L-HELL, L-DES, L-SIZE, and any others it cites).
 - **Model and prior:** paper §2 and the setting in §3 (`sec:theory-setting`).
 
 ## Hard requirements (owner)

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # prepush_scan.sh (v2) -- hygiene scan of exactly what the next commit will publish (PUBLIC repo).
-# Usage:  git add <intended changes>;  bash Scripts/Tools/prepush_scan.sh [repo_root]
+# Usage:  git add <intended changes>;  bash Tools/prepush_scan.sh [repo_root]
 # Requires bash + GNU grep/coreutils + git. Exit 0 = PASS; any FAIL (including any tool/read error) exits 1 or 2.
 # Re-run after every change to the index.
 #
@@ -18,10 +18,10 @@
 #   BINARY  a changed blob containing NUL bytes (not text-scannable), unless reviewed (see below)
 #   SIZE    changed blob > 5 MiB; any index blob > 50 MiB; index total > 250 MiB (262144000 bytes)
 #   UNMERGED / READ / TOOL  unmerged index entries, unreadable blobs, grep/git/wc errors
-# Reviewed exceptions: Scripts/Tools/PREPUSH_REVIEWED.tsv, lines "path<TAB>blob_sha256<TAB>CATEGORY<TAB>reason".
+# Reviewed exceptions: Tools/PREPUSH_REVIEWED.tsv, lines "path<TAB>blob_sha256<TAB>CATEGORY<TAB>reason".
 #   An exception applies only to that exact blob (sha256 of the staged bytes) and that category;
 #   any change to the file re-triggers the check. Categories allowed: SECRET, BINARY.
-# INFO (reported, not failing): NOTS cluster paths / NetID (functional; see Docs/PUSH_CHECKLIST.md §2).
+# INFO (reported, not failing): NOTS cluster paths / NetID (functional; see Archive/Docs/PUSH_CHECKLIST.md §2).
 set -u
 if [ $# -ge 1 ]; then cd "$1" || { echo "FAIL  TOOL  cannot cd to $1"; exit 2; }; fi
 top=$(git rev-parse --show-toplevel 2>/dev/null) && cd "$top" || { echo "FAIL  TOOL  not inside a git repository"; exit 2; }
@@ -37,8 +37,8 @@ PAT_IP='\b(10\.[0-9]{1,3}|172\.(1[6-9]|2[0-9]|3[01])|192\.168)\.[0-9]{1,3}\.[0-9
 PAT_T3='m''cp:[0-9a-f]{6,}|t3-thr''ead://|node:delegated-ta''sk:|scheduled-ta''sk:[0-9a-f]{6,}'
 PAT_WIN='[A-Za-z]:[\\/]+Use''rs[\\/]+|/c/Use''rs/'
 PAT_NOTS='/home/fb31|/scratch/fb31|/projects/ml75'
-ALLOW_PATH="Scripts/Tools/PINNED_PATH_ALLOWLIST.txt"
-REVIEW_PATH="Scripts/Tools/PREPUSH_REVIEWED.tsv"
+ALLOW_PATH="Tools/PINNED_PATH_ALLOWLIST.txt"
+REVIEW_PATH="Tools/PREPUSH_REVIEWED.tsv"
 
 fail=0
 flag() { echo "FAIL  $1  $2"; fail=1; }

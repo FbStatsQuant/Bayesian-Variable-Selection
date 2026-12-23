@@ -8,4 +8,4 @@ labels: [theory, sim-request]
 **Kind**: falsification / boundary-violation (just outside an assumption) / study
 **Design, sizes, seeds, budget** (local ≤ 2 min for CI; larger → W2-SIM / cluster): 
 **Pass criterion** and output file: 
-**Add to `Theory_work/INFRA/ci/falsification.tsv`?** yes/no (kind=falsify|boundary)
+**Add to `Archive/Theory_work/INFRA/ci/falsification.tsv`?** yes/no (kind=falsify|boundary)

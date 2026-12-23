@@ -6,7 +6,7 @@ Questions and change requests: to the WP1 owner through the manager. Line refere
 
 ## 1. Layout, namespaces, build, tests
 ```
-Scripts/SMC_BVS/engine_v4/
+Sampler/engine_v4/
   CMakeLists.txt   cmake/flags.cmake      INTERFACES.md (copy of this file)
   include/v4/      public headers, one per component (names below)
   src/             library sources: common/ (WP1) setup/ (WP2) island/ (WP3) calib/ merge/ (WP4) eval/ post/ (WP5)

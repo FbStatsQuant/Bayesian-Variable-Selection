@@ -3,7 +3,7 @@
 How to run the engine's tests, what each suite covers, how long it takes, what a pass means, how to update the pinned
 references legitimately, and the traps. Timings are **MEASURED** on Owls (Xeon Gold 6148, GCC 11.5, 3 threads, `nice -n 19`)
 with the engine at commit `9fb28c89` plus this change, at a machine load average of about 21 (Owls is shared, so expect
-the times to move by a third either way). Paths are relative to `Scripts/SMC_BVS/engine_v4/`.
+the times to move by a third either way). Paths are relative to `Sampler/engine_v4/`.
 
 Contents: 1 The one command · 2 The suites · 3 What "pass" means · 4 What `run_tests.sh` does not run · 5 Pinned references and
 how to update them · 6 The traps · 7 Debugging a failure · 8 Writing a test
@@ -126,10 +126,10 @@ refresh (§5.3).
 
 ## 4. What `run_tests.sh` does not run
 
-- **The v3 R regression** of `core/` (`Scripts/SMC_BVS/tests/`: 32 seeds, old core against new, run by
-  `run_all_seeds.sh` / `run_suite.sh`; hours, and Root launches it). `Scripts/SMC_BVS/tests/README.md` describes it.
+- **The v3 R regression** of `core/` (`Sampler/tests/`: 32 seeds, old core against new, run by
+  `run_all_seeds.sh` / `run_suite.sh`; hours, and Root launches it). `Sampler/tests/README.md` describes it.
 - **R unit tests of added fields.** When the list-renormalised PIP work (PR #68) lands, its R tests
-  (`Scripts/SMC_BVS/tests/list_pip_units.R`, 110 checks per its description) belong to that directory, not to this runner;
+  (`Sampler/tests/list_pip_units.R`, 110 checks per its description) belong to that directory, not to this runner;
   the C++ side (`tests/test_list_pip.cpp`) joins the `cpp` suite through that PR's CMake change.
 - **Benchmarks** (`tools/bench_*.cpp`, `tools/nots_bench_*.sh`) and the NOTS gates.
 - **The documentation replay**: the commands of README.md and REPRODUCIBILITY.md are checked by hand when those documents
@@ -160,13 +160,13 @@ passes unchanged (540,419 checks) and the T3 hashes of REPRODUCIBILITY.md §4.4 
 
 ```python
 import hashlib, json
-fx, core = "Scripts/SMC_BVS/engine_v4/tests/fixtures/MANIFEST.json", "Scripts/SMC_BVS/core"
+fx, core = "Sampler/engine_v4/tests/fixtures/MANIFEST.json", "Sampler/core"
 ref = json.load(open(fx))["reference"]["core_files_sha256"]
 now = {f: hashlib.sha256(open(core + "/" + f, "rb").read()).hexdigest() for f in ref}
 print({f: h for f, h in now.items() if h != ref[f]})      # {} on a tree whose fixtures are current (verified)
 ```
 
-(run from the repository root; `git log -1 --format=%H -- Scripts/SMC_BVS/core` gives the new `core_commit`).
+(run from the repository root; `git log -1 --format=%H -- Sampler/core` gives the new `core_commit`).
 
 **(c) `core/`'s science changed** (any number a fixture holds). Do not patch hashes. Regenerate:
 `tests/run_tests.sh --fixtures` (runs `make_fixtures.R` and `golden_setup_ref.R`, needs R with Rcpp, digest, jsonlite),

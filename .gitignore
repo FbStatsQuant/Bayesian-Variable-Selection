@@ -41,9 +41,9 @@ __pycache__/
 *.tgz
 *.7z
 # frozen New Campaign trees: ledgered test logs and .out evidence are part of their manifests
-!Scripts/Campaigns/2026-10-28_New_Campaign/**/*.log
-!Scripts/Campaigns/2026-10-28_New_Campaign/**/*.out
-!Scripts/Campaigns/2026-10-28_New_Campaign/bench_audit/jobs/BENCH_F3_PROD/tests/fixtures/**/*.rds
+!Archive/Scripts/Campaigns/2026-10-28_New_Campaign/**/*.log
+!Archive/Scripts/Campaigns/2026-10-28_New_Campaign/**/*.out
+!Archive/Scripts/Campaigns/2026-10-28_New_Campaign/bench_audit/jobs/BENCH_F3_PROD/tests/fixtures/**/*.rds
 
 # binaries and vendored scratch dependencies
 *.exe
@@ -67,8 +67,8 @@ Papers/Core_bibliography/03_Krishna_2009_web_text/
 # --- added 2026-12-02 (REPO-ORGANIZE) ---
 # agent scratch directory mandated by POLICIES section 7 (never tracked)
 .rc_tmp/
-# local CI output (run_ci.py default is Theory_work/INFRA/ci/out/; the GitHub workflow writes ci_out/)
-Theory_work/INFRA/ci/out/
+# local CI output (run_ci.py default is Archive/Theory_work/INFRA/ci/out/; the GitHub workflow writes ci_out/)
+Archive/Theory_work/INFRA/ci/out/
 /ci_out/
 # OS, editor and tool junk
 .DS_Store
@@ -85,3 +85,7 @@ desktop.ini
 # key material (rule 11)
 *.pem
 *.key
+
+# bibliography PDFs (the folder Papers/ became Docs/Literature/bibliography/ on 2026-12-22; its rules above stay)
+Docs/Literature/bibliography/**/*.pdf
+Docs/Literature/bibliography/Own_work/

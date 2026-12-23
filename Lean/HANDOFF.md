@@ -37,7 +37,7 @@ Foundations used throughout: `Model/` (data, `TruthSeq`, exceptional data), `Pri
 `Posterior/` (Bayes-formula posterior, closed forms, conditional laws), `LinAlg/` (λ_min, projections, lem:spec),
 `Probability/` (Gaussian, χ², sub-exponential tails), `Assumptions/Basic` (the six paper assumptions, once each).
 
-Proof sources (repo paths): `Theory_work/Dept/wave2/D/PROOF.md`; `Theory_work/Wave3/W3-DIST/{STATEMENT.md,
+Proof sources (repo paths): `Archive/Theory_work/Dept/wave2/D/PROOF.md`; `Archive/Theory_work/Wave3/W3-DIST/{STATEMENT.md,
 lemmas/DIST12.md, lemmas/X.md, work/B_transfer/T.md}`. Neon fidelity reads and module reviews: `plan/NEON_*.md`.
 
 ## 3. Conventions (do not change without reading DECISIONS)

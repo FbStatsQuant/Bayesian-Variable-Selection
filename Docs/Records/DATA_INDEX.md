@@ -1,6 +1,6 @@
 # Data index: where the New Campaign's bulk data lives (not in Git)
 
-Written 2026-11-03 for the GitHub refresh. Bulk data never enters this repo. The authoritative per-run table, with bundle MANIFEST sha256 values, job IDs and outcomes, is `Scripts/Campaigns/2026-10-28_New_Campaign/ops/FINAL_NOTS_STATE.md`.
+Written 2026-11-03 for the GitHub refresh. Bulk data never enters this repo. The authoritative per-run table, with bundle MANIFEST sha256 values, job IDs and outcomes, is `Archive/Scripts/Campaigns/2026-10-28_New_Campaign/ops/FINAL_NOTS_STATE.md`.
 
 ## Locations
 
@@ -25,7 +25,7 @@ Written 2026-11-03 for the GitHub refresh. Bulk data never enters this repo. The
 
 ## Analysis outputs kept out of the repo (in the old project's campaign `analysis/` folders)
 
-These are per-fit or per-case data rows and working areas. The repo keeps the reports, the aggregated tables, the tie-outs and the reviews (`Results/2026-10-28_New_Campaign/`):
+These are per-fit or per-case data rows and working areas. The repo keeps the reports, the aggregated tables, the tie-outs and the reviews (`Archive/Results/2026-10-28_New_Campaign/`):
 - per-case tables: `L_20261102/case_theory.csv` (2.2 MB), `H2_20261102/case_theory_H.csv` (1.6 MB);
 - per-fit tables: `H2_20261102/tables/smc_h2_per_fit.csv`, `tables/f3/f3_new_rows.csv`, `H_existing_20261030/tables/smc_per_fit.csv`;
 - other case-level rows:

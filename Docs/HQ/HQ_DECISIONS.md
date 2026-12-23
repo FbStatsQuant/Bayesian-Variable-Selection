@@ -1974,3 +1974,10 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
   - Lean/archive replaced by the tags plus `Lean/ARCHIVE_TAGS.md` (HQ re-verified the tree ids), and 5 dead NOTS scripts removed.
 
   `~/SMC-owls` is the only SMC folder on Owls, and the paper builds self-contained from `_local/texmf`. The exceptions are listed in `_local/LAYOUT.md`. Open for the owner: whether the PDFs in the public repo stay (incl. `Manuscript/jrssb_draft/main.pdf`), archiving the old T3 project "SMC - BVS", and the ~18 GB of old Claude transcripts.
+
+## 2026-12-22: two papers, one repository
+- **Owner decision (Felipe):** the writing is divided into two papers; the repository stays unified. Theory, Lean, sampler and experiments are shared.
+- **Owner order (Felipe):** inventory and organise the whole repository. Done on branch `hq/unify` from `88e6d501`: live work in `Theory`, `Lean`, `Sampler`, `Experiments`, `Manuscript`, `Docs`; everything else in `Archive/` at its old path; nothing deleted. Index: `INVENTORY.md`; old paths: `Tools/where.py`.
+- **Brought to main's tree:** the large-p engine at `p1m-freeze-F2`, `Experiments/S1S2`, `Experiments/P1M_S1` and the planning documents from `exp/P1M`; the paper and advisor-brief sources from `writing/main`. The 2,653 record files of `exp/P1M` stay on that branch.
+- **Retired:** the `theory-ci` GitHub check, replaced by `repo-check`. It pinned the sampler from before v3.1.1.
+- **Owner order (Felipe):** the Lean department revises all Lean code of all theorems, on Opus 5.6 (Claude Work). Memo sent; Lean builds on Owls are re-enabled for this, within the usual limits.

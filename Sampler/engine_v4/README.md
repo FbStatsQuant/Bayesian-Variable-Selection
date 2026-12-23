@@ -33,7 +33,7 @@ Contents: 1 Requirements and build · 2 How a fit is organised · 3 Check the in
 | particle, island | a particle is one candidate model with a weight (N = 2,500 per island; in V mode N is the `calibrate` parameter `N`, default 2,500). An **island** is one independent SMC run; a fit merges R′ of them |
 | φ-grid, offer floor | the tempering ladder the sampler climbs, and the score below which candidate models are not stored; both are chosen once by `calibrate` |
 | HPM, MPM, PIP | highest-posterior model; median-probability model (variables with PIP > 0.5); posterior inclusion probability of one variable |
-| bit form, class A | the two arithmetics. The **bit form** reproduces the R reference implementation (`Scripts/SMC_BVS/core/`, "revision D") bit for bit. **Class A** is the vectorised, fused-multiply-add arithmetic of the large-p sampler (mode V); its bits depend on the build (§1.2) |
+| bit form, class A | the two arithmetics. The **bit form** reproduces the R reference implementation (`Sampler/core/`, "revision D") bit for bit. **Class A** is the vectorised, fused-multiply-add arithmetic of the large-p sampler (mode V); its bits depend on the build (§1.2) |
 | mode | `V` (the large-p sampler, used here), `law` (the reference method with addressed random streams and threads) or `compat` (bit-identical to the reference's serial streams; per the engineering spec it is feasible up to about p = 5,000 and it is not measured here) |
 | Owls, NOTS | Rice University machines: Owls is a shared Intel Xeon Gold 6148 (Skylake) server used for development; NOTS is Rice's SLURM cluster (Sapphire Rapids nodes) |
 
@@ -58,7 +58,7 @@ No network access is needed at configure or build time.
 ```sh
 git clone https://github.com/FbStatsQuant/Bayesian-Variable-Selection.git && cd Bayesian-Variable-Selection
 git checkout exp/P1M-engine          # or the release tag, once there is one
-cmake -S Scripts/SMC_BVS/engine_v4 -B build -DCMAKE_BUILD_TYPE=Release -DV4_TESTS=OFF -DV4_ISLAND_ISA=x86-64-v3
+cmake -S Sampler/engine_v4 -B build -DCMAKE_BUILD_TYPE=Release -DV4_TESTS=OFF -DV4_ISLAND_ISA=x86-64-v3
 make -C build -j3 smcbvs4
 build/smcbvs4 version
 ```
@@ -174,7 +174,7 @@ comparisons against the reference implementation):
 
 ```sh
 export TMPDIR=<a scratch directory>        # the runner refuses to start without it; the build goes to $TMPDIR/v4_build
-Scripts/SMC_BVS/engine_v4/tests/run_tests.sh --quick --threads 3
+Sampler/engine_v4/tests/run_tests.sh --quick --threads 3
 ```
 
 It builds, runs the C++ test cases, the SLURM-driver tests, the competitor-harness checks and the golden tests, and ends
@@ -288,11 +288,11 @@ directory named by **`TMPDIR`**, with `P1M_TEST_ROOT` set to a directory inside 
 `refusing: --dept … is outside the department folder` and exit 64 if `TMPDIR` is unset or `P1M_TEST_ROOT` is not inside it):
 
 ```sh
-REPO=<the clone>                                   # the directory that contains Scripts/
+REPO=<the clone>                                   # the directory that contains Sampler/
 export TMPDIR=<a scratch directory>
 mkdir -p $TMPDIR/demo && cd $TMPDIR/demo           # save the plan of §5.1 here as plan_demo_1e4.json
 export P1M_TEST_ROOT=$PWD
-python3 $REPO/Scripts/SMC_BVS/engine_v4/tools/slurm/p1m_driver.py --plan plan_demo_1e4.json \
+python3 $REPO/Sampler/engine_v4/tools/slurm/p1m_driver.py --plan plan_demo_1e4.json \
         --out $PWD/dept/scripts/demo_1e4 --dept $PWD/dept
 ```
 
@@ -308,6 +308,9 @@ default filled in: **read this before submitting**; it holds the CPUs, memory an
 The worst case is Σ(CPUs × time limit) over all tasks, i.e. what you would be billed if every task ran to its limit.
 
 ### 5.3 Run
+
+**Which commit to name.** The generated `build.sh` looks for the engine at its old path, `Scripts/SMC_BVS/engine_v4`. Until the
+driver is updated, `code_commit` must be the tag `p1m-freeze-F2` or another commit from before the move of 2026-12-22.
 
 On the cluster:
 
@@ -430,7 +433,7 @@ print("HPM, raw columns (1-based):", [data["kept"][j] for j in fit["hpm_S"]])
 The same in R, from the repository root with the files' paths adjusted (`tools/v4_read.R` reads `float64`, `int32` and JSON sections):
 
 ```r
-source("Scripts/SMC_BVS/engine_v4/tools/v4_read.R")
+source("Sampler/engine_v4/tools/v4_read.R")
 fit <- v4_read("fit.bin");  dat <- v4_read("data.bin")
 kept <- dat$get("kept")                              # raw column (1-based) of each data position
 kept[which(fit$get("pip_eq") > 0.5)]                 # the MPM, as raw columns

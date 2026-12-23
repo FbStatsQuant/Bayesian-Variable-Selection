@@ -45,6 +45,6 @@ No Lean children or workers are running, and no smclean NOTS jobs. A detached `r
    Its default area is `OWLS_LEAN=~/SMC-owls/_local/lean` (logs there). Run it from `~/SMC-owls`.
    A cold SmcBvs build is 187 modules: about 8 min on 16 NOTS cores, expect about 15–25 min on 10.
 4. **Gate FINALs** still run cold on NOTS via `ssh nots` (direct from Owls), with `nots_submit.sh` and the 4-job cap. Owls is for iteration.
-5. Read: this file, `Lean/tasks/TRIM/STATUS.md`, `Theory_work/Wave3/HQ_DECISIONS.md` (latest), and the `Lean/CP1_*.md` maps.
+5. Read: this file, `Lean/tasks/TRIM/STATUS.md`, `Docs/HQ/HQ_DECISIONS.md` (latest), and the `Lean/CP1_*.md` maps.
 
 **HQ note (12-11):** on Owls the Lean thread works in its own T3 worktree, not in `~/SMC-owls`. In the bootstrap step, use `<your worktree>/Lean/.lake`, not `~/SMC-owls/Lean/.lake`.

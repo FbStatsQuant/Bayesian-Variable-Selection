@@ -22,12 +22,12 @@ Turn the project's results into documents peers can read, check and cite:
 2. **Theory chapter v2.0** (assembly this week, after the theory freeze).
 3. **The paper** (later).
 
-## Standard (owner, binding: `Theory_work/Wave3/PROGRAM.md` "Readability")
+## Standard (owner, binding: `Archive/Theory_work/Wave3/PROGRAM.md` "Readability")
 - What the method does and what each theorem says must be clear and intelligible to peers. No "alien-looking"
   statements. Proofs can be as complex as needed, as long as they are checked.
 - Every document opens with a complete setup and notation section; every symbol is defined before use; a notation
   table goes at the end; no internal ids in the main text (ticket names, claim ids, interface tags, code names).
-- The theorem statements are the **reader versions** from W3-READER (`Theory_work/Wave3/W3-READER/`), each with
+- The theorem statements are the **reader versions** from W3-READER (`Archive/Theory_work/Wave3/W3-READER/`), each with
   numbered primitive assumptions and a clean conclusion. Status labels are honest: "proved and independently checked",
   "proved, under final review" or "in progress". Nothing in progress is called a theorem.
 - The level of clarity wanted is shown by Song & Liang (2015) and the owner's paper (`Papers/Own_work/`, local and
@@ -35,12 +35,12 @@ Turn the project's results into documents peers can read, check and cite:
   You propose the presentation; HQ and the owner weigh in.
 
 ## Sources (read when assigned; quote statuses verbatim)
-- Registry: `Theory_work/INFRA/registry/claims.tsv`; headline list and reader versions: W3-READER (CLAIMS_CARD,
+- Registry: `Archive/Theory_work/INFRA/registry/claims.tsv`; headline list and reader versions: W3-READER (CLAIMS_CARD,
   READER_VERSIONS, NOTATION, METHOD_INTUITION).
-- Status briefing (11-13): `Theory_work/Wave3/BRIEFING/theory_status_2026-11-13.tex`; chapter v1.0 (Wave1C/FINAL,
+- Status briefing (11-13): `Archive/Theory_work/Wave3/BRIEFING/theory_status_2026-11-13.tex`; chapter v1.0 (Wave1C/FINAL,
   State_of_Project).
-- Engineering and p = 1M: `Docs/Experiments/P1M/` (SMC - Engineering Department).
-- The 2,400-fit study: locations and rerun status per `Theory_work/Pause_2026-11/RERUN_SPEC.md` and HQ_NOW.
+- Engineering and p = 1M: `Docs/Engineering/P1M/` (SMC - Engineering Department).
+- The 2,400-fit study: locations and rerun status per `Archive/Theory_work/Pause_2026-11/RERUN_SPEC.md` and HQ_NOW.
 
 ## Workspace and rules
 - Worktree `/home/fb31/BVS-wt/WRITING`, branch `writing/main`. Write only under `Docs/Writing/`. Change no git state;

@@ -67,7 +67,7 @@ All agents are children of the Theory Department manager and run at effort high.
   - an empirical result fails its threshold.
 
 ## Assumption ledger
-`Theory_work/LEDGER.md` has one row per assumption: its exact statement, the theorems using it, its test, its evidence and its status. It is seeded from `Theory_work/Dept/wave1_plan/LOCKED_STATEMENTS.md` with every row marked "not yet verified".
+`Archive/Theory_work/LEDGER.md` has one row per assumption: its exact statement, the theorems using it, its test, its evidence and its status. It is seeded from `Theory/locked_statements/LOCKED_STATEMENTS.md` with every row marked "not yet verified".
 - The manager keeps it and writes rows only from the judge's rulings.
 - Provers tag each assumption "uses L-xx", NEW, or CHANGES L-xx.
 - The judge accepts or rejects every change.

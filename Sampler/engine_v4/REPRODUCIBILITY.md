@@ -99,7 +99,7 @@ python3 -c "import json; print([json.load(open('island_t%d.bin.json' % t))['outp
 Two arithmetic forms exist, and they are pinned differently.
 
 **The bit form** (the theory path: `compat` and `law` modes, the scorer used in `merge`, the tail local search and the
-evaluator). Its results are, bit for bit, those of the R reference implementation (revision D of the code in `Scripts/SMC_BVS/core/`). It is built with
+evaluator). Its results are, bit for bit, those of the R reference implementation (revision D of the code in `Sampler/core/`). It is built with
 `-O2 -fno-math-errno -ffp-contract=off -march=x86-64-v2` in every build, so compiler fusing of multiply-adds is off.
 
 **Class A** (the engineered sampler, mode V): vectorised kernels with fused multiply-add. Its bits depend on:
@@ -184,14 +184,14 @@ Run it for the build you use. The default (`portable`) test tree:
 
 ```sh
 export TMPDIR=<a scratch directory>
-Scripts/SMC_BVS/engine_v4/tests/run_tests.sh --quick        # builds $TMPDIR/v4_build/v4_tests (and runs the suite)
+Sampler/engine_v4/tests/run_tests.sh --quick        # builds $TMPDIR/v4_build/v4_tests (and runs the suite)
 $TMPDIR/v4_build/v4_tests t3_invariance
 ```
 
 and a test tree for the FMA build:
 
 ```sh
-cmake -S Scripts/SMC_BVS/engine_v4 -B $TMPDIR/v4_build_v3 -DCMAKE_BUILD_TYPE=Release -DV4_ISLAND_ISA=x86-64-v3
+cmake -S Sampler/engine_v4 -B $TMPDIR/v4_build_v3 -DCMAKE_BUILD_TYPE=Release -DV4_ISLAND_ISA=x86-64-v3
 make -C $TMPDIR/v4_build_v3 -j3 v4_tests
 $TMPDIR/v4_build_v3/v4_tests t3_invariance
 ```

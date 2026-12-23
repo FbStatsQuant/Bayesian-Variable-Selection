@@ -4,7 +4,7 @@ This was `README.md` until the user guide replaced it (polish item P-1). The use
 this file keeps the WP1 component table and the fixture notes for developers.
 
 Contract between work packages: **[INTERFACES.md](INTERFACES.md)** (binding; copy of
-`Docs/Experiments/P1M/INTERFACES.md`). Spec: `Docs/Experiments/P1M/ENGINEERING_SPEC.md` (§0-v2 first).
+`Docs/Engineering/P1M/INTERFACES.md`). Spec: `Docs/Engineering/P1M/ENGINEERING_SPEC.md` (§0-v2 first).
 Reference engine: `../core/` (v3.1 / revision D), **never edited**; copied code cites `core/...:line`.
 
 ## Build and test

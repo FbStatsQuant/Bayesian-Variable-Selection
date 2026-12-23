@@ -37,7 +37,7 @@
 ## 2. Threads on Owls (all new; the PC threads stay as a read-only archive)
 | Thread | Role | Model | State file |
 |---|---|---|---|
-| SMC BVS HQ (Owls) | CEO: routes every task to a department, gates, integrates to main, logs in `Theory_work/Wave3/HQ_DECISIONS.md`. Does no department work itself. | CP Opus 5.5, high | this file |
+| SMC BVS HQ (Owls) | CEO: routes every task to a department, gates, integrates to main, logs in `Docs/HQ/HQ_DECISIONS.md`. Does no department work itself. | CP Opus 5.5, high | this file |
 | SMC - Theory Department (Owls) | Proofs, theory checks, paper↔Lean route rulings with HQ | CT Opus 5.5, high | `Docs/HQ/OWLS_HANDOFF/THEORY.md` |
 | SMC - Lean Department (Owls) | Lean 4 formalisation (Phase 2 queue) | CT Opus 5.5, high | `Docs/HQ/OWLS_HANDOFF/LEAN.md` |
 | SMC - Writing Department (Owls) | All writing on `Manuscript/` and `Docs/Writing/` | CT Opus 5.5, high | `Docs/HQ/OWLS_HANDOFF/WRITING.md` |
@@ -53,7 +53,7 @@
 - Engineering's open owner decisions (THM5 re-runs, the 20-seed 1M phase): held by §4 as NOTS campaigns.
 - Engineering's startup step `git switch exp/P1M` in `~/SMC-owls`: use your own worktree instead.
 
-## 3. Rules in force (repo: `POLICIES.md`, `Theory_work/Wave3/HQ_DECISIONS.md`, `Docs/HQ/DECISIONS.md`)
+## 3. Rules in force (repo: `POLICIES.md`, `Docs/HQ/HQ_DECISIONS.md`, `Archive/Docs/HQ/DECISIONS.md`)
 - **Delegation (owner 12-09):** HQ plus its consultants decide all theory and Lean calls.
   - The consultants are a Fable 5.2 on CP and an Astra 6.2 on Codex, high; until Astra is back on 12-16, Opus 5.5 CP takes Astra's seat.
   - The owner gets FYIs only. Never ask him to confirm a theory or Lean call.
@@ -148,7 +148,7 @@
 
 ## 7. Startup checklist
 **HQ (Owls), once:**
-1. `cd ~/SMC-owls && git pull` (stays on `main`), then read this file and `Theory_work/Wave3/HQ_DECISIONS.md` (the 12-11 entry).
+1. `cd ~/SMC-owls && git pull` (stays on `main`), then read this file and `Docs/HQ/HQ_DECISIONS.md` (the 12-11 entry).
 2. Confirm the weekly brief and daily heartbeat scheduled tasks are bound to this thread.
 3. Record the thread ids of HQ and the departments below (§8).
 4. Send BQTF HQ (Owls) your thread id, if the PC HQ has not done so already.

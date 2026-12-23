@@ -11,7 +11,7 @@ supplementary units, `ws_strip` = the spec's timing/memory exclusions, the whole
 
 `units.txt`: lines `prodh:p0500_S1_r001_c050`, `supp:exact_p10`, `stat:resource_limit`, ... For each unit the new run asserts: `identical()` of the whole
 fits after the exclusions, equal whole-fit SHA-256 fingerprint, the old fit's field order (`names()`), top-level and per-element attributes, and that the
-new fields are the last elements. Old and new cores are plain copies of `Scripts/SMC_BVS/core/` before / after the change (each compiles into its own
+new fields are the last elements. Old and new cores are plain copies of `Sampler/core/` before / after the change (each compiles into its own
 `.cpp_cache`).
 
 ## v3.1.1 (list fields only on completed final runs)

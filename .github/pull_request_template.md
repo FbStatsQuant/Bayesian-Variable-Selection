@@ -1,9 +1,9 @@
-<!-- Theory PR template (Theory_work/INFRA/LIFECYCLE.md §9). Non-theory PRs: delete what does not apply. -->
+<!-- Theory PR template (Archive/Theory_work/INFRA/LIFECYCLE.md §9). Non-theory PRs: delete what does not apply. -->
 ## Ticket
 `theory/<TICKET>` — one line: what this PR establishes or changes.
 
 ## Statement
-- File and lines: `Theory_work/WaveN/<TICKET>/STATEMENT.md:a-b` (version vX.Y, locked on <date>)
+- File and lines: `Archive/Theory_work/WaveN/<TICKET>/STATEMENT.md:a-b` (version vX.Y, locked on <date>)
 - Change vs the card / previous version (narrowed? strengthened? new?): …
 
 ## Status (verbatim)
@@ -31,7 +31,7 @@ Council pass = PR approval: HQ adds the `council-pass` label and a comment quoti
 - relation to existing claims: implies … / supersedes … (dry run attached) / coexists with …
 
 ## Registry diff
-- `python Theory_work/INFRA/tools/check.py --quiet` → paste the summary line
+- `python Archive/Theory_work/INFRA/tools/check.py --quiet` → paste the summary line
 - rows added / changed (ids, version bumps, states), `events.log` lines, `DECISIONS.md` entries
 
 ## Dependencies touched
