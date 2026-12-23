@@ -1,0 +1,2 @@
+"group","assigned","delivered","not_delivered","technically_missing","HPM_wrong","MPM_wrong","MPM_wrong_beyond_margin_fits","MPM_wrong_beyond_margin_data_sets","lower95_below_exact","flagged","tier_1","escalated","cpu_hours"
+"all",100,100,0,0,0,0,0,0,100,0,0,0,0.0563130555555556
