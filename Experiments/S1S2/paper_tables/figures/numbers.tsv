@@ -1,5 +1,6 @@
 quantity	value	note
-S1.rerun.n	10	batch-1 SMC-BVS fits that hit the 24 h limit; rerun as b1r with the same data and seeds
+S1.rerun.n	10	batch-1 SMC-BVS fits that hit the harness limit of 42,900 s (12 h Slurm limit); rerun as b1r with the same data and seeds and a 24 h limit
+S1.rerun.first_attempt	42900 s (11.92 h)	harness limit, charged for each of the ten first attempts; Slurm elapsed 42904-42907 s
 S1.rerun.settings	(n=500,p=5000,SNR=3):2 (n=1000,p=5000,SNR=2):1 (n=1000,p=5000,SNR=3):7	""
 S1.rerun.exact	10/10	""
 S1.rerun.wall_range	7.96 h-18.01 h	""
@@ -28,6 +29,11 @@ S1.ratio_med_asi_over_smc.p500	16.1	""
 S1.ratio_med_asi_over_smc.p5000	1.4	""
 S1.smcbvs.minESSoverN.median_range	0.864-0.999	per-setting median
 S1.smcbvs.eflag_any	7/1600	""
+S1.lasso_cv.snr3.all_active400	396	of 400 fits: all ten active predictors included
+S1.smcbvs.snr23.failures	41	of 800 fits; split into the next three rows
+S1.smcbvs.snr23.failures_one_extra	39	no omission, one extra predictor
+S1.smcbvs.snr23.failures_more_extra	1	no omission, more than one extra predictor
+S1.smcbvs.snr23.failures_omission	1	at least one active predictor omitted (0 of them also with an extra predictor)
 S1.smcbvs.snr0.5.exact400	0	""
 S1.smcbvs.snr0.5.FP	0.00	""
 S1.smcbvs.snr0.5.FN	9.84	""
@@ -1328,15 +1334,15 @@ S1.smcbvs.p500.sub_q	median 1.2 min, q90 3.0 min, q99 4.8 min, max 13.1 min	per 
 S1.smcbvs.p500.fit_q	median 1.2 min, q90 3.0 min, q99 4.8 min, max 13.1 min	per completed fit
 S1.asi.p500.sub_q	median 20.0 min, q90 23.8 min, q99 26.3 min, max 29.1 min	per submitted data set
 S1.asi.p500.fit_q	median 20.0 min, q90 23.8 min, q99 26.3 min, max 29.1 min	per completed fit
-S1.smcbvs.p5000.sub_q	median 1.83 h, q90 5.53 h, q99 32.05 h, max 42.01 h	per submitted data set
+S1.smcbvs.p5000.sub_q	median 1.83 h, q90 5.53 h, q99 19.97 h, max 29.93 h	per submitted data set
 S1.smcbvs.p5000.fit_q	median 1.83 h, q90 5.53 h, q99 12.40 h, max 18.01 h	per completed fit
 S1.asi.p5000.sub_q	median 2.61 h, q90 2.80 h, q99 2.96 h, max 3.12 h	per submitted data set
 S1.asi.p5000.fit_q	median 2.61 h, q90 2.80 h, q99 2.96 h, max 3.12 h	per completed fit
 S2.smcbvs.sub_q	median 4.0 min, q90 14.7 min, q99 59.2 min, max 1.87 h	""
 S2.asi.sub_q	median 30.5 min, q90 35.1 min, q99 49.4 min, max 1.20 h	""
-S1.smcbvs.core_h_total_sub	2171	incl. the ten 24 h first attempts for SMC-BVS
+S1.smcbvs.core_h_total_sub	2050	incl. the ten first attempts of 42,900 s
 S2.smcbvs.core_h_total	1351	""
-S1.asi.core_h_total_sub	2349	incl. the ten 24 h first attempts for SMC-BVS
+S1.asi.core_h_total_sub	2349	every first attempt completed
 S2.asi.core_h_total	6255	""
 S2.smcbvs.wall_med_all	4.0 min	""
 S2.asi.wall_med_all	30.5 min	""

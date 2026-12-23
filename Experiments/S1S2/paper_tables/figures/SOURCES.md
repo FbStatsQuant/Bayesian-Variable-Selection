@@ -1,6 +1,6 @@
 # Provenance of the S1/S2 figures and tables (Sections 2 and 4)
 
-Built 2026-11-28 10:01 UTC by `figures/scripts/build_sim_outputs.R` (R 4.6.0).
+Built 2026-12-23 14:19 UTC by `figures/scripts/build_sim_outputs.R` (R 4.6.0).
 
 Inputs are read-only Engineering outputs under `_local/engineering/` (located through `SMCBVS_ENG_DIR` or a relative path; see `sim_data.R`); nothing from them is stored in the repository. The caches hold fields read from the per-fit JSON records and are rebuilt when absent.
 
@@ -17,6 +17,7 @@ Inputs are read-only Engineering outputs under `_local/engineering/` (located th
 | `s2_records5` | `reports/S1S2/S2_comparison_records.tsv` | `6db30814a3935da359f48ea8e0a6af3f0eb65a297e8ddaa4a6626242a386a858` |
 | `s2_smc_final` | `reports/S1S2/final/results_S2_smcbvs.tsv` | `f70874e92bf05d11a19a50e8ea5c616589b6728056c7d886c3c4711961885518` |
 | `s1_smc_final` | `reports/S1S2/final/results_S1_smcbvs.tsv` | `0f227f9af817a3532996450471e7f574c46dd45d834e0f1e399bd919b094665e` |
+| `s1_batch1` | `runs/S1S2/_logs/b1_report/b1_joined.tsv` | `8330c449689282e0574eb9789c110a1fce29d2f176bfe506b05d59cee421311d` |
 | `bt2_diag` | `reports/S1S2/diagnostics/bt2_diagnostic_per_rep.tsv` | `cf562ddd897351a51eb05dae1c12b1e703e4468999e417bf8101440333805cf5` |
 | `s1_perfit` | `reports/S1S2/final/perfit_precision_recall_S1.tsv` | `d74ae54a402b6a4dd2c4a71b175ecfcd851d7ec956783f63a99ce2f9f4f8acd6` |
 | `s2_perfit` | `reports/S1S2/final/perfit_precision_recall_S2.tsv` | `c8335dc36258eda74633d315eecbc330e358a742bf98f17ff994fe9216d5552c` |
@@ -32,7 +33,7 @@ Inputs are read-only Engineering outputs under `_local/engineering/` (located th
 ## Checks run by the build (it stops if any fails)
 - Recomputed per-setting exact-recovery counts and mean FP, FN, F1 equal Engineering's `*_permethod.tsv` for every setting and method (S1 96 rows, S2 720 rows).
 - Every fit of S1 and S2 agrees with Engineering's per-fit tables `final/perfit_precision_recall_S{1,2}.tsv` in |S_hat|, TP, FP, FN and exact; their precision equals TP/|S_hat| wherever |S_hat| > 0.
-- S1 median, 90% and max wall times of completed fits equal `final/runtime_S1_smcbvs_asi.tsv`; the ten rerun SMC-BVS fits match the ten COMPLETED tasks of `sacct_b1r.tsv` in elapsed time (within 5 min); the 1,600 ASI tasks of S1 all COMPLETED at the first attempt.
+- S1 median, 90% and max wall times of completed fits equal `final/runtime_S1_smcbvs_asi.tsv`; the ten rerun SMC-BVS fits match the ten COMPLETED tasks of `sacct_b1r.tsv` in elapsed time (within 5 min); the first attempts of those ten are the only failures of batch 1, all at the 42,900 s harness limit, with Slurm elapsed times within 10 s of it; the 1,600 ASI tasks of S1 all COMPLETED at the first attempt.
 - S2: the five non-ASI methods are identical (|S_hat|, TP, FP, exact, md5) to the earlier 5-method build, fit by fit (60,000 fits); the `data_md5` of every ASI record equals that of the SMC-BVS record for the same data set (12,000).
 - S2: the complete-case (six methods finished) exact W/L of SMC-BVS vs ASI equal `S2_comparison_final_paired.tsv` (all of S2 and nu = 2.07, 3.52, 6); the paper's paired table uses all 12,000 data sets, on which both methods finished. Recomputed wall median/q90/max and exact counts equal `final/runtime_S2_smcbvs_asi.tsv`; all 24,000 SMC-BVS and ASI Slurm tasks COMPLETED.
 - Escalation counts per fit (JSON `summary.escalated`) sum to Engineering's `final/results_S{1,2}_smcbvs.tsv` totals.
@@ -40,6 +41,6 @@ Inputs are read-only Engineering outputs under `_local/engineering/` (located th
 
 ## Status of the inputs
 - S1 and S2: FINAL (reps 1-100, all six methods; 1,600 and 12,000 fits per method).
-- Precision is TP/|S_hat| per fit, averaged over the k non-empty fits of a cell (conditional precision; -- when k < 20); the empty count is reported beside it. Recall is TP/s0 per fit, averaged over all fits. A fit that did not finish counts as an empty selection (81 BAS fits in S2); the ten SMC-BVS fits of S1 that hit the 24 h limit were rerun, and the text gives the counts under the empty-selection rule too.
+- Precision is TP/|S_hat| per fit, averaged over the k non-empty fits of a cell (conditional precision; -- when k < 20); the empty count is reported beside it. Recall is TP/s0 per fit, averaged over all fits. A fit that did not finish counts as an empty selection (81 BAS fits in S2); the ten SMC-BVS fits of S1 that hit the 42,900 s harness limit of batch 1 (12 h Slurm limit) were rerun with a 24 h limit, and the text gives the counts under the empty-selection rule too.
 
 `numbers.tsv` lists every number quoted in the prose of Section 2, keyed by quantity.

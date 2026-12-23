@@ -85,7 +85,8 @@ chk <- merge(wq, rt, by = c("method", "n", "p"))
 stopifnot(nrow(chk) == 8L, max(abs(chk$med - chk$wall_med_s)) < 1e-6, max(abs(chk$mx - chk$wall_max_s)) < 1e-6,
           max(abs(chk$q90 - chk$wall_q90_s)) < 1e-3, all(chk$ex == chk$exact))
 ss1 <- smc_summaries(s1, CACHE, "s1v2"); s1 <- merge(s1, ss1, by = c("setting_id", "rep", "method"), all.x = TRUE)
-# The ten SMC-BVS fits of batch 1 that hit the 24 h Slurm limit and were rerun (unit b1r): the data sets are listed by
+# The ten SMC-BVS fits of batch 1 that hit the harness limit of 42,900 s (12 h Slurm limit minus 300 s) and were rerun
+# with a 24 h Slurm limit (unit b1r): the data sets are listed by
 # the b1r record archives (records/S1S2_smcbvs_b1r/S1_{08,15,16}.tar); the rerun's Slurm record is sacct_b1r.tsv.
 RERUN <- data.table(setting_id = c("S1_08", "S1_08", "S1_15", rep("S1_16", 7)),
                     rep = c(12L, 17L, 14L, 5L, 9L, 11L, 12L, 13L, 14L, 17L))
@@ -94,14 +95,25 @@ sb <- SA[file == "sacct_b1r.tsv" & State == "COMPLETED"]
 rr <- merge(RERUN, s1[method == "smcbvs"], by = c("setting_id", "rep"))
 stopifnot(nrow(rr) == 10L, nrow(sb) == 10L, max(abs(sort(rr$wall_sec) - sort(sb$ElapsedRaw))) < 300)
 stopifnot(nrow(SA[grepl("^sacct_asi_s1b", file)]) == 1600L, all(SA[grepl("^sacct_asi_s1b", file)]$State == "COMPLETED"))  # ASI: no retries
-num("S1.rerun.n", nrow(rr), "batch-1 SMC-BVS fits that hit the 24 h limit; rerun as b1r with the same data and seeds")
+# First attempts, from batch 1's own record: exactly these ten fits failed, all at the harness limit, and the elapsed time
+# Slurm measured for each task is that limit plus a few seconds of start-up. The limit is charged: it is on the same
+# clock as wall_sec (harness wall time).
+FIRST_ATTEMPT <- 42900
+b1 <- fread(SRC$s1_batch1)
+fa <- merge(RERUN, b1[status != "ok", .(setting_id = setting, rep, status, State, Exit, el = as.numeric(el))], by = c("setting_id", "rep"))
+stopifnot(nrow(b1) == 400L, sum(b1$status != "ok") == 10L, nrow(fa) == 10L,
+          all(fa$status == sprintf("failed: harness wall timeout %ds", as.integer(FIRST_ATTEMPT))),
+          all(fa$State == "FAILED"), all(fa$Exit == "124:0"), all(fa$el >= FIRST_ATTEMPT), all(fa$el < FIRST_ATTEMPT + 10))
+num("S1.rerun.n", nrow(rr), "batch-1 SMC-BVS fits that hit the harness limit of 42,900 s (12 h Slurm limit); rerun as b1r with the same data and seeds and a 24 h limit")
+num("S1.rerun.first_attempt", sprintf("%d s (%s)", as.integer(FIRST_ATTEMPT), hms(FIRST_ATTEMPT)),
+    sprintf("harness limit, charged for each of the ten first attempts; Slurm elapsed %d-%d s", as.integer(min(fa$el)), as.integer(max(fa$el))))
 num("S1.rerun.settings", paste(sprintf("(n=%d,p=%d,SNR=%s):%d", rr[, .N, by = .(n, p, snr)]$n, rr[, .N, by = .(n, p, snr)]$p,
                                        rr[, .N, by = .(n, p, snr)]$snr, rr[, .N, by = .(n, p, snr)]$N), collapse = " "))
 num("S1.rerun.exact", sprintf("%d/%d", sum(rr$exact), nrow(rr)))
 num("S1.rerun.wall_range", sprintf("%s-%s", hms(min(rr$wall_sec)), hms(max(rr$wall_sec))))
 num("S1.rerun.cpu", paste(unique(sb$CPU_model), collapse = "; "), sprintf("partition %s", paste(unique(sb$Partition), collapse = ",")))
 s1[, rerun := FALSE]; s1[RERUN, on = .(setting_id, rep), rerun := TRUE]; s1[method != "smcbvs", rerun := FALSE]
-s1[, wall_sub := wall_sec + 24 * 3600 * rerun]          # time per submitted data set: the 24 h first attempt + the rerun
+s1[, wall_sub := wall_sec + FIRST_ATTEMPT * rerun]      # time per submitted data set: the timed-out first attempt + the rerun
 s1[, exact_basrule := exact & !rerun]                   # the BAS rule: a fit that did not finish counts as empty
 pw1 <- merge(s1[method == "smcbvs" & snr >= 2, .(setting_id, rep, smc = exact, smcb = exact_basrule)],
              s1[method == "asi" & snr >= 2, .(setting_id, rep, asi = exact)], by = c("setting_id", "rep"))
@@ -128,6 +140,13 @@ num("S1.smcbvs.minESSoverN.median_range", sprintf("%.3f-%.3f", min(s1[method == 
 num("S1.smcbvs.eflag_any", sprintf("%d/%d", sum(s1[method == "smcbvs"]$eflag_any), nrow(s1[method == "smcbvs"])))
 
 ## S1 numbers for the prose
+x <- s1[method == "lasso_cv" & snr == 3]
+num("S1.lasso_cv.snr3.all_active400", sum(x$FN == 0), sprintf("of %d fits: all ten active predictors included", nrow(x)))
+x <- s1[method == "smcbvs" & snr >= 2 & !exact]
+num("S1.smcbvs.snr23.failures", nrow(x), "of 800 fits; split into the next three rows")
+num("S1.smcbvs.snr23.failures_one_extra", nrow(x[FN == 0 & FP == 1]), "no omission, one extra predictor")
+num("S1.smcbvs.snr23.failures_more_extra", nrow(x[FN == 0 & FP > 1]), "no omission, more than one extra predictor")
+num("S1.smcbvs.snr23.failures_omission", nrow(x[FN > 0]), sprintf("at least one active predictor omitted (%d of them also with an extra predictor)", nrow(x[FN > 0 & FP > 0])))
 pool <- s1[, .(ex = sum(exact), FP = mean(FP), FN = mean(FN), prec = cprec(prec), rec = mean(rec), F1 = mean(F1)),
            by = .(method, snr)]
 for (m in METHODS) for (sn in c(0.5, 1, 2, 3)) {
@@ -493,8 +512,8 @@ for (tg in c("s1", "s2")) { rtc <- json_runtime(if (tg == "s1") s1 else S2DATA, 
   for (m in METHODS) { x <- D[method == m & !is.na(runtime_sec) & !is.na(wall_sec)]
     num(sprintf("%s.%s.overhead", toupper(tg), m), sprintf("median %.1f s (%.0f%% of median wall)", median(x$wall_sec - x$runtime_sec),
         100 * median((x$wall_sec - x$runtime_sec) / x$wall_sec)), "wall_sec_harness - runtime_sec") } }
-# Supplement: SMC-BVS against ASI, time per submitted data set (for SMC-BVS in S1, ten data sets took a 24 h first
-# attempt plus the rerun), with the tail at named quantiles.
+# Supplement: SMC-BVS against ASI, time per submitted data set (for SMC-BVS in S1, ten data sets took a first
+# attempt of 42,900 s plus the rerun), with the tail at named quantiles.
 qs <- function(x) quantile(x, c(0.5, 0.9, 0.99), type = 7)
 L <- c("\\begin{tabular}{llrrrrrr}", "\\toprule",
        " & & & \\multicolumn{4}{c}{time per submitted data set} & \\\\", "\\cmidrule(lr){4-7}",
@@ -513,7 +532,7 @@ for (pp in c(500, 5000)) for (m in c("smcbvs", "asi")) { x <- s1[method == m & p
   q <- qs(x$wall_sec); num(sprintf("S1.%s.p%d.fit_q", m, pp), sprintf("median %s, q90 %s, q99 %s, max %s", hms(q[1]), hms(q[2]), hms(q[3]), hms(max(x$wall_sec))), "per completed fit") }
 for (m in c("smcbvs", "asi")) { x <- S2DATA[method == m]; q <- qs(x$wall_sub)
   num(sprintf("S2.%s.sub_q", m), sprintf("median %s, q90 %s, q99 %s, max %s", hms(q[1]), hms(q[2]), hms(q[3]), hms(max(x$wall_sub)))) }
-for (m in c("smcbvs", "asi")) { num(sprintf("S1.%s.core_h_total_sub", m), sprintf("%.0f", sum(s1[method == m]$wall_sub) / 3600), "incl. the ten 24 h first attempts for SMC-BVS")
+for (m in c("smcbvs", "asi")) { num(sprintf("S1.%s.core_h_total_sub", m), sprintf("%.0f", sum(s1[method == m]$wall_sub) / 3600), if (m == "smcbvs") "incl. the ten first attempts of 42,900 s" else "every first attempt completed")
   num(sprintf("S2.%s.core_h_total", m), sprintf("%.0f", sum(S2DATA[method == m]$wall_sec) / 3600)) }
 for (m in METHODS) num(sprintf("S2.%s.wall_med_all", m), hms(median(S2DATA[method == m]$wall_sec, na.rm = TRUE)))
 for (m in METHODS) for (nn in c(50, 100)) num(sprintf("S2.%s.n%d.wall_med", m, nn), hms(median(S2DATA[method == m & n == nn]$wall_sec, na.rm = TRUE)))
@@ -628,14 +647,14 @@ writeLines(c("# Provenance of the S1/S2 figures and tables (Sections 2 and 4)", 
   "## Checks run by the build (it stops if any fails)",
   "- Recomputed per-setting exact-recovery counts and mean FP, FN, F1 equal Engineering's `*_permethod.tsv` for every setting and method (S1 96 rows, S2 720 rows).",
   "- Every fit of S1 and S2 agrees with Engineering's per-fit tables `final/perfit_precision_recall_S{1,2}.tsv` in |S_hat|, TP, FP, FN and exact; their precision equals TP/|S_hat| wherever |S_hat| > 0.",
-  "- S1 median, 90% and max wall times of completed fits equal `final/runtime_S1_smcbvs_asi.tsv`; the ten rerun SMC-BVS fits match the ten COMPLETED tasks of `sacct_b1r.tsv` in elapsed time (within 5 min); the 1,600 ASI tasks of S1 all COMPLETED at the first attempt.",
+  "- S1 median, 90% and max wall times of completed fits equal `final/runtime_S1_smcbvs_asi.tsv`; the ten rerun SMC-BVS fits match the ten COMPLETED tasks of `sacct_b1r.tsv` in elapsed time (within 5 min); the first attempts of those ten are the only failures of batch 1, all at the 42,900 s harness limit, with Slurm elapsed times within 10 s of it; the 1,600 ASI tasks of S1 all COMPLETED at the first attempt.",
   "- S2: the five non-ASI methods are identical (|S_hat|, TP, FP, exact, md5) to the earlier 5-method build, fit by fit (60,000 fits); the `data_md5` of every ASI record equals that of the SMC-BVS record for the same data set (12,000).",
   "- S2: the complete-case (six methods finished) exact W/L of SMC-BVS vs ASI equal `S2_comparison_final_paired.tsv` (all of S2 and nu = 2.07, 3.52, 6); the paper's paired table uses all 12,000 data sets, on which both methods finished. Recomputed wall median/q90/max and exact counts equal `final/runtime_S2_smcbvs_asi.tsv`; all 24,000 SMC-BVS and ASI Slurm tasks COMPLETED.",
   "- Escalation counts per fit (JSON `summary.escalated`) sum to Engineering's `final/results_S{1,2}_smcbvs.tsv` totals.",
   "- Precision conventions: (ii) = e + (1 - e)(i) and (iii) = (1 - e)(i) to 1e-12 in every cell.",
   "", "## Status of the inputs",
   "- S1 and S2: FINAL (reps 1-100, all six methods; 1,600 and 12,000 fits per method).",
-  "- Precision is TP/|S_hat| per fit, averaged over the k non-empty fits of a cell (conditional precision; -- when k < 20); the empty count is reported beside it. Recall is TP/s0 per fit, averaged over all fits. A fit that did not finish counts as an empty selection (81 BAS fits in S2); the ten SMC-BVS fits of S1 that hit the 24 h limit were rerun, and the text gives the counts under the empty-selection rule too.",
+  "- Precision is TP/|S_hat| per fit, averaged over the k non-empty fits of a cell (conditional precision; -- when k < 20); the empty count is reported beside it. Recall is TP/s0 per fit, averaged over all fits. A fit that did not finish counts as an empty selection (81 BAS fits in S2); the ten SMC-BVS fits of S1 that hit the 42,900 s harness limit of batch 1 (12 h Slurm limit) were rerun with a 24 h limit, and the text gives the counts under the empty-selection rule too.",
   "", "`numbers.tsv` lists every number quoted in the prose of Section 2, keyed by quantity."),
   file.path(OUT, "SOURCES.md"))
 fwrite(rbindlist(NUM), file.path(OUT, "numbers.tsv"), sep = "\t")
