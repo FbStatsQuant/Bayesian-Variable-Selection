@@ -22,7 +22,6 @@ Corollary 2G (`COR2G.md` §B, appendix `A4_cor2g_part1.tex`, `A4_cor2g_part2.tex
 
 -/
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 open scoped BigOperators
@@ -404,6 +403,7 @@ variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ] [DecidableEq
 
 /-! ### (D1) `M_S ⪯ (n/(n+1)) P_S` and `M_S ⪰ (n/(n+1)) (1 - 1/((n+1) g)) P_S` -/
 
+omit [Fintype κ] in
 /-- **(D1), upper bound, quadratic form.** -/
 theorem D1_upper {n : ℕ} (hn : 1 ≤ n) (A : Matrix ι κ ℝ) (S : Finset κ) (u : ι → ℝ) :
     u ⬝ᵥ (Msmooth n (colSub A S)) *ᵥ u
@@ -412,6 +412,7 @@ theorem D1_upper {n : ℕ} (hn : 1 ≤ n) (A : Matrix ι κ ℝ) (S : Finset κ)
   rw [McSmooth_one hn, dot_colProj] at h
   exact h
 
+omit [Fintype κ] in
 /-- **(D1), lower bound, Gram-floor form.**  If `wᵀ G_S w ≥ g wᵀ w` for all `w`, then
 `M_S ⪰ (n/(n+1)) (1 - 1/((n+1) g)) P_S`. -/
 theorem D1_lower_of_gram {n : ℕ} (hn : 1 ≤ n) {g : ℝ} (hg : 0 < g) (A : Matrix ι κ ℝ)

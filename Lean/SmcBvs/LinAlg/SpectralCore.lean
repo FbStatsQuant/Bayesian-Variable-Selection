@@ -19,7 +19,6 @@ The route differs from the paper in that the spectral calculus is replaced by th
 (ridge) representation of `Q`: all of (a)–(d) follow from `Q^{(c)}(Y) = min_θ J_c(θ)`.
 -/
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 open Matrix
@@ -73,6 +72,7 @@ lemma posDef_K {n : ℕ} (hn : 1 ≤ n) {c : ℝ} (hc : 0 < c) (A : Matrix ι κ
     (Aᵀ * A + penaltyC n c A).PosDef :=
   posDef_ridge_of_posDef (posDef_penaltyC hn hc A)
 
+omit [DecidableEq ι] in
 lemma posDef_Hmat (n : ℕ) (A : Matrix ι κ ℝ) : (Hmat n A).PosDef := by
   have h := Matrix.posSemidef_conjTranspose_mul_self A
   rw [Matrix.conjTranspose_eq_transpose_of_trivial] at h
@@ -124,6 +124,7 @@ lemma Jc_eq_QcScore_add (hn : 1 ≤ n) (hc : 0 < c) (A : Matrix ι κ ℝ) (Y : 
       + (θ - McMin n c A Y) ⬝ᵥ (Aᵀ * A + penaltyC n c A) *ᵥ (θ - McMin n c A Y) :=
   ridgeObj_eq (posDef_K hn hc A) Y θ
 
+omit [Fintype κ] [DecidableEq ι] in
 lemma K_one_eq (hn : 1 ≤ n) (A : Matrix ι κ ℝ) :
     Aᵀ * A + penaltyC n 1 A = (1 / (n : ℝ)) • Hmat n A := by
   have hn' : (n : ℝ) ≠ 0 := by
@@ -347,9 +348,11 @@ variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ] [DecidableEq
 /-- The inclusion `↥S → ↥T` for `S ⊆ T`. -/
 def inclSub {S T : Finset κ} (h : S ⊆ T) : S → T := fun s => ⟨s.1, h s.2⟩
 
+omit [Fintype κ] [DecidableEq κ] in
 lemma inclSub_injective {S T : Finset κ} (h : S ⊆ T) : Function.Injective (inclSub h) :=
   fun _ _ hx => Subtype.ext (congrArg (fun t : T => t.1) hx)
 
+omit [Fintype ι] [Fintype κ] [DecidableEq κ] [DecidableEq ι] in
 lemma colSub_eq_submatrix (A : Matrix ι κ ℝ) {S T : Finset κ} (h : S ⊆ T) :
     colSub A S = (colSub A T).submatrix id (inclSub h) := rfl
 
@@ -426,6 +429,7 @@ lemma QcScore_le_split (hn : 1 ≤ n) (hc : 0 < c) {g : ℝ} (hg : 0 < g) (A : M
       = (c * (1 + 1 / g) / (n + c * (1 + 1 / g))) * (p ⬝ᵥ p) := by rw [h7]
   linarith [h9, h8, h6, hJ]
 
+omit [DecidableEq κ] [DecidableEq ι] in
 lemma isHermitian_gram (A : Matrix ι κ ℝ) : (Aᵀ * A).IsHermitian := by
   have h := (Matrix.posSemidef_conjTranspose_mul_self A).isHermitian
   rwa [Matrix.conjTranspose_eq_transpose_of_trivial] at h

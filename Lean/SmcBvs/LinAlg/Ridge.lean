@@ -10,7 +10,6 @@ Everything in this file is for a general real matrix `A : Matrix ι κ ℝ` and 
 `W3-DIST/lemmas/X.md` §1 are the cases `R = (c/n)(AᵀA + 1)`.
 -/
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 open Matrix
@@ -21,6 +20,7 @@ section Ridge
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ] [DecidableEq ι]
 
+omit [DecidableEq κ] [DecidableEq ι] in
 lemma dot_mulVec_transpose (B : Matrix ι κ ℝ) (x : κ → ℝ) (y : ι → ℝ) :
     x ⬝ᵥ Bᵀ *ᵥ y = B *ᵥ x ⬝ᵥ y := by
   rw [mulVec_transpose, dotProduct_comm, ← dotProduct_mulVec, dotProduct_comm]
@@ -61,9 +61,11 @@ section Complete
 
 variable {A : Matrix ι κ ℝ} {R : Matrix κ κ ℝ}
 
+omit [Fintype κ] [DecidableEq κ] [DecidableEq ι] in
 lemma ridgeK_symm (hK : (Aᵀ * A + R).PosDef) : (Aᵀ * A + R)ᵀ = Aᵀ * A + R :=
   Matrix.isHermitian_iff_isSymm.mp hK.isHermitian
 
+omit [DecidableEq ι] in
 lemma ridgeK_mul_inv (hK : (Aᵀ * A + R).PosDef) : (Aᵀ * A + R) * (Aᵀ * A + R)⁻¹ = 1 :=
   Matrix.mul_nonsing_inv _ (Matrix.isUnit_iff_isUnit_det _ |>.mp hK.isUnit)
 
@@ -134,15 +136,18 @@ lemma quad_G (A : Matrix ι κ ℝ) (θ : κ → ℝ) :
     θ ⬝ᵥ (Aᵀ * A) *ᵥ θ = (A *ᵥ θ) ⬝ᵥ (A *ᵥ θ) := by
   rw [← mulVec_mulVec, dot_mulVec_transpose]
 
+omit [DecidableEq κ] in
 lemma dot_self_nonneg'' (v : κ → ℝ) : 0 ≤ v ⬝ᵥ v :=
   Finset.sum_nonneg fun _i _ => mul_self_nonneg _
 
+omit [DecidableEq κ] [DecidableEq ι] in
 lemma posDef_ridge_of_posDef {A : Matrix ι κ ℝ} {R : Matrix κ κ ℝ} (hR : R.PosDef) :
     (Aᵀ * A + R).PosDef := by
   have h := Matrix.posSemidef_conjTranspose_mul_self A
   rw [Matrix.conjTranspose_eq_transpose_of_trivial] at h
   exact Matrix.PosDef.posSemidef_add h hR
 
+omit [DecidableEq ι] in
 /-- The matrix `AᵀA + 1` is positive definite. -/
 lemma posDef_G1 (A : Matrix ι κ ℝ) : (Aᵀ * A + 1).PosDef := by
   have h := Matrix.posSemidef_conjTranspose_mul_self A
@@ -151,6 +156,7 @@ lemma posDef_G1 (A : Matrix ι κ ℝ) : (Aᵀ * A + 1).PosDef := by
 
 /-! ### Loewner order via quadratic forms -/
 
+omit [DecidableEq ι] in
 lemma loewner_of_forms {B C : Matrix ι ι ℝ} (hB : Bᵀ = B) (hC : Cᵀ = C)
     (h : ∀ y, y ⬝ᵥ C *ᵥ y ≤ y ⬝ᵥ B *ᵥ y) : (B - C).PosSemidef := by
   refine Matrix.PosSemidef.of_dotProduct_mulVec_nonneg ?_ ?_
@@ -161,6 +167,7 @@ lemma loewner_of_forms {B C : Matrix ι ι ℝ} (hB : Bᵀ = B) (hC : Cᵀ = C)
     simp only [star_trivial, sub_mulVec, dotProduct_sub]
     linarith [h y]
 
+omit [DecidableEq ι] in
 lemma forms_of_loewner {B C : Matrix ι ι ℝ} (h : (B - C).PosSemidef) (y : ι → ℝ) :
     y ⬝ᵥ C *ᵥ y ≤ y ⬝ᵥ B *ᵥ y := by
   have := h.dotProduct_mulVec_nonneg y
@@ -176,9 +183,11 @@ variable {κ₁ κ₂ : Type*} [Fintype κ₁] [Fintype κ₂]
 /-- Extend `θ : κ₁ → ℝ` by zero along `e : κ₁ → κ₂`. -/
 def padVec (e : κ₁ → κ₂) (θ : κ₁ → ℝ) : κ₂ → ℝ := Function.extend e θ 0
 
+omit [Fintype κ₁] [Fintype κ₂] in
 lemma padVec_apply {e : κ₁ → κ₂} (he : Function.Injective e) (θ : κ₁ → ℝ) (j : κ₁) :
     padVec e θ (e j) = θ j := he.extend_apply θ 0 j
 
+omit [Fintype κ₁] [Fintype κ₂] in
 lemma padVec_apply_of_notMem {e : κ₁ → κ₂} (θ : κ₁ → ℝ) {j : κ₂} (hj : j ∉ Set.range e) :
     padVec e θ j = 0 := by
   unfold padVec
@@ -195,6 +204,7 @@ lemma sum_pad {e : κ₁ → κ₂} (he : Function.Injective e) (θ : κ₁ → 
   · intro j
     rw [padVec_apply he]
 
+omit [Fintype ι] [DecidableEq ι] in
 lemma pad_mulVec {e : κ₁ → κ₂} (he : Function.Injective e) (A₂ : Matrix ι κ₂ ℝ) (θ : κ₁ → ℝ) :
     A₂ *ᵥ padVec e θ = (A₂.submatrix id e) *ᵥ θ := by
   ext i

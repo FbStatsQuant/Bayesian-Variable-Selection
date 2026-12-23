@@ -44,7 +44,7 @@ lemma gauss1_integral_sq : ∫ e : ℝ, e ^ 2 ∂(gaussianReal 0 1) = 1 := by
   have h := variance_of_integral_eq_zero (μ := gaussianReal 0 1) (X := fun e : ℝ => e)
     (by fun_prop) gauss1_integral
   rw [← h]
-  simpa using variance_fun_id_gaussianReal (μ := 0) (v := 1)
+  simp
 
 lemma gaussianReal_integrable_id (v : NNReal) : Integrable (fun x : ℝ => x) (gaussianReal 0 v) := by
   exact (memLp_id_gaussianReal (μ := 0) (v := v) 1).integrable (by simp)

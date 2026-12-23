@@ -271,7 +271,7 @@ theorem design_step {tr : TruthSeq} {P : ∀ n, Measure (Data n (tr.p n))} {s : 
         (∀ Cβ : ℝ, 0 ≤ Cβ → BetaMinAt tr φ Cβ n → BM n (Cβ ^ 2 / 16) (φ / 2) X (tr.β n)) := by
   classical
   -- probability bound, (F_w) on the window, and the non-constancy/size/energy fields: from `design_step_fd`
-  obtain ⟨hPdes, hgood⟩ := design_step_fd h hA hL hcψ hκ hφ0 n hσ hnW hnB hn2s
+  obtain ⟨hPdes, hgood⟩ := design_step_fd h hA hL hcψ hκ n hσ hnW hnB hn2s
   refine ⟨hPdes, fun X hX => ?_⟩
   obtain ⟨hcl, -⟩ := hgood X hX (Csel s A + 1) (lt_add_one _)
   have hL0 : 0 < L := by linarith

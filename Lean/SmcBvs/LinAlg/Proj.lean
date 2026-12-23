@@ -13,7 +13,6 @@ import Mathlib
   used later (symmetry, idempotence, `P A = A`, least squares, Pythagoras) is derived from them.
 -/
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 open Matrix
@@ -176,6 +175,7 @@ lemma colProj_trace_eq_rank (A : Matrix ι κ ℝ) :
       _ ≤ Module.finrank ℝ (κ → ℝ) := LinearMap.finrank_range_le _
       _ = Fintype.card κ := by simp
 
+omit [Fintype κ] in
 /-- Column-subset form: `tr P_{A_S} = r ≤ |S|`. -/
 lemma colProj_colSub_trace (A : Matrix ι κ ℝ) (S : Finset κ) :
     ∃ r : ℕ, (colProj (colSub A S)).trace = (r : ℝ) ∧ r ≤ S.card := by

@@ -36,8 +36,6 @@ Write `n = (k+1) + d`, `d = n - (k+1) ≥ 5`.
   for square `T`: `transpose_lower_bound`).
 -/
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 open scoped BigOperators ENNReal NNReal Matrix
@@ -1177,7 +1175,7 @@ theorem pW_eq_prod {k d : ℕ} (an : ℝ) (ω : Fin (k + 1 + d) → RowWV k) :
     ← Measure.map_prod_map _ _ hf₁ hf₂]
 
 /-- **`A4:lemDens`** (`d ≥ 5`, `a₀ ≤ a_n ≤ 1`): `p_W(ω)(A) ≤ C_p · Leb(A)` for every `ω` and measurable `A`. -/
-theorem pW_dens {k d : ℕ} (hd : 5 ≤ d) {a0 an : ℝ} (ha0 : 0 < a0) (ha : a0 ≤ an) (ha1 : an ≤ 1)
+theorem pW_dens {k d : ℕ} (hd : 5 ≤ d) {a0 an : ℝ} (ha0 : 0 < a0) (ha : a0 ≤ an) (_ha1 : an ≤ 1)
     (ω : Fin (k + 1 + d) → RowWV k) (A : Set (TVSpace k)) (hA : MeasurableSet A) :
     pWKer k d an ω A ≤ ENNReal.ofReal (fgCp k a0) * volume A := by
   have han : 0 < an := lt_of_lt_of_le ha0 ha
@@ -1255,7 +1253,7 @@ lemma gauss_integrable_sq : Integrable (fun x : ℝ => x ^ 2) (gaussianReal 0 1)
 
 lemma integral_sq_gauss : ∫ x, x ^ 2 ∂(gaussianReal 0 1) = 1 := by
   have h0 : ∫ x, id x ∂(gaussianReal 0 1) = 0 := by
-    simpa using (integral_id_gaussianReal (μ := 0) (v := 1))
+    simp
   have h := variance_of_integral_eq_zero (X := id) (μ := gaussianReal 0 1) measurable_id.aemeasurable h0
   rw [variance_id_gaussianReal] at h
   simpa using h.symm
@@ -1310,7 +1308,7 @@ lemma integral_Uf_sq (μWV : Measure (RowWV k)) [IsProbabilityMeasure μWV] {C0 
 
 /-- **The mgf of `m(W, V) · U`** (`|m| ≤ B`, `E[m V] = 0`, `|V| ≤ C₀`, `|a_n| ≤ 1`):
 `E e^{t m U} ≤ e^{B²(1 + C₀²) t²/2}` (Hoeffding's lemma for `m V`, the Gaussian mgf for `a_n m e`). -/
-lemma mgf_mult_U (μWV : Measure (RowWV k)) [IsProbabilityMeasure μWV] {C0 B an : ℝ} (hC0 : 0 ≤ C0)
+lemma mgf_mult_U (μWV : Measure (RowWV k)) [IsProbabilityMeasure μWV] {C0 B an : ℝ} (_hC0 : 0 ≤ C0)
     (hB : 0 ≤ B) (han : |an| ≤ 1) (m : RowWV k → ℝ) (hm : Measurable m)
     (hbd : ∀ᵐ p ∂μWV, m p ^ 2 ≤ B ^ 2 ∧ |p.2| ≤ C0) (h0 : ∫ p, m p * p.2 ∂μWV = 0) (t : ℝ) :
     ∫⁻ x, ENNReal.ofReal (Real.exp (t * (m x.1 * (x.1.2 + an * x.2)))) ∂(μWV.prod (gaussianReal 0 1)) ≤
@@ -1655,7 +1653,7 @@ theorem tail_lhs_eq (μWV : Measure (RowWV k)) [IsProbabilityMeasure μWV] (an :
     _ = _ := by
         rw [Measure.map_apply (MeasurableEquiv.measurable _) hT]; rfl
 
-lemma sum_const_ofReal (s : ℕ) {q : ℝ} (hq : 0 ≤ q) :
+lemma sum_const_ofReal (s : ℕ) {q : ℝ} (_hq : 0 ≤ q) :
     ∑ _a : Fin s, ENNReal.ofReal q = ENNReal.ofReal ((s : ℝ) * q) := by
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
     ENNReal.ofReal_mul (Nat.cast_nonneg _), ENNReal.ofReal_natCast]

@@ -21,8 +21,6 @@ of the orthogonal projection of the centred residual vector `Cε` onto `col(X_S)
 scaled design), which is the form used in Lemma PR here.
 -/
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 open scoped BigOperators ENNReal Matrix
 open MeasureTheory ProbabilityTheory Finset Matrix
@@ -1743,7 +1741,7 @@ theorem lemSC_net_tail (hB : LemBHyp) (hN : SphereNetHyp) (hCP : CandidateProjec
     (hSG : SubGaussianWin tr L q n) (hR2 : ScoreVarWin tr Q varkappa q n) (hR1 : SubGaussianResidual tr Q K)
     (hL2 : ∀ j, MemLp (fun x : Fin (tr.p n) → ℝ => x j) 2 (tr.Px n))
     {Dset : Finset (Fin (tr.p n))} {Λ : Matrix (Fin d) Dset ℝ} (hΛ : IsWhitenedBlock tr n d Dset Λ)
-    (hDq : Dset.card ≤ q) (hd : 1 ≤ d)
+    (hDq : Dset.card ≤ q) (_hd : 1 ≤ d)
     {x : ℝ} (hx : 0 < x) (hxn : Real.sqrt (2 * x) ≤ Real.sqrt n / (4 * bSC L K)) :
     P n {D | 8 * varkappa * x < scoreSum tr n d Dset Λ D ⬝ᵥ scoreSum tr n d Dset Λ D} ≤
       ENNReal.ofReal (5 ^ d * Real.exp (-x + 9 * bSC L K ^ 3 * x ^ (3 / 2 : ℝ) / Real.sqrt n)) := by
@@ -2133,6 +2131,7 @@ lemma bilin_le_of_quad {F : Matrix ι ι ℝ} (hF : Fᵀ = F) {c : ℝ}
 /-- `v` restricted to the coordinates where `p` holds (zero elsewhere). -/
 def restrictP (p : ι → Prop) [DecidablePred p] (v : ι → ℝ) : ι → ℝ := fun k => if p k then v k else 0
 
+omit [Fintype ι] in
 lemma restrictP_add_not (p : ι → Prop) [DecidablePred p] (v : ι → ℝ) :
     restrictP p v + restrictP (fun k => ¬ p k) v = v := by
   funext k; simp only [restrictP, Pi.add_apply]; split_ifs <;> simp_all

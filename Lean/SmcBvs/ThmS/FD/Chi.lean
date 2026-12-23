@@ -114,6 +114,7 @@ theorem colSub_mulVec_extZ (A : Matrix ι κ ℝ) (U : Finset κ) (θ : U → �
     colSub A U *ᵥ θ = colSub A U *ᵥ fun j : U => extZ θ j := by
   congr 1; funext j; simp [extZ, j.2]
 
+omit [Fintype ι] [Fintype κ] [DecidableEq ι] in
 /-- `col(A_S) ⊆ col(A_T)` for `S ⊆ T`. -/
 theorem colSub_mulVec_subset (A : Matrix ι κ ℝ) {S T : Finset κ} (hST : S ⊆ T) (θ : S → ℝ) :
     ∃ θ' : T → ℝ, colSub A S *ᵥ θ = colSub A T *ᵥ θ' := by
@@ -124,6 +125,7 @@ theorem colSub_mulVec_subset (A : Matrix ι κ ℝ) {S T : Finset κ} (hST : S �
   refine Finset.sum_subset hST fun k _ hk => ?_
   simp [extZ, hk]
 
+omit [Fintype ι] [Fintype κ] [DecidableEq ι] in
 /-- Split `A_T θ = A_S θ₁ + A_{T∖S} θ₂` for `S ⊆ T`. -/
 theorem colSub_mulVec_split (A : Matrix ι κ ℝ) {S T : Finset κ} (hST : S ⊆ T) (θ : T → ℝ) :
     colSub A T *ᵥ θ = colSub A S *ᵥ (fun j : S => extZ θ j) +

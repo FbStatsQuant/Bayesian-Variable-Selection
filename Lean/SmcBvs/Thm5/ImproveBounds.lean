@@ -39,7 +39,6 @@ Route inside the steps.  (C.6): instead of the eigen-decomposition of `R_S`, the
 `r(S) ≤ ‖t_M‖₁ d_{j*} |α_{j*}|`, `r(S) ≥ (n−1)λ ‖t_M‖₂²`, `d_j ≤ √(n−1)` and `‖t_M‖₂² ≥ min|t_j| ‖t_M‖₁`.
 -/
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 open Matrix Finset MeasureTheory
@@ -57,18 +56,21 @@ variable {n : ℕ} {κ : Type*} [Fintype κ] [DecidableEq κ]
 /-- `(I − P_A) v`. -/
 def rsd (A : Matrix (Fin n) κ ℝ) (v : Fin n → ℝ) : Fin n → ℝ := v - colProj A *ᵥ v
 
+omit [DecidableEq κ] in
 lemma rsd_dot_rsd_le (A : Matrix (Fin n) κ ℝ) (v : Fin n → ℝ) : rsd A v ⬝ᵥ rsd A v ≤ v ⬝ᵥ v := by
   have h := dot_self_split A v
   have h2 := dot_self_nonneg'' (colProj A *ᵥ v)
   unfold rsd
   linarith
 
+omit [DecidableEq κ] in
 lemma proj_dot_le (A : Matrix (Fin n) κ ℝ) (v : Fin n → ℝ) :
     (colProj A *ᵥ v) ⬝ᵥ (colProj A *ᵥ v) ≤ v ⬝ᵥ v := by
   have h := dot_self_split A v
   have h2 := dot_self_nonneg'' (v - colProj A *ᵥ v)
   linarith
 
+omit [DecidableEq κ] in
 /-- `uᵀ(I − P)v = ((I − P)u)ᵀ((I − P)v)`. -/
 lemma dot_rsd (A : Matrix (Fin n) κ ℝ) (u v : Fin n → ℝ) : u ⬝ᵥ rsd A v = rsd A u ⬝ᵥ rsd A v := by
   have h1 := colProj_dot_symm A u v
@@ -82,15 +84,18 @@ lemma dot_rsd (A : Matrix (Fin n) κ ℝ) (u v : Fin n → ℝ) : u ⬝ᵥ rsd A
 lemma rsd_dot (A : Matrix (Fin n) κ ℝ) (u v : Fin n → ℝ) : rsd A u ⬝ᵥ v = rsd A u ⬝ᵥ rsd A v := by
   rw [dotProduct_comm, dot_rsd, dotProduct_comm]
 
+omit [DecidableEq κ] in
 lemma rsd_add (A : Matrix (Fin n) κ ℝ) (u v : Fin n → ℝ) : rsd A (u + v) = rsd A u + rsd A v := by
   unfold rsd
   rw [mulVec_add]
   abel
 
+omit [DecidableEq κ] in
 lemma rsd_smul (A : Matrix (Fin n) κ ℝ) (c : ℝ) (v : Fin n → ℝ) : rsd A (c • v) = c • rsd A v := by
   unfold rsd
   rw [mulVec_smul, smul_sub]
 
+omit [DecidableEq κ] in
 lemma rsd_zero (A : Matrix (Fin n) κ ℝ) : rsd A 0 = 0 := by
   unfold rsd
   rw [mulVec_zero, sub_zero]
@@ -102,6 +107,7 @@ lemma rsd_sum (A : Matrix (Fin n) κ ℝ) {ι : Type*} (s : Finset ι) (v : ι �
   | empty => simp only [Finset.sum_empty, rsd_zero]
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, rsd_add, ih]
 
+omit [DecidableEq κ] in
 /-- `(I − P_A)(A θ) = 0`. -/
 lemma rsd_col (A : Matrix (Fin n) κ ℝ) (θ : κ → ℝ) : rsd A (A *ᵥ θ) = 0 := by
   unfold rsd

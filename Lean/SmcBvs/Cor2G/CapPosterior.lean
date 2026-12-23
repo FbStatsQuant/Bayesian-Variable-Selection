@@ -237,7 +237,7 @@ section Summaries
 variable {n p : ℕ}
 
 /-- Monotonicity of `Π^w` on model events. -/
-theorem postProbCap_model_mono (hn : 1 ≤ n) (D : Data n p) (m : ℕ)
+theorem postProbCap_model_mono (_hn : 1 ≤ n) (D : Data n p) (m : ℕ)
     {B B' : Finset (Fin p) → Prop} (h : ∀ S, B S → B' S) :
     postProbCap D m (fun S _ _ => B S) ≤ postProbCap D m (fun S _ _ => B' S) :=
   postProbCap_mono D m fun S _ _ hB => h S hB

@@ -32,7 +32,6 @@ Remark on (C.2).  The paper's last step `log 2 + ½ log(1 + 1/n) ≤ 1` holds fo
 `n ≥ 2` (`two_le_of_insert_mem`: `|S ∪ {j}| ≥ 1` and `K ≤ ⌊n/2⌋`).
 -/
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 open Matrix
@@ -47,6 +46,7 @@ section Generic
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ] [DecidableEq ι]
 
+omit [DecidableEq ι] in
 lemma vecMulVec_self_mulVec (x u : ι → ℝ) : vecMulVec x x *ᵥ u = (x ⬝ᵥ u) • x := by
   funext i
   simp only [Matrix.mulVec, dotProduct, vecMulVec_apply, Pi.smul_apply, smul_eq_mul, Finset.sum_mul]

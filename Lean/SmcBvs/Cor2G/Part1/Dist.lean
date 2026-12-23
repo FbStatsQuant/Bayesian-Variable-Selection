@@ -1278,7 +1278,7 @@ theorem cor2g_part1_dist_reduced (P : P1Par) :
       show Real.log n ^ 2 = Real.log n * Real.log n by ring]
     exact mul_le_mul_of_nonneg_right hlogM (by linarith)
   obtain ⟨hprop, hμ⟩ := X.propXw hI I ht0 ht2
-  obtain ⟨h16, hst, hs1, ht1⟩ := t_facts hI ht0
+  obtain ⟨h16, hst, hs1, ht1⟩ := RedSetting.t_facts hI ht0
   -- `e^{-t} = n^{-4 c_H M}` and `10 n^{-4c_H M} ≤ n^{-c_H M}`
   have hexpt : Real.exp (-t) = (n : ℝ) ^ (-(4 * P.cH * M)) := by
     rw [Real.rpow_def_of_pos hn0, ht, P.cH_eq]

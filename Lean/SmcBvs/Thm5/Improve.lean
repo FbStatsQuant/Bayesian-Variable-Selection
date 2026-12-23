@@ -29,7 +29,6 @@ merged into one inequality `t5` (same content: `(1+ε_d)(β₀+Q̃_S)(ℓ_n+1) <
 `c = √2 + η₀/2`).  `λ_n` is replaced by its lower bound `lamD = φ² − (s+u)ε_n` as in `ImproveBounds`.
 -/
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 open scoped BigOperators ENNReal Topology

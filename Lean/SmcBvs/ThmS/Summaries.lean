@@ -126,7 +126,7 @@ theorem thm_item2 (φ Cβ : ℝ) : ∀ (tr : TruthSeq) (n : ℕ) (D : Data n (tr
   simp
 
 /-- **Lemma A.6(2).** If `Π(S₀ ∣ D) > 1/2` then `S₀` is the unique HPM and the MPM. -/
-theorem hpm_mpm_of_half (hn : 1 ≤ n) (D : Data n p) (hD : ¬ Exceptional D) (S0 : Finset (Fin p))
+theorem hpm_mpm_of_half (hn : 1 ≤ n) (D : Data n p) (_hD : ¬ Exceptional D) (S0 : Finset (Fin p))
     (h : 1 / 2 < postModel D S0) : (∀ S, IsHPM D S → S = S0) ∧ mpm D = S0 := by
   constructor
   · intro S hS

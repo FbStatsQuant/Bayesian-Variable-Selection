@@ -25,7 +25,6 @@ Proof.
 No `SmcBvs.ThmS.*` import and no import of `Frame.Comp` / `Frame.Noise`.
 -/
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 open scoped BigOperators ENNReal

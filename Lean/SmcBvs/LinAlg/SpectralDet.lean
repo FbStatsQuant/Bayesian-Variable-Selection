@@ -16,7 +16,6 @@ The eigenvalue product formula `D = ∏ f(λ_i(G))` is proved separately from th
 polynomial.
 -/
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 open Matrix
@@ -61,6 +60,7 @@ lemma det_add_vecMulVec {M : Matrix ι ι ℝ} (hM : IsUnit M.det) (u a : ι →
 lemma isUnit_det_of_posDef {M : Matrix ι ι ℝ} (h : M.PosDef) : IsUnit M.det :=
   (Matrix.isUnit_iff_isUnit_det _).mp h.isUnit
 
+omit [Fintype ι] in
 lemma posDef_smul_add_one {W : Matrix ι ι ℝ} (hW : W.PosSemidef) {c : ℝ} (hc : 0 ≤ c) :
     (c • W + 1).PosDef :=
   Matrix.PosDef.posSemidef_add (hW.smul hc) Matrix.PosDef.one
@@ -125,6 +125,7 @@ lemma inv_eq_one_sub_smoother {c : ℝ} (hc : 0 < c) (B : Matrix ι κ ℝ) :
   rw [this]
   abel
 
+omit [DecidableEq ι] in
 lemma ridgeObj_scalar (B : Matrix ι κ ℝ) {c : ℝ} (a : ι → ℝ) (θ : κ → ℝ) :
     ridgeObj B ((1 / c) • (1 : Matrix κ κ ℝ)) a θ
       = (a - B *ᵥ θ) ⬝ᵥ (a - B *ᵥ θ) + (1 / c) * (θ ⬝ᵥ θ) := by
@@ -162,6 +163,7 @@ section StepBounds
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ] [DecidableEq ι]
 
+omit [DecidableEq κ] [DecidableEq ι] in
 lemma posSemidef_gram' (B : Matrix ι κ ℝ) : (B * Bᵀ).PosSemidef := by
   have h := Matrix.posSemidef_self_mul_conjTranspose B
   rwa [Matrix.conjTranspose_eq_transpose_of_trivial] at h
@@ -232,6 +234,7 @@ variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ] [DecidableEq
 /-- Column `j` of `A` as a vector. -/
 def colVecM (A : Matrix ι κ ℝ) (j : κ) : ι → ℝ := fun i => A i j
 
+omit [Fintype ι] [Fintype κ] [DecidableEq κ] [DecidableEq ι] in
 lemma gram_colSub (A : Matrix ι κ ℝ) (S : Finset κ) :
     colSub A S * (colSub A S)ᵀ = ∑ j ∈ S, vecMulVec (colVecM A j) (colVecM A j) := by
   ext i i'

@@ -11,7 +11,6 @@ Everything here is deterministic: the design event is a hypothesis, and the prob
 B2-core tails, B2(e) first sentence) live elsewhere.
 -/
 
-set_option linter.unusedSectionVars false
 noncomputable section
 open Matrix Finset
 

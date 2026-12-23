@@ -107,9 +107,8 @@ theorem stage_covariance_lt {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) 
     covFin (muT D ss g t.val) (Hback D ss g (fVec D ss (glL g) i) t.val)
       (Hback D ss g (fVec D ss (glL g) j) t.val) = (stage D ss g t).covariance i j := by
   dsimp only [stage]
-  split_ifs with h
-  · exact covFin_eq_sum_centered _ _ _ hm
-  all_goals exact absurd ht h
+  split_ifs
+  exact covFin_eq_sum_centered _ _ _ hm
 
 theorem stage_covariance_last {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (g : GridL)
     (i j : Fin (p + 1)) (hp : ∑ ρ, piBar D ss g ρ = 1) :

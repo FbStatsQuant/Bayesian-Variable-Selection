@@ -10,7 +10,6 @@ For a real symmetric matrix `C` on a nonempty index type:
 Also the Rayleigh bound for each eigenvalue (`le_eigenvalue_of_rayleigh`).
 -/
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 open Matrix
@@ -19,6 +18,7 @@ namespace SmcBvs
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
+omit [DecidableEq ι] in
 lemma dot_self_pos' {v : ι → ℝ} (hv : v ≠ 0) : 0 < v ⬝ᵥ v := by
   rcases (Finset.sum_nonneg fun i _ => mul_self_nonneg (v i) : 0 ≤ v ⬝ᵥ v).lt_or_eq with h | h
   · exact h

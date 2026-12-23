@@ -29,7 +29,6 @@ Downstream consequences: `tendsto_epsD`, `designEvent_ratio`, `designEvent_retai
 `designEvent_gram_floor`.
 -/
 
-set_option linter.unusedSectionVars false
 noncomputable section
 open MeasureTheory ProbabilityTheory Finset Matrix Filter
 open scoped ENNReal Topology

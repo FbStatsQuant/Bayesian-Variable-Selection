@@ -57,6 +57,7 @@ theorem dist1_good_tests (s : ℕ) {A M g0 : ℝ} (hA : 1 ≤ A) (hM : 0 ≤ M) 
   classical
   obtain ⟨M0, hM0, _, hX⟩ := lemmaX_tests s hA hM hg0
   let CX := CX0 A
+  have hCX : 0 ≤ CX := sq_nonneg _
   let K := CX ^ 2 + CX / 2 + 1
   have hK1 : 1 ≤ K := by dsimp [K]; nlinarith [sq_nonneg CX]
   refine ⟨Real.sqrt K, M0, ?_, hM0, fun Cw hCw => ?_⟩

@@ -21,8 +21,6 @@ The i.i.d. tails are stated for `Measure.pi (fun _ : Fin n => μ)`; they go thro
 Chernoff bound `pi_sum_ge_le` (Fubini for products, `integral_fintype_prod_eq_pow`).
 -/
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 open MeasureTheory ProbabilityTheory Real Set Matrix
@@ -755,7 +753,7 @@ lemma gp_euc_norm_sq (v : Fin d → ℝ) :
 
 /-- **Spherical nets** (`COR2G.md` §1.1): for `ρ ∈ (0,1)` the unit sphere of `ℝ^d` (Euclidean
 norm, `u ⬝ᵥ u = 1`) has a `ρ`-net of at most `(1 + 2/ρ)^d` unit vectors. -/
-theorem exists_sphere_net (d : ℕ) {ρ : ℝ} (hρ0 : 0 < ρ) (hρ1 : ρ < 1) :
+theorem exists_sphere_net (d : ℕ) {ρ : ℝ} (hρ0 : 0 < ρ) (_hρ1 : ρ < 1) :
     ∃ N : Finset (Fin d → ℝ), (∀ a ∈ N, a ⬝ᵥ a = 1) ∧ ((N.card : ℝ) ≤ (1 + 2 / ρ) ^ d) ∧
       ∀ u : Fin d → ℝ, u ⬝ᵥ u = 1 → ∃ a ∈ N, (u - a) ⬝ᵥ (u - a) ≤ ρ ^ 2 := by
   classical
