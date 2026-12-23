@@ -80,7 +80,8 @@ verdict <- function(fits, datasets) {
 
 # --- results made with more than one version of the scripts ---------------------------------------------------------------
 # Every record holds the hash of the folder code/ it was made with. The gate and the main waves used two versions of it.
-# They may be put together only if all files that make data, exact answers, fits or scores are the same, byte for byte.
+# They may be put together only if the sampler, the exact programs, and all files that make data, exact answers, fits or
+# scores are the same, byte for byte. Every manifest is compared: score files and search files do not hold the hash.
 # manifests: list of SHA256SUMS files as text lines; seen: the hashes in the records. Returns the problems found.
 JOB_FILES <- paste0("code/", c("common.R", "design.R", "make_data.R", "exact_cpp.R", "exact_ref.py", "fit_one.R", "known_answer.R",
                                paste0("slurm/", c("env.sh", "build.sbatch", "data.sbatch", "ref.sbatch", "fit.sbatch", "score.sbatch"))))
@@ -89,10 +90,9 @@ code_problems <- function(manifests, seen) {
   hash <- vapply(manifests, function(m) digest::digest(paste(sort(m[startsWith(name(m), "code/")], method = "radix"), collapse = "\n"), algo = "sha256", serialize = FALSE), "")
   r <- character(0)
   if (any(!seen %in% hash)) r <- c(r, paste("no manifest for the code version", setdiff(seen, hash)))
-  m <- manifests[hash %in% seen & !duplicated(hash)]
-  lines <- lapply(m, function(x) x[match(JOB_FILES, name(x))])
-  if (anyNA(unlist(lines))) r <- c(r, "a job script is missing in a manifest")
-  for (x in lines[-1]) if (any(k <- !(x %in% lines[[1]]))) r <- c(r, paste("job scripts differ between two code versions:", paste(JOB_FILES[k], collapse = ", ")))
+  lines <- lapply(manifests, function(x) sort(x[name(x) %in% JOB_FILES | !startsWith(name(x), "code/")], method = "radix"))
+  if (any(vapply(lines, function(x) !all(JOB_FILES %in% name(x)), NA))) r <- c(r, "a job script is missing in a manifest")
+  for (x in lines[-1]) if (!identical(x, lines[[1]])) r <- c(r, paste("two versions differ in", paste(unique(name(c(setdiff(x, lines[[1]]), setdiff(lines[[1]], x)))), collapse = ", ")))
   r
 }
 

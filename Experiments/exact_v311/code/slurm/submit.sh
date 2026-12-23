@@ -54,7 +54,7 @@ NEW_GB=$(awk -v u="$UNITS" -v m="$MB" 'BEGIN {print u * m / 1000}')
 if [ "$KIND" = fit ] && [ -z "$AFTER" ]; then
   missing=$(tail -n +2 "$LIST" | cut -f3 | sort -u | while read -r id; do
     p=${id#*_p}; p=${p%%_*}
-    [ -e "$ROOT/data/$id/meta.json" ] || { [[ $id == g3_* ]] && [ -e "$ROOT/data/search_g3_p$p.json" ]; } || echo "$id"
+    [ -e "$ROOT/data/$id/meta.json" ] || { [[ $id == g3_* ]] && grep -qE '"exhausted": *true' "$ROOT/data/search_g3_p$p.json" 2> /dev/null; } || echo "$id"
   done)
   [ -z "$missing" ] || { echo "NOT SUBMITTED: no data yet for" $missing; exit 1; }
 fi
@@ -62,7 +62,7 @@ fi
 mkdir -p "$ROOT/logs"
 exec 9> "$ROOT/ledger.lock"; flock 9            # two submissions at once cannot both pass the check
 echo "$KIND $(basename "$LIST"): $UNITS units in $TASKS tasks, limit $LIMIT, $THREADS threads each"
-if ! "$PY" "$HERE/budget.py" check --root "$ROOT" --list "$LIST" --tasks "$TASKS" --threads "$THREADS" \
+if ! "$PY" "$HERE/budget.py" check --root "$ROOT" --kind "$KIND" --list "$LIST" --tasks "$TASKS" --threads "$THREADS" \
      --seconds "$SECONDS_LIMIT" --max-running "$MAXRUN" --new-gb "$NEW_GB" --explained "$([ -n "$EXPLAINED" ] && echo 1 || echo 0)"; then
   echo "NOT SUBMITTED"; exit 1
 fi

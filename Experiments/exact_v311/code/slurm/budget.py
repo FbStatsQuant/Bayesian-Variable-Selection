@@ -81,6 +81,14 @@ def add_accounts(jobs):
     return sorted(unknown)
 
 
+def rows_of(path):
+    """The units of a list, without the number of the task."""
+    if path == "-" or not os.path.exists(path):
+        return set()
+    with open(path) as f:
+        return {line.rstrip("\n").split("\t", 1)[1] for line in f.readlines()[1:] if "\t" in line}
+
+
 def folder_gb(root):
     total = 0
     for base, _, files in os.walk(root):
@@ -96,6 +104,7 @@ def main():
     ap.add_argument("mode", choices=["status", "check", "idle"])
     ap.add_argument("--root", required=True)
     ap.add_argument("--list", default="-")
+    ap.add_argument("--kind", default="")
     for name in ("tasks", "threads", "seconds", "max-running"):
         ap.add_argument("--" + name, type=int, default=0)
     ap.add_argument("--new-gb", type=float, default=0.0)
@@ -140,6 +149,8 @@ def main():
         ("every job of the study is in the ledger", not unknown),
         ("technical failures at most %.0f%%%s" % (100 * MAX_FAILED, ", or explained" if a.explained else ""), share <= MAX_FAILED or a.explained == 1),
         ("this list has no unfinished job", a.list == "-" or not any(j["list"] == a.list and j["left"] for j in jobs)),
+        ("no unit of it is in another unfinished job of this kind",
+         not any(j["kind"] == a.kind and j["left"] and (rows_of(j["list"]) & rows_of(a.list) or (a.list != "-" and not os.path.exists(j["list"]))) for j in jobs)),
     ]
     for text, ok in tests:
         print(("  ok      " if ok else "  REFUSED ") + text)

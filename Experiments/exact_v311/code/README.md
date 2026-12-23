@@ -49,12 +49,12 @@ $S status                                # spent and reserved core-hours, state 
 Rscript $C/project_cost.R --root $ROOT --spent H
 ```
 
-3. Stop there until the main waves are approved (section 5). Then the same with `--wave main`, and `armT` and `armP` if the projection keeps them. `--tasks_ref N` and `--tasks_fit N` change the number of array tasks. Take the time limits from the gate: the cap reserves the full limit of every unfinished task.
+3. Stop there until the main waves are approved (section 5). After any change of the bundle run the `build` job again first: every other job asks for it. `submit.sh` keeps the manifest of each bundle in `manifests/`; the gate ran before it did so, and its manifest (`deploy.sh 46b4d5cd3 DIR`, file `SHA256SUMS`) was added by hand. Send the `fit` job after `data` has finished, or with `--after`. Then the same with `--wave main`, and `armT` and `armP` if the projection keeps them. `--tasks_ref N` and `--tasks_fit N` change the number of array tasks. Take the time limits from the gate: the cap reserves the full limit of every unfinished task.
 4. `Rscript $C/summarise.R --root $ROOT --out $ROOT/tables`. Until every main fit has run and every check has passed, it prints `incomplete` with the reasons and writes no table.
 
 The lists are written once; `make_lists.R` does not overwrite them. `--after JOBID` makes a job wait for the success of another one.
 
-Scratch is purged after 14 days. Copy `ledger.tsv`, `data/`, `exact/`, `fits/` and `logs/` to a safe place after every wave.
+Scratch is purged after 14 days. Copy the whole folder except `bundle/` and `cache/` to a safe place after every wave.
 
 ## When something fails
 
@@ -66,6 +66,7 @@ Scratch is purged after 14 days. Copy `ledger.tsv`, `data/`, `exact/`, `fits/` a
 - **Exit code 3** (`INVALID` marker): wrong hash, wrong branch or wrong tier. Stop and find the cause. The marker stays until someone moves that attempt away by hand.
 - **Exit code 4** (`ref`, `score`): the exact programs disagree, or a score of the sampler is off. Stop (3.2).
 - **A fit that fails by itself** (status other than `completed`, an R error inside `v3_fit`, or a crash of the process after the sampler started) is an outcome and is not run again.
+- **Before the verdict, compare every record with status `crashed` or `killed_memory` with the log of its task.** If a first attempt was lost to a node failure and the rerun died before it made its own folder, the crash is written to the first attempt. Such a case is technical and is reported by name.
 - **Killed for memory:** the fit job writes the outcome itself. If Slurm killed the whole task (`OUT_OF_MEMORY` in `submit.sh status`) and the attempt has no `extract.json`, record it by hand: the `fit_one.R` command of that fit with `--killed 1 --message "..."`.
 
 ## Output folder

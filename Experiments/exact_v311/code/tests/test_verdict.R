@@ -89,8 +89,9 @@ check("one fit: wrong by more than the margin (0.47), missing check counts as a 
 man <- function(...) { f <- c(JOB_FILES, "code/analysis.R"); h <- setNames(rep(strrep("a", 64), length(f)), f); u <- c(...); h[names(u)] <- u; paste0(h, "  ", f) }
 hs <- function(m) digest::digest(paste(sort(m, method = "radix"), collapse = "\n"), algo = "sha256", serialize = FALSE)
 m1 <- man(); m2 <- man("code/analysis.R" = strrep("b", 64)); m3 <- man("code/fit_one.R" = strrep("b", 64))
-check("two versions that differ only in the analysis may be put together", length(code_problems(list(c(m1, "ff  core/x"), m2), c(hs(m1), hs(m2)))) == 0)
+check("two versions that differ only in the analysis may be put together", length(code_problems(list(c(m1, "ff  core/x"), c(m2, "ff  core/x")), c(hs(m1), hs(m2)))) == 0)
 check("  not if a job script differs, and it is named", identical(grepl("code/fit_one.R", code_problems(list(m1, m3), c(hs(m1), hs(m3)))), TRUE))
-check("  a version that made no record does not matter", length(code_problems(list(m1, m3), hs(m1))) == 0)
+check("  also if no record names that version", grepl("code/fit_one.R", code_problems(list(m1, m3), hs(m1))))
+check("  nor if the sampler differs", grepl("core/v3.R", code_problems(list(c(m1, paste0(strrep("c", 64), "  core/v3.R")), c(m2, paste0(strrep("d", 64), "  core/v3.R"))), c(hs(m1), hs(m2)))))
 check("  nor without its manifest", grepl("no manifest", code_problems(list(m1), c(hs(m1), hs(m2)))))
 finish()

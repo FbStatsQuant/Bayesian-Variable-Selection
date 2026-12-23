@@ -9,7 +9,7 @@ printf '#!/bin/bash\ncat "%s/squeue.txt"\n' "$W" > "$W/bin/squeue"
 printf '#!/bin/bash\necho "$@" >> "%s/sbatch.log"\ncat "%s/next_id"\n' "$W" "$W" > "$W/bin/sbatch"
 printf '#!/bin/bash\necho "cancelled $*" >> "%s/sbatch.log"\n' "$W" > "$W/bin/scancel"
 chmod +x "$W/bin/"*; : > "$W/sacct.txt"; : > "$W/squeue.txt"; : > "$W/sbatch.log"
-list() { printf 'task\tarm\tid\ts\tseed\n' > "$ROOT/lists/$1.tsv"; for t in $(seq "$2"); do printf '%d\tmain\tx\t1\t1\n' "$t" >> "$ROOT/lists/$1.tsv"; done; }
+list() { printf 'task\tarm\tid\ts\tseed\n' > "$ROOT/lists/$1.tsv"; for t in $(seq "$2"); do printf '%d\tmain\tx\t%s\t1\n' "$t" "$1$t" >> "$ROOT/lists/$1.tsv"; done; }
 t() {   # t NAME WANTED_EXIT WANTED_TEXT command...
   local name=$1 want=$2 text=$3 out code; shift 3; out=$("$@" 2>&1); code=$?
   if [ "$code" = "$want" ] && grep -qF -- "$text" <<< "$out"; then echo "ok      $name"; else echo "FAILED  $name"; echo "$out" | sed 's/^/          /'; failed=$((failed + 1)); fi
@@ -30,6 +30,8 @@ t "4 + 12 + 5 + 79 = 100 is allowed" 0 "-> 100.000 <= 100" "$S" fit "$ROOT/lists
 t "one second more is refused" 1 "NOT SUBMITTED" "$S" fit "$ROOT/lists/one.tsv" 39:30:01
 t "refused: nothing reached sbatch" 0 "1" bash -c "wc -l < $W/sbatch.log"
 t "the same list while it is unfinished is refused" 1 "REFUSED this list has no unfinished job" "$S" fit "$ROOT/lists/a.tsv" 00:10:00
+head -n 2 "$ROOT/lists/a.tsv" > "$ROOT/lists/copy.tsv"
+t "the same fit in another list while it is unfinished is refused" 1 "REFUSED no unit of it" "$S" fit "$ROOT/lists/copy.tsv" 00:10:00
 t "10 + 141 tasks > 150" 1 "REFUSED tasks in all: 10 + 141 <= 150" "$S" fit "$ROOT/lists/big.tsv" 00:01:00 --max-running 10
 t "6 unfinished + 50 at once > 50" 1 "REFUSED at once: 6 + 50 <= 50" "$S" fit "$ROOT/lists/fifty.tsv" 00:01:00
 t "with a limit of 44 it is allowed" 0 "ok      at once: 6 + 44 <= 50" "$S" fit "$ROOT/lists/fifty.tsv" 00:01:00 --max-running 44 --dry-run
@@ -53,6 +55,9 @@ mv "$ROOT/ledger.tsv" "$W/away"; t "the ledger is lost: refused" 1 "NOT IN THE L
 cp "$W/sbatch.log" "$W/before"; chmod a-w "$ROOT/ledger.tsv"; t "the ledger cannot be written: refused before sbatch" 1 "cannot write the ledger" "$S" fit "$ROOT/lists/one.tsv" 00:01:00; chmod u+w "$ROOT/ledger.tsv"
 t "  nothing reached sbatch" 0 "" cmp "$W/before" "$W/sbatch.log"
 sed 's/\tx\t/\ty\t/' "$ROOT/lists/one.tsv" > "$ROOT/lists/nodata.tsv"; t "a fit without its data set: refused" 1 "no data yet for y" "$S" fit "$ROOT/lists/nodata.tsv" 00:01:00
+sed 's/\tx\t/\tg3_p18_k02\t/' "$ROOT/lists/one.tsv" > "$ROOT/lists/d3.tsv"; echo '{ "exhausted": false }' > "$ROOT/data/search_g3_p18.json"
+t "a D3 fit without its data set, search not used up: refused" 1 "no data yet for g3_p18_k02" "$S" fit "$ROOT/lists/d3.tsv" 00:01:00
+echo '{ "exhausted": true }' > "$ROOT/data/search_g3_p18.json"; t "  used up: the slot does not exist, allowed" 0 "DRY RUN" "$S" fit "$ROOT/lists/d3.tsv" 00:01:00 --dry-run
 touch "$W/sacct_down"; t "sacct fails: refused" 1 "NOT SUBMITTED" "$S" fit "$ROOT/lists/one.tsv" 00:01:00; rm "$W/sacct_down"
 truncate -s 5000000000 "$ROOT/filler"; t "output above 5 GB" 1 "REFUSED output" "$S" fit "$ROOT/lists/one.tsv" 00:01:00; rm "$ROOT/filler"
 [ "$failed" = 0 ] && echo "all checks passed" || echo "$failed checks FAILED"
