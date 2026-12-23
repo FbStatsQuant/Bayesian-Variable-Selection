@@ -4,7 +4,7 @@ What this repository holds, folder by folder (December 2026, after the reorganis
 [`README.md`](README.md); the rules are in [`POLICIES.md`](POLICIES.md).
 
 **Rule of the layout.** Everything in use has one home under `Theory`, `Lean`, `Sampler`, `Experiments`, `Manuscript`
-or `Docs`. Everything else is in `Archive/`, at its old path. Nothing was deleted. For any old path:
+or `Docs`. Everything else is in `Archive/`, at its old path. The move deleted nothing. For any old path:
 
 ```sh
 python3 Tools/where.py Theory_work/Dept/t1/THM1.md      # prints the new path

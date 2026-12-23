@@ -65,6 +65,13 @@ def where(old):
     return None
 
 
+# Files removed on purpose after the move (path at the move). Add a line when you delete a file.
+REMOVED = {
+    "Lean/SmcBvs/Dist/LemmaX/Core.lean",   # Lean revision 2026-12-22: only unused lemmas (Lean/DECISIONS.md)
+    "Lean/SmcBvs/Size/Tail.lean",          # the same
+}
+
+
 def git(*a):
     return subprocess.run(["git", *a], capture_output=True, text=True, check=True).stdout
 
@@ -80,13 +87,14 @@ def main():
     for l in git("ls-files", "-s", "-z").split("\0"):
         if l:
             meta, p = l.split("\t", 1); now[p] = meta.split()[1]
-    lost, changed, n = [], [], 0
+    lost, changed, gone, n = [], [], [], 0
     for l in git("ls-tree", "-r", "-z", TAG).split("\0"):
         if l:
             meta, p = l.split("\t", 1); n += 1; q = where(p)
-            if q not in now: lost.append((p, q))
+            if q in REMOVED and q not in now: gone.append(q)
+            elif q not in now: lost.append((p, q))
             elif now[q] != meta.split()[2]: changed.append((p, q))
-    print(f"{n} files at {TAG}: {n-len(lost)-len(changed)} identical, {len(changed)} edited, {len(lost)} missing")
+    print(f"{n} files at {TAG}: {n-len(lost)-len(changed)-len(gone)} identical, {len(changed)} edited, {len(gone)} removed on purpose, {len(lost)} missing")
     for p, q in changed: print("  edited ", q)
     for p, q in lost: print("  MISSING", p, "->", q)
     return 1 if lost else 0
