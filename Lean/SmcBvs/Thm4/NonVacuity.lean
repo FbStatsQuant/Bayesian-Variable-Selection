@@ -22,6 +22,8 @@ applies the main to the witness.
   map and any streams). This deviates from the sketch's "`Sc ω` = finset of the run's `π₀`-draws": with `p = 1` every
   model is in `Ω`, so the constant choice satisfies all four fields of `ScoredSpec` without any reasoning about the
   run, and `HPMhat` is the `≻`-largest model of `Ω` by `Positive.isSuccMax_hpmPost`.
+  With this choice the missing events of Part 4 are empty, so Part 4 has a second witness, `scoredSpec_draws`:
+  `Sc ω` = the `π₀`-draws of the run and `HPMhat ω` = their `≻`-largest model.
 * Guard (S6): `Cev = univ`, `ZhatG`, `pipG`, `ScG`, `hpmG` equal to the unguarded objects (`guardedSpec_univ`).
 * Random calibration: `C` and `G` constant (independent of everything, `indep_const`).
 * Part 5: `U k = U` for every `k` (`Uk`).
@@ -152,6 +154,32 @@ theorem scoredSpec_D3 {Ω' : Type*} {R : ℕ} (Cal : Ω' → Calib) (V : Ω' →
     hpm_mem := fun _ => mem_Omega_D3 (hpmPost D3)
     hpm_max := fun _ S hS hne => (Thm4.Positive.isSuccMax_hpmPost D3 validData_D3).2 S hS hne }
 
+/-- The `π₀`-draws of the run with calibration `c1`, as a finite set of models. -/
+def ScDraws (ω : ℕ → ℝ) : Finset (Finset (Fin 1)) := (islandRun D3 ss1 c1 (U ω 0)).draws.toFinset
+
+theorem scDraws_nonempty (ω : ℕ → ℝ) : (ScDraws ω).Nonempty := by
+  have h := Thm4.StreamMachine.islandRun_draws_length D3 ss1 c1 (U ω 0)
+  have h1 := Thm4.Positive.one_le_Npi0 c1
+  obtain ⟨S, hS⟩ := List.exists_mem_of_length_pos (l := (islandRun D3 ss1 c1 (U ω 0)).draws) (by omega)
+  exact ⟨S, List.mem_toFinset.2 hS⟩
+
+theorem exists_bestDraw (ω : ℕ → ℝ) : ∃ H ∈ ScDraws ω, ∀ S ∈ ScDraws ω, S ≠ H → modelGt D3 H S := by
+  obtain ⟨H, hH, _⟩ := Thm4.PosOrderCore.existsUnique_isSuccMax (piPost D3) (ScDraws ω) (scDraws_nonempty ω)
+  exact ⟨H, hH.1, hH.2⟩
+
+/-- The `≻`-largest draw of the run. -/
+def bestDraw (ω : ℕ → ℝ) : Finset (Fin 1) := Classical.choose (exists_bestDraw ω)
+
+/-- Scoring exactly the `π₀`-draws of the run is a scoring. Unlike in `scoredSpec_D3`, the choice of
+`Sc` does not exclude `S ∉ Sc ω`. -/
+theorem scoredSpec_draws : ScoredSpec D3 ss1 (fun _ => c1) U ScDraws bestDraw :=
+  { sub_omega := fun _ S _ => mem_Omega_D3 S
+    draws_mem := fun ω r S hS => by
+      obtain rfl : r = 0 := Subsingleton.elim r 0
+      exact List.mem_toFinset.2 hS
+    hpm_mem := fun ω => (Classical.choose_spec (exists_bestDraw ω)).1
+    hpm_max := fun ω => (Classical.choose_spec (exists_bestDraw ω)).2 }
+
 /-- The trivial guard: the guarded call always completes and delivers the uninterrupted outputs. -/
 theorem guardedSpec_univ {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (c : Calib) {Ω' : Type*}
     [MeasurableSpace Ω'] {R : ℕ} (V : Ω' → Fin R → ℕ → ℝ) (Sc : Ω' → Finset (Finset (Fin p)))
@@ -231,6 +259,10 @@ theorem thm4_nv_scored :
 
 example := thm_smc_part4 NV.D3 NV.validData_D3 NV.ss1 NV.c1 le_rfl NV.lam NV.isProb_lam NV.U NV.hU
   (fun _ => Omega NV.D3) (fun _ => hpmPost NV.D3) (NV.scoredSpec_D3 _ _)
+
+/-- **Second witness for `thm_smc_part4`:** the scored set is the set of `π₀`-draws of the run. -/
+example := thm_smc_part4 NV.D3 NV.validData_D3 NV.ss1 NV.c1 le_rfl NV.lam NV.isProb_lam NV.U NV.hU
+  NV.ScDraws NV.bestDraw NV.scoredSpec_draws
 
 /-- **Non-vacuity of `thm_smc_part5`.** Grid `g1` (`T = 1`, `ξ = (0, 1)`, `L = 0`), the same streams `U k = U`
 for every run, each an i.i.d. `U[0,1)` stream, and the scoring `Sc k ω = Ω`, `HPMhat k ω = hpmPost D3` of every
