@@ -100,7 +100,7 @@ lemma bvec_spec (b : ℝ) : ∀ j, bvec b j = if j = 0 then b else 0 := fun _ =>
 lemma measurable_rowI (b : ℝ) : Measurable (rowI b) := by unfold rowI; fun_prop
 
 instance (b : ℝ) (ν : Measure ℝ) [IsProbabilityMeasure ν] : IsProbabilityMeasure (QInd b ν) :=
-  Measure.isProbabilityMeasure_map (measurable_rowI b).aemeasurable
+  inferInstanceAs (IsProbabilityMeasure (((stdGaussPi 2).prod ν).map (rowI b)))
 
 lemma resC_rowI (b : ℝ) (q : (Fin 2 → ℝ) × ℝ) : resC b (rowI b q) = q.2 := by simp [resC, rowI]
 
@@ -125,8 +125,9 @@ theorem candidateProjection_ind (hσ0 : 0 < σ0) (h2 : MemLp (fun r : ℝ => r) 
     have hm : ((stdGaussPi 2).prod ν).map Prod.snd = ν := measurePreserving_snd.map_eq
     conv_rhs => rw [← hm]
     rw [integral_map measurable_snd.aemeasurable hf.aestronglyMeasurable]
-  refine ⟨fun _ => inferInstance, fun _ => rfl, fun _ => map_fst_QInd b ν, fun _ => ?_, fun _ j => ?_,
-    fun n => ?_, fun _ => hσ0, fun n => ?_, fun n j => ?_, fun n => ?_⟩
+  refine ⟨fun _ => inferInstanceAs (IsProbabilityMeasure (QInd b ν)), fun _ => rfl, fun _ => map_fst_QInd b ν,
+    fun _ => ?_,
+    fun _ j => ?_, fun n => ?_, fun _ => hσ0, fun n => ?_, fun n j => ?_, fun n => ?_⟩
   · refine (memLp_map_measure_iff (by fun_prop) (measurable_rowI b).aemeasurable).2 ?_
     exact ((hx 0).const_mul b).add hr
   · refine (memLp_map_measure_iff ?_ (measurable_rowI b).aemeasurable).2 (hx j)
@@ -183,12 +184,12 @@ def signLaw : Measure ℝ := (2⁻¹ : ℝ≥0∞) • Measure.dirac (-1) + (2�
 
 instance : IsProbabilityMeasure signLaw := ⟨by simp [signLaw, ENNReal.inv_two_add_inv_two]⟩
 
-lemma integrable_signLaw (f : ℝ → ℝ) (hf : Measurable f) : Integrable f signLaw := by
+lemma integrable_signLaw (f : ℝ → ℝ) : Integrable f signLaw := by
   unfold signLaw
   exact ((integrable_dirac (by simp)).smul_measure (by simp)).add_measure
     ((integrable_dirac (by simp)).smul_measure (by simp))
 
-lemma integral_signLaw (f : ℝ → ℝ) (hf : Measurable f) : ∫ r, f r ∂signLaw = (f (-1) + f 1) / 2 := by
+lemma integral_signLaw (f : ℝ → ℝ) : ∫ r, f r ∂signLaw = (f (-1) + f 1) / 2 := by
   unfold signLaw
   rw [integral_add_measure ((integrable_dirac (by simp)).smul_measure (by simp))
     ((integrable_dirac (by simp)).smul_measure (by simp)), integral_smul_measure, integral_smul_measure,
@@ -216,8 +217,9 @@ theorem subGaussianResidual_sign (b : ℝ) {K : ℝ} (hK : 1 ≤ K) :
   have hm : Measurable fun r : ℝ => ENNReal.ofReal (Real.exp (t * r)) := by fun_prop
   have e : ∫⁻ z, ENNReal.ofReal (Real.exp (t * resC b z)) ∂(QInd b signLaw)
       = ∫⁻ r, ENNReal.ofReal (Real.exp (t * r)) ∂signLaw := by
-    rw [QInd, lintegral_map (hm.comp (measurable_resC b)) (measurable_rowI b)]
-    simp_rw [resC_rowI]
+    unfold QInd
+    refine (lintegral_map (hm.comp (measurable_resC b)) (measurable_rowI b)).trans ?_
+    simp_rw [Function.comp_apply, resC_rowI]
     exact (measurePreserving_snd (μ := stdGaussPi 2) (ν := signLaw)).lintegral_comp hm
   refine e.le.trans ?_
   rw [lintegral_signLaw _ hm]
@@ -236,7 +238,7 @@ theorem subGaussianResidual_sign (b : ℝ) {K : ℝ} (hK : 1 ≤ K) :
 /-- **(R2)** for the random-sign residual, `ϰ = 1` (equality) and hence every `ϰ ≥ 1`. -/
 theorem boundedScoreVar_sign (b : ℝ) {varkappa : ℝ} (hvk : 1 ≤ varkappa) :
     BoundedScoreVar (trInd b 1) (fun _ => QInd b signLaw) varkappa := by
-  refine ⟨fun c _ => ⟨0, fun n _ w _ => ?_⟩⟩
+  refine ⟨fun c _ => ⟨0, fun n _ (w : Fin 2 → ℝ) _ => ?_⟩⟩
   have hwz : (trInd b 1).wz n w = fun x => w ⬝ᵥ x := funext (nv_wz n w)
   have hvar : variance (fun x : Fin 2 → ℝ => (w : Fin 2 → ℝ) ⬝ᵥ x) (stdGaussPi 2) = w ⬝ᵥ w := by
     have h := nv_variance_wz n w
@@ -258,17 +260,17 @@ theorem boundedScoreVar_sign (b : ℝ) {varkappa : ℝ} (hvk : 1 ≤ varkappa) :
       = ENNReal.ofReal (w ⬝ᵥ w) := by
     rw [QInd, lintegral_map hF (measurable_rowI b)]
     simp_rw [resC_rowI]
-    rw [lintegral_prod _ (hF.comp (measurable_rowI b) |>.congr ?_).aemeasurable]
-    · have h1 : ∀ x : Fin 2 → ℝ,
-          ∫⁻ r, ENNReal.ofReal (((w : Fin 2 → ℝ) ⬝ᵥ x) ^ 2 * r ^ 2) ∂signLaw
-            = ENNReal.ofReal (((w : Fin 2 → ℝ) ⬝ᵥ x) ^ 2) := by
-        intro x
-        rw [lintegral_signLaw _ (by fun_prop), ← add_mul, ENNReal.inv_two_add_inv_two] <;> norm_num
-      have h2 : ∀ x : Fin 2 → ℝ, ((rowI b (x, 0)).1) = x := fun _ => rfl
-      simp only [rowI, h1]
-      rw [← ofReal_integral_eq_lintegral_ofReal hml.integrable_sq (Filter.Eventually.of_forall fun _ => sq_nonneg _)]
-      rw [← variance_of_integral_eq_zero hmd.aemeasurable hmean, hvar]
-    · funext q; simp [resC_rowI]
+    have hF' : Measurable fun q : (Fin 2 → ℝ) × ℝ => ENNReal.ofReal (((w : Fin 2 → ℝ) ⬝ᵥ q.1) ^ 2 * q.2 ^ 2) :=
+      (((hmd.comp measurable_fst).pow_const 2).mul (measurable_snd.pow_const 2)).ennreal_ofReal
+    refine (lintegral_prod _ hF'.aemeasurable).trans ?_
+    have h1 : ∀ x : Fin 2 → ℝ, ∫⁻ r, ENNReal.ofReal (((w : Fin 2 → ℝ) ⬝ᵥ x) ^ 2 * r ^ 2) ∂signLaw
+        = ENNReal.ofReal (((w : Fin 2 → ℝ) ⬝ᵥ x) ^ 2) := by
+      intro x
+      rw [lintegral_signLaw _ (by fun_prop), show (-1 : ℝ) ^ 2 = 1 by norm_num, one_pow, mul_one, ← add_mul,
+        ENNReal.inv_two_add_inv_two, one_mul]
+    simp only [h1]
+    rw [← ofReal_integral_eq_lintegral_ofReal hml.integrable_sq (Filter.Eventually.of_forall fun _ => sq_nonneg _),
+      ← variance_of_integral_eq_zero hmd.aemeasurable hmean, hvar]
   refine e.le.trans (ENNReal.ofReal_le_ofReal ?_)
   show w ⬝ᵥ w ≤ varkappa * (1 : ℝ) ^ 2 * variance (fun x : Fin 2 → ℝ => (w : Fin 2 → ℝ) ⬝ᵥ x) (stdGaussPi 2)
   rw [hvar]
@@ -303,8 +305,10 @@ instance : IsProbabilityMeasure coin := ⟨by simp [coin, ENNReal.inv_two_add_in
 
 lemma integral_coin (f : Fin 2 → ℝ) : ∫ h, f h ∂coin = (f 0 + f 1) / 2 := by
   unfold coin
-  rw [integral_add_measure (Integrable.of_finite) (Integrable.of_finite), integral_smul_measure,
-    integral_smul_measure, integral_dirac, integral_dirac]
+  rw [integral_add_measure ((Integrable.of_finite (μ := Measure.dirac 0)).smul_measure (by simp))
+    ((Integrable.of_finite (μ := Measure.dirac 1)).smul_measure (by simp)), integral_smul_measure,
+      integral_smul_measure,
+    integral_dirac, integral_dirac]
   simp
   ring
 
@@ -318,7 +322,7 @@ lemma measurable_resH (C0 : ℝ) : Measurable fun q : Fin 2 × ℝ => cH C0 q.1 
   ((measurable_of_finite (cH C0)).comp measurable_fst).add measurable_snd
 
 instance (C0 : ℝ) : IsProbabilityMeasure (resH C0) :=
-  Measure.isProbabilityMeasure_map (measurable_resH C0).aemeasurable
+  inferInstanceAs (IsProbabilityMeasure ((coin.prod (gaussianReal 0 1)).map fun q => cH C0 q.1 + q.2))
 
 lemma resH_memLp (C0 : ℝ) : MemLp (fun r : ℝ => r) 2 (resH C0) := by
   refine (memLp_map_measure_iff (g := fun r : ℝ => r) (by fun_prop) (measurable_resH C0).aemeasurable).2 ?_
@@ -353,7 +357,9 @@ lemma resH_sq (C0 : ℝ) : ∫ r, r ^ 2 ∂(resH C0) = Real.sqrt (1 + C0 ^ 2 / 4
   have i2 : Integrable (fun q : Fin 2 × ℝ => 2 * (cH C0 q.1 * q.2)) (coin.prod (gaussianReal 0 1)) :=
     (m1.integrable_mul m2).const_mul 2
   have i3 : Integrable (fun q : Fin 2 × ℝ => q.2 ^ 2) (coin.prod (gaussianReal 0 1)) := m2.integrable_sq
-  rw [integral_add (i1.add i2) i3, integral_add i1 i2, integral_const_mul,
+  have i12 : Integrable (fun q : Fin 2 × ℝ => cH C0 q.1 ^ 2 + 2 * (cH C0 q.1 * q.2)) (coin.prod (gaussianReal 0 1)) :=
+    i1.add i2
+  rw [integral_add i12 i3, integral_add i1 i2, integral_const_mul,
     integral_fst' (fun h => cH C0 h ^ 2), integral_snd' (fun e : ℝ => e ^ 2),
     integral_prod_mul (fun h => cH C0 h) (fun e : ℝ => e), gauss_mean, gauss_sq, integral_coin]
   simp [cH]
@@ -363,7 +369,8 @@ lemma resH_sq (C0 : ℝ) : ∫ r, r ^ 2 ∂(resH C0) = Real.sqrt (1 + C0 ^ 2 / 4
 theorem familyFGH_ind (b σ0 : ℝ) {C0 : ℝ} (hC0 : 0 ≤ C0) :
     FamilyFGH (trInd b σ0) (fun _ => QInd b (resH C0)) 2 C0 := by
   intro n
-  refine ⟨(0 : Fin 2 → ℝ), (1 : Matrix (Fin 2) (Fin 2) ℝ), coin, cH C0, bvec b, 1, by simp, inferInstance,
+  refine ⟨(0 : Fin 2 → ℝ), (1 : Matrix (Fin 2) (Fin 2) ℝ), coin, cH C0, bvec b, 1,
+    by show (1 : Matrix (Fin 2) (Fin 2) ℝ).det ≠ 0; simp, inferInstance,
     one_pos, fun l₁ l₂ _ _ => ?_, ?_⟩
   · fin_cases l₁ <;> fin_cases l₂ <;> simp [cH] <;> linarith
   have hfun : (fun q : Fin 2 × (Fin 2 → ℝ) × ℝ =>
@@ -382,12 +389,14 @@ theorem familyFGH_ind (b σ0 : ℝ) {C0 : ℝ} (hC0 : 0 ≤ C0) :
   refine Measure.ext_of_lintegral _ fun f hf => ?_
   have hfr : Measurable fun q : (Fin 2 → ℝ) × ℝ => f (rowI b q) := hf.comp (measurable_rowI b)
   rw [QInd, lintegral_map hf (measurable_rowI b), lintegral_map hf hm, lintegral_prod _ hfr.aemeasurable,
-    lintegral_prod _ (hf.comp hm).aemeasurable]
+    lintegral_prod (fun q : Fin 2 × (Fin 2 → ℝ) × ℝ => f (rowI b (q.2.1, cH C0 q.1 + q.2.2)))
+      (hf.comp hm).aemeasurable]
   have hL : ∀ x : Fin 2 → ℝ, ∫⁻ r, f (rowI b (x, r)) ∂(resH C0)
       = ∫⁻ h, ∫⁻ e, f (rowI b (x, cH C0 h + e)) ∂(gaussianReal 0 1) ∂coin := by
     intro x
     have h1 : Measurable fun r : ℝ => f (rowI b (x, r)) := hfr.comp (measurable_const.prodMk measurable_id)
-    rw [resH, lintegral_map h1 (measurable_resH C0), lintegral_prod _ (h1.comp (measurable_resH C0)).aemeasurable]
+    rw [resH, lintegral_map h1 (measurable_resH C0),
+      lintegral_prod (fun q : Fin 2 × ℝ => f (rowI b (x, cH C0 q.1 + q.2))) (h1.comp (measurable_resH C0)).aemeasurable]
   simp_rw [hL]
   have hR : ∀ h : Fin 2, ∫⁻ y, f (rowI b (y.1, cH C0 h + y.2)) ∂((stdGaussPi 2).prod (gaussianReal 0 1))
       = ∫⁻ x, ∫⁻ e, f (rowI b (x, cH C0 h + e)) ∂(gaussianReal 0 1) ∂(stdGaussPi 2) := by
@@ -412,7 +421,7 @@ lemma fj_memLp {μU : Measure ℝ} (h : IsFJResidualLaw μU) : MemLp (fun u : �
 /-- **(FJ)** holds for the law of `(x, b x₀ + u)`, `u ∼ μU`: `m_n = 0`, `L_n = I`, `σ_𝒞 = 1`. -/
 theorem familyFJ_ind (b : ℝ) (μU : Measure ℝ) : FamilyFJ (trInd b 1) (fun _ => QInd b μU) μU := by
   intro n
-  refine ⟨(0 : Fin 2 → ℝ), (1 : Matrix (Fin 2) (Fin 2) ℝ), by simp, ?_⟩
+  refine ⟨(0 : Fin 2 → ℝ), (1 : Matrix (Fin 2) (Fin 2) ℝ), by show (1 : Matrix (Fin 2) (Fin 2) ℝ).det ≠ 0; simp, ?_⟩
   show QInd b μU = ((stdGaussPi 2).prod μU).map _
   unfold QInd
   congr 1
@@ -502,14 +511,17 @@ theorem isFJResidualLaw_unif : IsFJResidualLaw unifLaw := by
       rw [integral_unif]
       have e : ∀ u : ℝ, (u - 0) * (u ^ 2 - 1) = u ^ 3 - u := fun u => by ring
       simp_rw [e]
-      rw [intervalIntegral.integral_sub (by fun_prop) (by fun_prop), integral_pow, integral_id]
+      rw [intervalIntegral.integral_sub (Continuous.intervalIntegrable (by fun_prop) _ _)
+        (Continuous.intervalIntegrable (by fun_prop) _ _), integral_pow, integral_id]
       ring
     have e22 : ∫ u, (u ^ 2 - 1) ^ 2 ∂unifLaw = 4 / 5 := by
       rw [integral_unif]
       have e : ∀ u : ℝ, (u ^ 2 - 1) ^ 2 = u ^ 4 - 2 * u ^ 2 + 1 := fun u => by ring
       simp_rw [e]
-      rw [intervalIntegral.integral_add (by fun_prop) (by fun_prop),
-        intervalIntegral.integral_sub (by fun_prop) (by fun_prop), intervalIntegral.integral_const_mul,
+      rw [intervalIntegral.integral_add (Continuous.intervalIntegrable (by fun_prop) _ _)
+        (Continuous.intervalIntegrable (by fun_prop) _ _),
+        intervalIntegral.integral_sub (Continuous.intervalIntegrable (by fun_prop) _ _)
+        (Continuous.intervalIntegrable (by fun_prop) _ _), intervalIntegral.integral_const_mul,
         integral_pow, integral_pow, intervalIntegral.integral_const]
       have e5 : Real.sqrt 3 ^ (4 + 1) - (-Real.sqrt 3) ^ (4 + 1) = 18 * Real.sqrt 3 := by
         linear_combination (2 * Real.sqrt 3 ^ 3 + 6 * Real.sqrt 3) * hs
@@ -560,7 +572,7 @@ theorem cosh_three_le (s : ℝ) : (1 + 2 * Real.cosh s) / 3 ≤ Real.exp (s ^ 2 
       have hp1 : (0 : ℝ) < (2 * (n + 1)).factorial := by exact_mod_cast Nat.factorial_pos _
       have hp2 : (0 : ℝ) < (n + 1).factorial := by exact_mod_cast Nat.factorial_pos _
       have hs : 0 ≤ s ^ (2 * (n + 1)) := by rw [pow_mul]; positivity
-      rw [if_neg (Nat.succ_ne_zero n), zero_add, div_pow, ← pow_mul, div_div, ← mul_div_assoc,
+      rw [ite_eq_right (Nat.succ_ne_zero n), zero_add, div_pow, ← pow_mul, div_div, ← mul_div_assoc,
         div_le_div_iff₀ hp1 (by positivity)]
       nlinarith [mul_le_mul_of_nonneg_left hf hs]
 
@@ -614,9 +626,14 @@ lemma integral_quad (c c0 c1 d0 d1 e : ℝ) :
   have q1 : Integrable (fun u : Fin 2 → ℝ => d1 * u 1 ^ 2) (stdGaussPi 2) := (memLp_coord 1).integrable_sq.const_mul d1
   have q2 : Integrable (fun u : Fin 2 → ℝ => e * (u 0 * u 1)) (stdGaussPi 2) :=
     ((memLp_coord 0).integrable_mul (memLp_coord 1)).const_mul e
-  refine ⟨((((h0.add l0).add l1).add q0).add q1).add q2, ?_⟩
-  rw [integral_add ((((h0.add l0).add l1).add q0).add q1) q2, integral_add (((h0.add l0).add l1).add q0) q1,
-    integral_add ((h0.add l0).add l1) q0, integral_add (h0.add l0) l1, integral_add h0 l0, integral_const_mul,
+  have s1 : Integrable (fun u : Fin 2 → ℝ => c + c0 * u 0) (stdGaussPi 2) := h0.add l0
+  have s2 : Integrable (fun u : Fin 2 → ℝ => c + c0 * u 0 + c1 * u 1) (stdGaussPi 2) := s1.add l1
+  have s3 : Integrable (fun u : Fin 2 → ℝ => c + c0 * u 0 + c1 * u 1 + d0 * u 0 ^ 2) (stdGaussPi 2) := s2.add q0
+  have s4 : Integrable (fun u : Fin 2 → ℝ => c + c0 * u 0 + c1 * u 1 + d0 * u 0 ^ 2 + d1 * u 1 ^ 2) (stdGaussPi 2) :=
+    s3.add q1
+  refine ⟨s4.add q2, ?_⟩
+  rw [integral_add s4 q2, integral_add s3 q1, integral_add s2 q0, integral_add s1 l1, integral_add h0 l0,
+    integral_const_mul,
     integral_const_mul, integral_const_mul, integral_const_mul, integral_const_mul, integral_coord, integral_coord,
     integral_coord_sq, integral_coord_sq, integral_coord_mul 0 1 (by decide)]
   simp
@@ -662,12 +679,12 @@ lemma measurable_rowF (C0 b : ℝ) : Measurable (rowF C0 b) :=
 def QF (C0 b : ℝ) : Measure ((Fin 2 → ℝ) × ℝ) := muF.map (rowF C0 b)
 
 instance (C0 b : ℝ) : IsProbabilityMeasure (QF C0 b) :=
-  Measure.isProbabilityMeasure_map (measurable_rowF C0 b).aemeasurable
+  inferInstanceAs (IsProbabilityMeasure (muF.map (rowF C0 b)))
 
 /-- The candidate marginal: `W` uniform on `{-1, 0, 1}`, `X_G ∼ N(0, 1)` independent. -/
 def PxF : Measure (Fin 2 → ℝ) := muF.map xF
 
-instance : IsProbabilityMeasure PxF := Measure.isProbabilityMeasure_map measurable_xF.aemeasurable
+instance : IsProbabilityMeasure PxF := inferInstanceAs (IsProbabilityMeasure (muF.map xF))
 
 /-- The candidate truth: `α_𝒞 = 2C₀/3`, `β^𝒞 = (0, b)`, `σ_𝒞² = 1 + 2C₀²/9`. -/
 def trF (C0 b : ℝ) : TruthSeq where
@@ -684,9 +701,11 @@ lemma integral_PxF {f : (Fin 2 → ℝ) → ℝ} (hf : Measurable f) : ∫ x, f 
 lemma PxF_mean (j : Fin 2) : ∫ x, x j ∂PxF = 0 := by
   rw [integral_PxF (measurable_pi_apply j)]
   fin_cases j
-  · rw [(moment (fun q => xF q 0) fg0Code 0 0 0 0 0 fun i u => by simp [xF]).2]
+  · show ∫ q, xF q 0 ∂muF = 0
+    rw [(moment (fun q => xF q 0) fg0Code 0 0 0 0 0 fun i u => by simp [xF]).2]
     simp [fg0Code, Fin.sum_univ_three]
-  · rw [(moment (fun q => xF q 1) 0 0 1 0 0 0 fun i u => by simp [xF]).2]
+  · show ∫ q, xF q 1 ∂muF = 0
+    rw [(moment (fun q => xF q 1) 0 0 1 0 0 0 fun i u => by simp [xF]).2]
     simp
 
 /-- `Var(W) = 2/3`, `Var(X_G) = 1`. -/
@@ -695,15 +714,19 @@ def vF : Fin 2 → ℝ := ![2 / 3, 1]
 lemma vF_pos (j : Fin 2) : 0 < vF j := by fin_cases j <;> norm_num [vF]
 
 lemma PxF_cov (j k : Fin 2) : ∫ x, x j * x k ∂PxF = if j = k then vF j else 0 := by
-  rw [integral_PxF ((measurable_pi_apply j).mul (measurable_pi_apply k))]
+  refine (integral_PxF (f := fun x => x j * x k) ((measurable_pi_apply j).mul (measurable_pi_apply k))).trans ?_
   fin_cases j <;> fin_cases k
-  · rw [(moment (fun q => xF q 0 * xF q 0) (fun i => fg0Code i ^ 2) 0 0 0 0 0 fun i u => by simp [xF, sq]).2]
+  · show ∫ q, xF q 0 * xF q 0 ∂muF = if (0 : Fin 2) = 0 then vF 0 else 0
+    rw [(moment (fun q => xF q 0 * xF q 0) (fun i => fg0Code i ^ 2) 0 0 0 0 0 fun i u => by simp [xF, sq]).2]
     norm_num [fg0Code, Fin.sum_univ_three, vF]
-  · rw [(moment (fun q => xF q 0 * xF q 1) 0 0 fg0Code 0 0 0 fun i u => by simp [xF]).2]
+  · show ∫ q, xF q 0 * xF q 1 ∂muF = if (0 : Fin 2) = 1 then vF 0 else 0
+    rw [(moment (fun q => xF q 0 * xF q 1) 0 0 fg0Code 0 0 0 fun i u => by simp [xF]).2]
     simp
-  · rw [(moment (fun q => xF q 1 * xF q 0) 0 0 fg0Code 0 0 0 fun i u => by simp [xF, mul_comm]).2]
+  · show ∫ q, xF q 1 * xF q 0 ∂muF = if (1 : Fin 2) = 0 then vF 1 else 0
+    rw [(moment (fun q => xF q 1 * xF q 0) 0 0 fg0Code 0 0 0 fun i u => by simp [xF, mul_comm]).2]
     simp
-  · rw [(moment (fun q => xF q 1 * xF q 1) 0 0 0 0 1 0 fun i u => by simp [xF, sq]).2]
+  · show ∫ q, xF q 1 * xF q 1 ∂muF = if (1 : Fin 2) = 1 then vF 1 else 0
+    rw [(moment (fun q => xF q 1 * xF q 1) 0 0 0 0 1 0 fun i u => by simp [xF, sq]).2]
     norm_num [Fin.sum_univ_three, vF]
 
 lemma PxF_memLp (j : Fin 2) : MemLp (fun x : Fin 2 → ℝ => x j) 2 PxF := by
@@ -740,15 +763,14 @@ lemma trF_corr (n : ℕ) (j k : Fin ((trF C0 b).p n)) : (trF C0 b).corr n j k = 
   rw [hc, h1, h2]
   by_cases h : j = k
   · subst h
-    rw [if_pos rfl, if_pos rfl, Real.mul_self_sqrt (vF_pos j).le, div_self (vF_pos j).ne']
-  · rw [if_neg h, if_neg h, zero_div]
+    rw [ite_eq_left rfl, ite_eq_left rfl, Real.mul_self_sqrt (vF_pos j).le, div_self (vF_pos j).ne']
+  · rw [ite_eq_right h, ite_eq_right h, zero_div]
 
 lemma trF_covMat (n : ℕ) : (covMat (trF C0 b) n).det ≠ 0 := by
   have h : covMat (trF C0 b) n = Matrix.diagonal (vF : Fin 2 → ℝ) := by
     ext j k
     simp only [covMat, Matrix.of_apply, trF_mean, sub_zero]
-    rw [Matrix.diagonal_apply]
-    exact PxF_cov j k
+    exact (PxF_cov j k).trans (Matrix.diagonal_apply vF (j : Fin 2) (k : Fin 2)).symm
   rw [h]
   refine (Matrix.det_diagonal (d := vF)).trans_ne ?_
   rw [Fin.prod_univ_two]
@@ -783,7 +805,8 @@ theorem candidateProjection_F :
     integral_map (measurable_rowF C0 b).aemeasurable hf.aestronglyMeasurable
   have hfst : (QF C0 b).map Prod.fst = PxF := by
     rw [QF, Measure.map_map measurable_fst (measurable_rowF C0 b)]; rfl
-  refine ⟨fun _ => inferInstance, fun _ => rfl, fun _ => hfst, fun _ => ?_, fun _ j => ?_,
+  refine ⟨fun _ => inferInstanceAs (IsProbabilityMeasure (QF C0 b)), fun _ => rfl, fun _ => hfst,
+    fun _ => ?_, fun _ j => ?_,
     trF_covMat C0 b, fun _ => hσ, fun n => ?_, fun n j => ?_, fun n => ?_⟩
   · refine (memLp_two_iff_integrable_sq measurable_snd.aestronglyMeasurable).2 ?_
     refine (integrable_map_measure (measurable_snd.pow_const 2).aestronglyMeasurable
@@ -837,13 +860,14 @@ lemma trF_wz (n : ℕ) (w x : Fin 2 → ℝ) :
 
 lemma trF_var_wz (n : ℕ) (w : Fin 2 → ℝ) :
     variance ((trF C0 b).wz n w) ((trF C0 b).Px n) = w 0 ^ 2 + w 1 ^ 2 := by
-  have e : ((trF C0 b).wz n w : (Fin 2 → ℝ) → ℝ) = fun x => w 0 / Real.sqrt (2 / 3) * x 0 + w 1 * x 1 :=
+  have e : ((trF C0 b).wz n w : (Fin 2 → ℝ) → ℝ) = fun x : Fin 2 → ℝ => w 0 / Real.sqrt (2 / 3) * x 0 + w 1 * x 1 :=
     funext (trF_wz C0 b n w)
   have hs : Real.sqrt (2 / 3) ^ 2 = 2 / 3 := Real.sq_sqrt (by norm_num)
   have hs0 : 0 < Real.sqrt (2 / 3) := Real.sqrt_pos.2 (by norm_num)
   have hm : Measurable fun x : Fin 2 → ℝ => w 0 / Real.sqrt (2 / 3) * x 0 + w 1 * x 1 := by fun_prop
-  show variance ((trF C0 b).wz n w : (Fin 2 → ℝ) → ℝ) PxF = _
-  rw [e, variance_of_integral_eq_zero hm.aemeasurable]
+  refine (congrArg (fun f : (Fin 2 → ℝ) → ℝ => variance f PxF) e).trans ?_
+  show variance (fun x : Fin 2 → ℝ => w 0 / Real.sqrt (2 / 3) * x 0 + w 1 * x 1) PxF = _
+  rw [variance_of_integral_eq_zero hm.aemeasurable]
   · rw [integral_PxF (hm.pow_const 2)]
     rw [(moment (fun q => (w 0 / Real.sqrt (2 / 3) * xF q 0 + w 1 * xF q 1) ^ 2)
       (fun i => (w 0 / Real.sqrt (2 / 3) * fg0Code i) ^ 2) 0
@@ -860,7 +884,8 @@ lemma trF_var_wz (n : ℕ) (w : Fin 2 → ℝ) :
 
 /-- **A4 for (FG-0) with `L = 1`**, hence with every `L ≥ 1`. -/
 theorem subGaussian_F {L : ℝ} (hL : 1 ≤ L) : SubGaussian (trF C0 b) L := by
-  refine ⟨fun _ j => PxF_memLp j, fun n j => by rw [trF_var]; exact vF_pos j, fun c _ => ⟨0, fun n _ t w _ => ?_⟩⟩
+  refine ⟨fun _ j => PxF_memLp j, fun n j => (vF_pos j).trans_eq (trF_var C0 b n j).symm, 
+    fun c _ => ⟨0, fun n _ t (w : Fin 2 → ℝ) _ => ?_⟩⟩
   rw [trF_var_wz]
   have hs : Real.sqrt (2 / 3) ^ 2 = 2 / 3 := Real.sq_sqrt (by norm_num)
   set s : ℝ := t * (w 0 / Real.sqrt (2 / 3)) with hsdef
@@ -870,10 +895,13 @@ theorem subGaussian_F {L : ℝ} (hL : 1 ≤ L) : SubGaussian (trF C0 b) L := by
   have e : ∫⁻ x, ENNReal.ofReal (Real.exp (t * (trF C0 b).wz n w x)) ∂((trF C0 b).Px n)
       = (∫⁻ i, ENNReal.ofReal (Real.exp (s * fg0Code i)) ∂(fg0CellLaw (1 / 3) (1 / 3) (1 / 3))) *
         ∫⁻ u, ENNReal.ofReal (Real.exp (t * w 1 * u 1)) ∂(stdGaussPi 2) := by
-    simp_rw [trF_wz]
+    refine (lintegral_congr (μ := PxF) (g := fun x : Fin 2 → ℝ =>
+      ENNReal.ofReal (Real.exp (t * (w 0 / Real.sqrt (2 / 3) * x 0 + w 1 * x 1)))) fun x => ?_).trans ?_
+    · exact congrArg (fun r : ℝ => ENNReal.ofReal (Real.exp (t * r))) (trF_wz C0 b n w x)
     show ∫⁻ x, ENNReal.ofReal (Real.exp (t * (w 0 / Real.sqrt (2 / 3) * x 0 + w 1 * x 1))) ∂PxF = _
+    have hu : Measurable fun u : Fin 2 → ℝ => ENNReal.ofReal (Real.exp (t * w 1 * u 1)) := by fun_prop
     rw [PxF, lintegral_map hmw measurable_xF, muF,
-      ← lintegral_prod_mul (measurable_of_finite _).aemeasurable (by fun_prop)]
+      ← lintegral_prod_mul (measurable_of_finite _).aemeasurable hu.aemeasurable]
     refine lintegral_congr fun q => ?_
     rw [← ENNReal.ofReal_mul (Real.exp_pos _).le, ← Real.exp_add]
     congr 2
@@ -894,9 +922,9 @@ theorem subGaussian_F {L : ℝ} (hL : 1 ≤ L) : SubGaussian (trF C0 b) L := by
   have e2 : ∫⁻ u, ENNReal.ofReal (Real.exp (t * w 1 * u 1)) ∂(stdGaussPi 2)
       = ENNReal.ofReal (Real.exp (t ^ 2 * w 1 ^ 2 / 2)) := by
     have h := nv_lintegral_mgf 0 t (![0, w 1] : Fin 2 → ℝ)
-    simp_rw [nv_wz] at h
     have h' : ∫⁻ u : Fin 2 → ℝ, ENNReal.ofReal (Real.exp (t * ((![0, w 1] : Fin 2 → ℝ) ⬝ᵥ u))) ∂(stdGaussPi 2)
-        = ENNReal.ofReal (Real.exp (t ^ 2 * ((![0, w 1] : Fin 2 → ℝ) ⬝ᵥ ![0, w 1]) / 2)) := h
+        = ENNReal.ofReal (Real.exp (t ^ 2 * ((![0, w 1] : Fin 2 → ℝ) ⬝ᵥ ![0, w 1]) / 2)) :=
+      (lintegral_congr fun u => congrArg (fun r : ℝ => ENNReal.ofReal (Real.exp (t * r))) (nv_wz 0 _ u).symm).trans h
     simp only [dotProduct, Fin.sum_univ_two] at h'
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one, zero_mul, zero_add] at h'
     simp_rw [mul_assoc]
@@ -926,7 +954,8 @@ theorem familyFG0_F (hC0 : 0 ≤ C0) : FamilyFG0 (trF C0 b) (fun _ => QF C0 b) (
         = !![1, -b; -b, 1 + b ^ 2] := by
       refine Matrix.inv_eq_right_inv ?_
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+      fin_cases i <;> fin_cases j <;> 
+        simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecMul, dotProduct] <;> ring
     have h1 : (((!![1, b; 0, 1] : Matrix (Fin 2) (Fin 2) ℝ) *
         (!![1, b; 0, 1] : Matrix (Fin 2) (Fin 2) ℝ)ᵀ)⁻¹) 0 0 = 1 := by rw [hinv]; rfl
     have hgoal : ∀ i j : Fin 3, C0 * fg0Code i ^ 2 - C0 * fg0Code j ^ 2 ≤ C0 * Real.sqrt (1 : ℝ)⁻¹ := by
@@ -944,11 +973,12 @@ theorem familyFG0_F (hC0 : 0 ≤ C0) : FamilyFG0 (trF C0 b) (fun _ => QF C0 b) (
         have : ∀ j : Fin 2, j = 0 ∨ j = 1 := by decide
         exact this j
       rcases hj with rfl | rfl
-      · show fg0Code q.1 = if (0 : Fin 2) = 0 then fg0Code q.1 else _
-        rw [if_pos rfl]
+      · show fg0Code q.1 = if (0 : Fin 2) = 0 then fg0Code q.1 else
+          (0 : ℝ) + 0 * fg0Code q.1 + ((!![1, b; 0, 1] : Matrix (Fin 2) (Fin 2) ℝ) *ᵥ q.2) 0
+        rw [ite_eq_left rfl]
       · show q.2 1 = if (1 : Fin 2) = 0 then fg0Code q.1 else
           (0 : ℝ) + 0 * fg0Code q.1 + ((!![1, b; 0, 1] : Matrix (Fin 2) (Fin 2) ℝ) *ᵥ q.2) 1
-        rw [if_neg (by decide)]
+        rw [ite_eq_right (by decide)]
         simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
     · show C0 * fg0Code q.1 ^ 2 + q.2 0 + b * q.2 1
         = C0 * fg0Code q.1 ^ 2 + ((!![1, b; 0, 1] : Matrix (Fin 2) (Fin 2) ℝ) *ᵥ q.2) 0
@@ -961,8 +991,8 @@ lemma trF_S0 (hb : b ≠ 0) (n : ℕ) : (trF C0 b).S0 n = ({1} : Finset (Fin 2))
     ext j
     fin_cases j <;> simp [hb]
   rw [← h]
-  unfold TruthSeq.S0
-  convert rfl
+  exact Finset.ext fun _ => ⟨fun hj => Finset.mem_filter.2 ⟨Finset.mem_univ _, (Finset.mem_filter.1 hj).2⟩,
+    fun hj => Finset.mem_filter.2 ⟨Finset.mem_univ _, (Finset.mem_filter.1 hj).2⟩⟩
 
 end TrF
 
@@ -979,8 +1009,8 @@ theorem F_candidate (sC : ℕ) (A L cψ κbar φ C0 b : ℝ) (hs : 1 ≤ sC) (hA
   refine ⟨⟨fun n => (hcard n).le.trans hs⟩, hcard, ⟨fun n hn => (nv_dimension hA).bounds n hn⟩,
     subGaussian_F C0 b hL, noNearCollinearity_of_corr _ (trF_corr C0 b) cψ, ⟨fun n => ?_⟩,
     ⟨fun n J _ _ => hfl n J⟩, fun Cβ => ?_⟩
-  · have hsig : ((trF C0 b).signal n : (Fin 2 → ℝ) → ℝ) = fun x => b * x 1 := by
-      funext x
+  · have hsig : ((trF C0 b).signal n : (Fin 2 → ℝ) → ℝ) = fun x : Fin 2 → ℝ => b * x 1 := by
+      refine funext fun x : Fin 2 → ℝ => ?_
       show ∑ j : Fin 2, x j * (![0, b] : Fin 2 → ℝ) j = b * x 1
       simp [mul_comm]
     have hm : MemLp (fun x : Fin 2 → ℝ => b * x 1) 2 PxF := (PxF_memLp 1).const_mul b
@@ -988,7 +1018,9 @@ theorem F_candidate (sC : ℕ) (A L cψ κbar φ C0 b : ℝ) (hs : 1 ≤ sC) (hA
     have hv : variance (fun x : Fin 2 → ℝ => b * x 1) PxF = b ^ 2 := by rw [variance_const_mul, hv1, mul_one]
     show evariance ((trF C0 b).signal n : (Fin 2 → ℝ) → ℝ) PxF
       ≤ ENNReal.ofReal (κbar * Real.sqrt (1 + 2 * C0 ^ 2 / 9) ^ 2)
-    rw [hsig, ← hm.ofReal_variance_eq, hv, Real.sq_sqrt (by positivity)]
+    refine (congrArg (fun f : (Fin 2 → ℝ) → ℝ => evariance f PxF) hsig).trans_le ?_
+    show evariance (fun x : Fin 2 → ℝ => b * x 1) PxF ≤ _
+    rw [← hm.ofReal_variance_eq, hv, Real.sq_sqrt (by positivity)]
     refine ENNReal.ofReal_le_ofReal ?_
     have hκ0 : 0 ≤ κbar := (sq_nonneg b).trans hκ
     nlinarith [mul_nonneg hκ0 (sq_nonneg C0)]
@@ -1025,10 +1057,10 @@ theorem part1_witness (sC : ℕ) (A L cψ κbar K varkappa φ cw : ℝ) (hs : 1 
   obtain ⟨h1, h2, h3, h4, h5, h6, -, h8, h9⟩ := ind_candidate sC A L cψ κbar φ varkappa (Real.sqrt κbar) 1 hs hA hL
     hφ0 hφ1 hb one_pos (by rw [Real.sq_sqrt hκ.le]; simp)
   refine ⟨_, _, _, _, mbar_ok sC cw, candidateProjection_ind (Real.sqrt κbar) 1 signLaw one_pos
-    ((memLp_two_iff_integrable_sq (by fun_prop)).2 (integrable_signLaw _ (by fun_prop))) ?_ ?_, h1, h2, h3, h4, h5, h6,
+    ((memLp_two_iff_integrable_sq (by fun_prop)).2 (integrable_signLaw _)) ?_ ?_, h1, h2, h3, h4, h5, h6,
     subGaussianResidual_sign _ hK, boundedScoreVar_sign _ hvk, h8, h9⟩
-  · rw [integral_signLaw _ (by fun_prop)]; norm_num
-  · rw [integral_signLaw _ (by fun_prop)]; norm_num
+  · rw [integral_signLaw]; norm_num
+  · rw [integral_signLaw]; norm_num
 
 /-- **Part II (FG-0): the hypotheses of `cor2g_part2_dist_fg0` and `cor2g_part2_select_fg0` hold together**, for the
 weights `(1/3, 1/3, 1/3)`, every `C₀ ≥ 0` and all other constants in their ranges, `s_𝒞 ≥ 1`. -/
@@ -1115,7 +1147,8 @@ theorem fg0_dist_applies (sC : ℕ) (A L cψ κbar C0 : ℝ) (hs : 1 ≤ sC) (hA
         P n {D | Exceptional D ∨ (n : ℝ) ^ (-(c * M)) <
             postProb D (fun S θ v => epsN M n < dH tr n D S θ v)}
           ≤ ENNReal.ofReal ((n : ℝ) ^ (-(c * M))) := by
-  obtain ⟨γ, hγ, -, H⟩ := cor2g_part2_dist_fg0 (1 / 3) (1 / 3) (1 / 3) C0 (by norm_num) (by norm_num) (by norm_num) (by norm_num) hC0
+  obtain ⟨γ, hγ, -, H⟩ := cor2g_part2_dist_fg0 (1 / 3) (1 / 3) (1 / 3) C0
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) hC0
   obtain ⟨cH, M0, hc⟩ := exists_isThm1DistConst sC A L cψ κbar hA hL hcψ hκ
   obtain ⟨tr, Q, P, hCP, hS, h1, hD, hSG, hN, hB, -, hF, -⟩ :=
     fg0_witness sC A L cψ κbar 1 C0 hs hA hL hκ one_pos le_rfl hC0
@@ -1184,7 +1217,8 @@ theorem fj_dist_applies (sC : ℕ) (A L cψ κbar : ℝ) (μU : Measure ℝ) (hs
 
 /-- `cor2g_part2_select_fj` applies to `fj_witness`, clause (b) included. -/
 theorem fj_select_applies (sC : ℕ) (A L cψ κbar φ Cβ : ℝ) (μU : Measure ℝ) (hs : 1 ≤ sC) (hA : 1 ≤ A)
-    (hL : 1 ≤ L) (hcψ : 0 < cψ) (hκ : 0 < κbar) (hφ0 : 0 < φ) (hφ1 : φ ≤ 1) (hCβ : Csel sC A < Cβ) (hμU : IsFJResidualLaw μU) :
+    (hL : 1 ≤ L) (hcψ : 0 < cψ) (hκ : 0 < κbar) (hφ0 : 0 < φ) (hφ1 : φ ≤ 1) (hCβ : Csel sC A < Cβ)
+      (hμU : IsFJResidualLaw μU) :
     ∃ (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n))),
       (∀ n, (tr.S0 n).card = 1) ∧ ∀ ε : ℝ, 0 < ε → ∃ (Kε : ℝ) (nε : ℕ), ∀ n : ℕ, nε ≤ n →
         P n {D | Exceptional D ∨ Kε * rN n < 1 - postModel D (tr.S0 n)} ≤ ENNReal.ofReal ε := by

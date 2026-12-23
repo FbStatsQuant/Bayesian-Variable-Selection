@@ -2,6 +2,7 @@ import SmcBvs.Thm5.NonVacuity
 import SmcBvs.Thm5.Proof
 import SmcBvs.Thm4.GlueBackward
 import SmcBvs.Thm4.Structure
+import SmcBvs.ThmD.Proof
 
 /-!
 # Theorem 5 and Corollary 4: the output conditions hold together (`CP1_thm5.md` §3)
@@ -37,7 +38,7 @@ open MeasureTheory ProbabilityTheory Finset Filter
 
 namespace SmcBvs.T5.NV
 
-open SmcBvs SmcBvs.Cor2NV SmcBvs.Thm4
+open SmcBvs SmcBvs.Cor2NV SmcBvs.Thm4 SmcBvs.Thm4.Wave4 TransferT LargeSample OneIsland
 
 /-! ## 1. Every start draw and every independence proposal lies in `Ω` -/
 
@@ -201,7 +202,7 @@ def bestOf (D : Data n p) (Sc : Finset (Finset (Fin p))) : Finset (Fin p) :=
 lemma bestOf_spec {D : Data n p} {Sc : Finset (Finset (Fin p))} (hsub : Sc ⊆ Omega D) (hne : Sc.Nonempty) :
     IsBestScored D Sc (bestOf D Sc) := by
   have h := exists_best hsub hne
-  rw [bestOf, dif_pos h]
+  rw [bestOf, dite_eq_left h]
   exact Classical.choose_spec h
 
 /-- For every `k ≤ |Sc|` the `k` `≻`-largest models of `Sc` form a set. -/
@@ -357,7 +358,7 @@ def guardedOut {α : Type*} (Cev : Set Ω') (out fallback : Ω' → α) (ω : Ω
 
 /-- S6 for every completion event and every fallback. -/
 theorem runGuardedSpec_guardedOut {α : Type*} (E : RunSetup n p R Ω') (Cev : Set Ω') (out fallback : Ω' → α) :
-    RunGuardedSpec E Cev out (guardedOut Cev out fallback) := fun _ _ h => if_pos h
+    RunGuardedSpec E Cev out (guardedOut Cev out fallback) := fun _ _ h => ite_eq_left h
 
 end Outputs
 
@@ -374,7 +375,8 @@ def EW (n : ℕ) : RunSetup n ((trW κbar).p n) (R n) (Data n ((trW κbar).p n) 
 /-- The joint laws `P_n ⊗ λ^{⊗R_n}`. -/
 def PsW (n : ℕ) : Measure (Data n ((trW κbar).p n) × (Fin (R n) → ℕ → ℝ)) := runPs (R n) (PW κbar n)
 
-instance (n : ℕ) : IsProbabilityMeasure (PW κbar n) := by unfold PW; infer_instance
+instance (n : ℕ) : IsProbabilityMeasure (PW κbar n) := by
+  unfold PW TruthSeq.iidLaw TruthSeq.rowLaw; infer_instance
 
 instance : IsProbabilityMeasure lam := by unfold lam; infer_instance
 
@@ -403,8 +405,10 @@ theorem launch_compl_tendsto (hκ : 0 < κbar) :
   filter_upwards [eventually_ge_atTop (max n0 3)] with n hn
   refine le_trans ?_ (hn0 n (le_trans (le_max_left _ _) hn))
   have hmap := map_dat_W κbar R ss c n
-  refine le_trans ?_ ((Measure.le_map_apply (runLaw_W κbar R ss c n).meas_dat.aemeasurable _).trans_eq
-    (congrArg (fun μ => μ _) hmap))
+  have hle : ∀ E : Set (Data n ((trW κbar).p n)), PsW κbar R n ((EW κbar R ss c n).Dat ⁻¹' E) ≤ PW κbar n E := fun E =>
+    (Measure.le_map_apply (runLaw_W κbar R ss c n).meas_dat.aemeasurable E).trans_eq
+      (congrArg (fun μ : Measure (Data n ((trW κbar).p n)) => μ E) hmap)
+  refine le_trans ?_ (hle _)
   refine measure_mono fun ω hω => ?_
   refine Or.inl ?_
   show Exceptional ω.1
@@ -417,7 +421,8 @@ theorem launch_compl_tendsto (hκ : 0 < κbar) :
   have hj : j ∈ retained ω.1 := by
     rw [Finset.eq_univ_of_card _ hcard]
     exact Finset.mem_univ j
-  exact (Finset.mem_filter.1 hj).2
+  unfold retained at hj
+  classical exact (Finset.mem_filter.1 hj).2
 
 /-- The hypotheses of `thm_bridge_S0` for outputs with S5 give concentration at `S₀`. -/
 theorem launchConc_W (hκ : 0 < κbar) :
@@ -482,7 +487,7 @@ theorem noPassH_tendsto (hκ : 0 < κbar) :
     nβ hβ).2 R _ (PsW κbar R) (EW κbar R ss c) (fun n => outRel (EW κbar R ss c n))
     (fun n => (runLaw_W κbar R ss c n).meas_dat) (map_dat_W κbar R ss c) fun n => (outRel_spec _).1).2.2
   have hlim : Tendsto (fun n : ℕ => ENNReal.ofReal (2 * CE * rN n) + ENNReal.ofReal (2 * CE * rN n)) atTop (𝓝 0) := by
-    have h1 := (ENNReal.continuous_ofReal.tendsto _).comp (tendsto_rN.const_mul (2 * CE))
+    have h1 := (ENNReal.continuous_ofReal.tendsto _).comp (TS.tendsto_rN.const_mul (2 * CE))
     rw [mul_zero, ENNReal.ofReal_zero] at h1
     have h2 := h1.add h1
     rwa [add_zero] at h2
@@ -589,7 +594,7 @@ theorem nu_tendsto (hκ : 0 < κbar) (hR : ∀ n, 1 ≤ R n) (hJ : ∀ n, (ss n)
     ∀ ε : ℝ, 0 < ε → LaunchNull (PsW κbar R) (EW κbar R ss c)
       fun n ω => ε < (EW κbar R ss c n).nu (fun _ _ => (trW κbar).S0 n) ω := by
   intro ε hε
-  have hconc := launchConc_W (ss := ss) (c := c) hκ
+  have hconc := launchConc_W (R := R) (ss := ss) (c := c) hκ
   refine launchNull_of_omega hconc ?_
   refine launchNull_of_cap (fun n => (runLaw_W κbar R ss c n).prob)
     (fun n => measurableSet_launch' (runLaw_W κbar R ss c n))
@@ -612,7 +617,7 @@ theorem nu_tendsto (hκ : 0 < κbar) (hR : ∀ n, 1 ≤ R n) (hJ : ∀ n, (ss n)
       rw [hlaunch]
       refine setLIntegral_mono' (measurable_fst hA) fun ω hω => ?_
       have hD : ValidData ω.1 := hω
-      rw [Measure.map_apply measurable_snd (measurable_prodMk_left hS)]
+      refine (Measure.map_apply measurable_snd (measurable_prodMk_left (x := ω.1) hS)).trans_le ?_
       obtain ⟨hi, hle⟩ := mean_nu_le (hJ n) hD (c n) (hR n) (PsW κbar R n) hLaw.prob Prod.snd hLaw.iid (hΩ ω.1 hD)
       exact le_ofReal_min_one prob_le_one (measure_lt_le hi (fun ω' => nuPool_nonneg _ _ _ _ _) hε hle)
     · -- `n < 2`: there are no valid data
@@ -628,7 +633,7 @@ theorem o0_tendsto (hκ : 0 < κbar) (hJ : ∀ n, (ss n).J = 1) :
     ∀ ε : ℝ, 0 < ε → LaunchNull (PsW κbar R) (EW κbar R ss c)
       fun n ω => ε < (EW κbar R ss c n).o0 (fun _ _ => (trW κbar).S0 n) ω := by
   intro ε hε
-  have hconc := launchConc_W (ss := ss) (c := c) hκ
+  have hconc := launchConc_W (R := R) (ss := ss) (c := c) hκ
   refine launchNull_mono (launchNull_or (hconc (1 / 2) (by norm_num)) (hconc (ε / 2) (by linarith)))
     fun n ω hL hω => ?_
   by_contra hno
@@ -723,7 +728,8 @@ theorem rem_search_applies (s : ℕ) (A L cψ φ : ℝ) (hs : 1 ≤ s) (hA : 1 �
   · exact Or.inr (Or.inl h)
 
 /-- `thm_bridge_guarded` at the witness: any completion event, any fallback, any event read on the outputs. -/
-example (n : ℕ) (Cev : Set _) (fallback : _ → RunOut ((trW κbar).p n) (R n)) (Φ : _ → RunOut ((trW κbar).p n) (R n) → Prop) :
+example (n : ℕ) (Cev : Set _) (fallback : _ → RunOut ((trW κbar).p n) (R n))
+    (Φ : _ → RunOut ((trW κbar).p n) (R n) → Prop) :
     PsW κbar R n {ω | ω ∈ (EW κbar R ss c n).launch ∧ ω ∈ Cev ∧
         Φ ω (guardedOut Cev (outRel (EW κbar R ss c n)) fallback ω)}
       ≤ PsW κbar R n {ω | ω ∈ (EW κbar R ss c n).launch ∧ Φ ω (outRel (EW κbar R ss c n) ω)} :=

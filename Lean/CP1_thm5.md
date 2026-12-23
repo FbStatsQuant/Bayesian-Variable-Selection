@@ -266,6 +266,13 @@ others are encodings forced by Lean or strengthenings.
 
 ## 3. Non-vacuity witnesses (sketch, concrete)
 
+**Proved in Lean on 2026-12-23:** the output conditions, in `SmcBvs/Thm5/NonVacuityOutput.lean` (O2 of `REVISION_2026-12.md`).
+`thm5_outputs_nonvacuous`: the assumptions on the data, `RunLaw`, S5, S6, P1 to P5, (AM) for the augmented method of C2(ii), and
+`LaunchConc` at `S₀` hold together. It differs from the sketch below in one way: `Sc` is not all of `Ω`, but the models that the
+run draws or occupies and the block submodels (`runModels`); for C2(ii) it is enlarged by the subsets of the candidates that pass
+(H). The conditions then hold for every run, and any `R_n ≥ 1`, calibrations and settings with `B_n ≤ 16` are allowed. The mains
+for sequences are applied to it (`*_applies`). The list below is the CP1 record.
+
 Fixed data (as CP1_thm4 §3): `n = 3`, `p = 1`, `D` with `x = (0,1,2)`, `y = (0,1,0)` (`ValidData`, `K = 1`,
 `Ω = {∅, {0}}`); `ss`: `J = 1`, `blockOf = 0`, `nbr = ∅`, `B = 0`; grid `T = 1`, `ξ = (0,1)`, `N = 1`, `L = 0`;
 `R = 1`; `Ω' = ℕ → ℝ`, `P = Measure.infinitePi (fun _ => volume.restrict (Ico 0 1))`, `U ω 0 = ω`.
