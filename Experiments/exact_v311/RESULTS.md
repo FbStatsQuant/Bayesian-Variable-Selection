@@ -96,3 +96,30 @@ How fits are counted:
 - Sampler: tag `method-v3.1.1-listpip`, unmodified. The gate ran with the scripts of commit `46b4d5cd3`, everything after it with `3ad3ac388`. All scripts that make data, exact answers, fits or scores are identical in both.
 - The headline counts and largest errors were computed a second time from the raw files, with separate code, and agree.
 - Data and fits are not in the repository. `tables/datasets.csv` has one row for each data set.
+
+## Added after the results were read
+
+These three facts were not part of the plan. They come from the saved records, without new runs, and change neither the verdict nor any table above. They say how hard the test was.
+
+**1. The sampler computed many scores compared with the number of models.** `code/count_scores.R` writes `tables/scores_computed.csv`. Shares are of all allowed models: 2^18 = 262,144, 2^20 = 1,048,576, and 263,950 in arm P (at most 8 predictors).
+
+| Fits | Count | Median | 95% | Largest | Median share | 95% share | Largest share |
+|---|---|---|---|---|---|---|---|
+| Main, p = 18 (500) | final run | 16,593 | 75,283 | 221,640 | 6.3% | 28.7% | **84.6%** |
+| | whole fit | 26,471 | 103,122 | 338,918 | 10.1% | 39.3% | **129.3%** |
+| Main, p = 20 (500) | final run | 26,748 | 171,316 | 337,353 | 2.6% | 16.3% | **32.2%** |
+| | whole fit | 39,057 | 230,743 | 433,493 | 3.7% | 22.0% | **41.3%** |
+| Arm T, p = 20 (100) | final run | 94,054 | 558,676 | 1,237,940 | 9.0% | 53.3% | **118.1%** |
+| | whole fit | 122,287 | 710,070 | 1,545,725 | 11.7% | 67.7% | **147.4%** |
+| Arm P, p = 20 (100) | final run | 448,946 | 809,325 | 865,646 | 170% | 307% | **328%** |
+| | whole fit | 574,935 | 1,017,535 | 1,215,855 | 218% | 386% | **461%** |
+
+- *Final run* is the sum of `score_counts$fresh` in `fit.rds`. It leaves out the calibration. *Whole fit* is the sum of `chol`, `chol_refactor` and `qr` in `numerical_routes`: every score computed from start to end.
+- Both counts leave out scores read from the cache, but they **include repeats**. The cache is emptied when it holds 500p models, and a model met again is then computed again. The whole fit also repeats some models because calibration and the final run have separate caches. So each share is an upper bound on the share of distinct models. The number of distinct models was not saved.
+- In 5 main fits with p = 18, in 3 fits of arm T and in 95 of arm P, the whole fit computed more scores than there are models. Listing every model would have needed fewer scores there. This study checks that the answers are right; it does not show that the sampler saves work on problems this small.
+
+**2. In 61 of the 200 main data sets the answer was easy.** Both exact models are the empty model in 39 data sets of D5 (null) and 22 of D4 (weak). Every fit scores the empty model at the start, so finding this HPM needs no search. That is 305 of the 1,000 fits.
+
+**3. "909 of 909" is weak evidence for agreement as a check.** The exact HPM and MPM differ in only 18 of the 200 data sets (13 of D3, 4 of D4, 1 of D1). The sampled HPM was never wrong, so a fit with HPM = MPM could have been wrong only in those 18. In their 90 fits the sampled HPM and MPM never agreed.
+
+Also, the two fits of arm P with an evidence error above 5% are two seeds (s = 2 and 3) of one data set, `g6_p20_k14`. They are not two independent cases. Both estimates were too low, by 8.6% and 8.1%.

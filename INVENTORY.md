@@ -79,7 +79,7 @@ All statements as the paper reads them are in [`04_main_results.tex`](Manuscript
 | `Sampler/tests` | 22 | live | regression tests of the core |
 | `Sampler/README.md` | 1 | live | index |
 
-### Experiments (2,255 files)
+### Experiments (2,257 files)
 
 | Path | Files | Status | What |
 |---|--:|---|---|
@@ -88,7 +88,7 @@ All statements as the paper reads them are in [`04_main_results.tex`](Manuscript
 | `Experiments/S1S2/brief_tables` | 5 | record | tables of the advisor brief, and the script that makes them |
 | `Experiments/P1M_S1` | 42 | record | data, scoring and operations code of the p = 10^6 test |
 | `Experiments/visit_study` | 2,041 | record | how often the sampler visits the target model (evidence for Theorem 5 / Corollary 4) |
-| `Experiments/exact_v311` | 62 | record | version 3.1.1 against the exact posterior on 200 small problems: plan, results, scripts, tables |
+| `Experiments/exact_v311` | 64 | record | version 3.1.1 against the exact posterior on 200 small problems: plan, results, scripts, tables |
 | `Experiments/README.md` | 1 | live | index |
 
 ### Manuscript (36 files)
