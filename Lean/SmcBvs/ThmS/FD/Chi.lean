@@ -135,6 +135,7 @@ theorem colSub_mulVec_split (A : Matrix ι κ ℝ) {S T : Finset κ} (hST : S �
   rw [Pi.add_apply, colSub_mulVec_apply, colSub_mulVec_apply, colSub_mulVec_apply]
   exact (Finset.sum_sdiff hST).symm.trans (add_comm _ _)
 
+omit [Fintype κ] [DecidableEq ι] in
 /-- `P_T P_S = P_S` for `S ⊆ T` (`col(A_S) ⊆ col(A_T)`). -/
 theorem colProj_mul_of_subset (A : Matrix ι κ ℝ) {S T : Finset κ} (hST : S ⊆ T) :
     colProj (colSub A T) * colProj (colSub A S) = colProj (colSub A S) := by

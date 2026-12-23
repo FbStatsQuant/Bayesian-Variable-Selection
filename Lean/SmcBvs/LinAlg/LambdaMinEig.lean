@@ -10,7 +10,6 @@ For a real symmetric matrix `C` on a nonempty index type:
 Also the Rayleigh bound for each eigenvalue (`le_eigenvalue_of_rayleigh`).
 -/
 
-
 noncomputable section
 open Matrix
 

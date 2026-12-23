@@ -21,7 +21,6 @@ The i.i.d. tails are stated for `Measure.pi (fun _ : Fin n => μ)`; they go thro
 Chernoff bound `pi_sum_ge_le` (Fubini for products, `integral_fintype_prod_eq_pow`).
 -/
 
-
 noncomputable section
 open MeasureTheory ProbabilityTheory Real Set Matrix
 

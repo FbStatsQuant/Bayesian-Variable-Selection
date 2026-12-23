@@ -13,7 +13,6 @@ import Mathlib
   used later (symmetry, idempotence, `P A = A`, least squares, Pythagoras) is derived from them.
 -/
 
-
 noncomputable section
 open Matrix
 

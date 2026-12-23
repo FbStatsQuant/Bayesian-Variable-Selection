@@ -8,7 +8,6 @@ For `A : Matrix (Fin N) κ ℝ` (the contrast design `X_{c,S} = UᵀX_S`), `a, b
 (Tonelli on `IG(a,b) ⊗ N(0, nv(G+I)⁻¹) ⊗ N(Aθ, vI)`; `lem_slab_lintegral`, `igDens_integral`).
 -/
 
-
 noncomputable section
 open scoped BigOperators ENNReal
 open MeasureTheory Matrix

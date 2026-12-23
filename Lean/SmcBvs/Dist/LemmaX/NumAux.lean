@@ -9,7 +9,6 @@ import SmcBvs.Dist.LemmaX.NoiseAux2
 `f₀(y_c) = φ_{n−1}(e)` cancels the Gaussian density of `e` (`lintegral_stdGaussPi`).
 -/
 
-
 noncomputable section
 open scoped BigOperators ENNReal
 open MeasureTheory Matrix

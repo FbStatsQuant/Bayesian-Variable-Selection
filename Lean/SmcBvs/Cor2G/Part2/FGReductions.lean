@@ -25,7 +25,6 @@ open MeasureTheory ProbabilityTheory Finset
 namespace SmcBvs
 namespace Cor2G
 
-
 /-! ## A. Gaussian moments -/
 
 lemma gauss1_memLp2 : MemLp (fun e : ℝ => e) 2 (gaussianReal 0 1) := by
@@ -237,8 +236,6 @@ lemma schur_law {p : ℕ} (L : Matrix (Fin p) (Fin p) ℝ) (hL : L.det ≠ 0) (j
     push_cast
     ring
 
-
-
 /-! ## C. Uniqueness of the best linear predictor -/
 
 /-- Uniqueness of the best linear predictor from the normal equations.  The proof reuses the
@@ -311,8 +308,6 @@ lemma blp_unique (tr : TruthSeq) (Q : ∀ n, Measure ((Fin (tr.p n) → ℝ) × 
   have hj := congrFun hu0 j
   simp only [hu, Pi.zero_apply] at hj
   linarith
-
-
 
 /-! ## D. Core reduction lemma -/
 
@@ -410,7 +405,6 @@ lemma int_sq_resid {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
   rw [integral_add I12 I3', integral_add i1 I2', integral_const_mul, integral_const_mul, e1, e2, e3]
   simp only [integral_const, smul_eq_mul, probReal_univ, one_mul, mul_one, he0, he1]
   ring
-
 
 /-! ## E. The core reduction (one `n`) -/
 
@@ -596,7 +590,6 @@ theorem core_reduction (tr : TruthSeq) (Q : ∀ n, Measure ((Fin (tr.p n) → �
     rw [this]
     linarith
 
-
 /-! ## F. Finite-level helpers -/
 
 lemma integral_fin {K : ℕ} (μ : Measure (Fin K)) [IsFiniteMeasure μ] (f : Fin K → ℝ) :
@@ -673,7 +666,6 @@ lemma lambdaMin_ge_two (M : Matrix (Fin 2) (Fin 2) ℝ) (μ s : ℝ)
     exact (mul_nonneg_iff_of_pos_left hc1).mp this
   nlinarith [hE]
 
-
 lemma real_pos_iff {K : ℕ} (μ : Measure (Fin K)) [IsFiniteMeasure μ] (s : Fin K) :
     0 < μ.real {s} ↔ 0 < μ {s} := by
   simp only [Measure.real]
@@ -742,7 +734,6 @@ lemma abs_sub_mean_le {K : ℕ} (μ : Measure (Fin K)) [IsProbabilityMeasure μ]
         exact mul_le_mul_of_nonneg_left this hpos.le
     rw [← Finset.sum_mul, hsum] at this
     linarith
-
 
 /-! ## G. Proposition 5.1(c): `(FG-H) ⇒ (FG)` -/
 
@@ -870,7 +861,6 @@ theorem fgh_implies_fg {C0 : ℝ} (hC0 : 0 ≤ C0) (kH : ℕ) (tr : TruthSeq)
   exact ⟨μWV, tr.p n, B, T, τ / tr.σ n, hprobWV, hae, hlam,
     fgA0_le C0 τ (tr.σ n) hτ hσpos hσ2le, horthWV, hsecond, hQrep⟩
 
-
 /-! ## I. Proposition 5.1(b): `(FG-0) ⇒ (FG)` -/
 
 /-- `C₀' = max{1, C₀ / (2 √π_min)}` of Proposition 5.1(b). -/
@@ -944,7 +934,6 @@ lemma abs_mul_sqrt_le {x R w πmin : ℝ} (hπ : 0 < πmin) (hw : πmin ≤ w) (
   by_contra hlt
   push Not at hlt
   nlinarith [mul_pos (sub_pos.mpr hlt) (by linarith : 0 < |x| * Real.sqrt πmin + R)]
-
 
 set_option maxHeartbeats 4000000 in
 theorem fg0_implies_fg {πm1 π0 π1 C0 : ℝ} (h1 : 0 < πm1) (h2 : 0 < π0) (h3 : 0 < π1)
@@ -1170,7 +1159,6 @@ theorem fg0_implies_fg {πm1 π0 π1 C0 : ℝ} (h1 : 0 < πm1) (h2 : 0 < π0) (h
     exact this
   exact ⟨μWV, tr.p n, B, T, τ / tr.σ n, hprobWV, hae, hlam,
     fgA0_le C0 τ (tr.σ n) hτpos hσpos hσ2le, horthWV, hsecond, hQrep⟩
-
 
 end Cor2G
 end SmcBvs

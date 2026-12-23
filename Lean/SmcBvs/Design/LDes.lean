@@ -53,6 +53,7 @@ lemma zstd_mul (j k : Fin p) (x : Fin p → ℝ) :
         (Real.sqrt (colVar Px j) * Real.sqrt (colVar Px k)) := by
   unfold zstd; rw [div_mul_div_comm]
 
+omit [IsProbabilityMeasure Px] in
 lemma integral_zstd_mul (j k : Fin p) :
     ∫ x, zstd Px j x * zstd Px k x ∂Px = Gam Px j k := by
   simp_rw [zstd_mul j k]
@@ -116,7 +117,6 @@ lemma variance_wzs (hL2 : ∀ j, MemLp (fun x : Fin p → ℝ => x j) 2 Px)
   rw [variance_of_integral_eq_zero hm.aemeasurable (integral_wzs hL2 w), integral_wzs_sq hL2]
 
 end Moments
-
 
 /-! ## Sub-Gaussianity on sparse supports, and the null event (L1) -/
 
@@ -252,7 +252,6 @@ theorem null_ae (hL2 : ∀ j, MemLp (fun x : Fin p → ℝ => x j) 2 Px) (n : �
 
 end Null
 
-
 /-! ## The scalar tails at a net point, and the numeric inequality (L3) -/
 
 section Tails
@@ -267,6 +266,7 @@ def DX {n : ℕ} (X : Fin n → (Fin p → ℝ)) : Data n p := fun i => (X i, 0)
 def EdesX (Px : Measure (Fin p → ℝ)) (q : ℕ) {n : ℕ} (X : Fin n → (Fin p → ℝ)) : Prop :=
   Edes (colMean Px) (fun j => Real.sqrt (colVar Px j)) (Gam Px) q (DX X)
 
+omit [IsProbabilityMeasure Px] in
 lemma Qemp_DX {n : ℕ} (X : Fin n → (Fin p → ℝ)) (T : Finset (Fin p)) (v : ℝ × (T → ℝ)) :
     Qemp (zrow (colMean Px) (fun j => Real.sqrt (colVar Px j)) (DX X)) T v =
       ((n : ℝ))⁻¹ * ∑ i, (v.1 + wzs Px (padVec (Subtype.val : T → Fin p) v.2) (X i)) ^ 2 := by
@@ -417,7 +417,6 @@ theorem numeric_union (p q : ℕ) {K : ℝ} (hK : 1 ≤ K) (n : ℕ) (hq : 1 ≤
         linarith
 
 end Numeric
-
 
 /-! ## The sample-level bound (L3) -/
 

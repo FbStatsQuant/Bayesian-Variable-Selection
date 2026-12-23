@@ -74,7 +74,7 @@ lemma half_pow_rpow (k : ℕ) : ((1 / 2 : ℝ) ^ k) ^ (-(1 : ℝ) / 2) = (2 : �
   congr 1
   ring
 
-lemma fin_aux {x : ℝ≥0∞} (hx : x ≠ ⊤) {c : ℝ} (hc : 0 ≤ c) :
+lemma fin_aux {x : ℝ≥0∞} (hx : x ≠ ⊤) {c : ℝ} (_hc : 0 ≤ c) :
     x * ENNReal.ofReal c = ENNReal.ofReal (x.toReal * c) := by
   rw [ENNReal.ofReal_mul ENNReal.toReal_nonneg, ENNReal.ofReal_toReal hx]
 
@@ -109,12 +109,14 @@ lemma Hmat_quad (n : ℕ) (A : Matrix ι κ ℝ) (x : κ → ℝ) :
   unfold Hmat
   rw [add_mulVec, smul_mulVec, one_mulVec, dotProduct_add, dotProduct_smul, smul_eq_mul, quad_G]
 
+omit [DecidableEq ι] in
 lemma Qscore_smul (n : ℕ) (A : Matrix ι κ ℝ) (c : ℝ) (Y : ι → ℝ) :
     Qscore n A (c • Y) = c ^ 2 * Qscore n A Y := by
   unfold Qscore
   simp only [Matrix.mulVec_smul, dotProduct_smul, smul_dotProduct, smul_eq_mul]
   ring
 
+omit [DecidableEq ι] in
 lemma slabMean_smul (n : ℕ) (A : Matrix ι κ ℝ) (c : ℝ) (Y : ι → ℝ) :
     slabMean n A (c • Y) = c • slabMean n A Y := by
   unfold slabMean
@@ -440,7 +442,7 @@ lemma Fcap_eq {D : Data n p} (hret : pret D = p) (m : ℕ) : Fcap D m = OmwF n p
   exact ⟨fun h => ⟨Finset.mem_univ _, h⟩, fun h => h.2⟩
 
 /-- `post_out`. -/
-theorem postF_out (hn : 1 ≤ n) {D : Data n p} (hret : pret D = p) (m : ℕ) :
+theorem postF_out (_hn : 1 ≤ n) {D : Data n p} (hret : pret D = p) (m : ℕ) :
     postF D m {d | d.1 ∉ OmwF n p m} = 0 := by
   have hs : MeasurableSet {d : DrT p | d.1 ∉ OmwF n p m} :=
     measurableSet_sigma_index (fun S => S ∉ OmwF n p m)
@@ -1096,7 +1098,7 @@ lemma muErrF_nonneg (D : Data n (tr.p n)) (d : DrT (tr.p n)) : 0 ≤ muErrF (tr 
   add_nonneg (mul_nonneg (mul_nonneg zero_le_two (vDF_pos d).le) (chiDF_nonneg D d))
     (mul_nonneg zero_le_two (ctrF_nonneg D d.1))
 
-lemma muErrF_emb (hn : 1 ≤ n) {D : Data n (tr.p n)} {S : Finset (Fin (tr.p n))} {v : ℝ} (θ : S → ℝ)
+lemma muErrF_emb (_hn : 1 ≤ n) {D : Data n (tr.p n)} {S : Finset (Fin (tr.p n))} {v : ℝ} (θ : S → ℝ)
     (hV : 0 < sy D ^ 2 * v) :
     muErrF (tr := tr) D (emb D S (v, θ)) = 2 * sy D ^ 2 * qF D S θ / n + 2 * P1Inst.ctrF (tr := tr) D S := by
   show 2 * vDF (emb D S (v, θ)) * chiDF D (emb D S (v, θ)) + 2 * P1Inst.ctrF (tr := tr) D S = _

@@ -59,7 +59,7 @@ theorem dist1_good_tests (s : ℕ) {A M g0 : ℝ} (hA : 1 ≤ A) (hM : 0 ≤ M) 
   let CX := CX0 A
   have hCX : 0 ≤ CX := sq_nonneg _
   let K := CX ^ 2 + CX / 2 + 1
-  have hK1 : 1 ≤ K := by dsimp [K]; nlinarith [sq_nonneg CX]
+  have hK1 : 1 ≤ K := by dsimp [K]; nlinarith [sq_nonneg CX, hCX]
   refine ⟨Real.sqrt K, M0, ?_, hM0, fun Cw hCw => ?_⟩
   · rw [show (1 : ℝ) = Real.sqrt 1 by simp]; exact Real.sqrt_le_sqrt hK1
   obtain ⟨nX, _, hXn⟩ := hX Cw hCw

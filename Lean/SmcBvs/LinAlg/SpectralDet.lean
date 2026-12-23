@@ -16,7 +16,6 @@ The eigenvalue product formula `D = ∏ f(λ_i(G))` is proved separately from th
 polynomial.
 -/
 
-
 noncomputable section
 open Matrix
 
@@ -97,6 +96,7 @@ section Variational
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ] [DecidableEq ι]
 
+omit [DecidableEq ι] in
 lemma posDef_ridge_scalar {c : ℝ} (hc : 0 < c) (B : Matrix ι κ ℝ) :
     (Bᵀ * B + (1 / c) • (1 : Matrix κ κ ℝ)).PosDef :=
   posDef_ridge_of_posDef (Matrix.PosDef.one.smul (by positivity))
@@ -242,6 +242,7 @@ lemma gram_colSub (A : Matrix ι κ ℝ) (S : Finset κ) :
     Matrix.sum_apply, Matrix.vecMulVec_apply, colVecM, id]
   exact Finset.sum_coe_sort S (fun j => A i j * A i' j)
 
+omit [Fintype ι] [Fintype κ] [DecidableEq ι] in
 lemma gram_colSub_insert (A : Matrix ι κ ℝ) {S : Finset κ} {x : κ} (hx : x ∉ S) :
     colSub A (insert x S) * (colSub A (insert x S))ᵀ
       = colSub A S * (colSub A S)ᵀ + vecMulVec (colVecM A x) (colVecM A x) := by
@@ -251,6 +252,7 @@ lemma gram_colSub_insert (A : Matrix ι κ ℝ) {S : Finset κ} {x : κ} (hx : x
 def GapSupp (A : Matrix ι κ ℝ) (T : Finset κ) (g : ℝ) : Prop :=
   ∀ w : κ → ℝ, (∀ j, j ∉ T → w j = 0) → g * (w ⬝ᵥ w) ≤ (A *ᵥ w) ⬝ᵥ (A *ᵥ w)
 
+omit [DecidableEq ι] in
 lemma gap_step (A : Matrix ι κ ℝ) {S T : Finset κ} {x : κ} {g : ℝ} (hx : x ∉ S)
     (hT : insert x S ⊆ T) (hg : GapSupp A T g) (θ : S → ℝ) :
     g * (1 + θ ⬝ᵥ θ) ≤ (colVecM A x - colSub A S *ᵥ θ) ⬝ᵥ (colVecM A x - colSub A S *ᵥ θ) := by
@@ -382,6 +384,7 @@ lemma det_smul_add_one_eq_prod {G : Matrix κ κ ℝ} (hG : G.IsHermitian) {c : 
   apply mul_right_cancel₀ hne
   rw [mul_comm _ ((-c⁻¹) ^ Fintype.card κ), h3, h4]
 
+omit [DecidableEq ι] in
 /-- `D = ∏ f(λ_i(G))`, `f(λ) = ((n+1)λ+1)/(λ+1)`: [P1] lem:spec(e). -/
 lemma Dfac_eq_prod (n : ℕ) (A : Matrix ι κ ℝ) :
     Dfac n A = ∏ i, (((n : ℝ) + 1) * (isHermitian_gram A).eigenvalues i + 1)
@@ -403,6 +406,7 @@ section Bounds
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ] [DecidableEq ι]
 
+omit [DecidableEq ι] in
 lemma eig_gram_nonneg (A : Matrix ι κ ℝ) (i : κ) : 0 ≤ (isHermitian_gram A).eigenvalues i := by
   have h : (Aᵀ * A).PosSemidef := by
     have := Matrix.posSemidef_conjTranspose_mul_self A

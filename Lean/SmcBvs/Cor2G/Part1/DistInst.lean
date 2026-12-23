@@ -18,7 +18,6 @@ The concrete row setting `mkRow` and its inputs `coreInputs_mkRow` live in `Part
   `cor2g_part1_dist_of_residual`.
 -/
 
-
 noncomputable section
 open scoped BigOperators ENNReal
 open MeasureTheory

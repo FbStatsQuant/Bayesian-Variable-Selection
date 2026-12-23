@@ -2525,7 +2525,6 @@ theorem lemPR_full (hPD : CorrPosDefHyp tr) {q : ℕ} {δ : ℝ} {D : Data n (tr
   rw [e1, e3] at this
   exact this
 
-
 lemma eval_stack_left {Aset Dset : Finset (Fin (tr.p n))} (hAD : Aset ⊆ Dset) (x : Fin (tr.p n) → ℝ)
     (i : Fin Aset.card) :
     evalBlock tr n _ Dset (stackBlock tr n hAD) x (Fin.castAdd _ i) = evalBlock tr n _ Aset (uBlock tr n Aset) x i := by

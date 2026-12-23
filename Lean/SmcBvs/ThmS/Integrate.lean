@@ -231,7 +231,7 @@ lemma exists_onset_rN {A L : ℝ} (hA : 0 ≤ A) (hL : 0 < L) :
 /-- **(D.1)**: the expectation bounds of Step 4, for both losses, with `C_E`, `n_E` depending only on the
 constants (and Theorem FD's constants). Part (b) at every `n` at which A7′(b) holds. -/
 theorem expectation_bound (s : ℕ) {A L cψ κbar φ Cβ : ℝ} (hA : 1 ≤ A) (hL : 1 ≤ L) (hcψ : 0 < cψ)
-    (hκ : 0 < κbar) (hφ0 : 0 < φ) (hCβ : Csel s A < Cβ)
+    (hκ : 0 < κbar) (_hφ0 : 0 < φ) (hCβ : Csel s A < Cβ)
     (hFD : ∀ s0 : ℕ, 1 ≤ s0 → Lstar s0 A < Cβ ^ 2 / 16 →
       FDConclusion s0 A (2 * κbar) (cψ / 8) (Cβ ^ 2 / 16) (Cq s A + 1)) :
     ∃ CE : ℝ, 0 < CE ∧ ∃ nE : ℕ, 3 ≤ nE ∧

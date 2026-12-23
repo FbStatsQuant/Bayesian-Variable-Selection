@@ -22,7 +22,6 @@ Corollary 2G (`COR2G.md` §B, appendix `A4_cor2g_part1.tex`, `A4_cor2g_part2.tex
 
 -/
 
-
 noncomputable section
 open scoped BigOperators
 open MeasureTheory ProbabilityTheory Matrix
@@ -425,6 +424,7 @@ theorem D1_lower_of_gram {n : ℕ} (hn : 1 ≤ n) {g : ℝ} (hg : 0 < g) (A : Ma
   rw [smul_mulVec, dotProduct_smul, smul_eq_mul, dot_colProj] at h
   exact h
 
+omit [Fintype κ] in
 /-- **(D1), lower bound, `λ_min` form.**  `S` nonempty with `λ_min(G_S) ≥ g > 0`. -/
 theorem D1_lower {n : ℕ} (hn : 1 ≤ n) {g : ℝ} (hg : 0 < g) (A : Matrix ι κ ℝ) {S : Finset κ}
     (hS : S.Nonempty) (hmin : g ≤ lambdaMin ((colSub A S)ᵀ * colSub A S)) (u : ι → ℝ) :
@@ -444,6 +444,7 @@ theorem D2_det_ratio_le (n : ℕ) (A : Matrix ι κ ℝ) {S T : Finset κ} (hST 
 
 /-! ### Nested projections -/
 
+omit [Fintype ι] [Fintype κ] [DecidableEq κ] [DecidableEq ι] in
 /-- A vector in the column span of `S ⊆ T` is a combination of the `T`-columns (zero padded). -/
 lemma colSub_mulVec_eq_pad (A : Matrix ι κ ℝ) {S T : Finset κ} (hST : S ⊆ T) (θ : S → ℝ) :
     colSub A S *ᵥ θ = colSub A T *ᵥ padVec (inclSub hST) θ := by
@@ -495,7 +496,8 @@ lemma gram_floor_of_gapSupp {A : Matrix ι κ ℝ} {S T : Finset κ} (hST : S �
 /-! ### (D5) the difference of two smoothers for nested models -/
 
 /-- **(D5), lower bound.**  `S ⊆ T`, `T` nonempty, `λ_min(G_T) ≥ g > 0`, `η = 1/((n+1) g)`:
-`(n/(n+1)) (‖(P_T - P_S) u‖² - η ‖P_T u‖²) ≤ uᵀ (M_T - M_S) u`. -/
+`(n/(n+1)) (‖(P_T - P_S) u‖² - η ‖P_T u‖²) ≤ uᵀ (M_T - M_S) u`.
+No main uses it; it is kept because it is the lower half of (D5) in the paper. -/
 theorem D5_lower {n : ℕ} (hn : 1 ≤ n) {g : ℝ} (hg : 0 < g) (A : Matrix ι κ ℝ) {S T : Finset κ}
     (hST : S ⊆ T) (hT : T.Nonempty) (hmin : g ≤ lambdaMin ((colSub A T)ᵀ * colSub A T))
     (u : ι → ℝ) :

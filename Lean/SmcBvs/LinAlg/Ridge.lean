@@ -10,7 +10,6 @@ Everything in this file is for a general real matrix `A : Matrix ι κ ℝ` and 
 `W3-DIST/lemmas/X.md` §1 are the cases `R = (c/n)(AᵀA + 1)`.
 -/
 
-
 noncomputable section
 open Matrix
 
@@ -25,10 +24,12 @@ lemma dot_mulVec_transpose (B : Matrix ι κ ℝ) (x : κ → ℝ) (y : ι → �
     x ⬝ᵥ Bᵀ *ᵥ y = B *ᵥ x ⬝ᵥ y := by
   rw [mulVec_transpose, dotProduct_comm, ← dotProduct_mulVec, dotProduct_comm]
 
+omit [DecidableEq κ] [DecidableEq ι] in
 lemma dot_mulVec_eq_transpose (B : Matrix ι κ ℝ) (y : ι → ℝ) (x : κ → ℝ) :
     y ⬝ᵥ B *ᵥ x = x ⬝ᵥ Bᵀ *ᵥ y := by
   rw [dot_mulVec_transpose, dotProduct_comm]
 
+omit [DecidableEq κ] in
 lemma dot_mulVec_comm {K : Matrix κ κ ℝ} (hK : Kᵀ = K) (x y : κ → ℝ) :
     x ⬝ᵥ K *ᵥ y = y ⬝ᵥ K *ᵥ x := by
   conv_lhs => rw [← hK]
@@ -46,6 +47,7 @@ def ridgeSmoother (A : Matrix ι κ ℝ) (R : Matrix κ κ ℝ) : Matrix ι ι �
 def ridgeMin (A : Matrix ι κ ℝ) (R : Matrix κ κ ℝ) (Y : ι → ℝ) : κ → ℝ :=
   (Aᵀ * A + R)⁻¹ *ᵥ (Aᵀ *ᵥ Y)
 
+omit [DecidableEq κ] [DecidableEq ι] in
 lemma ridgeObj_expand (A : Matrix ι κ ℝ) (R : Matrix κ κ ℝ) (Y : ι → ℝ) (θ : κ → ℝ) :
     ridgeObj A R Y θ = Y ⬝ᵥ Y - 2 * (θ ⬝ᵥ (Aᵀ *ᵥ Y)) + θ ⬝ᵥ (Aᵀ * A + R) *ᵥ θ := by
   unfold ridgeObj
@@ -69,9 +71,11 @@ omit [DecidableEq ι] in
 lemma ridgeK_mul_inv (hK : (Aᵀ * A + R).PosDef) : (Aᵀ * A + R) * (Aᵀ * A + R)⁻¹ = 1 :=
   Matrix.mul_nonsing_inv _ (Matrix.isUnit_iff_isUnit_det _ |>.mp hK.isUnit)
 
+omit [DecidableEq ι] in
 lemma ridgeK_inv_symm (hK : (Aᵀ * A + R).PosDef) : ((Aᵀ * A + R)⁻¹)ᵀ = (Aᵀ * A + R)⁻¹ := by
   rw [Matrix.transpose_nonsing_inv, ridgeK_symm hK]
 
+omit [DecidableEq ι] in
 lemma ridgeK_mulVec_min (hK : (Aᵀ * A + R).PosDef) (Y : ι → ℝ) :
     (Aᵀ * A + R) *ᵥ ridgeMin A R Y = Aᵀ *ᵥ Y := by
   unfold ridgeMin
@@ -128,10 +132,12 @@ lemma dot_ASAt (A : Matrix ι κ ℝ) (K : Matrix κ κ ℝ) (Y : ι → ℝ) :
     Y ⬝ᵥ (A * K * Aᵀ) *ᵥ Y = (Aᵀ *ᵥ Y) ⬝ᵥ K *ᵥ (Aᵀ *ᵥ Y) := by
   rw [← mulVec_mulVec, ← mulVec_mulVec, dot_mulVec_eq_transpose, dotProduct_comm]
 
+omit [DecidableEq ι] in
 lemma quad_G1 (A : Matrix ι κ ℝ) (θ : κ → ℝ) :
     θ ⬝ᵥ (Aᵀ * A + 1) *ᵥ θ = (A *ᵥ θ) ⬝ᵥ (A *ᵥ θ) + θ ⬝ᵥ θ := by
   rw [add_mulVec, dotProduct_add, ← mulVec_mulVec, dot_mulVec_transpose, one_mulVec]
 
+omit [DecidableEq κ] [DecidableEq ι] in
 lemma quad_G (A : Matrix ι κ ℝ) (θ : κ → ℝ) :
     θ ⬝ᵥ (Aᵀ * A) *ᵥ θ = (A *ᵥ θ) ⬝ᵥ (A *ᵥ θ) := by
   rw [← mulVec_mulVec, dot_mulVec_transpose]

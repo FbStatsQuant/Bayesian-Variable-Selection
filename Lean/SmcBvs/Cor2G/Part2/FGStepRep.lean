@@ -36,7 +36,6 @@ Write `n = (k+1) + d`, `d = n - (k+1) ≥ 5`.
   for square `T`: `transpose_lower_bound`).
 -/
 
-
 noncomputable section
 open scoped BigOperators ENNReal NNReal Matrix
 open MeasureTheory ProbabilityTheory Real Set Matrix

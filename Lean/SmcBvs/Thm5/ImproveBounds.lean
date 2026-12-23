@@ -39,7 +39,6 @@ Route inside the steps.  (C.6): instead of the eigen-decomposition of `R_S`, the
 `r(S) ≤ ‖t_M‖₁ d_{j*} |α_{j*}|`, `r(S) ≥ (n−1)λ ‖t_M‖₂²`, `d_j ≤ √(n−1)` and `‖t_M‖₂² ≥ min|t_j| ‖t_M‖₁`.
 -/
 
-
 noncomputable section
 open Matrix Finset MeasureTheory
 
@@ -80,6 +79,7 @@ lemma dot_rsd (A : Matrix (Fin n) κ ℝ) (u v : Fin n → ℝ) : u ⬝ᵥ rsd A
   simp only [dotProduct_sub, sub_dotProduct]
   linarith
 
+omit [DecidableEq κ] in
 /-- `((I − P)u)ᵀ v = ((I − P)u)ᵀ((I − P)v)`. -/
 lemma rsd_dot (A : Matrix (Fin n) κ ℝ) (u v : Fin n → ℝ) : rsd A u ⬝ᵥ v = rsd A u ⬝ᵥ rsd A v := by
   rw [dotProduct_comm, dot_rsd, dotProduct_comm]
@@ -100,6 +100,7 @@ lemma rsd_zero (A : Matrix (Fin n) κ ℝ) : rsd A 0 = 0 := by
   unfold rsd
   rw [mulVec_zero, sub_zero]
 
+omit [DecidableEq κ] in
 lemma rsd_sum (A : Matrix (Fin n) κ ℝ) {ι : Type*} (s : Finset ι) (v : ι → Fin n → ℝ) :
     rsd A (∑ i ∈ s, v i) = ∑ i ∈ s, rsd A (v i) := by
   classical

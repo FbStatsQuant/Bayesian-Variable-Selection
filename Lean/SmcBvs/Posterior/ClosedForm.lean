@@ -20,7 +20,6 @@ T01_T02_contrast_dimension/PROOF_v3.tex`, `lem:slab` (l.68–81) and `prop:close
   `joint_lintegral`: the case `B = (0,∞)`.
 -/
 
-
 noncomputable section
 open MeasureTheory Matrix
 open scoped ENNReal BigOperators
@@ -142,7 +141,6 @@ theorem lem_slab_lintegral {n : ℕ} (hn : 1 ≤ n) (A : Matrix ι κ ℝ) (Y : 
 
 end Generic
 
-
 /-! ### The instance for a data set `D` and a model `S` (C2) -/
 
 section Instance
@@ -203,7 +201,6 @@ theorem slab_lik_lintegral (hn : 1 ≤ n) (D : Data n p) (S : Finset (Fin p)) {v
   exact this
 
 end Instance
-
 
 /-! ### The marginal likelihood `m(S)` and the `v`-conditional law (C3, C5) -/
 

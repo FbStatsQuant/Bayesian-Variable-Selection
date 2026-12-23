@@ -19,7 +19,6 @@ The route differs from the paper in that the spectral calculus is replaced by th
 (ridge) representation of `Q`: all of (a)–(d) follow from `Q^{(c)}(Y) = min_θ J_c(θ)`.
 -/
 
-
 noncomputable section
 open Matrix
 
@@ -63,6 +62,7 @@ lemma Jc_eq (n : ℕ) (c : ℝ) (A : Matrix ι κ ℝ) (Y : ι → ℝ) (θ : κ
   unfold Jc ridgeObj penaltyC
   rw [smul_mulVec, dotProduct_smul, quad_G1, smul_eq_mul]
 
+omit [DecidableEq ι] in
 lemma posDef_penaltyC {n : ℕ} (hn : 1 ≤ n) {c : ℝ} (hc : 0 < c) (A : Matrix ι κ ℝ) :
     (penaltyC n c A).PosDef := by
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn
@@ -133,6 +133,7 @@ lemma K_one_eq (hn : 1 ≤ n) (A : Matrix ι κ ℝ) :
   unfold penaltyC Hmat
   match_scalars <;> field_simp
 
+omit [DecidableEq ι] in
 lemma Hmat_inv_eq (hn : 1 ≤ n) (A : Matrix ι κ ℝ) :
     (Aᵀ * A + penaltyC n 1 A)⁻¹ = (n : ℝ) • (Hmat n A)⁻¹ := by
   have hn' : (n : ℝ) ≠ 0 := by
@@ -356,6 +357,7 @@ omit [Fintype ι] [Fintype κ] [DecidableEq κ] [DecidableEq ι] in
 lemma colSub_eq_submatrix (A : Matrix ι κ ℝ) {S T : Finset κ} (h : S ⊆ T) :
     colSub A S = (colSub A T).submatrix id (inclSub h) := rfl
 
+omit [Fintype κ] in
 /-- **[P1] `lem:spec`(d)** for column subsets `S ⊆ T` of one design `A`:
 `Q^{(c)}_T ≤ Q^{(c)}_S`. -/
 lemma QcScore_antitone_cols (hn : 1 ≤ n) (hc : 0 < c) (A : Matrix ι κ ℝ) {S T : Finset κ}

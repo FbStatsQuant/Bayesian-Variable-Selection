@@ -32,7 +32,6 @@ Remark on (C.2).  The paper's last step `log 2 + ½ log(1 + 1/n) ≤ 1` holds fo
 `n ≥ 2` (`two_le_of_insert_mem`: `|S ∪ {j}| ≥ 1` and `K ≤ ⌊n/2⌋`).
 -/
 
-
 noncomputable section
 open Matrix
 

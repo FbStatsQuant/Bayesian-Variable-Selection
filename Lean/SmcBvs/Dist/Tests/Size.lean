@@ -22,7 +22,6 @@ of volume `vol(B_k(R)) / |det B| = π^{k/2} R^k / (Γ(k/2+1) √det G)`, while
 `(2v)^{-k/2} ≤ 1` and `Γ(k/2+1) ≥ (k/2)^{k/2} e^{-k/2}`.
 -/
 
-
 noncomputable section
 open MeasureTheory Matrix
 open scoped ENNReal

@@ -263,7 +263,6 @@ lemma rayleigh_supp {κ : Type*} [Fintype κ] [DecidableEq κ] (C : Matrix κ κ
   rw [hdot, hq]
   exact h
 
-
 lemma zrow_sub_mean (m σ : Fin p → ℝ) (D : Data n p) (hn : 1 ≤ n) (j : Fin p) (hσ : σ j ≠ 0)
     (i : Fin n) :
     zrow m σ D i j - (∑ i', zrow m σ D i' j) / n = (xcol D j i - xbar D j) / σ j := by
