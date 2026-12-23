@@ -7,6 +7,7 @@
 | `S1S2/brief_tables/` | tables of the advisor brief | record |
 | [`P1M_S1/`](P1M_S1/README.md) | data, scoring and operations code of the p = 10^6 test | record |
 | [`visit_study/`](visit_study/README.md) | how often the sampler visits the target model, for Theorem 5 and Corollary 4 | record |
+| [`exact_v311/`](exact_v311/README.md) | version 3.1.1 against the exact posterior on small problems | in preparation |
 
 The per-fit records of S1/S2 are not in Git (the visit study's result rows are, in `visit_study/results/`). On Owls they are in `~/SMC-owls/_local/engineering/`. To rebuild the tables, from `S1S2/paper_tables`:
 
