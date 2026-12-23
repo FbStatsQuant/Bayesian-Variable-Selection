@@ -16,6 +16,7 @@ They carry out `../PROTOCOL.md`; section numbers below are from that file. The s
 | `project_cost.R` | projection after the gate (3.8, 4) |
 | `analysis.R` | verdict, intervals, tables and projection rule as pure functions |
 | `summarise.R` | reads the output folder, prints the verdict, writes the tables |
+| `count_scores.R` | number of scores computed per fit, `tables/scores_computed.csv`; added after the results were read |
 | `deploy.sh` | builds the bundle for NOTS, with `SHA256SUMS` |
 | `slurm/submit.sh`, `slurm/budget.py` | the only way to submit: applies the cap of 3.8 first |
 | `slurm/*.sbatch`, `slurm/env.sh` | the jobs: `build`, `data`, `ref`, `fit`, `score` |
