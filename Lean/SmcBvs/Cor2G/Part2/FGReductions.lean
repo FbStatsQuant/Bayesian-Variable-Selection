@@ -5,7 +5,7 @@ import SmcBvs.Probability.Gaussian
 /-!
 # Corollary 2G, Part II: reductions `(FG-0) ⇒ (FG)` and `(FG-H) ⇒ (FG)` (Proposition 5.1(b),(c))
 
-`A4_cor2g_part2.tex` l.325–358.
+`A4_cor2g_part2.tex`, paragraph `A4:fgfam`.
 
 * `fg0_implies_fg`: `(FG-0) ⇒ (FG)` with `k = 1` and constants `C₀' = max{1, C₀ / (2 √π_min)}`,
   `c₀' = Var(W) / 2`, `a₀' = (1 + C₀²/4)^{-1/2}` (depending only on `(π₋₁, π₀, π₁, C₀)`).

@@ -6,7 +6,7 @@ import SmcBvs.Thm4.GlueStreams
 
 Paper: `A6_thm4.tex` §`A6:random`. The calibration is independent of the final streams, so
 the fixed-calibration facts are used on the canonical space `(Fin R → ℕ → ℝ, P.map U)` of the
-streams, with the coordinate streams `fun u => u r` (Lemma `A6:lem12`; GAP-8 gives the i.i.d.
+streams, with the coordinate streams `fun u => u r` (Lemma `A6:lem12`; `GlueStreams.lean` gives the i.i.d.
 uniform law of the coordinates and the pull-back of island independence). They are fed to
 `RandomGuardBridge.random_calib_fixedN_of_fixed` and `RandomGuardBridge.random_calib_asymp_of_fixed`:
 * Parts 1–3 on the canonical space: `part1_main`, `part2_main`, `part3_main` at `Ω' := Fin R → ℕ → ℝ`;
@@ -25,7 +25,7 @@ namespace SmcBvs.Thm4.Wave4
 theorem listMiss_iff {α : Type*} (l : List α) (x : α) : x ∉ l ↔ ∀ a ∈ l, a ≠ x :=
   ⟨fun h a ha hax => h (hax ▸ ha), fun h hx => h x hx rfl⟩
 
-/-- **Part 5(a) rate on the canonical space** (GAP-9). For each `N = k + 1`, the rate of
+/-- **Part 5(a) rate on the canonical space**. For each `N = k + 1`, the rate of
 `Part123Bridge.part5a_rates_of_fk_run` for the coordinate streams under the law `P.map (U k)`,
 at every grid and burn-in `g`. -/
 theorem canonical_rates {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)

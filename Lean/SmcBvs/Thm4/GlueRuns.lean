@@ -6,7 +6,7 @@ import SmcBvs.Thm4.GlueBackward
 import SmcBvs.Thm4.GlueKernel
 
 /-!
-# Theorem 4, glue GAP-7: the concrete island runs (Lemma `A6:lem2`)
+# Theorem 4: the concrete island runs (Lemma `A6:lem2`)
 
 Paper: Lemma `A6:lem2` (`A6_thm4.tex`) and the identities `A6:e-W`.
 
@@ -32,7 +32,7 @@ namespace SmcBvs.Thm4.Wave4
 
 /-! ## Parts 1–3 and the rate of Part 5(a) -/
 
-/-- **GAP-7 (Parts 1–3).** Lemma 2 on the supplied space: the island runs of the calibrated
+/-- **Parts 1–3.** Lemma 2 on the supplied space: the island runs of the calibrated
 sampler, with evidence `Wr` on streams in `[0, 1)` and terminal estimate `pipHatR`. -/
 def concreteRunHyp {n p R : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p) (c : Calib)
     {Ω' : Type*} [MeasurableSpace Ω'] (P : Measure Ω') (hP : IsProbabilityMeasure P)
@@ -47,7 +47,7 @@ def concreteRunHyp {n p R : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sampler
 
 /-! ## Part 5(d) -/
 
-/-- **GAP-7 (Part 5).** The run of island `r` with `N = k + 1` particles at the grid and burn-in
+/-- **Part 5.** The run of island `r` with `N = k + 1` particles at the grid and burn-in
 `g` (`calN (calOf g k) = k + 1`, `calT (calOf g k) = glT g`, `(calOf g k).1 = g`, all by
 reduction). -/
 def runs5 {n p R : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p) (g : GridL)
@@ -58,7 +58,7 @@ def runs5 {n p R : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings 
   Structure.islandFlowRun D hD ss (drawBackwardHyp D hD ss) (calOf g k) (kernelStepHyp D hD ss g)
     P (U k) (hU k) r
 
-/-- **GAP-7, `A6:e-W`.** The evidence of the run is the island evidence ratio, almost surely. -/
+/-- **`A6:e-W`.** The evidence of the run is the island evidence ratio, almost surely. -/
 theorem runs5_W {n p R : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p) (g : GridL)
     {Ω' : Type*} [MeasurableSpace Ω'] (P : Measure Ω') (hP : IsProbabilityMeasure P)
     (U : ℕ → Ω' → Fin R → ℕ → ℝ) (hU : ∀ k r, IsIIDUniformStream P fun ω => U k ω r) :
@@ -69,7 +69,7 @@ theorem runs5_W {n p R : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSet
   exact Structure.islandFlowRun_evidence D hD ss (drawBackwardHyp D hD ss) (calOf g k)
     (kernelStepHyp D hD ss g) P (U k) (hU k) r ω hω
 
-/-- **GAP-7.** The terminal empirical mean of the run is the island inclusion estimate (on every
+/-- The terminal empirical mean of the run is the island inclusion estimate (on every
 outcome, hence almost surely). -/
 theorem runs5_E {n p R : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p) (g : GridL)
     {Ω' : Type*} [MeasurableSpace Ω'] (P : Measure Ω') (hP : IsProbabilityMeasure P)

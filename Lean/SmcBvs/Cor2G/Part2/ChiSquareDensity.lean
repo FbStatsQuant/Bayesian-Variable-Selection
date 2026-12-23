@@ -4,7 +4,7 @@ import SmcBvs.Probability.Gaussian
 /-!
 # Corollary 2G, Part II: the `χ²_d` Lebesgue density and Gaussian orthogonal projections
 
-Tools for `A4_cor2g_part2.tex` (`lemDens` l.209–228, `lemLow` l.233–254, Step 2a of the (FJ) Fourier bound):
+Tools for `A4_cor2g_part2.tex` (Lemma `A4:lemRatio` and the Fourier bound of paragraph `A4:fj`):
 
 1. `chiSqPdf d` — the explicit `χ²_d` density, with `chiSqPdf_nonneg`, `chiSqPdf_measurable`, `chiSqPdf_pos`,
    `integral_chiSqPdf_mul_exp` (its mgf `(1 - 2u)^{-d/2}`), `lintegral_chiSqPdf_eq_one`.

@@ -2,12 +2,12 @@ import SmcBvs.Cor2G.Part2.FGKernelStep
 import SmcBvs.Dist.LemmaX.GaussDens
 
 /-!
-# Corollary 2G, Part II: the step data `FGStepRep` from `(FG)` (W17-FGStepRep)
+# Corollary 2G, Part II: the step data `FGStepRep` from `(FG)`
 
-Source: `Manuscript/jrssb_draft/appendix/A4_cor2g_part2.tex`, `A4:lemKernel` (l.143–171), `A4:lemDens`
-(l.209–228), the law of `(t, v)` under `G_n` (`A4:lemLow`, l.236–238) and `A4:lemTail` (l.276–318).
+Source: `Manuscript/jrssb_draft/appendix/A4_cor2g_part2.tex`, `A4:lemKernel`, `A4:lemRatio` (both
+densities) and `A4:lemTail`.
 
-## What is proved here (0 `sorry`, 0 `admit`, 0 `axiom`, 0 `native_decide`)
+## What is proved here
 
 * `fgStepRep_of_familyFG` — under `CandidateProjection tr Q P` and `FamilyFG tr Q k C₀ c₀ a₀`, for every
   `n ≥ n_K` the step data `FGStepRep tr P k C₀ c₀ a₀ n` exists.
@@ -17,7 +17,7 @@ Source: `Manuscript/jrssb_draft/appendix/A4_cor2g_part2.tex`, `A4:lemKernel` (l.
 
 Write `n = (k+1) + d`, `d = n - (k+1) ≥ 5`.
 * `ΩW` is the array `ω = ((Wᵢ, Vᵢ))ᵢ` (law `μW = μ_{WV}^{⊗n}`); the conditional laws are taken given `(W, V)`
-  (the paper's Lemma `lemDens` is stated given `(W, V)`; the `G_n` side does not use `V`).
+  (as in the paper; the `G_n` side does not use `V`).
 * `rotM ω` — an orthogonal `n × n` matrix (product of `k+1` generalized Householder reflections, Householder QR of
   `H_W = [1, W]`) with `rotM ω · H_W` supported on the first `k+1` coordinates, for **every** `ω` (rank deficiency
   allowed: `hhMat_zero`). So `O := rotMᵀ E_{k+1}` has orthonormal columns and `col(H_W) ⊆ col(O)`.

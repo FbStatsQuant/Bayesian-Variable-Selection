@@ -10,7 +10,7 @@ import SmcBvs.Thm4.Part5Bridge
 
 Paper: Lemma `A6:lem3` (`A6_thm4.tex`) and Lemma `A6:lem4`.
 
-GAP-5. `kernelStepHyp` discharges `Structure.KernelStepHyp` field by field from the lemmas of
+`kernelStepHyp` discharges `Structure.KernelStepHyp` field by field from the lemmas of
 `Invariance`. The concrete Feynman–Kac layer (`State`, `concreteModel`, `concreteGrid`, `Record`,
 `concreteDynamics`) is defined once, in `Structure`; `Part123Bridge` and `Part5Bridge` use it.
 -/
@@ -20,7 +20,7 @@ open scoped BigOperators
 
 namespace SmcBvs.Thm4.Wave4
 
-/-! ## 1. GAP-5: the kernel hypotheses -/
+/-! ## 1. The kernel hypotheses -/
 
 /-- Every field of `Structure.KernelStepHyp` follows from the lemmas of `Invariance`
 (Lemma `A6:lem3` for the steps, rounds and the kernel `K_φ`, Lemma `A6:lem4` for the terminal

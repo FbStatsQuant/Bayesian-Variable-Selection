@@ -2,14 +2,14 @@ import SmcBvs.Posterior.ClosedForm
 import SmcBvs.Probability.Gaussian
 
 /-!
-# Theorem 4 (`thm:smc`): Monte Carlo error of the SMC-BVS sampler — Definitions & structures (CP1)
+# Theorem 4 (`thm:smc`): Monte Carlo error of the SMC-BVS sampler: definitions and structures
 
 Manuscript statement: `Manuscript/jrssb_draft/sections/04_main_results.tex` (`\label{thm:smc}`), with the
 setting of `sections/02_model_method.tex` (`\label{sec:set-smc}`, `\label{sec:model-output}`, eq. `\label{eq:Mn}`) and
 the conditions of `sections/03_assumptions.tex` (Table `\label{tab:smc-rows}`: D, I1–I5, S1–S6). Proof:
 `appendix/A6_thm4.tex` (rendered §A.7, `\label{app:thm4}`); department source `Theory_work/Dept/t4/THM4.md`.
 
-This file contains ONLY sorry-free definitions and structures; the nine main theorem statements live in
+This file contains only definitions and structures; the nine main theorem statements live in
 `Lean/SmcBvs/Thm4/Proof.lean`. Clause-by-clause fidelity map, deviations `D-T4-*`, architecture and Mathlib audit:
 `Lean/CP1_thm4.md`.
 

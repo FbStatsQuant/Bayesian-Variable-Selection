@@ -390,7 +390,7 @@ theorem thirtytwo_margin_lt_cc {s s0 : ℕ} {A vk Cβ : ℝ} (hC : p1_CselKappa 
     (h1 : 1 ≤ s0) (hs : s0 ≤ s) : 32 * ((s0 : ℝ) * (A + 1) + 2) < Cβ ^ 2 / 16 :=
   lt_of_le_of_lt (le_max_right _ _) (c0Sel_lt_cc hC h1 hs)
 
-/-! ## `P1D`: eventual-inequality helpers (from `Dist.lean` and the W1-B staging file) -/
+/-! ## `P1D`: eventual-inequality helpers (used in `Dist.lean`) -/
 
 namespace P1D
 

@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Theorem 4 (`thm:smc`), Wave 2A standalone core: Lemma 0, Lemma 3, Lemma 4
+# Theorem 4 (`thm:smc`): Lemma 0, Lemma 3, Lemma 4
 
 Source: `Manuscript/jrssb_draft/appendix/A6_thm4.tex`
 * `Lemma A6:lem0` (backward sampler) and the rounds/records paragraph, with its proof (§`A6:pf-lem0`),

@@ -11,13 +11,8 @@ import SmcBvs.Design.BR
 * §1.3 Lemma SC (`A4:lemSC`): (a) cumulant bound, (c) truncated exponential moment, (b) tail with leading constant `ϰ`.
 * §1.4 Lemma PR (`A4:lemPR`): sample projections through population-whitened scores.
 
-Wave-1 inputs that are proved in parallel files (W3-Prob `GenericProb.lean`: Lemma B (a)–(c) and the spherical nets;
-W4-Det `DetFacts.lean`: `corrMat_posDef`) enter as explicit hypothesis structures (`LemBHyp`, `SphereNetHyp`,
-`CorrPosDefHyp`), so the file is standalone, with no `sorry`/`admit`/`axiom`/`native_decide`.
-
-**Status (W8-P1Tools, 2026-12-09): DRAFT, NOT YET COMPILED.** Every desktop/NOTS build attempt was blocked (desktop
-memory watchdog; NOTS job cancelled by HQ/manager order, compilation centralised by the COR2G lead). Expect
-name/elaboration fixes at the first compile; the proof routes are complete.
+Three inputs from other files (`GenericProb.lean`: Lemma B (a)–(c) and the spherical nets; `DetFacts.lean`: `corrMat_posDef`) enter
+as hypothesis structures (`LemBHyp`, `SphereNetHyp`, `CorrPosDefHyp`); all three are proved in `Part1/Adapters.lean`.
 
 Conventions. "Operator-norm" statements `‖F‖ ≤ c` for symmetric `F` are stated in the equivalent quadratic-form
 shape `∀ a, |aᵀ F a| ≤ c aᵀa`; Euclidean norms `‖x‖` are `√(x ⬝ᵥ x)`. The projection `P_S` of `A4` §0.2 acts on
@@ -35,9 +30,9 @@ open MeasureTheory ProbabilityTheory Finset Matrix
 namespace SmcBvs
 namespace Cor2G
 
-/-! ## §0 Wave-1 interface hypotheses -/
+/-! ## §0 Hypothesis structures, proved in `Part1/Adapters.lean` -/
 
-/-- **Lemma B (`A4:lemB`)**, Wave 1 W3-Prob (`GenericProb.lean`): for a real `X` with `E X² = 1` and
+/-- **Lemma B (`A4:lemB`)** (`GenericProb.lean`): for a real `X` with `E X² = 1` and
 `E e^{tX} ≤ e^{c²t²/2}` (`c ≥ 1`): (a) `E e^{X²/(4c²)} ≤ √2`; (b) `P{|n⁻¹ Σ (X_i² - 1)| ≥ τ} ≤ 2 e^{-nτ²/(640c⁴)}`
 for `0 < τ ≤ 1`; (c) `P{|n⁻¹ Σ X_i| ≥ τ} ≤ 2 e^{-nτ²/(2c²)}` for `τ > 0` (i.i.d. copies). -/
 structure LemBHyp : Prop where
@@ -58,7 +53,7 @@ structure LemBHyp : Prop where
       (Measure.pi fun _ : Fin n => μ) {ω | τ ≤ |(n : ℝ)⁻¹ * ∑ i, X (ω i)|}
         ≤ ENNReal.ofReal (2 * Real.exp (-((n : ℝ) * τ ^ 2 / (2 * c ^ 2))))
 
-/-- **Spherical nets (`A4` §1.1 "Nets")**, Wave 1 W3-Prob (`exists_sphere_net`, `sym_quad_le_of_quarter_net`,
+/-- **Spherical nets (`A4` §1.1 "Nets")** (`exists_sphere_net`, `sym_quad_le_of_quarter_net`,
 `vec_norm_le_of_half_net`): the unit sphere of `ℝ^ι` has a `1/4`-net of at most `9^{|ι|}` points, on which
 `‖F‖ ≤ 2 max_N |aᵀFa|` for symmetric `F`; and a `1/2`-net of at most `5^{|ι|}` points, on which
 `‖m‖ ≤ 2 max_N aᵀm`. -/
@@ -71,7 +66,7 @@ structure SphereNetHyp : Prop where
     (∀ a ∈ N, a ⬝ᵥ a = 1) ∧
     ∀ (m : ι → ℝ) (c : ℝ), 0 ≤ c → (∀ a ∈ N, a ⬝ᵥ m ≤ c) → Real.sqrt (m ⬝ᵥ m) ≤ 2 * c
 
-/-- **`Corr(x_D)` is positive definite**, Wave 1 W4-Det (`corrMat_posDef`, from `CandidateProjection`). -/
+/-- **`Corr(x_D)` is positive definite** (`DetFacts.lean`, `corrMat_posDef`, from `CandidateProjection`). -/
 def CorrPosDefHyp (tr : TruthSeq) : Prop :=
   ∀ (n : ℕ) (Dset : Finset (Fin (tr.p n))), (corrMat tr n Dset).PosDef
 
@@ -662,7 +657,7 @@ lemma isWhitened_reindex' {d : ℕ} {Dset : Finset (Fin (tr.p n))} (M : Matrix D
   rw [this]
   simp [Matrix.one_apply, e.injective.eq_iff]
 
-/-- **`u_D` is a whitened block in `D`** (`A4` §1.2), given `Corr(x_D) ≻ 0` (A9″, W4-Det `corrMat_posDef`). -/
+/-- **`u_D` is a whitened block in `D`** (`A4` §1.2), given `Corr(x_D) ≻ 0` (A9″, `corrMat_posDef`). -/
 theorem uBlock_whitened {Dset : Finset (Fin (tr.p n))} (hPD : (corrMat tr n Dset).PosDef) :
     IsWhitenedBlock tr n Dset.card Dset (uBlock tr n Dset) :=
   isWhitened_reindex' _ Dset.equivFin.symm (invSqrtM_whiten hPD)

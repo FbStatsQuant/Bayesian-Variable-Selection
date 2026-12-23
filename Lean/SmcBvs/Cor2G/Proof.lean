@@ -4,10 +4,10 @@ import SmcBvs.Cor2G.Part1.SelResid
 import SmcBvs.Cor2G.Part2.Bridge
 
 /-!
-# Corollary 2G: Final Proofs of All Eight Main Declarations
+# Corollary 2G: the eight main theorems
 
-Assembles the eight signed CP1 (`33887b1f`) main declarations of Corollary 2G (headers byte-identical to signed
-CP1, zero `variable` blocks or hidden instances):
+Each is stated with the definitions of `Cor2G/Statement.lean` (no `variable` blocks or hidden instances) and proved by the
+theorem named after it:
 * `SmcBvs.cor2g_part1_dist` (`Part1/PostResid.cor2g_part1_dist_uncond`)
 * `SmcBvs.cor2g_part1_select` (`Part1/SelResid.cor2g_part1_select_uncond`)
 * `SmcBvs.cor2g_part2_dist_fg0`, `_fgh`, `_fj` (`Part2/Bridge.cor2g_part2_dist_*_uncond`)

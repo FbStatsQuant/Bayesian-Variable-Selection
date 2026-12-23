@@ -4,12 +4,12 @@ import SmcBvs.Cor2G.Part2.ChiSquareDensity
 import SmcBvs.Cor2G.GenericProb
 
 /-!
-# Corollary 2G, Part II: discharging the kernel / lower-density hypotheses (W13-FGKernel)
+# Corollary 2G, Part II: discharging the kernel / lower-density hypotheses
 
-Source: `Manuscript/jrssb_draft/appendix/A4_cor2g_part2.tex`, `A4:lemKernel` (l.143–171), `A4:lemLow` (l.233–254),
-`(A4.2)` (l.183–195), and the `(FJ)` Step 1 (§5.7, Householder reflection on `O_⊥`).
+Source: `Manuscript/jrssb_draft/appendix/A4_cor2g_part2.tex`, `A4:lemKernel`, `A4:lemRatio` (lower bound on the
+reference density; `lemLow` in Lean), the Gamma bounds `A4:gam` (`(A4.2)` in Lean), and paragraph `A4:fj`.
 
-## What is proved here (0 `sorry`, 0 `admit`, 0 `axiom`, 0 `native_decide`)
+## What is proved here
 
 * `gammaA42_holds : GammaA42` — the Gamma bounds `(A4.2)` from `GenericProb.gamma_bounds`.
 * `lemLow_holds` — `A4:lemLow` without the `GammaA42` hypothesis.
@@ -29,12 +29,8 @@ Source: `Manuscript/jrssb_draft/appendix/A4_cor2g_part2.tex`, `A4:lemKernel` (l.
   `map_gram_eq_bind`, used for both `μU` and `N(0, 1)`.
 * `prop_family_fj_implies_K_uncond` — Proposition 5.1(d), `(FJ) ⇒ (K)`, with no hypothesis records.
 
-## What is NOT proved here (reported to the lead)
-* `FGStepRep` (Steps 1, 2, 3-law, 4 of the `(FG)` proof) is not discharged. In particular
-  `prop_family_fg_implies_K_of_steps` *without* `FGStepRep` is not even true as stated, because `P` is not linked to
-  `Q` in its signature (a `CandidateProjection tr Q P` hypothesis is missing). The generic tools proved here
-  (`reflMat`, `gramHn_rowMix`, `linData_rot`, `gaussMat_map_rotG`, `pi_pi_map_swap`, `map_sqNorm_affine_eq`) are the
-  `A4:lemKernel` / `A4:lemLow` machinery that the `(FG)` Step 1 / Step 3 will reuse.
+The step data `FGStepRep` of the `(FG)` proof are proved in `Part2/FGStepRep.lean`, with the generic tools of this file
+(`reflMat`, `gramHn_rowMix`, `linData_rot`, `gaussMat_map_rotG`, `pi_pi_map_swap`, `map_sqNorm_affine_eq`).
 -/
 
 noncomputable section

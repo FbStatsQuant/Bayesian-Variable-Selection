@@ -14,9 +14,9 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 
 /-!
-# Corollary 2G, Part II: Proposition 5.1(d), `(FJ) ⇒ (K)` (`A4_cor2g_part2.tex` §5.7, l.360–427)
+# Corollary 2G, Part II: Proposition 5.1(d), `(FJ) ⇒ (K)` (`A4_cor2g_part2.tex`, paragraph `A4:fj`)
 
-Proof skeleton (same steps, same roles as the appendix):
+Proof outline (same steps, same roles as the appendix):
 
 * **Step 1** (`k = 0`): `H_W = 1`, `O = 1/√n`, `r = 1`, `d = n - 1`; `t = T_n = n^{-1/2} ∑ U_i`,
   `V_n = n^{-1/2} ∑ (U_i² - 1)`, `v = (√n V_n + 1 - T_n²)/√(2(n-1))`. The bijection `(T_n, V_n) ↦ (t, v)` has
@@ -24,14 +24,14 @@ Proof skeleton (same steps, same roles as the appendix):
   and the comparison `(A4.1)` (`bind_le_of_box`).
 * **Step 2** (in-house Fourier bound, Steps 2a–2e): the law of `(T_n, V_n)` has a density bounded by a constant
   depending only on `μU` (`TV_densLe`).
-* **Step 3**: `A4:lemLow` at `k = 0` (reference density bounded below on the box `‖t‖ ∨ |v| ≤ R`).
+* **Step 3**: the lower bound of `A4:lemRatio` at `k = 0` (reference density bounded below on the box `‖t‖ ∨ |v| ≤ R`).
 * **Step 4**: Hoeffding tail `P{(t, v) ∉ R} ≤ 4 e^{-c_t^{FJ} R²}` (`tvLaw_box_compl_le`), proved here from
   Mathlib's Hoeffding lemma/inequality.
 * **Step 5**: clip optimisation (`clip_opt`) ⇒ `TransferIneqK` with `γ = c_t^{FJ}/(5 + c_t^{FJ})` and
   `(C_K, c_K, γ, n_K)` depending only on `μU` (quantifier order in `prop_family_fj_implies_K`).
 
-External helpers proved in other modules (Wave 1 `GenericProb.lean` Householder + `A4:lemKernel`; W5-FG `A4:lemLow`)
-enter as the explicit hypothesis records `FJKernelLemma` and `LemLowK0` below.
+Two facts proved in `Part2/FGKernelStep.lean` (the common kernel and the lower density bound at `k = 0`) enter as the
+explicit hypothesis records `FJKernelLemma` and `LemLowK0` below.
 -/
 
 noncomputable section

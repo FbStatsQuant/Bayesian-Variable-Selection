@@ -19,7 +19,7 @@ import SmcBvs.Scale.Hellinger
 
 The per-`n` instantiation of the reduced interfaces `P1DistInputs` (`Part1/Dist.lean`) and `P1SelAt`
 (`Part1/Select.lean`) is isolated as the two `Prop`s `P1DistInstantiation` and `P1SelInstantiation` (reduced units
-`α = 0`, `σ = 1`); they are proved in `DistInst`/`PostResid` and `SelInst`/`SelResid`. The Wave-1 hypotheses of
+`α = 0`, `σ = 1`); they are proved in `DistInst`/`PostResid` and `SelInst`/`SelResid`. The hypothesis structures of
 `Part1/Tools.lean` (`lemBHyp_holds`, `sphereNetHyp_holds`, `corrPosDefHyp_of_cp`) are in `Part1/Adapters.lean`.
 
 Constants: `c_H = p1_cH A c_ψ κ̄ K ϰ`, `M₀ = p1_M0 s A c_ψ κ̄ K ϰ` (no `c_w`, `mbar`, law), and

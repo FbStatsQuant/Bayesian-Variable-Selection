@@ -4,9 +4,9 @@ import SmcBvs.Prior.Lemmas
 import SmcBvs.Posterior.ClosedForm
 
 /-!
-# Corollary 2G: route-independent deterministic facts (W4-Det)
+# Corollary 2G: route-independent deterministic facts
 
-File owned by worker W4-Det.  Everything here is deterministic and independent of the proof route of
+Everything here is deterministic and independent of the proof route of
 Corollary 2G (`COR2G.md` §B, appendix `A4_cor2g_part1.tex`, `A4_cor2g_part2.tex`).
 
 ## Contents

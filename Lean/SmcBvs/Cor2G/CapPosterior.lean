@@ -4,7 +4,7 @@ import SmcBvs.ThmS.Summaries
 import SmcBvs.Posterior.ClosedForm
 
 /-!
-# Corollary 2G, route-independent packaging for the size-capped posterior `Π^w` (task W1-Cap)
+# Corollary 2G, route-independent packaging for the size-capped posterior `Π^w`
 
 Everything here is deterministic or measure-theoretic bookkeeping; no probabilistic estimate of Theorems 1/2 is used.
 

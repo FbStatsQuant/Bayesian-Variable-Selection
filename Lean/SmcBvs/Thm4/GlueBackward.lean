@@ -3,16 +3,16 @@ import SmcBvs.Thm4.StreamMachine
 import SmcBvs.Thm4.Invariance
 
 /-!
-# Theorem 4, Wave 4: the backward sampler at the level of stream traces (GAP-1 to GAP-4)
+# Theorem 4: the backward sampler at the level of stream traces
 
 Paper: `A6_thm4.tex`, Lemma `A6:lem0`, composed with Lemma 1
 (Lemma `A6:lem1`: every elementary draw is a finite stopped trace).
 
-* GAP-1 `drawBackward_mem_Omega`: the backward sampler returns a model of `Omega D`, for every stream.
-* GAP-2 `drawBlockSizesStep`, `drawSubsetsStep`, `drawBackwardStep`: the finite stopped traces of
+* `drawBackward_mem_Omega`: the backward sampler returns a model of `Omega D`, for every stream.
+* `drawBlockSizesStep`, `drawSubsetsStep`, `drawBackwardStep`: the finite stopped traces of
   step (ii), step (iii) and of the whole sampler, built from `Structure.categoricalStep` by
   `bind`/`map`; `bwCongr` moves a trace structure to a pointwise equal machine (no casts).
-* GAP-3 `drawBackward_answerMass`: the trace law of the returned model is `π₀` (Lemma 0). The proof is
+* `drawBackward_answerMass`: the trace law of the returned model is `π₀` (Lemma 0). The proof is
   the paper's telescoping argument, by induction over the blocks:
   - step (iii) (`subsets_mean`): the subsets return `S` with mass `∏_b r(S ∩ C_b) / e_b(j_b)` when
     `|S ∩ C_b| = j_b` for every block;
@@ -21,7 +21,7 @@ Paper: `A6_thm4.tex`, Lemma `A6:lem0`, composed with Lemma 1
   - step (i): the size `k = |S|` has mass `w(k) F_J(k) / D_0`, and `w(|S|) ∏_b r(S ∩ C_b) / D_0 = π₀(S)`.
   Branches of mass zero are multiplied by zero, so the (interval) traces of their invalid tables never
   contribute; on branches of positive mass every table is a probability vector.
-* GAP-4 `drawBackwardHyp`, `backwardLawHyp`: the two hypothesis packages of `Structure` and
+* `drawBackwardHyp`, `backwardLawHyp`: the two hypothesis packages of `Structure` and
   `StreamMachine`.
 
 Everything is universe polymorphic in the universe `w` of the probability space of the streams.
@@ -59,7 +59,7 @@ theorem traceMean_bwCongr {β : Type} {f f' : ListCatCore.Machine β}
     (s : ListCatCore.StreamStep.{w} f) (h : ∀ u n, f' u n = f u n) (g : β → ℝ≥0∞) :
     Structure.traceMean (bwCongr s h) g = Structure.traceMean s g := rfl
 
-/-! ## 2. The tables and the trace structures of the backward sampler (GAP-2) -/
+/-! ## 2. The tables and the trace structures of the backward sampler -/
 
 /-- The table of step (i): size `k ≤ K` with probability `w(k) F_J(k) / D_0`. -/
 def bwSizeTable {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) : List (ℕ × ℝ) :=
@@ -75,7 +75,7 @@ def bwSubsetTable {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (b j : ℕ
     List (Finset (Fin p) × ℝ) :=
   ((blockN ss b).powersetCard j).toList.map fun U => (U, rRatio D U / eBlock D ss b j)
 
-/-- **GAP-2.** The finite stopped traces of step (ii) of the backward sampler. -/
+/-- The finite stopped traces of step (ii) of the backward sampler. -/
 def drawBlockSizesStep {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) :
     ∀ b s : ℕ, ListCatCore.StreamStep.{w} (fun u i => drawBlockSizes D ss u b s i)
   | 0, _ => bwCongr (ListCatCore.StreamStep.pure.{w} (fun _ : ℕ => (0 : ℕ))) (fun _ _ => id rfl)
@@ -85,7 +85,7 @@ def drawBlockSizesStep {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) :
           Function.update rest b (oj.getD 0))
       (fun _ _ => id rfl)
 
-/-- **GAP-2.** The finite stopped traces of step (iii) of the backward sampler. -/
+/-- The finite stopped traces of step (iii) of the backward sampler. -/
 def drawSubsetsStep {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (js : ℕ → ℕ) :
     ∀ bs : List ℕ, ListCatCore.StreamStep.{w} (fun u i => drawSubsets D ss u js bs i)
   | [] => bwCongr (ListCatCore.StreamStep.pure.{w} (∅ : Finset (Fin p))) (fun _ _ => id rfl)
@@ -94,7 +94,7 @@ def drawSubsetsStep {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (js : �
         (drawSubsetsStep D ss js bs).map fun R => oU.getD ∅ ∪ R)
       (fun _ _ => id rfl)
 
-/-- **GAP-2.** The finite stopped traces of the backward sampler `drawBackward`. -/
+/-- The finite stopped traces of the backward sampler `drawBackward`. -/
 def drawBackwardStep {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) :
     ListCatCore.StreamStep.{w} (drawBackward D ss) :=
   bwCongr
@@ -275,7 +275,7 @@ private theorem mem_Omega_iff' {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss
     (S : Finset (Fin p)) : S ∈ Omega D ↔ S.card ≤ Kc D :=
   (Invariance.mem_Omega_iff D hD ss S).trans (RevCore.ModelSpec.mem_Omega (Invariance.toModelSpec D hD ss) S)
 
-/-! ## 6. GAP-1: the backward sampler returns a model of `Ω`, for every stream -/
+/-! ## 6. The backward sampler returns a model of `Ω`, for every stream -/
 
 private theorem getD_map_fst {α : Type} (x : Option (α × ℝ)) (outs : List (α × ℝ)) (d : α)
     (P : α → Prop) (hd : P d) (hP : ∀ o ∈ outs, P o.1) (hx : ∀ o, x = some o → o ∈ outs) :
@@ -382,7 +382,7 @@ private theorem subsets_card_le {n p : ℕ} (D : Data n p) (ss : SamplerSettings
     rw [drawSubsets_cons_eq, List.map_cons, List.sum_cons]
     exact le_trans (Finset.card_union_le _ _) (Nat.add_le_add hU (ih _))
 
-/-- **GAP-1.** For every stream and cursor, the backward sampler returns a model of `Ω`. -/
+/-- For every stream and cursor, the backward sampler returns a model of `Ω`. -/
 theorem drawBackward_mem_Omega {n p : ℕ} (D : Data n p) (hD : ValidData D)
     (ss : SamplerSettings p) (u : ℕ → ℝ) (idx : ℕ) : (drawBackward D ss u idx).1 ∈ Omega D := by
   have hk : (SmcBvs.catDraw u (bwSizeTable D ss) idx).1.getD 0 ≤ Kc D := by
@@ -791,9 +791,9 @@ private theorem blockSizes_mean {n p : ℕ} (D : Data n p) (hD : ValidData D)
     · have hc' : ¬ s = NB ss T b + nB ss T b := by omega
       rw [ite_eq_right hc, ite_eq_right hc', mul_zero]
 
-/-! ## 10. GAP-3: Lemma 0 at the level of stream traces -/
+/-! ## 10. Lemma 0 at the level of stream traces -/
 
-/-- **GAP-3 (Lemma 0).** The trace law of the model returned by the backward sampler is `π₀`. -/
+/-- **Lemma 0.** The trace law of the model returned by the backward sampler is `π₀`. -/
 theorem drawBackward_answerMass {n p : ℕ} (D : Data n p) (hD : ValidData D)
     (ss : SamplerSettings p) (S : Finset (Fin p)) :
     Structure.answerMass (drawBackwardStep.{w} D ss) S = ENNReal.ofReal (pi0 D ss S) := by
@@ -883,9 +883,9 @@ theorem drawBackward_answerMass {n p : ℕ} (D : Data n p) (hD : ValidData D)
       exact ite_eq_right (fun h => hS ((mem_Omega_iff' D hD ss S).mp h))
     rw [Finset.sum_eq_zero hzero, hpi, ENNReal.ofReal_zero]
 
-/-! ## 11. GAP-4: the hypothesis packages -/
+/-! ## 11. The hypothesis packages -/
 
-/-- **GAP-4.** The backward-sampler hypothesis of `Structure` (Lemma 0 with its denominators). -/
+/-- The backward-sampler hypothesis of `Structure` (Lemma 0 with its denominators). -/
 def drawBackwardHyp {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p) :
     Structure.DrawBackwardHyp.{w} D ss where
   step := drawBackwardStep.{w} D ss
@@ -895,7 +895,7 @@ def drawBackwardHyp {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerS
   block_denom := fun b k hk hb => (Invariance.FTable_pos_iff D hD ss b k hk).mpr hb
   subset_denom := fun b _ j hj => Invariance.eBlock_pos D hD ss b j hj
 
-/-- **GAP-4.** The backward-sampler hypothesis of `StreamMachine`; its `mass` field is the unfolded
+/-- The backward-sampler hypothesis of `StreamMachine`; its `mass` field is the unfolded
 form of `drawBackward_answerMass`. -/
 def backwardLawHyp {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p) :
     StreamMachine.BackwardLawHyp.{w} D ss where
