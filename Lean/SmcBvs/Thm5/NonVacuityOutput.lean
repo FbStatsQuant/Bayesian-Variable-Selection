@@ -1,6 +1,7 @@
 import SmcBvs.Thm5.NonVacuity
 import SmcBvs.Thm5.Proof
 import SmcBvs.Thm4.GlueBackward
+import SmcBvs.Thm4.NonVacuity
 import SmcBvs.Thm4.Structure
 import SmcBvs.ThmD.Proof
 
@@ -13,7 +14,8 @@ the outputs, jointly with them.
 1. **Outputs built from the run** (§§1–3). For EVERY setup `E : RunSetup n p R Ω'` (any data, settings, calibration,
    streams):
    * `runModels`: the models of `Ω` that the run draws from `π₀` or occupies in its terminal rounds, and the block
-     submodels of size at most `K`. It is a function of the run, not all of `Ω`;
+     submodels of size at most `K`. It is a function of the run, not defined as all of `Ω`
+     (with one block it is all of `Ω`);
    * `outRel`, the released method: `Sc = runModels`, `HPM̂` its best model, `T` its top `min{|Sc|, 40p + 1}` models,
      `CH = {HPM̂}`, and the estimates of `islandRun`. It satisfies S5, P1, P2, P3 (`outRel_spec`);
    * `outAug`, the augmented method of C2(ii): the same candidates `CH`, and `Sc` enlarged by all subsets of the
@@ -29,7 +31,19 @@ the outputs, jointly with them.
    probability that (H) passes at no candidate tends to zero (`noPassH_tendsto`), so the event in C2(ii) is not
    negligible; and with one block (`J = 1`) the antecedent `o₀(S₀) → 0` of T(2) and the antecedents (V½), (V0) of
    Corollary 4 hold with `C_n` the whole experiment (`o0_tendsto`, `nu_tendsto`).
-4. **The mains applied to the witness** (§6).
+4. **The mains applied to the witness** (§6); `one_block_closed` has no free parameter.
+
+**What is not shown.**
+* In the joint witness `p = 2` and `CH = {HPM̂}`, and every proper subset of a scored model has at most one element,
+  so it
+  is already scored by P2. AM holds and (H) does pass at the candidate, but the enlargement of `Sc` in `outAug` adds no
+  model there. `outAug_spec` itself holds for every setup and every `p`.
+* The antecedents of T(2), (V½) and (V0) are shown only for `J = 1`. Then `π₀ = π` and `W_r = 1`, so tempering has
+  nothing
+  to correct. For `J ≥ 2` they are not contradicted; they are not shown.
+* The settings and the calibration of the witness do not depend on the data, and `|Sc| ≤ 4 < 81`, so the store holds
+  every
+  scored model.
 -/
 
 noncomputable section
@@ -735,6 +749,33 @@ example (n : ℕ) (Cev : Set _) (fallback : _ → RunOut ((trW κbar).p n) (R n)
       ≤ PsW κbar R n {ω | ω ∈ (EW κbar R ss c n).launch ∧ Φ ω (outRel (EW κbar R ss c n) ω)} :=
   (thm_bridge_guarded (PsW κbar R n) (EW κbar R ss c n) (outRel (EW κbar R ss c n)) _ Cev
     (runGuardedSpec_guardedOut _ Cev _ fallback) fun _ o => o).1 Φ
+
+/-- Concrete settings for `p = 2`: one block, the two predictors are neighbours, one neighbour swap per round. -/
+def ssOne : SamplerSettings 2 where
+  J := 1
+  blocks := ⟨fun _ => 0⟩
+  graph :=
+    { nbr := fun j => Finset.univ.erase j
+      symm := fun j l => by simp [eq_comm]
+      irrefl := fun j => Finset.notMem_erase j _ }
+  B := 1
+
+/-- A concrete calibration: the grid `ξ = (0, 1/2, 1)`, `N = 2` particles, `L = 1` burn-in round. -/
+def cTwo : Calib := calOf ⟨2, (Thm4.NV.gridUnif 2 one_le_two, 1)⟩ 1
+
+/-- `T_large_applies` and `cor_visit_applies` with nothing left open: `κ̄ = 1`, `R_n = 2`, `ssOne`, `cTwo`. -/
+theorem one_block_closed :
+    let E := EW 1 (fun _ => 2) (fun _ => ssOne) fun _ => cTwo
+    let Ps := PsW 1 fun _ => 2
+    (∀ (r : Fin 2) (ε : ℝ), 0 < ε → LaunchNull Ps E fun n ω => ε < |(E n).W ω r - 1|) ∧
+    (∀ ε : ℝ, 0 < ε → LaunchNull Ps E fun n ω => ε < (E n).err (fun _ _ => (trW 1).S0 n) ω) ∧
+    LaunchNull Ps E fun n ω => (E n).mpm ω ≠ (trW 1).S0 n ∨ (outAug (E n) ω).hpm ≠ (trW 1).S0 n := by
+  intro E Ps
+  have h1 := T_large_applies (κbar := 1) (R := fun _ => 2) (ss := fun _ => ssOne) (c := fun _ => cTwo) one_pos
+    (fun _ => one_le_two) (fun _ => by norm_num [ssOne]) fun _ => rfl
+  have h2 := cor_visit_applies (κbar := 1) (R := fun _ => 2) (ss := fun _ => ssOne) (c := fun _ => cTwo) one_pos
+    (fun _ => one_le_two) (fun _ => by norm_num [ssOne]) fun _ => rfl
+  exact ⟨fun r => h1.1 fun _ => r, h1.2, launchNull_mono h2.1 fun _ _ _ h => ⟨Set.mem_univ _, h⟩⟩
 
 end Applied
 

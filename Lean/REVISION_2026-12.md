@@ -151,13 +151,14 @@ signature, and the rest are upkeep of the code.
 Theorem 5 and Corollary 4 only in part (O2). Four examples are written out by hand in `CP1_cor2g.md` §3. An AI reviewer
 checked them; one step, the constant `L = 1` in A4 for one example, was not fully proved, and a larger `L` is allowed there.
 *Proposed:* add `Cor2G/NonVacuity.lean`.
-*Settled 2026-12-23:* `Cor2G/NonVacuity.lean`, four examples that cover the eight mains. A4 holds with `L = 1` in that example.
+*Settled 2026-12-23:* `Cor2G/NonVacuity.lean`, four examples that cover the eight mains ((FG-0) for the weights 1/3, 1/3, 1/3 only). A4 holds with `L = 1` in that example.
 
 **O2. Theorem 5 and Corollary 4: the example for the conditions on the sampler output is only in words**
 (`CP1_thm5.md` §3). Lean proves that the assumptions on the data and on the run can hold; it does not prove that the
 output conditions can hold with them. An AI reviewer found no conflict.
 *Proposed:* formalise it.
-*Settled 2026-12-23:* `Thm5/NonVacuityOutput.lean`, with condition C2(ii) for the augmented method.
+*Settled 2026-12-23:* `Thm5/NonVacuityOutput.lean`, with condition C2(ii) for the augmented method, for settings
+with `B ≤ 16`. The conditions (V½), (V0) and that of T(2) are shown only for one block (`J = 1`). Limits: `CP1_thm5.md` §3.
 
 **O3. Sample size in "defined posterior" (`n ≥ 3`) is not signed for Theorem 3 and Corollaries 2, 2G and 3.** The paper
 asks `n ≥ 3`; the Lean predicate `Exceptional` (`Model/Data.lean`) does not. Lean therefore also covers `n = 2`, which is

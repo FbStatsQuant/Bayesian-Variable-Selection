@@ -99,7 +99,9 @@ Per `Theory_work/LEDGER.md` Note 7 (HQ ruling under owner delegation, 2026-12-06
 `fgh_witness` and `fj_witness` show that all hypotheses of the mains hold together, for all constants in their ranges
 (`s_𝒞 ≥ 1`; for (FG-0) with the cell weights `(1/3, 1/3, 1/3)`). The eight `*_applies` theorems apply each main to its
 witness. The laws are the ones below with slope `b = √κ̄` and, in Part II, means scaled by `C₀`; for (FJ) every allowed `μU`.
-The step left open here, A4 for the three-level candidate, holds with `L = 1` (`cosh_three_le`: `(1 + 2 cosh s)/3 ≤ exp(s²/3)`).
+`isFJResidualLaw_unif` shows
+that the uniform law on `[-√3, √3]` is allowed, and `fj_dist_unif`, `fj_select_unif` use it. The cap is `m̄_n = ⌊c_w log n⌋`.
+The residuals in (FG-0) and (FG-H) are non-Gaussian when `C₀ > 0`. The step left open here, A4 for the three-level candidate, holds with `L = 1` (`cosh_three_le`: `(1 + 2 cosh s)/3 ≤ exp(s²/3)`).
 The list below is the CP1 record.
 
 Every declaration is non-vacuous with a genuine non-Gaussian residual:

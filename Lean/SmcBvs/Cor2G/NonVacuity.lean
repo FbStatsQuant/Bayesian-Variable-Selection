@@ -12,10 +12,10 @@ Every witness has `p = 2` candidates, one active candidate (`|S₀^𝒞| = 1`), 
   (`σ_𝒞 = 1`, `K = 1`, `ϰ = 1`), `m̄_n = ⌊c_w log n⌋`.
 * **(FG-0)** (`fg0_witness`): `W` uniform on `{-1, 0, 1}`, `X_G ∼ N(0, 1)` independent of `W`,
   `y ∣ (W, X_G) ∼ N(C₀ W² + b X_G, 1)`. The best linear predictor is `2C₀/3 + b X_G`, so the residual
-  `C₀ (W² - 2/3) + e` is non-Gaussian for `C₀ > 0`, has mean and variance depending on `W` only through its mean, and
+  `C₀ (W² - 2/3) + e` is non-Gaussian for `C₀ > 0`. Given `W`, its mean depends on `W` and its variance is `1`;
   `σ_𝒞² = 1 + 2C₀²/9`.
 * **(FG-H)** (`fgh_witness`): `x ∼ N(0, I₂)`, a fair coin `H` independent of `x`, `y ∣ (H, x) ∼ N(±C₀/2 + b x₀, 1)`;
-  `σ_𝒞² = 1 + C₀²/4`.
+  `σ_𝒞² = 1 + C₀²/4`; the residual is non-Gaussian for `C₀ > 0`.
 * **(FJ)** (`fj_witness`): `x ∼ N(0, I₂)`, `y = b x₀ + u` with `u ∼ μU` independent of `x`, for EVERY residual law `μU`
   allowed by (FJ); `isFJResidualLaw_unif`: the uniform law on `[-√3, √3]` is one.
 
@@ -1122,7 +1122,7 @@ theorem part1_dist_applies (sC : ℕ) (A L cψ κbar K varkappa cw : ℝ) (hs : 
     part1_witness sC A L cψ κbar K varkappa 1 cw hs hA hL hκ hK hvk1 one_pos le_rfl
   exact ⟨cH, M0, mbar, tr, P, h0, h1, H cw hcw mbar hm tr Q P hCP hS hD hSG hN hB hR hV⟩
 
-/-- `cor2g_part1_select` applies to `part1_witness`, clause (b) included. -/
+/-- `cor2g_part1_select` applies to `part1_witness`; the conclusion shown is the posterior-mass bound of clause (b). -/
 theorem part1_select_applies (sC : ℕ) (A L cψ κbar K varkappa φ cw : ℝ) (hs : 1 ≤ sC) (hA : 1 ≤ A) (hL : 1 ≤ L)
     (hcψ : 0 < cψ) (hκ : 0 < κbar) (hK : 1 ≤ K) (hvk1 : 1 ≤ varkappa) (hvk2 : varkappa < 1 + 1 / (2 * A))
     (hφ0 : 0 < φ) (hφ1 : φ ≤ 1) (hcw : 0 < cw) :
@@ -1155,7 +1155,8 @@ theorem fg0_dist_applies (sC : ℕ) (A L cψ κbar C0 : ℝ) (hs : 1 ≤ sC) (hA
   exact ⟨γ / 2 * cH, M0, tr, P, mul_pos (half_pos hγ) hc.1, h1,
     H sC A L cψ κbar cH M0 hA hL hcψ hκ hc tr Q P hCP hS hD hSG hN hB hF (γ / 2) (half_lt_self hγ)⟩
 
-/-- `cor2g_part2_select_fg0` applies to `fg0_witness`, clause (b) included. -/
+/-- `cor2g_part2_select_fg0` applies to `fg0_witness`; the conclusion shown is the posterior-mass bound of clause
+(b). -/
 theorem fg0_select_applies (sC : ℕ) (A L cψ κbar φ Cβ C0 : ℝ) (hs : 1 ≤ sC) (hA : 1 ≤ A)
     (hL : 1 ≤ L) (hcψ : 0 < cψ) (hκ : 0 < κbar) (hφ0 : 0 < φ) (hφ1 : φ ≤ 1) (hCβ : Csel sC A < Cβ) (hC0 : 0 ≤ C0) :
     ∃ (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n))),
@@ -1185,7 +1186,8 @@ theorem fgh_dist_applies (sC : ℕ) (A L cψ κbar C0 : ℝ) (hs : 1 ≤ sC) (hA
   exact ⟨γ / 2 * cH, M0, tr, P, mul_pos (half_pos hγ) hc.1, h1,
     H 2 sC A L cψ κbar cH M0 hA hL hcψ hκ hc tr Q P hCP hS hD hSG hN hB hF (γ / 2) (half_lt_self hγ)⟩
 
-/-- `cor2g_part2_select_fgh` applies to `fgh_witness`, clause (b) included. -/
+/-- `cor2g_part2_select_fgh` applies to `fgh_witness`; the conclusion shown is the posterior-mass bound of clause
+(b). -/
 theorem fgh_select_applies (sC : ℕ) (A L cψ κbar φ Cβ C0 : ℝ) (hs : 1 ≤ sC) (hA : 1 ≤ A)
     (hL : 1 ≤ L) (hcψ : 0 < cψ) (hκ : 0 < κbar) (hφ0 : 0 < φ) (hφ1 : φ ≤ 1) (hCβ : Csel sC A < Cβ) (hC0 : 0 ≤ C0) :
     ∃ (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n))),
@@ -1215,7 +1217,7 @@ theorem fj_dist_applies (sC : ℕ) (A L cψ κbar : ℝ) (μU : Measure ℝ) (hs
   exact ⟨γ / 2 * cH, M0, tr, P, mul_pos (half_pos hγ) hc.1, h1,
     H sC A L cψ κbar cH M0 hA hL hcψ hκ hc tr Q P hCP hS hD hSG hN hB hF (γ / 2) (half_lt_self hγ)⟩
 
-/-- `cor2g_part2_select_fj` applies to `fj_witness`, clause (b) included. -/
+/-- `cor2g_part2_select_fj` applies to `fj_witness`; the conclusion shown is the posterior-mass bound of clause (b). -/
 theorem fj_select_applies (sC : ℕ) (A L cψ κbar φ Cβ : ℝ) (μU : Measure ℝ) (hs : 1 ≤ sC) (hA : 1 ≤ A)
     (hL : 1 ≤ L) (hcψ : 0 < cψ) (hκ : 0 < κbar) (hφ0 : 0 < φ) (hφ1 : φ ≤ 1) (hCβ : Csel sC A < Cβ)
       (hμU : IsFJResidualLaw μU) :
@@ -1230,5 +1232,23 @@ theorem fj_select_applies (sC : ℕ) (A L cψ κbar φ Cβ : ℝ) (μU : Measure
     hA hL hcψ hκ hφ0 hφ1 hCβ hμU).1 ε hε
   exact ⟨Kε, _, fun n hn =>
     ((HK tr Q P hCP hS (fun n => (h1 n).ge) hD hSG hN hB hfl hF).2 nβ hnβ n hn).1⟩
+
+/-- `fj_dist_applies` at the uniform residual law, so with no assumption on `μU`. -/
+theorem fj_dist_unif (sC : ℕ) (A L cψ κbar : ℝ) (hs : 1 ≤ sC) (hA : 1 ≤ A) (hL : 1 ≤ L) (hcψ : 0 < cψ)
+    (hκ : 0 < κbar) :
+    ∃ (c M0 : ℝ) (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n))),
+      0 < c ∧ (∀ n, (tr.S0 n).card = 1) ∧ ∀ M : ℝ, M0 ≤ M → ∃ n0 : ℕ, ∀ n : ℕ, n0 ≤ n →
+        P n {D | Exceptional D ∨ (n : ℝ) ^ (-(c * M)) <
+            postProb D (fun S θ v => epsN M n < dH tr n D S θ v)}
+          ≤ ENNReal.ofReal ((n : ℝ) ^ (-(c * M))) :=
+  fj_dist_applies sC A L cψ κbar unifLaw hs hA hL hcψ hκ isFJResidualLaw_unif
+
+/-- `fj_select_applies` at the uniform residual law, so with no assumption on `μU`. -/
+theorem fj_select_unif (sC : ℕ) (A L cψ κbar φ Cβ : ℝ) (hs : 1 ≤ sC) (hA : 1 ≤ A) (hL : 1 ≤ L) (hcψ : 0 < cψ)
+    (hκ : 0 < κbar) (hφ0 : 0 < φ) (hφ1 : φ ≤ 1) (hCβ : Csel sC A < Cβ) :
+    ∃ (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n))),
+      (∀ n, (tr.S0 n).card = 1) ∧ ∀ ε : ℝ, 0 < ε → ∃ (Kε : ℝ) (nε : ℕ), ∀ n : ℕ, nε ≤ n →
+        P n {D | Exceptional D ∨ Kε * rN n < 1 - postModel D (tr.S0 n)} ≤ ENNReal.ofReal ε :=
+  fj_select_applies sC A L cψ κbar φ Cβ unifLaw hs hA hL hcψ hκ hφ0 hφ1 hCβ isFJResidualLaw_unif
 
 end SmcBvs.Cor2GNV
