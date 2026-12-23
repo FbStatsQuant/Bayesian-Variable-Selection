@@ -54,3 +54,7 @@ D-T5-1 and D-T5-8 accepted by HQ 2026-12-09.
 - 2026-12-22 — Lean manager: the item left open in `tasks/P1B_THM12/STATUS.md` is decided; the unused `LX.dt`, `projSq`, `projSq_eq`,
   `projSq_tail`, `projSq_eC` (file `Dist/LemmaX/Core.lean`) and the lemmas only they used, `ChiSqMgf.toLe` and `lem_chi_a`, are deleted.
   They are at `88e6d501`.
+- 2026-12-23 — owner (approval relayed by HQ), recorded by the Lean manager: **sample size in "defined posterior", signed for
+  Theorem 3 and Corollaries 2, 2G and 3.** The paper asks `n ≥ 3`; the Lean predicate `Exceptional` (`Model/Data.lean`) does
+  not, so the Lean statements also cover `n = 2`, which makes them stronger. The definition and the statements stay as they are.
+  For Theorem 2 the same point is note N2 of `CP1_thm2.md`. (O3 of `REVISION_2026-12.md`.)
