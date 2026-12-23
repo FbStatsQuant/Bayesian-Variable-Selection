@@ -207,7 +207,7 @@ lemma CandidateProjection.integral_coord (h : CandidateProjection tr Q P) (n : �
 /-- The projection residual `ε_𝒞` is square integrable. -/
 lemma CandidateProjection.memLp_candRes (h : CandidateProjection tr Q P) (n : ℕ) :
     MemLp (candRes tr n) 2 (Q n) := by
-  haveI := h.Q_prob n
+  have := h.Q_prob n
   have hlin : MemLp (fun z : (Fin (tr.p n) → ℝ) × ℝ => tr.α n + ∑ j, z.1 j * tr.β n j) 2 (Q n) :=
     memLp_lin (fun j (z : (Fin (tr.p n) → ℝ) × ℝ) => z.1 j) (h.x_memLp n) (tr.α n) (tr.β n)
   have hc : candRes tr n
@@ -221,7 +221,7 @@ lemma CandidateProjection.blp_obj_eq (h : CandidateProjection tr Q P) (n : ℕ) 
     (β' : Fin (tr.p n) → ℝ) :
     ∫ z, (z.2 - α' - ∑ j, z.1 j * β' j) ^ 2 ∂(Q n)
       = tr.σ n ^ 2 + ∫ z, ((tr.α n - α') + ∑ j, z.1 j * (tr.β n j - β' j)) ^ 2 ∂(Q n) := by
-  haveI := h.Q_prob n
+  have := h.Q_prob n
   obtain ⟨a, ha⟩ : ∃ a : ℝ, a = tr.α n - α' := ⟨_, rfl⟩
   obtain ⟨b, hb⟩ : ∃ b : Fin (tr.p n) → ℝ, b = fun j => tr.β n j - β' j := ⟨_, rfl⟩
   have hε := h.memLp_candRes n
@@ -277,7 +277,7 @@ lemma CandidateProjection.blp_obj_eq (h : CandidateProjection tr Q P) (n : ℕ) 
 lemma CandidateProjection.lin_sq_integral_eq_zero (h : CandidateProjection tr Q P) (n : ℕ)
     (a : ℝ) (b : Fin (tr.p n) → ℝ)
     (h0 : ∫ z, (a + ∑ j, z.1 j * b j) ^ 2 ∂(Q n) = 0) : a = 0 ∧ b = 0 := by
-  haveI := h.Q_prob n
+  have := h.Q_prob n
   have hxint : ∀ j, Integrable (fun z : (Fin (tr.p n) → ℝ) × ℝ => z.1 j) (Q n) :=
     fun j => (h.x_memLp n j).integrable one_le_two
   have hu : MemLp (fun z : (Fin (tr.p n) → ℝ) × ℝ => a + ∑ j, z.1 j * b j) 2 (Q n) :=
@@ -430,7 +430,7 @@ theorem D1_lower {n : ℕ} (hn : 1 ≤ n) {g : ℝ} (hg : 0 < g) (A : Matrix ι 
     ((n : ℝ) / (n + 1)) * (1 - 1 / (((n : ℝ) + 1) * g))
         * ((colProj (colSub A S) *ᵥ u) ⬝ᵥ (colProj (colSub A S) *ᵥ u))
       ≤ u ⬝ᵥ (Msmooth n (colSub A S)) *ᵥ u := by
-  haveI : Nonempty S := hS.to_subtype
+  have : Nonempty S := hS.to_subtype
   exact D1_lower_of_gram hn hg A S
     ((le_lambdaMin_iff (isHermitian_gram (colSub A S)) g).mp hmin) u
 
@@ -539,7 +539,7 @@ theorem D10 {n : ℕ} (hn : 1 ≤ n) {g : ℝ} (hg : 0 < g) (A : Matrix ι κ �
   by_cases h0 : S₀ = ∅
   · -- empty smaller model: `M_∅ = 0`-type degeneracy; all the relevant sums are over an empty index type
     have hEmpty : IsEmpty S₀ := ⟨fun x => by have hx := x.2; simp [h0] at hx⟩
-    haveI := hEmpty
+    have := hEmpty
     have hGg : ∀ w : S₀ → ℝ, g * (w ⬝ᵥ w) ≤ w ⬝ᵥ ((colSub A S₀)ᵀ * colSub A S₀) *ᵥ w := by
       intro w; simp [dotProduct]
     have hP0 : colProj (colSub A S₀) *ᵥ y = 0 := by
@@ -548,15 +548,15 @@ theorem D10 {n : ℕ} (hn : 1 ≤ n) {g : ℝ} (hg : 0 < g) (A : Matrix ι κ �
     have hup := D5_upper_of_gram hn hg A hS hGg y
     have h00 : (0 : ι → ℝ) ⬝ᵥ 0 = 0 := dotProduct_zero 0
     rw [hPy, hP0, h00, mul_zero, add_zero] at hup
-    rw [if_pos h0, add_zero]
+    rw [ite_eq_left h0, add_zero]
     exact hup
   · have hne : S₀.Nonempty := Finset.nonempty_iff_ne_empty.mpr h0
     have hmin := hfloor.resolve_left h0
-    haveI : Nonempty S₀ := hne.to_subtype
+    have : Nonempty S₀ := hne.to_subtype
     have hGg := (le_lambdaMin_iff (isHermitian_gram (colSub A S₀)) g).mp hmin
     have hup := D5_upper_of_gram hn hg A hS hGg y
     rw [hPy] at hup
-    rw [if_neg h0]
+    rw [ite_eq_right h0]
     have hsplit := dot_self_split (colSub A S₀) y
     have hnn := dot_self_nonneg'' (y - colProj (colSub A S₀) *ᵥ y)
     have hη : 0 ≤ 1 / (((n : ℝ) + 1) * g) := by positivity

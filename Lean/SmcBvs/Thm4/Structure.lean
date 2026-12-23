@@ -65,8 +65,8 @@ theorem concrete_q {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSe
     congr 1
     exact Finset.sum_coe_sort (Omega D) _
   change (F.start.mass x * F.weight s x) / F.zeta s = _
-  rw [weight, z, mul_div_mul_right _ _ hk]
-  <;> rfl
+  rw [weight, z, mul_div_mul_right _ _ hk];
+  rfl
 
 def concreteGrid (g : GridL) : Grid (glT g) :=
   ⟨Positive.one_le_glT g, (glGrid g).val, (glGrid g).property.1, (glGrid g).property.2.1,
@@ -150,8 +150,8 @@ theorem traceMean_pure {α : Type} (a : α) (g : α → ℝ≥0∞) :
 theorem traceMean_bind {α β : Type} {f : Machine α} {k : α → Machine β}
     (s : StreamStep.{w} f) (q : ∀ a, StreamStep.{w} (k a)) (g : β → ℝ≥0∞) :
     traceMean (s.bind q) g = traceMean s (fun a => traceMean (q a) g) := by
-  letI := s.finite
-  letI (t : s.Trace) := (q (s.answer t)).finite
+  let := s.finite
+  let (t : s.Trace) := (q (s.answer t)).finite
   change (∑ t : (i : s.Trace) × (q (s.answer i)).Trace,
       s.mass t.1 * (q _).mass t.2 * g ((q _).answer t.2)) = _
   rw [Fintype.sum_sigma]
@@ -231,7 +231,7 @@ theorem seqStep_cons_mass {α β : Type} (f : β → Machine α) (s : ∀ b, Str
       · simp [hx, traceMean]
     _ = _ := by
       rw [answerMass_eq_traceMean (s b) a]
-      simp only [traceMean, Finset.sum_mul, mul_assoc] <;> rfl
+      simp only [traceMean, Finset.sum_mul, mul_assoc]; rfl
 
 theorem seqStep_ofFn_mass {α β : Type} (f : β → Machine α) (s : ∀ b, StreamStep.{w} (f b))
     {N : ℕ} (bs : List β) (hbs : bs.length = N) (a : Fin N → α) :
@@ -242,13 +242,13 @@ theorem seqStep_ofFn_mass {α β : Type} (f : β → Machine α) (s : ∀ b, Str
   | nil =>
     subst N
     change traceMean (StreamStep.pure.{w} ([] : List α)) _ = _
-    rw [traceMean_pure] <;> simp
+    rw [traceMean_pure]; simp
   | cons b bs ih =>
     cases N with
     | zero => simp at hbs
     | succ N =>
       have hlen : bs.length = N := by simpa using hbs
-      rw [List.ofFn_succ, seqStep_cons_mass, ih hlen, Fin.prod_univ_succ] <;> rfl
+      rw [List.ofFn_succ, seqStep_cons_mass, ih hlen, Fin.prod_univ_succ]; rfl
 
 theorem seqMap_length {α β : Type} (f : β → ℕ → α × ℕ) (bs : List β) (idx : ℕ) :
     (SmcBvs.seqMap f bs idx).1.length = bs.length := by
@@ -492,7 +492,7 @@ private theorem concrete_order_eq {m : ℕ} (d : Fin m) (ls : List (Fin m)) (k :
     SmcBvs.drawOrder u d ls k i = ListCatCore.drawOrder u d ls k i := by
   induction k generalizing ls i with
   | zero => rfl
-  | succ k ih => simp only [SmcBvs.drawOrder, ListCatCore.drawOrder, ih] <;> rfl
+  | succ k ih => simp only [SmcBvs.drawOrder, ListCatCore.drawOrder, ih]; rfl
 
 theorem drawRound_order_law {Ω : Type w} [MeasurableSpace Ω] {n p : ℕ}
     (D : Data n p) (ss : SamplerSettings p) (φ : ℝ) (x : Finset (Fin p))
@@ -719,7 +719,7 @@ theorem island_inclusion {n p R : ℕ} (D : Data n p) (ss : SamplerSettings p) (
     hRec D ss (calL c) j (fun s => row.getD s.val (dfltRec p ss.B))
   change (∑ i : Fin (calN c), f ((terminalRows D ss c (u r)).getD i.val [])) / calN c = _
   rw [sum_list_slots _ [] f _ (terminalRows_length ..)]
-  simp only [pipHatR, islandRun, List.map_map] <;> rfl
+  simp only [pipHatR, islandRun, List.map_map]; rfl
 
 def stageWeight {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (c : Calib)
     (t : ℕ) (x : Finset (Fin p)) :=
@@ -745,7 +745,7 @@ theorem island_evidence {n p R : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sa
       simp only [A, X, islandParticles, taggedPopulation, dite_eq_left ht, Dynamics.flow,
         Sum.elim_inl, Model.weight, concrete_b, concrete_temp, interiorArray, liftState, dite_eq_left hs]
       change Real.exp ((ξ (t+1) - ξ t) * (dFunc D ss _ - b)) = _
-      rw [mul_sub, Real.exp_sub] <;> rfl
+      rw [mul_sub, Real.exp_sub]; rfl
     simp only [empirical, point, ← Finset.sum_div]
     rw [sum_list_slots (st t).pop ∅ (stageWeight D ss c t) (calN c) (stage_population_length D ss c (u r) t)]
     ring
@@ -779,7 +779,7 @@ theorem island_evidence {n p R : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sa
     · intro x _; exact mul_nonneg (Positive.pi0_nonneg D ss hD x) (Real.exp_pos _).le
     · exact ⟨∅, empty_mem_Omega D, mul_pos (Positive.pi0_pos_of_mem_Omega D ss hD (empty_mem_Omega D))
           (Real.exp_pos _)⟩
-  field_simp [hm, hZ, hden.ne', (Real.exp_pos b).ne'] <;> ring
+  field_simp [hm, hZ, hden.ne', (Real.exp_pos b).ne']
 
 /-- Store the cursor separately while the finite stopped traces are composed. -/
 private def withCursor {p m : ℕ} (s : IslandState p m) (i : ℕ) : IslandState p m :=
@@ -827,8 +827,8 @@ def stagePrefix_streamStep {n p : ℕ} (D : Data n p) (ss : SamplerSettings p)
 theorem measurable_streamStep {Ω : Type w} [MeasurableSpace Ω] {α : Type} [MeasurableSpace α]
     {f : Machine α} (s : StreamStep.{w} f) (U : Ω → Stream) (hU : ∀ j, Measurable fun ω => U ω j)
     (i : ℕ) : Measurable fun ω => (f (U ω) i).1 := by
-  letI := s.finite
-  letI : MeasurableSpace s.Trace := ⊤
+  let := s.finite
+  let : MeasurableSpace s.Trace := ⊤
   have hm : Measurable (fun ω => s.choose (U ω) i) :=
     measurable_to_countable' (fun t => (s.stopped U i t).measurable hU)
   have eq : (fun ω => (f (U ω) i).1) = s.answer ∘ (fun ω => s.choose (U ω) i) := by
@@ -869,7 +869,7 @@ private theorem weighted_atom {α : Type} [DecidableEq α] {f : Machine α} (s :
     (a : α) (v : ℝ≥0∞) :
     traceMean s (fun b => if b = a then v else 0) = answerMass s a * v := by
   classical
-  letI := s.finite
+  let := s.finite
   rw [answerMass_eq_traceMean]
   simp only [traceMean, Finset.sum_mul]
   apply Finset.sum_congr rfl
@@ -892,7 +892,7 @@ private theorem termStep_mass {n p N : ℕ} (D : Data n p) (ss : SamplerSettings
   let s := seqStep f q old
   change traceMean (s.map _) _ = _
   rw [traceMean_map]
-  letI := s.finite
+  let := s.finite
   have hi (v : s.Trace) := zip_append_eq old (s.answer v) hn ((seqStep_answer_length f q old v).trans hn) rows col
   by_cases h : old = List.ofFn rows
   · rw [ite_eq_left h]
@@ -972,7 +972,7 @@ private theorem terminalPrefix_mass {n p N : ℕ} (D : Data n p) (ss : SamplerSe
     rw [Finset.prod_range_succ, ← ih]
     change traceMean (s.bind _) _ = answerMass s (List.ofFn (pathsPrefix rows col k)) * w
     rw [traceMean_bind, ← weighted_atom]
-    letI := s.finite
+    let := s.finite
     unfold traceMean
     apply Finset.sum_congr rfl
     intro t _
@@ -1193,7 +1193,7 @@ def runOfAtoms {Ω : Type*} [m : MeasurableSpace Ω] {S : ℕ → Type} [∀ t, 
     change _ = ∑ z : Flow.Past S N t × (Fin N → S t),
       (P.restrict (Y ⁻¹' B)).real {ω | Z ω = z} * g z
     rw [Fintype.sum_prod_type]
-    simp only [avg, Law.mean, Finset.mul_sum, restrictedNext, mul_assoc] <;> rfl
+    simp only [avg, Law.mean, Finset.mul_sum, restrictedNext, mul_assoc]; rfl
 
 private theorem gamma_nonneg {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
     (φ : ℝ) (x : Finset (Fin p)) : 0 ≤ gammaPhi D ss φ x := by
@@ -1260,7 +1260,7 @@ theorem independence_step_law {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss 
 private theorem traceMean_atoms {α : Type} [Fintype α] {f : Machine α} (s : StreamStep.{w} f)
     (g : α → ℝ≥0∞) : traceMean s g = ∑ a, answerMass s a * g a := by
   classical
-  letI := s.finite
+  let := s.finite
   unfold answerMass traceMean
   simp only [Finset.sum_mul]
   rw [Finset.sum_comm]
@@ -1284,7 +1284,7 @@ private theorem table_sum {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (c
   let w := stageWeight D ss c t
   have hp : 0 < (st.pop.map w).sum := by
     rw [← sum_list_slots st.pop ∅ w _ hn]
-    letI : NeZero (calN c) := ⟨Nat.ne_of_gt (Positive.one_le_calN c)⟩
+    let : NeZero (calN c) := ⟨Nat.ne_of_gt (Positive.one_le_calN c)⟩
     exact Finset.sum_pos (fun _ _ => Real.exp_pos _) Finset.univ_nonempty
   change (((List.range (calN c)).map (fun k => (k, w (st.pop.getD k ∅) / _))).map Prod.snd).sum = 1
   simp only [List.map_map, Function.comp_def]
@@ -1365,7 +1365,7 @@ private theorem terminalPrefix_mass_from {n p N : ℕ} (D : Data n p) (ss : Samp
     rw [traceMean_bind]
     calc
       _ = traceMean s (fun rs => if rs = List.ofFn (pathsPrefix rows col k) then w else 0) := by
-        letI := s.finite
+        let := s.finite
         unfold traceMean
         apply Finset.sum_congr rfl
         intro v _
@@ -1416,7 +1416,7 @@ theorem terminal_from_ancestors {Ω : Type w} [MeasurableSpace Ω] {n p N : ℕ}
   rw [traceMean_bind]
   calc
     _ = traceMean s (fun rs => if rs = List.ofFn first then v else 0) := by
-      letI := s.finite
+      let := s.finite
       unfold traceMean
       apply Finset.sum_congr rfl
       intro t _
@@ -1484,8 +1484,8 @@ theorem island_history_measurable {Ω : Type w} [m : MeasurableSpace Ω] {n p : 
     let E := State D ⊕ Record ss c.1
     let Prev := Flow.Past (fun _ => E) (calN c) t
     let Pop := Fin (calN c) → E
-    letI : MeasurableSpace Prev := ⊤
-    letI : MeasurableSpace Pop := ⊤
+    let : MeasurableSpace Prev := ⊤
+    let : MeasurableSpace Pop := ⊤
     have hg : Measurable fun ω => islandParticles D ss c (U ω) t := by
       simpa only [generation_eq] using
         (measurable_streamStep (generationStep D ss H c t) U hm 0 :
@@ -1689,7 +1689,7 @@ theorem uniform_swap_step_law {Ω : Type w} [MeasurableSpace Ω] {n p : ℕ}
     let l := SmcBvs.catDraw (U ω) (uniformTable B) r.2
     have opts : ((Finset.univ \ x).sort (· ≤ ·)).map
         (fun l => (l, (1 : ℝ) / ((p : ℝ) - x.card))) = uniformTable B := by
-      rw [← hreal] <;> rfl
+      rw [← hreal]; rfl
     have hj' : (SmcBvs.catDraw (U ω) (uniformTable x) 0).1 = some j := hj
     have firstTable : (x.sort (· ≤ ·)).map (fun j => (j, (1 : ℝ) / x.card)) = uniformTable x := rfl
     simp only [stepMachine, drawStep, ite_eq_right hx, swapChoice, ListCatCore.bind, opts,
@@ -1697,10 +1697,10 @@ theorem uniform_swap_step_law {Ω : Type w} [MeasurableSpace Ω] {n p : ℕ}
     cases he : l.1 with
     | none =>
       change (SmcBvs.catDraw (U ω) (uniformTable B) (SmcBvs.catDraw (U ω) (uniformTable x) 0).2).1 = none at he
-      simp only [ListCatCore.bind, he] <;> rfl
+      simp only
     | some k =>
       change (SmcBvs.catDraw (U ω) (uniformTable B) (SmcBvs.catDraw (U ω) (uniformTable x) 0).2).1 = some k at he
-      simp only [ListCatCore.bind, he, acceptMachine, a] <;> rfl
+      simp only [acceptMachine, a]
   rw [answerMass_congr _ (swapChoiceStep x (fun _ => B) a) P U hu eq, swapChoice_mass _ hxpos _ _ ha]
   simp only [ite_eq_right hB, stepProb, ite_eq_right hx, hreal.symm, a, acceptedMass, Finset.mul_sum]
   congr 1
@@ -1716,7 +1716,7 @@ private theorem traceMean_congr_run {Ω : Type w} [MeasurableSpace Ω] {α : Typ
     (hu : IsIIDUniformStream P U) (g h : α → ℝ≥0∞)
     (he : ∀ ω, g (f (U ω) 0).1 = h (f (U ω) 0).1) : traceMean s g = traceMean s h := by
   classical
-  letI := s.finite
+  let := s.finite
   unfold traceMean
   apply Finset.sum_congr rfl
   intro t _
@@ -1806,7 +1806,7 @@ private theorem traceMean_steps_cons {n p : ℕ} (D : Data n p) (ss : SamplerSet
           (fun rs => g (r.1 :: rs.1, r.2.or rs.2))) :=
   (traceMean_bind (drawStep_streamStep D ss H φ (labelOf l) x)
     (fun r => (runSteps_streamStep D ss H φ ls r.1).map (fun rs => (r.1 :: rs.1, r.2.or rs.2))) g).trans
-      (traceMean_congr _ fun r => traceMean_map _ _ g)
+      (traceMean_congr _ fun _r => traceMean_map _ _ g)
 
 theorem runSteps_path_law {Ω : Type w} [MeasurableSpace Ω] {n p : ℕ}
     (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p) (H : DrawBackwardHyp.{w} D ss)
@@ -1910,7 +1910,7 @@ private theorem pathProduct_ofFn {n p k : ℕ} (D : Data n p) (ss : SamplerSetti
   | zero => simp [pathProduct]
   | succ k ih =>
     conv_lhs => rw [List.ofFn_succ, List.ofFn_succ (f := fun i => z i.succ)]
-    rw [Fin.prod_univ_succ, pathProduct, ih (fun i => σ i.succ) (fun i => z i.succ)] <;> rfl
+    rw [Fin.prod_univ_succ, pathProduct, ih (fun i => σ i.succ) (fun i => z i.succ)]; rfl
 
 theorem drawRound_record_law {Ω : Type w} [MeasurableSpace Ω] {n p : ℕ} (D : Data n p)
     (hD : ValidData D) (ss : SamplerSettings p) (H : DrawBackwardHyp.{w} D ss) (g : GridL)
@@ -2000,7 +2000,7 @@ theorem drawRound_record_law {Ω : Type w} [MeasurableSpace Ω] {n p : ℕ} (D :
     _ = _ := by
       rw [lawOrd]
       by_cases hσ : Function.Bijective σ <;> by_cases hx : z 0 = x
-      all_goals simp only [Rker, hσ, hx, v, and_self, true_and, and_true, and_false, false_and, ↓reduceIte, zero_mul,
+      all_goals simp only [Rker, hσ, hx, v, and_self, and_true, and_false, ↓reduceIte, zero_mul,
         mul_zero, ENNReal.ofReal_zero]
       subst x
       rw [pathProduct_ofFn, ENNReal.ofReal_mul (by positivity),
@@ -2076,7 +2076,7 @@ theorem interior_kernel_law {Ω : Type w} [MeasurableSpace Ω] {n p : ℕ}
         ENNReal.ofReal (stageWeight D ss c t (st.pop.getD i.val ∅) / (st.pop.map (stageWeight D ss c t)).sum) *
         ENNReal.ofReal (Kker D ss (gridAt (glGrid c.1) (t+1)) (st.pop.getD i.val ∅) (y j)) :=
   stage_kernel_product D ss H c st t hlen P U hu A hA y
-    (fun i => drawRound_record_law D hD ss H c.1 hK P U hu _ _) (fun i => hK.round_nonneg _ _)
+    (fun _i => drawRound_record_law D hD ss H c.1 hK P U hu _ _) (fun _i => hK.round_nonneg _ _)
 
 private theorem tuple_trace_product {α : Type} {f : Machine α} (s : StreamStep.{w} f)
     (slots : List ℕ) {N : ℕ} (hn : slots.length = N) (d : α) (v : Fin N → α → ℝ≥0∞) :
@@ -2159,7 +2159,7 @@ theorem terminal_proposal_law {Ω : Type w} [MeasurableSpace Ω] {n p : ℕ}
   rw [traceMean_bind]
   calc
     _ = traceMean q (fun as => ∏ j, v j (as.getD j.val none)) := by
-      letI := q.finite
+      let := q.finite
       unfold traceMean
       apply Finset.sum_congr rfl
       intro z _
@@ -2185,7 +2185,7 @@ private theorem lastStage_eq {n p : ℕ} (D : Data n p) (ss : SamplerSettings p)
       (List.range (calL c + 4)).foldl (termStep D ss u) (next.recs.map (fun a => [a]), next.idx) := by
   have htemp : gridAt (glGrid c.1) (t+1) = 1 := by rw [ht]; exact Positive.gridAt_last _
   simp +unfoldPartialApp only [lastStageMachine, ancestorTable, stageWeight, terminalMachine, ListCatCore.bind,
-    stageStep, withCursor, htemp, seqMap_map_input] <;> rfl
+    stageStep, withCursor, htemp, seqMap_map_input]
 
 private def modelSlots {n p : ℕ} (D : Data n p) (N : ℕ) (xs : List (Finset (Fin p))) : Fin N → State D :=
   fun i => liftState D (xs.getD i.val ∅)
@@ -2313,8 +2313,8 @@ private theorem normalized_weight {n p : ℕ} (D : Data n p) (hD : ValidData D) 
         stageWeight D ss c t (st.pop.getD j.val ∅) / scale := by
     have hj := getD_support _ _ hs j.val ∅ (empty_mem_Omega D)
     simp only [A, Dynamics.flow, Sum.elim_inl, Model.weight, concrete_temp, concrete_b,
-      modelSlots, liftState, dite_eq_left hj, stageWeight, scale, mul_sub, Real.exp_sub]
-    <;> rfl
+      modelSlots, liftState, dite_eq_left hj, stageWeight, scale, mul_sub, Real.exp_sub];
+    rfl
   change A.flow.G t (.inl (modelSlots D (calN c) st.pop i)) /
       (∑ j, A.flow.G t (.inl (modelSlots D (calN c) st.pop j))) = _
   simp only [point, ← Finset.sum_div, sum_list_slots st.pop ∅ _ _ hlen]
@@ -2429,7 +2429,7 @@ private theorem terminal_atom {Ω : Type w} [MeasurableSpace Ω] {n p : ℕ}
     have hi := getD_support _ _ hs i.val ∅ (empty_mem_Omega D)
     have ht' : ¬ t < glT c.1 - 1 := by change ¬ t < calT c - 1; omega
     simp only [hp, Dynamics.flow, Sum.elim_inl, dite_eq_right ht', law_map_hit _ _ Sum.inr_injective,
-      concreteDynamics, calL, K, modelSlots, liftState, dite_eq_left hi] <;> rfl
+      concreteDynamics, calL, K, modelSlots, liftState, dite_eq_left hi]
   · intro i y hy
     have ht' : ¬ t < glT c.1 - 1 := by change ¬ t < calT c - 1; omega
     simp only [hp, Dynamics.flow, Sum.elim_inl, dite_eq_right ht']
@@ -2513,7 +2513,7 @@ private theorem nextMachine_eq {n p : ℕ} (D : Data n p) (ss : SamplerSettings 
   by_cases h : t+1 < calT c
   · funext i
     simp only [nextMachine, ite_eq_left h, stageMachine, splitState, withCursor, inlSlots, modelSlots,
-      islandParticles, taggedPopulation, dite_eq_left h, interiorArray, stageState_succ] <;> rfl
+      islandParticles, taggedPopulation, dite_eq_left h, interiorArray, stageState_succ]
   · have he : t+1 = calT c := by omega
     have hst : stageState D ss c u (calT c) = stageStep D ss u c (stageState D ss c u t) t := by
       rw [← he]
@@ -2590,7 +2590,7 @@ private theorem start_atom {Ω : Type w} [MeasurableSpace Ω] {n p : ℕ}
   have h0 : 0 < calT c := Positive.one_le_calT c
   have eq (ω) : islandParticles D ss c (U ω) 0 = fun i => Sum.inl (X ω i) := by
     funext i
-    simp only [islandParticles, taggedPopulation, dite_eq_left h0] <;> rfl
+    simp only [islandParticles, taggedPopulation, dite_eq_left h0]; rfl
   simp only [eq]
   apply atom_of_tag P X _ (array_injective Sum.inl_injective)
   · intro y
@@ -2607,7 +2607,7 @@ private theorem start_atom {Ω : Type w} [MeasurableSpace Ω] {n p : ℕ}
         change _ = ENNReal.ofReal (∏ i,
           ((concreteModel D hD ss).start.map (Sum.inl : State D → Tagged D ss c.1)).mass (Sum.inl (y i)))
         simp only [law_map_hit _ _ Sum.inl_injective, ENNReal.ofReal_prod_of_nonneg
-          (fun i _ => (concreteModel D hD ss).start.nonneg (y i))] <;> rfl
+          (fun i _ => (concreteModel D hD ss).start.nonneg (y i))]; rfl
   · apply iid_outside
     intro tag htag
     exact law_map_miss _ _ _ htag
@@ -2629,7 +2629,7 @@ theorem island_history_atom {Ω : Type w} [MeasurableSpace Ω] {n p : ℕ}
     have e1 : {ω | Flow.history (islandParticles D ss c (U ω)) (0+1) = (a,b)} =
         {ω | islandParticles D ss c (U ω) 0 = b} := by
       ext ω
-      simp only [Set.mem_setOf_eq]
+      simp only [Set.mem_ofPred_eq]
       constructor
       · intro e
         exact congrArg Prod.snd e
@@ -2638,7 +2638,7 @@ theorem island_history_atom {Ω : Type w} [MeasurableSpace Ω] {n p : ℕ}
         exact Prod.ext rfl e
     have e0 : {ω | Flow.history (islandParticles D ss c (U ω)) 0 = a} = Set.univ := by
       ext ω
-      simp only [Set.mem_setOf_eq, Set.mem_univ, iff_true]
+      simp only [Set.mem_ofPred_eq, Set.mem_univ, iff_true]
       cases a
       rfl
     have h := congrArg ENNReal.toReal (start_atom D hD ss H c hK P U hu b)
@@ -2682,11 +2682,11 @@ theorem island_history_atom {Ω : Type w} [MeasurableSpace Ω] {n p : ℕ}
       by_cases hi : t+1 < calT c
       · let next := (interiorRawStep D ss H c st t).map (fun ys i => (Sum.inl (ys i) : Tagged D ss c.1))
         exact (answerMass_congr (q (s.answer z)) next P U hu
-          (by intro ω; simp only [nextMachine, ite_eq_left hi] <;> rfl) b).trans
+          (by intro ω; simp only [nextMachine, ite_eq_left hi]; rfl) b).trans
           (interior_atom D hD ss H c hK P U hu st hl hs t (by omega) a hp b)
       · let next := (terminalRawStep D ss H c st t).map (fun ys i => (Sum.inr (ys i) : Tagged D ss c.1))
         exact (answerMass_congr (q (s.answer z)) next P U hu
-          (by intro ω; simp only [nextMachine, ite_eq_right hi] <;> rfl) b).trans
+          (by intro ω; simp only [nextMachine, ite_eq_right hi]; rfl) b).trans
           (terminal_atom D hD ss H c hK P U hu st hl hs t (by omega) a hp b)
     have pastLaw := measure_answer (s.map Prod.fst) P U hu 0 Set.univ (History.univ U 0) a
     have jointLaw := measure_answer (s.bind (fun p => (q p).map (fun y => (p.1,y))))

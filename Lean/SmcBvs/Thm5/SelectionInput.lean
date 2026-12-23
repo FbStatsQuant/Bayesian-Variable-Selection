@@ -51,12 +51,12 @@ theorem measure_preimage_le_of_map {Ω' α : Type*} [MeasurableSpace Ω'] [Measu
 /-- `lossExact = 1` on an excluded data set. -/
 theorem lossExact_of_exceptional (tr : TruthSeq) (n : ℕ) {D : Data n (tr.p n)} (hx : Exceptional D) :
     lossExact tr n D = 1 := by
-  unfold lossExact; rw [if_pos hx]
+  unfold lossExact; rw [ite_eq_left hx]
 
 /-- `lossExact = 1 - Π(S₀ ∣ D)` on a data set with a defined posterior. -/
 theorem lossExact_of_not_exceptional (tr : TruthSeq) (n : ℕ) {D : Data n (tr.p n)} (hx : ¬ Exceptional D) :
     lossExact tr n D = 1 - postModel D (tr.S0 n) := by
-  unfold lossExact; rw [if_neg hx]
+  unfold lossExact; rw [ite_eq_right hx]
 
 /-- On an excluded data set the loss is at least `1/2` (it is `1`). -/
 theorem half_le_lossExact_of_exceptional (tr : TruthSeq) (n : ℕ) {D : Data n (tr.p n)}

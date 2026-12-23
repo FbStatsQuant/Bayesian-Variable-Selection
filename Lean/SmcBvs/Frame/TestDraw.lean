@@ -66,7 +66,7 @@ private lemma frD_setLIntegral_Ioi_mul (g : ℝ → ℝ≥0∞) {r : ℝ} (hr : 
       intro h
       apply hv
       by_contra h'
-      push_neg at h'
+      push Not at h'
       nlinarith
     rw [Set.indicator_of_notMem (fun h => hrv (Set.mem_Ioi.mp h)),
       Set.indicator_of_notMem (fun h => hv (Set.mem_Ioi.mp h))]
@@ -502,7 +502,7 @@ private lemma frD_gauss_law {κ : Type*} [Fintype κ] [DecidableEq κ]
     intro g
     rw [hVy g]
     by_cases hg : A *ᵥ θ + Real.sqrt v • (V *ᵥ g) ∈ Gy
-    · rw [if_pos hg, Set.indicator_of_mem (show g ∈ (fun g : Fin (n - 1) → ℝ =>
+    · rw [ite_eq_left hg, Set.indicator_of_mem (show g ∈ (fun g : Fin (n - 1) → ℝ =>
           A *ᵥ θ + Real.sqrt v • (V *ᵥ g)) ⁻¹' Gy from hg), Pi.one_apply, mul_one,
         ← ENNReal.ofReal_mul (pow_nonneg (Real.sqrt_nonneg v) (n - 1))]
       congr 1
@@ -519,7 +519,7 @@ private lemma frD_gauss_law {κ : Type*} [Fintype κ] [DecidableEq κ]
           = (Real.sqrt v ^ (n - 1) * v ^ (-((n - 1 : ℕ) : ℝ) / 2)) *
               ((2 * Real.pi) ^ (-((n - 1 : ℕ) : ℝ) / 2) * Real.exp (-(g ⬝ᵥ g) / 2)) := by ring
         _ = _ := by rw [frD_sqrt_pow hv, one_mul]
-    · rw [if_neg hg, Set.indicator_of_notMem (show g ∉ (fun g : Fin (n - 1) → ℝ =>
+    · rw [ite_eq_right hg, Set.indicator_of_notMem (show g ∉ (fun g : Fin (n - 1) → ℝ =>
           A *ᵥ θ + Real.sqrt v • (V *ᵥ g)) ⁻¹' Gy from hg), mul_zero, mul_zero]
   calc ∫⁻ y : Fin (n - 1) → ℝ, (if V *ᵥ y ∈ Gy then ENNReal.ofReal (likG (Vᵀ * A) y v θ) else 0)
       = ∫⁻ y : Fin (n - 1) → ℝ, (if V *ᵥ ((Vᵀ * A) *ᵥ θ + y) ∈ Gy then
@@ -551,7 +551,7 @@ private lemma frD_gauss_law {κ : Type*} [Fintype κ] [DecidableEq κ]
     _ = stdGaussPi n {z | A *ᵥ θ + Real.sqrt v • LX.eC z ∈ Gy} := by
         congr 1
         ext z
-        simp only [Set.mem_preimage, Set.mem_setOf_eq]
+        simp only [Set.mem_preimage, Set.mem_ofPred_eq]
         rw [LX.eC_eq_U hV2 z]
 
 open Classical in
@@ -627,9 +627,9 @@ private lemma frD_ylaw {X : Fin n → Fin p → ℝ} {S : Finset (Fin p)}
           unfold frD_F
           congr 1
           ring
-        · simp only [hy, hθ, ↓reduceIte, mul_zero]
+        · simp only [hy, ↓reduceIte, mul_zero]
       rw [lintegral_congr e, lintegral_const_mul' _ _ ENNReal.ofReal_ne_top,
-        frD_Qlaw hV1 hV2 hVA hGy hv θ, if_pos hθ, frD_slabG_contrast hVA v θ,
+        frD_Qlaw hV1 hV2 hVA hGy hv θ, ite_eq_left hθ, frD_slabG_contrast hVA v θ,
         ENNReal.ofReal_mul hig, mul_assoc]
     · have e : ∀ y : Fin (n - 1) → ℝ, Fg y v θ = 0 := by
         intro y
@@ -880,7 +880,7 @@ theorem testing_draw_set (hn : 3 ≤ n) (hp : 1 ≤ p) {X : Fin n → Fin p → 
       unfold nuPost; linarith
     have hsq : (n : ℝ) ^ (-(1 : ℝ) / 2) = (Real.sqrt n)⁻¹ := by
       rw [show (-(1 : ℝ) / 2) = -(1 / 2) by norm_num, Real.rpow_neg (Nat.cast_nonneg n),
-        Real.sqrt_eq_rpow] <;> norm_num
+        Real.sqrt_eq_rpow]
     rw [← hsq]
     exact Real.rpow_le_rpow_of_nonpos (nuPost_pos n) hνn (by norm_num)
   have hn1' : (0 : ℝ) ≤ (n : ℝ) + 1 := by positivity
@@ -928,7 +928,7 @@ theorem testing_draw_set (hn : 3 ≤ n) (hp : 1 ≤ p) {X : Fin n → Fin p → 
         ∑ S ∈ Omega (DX X), ENNReal.ofReal (wPrior p S.card) * H S ε := by
     intro ε
     by_cases hε : LX.ycen (noiseData X β ε) ∈ Gy
-    · rw [if_pos hε]
+    · rw [ite_eq_left hε]
       have hε' : V *ᵥ (Vᵀ *ᵥ muVec (DX X) β + Vᵀ *ᵥ ε) ∈ Gy := by rw [← hycen ε]; exact hε
       obtain ⟨hy, hBev⟩ := hGy ε hε
       obtain ⟨hb1, hb2⟩ : LX.bminus ≤ b0 * sy (noiseData X β ε) ^ 2 ∧
@@ -961,10 +961,10 @@ theorem testing_draw_set (hn : 3 ≤ n) (hp : 1 ≤ p) {X : Fin n → Fin p → 
       simp only [hH]
       rw [Finset.mul_sum]
       refine Finset.sum_congr rfl fun S _ => ?_
-      rw [if_pos hε', ← hf0 ε, ENNReal.ofReal_mul (mul_nonneg hDn (wPrior_nonneg _ _)),
+      rw [ite_eq_left hε', ← hf0 ε, ENNReal.ofReal_mul (mul_nonneg hDn (wPrior_nonneg _ _)),
         ENNReal.ofReal_mul hDn]
       ring
-    · rw [if_neg hε, ENNReal.ofReal_zero]
+    · rw [ite_eq_right hε, ENNReal.ofReal_zero]
       exact zero_le
   -- integrate
   have hsum : ∫⁻ ε, ∑ S ∈ Omega (DX X), ENNReal.ofReal (wPrior p S.card) * H S ε

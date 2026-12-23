@@ -38,10 +38,10 @@ def chiSqPdf (d : ℕ) (x : ℝ) : ℝ :=
 lemma chiSqPdf_of_pos (d : ℕ) {x : ℝ} (hx : 0 < x) :
     chiSqPdf d x =
       (2 ^ ((d : ℝ) / 2) * Real.Gamma ((d : ℝ) / 2))⁻¹ * x ^ ((d : ℝ) / 2 - 1) * Real.exp (-x / 2) :=
-  if_pos hx
+  ite_eq_left hx
 
 lemma chiSqPdf_of_nonpos (d : ℕ) {x : ℝ} (hx : x ≤ 0) : chiSqPdf d x = 0 :=
-  if_neg (not_lt.mpr hx)
+  ite_eq_right (not_lt.mpr hx)
 
 lemma half_dim_pos {d : ℕ} (hd : 1 ≤ d) : (0 : ℝ) < (d : ℝ) / 2 := by
   have : (1 : ℝ) ≤ d := by exact_mod_cast hd
@@ -195,9 +195,9 @@ theorem stdGaussPi_map_sqNorm_eq_withDensity (d : ℕ) (hd : 1 ≤ d) :
   have hmeas : Measurable (fun z : Fin d → ℝ => z ⬝ᵥ z) := by
     rw [← hsq]; fun_prop
   have hX := chiSqMgf_dotProduct_self d
-  haveI : IsProbabilityMeasure ((stdGaussPi d).map (fun z : Fin d → ℝ => z ⬝ᵥ z)) :=
+  have : IsProbabilityMeasure ((stdGaussPi d).map (fun z : Fin d → ℝ => z ⬝ᵥ z)) :=
     ⟨by rw [Measure.map_apply hmeas MeasurableSet.univ]; simp⟩
-  haveI := isProbabilityMeasure_chiSq hd
+  have := isProbabilityMeasure_chiSq hd
   rw [hsq]
   refine measure_eq_of_mgf_eq_Iio (a := 1 / 2) (by norm_num) ?_ ?_ ?_
   · intro u hu
@@ -275,7 +275,7 @@ lemma stackRows_mul_transpose (h₁ : Q₁ * Q₁ᵀ = 1) (h₂ : Q₂ * Q₂ᵀ
       · simp
       · intro h
         have hv := congrArg Fin.val h
-        simp only [Fin.coe_castAdd, Fin.coe_natAdd] at hv
+        simp only [Fin.val_castAdd, Fin.val_natAdd] at hv
         have := a.isLt
         omega
   | right b =>
@@ -289,7 +289,7 @@ lemma stackRows_mul_transpose (h₁ : Q₁ * Q₁ᵀ = 1) (h₂ : Q₂ * Q₂ᵀ
       · simp
       · intro h
         have hv := congrArg Fin.val h
-        simp only [Fin.coe_castAdd, Fin.coe_natAdd] at hv
+        simp only [Fin.val_castAdd, Fin.val_natAdd] at hv
         have := a'.isLt
         omega
     | right b' =>

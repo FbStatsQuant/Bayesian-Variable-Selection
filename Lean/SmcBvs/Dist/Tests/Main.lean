@@ -97,7 +97,7 @@ private lemma goodResponse_iff (hn : 1 ≤ n) (X : Fin n → Fin p → ℝ) (β 
   have hsum : ∑ i, LX.eC ε i = 0 := by
     simp only [LX.eC, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ,
       Fintype.card_fin, nsmul_eq_mul]
-    field_simp [hn'] <;> ring
+    field_simp [hn']; ring
   have hid : LX.eC (LX.eC ε) = LX.eC ε := by
     funext i
     change LX.eC ε i - (∑ j, LX.eC ε j) / n = _
@@ -126,10 +126,10 @@ private lemma projection_bound (hn : 1 ≤ n) {X : Fin n → Fin p → ℝ} {β 
         (3 * A + 5) * (T.card : ℝ) * Real.log n + 6 * t := by
   rcases Finset.eq_empty_or_nonempty T with he | hne
   · subst T
-    haveI : IsEmpty (↥(∅ : Finset (Fin p))) := ⟨fun a => Finset.notMem_empty a.1 a.2⟩
+    have : IsEmpty (↥(∅ : Finset (Fin p))) := ⟨fun a => Finset.notMem_empty a.1 a.2⟩
     obtain ⟨θ, hθ⟩ := colProj_mulVec_mem (colSub (Xmat (DX X)) (∅ : Finset (Fin p))) (x - muVec (DX X) β)
     rw [hθ]
-    simp [Matrix.mulVec, dotProduct] <;> positivity
+    simp [Matrix.mulVec, dotProduct]; positivity
   · have h := hx.2.2 T (Finset.card_pos.mpr hne) hT
     rw [residual_centered hn hx] at h
     linarith
@@ -155,8 +155,8 @@ private lemma responseBad_pullback (X : Fin n → Fin p → ℝ) (β : Fin p →
       badX (noiseData X β ε) β (supSize β) (CX0 A) 32 t := by
   funext S θ v
   have h : Aof (DX X) S *ᵥ (sy (noiseData X β ε) • θ) = fitCent (noiseData X β ε) S θ := by
-    rw [Matrix.mulVec_smul] <;> rfl
-  simp only [responseBad, badX, h, dotProduct, Pi.sub_apply, sq, sigma2Orig] <;> rfl
+    rw [Matrix.mulVec_smul]; rfl
+  simp only [responseBad, badX, h, dotProduct, Pi.sub_apply, sq, sigma2Orig]; rfl
 
 /-- Above the size cutoff the small-ball probability is at most exp(-8t). -/
 private lemma size_power {A t g0 k : ℝ} (hg : 0 < g0) (hn : 0 < (n : ℝ))
@@ -177,7 +177,7 @@ private lemma size_power {A t g0 k : ℝ} (hg : 0 < g0) (hn : 0 < (n : ℝ))
     refine hnum.trans (le_of_eq ?_)
     calc k * Frame.cD g0 * Real.sqrt n =
         (Real.sqrt n)⁻¹ * (k * Frame.cD g0 * (Real.sqrt n) ^ 2) := by
-          field_simp [(Real.sqrt_pos.mpr hn).ne'] <;> ring
+          field_simp [(Real.sqrt_pos.mpr hn).ne']
          _ = _ := by rw [Real.sq_sqrt hn.le]
   calc _ ≤ ((Real.sqrt n)⁻¹) ^ (k / 2) := Real.rpow_le_rpow (by positivity) hbase (by positivity)
        _ = Real.exp (-(k * Real.log n / 4)) := by
@@ -371,7 +371,7 @@ private lemma sum_tests (hn : 10 ^ 8 ≤ n) {s q : ℕ} {A Cw g0 t : ℝ} (hA : 
             refine (mul_le_mul_right (integrate_variance h1) _).trans ?_
             rw [ENNReal.ofReal_one, mul_one]
             apply ENNReal.ofReal_le_ofReal
-            simp only [b, if_pos h]
+            simp only [b, ite_eq_left h]
             change w S ≤ w S * E + w S
             linarith [mul_nonneg (hw S) hE]
           · have hv := fun v (hv : 0 < v) => slice_le hn hA hCw hg0 hc ht16 hts hthi hqw hnc hs hFW S
@@ -461,7 +461,7 @@ private lemma markov_finish {μ : Measure (Fin n → ℝ)} {P : (Fin n → ℝ) 
     congr 1
     dsimp [a]
     rw [mul_left_comm, ← Real.exp_add]
-    congr 2 <;> ring
+    congr 2; ring
   rw [he] at hm
   have hB := (ENNReal.mul_le_mul_iff_right (ENNReal.ofReal_pos.mpr ha).ne' ENNReal.ofReal_ne_top).mp hm
   have hsub : {ε | a < P ε} ⊆ Gᶜ ∪ B := by
@@ -570,6 +570,6 @@ theorem lemmaX_tests (s : ℕ) {A M g0 : ℝ} (hA : 1 ≤ A) (hM : 0 ≤ M) (hg0
          mul_le_mul' (ENNReal.ofReal_le_ofReal hD) hSum
        _ = _ := by
          rw [← ENNReal.ofReal_mul (Real.exp_pos _).le, mul_left_comm, ← Real.exp_add]
-         congr 2 <;> ring
+         congr 2; ring
 
 end SmcBvs

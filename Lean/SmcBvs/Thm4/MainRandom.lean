@@ -23,7 +23,7 @@ namespace SmcBvs.Thm4.Wave4
 
 /-- Missing an element of a list is the same as differing from each entry. -/
 theorem listMiss_iff {α : Type*} (l : List α) (x : α) : x ∉ l ↔ ∀ a ∈ l, a ≠ x :=
-  ⟨fun h a ha hax => h (hax ▸ ha), fun h hx => h x hx rfl⟩
+  ⟨fun h _a ha hax => h (hax ▸ ha), fun h hx => h x hx rfl⟩
 
 /-- **Part 5(a) rate on the canonical space**. For each `N = k + 1`, the rate of
 `Part123Bridge.part5a_rates_of_fk_run` for the coordinate streams under the law `P.map (U k)`,
@@ -137,7 +137,7 @@ theorem random_fixedN_main {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : S
   have hdraw : ∀ (c : Calib) (r : Fin R), ∀ S ∈ Omega D, (P.map U) {u : Fin R → ℕ → ℝ |
       ∀ S' ∈ (islandRun D ss c (u r)).draws, S' ≠ S} ≤ ENNReal.ofReal ((1 - pi0 D ss S) ^ Npi0 c) := by
     intro c r S hS
-    haveI := hPm
+    have := hPm
     exact StreamMachine.island_draws_miss_le D hD ss (backwardLawHyp D hD ss) c (P.map U)
       (fun u : Fin R → ℕ → ℝ => u r) (hUc r) S hS
   exact RandomGuardBridge.random_calib_fixedN_of_fixed D hD ss hR P hP C hC U hU hCU Sc HPMhat hS5
@@ -217,7 +217,7 @@ theorem random_asymp_main {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sa
       hpmPost D ∉ (islandRun D ss (calOf g k) (u ⟨0, hR⟩)).draws} ≤
         ENNReal.ofReal ((1 - pi0 D ss (hpmPost D)) ^ Npi0 (calOf g k)) := by
     intro g k
-    haveI := hPm k
+    have := hPm k
     refine le_trans (measure_mono ?_) (StreamMachine.island_draws_miss_le D hD ss
       (backwardLawHyp D hD ss) (calOf g k) (P.map (U k)) (fun u : Fin R → ℕ → ℝ => u ⟨0, hR⟩)
       (hUc k ⟨0, hR⟩) (hpmPost D) (Positive.hpmPost_mem_Omega D hD))

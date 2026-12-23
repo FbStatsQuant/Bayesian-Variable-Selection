@@ -217,7 +217,7 @@ lemma chiSq_mgf_bound_left (N : ℕ) {u : ℝ} (hu : u < 0) :
     _ ≤ _ := this
     _ = _ := by ring
 
-lemma sqrt_two_mul_two_mul (N x : ℝ) (hN : 0 ≤ N) (hx : 0 ≤ x) :
+lemma sqrt_two_mul_two_mul (N x : ℝ) :
     Real.sqrt (2 * (2 * N) * x) = 2 * Real.sqrt (N * x) := by
   rw [show 2 * (2 * N) * x = 2 ^ 2 * (N * x) by ring, Real.sqrt_mul (by positivity),
     Real.sqrt_sq (by norm_num)]
@@ -232,7 +232,7 @@ theorem laurentMassart_upper {N : ℕ} (hN : 1 ≤ N) (h : ChiSqMgf X μ N) {x :
     (fun u hu0 hu => by
       rw [h u (by linarith)]
       exact chiSq_mgf_bound_right N hu0 hu)
-  rwa [sqrt_two_mul_two_mul N x hN'.le hx.le] at this
+  rwa [sqrt_two_mul_two_mul N x] at this
 
 /-- **Laurent–Massart, lower tail** (`N ≥ 1`): `P(X ≤ N - 2√(Nx)) ≤ e^{-x}`. -/
 theorem laurentMassart_lower {N : ℕ} (hN : 1 ≤ N) (h : ChiSqMgf X μ N) {x : ℝ} (hx : 0 < x) :
@@ -243,7 +243,7 @@ theorem laurentMassart_lower {N : ℕ} (hN : 1 ≤ N) (h : ChiSqMgf X μ N) {x :
     (fun u hu => by
       rw [h u (by linarith)]
       exact chiSq_mgf_bound_left N hu)
-  rwa [sqrt_two_mul_two_mul N x hN'.le hx.le] at this
+  rwa [sqrt_two_mul_two_mul N x] at this
 
 end ChiSq
 

@@ -706,7 +706,7 @@ end Imp
 that some `S ∈ Ω` with `|S| ≤ 16` and `S ⊉ S₀` is add-stationary tends to zero. (For `n ≥ n_C` the event is
 contained in the failure of the good event of Lemma `A7:improve`.) -/
 theorem c2i_display (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n))) (s : ℕ) (A L κbar φ Cβ : ℝ)
-    (hA : 1 ≤ A) (hL : 1 ≤ L) (hκ : 0 < κbar) (hφ0 : 0 < φ) (hφ1 : φ ≤ 1)
+    (hA : 1 ≤ A) (_hL : 1 ≤ L) (hκ : 0 < κbar) (hφ0 : 0 < φ) (_hφ1 : φ ≤ 1)
     (hA1 : GaussianLinearModel tr P) (hA2 : Sparsity tr s) (hs0 : ∀ n, 1 ≤ (tr.S0 n).card)
     (hA3 : Dimension tr A) (hA4 : SubGaussian tr L) (hA6 : BoundedSNR tr κbar)
     (hfloor : WindowFloor tr φ fun _ => uCap) (hCβ : Ccert / φ < Cβ)

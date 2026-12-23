@@ -100,6 +100,7 @@ section Proj
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
 
+omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in
 /-- `(A_U θ)ᵢ = Σ_{k∈U} A_{ik} θ_k` for `θ` restricted from a function on `κ`. -/
 theorem colSub_mulVec_apply (A : Matrix ι κ ℝ) (U : Finset κ) (f : κ → ℝ) (i : ι) :
     (colSub A U *ᵥ fun j : U => f j) i = ∑ k ∈ U, A i k * f k := by
@@ -109,6 +110,7 @@ theorem colSub_mulVec_apply (A : Matrix ι κ ℝ) (U : Finset κ) (f : κ → �
 /-- Extension by zero of `θ : U → ℝ`. -/
 def extZ {U : Finset κ} (θ : U → ℝ) (k : κ) : ℝ := if h : k ∈ U then θ ⟨k, h⟩ else 0
 
+omit [Fintype ι] [Fintype κ] [DecidableEq ι] in
 theorem colSub_mulVec_extZ (A : Matrix ι κ ℝ) (U : Finset κ) (θ : U → ℝ) :
     colSub A U *ᵥ θ = colSub A U *ᵥ fun j : U => extZ θ j := by
   congr 1; funext j; simp [extZ, j.2]
@@ -147,6 +149,7 @@ theorem colProj_mul_of_subset' (A : Matrix ι κ ℝ) {S T : Finset κ} (hST : S
   have h := congrArg Matrix.transpose (colProj_mul_of_subset A hST)
   rwa [Matrix.transpose_mul, colProj_symm, colProj_symm] at h
 
+omit [Fintype κ] [DecidableEq ι] [DecidableEq κ] in
 /-- `P_T − P_S` is symmetric for `S ⊆ T`. -/
 theorem projDiff_isHermitian (A : Matrix ι κ ℝ) (S T : Finset κ) :
     (colProj (colSub A T) - colProj (colSub A S)).IsHermitian := by

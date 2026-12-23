@@ -923,7 +923,7 @@ theorem postProb_stdNorm_le_RnCoef (tr : TruthSeq) (n : ℕ) (D : Data n (tr.p n
         / (M * tr.σ n / Real.sqrt (n : ℝ)) ^ 2
       = RnCoef tr n D / M ^ 2 := by
     unfold RnCoef
-    rw [if_pos (And.intro hD hσ), div_pow, mul_pow, Real.sq_sqrt hnpos.le, div_div_eq_mul_div]
+    rw [ite_eq_left (And.intro hD hσ), div_pow, mul_pow, Real.sq_sqrt hnpos.le, div_div_eq_mul_div]
     ring
   rw [hval] at h
   exact h

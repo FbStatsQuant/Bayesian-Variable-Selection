@@ -225,7 +225,7 @@ theorem log_rN {n p : ℕ} (vk : ℝ) (hn : 1 < Real.log n) (hp : 1 ≤ p) :
   have hl0 : 0 < Real.log n := by linarith
   have hn0 : (0 : ℝ) < n := by
     by_contra h
-    push_neg at h
+    push Not at h
     have : (n : ℝ) = 0 := le_antisymm h (Nat.cast_nonneg n)
     rw [this, Real.log_zero] at hn
     linarith
@@ -240,7 +240,7 @@ theorem rNKappa_pos {n p : ℕ} (vk : ℝ) (hn : 1 < Real.log n) (hp : 1 ≤ p) 
   have hl0 : 0 < Real.log n := by linarith
   have hn0 : (0 : ℝ) < n := by
     by_contra h
-    push_neg at h
+    push Not at h
     have : (n : ℝ) = 0 := le_antisymm h (Nat.cast_nonneg n)
     rw [this, Real.log_zero] at hn
     linarith
@@ -664,7 +664,7 @@ lemma eps3Star_le {n : ℕ} (hn : (2 : ℝ) ≤ n) (h0 : 0 ≤ P.eps2Star n) (h2
   nlinarith [k1, k2, hy]
 
 /-- `δ_n(q, t) ≤ δ_n` for `p ≤ n^A` and `t ≤ (log n)²` (the CP-A gap fix; moved from `Dist.lean` 1199). -/
-lemma deltaE3_le {n p : ℕ} (hn : 1 ≤ n) (hp : 1 ≤ p) (hpA : (p : ℝ) ≤ (n : ℝ) ^ P.A) {t : ℝ}
+lemma deltaE3_le {n p : ℕ} (hp : 1 ≤ p) (hpA : (p : ℝ) ≤ (n : ℝ) ^ P.A) {t : ℝ}
     (ht : t ≤ Real.log n ^ 2) : deltaE3 P.L n p (P.q n) t ≤ P.dn n := by
   unfold deltaE3 dn p1_delta q
   apply mul_le_mul_of_nonneg_left _ (by positivity)

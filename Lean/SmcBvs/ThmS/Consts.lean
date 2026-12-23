@@ -15,7 +15,7 @@ namespace SmcBvs
 namespace TS
 
 /-- `L_*(s₀,A) ≤ c₀(s,A)` for `1 ≤ s₀ ≤ s`. -/
-theorem Lstar_le_c0sel {s s0 : ℕ} {A : ℝ} (hA : 0 ≤ A) (h1 : 1 ≤ s0) (h2 : s0 ≤ s) :
+theorem Lstar_le_c0sel {s s0 : ℕ} {A : ℝ} (h1 : 1 ≤ s0) (h2 : s0 ≤ s) :
     TS.Lstar s0 A ≤ c0sel s A := by
   unfold c0sel
   rw [Finset.le_fold_max]
@@ -29,7 +29,7 @@ lemma c0sel_nonneg (s : ℕ) (A : ℝ) : 0 ≤ c0sel s A := by
   exact le_rfl
 
 /-- `C_sel < C_β` gives `c₀ < C_β²/16` (and `C_β > 0`). -/
-theorem c0sel_lt_of_Csel_lt {s : ℕ} {A Cβ : ℝ} (hA : 0 ≤ A) (h : Csel s A < Cβ) :
+theorem c0sel_lt_of_Csel_lt {s : ℕ} {A Cβ : ℝ} (h : Csel s A < Cβ) :
     c0sel s A < Cβ ^ 2 / 16 := by
   have h0 := c0sel_nonneg s A
   have hs : 0 ≤ Real.sqrt (c0sel s A) := Real.sqrt_nonneg _

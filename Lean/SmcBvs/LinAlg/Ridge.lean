@@ -135,7 +135,7 @@ lemma quad_G (A : Matrix ι κ ℝ) (θ : κ → ℝ) :
   rw [← mulVec_mulVec, dot_mulVec_transpose]
 
 lemma dot_self_nonneg'' (v : κ → ℝ) : 0 ≤ v ⬝ᵥ v :=
-  Finset.sum_nonneg fun i _ => mul_self_nonneg _
+  Finset.sum_nonneg fun _i _ => mul_self_nonneg _
 
 lemma posDef_ridge_of_posDef {A : Matrix ι κ ℝ} {R : Matrix κ κ ℝ} (hR : R.PosDef) :
     (Aᵀ * A + R).PosDef := by

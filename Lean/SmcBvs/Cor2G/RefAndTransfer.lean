@@ -88,20 +88,20 @@ def gramHn {n p : ℕ} (D : Data n p) : Matrix (Fin (p + 2)) (Fin (p + 2)) ℝ :
 
 lemma augRow_I0 {n p : ℕ} (D : Data n p) (i : Fin n) : augRow D i (hI0 p) = 1 := by
   unfold augRow
-  rw [dif_pos (show (hI0 p).1 = 0 from rfl)]
+  rw [dite_eq_left (show (hI0 p).1 = 0 from rfl)]
 
 lemma augRow_Ix {n p : ℕ} (D : Data n p) (i : Fin n) (j : Fin p) : augRow D i (hIx j) = (D i).1 j := by
   have h0 : ¬ (hIx j).1 = 0 := by show ¬ (j.1 + 1 = 0); omega
   have h1 : (hIx j).1 ≤ p := by show j.1 + 1 ≤ p; exact j.2
   unfold augRow
-  rw [dif_neg h0, dif_pos h1]
+  rw [dite_eq_right h0, dite_eq_left h1]
   congr 1
 
 lemma augRow_Iy {n p : ℕ} (D : Data n p) (i : Fin n) : augRow D i (hIy p) = (D i).2 := by
   have h0 : ¬ (hIy p).1 = 0 := by show ¬ (p + 1 = 0); omega
   have h1 : ¬ (hIy p).1 ≤ p := by show ¬ (p + 1 ≤ p); omega
   unfold augRow
-  rw [dif_neg h0, dif_neg h1]
+  rw [dite_eq_right h0, dite_eq_right h1]
 
 lemma augCol_I0 {n p : ℕ} (D : Data n p) : augCol D (hI0 p) = fun _ => 1 := by
   funext i; exact augRow_I0 D i
@@ -125,12 +125,12 @@ lemma gramHn_I0 {n p : ℕ} (D : Data n p) (a : Fin (p + 2)) : gramHn D (hI0 p) 
 lemma measurable_augRow {n p : ℕ} (i : Fin n) (a : Fin (p + 2)) :
     Measurable fun D : Data n p => augRow D i a := by
   by_cases h0 : a.1 = 0
-  · simp only [augRow, dif_pos h0]
+  · simp only [augRow, dite_eq_left h0]
     exact measurable_const
   · by_cases h : a.1 ≤ p
-    · simp only [augRow, dif_neg h0, dif_pos h]
+    · simp only [augRow, dite_eq_right h0, dite_eq_left h]
       exact (measurable_pi_apply _).comp (measurable_fst.comp (measurable_pi_apply i))
-    · simp only [augRow, dif_neg h0, dif_neg h]
+    · simp only [augRow, dite_eq_right h0, dite_eq_right h]
       exact measurable_snd.comp (measurable_pi_apply i)
 
 /-- `H_n` is a measurable function of the data. -/
@@ -291,7 +291,7 @@ lemma measurableSet_retainedH_eq (n : ℕ) {p : ℕ} (R : Finset (Fin p)) :
   have h : {H : HMat p | retainedH n H = R} =
       ⋂ j : Fin p, {H : HMat p | (cenH n H (hIx j) (hIx j) ≠ 0 ↔ j ∈ R)} := by
     ext H
-    simp only [Set.mem_setOf_eq, Set.mem_iInter, retainedH, Finset.ext_iff, Finset.mem_filter,
+    simp only [Set.mem_ofPred_eq, Set.mem_iInter, retainedH, Finset.ext_iff, Finset.mem_filter,
       Finset.mem_univ, true_and, iff_self]
   rw [h]
   refine MeasurableSet.iInter fun j => ?_
@@ -447,10 +447,8 @@ lemma measurable_phi_param {X : Type*} [MeasurableSpace X] {μ s y : X → ℝ}
     Measurable fun x => phi (μ x) (s x) (y x) := by
   have hv : Measurable fun x => ((s x).toNNReal : ℝ) := hs.real_toNNReal.coe_nnreal_real
   unfold phi gaussianPDFReal
-  first
-  | exact ((measurable_const.mul hv).sqrt.inv).mul
-      ((((hy.sub hμ).pow_const 2).neg.div (measurable_const.mul hv)).exp)
-  | fun_prop
+  exact ((measurable_const.mul hv).sqrt.inv).mul
+    ((((hy.sub hμ).pow_const 2).neg.div (measurable_const.mul hv)).exp)
 
 lemma measurable_gramSH_entry (n : ℕ) {p : ℕ} (S : Finset (Fin p)) (j k : S) :
     Measurable fun H : HMat p => gramSH n H S j k := by
@@ -469,9 +467,7 @@ lemma measurable_yyH (n : ℕ) {p : ℕ} : Measurable fun H : HMat p => yyH n H 
 lemma measurable_igDens_ab : Measurable fun v : ℝ => igDens a0 b0 v := by
   simp only [igDens]
   refine Measurable.ite measurableSet_Ioi ?_ measurable_const
-  first
-  | exact (measurable_const.mul (measurable_id.pow_const _)).mul (measurable_const.div measurable_id).exp
-  | fun_prop
+  exact (measurable_const.mul (measurable_id.pow_const _)).mul (measurable_const.div measurable_id).exp
 
 lemma measurable_jointH (n : ℕ) {p : ℕ} (S : Finset (Fin p)) :
     Measurable fun x : (HMat p × ℝ) × (S → ℝ) => jointH n x.1.1 S x.2 x.1.2 := by
@@ -488,15 +484,10 @@ lemma measurable_jointH (n : ℕ) {p : ℕ} (S : Finset (Fin p)) :
   have hM : Measurable fun x : (HMat p × ℝ) × (S → ℝ) => gramSH n x.1.1 S + 1 :=
     Matrix.measurable_iff.2 hG1
   have hdet : Measurable fun x : (HMat p × ℝ) × (S → ℝ) => (gramSH n x.1.1 S + 1).det := by
-    first
-    | exact (Continuous.matrix_det (A := fun M : Matrix S S ℝ => M) continuous_id).measurable.comp hM
-    | exact (show Continuous fun M : Matrix S S ℝ => M.det by fun_prop).measurable.comp hM
+    exact (Continuous.matrix_det (A := fun M : Matrix S S ℝ => M) continuous_id).measurable.comp hM
   have hq : Measurable fun x : (HMat p × ℝ) × (S → ℝ) => x.2 ⬝ᵥ (gramSH n x.1.1 S + 1) *ᵥ x.2 := by
-    first
-    | exact (show Continuous fun q : Matrix S S ℝ × (S → ℝ) => q.2 ⬝ᵥ q.1 *ᵥ q.2 by fun_prop).measurable.comp
-        (hM.prodMk measurable_snd)
-    | (simp only [dotProduct, Matrix.mulVec]; exact Finset.measurable_sum _ fun j _ => (hθ j).mul
-         (Finset.measurable_sum _ fun k _ => (hG1 j k).mul (hθ k)))
+    exact (show Continuous fun q : Matrix S S ℝ × (S → ℝ) => q.2 ⬝ᵥ q.1 *ᵥ q.2 by fun_prop).measurable.comp
+      (hM.prodMk measurable_snd)
   have hrss : Measurable fun x : (HMat p × ℝ) × (S → ℝ) => rssH n x.1.1 S x.2 := by
     unfold rssH
     exact (((measurable_yyH n).comp hH).sub (measurable_const.mul
@@ -526,10 +517,10 @@ lemma measurable_fittedMeanH (n : ℕ) {p : ℕ} (S : Finset (Fin p)) :
       betaOrigH n w.1.1.1 S w.1.2 j := by
     intro j
     by_cases hj : j ∈ S
-    · simp only [betaOrigH, dif_pos hj]
+    · simp only [betaOrigH, dite_eq_left hj]
       exact (((measurable_syH n).comp hH).mul ((measurable_pi_apply _).comp hθ)).div
         ((measurable_dcolH n j).comp hH)
-    · simp only [betaOrigH, dif_neg hj]
+    · simp only [betaOrigH, dite_eq_right hj]
       exact measurable_const
   unfold fittedMeanH
   exact (measurable_ybarH.comp hH).add (Finset.measurable_sum _ fun j _ =>
@@ -576,8 +567,8 @@ lemma postNum_eq_numH {n p : ℕ} (hn : n ≠ 0) (D : Data n p) (E : DrawEvent p
   refine lintegral_congr fun v => lintegral_congr fun θ => ?_
   rw [jointH_gramHn hn]
   by_cases h : E S θ v
-  · rw [if_pos h, if_pos ((hE S θ v).1 h)]
-  · rw [if_neg h, if_neg fun h' => h ((hE S θ v).2 h')]
+  · rw [ite_eq_left h, ite_eq_left ((hE S θ v).1 h)]
+  · rw [ite_eq_right h, ite_eq_right fun h' => h ((hE S θ v).2 h')]
 
 open Classical in
 lemma measurable_integrand (n : ℕ) {p : ℕ} (E' : HDrawEvent p) (S : Finset (Fin p))
@@ -604,9 +595,9 @@ theorem measurable_numH (n : ℕ) {p : ℕ} (E' : HDrawEvent p)
     unfold numH
     calc ∑ S ∈ OmegaH n H, intH n E' S H
         = ∑ S ∈ OmegaH n H, {H' : HMat p | S ∈ OmegaH n H'}.indicator (intH n E' S) H :=
-          Finset.sum_congr rfl fun S hS => by simp [Set.indicator_apply, hS]
+          Finset.sum_congr rfl fun S hS => by simp [hS]
       _ = ∑ S, {H' : HMat p | S ∈ OmegaH n H'}.indicator (intH n E' S) H :=
-          Finset.sum_subset (Finset.subset_univ _) fun S _ hS => by simp [Set.indicator_apply, hS]
+          Finset.sum_subset (Finset.subset_univ _) fun S _ hS => by simp [hS]
   rw [heq]
   exact Finset.measurable_sum _ fun S _ => (measurable_intH n E' S (hE S)).indicator (hset S)
 
@@ -624,9 +615,7 @@ lemma measurable_PsiG (n : ℕ) {p : ℕ} (E' : HDrawEvent p)
   have h2 := measurable_numH (p := p) n (fun _ _ _ _ => True)
     (fun _ => MeasurableSet.const True)
   have h3 : Measurable fun H : HMat p => numH n E' H / numH n (fun _ _ _ _ => True) H := by
-    first
-    | exact h1.div h2
-    | (simp only [div_eq_mul_inv]; exact h1.mul h2.inv)
+    exact h1.div h2
   show Measurable fun H => PsiG n E' g H
   unfold PsiG
   exact Measurable.ite (measurableSet_ExcH n) measurable_const (hg.comp h3.ennreal_toReal)
@@ -637,9 +626,9 @@ lemma PsiG_gramHn {n p : ℕ} (D : Data n p) (E : DrawEvent p) (E' : HDrawEvent 
     PsiG n E' g (gramHn D) = if Exceptional D then 1 else g (postProb D E) := by
   unfold PsiG
   by_cases hD : Exceptional D
-  · rw [if_pos ((ExcH_gramHn D).2 hD), if_pos hD]
+  · rw [ite_eq_left ((ExcH_gramHn D).2 hD), ite_eq_left hD]
   · have hn : n ≠ 0 := ne_zero_of_not_exc D hD
-    rw [if_neg fun h => hD ((ExcH_gramHn D).1 h), if_neg hD]
+    rw [ite_eq_right fun h => hD ((ExcH_gramHn D).1 h), ite_eq_right hD]
     unfold postProb
     rw [postNum_eq_numH hn D E E' (hE hD),
       postNum_eq_numH hn D (fun _ _ _ => True) (fun _ _ _ _ => True) (fun _ _ _ => Iff.rfl)]
@@ -699,7 +688,7 @@ lemma Psi1_event (tr : TruthSeq) (n : ℕ) (M u : ℝ) :
   refine ⟨{H | ExcH n H} ∪ {H | u < Psi1 tr n M H},
     (measurableSet_ExcH n).union (measurableSet_lt measurable_const (measurable_Psi1 tr n M)), ?_⟩
   ext D
-  simp only [Set.mem_setOf_eq, Set.mem_preimage, Set.mem_union, ExcH_gramHn, Psi1_gramHn]
+  simp only [Set.mem_ofPred_eq, Set.mem_preimage, Set.mem_union, ExcH_gramHn, Psi1_gramHn]
   by_cases hD : Exceptional D <;> simp [hD]
 
 /-- The failure events of Part II(ii)(a) are preimages of measurable sets under `H_n`. -/
@@ -710,7 +699,7 @@ lemma Psi2_event (tr : TruthSeq) (φ Cβ : ℝ) (n : ℕ) (u : ℝ) :
   refine ⟨{H | ExcH n H} ∪ {H | u < Psi2 tr φ Cβ n H},
     (measurableSet_ExcH n).union (measurableSet_lt measurable_const (measurable_Psi2 tr φ Cβ n)), ?_⟩
   ext D
-  simp only [Set.mem_setOf_eq, Set.mem_preimage, Set.mem_union, ExcH_gramHn, Psi2_gramHn]
+  simp only [Set.mem_ofPred_eq, Set.mem_preimage, Set.mem_union, ExcH_gramHn, Psi2_gramHn]
   by_cases hD : Exceptional D <;> simp [hD]
 
 /-- The failure events of Part II(ii)(b) are preimages of measurable sets under `H_n`. -/
@@ -720,7 +709,7 @@ lemma Psi3_event (tr : TruthSeq) (n : ℕ) (u : ℝ) :
   refine ⟨{H | ExcH n H} ∪ {H | u < Psi3 tr n H},
     (measurableSet_ExcH n).union (measurableSet_lt measurable_const (measurable_Psi3 tr n)), ?_⟩
   ext D
-  simp only [Set.mem_setOf_eq, Set.mem_preimage, Set.mem_union, ExcH_gramHn, Psi3_gramHn]
+  simp only [Set.mem_ofPred_eq, Set.mem_preimage, Set.mem_union, ExcH_gramHn, Psi3_gramHn]
   by_cases hD : Exceptional D <;> simp [hD]
 
 /-! ## Inequality (K) and Proposition 4.3 (transfer) -/
@@ -737,7 +726,7 @@ def TransferIneqK (tr : TruthSeq) (P : ∀ n, Measure (Data n (tr.p n)))
       ENNReal.ofReal (CK * Real.exp (-(cK * (n : ℝ))))
 
 /-- `C_K n^{-a} + C_K e^{-c_K n} ≤ n^{-b}` for all large `n`, when `0 < b < a`. -/
-lemma transfer_rate_eventually {CK cK a b : ℝ} (hCK : 0 < CK) (hcK : 0 < cK) (hb : 0 < b) (hab : b < a) :
+lemma transfer_rate_eventually {CK cK a b : ℝ} (hCK : 0 < CK) (hcK : 0 < cK) (_hb : 0 < b) (hab : b < a) :
     ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
       CK * (n : ℝ) ^ (-a) + CK * Real.exp (-(cK * n)) ≤ (n : ℝ) ^ (-b) := by
   have h1 : Tendsto (fun x : ℝ => x ^ (-(a - b))) atTop (𝓝 0) := tendsto_rpow_neg_atTop (by linarith)
@@ -844,7 +833,7 @@ theorem transfer_part2_dist (sC : ℕ) (A L cψ κbar cHref M0 CK cK γ : ℝ) (
   · refine ⟨1, fun n hn => ?_⟩
     have hPprob : IsProbabilityMeasure (P n) := by
       rw [hCP.law n]
-      haveI := hCP.Q_prob n
+      have := hCP.Q_prob n
       infer_instance
     have hexp : 0 ≤ -(η * cHref * M) := by nlinarith
     have h1 : (1 : ℝ) ≤ (n : ℝ) ^ (-(η * cHref * M)) :=
@@ -852,7 +841,7 @@ theorem transfer_part2_dist (sC : ℕ) (A L cψ κbar cHref M0 CK cK γ : ℝ) (
     calc P n _ ≤ 1 := prob_le_one
       _ = ENNReal.ofReal 1 := ENNReal.ofReal_one.symm
       _ ≤ ENNReal.ofReal ((n : ℝ) ^ (-(η * cHref * M))) := ENNReal.ofReal_le_ofReal h1
-  · push_neg at hη0
+  · push Not at hη0
     obtain ⟨n1, hn0⟩ := hT tr (fun n => tr.iidLaw n) hCP.toRefGL hSp hDim hSG hNC hSNR M hM
     have hb : 0 < η * cHref * M := mul_pos (mul_pos hη0 hc) hMpos
     have hab : η * cHref * M < cHref * M * γ := by
@@ -964,7 +953,7 @@ theorem transfer_part2_select (sC : ℕ) (A L cψ κbar φ Cβ : ℝ)
     · exact Or.inl hD
     · by_cases hE : Exceptional D
       · exact Or.inl hE
-      · exact Or.inr (lt_of_lt_of_le hjD (TS.one_sub_pip_le (TS.one_le_of_not_exceptional D hE) D hE hj))
+      · exact Or.inr (lt_of_lt_of_le hjD (TS.one_sub_pip_le (TS.one_le_of_not_exceptional D hE) D hj))
   · -- (b): `1 - Π(S₀) = O_P(r_n)` through `Ψ₃`, then `HPM = MPM = S₀` by (D7)
     simp only [max_le_iff] at hn
     obtain ⟨hnW, hnβ, ⟨hn', hnK⟩, hnE', hnH'⟩ := hn
@@ -982,7 +971,7 @@ theorem transfer_part2_select (sC : ℕ) (A L cψ κbar φ Cβ : ℝ)
     · exact Or.inl hE
     · refine Or.inr ?_
       by_contra hlt
-      push_neg at hlt
+      push Not at hlt
       have hhalf : 1 / 2 < postModel D (tr.S0 n) := by linarith [hKr n hnH']
       obtain ⟨h1, h2⟩ := TS.hpm_mpm_of_half (TS.one_le_of_not_exceptional D hE) D hE (tr.S0 n) hhalf
       rcases hD' with h | h | h

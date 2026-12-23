@@ -591,7 +591,7 @@ theorem jstar_generic {n p : ℕ} (hn : 2 ≤ n) (X : Matrix (Fin n) (Fin p) ℝ
           mul_le_mul_of_nonneg_left hmj (abs_nonneg _)
   -- r ≥ (n−1) λ ‖t_M‖₂²  ((E2))
   have ht'0 : ∀ j, j ∉ S0 \ S → (fun k => if k ∈ S0 \ S then t k else 0) j = 0 := fun j hj => by
-    exact if_neg hj
+    exact ite_eq_right hj
   have hνt' : rsd (colSub X S) (X *ᵥ fun k => if k ∈ S0 \ S then t k else 0)
       = rsd (colSub X S) (X *ᵥ t) := by
     rw [rsd_mulVec_eq_sum X S (S0 \ S) _ (fun j hjM _ => ht'0 j hjM), hνsum]
@@ -603,10 +603,10 @@ theorem jstar_generic {n p : ℕ} (hn : 2 ≤ n) (X : Matrix (Fin n) (Fin p) ℝ
         = ∑ j, (if j ∈ S0 \ S then t j else 0) * (if j ∈ S0 \ S then t j else 0) := by
       refine Finset.sum_subset (Finset.subset_univ _) ?_
       intro j _ hj
-      rw [if_neg hj, mul_zero]
+      rw [ite_eq_right hj, mul_zero]
     rw [dotProduct, ← hsub']
     refine Finset.sum_congr rfl fun j hj => ?_
-    rw [if_pos hj, sq]
+    rw [ite_eq_left hj, sq]
   have hr_low : ((n : ℝ) - 1) * lam * ∑ j ∈ S0 \ S, t j ^ 2
       ≤ rsd (colSub X S) (X *ᵥ t) ⬝ᵥ rsd (colSub X S) (X *ᵥ t) := by
     have h := resid_floor X hg.le hW hMS

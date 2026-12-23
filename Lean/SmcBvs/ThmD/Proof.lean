@@ -134,7 +134,7 @@ theorem thm_th_dist_window (s : ℕ) (A cψ κbar : ℝ) (hA : 1 ≤ A) (hcψ : 
   let q := qwin n (tr'.p n) s A M
   have hq1 : 1 ≤ q := qwin_one_le n (tr.p n) s hA0 hM1 (by omega) (by omega)
   have htpos : 1 ≤ t := by linarith [mul_le_mul_of_nonneg_right hM0s hlog0.le]
-  have hscale : Cs ^ 2 * t = M * Real.log n := by rw [ht]; field_simp [hCs0.ne'] <;> ring
+  have hscale : Cs ^ 2 * t = M * Real.log n := by rw [ht]; field_simp [hCs0.ne']
   have hceil := Nat.ceil_lt_add_one (show 0 ≤ Cq s A * M * Real.log n from mul_nonneg (mul_nonneg hCq.le (by linarith)) hlog0.le)
   have hqw : (q : ℝ) ≤ Cw * t := by
     have h : q ≤ ⌈Cq s A * M * Real.log n⌉₊ := min_le_right _ _

@@ -63,20 +63,20 @@ theorem dmeas_catDraw {Ω : Type*} [MeasurableSpace Ω] {α : Type} (u : Ω → 
     simp only [catDraw, hn, ← List.head?_map, ← List.getElem?_map, hl]
   rw [e]
   by_cases h1 : labels.length ≤ 1
-  · simp only [if_pos h1]
+  · simp only [ite_eq_left h1]
     exact DMeas.const _
-  · simp only [if_neg h1]
+  · simp only [ite_eq_right h1]
     exact (DMeas.of_measurable hk).comp fun k => (labels[k]?, idx + 1)
 
 /-- A draw whose outcome list is a fixed list mapped to `(label, measurable weight)`. -/
 theorem dmeas_catDraw_map {Ω : Type*} [MeasurableSpace Ω] {β α : Type} (u : Ω → ℕ → ℝ) (hu : Measurable u)
     (ls : List β) (lab : β → α) (wt : β → Ω → ℝ) (hwt : ∀ b, Measurable (wt b)) (idx : ℕ) :
     DMeas fun ω => catDraw (u ω) (ls.map fun b => (lab b, wt b ω)) idx := by
-  refine dmeas_catDraw u hu _ (ls.map lab) (fun ω => by rw [List.map_map] <;> rfl) (fun i => ?_) idx
+  refine dmeas_catDraw u hu _ (ls.map lab) (fun ω => by rw [List.map_map]; rfl) (fun i => ?_) idx
   have e : (fun ω => ((ls.map fun b => (lab b, wt b ω)).map Prod.snd).getD i 0) =
       fun ω => (ls[i]?.map fun b => wt b ω).getD 0 := by
     funext ω
-    rw [List.map_map, List.getD_eq_getElem?_getD, List.getElem?_map] <;> rfl
+    rw [List.map_map, List.getD_eq_getElem?_getD, List.getElem?_map]; rfl
   rw [e]
   cases ls[i]? with
   | none => exact (measurable_const : Measurable fun _ : Ω => (0 : ℝ))
@@ -91,7 +91,7 @@ theorem dmeas_catDraw_two {Ω : Type*} [MeasurableSpace Ω] {α : Type} (u : Ω 
   · simpa using hw
   · simp only [List.map_cons, List.map_nil, List.getD_cons_succ, List.getD_cons_zero]
     exact measurable_const.sub hw
-  · simpa using (measurable_const : Measurable fun _ : Ω => (0 : ℝ))
+  · simp
 
 /-- `seqMap` of draws that are `DMeas` for every fixed input. -/
 theorem dmeas_seqMap {Ω : Type*} [MeasurableSpace Ω] {β α : Type} (f : Ω → β → ℕ → α × ℕ)
@@ -173,7 +173,7 @@ theorem dmeas_drawStep {Ω : Type*} [MeasurableSpace Ω] (I : RunIn n p Ω) (ss 
     by_cases hc : S.card = 0 ∨ S.card = p
     · refine (DMeas.const ((S, none, idx) : Finset (Fin p) × Option (Finset (Fin p)) × ℕ)).congr
         fun ω => ?_
-      simp only [drawStep, if_pos hc] <;> rfl
+      simp only [drawStep, ite_eq_left hc]
     · have hrj := dmeas_catDraw_map I.u I.hu (S.sort (· ≤ ·)) (fun j => j)
         (fun _ _ => (1 : ℝ) / S.card) (fun _ => measurable_const) idx
       refine (hrj.bind (fun rj ω =>
@@ -213,12 +213,12 @@ theorem dmeas_drawStep {Ω : Type*} [MeasurableSpace Ω] (I : RunIn n p Ω) (ss 
             (measurable_const.min ((hγ _).div (hγ S))) i2).comp
             fun ra => (if ra.1 = some true then insert l (S.erase j) else S,
               (none : Option (Finset (Fin p))), ra.2)
-      · simp only [drawStep, if_neg hc] <;> rfl
+      · simp only [drawStep, ite_eq_right hc]; rfl
   | nbrSwap b =>
     by_cases hc : S = ∅
     · refine (DMeas.const ((S, none, idx) : Finset (Fin p) × Option (Finset (Fin p)) × ℕ)).congr
         fun ω => ?_
-      simp only [drawStep, if_pos hc] <;> rfl
+      simp only [drawStep, ite_eq_left hc]
     · have hrj := dmeas_catDraw_map I.u I.hu (S.sort (· ≤ ·)) (fun j => j)
         (fun _ _ => (1 : ℝ) / S.card) (fun _ => measurable_const) idx
       refine (hrj.bind (fun rj ω => match rj.1 with
@@ -251,7 +251,7 @@ theorem dmeas_drawStep {Ω : Type*} [MeasurableSpace Ω] (I : RunIn n p Ω) (ss 
         · by_cases hg : ss.graph.nbr j \ S = ∅
           · refine (DMeas.const ((S, none, i1) : Finset (Fin p) × Option (Finset (Fin p)) × ℕ)).congr
               fun ω => ?_
-            simp only [if_pos hg] <;> rfl
+            simp only [ite_eq_left hg]
           · have hrl := dmeas_catDraw_map I.u I.hu ((ss.graph.nbr j \ S).sort (· ≤ ·)) (fun l => l)
               (fun _ _ => (1 : ℝ) / (ss.graph.nbr j \ S).card) (fun _ => measurable_const) i1
             refine (hrl.bind (fun rl ω => match rl.1 with
@@ -275,8 +275,8 @@ theorem dmeas_drawStep {Ω : Type*} [MeasurableSpace Ω] (I : RunIn n p Ω) (ss 
                   (measurable_const.min (((hγ _).div (hγ S)).mul measurable_const)) i2).comp
                   fun ra => (if ra.1 = some true then insert l (S.erase j) else S,
                     (none : Option (Finset (Fin p))), ra.2)
-            · simp only [if_neg hg] <;> rfl
-      · simp only [drawStep, if_neg hc] <;> rfl
+            · simp only [ite_eq_right hg]
+      · simp only [drawStep, ite_eq_right hc]; rfl
   | indep =>
     exact (dmeas_drawBackward I ss idx).bind
       (fun rb ω => (if (catDraw (I.u ω) [(true, min 1 (Real.exp (φ ω * (dFunc (I.D ω) ss rb.1 -

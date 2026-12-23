@@ -130,7 +130,7 @@ theorem sigmaMat_posSemidef {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) 
 theorem muT_sum_univ {n p : ℕ} {D : Data n p} (hD : ValidData D) (ss : SamplerSettings p)
     (g : GridL) (t : ℕ) : ∑ S, muT D ss g t S = 1 :=
   (Finset.sum_subset (Finset.subset_univ (Omega D))
-    fun S _ hS => Positive.muT_eq_zero_of_not_mem D ss g t hS).symm.trans
+    fun _S _ hS => Positive.muT_eq_zero_of_not_mem D ss g t hS).symm.trans
     (Positive.muT_sum_eq_one D ss hD g t)
 
 /-! ## 3. Pooling independent islands -/
@@ -1188,7 +1188,7 @@ theorem island_clt_of_runs {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : S
     ∀ F : EuclideanSpace ℝ (Fin (p + 1)) →ᵇ ℝ,
       Tendsto (fun k => ∫ ω, F (Vtil D ss (calOf g k) (U k ω) r) ∂P) atTop
         (𝓝 (∫ y, F y ∂(SmcBvs.normalLaw (p + 1) (sigmaMat D ss g)))) := by
-  haveI := hP
+  have := hP
   have hd := fk_vector_clt (concreteDynamics D hD ss g hK) I (hRec D ss (glL g)) (pipPost D)
     hK.recording_bounds (fun j => Positive.pipPost_mem_Icc D hD j) (concrete_target hD hK)
   rw [fk_sigma_eq_sigmaMat hD hK] at hd
@@ -1220,7 +1220,7 @@ theorem part5d_of_runs {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sampl
     ((∀ k, iIndepFun (fun r ω => U k ω r) P) → ∀ F : EuclideanSpace ℝ (Fin (p + 1)) →ᵇ ℝ,
       Tendsto (fun k => ∫ ω, F (VtilPool D ss (calOf g k) (U k ω)) ∂P) atTop
         (𝓝 (∫ y, F y ∂(normalLaw (p + 1) ((1 / (R : ℝ)) • sigmaMat D ss g))))) := by
-  haveI := hP
+  have := hP
   have hpsd := sigmaMat_posSemidef_of_kernel hD hK
   have hisl : ∀ r (F : EuclideanSpace ℝ (Fin (p + 1)) →ᵇ ℝ),
       Tendsto (fun k => ∫ ω, F (Vtil D ss (calOf g k) (U k ω) r) ∂P) atTop

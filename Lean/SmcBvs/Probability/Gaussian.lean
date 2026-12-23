@@ -291,7 +291,7 @@ lemma exists_orthDiag {A : Matrix (Fin N) (Fin N) ℝ} (hA : A.IsHermitian) :
     rw [← hV] at h
     rw [hs] at h
     refine h.trans ?_
-    simp [Function.comp_def]
+    simp
 
 lemma mulTranspose_eq_one {U : Matrix (Fin N) (Fin N) ℝ} (hU : Uᵀ * U = 1) : U * Uᵀ = 1 := by
   exact mul_eq_one_comm.mp hU

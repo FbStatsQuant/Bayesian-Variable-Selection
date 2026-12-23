@@ -140,9 +140,9 @@ lemma lossIncl_eq_Ziv (tr : TruthSeq) (φ Cβ : ℝ) (n : ℕ) (X : Fin n → Fi
     lossIncl tr φ Cβ n (noiseData X (tr.β n) ε) = Ziv X (tr.β n) (Jsel tr φ Cβ n) ε := by
   have hiff := exceptional_noiseData_iff X (tr.β n) ε hnc hp
   by_cases hc : IsConstVec (yraw (noiseData X (tr.β n) ε))
-  · simp only [lossIncl, Ziv, if_pos (hiff.2 hc), if_pos hc]
+  · simp only [lossIncl, Ziv, ite_eq_left (hiff.2 hc), ite_eq_left hc]
   · have hne := mt hiff.1 hc
-    simp only [lossIncl, Ziv, if_neg hne, if_neg hc]
+    simp only [lossIncl, Ziv, ite_eq_right hne, ite_eq_right hc]
     have hsum := postProb_model_add_compl (one_le_of_not_exceptional _ hne) (noiseData X (tr.β n) ε)
       (fun S => Jsel tr φ Cβ n ⊆ S)
     linarith only [hsum]
@@ -157,7 +157,7 @@ lemma lossExact_le_Zi (tr : TruthSeq) (n : ℕ) (X : Fin n → Fin (tr.p n) → 
   · exact lossExact_le_one tr n _
   · have hne : ¬ Exceptional (noiseData X (tr.β n) ε) := fun h => hc (hiff.1 h)
     unfold lossExact
-    rw [if_neg hne, S0_eq_suppF tr n] <;> exact le_rfl
+    rw [ite_eq_right hne, S0_eq_suppF tr n]
 
 /-! ## Step 4: Tonelli over design × noise -/
 
@@ -256,7 +256,7 @@ theorem expectation_bound (s : ℕ) {A L cψ κbar φ Cβ : ℝ} (hA : 1 ≤ A) 
     intro k
     by_cases hk : 1 ≤ k ∧ k ≤ s
     · have hc : Lstar k A < Cβ ^ 2 / 16 :=
-        lt_of_le_of_lt (Lstar_le_c0sel hA0 hk.1 hk.2) (c0sel_lt_of_Csel_lt hA0 hCβ)
+        lt_of_le_of_lt (Lstar_le_c0sel hk.1 hk.2) (c0sel_lt_of_Csel_lt hCβ)
       obtain ⟨C, N, h⟩ := hFD k hk.1 hc
       exact ⟨C, N, fun _ _ => h⟩
     · exact ⟨0, 0, fun h1 h2 => absurd ⟨h1, h2⟩ hk⟩
@@ -282,7 +282,7 @@ theorem expectation_bound (s : ℕ) {A L cψ κbar φ Cβ : ℝ} (hA : 1 ≤ A) 
   have hα' : tr'.α n = 0 := red_α tr n
   have hσ' : tr'.σ n = 1 := red_σ tr hσ
   -- Step 2: the design event
-  obtain ⟨hPdes, hgood⟩ := design_step_fd hSel' hA hL hcψ hκ hφ0 n hσ' hnW hnB hn2s
+  obtain ⟨hPdes, hgood⟩ := design_step_fd hSel' hA hL hcψ hκ n hσ' hnW hnB hn2s
   obtain ⟨hp2, hpA⟩ := hSel'.dim.bounds n (by omega)
   set k := (tr'.S0 n).card with hk
   have hk1 : 1 ≤ k := hSel'.s0_pos n

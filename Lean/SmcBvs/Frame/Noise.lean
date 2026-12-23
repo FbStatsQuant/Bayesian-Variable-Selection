@@ -54,7 +54,7 @@ theorem measurableSet_noiseEvent (A : ℝ) (n : ℕ) (X : Fin n → Fin p → �
           (3 * A + 5) * (T.card : ℝ) * Real.log n + 3 * x}
     have hset : {ε | N2 A n X dbar x ε} = ⋂ T, E T := by
       ext ε
-      simp only [Set.mem_iInter, Set.mem_setOf_eq, N2, E]
+      simp only [Set.mem_iInter, Set.mem_ofPred_eq, N2, E]
     rw [hset]
     apply MeasurableSet.iInter
     intro T
@@ -67,14 +67,14 @@ theorem measurableSet_noiseEvent (A : ℝ) (n : ℕ) (X : Fin n → Fin p → �
         exact measurableSet_le (hsq _ hP) measurable_const
       · have hU : E T = Set.univ := by
           ext ε
-          simp only [E, Set.mem_setOf_eq, Set.mem_univ, iff_true]
+          simp only [E, Set.mem_ofPred_eq, Set.mem_univ, iff_true]
           intro _ h
           exact absurd h h₂
         rw [hU]
         exact MeasurableSet.univ
     · have hU : E T = Set.univ := by
         ext ε
-        simp only [E, Set.mem_setOf_eq, Set.mem_univ, iff_true]
+        simp only [E, Set.mem_ofPred_eq, Set.mem_univ, iff_true]
         intro h
         exact absurd h h₁
       rw [hU]
@@ -95,7 +95,7 @@ private theorem log_three_le : Real.log 3 ≤ 4 / 3 := by
 /-- Gaussian upper tail: for `P` symmetric idempotent with `tr P = r ≤ d` and `x > 0`,
 `P(zᵀPz ≥ 2d + 3x) ≤ e^{−x}` under `N_N(0, I)`. -/
 private theorem chi_upper {N : ℕ} {P : Matrix (Fin N) (Fin N) ℝ} (hs : P.IsHermitian) (hP : P * P = P)
-    {r d : ℕ} (htr : P.trace = (r : ℝ)) (hrd : r ≤ d) {x : ℝ} (hx : 0 < x) :
+    {r d : ℕ} (htr : P.trace = (r : ℝ)) (hrd : r ≤ d) {x : ℝ} (_hx : 0 < x) :
     stdGaussPi N {z | 2 * (d : ℝ) + 3 * x ≤ z ⬝ᵥ P *ᵥ z} ≤ ENNReal.ofReal (Real.exp (-x)) := by
   have hX := chiSqMgf_proj hs hP htr
   apply measure_le_ofReal_of_real
@@ -182,7 +182,7 @@ private theorem union_chi_proj {N : ℕ} (hp : 1 ≤ p) (Q : Finset (Fin p) → 
     _ ≤ ENNReal.ofReal (Real.exp (-t)) := ENNReal.ofReal_le_ofReal hsum
 
 /-- `A0r:noise`, tail bound: `P_e(ℋ_x(d̄)ᶜ) ≤ 3 e^{-x}`. -/
-theorem noiseEvent_bad_le (hn : 3 ≤ n) {A : ℝ} (hA : 1 ≤ A) (hp : 1 ≤ p)
+theorem noiseEvent_bad_le (hn : 3 ≤ n) {A : ℝ} (_hA : 1 ≤ A) (hp : 1 ≤ p)
     (hpA : (p : ℝ) ≤ (n : ℝ) ^ A) (X : Fin n → Fin p → ℝ) (dbar : ℕ) {x : ℝ} (hx : 0 < x) :
     stdGaussPi n {ε | ¬ NoiseEvent A n X dbar x ε} ≤ ENNReal.ofReal (3 * Real.exp (-x)) := by
   classical
@@ -270,7 +270,7 @@ theorem noiseEvent_scale (hn : 3 ≤ n) {A B g0 x : ℝ} (hA : 1 ≤ A) (hB : 0 
     (mul_nonneg (by linarith) (Nat.cast_nonneg S.card)) (Real.log_natCast_nonneg n)
   -- Express the smallness condition in the same units as the two energy bounds.
   have hroot : Real.sqrt (N * x) = N * Real.sqrt (x / N) := by
-    have h : N * x = N ^ 2 * (x / N) := by field_simp [hN.ne'] <;> ring
+    have h : N * x = N ^ 2 * (x / N) := by field_simp [hN.ne']
     rw [h, Real.sqrt_mul (sq_nonneg N), Real.sqrt_sq hN.le]
   have hbudget : 2 * Real.sqrt (N * x) + K + 5 * x ≤ N / 2 := by
     change 2 * Real.sqrt (x / N) + (K + 5 * x) / N ≤ 1 / 2 at hcond

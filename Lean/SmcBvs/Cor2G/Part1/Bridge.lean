@@ -241,7 +241,7 @@ theorem cor2g_part1_select_impl_of_inst (hInst : P1SelInstantiation) (sC : ℕ) 
   have hs : 1 ≤ sC := le_trans (hs1 0) (hsp.card_S0_le 0)
   have hCβ' : p1_CselKappa sC A varkappa < Cβ := by
     unfold CselKappaOf at hCβ
-    rwa [if_pos hs] at hCβ
+    rwa [ite_eq_left hs] at hCβ
   have hv : (mkSelPar sC A L cψ κbar K varkappa φ Cβ cw).Valid :=
     ⟨hs, hA, hL, hcψ, hκbar, hK, hvk1, hvk2, hφ0, hφ1, hCβ', hcw⟩
   have hσ : ∀ n, 0 < tr.σ n := hCP.σ_pos

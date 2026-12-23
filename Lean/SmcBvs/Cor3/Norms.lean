@@ -420,7 +420,7 @@ theorem phiN_pos_of_posDef (tr : TruthSeq) (n m : ℕ)
     (hpd : ∀ T : Finset (Fin (tr.p n)), (corrMat tr n T).PosDef)
     (hne : (phiFamily tr n m).Nonempty) : 0 < phiN tr n m := by
   unfold phiN
-  rw [dif_pos hne]
+  rw [dite_eq_left hne]
   refine (Finset.lt_inf'_iff _).mpr fun U hU => ?_
   have hU1 : 1 ≤ U.card := ((mem_phiFamily tr n m U).mp hU).2.1
   have : Nonempty U :=
@@ -445,7 +445,7 @@ theorem phiN_le_lambdaMin (tr : TruthSeq) (n m : ℕ) (U : Finset (Fin (tr.p n))
   have hmem : U ∈ phiFamily tr n m := (mem_phiFamily tr n m U).mpr ⟨hS0, h1, hm⟩
   have hne : (phiFamily tr n m).Nonempty := ⟨U, hmem⟩
   unfold phiN
-  rw [dif_pos hne]
+  rw [dite_eq_left hne]
   exact Finset.inf'_le _ hmem
 
 /-- **Combination used in (II-a):** for `δ` supported on a set `U` of the family,

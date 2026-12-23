@@ -557,7 +557,7 @@ theorem lem2_1 (hI : CondI P n) (I : P1CoreInputs P n X) {t : ℝ} (ht1 : 1 ≤ 
     have h : 2 ≤ X.p := X.hp2
     omega
   have hδ : deltaE3 P.L n X.p (P.q n) t ≤ 1 / 8 :=
-    (P.deltaE3_le hn1 hp1 X.hpA ht2).trans hI.b_d
+    (P.deltaE3_le hp1 X.hpA ht2).trans hI.b_d
   obtain ⟨τ1, hτ1⟩ : ∃ τ1, τ1 = Real.sqrt (640 * P.K ^ 4 * t / n) := ⟨_, rfl⟩
   obtain ⟨τ2, hτ2⟩ : ∃ τ2, τ2 = Real.sqrt (2 * P.K ^ 2 * t / n) := ⟨_, rfl⟩
   have hK4 : (0 : ℝ) < 640 * P.K ^ 4 := mul_pos (by norm_num) (pow_pos hK 4)
@@ -794,7 +794,7 @@ theorem lem2_2 (hI : CondI P n) (I : P1CoreInputs P n X) {t : ℝ} (ht1 : 1 ≤ 
     linarith
   have htn : t ≤ n := ht2.trans hlogsq
   obtain ⟨hD, ⟨hN1a, hN1b⟩, hST⟩ := hω
-  have hE3 : X.E3 (P.dn n) ω := I.E3mono _ _ ω (P.deltaE3_le hn1 hp1 X.hpA ht2) hD
+  have hE3 : X.E3 (P.dn n) ω := I.E3mono _ _ ω (P.deltaE3_le hp1 X.hpA ht2) hD
   have hdes := I.des (P.dn n) ω hI.b_d hE3
   have hδ0 := P.dn_nonneg n
   -- (E0)
@@ -1394,7 +1394,7 @@ theorem lemSup_a (hI : CondI P n) (I : P1CoreInputs P n X) (k : ℕ) {t : ℝ} (
       mul_le_mul hs0j hL (by linarith) (by positivity)
     rw [P.CW_eq]
     linarith
-  rw [if_pos hind]
+  rw [ite_eq_left hind]
   -- (2.2) in logarithmic form
   have hBFpos := X.BF_pos I hb J
   have hw0 := I.w_pos X.s0
@@ -1534,9 +1534,9 @@ theorem lemSup_b (hI : CondI P n) (I : P1CoreInputs P n X) (k : ℕ) :
           show j ≤ min X.mbar (X.p - X.s0)
           exact le_min hjm hjM
         have hjI : j ∈ Finset.Ioc k X.jbar := Finset.mem_Ioc.mpr ⟨hkj, hjb⟩
-        rw [if_pos h, if_pos hjI, hMp]
+        rw [ite_eq_left h, ite_eq_left hjI, hMp]
         exact choose_mul_supB_le X hI I (by omega) (show X.S0.card + j ≤ X.p by omega)
-      · rw [if_neg h, mul_zero]
+      · rw [ite_eq_right h, mul_zero]
         split_ifs
         · exact hnn j
         · exact le_refl 0
@@ -1655,7 +1655,7 @@ theorem lemSup_c (hI : CondI P n) (I : P1CoreInputs P n X) (k : ℕ) {Θ : ℝ} 
       {ω | ENNReal.ofReal (Θ ^ (1 / P.vk) * P.qSup X.p n ^ (k + 1)) ≤
         ENNReal.ofReal (X.UpsK k ω ^ (1 / P.vk))} := by
     intro ω hω
-    simp only [Set.mem_setOf_eq] at hω ⊢
+    simp only [Set.mem_ofPred_eq] at hω ⊢
     apply ENNReal.ofReal_le_ofReal
     have h0 : 0 ≤ Θ * (P.Cq * rNKappa n X.p P.vk) ^ (k + 1) := mul_nonneg hΘ0.le (pow_nonneg hD0 _)
     have h1 := Real.rpow_le_rpow h0 hω.le hα0.le

@@ -138,7 +138,7 @@ theorem fd_upsN_bounds (hA : 1 ≤ A) (hCw : 1 ≤ Cw) (hnc : NCond s0 A M g0 c 
     linarith
   constructor
   · by_contra hc
-    push_neg at hc
+    push Not at hc
     have := mul_lt_mul_of_pos_right hc hNd
     rw [ha0] at hmul
     linarith
@@ -150,13 +150,13 @@ theorem fd_upsN_bounds (hA : 1 ≤ A) (hCw : 1 ≤ Cw) (hnc : NCond s0 A M g0 c 
     have hexp := Real.add_one_le_exp (2 * epsN s0 A Cw n)
     have he4 := hnc.eps
     by_contra hc
-    push_neg at hc
+    push Not at hc
     have := mul_lt_mul_of_pos_right (show (1 : ℝ) < upsN A Cw n - 1 by linarith)
       (by linarith : (0 : ℝ) < BA s0 A * Real.log n)
     linarith
 
 /-- `ν = (υ_n/2) N(1 − δ_n)`. -/
-theorem fd_nu_eq (hA : 1 ≤ A) (hCw : 1 ≤ Cw) (hnc : NCond s0 A M g0 c Cw n) :
+theorem fd_nu_eq (_hA : 1 ≤ A) (_hCw : 1 ≤ Cw) (hnc : NCond s0 A M g0 c Cw n) :
     nuPost n = upsN A Cw n / 2 * (((n : ℝ) - 1) * (1 - deltaN A Cw n)) := by
   have h5R : (5 : ℝ) ≤ n := by exact_mod_cast hnc.n5
   have hN : (0 : ℝ) < (n : ℝ) - 1 := by linarith
@@ -273,7 +273,7 @@ theorem superset_sum_le (h : FDHyp s0 A M g0 c Cw n p q X β Jc) {ε : Fin n →
   rw [Finset.mem_filter, Finset.mem_powerset] at hJ
   obtain ⟨hJsub, haj, hjq⟩ := hJ
   have hj1 : 1 ≤ J.card := by omega
-  rw [if_pos (chiJ_le_tauJ h hG hJsub hj1 hjq)]
+  rw [ite_eq_left (chiJ_le_tauJ h hG hJsub hj1 hjq)]
   exact lr_superset_le h hG hJsub hj1 hjq
 
 /-! ## Nonnegativity and measurability of `ups` -/

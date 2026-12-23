@@ -233,7 +233,7 @@ theorem ell_pos (hn : 3 ≤ n) {X : Fin n → Fin p → ℝ} (hnc : ∀ j, ¬ Is
 
 /-- **(C.1), last part**: `π(𝒜) ≤ Σ_{S∈Ω, 𝒜(S)} ℓ(S)/ℓ(S₀)` for `S₀ ∈ Ω`. -/
 theorem postProb_le_sum_lr (hn : 3 ≤ n) {X : Fin n → Fin p → ℝ}
-    (hnc : ∀ j, ¬ IsConstVec (xcol (DX X) j)) (β : Fin p → ℝ) (ε : Fin n → ℝ)
+    (_hnc : ∀ j, ¬ IsConstVec (xcol (DX X) j)) (β : Fin p → ℝ) (ε : Fin n → ℝ)
     (hy : ¬ IsConstVec (yraw (noiseData X β ε))) {S0 : Finset (Fin p)} (hS0 : S0 ∈ Omega (DX X))
     (𝒜 : Finset (Fin p) → Prop) [DecidablePred 𝒜] :
     postProb (noiseData X β ε) (fun S _ _ => 𝒜 S) ≤

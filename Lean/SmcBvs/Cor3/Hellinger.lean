@@ -298,7 +298,7 @@ private lemma fit_of_fourth {k : ℕ} (Px : Measure (Fin k → ℝ)) [IsProbabil
   have hu : 0 ≤ u := by dsimp [u]; positivity
   have hcut (x) (hx : x ∈ S) : u ≤ (m₁ x - m₀ x) ^ 2 / (4 * (v + σ ^ 2)) := by
     have hy : q / 2 ≤ Y x := by change (1 / 2) * q < Y x at hx; linarith
-    calc u = (q / 2) / (16 * σ ^ 2) := by dsimp [u]; field_simp [hσ.ne'] <;> ring
+    calc u = (q / 2) / (16 * σ ^ 2) := by dsimp [u]; field_simp [hσ.ne']; ring
          _ ≤ Y x / (16 * σ ^ 2) := div_le_div_of_nonneg_right hy (by positivity)
          _ ≤ Y x / (4 * (v + σ ^ 2)) :=
            div_le_div_of_nonneg_left (sq_nonneg _) (by positivity) (by linarith)
@@ -307,7 +307,7 @@ private lemma fit_of_fourth {k : ℕ} (Px : Measure (Fin k → ℝ)) [IsProbabil
   have hh := (mul_le_mul_of_nonneg_right hp (mul_nonneg (by norm_num : (0 : ℝ) ≤ 512 / 810) hmin₀)).trans hdef
   have hmin : min 1 u ≤ 810 * L ^ 4 * ε ^ 2 := by
     have hid : 1 / (512 * L ^ 4) * (512 / 810 * min 1 u) = min 1 u / (810 * L ^ 4) := by
-      field_simp [hL₀.ne'] <;> ring
+      field_simp [hL₀.ne']
     rw [hid] at hh
     nlinarith only [(div_le_iff₀ (by positivity : 0 < 810 * L ^ 4)).mp hh]
   have hcap : 810 * L ^ 4 * ε ^ 2 < 1 := by
@@ -348,7 +348,7 @@ theorem lemma_A5_HL (tr : TruthSeq) (n : ℕ)
     intro j _
     have hsd : tr.sd n j ≠ 0 := (Real.sqrt_pos.mpr (hvar j)).ne'
     dsimp [w, TruthSeq.zeta]
-    field_simp [hsd] <;> ring
+    field_simp [hsd]
   have hξ : Measurable ξ := by
     show Measurable fun x : Fin (tr.p n) → ℝ => ∑ j, w j * ((x j - tr.mean n j) / tr.sd n j)
     fun_prop

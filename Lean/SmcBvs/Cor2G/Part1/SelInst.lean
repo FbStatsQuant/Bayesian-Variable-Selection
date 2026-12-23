@@ -140,7 +140,7 @@ theorem post_le_of (hn : 2 ≤ n) {D : Data n p} (hret : pret D = p) (hsy : 0 < 
         split_ifs
         · exact hr S
         · exact le_refl 0) hS0
-    simp only [if_pos hS0m] at h
+    simp only [ite_eq_left hS0m] at h
     exact h
   -- the complementary numerator is at most `∑_{S ∈ U} π(S) m(S)`
   have hsub : (∑ S ∈ Omega D, if S.card ≤ m ∧ ¬ E S then modelPrior D S * mS D S else 0) ≤
@@ -174,7 +174,7 @@ theorem post_le_of (hn : 2 ≤ n) {D : Data n p} (hret : pret D = p) (hsy : 0 < 
 lemma ycV_eq_smul {p : ℕ} {D : Data n p} (hsy : sy D ≠ 0) : ycV D = sy D • ystd D := by
   funext i
   simp only [ycV, ystd, Pi.smul_apply, smul_eq_mul]
-  field_simp [hsy] <;> ring
+  field_simp [hsy]
 
 lemma Qscore_smul {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ] [DecidableEq ι] (m : ℕ)
     (A : Matrix ι κ ℝ) (c : ℝ) (Y : ι → ℝ) : Qscore m A (c • Y) = c ^ 2 * Qscore m A Y := by
@@ -254,7 +254,7 @@ theorem post_le_mkRow {P : P1Par} {m : ℕ} {μ : Measure (Data n (tr.p n))}
   have he (S : Finset (Fin (tr.p n))) :
       ellr D S = (mkRow P tr n m hp2 hpA hS0 hm1 hm2 μ).ell D S := by
     unfold ellr
-    rw [QSr_eq_QF (tr := tr) hsy.ne' S] <;> rfl
+    rw [QSr_eq_QF (tr := tr) hsy.ne' S]; rfl
   exact Finset.sum_congr rfl fun S _ => by rw [he S, he (tr.S0 n)]
 
 /-- A7′ on a small set, expressed in terms of the variance of a supported linear combination. -/
@@ -297,7 +297,7 @@ private lemma missing_coordinate (hn : 2 ≤ n) (D : Data n (tr.p n)) (S : Finse
       have hk' : k.val = j := congrArg Subtype.val hk
       exact hjS (hk' ▸ k.property)
     change padVec (inclSub h0) (th0 D) ⟨j, h0 hj0⟩ - padVec (inclSub h1) b ⟨j, h0 hj0⟩ = _
-    rw [e0, e1, sub_zero] <;> rfl
+    rw [e0, e1, sub_zero]; rfl
   · have hP : colProj (colSub (Xmat D) (S ∪ tr.S0 n)) *ᵥ muVec D (tr.β n) = muVec D (tr.β n) := by
       rw [muc_eq hn D]
       exact colProj_colSub_mulVec_of_subset (Xmat D) h0 _
@@ -346,7 +346,7 @@ private lemma scaled_variance_le {q : ℕ} {D : Data n (tr.p n)} (hn : 1 ≤ n)
       zrow_sub_mean _ _ D hn k (hsd k).ne' i]
     change (xcol D k i - xbar D k) / dcol D k * u k =
       (tr.sd n k / dcol D k * u k) * ((xcol D k i - xbar D k) / tr.sd n k)
-    field_simp [hd k, (hsd k).ne'] <;> ring
+    field_simp [hd k, (hsd k).ne']
   rw [dotSelf_eq_sum_sq]
   simp_rw [hrow]
   have hvar : variance (tr.wz n w) (tr.Px n) = w ⬝ᵥ Matrix.of (tr.corr n) *ᵥ w :=
@@ -377,7 +377,7 @@ theorem signal_of {pp : SelPar} {q : ℕ} {D : Data n (tr.p n)} (hn : 2 ≤ n) (
   have hb : tr.beff n j = |w j| := by
     rw [TruthSeq.beff, hσ, div_one, hwj, thetaVec]
     rw [show tr.sd n j / dcol D j * (dcol D j * tr.β n j) = tr.sd n j * tr.β n j by
-      field_simp [hd j] <;> ring]
+      field_simp [hd j]]
     rw [abs_mul, abs_of_pos (hsd j), mul_comm]
   have hfloor := floor_of tr n hsg hfl (S \ tr.S0 n) Finset.sdiff_disjoint hJ w (by
     rw [Finset.union_sdiff_self_eq_union, Finset.union_comm]
@@ -413,7 +413,7 @@ theorem ridge_up_of (hn : 2 ≤ n) {D : Data n (tr.p n)} (hsy : sy D ≠ 0)
     apply sub_nonneg.mp
     have he : (n : ℝ) / (n + 1) * (1 - 1 / (((n : ℝ) + 1) * g)) -
         (1 - (1 + 1 / g) / ((n : ℝ) + 1)) = 1 / (((n : ℝ) + 1) ^ 2 * g) := by
-      field_simp [hden.ne', hg.ne'] <;> ring
+      field_simp [hden.ne', hg.ne']; ring
     rw [he]
     positivity
   have hlo := (mul_le_mul_of_nonneg_right hc (dotSelfNN v)).trans h

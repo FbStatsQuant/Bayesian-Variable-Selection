@@ -69,7 +69,6 @@ lemma charFun_std_dot {N : ℕ} (c : Fin N → ℝ) :
   simp at this
   rw [this]
   congr 1
-  push_cast
   ring
 
 lemma charFun_gauss1 (b : ℝ) :
@@ -90,7 +89,7 @@ lemma dual_eq_dot {p : ℕ} (ℓ : StrongDual ℝ (Fin p → ℝ)) (v : Fin p �
   simp only [dotProduct]
   refine Finset.sum_congr rfl fun j _ => ?_
   have : (Pi.single j (v j) : Fin p → ℝ) = v j • Pi.single j 1 := by
-    ext i; by_cases h : i = j <;> simp [Pi.single_apply, h]
+    ext i; by_cases h : i = j <;> simp [h]
   rw [this, map_smul, smul_eq_mul, mul_comm]
 
 lemma quad_Lt {p : ℕ} (L : Matrix (Fin p) (Fin p) ℝ) (y : Fin p → ℝ) :
@@ -128,7 +127,7 @@ lemma schur_law {p : ℕ} (L : Matrix (Fin p) (Fin p) ℝ) (hL : L.det ≠ 0) (j
     apply Finset.sum_pos'
     · intro i _; positivity
     · by_contra hcon
-      push_neg at hcon
+      push Not at hcon
       have hz : ∀ i, L⁻¹ i j0 = 0 := by
         intro i
         have := le_antisymm (hcon i (Finset.mem_univ i)) (sq_nonneg _)
@@ -167,11 +166,11 @@ lemma schur_law {p : ℕ} (L : Matrix (Fin p) (Fin p) ℝ) (hL : L.det ≠ 0) (j
         fun j => if j = j0 then (v + e0) ⬝ᵥ (L *ᵥ q.1) + τ * q.2 else (L *ᵥ q.1) j) := by
       refine measurable_pi_iff.mpr fun j => ?_
       by_cases hj : j = j0
-      · simp only [hj, if_true]
+      · simp only [hj, ite_true]
         have : Measurable (fun z : Fin p → ℝ => (v + e0) ⬝ᵥ (L *ᵥ z)) :=
           ((cont_dot _).comp (cont_mulVec L)).measurable
         fun_prop
-      · simp only [hj, if_false]
+      · simp only [hj, ite_false]
         have : Measurable (fun z : Fin p → ℝ => (L *ᵥ z) j) :=
           (measurable_pi_apply j).comp (cont_mulVec L).measurable
         exact this.comp measurable_fst
@@ -188,7 +187,7 @@ lemma schur_law {p : ℕ} (L : Matrix (Fin p) (Fin p) ℝ) (hL : L.det ≠ 0) (j
         · subst hj
           simp [he0, add_dotProduct, single_dotProduct]
           try ring
-        · simp [hj, he0, Pi.single_apply]
+        · simp [hj, he0]
       rw [hu, dotProduct_add, dotProduct_smul, he0, dotProduct_single, smul_eq_mul, ← hdotL,
         add_dotProduct, smul_dotProduct, smul_eq_mul]
       ring
@@ -252,7 +251,7 @@ lemma blp_unique (tr : TruthSeq) (Q : ∀ n, Measure ((Fin (tr.p n) → ℝ) × 
     (h0 : ∫ z, (z.2 - c - ∑ j, z.1 j * b j) ∂(Q n) = 0)
     (h1 : ∀ j, ∫ z, z.1 j * (z.2 - c - ∑ i, z.1 i * b i) ∂(Q n) = 0) :
     tr.α n = c ∧ tr.β n = b := by
-  haveI := hCP.Q_prob n
+  have := hCP.Q_prob n
   have hx2 := hCP.x_memLp n
   have hε : MemLp (candRes tr n) 2 (Q n) := hCP.memLp_candRes n
   have hε' : MemLp (fun z : (Fin (tr.p n) → ℝ) × ℝ => z.2 - c - ∑ j, z.1 j * b j) 2 (Q n) := by
@@ -421,7 +420,7 @@ theorem core_reduction (tr : TruthSeq) (Q : ∀ n, Measure ((Fin (tr.p n) → �
     {K k m : ℕ} (μ : Measure (Fin K)) [IsProbabilityMeasure μ]
     (Wf : Fin K → (Fin k → ℝ)) (A h : Fin K → ℝ)
     (B : Matrix (Fin (k + 1)) (Fin (tr.p n)) ℝ) (T : Matrix (Fin m) (Fin (tr.p n)) ℝ)
-    (d β0 : Fin (tr.p n) → ℝ) (τ α0 : ℝ) (hτ : 0 < τ)
+    (d β0 : Fin (tr.p n) → ℝ) (τ α0 : ℝ)
     (hQ : Q n = (μ.prod ((stdGaussPi m).prod (gaussianReal 0 1))).map fun q =>
         let x := Bᵀ *ᵥ fgWVec (Wf q.1) + Tᵀ *ᵥ q.2.1
         (x, A q.1 + d ⬝ᵥ x + τ * q.2.2))
@@ -438,7 +437,7 @@ theorem core_reduction (tr : TruthSeq) (Q : ∀ n, Measure ((Fin (tr.p n) → �
         let x := Bᵀ *ᵥ w + Tᵀ *ᵥ q.2.1
         let U := q.1.2 + (τ / tr.σ n) * q.2.2
         (x, tr.trueMean n x + tr.σ n * U) := by
-  haveI := hCP.Q_prob n
+  have := hCP.Q_prob n
   have hσpos := hCP.σ_pos n
   -- basic measurability and integrability
   have hWf : Measurable Wf := measurable_of_finite Wf
@@ -506,7 +505,7 @@ theorem core_reduction (tr : TruthSeq) (Q : ∀ n, Measure ((Fin (tr.p n) → �
   have hres0 : ∫ q, (h q.1 + τ * q.2.2) ∂ρ = 0 := by
     have := int_cross (μ := μ) (ν := stdGaussPi m) (κ := gaussianReal 0 1)
       (fun _ => (1 : ℝ)) h (fun _ => (0 : ℝ)) τ
-      (integrable_const _) hhint (by simpa using hhint) (integrable_const _) gauss1_integrable
+      (integrable_const _) hhint (by simp) (integrable_const _) gauss1_integrable
     simpa [hh0, gauss1_integral] using this
   -- identify the best linear predictor
   have hcont1 : Continuous fun z : (Fin (tr.p n) → ℝ) × ℝ =>
@@ -539,7 +538,7 @@ theorem core_reduction (tr : TruthSeq) (Q : ∀ n, Measure ((Fin (tr.p n) → �
       gauss1_integral_sq
   -- the reparametrised law
   have hGm : Measurable (fun s : Fin K => (Wf s, h s / tr.σ n)) := measurable_of_finite _
-  haveI hprobWV : IsProbabilityMeasure (μ.map (fun s => (Wf s, h s / tr.σ n))) :=
+  have hprobWV : IsProbabilityMeasure (μ.map (fun s => (Wf s, h s / tr.σ n))) :=
     ⟨by rw [Measure.map_apply hGm MeasurableSet.univ]; simp⟩
   refine ⟨hσ2, μ.map (fun s => (Wf s, h s / tr.σ n)), rfl, hprobWV, ?_, ?_, ?_⟩
   · intro a
@@ -607,8 +606,7 @@ lemma integral_fin {K : ℕ} (μ : Measure (Fin K)) [IsFiniteMeasure μ] (f : Fi
 
 lemma sum_weights {K : ℕ} (μ : Measure (Fin K)) [IsProbabilityMeasure μ] :
     ∑ s, μ.real {s} = 1 := by
-  have := integral_fin μ (fun _ => (1 : ℝ))
-  simpa using this.symm
+  simp
 
 lemma var_le_of_orth {K : ℕ} (μ : Measure (Fin K)) [IsProbabilityMeasure μ]
     (u ℓ h : Fin K → ℝ) (hh : ∀ s, h s = u s - ℓ s) (c : ℝ)
@@ -648,7 +646,7 @@ lemma lambdaMin_ge_two (M : Matrix (Fin 2) (Fin 2) ℝ) (μ s : ℝ)
     (h00 : M 0 0 = 1) (h01 : M 0 1 = μ) (h10 : M 1 0 = μ) (h11 : M 1 1 = s)
     (hs : s ≤ 1) (hV : 0 < s - μ ^ 2) : (s - μ ^ 2) / 2 ≤ lambdaMin M := by
   unfold lambdaMin
-  haveI : Nonempty {w : Fin 2 → ℝ // w ≠ 0} := ⟨⟨![1, 0], by simp [Function.ne_iff]⟩⟩
+  have : Nonempty {w : Fin 2 → ℝ // w ≠ 0} := ⟨⟨![1, 0], by simp⟩⟩
   refine le_ciInf fun w => ?_
   obtain ⟨w, hw⟩ := w
   have hww : 0 < w ⬝ᵥ w := by
@@ -697,7 +695,7 @@ lemma levels_midpoint {K : ℕ} (μ : Measure (Fin K)) [IsProbabilityMeasure μ]
   classical
   have hex : ∃ s, 0 < μ.real {s} := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have := sum_weights μ
     have h0 : ∑ s, μ.real {s} ≤ 0 := Finset.sum_nonpos fun s _ => hcon s
     linarith
@@ -766,7 +764,7 @@ lemma fgA0_le (C0 τ σ : ℝ) (hτ : 0 < τ) (hσ : 0 < σ) (h : σ ^ 2 ≤ τ 
   have hs := Real.sq_sqrt hX.le
   have hs0 := Real.sqrt_pos.mpr hX
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   have : (τ * Real.sqrt (1 + C0 ^ 2 / 4)) * (τ * Real.sqrt (1 + C0 ^ 2 / 4)) < σ * σ :=
     mul_self_lt_mul_self (by positivity) (by linarith)
   nlinarith
@@ -782,7 +780,7 @@ lemma measurableSet_fgBound (k : ℕ) (C0 : ℝ) :
 lemma lambdaMin_one_ge (M : Matrix (Fin (0 + 1)) (Fin (0 + 1)) ℝ) (hM : M 0 0 = 1) :
     1 ≤ lambdaMin M := by
   unfold lambdaMin
-  haveI : Nonempty {w : Fin (0 + 1) → ℝ // w ≠ 0} := ⟨⟨fun _ => 1, by simp [Function.ne_iff]⟩⟩
+  have : Nonempty {w : Fin (0 + 1) → ℝ // w ≠ 0} := ⟨⟨fun _ => 1, by simp [Function.ne_iff]⟩⟩
   refine le_ciInf fun w => ?_
   obtain ⟨w, hw⟩ := w
   have hw0 : w 0 ≠ 0 := by
@@ -791,8 +789,8 @@ lemma lambdaMin_one_ge (M : Matrix (Fin (0 + 1)) (Fin (0 + 1)) ℝ) (hM : M 0 0 
     simp [this, h]
   show 1 ≤ (w ⬝ᵥ M *ᵥ w) / (w ⬝ᵥ w)
   have e1 : w ⬝ᵥ M *ᵥ w = w 0 * w 0 := by
-    simp [dotProduct, Matrix.mulVec, Fin.sum_univ_succ, hM]
-  have e2 : w ⬝ᵥ w = w 0 * w 0 := by simp [dotProduct, Fin.sum_univ_succ]
+    simp [dotProduct, Matrix.mulVec, hM]
+  have e2 : w ⬝ᵥ w = w 0 * w 0 := by simp [dotProduct]
   rw [e1, e2, div_self (mul_self_ne_zero.mpr hw0)]
 
 set_option maxHeartbeats 4000000 in
@@ -803,7 +801,7 @@ theorem fgh_implies_fg {C0 : ℝ} (hC0 : 0 ≤ C0) (kH : ℕ) (tr : TruthSeq)
   refine ⟨hC0, one_pos, fgA0_pos C0, fgA0_le_one C0, ?_⟩
   intro n _
   obtain ⟨mn, Ln, μH, c, d, τ, hLdet, hprob, hτ, hosc, hQ⟩ := hFGH n
-  haveI := hprob
+  have := hprob
   have hσpos := hCP.σ_pos n
   -- data for the core reduction
   obtain ⟨Ec, hEc⟩ : ∃ Ec : ℝ, Ec = ∫ l, c l ∂μH := ⟨_, rfl⟩
@@ -839,8 +837,8 @@ theorem fgh_implies_fg {C0 : ℝ} (hC0 : 0 ≤ C0) (kH : ℕ) (tr : TruthSeq)
     simp only [hw0, one_mul]
     exact hh0
   obtain ⟨hσ2, μWV, hμWV, hprobWV, horthWV, hsecond, hQrep⟩ :=
-    core_reduction tr Q P hCP n μH Wf c h B T d (0 : Fin (tr.p n) → ℝ) τ Ec hτ hQ' hA horth
-  haveI := hprobWV
+    core_reduction tr Q P hCP n μH Wf c h B T d (0 : Fin (tr.p n) → ℝ) τ Ec hQ' hA horth
+  have := hprobWV
   -- variance bound
   obtain ⟨m, hm⟩ := levels_midpoint μH c (C0 * τ) hosc
   have hvar : ∫ s, h s ^ 2 ∂μH ≤ (C0 * τ / 2) ^ 2 := by
@@ -853,7 +851,7 @@ theorem fgh_implies_fg {C0 : ℝ} (hC0 : 0 ≤ C0) (kH : ℕ) (tr : TruthSeq)
     rw [hσ2]; nlinarith [hvar]
   have hτσ : τ ≤ tr.σ n := by
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     nlinarith [mul_self_lt_mul_self hσpos.le hlt, hσ2, hint0]
   have hGm : Measurable (fun s : Fin kH => (Wf s, h s / tr.σ n)) := measurable_of_finite _
   have hae : ∀ᵐ p ∂μWV, (∑ j : Fin 0, p.1 j ^ 2) ≤ C0 ^ 2 ∧ |p.2| ≤ C0 := by
@@ -900,11 +898,11 @@ lemma measurable_Uq {p : ℕ} (L : Matrix (Fin p) (Fin p) ℝ) (d : Fin p → �
       fun j => if j = j0 then d ⬝ᵥ (L *ᵥ q.1) + τ * q.2 else (L *ᵥ q.1) j) := by
   refine measurable_pi_iff.mpr fun j => ?_
   by_cases hj : j = j0
-  · simp only [hj, if_true]
+  · simp only [hj, ite_true]
     have : Measurable (fun z : Fin p → ℝ => d ⬝ᵥ (L *ᵥ z)) :=
       ((cont_dot _).comp (cont_mulVec L)).measurable
     fun_prop
-  · simp only [hj, if_false]
+  · simp only [hj, ite_false]
     have : Measurable (fun z : Fin p → ℝ => (L *ᵥ z) j) :=
       (measurable_pi_apply j).comp (cont_mulVec L).measurable
     exact this.comp measurable_fst
@@ -932,7 +930,7 @@ lemma cell_real2 (h3 : 0 < π1) : (fg0CellLaw πm1 π0 π1).real {2} = π1 := by
 lemma cell_integral (h1 : 0 < πm1) (h2 : 0 < π0) (h3 : 0 < π1)
     (hs : πm1 + π0 + π1 = 1) (f : Fin 3 → ℝ) :
     ∫ s, f s ∂(fg0CellLaw πm1 π0 π1) = πm1 * f 0 + π0 * f 1 + π1 * f 2 := by
-  haveI := cell_isProb h1 h2 h3 hs
+  have := cell_isProb h1 h2 h3 hs
   rw [integral_fin, Fin.sum_univ_three, cell_real0 h1, cell_real1 h2, cell_real2 h3]
 
 end Cell
@@ -944,7 +942,7 @@ lemma abs_mul_sqrt_le {x R w πmin : ℝ} (hπ : 0 < πmin) (hw : πmin ≤ w) (
     rw [mul_pow, sq_abs, Real.sq_sqrt hπ.le]
     nlinarith [sq_nonneg x]
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   nlinarith [mul_pos (sub_pos.mpr hlt) (by linarith : 0 < |x| * Real.sqrt πmin + R)]
 
 
@@ -961,7 +959,7 @@ theorem fg0_implies_fg {πm1 π0 π1 C0 : ℝ} (h1 : 0 < πm1) (h2 : 0 < π0) (h
   intro n hn
   obtain ⟨j0, b0, b1, mm, L, hLdet, hosc, hQ⟩ := hFG0 n hn
   obtain ⟨d, τ, hτpos, hτeq, hd0, hlaw⟩ := schur_law L hLdet j0
-  haveI hcellP := cell_isProb h1 h2 h3 hs
+  have hcellP := cell_isProb h1 h2 h3 hs
   have hσpos := hCP.σ_pos n
   have hosc' : ∀ a b, mm a - mm b ≤ C0 * τ := by
     intro a b; rw [hτeq]; exact hosc a b
@@ -1023,8 +1021,8 @@ theorem fg0_implies_fg {πm1 π0 π1 C0 : ℝ} (h1 : 0 < πm1) (h2 : 0 < π0) (h
         (measurable_pi_apply j).comp measurable_snd
       refine Measurable.prodMk (measurable_pi_iff.mpr fun j => ?_) ?_
       · by_cases hj : j = j0
-        · simp only [hj, if_true]; exact hcode.comp measurable_fst
-        · simp only [hj, if_false]
+        · simp only [hj, ite_true]; exact hcode.comp measurable_fst
+        · simp only [hj, ite_false]
           exact (measurable_const.add (measurable_const.mul (hcode.comp measurable_fst))).add (hq2 j)
       · exact (hmm.comp measurable_fst).add (hq2 j0)
     have e1 : (fg0CellLaw πm1 π0 π1).prod ((stdGaussPi (tr.p n)).map (fun z => L *ᵥ z))
@@ -1056,7 +1054,7 @@ theorem fg0_implies_fg {πm1 π0 π1 C0 : ℝ} (h1 : 0 < πm1) (h2 : 0 < π0) (h
     · by_cases hj : j = j0
       · simp [hj, hxeq]
       · simp [hj, hxeq]
-    · simp only [if_true, hA', dotProduct_add, hdT]
+    · simp only [ite_true, hA', dotProduct_add, hdT]
       ring
   obtain ⟨c0, hc0⟩ : ∃ c0 : ℝ, c0 = ∑ j, d j * B 0 j := ⟨_, rfl⟩
   obtain ⟨c1, hc1⟩ : ∃ c1 : ℝ, c1 = ∑ j, d j * B 1 j := ⟨_, rfl⟩
@@ -1084,7 +1082,7 @@ theorem fg0_implies_fg {πm1 π0 π1 C0 : ℝ} (h1 : 0 < πm1) (h2 : 0 < π0) (h
     · simp only [hw1]; exact hht
   obtain ⟨hσ2, μWV, hμWV, hprobWV, horthWV, hsecond, hQrep⟩ :=
     core_reduction tr Q P hCP n (fg0CellLaw πm1 π0 π1) Wf A h B T d
-      (Pi.single j0 (g1 - c1)) τ (g0 - c0) hτpos hQ' hAcore horthcore
+      (Pi.single j0 (g1 - c1)) τ (g0 - c0) hQ' hAcore horthcore
   -- the variance bound
   obtain ⟨m, hm⟩ := levels_midpoint (fg0CellLaw πm1 π0 π1) mm (C0 * τ)
     (fun l1 l2 _ _ => hosc' l1 l2)
@@ -1104,7 +1102,7 @@ theorem fg0_implies_fg {πm1 π0 π1 C0 : ℝ} (h1 : 0 < πm1) (h2 : 0 < π0) (h
     rw [hσ2]; nlinarith [hvar]
   have hτσ : τ ≤ tr.σ n := by
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     nlinarith [mul_self_lt_mul_self hσpos.le hlt, hσ2, hint0]
   -- pointwise bound
   have hw0' : min πm1 (min π0 π1) ≤ (fg0CellLaw πm1 π0 π1).real {0} := by

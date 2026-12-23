@@ -59,7 +59,7 @@ lemma gp_logAux_mono :
       simp
     rw [hd.deriv]
     have hpos : 0 < 1 + s := by linarith
-    have : 1 / (1 + s) - 1 + s = s ^ 2 / (1 + s) := by field_simp <;> ring
+    have : 1 / (1 + s) - 1 + s = s ^ 2 / (1 + s) := by field_simp; ring
     rw [this]
     positivity
 
@@ -104,10 +104,10 @@ lemma gp_log_one_add_le_quarter {u : ℝ} (hu1 : -1 < u) (hu : u ≤ 1) :
           have := (((hasDerivAt_id s).const_add 1).log h1).sub (hasDerivAt_id s)
             |>.add ((hasDerivAt_pow 2 s).div_const 4)
           refine HasDerivAt.congr_deriv this ?_
-          (try simp only [id]) <;> (try norm_num) <;> (try field_simp) <;> ring
+          (try simp only [id]); (try norm_num); (try field_simp); ring
         rw [hd.deriv]
         have hpos : 0 < 1 + s := by linarith [hs.1]
-        have : 1 / (1 + s) - 1 + s / 2 = s * (s - 1) / (2 * (1 + s)) := by field_simp <;> ring
+        have : 1 / (1 + s) - 1 + s / 2 = s * (s - 1) / (2 * (1 + s)) := by field_simp; ring
         rw [this]
         apply div_nonpos_of_nonpos_of_nonneg _ (by positivity)
         exact mul_nonpos_of_nonneg_of_nonpos hs.1.le (by linarith [hs.2])
@@ -137,7 +137,7 @@ lemma gp_log_one_add_le_three_quarter {u : ℝ} (hu : 1 ≤ u) :
         have := (((hasDerivAt_id s).const_mul 3).div_const 4).sub
           (((hasDerivAt_id s).const_add 1).log h1)
         refine HasDerivAt.congr_deriv this ?_
-        (try simp only [id]) <;> (try norm_num) <;> (try field_simp) <;> ring
+        (try simp only [id]); (try norm_num)
       rw [hd.deriv]
       have hpos : 0 < 1 + s := by linarith
       have : 1 / (1 + s) ≤ 1 / 2 := by
@@ -234,7 +234,7 @@ lemma pi_abs_sum_ge_le {μ : Measure Ω} [IsProbabilityMeasure μ] {Y : Ω → �
   have hsub : {ω : Fin n → Ω | t ≤ |∑ i, Y (ω i)|} ⊆
       {ω | t ≤ ∑ i, Y (ω i)} ∪ {ω | t ≤ ∑ i, -Y (ω i)} := by
     intro ω hω
-    simp only [Set.mem_setOf_eq, Set.mem_union] at hω ⊢
+    simp only [Set.mem_ofPred_eq, Set.mem_union] at hω ⊢
     rw [Finset.sum_neg_distrib]
     exact le_abs.mp hω
   have h1 := pi_sum_ge_le hs hp hKp n t
@@ -254,7 +254,7 @@ lemma gp_mean_set_eq {α : Type*} {n : ℕ} (hn : 1 ≤ n) (τ : ℝ) (S : α �
     {ω | τ ≤ |(n : ℝ)⁻¹ * S ω|} = {ω | (n : ℝ) * τ ≤ |S ω|} := by
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn
   ext ω
-  simp only [Set.mem_setOf_eq, abs_mul, abs_inv, Nat.abs_cast]
+  simp only [Set.mem_ofPred_eq, abs_mul, abs_inv, Nat.abs_cast]
   rw [inv_mul_eq_div, le_div_iff₀ hn', mul_comm]
 
 end Chernoff
@@ -357,7 +357,7 @@ theorem subg_sq_mgf_quarter {μ : Measure Ω} [IsProbabilityMeasure μ] {X : Ω 
   have hc0 : 0 < c := by linarith
   have h := subg_sq_mgf hX hc hmgf (lam := 1 / (4 * c ^ 2)) (by positivity) (by
     rw [div_lt_div_iff₀ (by positivity) (by positivity)]; nlinarith [sq_nonneg c, pow_pos hc0 2])
-  have e0 : 2 * (1 / (4 * c ^ 2)) * c ^ 2 = 1 / 2 := by field_simp <;> ring
+  have e0 : 2 * (1 / (4 * c ^ 2)) * c ^ 2 = 1 / 2 := by field_simp; ring
   have e1 : (1 - 2 * (1 / (4 * c ^ 2)) * c ^ 2) = 2⁻¹ := by rw [e0]; norm_num
   have e2 : ((2 : ℝ)⁻¹) ^ (-(1 : ℝ) / 2) = Real.sqrt 2 := by
     rw [Real.inv_rpow (by norm_num), ← Real.rpow_neg (by norm_num), Real.sqrt_eq_rpow]
@@ -432,7 +432,7 @@ lemma gp_sq_pointwise {c : ℝ} (hc : 1 ≤ c) {lam : ℝ} (hl : |lam| ≤ 1 / (
   set u := A / (5 * c ^ 2) with hu
   have hu0 : 0 ≤ u := by positivity
   have hqu := Real.quadratic_le_exp_of_nonneg hu0
-  have hA2 : A ^ 2 = 25 * c ^ 4 * u ^ 2 := by rw [hu]; field_simp <;> ring
+  have hA2 : A ^ 2 = 25 * c ^ 4 * u ^ 2 := by rw [hu]; field_simp; ring
   have hpoly : (A - 1) ^ 2 ≤ 51 * c ^ 4 * Real.exp u := by
     have h1 : (A - 1) ^ 2 ≤ A ^ 2 + 1 := by nlinarith
     have h2 : u ^ 2 ≤ 2 * Real.exp u := by nlinarith
@@ -445,8 +445,8 @@ lemma gp_sq_pointwise {c : ℝ} (hc : 1 ≤ c) {lam : ℝ} (hl : |lam| ≤ 1 / (
   have hsum : Real.exp u * Real.exp (A / (320 * c ^ 2)) ≤ Real.exp (A / (4 * c ^ 2)) := by
     rw [← Real.exp_add]
     apply Real.exp_le_exp.mpr
-    have e1 : u + A / (320 * c ^ 2) = (65 / 320) * (A / c ^ 2) := by rw [hu]; field_simp <;> ring
-    have e2 : A / (4 * c ^ 2) = (80 / 320) * (A / c ^ 2) := by field_simp <;> ring
+    have e1 : u + A / (320 * c ^ 2) = (65 / 320) * (A / c ^ 2) := by rw [hu]; field_simp; ring
+    have e2 : A / (4 * c ^ 2) = (80 / 320) * (A / c ^ 2) := by field_simp; ring
     rw [e1, e2]
     nlinarith
   calc (A - 1) ^ 2 * Real.exp (|lam * (A - 1)|)
@@ -591,7 +591,7 @@ theorem hoeffding_iid_tail {μ : Measure Ω} [IsProbabilityMeasure μ] {Y : Ω �
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · have : {ω : Fin 0 → Ω | τ ≤ |∑ i : Fin 0, (Y (ω i) - m)|} = ∅ := by
       ext ω
-      simp only [Finset.univ_eq_empty, Finset.sum_empty, abs_zero, Set.mem_setOf_eq,
+      simp only [Finset.univ_eq_empty, Finset.sum_empty, abs_zero, Set.mem_ofPred_eq,
         Set.mem_empty_iff_false, iff_false, not_le]
       exact hτ
     rw [this, measure_empty]
@@ -722,7 +722,7 @@ lemma gp_exists_net {ε : ℝ} (hε : 0 < ε) :
   refine ⟨N, hN.1, ?_, gp_card_separated_le hε N hN.1 hN.2⟩
   intro x hx
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hxN : x ∉ N := fun h => by
     have := hcon x h; simp at this; linarith
   have hgood : good (insert x N) := by
@@ -753,7 +753,7 @@ lemma gp_dot_self_nonneg (v : Fin d → ℝ) : 0 ≤ v ⬝ᵥ v :=
 lemma gp_euc_norm_sq (v : Fin d → ℝ) :
     ‖(WithLp.toLp 2 v : EuclideanSpace ℝ (Fin d))‖ ^ 2 = v ⬝ᵥ v := by
   rw [EuclideanSpace.norm_eq, Real.sq_sqrt (Finset.sum_nonneg fun i _ => sq_nonneg _)]
-  simp only [PiLp.toLp_apply, Real.norm_eq_abs, sq_abs, dotProduct]
+  simp only [Real.norm_eq_abs, sq_abs, dotProduct]
   exact Finset.sum_congr rfl fun i _ => sq (v i)
 
 /-- **Spherical nets** (`COR2G.md` §1.1): for `ρ ∈ (0,1)` the unit sphere of `ℝ^d` (Euclidean

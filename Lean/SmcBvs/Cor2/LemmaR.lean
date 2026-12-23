@@ -175,7 +175,7 @@ theorem CandGaussianResidual.memLp_y {tr : TruthSeq} {Q : ∀ n, Measure ((Fin (
     {Ω : ℕ → Type} [∀ n, MeasurableSpace (Ω n)] {Pstar : ∀ n, Measure (Ω n)}
     {DnC : ∀ n, Ω n → Data n (tr.p n)} (h : CandGaussianResidual tr Q Ω Pstar DnC) (n : ℕ) :
     MemLp (fun z : (Fin (tr.p n) → ℝ) × ℝ => z.2) 2 (Q n) := by
-  haveI := h.Q_prob n
+  have := h.Q_prob n
   have hlin : MemLp (fun z : (Fin (tr.p n) → ℝ) × ℝ => tr.α n + ∑ j, z.1 j * tr.β n j) 2 (Q n) :=
     memLp_lin (fun j (z : (Fin (tr.p n) → ℝ) × ℝ) => z.1 j) (h.x_memLp n) (tr.α n) (tr.β n)
   have hy : (fun z : (Fin (tr.p n) → ℝ) × ℝ => z.2)
@@ -272,7 +272,7 @@ theorem CandGaussianResidual.rowLaw_eq {tr : TruthSeq} {Q : ∀ n, Measure ((Fin
     {Ω : ℕ → Type} [∀ n, MeasurableSpace (Ω n)] {Pstar : ∀ n, Measure (Ω n)}
     {DnC : ∀ n, Ω n → Data n (tr.p n)} (h : CandGaussianResidual tr Q Ω Pstar DnC) (n : ℕ) :
     Q n = tr.rowLaw n := by
-  haveI := h.Q_prob n
+  have := h.Q_prob n
   have hΦ : Measurable (fun z : (Fin (tr.p n) → ℝ) × ℝ => (z.1, candRes tr n z)) :=
     measurable_fst.prodMk (Cor2.measurable_candRes tr n)
   have hmap : (Q n).map (fun z : (Fin (tr.p n) → ℝ) × ℝ => (z.1, candRes tr n z))
@@ -336,7 +336,7 @@ theorem CandGaussianResidual.Pstar_prob {tr : TruthSeq} {Q : ∀ n, Measure ((Fi
     {Ω : ℕ → Type} [∀ n, MeasurableSpace (Ω n)] {Pstar : ∀ n, Measure (Ω n)}
     {DnC : ∀ n, Ω n → Data n (tr.p n)} (h : CandGaussianResidual tr Q Ω Pstar DnC) (n : ℕ) :
     IsProbabilityMeasure (Pstar n) := by
-  haveI := h.Q_prob n
+  have := h.Q_prob n
   have h1 : (Pstar n) Set.univ = ((Pstar n).map (DnC n)) Set.univ := by
     rw [Measure.map_apply (h.DnC_meas n) MeasurableSet.univ, Set.preimage_univ]
   refine ⟨?_⟩
@@ -382,7 +382,7 @@ theorem CandGaussianResidual.integrable_lossExact {tr : TruthSeq}
     {Pstar : ∀ n, Measure (Ω n)} {DnC : ∀ n, Ω n → Data n (tr.p n)}
     (h : CandGaussianResidual tr Q Ω Pstar DnC) (n : ℕ) :
     Integrable (fun ω => lossExact tr n (DnC n ω)) (Pstar n) := by
-  haveI := h.Pstar_prob n
+  have := h.Pstar_prob n
   have hmeas : Measurable (fun ω => lossExact tr n (DnC n ω)) :=
     (Cor2.measurable_lossExact tr n).comp (h.DnC_meas n)
   exact integrable_of_le_of_le (g₁ := fun _ => (0 : ℝ)) (g₂ := fun _ => (1 : ℝ))
@@ -430,11 +430,11 @@ theorem CandGaussianResidual.hpm_mpm_of_outerExpLE {tr : TruthSeq}
   · by_contra hlt
     rw [not_le] at hlt
     have hnE : ¬ Exceptional (DnC n ω) := fun hEx => by
-      have h1 : lossExact tr n (DnC n ω) = 1 := by unfold lossExact; rw [if_pos hEx]
+      have h1 : lossExact tr n (DnC n ω) = 1 := by unfold lossExact; rw [ite_eq_left hEx]
       linarith
     have hpost : 1 / 2 < postModel (DnC n ω) (tr.S0 n) := by
       have h1 : lossExact tr n (DnC n ω) = 1 - postModel (DnC n ω) (tr.S0 n) := by
-        unfold lossExact; rw [if_neg hnE]
+        unfold lossExact; rw [ite_eq_right hnE]
       linarith
     obtain ⟨h1, h2⟩ := TS.hpm_mpm_of_half (TS.one_le_of_not_exceptional (DnC n ω) hnE)
       (DnC n ω) hnE (tr.S0 n) hpost
@@ -483,8 +483,8 @@ lemma card_extendByZero_le {m p : ℕ} (C : Fin m ↪ Fin p) (w : Fin m → ℝ)
   obtain ⟨j, -, hj⟩ := Finset.exists_ne_zero_of_sum_ne_zero hk'
   have hjk : C j = k := by
     by_contra hne
-    exact hj (if_neg hne)
-  rw [if_pos hjk] at hj
+    exact hj (ite_eq_right hne)
+  rw [ite_eq_left hjk] at hj
   exact Finset.mem_image.mpr ⟨j, Finset.mem_filter.mpr ⟨Finset.mem_univ j, hj⟩, hjk⟩
 
 /-- The equivalence `T ≃ C(T)` of a finite set of candidates with its image among the predictors. -/

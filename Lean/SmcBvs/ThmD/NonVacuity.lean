@@ -48,7 +48,7 @@ lemma integral_coord_sq (j : Fin N) : ∫ x, x j ^ 2 ∂(stdGaussPi N) = 1 := by
   have h := integral_eval_stdGaussPi (N := N) j (f := fun y => y ^ 2) (by fun_prop)
   have h2 : ∫ y, y ^ 2 ∂(gaussianReal 0 (1 : NNReal)) = 1 := by
     have := variance_of_integral_eq_zero (μ := gaussianReal 0 (1 : NNReal)) (X := id) measurable_id.aemeasurable
-      (by simpa using integral_id_gaussianReal (μ := 0) (v := 1))
+      (by simp)
     rw [variance_id_gaussianReal] at this
     simpa using this.symm
   exact h.trans h2

@@ -96,7 +96,7 @@ theorem gammaPDF_half_lower (hG : GammaA42) {z u : ℝ} (hz : 1 ≤ z) (hu : -1 
   have hup := (hG z hz).2
   have hΓ : 0 < Real.Gamma (z + 1) := Real.Gamma_pos_of_pos (by linarith)
   have hsz : 0 < Real.sqrt z := Real.sqrt_pos.mpr hz0
-  rw [gammaPDFReal, if_pos hx.le]
+  rw [gammaPDFReal, ite_eq_left hx.le]
   rw [show (1 / 2 : ℝ) ^ (z + 1) / Real.Gamma (z + 1) * (2 * z * (1 + u)) ^ (z + 1 - 1) *
       Real.exp (-(1 / 2 * (2 * z * (1 + u)))) =
       ((1 / 2 : ℝ) ^ (z + 1) * (2 * z * (1 + u)) ^ (z + 1 - 1) *
@@ -235,7 +235,7 @@ lemma fgcW_pos (k : ℕ) {C0 c0 : ℝ} (hc0 : 0 < c0) : 0 < fgcW k C0 c0 := by
 
 /-- **Step 2, arithmetic part** (`A4:lemDens`): for `a₀ ≤ a ≤ 1`, `d ≥ 5`,
 `(2π a²)^{-(k+1)/2} · (√(2d) a^{-2} e^{1/2} / √(d-1)) ≤ C_p`. -/
-theorem lemDens_const_le (k : ℕ) {a0 a : ℝ} (ha0 : 0 < a0) (ha : a0 ≤ a) (ha1 : a ≤ 1) {d : ℝ} (hd : 5 ≤ d) :
+theorem lemDens_const_le (k : ℕ) {a0 a : ℝ} (ha0 : 0 < a0) (ha : a0 ≤ a) {d : ℝ} (hd : 5 ≤ d) :
     (2 * π * a ^ 2) ^ (-((k : ℝ) + 1) / 2) *
         (Real.sqrt (2 * d) * (a ^ 2)⁻¹ * Real.exp (1 / 2) / Real.sqrt (d - 1)) ≤ fgCp k a0 := by
   have ha' : 0 < a := lt_of_lt_of_le ha0 ha
@@ -288,9 +288,9 @@ def boxR (r : ℕ) (R : ℝ) : Set ((Fin r → ℝ) × ℝ) := {y | (∑ a, y.1 
 
 lemma measurableSet_boxR (r : ℕ) (R : ℝ) : MeasurableSet (boxR r R) := by
   have h1 : Measurable fun y : (Fin r → ℝ) × ℝ => ∑ a, y.1 a ^ 2 :=
-    (continuous_finset_sum _ fun a _ => ((continuous_apply a).comp continuous_fst).pow 2).measurable
+    (continuous_finsetSum _ fun a _ => ((continuous_apply a).comp continuous_fst).pow 2).measurable
   have h2 : Measurable fun y : (Fin r → ℝ) × ℝ => |y.2| := (continuous_abs.comp continuous_snd).measurable
-  rw [boxR, Set.setOf_and]
+  rw [boxR, Set.ofPred_and]
   exact (measurableSet_le h1 measurable_const).inter (measurableSet_le h2 measurable_const)
 
 /-- **`A4:lemLow`, core form** (any `d ≥ 12`, `R ≥ 0`, `32 R² ≤ d`): on `𝖱`,
@@ -612,9 +612,9 @@ theorem prop_family_fg_implies_K_of_steps (tr : TruthSeq) (Q : ∀ n, Measure ((
     (div_le_one h5ct).mpr (by linarith), ?_⟩
   intro n hn B hB
   obtain ⟨rep⟩ := hrep n hn
-  haveI := rep.μW_prob
-  haveI := rep.pW_markov
-  haveI := rep.gW_markov
+  have := rep.μW_prob
+  have := rep.pW_markov
+  have := rep.gW_markov
   have hnK : k + 6 ≤ n ∧ 24 ≤ n ∧ 64 * (k + 1) ^ 2 ≤ n := by
     unfold fgnK at hn
     obtain ⟨h1, h2⟩ := max_le_iff.mp hn

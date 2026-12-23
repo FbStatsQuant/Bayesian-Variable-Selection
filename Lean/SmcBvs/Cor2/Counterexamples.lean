@@ -79,7 +79,7 @@ lemma integral_dot_sq (a : Fin N → ℝ) : ∫ z, (a ⬝ᵥ z) ^ 2 ∂(stdGauss
   have := variance_of_integral_eq_zero
     (μ := gaussianReal 0 (NNReal.mk (a ⬝ᵥ a) (dotProduct_self_nonneg' a)))
     (X := id) measurable_id.aemeasurable
-    (by simpa using integral_id_gaussianReal (μ := 0) (v := NNReal.mk (a ⬝ᵥ a) (dotProduct_self_nonneg' a)))
+    (by simp)
   rw [variance_id_gaussianReal] at this
   simpa using this.symm
 
@@ -348,10 +348,10 @@ lemma indep_cand (AC : Matrix (Fin q) (Fin m) ℝ) (d : Fin m → ℝ) (hd : ∀
     { toFun := fun w => (AC *ᵥ w.1, fun _ => d ⬝ᵥ w.1 + w.2)
       map_add' := by
         intro u v
-        ext <;> simp [Matrix.mulVec_add, dotProduct_add] <;> ring
+        ext <;> simp [Matrix.mulVec_add, dotProduct_add]; ring
       map_smul' := by
         intro c u
-        ext <;> simp [Matrix.mulVec_smul, dotProduct_smul] <;> ring }
+        ext <;> simp [Matrix.mulVec_smul, dotProduct_smul]; ring }
   have hG : HasGaussianLaw
       (fun w : (Fin m → ℝ) × ℝ => (fun i : Fin q => AC i ⬝ᵥ w.1, fun _ : Unit => d ⬝ᵥ w.1 + w.2))
       (mu1 m) := by
@@ -495,7 +495,7 @@ theorem candGR_of_gram {trF trC : TruthSeq} {m : ℕ → ℕ}
     have hg : Measurable (fun z : (Fin (trF.p n) → ℝ) × ℝ => ((fun j => z.1 (C n j)), z.2)) := by
       fun_prop
     have hr := rowLaw_cand (hPF n) (hαF n) (hσF n) (C n)
-    haveI : IsProbabilityMeasure ((trF.rowLaw n).map (fun z : (Fin (trF.p n) → ℝ) × ℝ => ((fun j => z.1 (C n j)), z.2))) := by
+    have : IsProbabilityMeasure ((trF.rowLaw n).map (fun z : (Fin (trF.p n) → ℝ) × ℝ => ((fun j => z.1 (C n j)), z.2))) := by
       rw [hr]; infer_instance
     have h := Measure.pi_map_pi (μ := fun _ : Fin n => trF.rowLaw n)
       (f := fun _ => fun z : (Fin (trF.p n) → ℝ) × ℝ => ((fun j => z.1 (C n j)), z.2))
@@ -670,7 +670,7 @@ lemma lambdaMin_ge {tr : TruthSeq} {m : ℕ → ℕ} {B : ∀ n, Matrix (Fin (tr
     (G : ∀ n, Matrix (Fin (tr.p n)) (Fin (tr.p n)) ℝ) (hG : ∀ n j k, B n j ⬝ᵥ B n k = G n j k)
     {g : ℝ} (hq : ∀ n (w : Fin (tr.p n) → ℝ), g * (w ⬝ᵥ w) ≤ w ⬝ᵥ G n *ᵥ w)
     (n : ℕ) (T : Finset (Fin (tr.p n))) (hT : T.Nonempty) : g ≤ lambdaMin (corrMat tr n T) := by
-  haveI : Nonempty T := hT.to_subtype
+  have : Nonempty T := hT.to_subtype
   have hC : corrMat tr n T = Matrix.of fun j k : T => G n j k := by
     ext j k
     simp only [corrMat, Matrix.of_apply]
@@ -711,7 +711,7 @@ def ce1G (ρ : ℝ) : Matrix (Fin 3) (Fin 3) ℝ := !![1, ρ, 0; ρ, 1, 0; 0, 0,
 lemma ce1_gram {ρ : ℝ} (h0 : 0 < ρ) (h1 : ρ < 1) (j k : Fin 3) :
     ce1A ρ j ⬝ᵥ ce1A ρ k = ce1G ρ j k := by
   have hc := ce1c_sq h0 h1
-  fin_cases j <;> fin_cases k <;> simp [ce1A, ce1G, dotProduct, Fin.sum_univ_three] <;> nlinarith [hc]
+  fin_cases j <;> fin_cases k <;> simp [ce1A, ce1G, dotProduct, Fin.sum_univ_three]; nlinarith [hc]
 
 lemma ce1_unit {ρ : ℝ} (h0 : 0 < ρ) (h1 : ρ < 1) (j : Fin 3) : ce1A ρ j ⬝ᵥ ce1A ρ j = 1 := by
   rw [ce1_gram h0 h1]; fin_cases j <;> simp [ce1G]
@@ -781,14 +781,14 @@ lemma ce1_gramC {ρ : ℝ} (h0 : 0 < ρ) (h1 : ρ < 1) :
   have hc := ce1c_sq h0 h1
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_three, ce1A, Matrix.one_apply, Matrix.submatrix_apply] <;>
+    simp [Matrix.mul_apply, Fin.sum_univ_three, ce1A, Matrix.submatrix_apply];
     nlinarith [hc]
 
 lemma ce1_perp {ρ : ℝ} (h0 : 0 < ρ) (h1 : ρ < 1) (i : Fin 2) :
     ((ce1A ρ).submatrix ce1Emb id) i ⬝ᵥ (![1 - ρ ^ 2, -ρ * ce1c ρ, 0] : Fin 3 → ℝ) = 0 := by
   have hc := ce1c_sq h0 h1
   have h2 : ρ * ce1c ρ ^ 2 = ρ * (1 - ρ ^ 2) := by rw [hc]
-  fin_cases i <;> simp [ce1A, dotProduct, Fin.sum_univ_three, Matrix.submatrix_apply] <;> nlinarith [h2]
+  fin_cases i <;> simp [ce1A, dotProduct, Fin.sum_univ_three, Matrix.submatrix_apply]; nlinarith [h2]
 
 lemma ce1_dd {ρ : ℝ} (h0 : 0 < ρ) (h1 : ρ < 1) :
     (![1 - ρ ^ 2, -ρ * ce1c ρ, 0] : Fin 3 → ℝ) ⬝ᵥ ![1 - ρ ^ 2, -ρ * ce1c ρ, 0] + 1 = 2 - ρ ^ 2 := by
@@ -811,7 +811,7 @@ lemma ce1_setup {ρ : ℝ} (h0 : 0 < ρ) (h1 : ρ < 1) (n : ℕ) :
 
 theorem ce1_candGR {ρ : ℝ} (h0 : 0 < ρ) (h1 : ρ < 1) :
     CandGaussianResidual (ce1Cand ρ) (ce1Q ρ) (fun n => Data n ((ce1Full ρ).p n))
-      (fun n => (ce1Full ρ).iidLaw n) (fun n D => candProjectData ce1Emb D) :=
+      (fun n => (ce1Full ρ).iidLaw n) (fun _n D => candProjectData ce1Emb D) :=
   candGR_of_gram (trF := ce1Full ρ) (trC := ce1Cand ρ) (m := fun _ => 3) (fun _ => ce1A ρ)
     (fun _ => ce1Emb) (fun _ => rfl) (fun _ => rfl) (fun _ => rfl) (fun n => ce1_setup h0 h1 n)
 
@@ -820,7 +820,7 @@ theorem ce1_candGR {ρ : ℝ} (h0 : 0 < ρ) (h1 : ρ < 1) :
 lemma ce1_lambda {ρ : ℝ} (h0 : 0 < ρ) (h1 : ρ < 1) (n : ℕ) (T : Finset (Fin ((ce1Full ρ).p n)))
     (hT : T.Nonempty) : 1 - ρ ≤ lambdaMin (corrMat (ce1Full ρ) n T) :=
   lambdaMin_ge (tr := ce1Full ρ) (m := fun _ => 3) (B := fun _ => ce1A ρ) (fun _ => rfl)
-    (fun _ j => ce1_unit h0 h1 j) (fun _ => ce1G ρ) (fun n j k => ce1_gram h0 h1 j k)
+    (fun _ j => ce1_unit h0 h1 j) (fun _ => ce1G ρ) (fun _n j k => ce1_gram h0 h1 j k)
     (fun _ w => ce1_quad h0 w) n T hT
 
 lemma ce1_S0_sub (ρ : ℝ) (n : ℕ) : (ce1Full ρ).S0 n ⊆ {0, 1} := by
@@ -996,7 +996,7 @@ theorem _root_.SmcBvs.cand_betaMin_not_implied (ρ : ℝ) (hρ0 : 0 < ρ) (hρ1 
       BetaMinAt (ce1Full ρ) (Real.sqrt (1 - ρ)) Cβ n) ∧
     -- ... the candidate problem satisfies A9′ ...
     CandGaussianResidual (ce1Cand ρ) (ce1Q ρ) (fun n => Data n ((ce1Full ρ).p n))
-      (fun n => (ce1Full ρ).iidLaw n) (fun n D => candProjectData ce1Emb D) ∧
+      (fun n => (ce1Full ρ).iidLaw n) (fun _n D => candProjectData ce1Emb D) ∧
     -- ... yet candidate A7′(b) fails for every `C_β > 0` and every `φ ∈ (0, 1]`.
     (∀ Cβ : ℝ, 0 < Cβ → ∀ φ : ℝ, 0 < φ → φ ≤ 1 →
       ¬ ∃ nβ : ℕ, ∀ n : ℕ, nβ ≤ n → BetaMinAt (ce1Cand ρ) φ Cβ n) :=
@@ -1121,7 +1121,7 @@ lemma ce2_perp (n : ℕ) (i : Fin (n + 1)) :
       intro i'
       show (1 / ((n : ℝ) + 2)) * (ce2A n i'.succ ⬝ᵥ ce2A n i.succ) = _
       rw [ce2_gram]
-      by_cases hi : i' = i <;> simp [hi, Fin.succ_inj] <;> ring
+      by_cases hi : i' = i <;> simp [hi, Fin.succ_inj]; ring
     unfold dotProduct
     simp_rw [e]
     rw [Finset.sum_add_distrib, Finset.sum_const, Finset.sum_ite_eq']
@@ -1166,7 +1166,7 @@ lemma ce2_S0_sub (n : ℕ) (j : Fin (ce2Full.p n)) (hj : j ∈ ce2Full.S0 n) : j
   simp only [TruthSeq.S0, Finset.mem_filter, Finset.mem_univ, true_and] at hj
   by_contra hne
   apply hj
-  exact (ce2e_apply n j).trans (if_neg hne)
+  exact (ce2e_apply n j).trans (ite_eq_right hne)
 
 lemma ce2_zero_mem (n : ℕ) : (0 : Fin (ce2Full.p n)) ∈ ce2Full.S0 n := by
   simp only [TruthSeq.S0, Finset.mem_filter, Finset.mem_univ, true_and]

@@ -77,7 +77,7 @@ lemma colProj_orth (A : Matrix ι κ ℝ) (y : ι → ℝ) (θ : κ → ℝ) :
   (Classical.choose_spec (exists_proj A)).2.2 y θ
 
 lemma dot_self_nonneg' {κ : Type*} [Fintype κ] (v : κ → ℝ) : 0 ≤ v ⬝ᵥ v :=
-  Finset.sum_nonneg fun i _ => mul_self_nonneg _
+  Finset.sum_nonneg fun _i _ => mul_self_nonneg _
 
 lemma dot_self_eq_zero_iff' {v : ι → ℝ} : v ⬝ᵥ v = 0 ↔ v = 0 := dotProduct_self_eq_zero
 

@@ -37,7 +37,7 @@ lemma postNum_model (hn : 1 ≤ n) (D : Data n p) (B : Finset (Fin p) → Prop) 
   unfold postNum
   refine Finset.sum_congr rfl fun S _ => ?_
   by_cases h : B S
-  · rw [if_pos h, ← joint_lintegral hn D S]
+  · rw [ite_eq_left h, ← joint_lintegral hn D S]
     simp [h]
   · simp [h]
 
@@ -87,7 +87,7 @@ theorem postProb_model_add_le (hn : 1 ≤ n) (D : Data n p) (B C : Finset (Fin p
   simpa using this
 
 /-- **Lemma A.6(1).** `|Π(B ∣ D) - 1{B(S₀)}| ≤ 1 - Π(S₀ ∣ D)`. -/
-theorem postProb_model_sub_le (hn : 1 ≤ n) (D : Data n p) (hD : ¬ Exceptional D)
+theorem postProb_model_sub_le (hn : 1 ≤ n) (D : Data n p)
     (S0 : Finset (Fin p)) (B : Finset (Fin p) → Prop) [DecidablePred B] :
     |postProb D (fun S _ _ => B S) - (if B S0 then 1 else 0)| ≤ 1 - postModel D S0 := by
   have ha := postProb_mem_Icc hn D (fun S _ _ => B S)
@@ -95,18 +95,18 @@ theorem postProb_model_sub_le (hn : 1 ≤ n) (D : Data n p) (hD : ¬ Exceptional
   by_cases h : B S0
   · have hle : postProb D (fun S _ _ => S = S0) ≤ postProb D (fun S _ _ => B S) :=
       postProb_model_mono hn D (fun S hS => hS ▸ h)
-    rw [if_pos h, abs_le, hm]
+    rw [ite_eq_left h, abs_le, hm]
     constructor <;> linarith [ha.2]
   · have hadd : postProb D (fun S _ _ => B S) + postProb D (fun S _ _ => S = S0) ≤ 1 :=
       postProb_model_add_le hn D B (fun S => S = S0) (fun S hb hs => h (hs ▸ hb))
-    rw [if_neg h, sub_zero, abs_le, hm]
+    rw [ite_eq_right h, sub_zero, abs_le, hm]
     constructor <;> linarith [ha.1]
 
 /-- **Theorem 2, item 3.** -/
 theorem thm_item3 : ∀ (tr : TruthSeq) (n : ℕ) (D : Data n (tr.p n)), ¬ Exceptional D →
     ∀ j : Fin (tr.p n), |pip D j - (if j ∈ tr.S0 n then 1 else 0)| ≤ 1 - postModel D (tr.S0 n) := by
   intro tr n D hD j
-  exact postProb_model_sub_le (one_le_of_not_exceptional D hD) D hD (tr.S0 n) (fun S => j ∈ S)
+  exact postProb_model_sub_le (one_le_of_not_exceptional D hD) D (tr.S0 n) (fun S => j ∈ S)
 
 /-- **Theorem 2, item 2.** -/
 theorem thm_item2 (φ Cβ : ℝ) : ∀ (tr : TruthSeq) (n : ℕ) (D : Data n (tr.p n)),
@@ -138,21 +138,21 @@ theorem hpm_mpm_of_half (hn : 1 ≤ n) (D : Data n p) (hD : ¬ Exceptional D) (S
     linarith
   · ext j
     have hp : |pip D j - (if j ∈ S0 then 1 else 0)| ≤ 1 - postModel D S0 :=
-      postProb_model_sub_le hn D hD S0 (fun S => j ∈ S)
+      postProb_model_sub_le hn D S0 (fun S => j ∈ S)
     unfold mpm
     simp only [Finset.mem_filter, Finset.mem_univ, true_and]
     by_cases hj : j ∈ S0
-    · rw [if_pos hj, abs_le] at hp
+    · rw [ite_eq_left hj, abs_le] at hp
       constructor
       · intro _; exact hj
       · intro _; linarith [hp.1]
-    · rw [if_neg hj, sub_zero, abs_le] at hp
+    · rw [ite_eq_right hj, sub_zero, abs_le] at hp
       constructor
       · intro hlt; exfalso; linarith [hp.2]
       · intro hh; exact absurd hh hj
 
 /-- **Lemma A.6(3).** `1 - PIP_j ≤ 1 - Π(S ⊇ J)` for `j ∈ J`. -/
-theorem one_sub_pip_le (hn : 1 ≤ n) (D : Data n p) (hD : ¬ Exceptional D) {J : Finset (Fin p)}
+theorem one_sub_pip_le (hn : 1 ≤ n) (D : Data n p) {J : Finset (Fin p)}
     {j : Fin p} (hj : j ∈ J) :
     1 - pip D j ≤ 1 - postProb D (fun S _ _ => J ⊆ S) := by
   have h : postProb D (fun S _ _ => J ⊆ S) ≤ postProb D (fun S _ _ => j ∈ S) :=

@@ -125,7 +125,7 @@ theorem sum_pathL_leave {X : Type*} [Fintype X] [DecidableEq X] {n : ℕ} (Ps : 
       simp
     · have h' : ∃ i, xs i ≠ x := by
         by_contra hc
-        push_neg at hc
+        push Not at hc
         exact h (funext hc)
       rw [ite_eq_left h', ite_eq_right h]
       ring
@@ -736,7 +736,7 @@ theorem markMean_at_le {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sampl
     · rw [ite_eq_left h]
       linarith [markRound_le_one D hD ss z (σ, xs, ∅), deltaZ_nonneg D hD z]
     · rw [ite_eq_right h, add_zero]
-      push_neg at h
+      push Not at h
       have hx : xs = fun _ => z := funext h
       subst hx
       exact markRound_const_le D hD ss hz hσ ∅

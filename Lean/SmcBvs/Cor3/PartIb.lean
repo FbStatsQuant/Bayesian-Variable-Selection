@@ -232,7 +232,7 @@ theorem ib_gram_quad {n k : ℕ} (hn : 2 ≤ n) (hk : 0 < k) (D : Data n k) (S :
     (R : Matrix (Fin k) (Fin k) ℝ) (hR : R.IsHermitian)
     (hclose : ∑ a, ∑ b, |ThmM.sampleCorrX D a b - R a b| ≤ lambdaMin R / 2) (w : S → ℝ) :
     ((n : ℝ) - 1) * (lambdaMin R / 2) * (w ⬝ᵥ w) ≤ w ⬝ᵥ gram D S *ᵥ w := by
-  haveI : Nonempty (Fin k) := ⟨⟨0, hk⟩⟩
+  have : Nonempty (Fin k) := ⟨⟨0, hk⟩⟩
   have hnR : (2 : ℝ) ≤ n := by exact_mod_cast hn
   have h1 := ThmM.quad_ge_of_near R (ThmM.sampleCorrX D) hR (padVec Subtype.val w)
   have h2 : w ⬝ᵥ gram D S *ᵥ w
@@ -631,7 +631,7 @@ theorem ib_model_bound {n k : ℕ} (Q : Measure ((Fin k → ℝ) × ℝ)) (hQ : 
           simp only [ThmM.betaBar, hj, ↓reduceDIte]
         have hδj : δ ⟨j, hj⟩
             = slabMean n (Aof D S) (ystd D) ⟨j, hj⟩ - dcol D j * betaC Q j / sy D := by
-          simp only [hδ, hθ0, Pi.sub_apply, Subtype.coe_mk]
+          simp only [hδ, hθ0, Pi.sub_apply]
         rw [hp, hbb, hδj]
         have hdj : dcol D j ≠ 0 := (hd j).ne'
         have hs0 : sy D ≠ 0 := hsy0.ne'
@@ -763,7 +763,7 @@ theorem ib_tendsto_measure_of_eventually {Ω : Type*} [MeasurableSpace Ω] (P : 
     (hP : IsFiniteMeasure P) (B : ℕ → Set Ω) (hB : ∀ n, MeasurableSet (B n)) (G : Set Ω)
     (hG : P Gᶜ = 0) (h : ∀ ω ∈ G, ∀ᶠ n in Filter.atTop, ω ∉ B n) :
     Filter.Tendsto (fun n => P (B n)) Filter.atTop (nhds 0) := by
-  haveI := hP
+  have := hP
   have hmeas : ∀ N : ℕ, NullMeasurableSet (⋃ m : ℕ, ⋃ (_ : N ≤ m), B m) P := fun N =>
     (MeasurableSet.iUnion fun m => MeasurableSet.iUnion fun _ => hB m).nullMeasurableSet
   have hanti : Antitone fun N : ℕ => ⋃ m : ℕ, ⋃ (_ : N ≤ m), B m := by
@@ -872,7 +872,7 @@ theorem ib_eventually_good (k : ℕ) {Ω : Type*} [MeasurableSpace Ω] (Q : Meas
 theorem ib_tendsto_bad (k : ℕ) {Ω : Type*} [MeasurableSpace Ω] (Q : Measure ((Fin k → ℝ) × ℝ))
     (P : Measure Ω) (Z : ℕ → Ω → (Fin k → ℝ) × ℝ) (hA8a : FixedCandA8a k Q P Z) {η : ℝ} (hη : 0 < η) :
     Filter.Tendsto (fun n : ℕ => P {ω | ¬ IbGood Q η (prefixData Z n ω)}) Filter.atTop (nhds 0) := by
-  haveI := hA8a.P_prob
+  have := hA8a.P_prob
   obtain ⟨-, ⟨Ωinc, hmeasI, hPI, hΩinc⟩, -⟩ := thm_mis k Q P Z hA8a
   have hpre : ∀ n : ℕ, Measurable fun ω => prefixData Z n ω := fun n =>
     measurable_pi_iff.2 fun (i : Fin n) => hA8a.Z_meas i.val
@@ -896,7 +896,7 @@ theorem ib_cheb (k : ℕ) {Ω : Type*} [MeasurableSpace Ω] (Q : Measure ((Fin k
     (hA8b : FixedCandA8b Q) (o : Option (Fin k)) (n : ℕ) {c : ℝ} (hc : 0 < c) :
     P {ω | c ≤ |∑ i ∈ Finset.range n, ThmM.lilW Q Z o i ω|}
       ≤ ENNReal.ofReal ((n : ℝ) * ThmM.lilV Q P Z o / c ^ 2) := by
-  haveI := hA8a.P_prob
+  have := hA8a.P_prob
   have hQ := ThmM.PopA8.of_A8a k Q P Z hA8a
   have hg := ThmM.measurable_lilG Q o
   have hmem : ∀ i, MemLp (ThmM.lilW Q Z o i) 2 P := by
@@ -958,7 +958,7 @@ theorem coef_Ib (k : ℕ) {Ω : Type*} [MeasurableSpace Ω] (Q : Measure ((Fin k
               euclidNorm (fun j => betaOrig (prefixData Z n ω) S θ j - betaC Q j))})
         Filter.atTop (nhds 0) := by
   intro a ha η hη
-  haveI := hA8a.P_prob
+  have := hA8a.P_prob
   have hQ := ThmM.PopA8.of_A8a k Q P Z hA8a
   have hk := hA8a.k_ge_two
   have hbad := ib_tendsto_bad k Q P Z hA8a hη
@@ -1023,7 +1023,7 @@ theorem coef_Ib (k : ℕ) {Ω : Type*} [MeasurableSpace Ω] (Q : Measure ((Fin k
             {ω | Real.sqrt (K * n) ≤ |∑ i ∈ Finset.range n, ThmM.lilW Q Z o i ω|} := by
     intro ω hω
     by_contra hcon
-    simp only [Set.mem_union, Set.mem_setOf_eq, Set.mem_iUnion, not_or, not_exists, not_le,
+    simp only [Set.mem_union, Set.mem_ofPred_eq, Set.mem_iUnion, not_or, not_exists, not_le,
       not_not] at hcon
     obtain ⟨hgood, hcheb⟩ := hcon
     have hW : ∀ o : Option (Fin k), (∑ i : Fin n, ThmM.lilG Q o (prefixData Z n ω i)) ^ 2 ≤ K * n := by
@@ -1037,7 +1037,7 @@ theorem coef_Ib (k : ℕ) {Ω : Type*} [MeasurableSpace Ω] (Q : Measure ((Fin k
       rw [Real.sq_sqrt (mul_pos hK hnR).le] at h2
       exact h2.le
     have hpp := ib_postProb_le Q hQ hk hK.le (prefixData Z n ω) hgood hW ht
-    simp only [Set.mem_setOf_eq] at hω
+    simp only [Set.mem_ofPred_eq] at hω
     rcases hω with hexc | hlt
     · exact hgood.2.1 hexc
     · linarith [hpp, hCa]

@@ -92,7 +92,7 @@ theorem reflMat_orth (u : Fin n → ℝ) : (reflMat u)ᵀ * reflMat u = 1 := by
     rw [transpose_sub, transpose_one, transpose_smul, transpose_vecMulVec]
     simp only [sub_mul, mul_sub, one_mul, mul_one, Matrix.smul_mul, Matrix.mul_smul, hPP, smul_smul]
     ext i j
-    simp only [Matrix.sub_apply, Pi.sub_apply, Matrix.smul_apply, Pi.smul_apply, Matrix.one_apply,
+    simp only [Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply,
       vecMulVec_apply, smul_eq_mul]
     linear_combination (-(u i * u j)) * hc
 
@@ -158,11 +158,11 @@ lemma rowAug_rowMix {Q : Matrix (Fin n) (Fin n) ℝ} (hQ1 : ∀ i, ∑ j, Q i j 
     (i : Fin n) (a : Fin (p + 2)) :
     rowAug (rowMix Q D) i a = ∑ j, Q i j * rowAug D j a := by
   by_cases h0 : a.val = 0
-  · simp only [rowAug, dif_pos h0, mul_one]
+  · simp only [rowAug, dite_eq_left h0, mul_one]
     exact (hQ1 i).symm
   · by_cases h1 : a.val ≤ p
-    · simp only [rowAug, dif_neg h0, dif_pos h1, rowMix, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
-    · simp only [rowAug, dif_neg h0, dif_neg h1, rowMix]
+    · simp only [rowAug, dite_eq_right h0, dite_eq_left h1, rowMix, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+    · simp only [rowAug, dite_eq_right h0, dite_eq_right h1, rowMix]
 
 /-- **`A4:lemKernel`, Gram invariance**: for orthogonal `Q` with `Q 1 = 1`, `gramHn (Q · D) = gramHn D`. -/
 theorem gramHn_rowMix {Q : Matrix (Fin n) (Fin n) ℝ} (hQ : Qᵀ * Q = 1) (hQ1 : ∀ i, ∑ j, Q i j = 1)
@@ -216,14 +216,14 @@ lemma measurable_rotG (Q : Matrix (Fin n) (Fin n) ℝ) : Measurable (rotG (p := 
 lemma measurable_rowAug (i : Fin n) (a : Fin (p + 2)) : Measurable fun D : Data n p => rowAug D i a := by
   by_cases h0 : a.val = 0
   · have e : (fun D : Data n p => rowAug D i a) = fun _ => 1 := by
-      funext D; rw [rowAug, dif_pos h0]
+      funext D; rw [rowAug, dite_eq_left h0]
     rw [e]; exact measurable_const
   · by_cases h1 : a.val ≤ p
     · have e : (fun D : Data n p => rowAug D i a) = fun D => (D i).1 ⟨a.val - 1, by omega⟩ := by
-        funext D; rw [rowAug, dif_neg h0, dif_pos h1]
+        funext D; rw [rowAug, dite_eq_right h0, dite_eq_left h1]
       rw [e]; fun_prop
     · have e : (fun D : Data n p => rowAug D i a) = fun D => (D i).2 := by
-        funext D; rw [rowAug, dif_neg h0, dif_neg h1]
+        funext D; rw [rowAug, dite_eq_right h0, dite_eq_right h1]
       rw [e]; fun_prop
 
 lemma measurable_gramHn : Measurable (gramHn : Data n p → Matrix (Fin (p + 2)) (Fin (p + 2)) ℝ) := by
@@ -331,7 +331,7 @@ theorem gaussMat_map_rotG {n p : ℕ} {Q : Matrix (Fin n) (Fin n) ℝ} (hQ : Q�
         (fun (H : Fin p → Fin n → ℝ) (a : Fin p) => Q *ᵥ H a)) ∘
         (fun (G : Fin n → Fin p → ℝ) (a : Fin p) (i : Fin n) => G i a) := by
     funext G i a
-    simp only [rotG, Function.comp_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul] <;> rfl
+    simp only [rotG, Function.comp_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]; rfl
   rw [hfac, ← Measure.map_map (hT'm.comp hCm) hTm, h1, ← Measure.map_map hT'm hCm, hcol, h2]
 
 /-! ## `(FJ)` Step 1: the canonical residual vector and the pointwise rotation -/
@@ -463,7 +463,7 @@ lemma fjKernel_apply (mn : Fin p → ℝ) (Ln : Matrix (Fin p) (Fin p) ℝ) (α 
       (fun G => gramHn (linData mn Ln α β σ G (canonU m y))) := by
   show ((Measure.pi fun _ : Fin (m + 2) => stdGaussPi p).map (Prod.mk y)).map
     (fun yG : (ℝ × ℝ) × (Fin (m + 2) → Fin p → ℝ) => gramHn (linData mn Ln α β σ yG.2 (canonU m yG.1))) = _
-  rw [Measure.map_map (measurable_fjF mn Ln α β σ m) measurable_prodMk_left] <;> rfl
+  rw [Measure.map_map (measurable_fjF mn Ln α β σ m) measurable_prodMk_left]; rfl
 
 set_option maxHeartbeats 1000000 in
 lemma measurable_fjF_slice (mn : Fin p → ℝ) (Ln : Matrix (Fin p) (Fin p) ℝ) (α : ℝ) (β : Fin p → ℝ) (σ : ℝ)
@@ -530,7 +530,7 @@ theorem pi_rowFn_law (mn : Fin p → ℝ) (Ln : Matrix (Fin p) (Fin p) ℝ) (α 
         (MeasurableEquiv.arrowProdEquivProdArrow (Fin p → ℝ) ℝ (Fin n)) := by
     funext w i; rfl
   rw [h3, ← Measure.map_map measurable_linData
-    (MeasurableEquiv.arrowProdEquivProdArrow (Fin p → ℝ) ℝ (Fin n)).measurable, h2] <;> rfl
+    (MeasurableEquiv.arrowProdEquivProdArrow (Fin p → ℝ) ℝ (Fin n)).measurable, h2]
 
 /-- Under `CandidateProjection` and an `(FJ)`-type row law, the Gaussian reference row law is the same affine image
 with the residual replaced by `N(0, 1)`. -/
@@ -556,7 +556,7 @@ theorem rowLaw_eq_rowFn (tr : TruthSeq) (Q : ∀ n, Measure ((Fin (tr.p n) → �
     unfold TruthSeq.trueMean; fun_prop
   unfold TruthSeq.rowLaw
   rw [hPx, hN, Measure.map_prod_map _ _ hA (measurable_const_mul (tr.σ n)),
-    Measure.map_map hψ (hA.prodMap (measurable_const_mul (tr.σ n)))] <;> rfl
+    Measure.map_map hψ (hA.prodMap (measurable_const_mul (tr.σ n)))]; rfl
 
 end DataLaw
 
@@ -690,12 +690,12 @@ theorem tvLaw_gauss_eq (m : ℕ) (hm : 1 ≤ m) :
 lemma chiSqPDFReal_eq (d : ℕ) (hd : 3 ≤ d) (x : ℝ) : chiSqPDFReal d x = chiSqPdf d x := by
   have hd' : (3 : ℝ) ≤ d := by exact_mod_cast hd
   rcases lt_trichotomy x 0 with hx | hx | hx
-  · rw [chiSqPDFReal, gammaPDFReal, if_neg (not_le.mpr hx), chiSqPdf_of_nonpos d hx.le]
+  · rw [chiSqPDFReal, gammaPDFReal, ite_eq_right (not_le.mpr hx), chiSqPdf_of_nonpos d hx.le]
   · subst hx
-    rw [chiSqPDFReal, gammaPDFReal, if_pos le_rfl, chiSqPdf_of_nonpos d le_rfl,
+    rw [chiSqPDFReal, gammaPDFReal, ite_eq_left le_rfl, chiSqPdf_of_nonpos d le_rfl,
       Real.zero_rpow (x := (d : ℝ) / 2 - 1) (by intro h; linarith)]
     simp
-  · rw [chiSqPDFReal, gammaPDFReal, if_pos hx.le, chiSqPdf_of_pos d hx,
+  · rw [chiSqPDFReal, gammaPDFReal, ite_eq_left hx.le, chiSqPdf_of_pos d hx,
       show (1 / 2 : ℝ) ^ ((d : ℝ) / 2) = (2 ^ ((d : ℝ) / 2))⁻¹ by
         rw [one_div, Real.inv_rpow (by norm_num : (0 : ℝ) ≤ 2)],
       show -(1 / 2 * x) = -x / 2 by ring]
@@ -763,7 +763,7 @@ open FGK in
 /-- **`A4:lemKernel` at `k = 0`** (`FJ.FJKernelLemma`): the `(FJ)` data law and the Gaussian reference law of
 `gramHn` are mixtures of the same Markov kernel `fjKernel` over the laws of `(t, v)`. -/
 theorem fjKernelLemma_holds (μU : Measure ℝ) (hμU : IsFJResidualLaw μU) : FJ.FJKernelLemma μU := by
-  haveI := hμU.prob
+  have := hμU.prob
   unfold FJ.FJKernelLemma
   intro tr Q P hCP hFJ n hn
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 2 := ⟨n - 2, by omega⟩

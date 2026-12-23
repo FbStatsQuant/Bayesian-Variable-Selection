@@ -209,7 +209,7 @@ theorem comp_c (hn : 2 ≤ n) {X : Fin n → Fin p → ℝ}
         ((1 - colProj (colSub (Xmat (DX X)) D)) *ᵥ LX.eC ε) +
       hRem g0 n (LX.ycen (noiseData X β ε)) := by
   have hn1 : 1 ≤ n := by omega
-  haveI : Nonempty D := hDne.to_subtype
+  have : Nonempty D := hDne.to_subtype
   have hGg := (le_lambdaMin_iff (isHermitian_gram (colSub (Xmat (DX X)) D)) g0).mp hfl
   have hsplit := QcScore_le_split hn1 one_pos hg0 (colSub (Xmat (DX X)) D) hGg
     (LX.ycen (noiseData X β ε))
@@ -252,7 +252,7 @@ theorem comp_c_empty (hn : 1 ≤ n) (X : Fin n → Fin p → ℝ) {β : Fin p �
       LX.Qc (noiseData X β ε) ∅ = LX.eC ε ⬝ᵥ LX.eC ε ∧
       Dfac n (colSub (Xmat (DX X)) ∅) = 1 := by
   have hβ := comp_beta_zero hS0
-  haveI : IsEmpty (↥(∅ : Finset (Fin p))) := ⟨fun x => Finset.notMem_empty x.1 x.2⟩
+  have : IsEmpty (↥(∅ : Finset (Fin p))) := ⟨fun x => Finset.notMem_empty x.1 x.2⟩
   have hy : LX.ycen (noiseData X β ε) = LX.eC ε := by
     funext i
     rw [LX.ycen_noise]
@@ -279,7 +279,7 @@ theorem comp_d (hn : 2 ≤ n) {X : Fin n → Fin p → ℝ}
         simp [dotProduct, thetaVec, hβ]
       rw [h00]
       exact div_nonneg (mul_nonneg (Nat.cast_nonneg n) hB) hg0.le
-    · haveI : Nonempty (suppF β) := hne.to_subtype
+    · have : Nonempty (suppF β) := hne.to_subtype
       have hG := (le_lambdaMin_iff (isHermitian_gram (colSub (Xmat (DX X)) (suppF β))) g0).mp
         (hfl hne) (fun j : suppF β => thetaVec (DX X) β j)
       rw [quad_G] at hG

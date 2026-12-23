@@ -48,7 +48,7 @@ private lemma bplusF_posT {B : ℝ} (hB : 0 ≤ B) : 0 < bplusF B := by
   have := b0_pos
   unfold bplusF; positivity
 
-lemma cdenF_pos {B g0 : ℝ} (hB : 0 ≤ B) (hg0 : 0 < g0) : 0 < cdenF B g0 := by
+lemma cdenF_pos {B g0 : ℝ} (hB : 0 ≤ B) (_hg0 : 0 < g0) : 0 < cdenF B g0 := by
   have h1 := bplusF_posT hB
   have h2 : (0 : ℝ) < a0 + 1 / 2 := by have := a0_pos; positivity
   have h3 := Real.Gamma_pos_of_pos h2
@@ -83,7 +83,7 @@ private lemma frT_logAux_mono :
       simp
     rw [hd.deriv]
     have hpos : 0 < 1 + s := by linarith
-    have : 1 / (1 + s) - 1 + s = s ^ 2 / (1 + s) := by field_simp <;> ring
+    have : 1 / (1 + s) - 1 + s = s ^ 2 / (1 + s) := by field_simp; ring
     rw [this]
     positivity
 
@@ -265,7 +265,7 @@ private lemma frT_theta_sq_le (hn : 2 ≤ n) {X : Fin n → Fin p → ℝ}
 /-- Pure algebra of `A0r:test`(a): the constants cancel (`2^{h₀} 2^{(n−1)/2} 2^{−ν} = 1`). -/
 private lemma frT_evid_alg {bh eE eh ez d' Gh Gν zν νh P R T Y : ℝ}
     (hbh : 0 < bh) (heE : 0 < eE) (hez : 0 < ez) (hd' : 0 < d') (hGh : 0 < Gh)
-    (hP : 0 < P) (hR : 0 < R) (hT : 0 < T) (hzν : 0 < zν) (hGν : 0 < Gν)
+    (hP : 0 < P) (hR : 0 < R) (hT : 0 < T) (_hzν : 0 < zν) (hGν : 0 < Gν)
     (hG : νh * eh ≤ Gν * ez * zν) (hY : (P * R)⁻¹ * zν ≤ Y) :
     bh * (eE * eh / ez) / Gh * d' * νh ≤ P * bh * Gν / (T * Gh) * d' * Y * (R * T * eE) := by
   have hpos1 : 0 ≤ bh * eE * d' / (Gh * ez) := by positivity
@@ -399,12 +399,12 @@ private lemma frT_point_arith {P kap I pi0 m0 f cden a c w WKv : ℝ}
   have hane := ha.ne'
   have hcne := hc.ne'
   calc P ≤ kap ^ 2 * I / (pi0 * m0) := hTa
-    _ = kap ^ 2 * (I / f) / (pi0 * (m0 / f)) := by field_simp <;> ring
+    _ = kap ^ 2 * (I / f) / (pi0 * (m0 / f)) := by field_simp
     _ ≤ kap ^ 2 * (I / f) / (pi0 * (cden * a⁻¹ * c⁻¹)) :=
         div_le_div_of_nonneg_left (by positivity) (mul_pos hpi0p hL)
           (mul_le_mul_of_nonneg_left hlow hpi0p.le)
     _ = kap ^ 2 * c * a / (cden * w) * WKv * (I / f) := by
-        rw [hpi0]; field_simp <;> ring
+        rw [hpi0]; field_simp
 
 private lemma frT_mul_mul_div_cancel {x y w : ℝ} (hw : w ≠ 0) : x * w * (y / w) = x * y := by
   rw [div_eq_mul_inv, show x * w * (y * w⁻¹) = x * y * (w * w⁻¹) by ring, mul_inv_cancel₀ hw,
@@ -458,7 +458,7 @@ theorem testing_model_set (hn : 3 ≤ n) (hp : 1 ≤ p) {X : Fin n → Fin p →
       unfold nuPost; linarith
     have hsq : (n : ℝ) ^ (-(1 : ℝ) / 2) = (Real.sqrt n)⁻¹ := by
       rw [show (-(1 : ℝ) / 2) = -(1 / 2) by norm_num, Real.rpow_neg (Nat.cast_nonneg n),
-        Real.sqrt_eq_rpow] <;> norm_num
+        Real.sqrt_eq_rpow]
     rw [← hsq]
     exact Real.rpow_le_rpow_of_nonpos (nuPost_pos n) hνn (by norm_num)
   have hn1' : (0 : ℝ) ≤ (n : ℝ) + 1 := by positivity

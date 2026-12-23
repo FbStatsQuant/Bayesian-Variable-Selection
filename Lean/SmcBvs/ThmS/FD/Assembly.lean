@@ -218,12 +218,12 @@ theorem Ziv_pointwise (h : FDHyp s0 A M g0 c Cw n p q X β Jc) {ε : Fin n → �
   have hn3 : 3 ≤ n := by have := h.nc.n5; omega
   have hnc := h.cl.nonconst
   have hZ : Ziv X β Jc ε = postProb (noiseData X β ε) fun S _ _ => ¬ Jc ⊆ S := by
-    unfold Ziv; rw [if_neg hy]
+    unfold Ziv; rw [ite_eq_right hy]
   rw [hZ]
   have hT0 := underTerm_nonneg (s0 := s0) (A := A) (M := M) (Cw := Cw) (X := X) (β := β) (q := q)
     h.hg0 ε
   by_cases hG : Good A n X q ε
-  · rw [if_pos hG, if_pos hG, add_zero]
+  · rw [ite_eq_left hG, ite_eq_left hG, add_zero]
     have h1 := postProb_mono hn3 X β ε hy (fun S => ¬ Jc ⊆ S)
       (fun S => q < (S ∪ suppF β).card ∨ ((S ∪ suppF β).card ≤ q ∧ ¬ Jc ⊆ S)) fun S _ hS => by
         by_cases hc : q < (S ∪ suppF β).card
@@ -237,7 +237,7 @@ theorem Ziv_pointwise (h : FDHyp s0 A M g0 c Cw n p q X β Jc) {ε : Fin n → �
         lr X β ε S (suppF β) ≤ underTerm s0 A M g0 Cw X β q ε :=
       under_mass_le h hG _ fun S hS => ⟨(Finset.mem_filter.1 hS).2.2, (Finset.mem_filter.1 hS).2.1⟩
     linarith
-  · rw [if_neg hG, if_neg hG]
+  · rw [ite_eq_right hG, ite_eq_right hG]
     have := (postProb_mem_Icc (by omega) (noiseData X β ε) (fun S _ _ => ¬ Jc ⊆ S)).2
     linarith
 
@@ -253,14 +253,14 @@ theorem Zi_pointwise (h : FDHyp s0 A M g0 c Cw n p q X β Jc) (hJ : Jc = suppF �
   have hn3 : 3 ≤ n := by have := h.nc.n5; omega
   have hnc := h.cl.nonconst
   have hZ : Zi X β ε = postProb (noiseData X β ε) fun S _ _ => S ≠ suppF β := by
-    unfold Zi; rw [if_neg hy]; exact one_sub_postModel hn3 X β ε hy _
+    unfold Zi; rw [ite_eq_right hy]; exact one_sub_postModel hn3 X β ε hy _
   rw [hZ]
   have hT0 := underTerm_nonneg (s0 := s0) (A := A) (M := M) (Cw := Cw) (X := X) (β := β) (q := q)
     h.hg0 ε
   have hU0 : 0 ≤ Real.exp (hBar M g0) * ups s0 A g0 Cw X β q ε 0 :=
     mul_nonneg (Real.exp_pos _).le (ups_nonneg h.hg0 0 ε)
   by_cases hG : Good A n X q ε
-  · rw [if_pos hG, if_pos hG, add_zero]
+  · rw [ite_eq_left hG, ite_eq_left hG, add_zero]
     have h1 := postProb_mono hn3 X β ε hy (fun S => S ≠ suppF β)
       (fun S => q < (S ∪ suppF β).card ∨ ((S ∪ suppF β).card ≤ q ∧ S ≠ suppF β)) fun S _ hS => by
         by_cases hc : q < (S ∪ suppF β).card
@@ -286,7 +286,7 @@ theorem Zi_pointwise (h : FDHyp s0 A M g0 c Cw n p q X β Jc) (hJ : Jc = suppF �
         have h'' := Finset.mem_filter.1 h'.1
         exact ⟨by rw [hJ]; exact h'.2, h''.2.1⟩
     linarith
-  · rw [if_neg hG, if_neg hG]
+  · rw [ite_eq_right hG, ite_eq_right hG]
     have := (postProb_mem_Icc (by omega) (noiseData X β ε) (fun S _ _ => S ≠ suppF β)).2
     linarith
 

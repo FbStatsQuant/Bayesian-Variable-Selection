@@ -207,14 +207,14 @@ private def Branches {X α : Type} [MeasurableSpace X] (a : X → α) : Prop :=
   ∀ E : α → Set X, (∀ x, MeasurableSet (E x)) → MeasurableSet {z | z ∈ E (a z)}
 
 private theorem Branches.const {X α : Type} [MeasurableSpace X] (a : α) :
-    Branches (fun _ : X => a) := fun E h => h a
+    Branches (fun _ : X => a) := fun _E h => h a
 
 private theorem Branches.bind {X α β : Type} [MeasurableSpace X] {a : X → α}
     (ha : Branches a) (b : α → X → β) (hb : ∀ x, Branches (b x)) :
     Branches (fun z => b (a z) z) := fun E h => ha _ fun x => hb x E h
 
 private theorem Branches.map {X α β : Type} [MeasurableSpace X] {a : X → α}
-    (ha : Branches a) (f : α → β) : Branches (fun z => f (a z)) := fun E h => ha _ fun x => h (f x)
+    (ha : Branches a) (f : α → β) : Branches (fun z => f (a z)) := fun _E h => ha _ fun x => h (f x)
 
 private theorem Branches.pair {X α β : Type} [MeasurableSpace X] {a : X → α} {b : X → β}
     (ha : Branches a) (hb : Branches b) : Branches (fun z => (a z,b z)) :=
@@ -243,7 +243,7 @@ private theorem branch_cat {X α : Type} [MeasurableSpace X] [Countable α]
     (hw : ∀ i : Fin l.length, Measurable fun z =>
       ((out z)[i.val]'(by simpa only [← hl z, List.length_map] using i.isLt)).2) (i : ℕ) :
     Branches (fun z => catDraw (U z) (out z) i) := by
-  letI : MeasurableSpace (Option α) := ⊤
+  let : MeasurableSpace (Option α) := ⊤
   exact branches_of_meas ((ListCatCore.measurable_catDraw_fixedLabels out l hl hw i).comp
     (measurable_id.prodMk hU))
 
@@ -423,8 +423,8 @@ private theorem seq_core {α β : Type} (f : β → ℕ → α × ℕ) (bs : Lis
 private theorem branch_seq {X α β : Type} [MeasurableSpace X] [Countable α]
     (f : X → β → ℕ → α × ℕ) (hf : ∀ b i, Branches (fun z => f z b i))
     (bs : List β) (i : ℕ) : Branches (fun z => seqMap (f z) bs i) := by
-  letI : MeasurableSpace α := ⊤
-  letI : MeasurableSpace (List α) := ⊤
+  let : MeasurableSpace α := ⊤
+  let : MeasurableSpace (List α) := ⊤
   simp_rw [seq_core]
   exact branches_of_meas (ListCatCore.measurable_seqMap_discrete f
     (fun b j => (hf b j).meas (fun a _ => a) (fun _ => measurable_const)) bs _ measurable_const)
@@ -563,7 +563,7 @@ private theorem branch_terms {X : Type} [MeasurableSpace X] {n p : ℕ} (D : Dat
     (ss : SamplerSettings p) (U : X → ℕ → ℝ) (hU : Measurable U) (ts : List ℕ)
     (st : List (List (RoundRecord p (mStar p ss.B))) × ℕ) :
     Branches fun z => ts.foldl (termStep D ss (U z)) st := by
-  letI : MeasurableSpace (List (List (RoundRecord p (mStar p ss.B))) × ℕ) := ⊤
+  let : MeasurableSpace (List (List (RoundRecord p (mStar p ss.B))) × ℕ) := ⊤
   have hs (a : List (List (RoundRecord p (mStar p ss.B))) × ℕ) (t : ℕ) :
       Branches (fun z => termStep D ss (U z) a t) := by
     let hr := branch_seq _ (fun (rs : List (RoundRecord p (mStar p ss.B))) i =>
@@ -777,8 +777,8 @@ private theorem trace_total {Ω : Type w} [MeasurableSpace Ω] (s : Source Ω)
     letI := a.finite
     ∑ t, a.mass t = 1 := by
   classical
-  letI := a.finite
-  letI := s.prob
+  let := a.finite
+  let := s.prob
   have h := a.measure s.P s.U s.iid 0 univ (ListCatCore.History.univ _ _) univ
   simpa using h.symm
 
@@ -790,7 +790,7 @@ private theorem rule_of_trace {Ω : Type w} [MeasurableSpace Ω] (s : Source Ω)
       letI := Classical.propDecidable
       (∑ t, if F (a.answer t) then a.mass t else 0) ≤ q) : s.Rule f F q := by
   classical
-  letI := a.finite
+  let := a.finite
   intro K v hK i A hA
   let T := Finset.univ.filter fun t => F (a.answer t)
   let B := fun t => A ∩ {ω | a.choose (s.U ω) i = t}
@@ -822,7 +822,7 @@ private theorem rule_backward {Ω : Type w} [MeasurableSpace Ω] (s : Source Ω)
     s.Rule (drawBackward D ss) (· ≠ S) (ENNReal.ofReal (1 - pi0 D ss S)) := by
   classical
   let a := hB.step
-  letI := a.finite
+  let := a.finite
   apply rule_of_trace s a
   let massOf := fun (F : Finset (Fin p) → Prop) =>
     ∑ t : a.Trace, @ite ℝ≥0∞ (F (a.answer t)) (Classical.propDecidable _) (a.mass t) 0
@@ -1282,7 +1282,7 @@ theorem island_draws_miss_le {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss :
   have hle : pi0 D ss S ≤ 1 := by
     rw [← Positive.pi0_sum_eq_one D ss hD]
     exact Finset.single_le_sum (fun a _ => Positive.pi0_nonneg D ss hD a) hS
-  haveI : IsProbabilityMeasure s.P := s.prob
+  have : IsProbabilityMeasure s.P := s.prob
   have hb := h (fun _ _ => univ) 1 (fun _ _ _ A _ => by simp) 0 univ (ListCatCore.History.univ _ _)
   rw [ENNReal.ofReal_pow (sub_nonneg.mpr hle)]
   have he : {ω | ∀ x ∈ (islandRun D ss c (U ω)).draws, x ≠ S} =
@@ -1309,7 +1309,7 @@ theorem thm_smc_part4_of_backward {n p : ℕ} (D : Data n p) (hD : ValidData D)
     (iIndepFun (fun r ω => U ω r) P →
       P {ω | HPMhat ω ≠ hpmPost D} ≤ ENNReal.ofReal ((1 - pi0 D ss (hpmPost D)) ^ (R * Npi0 c))) := by
   classical
-  letI : IsProbabilityMeasure P := hP
+  let : IsProbabilityMeasure P := hP
   let E := fun S => {u : ℕ → ℝ | ∀ x ∈ (islandRun D ss c u).draws, x ≠ S}
   have score (S) (r : Fin R) :
       {ω | S ∉ Sc ω} ⊆ (fun ω => U ω r) ⁻¹' E S := by

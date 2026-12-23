@@ -126,7 +126,7 @@ theorem measure_le_capped {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace 
   have m2 : MeasurableSet (A ∩ {x | G x < 1}) := hA.inter (measurableSet_lt hG measurable_const)
   have hU : X ⁻¹' A = X ⁻¹' (A ∩ {x | 1 ≤ G x}) ∪ X ⁻¹' (A ∩ {x | G x < 1}) := by
     ext ω
-    simp only [Set.mem_preimage, Set.mem_union, Set.mem_inter_iff, Set.mem_setOf_eq]
+    simp only [Set.mem_preimage, Set.mem_union, Set.mem_inter_iff, Set.mem_ofPred_eq]
     constructor
     · intro h
       rcases le_or_gt 1 (G (X ω)) with h' | h'
@@ -312,7 +312,7 @@ theorem piPost_le_one' {n p : ℕ} {D : Data n p} (hD : ValidData D) (z : Finset
   by_cases hz : z ∈ Omega D
   · rw [← Thm4.Positive.piPost_sum_eq_one D hD]
     exact Finset.single_le_sum (fun S _ => Thm4.Positive.piPost_nonneg D hD S) hz
-  · rw [Thm4.Positive.piPost_eq D hD, if_neg hz]
+  · rw [Thm4.Positive.piPost_eq D hD, ite_eq_right hz]
     norm_num
 
 theorem deltaZ_nonneg {n p : ℕ} {D : Data n p} (hD : ValidData D) (z : Finset (Fin p)) :

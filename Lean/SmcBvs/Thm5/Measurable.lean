@@ -117,7 +117,7 @@ end DMeas
 theorem measurable_list_sum_map {Ω β : Type*} [MeasurableSpace Ω] (l : List β) (g : β → Ω → ℝ)
     (hg : ∀ b, Measurable (g b)) : Measurable fun ω => (l.map fun b => g b ω).sum := by
   induction l with
-  | nil => simpa using (measurable_const : Measurable fun _ : Ω => (0 : ℝ))
+  | nil => simp
   | cons b l ih =>
     simp only [List.map_cons, List.sum_cons]
     exact Measurable.add (hg b) ih
@@ -168,8 +168,8 @@ private theorem meas_inv_entry {α : Type*} [MeasurableSpace α] {m : Type*} [Fi
   refine (D1.meas_det M h).inv.mul (D1.meas_det _ fun i j => ?_)
   simp only [Matrix.updateRow_apply]
   by_cases hi : i = b
-  · simp only [if_pos hi]; exact measurable_const
-  · simp only [if_neg hi]; exact h i j
+  · simp only [ite_eq_left hi]; exact measurable_const
+  · simp only [ite_eq_right hi]; exact h i j
 
 end Matrices
 
@@ -361,9 +361,9 @@ theorem measurable_calN : Measurable fun c : Calib => calN c :=
 theorem measurable_gridAt (T t : ℕ) : Measurable fun ξ : GridSpace T => gridAt ξ t := by
   unfold gridAt
   by_cases h : t < T + 1
-  · simp only [dif_pos h]
+  · simp only [dite_eq_left h]
     exact (measurable_pi_apply _).comp measurable_subtype_coe
-  · simp only [dif_neg h]
+  · simp only [dite_eq_right h]
     exact measurable_const
 
 /-- The uniform grid `ξ_t = t/(k+1)` (a point of `𝖦_{k+1}`). -/
@@ -378,7 +378,7 @@ def gridRetract (T : ℕ) (ξ0 : GridSpace T) (g : GridL) : GridSpace T :=
 
 theorem gridRetract_self (T : ℕ) (ξ0 ξ : GridSpace T) (L : ℕ) : gridRetract T ξ0 ⟨T, (ξ, L)⟩ = ξ := by
   unfold gridRetract
-  rw [dif_pos rfl]
+  rw [dite_eq_left rfl]
   rfl
 
 theorem measurable_gridRetract (T : ℕ) (ξ0 : GridSpace T) : Measurable (gridRetract T ξ0) := by
@@ -387,14 +387,14 @@ theorem measurable_gridRetract (T : ℕ) (ξ0 : GridSpace T) : Measurable (gridR
   · have e : (fun b : GridSpace i × ℕ => gridRetract T ξ0 ⟨i, b⟩) =
         fun b => cast (congrArg GridSpace h) b.1 := by
       funext b
-      exact dif_pos h
+      exact dite_eq_left h
     rw [e]
     subst h
     exact measurable_fst
   · have e : (fun b : GridSpace i × ℕ => gridRetract T ξ0 ⟨i, b⟩) = fun _ => ξ0 := by
       funext b
       unfold gridRetract
-      exact dif_neg h
+      exact dite_eq_right h
     rw [e]
     exact measurable_const
 
