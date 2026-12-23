@@ -438,12 +438,6 @@ section DataLevel
 
 variable {n p : ℕ}
 
-lemma Aof_eq_colSub (D : Data n p) (S : Finset (Fin p)) : Aof D S = colSub (Xmat D) S := rfl
-
-lemma xIns_eq_colVecM (D : Data n p) (j : Fin p) : xIns D j = colVecM (Xmat D) j := rfl
-
-lemma BIns_eq_Bm (D : Data n p) (S : Finset (Fin p)) : BIns D S = Bm n (Aof D S) := rfl
-
 /-- `‖x_j‖² ≤ n − 1` (`= n − 1` for a non-constant column, `0` otherwise). -/
 lemma xIns_dot_le (hn : 1 ≤ n) (D : Data n p) (j : Fin p) : xIns D j ⬝ᵥ xIns D j ≤ (n : ℝ) - 1 := by
   have hn1 : (0 : ℝ) ≤ (n : ℝ) - 1 := by

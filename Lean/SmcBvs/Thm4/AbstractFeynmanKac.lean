@@ -180,12 +180,6 @@ def temp (D : Grid T) (t : ℕ) := D.ξ ⟨min t T, by omega⟩
 theorem temp_mono (D : Grid T) : Monotone D.temp :=
   fun _ _ h => D.increasing.monotone (Fin.mk_le_mk.mpr (min_le_min_right _ h))
 
-theorem delta_pos (D : Grid T) {t : ℕ} (ht : t < T) : 0 < D.temp (t+1) - D.temp t := by
-  apply sub_pos.mpr
-  apply D.increasing
-  change min t T < min (t+1) T
-  omega
-
 end Grid
 
 /-- Interior kernels are indexed by their departure time. The extended array is used
@@ -650,11 +644,6 @@ theorem lem6_measurable (I : Run F N T Ω P) {t : ℕ} (ht : t ≤ T) (g : S t �
       (fun h => (F.proposal I.positiveN t h).mean g)
   · simpa [I.increment_history] using I.measurable_history (by omega : t+1 ≤ T+1) (I.increment t g)
 
-theorem integral_U (I : Run F N T Ω P) {t : ℕ} (ht : t ≤ T) (g : S t → ℝ) :
-    (∫ ω, F.U (I.particles ω) t g ∂P) = 0 := by
-  rw [← integral_condExp (I.filtration.le t), integral_congr_ae (I.lem6_condMean ht g)]
-  simp
-
 theorem weighted_mean (I : Run F N T Ω P) {t : ℕ} (ht : t ≤ T) (g : S t → ℝ) :
     (∫ ω, F.z (I.particles ω) t * empirical (I.particles ω t) g ∂P) = F.gamma t g := by
   have h := I.integrate_step ht (fun past => F.pastZ t past.1 * empirical past.2 g)
@@ -818,12 +807,6 @@ end Flow.Run
 
 def ψplus (u : ℝ) := exp u - 1
 def ψminus (v : ℝ) := 1 - exp (-v)
-
-theorem psi_plus_nonneg {u : ℝ} (hu : 0 ≤ u) : 0 ≤ ψplus u :=
-  sub_nonneg.mpr (Real.one_le_exp_iff.mpr hu)
-
-theorem psi_minus_nonneg {v : ℝ} (hv : 0 ≤ v) : 0 ≤ ψminus v :=
-  sub_nonneg.mpr (Real.exp_le_one_iff.mpr (neg_nonpos.mpr hv))
 
 theorem psi_plus_iterate (k : ℕ) (u : ℝ) (hu : 0 ≤ u) (hk : (k : ℝ)*u < 2) :
     ψplus^[k] u ≤ u / (1 - k*u/2) := by
@@ -1042,11 +1025,6 @@ theorem lem9 (I : Run F N T Ω P) {t : ℕ} (ht : t ≤ T) (f g : S t → ℝ)
   exact sub_le_sub (mul_le_mul_of_nonneg_right
     (by simpa using psi_plus_iterate (t+1) u hu (by simpa using hku)) (hpos f hf))
     (mul_le_mul_of_nonneg_right (by simpa using psi_minus_iterate (t+1) v hv) (hpos g hg))
-
-omit [IsProbabilityMeasure P] in
-/-- The last draw contributes no innovation for the constant evidence test. -/
-theorem post_one (I : Run F N T Ω P) (t : ℕ) (ω : Ω) :
-    I.post t (fun _ => 1) ω = F.z (I.particles ω) t := by simp [post, empirical_const I.positiveN]
 
 omit [IsProbabilityMeasure P] in
 theorem z_eq_post (I : Run F N T Ω P) (t : ℕ) (ω : Ω) :
@@ -2038,40 +2016,10 @@ theorem simultaneous (A : Dynamics E Pterm F D) (hR : 0 < R) (I : Fin R → A.fl
 
 end Dynamics
 
-theorem Flow.back_supNorm {S : ℕ → Type u} [∀ t, Fintype (S t)] [∀ t, Nonempty (S t)]
-    (F : Flow S) (t k : ℕ) (g : S (t+k) → ℝ) :
-    Finset.univ.sup' Finset.univ_nonempty (fun a => |F.back t k g a|) ≤
-      Finset.univ.sup' Finset.univ_nonempty (fun y => |g y|) := by
-  let B := Finset.univ.sup' Finset.univ_nonempty (fun y => |g y|)
-  have hb (y) : |g y| ≤ B := Finset.le_sup' (fun a => |g a|) (Finset.mem_univ y)
-  let y : S (t+k) := Classical.arbitrary _
-  have hp : 0 ≤ B := (abs_nonneg (g y)).trans (hb y)
-  apply Finset.sup'_le
-  intro a _
-  exact F.back_abs_le t k g B hp hb a
-
 namespace Model
 variable {E : Type*} [Fintype E] [Nonempty E]
 
-theorem pi_ratio (F : Model E) (x : E) :
-    F.π.mass x / F.start.mass x = exp (F.d x) / F.start.mean (fun y => exp (F.d y)) := by
-  have hx := F.positive x
-  have hζ := F.start.mean_pos (fun y => exp_pos (F.d y))
-  simp only [Model.π, q, weight, one_mul, exp_sub, zeta_one, c, M]
-  field_simp [ne_of_gt (exp_pos F.b), hx.ne', hζ.ne']
-  <;> ring
-
-theorem ratio_le_M (F : Model E) (x : E) : F.π.mass x / F.start.mass x ≤ F.M := by
-  rw [F.pi_ratio]
-  exact div_le_div_of_nonneg_right (exp_le_exp.mpr (F.le_b x))
-    (F.start.mean_pos fun _ => exp_pos _).le
-
 end Model
-
-theorem empirical_mul_left {A : Type*} {N : ℕ} (X : Fin N → A) (r : ℝ) (g : A → ℝ) :
-    empirical X (fun a => r*g a) = r*empirical X g := by
-  simp only [empirical, ← Finset.mul_sum]
-  ring
 
 namespace Dynamics
 variable {E Pterm : Type u} [Fintype E] [Nonempty E] [Fintype Pterm]
@@ -2197,40 +2145,6 @@ namespace Flow.Run
 variable {S : ℕ → Type u} [∀ t, Fintype (S t)] {N T : ℕ} {F : Flow S}
   {Ω : Type v} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
 
-omit [IsProbabilityMeasure P] in
-/-- Conditional joint moments characterize the product law of the centered slots. -/
-theorem lem6_centered_product (I : Run F N T Ω P) {t : ℕ} (ht : t ≤ T) (g : S t → ℝ)
-    (k : Fin N → ℝ → ℝ) :
-    P[(fun ω => ∏ i, k i (g (I.particles ω t i) - F.phi (I.particles ω) t g)) |
-      I.filtration t] =ᵐ[P] fun ω =>
-        ∏ i, F.phi (I.particles ω) t (fun a => k i (g a - F.phi (I.particles ω) t g)) := by
-  let test (h : Past S N (t+1)) := ∏ i, k i (g (h.2 i) - (F.proposal I.positiveN t h.1).mean g)
-  have h := I.sample t ht test
-  change P[(fun ω => ∏ i, k i (g (I.particles ω t i) -
-    (F.proposal I.positiveN t (history (I.particles ω) t)).mean g)) | I.filtration t] =ᵐ[P] _ at h
-  simp only [proposal_mean] at h
-  refine h.trans (ae_of_all _ fun ω => ?_)
-  let p := F.proposal I.positiveN t (history (I.particles ω) t)
-  change (p.iid N).mean (fun x => ∏ i, k i (g (x i)-p.mean g)) = _
-  rw [p.mean_product (fun i a => k i (g a-p.mean g))]
-  simp [p, proposal_mean]
-
-theorem lem8_zero_final (I : Run F N T Ω P) {t : ℕ} (ht : t+1 ≤ T) (g : S (t+1) → ℝ)
-    {l u : ℝ} (hl : l ≤ 0) (hu : 0 ≤ u) (width : u-l ≤ 1) (hg : ∀ a, g a ∈ Icc l u)
-    (h0 : ∀ᵐ ω ∂P, F.U (I.particles ω) (t+1) g = 0) (s : ℝ) :
-    (∫ ω, exp (s*(I.post (t+1) g ω - F.gamma (t+1) g)) ∂P) ≤ exp ((t+1 : ℝ)*s^2/(8*N)) := by
-  have hpre : I.post (t+1) g =ᵐ[P] I.post t (F.step t g) := by
-    filter_upwards [h0] with ω hω
-    rw [← I.pre_succ]
-    change _ * _ = _ * _
-    change _ * (_ - _) = 0 at hω
-    linarith only [hω]
-  refine le_trans (le_of_eq (integral_congr_ae ?_)) (I.lem8 (t := t) (by omega) (F.step t g)
-    hl hu width (Q_bounds _ _ (fun a => ⟨(F.G_mem t a).1.le,(F.G_mem t a).2⟩) hl hu hg) s)
-  filter_upwards [hpre] with ω hω
-  change exp (s*(I.post (t+1) g ω - _)) = exp (s*(I.post t (F.step t g) ω - _))
-  rw [hω, gamma]
-
 theorem lem8_tails (I : Run F N T Ω P) {t : ℕ} (ht : t ≤ T) (g : S t → ℝ)
     {l u : ℝ} (hl : l ≤ 0) (hu : 0 ≤ u) (width : u-l ≤ 1) (hg : ∀ a, g a ∈ Icc l u)
     {v : ℝ} (hv : 0 < v) :
@@ -2262,15 +2176,6 @@ namespace Dynamics
 variable {E Pterm : Type u} [Fintype E] [Nonempty E] [Fintype Pterm]
   {T N : ℕ} {F : Model E} {D : Grid T}
 
-theorem evidence_ratio (A : Dynamics E Pterm F D) (X : Fin T → Fin N → E)
-    (Y : Fin N → Pterm) :
-    (∏ i ∈ Finset.range T, empirical (taggedPopulation X Y i)
-      (Sum.elim (fun x => exp ((D.temp (i+1)-D.temp i)*F.d x)) (fun _ => 1))) /
-      F.start.mean (fun x => exp (F.d x)) = A.W (taggedPopulation X Y) := by
-  rw [A.raw_evidence X Y T le_rfl, D.temp_last, one_mul]
-  unfold W Model.M
-  ring
-
 end Dynamics
 
 namespace Flow.Run
@@ -2298,21 +2203,6 @@ end Flow.Run
 namespace Flow.Run
 variable {S : ℕ → Type u} [∀ t, Fintype (S t)] {N T : ℕ} {F : Flow S}
   {Ω : Type v} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
-
-omit [IsProbabilityMeasure P] in
-theorem lem6_centered_slot (I : Run F N T Ω P) {t : ℕ} (ht : t ≤ T) (i : Fin N)
-    (g : S t → ℝ) :
-    P[(fun ω => g (I.particles ω t i) - F.phi (I.particles ω) t g) | I.filtration t] =ᵐ[P]
-      fun _ => 0 := by
-  let f (h : Past S N (t+1)) := g (h.2 i) - (F.proposal I.positiveN t h.1).mean g
-  have hs := I.sample t ht f
-  change P[(fun ω => g (I.particles ω t i) - (F.proposal I.positiveN t
-    (history (I.particles ω) t)).mean g) | I.filtration t] =ᵐ[P] _ at hs
-  simp only [proposal_mean] at hs
-  refine hs.trans (ae_of_all _ fun ω => ?_)
-  let p := F.proposal I.positiveN t (history (I.particles ω) t)
-  change (p.iid N).mean (fun x => g (x i) - p.mean g) = 0
-  rw [Law.mean_sub, Law.mean_coord, Law.mean_const, sub_self]
 
 end Flow.Run
 
@@ -2352,9 +2242,6 @@ variable {S : ℕ → Type u} [∀ t, Fintype (S t)] {N : ℕ}
 
 @[simp] theorem phi_one (F : Flow S) (hN : 0 < N) (X : Population S N) (t : ℕ) :
     F.phi X t (fun _ => 1) = 1 := by rw [← F.proposal_mean hN X]; exact Law.mean_const _ _
-
-theorem U_one (F : Flow S) (hN : 0 < N) (X : Population S N) (t : ℕ) :
-    F.U X t (fun _ => 1) = 0 := by simp [U, empirical_const hN, F.phi_one hN]
 
 end Flow
 
@@ -2462,18 +2349,6 @@ theorem pooled_markov (A : Dynamics E Pterm F D) (hR : 0 < R) (I : Fin R → A.f
 
 end Dynamics
 
-theorem Model.max_ratio {E : Type*} [Fintype E] [Nonempty E] (F : Model E) :
-    Finset.univ.sup' Finset.univ_nonempty (fun x => F.π.mass x / F.start.mass x) = F.M := by
-  apply le_antisymm (Finset.sup'_le _ _ fun x _ => F.ratio_le_M x)
-  obtain ⟨x,hx,hd⟩ := Finset.exists_mem_eq_sup' (s := Finset.univ) Finset.univ_nonempty F.d
-  have he : F.M = F.π.mass x / F.start.mass x := by
-    rw [F.pi_ratio]
-    unfold Model.M Model.b
-    rw [hd]
-  rw [he]
-  exact Finset.le_sup' (fun x => F.π.mass x / F.start.mass x) hx
-
-
 namespace Dynamics
 variable {E Pterm : Type u} [Fintype E] [Nonempty E] [Fintype Pterm]
   {T N : ℕ} {F : Model E} {D : Grid T} {Ω : Type v} [MeasurableSpace Ω]
@@ -2487,18 +2362,6 @@ def estimate (A : Dynamics E Pterm F D) (I : A.flow.Run N T Ω P) (h : Pterm →
 theorem terminal_weighted (A : Dynamics E Pterm F D) (I : A.flow.Run N T Ω P) (h : Pterm → ℝ) :
     (∫ ω, A.W (I.particles ω) * A.estimate I h ω ∂P) = A.μT.mean h :=
   A.part1_weighted I (terminalTest h)
-
-theorem terminal_error (A : Dynamics E Pterm F D) (I : A.flow.Run N T Ω P) (h : Pterm → ℝ)
-    (hh : ∀ b, h b ∈ Icc 0 1) :
-    (∫ ω, (A.estimate I h ω - A.μT.mean h)^2 ∂P) ≤ E₂ F.M T N ∧
-    |(∫ ω, A.estimate I h ω ∂P) - A.μT.mean h| ≤
-      min ((1/2)*sqrt (V F.M T N)) (sqrt (V F.M T N*E₂ F.M T N)) ∧
-    min ((1/2)*sqrt (V F.M T N)) (sqrt (V F.M T N*E₂ F.M T N)) ≤ 3*(T+1)*F.M/N := by
-  have he (x : E ⊕ Pterm) : terminalTest h x ∈ Icc 0 1 := by
-    cases x with
-    | inl x => exact ⟨le_rfl,zero_le_one⟩
-    | inr b => exact hh b
-  exact ⟨A.mse I _ he, A.bias I _ he, bias_rate F.M F.one_le_M T N I.positiveN⟩
 
 end Dynamics
 

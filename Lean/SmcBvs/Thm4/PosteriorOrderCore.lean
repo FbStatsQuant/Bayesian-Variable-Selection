@@ -120,9 +120,6 @@ def rRatio {n p : ℕ} (D : Data n p) (S : Finset (Fin p)) : ℝ := mS D S / mS 
 theorem rRatio_pos {n p : ℕ} (D : Data n p) (h3 : 3 ≤ n) (S : Finset (Fin p)) :
     0 < rRatio D S := div_pos (mS_pos_of_valid D h3 S) (mS_pos_of_valid D h3 ∅)
 
-theorem rRatio_empty {n p : ℕ} (D : Data n p) (h3 : 3 ≤ n) :
-    rRatio D ∅ = 1 := div_self (mS_pos_of_valid D h3 ∅).ne'
-
 theorem modelPrior_pos_of_mem_Omega {n p : ℕ} (D : Data n p) {S : Finset (Fin p)}
     (hS : S ∈ Omega D) : 0 < modelPrior D S := by
   have hcap := (mem_filter.mp hS).2
@@ -255,10 +252,6 @@ theorem pi0_sum_eq_one {n p J : ℕ} (D : Data n p) (blockOf : Fin p → Fin J) 
       sum_congr rfl fun _ hS => ite_eq_left hS
     _ = 1 := by rw [← sum_div]; exact div_self (Z0bar_pos D blockOf h3).ne'
 
-theorem gammaPhi_zero {n p J : ℕ} (D : Data n p) (blockOf : Fin p → Fin J)
-    {S : Finset (Fin p)} (hS : S ∈ Omega D) : gammaPhi D blockOf 0 S = gamma0 D blockOf S := by
-  simp [gammaPhi, hS]
-
 theorem exp_dFunc_eq {n p J : ℕ} (D : Data n p) (blockOf : Fin p → Fin J) (h3 : 3 ≤ n)
     (S : Finset (Fin p)) : Real.exp (dFunc D blockOf S) =
       rRatio D S / ∏ b : Fin J, rRatio D (S ∩ block blockOf b) := by
@@ -283,13 +276,6 @@ theorem sum_gammaPhi_pos {n p J : ℕ} (D : Data n p) (blockOf : Fin p → Fin J
 theorem qPhi_sum_eq_one {n p J : ℕ} (D : Data n p) (blockOf : Fin p → Fin J) (h3 : 3 ≤ n) (φ : ℝ) :
     ∑ S ∈ Omega D, qPhi D blockOf φ S = 1 := by
   simp only [qPhi, ← sum_div, div_self (sum_gammaPhi_pos D blockOf h3 φ).ne']
-
-theorem qPhi_zero_eq_pi0 {n p J : ℕ} (D : Data n p) (blockOf : Fin p → Fin J) (S : Finset (Fin p)) :
-    qPhi D blockOf 0 S = pi0 D blockOf S := by
-  have hz : (∑ U ∈ Omega D, gammaPhi D blockOf 0 U) = Z0bar D blockOf :=
-    sum_congr rfl fun _ hU => gammaPhi_zero D blockOf hU
-  rw [qPhi, hz]
-  by_cases hS : S ∈ Omega D <;> simp [pi0, gammaPhi, hS]
 
 private theorem sum_gammaPhi_one {n p J : ℕ} (D : Data n p) (blockOf : Fin p → Fin J) (h3 : 3 ≤ n) :
     ∑ S ∈ Omega D, gammaPhi D blockOf 1 S = Zev D / mS D ∅ := by

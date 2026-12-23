@@ -36,39 +36,6 @@ theorem quad_eq_dot_proj {N : ℕ} {P : Matrix (Fin N) (Fin N) ℝ} (hs : P.IsHe
   conv_rhs => rw [Matrix.dotProduct_mulVec, h1]
   exact dotProduct_comm _ _
 
-/-- `log 3 ≤ 4/3`. -/
-theorem log_three_le : Real.log 3 ≤ 4 / 3 := by
-  have h1 : (4 / 3 : ℝ) ≤ Real.exp (1 / 3) := by
-    have := Real.add_one_le_exp (1 / 3 : ℝ); linarith
-  have h2 : (3 : ℝ) ≤ Real.exp (1 / 3) ^ 4 :=
-    calc (3 : ℝ) ≤ (4 / 3) ^ 4 := by norm_num
-      _ ≤ Real.exp (1 / 3) ^ 4 := pow_le_pow_left₀ (by norm_num) h1 4
-  have h3 : Real.exp (1 / 3) ^ 4 = Real.exp (4 / 3) := by
-    rw [← Real.exp_nat_mul]; norm_num
-  rw [Real.log_le_iff_le_exp (by norm_num), ← h3]
-  exact h2
-
-/-- **Lemma C.1(a)** (upper tail, signed constants): for `P` symmetric idempotent with `tr P = r ≤ d` and `x > 0`,
-`P(zᵀPz ≥ 2d + 3x) ≤ e^{−x}` under `N_N(0, I)`. -/
-theorem chi_upper {N : ℕ} {P : Matrix (Fin N) (Fin N) ℝ} (hs : P.IsHermitian) (hP : P * P = P)
-    {r d : ℕ} (htr : P.trace = (r : ℝ)) (hrd : r ≤ d) {x : ℝ} (hx : 0 < x) :
-    stdGaussPi N {z | 2 * (d : ℝ) + 3 * x ≤ z ⬝ᵥ P *ᵥ z} ≤ ENNReal.ofReal (Real.exp (-x)) := by
-  have hX := chiSqMgf_proj hs hP htr
-  apply measure_le_ofReal_of_real
-  have hch := measure_ge_le_exp_mul_mgf (μ := stdGaussPi N) (X := fun z => z ⬝ᵥ P *ᵥ z) (t := 1 / 3)
-    (2 * (d : ℝ) + 3 * x) (by norm_num) (hX.integrable (by norm_num))
-  refine hch.trans ?_
-  rw [hX (1 / 3) (by norm_num)]
-  have e : (1 - 2 * (1 / 3 : ℝ)) = 1 / 3 := by norm_num
-  have h3 : ((1 : ℝ) / 3) ^ (-(r : ℝ) / 2) = Real.exp ((r : ℝ) / 2 * Real.log 3) := by
-    rw [Real.rpow_def_of_pos (by norm_num), one_div, Real.log_inv]; congr 1; ring
-  rw [e, h3, ← Real.exp_add]
-  apply Real.exp_le_exp.mpr
-  have hr : (r : ℝ) ≤ d := by exact_mod_cast hrd
-  have hr0 : (0 : ℝ) ≤ r := Nat.cast_nonneg r
-  have h4 := mul_le_mul_of_nonneg_left log_three_le hr0
-  nlinarith
-
 /-- **Lemma C.1(b)** (truncated exponential moment): for `P` symmetric idempotent with `tr P = r ≤ d`, `1 ≤ d` and
 `d ≤ τ`, `E[e^{zᵀPz/2} 1{zᵀPz ≤ τ}] ≤ (eτ/d)^{d/2}`. -/
 theorem chi_trunc {N : ℕ} {P : Matrix (Fin N) (Fin N) ℝ} (hs : P.IsHermitian) (hP : P * P = P)
@@ -247,13 +214,6 @@ theorem PT_eC {n p : ℕ} (X : Fin n → Fin p → ℝ) (T : Finset (Fin p)) (ε
 theorem chiJ_eq {n p : ℕ} (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ) (ε : Fin n → ℝ) (J : Finset (Fin p)) :
     chiJ X β ε J = ε ⬝ᵥ (PT X (suppF β ∪ J) - PT X (suppF β)) *ᵥ ε := by
   unfold chiJ
-  rw [Matrix.sub_mulVec, PT_eC, PT_eC, ← Matrix.sub_mulVec]
-  exact sq_proj_eq (projDiff_isHermitian (Xmat (DX X)) _ _) (projDiff_idem (Xmat (DX X)) Finset.subset_union_left) ε
-
-/-- `N_S = εᵀ(P_{S∪S₀} − P_S)ε`. -/
-theorem NS_eq {n p : ℕ} (X : Fin n → Fin p → ℝ) (β : Fin p → ℝ) (ε : Fin n → ℝ) (S : Finset (Fin p)) :
-    NS X β ε S = ε ⬝ᵥ (PT X (S ∪ suppF β) - PT X S) *ᵥ ε := by
-  unfold NS
   rw [Matrix.sub_mulVec, PT_eC, PT_eC, ← Matrix.sub_mulVec]
   exact sq_proj_eq (projDiff_isHermitian (Xmat (DX X)) _ _) (projDiff_idem (Xmat (DX X)) Finset.subset_union_left) ε
 

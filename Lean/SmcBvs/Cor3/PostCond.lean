@@ -140,14 +140,6 @@ lemma modelNum_ne_top {n p : ℕ} (hn : 1 ≤ n) (D : Data n p) (S : Finset (Fin
     modelNum D S E ≠ ⊤ :=
   ne_top_of_le_ne_top ENNReal.ofReal_ne_top ((modelNum_le_true D S E).trans_eq (modelNum_true hn D S))
 
-lemma c3_postNum_true_pos {n p : ℕ} (D : Data n p) (hD : ¬ Exceptional D) :
-    0 < postNum D (fun _ _ _ => True) :=
-  (postNum_univ_pos_lt_top (c3_one_le D hD) D).1
-
-lemma c3_postNum_true_ne_top {n p : ℕ} (D : Data n p) (hD : ¬ Exceptional D) :
-    postNum D (fun _ _ _ => True) ≠ ⊤ :=
-  (postNum_univ_pos_lt_top (c3_one_le D hD) D).2.ne
-
 /-- The normalising constant as a real number. -/
 def totR {n p : ℕ} (D : Data n p) : ℝ := (postNum D (fun _ _ _ => True)).toReal
 

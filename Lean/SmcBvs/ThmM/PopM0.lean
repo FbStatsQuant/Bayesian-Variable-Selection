@@ -176,18 +176,6 @@ theorem integrable_x {k : ℕ} (Q : Measure ((Fin k → ℝ) × ℝ)) (h : PopMo
   have := h.prob
   exact (h.x_memLp j).integrable one_le_two
 
-theorem integrable_x_mul_x {k : ℕ} (Q : Measure ((Fin k → ℝ) × ℝ)) (h : PopMoments Q) (j l : Fin k) :
-    Integrable (fun z : (Fin k → ℝ) × ℝ => z.1 j * z.1 l) Q :=
-  integrable_mul_of_memLp_two (h.x_memLp j) (h.x_memLp l)
-
-theorem integrable_x_mul_y {k : ℕ} (Q : Measure ((Fin k → ℝ) × ℝ)) (h : PopMoments Q) (j : Fin k) :
-    Integrable (fun z : (Fin k → ℝ) × ℝ => z.1 j * z.2) Q :=
-  integrable_mul_of_memLp_two (h.x_memLp j) h.y_memLp
-
-theorem integrable_y_sq {k : ℕ} (Q : Measure ((Fin k → ℝ) × ℝ)) (h : PopMoments Q) :
-    Integrable (fun z : (Fin k → ℝ) × ℝ => z.2 ^ 2) Q :=
-  h.y_memLp.integrable_sq
-
 theorem integrable_lin_sq {k : ℕ} (Q : Measure ((Fin k → ℝ) × ℝ)) (h : PopMoments Q) (t a : ℝ)
     (b : Fin k → ℝ) :
     Integrable (fun z : (Fin k → ℝ) × ℝ => (t * z.2 - a - ∑ j, z.1 j * b j) ^ 2) Q :=
@@ -1097,27 +1085,5 @@ theorem lemma_M0_e_of_A8a (k : ℕ) {Ω : Type*} [MeasurableSpace Ω] (Q : Measu
     (P : Measure Ω) (Z : ℕ → Ω → (Fin k → ℝ) × ℝ) (hA8a : FixedCandA8a k Q P Z) :
     IsUniqueLogScoreMax Q (alphaC Q) (betaC Q) (sigma2C Q) :=
   lemma_M0_e Q (PopA8.of_A8a k Q P Z hA8a)
-
-theorem lambdaMin_popCovX_pos_of_A8a (k : ℕ) {Ω : Type*} [MeasurableSpace Ω]
-    (Q : Measure ((Fin k → ℝ) × ℝ)) (P : Measure Ω) (Z : ℕ → Ω → (Fin k → ℝ) × ℝ)
-    (hA8a : FixedCandA8a k Q P Z) : 0 < lambdaMin (popCovX Q) :=
-  lambdaMin_popCovX_pos Q (PopA8.of_A8a k Q P Z hA8a) (k_pos_of_A8a k Q P Z hA8a)
-
-theorem lambdaMin_popCorrX_pos_of_A8a (k : ℕ) {Ω : Type*} [MeasurableSpace Ω]
-    (Q : Measure ((Fin k → ℝ) × ℝ)) (P : Measure Ω) (Z : ℕ → Ω → (Fin k → ℝ) × ℝ)
-    (hA8a : FixedCandA8a k Q P Z) : 0 < lambdaMin (popCorrX Q) :=
-  lambdaMin_popCorrX_pos Q (PopA8.of_A8a k Q P Z hA8a) (k_pos_of_A8a k Q P Z hA8a)
-
-theorem lemma_M0_c_of_A8a (k : ℕ) {Ω : Type*} [MeasurableSpace Ω] (Q : Measure ((Fin k → ℝ) × ℝ))
-    (P : Measure Ω) (Z : ℕ → Ω → (Fin k → ℝ) × ℝ) (hA8a : FixedCandA8a k Q P Z) (S : Finset (Fin k))
-    (hS : S0C Q ⊆ S) :
-    alphaS Q S = alphaC Q ∧ (∀ j : S, betaS Q S j = betaC Q j.1) ∧ sigma2S Q S = sigma2C Q ∧
-      rho2S Q S = 1 - sigma2C Q / popVarY Q :=
-  lemma_M0_c Q (PopA8.of_A8a k Q P Z hA8a) S hS
-
-theorem lemma_M0_d_of_A8a (k : ℕ) {Ω : Type*} [MeasurableSpace Ω] (Q : Measure ((Fin k → ℝ) × ℝ))
-    (P : Measure Ω) (Z : ℕ → Ω → (Fin k → ℝ) × ℝ) (hA8a : FixedCandA8a k Q P Z) (S : Finset (Fin k))
-    (hS : ¬ S0C Q ⊆ S) : sigma2C Q < sigma2S Q S :=
-  lemma_M0_d Q (PopA8.of_A8a k Q P Z hA8a) S hS
 
 end SmcBvs.ThmM

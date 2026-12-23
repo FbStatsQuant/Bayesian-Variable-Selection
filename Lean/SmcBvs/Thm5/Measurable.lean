@@ -178,11 +178,6 @@ variable {n p : ℕ}
 theorem measurableSet_mem_Omega (S : Finset (Fin p)) : MeasurableSet {D : Data n p | S ∈ Omega D} :=
   D1.meas_mem_Omega S
 
-theorem measurable_modelPrior (S : Finset (Fin p)) : Measurable fun D : Data n p => modelPrior D S :=
-  D1.meas_modelPrior S
-
-theorem measurable_pret : Measurable fun D : Data n p => pret D := D1.meas_pret
-
 theorem measurable_Kc : Measurable fun D : Data n p => Kc D :=
   (measurable_from_nat (f := fun k : ℕ => capK n k)).comp D1.meas_pret
 
@@ -253,12 +248,6 @@ theorem measurable_Z0bar (ss : SamplerSettings p) : Measurable fun D : Data n p 
   unfold Z0bar
   exact measurable_sum_Omega _ fun S => measurable_gamma0 ss S
 
-theorem measurable_pi0 (ss : SamplerSettings p) (S : Finset (Fin p)) :
-    Measurable fun D : Data n p => pi0 D ss S := by
-  unfold pi0
-  exact Measurable.ite (D1.meas_mem_Omega S) ((measurable_gamma0 ss S).div (measurable_Z0bar ss))
-    measurable_const
-
 theorem measurable_dFunc (ss : SamplerSettings p) (S : Finset (Fin p)) :
     Measurable fun D : Data n p => dFunc D ss S := by
   unfold dFunc
@@ -280,16 +269,6 @@ theorem measurable_oProb_comp {α : Type*} [MeasurableSpace α] (ss : SamplerSet
   exact (measurable_gammaPhi_comp ss _ hD hφ).div
     ((measurable_gammaPhi_comp ss _ hD hφ).add (measurable_gammaPhi_comp ss _ hD hφ))
 
-/-- `γ_φ(S)` is jointly measurable in `(D, φ)`. -/
-theorem measurable_gammaPhi (ss : SamplerSettings p) (S : Finset (Fin p)) :
-    Measurable fun x : Data n p × ℝ => gammaPhi x.1 ss x.2 S :=
-  measurable_gammaPhi_comp ss S measurable_fst measurable_snd
-
-/-- `o_j(S, φ)` is jointly measurable in `(D, φ)`. -/
-theorem measurable_oProb (ss : SamplerSettings p) (j : Fin p) (S : Finset (Fin p)) :
-    Measurable fun x : Data n p × ℝ => oProb x.1 ss x.2 j S :=
-  measurable_oProb_comp ss j S measurable_fst measurable_snd
-
 theorem measurable_Zev : Measurable fun D : Data n p => Zev D := by
   unfold Zev
   exact measurable_sum_Omega _ fun S => (D1.meas_modelPrior S).mul (measurable_mS S)
@@ -306,9 +285,6 @@ theorem measurable_postProb_model (B : Finset (Fin p) → Prop) :
 
 theorem measurable_piPost (S : Finset (Fin p)) : Measurable fun D : Data n p => piPost D S :=
   measurable_postProb_model (fun S' => S' = S)
-
-theorem measurable_pipPost (j : Fin p) : Measurable fun D : Data n p => pipPost D j :=
-  measurable_postProb_model (fun S => j ∈ S)
 
 theorem measurable_eBlock (ss : SamplerSettings p) (b j : ℕ) :
     Measurable fun D : Data n p => eBlock D ss b j := by

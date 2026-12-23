@@ -182,36 +182,7 @@ lemma ChiSqMgf.integrable {X : Ω → ℝ} {μ : Measure Ω} {r : ℕ} (h : ChiS
   unfold mgf at h'
   rw [h']; exact this.ne'
 
-/-- A `χ²_r` mgf together with `X ≥ 0` a.e. gives `ChiSqMgfLe`. -/
-lemma ChiSqMgf.toLe {X : Ω → ℝ} {μ : Measure Ω} {r : ℕ} (h : ChiSqMgf X μ r)
-    (hX : ∀ᵐ ω ∂μ, 0 ≤ X ω) : ChiSqMgfLe X μ r where
-  nonneg := hX
-  integrable u _ hu := h.integrable hu
-  mgf_le u _ hu := (h u hu).le
-
 variable {μ : Measure Ω} [IsProbabilityMeasure μ] {X : Ω → ℝ}
-
-/-- [P1] `lem:chi`(a) (= X.md (F2)): `r ≤ d`, `x ≥ 0` ⇒ `P(X ≥ 2d log 2 + 4x) ≤ e^{-x}`. -/
-theorem lem_chi_a {r d : ℕ} (h : ChiSqMgfLe X μ r) (hrd : r ≤ d) {x : ℝ} (hx : 0 ≤ x) :
-    μ {ω | 2 * (d : ℝ) * Real.log 2 + 4 * x ≤ X ω} ≤ ENNReal.ofReal (Real.exp (-x)) := by
-  apply measure_le_ofReal_of_real
-  have h1 := h.mgf_le (1 / 4) (by norm_num) (by norm_num)
-  have e : (1 - 2 * (1 / 4 : ℝ)) = 1 / 2 := by norm_num
-  rw [e] at h1
-  have hr : ((1 : ℝ) / 2) ^ (-(r : ℝ) / 2) ≤ ((1 : ℝ) / 2) ^ (-(d : ℝ) / 2) := by
-    apply Real.rpow_le_rpow_of_exponent_ge (by norm_num) (by norm_num)
-    have : (r : ℝ) ≤ d := by exact_mod_cast hrd
-    linarith
-  have h2 : ((1 : ℝ) / 2) ^ (-(d : ℝ) / 2) = Real.exp ((d : ℝ) / 2 * Real.log 2) := by
-    rw [Real.rpow_def_of_pos (by norm_num), one_div, Real.log_inv]
-    congr 1; ring
-  have hch := measure_ge_le_exp_mul_mgf (μ := μ) (X := X) (t := 1 / 4)
-    (2 * (d : ℝ) * Real.log 2 + 4 * x) (by norm_num) (h.integrable _ (by norm_num) (by norm_num))
-  refine hch.trans ?_
-  calc Real.exp (-(1 / 4) * (2 * (d : ℝ) * Real.log 2 + 4 * x)) * mgf X μ (1 / 4)
-      ≤ Real.exp (-(1 / 4) * (2 * (d : ℝ) * Real.log 2 + 4 * x)) * Real.exp ((d : ℝ) / 2 * Real.log 2) :=
-        mul_le_mul_of_nonneg_left (h1.trans (hr.trans h2.le)) (Real.exp_pos _).le
-    _ = Real.exp (-x) := by rw [← Real.exp_add]; congr 1; ring
 
 /-- `(1-2u)^{-N/2} ≤ exp (uN + 2N u²/(2(1-2u)))` for `0 < u < 1/2`. -/
 lemma chiSq_mgf_bound_right (N : ℕ) {u : ℝ} (hu0 : 0 < u) (hu : 2 * u < 1) :

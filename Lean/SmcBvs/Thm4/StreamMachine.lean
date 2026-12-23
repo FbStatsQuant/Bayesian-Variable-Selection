@@ -25,11 +25,6 @@ structure BackwardLawHyp {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) whe
     letI := Classical.propDecidable
     (∑ t : step.Trace, if step.answer t = S then step.mass t else 0) = ENNReal.ofReal (pi0 D ss S)
 
-theorem drawBackward_mem_Omega_of_unit {n p : ℕ} {D : Data n p} {ss : SamplerSettings p}
-    (hB : BackwardLawHyp D ss) (u : ℕ → ℝ) (i : ℕ) (hu : StreamInUnit1 u) :
-    (drawBackward D ss u i).1 ∈ Omega D :=
-  hB.drawBackward_mem_Omega u i hu
-
 theorem ae_streamInUnit {Ω : Type*} [MeasurableSpace Ω] {R : ℕ} (P : Measure Ω)
     (U : Ω → Fin R → ℕ → ℝ) (hU : ∀ r, IsIIDUniformStream P fun ω => U ω r) :
     ∀ᵐ ω ∂P, StreamInUnit (U ω) := by
@@ -204,38 +199,6 @@ theorem pipHatPool_mem_Icc_of_streamInUnit {n p R : ℕ} (D : Data n p) (hD : Va
   exact ⟨div_nonneg (Finset.sum_nonneg fun r _ => (h r).1) (Nat.cast_nonneg _),
     div_le_one_of_le₀ ((Finset.sum_le_sum fun r (_ : r ∈ Finset.univ) => (h r).2).trans
       (by simp)) (Nat.cast_nonneg _)⟩
-
-private theorem sum_exp_pos {α : Type} (xs : List α) (h : xs ≠ []) (g : α → ℝ) :
-    0 < (xs.map fun x => Real.exp (g x)).sum := by
-  cases xs with
-  | nil => contradiction
-  | cons x xs =>
-    apply add_pos_of_pos_of_nonneg (Real.exp_pos _)
-    exact List.sum_nonneg fun a ha => by
-      obtain ⟨_, _, rfl⟩ := List.mem_map.mp ha
-      exact (Real.exp_pos _).le
-
-private theorem prodF_pos {n p : ℕ} (D : Data n p) (ss : SamplerSettings p)
-    (c : Calib) (u : ℕ → ℝ) (ts : List ℕ) (st : IslandState p (mStar p ss.B))
-    (hp : st.pop.length = calN c) (hz : 0 < st.prodF) :
-    0 < (ts.foldl (stageStep D ss u c) st).prodF := by
-  induction ts generalizing st with
-  | nil => exact hz
-  | cons t ts ih =>
-    have hn := Positive.one_le_calN c
-    have hne : st.pop ≠ [] := by intro h; simp [h] at hp; omega
-    apply ih _ (stage_lengths D ss u c st t).1
-    exact mul_pos hz (div_pos (sum_exp_pos _ hne _) (show (0 : ℝ) < calN c by exact_mod_cast (show 0 < calN c from hn)))
-
-theorem Wr_pos_of_streamInUnit {n p R : ℕ} (D : Data n p) (hD : ValidData D)
-    (ss : SamplerSettings p) (c : Calib) (u : Fin R → ℕ → ℝ) (_hu : StreamInUnit u)
-    (r : Fin R) : 0 < Wr D ss c u r := by
-  change 0 < mS D ∅ * Z0bar D ss * (lastState D ss c (u r)).prodF / Zev D
-  apply div_pos _ (Positive.Zev_pos D hD)
-  exact mul_pos (mul_pos (Positive.mS_pos_of_valid D hD _) (Positive.Z0bar_pos D ss hD))
-    (prodF_pos D ss c (u r) _ (startState D ss c (u r))
-      (by simp [startState, seq_length]) (by norm_num [startState]))
-
 
 /-! Discrete outcomes can be fixed one at a time, even when the Lean type used to
 store them (such as the block-size function) has no countability instance. -/
@@ -873,9 +836,6 @@ private theorem rule_backward {Ω : Type w} [MeasurableSpace Ω] (s : Source Ω)
   rw [ENNReal.ofReal_sub _ (Positive.pi0_nonneg D ss hD S), ENNReal.ofReal_one]
   exact ((ENNReal.cancel_of_ne (by simp : ENNReal.ofReal (pi0 D ss S) ≠ ⊤)).tsub_eq_of_eq_add
     hadd.symm).symm.le
-
-private theorem catIndex_eq_core (ps : List ℝ) (x : ℝ) :
-    catIndex ps x = ListCatCore.catIndex ps x := rfl
 
 private theorem catDraw_eq_core {α : Type} (u : ℕ → ℝ) (outs : List (α × ℝ)) (i : ℕ) :
     catDraw u outs i = ListCatCore.catDraw u outs i := by

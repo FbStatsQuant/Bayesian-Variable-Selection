@@ -417,9 +417,6 @@ def Pdred (tr : TruthSeq) (Q : ∀ n, Measure ((Fin (tr.p n) → ℝ) × ℝ)) (
 lemma Qred_def (tr : TruthSeq) (Q : ∀ n, Measure ((Fin (tr.p n) → ℝ) × ℝ)) (n : ℕ) :
     Qred tr Q n = (Q n).map fun z => (z.1, (z.2 - tr.α n) / tr.σ n) := rfl
 
-lemma Pdred_def (tr : TruthSeq) (Q : ∀ n, Measure ((Fin (tr.p n) → ℝ) × ℝ)) (n : ℕ) :
-    Pdred tr Q n = Measure.pi (fun _ : Fin n => Qred tr Q n) := rfl
-
 lemma trRed_α (tr : TruthSeq) (n : ℕ) : (trRed tr).α n = 0 := by
   show (tr.α n - tr.α n) / tr.σ n = 0
   simp
@@ -683,13 +680,6 @@ theorem boundedScoreVar_red {vk : ℝ} (h : BoundedScoreVar tr Q vk) (hσ : ∀ 
 
 theorem smallSetFloorKappa_red {A vk φ : ℝ} (h : SmallSetFloorKappa tr A vk φ)
     (hσ : ∀ n, 0 < tr.σ n) : SmallSetFloorKappa (trRed tr) A vk φ := by
-  refine ⟨fun n J hdisj hcard => ?_⟩
-  have h1 : (trRed tr).S0 n = tr.S0 n := trRed_S0 tr n (hσ n)
-  rw [h1] at hdisj hcard ⊢
-  exact h.floor n J hdisj hcard
-
-theorem smallSetFloor_red {A φ : ℝ} (h : SmallSetFloor tr A φ) (hσ : ∀ n, 0 < tr.σ n) :
-    SmallSetFloor (trRed tr) A φ := by
   refine ⟨fun n J hdisj hcard => ?_⟩
   have h1 : (trRed tr).S0 n = tr.S0 n := trRed_S0 tr n (hσ n)
   rw [h1] at hdisj hcard ⊢

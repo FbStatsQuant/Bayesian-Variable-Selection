@@ -340,11 +340,6 @@ theorem muT_mean {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSett
   unfold Law.mean
   simp only [Structure.concrete_terminal_mass hD hK]
 
-theorem KT_mean {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p) (g : GridL)
-    (hK : Structure.KernelStepHyp D ss g) (x : Structure.State D) (f : Structure.Record ss g → ℝ) :
-    ((Structure.concreteDynamics D hD ss g hK).KT x).mean f = ∑ ρs, KTker D ss (glL g) x.val ρs * f ρs :=
-  rfl
-
 theorem pi_mass {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p) (x : Structure.State D) :
     (Structure.concreteModel D hD ss).π.mass x = piPost D x.val := by
   show ((Structure.concreteModel D hD ss).q 1).mass x = _

@@ -406,11 +406,6 @@ private lemma energy_integrable {k : ℕ} (Q : Measure ((Fin k → ℝ) × ℝ))
     Integrable augmentedEnergy Q :=
   integrable_finsetSum _ fun o _ => (memLp_popZ Q h o).integrable_sq
 
-/-- The Gram matrix in A5:SB is positive definite, including an intercept-only design. -/
-theorem augmented_gram_posDef {k : ℕ} (Q : Measure ((Fin k → ℝ) × ℝ)) (h : PopA8 Q) :
-    (popGamma Q).PosDef ∧ 0 < lambdaMin (popGamma Q) :=
-  ⟨popGamma_posDef Q h, lambdaMin_popGamma_pos Q h⟩
-
 /-- A single truncation radius controls every direction, using only design second moments. -/
 theorem exists_energy_tail_radius {k : ℕ} (Q : Measure ((Fin k → ℝ) × ℝ)) (h : PopA8 Q) :
     ∃ R : ℝ, 0 < R ∧

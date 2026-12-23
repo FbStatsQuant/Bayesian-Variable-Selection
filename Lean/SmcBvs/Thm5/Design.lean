@@ -639,43 +639,6 @@ namespace DesignAux
 
 /-! ## 5. Steps 3–5 assembled -/
 
-/-- Steps 4–5 on the good event: entrywise closeness of the standardised moments gives `𝓔_n`. -/
-lemma mem_designEvent_of_good (tr : TruthSeq) {n : ℕ} (hn : 2 ≤ n) (hv : ∀ j, 0 < tr.var n j)
-    (hρ1 : ∀ j k, |tr.corr n j k| ≤ 1) (hdiag : ∀ j, tr.corr n j j = 1)
-    {s w : ℕ} {φ t x ε : ℝ} (hS : (tr.S0 n).card ≤ s)
-    (hfloor : ∀ J : Finset (Fin (tr.p n)), Disjoint J (tr.S0 n) → J.card ≤ w →
-      φ ^ 2 ≤ lambdaMin (corrMat tr n (tr.S0 n ∪ J)))
-    (ht : 0 ≤ t) (hε : 4 * (2 * (t + x ^ 2) + 2 / n) ≤ ε) (hε2 : ε ≤ 1 / 2)
-    (D : Data n (tr.p n))
-    (hm : ∀ j k, |mprod tr n (dsgn D) j k - tr.corr n j k| ≤ t)
-    (hz : ∀ j, |zbar tr n (dsgn D) j| ≤ x) :
-    D ∈ designEvent tr φ s w ε n := by
-  have hn0 : (0 : ℝ) < n := by
-    have : (2 : ℝ) ≤ n := by exact_mod_cast hn
-    linarith
-  have he0 : 0 ≤ 2 * (t + x ^ 2) + 2 / n := by
-    have : 0 ≤ (2 : ℝ) / n := by positivity
-    nlinarith [sq_nonneg x]
-  have hε0 : 0 ≤ ε := by linarith
-  have he2 : 2 * (t + x ^ 2) + 2 / n ≤ 1 / 2 := by linarith
-  have hc : ∀ j k, |cstd tr n (dsgn D) j k - tr.corr n j k| ≤ 2 * (t + x ^ 2) + 2 / n :=
-    fun j k => cstd_near tr hn (dsgn D) (hρ1 j k) (hm j k) (hz j) (hz k)
-  have hcd : ∀ j, |cstd tr n (dsgn D) j j - 1| ≤ 2 * (t + x ^ 2) + 2 / n := fun j => by
-    have := hc j j
-    rwa [hdiag j] at this
-  have hii : ∀ j k, |ThmM.sampleCorrX D j k - tr.corr n j k| ≤ ε := by
-    intro j k
-    rw [sampleCorrX_eq_cstd tr hn D (hv j) (hv k)]
-    exact (corr_near he2 (hρ1 j k) (hc j k) (hcd j) (hcd k)).trans hε
-  refine ⟨fun j => ?_, hii, fun J hJ hJw => ?_⟩
-  · rw [ratio_eq_cstd tr hn D (hv j)]
-    exact (hcd j).trans (by linarith)
-  · have hcard : (tr.S0 n ∪ J).card ≤ s + w :=
-      (Finset.card_union_le _ _).trans (add_le_add hS hJw)
-    have := window_floor tr D (tr.S0 n ∪ J) hε0 hcard (hfloor J hJ hJw) hii
-    push_cast at this
-    exact this
-
 /-- Step 4 on the good event: items (i) and (ii). -/
 lemma mem_designEventMoments_of_good (tr : TruthSeq) {n : ℕ} (hn : 2 ≤ n)
     (hv : ∀ j, 0 < tr.var n j) (hρ1 : ∀ j k, |tr.corr n j k| ≤ 1) (hdiag : ∀ j, tr.corr n j j = 1)
@@ -1032,61 +995,5 @@ lemma designEvent_gram_floor {tr : TruthSeq} {φ ε : ℝ} {s w n : ℕ} (hn : 2
     (hJ : Disjoint J (tr.S0 n)) (hJw : J.card ≤ w) (hne : (tr.S0 n ∪ J).Nonempty) :
     ((n : ℝ) - 1) * (φ ^ 2 - ((s : ℝ) + w) * ε) ≤ lambdaMin (gram D (tr.S0 n ∪ J)) := by
   exact gram_floor_sub tr hn D (subset_refl _) hne (hD.2.2 J hJ hJw)
-
-/-- (iii) on principal sub-windows (interlacing (E1)): every nonempty `T' ⊆ S₀ ∪ J`. -/
-lemma designEvent_gram_floor_sub {tr : TruthSeq} {φ ε : ℝ} {s w n : ℕ} (hn : 2 ≤ n)
-    {D : Data n (tr.p n)} (hD : D ∈ designEvent tr φ s w ε n) {J T' : Finset (Fin (tr.p n))}
-    (hJ : Disjoint J (tr.S0 n)) (hJw : J.card ≤ w) (hT' : T' ⊆ tr.S0 n ∪ J) (hne : T'.Nonempty) :
-    ((n : ℝ) - 1) * (φ ^ 2 - ((s : ℝ) + w) * ε) ≤ lambdaMin (gram D T') := by
-  exact gram_floor_sub tr hn D hT' hne (hD.2.2 J hJ hJw)
-
-/-- Measurability of `𝓔_n` (under A2 and the floor, where (iii) follows from (ii)). -/
-theorem measurableSet_designEvent (tr : TruthSeq) {s w : ℕ} {φ ε : ℝ} (n : ℕ) (hε : 0 ≤ ε)
-    (hS : Sparsity tr s)
-    (hfloor : ∀ (J : Finset (Fin (tr.p n))), Disjoint J (tr.S0 n) → J.card ≤ w →
-      φ ^ 2 ≤ lambdaMin (corrMat tr n (tr.S0 n ∪ J))) :
-    MeasurableSet (designEvent tr φ s w ε n) := by
-  have hx : ∀ (j : Fin (tr.p n)) (i : Fin n),
-      Measurable (fun D : Data n (tr.p n) => xcol D j i) := fun j i =>
-    (measurable_pi_apply j).comp (measurable_fst.comp (measurable_pi_apply i))
-  have hxbar : ∀ j : Fin (tr.p n), Measurable (fun D : Data n (tr.p n) => xbar D j) := by
-    intro j
-    simp only [xbar, smean]
-    exact (Finset.measurable_sum _ fun i _ => hx j i).div_const _
-  have hdcol : ∀ j : Fin (tr.p n), Measurable (fun D : Data n (tr.p n) => dcol D j) := by
-    intro j
-    simp only [dcol, ssd]
-    exact ((Finset.measurable_sum _ fun i _ =>
-      (((hx j i).sub (hxbar j)).pow_const 2)).div_const _).sqrt
-  have hcov : ∀ j k : Fin (tr.p n),
-      Measurable (fun D : Data n (tr.p n) => ThmM.sampleCovX D j k) := by
-    intro j k
-    simp only [ThmM.sampleCovX, Matrix.of_apply]
-    exact (Finset.measurable_sum _ fun i _ =>
-      ((hx j i).sub (hxbar j)).mul ((hx k i).sub (hxbar k))).div_const _
-  have hcorr : ∀ j k : Fin (tr.p n),
-      Measurable (fun D : Data n (tr.p n) => ThmM.sampleCorrX D j k) := by
-    intro j k
-    simp only [ThmM.sampleCorrX, Matrix.of_apply]
-    exact (hcov j k).div ((hdcol j).mul (hdcol k))
-  have hset : designEvent tr φ s w ε n =
-      (⋂ j, {D : Data n (tr.p n) | |dcol D j ^ 2 / tr.var n j - 1| ≤ ε}) ∩
-        ⋂ j, ⋂ k, {D : Data n (tr.p n) | |ThmM.sampleCorrX D j k - tr.corr n j k| ≤ ε} := by
-    ext D
-    simp only [designEvent, Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_iInter]
-    constructor
-    · exact fun h => ⟨h.1, h.2.1⟩
-    · rintro ⟨h1, h2⟩
-      refine ⟨h1, h2, fun J hJ hJw => ?_⟩
-      have hcard : (tr.S0 n ∪ J).card ≤ s + w :=
-        (Finset.card_union_le _ _).trans (add_le_add (hS.card_S0_le n) hJw)
-      have := window_floor tr D (tr.S0 n ∪ J) hε hcard (hfloor J hJ hJw) h2
-      push_cast at this
-      exact this
-  rw [hset]
-  refine MeasurableSet.inter (MeasurableSet.iInter fun j => ?_)
-    (MeasurableSet.iInter fun j => MeasurableSet.iInter fun k => ?_)
-  · exact measurableSet_le ((((hdcol j).pow_const 2).div_const _).sub_const 1).abs measurable_const
-  · exact measurableSet_le (((hcorr j k).sub_const _).abs) measurable_const
 
 end SmcBvs.T5

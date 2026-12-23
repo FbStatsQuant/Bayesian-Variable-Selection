@@ -544,7 +544,4 @@ theorem omitted_predictor_witness :
   · exact betaMinAt_gen (fun j : Fin 2 => if j = 0 then (3 / 2 : ℝ) else 0) (Real.sqrt 7 / 2) (3 / 2)
       trOV_beta (by norm_num) (by positivity) Cβ
 
-/-- `BoundedSNR trOV (9/7)`: `Var(xᵀβ^𝒞) = 9/4 = (9/7) σ_𝒞²` (equality). -/
-theorem boundedSNR_OV : BoundedSNR trOV (9 / 7) := omitted_predictor_witness.2.2.2.2.2.2.1 _ le_rfl
-
 end SmcBvs

@@ -663,19 +663,6 @@ theorem drawOrder_uniform {Ω : Type*} [MeasurableSpace Ω] {m : ℕ}
     exact hσ (h ▸ (drawOrder_finRange (U ω) dflt idx).2.2.1)
 
 
-theorem measure_catDraw_ofReal {α : Type} [DecidableEq α] (outs : List (α × ℝ)) (hne : outs ≠ [])
-    (hp : ∀ o ∈ outs, 0 ≤ o.2) (hs : (outs.map Prod.snd).sum = 1) (a : α) :
-    (volume.restrict (Ico (0 : ℝ) 1)) {x | (catDraw (fun _ => x) outs 0).1 = some a} =
-      ENNReal.ofReal (∑ i : Fin outs.length, if outs[i.val].1 = a then outs[i.val].2 else 0) := by
-  rw [measure_catDraw outs hne hp hs a, ENNReal.ofReal_sum_of_nonneg]
-  · apply Finset.sum_congr rfl
-    intro i _
-    split <;> simp_all
-  · intro i _
-    split
-    · exact hp _ (List.getElem_mem ..)
-    · exact le_rfl
-
 theorem measurable_seqMap_discrete {Θ α β : Type} [MeasurableSpace Θ]
     [MeasurableSpace α] [MeasurableSingletonClass α] [Countable α]
     [MeasurableSpace (List α)] [MeasurableSingletonClass (List α)]
@@ -691,13 +678,6 @@ theorem StreamStep.cursor_bounds {β : Type} {f : Machine β} (s : StreamStep.{w
   refine ⟨Finset.univ.sup s.reads, fun u n => ?_⟩
   rw [s.run_eq]
   exact ⟨Nat.le_add_right _ _, Nat.add_le_add_left (Finset.le_sup (Finset.mem_univ _)) _⟩
-
-theorem StreamStep.dependsOnRead {β : Type} {f : Machine β} (s : StreamStep.{w} f)
-    (u v : Stream) (n : ℕ) (h : ∀ j, n ≤ j → j < (f u n).2 → u j = v j) :
-    f v n = f u n := by
-  rw [s.run_eq] at h
-  rw [s.run_eq, s.run_eq, s.local_eq u v n h]
-
 
 @[simp] theorem catDraw_singleton {α : Type} (u : Stream) (a : α) (p : ℝ) (idx : ℕ) :
     catDraw u [(a,p)] idx = (some a, idx) := by simp [catDraw]

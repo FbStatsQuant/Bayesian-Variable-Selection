@@ -77,18 +77,6 @@ theorem stdNorm_sq_eq (tr : TruthSeq) (n : ℕ) (δ : Fin (tr.p n) → ℝ) :
   unfold stdNorm
   exact Real.sq_sqrt (Finset.sum_nonneg fun j _ => mul_nonneg (var_nonneg tr n j) (sq_nonneg _))
 
-/-- The zero vector has Euclidean norm `0`. -/
-theorem euclidNorm_eq_zero_of_forall_zero {k : ℕ} {δ : Fin k → ℝ} (hδ : ∀ j, δ j = 0) :
-    euclidNorm δ = 0 := by
-  have h0 : δ = 0 := funext hδ
-  simp [euclidNorm, h0]
-
-/-- `δ = 0` has prediction norm `0` (the empty-support case of `A5:N`(a)). -/
-theorem predNorm_eq_zero_of_forall_zero (tr : TruthSeq) (n : ℕ) {δ : Fin (tr.p n) → ℝ}
-    (hδ : ∀ j, δ j = 0) : predNorm tr n δ = 0 := by
-  have h0 : δ = 0 := funext hδ
-  simp [predNorm, h0]
-
 /-- `δ = 0` has standardised norm `0` (the empty-support case of `A5:N`(a)). -/
 theorem stdNorm_eq_zero_of_forall_zero (tr : TruthSeq) (n : ℕ) {δ : Fin (tr.p n) → ℝ}
     (hδ : ∀ j, δ j = 0) : stdNorm tr n δ = 0 := by

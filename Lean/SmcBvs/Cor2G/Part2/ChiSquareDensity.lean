@@ -403,26 +403,5 @@ theorem chiSqPdf_eq_at_dim {d : ℕ} (hd : 1 ≤ d) {x : ℝ} (hx : 0 < x) :
     show -(x - (d : ℝ)) / 2 = ((d : ℝ) - x) / 2 by ring]
   ring
 
-/-- **Upper bound via the value at `d`.** For `d ≥ 1`, `x > 0`:
-`f_d(x) ≤ (2^{d/2} Γ(d/2))⁻¹ d^{d/2-1} · (x/d)^{d/2-1} e^{(d-x)/2}` (dropping `e^{-d/2} ≤ 1`). -/
-theorem chiSqPdf_le_at_dim {d : ℕ} (hd : 1 ≤ d) {x : ℝ} (hx : 0 < x) :
-    chiSqPdf d x ≤
-      (2 ^ ((d : ℝ) / 2) * Real.Gamma ((d : ℝ) / 2))⁻¹ * (d : ℝ) ^ ((d : ℝ) / 2 - 1) *
-        ((x / d) ^ ((d : ℝ) / 2 - 1) * Real.exp (((d : ℝ) - x) / 2)) := by
-  have hd0 : (0 : ℝ) < d := by exact_mod_cast hd
-  rw [chiSqPdf_eq_at_dim hd hx]
-  have hA : 0 ≤ (2 ^ ((d : ℝ) / 2) * Real.Gamma ((d : ℝ) / 2))⁻¹ * (d : ℝ) ^ ((d : ℝ) / 2 - 1) :=
-    mul_nonneg (chiSqConst_pos hd).le (Real.rpow_nonneg hd0.le _)
-  have hB : 0 ≤ (x / d) ^ ((d : ℝ) / 2 - 1) * Real.exp (((d : ℝ) - x) / 2) :=
-    mul_nonneg (Real.rpow_nonneg (div_nonneg hx.le hd0.le) _) (Real.exp_pos _).le
-  have hE : Real.exp (-(d : ℝ) / 2) ≤ 1 := by
-    rw [Real.exp_le_one_iff]; linarith
-  calc (2 ^ ((d : ℝ) / 2) * Real.Gamma ((d : ℝ) / 2))⁻¹ * (d : ℝ) ^ ((d : ℝ) / 2 - 1) * Real.exp (-(d : ℝ) / 2) *
-        ((x / d) ^ ((d : ℝ) / 2 - 1) * Real.exp (((d : ℝ) - x) / 2))
-      ≤ (2 ^ ((d : ℝ) / 2) * Real.Gamma ((d : ℝ) / 2))⁻¹ * (d : ℝ) ^ ((d : ℝ) / 2 - 1) * 1 *
-        ((x / d) ^ ((d : ℝ) / 2 - 1) * Real.exp (((d : ℝ) - x) / 2)) := by
-        exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hE hA) hB
-    _ = _ := by ring
-
 end Cor2G
 end SmcBvs

@@ -404,11 +404,6 @@ variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ] [DecidableEq
 
 /-! ### (D1) `M_S ⪯ (n/(n+1)) P_S` and `M_S ⪰ (n/(n+1)) (1 - 1/((n+1) g)) P_S` -/
 
-/-- **(D1), upper bound, Loewner form.** `M_S ⪯ (n/(n+1)) P_S`. -/
-theorem D1_upper_loewner {n : ℕ} (hn : 1 ≤ n) (A : Matrix ι κ ℝ) (S : Finset κ) :
-    (((n : ℝ) / (n + 1)) • colProj (colSub A S) - Msmooth n (colSub A S)).PosSemidef :=
-  Msmooth_le_scaled_proj hn (colSub A S)
-
 /-- **(D1), upper bound, quadratic form.** -/
 theorem D1_upper {n : ℕ} (hn : 1 ≤ n) (A : Matrix ι κ ℝ) (S : Finset κ) (u : ι → ℝ) :
     u ⬝ᵥ (Msmooth n (colSub A S)) *ᵥ u
@@ -439,27 +434,12 @@ theorem D1_lower {n : ℕ} (hn : 1 ≤ n) {g : ℝ} (hg : 0 < g) (A : Matrix ι 
   exact D1_lower_of_gram hn hg A S
     ((le_lambdaMin_iff (isHermitian_gram (colSub A S)) g).mp hmin) u
 
-/-- **(D1), lower bound, Loewner form.** -/
-theorem D1_lower_loewner {n : ℕ} (hn : 1 ≤ n) {g : ℝ} (hg : 0 < g) (A : Matrix ι κ ℝ)
-    {S : Finset κ} (hS : S.Nonempty) (hmin : g ≤ lambdaMin ((colSub A S)ᵀ * colSub A S)) :
-    (Msmooth n (colSub A S)
-      - (((n : ℝ) / (n + 1)) * (1 - 1 / (((n : ℝ) + 1) * g))) • colProj (colSub A S)).PosSemidef := by
-  haveI : Nonempty S := hS.to_subtype
-  exact Msmooth_ge_proj_of_lambdaMin hn hg (colSub A S) hmin
-
 /-! ### (D2) determinant ratios (re-exports of `lem:spec`(e)) -/
 
 /-- **(D2), growth upper bound**: `D_T / D_S ≤ (n+1)^{|T|-|S|}` for `S ⊆ T`. -/
 theorem D2_det_ratio_le (n : ℕ) (A : Matrix ι κ ℝ) {S T : Finset κ} (hST : S ⊆ T) :
     Dfac n (colSub A T) / Dfac n (colSub A S) ≤ ((n : ℝ) + 1) ^ (T.card - S.card) :=
   Dfac_ratio_le n A hST
-
-/-- **(D2), growth lower bound** under `λ_min(G_T) ≥ g > 0`. -/
-theorem D2_det_ratio_ge (n : ℕ) (A : Matrix ι κ ℝ) {S T : Finset κ} (hST : S ⊆ T)
-    (hT : T.Nonempty) {g : ℝ} (hg : 0 < g) (hmin : g ≤ lambdaMin ((colSub A T)ᵀ * colSub A T)) :
-    (((n : ℝ) + 1) / (1 + 1 / g)) ^ (T.card - S.card)
-      ≤ Dfac n (colSub A T) / Dfac n (colSub A S) :=
-  Dfac_ratio_ge_lambdaMin n A hST hT hg hmin
 
 /-! ### Nested projections -/
 
@@ -513,25 +493,6 @@ lemma gram_floor_of_gapSupp {A : Matrix ι κ ℝ} {S T : Finset κ} (hST : S �
 
 /-! ### (D5) the difference of two smoothers for nested models -/
 
-/-- **(D5), lower bound.**  `S ⊆ T`, `T` nonempty, `λ_min(G_T) ≥ g > 0`, `η = 1/((n+1) g)`:
-`(n/(n+1)) (‖(P_T - P_S) u‖² - η ‖P_T u‖²) ≤ uᵀ (M_T - M_S) u`. -/
-theorem D5_lower {n : ℕ} (hn : 1 ≤ n) {g : ℝ} (hg : 0 < g) (A : Matrix ι κ ℝ) {S T : Finset κ}
-    (hST : S ⊆ T) (hT : T.Nonempty) (hmin : g ≤ lambdaMin ((colSub A T)ᵀ * colSub A T))
-    (u : ι → ℝ) :
-    ((n : ℝ) / (n + 1)) *
-        (((colProj (colSub A T) - colProj (colSub A S)) *ᵥ u)
-            ⬝ᵥ ((colProj (colSub A T) - colProj (colSub A S)) *ᵥ u)
-          - (1 / (((n : ℝ) + 1) * g)) * ((colProj (colSub A T) *ᵥ u) ⬝ᵥ (colProj (colSub A T) *ᵥ u)))
-      ≤ u ⬝ᵥ (Msmooth n (colSub A T) - Msmooth n (colSub A S)) *ᵥ u := by
-  have h1 := D1_lower hn hg A hT hmin u
-  have h2 := D1_upper hn A S u
-  have h3 := proj_nested_pyth A hST u
-  have e : u ⬝ᵥ (Msmooth n (colSub A T) - Msmooth n (colSub A S)) *ᵥ u
-      = u ⬝ᵥ (Msmooth n (colSub A T)) *ᵥ u - u ⬝ᵥ (Msmooth n (colSub A S)) *ᵥ u := by
-    rw [Matrix.sub_mulVec, dotProduct_sub]
-  rw [e, h3]
-  nlinarith [h1, h2]
-
 /-- **(D5), upper bound, Gram floor on the smaller model.**  `S ⊆ T` and `wᵀ G_S w ≥ g wᵀ w`:
 `uᵀ (M_T - M_S) u ≤ (n/(n+1)) (‖(P_T - P_S) u‖² + η ‖P_S u‖²)`. -/
 theorem D5_upper_of_gram {n : ℕ} (hn : 1 ≤ n) {g : ℝ} (hg : 0 < g) (A : Matrix ι κ ℝ)
@@ -550,18 +511,6 @@ theorem D5_upper_of_gram {n : ℕ} (hn : 1 ≤ n) {g : ℝ} (hg : 0 < g) (A : Ma
     rw [Matrix.sub_mulVec, dotProduct_sub]
   rw [e, h3]
   nlinarith [h1, h2]
-
-/-- **(D5), upper bound.**  `S ⊆ T`, `T` nonempty, `λ_min(G_T) ≥ g > 0`, `η = 1/((n+1) g)`:
-`uᵀ (M_T - M_S) u ≤ (n/(n+1)) (‖(P_T - P_S) u‖² + η ‖P_S u‖²)`. -/
-theorem D5_upper {n : ℕ} (hn : 1 ≤ n) {g : ℝ} (hg : 0 < g) (A : Matrix ι κ ℝ) {S T : Finset κ}
-    (hST : S ⊆ T) (hT : T.Nonempty) (hmin : g ≤ lambdaMin ((colSub A T)ᵀ * colSub A T))
-    (u : ι → ℝ) :
-    u ⬝ᵥ (Msmooth n (colSub A T) - Msmooth n (colSub A S)) *ᵥ u
-      ≤ ((n : ℝ) / (n + 1)) *
-        (((colProj (colSub A T) - colProj (colSub A S)) *ᵥ u)
-            ⬝ᵥ ((colProj (colSub A T) - colProj (colSub A S)) *ᵥ u)
-          + (1 / (((n : ℝ) + 1) * g)) * ((colProj (colSub A S) *ᵥ u) ⬝ᵥ (colProj (colSub A S) *ᵥ u))) :=
-  D5_upper_of_gram hn hg A hST (gram_floor_of_gapSupp hST (gapSupp_of_lambdaMin A hT hmin)) u
 
 /-! ### (D10) score-difference bound under a signal contained in the smaller model -/
 
@@ -633,9 +582,6 @@ lemma Aof_eq_colSub (D : Data n p) (S : Finset (Fin p)) : Aof D S = colSub (Xmat
 
 lemma QS_eq_Qscore_colSub (D : Data n p) (S : Finset (Fin p)) :
     QS D S = Qscore n (colSub (Xmat D) S) (ystd D) := rfl
-
-lemma DS_eq_Dfac_colSub (D : Data n p) (S : Finset (Fin p)) :
-    DS D S = Dfac n (colSub (Xmat D) S) := rfl
 
 /-- `Q_{S'} ≤ Q_S` for `S ⊆ S'`. -/
 lemma QS_antitone (hn : 1 ≤ n) (D : Data n p) {S S' : Finset (Fin p)} (h : S ⊆ S') :

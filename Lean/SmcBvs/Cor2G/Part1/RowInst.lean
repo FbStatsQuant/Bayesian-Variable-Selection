@@ -440,9 +440,6 @@ lemma sy2F_eq (hn : 2 ≤ n) (D : Data n (tr.p n)) :
   simp only [add_dotProduct, dotProduct_add, dotProduct_comm (muVec D (tr.β n)) (resC (tr := tr) D)]
   ring
 
-alias DdF_le := DdF_le_pow
-alias DdF_div_le := DdF_ratio
-alias QF_S0_le := D4F
 
 end Det
 

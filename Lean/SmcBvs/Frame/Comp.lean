@@ -49,11 +49,6 @@ lemma hRem_nonneg {g0 : ℝ} (hg0 : 0 < g0) (y : Fin n → ℝ) : 0 ≤ hRem g0 
   have hn : (0 : ℝ) < (n : ℝ) + 1 := by have := (Nat.cast_nonneg n : (0 : ℝ) ≤ n); linarith
   exact mul_nonneg (div_nonneg hk.le hn.le) (dot_self_nonneg' y)
 
-lemma hBar_nonneg {B g0 : ℝ} (hB : 0 ≤ B) (hg0 : 0 < g0) : 0 ≤ hBar B g0 := by
-  unfold hBar
-  have hk : 0 < 1 + 1 / g0 := by have : 0 < 1 / g0 := one_div_pos.mpr hg0; linarith
-  exact mul_nonneg (mul_nonneg (by norm_num) (by linarith)) hk.le
-
 lemma rhoBar_nonneg {B g0 : ℝ} (hB : 0 ≤ B) (hg0 : 0 < g0) : 0 ≤ rhoBar B g0 := by
   unfold rhoBar
   have hk : 0 < 1 + 1 / g0 := by have : 0 < 1 / g0 := one_div_pos.mpr hg0; linarith

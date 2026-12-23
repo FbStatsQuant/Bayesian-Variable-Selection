@@ -149,12 +149,6 @@ def ancestor {N : ℕ} : (n : ℕ) → (Fin n → Fin N → Fin N) → Fin N →
   | 0, _ => id
   | n + 1, As => As 0 ∘ ancestor n (Fin.tail As)
 
-theorem empMean_const {α : Type*} {N : ℕ} (hN : 0 < N) (c : α) (f : α → ℝ) :
-    empMean (fun _ : Fin N => c) f = f c := by
-  have hN' : (N : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hN.ne'
-  simp only [empMean, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-  exact mul_div_cancel_left₀ _ hN'
-
 theorem empMean_one {α : Type*} {N : ℕ} (hN : 0 < N) (x : Fin N → α) :
     empMean x (fun _ => (1 : ℝ)) = 1 := by
   have hN' : (N : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hN.ne'
@@ -267,17 +261,6 @@ theorem pathEvid_one {α : Type*} {N : ℕ} (hN : 0 < N) (f : α → ℝ) :
       have h := pathEvid_one hN f n (x ∘ As 0) (Fin.tail As)
       simp only [pathEvid, ancestor, empMean_one hN, one_mul]
       exact h
-
-/-- On a constant population the evidence product is deterministic. -/
-theorem pathEvid_const {α : Type*} {N : ℕ} (hN : 0 < N) (g f : α → ℝ) (c : α) :
-    ∀ (n : ℕ) (As : Fin n → Fin N → Fin N),
-      pathEvid g f n (fun _ : Fin N => c) As = g c ^ n * f c
-  | 0, _ => by simp [pathEvid, empMean_const hN]
-  | n + 1, As => by
-      simp only [pathEvid]
-      have hc : (fun _ : Fin N => c) ∘ As 0 = fun _ => c := rfl
-      rw [hc, empMean_const hN, pathEvid_const hN g f c n, pow_succ]
-      ring
 
 theorem continuous_pathProb {α : Type*} {N : ℕ} (hN : 0 < N) (G : ℝ → α → ℝ)
     (hGc : ∀ y, Continuous fun ε => G ε y) (hGp : ∀ ε y, 0 < G ε y) :
@@ -434,9 +417,6 @@ def piT (a M : ℝ) (x : Bool) : ℝ := wt a M x * pi0 a M x
 /-- The normalising constant `π₀(e^d)` of the tilt `q₁ ∝ π₀ e^{d}`. -/
 def Z0 (a M : ℝ) : ℝ := ∑ x, pi0 a M x * Real.exp (dW a M x)
 
-/-- The identity Markov kernel. -/
-def idKernel (x y : Bool) : ℝ := if x = y then 1 else 0
-
 /-- The grid `ξ_t = t ε` for `t < T`, `ξ_T = 1`. -/
 def grid (T : ℕ) (ε : ℝ) (t : ℕ) : ℝ := if t < T then t * ε else 1
 
@@ -504,15 +484,6 @@ theorem sum_pi0_mul_wt_sq_sub_one {a M : ℝ} (ha1 : a < 1) (hM : 1 ≤ M) :
     ∑ x, pi0 a M x * wt a M x ^ 2 - 1 = (M - 1) * (1 - a) := by
   rw [sum_pi0_mul_wt_sq ha1 hM]; ring
 
-/-- `π = q₁ = π₀ e^{d} / π₀(e^{d})`. -/
-theorem piT_eq_tilt {a M : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hM : 1 ≤ M) (x : Bool) :
-    piT a M x = pi0 a M x * Real.exp (1 * dW a M x) / Z0 a M := by
-  rw [Z0_eq_one ha0 ha1 hM, div_one, one_mul, exp_dW ha0 (by linarith), piT, mul_comm]
-
-theorem sum_piT {a M : ℝ} (ha1 : a < 1) (hM : 1 ≤ M) : ∑ x, piT a M x = 1 := by
-  simp only [piT, mul_comm (wt a M _)]
-  exact sum_pi0_mul_wt ha1 hM
-
 theorem ratio_eq {a M : ℝ} (ha1 : a < 1) (hM : 1 < M) (x : Bool) :
     piT a M x / pi0 a M x = wt a M x := by
   rw [piT, mul_div_cancel_right₀ _ (pi0_pos ha1 hM x).ne']
@@ -526,10 +497,6 @@ theorem iSup_ratio {a M : ℝ} (ha1 : a < 1) (hM : 1 < M) :
     · simp only [wt]; linarith
     · simp [wt]
   · exact le_ciSup_of_le (Set.finite_range _).bddAbove true (by simp [wt])
-
-/-- The identity kernel preserves every law. -/
-theorem idKernel_invariant (μ : Bool → ℝ) (y : Bool) : ∑ x, μ x * idKernel x y = μ y := by
-  simp [idKernel]
 
 theorem grid_zero {T : ℕ} (hT : 1 ≤ T) (ε : ℝ) : grid T ε 0 = 0 := by
   simp [grid, show 0 < T by omega]
@@ -590,9 +557,6 @@ def EW2 (a M : ℝ) (T N : ℕ) (ε : ℝ) : ℝ :=
 /-- `Var(W_ε) = E W_ε² - (E W_ε)²`. -/
 def VarW (a M : ℝ) (T N : ℕ) (ε : ℝ) : ℝ := EW2 a M T N ε - EW a M T N ε ^ 2
 
-/-- The start slot `𝖠(i)` from which slot `i` (after the `T-1` resamplings) descends. -/
-def anc {T N : ℕ} (h : Hist T N) (i : Fin N) : Fin N := ancestor (T - 1) h.2 i
-
 theorem gPot_pos (a M ε : ℝ) (x : Bool) : 0 < gPot a M ε x := Real.exp_pos _
 
 theorem gPot_zero (a M : ℝ) : gPot a M 0 = fun _ => 1 := by
@@ -615,11 +579,6 @@ theorem gPot_pow_mul_fPot (a M ε : ℝ) (T : ℕ) (x : Bool) :
 theorem hS_gPot {a M ε : ℝ} {N : ℕ} (hN : 0 < N) (x : Fin N → Bool) :
     ∑ l, gPot a M ε (x l) ≠ 0 :=
   (sum_pos_of_pos hN _ (gPot_pos a M ε) x).ne'
-
-/-- Factorisation of a sum over histories of a product of a start term and a resampling term. -/
-theorem sum_hist_mul {T N : ℕ} (P : (Fin N → Bool) → ℝ) (Q : (Fin (T - 1) → Fin N → Fin N) → ℝ) :
-    ∑ h : Hist T N, P h.1 * Q h.2 = (∑ x, P x) * ∑ As, Q As :=
-  (Fintype.sum_prod_type _).trans (Finset.sum_mul_sum _ _ _ _).symm
 
 theorem histProb_nonneg {a M : ℝ} (ha1 : a < 1) (hM : 1 ≤ M) (T N : ℕ) (ε : ℝ)
     (h : Hist T N) : 0 ≤ histProb a M T N ε h :=
@@ -648,14 +607,6 @@ theorem continuous_W_eps (a M : ℝ) (T : ℕ) {N : ℕ} (h : Hist T N) :
   unfold W_eps
   exact (continuous_pathEvid (gPot a M) (fPot a M T)
     (fun y => by unfold gPot; fun_prop) (fun y => by unfold fPot; fun_prop) _ _ _).div_const _
-
-theorem continuousOn_histProb (a M : ℝ) (T : ℕ) {N : ℕ} (hN : 0 < N) (h : Hist T N) :
-    ContinuousOn (fun ε => histProb a M T N ε h) (Ico 0 (1 / T)) :=
-  (continuous_histProb a M T hN h).continuousOn
-
-theorem continuousOn_W_eps (a M : ℝ) (T : ℕ) {N : ℕ} (h : Hist T N) :
-    ContinuousOn (fun ε => W_eps a M T N ε h) (Ico 0 (1 / T)) :=
-  (continuous_W_eps a M T h).continuousOn
 
 theorem continuous_EW2 (a M : ℝ) (T : ℕ) {N : ℕ} (hN : 0 < N) :
     Continuous fun ε => EW2 a M T N ε := by
@@ -867,11 +818,6 @@ theorem VarW_nonneg {a M : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hM : 1 ≤ M) (T : 
   rw [VarW_eq ha0 ha1 hM T hN ε]
   exact Finset.sum_nonneg fun h _ => mul_nonneg (histProb_nonneg ha1 hM T N ε h) (sq_nonneg _)
 
-/-- `E W_ε = 1` on `[0, 1/T)`. -/
-theorem EW_eq_one_on {a M : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hM : 1 ≤ M) (T : ℕ) {N : ℕ}
-    (hN : 0 < N) : ∀ ε ∈ Ico (0 : ℝ) (1 / T), EW a M T N ε = 1 :=
-  fun ε _ => EW_eq_one ha0 ha1 hM T hN ε
-
 /-- `Var(W_ε) → (M - 1)(1 - a)(1 - (1 - 1/N)^T)` as `ε ↓ 0`. -/
 theorem tendsto_VarW {a M : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hM : 1 ≤ M) {T N : ℕ}
     (hT : 1 ≤ T) (hN : 0 < N) :
@@ -883,25 +829,6 @@ theorem tendsto_VarW {a M : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hM : 1 ≤ M) {T N
     ring
   rw [hV, ← EW2_zero_sub_one ha0 ha1 hM hT hN]
   exact (tendsto_EW2 a M T hN).sub_const 1
-
-/-- For `M = 1` the witness has `V = 0` and `Var(W_ε) = 0`. -/
-theorem VarW_eq_zero_of_M_eq_one {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (T : ℕ) {N : ℕ}
-    (hN : 0 < N) (ε : ℝ) : VarW a 1 T N ε = 0 := by
-  rw [VarW_eq ha0 ha1 le_rfl T hN ε]
-  refine Finset.sum_eq_zero fun h _ => ?_
-  by_cases hx : h.1 = fun _ => true
-  · have hW : W_eps a 1 T N ε h = 1 := by
-      rw [W_eps, hx, pathEvid_const hN, Z0_eq_one ha0 ha1 le_rfl, div_one]
-      simp [gPot, fPot, dW, wt]
-    rw [hW]
-    ring
-  · obtain ⟨j, hj⟩ : ∃ j, h.1 j = false := by
-      by_contra hcon
-      exact hx (funext fun j => by simpa using (not_exists.mp hcon) j)
-    have h0 : ∏ i, pi0 a 1 (h.1 i) = 0 :=
-      Finset.prod_eq_zero (Finset.mem_univ j) (by rw [hj]; simp [pi0, qW])
-    rw [histProb, h0]
-    ring
 
 /-- **Claim 1 (sharpness of `V`).** For `M ≥ 1`, `N ≥ 1`, `T ≥ 1`, `η > 0` there are
 `a ∈ (0, 1)` and `ε ∈ (0, 1/T)` for which the two-state witness has

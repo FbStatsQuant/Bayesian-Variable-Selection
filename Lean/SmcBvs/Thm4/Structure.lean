@@ -606,21 +606,6 @@ theorem drawRound_support {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sa
   · exact hx
   · exact runSteps_support D hD ss H u hu φ _ x hx _ y hy
 
-/-- Interchanging the two finite products collects the factors for each complete record. -/
-theorem terminal_round_product {n p N : ℕ} (D : Data n p) (ss : SamplerSettings p) (L : ℕ)
-    (x : Fin N → Finset (Fin p)) (ρ : Fin N → TerminalRecord p (mStar p ss.B) L) :
-    (∏ s : Fin (L + 5), ∏ i : Fin N, Rker D ss 1 (prevEnd (x i) (ρ i) s) (ρ i s)) =
-      ∏ i : Fin N, KTker D ss L (x i) (ρ i) := by
-  unfold KTker
-  exact Finset.prod_comm
-
-/-- Summing over the independently sampled ancestor indices recovers the product of mixtures. -/
-theorem sum_ancestor_product {N : ℕ} {Y : Type*} (w : Fin N → ℝ) (K : Fin N → Y → ℝ)
-    (y : Fin N → Y) :
-    (∑ a : Fin N → Fin N, (∏ i, w (a i)) * ∏ i, K (a i) (y i)) =
-      ∏ i, ∑ j, w j * K j (y i) := by
-  simp only [← Finset.prod_mul_distrib, Fintype.prod_sum]
-
 /-- A single round of all terminal particles at their common random cursor. -/
 def termStep_streamStep {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (H : DrawBackwardHyp.{w} D ss)
     (rows : List (List (RoundRecord p (mStar p ss.B)))) (t : ℕ) :
@@ -839,19 +824,6 @@ def stagePrefix_streamStep {n p : ℕ} (D : Data n p) (ss : SamplerSettings p)
   have h := StreamStep.foldl (stageMachine D ss c) (stageStep_streamStep D ss H c) ts st
   simpa only [stageFold_eq D ss c _ ts st _ hz] using h
 
-def evidenceMachine {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (c : Calib) : Machine ℝ :=
-  ListCatCore.bind (fun u i => SmcBvs.seqMap (fun (_ : ℕ) => drawBackward D ss u) (List.range (calN c)) i)
-    (fun xs u i =>
-      let st : IslandState p (mStar p ss.B) := ⟨xs,1,[],xs,i⟩
-      let final := (List.range (calT c)).foldl (stageStep D ss u c) st
-      (mS D ∅ * Z0bar D ss * final.prodF / Zev D,final.idx))
-
-def evidence_streamStep {n p : ℕ} (D : Data n p) (ss : SamplerSettings p)
-    (H : DrawBackwardHyp.{w} D ss) (c : Calib) : StreamStep.{w} (evidenceMachine D ss c) :=
-  (seqStep (fun (_ : ℕ) => drawBackward D ss) (fun _ => H.step) (List.range (calN c))).bind fun xs =>
-    (stagePrefix_streamStep D ss H c (List.range (calT c)) ⟨xs,1,[],xs,0⟩ rfl).map
-      (fun st => mS D ∅ * Z0bar D ss * st.prodF / Zev D)
-
 theorem measurable_streamStep {Ω : Type w} [MeasurableSpace Ω] {α : Type} [MeasurableSpace α]
     {f : Machine α} (s : StreamStep.{w} f) (U : Ω → Stream) (hU : ∀ j, Measurable fun ω => U ω j)
     (i : ℕ) : Measurable fun ω => (f (U ω) i).1 := by
@@ -864,42 +836,6 @@ theorem measurable_streamStep {Ω : Type w} [MeasurableSpace Ω] {α : Type} [Me
     exact congrArg Prod.fst (s.run_eq (U ω) i)
   rw [eq]
   exact (Measurable.of_discrete (f := s.answer)).comp hm
-
-theorem measurable_evidence {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (H : DrawBackwardHyp.{w} D ss)
-    (c : Calib) : Measurable fun u => (islandRun D ss c u).Zhat / Zev D := by
-  have hm := measurable_streamStep (evidence_streamStep D ss H c) (ULift.down : ULift.{w} Stream → Stream)
-    (fun j => (measurable_pi_apply j).comp measurable_down) 0
-  exact hm.comp measurable_up
-
-/-- The next block of stream coordinates at the exit of a given execution trace. -/
-theorem fresh_after_trace {Ω : Type w} [MeasurableSpace Ω] {α : Type} {f : Machine α}
-    (s : StreamStep.{w} f) (P : Measure Ω) (U : Ω → Stream) (hu : IsIIDUniformStream P U)
-    (i : ℕ) (A : Set Ω) (hA : History U i A) (t : s.Trace) (E : Set Stream) (hE : MeasurableSet E) :
-    let B := A ∩ {ω | s.choose (U ω) i = t}
-    P (B ∩ {ω | (fun j => U ω ((f (U ω) i).2 + j)) ∈ E}) = P B * (P.map U) E := by
-  dsimp only
-  apply ListCatCore.fresh_tail_at_stop P U hu _ _ _ E hE
-  intro n
-  by_cases hn : n = i + s.reads t
-  · subst n
-    have eq : (A ∩ {ω | s.choose (U ω) i = t}) ∩ {ω | (f (U ω) i).2 = i + s.reads t} =
-        A ∩ {ω | s.choose (U ω) i = t} := by
-      ext ω
-      simp only [Set.mem_inter_iff, Set.mem_setOf_eq, s.run_eq]
-      constructor
-      · exact And.left
-      · intro h; exact ⟨h, by rw [h.2]⟩
-    rw [eq]
-    exact (hA.mono (Nat.le_add_right _ _)).inter (s.stopped U i t)
-  · have eq : (A ∩ {ω | s.choose (U ω) i = t}) ∩ {ω | (f (U ω) i).2 = n} = ∅ := by
-      apply Set.eq_empty_iff_forall_notMem.mpr
-      intro ω h
-      have e := h.2
-      change (f (U ω) i).2 = n at e
-      rw [s.run_eq, h.1.2] at e
-      exact hn e.symm
-    rw [eq]
-    exact ⟨∅, MeasurableSet.empty, rfl⟩
 
 /-- The trace of a sequential map always contains exactly one answer per input,
 even when some of the elementary draws consume no coordinates. -/
@@ -1050,20 +986,6 @@ private theorem terminalPrefix_mass {n p N : ℕ} (D : Data n p) (ss : SamplerSe
       exact (ite_eq_left hb).symm
     · rw [ite_eq_right hb]
       exact (ite_eq_right hb).symm
-
-/-- Given the observed rows, the conditional distribution appends one independent round
-per slot in each iteration. The old records appear as fixed prefixes in the resulting rows. -/
-theorem terminal_continuation_law {Ω : Type w} [MeasurableSpace Ω] {n p N : ℕ}
-    (D : Data n p) (ss : SamplerSettings p) (H : DrawBackwardHyp.{w} D ss)
-    (P : Measure Ω) (U : Ω → Stream) (hu : IsIIDUniformStream P U) (idx : ℕ)
-    (A : Set Ω) (hA : History U idx A) (rows : Fin N → List (RoundRecord p (mStar p ss.B)))
-    (col : Fin N → ℕ → RoundRecord p (mStar p ss.B)) (k : ℕ) :
-    P (A ∩ {ω | ((List.range k).foldl (termStep D ss (U ω)) (List.ofFn rows,idx)).1 =
-      List.ofFn (pathsPrefix rows col k)}) =
-      P A * ∏ j ∈ Finset.range k, ∏ i, answerMass (drawRound_streamStep D ss H 1
-        (endState ((pathsPrefix rows col j i).getLastD (dfltRec p ss.B)))) (col i j) := by
-  simpa only [terminalPrefix_eq, terminalPrefix_mass] using
-    measure_answer (terminalPrefixStep D ss H (List.ofFn rows) k) P U hu idx A hA (List.ofFn (pathsPrefix rows col k))
 
 private theorem traceMean_mul_left {α : Type} {f : Machine α} (s : StreamStep.{w} f)
     (v : ℝ≥0∞) (g : α → ℝ≥0∞) :
@@ -1589,29 +1511,6 @@ def islandRunOfAtoms {Ω : Type w} [m : MeasurableSpace Ω] {n p R : ℕ}
           (((concreteDynamics D hD ss c.1 hK).flow.proposal (Positive.one_le_calN c) t a).iid (calN c)).mass b) :
     (concreteDynamics D hD ss c.1 hK).flow.Run (calN c) (calT c) Ω P :=
   runOfAtoms _ (Positive.one_le_calN c) P _ (island_history_measurable D ss H c _ (hu r).1) law
-
-/-- At a fixed ancestor the round order is uniform. Conditioning on the observed first
-record fixes that order, so the full-record law cannot be reused after this observation. -/
-theorem observed_order_not_fresh {Ω : Type w} [MeasurableSpace Ω] {n p : ℕ}
-    (D : Data n p) (ss : SamplerSettings p) (x : Finset (Fin p))
-    (P : Measure Ω) (U : Ω → Stream) (hu : IsIIDUniformStream P U) (idx : ℕ) :
-    let A := {ω | (drawRound D ss (U ω) 1 x idx).1.1 = id}
-    P.real (A ∩ A) ≠ P.real A * P.real A := by
-  classical
-  let m := mStar p ss.B
-  have htwo : 2 ≤ m := by dsimp [m, mStar]; omega
-  have hfac : (2 : ℝ) ≤ (m.factorial : ℝ) := by
-    exact_mod_cast (show 2 ≤ m.factorial from (by decide : 2 ≤ Nat.factorial 2).trans (Nat.factorial_le htwo))
-  have qpos : 0 < 1 / (m.factorial : ℝ) := by positivity
-  have qlt : 1 / (m.factorial : ℝ) < 1 := (div_lt_one (by linarith)).mpr (by linarith)
-  dsimp only
-  rw [Set.inter_self]
-  simp only [measureReal_def, drawRound_order_law D ss 1 x P U hu idx id, ite_eq_left Function.bijective_id]
-  let q := ENNReal.ofReal (1 / (m.factorial : ℝ))
-  change q.toReal ≠ q.toReal * q.toReal
-  dsimp only [q]
-  rw [ENNReal.toReal_ofReal qpos.le]
-  exact ne_of_gt (by nlinarith [mul_pos qpos (sub_pos.mpr qlt)])
 
 private theorem answerMass_congr {Ω : Type w} [MeasurableSpace Ω] {α : Type} {f g : Machine α}
     (s : StreamStep.{w} f) (q : StreamStep.{w} g) (P : Measure Ω) [IsProbabilityMeasure P]
@@ -2843,34 +2742,6 @@ theorem islandFlowRun_estimate {Ω : Type w} [MeasurableSpace Ω] {n p R : ℕ}
     (concreteDynamics D hD ss c.1 hK).estimate (islandFlowRun D hD ss H c hK P U hu r)
       (hRec D ss (calL c) j) ω = pipHatR D ss c (U ω) r j :=
   island_inclusion D ss c (U ω) r j
-
-/-- A finite stopped trace may precede the terminal program. The complete unread
-stream has the original law, so the fixed-ancestor terminal product holds on that trace. -/
-theorem terminal_after_trace {Ω : Type w} [MeasurableSpace Ω] {α : Type} {f : Machine α}
-    (s : StreamStep.{w} f) {n p N : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
-    (H : DrawBackwardHyp.{w} D ss) (g : GridL) (hK : KernelStepHyp D ss g)
-    (P : Measure Ω) [IsProbabilityMeasure P] (U : Ω → Stream) (hu : IsIIDUniformStream P U)
-    (idx : ℕ) (A : Set Ω) (hA : History U idx A) (t : s.Trace)
-    (xs : Fin N → Finset (Fin p)) (ρ : Fin N → Record ss g) :
-    let B := A ∩ {ω | s.choose (U ω) idx = t}
-    P (B ∩ {ω | (terminalMachine D ss (glL g) (List.ofFn xs)
-        (fun j => U ω ((f (U ω) idx).2 + j)) 0).1 = List.ofFn (fun i => List.ofFn (ρ i))}) =
-      P B * ∏ i, ENNReal.ofReal (KTker D ss (glL g) (xs i) (ρ i)) := by
-  classical
-  let E := {u : Stream | (terminalMachine D ss (glL g) (List.ofFn xs) u 0).1 =
-    List.ofFn (fun i => List.ofFn (ρ i))}
-  have hm : MeasurableSet E := by
-    letI : MeasurableSpace (List (List (RoundRecord p (mStar p ss.B)))) := ⊤
-    have hh := measurable_streamStep (terminalMachineStep D ss H (glL g) (List.ofFn xs))
-      (ULift.down : ULift.{w} Stream → Stream) (fun j => (measurable_pi_apply j).comp measurable_down) 0
-    exact (hh.comp measurable_up) (t := {List.ofFn (fun i => List.ofFn (ρ i))}) trivial
-  have law : (P.map U) E = ∏ i, ENNReal.ofReal (KTker D ss (glL g) (xs i) (ρ i)) := by
-    rw [Measure.map_apply (Measurable.of_eval hu.1) hm]
-    have h := terminal_kernel_law D hD ss H g hK P U hu 0 Set.univ (History.univ U 0) xs ρ
-    rw [Set.univ_inter, measure_univ, one_mul] at h
-    exact h
-  exact Eq.trans (fresh_after_trace s P U hu idx A hA t E hm)
-    (congrArg (fun z => P (A ∩ {ω | s.choose (U ω) idx = t}) * z) law)
 
 /-- The island average of an arbitrary terminal test `h`: the mean of `h` over the `N`
 terminal records of the island (`island_inclusion` is the case `h = h_j`). -/

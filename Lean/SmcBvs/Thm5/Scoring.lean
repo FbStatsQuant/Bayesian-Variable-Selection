@@ -381,12 +381,6 @@ theorem half_le_errPool_of_mpmHat_ne {n p : ℕ} (D : Data n p) (ss : SamplerSet
   unfold errPool
   exact half_le_iSup_of_filter_ne (pipHatPool D ss c u) z hne
 
-/-- The same on an output record: `MPM̂ ≠ z ⇒ D ≥ 1/2`. -/
-theorem half_le_errOf_of_mpmOf_ne {p R : ℕ} (o : RunOut p R) (z : Finset (Fin p)) (hne : o.mpmOf ≠ z) :
-    1 / 2 ≤ o.errOf z := by
-  unfold RunOut.errOf
-  exact half_le_iSup_of_filter_ne o.pipOf z hne
-
 /-! ## 7. Converse of C2(ii), pointwise core -/
 
 /-- If `π(z) > 1/2` then `z` is add-stationary: `γ(z ∪ {j}) ≤ Z δ_z < Z π(z) = γ(z)`. -/

@@ -562,11 +562,6 @@ theorem piBar_nonvisit_le' {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : S
 
 /-! ## 7. Ranges -/
 
-/-- `0 ≤ m ≤ 1` for every round record (under `ValidData`). -/
-theorem markRound_mem_Icc {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
-    (z : Finset (Fin p)) (ρ : RoundRecord p (mStar p ss.B)) : markRound D ss z ρ ∈ Set.Icc (0 : ℝ) 1 :=
-  ⟨markRound_nonneg D ss z ρ, markRound_le_one D hD ss z ρ⟩
-
 /-- `0 ≤ e ≤ 1` for every terminal record (under `ValidData`). -/
 theorem eRec_mem_Icc {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p) (L : ℕ)
     (z : Finset (Fin p)) (ρs : TerminalRecord p (mStar p ss.B) L) : eRec D ss L z ρs ∈ Set.Icc (0 : ℝ) 1 := by

@@ -115,47 +115,12 @@ lemma augCol_Iy {n p : ℕ} (D : Data n p) : augCol D (hIy p) = yraw D := by
 lemma gramHn_apply {n p : ℕ} (D : Data n p) (a b : Fin (p + 2)) :
     gramHn D a b = (n : ℝ)⁻¹ * ∑ i, augCol D a i * augCol D b i := rfl
 
-/-- `H_n` is `n⁻¹ • [1, X, y]ᵀ [1, X, y]` as a matrix product. -/
-lemma gramHn_eq_smul {n p : ℕ} (D : Data n p) :
-    gramHn D = (n : ℝ)⁻¹ • ((Matrix.of fun i a => augRow D i a)ᵀ * Matrix.of fun i a => augRow D i a) := by
-  ext a b
-  simp only [gramHn, Matrix.of_apply, Matrix.smul_apply, Matrix.mul_apply, Matrix.transpose_apply, smul_eq_mul]
-
 /-- The first row of `H_n`: sample means. -/
 lemma gramHn_I0 {n p : ℕ} (D : Data n p) (a : Fin (p + 2)) : gramHn D (hI0 p) a = smean (augCol D a) := by
   rw [gramHn_apply, augCol_I0]
   simp only [one_mul]
   unfold smean
   rw [div_eq_inv_mul]
-
-lemma gramHn_I0_I0 {n p : ℕ} (hn : n ≠ 0) (D : Data n p) : gramHn D (hI0 p) (hI0 p) = 1 := by
-  rw [gramHn_I0, augCol_I0]
-  unfold smean
-  rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one,
-    div_self (Nat.cast_ne_zero.mpr hn)]
-
-lemma gramHn_I0_Ix {n p : ℕ} (D : Data n p) (j : Fin p) : gramHn D (hI0 p) (hIx j) = xbar D j := by
-  rw [gramHn_I0, augCol_Ix]; rfl
-
-lemma gramHn_I0_Iy {n p : ℕ} (D : Data n p) : gramHn D (hI0 p) (hIy p) = ybar D := by
-  rw [gramHn_I0, augCol_Iy]; rfl
-
-lemma gramHn_Ix_Ix {n p : ℕ} (D : Data n p) (j k : Fin p) :
-    gramHn D (hIx j) (hIx k) = (n : ℝ)⁻¹ * ∑ i, xcol D j i * xcol D k i := by
-  rw [gramHn_apply, augCol_Ix, augCol_Ix]
-
-lemma gramHn_Ix_Iy {n p : ℕ} (D : Data n p) (j : Fin p) :
-    gramHn D (hIx j) (hIy p) = (n : ℝ)⁻¹ * ∑ i, xcol D j i * yraw D i := by
-  rw [gramHn_apply, augCol_Ix, augCol_Iy]
-
-lemma gramHn_Iy_Iy {n p : ℕ} (D : Data n p) :
-    gramHn D (hIy p) (hIy p) = (n : ℝ)⁻¹ * ∑ i, yraw D i * yraw D i := by
-  rw [gramHn_apply, augCol_Iy]
-
-lemma gramHn_symm {n p : ℕ} (D : Data n p) (a b : Fin (p + 2)) : gramHn D a b = gramHn D b a := by
-  rw [gramHn_apply, gramHn_apply]
-  congr 1
-  exact Finset.sum_congr rfl fun i _ => mul_comm _ _
 
 lemma measurable_augRow {n p : ℕ} (i : Fin n) (a : Fin (p + 2)) :
     Measurable fun D : Data n p => augRow D i a := by

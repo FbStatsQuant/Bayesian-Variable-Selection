@@ -817,9 +817,6 @@ theorem ce1_candGR {ρ : ℝ} (h0 : 0 < ρ) (h1 : ρ < 1) :
 
 /-! ### The full model satisfies A1–A6, A7′ -/
 
-lemma ce1_hG {ρ : ℝ} (h0 : 0 < ρ) (h1 : ρ < 1) (n : ℕ) (j k : Fin ((ce1Full ρ).p n)) :
-    ce1A ρ j ⬝ᵥ ce1A ρ k = ce1G ρ j k := ce1_gram h0 h1 j k
-
 lemma ce1_lambda {ρ : ℝ} (h0 : 0 < ρ) (h1 : ρ < 1) (n : ℕ) (T : Finset (Fin ((ce1Full ρ).p n)))
     (hT : T.Nonempty) : 1 - ρ ≤ lambdaMin (corrMat (ce1Full ρ) n T) :=
   lambdaMin_ge (tr := ce1Full ρ) (m := fun _ => 3) (B := fun _ => ce1A ρ) (fun _ => rfl)
