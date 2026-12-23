@@ -22,6 +22,9 @@ cd "$ROOT"
 # Corollary 2 (`cor:many`, 3 mains), Theorem 3 (`thm:mis`), Corollary 3 (`cor:coef`, 6 mains), Theorem 4 (`thm:smc`, 9 mains)
 # and Theorem 5 + Corollary 4 (`thm:bridge`, `cor:visit`, 17 mains).
 MAINS=("SmcBvs.thm_th_dist" "SmcBvs.thm_th_dist_window" "SmcBvs.thm_th_dist_density" "SmcBvs.thm_th_dist_window_density" "SmcBvs.thm_th_select" "SmcBvs.cor_fixed_effects" "SmcBvs.cor2g_part1_dist" "SmcBvs.cor2g_part1_select" "SmcBvs.cor2g_part2_dist_fg0" "SmcBvs.cor2g_part2_dist_fgh" "SmcBvs.cor2g_part2_dist_fj" "SmcBvs.cor2g_part2_select_fg0" "SmcBvs.cor2g_part2_select_fgh" "SmcBvs.cor2g_part2_select_fj" "SmcBvs.cor_many_dist" "SmcBvs.cor_many_dist_window" "SmcBvs.cor_many_select" "SmcBvs.thm_mis" "SmcBvs.cor_coef_Ia" "SmcBvs.cor_coef_Ib" "SmcBvs.cor_coef_IIa_transfer" "SmcBvs.cor_coef_IIa" "SmcBvs.cor_coef_IIa_window" "SmcBvs.cor_coef_IIb" "SmcBvs.thm_smc_part1" "SmcBvs.thm_smc_part2" "SmcBvs.thm_smc_part3" "SmcBvs.thm_smc_part4" "SmcBvs.thm_smc_part5" "SmcBvs.thm_smc_random_calib_fixedN" "SmcBvs.thm_smc_random_calib_asymp" "SmcBvs.thm_smc_guarded" "SmcBvs.thm_smc_worst_case" "SmcBvs.thm_bridge_T1" "SmcBvs.thm_bridge_T2" "SmcBvs.thm_bridge_T3" "SmcBvs.thm_bridge_T4" "SmcBvs.thm_bridge_T5" "SmcBvs.thm_bridge_T_large" "SmcBvs.thm_bridge_S0" "SmcBvs.thm_bridge_C1a" "SmcBvs.thm_bridge_C2i" "SmcBvs.thm_bridge_C2i_search" "SmcBvs.thm_bridge_C2ii" "SmcBvs.thm_bridge_guarded" "SmcBvs.cor_visit" "SmcBvs.rem_search" "SmcBvs.rem_search_P2" "SmcBvs.thm_bridge_retained" "SmcBvs.rem_search_SP")
+# Examples that the hypotheses hold together, audited in the same way (Cor2G/NonVacuity.lean, Thm5/NonVacuityOutput.lean).
+# They are not main theorems, so statement_guard.sh does not freeze them.
+WITNESSES=("SmcBvs.Cor2GNV.part1_witness" "SmcBvs.Cor2GNV.fg0_witness" "SmcBvs.Cor2GNV.fgh_witness" "SmcBvs.Cor2GNV.fj_witness" "SmcBvs.Cor2GNV.part1_dist_applies" "SmcBvs.Cor2GNV.part1_select_applies" "SmcBvs.Cor2GNV.fg0_dist_applies" "SmcBvs.Cor2GNV.fg0_select_applies" "SmcBvs.Cor2GNV.fgh_dist_applies" "SmcBvs.Cor2GNV.fgh_select_applies" "SmcBvs.Cor2GNV.fj_dist_applies" "SmcBvs.Cor2GNV.fj_select_applies" "SmcBvs.T5.NV.outRel_spec" "SmcBvs.T5.NV.outAug_spec" "SmcBvs.T5.NV.thm5_outputs_nonvacuous" "SmcBvs.T5.NV.launch_compl_tendsto" "SmcBvs.T5.NV.noPassH_tendsto" "SmcBvs.T5.NV.T_large_applies" "SmcBvs.T5.NV.cor_visit_applies" "SmcBvs.T5.NV.C2ii_applies" "SmcBvs.T5.NV.C2i_search_applies" "SmcBvs.T5.NV.rem_search_applies")
 ALLOWED="Classical.choice Quot.sound propext"
 NCPU="$(nproc)"; MAXCPU=$(( NCPU < 8 ? NCPU - 1 : 7 ))
 RUN=(nice -n 10 taskset -c "0-${MAXCPU}")
@@ -69,12 +72,13 @@ echo "$out" | sed '$d'; echo "   total: $n"
 (( n > 0 )) && fail "axiom keyword found"
 
 echo "== 3. axiom audit: #print axioms ${MAINS[*]}"
+echo "   and the examples: ${WITNESSES[*]}"
 mkdir -p .lake/check
-{ echo "import SmcBvs"; for m in "${MAINS[@]}"; do echo "#print axioms $m"; done; } > .lake/check/AxiomAudit.lean
+{ echo "import SmcBvs"; for m in "${MAINS[@]}" "${WITNESSES[@]}"; do echo "#print axioms $m"; done; } > .lake/check/AxiomAudit.lean
 AX=$("${RUN[@]}" lake env lean .lake/check/AxiomAudit.lean 2>&1)
 echo "$AX"
 NREP=$(echo "$AX" | grep -cE "depends on axioms|does not depend on any axioms" || true)
-(( NREP == ${#MAINS[@]} )) || fail "could not read #print axioms output for every audited theorem"
+(( NREP == ${#MAINS[@]} + ${#WITNESSES[@]} )) || fail "could not read #print axioms output for every audited theorem"
 LIST=$(echo "$AX" | tr '\n' ' ' | grep -oE 'depends on axioms: \[[^]]*\]' | sed 's/.*\[\(.*\)\]/\1/' | tr -d ' ' | tr ',' '\n' | sort -u)
 for a in $LIST; do
   if [[ " $ALLOWED " == *" $a "* ]]; then continue; fi

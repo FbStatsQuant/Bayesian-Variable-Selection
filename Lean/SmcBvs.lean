@@ -29,6 +29,7 @@ import SmcBvs.ThmD.Proof
 import SmcBvs.ThmS.Proof
 import SmcBvs.Cor2G.Statement
 import SmcBvs.Cor2G.Proof
+import SmcBvs.Cor2G.NonVacuity
 import SmcBvs.Cor2.Statement
 import SmcBvs.Cor2.LemmaR
 import SmcBvs.Cor2.Proof
@@ -93,6 +94,7 @@ import SmcBvs.Thm5.Scoring
 import SmcBvs.Thm5.FirstVisit
 import SmcBvs.Thm5.CertS0
 import SmcBvs.Thm5.NonVacuity
+import SmcBvs.Thm5.NonVacuityOutput
 import SmcBvs.Thm5.ImproveBounds
 import SmcBvs.Thm5.CertC2
 import SmcBvs.Thm5.TransferT
