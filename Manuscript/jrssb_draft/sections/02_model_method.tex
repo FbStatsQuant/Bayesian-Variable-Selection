@@ -362,8 +362,9 @@ has at most $B\le16$ predictors; Theorem~\ref{thm:smc} allows any $B$, any parti
 the grid does not depend on the random numbers of the final run. A pilot island of $\Nc$ particles first moves
 adaptively: from each temperature it takes the largest step for which the effective sample size of the new weights
 $\omega_l$, $\ESS=(\sum_l\omega_l)^2/\sum_l\omega_l^2$, is at least $0.90\,\Nc$, and it takes a \emph{forced step} of $1/\Tmax$
-when that largest step is shorter. The pilot sees only the models that it samples, so its schedule can step across a
-temperature at which a model that it has not visited takes over. The grid is therefore built on a set
+when that largest step is shorter. One local search, of the kind described below, then starts from the best model
+scored so far. The pilot's schedule depends only on the models that its particles occupy, so it can step across a
+temperature at which a model that they have not visited takes over. The grid is therefore built on a set
 $\Vcal$ of models scored so far, which we call the \emph{grid set}; it consists of the empty model, the $20p$ best
 by $\gamma_0$ and the $20p$ best by $\gamma$, with duplicates removed. The models scored so far include models that
 no particle has occupied, such as those of the block tables and the candidates of the moves
@@ -376,13 +377,16 @@ for $0\le\xi<\xi'\le1$, the quantity $\rho(\xi,\xi')$ is the effective sample si
 of the weights $e^{(\xi'-\xi)d(S)}$ when $S$ follows $q_\xi$ restricted to $\Vcal$; it is computed exactly. The grid
 starts at $0$ and, from each temperature $\xi$, steps to the next pilot temperature if $\rho\ge0.90$ there, and
 otherwise to the largest temperature below it at which $\rho\ge0.90$ (found by bisection); the construction fails if
-no point passes or the grid exceeds $\Tmax$ steps. Four diagnostic islands then run on the grid, each followed by a
-local search, of the kind described below, from the best model scored so far. As more models are scored the grid set
-grows, and the grid is rebuilt on the enlarged set; the grid is rebuilt at most $\ell_n$ times, until it no longer
-changes. If the calibration raises one of the warnings (W1)--(W7) of
-Table~\ref{tab:warnings}, it is \emph{escalated}: it is repeated once, as tier $\tau=1$, with four times as many
-particles and a step ceiling that is four times higher, and the final run then also uses four times as many
-particles. At tier $1$ the warnings are only recorded; an unconverged grid is used as it stands, and a failed
+no point passes or the grid exceeds $\Tmax$ steps. The calibration then iterates. In each iteration four diagnostic
+islands run on the current grid; after all four, one local search starts from the best model scored so far; and the
+grid is rebuilt on the current grid set. The set need not grow: each of its two lists keeps only the $20p$ best
+models, so a newly scored model can displace an earlier member. The iterations end when the rebuilt grid equals the
+previous one, when a construction fails, or after $\ell_n$ rebuilds. Warnings (W1) and (W2) of
+Table~\ref{tab:warnings} refer to the last completed set of four diagnostic islands, whereas (W3) and (W4) are
+raised if any local search of the calibration, the one after the pilot included, meets their condition. If the
+calibration raises one of the warnings (W1)--(W7), it is \emph{escalated}: it is repeated once, as tier $\tau=1$,
+with four times as many particles and a step ceiling that is four times higher, and the final run then also uses
+four times as many particles. At tier $1$ the warnings are only recorded; an unconverged grid is used as it stands, and a failed
 construction is replaced by the last grid built at that tier, or by the pilot's temperatures.
 
 \paragraph{Local searches.} After the islands, deterministic \emph{local searches} climb $\gamma$ over the
@@ -391,8 +395,8 @@ away. A search scans the whole neighbourhood of its current model in a fixed ord
 as long as that neighbour is strictly better, taking the lexicographically first among equal best neighbours. It
 ends at a local maximum when a full scan finds no strictly better neighbour, and the search then reports that it
 found no improvement (status \code{no\_improvement}); otherwise it ends at a cap on its number of moves: after the last permitted move one more scan is made, and if it finds
-a strictly better neighbour the search returns that neighbour and records that it stopped at its cap. There are two
-searches: the \emph{final local search}, from the best model scored so far with at most $\ell_n$ moves, and a
+a strictly better neighbour the search returns that neighbour and records that it stopped at its cap. The final run
+has two searches: the \emph{final local search}, from the best model scored so far with at most $\ell_n$ moves, and a
 second local search, run by default and denoted by LS0, from the start mode $\tSz$ with at
 most $\ell_n+\abs{\tSz}$ moves. LS0 starts after the final local search has finished, and an option turns it off. The
 second search looks near the mode of the start law for a higher local maximum, which may differ from the one that
