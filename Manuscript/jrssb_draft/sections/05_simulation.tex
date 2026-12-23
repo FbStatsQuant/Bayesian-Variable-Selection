@@ -46,7 +46,9 @@ inclusion probabilities. ASI is the sampler of the paper whose design we follow.
 select the median probability model $\{j:\PIPhat_j>1/2\}$, whereas the lasso and SCAD select the set of nonzero
 coefficients. The methods use different priors or penalties and therefore do not share a common target posterior. The
 study thus compares end-to-end variable selection, and it does not measure the Monte Carlo error of SMC-BVS for a
-posterior that all methods share. Each fit ran on one core, and the SMC-BVS fits ran under a limit of $24$ hours.
+posterior that all methods share. Each fit ran on one core. The SMC-BVS fits with
+$p=5000$ ran under a limit of $12$ hours in the first batch (the first $25$ data sets of each setting) and of $24$
+hours afterwards; those with $p=500$ ran under a limit of $2$ hours.
 
 \subsection{Results}\label{sec:sim-results}
 
@@ -55,8 +57,8 @@ method recovers $\Sz$.
 
 \begin{table}[tbp]\centering\small
 \caption{Number of data sets, out of $100$, with $\Shat=\Sz$ (SMC-BVS is the first method column). The largest count in each row
-is in bold, ties included, unless it is $0$. $^\dagger$: the setting contains SMC-BVS fits that reached the $24$-hour limit and were
-rerun with the same data and seeds; counting those fits as failures gives $93$ at $(n,p,\mathrm{SNR})=(500,5000,3)$, $93$ at
+is in bold, ties included, unless it is $0$. $^\dagger$: the setting contains SMC-BVS fits that reached the $12$-hour limit of the first
+batch and were rerun with the same data and seeds under a $24$-hour limit; counting those fits as failures gives $93$ at $(n,p,\mathrm{SNR})=(500,5000,3)$, $93$ at
 $(1000,5000,2)$ and $91$ at $(1000,5000,3)$.}\label{tab:sim-exact}
 \input{sections/05_tab_exact}
 \end{table}
@@ -77,8 +79,9 @@ SMC is SMC-BVS.}\label{tab:sim-fpfn}
 At $\mathrm{SNR}\ge2$, SMC-BVS recovers $\Sz$ in $92$ to $98$ of the $100$ data sets of every setting, and in $759$
 of $800$ in all. ASI recovers $773$ of the same $800$ and is ahead in each of these eight settings, by one to four
 data sets. When the fits are paired by data set, SMC-BVS alone succeeded in $1$ and ASI alone in $15$ (exact
-McNemar test, $P<0.001$). Ten of the $800$ SMC-BVS fits, all with $p=5000$, reached the $24$-hour limit; they were rerun with the
-same data and seeds, and all ten reruns recovered $\Sz$. If those ten fits are counted as failures, SMC-BVS
+McNemar test, $P<0.001$). Ten of the $800$ SMC-BVS fits, all with $p=5000$, reached the $12$-hour limit of the first batch
+(stopped at $11.9$ hours) and were rerun under a $24$-hour limit with the same data and seeds; all ten reruns
+recovered $\Sz$. If those ten fits are counted as failures, SMC-BVS
 recovers $749$ of the $800$, and the paired counts against ASI are $1$ and $25$ ($P<10^{-6}$). BAS recovers $305$
 and $352$ of $400$ at $\mathrm{SNR}=2$ and $3$. SuSiE equals ASI at $\mathrm{SNR}=3$ ($391$ of $400$) but recovers
 only $164$ of $400$ at $\mathrm{SNR}=2$. Nearly all misses of SMC-BVS add one variable: at $\mathrm{SNR}\ge2$ it
