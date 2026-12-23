@@ -199,6 +199,10 @@ EOF
     return 1
   fi
   [[ "$(source_id)" == "$id" ]] || { echo "   the sources changed while the dump was made"; return 1; }
+  # the hash misses a file edited and restored in between; its change time does not
+  local touched; touched="$(find "${PINS[@]}" SmcBvs SmcBvs.lean -cnewer .lake/guard_start)" || return 1
+  [[ -z "$touched" ]] || { echo "   touched during the run:" $touched
+    echo "   delete Lean/.lake/build before the next run: lake may keep oleans of the edited text"; return 1; }
   echo "$id built=$(( ! NO_BUILD ))" > .lake/check/elab_now.id
 }
 
@@ -302,7 +306,7 @@ SETS=(six); [[ -e "$BASE_all" ]] && SETS=(six all)
 for s in "${SETS[@]}"; do use_set "$s"; check_text; done
 
 if (( ! TEXT_ONLY )); then
-  ok=1; ID0="$(source_id)"
+  ok=1; rm -f .lake/check/elab_now.id; touch .lake/guard_start; ID0="$(source_id)"
   if (( ! NO_BUILD )); then
     echo "== guard: lake build ..."
     if ! "${RUN[@]}" lake build > .lake/guard_build.log 2>&1; then
