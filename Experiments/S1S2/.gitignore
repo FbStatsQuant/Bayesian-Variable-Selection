@@ -1,0 +1,7 @@
+octave-workspace
+.nfs*
+*.rds
+*.log
+specs/results_*
+specs/longfits_*
+specs/paired_*

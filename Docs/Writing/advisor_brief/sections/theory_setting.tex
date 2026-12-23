@@ -1,0 +1,40 @@
+% sections/theory_setting.tex -- setting and notation (paper Section 3.1 and the notation tables of its Appendix B,
+% restricted to the symbols this brief uses).
+
+\subsection{Setting and notation}\label{sec:theory-setting}
+
+Here $(x,\yr)$ is a generic observation: $x\in\R^p$ is a row of the design and $\yr$ the matching response.
+Both $p$ and the law of $(x,\yr)$ may depend on $n$; a constant is \emph{fixed} if it does not. Under the linear
+model,
+\begin{equation}\label{eq:th-truth}
+  \yr=\alpha^*+x^\top\bstar+\varepsilon,\qquad \varepsilon\sim\Normal(0,\sigs^2),\qquad
+  \Sz=\supp\bstar,\quad \sz=\abs{\Sz}.
+\end{equation}
+The \emph{standardised effect} of predictor~$j$ and the smallest true one are
+\begin{equation}\label{eq:th-beff}
+  b_j:=\frac{\abs{\beta^*_j}\,\sd(x_j)}{\sigs},\qquad \bbmin:=\min_{j\in\Sz}b_j
+  \quad(\min\emptyset:=+\infty).
+\end{equation}
+A posterior draw $(S,\beta,\sigma^2)$ defines a joint law of $(x,\yr)$ with density $f$; it is compared with the true
+density $f^*$ in the Hellinger distance $d_H$ with respect to $\Px(dx)\,dy$. Table~\ref{tab:notation} lists the
+other symbols.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\caption{Symbols not defined where they are used (the paper's Section~3 and its notation tables).}\label{tab:notation}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.70\linewidth}@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$n$, $p$, $A$ & sample size; number of predictors before any column is removed; $p\le n^A$ (Assumption~\ref{a:th-dim}) \\
+$(x,\yr)$, $x_j$, $\Px$ & generic row (a column vector) and response; coordinate $j$ of the row; law of $x$ \\
+$\zeta_j$ & standardised predictor $(x_j-\E x_j)/\sd(x_j)$ \\
+$\Corr(x_T)$, $\lmin$ & correlation matrix of the predictors in a set $T$; smallest eigenvalue \\
+$\P^*$, $\E^*$, $\Dn$ & law of the data, its expectation, the data set \\
+$\Pin{\cdot}$ & exact posterior of $(S,\beta,\sigma^2)$, with $\beta$, $\sigma^2$ in the original units \\
+$\PIP_j$, $\HPM$, $\MPM$ & $\Pi(j\in S\mid\Dn)$; highest posterior model $\argmax_S\Pin{S}$; median probability model $\{j:\PIP_j>1/2\}$ \\
+$K$ & size cap of the model space, $\min(p_{\mathrm{ret}},\lfloor n/2\rfloor)$, with $p_{\mathrm{ret}}$ the number of non-constant columns \\
+$r_n$, $\epsilon_n$, $M$ & $\rn$; $\sqrt{M\log n/n}$; the level $M\ge1$ \\
+\bottomrule
+\end{tabular}
+\end{table}

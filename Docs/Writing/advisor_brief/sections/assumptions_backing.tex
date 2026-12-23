@@ -1,0 +1,118 @@
+% sections/assumptions_backing.tex -- advisor brief: one short backing for each assumption (v9: cut from
+% "Intuition / Backing" to one or two sentences, owner order via HQ).
+% One block per assumption, between "% BEGIN <label>" and "% END <label>"; place each block right after the verbatim
+% formal statement of that assumption.  Labels: A1 A2 A3 A4 A5 A6 A7p A8 A9p A10.
+%
+% Conventions.
+%  * No new macros.  Only macros of macros.tex and standard LaTeX; citations use keys of refs.bib.
+%  * Cross-references use the paper's labels, which come along when the statements are copied from 03_theory.tex:
+%      a:th-gl a:th-sparse a:th-dim a:th-subg a:th-nec a:th-bs a:th-id a:th-mom a:th-mis a:th-sparse-c
+%      thm:th-dist thm:th-select cor:th-fixed thm:th-mis cor:th-many
+%  * Literature claims are those of Section 3 of the paper (cite-audited wording, v6), shortened without saying more.
+%    The sentence of Section 3 on the eigenvalue floor of Johnson and Rossell is NOT used here: no row of the cite
+%    audit covers it.
+
+% ======================================================================================================== A1
+% BEGIN A1
+\paragraph{Backing.} It is the model of \citet{SongLiang2015}, Gaussian errors and a random design, plus an intercept,
+and of the data simulation. Theorem~\ref{thm:th-mis} does not use it;
+Corollary~\ref{cor:th-many} keeps it for the measured predictors only.
+
+% END A1
+
+% ======================================================================================================== A2
+% BEGIN A2
+\paragraph{Backing.} Strict sparsity of this kind is condition~(4) of \citet{SongLiang2015}, and
+\citet{NarisettyHe2014} likewise fix the size of the true model however large $p$ becomes. The method never uses $s$.
+
+% END A2
+
+% ======================================================================================================== A3
+% BEGIN A3
+\paragraph{Backing.} Then $\log p\le A\log n$; with $A=5$, $n=500$ allows $p$ up to about $3\times10^{13}$.
+\citet{JohnsonRossell2012} prove selection consistency for $p\le n$; \citet{SongLiang2015} and
+\citet{ShinBhattacharyaJohnson2018} allow $\log p$ of order $n^\alpha$ with $\alpha<1$, in \citet{SongLiang2015}
+with slower rates.
+
+% END A3
+
+% ======================================================================================================== A4
+% BEGIN A4
+\paragraph{Backing.} It holds for Gaussian rows with $L=1$, whatever their correlations, as in the data simulation.
+It plays the role of Condition~1 of \citet{SongLiang2015}, with the bound scaled by the variance of each combination
+as in \citet{RudelsonZhou2013}; the two conditions are not nested in general.
+
+% END A4
+
+% ======================================================================================================== A5
+% BEGIN A5
+\paragraph{Backing.} Correlations may approach $1$, but no faster than $1-c_\psi/n$. Other conditions of this type
+also let the floor tend to zero: a sample floor of order $1/\log n$ in \citet[Sec.~4]{BickelRitovTsybakov2009} (with bounded largest
+eigenvalues), of
+order $p^{-\kappa}$ in \citet{NarisettyHe2014}; ours is of order $1/n$, the scale of the unit ridge in the prior.
+
+% END A5
+
+% ======================================================================================================== A6
+% BEGIN A6
+% v13 stage 2 (lock v1.1, A6 plain English and "Relation to bounded effects"; paper fragments LOCK_03_A6_words,
+% _fair, _use).  The Yang-Wainwright-Jordan sentence is kept: the paper fragment LOCK_03_A6_fair keeps it for the new A6.
+\paragraph{Backing.} It bounds the signal-to-noise ratio: the population $R^2=\Var(x^\top\bstar)/\Var(\yr)$ is at most
+$\bar\kappa/(1+\bar\kappa)<1$, while $\sigs$ itself may tend to zero. It is weaker than a fixed bound $\bar b$ on every
+standardised effect $b_j$, which with Assumption~\ref{a:th-sparse} implies it with $\bar\kappa=s^2\bar b^2$. It keeps the noise variance, on the
+standardised scale where the prior is fixed, at or above $1/(1+\bar\kappa)$. \citet{YangWainwrightJordan2016} note
+that some upper bound on the signal, in terms of $g$, is needed for selection consistency under the $g$-prior.
+
+% END A6
+
+% ======================================================================================================== A7'
+% BEGIN A7p
+\paragraph{Backing.} Part~(a) is of the same kind as identifiability Condition~3 of \citet{SongLiang2015};
+Assumption~\ref{a:th-nec} alone is not enough: two predictors with correlation $1-c/n$ satisfy it but, with an effect of the order
+in part~(b), cannot be told apart; we do not claim that a fixed floor is needed.
+% v13 (owner order via HQ; Fable mild-points review 2026-12-01, point 3).  Autoregressive case: a principal submatrix
+% of the Toeplitz matrix rho^|j-k| has smallest eigenvalue >= min of its symbol (1-rho^2)/(1-2rho cos w+rho^2) =
+% (1-rho)/(1+rho) (Cauchy interlacing); rho = 0.6 (the Design paragraph, unit variances, so Corr = Sigma) gives
+% 0.4/1.6 = 0.25 (numerical check: lambda_min = 0.25006 at p = 100).  Factor case: Corr(x) >= diag of the idiosyncratic
+% shares Var(u_j)/Var(x_j) in the psd order, for every set.  The paper's second design (rho = 0.7, floor 0.18) is not
+% in the brief and is not mentioned.
+Part~(a) holds, for example, with $\varphi^2=(1-\rho)/(1+\rho)$ when $\Corr(x_j,x_k)=\rho^{\abs{j-k}}$ with
+$0\le\rho<1$, which gives $\varphi^2=0.25$ in our data simulation, and in factor models whose idiosyncratic parts are
+uncorrelated with each other and with the factors, with $\varphi^2$ the smallest idiosyncratic share of variance,
+however strong the factors. For part~(b), $\sqrt{\log p/n}$ is the
+order below which no method can recover the support for i.i.d.\ standard Gaussian designs and a random
+support \citep[Thm.~2]{WainwrightIT2009}; the sum $\log p+\tfrac12\log n$ per predictor is the form of
+the extended BIC penalty with $\gamma=1$ \citep{ChenChen2008}, and condition~4.4 of
+\citet{NarisettyHe2014} has a threshold of the same order, $\log(\sqrt n\vee p)$.
+
+% END A7p
+
+% ======================================================================================================== A8
+% BEGIN A8
+\paragraph{Backing.} It extends the setting of Theorem~4 of \citet{SongLiang2015}: it keeps their fixed subset of
+predictors and their moment condition (Condition~4), and drops their Gaussian linear model for the full set of
+predictors. Part~(b) is our own condition; it holds, for example, when $\yr$ and $x_{\mathcal C}$ have finite fourth
+moments.
+
+% END A8
+
+% ======================================================================================================== A9'
+% BEGIN A9p
+% v13 stage 2 (lock v1.1, A9' plain English, "What it does and does not require" and the remark after A9'; G-b).
+% Grunwald-van Ommen: related work only (lock Cor M1 note (3)); v6 audited wording (cite audit C36) narrowed by
+% "for their models and priors"; no longer the reason for A9'.
+\paragraph{Backing.} It is Assumption~\ref{a:th-gl} for the candidate data: the candidates leave normal noise of
+constant variance. It does not ask the predictors to be jointly Gaussian. When Assumption~\ref{a:th-gl} holds for all
+predictors and $\Var(x_{\mathcal C})$ is nonsingular, it says, by Cram\'er's decomposition theorem \citep{Cramer1936},
+that the left-out signal is affine in the candidates plus an independent centred normal term, possibly zero; joint
+Gaussianity is sufficient, not necessary. In related work, misspecified noise can make Bayesian linear regression overfit,
+as \citet{GrunwaldVanOmmen2017} show empirically for their models and priors.
+
+% END A9p
+
+% ======================================================================================================== A10
+% BEGIN A10
+\paragraph{Backing.} It is the counterpart of Assumption~\ref{a:th-sparse} for the candidate problem; it is automatic
+for a fixed candidate set, as in \citet{SongLiang2015}, and Assumption~\ref{a:th-mis} does not imply it.
+
+% END A10

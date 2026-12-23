@@ -1,0 +1,121 @@
+% sections/theory_assumptions.tex -- the assumptions. Formal statements verbatim from the paper's Section 3;
+% each is followed by its block (Backing)
+% (written in sections/assumptions_backing.tex, split into sections/backing/ by scripts/split_backing.py).
+
+\subsection{Assumptions}\label{sec:theory-assumptions}
+
+\subsubsection*{Model and design}
+
+\begin{assumption}[Gaussian linear model]\label{a:th-gl}
+The pairs $(x_i,\yr_i)$, $i=1,\dots,n$, are independent copies of $(x,\yr)$, and $\yr$ follows~\eqref{eq:th-truth}
+with $\varepsilon$ independent of $x$ and $\sigs^2>0$. The quantities $\alpha^*$, $\bstar$, $\sigs$ and $\Px$ may
+depend on $n$.
+\end{assumption}
+\backing{A1}
+
+\begin{assumption}[Sparsity]\label{a:th-sparse}
+$\sz\le s$ for a fixed integer $s\ge0$.
+\end{assumption}
+\backing{A2}
+
+\begin{assumption}[Dimension]\label{a:th-dim}
+$2\le p\le n^A$ for a fixed $A\ge1$.
+\end{assumption}
+\backing{A3}
+
+\begin{assumption}[Sub-Gaussian predictors]\label{a:th-subg}
+Every predictor has positive finite variance. There is a fixed $L\ge1$ such that, for every fixed $c>0$, there is
+$n_c$ with
+\[
+  \E\exp(t\,w^\top\zeta)\le\exp\{L^2t^2\Var(w^\top\zeta)/2\}
+\]
+for all $n\ge n_c$, every $t\in\R$ and every $w\in\R^p$ supported on a set of at most $c\log n$ predictors.
+\end{assumption}
+\backing{A4}
+
+\begin{assumption}[No near-exact collinearity]\label{a:th-nec}
+There is a fixed $c_\psi>0$ such that, for every fixed $c>0$, there is $n_c$ with
+\[
+  n\,\lmin\{\Corr(x_T)\}\ge c_\psi
+\]
+for all $n\ge n_c$ and every nonempty set $T$ of at most $c\log n$ predictors.
+\end{assumption}
+\backing{A5}
+
+% v13 stage 2: statement verbatim from lock v1.1 (origin/dept/theory 5fdaaad4,
+% Theory_work/Dept/a6_snr/tex/fragments/LOCK_03_A6_statement.tex).
+\begin{assumption}[Bounded signal-to-noise ratio]\label{a:th-bs}
+There is a fixed $\bar\kappa>0$ with $\Var(x^\top\bstar)\le\bar\kappa\,\sigs^2$.
+\end{assumption}
+\backing{A6}
+
+\subsubsection*{Selection}
+
+Let
+\[
+  j_0:=\lceil(2A+1)\sz\rceil+1 .
+\]
+
+{\renewcommand{\theassumption}{A\arabic{assumption}$'$}
+\begin{assumption}[Identifiability and signal]\label{a:th-id}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Small-set floor, anchored at the true model.} For a fixed $\varphi\in(0,1]$,
+    $\lmin\{\Corr(x_{\Sz\cup J})\}\ge\varphi^2$ for every set $J$ of at most $j_0$ predictors outside $\Sz$ (used
+    with $\sz\ge1$, so $\Sz\cup J\ne\emptyset$). Sets are subsets of $\{1,\dots,p\}$, so their size is at most
+    $\min\{p,\sz+j_0\}$.
+  \item \emph{Beta-min.} For a fixed constant $C_\beta$,
+    \[
+      \varphi\,\bbmin\ \ge\ C_\beta\sqrt{\log(p\sqrt n)/n}.
+    \]
+    The condition may hold only from some index on; $n_\beta$ is the least integer such that~(b) holds at every
+    $n\ge n_\beta$ ($n_\beta=1$ if it holds at every $n$).
+\end{enumerate}
+\end{assumption}}
+\backing{A7p}
+
+\subsubsection*{Misspecification}
+
+The method may be run on a set $\mathcal C\subseteq\{1,\dots,p\}$ of candidate predictors, with a working model that
+may be wrong; $\Pi(\cdot\mid\Dn^{\mathcal C})$ is the posterior from $(\yr,\Xr_{\mathcal C})$, with $p$ replaced by
+$\abs{\mathcal C}$. The \emph{pseudo-true objects} are
+\begin{equation}\label{eq:th-pseudo}
+\begin{gathered}
+  (\alpha_{\mathcal C},\beta^{\mathcal C})=\arg\min_{\alpha,\beta}\E(\yr-\alpha-x_{\mathcal C}^\top\beta)^2,\qquad
+  \varepsilon_{\mathcal C}=\yr-\alpha_{\mathcal C}-x_{\mathcal C}^\top\beta^{\mathcal C},\qquad
+  \sigma^2_{\mathcal C}=\E\varepsilon_{\mathcal C}^2,\\
+  \Sz^{\mathcal C}=\supp\beta^{\mathcal C},\qquad
+  f_0(x_{\mathcal C},y)=\phi\big(y;\alpha_{\mathcal C}+x_{\mathcal C}^\top\beta^{\mathcal C},\sigma^2_{\mathcal C}\big),
+\end{gathered}
+\end{equation}
+where $\phi(\cdot\,;\mu,\sigma^2)$ is the $\Normal(\mu,\sigma^2)$ density and $f_0$ is a density with respect to
+$P_{x_{\mathcal C}}(dx_{\mathcal C})\,dy$, with $P_{x_{\mathcal C}}$ the law of $x_{\mathcal C}$. The minimiser is
+unique when $\Var(x_{\mathcal C})$ is nonsingular.
+
+\begin{assumption}[Fixed candidate dimension]\label{a:th-mom}
+The pairs $(x_{\mathcal C,i},\yr_i)$, $i=1,2,\dots$, form one sequence of independent copies of $(x_{\mathcal C},\yr)$,
+whose joint law is fixed (it does not depend on $n$), and $\mathcal C$ is a fixed set with
+$2\le\abs{\mathcal C}<\infty$.
+\begin{enumerate}[label=(\alph*)]
+  \item $\E\{(\yr)^2\}<\infty$, $\E\norm{x_{\mathcal C}}^2<\infty$, $\Var(x_{\mathcal C})$ is nonsingular and
+    $\sigma^2_{\mathcal C}>0$.
+  \item (Used only for exact support.) $\E(x_j^2\varepsilon^2_{\mathcal C})<\infty$ for every $j\in\mathcal C$.
+\end{enumerate}
+The results concern $n\ge2\abs{\mathcal C}$. In this range $K=\abs{\mathcal C}$ whenever all candidate columns are retained.
+\end{assumption}
+\backing{A8}
+
+{\renewcommand{\theassumption}{A\arabic{assumption}$'$}
+\begin{assumption}[Gaussian residual given the candidates]\label{a:th-mis}
+For a candidate set $\mathcal C=\mathcal C_n$ that is fixed before the data are seen, the pairs
+$(x_{\mathcal C,i},\yr_i)$ are independent copies of $(x_{\mathcal C},\yr)$, $\Var(x_{\mathcal C})$ is nonsingular,
+and the residual $\varepsilon_{\mathcal C}=\yr-\alpha_{\mathcal C}-x_{\mathcal C}^\top\beta^{\mathcal C}$ is
+$\Normal(0,\sigma^2_{\mathcal C})$ and independent of the whole vector $x_{\mathcal C}$, with
+$\sigma^2_{\mathcal C}>0$.
+\end{assumption}}
+\backing{A9p}
+
+\begin{assumption}[Sparse pseudo-true model]\label{a:th-sparse-c}
+$\abs{\Sz^{\mathcal C}}\le s_{\mathcal C}$ for a fixed integer $s_{\mathcal C}\ge0$.
+\end{assumption}
+\backing{A10}

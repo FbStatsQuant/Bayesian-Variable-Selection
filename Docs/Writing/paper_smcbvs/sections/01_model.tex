@@ -1,0 +1,540 @@
+% sections/01_model.tex -- Section 1: the model, the priors, the sampler and the reported quantities.
+% Owner: Writing Department, Task Lead 1.
+% Sources (method v3.1.1 unchanged, plus the two reporting fields of the adopted evidence fix):
+%   Docs/Writing/manuscript/spec/sections/sp1_notation.tex, sp2_model.tex, sp3_distributions.tex,
+%   sp4_sampler.tex, sp4_algorithms.tex (spec of 2026-11-24); Docs/Methodology/METHODOLOGY_v3.md Secs. 3-8;
+%   Theory_work/Dept/prep/TH_PREP.md Sec. 1;
+%   _local/engineering/reports/S1S2/perf/DECISION_MEMO.md (fix E) and designer_B/evidence_fix/README.md.
+% Round 1 revision (2026-11-28): paper_smcbvs_review_round1.md, Section 2 items and the symbol table.
+% No internal identifiers (tags, code names, field names) in the printed text.
+
+\section{Model and method}\label{sec:model}
+
+We call the method SMC-BVS, for sequential Monte Carlo for Bayesian variable selection. Its model and priors are
+standard: a Gaussian linear model, a beta-binomial prior on the models and Zellner's $g$-prior on the coefficients
+(Sections~\ref{sec:model-data} and~\ref{sec:model-prior}). Its sampler (Section~\ref{sec:model-sampler}) partitions
+the predictors into blocks of correlated predictors. A population of models starts from a distribution that can be
+sampled exactly: the product, over the blocks, of the exact marginal-likelihood ratio of each block's part of a model
+against the empty model, coupled only by the prior on the model size. A tempering path then brings in what this
+product leaves out, the correlation between blocks and the coupling of all blocks through the shared residual
+variance, so the population ends at the posterior over all models up to a size cap. The blocks
+decide where the sampler starts, not which models it can reach. In the split-and-merge method of
+\citet{SongLiang2015}, by contrast, the subsets of predictors decide which predictors enter the final analysis.
+Section~\ref{sec:model-output} defines the quantities a run reports.
+
+% ---------------------------------------------------------------------------------------------------------
+\subsection{The linear model and the data}\label{sec:model-data}
+
+The data $\Dn$ are a response $\yr\in\R^n$ and an $n\times\praw$ matrix $\Xr$ of predictors, measured on the same $n$
+units. They follow the Gaussian linear model with an intercept,
+\begin{equation}\label{eq:model}
+  \yr=\alpha^*\one_n+\Xr\bstar+\varepsilon,\qquad \varepsilon\sim\Normal_n(0,\sigs^2I_n),
+\end{equation}
+where $\varepsilon$ is independent of $\Xr$. The number of predictors may be much larger than $n$, and the coefficient
+vector $\bstar$ is sparse: the true model $\Sz:=\{j:\beta^*_j\neq0\}$ has a small size $\sz$. The aim is to recover
+$\Sz$ and to quantify the uncertainty about it.
+
+A predictor that is constant in the sample carries no information and is removed before anything else. From here on
+$\Xr$ denotes the remaining $n\times p$ matrix, so $p$ denotes the number of retained predictors (in
+Section~\ref{sec:theory}, $p$ counts the columns before removal; under its assumptions the two agree with probability
+tending to one), indexed
+$1,\dots,p$ in their original order. All models below are sets of retained indices; SMC-BVS reports them in the
+original column numbers. If no predictor remains, or if the response is constant, a run returns the empty model and
+no estimates. We take $p\ge2$, as Section~\ref{sec:theory} does; for $p=1$ the model space has two models, and a run
+enumerates them (Section~\ref{sec:model-sampler}).
+
+\paragraph{Standardisation.} SMC-BVS centres and scales every column and the response. Let
+$P^\perp_{\one}:=I_n-n^{-1}\one_n\one_n^\top$, let $\DX:=\operatorname{diag}(d_1,\dots,d_p)$ hold the sample standard
+deviations of the columns of $\Xr$, and let $s_y>0$ be the sample standard deviation of $\yr$, all with divisor
+$n-1$. The method works with
+\begin{equation}\label{eq:standardise}
+  X:=P^\perp_{\one}\Xr \DX^{-1},\qquad y:=P^\perp_{\one}\yr/s_y .
+\end{equation}
+Every column $X_j$ of $X$ then has mean zero and $\norm{X_j}^2=n-1$, and $y^\top y=n-1$. Everything below is
+therefore unchanged when $\yr$ or a column of $\Xr$ is replaced by a non-constant affine function of itself. Centring
+removes the intercept, which has no prior. We write $\theta$ for coefficients and $v$ for the residual variance on the standardised
+scale, and $\beta$ and $\sigma^2$ for their counterparts in the original units: $\beta_j:=s_y\theta_j/d_j$,
+$\sigma^2:=s_y^2v$ and the intercept $\bar y^{\mathrm r}-\bar x^{\mathrm r\top}\beta$, where $\bar y^{\mathrm r}$
+and $\bar x^{\mathrm r}$ are the sample means of $\yr$ and of the rows of $\Xr$. Section~\ref{sec:theory} states its
+results for posterior draws $(S,\beta,\sigma^2)$ mapped back to the original units in this way, and for the true
+coefficients $\bstar$ of~\eqref{eq:model}. Probabilities of models given $y$ are also conditional on $X$, which we
+suppress from the notation.
+
+\paragraph{Models.} A model is a subset $S\subseteq\set{p}$, where $\set{p}:=\{1,\dots,p\}$. For a model $S$,
+$X_S$ holds the columns of $X$ indexed by $S$, $G_S:=X_S^\top X_S$ is their Gram matrix and $z_S:=X_S^\top y$. SMC-BVS
+considers every model with at most $K$ predictors,
+\begin{equation}\label{eq:space}
+  \Om:=\{S\subseteq\set{p}:\abs{S}\le K\},\qquad K:=\min\big(p,\lfloor n/2\rfloor\big).
+\end{equation}
+The cap excludes only models with more than $n/2$ predictors, far larger than the sparse models of interest, and it
+bounds every matrix the method factorises at $K\times K$. Given a model, the working likelihood on the standardised
+data is
+\begin{equation}\label{eq:lik}
+  y\mid S,\theta_S,v\ \sim\ \Normal_n(X_S\theta_S,\ vI_n),
+\end{equation}
+with coefficients $\theta_S\in\R^{\abs{S}}$ and variance $v>0$.
+
+\paragraph{A working model.} Model~\eqref{eq:lik} is not the sampling model of the standardised data: centring puts
+$y$ in the $(n-1)$-dimensional subspace orthogonal to $\one_n$, and scaling fixes $y^\top y=n-1$, while
+\eqref{eq:lik} treats all $n$ coordinates as free. Integrating an intercept out of~\eqref{eq:model} under a flat prior
+would give the exponent $a_0+(n-1)/2$ in the marginal likelihood~\eqref{eq:marglik} below, where~\eqref{eq:lik} gives
+$a_0+n/2$; and the variance prior below is placed on the standardised scale, so on the original scale it depends on
+the data through $s_y$. For selection the difference is small: the residual term of every difference of log scores
+is multiplied by about $1-1/n$. For the evidence it is not: the evidence $Z$ defined in~\eqref{eq:posterior} is the
+normalising constant of this standardised working model, not the marginal likelihood of the raw data
+under~\eqref{eq:model}, and it is not comparable with evidence values computed under other conventions.
+
+% ---------------------------------------------------------------------------------------------------------
+\subsection{Priors and posterior}\label{sec:model-prior}
+
+\paragraph{Model prior.} Each predictor enters the model independently with probability $q$, and $q$ has a
+$\BetaDist(1,p)$ prior. This is the beta-binomial prior $\BB(1,p)$, restricted to $\Om$. Integrating out $q$, a model
+of size $k$ has prior mass
+\begin{equation}\label{eq:modelprior}
+  \pi(S)=\varpi(\abs S),\qquad \varpi(k):=\frac{w(k)}{\sum_{k'=0}^{K}\binom p{k'}w(k')},\qquad
+  w(k):=\frac{1}{2\binom{2p-1}{k}},
+\end{equation}
+where $w(k)=\int_0^1q^k(1-q)^{p-k}\,p(1-q)^{p-1}\,dq$ is the mass of one model of size $k$ under $\BB(1,p)$ before
+the cap. The prior expected model size, before the cap, is $p/(p+1)$, close to one. Moving from size $k$ to size $k+1$
+multiplies the prior mass of a model by $(k+1)/(2p-1-k)$, about $(k+1)/(2p)$. Two choices make these odds fall as $p$
+grows: $q$ is random, which is the multiplicity adjustment of \citet{ScottBerger2010}, and its prior mean $1/(p+1)$
+shrinks with $p$, unlike the uniform $\BetaDist(1,1)$ that \citet{ScottBerger2010} use by default. Beta priors whose
+second parameter grows with $p$ are standard in the theory of sparse posteriors
+\citep{CastilloVanDerVaart2012,CastilloSchmidtHieberVanDerVaart2015}.
+
+\paragraph{Coefficient and variance priors.} Given $S$ and $v$, the coefficients of the predictors in $S$ have
+Zellner's $g$-prior \citep{Zellner1986} with $g=n$ and a unit ridge,
+\begin{equation}\label{eq:slab}
+  \theta_S\mid S,v\ \sim\ \Normal_{\abs S}\big(0,\ nv(G_S+I)^{-1}\big),
+\end{equation}
+and the coefficients of the other predictors are zero. We call~\eqref{eq:slab} the \emph{slab}. With $g=n$ it carries
+about as much information as one observation \citep{KassWasserman1995}. The ridge keeps the slab proper when the
+columns of $X_S$ are linearly dependent. It has little effect in the directions in which the eigenvalues of $G_S$ are
+large relative to one, and in a direction of near-collinearity it sets the prior variance to about $nv$. The
+variance has the prior $v\sim\IG(a_0,b_0)$ with shape $a_0=0.01$ and scale $b_0=0.01$, that is, density
+proportional to $v^{-a_0-1}e^{-b_0/v}$, independent of $S$, on the standardised scale.
+
+\paragraph{Posterior.} The priors are conjugate, so $\theta_S$ and $v$ integrate out in closed form. Let
+\begin{equation}\label{eq:HS}
+  H_S:=(n+1)G_S+I,\qquad \SSq_S:=y^\top y-n\,z_S^\top H_S^{-1}z_S .
+\end{equation}
+Given $S$, the posterior of the parameters is
+\begin{equation}\label{eq:condpost}
+  v\mid S,y\ \sim\ \IG\big(a_0+n/2,\ b_0+\SSq_S/2\big),\qquad
+  \theta_S\mid S,v,y\ \sim\ \Normal_{\abs S}\big(nH_S^{-1}z_S,\ nvH_S^{-1}\big),
+\end{equation}
+and the marginal likelihood of $S$ is
+\begin{equation}\label{eq:marglik}
+  m(S)=c_n\Big\{\frac{\det(G_S+I)}{\det H_S}\Big\}^{1/2}\big(2b_0+\SSq_S\big)^{-(a_0+n/2)},\qquad
+  c_n:=\frac{(2b_0)^{a_0}\,\Gamma(a_0+n/2)}{\Gamma(1/2)^n\,\Gamma(a_0)};
+\end{equation}
+for the empty model the determinant ratio is one and $\SSq_\emptyset=y^\top y$. We call $F(S):=\log\pi(S)+\log m(S)$
+the log score of $S$. The posterior over models and the evidence are
+\begin{equation}\label{eq:posterior}
+  \pis{S}=\frac{e^{F(S)}}{Z},\qquad Z:=\sum_{S\in\Om}e^{F(S)},\qquad S\in\Om .
+\end{equation}
+The posterior inclusion probability of predictor $j$ is $\PIP_j:=\sum_{S\ni j}\pis{S}$. The highest posterior model
+$\HPM$ maximises $\pis{S}$, and the median probability model is $\MPM:=\{j:\PIP_j>1/2\}$ \citep{BarbieriBerger2004}.
+SMC-BVS samples models only; given a model $S$, draws of $(\theta_S,v)$ from~\eqref{eq:condpost}, mapped to the
+original units as above, give posterior draws of $(S,\beta,\sigma^2)$.
+
+The score shows the price a predictor pays to enter. If $X_j$ is orthogonal to the columns of $X_S$, adding $j$ to
+a model of size $k$ changes $F$ by
+\[
+  -\log\frac{2p-1-k}{k+1}\;-\;\frac12\log n\;-\;\Big(a_0+\frac n2\Big)\log\frac{2b_0+\SSq_{S\cup\{j\}}}{2b_0+\SSq_S}:
+\]
+a prior penalty of about $\log\{2p/(k+1)\}$, an Occam penalty of exactly $\tfrac12\log n$ (for this standardised
+column and the unit ridge), and a gain from the reduction in the residual sum of squares. A predictor enters only if
+the last term outweighs the first two. The split-and-merge method of \citet{SongLiang2015} rests on the same conjugate
+structure, with a different slab precision and an independent Bernoulli model prior under a size cap.
+
+% ---------------------------------------------------------------------------------------------------------
+\subsection{The sampler}\label{sec:model-sampler}
+
+The model space has $\sum_{k\le K}\binom pk$ elements, far too many to enumerate when $p$ is large. How fast Markov
+chain samplers mix on this space depends on $p$ and on the correlation between predictors
+\citep{YangWainwrightJordan2016,GriffinLatuszynskiSteel2021,ZhouYangVatsRobertsRosenthal2022}. Sequential Monte Carlo
+\citep{Chopin2002,DelMoralDoucetJasra2006} instead moves a population of models, called particles, from a
+distribution that can be sampled exactly to the posterior, along a sequence of intermediate distributions. Here it
+gives three things a single chain does not: an unbiased estimate of the evidence $Z$; independent populations, whose
+disagreement measures the Monte Carlo error; and a starting distribution that already gives the models within any one
+block of correlated predictors their exact posterior odds. \citet{SchaferChopin2013} introduced sequential Monte Carlo on binary
+spaces, with independence proposals from a parametric family fitted to the particles; SMC-BVS starts from the exact
+block law~\eqref{eq:startlaw}, runs on a temperature grid that is frozen before the final run, and moves particles by
+Gibbs updates and swaps. Particle methods for selection were also proposed by \citet{ShiDunson2011} and
+\citet{Duan2019}, and \citet{ZanellaRoberts2019} combine tempering with importance weights inside a Gibbs sampler.
+\citet{PapaspiliopoulosRossell2017} compute posterior quantities exactly when $X^\top X$ is block diagonal; the start
+law of SMC-BVS uses exact computations within blocks, but it is not the posterior even when the blocks are
+orthogonal, because all blocks share the residual variance; the tempering path corrects for this coupling and for the
+correlation between blocks.
+
+We describe the parts in the order in which a run uses them (Algorithm~\ref{alg:run}). Table~\ref{tab:defaults}
+lists the constants. No constant is tuned to the data set; the user supplies a random seed and a computing
+allocation.
+
+\begin{table}[tbp]
+\centering\small\renewcommand{\arraystretch}{1.15}
+\caption{Constants of SMC-BVS. Here $\tau\in\{0,1\}$ is the calibration tier: $\tau=1$ only after a warning in the
+calibration at $\tau=0$. The constants are resource budgets fixed before the studies of Section~\ref{sec:sims}, not
+tuned on them, and not accuracy guarantees; their separate effect on accuracy has not been studied, and the warnings
+of Section~\ref{sec:model-output} show when a budget was too small for a data set.}\label{tab:defaults}
+\begin{tabular}{@{}l>{$}l<{$}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+Quantity & \text{Symbol} & Default & Role \\
+\midrule
+size cap & K & $\min(p,\lfloor n/2\rfloor)$ & factorised matrices at most $K\times K$ \\
+block size cap & B & $\min(\lfloor\sqrt n\rfloor,\lfloor\sqrt p\rfloor,16)$ & at most $2^{16}$ entries per block table \\
+final particles per island & N=N_\tau & $4^\tau N_0$, with $N_0:=\max(2500,n,p)$ & at least $p$ and $n$ particles \\
+calibration particles & \Nc=\Nc_\tau & $4^\tau\lceil512N_0/2500\rceil$ & about $N_\tau/5$ \\
+step ceiling & \Tmax=\Tmax_\tau & $4^\tau\max(1000,\ell_n^2)$ & bounds the pilot and grid steps \\
+local-search move cap & \ell_n & $\lceil\log_2(n+p+1)\rceil$ & also the number of grid rebuilds \\
+burn-in rounds at $\xi=1$ & \Lbi & $\max(4,\lceil\log_2(n+1)\rceil)$ & grows slowly with $n$ \\
+islands; measured rounds & & $4$; $4$ & a spread for the checks \\
+effective sample size target & & $0.90$ & weight $\mathrm{CV}^2\le1/9$ per step \\
+candidate set & \Vcal & $\emptyset$; $20p$ best by $\gamma_0$; $20p$ best by $F$ & $\abs\Vcal\le40p+1$; builds the grid \\
+returned list & \Tlist & the $40p+1$ best models by $F$ & a check on the estimates; $\Zlist\le Z$ \\
+escalation & & factor $4$, at most once & up to about $16$ times the work of tier $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Exact enumeration.} If $\abs{\Om}\le(5\Nc_0+4N_0)\,p$, where $N_0$ and $\Nc_0$ are the particle numbers of
+Table~\ref{tab:defaults}, SMC-BVS checks the memory and time of the enumeration against the allocation (see
+\emph{Resources} below), scores every model in $\Om$ and reports the exact posterior summaries. The
+threshold equals the number of inclusion updates in a single round of the nine islands of a run (five in the
+calibration, four in the final run; see below). Otherwise the method runs the sampler.
+
+\paragraph{Blocks.} The predictors are partitioned into blocks $C_1,\dots,C_J$ of at most
+$B:=\min(\lfloor\sqrt n\rfloor,\lfloor\sqrt p\rfloor,16)$ predictors each, in three deterministic steps.
+\begin{enumerate}[label=(\roman*)]
+  \item Complete-linkage clustering with distance $1-\abs{\hat r_{jl}}$, where $\hat r_{jl}$ is the sample
+    correlation of predictors $j$ and $l$, builds a binary tree. Among merges at exactly equal distance it takes the
+    one whose merged set of indices comes first in lexicographic order.
+  \item The tree is cut from the top: a node with more than $B$ leaves is replaced by its two children, the child with
+    the smaller least index first, until every cluster has at most $B$ predictors.
+  \item The clusters, in this left-to-right order, are packed into blocks: a cluster joins the current block if the
+    block then has at most $B$ predictors, and otherwise starts a new block. A cluster is never split.
+\end{enumerate}
+Strongly correlated predictors therefore tend to share a block; a cluster of more than $B$ predictors is cut. Within block $C_b$, every subset $U\subseteq C_b$ is scored,
+giving the table $h_b(U):=m(U)/m(\emptyset)$, with $h_b(\emptyset)=1$; a block has at most $2^{16}$ subsets, and
+$\abs U\le B\le K$.
+
+\paragraph{The start law.} The start law is
+\begin{equation}\label{eq:startlaw}
+  \pi_0(S):=\frac{\gamma_0(S)}{\bar Z_0},\qquad \gamma_0(S):=\varpi(\abs S)\prod_{b=1}^{J}h_b(S\cap C_b),\qquad
+  \bar Z_0:=\sum_{S\in\Om}\gamma_0(S),\qquad S\in\Om .
+\end{equation}
+Each factor $h_b(S\cap C_b)$ is the exact marginal-likelihood ratio, against the empty model, of the part of $S$ in
+block $b$ fitted on its own, and the factors are coupled only through the prior on the total model size. For a model
+within one block, $\gamma_0(S)=e^{F(S)}/m(\emptyset)$ exactly. For other models $\gamma_0$ is not the posterior of a
+simpler model: even when the blocks are orthogonal they share the variance $v$, and integrating $v$ out couples
+them. Because $\varpi$ depends on $S$ only through
+$\abs S$, a recursion over blocks and sizes computes $\bar Z_0$ exactly. With
+\begin{equation}\label{eq:recursion}
+  \begin{aligned}
+    e_b(u)&:=\sum_{U\subseteq C_b,\ \abs U=u}h_b(U),\qquad \Phi_0(a):=\ind{a=0},\\
+    \Phi_b(a)&:=\sum_{u=0}^{\min(\abs{C_b},a)}e_b(u)\,\Phi_{b-1}(a-u),\qquad b=1,\dots,J,
+  \end{aligned}
+\end{equation}
+$\Phi_b(a)$ is the total block weight of the models of size $a$ that use only the first $b$ blocks, and
+$\bar Z_0=\sum_{a=0}^{K}\varpi(a)\Phi_J(a)$. An exact draw from $\pi_0$ runs the recursion backwards: draw the size
+$a$ with probability $\varpi(a)\Phi_J(a)/\bar Z_0$; set $r:=a$ and, for $b=J,J-1,\dots,1$, draw the size $u_b$ of
+$S\cap C_b$ with probability $e_b(u)\Phi_{b-1}(r-u)/\Phi_b(r)$ and set $r\gets r-u_b$; finally draw, in each block,
+a subset $U_b$ of size $u_b$ with probability $h_b(U_b)/e_b(u_b)$, and return $S=\bigcup_bU_b$. Replacing sums by
+maxima gives the mode: with $\mu_b(u):=\max_{U\subseteq C_b,\,\abs U=u}\log h_b(U)$, $M_0(0):=0$, $M_0(a):=-\infty$ for
+$a>0$, and $M_b(a):=\max_{0\le u\le\min(\abs{C_b},a)}\{M_{b-1}(a-u)+\mu_b(u)\}$, the mode has the smallest size $a^*$
+that maximises $\log\varpi(a)+M_J(a)$ over $0\le a\le K$, and a backward pass through the maximising choices gives its blocks. The \emph{start mode}
+$\tSz$ is the lexicographically smallest of the maximisers of $\pi_0$ of size $a^*$.
+
+\paragraph{The tempering path.} Let
+\[
+  \Delta(S):=\log\frac{m(S)}{m(\emptyset)}-\sum_{b=1}^{J}\log h_b(S\cap C_b),
+\]
+the part of the log marginal likelihood that the product of block ratios misses (the correlation between blocks and
+their coupling through $v$); $\Delta(S)=0$ whenever $S$ lies within one block. Since $e^{F(S)}=m(\emptyset)\,\gamma_0(S)\,e^{\Delta(S)}$, the distributions
+\begin{equation}\label{eq:path}
+  \pi_\xi(S)\ \propto\ \gamma_\xi(S):=\gamma_0(S)\,e^{\xi\Delta(S)},\qquad 0\le\xi\le1,
+\end{equation}
+run from the start law $\pi_0$ at $\xi=0$ to the posterior $\pis{\cdot}$ at $\xi=1$. The sampler moves along a grid
+of temperatures $0=\grid0<\grid1<\dots<\grid{\Ts}=1$.
+
+\paragraph{One step.} An island is a population of $N$ particles $S_1,\dots,S_N$, drawn independently from $\pi_0$,
+with its own random stream. The step from $\grid{t-1}$ to $\grid t$ has three parts:
+\begin{enumerate}
+  \item \emph{Reweight.} Particle $i$ receives the weight $\omega^{(t)}_i:=\exp\{(\grid t-\grid{t-1})\Delta(S_i)\}$.
+  \item \emph{Resample.} $N$ particles are drawn with replacement in proportion to the weights (multinomial
+    resampling).
+  \item \emph{Move.} Each particle receives one round of Markov moves that leave $\pi_{\grid t}$ invariant.
+\end{enumerate}
+Resampling at every step keeps the algorithm simple; the grid holds the effective sample size of the weights near
+$0.90\,N$ (below), so little is lost, and the evidence estimate~\eqref{eq:zhat} is unbiased under any unbiased
+resampling scheme.
+
+\paragraph{Moves.} A round consists of $p+B+2$ moves, applied in an order drawn uniformly at random, independently of
+the particle, afresh for each particle and each round. With current model $S$, temperature $\xi$ and
+$\gamma_\xi$ of~\eqref{eq:path}:
+\begin{itemize}
+  \item \emph{Inclusion update of $j$}, for every $j\in\set p$ (a Gibbs step): with $S^+:=S\cup\{j\}$ and
+    $S^-:=S\setminus\{j\}$, the new model is $S^+$ with probability
+    $o_j:=\gamma_\xi(S^+)/\{\gamma_\xi(S^+)+\gamma_\xi(S^-)\}$ and $S^-$ otherwise; if $j\notin S$ and $\abs S=K$,
+    then $o_j:=0$ and $S$ is kept.
+  \item \emph{One uniform swap}: $j\in S$ and $l\notin S$ are chosen uniformly, and $S':=(S\setminus\{j\})\cup\{l\}$
+    is accepted with probability $\min\{1,\gamma_\xi(S')/\gamma_\xi(S)\}$. If $S=\emptyset$ or $S=\set p$ the move
+    keeps $S$.
+  \item \emph{$B$ neighbour swaps}: $j\in S$ is chosen uniformly and $l$ uniformly from $\Nb(j)\setminus S$, and
+    $S':=(S\setminus\{j\})\cup\{l\}$ is accepted with probability
+    $\min\big\{1,\ \gamma_\xi(S')\abs{\Nb(j)\setminus S}/\big(\gamma_\xi(S)\abs{\Nb(l)\setminus S'}\big)\big\}$, which
+    corrects for the reverse proposal (choosing $l$ in $S'$, then $j$ in $\Nb(l)\setminus S'$). If $S=\emptyset$ or
+    $\Nb(j)\setminus S=\emptyset$ the move keeps $S$.
+  \item \emph{One independence move}: a fresh draw $S'$ from $\pi_0$ is proposed, and it replaces $S$ with
+    probability $\min\{1,e^{\xi\{\Delta(S')-\Delta(S)\}}\}$.
+\end{itemize}
+Every move stays in $\Om$ and leaves $\pi_\xi$ invariant. The neighbours are set from the correlations: for each $j$,
+the predictors $l\neq j$ with $\abs{\hat r_{jl}}>\sqrt{2\log p/n}$, about the largest correlation that unrelated
+columns reach by chance, are ordered by $\abs{\hat r_{jl}}$ (ties to the smaller index) and the first $B$ are kept,
+or the single most correlated predictor if none passes; then $l\in\Nb(j)$ whenever $l$ was kept for $j$ or $j$ for
+$l$. The relation is symmetric, and $\abs{\Nb(j)}$ can exceed $B$. A swap exchanges two predictors in one move, which
+inclusion updates can do only through an intermediate model that may be much less probable; the independence move
+lets a particle jump to a model of a different shape.
+
+\paragraph{The temperature grid.} The grid is chosen by a calibration (Algorithm~\ref{alg:calibration}) and then
+frozen. The calibration has its own random streams, so the frozen grid does not depend on the random numbers of the
+final run. A pilot island of $\Nc$ particles first moves adaptively: from each temperature it takes the largest step
+for which the effective sample size of the new weights, $\ESS=(\sum_i\omega_i)^2/\sum_i\omega_i^2$, is at least
+$0.90\,\Nc$. The pilot sees only the models it samples, so its schedule can step across a temperature at which a model
+it has not visited takes over. The grid is therefore built on a candidate set $\Vcal$ of models scored so far: the
+empty model, the $20p$ best by $\gamma_0$ and the $20p$ best by $F$, duplicates removed, so $\abs\Vcal\le40p+1$. ($\Vcal$ is not the returned list $\Tlist$ of
+Section~\ref{sec:model-output}, which holds the $40p+1$ best models by $F$.) With
+\begin{equation}\label{eq:ress}
+  \psi(\xi):=\log\sum_{S\in\Vcal}\gamma_0(S)\,e^{\xi\Delta(S)},\qquad
+  \rho(\xi,\xi'):=\exp\{2\psi(\xi')-\psi(\xi)-\psi(2\xi'-\xi)\},
+\end{equation}
+for $0\le\xi<\xi'\le1$, $\rho(\xi,\xi')$ is the effective sample size, as a fraction of the population, of the weights
+$e^{(\xi'-\xi)\Delta(S)}$ when $S$ follows $\pi_\xi$ restricted to $\Vcal$; it is computed exactly, with no Monte Carlo error. The grid starts at $0$
+and, from each temperature $\xi$, steps to the next pilot temperature if $\rho\ge0.90$ there, and otherwise to the
+largest temperature below it at which $\rho\ge0.90$. Diagnostic islands then run on the grid, the candidate set
+grows, and the grid is rebuilt until it no longer changes. If the calibration raises one of seven warnings, it is
+\emph{escalated}: it is repeated once, with four times as many particles and a four times higher step ceiling, and
+the final run then uses four times as many particles too.
+
+\begin{algorithm}[tp]
+\caption{Calibration of the temperature grid. Tier $\tau=0$ first; tier $\tau=1$ at most once, after a warning.
+$\Nc_\tau$, $\Tmax_\tau$, $\ell_n$ and $\Lbi$ are those of Table~\ref{tab:defaults}.}\label{alg:calibration}
+\small
+\begin{algorithmic}[1]
+\State $\tau\gets0$
+\Loop
+  \State \emph{Pilot:} draw $\Nc_\tau$ particles from $\pi_0$ and set $\xi\gets0$. While $\xi<1$: let $\xi'\gets1$ if
+    $\ESS\ge0.90\,\Nc_\tau$ for a step to $1$, else the largest $\xi'$ with $\ESS\ge0.90\,\Nc_\tau$ (60 bisection halvings);
+    if $\xi'-\xi<1/\Tmax_\tau$, take the \emph{forced step} $\xi'\gets\min(1,\xi+1/\Tmax_\tau)$; reweight, resample and move
+    to $\xi'$. At $\xi=1$ apply $\Lbi$ rounds and four measured rounds. $\Xi\gets$ the pilot's temperatures.
+  \State Local search from the best model scored so far, with move cap $\ell_n$.
+  \State $\mathcal G\gets\textsc{BuildGrid}(\Xi)$
+  \For{$\iota=1,\dots,\ell_n$, while $\mathcal G$ was built}
+    \State Run four diagnostic islands of $\Nc_\tau$ particles on $\mathcal G$, each followed by $\Lbi$ rounds and four
+      measured rounds at $\xi=1$; then a local search from the best model scored so far, move cap $\ell_n$.
+    \State $\mathcal G'\gets\textsc{BuildGrid}(\Xi)$ on the updated $\Vcal$; \textbf{if} it fails, leave the loop
+      (keep $\mathcal G$)
+    \State \textbf{if} $\mathcal G'$ has exactly the same temperatures as $\mathcal G$ \textbf{then} leave the loop
+      (\emph{converged}) \textbf{else} $\mathcal G\gets\mathcal G'$
+  \EndFor
+  \State \textbf{if} no warning of the list below fired, or $\tau=1$, \textbf{then} leave the loop
+  \State Check memory and time for tier $1$ against the allocation (stop the run if exceeded); $\tau\gets1$. The scored
+    models carry over to tier $1$; the temperatures of tier $0$ do not.
+\EndLoop
+\State \textbf{if} a grid construction failed at tier $1$ \textbf{then} $\mathcal G\gets$ the last grid built at
+  tier $1$, or $\Xi$ if there is none
+\State Freeze $\mathcal G$, the tier $\tau$ and $N_\tau$; pass the stored models on as candidates for $\HPMhat$ and $\Tlist$
+\Statex
+\Procedure{BuildGrid}{$\Xi$}\Comment{$\rho$ of~\eqref{eq:ress} on the current $\Vcal$}
+  \State $\xi\gets0$; grid $\gets(0)$
+  \While{$\xi<1$}
+    \State $c\gets$ the smallest pilot temperature above $\xi$
+    \State \textbf{if} $\rho(\xi,c)\ge0.90$ \textbf{then} $\xi'\gets c$ \textbf{else} $\xi'\gets$ the largest point found by
+      60 bisection halvings of $(\xi,c]$ with $\rho(\xi,\xi')\ge0.90$; \textbf{fail} if none passes
+    \State \textbf{if} $\xi'\ge1-10^{-12}$ \textbf{then} $\xi'\gets1$; \textbf{fail} unless $\xi'>\xi$ and
+      $\rho(\xi,\xi')\ge0.90$; append $\xi'$; \textbf{fail} if the grid has more than $\Tmax_\tau$ steps; $\xi\gets\xi'$
+  \EndWhile
+  \State \textbf{return} the grid
+\EndProcedure
+\Statex
+\Statex \emph{Calibration warnings} (W1)--(W7), evaluated at the end of a tier, are those of Table~\ref{tab:warnings};
+  (W1) and (W2) refer to the last set of diagnostic islands, and (W7) means no convergence after $\ell_n$ rebuilds.
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[tp]
+\caption{A run of SMC-BVS. The elapsed time is checked after every step, grid construction and local search; a run
+that exceeds the time allocation or meets a numerical failure stops and reports no estimates.}\label{alg:run}
+\small
+\begin{algorithmic}[1]
+\State Remove the constant columns; \textbf{if} none remains, or the response is constant, \textbf{then} return the empty
+  model with no estimates
+\State Standardise as in~\eqref{eq:standardise}; set the constants of Table~\ref{tab:defaults}; the branch is
+  \emph{exact} if $\abs\Om\le(5\Nc_0+4N_0)\,p$ and the sampler otherwise
+\State Check the memory and time needs of the branch against the allocation; stop if they exceed it
+\State \textbf{if} the branch is exact \textbf{then} score every $S\in\Om$, report the exact summaries, and stop
+\State Build the blocks $C_b$ and the tables $h_b$; run the recursion~\eqref{eq:recursion}; build the neighbour sets
+\State Calibrate (Algorithm~\ref{alg:calibration}): the frozen grid $0=\grid0<\dots<\grid\Ts=1$ and the tier $\tau$
+\For{$r=1,\dots,4$, each island with its own random stream}
+  \State Draw $N_\tau$ particles from $\pi_0$; for $t=1,\dots,\Ts$: reweight, resample, move (one round at $\grid t$)
+  \State At $\xi=1$: $\Lbi$ burn-in rounds, then four measured rounds; compute $\Zhat_r$~\eqref{eq:zhat} and
+    $\PIPhat_{r,j}$~\eqref{eq:pipmpm}
+\EndFor
+\State Local search from the best model scored so far, move cap $\ell_n$; then local search from the start mode
+  $\tSz$, move cap $\ell_n+\abs{\tSz}$
+\State Report the quantities of Section~\ref{sec:model-output}
+\end{algorithmic}
+\end{algorithm}
+
+In Algorithm~\ref{alg:calibration} a failed grid at tier~$0$ is a warning and leads to tier~$1$; at tier~$1$ the
+warnings are only recorded, an unconverged grid is used as it stands, and a failed construction is replaced by the
+last grid built successfully at that tier, or by the pilot's temperatures. The forced step bounds the number of pilot
+steps by $\Tmax$. A grid built by \textsc{BuildGrid} has $\rho\ge0.90$ at every step on the candidate set it was built
+on; the pilot's temperatures, used only in this fallback, can include forced steps and need not.
+
+\paragraph{The final run.} Four islands, each of $N$ particles and with its own random stream, run on the frozen
+grid. At $\xi=1$ each island applies $\Lbi$ further rounds as burn-in, then four measured rounds, from which the
+inclusion probabilities are estimated. Island $r$ estimates the evidence by
+\begin{equation}\label{eq:zhat}
+  \Zhat_r:=m(\emptyset)\,\bar Z_0\prod_{t=1}^{\Ts}\Big(\frac1N\sum_{i=1}^N\omega^{(t)}_i\Big),
+\end{equation}
+with $\omega^{(t)}_i$ computed on the particles before resampling at step $t$. The pooled estimate is
+$\Zhat:=\frac14\sum_{r=1}^4\Zhat_r$; the islands are weighted equally. Given the frozen calibration, and for a
+run that is not interrupted, each $\Zhat_r$ and the pooled $\Zhat$ are unbiased estimators of $Z$, the expectation
+being over the random numbers of the final run; this is a standard property of the construction
+\citep{DelMoral2004}. Nothing is claimed conditional on the run completing within its time allocation, and
+$\log\Zhat$ is not unbiased for $\log Z$.
+
+\paragraph{Local searches.} After the islands, two deterministic searches climb the log score over the neighbourhood
+of a model: all models one deletion, one addition (below size $K$) or one swap away. A search scans the whole
+neighbourhood of its current model, in a fixed order, and moves to the best neighbour if that neighbour has a strictly
+higher log score; among equal best scores it takes the lexicographically first model. The first search starts from
+the best model scored so far, with at most $\ell_n$ moves; the second starts from the start mode $\tSz$, with at most
+$\ell_n+\abs{\tSz}$ moves. After the last permitted move one more scan is made: if it finds a strictly better
+neighbour, the search returns that neighbour and records that it stopped at its move cap. A search is
+\emph{certified} when its last scan found no strictly better neighbour; its end point is then a local maximum of $F$.
+The searches look for higher-scoring models near the best model the particles found and near the mode of the start
+law, which may lie on a different hill. They change the stored best model, the list of top models and the diagnostics
+of Section~\ref{sec:model-output}; they never change a particle or the reported model.
+
+\paragraph{Cost.} Every score uses the precomputed Gram matrix $X^\top X$ and costs $O(k^3)$ operations for a model of
+size $k$. A step of an island costs about $N(p+B+2)$ scores, most of them in the $p$ inclusion updates, and a run
+makes about
+\[
+  (p+B+2)\big\{\Nc_\tau(T_{\mathrm{pilot}}+\Lbi+4)+4\iota\,\Nc_\tau(\Ts+\Lbi+4)+4N_\tau(\Ts+\Lbi+4)\big\}
+\]
+scores, for a calibration at tier $\tau$ with a pilot of $T_{\mathrm{pilot}}$ steps and $\iota$ rebuilds, four
+diagnostic islands per rebuild and four final islands, and a grid of $\Ts$ steps (taking the diagnostic grids to be as
+long as the final one). An escalated run adds the calibration work of tier~$0$ to this expression at $\tau=1$. To
+these come the block tables (at most $J\,2^B$ scores) and the two local searches. A scan of the neighbourhood of a
+model of size $k$ scores at most $p$ deletions and additions and $k(p-k)\le p^2/4$ swaps, and a search makes at most
+its move cap plus one scans, so each search scores at most $(\ell_n+K+1)(p+\lfloor p^2/4\rfloor)$ models. Because
+$N\ge p$, the work per step grows like $p^2k^3$ once $p$ exceeds both $2{,}500$ and $n$, and it is four times larger
+after an escalation. The data set the length of the path: in the studies of Section~\ref{sec:sims} the median grid
+had $4$ steps in S1 at $\mathrm{SNR}=0.5$ and between $64$ and $92$ at $\mathrm{SNR}\ge2$, and between $4$
+and $56$ in the groups of S2 reported there. The memory is dominated by three $p\times p$ arrays (the Gram, correlation and
+distance matrices, $24p^2$ bytes) and by a cache of the scores of up to $500p$ models with room for $K$ indices each
+(about $2000\,pK$ bytes). The default allocation of 8\,GiB then allows $p$ up to about $15{,}900$ at $n=100$ and
+about $5{,}900$ at $n=1000$. At the sizes of Section~\ref{sec:sims} the time limit, not the memory, is the binding
+constraint, and Section~\ref{sec:sims} reports the run times.
+
+\paragraph{Resources.} Before it enumerates or samples, and again before an escalation, SMC-BVS checks its memory
+need against the allocation (by default 8\,GiB and 24\,h), and also the time of the enumeration or, for the sampler,
+the worst-case time of its local searches. A run that would
+exceed the allocation, runs out of time, or meets a numerical failure in scoring stops. A stopped run reports no
+estimates, even if some of its islands had finished.
+
+% ---------------------------------------------------------------------------------------------------------
+\subsection{Variable selection and the reported quantities}\label{sec:model-output}
+
+A run ends in one of three ways: \emph{exact} (the model space was enumerated), \emph{completed} (the sampler ran to
+the end) or \emph{stopped}. A stopped run reports no estimates. A completed run reports the following.
+
+\paragraph{Inclusion probabilities and the reported model.} Within island $r$, $\PIPhat_{r,j}$ is the average, over
+the $N$ particles and the four measured rounds, of the probability $o_j$ computed in the inclusion update of predictor
+$j$. Averaging these probabilities rather than the inclusion indicators reduces the Monte Carlo noise. SMC-BVS
+reports
+\begin{equation}\label{eq:pipmpm}
+  \PIPhat_j:=\frac14\sum_{r=1}^4\PIPhat_{r,j},\qquad \MPMhat:=\{j:\PIPhat_j>1/2\},
+\end{equation}
+and the four island estimates $\PIPhat_{r,j}$. The estimated median probability model $\MPMhat$ is the model SMC-BVS
+reports. When we compare methods, $\Shat$ denotes the model a method reports, so $\Shat=\MPMhat$ for SMC-BVS. We
+report the median probability model because it is optimal for prediction under conditions given by
+\citet{BarbieriBerger2004}, and because it depends on the posterior only through the inclusion probabilities, which
+the averages of the $o_j$ estimate with less Monte Carlo noise than the probability of any single model. The highest posterior model is a single point of a very large
+space; when $p$ is large its posterior probability can be small and close to that of many other models. The spread
+of the four island estimates gives a standard error for $\PIPhat_j$ given the frozen calibration (their standard
+deviation over two). When $\PIPhat_j$ lies within about two standard errors of $1/2$, we read the membership of $j$ in
+$\MPMhat$ as sensitive to Monte Carlo error: a run with another seed could decide it differently. The standard error
+does not measure a bias from the finite number of particles.
+
+\paragraph{The best model found.} SMC-BVS also stores $\HPMhat$, the model with the highest log score among all
+models scored during the run: in the block tables, the calibration, the islands and both local searches. Ties go to
+the smaller model, then to the lexicographically smaller one. $\HPMhat$ is \emph{certified} when it is the end point
+of a certified local search. $\HPMhat$ estimates the $\HPM$; it is not the reported model.
+
+\paragraph{The list of top models.} SMC-BVS returns the list $\Tlist$ of the best models it scored, at most $40p+1$
+of them, with their log scores. Renormalising the posterior over the list gives
+\begin{equation}\label{eq:list}
+  \Zlist:=\sum_{S\in\Tlist}e^{F(S)},\qquad
+  \piplist(j):=\frac{1}{\Zlist}\sum_{S\in\Tlist,\,S\ni j}e^{F(S)},\qquad
+  \mpmlist:=\{j:\piplist(j)>1/2\}.
+\end{equation}
+These are the exact posterior summaries of the posterior restricted to $\Tlist$. They are a check on $\PIPhat$ and
+$\MPMhat$, not an alternative to them: they ignore every model outside the list, and agree with the posterior only
+when the list holds nearly all of its mass. Since $\Tlist\subseteq\Om$, the list evidence satisfies $\Zlist\le Z$
+for every run, with no Monte Carlo error.
+
+\paragraph{The evidence.} The reported log evidence and its lower limit are
+\begin{equation}\label{eq:evidence}
+  \log Z_{\mathrm{rep}}:=\max\big(\log\Zhat,\ \log\Zlist\big),\qquad
+  \log Z_{\mathrm{low}}:=\max\big(\log\Zhat-\log20,\ \log\Zlist\big).
+\end{equation}
+Both maxima are reporting operations. The first never moves the estimate away from $Z$, because $\Zlist\le Z$, but it
+can bias it upward on the $Z$ scale, so the raw $\Zhat$ remains the unbiased estimate. For the lower limit, Markov's
+inequality and the unbiasedness of $\Zhat$ for the uninterrupted final run give $\P(\Zhat/20>Z)\le0.05$, where $\P$
+is over the random numbers of the final run, for fixed data and a fixed frozen grid; since $\Zlist\le Z$,
+$Z_{\mathrm{low}}$ exceeds $Z$ on exactly the same event. The raw limit $\log\Zhat-\log20$ lies $\log20\approx3.0$
+units below the estimate. This is a statement about Monte Carlo error, not about statistical uncertainty in the data.
+A run that is stopped issues no limit, so the probability that an attempted run issues a limit above $Z$ is at most
+$0.05$; as for $\Zhat$, nothing is claimed conditional on the run completing. The raw $\log\Zhat$, the four island values $\log\Zhat_r$ and the raw limit are reported
+too, together with the gap $\log\Zlist-\log\Zhat$ and a flag when it exceeds one: $\Zhat$ then underestimates $Z$ by
+more than a factor $e$.
+
+\paragraph{Exact runs.} An exact run reports the exact $\PIP_j$, $\MPM$ and $\log Z$, and $\MPM$ is the reported
+model; the best model found is the $\HPM$ and is certified. Its list fields are the exception to~\eqref{eq:list}:
+$\piplist$ and $\mpmlist$ are copies of the exact $\PIP$ and $\MPM$, and only $\Zlist$ and the list $\Tlist$ itself
+come from the $40p+1$ best models.
+The lower limit $\max\{\log Z-\log20,\log\Zlist\}$ is kept only so that exact and completed runs have the same
+output.
+
+\paragraph{Warnings.} Table~\ref{tab:warnings} lists the checks. After the final run, four checks are recomputed on
+the final islands as flags; they never change an output. We say that a run \emph{raised a run-time warning} when at
+least one of these four flags is set. A run also records whether its calibration was escalated and which calibration
+warnings fired, whether either final local search stopped at its move cap, the near ties at the top of $\Tlist$, and
+any pairs of identical predictors. A run-time warning means that the run's own checks found Monte Carlo error larger
+than they allow: two islands disagree about the best model or the evidence, the particles missed a better model that
+a local search found, or the weights degenerated at some step. Its estimates should then be compared with a run from
+another seed.
+
+\begin{table}[tp]
+\centering\small\renewcommand{\arraystretch}{1.15}
+\caption{The checks of a run. In the calibration a warning leads to the escalation; in the final run the four flags
+define a run-time warning.}\label{tab:warnings}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{9.2cm}cc@{}}
+\toprule
+Check & Calibration & Final run \\
+\midrule
+an island's best log score is more than one unit below that of the best model found & warning (W1) & flag \\
+the island estimates $\log\Zhat_r$ have standard deviation above one & warning (W2) & flag \\
+a local search raised the best log score (in the final run: the search from the best model) & warning (W3) & flag \\
+the effective sample size fell below $N/2$ at some step & --- & flag \\
+a local search stopped at its move cap & warning (W4) & recorded \\
+the pilot took a forced step; a grid construction failed; the grid did not converge & warnings (W5--W7) & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% Keep the floats of this section ahead of Section 2.
+\FloatBarrier

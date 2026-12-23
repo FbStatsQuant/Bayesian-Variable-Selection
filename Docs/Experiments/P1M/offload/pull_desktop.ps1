@@ -54,7 +54,7 @@ function Invoke-Pull {
   if (-not (Test-Path $have)) { New-Item -ItemType File -Path $have | Out-Null }
   $stamp  = Get-Date -Format 'yyyyMMdd_HHmmss'
   $tar    = Join-Path $incoming "pull_$stamp.tar"; $script:tar = $tar
-  $remote = "bash /home/fb31/SMC_Engineering_Department/crews/offload/serve_pull.sh $Client $MaxPullGB"
+  $remote = "bash /home/fb31/Bayesian-Variable-Selection/_local/engineering/crews/offload/serve_pull.sh $Client $MaxPullGB"
   if ($DryRun) { Log "dry run: would run ssh $SshHost `"$remote`" < $have > $tar"; return 0 }
   $bat = Join-Path $incoming "pull_$stamp.cmd"
   Set-Content -Path $bat -Encoding ASCII -Value @(
@@ -73,9 +73,13 @@ function Invoke-Pull {
   if ($LASTEXITCODE -ne 0) { Log "error: tar exit $LASTEXITCODE"; return 5 }
 
   # 6. verify each unit (a folder holding SHA256SUMS), then move it into records\ and record it
-  $units = @(Get-ChildItem $stage -Recurse -File -Filter 'SHA256SUMS' | ForEach-Object { $_.Directory.FullName })
+  # top-level units only: a SHA256SUMS nested inside another unit is that unit's DATA, not a unit (fix 2026-11-18)
+  $all = @(Get-ChildItem $stage -Recurse -File -Filter 'SHA256SUMS' | ForEach-Object { $_.Directory.FullName } | Sort-Object Length)
+  $units = @()
+  foreach ($c in $all) { if (-not ($units | Where-Object { $c.StartsWith($_ + '\') })) { $units += $c } }
   if ($units.Count -eq 0) { Log 'nothing pending' }
   foreach ($u in $units) {
+    if (-not (Test-Path -LiteralPath (Join-Path $u 'SHA256SUMS'))) { Log "skip: $u vanished"; continue }
     $rel = $u.Substring($stage.Length + 1)
     $ok = $true; $nfiles = 0; $bytes = 0
     foreach ($line in Get-Content (Join-Path $u 'SHA256SUMS')) {

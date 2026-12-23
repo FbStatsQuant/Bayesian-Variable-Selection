@@ -1,0 +1,66 @@
+% sections/scaling.tex -- "Scaling to one million predictors", \input in main.tex after the data simulation (v9,
+% 2026-12-01: cut to a setup paragraph, the table and a results paragraph, owner order via HQ).
+% Values: SNR 3 from Engineering's answers v2 (local report WRITING_ANSWERS_v2.md); SNR 2, 1.5 and 1 from Engineering's
+% ladder results (local report LADDER_RESULTS.md); each checked against the fits' record files
+% (collect/{timing,cost}.json, eval.bin.json).  Doc key: [P] = the engineering proposal for the 10^6 test (v3,
+% 2026-11-30, local report, not in git).
+% Words: "processor" = one CPU as the cluster counts and bills it (a hardware thread; two per physical core; a node
+% has 2 x 48 cores x 2 = 192, NOTS_FACTS.md:3-6; p1m_driver.py:103).  Processor-hours = sum over all jobs of the fit
+% of sacct CPUTimeRAW / 3600 = allocated processors x elapsed hours, no further factor (Engineering answers Q4).
+% "level" = one SNR value.  Do not use "ladder".
+
+\section{Scaling to one million predictors}\label{sec:scale}
+
+% SOURCES.  Design and generator: [P]:7-12 (generator of Griffin et al. Sec. 4.1, unchanged, as in the data
+% simulation; n 500, p 10^6, S0 = {1..10}).  Levels 3, 2, 1.5, 1 run; 1.25 and 0.5 not run (LADDER_RESULTS.md); one
+% seed per level ([P]:20-21, 48).  Columns shuffled: a fixed column permutation of the data (run plan ops/fits.json,
+% permute seed set); the fits at SNR 2, 1.5 and 1 shuffled only (Engineering answers v2, Q6).  The index-order fit at
+% SNR 3 (same data, columns as generated) is not reported.  "Lighter variant": v8 text ("The sampler is a lighter
+% variant of the paper's"; Fable accuracy check v9) and the intro.  Success = MPM = the true set ([P]:81).
+% v13 trim: the sentence "A fit succeeds when it selects exactly the ten true predictors" was cut here; success is
+% defined in the Design subsection and the caption of the table defines "Exact".
+We simulated data as in Section~\ref{sec:sim-design}, with $n=500$ and $p=10^6$: one data set at each of
+$\mathrm{SNR}=3$, $2$, $1.5$ and $1$, fitted with a lighter variant of the sampler, with the columns shuffled so that
+the ten true predictors are scattered among the $10^6$. Each row of Table~\ref{tab:scale} is a single fit, not a
+success rate.
+
+% SOURCES.  Per fit: true found of 10, MPM = the true set (eval.bin.json selection fields mpm_tp, mpm_eq_S0;
+% [P]:81-84); times from TIMING.md and the job records ([P]:88-89); billed processor-hours ([P]:84).
+% DEFINITIONS (Engineering lead decisions, answers Q3/Q4): end to end = running time of the data job + (submission
+% of the fit's first chained job -> eval.bin.json written); the idle gap after an early data job is excluded and
+% stated.  Processor-hours as in the header; two data jobs that failed after 2 seconds (about 0.001 processor-hours)
+% are not added.  SNR 3 (shuffled fit; collect/timing.json b_stated_length_s, collect/cost.json billed_core_h,
+% eval.bin.json selection): 10, yes; 11,191 s = 3.11 h; 496.03.  Rows SNR 2, 1.5, 1 (records
+% L_p1e6_c90{2,3,4}_*_perm_r01; eval.bin.json selection; timing.json b_stated_length_s; cost.json billed_core_h):
+%   SNR 2:   10, yes;  8,449 s = 2.35 h; 384.30.
+%   SNR 1.5: 10, yes;  9,747 s = 2.71 h; 430.78.
+%   SNR 1:    1, no;   7,903 s = 2.20 h; 204.35.
+\begin{table}[!htb]\centering\small
+\caption{One data set per SNR level, $n=500$, $p=10^6$, columns shuffled. Found: true predictors selected, of $10$. Exact: the
+selected model is the true one. End to end: from the start of the data job to the selected predictors (an idle
+gap after a data job run in advance is left out). Processor-hours: processors times hours, over all jobs of the fit;
+a processor is the cluster's unit of billing, two per physical core.}\label{tab:scale}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+SNR & found (of 10) & exact & end to end (hours) & processor-hours \\
+\midrule
+3   & $10$ & yes & $3.11$ & $496$ \\
+2   & $10$ & yes & $2.35$ & $384$ \\
+1.5 & $10$ & yes & $2.71$ & $431$ \\
+1   & $1$  & no  & $2.20$ & $204$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% SOURCES.  Outcomes: rows above.  SNR 1 (record L_p1e6_c904_snr1_perm_r01; LADDER_RESULTS.md): eval.bin.json
+% selection.F_S0 -744.3397, F_hpm = F(MPM) -697.9817, difference -46.36; MPM = HPM = one true predictor (mpm_tp 1,
+% mpm_fp 0); outcome_class "posterior", i.e. a statistical failure, not a search failure ([P]:85; Engineering answers
+% Q7: "search" if F(true) > F(selected), else "statistical").  "Both scores are exact": v8 text, unchanged.
+% SNR 1 wording (wording owner, 2026-12-01).  "A better search would find the same answer" was cut: the two exact
+% scores prove that the true model is not the posterior's preferred model; they do not prove that an exact
+% computation would select this same one-predictor model.  The text claims only the first.
+% Times: range 2.20-3.11 h, max 496.03 processor-hours over the four fits (rows above).
+The fits at $\mathrm{SNR}=3$, $2$ and $1.5$ selected exactly the ten true predictors. At $\mathrm{SNR}=1$ the true
+model scores $46.4$ lower, on the log scale, than the selected one-predictor model; both scores are exact, so the
+miss is a limit of these data at this signal, not of the search. The four fits took $2.2$ to $3.1$ hours end
+to end and at most $496$ processor-hours each.

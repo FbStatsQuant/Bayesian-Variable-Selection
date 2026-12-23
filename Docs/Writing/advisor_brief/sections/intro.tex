@@ -1,0 +1,14 @@
+% sections/intro.tex -- what the brief asks.
+SMC-BVS is a sequential Monte Carlo sampler for Bayesian variable selection in the Gaussian linear model. It uses a
+fixed prior with no tuning sequences: a beta-binomial prior on the models, Zellner's $g$-prior with $g=n$ and a unit
+ridge on the coefficients, and an inverse-gamma prior on the variance. The theory concerns the exact posterior under
+this prior as $n$ grows, with $p\le n^A$ for a fixed $A$.
+This brief has two parts. The first is numerical: the data simulation (Section~\ref{sec:sim}), and a first test of a
+lighter variant of the sampler at one million predictors (Section~\ref{sec:scale}). The second is the theory
+(Section~\ref{sec:theory}).
+
+The question is whether the ten assumptions of Section~\ref{sec:theory-assumptions}, stated as in the paper, are acceptable;
+if so, the results of Section~\ref{sec:theory-results} follow. Three deserve the most attention:
+\ref{a:th-bs}, a bounded signal-to-noise ratio; \ref{a:th-id}(a), a fixed correlation floor on small sets of predictors around the
+true model; and \ref{a:th-mis}, a Gaussian residual given the candidates. Full proofs are in the paper's
+appendix; a machine check in Lean is under way.
