@@ -15,7 +15,7 @@ Main lemmas (statements identical to the mains of `Thm5/Proof.lean`):
 * the pointwise core of the converse of C2(ii): `T5.addStationary_of_half`, `T5.passH_of_half`;
 * extras for C1(b), `rem:search`, the large-sample readings and `cor:visit`: `T5.eq_of_isBestScored_of_half`,
   `T5.piPost_le_half_of_passAGM` (and `…AGP`, `…EV`), `T5.half_le_errPool_of_mpmHat_ne`,
-  `T5.half_le_errOf_of_mpmOf_ne`, `T5.list_outputs_of_half`, `T5.abs_zList_div_sub_one_le`.
+  `T5.list_outputs_of_half`, `T5.abs_zList_div_sub_one_le`.
 -/
 
 noncomputable section

@@ -227,10 +227,6 @@ theorem prod_Gbar_eq {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (g : Gr
 
 /-! ## Tempered model laws -/
 
-theorem muT_zero_eq_pi0 {n p : ℕ} (D : Data n p) (ss : SamplerSettings p)
-    (g : GridL) (S : Finset (Fin p)) : muT D ss g 0 S = pi0 D ss S := by
-  rw [muT, gridAt_zero, qPhi_zero_eq_pi0]
-
 theorem muT_last_eq_piPost {n p : ℕ} (D : Data n p) (ss : SamplerSettings p)
     (hD : ValidData D) (g : GridL) (S : Finset (Fin p)) :
     muT D ss g (glT g) S = piPost D S := by

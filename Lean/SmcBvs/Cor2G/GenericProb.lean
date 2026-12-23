@@ -15,10 +15,7 @@ Contents (all fully proved, no placeholders and no new axioms):
 * **Nets**: `exists_sphere_net` (volumetric `(1 + 2/ρ)^d` bound),
   `sym_quad_le_of_quarter_net`, `vec_norm_le_of_half_net`.
 * **Hoeffding**: `hoeffding_mgf` (lemma), `hoeffding_iid_tail` (inequality).
-* **Gamma**: `gamma_bounds` (`e^{-1/2} √z z^z e^{-z} ≤ Γ(z+1) ≤ 8 √z z^z e^{-z}`, `z ≥ 1`),
-  `log_one_add_sub_ge` (`-u² ≤ log(1+u) - u` for `|u| ≤ 1/2`).
-* **Householder**: `householderMat`, `householderMat_orth`, `householderMat_mulVec`,
-  `measurable_householderMat`.
+* **Gamma**: `gamma_bounds` (`e^{-1/2} √z z^z e^{-z} ≤ Γ(z+1) ≤ 8 √z z^z e^{-z}`, `z ≥ 1`).
 
 The i.i.d. tails are stated for `Measure.pi (fun _ : Fin n => μ)`; they go through the generic
 Chernoff bound `pi_sum_ge_le` (Fubini for products, `integral_fintype_prod_eq_pow`).

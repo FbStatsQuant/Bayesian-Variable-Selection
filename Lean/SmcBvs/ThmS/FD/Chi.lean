@@ -8,8 +8,7 @@ vector (`stdGaussPi N`) with `P` symmetric idempotent of trace `r`. A trace boun
 degrees of freedom" (so no exact-rank or full-rank argument is needed: the χ² variables of (G2)–(G4) and of C.6 are
 `zᵀPz` with `tr P ≤ d`).
 
-* `chi_upper`: C.1(a), upper tail in the signed form `P(χ² ≥ 2d + 3x) ≤ e^{−x}` (from `laurentMassart_upper` and
-  `d + 2√(dx) + 2x ≤ 2d + 3x`; the case `r = 0` is trivial).
+* C.1(a), the upper tail in the signed form `P(χ² ≥ 2d + 3x) ≤ e^{−x}`, is `chi_upper` of `Frame/Noise.lean`.
 * `chi_trunc`: C.1(b), `E[e^{χ²/2} 1{χ² ≤ τ}] ≤ (eτ/d)^{d/2}` for `1 ≤ d ≤ τ` (route: `e^{x/2}1{x≤τ} ≤ e^{lx/2}e^{(1−l)τ/2}`
   with `1 − l = d/τ` and `lintegral_exp_le_proj` (B = P), then `(1−l)^{−r/2} ≤ (1−l)^{−d/2}`; THM2 computes the
   truncated moment from the χ² density instead, which the repo does not have).

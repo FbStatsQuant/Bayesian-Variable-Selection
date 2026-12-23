@@ -367,6 +367,19 @@ theorem pow_sub_le {a b : ℂ} (ha : ‖a‖ ≤ 1) (hb : ‖b‖ ≤ 1) (n : �
           (mul_le_mul ih hb (norm_nonneg _) (by positivity))
       _ = _ := by push_cast; ring
 
+theorem phase_sub_le (x y : ℝ) :
+    ‖cexp (I * x) - cexp (I * y)‖ ≤ min 2 |x-y| := by
+  have h1 (u : ℝ) : ‖cexp (I * u)‖ = 1 := by simp [Complex.norm_exp]
+  apply le_min
+  · exact (norm_sub_le (cexp (I*x)) (cexp (I*y))).trans (by rw [h1, h1]; norm_num)
+  · have h : cexp (I * x) - cexp (I * y) =
+        cexp (I * y) * (cexp (I * ((x-y : ℝ) : ℂ)) - 1) := by
+      rw [mul_sub, ← Complex.exp_add]
+      push_cast
+      ring_nf
+    rw [h, norm_mul, h1, one_mul]
+    exact Real.norm_exp_I_mul_ofReal_sub_one_le
+
 /-- Bound a function on the unit interval by integrating a polynomial
 majorant of the norm of its derivative. -/
 private theorem norm_endpoint {F : ℝ → ℂ} {D : ℝ → ℂ} {b b' : ℝ → ℝ}

@@ -924,6 +924,14 @@ theorem piBar_nonneg {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sampler
     (g : GridL) (ρs : TerminalRecord p (mStar p ss.B) (glL g)) : 0 ≤ piBar D ss g ρs :=
   Finset.sum_nonneg fun x _ => mul_nonneg (Positive.piPost_nonneg D hD x) (KTker_nonneg D hD ss _ x ρs)
 
+/-- `π̄` is a probability on the terminal records. -/
+theorem piBar_sum_eq_one {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
+    (g : GridL) : ∑ ρs, piBar D ss g ρs = 1 := by
+  unfold piBar
+  rw [Finset.sum_comm]
+  simp_rw [← Finset.mul_sum, KTker_sum_eq_one D hD ss (glL g), mul_one]
+  exact Positive.piPost_sum_eq_one D hD
+
 theorem piPost_funInvariant {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
     (h : Finset (Fin p) → ℝ) :
     ∑ x, piPost D x * ∑ ρ, Rker D ss 1 x ρ * h (endState ρ) = ∑ x, piPost D x * h x := by

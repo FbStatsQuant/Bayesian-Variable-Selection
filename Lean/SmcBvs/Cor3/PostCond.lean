@@ -13,8 +13,7 @@ All hypotheses are explicit binders; no `variable` blocks, no instances, no axio
 
 ## Contents
 * **Per-model masses.** `modelNum D S E` (the slice of `postNum` at the model `S`), `postNum_eq_sum_modelNum`
-  (`rfl`, every `E`), `modelNum_le_true`, `modelNum_true` (`= π(S) m(S)`), `c3_postNum_true_pos`,
-  `c3_postNum_true_ne_top`, `postModel_eq_of_mem`, `postModel_eq_zero_of_not_mem`, `sum_postModel_eq_one`,
+  (`rfl`, every `E`), `modelNum_le_true`, `modelNum_true` (`= π(S) m(S)`), `postModel_eq_of_mem`, `postModel_eq_zero_of_not_mem`, `sum_postModel_eq_one`,
   `postProbCond_eq` (`Π(E ∣ S, D) = m_S(E)/m_S`), and the basic facts of a data set with a defined posterior
   (`c3_two_le`, `c3_sy_pos`, `c3_dcol_pos`).
 * **Lemma `A5:Q`** (ridge sandwich): `QS_ge_proj'` and `QS_le_split'`

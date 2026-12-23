@@ -5,8 +5,7 @@ import SmcBvs.Cor2G.Part1.Base
 
 `LEAN_SKETCH_PART1.md` v5 §§2.2–2.4, §3, §4.1 (file **Thresholds**); `A_linecheck_part1.md` §§2.2–2.4, §6.
 
-* §2.1 constants: positivity, monotonicity, and the algebraic relations used in §§2.5–2.8 (`p1_cH_mul_M0_ge`,
-  `p1_Cstar_sq_eq`, `p1_Cj_mul_theta`, `p1_cD_eq`, ...); the new constants `C_W`, `C_𝔮`, `ρ_u` and the restated `C_R`.
+* §2.1 constants: positivity, monotonicity, and the algebraic relations used in §§2.5–2.8; the new constants `C_W`, `C_𝔮`, `ρ_u` and the restated `C_R`.
 * §3.1 selection constants (`p1_CselKappa`, `j0kappa`, `rNKappa`, `log_rN`) and the margins retargeted to
   `c = C_β²/16` (review note N3).
 * CP-A gap-fixed `p1_delta`: dominance of `deltaE3` and decay to `0`.

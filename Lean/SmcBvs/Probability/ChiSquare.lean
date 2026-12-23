@@ -5,9 +5,9 @@ import Mathlib
 
 Proved (all from moment generating functions, no Gaussian vectors): real inequalities
 `neg_log_one_sub_le`, `log_one_add_ge`; generic sub-gamma Chernoff tails `subGamma_right`, `subGamma_left`;
-`ChiSqMgf`/`ChiSqMgfLe` with [P1] `lem:chi`(a) = X.md (F2) (`lem_chi_a`); Laurent–Massart = X.md (F1) for
+`ChiSqMgf`/`ChiSqMgfLe`; Laurent–Massart = X.md (F1) for
 `ν = N/2` (`laurentMassart_upper`, `laurentMassart_lower`, needs `1 ≤ N`).
-Not needed on the Theorem 1 chain (not proved): Cochran, inverse-gamma concentration, [P1] `lem:chi`(b),(c);
+Not needed on the Theorem 1 chain (not proved): Cochran, inverse-gamma concentration, [P1] `lem:chi`;
 the mgf identity for `‖P z‖²` is `chiSqMgf_proj` in `Probability/Gaussian.lean`.
 -/
 

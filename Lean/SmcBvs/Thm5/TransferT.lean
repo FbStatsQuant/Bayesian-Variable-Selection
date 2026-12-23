@@ -14,7 +14,7 @@ Paper: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, Step 0, T(1), T(2), T(3).
 * §2 **Step 0** (deterministic, every outcome, no stream condition): `errIsland_le_eBar`, `eBar_mem`,
   `errPool_le_avg`, `errPool_le_weighted`, `Uvis_mem`, `errPool_le_nu_U`.
 * §3 **Identification** of the concrete run (`Thm4/Structure.lean`) with the stream functionals of the statement:
-  `estimate_eq` (every outcome), `W_ae` (`W = W_r` on `StreamInUnit`, hence a.s.), `muT_mean`, `KT_mean`,
+  `estimate_eq` (every outcome), `W_ae` (`W = W_r` on `StreamInUnit`, hence a.s.), `muT_mean`,
   `pi_mass`, `o0_eq`, `rho_eq`.
 * §4 **T(1), T(2), T(3)**: `T5.thm_bridge_T1`, `T5.thm_bridge_T2`, `T5.thm_bridge_T3`, from the abstract lemmas of
   `Thm5/AbstractTransfer.lean` and the kernel-level facts of `Thm5/FirstVisit.lean` (`piBar_eRec_le`,

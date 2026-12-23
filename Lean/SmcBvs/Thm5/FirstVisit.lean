@@ -16,7 +16,7 @@ kernel `KTker D ss L x` (the law of the `L + 5` successive rounds at temperature
 * **The Claim of T(3)** `KT_visit_claim`: for every `x`, `K_T(x, V e) ≤ v K_T(x, V)`, `v = min{1, (B+5) ρ_z}`.
   Per measured round `KT_visit_mark_le`: `K_T(x, V m_u) ≤ (B+5) ρ_z K_T(x, V)`.
 * **Second claim** `piBar_nonvisit_le`: `π̄(1 - V) ≤ δ_z`.
-* **Ranges** `markRound_mem_Icc`, `eRec_mem_Icc`: everywhere (under `ValidData`).
+* **Range** `eRec_mem_Icc`: everywhere (under `ValidData`).
 
 ## Structure of the proof of the Claim (paper: T(3), "Claim" and its proof)
 The visit window `{0, 1, …, L m_*}` is the end state of round `0` and every state after an elementary step of the

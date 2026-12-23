@@ -28,12 +28,11 @@ the number of resampling stages, which makes the conditional-expectation (tower)
 finite-sum inductions.
 
 ## Main results
-* `pi0_pos`, `sum_pi0`, `sum_pi0_mul_wt`, `piT_eq_tilt`, `iSup_ratio`, `sum_pi0_mul_wt_sq`:
+* `pi0_pos`, `sum_pi0`, `sum_pi0_mul_wt`, `iSup_ratio`, `sum_pi0_mul_wt_sq`:
   the witness (part 1).
-* `histProb_nonneg`, `sum_histProb`, `continuous_histProb`, `continuousOn_histProb`,
-  `continuous_W_eps`, `continuousOn_W_eps`, `EW_eq_one`, `tendsto_EW2` (part 2).
+* `histProb_nonneg`, `sum_histProb`, `continuous_histProb`, `continuous_W_eps`, `EW_eq_one`, `tendsto_EW2` (part 2).
 * `lineageSplitProb_eq` (`P(A(I) ≠ A(J)) = (1 - 1/N)^T`) and `EW2_zero_sub_one` (part 3).
-* `claim1_sharpness`, `tendsto_VarW`, `VarW_eq_zero_of_M_eq_one` (Claim 1).
+* `claim1_sharpness`, `tendsto_VarW` (Claim 1).
 * `probWle_eq`, `claim2`, `claim2_M_eq_one`, `consequence_half`, `consequence_epsB` (Claim 2).
 -/
 
@@ -557,6 +556,9 @@ def EW2 (a M : ℝ) (T N : ℕ) (ε : ℝ) : ℝ :=
 /-- `Var(W_ε) = E W_ε² - (E W_ε)²`. -/
 def VarW (a M : ℝ) (T N : ℕ) (ε : ℝ) : ℝ := EW2 a M T N ε - EW a M T N ε ^ 2
 
+/-- The start slot `𝖠(i)` from which slot `i` (after the `T-1` resamplings) descends. -/
+def anc {T N : ℕ} (h : Hist T N) (i : Fin N) : Fin N := ancestor (T - 1) h.2 i
+
 theorem gPot_pos (a M ε : ℝ) (x : Bool) : 0 < gPot a M ε x := Real.exp_pos _
 
 theorem gPot_zero (a M : ℝ) : gPot a M 0 = fun _ => 1 := by
@@ -579,6 +581,11 @@ theorem gPot_pow_mul_fPot (a M ε : ℝ) (T : ℕ) (x : Bool) :
 theorem hS_gPot {a M ε : ℝ} {N : ℕ} (hN : 0 < N) (x : Fin N → Bool) :
     ∑ l, gPot a M ε (x l) ≠ 0 :=
   (sum_pos_of_pos hN _ (gPot_pos a M ε) x).ne'
+
+/-- Factorisation of a sum over histories of a product of a start term and a resampling term. -/
+theorem sum_hist_mul {T N : ℕ} (P : (Fin N → Bool) → ℝ) (Q : (Fin (T - 1) → Fin N → Fin N) → ℝ) :
+    ∑ h : Hist T N, P h.1 * Q h.2 = (∑ x, P x) * ∑ As, Q As :=
+  (Fintype.sum_prod_type _).trans (Finset.sum_mul_sum _ _ _ _).symm
 
 theorem histProb_nonneg {a M : ℝ} (ha1 : a < 1) (hM : 1 ≤ M) (T N : ℕ) (ε : ℝ)
     (h : Hist T N) : 0 ≤ histProb a M T N ε h :=

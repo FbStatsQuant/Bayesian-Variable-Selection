@@ -16,8 +16,7 @@ Paper: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, readings (R-B), (R-C), Lem
   `lemM_sum_le`, `lemM_sum_measure_le` are (b) (several islands, one at a time; nothing on the joint law of the
   streams), the latter in the capped outer-measure form `P(F ∩ X⁻¹ A) ≤ ∫_{X⁻¹ A} min{1, ∑_r h̄_r(X)}`.
 * **The joint experiment.** `runX E ω = (Dat ω, Cal ω, Deliv ω)`; `launchSet E` with `E.launch = runX E ⁻¹' launchSet E`
-  (`launch_eq_preimage`, `measurableSet_launchSet`); `lemM_run`, `lemM_run_le` = Lemma M and (a) for `RunLaw`, with
-  `λ_r` the law of island `r`'s stream (an i.i.d. `U[0,1)` stream by `RunLaw.iid`).
+  (`launch_eq_preimage`, `measurableSet_launchSet`); `λ_r` is the law of island `r`'s stream (an i.i.d. `U[0,1)` stream by `RunLaw.iid`).
 * **Data-dependent settings and target.** `measurable_of_param` (countable parameter with measurable fibres),
   `countable_samplerSettings`, `measurable_run_ssOf` ("the run quantity with `ss = ssOf D` is jointly measurable in
   `(D, c, u)`"); the target enters through the statements of `Thm5/MeasurableRun.lean` with `zOf`.
@@ -28,8 +27,7 @@ Paper: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, readings (R-B), (R-C), Lem
   `inst_T2_abs` (iv), `inst_T2_D` (v). The pooled ones (ii), (iii), (v) are assembled from a pointwise Step-0 lemma
   (`T1pool_one_le`, `T3U_ofReal_eq`, `T2D_one_le`) and a capped conditional bound at one launch value
   (`T1pool_point`, `T3U_point`, `T2D_point`), with the island terms `OneIsland.gWe`, `gU`, `gD`.
-* **Limit forms** with (E7): `null_T1_island`, `null_T1_pool`, `null_T3_U` under `LaunchConc` and `B ≤ 16` on launch;
-  the part `𝓛 ∩ {z ∉ Ω}` lies in `{δ_z > 1/2}` (`launch_le_good`, D-T5-5); `launchNull_of_cap` is the (E7) step.
+The limit forms with (E7), under `LaunchConc` and `B ≤ 16` on launch, are in `Thm5/LargeSample.lean`.
 
 ## Conventions
 * `λ_r = Ps.map (U · r)`, the law of island `r`'s stream (no canonical product measure is needed: the fixed-data
@@ -492,6 +490,15 @@ theorem measurable_gU {n p : ℕ} (ssOf : Data n p → SamplerSettings p)
         eRec q.1.1 (ssOf q.1.1) (calL q.1.2.1) (zOf q.1.1 q.1.2.1) ρs else 0).sum /
       (c0 * calN q.1.2.1 * ε0))
   exact ((meas_Usum1 ssOf hss hzm).div ((measurable_const.mul meas_calN1).mul measurable_const)).ennreal_ofReal
+
+open Classical in
+theorem gU_run {n p R : ℕ} {Ω' : Type*} (E : RunSetup n p R Ω') (zOf : Data n p → Calib → Finset (Fin p))
+    (c0 ε0 : ℝ) (ω ω' : Ω') (r : Fin R) :
+    gU E.ssOf zOf c0 ε0 (runX E ω) (E.U ω' r) =
+      ENNReal.ofReal (((islandTerms (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (E.U ω' r)).map fun ρs =>
+        if visitRec (zOf (E.Dat ω) (E.Cal ω)) ρs then
+          eRec (E.Dat ω) (E.ssOf (E.Dat ω)) (calL (E.Cal ω)) (zOf (E.Dat ω) (E.Cal ω)) ρs else 0).sum /
+        (c0 * calN (E.Cal ω) * ε0)) := rfl
 
 end OneIsland
 

@@ -12,20 +12,18 @@ settings `ss` and temperature one; `π = piPost D`.
 
 * **(In-1), proposal-marginalised.** `stepMarg D ss φ ℓ` is the state kernel of the step with label `ℓ`
   (for the independence label the recorded proposal `ξ` is summed out; the other labels do not read
-  `ξ`). It is a Markov kernel on `Ω` (`stepMarg_nonneg`, `stepMarg_sum_eq_one`,
-  `stepMarg_eq_zero_of_not_mem`) with detailed balance for `π` at `φ = 1` (`piPost_stepMarg_balance`),
+  `ξ`). It is a Markov kernel on `Ω` (`stepMarg_nonneg`, `stepMarg_sum_eq_one`) with detailed balance for `π` at `φ = 1` (`piPost_stepMarg_balance`),
   hence `π`-invariant (`piPost_stepMarg_invariant`).
 * **Fixed-order path law (In-3).** `pathLaw D ss φ σ x xs` is the product of the scheduled step kernels
   along the path `xs` (zero unless `xs 0 = x`); `sum_Rker_xi_eq`, `sum_Rker_eq_orders` write the round
   record law `Rker` as the uniform mixture (`ordW`) over the orders of the fixed-order path laws.
-* **`A7:stay`.** (a) `stay_fixed`, `stay_fixed_prob` (fixed order), `stay_avg` (order averaged);
+* **`A7:stay`.** (a) `stay_fixed` (fixed order);
   (b) `abs_oProb_sub_indZ_le`.
 * **`A7:dom`.** `dom_step`, `dom_list`, `dirac_compU_le`, `dirac_compU_mean_le` (generic, list
-  compositions `compU`), `steps_dirac_compU_le`, `steps_dirac_compU_mean_le` (the step kernels);
-  `sum_pathL_last` links path sums to `compU`.
-* **`A7:round`.** `markMean` (= `G_σ`), `markMean_nonneg`, `markMean_le_one`, `markMean_at_le`;
-  order-averaged `round_avg_nonneg`, `round_avg_le_one`, `round_avg_at_le`; consequences
-  `round_avg_piPost_le` (`≤ (B+5)δ_z`, T(1)) and `markMean_piPost_div_le` (`≤ (B+5)ρ_z`, T(3)).
+  compositions `compU`).
+* **`A7:round`.** `markMean` (= `G_σ`), `markMean_le_one`, `markMean_at_le`;
+  order-averaged `round_avg_nonneg`, `round_avg_le_one`, `round_avg_at_le`; consequence
+  `round_avg_piPost_le` (`≤ (B+5)δ_z`, T(1)).
 
 The notation `deltaZ`, `rhoZ`, `indZ`, `markRound` is that of `Thm5/Statement.lean`.
 -/

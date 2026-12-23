@@ -97,6 +97,9 @@ lemma dataEquiv_apply (tr : TruthSeq) (n : ℕ) (hσ : 0 < tr.σ n)
     (z : (Fin n → Fin (tr.p n) → ℝ) × (Fin n → ℝ)) :
     dataEquiv tr n hσ z = affineY (tr.α n) (tr.σ n) (noiseData z.1 ((TS.PD.red tr).β n) z.2) := rfl
 
+lemma designOf_dataEquiv (tr : TruthSeq) (n : ℕ) (hσ : 0 < tr.σ n)
+    (z : (Fin n → Fin (tr.p n) → ℝ) × (Fin n → ℝ)) : designOf (dataEquiv tr n hσ z) = z.1 := rfl
+
 lemma noiseU_dataEquiv (tr : TruthSeq) (n : ℕ) (hσ : 0 < tr.σ n)
     (z : (Fin n → Fin (tr.p n) → ℝ) × (Fin n → ℝ)) : noiseU tr n (dataEquiv tr n hσ z) = z.2 := by
   funext i

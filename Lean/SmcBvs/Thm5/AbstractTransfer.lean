@@ -13,7 +13,7 @@ eq. `A7:FK`, T(1), T(2), T(3) ("Bound on U", "Second claim").
 * `T1_pointwise`, `T1_mean`, `T1_markov` (+ pooled forms) — T(1).
 * `T2_recursion`, `T2_uh`, `T2_one_stage`, `T2_monotone`, `T2_telescope`, `T2_sum_u0`,
   `T2_conclusion`, `T2_abs` (+ pooled form) — T(2).
-* `terminal_condexp`, `proposal_last_mean`, `T3_bound`, `T3_bound_U`, `T3_second`
+* `proposal_last_mean`, `T3_bound`
   (+ pooled form) — T(3), "Bound on U" and "Second claim".
 
 Objects not present in Thm 4 and defined here: `interiorTest`, `Wstage` (= `W_(t)`),
@@ -32,6 +32,9 @@ namespace SmcBvs.T5
 universe u v
 
 /-! ## Definitions -/
+
+/-- A test on model states, extended by zero to terminal records. -/
+def interiorTest {E B : Type u} (g : E → ℝ) : E ⊕ B → ℝ := Sum.elim g (fun _ => 0)
 
 /-- Indicator of the terminal-record tag. -/
 def inrInd {E B : Type u} : E ⊕ B → ℝ := Sum.elim (fun _ => 0) (fun _ => 1)

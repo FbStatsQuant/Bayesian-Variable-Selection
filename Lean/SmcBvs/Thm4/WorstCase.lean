@@ -229,6 +229,9 @@ def kerLaw {E : Type} [Fintype E] {T : ℕ} (inst : WorstCaseInstance E T) (t : 
     AbstractFK.Law E :=
   ⟨inst.K t x, inst.K_nonneg t x, inst.K_row t x⟩
 
+theorem kerLaw_mass {E : Type} [Fintype E] {T : ℕ} (inst : WorstCaseInstance E T) (t : ℕ) (x y : E) :
+    (kerLaw inst t x).mass y = inst.K t x y := rfl
+
 theorem temp_eq {E : Type} [Fintype E] {T : ℕ} (inst : WorstCaseInstance E T) {t : ℕ} (ht : t ≤ T) :
     (grid' inst).temp t = gridAt inst.grid t := by
   unfold AbstractFK.Grid.temp gridAt

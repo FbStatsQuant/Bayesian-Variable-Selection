@@ -26,7 +26,7 @@ Every statement here is a consequence of A9′ (`CandGaussianResidual`, `Cor2/St
   `P*(D_n^𝒞 ∈ B) ≤ P'_n(B)` with `P'_n = tr.iidLaw n` (`measure_preimage_le_iidLaw`; equality for measurable `B`,
   `measure_preimage_eq_iidLaw`); outer expectations transfer (`outerExpLE_comp`); the loss `1 - Π(S₀^𝒞 ∣ ·)`
   (`lossExact`, `1` off the defined posteriors) is a Borel function with values in `[0, 1]`
-  (`Cor2.measurable_lossExact`, `Cor2.lossExact_nonneg`, `Cor2.lossExact_le_one`), so it is `P*`-integrable
+  (`Cor2.measurable_lossExact`, `Cor2.lossExact_nonneg`, `TS.PD.lossExact_le_one`), so it is `P*`-integrable
   (`integrable_lossExact`) and its Bochner expectation obeys the outer bound
   (`integral_lossExact_le_of_outerExpLE`), and `P*(HPM = MPM = S₀^𝒞) ≥ 1 - 2b` for every tie rule
   `hpm : Ω n → Finset _`, which may depend on `ω` and not only on `D_n^𝒞` (`hpm_mpm_of_outerExpLE`).

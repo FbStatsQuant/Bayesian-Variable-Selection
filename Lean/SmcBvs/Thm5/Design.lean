@@ -26,7 +26,7 @@ Helpers (Steps 2–5) are in `SmcBvs.T5.DesignAux`.
 * Step 4: the deterministic algebra `sampleCovX_eq`, `cstd_near`, `corr_near`.
 * Step 5: the row-sum bound (E3) (`quad_rowsum`) and the Rayleigh characterisation `le_lambdaMin_iff`.
 Downstream consequences: `tendsto_epsD`, `designEvent_ratio`, `designEvent_retained`, `designEvent_pret`,
-`designEvent_gram_floor`, `designEvent_gram_floor_sub` (interlacing (E1)), `measurableSet_designEvent`.
+`designEvent_gram_floor`.
 -/
 
 set_option linter.unusedSectionVars false

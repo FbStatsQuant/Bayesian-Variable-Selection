@@ -13,9 +13,8 @@ extending Lemma `A6:lem12` (`appendix/A6_thm4.tex`) from (calibration, stream) a
 * `DMeas f` — `f : Ω → α` has countable range and measurable fibres (measurability for the discrete σ-algebra
   on the values actually taken). Closure: `DMeas.const`, `.comp`, `.prod`, `.bind`, `.measurable_bind`,
   `.of_measurable`, `.measurable`, `.preimage`, `.congr`.
-* **Scores (Target 1).** `measurable_mS`, `measurable_rRatio`, `measurable_modelPrior`, `measurable_gamma0`,
-  `measurable_Z0bar`, `measurable_pi0`, `measurable_dFunc`, `measurable_gammaPhi` (jointly in `(D, φ)`),
-  `measurable_oProb` (jointly in `(D, φ)`), `measurable_piPost`, `measurable_pipPost`, `measurable_Zev`,
+* **Scores (Target 1).** `measurable_mS`, `measurable_rRatio`, `measurable_gamma0`,
+  `measurable_Z0bar`, `measurable_dFunc`, `measurable_piPost`, `measurable_Zev`,
   `measurable_Kc`, `measurable_wPrior_pret`, `measurable_eBlock`, `measurable_FTable`, `measurable_D0Table`,
   `measurable_hRec`, `measurableSet_mem_Omega`, `measurableSet_validData`.
 * **`Calib` pieces.** `mkCal ξ L N hN : Calib`, `measurable_mkCal`, `measurable_calT`, `measurable_calL`,

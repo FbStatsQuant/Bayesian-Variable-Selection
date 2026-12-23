@@ -25,8 +25,6 @@ measurability on `Data n p × Calib × (ℕ → ℝ)`.
   measurable (covers `ē_r`, `ν_r`, the summand of `U`, visit indicators, marks: the target `z` may be a
   measurable function of `(D, c)`; divide by `calN` with `measurable_calN`).
 * `measurable_Zhat ss`, `measurable_pipHat ss j` — `q ↦ (islandRun q.1 ss q.2.1 q.2.2).Zhat / .pipHat j`.
-* Random inputs: `measurable_termsFun_comp`, `measurable_terms_sum_comp`, `measurable_Zhat_comp`,
-  `measurable_pipHat_comp` — the same with `(D, c, u)` replaced by measurable `(Dat ω, Cal ω, V ω)`.
 -/
 
 noncomputable section
@@ -432,6 +430,8 @@ def termsFinish (D : Data n p) (ss : SamplerSettings p) (L : ℕ) (u : ℕ → �
   ((List.range (L + 4)).foldl (termStep D ss u) (d.2.1.map fun ρ => [ρ], d.2.2.2)).1.map
     fun recs => fun s => recs.getD s.1 (dfltRec p ss.B)
 
+theorem islandRun_pipHat_eq_termsOf (D : Data n p) (ss : SamplerSettings p) (c : Calib) (u : ℕ → ℝ) (j : Fin p) :
+    (islandRun D ss c u).pipHat j = ((termsOf D ss c u).map (hRec D ss (calL c) j)).sum / calN c := rfl
 
 theorem islandRun_Zhat_eq (D : Data n p) (ss : SamplerSettings p) (c : Calib) (u : ℕ → ℝ) :
     (islandRun D ss c u).Zhat = mS D ∅ * Z0bar D ss * (stTOf D ss c u).prodF := rfl
@@ -518,6 +518,9 @@ theorem measurable_pipHat (ss : SamplerSettings p) (j : Fin p) :
 /-! ## 5. The same for `islandTerms` (`Thm5/Statement.lean`), and the Statement-level quantities
 
 Consumers should use these: they never mention `termsOf`. -/
+
+theorem islandTerms_eq_termsOf (D : Data n p) (ss : SamplerSettings p) (c : Calib) (u : ℕ → ℝ) :
+    islandTerms D ss c u = termsOf D ss c u := rfl
 
 /-- Sums over the terminal records `islandTerms`. -/
 theorem measurable_islandTerms_sum (ss : SamplerSettings p)

@@ -837,6 +837,9 @@ private theorem rule_backward {Ω : Type w} [MeasurableSpace Ω] (s : Source Ω)
   exact ((ENNReal.cancel_of_ne (by simp : ENNReal.ofReal (pi0 D ss S) ≠ ⊤)).tsub_eq_of_eq_add
     hadd.symm).symm.le
 
+private theorem catIndex_eq_core (ps : List ℝ) (x : ℝ) :
+    catIndex ps x = ListCatCore.catIndex ps x := rfl
+
 private theorem catDraw_eq_core {α : Type} (u : ℕ → ℝ) (outs : List (α × ℝ)) (i : ℕ) :
     catDraw u outs i = ListCatCore.catDraw u outs i := by
   simp only [catDraw, ListCatCore.catDraw, catIndex_eq_core]
