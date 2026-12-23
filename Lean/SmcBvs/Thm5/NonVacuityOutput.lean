@@ -35,15 +35,12 @@ the outputs, jointly with them.
 
 **What is not shown.**
 * In the joint witness `p = 2` and `CH = {HPM̂}`, and every proper subset of a scored model has at most one element,
-  so it
-  is already scored by P2. AM holds and (H) does pass at the candidate, but the enlargement of `Sc` in `outAug` adds no
-  model there. `outAug_spec` itself holds for every setup and every `p`.
+  so it is already scored by P2. AM holds and (H) does pass at the candidate, but the enlargement of `Sc` in `outAug`
+  adds no model there. `outAug_spec` itself holds for every setup and every `p`.
 * The antecedents of T(2), (V½) and (V0) are shown only for `J = 1`. Then `π₀ = π` and `W_r = 1`, so tempering has
-  nothing
-  to correct. For `J ≥ 2` they are not contradicted; they are not shown.
+  nothing to correct. For `J ≥ 2` they are not contradicted; they are not shown.
 * The settings and the calibration of the witness do not depend on the data, and `|Sc| ≤ 4 < 81`, so the store holds
-  every
-  scored model.
+  every scored model.
 -/
 
 noncomputable section
