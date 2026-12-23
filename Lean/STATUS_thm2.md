@@ -1,5 +1,8 @@
 # STATUS — Theorem 2 Lean proof (task THM2, branch `lean/thm2`)
 
+**Note (2026-12-22).** Dated record of the Theorem 2 task; file counts and "pending" checks below are of that time (`ThmS/FD` now has 12
+files). The current state of all mains is in `REVISION_2026-12.md`.
+
 Kept separate from `STATUS.md` (Theorem 1) so the two branches merge without conflicts.
 
 **Phase: FROZEN.** Tag `lean-thm2-original` = cbcc3a41 (combined tree with `lean-thm1-original`); provenance

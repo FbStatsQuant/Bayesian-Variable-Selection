@@ -11,13 +11,8 @@ import SmcBvs.Design.BR
 * §1.3 Lemma SC (`A4:lemSC`): (a) cumulant bound, (c) truncated exponential moment, (b) tail with leading constant `ϰ`.
 * §1.4 Lemma PR (`A4:lemPR`): sample projections through population-whitened scores.
 
-Wave-1 inputs that are proved in parallel files (W3-Prob `GenericProb.lean`: Lemma B (a)–(c) and the spherical nets;
-W4-Det `DetFacts.lean`: `corrMat_posDef`) enter as explicit hypothesis structures (`LemBHyp`, `SphereNetHyp`,
-`CorrPosDefHyp`), so the file is standalone, with no `sorry`/`admit`/`axiom`/`native_decide`.
-
-**Status (W8-P1Tools, 2026-12-09): DRAFT, NOT YET COMPILED.** Every desktop/NOTS build attempt was blocked (desktop
-memory watchdog; NOTS job cancelled by HQ/manager order, compilation centralised by the COR2G lead). Expect
-name/elaboration fixes at the first compile; the proof routes are complete.
+Three inputs from other files (`GenericProb.lean`: Lemma B (a)–(c) and the spherical nets; `DetFacts.lean`: `corrMat_posDef`) enter
+as hypothesis structures (`LemBHyp`, `SphereNetHyp`, `CorrPosDefHyp`); all three are proved in `Part1/Adapters.lean`.
 
 Conventions. "Operator-norm" statements `‖F‖ ≤ c` for symmetric `F` are stated in the equivalent quadratic-form
 shape `∀ a, |aᵀ F a| ≤ c aᵀa`; Euclidean norms `‖x‖` are `√(x ⬝ᵥ x)`. The projection `P_S` of `A4` §0.2 acts on
@@ -26,8 +21,6 @@ of the orthogonal projection of the centred residual vector `Cε` onto `col(X_S)
 scaled design), which is the form used in Lemma PR here.
 -/
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 open scoped BigOperators ENNReal Matrix
 open MeasureTheory ProbabilityTheory Finset Matrix
@@ -35,9 +28,9 @@ open MeasureTheory ProbabilityTheory Finset Matrix
 namespace SmcBvs
 namespace Cor2G
 
-/-! ## §0 Wave-1 interface hypotheses -/
+/-! ## §0 Hypothesis structures, proved in `Part1/Adapters.lean` -/
 
-/-- **Lemma B (`A4:lemB`)**, Wave 1 W3-Prob (`GenericProb.lean`): for a real `X` with `E X² = 1` and
+/-- **Lemma B (`A4:lemB`)** (`GenericProb.lean`): for a real `X` with `E X² = 1` and
 `E e^{tX} ≤ e^{c²t²/2}` (`c ≥ 1`): (a) `E e^{X²/(4c²)} ≤ √2`; (b) `P{|n⁻¹ Σ (X_i² - 1)| ≥ τ} ≤ 2 e^{-nτ²/(640c⁴)}`
 for `0 < τ ≤ 1`; (c) `P{|n⁻¹ Σ X_i| ≥ τ} ≤ 2 e^{-nτ²/(2c²)}` for `τ > 0` (i.i.d. copies). -/
 structure LemBHyp : Prop where
@@ -58,7 +51,7 @@ structure LemBHyp : Prop where
       (Measure.pi fun _ : Fin n => μ) {ω | τ ≤ |(n : ℝ)⁻¹ * ∑ i, X (ω i)|}
         ≤ ENNReal.ofReal (2 * Real.exp (-((n : ℝ) * τ ^ 2 / (2 * c ^ 2))))
 
-/-- **Spherical nets (`A4` §1.1 "Nets")**, Wave 1 W3-Prob (`exists_sphere_net`, `sym_quad_le_of_quarter_net`,
+/-- **Spherical nets (`A4` §1.1 "Nets")** (`exists_sphere_net`, `sym_quad_le_of_quarter_net`,
 `vec_norm_le_of_half_net`): the unit sphere of `ℝ^ι` has a `1/4`-net of at most `9^{|ι|}` points, on which
 `‖F‖ ≤ 2 max_N |aᵀFa|` for symmetric `F`; and a `1/2`-net of at most `5^{|ι|}` points, on which
 `‖m‖ ≤ 2 max_N aᵀm`. -/
@@ -71,7 +64,7 @@ structure SphereNetHyp : Prop where
     (∀ a ∈ N, a ⬝ᵥ a = 1) ∧
     ∀ (m : ι → ℝ) (c : ℝ), 0 ≤ c → (∀ a ∈ N, a ⬝ᵥ m ≤ c) → Real.sqrt (m ⬝ᵥ m) ≤ 2 * c
 
-/-- **`Corr(x_D)` is positive definite**, Wave 1 W4-Det (`corrMat_posDef`, from `CandidateProjection`). -/
+/-- **`Corr(x_D)` is positive definite** (`DetFacts.lean`, `corrMat_posDef`, from `CandidateProjection`). -/
 def CorrPosDefHyp (tr : TruthSeq) : Prop :=
   ∀ (n : ℕ) (Dset : Finset (Fin (tr.p n))), (corrMat tr n Dset).PosDef
 
@@ -108,7 +101,7 @@ lemma exists_orthDiag_gen {S : Matrix ι ι ℝ} (hS : S.IsHermitian) :
   rw [Unitary.conjStarAlgAut_apply] at h
   rw [← hV, hs] at h
   refine h.trans ?_
-  simp [Function.comp_def]
+  simp
 
 lemma conj_diag_eq_one {V : Matrix ι ι ℝ} (h1 : V * Vᵀ = 1) (h2 : Vᵀ * V = 1) {d l : ι → ℝ}
     (hdl : ∀ i, d i * l i * d i = 1) :
@@ -138,7 +131,7 @@ theorem invSqrtM_whiten {S : Matrix ι ι ℝ} (hS : S.PosDef) :
   obtain ⟨h1, h2, hSe⟩ := exists_orthDiag_gen hH
   have e : invSqrtM S = (hH.eigenvectorUnitary : Matrix ι ι ℝ) *
       diagonal (fun i => (Real.sqrt (hH.eigenvalues i))⁻¹) * (hH.eigenvectorUnitary : Matrix ι ι ℝ)ᵀ := by
-    unfold invSqrtM; rw [dif_pos hH]
+    unfold invSqrtM; rw [dite_eq_left hH]
   rw [e]
   conv_lhs => arg 1; arg 2; rw [hSe]
   refine conj_diag_eq_one h1 h2 fun i => ?_
@@ -378,7 +371,7 @@ variable {tr : TruthSeq} {n : ℕ}
 lemma wz_single (j : Fin (tr.p n)) (x : Fin (tr.p n) → ℝ) :
     tr.wz n (Pi.single j 1) x = tr.zeta n j x := by
   unfold TruthSeq.wz
-  rw [Finset.sum_eq_single j (fun k _ hk => by simp [Pi.single_apply, hk]) (by simp)]
+  rw [Finset.sum_eq_single j (fun k _ hk => by simp [hk]) (by simp)]
   simp
 
 lemma card_single (j : Fin (tr.p n)) : #{k | (Pi.single j (1 : ℝ) : Fin (tr.p n) → ℝ) k ≠ 0} = 1 := by
@@ -662,7 +655,7 @@ lemma isWhitened_reindex' {d : ℕ} {Dset : Finset (Fin (tr.p n))} (M : Matrix D
   rw [this]
   simp [Matrix.one_apply, e.injective.eq_iff]
 
-/-- **`u_D` is a whitened block in `D`** (`A4` §1.2), given `Corr(x_D) ≻ 0` (A9″, W4-Det `corrMat_posDef`). -/
+/-- **`u_D` is a whitened block in `D`** (`A4` §1.2), given `Corr(x_D) ≻ 0` (A9″, `corrMat_posDef`). -/
 theorem uBlock_whitened {Dset : Finset (Fin (tr.p n))} (hPD : (corrMat tr n Dset).PosDef) :
     IsWhitenedBlock tr n Dset.card Dset (uBlock tr n Dset) :=
   isWhitened_reindex' _ Dset.equivFin.symm (invSqrtM_whiten hPD)
@@ -783,7 +776,7 @@ theorem lemE3_prob (hB : LemBHyp) (hN : SphereNetHyp) (hPD : CorrPosDefHyp tr)
     (hδ : deltaE3 L n (tr.p n) q t ≤ 1 / 8) :
     P n {D | ¬ EventE3 tr n q (deltaE3 L n (tr.p n) q t) D} ≤ ENNReal.ofReal (Real.exp (-t)) := by
   classical
-  haveI := hCP.Q_prob n
+  have := hCP.Q_prob n
   set δ := deltaE3 L n (tr.p n) q t with hδdef
   set p := tr.p n with hpdef
   set q' := min q p with hq'
@@ -893,7 +886,6 @@ theorem lemE3_prob (hB : LemBHyp) (hN : SphereNetHyp) (hPD : CorrPosDefHyp tr)
     refine le_trans (le_of_eq_of_le rfl h) (ENNReal.ofReal_le_ofReal ?_)
     rw [hc]
     gcongr
-    all_goals linarith [hsqY]
   have hB2 : ∀ T ∈ 𝒯, ∀ a ∈ N5 T, P n (B2 T a) ≤ ENNReal.ofReal c := by
     intro T hT a ha
     obtain ⟨hXm, hX2, hXmgf⟩ := unit_dir_lemB_hyps hCP (uBlock_whitened (hPD n T))
@@ -903,7 +895,6 @@ theorem lemE3_prob (hB : LemBHyp) (hN : SphereNetHyp) (hPD : CorrPosDefHyp tr)
     refine le_trans (le_of_eq_of_le rfl h) (ENNReal.ofReal_le_ofReal ?_)
     rw [hc]
     gcongr
-    all_goals linarith [hmeanY]
   -- Step 3: the union bound
   have hcardT : ∀ T ∈ 𝒯, T.card = q' := fun T hT => (Finset.mem_powersetCard.1 hT).2
   have hstep : ∀ T ∈ 𝒯, P n ((⋃ a ∈ N9 T, B1 T a) ∪ (⋃ a ∈ N5 T, B2 T a)) ≤
@@ -1240,7 +1231,7 @@ lemma measurable_candRes : Measurable (candRes tr n) := by
   exact measurable_snd.sub (measurable_trueMean'.comp measurable_fst)
 
 lemma memLp_candRes (hCP : CandidateProjection tr Q P) : MemLp (candRes tr n) 2 (Q n) := by
-  haveI := hCP.Q_prob n
+  have := hCP.Q_prob n
   have hs : MemLp (fun z : (Fin (tr.p n) → ℝ) × ℝ => ∑ j, z.1 j * tr.β n j) 2 (Q n) :=
     memLp_finsetSum Finset.univ fun j _ => (hCP.x_memLp n j).mul_const (tr.β n j)
   have ha : MemLp (fun z : (Fin (tr.p n) → ℝ) × ℝ => tr.α n + ∑ j, z.1 j * tr.β n j) 2 (Q n) :=
@@ -1251,7 +1242,7 @@ lemma memLp_candRes (hCP : CandidateProjection tr Q P) : MemLp (candRes tr n) 2 
 
 lemma memLp_wz_fst (hCP : CandidateProjection tr Q P) (w : Fin (tr.p n) → ℝ) :
     MemLp (fun z : (Fin (tr.p n) → ℝ) × ℝ => tr.wz n w z.1) 2 (Q n) := by
-  haveI := hCP.Q_prob n
+  have := hCP.Q_prob n
   have h : MemLp (fun z : (Fin (tr.p n) → ℝ) × ℝ =>
       ∑ j, w j * ((z.1 j - tr.mean n j) * (tr.sd n j)⁻¹)) 2 (Q n) :=
     memLp_finsetSum _ fun j _ => (((hCP.x_memLp n j).sub (memLp_const _)).mul_const _).const_mul _
@@ -1264,7 +1255,7 @@ lemma memLp_wz_fst (hCP : CandidateProjection tr Q P) (w : Fin (tr.p n) → ℝ)
 lemma integral_wz_candRes (hCP : CandidateProjection tr Q P) (w : Fin (tr.p n) → ℝ) :
     Integrable (fun z => tr.wz n w z.1 * candRes tr n z) (Q n) ∧
     ∫ z, tr.wz n w z.1 * candRes tr n z ∂(Q n) = 0 := by
-  haveI := hCP.Q_prob n
+  have := hCP.Q_prob n
   have he := memLp_candRes hCP (n := n)
   have hint : Integrable (fun z => tr.wz n w z.1 * candRes tr n z) (Q n) :=
     (memLp_wz_fst hCP w).integrable_mul he
@@ -1280,8 +1271,8 @@ lemma integral_wz_candRes (hCP : CandidateProjection tr Q P) (w : Fin (tr.p n) �
     rw [hc, Finset.sum_mul, Finset.sum_mul, ← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [div_eq_mul_inv]; ring
-  rw [hpt, integral_sub (integrable_finset_sum _ fun j _ => (hxe j).const_mul _) (hei.const_mul _),
-    integral_finset_sum _ fun j _ => (hxe j).const_mul _, integral_const_mul]
+  rw [hpt, integral_sub (integrable_finsetSum _ fun j _ => (hxe j).const_mul _) (hei.const_mul _),
+    integral_finsetSum _ fun j _ => (hxe j).const_mul _, integral_const_mul]
   simp_rw [integral_const_mul]
   rw [hCP.res_mean_zero n]
   simp [hCP.res_orth n]
@@ -1298,7 +1289,7 @@ theorem lemSC_cumulant (hB : LemBHyp) (hCP : CandidateProjection tr Q P) (hσ : 
     ∫⁻ D, ENNReal.ofReal (Real.exp (θ ⬝ᵥ scoreSum tr n d Dset Λ D)) ∂(P n) ≤
       ENNReal.ofReal (Real.exp (varkappa / 2 * (θ ⬝ᵥ θ) +
         3 * bSC L K ^ 3 * Real.sqrt (θ ⬝ᵥ θ) ^ 3 / Real.sqrt n)) := by
-  haveI := hCP.Q_prob n
+  have := hCP.Q_prob n
   set ρ := Real.sqrt (θ ⬝ᵥ θ) with hρ
   have hρ0 : 0 ≤ ρ := Real.sqrt_nonneg _
   have hρ2 : ρ ^ 2 = θ ⬝ᵥ θ := Real.sq_sqrt (dot_self_nonneg θ)
@@ -1476,8 +1467,8 @@ theorem lemSC_trunc_mgf (hB : LemBHyp) (hCP : CandidateProjection tr Q P) (hσ :
         ENNReal.ofReal (Real.exp (lam * (scoreSum tr n d Dset Λ D ⬝ᵥ scoreSum tr n d Dset Λ D) / 2))
         else 0) ∂(P n) ≤
       ENNReal.ofReal ((1 - lam * vkR varkappa (bSC L K) R0 n) ^ (-(d : ℝ) / 2) + Real.exp (-2 * R0 ^ 2)) := by
-  haveI := hCP.Q_prob n
-  haveI : IsProbabilityMeasure (P n) := by rw [hCP.law n]; infer_instance
+  have := hCP.Q_prob n
+  have : IsProbabilityMeasure (P n) := by rw [hCP.law n]; infer_instance
   set W := scoreSum tr n d Dset Λ with hWdef
   have hWm : Measurable W := measurable_scoreSum Λ
   set b := bSC L K with hb
@@ -1512,14 +1503,14 @@ theorem lemSC_trunc_mgf (hB : LemBHyp) (hCP : CandidateProjection tr Q P) (hσ :
       ENNReal.ofReal (Real.exp (lam * (W D ⬝ᵥ W D) / 2)) else 0) = ∫⁻ g, F D g ∂γ := by
     intro D
     by_cases hD : W D ⬝ᵥ W D ≤ R0 ^ 2
-    · rw [if_pos hD]
+    · rw [ite_eq_left hD]
       have hF : ∀ g, F D g = ENNReal.ofReal (Real.exp ((sl • W D) ⬝ᵥ g)) := fun g => by
         simp only [F, Set.indicator_of_mem (show D ∈ S from hD)]
       simp_rw [hF]
       rw [gauss_lintegral_exp_dot]
       congr 2
       rw [smul_dotProduct, dotProduct_smul, smul_eq_mul, smul_eq_mul, ← mul_assoc, ← sq, hsl2]
-    · rw [if_neg hD]
+    · rw [ite_eq_right hD]
       have hF : ∀ g, F D g = 0 := fun g => by
         simp only [F, Set.indicator_of_notMem (show D ∉ S from hD)]
       simp [hF]
@@ -1583,7 +1574,7 @@ theorem lemSC_trunc_mgf (hB : LemBHyp) (hCP : CandidateProjection tr Q P) (hσ :
       rw [e3]
       linarith
     · -- outer region: `F ≤ e^{‖g‖R₀} ≤ e^{‖g‖²/4}`
-      push_neg at hg
+      push Not at hg
       refine le_trans ?_ le_add_self
       have hbd : ∀ D, F D g ≤ ENNReal.ofReal (Real.exp ((7 / 8) * (g ⬝ᵥ g) / 2 - 3 * R0 ^ 2)) := by
         intro D
@@ -1636,7 +1627,6 @@ theorem lemSC_trunc_mgf (hB : LemBHyp) (hCP : CandidateProjection tr Q P) (hσ :
   have hd0 : (0 : ℝ) ≤ d := Nat.cast_nonneg d
   nlinarith [mul_le_mul_of_nonneg_left hlog2.le hd0]
 
-set_option maxHeartbeats 800000 in
 /-- Lemma SC(c) at the critical power `1/ϰ`, by comparison with a subcritical truncated moment. -/
 theorem lemSC_crit_mgf (hB : LemBHyp) (hCP : CandidateProjection tr Q P) (hσ : tr.σ n = 1)
     {L K varkappa : ℝ} {q d : ℕ} (hL : 1 ≤ L) (hK : 1 ≤ K) (hvk : 1 ≤ varkappa) (hn : 1 ≤ n)
@@ -1680,12 +1670,12 @@ theorem lemSC_crit_mgf (hB : LemBHyp) (hCP : CandidateProjection tr Q P) (hσ : 
       ENNReal.ofReal (Real.exp c) * F D := by
     intro D
     by_cases hD : Z D ≤ R ^ 2
-    · simp only [F, if_pos hD]
+    · simp only [F, ite_eq_left hD]
       rw [← ENNReal.ofReal_mul (Real.exp_pos _).le, ← Real.exp_add]
       apply ENNReal.ofReal_le_ofReal
       apply Real.exp_le_exp.2
       calc Z D / (2 * varkappa) = (1 / varkappa - lam) * Z D / 2 + lam * Z D / 2 := by
-             field_simp [hk.ne'] <;> ring
+             field_simp [hk.ne']; ring
         _ ≤ c + lam * Z D / 2 := by
              dsimp [c]
              linarith only [mul_le_mul_of_nonneg_left hD hgap]
@@ -1697,7 +1687,7 @@ theorem lemSC_crit_mgf (hB : LemBHyp) (hCP : CandidateProjection tr Q P) (hσ : 
     have heq : (1 / varkappa - lam) * R ^ 2 = E / (varkappa * v) + d / v := by
       rw [← hdiff]
       dsimp only [lam]
-      field_simp [hk.ne', hv.ne', hRne] <;> ring
+      field_simp [hk.ne', hv.ne', hRne]; ring
     have hprod : 1 ≤ varkappa * v := hvk.trans (by simpa only [mul_one] using mul_le_mul_of_nonneg_left hv1 hk.le)
     dsimp only [c]
     rw [heq]
@@ -1743,14 +1733,13 @@ section SCb
 variable {tr : TruthSeq} {Q : ∀ n, Measure ((Fin (tr.p n) → ℝ) × ℝ)} {P : ∀ n, Measure (Data n (tr.p n))}
   {n : ℕ}
 
-set_option maxHeartbeats 800000 in
 /-- Lemma SC(b), the half-net tail at level `8 ϰ x` in the Phase 1B appendix. -/
 theorem lemSC_net_tail (hB : LemBHyp) (hN : SphereNetHyp) (hCP : CandidateProjection tr Q P) (hσ : tr.σ n = 1)
     {L K varkappa : ℝ} {q d : ℕ} (hL : 1 ≤ L) (hK : 1 ≤ K) (hvk : 1 ≤ varkappa) (hn : 1 ≤ n)
     (hSG : SubGaussianWin tr L q n) (hR2 : ScoreVarWin tr Q varkappa q n) (hR1 : SubGaussianResidual tr Q K)
     (hL2 : ∀ j, MemLp (fun x : Fin (tr.p n) → ℝ => x j) 2 (tr.Px n))
     {Dset : Finset (Fin (tr.p n))} {Λ : Matrix (Fin d) Dset ℝ} (hΛ : IsWhitenedBlock tr n d Dset Λ)
-    (hDq : Dset.card ≤ q) (hd : 1 ≤ d)
+    (hDq : Dset.card ≤ q) (_hd : 1 ≤ d)
     {x : ℝ} (hx : 0 < x) (hxn : Real.sqrt (2 * x) ≤ Real.sqrt n / (4 * bSC L K)) :
     P n {D | 8 * varkappa * x < scoreSum tr n d Dset Λ D ⬝ᵥ scoreSum tr n d Dset Λ D} ≤
       ENNReal.ofReal (5 ^ d * Real.exp (-x + 9 * bSC L K ^ 3 * x ^ (3 / 2 : ℝ) / Real.sqrt n)) := by
@@ -1766,7 +1755,7 @@ theorem lemSC_net_tail (hB : LemBHyp) (hN : SphereNetHyp) (hCP : CandidateProjec
   have hsub : {D | 8 * varkappa * x < W D ⬝ᵥ W D} ⊆ ⋃ a ∈ N, {D | t ≤ a ⬝ᵥ W D} := by
     intro D hD
     by_contra hnot
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq, not_exists, not_le] at hnot
+    simp only [Set.mem_iUnion, Set.mem_ofPred_eq, not_exists, not_le] at hnot
     have h := hnet (W D) t ht fun a ha => (hnot a ha).le
     have hsq := pow_le_pow_left₀ (Real.sqrt_nonneg _) h 2
     rw [Real.sq_sqrt (dot_self_nonneg _)] at hsq
@@ -1778,11 +1767,11 @@ theorem lemSC_net_tail (hB : LemBHyp) (hN : SphereNetHyp) (hCP : CandidateProjec
   have hst : s * t = 2 * x := by
     dsimp [s, t]
     rw [← Real.sqrt_mul (by positivity : 0 ≤ 2 * x / varkappa),
-      show 2 * x / varkappa * (2 * varkappa * x) = (2 * x) ^ 2 by field_simp [hvpos.ne'] <;> ring,
+      show 2 * x / varkappa * (2 * varkappa * x) = (2 * x) ^ 2 by field_simp [hvpos.ne'],
       Real.sqrt_sq (by positivity)]
   have hquad : varkappa / 2 * s ^ 2 = x := by
     rw [show s ^ 2 = 2 * x / varkappa from Real.sq_sqrt (by positivity)]
-    field_simp [hvpos.ne'] <;> ring
+    field_simp [hvpos.ne']
   have hcub : s ^ 3 ≤ 3 * x ^ (3 / 2 : ℝ) := by
     have htwo : Real.sqrt 2 ≤ 3 / 2 := by
       by_contra! h
@@ -1888,7 +1877,6 @@ lemma isWhitened_reindex_gen {ι : Type*} [DecidableEq ι] {d : ℕ} {Dset : Fin
   rw [this]
   simp [Matrix.one_apply, e.injective.eq_iff]
 
-set_option maxHeartbeats 1000000 in
 /-- **`u_{D|A}` is a whitened block in `D`** (`A4` §1.2), given `Corr(x_D) ≻ 0`. -/
 theorem uCondBlock_whitened {Aset Dset : Finset (Fin (tr.p n))} (hPD : (corrMat tr n Dset).PosDef) :
     IsWhitenedBlock tr n (Dset \ Aset).card Dset (uCondBlock tr n Aset Dset) := by
@@ -1949,14 +1937,14 @@ lemma condRows_eq {Aset Dset : Finset (Fin (tr.p n))} (hAD : Aset ⊆ Dset) (j :
   · have hce : c = inclSub hAD ⟨c.1, hc⟩ := Subtype.ext rfl
     have hcj : c ≠ (⟨j.1, (Finset.mem_sdiff.1 j.2).1⟩ : ↥Dset) := by
       intro h; apply hjA; rw [← congrArg Subtype.val h]; exact hc
-    rw [Pi.single_apply, if_neg hcj, add_zero]
+    rw [Pi.single_apply, ite_eq_right hcj, add_zero]
     conv_rhs => rw [hce]
     rw [padVec_apply (inclSub_injective hAD)]
-    simp only [condRows, Matrix.of_apply, dif_pos hc]
+    simp only [condRows, Matrix.of_apply, dite_eq_left hc]
   · have hnot : c ∉ Set.range (inclSub hAD) := by
       rintro ⟨a, rfl⟩; exact hc a.2
     rw [padVec_apply_of_notMem _ hnot, zero_add]
-    simp only [condRows, Matrix.of_apply, dif_neg hc, Pi.single_apply, Subtype.ext_iff]
+    simp only [condRows, Matrix.of_apply, dite_eq_right hc, Pi.single_apply, Subtype.ext_iff]
 
 /-- `Σ_{AD} condRows_jᵀ = 0`: the population residual `ζ_J - Σ_{JA}Σ_{AA}^{-1}ζ_A` is uncorrelated with `ζ_A`. -/
 lemma corr_mulVec_condRows {Aset Dset : Finset (Fin (tr.p n))} (hAD : Aset ⊆ Dset)
@@ -1982,7 +1970,7 @@ lemma corr_mulVec_condRows {Aset Dset : Finset (Fin (tr.p n))} (hAD : Aset ⊆ D
     rw [Matrix.transpose_nonsing_inv, corrMat_transpose]
   rw [h1, h2, Matrix.mulVec_mulVec, Matrix.mul_nonsing_inv _ hdet, Matrix.one_mulVec]
   simp only [Matrix.mulVec, dotProduct, Pi.single_apply, mul_ite, mul_one, mul_zero,
-    Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   simp only [hR, Matrix.of_apply, corrMat, inclSub]
   rw [corr_symm]
   ring
@@ -2140,6 +2128,7 @@ lemma bilin_le_of_quad {F : Matrix ι ι ℝ} (hF : Fᵀ = F) {c : ℝ}
 /-- `v` restricted to the coordinates where `p` holds (zero elsewhere). -/
 def restrictP (p : ι → Prop) [DecidablePred p] (v : ι → ℝ) : ι → ℝ := fun k => if p k then v k else 0
 
+omit [Fintype ι] in
 lemma restrictP_add_not (p : ι → Prop) [DecidablePred p] (v : ι → ℝ) :
     restrictP p v + restrictP (fun k => ¬ p k) v = v := by
   funext k; simp only [restrictP, Pi.add_apply]; split_ifs <;> simp_all
@@ -2154,7 +2143,6 @@ lemma restrictP_dot (p : ι → Prop) [DecidablePred p] (v w : ι → ℝ) :
   simp only [dotProduct, restrictP]
   exact Finset.sum_congr rfl fun k _ => by split_ifs <;> simp
 
-set_option maxHeartbeats 1000000 in
 /-- **Lemma PR, deterministic core.** Let `B` have Gram matrix `G = BᵀB` with `|θᵀ(G - I)θ| ≤ 2δ θᵀθ`, `δ ≤ 1/8`,
 and split the coordinates by `p` ("`A`") and `¬p` ("`J`"). If `h = Bθ`, `(Bᵀh)_k = 0` for `k ∈ A` and
 `hᵀh = hᵀy`, then `‖h‖² ≤ (1 + 5δ)(‖s_J‖ + 3δ‖s_A‖)²` with `s = Bᵀy`. -/
@@ -2222,7 +2210,7 @@ theorem pr_core {m : ℕ} (B : Matrix (Fin m) ι ℝ) (p : ι → Prop) [Decidab
     · rw [← hz]; positivity
     · have h2 : (1 - 2 * δ) * tA ≤ 2 * δ * tJ := by
         by_contra hc
-        push_neg at hc
+        push Not at hc
         have := mul_lt_mul_of_pos_left hc hp
         linarith
       have h3 : 0 ≤ (1 - 2 * δ) * (3 * δ * tJ - tA) := by
@@ -2230,7 +2218,7 @@ theorem pr_core {m : ℕ} (B : Matrix (Fin m) ι ℝ) (p : ι → Prop) [Decidab
           mul_le_mul_of_nonneg_right hδ (mul_nonneg hδ0 htJ0)
         linarith [hq, h2, mul_nonneg hδ0 htJ0]
       by_contra hc
-      push_neg at hc
+      push Not at hc
       have : (1 - 2 * δ) * (3 * δ * tJ - tA) < 0 :=
         mul_neg_of_pos_of_neg (by linarith) (by linarith)
       linarith
@@ -2533,7 +2521,6 @@ theorem lemPR_full (hPD : CorrPosDefHyp tr) {q : ℕ} {δ : ℝ} {D : Data n (tr
   rw [e1, e3] at this
   exact this
 
-
 lemma eval_stack_left {Aset Dset : Finset (Fin (tr.p n))} (hAD : Aset ⊆ Dset) (x : Fin (tr.p n) → ℝ)
     (i : Fin Aset.card) :
     evalBlock tr n _ Dset (stackBlock tr n hAD) x (Fin.castAdd _ i) = evalBlock tr n _ Aset (uBlock tr n Aset) x i := by
@@ -2565,7 +2552,6 @@ lemma prMt_stack_col {Aset Dset : Finset (Fin (tr.p n))} (hAD : Aset ⊆ Dset) (
       rintro ⟨a, rfl⟩; exact hc a.2
     rw [padVec_apply_of_notMem _ hnot, padVec_apply_of_notMem _ hnot, mul_zero]
 
-set_option maxHeartbeats 1000000 in
 /-- **Lemma PR, first display** (`A4:lemPR`): on `ℰ₃` with `δ ≤ 1/8`, `A ⊆ D`, `|D| ≤ q`:
 `‖(P_D - P_A) e‖² ≤ (1 + 5δ)(‖W_{D|A}‖ + 3δ ‖W_A‖ + 2δ √n |ε̄|)²`, where `P_S e` is the projection of `Cε` on
 `col(X_S)`, `W_A` the score sum of `u_A` and `W_{D|A}` that of `u_{D|A}`. -/
@@ -2691,7 +2677,7 @@ section OrthScore
 variable {tr : TruthSeq} {n : ℕ}
 
 /-- Full-dimensional whitenings of the same candidate set have identical squared score norms. -/
-theorem scoreSum_orth_eq (hPD : CorrPosDefHyp tr) {d d' : ℕ} {Dset : Finset (Fin (tr.p n))}
+theorem scoreSum_orth_eq {d d' : ℕ} {Dset : Finset (Fin (tr.p n))}
     (Λ : Matrix (Fin d) Dset ℝ) (Λ' : Matrix (Fin d') Dset ℝ)
     (hΛ : IsWhitenedBlock tr n d Dset Λ) (hΛ' : IsWhitenedBlock tr n d' Dset Λ')
     (hd : d = Dset.card) (hd' : d' = Dset.card) (D : Data n (tr.p n)) :
@@ -2737,7 +2723,7 @@ theorem scoreSum_sq_eq_add_cond (hPD : CorrPosDefHyp tr) {Aset Dset : Finset (Fi
           scoreSum tr n Aset.card Aset (uBlock tr n Aset) D +
         scoreSum tr n (Dset \ Aset).card Dset (uCondBlock tr n Aset Dset) D ⬝ᵥ
           scoreSum tr n (Dset \ Aset).card Dset (uCondBlock tr n Aset Dset) D := by
-  rw [← scoreSum_orth_eq hPD (uBlock tr n Dset) (stackBlock tr n hAD)
+  rw [← scoreSum_orth_eq (uBlock tr n Dset) (stackBlock tr n hAD)
     (uBlock_whitened (hPD n Dset)) (stackBlock_whitened hAD hPD) rfl (stackBlock_dim hAD) D]
   unfold dotProduct
   rw [Fin.sum_univ_add]

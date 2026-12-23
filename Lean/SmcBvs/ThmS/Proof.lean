@@ -140,7 +140,7 @@ theorem thm_th_select (s : ℕ) (A L cψ κbar φ Cβ : ℝ) (hA : 1 ≤ A) (hL 
       · by_cases hx : Exceptional D
         · exact Or.inl hx
         · exact Or.inr (lt_of_lt_of_le hjl
-            (TS.one_sub_pip_le (TS.one_le_of_not_exceptional D hx) D hx hj))
+            (TS.one_sub_pip_le (TS.one_le_of_not_exceptional D hx) D hj))
     · have hn' : max nE Nε ≤ n := (le_max_right _ _).trans ((le_max_right _ _).trans hn)
       have hnW : max (nWindow tr s A L cψ) nE ≤ n :=
         max_le (le_max_left _ _ |>.trans hn) ((le_max_left _ _).trans hn')
@@ -169,10 +169,10 @@ theorem thm_th_select (s : ℕ) (A L cψ κbar φ Cβ : ℝ) (hA : 1 ≤ A) (hL 
       rw [not_le] at hlt
       have hx : ¬ Exceptional D := by
         intro hx
-        have : lossExact tr n D = 1 := by unfold lossExact; rw [if_pos hx]
+        have : lossExact tr n D = 1 := by unfold lossExact; rw [ite_eq_left hx]
         linarith
       have hhalf : 1 / 2 < postModel D (tr.S0 n) := by
-        have : lossExact tr n D = 1 - postModel D (tr.S0 n) := by unfold lossExact; rw [if_neg hx]
+        have : lossExact tr n D = 1 - postModel D (tr.S0 n) := by unfold lossExact; rw [ite_eq_right hx]
         linarith
       obtain ⟨hH, hM⟩ := TS.hpm_mpm_of_half (TS.one_le_of_not_exceptional D hx) D hx (tr.S0 n) hhalf
       rcases hD with hD | hD | hD

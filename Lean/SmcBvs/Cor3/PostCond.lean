@@ -5,18 +5,17 @@ import SmcBvs.Cor2G.DetFacts
 /-!
 # Corollary 3 (`cor:coef`): the posterior given a model (W2-PostCond)
 
-Source: `Manuscript/jrssb_draft/appendix/A5_cor3.tex`, Lemma `A5:Q` (l.252–265), Lemma `A5:C` (l.267–311),
-Step 1 of (I-b) (`A5:mix`, l.376–391) and Step 1 of (II-b) (TV line, `A5:tv`, l.503–515);
+Source: `Manuscript/jrssb_draft/appendix/A5_cor3.tex`, Lemma `A5:Q`, Lemma `A5:C`,
+Step 1 of (I-b) (`A5:mix`) and Step 1 of (II-b) (TV line, `A5:tv`);
 `Theory_work/Dept/cor3/COR3.md` C.3, C.5 Step 1, C.7 Step 1.
 
 All hypotheses are explicit binders; no `variable` blocks, no instances, no axioms.
 
 ## Contents
 * **Per-model masses.** `modelNum D S E` (the slice of `postNum` at the model `S`), `postNum_eq_sum_modelNum`
-  (`rfl`, every `E`), `modelNum_le_true`, `modelNum_true` (`= π(S) m(S)`), `c3_postNum_true_pos`,
-  `c3_postNum_true_ne_top`, `postModel_eq_of_mem`, `postModel_eq_zero_of_not_mem`, `sum_postModel_eq_one`,
-  `postProbCond_eq` (`Π(E ∣ S, D) = m_S(E)/m_S`), and the basic facts of a data set with a defined posterior
-  (`c3_two_le`, `c3_sy_pos`, `c3_dcol_pos`).
+  (`rfl`, every `E`), `modelNum_le_true`, `modelNum_true` (`= π(S) m(S)`), `postModel_eq_of_mem`,
+  `postModel_eq_zero_of_not_mem`, `sum_postModel_eq_one`, `postProbCond_eq` (`Π(E ∣ S, D) = m_S(E)/m_S`),
+  and the basic facts of a data set with a defined posterior (`c3_two_le`, `c3_sy_pos`, `c3_dcol_pos`).
 * **Lemma `A5:Q`** (ridge sandwich): `QS_ge_proj'` and `QS_le_split'`
   (`‖(I-P_S)ỹ‖² ≤ Q_S ≤ ‖(I-P_S)ỹ‖² + (1+1/g)/(n+1) ‖P_Sỹ‖²` when `G_S ⪰ g I`, `g > 0`), `QS_empty`
   (`Q_∅ = ‖ỹ‖²`), `sum_ystd_sq` (`‖ỹ‖² = n - 1`), `QS_le_n_sub_one` (`Q_S ≤ Q_∅ = n - 1`).
@@ -46,9 +45,9 @@ All hypotheses are explicit binders; no `variable` blocks, no instances, no axio
 * **D-PC3.** `A5:mix` is proved with the weights `Π(S ∣ D)` and the conditional probabilities `Π(E ∣ S, D)`
   (`postProb_le_mixture`); the paper drops the weights (`≤ 1`). The case `S = ∅` is not excluded from the sum: it
   contributes `Π(∅ ∣ D) Π(E ∣ ∅, D)`, which is `0` for the events used (both `β` and `β^𝒞` vanish).
-* Not formalised here (not used by the Cor 3 Lean route at this checkpoint): the inverse-Hessian diagonal bound,
-  the data-level form of `A5:C`(iv) (centring of `yʳ = a + Xʳ_S b° + u`) and its `A_n⁻¹ ĉ_{Su}` display, and the
-  positivity of `Π(S ∣ D)` for each `S ∈ Ω`.
+* Not formalised (not used by the Cor 3 Lean route): the inverse-Hessian diagonal bound and the positivity of
+  `Π(S ∣ D)` for each `S ∈ Ω`. The data-level form of `A5:C`(iv) (centring of `yʳ = a + Xʳ_S b° + u`) is `ib_ystd_eq`
+  in `Cor3/PartIb.lean`.
 -/
 
 noncomputable section
@@ -139,14 +138,6 @@ lemma modelNum_true {n p : ℕ} (hn : 1 ≤ n) (D : Data n p) (S : Finset (Fin p
 lemma modelNum_ne_top {n p : ℕ} (hn : 1 ≤ n) (D : Data n p) (S : Finset (Fin p)) (E : DrawEvent p) :
     modelNum D S E ≠ ⊤ :=
   ne_top_of_le_ne_top ENNReal.ofReal_ne_top ((modelNum_le_true D S E).trans_eq (modelNum_true hn D S))
-
-lemma c3_postNum_true_pos {n p : ℕ} (D : Data n p) (hD : ¬ Exceptional D) :
-    0 < postNum D (fun _ _ _ => True) :=
-  (postNum_univ_pos_lt_top (c3_one_le D hD) D).1
-
-lemma c3_postNum_true_ne_top {n p : ℕ} (D : Data n p) (hD : ¬ Exceptional D) :
-    postNum D (fun _ _ _ => True) ≠ ⊤ :=
-  (postNum_univ_pos_lt_top (c3_one_le D hD) D).2.ne
 
 /-- The normalising constant as a real number. -/
 def totR {n p : ℕ} (D : Data n p) : ℝ := (postNum D (fun _ _ _ => True)).toReal
@@ -931,7 +922,7 @@ theorem postProb_stdNorm_le_RnCoef (tr : TruthSeq) (n : ℕ) (D : Data n (tr.p n
         / (M * tr.σ n / Real.sqrt (n : ℝ)) ^ 2
       = RnCoef tr n D / M ^ 2 := by
     unfold RnCoef
-    rw [if_pos (And.intro hD hσ), div_pow, mul_pow, Real.sq_sqrt hnpos.le, div_div_eq_mul_div]
+    rw [ite_eq_left (And.intro hD hσ), div_pow, mul_pow, Real.sq_sqrt hnpos.le, div_div_eq_mul_div]
     ring
   rw [hval] at h
   exact h

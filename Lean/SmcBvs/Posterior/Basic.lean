@@ -11,7 +11,7 @@ The posterior of `(S, θ_S, v)` on the standardised scale is defined by Bayes' f
 for an event `E`,
 `Π(E | Dₙ) = Σ_{S∈Ω} ∫_{v>0} ∫_{ℝ^S} 1_E · π(S) slab(θ) IG(v) lik(y | S, θ, v) dθ dv  /  (same with E = everything)`.
 This is the paper's exact posterior (the closed forms eqs. `condpost`, `marglik` are consequences, proved in
-`Posterior/Conjugacy.lean` at CP2). The posterior is used only on non-exceptional data sets.
+`Posterior/ClosedForm.lean`). The posterior is used only on non-exceptional data sets.
 
 A draw maps to the original units by `β_j = s_y θ_j / d_j` (`j ∈ S`, zero elsewhere), `σ² = s_y² v`, intercept
 `ȳʳ - x̄ʳᵀβ` (paper §2, "Standardisation").

@@ -8,10 +8,11 @@ import SmcBvs.Thm5.LargeSample
 import SmcBvs.Thm5.Improve
 
 /-!
-# Theorem 5 (`thm:bridge`), Corollary 4 (`cor:visit`), Remark `rem:search`: main statements (CP1)
+# Theorem 5 (`thm:bridge`), Corollary 4 (`cor:visit`), Remark `rem:search`: main theorems
 
-The main statements against the sorry-free definitions of `SmcBvs.Thm5.Statement`. At CP1 every body is `sorry`.
-No `variable` blocks, no `[Fact …]`; every mathematical hypothesis is an explicit argument. Fidelity map:
+The 17 mains, stated with the definitions of `SmcBvs.Thm5.Statement`. Each is proved by the lemma of the same name in
+the helper modules, or by a short combination of them. No `variable` blocks, no `[Fact …]`; every mathematical
+hypothesis is an explicit argument. Fidelity map:
 `Lean/CP1_thm5.md`.
 
 * Part T at fixed data: `thm_bridge_T1` … `thm_bridge_T5`.
@@ -30,7 +31,7 @@ universe u
 
 namespace SmcBvs
 
-/-! ## Part T at fixed data (`04` l.620–647) -/
+/-! ## Part T at fixed data (`04`, Part T) -/
 
 /-- **Theorem 5, T(1) (evidence form), with Step 0.** Fixed valid data, frozen calibration, any `B`, `z ∈ Ω`, any
 dependence between the islands. Pointwise: `D_r ≤ ē_r ∈ [0, 1]`, `D ≤ R⁻¹ ∑_r D_r`, and on `{min_r W_r ≥ a}`,
@@ -118,7 +119,7 @@ theorem thm_bridge_T5 {n p : ℕ} (D : Data n p) (hD : ValidData D) (z : Finset 
       z ∈ T) :=
   T5.thm_bridge_T5 D hD z
 
-/-! ## Part T in large samples (`04` l.649–668) -/
+/-! ## Part T in large samples (`04`, "Large samples") -/
 
 /-- **Theorem 5, Part T, large samples.** A sequence of joint experiments (`n ↦ (Ps n, E n)`, `R n` islands, possibly
 growing), outputs satisfying S5 on the launch event (P1 only for the list bullet), a measurable target `z_n = zOf n (data, calibration)` with
@@ -211,7 +212,7 @@ theorem thm_bridge_S0 (s : ℕ) (A L cψ κbar φ Cβ : ℝ) (hA : 1 ≤ A) (hL 
               ≤ ENNReal.ofReal (2 * CE * rN n) :=
   T5.thm_bridge_S0 s A L cψ κbar φ Cβ hA hL hcψ hκ hφ0 hφ1 hCβ
 
-/-! ## Part C (`04` l.677–744) -/
+/-! ## Part C (`04`, Part C) -/
 
 /-- **Theorem 5, C1(a) (any data).** Fixed valid data, any calibration and streams, `z ∈ Ω`, `t ∈ ℝ`; on
 `{Ĥ = z}` (here `Ĥ := z`): (AG-M) gives `MPM̂ = z`; (AG-P)_t gives `D ≤ t`; (EV)_t gives
@@ -304,7 +305,7 @@ theorem thm_bridge_C2ii (s : ℕ) (A L cψ κbar φ Cβ : ℝ) (hA : 1 ≤ A) (h
       hSel.snr (fun n J hJ hc => hfloor n J hJ (le_trans hc (le_max_right _ _)))
       (lt_of_le_of_lt (le_max_right _ _) hCβ) nβ hβ).1
 
-/-! ## Guarded delivery (`04` l.732–743) -/
+/-! ## Guarded delivery (`04`, "Guarded delivery") -/
 
 /-- **Theorem 5, guarded delivery.** With `Cev` the completion event of the guarded call (S6: on `𝓛_n ∩ Cev` the
 delivered outputs `outG` are the uninterrupted outputs `out`), for every event `Φ` read on the outputs (it may also
@@ -321,7 +322,7 @@ theorem thm_bridge_guarded {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] (Ps
         ≤ Ps {ω | ω ∈ E.launch ∧ Φ ω (aug (E.Dat ω) (out ω))}) :=
   T5.thm_bridge_guarded Ps E out outG Cev hS6 aug
 
-/-! ## Corollary 4 (`cor:visit`, `04` l.765–781) -/
+/-! ## Corollary 4 (`cor:visit`) -/
 
 /-- **Corollary 4 (visits).** Standing conditions, P3 (occupied models scored), `Π(z_n ∣ D_n) → 1` in probability and
 `B_n ≤ 16` (P4); `D, ν` at `z = z_n`. Then `D ≤ ν + U` with `U = O_P(ρ_{z_n})`, and
@@ -359,7 +360,7 @@ theorem cor_visit {p R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, MeasurableSp
         ∀ ε : ℝ, 0 < ε → LaunchNull Ps E fun n ω => ω ∈ Cev n ∧ ε < (outG n ω).errOf ((E n).tgt (zOf n) ω))) :=
   T5.cor_visit Ps E hLaw hR out hOut hP3 zOf hzm hconc hP4
 
-/-! ## Remark `rem:search` (`04` l.790–819) -/
+/-! ## Remark `rem:search` -/
 
 /-- **Remark `rem:search` (recovery of the best model by search; scoring only).** The hypotheses of Theorem 2(b),
 condition P1 and the search property (SP) `P(S₀ ∉ Sc) → 0` (on `𝓛_n`). Then

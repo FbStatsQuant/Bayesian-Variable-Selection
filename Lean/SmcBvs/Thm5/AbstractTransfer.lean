@@ -4,17 +4,17 @@ import SmcBvs.Thm4.AbstractFeynmanKac
 # Theorem 5, Part T: particle-system facts at the level of the abstract island
 
 Everything here is stated for an arbitrary `Dynamics` and an arbitrary run `I` of its
-flow (`Thm4/AbstractFeynmanKac.lean`). The concrete island is an instance; a later
-module instantiates these lemmas. Paper: `appendix/A7_thm5.tex`, (In-3), (In-4),
-eq. `A7:FK`, T(1), T(2), T(3) ("Bound on U", "Second claim").
+flow (`Thm4/AbstractFeynmanKac.lean`). The concrete island is an instance;
+`Thm5/TransferT.lean` instantiates these lemmas. Paper: `appendix/A7_thm5.tex`, (In-3), (In-4),
+eq. `A7:FK`, T(1), T(2), T(3).
 
 * `FK_stage`, `FK_interior`, `FK_terminal` — (A7:FK) at every horizon and for every test,
   with the normalised weight `Wstage A X t = z_t / ζ_t` (`Wstage_zero`, `Wstage_last`).
 * `T1_pointwise`, `T1_mean`, `T1_markov` (+ pooled forms) — T(1).
 * `T2_recursion`, `T2_uh`, `T2_one_stage`, `T2_monotone`, `T2_telescope`, `T2_sum_u0`,
   `T2_conclusion`, `T2_abs` (+ pooled form) — T(2).
-* `terminal_condexp`, `proposal_last_mean`, `T3_bound`, `T3_bound_U`, `T3_second`
-  (+ pooled form) — T(3), "Bound on U" and "Second claim".
+* `proposal_last_mean`, `T3_bound` (+ pooled form) — T(3), "Bound on U". The "Second claim" follows from `FK_terminal`
+  and `piBar_nonvisit_le` (`Thm5/FirstVisit.lean`).
 
 Objects not present in Thm 4 and defined here: `interiorTest`, `Wstage` (= `W_(t)`),
 `hTilt` (= `h_{t+1}` on the tagged space), `uRel` (= `u_t`), `Dsf` (= `𝖣_t`),
@@ -243,24 +243,6 @@ theorem T1_markov [IsProbabilityMeasure P] (A : Dynamics E Pterm F D) (I : A.flo
         mul_le_mul_of_nonneg_right hmono (mul_pos ha hθ).le
     _ = (a * θ) * P.real {ω | a * θ ≤ A.W (I.particles ω) * A.estimate I e ω} := mul_comm _ _
     _ ≤ _ := hm
-
-/-- T(1) pooled over `R` runs on one probability space (any dependence). -/
-theorem T1_pooled_mean [IsProbabilityMeasure P] (A : Dynamics E Pterm F D) (hR : 0 < R)
-    (I : Fin R → A.flow.Run N T Ω P) {e : Pterm → ℝ} (he : ∀ b, e b ∈ Icc 0 1) :
-    (∫ ω, pooled (fun r ω => A.estimate (I r) e ω) ω ∂P) ≤
-      A.μT.mean e + ∫ ω, pooled (fun r ω => max (1 - A.W ((I r).particles ω)) 0) ω ∂P := by
-  have hi1 : ∀ r, Integrable (fun ω => A.estimate (I r) e ω) P :=
-    fun r => A.integrable_terminal (I r) (terminalTest e) (fun _ s => s)
-  have hi3 : ∀ r, Integrable (fun ω => max (1 - A.W ((I r).particles ω)) 0) P :=
-    fun r => A.integrable_terminal (I r) (terminalTest e) (fun w _ => max (1 - w) 0)
-  have hr : (0:ℝ) < R := by exact_mod_cast hR
-  rw [pooled_integral _ _ hi1, pooled_integral _ _ hi3, div_le_iff₀ hr]
-  calc ∑ r, ∫ ω, A.estimate (I r) e ω ∂P
-      ≤ ∑ r, (A.μT.mean e + ∫ ω, max (1 - A.W ((I r).particles ω)) 0 ∂P) :=
-        Finset.sum_le_sum fun r _ => T1_mean A (I r) he
-    _ = _ := by
-        rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
-          nsmul_eq_mul, add_mul, div_mul_cancel₀ _ hr.ne', mul_comm (R : ℝ)]
 
 /-- T(1) pooled Markov form: for any `X ≤ R⁻¹ Σ_r ē_r`,
 `P(X > θ, min_r W_r ≥ a) ≤ μ_T(e) / (a θ)`, any dependence between runs. -/
@@ -607,21 +589,11 @@ theorem T2_pooled [IsProbabilityMeasure P] (A : Dynamics E Pterm F D) (hR : 0 < 
 
 end T2
 
-/-! ## T(3): "Bound on U" and "Second claim" -/
+/-! ## T(3): "Bound on U" -/
 
 section T3
 variable {E Pterm : Type u} [Fintype E] [Nonempty E] [Fintype Pterm] {T N R : ℕ}
   {F : Model E} {D : Grid T} {Ω : Type v} [MeasurableSpace Ω] {P : Measure Ω}
-
-/-- (In-3) for the terminal empirical mean: given the history before the last draw, its
-conditional mean is the mixture `Φ_T` tested against `f`. -/
-theorem terminal_condexp [IsProbabilityMeasure P] (A : Dynamics E Pterm F D)
-    (I : A.flow.Run N T Ω P) (f : Pterm → ℝ) :
-    P[(fun ω => A.estimate I f ω) | I.filtration T] =ᵐ[P] fun ω =>
-      (A.flow.proposal I.positiveN T (Flow.history (I.particles ω) T)).mean (terminalTest f) := by
-  have h := I.sample T le_rfl (fun past => empirical past.2 (terminalTest f))
-  simp only [Law.mean_empirical _ I.positiveN] at h
-  exact h
 
 /-- `Φ_T(f) = Σ_k w_k K_T(X_{T-1}^k, f)`, with `w_k ∝ Ḡ_T(X_{T-1}^k)`; the horizon is
 written `T = m + 1`. -/
@@ -685,19 +657,6 @@ theorem T3_bound [IsProbabilityMeasure P] (A : Dynamics E Pterm F D)
         (∑ j, A.flow.G m (I.particles ω m j)) * (v * (A.KT x).mean g) :=
         mul_le_mul_of_nonneg_left (hclaim x) hw
     _ = _ := by ring
-
-/-- T(3), "Bound on U" with the claim `K_T(x, V e) ≤ v K_T(x, V)`. -/
-theorem T3_bound_U [IsProbabilityMeasure P] (A : Dynamics E Pterm F D)
-    (I : A.flow.Run N T Ω P) {V e : Pterm → ℝ} {v : ℝ}
-    (hclaim : ∀ x, (A.KT x).mean (fun b => V b * e b) ≤ v * (A.KT x).mean V) :
-    (∫ ω, A.estimate I (fun b => V b * e b) ω ∂P) ≤ v * ∫ ω, A.estimate I V ω ∂P :=
-  T3_bound A I hclaim
-
-/-- T(3), "Second claim": `E[W η_T(f)] = μ_T(f)` for every test on records (use `f = 1 - V`). -/
-theorem T3_second [IsProbabilityMeasure P] (A : Dynamics E Pterm F D)
-    (I : A.flow.Run N T Ω P) (f : Pterm → ℝ) :
-    (∫ ω, A.W (I.particles ω) * A.estimate I f ω ∂P) = A.μT.mean f :=
-  A.terminal_weighted I f
 
 /-- T(3) pooled over `R` runs on one probability space (any dependence). -/
 theorem T3_pooled [IsProbabilityMeasure P] (A : Dynamics E Pterm F D)

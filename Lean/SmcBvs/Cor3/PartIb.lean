@@ -8,11 +8,11 @@ import SmcBvs.Dist.Dist1.Meas
 /-!
 # Corollary 3 (I-b): the `√n` rate for a fixed candidate set (W3-Ib)
 
-Source: `Manuscript/jrssb_draft/appendix/A5_cor3.tex`, §"Proof of (I-b)" (l.371–426, Steps 1–4, display
-`A5:mix`), Lemma `A5:SL` (l.308–345), Lemma `A5:C` (l.266–307), Lemma `A5:Q` (l.250–265);
+Source: `Manuscript/jrssb_draft/appendix/A5_cor3.tex`, §"Proof of (I-b)" (Steps 1–4, display
+`A5:mix`), Lemma `A5:SL`, Lemma `A5:C`, Lemma `A5:Q`;
 `Theory_work/Dept/cor3/COR3.md` Part C §C.5; map `Lean/CP1_cor3.md` rows 12–14, D-C3-3.
 
-The main theorem `SmcBvs.Cor3.coef_Ib` has the statement of `SmcBvs.cor_coef_Ib` (`Cor3/Statement.lean`) verbatim.
+The main theorem `SmcBvs.Cor3.coef_Ib` has the statement of `SmcBvs.cor_coef_Ib` (`Cor3/Proof.lean`) verbatim.
 
 ## Route (the paper's Steps 1–4)
 * **Step 1 (`A5:mix`).** `postProb_le_mixture` (PostCond): `Π(E ∣ D) ≤ Π(S ⊉ T ∣ D) + ∑_{S ⊇ T} Π(S ∣ D) Π(E ∣ S, D)`
@@ -37,12 +37,12 @@ The main theorem `SmcBvs.Cor3.coef_Ib` has the statement of `SmcBvs.cor_coef_Ib`
   event; the good event is measurable (`ib_meas_good`), so `P{not good} → 0` (`ib_tendsto_bad`).
 * **Step 4 (assembly).** `coef_Ib`.
 
-## Deviations from the paper's text (constants and bookkeeping only)
-* **D-Ib1 (centre, Step 3).** The paper bounds `‖A_n⁻¹ ĉ_{Su}‖` via `A_n⁻¹ → Σ_S⁻¹`. Here the same centre term is
+## Route notes (constants and bookkeeping only)
+* **D-Ib1 (centre, Step 3).** The paper now takes this route; only constants differ. The centre term is
   bounded through the normal equations `H_S(θ̄_S - θ°) = n X_Sᵀũ - (G_S + I)θ°` and the floor `H_S ⪰ λ_H I`
   (equivalent to `‖A_n⁻¹‖ ≤ 1/λ_min(A_n)` on the strong-law event). No convergence of inverses is used.
-* **D-Ib2 (Chebyshev variables).** The paper centres `x_{iS}` at `m_S`; here the uncentred scores `x_{ij} u_i`
-  (`ThmM.lilW`, `E(x_j u) = 0`) and `∑ u_i` are used, so `x̄_j ∑ u_i` replaces `n(x̄_S - m_S) ū` and is controlled by
+* **D-Ib2 (Chebyshev variables).** As in the paper now: the uncentred scores `x_{ij} u_i`
+  (`ThmM.lilW`, `E(x_j u) = 0`) and `∑ u_i` are used, so the term `x̄_j ∑ u_i` appears and is controlled by
   `|x̄_j| ≤ |m_j| + 1` on the strong-law event (constant `ibMx`). Same moments (A8(b), `σ_𝒞²`).
 * **D-Ib3 (the `O_P`).** "`W_{n,S} = O_P(1)` and `Π(S ⊉ T ∣ D) → 0` a.s." is made explicit: for `ε > 0` the
   Chebyshev level is `K = 2(V + 1)/ε` (`V = ∑_o E W_o²`), the outer probability of `{¬ good}` tends to `0` (the good
@@ -232,7 +232,7 @@ theorem ib_gram_quad {n k : ℕ} (hn : 2 ≤ n) (hk : 0 < k) (D : Data n k) (S :
     (R : Matrix (Fin k) (Fin k) ℝ) (hR : R.IsHermitian)
     (hclose : ∑ a, ∑ b, |ThmM.sampleCorrX D a b - R a b| ≤ lambdaMin R / 2) (w : S → ℝ) :
     ((n : ℝ) - 1) * (lambdaMin R / 2) * (w ⬝ᵥ w) ≤ w ⬝ᵥ gram D S *ᵥ w := by
-  haveI : Nonempty (Fin k) := ⟨⟨0, hk⟩⟩
+  have : Nonempty (Fin k) := ⟨⟨0, hk⟩⟩
   have hnR : (2 : ℝ) ≤ n := by exact_mod_cast hn
   have h1 := ThmM.quad_ge_of_near R (ThmM.sampleCorrX D) hR (padVec Subtype.val w)
   have h2 : w ⬝ᵥ gram D S *ᵥ w
@@ -631,7 +631,7 @@ theorem ib_model_bound {n k : ℕ} (Q : Measure ((Fin k → ℝ) × ℝ)) (hQ : 
           simp only [ThmM.betaBar, hj, ↓reduceDIte]
         have hδj : δ ⟨j, hj⟩
             = slabMean n (Aof D S) (ystd D) ⟨j, hj⟩ - dcol D j * betaC Q j / sy D := by
-          simp only [hδ, hθ0, Pi.sub_apply, Subtype.coe_mk]
+          simp only [hδ, hθ0, Pi.sub_apply]
         rw [hp, hbb, hδj]
         have hdj : dcol D j ≠ 0 := (hd j).ne'
         have hs0 : sy D ≠ 0 := hsy0.ne'
@@ -763,7 +763,7 @@ theorem ib_tendsto_measure_of_eventually {Ω : Type*} [MeasurableSpace Ω] (P : 
     (hP : IsFiniteMeasure P) (B : ℕ → Set Ω) (hB : ∀ n, MeasurableSet (B n)) (G : Set Ω)
     (hG : P Gᶜ = 0) (h : ∀ ω ∈ G, ∀ᶠ n in Filter.atTop, ω ∉ B n) :
     Filter.Tendsto (fun n => P (B n)) Filter.atTop (nhds 0) := by
-  haveI := hP
+  have := hP
   have hmeas : ∀ N : ℕ, NullMeasurableSet (⋃ m : ℕ, ⋃ (_ : N ≤ m), B m) P := fun N =>
     (MeasurableSet.iUnion fun m => MeasurableSet.iUnion fun _ => hB m).nullMeasurableSet
   have hanti : Antitone fun N : ℕ => ⋃ m : ℕ, ⋃ (_ : N ≤ m), B m := by
@@ -872,7 +872,7 @@ theorem ib_eventually_good (k : ℕ) {Ω : Type*} [MeasurableSpace Ω] (Q : Meas
 theorem ib_tendsto_bad (k : ℕ) {Ω : Type*} [MeasurableSpace Ω] (Q : Measure ((Fin k → ℝ) × ℝ))
     (P : Measure Ω) (Z : ℕ → Ω → (Fin k → ℝ) × ℝ) (hA8a : FixedCandA8a k Q P Z) {η : ℝ} (hη : 0 < η) :
     Filter.Tendsto (fun n : ℕ => P {ω | ¬ IbGood Q η (prefixData Z n ω)}) Filter.atTop (nhds 0) := by
-  haveI := hA8a.P_prob
+  have := hA8a.P_prob
   obtain ⟨-, ⟨Ωinc, hmeasI, hPI, hΩinc⟩, -⟩ := thm_mis k Q P Z hA8a
   have hpre : ∀ n : ℕ, Measurable fun ω => prefixData Z n ω := fun n =>
     measurable_pi_iff.2 fun (i : Fin n) => hA8a.Z_meas i.val
@@ -896,7 +896,7 @@ theorem ib_cheb (k : ℕ) {Ω : Type*} [MeasurableSpace Ω] (Q : Measure ((Fin k
     (hA8b : FixedCandA8b Q) (o : Option (Fin k)) (n : ℕ) {c : ℝ} (hc : 0 < c) :
     P {ω | c ≤ |∑ i ∈ Finset.range n, ThmM.lilW Q Z o i ω|}
       ≤ ENNReal.ofReal ((n : ℝ) * ThmM.lilV Q P Z o / c ^ 2) := by
-  haveI := hA8a.P_prob
+  have := hA8a.P_prob
   have hQ := ThmM.PopA8.of_A8a k Q P Z hA8a
   have hg := ThmM.measurable_lilG Q o
   have hmem : ∀ i, MemLp (ThmM.lilW Q Z o i) 2 P := by
@@ -958,7 +958,7 @@ theorem coef_Ib (k : ℕ) {Ω : Type*} [MeasurableSpace Ω] (Q : Measure ((Fin k
               euclidNorm (fun j => betaOrig (prefixData Z n ω) S θ j - betaC Q j))})
         Filter.atTop (nhds 0) := by
   intro a ha η hη
-  haveI := hA8a.P_prob
+  have := hA8a.P_prob
   have hQ := ThmM.PopA8.of_A8a k Q P Z hA8a
   have hk := hA8a.k_ge_two
   have hbad := ib_tendsto_bad k Q P Z hA8a hη
@@ -1023,7 +1023,7 @@ theorem coef_Ib (k : ℕ) {Ω : Type*} [MeasurableSpace Ω] (Q : Measure ((Fin k
             {ω | Real.sqrt (K * n) ≤ |∑ i ∈ Finset.range n, ThmM.lilW Q Z o i ω|} := by
     intro ω hω
     by_contra hcon
-    simp only [Set.mem_union, Set.mem_setOf_eq, Set.mem_iUnion, not_or, not_exists, not_le,
+    simp only [Set.mem_union, Set.mem_ofPred_eq, Set.mem_iUnion, not_or, not_exists, not_le,
       not_not] at hcon
     obtain ⟨hgood, hcheb⟩ := hcon
     have hW : ∀ o : Option (Fin k), (∑ i : Fin n, ThmM.lilG Q o (prefixData Z n ω i)) ^ 2 ≤ K * n := by
@@ -1037,7 +1037,7 @@ theorem coef_Ib (k : ℕ) {Ω : Type*} [MeasurableSpace Ω] (Q : Measure ((Fin k
       rw [Real.sq_sqrt (mul_pos hK hnR).le] at h2
       exact h2.le
     have hpp := ib_postProb_le Q hQ hk hK.le (prefixData Z n ω) hgood hW ht
-    simp only [Set.mem_setOf_eq] at hω
+    simp only [Set.mem_ofPred_eq] at hω
     rcases hω with hexc | hlt
     · exact hgood.2.1 hexc
     · linarith [hpp, hCa]

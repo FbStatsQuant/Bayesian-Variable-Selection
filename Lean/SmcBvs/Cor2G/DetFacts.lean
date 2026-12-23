@@ -4,9 +4,9 @@ import SmcBvs.Prior.Lemmas
 import SmcBvs.Posterior.ClosedForm
 
 /-!
-# Corollary 2G: route-independent deterministic facts (W4-Det)
+# Corollary 2G: route-independent deterministic facts
 
-File owned by worker W4-Det.  Everything here is deterministic and independent of the proof route of
+Everything here is deterministic and independent of the proof route of
 Corollary 2G (`COR2G.md` §B, appendix `A4_cor2g_part1.tex`, `A4_cor2g_part2.tex`).
 
 ## Contents
@@ -21,8 +21,6 @@ Corollary 2G (`COR2G.md` §B, appendix `A4_cor2g_part1.tex`, `A4_cor2g_part2.tex
 * **D. (D11) posterior-ratio bound** between a model `S` and an enlargement `S ∪ S₀ ∈ Ω`.
 
 -/
-
-set_option linter.unusedSectionVars false
 
 noncomputable section
 open scoped BigOperators
@@ -207,7 +205,7 @@ lemma CandidateProjection.integral_coord (h : CandidateProjection tr Q P) (n : �
 /-- The projection residual `ε_𝒞` is square integrable. -/
 lemma CandidateProjection.memLp_candRes (h : CandidateProjection tr Q P) (n : ℕ) :
     MemLp (candRes tr n) 2 (Q n) := by
-  haveI := h.Q_prob n
+  have := h.Q_prob n
   have hlin : MemLp (fun z : (Fin (tr.p n) → ℝ) × ℝ => tr.α n + ∑ j, z.1 j * tr.β n j) 2 (Q n) :=
     memLp_lin (fun j (z : (Fin (tr.p n) → ℝ) × ℝ) => z.1 j) (h.x_memLp n) (tr.α n) (tr.β n)
   have hc : candRes tr n
@@ -221,7 +219,7 @@ lemma CandidateProjection.blp_obj_eq (h : CandidateProjection tr Q P) (n : ℕ) 
     (β' : Fin (tr.p n) → ℝ) :
     ∫ z, (z.2 - α' - ∑ j, z.1 j * β' j) ^ 2 ∂(Q n)
       = tr.σ n ^ 2 + ∫ z, ((tr.α n - α') + ∑ j, z.1 j * (tr.β n j - β' j)) ^ 2 ∂(Q n) := by
-  haveI := h.Q_prob n
+  have := h.Q_prob n
   obtain ⟨a, ha⟩ : ∃ a : ℝ, a = tr.α n - α' := ⟨_, rfl⟩
   obtain ⟨b, hb⟩ : ∃ b : Fin (tr.p n) → ℝ, b = fun j => tr.β n j - β' j := ⟨_, rfl⟩
   have hε := h.memLp_candRes n
@@ -277,7 +275,7 @@ lemma CandidateProjection.blp_obj_eq (h : CandidateProjection tr Q P) (n : ℕ) 
 lemma CandidateProjection.lin_sq_integral_eq_zero (h : CandidateProjection tr Q P) (n : ℕ)
     (a : ℝ) (b : Fin (tr.p n) → ℝ)
     (h0 : ∫ z, (a + ∑ j, z.1 j * b j) ^ 2 ∂(Q n) = 0) : a = 0 ∧ b = 0 := by
-  haveI := h.Q_prob n
+  have := h.Q_prob n
   have hxint : ∀ j, Integrable (fun z : (Fin (tr.p n) → ℝ) × ℝ => z.1 j) (Q n) :=
     fun j => (h.x_memLp n j).integrable one_le_two
   have hu : MemLp (fun z : (Fin (tr.p n) → ℝ) × ℝ => a + ∑ j, z.1 j * b j) 2 (Q n) :=
@@ -404,11 +402,7 @@ variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ] [DecidableEq
 
 /-! ### (D1) `M_S ⪯ (n/(n+1)) P_S` and `M_S ⪰ (n/(n+1)) (1 - 1/((n+1) g)) P_S` -/
 
-/-- **(D1), upper bound, Loewner form.** `M_S ⪯ (n/(n+1)) P_S`. -/
-theorem D1_upper_loewner {n : ℕ} (hn : 1 ≤ n) (A : Matrix ι κ ℝ) (S : Finset κ) :
-    (((n : ℝ) / (n + 1)) • colProj (colSub A S) - Msmooth n (colSub A S)).PosSemidef :=
-  Msmooth_le_scaled_proj hn (colSub A S)
-
+omit [Fintype κ] in
 /-- **(D1), upper bound, quadratic form.** -/
 theorem D1_upper {n : ℕ} (hn : 1 ≤ n) (A : Matrix ι κ ℝ) (S : Finset κ) (u : ι → ℝ) :
     u ⬝ᵥ (Msmooth n (colSub A S)) *ᵥ u
@@ -417,6 +411,7 @@ theorem D1_upper {n : ℕ} (hn : 1 ≤ n) (A : Matrix ι κ ℝ) (S : Finset κ)
   rw [McSmooth_one hn, dot_colProj] at h
   exact h
 
+omit [Fintype κ] in
 /-- **(D1), lower bound, Gram-floor form.**  If `wᵀ G_S w ≥ g wᵀ w` for all `w`, then
 `M_S ⪰ (n/(n+1)) (1 - 1/((n+1) g)) P_S`. -/
 theorem D1_lower_of_gram {n : ℕ} (hn : 1 ≤ n) {g : ℝ} (hg : 0 < g) (A : Matrix ι κ ℝ)
@@ -429,45 +424,34 @@ theorem D1_lower_of_gram {n : ℕ} (hn : 1 ≤ n) {g : ℝ} (hg : 0 < g) (A : Ma
   rw [smul_mulVec, dotProduct_smul, smul_eq_mul, dot_colProj] at h
   exact h
 
+omit [Fintype κ] in
 /-- **(D1), lower bound, `λ_min` form.**  `S` nonempty with `λ_min(G_S) ≥ g > 0`. -/
 theorem D1_lower {n : ℕ} (hn : 1 ≤ n) {g : ℝ} (hg : 0 < g) (A : Matrix ι κ ℝ) {S : Finset κ}
     (hS : S.Nonempty) (hmin : g ≤ lambdaMin ((colSub A S)ᵀ * colSub A S)) (u : ι → ℝ) :
     ((n : ℝ) / (n + 1)) * (1 - 1 / (((n : ℝ) + 1) * g))
         * ((colProj (colSub A S) *ᵥ u) ⬝ᵥ (colProj (colSub A S) *ᵥ u))
       ≤ u ⬝ᵥ (Msmooth n (colSub A S)) *ᵥ u := by
-  haveI : Nonempty S := hS.to_subtype
+  have : Nonempty S := hS.to_subtype
   exact D1_lower_of_gram hn hg A S
     ((le_lambdaMin_iff (isHermitian_gram (colSub A S)) g).mp hmin) u
 
-/-- **(D1), lower bound, Loewner form.** -/
-theorem D1_lower_loewner {n : ℕ} (hn : 1 ≤ n) {g : ℝ} (hg : 0 < g) (A : Matrix ι κ ℝ)
-    {S : Finset κ} (hS : S.Nonempty) (hmin : g ≤ lambdaMin ((colSub A S)ᵀ * colSub A S)) :
-    (Msmooth n (colSub A S)
-      - (((n : ℝ) / (n + 1)) * (1 - 1 / (((n : ℝ) + 1) * g))) • colProj (colSub A S)).PosSemidef := by
-  haveI : Nonempty S := hS.to_subtype
-  exact Msmooth_ge_proj_of_lambdaMin hn hg (colSub A S) hmin
-
 /-! ### (D2) determinant ratios (re-exports of `lem:spec`(e)) -/
 
+omit [Fintype κ] in
 /-- **(D2), growth upper bound**: `D_T / D_S ≤ (n+1)^{|T|-|S|}` for `S ⊆ T`. -/
 theorem D2_det_ratio_le (n : ℕ) (A : Matrix ι κ ℝ) {S T : Finset κ} (hST : S ⊆ T) :
     Dfac n (colSub A T) / Dfac n (colSub A S) ≤ ((n : ℝ) + 1) ^ (T.card - S.card) :=
   Dfac_ratio_le n A hST
 
-/-- **(D2), growth lower bound** under `λ_min(G_T) ≥ g > 0`. -/
-theorem D2_det_ratio_ge (n : ℕ) (A : Matrix ι κ ℝ) {S T : Finset κ} (hST : S ⊆ T)
-    (hT : T.Nonempty) {g : ℝ} (hg : 0 < g) (hmin : g ≤ lambdaMin ((colSub A T)ᵀ * colSub A T)) :
-    (((n : ℝ) + 1) / (1 + 1 / g)) ^ (T.card - S.card)
-      ≤ Dfac n (colSub A T) / Dfac n (colSub A S) :=
-  Dfac_ratio_ge_lambdaMin n A hST hT hg hmin
-
 /-! ### Nested projections -/
 
+omit [Fintype ι] [Fintype κ] [DecidableEq κ] [DecidableEq ι] in
 /-- A vector in the column span of `S ⊆ T` is a combination of the `T`-columns (zero padded). -/
 lemma colSub_mulVec_eq_pad (A : Matrix ι κ ℝ) {S T : Finset κ} (hST : S ⊆ T) (θ : S → ℝ) :
     colSub A S *ᵥ θ = colSub A T *ᵥ padVec (inclSub hST) θ := by
   exact (pad_mulVec (inclSub_injective hST) (colSub A T) θ).symm
 
+omit [Fintype κ] [DecidableEq κ] [DecidableEq ι] in
 /-- `P_T (X_S θ) = X_S θ` for `S ⊆ T`. -/
 lemma colProj_colSub_mulVec_of_subset (A : Matrix ι κ ℝ) {S T : Finset κ} (hST : S ⊆ T)
     (θ : S → ℝ) : colProj (colSub A T) *ᵥ (colSub A S *ᵥ θ) = colSub A S *ᵥ θ := by
@@ -481,6 +465,7 @@ private lemma pyth_abstract {ι' : Type*} [Fintype ι'] (u pS pT : ι' → ℝ)
   simp only [sub_dotProduct, dotProduct_sub] at h1 h2 ⊢
   linarith
 
+omit [Fintype κ] [DecidableEq κ] [DecidableEq ι] in
 /-- Pythagoras for nested column spans: `‖(P_T - P_S) u‖² = ‖P_T u‖² - ‖P_S u‖²` for `S ⊆ T`. -/
 theorem proj_nested_pyth (A : Matrix ι κ ℝ) {S T : Finset κ} (hST : S ⊆ T) (u : ι → ℝ) :
     ((colProj (colSub A T) - colProj (colSub A S)) *ᵥ u)
@@ -497,6 +482,7 @@ theorem proj_nested_pyth (A : Matrix ι κ ℝ) {S T : Finset κ} (hST : S ⊆ T
   rw [Matrix.sub_mulVec]
   exact pyth_abstract u _ _ h1 h2
 
+omit [DecidableEq κ] [DecidableEq ι] in
 /-- A Gram floor `g` on the larger set `T ⊇ S` (in the `GapSupp` form) gives the Gram floor on `S`. -/
 lemma gram_floor_of_gapSupp {A : Matrix ι κ ℝ} {S T : Finset κ} (hST : S ⊆ T) {g : ℝ}
     (hg : GapSupp A T g) :
@@ -513,8 +499,10 @@ lemma gram_floor_of_gapSupp {A : Matrix ι κ ℝ} {S T : Finset κ} (hST : S �
 
 /-! ### (D5) the difference of two smoothers for nested models -/
 
+omit [Fintype κ] in
 /-- **(D5), lower bound.**  `S ⊆ T`, `T` nonempty, `λ_min(G_T) ≥ g > 0`, `η = 1/((n+1) g)`:
-`(n/(n+1)) (‖(P_T - P_S) u‖² - η ‖P_T u‖²) ≤ uᵀ (M_T - M_S) u`. -/
+`(n/(n+1)) (‖(P_T - P_S) u‖² - η ‖P_T u‖²) ≤ uᵀ (M_T - M_S) u`.
+No main uses it; it is kept because it is the lower half of (D5) in the paper. -/
 theorem D5_lower {n : ℕ} (hn : 1 ≤ n) {g : ℝ} (hg : 0 < g) (A : Matrix ι κ ℝ) {S T : Finset κ}
     (hST : S ⊆ T) (hT : T.Nonempty) (hmin : g ≤ lambdaMin ((colSub A T)ᵀ * colSub A T))
     (u : ι → ℝ) :
@@ -532,6 +520,7 @@ theorem D5_lower {n : ℕ} (hn : 1 ≤ n) {g : ℝ} (hg : 0 < g) (A : Matrix ι 
   rw [e, h3]
   nlinarith [h1, h2]
 
+omit [Fintype κ] in
 /-- **(D5), upper bound, Gram floor on the smaller model.**  `S ⊆ T` and `wᵀ G_S w ≥ g wᵀ w`:
 `uᵀ (M_T - M_S) u ≤ (n/(n+1)) (‖(P_T - P_S) u‖² + η ‖P_S u‖²)`. -/
 theorem D5_upper_of_gram {n : ℕ} (hn : 1 ≤ n) {g : ℝ} (hg : 0 < g) (A : Matrix ι κ ℝ)
@@ -551,20 +540,9 @@ theorem D5_upper_of_gram {n : ℕ} (hn : 1 ≤ n) {g : ℝ} (hg : 0 < g) (A : Ma
   rw [e, h3]
   nlinarith [h1, h2]
 
-/-- **(D5), upper bound.**  `S ⊆ T`, `T` nonempty, `λ_min(G_T) ≥ g > 0`, `η = 1/((n+1) g)`:
-`uᵀ (M_T - M_S) u ≤ (n/(n+1)) (‖(P_T - P_S) u‖² + η ‖P_S u‖²)`. -/
-theorem D5_upper {n : ℕ} (hn : 1 ≤ n) {g : ℝ} (hg : 0 < g) (A : Matrix ι κ ℝ) {S T : Finset κ}
-    (hST : S ⊆ T) (hT : T.Nonempty) (hmin : g ≤ lambdaMin ((colSub A T)ᵀ * colSub A T))
-    (u : ι → ℝ) :
-    u ⬝ᵥ (Msmooth n (colSub A T) - Msmooth n (colSub A S)) *ᵥ u
-      ≤ ((n : ℝ) / (n + 1)) *
-        (((colProj (colSub A T) - colProj (colSub A S)) *ᵥ u)
-            ⬝ᵥ ((colProj (colSub A T) - colProj (colSub A S)) *ᵥ u)
-          + (1 / (((n : ℝ) + 1) * g)) * ((colProj (colSub A S) *ᵥ u) ⬝ᵥ (colProj (colSub A S) *ᵥ u))) :=
-  D5_upper_of_gram hn hg A hST (gram_floor_of_gapSupp hST (gapSupp_of_lambdaMin A hT hmin)) u
-
 /-! ### (D10) score-difference bound under a signal contained in the smaller model -/
 
+omit [Fintype κ] in
 /-- **(D10).**  `S₀ ⊆ S`, `S₀ = ∅` or `λ_min(G_{S₀}) ≥ g > 0`, `y = μ + e` with `μ ∈ col(X_{S₀})`:
 `Q_{S₀} - Q_S ≤ (n/(n+1)) (‖(P_S - P_{S₀}) e‖² + (if S₀ = ∅ then 0 else ‖y‖²/((n+1) g)))`. -/
 theorem D10 {n : ℕ} (hn : 1 ≤ n) {g : ℝ} (hg : 0 < g) (A : Matrix ι κ ℝ) {S₀ S : Finset κ}
@@ -590,7 +568,7 @@ theorem D10 {n : ℕ} (hn : 1 ≤ n) {g : ℝ} (hg : 0 < g) (A : Matrix ι κ �
   by_cases h0 : S₀ = ∅
   · -- empty smaller model: `M_∅ = 0`-type degeneracy; all the relevant sums are over an empty index type
     have hEmpty : IsEmpty S₀ := ⟨fun x => by have hx := x.2; simp [h0] at hx⟩
-    haveI := hEmpty
+    have := hEmpty
     have hGg : ∀ w : S₀ → ℝ, g * (w ⬝ᵥ w) ≤ w ⬝ᵥ ((colSub A S₀)ᵀ * colSub A S₀) *ᵥ w := by
       intro w; simp [dotProduct]
     have hP0 : colProj (colSub A S₀) *ᵥ y = 0 := by
@@ -599,15 +577,15 @@ theorem D10 {n : ℕ} (hn : 1 ≤ n) {g : ℝ} (hg : 0 < g) (A : Matrix ι κ �
     have hup := D5_upper_of_gram hn hg A hS hGg y
     have h00 : (0 : ι → ℝ) ⬝ᵥ 0 = 0 := dotProduct_zero 0
     rw [hPy, hP0, h00, mul_zero, add_zero] at hup
-    rw [if_pos h0, add_zero]
+    rw [ite_eq_left h0, add_zero]
     exact hup
   · have hne : S₀.Nonempty := Finset.nonempty_iff_ne_empty.mpr h0
     have hmin := hfloor.resolve_left h0
-    haveI : Nonempty S₀ := hne.to_subtype
+    have : Nonempty S₀ := hne.to_subtype
     have hGg := (le_lambdaMin_iff (isHermitian_gram (colSub A S₀)) g).mp hmin
     have hup := D5_upper_of_gram hn hg A hS hGg y
     rw [hPy] at hup
-    rw [if_neg h0]
+    rw [ite_eq_right h0]
     have hsplit := dot_self_split (colSub A S₀) y
     have hnn := dot_self_nonneg'' (y - colProj (colSub A S₀) *ᵥ y)
     have hη : 0 ≤ 1 / (((n : ℝ) + 1) * g) := by positivity
@@ -633,9 +611,6 @@ lemma Aof_eq_colSub (D : Data n p) (S : Finset (Fin p)) : Aof D S = colSub (Xmat
 
 lemma QS_eq_Qscore_colSub (D : Data n p) (S : Finset (Fin p)) :
     QS D S = Qscore n (colSub (Xmat D) S) (ystd D) := rfl
-
-lemma DS_eq_Dfac_colSub (D : Data n p) (S : Finset (Fin p)) :
-    DS D S = Dfac n (colSub (Xmat D) S) := rfl
 
 /-- `Q_{S'} ≤ Q_S` for `S ⊆ S'`. -/
 lemma QS_antitone (hn : 1 ≤ n) (D : Data n p) {S S' : Finset (Fin p)} (h : S ⊆ S') :

@@ -32,10 +32,6 @@ the row setting `P1Inst.mkRow` through `P1Inst.mkRed` (`LEAN_SKETCH_PART1.md` v5
   `‖μ̂ - μ‖² ≤ 2 s_y² q/n + 2 ctr` and a scalar case analysis (`key_ineq`); off `ℰ₃`, `d_H ≤ 1 = dHd`.
 -/
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option maxHeartbeats 1000000
-
 noncomputable section
 open scoped BigOperators ENNReal Matrix
 open MeasureTheory ProbabilityTheory Finset Matrix
@@ -76,7 +72,7 @@ lemma half_pow_rpow (k : ℕ) : ((1 / 2 : ℝ) ^ k) ^ (-(1 : ℝ) / 2) = (2 : �
   congr 1
   ring
 
-lemma fin_aux {x : ℝ≥0∞} (hx : x ≠ ⊤) {c : ℝ} (hc : 0 ≤ c) :
+lemma fin_aux {x : ℝ≥0∞} (hx : x ≠ ⊤) {c : ℝ} (_hc : 0 ≤ c) :
     x * ENNReal.ofReal c = ENNReal.ofReal (x.toReal * c) := by
   rw [ENNReal.ofReal_mul ENNReal.toReal_nonneg, ENNReal.ofReal_toReal hx]
 
@@ -106,17 +102,20 @@ lemma mu_alg {s q n V c : ℝ} (hV : V ≠ 0) : 2 * V * (s * q / (n * V)) + 2 * 
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ] [DecidableEq ι]
 
+omit [DecidableEq ι] in
 lemma Hmat_quad (n : ℕ) (A : Matrix ι κ ℝ) (x : κ → ℝ) :
     x ⬝ᵥ Hmat n A *ᵥ x = ((n : ℝ) + 1) * ((A *ᵥ x) ⬝ᵥ (A *ᵥ x)) + x ⬝ᵥ x := by
   unfold Hmat
   rw [add_mulVec, smul_mulVec, one_mulVec, dotProduct_add, dotProduct_smul, smul_eq_mul, quad_G]
 
+omit [DecidableEq ι] in
 lemma Qscore_smul (n : ℕ) (A : Matrix ι κ ℝ) (c : ℝ) (Y : ι → ℝ) :
     Qscore n A (c • Y) = c ^ 2 * Qscore n A Y := by
   unfold Qscore
   simp only [Matrix.mulVec_smul, dotProduct_smul, smul_dotProduct, smul_eq_mul]
   ring
 
+omit [DecidableEq ι] in
 lemma slabMean_smul (n : ℕ) (A : Matrix ι κ ℝ) (c : ℝ) (Y : ι → ℝ) :
     slabMean n A (c • Y) = c • slabMean n A Y := by
   unfold slabMean
@@ -247,7 +246,7 @@ lemma vDF_pos (d : DrT p) : 0 < vDF d := by
 lemma vDF_emb {D : Data n p} {S : Finset (Fin p)} {v : ℝ} (θ : S → ℝ) (hV : 0 < sy D ^ 2 * v) :
     vDF (emb D S (v, θ)) = sy D ^ 2 * v := by
   show (if 0 < sy D ^ 2 * v then sy D ^ 2 * v else 1) = sy D ^ 2 * v
-  rw [if_pos hV]
+  rw [ite_eq_left hV]
 
 lemma chiDF_emb {D : Data n p} {S : Finset (Fin p)} {v : ℝ} (θ : S → ℝ) (hV : 0 < sy D ^ 2 * v) :
     chiDF D (emb D S (v, θ)) = sy D ^ 2 * qF D S θ / (n * (sy D ^ 2 * v)) := by
@@ -295,11 +294,9 @@ variable {n p : ℕ}
 
 lemma measurable_igDens' (a b : ℝ) : Measurable (igDens a b) := by
   unfold igDens
-  first
-  | exact Measurable.ite measurableSet_Ioi
-      ((measurable_const.mul (measurable_id.pow_const _)).mul
-        (Real.measurable_exp.comp (measurable_const.div measurable_id))) measurable_const
-  | exact Measurable.ite measurableSet_Ioi (by fun_prop) measurable_const
+  exact Measurable.ite measurableSet_Ioi
+    ((measurable_const.mul (measurable_id.pow_const _)).mul
+      (Real.measurable_exp.comp (measurable_const.div measurable_id))) measurable_const
 
 lemma measurable_slabDens' (D : Data n p) (S : Finset (Fin p)) :
     Measurable fun z : ℝ × (S → ℝ) => slabDens D S z.1 z.2 := by
@@ -308,10 +305,8 @@ lemma measurable_slabDens' (D : Data n p) (S : Finset (Fin p)) :
     unfold dotProduct Matrix.mulVec
     fun_prop
   unfold slabDens
-  first
-  | exact (measurable_const.mul ((measurable_const.mul measurable_fst).pow_const _)).mul
-      (Real.measurable_exp.comp ((hq.comp measurable_snd).neg.div (measurable_const.mul measurable_fst)))
-  | fun_prop
+  exact (measurable_const.mul ((measurable_const.mul measurable_fst).pow_const _)).mul
+    (Real.measurable_exp.comp ((hq.comp measurable_snd).neg.div (measurable_const.mul measurable_fst)))
 
 lemma measurable_lik' (D : Data n p) (S : Finset (Fin p)) :
     Measurable fun z : ℝ × (S → ℝ) => lik D S z.2 z.1 := by
@@ -320,10 +315,8 @@ lemma measurable_lik' (D : Data n p) (S : Finset (Fin p)) :
     unfold XSθ
     fun_prop
   unfold lik
-  first
-  | exact ((measurable_const.mul measurable_fst).pow_const _).mul
-      (Real.measurable_exp.comp ((hr.comp measurable_snd).neg.div (measurable_const.mul measurable_fst)))
-  | fun_prop
+  exact ((measurable_const.mul measurable_fst).pow_const _).mul
+    (Real.measurable_exp.comp ((hr.comp measurable_snd).neg.div (measurable_const.mul measurable_fst)))
 
 lemma measurable_joint' (D : Data n p) (S : Finset (Fin p)) :
     Measurable fun z : ℝ × (S → ℝ) => joint D S z.2 z.1 := by
@@ -331,9 +324,7 @@ lemma measurable_joint' (D : Data n p) (S : Finset (Fin p)) :
   have h2 : Measurable fun z : ℝ × (S → ℝ) => igDens a0 b0 z.1 := (measurable_igDens' a0 b0).comp measurable_fst
   have h3 := measurable_lik' D S
   unfold joint
-  first
-  | exact ((measurable_const.mul h1).mul h2).mul h3
-  | fun_prop
+  exact ((measurable_const.mul h1).mul h2).mul h3
 
 end JointMeas
 
@@ -397,9 +388,7 @@ theorem lintegral_postF (D : Data n p) (m : ℕ) {f : DrT p → ℝ≥0∞} (hf 
   rw [lintegral_map hf (measurable_emb D S), rho, lintegral_withDensity_eq_lintegral_mul _ hj hfe,
     lintegral_prod _ (hj.mul hfe).aemeasurable]
   refine lintegral_congr fun v => lintegral_congr fun θ => ?_
-  first
-  | exact mul_comm _ _
-  | (simp only [Pi.mul_apply]; exact mul_comm _ _)
+  exact mul_comm _ _
 
 /-- Integrals over a slice `{d | d.1 = S}`. -/
 theorem setLIntegral_slice (D : Data n p) (m : ℕ) {S : Finset (Fin p)} (hS : S ∈ Fcap D m)
@@ -452,7 +441,7 @@ lemma Fcap_eq {D : Data n p} (hret : pret D = p) (m : ℕ) : Fcap D m = OmwF n p
   exact ⟨fun h => ⟨Finset.mem_univ _, h⟩, fun h => h.2⟩
 
 /-- `post_out`. -/
-theorem postF_out (hn : 1 ≤ n) {D : Data n p} (hret : pret D = p) (m : ℕ) :
+theorem postF_out (_hn : 1 ≤ n) {D : Data n p} (hret : pret D = p) (m : ℕ) :
     postF D m {d | d.1 ∉ OmwF n p m} = 0 := by
   have hs : MeasurableSet {d : DrT p | d.1 ∉ OmwF n p m} :=
     measurableSet_sigma_index (fun S => S ∉ OmwF n p m)
@@ -621,7 +610,7 @@ lemma ell_eq (hn : 2 ≤ n) {D : Data n (tr.p n)} (hret : pret D = tr.p n) (hsy 
   have hcard : S.card ≤ tr.p n := (Finset.card_le_univ S).trans_eq (Fintype.card_fin _)
   have hw : P1Inst.wF (tr.p n) S.card = wPrior (tr.p n) S.card := by
     unfold P1Inst.wF
-    rw [if_pos hcard]
+    rw [ite_eq_left hcard]
   have hb : 2 * (b0 * P1Inst.sy2F D) + sy D ^ 2 * QS D S = sy D ^ 2 * (2 * b0 + QS D S) := by
     unfold P1Inst.sy2F
     ring
@@ -827,20 +816,20 @@ lemma key_ineq {A V T EB ED : ℝ} (hV : 0 < V) (hA0 : 0 < A) (hA1 : A ≤ 1)
     have hAy : A * y ≤ A * T := mul_le_mul_of_nonneg_left hyT hA0.le
     have hAT : A * T ≤ T := mul_le_of_le_one_left hT hA1
     linarith
-  · push_neg at hVc
+  · push Not at hVc
     have hy2 : y ≤ 6 / 5 * T := by
       have : 6 / 5 * T / (V + 1) ≤ 6 / 5 * T := div_le_self (mul_nonneg (by norm_num) hT) (by linarith)
       linarith
     have hAy : A * y ≤ A * (6 / 5 * T) := mul_le_mul_of_nonneg_left hy2 hA0.le
     by_cases hT1 : 1 - (V - 1) ^ 2 ≤ T
     · linarith
-    · push_neg at hT1
+    · push Not at hT1
       by_cases hAc : A * (6 / 5) ≤ 1
       · have : A * (6 / 5 * T) ≤ T := by
           have := mul_le_mul_of_nonneg_right hAc hT
           linarith [show A * (6 / 5 * T) = A * (6 / 5) * T by ring]
         linarith
-      · push_neg at hAc
+      · push Not at hAc
         have hAT : A * (6 / 5 * T) ≤ 6 / 5 * T := mul_le_of_le_one_left (mul_nonneg (by norm_num) hT) hA1
         nlinarith [sq_nonneg V]
 
@@ -964,7 +953,7 @@ theorem dH_sq_le_window (P : P1Par) (hα : tr.α n = 0) (hσ : tr.σ n = 1)
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hj
     rw [Finset.mem_union]
     by_contra hns
-    push_neg at hns
+    push Not at hns
     apply hj
     have h1 : betaOrig D S θ j = 0 := by simp [betaOrig, hns.1]
     have h2 : tr.β n j = 0 := by simpa [TruthSeq.S0] using hns.2
@@ -1108,7 +1097,7 @@ lemma muErrF_nonneg (D : Data n (tr.p n)) (d : DrT (tr.p n)) : 0 ≤ muErrF (tr 
   add_nonneg (mul_nonneg (mul_nonneg zero_le_two (vDF_pos d).le) (chiDF_nonneg D d))
     (mul_nonneg zero_le_two (ctrF_nonneg D d.1))
 
-lemma muErrF_emb (hn : 1 ≤ n) {D : Data n (tr.p n)} {S : Finset (Fin (tr.p n))} {v : ℝ} (θ : S → ℝ)
+lemma muErrF_emb (_hn : 1 ≤ n) {D : Data n (tr.p n)} {S : Finset (Fin (tr.p n))} {v : ℝ} (θ : S → ℝ)
     (hV : 0 < sy D ^ 2 * v) :
     muErrF (tr := tr) D (emb D S (v, θ)) = 2 * sy D ^ 2 * qF D S θ / n + 2 * P1Inst.ctrF (tr := tr) D S := by
   show 2 * vDF (emb D S (v, θ)) * chiDF D (emb D S (v, θ)) + 2 * P1Inst.ctrF (tr := tr) D S = _

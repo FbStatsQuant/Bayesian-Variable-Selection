@@ -234,7 +234,7 @@ theorem m_ev_NCond (hA : 1 ≤ A) (hg0 : 0 < g0) (hCw : 1 ≤ Cw) (hc : Lstar s0
 
 /-- **The threshold `n₀`** (`SIGNATURES_R0R2.md` §3C): the `n₀` conditions hold for all `n ≥ n₀`, with `n₀`
 depending only on `(s₀, A, M, g₀, c, C_w)`. -/
-theorem exists_n0FD (s0 : ℕ) (hs0 : 1 ≤ s0) {A M g0 c Cw : ℝ} (hA : 1 ≤ A) (hM : 0 ≤ M) (hg0 : 0 < g0)
+theorem exists_n0FD (s0 : ℕ) (_hs0 : 1 ≤ s0) {A M g0 c Cw : ℝ} (hA : 1 ≤ A) (_hM : 0 ≤ M) (hg0 : 0 < g0)
     (hCw : 1 ≤ Cw) (hc : Lstar s0 A < c) : ∃ n0 : ℕ, ∀ n, n0 ≤ n → NCond s0 A M g0 c Cw n := by
   obtain ⟨n0, hn0⟩ := Filter.eventually_atTop.1 (m_ev_NCond (s0 := s0) (M := M) hA hg0 hCw hc)
   exact ⟨n0, hn0⟩

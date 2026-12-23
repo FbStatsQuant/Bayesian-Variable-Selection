@@ -51,21 +51,12 @@ theorem measure_preimage_le_of_map {Ω' α : Type*} [MeasurableSpace Ω'] [Measu
 /-- `lossExact = 1` on an excluded data set. -/
 theorem lossExact_of_exceptional (tr : TruthSeq) (n : ℕ) {D : Data n (tr.p n)} (hx : Exceptional D) :
     lossExact tr n D = 1 := by
-  unfold lossExact; rw [if_pos hx]
+  unfold lossExact; rw [ite_eq_left hx]
 
 /-- `lossExact = 1 - Π(S₀ ∣ D)` on a data set with a defined posterior. -/
 theorem lossExact_of_not_exceptional (tr : TruthSeq) (n : ℕ) {D : Data n (tr.p n)} (hx : ¬ Exceptional D) :
     lossExact tr n D = 1 - postModel D (tr.S0 n) := by
-  unfold lossExact; rw [if_neg hx]
-
-/-- `Π(S ∣ D) ≤ 1` on a data set with a defined posterior. -/
-theorem postModel_le_one {n p : ℕ} {D : Data n p} (hx : ¬ Exceptional D) (S : Finset (Fin p)) :
-    postModel D S ≤ 1 :=
-  (postProb_mem_Icc (TS.one_le_of_not_exceptional D hx) D (fun S' _ _ => S' = S)).2
-
-/-- Theorem 4's `piPost` is Theorem 2's `postModel` (both are the singleton `postProb`). -/
-theorem piPost_eq_postModel {n p : ℕ} (D : Data n p) (S : Finset (Fin p)) : piPost D S = postModel D S :=
-  rfl
+  unfold lossExact; rw [ite_eq_right hx]
 
 /-- On an excluded data set the loss is at least `1/2` (it is `1`). -/
 theorem half_le_lossExact_of_exceptional (tr : TruthSeq) (n : ℕ) {D : Data n (tr.p n)}
@@ -170,91 +161,6 @@ theorem selection_input_tail (s : ℕ) (A L cψ κbar φ Cβ : ℝ) (hA : 1 ≤ 
     rwa [lossExact_of_not_exceptional tr n hx] at hω'
 
 /-! ## 4. (E7): capped integration -/
-
-/-- Elementary inequality `E[min{1, X}; L] ≤ ε μ(L) + μ(L ∩ {X > ε})` for measurable `X` and an arbitrary set `L`. -/
-theorem setLIntegral_ofReal_min_one_le {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {L : Set Ω}
-    {X : Ω → ℝ} (hX : Measurable X) (ε : ℝ) :
-    ∫⁻ ω in L, ENNReal.ofReal (min 1 (X ω)) ∂μ ≤
-      ENNReal.ofReal ε * μ L + μ (L ∩ {ω | ε < X ω}) := by
-  have hS : MeasurableSet {ω | ε < X ω} := measurableSet_lt measurable_const hX
-  have hpt : ∀ ω, ENNReal.ofReal (min 1 (X ω)) ≤
-      ENNReal.ofReal ε + {ω | ε < X ω}.indicator (fun _ => (1 : ℝ≥0∞)) ω := by
-    intro ω
-    by_cases h : ε < X ω
-    · have : ENNReal.ofReal (min 1 (X ω)) ≤ 1 := by
-        rw [← ENNReal.ofReal_one]; exact ENNReal.ofReal_le_ofReal (min_le_left _ _)
-      rw [Set.indicator_of_mem (show ω ∈ {ω | ε < X ω} from h)]
-      exact this.trans le_add_self
-    · rw [Set.indicator_of_notMem (show ω ∉ {ω | ε < X ω} from h), add_zero]
-      exact ENNReal.ofReal_le_ofReal ((min_le_right _ _).trans (not_lt.1 h))
-  calc ∫⁻ ω in L, ENNReal.ofReal (min 1 (X ω)) ∂μ
-      ≤ ∫⁻ ω in L, (ENNReal.ofReal ε + {ω | ε < X ω}.indicator (fun _ => (1 : ℝ≥0∞)) ω) ∂μ :=
-        lintegral_mono hpt
-    _ = ENNReal.ofReal ε * μ L + μ (L ∩ {ω | ε < X ω}) := by
-        rw [lintegral_add_right _ (measurable_const.indicator hS), setLIntegral_const,
-          lintegral_indicator hS, setLIntegral_const, Measure.restrict_apply hS]
-        simp [Set.inter_comm]
-
-/-- Capped bound with a scale: for `c ≥ 0`, measurable `δ`, an arbitrary set `L` and a probability measure,
-`∫_L min{1, c δ} ≤ ofReal (c ε) + μ(L ∩ {δ > ε})`. -/
-theorem setLIntegral_cap_le {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
-    {L : Set Ω} {δ : Ω → ℝ} (hδ : Measurable δ) {c : ℝ} (hc : 0 ≤ c) (ε : ℝ) :
-    ∫⁻ ω in L, ENNReal.ofReal (min 1 (c * δ ω)) ∂μ ≤
-      ENNReal.ofReal (c * ε) + μ (L ∩ {ω | ε < δ ω}) := by
-  refine (setLIntegral_ofReal_min_one_le (hδ.const_mul c) (c * ε)).trans ?_
-  refine add_le_add ?_ (measure_mono ?_)
-  · calc ENNReal.ofReal (c * ε) * μ L ≤ ENNReal.ofReal (c * ε) * 1 :=
-        mul_le_mul' le_rfl prob_le_one
-      _ = ENNReal.ofReal (c * ε) := mul_one _
-  · intro ω hω
-    refine ⟨hω.1, ?_⟩
-    have h := hω.2
-    simp only [Set.mem_setOf_eq] at h ⊢
-    by_contra hcon
-    exact absurd h (not_lt.2 (mul_le_mul_of_nonneg_left (not_lt.1 hcon) hc))
-
-/-- **(E7), capped integration.** If `Ps n (Ln n ∩ {δ n > ε}) → 0` for every `ε > 0` (`δ n` measurable, `Ln n` arbitrary sets,
-`Ps n` probability measures) then, for every constant `c ≥ 0`,
-`∫_{Ln n} min{1, c δ n} dPs n → 0`. -/
-theorem tendsto_setLIntegral_cap {Ω : ℕ → Type*} [∀ n, MeasurableSpace (Ω n)] {Ps : ∀ n, Measure (Ω n)}
-    [∀ n, IsProbabilityMeasure (Ps n)] {Ln : ∀ n, Set (Ω n)}
-    {δ : ∀ n, Ω n → ℝ} (hδ : ∀ n, Measurable (δ n))
-    (htail : ∀ ε : ℝ, 0 < ε → Tendsto (fun n => Ps n (Ln n ∩ {ω | ε < δ n ω})) atTop (𝓝 0))
-    {c : ℝ} (hc : 0 ≤ c) :
-    Tendsto (fun n => ∫⁻ ω in Ln n, ENNReal.ofReal (min 1 (c * δ n ω)) ∂(Ps n)) atTop (𝓝 0) := by
-  rw [ENNReal.tendsto_nhds_zero]
-  intro η hη
-  rcases eq_or_ne η ⊤ with rfl | hη_top
-  · exact Eventually.of_forall fun _ => le_top
-  set a : ℝ := η.toReal / 2 with ha_def
-  have hηpos : 0 < η.toReal := ENNReal.toReal_pos hη.ne' hη_top
-  have ha : 0 < a := by positivity
-  set ε : ℝ := a / (c + 1) with hε_def
-  have hε : 0 < ε := by positivity
-  have hcε : c * ε ≤ a := by
-    rw [hε_def, mul_div_assoc']
-    rw [div_le_iff₀ (by positivity)]
-    nlinarith
-  have hev := ENNReal.tendsto_nhds_zero.1 (htail ε hε) (ENNReal.ofReal a) (ENNReal.ofReal_pos.2 ha)
-  filter_upwards [hev] with n hn
-  refine (setLIntegral_cap_le (hδ n) hc ε).trans ?_
-  calc ENNReal.ofReal (c * ε) + Ps n (Ln n ∩ {ω | ε < δ n ω})
-      ≤ ENNReal.ofReal a + ENNReal.ofReal a := add_le_add (ENNReal.ofReal_le_ofReal hcε) hn
-    _ = ENNReal.ofReal (a + a) := (ENNReal.ofReal_add ha.le ha.le).symm
-    _ = η := by
-        rw [show a + a = η.toReal by rw [ha_def]; ring, ENNReal.ofReal_toReal hη_top]
-
-/-- **(E7), event form.** If events `F n` (arbitrary sets) satisfy `Ps n (F n) ≤ ∫_{Ln n} min{1, c δ n} dPs n`, with the
-hypotheses of `tendsto_setLIntegral_cap`, then `Ps n (F n) → 0`. -/
-theorem tendsto_measure_of_le_cap {Ω : ℕ → Type*} [∀ n, MeasurableSpace (Ω n)] {Ps : ∀ n, Measure (Ω n)}
-    [∀ n, IsProbabilityMeasure (Ps n)] {Ln : ∀ n, Set (Ω n)}
-    {δ : ∀ n, Ω n → ℝ} (hδ : ∀ n, Measurable (δ n))
-    (htail : ∀ ε : ℝ, 0 < ε → Tendsto (fun n => Ps n (Ln n ∩ {ω | ε < δ n ω})) atTop (𝓝 0))
-    {c : ℝ} (hc : 0 ≤ c) {F : ∀ n, Set (Ω n)}
-    (hF : ∀ n, Ps n (F n) ≤ ∫⁻ ω in Ln n, ENNReal.ofReal (min 1 (c * δ n ω)) ∂(Ps n)) :
-    Tendsto (fun n => Ps n (F n)) atTop (𝓝 0) :=
-  tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
-    (tendsto_setLIntegral_cap hδ htail hc) (fun _ => zero_le) hF
 
 end T5
 end SmcBvs

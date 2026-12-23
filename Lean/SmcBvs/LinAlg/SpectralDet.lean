@@ -16,8 +16,6 @@ The eigenvalue product formula `D = ∏ f(λ_i(G))` is proved separately from th
 polynomial.
 -/
 
-set_option linter.unusedSectionVars false
-
 noncomputable section
 open Matrix
 
@@ -61,6 +59,7 @@ lemma det_add_vecMulVec {M : Matrix ι ι ℝ} (hM : IsUnit M.det) (u a : ι →
 lemma isUnit_det_of_posDef {M : Matrix ι ι ℝ} (h : M.PosDef) : IsUnit M.det :=
   (Matrix.isUnit_iff_isUnit_det _).mp h.isUnit
 
+omit [Fintype ι] in
 lemma posDef_smul_add_one {W : Matrix ι ι ℝ} (hW : W.PosSemidef) {c : ℝ} (hc : 0 ≤ c) :
     (c • W + 1).PosDef :=
   Matrix.PosDef.posSemidef_add (hW.smul hc) Matrix.PosDef.one
@@ -97,6 +96,7 @@ section Variational
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ] [DecidableEq ι]
 
+omit [DecidableEq ι] in
 lemma posDef_ridge_scalar {c : ℝ} (hc : 0 < c) (B : Matrix ι κ ℝ) :
     (Bᵀ * B + (1 / c) • (1 : Matrix κ κ ℝ)).PosDef :=
   posDef_ridge_of_posDef (Matrix.PosDef.one.smul (by positivity))
@@ -125,6 +125,7 @@ lemma inv_eq_one_sub_smoother {c : ℝ} (hc : 0 < c) (B : Matrix ι κ ℝ) :
   rw [this]
   abel
 
+omit [DecidableEq ι] in
 lemma ridgeObj_scalar (B : Matrix ι κ ℝ) {c : ℝ} (a : ι → ℝ) (θ : κ → ℝ) :
     ridgeObj B ((1 / c) • (1 : Matrix κ κ ℝ)) a θ
       = (a - B *ᵥ θ) ⬝ᵥ (a - B *ᵥ θ) + (1 / c) * (θ ⬝ᵥ θ) := by
@@ -162,6 +163,7 @@ section StepBounds
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ] [DecidableEq ι]
 
+omit [DecidableEq κ] [DecidableEq ι] in
 lemma posSemidef_gram' (B : Matrix ι κ ℝ) : (B * Bᵀ).PosSemidef := by
   have h := Matrix.posSemidef_self_mul_conjTranspose B
   rwa [Matrix.conjTranspose_eq_transpose_of_trivial] at h
@@ -232,6 +234,7 @@ variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ] [DecidableEq
 /-- Column `j` of `A` as a vector. -/
 def colVecM (A : Matrix ι κ ℝ) (j : κ) : ι → ℝ := fun i => A i j
 
+omit [Fintype ι] [Fintype κ] [DecidableEq κ] [DecidableEq ι] in
 lemma gram_colSub (A : Matrix ι κ ℝ) (S : Finset κ) :
     colSub A S * (colSub A S)ᵀ = ∑ j ∈ S, vecMulVec (colVecM A j) (colVecM A j) := by
   ext i i'
@@ -239,6 +242,7 @@ lemma gram_colSub (A : Matrix ι κ ℝ) (S : Finset κ) :
     Matrix.sum_apply, Matrix.vecMulVec_apply, colVecM, id]
   exact Finset.sum_coe_sort S (fun j => A i j * A i' j)
 
+omit [Fintype ι] [Fintype κ] [DecidableEq ι] in
 lemma gram_colSub_insert (A : Matrix ι κ ℝ) {S : Finset κ} {x : κ} (hx : x ∉ S) :
     colSub A (insert x S) * (colSub A (insert x S))ᵀ
       = colSub A S * (colSub A S)ᵀ + vecMulVec (colVecM A x) (colVecM A x) := by
@@ -248,6 +252,7 @@ lemma gram_colSub_insert (A : Matrix ι κ ℝ) {S : Finset κ} {x : κ} (hx : x
 def GapSupp (A : Matrix ι κ ℝ) (T : Finset κ) (g : ℝ) : Prop :=
   ∀ w : κ → ℝ, (∀ j, j ∉ T → w j = 0) → g * (w ⬝ᵥ w) ≤ (A *ᵥ w) ⬝ᵥ (A *ᵥ w)
 
+omit [DecidableEq ι] in
 lemma gap_step (A : Matrix ι κ ℝ) {S T : Finset κ} {x : κ} {g : ℝ} (hx : x ∉ S)
     (hT : insert x S ⊆ T) (hg : GapSupp A T g) (θ : S → ℝ) :
     g * (1 + θ ⬝ᵥ θ) ≤ (colVecM A x - colSub A S *ᵥ θ) ⬝ᵥ (colVecM A x - colSub A S *ᵥ θ) := by
@@ -276,6 +281,7 @@ lemma gap_step (A : Matrix ι κ ℝ) {S T : Finset κ} {x : κ} {g : ℝ} (hx :
   rw [e1, e2] at h
   exact h
 
+omit [Fintype κ] in
 lemma Dset_insert_le (n : ℕ) (A : Matrix ι κ ℝ) {S : Finset κ} {x : κ} (hx : x ∉ S) :
     Dfac n (colSub A (insert x S)) ≤ ((n : ℝ) + 1) * Dfac n (colSub A S) := by
   rw [Dfac_eq_DW, Dfac_eq_DW, gram_colSub_insert A hx]
@@ -287,6 +293,7 @@ lemma Dset_insert_ge (n : ℕ) (A : Matrix ι κ ℝ) {S T : Finset κ} {x : κ}
   rw [Dfac_eq_DW, Dfac_eq_DW, gram_colSub_insert A hx]
   exact DW_step_ge n _ _ hg0 (gap_step A hx hT hg)
 
+omit [Fintype κ] in
 /-- Upper bound for adding columns: `D_T ≤ (n+1)^{|T|-|S|} D_S`. -/
 lemma Dfac_le_of_subset (n : ℕ) (A : Matrix ι κ ℝ) {S T : Finset κ} (hST : S ⊆ T) :
     Dfac n (colSub A T) ≤ ((n : ℝ) + 1) ^ (T.card - S.card) * Dfac n (colSub A S) := by
@@ -379,6 +386,7 @@ lemma det_smul_add_one_eq_prod {G : Matrix κ κ ℝ} (hG : G.IsHermitian) {c : 
   apply mul_right_cancel₀ hne
   rw [mul_comm _ ((-c⁻¹) ^ Fintype.card κ), h3, h4]
 
+omit [DecidableEq ι] in
 /-- `D = ∏ f(λ_i(G))`, `f(λ) = ((n+1)λ+1)/(λ+1)`: [P1] lem:spec(e). -/
 lemma Dfac_eq_prod (n : ℕ) (A : Matrix ι κ ℝ) :
     Dfac n A = ∏ i, (((n : ℝ) + 1) * (isHermitian_gram A).eigenvalues i + 1)
@@ -400,6 +408,7 @@ section Bounds
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ] [DecidableEq ι]
 
+omit [DecidableEq ι] in
 lemma eig_gram_nonneg (A : Matrix ι κ ℝ) (i : κ) : 0 ≤ (isHermitian_gram A).eigenvalues i := by
   have h : (Aᵀ * A).PosSemidef := by
     have := Matrix.posSemidef_conjTranspose_mul_self A
@@ -415,11 +424,13 @@ lemma f_le (n : ℕ) {l : ℝ} (hl : 0 ≤ l) : (((n : ℝ) + 1) * l + 1) / (l +
   rw [div_le_iff₀ (by linarith)]
   nlinarith
 
+omit [DecidableEq ι] in
 /-- `1 ≤ D` for a general matrix: [P1] lem:spec(e), via the eigenvalue product. -/
 lemma one_le_Dfac (n : ℕ) (A : Matrix ι κ ℝ) : 1 ≤ Dfac n A := by
   rw [Dfac_eq_prod]
   exact Finset.one_le_prod₀ fun i _ => one_le_f n (eig_gram_nonneg A i)
 
+omit [DecidableEq ι] in
 /-- `D ≤ (n+1)^k` for a general matrix with `k` columns: [P1] lem:spec(e). -/
 lemma Dfac_le_pow_card (n : ℕ) (A : Matrix ι κ ℝ) :
     Dfac n A ≤ ((n : ℝ) + 1) ^ Fintype.card κ := by
@@ -435,6 +446,7 @@ lemma Dfac_le_pow_card (n : ℕ) (A : Matrix ι κ ℝ) :
   refine (Finset.prod_le_prod₀ h0 h1).trans ?_
   simp
 
+omit [DecidableEq ι] in
 lemma gapSupp_of_lambdaMin (A : Matrix ι κ ℝ) {T : Finset κ} (hT : T.Nonempty) {g : ℝ}
     (hg : g ≤ lambdaMin ((colSub A T)ᵀ * colSub A T)) : GapSupp A T g := by
   have : Nonempty T := hT.to_subtype
@@ -454,6 +466,7 @@ lemma gapSupp_of_lambdaMin (A : Matrix ι κ ℝ) {T : Finset κ} (hT : T.Nonemp
   rw [hdot, hmv]
   exact h
 
+omit [Fintype κ] in
 /-- [P1] lem:spec(e), growth upper bound: `D_T / D_S ≤ (n+1)^{|T|-|S|}` for `S ⊆ T`. -/
 theorem Dfac_ratio_le (n : ℕ) (A : Matrix ι κ ℝ) {S T : Finset κ} (hST : S ⊆ T) :
     Dfac n (colSub A T) / Dfac n (colSub A S) ≤ ((n : ℝ) + 1) ^ (T.card - S.card) := by

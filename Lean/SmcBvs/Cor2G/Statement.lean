@@ -2,7 +2,7 @@ import SmcBvs.ThmS.Statement
 import SmcBvs.Probability.Gaussian
 
 /-!
-# Corollary 2G (`cor:manyG`): non-Gaussian residuals — Lean statement (CP1)
+# Corollary 2G (`cor:manyG`): non-Gaussian residuals: definitions of the Lean statement
 
 Signed text: `Theory_work/Dept/b1/COR2G.md` §A–§B (verbatim from `phase1/PROPOSAL_FINAL.md` §3, SIGNED 2026-12-06 by
 HQ under owner delegation), `Theory_work/LEDGER.md` (rows L-03 … L-07, L-10, L-28 … L-33, L-43, and Notes 3, 5, 6, 7),
@@ -24,6 +24,7 @@ Line-by-line fidelity map and Note 7 non-claims checklist: `Lean/CP1_cor2g.md`.
   `p_ret < 2` or constant response) count as failures in every probability statement.
 * Expectations of nonnegative quantities in `(R1)` and `(R2)` use lower Lebesgue integrals `∫⁻` (Decision L-4), so
   non-integrability evaluates to `∞` and cannot vacuously satisfy an upper bound.
+* Symbols: Lean's `γ`, `η` are the paper's `χ`, `χ′`.
 * No `variable` blocks or hidden instances are used; every hypothesis is explicit in every main theorem.
 * Note 7 non-claims (explicitly NOT claimed here):
   1. no model-size clause `|S| > |S₀^𝒞| + C₁ M` in Part I(i) or Part II(i);
@@ -222,8 +223,8 @@ def FamilyFJ (tr : TruthSeq) (Q : ∀ n, Measure ((Fin (tr.p n) → ℝ) × ℝ)
         (x, tr.trueMean n x + tr.σ n * p.2)
 
 /-! The eight main theorem declarations of Corollary 2G (`cor2g_part1_dist`, `cor2g_part1_select`,
-`cor2g_part2_dist_{fg0,fgh,fj}`, `cor2g_part2_select_{fg0,fgh,fj}`) live with byte-identical CP1 (`33887b1f`)
-signatures in `SmcBvs.Cor2G.Proof` (mirroring `ThmD/Statement.lean` + `ThmD/Proof.lean` and
+`cor2g_part2_dist_{fg0,fgh,fj}`, `cor2g_part2_select_{fg0,fgh,fj}`) are stated and proved in
+`SmcBvs.Cor2G.Proof` (mirroring `ThmD/Statement.lean` + `ThmD/Proof.lean` and
 `ThmS/Statement.lean` + `ThmS/Proof.lean`). -/
 
 end SmcBvs

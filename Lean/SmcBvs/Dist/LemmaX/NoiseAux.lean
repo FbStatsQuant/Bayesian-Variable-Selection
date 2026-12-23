@@ -1,11 +1,10 @@
 import SmcBvs.Dist.LemmaX.Contrast
 
 /-!
-# Lemma X §2 helpers: projections, χ² tails, union bounds (generic; used by `Noise.lean`)
+# Lemma X §2 helpers: noise tails and union bounds (generic)
 
-`projSq`, `Lpop`, `xk` (moved verbatim from `Noise.lean`, same names/namespace) and the generic pieces of
-`noise_prob` (X.md §2 l.108–112): (F1) on `‖Cε‖²` via a contrast basis; (F2) on `‖P_T ε‖²`; (F3) on
-`εᵀ(I − M_S)μ`; the counting bound `Σ_T p^{|T|}`-type union estimate.
+`eC_dot_eq`: `‖Cε‖²` via a contrast basis; `tail_N1`: the Gaussian tail used for (F3), `εᵀ(I − M_S)μ`;
+`choose_mul_exp_le`, `sum_card_le`: the counting bounds of the union estimate (X.md §2 l.108–112).
 -/
 
 noncomputable section
@@ -52,8 +51,8 @@ theorem tail_N1 (hn : 2 ≤ n) {t : ℝ} (ht : 0 < t) :
   have hsub : {ε : Fin n → ℝ | ¬ (|(eC ε ⬝ᵥ eC ε) - ((n : ℝ) - 1)|
         ≤ 2 * Real.sqrt (((n : ℝ) - 1) * t) + 2 * t)} ⊆ (fun z => Uᵀ *ᵥ z) ⁻¹' (Sup ∪ Slo) := by
     intro ε hε
-    simp only [Set.mem_setOf_eq, not_le] at hε
-    simp only [Set.mem_preimage, Set.mem_union, hSup, hSlo, Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq, not_le] at hε
+    simp only [Set.mem_preimage, Set.mem_union, hSup, hSlo, Set.mem_ofPred_eq]
     rw [eC_dot_eq hU1 hU2] at hε
     have hsq : 0 ≤ Real.sqrt (((n : ℝ) - 1) * t) := Real.sqrt_nonneg _
     rcases lt_abs.1 hε with h | h
@@ -84,9 +83,7 @@ theorem sum_card_le {p : ℕ} (hp : 1 ≤ p) (c t : ℝ) (hc : 0 ≤ c) :
     ∑ T : Finset (Fin p), c * Real.exp (-((T.card : ℝ) * (Real.log p + 1) + t))
       ≤ c * Real.exp (-t) * (1 / (1 - Real.exp (-1))) := by
   have hr0 : 0 ≤ Real.exp (-1) := (Real.exp_pos _).le
-  have hr1 : Real.exp (-1) < 1 := by
-    have := Real.exp_lt_exp.2 (by norm_num : (-1 : ℝ) < 0)
-    simpa using this
+  have hr1 : Real.exp (-1) < 1 := by simp
   have hgeom := geom_sum_Ico_le_of_lt_one (m := 0) (n := p + 1) hr0 hr1
   rw [← Finset.range_eq_Ico, pow_zero] at hgeom
   rw [← Finset.powerset_univ, Finset.sum_powerset_apply_card

@@ -4,29 +4,26 @@ import SmcBvs.Thm5.Statement
 /-!
 # Theorem 5, part T: one round at temperature one (Lemmas `A7:stay`, `A7:dom`, `A7:round`)
 
-Paper: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, l.144–158 (inputs (In-1)–(In-3)) and l.172–209
-(Lemmas `A7:stay`, `A7:dom`, `A7:round`), with the consequences used in T(1) (l.221–226) and T(3)
-(l.284–285).
+Paper: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, inputs (In-1)–(In-3) and
+Lemmas `A7:stay`, `A7:dom`, `A7:round`, with the consequences used in T(1) and T(3).
 
 All objects are the concrete kernels of `Thm4/Statement.lean` §9 at fixed valid data `D`, sampler
 settings `ss` and temperature one; `π = piPost D`.
 
 * **(In-1), proposal-marginalised.** `stepMarg D ss φ ℓ` is the state kernel of the step with label `ℓ`
   (for the independence label the recorded proposal `ξ` is summed out; the other labels do not read
-  `ξ`). It is a Markov kernel on `Ω` (`stepMarg_nonneg`, `stepMarg_sum_eq_one`,
-  `stepMarg_eq_zero_of_not_mem`) with detailed balance for `π` at `φ = 1` (`piPost_stepMarg_balance`),
-  hence `π`-invariant (`piPost_stepMarg_invariant`).
+  `ξ`). It is a Markov kernel on `Ω` (`stepMarg_nonneg`, `stepMarg_sum_eq_one`) with detailed
+  balance for `π` at `φ = 1` (`piPost_stepMarg_balance`), hence `π`-invariant (`piPost_stepMarg_invariant`).
 * **Fixed-order path law (In-3).** `pathLaw D ss φ σ x xs` is the product of the scheduled step kernels
   along the path `xs` (zero unless `xs 0 = x`); `sum_Rker_xi_eq`, `sum_Rker_eq_orders` write the round
   record law `Rker` as the uniform mixture (`ordW`) over the orders of the fixed-order path laws.
-* **`A7:stay`.** (a) `stay_fixed`, `stay_fixed_prob` (fixed order), `stay_avg` (order averaged);
+* **`A7:stay`.** (a) `stay_fixed` (fixed order);
   (b) `abs_oProb_sub_indZ_le`.
 * **`A7:dom`.** `dom_step`, `dom_list`, `dirac_compU_le`, `dirac_compU_mean_le` (generic, list
-  compositions `compU`), `steps_dirac_compU_le`, `steps_dirac_compU_mean_le` (the step kernels);
-  `sum_pathL_last` links path sums to `compU`.
-* **`A7:round`.** `markMean` (= `G_σ`), `markMean_nonneg`, `markMean_le_one`, `markMean_at_le`;
-  order-averaged `round_avg_nonneg`, `round_avg_le_one`, `round_avg_at_le`; consequences
-  `round_avg_piPost_le` (`≤ (B+5)δ_z`, T(1)) and `markMean_piPost_div_le` (`≤ (B+5)ρ_z`, T(3)).
+  compositions `compU`).
+* **`A7:round`.** `markMean` (= `G_σ`), `markMean_le_one`, `markMean_at_le`;
+  order-averaged `round_avg_nonneg`, `round_avg_le_one`, `round_avg_at_le`; consequence
+  `round_avg_piPost_le` (`≤ (B+5)δ_z`, T(1)).
 
 The notation `deltaZ`, `rhoZ`, `indZ`, `markRound` is that of `Thm5/Statement.lean`.
 -/
@@ -126,7 +123,7 @@ theorem sum_pathL_leave {X : Type*} [Fintype X] [DecidableEq X] {n : ℕ} (Ps : 
       simp
     · have h' : ∃ i, xs i ≠ x := by
         by_contra hc
-        push_neg at hc
+        push Not at hc
         exact h (funext hc)
       rw [ite_eq_left h', ite_eq_right h]
       ring
@@ -233,13 +230,6 @@ theorem sum_chain_last {X : Type*} [Fintype X] [DecidableEq X] :
           rw [Finset.sum_comm]
           exact Finset.sum_congr rfl fun y _ => Finset.sum_congr rfl fun w _ => by ring
 
-/-- **Path sums to compositions.** `E_x[f(X_n)] = (Dirac(x) P_0 ⋯ P_{n-1})(f)`. -/
-theorem sum_pathL_last {X : Type*} [Fintype X] [DecidableEq X] {n : ℕ} (Ps : Fin n → X → X → ℝ)
-    (x : X) (f : X → ℝ) :
-    ∑ xs, pathL Ps x xs * f (xs (Fin.last n)) = ∑ y, compU (List.ofFn Ps) x y * f y := by
-  rw [sum_pathL_mul Ps x (fun xs => f (xs (Fin.last n)))]
-  exact sum_chain_last n Ps x f
-
 /-! ## 2. Facts on `π` -/
 
 theorem piPost_sum_univ {n p : ℕ} (D : Data n p) (hD : ValidData D) :
@@ -247,11 +237,6 @@ theorem piPost_sum_univ {n p : ℕ} (D : Data n p) (hD : ValidData D) :
   rw [← Finset.sum_subset (subset_univ (Omega D))
     (fun S _ hS => Invariance.piPost_eq_zero_of_not_mem D hD hS)]
   exact Positive.piPost_sum_eq_one D hD
-
-theorem piPost_le_one {n p : ℕ} (D : Data n p) (hD : ValidData D) (S : Finset (Fin p)) :
-    piPost D S ≤ 1 := by
-  rw [← piPost_sum_univ D hD]
-  exact Finset.single_le_sum (fun T _ => Positive.piPost_nonneg D hD T) (mem_univ S)
 
 theorem sum_erase_piPost {n p : ℕ} (D : Data n p) (hD : ValidData D) (z : Finset (Fin p)) :
     ∑ S ∈ univ.erase z, piPost D S = 1 - piPost D z := by
@@ -266,7 +251,7 @@ theorem piPost_le_one_sub {n p : ℕ} (D : Data n p) (hD : ValidData D) {S z : F
 theorem deltaZ_nonneg {n p : ℕ} (D : Data n p) (hD : ValidData D) (z : Finset (Fin p)) :
     0 ≤ deltaZ D z := by
   unfold deltaZ
-  linarith [piPost_le_one D hD z]
+  linarith [Positive.piPost_le_one D hD z]
 
 theorem rhoZ_nonneg {n p : ℕ} (D : Data n p) (hD : ValidData D) (z : Finset (Fin p)) :
     0 ≤ rhoZ D z :=
@@ -283,9 +268,9 @@ theorem deltaZ_le_rhoZ {n p : ℕ} (D : Data n p) (hD : ValidData D) {z : Finset
   have hπ := Positive.piPost_pos_of_mem_Omega D hD hz
   unfold rhoZ
   rw [le_div_iff₀ hπ]
-  exact mul_le_of_le_one_right (deltaZ_nonneg D hD z) (piPost_le_one D hD z)
+  exact mul_le_of_le_one_right (deltaZ_nonneg D hD z) (Positive.piPost_le_one D hD z)
 
-/-- `(1 - π(z)) + π(z) {(B+3)ρ_z + δ_z} ≤ (B+5) δ_z` (paper l.223). -/
+/-- `(1 - π(z)) + π(z) {(B+3)ρ_z + δ_z} ≤ (B+5) δ_z` (T(1)). -/
 theorem round_arith {n p : ℕ} (D : Data n p) (hD : ValidData D) {z : Finset (Fin p)}
     (hz : z ∈ Omega D) (B : ℕ) :
     (1 - piPost D z) + piPost D z * (((B : ℝ) + 3) * rhoZ D z + deltaZ D z) ≤
@@ -293,7 +278,7 @@ theorem round_arith {n p : ℕ} (D : Data n p) (hD : ValidData D) {z : Finset (F
   have e := piPost_mul_rhoZ D hD hz
   have hδ := deltaZ_nonneg D hD z
   have h1 : piPost D z * deltaZ D z ≤ deltaZ D z :=
-    mul_le_of_le_one_left hδ (piPost_le_one D hD z)
+    mul_le_of_le_one_left hδ (Positive.piPost_le_one D hD z)
   have h2 : piPost D z * (((B : ℝ) + 3) * rhoZ D z + deltaZ D z) =
       ((B : ℝ) + 3) * deltaZ D z + piPost D z * deltaZ D z := by
     rw [mul_add, ← e]
@@ -380,13 +365,6 @@ theorem stepMarg_le_one {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Samp
     (ℓ : StepLabel p ss.B) (S S' : Finset (Fin p)) : stepMarg D ss φ ℓ S S' ≤ 1 := by
   rw [← stepMarg_sum_eq_one D hD ss φ ℓ S]
   exact Finset.single_le_sum (fun T _ => stepMarg_nonneg D hD ss φ ℓ S T) (mem_univ S')
-
-theorem stepMarg_eq_zero_of_not_mem {n p : ℕ} (D : Data n p) (hD : ValidData D)
-    (ss : SamplerSettings p) (φ : ℝ) (ℓ : StepLabel p ss.B) {S S' : Finset (Fin p)}
-    (hS : S ∈ Omega D) (hS' : S' ∉ Omega D) : stepMarg D ss φ ℓ S S' = 0 := by
-  rw [stepMarg_eq D hD]
-  exact ((Invariance.toModelSpec D hD ss).stepKer_rev φ _).zero_out S
-    (Invariance.mem_Omega_of_mem D hD ss hS) S' (Invariance.notMem_Omega_of_notMem D hD ss hS')
 
 /-- **(In-1) at temperature one: detailed balance for `π`** (for all models; both sides vanish off `Ω`). -/
 theorem piPost_stepMarg_balance {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
@@ -685,27 +663,6 @@ theorem stay_fixed {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSe
     (fun _k a b => stepMarg_nonneg D hD ss 1 _ a b)
     (fun _k a => stepMarg_sum_eq_one D hD ss 1 _ a) z).trans (exit_sum_le D hD ss hz σ hσ)
 
-/-- **`A7:stay`(a), fixed order, as stated.** All states of the round equal `z` with probability at
-least `1 - (B+3) ρ_z`. -/
-theorem stay_fixed_prob {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
-    {z : Finset (Fin p)} (hz : z ∈ Omega D) (σ : Fin (mStar p ss.B) → Fin (mStar p ss.B))
-    (hσ : Function.Bijective σ) :
-    1 - ((ss.B : ℝ) + 3) * rhoZ D z ≤ pathLaw D ss 1 σ z (fun _ => z) := by
-  have h1 := sum_pathL_leave (fun k => stepMarg D ss 1 (labelOf (σ k)))
-    (fun _k a => stepMarg_sum_eq_one D hD ss 1 _ a) z
-  have h2 := stay_fixed D hD ss hz σ hσ
-  unfold pathLaw at h2 ⊢
-  rw [pathL_const]
-  linarith
-
-/-- **`A7:stay`(a), order averaged.** `∑_ρ R_1(z, ρ) 1{some state of ρ ≠ z} ≤ (B+3) ρ_z`. -/
-theorem stay_avg {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
-    {z : Finset (Fin p)} (hz : z ∈ Omega D) :
-    ∑ ρ : RoundRecord p (mStar p ss.B),
-        Rker D ss 1 z ρ * (if ∃ i, ρ.2.1 i ≠ z then (1 : ℝ) else 0) ≤ ((ss.B : ℝ) + 3) * rhoZ D z :=
-  sum_Rker_le_of_fixed D hD ss 1 z (fun _ xs => if ∃ i, xs i ≠ z then (1 : ℝ) else 0) _
-    (fun σ hσ => stay_fixed D hD ss hz σ hσ)
-
 /-- **`A7:stay`(b).** `|o_j(z, 1) - 1{j ∈ z}| ≤ δ_z` for `z ∈ Ω`. -/
 theorem abs_oProb_sub_indZ_le {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
     {z : Finset (Fin p)} (hz : z ∈ Omega D) (j : Fin p) :
@@ -734,10 +691,6 @@ theorem markRound_le_one {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sam
     (z : Finset (Fin p)) (ρ : RoundRecord p (mStar p ss.B)) : markRound D ss z ρ ≤ 1 :=
   Real.iSup_le (fun j => abs_oProb_sub_indZ_le_one D hD ss z _ j) zero_le_one
 
-/-- The mark of a round record does not read the proposal `ξ`. -/
-theorem markRound_xi {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (z : Finset (Fin p))
-    (ρ : RoundRecord p (mStar p ss.B)) : markRound D ss z ρ = markRound D ss z (ρ.1, ρ.2.1, ∅) := rfl
-
 /-- A round that stays at `z ∈ Ω` (with a bijective order) has mark at most `δ_z` (`A7:stay`(b)). -/
 theorem markRound_const_le {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
     {z : Finset (Fin p)} (hz : z ∈ Omega D) {σ : Fin (mStar p ss.B) → Fin (mStar p ss.B)}
@@ -754,12 +707,6 @@ theorem markRound_const_le {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : S
 def markMean {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (z : Finset (Fin p))
     (σ : Fin (mStar p ss.B) → Fin (mStar p ss.B)) (x : Finset (Fin p)) : ℝ :=
   ∑ xs, pathLaw D ss 1 σ x xs * markRound D ss z (σ, xs, ∅)
-
-theorem markMean_nonneg {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
-    (z : Finset (Fin p)) (σ : Fin (mStar p ss.B) → Fin (mStar p ss.B)) (x : Finset (Fin p)) :
-    0 ≤ markMean D ss z σ x :=
-  Finset.sum_nonneg fun xs _ =>
-    mul_nonneg (pathLaw_nonneg D hD ss 1 σ x xs) (markRound_nonneg D ss z _)
 
 /-- **`A7:round`: `G_σ ≤ 1`.** -/
 theorem markMean_le_one {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
@@ -782,7 +729,7 @@ theorem markMean_at_le {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sampl
     · rw [ite_eq_left h]
       linarith [markRound_le_one D hD ss z (σ, xs, ∅), deltaZ_nonneg D hD z]
     · rw [ite_eq_right h, add_zero]
-      push_neg at h
+      push Not at h
       have hx : xs = fun _ => z := funext h
       subst hx
       exact markRound_const_le D hD ss hz hσ ∅
@@ -795,17 +742,6 @@ theorem markMean_at_le {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sampl
         rw [Finset.sum_congr rfl fun xs _ => mul_add _ _ _, Finset.sum_add_distrib, ← Finset.sum_mul,
           pathLaw_sum_one D hD ss 1 σ z, one_mul]
     _ ≤ ((ss.B : ℝ) + 3) * rhoZ D z + deltaZ D z := by linarith
-
-/-- **`A7:round` consequence (T(3), paper l.284–285).** `π(G_σ) / π(z) ≤ (B+5) ρ_z`. -/
-theorem markMean_piPost_div_le {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
-    {z : Finset (Fin p)} (hz : z ∈ Omega D) (σ : Fin (mStar p ss.B) → Fin (mStar p ss.B))
-    (hσ : Function.Bijective σ) :
-    (∑ x, piPost D x * markMean D ss z σ x) / piPost D z ≤ ((ss.B : ℝ) + 5) * rhoZ D z := by
-  have hπ := Positive.piPost_pos_of_mem_Omega D hD hz
-  have h := (sum_piPost_mul_le D hD z (markMean D ss z σ) _ (markMean_le_one D hD ss z σ)
-    (markMean_at_le D hD ss hz σ hσ)).trans (round_arith D hD hz ss.B)
-  rw [div_le_iff₀ hπ, mul_assoc, mul_comm (rhoZ D z), piPost_mul_rhoZ D hD hz]
-  exact h
 
 /-- The order-averaged mark of a round from `x` is nonnegative. -/
 theorem round_avg_nonneg {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
@@ -826,7 +762,7 @@ theorem round_avg_at_le {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Samp
   sum_Rker_le_of_fixed D hD ss 1 z (fun σ xs => markRound D ss z (σ, xs, ∅)) _
     (fun σ hσ => markMean_at_le D hD ss hz σ hσ)
 
-/-- **`A7:round` consequence (T(1), paper l.221–226).** A round started from `π` has mean mark at most
+/-- **`A7:round` consequence (T(1)).** A round started from `π` has mean mark at most
 `(B+5) δ_z`. -/
 theorem round_avg_piPost_le {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
     {z : Finset (Fin p)} (hz : z ∈ Omega D) :
@@ -835,42 +771,5 @@ theorem round_avg_piPost_le {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : 
     (round_arith D hD hz ss.B)
 
 /-! ## 7. `A7:dom` for the step kernels (the form used by the first-visit argument of T(3)) -/
-
-/-- Every step kernel at temperature one is nonnegative and `π`-invariant. -/
-theorem stepMarg_dom_hyp {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
-    (Ps : List (Finset (Fin p) → Finset (Fin p) → ℝ))
-    (hPs : ∀ P ∈ Ps, ∃ ℓ : StepLabel p ss.B, P = stepMarg D ss 1 ℓ) :
-    ∀ P ∈ Ps, (∀ a b, 0 ≤ P a b) ∧ ∀ y, ∑ x, piPost D x * P x y = piPost D y := by
-  intro P hP
-  obtain ⟨ℓ, rfl⟩ := hPs P hP
-  exact ⟨stepMarg_nonneg D hD ss 1 ℓ, piPost_stepMarg_invariant D hD ss ℓ⟩
-
-/-- **`A7:dom` for scheduled steps.** `(Dirac(z) P_{ℓ_1} ⋯ P_{ℓ_k})(y) ≤ π(y)/π(z)` (any `k ≥ 0`). -/
-theorem steps_dirac_compU_le {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
-    {z : Finset (Fin p)} (hz : z ∈ Omega D) (Ps : List (Finset (Fin p) → Finset (Fin p) → ℝ))
-    (hPs : ∀ P ∈ Ps, ∃ ℓ : StepLabel p ss.B, P = stepMarg D ss 1 ℓ) (y : Finset (Fin p)) :
-    compU Ps z y ≤ piPost D y / piPost D z :=
-  dirac_compU_le (piPost D) (Positive.piPost_nonneg D hD) (Positive.piPost_pos_of_mem_Omega D hD hz)
-    Ps (stepMarg_dom_hyp D hD ss Ps hPs) y
-
-/-- **`A7:dom` for scheduled steps, tested.** `(Dirac(z) P_{ℓ_1} ⋯ P_{ℓ_k})(G) ≤ π(G)/π(z)`, `G ≥ 0`. -/
-theorem steps_dirac_compU_mean_le {n p : ℕ} (D : Data n p) (hD : ValidData D)
-    (ss : SamplerSettings p) {z : Finset (Fin p)} (hz : z ∈ Omega D)
-    (Ps : List (Finset (Fin p) → Finset (Fin p) → ℝ))
-    (hPs : ∀ P ∈ Ps, ∃ ℓ : StepLabel p ss.B, P = stepMarg D ss 1 ℓ) (G : Finset (Fin p) → ℝ)
-    (hG : ∀ y, 0 ≤ G y) :
-    ∑ y, compU Ps z y * G y ≤ (∑ y, piPost D y * G y) / piPost D z :=
-  dirac_compU_mean_le (piPost D) (Positive.piPost_nonneg D hD)
-    (Positive.piPost_pos_of_mem_Omega D hD hz) Ps (stepMarg_dom_hyp D hD ss Ps hPs) G hG
-
-/-- **The step that T(3) uses** (paper l.281–285): from `z` at time `s`, run any scheduled steps, then a
-measured round with order `σ`; the mean mark is at most `(B+5) ρ_z`. -/
-theorem steps_then_round_le {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
-    {z : Finset (Fin p)} (hz : z ∈ Omega D) (Ps : List (Finset (Fin p) → Finset (Fin p) → ℝ))
-    (hPs : ∀ P ∈ Ps, ∃ ℓ : StepLabel p ss.B, P = stepMarg D ss 1 ℓ)
-    (σ : Fin (mStar p ss.B) → Fin (mStar p ss.B)) (hσ : Function.Bijective σ) :
-    ∑ y, compU Ps z y * markMean D ss z σ y ≤ ((ss.B : ℝ) + 5) * rhoZ D z :=
-  (steps_dirac_compU_mean_le D hD ss hz Ps hPs _ (markMean_nonneg D hD ss z σ)).trans
-    (markMean_piPost_div_le D hD ss hz σ hσ)
 
 end SmcBvs.T5.Round

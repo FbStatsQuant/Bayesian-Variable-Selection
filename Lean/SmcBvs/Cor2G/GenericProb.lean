@@ -15,17 +15,11 @@ Contents (all fully proved, no placeholders and no new axioms):
 * **Nets**: `exists_sphere_net` (volumetric `(1 + 2/ρ)^d` bound),
   `sym_quad_le_of_quarter_net`, `vec_norm_le_of_half_net`.
 * **Hoeffding**: `hoeffding_mgf` (lemma), `hoeffding_iid_tail` (inequality).
-* **Gamma**: `gamma_bounds` (`e^{-1/2} √z z^z e^{-z} ≤ Γ(z+1) ≤ 8 √z z^z e^{-z}`, `z ≥ 1`),
-  `log_one_add_sub_ge` (`-u² ≤ log(1+u) - u` for `|u| ≤ 1/2`).
-* **Householder**: `householderMat`, `householderMat_orth`, `householderMat_mulVec`,
-  `measurable_householderMat`.
+* **Gamma**: `gamma_bounds` (`e^{-1/2} √z z^z e^{-z} ≤ Γ(z+1) ≤ 8 √z z^z e^{-z}`, `z ≥ 1`).
 
 The i.i.d. tails are stated for `Measure.pi (fun _ : Fin n => μ)`; they go through the generic
 Chernoff bound `pi_sum_ge_le` (Fubini for products, `integral_fintype_prod_eq_pow`).
 -/
-
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 open MeasureTheory ProbabilityTheory Real Set Matrix
@@ -59,7 +53,7 @@ lemma gp_logAux_mono :
       simp
     rw [hd.deriv]
     have hpos : 0 < 1 + s := by linarith
-    have : 1 / (1 + s) - 1 + s = s ^ 2 / (1 + s) := by field_simp <;> ring
+    have : 1 / (1 + s) - 1 + s = s ^ 2 / (1 + s) := by field_simp; ring
     rw [this]
     positivity
 
@@ -104,10 +98,10 @@ lemma gp_log_one_add_le_quarter {u : ℝ} (hu1 : -1 < u) (hu : u ≤ 1) :
           have := (((hasDerivAt_id s).const_add 1).log h1).sub (hasDerivAt_id s)
             |>.add ((hasDerivAt_pow 2 s).div_const 4)
           refine HasDerivAt.congr_deriv this ?_
-          (try simp only [id]) <;> (try norm_num) <;> (try field_simp) <;> ring
+          (try simp only [id]); (try norm_num); (try field_simp); ring
         rw [hd.deriv]
         have hpos : 0 < 1 + s := by linarith [hs.1]
-        have : 1 / (1 + s) - 1 + s / 2 = s * (s - 1) / (2 * (1 + s)) := by field_simp <;> ring
+        have : 1 / (1 + s) - 1 + s / 2 = s * (s - 1) / (2 * (1 + s)) := by field_simp; ring
         rw [this]
         apply div_nonpos_of_nonpos_of_nonneg _ (by positivity)
         exact mul_nonpos_of_nonneg_of_nonpos hs.1.le (by linarith [hs.2])
@@ -137,7 +131,7 @@ lemma gp_log_one_add_le_three_quarter {u : ℝ} (hu : 1 ≤ u) :
         have := (((hasDerivAt_id s).const_mul 3).div_const 4).sub
           (((hasDerivAt_id s).const_add 1).log h1)
         refine HasDerivAt.congr_deriv this ?_
-        (try simp only [id]) <;> (try norm_num) <;> (try field_simp) <;> ring
+        (try simp only [id]); (try norm_num)
       rw [hd.deriv]
       have hpos : 0 < 1 + s := by linarith
       have : 1 / (1 + s) ≤ 1 / 2 := by
@@ -150,55 +144,6 @@ lemma gp_log_one_add_le_three_quarter {u : ℝ} (hu : 1 ≤ u) :
     norm_num at this ⊢
     linarith
   linarith
-
-/-- (`COR2G.md` §5.3) For `|u| ≤ 1/2`: `-u² ≤ log (1 + u) - u`. -/
-theorem log_one_add_sub_ge {u : ℝ} (hu : |u| ≤ 1 / 2) : -u ^ 2 ≤ Real.log (1 + u) - u := by
-  have hu' := abs_le.mp hu
-  -- `k s = log (1+s) - s + s²`, derivative `s (1 + 2 s)/(1 + s)`
-  have hderiv : ∀ s : ℝ, -1 < s → HasDerivAt (fun s : ℝ => Real.log (1 + s) - s + s ^ 2)
-      (s * (1 + 2 * s) / (1 + s)) s := by
-    intro s hs
-    have h1 : (1 + s) ≠ 0 := by linarith
-    have := (((hasDerivAt_id s).const_add 1).log h1).sub (hasDerivAt_id s)
-      |>.add (hasDerivAt_pow 2 s)
-    refine HasDerivAt.congr_deriv this ?_
-    (try simp only [id]) <;> (try norm_num) <;> (try field_simp) <;> ring
-  rcases le_or_gt 0 u with h0 | h0
-  · have hmono : MonotoneOn (fun s : ℝ => Real.log (1 + s) - s + s ^ 2) (Icc 0 (1 / 2)) := by
-      apply monotoneOn_of_deriv_nonneg (convex_Icc 0 (1 / 2))
-      · intro s hs
-        exact (hderiv s (by linarith [hs.1])).continuousAt.continuousWithinAt
-      · intro s hs
-        rw [interior_Icc] at hs
-        exact (hderiv s (by linarith [hs.1])).differentiableAt.differentiableWithinAt
-      · intro s hs
-        rw [interior_Icc] at hs
-        rw [(hderiv s (by linarith [hs.1])).deriv]
-        have : 0 < 1 + s := by linarith [hs.1]
-        have : 0 ≤ 1 + 2 * s := by linarith [hs.1]
-        have : 0 ≤ s := hs.1.le
-        positivity
-    have := hmono (left_mem_Icc.mpr (by norm_num)) ⟨h0, hu'.2⟩ h0
-    simp only [add_zero, Real.log_one, sub_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
-      zero_pow] at this
-    linarith
-  · have hanti : AntitoneOn (fun s : ℝ => Real.log (1 + s) - s + s ^ 2) (Icc (-(1 / 2)) 0) := by
-      apply antitoneOn_of_deriv_nonpos (convex_Icc (-(1 / 2)) 0)
-      · intro s hs
-        exact (hderiv s (by linarith [hs.1])).continuousAt.continuousWithinAt
-      · intro s hs
-        rw [interior_Icc] at hs
-        exact (hderiv s (by linarith [hs.1])).differentiableAt.differentiableWithinAt
-      · intro s hs
-        rw [interior_Icc] at hs
-        rw [(hderiv s (by linarith [hs.1])).deriv]
-        have hp : 0 < 1 + s := by linarith [hs.1]
-        apply div_nonpos_of_nonpos_of_nonneg _ hp.le
-        exact mul_nonpos_of_nonpos_of_nonneg hs.2.le (by linarith [hs.1])
-    have := hanti ⟨hu'.1, h0.le⟩ (right_mem_Icc.mpr (by norm_num)) h0.le
-    simp only [add_zero, Real.log_one, sub_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
-      zero_pow] at this
-    linarith
 
 /-- `e^u ≤ 1 + u + u² e^{|u|}` for every real `u`. -/
 lemma gp_exp_le_quad (u : ℝ) : Real.exp u ≤ 1 + u + u ^ 2 * Real.exp |u| := by
@@ -283,7 +228,7 @@ lemma pi_abs_sum_ge_le {μ : Measure Ω} [IsProbabilityMeasure μ] {Y : Ω → �
   have hsub : {ω : Fin n → Ω | t ≤ |∑ i, Y (ω i)|} ⊆
       {ω | t ≤ ∑ i, Y (ω i)} ∪ {ω | t ≤ ∑ i, -Y (ω i)} := by
     intro ω hω
-    simp only [Set.mem_setOf_eq, Set.mem_union] at hω ⊢
+    simp only [Set.mem_ofPred_eq, Set.mem_union] at hω ⊢
     rw [Finset.sum_neg_distrib]
     exact le_abs.mp hω
   have h1 := pi_sum_ge_le hs hp hKp n t
@@ -303,7 +248,7 @@ lemma gp_mean_set_eq {α : Type*} {n : ℕ} (hn : 1 ≤ n) (τ : ℝ) (S : α �
     {ω | τ ≤ |(n : ℝ)⁻¹ * S ω|} = {ω | (n : ℝ) * τ ≤ |S ω|} := by
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn
   ext ω
-  simp only [Set.mem_setOf_eq, abs_mul, abs_inv, Nat.abs_cast]
+  simp only [Set.mem_ofPred_eq, abs_mul, abs_inv, Nat.abs_cast]
   rw [inv_mul_eq_div, le_div_iff₀ hn', mul_comm]
 
 end Chernoff
@@ -406,7 +351,7 @@ theorem subg_sq_mgf_quarter {μ : Measure Ω} [IsProbabilityMeasure μ] {X : Ω 
   have hc0 : 0 < c := by linarith
   have h := subg_sq_mgf hX hc hmgf (lam := 1 / (4 * c ^ 2)) (by positivity) (by
     rw [div_lt_div_iff₀ (by positivity) (by positivity)]; nlinarith [sq_nonneg c, pow_pos hc0 2])
-  have e0 : 2 * (1 / (4 * c ^ 2)) * c ^ 2 = 1 / 2 := by field_simp <;> ring
+  have e0 : 2 * (1 / (4 * c ^ 2)) * c ^ 2 = 1 / 2 := by field_simp; ring
   have e1 : (1 - 2 * (1 / (4 * c ^ 2)) * c ^ 2) = 2⁻¹ := by rw [e0]; norm_num
   have e2 : ((2 : ℝ)⁻¹) ^ (-(1 : ℝ) / 2) = Real.sqrt 2 := by
     rw [Real.inv_rpow (by norm_num), ← Real.rpow_neg (by norm_num), Real.sqrt_eq_rpow]
@@ -481,7 +426,7 @@ lemma gp_sq_pointwise {c : ℝ} (hc : 1 ≤ c) {lam : ℝ} (hl : |lam| ≤ 1 / (
   set u := A / (5 * c ^ 2) with hu
   have hu0 : 0 ≤ u := by positivity
   have hqu := Real.quadratic_le_exp_of_nonneg hu0
-  have hA2 : A ^ 2 = 25 * c ^ 4 * u ^ 2 := by rw [hu]; field_simp <;> ring
+  have hA2 : A ^ 2 = 25 * c ^ 4 * u ^ 2 := by rw [hu]; field_simp; ring
   have hpoly : (A - 1) ^ 2 ≤ 51 * c ^ 4 * Real.exp u := by
     have h1 : (A - 1) ^ 2 ≤ A ^ 2 + 1 := by nlinarith
     have h2 : u ^ 2 ≤ 2 * Real.exp u := by nlinarith
@@ -494,8 +439,8 @@ lemma gp_sq_pointwise {c : ℝ} (hc : 1 ≤ c) {lam : ℝ} (hl : |lam| ≤ 1 / (
   have hsum : Real.exp u * Real.exp (A / (320 * c ^ 2)) ≤ Real.exp (A / (4 * c ^ 2)) := by
     rw [← Real.exp_add]
     apply Real.exp_le_exp.mpr
-    have e1 : u + A / (320 * c ^ 2) = (65 / 320) * (A / c ^ 2) := by rw [hu]; field_simp <;> ring
-    have e2 : A / (4 * c ^ 2) = (80 / 320) * (A / c ^ 2) := by field_simp <;> ring
+    have e1 : u + A / (320 * c ^ 2) = (65 / 320) * (A / c ^ 2) := by rw [hu]; field_simp; ring
+    have e2 : A / (4 * c ^ 2) = (80 / 320) * (A / c ^ 2) := by field_simp; ring
     rw [e1, e2]
     nlinarith
   calc (A - 1) ^ 2 * Real.exp (|lam * (A - 1)|)
@@ -640,7 +585,7 @@ theorem hoeffding_iid_tail {μ : Measure Ω} [IsProbabilityMeasure μ] {Y : Ω �
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · have : {ω : Fin 0 → Ω | τ ≤ |∑ i : Fin 0, (Y (ω i) - m)|} = ∅ := by
       ext ω
-      simp only [Finset.univ_eq_empty, Finset.sum_empty, abs_zero, Set.mem_setOf_eq,
+      simp only [Finset.univ_eq_empty, Finset.sum_empty, abs_zero, Set.mem_ofPred_eq,
         Set.mem_empty_iff_false, iff_false, not_le]
       exact hτ
     rw [this, measure_empty]
@@ -771,7 +716,7 @@ lemma gp_exists_net {ε : ℝ} (hε : 0 < ε) :
   refine ⟨N, hN.1, ?_, gp_card_separated_le hε N hN.1 hN.2⟩
   intro x hx
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hxN : x ∉ N := fun h => by
     have := hcon x h; simp at this; linarith
   have hgood : good (insert x N) := by
@@ -802,12 +747,12 @@ lemma gp_dot_self_nonneg (v : Fin d → ℝ) : 0 ≤ v ⬝ᵥ v :=
 lemma gp_euc_norm_sq (v : Fin d → ℝ) :
     ‖(WithLp.toLp 2 v : EuclideanSpace ℝ (Fin d))‖ ^ 2 = v ⬝ᵥ v := by
   rw [EuclideanSpace.norm_eq, Real.sq_sqrt (Finset.sum_nonneg fun i _ => sq_nonneg _)]
-  simp only [PiLp.toLp_apply, Real.norm_eq_abs, sq_abs, dotProduct]
+  simp only [Real.norm_eq_abs, sq_abs, dotProduct]
   exact Finset.sum_congr rfl fun i _ => sq (v i)
 
 /-- **Spherical nets** (`COR2G.md` §1.1): for `ρ ∈ (0,1)` the unit sphere of `ℝ^d` (Euclidean
 norm, `u ⬝ᵥ u = 1`) has a `ρ`-net of at most `(1 + 2/ρ)^d` unit vectors. -/
-theorem exists_sphere_net (d : ℕ) {ρ : ℝ} (hρ0 : 0 < ρ) (hρ1 : ρ < 1) :
+theorem exists_sphere_net (d : ℕ) {ρ : ℝ} (hρ0 : 0 < ρ) (_hρ1 : ρ < 1) :
     ∃ N : Finset (Fin d → ℝ), (∀ a ∈ N, a ⬝ᵥ a = 1) ∧ ((N.card : ℝ) ≤ (1 + 2 / ρ) ^ d) ∧
       ∀ u : Fin d → ℝ, u ⬝ᵥ u = 1 → ∃ a ∈ N, (u - a) ⬝ᵥ (u - a) ≤ ρ ^ 2 := by
   classical
@@ -1161,95 +1106,6 @@ end GammaBounds
 section Householder
 
 variable {d : ℕ} [NeZero d]
-
-/-- `u = τ - √(τ ⬝ τ) e₀`, the Householder vector sending `τ` to `‖τ‖ e₀`. -/
-def householderVec (τ : Fin d → ℝ) : Fin d → ℝ :=
-  τ - Real.sqrt (τ ⬝ᵥ τ) • (Pi.single 0 1 : Fin d → ℝ)
-
-open Classical in
-/-- The Householder reflection `R_τ` of `COR2G.md` §5.1: `I` if `τ = √(τ ⬝ τ) e₀` (including
-`τ = 0`), and `I - 2 u uᵀ/(u ⬝ u)` with `u = τ - √(τ ⬝ τ) e₀` otherwise. -/
-def householderMat (τ : Fin d → ℝ) : Matrix (Fin d) (Fin d) ℝ :=
-  if τ = Real.sqrt (τ ⬝ᵥ τ) • (Pi.single 0 1 : Fin d → ℝ) then 1
-  else 1 - (2 / (householderVec τ ⬝ᵥ householderVec τ)) •
-    vecMulVec (householderVec τ) (householderVec τ)
-
-lemma householderVec_ne_zero {τ : Fin d → ℝ}
-    (h : ¬ τ = Real.sqrt (τ ⬝ᵥ τ) • (Pi.single 0 1 : Fin d → ℝ)) : householderVec τ ≠ 0 := by
-  intro h0
-  apply h
-  unfold householderVec at h0
-  exact sub_eq_zero.mp h0
-
-/-- `R_τ` is orthogonal: `R_τᵀ R_τ = I`. -/
-theorem householderMat_orth (τ : Fin d → ℝ) : (householderMat τ)ᵀ * householderMat τ = 1 := by
-  unfold householderMat
-  split_ifs with h
-  · simp
-  · have hu0 := householderVec_ne_zero h
-    set u := householderVec τ with hu
-    have hq : u ⬝ᵥ u ≠ 0 := fun h0 => hu0 (dotProduct_self_eq_zero.mp h0)
-    have hPP : vecMulVec u u * vecMulVec u u = (u ⬝ᵥ u) • vecMulVec u u := by
-      rw [vecMulVec_mul_vecMulVec]
-      ext i j
-      simp only [vecMulVec_apply, Matrix.smul_apply, Pi.smul_apply, smul_eq_mul]
-      ring
-    rw [transpose_sub, transpose_one, transpose_smul, transpose_vecMulVec]
-    simp only [sub_mul, mul_sub, one_mul, mul_one, Matrix.smul_mul, Matrix.mul_smul, hPP,
-      smul_smul]
-    have hc2 : 2 / (u ⬝ᵥ u) * (u ⬝ᵥ u) = 2 := div_mul_cancel₀ 2 hq
-    ext i j
-    simp only [Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul]
-    linear_combination (2 / (u ⬝ᵥ u) * vecMulVec u u i j) * hc2
-
-/-- `R_τ τ = √(τ ⬝ τ) e₀`. -/
-theorem householderMat_mulVec (τ : Fin d → ℝ) :
-    householderMat τ *ᵥ τ = Real.sqrt (τ ⬝ᵥ τ) • (Pi.single 0 1 : Fin d → ℝ) := by
-  unfold householderMat
-  split_ifs with h
-  · rw [one_mulVec]; exact h
-  · have hu0 := householderVec_ne_zero h
-    have hs2 : Real.sqrt (τ ⬝ᵥ τ) * Real.sqrt (τ ⬝ᵥ τ) = τ ⬝ᵥ τ :=
-      Real.mul_self_sqrt (gp_dot_self_nonneg τ)
-    have hee : (Pi.single 0 1 : Fin d → ℝ) ⬝ᵥ (Pi.single 0 1 : Fin d → ℝ) = 1 := by
-      rw [single_dotProduct]; simp
-    have heτ : (Pi.single 0 1 : Fin d → ℝ) ⬝ᵥ τ = τ 0 := by rw [single_dotProduct, one_mul]
-    have hτe : τ ⬝ᵥ (Pi.single 0 1 : Fin d → ℝ) = τ 0 := by rw [dotProduct_comm, heτ]
-    have huτ : householderVec τ ⬝ᵥ τ = τ ⬝ᵥ τ - Real.sqrt (τ ⬝ᵥ τ) * τ 0 := by
-      rw [householderVec, sub_dotProduct, smul_dotProduct, heτ, smul_eq_mul]
-    have huu : householderVec τ ⬝ᵥ householderVec τ = 2 * (householderVec τ ⬝ᵥ τ) := by
-      rw [huτ]
-      unfold householderVec
-      simp only [sub_dotProduct, dotProduct_sub, smul_dotProduct, dotProduct_smul, smul_eq_mul,
-        hee, heτ, hτe]
-      linear_combination hs2
-    have hq : householderVec τ ⬝ᵥ householderVec τ ≠ 0 :=
-      fun h0 => hu0 (dotProduct_self_eq_zero.mp h0)
-    have huτ0 : householderVec τ ⬝ᵥ τ ≠ 0 := by
-      intro h0; apply hq; rw [huu, h0, mul_zero]
-    rw [sub_mulVec, one_mulVec, smul_mulVec, vecMulVec_mulVec, op_smul_eq_smul, smul_smul, huu]
-    have hc : 2 / (2 * (householderVec τ ⬝ᵥ τ)) * (householderVec τ ⬝ᵥ τ) = 1 := by
-      field_simp
-    rw [hc, one_smul]
-    unfold householderVec
-    abel
-
-/-- `τ ↦ R_τ` is measurable. -/
-theorem measurable_householderMat :
-    Measurable (householderMat : (Fin d → ℝ) → Matrix (Fin d) (Fin d) ℝ) := by
-  have hc : Continuous fun τ : Fin d → ℝ => Real.sqrt (τ ⬝ᵥ τ) • (Pi.single 0 1 : Fin d → ℝ) := by
-    simp only [dotProduct]
-    fun_prop
-  have hset : MeasurableSet
-      {τ : Fin d → ℝ | τ = Real.sqrt (τ ⬝ᵥ τ) • (Pi.single 0 1 : Fin d → ℝ)} :=
-    (isClosed_eq continuous_id hc).measurableSet
-  unfold householderMat
-  refine Measurable.ite hset measurable_const ?_
-  apply Measurable.of_eval_matrix
-  intro i j
-  simp only [Matrix.sub_apply, Matrix.smul_apply, vecMulVec_apply, smul_eq_mul, householderVec,
-    dotProduct, Pi.sub_apply, Pi.smul_apply]
-  fun_prop
 
 end Householder
 

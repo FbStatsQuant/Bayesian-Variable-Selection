@@ -2,12 +2,13 @@ import SmcBvs.Thm5.Statement
 import SmcBvs.Thm5.MeasurableRun
 import SmcBvs.Thm5.SelectionInput
 import SmcBvs.Thm4.Positive
+import SmcBvs.Thm5.Round
 
 /-!
-# Theorem 5, module C2: Lemma `A7:lemM` ("One island") and its uses in Part T
+# Theorem 5: Lemma `A7:lemM` ("One island") and its uses in Part T
 
-Paper: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, readings (R-B), (R-C) (l.45–50), Lemma `A7:lemM`
-(l.52–89), "Where Lemma A7:lemM is used" (l.110–124), "The target" (l.126–135), fact (E7) (l.375).
+Paper: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, readings (R-B), (R-C), Lemma `A7:lemM`,
+"Where Lemma A7:lemM is used", "The target", fact (E7).
 
 ## Contents (namespace `SmcBvs.T5`)
 * **Lemma M, abstract (nonnegative form).** `lemM`: for `X` independent of one stream `Y`, a jointly measurable
@@ -16,11 +17,11 @@ Paper: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, readings (R-B), (R-C) (l.4
   `lemM_sum_le`, `lemM_sum_measure_le` are (b) (several islands, one at a time; nothing on the joint law of the
   streams), the latter in the capped outer-measure form `P(F ∩ X⁻¹ A) ≤ ∫_{X⁻¹ A} min{1, ∑_r h̄_r(X)}`.
 * **The joint experiment.** `runX E ω = (Dat ω, Cal ω, Deliv ω)`; `launchSet E` with `E.launch = runX E ⁻¹' launchSet E`
-  (`launch_eq_preimage`, `measurableSet_launchSet`); `lemM_run`, `lemM_run_le` = Lemma M and (a) for `RunLaw`, with
-  `λ_r` the law of island `r`'s stream (an i.i.d. `U[0,1)` stream by `RunLaw.iid`).
+  (`launch_eq_preimage`, `measurableSet_launchSet`); `λ_r` is the law of island `r`'s
+  stream (an i.i.d. `U[0,1)` stream by `RunLaw.iid`).
 * **Data-dependent settings and target.** `measurable_of_param` (countable parameter with measurable fibres),
   `countable_samplerSettings`, `measurable_run_ssOf` ("the run quantity with `ss = ssOf D` is jointly measurable in
-  `(D, c, u)`"); the target enters through module C1's statements with `zOf`.
+  `(D, c, u)`"); the target enters through the statements of `Thm5/MeasurableRun.lean` with `zOf`.
 * **Ready-to-use instances for Part T.** The fixed-data bounds of `thm_bridge_T1`–`T3` are hypotheses
   (`HypT1Avg`, `HypT1Pool`, `HypT1MeanWe`, `HypT1MeanD`, `HypT1Markov`, `HypT2Pos`, `HypT2Abs`, `HypT3U`), each
   literally one conjunct of a main at `P = Ps`, `U = E.U` and frozen `(D, ss, c, z)` with `z ∈ Ω`. The instances
@@ -28,13 +29,12 @@ Paper: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, readings (R-B), (R-C) (l.4
   `inst_T2_abs` (iv), `inst_T2_D` (v). The pooled ones (ii), (iii), (v) are assembled from a pointwise Step-0 lemma
   (`T1pool_one_le`, `T3U_ofReal_eq`, `T2D_one_le`) and a capped conditional bound at one launch value
   (`T1pool_point`, `T3U_point`, `T2D_point`), with the island terms `OneIsland.gWe`, `gU`, `gD`.
-* **Limit forms** with (E7): `null_T1_island`, `null_T1_pool`, `null_T3_U` under `LaunchConc` and `B ≤ 16` on launch;
-  the part `𝓛 ∩ {z ∉ Ω}` lies in `{δ_z > 1/2}` (`launch_le_good`, D-T5-5); `launchNull_of_cap` is the (E7) step.
+The limit forms with (E7), under `LaunchConc` and `B ≤ 16` on launch, are in `Thm5/LargeSample.lean`.
 
 ## Conventions
 * `λ_r = Ps.map (U · r)`, the law of island `r`'s stream (no canonical product measure is needed: the fixed-data
   bounds are applied on `(Ps, E.U)` at frozen `(D, ss, c, z)`, which is an i.i.d. stream space by `RunLaw.iid`).
-* Only the nonnegative form of the lemma is formalised (the only form used, `A7` l.84–86).
+* The lemma is stated and proved for nonnegative `g`, as in the paper.
 -/
 
 noncomputable section
@@ -126,7 +126,7 @@ theorem measure_le_capped {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace 
   have m2 : MeasurableSet (A ∩ {x | G x < 1}) := hA.inter (measurableSet_lt hG measurable_const)
   have hU : X ⁻¹' A = X ⁻¹' (A ∩ {x | 1 ≤ G x}) ∪ X ⁻¹' (A ∩ {x | G x < 1}) := by
     ext ω
-    simp only [Set.mem_preimage, Set.mem_union, Set.mem_inter_iff, Set.mem_setOf_eq]
+    simp only [Set.mem_preimage, Set.mem_union, Set.mem_inter_iff, Set.mem_ofPred_eq]
     constructor
     · intro h
       rcases le_or_gt 1 (G (X ω)) with h' | h'
@@ -210,11 +210,6 @@ theorem measurable_runX {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {Ps : 
     {E : RunSetup n p R Ω'} (hLaw : RunLaw Ps E) : Measurable (runX E) :=
   hLaw.meas_dat.prodMk (hLaw.meas_cal.prodMk hLaw.meas_deliv)
 
-theorem measurableSet_launch {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {Ps : Measure Ω'}
-    {E : RunSetup n p R Ω'} (hLaw : RunLaw Ps E) : MeasurableSet E.launch := by
-  rw [launch_eq_preimage]
-  exact measurable_runX hLaw (measurableSet_launchSet hLaw)
-
 theorem measurable_stream {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {Ps : Measure Ω'}
     {E : RunSetup n p R Ω'} (hLaw : RunLaw Ps E) (r : Fin R) : Measurable fun ω => E.U ω r :=
   measurable_pi_iff.2 (hLaw.iid r).1
@@ -230,30 +225,6 @@ theorem measurableSet_goodSet {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] 
       (measurableSet_setOfPred.1 (measurableSet_mem_Omega (n := n) S)).comp measurable_fst
   unfold goodSet
   exact (measurableSet_launchSet hLaw).inter (measurableSet_setOfPred.2 h3)
-
-/-- **Lemma `A7:lemM` for the joint experiment**, island `r`, with `λ_r = law of U^r` (an i.i.d. `U[0,1)` stream
-by `RunLaw.iid`, independent of `X` by `RunLaw.indep`). -/
-theorem lemM_run {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {Ps : Measure Ω'} {E : RunSetup n p R Ω'}
-    (hLaw : RunLaw Ps E) (r : Fin R) {g : Data n p × Calib × Bool → (ℕ → ℝ) → ℝ≥0∞}
-    (hg : Measurable (Function.uncurry g)) :
-    Measurable (fun x => ∫⁻ y, g x y ∂(Ps.map fun ω => E.U ω r)) ∧
-      ∀ A, MeasurableSet A →
-        ∫⁻ ω in runX E ⁻¹' A, g (runX E ω) (E.U ω r) ∂Ps =
-          ∫⁻ ω in runX E ⁻¹' A, (∫⁻ y, g (runX E ω) y ∂(Ps.map fun ω => E.U ω r)) ∂Ps := by
-  have := hLaw.prob
-  exact lemM Ps (measurable_runX hLaw) (measurable_stream hLaw r) (hLaw.indep r) hg
-
-/-- **Lemma `A7:lemM`(a) on the launch event**: a pointwise bound `ḡ(x) ≤ h(x)` on launch values (valid data in
-the branch, delivered calibration) gives `∫_𝓛 g(X, U^r) ≤ ∫_𝓛 h(X)`. -/
-theorem lemM_run_le {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {Ps : Measure Ω'} {E : RunSetup n p R Ω'}
-    (hLaw : RunLaw Ps E) (r : Fin R) {g : Data n p × Calib × Bool → (ℕ → ℝ) → ℝ≥0∞}
-    (hg : Measurable (Function.uncurry g)) {h : Data n p × Calib × Bool → ℝ≥0∞}
-    (hb : ∀ x ∈ launchSet E, ∫⁻ y, g x y ∂(Ps.map fun ω => E.U ω r) ≤ h x) :
-    ∫⁻ ω in E.launch, g (runX E ω) (E.U ω r) ∂Ps ≤ ∫⁻ ω in E.launch, h (runX E ω) ∂Ps := by
-  have := hLaw.prob
-  rw [launch_eq_preimage]
-  exact lemM_le Ps (measurable_runX hLaw) (measurable_stream hLaw r) (hLaw.indep r) hg
-    (measurableSet_launchSet hLaw) hb
 
 /-- The law of island `r`'s stream integrates a measurable function of the stream as `Ps` does. -/
 theorem lintegral_map_stream {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {Ps : Measure Ω'}
@@ -282,7 +253,7 @@ theorem countable_samplerSettings (p : ℕ) : Countable (SamplerSettings p) := b
   obtain rfl : b = b' := funext fun j => Fin.ext (congrFun hb j)
   rfl
 
-/-- **The run quantity with `ss = ssOf D` is jointly measurable in `(D, c, u)`** (paper l.91–108: countably many
+/-- **The run quantity with `ss = ssOf D` is jointly measurable in `(D, c, u)`** (countably many
 pieces with fixed settings, each handled by module C1). -/
 theorem measurable_run_ssOf {n p : ℕ} {γ : Type*} [MeasurableSpace γ] (ssOf : Data n p → SamplerSettings p)
     (hss : ∀ ss, MeasurableSet {D : Data n p | ssOf D = ss})
@@ -335,48 +306,6 @@ theorem sum_const_ofReal (R : ℕ) (c : ℝ) :
     ∑ _r : Fin R, ENNReal.ofReal c = ENNReal.ofReal (R * c) := by
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
     ENNReal.ofReal_mul (Nat.cast_nonneg R), ENNReal.ofReal_natCast]
-
-theorem piPost_le_one' {n p : ℕ} {D : Data n p} (hD : ValidData D) (z : Finset (Fin p)) :
-    piPost D z ≤ 1 := by
-  by_cases hz : z ∈ Omega D
-  · rw [← Thm4.Positive.piPost_sum_eq_one D hD]
-    exact Finset.single_le_sum (fun S _ => Thm4.Positive.piPost_nonneg D hD S) hz
-  · rw [Thm4.Positive.piPost_eq D hD, if_neg hz]
-    norm_num
-
-theorem deltaZ_nonneg {n p : ℕ} {D : Data n p} (hD : ValidData D) (z : Finset (Fin p)) :
-    0 ≤ deltaZ D z := by
-  unfold deltaZ
-  linarith [piPost_le_one' hD z]
-
-theorem deltaZ_eq_one {n p : ℕ} {D : Data n p} (hD : ValidData D) {z : Finset (Fin p)} (hz : z ∉ Omega D) :
-    deltaZ D z = 1 := by
-  unfold deltaZ
-  rw [Thm4.Positive.piPost_eq D hD, if_neg hz]
-  norm_num
-
-theorem rhoZ_nonneg {n p : ℕ} {D : Data n p} (hD : ValidData D) (z : Finset (Fin p)) : 0 ≤ rhoZ D z :=
-  div_nonneg (deltaZ_nonneg hD z) (Thm4.Positive.piPost_nonneg D hD z)
-
-/-- `min{1, (B + 5) ρ_z} ≤ 42 δ_z` when `B ≤ 16` (on `{δ ≤ 1/2}`, `ρ ≤ 2δ`; otherwise `min ≤ 1 < 2δ`). -/
-theorem vcap_le {n p : ℕ} {D : Data n p} (hD : ValidData D) (z : Finset (Fin p)) {B : ℕ} (hB : B ≤ 16) :
-    min 1 (((B : ℝ) + 5) * rhoZ D z) ≤ 42 * deltaZ D z := by
-  have hπ0 := Thm4.Positive.piPost_nonneg D hD z
-  have hδ0 := deltaZ_nonneg hD z
-  have hδ : deltaZ D z = 1 - piPost D z := rfl
-  have hB' : (B : ℝ) ≤ 16 := by exact_mod_cast hB
-  rcases le_or_gt (deltaZ D z) (1 / 2) with h | h
-  · have hπ : 1 / 2 ≤ piPost D z := by linarith
-    have hρ : rhoZ D z ≤ 2 * deltaZ D z := by
-      unfold rhoZ
-      rw [div_le_iff₀ (by linarith)]
-      nlinarith [mul_le_mul_of_nonneg_left hπ hδ0]
-    have hρ0 := rhoZ_nonneg hD z
-    refine (min_le_right _ _).trans ?_
-    have := mul_le_mul_of_nonneg_right (show (B : ℝ) + 5 ≤ 21 by linarith) hρ0
-    linarith
-  · refine (min_le_left _ _).trans ?_
-    linarith
 
 theorem prodF_foldl_nonneg {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (u : ℕ → ℝ) (c : Calib) :
     ∀ (l : List ℕ) (st : IslandState p (mStar p ss.B)), 0 ≤ st.prodF →
@@ -487,19 +416,6 @@ theorem meas_Usum1 {n p : ℕ} (ssOf : Data n p → SamplerSettings p)
 theorem meas_calN1 {n p : ℕ} :
     Measurable fun q : (Data n p × Calib × Bool) × (ℕ → ℝ) => ((calN q.1.2.1 : ℕ) : ℝ) :=
   (measurable_from_nat (f := fun k : ℕ => (k : ℝ))).comp (measurable_calN.comp measurable_fst.snd.fst)
-
-/-- `δ_z` at a measurable target is measurable in `ω`. -/
-theorem measurable_delta {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {Ps : Measure Ω'}
-    {E : RunSetup n p R Ω'} (hLaw : RunLaw Ps E) {zOf : Data n p → Calib → Finset (Fin p)}
-    (hzm : TargetMeasurable zOf) : Measurable fun ω => E.delta zOf ω := by
-  show Measurable fun ω => (1 : ℝ) - piPost (E.Dat ω) (zOf (E.Dat ω) (E.Cal ω))
-  have h2 : Measurable fun ω => zOf (E.Dat ω) (E.Cal ω) :=
-    (hzm : Measurable fun y : Data n p × Calib => zOf y.1 y.2).comp (hLaw.meas_dat.prodMk hLaw.meas_cal)
-  have hz' : DMeas fun ω => zOf (E.Dat ω) (E.Cal ω) := DMeas.of_measurable h2
-  have h3 : Measurable fun ω => piPost (E.Dat ω) (zOf (E.Dat ω) (E.Cal ω)) :=
-    hz'.measurable_bind (fun S ω => piPost (E.Dat ω) S) fun S => (measurable_piPost S).comp hLaw.meas_dat
-  exact Measurable.sub measurable_const h3
-
 
 /-! ### Island terms of the pooled instances, and their values on the run -/
 
@@ -813,7 +729,7 @@ theorem T3U_point {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {Ps : Measur
   have hν : 0 ≤ ∫ ω', nuPool (E.Dat ω) (E.ssOf (E.Dat ω)) (E.Cal ω) (zOf (E.Dat ω) (E.Cal ω)) (E.U ω') ∂Ps :=
     integral_nonneg fun ω' => nuPool_nonneg _ _ _ _ _
   have hv0 : 0 ≤ min 1 ((((E.ssOf (E.Dat ω)).B : ℝ) + 5) * rhoZ (E.Dat ω) (zOf (E.Dat ω) (E.Cal ω))) :=
-    le_min zero_le_one (mul_nonneg (by positivity) (rhoZ_nonneg hv _))
+    le_min zero_le_one (mul_nonneg (by positivity) (Round.rhoZ_nonneg _ hv _))
   refine min_le_ofReal_min_one ?_
   rw [T3U_map_eq hLaw hR hzm hε ω]
   refine lintegral_ofReal_le (hint.div_const ε) (fun ω' => div_nonneg (Uvis_nonneg _ _ _ _ _) hε.le) ?_
@@ -979,97 +895,6 @@ theorem inst_T2_D {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {Ps : Measur
   exact T2D_point hLaw hR hzm hMD hT2 hε ω hω.1.1 hω.2
 
 /-! ## 7. Limit forms with (E7) -/
-
-/-- The part of the launch event where the target is infeasible lies in `{δ_z > 1/2}` (D-T5-5). -/
-theorem launch_le_good {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] (Ps : Measure Ω')
-    (E : RunSetup n p R Ω') (zOf : Data n p → Calib → Finset (Fin p)) (F : Ω' → Prop) :
-    Ps {ω | ω ∈ E.launch ∧ F ω} ≤ Ps {ω | ω ∈ E.launch ∧ E.tgt zOf ω ∈ Omega (E.Dat ω) ∧ F ω} +
-      Ps {ω | ω ∈ E.launch ∧ 1 / 2 < E.delta zOf ω} := by
-  have hsub : {ω | ω ∈ E.launch ∧ F ω} ⊆
-      {ω | ω ∈ E.launch ∧ E.tgt zOf ω ∈ Omega (E.Dat ω) ∧ F ω} ∪
-        {ω | ω ∈ E.launch ∧ 1 / 2 < E.delta zOf ω} := by
-    intro ω hω
-    by_cases hz : E.tgt zOf ω ∈ Omega (E.Dat ω)
-    · exact Or.inl ⟨hω.1, hz, hω.2⟩
-    · refine Or.inr ⟨hω.1, ?_⟩
-      show 1 / 2 < deltaZ (E.Dat ω) (E.tgt zOf ω)
-      rw [deltaZ_eq_one hω.1.1 hz]
-      norm_num
-  exact (measure_mono hsub).trans (measure_union_le _ _)
-
-/-- (E7) for the instances: a bound `∫_𝓛 min{1, K δ_z}` on the feasible part gives `LaunchNull`. -/
-theorem launchNull_of_cap {p R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, MeasurableSpace (Ω' n)]
-    {Ps : ∀ n, Measure (Ω' n)} {E : ∀ n, RunSetup n (p n) (R n) (Ω' n)} (hLaw : ∀ n, RunLaw (Ps n) (E n))
-    {zOf : ∀ n, Data n (p n) → Calib → Finset (Fin (p n))} (hzm : ∀ n, TargetMeasurable (zOf n))
-    (hconc : LaunchConc Ps E zOf) {K : ℝ} (hK : 0 ≤ K) (F : ∀ n, Ω' n → Prop)
-    (hF : ∀ n, Ps n {ω | ω ∈ (E n).launch ∧ (E n).tgt (zOf n) ω ∈ Omega ((E n).Dat ω) ∧ F n ω}
-      ≤ ∫⁻ ω in (E n).launch, ENNReal.ofReal (min 1 (K * (E n).delta (zOf n) ω)) ∂(Ps n)) :
-    LaunchNull Ps E F := by
-  have : ∀ n, IsProbabilityMeasure (Ps n) := fun n => (hLaw n).prob
-  have hδ : ∀ n, Measurable fun ω => (E n).delta (zOf n) ω := fun n => measurable_delta (hLaw n) (hzm n)
-  have htail : ∀ ε : ℝ, 0 < ε →
-      Tendsto (fun n => Ps n ((E n).launch ∩ {ω | ε < (E n).delta (zOf n) ω})) atTop (𝓝 0) :=
-    fun ε hε => hconc ε hε
-  have h1 := tendsto_setLIntegral_cap hδ htail hK
-  have h2 : Tendsto (fun n => Ps n {ω | ω ∈ (E n).launch ∧ 1 / 2 < (E n).delta (zOf n) ω}) atTop (𝓝 0) :=
-    hconc (1 / 2) (by norm_num)
-  have h3 := h1.add h2
-  rw [add_zero] at h3
-  exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h3 (fun _ => zero_le)
-    fun n => (launch_le_good (Ps n) (E n) (zOf n) (F n)).trans (add_le_add (hF n) le_rfl)
-
-/-- On the launch event with `B ≤ 16`, `min{1, (B + 5) δ / (aθ)} ≤ min{1, (21/(aθ)) δ}`. -/
-theorem cap_T1_le {n p : ℕ} {D : Data n p} (hD : ValidData D) (z : Finset (Fin p)) {B : ℕ} (hB : B ≤ 16)
-    {a θ : ℝ} (ha : 0 < a) (hθ : 0 < θ) :
-    ENNReal.ofReal (min 1 (((B : ℝ) + 5) * deltaZ D z / (a * θ))) ≤
-      ENNReal.ofReal (min 1 (21 / (a * θ) * deltaZ D z)) := by
-  refine ENNReal.ofReal_le_ofReal (le_min (min_le_left _ _) ((min_le_right _ _).trans ?_))
-  have hB' : (B : ℝ) ≤ 16 := by exact_mod_cast hB
-  have h1 : ((B : ℝ) + 5) * deltaZ D z ≤ 21 * deltaZ D z :=
-    mul_le_mul_of_nonneg_right (by linarith) (deltaZ_nonneg hD z)
-  rw [show 21 / (a * θ) * deltaZ D z = 21 * deltaZ D z / (a * θ) by ring]
-  exact (div_le_div_iff_of_pos_right (mul_pos ha hθ)).2 h1
-
-/-- **T(1), one island, large samples**: under `LaunchConc` and `B ≤ 16` on launch, `Ps(𝓛, D_r > θ, W_r ≥ a) → 0`. -/
-theorem null_T1_island {p R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, MeasurableSpace (Ω' n)]
-    {Ps : ∀ n, Measure (Ω' n)} {E : ∀ n, RunSetup n (p n) (R n) (Ω' n)} (hLaw : ∀ n, RunLaw (Ps n) (E n))
-    {zOf : ∀ n, Data n (p n) → Calib → Finset (Fin (p n))} (hzm : ∀ n, TargetMeasurable (zOf n))
-    (hconc : LaunchConc Ps E zOf) (hB : ∀ n, ∀ ω ∈ (E n).launch, ((E n).ss ω).B ≤ 16)
-    (hT1 : ∀ n, HypT1Markov (Ps n) (E n)) (rs : ∀ n, Fin (R n)) {a θ : ℝ} (ha : 0 < a) (hθ : 0 < θ) :
-    LaunchNull Ps E fun n ω => θ < (E n).errR (zOf n) ω (rs n) ∧ a ≤ (E n).W ω (rs n) := by
-  refine launchNull_of_cap hLaw hzm hconc (K := 21 / (a * θ)) (by positivity) _ fun n => ?_
-  refine le_trans (inst_T1_island (hLaw n) (hzm n) (hT1 n) (rs n) ha hθ)
-    (setLIntegral_mono' (measurableSet_launch (hLaw n)) fun ω hω => ?_)
-  exact cap_T1_le hω.1 _ (hB n ω hω) ha hθ
-
-/-- **T(1), pooled, large samples**: `Ps(𝓛, D > θ, min_r W_r ≥ a) → 0`. -/
-theorem null_T1_pool {p R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, MeasurableSpace (Ω' n)]
-    {Ps : ∀ n, Measure (Ω' n)} {E : ∀ n, RunSetup n (p n) (R n) (Ω' n)} (hLaw : ∀ n, RunLaw (Ps n) (E n))
-    (hR : ∀ n, 1 ≤ R n) {zOf : ∀ n, Data n (p n) → Calib → Finset (Fin (p n))}
-    (hzm : ∀ n, TargetMeasurable (zOf n)) (hconc : LaunchConc Ps E zOf)
-    (hB : ∀ n, ∀ ω ∈ (E n).launch, ((E n).ss ω).B ≤ 16)
-    (hPool : ∀ n, HypT1Pool (Ps n) (E n)) (hMean : ∀ n, HypT1MeanWe (Ps n) (E n)) {a θ : ℝ} (ha : 0 < a)
-    (hθ : 0 < θ) :
-    LaunchNull Ps E fun n ω => θ < (E n).err (zOf n) ω ∧ ∀ r, a ≤ (E n).W ω r := by
-  refine launchNull_of_cap hLaw hzm hconc (K := 21 / (a * θ)) (by positivity) _ fun n => ?_
-  refine le_trans (inst_T1_pool (hLaw n) (hR n) (hzm n) (hPool n) (hMean n) ha hθ)
-    (setLIntegral_mono' (measurableSet_launch (hLaw n)) fun ω hω => ?_)
-  exact cap_T1_le hω.1 _ (hB n ω hω) ha hθ
-
-/-- **T(3), large samples**: `Ps(𝓛, U > ε) → 0`. -/
-theorem null_T3_U {p R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, MeasurableSpace (Ω' n)]
-    {Ps : ∀ n, Measure (Ω' n)} {E : ∀ n, RunSetup n (p n) (R n) (Ω' n)} (hLaw : ∀ n, RunLaw (Ps n) (E n))
-    (hR : ∀ n, 1 ≤ R n) {zOf : ∀ n, Data n (p n) → Calib → Finset (Fin (p n))}
-    (hzm : ∀ n, TargetMeasurable (zOf n)) (hconc : LaunchConc Ps E zOf)
-    (hB : ∀ n, ∀ ω ∈ (E n).launch, ((E n).ss ω).B ≤ 16)
-    (hT3 : ∀ n, HypT3U (Ps n) (E n)) {ε : ℝ} (hε : 0 < ε) :
-    LaunchNull Ps E fun n ω => ε < (E n).Uv (zOf n) ω := by
-  refine launchNull_of_cap hLaw hzm hconc (K := 42 / ε) (by positivity) _ fun n => ?_
-  refine le_trans (inst_T3_U (hLaw n) (hR n) (hzm n) (hT3 n) hε)
-    (setLIntegral_mono' (measurableSet_launch (hLaw n)) fun ω hω => ?_)
-  refine ENNReal.ofReal_le_ofReal (le_min (min_le_left _ _) ((min_le_right _ _).trans ?_))
-  rw [show 42 / ε * (E n).delta (zOf n) ω = 42 * (E n).delta (zOf n) ω / ε by ring]
-  exact (div_le_div_iff_of_pos_right hε).2 (vcap_le hω.1 _ (hB n ω hω))
 
 end T5
 end SmcBvs

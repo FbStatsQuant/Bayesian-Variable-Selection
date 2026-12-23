@@ -5,8 +5,7 @@ import SmcBvs.Cor2G.Part1.Base
 
 `LEAN_SKETCH_PART1.md` v5 §§2.2–2.4, §3, §4.1 (file **Thresholds**); `A_linecheck_part1.md` §§2.2–2.4, §6.
 
-* §2.1 constants: positivity, monotonicity, and the algebraic relations used in §§2.5–2.8 (`p1_cH_mul_M0_ge`,
-  `p1_Cstar_sq_eq`, `p1_Cj_mul_theta`, `p1_cD_eq`, ...); the new constants `C_W`, `C_𝔮`, `ρ_u` and the restated `C_R`.
+* §2.1 constants: positivity, monotonicity, and the algebraic relations used in §§2.5–2.8; the new constants `C_W`, `C_𝔮`, `ρ_u` and the restated `C_R`.
 * §3.1 selection constants (`p1_CselKappa`, `j0kappa`, `rNKappa`, `log_rN`) and the margins retargeted to
   `c = C_β²/16` (review note N3).
 * CP-A gap-fixed `p1_delta`: dominance of `deltaE3` and decay to `0`.
@@ -44,120 +43,6 @@ theorem p1_cD_lt_one {cψ : ℝ} (hψ : 0 < cψ) : p1_cD cψ < 1 := by
   have := p1_g0_pos hψ
   rw [div_lt_one (by linarith)]
   linarith
-
-theorem p1_cD_eq (cψ : ℝ) : p1_g0 cψ / (1 + p1_g0 cψ) = p1_cD cψ := rfl
-
-theorem p1_Cj_pos {A varkappa : ℝ} (hA : 1 ≤ A) (hv : 1 ≤ varkappa)
-    (hv2 : varkappa < 1 + 1 / (2 * A)) : 0 < p1_Cj A varkappa := by
-  unfold p1_Cj
-  exact div_pos (by linarith) (thetaKappa_pos hA hv2)
-
-theorem p1_Cj_mul_theta {A varkappa : ℝ} (hA : 1 ≤ A) (hv2 : varkappa < 1 + 1 / (2 * A)) :
-    p1_Cj A varkappa * thetaKappa A varkappa = 16 * varkappa := by
-  unfold p1_Cj
-  exact div_mul_cancel₀ _ (thetaKappa_pos hA hv2).ne'
-
-theorem p1_CN_pos {A : ℝ} (hA : 1 ≤ A) : 0 < p1_CN A := by
-  unfold p1_CN; linarith
-
-theorem p1_Cd_pos {A varkappa : ℝ} (hA : 1 ≤ A) (hv : 1 ≤ varkappa)
-    (hv2 : varkappa < 1 + 1 / (2 * A)) : 0 < p1_Cd A varkappa := by
-  unfold p1_Cd
-  have := p1_Cj_pos hA hv hv2
-  linarith
-
-theorem p1_CP_pos {A varkappa : ℝ} (hA : 1 ≤ A) (hv : 1 ≤ varkappa)
-    (hv2 : varkappa < 1 + 1 / (2 * A)) : 0 < p1_CP A varkappa := by
-  unfold p1_CP
-  have := p1_Cd_pos hA hv hv2
-  exact mul_pos (p1_CN_pos hA) (by linarith)
-
-theorem p1_Lambda_ge_log (A cψ κbar varkappa : ℝ) :
-    48 / Real.log 2 ≤ p1_Lambda A cψ κbar varkappa := by
-  unfold p1_Lambda
-  exact le_trans (le_max_right _ _) (le_max_right _ _)
-
-theorem p1_Lambda_pos (A cψ κbar varkappa : ℝ) : 0 < p1_Lambda A cψ κbar varkappa := by
-  have h : 0 < 48 / Real.log 2 := div_pos (by norm_num) (Real.log_pos (by norm_num))
-  exact lt_of_lt_of_le h (p1_Lambda_ge_log A cψ κbar varkappa)
-
-theorem p1_CQ_pos {A cψ κbar varkappa : ℝ} (hA : 1 ≤ A) (hv : 1 ≤ varkappa)
-    (hv2 : varkappa < 1 + 1 / (2 * A)) : 0 < p1_CQ A cψ κbar varkappa := by
-  unfold p1_CQ
-  have h1 := p1_CP_pos hA hv hv2
-  have h2 := p1_Lambda_pos A cψ κbar varkappa
-  have h3 := Real.sqrt_nonneg (2 * p1_Cx A varkappa * p1_Lambda A cψ κbar varkappa)
-  linarith
-
-theorem p1_bbar_pos {κbar : ℝ} (hκ : 0 ≤ κbar) : 0 < p1_bbar κbar := by
-  unfold p1_bbar p1_ME
-  have h : (0 : ℝ) < 0.04 := by norm_num
-  exact mul_pos h (by linarith)
-
-theorem p1_Cbeta'_pos {A cψ κbar K varkappa : ℝ} (hA : 1 ≤ A) (hκ : 0 ≤ κbar)
-    (hv : 1 ≤ varkappa) (hv2 : varkappa < 1 + 1 / (2 * A)) :
-    0 < p1_Cbeta' A cψ κbar K varkappa := by
-  unfold p1_Cbeta'
-  have h1 := p1_bbar_pos hκ
-  have h2 := p1_CQ_pos (cψ := cψ) (κbar := κbar) hA hv hv2
-  have h3 : 0 ≤ K ^ 2 := sq_nonneg K
-  linarith
-
-theorem p1_Cv_pos {A cψ κbar K varkappa : ℝ} (hA : 1 ≤ A) (hκ : 0 ≤ κbar)
-    (hv : 1 ≤ varkappa) (hv2 : varkappa < 1 + 1 / (2 * A)) :
-    0 < p1_Cv A cψ κbar K varkappa := by
-  unfold p1_Cv
-  have := p1_Cbeta'_pos (cψ := cψ) (K := K) hA hκ hv hv2
-  linarith
-
-theorem p1_CX_ge_Cv (A cψ κbar K varkappa : ℝ) :
-    p1_Cv A cψ κbar K varkappa ≤ p1_CX A cψ κbar K varkappa := by
-  unfold p1_CX; exact le_max_right _ _
-
-theorem p1_CX_pos {A cψ κbar K varkappa : ℝ} (hA : 1 ≤ A) (hκ : 0 ≤ κbar)
-    (hv : 1 ≤ varkappa) (hv2 : varkappa < 1 + 1 / (2 * A)) :
-    0 < p1_CX A cψ κbar K varkappa :=
-  lt_of_lt_of_le (p1_Cv_pos (cψ := cψ) (K := K) hA hκ hv hv2) (p1_CX_ge_Cv A cψ κbar K varkappa)
-
-theorem p1_Cstar_pos {A cψ κbar K varkappa : ℝ} (hA : 1 ≤ A) (hκ : 0 ≤ κbar)
-    (hv : 1 ≤ varkappa) (hv2 : varkappa < 1 + 1 / (2 * A)) :
-    0 < p1_Cstar A cψ κbar K varkappa := by
-  unfold p1_Cstar
-  have h := p1_CX_pos (cψ := cψ) (K := K) hA hκ hv hv2
-  apply Real.sqrt_pos.2
-  have : 0 ≤ K ^ 2 := sq_nonneg K
-  positivity
-
-theorem p1_cH_pos {A cψ κbar K varkappa : ℝ} (hA : 1 ≤ A) (hκ : 0 ≤ κbar)
-    (hv : 1 ≤ varkappa) (hv2 : varkappa < 1 + 1 / (2 * A)) :
-    0 < p1_cH A cψ κbar K varkappa := by
-  unfold p1_cH
-  have := p1_Cstar_pos (cψ := cψ) (K := K) hA hκ hv hv2
-  positivity
-
-/-- `c_H M_0 ≥ M_{0⋆}/4`. -/
-theorem p1_cH_mul_M0_ge {A cψ κbar K varkappa : ℝ} (s : ℕ) (hA : 1 ≤ A) (hκ : 0 ≤ κbar)
-    (hv : 1 ≤ varkappa) (hv2 : varkappa < 1 + 1 / (2 * A)) :
-    p1_M0star s A cψ κbar / 4 ≤
-      p1_cH A cψ κbar K varkappa * p1_M0 s A cψ κbar K varkappa := by
-  have hC := p1_Cstar_pos (cψ := cψ) (K := K) hA hκ hv hv2
-  have hM : p1_Cstar A cψ κbar K varkappa ^ 2 * p1_M0star s A cψ κbar ≤
-      p1_M0 s A cψ κbar K varkappa := by
-    unfold p1_M0; exact le_max_right _ _
-  have hcH : 0 ≤ p1_cH A cψ κbar K varkappa :=
-    (p1_cH_pos (cψ := cψ) (K := K) hA hκ hv hv2).le
-  calc p1_M0star s A cψ κbar / 4
-      = p1_cH A cψ κbar K varkappa *
-          (p1_Cstar A cψ κbar K varkappa ^ 2 * p1_M0star s A cψ κbar) := by
-        unfold p1_cH; field_simp
-    _ ≤ _ := mul_le_mul_of_nonneg_left hM hcH
-
-theorem p1_Cstar_sq_eq {A cψ κbar K varkappa : ℝ} (hA : 1 ≤ A) (hκ : 0 ≤ κbar)
-    (hv : 1 ≤ varkappa) (hv2 : varkappa < 1 + 1 / (2 * A)) :
-    1 / (4 * p1_cH A cψ κbar K varkappa) = p1_Cstar A cψ κbar K varkappa ^ 2 := by
-  have hC := p1_Cstar_pos (cψ := cψ) (K := K) hA hκ hv hv2
-  unfold p1_cH
-  field_simp
 
 /-! ## §3.1 selection constants -/
 
@@ -339,7 +224,7 @@ theorem log_rN {n p : ℕ} (vk : ℝ) (hn : 1 < Real.log n) (hp : 1 ≤ p) :
   have hl0 : 0 < Real.log n := by linarith
   have hn0 : (0 : ℝ) < n := by
     by_contra h
-    push_neg at h
+    push Not at h
     have : (n : ℝ) = 0 := le_antisymm h (Nat.cast_nonneg n)
     rw [this, Real.log_zero] at hn
     linarith
@@ -354,7 +239,7 @@ theorem rNKappa_pos {n p : ℕ} (vk : ℝ) (hn : 1 < Real.log n) (hp : 1 ≤ p) 
   have hl0 : 0 < Real.log n := by linarith
   have hn0 : (0 : ℝ) < n := by
     by_contra h
-    push_neg at h
+    push Not at h
     have : (n : ℝ) = 0 := le_antisymm h (Nat.cast_nonneg n)
     rw [this, Real.log_zero] at hn
     linarith
@@ -390,7 +275,7 @@ theorem thirtytwo_margin_lt_cc {s s0 : ℕ} {A vk Cβ : ℝ} (hC : p1_CselKappa 
     (h1 : 1 ≤ s0) (hs : s0 ≤ s) : 32 * ((s0 : ℝ) * (A + 1) + 2) < Cβ ^ 2 / 16 :=
   lt_of_le_of_lt (le_max_right _ _) (c0Sel_lt_cc hC h1 hs)
 
-/-! ## `P1D`: eventual-inequality helpers (from `Dist.lean` and the W1-B staging file) -/
+/-! ## `P1D`: eventual-inequality helpers (used in `Dist.lean`) -/
 
 namespace P1D
 
@@ -644,7 +529,6 @@ lemma eps2_le_eps2Star {n : ℕ} {t : ℝ} (ht : t ≤ (Real.log n) ^ 2) : P.eps
   rw [e1]
   linarith
 
-
 /-- `q ≤ (c_w + s) log n` for `n ≥ 1`. -/
 lemma q_le (n : ℕ) (hn : 1 ≤ n) : (P.q n : ℝ) ≤ (P.cw + P.s) * Real.log n := by
   unfold q p1_q
@@ -720,7 +604,6 @@ lemma dn_logpow_le (n : ℕ) (k : ℕ) {η : ℝ} (hη : 0 ≤ η) (hn : 1 ≤ n
   calc P.cdel * Real.log n ^ 2 * (Real.log n ^ k) ^ 2 = P.cdel * Real.log n ^ (2 + 2 * k) := by ring
     _ ≤ η ^ 2 * n := h
 
-
 /-- `ε₁^* ≤ 44 K² log n / √n`. -/
 lemma eps1Star_le {n : ℕ} (hn : 1 ≤ n) : P.eps1Star n ≤ 44 * P.K ^ 2 * Real.log n / Real.sqrt n := by
   have hn0 : (0 : ℝ) < n := by exact_mod_cast hn
@@ -778,7 +661,7 @@ lemma eps3Star_le {n : ℕ} (hn : (2 : ℝ) ≤ n) (h0 : 0 ≤ P.eps2Star n) (h2
   nlinarith [k1, k2, hy]
 
 /-- `δ_n(q, t) ≤ δ_n` for `p ≤ n^A` and `t ≤ (log n)²` (the CP-A gap fix; moved from `Dist.lean` 1199). -/
-lemma deltaE3_le {n p : ℕ} (hn : 1 ≤ n) (hp : 1 ≤ p) (hpA : (p : ℝ) ≤ (n : ℝ) ^ P.A) {t : ℝ}
+lemma deltaE3_le {n p : ℕ} (hp : 1 ≤ p) (hpA : (p : ℝ) ≤ (n : ℝ) ^ P.A) {t : ℝ}
     (ht : t ≤ Real.log n ^ 2) : deltaE3 P.L n p (P.q n) t ≤ P.dn n := by
   unfold deltaE3 dn p1_delta q
   apply mul_le_mul_of_nonneg_left _ (by positivity)
@@ -791,7 +674,6 @@ lemma deltaE3_le {n p : ℕ} (hn : 1 ≤ n) (hp : 1 ≤ p) (hpA : (p : ℝ) ≤ 
 
 /-! ## The threshold `n_I` (paper §2.2 (a)–(e); sketch §3) -/
 
-set_option maxHeartbeats 1600000 in
 /-- **Existence of `n_I`**: (a)–(e) hold for all large `n`. -/
 theorem ev_CondI : ∀ᶠ n : ℕ in atTop, Cor2G.CondI P n := by
   have hA := P.A_pos; have hK := P.K_pos; have hcw := P.hcw; have hCN := P.CN_pos

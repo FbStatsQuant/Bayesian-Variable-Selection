@@ -2,16 +2,18 @@ import SmcBvs.Cor2G.Part2.Defs
 import SmcBvs.Probability.Gaussian
 
 /-!
-# Corollary 2G, Part II: Proposition 5.1(a), `(FG) ⇒ (K)` (`A4_cor2g_part2.tex` l.131–323)
+# Corollary 2G, Part II: Proposition 5.1(a), `(FG) ⇒ (K)` (`A4_cor2g_part2.tex`, `A4:propFamily`)
 
-This file follows the proof skeleton of `A4_cor2g_part2.tex` §§5.1–5.5 with the same constants
+This file follows `A4_cor2g_part2.tex`, Steps 1–5 (`A4:step1` to `A4:step5`), with the same constants
 `C_p, c_g, c_t, C_t, C_W, c_W, C_K, c_K, γ, n_K`.
 
-## What is proved here (0 `sorry`)
+## What is proved here
+Lean keeps two lemmas, `lemDens` (upper bound on the data density) and `lemLow` (lower bound on the reference density), where the
+paper has the one Lemma `A4:lemRatio`; `(A4.1)`, `(A4.2)` are the paper's `A4:comp`, `A4:gam`.
 * **(A4.1)** (`comparison_A41`): the measure-level comparison
   `∫∫ K dp_W dμ ≤ M ∫∫ K dg_W dμ + ∫ p_W(𝖱ᶜ) dμ` for any `[0,1]`-valued kernel `K`, whenever `p_W ≤ M g_W` on `𝖱`;
   `dom_of_dens` turns "density of `p_W` ≤ `C_p`" and "density of `g_W` ≥ `c` on `𝖱`" into that domination.
-* **Step 3, `A4:lemLow`** (`lemLow_core`, `lemLow`): the reference density
+* **Step 3** (`lemLow_core`, `lemLow`): the reference density
   `g(t,v) = φ_{k+1}(t) √(2d) f_d(d + √(2d) v)` is `≥ c_g e^{-5R²}` on `𝖱 = {‖t‖ ∨ |v| ≤ R}`, with
   `c_g = (2π)^{-(k+1)/2} e^{-2}/8`, using the upper Gamma bound of `(A4.2)` and `log(1+u) - u ≥ -u²` (`|u| ≤ 1/2`).
   Exported for `FamilyFJ` (Step 3 at `k = 0`).
@@ -22,15 +24,15 @@ This file follows the proof skeleton of `A4_cor2g_part2.tex` §§5.1–5.5 with 
   `C_K, c_K, γ, n_K` exactly as in Step 5 (depending only on `(k, C₀, c₀, a₀)`).
 
 ## What is packaged as an explicit hypothesis
-* `GammaA42` — the two elementary Gamma bounds `(A4.2)` (Wave 1, `GenericProb.lean`).
+* `GammaA42` — the two elementary Gamma bounds `(A4.2)` (proved in `GenericProb.lean`).
 * `FGStepRep tr P k C₀ c₀ a₀ n` — for each `n ≥ n_K`, the probabilistic content of Steps 1, 2, 4 and the law
   identification of Step 3, in the exact form the proof uses:
   - Step 1 (`A4:lemKernel`): a law `μ_W` of `W`, conditional laws `p_W`, `g_W` of `(t, v)` given `W` (data / `G_n`),
     and a `[0,1]`-valued kernel `𝒦(W, (t, v); B)` with `P_n^H(B) = E ∫ 𝒦 dp_W`, `G_n^H(B) = E ∫ 𝒦 dg_W`;
-  - Step 2 (`A4:lemDens`, probabilistic part): `p_W(A) ≤ C_p · Leb(A)`;
+  - Step 2 (`A4:lemRatio`, probabilistic part): `p_W(A) ≤ C_p · Leb(A)`;
   - Step 3 (law of `(t, v)` under `G_n`): `g_W` has density `φ_{k+1}(t) √(2d) f_d(d + √(2d) v)`, `d = n - (k+1)`;
   - Step 4 (`A4:lemTail`): `E p_W(𝖱ᶜ) ≤ C_t e^{-c_t R²} + C_W e^{-c_W n}` for `1 ≤ R ≤ √n/8`.
-  These are NOT proved in this file (see the worker report). Formalisation choice: `O` is taken `n × (k+1)` with
+  These are proved in `Part2/FGStepRep.lean`, not here. Formalisation choice: `O` is taken `n × (k+1)` with
   orthonormal columns whose span contains `col(H_W)` (equal to it on the event `𝒲` where `rank H_W = k + 1`), so
   `r = k + 1` and `d = n - (k + 1)` are deterministic; the kernel computation of `A4:lemKernel` is unchanged
   (`Q H_W = H_W` still holds), and Step 2 uses `r ≤ k + 1` only through `(2π a_n²)^{-r/2} ≤ max(1, (2π a₀²)^{-(k+1)/2})`.
@@ -60,7 +62,7 @@ theorem log_one_add_sub_ge_neg_sq {u : ℝ} (hu : |u| ≤ 1 / 2) : -u ^ 2 ≤ Re
     linarith
 
 /-- The two elementary Gamma bounds `(A4.2)`: for `z ≥ 1`,
-`e^{-1/2} √z z^z e^{-z} ≤ Γ(z+1) ≤ 8 √z z^z e^{-z}`. (Wave 1 prerequisite, `GenericProb.lean`.) -/
+`e^{-1/2} √z z^z e^{-z} ≤ Γ(z+1) ≤ 8 √z z^z e^{-z}`. (Proved in `GenericProb.lean`.) -/
 def GammaA42 : Prop :=
   ∀ z : ℝ, 1 ≤ z →
     Real.exp (-(1 / 2)) * Real.sqrt z * z ^ z * Real.exp (-z) ≤ Real.Gamma (z + 1) ∧
@@ -94,7 +96,7 @@ theorem gammaPDF_half_lower (hG : GammaA42) {z u : ℝ} (hz : 1 ≤ z) (hu : -1 
   have hup := (hG z hz).2
   have hΓ : 0 < Real.Gamma (z + 1) := Real.Gamma_pos_of_pos (by linarith)
   have hsz : 0 < Real.sqrt z := Real.sqrt_pos.mpr hz0
-  rw [gammaPDFReal, if_pos hx.le]
+  rw [gammaPDFReal, ite_eq_left hx.le]
   rw [show (1 / 2 : ℝ) ^ (z + 1) / Real.Gamma (z + 1) * (2 * z * (1 + u)) ^ (z + 1 - 1) *
       Real.exp (-(1 / 2 * (2 * z * (1 + u)))) =
       ((1 / 2 : ℝ) ^ (z + 1) * (2 * z * (1 + u)) ^ (z + 1 - 1) *
@@ -233,7 +235,7 @@ lemma fgcW_pos (k : ℕ) {C0 c0 : ℝ} (hc0 : 0 < c0) : 0 < fgcW k C0 c0 := by
 
 /-- **Step 2, arithmetic part** (`A4:lemDens`): for `a₀ ≤ a ≤ 1`, `d ≥ 5`,
 `(2π a²)^{-(k+1)/2} · (√(2d) a^{-2} e^{1/2} / √(d-1)) ≤ C_p`. -/
-theorem lemDens_const_le (k : ℕ) {a0 a : ℝ} (ha0 : 0 < a0) (ha : a0 ≤ a) (ha1 : a ≤ 1) {d : ℝ} (hd : 5 ≤ d) :
+theorem lemDens_const_le (k : ℕ) {a0 a : ℝ} (ha0 : 0 < a0) (ha : a0 ≤ a) {d : ℝ} (hd : 5 ≤ d) :
     (2 * π * a ^ 2) ^ (-((k : ℝ) + 1) / 2) *
         (Real.sqrt (2 * d) * (a ^ 2)⁻¹ * Real.exp (1 / 2) / Real.sqrt (d - 1)) ≤ fgCp k a0 := by
   have ha' : 0 < a := lt_of_lt_of_le ha0 ha
@@ -286,9 +288,9 @@ def boxR (r : ℕ) (R : ℝ) : Set ((Fin r → ℝ) × ℝ) := {y | (∑ a, y.1 
 
 lemma measurableSet_boxR (r : ℕ) (R : ℝ) : MeasurableSet (boxR r R) := by
   have h1 : Measurable fun y : (Fin r → ℝ) × ℝ => ∑ a, y.1 a ^ 2 :=
-    (continuous_finset_sum _ fun a _ => ((continuous_apply a).comp continuous_fst).pow 2).measurable
+    (continuous_finsetSum _ fun a _ => ((continuous_apply a).comp continuous_fst).pow 2).measurable
   have h2 : Measurable fun y : (Fin r → ℝ) × ℝ => |y.2| := (continuous_abs.comp continuous_snd).measurable
-  rw [boxR, Set.setOf_and]
+  rw [boxR, Set.ofPred_and]
   exact (measurableSet_le h1 measurable_const).inter (measurableSet_le h2 measurable_const)
 
 /-- **`A4:lemLow`, core form** (any `d ≥ 12`, `R ≥ 0`, `32 R² ≤ d`): on `𝖱`,
@@ -610,9 +612,9 @@ theorem prop_family_fg_implies_K_of_steps (tr : TruthSeq) (Q : ∀ n, Measure ((
     (div_le_one h5ct).mpr (by linarith), ?_⟩
   intro n hn B hB
   obtain ⟨rep⟩ := hrep n hn
-  haveI := rep.μW_prob
-  haveI := rep.pW_markov
-  haveI := rep.gW_markov
+  have := rep.μW_prob
+  have := rep.pW_markov
+  have := rep.gW_markov
   have hnK : k + 6 ≤ n ∧ 24 ≤ n ∧ 64 * (k + 1) ^ 2 ≤ n := by
     unfold fgnK at hn
     obtain ⟨h1, h2⟩ := max_le_iff.mp hn

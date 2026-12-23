@@ -3,8 +3,7 @@ import SmcBvs.Dist.LemmaX.P1
 /-!
 # Lemma X: `ℓ(S) ≥ 0` and the product form of `ℓ(S)/ℓ(S₀)`
 
-Moved verbatim from `Dist/LemmaX/Moment.lean` (SHORT cleanup, import pruning) so that `ThmS/FD/Frame.lean` can
-use them without importing `Moment`.
+Used by `ThmS/FD/Frame.lean`.
 -/
 
 noncomputable section

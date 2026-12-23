@@ -3,9 +3,9 @@ import SmcBvs.Thm5.Round
 /-!
 # Theorem 5, part T: the kernel-level facts behind T(1) and T(3) (first visit)
 
-Paper: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, T(1) l.221–227, T(3) l.265–295 (the "Claim", its proof,
-the "Second claim"), with Lemmas `A7:stay`, `A7:dom`, `A7:round` (l.172–209; module `Thm5/Round.lean`) and
-inputs (In-1)–(In-3) (l.144–158).
+Paper: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, T(1), T(3) (the "Claim", its proof,
+the "Second claim"), with Lemmas `A7:stay`, `A7:dom`, `A7:round` (module `Thm5/Round.lean`) and
+inputs (In-1)–(In-3).
 
 Everything is at fixed valid data `D`, settings `ss`, `L`, a model `z ∈ Ω`, `B = ss.B`, for the concrete terminal
 kernel `KTker D ss L x` (the law of the `L + 5` successive rounds at temperature one from `x`) and
@@ -16,9 +16,9 @@ kernel `KTker D ss L x` (the law of the `L + 5` successive rounds at temperature
 * **The Claim of T(3)** `KT_visit_claim`: for every `x`, `K_T(x, V e) ≤ v K_T(x, V)`, `v = min{1, (B+5) ρ_z}`.
   Per measured round `KT_visit_mark_le`: `K_T(x, V m_u) ≤ (B+5) ρ_z K_T(x, V)`.
 * **Second claim** `piBar_nonvisit_le`: `π̄(1 - V) ≤ δ_z`.
-* **Ranges** `markRound_mem_Icc`, `eRec_mem_Icc`: everywhere (under `ValidData`).
+* **Range** `eRec_mem_Icc`: everywhere (under `ValidData`).
 
-## Structure of the proof of the Claim (paper l.273–286)
+## Structure of the proof of the Claim (paper: T(3), "Claim" and its proof)
 The visit window `{0, 1, …, L m_*}` is the end state of round `0` and every state after an elementary step of the
 burn-in rounds `1, …, L` (`visitRec`, `visitRec_iff`: round `i` "hits" through `hitAt z i`). The decomposition of
 `{V = 1}` by the first visit time is carried out as a finite recursion over the deterministic times, at two levels:
@@ -362,7 +362,7 @@ theorem cB_mul_piPost {n p : ℕ} (D : Data n p) (hD : ValidData D) (B : ℕ) {z
     (hz : z ∈ Omega D) : ((B : ℝ) + 5) * rhoZ D z * piPost D z = ((B : ℝ) + 5) * deltaZ D z := by
   rw [mul_assoc, mul_comm (rhoZ D z), piPost_mul_rhoZ D hD hz]
 
-/-- The order-averaged mean mark `G` of a round is admissible (`A7:round`, paper l.284–285). -/
+/-- The order-averaged mean mark `G` of a round is admissible (`A7:round`, proof of the Claim). -/
 theorem admZ_base {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
     {z : Finset (Fin p)} (hz : z ∈ Omega D) :
     AdmZ D z (((ss.B : ℝ) + 5) * rhoZ D z) fun y => ∑ ρ, Rker D ss 1 y ρ * markRound D ss z ρ :=
@@ -405,7 +405,7 @@ theorem hround_concrete {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Samp
 /-! ## 5. The Claim of T(3) -/
 
 open Classical in
-/-- **The Claim of T(3), one measured round** (paper l.275–285). For every start `x` and every round `M ≥ L + 1`
+/-- **The Claim of T(3), one measured round**. For every start `x` and every round `M ≥ L + 1`
 (a measured round): `K_T(x, V m_M) ≤ (B+5) ρ_z K_T(x, V)`. -/
 theorem KT_visit_mark_le {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
     {z : Finset (Fin p)} (hz : z ∈ Omega D) (L : ℕ) (M : Fin (L + 5)) (hM : L + 1 ≤ M.val)
@@ -423,7 +423,7 @@ theorem KT_visit_mark_le {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sam
   exact key
 
 open Classical in
-/-- **The Claim of T(3)** (paper l.273–286). For every start `x`, with `v = min{1, (B+5) ρ_z}`:
+/-- **The Claim of T(3)**. For every start `x`, with `v = min{1, (B+5) ρ_z}`:
 `K_T(x, V e) ≤ v K_T(x, V)`. -/
 theorem KT_visit_claim {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
     {z : Finset (Fin p)} (hz : z ∈ Omega D) (L : ℕ) (x : Finset (Fin p)) :
@@ -496,7 +496,7 @@ theorem piBar_round_marginal {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss :
     (fun _ y => Invariance.Rker_sum_eq_one D hD ss 1 y)
     (fun _ h => Invariance.piPost_funInvariant D hD ss h) s f
 
-/-- **T(1)** (paper l.221–226): `π̄(e) ≤ (B+5) δ_z`. -/
+/-- **T(1)**, first display: `π̄(e) ≤ (B+5) δ_z`. -/
 theorem piBar_eRec_le {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
     {z : Finset (Fin p)} (hz : z ∈ Omega D) (g : GridL) :
     ∑ ρs, piBar D ss g ρs * eRec D ss (glL g) z ρs ≤ ((ss.B : ℝ) + 5) * deltaZ D z := by
@@ -520,7 +520,7 @@ theorem piBar_eRec_le {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sample
         ring
 
 open Classical in
-/-- **Second claim of T(3)** (paper l.293–295): `π̄(1 - V) ≤ δ_z` (under `π̄` the entry state, the end state of
+/-- **Second claim of T(3)**: `π̄(1 - V) ≤ δ_z` (under `π̄` the entry state, the end state of
 round `0`, has law `π`; a path with `V = 0` has entry state `≠ z`). -/
 theorem piBar_nonvisit_le {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
     (z : Finset (Fin p)) (g : GridL) :
@@ -561,11 +561,6 @@ theorem piBar_nonvisit_le' {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : S
   split_ifs <;> ring
 
 /-! ## 7. Ranges -/
-
-/-- `0 ≤ m ≤ 1` for every round record (under `ValidData`). -/
-theorem markRound_mem_Icc {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
-    (z : Finset (Fin p)) (ρ : RoundRecord p (mStar p ss.B)) : markRound D ss z ρ ∈ Set.Icc (0 : ℝ) 1 :=
-  ⟨markRound_nonneg D ss z ρ, markRound_le_one D hD ss z ρ⟩
 
 /-- `0 ≤ e ≤ 1` for every terminal record (under `ValidData`). -/
 theorem eRec_mem_Icc {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p) (L : ℕ)

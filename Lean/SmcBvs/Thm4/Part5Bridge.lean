@@ -107,9 +107,8 @@ theorem stage_covariance_lt {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) 
     covFin (muT D ss g t.val) (Hback D ss g (fVec D ss (glL g) i) t.val)
       (Hback D ss g (fVec D ss (glL g) j) t.val) = (stage D ss g t).covariance i j := by
   dsimp only [stage]
-  split_ifs with h
-  · exact covFin_eq_sum_centered _ _ _ hm
-  all_goals exact absurd ht h
+  split_ifs
+  exact covFin_eq_sum_centered _ _ _ hm
 
 theorem stage_covariance_last {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (g : GridL)
     (i j : Fin (p + 1)) (hp : ∑ ρ, piBar D ss g ρ = 1) :
@@ -156,16 +155,8 @@ theorem sigmaMat_posSemidef {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) 
 theorem muT_sum_univ {n p : ℕ} {D : Data n p} (hD : ValidData D) (ss : SamplerSettings p)
     (g : GridL) (t : ℕ) : ∑ S, muT D ss g t S = 1 :=
   (Finset.sum_subset (Finset.subset_univ (Omega D))
-    fun S _ hS => Positive.muT_eq_zero_of_not_mem D ss g t hS).symm.trans
+    fun _S _ hS => Positive.muT_eq_zero_of_not_mem D ss g t hS).symm.trans
     (Positive.muT_sum_eq_one D ss hD g t)
-
-/-- `Σ` is a covariance matrix under condition D and a terminal recording law. -/
-theorem sigmaMat_posSemidef_of_valid {n p : ℕ} (D : Data n p) (hD : ValidData D)
-    (ss : SamplerSettings p) (g : GridL)
-    (hp : (∀ ρ, 0 ≤ piBar D ss g ρ) ∧ ∑ ρ, piBar D ss g ρ = 1) :
-    (sigmaMat D ss g).PosSemidef :=
-  sigmaMat_posSemidef D ss g
-    (fun t _ => ⟨Positive.muT_nonneg D ss hD g t, muT_sum_univ hD ss g t⟩) hp
 
 /-! ## 3. Pooling independent islands -/
 
@@ -1207,7 +1198,7 @@ theorem fk_vtil_eq {n p : ℕ} {D : Data n p} (hD : ValidData D) {ss : SamplerSe
   · simp only [Fin.cases_succ, Matrix.cons_val_succ]
     rw [calN_calOf, ← he j, fkEst, sum_slotWeight_mul]
 
-/-- **Part 5(d), island CLT** (`Proof.lean` l.137–139): runs of the concrete Feynman–Kac dynamics with
+/-- **Part 5(d), island CLT** (`thm_smc_part5`): runs of the concrete Feynman–Kac dynamics with
 `N = k + 1` particles, agreeing almost surely with the stream outputs `W_r` and `PIP̂_{r,j}` of island
 `r`, give `Ṽ_r ⇒ 𝒩_{p+1}(0, Σ)`. -/
 theorem island_clt_of_runs {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
@@ -1222,7 +1213,7 @@ theorem island_clt_of_runs {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : S
     ∀ F : EuclideanSpace ℝ (Fin (p + 1)) →ᵇ ℝ,
       Tendsto (fun k => ∫ ω, F (Vtil D ss (calOf g k) (U k ω) r) ∂P) atTop
         (𝓝 (∫ y, F y ∂(SmcBvs.normalLaw (p + 1) (sigmaMat D ss g)))) := by
-  haveI := hP
+  have := hP
   have hd := fk_vector_clt (concreteDynamics D hD ss g hK) I (hRec D ss (glL g)) (pipPost D)
     hK.recording_bounds (fun j => Positive.pipPost_mem_Icc D hD j) (concrete_target hD hK)
   rw [fk_sigma_eq_sigmaMat hD hK] at hd
@@ -1234,7 +1225,7 @@ theorem island_clt_of_runs {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : S
   filter_upwards [hW k, ae_all_iff.mpr (hE k)] with ω hw he
   exact congrArg F (fk_vtil_eq hD hK I k ω (U k ω) r hw he)
 
-/-- **Part 5(d)** (`Proof.lean` l.136–142): `Σ ⪰ 0`, the island CLT for every island, and the pooled CLT
+/-- **Part 5(d)** (`thm_smc_part5`): `Σ ⪰ 0`, the island CLT for every island, and the pooled CLT
 `Ṽ ⇒ 𝒩_{p+1}(0, Σ/R)` for independent island streams. -/
 theorem part5d_of_runs {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
     (g : GridL) (hK : KernelStepHyp D ss g) {R : ℕ} (hR : 1 ≤ R) {Ω' : Type*} [MeasurableSpace Ω']
@@ -1254,7 +1245,7 @@ theorem part5d_of_runs {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sampl
     ((∀ k, iIndepFun (fun r ω => U k ω r) P) → ∀ F : EuclideanSpace ℝ (Fin (p + 1)) →ᵇ ℝ,
       Tendsto (fun k => ∫ ω, F (VtilPool D ss (calOf g k) (U k ω)) ∂P) atTop
         (𝓝 (∫ y, F y ∂(normalLaw (p + 1) ((1 / (R : ℝ)) • sigmaMat D ss g))))) := by
-  haveI := hP
+  have := hP
   have hpsd := sigmaMat_posSemidef_of_kernel hD hK
   have hisl : ∀ r (F : EuclideanSpace ℝ (Fin (p + 1)) →ᵇ ℝ),
       Tendsto (fun k => ∫ ω, F (Vtil D ss (calOf g k) (U k ω) r) ∂P) atTop
@@ -1264,7 +1255,7 @@ theorem part5d_of_runs {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sampl
   exact pooled_clt_from_island_clt_of_indep_streams D ss g hR hpsd U
     (fun k r => measurable_pi_iff.mpr (hU k r).1) hmV hi hisl
 
-/-! ### Conditional-law clauses of `thm_smc_random_calib_asymp` (`Proof.lean` l.249–251, 259–261) -/
+/-! ### Conditional-law clauses of `thm_smc_random_calib_asymp` -/
 
 theorem measurable_streams {R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {P : Measure Ω'}
     {U : Ω' → Fin R → ℕ → ℝ} (hU : ∀ r, IsIIDUniformStream P fun ω => U ω r) : Measurable U :=
@@ -1314,7 +1305,7 @@ theorem condLawPool_clt {n p R : ℕ} (D : Data n p) (ss : SamplerSettings p) (g
   rw [condLawPool_eq_map D ss P (U k) _ (hU k) (hV k)]
   exact (integral_map ((hV k).comp (hU k)).aemeasurable F.continuous.aestronglyMeasurable).symm
 
-/-- **Random calibration, Part 5(d), CLT clauses** (`Proof.lean` l.249–251 and 259–261): at every
+/-- **Random calibration, Part 5(d), CLT clauses** (`thm_smc_random_calib_asymp`): at every
 grid-and-burn-in `g`, runs agreeing with the island outputs give convergence of `Q_N^g` of every island,
 and, for independent islands, of the pooled law. -/
 theorem random_calib_part5d_clt {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)

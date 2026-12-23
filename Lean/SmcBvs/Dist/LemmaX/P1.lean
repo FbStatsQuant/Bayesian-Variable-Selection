@@ -13,7 +13,7 @@ import SmcBvs.Dist.LemmaX.Constants
   `m^c_b(S) = (2b)^{0.51} Γ(ν) / (π^{(n−1)/2} Γ(0.51)) · D_S^{−1/2} (2b + Q^c_S)^{−ν}`.
 * `Bev` = the event `𝓑_n` ([P1] l.58); `thmTa` = [P1] `thm:Ta` (l.255), model events; `lemNum` = [P1] `lem:num`
   (l.317); `lemDenRho` = the proof of [P1] `lem:den` (l.324) with `R_n` replaced by `ρ′ ≤ B` (X.md l.147–148;
-  `W3-POST2/lemmas/B_tail_approx.md` Steps 2–3, `r = 0`) — **X.md §10 item (1)**, to be line-checked.
+  `W3-POST2/lemmas/B_tail_approx.md` Steps 2–3, `r = 0`) (X.md §10 item (1)).
 All are stated for the data `D` of the instance and only for the model events needed here.
 -/
 

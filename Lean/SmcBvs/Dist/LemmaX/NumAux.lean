@@ -9,8 +9,6 @@ import SmcBvs.Dist.LemmaX.NoiseAux2
 `f₀(y_c) = φ_{n−1}(e)` cancels the Gaussian density of `e` (`lintegral_stdGaussPi`).
 -/
 
-set_option linter.unusedSectionVars false
-
 noncomputable section
 open scoped BigOperators ENNReal
 open MeasureTheory Matrix
@@ -32,6 +30,7 @@ theorem U_vec {U : Matrix (Fin n) (Fin (n - 1)) ℝ}
     Pi.smul_apply, smul_eq_mul]
   simp [Matrix.mulVec, dotProduct, hw]
 
+omit [Fintype κ] [DecidableEq κ] in
 theorem U_mat {U : Matrix (Fin n) (Fin (n - 1)) ℝ}
     (hU2 : U * Uᵀ = (1 : Matrix (Fin n) (Fin n) ℝ) - (1 / (n : ℝ)) • Matrix.of fun _ _ => (1 : ℝ))
     {A : Matrix (Fin n) κ ℝ} (hA : ∀ j, ∑ i, A i j = 0) : U * Uᵀ * A = A := by
@@ -44,6 +43,7 @@ theorem U_mat {U : Matrix (Fin n) (Fin (n - 1)) ℝ}
     simp [Matrix.mul_apply, hA j]
   rw [this]; simp
 
+omit [Fintype κ] [DecidableEq κ] in
 theorem gram_contrast {U : Matrix (Fin n) (Fin (n - 1)) ℝ} {A : Matrix (Fin n) κ ℝ}
     (hUA : U * Uᵀ * A = A) : (Uᵀ * A)ᵀ * (Uᵀ * A) = Aᵀ * A := by
   rw [Matrix.transpose_mul, Matrix.transpose_transpose]

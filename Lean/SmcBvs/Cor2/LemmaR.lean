@@ -7,7 +7,7 @@ import SmcBvs.ThmS.Proof
 /-!
 # Corollary 2 (`cor:many`): Lemma `A3:R` — the candidate problem (W2-LemmaR)
 
-Paper: `Manuscript/jrssb_draft/appendix/A3_thm3.tex` l.574–667 (Lemma `A3:R`, parts (o), (a)–(d) and the positive
+Paper: `Manuscript/jrssb_draft/appendix/A3_thm3.tex` (Lemma `A3:R`, parts (o), (a)–(d) and the positive
 half of (e)); `appendix/A1_thm1.tex` (`A1:sec:cor`, items 1–2).
 
 Every statement here is a consequence of A9′ (`CandGaussianResidual`, `Cor2/Statement.lean`); nothing is assumed.
@@ -26,7 +26,7 @@ Every statement here is a consequence of A9′ (`CandGaussianResidual`, `Cor2/St
   `P*(D_n^𝒞 ∈ B) ≤ P'_n(B)` with `P'_n = tr.iidLaw n` (`measure_preimage_le_iidLaw`; equality for measurable `B`,
   `measure_preimage_eq_iidLaw`); outer expectations transfer (`outerExpLE_comp`); the loss `1 - Π(S₀^𝒞 ∣ ·)`
   (`lossExact`, `1` off the defined posteriors) is a Borel function with values in `[0, 1]`
-  (`Cor2.measurable_lossExact`, `Cor2.lossExact_nonneg`, `Cor2.lossExact_le_one`), so it is `P*`-integrable
+  (`Cor2.measurable_lossExact`, `Cor2.lossExact_nonneg`, `TS.PD.lossExact_le_one`), so it is `P*`-integrable
   (`integrable_lossExact`) and its Bochner expectation obeys the outer bound
   (`integral_lossExact_le_of_outerExpLE`), and `P*(HPM = MPM = S₀^𝒞) ≥ 1 - 2b` for every tie rule
   `hpm : Ω n → Finset _`, which may depend on `ω` and not only on `D_n^𝒞` (`hpm_mpm_of_outerExpLE`).
@@ -155,9 +155,6 @@ theorem lossExact_nonneg (tr : TruthSeq) (n : ℕ) (D : Data n (tr.p n)) : 0 ≤
     have h1 : postModel D (tr.S0 n) ≤ 1 := (postProb_mem_Icc hn D (fun S' _ _ => S' = tr.S0 n)).2
     linarith
 
-theorem lossExact_le_one (tr : TruthSeq) (n : ℕ) (D : Data n (tr.p n)) : lossExact tr n D ≤ 1 :=
-  TS.PD.lossExact_le_one tr n D
-
 end Cor2
 
 /-! ## Lemma `A3:R`(o): the target is well defined; A9′ implies A9″ -/
@@ -178,7 +175,7 @@ theorem CandGaussianResidual.memLp_y {tr : TruthSeq} {Q : ∀ n, Measure ((Fin (
     {Ω : ℕ → Type} [∀ n, MeasurableSpace (Ω n)] {Pstar : ∀ n, Measure (Ω n)}
     {DnC : ∀ n, Ω n → Data n (tr.p n)} (h : CandGaussianResidual tr Q Ω Pstar DnC) (n : ℕ) :
     MemLp (fun z : (Fin (tr.p n) → ℝ) × ℝ => z.2) 2 (Q n) := by
-  haveI := h.Q_prob n
+  have := h.Q_prob n
   have hlin : MemLp (fun z : (Fin (tr.p n) → ℝ) × ℝ => tr.α n + ∑ j, z.1 j * tr.β n j) 2 (Q n) :=
     memLp_lin (fun j (z : (Fin (tr.p n) → ℝ) × ℝ) => z.1 j) (h.x_memLp n) (tr.α n) (tr.β n)
   have hy : (fun z : (Fin (tr.p n) → ℝ) × ℝ => z.2)
@@ -275,7 +272,7 @@ theorem CandGaussianResidual.rowLaw_eq {tr : TruthSeq} {Q : ∀ n, Measure ((Fin
     {Ω : ℕ → Type} [∀ n, MeasurableSpace (Ω n)] {Pstar : ∀ n, Measure (Ω n)}
     {DnC : ∀ n, Ω n → Data n (tr.p n)} (h : CandGaussianResidual tr Q Ω Pstar DnC) (n : ℕ) :
     Q n = tr.rowLaw n := by
-  haveI := h.Q_prob n
+  have := h.Q_prob n
   have hΦ : Measurable (fun z : (Fin (tr.p n) → ℝ) × ℝ => (z.1, candRes tr n z)) :=
     measurable_fst.prodMk (Cor2.measurable_candRes tr n)
   have hmap : (Q n).map (fun z : (Fin (tr.p n) → ℝ) × ℝ => (z.1, candRes tr n z))
@@ -306,14 +303,6 @@ theorem CandGaussianResidual.candLaw_eq {tr : TruthSeq} {Q : ∀ n, Measure ((Fi
     {DnC : ∀ n, Ω n → Data n (tr.p n)} (h : CandGaussianResidual tr Q Ω Pstar DnC) (n : ℕ) :
     (Pstar n).map (DnC n) = tr.iidLaw n := by
   rw [h.law n, TruthSeq.iidLaw, ← h.rowLaw_eq n]
-
-/-- Alias of `candLaw_eq`. -/
-theorem CandGaussianResidual.map_DnC_eq_iidLaw {tr : TruthSeq}
-    {Q : ∀ n, Measure ((Fin (tr.p n) → ℝ) × ℝ)} {Ω : ℕ → Type} [∀ n, MeasurableSpace (Ω n)]
-    {Pstar : ∀ n, Measure (Ω n)} {DnC : ∀ n, Ω n → Data n (tr.p n)}
-    (h : CandGaussianResidual tr Q Ω Pstar DnC) (n : ℕ) :
-    (Pstar n).map (DnC n) = tr.iidLaw n :=
-  h.candLaw_eq n
 
 /-- **(a)** A1 for the candidate problem, for the law `P'_n = tr.iidLaw n`. -/
 theorem CandGaussianResidual.toGaussianLinearModel {tr : TruthSeq}
@@ -347,7 +336,7 @@ theorem CandGaussianResidual.Pstar_prob {tr : TruthSeq} {Q : ∀ n, Measure ((Fi
     {Ω : ℕ → Type} [∀ n, MeasurableSpace (Ω n)] {Pstar : ∀ n, Measure (Ω n)}
     {DnC : ∀ n, Ω n → Data n (tr.p n)} (h : CandGaussianResidual tr Q Ω Pstar DnC) (n : ℕ) :
     IsProbabilityMeasure (Pstar n) := by
-  haveI := h.Q_prob n
+  have := h.Q_prob n
   have h1 : (Pstar n) Set.univ = ((Pstar n).map (DnC n)) Set.univ := by
     rw [Measure.map_apply (h.DnC_meas n) MeasurableSet.univ, Set.preimage_univ]
   refine ⟨?_⟩
@@ -393,13 +382,13 @@ theorem CandGaussianResidual.integrable_lossExact {tr : TruthSeq}
     {Pstar : ∀ n, Measure (Ω n)} {DnC : ∀ n, Ω n → Data n (tr.p n)}
     (h : CandGaussianResidual tr Q Ω Pstar DnC) (n : ℕ) :
     Integrable (fun ω => lossExact tr n (DnC n ω)) (Pstar n) := by
-  haveI := h.Pstar_prob n
+  have := h.Pstar_prob n
   have hmeas : Measurable (fun ω => lossExact tr n (DnC n ω)) :=
     (Cor2.measurable_lossExact tr n).comp (h.DnC_meas n)
   exact integrable_of_le_of_le (g₁ := fun _ => (0 : ℝ)) (g₂ := fun _ => (1 : ℝ))
     hmeas.aestronglyMeasurable
     (Filter.Eventually.of_forall fun ω => Cor2.lossExact_nonneg tr n (DnC n ω))
-    (Filter.Eventually.of_forall fun ω => Cor2.lossExact_le_one tr n (DnC n ω))
+    (Filter.Eventually.of_forall fun ω => TS.PD.lossExact_le_one tr n (DnC n ω))
     (integrable_const (0 : ℝ)) (integrable_const (1 : ℝ))
 
 /-- **(d)** The Bochner expectation of the loss obeys the outer bound. -/
@@ -441,11 +430,11 @@ theorem CandGaussianResidual.hpm_mpm_of_outerExpLE {tr : TruthSeq}
   · by_contra hlt
     rw [not_le] at hlt
     have hnE : ¬ Exceptional (DnC n ω) := fun hEx => by
-      have h1 : lossExact tr n (DnC n ω) = 1 := by unfold lossExact; rw [if_pos hEx]
+      have h1 : lossExact tr n (DnC n ω) = 1 := by unfold lossExact; rw [ite_eq_left hEx]
       linarith
     have hpost : 1 / 2 < postModel (DnC n ω) (tr.S0 n) := by
       have h1 : lossExact tr n (DnC n ω) = 1 - postModel (DnC n ω) (tr.S0 n) := by
-        unfold lossExact; rw [if_neg hnE]
+        unfold lossExact; rw [ite_eq_right hnE]
       linarith
     obtain ⟨h1, h2⟩ := TS.hpm_mpm_of_half (TS.one_le_of_not_exceptional (DnC n ω) hnE)
       (DnC n ω) hnE (tr.S0 n) hpost
@@ -464,10 +453,6 @@ def candProj {pC pF : ℕ} (C : Fin pC ↪ Fin pF) (x : Fin pF → ℝ) : Fin pC
 /-- The projection `(x, y) ↦ (x_𝒞, y)` of a full row. -/
 def candProjRow {pC pF : ℕ} (C : Fin pC ↪ Fin pF) (z : (Fin pF → ℝ) × ℝ) : (Fin pC → ℝ) × ℝ :=
   (candProj C z.1, z.2)
-
-/-- `candProjectData` is `candProjRow` row by row. -/
-lemma candProjectData_apply {n pC pF : ℕ} (C : Fin pC ↪ Fin pF) (D : Data n pF) (i : Fin n) :
-    candProjectData C D i = candProjRow C (D i) := rfl
 
 lemma measurable_candProj {pC pF : ℕ} (C : Fin pC ↪ Fin pF) : Measurable (candProj C) := by
   show Measurable fun x : Fin pF → ℝ => fun j : Fin pC => x (C j)
@@ -498,8 +483,8 @@ lemma card_extendByZero_le {m p : ℕ} (C : Fin m ↪ Fin p) (w : Fin m → ℝ)
   obtain ⟨j, -, hj⟩ := Finset.exists_ne_zero_of_sum_ne_zero hk'
   have hjk : C j = k := by
     by_contra hne
-    exact hj (if_neg hne)
-  rw [if_pos hjk] at hj
+    exact hj (ite_eq_right hne)
+  rw [ite_eq_left hjk] at hj
   exact Finset.mem_image.mpr ⟨j, Finset.mem_filter.mpr ⟨Finset.mem_univ j, hj⟩, hjk⟩
 
 /-- The equivalence `T ≃ C(T)` of a finite set of candidates with its image among the predictors. -/

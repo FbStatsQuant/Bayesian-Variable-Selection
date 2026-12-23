@@ -2,11 +2,11 @@ import SmcBvs.Cor2.Statement
 import SmcBvs.ThmM.Statement
 
 /-!
-# Corollary 3 (`cor:coef`): coefficients around the target — Lean statement (CP1)
+# Corollary 3 (`cor:coef`): coefficients around the target — definitions of the Lean statement
 
 Signed text: `Theory_work/Dept/cor3/COR3.md` Part A §1.1–§1.3 (verbatim from `phase1/PROPOSAL_FINAL.md`, SIGNED
 2026-12-06 by HQ under owner delegation; REVISIT edits `REVISIT_T1.md`, `REVISIT_T3.md`), §1.5 notes 1–9, and Part B.
-Manuscript: `Manuscript/jrssb_draft/sections/04_main_results.tex` l.340–423 (`\label{cor:coef}`, eqs. `norms`,
+Manuscript: `Manuscript/jrssb_draft/sections/04_main_results.tex` (`\label{cor:coef}`, eqs. `norms`,
 `normrel`), `sections/03_assumptions.tex` (A8, A9′, A10, A4–A7′); proof `appendix/A5_cor3.tex` (`\label{app:cor3}`).
 
 Line-by-line fidelity map, deviations `D-C3-…`, non-claims and non-vacuity: `Lean/CP1_cor3.md`.
@@ -29,7 +29,7 @@ Line-by-line fidelity map, deviations `D-C3-…`, non-claims and non-vacuity: `L
   (∑_j Var(x_j) δ_j²)^{1/2}` with `Var(x_j) = tr.var n j`.
 * **Probabilities of data events** are outer measures `P {ω | …}`, `Pstar n {ω | …}` (Decision L-3, `D-S1`).
 * **Hygiene.** No `variable` blocks, hidden instances, `[Fact …]` or `universe` declarations. Every outer binder of the
-  five mains is explicit. The only instance binders are `[MeasurableSpace Ω]` (Part I, as in `thm_mis`) and
+  six mains is explicit. The only instance binders are `[MeasurableSpace Ω]` (Part I, as in `thm_mis`) and
   `[∀ n, MeasurableSpace (Ω n)]` *inside* the quantified law family (Part II, as in `cor_many_*`).
 -/
 

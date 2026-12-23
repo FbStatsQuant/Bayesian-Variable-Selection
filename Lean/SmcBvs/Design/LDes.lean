@@ -9,7 +9,6 @@ import SmcBvs.Assumptions.Basic
 Part 1: population moments of the standardised design, `Γ` and its positive semidefiniteness (L2).
 -/
 
-set_option linter.unusedSectionVars false
 noncomputable section
 open MeasureTheory ProbabilityTheory Finset Matrix
 open scoped ENNReal
@@ -47,22 +46,26 @@ lemma integral_zstd (hL2 : ∀ j, MemLp (fun x : Fin p → ℝ => x j) 2 Px) (j 
   rw [integral_div, integral_sub (integrable_coord hL2 j) (integrable_const _)]
   simp [colMean]
 
+omit [IsProbabilityMeasure Px] in
 lemma zstd_mul (j k : Fin p) (x : Fin p → ℝ) :
     zstd Px j x * zstd Px k x =
       ((x j - colMean Px j) * (x k - colMean Px k)) /
         (Real.sqrt (colVar Px j) * Real.sqrt (colVar Px k)) := by
   unfold zstd; rw [div_mul_div_comm]
 
+omit [IsProbabilityMeasure Px] in
 lemma integral_zstd_mul (j k : Fin p) :
     ∫ x, zstd Px j x * zstd Px k x ∂Px = Gam Px j k := by
   simp_rw [zstd_mul j k]
   rw [integral_div]; rfl
 
+omit [IsProbabilityMeasure Px] in
 lemma Gam_diag (j : Fin p) (hj : 0 < colVar Px j) : Gam Px j j = 1 := by
   rw [← integral_zstd_mul j j]
   simp_rw [← sq]
   exact integral_zstd_sq Px j hj
 
+omit [IsProbabilityMeasure Px] in
 lemma Gam_symm : (Gam Px).transpose = Gam Px := by
   ext j k; simp [Gam, mul_comm]
 
@@ -80,6 +83,7 @@ lemma integral_wzs (hL2 : ∀ j, MemLp (fun x : Fin p → ℝ => x j) 2 Px) (w :
   refine Finset.sum_eq_zero fun j _ => ?_
   rw [integral_const_mul, integral_zstd hL2, mul_zero]
 
+omit [IsProbabilityMeasure Px] in
 lemma wzs_sq (w : Fin p → ℝ) (x : Fin p → ℝ) :
     wzs Px w x ^ 2 = ∑ j, ∑ k, w j * w k * (zstd Px j x * zstd Px k x) := by
   unfold wzs
@@ -115,7 +119,6 @@ lemma variance_wzs (hL2 : ∀ j, MemLp (fun x : Fin p → ℝ => x j) 2 Px)
 
 end Moments
 
-
 /-! ## Sub-Gaussianity on sparse supports, and the null event (L1) -/
 
 section Null
@@ -133,6 +136,7 @@ lemma supSize_single (j : Fin p) : supSize (Pi.single j (1 : ℝ) : Fin p → �
   rw [Finset.card_eq_one]
   exact ⟨j, by ext i; by_cases h : i = j <;> simp [Pi.single_apply, h]⟩
 
+omit [IsProbabilityMeasure Px] in
 /-- `(SG₁)` of `B1.md:9–10` is the one-coordinate case of `(SG_q)` (`Var ζ_j = 1`). -/
 lemma SGq.single {K : ℝ} {q : ℕ} (h : SGq Px K q) (hq : 1 ≤ q) (j : Fin p)
     (hv : 0 < colVar Px j) : SubG (zstd Px j) Px (K ^ 2) := by
@@ -177,6 +181,7 @@ lemma integrable_shift_sq (hL2 : ∀ j, MemLp (fun x : Fin p → ℝ => x j) 2 P
 def Zv (T : Finset (Fin p)) (z : Fin p → ℝ) (v : ℝ × (T → ℝ)) : ℝ :=
   v.1 + ∑ j : T, v.2 j * z j
 
+omit [IsProbabilityMeasure Px] in
 lemma Zv_eq (T : Finset (Fin p)) (x : Fin p → ℝ) (v : ℝ × (T → ℝ)) :
     Zv T (fun j => zstd Px j x) v = v.1 + wzs Px (padVec (Subtype.val : T → Fin p) v.2) x := by
   unfold Zv wzs
@@ -249,7 +254,6 @@ theorem null_ae (hL2 : ∀ j, MemLp (fun x : Fin p → ℝ => x j) 2 Px) (n : �
 
 end Null
 
-
 /-! ## The scalar tails at a net point, and the numeric inequality (L3) -/
 
 section Tails
@@ -264,6 +268,7 @@ def DX {n : ℕ} (X : Fin n → (Fin p → ℝ)) : Data n p := fun i => (X i, 0)
 def EdesX (Px : Measure (Fin p → ℝ)) (q : ℕ) {n : ℕ} (X : Fin n → (Fin p → ℝ)) : Prop :=
   Edes (colMean Px) (fun j => Real.sqrt (colVar Px j)) (Gam Px) q (DX X)
 
+omit [IsProbabilityMeasure Px] in
 lemma Qemp_DX {n : ℕ} (X : Fin n → (Fin p → ℝ)) (T : Finset (Fin p)) (v : ℝ × (T → ℝ)) :
     Qemp (zrow (colMean Px) (fun j => Real.sqrt (colVar Px j)) (DX X)) T v =
       ((n : ℝ))⁻¹ * ∑ i, (v.1 + wzs Px (padVec (Subtype.val : T → Fin p) v.2) (X i)) ^ 2 := by
@@ -415,7 +420,6 @@ theorem numeric_union (p q : ℕ) {K : ℝ} (hK : 1 ≤ K) (n : ℕ) (hq : 1 ≤
 
 end Numeric
 
-
 /-! ## The sample-level bound (L3) -/
 
 section Sample
@@ -486,6 +490,7 @@ lemma hnull_ae (hL2 : ∀ j, MemLp (fun x : Fin p → ℝ => x j) 2 Px) (n : ℕ
       (DX X) i j) = 0 := fun i => hz i
   rw [Finset.sum_eq_zero (fun i _ => by rw [this i]; norm_num), mul_zero]
 
+omit [IsProbabilityMeasure Px] in
 /-- `E₁` for the standardised sample (B1(a)'s sample set) gives the `E1` of `B2`. -/
 lemma E1_of_E1x (hv : ∀ j, 0 < colVar Px j) {n : ℕ} {X : Fin n → (Fin p → ℝ)}
     (hX : X ∈ E1x Px n) : E1 (fun j => Real.sqrt (colVar Px j)) (DX X) := by

@@ -50,16 +50,16 @@ to the live work. *archive*: not used. Old paths inside frozen files, records an
 | `Theory/FOLLOW_UPS.md` | 1 | live | ideas for later (growing sparsity and others); nothing active |
 | `Theory/PAPER_ARGUMENTS.md` | 1 | live | arguments and answers for the paper and referees |
 
-### Lean (354 files)
+### Lean (358 files)
 
 | Path | Files | Status | What |
 |---|--:|---|---|
-| `Lean/SmcBvs` | 186 | live | the Lean 4 library: all theorems, one library for both papers |
+| `Lean/SmcBvs` | 184 | live | the Lean 4 library: all theorems, one library for both papers |
 | `Lean/scripts` | 34 | live | build, statement guard and axiom check (`check.sh` covers 50 main theorems) |
 | `Lean/plan` | 21 | record | statement and checkpoint reviews |
-| `Lean/tasks` | 79 | record | task briefs and reports per theorem |
+| `Lean/tasks` | 84 | record | task briefs and reports per theorem |
 | `Lean/verify` | 6 | record | independent verification reports |
-| `Lean/*` | 28 | live | README, STATUS, HANDOFF, checkpoint files, paper-versus-Lean deltas, pins |
+| `Lean/*` | 29 | live | README, STATUS, HANDOFF, checkpoint files, paper-versus-Lean deltas, pins |
 
 ### Sampler (347 files)
 
@@ -155,7 +155,7 @@ to the live work. *archive*: not used. Old paths inside frozen files, records an
 ## Known gaps
 
 - The two paper drafts are not in Git, because this repository is public.
-- The Lean library was not rebuilt for the reorganisation; its files did not change. A full revision started 2026-12-22.
+- Lean: all 50 main theorems build and pass (revision of 2026-12-22, [`Lean/REVISION_2026-12.md`](Lean/REVISION_2026-12.md)). Its open items O1 to O11 are listed there; O1 and O2 are two missing examples.
 - The October campaign's checksum script reports one failure (22 of 23 pass). It was there before the move: that block
   lists the v2.1 sampler, and the live one is v3.1.1.
 - `Sampler/core` is the tagged method `method-v3.1.1-listpip` plus visit logging (off by default), so it is not

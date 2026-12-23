@@ -8,8 +8,8 @@ import SmcBvs.Design.B2
 /-!
 # Theorem 5, Lemma `A7:improve`: noise units (C.3) and the noise parts (c), (d) of the good event (C.4)
 
-Paper: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, step (C.3) "Noise units" (l.485–497), items (c), (d) of
-(C.4) "The good event" (l.499–515), fact (E5) (l.368).
+Paper: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, step (C.3) "Noise units", items (c), (d) of
+(C.4) "The good event", fact (E5).
 
 **Noise in noise units, read off the data.** For a truth `tr` (Theorem 2's objects) the noise of row `i`, in units of
 `σ*`, is `noiseU tr n D i = (yʳᵢ − α* − xᵢᵀβ*)/σ*`, and `η = etaVec tr n D = C (ε/σ*)` is its centred version
@@ -112,12 +112,6 @@ lemma noiseU_dataEquiv (tr : TruthSeq) (n : ℕ) (hσ : 0 < tr.σ n)
   rw [div_eq_iff hσ.ne']
   linear_combination hs
 
-lemma dataEquiv_symm_apply (tr : TruthSeq) (n : ℕ) (hσ : 0 < tr.σ n) (D : Data n (tr.p n)) :
-    (dataEquiv tr n hσ).symm D = (designOf D, noiseU tr n D) := by
-  have h := (dataEquiv tr n hσ).apply_symm_apply D
-  set z := (dataEquiv tr n hσ).symm D
-  rw [← h, designOf_dataEquiv, noiseU_dataEquiv]
-
 /-- **A1 as design × unit noise.** The data law is the image of `(Pₓ)^{⊗n} ⊗ N(0, I_n)` under `Ψ`. -/
 theorem law_eq_map {tr : TruthSeq} {P : ∀ n, Measure (Data n (tr.p n))} (hGL : GaussianLinearModel tr P)
     (n : ℕ) : P n = (desNoiseLaw tr n).map (dataEquiv tr n (hGL.σ_pos n)) := by
@@ -146,21 +140,6 @@ theorem law_apply {tr : TruthSeq} {P : ∀ n, Measure (Data n (tr.p n))} (hGL : 
   ext z
   simp only [Set.mem_preimage, Set.mem_ofPred_eq, designOf_dataEquiv, noiseU_dataEquiv]
 
-lemma measurable_designOf : Measurable (designOf (n := n) (p := p)) := by
-  unfold designOf; fun_prop
-
-lemma measurable_noiseU (tr : TruthSeq) (n : ℕ) : Measurable (noiseU tr n) := by
-  refine measurable_pi_iff.mpr fun i => ?_
-  refine (((D1.meas_yraw i).sub measurable_const).sub (Finset.measurable_sum _ fun j _ => ?_)).div_const _
-  exact (D1.meas_xcol i j).mul_const _
-
-lemma measurable_etaVec (tr : TruthSeq) (n : ℕ) : Measurable (etaVec tr n) := by
-  have h := measurable_noiseU tr n
-  refine measurable_pi_iff.mpr fun i => ?_
-  unfold etaVec LX.eC
-  exact ((measurable_pi_apply i).comp h).sub
-    ((Finset.measurable_sum _ fun k _ => (measurable_pi_apply k).comp h).div_const _)
-
 /-! ## (C.3) Noise units: deterministic identities -/
 
 lemma tCoef_eq_zero_of_not_mem (tr : TruthSeq) (n : ℕ) (D : Data n (tr.p n)) {j : Fin (tr.p n)}
@@ -185,18 +164,6 @@ lemma muSig_eq (tr : TruthSeq) (n : ℕ) (D : Data n (tr.p n)) (hd : ∀ j ∈ t
       by_contra h
       exact hj (by simp [TruthSeq.S0, h])
     simp [tCoef, hβ]
-
-/-- `∑ᵢ ηᵢ = 0`. -/
-lemma sum_eC (ε : Fin n → ℝ) : ∑ i, LX.eC ε i = 0 := by
-  rcases Nat.eq_zero_or_pos n with h | h
-  · subst h; simp
-  · have hn' : (n : ℝ) ≠ 0 := by positivity
-    unfold LX.eC
-    rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
-      mul_div_cancel₀ _ hn', sub_self]
-
-lemma sum_etaVec (tr : TruthSeq) (n : ℕ) (D : Data n (tr.p n)) : ∑ i, etaVec tr n D i = 0 :=
-  sum_eC _
 
 /-- `(Cε)ᵀ w = εᵀ w` for `w ⊥ 𝟙`. -/
 lemma eC_dot_of_sum (ε w : Fin n → ℝ) (hw : ∑ i, w i = 0) : LX.eC ε ⬝ᵥ w = ε ⬝ᵥ w := by
@@ -503,11 +470,6 @@ def hDir (X : Fin n → Fin p → ℝ) (S : Finset (Fin p)) (j : Fin p) : Fin n 
 /-- `g_S = (I − P_S) μ / ‖(I − P_S) μ‖` (zero when the residual is zero). -/
 def gDir (tr : TruthSeq) (n : ℕ) (X : Fin n → Fin (tr.p n) → ℝ) (S : Finset (Fin (tr.p n))) : Fin n → ℝ :=
   unitDir (resid X S (muDes tr n X))
-
-lemma Xs_designOf (D : Data n p) : Xs (designOf D) = Xmat D := rfl
-
-lemma muDes_designOf (tr : TruthSeq) (n : ℕ) (D : Data n (tr.p n)) :
-    muDes tr n (designOf D) = muSig tr n D := rfl
 
 lemma unitDir_cases (v : Fin n → ℝ) : unitDir v = 0 ∨ unitDir v ⬝ᵥ unitDir v = 1 := by
   by_cases hv : v ⬝ᵥ v = 0

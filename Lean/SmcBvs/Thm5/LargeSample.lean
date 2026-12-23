@@ -3,23 +3,23 @@ import SmcBvs.Thm5.Scoring
 import SmcBvs.Thm5.TransferT
 import SmcBvs.Thm5.Measurable
 import SmcBvs.Thm5.OneIsland
+import SmcBvs.Thm5.CertC2
 
 /-!
-# Theorem 5, module Z1: Part T in large samples (`thm_bridge_T_large`) and Corollary 4 (`cor_visit`)
+# Theorem 5: Part T in large samples (`thm_bridge_T_large`) and Corollary 4 (`cor_visit`)
 
-Paper: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, "Large-sample readings" (l.312–331), Lemma `A7:lemM`
-(l.52–89) and its uses (l.110–124), "The target" (l.126–134), fact (E7) (l.375), proof of Corollary `cor:visit`
-(l.708–721).
+Paper: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, "Large-sample readings", Lemma `A7:lemM`
+and its uses, "The target", fact (E7), proof of Corollary `cor:visit` (§`A7:s-visit`).
 
 ## Structure (namespace `SmcBvs.T5.LargeSample` for the intermediate layer)
 * §1 `LaunchNull` calculus: monotonicity, unions, the split `𝓛 = (𝓛 ∩ {z ∈ Ω}) ∪ (𝓛 ∩ {z ∉ Ω})` with
   `{z ∉ Ω} ⊆ {δ > 1/2}` (PD-T5-1, D-T5-5), and (E7) in outer-measure form (`launchNull_of_cap`).
 * §2 Facts on `π, δ, ρ` at valid data.
 * §3 The rates: `(B + 5) ρ_{z_n} = o_P(1)` under P4 or the general-`B_n` condition, hence `(B + 5) δ = o_P(1)`.
-* §4 The instances of Lemma `A7:lemM` (module C2, `OneIsland.lean`) as named propositions `Inst…`: these are the
+* §4 The instances of Lemma `A7:lemM` (`OneIsland.lean`) as named propositions `Inst…`: these are the
   conclusions of `inst_T1_island` (i), `inst_T1_pool` (ii), `inst_T3_U` (iii), `inst_T2_abs` (iv), `inst_T2_D` (v),
   and `InstT3URel`, the relative form of (iii) with a data-dependent threshold `Kρ + c` (conditional Markov,
-  paper l.710–712).
+  §`A7:s-visit`, first step).
 * §5 The large-sample readings, conjunct by conjunct, from the instances (no measure theory beyond (E7)).
 * §6 Corollary 4: visits, P3, the display, (V½), (V0), delivered outputs.
 * §7 The cores `T_large_core`, `cor_visit_core` (statements of the mains with the instances as hypotheses).
@@ -34,12 +34,6 @@ namespace T5
 namespace LargeSample
 
 /-! ## 1. `LaunchNull` calculus -/
-
-theorem launchNull_mono {p R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, MeasurableSpace (Ω' n)]
-    {Ps : ∀ n, Measure (Ω' n)} {E : ∀ n, RunSetup n (p n) (R n) (Ω' n)} {F G : ∀ n, Ω' n → Prop}
-    (hG : LaunchNull Ps E G) (hFG : ∀ n, ∀ ω ∈ (E n).launch, F n ω → G n ω) : LaunchNull Ps E F :=
-  tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hG (fun _ => zero_le)
-    fun n => measure_mono fun ω hω => ⟨hω.1, hFG n ω hω.1 hω.2⟩
 
 theorem launchNull_or {p R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, MeasurableSpace (Ω' n)]
     {Ps : ∀ n, Measure (Ω' n)} {E : ∀ n, RunSetup n (p n) (R n) (Ω' n)} {F G : ∀ n, Ω' n → Prop}
@@ -119,37 +113,16 @@ theorem launchNull_of_cap {p R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, Meas
 
 /-! ## 2. `π, δ, ρ` at valid data -/
 
-theorem piPost_eq_zero_of_not_mem {n p : ℕ} {D : Data n p} (hD : ValidData D) {z : Finset (Fin p)}
-    (hz : z ∉ Omega D) : piPost D z = 0 := by
-  rw [Thm4.Positive.piPost_eq D hD, ite_eq_right hz]
-
-theorem deltaZ_nonneg {n p : ℕ} {D : Data n p} (hD : ValidData D) (z : Finset (Fin p)) : 0 ≤ deltaZ D z := by
-  unfold deltaZ
-  linarith [piPost_le_one hD z]
-
-theorem rhoZ_nonneg {n p : ℕ} {D : Data n p} (hD : ValidData D) (z : Finset (Fin p)) : 0 ≤ rhoZ D z :=
-  div_nonneg (deltaZ_nonneg hD z) (Thm4.Positive.piPost_nonneg D hD z)
-
 theorem half_lt_deltaZ_of_not_mem {n p : ℕ} {D : Data n p} (hD : ValidData D) {z : Finset (Fin p)}
     (hz : z ∉ Omega D) : 1 / 2 < deltaZ D z := by
   unfold deltaZ
-  rw [piPost_eq_zero_of_not_mem hD hz]
+  rw [Thm4.Invariance.piPost_eq_zero_of_not_mem D hD hz]
   norm_num
-
-/-- `δ = π ρ ≤ ρ` inside `Ω`. -/
-theorem deltaZ_le_rhoZ {n p : ℕ} {D : Data n p} (hD : ValidData D) {z : Finset (Fin p)} (hz : z ∈ Omega D) :
-    deltaZ D z ≤ rhoZ D z := by
-  have hπ := Thm4.Positive.piPost_pos_of_mem_Omega D hD hz
-  have h1 := piPost_le_one hD z
-  have h0 := deltaZ_nonneg hD z
-  unfold rhoZ
-  rw [le_div_iff₀ hπ]
-  nlinarith
 
 /-- `ρ = δ/π ≤ 2δ` when `π ≥ 1/2`. -/
 theorem rhoZ_le_two_deltaZ {n p : ℕ} {D : Data n p} (hD : ValidData D) {z : Finset (Fin p)}
     (hπ : 1 / 2 ≤ piPost D z) : rhoZ D z ≤ 2 * deltaZ D z := by
-  have h0 := deltaZ_nonneg hD z
+  have h0 := Round.deltaZ_nonneg D hD z
   unfold rhoZ
   rw [div_le_iff₀ (by linarith)]
   nlinarith
@@ -157,10 +130,10 @@ theorem rhoZ_le_two_deltaZ {n p : ℕ} {D : Data n p} (hD : ValidData D) {z : Fi
 /-- `π(z) max{o, ρ_z} ≤ max{o, 0} + ρ_z`. -/
 theorem pi_mul_max_le {n p : ℕ} {D : Data n p} (hD : ValidData D) (z : Finset (Fin p)) (o : ℝ) :
     piPost D z * max o (rhoZ D z) ≤ max o 0 + rhoZ D z := by
-  have hρ := rhoZ_nonneg hD z
+  have hρ := Round.rhoZ_nonneg D hD z
   have hM : 0 ≤ max o (rhoZ D z) := le_trans hρ (le_max_right _ _)
   have h1 : piPost D z * max o (rhoZ D z) ≤ max o (rhoZ D z) :=
-    mul_le_of_le_one_left hM (piPost_le_one hD z)
+    mul_le_of_le_one_left hM (Thm4.Positive.piPost_le_one D hD z)
   refine h1.trans (max_le ?_ ?_)
   · linarith [le_max_left o 0]
   · linarith [le_max_right o 0]
@@ -199,7 +172,7 @@ theorem rho_tail {p R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, MeasurableSpa
     have hπ : 1 / 2 ≤ piPost ((E n).Dat ω) ((E n).tgt (zOf n) ω) := by
       linarith [min_le_right (ε / 42) (1 / 2)]
     have h2 : (E n).rho (zOf n) ω ≤ 2 * (E n).delta (zOf n) ω := rhoZ_le_two_deltaZ hv hπ
-    have hρ0 : 0 ≤ (E n).rho (zOf n) ω := rhoZ_nonneg hv _
+    have hρ0 : 0 ≤ (E n).rho (zOf n) ω := Round.rhoZ_nonneg _ hv _
     have hB' : (((E n).ss ω).B : ℝ) ≤ 16 := by exact_mod_cast hB n ω hL
     have h1 : ((((E n).ss ω).B : ℝ) + 5) * (E n).rho (zOf n) ω ≤ 21 * (E n).rho (zOf n) ω :=
       mul_le_mul_of_nonneg_right (by linarith) hρ0
@@ -217,7 +190,7 @@ theorem deltaB_tail {p R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, Measurable
   intro ε hε
   refine launchNull_of_omega hconc (launchNull_mono (hρ ε hε) fun n ω hL h => ?_)
   have hv : ValidData ((E n).Dat ω) := hL.1
-  have h1 : (E n).delta (zOf n) ω ≤ (E n).rho (zOf n) ω := deltaZ_le_rhoZ hv h.1
+  have h1 : (E n).delta (zOf n) ω ≤ (E n).rho (zOf n) ω := Round.deltaZ_le_rhoZ _ hv h.1
   have h2 := mul_le_mul_of_nonneg_left h1 (show (0 : ℝ) ≤ (((E n).ss ω).B : ℝ) + 5 by positivity)
   exact lt_of_lt_of_le h.2 h2
 
@@ -230,7 +203,7 @@ theorem rho_plain_tail {p R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, Measura
     ∀ ε : ℝ, 0 < ε → LaunchNull Ps E fun n ω => ε < (E n).rho (zOf n) ω := by
   intro ε hε
   refine launchNull_mono (hρ ε hε) fun n ω hL h => ?_
-  have hρ0 : 0 ≤ (E n).rho (zOf n) ω := rhoZ_nonneg hL.1 _
+  have hρ0 : 0 ≤ (E n).rho (zOf n) ω := Round.rhoZ_nonneg _ hL.1 _
   have hB0 : (0 : ℝ) ≤ ((E n).ss ω).B := Nat.cast_nonneg _
   have : (E n).rho (zOf n) ω ≤ ((((E n).ss ω).B : ℝ) + 5) * (E n).rho (zOf n) ω :=
     le_mul_of_one_le_left hρ0 (by linarith)
@@ -284,7 +257,7 @@ def InstT2D {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] (Ps : Measure Ω')
       ≤ ∫⁻ ω in E.launch, ENNReal.ofReal (min 1 (((((E.ss ω).B : ℝ) + 5) * E.delta zOf ω +
           piPost (E.Dat ω) (E.tgt zOf ω) * max (E.o0 zOf ω) (E.rho zOf ω)) / ε)) ∂Ps
 
-/-! ## 5. The large-sample readings (`A7` l.312–331) -/
+/-! ## 5. The large-sample readings (`A7`, "Large-sample readings") -/
 
 /-- **T(4)**: `P(z_n ∈ Sc, HPM̂ ≠ z_n) ≤ P(π(z_n) ≤ 1/2) → 0`. -/
 theorem null_T4 {p R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, MeasurableSpace (Ω' n)]
@@ -537,7 +510,7 @@ theorem errOf_eq {n p R : ℕ} {Ω' : Type*} {E : RunSetup n p R Ω'} {out : Ω'
   unfold RunOut.errOf errPool
   simp only [pipOf_eq hOut hL]
 
-/-- **`U = O_P(ρ_{z_n})`** (conditional Markov, `A7` l.710–712): `K = 42/ε` and `n₀` from concentration. -/
+/-- **`U = O_P(ρ_{z_n})`** (conditional Markov, §`A7:s-visit`): `K = 42/ε` and `n₀` from concentration. -/
 theorem U_OP_rho {p R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, MeasurableSpace (Ω' n)]
     {Ps : ∀ n, Measure (Ω' n)} {E : ∀ n, RunSetup n (p n) (R n) (Ω' n)}
     (hprob : ∀ n, IsProbabilityMeasure (Ps n)) (hLm : ∀ n, MeasurableSet (E n).launch)
@@ -578,7 +551,7 @@ theorem U_OP_rho {p R : ℕ → ℕ} {Ω' : ℕ → Type*} [∀ n, MeasurableSpa
             (E n).rho (zOf n) ω) / (42 / ε * (E n).rho (zOf n) ω + 1 / ((k : ℝ) + 1)))) ∂(Ps n)
         ≤ ∫⁻ ω in (E n).launch, ENNReal.ofReal (ε / 2) ∂(Ps n) := by
           refine setLIntegral_mono' (hLm n) fun ω hL => ENNReal.ofReal_le_ofReal ?_
-          have hρ0 : 0 ≤ (E n).rho (zOf n) ω := rhoZ_nonneg hL.1 _
+          have hρ0 : 0 ≤ (E n).rho (zOf n) ω := Round.rhoZ_nonneg _ hL.1 _
           have hB' : (((E n).ss ω).B : ℝ) ≤ 16 := by exact_mod_cast hP4 n ω hL
           have hc : (0 : ℝ) < 1 / ((k : ℝ) + 1) := by positivity
           have hpos : 0 < 42 / ε * (E n).rho (zOf n) ω + 1 / ((k : ℝ) + 1) := by positivity
@@ -831,7 +804,7 @@ theorem instT3URel {n p R : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {Ps : Measu
   have hρ : ∀ ω ∈ E.launch, tauRel zOf K c (runX E ω) = K * E.rho zOf ω + c := fun ω hL => by
     show K * max (rhoZ (E.Dat ω) (zOf (E.Dat ω) (E.Cal ω))) 0 + c =
       K * rhoZ (E.Dat ω) (zOf (E.Dat ω) (E.Cal ω)) + c
-    rw [max_eq_left (rhoZ_nonneg hL.1 _)]
+    rw [max_eq_left (Round.rhoZ_nonneg _ hL.1 _)]
   calc Ps {ω | ω ∈ E.launch ∧ E.tgt zOf ω ∈ Omega (E.Dat ω) ∧ K * E.rho zOf ω + c < E.Uv zOf ω}
       ≤ Ps {ω | ω ∈ E.launch ∧ E.tgt zOf ω ∈ Omega (E.Dat ω) ∧ tauRel zOf K c (runX E ω) < E.Uv zOf ω} :=
         measure_mono fun ω hω => ⟨hω.1, hω.2.1, by rw [hρ ω hω.1]; exact hω.2.2⟩

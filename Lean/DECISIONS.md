@@ -44,3 +44,13 @@ Task lead: Opus 5.5 (Claude Personal, high). Manager rulings and HQ approvals ar
   by HQ (same-proof rule); **`B1a_one_le` kept** (paper B.1(iii)).
 - **Compute:** desktop builds suspended by HQ (standing rule), Owls off; all builds on NOTS, final checks with
   `Lean/scripts/nots/short_stage_job.sh` (cold build staged to node-local /tmp).
+
+## Later results
+The rulings for Theorems 3–5 and Corollaries 2–4 are in the `CP1_*.md` file of each result (deviation lists `D-…`).
+Theorem 5, Corollary 4 and Remark `rem:search`: D-T5-1 to D-T5-17 and proof notes PD-T5-1 to PD-T5-12 in `CP1_thm5.md`;
+D-T5-1 and D-T5-8 accepted by HQ 2026-12-09.
+
+## Revision of December 2026
+- 2026-12-22 — Lean manager: the item left open in `tasks/P1B_THM12/STATUS.md` is decided; the unused `LX.dt`, `projSq`, `projSq_eq`,
+  `projSq_tail`, `projSq_eC` (file `Dist/LemmaX/Core.lean`) and the lemmas only they used, `ChiSqMgf.toLe` and `lem_chi_a`, are deleted.
+  They are at `88e6d501`.

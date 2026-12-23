@@ -1,0 +1,4 @@
+ref: 88e6d501737e9ed2b189281113643595cb0f150b
+written: 2026-12-22T20:56:01-06:00
+mains: 50
+toolchain: leanprover/lean4:v4.35.0-rc2

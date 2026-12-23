@@ -3,19 +3,18 @@ import SmcBvs.Thm4.ListCatCore
 import SmcBvs.Dist.Dist1.Meas
 
 /-!
-# Theorem 5, module C1 (part 1): scores measurable in the data; discrete measurability; `Calib` pieces
+# Theorem 5: scores measurable in the data; discrete measurability; `Calib` pieces
 
-Paper: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, paragraph "Joint measurability used in Lemma `A7:lemM`"
-(l.91–108), extending Lemma `A6:lem12` (`appendix/A6_thm4.tex`) from (calibration, stream) at fixed data to
+Paper: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, paragraph "Joint measurability used in Lemma `A7:lemM`",
+extending Lemma `A6:lem12` (`appendix/A6_thm4.tex`) from (calibration, stream) at fixed data to
 (data, calibration, stream). The run itself is treated in `Thm5/MeasurableRun.lean`.
 
 ## Interface (exported; namespace `SmcBvs.T5`)
 * `DMeas f` — `f : Ω → α` has countable range and measurable fibres (measurability for the discrete σ-algebra
   on the values actually taken). Closure: `DMeas.const`, `.comp`, `.prod`, `.bind`, `.measurable_bind`,
   `.of_measurable`, `.measurable`, `.preimage`, `.congr`.
-* **Scores (Target 1).** `measurable_mS`, `measurable_rRatio`, `measurable_modelPrior`, `measurable_gamma0`,
-  `measurable_Z0bar`, `measurable_pi0`, `measurable_dFunc`, `measurable_gammaPhi` (jointly in `(D, φ)`),
-  `measurable_oProb` (jointly in `(D, φ)`), `measurable_piPost`, `measurable_pipPost`, `measurable_Zev`,
+* **Scores (Target 1).** `measurable_mS`, `measurable_rRatio`, `measurable_gamma0`,
+  `measurable_Z0bar`, `measurable_dFunc`, `measurable_piPost`, `measurable_Zev`,
   `measurable_Kc`, `measurable_wPrior_pret`, `measurable_eBlock`, `measurable_FTable`, `measurable_D0Table`,
   `measurable_hRec`, `measurableSet_mem_Omega`, `measurableSet_validData`.
 * **`Calib` pieces.** `mkCal ξ L N hN : Calib`, `measurable_mkCal`, `measurable_calT`, `measurable_calL`,
@@ -117,7 +116,7 @@ end DMeas
 theorem measurable_list_sum_map {Ω β : Type*} [MeasurableSpace Ω] (l : List β) (g : β → Ω → ℝ)
     (hg : ∀ b, Measurable (g b)) : Measurable fun ω => (l.map fun b => g b ω).sum := by
   induction l with
-  | nil => simpa using (measurable_const : Measurable fun _ : Ω => (0 : ℝ))
+  | nil => simp
   | cons b l ih =>
     simp only [List.map_cons, List.sum_cons]
     exact Measurable.add (hg b) ih
@@ -168,8 +167,8 @@ private theorem meas_inv_entry {α : Type*} [MeasurableSpace α] {m : Type*} [Fi
   refine (D1.meas_det M h).inv.mul (D1.meas_det _ fun i j => ?_)
   simp only [Matrix.updateRow_apply]
   by_cases hi : i = b
-  · simp only [if_pos hi]; exact measurable_const
-  · simp only [if_neg hi]; exact h i j
+  · simp only [ite_eq_left hi]; exact measurable_const
+  · simp only [ite_eq_right hi]; exact h i j
 
 end Matrices
 
@@ -177,11 +176,6 @@ variable {n p : ℕ}
 
 theorem measurableSet_mem_Omega (S : Finset (Fin p)) : MeasurableSet {D : Data n p | S ∈ Omega D} :=
   D1.meas_mem_Omega S
-
-theorem measurable_modelPrior (S : Finset (Fin p)) : Measurable fun D : Data n p => modelPrior D S :=
-  D1.meas_modelPrior S
-
-theorem measurable_pret : Measurable fun D : Data n p => pret D := D1.meas_pret
 
 theorem measurable_Kc : Measurable fun D : Data n p => Kc D :=
   (measurable_from_nat (f := fun k : ℕ => capK n k)).comp D1.meas_pret
@@ -253,12 +247,6 @@ theorem measurable_Z0bar (ss : SamplerSettings p) : Measurable fun D : Data n p 
   unfold Z0bar
   exact measurable_sum_Omega _ fun S => measurable_gamma0 ss S
 
-theorem measurable_pi0 (ss : SamplerSettings p) (S : Finset (Fin p)) :
-    Measurable fun D : Data n p => pi0 D ss S := by
-  unfold pi0
-  exact Measurable.ite (D1.meas_mem_Omega S) ((measurable_gamma0 ss S).div (measurable_Z0bar ss))
-    measurable_const
-
 theorem measurable_dFunc (ss : SamplerSettings p) (S : Finset (Fin p)) :
     Measurable fun D : Data n p => dFunc D ss S := by
   unfold dFunc
@@ -280,16 +268,6 @@ theorem measurable_oProb_comp {α : Type*} [MeasurableSpace α] (ss : SamplerSet
   exact (measurable_gammaPhi_comp ss _ hD hφ).div
     ((measurable_gammaPhi_comp ss _ hD hφ).add (measurable_gammaPhi_comp ss _ hD hφ))
 
-/-- `γ_φ(S)` is jointly measurable in `(D, φ)`. -/
-theorem measurable_gammaPhi (ss : SamplerSettings p) (S : Finset (Fin p)) :
-    Measurable fun x : Data n p × ℝ => gammaPhi x.1 ss x.2 S :=
-  measurable_gammaPhi_comp ss S measurable_fst measurable_snd
-
-/-- `o_j(S, φ)` is jointly measurable in `(D, φ)`. -/
-theorem measurable_oProb (ss : SamplerSettings p) (j : Fin p) (S : Finset (Fin p)) :
-    Measurable fun x : Data n p × ℝ => oProb x.1 ss x.2 j S :=
-  measurable_oProb_comp ss j S measurable_fst measurable_snd
-
 theorem measurable_Zev : Measurable fun D : Data n p => Zev D := by
   unfold Zev
   exact measurable_sum_Omega _ fun S => (D1.meas_modelPrior S).mul (measurable_mS S)
@@ -306,9 +284,6 @@ theorem measurable_postProb_model (B : Finset (Fin p) → Prop) :
 
 theorem measurable_piPost (S : Finset (Fin p)) : Measurable fun D : Data n p => piPost D S :=
   measurable_postProb_model (fun S' => S' = S)
-
-theorem measurable_pipPost (j : Fin p) : Measurable fun D : Data n p => pipPost D j :=
-  measurable_postProb_model (fun S => j ∈ S)
 
 theorem measurable_eBlock (ss : SamplerSettings p) (b j : ℕ) :
     Measurable fun D : Data n p => eBlock D ss b j := by
@@ -385,9 +360,9 @@ theorem measurable_calN : Measurable fun c : Calib => calN c :=
 theorem measurable_gridAt (T t : ℕ) : Measurable fun ξ : GridSpace T => gridAt ξ t := by
   unfold gridAt
   by_cases h : t < T + 1
-  · simp only [dif_pos h]
+  · simp only [dite_eq_left h]
     exact (measurable_pi_apply _).comp measurable_subtype_coe
-  · simp only [dif_neg h]
+  · simp only [dite_eq_right h]
     exact measurable_const
 
 /-- The uniform grid `ξ_t = t/(k+1)` (a point of `𝖦_{k+1}`). -/
@@ -402,7 +377,7 @@ def gridRetract (T : ℕ) (ξ0 : GridSpace T) (g : GridL) : GridSpace T :=
 
 theorem gridRetract_self (T : ℕ) (ξ0 ξ : GridSpace T) (L : ℕ) : gridRetract T ξ0 ⟨T, (ξ, L)⟩ = ξ := by
   unfold gridRetract
-  rw [dif_pos rfl]
+  rw [dite_eq_left rfl]
   rfl
 
 theorem measurable_gridRetract (T : ℕ) (ξ0 : GridSpace T) : Measurable (gridRetract T ξ0) := by
@@ -411,14 +386,14 @@ theorem measurable_gridRetract (T : ℕ) (ξ0 : GridSpace T) : Measurable (gridR
   · have e : (fun b : GridSpace i × ℕ => gridRetract T ξ0 ⟨i, b⟩) =
         fun b => cast (congrArg GridSpace h) b.1 := by
       funext b
-      exact dif_pos h
+      exact dite_eq_left h
     rw [e]
     subst h
     exact measurable_fst
   · have e : (fun b : GridSpace i × ℕ => gridRetract T ξ0 ⟨i, b⟩) = fun _ => ξ0 := by
       funext b
       unfold gridRetract
-      exact dif_neg h
+      exact dite_eq_right h
     rw [e]
     exact measurable_const
 

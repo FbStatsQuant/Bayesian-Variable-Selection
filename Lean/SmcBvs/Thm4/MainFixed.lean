@@ -7,9 +7,9 @@ import SmcBvs.Thm4.RandomGuardBridge
 Each `*_main` theorem has exactly the hypotheses and the conclusion of the corresponding frozen
 theorem of `SmcBvs.Thm4.Proof` (only the name differs), and proves it from the bridges, following
 the proof of Theorem 4 in `A6_thm4.tex`:
-* Parts 1–3: `Part123Bridge` applied to the island runs of Lemma 2 (`concreteRunHyp`, GAP-7);
+* Parts 1–3: `Part123Bridge` applied to the island runs of Lemma 2 (`concreteRunHyp`);
 * Part 4: `StreamMachine.thm_smc_part4_of_backward` (compulsory scoring) with the backward law of
-  Lemma 0 (`backwardLawHyp`, GAP-4);
+  Lemma 0 (`backwardLawHyp`);
 * Part 5: the rate from `Part123Bridge.part5a_rates_of_fk_run`, (a.s.), (b), (c) from
   `RandomGuardBridge.part5_abc_of_fixedN` (Borel–Cantelli), (d) from `Part5Bridge.part5d_of_runs`;
 * guarded delivery: `RandomGuardBridge.guarded_of_parts124` fed with Parts 1, 2 and 4.

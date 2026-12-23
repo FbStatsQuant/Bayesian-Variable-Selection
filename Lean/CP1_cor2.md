@@ -1,5 +1,7 @@
 # Checkpoint 1: Corollary 2 statement (Lean)
 
+**Note (2026-12-22).** The mains now live in `SmcBvs/Cor2/Proof.lean`, and every module called "planned" below exists. Every main is proved; the current check of all mains is `REVISION_2026-12.md`.
+
 **SIGNED WITH CONDITIONS by HQ (2026-12-09), based on `bcb6d94d`** (Fable CP + Astra concurred; all 5 conditions satisfied in this commit; `Cor2/Statement.lean` frozen once compiled on NOTS). Task COR2, branch `lean/cor2`, base `9ae4b5eb` (W1-CP1 `claude-opus-5-5`, high).
 
 Signed texts:
@@ -189,7 +191,7 @@ jointly Gaussian, unit variances, `Corr(x₁, x₃) = ρ = 1/2`, `x₂` independ
 1. **`Cor2/LemmaR.lean` — Lemma `A3:R`** (A3 l.574–657, `A1:sec:cor` items 1–2):
    (o) `CandGaussianResidual → CandidateProjection` (normal equations, `y ∈ L²`, uniqueness via `Cor2G/DetFacts.lean`);
    (a) `rowLaw_eq : Q n = tr.rowLaw n` (independence ⇒ `(Q n).map (fst, candRes) = Px ⊗ N(0, σ²)`, then the affine map back),
-   `map_DnC_eq_iidLaw`, `toGaussianLinearModel : GaussianLinearModel tr (fun n => tr.iidLaw n)`;
+   `candLaw_eq`, `toGaussianLinearModel : GaussianLinearModel tr (fun n => tr.iidLaw n)`;
    `px_memLp` and `var_pos` (from `x_memLp`, `Px_eq`, `cov_nonsing`) for `hL2`, `hvar`;
    (d) `Pstar n (DnC n ⁻¹' E) ≤ tr.iidLaw n E` (`Measure.le_map_apply`), the `OuterExpLE` transfer
    (`g ∘ DnC n`, `lintegral_map`), `Integrable` and the Bochner clause (via `TS.PD.meas_lossExact` / `Psi3`, `[0, 1]` bound,
@@ -236,6 +238,6 @@ jointly Gaussian, unit variances, `Corr(x₁, x₃) = ρ = 1/2`, `x₂` independ
     - `'SmcBvs.cor_many_dist' depends on axioms: [propext, Classical.choice, Quot.sound]`
     - `'SmcBvs.cor_many_dist_window' depends on axioms: [propext, Classical.choice, Quot.sound]`
     - `'SmcBvs.cor_many_select' depends on axioms: [propext, Classical.choice, Quot.sound]`
-    - `'SmcBvs.null_target_witness'`, `'SmcBvs.omitted_predictor_witness'`, `'SmcBvs.boundedSNR_OV'`, `'SmcBvs.cand_betaMin_not_implied'`, `'SmcBvs.cand_sparsity_not_implied'`, `'SmcBvs.CandGaussianResidual.blp_unique'`, `'SmcBvs.CandGaussianResidual.toGaussianLinearModel'`, `'SmcBvs.CandGaussianResidual.integrable_lossExact'`, `'SmcBvs.Cor2.full_to_cand_subGaussian'`, `'SmcBvs.Cor2.full_to_cand_noNearCollinearity'`, `'SmcBvs.Cor2.full_to_cand_boundedSNR'`: each depends only on `[propext, Classical.choice, Quot.sound]`.
+    - `'SmcBvs.null_target_witness'`, `'SmcBvs.omitted_predictor_witness'`, `'SmcBvs.boundedSNR_OV'` (removed 2026-12-22), `'SmcBvs.cand_betaMin_not_implied'`, `'SmcBvs.cand_sparsity_not_implied'`, `'SmcBvs.CandGaussianResidual.blp_unique'`, `'SmcBvs.CandGaussianResidual.toGaussianLinearModel'`, `'SmcBvs.CandGaussianResidual.integrable_lossExact'`, `'SmcBvs.Cor2.full_to_cand_subGaussian'`, `'SmcBvs.Cor2.full_to_cand_noNearCollinearity'`, `'SmcBvs.Cor2.full_to_cand_boundedSNR'`: each depends only on `[propext, Classical.choice, Quot.sound]`.
   - `SUMMARY cor2-final eb700e44c15e74dd05b1e4c608e6839a3c136964 check=PASS extra=PASS`; `SORRY_LIST = 0`.
 - Note on desktop lock: `C:/Users/felip/BVS-wt/.lean-desktop-lock` was held since `2026-12-09 00:15` by orphaned Cor 2G wrappers (`t3-ea84ded4`, `Cor2G.Part1.Dist`); cleared by the Manager at `12:30`. Desktop builds were avoided during CP1, which was verified on NOTS (`3164701`) plus independently in `W4-NonVacuity` (`229b3e21`).

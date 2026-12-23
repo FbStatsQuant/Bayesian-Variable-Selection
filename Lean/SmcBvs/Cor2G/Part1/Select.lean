@@ -227,7 +227,7 @@ private lemma signal_le (hS : Stand pp hv n p S0 m) (I : P1SelAt pp hv n p S0 m 
     pow_le_pow_left₀ (mul_nonneg hβ.le (Real.sqrt_nonneg _)) hstrong 2
   rw [mul_pow, tNp, Real.sq_sqrt hpos] at hsq
   have hscale : (n : ℝ) / 2 * (pp.Cβ ^ 2 * (Real.log ((p : ℝ) * Real.sqrt n) / n)) =
-      pp.Cβ ^ 2 / 2 * Real.log ((p : ℝ) * Real.sqrt n) := by field_simp [hn.ne'] <;> ring
+      pp.Cβ ^ 2 / 2 * Real.log ((p : ℝ) * Real.sqrt n) := by field_simp [hn.ne']
   have h := mul_le_mul_of_nonneg_left hsq (show 0 ≤ (n : ℝ) / 2 by positivity)
   rw [hscale] at h
   unfold cc
@@ -288,7 +288,6 @@ private lemma log_model_cost (hS : Stand pp hv n p S0 m) (I : P1SelAt pp hv n p 
   linarith only [hlogw, hlogd, mul_le_mul_of_nonneg_left hunit (Nat.cast_nonneg d),
     mul_le_mul_of_nonneg_right hd (show 0 ≤ (pp.A + 1) * Real.log n by positivity)]
 
-set_option maxHeartbeats 600000 in
 /-- A small-increment model missing a strong coordinate loses a factor of at least n²
 relative to its union with the true support. -/
 lemma lemU (hv : pp.Valid) (hS : Stand pp hv n p S0 m) (I : P1SelAt pp hv n p S0 m μ bj)
@@ -398,7 +397,7 @@ lemma under_bound (hv : pp.Valid) (hS : Stand pp hv n p S0 m) (I : P1SelAt pp hv
     have heq : I.X.ell D S / I.X.ell D S0 = (I.X.ell D S / I.X.ell D (S ∪ S0)) * I.X.BF D (S \ S0) := by
       change _ = _ * (I.X.ell D (S0 ∪ (S \ S0)) / I.X.ell D S0)
       rw [hS']
-      field_simp [(I.X.ell_pos I.core hb (S ∪ S0)).ne', (I.X.ell_pos I.core hb S0).ne'] <;> ring
+      field_simp [(I.X.ell_pos I.core hb (S ∪ S0)).ne', (I.X.ell_pos I.core hb S0).ne']
     rw [heq]; simp only [hh]
     split_ifs with hc
     · exact mul_le_mul_of_nonneg_right (hκ S hSU hc) (hBF0 _)
@@ -408,7 +407,7 @@ lemma under_bound (hv : pp.Valid) (hS : Stand pp hv n p S0 m) (I : P1SelAt pp hv
     intro J
     have hinj : Set.InjOn (fun S => S ∩ S0) (U.filter fun S => S \ S0 = J) := by
       intro S hS1 T hT1 hST
-      simp only [coe_filter, Set.mem_setOf_eq] at hS1 hT1
+      simp only [coe_filter, Set.mem_ofPred_eq] at hS1 hT1
       simp only at hST
       rw [← sdiff_union_inter S S0, ← sdiff_union_inter T S0, hS1.2, hT1.2, hST]
     calc (U.filter fun S => S \ S0 = J).card ≤ S0.powerset.card :=
@@ -605,7 +604,7 @@ theorem tail_le_third {ε K Kmax ρ Θ : ℝ} (hε : 0 < ε) (hK : 0 < K) (hKm :
   have hp : 0 < Θ ^ (2 / 3 : ℝ) := Real.rpow_pos_of_pos hΘ0 _
   rw [Real.rpow_neg hΘ0.le, ← div_eq_mul_inv, div_le_iff₀ hp]
   have e : ε / 3 * (48 * Real.exp ρ * Kmax / ε) = 16 * Real.exp ρ * Kmax := by
-    field_simp [hε.ne'] <;> ring
+    field_simp [hε.ne']; ring
   calc 16 * Real.exp ρ * K ≤ 16 * Real.exp ρ * Kmax := by gcongr
     _ = ε / 3 * (48 * Real.exp ρ * Kmax / ε) := e.symm
     _ ≤ ε / 3 * Θ ^ (2 / 3 : ℝ) := by gcongr
@@ -656,7 +655,7 @@ lemma good_bound (hv : pp.Valid) (hS : Stand pp hv n p S0 m) (I : P1SelAt pp hv 
         2 ^ pp.s * (1 + Θ * (toP1Par pp hv).Cq + Θ) * rNKappa n p pp.vk := by
   let P := toP1Par pp hv
   let r := rNKappa n p pp.vk
-  simp only [tailEv, Set.mem_union, Set.mem_setOf_eq, not_or, not_lt] at hT
+  simp only [tailEv, Set.mem_union, Set.mem_ofPred_eq, not_or, not_lt] at hT
   have hU : I.X.UpsK 0 D ≤ Θ * P.Cq * r := by simpa only [mul_assoc] using hT.1
   refine ⟨hU, ?_⟩
   have hr : 0 ≤ r := rNKappa_nonneg _ _ _
@@ -676,7 +675,6 @@ lemma good_bound (hv : pp.Valid) (hS : Stand pp hv n p S0 m) (I : P1SelAt pp hv 
   change _ ≤ 2 ^ pp.s * (1 + Θ * P.Cq + Θ) * r
   linarith only [hterm, hterm']
 
-set_option maxHeartbeats 600000 in
 /-- Selection of every strong coordinate, and recovery of the support and both posterior
 summaries under beta-min. The same window-independent witness serves both conclusions. -/
 theorem cor2g_part1_select_reduced (pp : SelPar) (hv : pp.Valid) (tr : TruthSeq)

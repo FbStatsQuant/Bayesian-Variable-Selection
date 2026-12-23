@@ -7,7 +7,9 @@ import SmcBvs.Thm5.ScoreInsert
 /-!
 # Theorem 5: non-vacuity of the hypotheses (`CP1_thm5.md` §3)
 
-The hypotheses of the mains of `SmcBvs.Thm5.Proof` are satisfiable.
+For the mains of `SmcBvs.Thm5.Proof`: the assumptions on the data law, the fixed-data hypotheses and `RunLaw` are
+satisfiable. The joint witness for the output conditions (`RunOutSpec`, `StoreSpec`, `BlocksScored`, `OccupiedScored`,
+`AMSpec`, `LaunchConc`) is described in `CP1_thm5.md` §3 and is not formalised.
 
 1. **Sequence mains** (`thm_bridge_S0`, `thm_bridge_C2i`, `thm_bridge_C2i_search`, `thm_bridge_C2ii`, `rem_search`,
    `thm_bridge_retained`). The witness truth `trW κ̄` (`p = 2`, `Pₓ = N(0, I₂)`, `α* = 0`, `β* = (√κ̄, 0)`, `σ* = 1`;

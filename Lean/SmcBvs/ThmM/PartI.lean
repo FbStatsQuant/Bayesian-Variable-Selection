@@ -8,18 +8,18 @@ import SmcBvs.ThmS.Summaries
 /-!
 # Theorem 3 (`thm:mis`), Part (i): posterior Hellinger consistency, given Part (ii)
 
-Source: `Manuscript/jrssb_draft/appendix/A3_thm3.tex`, §`A3:sec-i` ("Proof of (i)", l.355–426).
+Source: `Manuscript/jrssb_draft/appendix/A3_thm3.tex`, §`A3:sec-i` ("Proof of (i)").
 
 * `gram_quad_of_univ`: `g ≤ λ_min(G_𝒞)` gives `G_S ⪰ g I` for every `S ⊆ 𝒞` (zero padding; the `g`-version of
   `gram_rayleigh`), the design condition of `postProb_slice_hellinger_le`.
-* `postProb_hellinger_le_split`: eq. `A3:split` (l.357) for a regular data set:
+* `postProb_hellinger_le_split`: eq. `A3:split` for a regular data set:
   `Π{d_H > ε | Dₙ} ≤ Π(S ⊉ S₀ | Dₙ) + Σ_{S ⊇ S₀} Π{S, d_H > ε | Dₙ}`, written with `1 - Π(S ⊇ S₀ | Dₙ)`.
 * The constants of Steps 1–3: `LcC Q = tr Σ` (`E_x((x-m)ᵀu)² ≤ tr Σ ‖u‖²`, the role of `λ_max(Σ)`),
   `dmC Q = min_j Σ_jj / 2` (`d̂_j² ≥ dmC` for `n ≥ N₀`), `gN Q n = (n-1) λ_min(R)/2` (`λ_min(G_𝒞) ≥ gN` for `n ≥ N₀`),
   all from Lemma `A3:F2`(a).
 * Step 2: `tendsto_condMeanV` (`E[v|S] → σ_𝒞²`), `tendsto_condVarV` (`Var[v|S] → 0`).
   Step 1: `tendsto_eN` (`e_n → 0`), `tendsto_kappaN` (`κ_n → tr Σ`).
-  Step 3: `tendsto_betaBar_S` (eq. l.404 with `E_n = D̂_S²/((n+1)(n-1)) → 0`, Lemma `A3:F2`(c), `A3:M0`(c)),
+  Step 3: `tendsto_betaBar_S` (the formula for `b̄_S`, with `E_n = D̂_S²/((n+1)(n-1)) → 0`, Lemma `A3:F2`(c), `A3:M0`(c)),
   `tendsto_meanErr` (Mean), `tendsto_spread` (Spread).
 * Step 4: `tendsto_hellMeanBound_zero` (eq. `A3:hellmean`), `tendsto_postProb_slice_hellinger_zero`
   (Markov on each slice `S ⊇ S₀`), and `thm_mis_partI_of_partII` (assembly with eq. `A3:split`; the event `Ω₀` is
@@ -93,7 +93,7 @@ lemma postProb_le_add_sum {n k : ℕ} (D : Data n k) (hn : 1 ≤ n) (E A : DrawE
   exact ENNReal.toReal_mono (ENNReal.div_ne_top (ENNReal.add_ne_top.mpr
     ⟨hfin A, ENNReal.sum_ne_top.mpr fun i _ => hfin (B i)⟩) hTpos.ne') (ENNReal.div_le_div_right h _)
 
-/-- **Eq. `A3:split`** (l.357): for a regular data set (so `Ω = 2^{[k]}`),
+/-- **Eq. `A3:split`**: for a regular data set (so `Ω = 2^{[k]}`),
 `Π{d_H > ε | Dₙ} ≤ Π(S ⊉ S₀ | Dₙ) + Σ_{S ⊇ S₀} Π{S, d_H > ε | Dₙ}`, with
 `Π(S ⊉ S₀ | Dₙ) ≤ 1 - Π(S ⊇ S₀ | Dₙ)`. -/
 theorem postProb_hellinger_le_split {n k : ℕ} (D : Data n k) (hreg : IsRegular D)
@@ -330,7 +330,7 @@ theorem tendsto_kappaN {k : ℕ} {Ω : Type*} [MeasurableSpace Ω] (Q : Measure 
     ((tendsto_sumsq_xbar Q P Z hA8a hω).const_mul 4).add_const _
   rwa [show (4 : ℝ) * 0 + LcC Q = LcC Q by ring] at h
 
-/-- **Step 3, Mean** (eq. l.404): `b̄_S = n/(n+1) (Σ̂_S + D̂_S²/((n+1)(n-1)))⁻¹ ĉ_{Sy} → β^S` on `Ω₀`, by
+/-- **Step 3, Mean** (the formula for `b̄_S`): `b̄_S = n/(n+1) (Σ̂_S + D̂_S²/((n+1)(n-1)))⁻¹ ĉ_{Sy} → β^S` on `Ω₀`, by
 Lemma `A3:F2`(c) with `E_n = D̂_S²/((n+1)(n-1)) → 0`. -/
 theorem tendsto_betaBar_S {k : ℕ} {Ω : Type*} [MeasurableSpace Ω] (Q : Measure ((Fin k → ℝ) × ℝ))
     (P : Measure Ω) (Z : ℕ → Ω → (Fin k → ℝ) × ℝ) (hA8a : FixedCandA8a k Q P Z) {ω : Ω}
@@ -471,7 +471,7 @@ theorem tendsto_postProb_slice_hellinger_zero {k : ℕ} {Ω : Type*} [Measurable
 
 /-! ## 6. Part (i), given Part (ii) -/
 
-/-- **Theorem 3 (i), given (ii)** (`A3:sec-i`, l.355–426). On `Ω₀` (fixed before `ε`): if
+/-- **Theorem 3 (i), given (ii)** (`A3:sec-i`). On `Ω₀` (fixed before `ε`): if
 `Π(S ⊇ S₀^𝒞 | Dₙ) → 1` (Part (ii), hypothesis `hPartII`), then `Π{d_H(f, f₀) > ε | Dₙ} → 0` for every `ε > 0`. -/
 theorem thm_mis_partI_of_partII {k : ℕ} {Ω : Type*} [MeasurableSpace Ω]
     (Q : Measure ((Fin k → ℝ) × ℝ)) (P : Measure Ω) (Z : ℕ → Ω → (Fin k → ℝ) × ℝ)

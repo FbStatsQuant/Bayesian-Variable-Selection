@@ -4,7 +4,7 @@ import SmcBvs.ThmS.Summaries
 import SmcBvs.Posterior.ClosedForm
 
 /-!
-# Corollary 2G, route-independent packaging for the size-capped posterior `Π^w` (task W1-Cap)
+# Corollary 2G, route-independent packaging for the size-capped posterior `Π^w`
 
 Everything here is deterministic or measure-theoretic bookkeeping; no probabilistic estimate of Theorems 1/2 is used.
 
@@ -77,8 +77,8 @@ lemma postNum_congr_of_forall {D : Data n p} {E E' : DrawEvent p}
   refine Finset.sum_congr rfl fun S hS => ?_
   refine lintegral_congr fun v => lintegral_congr fun θ => ?_
   by_cases hE : E S θ v
-  · rw [if_pos hE, if_pos ((h S hS θ v).1 hE)]
-  · rw [if_neg hE, if_neg (fun h' => hE ((h S hS θ v).2 h'))]
+  · rw [ite_eq_left hE, ite_eq_left ((h S hS θ v).1 hE)]
+  · rw [ite_eq_right hE, ite_eq_right (fun h' => hE ((h S hS θ v).2 h'))]
 
 /-- The model event `{S' = S}` for `S ∈ Ω` has unnormalised mass `π(S) m(S)`. -/
 lemma postNum_model_single (hn : 1 ≤ n) (D : Data n p) {S : Finset (Fin p)} (hS : S ∈ Omega D) :
@@ -136,7 +136,7 @@ theorem postNum_cap_pos_lt_top (hn : 1 ≤ n) (D : Data n p) (m : ℕ) :
     lt_of_le_of_lt hle hlt⟩
 
 /-- `Π^w(E ∣ D) ∈ [0, 1]`. -/
-theorem postProbCap_mem_Icc (hn : 1 ≤ n) (D : Data n p) (m : ℕ) (E : DrawEvent p) :
+theorem postProbCap_mem_Icc (D : Data n p) (m : ℕ) (E : DrawEvent p) :
     0 ≤ postProbCap D m E ∧ postProbCap D m E ≤ 1 := by
   refine ⟨ENNReal.toReal_nonneg, ?_⟩
   have hle : postNum D (fun S θ v => S.card ≤ m ∧ E S θ v) ≤ postNum D (fun S _ _ => S.card ≤ m) :=
@@ -147,7 +147,7 @@ theorem postProbCap_mem_Icc (hn : 1 ≤ n) (D : Data n p) (m : ℕ) (E : DrawEve
   simpa using this
 
 /-- Monotonicity of `Π^w` in the event. -/
-theorem postProbCap_mono (hn : 1 ≤ n) (D : Data n p) (m : ℕ) {E E' : DrawEvent p}
+theorem postProbCap_mono (D : Data n p) (m : ℕ) {E E' : DrawEvent p}
     (h : ∀ S θ v, E S θ v → E' S θ v) : postProbCap D m E ≤ postProbCap D m E' := by
   have h1 : postNum D (fun S θ v => S.card ≤ m ∧ E S θ v)
       ≤ postNum D (fun S θ v => S.card ≤ m ∧ E' S θ v) :=
@@ -194,9 +194,7 @@ theorem postProbCap_eq_div (hn : 1 ≤ n) (D : Data n p) (m : ℕ) (E : DrawEven
     (ENNReal.toReal_pos hTpos.ne' hTlt.ne).ne'
   unfold postProbCap postProb
   simp only [ENNReal.toReal_div]
-  first
-    | rw [div_div_div_cancel_right₀ hT]
-    | (field_simp <;> ring)
+  rw [div_div_div_cancel_right₀ hT]
 
 /-- Equation (0.2) for the size-capped posterior: for `S, S₀ ∈ Ω` of size at most `m`,
 `Π^w(S ∣ D) ≤ π(S) m(S) / (π(S₀) m(S₀))`. -/
@@ -239,10 +237,10 @@ section Summaries
 variable {n p : ℕ}
 
 /-- Monotonicity of `Π^w` on model events. -/
-theorem postProbCap_model_mono (hn : 1 ≤ n) (D : Data n p) (m : ℕ)
+theorem postProbCap_model_mono (_hn : 1 ≤ n) (D : Data n p) (m : ℕ)
     {B B' : Finset (Fin p) → Prop} (h : ∀ S, B S → B' S) :
     postProbCap D m (fun S _ _ => B S) ≤ postProbCap D m (fun S _ _ => B' S) :=
-  postProbCap_mono hn D m fun S _ _ hB => h S hB
+  postProbCap_mono D m fun S _ _ hB => h S hB
 
 private lemma postProbCap_model_eq (D : Data n p) (m : ℕ) (B : Finset (Fin p) → Prop) :
     postProbCap D m (fun S _ _ => B S) =
@@ -277,16 +275,16 @@ theorem postProbCap_model_add_le (hn : 1 ≤ n) (D : Data n p) (m : ℕ)
 theorem postProbCap_model_sub_le (hn : 1 ≤ n) (D : Data n p) (m : ℕ)
     (S0 : Finset (Fin p)) (B : Finset (Fin p) → Prop) [DecidablePred B] :
     |postProbCap D m (fun S _ _ => B S) - (if B S0 then 1 else 0)| ≤ 1 - postModelCap D m S0 := by
-  have ha := postProbCap_mem_Icc hn D m (fun S _ _ => B S)
+  have ha := postProbCap_mem_Icc D m (fun S _ _ => B S)
   have hm : postModelCap D m S0 = postProbCap D m (fun S _ _ => S = S0) := rfl
   by_cases h : B S0
   · have hle : postProbCap D m (fun S _ _ => S = S0) ≤ postProbCap D m (fun S _ _ => B S) :=
       postProbCap_model_mono hn D m (fun S hS => hS ▸ h)
-    rw [if_pos h, abs_le, hm]
+    rw [ite_eq_left h, abs_le, hm]
     constructor <;> linarith [ha.2]
   · have hadd : postProbCap D m (fun S _ _ => B S) + postProbCap D m (fun S _ _ => S = S0) ≤ 1 :=
       postProbCap_model_add_le hn D m B (fun S => S = S0) (fun S hb hs => h (hs ▸ hb))
-    rw [if_neg h, sub_zero, abs_le, hm]
+    rw [ite_eq_right h, sub_zero, abs_le, hm]
     constructor <;> linarith [ha.1]
 
 end Summaries
@@ -321,11 +319,11 @@ theorem hpmCap_mpmCap_of_half (D : Data n p) (hD : ¬ Exceptional D) (m : ℕ) (
     unfold mpmCap
     simp only [Finset.mem_filter, Finset.mem_univ, true_and]
     by_cases hj : j ∈ S0
-    · rw [if_pos hj, abs_le] at hp
+    · rw [ite_eq_left hj, abs_le] at hp
       constructor
       · intro _; exact hj
       · intro _; linarith [hp.1]
-    · rw [if_neg hj, sub_zero, abs_le] at hp
+    · rw [ite_eq_right hj, sub_zero, abs_le] at hp
       constructor
       · intro hlt; exfalso; linarith [hp.2]
       · intro hh; exact absurd hh hj
@@ -417,9 +415,6 @@ def Pdred (tr : TruthSeq) (Q : ∀ n, Measure ((Fin (tr.p n) → ℝ) × ℝ)) (
 lemma Qred_def (tr : TruthSeq) (Q : ∀ n, Measure ((Fin (tr.p n) → ℝ) × ℝ)) (n : ℕ) :
     Qred tr Q n = (Q n).map fun z => (z.1, (z.2 - tr.α n) / tr.σ n) := rfl
 
-lemma Pdred_def (tr : TruthSeq) (Q : ∀ n, Measure ((Fin (tr.p n) → ℝ) × ℝ)) (n : ℕ) :
-    Pdred tr Q n = Measure.pi (fun _ : Fin n => Qred tr Q n) := rfl
-
 lemma trRed_α (tr : TruthSeq) (n : ℕ) : (trRed tr).α n = 0 := by
   show (tr.α n - tr.α n) / tr.σ n = 0
   simp
@@ -460,7 +455,7 @@ variable {tr : TruthSeq} {Q : ∀ n, Measure ((Fin (tr.p n) → ℝ) × ℝ)}
 theorem Pdred_eq_map (h : CandidateProjection tr Q P) (n : ℕ) :
     Pdred tr Q n =
       (P n).map (fun (D : Data n (tr.p n)) (i : Fin n) => ((D i).1, ((D i).2 - tr.α n) / tr.σ n)) := by
-  haveI := h.Q_prob n
+  have := h.Q_prob n
   have hm := CapAux.measurable_redRow tr n
   rw [h.law n]
   have := Measure.pi_map_pi (μ := fun _ : Fin n => Q n)
@@ -483,7 +478,7 @@ theorem candidateProjection_red (h : CandidateProjection tr Q P) :
     CandidateProjection (trRed tr) (Qred tr Q) (Pdred tr Q) where
   Q_prob := fun n => by
     have h0 : IsProbabilityMeasure (Qred tr Q n) := by
-      haveI := h.Q_prob n
+      have := h.Q_prob n
       unfold Qred
       infer_instance
     exact h0
@@ -494,7 +489,7 @@ theorem candidateProjection_red (h : CandidateProjection tr Q P) :
       Eq.trans (Measure.map_map measurable_fst hm) rfl
     exact h1.trans (h.Px_eq n)
   y_memLp := fun n => by
-    haveI := h.Q_prob n
+    have := h.Q_prob n
     have hs0 : tr.σ n ≠ 0 := (h.σ_pos n).ne'
     have hm := CapAux.measurable_redRow tr n
     have h2 : MemLp (fun z : (Fin (tr.p n) → ℝ) × ℝ => (tr.σ n)⁻¹ * (z.2 - tr.α n)) 2 (Q n) :=
@@ -510,7 +505,7 @@ theorem candidateProjection_red (h : CandidateProjection tr Q P) :
       (z.1, (z.2 - tr.α n) / tr.σ n)) (μ := Q n) measurable_snd.aestronglyMeasurable
       hm.aemeasurable).2 h3
   x_memLp := fun n j => by
-    haveI := h.Q_prob n
+    have := h.Q_prob n
     have hm := CapAux.measurable_redRow tr n
     have hg : Measurable fun z : (Fin (tr.p n) → ℝ) × ℝ => z.1 j := by fun_prop
     exact (memLp_map_measure_iff (f := fun z : (Fin (tr.p n) → ℝ) × ℝ =>
@@ -683,13 +678,6 @@ theorem boundedScoreVar_red {vk : ℝ} (h : BoundedScoreVar tr Q vk) (hσ : ∀ 
 
 theorem smallSetFloorKappa_red {A vk φ : ℝ} (h : SmallSetFloorKappa tr A vk φ)
     (hσ : ∀ n, 0 < tr.σ n) : SmallSetFloorKappa (trRed tr) A vk φ := by
-  refine ⟨fun n J hdisj hcard => ?_⟩
-  have h1 : (trRed tr).S0 n = tr.S0 n := trRed_S0 tr n (hσ n)
-  rw [h1] at hdisj hcard ⊢
-  exact h.floor n J hdisj hcard
-
-theorem smallSetFloor_red {A φ : ℝ} (h : SmallSetFloor tr A φ) (hσ : ∀ n, 0 < tr.σ n) :
-    SmallSetFloor (trRed tr) A φ := by
   refine ⟨fun n J hdisj hcard => ?_⟩
   have h1 : (trRed tr).S0 n = tr.S0 n := trRed_S0 tr n (hσ n)
   rw [h1] at hdisj hcard ⊢

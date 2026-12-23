@@ -2,11 +2,11 @@ import SmcBvs.Thm4.Statement
 import SmcBvs.ThmS.Statement
 
 /-!
-# Theorem 5 (`thm:bridge`), Corollary 4 (`cor:visit`), Remark `rem:search`: definitions and structures (CP1)
+# Theorem 5 (`thm:bridge`), Corollary 4 (`cor:visit`), Remark `rem:search`: definitions and structures
 
-Manuscript statement: `Manuscript/jrssb_draft/sections/04_main_results.tex` (`\label{sec:res-t5}` l.547–608,
-`\label{thm:bridge}` l.610–744, `\label{cor:visit}` l.765–781, `\label{rem:search}` l.790–819); conditions
-`sections/03_assumptions.tex` (Table `tab:smc-rows`, §`sec:asm-bridge`, Table `tab:bridge-rows`, l.292–433); proof
+Manuscript statement: `Manuscript/jrssb_draft/sections/04_main_results.tex` (`\label{sec:res-t5}`,
+`\label{thm:bridge}`, `\label{cor:visit}`, `\label{rem:search}`); conditions
+`sections/03_assumptions.tex` (Table `tab:smc-rows`, §`sec:asm-bridge`, Table `tab:bridge-rows`); proof
 `appendix/A7_thm5.tex` (label prefix `A7:`).
 
 This file contains ONLY sorry-free definitions, structures and three short lemmas (`islandRun_pipHat_eq`, `ScoredSpec.isBestScored`,
@@ -26,7 +26,7 @@ This file contains ONLY sorry-free definitions, structures and three short lemma
   `NoImprovementAt` = P5, `AMSpec` = AM, `RunGuardedSpec` = S6). Events involving them are measured by the outer
   measure (as D-T4-6).
 * Every probability of an event that involves an output of the run is `Ps {ω | ω ∈ E.launch ∧ …}` (the launch event
-  `𝓛_n` of l.570–577).
+  `𝓛_n` of `04`, §`sec:res-t5`).
 * No `variable` blocks, no hidden hypotheses: every mathematical assumption is an explicit argument of each main.
 -/
 
@@ -36,9 +36,9 @@ open MeasureTheory ProbabilityTheory Finset Filter
 
 namespace SmcBvs
 
-/-! ## 1. Posterior quantities of a model (Notation, `04` l.581–585) -/
+/-! ## 1. Posterior quantities of a model (Notation, `04` §`sec:res-t5`) -/
 
-/-- `γ(S) = ϖ(S) m(S)`, so that `π = γ / Z` on `Ω` (`A7` l.30). -/
+/-- `γ(S) = ϖ(S) m(S)`, so that `π = γ / Z` on `Ω` (`A7`, §`A7:s-conv`). -/
 def gammaPost {n p : ℕ} (D : Data n p) (S : Finset (Fin p)) : ℝ := modelPrior D S * mS D S
 
 /-- `δ_z = 1 - π(z)`, the posterior mass outside `z`. -/
@@ -54,7 +54,7 @@ def o0Z {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (z : Finset (Fin p))
 /-- The indicator `1{j ∈ z}`. -/
 def indZ {p : ℕ} (z : Finset (Fin p)) (j : Fin p) : ℝ := if j ∈ z then 1 else 0
 
-/-! ## 2. Marks, visits and the errors of part T at fixed data (Notation `04` l.586–604, `A7` l.267–297) -/
+/-! ## 2. Marks, visits and the errors of part T at fixed data (Notation, `04` §`sec:res-t5`; `A7`, T(3)) -/
 
 /-- The `N` terminal records `X_T^1, …, X_T^N` of one island: literally the list `terms` of `islandRun` (same `let`
 chain). -/
@@ -97,7 +97,7 @@ def errPool {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (c : Calib) (z :
 
 /-- **Visit** `V = 1`: the record occupies `z` at some elementary time of the window `{0, 1, …, L m_*}`, time `0` being
 the entry state (end state of round `0`, the last bridge round), times of burn-in rounds `1, …, L` after every
-elementary step (`A7` l.267–269). -/
+elementary step (`A7`, T(3)). -/
 def visitRec {p m L : ℕ} (z : Finset (Fin p)) (ρs : TerminalRecord p m L) : Prop :=
   endState (ρs ⟨0, by omega⟩) = z ∨ ∃ s : Fin (L + 5), 1 ≤ s.1 ∧ s.1 ≤ L ∧ ∃ k : Fin m, (ρs s).2.1 k.succ = z
 
@@ -112,13 +112,13 @@ def nuPool {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (c : Calib) (z : 
   (∑ r, nuIsland D ss c z (u r)) / R
 
 open Classical in
-/-- The variable `U = (RN)⁻¹ ∑_{r,i} V_i e_i` of T(3) (`A7` l.270–272). -/
+/-- The variable `U = (RN)⁻¹ ∑_{r,i} V_i e_i` of T(3). -/
 def Uvis {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (c : Calib) (z : Finset (Fin p)) {R : ℕ}
     (u : Fin R → ℕ → ℝ) : ℝ :=
   (∑ r, ((islandTerms D ss c (u r)).map fun ρs =>
     if visitRec z ρs then eRec D ss (calL c) z ρs else 0).sum) / (R * calN c)
 
-/-! ## 3. Scored set, store, list outputs (S5, P1; `03` l.408–411) -/
+/-! ## 3. Scored set, store, list outputs (S5, P1; `03`, Table `tab:bridge-rows`) -/
 
 /-- `H` is the `≻`-largest element of a scored set `Sc ⊆ Ω` (S5 for the method in question). -/
 def IsBestScored {n p : ℕ} (D : Data n p) (Sc : Finset (Finset (Fin p))) (H : Finset (Fin p)) : Prop :=
@@ -151,7 +151,7 @@ open Classical in
 def mpmList {n p : ℕ} (D : Data n p) (T : Finset (Finset (Fin p))) : Finset (Fin p) :=
   univ.filter fun j => 1 / 2 < pipList D T j
 
-/-! ## 4. Checks (Part C, `04` l.677–688; check (H), `03` l.384–394) -/
+/-! ## 4. Checks (`04`, Part C; `03`, check (H)) -/
 
 /-- The cap `u = 16` of check (H). -/
 def uCap : ℕ := 16
@@ -159,7 +159,7 @@ def uCap : ℕ := 16
 /-- `C_cert = √(2u) + √2` at `u = 16` (`= 5√2`). -/
 def Ccert : ℝ := Real.sqrt (2 * 16) + Real.sqrt 2
 
-/-- `C_cert = 5√2` (`04` l.699). -/
+/-- `C_cert = 5√2` (`04`, Part C). -/
 lemma Ccert_eq : Ccert = 5 * Real.sqrt 2 := by
   have h : Real.sqrt (2 * 16) = 4 * Real.sqrt 2 := by
     rw [show (2 : ℝ) * 16 = 4 ^ 2 * 2 by norm_num, Real.sqrt_mul (by positivity), Real.sqrt_sq (by norm_num)]
@@ -200,7 +200,7 @@ terminate with `no_improvement`) lies in `Ω`, and, when `|S̃| < K`, no single 
 def NoImprovementAt {n p : ℕ} (D : Data n p) (LS : Finset (Finset (Fin p))) : Prop :=
   ∀ S ∈ LS, S ∈ Omega D ∧ (S.card < Kc D → ∀ j : Fin p, j ∉ S → gammaPost D (insert j S) ≤ gammaPost D S)
 
-/-! ## 6. The joint experiment (`04` l.564–577; `A7` §`A7:s-conv`, readings (R-B), (R-C)) -/
+/-! ## 6. The joint experiment (`04` §`sec:res-t5`; `A7` §`A7:s-conv`, readings (R-B), (R-C)) -/
 
 /-- The joint experiment at sample size `n`: the data `Dat`, the frozen sampler settings `ssOf` (blocks, graph, `B`:
 functions of the data only), the calibration outcome `(Cal, Deliv)` (`Deliv = false` is `∂`, failure to deliver), the
@@ -319,7 +319,7 @@ def RunOut.errOf {p R : ℕ} (o : RunOut p R) (z : Finset (Fin p)) : ℝ := ⨆ 
 
 /-- **(S5) on the launch event, and the primary estimates.** On `𝓛_n` the output's primary estimates are those of the
 run (S4); every start draw and independence proposal of every island is scored; every scored model lies in `Ω`;
-`hpm` is the `≻`-largest scored model; the candidate list of check (H) lies in `Ω` (`03` l.388). -/
+`hpm` is the `≻`-largest scored model; the candidate list of check (H) lies in `Ω` (`03`, check (H)). -/
 structure RunOutSpec {n p R : ℕ} {Ω' : Type*} (E : RunSetup n p R Ω') (out : Ω' → RunOut p R) : Prop where
   zr : ∀ ω ∈ E.launch, ∀ r, (out ω).Zr r = (islandRun (E.Dat ω) (E.ss ω) (E.Cal ω) (E.U ω r)).Zhat
   pipr : ∀ ω ∈ E.launch, ∀ r j, (out ω).pipr r j = pipHatR (E.Dat ω) (E.ss ω) (E.Cal ω) (E.U ω) r j

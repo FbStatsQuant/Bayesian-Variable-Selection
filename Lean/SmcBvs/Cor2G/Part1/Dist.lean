@@ -174,7 +174,7 @@ lemma gamma_lower {α : Type*} [MeasurableSpace α] (ν : Measure α) {s : Set �
   set l := r / nu with hl_def
   have hl0 : 0 ≤ l := by positivity
   have hset : s ∩ {a | G a ≤ nu - r} = s ∩ {a | -(nu - r) ≤ -G a} := by
-    ext a; simp only [Set.mem_inter_iff, Set.mem_setOf_eq]; constructor <;>
+    ext a; simp only [Set.mem_inter_iff, Set.mem_ofPred_eq]; constructor <;>
       rintro ⟨h1, h2⟩ <;> exact ⟨h1, by linarith⟩
   rw [hset]
   have hb := chernoff_on ν hs hG.neg (c := -(nu - r)) hl0 (hmgf l hl0)
@@ -385,7 +385,7 @@ lemma log_p_le (hn : 1 ≤ n) : Real.log X.toRowSetting.p ≤ P.A * Real.log n :
   calc Real.log X.toRowSetting.p ≤ Real.log ((n : ℝ) ^ P.A) := Real.log_le_log hp X.hpA
     _ = P.A * Real.log n := Real.log_rpow (by exact_mod_cast hn) _
 
-include X in
+omit [MeasurableSpace Ω] [MeasurableSpace Dr] in
 /-- Consequences of (2.1): `t ≥ 16 log n`, `s log n ≤ t`, `(s + 1) log n ≤ 2t`, `t ≥ 1`. -/
 lemma t_facts (hI : CondI P n) {t : ℝ} (ht0 : P.M0s * Real.log n ≤ t) :
     16 * Real.log n ≤ t ∧ (P.s : ℝ) * Real.log n ≤ t ∧ ((P.s : ℝ) + 1) * Real.log n ≤ 2 * t ∧
@@ -403,7 +403,7 @@ lemma t_facts (hI : CondI P n) {t : ℝ} (ht0 : P.M0s * Real.log n ≤ t) :
 /-- `|S| log n ≤ C_d t` for `|S| ≤ d_t = s₀ + j₁` (§2.2, used in §2.5, §2.6). -/
 lemma card_log_le (hI : CondI P n) {t : ℝ} (ht0 : P.M0s * Real.log n ≤ t) {S : Finset (Fin X.p)}
     (hS : S.card ≤ X.toRowSetting.s0 + P.j1 n t) : (S.card : ℝ) * Real.log n ≤ P.Cd * t := by
-  obtain ⟨h16, hst, hs1, ht1⟩ := X.t_facts hI ht0
+  obtain ⟨h16, hst, hs1, ht1⟩ := t_facts hI ht0
   have hl := hI.log_ge_8
   have hj : (P.j1 n t : ℝ) < P.Cj * t / Real.log n + 1 :=
     Nat.ceil_lt_add_one (div_nonneg (mul_nonneg P.Cj_pos.le (by linarith)) (by linarith))
@@ -585,7 +585,7 @@ lemma An_le (hI : CondI P n) {t : ℝ} (ht0 : P.M0s * Real.log n ≤ t) :
   have h2 : 1 ≤ (4 : ℝ) ^ X.toRowSetting.s0 * Real.exp t := by
     have := one_le_pow₀ (by norm_num : (1 : ℝ) ≤ 4) (n := X.toRowSetting.s0)
     have : 1 ≤ Real.exp t := Real.one_le_exp (by
-      obtain ⟨_, _, _, h⟩ := X.t_facts hI ht0; linarith)
+      obtain ⟨_, _, _, h⟩ := t_facts hI ht0; linarith)
     nlinarith
   unfold An; linarith
 
@@ -593,12 +593,11 @@ lemma An_le (hI : CondI P n) {t : ℝ} (ht0 : P.M0s * Real.log n ≤ t) :
 statistic `UpsK` of Core, defined off the good event). -/
 def F2 (t : ℝ) (ω : Ω) : Prop := X.An * X.toRowSetting.UpsK (P.j1 n t) ω ≤ Real.exp (-t)
 
-set_option maxHeartbeats 800000 in
 /-- **§2.4, Step 5 (Markov at power `1/ϰ`):** for `t` in (2.1), `P(𝓕₂ᶜ) ≤ e^{-t}`, from `lemSup_b''` at
 `k = j₁` (`ϑ(j₁+1)/(4ϰ) · log n ≥ 4t` by `C_j ϑ/(4ϰ) = 4`) and `4 C_5 e^{-2t} ≤ e^{-t}` (`t ≥ 8 log C_5`). -/
 theorem step5 (hI : CondI P n) (I : P1DistInputs P n X) {t : ℝ} (ht0 : P.M0s * Real.log n ≤ t) :
     X.μ {ω | ¬ X.F2 t ω} ≤ ENNReal.ofReal (Real.exp (-t)) := by
-  obtain ⟨h16, hst, hs1, ht1⟩ := X.t_facts hI ht0
+  obtain ⟨h16, hst, hs1, ht1⟩ := t_facts hI ht0
   have hn0 : (0 : ℝ) < n := by linarith only [hI.n_ge_256]
   have hl := hI.log_ge_8
   have hvk := P.vk_pos
@@ -691,7 +690,6 @@ theorem step5 (hI : CondI P n) (I : P1DistInputs P n X) {t : ℝ} (ht0 : P.M0s *
 
 /-! ## §2.5 Small far models (deterministic on `ℰ_t`) -/
 
-set_option maxHeartbeats 1600000 in
 /-- The core of §2.5: `ν log((2b + Q_S)/(2b + Q_{S₀})) ≥ 3t` for far `S`. -/
 theorem far_core (hI : CondI P n) (I : P1DistInputs P n X) {t : ℝ}
     (ht0 : P.M0s * Real.log n ≤ t) (ht2 : t ≤ Real.log n ^ 2) {ω : Ω}
@@ -699,7 +697,7 @@ theorem far_core (hI : CondI P n) (I : P1DistInputs P n X) {t : ℝ}
     (hSd : S.card ≤ X.toRowSetting.s0 + P.j1 n t) (hL : P.Lam * t < X.Lk ω S) :
     3 * t ≤ X.toRowSetting.nu * (Real.log (2 * X.toRowSetting.b ω + X.Q ω S) -
       Real.log (2 * X.toRowSetting.b ω + X.Q ω X.toRowSetting.S0)) := by
-  obtain ⟨h16, hst, hs1, ht1⟩ := X.t_facts hI ht0
+  obtain ⟨h16, hst, hs1, ht1⟩ := t_facts hI ht0
   have T1 := X.toRowSetting.lem2_2 hI I.core ht1 ht2 hg
   have T4 := X.toRowSetting.lem2_2_E4 hI I.core ht0 ht2 hg
   have hn256 := hI.n_ge_256
@@ -749,7 +747,7 @@ theorem far_core (hI : CondI P n) (I : P1DistInputs P n X) {t : ℝ}
   -- the ratio
   obtain ⟨u0, hu0⟩ : ∃ u0, u0 = P.Lam * t / (8 * ((n : ℝ) - 1)) := ⟨_, rfl⟩
   have hu00 : 0 ≤ u0 := by rw [hu0]; positivity
-  have hu2 : u0 * (2 * ((n : ℝ) - 1)) = P.Lam * t / 4 := by rw [hu0]; field_simp <;> ring
+  have hu2 : u0 * (2 * ((n : ℝ) - 1)) = P.Lam * t / 4 := by rw [hu0]; field_simp; ring
   have hratio : 1 + u0 ≤ (2 * X.toRowSetting.b ω + X.Q ω S) /
       (2 * X.toRowSetting.b ω + X.Q ω X.toRowSetting.S0) := by
     rw [le_div_iff₀ hden0]
@@ -785,7 +783,7 @@ theorem far_core (hI : CondI P n) (I : P1DistInputs P n X) {t : ℝ}
       norm_num at this; linarith
     have h1 : u0 * Real.log 2 ≤ Real.log (1 + u0) := by
       rw [← Real.log_rpow (by norm_num)]; exact Real.log_le_log (by positivity) h2u
-    have hnuu : ((n : ℝ) - 1) / 2 * u0 = P.Lam * t / 16 := by rw [hu0]; field_simp <;> ring
+    have hnuu : ((n : ℝ) - 1) / 2 * u0 = P.Lam * t / 16 := by rw [hu0]; field_simp; ring
     have h3 : 3 * t ≤ ((n : ℝ) - 1) / 2 * u0 * Real.log 2 := by
       rw [hnuu]
       have k2 := mul_le_mul_of_nonneg_left hL48' (by linarith : (0 : ℝ) ≤ t)
@@ -802,7 +800,7 @@ theorem far (hI : CondI P n) (I : P1DistInputs P n X) {t : ℝ}
     ∑ S ∈ X.toRowSetting.Omw.filter
         (fun S => S.card ≤ X.toRowSetting.s0 + P.j1 n t ∧ P.Lam * t < X.Lk ω S), X.piw ω S ≤
       Real.exp (-t) := by
-  obtain ⟨h16, hst, hs1, ht1⟩ := X.t_facts hI ht0
+  obtain ⟨h16, hst, hs1, ht1⟩ := t_facts hI ht0
   have T1 := X.toRowSetting.lem2_2 hI I.core ht1 ht2 hg
   have hb := T1.E2c.1
   have hexc : ¬ X.exc ω := T1.E0_des.noexc (by linarith [T1.E2a])
@@ -881,7 +879,6 @@ theorem far (hI : CondI P n) (I : P1DistInputs P n X) {t : ℝ}
 
 /-! ## §2.6 Good models (deterministic on `ℰ_t`, plus conditional laws of draws) -/
 
-set_option maxHeartbeats 1600000 in
 /-- **§2.6:** for every good `S` (`|S| ≤ d_t`, `𝖫_S ≤ Λt`), on `ℰ_t`,
 `Π^w(‖μ̂ - μ‖² > C_X t or |v - 1| > C_X √(t/n), S ∣ y) ≤ 3e^{-t} π^w(S)`. -/
 theorem good_slice (hI : CondI P n) (I : P1DistInputs P n X) {t : ℝ}
@@ -891,7 +888,7 @@ theorem good_slice (hI : CondI P n) (I : P1DistInputs P n X) {t : ℝ}
     X.post ω ({d | X.mdl d = S} ∩
         {d | P.CX * t < X.muErr ω d ∨ P.CX * Real.sqrt (t / n) < |X.vD d - 1|}) ≤
       ENNReal.ofReal (3 * Real.exp (-t) * X.piw ω S) := by
-  obtain ⟨h16, hst, hs1, ht1⟩ := X.t_facts hI ht0
+  obtain ⟨h16, hst, hs1, ht1⟩ := t_facts hI ht0
   have T1 := X.toRowSetting.lem2_2 hI I.core ht1 ht2 hg
   have T4 := X.toRowSetting.lem2_2_E4 hI I.core ht0 ht2 hg
   have hb := T1.E2c.1
@@ -1021,7 +1018,7 @@ theorem good_slice (hI : CondI P n) (I : P1DistInputs P n X) {t : ℝ}
       {d | P.CX * t < X.muErr ω d ∨ P.CX * Real.sqrt (t / n) < |X.vD d - 1|} ⊆ A1 ∪ A2 ∪ A3 := by
     intro d hdd
     obtain ⟨hd, hbad⟩ := hdd
-    simp only [Set.mem_setOf_eq] at hd hbad
+    simp only [Set.mem_ofPred_eq] at hd hbad
     by_contra hc
     simp only [Set.mem_union, not_or] at hc
     obtain ⟨⟨h1, h2⟩, h3⟩ := hc
@@ -1075,7 +1072,7 @@ theorem propXw (hI : CondI P n) (I : P1DistInputs P n X) {t : ℝ}
     (∀ ω, X.toRowSetting.good t ω → X.F2 t ω →
       ¬ X.exc ω ∧ X.post ω (X.BadX t ω) ≤ ENNReal.ofReal (5 * Real.exp (-t))) ∧
     X.μ {ω | ¬ (X.toRowSetting.good t ω ∧ X.F2 t ω)} ≤ ENNReal.ofReal (10 * Real.exp (-t)) := by
-  obtain ⟨h16, hst, hs1, ht1⟩ := X.t_facts hI ht0
+  obtain ⟨h16, hst, hs1, ht1⟩ := t_facts hI ht0
   refine ⟨fun ω hg hF => ?_, ?_⟩
   · have T1 := X.toRowSetting.lem2_2 hI I.core ht1 ht2 hg
     have hb := T1.E2c.1
@@ -1104,8 +1101,8 @@ theorem propXw (hI : CondI P n) (I : P1DistInputs P n X) {t : ℝ}
           (not_lt.mp h2))
         intro d hdd
         obtain ⟨hd, hbad⟩ := hdd
-        simp only [Set.mem_setOf_eq] at hd
-        simp only [BadX, Set.mem_setOf_eq] at hbad
+        simp only [Set.mem_ofPred_eq] at hd
+        simp only [BadX, Set.mem_ofPred_eq] at hbad
         refine ⟨hd, ?_⟩
         rcases hbad with hb1 | hb2 | hb3
         · exact Or.inl hb1
@@ -1123,16 +1120,16 @@ theorem propXw (hI : CondI P n) (I : P1DistInputs P n X) {t : ℝ}
       by_cases h1 : X.toRowSetting.s0 + P.j1 n t < S.card
       · have h1' : ¬ (S.card ≤ X.toRowSetting.s0 + P.j1 n t ∧ P.Lam * t < X.Lk ω S) :=
           fun h => absurd h.1 (not_le.mpr h1)
-        simp only [if_pos h1, if_neg h1']
+        simp only [ite_eq_left h1, ite_eq_right h1']
         linarith
       · by_cases h2 : P.Lam * t < X.Lk ω S
         · have h2' : S.card ≤ X.toRowSetting.s0 + P.j1 n t ∧ P.Lam * t < X.Lk ω S :=
             ⟨not_lt.mp h1, h2⟩
-          simp only [if_neg h1, if_pos h2, if_pos h2']
+          simp only [ite_eq_right h1, ite_eq_left h2, ite_eq_left h2']
           linarith
         · have h2' : ¬ (S.card ≤ X.toRowSetting.s0 + P.j1 n t ∧ P.Lam * t < X.Lk ω S) :=
             fun h => h2 h.2
-          simp only [if_neg h1, if_neg h2, if_neg h2']
+          simp only [ite_eq_right h1, ite_eq_right h2, ite_eq_right h2']
           linarith
     -- large models: Step 4, then `V ≤ Υ_{j₁}` (`lemSup_a`, `t ≤ (j₁ + 1) log n`), then `𝓕₂`
     have hbig := X.step4 I hexc hb hS0 (P.j1 n t)
@@ -1183,7 +1180,7 @@ theorem propXw (hI : CondI P n) (I : P1DistInputs P n X) {t : ℝ}
     have hsub : {ω | ¬ (X.toRowSetting.good t ω ∧ X.F2 t ω)} ⊆
         {ω | ¬ X.toRowSetting.good t ω} ∪ {ω | ¬ X.F2 t ω} := by
       intro ω hω
-      simp only [Set.mem_setOf_eq, not_and] at hω
+      simp only [Set.mem_ofPred_eq, not_and] at hω
       by_cases hg : X.toRowSetting.good t ω
       · right; exact hω hg
       · left; exact hg
@@ -1208,7 +1205,7 @@ theorem window (hI : CondI P n) (I : P1DistInputs P n X) {t : ℝ} (ht1 : 1 ≤ 
   have T1 := X.toRowSetting.lem2_2 hI I.core ht1 ht2 hg
   have hn0 : (0 : ℝ) < n := by have := hI.n_ge_256; linarith
   have hD8 := I.D8 (P.dn n) ω hI.b_d T1.E0_E3 d hd
-  simp only [BadX, Set.mem_setOf_eq, not_or, not_lt] at hbad
+  simp only [BadX, Set.mem_ofPred_eq, not_or, not_lt] at hbad
   obtain ⟨hmu, hv, -⟩ := hbad
   have hCX := P.CX_pos
   have hy2 : Real.sqrt (t / n) ^ 2 = t / n := Real.sq_sqrt (by positivity)
@@ -1278,11 +1275,11 @@ theorem cor2g_part1_dist_reduced (P : P1Par) :
       show Real.log n ^ 2 = Real.log n * Real.log n by ring]
     exact mul_le_mul_of_nonneg_right hlogM (by linarith)
   obtain ⟨hprop, hμ⟩ := X.propXw hI I ht0 ht2
-  obtain ⟨h16, hst, hs1, ht1⟩ := X.t_facts hI ht0
+  obtain ⟨h16, hst, hs1, ht1⟩ := RedSetting.t_facts hI ht0
   -- `e^{-t} = n^{-4 c_H M}` and `10 n^{-4c_H M} ≤ n^{-c_H M}`
   have hexpt : Real.exp (-t) = (n : ℝ) ^ (-(4 * P.cH * M)) := by
     rw [Real.rpow_def_of_pos hn0, ht, P.cH_eq]
-    congr 1; field_simp <;> ring
+    congr 1; field_simp
   have hlog10 : Real.log 10 ≤ 3 * P.cH * M * Real.log n := by
     have h1 : (10 : ℝ) ^ (1 / (3 * P.cH)) ≤ n := le_trans (Nat.le_ceil _) (by exact_mod_cast hn3)
     have h2 := Real.log_le_log (by positivity) h1
@@ -1312,14 +1309,14 @@ theorem cor2g_part1_dist_reduced (P : P1Par) :
       (n : ℝ) ^ (-(P.cH * M)) < (X.post ω {d | epsN M n < X.dH ω d}).toReal} ⊆
       {ω | ¬ (X.toRowSetting.good t ω ∧ X.F2 t ω)} := by
     intro ω hω
-    simp only [Set.mem_setOf_eq] at hω ⊢
+    simp only [Set.mem_ofPred_eq] at hω ⊢
     rintro ⟨hg, hF⟩
     obtain ⟨hexc, hbad⟩ := hprop ω hg hF
     have hcov : {d | epsN M n < X.dH ω d} ⊆ {d | X.mdl d ∉ X.toRowSetting.Omw} ∪ X.BadX t ω := by
       intro d hd
-      simp only [Set.mem_setOf_eq] at hd
+      simp only [Set.mem_ofPred_eq] at hd
       by_contra hc
-      simp only [Set.mem_union, not_or, Set.mem_setOf_eq, not_not] at hc
+      simp only [Set.mem_union, not_or, Set.mem_ofPred_eq, not_not] at hc
       have := X.window hI I ht1 ht2 hg hc.1 hc.2
       rw [heps] at this
       exact absurd hd (not_lt.mpr this)

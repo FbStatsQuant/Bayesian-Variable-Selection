@@ -1,5 +1,7 @@
 # Checkpoint 1: Theorem 2 statement (Lean)
 
+**Note (2026-12-22).** The mains now live in `SmcBvs/ThmS/Proof.lean`; build states below are the CP1 record. Every main is proved; the current check of all mains is `REVISION_2026-12.md`.
+
 **SIGNED by HQ (owner delegation), 2026-12-07, at 6d60bb7c.** Q1 Corollary 1 in scope (MAINS); Q2 D-S1, D-S2 approved;
 Q3 R1–R4 approved (no signed constant, index, quantifier order or hypothesis may change). Allowed: D-S3 = `3 ≤ n` in
 items 2–3 of Thm 2 and (iii) of Cor 1, only if needed (not taken so far).

@@ -6,7 +6,7 @@ import SmcBvs.Design.LDes
 * `E2_raw`: `E₂(q)` (population-standardised) gives, for every affine draw `a + uᵀx` with `|supp u| ≤ q`,
   `E(a + uᵀx)² ≤ (2/n) Σᵢ (a + uᵀxᵢ)²` (transport by `integral_shift_sq`);
 * `window_O1`, `supSize_le_qwin_O1`: the support bound `2s + ⌈32t/log n⌉` of a draw outside Lemma X's bad set
-  lies in the window `q_n(M)` for `t ≤ M log n` in the range of `dist1_good`.
+  lies in the window `q_n(M)` for `t ≤ M log n` in the range of `dist1_good_tests`.
 -/
 
 noncomputable section
@@ -30,7 +30,7 @@ lemma E2_raw {tr : TruthSeq} {n q : ℕ} (hL2 : ∀ j, MemLp (fun x : Fin (tr.p 
     have h : ∀ j, u j * x j = u j * tr.mean n j + w j * zstd (tr.Px n) j x := by
       intro j
       show u j * x j = u j * tr.mean n j + tr.sd n j * u j * ((x j - tr.mean n j) / tr.sd n j)
-      field_simp [hsd j] <;> ring
+      field_simp [hsd j]; ring
     simp only [dotProduct, wzs, h, Finset.sum_add_distrib, ha']
     ring
   have hsupp : supSize w ≤ q := by
@@ -45,7 +45,7 @@ lemma E2_raw {tr : TruthSeq} {n q : ℕ} (hL2 : ∀ j, MemLp (fun x : Fin (tr.p 
     _ = 2 / n * ∑ i, (a + u ⬝ᵥ X i) ^ 2 := by
         rw [div_eq_mul_inv, mul_assoc]
         congr 2
-        exact Finset.sum_congr rfl fun i _ => by rw [hx (X i)] <;> rfl
+        exact Finset.sum_congr rfl fun i _ => by rw [hx (X i)]; rfl
 
 /-- **O1a window**: for `log n ≥ 3`, `M ≥ 1`, `t ≤ M log n`, the support bound of a draw outside Lemma X's bad
 set, `2s + ⌈32t/log n⌉`, is at most `⌈C_q M log n⌉` (`C_q ≥ (4s+8)/log 2`, `log 2 < 7/10`). -/

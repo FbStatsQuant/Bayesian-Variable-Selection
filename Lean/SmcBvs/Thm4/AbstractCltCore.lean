@@ -43,17 +43,6 @@ theorem sigma_apply (i j : ι) : sigma M ζ μ H i j =
       (centered (μ t) (H t) x i * centered (μ t) (H t) x j) := by
   simp [sigma, Matrix.sum_apply, Matrix.smul_apply, Matrix.vecMulVec]
 
-theorem sigma_isSymm : (sigma M ζ μ H).IsSymm := by
-  ext i j
-  simp only [Matrix.transpose_apply, sigma_apply]
-  congr 1
-  apply Finset.sum_congr rfl
-  intro t _
-  congr 1
-  apply Finset.sum_congr rfl
-  intro x _
-  ring
-
 theorem sigma_posSemidef (hμ : ∀ t x, 0 ≤ μ t x) : (sigma M ζ μ H).PosSemidef := by
   unfold sigma
   apply Matrix.PosSemidef.smul _ (sq_nonneg M)
@@ -265,22 +254,6 @@ theorem second_moment (D : Horizon P s k E B γ) (t : Fin (s+1)) :
 theorem estimate_ms (D : Horizon P s k E B γ) :
     (∫ ω, (D.estimate ω - γ)^2 ∂P) ≤ (s+1 : ℝ)*B^2/(k+1 : ℝ) :=
   mean_square D.telescope D.cross_integrable D.orthogonal D.second_moment
-
-theorem estimate_ms_supNorm (g : E (Fin.last s) → ℝ)
-    (D : Horizon P s k E ‖g‖ γ) (horizon : D.H (Fin.last s) = g) :
-    (∫ ω, (D.z (Fin.last s) ω*(∑ x, D.η (Fin.last s) ω x*g x) - γ)^2 ∂P) ≤
-      (s+1 : ℝ)*‖g‖^2/(k+1 : ℝ) := by
-  simpa only [estimate, horizon] using D.estimate_ms
-
-theorem scaled_estimate_ms (D : Horizon P s k E B γ) :
-    (∫ ω, (√(k+1 : ℝ)*(D.estimate ω-γ))^2 ∂P) ≤ (s+1 : ℝ)*B^2 := by
-  have hn : 0 < (k+1 : ℝ) := by positivity
-  simp_rw [mul_pow, Real.sq_sqrt hn.le]
-  rw [integral_const_mul]
-  calc
-    _ ≤ (k+1 : ℝ) * ((s+1 : ℝ)*B^2/(k+1 : ℝ)) :=
-      mul_le_mul_of_nonneg_left D.estimate_ms hn.le
-    _ = _ := by field_simp
 
 theorem predicted_ms (D : Horizon P s k E B γ) :
     (∫ ω, (D.predicted ω - γ)^2 ∂P) ≤ (s+1 : ℝ)*B^2/(k+1 : ℝ) := by
@@ -741,24 +714,6 @@ section VarianceReplacement
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
 
-private theorem exp_neg_sub_le_aux {x y : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) :
-    |Real.exp (-x) - Real.exp (-y)| ≤ min 1 |x-y| := by
-  have hdiff := Real.exp_le_exp.mpr (neg_le_neg hxy)
-  have hx' := Real.exp_le_one_iff.mpr (neg_nonpos.mpr hx)
-  rw [abs_of_nonneg (sub_nonneg.mpr hdiff), abs_of_nonpos (sub_nonpos.mpr hxy)]
-  apply le_min
-  · linarith [Real.exp_pos (-y)]
-  · have hp := Real.one_sub_le_exp_neg (y-x)
-    have h := mul_le_mul_of_nonneg_left hp (Real.exp_nonneg (-x))
-    rw [← Real.exp_add, show -x + -(y-x) = -y by ring] at h
-    nlinarith [mul_le_mul_of_nonneg_right hx' (sub_nonneg.mpr hxy)]
-
-theorem exp_neg_sub_le {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) :
-    |Real.exp (-x) - Real.exp (-y)| ≤ min 1 |x-y| := by
-  rcases le_total x y with h | h
-  · exact exp_neg_sub_le_aux hx h
-  · simpa only [abs_sub_comm (Real.exp (-y)), abs_sub_comm y] using exp_neg_sub_le_aux hy h
-
 def damping (θ v : ℝ) : ℂ := cexp (-((θ^2/2*v : ℝ):ℂ))
 
 private theorem norm_damping_le (θ : ℝ) {v : ℝ} (hv : 0 ≤ v) : ‖damping θ v‖ ≤ 1 := by
@@ -1023,20 +978,6 @@ theorem vector_second_moment {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   simp_rw [EuclideanSpace.real_norm_sq_eq]
   rw [integral_finsetSum _ (fun i _ => hi i)]
   simpa [mul_add] using (Finset.sum_le_sum (s := Finset.univ) (fun j _ => h j))
-
-theorem vector_second_moment_of_horizons {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
-    [IsProbabilityMeasure P] {p T k : ℕ} {E : Fin (T+1) → Type*} [∀ t, Fintype (E t)]
-    {γ : Fin (p+1) → ℝ} (D : (j : Fin (p+1)) → Horizon P T k E 1 (γ j))
-    (V : Ω → Vector (p+1)) (coord : ∀ ω j, V ω j = √(k+1 : ℝ)*((D j).estimate ω-γ j)) :
-    (∫ ω, ‖V ω‖^2 ∂P) ≤ (p+1 : ℝ)*(T+1) := by
-  apply vector_second_moment V
-  · intro j
-    simp_rw [coord, mul_pow, show ∀ ω, (D j).estimate ω - γ j = ∑ i, (D j).U i ω from
-      (D j).telescope, pow_two, Finset.sum_mul, Finset.mul_sum]
-    exact integrable_finsetSum _ fun i _ => integrable_finsetSum _ fun r _ =>
-      ((D j).cross_integrable i r).const_mul _
-  · intro j
-    simpa only [coord, one_pow, mul_one] using (D j).scaled_estimate_ms
 
 /-- Preserve the evidence coordinate and apply the random reciprocal only to
 the PIP coordinates. The input vector has already been divided by `c`. -/

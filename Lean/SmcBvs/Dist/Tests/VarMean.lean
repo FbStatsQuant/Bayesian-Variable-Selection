@@ -24,7 +24,7 @@ private lemma center_apply (z : Fin n → ℝ) : P1perp n *ᵥ z = LX.eC z := by
   simp [LX.eC, Matrix.mulVec, dotProduct, div_eq_mul_inv, mul_comm]
 
 private lemma center_symm : (P1perp n)ᵀ = P1perp n := by
-  rw [P1perp, transpose_sub, transpose_one, transpose_smul] <;> rfl
+  rw [P1perp, transpose_sub, transpose_one, transpose_smul]; rfl
 
 private lemma center_trace (hn : 0 < n) : (P1perp n).trace = (n : ℝ) - 1 := by
   have hn' : (n : ℝ) ≠ 0 := by positivity
@@ -48,7 +48,7 @@ private lemma residual_proj (hn : 1 ≤ n) (X : Fin n → Fin p → ℝ)
     have hsum : ∑ i, LX.eC z i = 0 := by
       simp only [LX.eC, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ,
         Fintype.card_fin, nsmul_eq_mul]
-      field_simp [hn'] <;> ring
+      field_simp [hn']; ring
     funext i
     change LX.eC z i - (∑ j, LX.eC z j) / n = LX.eC z i
     rw [hsum, zero_div, sub_zero]
@@ -101,11 +101,11 @@ private lemma sqrt_ratio_le {t : ℝ} (hn : 0 < (n : ℝ)) (ht : t ≤ Real.sqrt
 
 /-- `A1:eq:WT`: residual degrees of freedom `d_T ≥ n/2` and `|W_T - d_T| ≤ 10 u d_T`. -/
 theorem resid_window (hn : 10 ^ 8 ≤ n) {s q : ℕ} {A Cw t : ℝ} (hA : 1 ≤ A) (hCw : 1 ≤ Cw)
-    (ht_lo : 16 * Real.log n ≤ t) (ht_s : (s : ℝ) * Real.log n ≤ t) (ht_hi : t ≤ Real.sqrt n)
+    (ht_lo : 16 * Real.log n ≤ t) (_ht_s : (s : ℝ) * Real.log n ≤ t) (ht_hi : t ≤ Real.sqrt n)
     (hq_hi : (q : ℝ) ≤ Cw * t)
     (hcond1 : (Cw + (s : ℝ)) * Real.sqrt n ≤ (n : ℝ) / 2 - 1)
     (hcond2 : 2 * ((3 * A + 6) * (Cw + (s : ℝ)) + 10) * (n : ℝ) ^ (-(1 : ℝ) / 4) * Real.log n ≤ 4)
-    {X : Fin n → Fin p → ℝ} (hnc : ∀ j, ¬ IsConstVec (xcol (DX X) j))
+    {X : Fin n → Fin p → ℝ} (_hnc : ∀ j, ¬ IsConstVec (xcol (DX X) j))
     (T : Finset (Fin p)) (hT : T.card ≤ min p (q + s)) :
     ∃ dT : ℕ, (QT X T).trace = (dT : ℝ) ∧ (n : ℝ) / 2 ≤ (dT : ℝ) ∧
       ∀ e : Fin n → ℝ, Frame.NoiseEvent A n X (min p (q + s)) (2 * t) e →
@@ -300,7 +300,7 @@ private lemma gaussian_lower (w : Fin n → ℝ) (hw : 0 < w ⬝ᵥ w) {a : ℝ}
   have hmap : (stdGaussPi n).map (fun z => w ⬝ᵥ z) = gaussianReal 0 σ :=
     stdGaussPi_map_dotProduct w
   have he : stdGaussPi n {z | w ⬝ᵥ z ≤ -a} = gaussianReal 0 σ (Set.Iic (-a)) := by
-    rw [← hmap, Measure.map_apply (by fun_prop) measurableSet_Iic] <;> rfl
+    rw [← hmap, Measure.map_apply (by fun_prop) measurableSet_Iic]; rfl
   rw [he]
   apply measure_le_ofReal_of_real
   have h := measure_le_le_exp_mul_mgf (μ := gaussianReal 0 σ) (X := id)
@@ -311,7 +311,7 @@ private lemma gaussian_lower (w : Fin n → ℝ) (hw : 0 < w ⬝ᵥ w) {a : ℝ}
   apply Real.exp_le_exp.mpr
   change _ ≤ -(a ^ 2) / (2 * (σ : ℝ))
   apply le_of_eq
-  field_simp [hσ.ne'] <;> ring
+  field_simp [hσ.ne']; ring
 
 /-- Step 3(d): mean test (`‖X_S θ - μ‖ > (√H + √32) √t`, `0 < v ≤ 3/2`). -/
 theorem test_mean (hn : 3 ≤ n) {H t v : ℝ} (hH : 0 ≤ H) (ht : 0 < t)

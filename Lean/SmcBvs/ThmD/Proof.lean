@@ -9,7 +9,7 @@ import SmcBvs.Scale.Hellinger
 # Proof of Theorem 1 (`PROOF.md` §3–§6; signed `THM1.md` C.4) and of its `n₀(M)` companion
 
 **Size clause (THM1_SIZE, 2026-12-07; `THM1.md` L-Δ1 … L-Δ10).** The draw event is `d_H > εₙ ∨ |S| > s₀ + C₁M` with
-`C₁ = 33 / C⋆²` (`= 132 c_H`), bound before `L` (`C⋆` comes from `dist1_good`, which does not take `L`). Step 1 runs
+`C₁ = 33 / C⋆²` (`= 132 c_H`), bound before `L` (`C⋆` comes from `dist1_good_tests`, which does not take `L`). Step 1 runs
 on the joint predicate (`postProb_affineY`, `dH_affine`, `S0_affine`: the size half does not involve `(θ, v)` or the
 response); Step 3 is the identity `C₁ M = 33 t / log n`; Steps 4–5 are unchanged. The density-only forms
 `thm_th_dist_density`, `thm_th_dist_window_density` (the statements of tag `lean-thm1-v1-presize`) follow by
@@ -19,14 +19,14 @@ Both statements were moved here (2026-11-30), text unchanged at the time, from `
 `ThmD/Companion.lean` (a Lean theorem is proved in the file that states it). Since THM1_SIZE (2026-12-07) they carry
 the signed size clause below; the pre-size statements are the `_density` forms.
 
-**Companion (`thm_th_dist_window`).** Constants (`PROOF.md` v1.1 §3.3, §6): `dist1_good` at `σ = 1`,
-`M_E = 2κ̄`, `M_C = M_E/g₀ = 16κ̄/c_ψ` (L-DES(iv)′, BRIDGE Lemma BR; LOCK v1.1), `c_D = c_D(c_ψ/8)` gives `C⋆ ≥ 1`,
+**Companion (`thm_th_dist_window`).** Constants (`PROOF.md` v1.1 §3.3, §6): `dist1_good_tests` at `σ = 1`,
+`M_E = 2κ̄` (L-DES(iv)′, BRIDGE Lemma BR; LOCK v1.1) and `g₀ = c_ψ/8` gives `C⋆ ≥ 1`,
 `M₀⋆`, `n₀⋆`; then `C₁ = 33/C⋆²` (before `L`), `c_H = 1/(4 C⋆²)`, `M₀ = max{1, C⋆² M₀⋆}` and
-`N(M)` is the maximum of `n₀⋆`, `n_B(s,A,L)`, the three onsets of `ThmD/Numeric.lean` (`⌈6^{1/c_H}⌉`, `n_R`, `n_M`).
+`N(M)` is the maximum of `n₀⋆`, `2s`, `n_B(s,A,L)`, the three onsets of `ThmD/Numeric.lean` (`⌈6^{1/c_H}⌉`, `n_R`, `n_M`).
 For `n ≥ N(M)` the proof is `PROOF.md` §6: Step 1 reduces by L-SCALE (`TruthSeq.affine tr tr.α tr.σ`) to `α = 0`,
 `σ = 1` (the affine truth satisfies `a:th-bs` with the same `κ̄`: `Var(xᵀβ̃) = Var(xᵀβ*)/σ*²`); Step 2 takes
 `t = M log n / C⋆²`; Step 3 `C⋆ √(t/n) = ε_n`, `e^{-t/2} = n^{-2 c_H M}`; Step 4 gives the design event
-`𝓔⁺_des(q_n(M)) = 𝓔_des ∩ 𝓔₀` by `ldes_window` (`Design/BR.lean`) and feeds `dist1_good`; Step 5 counts the design failure once,
+`𝓔⁺_des(q_n(M)) = 𝓔_des ∩ 𝓔₀` by `ldes_window` (`Design/BR.lean`) and feeds `dist1_good_tests`; Step 5 counts the design failure once,
 `3 n^{-2 c_H M} + 5 p e^{-c₂ n/L⁴} ≤ n^{-c_H M}`.
 
 **Theorem 1 (`thm_th_dist`)** follows from the companion with `n₀ = max(N(M), n_{C_q M+1})`, the onsets of
@@ -134,7 +134,7 @@ theorem thm_th_dist_window (s : ℕ) (A cψ κbar : ℝ) (hA : 1 ≤ A) (hcψ : 
   let q := qwin n (tr'.p n) s A M
   have hq1 : 1 ≤ q := qwin_one_le n (tr.p n) s hA0 hM1 (by omega) (by omega)
   have htpos : 1 ≤ t := by linarith [mul_le_mul_of_nonneg_right hM0s hlog0.le]
-  have hscale : Cs ^ 2 * t = M * Real.log n := by rw [ht]; field_simp [hCs0.ne'] <;> ring
+  have hscale : Cs ^ 2 * t = M * Real.log n := by rw [ht]; field_simp [hCs0.ne']
   have hceil := Nat.ceil_lt_add_one (show 0 ≤ Cq s A * M * Real.log n from mul_nonneg (mul_nonneg hCq.le (by linarith)) hlog0.le)
   have hqw : (q : ℝ) ≤ Cw * t := by
     have h : q ≤ ⌈Cq s A * M * Real.log n⌉₊ := min_le_right _ _

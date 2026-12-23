@@ -14,7 +14,6 @@ The deterministic step (`net_lower`, `quad_lower_of_net`) shows that control of 
 `√(4/5) − √2/9 = 0.7373… > √(1/2)`).
 -/
 
-set_option linter.unusedSectionVars false
 noncomputable section
 open MeasureTheory Metric Module
 

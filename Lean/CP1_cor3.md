@@ -1,5 +1,8 @@
 # Checkpoint 1: Corollary 3 statement (Lean)
 
+**Note (2026-12-22).** There are six mains (`cor_coef_IIa_transfer` was added after the first signature), in `SmcBvs/Cor3/Proof.lean`; where
+the text below says five or "planned", it is the CP1 record. Every main is proved; the current check of all mains is `REVISION_2026-12.md`.
+
 **SIGNED WITH CONDITIONS by HQ, 2026-12-09** (Fable CP consultant + Astra), at commit `070efaa8b`, `Statement.lean` blob
 `c79db2bf`: the five headers `cor_coef_Ia`, `cor_coef_Ib`, `cor_coef_IIa`, `cor_coef_IIa_window`, `cor_coef_IIb` are
 **FROZEN**. HQ ruling on (II-a) / D-C3-5: add a sixth main, the transfer theorem `cor_coef_IIa_transfer` (§1.2, **CP1
@@ -382,7 +385,8 @@ commit B at the Cor 3 freeze); the signed statements are untouched. Condition: t
 non-author Fable) checks that the tail route of D-W3-1 proves exactly the paper's claim with the same hypotheses,
 constants and starting index.
 
-- **D-W3-1 ((II-b) Step 2, `R_n = O_P(1)`; `PartIIb.lean`).** Paper: `E[R_n 1_𝓔 | design] ≤ C_R` (Gaussian
+- **D-W3-1 ((II-b) Step 2, `R_n = O_P(1)`; `PartIIb.lean`).** *(Paper aligned since: it now follows the Lean route.)*
+  Old paper text: `E[R_n 1_𝓔 | design] ≤ C_R` (Gaussian
   conditional second moments, mean of `s_y²`), then Markov. Lean: the same design event (Theorem 2's `design_step`,
   floor `λ_min(G_{S₀}) ≥ (n−1)φ²/4`) and the same deterministic sub-bounds (a)–(f), with the noise handled by an
   explicit Gaussian tail event given the design (`(X_jᵀε)² ≤ 2t‖X_j‖²` for `j ∈ S₀^𝒞`, `‖Cε‖² ≤ 2(n−1) + 3t`, non-constant
@@ -391,7 +395,8 @@ constants and starting index.
   `K_R`, `n_R`, same starting index `max{n_{C_q+1}, n_R}`. Reason: no measurability of `R_n` and no conditional-moment
   lemmas are needed; verified Theorem 2 lemmas are reused. Memo for the paper rewrite:
   `Lean/tasks/COR3/MEMO_IIb_STEP2.md`.
-- **D-Ib1, D-Ib2 ((I-b) Step 3, centre term; `PartIb.lean`).** Paper: `‖A_n⁻¹ ĉ_{Su}‖` through `A_n⁻¹ → Σ_S⁻¹`, scores
+- **D-Ib1, D-Ib2 ((I-b) Step 3, centre term; `PartIb.lean`).** *(Paper aligned since: it now follows the Lean route.)*
+  Old paper text: `‖A_n⁻¹ ĉ_{Su}‖` through `A_n⁻¹ → Σ_S⁻¹`, scores
   centred at `m_S`. Lean: the normal equations `H_S(θ̄_S − θ°) = n X_Sᵀũ − (G_S + I)θ°` with the floor `H_S ⪰ λ_H I`,
   and Chebyshev on the uncentred scores `x_{ij} u_i` and `∑ u_i` (`x̄_j ∑ u_i` controlled by `|x̄_j − m_j| ≤ 1` on the
   strong-law event). Same A8(b) moments, same Chebyshev, same strong-law event. D-Ib3: the `O_P` made explicit

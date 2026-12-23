@@ -22,8 +22,6 @@ of volume `vol(B_k(R)) / |det B| = π^{k/2} R^k / (Γ(k/2+1) √det G)`, while
 `(2v)^{-k/2} ≤ 1` and `Γ(k/2+1) ≥ (k/2)^{k/2} e^{-k/2}`.
 -/
 
-set_option linter.unusedSectionVars false
-
 noncomputable section
 open MeasureTheory Matrix
 open scoped ENNReal
@@ -58,7 +56,7 @@ theorem gamma_add_one_ge {z : ℝ} (hz : 0 < z) :
 private lemma sz_euc_norm_sq {κ : Type*} [Fintype κ] (u : κ → ℝ) :
     ‖(WithLp.toLp 2 u : EuclideanSpace ℝ κ)‖ ^ 2 = u ⬝ᵥ u := by
   rw [EuclideanSpace.norm_eq, Real.sq_sqrt (Finset.sum_nonneg fun i _ => sq_nonneg _)]
-  simp only [PiLp.toLp_apply, Real.norm_eq_abs, sq_abs, dotProduct]
+  simp only [Real.norm_eq_abs, sq_abs, dotProduct]
   exact Finset.sum_congr rfl fun i _ => sq (u i)
 
 private lemma sz_dist_le {κ : Type*} [Fintype κ] {a b : κ → ℝ} {R : ℝ} (hR : 0 ≤ R)
@@ -72,7 +70,7 @@ private lemma sz_dist_le {κ : Type*} [Fintype κ] {a b : κ → ℝ} {R : ℝ} 
 
 /-- The real-number bookkeeping of the final constant. -/
 private lemma sz_arith {k : ℕ} (hk : 0 < k) {N v R c a b Γ : ℝ} (hN : 0 < N) (hv : 1 / 2 ≤ v)
-    (hR : 0 ≤ R) (hc : 0 < c) (ha : 0 < a) (hb : 0 ≤ b) (hab : b ≤ (1 / c) ^ k * a ^ 2)
+    (hR : 0 ≤ R) (hc : 0 < c) (ha : 0 < a) (_hb : 0 ≤ b) (hab : b ≤ (1 / c) ^ k * a ^ 2)
     (hΓ : ((k : ℝ) / 2) ^ ((k : ℝ) / 2) * Real.exp (-((k : ℝ) / 2)) ≤ Γ) :
     (2 * Real.pi) ^ (-(k : ℝ) / 2) * Real.sqrt b * (N * v) ^ (-(k : ℝ) / 2)
         * (a⁻¹ * (R ^ k * (Real.sqrt Real.pi ^ k / Γ)))
@@ -160,10 +158,7 @@ private lemma sz_arith {k : ℕ} (hk : 0 < k) {N v R c a b Γ : ℝ} (hN : 0 < N
         have hN0 : N ≠ 0 := hN.ne'
         have he0 : Real.exp 1 ≠ 0 := (Real.exp_pos 1).ne'
         rw [hKk, Real.exp_neg]
-        first
-          | ring1
-          | (field_simp; ring1)
-          | field_simp
+        field_simp
 
 /-- **Generic core.**  For `A : ℝ^{ι×κ}` (`κ ≠ ∅`) with `λ_min(AᵀA) ≥ g₀ > 0`, any probability measure `μ` and
 continuous noise map `ξ`, and a set `Gy` inside the projected ball `{x : ‖P_A(x - m)‖² ≤ R²}`:
@@ -193,10 +188,7 @@ private lemma size_core {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq �
     have hzz : z ⬝ᵥ z = 1 := by
       rw [hz, Matrix.dotProduct_mulVec, Matrix.vecMul_transpose, Matrix.mulVec_mulVec, hU',
         Matrix.one_mulVec]
-      first
-        | (simp; done)
-        | (simp [dotProduct, Pi.single_apply]; done)
-        | simp [dotProduct, Pi.single_apply, Finset.sum_ite_eq']
+      simp
     have h := hray z
     rw [hzz, mul_one, hGeq, quad_orthDiag', hUz] at h
     simpa [Pi.single_apply] using h
@@ -215,9 +207,7 @@ private lemma size_core {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq �
       _ = ∏ i, e i := by rw [← sq, hdetU, one_mul]
   have hG1 : Aᵀ * A + 1 = Uᵀ * diagonal (fun i => d i + 1) * U := by
     have e : diagonal (fun i => d i + 1) = diagonal d + (1 : Matrix κ κ ℝ) := by
-      first
-        | (rw [← Matrix.diagonal_one, Matrix.diagonal_add]; done)
-        | (ext i j; by_cases h : i = j <;> simp [Matrix.diagonal_apply, Matrix.one_apply, h])
+      rw [← Matrix.diagonal_one, Matrix.diagonal_add]
     rw [hGeq, e, Matrix.mul_add, Matrix.add_mul, Matrix.mul_one, hU]
   have hdet1 : (Aᵀ * A + 1).det = ∏ i, (d i + 1) := by rw [hG1, hdetconj]
   -- `B = diag(√d) U`, so `BᵀB = G`
@@ -274,9 +264,7 @@ private lemma size_core {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq �
       _ = _ := mul_one _
   have hslabc : Continuous (fun θ : κ → ℝ => slabG N A v θ) := by
     unfold slabG
-    first
-      | fun_prop
-      | (unfold dotProduct Matrix.mulVec; fun_prop)
+    fun_prop
   -- the linear change of variables `θ ↦ Bθ`
   have hdetL : LinearMap.det (Matrix.toLin' B) ≠ 0 := by rw [LinearMap.det_toLin']; exact hdetB0
   have hmap := Measure.map_linearMap_addHaar_eq_smul_addHaar (volume : Measure (κ → ℝ)) hdetL
@@ -292,11 +280,7 @@ private lemma size_core {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq �
   have hF : Continuous (fun q : (κ → ℝ) × (ι → ℝ) =>
       (colProj A *ᵥ (A *ᵥ q.1 + ξ q.2 - m)) ⬝ᵥ (colProj A *ᵥ (A *ᵥ q.1 + ξ q.2 - m))) := by
     have hin : Continuous (fun q : (κ → ℝ) × (ι → ℝ) => colProj A *ᵥ (A *ᵥ q.1 + ξ q.2 - m)) := by
-      first
-        | fun_prop
-        | exact continuous_const.matrix_mulVec
-            (((continuous_const.matrix_mulVec continuous_fst).add (hξ.comp continuous_snd)).sub
-              continuous_const)
+      fun_prop
     exact hin.dotProduct hin
   have hTθ : ∀ θ : κ → ℝ, MeasurableSet {ω : ι → ℝ |
       (colProj A *ᵥ (A *ᵥ θ + ξ ω - m)) ⬝ᵥ (colProj A *ᵥ (A *ᵥ θ + ξ ω - m)) ≤ R ^ 2} := by
@@ -329,8 +313,8 @@ private lemma size_core {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq �
             (fun _ => ENNReal.ofReal (slabG N A v θ)) ω ∂μ := by
       refine lintegral_congr fun ω => ?_
       by_cases h : (colProj A *ᵥ (A *ᵥ θ + ξ ω - m)) ⬝ᵥ (colProj A *ᵥ (A *ᵥ θ + ξ ω - m)) ≤ R ^ 2
-      · simp only [h, Set.indicator_apply, Set.mem_setOf_eq, ↓reduceIte]
-      · simp only [h, Set.indicator_apply, Set.mem_setOf_eq, ↓reduceIte]
+      · simp only [h, Set.indicator_apply, Set.mem_ofPred_eq, ↓reduceIte]
+      · simp only [h, Set.indicator_apply, Set.mem_ofPred_eq, ↓reduceIte]
     rw [hrw, lintegral_indicator_const (hTθ θ)]
     exact mul_le_mul_of_nonneg_left (measure_mono fun ω hω => hGy (A *ᵥ θ + ξ ω) hω) zero_le
   -- Step 3: for each noise value, the `θ`-integral is at most `slab_max · vol(ellipsoid)`
@@ -427,7 +411,7 @@ private lemma size_core {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq �
 `∫ slab(θ) Q_{S,θ,v}(Gy) dθ ≤ (2e R² / (|S| c_D(g₀) n))^{|S|/2}` when every `x ∈ Gy` has
 `‖P_S(x - m)‖² ≤ R²`, `λ_min(G_S) ≥ g₀ > 0` and `v ≥ 1/2`. -/
 theorem test_size_ball (hn : 3 ≤ n) {X : Fin n → Fin p → ℝ}
-    (hnc : ∀ j, ¬ IsConstVec (xcol (DX X) j)) {S : Finset (Fin p)} (hSne : S.Nonempty)
+    (_hnc : ∀ j, ¬ IsConstVec (xcol (DX X) j)) {S : Finset (Fin p)} (hSne : S.Nonempty)
     {g0 : ℝ} (hg0 : 0 < g0)
     (hfl : g0 ≤ lambdaMin ((colSub (Xmat (DX X)) S)ᵀ * colSub (Xmat (DX X)) S))
     {v : ℝ} (hv : 1 / 2 ≤ v) (m : Fin n → ℝ) {R : ℝ} (hR : 0 ≤ R)
@@ -440,16 +424,14 @@ theorem test_size_ball (hn : 3 ≤ n) {X : Fin n → Fin p → ℝ}
         ((S.card : ℝ) / 2)) := by
   have hA : colSub (Xmat (DX X)) S = Aof (DX X) S := rfl
   rw [hA] at hfl hGy
-  haveI : Nonempty S := hSne.to_subtype
+  have : Nonempty S := hSne.to_subtype
   have hE : Continuous fun ε : Fin n → ℝ => LX.eC ε := by
     refine continuous_pi fun i => ?_
     simp only [LX.eC]
     exact (continuous_apply i).sub
       ((continuous_finsetSum _ fun k _ => continuous_apply k).div_const _)
   have hξ : Continuous (fun z : Fin n → ℝ => Real.sqrt v • LX.eC z) := by
-    first
-      | exact hE.const_smul (Real.sqrt v)
-      | fun_prop
+    exact hE.const_smul (Real.sqrt v)
   have h := size_core (stdGaussPi n) (N := n) (by omega) (Aof (DX X) S) hg0 hfl hv m hR
     (fun z => Real.sqrt v • LX.eC z) hξ Gy hGy
   simp only [Fintype.card_coe] at h

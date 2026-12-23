@@ -8,9 +8,9 @@ import SmcBvs.Cor2G.Part1.Tools
 /-!
 # Theorem 5, Lemma `A7:improve`: the deterministic core (C.4)(b),(e)–(g), (C.5), (C.6), (C.7)
 
-Source: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, Lemma `A7:improve` (l.438–646): consequences (b), (e),
-(f), (g) of the good event (l.516–534), steps (C.5) "Denominator", (C.6) "Numerator", (C.7) "A missing true predictor
-with a large signal amplitude" (l.536–578); elementary facts (E1), (E2) (l.353–367).
+Source: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, Lemma `A7:improve`: consequences (b), (e),
+(f), (g) of the good event (C.4), steps (C.5) "Denominator", (C.6) "Numerator", (C.7) "A missing true predictor
+with a large signal amplitude"; elementary facts (E1), (E2).
 
 Everything here is a **deterministic** implication for one data set `D : Data n (tr.p n)` satisfying the conditions
 `GoodData tr φ s u ε τ κbar n D` (the good event of (C.4) at one `n`: the design event of `A7:design` with window `u`
@@ -24,7 +24,7 @@ Notation (paper → Lean).  `X = Xmat D`, `x_j = xIns D j`, `X_S = Aof D S`, `P_
 what the paper uses in (C.4)(a), (f) and (C.7a); `c_y = cyD s κbar φ`, `ϱ_n = rhoD c_y lam n`,
 `ε_d = epsDd lam n`, `1 − ε₁ = oneMinusEps1 φ s u ε n`.
 
-Main exported results (see the report of worker d4 for the exact list):
+Main exported results:
 * A6 → `∑ b_j² ≤ κ̄/φ²`: `sum_beff_sq_le`.
 * (b) `GoodData.mu_sq_le`; (e) `GoodData.ytl_sq_le`, `GoodData.beta0_le`; (f) `lamD_ge_half`, `one_le_g`,
   `epsDd_le`, `rhoD_le`; (g) `ell_ge_half`, `ell_le`, `epsD_le_dim`.
@@ -35,12 +35,9 @@ Main exported results (see the report of worker d4 for the exact list):
 Route inside the steps.  (C.6): instead of the eigen-decomposition of `R_S`, the smoother sandwich
 `Msmooth_le_scaled_proj` / `Msmooth_ge_proj_of_gram` gives `0 ⪯ R_S ⪯ P_S/((n+1) g)` (`Rm_nonneg`, `Rm_le`) with
 `B_S = I − ((n+1)/n) M` (`Bm_eq`), hence the same bound `‖R_S‖ ≤ ε₀/g`, `g = (n−1) λ`.
-(C.7): `j*` maximises `|(G̃ t_M)_j| = d_j |α_j|` as in the paper; (C.7a) is obtained from
-`r(S) ≤ ‖t_M‖₁ d_{j*} |α_{j*}|`, `r(S) ≥ (n−1)λ ‖t_M‖₂²`, `d_j ≤ √(n−1)` and `‖t_M‖₂² ≥ min|t_j| ‖t_M‖₁`, which
-avoids the `√|M|` step but gives the same displayed bound; (C.7b) as in the paper.
+(C.7): `j*` maximises `|(G̃ t_M)_j| = d_j |α_j|`; (C.7a) and (C.7b) as in the paper, from
+`r(S) ≤ ‖t_M‖₁ d_{j*} |α_{j*}|`, `r(S) ≥ (n−1)λ ‖t_M‖₂²`, `d_j ≤ √(n−1)` and `‖t_M‖₂² ≥ min|t_j| ‖t_M‖₁`.
 -/
-
-set_option linter.unusedSectionVars false
 
 noncomputable section
 open Matrix Finset MeasureTheory
@@ -58,18 +55,21 @@ variable {n : ℕ} {κ : Type*} [Fintype κ] [DecidableEq κ]
 /-- `(I − P_A) v`. -/
 def rsd (A : Matrix (Fin n) κ ℝ) (v : Fin n → ℝ) : Fin n → ℝ := v - colProj A *ᵥ v
 
+omit [DecidableEq κ] in
 lemma rsd_dot_rsd_le (A : Matrix (Fin n) κ ℝ) (v : Fin n → ℝ) : rsd A v ⬝ᵥ rsd A v ≤ v ⬝ᵥ v := by
   have h := dot_self_split A v
   have h2 := dot_self_nonneg'' (colProj A *ᵥ v)
   unfold rsd
   linarith
 
+omit [DecidableEq κ] in
 lemma proj_dot_le (A : Matrix (Fin n) κ ℝ) (v : Fin n → ℝ) :
     (colProj A *ᵥ v) ⬝ᵥ (colProj A *ᵥ v) ≤ v ⬝ᵥ v := by
   have h := dot_self_split A v
   have h2 := dot_self_nonneg'' (v - colProj A *ᵥ v)
   linarith
 
+omit [DecidableEq κ] in
 /-- `uᵀ(I − P)v = ((I − P)u)ᵀ((I − P)v)`. -/
 lemma dot_rsd (A : Matrix (Fin n) κ ℝ) (u v : Fin n → ℝ) : u ⬝ᵥ rsd A v = rsd A u ⬝ᵥ rsd A v := by
   have h1 := colProj_dot_symm A u v
@@ -79,23 +79,28 @@ lemma dot_rsd (A : Matrix (Fin n) κ ℝ) (u v : Fin n → ℝ) : u ⬝ᵥ rsd A
   simp only [dotProduct_sub, sub_dotProduct]
   linarith
 
+omit [DecidableEq κ] in
 /-- `((I − P)u)ᵀ v = ((I − P)u)ᵀ((I − P)v)`. -/
 lemma rsd_dot (A : Matrix (Fin n) κ ℝ) (u v : Fin n → ℝ) : rsd A u ⬝ᵥ v = rsd A u ⬝ᵥ rsd A v := by
   rw [dotProduct_comm, dot_rsd, dotProduct_comm]
 
+omit [DecidableEq κ] in
 lemma rsd_add (A : Matrix (Fin n) κ ℝ) (u v : Fin n → ℝ) : rsd A (u + v) = rsd A u + rsd A v := by
   unfold rsd
   rw [mulVec_add]
   abel
 
+omit [DecidableEq κ] in
 lemma rsd_smul (A : Matrix (Fin n) κ ℝ) (c : ℝ) (v : Fin n → ℝ) : rsd A (c • v) = c • rsd A v := by
   unfold rsd
   rw [mulVec_smul, smul_sub]
 
+omit [DecidableEq κ] in
 lemma rsd_zero (A : Matrix (Fin n) κ ℝ) : rsd A 0 = 0 := by
   unfold rsd
   rw [mulVec_zero, sub_zero]
 
+omit [DecidableEq κ] in
 lemma rsd_sum (A : Matrix (Fin n) κ ℝ) {ι : Type*} (s : Finset ι) (v : ι → Fin n → ℝ) :
     rsd A (∑ i ∈ s, v i) = ∑ i ∈ s, rsd A (v i) := by
   classical
@@ -103,6 +108,7 @@ lemma rsd_sum (A : Matrix (Fin n) κ ℝ) {ι : Type*} (s : Finset ι) (v : ι �
   | empty => simp only [Finset.sum_empty, rsd_zero]
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, rsd_add, ih]
 
+omit [DecidableEq κ] in
 /-- `(I − P_A)(A θ) = 0`. -/
 lemma rsd_col (A : Matrix (Fin n) κ ℝ) (θ : κ → ℝ) : rsd A (A *ᵥ θ) = 0 := by
   unfold rsd
@@ -291,6 +297,7 @@ lemma dot_eq_sqrt_mul_unitDir (v w : Fin n → ℝ) :
     simp
   · rw [← mul_assoc, mul_inv_cancel₀ h, one_mul]
 
+omit [DecidableEq κ] in
 /-- **(C.5), residual part.** `‖(I−P)(μ+η)‖² ≤ r + 2 √r τ + ‖η‖²` when `|g_Sᵀ η| ≤ τ`,
 `g_S = (I−P)μ/‖(I−P)μ‖`, `r = ‖(I−P)μ‖²`. -/
 lemma rsd_sq_le (A : Matrix (Fin n) κ ℝ) (μ η : Fin n → ℝ) {τ : ℝ}
@@ -438,12 +445,6 @@ lemma epsD_le_dim {tr : TruthSeq} {A : ℝ} (hA : Dimension tr A) (L : ℝ) {n :
 section DataLevel
 
 variable {n p : ℕ}
-
-lemma Aof_eq_colSub (D : Data n p) (S : Finset (Fin p)) : Aof D S = colSub (Xmat D) S := rfl
-
-lemma xIns_eq_colVecM (D : Data n p) (j : Fin p) : xIns D j = colVecM (Xmat D) j := rfl
-
-lemma BIns_eq_Bm (D : Data n p) (S : Finset (Fin p)) : BIns D S = Bm n (Aof D S) := rfl
 
 /-- `‖x_j‖² ≤ n − 1` (`= n − 1` for a non-constant column, `0` otherwise). -/
 lemma xIns_dot_le (hn : 1 ≤ n) (D : Data n p) (j : Fin p) : xIns D j ⬝ᵥ xIns D j ≤ (n : ℝ) - 1 := by
@@ -598,7 +599,7 @@ theorem jstar_generic {n p : ℕ} (hn : 2 ≤ n) (X : Matrix (Fin n) (Fin p) ℝ
           mul_le_mul_of_nonneg_left hmj (abs_nonneg _)
   -- r ≥ (n−1) λ ‖t_M‖₂²  ((E2))
   have ht'0 : ∀ j, j ∉ S0 \ S → (fun k => if k ∈ S0 \ S then t k else 0) j = 0 := fun j hj => by
-    exact if_neg hj
+    exact ite_eq_right hj
   have hνt' : rsd (colSub X S) (X *ᵥ fun k => if k ∈ S0 \ S then t k else 0)
       = rsd (colSub X S) (X *ᵥ t) := by
     rw [rsd_mulVec_eq_sum X S (S0 \ S) _ (fun j hjM _ => ht'0 j hjM), hνsum]
@@ -610,10 +611,10 @@ theorem jstar_generic {n p : ℕ} (hn : 2 ≤ n) (X : Matrix (Fin n) (Fin p) ℝ
         = ∑ j, (if j ∈ S0 \ S then t j else 0) * (if j ∈ S0 \ S then t j else 0) := by
       refine Finset.sum_subset (Finset.subset_univ _) ?_
       intro j _ hj
-      rw [if_neg hj, mul_zero]
+      rw [ite_eq_right hj, mul_zero]
     rw [dotProduct, ← hsub']
     refine Finset.sum_congr rfl fun j hj => ?_
-    rw [if_pos hj, sq]
+    rw [ite_eq_left hj, sq]
   have hr_low : ((n : ℝ) - 1) * lam * ∑ j ∈ S0 \ S, t j ^ 2
       ≤ rsd (colSub X S) (X *ᵥ t) ⬝ᵥ rsd (colSub X S) (X *ᵥ t) := by
     have h := resid_floor X hg.le hW hMS

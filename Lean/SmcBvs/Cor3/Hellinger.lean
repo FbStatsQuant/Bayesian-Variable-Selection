@@ -7,7 +7,16 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
-/-! # Deterministic Hellinger lemmas for Corollary 3 -/
+/-!
+# Corollary 3 (`cor:coef`): deterministic Hellinger lemmas
+
+Source: `Manuscript/jrssb_draft/appendix/A5_cor3.tex`, §`A5:hell`.
+* `lemma_A5_A`: Lemma `A5:A` (affinity and its two marginal bounds).
+* `lemma_A5_V`: the variance bound of Lemma `A5:V`.
+* `lemma_A5_PZ`: the Paley–Zygmund step in the proof of Lemma `A5:HL`.
+* `lemma_A5_SB`: the paragraph "Small ball" in the proof of Lemma `A5:ID`.
+* `lemma_A5_ID`: Lemma `A5:ID`, without its conclusion on the intercept, which no main uses.
+-/
 
 noncomputable section
 open scoped BigOperators ENNReal Matrix Topology
@@ -75,7 +84,7 @@ theorem lemma_A5_V {v s ε : ℝ} (hv : 0 < v) (hs : 0 < s) (he : 0 ≤ ε)
       _ ≤ _ := by linarith
   · nlinarith only [hvs, mul_le_mul_of_nonneg_right hsum hs.le]
 
-/-- A5:PZ, including non-Borel representatives in L². The measurable hull of
+/-- The Paley–Zygmund step in the proof of `A5:HL`, including non-Borel representatives in L². The measurable hull of
 the upper event has exactly its outer probability. -/
 theorem lemma_A5_PZ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
     (Y : Ω → ℝ) (h₀ : ∀ x, 0 ≤ Y x) (hY : MemLp Y 2 μ) (h₂ : 0 < ∫ x, Y x ^ 2 ∂μ) :
@@ -290,7 +299,7 @@ private lemma fit_of_fourth {k : ℕ} (Px : Measure (Fin k → ℝ)) [IsProbabil
   have hu : 0 ≤ u := by dsimp [u]; positivity
   have hcut (x) (hx : x ∈ S) : u ≤ (m₁ x - m₀ x) ^ 2 / (4 * (v + σ ^ 2)) := by
     have hy : q / 2 ≤ Y x := by change (1 / 2) * q < Y x at hx; linarith
-    calc u = (q / 2) / (16 * σ ^ 2) := by dsimp [u]; field_simp [hσ.ne'] <;> ring
+    calc u = (q / 2) / (16 * σ ^ 2) := by dsimp [u]; field_simp [hσ.ne']; ring
          _ ≤ Y x / (16 * σ ^ 2) := div_le_div_of_nonneg_right hy (by positivity)
          _ ≤ Y x / (4 * (v + σ ^ 2)) :=
            div_le_div_of_nonneg_left (sq_nonneg _) (by positivity) (by linarith)
@@ -299,7 +308,7 @@ private lemma fit_of_fourth {k : ℕ} (Px : Measure (Fin k → ℝ)) [IsProbabil
   have hh := (mul_le_mul_of_nonneg_right hp (mul_nonneg (by norm_num : (0 : ℝ) ≤ 512 / 810) hmin₀)).trans hdef
   have hmin : min 1 u ≤ 810 * L ^ 4 * ε ^ 2 := by
     have hid : 1 / (512 * L ^ 4) * (512 / 810 * min 1 u) = min 1 u / (810 * L ^ 4) := by
-      field_simp [hL₀.ne'] <;> ring
+      field_simp [hL₀.ne']
     rw [hid] at hh
     nlinarith only [(div_le_iff₀ (by positivity : 0 < 810 * L ^ 4)).mp hh]
   have hcap : 810 * L ^ 4 * ε ^ 2 < 1 := by
@@ -340,7 +349,7 @@ theorem lemma_A5_HL (tr : TruthSeq) (n : ℕ)
     intro j _
     have hsd : tr.sd n j ≠ 0 := (Real.sqrt_pos.mpr (hvar j)).ne'
     dsimp [w, TruthSeq.zeta]
-    field_simp [hsd] <;> ring
+    field_simp [hsd]
   have hξ : Measurable ξ := by
     show Measurable fun x : Fin (tr.p n) → ℝ => ∑ j, w j * ((x j - tr.mean n j) / tr.sd n j)
     fun_prop
@@ -398,11 +407,6 @@ private lemma energy_integrable {k : ℕ} (Q : Measure ((Fin k → ℝ) × ℝ))
     Integrable augmentedEnergy Q :=
   integrable_finsetSum _ fun o _ => (memLp_popZ Q h o).integrable_sq
 
-/-- The Gram matrix in A5:SB is positive definite, including an intercept-only design. -/
-theorem augmented_gram_posDef {k : ℕ} (Q : Measure ((Fin k → ℝ) × ℝ)) (h : PopA8 Q) :
-    (popGamma Q).PosDef ∧ 0 < lambdaMin (popGamma Q) :=
-  ⟨popGamma_posDef Q h, lambdaMin_popGamma_pos Q h⟩
-
 /-- A single truncation radius controls every direction, using only design second moments. -/
 theorem exists_energy_tail_radius {k : ℕ} (Q : Measure ((Fin k → ℝ) × ℝ)) (h : PopA8 Q) :
     ∃ R : ℝ, 0 < R ∧
@@ -433,7 +437,7 @@ theorem exists_energy_tail_radius {k : ℕ} (Q : Measure ((Fin k → ℝ) × ℝ
   refine le_trans (le_of_eq (integral_congr_pt (fun z => ?_))) hn.le
   by_cases hz : (n : ℝ) + 1 < augmentedEnergy z <;> simp [F, hz]
 
-/-- A5:SB. Uniform small-ball probability for all augmented coefficient vectors. -/
+/-- "Small ball" (proof of `A5:ID`). Uniform small-ball probability for all augmented coefficient vectors. -/
 theorem lemma_A5_SB {k : ℕ} (Q : Measure ((Fin k → ℝ) × ℝ)) (h : PopA8 Q) :
     ∃ t : ℝ, 0 < t ∧ ∃ p : ℝ, 0 < p ∧ p ≤ 1 ∧ ∀ b : Option (Fin k) → ℝ,
       ENNReal.ofReal p ≤ Q {z | t ^ 2 * (∑ o, b o ^ 2) ≤ (∑ o, b o * popZ z.1 o) ^ 2} := by
@@ -519,7 +523,7 @@ theorem lemma_A5_SB {k : ℕ} (Q : Measure ((Fin k → ℝ) × ℝ)) (h : PopA8 
   nlinarith only [hcan, htail_g, ht₂]
 
 /-- A5:ID. For a fixed law, one Hellinger radius works for all candidate
-intercepts, slopes, and positive variances. -/
+intercepts, slopes, and positive variances. The paper's third conclusion, `|a - α_𝒞| ≤ ε`, is not stated here. -/
 theorem lemma_A5_ID {k : ℕ} (Q : Measure ((Fin k → ℝ) × ℝ)) (h : PopA8 Q)
     (ε : ℝ) (he : 0 < ε) :
     ∃ η : ℝ, 0 < η ∧ ∀ (a : ℝ) (b : Fin k → ℝ) (v : ℝ), 0 < v →

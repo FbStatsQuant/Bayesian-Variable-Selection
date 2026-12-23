@@ -8,8 +8,6 @@ For `A : Matrix (Fin N) κ ℝ` (the contrast design `X_{c,S} = UᵀX_S`), `a, b
 (Tonelli on `IG(a,b) ⊗ N(0, nv(G+I)⁻¹) ⊗ N(Aθ, vI)`; `lem_slab_lintegral`, `igDens_integral`).
 -/
 
-set_option linter.unusedSectionVars false
-
 noncomputable section
 open scoped BigOperators ENNReal
 open MeasureTheory Matrix
@@ -23,6 +21,7 @@ def mgen (n : ℕ) (a b : ℝ) (A : Matrix (Fin N) κ ℝ) (y : Fin N → ℝ) :
   (2 * b) ^ a * Real.Gamma (a + (N : ℝ) / 2) / (Real.pi ^ ((N : ℝ) / 2) * Real.Gamma a)
     * Dfac n A ^ (-(1 : ℝ) / 2) * (2 * b + Qscore n A y) ^ (-(a + (N : ℝ) / 2))
 
+omit [DecidableEq κ] in
 /-- `∫ likG dy = 1`. -/
 theorem lintegral_likG (A : Matrix (Fin N) κ ℝ) (θ : κ → ℝ) {v : ℝ} (hv : 0 < v) :
     ∫⁻ y : Fin N → ℝ, ENNReal.ofReal (likG A y v θ) = 1 := by

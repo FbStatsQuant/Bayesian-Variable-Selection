@@ -10,9 +10,9 @@ namespace SmcBvs
 namespace Cor2G
 namespace P1Bridge
 
-/-! ## 1. Wave-1 hypotheses of `Part1/Tools.lean` -/
+/-! ## 1. The hypothesis structures of `Part1/Tools.lean` hold -/
 
-section WaveOne
+section ToolsHyps
 
 /-- **`LemBHyp` holds** (Lemma B (a)–(c), `GenericProb.lean`). -/
 theorem lemBHyp_holds : LemBHyp where
@@ -148,7 +148,7 @@ theorem corrPosDefHyp_of_cp {tr : TruthSeq} {Q : ∀ n, Measure ((Fin (tr.p n) �
     {P : ∀ n, Measure (Data n (tr.p n))} (h : CandidateProjection tr Q P) : CorrPosDefHyp tr :=
   fun n T => h.corrMat_posDef n T
 
-end WaveOne
+end ToolsHyps
 
 end P1Bridge
 end Cor2G

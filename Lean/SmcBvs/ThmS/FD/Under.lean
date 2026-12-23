@@ -89,7 +89,7 @@ theorem u_exp_half_le {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) : Real.exp (x / 
 /-- Score factor of `A2:sagainst` (pure arithmetic): for `0 < a`, `0 < u_D ≤ a + r`, `a + V ≤ u_S`, `0 ≤ r`,
 `0 ≤ x ≤ 1`, `a x ≤ V` and `ν ≥ 0`: `(u_D/u_S)^ν ≤ exp((r/a − x/2) ν)` (`1 + t ≤ e^t`, `e^{x/2} ≤ 1 + x`). -/
 theorem u_score_sig {uD uS a r V x ν : ℝ} (ha : 0 < a) (huD0 : 0 < uD) (huD : uD ≤ a + r)
-    (huS : a + V ≤ uS) (hr : 0 ≤ r) (hx0 : 0 ≤ x) (hx1 : x ≤ 1) (hax : a * x ≤ V) (hν : 0 ≤ ν) :
+    (huS : a + V ≤ uS) (_hr : 0 ≤ r) (hx0 : 0 ≤ x) (hx1 : x ≤ 1) (hax : a * x ≤ V) (hν : 0 ≤ ν) :
     (uD / uS) ^ ν ≤ Real.exp ((r / a - x / 2) * ν) := by
   have hS1 : a * (1 + x) ≤ uS := by linarith
   have hax0 : 0 < a * (1 + x) := mul_pos ha (by linarith)

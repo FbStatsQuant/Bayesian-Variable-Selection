@@ -124,8 +124,8 @@ theorem fd_prior_count {S0 : Finset (Fin p)} (hS0 : S0.card = s0) (a q : ℕ) {�
     refine Finset.sum_le_sum fun k hk => ?_
     have hkL : k ≤ L := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
     by_cases hc : a < k ∧ s0 + k ≤ q
-    · rw [if_pos hc, nsmul_eq_mul]
-      simp only [g, if_pos hc.1]
+    · rw [ite_eq_left hc, nsmul_eq_mul]
+      simp only [g, ite_eq_left hc.1]
       have hp := lem_prior_e (p := p) (s0 := s0) (j := k) (by omega) (by omega)
       rw [hL]
       calc ((p - s0).choose k : ℝ) * (wPrior p (s0 + k) / wPrior p s0 * (2 * ρ) ^ k)
@@ -136,7 +136,7 @@ theorem fd_prior_count {S0 : Finset (Fin p)} (hS0 : S0.card = s0) (a q : ℕ) {�
         _ = 2 * ((k : ℝ) + 1) ^ s0 * ρ ^ k * ((2 : ℝ)⁻¹ ^ k * 2 ^ k) := by ring
         _ = 2 * ((k : ℝ) + 1) ^ s0 * ρ ^ k := by
             rw [← mul_pow, inv_mul_cancel₀ two_ne_zero, one_pow, mul_one]
-    · rw [if_neg hc, smul_zero]; exact hg0 k
+    · rw [ite_eq_right hc, smul_zero]; exact hg0 k
   have step2 : ∑ k ∈ range (L + 1), g k ≤ ∑ k ∈ range (a + 1 + (L + 1)), g k :=
     Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono (by omega)) fun k _ _ => hg0 k
   have step3 : ∑ k ∈ range (a + 1 + (L + 1)), g k =
@@ -145,10 +145,10 @@ theorem fd_prior_count {S0 : Finset (Fin p)} (hS0 : S0.card = s0) (a q : ℕ) {�
     have h0 : ∑ k ∈ range (a + 1), g k = 0 :=
       Finset.sum_eq_zero fun k hk => by
         have : ¬ a < k := by have := Finset.mem_range.mp hk; omega
-        simp only [g, if_neg this]
+        simp only [g, ite_eq_right this]
     rw [h0, zero_add]
     refine Finset.sum_congr rfl fun i _ => ?_
-    simp only [g, if_pos (show a < a + 1 + i by omega)]
+    simp only [g, ite_eq_left (show a < a + 1 + i by omega)]
     push_cast; ring
   have step4 : ∑ i ∈ range (L + 1), 2 * ((((a + 2 + i : ℕ) : ℝ)) ^ s0 * ρ ^ (a + 1 + i)) ≤
       2 * ρ ^ (a + 1) * ∑ i ∈ range (L + 1), (((a + 2 + i : ℕ) : ℝ)) ^ s0 * (2 : ℝ)⁻¹ ^ i := by
@@ -245,7 +245,7 @@ theorem ups_expect (h : FDHyp s0 A M g0 c Cw n p q X β Jc) (a : ℕ) :
           ∫⁻ ε, ENNReal.ofReal
           (if chiJ X β ε J ≤ tauJ s0 A n J.card then Real.exp (chiJ X β ε J / 2) else 0)
           ∂(stdGaussPi n) := by
-        rw [lintegral_finset_sum _ fun J _ =>
+        rw [lintegral_finsetSum _ fun J _ =>
           ((fd_trunc_measurable X β J _).ennreal_ofReal).const_mul _]
         exact Finset.sum_congr rfl fun J _ =>
           lintegral_const_mul _ (fd_trunc_measurable X β J _).ennreal_ofReal

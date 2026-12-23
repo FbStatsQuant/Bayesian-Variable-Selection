@@ -1981,3 +1981,4 @@ Owner chose option A (Part I + Part II) with ϰ fixed. B1 phase 1 resumes (round
 - **Brought to main's tree:** the large-p engine at `p1m-freeze-F2`, `Experiments/S1S2`, `Experiments/P1M_S1` and the planning documents from `exp/P1M`; the paper and advisor-brief sources from `writing/main`. The 2,653 record files of `exp/P1M` stay on that branch.
 - **Retired:** the `theory-ci` GitHub check, replaced by `repo-check`. It pinned the sampler from before v3.1.1.
 - **Owner order (Felipe):** the Lean department revises all Lean code of all theorems, on Opus 5.6 (Claude Work). Memo sent; Lean builds on Owls are re-enabled for this, within the usual limits.
+- **Lean revision accepted by HQ (12-22):** `lean/revision-2026-12` at `40677681f`. HQ reran the guard and check on Owls: both pass, 50 of 50 mains on the three standard axioms. It touches only `Lean/`; pins and statements unchanged. Open items O1 to O6 are with the owner.

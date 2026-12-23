@@ -8,8 +8,6 @@ import SmcBvs.Dist.LemmaX.ModelMass
 tails of the old Theorem 1 route, `igMeasure_tail` and `cond_theta`, were removed, p1b-thm12 DEL-A.)
 -/
 
-set_option linter.unusedSectionVars false
-
 noncomputable section
 open scoped BigOperators ENNReal
 open MeasureTheory Matrix

@@ -4,11 +4,7 @@ import SmcBvs.Probability.ChiSquare
 /-!
 # Gaussian tools (replaces the old axiom G1; everything proved)
 
-Planned: Gaussian affinity; `E exp(zᵀAz/2) = det(I - A)^{-1/2}` for symmetric `A ≺ I` (F4); Gaussian vectors on
-`ℝⁿ` as `Measure.pi` of `gaussianReal`; rotation invariance; `P(|N(0,1)| > √(2x)) ≤ 2e^{-x}` (F3);
-a proper affine subspace is Lebesgue-null (Lemma D-3.1(b)).
-
-Status: complete for Theorem 1. Proved: `stdGaussPi N := Measure.pi (gaussianReal 0 1)`; rotation invariance
+Proved: `stdGaussPi N := Measure.pi (gaussianReal 0 1)`; rotation invariance
 `stdGaussPi_map_orth` (`Oᵀ O = 1`); linear functionals `stdGaussPi_map_dotProduct` (`aᵀz ~ N(0, a⬝a)`); (F3) the `N(0,s²)` tail bounds `gaussianReal_abs_ge_le_sigma`;
 χ² instances `chiSqMgf_proj` (`P` symmetric idempotent, `tr P = r`), `chiSqMgf_dotProduct_self`,
 `chiSqMgfLe_of_le_proj` (`0 ⪯ B ⪯ P`), `lintegral_exp_le_proj` (X.md §3 Step 2 mgf bound). Lemma D-3.1(b) is
@@ -295,7 +291,7 @@ lemma exists_orthDiag {A : Matrix (Fin N) (Fin N) ℝ} (hA : A.IsHermitian) :
     rw [← hV] at h
     rw [hs] at h
     refine h.trans ?_
-    simp [Function.comp_def]
+    simp
 
 lemma mulTranspose_eq_one {U : Matrix (Fin N) (Fin N) ℝ} (hU : Uᵀ * U = 1) : U * Uᵀ = 1 := by
   exact mul_eq_one_comm.mp hU

@@ -25,11 +25,6 @@ structure BackwardLawHyp {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) whe
     letI := Classical.propDecidable
     (∑ t : step.Trace, if step.answer t = S then step.mass t else 0) = ENNReal.ofReal (pi0 D ss S)
 
-theorem drawBackward_mem_Omega_of_unit {n p : ℕ} {D : Data n p} {ss : SamplerSettings p}
-    (hB : BackwardLawHyp D ss) (u : ℕ → ℝ) (i : ℕ) (hu : StreamInUnit1 u) :
-    (drawBackward D ss u i).1 ∈ Omega D :=
-  hB.drawBackward_mem_Omega u i hu
-
 theorem ae_streamInUnit {Ω : Type*} [MeasurableSpace Ω] {R : ℕ} (P : Measure Ω)
     (U : Ω → Fin R → ℕ → ℝ) (hU : ∀ r, IsIIDUniformStream P fun ω => U ω r) :
     ∀ᵐ ω ∂P, StreamInUnit (U ω) := by
@@ -205,38 +200,6 @@ theorem pipHatPool_mem_Icc_of_streamInUnit {n p R : ℕ} (D : Data n p) (hD : Va
     div_le_one_of_le₀ ((Finset.sum_le_sum fun r (_ : r ∈ Finset.univ) => (h r).2).trans
       (by simp)) (Nat.cast_nonneg _)⟩
 
-private theorem sum_exp_pos {α : Type} (xs : List α) (h : xs ≠ []) (g : α → ℝ) :
-    0 < (xs.map fun x => Real.exp (g x)).sum := by
-  cases xs with
-  | nil => contradiction
-  | cons x xs =>
-    apply add_pos_of_pos_of_nonneg (Real.exp_pos _)
-    exact List.sum_nonneg fun a ha => by
-      obtain ⟨_, _, rfl⟩ := List.mem_map.mp ha
-      exact (Real.exp_pos _).le
-
-private theorem prodF_pos {n p : ℕ} (D : Data n p) (ss : SamplerSettings p)
-    (c : Calib) (u : ℕ → ℝ) (ts : List ℕ) (st : IslandState p (mStar p ss.B))
-    (hp : st.pop.length = calN c) (hz : 0 < st.prodF) :
-    0 < (ts.foldl (stageStep D ss u c) st).prodF := by
-  induction ts generalizing st with
-  | nil => exact hz
-  | cons t ts ih =>
-    have hn := Positive.one_le_calN c
-    have hne : st.pop ≠ [] := by intro h; simp [h] at hp; omega
-    apply ih _ (stage_lengths D ss u c st t).1
-    exact mul_pos hz (div_pos (sum_exp_pos _ hne _) (show (0 : ℝ) < calN c by exact_mod_cast (show 0 < calN c from hn)))
-
-theorem Wr_pos_of_streamInUnit {n p R : ℕ} (D : Data n p) (hD : ValidData D)
-    (ss : SamplerSettings p) (c : Calib) (u : Fin R → ℕ → ℝ) (_hu : StreamInUnit u)
-    (r : Fin R) : 0 < Wr D ss c u r := by
-  change 0 < mS D ∅ * Z0bar D ss * (lastState D ss c (u r)).prodF / Zev D
-  apply div_pos _ (Positive.Zev_pos D hD)
-  exact mul_pos (mul_pos (Positive.mS_pos_of_valid D hD _) (Positive.Z0bar_pos D ss hD))
-    (prodF_pos D ss c (u r) _ (startState D ss c (u r))
-      (by simp [startState, seq_length]) (by norm_num [startState]))
-
-
 /-! Discrete outcomes can be fixed one at a time, even when the Lean type used to
 store them (such as the block-size function) has no countability instance. -/
 
@@ -244,14 +207,14 @@ private def Branches {X α : Type} [MeasurableSpace X] (a : X → α) : Prop :=
   ∀ E : α → Set X, (∀ x, MeasurableSet (E x)) → MeasurableSet {z | z ∈ E (a z)}
 
 private theorem Branches.const {X α : Type} [MeasurableSpace X] (a : α) :
-    Branches (fun _ : X => a) := fun E h => h a
+    Branches (fun _ : X => a) := fun _E h => h a
 
 private theorem Branches.bind {X α β : Type} [MeasurableSpace X] {a : X → α}
     (ha : Branches a) (b : α → X → β) (hb : ∀ x, Branches (b x)) :
     Branches (fun z => b (a z) z) := fun E h => ha _ fun x => hb x E h
 
 private theorem Branches.map {X α β : Type} [MeasurableSpace X] {a : X → α}
-    (ha : Branches a) (f : α → β) : Branches (fun z => f (a z)) := fun E h => ha _ fun x => h (f x)
+    (ha : Branches a) (f : α → β) : Branches (fun z => f (a z)) := fun _E h => ha _ fun x => h (f x)
 
 private theorem Branches.pair {X α β : Type} [MeasurableSpace X] {a : X → α} {b : X → β}
     (ha : Branches a) (hb : Branches b) : Branches (fun z => (a z,b z)) :=
@@ -280,7 +243,7 @@ private theorem branch_cat {X α : Type} [MeasurableSpace X] [Countable α]
     (hw : ∀ i : Fin l.length, Measurable fun z =>
       ((out z)[i.val]'(by simpa only [← hl z, List.length_map] using i.isLt)).2) (i : ℕ) :
     Branches (fun z => catDraw (U z) (out z) i) := by
-  letI : MeasurableSpace (Option α) := ⊤
+  let : MeasurableSpace (Option α) := ⊤
   exact branches_of_meas ((ListCatCore.measurable_catDraw_fixedLabels out l hl hw i).comp
     (measurable_id.prodMk hU))
 
@@ -460,8 +423,8 @@ private theorem seq_core {α β : Type} (f : β → ℕ → α × ℕ) (bs : Lis
 private theorem branch_seq {X α β : Type} [MeasurableSpace X] [Countable α]
     (f : X → β → ℕ → α × ℕ) (hf : ∀ b i, Branches (fun z => f z b i))
     (bs : List β) (i : ℕ) : Branches (fun z => seqMap (f z) bs i) := by
-  letI : MeasurableSpace α := ⊤
-  letI : MeasurableSpace (List α) := ⊤
+  let : MeasurableSpace α := ⊤
+  let : MeasurableSpace (List α) := ⊤
   simp_rw [seq_core]
   exact branches_of_meas (ListCatCore.measurable_seqMap_discrete f
     (fun b j => (hf b j).meas (fun a _ => a) (fun _ => measurable_const)) bs _ measurable_const)
@@ -600,7 +563,7 @@ private theorem branch_terms {X : Type} [MeasurableSpace X] {n p : ℕ} (D : Dat
     (ss : SamplerSettings p) (U : X → ℕ → ℝ) (hU : Measurable U) (ts : List ℕ)
     (st : List (List (RoundRecord p (mStar p ss.B))) × ℕ) :
     Branches fun z => ts.foldl (termStep D ss (U z)) st := by
-  letI : MeasurableSpace (List (List (RoundRecord p (mStar p ss.B))) × ℕ) := ⊤
+  let : MeasurableSpace (List (List (RoundRecord p (mStar p ss.B))) × ℕ) := ⊤
   have hs (a : List (List (RoundRecord p (mStar p ss.B))) × ℕ) (t : ℕ) :
       Branches (fun z => termStep D ss (U z) a t) := by
     let hr := branch_seq _ (fun (rs : List (RoundRecord p (mStar p ss.B))) i =>
@@ -814,8 +777,8 @@ private theorem trace_total {Ω : Type w} [MeasurableSpace Ω] (s : Source Ω)
     letI := a.finite
     ∑ t, a.mass t = 1 := by
   classical
-  letI := a.finite
-  letI := s.prob
+  let := a.finite
+  let := s.prob
   have h := a.measure s.P s.U s.iid 0 univ (ListCatCore.History.univ _ _) univ
   simpa using h.symm
 
@@ -827,7 +790,7 @@ private theorem rule_of_trace {Ω : Type w} [MeasurableSpace Ω] (s : Source Ω)
       letI := Classical.propDecidable
       (∑ t, if F (a.answer t) then a.mass t else 0) ≤ q) : s.Rule f F q := by
   classical
-  letI := a.finite
+  let := a.finite
   intro K v hK i A hA
   let T := Finset.univ.filter fun t => F (a.answer t)
   let B := fun t => A ∩ {ω | a.choose (s.U ω) i = t}
@@ -859,7 +822,7 @@ private theorem rule_backward {Ω : Type w} [MeasurableSpace Ω] (s : Source Ω)
     s.Rule (drawBackward D ss) (· ≠ S) (ENNReal.ofReal (1 - pi0 D ss S)) := by
   classical
   let a := hB.step
-  letI := a.finite
+  let := a.finite
   apply rule_of_trace s a
   let massOf := fun (F : Finset (Fin p) → Prop) =>
     ∑ t : a.Trace, @ite ℝ≥0∞ (F (a.answer t)) (Classical.propDecidable _) (a.mass t) 0
@@ -1322,7 +1285,7 @@ theorem island_draws_miss_le {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss :
   have hle : pi0 D ss S ≤ 1 := by
     rw [← Positive.pi0_sum_eq_one D ss hD]
     exact Finset.single_le_sum (fun a _ => Positive.pi0_nonneg D ss hD a) hS
-  haveI : IsProbabilityMeasure s.P := s.prob
+  have : IsProbabilityMeasure s.P := s.prob
   have hb := h (fun _ _ => univ) 1 (fun _ _ _ A _ => by simp) 0 univ (ListCatCore.History.univ _ _)
   rw [ENNReal.ofReal_pow (sub_nonneg.mpr hle)]
   have he : {ω | ∀ x ∈ (islandRun D ss c (U ω)).draws, x ≠ S} =
@@ -1349,7 +1312,7 @@ theorem thm_smc_part4_of_backward {n p : ℕ} (D : Data n p) (hD : ValidData D)
     (iIndepFun (fun r ω => U ω r) P →
       P {ω | HPMhat ω ≠ hpmPost D} ≤ ENNReal.ofReal ((1 - pi0 D ss (hpmPost D)) ^ (R * Npi0 c))) := by
   classical
-  letI : IsProbabilityMeasure P := hP
+  let : IsProbabilityMeasure P := hP
   let E := fun S => {u : ℕ → ℝ | ∀ x ∈ (islandRun D ss c u).draws, x ≠ S}
   have score (S) (r : Fin R) :
       {ω | S ∉ Sc ω} ⊆ (fun ω => U ω r) ⁻¹' E S := by

@@ -7,8 +7,8 @@ import Mathlib.Probability.Independence.Basic
 
 Signed text: `Theory_work/Dept/t3/THM3.md` Part A §1.1–§1.2 (verbatim from `phase1/PROPOSAL_FINAL.md` §1.1–§1.2,
 SIGNED 2026-12-07 by HQ under owner delegation) and Part B (ledger row L-08 = Assumption A8). Manuscript:
-`Manuscript/jrssb_draft/sections/04_main_results.tex` l.133–157 (`\label{thm:mis}`), `sections/03_assumptions.tex`
-l.148–156 (A8), `sections/02_model_method.tex` (`sec:set-post`, `sec:set-dens`, `sec:set-cand`, eq. `pseudo`), and
+`Manuscript/jrssb_draft/sections/04_main_results.tex` (`\label{thm:mis}`), `sections/03_assumptions.tex`
+(A8), `sections/02_model_method.tex` (`sec:set-post`, `sec:set-dens`, `sec:set-cand`, eq. `pseudo`), and
 appendix §A.4 (`appendix/A3_thm3.tex`, `\label{app:thm3}`).
 
 Line-by-line fidelity map, deviations `D-M1` …, non-claims and non-vacuity: `Lean/CP1_thm3.md`.

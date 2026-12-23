@@ -46,7 +46,7 @@ lemma measurable_zstd (Px : Measure (Fin p → ℝ)) (j : Fin p) : Measurable (z
   unfold zstd
   exact ((measurable_pi_apply j).sub measurable_const).div_const _
 
-lemma integral_zstd_sq (Px : Measure (Fin p → ℝ)) [IsProbabilityMeasure Px] (j : Fin p)
+lemma integral_zstd_sq (Px : Measure (Fin p → ℝ)) (j : Fin p)
     (hv : 0 < colVar Px j) : ∫ x, zstd Px j x ^ 2 ∂Px = 1 := by
   have h := variance_eq_integral (μ := Px) (measurable_pi_apply j).aemeasurable
   have h2 : ∫ x, zstd Px j x ^ 2 ∂Px = (∫ x, (x j - colMean Px j) ^ 2 ∂Px) / colVar Px j := by

@@ -146,7 +146,7 @@ theorem tilt_step (F : Model E) (s t : ℝ) (x : E) :
   rw [cancel, cancel, mul_assoc]
   unfold weight
   rw [← exp_add]
-  congr 2 <;> ring
+  congr 2; ring
 
 theorem advance {B : Type*} [Fintype B] (F : Model E) (s t : ℝ) (K : E → Law B)
     (g : B → ℝ) :
@@ -179,12 +179,6 @@ def temp (D : Grid T) (t : ℕ) := D.ξ ⟨min t T, by omega⟩
 
 theorem temp_mono (D : Grid T) : Monotone D.temp :=
   fun _ _ h => D.increasing.monotone (Fin.mk_le_mk.mpr (min_le_min_right _ h))
-
-theorem delta_pos (D : Grid T) {t : ℕ} (ht : t < T) : 0 < D.temp (t+1) - D.temp t := by
-  apply sub_pos.mpr
-  apply D.increasing
-  change min t T < min (t+1) T
-  omega
 
 end Grid
 
@@ -287,7 +281,7 @@ theorem empirical_mem {A : Type*} {N : ℕ} (hN : 0 < N) (X : Fin N → A)
 
 theorem empirical_pos {A : Type*} {N : ℕ} (hN : 0 < N) (X : Fin N → A)
     {g : A → ℝ} (hg : ∀ a, 0 < g a) : 0 < empirical X g := by
-  letI : NeZero N := ⟨hN.ne'⟩
+  let : NeZero N := ⟨hN.ne'⟩
   exact div_pos (Finset.sum_pos (fun i _ => hg (X i)) Finset.univ_nonempty) (by exact_mod_cast hN)
 
 namespace Flow
@@ -308,7 +302,7 @@ theorem z_mem (F : Flow S) (hN : 0 < N) (X : Population S N) (t : ℕ) :
     have h := empirical_pos hN (X t) (fun x => (F.G_mem t x).1)
     have hu := empirical_mono (X t) (fun x => (F.G_mem t x).2)
     rw [empirical_const hN] at hu
-    exact ⟨mul_pos ih.1 h, mul_le_one₀ ih.2 h.le hu⟩
+    exact ⟨mul_pos ih.1 h, (mul_le_of_le_one_right ih.1.le hu).trans ih.2⟩
 
 def phi (F : Flow S) (X : Population S N) : (t : ℕ) → (S t → ℝ) → ℝ
   | 0, g => F.start.mean g
@@ -352,8 +346,8 @@ theorem lemHoeff {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabili
   congr 1
   simp only [NNReal.coe_pow, NNReal.coe_div, NNReal.coe_ofNat, coe_nnnorm, Real.norm_eq_abs]
   ring_nf
-  simp
-  <;> ring
+  simp;
+  ring
 
 namespace Law
 variable {A B : Type*} [Fintype A] [Fintype B]
@@ -511,10 +505,9 @@ theorem empirical_variance (p : Law A) {N : ℕ} (hN : 0 < N) (f : A → ℝ) :
     simp only [← Fintype.sum_mul_sum, ← sq, Finset.sum_sub_distrib, Finset.sum_const,
       Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, empirical]
     field_simp
-    <;> ring
   simp only [expand, mean_mul_left, mean_sum, centered_pair]
-  simp [hn, nsmul_eq_mul]
-  <;> field_simp <;> ring
+  simp [nsmul_eq_mul]
+  field_simp
 
 end Law
 
@@ -552,7 +545,7 @@ def proposal (F : Flow S) (hN : 0 < N) : (t : ℕ) → Past S N t → Law (S t)
   | t+1, h =>
     let total := ∑ i, F.G t (h.2 i)
     let pos : 0 < total := by
-      letI : NeZero N := ⟨hN.ne'⟩
+      let : NeZero N := ⟨hN.ne'⟩
       exact Finset.sum_pos (fun i _ => (F.G_mem t _).1) Finset.univ_nonempty
     let mix : Law (Fin N) := ⟨fun i => F.G t (h.2 i) / total,
       fun _ => div_nonneg (F.G_mem t _).1.le pos.le,
@@ -650,11 +643,6 @@ theorem lem6_measurable (I : Run F N T Ω P) {t : ℕ} (ht : t ≤ T) (g : S t �
       (fun h => (F.proposal I.positiveN t h).mean g)
   · simpa [I.increment_history] using I.measurable_history (by omega : t+1 ≤ T+1) (I.increment t g)
 
-theorem integral_U (I : Run F N T Ω P) {t : ℕ} (ht : t ≤ T) (g : S t → ℝ) :
-    (∫ ω, F.U (I.particles ω) t g ∂P) = 0 := by
-  rw [← integral_condExp (I.filtration.le t), integral_congr_ae (I.lem6_condMean ht g)]
-  simp
-
 theorem weighted_mean (I : Run F N T Ω P) {t : ℕ} (ht : t ≤ T) (g : S t → ℝ) :
     (∫ ω, F.z (I.particles ω) t * empirical (I.particles ω t) g ∂P) = F.gamma t g := by
   have h := I.integrate_step ht (fun past => F.pastZ t past.1 * empirical past.2 g)
@@ -683,7 +671,7 @@ theorem part1_weighted (A : Dynamics E Pterm F D) (I : A.flow.Run N T Ω P) (g :
       A.μT.mean (fun b => g (.inr b)) := by
   simp only [W, mul_assoc, integral_const_mul, I.weighted_mean le_rfl, A.lem5_terminal]
   have hm : F.M ≠ 0 := (lt_of_lt_of_le zero_lt_one F.one_le_M).ne'
-  simp [Model.c, ← mul_assoc, hm]
+  simp [Model.c, hm]
 
 theorem part1 (A : Dynamics E Pterm F D) (I : A.flow.Run N T Ω P) :
     (∫ ω, A.W (I.particles ω) ∂P) = 1 := by
@@ -718,7 +706,7 @@ theorem integral_pmf (p : Law A) [MeasurableSpace A] [MeasurableSingletonClass A
 
 theorem hoeffding (p : Law A) (g : A → ℝ) {l u : ℝ} (hg : ∀ a, g a ∈ Icc l u) (s : ℝ) :
     p.mean (fun a => exp (s * (g a - p.mean g))) ≤ exp (s^2 * (u-l)^2 / 8) := by
-  letI : MeasurableSpace A := ⊤
+  let : MeasurableSpace A := ⊤
   simpa only [p.integral_pmf] using lemHoeff p.pmf.toMeasure g
     (measurable_from_top.aemeasurable) (ae_of_all _ hg) s
 
@@ -731,7 +719,7 @@ theorem empirical_exp (p : Law A) {N : ℕ} (hN : 0 < N) (g : A → ℝ) (s : �
     rw [← Real.exp_sum, ← Finset.mul_sum, Finset.sum_sub_distrib]
     congr 1
     simp [empirical, nsmul_eq_mul]
-    <;> field_simp <;> ring
+    field_simp
   simp_rw [hp]
   simpa only [Finset.prod_const, Finset.card_univ, Fintype.card_fin] using
     p.mean_product (fun (_ : Fin N) a => exp ((s/N)*(g a-p.mean g)))
@@ -745,10 +733,10 @@ theorem empirical_hoeff (p : Law A) {N : ℕ} (hN : 0 < N) (g : A → ℝ) {l u 
   have hn : (0 : ℝ) < N := by exact_mod_cast hN
   have hz' := mul_self_le_mul_self hz.1 hz.2
   have hw := mul_self_le_mul_self (sub_nonneg.mpr hlu) width
-  have hs := mul_le_mul_of_nonneg_left (mul_le_one₀ (by nlinarith : z^2 ≤ 1)
-    (sq_nonneg (u-l)) (by nlinarith : (u-l)^2 ≤ 1)) (sq_nonneg s)
-  field_simp
-  <;> nlinarith
+  have hs := mul_le_mul_of_nonneg_left ((mul_le_of_le_one_right (sq_nonneg z)
+    (by nlinarith : (u-l)^2 ≤ 1)).trans (by nlinarith : z^2 ≤ 1)) (sq_nonneg s)
+  field_simp;
+  nlinarith
 
 end Law
 
@@ -819,12 +807,6 @@ end Flow.Run
 def ψplus (u : ℝ) := exp u - 1
 def ψminus (v : ℝ) := 1 - exp (-v)
 
-theorem psi_plus_nonneg {u : ℝ} (hu : 0 ≤ u) : 0 ≤ ψplus u :=
-  sub_nonneg.mpr (Real.one_le_exp_iff.mpr hu)
-
-theorem psi_minus_nonneg {v : ℝ} (hv : 0 ≤ v) : 0 ≤ ψminus v :=
-  sub_nonneg.mpr (Real.exp_le_one_iff.mpr (neg_nonpos.mpr hv))
-
 theorem psi_plus_iterate (k : ℕ) (u : ℝ) (hu : 0 ≤ u) (hk : (k : ℝ)*u < 2) :
     ψplus^[k] u ≤ u / (1 - k*u/2) := by
   induction k with
@@ -843,8 +825,8 @@ theorem psi_plus_iterate (k : ℕ) (u : ℝ) (hu : 0 ≤ u) (hk : (k : ℝ)*u < 
            have hd' : 0 < 1 - ((k : ℝ)+1)*u/2 := by linarith
            have hwid : w*(1-k*u/2) = u := (div_mul_cancel₀ _ hd.ne')
            have hstep : (2+w)/(2-w) - 1 = 2*w/(2-w) := by
-             field_simp [(sub_pos.mpr hw').ne']
-             <;> ring
+             field_simp [(sub_pos.mpr hw').ne'];
+             ring
            rw [hstep, div_eq_div_iff (sub_pos.mpr hw').ne' hd'.ne']
            nlinarith only [hwid]
 
@@ -864,8 +846,8 @@ theorem psi_minus_iterate (k : ℕ) (v : ℝ) (hv : 0 ≤ v) :
            have hd' : 0 < 1 + ((k : ℝ)+1)*v := by positivity
            field_simp [hd'.ne', h1.ne']
            dsimp [w]
-           field_simp
-           <;> ring
+           field_simp;
+           ring
          _ ≤ ψminus w := by
            simp only [ψminus, exp_neg, ← one_div]
            exact sub_le_sub_left (one_div_le_one_div_of_le h1 he) _
@@ -879,7 +861,7 @@ theorem triangle_exp {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (hxy : x+y ≤ 1)
   let a : Fin 3 → ℝ := ![0,u,-v]
   have hn (i : Fin 3) (_ : i ∈ Finset.univ) : 0 ≤ w i := by
     fin_cases i <;> simp [w] <;> linarith
-  have h := convexOn_exp.map_sum_le (p := a) hn (by simp [w, Fin.sum_univ_succ] <;> ring)
+  have h := convexOn_exp.map_sum_le (p := a) hn (by simp [w, Fin.sum_univ_succ])
     (fun _ _ => Set.mem_univ _)
   simp [w, a, Fin.sum_univ_succ, smul_eq_mul] at h
   unfold ψplus ψminus
@@ -918,7 +900,6 @@ theorem lem9_product (p : Law A) {N : ℕ} (hN : 0 < N) (f g : A → ℝ) (hf : 
     congr 1
     unfold empirical
     field_simp
-    <;> ring
   simp_rw [expand]
   rw [p.mean_product (fun (_ : Fin N) a => exp (z*(u*f a-v*g a)))]
   simp only [Finset.prod_const, Finset.card_univ, Fintype.card_fin, Real.exp_nat_mul]
@@ -1044,11 +1025,6 @@ theorem lem9 (I : Run F N T Ω P) {t : ℕ} (ht : t ≤ T) (f g : S t → ℝ)
     (mul_le_mul_of_nonneg_right (by simpa using psi_minus_iterate (t+1) v hv) (hpos g hg))
 
 omit [IsProbabilityMeasure P] in
-/-- The last draw contributes no innovation for the constant evidence test. -/
-theorem post_one (I : Run F N T Ω P) (t : ℕ) (ω : Ω) :
-    I.post t (fun _ => 1) ω = F.z (I.particles ω) t := by simp [post, empirical_const I.positiveN]
-
-omit [IsProbabilityMeasure P] in
 theorem z_eq_post (I : Run F N T Ω P) (t : ℕ) (ω : Ω) :
     F.z (I.particles ω) (t+1) = I.post t (F.G t) ω := rfl
 
@@ -1108,7 +1084,7 @@ theorem lem6_orthogonal (I : Run F N T Ω P) {r t : ℕ} (hrt : r < t) (ht : t �
   rw [← integral_condExp (I.filtration.le t)]
   have hh : P[X*Y | I.filtration t] =ᵐ[P] fun _ => 0 := by
     filter_upwards [h, I.lem6_condMean ht g] with ω hω hy
-    simpa only [hω, Pi.mul_apply, hy, mul_zero, Y]
+    simp only [hω, Pi.mul_apply, hy, mul_zero, Y]
   rw [integral_congr_ae hh]
   simp
 
@@ -1233,8 +1209,8 @@ theorem gaussian_tail {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProb
   refine (exp_markov P X v s _ (by dsimp [s]; positivity) (hi s) (hm s)).trans_eq ?_
   congr 1
   dsimp [s]
-  field_simp
-  <;> ring
+  field_simp;
+  ring
 
 theorem upper_evidence_tail {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     (Z : Ω → ℝ) {n t c δ : ℝ} (hn : 0 < n) (ht : 0 < t) (hc : 0 < c) (hδ : 0 < δ)
@@ -1258,8 +1234,8 @@ theorem upper_evidence_tail {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [
   change -(n*u)*(c*(1+δ))+n*c*u/(1-t*u/2) = -(2*n*c/t)*(b-1)^2
   rw [← hb2, htu]
   dsimp [u]
-  field_simp
-  <;> ring
+  field_simp;
+  ring
 
 theorem lower_evidence_tail {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     (Z : Ω → ℝ) {n t c a : ℝ} (hn : 0 < n) (ht : 0 < t) (hc : 0 < c) (ha : a ∈ Ioo 0 1)
@@ -1280,12 +1256,11 @@ theorem lower_evidence_tail {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [
   congr 1
   change -(n*v)*(-(c*a)) + _ = -(n*c/t)*(1-b)^2
   rw [← hb2]
-  change -(n*v)*(-(c*b^2)) + -(n*c*v)/(1+t*v) = -(n*c/t)*(1-b)^2
   have he : 1+t*v = 1/b := by dsimp [v]; field_simp; ring
   rw [he]
   dsimp [v]
-  field_simp
-  <;> ring
+  field_simp;
+  ring
 
 /-- Exponential moments of rescaled evidence. The sample-size parameter is real so that
 the same Chernoff calculation applies to a single island and an island mean. -/
@@ -1321,7 +1296,7 @@ theorem evidenceMoments (A : Dynamics E Pterm F D) (I : A.flow.Run N T Ω P) :
   · intro v hv
     have h := I.evidence_exp_minus ht hv
     rw [A.gamma_one] at h
-    convert h using 1 <;> push_cast <;> simp only [neg_mul] <;> congr 1 <;> ring
+    convert h using 1 <;> push_cast <;> simp only [neg_mul]; congr 1; ring
 
 end Dynamics
 
@@ -1387,7 +1362,7 @@ theorem EvidenceMoments.pool {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} 
       rw [← exp_sum, ← Finset.mul_sum, Finset.sum_sub_distrib]
       congr 1
       simp [empirical, nsmul_eq_mul]
-      <;> field_simp <;> ring
+      field_simp
     simp_rw [he]
     rw [hind.integral_fun_prod_comp (fun i => (H i).measurable)
       (f := fun (_ : Fin R) x => exp (s*(x-b))) (fun _ => by fun_prop), Real.exp_nat_mul]
@@ -1397,7 +1372,7 @@ theorem EvidenceMoments.pool {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} 
   · simp only [empirical, id_eq]
     exact (Finset.aemeasurable_fun_sum _ (fun i _ => (H i).measurable)).div_const _
   · intro ω
-    letI : NeZero R := ⟨hR.ne'⟩
+    let : NeZero R := ⟨hR.ne'⟩
     exact ⟨div_pos (Finset.sum_pos (fun i _ => (H i).bounded ω |>.1) Finset.univ_nonempty) hr, by
       simp only [empirical, id_eq]
       apply (div_le_iff₀ hr).mpr
@@ -1411,7 +1386,6 @@ theorem EvidenceMoments.pool {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} 
       field_simp
     · congr 1
       field_simp
-      <;> ring
   · intro u hu htu
     have hh := factor (n*u) 0 _ (fun i => by simpa using (H i).plus u hu htu)
     simpa only [sub_zero, mul_assoc, mul_div_assoc] using hh
@@ -1498,7 +1472,7 @@ theorem inclusion_exponent {p s k : ℝ} (hp : p ∈ Icc 0 1) (hs : 0 < s)
     linarith [mul_le_mul_of_nonneg_left h₁ hp.1, mul_le_mul_of_nonneg_left h₂ (sub_nonneg.mpr hp.2)]
   change u*p/(1-k*u/2) - v*(1-p)/(1+k*v) ≤ _
   calc _ ≤ u*p*(1+k*u)-v*(1-p)*(1-k*v) := by
-             convert sub_le_sub hpu hpv using 1 <;> ring
+             convert sub_le_sub hpu hpv using 1; ring
        _ = -L*s + k*L^2*(p*(1-a)^2+(1-p)*a^2) := by dsimp [u,v,a]; ring
        _ ≤ -L*s+k*L^2*1 := add_le_add_right (mul_le_mul_of_nonneg_left hκ (by positivity : 0 ≤ k*L^2)) _
        _ = _ := by dsimp [L]; field_simp; ring
@@ -1523,7 +1497,6 @@ theorem lem10_H_upper (A : Dynamics E Pterm F D) (I : A.flow.Run N T Ω P) (h : 
     have hΓ : A.flow.gamma T f = -(F.c*s) := by
       rw [A.lem5_terminal]
       simp [f, Law.mean_sub, Law.mean_const, a, target]
-      <;> ring
     have hn : (0 : ℝ) < N := by exact_mod_cast I.positiveN
     have hg := gaussian_tail P (fun ω => I.post T f ω-A.flow.gamma T f)
       (k := T+1) (by positivity) hn (mul_nonneg F.c_mem.1.le hs.le)
@@ -1664,7 +1637,6 @@ theorem mse (A : Dynamics E Pterm F D) (I : A.flow.Run N T Ω P) (h : E ⊕ Pter
     refine k.trans_eq ?_
     unfold Model.c
     field_simp
-    <;> ring
   · have hk : 0 < N*F.c/(4*(T+1)) := by positivity
     have k := layer_cake_sq P d hi hk (fun s hs => (bounds s hs).trans (by
       refine (mul_le_mul_of_nonneg_left (min_le_right _ _) (by norm_num : (0:ℝ) ≤ 2)).trans_eq ?_
@@ -1672,8 +1644,8 @@ theorem mse (A : Dynamics E Pterm F D) (I : A.flow.Run N T Ω P) (h : E ⊕ Pter
       ring))
     refine k.trans_eq ?_
     unfold Model.c
-    field_simp
-    <;> ring
+    field_simp;
+    ring
 
 end Dynamics
 
@@ -1714,21 +1686,18 @@ theorem part3 {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityM
       change -(N*εB^2)/(4*(T+1)*M) = -L
       rw [show εB^2 = _ from sq_sqrt hb.le]
       field_simp
-      <;> ring
     · rw [epsilonStar, ite_eq_right choice, ← he]
       refine (hH i _ (sqrt_pos.mpr hh)).trans_eq ?_
       congr 1
       change -2*N*εH^2/(M^2*(T+1)) = -L
       rw [show εH^2 = _ from sq_sqrt hh.le]
       field_simp
-      <;> ring
   change 1-α ≤ P.real (⋃ i, bad i (epsilonStar εH εB))ᶜ
   rw [probReal_compl_eq_one_sub (MeasurableSet.iUnion fun i => meas _ _)]
   apply sub_le_sub_left
   refine (measureReal_iUnion_fintype_le _).trans ((Finset.sum_le_sum (fun i _ => each i)).trans_eq ?_)
-  simp [count, Fintype.card_prod, nsmul_eq_mul]
-  <;> field_simp
-  <;> ring
+  simp [count, Fintype.card_prod, nsmul_eq_mul];
+  field_simp
 
 namespace Dynamics
 variable {E Pterm : Type u} [Fintype E] [Nonempty E] [Fintype Pterm]
@@ -2001,11 +1970,9 @@ theorem simultaneous (A : Dynamics E Pterm F D) (hR : 0 < R) (I : Fin R → A.fl
   have ci (s : ℝ) : -2*N*(F.c*s)^2/(T+1) = -2*N*s^2/(F.M^2*(T+1)) := by
     unfold Model.c
     field_simp
-    <;> ring
   have cb (s : ℝ) : -(N*F.c)*s^2/(4*(T+1)) = -(N*s^2)/(4*(T+1)*F.M) := by
     unfold Model.c
     field_simp
-    <;> ring
   apply part3 P hR (I ⟨0,hR⟩).positiveN hM hα (A.failure I h)
   · rintro ⟨r,j,b⟩ s
     have hw : Measurable (fun ω => A.W ((I r).particles ω)) :=
@@ -2038,40 +2005,10 @@ theorem simultaneous (A : Dynamics E Pterm F D) (hR : 0 < R) (I : Fin R → A.fl
 
 end Dynamics
 
-theorem Flow.back_supNorm {S : ℕ → Type u} [∀ t, Fintype (S t)] [∀ t, Nonempty (S t)]
-    (F : Flow S) (t k : ℕ) (g : S (t+k) → ℝ) :
-    Finset.univ.sup' Finset.univ_nonempty (fun a => |F.back t k g a|) ≤
-      Finset.univ.sup' Finset.univ_nonempty (fun y => |g y|) := by
-  let B := Finset.univ.sup' Finset.univ_nonempty (fun y => |g y|)
-  have hb (y) : |g y| ≤ B := Finset.le_sup' (fun a => |g a|) (Finset.mem_univ y)
-  let y : S (t+k) := Classical.arbitrary _
-  have hp : 0 ≤ B := (abs_nonneg (g y)).trans (hb y)
-  apply Finset.sup'_le
-  intro a _
-  exact F.back_abs_le t k g B hp hb a
-
 namespace Model
 variable {E : Type*} [Fintype E] [Nonempty E]
 
-theorem pi_ratio (F : Model E) (x : E) :
-    F.π.mass x / F.start.mass x = exp (F.d x) / F.start.mean (fun y => exp (F.d y)) := by
-  have hx := F.positive x
-  have hζ := F.start.mean_pos (fun y => exp_pos (F.d y))
-  simp only [Model.π, q, weight, one_mul, exp_sub, zeta_one, c, M]
-  field_simp [ne_of_gt (exp_pos F.b), hx.ne', hζ.ne']
-  <;> ring
-
-theorem ratio_le_M (F : Model E) (x : E) : F.π.mass x / F.start.mass x ≤ F.M := by
-  rw [F.pi_ratio]
-  exact div_le_div_of_nonneg_right (exp_le_exp.mpr (F.le_b x))
-    (F.start.mean_pos fun _ => exp_pos _).le
-
 end Model
-
-theorem empirical_mul_left {A : Type*} {N : ℕ} (X : Fin N → A) (r : ℝ) (g : A → ℝ) :
-    empirical X (fun a => r*g a) = r*empirical X g := by
-  simp only [empirical, ← Finset.mul_sum]
-  ring
 
 namespace Dynamics
 variable {E Pterm : Type u} [Fintype E] [Nonempty E] [Fintype Pterm]
@@ -2141,7 +2078,7 @@ def pooledW (A : Dynamics E Pterm F D) (I : Fin R → A.flow.Run N T Ω P) :=
 omit [IsProbabilityMeasure P] in
 theorem pooled_W_mem (A : Dynamics E Pterm F D) (hR : 0 < R) (I : Fin R → A.flow.Run N T Ω P)
     (ω : Ω) : A.pooledW I ω ∈ Ioc 0 F.M := by
-  letI : NeZero R := ⟨hR.ne'⟩
+  let : NeZero R := ⟨hR.ne'⟩
   have hr : (0:ℝ) < R := by exact_mod_cast hR
   refine ⟨div_pos (Finset.sum_pos (fun r _ => (A.W_mem (I r).positiveN ((I r).particles ω)).1)
     Finset.univ_nonempty) hr, (div_le_iff₀ hr).mpr ?_⟩
@@ -2197,40 +2134,6 @@ namespace Flow.Run
 variable {S : ℕ → Type u} [∀ t, Fintype (S t)] {N T : ℕ} {F : Flow S}
   {Ω : Type v} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
 
-omit [IsProbabilityMeasure P] in
-/-- Conditional joint moments characterize the product law of the centered slots. -/
-theorem lem6_centered_product (I : Run F N T Ω P) {t : ℕ} (ht : t ≤ T) (g : S t → ℝ)
-    (k : Fin N → ℝ → ℝ) :
-    P[(fun ω => ∏ i, k i (g (I.particles ω t i) - F.phi (I.particles ω) t g)) |
-      I.filtration t] =ᵐ[P] fun ω =>
-        ∏ i, F.phi (I.particles ω) t (fun a => k i (g a - F.phi (I.particles ω) t g)) := by
-  let test (h : Past S N (t+1)) := ∏ i, k i (g (h.2 i) - (F.proposal I.positiveN t h.1).mean g)
-  have h := I.sample t ht test
-  change P[(fun ω => ∏ i, k i (g (I.particles ω t i) -
-    (F.proposal I.positiveN t (history (I.particles ω) t)).mean g)) | I.filtration t] =ᵐ[P] _ at h
-  simp only [proposal_mean] at h
-  refine h.trans (ae_of_all _ fun ω => ?_)
-  let p := F.proposal I.positiveN t (history (I.particles ω) t)
-  change (p.iid N).mean (fun x => ∏ i, k i (g (x i)-p.mean g)) = _
-  rw [p.mean_product (fun i a => k i (g a-p.mean g))]
-  simp [p, proposal_mean]
-
-theorem lem8_zero_final (I : Run F N T Ω P) {t : ℕ} (ht : t+1 ≤ T) (g : S (t+1) → ℝ)
-    {l u : ℝ} (hl : l ≤ 0) (hu : 0 ≤ u) (width : u-l ≤ 1) (hg : ∀ a, g a ∈ Icc l u)
-    (h0 : ∀ᵐ ω ∂P, F.U (I.particles ω) (t+1) g = 0) (s : ℝ) :
-    (∫ ω, exp (s*(I.post (t+1) g ω - F.gamma (t+1) g)) ∂P) ≤ exp ((t+1 : ℝ)*s^2/(8*N)) := by
-  have hpre : I.post (t+1) g =ᵐ[P] I.post t (F.step t g) := by
-    filter_upwards [h0] with ω hω
-    rw [← I.pre_succ]
-    change _ * _ = _ * _
-    change _ * (_ - _) = 0 at hω
-    linarith only [hω]
-  refine le_trans (le_of_eq (integral_congr_ae ?_)) (I.lem8 (t := t) (by omega) (F.step t g)
-    hl hu width (Q_bounds _ _ (fun a => ⟨(F.G_mem t a).1.le,(F.G_mem t a).2⟩) hl hu hg) s)
-  filter_upwards [hpre] with ω hω
-  change exp (s*(I.post (t+1) g ω - _)) = exp (s*(I.post t (F.step t g) ω - _))
-  rw [hω, gamma]
-
 theorem lem8_tails (I : Run F N T Ω P) {t : ℕ} (ht : t ≤ T) (g : S t → ℝ)
     {l u : ℝ} (hl : l ≤ 0) (hu : 0 ≤ u) (width : u-l ≤ 1) (hg : ∀ a, g a ∈ Icc l u)
     {v : ℝ} (hv : 0 < v) :
@@ -2262,15 +2165,6 @@ namespace Dynamics
 variable {E Pterm : Type u} [Fintype E] [Nonempty E] [Fintype Pterm]
   {T N : ℕ} {F : Model E} {D : Grid T}
 
-theorem evidence_ratio (A : Dynamics E Pterm F D) (X : Fin T → Fin N → E)
-    (Y : Fin N → Pterm) :
-    (∏ i ∈ Finset.range T, empirical (taggedPopulation X Y i)
-      (Sum.elim (fun x => exp ((D.temp (i+1)-D.temp i)*F.d x)) (fun _ => 1))) /
-      F.start.mean (fun x => exp (F.d x)) = A.W (taggedPopulation X Y) := by
-  rw [A.raw_evidence X Y T le_rfl, D.temp_last, one_mul]
-  unfold W Model.M
-  ring
-
 end Dynamics
 
 namespace Flow.Run
@@ -2298,21 +2192,6 @@ end Flow.Run
 namespace Flow.Run
 variable {S : ℕ → Type u} [∀ t, Fintype (S t)] {N T : ℕ} {F : Flow S}
   {Ω : Type v} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
-
-omit [IsProbabilityMeasure P] in
-theorem lem6_centered_slot (I : Run F N T Ω P) {t : ℕ} (ht : t ≤ T) (i : Fin N)
-    (g : S t → ℝ) :
-    P[(fun ω => g (I.particles ω t i) - F.phi (I.particles ω) t g) | I.filtration t] =ᵐ[P]
-      fun _ => 0 := by
-  let f (h : Past S N (t+1)) := g (h.2 i) - (F.proposal I.positiveN t h.1).mean g
-  have hs := I.sample t ht f
-  change P[(fun ω => g (I.particles ω t i) - (F.proposal I.positiveN t
-    (history (I.particles ω) t)).mean g) | I.filtration t] =ᵐ[P] _ at hs
-  simp only [proposal_mean] at hs
-  refine hs.trans (ae_of_all _ fun ω => ?_)
-  let p := F.proposal I.positiveN t (history (I.particles ω) t)
-  change (p.iid N).mean (fun x => g (x i) - p.mean g) = 0
-  rw [Law.mean_sub, Law.mean_coord, Law.mean_const, sub_self]
 
 end Flow.Run
 
@@ -2352,9 +2231,6 @@ variable {S : ℕ → Type u} [∀ t, Fintype (S t)] {N : ℕ}
 
 @[simp] theorem phi_one (F : Flow S) (hN : 0 < N) (X : Population S N) (t : ℕ) :
     F.phi X t (fun _ => 1) = 1 := by rw [← F.proposal_mean hN X]; exact Law.mean_const _ _
-
-theorem U_one (F : Flow S) (hN : 0 < N) (X : Population S N) (t : ℕ) :
-    F.U X t (fun _ => 1) = 0 := by simp [U, empirical_const hN, F.phi_one hN]
 
 end Flow
 
@@ -2415,7 +2291,7 @@ theorem simultaneous_bounds (A : Dynamics E Pterm F D) (hR : 0 < R)
     have hl : ¬empirical ((I r).particles ω T) (h j) < A.target (h j)-s := avoid (r,j.succ,false)
     exact abs_le.mpr ⟨by linarith,by linarith⟩
   refine ⟨w,y,?_,?_⟩
-  · letI : NeZero R := ⟨hR.ne'⟩
+  · let : NeZero R := ⟨hR.ne'⟩
     have hr : (0:ℝ) < R := by exact_mod_cast hR
     let d := fun r ω => A.W ((I r).particles ω)-1
     change |pooled (fun r ω => A.W ((I r).particles ω)) ω-1| < s
@@ -2462,18 +2338,6 @@ theorem pooled_markov (A : Dynamics E Pterm F D) (hR : 0 < R) (I : Fin R → A.f
 
 end Dynamics
 
-theorem Model.max_ratio {E : Type*} [Fintype E] [Nonempty E] (F : Model E) :
-    Finset.univ.sup' Finset.univ_nonempty (fun x => F.π.mass x / F.start.mass x) = F.M := by
-  apply le_antisymm (Finset.sup'_le _ _ fun x _ => F.ratio_le_M x)
-  obtain ⟨x,hx,hd⟩ := Finset.exists_mem_eq_sup' (s := Finset.univ) Finset.univ_nonempty F.d
-  have he : F.M = F.π.mass x / F.start.mass x := by
-    rw [F.pi_ratio]
-    unfold Model.M Model.b
-    rw [hd]
-  rw [he]
-  exact Finset.le_sup' (fun x => F.π.mass x / F.start.mass x) hx
-
-
 namespace Dynamics
 variable {E Pterm : Type u} [Fintype E] [Nonempty E] [Fintype Pterm]
   {T N : ℕ} {F : Model E} {D : Grid T} {Ω : Type v} [MeasurableSpace Ω]
@@ -2487,18 +2351,6 @@ def estimate (A : Dynamics E Pterm F D) (I : A.flow.Run N T Ω P) (h : Pterm →
 theorem terminal_weighted (A : Dynamics E Pterm F D) (I : A.flow.Run N T Ω P) (h : Pterm → ℝ) :
     (∫ ω, A.W (I.particles ω) * A.estimate I h ω ∂P) = A.μT.mean h :=
   A.part1_weighted I (terminalTest h)
-
-theorem terminal_error (A : Dynamics E Pterm F D) (I : A.flow.Run N T Ω P) (h : Pterm → ℝ)
-    (hh : ∀ b, h b ∈ Icc 0 1) :
-    (∫ ω, (A.estimate I h ω - A.μT.mean h)^2 ∂P) ≤ E₂ F.M T N ∧
-    |(∫ ω, A.estimate I h ω ∂P) - A.μT.mean h| ≤
-      min ((1/2)*sqrt (V F.M T N)) (sqrt (V F.M T N*E₂ F.M T N)) ∧
-    min ((1/2)*sqrt (V F.M T N)) (sqrt (V F.M T N*E₂ F.M T N)) ≤ 3*(T+1)*F.M/N := by
-  have he (x : E ⊕ Pterm) : terminalTest h x ∈ Icc 0 1 := by
-    cases x with
-    | inl x => exact ⟨le_rfl,zero_le_one⟩
-    | inr b => exact hh b
-  exact ⟨A.mse I _ he, A.bias I _ he, bias_rate F.M F.one_le_M T N I.positiveN⟩
 
 end Dynamics
 

@@ -5,9 +5,9 @@ import SmcBvs.Cor2G.Statement
 
 Signed text: `Theory_work/Dept/t3/THM3.md` Part A §1.3 (Corollary 2, (i) and (ii)) and §1.5 notes 6–9;
 `Theory_work/Dept/t1/THM1.md` Part A §1.3 (the text of Corollary 2(i)) and Part I (`L-Δ5`). Manuscript:
-`Manuscript/jrssb_draft/sections/04_main_results.tex` l.167–233 (`\label{cor:many}`), `sections/03_assumptions.tex`
+`Manuscript/jrssb_draft/sections/04_main_results.tex` (`\label{cor:many}`), `sections/03_assumptions.tex`
 (A9′, A10, A1–A7′), `sections/02_model_method.tex` (`sec:set-cand`, eq. `pseudo`); proof
-`appendix/A3_thm3.tex` l.569–751 (Lemma `A3:R`, `A3:sec-cor2i`, `A3:sec-cor2ii`) and `appendix/A1_thm1.tex`
+`appendix/A3_thm3.tex` (Lemma `A3:R`, `A3:sec-cor2i`, `A3:sec-cor2ii`) and `appendix/A1_thm1.tex`
 (`A1:sec:cor`).
 
 Line-by-line fidelity map, deviations and non-claims: `Lean/CP1_cor2.md`.

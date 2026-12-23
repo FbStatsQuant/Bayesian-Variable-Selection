@@ -4,7 +4,6 @@ import SmcBvs.Dist.LemmaX.NoiseAux
 # Lemma X §2 helpers for `noise_consequences` (deterministic linear algebra / arithmetic)
 
 * design facts: `Aof (noiseData X β ε) = Aof (DX X)`, centred columns, `col A ⊥ 1`, `μ ∈ col A_S` for `S ⊇ supp β`;
-* `projSq` of the centred noise equals `projSq` of the noise (`P_T 1 = 0`);
 * the size window: `m_n(t) + s₀ ≤ C_m t` and `min(d_t, K) ≤ m_n(t)` (X.md §0, l.60 and §2 (E3), (E4)).
 -/
 

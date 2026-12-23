@@ -2,14 +2,14 @@ import SmcBvs.Posterior.ClosedForm
 import SmcBvs.Probability.Gaussian
 
 /-!
-# Theorem 4 (`thm:smc`): Monte Carlo error of the SMC-BVS sampler — Definitions & structures (CP1)
+# Theorem 4 (`thm:smc`): Monte Carlo error of the SMC-BVS sampler: definitions and structures
 
-Manuscript statement: `Manuscript/jrssb_draft/sections/04_main_results.tex` (`\label{thm:smc}`, l.444–536), with the
+Manuscript statement: `Manuscript/jrssb_draft/sections/04_main_results.tex` (`\label{thm:smc}`), with the
 setting of `sections/02_model_method.tex` (`\label{sec:set-smc}`, `\label{sec:model-output}`, eq. `\label{eq:Mn}`) and
 the conditions of `sections/03_assumptions.tex` (Table `\label{tab:smc-rows}`: D, I1–I5, S1–S6). Proof:
 `appendix/A6_thm4.tex` (rendered §A.7, `\label{app:thm4}`); department source `Theory_work/Dept/t4/THM4.md`.
 
-This file contains ONLY sorry-free definitions and structures; the nine main theorem statements live in
+This file contains only definitions and structures; the nine main theorem statements live in
 `Lean/SmcBvs/Thm4/Proof.lean`. Clause-by-clause fidelity map, deviations `D-T4-*`, architecture and Mathlib audit:
 `Lean/CP1_thm4.md`.
 
@@ -44,7 +44,7 @@ namespace SmcBvs
 /-! ## 1. Condition D and the exact posterior -/
 
 /-- **Condition D (valid data).** `n ≥ 3`, at least one predictor, a non-constant response, and every predictor
-non-constant (`p` counts the retained predictors; `02_model_method.tex` l.217–222, Table `tab:smc-rows` row D). -/
+non-constant (`p` counts the retained predictors; `02_model_method.tex` `sec:set-smc`, Table `tab:smc-rows` row D). -/
 def ValidData {n p : ℕ} (D : Data n p) : Prop :=
   3 ≤ n ∧ 1 ≤ p ∧ ¬ IsConstVec (yraw D) ∧ ∀ j : Fin p, ¬ IsConstVec (xcol D j)
 
@@ -68,7 +68,7 @@ def mpmPost {n p : ℕ} (D : Data n p) : Finset (Fin p) := by
 def lexLT {p : ℕ} (S₁ S₂ : Finset (Fin p)) : Prop :=
   List.Lex (· < ·) (S₁.sort (· ≤ ·)) (S₂.sort (· ≤ ·))
 
-/-- The method's total order `S₁ ≻ S₂` on models (`02_model_method.tex` l.147–149): larger posterior mass; then smaller
+/-- The method's total order `S₁ ≻ S₂` on models (`02_model_method.tex` `sec:set-post`): larger posterior mass; then smaller
 size; then lexicographically smaller. -/
 def modelGt {n p : ℕ} (D : Data n p) (S₁ S₂ : Finset (Fin p)) : Prop :=
   piPost D S₂ < piPost D S₁ ∨

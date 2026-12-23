@@ -9,7 +9,7 @@ import SmcBvs.ThmS.Summaries
 /-!
 # Theorem 3 (`thm:mis`), part (iii): selection `Π(S₀^𝒞 ∣ Dₙ^𝒞) → 1` on `Ω⋆ = Ω₀ ∩ Ω₁`
 
-Manuscript: `appendix/A3_thm3.tex` §`A3:sec-iii` (l.459–506), "Proof of (iii)", Steps 1–3.
+Manuscript: `appendix/A3_thm3.tex` §`A3:sec-iii`, "Proof of (iii)", Steps 1–3.
 
 ## Contents
 * `colProj_quad_le_div` — the last inequality of Step 1, inverse-free: if `μ wᵀw ≤ ‖A w‖²` for all `w`

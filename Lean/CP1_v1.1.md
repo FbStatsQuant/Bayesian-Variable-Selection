@@ -1,5 +1,8 @@
 # Checkpoint 1, v1.1 — Theorem 1 under LOCK v1.1 A6 (bounded signal-to-noise ratio)
 
+**Note (2026-12-22).** Record of a checkpoint. The size clause came later (`CP1_thm1_size.md`). The current theorem is in
+`SmcBvs/ThmD/Proof.lean`. Every main is proved; the current check of all mains is `REVISION_2026-12.md`.
+
 Task lead: Opus 5.5 (Claude Work, high). Partner: Gemini 4 Neon (antigravity, high). Branch `lean/thm1`, base cad9db01
 (CP3, proved under the old A6).
 

@@ -19,7 +19,7 @@ import SmcBvs.Scale.Hellinger
 
 The per-`n` instantiation of the reduced interfaces `P1DistInputs` (`Part1/Dist.lean`) and `P1SelAt`
 (`Part1/Select.lean`) is isolated as the two `Prop`s `P1DistInstantiation` and `P1SelInstantiation` (reduced units
-`α = 0`, `σ = 1`); they are proved in `DistInst`/`PostResid` and `SelInst`/`SelResid`. The Wave-1 hypotheses of
+`α = 0`, `σ = 1`); they are proved in `DistInst`/`PostResid` and `SelInst`/`SelResid`. The hypothesis structures of
 `Part1/Tools.lean` (`lemBHyp_holds`, `sphereNetHyp_holds`, `corrPosDefHyp_of_cp`) are in `Part1/Adapters.lean`.
 
 Constants: `c_H = p1_cH A c_ψ κ̄ K ϰ`, `M₀ = p1_M0 s A c_ψ κ̄ K ϰ` (no `c_w`, `mbar`, law), and
@@ -241,7 +241,7 @@ theorem cor2g_part1_select_impl_of_inst (hInst : P1SelInstantiation) (sC : ℕ) 
   have hs : 1 ≤ sC := le_trans (hs1 0) (hsp.card_S0_le 0)
   have hCβ' : p1_CselKappa sC A varkappa < Cβ := by
     unfold CselKappaOf at hCβ
-    rwa [if_pos hs] at hCβ
+    rwa [ite_eq_left hs] at hCβ
   have hv : (mkSelPar sC A L cψ κbar K varkappa φ Cβ cw).Valid :=
     ⟨hs, hA, hL, hcψ, hκbar, hK, hvk1, hvk2, hφ0, hφ1, hCβ', hcw⟩
   have hσ : ∀ n, 0 < tr.σ n := hCP.σ_pos

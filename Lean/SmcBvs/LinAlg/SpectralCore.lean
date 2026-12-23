@@ -19,8 +19,6 @@ The route differs from the paper in that the spectral calculus is replaced by th
 (ridge) representation of `Q`: all of (a)–(d) follow from `Q^{(c)}(Y) = min_θ J_c(θ)`.
 -/
 
-set_option linter.unusedSectionVars false
-
 noncomputable section
 open Matrix
 
@@ -58,27 +56,32 @@ def QcScore (n : ℕ) (c : ℝ) (A : Matrix ι κ ℝ) (Y : ι → ℝ) : ℝ :=
 def Jc (n : ℕ) (c : ℝ) (A : Matrix ι κ ℝ) (Y : ι → ℝ) (θ : κ → ℝ) : ℝ :=
   ridgeObj A (penaltyC n c A) Y θ
 
+omit [DecidableEq ι] in
 lemma Jc_eq (n : ℕ) (c : ℝ) (A : Matrix ι κ ℝ) (Y : ι → ℝ) (θ : κ → ℝ) :
     Jc n c A Y θ = (Y - A *ᵥ θ) ⬝ᵥ (Y - A *ᵥ θ)
       + (c / n) * ((A *ᵥ θ) ⬝ᵥ (A *ᵥ θ) + θ ⬝ᵥ θ) := by
   unfold Jc ridgeObj penaltyC
   rw [smul_mulVec, dotProduct_smul, quad_G1, smul_eq_mul]
 
+omit [DecidableEq ι] in
 lemma posDef_penaltyC {n : ℕ} (hn : 1 ≤ n) {c : ℝ} (hc : 0 < c) (A : Matrix ι κ ℝ) :
     (penaltyC n c A).PosDef := by
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn
   exact (posDef_G1 A).smul (div_pos hc hn')
 
+omit [DecidableEq ι] in
 lemma posDef_K {n : ℕ} (hn : 1 ≤ n) {c : ℝ} (hc : 0 < c) (A : Matrix ι κ ℝ) :
     (Aᵀ * A + penaltyC n c A).PosDef :=
   posDef_ridge_of_posDef (posDef_penaltyC hn hc A)
 
+omit [DecidableEq ι] in
 lemma posDef_Hmat (n : ℕ) (A : Matrix ι κ ℝ) : (Hmat n A).PosDef := by
   have h := Matrix.posSemidef_conjTranspose_mul_self A
   rw [Matrix.conjTranspose_eq_transpose_of_trivial] at h
   have h2 := h.smul (a := ((n : ℝ) + 1)) (by positivity)
   exact Matrix.PosDef.posSemidef_add h2 Matrix.PosDef.one
 
+omit [DecidableEq ι] in
 lemma Jc_nonneg {n : ℕ} {c : ℝ} (hn : 1 ≤ n) (hc : 0 < c) (A : Matrix ι κ ℝ) (Y : ι → ℝ)
     (θ : κ → ℝ) : 0 ≤ Jc n c A Y θ := by
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn
@@ -124,6 +127,7 @@ lemma Jc_eq_QcScore_add (hn : 1 ≤ n) (hc : 0 < c) (A : Matrix ι κ ℝ) (Y : 
       + (θ - McMin n c A Y) ⬝ᵥ (Aᵀ * A + penaltyC n c A) *ᵥ (θ - McMin n c A Y) :=
   ridgeObj_eq (posDef_K hn hc A) Y θ
 
+omit [Fintype κ] [DecidableEq ι] in
 lemma K_one_eq (hn : 1 ≤ n) (A : Matrix ι κ ℝ) :
     Aᵀ * A + penaltyC n 1 A = (1 / (n : ℝ)) • Hmat n A := by
   have hn' : (n : ℝ) ≠ 0 := by
@@ -132,6 +136,7 @@ lemma K_one_eq (hn : 1 ≤ n) (A : Matrix ι κ ℝ) :
   unfold penaltyC Hmat
   match_scalars <;> field_simp
 
+omit [DecidableEq ι] in
 lemma Hmat_inv_eq (hn : 1 ≤ n) (A : Matrix ι κ ℝ) :
     (Aᵀ * A + penaltyC n 1 A)⁻¹ = (n : ℝ) • (Hmat n A)⁻¹ := by
   have hn' : (n : ℝ) ≠ 0 := by
@@ -142,6 +147,7 @@ lemma Hmat_inv_eq (hn : 1 ≤ n) (A : Matrix ι κ ℝ) :
     Matrix.mul_nonsing_inv _ (Matrix.isUnit_iff_isUnit_det _ |>.mp (posDef_Hmat n A).isUnit)]
   rw [one_div, inv_mul_cancel₀ hn', one_smul]
 
+omit [DecidableEq ι] in
 /-- `M^{(1)} = M`. -/
 lemma McSmooth_one (hn : 1 ≤ n) (A : Matrix ι κ ℝ) : McSmooth n 1 A = Msmooth n A := by
   unfold McSmooth Msmooth
@@ -161,6 +167,7 @@ lemma Qscore_eq_QcScore_one (hn : 1 ≤ n) (A : Matrix ι κ ℝ) (Y : ι → �
 def slabMean (n : ℕ) (A : Matrix ι κ ℝ) (Y : ι → ℝ) : κ → ℝ :=
   (n : ℝ) • ((Hmat n A)⁻¹ *ᵥ (Aᵀ *ᵥ Y))
 
+omit [DecidableEq ι] in
 lemma McMin_one (hn : 1 ≤ n) (A : Matrix ι κ ℝ) (Y : ι → ℝ) : McMin n 1 A Y = slabMean n A Y := by
   unfold McMin slabMean ridgeMin
   rw [Hmat_inv_eq hn, smul_mulVec]
@@ -207,13 +214,16 @@ section SpecAB
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ] [DecidableEq ι]
 variable {n : ℕ} {c : ℝ}
 
+omit [DecidableEq ι] in
 lemma McSmooth_symm (hn : 1 ≤ n) (hc : 0 < c) (A : Matrix ι κ ℝ) :
     (McSmooth n c A)ᵀ = McSmooth n c A :=
   ridgeSmoother_symm (posDef_K hn hc A)
 
+omit [DecidableEq ι] in
 lemma Msmooth_symm (hn : 1 ≤ n) (A : Matrix ι κ ℝ) : (Msmooth n A)ᵀ = Msmooth n A := by
   rw [← McSmooth_one hn]; exact McSmooth_symm hn one_pos A
 
+omit [DecidableEq ι] in
 lemma dot_McSmooth_nonneg (hn : 1 ≤ n) (hc : 0 < c) (A : Matrix ι κ ℝ) (Y : ι → ℝ) :
     0 ≤ Y ⬝ᵥ McSmooth n c A *ᵥ Y :=
   ridgeSmoother_quad_nonneg (posDef_K hn hc A) Y
@@ -287,6 +297,7 @@ lemma McSmooth_le_scaled_proj (hn : 1 ≤ n) (hc : 0 < c) (A : Matrix ι κ ℝ)
 
 /-! ### `lem:spec`(b) for `M = M^{(1)}` -/
 
+omit [DecidableEq ι] in
 /-- **[P1] `lem:spec`(b)**: `0 ⪯ M`. -/
 lemma Msmooth_posSemidef (hn : 1 ≤ n) (A : Matrix ι κ ℝ) : (Msmooth n A).PosSemidef := by
   rw [← McSmooth_one hn]
@@ -324,6 +335,7 @@ section Mono
 variable {ι κ₁ κ₂ : Type*} [Fintype ι] [Fintype κ₁] [Fintype κ₂]
   [DecidableEq κ₁] [DecidableEq κ₂] [DecidableEq ι] {n : ℕ} {c : ℝ}
 
+omit [DecidableEq ι] in
 /-- `J_c` is unchanged by zero-padding along an injection `e` of the column index types. -/
 lemma Jc_pad (e : κ₁ → κ₂) (he : Function.Injective e) (A₂ : Matrix ι κ₂ ℝ) (Y : ι → ℝ)
     (θ : κ₁ → ℝ) :
@@ -347,12 +359,15 @@ variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ] [DecidableEq
 /-- The inclusion `↥S → ↥T` for `S ⊆ T`. -/
 def inclSub {S T : Finset κ} (h : S ⊆ T) : S → T := fun s => ⟨s.1, h s.2⟩
 
+omit [Fintype κ] [DecidableEq κ] in
 lemma inclSub_injective {S T : Finset κ} (h : S ⊆ T) : Function.Injective (inclSub h) :=
   fun _ _ hx => Subtype.ext (congrArg (fun t : T => t.1) hx)
 
+omit [Fintype ι] [Fintype κ] [DecidableEq κ] [DecidableEq ι] in
 lemma colSub_eq_submatrix (A : Matrix ι κ ℝ) {S T : Finset κ} (h : S ⊆ T) :
     colSub A S = (colSub A T).submatrix id (inclSub h) := rfl
 
+omit [Fintype κ] in
 /-- **[P1] `lem:spec`(d)** for column subsets `S ⊆ T` of one design `A`:
 `Q^{(c)}_T ≤ Q^{(c)}_S`. -/
 lemma QcScore_antitone_cols (hn : 1 ≤ n) (hc : 0 < c) (A : Matrix ι κ ℝ) {S T : Finset κ}
@@ -360,6 +375,7 @@ lemma QcScore_antitone_cols (hn : 1 ≤ n) (hc : 0 < c) (A : Matrix ι κ ℝ) {
   rw [colSub_eq_submatrix A h]
   exact QcScore_le_submatrix hn hc _ (inclSub_injective h) _ Y
 
+omit [Fintype κ] in
 /-- **[P1] `lem:spec`(d)**: `Q_T ≤ Q_S` for `S ⊆ T`. -/
 lemma Qscore_antitone_cols (hn : 1 ≤ n) (A : Matrix ι κ ℝ) {S T : Finset κ} (h : S ⊆ T)
     (Y : ι → ℝ) : Qscore n (colSub A T) Y ≤ Qscore n (colSub A S) Y := by
@@ -426,6 +442,7 @@ lemma QcScore_le_split (hn : 1 ≤ n) (hc : 0 < c) {g : ℝ} (hg : 0 < g) (A : M
       = (c * (1 + 1 / g) / (n + c * (1 + 1 / g))) * (p ⬝ᵥ p) := by rw [h7]
   linarith [h9, h8, h6, hJ]
 
+omit [DecidableEq κ] [DecidableEq ι] in
 lemma isHermitian_gram (A : Matrix ι κ ℝ) : (Aᵀ * A).IsHermitian := by
   have h := (Matrix.posSemidef_conjTranspose_mul_self A).isHermitian
   rwa [Matrix.conjTranspose_eq_transpose_of_trivial] at h

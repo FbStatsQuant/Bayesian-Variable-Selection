@@ -14,9 +14,9 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 
 /-!
-# Corollary 2G, Part II: Proposition 5.1(d), `(FJ) ⇒ (K)` (`A4_cor2g_part2.tex` §5.7, l.360–427)
+# Corollary 2G, Part II: Proposition 5.1(d), `(FJ) ⇒ (K)` (`A4_cor2g_part2.tex`, paragraph `A4:fj`)
 
-Proof skeleton (same steps, same roles as the appendix):
+Proof outline (same steps, same roles as the appendix):
 
 * **Step 1** (`k = 0`): `H_W = 1`, `O = 1/√n`, `r = 1`, `d = n - 1`; `t = T_n = n^{-1/2} ∑ U_i`,
   `V_n = n^{-1/2} ∑ (U_i² - 1)`, `v = (√n V_n + 1 - T_n²)/√(2(n-1))`. The bijection `(T_n, V_n) ↦ (t, v)` has
@@ -24,14 +24,14 @@ Proof skeleton (same steps, same roles as the appendix):
   and the comparison `(A4.1)` (`bind_le_of_box`).
 * **Step 2** (in-house Fourier bound, Steps 2a–2e): the law of `(T_n, V_n)` has a density bounded by a constant
   depending only on `μU` (`TV_densLe`).
-* **Step 3**: `A4:lemLow` at `k = 0` (reference density bounded below on the box `‖t‖ ∨ |v| ≤ R`).
+* **Step 3**: the lower bound of `A4:lemRatio` at `k = 0` (reference density bounded below on the box `‖t‖ ∨ |v| ≤ R`).
 * **Step 4**: Hoeffding tail `P{(t, v) ∉ R} ≤ 4 e^{-c_t^{FJ} R²}` (`tvLaw_box_compl_le`), proved here from
   Mathlib's Hoeffding lemma/inequality.
 * **Step 5**: clip optimisation (`clip_opt`) ⇒ `TransferIneqK` with `γ = c_t^{FJ}/(5 + c_t^{FJ})` and
   `(C_K, c_K, γ, n_K)` depending only on `μU` (quantifier order in `prop_family_fj_implies_K`).
 
-External helpers proved in other modules (Wave 1 `GenericProb.lean` Householder + `A4:lemKernel`; W5-FG `A4:lemLow`)
-enter as the explicit hypothesis records `FJKernelLemma` and `LemLowK0` below.
+Two facts proved in `Part2/FGKernelStep.lean` (the common kernel and the lower density bound at `k = 0`) enter as the
+explicit hypothesis records `FJKernelLemma` and `LemLowK0` below.
 -/
 
 noncomputable section
@@ -269,7 +269,7 @@ lemma box_compl_subset (n : ℕ) (hn : 64 ≤ n) {R : ℝ} (hR1 : 1 ≤ R) (hRn 
   have hn' : (64 : ℝ) ≤ n := by exact_mod_cast hn
   have hsn : 0 < √(n : ℝ) := Real.sqrt_pos.2 (by linarith)
   have hsn8 : 8 ≤ √(n : ℝ) := sqrt_ge_eight hn'
-  simp only [tvBox, mem_setOf_eq, tvStat, not_and_or, not_le] at hU
+  simp only [tvBox, mem_ofPred_eq, tvStat, not_and_or, not_le] at hU
   rw [Finset.sum_neg_distrib, Finset.sum_neg_distrib]
   by_cases ht : R < |tStat n U|
   · have hSabs : R * √(n : ℝ) < |∑ i, U i| := by
@@ -514,7 +514,7 @@ lemma norm_eI_sub_le (a b : ℝ) : ‖eI a - eI b‖ ≤ |a - b| := by
 lemma integrable_eI_comp {α : Type*} [MeasurableSpace α] (μ : Measure α) [IsFiniteMeasure μ] {g : α → ℝ}
     (hg : Measurable g) : Integrable (fun w => eI (g w)) μ :=
   Integrable.of_bound (measurable_eI.comp hg).aestronglyMeasurable 1
-    (ae_of_all _ fun w => (norm_eI _).le)
+    (ae_of_all _ fun _w => (norm_eI _).le)
 
 lemma norm_integral_eI_le {α : Type*} [MeasurableSpace α] (μ : Measure α) [IsProbabilityMeasure μ]
     (g : α → ℝ) : ‖∫ w, eI (g w) ∂μ‖ ≤ 1 := by
@@ -544,7 +544,7 @@ lemma norm_charXi_le (μU : Measure ℝ) [IsProbabilityMeasure μU] (z : ℝ × 
   norm_integral_eI_le μU _
 
 /-- `|φ(z) - φ(z')| ≤ c_ξ ‖z - z'‖` with `c_ξ = c_U + c_U² + 1` (sup norm on `ℝ²`). -/
-lemma charXi_lipschitz (μU : Measure ℝ) [IsProbabilityMeasure μU] {cU : ℝ} (hcU : 0 ≤ cU)
+lemma charXi_lipschitz (μU : Measure ℝ) [IsProbabilityMeasure μU] {cU : ℝ}
     (hsupp : ∀ᵐ u ∂μU, |u| ≤ cU) (z z' : ℝ × ℝ) :
     ‖charXi μU z - charXi μU z'‖ ≤ (cU + cU ^ 2 + 1) * ‖z - z'‖ := by
   unfold charXi
@@ -574,7 +574,7 @@ lemma continuous_charXi (μU : Measure ℝ) [IsProbabilityMeasure μU] {cU : ℝ
   have hK : 0 ≤ cU + cU ^ 2 + 1 := by positivity
   refine (LipschitzWith.of_dist_le_mul (K := ⟨cU + cU ^ 2 + 1, hK⟩) fun z z' => ?_).continuous
   rw [dist_eq_norm, dist_eq_norm]
-  exact charXi_lipschitz μU hcU hsupp z z'
+  exact charXi_lipschitz μU hsupp z z'
 
 /-- The characteristic function of `(T_n, V_n) = n^{-1/2} ∑ ξ(U_i)` is `φ(z/√n)^n`. -/
 lemma integral_eI_TV (μU : Measure ℝ) [IsProbabilityMeasure μU] (n : ℕ) (z : ℝ × ℝ) :
@@ -1101,7 +1101,7 @@ lemma norm_charXi_lt_one (μU : Measure ℝ) [IsProbabilityMeasure μU] (hac : �
         linarith
       obtain ⟨k, hk⟩ := (Real.cos_eq_one_iff _).1 hcos
       refine mem_iUnion.2 ⟨k, ?_⟩
-      simp only [mem_setOf_eq, Polynomial.IsRoot.def, p, Polynomial.eval_add, Polynomial.eval_mul,
+      simp only [mem_ofPred_eq, Polynomial.IsRoot.def, p, Polynomial.eval_add, Polynomial.eval_mul,
         Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_X]
       simp only [dot2, xi] at hk
       linear_combination (-1 : ℝ) * hk
@@ -1135,7 +1135,7 @@ lemma charXi_tail_small (μU : Measure ℝ) [IsProbabilityMeasure μU] {cU : ℝ
       ⟨0, ne_top_of_le_ne_top hνfin (measure_mono (subset_univ _))⟩
   have hInter : (⋂ k, A k) = ∅ := by
     ext w
-    simp only [mem_iInter, A, mem_setOf_eq, mem_empty_iff_false, iff_false, not_forall, not_lt]
+    simp only [mem_iInter, A, mem_ofPred_eq, mem_empty_iff_false, iff_false, not_forall, not_lt]
     obtain ⟨k, hk⟩ := exists_nat_ge ‖w‖
     exact ⟨k, hk⟩
   rw [hInter, measure_empty] at hA
@@ -1144,11 +1144,11 @@ lemma charXi_tail_small (μU : Measure ℝ) [IsProbabilityMeasure μU] {cU : ℝ
   obtain ⟨k, hk⟩ := (hA.eventually (gt_mem_nhds hη)).exists
   refine ⟨k + r, fun z0 hz0 => ?_⟩
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hball : ∀ w ∈ Metric.ball z0 r, 1 / 4 ≤ ‖charXi μU w‖ := by
     intro w hw
     rw [Metric.mem_ball, dist_eq_norm] at hw
-    have hl := charXi_lipschitz μU hcU hsupp w z0
+    have hl := charXi_lipschitz μU hsupp w z0
     have h1 := norm_sub_norm_le (charXi μU z0) (charXi μU w)
     rw [norm_sub_rev] at h1
     have : (cU + cU ^ 2 + 1) * ‖w - z0‖ ≤ (cU + cU ^ 2 + 1) * r :=
@@ -1188,7 +1188,7 @@ lemma exists_rho (μU : Measure ℝ) [IsProbabilityMeasure μU] (hac : μU ≪ v
   rcases Kc.eq_empty_or_nonempty with hE | hNE
   · refine ⟨1 / 2, by norm_num, by norm_num, fun z hz => hT z ?_⟩
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     have : z ∈ Kc := by
       rw [hKc_def]; exact ⟨hz, by rw [Metric.mem_closedBall, dist_zero_right]; exact hlt.le⟩
     rw [hE] at this; exact this
@@ -1547,7 +1547,7 @@ lemma gaussianReal_Ioo_ge {ε : ℝ} (hε : 0 < ε) (c : ℝ) {δ : ℝ} (hδ : 
     show c - δ - c = -δ by ring, show c + δ - c = δ by ring]
   have htail := gaussianReal_abs_ge_le hv0 hδ.le
   have hcompl : (Ioo (-δ) δ)ᶜ = {x : ℝ | δ ≤ |x|} := by
-    ext x; simp only [mem_compl_iff, mem_Ioo, not_and_or, not_lt, mem_setOf_eq, le_abs]
+    ext x; simp only [mem_compl_iff, mem_Ioo, not_and_or, not_lt, mem_ofPred_eq, le_abs]
     constructor <;> rintro (h | h) <;> first | (left; linarith) | (right; linarith)
   rw [← compl_compl (Ioo (-δ) δ), prob_compl_eq_one_sub (measurableSet_Ioo.compl), hcompl]
   calc ENNReal.ofReal (1 - 2 * rexp (-(δ ^ 2) / (2 * ε)))
@@ -1559,7 +1559,7 @@ lemma gaussianReal_Ioo_ge {ε : ℝ} (hε : 0 < ε) (c : ℝ) {δ : ℝ} (hδ : 
 /-- **(2e), second half (Gaussian smoothing and outer/inner regularity).** If `∫ |φ(z/√n)|ⁿ dz ≤ I_FJ`, then
 `(T_n, V_n)` has a density bounded by `I_FJ/(2π)²`. -/
 lemma TVStat_densLe (μU : Measure ℝ) [IsProbabilityMeasure μU] (hcont : Continuous (charXi μU)) (n : ℕ)
-    {IFJ : ℝ} (hIFJ : 0 ≤ IFJ) (hchar : ∫⁻ z, ‖charXi μU ((√(n : ℝ))⁻¹ • z)‖ₑ ^ n ≤ ENNReal.ofReal IFJ) :
+    {IFJ : ℝ} (hchar : ∫⁻ z, ‖charXi μU ((√(n : ℝ))⁻¹ • z)‖ₑ ^ n ≤ ENNReal.ofReal IFJ) :
     ∀ E : Set (ℝ × ℝ), MeasurableSet E →
       (Measure.pi fun _ : Fin n => μU).map (TVStat n) E ≤ ENNReal.ofReal (IFJ / (2 * π) ^ 2) * volume E := by
   have hpi : (0 : ℝ) < (2 * π) ^ 2 := by positivity
@@ -1683,7 +1683,7 @@ theorem prop_family_fj_implies_K_of_dens (μU : Measure ℝ) (hμU : IsFJResidua
     ∃ (CK cK γ : ℝ) (nK : ℕ), γ < 1 ∧
       ∀ (tr : TruthSeq) (Q : ∀ n, Measure ((Fin (tr.p n) → ℝ) × ℝ)) (P : ∀ n, Measure (Data n (tr.p n))),
         CandidateProjection tr Q P → FamilyFJ tr Q μU → TransferIneqK tr P CK cK γ nK := by
-  haveI := hμU.prob
+  have := hμU.prob
   obtain ⟨cU, hcU, hsupp⟩ := hμU.bdd_supp
   obtain ⟨ct, hct_def⟩ : ∃ ct, ct = ctFJ cU := ⟨_, rfl⟩
   have hct : 0 < ct := by rw [hct_def]; exact ctFJ_pos hcU
@@ -1760,7 +1760,7 @@ with: for every `n ≥ 6`, the law of `(T_n, V_n)` has density at most `C_p`. Co
 `ρ = ρ_{δ₀} < 1` (2c), `I_FJ = 4π/λ₋ + I₆ sup_{n ≥ 6} n ρ^{n-6}` (2e). -/
 theorem TV_densLe (μU : Measure ℝ) (hμU : IsFJResidualLaw μU) :
     ∃ Cp : ℝ, 0 ≤ Cp ∧ ∀ n : ℕ, 6 ≤ n → DensLe ((Measure.pi fun _ : Fin n => μU).map (TVStat n)) Cp := by
-  haveI := hμU.prob
+  have := hμU.prob
   obtain ⟨f, Mf, hfm, hf0, hfM, hμf⟩ := hμU.bdd_dens
   obtain ⟨cU, hcU, hsupp⟩ := hμU.bdd_supp
   have hMf : 0 ≤ Mf := (hf0 0).trans (hfM 0)
@@ -1835,7 +1835,7 @@ theorem TV_densLe (μU : Measure ℝ) (hμU : IsFJResidualLaw μU) :
     rw [hIFJ, ENNReal.ofReal_add (by positivity) (by positivity),
       ENNReal.ofReal_mul (by linarith : (0 : ℝ) ≤ B + 6)]
     exact add_le_add_right (mul_le_mul' (ENNReal.ofReal_le_ofReal (hnρ n hn)) hI6) _
-  exact TVStat_densLe μU hcont n hIFJ0 hchar
+  exact TVStat_densLe μU hcont n hchar
 
 /-! ## Proposition 5.1(d): `(FJ) ⇒ (K)` -/
 

@@ -7,7 +7,7 @@ import SmcBvs.LinAlg.LambdaMinEig
 /-!
 # Corollary 3 (`cor:coef`): the norms, Lemma `A5:N`(a)–(c), and the design quantity `φ_n(M)` (W2-Norms)
 
-Manuscript: `appendix/A5_cor3.tex` Lemma `A5:N` (l.87–117); `Theory_work/Dept/cor3/COR3.md` C.1. Definitions:
+Manuscript: `appendix/A5_cor3.tex` Lemma `A5:N`; `Theory_work/Dept/cor3/COR3.md` C.1. Definitions:
 `euclidNorm`, `predNorm`, `stdNorm`, `phiFamily`, `phiN`, `mM` of `Cor3/Statement.lean`.
 
 ## Contents
@@ -76,18 +76,6 @@ theorem stdNorm_sq_eq (tr : TruthSeq) (n : ℕ) (δ : Fin (tr.p n) → ℝ) :
     stdNorm tr n δ ^ 2 = ∑ j, tr.var n j * δ j ^ 2 := by
   unfold stdNorm
   exact Real.sq_sqrt (Finset.sum_nonneg fun j _ => mul_nonneg (var_nonneg tr n j) (sq_nonneg _))
-
-/-- The zero vector has Euclidean norm `0`. -/
-theorem euclidNorm_eq_zero_of_forall_zero {k : ℕ} {δ : Fin k → ℝ} (hδ : ∀ j, δ j = 0) :
-    euclidNorm δ = 0 := by
-  have h0 : δ = 0 := funext hδ
-  simp [euclidNorm, h0]
-
-/-- `δ = 0` has prediction norm `0` (the empty-support case of `A5:N`(a)). -/
-theorem predNorm_eq_zero_of_forall_zero (tr : TruthSeq) (n : ℕ) {δ : Fin (tr.p n) → ℝ}
-    (hδ : ∀ j, δ j = 0) : predNorm tr n δ = 0 := by
-  have h0 : δ = 0 := funext hδ
-  simp [predNorm, h0]
 
 /-- `δ = 0` has standardised norm `0` (the empty-support case of `A5:N`(a)). -/
 theorem stdNorm_eq_zero_of_forall_zero (tr : TruthSeq) (n : ℕ) {δ : Fin (tr.p n) → ℝ}
@@ -432,7 +420,7 @@ theorem phiN_pos_of_posDef (tr : TruthSeq) (n m : ℕ)
     (hpd : ∀ T : Finset (Fin (tr.p n)), (corrMat tr n T).PosDef)
     (hne : (phiFamily tr n m).Nonempty) : 0 < phiN tr n m := by
   unfold phiN
-  rw [dif_pos hne]
+  rw [dite_eq_left hne]
   refine (Finset.lt_inf'_iff _).mpr fun U hU => ?_
   have hU1 : 1 ≤ U.card := ((mem_phiFamily tr n m U).mp hU).2.1
   have : Nonempty U :=
@@ -457,7 +445,7 @@ theorem phiN_le_lambdaMin (tr : TruthSeq) (n m : ℕ) (U : Finset (Fin (tr.p n))
   have hmem : U ∈ phiFamily tr n m := (mem_phiFamily tr n m U).mpr ⟨hS0, h1, hm⟩
   have hne : (phiFamily tr n m).Nonempty := ⟨U, hmem⟩
   unfold phiN
-  rw [dif_pos hne]
+  rw [dite_eq_left hne]
   exact Finset.inf'_le _ hmem
 
 /-- **Combination used in (II-a):** for `δ` supported on a set `U` of the family,

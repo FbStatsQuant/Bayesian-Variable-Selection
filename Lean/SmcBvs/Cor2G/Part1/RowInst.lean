@@ -148,17 +148,17 @@ lemma isEmpty_coe_empty (p : ℕ) : IsEmpty (↥(∅ : Finset (Fin p))) :=
 
 lemma mulVec_emptyCols {p : ℕ} (A : Matrix (Fin n) (↥(∅ : Finset (Fin p))) ℝ) (v : ↥(∅ : Finset (Fin p)) → ℝ) :
     A *ᵥ v = 0 := by
-  haveI := isEmpty_coe_empty p
+  have := isEmpty_coe_empty p
   funext i
   simp [Matrix.mulVec, dotProduct]
 
 lemma dot_emptyIdx {p : ℕ} (u v : ↥(∅ : Finset (Fin p)) → ℝ) : u ⬝ᵥ v = 0 := by
-  haveI := isEmpty_coe_empty p
+  have := isEmpty_coe_empty p
   simp [dotProduct]
 
 lemma Msmooth_emptyCols {p : ℕ} (A : Matrix (Fin n) (Fin p) ℝ) :
     Msmooth n (colSub A (∅ : Finset (Fin p))) = 0 := by
-  haveI := isEmpty_coe_empty p
+  have := isEmpty_coe_empty p
   ext i j
   simp [Msmooth, Matrix.mul_apply]
 
@@ -378,9 +378,9 @@ lemma ctrF_le (hn : 1 ≤ n) (D : Data n (tr.p n)) (S : Finset (Fin (tr.p n))) :
   unfold ctrF
   linarith
 
-lemma mu2F_nonneg (D : Data n (tr.p n)) : 0 ≤ mu2F D := Finset.sum_nonneg fun i _ => sq_nonneg _
+lemma mu2F_nonneg (D : Data n (tr.p n)) : 0 ≤ mu2F D := Finset.sum_nonneg fun _i _ => sq_nonneg _
 
-lemma th2F_nonneg (D : Data n (tr.p n)) : 0 ≤ th2F D := Finset.sum_nonneg fun i _ => sq_nonneg _
+lemma th2F_nonneg (D : Data n (tr.p n)) : 0 ≤ th2F D := Finset.sum_nonneg fun _i _ => sq_nonneg _
 
 lemma DdF_ge_one (D : Data n (tr.p n)) (S : Finset (Fin (tr.p n))) : 1 ≤ DdF D S := one_le_Dfac n _
 
@@ -440,9 +440,6 @@ lemma sy2F_eq (hn : 2 ≤ n) (D : Data n (tr.p n)) :
   simp only [add_dotProduct, dotProduct_add, dotProduct_comm (muVec D (tr.β n)) (resC (tr := tr) D)]
   ring
 
-alias DdF_le := DdF_le_pow
-alias DdF_div_le := DdF_ratio
-alias QF_S0_le := D4F
 
 end Det
 
@@ -452,7 +449,7 @@ section Prior
 
 lemma wF_of_le {p k : ℕ} (h : k ≤ p) : wF p k = wPrior p k := by
   unfold wF
-  rw [if_pos h]
+  rw [ite_eq_left h]
 
 lemma wF_pos {p : ℕ} (hp : 1 ≤ p) (k : ℕ) : 0 < wF p k := by
   unfold wF
@@ -511,7 +508,7 @@ lemma Bb_conc (hCP : CandidateProjection tr Q Pd) (hσ : tr.σ n = 1) {K : ℝ} 
     (hres : SubGaussianResidual tr Q K) (hn : 1 ≤ n) (τ : ℝ) (hτ : 0 < τ) (hτ1 : τ ≤ 1) :
     Pd n {ω | τ ≤ |sEF (tr := tr) ω / n - 1|} ≤
       ENNReal.ofReal (2 * Real.exp (-(n * τ ^ 2 / (640 * K ^ 4)))) := by
-  haveI := hCP.Q_prob n
+  have := hCP.Q_prob n
   have hn0 : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (by omega)
   have e : ∀ ω : Data n (tr.p n),
       sEF (tr := tr) ω / n - 1 = (n : ℝ)⁻¹ * ∑ i, (candRes tr n (ω i) ^ 2 - 1) := by
@@ -522,7 +519,7 @@ lemma Bb_conc (hCP : CandidateProjection tr Q Pd) (hσ : tr.σ n = 1) {K : ℝ} 
   have hset : {ω : Data n (tr.p n) | τ ≤ |sEF (tr := tr) ω / n - 1|} =
       {ω | τ ≤ |(n : ℝ)⁻¹ * ∑ i, (candRes tr n (ω i) ^ 2 - 1)|} := by
     ext ω
-    simp only [Set.mem_setOf_eq, e ω]
+    simp only [Set.mem_ofPred_eq, e ω]
   rw [hset, hCP.law n]
   exact P1Bridge.lemBHyp_holds.sq_tail (Q n) (candRes tr n) K measurable_candRes hK
     (candRes_sq_int hCP hσ) (candRes_mgf hσ hres) n τ hτ hτ1
@@ -531,7 +528,7 @@ lemma Bb_conc (hCP : CandidateProjection tr Q Pd) (hσ : tr.σ n = 1) {K : ℝ} 
 lemma Bc_conc (hCP : CandidateProjection tr Q Pd) (hσ : tr.σ n = 1) {K : ℝ} (hK : 1 ≤ K)
     (hres : SubGaussianResidual tr Q K) (τ : ℝ) (hτ : 0 < τ) :
     Pd n {ω | τ ≤ |resBar (tr := tr) ω|} ≤ ENNReal.ofReal (2 * Real.exp (-(n * τ ^ 2 / (2 * K ^ 2)))) := by
-  haveI := hCP.Q_prob n
+  have := hCP.Q_prob n
   rw [hCP.law n]
   exact P1Bridge.lemBHyp_holds.mean_tail (Q n) (candRes tr n) K measurable_candRes hK
     (candRes_sq_int hCP hσ) (candRes_mgf hσ hres) n τ hτ
@@ -555,13 +552,12 @@ lemma delta_nonneg_of_E3 {q : ℕ} {δ : ℝ} {D : Data n (tr.p n)} (hq : 1 ≤ 
   have h2 : 0 ≤ δ * 1 := (abs_nonneg _).trans h1
   linarith
 
-lemma WTF_union_eq_add_WJF (hPD : CorrPosDefHyp tr) (D : Data n (tr.p n)) {J : Finset (Fin (tr.p n))}
-    (hJ : Disjoint J (tr.S0 n)) :
+lemma WTF_union_eq_add_WJF (hPD : CorrPosDefHyp tr) (D : Data n (tr.p n)) {J : Finset (Fin (tr.p n))} :
     WTF (tr := tr) D (tr.S0 n ∪ J) = WTF (tr := tr) D (tr.S0 n) + WJF (tr := tr) D J :=
   scoreSum_union_sq_eq hPD (tr.S0 n) J D
 
-lemma WJF_le_WTF_union (hPD : CorrPosDefHyp tr) (D : Data n (tr.p n)) {J : Finset (Fin (tr.p n))}
-    (hJ : Disjoint J (tr.S0 n)) : WJF (tr := tr) D J ≤ WTF (tr := tr) D (tr.S0 n ∪ J) :=
+lemma WJF_le_WTF_union (hPD : CorrPosDefHyp tr) (D : Data n (tr.p n)) {J : Finset (Fin (tr.p n))} :
+    WJF (tr := tr) D J ≤ WTF (tr := tr) D (tr.S0 n ∪ J) :=
   scoreSum_cond_sq_le_union hPD (tr.S0 n) J D
 
 /-- Net tail for the full whitened score on a nonempty candidate set. -/
@@ -805,7 +801,7 @@ theorem coreInputs_mkRow (P : P1Par) (tr : TruthSeq) (Q : ∀ n, Measure ((Fin (
     SCnetT := fun T hT1 hTq => SCnetT_of P hPD hCP (hσ n) hn1 hSG hR2 hres hL2 T hT1 hTq
     SCcritJ := fun J hJ hJ1 hJm =>
       SCcritJ_of P hPD hCP (hσ n) hn1 hSG hR2 hres hL2 J hJ hJ1 (hunion J hJm)
-    WJ_le_WT := fun ω J hJ => WJF_le_WTF_union hPD ω hJ
+    WJ_le_WT := fun ω _ _ => WJF_le_WTF_union hPD ω
     WJmeas := fun J => WJF_meas J
     WT_nn := fun ω T => WTF_nonneg ω T
     WT_empty := fun ω => WTF_empty ω

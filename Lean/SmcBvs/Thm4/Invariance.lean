@@ -69,15 +69,6 @@ abbrev toModelSpec {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSe
     nbr_symm := ss.graph.symm
     nbr_irrefl := ss.graph.irrefl }
 
-theorem toModelSpec_K {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p) :
-    (toModelSpec D hD ss).K = Kc D := rfl
-
-theorem toModelSpec_p {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p) :
-    (toModelSpec D hD ss).p = p := rfl
-
-theorem toModelSpec_nbr {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p) :
-    (toModelSpec D hD ss).nbr = ss.graph.nbr := rfl
-
 theorem Omega_eq {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p) :
     Omega D = (toModelSpec D hD ss).Omega := by
   show (retained D).powerset.filter (fun S => S.card ≤ capK n (pret D)) =
@@ -341,15 +332,6 @@ def labelEquiv (p B : ℕ) : Fin (mStar p B) ≃ RevCore.StepLabel p B where
   left_inv := posOf_labelOf
   right_inv := toRevLabel_labelOf_posOf
 
-theorem labelEquiv_apply {p B : ℕ} (k : Fin (mStar p B)) :
-    labelEquiv p B k = toRevLabel (labelOf k) := rfl
-
-theorem labelEquiv_symm_apply {p B : ℕ} (ℓ : RevCore.StepLabel p B) :
-    (labelEquiv p B).symm ℓ = posOf p B ℓ := rfl
-
-theorem labelEquiv_symm_gibbs {p B : ℕ} (j : Fin p) :
-    (labelEquiv p B).symm (.gibbs j) = gibbsPos j := rfl
-
 theorem labelOf_posOf_indep (p B : ℕ) : labelOf (posOf p B .indep) = .indep :=
   labelOf_of_ge (k := posOf p B .indep) (le_refl (p + 1 + B))
 
@@ -358,10 +340,6 @@ def σToEquiv {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSetting
     (σ : Fin (mStar p ss.B) → Fin (mStar p ss.B)) (hσ : Function.Bijective σ) :
     (toModelSpec D hD ss).Order :=
   (Equiv.ofBijective σ hσ).trans (labelEquiv p ss.B)
-
-theorem σToEquiv_apply {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
-    (σ : Fin (mStar p ss.B) → Fin (mStar p ss.B)) (hσ : Function.Bijective σ)
-    (k : Fin (mStar p ss.B)) : σToEquiv D hD ss σ hσ k = toRevLabel (labelOf (σ k)) := rfl
 
 theorem σToEquiv_symm_comp {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p)
     (τ : (toModelSpec D hD ss).Order)

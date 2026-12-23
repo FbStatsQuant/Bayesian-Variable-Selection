@@ -10,9 +10,9 @@ import SmcBvs.Dist.LemmaX.NoiseAux
 
 Paper: `Manuscript/jrssb_draft/appendix/A5_cor3.tex`, §"Proof of (II-b)" (Steps 1–3, display `A5:tv`), with
 Lemmas `A5:Q`, `A5:C`, `A5:N`; `Theory_work/Dept/cor3/COR3.md` Part C §C.7. Statement:
-`sections/04_main_results.tex` l.397–416; map `Lean/CP1_cor3.md` rows 29–33 (D-C3-7 … D-C3-10).
+`sections/04_main_results.tex` (`cor:coef`); map `Lean/CP1_cor3.md` rows 29–33 (D-C3-7 … D-C3-10).
 
-The main result `SmcBvs.Cor3.coef_IIb` has the statement of `SmcBvs.cor_coef_IIb` (`Cor3/Statement.lean`),
+The main result `SmcBvs.Cor3.coef_IIb` has the statement of `SmcBvs.cor_coef_IIb` (`Cor3/Proof.lean`),
 binders and body verbatim.
 
 ## Items
@@ -41,15 +41,15 @@ binders and body verbatim.
 * Tonelli over design × noise without measurability of `R_n`: `iib_iidLaw_le`.
 * Assembly: `iib_red_bound`, `iib_Rn_tail`, `RnCoef_isBigO_one` (transfer to `P*` by `Cor2.pstar_setOf_le`).
 
-## Deviation from the paper's Step 2 (route of the probability bound; constants only)
-* **D-W3-1.** The paper bounds `E*[R_n 1_𝓔 ∣ design] ≤ C_R` (conditional means of the Gaussian sampling term and
-  of `s_y²`, then Markov). Here the same deterministic majorant of `R_n` (floor `λ_min(G_{S₀}) ≥ (n−1)φ²/4`,
+## Route of the probability bound in Step 2 (constants only)
+* **D-W3-1.** The paper now takes this route (noise event, tail `(2+2s_𝒞)e^{-t}`, majorant `K(t)`); only constants
+  differ. The deterministic majorant of `R_n` (floor `λ_min(G_{S₀}) ≥ (n−1)φ²/4`,
   `E[σ² ∣ S₀, D] ≤ 2 s_y²`, sample-sd ratios `≤ 2`, prior-shrinkage term through `‖θ°‖² ≤ 2κ̄n/((n−1)φ²/4)`) is
   controlled on an explicit Gaussian event given the design: `(X_jᵀε)² ≤ 2t ‖X_j‖²` for the `|S₀| ≤ s_𝒞` columns
   of `S₀` and `‖Cε‖² ≤ 2(n−1) + 3t`, of conditional probability `≥ 1 − (2 + 2s_𝒞)e^{-t}` for every design. With
   `t = t(ε)` this gives `P*(R_n > K_R) ≤ ε/2 + P*(𝓔ᶜ)`, the same conclusion (`O_P(1)` with law-free `K_R`, `n_R`,
   starting index `max{n_{C_q+1}, n_R}`) from the same hypotheses (A3, the window A4, A6, A7′(a), A9′, A10; A7′(b)
-  is not used). The operator-floor bound replaces the paper's trace identities (`A5:C`(ii) is an identity there; only
+  is not used). The operator-floor bound stands in for a trace identity (`A5:C`(ii) is an identity in the paper; only
   its order `O(1/λ_min)` is used, as in D-PC1). Reason: the tail route needs no measurability of `R_n` (a function of
   `λ_min`, matrix inverses and `s_y`) and no Gaussian second-moment computations, and reuses Theorem 2's
   infrastructure (`design_step`, `LX.tail_N1`, `stdGaussPi_map_dotProduct`).
@@ -173,7 +173,7 @@ theorem iib_meanW_le {n p : ℕ} (D : Data n p) (S : Finset (Fin p)) (sd β : Fi
     intro j _ hj
     have hb0 : ThmM.betaBar D S j = 0 := by
       unfold ThmM.betaBar
-      rw [dif_neg hj]
+      rw [dite_eq_right hj]
     rw [hb0, hβ j hj]
     simp
   unfold meanW
@@ -185,7 +185,7 @@ theorem iib_meanW_le {n p : ℕ} (D : Data n p) (S : Finset (Fin p)) (sd β : Fi
   have hbm : ThmM.betaBar D S j - β j = z j / dcol D j := by
     have hb : ThmM.betaBar D S j = sy D * slabMean n (Aof D S) (ystd D) j / dcol D j := by
       unfold ThmM.betaBar
-      rw [dif_pos j.2]
+      rw [dite_eq_left j.2]
     rw [hb, hcent j, hθ0 j, add_div, mul_div_cancel_left₀ _ hdj]
     ring
   rw [hbm, mul_div_assoc', div_pow, div_le_iff₀ (pow_pos (hd j) 2)]
@@ -235,7 +235,7 @@ lemma iib_alg_qT {n q T M : ℝ} (hn : 3 ≤ n) (hM : 0 ≤ M) (h4 : (n - 1) * q
   exact le_of_mul_le_mul_left h (by linarith)
 
 /-- Replacing the precision floor `λ` by its lower bound `L ≤ λ` in `λ² Z ≤ G₄ + 4T + 2 λ² cT`. -/
-lemma iib_alg_hc {L lam Z T G4 cT : ℝ} (hL : 0 ≤ L) (hLl : L ≤ lam) (hcT : 0 ≤ cT) (hG4 : 0 ≤ G4)
+lemma iib_alg_hc {L lam Z T G4 cT : ℝ} (hL : 0 ≤ L) (hLl : L ≤ lam) (_hcT : 0 ≤ cT) (hG4 : 0 ≤ G4)
     (h1 : lam ^ 2 * Z ≤ G4 + 4 * T + 2 * lam ^ 2 * cT) (hT0 : 0 ≤ T) :
     L ^ 2 * Z ≤ G4 + 4 * T + 2 * L ^ 2 * cT := by
   rcases le_or_gt Z (2 * cT) with hle | hlt
@@ -248,7 +248,7 @@ lemma iib_alg_hc {L lam Z T G4 cT : ℝ} (hL : 0 ≤ L) (hLl : L ≤ lam) (hcT :
 
 /-- `n ‖z‖² φ₀⁴ ≤ 32 k t + 16 ‖θ°‖² + 2 ‖θ°‖² φ₀⁴`. -/
 lemma iib_alg_Z {n q Z T G k t c : ℝ} (hn : 3 ≤ n) (hk0 : 0 ≤ k) (ht : 0 ≤ t) (hT0 : 0 ≤ T)
-    (hq : 0 < q) (hnc : n * c ≤ 1)
+    (_hq : 0 < q) (hnc : n * c ≤ 1)
     (hc : (n ^ 2 * q / 2) ^ 2 * Z ≤ 4 * n ^ 2 * G + 4 * T + 2 * (n ^ 2 * q / 2) ^ 2 * (c * T))
     (h3 : G ≤ k * (2 * t * (n - 1))) :
     n * Z * q ^ 2 ≤ 32 * k * t + 16 * T + 2 * T * q ^ 2 := by
@@ -284,7 +284,7 @@ lemma iib_alg_A {n s k t M q Z T mW : ℝ} (hn : 3 ≤ n) (hks : k ≤ s) (ht : 
 
 /-- The spread part of `n · condWSq`, times `φ₀⁶`. -/
 lemma iib_alg_B {n s k t M q lam cW cm sy2 : ℝ} (hn : 3 ≤ n) (hk0 : 0 ≤ k) (hks : k ≤ s)
-    (ht : 0 ≤ t) (hM : 0 ≤ M) (hq : 0 < q) (hcW0 : 0 ≤ cW) (hcm0 : 0 ≤ cm)
+    (ht : 0 ≤ t) (hM : 0 ≤ M) (_hq : 0 < q) (hcW0 : 0 ≤ cW) (hcm0 : 0 ≤ cm)
     (hL0 : n ^ 2 * q / 2 ≤ lam) (hlam : 0 < lam) (h6 : cW ≤ 2 * k) (h7 : cm ≤ 2 * sy2)
     (h8 : (n - 1) * sy2 ≤ 2 * (n * M) + 2 * (2 * (n - 1) + 3 * t)) :
     n * (2 * cW * (k * n * cm / lam)) * q ^ 3 ≤ 16 * s ^ 2 * (3 * M + 4 + 3 * t) * q ^ 2 := by
@@ -759,7 +759,7 @@ theorem iib_iidLaw_le (tr : TruthSeq) (n : ℕ) (hα : tr.α n = 0) (hσ : tr.σ
     (hgood : ∀ X ∈ G, ∀ e, (X, e) ∉ N → ¬ Bad (noiseData X (tr.β n) e)) :
     tr.iidLaw n {D | Bad D} ≤ tr.iidLaw n {D | (fun i => (D i).1) ∉ G} + c := by
   classical
-  haveI : IsProbabilityMeasure (Measure.pi fun _ : Fin n => tr.Px n) := inferInstance
+  have : IsProbabilityMeasure (Measure.pi fun _ : Fin n => tr.Px n) := inferInstance
   have hrem : tr.iidLaw n {D | (fun i => (D i).1) ∉ G}
       = (Measure.pi fun _ : Fin n => tr.Px n) {X | X ∉ G} := by
     rw [D1.iidLaw_apply tr n hα hσ]
@@ -797,11 +797,11 @@ lemma iib_betaBar_affineY {n p : ℕ} (hn : n ≠ 0) {c : ℝ} (hc : 0 < c) (a :
     ThmM.betaBar (affineY a c D) S j = c * ThmM.betaBar D S j := by
   unfold ThmM.betaBar
   by_cases h : j ∈ S
-  · rw [dif_pos h, dif_pos h, sy_affineY hn hc, ystd_affineY hn hc]
+  · rw [dite_eq_left h, dite_eq_left h, sy_affineY hn hc, ystd_affineY hn hc]
     show c * sy D * slabMean n (Aof D S) (ystd D) ⟨j, h⟩ / dcol D j
       = c * (sy D * slabMean n (Aof D S) (ystd D) ⟨j, h⟩ / dcol D j)
     ring
-  · rw [dif_neg h, dif_neg h, mul_zero]
+  · rw [dite_eq_right h, dite_eq_right h, mul_zero]
 
 lemma iib_condMeanV_affineY {n p : ℕ} (hn : n ≠ 0) {c : ℝ} (hc : 0 < c) (a : ℝ) (D : Data n p)
     (S : Finset (Fin p)) :
@@ -831,8 +831,8 @@ theorem RnCoef_affineY (tr : TruthSeq) (n : ℕ) (hn : n ≠ 0) (hσ : 0 < tr.σ
   have hσ' : (TS.PD.red tr).σ n = 1 := TS.PD.red_σ tr hσ
   unfold RnCoef
   by_cases hD : Exceptional D
-  · rw [if_neg (fun h => h.1 (hE.2 hD)), if_neg (fun h => h.1 hD)]
-  · rw [if_pos ⟨fun h => hD (hE.1 h), hσ⟩, if_pos ⟨hD, by rw [hσ']; exact one_pos⟩, hσ',
+  · rw [ite_eq_right (fun h => h.1 (hE.2 hD)), ite_eq_right (fun h => h.1 hD)]
+  · rw [ite_eq_left ⟨fun h => hD (hE.1 h), hσ⟩, ite_eq_left ⟨hD, by rw [hσ']; exact one_pos⟩, hσ',
       TS.PD.red_S0 tr hσ]
     change (n : ℝ) / tr.σ n ^ 2 * condWSq (affineY (tr.α n) (tr.σ n) D) (tr.S0 n) (tr.sd n) (tr.β n)
         (lamS (affineY (tr.α n) (tr.σ n) D) (tr.S0 n))
@@ -929,7 +929,7 @@ theorem iib_red_bound (sC : ℕ) {A L cψ κbar φ : ℝ} (hA : 1 ≤ A) (hL : 1
               ((TS.PD.red tr).sd n) ((TS.PD.red tr).β n)
               (lamS (noiseData X ((TS.PD.red tr).β n) e) (suppF ((TS.PD.red tr).β n))) := by
         unfold RnCoef
-        rw [if_pos ⟨hD, by rw [hσ']; exact one_pos⟩, hσ', TS.PD.S0_eq_suppF]
+        rw [ite_eq_left ⟨hD, by rw [hσ']; exact one_pos⟩, hσ', TS.PD.S0_eq_suppF]
         ring
       rw [hR] at hlt
       exact lt_irrefl _ (lt_of_lt_of_le hlt hbound)
@@ -1024,7 +1024,7 @@ lemma iib_exists_design_onset {A L ε : ℝ} (hA : 0 ≤ A) (hL : 0 < L) (hε : 
 /-- **Item 3, third clause: `R_n = O_P(1)`** (paper Step 2), with `R := RnCoef`; `K_R`, `n_R` law-free, starting
 index `max{n_{C_q+1}, n_R}`. A7′(b) is not used. -/
 theorem RnCoef_isBigO_one (sC : ℕ) (A L cψ κbar φ : ℝ) (hA : 1 ≤ A) (hL : 1 ≤ L) (hcψ : 0 < cψ)
-    (hκ : 0 < κbar) (hφ0 : 0 < φ) (hφ1 : φ ≤ 1) :
+    (hκ : 0 < κbar) (hφ0 : 0 < φ) (_hφ1 : φ ≤ 1) :
     ∀ ε : ℝ, 0 < ε → ∃ KR : ℝ, ∃ nR : ℕ,
       ∀ (tr : TruthSeq) (Q : ∀ n, Measure ((Fin (tr.p n) → ℝ) × ℝ))
         (Ω : ℕ → Type) [∀ n, MeasurableSpace (Ω n)]
@@ -1096,7 +1096,7 @@ theorem iib_pr_le (tr : TruthSeq) (n : ℕ) (D : Data n (tr.p n)) (hD : ¬ Excep
       intro j hj
       have h1 : betaOrig D (tr.S0 n) θ j = 0 := by
         unfold betaOrig
-        rw [dif_neg hj]
+        rw [dite_eq_right hj]
       show betaOrig D (tr.S0 n) θ j - tr.β n j = 0
       rw [h1, iib_beta_zero_of_not_mem_S0 tr n j hj, sub_zero]
     have h1 := predNorm_sq_le_card_mul_stdNorm_sq tr n hL2 (tr.S0 n) _ hsupp
@@ -1113,7 +1113,7 @@ theorem iib_pr_le (tr : TruthSeq) (n : ℕ) (D : Data n (tr.p n)) (hD : ¬ Excep
         / ((c * tr.σ n / Real.sqrt (n : ℝ)) ^ 2 / ((tr.S0 n).card : ℝ))
       = ((tr.S0 n).card : ℝ) * RnCoef tr n D / c ^ 2 := by
     unfold RnCoef
-    rw [if_pos (And.intro hD hσ), div_pow, mul_pow, Real.sq_sqrt hnpos.le, div_div_eq_mul_div,
+    rw [ite_eq_left (And.intro hD hσ), div_pow, mul_pow, Real.sq_sqrt hnpos.le, div_div_eq_mul_div,
       div_div_eq_mul_div]
     ring
   rw [hval] at h

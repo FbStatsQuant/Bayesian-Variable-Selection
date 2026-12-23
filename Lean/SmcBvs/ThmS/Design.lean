@@ -110,7 +110,7 @@ private lemma window_tail_bound {s s0 : ℕ} {A : ℝ} (hA : 1 ≤ A) (hn : 3 �
   rw [Real.log_rpow hn0, Real.log_pow]
   calc ((s0 : ℝ) * (A + 1) + 1) * Real.log n
       ≤ 2 * ((s : ℝ) * (A + 2) + 4) * Real.log n := mul_le_mul_of_nonneg_right hcoef hlog
-    _ = (Cq s A * Real.log n) * Real.log 2 := by unfold Cq; field_simp [hl2.ne'] <;> ring
+    _ = (Cq s A * Real.log n) * Real.log 2 := by unfold Cq; field_simp [hl2.ne']
     _ ≤ _ := mul_le_mul_of_nonneg_right (Nat.le_ceil _) hl2.le
 
 /-- The threshold at a strong coordinate, expressed in population units at unit noise. -/
@@ -159,7 +159,7 @@ private lemma signal_on_completion {tr : TruthSeq} {A φ Cβ : ℝ} {q : ℕ}
       muVec (DX X) (tr.β n) - colSub (Xmat (DX X)) S *ᵥ γ := by
     dsimp only [u]
     rw [Matrix.mulVec_sub, pad_mulVec (inclSub_injective h0), pad_mulVec (inclSub_injective hS),
-      LX.muVec_eq_theta hn hnc] <;> rfl
+      LX.muVec_eq_theta hn hnc]; rfl
   let k : T := ⟨j, h0 hj0⟩
   have hk0 : padVec (inclSub h0) θ k = θ ⟨j, hj0⟩ :=
     padVec_apply (inclSub_injective h0) θ ⟨j, hj0⟩
@@ -179,7 +179,7 @@ private lemma signal_on_completion {tr : TruthSeq} {A φ Cβ : ℝ} {q : ℕ}
     change tr.sd n j / dcol (DX X) j * u k = _
     rw [huk, thetaVec]
     have hd : dcol (DX X) j ≠ 0 := (LX.ssd_pos_of_nonconst hn (hnc j)).ne'
-    field_simp [hd] <;> ring
+    field_simp [hd]
   have hwT : ∀ i, i ∉ T → w i = 0 := by
     intro i hi
     apply padVec_apply_of_notMem
@@ -205,7 +205,7 @@ private lemma signal_on_completion {tr : TruthSeq} {A φ Cβ : ℝ} {q : ℕ}
 /-- The design event at unit noise supplies the fixed-design class `FDClassW` for each selection threshold. -/
 theorem design_step_fd {tr : TruthSeq} {P : ∀ n, Measure (Data n (tr.p n))} {s : ℕ}
     {A L cψ κbar φ : ℝ} (h : SelAssumptions tr P s A L cψ κbar φ) (hA : 1 ≤ A) (hL : 1 ≤ L)
-    (hcψ : 0 < cψ) (hκ : 0 < κbar) (hφ0 : 0 < φ) (n : ℕ) (hσ : tr.σ n = 1)
+    (hcψ : 0 < cψ) (hκ : 0 < κbar) (n : ℕ) (hσ : tr.σ n = 1)
     (hnW : nWindow tr s A L cψ ≤ n) (hnB : nB s A L ≤ n) (hn2s : 2 * s ≤ n) :
     P n {D | (fun i => (D i).1) ∉ Agood tr s A n}
         ≤ ENNReal.ofReal (5 * (tr.p n : ℝ) * Real.exp (-(c2 * n / L ^ 4))) ∧
@@ -271,7 +271,7 @@ theorem design_step {tr : TruthSeq} {P : ∀ n, Measure (Data n (tr.p n))} {s : 
         (∀ Cβ : ℝ, 0 ≤ Cβ → BetaMinAt tr φ Cβ n → BM n (Cβ ^ 2 / 16) (φ / 2) X (tr.β n)) := by
   classical
   -- probability bound, (F_w) on the window, and the non-constancy/size/energy fields: from `design_step_fd`
-  obtain ⟨hPdes, hgood⟩ := design_step_fd h hA hL hcψ hκ hφ0 n hσ hnW hnB hn2s
+  obtain ⟨hPdes, hgood⟩ := design_step_fd h hA hL hcψ hκ n hσ hnW hnB hn2s
   refine ⟨hPdes, fun X hX => ?_⟩
   obtain ⟨hcl, -⟩ := hgood X hX (Csel s A + 1) (lt_add_one _)
   have hL0 : 0 < L := by linarith

@@ -11,7 +11,6 @@ Everything here is deterministic: the design event is a hypothesis, and the prob
 B2-core tails, B2(e) first sentence) live elsewhere.
 -/
 
-set_option linter.unusedSectionVars false
 noncomputable section
 open Matrix Finset
 
@@ -263,7 +262,6 @@ lemma rayleigh_supp {κ : Type*} [Fintype κ] [DecidableEq κ] (C : Matrix κ κ
   rw [hw'] at hdot hq
   rw [hdot, hq]
   exact h
-
 
 lemma zrow_sub_mean (m σ : Fin p → ℝ) (D : Data n p) (hn : 1 ≤ n) (j : Fin p) (hσ : σ j ≠ 0)
     (i : Fin n) :

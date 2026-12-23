@@ -4,7 +4,7 @@ import SmcBvs.Probability.Gaussian
 /-!
 # Corollary 2G, Part II: the `χ²_d` Lebesgue density and Gaussian orthogonal projections
 
-Tools for `A4_cor2g_part2.tex` (`lemDens` l.209–228, `lemLow` l.233–254, Step 2a of the (FJ) Fourier bound):
+Tools for `A4_cor2g_part2.tex` (Lemma `A4:lemRatio` and the Fourier bound of paragraph `A4:fj`):
 
 1. `chiSqPdf d` — the explicit `χ²_d` density, with `chiSqPdf_nonneg`, `chiSqPdf_measurable`, `chiSqPdf_pos`,
    `integral_chiSqPdf_mul_exp` (its mgf `(1 - 2u)^{-d/2}`), `lintegral_chiSqPdf_eq_one`.
@@ -38,10 +38,10 @@ def chiSqPdf (d : ℕ) (x : ℝ) : ℝ :=
 lemma chiSqPdf_of_pos (d : ℕ) {x : ℝ} (hx : 0 < x) :
     chiSqPdf d x =
       (2 ^ ((d : ℝ) / 2) * Real.Gamma ((d : ℝ) / 2))⁻¹ * x ^ ((d : ℝ) / 2 - 1) * Real.exp (-x / 2) :=
-  if_pos hx
+  ite_eq_left hx
 
 lemma chiSqPdf_of_nonpos (d : ℕ) {x : ℝ} (hx : x ≤ 0) : chiSqPdf d x = 0 :=
-  if_neg (not_lt.mpr hx)
+  ite_eq_right (not_lt.mpr hx)
 
 lemma half_dim_pos {d : ℕ} (hd : 1 ≤ d) : (0 : ℝ) < (d : ℝ) / 2 := by
   have : (1 : ℝ) ≤ d := by exact_mod_cast hd
@@ -195,9 +195,9 @@ theorem stdGaussPi_map_sqNorm_eq_withDensity (d : ℕ) (hd : 1 ≤ d) :
   have hmeas : Measurable (fun z : Fin d → ℝ => z ⬝ᵥ z) := by
     rw [← hsq]; fun_prop
   have hX := chiSqMgf_dotProduct_self d
-  haveI : IsProbabilityMeasure ((stdGaussPi d).map (fun z : Fin d → ℝ => z ⬝ᵥ z)) :=
+  have : IsProbabilityMeasure ((stdGaussPi d).map (fun z : Fin d → ℝ => z ⬝ᵥ z)) :=
     ⟨by rw [Measure.map_apply hmeas MeasurableSet.univ]; simp⟩
-  haveI := isProbabilityMeasure_chiSq hd
+  have := isProbabilityMeasure_chiSq hd
   rw [hsq]
   refine measure_eq_of_mgf_eq_Iio (a := 1 / 2) (by norm_num) ?_ ?_ ?_
   · intro u hu
@@ -275,7 +275,7 @@ lemma stackRows_mul_transpose (h₁ : Q₁ * Q₁ᵀ = 1) (h₂ : Q₂ * Q₂ᵀ
       · simp
       · intro h
         have hv := congrArg Fin.val h
-        simp only [Fin.coe_castAdd, Fin.coe_natAdd] at hv
+        simp only [Fin.val_castAdd, Fin.val_natAdd] at hv
         have := a.isLt
         omega
   | right b =>
@@ -289,7 +289,7 @@ lemma stackRows_mul_transpose (h₁ : Q₁ * Q₁ᵀ = 1) (h₂ : Q₂ * Q₂ᵀ
       · simp
       · intro h
         have hv := congrArg Fin.val h
-        simp only [Fin.coe_castAdd, Fin.coe_natAdd] at hv
+        simp only [Fin.val_castAdd, Fin.val_natAdd] at hv
         have := a'.isLt
         omega
     | right b' =>
@@ -402,27 +402,6 @@ theorem chiSqPdf_eq_at_dim {d : ℕ} (hd : 1 ≤ d) {x : ℝ} (hx : 0 < x) :
   rw [chiSqPdf_eq_mul_rpow_mul_exp d hx hd0, chiSqPdf_of_pos d hd0,
     show -(x - (d : ℝ)) / 2 = ((d : ℝ) - x) / 2 by ring]
   ring
-
-/-- **Upper bound via the value at `d`.** For `d ≥ 1`, `x > 0`:
-`f_d(x) ≤ (2^{d/2} Γ(d/2))⁻¹ d^{d/2-1} · (x/d)^{d/2-1} e^{(d-x)/2}` (dropping `e^{-d/2} ≤ 1`). -/
-theorem chiSqPdf_le_at_dim {d : ℕ} (hd : 1 ≤ d) {x : ℝ} (hx : 0 < x) :
-    chiSqPdf d x ≤
-      (2 ^ ((d : ℝ) / 2) * Real.Gamma ((d : ℝ) / 2))⁻¹ * (d : ℝ) ^ ((d : ℝ) / 2 - 1) *
-        ((x / d) ^ ((d : ℝ) / 2 - 1) * Real.exp (((d : ℝ) - x) / 2)) := by
-  have hd0 : (0 : ℝ) < d := by exact_mod_cast hd
-  rw [chiSqPdf_eq_at_dim hd hx]
-  have hA : 0 ≤ (2 ^ ((d : ℝ) / 2) * Real.Gamma ((d : ℝ) / 2))⁻¹ * (d : ℝ) ^ ((d : ℝ) / 2 - 1) :=
-    mul_nonneg (chiSqConst_pos hd).le (Real.rpow_nonneg hd0.le _)
-  have hB : 0 ≤ (x / d) ^ ((d : ℝ) / 2 - 1) * Real.exp (((d : ℝ) - x) / 2) :=
-    mul_nonneg (Real.rpow_nonneg (div_nonneg hx.le hd0.le) _) (Real.exp_pos _).le
-  have hE : Real.exp (-(d : ℝ) / 2) ≤ 1 := by
-    rw [Real.exp_le_one_iff]; linarith
-  calc (2 ^ ((d : ℝ) / 2) * Real.Gamma ((d : ℝ) / 2))⁻¹ * (d : ℝ) ^ ((d : ℝ) / 2 - 1) * Real.exp (-(d : ℝ) / 2) *
-        ((x / d) ^ ((d : ℝ) / 2 - 1) * Real.exp (((d : ℝ) - x) / 2))
-      ≤ (2 ^ ((d : ℝ) / 2) * Real.Gamma ((d : ℝ) / 2))⁻¹ * (d : ℝ) ^ ((d : ℝ) / 2 - 1) * 1 *
-        ((x / d) ^ ((d : ℝ) / 2 - 1) * Real.exp (((d : ℝ) - x) / 2)) := by
-        exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hE hA) hB
-    _ = _ := by ring
 
 end Cor2G
 end SmcBvs

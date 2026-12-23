@@ -55,7 +55,7 @@ theorem cor_coef_Ib (k : ℕ) {Ω : Type*} [MeasurableSpace Ω] (Q : Measure ((F
 /-! ## Part II: many candidates -/
 
 /-- **Corollary 3 (II-a), transfer from Corollary 2(i)** (sixth main, added at HQ's CP1 ruling; A5 §"Proof of (II-a)",
-Steps 1–3 and "Standardised coefficients"; the Thresholds paragraph of `cor:coef`, `04_main_results.tex` l.418–422).
+Steps 1–3 and "Standardised coefficients"; the Thresholds paragraph of `cor:coef`, `04_main_results.tex`).
 Fix any constants `C₁ > 0`, `c_H`, `M > 0` and any `n`. Under A9′, A10 and candidate A3, if at this `n`
 * the candidate A4 holds on the window `c = C_q(s_𝒞, A) M + 1` (true from `n_{C_q M + 1}` on, hence from `n₀(M)` on),
 * `ε_n ≤ 1/(29 L²)` (true from the paper's cutoff `n_ε(M)` on),
@@ -97,8 +97,8 @@ theorem cor_coef_IIa_transfer (sC : ℕ) (A L C1 cH M : ℝ) (hL : 1 ≤ L) (hC1
   Cor3.coef_IIa_transfer sC A L C1 cH M hL hC1 hM
 
 /-- **Corollary 3 (II-a), no signal condition.** Assume A9′, A10 and candidate A3–A6 (the hypotheses of Corollary 2(i)).
-With `C₁` (bound before `L`, depending only on `(s_𝒞, A, c_ψ, κ̄)`), `c_H`, `M₀` the constants of Corollary 2(i) and
-`C_L = 162 L²`: for every fixed `M ≥ M₀` there is `n₁(M)` such that for all `n ≥ n₁(M)`, `φ_n(M) > 0` and
+There are `C₁` (bound before `L`, depending only on `(s_𝒞, A, c_ψ, κ̄)`), `c_H`, `M₀` such that, with `C_L = 162 L²`
+(that the constants of Corollary 2(i) serve is `cor_coef_IIa_transfer`): for every fixed `M ≥ M₀` there is `n₁(M)` such that for all `n ≥ n₁(M)`, `φ_n(M) > 0` and
 `P*[Π{‖β - β^𝒞‖_pr > C_L σ_𝒞 ε_n or |σ²/σ_𝒞² - 1| > 8 ε_n or |S| > |S₀^𝒞| + C₁ M ∣ D_n^𝒞} > n^{-c_H M}] ≤ n^{-c_H M}`,
 and the same with the first clause replaced by `‖β - β^𝒞‖_st > C_L σ_𝒞 ε_n / √φ_n(M)` (standardised coefficients).
 In particular (headline), `Π{‖β - β^𝒞‖_pr > C_L √M₀ σ_𝒞 √(log n / n) ∣ D_n^𝒞} → 0` in `P*`-probability. -/

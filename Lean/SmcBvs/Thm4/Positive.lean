@@ -11,28 +11,6 @@ namespace SmcBvs.Thm4.Positive
 
 /-! ## Posterior order and scored maximizers -/
 
-theorem lexLT_irrefl {p : ℕ} (A : Finset (Fin p)) : ¬ lexLT A A :=
-  PosOrderCore.lexLT_irrefl A
-
-theorem lexLT_trans {p : ℕ} {A B C : Finset (Fin p)}
-    (h : lexLT A B) (k : lexLT B C) : lexLT A C :=
-  PosOrderCore.lexLT_trans h k
-
-theorem lexLT_trichotomous {p : ℕ} (A B : Finset (Fin p)) :
-    lexLT A B ∨ A = B ∨ lexLT B A :=
-  PosOrderCore.lexLT_trichotomous A B
-
-theorem modelGt_irrefl {n p : ℕ} (D : Data n p) (A : Finset (Fin p)) : ¬ modelGt D A A :=
-  PosOrderCore.modelGtOf_irrefl (piPost D) A
-
-theorem modelGt_trans {n p : ℕ} {D : Data n p} {A B C : Finset (Fin p)}
-    (h : modelGt D A B) (k : modelGt D B C) : modelGt D A C :=
-  PosOrderCore.modelGtOf_trans (π := piPost D) h k
-
-theorem modelGt_trichotomous {n p : ℕ} (D : Data n p) (A B : Finset (Fin p)) :
-    modelGt D A B ∨ A = B ∨ modelGt D B A :=
-  PosOrderCore.modelGtOf_trichotomous (piPost D) A B
-
 theorem modelGt_asymm {n p : ℕ} {D : Data n p} {A B : Finset (Fin p)}
     (h : modelGt D A B) : ¬ modelGt D B A :=
   PosOrderCore.modelGtOf_asymm (π := piPost D) h
@@ -85,10 +63,6 @@ theorem rRatio_pos {n p : ℕ} (D : Data n p) (hD : ValidData D) (S : Finset (Fi
     0 < rRatio D S :=
   PosOrderCore.rRatio_pos D hD.1 S
 
-theorem rRatio_empty {n p : ℕ} (D : Data n p) (hD : ValidData D) :
-    rRatio D ∅ = 1 :=
-  PosOrderCore.rRatio_empty D hD.1
-
 theorem modelPrior_pos_of_mem_Omega {n p : ℕ} (D : Data n p) {S : Finset (Fin p)}
     (hS : S ∈ Omega D) : 0 < modelPrior D S :=
   PosOrderCore.modelPrior_pos_of_mem_Omega D hS
@@ -111,6 +85,14 @@ theorem piPost_pos_of_mem_Omega {n p : ℕ} (D : Data n p) (hD : ValidData D)
 theorem piPost_nonneg {n p : ℕ} (D : Data n p) (hD : ValidData D) (S : Finset (Fin p)) :
     0 ≤ piPost D S :=
   (postProb_mem_Icc (one_le_n D hD) D _).1
+
+theorem piPost_le_one {n p : ℕ} (D : Data n p) (hD : ValidData D) (S : Finset (Fin p)) :
+    piPost D S ≤ 1 := by
+  by_cases hS : S ∈ Omega D
+  · rw [← piPost_sum_eq_one D hD]
+    exact Finset.single_le_sum (fun T _ => piPost_nonneg D hD T) hS
+  · rw [piPost_eq D hD, ite_eq_right hS]
+    norm_num
 
 theorem pipPost_eq_sum {n p : ℕ} (D : Data n p) (hD : ValidData D) (j : Fin p) :
     pipPost D j = ∑ S ∈ Omega D, if j ∈ S then piPost D S else 0 :=
@@ -151,10 +133,6 @@ theorem pi0_sum_eq_one {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (hD :
     ∑ S ∈ Omega D, pi0 D ss S = 1 :=
   PosOrderCore.pi0_sum_eq_one D ss.blocks.blockOf hD.1
 
-theorem gammaPhi_zero {n p : ℕ} (D : Data n p) (ss : SamplerSettings p)
-    {S : Finset (Fin p)} (hS : S ∈ Omega D) : gammaPhi D ss 0 S = gamma0 D ss S :=
-  PosOrderCore.gammaPhi_zero D ss.blocks.blockOf hS
-
 theorem exp_dFunc_eq {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (hD : ValidData D)
     (S : Finset (Fin p)) : Real.exp (dFunc D ss S) =
       rRatio D S / ∏ b : Fin ss.J, rRatio D (S ∩ ss.blocks.block b) :=
@@ -176,10 +154,6 @@ theorem sum_gammaPhi_pos {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (hD
 theorem qPhi_sum_eq_one {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (hD : ValidData D) (φ : ℝ) :
     ∑ S ∈ Omega D, qPhi D ss φ S = 1 :=
   PosOrderCore.qPhi_sum_eq_one D ss.blocks.blockOf hD.1 φ
-
-theorem qPhi_zero_eq_pi0 {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (S : Finset (Fin p)) :
-    qPhi D ss 0 S = pi0 D ss S :=
-  PosOrderCore.qPhi_zero_eq_pi0 D ss.blocks.blockOf S
 
 theorem qPhi_one_eq_piPost {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (hD : ValidData D)
     (S : Finset (Fin p)) : qPhi D ss 1 S = piPost D S :=
@@ -248,20 +222,6 @@ theorem gridAt_strictMono {T : ℕ} (ξ : GridSpace T) : StrictMonoOn (gridAt ξ
   simp only [gridAt, dite_eq_left hs', dite_eq_left ht']
   exact ξ.property.2.2 (show (⟨s, hs'⟩ : Fin (T + 1)) < ⟨t, ht'⟩ from hst)
 
-theorem gridAt_step_pos {T : ℕ} (ξ : GridSpace T) {t : ℕ} (h1 : 1 ≤ t) (ht : t ≤ T) :
-    0 < gridAt ξ t - gridAt ξ (t - 1) :=
-  sub_pos.mpr (gridAt_strictMono ξ (show t - 1 ≤ T by omega) ht (by omega))
-
-theorem Gbar_pos {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (g : GridL)
-    (t : ℕ) (S : Finset (Fin p)) : 0 < Gbar D ss g t S :=
-  Real.exp_pos _
-
-theorem Gbar_le_one_of_mem_Omega {n p : ℕ} (D : Data n p) (ss : SamplerSettings p)
-    (g : GridL) {S : Finset (Fin p)} (hS : S ∈ Omega D) {t : ℕ} (h1 : 1 ≤ t)
-    (ht : t ≤ glT g) : Gbar D ss g t S ≤ 1 :=
-  Real.exp_le_one_iff.mpr (mul_nonpos_of_nonneg_of_nonpos
-    (gridAt_step_pos (glGrid g) h1 ht).le (sub_nonpos.mpr (le_sup' (dFunc D ss) hS)))
-
 theorem prod_Gbar_eq {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (g : GridL)
     (S : Finset (Fin p)) (s : ℕ) (hs : s ≤ glT g) :
     ∏ t ∈ range s, Gbar D ss g (t + 1) S =
@@ -273,17 +233,7 @@ theorem prod_Gbar_eq {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (g : Gr
     congr 1
     ring
 
-theorem pi0_mul_exp_d_sub_dMax_sum {n p : ℕ} (D : Data n p) (ss : SamplerSettings p)
-    (hD : ValidData D) :
-    ∑ S ∈ Omega D, pi0 D ss S * Real.exp (dFunc D ss S - dMax D ss) = 1 / Mn D ss := by
-  simp only [Real.exp_sub, ← mul_div_assoc, ← sum_div, Mn_eq_exp_dMax_div D ss hD,
-    one_div, inv_div]
-
 /-! ## Tempered model laws -/
-
-theorem muT_zero_eq_pi0 {n p : ℕ} (D : Data n p) (ss : SamplerSettings p)
-    (g : GridL) (S : Finset (Fin p)) : muT D ss g 0 S = pi0 D ss S := by
-  rw [muT, gridAt_zero, qPhi_zero_eq_pi0]
 
 theorem muT_last_eq_piPost {n p : ℕ} (D : Data n p) (ss : SamplerSettings p)
     (hD : ValidData D) (g : GridL) (S : Finset (Fin p)) :

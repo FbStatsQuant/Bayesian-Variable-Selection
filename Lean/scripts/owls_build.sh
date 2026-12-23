@@ -15,6 +15,11 @@
 # level when the step starts (tolerance OWLS_SWAP_TOL_KB = 16 MB); the start itself waits until swap is not rising.
 #
 # Usage (on Owls, from a short-branch checkout):  Lean/scripts/owls_build.sh [--guard-only|--check-only] [--allow-sorry]
+#                                             or  Lean/scripts/owls_build.sh --file <x.lean>
+#   --file  one `lake env lean <x.lean>` instead of the guard and the check, under the same queue, CPUs, memory cap,
+#           watchdog and start checks. The file must lie inside this checkout. It is checked against the oleans that
+#           exist (nothing is built or written), so build first when an imported module has changed. The option
+#           autoImplicit=false of lakefile.toml is passed; a `sorry` is only a warning here, so PASS does not exclude it.
 # Log: $OWLS_LEAN/logs/<checkout>-<yyyymmdd-hhmmss>.out (also on stdout). Exit: 0 pass, 1 fail, 3/4 Mathlib not
 # usable, 5 no memory headroom (gave up waiting), 6 paced down (rerun later), 7 killed by the memory watchdog.
 set -uo pipefail
@@ -32,15 +37,23 @@ OWLS_LOCK="$HOME/SMC-owls/_local/lean/owls_build.lock"  # fixed: one queue for e
 MEMMAX="40G"; START_GB=30; PACE_GB=25; KILL_GB=15; POLL=60; MAXWAIT_MIN=60
 OWLS_SWAP_TOL_KB="${OWLS_SWAP_TOL_KB:-16384}"
 
-MODE=both; CHECK_ARGS=()
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"     # .../<checkout>/Lean
+MODE=both; CHECK_ARGS=(); FILE=""
+if [[ "${1:-}" == --file ]]; then
+  (( $# == 2 )) || { echo "usage: $0 --file <x.lean>   (one file, no other option)"; exit 2; }
+  MODE=file; FILE="$(realpath -e -- "$2" 2> /dev/null)" || { echo "owls_build: no such file: $2"; exit 2; }
+  if [[ ! -f "$FILE" || "$FILE" != *.lean || "$FILE" != "$(realpath "$ROOT/..")"/* ]]; then
+    echo "owls_build: --file needs a .lean file inside this checkout ($(realpath "$ROOT/..")), got $FILE"; exit 2
+  fi
+  set --
+fi
 for a in "$@"; do
   case "$a" in
     --guard-only) MODE=guard ;; --check-only) MODE=check ;; --allow-sorry) CHECK_ARGS=(--allow-sorry) ;;
-    *) echo "usage: $0 [--guard-only|--check-only] [--allow-sorry]"; exit 2 ;;
+    *) echo "usage: $0 [--guard-only|--check-only] [--allow-sorry] | --file <x.lean>"; exit 2 ;;
   esac
 done
 
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"     # .../<checkout>/Lean
 CO="$(basename "$(dirname "$ROOT")")"
 mkdir -p "$OWLS_LEAN/logs"
 LOG="$OWLS_LEAN/logs/${CO}-$(date +%Y%m%d-%H%M%S).out"
@@ -121,6 +134,13 @@ case $rc in
   6|7) exit "$rc" ;;
   *) say "ABORT: lake reports Mathlib not up to date (would rebuild shared packages); see logs/${CO}-mathlib-nobuild.log"; exit 4 ;;
 esac
+
+if [[ $MODE == file ]]; then
+  step "lake env lean ${FILE#"$(realpath "$ROOT/..")"/}" lake env lean -DautoImplicit=false "$FILE"; F=$?
+  (( F == 6 || F == 7 )) && exit "$F"
+  say "SUMMARY $CO $(git rev-parse --short HEAD) file=$( (( F == 0 )) && echo "PASS (no error; sorry not excluded)" || echo FAIL) (exit $F)"
+  (( F == 0 )); exit
+fi
 
 G=0; C=0
 if [[ $MODE != check ]]; then step "statement_guard.sh" bash scripts/statement_guard.sh; G=$?; fi

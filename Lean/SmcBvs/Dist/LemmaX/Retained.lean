@@ -3,8 +3,7 @@ import SmcBvs.Dist.LemmaX.Defs
 /-!
 # Lemma X: the model space `Ω` with no constant column (`retained = univ`, `|S| ≤ K`, sums over `Ω` by size)
 
-Moved verbatim from `Dist/LemmaX/SizeAux.lean` (SHORT cleanup, import pruning) so that `ThmS/FD/Frame.lean` can
-use them without importing `SizeAux` (and through it `Noise`).
+Used by `ThmS/FD/Frame.lean`.
 -/
 
 noncomputable section

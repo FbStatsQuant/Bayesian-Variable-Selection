@@ -3,15 +3,11 @@ import Mathlib
 /-!
 # χ² and Gamma tools (replace the old axioms P1, P2, P4; everything proved)
 
-Planned: Cochran for orthogonal projections with orthogonal ranges (independent χ² laws); Laurent–Massart
-tails; [P1] lem:chi(a); Gamma tails for real shape (F1) by Chernoff on the Gamma mgf; inverse-gamma
-concentration.
-
-Status: complete for Theorem 1. Proved (all from moment generating functions, no Gaussian vectors): real inequalities
+Proved (all from moment generating functions, no Gaussian vectors): real inequalities
 `neg_log_one_sub_le`, `log_one_add_ge`; generic sub-gamma Chernoff tails `subGamma_right`, `subGamma_left`;
-`ChiSqMgf`/`ChiSqMgfLe` with [P1] `lem:chi`(a) = X.md (F2) (`lem_chi_a`); Laurent–Massart = X.md (F1) for
-`ν = N/2` (`laurentMassart_upper`, `laurentMassart_lower`, needs `1 ≤ N`);. (The Gamma mgf and Gamma tails of the old
-Theorem 1 route were removed, p1b-thm12 DEL-A.) Not needed on the Theorem 1 chain (not proved): Cochran, inverse-gamma concentration, [P1] `lem:chi`(b),(c);
+`ChiSqMgf`/`ChiSqMgfLe`; Laurent–Massart = X.md (F1) for
+`ν = N/2` (`laurentMassart_upper`, `laurentMassart_lower`, needs `1 ≤ N`).
+Not needed on the Theorem 1 chain (not proved): Cochran, inverse-gamma concentration, [P1] `lem:chi`;
 the mgf identity for `‖P z‖²` is `chiSqMgf_proj` in `Probability/Gaussian.lean`.
 -/
 
@@ -186,36 +182,7 @@ lemma ChiSqMgf.integrable {X : Ω → ℝ} {μ : Measure Ω} {r : ℕ} (h : ChiS
   unfold mgf at h'
   rw [h']; exact this.ne'
 
-/-- A `χ²_r` mgf together with `X ≥ 0` a.e. gives `ChiSqMgfLe`. -/
-lemma ChiSqMgf.toLe {X : Ω → ℝ} {μ : Measure Ω} {r : ℕ} (h : ChiSqMgf X μ r)
-    (hX : ∀ᵐ ω ∂μ, 0 ≤ X ω) : ChiSqMgfLe X μ r where
-  nonneg := hX
-  integrable u _ hu := h.integrable hu
-  mgf_le u _ hu := (h u hu).le
-
 variable {μ : Measure Ω} [IsProbabilityMeasure μ] {X : Ω → ℝ}
-
-/-- [P1] `lem:chi`(a) (= X.md (F2)): `r ≤ d`, `x ≥ 0` ⇒ `P(X ≥ 2d log 2 + 4x) ≤ e^{-x}`. -/
-theorem lem_chi_a {r d : ℕ} (h : ChiSqMgfLe X μ r) (hrd : r ≤ d) {x : ℝ} (hx : 0 ≤ x) :
-    μ {ω | 2 * (d : ℝ) * Real.log 2 + 4 * x ≤ X ω} ≤ ENNReal.ofReal (Real.exp (-x)) := by
-  apply measure_le_ofReal_of_real
-  have h1 := h.mgf_le (1 / 4) (by norm_num) (by norm_num)
-  have e : (1 - 2 * (1 / 4 : ℝ)) = 1 / 2 := by norm_num
-  rw [e] at h1
-  have hr : ((1 : ℝ) / 2) ^ (-(r : ℝ) / 2) ≤ ((1 : ℝ) / 2) ^ (-(d : ℝ) / 2) := by
-    apply Real.rpow_le_rpow_of_exponent_ge (by norm_num) (by norm_num)
-    have : (r : ℝ) ≤ d := by exact_mod_cast hrd
-    linarith
-  have h2 : ((1 : ℝ) / 2) ^ (-(d : ℝ) / 2) = Real.exp ((d : ℝ) / 2 * Real.log 2) := by
-    rw [Real.rpow_def_of_pos (by norm_num), one_div, Real.log_inv]
-    congr 1; ring
-  have hch := measure_ge_le_exp_mul_mgf (μ := μ) (X := X) (t := 1 / 4)
-    (2 * (d : ℝ) * Real.log 2 + 4 * x) (by norm_num) (h.integrable _ (by norm_num) (by norm_num))
-  refine hch.trans ?_
-  calc Real.exp (-(1 / 4) * (2 * (d : ℝ) * Real.log 2 + 4 * x)) * mgf X μ (1 / 4)
-      ≤ Real.exp (-(1 / 4) * (2 * (d : ℝ) * Real.log 2 + 4 * x)) * Real.exp ((d : ℝ) / 2 * Real.log 2) :=
-        mul_le_mul_of_nonneg_left (h1.trans (hr.trans h2.le)) (Real.exp_pos _).le
-    _ = Real.exp (-x) := by rw [← Real.exp_add]; congr 1; ring
 
 /-- `(1-2u)^{-N/2} ≤ exp (uN + 2N u²/(2(1-2u)))` for `0 < u < 1/2`. -/
 lemma chiSq_mgf_bound_right (N : ℕ) {u : ℝ} (hu0 : 0 < u) (hu : 2 * u < 1) :
@@ -250,7 +217,7 @@ lemma chiSq_mgf_bound_left (N : ℕ) {u : ℝ} (hu : u < 0) :
     _ ≤ _ := this
     _ = _ := by ring
 
-lemma sqrt_two_mul_two_mul (N x : ℝ) (hN : 0 ≤ N) (hx : 0 ≤ x) :
+lemma sqrt_two_mul_two_mul (N x : ℝ) :
     Real.sqrt (2 * (2 * N) * x) = 2 * Real.sqrt (N * x) := by
   rw [show 2 * (2 * N) * x = 2 ^ 2 * (N * x) by ring, Real.sqrt_mul (by positivity),
     Real.sqrt_sq (by norm_num)]
@@ -265,7 +232,7 @@ theorem laurentMassart_upper {N : ℕ} (hN : 1 ≤ N) (h : ChiSqMgf X μ N) {x :
     (fun u hu0 hu => by
       rw [h u (by linarith)]
       exact chiSq_mgf_bound_right N hu0 hu)
-  rwa [sqrt_two_mul_two_mul N x hN'.le hx.le] at this
+  rwa [sqrt_two_mul_two_mul N x] at this
 
 /-- **Laurent–Massart, lower tail** (`N ≥ 1`): `P(X ≤ N - 2√(Nx)) ≤ e^{-x}`. -/
 theorem laurentMassart_lower {N : ℕ} (hN : 1 ≤ N) (h : ChiSqMgf X μ N) {x : ℝ} (hx : 0 < x) :
@@ -276,7 +243,7 @@ theorem laurentMassart_lower {N : ℕ} (hN : 1 ≤ N) (h : ChiSqMgf X μ N) {x :
     (fun u hu => by
       rw [h u (by linarith)]
       exact chiSq_mgf_bound_left N hu)
-  rwa [sqrt_two_mul_two_mul N x hN'.le hx.le] at this
+  rwa [sqrt_two_mul_two_mul N x] at this
 
 end ChiSq
 

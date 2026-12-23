@@ -8,14 +8,13 @@ import SmcBvs.Thm4.GlueBackward
 /-!
 # Theorem 5, Part T(1), T(2), T(3) at fixed data, for the concrete island sampler
 
-Paper: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, Step 0 (l.213–219), T(1) (l.221–234), T(2) (l.236–263),
-T(3) (l.265–295).
+Paper: `Manuscript/jrssb_draft/appendix/A7_thm5.tex`, Step 0, T(1), T(2), T(3).
 
 * §1 List means (finite averages over the `N` terminal records of an island).
 * §2 **Step 0** (deterministic, every outcome, no stream condition): `errIsland_le_eBar`, `eBar_mem`,
   `errPool_le_avg`, `errPool_le_weighted`, `Uvis_mem`, `errPool_le_nu_U`.
 * §3 **Identification** of the concrete run (`Thm4/Structure.lean`) with the stream functionals of the statement:
-  `estimate_eq` (every outcome), `W_ae` (`W = W_r` on `StreamInUnit`, hence a.s.), `muT_mean`, `KT_mean`,
+  `estimate_eq` (every outcome), `W_ae` (`W = W_r` on `StreamInUnit`, hence a.s.), `muT_mean`,
   `pi_mass`, `o0_eq`, `rho_eq`.
 * §4 **T(1), T(2), T(3)**: `T5.thm_bridge_T1`, `T5.thm_bridge_T2`, `T5.thm_bridge_T3`, from the abstract lemmas of
   `Thm5/AbstractTransfer.lean` and the kernel-level facts of `Thm5/FirstVisit.lean` (`piBar_eRec_le`,
@@ -311,18 +310,6 @@ theorem visit_mean_eq {n p : ℕ} (D : Data n p) (ss : SamplerSettings p) (c : C
 
 section Ident
 
-theorem ae_streamInUnit {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) {R : ℕ}
-    (U : Ω → Fin R → ℕ → ℝ) (hU : ∀ r, IsIIDUniformStream P fun ω => U ω r) :
-    ∀ᵐ ω ∂P, StreamInUnit (U ω) := by
-  have h : ∀ r, ∀ᵐ ω ∂P, ∀ i, U ω r i ∈ Set.Ico (0 : ℝ) 1 := fun r => by
-    apply ae_all_iff.mpr
-    intro i
-    apply ae_of_ae_map ((hU r).1 i).aemeasurable
-    rw [(hU r).2.2 i]
-    exact ae_restrict_mem measurableSet_Ico
-  filter_upwards [ae_all_iff.mpr h] with ω hω
-  exact fun r i => hω r i
-
 theorem measure_congr_fun {Ω β : Type*} [MeasurableSpace Ω] (P : Measure Ω) {f g : Ω → β}
     (h : f =ᵐ[P] g) (Q : Ω → β → Prop) : P {ω | Q ω (f ω)} = P {ω | Q ω (g ω)} := by
   apply measure_congr
@@ -340,11 +327,6 @@ theorem muT_mean {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSett
     (Structure.concreteDynamics D hD ss g hK).μT.mean f = ∑ ρs, piBar D ss g ρs * f ρs := by
   unfold Law.mean
   simp only [Structure.concrete_terminal_mass hD hK]
-
-theorem KT_mean {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p) (g : GridL)
-    (hK : Structure.KernelStepHyp D ss g) (x : Structure.State D) (f : Structure.Record ss g → ℝ) :
-    ((Structure.concreteDynamics D hD ss g hK).KT x).mean f = ∑ ρs, KTker D ss (glL g) x.val ρs * f ρs :=
-  rfl
 
 theorem pi_mass {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettings p) (x : Structure.State D) :
     (Structure.concreteModel D hD ss).π.mass x = piPost D x.val := by
@@ -389,7 +371,7 @@ theorem W_ae {n p R : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSettin
     (hU : ∀ r, IsIIDUniformStream P fun ω => U ω r) (r : Fin R) :
     ∀ᵐ ω ∂P, (Structure.concreteDynamics D hD ss c.1 hK).W
       ((Structure.islandFlowRun D hD ss H c hK P U hU r).particles ω) = Wr D ss c (U ω) r := by
-  filter_upwards [ae_streamInUnit P U hU] with ω hω
+  filter_upwards [StreamMachine.ae_streamInUnit P U hU] with ω hω
   exact Structure.islandFlowRun_evidence D hD ss H c hK P U hU r ω hω
 
 /-- All the weights at once, almost surely. -/
@@ -400,7 +382,7 @@ theorem W_ae_all {n p R : ℕ} (D : Data n p) (hD : ValidData D) (ss : SamplerSe
     (fun ω r => (Structure.concreteDynamics D hD ss c.1 hK).W
       ((Structure.islandFlowRun D hD ss H c hK P U hU r).particles ω)) =ᵐ[P]
       fun ω r => Wr D ss c (U ω) r := by
-  filter_upwards [ae_streamInUnit P U hU] with ω hω
+  filter_upwards [StreamMachine.ae_streamInUnit P U hU] with ω hω
   funext r
   exact Structure.islandFlowRun_evidence D hD ss H c hK P U hU r ω hω
 

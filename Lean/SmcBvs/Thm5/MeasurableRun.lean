@@ -2,21 +2,21 @@ import SmcBvs.Thm5.Measurable
 import SmcBvs.Thm5.Statement
 
 /-!
-# Theorem 5, module C1 (part 2): the island run is jointly measurable in (data, calibration, stream)
+# Theorem 5: the island run is jointly measurable in (data, calibration, stream)
 
-Paper: `appendix/A7_thm5.tex`, paragraph "Joint measurability used in Lemma `A7:lemM`" (l.91–108). On each piece
+Paper: `appendix/A7_thm5.tex`, paragraph "Joint measurability used in Lemma `A7:lemM`". On each piece
 of `Calib` with fixed `(T, N, L)` (and fixed `ss`), every elementary draw of the run selects its outcome on the
 Borel set `{C_{y-1}(x, d, ξ) ≤ u_{k+1} < C_y(x, d, ξ)}` given the discrete history `x` and the cursor `k`; the
-thresholds are measurable in `(d, ξ)` (module part 1). Finite induction over the draws (here: structural induction
+thresholds are measurable in `(d, ξ)` (`Thm5/Measurable.lean`). Finite induction over the draws (here: structural induction
 over the cursor-threaded definitions of `Thm4/Statement.lean` §4–§6) gives the discrete history as a `DMeas`
 function of `(d, ξ, u)`, and the countable union over the pieces (`measurable_of_pieces`) gives joint
 measurability on `Data n p × Calib × (ℕ → ℝ)`.
 
 ## Interface (exported; namespace `SmcBvs.T5`; `ss : SamplerSettings p` fixed throughout)
 * `termsOf D ss c u : List (TerminalRecord p (mStar p ss.B) (calL c))` — the local `terms` of `islandRun`
-  (same `let` chain, verbatim; `islandTerms_eq_termsOf` is `rfl`); `islandRun_pipHat_eq_termsOf` (`rfl`): `PIP̂_{r,j} = (terms.map (hRec … j)).sum / N`;
-  `stTOf` (the state after the `T` stages) with `islandRun_Zhat_eq` (`rfl`). When `Thm5/Statement.lean`
-  provides `islandTerms`, `islandTerms D ss c u = termsOf D ss c u` is `rfl`.
+  (same `let` chain, verbatim); `islandRun_pipHat_eq_termsOf` (`rfl`): `PIP̂_{r,j} = (terms.map (hRec … j)).sum / N`;
+  `stTOf` (the state after the `T` stages) with `islandRun_Zhat_eq` (`rfl`). `islandTerms D ss c u =
+  termsOf D ss c u` is `rfl` (`islandTerms_eq_termsOf`).
 * `measurable_termsFun ss G hG` — for every `G : (L : ℕ) → Data n p × Calib → List (TerminalRecord … L) → γ`
   with `x ↦ G L x ts` measurable for each `L, ts`:
   `Measurable fun q : Data n p × Calib × (ℕ → ℝ) => G (calL q.2.1) (q.1, q.2.1) (termsOf q.1 ss q.2.1 q.2.2)`.
@@ -25,8 +25,6 @@ measurability on `Data n p × Calib × (ℕ → ℝ)`.
   measurable (covers `ē_r`, `ν_r`, the summand of `U`, visit indicators, marks: the target `z` may be a
   measurable function of `(D, c)`; divide by `calN` with `measurable_calN`).
 * `measurable_Zhat ss`, `measurable_pipHat ss j` — `q ↦ (islandRun q.1 ss q.2.1 q.2.2).Zhat / .pipHat j`.
-* Random inputs: `measurable_termsFun_comp`, `measurable_terms_sum_comp`, `measurable_Zhat_comp`,
-  `measurable_pipHat_comp` — the same with `(D, c, u)` replaced by measurable `(Dat ω, Cal ω, V ω)`.
 -/
 
 noncomputable section
@@ -63,20 +61,20 @@ theorem dmeas_catDraw {Ω : Type*} [MeasurableSpace Ω] {α : Type} (u : Ω → 
     simp only [catDraw, hn, ← List.head?_map, ← List.getElem?_map, hl]
   rw [e]
   by_cases h1 : labels.length ≤ 1
-  · simp only [if_pos h1]
+  · simp only [ite_eq_left h1]
     exact DMeas.const _
-  · simp only [if_neg h1]
+  · simp only [ite_eq_right h1]
     exact (DMeas.of_measurable hk).comp fun k => (labels[k]?, idx + 1)
 
 /-- A draw whose outcome list is a fixed list mapped to `(label, measurable weight)`. -/
 theorem dmeas_catDraw_map {Ω : Type*} [MeasurableSpace Ω] {β α : Type} (u : Ω → ℕ → ℝ) (hu : Measurable u)
     (ls : List β) (lab : β → α) (wt : β → Ω → ℝ) (hwt : ∀ b, Measurable (wt b)) (idx : ℕ) :
     DMeas fun ω => catDraw (u ω) (ls.map fun b => (lab b, wt b ω)) idx := by
-  refine dmeas_catDraw u hu _ (ls.map lab) (fun ω => by rw [List.map_map] <;> rfl) (fun i => ?_) idx
+  refine dmeas_catDraw u hu _ (ls.map lab) (fun ω => by rw [List.map_map]; rfl) (fun i => ?_) idx
   have e : (fun ω => ((ls.map fun b => (lab b, wt b ω)).map Prod.snd).getD i 0) =
       fun ω => (ls[i]?.map fun b => wt b ω).getD 0 := by
     funext ω
-    rw [List.map_map, List.getD_eq_getElem?_getD, List.getElem?_map] <;> rfl
+    rw [List.map_map, List.getD_eq_getElem?_getD, List.getElem?_map]; rfl
   rw [e]
   cases ls[i]? with
   | none => exact (measurable_const : Measurable fun _ : Ω => (0 : ℝ))
@@ -91,7 +89,7 @@ theorem dmeas_catDraw_two {Ω : Type*} [MeasurableSpace Ω] {α : Type} (u : Ω 
   · simpa using hw
   · simp only [List.map_cons, List.map_nil, List.getD_cons_succ, List.getD_cons_zero]
     exact measurable_const.sub hw
-  · simpa using (measurable_const : Measurable fun _ : Ω => (0 : ℝ))
+  · simp
 
 /-- `seqMap` of draws that are `DMeas` for every fixed input. -/
 theorem dmeas_seqMap {Ω : Type*} [MeasurableSpace Ω] {β α : Type} (f : Ω → β → ℕ → α × ℕ)
@@ -173,7 +171,7 @@ theorem dmeas_drawStep {Ω : Type*} [MeasurableSpace Ω] (I : RunIn n p Ω) (ss 
     by_cases hc : S.card = 0 ∨ S.card = p
     · refine (DMeas.const ((S, none, idx) : Finset (Fin p) × Option (Finset (Fin p)) × ℕ)).congr
         fun ω => ?_
-      simp only [drawStep, if_pos hc] <;> rfl
+      simp only [drawStep, ite_eq_left hc]
     · have hrj := dmeas_catDraw_map I.u I.hu (S.sort (· ≤ ·)) (fun j => j)
         (fun _ _ => (1 : ℝ) / S.card) (fun _ => measurable_const) idx
       refine (hrj.bind (fun rj ω =>
@@ -213,12 +211,12 @@ theorem dmeas_drawStep {Ω : Type*} [MeasurableSpace Ω] (I : RunIn n p Ω) (ss 
             (measurable_const.min ((hγ _).div (hγ S))) i2).comp
             fun ra => (if ra.1 = some true then insert l (S.erase j) else S,
               (none : Option (Finset (Fin p))), ra.2)
-      · simp only [drawStep, if_neg hc] <;> rfl
+      · simp only [drawStep, ite_eq_right hc]; rfl
   | nbrSwap b =>
     by_cases hc : S = ∅
     · refine (DMeas.const ((S, none, idx) : Finset (Fin p) × Option (Finset (Fin p)) × ℕ)).congr
         fun ω => ?_
-      simp only [drawStep, if_pos hc] <;> rfl
+      simp only [drawStep, ite_eq_left hc]
     · have hrj := dmeas_catDraw_map I.u I.hu (S.sort (· ≤ ·)) (fun j => j)
         (fun _ _ => (1 : ℝ) / S.card) (fun _ => measurable_const) idx
       refine (hrj.bind (fun rj ω => match rj.1 with
@@ -251,7 +249,7 @@ theorem dmeas_drawStep {Ω : Type*} [MeasurableSpace Ω] (I : RunIn n p Ω) (ss 
         · by_cases hg : ss.graph.nbr j \ S = ∅
           · refine (DMeas.const ((S, none, i1) : Finset (Fin p) × Option (Finset (Fin p)) × ℕ)).congr
               fun ω => ?_
-            simp only [if_pos hg] <;> rfl
+            simp only [ite_eq_left hg]
           · have hrl := dmeas_catDraw_map I.u I.hu ((ss.graph.nbr j \ S).sort (· ≤ ·)) (fun l => l)
               (fun _ _ => (1 : ℝ) / (ss.graph.nbr j \ S).card) (fun _ => measurable_const) i1
             refine (hrl.bind (fun rl ω => match rl.1 with
@@ -275,8 +273,8 @@ theorem dmeas_drawStep {Ω : Type*} [MeasurableSpace Ω] (I : RunIn n p Ω) (ss 
                   (measurable_const.min (((hγ _).div (hγ S)).mul measurable_const)) i2).comp
                   fun ra => (if ra.1 = some true then insert l (S.erase j) else S,
                     (none : Option (Finset (Fin p))), ra.2)
-            · simp only [if_neg hg] <;> rfl
-      · simp only [drawStep, if_neg hc] <;> rfl
+            · simp only [ite_eq_right hg]
+      · simp only [drawStep, ite_eq_right hc]; rfl
   | indep =>
     exact (dmeas_drawBackward I ss idx).bind
       (fun rb ω => (if (catDraw (I.u ω) [(true, min 1 (Real.exp (φ ω * (dFunc (I.D ω) ss rb.1 -
@@ -432,9 +430,6 @@ def termsFinish (D : Data n p) (ss : SamplerSettings p) (L : ℕ) (u : ℕ → �
   ((List.range (L + 4)).foldl (termStep D ss u) (d.2.1.map fun ρ => [ρ], d.2.2.2)).1.map
     fun recs => fun s => recs.getD s.1 (dfltRec p ss.B)
 
-theorem termsOf_eq_finish (D : Data n p) (ss : SamplerSettings p) (c : Calib) (u : ℕ → ℝ) :
-    termsOf D ss c u = termsFinish D ss (calL c) u (dpart (stTOf D ss c u)) := rfl
-
 theorem islandRun_pipHat_eq_termsOf (D : Data n p) (ss : SamplerSettings p) (c : Calib) (u : ℕ → ℝ) (j : Fin p) :
     (islandRun D ss c u).pipHat j = ((termsOf D ss c u).map (hRec D ss (calL c) j)).sum / calN c := rfl
 
@@ -478,7 +473,7 @@ theorem piece_terms {Ω : Type*} [MeasurableSpace Ω] (I : RunIn n p Ω) (ss : S
 def pieceIn (n p T : ℕ) : RunIn n p (Data n p × GridSpace T × (ℕ → ℝ)) :=
   ⟨Prod.fst, fun q => q.2.2, measurable_fst, measurable_snd.snd⟩
 
-/-- **Joint measurability of the run (A7, l.91–108).** Every functional `G` of the data, the calibration and the
+/-- **Joint measurability of the run.** Every functional `G` of the data, the calibration and the
 list of terminal records which is measurable in `(D, c)` for each fixed record list is jointly measurable in
 `(D, c, u)` when evaluated at the records of the run. -/
 theorem measurable_termsFun (ss : SamplerSettings p) {γ : Type*} [MeasurableSpace γ]
@@ -520,49 +515,12 @@ theorem measurable_pipHat (ss : SamplerSettings p) (j : Fin p) :
 
 /-! ## 4. Random data, calibration and stream -/
 
-theorem measurable_termsFun_comp (ss : SamplerSettings p) {Ω' γ : Type*} [MeasurableSpace Ω']
-    [MeasurableSpace γ] (Dat : Ω' → Data n p) (Cal : Ω' → Calib) (V : Ω' → ℕ → ℝ) (hDat : Measurable Dat)
-    (hCal : Measurable Cal) (hV : Measurable V)
-    (G : (L : ℕ) → Data n p × Calib → List (TerminalRecord p (mStar p ss.B) L) → γ)
-    (hG : ∀ L ts, Measurable fun x : Data n p × Calib => G L x ts) :
-    Measurable fun ω => G (calL (Cal ω)) (Dat ω, Cal ω) (termsOf (Dat ω) ss (Cal ω) (V ω)) :=
-  (measurable_termsFun ss G hG).comp (hDat.prodMk (hCal.prodMk hV))
-
-theorem measurable_terms_sum_comp (ss : SamplerSettings p) {Ω' : Type*} [MeasurableSpace Ω']
-    (Dat : Ω' → Data n p) (Cal : Ω' → Calib) (V : Ω' → ℕ → ℝ) (hDat : Measurable Dat)
-    (hCal : Measurable Cal) (hV : Measurable V)
-    (F : (L : ℕ) → Data n p × Calib → TerminalRecord p (mStar p ss.B) L → ℝ)
-    (hF : ∀ L ρs, Measurable fun x : Data n p × Calib => F L x ρs) :
-    Measurable fun ω => ((termsOf (Dat ω) ss (Cal ω) (V ω)).map (F (calL (Cal ω)) (Dat ω, Cal ω))).sum :=
-  (measurable_terms_sum ss F hF).comp (hDat.prodMk (hCal.prodMk hV))
-
-theorem measurable_Zhat_comp (ss : SamplerSettings p) {Ω' : Type*} [MeasurableSpace Ω']
-    (Dat : Ω' → Data n p) (Cal : Ω' → Calib) (V : Ω' → ℕ → ℝ) (hDat : Measurable Dat)
-    (hCal : Measurable Cal) (hV : Measurable V) :
-    Measurable fun ω => (islandRun (Dat ω) ss (Cal ω) (V ω)).Zhat := by
-  simpa only [Function.comp_def] using (measurable_Zhat (n := n) ss).comp (hDat.prodMk (hCal.prodMk hV))
-
-theorem measurable_pipHat_comp (ss : SamplerSettings p) (j : Fin p) {Ω' : Type*} [MeasurableSpace Ω']
-    (Dat : Ω' → Data n p) (Cal : Ω' → Calib) (V : Ω' → ℕ → ℝ) (hDat : Measurable Dat)
-    (hCal : Measurable Cal) (hV : Measurable V) :
-    Measurable fun ω => (islandRun (Dat ω) ss (Cal ω) (V ω)).pipHat j := by
-  simpa only [Function.comp_def] using (measurable_pipHat (n := n) ss j).comp (hDat.prodMk (hCal.prodMk hV))
-
 /-! ## 5. The same for `islandTerms` (`Thm5/Statement.lean`), and the Statement-level quantities
 
 Consumers should use these: they never mention `termsOf`. -/
 
 theorem islandTerms_eq_termsOf (D : Data n p) (ss : SamplerSettings p) (c : Calib) (u : ℕ → ℝ) :
     islandTerms D ss c u = termsOf D ss c u := rfl
-
-/-- **Joint measurability of the run** (A7 l.91–108), for the terminal records `islandTerms`. -/
-theorem measurable_islandTermsFun (ss : SamplerSettings p) {γ : Type*} [MeasurableSpace γ]
-    (G : (L : ℕ) → Data n p × Calib → List (TerminalRecord p (mStar p ss.B) L) → γ)
-    (hG : ∀ L ts, Measurable fun x : Data n p × Calib => G L x ts) :
-    Measurable fun q : Data n p × Calib × (ℕ → ℝ) =>
-      G (calL q.2.1) (q.1, q.2.1) (islandTerms q.1 ss q.2.1 q.2.2) := by
-  simp only [islandTerms_eq_termsOf]
-  exact measurable_termsFun ss G hG
 
 /-- Sums over the terminal records `islandTerms`. -/
 theorem measurable_islandTerms_sum (ss : SamplerSettings p)
@@ -572,31 +530,6 @@ theorem measurable_islandTerms_sum (ss : SamplerSettings p)
       ((islandTerms q.1 ss q.2.1 q.2.2).map (F (calL q.2.1) (q.1, q.2.1))).sum := by
   simp only [islandTerms_eq_termsOf]
   exact measurable_terms_sum ss F hF
-
-theorem measurable_islandTermsFun_comp (ss : SamplerSettings p) {Ω' γ : Type*} [MeasurableSpace Ω']
-    [MeasurableSpace γ] (Dat : Ω' → Data n p) (Cal : Ω' → Calib) (V : Ω' → ℕ → ℝ) (hDat : Measurable Dat)
-    (hCal : Measurable Cal) (hV : Measurable V)
-    (G : (L : ℕ) → Data n p × Calib → List (TerminalRecord p (mStar p ss.B) L) → γ)
-    (hG : ∀ L ts, Measurable fun x : Data n p × Calib => G L x ts) :
-    Measurable fun ω => G (calL (Cal ω)) (Dat ω, Cal ω) (islandTerms (Dat ω) ss (Cal ω) (V ω)) := by
-  simp only [islandTerms_eq_termsOf]
-  exact measurable_termsFun_comp ss Dat Cal V hDat hCal hV G hG
-
-theorem measurable_islandTerms_sum_comp (ss : SamplerSettings p) {Ω' : Type*} [MeasurableSpace Ω']
-    (Dat : Ω' → Data n p) (Cal : Ω' → Calib) (V : Ω' → ℕ → ℝ) (hDat : Measurable Dat)
-    (hCal : Measurable Cal) (hV : Measurable V)
-    (F : (L : ℕ) → Data n p × Calib → TerminalRecord p (mStar p ss.B) L → ℝ)
-    (hF : ∀ L ρs, Measurable fun x : Data n p × Calib => F L x ρs) :
-    Measurable fun ω => ((islandTerms (Dat ω) ss (Cal ω) (V ω)).map (F (calL (Cal ω)) (Dat ω, Cal ω))).sum := by
-  simp only [islandTerms_eq_termsOf]
-  exact measurable_terms_sum_comp ss Dat Cal V hDat hCal hV F hF
-
-/-- Composition of a map on `Data n p × Calib × (ℕ → ℝ)` with measurable `(Dat, Cal, V)`. -/
-theorem measurable_comp_run {Ω' γ : Type*} [MeasurableSpace Ω'] [MeasurableSpace γ]
-    {Φ : Data n p × Calib × (ℕ → ℝ) → γ} (hΦ : Measurable Φ) (Dat : Ω' → Data n p) (Cal : Ω' → Calib)
-    (V : Ω' → ℕ → ℝ) (hDat : Measurable Dat) (hCal : Measurable Cal) (hV : Measurable V) :
-    Measurable fun ω => Φ (Dat ω, Cal ω, V ω) :=
-  hΦ.comp (hDat.prodMk (hCal.prodMk hV))
 
 private theorem meas_abs {α : Type*} [MeasurableSpace α] {f : α → ℝ} (hf : Measurable f) :
     Measurable fun a => |f a| :=
@@ -633,19 +566,6 @@ theorem measurable_eBar (ss : SamplerSettings p) {zOf : Data n p → Calib → F
     fun L ρs => hz'.measurable_bind (fun z x => eRec x.1 ss L z ρs)
       fun z => (measurable_eRec ss L z ρs).comp measurable_fst
   unfold eBar
-  exact h.div meas_calN_cast
-
-open Classical in
-/-- `ν_r` at a measurable target. -/
-theorem measurable_nuIsland (ss : SamplerSettings p) {zOf : Data n p → Calib → Finset (Fin p)}
-    (hz : TargetMeasurable zOf) :
-    Measurable fun q : Data n p × Calib × (ℕ → ℝ) => nuIsland q.1 ss q.2.1 (zOf q.1 q.2.1) q.2.2 := by
-  have hz' : DMeas fun x : Data n p × Calib => zOf x.1 x.2 := DMeas.of_measurable hz
-  have h := measurable_islandTerms_sum ss
-    (fun L x ρs => if visitRec (zOf x.1 x.2) ρs then (0 : ℝ) else 1)
-    fun L ρs => hz'.measurable_bind (fun z _ => if visitRec z ρs then (0 : ℝ) else 1)
-      fun z => measurable_const
-  unfold nuIsland
   exact h.div meas_calN_cast
 
 open Classical in

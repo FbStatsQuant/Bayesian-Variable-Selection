@@ -3,19 +3,19 @@ import SmcBvs.Thm4.Positive
 import SmcBvs.Thm4.PosteriorOrderCore
 
 /-!
-# Theorem 5: the deterministic scoring statements (worker A1)
+# Theorem 5: the deterministic scoring statements
 
-Fixed valid data, finite sets of models. Paper: `Manuscript/jrssb_draft/sections/04_main_results.tex` l.635–642
-(T(4), T(5)), l.683–685 (C1(a)), l.729 (converse of C2(ii)), l.815–818 (P2); proofs in
-`Manuscript/jrssb_draft/appendix/A7_thm5.tex` l.297–310 (T(4), T(5)), l.335–337 (C1(a)), l.674–676 (converse),
-l.700–705 (P2), l.319–321 (`MPM̂ ≠ z` forces `D ≥ 1/2`).
+Fixed valid data, finite sets of models. Paper: `Manuscript/jrssb_draft/sections/04_main_results.tex`:
+T(4), T(5), C1(a), converse of C2(ii), `rem:search` (P2); proofs in
+`Manuscript/jrssb_draft/appendix/A7_thm5.tex`, paragraphs of the same names, §`A7:s-search` (P2) and
+"Large-sample readings" (`MPM̂ ≠ z` forces `D ≥ 1/2`).
 
 Main lemmas (statements identical to the mains of `Thm5/Proof.lean`):
 * `T5.thm_bridge_T4`, `T5.thm_bridge_T5`, `T5.thm_bridge_C1a`, `T5.rem_search_P2`;
 * the pointwise core of the converse of C2(ii): `T5.addStationary_of_half`, `T5.passH_of_half`;
 * extras for C1(b), `rem:search`, the large-sample readings and `cor:visit`: `T5.eq_of_isBestScored_of_half`,
   `T5.piPost_le_half_of_passAGM` (and `…AGP`, `…EV`), `T5.half_le_errPool_of_mpmHat_ne`,
-  `T5.half_le_errOf_of_mpmOf_ne`, `T5.list_outputs_of_half`, `T5.abs_zList_div_sub_one_le`.
+  `T5.list_outputs_of_half`, `T5.abs_zList_div_sub_one_le`.
 -/
 
 noncomputable section
@@ -34,14 +34,6 @@ theorem mem_Omega_of_piPost_pos {n p : ℕ} {D : Data n p} (hD : ValidData D) {S
   rw [Positive.piPost_eq D hD, ite_eq_right hS] at h
   exact lt_irrefl _ h
 
-theorem piPost_le_one {n p : ℕ} {D : Data n p} (hD : ValidData D) (S : Finset (Fin p)) :
-    piPost D S ≤ 1 := by
-  by_cases hS : S ∈ Omega D
-  · rw [← Positive.piPost_sum_eq_one D hD]
-    exact single_le_sum (fun T _ => Positive.piPost_nonneg D hD T) hS
-  · rw [Positive.piPost_eq D hD, ite_eq_right hS]
-    norm_num
-
 /-- Two distinct models carry total posterior mass at most one. -/
 theorem piPost_add_le_one {n p : ℕ} {D : Data n p} (hD : ValidData D) {S z : Finset (Fin p)} (hne : S ≠ z) :
     piPost D S + piPost D z ≤ 1 := by
@@ -53,11 +45,11 @@ theorem piPost_add_le_one {n p : ℕ} {D : Data n p} (hD : ValidData D) {S z : F
       exact sum_le_sum_of_subset_of_nonneg (insert_subset_iff.2 ⟨hS, singleton_subset_iff.2 hz⟩)
         (fun T _ _ => Positive.piPost_nonneg D hD T)
     · rw [h0 z hz, add_zero]
-      exact piPost_le_one hD S
+      exact Positive.piPost_le_one D hD S
   · rw [h0 S hS, zero_add]
-    exact piPost_le_one hD z
+    exact Positive.piPost_le_one D hD z
 
-/-- `γ(S) = π(S) Z` on `Ω` (`A7` l.30). -/
+/-- `γ(S) = π(S) Z` on `Ω` (`A7`, §`A7:s-conv`). -/
 theorem gammaPost_eq {n p : ℕ} {D : Data n p} (hD : ValidData D) {S : Finset (Fin p)} (hS : S ∈ Omega D) :
     gammaPost D S = piPost D S * Zev D := by
   rw [Positive.piPost_eq D hD, ite_eq_left hS, gammaPost, div_mul_cancel₀ _ (Positive.Zev_pos D hD).ne']
@@ -158,7 +150,7 @@ theorem pipList_eq {n p : ℕ} {D : Data n p} (hD : ValidData D) {T : Finset (Fi
     · rw [zero_mul]
   rw [pipList, hnum, zList_eq hD hT, mul_div_mul_right _ _ hZ]
 
-/-- The algebraic core of the first display of T(5) (`A7` l.302–305). -/
+/-- The algebraic core of the first display of T(5). -/
 theorem abs_div_sub_le {a b c : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hb : 0 < b) (hb1 : b ≤ 1) (hc : 0 ≤ c)
     (hc1 : c ≤ 1 - b) : |a / b - (c + a)| ≤ 1 - b := by
   have hx : a / b * b = a := div_mul_cancel₀ a hb.ne'
@@ -271,7 +263,7 @@ theorem abs_zList_div_sub_one_le {n p : ℕ} {D : Data n p} (hD : ValidData D) {
   rw [zList_div_Zev hD hT, deltaZ, abs_le]
   constructor <;> linarith
 
-/-- The list-output conclusions of `rem:search`'s display at fixed data (`A7` l.700–703). -/
+/-- The list-output conclusions of `rem:search`'s display at fixed data (`A7`, §`A7:s-search`). -/
 theorem list_outputs_of_half {n p : ℕ} {D : Data n p} (hD : ValidData D) {Sc T : Finset (Finset (Fin p))}
     {H z : Finset (Fin p)} (hB : IsBestScored D Sc H) (hTS : IsTopStore D Sc T) (hzSc : z ∈ Sc)
     (hz : 1 / 2 < piPost D z) :
@@ -298,7 +290,7 @@ theorem thm_bridge_C1a {n p : ℕ} (D : Data n p) (hD : ValidData D) (ss : Sampl
   refine ⟨fun h => h, fun h => h, fun h => ?_⟩
   have hZ := Positive.Zev_pos D hD
   have hπ := Positive.piPost_pos_of_mem_Omega D hD hz
-  have hπ1 := piPost_le_one hD z
+  have hπ1 := Positive.piPost_le_one D hD z
   have hg := gammaPost_eq hD hz
   unfold passEV at h
   set x := ZhatPool D ss c u / gammaPost D z with hx_def
@@ -353,7 +345,7 @@ theorem piPost_le_half_of_passEV {n p : ℕ} {D : Data n p} (hD : ValidData D) {
     (hlt : t + deltaZ D z < |ZhatPool D ss c u / Zev D - 1|) : piPost D z ≤ 1 / 2 :=
   not_lt.1 fun hz => ne_of_passEV hD (hB.1 hzSc) h hlt (eq_of_isBestScored_of_half hD hB hzSc hz)
 
-/-! ## 6. `MPM̂ ≠ z` forces `D ≥ 1/2` (`A7` l.319–321) -/
+/-! ## 6. `MPM̂ ≠ z` forces `D ≥ 1/2` (`A7`, "Large-sample readings") -/
 
 /-- A pooled estimate whose median model is not `z` is at distance at least one half from `1{· ∈ z}`. -/
 theorem half_le_iSup_of_filter_ne {p : ℕ} (f : Fin p → ℝ) (z : Finset (Fin p))
@@ -381,13 +373,7 @@ theorem half_le_errPool_of_mpmHat_ne {n p : ℕ} (D : Data n p) (ss : SamplerSet
   unfold errPool
   exact half_le_iSup_of_filter_ne (pipHatPool D ss c u) z hne
 
-/-- The same on an output record: `MPM̂ ≠ z ⇒ D ≥ 1/2`. -/
-theorem half_le_errOf_of_mpmOf_ne {p R : ℕ} (o : RunOut p R) (z : Finset (Fin p)) (hne : o.mpmOf ≠ z) :
-    1 / 2 ≤ o.errOf z := by
-  unfold RunOut.errOf
-  exact half_le_iSup_of_filter_ne o.pipOf z hne
-
-/-! ## 7. Converse of C2(ii), pointwise core (`A7` l.674–676) -/
+/-! ## 7. Converse of C2(ii), pointwise core -/
 
 /-- If `π(z) > 1/2` then `z` is add-stationary: `γ(z ∪ {j}) ≤ Z δ_z < Z π(z) = γ(z)`. -/
 theorem addStationary_of_half {n p : ℕ} {D : Data n p} (hD : ValidData D) {z : Finset (Fin p)}

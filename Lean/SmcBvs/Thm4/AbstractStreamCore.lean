@@ -574,7 +574,7 @@ theorem prefix_product [IsProbabilityMeasure μ] (n) (hn : n ≤ κ) (v : Hist m
     have hp : 0 ≤ P.pathWeight θ n (by omega) h := Finset.prod_nonneg fun _ _ => P.nonneg _ _ _ _
     rw [← ENNReal.ofReal_mul hp]
     unfold pathWeight
-    rw [Fin.prod_univ_castSucc (n := n)] <;> rfl
+    rw [Fin.prod_univ_castSucc (n := n)]; rfl
 
 theorem joint_product [IsProbabilityMeasure μ] (v : Hist m κ) :
     μ {ω | P.runOutcomes θ (U ω) = v} =

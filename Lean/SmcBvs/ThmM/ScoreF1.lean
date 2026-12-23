@@ -6,8 +6,8 @@ import SmcBvs.LinAlg.Spectral
 /-!
 # Theorem 3 (`thm:mis`): Lemma `A3:F1` (score algebra for every regular data set) and eq. `A3:rss`
 
-Source: `Manuscript/jrssb_draft/appendix/A3_thm3.tex`, "Sample objects" (l.33–66), eq. `A3:rss`, and
-Lemma `A3:F1` (l.203–245).
+Source: `Manuscript/jrssb_draft/appendix/A3_thm3.tex`, "Sample objects", eq. `A3:rss`, and
+Lemma `A3:F1`.
 
 * `IsRegular D` ("regular index"): `n ≥ max {4, 2k}`, `s_y > 0`, every `d_j > 0`.  Then the data set is not
   exceptional, no candidate is dropped, `p_ret = k`, `K = k` and `Ω = 2^{[k]}`.
