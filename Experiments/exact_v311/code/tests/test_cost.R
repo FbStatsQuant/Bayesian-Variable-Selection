@@ -1,0 +1,13 @@
+# The projection rule after the gate.
+source(file.path(dirname(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])), "helpers.R"))
+units <- data.frame(kind = c("m", "t", "p"), part = c("main", "T", "P"), left = c(900, 90, 90), threads = 2)
+runs <- function(m, t, p) data.frame(kind = c("m", "m", "t", "p"), name = "x", elapsed = c(1, m, t, p), cpu = 1)
+h <- function(m, t, p, spent = 10) project(units, runs(m, t, p), spent)
+x <- h(20, 40, 40); check("slowest time x units x threads: 10 + 5 + 10 + 2 + 2 = 29", abs(x$total[["all"]] - 29) < 1e-9 && x$action == "keep both arms")
+check("exactly 90 keeps both", h(100, 400, 100)$total[["all"]] == 90 && h(100, 400, 100)$action == "keep both arms")
+check("above 90 only with arm P: drop it", h(100, 400, 101)$action == "drop arm P")
+check("still above 90: drop arm T too", h(149, 400, 1)$action == "drop arms P and T")
+check("main study alone above 90: stop", h(151, 1, 1)$action == "STOP and ask the owner")
+units$left[3] <- 0; check("a kind with nothing left needs no measurement", h(20, 40, NA)$total[["all"]] == 27)
+check("held up: elapsed above 3 x CPU", held_up(data.frame(elapsed = c(3, 3.1), cpu = 1)) == c(FALSE, TRUE))
+finish()
