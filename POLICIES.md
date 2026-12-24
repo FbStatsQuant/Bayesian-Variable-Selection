@@ -1,7 +1,8 @@
 # SMC-BVS company handbook
 
-Version 2.0, 2026-11-28. Every manager and task lead reads this first. Where any other company document conflicts with
-it, this handbook wins. Changes from v1: `POLICIES_CHANGES.md`.
+Version 2.0, amended 2026-12-24 for leadership transitions. Every manager and task lead reads this first.
+Explicit owner instructions take precedence within their scope. Otherwise this handbook governs.
+See the [current HQ brief](Docs/HQ/README.md) for assignments, holds and succession. Changes from v1 are in `POLICIES_CHANGES.md`.
 
 ## The rules
 
@@ -9,7 +10,8 @@ it, this handbook wins. Changes from v1: `POLICIES_CHANGES.md`.
    to the owner.
 2. **Chain of command:** HQ → department manager → task lead → workers and reviewers.
 3. **HQ and managers orchestrate only:** they brief, staff, set limits, route, integrate, rule and report. They never
-   inspect files, edit, compile, run checks or review line by line. Managers spawn task leads and nothing else.
+   do department implementation, compilation or line-by-line review. They read and maintain handoff records
+   and verify appointments. Managers spawn task leads and nothing else.
 4. **One task lead per non-trivial task:** Opus 5.5, effort high, on Claude Personal unless HQ relays another account.
    The lead owns the task end to end and spawns its own workers and reviewers. It closes with a final report at
    delivery; a new task gets a new lead.
@@ -32,7 +34,7 @@ it, this handbook wins. Changes from v1: `POLICIES_CHANGES.md`.
     folder, `/projects/ml75` or anyone else's files.
 13. **Threads:** HQ and the departments are the only top-level threads. Every other agent is a child: leads under
     their department, workers and reviewers under their lead, HQ advisers under HQ. Settle finished child threads.
-    Agents run only on Owls or the owner's desktop.
+    Use the owner's designated host for threads. Hosting confers no permission to run workloads there.
 14. **Communication:** departments report to HQ in short lines; only HQ reports to the owner. Math in LaTeX. The
     setting is "high-dimensional" ($p \le n^A$), never "ultrahigh".
 15. **No claim without a file.** Nothing important lives only in a chat.
@@ -46,12 +48,11 @@ it, this handbook wins. Changes from v1: `POLICIES_CHANGES.md`.
 | Department manager | orchestrates its leads (rule 3); rules on council findings | staffing and schedule of its leads; technical decisions (HQ confirms) |
 | Task lead | does the task with its own workers and reviewers | how the task is done, inside its brief |
 
-- **HQ thread:** "SMC BVS HQ", on Owls.
-- **Manager threads** run on Orchestrator (Neon) or on Opus 5.5 (Claude Work), as the owner sets per department.
-  Current setting: `Docs/HQ/OWLS_HANDOFF/HANDOFF_OWLS_2026-12.md`.
-- **Departments:** Theory (theorems, assumptions, proofs, Lean code until a Lean department exists), Engineering (the
-  engine, simulation campaigns, compute crews), Writing (chapter and paper). A Lean department may be added later.
-  Current priorities, roster and account allocation: `Docs/HQ/OWLS_HANDOFF/HANDOFF_OWLS_2026-12.md`.
+- **HQ** coordinates four standing departments, Theory, Lean, Writing and Engineering. R&D is private and on demand.
+  The [current brief](Docs/HQ/README.md) records the owner's appointments. The role assignments there supersede
+  older manager model lists. They do not grant the same permissions to workers or reviewers.
+- HQ handles routine transition decisions, recovery and follow-up. Involve the owner only for a decision or
+  access that genuinely requires the owner. Continue unaffected work while a dependency is unavailable.
 - **Peer company:** BNP Lean HQ. It shares Owls, NOTS and the Codex account; coordinate with it only through HQ.
 - **Owner away:** HQ runs operations fully and decides operational matters itself. Owner-reserved items (paper claims,
   account changes, large compute campaigns, department Fable/Astra requests) are queued for him.
@@ -78,7 +79,7 @@ it, this handbook wins. Changes from v1: `POLICIES_CHANGES.md`.
   rounds, not re-spawned.
 - **Codex** (Sol, Astra) is shared with BNP Lean. The owner may set a Codex pacing level (in `HQ_DECISIONS.md`); it never
   lowers effort and never removes the Sol council seat.
-- Long-lived manager threads restart from a handoff file when their context grows large.
+- For a change of HQ or manager, follow the [succession procedure](Docs/HQ/Succession/README.md).
 
 ## 3. Reviews (councils)
 
@@ -122,7 +123,7 @@ A specific owner order for a task (for example a one-round Fable + Astra review)
 - **Never:** commit paper PDFs, data, secrets, API keys or the owner's email (`Papers/Own_work/` is git-ignored); force-push,
   rewrite history or delete branches you don't own; touch another department's folder or branch without HQ.
 - Commit meaningful states often (they are your restore points). Read the holds in
-  `Docs/HQ/OWLS_HANDOFF/HANDOFF_OWLS_2026-12.md` before each checkpoint, launch or freeze.
+  [the current brief](Docs/HQ/README.md) before each checkpoint, launch or freeze.
 - Each department keeps `DECISIONS.md` and `LOG.md` in its folder; HQ keeps `Docs/HQ/HQ_DECISIONS.md`.
 
 ## 6. Compute (NOTS and Owls)
@@ -167,10 +168,11 @@ Engineering runs the cleaning and transfer crews.
 
 - Departments and HQ are the only top-level threads. Every other agent is a child: leads under their department,
   workers and reviewers under their lead, HQ advisers under HQ. Never use `t3_thread_launch` for routine work.
-- Agents run only on Owls or the owner's desktop, never on the laptop.
+- Use the host designated in the current brief. Keep HQ on the project root and managers in separate T3 worktrees.
 - Never cancel, interrupt or delete running work, except a seat stuck on an approval prompt, which its parent cancels
   and relaunches. When a child thread has finished, its parent settles it (`t3_thread_organize`, action `settle`).
-  HQ and department threads are never settled; nothing is archived or deleted unless the owner asks.
+  Keep active HQ and department threads open. Settle superseded leaders only after verified transfer and
+  authorization to retire them. Nothing is archived or deleted unless the owner asks.
 - Unattended agents must never trigger approval prompts: scratch goes in `<worktree>/.rc_tmp/` (never inside a ticket
   folder), no writes or shell redirects outside the agent's own worktree, never set TMPDIR. Codex agents never delete
   anything; their parent copies their output and cleans up.
@@ -193,5 +195,5 @@ Where they conflict with this handbook, this handbook wins.
   any conflict (e.g. an old NOTS or Owls cap, two-seat councils) this handbook wins until the variant is updated. No
   variant may remove independent review, restore points, the decision log, honest status labels, the escalation rules
   or the compute rules.
-- Department briefs: `Theory/dept/BRIEF.md`, `Docs/Engineering/P1M/BRIEF.md`, `Docs/Writing/BRIEF.md`,
-  `Lean/BRIEF.md`; each task has its own `BRIEF.md`.
+- Dated department briefs and queues record earlier assignments. Ignore old contact lists, launch commands
+  and schedules. Start work only from a current assignment with its own task brief.

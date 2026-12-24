@@ -2,7 +2,7 @@
 
 | Folder | What | Status |
 |---|---|---|
-| [`HQ/`](HQ/README.md) | decisions log, handoff pack for Owls, theory protocol | live |
+| [`HQ/`](HQ/README.md) | current brief, succession procedure, decisions and theory protocol | live |
 | [`Writing/`](Writing/README.md) | Writing department | live |
 | [`Engineering/P1M/`](Engineering/P1M/BRIEF.md) | Engineering department and the p = 10^6 project | record |
 | [`Engineering/data_apps/`](Engineering/data_apps/SHORTLIST.md) | shortlist of real-data applications | live |

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """check_links.py -- relative Markdown links in the live index documents must point to tracked files or folders."""
-import os, re, subprocess, sys
+import posixpath, re, subprocess, sys
 files = subprocess.run(["git", "ls-files", "-z"], capture_output=True, text=True, check=True).stdout.split("\0")[:-1]
 known = set(files)
 for f in files:
@@ -13,6 +13,7 @@ bad = 0
 for d in docs:
     for t in re.findall(r"\]\(([^)\s]+)\)", open(d, encoding="utf-8").read()):
         if re.match(r"[a-z0-9-]+://|mailto:|#", t): continue
-        p = os.path.normpath(os.path.join(os.path.dirname(d), t.split("#")[0]))
+        # Git paths and Markdown URLs use forward slashes on every host.
+        p = posixpath.normpath(posixpath.join(posixpath.dirname(d), t.split("#")[0]))
         if p not in known: bad += 1; print(f"{d}: broken link {t}")
 print(f"{len(docs)} documents, {bad} broken links"); sys.exit(bool(bad))

@@ -19,5 +19,5 @@ are **one shared base** for both.
 
 - **Full inventory:** [`INVENTORY.md`](INVENTORY.md).
 - **Rules (binding):** [`POLICIES.md`](POLICIES.md). This repository is public: no paper PDFs, data, secrets or private e-mails.
-- **Current state of the company:** [`Docs/HQ/OWLS_HANDOFF/HANDOFF_OWLS_2026-12.md`](Docs/HQ/OWLS_HANDOFF/HANDOFF_OWLS_2026-12.md) and [`Docs/HQ/HQ_DECISIONS.md`](Docs/HQ/HQ_DECISIONS.md).
+- **New HQ or department manager?** Start with the [current brief and handoff instructions](Docs/HQ/README.md).
 - **An old path that no longer works?** `python3 Tools/where.py <old path>` prints the new one.

@@ -98,11 +98,11 @@ All statements as the paper reads them are in [`04_main_results.tex`](Manuscript
 | `Manuscript/jrssb_draft` | 35 | live | the long draft (176 pages) with all results and proofs: common source of both papers |
 | `Manuscript/README.md` | 1 | live | index, and how the two papers divide the results |
 
-### Docs (246 files)
+### Docs (247 files)
 
 | Path | Files | Status | What |
 |---|--:|---|---|
-| `Docs/HQ` | 11 | live | HQ decisions log, Owls handoff pack, theory protocol, backlog and schedule |
+| `Docs/HQ` | 12 | live | current HQ brief, succession instructions, decisions, past handoffs and theory protocol |
 | `Docs/Writing` | 8 | live | Writing department: brief, decisions, log, queue, JRSS-B style notes |
 | `Docs/Engineering/P1M` | 209 | record | Engineering department files of the large-p project: spec, decisions, ledger, reviews |
 | `Docs/Engineering/data_apps` | 1 | live | shortlist of real-data applications |
@@ -111,11 +111,11 @@ All statements as the paper reads them are in [`04_main_results.tex`](Manuscript
 | `Docs/Records` | 1 | live | DATA_INDEX: where the data outside Git lives |
 | `Docs/README.md` | 1 | live | index |
 
-### Tools (8 files)
+### Tools (9 files)
 
 | Path | Files | Status | What |
 |---|--:|---|---|
-| `Tools` | 8 | live | where.py (old path to new path), inventory.py, check_links.py, check_frozen.sh, pre-push scan |
+| `Tools` | 9 | live | path lookup, inventory, links, handoff checks, frozen checksums and pre-push scan |
 
 ### Root
 
@@ -165,7 +165,7 @@ All statements as the paper reads them are in [`04_main_results.tex`](Manuscript
 ## Known gaps
 
 - The two paper drafts are not in Git, because this repository is public.
-- Lean: all 50 main theorems build and pass (revision of 2026-12-22, [`Lean/REVISION_2026-12.md`](Lean/REVISION_2026-12.md)). Its open items O1 to O11 are listed there; O1 and O2 are two missing examples.
+- Lean: the [December revision](Lean/REVISION_2026-12.md) lists O1–O11. The [23 December decisions](Docs/HQ/HQ_DECISIONS.md) close O1–O6, including the examples. O7–O11 remain maintenance items.
 - The October campaign's checksum script reports one failure (22 of 23 pass). It was there before the move: that block
   lists the v2.1 sampler, and the live one is v3.1.1. `Tools/check_frozen.sh` checks that it is still the same 10 files.
 - `Sampler/core` is the tagged method `method-v3.1.1-listpip` plus visit logging (off by default), so it is not
